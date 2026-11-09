@@ -340,3 +340,10 @@ A = Melden & Finderlohn 👮  |  B = Alles behalten 💰 — schreib A oder B!  
 5. Antworten auf die zwei offenen Fragen zu Tag 4 (siehe Abschnitt 3 in Teil 1)
 
 Daraus baust du: Rechnung (Bonus = Likes + 5 × neue Follower), Tag-4-Sprechtexte für Max und Mama (Zahlen in Wörtern ausgeschrieben, ElevenLabs-Audio-Tags in eckigen Klammern wie [excited], [whispers], [nervous]), TikTok-Text mit Hashtags, angepinnten Kommentar.
+
+---
+## Nachtrag (Tag 4 Teil 2 gerendert, Tag 5 in Planung)
+- Teil 2 (`tag-04/tag-04-T2.mp4`, 208 s) kam schwach an. **Neue Regel: Maximallänge 150 s, jede Folge beginnt mit kurzem Rückblick.**
+- Plan für Tag 5: `tag-05/plan.md`.
+- Teil 2 ist im Code `story.tag4_t2()` (Variante `T2`), Audio in `tag-04/audio/T2/`, Ausrichtung `align-T2.json`. Untertitel-Timing kommt aus der Stimme (`sync.energy_wt`), nicht aus Whisper.
+- Voices: max, beamter (Brandt), mama, leitstelle, harry.
