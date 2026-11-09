@@ -71,6 +71,114 @@ def harry_src(path):
     return load_audio(out)
 
 
+def _spoken_len(tok):
+    """Grobe Laenge der gesprochenen Form eines Untertitel-Worts (Zahlen -> Zahlwort)."""
+    import re
+    import numwords
+    t = tok.strip()
+    if t in ("€", "€.", "EURO", "EURO."):
+        return 4
+    if t in ("×", "="):
+        return 3 if t == "×" else 2
+    if re.search(r"\d", t):
+        m = re.match(r"(\d[\d.]*)(?:,(\d+))?", t)
+        try:
+            n = int(m.group(1).replace(".", ""))
+            return len(numwords.num_de(n)) + (8 if m.group(2) else 0) if n < 1_000_000 else 12
+        except Exception:
+            return len(t) + 3
+    if len(re.sub(r"[^A-Za-zÄÖÜäöüß]", "", t)) == 1:     # einzelner Buchstabe (buchstabiert): Laenge des Buchstabennamens
+        return {"A": 1, "B": 2, "C": 2, "D": 2, "E": 1, "F": 2, "G": 2, "H": 2, "I": 1, "J": 3, "K": 2, "L": 2, "M": 2,
+                "N": 2, "O": 1, "P": 2, "Q": 2, "R": 2, "S": 2, "T": 2, "U": 1, "V": 3, "W": 2, "X": 3, "Y": 7, "Z": 4}.get(
+            re.sub(r"[^A-Za-zÄÖÜäöüß]", "", t).upper(), 2)
+    return max(2, len(re.sub(r"[^A-Za-zÄÖÜäöüß]", "", t)))
+
+
+def energy_wt(audio, s, e, a, cap, skip_first=False):
+    """Wortzeiten OHNE Spracherkennung: Sprechpausen aus der Lautstaerke, Woerter nach gesprochener Laenge
+    auf die reine Sprechzeit verteilt, Wortgrenzen an echten Pausen eingerastet. Zeiten relativ zu a."""
+    from capalign import parse_cap
+    toks = [w for w, _ in parse_cap(cap)]
+    hop = int(0.01 * SR)
+    seg = audio[int(s * SR):int(e * SR)]
+    n = len(seg) // hop
+    if n < 3 or not toks:
+        return []
+    rms = np.sqrt((seg[:n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12)
+    db = 20 * np.log10(rms)
+    speech = db > -33.0
+    # kurze Luecken (<70 ms) schliessen, kurze Peaks (<40 ms) entfernen
+    i = 0
+    while i < n:
+        j = i
+        while j < n and speech[j] == speech[i]:
+            j += 1
+        if (not speech[i]) and j - i < 7 and i > 0 and j < n:
+            speech[i:j] = True
+        i = j
+    ivs = []
+    i = 0
+    while i < n:
+        if speech[i]:
+            j = i
+            while j < n and speech[j]:
+                j += 1
+            if j - i >= 4:
+                ivs.append([i * 0.01, j * 0.01])
+            i = j
+        else:
+            i += 1
+    if not ivs:
+        return []
+    ivs[0][0] = 0.0                                # Zeile beginnt am Zeilenanfang
+    ivs[-1][1] = max(ivs[-1][1], (e - s) - 0.02)
+    # Sprech-Bloecke: Luecken < 0,12 s schliessen -> echte Pausen trennen die Bloecke
+    ch = [list(ivs[0])]
+    for a_, b_ in ivs[1:]:
+        if a_ - ch[-1][1] < 0.12:
+            ch[-1][1] = b_
+        else:
+            ch.append([a_, b_])
+    if skip_first and len(ch) >= 2 and ch[0][1] - ch[0][0] < 1.0:
+        ch = ch[1:]                                    # Seufzer/Lacher am Zeilenanfang: kein Wort
+    D = sum(b_ - a_ for a_, b_ in ch)
+    w = np.array([_spoken_len(t) for t in toks], dtype=float)
+    W = w.sum()
+    cw = np.concatenate([[0.0], np.cumsum(w)])
+    nT, nC = len(toks), len(ch)
+    INF = 1e9
+    dp = np.full((nC + 1, nT + 1), INF); bk = np.zeros((nC + 1, nT + 1), dtype=int)
+    dp[0][0] = 0.0
+    for k in range(1, nC + 1):
+        dk = (ch[k - 1][1] - ch[k - 1][0]) / D
+        for j in range(nT + 1):
+            for i in range(j + 1):
+                if dp[k - 1][i] >= INF:
+                    continue
+                share = (cw[j] - cw[i]) / W
+                c = dp[k - 1][i] + (share - dk) ** 2 + (0.0004 if i == j else 0.0)
+                if c < dp[k][j]:
+                    dp[k][j] = c; bk[k][j] = i
+    # Rueckweg
+    cuts = [nT]
+    j = nT
+    for k in range(nC, 0, -1):
+        j = bk[k][j]; cuts.append(j)
+    cuts = cuts[::-1]                                   # cuts[k]..cuts[k+1] = Tokens von Block k
+    starts = [0.0] * nT; ends = [0.0] * nT
+    for k in range(nC):
+        i0, i1 = cuts[k], cuts[k + 1]
+        if i1 <= i0:
+            continue
+        ws = w[i0:i1]; cs = np.concatenate([[0.0], np.cumsum(ws)]) / ws.sum()
+        L = ch[k][1] - ch[k][0]
+        for q in range(i1 - i0):
+            starts[i0 + q] = ch[k][0] + cs[q] * L
+            ends[i0 + q] = ch[k][0] + cs[q + 1] * L
+    off = s - a
+    return [(toks[i], max(0.0, starts[i] + off), max(starts[i] + off + 0.05, ends[i] + off)) for i in range(len(toks))]
+
+
 def words_for(tag, spk, path):
     cache = os.path.join(ROOT, "work", f"t{tag}_{spk}_words.json")
     if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(path):
@@ -122,6 +230,10 @@ def main(tag, variant, do_render=True):
                 b = max(min(b, ranges[k + 1][0] - 0.005), e)
             ws = [(max(0.0, ws_ - a), we_ - a) for (_, ws_, we_) in words if ws_ >= s - 0.05 and we_ <= e + 0.05]
             wt = [(wd_, max(0.0, ws_ - a), we_ - a) for (wd_, ws_, we_) in words if ws_ >= s - 0.05 and we_ <= e + 0.05]
+            if not wt:
+                import re as _re
+                wt = energy_wt(audio, s, e, a, ln["cap"], bool(_re.match(r"\s*\[(sighs|laughs)\]", ln["say"])))
+                ws = [(x[1], x[2]) for x in wt]
             ov[ln["id"]] = {"dur": b - a, "w": ws, "wt": wt, "src": [a, b, spk]}
     json.dump(ov, open(os.path.join(d, f"timing{suf}.json"), "w"), indent=1)
     # Timeline mit echten Dauern, Audio-Spur bauen

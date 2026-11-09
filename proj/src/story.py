@@ -658,7 +658,7 @@ def tag4_t2():
              lines=[
                  L("beamter", "Ich höre, Herr Max.", "BRANDT: ICH HÖRE, HERR MAX."),
                  L("max", "[nervous] Der Account heißt Harry Primee. Buchstabiert: Ha. Iks. Er. Er. Ypsilon. Pe. Er. I. Em. E. E.",
-                   "DER ACCOUNT HEISST *HARRY PRIMEE.* BUCHSTABIERT: *H-X-R-R-Y-P-R-I-M-E-E.*"),
+                   "DER ACCOUNT HEISST *HARRY PRIMEE.* BUCHSTABIERT: *H X R R Y P R I M E E.*"),
                  L("max", "Und das hier ist die Nachricht. [whispers] Er droht meiner Mutter.",
                    "UND DAS HIER IST DIE *NACHRICHT.* ER DROHT MEINER *MUTTER.*"),
                  L("beamter", "Das hätten Sie mir sofort zeigen müssen.", "BRANDT: DAS HÄTTEN SIE MIR *SOFORT* ZEIGEN MÜSSEN."),
