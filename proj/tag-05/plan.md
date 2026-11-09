@@ -10,13 +10,13 @@
 - Teil 1: über 50.000 Aufrufe. Teil 2: ca. 2.000 Aufrufe (läuft noch).
 - Follower: knapp 3.000 (zuletzt Gesamtstand 2.750 im Video, ca. 400 dazu). Genaue Zahl liefert der Nutzer.
 - Abstimmung: vermutlich A (Mit Harry Prime schreiben, als Köder für Brandt). Endergebnis noch offen.
-- Hinweis: TT_black spendete 1 € pro Aufruf für Teil 1, gezählt wurden 41.000. Bei über 50.000 Aufrufen gibt es eine Nachzahlung (ca. +9.000 € oder mehr). Das ist ein guter kurzer Moment für Tag 5.
+- **Aufrufe bringen kein weiteres Geld.** TT_black wurde mit 41.000 Aufrufen abgerechnet, spätere Aufrufe (auch die 50.000+) werden nicht nachgezahlt. Keine Nachzahlungs-Szene in Tag 5.
 
 ## Aufbau (Ziel 140 s, ca. 320 gesprochene Wörter)
 | # | Zeit | Inhalt |
 |---|---|---|
 | 1 | 0–14 s | **Rückblick**: "Bisher": Zettel, 100 Tage, 3 Bitcoin-Spende (HxrryPrime), Verhör, Name gesagt, Bitcoin weg, Harry: "Das war nur der Anfang." |
-| 2 | 14–28 s | Abstimmung A + kurze Abrechnung (nur Karte, Summe sagen, keine langen Zahlen aufsagen) + TT_black-Nachzahlung |
+| 2 | 14–28 s | Abstimmung A + kurze Abrechnung (nur Karte, Summe sagen, keine langen Zahlen aufsagen) |
 | 3 | 28–55 s | Wache/Büro: Brandt erklärt den Köder-Plan. Max tippt, Brandt diktiert, Mama schaut zu |
 | 4 | 55–95 s | **Chat mit Harry Prime** (Hauptszene): Harry will, dass Max beim nächsten Video eine Wallet zeigt. Brandts Diktat wird zur Komödie ("Schreib: alles klar, Chef."). Harry wird misstrauisch |
 | 5 | 95–115 s | Hotel nachts: Mama-Moment, kurz und warm (Mama gibt Max Mut, bevor sie "Auf dich später" einlöst) |
