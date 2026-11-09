@@ -41,3 +41,11 @@ Die Live-Idee bleibt im Plan (Follower-Ziel 4.000). Offen ist die Umsetzung:
 - **Variante 1: Live-Stream als Szene im Video.** Wie alle anderen Szenen gerendert, Live-Geschenke sind Spielgeld im Konto-Spiel. Kein Aufwand außerhalb der Pipeline, kein Risiko.
 - **Variante 2: Echter angekündigter Stream mit KI-Max.** Zuschauer schreiben/spenden live, Max antwortet. Das Event kann Follower treiben und wäre ein echtes Highlight. Aber: Die Serien-Spenden sind bisher ein reines Kommentar-Spiel (kein echtes Geld, siehe Serien-Bibel). Echte TikTok-Live-Geschenke wären echtes Geld und müssten klar von den Spiel-Euros im Konto getrennt werden.
 - Mögliche Mischung: Folge zeigt den Live-Stream im Video, parallel gibt es zur Folge einen echten Live-Event ohne Spielgeld-Verrechnung.
+
+## Harry-Prime-Bogen (Vorschlag)
+- **Tag 5:** Köder-Chat unter Polizeiaufsicht. Harry will eine Wallet im nächsten Video sehen. Twist: Er weiß, wo die Streife steht. Ein Maulwurf bei der Polizei.
+- **Tag 6:** Entweder A: Live-Falle ab 4.000 Followern (Harry im Chat, Brandt verfolgt die Spur, der Maulwurf warnt ihn, Harry entkommt) oder B: Treffen allein (Max findet nur ein Handy und einen Zettel, Harry schickt einen Boten).
+- **Tag 7:** Maulwurf-Suche. Konto wird vorübergehend eingefroren (Geldwäscheverdacht), Spannung, weniger Geld.
+- **Tag 8–9:** Spuren führen zu "Marvin Millionär" (Online-Coach, Serienfigur). Harry Prime war nur ein Account.
+- **Tag 10 (Zwischenfinale Akt 1):** Marvin/Harry wird mit Max' Hilfe gestellt. Max bekommt eine Hinweisgeber-Prämie, Konto wieder frei, Brandt wird wiederkehrender Verbündeter. Rauswurf fällt.
+- **Später (Akt 3, Tag 51–85):** "Prime" war ein Netzwerk. Ein neuer Fake-Spender taucht auf und will eine Gegenleistung (passt zur Serien-Bibel).
