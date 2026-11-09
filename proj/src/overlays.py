@@ -189,9 +189,10 @@ def card_video(o):
 
 def card_stamp(o):
     def mk():
-        c = Cv(620, 240)
-        c.rect(14, 14, 606, 226, (255, 255, 255, 40), r=24, ow=14, oc=(230, 40, 60, 255))
-        c.text((310, 124), o["text"], 130, (230, 40, 60, 255))
+        wd = max(620, len(o["text"]) * 64 + 80)
+        c = Cv(wd, 240)
+        c.rect(14, 14, wd - 14, 226, (255, 255, 255, 40), r=24, ow=14, oc=(230, 40, 60, 255))
+        c.text((wd / 2, 124), o["text"], min(130, int((wd - 100) / max(1, len(o["text"])) / 0.68)), (230, 40, 60, 255))
         return c.out().rotate(12, resample=Image.BICUBIC, expand=True)
     return cached(("stamp", id(o)), mk)
 
@@ -241,11 +242,37 @@ def card_sticker(o):
     return cached(("stk", id(o)), mk)
 
 
+def card_goal(o, blink):
+    """Follower-Ziel: Fortschrittsbalken bis zur Live-Freischaltung."""
+    cur, goal = o["cur"], o["goal"]
+    def mk():
+        c = Cv(940, 520)
+        edge = GOLD if blink else (255, 255, 255)
+        c.rect(10, 10, 930, 510, (20, 14, 52, 250), r=46, ow=11, oc=edge)
+        c.text((470, 76), "FOLLOWER-ZIEL", 56, GOLD, ow=5)
+        c.rect(50, 140, 890, 230, (45, 36, 92, 255), r=30, ow=8)
+        prog = max(0.02, min(1.0, cur / goal))
+        c.rect(58, 148, 58 + 824 * prog, 222, (110, 200, 255, 255), r=26)
+        c.text((470, 185), f"{cur:,} / {goal:,}".replace(",", "."), 52, WHITE, ow=6)
+        c.rect(50, 270, 890, 410, (30, 140, 80, 255) if blink else (24, 110, 66, 255), r=30, ow=8)
+        c.text((470, 312), "BEI 4.000: LIVE-STREAM", 50, WHITE, ow=6)
+        c.text((470, 370), "LIVE-GESCHENKE = SPENDEN", 40, (220, 255, 230, 255), ow=5)
+        c.text((470, 455), f"NOCH {goal - cur:,} FOLLOWER".replace(",", "."), 54, GOLD, ow=6)
+        return c.out()
+    return cached(("goal", id(o), blink), mk)
+
+
 def card_rule(o, n=2):
     def mk():
-        c = Cv(940, 600)
-        c.rect(10, 10, 930, 590, (20, 14, 52, 250), r=46, ow=11, oc=GOLD)
+        sh3 = bool(o.get("share"))
+        c = Cv(940, 830 if sh3 else 600)
+        c.rect(10, 10, 930, 820 if sh3 else 590, (20, 14, 52, 250), r=46, ow=11, oc=GOLD)
         c.text((470, 78), o.get("title", "AB JETZT"), 56, GOLD, ow=5)
+        if sh3 and n >= 3:
+            c.rect(40, 610, 900, 810, (45, 36, 92, 255), r=30, ow=8)
+            c.poly([(110, 760), (150, 700), (150, 730), (210, 730), (210, 790), (150, 790), (150, 820)], (110, 255, 160, 255), ow=6)
+            c.text((270, 710), "1 SHARE", 70, WHITE, anchor="lm", ow=6)
+            c.text((870, 710), "= 2 €", 70, (110, 255, 160, 255), anchor="rm", ow=6)
         # Herz
         if n >= 1:
             c.rect(40, 150, 900, 350, (45, 36, 92, 255), r=30, ow=8)
@@ -259,7 +286,7 @@ def card_rule(o, n=2):
             c.text((270, 480), "1 FOLLOWER", 48, WHITE, anchor="lm", ow=5)
             c.text((870, 480), "= 5 €", 70, GOLD, anchor="rm", ow=6)
         return c.out()
-    return cached(("rule", o.get("title"), n), mk)
+    return cached(("rule", o.get("title"), n, bool(o.get("share"))), mk)
 
 
 def card_donate(o, n=3):
@@ -403,7 +430,7 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
             pasteo(base, card_choice(o, "a"), 540, 780, ease_back((el - 0.25) / 0.3), 1.0)
         if el > 0.65:
             pasteo(base, card_choice(o, "b"), 540, 1250, ease_back((el - 0.65) / 0.3), 1.0)
-        if el > 1.2:
+        if el > 1.2 and o.get("footer", "full") != "none":
             pulse = 1 + 0.03 * math.sin(el * 5)
             c = Cv(960, 120)
             c.rect(10, 10, 950, 110, WHITE + (255,), r=50, ow=8)
@@ -412,9 +439,10 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
             c2 = Cv(860, 90)
             c2.text((430, 45), f"FOLGE {o['next']}: IHR ENTSCHEIDET", 42, GOLD, ow=6)
             pasteo(base, c2.out(), 540, 1690, 1.0, 1.0)
-            c3 = Cv(960, 80)
-            c3.text((480, 40), "1 LIKE = 1 €   ·   1 FOLLOWER = 5 €", 38, WHITE, ow=6)
-            pasteo(base, c3.out(), 540, 1790, 1.0, 1.0)
+            if o.get("footer", "full") == "full":
+                c3 = Cv(960, 80)
+                c3.text((480, 40), "1 LIKE = 1 €  ·  1 FOLLOWER = 5 €  ·  1 SHARE = 2 €" if o.get("share") else "1 LIKE = 1 €   ·   1 FOLLOWER = 5 €", 34 if o.get("share") else 38, WHITE, ow=6)
+                pasteo(base, c3.out(), 540, 1790, 1.0, 1.0)
     elif k == "watch":
         pasteo(base, card_watch(o), 250, 640, pop, fade)
     elif k == "course":
@@ -430,8 +458,10 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
     elif k == "koffer":
         pasteo(base, card_koffer(o), 830, 1500, pop, 1.0)
     elif k == "rule":
-        n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else 2
-        pasteo(base, card_rule(o, n_r), 540, 700, pop, fade)
+        n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else (3 if o.get("share") else 2)
+        pasteo(base, card_rule(o, n_r), 540, 705 if o.get("share") else 700, pop * (0.9 if o.get("share") else 1.0), fade)
+    elif k == "goal":
+        pasteo(base, card_goal(o, int(lt * 2.5) % 2 == 0), 540, 760, pop, fade)
     elif k == "donate":
         n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else 4
         if n_r >= 1:

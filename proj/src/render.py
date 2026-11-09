@@ -37,7 +37,7 @@ def build_caps(ep):
 
 def draw_caption(img, chunk, who, y):
     d = ImageDraw.Draw(img)
-    col = {"max": WHITE, "mama": PINK}.get(who, CYAN)
+    col = {"max": WHITE, "mama": PINK, "harry": RED}.get(who, CYAN)
     size = 78
     while True:
         f = font("blk", size)
@@ -197,6 +197,7 @@ def render_frame(ep, caps, t):
                     d_.text((px, py), "€", font=font("blk", 15), fill=OUT, anchor="mm")
     # Untertitel
     cap_y = 1130 if (ch and ch.get("scale", 1) < 0.7) else 1450
+    cap_y = sh.get("cap_y", cap_y)
     if not ch:
         cap_y = 1800 if sh["lines"] else cap_y
     for (a, b, w, chunk) in caps:

@@ -315,7 +315,65 @@ def fg_verhoer():
     return c.out()
 
 
-BGS = {"verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
+def bg_auto():
+    """Polizeiauto (Rueckbank-Blick): dunkler Innenraum, Seitenfenster mit Nachtstrasse, Blaulicht-Schein."""
+    c = Cv(W, H)
+    c.rect(0, 0, W, H, (30, 34, 46, 255))
+    vgrad(c, 0, H, (26, 30, 42), (46, 50, 66))
+    # Fenster mit Nachtstadt
+    c.rect(90, 330, 990, 1010, (14, 20, 44, 255), r=30, ow=12)
+    for (x, w, h) in ((110, 140, 380), (270, 120, 520), (400, 170, 340), (590, 130, 560), (740, 160, 420), (910, 70, 300)):
+        c.rect(x, 1000 - h, x + w, 1000, (24, 30, 64, 255))
+        for yy in range(1000 - h + 30, 980, 70):
+            for xx in range(x + 18, x + w - 18, 40):
+                if (xx * 7 + yy) % 5:
+                    c.rect(xx, yy, xx + 16, yy + 26, (255, 214, 120, 255))
+    _alpha_poly(c, [(90, 330), (990, 330), (990, 1010), (90, 1010)], (40, 90, 255, 55))
+    _alpha_poly(c, [(90, 330), (400, 330), (90, 700)], (255, 255, 255, 30))
+    c.rect(90, 330, 990, 1010, None, r=30, ow=12)
+    # Gitter / Trennscheibe
+    for x in range(120, 990, 90):
+        c.line([(x, 1010), (x, 1180)], 7, (80, 88, 106, 255), cap=False)
+    c.rect(60, 1160, 1020, 1196, (80, 88, 106, 255), ow=7)
+    # Sitzbank
+    c.rect(0, 1560, W, H, (46, 52, 72, 255))
+    c.rect(0, 1546, W, 1572, OUT)
+    return c.out().convert("RGB")
+
+
+def bg_hotel():
+    """Hotelzimmer bei Nacht: Bett, Nachttischlampe, Fenster mit Mond."""
+    c = Cv(W, H)
+    c.rect(0, 0, W, H, (60, 52, 96, 255))
+    vgrad(c, 0, 1560, (52, 46, 90), (84, 70, 118))
+    for x in range(0, W, 110):
+        c.rect(x, 280, x + 12, 1560, (66, 58, 106, 255))
+    c.rect(0, 1560, W, H, (96, 70, 62, 255))
+    c.rect(0, 1546, W, 1572, OUT)
+    # Fenster
+    c.rect(150, 360, 520, 880, (12, 18, 44, 255), r=14, ow=12)
+    c.ell(400, 520, 46, 46, (255, 240, 170, 255))
+    for (x, y) in ((230, 460), (300, 640), (460, 700), (250, 780)):
+        c.ell(x, y, 5, 5, (255, 255, 255, 255))
+    c.line([(335, 360), (335, 880)], 8, OUT, cap=False); c.line([(150, 620), (520, 620)], 8, OUT, cap=False)
+    # Vorhang
+    c.poly([(120, 340), (200, 340), (190, 900), (110, 900)], (150, 60, 90, 255), ow=7)
+    c.poly([(480, 340), (560, 340), (570, 900), (490, 900)], (150, 60, 90, 255), ow=7)
+    # Bild
+    c.rect(700, 400, 940, 560, (230, 190, 110, 255), r=8, ow=9)
+    c.rect(720, 420, 920, 540, (110, 170, 200, 255))
+    # Bett
+    c.rect(560, 1180, 1100, 1550, (210, 214, 232, 255), r=24, ow=10)
+    c.rect(560, 1180, 1100, 1260, (150, 90, 130, 255), r=24, ow=10)
+    c.rect(600, 1230, 780, 1330, (255, 255, 255, 255), r=30, ow=8)
+    # Nachttisch + Lampe
+    c.rect(40, 1400, 300, 1560, (150, 98, 60, 255), r=8, ow=9)
+    c.poly([(110, 1400), (230, 1400), (205, 1280), (135, 1280)], (255, 214, 110, 255), ow=8)
+    _alpha_poly(c, [(135, 1290), (205, 1290), (330, 1560), (10, 1560)], (255, 230, 160, 40))
+    return c.out().convert("RGB")
+
+
+BGS = {"auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
 _bgc = {}
 _fgc = {}
 

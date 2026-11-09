@@ -244,8 +244,16 @@ def baduum(_):
     return out
 
 
+def crackle(_):
+    out = np.zeros(int(0.5 * SR))
+    for t in (0.0, 0.18):
+        place(out, hp_fast(noise(0.08, 0.001, 0.03), 1500), t, 0.8)
+    return out
+
+
 # Schluesselwort -> (funktion, gain)
 LIB = [
+    ("Funk-Knacken", crackle, 0.5),
     ("Schallplatten", scratch_drop, 0.9), ("Stinger", stinger, 0.5), ("Papier", slap, 0.7),
     ("Tür knallt", lambda _: door(0.5), 0.8), ("Tür fliegt auf", lambda _: door(1.0), 0.9), ("Haustür", lambda _: door(0.9), 0.8),
     ("Taschenrechner", calc, 0.6), ("Posaunen", wah, 0.55), ("Jingle, triumphal", tada, 0.6),
@@ -478,6 +486,8 @@ def events(ep):
                 ev.append((t, o.get("snd", "pop"), 1.0))
             elif k in ("watch", "course"):
                 ev.append((t, "pop", 1.0))
+            elif k == "goal":
+                ev.append((t, "whoosh", 0.9)); ev.append((t + 0.35, "coin", 1.0))
             elif k == "stamp":
                 ev.append((t, "impact", 0.9))
             elif k == "konto_pop":

@@ -42,6 +42,35 @@ def room_fx(seg, wet=0.22, cutoff=3200.0, gain=0.82):
     return (out * gain).astype(np.float32)
 
 
+def radio_fx(seg):
+    """Funk-Klang: Bandpass 450-3200 Hz, leichte Uebersteuerung, Rauschen, Knack am Anfang/Ende."""
+    n = len(seg) + int(0.4 * SR)
+    x = np.zeros(n, dtype=np.float32); x[int(0.12 * SR):int(0.12 * SR) + len(seg)] = seg
+    F = np.fft.rfft(x); fr = np.fft.rfftfreq(n, 1 / SR)
+    F[(fr < 450) | (fr > 3200)] = 0
+    y = np.fft.irfft(F, n)
+    y = np.tanh(y * 2.4) * 0.6
+    rng = np.random.default_rng(3)
+    hiss = rng.standard_normal(n) * 0.012
+    y = y + hiss
+    for t0 in (0.05, 0.12 + len(seg) / SR + 0.03):
+        i = int(t0 * SR); m = min(int(0.035 * SR), n - i)
+        if m > 0:
+            y[i:i + m] += rng.standard_normal(m) * 0.25 * np.linspace(1, 0, m)
+    return y.astype(np.float32)
+
+
+def harry_src(path):
+    """Harry Prime: tiefer (Pitch -16 %, gleiche Dauer), dumpf, leichtes Echo."""
+    ff = render.ffmpeg_exe()
+    out = os.path.join(ROOT, "work", "harry_fx.wav")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    subprocess.run([ff, "-y", "-i", path, "-af",
+                    "aresample=44100,asetrate=37044,aresample=44100,atempo=1.1905,lowpass=f=4200,aecho=0.8:0.6:45|90:0.3|0.2",
+                    "-ac", "1", out], capture_output=True)
+    return load_audio(out)
+
+
 def words_for(tag, spk, path):
     cache = os.path.join(ROOT, "work", f"t{tag}_{spk}_words.json")
     if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(path):
@@ -68,6 +97,8 @@ def words_for(tag, spk, path):
 
 def main(tag, variant, do_render=True):
     d = os.path.join(ROOT, f"tag-{tag:02d}", "audio")
+    if variant not in ("A", "B"):
+        d = os.path.join(d, variant)            # z.B. tag-04/audio/T2/ (Teil 2)
     suf = f"-{variant}" if tag > 1 else ""
     align = json.load(open(os.path.join(d, f"align{suf}.json"), encoding="utf-8"))
     ep = timeline.build(tag, variant)
@@ -97,7 +128,7 @@ def main(tag, variant, do_render=True):
     ep = timeline.build(tag, variant, ov)
     total = int(ep["total"] * SR) + SR
     track = np.zeros(total, dtype=np.float32)
-    srcs = {spk: load_audio(os.path.join(d, f"{spk}.mp3")) for spk in align}
+    srcs = {spk: (harry_src(os.path.join(d, f"{spk}.mp3")) if spk == "harry" else load_audio(os.path.join(d, f"{spk}.mp3"))) for spk in align}
     for sh in ep["shots"]:
         for ln in sh["lines"]:
             if ln.get("src"):
@@ -105,6 +136,8 @@ def main(tag, variant, do_render=True):
                 seg = srcs[spk][int(a * SR):int(b * SR)].copy()
                 if spk == "mama":
                     seg = room_fx(seg)
+                elif spk == "leitstelle" or ln.get("fx") == "radio":
+                    seg = radio_fx(seg)
                 n = int(0.015 * SR)
                 seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n)
                 st = int((sh["t0"] + ln["t0"]) * SR)
