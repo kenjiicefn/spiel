@@ -1,38 +1,43 @@
-# Tag 4 – Teil 2: "Der Name" (Plan, noch nichts gerendert)
+# Tag 4 – Teil 2: "Der Name" (Plan v2, nichts gerendert)
 
-Stand: Teil 1 ist raus (40.000 Aufrufe nach 6 h, 4.000 Likes, knapp 900 neue Follower). Die Community wählt **A: Namen sagen** (Risiko für Mama, Max steht sauber da). Prozente und Endzahlen trägt der Nutzer am Ende nach.
+Stand: Teil 1 ist raus (40.000 Aufrufe nach 6 h, 4.000 Likes, knapp 900 neue Follower). Die Community wählt **A: Namen sagen**. Entscheidungen des Nutzers: Hauptkommissar **Brandt** (der Beamte), **Mama ist im Verhörraum dabei**, **Beschlagnahme der Bitcoin kommt jetzt**, Zahlen werden am Ende eingesetzt. Das Ende-A/B bekommt zwei **aktive** Optionen (kein "Account pausieren"), dazu kommt ein **Follower-Ziel bei 4.000**.
 
-## Leitidee
-Max bricht sein Schweigen, und genau das setzt Harry Prime in Bewegung. Teil 2 löst das Verhör auf, zieht den Bitcoin ab, bringt Mama in den Raum und endet mit einem neuen Twist von Harry Prime. Danach wieder A/B (Folge 5).
-
-HUD bleibt **Tag 4 von 100** (gleicher Tag, Fortsetzung). Länge Ziel: 140–150 s wie Teil 1.
+HUD: **Tag 4 von 100** (gleicher Tag). Länge 140–150 s.
 
 ## Ablauf (Shots)
 | # | Zeit ca. | Ort | Inhalt |
 |---|---|---|---|
-| 1 | 0–10 s | dunkel | Umfrage-Karte: A Namen sagen (Prozente später) GEWONNEN. Max flüstert: "Ihr habt entschieden. Tut mir leid, Mama." Schnitt in den Verhörraum. |
-| 2 | 10–40 s | Verhörraum | Max sagt den Account-Namen (HxrryPrimee, buchstabiert), zeigt dem Beamten die Nachricht auf dem Handy. Beamter, kalt: "Das hätten Sie mir sofort zeigen müssen." Lange Pause, Tippen. Beamter: "Den Account kennen wir." |
-| 3 | 40–60 s | Verhörraum | Reveal: Die Bitcoin stammen aus einem Betrug, Harry Prime hat die Wallet als "Spende" über Max' Account gewaschen. **Beschlagnahme:** Konto-Pop −136.202 €, Konto sackt ab. Max schreit "MEINE MILLIONEN!". Beamter: "Das waren nie Ihre." |
-| 4 | 60–85 s | Verhörraum + Tür | Mama stürmt rein (nur Stimme/Silhouette in der Tür, Nebenraum-Klang): "Was wollen Sie von meinem Kind?!" Beamter erklärt trocken die Drohung. Mama wird still, dann: "Wer droht meinem Sohn?" Kippt von Wut auf Max zu Wut auf Harry Prime. Rauswurf-Balken fällt. |
-| 5 | 85–105 s | Verhörraum | **Schutz:** Streifenwagen vor dem Haus, Polizei liest im Account mit (Max darf weiter posten, "wir lesen mit"), Ersatz-Handy statt dem neuen (Beweismittel, Gag: "Mein neues Handy!"), Mama + Max schlafen eine Nacht im Hotel. |
-| 6 | 105–125 s | Flur / Polizeiauto | Handy an: **Abrechnung** (4.000 Likes × 1 € + ca. 900 Follower × 5 € = +8.500 €), **Top-Kommentar tt-black: "Ich spende 1 € pro Aufruf"** → Aufrufe × 1 €. "Danke für die Aufrufe. Ich hab nicht gedacht, dass das so abgeht." Mama: "Du freust dich über Likes, während jemand uns droht?" |
-| 7 | 125–140 s | Hotelzimmer, Nacht | Handy summt. Neue Nachricht von Harry Prime (Twist, siehe unten). Max erstarrt. |
-| 8 | 140–150 s | Karte | A/B-Karte Folge 5 + Ansage Teil 3 / Likes-Ziel. |
+| 1 | 0–10 s | dunkel | Umfrage-Karte: A Namen sagen GEWONNEN (Prozente später). Max: "Ihr habt entschieden. Tut mir leid, Mama." |
+| 2 | 10–35 s | Verhörraum | Max sagt den Account-Namen (HxrryPrimee, buchstabiert) und zeigt die Nachricht. Brandt, kalt: "Das hätten Sie mir sofort zeigen müssen." Pause, Tippen: "Den Account kennen wir." Max: "Wie war Ihr Name nochmal?" – "Brandt. Hauptkommissar." |
+| 3 | 35–50 s | Verhörraum | **Funkspruch** (Rauschen, Brandt hebt Funkgerät): "Streife zwölf, Haus der Familie sichern. Niemand rein, niemand raus." Damit ist erklärt, warum später ein Streifenwagen am Haus steht, während alle noch auf der Wache sind. |
+| 4 | 50–65 s | Verhörraum | Reveal: Die Bitcoin stammen aus einem Betrug, Harry Prime hat die Wallet über Max gewaschen. **Beschlagnahme:** Stempel "BESCHLAGNAHMT", Konto-Pop −136.202 €. Max: "MEINE MILLIONEN!" Brandt: "Das waren nie Ihre." |
+| 5 | 65–90 s | Verhörraum + Tür | Mama stürmt rein (Silhouette in der Tür, Nebenraum-Klang): "Was wollen Sie von meinem Kind?!" Brandt erklärt die Drohung. Mama wird still: "Wer droht meinem Sohn?" Wut kippt von Max auf Harry Prime. Rauswurf-Balken fällt. |
+| 6 | 90–105 s | Verhörraum | **Schutz:** Brandt: "Das Haus wird heute durchsucht. Sie schlafen woanders." Max und Mama kommen in ein Hotel mit Polizeibewachung. Ersatz-Handy für Max (das neue ist Beweismittel, Gag: "Mein neues Handy!"). Die Polizei liest im Account mit. |
+| 7 | 105–125 s | Polizeiauto / Flur | Handy an: **Abrechnung** (4.000 Likes × 1 € + ca. 900 Follower × 5 €), **Top-Kommentar tt-black: 1 € pro Aufruf**. Max: "Danke für die Aufrufe. Ich hab nicht gedacht, dass das so abgeht." Mama: "Du freust dich über Likes, während jemand uns droht?" Dann **Follower-Ziel-Karte** (siehe unten). |
+| 8 | 125–140 s | Hotelzimmer, Nacht | Max' Handy summt. Harry Prime schreibt (Twist). Max erstarrt. |
+| 9 | 140–150 s | Karte | A/B-Karte Folge 5 + Ansage Teil 3. |
 
-## Twist von Harry Prime (Empfehlung)
-Harry Prime schreibt: **"Danke, Max. Genau das wollte ich. Jetzt jagt die Polizei den Falschen. Das war nur der Anfang."**
-Bedeutung: Er hat Max gezielt benutzt, damit sein Name fällt und die Polizei auf eine falsche Spur kommt. Der Name war der Köder, das Schweigen die Falle. Das hält die Serie offen und macht A (Namen sagen) nicht zum Fehler, sondern zur Eskalation.
+## Wie die Streife logisch vor das Haus kommt
+Brandt gibt den Auftrag per Funk, **während** das Verhör läuft (Shot 3). Die Streife ist schon vor Ort, bevor Max und Mama von der Wache losfahren. Auf dem Rückweg im Polizeiauto sehen sie sie kurz am Haus vorbeifahren, dann geht es ins Hotel. Das Haus wird durchsucht (Spurensicherung), deshalb dürfen sie nicht hinein.
 
-Alternative: Harry Prime meldet sich mit Mama-Foto vor der Haustür (härter, weniger Comic).
+## Follower-Ziel: 4.000 Follower = LIVE-STREAM
+**Karte nach der Abrechnung:** "FOLLOWER-ZIEL: [aktuell] / 4.000 → LIVE-STREAM FREIGESCHALTET"
 
-## A/B am Ende (Folge 5)
-- **A: Mit Harry Prime schreiben (Köder für die Polizei).** Bringt Belohnung und Content, Risiko für Mama bleibt.
-- **B: Handy abgeben, Account pausieren.** Mama ist sicher, aber keine Likes und kein Geld für Folge 5.
+**Warum nützlich für Max:** Im Live können Zuschauer **Live-Geschenke** schicken (1 Geschenk-€ = 1 € aufs Konto). Das ist seine schnellste Einnahmequelle auf dem Weg zur Million, unabhängig von Likes und einzelnen Spendern. Gleichzeitig will Brandt das Live später nutzen, um Harry Prime aus der Reserve zu locken. Max rechnet es im Video vor: "4.000 Follower. Dann kann ich live gehen. Live-Geschenke. Das ist kein Gehalt mehr, das ist ein Gehaltssprung."
 
-Empfehlung: genau diese zwei, weil A wieder die spannendere Folge liefert.
+**Plot-Verknüpfung:** Ab 4.000 Followern kann in einer späteren Folge der erste Live-Stream stattfinden, in dem Harry Prime im Chat auftaucht. Das Follower-Ziel ersetzt nicht die Regel 1 Follower = 5 €, es kommt oben drauf.
+**HUD-Idee:** kleine Follower-Leiste neben dem Konto (nur als Overlay-Karte, nicht dauerhaft), damit die Zuschauer jedes Mal sehen, wie nah das Ziel ist.
 
-## Geld und Rauswurf (Rechnung, Zahlen als Platzhalter)
-Konto am Ende von Teil 1: **157.028,47 €** (mit den neuen Zahlen und dem Bitcoin).
+## Twist von Harry Prime (Nachricht im Hotel)
+**"Danke, Max. Genau das wollte ich. Jetzt jagt die Polizei den Falschen. Das war nur der Anfang."**
+Der Name war der Köder: Harry Prime hat Max benutzt, damit die Polizei auf eine falsche Spur kommt.
+
+## A/B am Ende (Folge 5), beide aktiv
+- **A (leise): Mit Harry Prime schreiben, als Köder für Brandt.** Brandt diktiert die Antworten, Max chattet unter Polizeiaufsicht. Sicher, bringt eine Hinweisgeber-Prämie, aber Max darf nicht öffentlich darüber reden (weniger Content).
+- **B (laut): Harry Prime öffentlich outen, per Video an alle Follower.** Gegen Brandts Rat. Geht viral (Follower-Schub Richtung 4.000, mehr Likes und Spenden), aber Harry Prime reagiert direkt, das Risiko für Mama steigt, der Rauswurf-Balken steigt.
+
+## Geld und Rauswurf (Zahlen als Platzhalter)
+Konto am Ende von Teil 1: **157.028,47 €**.
 
 | Schritt | Betrag | Konto danach |
 |---|---|---|
@@ -40,18 +45,17 @@ Konto am Ende von Teil 1: **157.028,47 €** (mit den neuen Zahlen und dem Bitco
 | Abrechnung (4.000 Likes + 900 Follower × 5 €) | +8.500 € | 29.326,47 € |
 | Spende tt-black (40.000+ Aufrufe × 1 €) | +40.000 € (finale Zahl später) | ca. 69.326 € |
 
-Shares (je 2 €) kommen dazu, sobald du die Zahl hast. Rauswurf-Balken: Start 80 %, Mama kommt rein (80 → 90 %), dann Wut auf Harry statt auf Max (90 → 55 %).
+Shares (je 2 €) kommen dazu, sobald die Zahl da ist. Rauswurf: Start 80 %, Mama kommt rein 90 %, Wut auf Harry statt auf Max: ca. 55 %.
 
-Hinweis: In der Übergabe steht als Endstand Teil 1 **17.052,47 €** (Bitcoin schon abgezogen). Im gerenderten Teil 1 steht aber noch 157.028,47 € im HUD. Teil 2 muss die Beschlagnahme deshalb sichtbar zeigen (−136.202 €).
+Hinweis: In der Übergabe stand als Endstand Teil 1 ein Konto von 17.052,47 € (Bitcoin schon abgezogen). Im gerenderten Teil 1 steht aber 157.028,47 € im HUD, deshalb zeigt Teil 2 die Beschlagnahme.
 
 ## Neue Elemente / Aufwand
-- Stimmen: **Max, Beamter, Mama** (Mama neu in Tag 4, Nebenraum-Klang gibt es schon).
-- Overlays: vorhandene (Poll, Math, Chat, Sticker, Stempel, Konto-Pop, mama_door). Neu: Stempelkarte "BESCHLAGNAHMT", Hotelzimmer-Hintergrund, Streifenwagen (Blaulicht).
+- Stimmen: Max, Brandt (gleiche Beamter-Stimme), Mama (Nebenraum-Klang vorhanden), dazu Funkgerät-Effekt für den Funkspruch.
+- Overlays: vorhandene (Poll, Math, Chat, Sticker, Stempel, Konto-Pop, mama_door). Neu: Stempel "BESCHLAGNAHMT", Follower-Ziel-Karte, Hotelzimmer, Streifenwagen/Blaulicht.
 - Verhörraum aus Teil 1 wird wiederverwendet.
 
-## Offene Punkte (dein Input)
-1. Twist: Empfehlung oben, oder Mama-Foto-Variante?
-2. Beamter benennen (z. B. "Hauptkommissar Brandt") oder namenlos lassen?
-3. Beschlagnahme jetzt zeigen (Empfehlung) oder erst später?
-4. Schreibweise des Spenders (tt-black) und finale Zahlen (Aufrufe, Likes, Follower, Shares, Prozente A/B).
-5. Mama im Verhörraum (Stimme + Silhouette) oder nur im Flur?
+## Offene Punkte
+1. Aktuelle Follower-Zahl für die Zielkarte (laut `community.json` zuletzt 1.137 plus ca. 900 neue, also etwa 2.040).
+2. Vorname von Brandt? Sonst nur "Hauptkommissar Brandt".
+3. Schreibweise des Spenders (tt-black).
+4. Finale Zahlen (Aufrufe, Likes, Follower, Shares, Prozente A/B).
