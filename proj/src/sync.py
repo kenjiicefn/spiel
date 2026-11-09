@@ -204,6 +204,9 @@ def words_for(tag, spk, path):
 
 
 def main(tag, variant, do_render=True):
+    global PAD_OUT
+    if variant == "T2c":
+        PAD_OUT = 0.11                       # Kurzfassung: knappere Zeilenenden
     d = os.path.join(ROOT, f"tag-{tag:02d}", "audio")
     if variant not in ("A", "B"):
         d = os.path.join(d, variant)            # z.B. tag-04/audio/T2/ (Teil 2)

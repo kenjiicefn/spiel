@@ -23,8 +23,9 @@ def build(tag, variant="A", overrides=None):
     """Liefert Episode mit absoluten Zeiten pro Shot/Zeile."""
     ep = story.get(tag, variant)
     t = 0.0
+    gap, lead = ep.get("gap", GAP), ep.get("lead", LEAD)
     for sh in ep["shots"]:
-        cur = LEAD
+        cur = lead
         for i, ln in enumerate(sh["lines"]):
             ln["id"] = f"{sh['id']}.{i}"
             if overrides and ln["id"] in overrides:
@@ -35,7 +36,7 @@ def build(tag, variant="A", overrides=None):
                 ln["src"] = ov.get("src")
             ln["t0"] = cur
             ln["d"] = line_dur(ln)
-            cur += ln["d"] + GAP
+            cur += ln["d"] + gap
         def res(x):
             if isinstance(x, str):
                 m = re.match(r"l(\d+)(?:#(\d+))?(?:([+-][\d.]+))?$", x)
