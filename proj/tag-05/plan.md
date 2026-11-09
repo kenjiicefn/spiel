@@ -35,3 +35,9 @@ Das Follower-Ziel bekommt so einen echten Zweck: Live nur ab 4.000.
 - Zahlen nur auf Karten zeigen, nicht alle laut aufsagen (Teil 2 hat dadurch ca. 25 s verloren).
 - Maximal 4 Schauplätze, keine langen Zwischen-Erklärungen.
 - Eine Hauptszene (Harry-Chat), der Rest knapp.
+
+## Offene Entscheidung: Live-Stream (Nutzer noch unsicher)
+Die Live-Idee bleibt im Plan (Follower-Ziel 4.000). Offen ist die Umsetzung:
+- **Variante 1: Live-Stream als Szene im Video.** Wie alle anderen Szenen gerendert, Live-Geschenke sind Spielgeld im Konto-Spiel. Kein Aufwand außerhalb der Pipeline, kein Risiko.
+- **Variante 2: Echter angekündigter Stream mit KI-Max.** Zuschauer schreiben/spenden live, Max antwortet. Das Event kann Follower treiben und wäre ein echtes Highlight. Aber: Die Serien-Spenden sind bisher ein reines Kommentar-Spiel (kein echtes Geld, siehe Serien-Bibel). Echte TikTok-Live-Geschenke wären echtes Geld und müssten klar von den Spiel-Euros im Konto getrennt werden.
+- Mögliche Mischung: Folge zeigt den Live-Stream im Video, parallel gibt es zur Folge einen echten Live-Event ohne Spielgeld-Verrechnung.
