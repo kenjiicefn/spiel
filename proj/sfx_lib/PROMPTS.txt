@@ -1,0 +1,19 @@
+SOUND-BIBLIOTHEK FÜR ALLE FOLGEN (einmal erzeugen, ich nutze sie dann überall)
+=============================================================================
+ElevenLabs -> Sound Effects. Jeden Prompt eingeben, besten Vorschlag als MP3 speichern in:
+C:\Users\Home\tiktok story\sfx_lib\<name>.mp3
+
+Gibt es eine Datei, nehme ich sie statt meines eigenen Sounds. Gibt es keine, nehme ich meinen.
+Dauer jeweils kurz halten (Einstellung "Dauer" auf die angegebenen Sekunden).
+
+kaching.mp3   (2 s)   Classic cash register "ka-ching" with bright bell ring and drawer clunk, satisfying, cartoon style, no music
+coin.mp3      (1 s)   Bright cartoon coin collect sound, short rising "bling", video game style
+pop.mp3       (0.5 s) Short bubbly cartoon pop sound, soft and punchy, UI notification pop
+bloop.mp3     (0.5 s) Cute two-tone chat message bubble pop, messenger notification, friendly
+whoosh.mp3    (1 s)   Fast smooth whoosh swipe for a card sliding onto screen, clean, no echo
+swish.mp3     (0.5 s) Very short subtle swipe transition swish
+impact.mp3    (1.5 s) Heavy cinematic title impact hit with deep bass boom and short reverb tail
+bwomp.mp3     (1 s)   Sad cartoon failure sound, descending "bwomp", comedic, trombone-like
+alert.mp3     (0.7 s) Two short warning beeps, game UI alert, urgent but playful
+
+Zusätzlich (optional, einzeln pro Folge): die Prompts in tag-0X/sfx*.txt

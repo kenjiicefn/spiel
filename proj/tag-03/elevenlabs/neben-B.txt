@@ -1,0 +1,4 @@
+# NEBENROLLEN – jede Zeile separat generieren (Zeilen mit # nicht einsprechen lassen)
+
+# Oma: liebevoll, schwerhörig, schenkt gern
+Ach Junge, hier sind fünf Euro. Kauf dir was Schönes.

@@ -1,0 +1,29 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.0  |  Whoosh, Karte fährt ein
+00:01.8  |  Kurzer Trommelwirbel, dann Cymbal
+00:09.7  |  Taschenrechner-Tippen
+00:12.6  |  Jubel kurz
+00:22.6  |  Jingle, freundlich, 'Ta-da!'
+00:38.1  |  Messenger-Pling
+00:43.7  |  Kassen-Klingeln, 'Cha-Ching'
+00:47.5  |  Sirene in der Ferne, sehr kurz, fast unhoerbar
+00:51.7  |  Kassen-Klingeln, 'Cha-Ching' und Jubel
+00:56.6  |  Kreditkarten-Piepen, Kassenton, mehrfach
+01:00.0  |  Unboxing, Karton reißt
+01:03.4  |  Lieferwagen haelt vor dem Haus, Motor aus
+01:10.6  |  Klopfen an der Tür, laut, zweimal
+01:12.9  |  Autotür knallt, kurze Fahrt, Motorgeraeusch
+01:13.2  |  Tür fällt zu, hallender Flur
+01:16.6  |  Stuhl rutscht ueber Boden, Leuchtstoffroehre brummt
+01:29.3  |  Papier wird auf Tisch gelegt
+01:39.7  |  Stift klickt, Notizen
+01:52.2  |  Leises Rauschen, Neonroehre
+01:54.4  |  Handy vibriert auf Metalltisch, Rascheln
+02:01.6  |  Herzschlag, laut, zwei Schläge
+02:09.8  |  Game-Show-Fanfare, kurz
+02:11.8  |  Ticken einer Uhr, leise, bis zum Ende
+02:14.5  |  Jingle, freundlich, 'Ta-da!'
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Comedy-Underscore, Lo-Fi-Beat, Pizzicato-Streicher, leicht nervös, 100 BPM, Loop, ohne Gesang

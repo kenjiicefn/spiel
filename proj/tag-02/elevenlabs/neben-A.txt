@@ -1,0 +1,10 @@
+# NEBENROLLEN – jede Zeile separat generieren (Zeilen mit # nicht einsprechen lassen)
+
+# Hakan (Pfandleiher): ruhiger Mann, trockener Humor
+[laughs] Das ist eine Rolax. Dreißig Euro, mein Freund.
+
+# Hakan (Pfandleiher): ruhiger Mann, trockener Humor
+[laughs] Natürlich. Die Rolax kostet jetzt fünfundneunzig Euro.
+
+# Hakan (Pfandleiher): ruhiger Mann, trockener Humor
+Ja. Und jetzt hat sie Familiengeschichte.

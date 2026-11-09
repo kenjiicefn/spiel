@@ -1,0 +1,4 @@
+pillow
+numpy
+imageio-ffmpeg
+faster-whisper

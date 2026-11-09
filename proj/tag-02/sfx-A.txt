@@ -1,0 +1,23 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.0  |  Whoosh, Karte fährt ein
+00:01.8  |  Kurzer Trommelwirbel, dann Cymbal
+00:08.9  |  Türglocke eines Ladens, 'Ding-Dong'
+00:14.1  |  Stempel-Schlag, laut
+00:17.5  |  Münzen klimpern, kurz, enttäuscht
+00:19.9  |  Haustür fliegt auf
+00:20.3  |  Schritte, schnell, wütend
+00:27.4  |  Taschenrechner-Tippen
+00:31.0  |  Jubel kurz
+00:34.2  |  Jingle, freundlich, 'Ta-da!'
+00:43.9  |  Türglocke eines Ladens, 'Ding-Dong'
+00:53.4  |  Ba-dum-tss, Comedy-Drums
+00:58.0  |  Wecker klingelt, früh am Morgen
+01:00.6  |  Dumpfer Gong, Gerichts-Stimmung
+01:03.2  |  Koffer wird vor die Tür gestellt, Rollen-Quietschen
+01:06.2  |  Grillen zirpen, peinliche Stille
+01:12.7  |  Game-Show-Fanfare, kurz
+01:14.7  |  Ticken einer Uhr, leise, bis zum Ende
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Comedy-Underscore, Lo-Fi-Beat, Pizzicato-Streicher, leicht nervös, 100 BPM, Loop, ohne Gesang

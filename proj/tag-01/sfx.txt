@@ -1,0 +1,22 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.0  |  Schallplatten-Kratzer (record scratch), dann tiefer Bass-Drop mit Hall
+00:00.4  |  Kurzer Comedy-Stinger: panische Streicher, 1 Sekunde
+00:10.1  |  Papier klatscht auf einen Holztisch
+00:19.9  |  Tür knallt weit entfernt, dumpfer Schrei aus dem Flur
+00:25.6  |  Taschenrechner-Tippen, schnell
+00:28.9  |  Trauriges Posaunen-'Wah-wah-wah'
+00:34.8  |  Jingle, triumphal, 'Ta-da!'
+00:39.5  |  Münzen klimpern, Jackpot
+00:47.6  |  Messenger-Pling x4 im Abstand von je 1 Sekunde
+00:53.2  |  Kassen-Klingeln, 'Cha-Ching'
+00:59.7  |  Tür fliegt auf, lauter Knall
+01:04.2  |  Dramatischer Orchester-Hit, dann Stille
+01:11.1  |  Alte Taschenuhr tickt, Glockenspiel-Plink
+01:12.6  |  Werbe-Jingle, übertrieben glitzernd, 'Ding!'
+01:19.8  |  Spannungs-Puls, tiefer Herzschlag, 3 Schläge
+01:24.7  |  Game-Show-Fanfare, kurz
+01:26.7  |  Ticken einer Uhr, leise, bis zum Ende
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Comedy-Underscore, Lo-Fi-Beat, Pizzicato-Streicher, leicht nervös, 100 BPM, Loop, ohne Gesang

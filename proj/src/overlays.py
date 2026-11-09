@@ -1,0 +1,457 @@
+# -*- coding: utf-8 -*-
+"""Einblendungen (Karten, Chat, Umfrage, A/B-Card ...)."""
+import math
+from PIL import Image
+from gfx import *
+
+_c = {}
+
+
+def cached(key, fn):
+    if key not in _c:
+        _c[key] = fn()
+    return _c[key]
+
+
+def ease_back(p):
+    p = max(0.0, min(1.0, p))
+    c1, c3 = 1.70158, 2.70158
+    return 1 + c3 * (p - 1) ** 3 + c1 * (p - 1) ** 2
+
+
+def wrap_lines(txt, maxc):
+    words, out, cur = txt.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 > maxc and cur:
+            out.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+# ------------------------------------------------------------ einzelne Karten (statisch)
+def card_note(o):
+    def mk():
+        c = Cv(620, 520)
+        c.rect(30, 40, 590, 490, (255, 232, 120, 255), r=10, ow=9)
+        c.rect(230, 10, 390, 62, (255, 255, 255, 170), r=4)        # Tesafilm
+        for i, ln in enumerate(o["text"]):
+            last = ln.startswith("–")
+            c.text((310, 120 + i * 68), ln, 46 if not last else 52, (200, 40, 90, 255) if last else (50, 30, 30, 255),
+                   f="bold" if not last else "blk")
+        return c.out().rotate(5, resample=Image.BICUBIC, expand=True)
+    return cached(("note", id(o)), mk)
+
+
+def card_math(o, n):
+    rows = o["rows"]
+    colmap = {"w": WHITE, "g": GREEN, "r": RED}
+
+    def mk():
+        c = Cv(900, 120 * len(rows) + 90)
+        c.rect(10, 10, 890, 120 * len(rows) + 80, (20, 14, 52, 245), r=36, ow=10, oc=GOLD)
+        for i, (txt, col) in enumerate(rows[:n]):
+            sz = 74 if len(txt) < 14 else 58
+            c.text((450, 75 + i * 120), txt, sz, colmap[col], ow=6)
+        return c.out()
+    return cached(("math", id(o), n), mk)
+
+
+def card_chat(o, n):
+    def mk():
+        c = Cv(900, 800)
+        c.rect(10, 10, 890, 790, (240, 245, 250, 255), r=44, ow=10)
+        c.rect(10, 10, 890, 130, (61, 220, 132, 255), r=44, ow=10)
+        c.rect(14, 80, 886, 130, (61, 220, 132, 255))
+        c.text((450, 70), o["title"].upper(), 50, (10, 60, 40, 255))
+        y = 170
+        for i, (who, txt) in enumerate(o["msgs"][:n]):
+            lines = wrap_lines(txt, 26)
+            h = 38 + 52 * len(lines)
+            me = who == "me"
+            x0, x1 = (230, 870) if me else (30, 700)
+            c.rect(x0, y, x1, y + h, (150, 240, 190, 255) if me else (255, 255, 255, 255), r=28, ow=7)
+            for j, ln in enumerate(lines):
+                c.text((x0 + 26, y + 40 + j * 52), ln, 38, OUT, anchor="lm", f="bold")
+            y += h + 24
+        return c.out()
+    return cached(("chat", id(o), n), mk)
+
+
+def card_poll(o, pa, pb, win):
+    def mk():
+        c = Cv(960, 640)
+        c.rect(10, 10, 950, 630, (20, 14, 52, 248), r=40, ow=10, oc=GOLD)
+        c.text((480, 84), "LETZTE FOLGE", 62, GOLD, ow=6)
+        c.text((480, 154), "HABT IHR ENTSCHIEDEN", 42, WHITE, ow=4)
+        for i, (key, pct) in enumerate((("a", pa), ("b", pb))):
+            y = 230 + i * 150
+            lab, real = o[key]
+            col = GREEN if key == "a" else RED
+            isw = win and o["winner"] == key
+            c.rect(40, y, 920, y + 120, (45, 36, 92, 255), r=26, ow=8, oc=GOLD if isw else OUT)
+            w = max(0, int(880 * pct / 100))
+            if w > 30:
+                c.rect(44, y + 4, 44 + w - 8, y + 116, col + (255,), r=22)
+            c.ell(100, y + 60, 36, 36, WHITE, ow=7); c.text((100, y + 62), key.upper(), 40, OUT)
+            c.text((160, y + 62), lab, 40, WHITE, anchor="lm", ow=5)
+            c.text((900, y + 62), f"{int(round(pct))} %", 46, WHITE, anchor="rm", ow=5)
+        c.text((250, 545), o["votes"], 30, (180, 170, 220, 255), f="bold")
+        if win:
+            c.rect(640, 508, 940, 572, GOLD + (255,), r=14, ow=7)
+            c.text((790, 541), "GEWONNEN!", 38, OUT)
+        return c.out()
+    return cached(("poll", id(o), int(pa), int(pb), win), mk)
+
+
+def card_choice(o, which):
+    def mk():
+        if which == "q":
+            c = Cv(960, 230)
+            lines = wrap_lines(o["q"], o.get("qw", 22))
+            for i, ln in enumerate(lines):
+                c.text((480, 115 + (i - (len(lines) - 1) / 2) * 90), ln, 70, WHITE, ow=8)
+            return c.out()
+        title, chips = o[which]
+        col = GREEN if which == "a" else RED
+        coldark = (30, 140, 80) if which == "a" else (170, 30, 50)
+        c = Cv(960, 430)
+        c.rect(12, 12, 948, 418, col + (255,), r=48, ow=10)
+        c.rect(20, 20, 940, 160, tuple(min(255, v + 30) for v in col) + (255,), r=40)
+        c.ell(110, 92, 62, 62, WHITE, ow=8); c.text((110, 96), which.upper(), 76, coldark)
+        c.text((200, 92), title, 52 if len(title) < 22 else 44, WHITE, anchor="lm", ow=6)
+        x, y = 50, 220
+        for ch in chips:
+            tw = len(ch) * 24 + 56
+            if x + tw > 920:
+                x, y = 50, y + 90
+            c.rect(x, y, x + tw, y + 74, (20, 14, 52, 255), r=37, ow=6)
+            c.text((x + tw / 2, y + 38), ch, 36, WHITE, f="blk")
+            x += tw + 18
+        return c.out()
+    return cached(("choice", id(o), which), mk)
+
+
+def card_watch(o):
+    def mk():
+        c = Cv(420, 480)
+        c.rect(10, 10, 410, 470, (20, 14, 52, 245), r=40, ow=9, oc=GOLD)
+        c.text((210, 64), "IDEE A", 44, GREEN, ow=5)
+        c.line([(210, 110), (210, 170)], 8, GOLD)
+        c.ell(210, 270, 100, 100, GOLD, ow=10); c.ell(210, 270, 80, 80, (255, 250, 230, 255), ow=6)
+        for k in range(12):
+            a = k * math.pi / 6
+            c.line([(210 + 66 * math.sin(a), 270 - 66 * math.cos(a)), (210 + 74 * math.sin(a), 270 - 74 * math.cos(a))], 5, OUT)
+        c.line([(210, 270), (210, 218)], 8, OUT); c.line([(210, 270), (246, 282)], 8, OUT)
+        c.text((210, 410), "OPAS UHR", 46, WHITE, ow=5)
+        return c.out()
+    return cached(("watch",), mk)
+
+
+def card_course(o):
+    def mk():
+        c = Cv(460, 480)
+        c.rect(10, 10, 450, 470, (20, 14, 52, 245), r=40, ow=9, oc=GOLD)
+        c.text((230, 64), "IDEE B", 44, RED, ow=5)
+        c.rect(60, 110, 400, 290, (40, 40, 80, 255), r=14, ow=8)
+        c.rect(72, 122, 388, 278, (255, 214, 90, 255), r=6)
+        c.text((230, 160), "IN 7 TAGEN", 36, OUT); c.text((230, 205), "ZUM MILLIONÄR", 34, OUT)
+        c.text((230, 252), "$$$", 38, (180, 40, 40, 255))
+        c.rect(30, 290, 430, 312, (70, 70, 110, 255), r=8, ow=6)
+        c.rect(300, 350, 440, 430, RED + (255,), r=20, ow=7); c.text((370, 392), "49 €", 50, WHITE)
+        c.text((150, 392), "KURS", 46, WHITE, ow=5)
+        return c.out()
+    return cached(("course",), mk)
+
+
+def card_video(o):
+    def mk():
+        c = Cv(760, 640)
+        c.rect(10, 10, 750, 630, (30, 22, 70, 255), r=36, ow=10, oc=GOLD)
+        c.rect(40, 70, 720, 470, (120, 90, 210, 255), r=20, ow=8)
+        c.ell(380, 330, 112, 125, SKIN, ow=9)
+        c.pie((262, 190, 498, 330), 180, 360, (30, 24, 40, 255), ow=8)
+        c.rect(290, 300, 470, 350, (20, 20, 20, 255), r=22, ow=6)
+        c.line([(320, 410), (440, 410)], 9, OUT)
+        c.rect(250, 440, 510, 470, (30, 30, 60, 255))
+        c.poly([(260, 470), (500, 470), (540, 560), (220, 560)], (40, 40, 80, 255), ow=8)
+        c.poly([(350, 470), (380, 530), (410, 470)], WHITE, ow=5)
+        c.rect(60, 30, 330, 66, (255, 80, 80, 255), r=10)
+        c.text((195, 49), "● LIVE-CALL", 26, WHITE)
+        c.rect(40, 476, 720, 560, (20, 14, 52, 255), r=10)
+        c.text((380, 505), "MARVIN MILLIONÄR", 30, GOLD)
+        c.text((380, 538), o["text"] + ": " + o["sub"], 24, WHITE, f="bold")
+        return c.out()
+    return cached(("video", id(o)), mk)
+
+
+def card_stamp(o):
+    def mk():
+        c = Cv(620, 240)
+        c.rect(14, 14, 606, 226, (255, 255, 255, 40), r=24, ow=14, oc=(230, 40, 60, 255))
+        c.text((310, 124), o["text"], 130, (230, 40, 60, 255))
+        return c.out().rotate(12, resample=Image.BICUBIC, expand=True)
+    return cached(("stamp", id(o)), mk)
+
+
+def card_calendar(o):
+    def mk():
+        c = Cv(560, 460)
+        c.rect(10, 10, 550, 450, WHITE + (255,), r=36, ow=10)
+        c.rect(10, 10, 550, 120, (230, 50, 70, 255), r=36, ow=10); c.rect(14, 80, 546, 120, (230, 50, 70, 255))
+        c.text((280, 66), "FREITAG", 62, WHITE)
+        c.text((280, 250), "4", 190, OUT)
+        c.text((280, 380), "TAGE BIS ZUR MIETE", 38, (200, 40, 60, 255))
+        return c.out()
+    return cached(("cal",), mk)
+
+
+def card_clock(o):
+    def mk():
+        c = Cv(760, 210)
+        c.rect(10, 10, 750, 200, (10, 10, 20, 255), r=30, ow=9, oc=GOLD)
+        c.text((380, 108), o["text"], min(88, int(880 / max(1, len(o["text"])))), (80, 255, 140, 255), f="blk")
+        return c.out()
+    return cached(("clock", id(o)), mk)
+
+
+def card_koffer(o):
+    def mk():
+        c = Cv(340, 420)
+        c.line([(120, 90), (120, 40), (220, 40), (220, 90)], 20, OUT)
+        c.rect(20, 80, 320, 400, (214, 62, 72, 255), r=34, ow=10)
+        c.rect(60, 80, 90, 400, (150, 30, 50, 255)); c.rect(250, 80, 280, 400, (150, 30, 50, 255))
+        c.rect(120, 200, 220, 240, GOLD + (255,), r=10, ow=7)
+        c.ell(60, 440 - 52, 14, 14, OUT); c.ell(280, 388, 14, 14, OUT)
+        c.rect(130, 130, 210, 170, (255, 255, 255, 255), r=6, ow=5); c.text((170, 150), "MAX", 26, OUT)
+        return c.out()
+    return cached(("koffer",), mk)
+
+
+def card_sticker(o):
+    def mk():
+        col = {"g": GREEN, "r": RED, "y": GOLD}[o.get("col", "g")]
+        c = Cv(900, 170)
+        c.rect(10, 10, 890, 160, (20, 14, 52, 250), r=48, ow=9, oc=col)
+        c.text((60, 88), o["label"], 44, WHITE, anchor="lm", ow=5)
+        c.text((850, 88), o["val"], 78, col, anchor="rm", ow=6)
+        return c.out()
+    return cached(("stk", id(o)), mk)
+
+
+def card_rule(o, n=2):
+    def mk():
+        c = Cv(940, 600)
+        c.rect(10, 10, 930, 590, (20, 14, 52, 250), r=46, ow=11, oc=GOLD)
+        c.text((470, 78), o.get("title", "AB JETZT"), 56, GOLD, ow=5)
+        # Herz
+        if n >= 1:
+            c.rect(40, 150, 900, 350, (45, 36, 92, 255), r=30, ow=8)
+            c.ell(142, 232, 38, 38, (255, 70, 110, 255)); c.ell(194, 232, 38, 38, (255, 70, 110, 255))
+            c.poly([(110, 250), (226, 250), (168, 318)], (255, 70, 110, 255))
+            c.text((270, 250), "1 LIKE", 70, WHITE, anchor="lm", ow=6)
+            c.text((870, 250), "= 1 €", 70, GREEN, anchor="rm", ow=6)
+        if n >= 2:
+            c.rect(40, 380, 900, 580, (45, 36, 92, 255), r=30, ow=8)
+            c.ell(168, 455, 36, 36, (110, 200, 255, 255), ow=6); c.pie((100, 482, 236, 600), 180, 360, (110, 200, 255, 255), ow=6)
+            c.text((270, 480), "1 FOLLOWER", 48, WHITE, anchor="lm", ow=5)
+            c.text((870, 480), "= 5 €", 70, GOLD, anchor="rm", ow=6)
+        return c.out()
+    return cached(("rule", o.get("title"), n), mk)
+
+
+def card_donate(o, n=3):
+    """SPENDEN-BOX: Geld / Gegenstaende / Jobangebote (Zeilen erscheinen nacheinander)."""
+    def mk():
+        BLUE = (110, 200, 255)
+        c = Cv(940, 900)
+        c.rect(10, 10, 930, 890, (20, 14, 52, 250), r=46, ow=11, oc=GOLD)
+        c.text((470, 78), o.get("title", "SPENDEN-BOX"), 60, GOLD, ow=5)
+        rows = [("GELD", "Z.B. „ICH SPENDE MAX 1.000 €“", GREEN),
+                ("GEGENSTÄNDE", "BESSERES SETUP FÜR MICH", BLUE),
+                ("JOBANGEBOTE", "MEHR GELD PRO MONAT", GOLD)]
+        if n >= 4:
+            c.rect(40, 790, 900, 868, GOLD + (255,), r=26, ow=7)
+            c.text((470, 830), "TOP-KOMMENTAR WIRD GESPENDET", 40, OUT)
+        for i, (a, b, col) in enumerate(rows[:min(n, 3)]):
+            y0 = 140 + i * 215
+            c.rect(40, y0, 900, y0 + 190, (45, 36, 92, 255), r=30, ow=8)
+            cx, cy = 140, y0 + 100
+            if i == 0:      # Muenze
+                c.ell(cx, cy, 52, 52, GOLD, ow=7)
+                c.text((cx, cy + 2), "€", 64, OUT)
+            elif i == 1:    # Geschenk
+                c.rect(cx - 46, cy - 14, cx + 46, cy + 52, (255, 90, 120, 255), r=6, ow=7)
+                c.rect(cx - 56, cy - 40, cx + 56, cy - 10, (255, 135, 160, 255), r=6, ow=7)
+                c.rect(cx - 9, cy - 40, cx + 9, cy + 52, GOLD + (255,), ow=5)
+                c.ell(cx - 20, cy - 56, 20, 15, GOLD + (255,), ow=6); c.ell(cx + 20, cy - 56, 20, 15, GOLD + (255,), ow=6)
+            else:           # Aktenkoffer
+                c.line([(cx - 24, cy - 18), (cx - 24, cy - 46), (cx + 24, cy - 46), (cx + 24, cy - 18)], 11, OUT + (255,))
+                c.rect(cx - 56, cy - 22, cx + 56, cy + 46, (170, 112, 66, 255), r=12, ow=7)
+                c.rect(cx - 12, cy + 2, cx + 12, cy + 22, GOLD + (255,), r=4, ow=5)
+            c.text((250, y0 + 62), a, 54, col, anchor="lm", ow=6)
+            c.text((250, y0 + 134), b, 34, WHITE, anchor="lm", ow=5)
+        return c.out()
+    return cached(("donate", o.get("title"), n), mk)
+
+
+def card_btc(o, n=3):
+    """Bitcoin-Spende: 1 = Kommentar, 2 = Betrag, 3 = Polizei-Warnung."""
+    def mk():
+        ORG = (247, 147, 26)
+        H = {1: 340, 2: 620, 3: 960}[min(max(n, 1), 3)]
+        c = Cv(940, H)
+        c.rect(10, 10, 930, H - 10, (20, 14, 52, 250), r=46, ow=11, oc=ORG)
+        c.text((470, 66), "TOP-KOMMENTAR", 44, ORG, ow=5)
+        if n >= 1:      # Kommentar
+            c.rect(40, 120, 900, 300, (45, 36, 92, 255), r=30, ow=8)
+            c.ell(124, 210, 44, 44, (120, 120, 150, 255), ow=6)
+            c.ell(124, 196, 16, 16, (200, 200, 220, 255)); c.ell(124, 238, 28, 18, (200, 200, 220, 255))
+            c.text((200, 166), o["name"], 36, GOLD, anchor="lm", ow=4)
+            c.text((200, 232), "ICH SPENDE MAX " + o["amount"], 40, WHITE, anchor="lm", ow=5)
+        if n >= 2:      # Betrag
+            c.rect(40, 330, 900, 590, (45, 36, 92, 255), r=30, ow=8)
+            c.ell(160, 460, 70, 70, ORG + (255,), ow=8)
+            c.text((160, 464), "B", 92, WHITE, ow=6)
+            c.line([(146, 384), (146, 404)], 8, WHITE + (255,)); c.line([(174, 384), (174, 404)], 8, WHITE + (255,))
+            c.line([(146, 516), (146, 536)], 8, WHITE + (255,)); c.line([(174, 516), (174, 536)], 8, WHITE + (255,))
+            c.text((270, 424), o["amount"], 62, WHITE, anchor="lm", ow=6)
+            c.text((270, 520), o["eur"], 64, GREEN, anchor="lm", ow=6)
+        if n >= 3:      # Warnung
+            c.rect(40, 620, 900, 925, (150, 20, 30, 255), r=30, ow=9, oc=RED)
+            c.text((470, 680), "ACHTUNG", 60, WHITE, ow=6)
+            c.text((470, 758), "WALLET WIRD VON DER", 42, WHITE, ow=5)
+            c.text((470, 814), "POLIZEI BEOBACHTET", 50, GOLD, ow=6)
+            c.text((470, 876), "HERKUNFT: VERBRECHEN", 34, WHITE, ow=4)
+        return c.out()
+    return cached(("btc", o.get("name"), o.get("eur"), n), mk)
+
+
+def door_mama(shake):
+    def mk():
+        c = Cv(430, 1200)
+        c.rect(20, 40, 410, 1190, (30, 20, 56, 255), r=10, ow=12)
+        c.rect(40, 60, 390, 1190, (200, 150, 110, 255))
+        c.rect(40, 60, 390, 1190, (28, 20, 48, 255))      # Tuerblatt offen = dunkler Raum
+        # Silhouette
+        sil = (14, 8, 30, 255)
+        c.ell(215, 380, 92, 104, sil)                      # Kopf
+        c.ell(215, 258, 50, 50, sil)                       # Dutt
+        c.poly([(70, 1190), (100, 560), (330, 560), (360, 1190)], sil)
+        c.rect(180, 470, 250, 570, sil)
+        # wuetende Augen
+        c.poly([(160, 372), (200, 388), (160, 398)], (255, 255, 255, 255))
+        c.poly([(270, 372), (230, 388), (270, 398)], (255, 255, 255, 255))
+        c.line([(150, 350), (200, 372)], 9, (14, 8, 30, 255)); c.line([(280, 350), (230, 372)], 9, (14, 8, 30, 255))
+        # Kochloeffel
+        c.line([(330, 820), (400, 560)], 14, (210, 160, 100, 255))
+        c.ell(404, 540, 24, 38, (210, 160, 100, 255), ow=7)
+        return c.out()
+    return cached(("door",), mk)
+
+
+def pasteo(base, img, cx, cy, scale=1.0, alpha=1.0, angle=0):
+    if scale <= 0.01 or alpha <= 0.01:
+        return
+    im = img
+    if abs(scale - 1) > 0.002:
+        im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.BILINEAR)
+    if alpha < 0.995:
+        a = im.getchannel("A").point(lambda v: int(v * alpha))
+        im = im.copy(); im.putalpha(a)
+    base.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), im)
+
+
+def draw_overlay(base, o, lt, shot_dur, ctx):
+    """base: RGBA Frame. lt: lokale Shot-Zeit."""
+    k = o["kind"]
+    t0 = o.get("t", 0.0)
+    if lt < t0:
+        return
+    el = lt - t0
+    dur = {"konto_pop": 1.6, "stamp": 1.6, "slam": 2.2}.get(k)
+    if dur is None:
+        dur = (o["until"] - t0) if "until" in o else shot_dur - t0
+    if el > dur:
+        return
+    pop = ease_back(el / 0.28)
+    fade = 1.0 if (dur - el) > 0.22 else max(0.0, (dur - el) / 0.22)
+    if k == "note":
+        pasteo(base, card_note(o), 540, 585, pop, fade)
+    elif k == "math":
+        if "at" in o:
+            n = max(1, sum(1 for tt in o["at"] if lt >= tt))
+        else:
+            n = min(len(o["rows"]), 1 + int(el / 0.75))
+        pasteo(base, card_math(o, n), 540, 330 + (120 * len(o["rows"]) + 90) / 2, pop, fade)
+    elif k == "chat":
+        n = sum(1 for tt in o["at"] if lt >= tt)
+        n = min(n, len(o["msgs"]))
+        if n >= 1:
+            pasteo(base, card_chat(o, n), 540, 700, pop * 0.88, fade)
+    elif k == "poll":
+        e2 = max(0.0, el - 0.35)
+        ea = min(1.0, e2 / 1.0)
+        ea = 1 - (1 - ea) ** 3
+        win = el > 1.6
+        pasteo(base, card_poll(o, o["a"][1] * ea, o["b"][1] * ea, win), 540, 640, pop, fade)
+    elif k == "choice":
+        pasteo(base, card_choice(o, "q"), 540, 430, ease_back(el / 0.3), 1.0)
+        if el > 0.25:
+            pasteo(base, card_choice(o, "a"), 540, 780, ease_back((el - 0.25) / 0.3), 1.0)
+        if el > 0.65:
+            pasteo(base, card_choice(o, "b"), 540, 1250, ease_back((el - 0.65) / 0.3), 1.0)
+        if el > 1.2:
+            pulse = 1 + 0.03 * math.sin(el * 5)
+            c = Cv(960, 120)
+            c.rect(10, 10, 950, 110, WHITE + (255,), r=50, ow=8)
+            c.text((480, 62), "SCHREIB A ODER B IN DIE KOMMENTARE!", 34, OUT)
+            pasteo(base, c.out(), 540, 1560, pulse, 1.0)
+            c2 = Cv(860, 90)
+            c2.text((430, 45), f"FOLGE {o['next']}: IHR ENTSCHEIDET", 42, GOLD, ow=6)
+            pasteo(base, c2.out(), 540, 1690, 1.0, 1.0)
+            c3 = Cv(960, 80)
+            c3.text((480, 40), "1 LIKE = 1 €   ·   1 FOLLOWER = 5 €", 38, WHITE, ow=6)
+            pasteo(base, c3.out(), 540, 1790, 1.0, 1.0)
+    elif k == "watch":
+        pasteo(base, card_watch(o), 250, 640, pop, fade)
+    elif k == "course":
+        pasteo(base, card_course(o), 800, 640, pop, fade)
+    elif k == "video":
+        pasteo(base, card_video(o), 540, 640, pop, fade)
+    elif k == "stamp":
+        pasteo(base, card_stamp(o), 540, 800, 1.0 + max(0, 0.6 - el * 3), fade)
+    elif k == "calendar":
+        pasteo(base, card_calendar(o), 540, 640, pop, fade)
+    elif k == "clock":
+        pasteo(base, card_clock(o), 540, 620, pop, fade)
+    elif k == "koffer":
+        pasteo(base, card_koffer(o), 830, 1500, pop, 1.0)
+    elif k == "rule":
+        n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else 2
+        pasteo(base, card_rule(o, n_r), 540, 700, pop, fade)
+    elif k == "donate":
+        n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else 4
+        if n_r >= 1:
+            pasteo(base, card_donate(o, n_r), 540, 720, pop * 0.84, fade)
+    elif k == "btc":
+        n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else 3
+        if n_r >= 1:
+            im = card_btc(o, min(n_r, 3))
+            pasteo(base, im, 540, 335 + im.height * 0.72 / 2, pop * 0.72, fade)
+    elif k == "sticker":
+        pasteo(base, card_sticker(o), 540, o.get("y", 480), pop, fade)
+    elif k == "konto_pop":
+        txt = o["text"]
+        col = GREEN if txt.startswith("+") else RED
+        c = Cv(420, 140)
+        c.text((210, 70), txt, 96, col, ow=9)
+        p = el / dur
+        pasteo(base, c.out(), 300, 345 - 50 * p, ease_back(el / 0.2), 1.0 if p < 0.6 else (1 - p) / 0.4)
+    elif k == "mama_door":
+        sh = 6 * math.sin(lt * 40) if ctx.get("mama_talking") else 0
+        pasteo(base, door_mama(0), 860 + sh, 960, pop, 1.0)
+    elif k == "slam":
+        pass

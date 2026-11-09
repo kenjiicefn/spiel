@@ -1,0 +1,7 @@
+# NEBENROLLEN – jede Zeile separat generieren (Zeilen mit # nicht einsprechen lassen)
+
+# Marvin Millionär (Online-Coach): glatt, überheblich, Verkäufer-Stimme
+Verkaufe diesen Kurs weiter.
+
+# Marvin Millionär (Online-Coach): glatt, überheblich, Verkäufer-Stimme
+Weiterverkauf verboten. Lizenzgebühr: fünfundneunzig Euro.

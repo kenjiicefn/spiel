@@ -1,0 +1,24 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.0  |  Whoosh, Karte fährt ein
+00:01.8  |  Kurzer Trommelwirbel, dann Cymbal
+00:09.3  |  Wählton, altes Telefon, dann Klicken
+00:11.1  |  Kleines Pling, PayPal-ähnlich
+00:17.5  |  Mama-Schrei von weitem
+00:19.9  |  Küchengeräusche, Tasse klirrt
+00:23.7  |  Ba-dum-tss, Comedy-Drums
+00:29.3  |  Taschenrechner-Tippen
+00:34.1  |  Trauriges Posaunen-'Wah-wah-wah'
+00:38.8  |  Taschenrechner-Tippen
+00:42.4  |  Jubel kurz
+00:53.4  |  Jingle, triumphal, 'Ta-da!'
+00:56.4  |  Münzen klimpern, Jackpot
+01:09.1  |  Taschenrechner-Tippen
+01:12.5  |  Kassen-Klingeln, 'Cha-Ching' und Jubel
+01:21.3  |  Messenger-Pling
+01:27.4  |  Sirene in der Ferne, kurz
+01:45.4  |  Game-Show-Fanfare, kurz
+01:47.4  |  Ticken einer Uhr, leise, bis zum Ende
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Comedy-Underscore, Lo-Fi-Beat, Pizzicato-Streicher, leicht nervös, 100 BPM, Loop, ohne Gesang

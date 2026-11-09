@@ -1,0 +1,35 @@
+{
+  "account": "obdachlosodermillion",
+  "videos": {
+    "1": {
+      "url": "https://www.tiktok.com/@obdachlosodermillion/video/7705528725600800032",
+      "likes": 177,
+      "plays": 1254
+    },
+    "2": {
+      "url": "",
+      "likes": 731,
+      "plays": 14000
+    }
+  },
+  "followers_total": 319,
+  "locked": {
+    "2": {
+      "likes": 145,
+      "followers": 60
+    },
+    "3": {
+      "likes": 731,
+      "followers": 259
+    }
+  },
+  "stand": "von Hand gesetzt 2026-11-08 18:07",
+  "bitcoin": {
+    "anzahl": 2,
+    "kurs_eur": 68101,
+    "spender_cap": "HXRRYPRIMEE",
+    "spender_sprech": "Harry Prime",
+    "stand": "gemessen 2026-11-08 15:44",
+    "spender_name": "HxrryPrime"
+  }
+}
