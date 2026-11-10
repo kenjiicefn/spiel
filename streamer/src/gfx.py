@@ -293,12 +293,27 @@ def make_sprite(pose, face, mouth_over, blink, prop):
     if sweat:
         c.poly([(610, 330), (580, 395), (596, 422), (628, 418), (640, 392)], (120, 205, 255, 255), ow=7)
         c.ell(612, 395, 10, 13, (215, 240, 255, 255))
-    # Haare: normale Kurzhaarfrisur mit Seitenscheitel
-    c.pie((128, 150, 572, 530), 186, 354, HAIR, ow=10)
-    fr = [(140, 330), (156, 250), (230, 232), (330, 226), (420, 218), (500, 232), (560, 330), (548, 280), (470, 262), (380, 268), (290, 276), (200, 290), (160, 330)]
-    c.poly(fr, HAIR, ow=9); c.poly(fr, HAIR)
-    c.line([(300, 168), (240, 236)], 5, (96, 60, 40, 255), cap=False)       # Scheitel
-    c.line([(340, 160), (400, 215)], 5, (96, 60, 40, 255), cap=False)
+    # Haare: Taper Fade + Buzzcut (kurz, sauberer Haaransatz, Seiten laufen auf Hautton aus)
+    outer = [(350 + 228 * math.cos(math.radians(t)), 400 + 212 * math.sin(math.radians(t))) for t in range(196, 345, 6)]
+    hairline = [(552, 336), (540, 312), (500, 298), (430, 292), (350, 290), (270, 292), (200, 298), (160, 312), (148, 336)]
+    c.line(outer, 10, OUT, cap=False)
+    c.poly(outer + hairline, HAIR)
+
+    def mix(t):
+        return tuple(int(HAIR[k] * t + SKIN[k] * (1 - t)) for k in range(3)) + (255,)
+    for side in (-1, 1):
+        for y in range(334, 450, 2):
+            t = max(0.0, 1 - (y - 334) / 116) ** 1.5
+            if t < 0.06: continue
+            ex = 218 * math.sqrt(max(0.0, 1 - ((y - 400) / 198) ** 2))
+            xe = 350 + side * ex
+            w = 6 + 38 * t
+            x0, x1 = (xe - 2, xe - w) if side == 1 else (xe + 2, xe + w)
+            c.rect(min(x0, x1), y, max(x0, x1), y + 3, mix(0.97 * t))
+    for i in range(46):   # Buzzcut-Stoppeln
+        ang = math.radians(205 + (i * 37) % 130); r = 150 + (i * 53) % 70
+        x = 350 + r * math.cos(ang); y = 400 + (r * 0.92) * math.sin(ang)
+        if y < 294: c.ell(x, y, 3, 3, (84, 52, 34, 255))
     c.arc((104, 96, 596, 600), 188, 352, 30, OUT)
     c.arc((104, 96, 596, 600), 190, 350, 20, BEAN)
     c.rect(96, 360, 172, 500, BEAN, r=28, ow=10); c.rect(528, 360, 604, 500, BEAN, r=28, ow=10)
