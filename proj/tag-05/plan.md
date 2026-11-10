@@ -50,3 +50,34 @@ Die Live-Idee bleibt im Plan (Follower-Ziel 4.000). Offen ist die Umsetzung:
 - **Tag 9 (Ausklang, Geld-Folge):** Prämie und Spenden, Setup-Upgrade, Mama-Moment. Harry ist raus, nur ein Nachhall ("Prime" war ein Netzwerk).
 - **Tag 10 (Zwischenfinale Akt 1):** Meilenstein-Karte (10 Tage, Likes, Follower, Konto), Rauswurf fällt, Haken auf den nächsten Konflikt (Neider, Hater, neue Spender).
 - **Später (Akt 3, Tag 51–85):** neuer Fake-Spender aus dem Prime-Netzwerk will eine Gegenleistung.
+
+---
+# Tag 5, Story-Fassung (A gewinnt) – Stand 2026-11-10, nichts gerendert
+
+## Neue Vorgabe
+- Top-Kommentar spendet **5 € pro Aufruf**. Das wäre ein riesiger Betrag, deshalb braucht Max eine **Geld-Senke**: Schaden im Haus durch die Hausdurchsuchung, Max muss die Reparatur für Mama bezahlen, dadurch sinkt der Rauswurf-Balken.
+- Rechenregel: Spende = Aufrufe × 5 €. Reparatur-Rechnung ca. 65–70 % der Spende (Betrag wird an die echten Zahlen angepasst).
+- Länge max. 150 s, Rückblick am Anfang (10–12 s).
+
+## Ablauf (ca. 140 s)
+| # | Zeit | Inhalt |
+|---|---|---|
+| 1 | 0–12 s | Rückblick ("Bisher…") |
+| 2 | 12–35 s | Abstimmung A, Abrechnung (Karte), Top-Kommentar: 5 € pro Aufruf. Max: "Fünf Euro. Pro Aufruf. Wer ist dieser Mensch?" |
+| 3 | 35–75 s | Zurück im Haus: Chaos der Durchsuchung (Tür aus den Angeln, Küche zerlegt, Boden offen, Max' Matratze aufgeschnitten, Karl die Zimmerpflanze). Mama stellt die Rechnung (Karte "SCHADEN" mit Positionen). "Auf dich später" wird eingelöst: "Später ist jetzt." Max zahlt, Konto-Pop minus, **Rauswurf fällt** (z. B. 55 % → 25 %). |
+| 4 | 75–95 s | Brandt kommt vorbei, Köder-Plan: Max tippt, Brandt diktiert ("Schreib: Alles klar, Chef."). |
+| 5 | 95–125 s | **Chat mit Harry Prime (Hauptszene):** Harry fordert zweite Runde, Max soll im nächsten Video einen Wallet-QR zeigen (3 Bitcoin als "Spende"). Max stolpert über Brandts Formulierungen. |
+| 6 | 125–138 s | **Twist:** Harry schreibt: "Streife 7 vor eurem Haus. Wer hat dir die Nummer gesagt?" Brandt kalt: "Die Nummer kannte nur die Leitstelle." Maulwurf bestätigt. |
+| 7 | 138–150 s | Follower-Ziel-Karte (blinkt), Regeln (Like 1 €, Follower 5 €, Share 2 €), A/B für Folge 6. |
+
+## A/B für Folge 6
+- **A:** Live-Falle ab 4.000 Follower (Harry im Chat, Brandt verfolgt die Spur).
+- **B:** Max trifft Harry allein und ohne Brandt.
+
+## Reserve-Geldsenken (falls Max zu schnell reich wird)
+- Steuer/Finanzamt (Spenden sind nicht steuerfrei), kann ab Tag 7 greifen.
+- Kontosperre/Einfrieren (Tag 7 laut Harry-Bogen).
+- Anwalt, Hotel, Ersatz-Technik (Beweismittel-Handy).
+
+## Offen, kommt vom Nutzer
+Abstimmungsergebnis (A, Prozente), Name des 5-€-Spenders, aktuelle Aufrufe (Teil 2) und Likes/Follower/Shares seit zuletzt, aktueller Follower-Gesamtstand.
