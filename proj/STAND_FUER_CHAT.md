@@ -354,3 +354,8 @@ Daraus baust du: Rechnung (Bonus = Likes + 5 × neue Follower), Tag-4-Sprechtext
 - Die 5 Stimmen wurden neu angelegt (`voices.json`): Max, Mama, Brandt (Datei-Key `beamter`), Harry Prime, Leitstelle. Die Stimme heißt im Workspace bewusst einfach **Max**, weil der Nutzer sie auch anderswo nutzt.
 - **Ablauf ab jetzt ohne Zutun des Nutzers:** Texte pro Stimme (eine Datei pro Stimme, Zeilen durch Leerzeilen getrennt, ElevenLabs-Tags in eckigen Klammern) mit `creative_generate_speech` (Modell `eleven_v4`, `voice_id` aus `voices.json`) erzeugen, mit `creative_get_flow_run_status` abwarten, MP3 von `elevenlabsusercontent.com` laden (Host ist im Environment freigegeben), nach `tag-XX/audio/<datei>.mp3` legen, mit Whisper (sherpa-onnx) gegenprüfen, dann `align-*.json` bauen und rendern.
 - Nur bei Story-Fragen (Abstimmung, Zahlen, Entscheidungen) beim Nutzer nachfragen.
+
+## Nachtrag: Zahlen automatisch holen (Apify)
+- `python src/apify_stats.py` holt Follower, Aufrufe, Likes, Shares und Kommentare aller letzten Videos per Apify (Actor clockworks/tiktok-scraper) und schreibt sie in `community.json` (`followers_total`, `stats`). Der Apify-Token liegt als Netzwerk-Secret im Cloud-Environment, nicht im Code. Kosten pro Abruf sind gering.
+- Workflow ab jetzt: erst Story mit dem Nutzer planen (Nutzer wird kurz abgefragt), dann Zahlen per Apify holen, ganz am Ende Stimmen selbst per ElevenLabs erzeugen (`voices.json`, Modell eleven_v4, **eine Variante** `generations_count=1`) und rendern. Alle ElevenLabs-Modelle kosten pro Zeichen gleich viel (ca. 1 Credit), die Ersparnis kommt von nur einer Variante.
+- Tag 5 ist online (nicht neu vertonen). Tag 6 wird gemeinsam geplant.

@@ -12,7 +12,7 @@
       "plays": 14000
     }
   },
-  "followers_total": 319,
+  "followers_total": 3459,
   "locked": {
     "2": {
       "likes": 145,
@@ -23,7 +23,7 @@
       "followers": 259
     }
   },
-  "stand": "von Hand gesetzt 2026-11-08 18:07",
+  "stand": "Apify 2026-11-10 18:46",
   "bitcoin": {
     "anzahl": 2,
     "kurs_eur": 68101,
@@ -31,5 +31,61 @@
     "spender_sprech": "Harry Prime",
     "stand": "gemessen 2026-11-08 15:44",
     "spender_name": "HxrryPrime"
+  },
+  "stats": {
+    "7706505561344445728": {
+      "caption": "Tag 5: obdachlos oder Millionär 💸",
+      "created": "2026-11-10T11:37",
+      "views": 1117,
+      "likes": 161,
+      "shares": 47,
+      "comments": 37,
+      "url": "https://www.tiktok.com/@obdachlosodermillion/video/7706505561344445728"
+    },
+    "7706276525343116577": {
+      "caption": "❗️KURZE VERSION PART 2 Folge 4❗️",
+      "created": "2026-11-09T20:48",
+      "views": 11400,
+      "likes": 1075,
+      "shares": 63,
+      "comments": 68,
+      "url": "https://www.tiktok.com/@obdachlosodermillion/video/7706276525343116577"
+    },
+    "7706215781117349152": {
+      "caption": "Tag 4 Part 2: Obdachlos oder Millionär 💸",
+      "created": "2026-11-09T16:53",
+      "views": 4661,
+      "likes": 534,
+      "shares": 126,
+      "comments": 70,
+      "url": "https://www.tiktok.com/@obdachlosodermillion/video/7706215781117349152"
+    },
+    "7706103703215951136": {
+      "caption": "Tag 4: Obdachlos oder Millionär 💸",
+      "created": "2026-11-09T09:38",
+      "views": 57200,
+      "likes": 5456,
+      "shares": 1763,
+      "comments": 162,
+      "url": "https://www.tiktok.com/@obdachlosodermillion/video/7706103703215951136"
+    },
+    "7705857552084487457": {
+      "caption": "Tag 3: Obdachlos oder Millionär 💸",
+      "created": "2026-11-08T17:43",
+      "views": 31800,
+      "likes": 4088,
+      "shares": 42,
+      "comments": 85,
+      "url": "https://www.tiktok.com/@obdachlosodermillion/video/7705857552084487457"
+    },
+    "7705528725600800032": {
+      "caption": "Tag 1: Obdachlos oder Millionär",
+      "created": "2026-11-07T20:26",
+      "views": 3702,
+      "likes": 430,
+      "shares": 41,
+      "comments": 17,
+      "url": "https://www.tiktok.com/@obdachlosodermillion/video/7705528725600800032"
+    }
   }
 }
