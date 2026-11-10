@@ -5,3 +5,10 @@
 3. **Erst ganz am Ende:** Stimmen selbst über den ElevenLabs-Connector erzeugen (Max = Stimme „DEUTSCHLAND AN DIE FRONT", Nebenrollen: neue Stimmen per Voice Design, vorher Vorschau-Zeile und Beschreibung mit dem Nutzer abstimmen), dann rendern.
 4. **Zahlen** (Likes, Kommentare, Teilen, Follower) kommen vom Nutzer, optional später per Apify-Anbindung.
 5. Credits sparen: keine Generierung wiederholen, vorher `estimate_only`.
+
+## Ablauf pro Folge (vom Nutzer festgelegt)
+1. Story mit dem Nutzer absprechen.
+2. **Nur auf Kommando des Nutzers:** Zahlen abrufen (Apify-Task „Streamer obdachlos", Daten daraus nutzen: Likes, Kommentare, Teilen, Follower, A/B-Umfrage, Top-Kommentar).
+3. Stimmen mit ElevenLabs erzeugen (Max-Stimme des Nutzers, Nebenrollen per Voice Design).
+4. Alles rendern, fertiges Video an den Nutzer zum Hochladen.
+Nichts davon läuft automatisch, immer erst auf „los" des Nutzers.
