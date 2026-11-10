@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Echte TikTok-Zahlen per Apify holen (Follower, Aufrufe, Likes, Shares, Kommentare je Video).
 
-  python src/apify_stats.py [account]     (Standard: obdachlosodermillion)
+  python src/apify_stats.py [account] [--force]   (Standard: obdachlosodermillion; max. 1 Abruf je 6 h)
 
 Nutzt den Apify-Actor clockworks/tiktok-scraper ueber die Apify-API (api.apify.com; der API-Token liegt als
 Netzwerk-Secret im Cloud-Environment, es ist kein Token im Code). Schreibt community.json:
@@ -28,9 +28,23 @@ def fetch(account="obdachlosodermillion", n=12):
 
 
 def main():
-    account = sys.argv[1] if len(sys.argv) > 1 else "obdachlosodermillion"
-    items = fetch(account)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    account = args[0] if args else "obdachlosodermillion"
     d = json.load(open(FILE, encoding="utf-8"))
+    # Nutzungslimit schonen: hoechstens ein Abruf alle 6 Stunden, ausser mit --force
+    st = d.get("stand", "")
+    if "--force" not in sys.argv and st.startswith("Apify "):
+        try:
+            age_h = (time.time() - time.mktime(time.strptime(st[6:], "%Y-%m-%d %H:%M"))) / 3600
+        except ValueError:
+            age_h = 99
+        if age_h < 6:
+            print(f"Letzter Abruf vor {age_h:.1f} h ({st}). Nichts abgerufen (mit --force erzwingen).")
+            for v in sorted(d.get("stats", {}).values(), key=lambda s: s["created"]):
+                print(f"{v['created']}  {v['views']:>7} Aufrufe  {v['likes']:>5} Likes  {v['shares']:>5} Shares  {v['caption'][:48]}")
+            print(f"Follower gesamt: {d.get('followers_total')}")
+            return
+    items = fetch(account)
     stats = {}
     fans = None
     for x in items:
