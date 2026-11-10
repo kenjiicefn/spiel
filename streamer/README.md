@@ -17,4 +17,5 @@ python src/gen_docs.py 1      # Texte neu schreiben
 python src/stills.py 1        # Standbilder Tag 1
 python src/stills.py design   # Charakterbogen, Farben, Profilbild
 ```
-Stand: Plan + Tag-1-Texte + Standbilder fertig. **Noch nicht gerendert** (wartet auf dein Go und die ElevenLabs-MP3s in `tag-01/audio/`).
+Render: `python src/render.py 1` (braucht ffmpeg via imageio-ffmpeg) -> `tag-01/tag-01.mp4`. `--test 12` rendert nur die ersten 12 s.
+Stand: **Tag 1 gerendert** (90,8 s, mit Stimmen, Untertiteln, Sounds, Musik). Stimmen liegen als Einzelzeilen in `tag-01/audio/` (Zeilen-Zeiten in `align.json`).

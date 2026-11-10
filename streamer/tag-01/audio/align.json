@@ -1,0 +1,665 @@
+{
+ "1": {
+  "file": "max_01.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   3.72
+  ],
+  "dur": 3.94,
+  "asr": [
+   "Das hier ist mein gesamtes Geld.",
+   "47,50 Euro."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.84,
+    "Das hier ist mein gesamtes Geld."
+   ],
+   [
+    2.11,
+    3.72,
+    "47,50 Euro."
+   ]
+  ]
+ },
+ "2": {
+  "file": "max_02.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   3.91
+  ],
+  "dur": 4.045,
+  "asr": [
+   "Ich habe die Schule geschmissen und meine letzten Ersparnisse in diese Bude gesteckt."
+  ],
+  "words_t": [
+   [
+    0.12,
+    3.91,
+    "Ich habe die Schule geschmissen und meine letzten Ersparnisse in diese Bude gesteckt."
+   ]
+  ]
+ },
+ "3": {
+  "file": "max_03.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.51
+  ],
+  "dur": 1.695,
+  "asr": [
+   "Und ich werde Streamer!"
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.51,
+    "Und ich werde Streamer!"
+   ]
+  ]
+ },
+ "4": {
+  "file": "max_04.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.16
+  ],
+  "dur": 1.38,
+  "asr": [
+   "oder ob Dach los."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.16,
+    "oder ob Dach los."
+   ]
+  ]
+ },
+ "5": {
+  "file": "max_05.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   4.43
+  ],
+  "dur": 4.595,
+  "asr": [
+   "18 Quadratmeter",
+   "450 Euro Miete",
+   "Schimmel inklusive."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.32,
+    "18 Quadratmeter"
+   ],
+   [
+    1.66,
+    3.12,
+    "450 Euro Miete"
+   ],
+   [
+    3.39,
+    4.43,
+    "Schimmel inklusive."
+   ]
+  ]
+ },
+ "6": {
+  "file": "max_06.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.07
+  ],
+  "dur": 1.29,
+  "asr": [
+   "Mein Palast."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.07,
+    "Mein Palast."
+   ]
+  ]
+ },
+ "7": {
+  "file": "max_07.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   3.56
+  ],
+  "dur": 3.715,
+  "asr": [
+   "Das ist mein Streamer Setup.",
+   "Ein Laptop von 2014."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.52,
+    "Das ist mein Streamer Setup."
+   ],
+   [
+    1.76,
+    3.56,
+    "Ein Laptop von 2014."
+   ]
+  ]
+ },
+ "8": {
+  "file": "max_08.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   3.08
+  ],
+  "dur": 3.23,
+  "asr": [
+   "Das Handy ist die Kamera.",
+   "Die Taschenlampe ist mein Ringlicht"
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.29,
+    "Das Handy ist die Kamera."
+   ],
+   [
+    1.53,
+    3.08,
+    "Die Taschenlampe ist mein Ringlicht"
+   ]
+  ]
+ },
+ "9": {
+  "file": "max_09.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.58
+  ],
+  "dur": 1.8,
+  "asr": [
+   "und der Tisch",
+   "Ein Karton."
+  ],
+  "words_t": [
+   [
+    0.12,
+    0.71,
+    "und der Tisch"
+   ],
+   [
+    0.99,
+    1.58,
+    "Ein Karton."
+   ]
+  ]
+ },
+ "10": {
+  "file": "kowalski_10.mp3",
+  "who": "kowalski",
+  "speech": [
+   0.1,
+   4.65
+  ],
+  "dur": 4.653,
+  "asr": [
+   "Werde",
+   "Ekozion.",
+   "900 Euro.",
+   "ist Freitag."
+  ],
+  "words_t": [
+   [
+    0.1,
+    0.7,
+    "Werde"
+   ],
+   [
+    0.9,
+    1.78,
+    "Ekozion."
+   ],
+   [
+    2.12,
+    3.45,
+    "900 Euro."
+   ],
+   [
+    3.62,
+    4.65,
+    "ist Freitag."
+   ]
+  ]
+ },
+ "11": {
+  "file": "max_11.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.0
+  ],
+  "dur": 1.22,
+  "asr": [
+   "Sie hört alles."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.0,
+    "Sie hört alles."
+   ]
+  ]
+ },
+ "12": {
+  "file": "max_12.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   2.06
+  ],
+  "dur": 2.28,
+  "asr": [
+   "Bis Freitag",
+   "Das sind sieben Tage."
+  ],
+  "words_t": [
+   [
+    0.12,
+    0.78,
+    "Bis Freitag"
+   ],
+   [
+    0.98,
+    2.06,
+    "Das sind sieben Tage."
+   ]
+  ]
+ },
+ "13": {
+  "file": "max_13.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   3.33
+  ],
+  "dur": 3.55,
+  "asr": [
+   "Sonst ist der Vertrag ungültig und ich bin",
+   "Obdachlos"
+  ],
+  "words_t": [
+   [
+    0.12,
+    2.25,
+    "Sonst ist der Vertrag ungültig und ich bin"
+   ],
+   [
+    2.65,
+    3.33,
+    "Obdachlos"
+   ]
+  ]
+ },
+ "14": {
+  "file": "max_14.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   5.67
+  ],
+  "dur": 5.825,
+  "asr": [
+   "Mein Plan?",
+   "Streamer werden.",
+   "in 100 Tagen.",
+   "Multi Millionär.",
+   "2 Millionen Euro."
+  ],
+  "words_t": [
+   [
+    0.12,
+    0.75,
+    "Mein Plan?"
+   ],
+   [
+    1.02,
+    1.87,
+    "Streamer werden."
+   ],
+   [
+    2.11,
+    3.08,
+    "in 100 Tagen."
+   ],
+   [
+    3.35,
+    4.2,
+    "Multi Millionär."
+   ],
+   [
+    4.51,
+    5.67,
+    "2 Millionen Euro."
+   ]
+  ]
+ },
+ "15": {
+  "file": "max_15.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   2.66
+  ],
+  "dur": 2.815,
+  "asr": [
+   "Das ist 42.000 mal mehr als ich habe."
+  ],
+  "words_t": [
+   [
+    0.12,
+    2.66,
+    "Das ist 42.000 mal mehr als ich habe."
+   ]
+  ]
+ },
+ "16": {
+  "file": "max_16.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.25
+  ],
+  "dur": 1.45,
+  "asr": [
+   "Mathe war nie einfach."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.25,
+    "Mathe war nie einfach."
+   ]
+  ]
+ },
+ "17": {
+  "file": "max_17.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.42
+  ],
+  "dur": 1.54,
+  "asr": [
+   "und ihr seid mein Gehalt."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.42,
+    "und ihr seid mein Gehalt."
+   ]
+  ]
+ },
+ "18": {
+  "file": "max_18.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   4.04
+  ],
+  "dur": 4.24,
+  "asr": [
+   "Ein Like ist ein Euro.",
+   "Ein Kommentar zwei.",
+   "Teil 5"
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.48,
+    "Ein Like ist ein Euro."
+   ],
+   [
+    1.69,
+    2.85,
+    "Ein Kommentar zwei."
+   ],
+   [
+    3.13,
+    4.04,
+    "Teil 5"
+   ]
+  ]
+ },
+ "19": {
+  "file": "max_19.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.73
+  ],
+  "dur": 1.95,
+  "asr": [
+   "Ein Follower 10!"
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.73,
+    "Ein Follower 10!"
+   ]
+  ]
+ },
+ "20": {
+  "file": "max_20.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   2.02
+  ],
+  "dur": 2.235,
+  "asr": [
+   "Mein erster Stream. Ich bin live!"
+  ],
+  "words_t": [
+   [
+    0.12,
+    2.02,
+    "Mein erster Stream. Ich bin live!"
+   ]
+  ]
+ },
+ "21": {
+  "file": "max_21.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   2.06
+  ],
+  "dur": 2.28,
+  "asr": [
+   "Ein Zuschauer!",
+   "Das ist dein Anfang."
+  ],
+  "words_t": [
+   [
+    0.12,
+    0.91,
+    "Ein Zuschauer!"
+   ],
+   [
+    1.18,
+    2.06,
+    "Das ist dein Anfang."
+   ]
+  ]
+ },
+ "22": {
+  "file": "max_22.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   3.12
+  ],
+  "dur": 3.27,
+  "asr": [
+   "Der erste ist ein BOT.",
+   "Der zweite will, dass ich aufgebe"
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.26,
+    "Der erste ist ein BOT."
+   ],
+   [
+    1.56,
+    3.12,
+    "Der zweite will, dass ich aufgebe"
+   ]
+  ]
+ },
+ "23": {
+  "file": "max_23.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.8
+  ],
+  "dur": 2.015,
+  "asr": [
+   "Und der Dritte ist meine Nachbarin."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.8,
+    "Und der Dritte ist meine Nachbarin."
+   ]
+  ]
+ },
+ "24": {
+  "file": "max_24.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   1.74
+  ],
+  "dur": 1.94,
+  "asr": [
+   "Ich brauche Geld. Sofort!"
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.74,
+    "Ich brauche Geld. Sofort!"
+   ]
+  ]
+ },
+ "25": {
+  "file": "max_25.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   2.02
+  ],
+  "dur": 2.14,
+  "asr": [
+   "900 Euro",
+   "6 Tage"
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.06,
+    "900 Euro"
+   ],
+   [
+    1.33,
+    2.02,
+    "6 Tage"
+   ]
+  ]
+ },
+ "26": {
+  "file": "max_26.mp3",
+  "who": "max",
+  "speech": [
+   0.06,
+   7.81
+  ],
+  "dur": 7.811,
+  "asr": [
+   "Ihr entscheidet.",
+   "a",
+   "Ich streame 12 Stunden ohne Pause.",
+   "B",
+   "Ich rufe Mama an und bitte sie um das Geld."
+  ],
+  "words_t": [
+   [
+    0.06,
+    0.94,
+    "Ihr entscheidet."
+   ],
+   [
+    1.4,
+    1.77,
+    "a"
+   ],
+   [
+    2.08,
+    4.3,
+    "Ich streame 12 Stunden ohne Pause."
+   ],
+   [
+    4.76,
+    5.1,
+    "B"
+   ],
+   [
+    5.37,
+    7.81,
+    "Ich rufe Mama an und bitte sie um das Geld."
+   ]
+  ]
+ },
+ "27": {
+  "file": "max_27.mp3",
+  "who": "max",
+  "speech": [
+   0.12,
+   4.76
+  ],
+  "dur": 4.98,
+  "asr": [
+   "Schreibt A oder B in die Kommentare.",
+   "und teilt das Video. Das sind 5 Euro für mich."
+  ],
+  "words_t": [
+   [
+    0.12,
+    1.99,
+    "Schreibt A oder B in die Kommentare."
+   ],
+   [
+    2.2,
+    4.76,
+    "und teilt das Video. Das sind 5 Euro für mich."
+   ]
+  ]
+ }
+}
