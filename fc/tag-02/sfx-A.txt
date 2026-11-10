@@ -1,0 +1,41 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.2  |  Schiedsrichter-Pfiff, Stadion-Jubel steigt an, 3 Sekunden
+00:02.9  |  Gewaltiger Fan-Jubel, Trommeln, 3 Sekunden
+00:13.1  |  Messenger-Pling, kurz
+00:13.8  |  Pling, kurz
+00:14.3  |  Pling, kurz
+00:14.8  |  Pling, kurz
+00:15.4  |  Pling, kurz
+00:16.0  |  Pling, kurz
+00:16.4  |  Pling, kurz
+00:17.2  |  Pling, kurz
+00:18.0  |  Trommelwirbel, Fans singen, 2 Sekunden
+00:20.2  |  Megafon-Durchsage, kurz, Jubel
+00:23.2  |  Fanfare, kurz, dann eine Trillerpfeife, laut
+00:28.3  |  Kurze Fanfare, dann Jubel
+00:36.6  |  Kurzer Pling, Jubel
+00:40.1  |  Dicke Katze miaut tief, träge, komisch
+00:46.5  |  Stempel-Schlag, laut
+00:48.7  |  Schiedsrichter-Pfiff, Anstoß
+00:54.1  |  Fußball wird getreten, dumpfer Schlag
+00:54.4  |  Gegner-Jubel, kurzes Buh der Fans
+00:55.3  |  Trauriges Posaunen-'Wah-wah-wah'
+00:57.3  |  Fußball wird getreten, dumpfer Schlag
+01:00.4  |  Wuchtiger Kopfball-Aufprall
+01:01.3  |  Tor-Jubel, Horn, Stadion explodiert
+01:03.2  |  Letzte-Minute-Spannung: tiefer Herzschlag, Trommeln, Crowd summt
+01:08.2  |  Wuchtiger Kopfball-Aufprall, dann Stadion explodiert, Horn
+01:08.9  |  Siegesgesang, Fans singen 'Oh wie ist das schön'-ähnlich, 3 Sekunden
+01:11.4  |  Taschenrechner-Tippen
+01:14.2  |  Kassen-Klingeln, 'Cha-Ching' und Jubel, Münzregen
+01:16.4  |  Game-Show-Fanfare, kurz
+01:22.8  |  Fanfare, kurz, dann Jubel
+01:27.3  |  Messenger-Pling, Like-Pop
+01:33.0  |  Jingle, triumphal, 'Ta-da!'
+01:36.4  |  Münzen klimpern, kurz
+01:37.7  |  Münzen klimpern, Jackpot
+01:39.7  |  Pling, kurz, dann Trillerpfeife
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Fußball-Comedy-Underscore, Stadion-Atmosphäre, Blasmusik-Tuba und Snare, leicht schief, 110 BPM, Loop, ohne Gesang

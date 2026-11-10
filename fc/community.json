@@ -1,0 +1,104 @@
+{
+  "_hinweis": "ECHTE Zahlen eintragen: fans = Follower (1 Follower = 1 Fan, 5 € für den Verein), likes = Likes (1 € je Like). Danach: python fc/src/gen_docs.py und python fc/src/render.py 2",
+  "fans": {
+    "2": 67
+  },
+  "likes": {
+    "2": 83
+  },
+  "vote1": {
+    "A": 75,
+    "B": 52,
+    "C": 52
+  },
+  "_hinweis_vote1": "Echtes Ergebnis Tag 1: A (Trikots) gewinnt mit 32 Stimmen = 75 %. B und C sind Platzhalter, weil A gewonnen hat.",
+  "neuzugaenge": {
+    "bobby": {
+      "typ": "Maskottchen (fette Katze)",
+      "tag": false,
+      "aufpasser": "@Ahmad",
+      "aufpasser_status": "auf Probe"
+    },
+    "rob": {
+      "tag": "@Rob",
+      "position": "rechter Fluegel",
+      "nummer": 10,
+      "look": "blonde Locken, Tape rechte Hand, hohe Socken"
+    },
+    "jeremy": {
+      "tag": "@Jeremy_MGD",
+      "position": "Stuermer",
+      "nummer": null,
+      "gesprochen": "Jeremy M G D",
+      "gekauft": false,
+      "hinweis": "kostenloser Bewerbungs-Gewinner, NICHT der gekaufte Stuermer aus Variante C"
+    },
+    "kapitaen": {
+      "hinweis": "Kapitaen wird danach festgelegt (neuer Kapitaen kommt noch), Video erst danach",
+      "tag": null
+    },
+    "trainer": {
+      "tag": "@Ben",
+      "rolle": "Trainer",
+      "hinweis": "ersetzt den Platzhalter Manni"
+    }
+  },
+  "dauerkarten": [
+    {
+      "nr": 1,
+      "tag": "@Eugen.xclose",
+      "gesprochen": "Eugen x close"
+    },
+    {
+      "nr": 2,
+      "tag": "@Yannis",
+      "gesprochen": "Yannis"
+    },
+    {
+      "nr": 3,
+      "tag": "@Verox",
+      "gesprochen": "Verox"
+    },
+    {
+      "nr": 4,
+      "tag": "@Alexander",
+      "gesprochen": "Alexander"
+    },
+    {
+      "nr": 5,
+      "tag": "@DerDari",
+      "gesprochen": "Der Dari"
+    },
+    {
+      "nr": 6,
+      "tag": "@Malik",
+      "gesprochen": "Malik"
+    },
+    {
+      "nr": 7,
+      "tag": "@Gulian",
+      "gesprochen": "Gulian"
+    },
+    {
+      "nr": 8,
+      "tag": "@Ben",
+      "gesprochen": "Ben"
+    }
+  ],
+  "_hinweis_namen": "Kommentierende Personen mit @ einblenden, Tiere (Bobby) ohne @. dauerkarten: Liste der neuen Follower mit Dauerkarte, kommt vom Nutzer.",
+  "_hinweis_vote1_erwartung": "Nutzer erwartet Sieg von A (Trikots); neue Zahlen kommen spaeter von ihm.",
+  "trikot_ideen": {
+    "aktiv": true,
+    "regel": "Bei Sieg von A (Trikots): Zuschauer schreiben Trikot-Ideen in die Kommentare, der Top-Kommentar wird das neue Trikot (im Video danach gezeigt)."
+  },
+  "vote1_stimmen": {
+    "A": 32
+  },
+  "ultras": {
+    "leiter": {
+      "tag": "@ToniJaeger",
+      "rolle": "Ultra-Leiter",
+      "gesprochen": "Toni Jaeger"
+    }
+  }
+}

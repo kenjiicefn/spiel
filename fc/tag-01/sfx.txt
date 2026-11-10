@@ -1,0 +1,33 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.0  |  Schiedsrichter-Pfiff, laut und kurz, dann Stadion-Jubel, 2 Sekunden
+00:00.5  |  Kurzer Comedy-Stinger: Trompete 'Ta-da', 1 Sekunde
+00:07.7  |  Wellblech-Tür quietscht, dann ein einzelner Hund bellt in der Ferne
+00:13.4  |  Trauriges Posaunen-'Wah-wah-wah'
+00:16.3  |  Gemurmel auf einem Fußballplatz, leise, dann ein kleines Akkordeon-Motiv
+00:20.4  |  Moped knattert vorbei, Hupe, 1 Sekunde
+00:25.0  |  Schwere Schritte in Gummistiefeln durch Matsch, 2 Schläge
+00:28.0  |  Champions-League-artige Hymne, Chor und Pauken, 3 Sekunden, episch
+00:29.6  |  Stadion-Jubel, kurz
+00:31.5  |  Anstoß-Pfiff und Trommel-Wirbel, kurz
+00:34.5  |  Einzelne Grille zirpt, Windgeräusch, peinliche Stille
+00:38.5  |  Stadionjubel steigt langsam an, dann Klatschen
+00:43.5  |  Messenger-Pling, kurz
+00:46.5  |  Jingle, triumphal, 'Ta-da!'
+00:48.8  |  Münzen klimpern, kurz
+00:51.0  |  Münzen klimpern, Jackpot
+00:54.0  |  Pling, kurz
+00:54.8  |  Pling, kurz
+00:55.6  |  Pling, kurz
+00:56.8  |  Pling, kurz, dann Trillerpfeife
+00:58.9  |  Messenger-Pling, Like-Pop
+01:04.0  |  Münzen klimpern in einer Blechdose, 2 Sekunden
+01:05.8  |  Kassen-Klingeln, kurz
+01:08.4  |  Game-Show-Fanfare, kurz
+01:09.8  |  Pling, kurz
+01:11.3  |  Pling, kurz
+01:12.9  |  Pling, kurz
+01:15.3  |  Ticken einer Uhr, leise, bis zum Ende
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Fußball-Comedy-Underscore, Stadion-Atmosphäre, Blasmusik-Tuba und Snare, leicht schief, 110 BPM, Loop, ohne Gesang
