@@ -111,12 +111,8 @@ def build_world():
     d.rectangle([560, 230, 2040, 830], fill=(40, 30, 60), outline=OUT, width=8)
     for i in range(4):
         d.rectangle([580, 250 + i * 140, 2020, 250 + (i + 1) * 140], fill=[(70, 54, 100), (52, 40, 82)][i % 2], outline=OUT, width=6)
-    # rechts: Haupttribuene, links: Gegengerade, unten: kleine Tribuene
+    # rechts: Haupttribuene (links und unten ist noch nichts gebaut)
     _vterrace(d, 2040 + 60, 2480, 900, 2900, 4, [(128, 92, 64), (112, 80, 54)])
-    _vterrace(d, 120, 560 - 60, 900, 2900, 4, [(128, 92, 64), (112, 80, 54)], rev=True)
-    d.rectangle([660, 2990, 1940, 3280], fill=(118, 84, 58), outline=OUT, width=8)
-    for i in range(3):
-        d.rectangle([680, 3010 + i * 90, 1920, 3010 + (i + 1) * 90], fill=[(128, 92, 64), (112, 80, 54)][i % 2], outline=OUT, width=6)
     # Spielfeld (Acker mit Pflugstreifen)
     PX0, PX1, PY0, PY1 = 640, 1960, 900, 2900
     d.rectangle([PX0 - 30, PY0 - 30, PX1 + 30, PY1 + 30], fill=GRASS, outline=OUT, width=8)
@@ -158,11 +154,8 @@ def build_world():
     s = _label("HAUPTTRIBÜNE", 360)
     r = s.rotate(90, expand=True)
     img.paste(r, (2490, 1700), r)
-    s = _label("GEGENGERADE", 360)
-    r = s.rotate(-90, expand=True)
-    img.paste(r, (60, 1700), r)
     # Bandenwerbung
-    _board(img, 1300, 3000 - 110, "FC GRÄTSCHE", 400)
+    _board(img, 1300, 2960, "FC GRÄTSCHE", 400)
     _board(img, 1010, 862, "KREISKLASSE C", 300)
     _board(img, 1590, 862, "100 TAGE", 300)
     # Tore
@@ -212,7 +205,7 @@ def _seats():
             left.append((xc + rnd.randint(-4, 4), y + rnd.randint(-3, 3), 0.6 + ci * 0.03, rnd.randint(0, 11)))
             y += 70
     groups = {}
-    for name, seats in (("top", top), ("right", right), ("left", left)):
+    for name, seats in (("top", top), ("right", right)):
         order = list(range(len(seats))); rnd.shuffle(order)
         groups[name] = (seats, order)
     return groups
@@ -270,8 +263,7 @@ def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
         return x0 - m <= x <= x0 + w + m and y0 - m <= y <= y0 + h + m + 260
     fans = min(fans, 110)
     n_top = int(round(fans * 20 / 110))
-    n_right = int(round(fans * 55 / 110))
-    counts = {"top": n_top, "right": n_right, "left": max(0, int(round(fans)) - n_top - n_right)}
+    counts = {"top": n_top, "right": min(int(round(fans)) - n_top, len(GROUPS["right"][0]))}
     items = []
     for gname, (seats, order) in GROUPS.items():
         for i in order[:counts[gname]]:
