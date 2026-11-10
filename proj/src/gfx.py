@@ -373,7 +373,35 @@ def bg_hotel():
     return c.out().convert("RGB")
 
 
-BGS = {"auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
+def bg_chaos():
+    """Kueche nach der Hausdurchsuchung: offener Kuehlschrank, Loch in der Wand, Scherben, Absperrband."""
+    base = bg_kitchen().convert("RGBA")
+    c = Cv(W, H)
+    # Kuehlschranktuer abgerissen / schraeg
+    c.poly([(700, 330), (1060, 330), (1060, 800), (700, 800)], (40, 44, 60, 255), ow=10)
+    c.poly([(690, 820), (1070, 760), (1090, 1480), (700, 1520)], (225, 230, 240, 255), ow=10)
+    # Loch in der Wand mit Rissen
+    c.poly([(120, 520), (300, 470), (400, 600), (330, 740), (170, 720)], (52, 38, 104, 255), ow=9)
+    for (x0, y0, x1, y1) in ((300, 470, 470, 380), (400, 600, 560, 640), (170, 720, 80, 860), (120, 520, 60, 440)):
+        c.line([(x0, y0), (x1, y1)], 7, OUT, cap=False)
+    # umgekippter Stuhl + Scherben + Papiere am Boden
+    c.rect(300, 1470, 520, 1500, (150, 98, 60, 255), r=6, ow=8)
+    c.line([(320, 1500), (300, 1590)], 14, (150, 98, 60, 255)); c.line([(500, 1500), (540, 1580)], 14, (150, 98, 60, 255))
+    for (x, y) in ((620, 1560), (700, 1590), (800, 1550), (900, 1600)):
+        c.poly([(x, y), (x + 40, y - 14), (x + 28, y + 20)], (235, 240, 250, 255), ow=5)
+    for (x, y, a) in ((120, 1560, 10), (220, 1600, -8), (860, 1480, 6)):
+        c.rect(x, y, x + 120, y + 80, (245, 245, 250, 255), ow=5)
+    # Absperrband
+    for (y0, y1) in ((1010, 960), (1070, 1020)):
+        c.poly([(-20, y0), (W + 20, y1), (W + 20, y1 + 46), (-20, y0 + 46)], (255, 214, 60, 255), ow=7)
+        for xx in range(0, W + 60, 90):
+            yy = y0 + (y1 - y0) * xx / W
+            c.poly([(xx, yy + 4), (xx + 40, yy), (xx + 66, yy + 40), (xx + 26, yy + 44)], (30, 30, 40, 255))
+    base.alpha_composite(c.out())
+    return base.convert("RGB")
+
+
+BGS = {"chaos": bg_chaos, "auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
 _bgc = {}
 _fgc = {}
 

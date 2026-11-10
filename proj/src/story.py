@@ -954,8 +954,126 @@ def tag4_t2c():
     }
 
 
+# ----------------------------------------------------------------- TAG 5
+def tag5(variant="A"):
+    """Tag 5: Rueckblick, Abrechnung, Tims 5-EUR-Spende, Schaden im Haus, Koeder-Chat mit Harry Prime."""
+    d0 = lambda v: f"{v:,}".replace(",", ".")
+    LIKES, FOLL_NEW, FOLL_TOTAL, GOAL = 1100, 558, 3308, 4000
+    VIEWS, PER_VIEW, REPAIR = 11000, 5, 41000
+    K0 = 73026.47                                    # Endstand Tag 4 Teil 2
+    B1 = LIKES * 1 + FOLL_NEW * 5                    # 3.890
+    DON = VIEWS * PER_VIEW                           # 55.000
+    K1 = round(K0 + B1, 2); K2 = round(K1 + DON, 2); K3 = round(K2 - REPAIR, 2)
+    chat1 = [("me", "Alles klar, Chef."), ("them", "Zeig im nächsten Video meinen QR-Code. Dafür 3 Bitcoin."),
+             ("me", "Gerne. Wann?"), ("them", "Du klingst nervös, Max.")]
+    ch_end = dict(kind="choice", t=0.0, q="WAS MACHT MAX?", qw=17, next=6, share=True, footer="short",
+                  a=("Live-Falle für Harry", ["AB 4.000 FOLLOWERN", "BRANDT VERFOLGT DIE SPUR"]),
+                  b=("Harry allein treffen", ["OHNE BRANDT", "RISKANT, MEHR GELD"]))
+    shots = [
+        {"id": "t6r", "bg": "dark", "hud": {"konto": K0, "rw": 55}, "char": None,
+         "ov": [dict(kind="recap", t="l0#1", at=["l0#1", "l0#10", "l0#16", "l0#26"],
+                     rows=["100 TAGE FÜR 1 MILLION", "HARRY PRIME: 2 BITCOIN", "NAME GESAGT · BITCOIN WEG", "„DAS WAR NUR DER ANFANG.“"])],
+         "lines": [
+             L("max", "[fast] Bisher: Hundert Tage für eine Million, sonst fliege ich raus. Harry Prime schenkt mir zwei Bitcoin. Ich sage der Polizei seinen Namen. Die Bitcoin sind weg. Harry schreibt: Das war nur der Anfang.",
+               "BISHER: *100 TAGE* FÜR EINE MILLION, SONST FLIEGE ICH RAUS. HARRY PRIME SCHENKT MIR *ZWEI BITCOIN.* ICH SAGE DER POLIZEI SEINEN NAMEN. DIE BITCOIN SIND WEG. HARRY SCHREIBT: *DAS WAR NUR DER ANFANG.*"),
+         ]},
+        {"id": "t6p", "bg": "dark", "hud": {"konto": K0, "rw": 55}, "hold": 1.1,
+         "char": dict(pose="armsup", face="joy", y=1230, scale=0.55),
+         "ov": [dict(kind="poll", t=0.0, a=("Mit Harry schreiben", 62), b=("Harry outen", 38), votes="", winner="a")],
+         "sfx": [(0.0, "Whoosh, Karte fährt ein")],
+         "lines": [L("max", "[excited] Ihr habt entschieden. A.", "IHR HABT ENTSCHIEDEN. *A.*")]},
+        {"id": "t6a", "bg": "dark", "hud": {"konto": K0, "rw": 55},
+         "hud_events": [("l0#4", {"konto": K1}), ("l2#4", {"konto": K2})],
+         "char": dict(pose="armsup", face="joy", y=1230, scale=0.55),
+         "ov": [dict(kind="math", t="l0#0", at=["l0#0", "l0#2", "l0#4"], until="l1",
+                     rows=[(f"{d0(LIKES)} LIKES × 1 €", "w"), (f"{d0(FOLL_NEW)} FOLLOWER × 5 €", "w"), (f"= +{d0(B1)} €", "g")]),
+                dict(kind="konto_pop", t="l0#4", text=f"+{d0(B1)} €"),
+                dict(kind="chat", t="l1#2", at=["l1#2"], until="l2", title="TOP-KOMMENTAR", msgs=[("them", "Tim: Ich spende dir 5 € pro Aufruf.")]),
+                dict(kind="math", t="l2#0", at=["l2#0", "l2#4"], rows=[(f"{d0(VIEWS)} AUFRUFE × 5 €", "w"), (f"= +{d0(DON)} €", "g")]),
+                dict(kind="konto_pop", t="l2#4", text=f"+{d0(DON)} €")],
+         "sfx": [("l1#2", "Messenger"), ("l2#4", "Kassen-Klingeln")],
+         "lines": [
+             L("max", f"Elfhundert Likes, fünfhundertachtundfünfzig Follower: dreitausendachthundertneunzig Euro.",
+               f"*{d0(LIKES)} LIKES,* *{d0(FOLL_NEW)} FOLLOWER:* *{d0(B1)} €.*"),
+             L("max", "[warmly] Und Tim schreibt: Ich spende dir fünf Euro pro Aufruf.", "UND *TIM* SCHREIBT: ICH SPENDE DIR *5 € PRO AUFRUF.*"),
+             L("max", "Elftausend Aufrufe mal fünf. Fünfundfünfzigtausend Euro! [laughs] Danke, Tim.",
+               f"*{d0(VIEWS)} AUFRUFE* MAL *5.* *{d0(DON)} €!* DANKE, TIM."),
+         ]},
+        {"id": "t6h", "bg": "chaos", "hud": {"konto": K2, "rw": 55},
+         "hud_events": [("l5", {"konto": K3, "rw": 25})],
+         "char": dict(pose="idle", face="shock", x=330, y=1230, scale=0.55),
+         "ov": [dict(kind="mama_door", t=0.0),
+                dict(kind="bill", t="l2#1", at=["l2#1", "l2#3", "l2#5", "l2#7", "l2#9", "l2#16"], until="l5",
+                     rows=[("HAUSTÜR", "4.800 €"), ("KÜCHE", "16.500 €"), ("BODEN", "11.200 €"), ("FENSTER", "4.500 €"), ("MAX' ZIMMER", "4.000 €")],
+                     total=f"{d0(REPAIR)} €"),
+                dict(kind="konto_pop", t="l5#0", text=f"−{d0(REPAIR)} €")],
+         "sfx": [(0.0, "Tür fliegt auf")],
+         "lines": [
+             L("mama", "[shouting] Max! Komm her!", "MAMA: MAX! KOMM HER!"),
+             L("max", "[shocked] Die Haustür. Die Küche. [whispers] Karl, du lebst.", "DIE HAUSTÜR. DIE KÜCHE. *KARL, DU LEBST.*"),
+             L("mama", "[dry] Die Polizei hat alles aufgerissen. Der Staat zahlt irgendwann. In einem Jahr. Hier die Rechnung: einundvierzigtausend Euro.",
+               f"MAMA: DIE POLIZEI HAT ALLES AUFGERISSEN. DER STAAT ZAHLT IRGENDWANN. IN EINEM JAHR. HIER DIE RECHNUNG: *{d0(REPAIR)} EURO.*"),
+             L("max", "[screams] Einundvierzigtausend?!", f"*{d0(REPAIR)}?!*"),
+             L("mama", "[dry] Auf dich später, hab ich gesagt. Später ist jetzt.", "MAMA: AUF DICH SPÄTER, HAB ICH GESAGT. *SPÄTER IST JETZT.*"),
+             L("max", "[sighs] Ich zahle.", "*ICH ZAHLE.*"),
+             L("mama", "[softly] Zum ersten Mal machst du etwas richtig.", "MAMA: ZUM ERSTEN MAL MACHST DU ETWAS *RICHTIG.*"),
+         ]},
+        {"id": "t6b", "bg": "room", "hud": {"konto": K3, "rw": 25},
+         "char": dict(pose="phone", face="worry", prop="phone", y=1230, scale=0.55),
+         "ov": [dict(kind="chat", t="l1#0", at=["l1#0", "l2#0", "l5#0", "l6#0"], title="UNBEKANNT", msgs=chat1)],
+         "sfx": [("l2#0", "Messenger")],
+         "lines": [
+             L("beamter", "Sie tippen, ich diktiere. Schreiben Sie: Alles klar, Chef.", "BRANDT: SIE TIPPEN, ICH DIKTIERE. SCHREIBEN SIE: *ALLES KLAR, CHEF.*"),
+             L("max", "Alles klar, Chef. [whispers] Ich hab Angst.", "ALLES KLAR, CHEF. *ICH HAB ANGST.*"),
+             L("harry", "[whispers] Gut, dass du dich meldest. Zeig im nächsten Video einen QR-Code. Meine Wallet. Dafür bekommst du drei Bitcoin.",
+               "HARRY PRIME: GUT, DASS DU DICH MELDEST. ZEIG IM NÄCHSTEN VIDEO EINEN *QR-CODE.* MEINE *WALLET.* DAFÜR BEKOMMST DU *DREI BITCOIN.*"),
+             L("max", "[whispers] Wieder Geldwäsche.", "*WIEDER GELDWÄSCHE.*"),
+             L("beamter", "Schreiben Sie: Gerne. Wann?", "BRANDT: SCHREIBEN SIE: *GERNE. WANN?*"),
+             L("max", "Gerne. Wann? Chef.", "GERNE. WANN? CHEF."),
+             L("harry", "[whispers] Du klingst nervös, Max.", "HARRY PRIME: DU KLINGST *NERVÖS,* MAX."),
+             L("max", "[panicking] Ich? Total entspannt. Chef.", "ICH? TOTAL ENTSPANNT. CHEF."),
+         ]},
+        {"id": "t6t", "bg": "dark", "hud": {"konto": K3, "rw": 25},
+         "char": dict(pose="handshead", face="shock", prop="phone", y=1230, scale=0.55),
+         "ov": [dict(kind="chat", t="l0#0", at=["l0#0"], until="l1", title="UNBEKANNT",
+                     msgs=[("them", "Vor eurem Haus steht Streife zwölf. Schöne Grüße an Brandt.")]),
+                dict(kind="sticker", t="l1#4", label="MAULWURF?", val="LEITSTELLE", col="r", y=440, snd="alert")],
+         "sfx": [(0.0, "Spannungs-Puls")],
+         "lines": [
+             L("harry", "[whispers] Vor eurem Haus steht Streife zwölf. Schöne Grüße an Brandt.",
+               "HARRY PRIME: VOR EUREM HAUS STEHT *STREIFE ZWÖLF.* SCHÖNE GRÜSSE AN *BRANDT.*"),
+             L("beamter", "Streife zwölf. Die Nummer kannte nur die Leitstelle. Jemand redet.",
+               "BRANDT: STREIFE ZWÖLF. DIE NUMMER KANNTE NUR DIE *LEITSTELLE.* *JEMAND REDET.*"),
+             L("max", "[whispers] Jemand bei der Polizei arbeitet für ihn.", "*JEMAND BEI DER POLIZEI* ARBEITET FÜR IHN."),
+         ]},
+        {"id": "t6g", "bg": "dark", "hud": {"konto": K3, "rw": 25},
+         "char": dict(pose="armsup", face="joy", y=1230, scale=0.55),
+         "ov": [dict(kind="goal", t="l0#0", cur=FOLL_TOTAL, goal=GOAL)],
+         "lines": [
+             L("max", f"[nervous] Dreitausenddreihundertacht Follower. Bei viertausend gehe ich live. Euch fehlen sechshundertzweiundneunzig.",
+               f"*{d0(FOLL_TOTAL)} FOLLOWER.* BEI *4.000* GEHE ICH *LIVE.* EUCH FEHLEN *{d0(GOAL - FOLL_TOTAL)}.*"),
+         ]},
+        {"id": "t6e", "bg": "dark", "hud": {"konto": K3, "rw": 25}, "hold": 0.6,
+         "char": None, "ov": [ch_end],
+         "sfx": [(0.0, "Game-Show-Fanfare, kurz")],
+         "lines": [
+             L("max", "[excited] Folge sechs: Ihr entscheidet! A: Live-Falle für Harry. B: Ich treffe Harry allein.",
+               "FOLGE *6:* IHR ENTSCHEIDET! *A:* LIVE-FALLE FÜR HARRY. *B:* ICH TREFFE HARRY ALLEIN."),
+             L("max", "Schreib A oder B. Ein Like ein Euro, ein Follower fünf, ein Share zwei. Also los, Daumen hoch, teilen und folgen!",
+               "SCHREIB *A* ODER *B.* *1 LIKE = 1 €,* *1 FOLLOWER = 5 €,* *1 SHARE = 2 €.* ALSO LOS, DAUMEN HOCH, TEILEN UND FOLGEN!"),
+         ]},
+    ]
+    return {
+        "tag": 5, "title": "Der Preis", "variant": variant, "gap": 0.10, "lead": 0.15,
+        "hud0": {"konto": K0, "rw": 55}, "shots": shots,
+        "caption": "Tag 5: Tim spendet 5 € pro Aufruf, Mama stellt die Rechnung, und Harry Prime weiß mehr, als er wissen dürfte. 👇 A oder B",
+        "tags": "#storytime #comic #deutsch #duentscheidest #millionär #obdachlos #polizei #fyp",
+        "pinned": "A = Live-Falle für Harry 🎣  |  B = Harry allein treffen 🕶️ — schreib A oder B!  |  1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €",
+    }
+
+
 def get(tag, variant="A"):
-    return {1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
+    return {1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
 
 
 JOBS = [(1, "A"), (2, "A"), (2, "B"), (3, "A"), (3, "B"), (4, "B")]

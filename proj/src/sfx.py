@@ -486,6 +486,10 @@ def events(ep):
                 ev.append((t, o.get("snd", "pop"), 1.0))
             elif k in ("watch", "course"):
                 ev.append((t, "pop", 1.0))
+            elif k in ("recap", "bill"):
+                ev.append((t, "whoosh", 0.8))
+                for x in o["at"]:
+                    ev.append((t0 + x, "pop" if k == "recap" else "coin", 0.9))
             elif k == "goal":
                 ev.append((t, "whoosh", 0.9)); ev.append((t + 0.35, "coin", 1.0))
             elif k == "stamp":

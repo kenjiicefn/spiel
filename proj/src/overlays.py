@@ -262,6 +262,42 @@ def card_goal(o, blink):
     return cached(("goal", id(o), blink), mk)
 
 
+def card_recap(o, n):
+    """BISHER-Karte: Stichpunkte erscheinen nacheinander."""
+    rows = o["rows"]
+    def mk():
+        c = Cv(940, 140 + 135 * len(rows))
+        c.rect(10, 10, 930, 130 + 135 * len(rows), (20, 14, 52, 250), r=46, ow=11, oc=GOLD)
+        c.text((470, 78), "BISHER", 60, GOLD, ow=5)
+        for i, txt in enumerate(rows[:n]):
+            y0 = 140 + i * 135
+            c.rect(40, y0, 900, y0 + 112, (45, 36, 92, 255), r=28, ow=7)
+            c.text((470, y0 + 58), txt, 40 if len(txt) < 28 else 34, WHITE, ow=5)
+        return c.out()
+    return cached(("recap", id(o), n), mk)
+
+
+def card_bill(o, n):
+    """Reparaturrechnung: Zeilen (Posten, Betrag) + Summe."""
+    rows = o["rows"]
+    def mk():
+        c = Cv(940, 190 + 90 * (len(rows) + 1))
+        c.rect(10, 10, 930, 180 + 90 * (len(rows) + 1), (250, 246, 232, 255), r=40, ow=10)
+        c.text((470, 78), "RECHNUNG", 62, (150, 30, 40, 255), ow=0)
+        c.line([(60, 130), (880, 130)], 6, OUT, cap=False)
+        for i, (lab, val) in enumerate(rows[:min(n, len(rows))]):
+            y = 190 + i * 90
+            c.text((70, y), lab, 44, OUT, anchor="lm", ow=0)
+            c.text((870, y), val, 44, OUT, anchor="rm", ow=0)
+        if n > len(rows):
+            y = 190 + len(rows) * 90
+            c.line([(60, y - 40), (880, y - 40)], 6, OUT, cap=False)
+            c.text((70, y), "SUMME", 54, (150, 30, 40, 255), anchor="lm", ow=0)
+            c.text((870, y), o["total"], 58, (150, 30, 40, 255), anchor="rm", ow=0)
+        return c.out()
+    return cached(("bill", id(o), n), mk)
+
+
 def card_rule(o, n=2):
     def mk():
         sh3 = bool(o.get("share"))
@@ -460,6 +496,14 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
     elif k == "rule":
         n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else (3 if o.get("share") else 2)
         pasteo(base, card_rule(o, n_r), 540, 705 if o.get("share") else 700, pop * (0.9 if o.get("share") else 1.0), fade)
+    elif k == "recap":
+        n_r = sum(1 for tt in o["at"] if lt >= tt)
+        if n_r >= 1:
+            pasteo(base, card_recap(o, min(n_r, len(o["rows"]))), 540, 330 + (140 + 135 * len(o["rows"])) / 2, pop, fade)
+    elif k == "bill":
+        n_r = sum(1 for tt in o["at"] if lt >= tt)
+        if n_r >= 1:
+            pasteo(base, card_bill(o, min(n_r, len(o["rows"]) + 1)), 540, 320 + (190 + 90 * (len(o["rows"]) + 1)) / 2, pop, fade)
     elif k == "goal":
         pasteo(base, card_goal(o, int(lt * 2.5) % 2 == 0), 540, 760, pop, fade)
     elif k == "donate":
