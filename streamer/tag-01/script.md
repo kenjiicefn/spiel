@@ -86,7 +86,7 @@
 
 ## Szene 12 · `stills/12_ab.png` · Konto 47.50 € · Rauswurf in 6 Tagen
 *Bild:* A/B-Karte.
-- **MAX** (26): Ihr entscheidet. A: ein zwölf-Stunden-Marathon-Stream. B: Ich breche in den Chat vom größten Streamer der Stadt ein.  
-  Untertitel: `*A:* 12-STUNDEN-MARATHON-STREAM. *B:* ICH BRECHE IN *KAIS CHAT* EIN.`
+- **MAX** (26): Ihr entscheidet. A: ein zwölf-Stunden-Marathon-Stream. B: Ich bettel den größten Streamer der Stadt live an.  
+  Untertitel: `*A:* 12-STUNDEN-MARATHON-STREAM. *B:* ICH BETTEL *KAI* LIVE AN.`
 - **MAX** (27): Schreibt A oder B in die Kommentare. Und teilt das Video, das sind fünf Euro für mich!  
   Untertitel: `SCHREIBT *A* ODER *B.* TEILEN = *5 €!*`

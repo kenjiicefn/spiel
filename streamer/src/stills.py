@@ -326,7 +326,7 @@ def t1_frames():
     hud(im, 47.50, 6, 1); sticker(im, "ZUSCHAUER", "3", CYAN_T, x=700, y=380, rot=3)
     caption(im, [("ICH BRAUCHE", False), ("GELD.", True), ("SOFORT.", True)], y=1600); F["11_cliff"] = im
     # 12 A/B
-    im = new_frame("dark"); card_poll(im, ["12-STUNDEN-", "MARATHON-STREAM"], ["IN KAIS CHAT", "EINBRECHEN"], y=250)
+    im = new_frame("dark"); card_poll(im, ["12-STUNDEN-", "MARATHON-STREAM"], ["STREAMER KAI", "LIVE ANBETTELN"], y=250)
     put_max(im, "shrug", "think", None, x=330, y=1290, scale=0.62); hud(im, 47.50, 6, 1); F["12_ab"] = im
     return F
 
