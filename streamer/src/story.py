@@ -71,12 +71,12 @@ def tag1():
                        L("max", "Neunhundert Euro. Sechs Tage.", "*900 €.* *6 TAGE.*")]},
             {"still": "12_ab", "konto": 47.50, "tage": 6, "what": "A/B-Karte.",
              "sfx": [(0.0, "Whoosh, Trommelwirbel kurz")],
-             "lines": [L("max", "Ihr entscheidet. A: ein zwölf-Stunden-Marathon-Stream. B: Ich spam den Chat vom größten Streamer der Stadt zu.", "*A:* 12-STUNDEN-MARATHON-STREAM. *B:* ICH SPAM *KAIS CHAT* ZU."),
+             "lines": [L("max", "Ihr entscheidet. A: Ich streame zwölf Stunden ohne Pause. B: Ich rufe Mama an und bitte sie um das Geld.", "*A:* ICH STREAME *12 STUNDEN* OHNE PAUSE. *B:* ICH RUFE *MAMA* AN."),
                        L("max", "Schreibt A oder B in die Kommentare. Und teilt das Video, das sind fünf Euro für mich!", "SCHREIBT *A* ODER *B.* TEILEN = *5 €!*")]},
         ],
         "musik": "Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 90 Sekunden",
         "caption": "Max (19) hat die Schule geschmissen, 47,50 € übrig und in 7 Tagen muss die Kaution (900 €) bezahlt sein. 😱\n♥ 1 Like = 1 € · ✎ 1 Kommentar = 2 € · ➤ 1 Teilen = 5 € · ★ 1 Follower = 10 €\nSchreib A oder B in die Kommentare! (Kein echtes Geld, reine Comic-Story)\n#streameroderobdachlos #twitch #streamer #storytime #comic #fyp #viral #obdachlos #millionär",
-        "pinned": "A oder B? 👇 A = 12-Stunden-Marathon-Stream · B = Kais Chat zuspammen. Teilen = 5 €, Follower = 10 €!",
+        "pinned": "A oder B? 👇 A = 12 Stunden nonstop streamen · B = Mama anrufen und um das Geld bitten. Teilen = 5 €, Follower = 10 €!",
     }
 
 
