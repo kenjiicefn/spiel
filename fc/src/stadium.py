@@ -8,7 +8,7 @@ import fcart
 from fcart import LILA, LILA_D, GOLDJ, GRASS, GRASS_D, DIRT, DIRT_D
 import fcov
 
-WW, WH = 2600, 3600
+WW, WH = 5600, 2400
 VW, VH = 1080, 1920
 ULTRAS = 20                      # so viele der Fans stehen im Ultra-Block
 _world = None
@@ -74,113 +74,117 @@ def _paste(img, sp, x, y_bottom):
     img.paste(sp, (int(x - sp.width / 2), int(y_bottom - sp.height)), sp)
 
 
-def _vterrace(d, x0, x1, ytop, ybot, n, cols, rev=False):
-    w = (x1 - x0) / n
-    for i in range(n):
-        j = n - 1 - i if rev else i
-        d.rectangle([x0 + i * w, ytop, x0 + (i + 1) * w, ybot], fill=cols[j % 2], outline=OUT, width=6)
-
-
-def _board(img, x, y, txt, w=300, vertical=False):
+def _board(img, x, y, txt, w=300):
     c = Cv(w, 60)
     c.rect(4, 4, w - 4, 56, LILA + (255,), r=8, ow=6)
     c.text((w / 2, 31), txt, 26, GOLDJ, f="blk")
     im = c.out()
-    if vertical:
-        im = im.rotate(90, expand=True)
     img.paste(im, (int(x - im.width / 2), int(y - im.height / 2)), im)
 
 
+HOR = 1000          # Horizont (Augenhoehe auf dem Spielfeld)
+XN, XE, XS, XW = 2200, 3950, 5000, 700       # Blickrichtungen: Norden = Ultra-Block hinter dem Tor, Osten = Haupttribuene
+
+
+def _mast(d, x, ytop):
+    d.rectangle([x - 14, ytop, x + 14, HOR + 30], fill=(70, 60, 100), outline=OUT, width=6)
+    d.rounded_rectangle([x - 110, ytop - 80, x + 110, ytop + 10], 10, fill=(60, 52, 90), outline=OUT, width=7)
+    for i in range(5):
+        d.ellipse([x - 90 + i * 40, ytop - 60, x - 62 + i * 40, ytop - 32], fill=(255, 245, 190))
+
+
 def build_world():
-    """Hochkant: oben Ultra-Block hinter dem Tor, links/rechts Tribuenen, Spielfeld mit 2 Toren in der Mitte,
-    unten Vereinsheim; Flutlichtmasten in den Ecken."""
+    """Panorama (Rundumsicht) vom Spielfeld aus: Norden Ultra-Block hinter dem Tor, Osten Haupttribuene,
+    Sueden Vereinsheim, Westen Ersatzbank. Alles andere ist noch nicht gebaut."""
     global _world
     if _world is not None:
         return _world
-    img = Image.new("RGB", (WW, WH), (58, 120, 70))
+    img = Image.new("RGB", (WW, WH))
     d = ImageDraw.Draw(img)
-    rnd = random.Random(9)
-    for _ in range(260):                                  # Gras-Tupfen ausserhalb
-        x, y = rnd.randint(0, WW), rnd.randint(0, WH)
-        d.ellipse([x - 40, y - 14, x + 40, y + 14], fill=(66, 132, 78))
-    # Weg um das Stadion
-    d.rounded_rectangle([60, 120, WW - 60, WH - 120], 80, fill=(150, 140, 120), outline=OUT, width=8)
-    d.rounded_rectangle([110, 170, WW - 110, WH - 170], 60, fill=(92, 80, 110), outline=OUT, width=8)
-    # Tribuenen
-    # oben: Ultra-Block (eigener Block, Zaun, Fahnen)
-    d.rectangle([560, 230, 2040, 830], fill=(40, 30, 60), outline=OUT, width=8)
-    for i in range(4):
-        d.rectangle([580, 250 + i * 140, 2020, 250 + (i + 1) * 140], fill=[(70, 54, 100), (52, 40, 82)][i % 2], outline=OUT, width=6)
-    # rechts: Haupttribuene (links und unten ist noch nichts gebaut)
-    _vterrace(d, 2040 + 60, 2480, 900, 2900, 4, [(128, 92, 64), (112, 80, 54)])
-    # Spielfeld (Acker mit Pflugstreifen)
-    PX0, PX1, PY0, PY1 = 640, 1960, 900, 2900
-    d.rectangle([PX0 - 30, PY0 - 30, PX1 + 30, PY1 + 30], fill=GRASS, outline=OUT, width=8)
-    d.rectangle([PX0, PY0, PX1, PY1], fill=DIRT)
-    for i in range(0, 12, 2):
-        d.rectangle([PX0 + i * 110, PY0, PX0 + (i + 1) * 110, PY1], fill=DIRT_D)
-    for _ in range(80):
-        x, y = rnd.randint(PX0 + 20, PX1 - 20), rnd.randint(PY0 + 20, PY1 - 20)
-        r = rnd.randint(8, 22)
-        d.ellipse([x - r * 1.4, y - r, x + r * 1.4, y + r], fill=(170, 124, 82))
+    _gradient(d, 0, HOR + 40, (30, 20, 82), (255, 150, 100))
+    d.ellipse([5150, 560, 5430, 840], fill=(255, 232, 160))
+    rnd = random.Random(5)
+    for i in range(70):                               # Huegel/Baeume rundum
+        x = i * WW / 69
+        d.ellipse([x - 130, HOR - 200 + rnd.randint(-20, 50), x + 130, HOR + 60], fill=(46, 36, 100))
+    d.rectangle([0, HOR - 60, WW, HOR + 40], fill=(46, 36, 100))
+    # Acker in Perspektive (Baender werden nach vorn breiter)
+    d.rectangle([0, HOR + 30, WW, WH], fill=DIRT)
+    N = 16
+    for i in range(0, N, 2):
+        y0 = HOR + 30 + (WH - HOR - 30) * (i / N) ** 1.8
+        y1 = HOR + 30 + (WH - HOR - 30) * ((i + 1) / N) ** 1.8
+        d.rectangle([0, y0, WW, y1], fill=DIRT_D)
+    for _ in range(220):
+        k = rnd.random() ** 1.5
+        y = HOR + 60 + k * (WH - HOR - 80)
+        r = 6 + 34 * k
+        x = rnd.randint(0, WW)
+        d.ellipse([x - r * 1.4, y - r * 0.5, x + r * 1.4, y + r * 0.5], fill=(170, 124, 82))
     L = (250, 250, 252)
-    d.rectangle([PX0 + 20, PY0 + 20, PX1 - 20, PY1 - 20], outline=L, width=12)
-    d.line([(PX0 + 20, 1900), (PX1 - 20, 1900)], fill=L, width=12)
-    d.ellipse([1300 - 230, 1900 - 230, 1300 + 230, 1900 + 230], outline=L, width=12)
-    d.ellipse([1290, 1890, 1310, 1910], fill=L)
-    for (y0, y1, g0, g1) in ((PY0 + 20, PY0 + 360, PY0 + 20, PY0 + 150), (PY1 - 360, PY1 - 20, PY1 - 150, PY1 - 20)):
-        d.rectangle([860, y0, 1740, y1], outline=L, width=12)
-        d.rectangle([1060, g0, 1540, g1], outline=L, width=12)
-    d.ellipse([700, 2500, 960, 2570], fill=(110, 150, 200))
-    d.ellipse([1560, 1250, 1760, 1300], fill=(110, 150, 200))
-    # Zaun und Bandenwerbung um das Spielfeld
-    d.rectangle([PX0 - 50, PY0 - 50, PX1 + 50, PY1 + 50], outline=(170, 118, 70), width=14)
-    d.rectangle([PX0 - 56, PY0 - 56, PX1 + 56, PY1 + 56], outline=OUT, width=4)
+    # Norden: Tor-Raum mit Strafraum und Fuenfmeterraum (Linien laufen auf den Horizont zu)
+    d.line([(XN - 900, HOR + 130), (XN + 900, HOR + 130)], fill=L, width=10)                       # Torlinie
+    d.line([(XN - 560, HOR + 130), (XN - 760, HOR + 470)], fill=L, width=12)
+    d.line([(XN + 560, HOR + 130), (XN + 760, HOR + 470)], fill=L, width=12)
+    d.line([(XN - 760, HOR + 470), (XN + 760, HOR + 470)], fill=L, width=14)                        # Strafraumlinie
+    d.line([(XN - 260, HOR + 130), (XN - 320, HOR + 250)], fill=L, width=10)
+    d.line([(XN + 260, HOR + 130), (XN + 320, HOR + 250)], fill=L, width=10)
+    d.line([(XN - 320, HOR + 250), (XN + 320, HOR + 250)], fill=L, width=10)
+    # Mittelkreis direkt vor der Kamera
+    d.arc([XN - 1000, WH - 520, XN + 1000, WH + 40], 180, 360, fill=L, width=18)
+    d.line([(0, WH - 120), (WW, WH - 120)], fill=L, width=16)                                         # Mittellinie
+    # Flutlichtmasten
+    for mx in (1250, 3150, 4650, 5450, 250):
+        _mast(d, mx, 330)
     img = img.convert("RGBA")
     dd = ImageDraw.Draw(img)
-    # Ultra-Block: Zaun, Banner, Fahnen
-    for x in range(580, 2030, 40):
-        dd.rectangle([x, 800, x + 8, 880], fill=(190, 190, 205), outline=OUT, width=2)
-    dd.rectangle([560, 796, 2040, 810], fill=(220, 220, 235), outline=OUT, width=4)
+    # Norden: Ultra-Block (eigener Block mit Zaun, Fahnen, Banner)
+    dd.rectangle([1500, 380, 2900, HOR + 30], fill=(40, 30, 60), outline=OUT, width=8)
+    for i, yb in enumerate((380, 500, 620, 740, 860)):
+        dd.rectangle([1520, yb, 2880, min(HOR + 30, yb + 120)], fill=[(70, 54, 100), (52, 40, 82)][i % 2], outline=OUT, width=6)
+    for x in range(1500, 2900, 40):
+        dd.rectangle([x, HOR - 20, x + 8, HOR + 60], fill=(190, 190, 205), outline=OUT, width=2)
+    dd.rectangle([1500, HOR - 24, 2900, HOR - 10], fill=(220, 220, 235), outline=OUT, width=4)
     banner = fcov.card_banner(dict(l1="FCG", l2="ULTRAS"))
-    bw = int(banner.width * 0.9)
-    banner = banner.resize((bw, int(banner.height * 0.9)), Image.LANCZOS)
-    img.paste(banner, (int(1300 - bw / 2), 470), banner)
-    for fx, col in ((700, GOLDJ), (880, LILA), (1720, GOLDJ), (1900, LILA)):
-        dd.line([(fx, 560), (fx, 360)], fill=OUT, width=10)
-        dd.polygon([(fx, 360), (fx + 140, 385), (fx, 440)], fill=col, outline=OUT)
-    s = _label("ULTRA-BLOCK", 430, GOLDJ)
-    img.paste(s, (1300 - 215, 190), s)
-    s = _label("HAUPTTRIBÜNE", 360)
-    r = s.rotate(90, expand=True)
-    img.paste(r, (2490, 1700), r)
-    # Bandenwerbung
-    _board(img, 1300, 2960, "FC GRÄTSCHE", 400)
-    _board(img, 1010, 862, "KREISKLASSE C", 300)
-    _board(img, 1590, 862, "100 TAGE", 300)
-    # Tore
-    img.alpha_composite(fcart.goal_sprite(440).rotate(180), (1300 - 220, 905))
-    _paste(img, fcart.goal_sprite(440), 1300, 2895)
-    # Baenke an der Seitenlinie
-    _paste(img, _bench(300), 2005, 1620)          # Sprecherbank (rechts, vor der Haupttribuene)
+    bw = int(banner.width * 1.05)
+    banner = banner.resize((bw, int(banner.height * 1.05)), Image.LANCZOS)
+    img.paste(banner, (int(XN - bw / 2), 640), banner)
+    for fx, col in ((1620, GOLDJ), (1800, LILA), (2600, GOLDJ), (2780, LILA)):
+        dd.line([(fx, 430), (fx, 260)], fill=OUT, width=10)
+        dd.polygon([(fx, 260), (fx + 150, 285), (fx, 340)], fill=col, outline=OUT)
+    s = _label("ULTRA-BLOCK", 460, GOLDJ)
+    img.paste(s, (XN - 230, 270), s)
+    # Tor
+    _paste(img, fcart.goal_sprite(520), XN, HOR + 150)
+    # Osten: Haupttribuene mit Dach
+    dd.rectangle([3200, 360, 4700, HOR + 30], fill=(118, 84, 58), outline=OUT, width=8)
+    for i, yb in enumerate((470, 580, 690, 800, 910)):
+        dd.rectangle([3220, yb, 4680, min(HOR + 30, yb + 110)], fill=[(128, 92, 64), (112, 80, 54)][i % 2], outline=OUT, width=6)
+    dd.polygon([(3140, 460), (3950, 300), (4760, 460), (4700, 480), (3950, 350), (3240, 480)], fill=(200, 70, 70), outline=OUT)
+    for px in (3220, 4680):
+        dd.rectangle([px - 10, 440, px + 10, HOR + 30], fill=(190, 190, 205), outline=OUT, width=4)
+    for x in range(3200, 4700, 40):
+        dd.rectangle([x, HOR - 20, x + 8, HOR + 50], fill=(190, 190, 205), outline=OUT, width=2)
+    dd.rectangle([3200, HOR - 24, 4700, HOR - 10], fill=(220, 220, 235), outline=OUT, width=4)
+    s = _label("HAUPTTRIBÜNE", 420)
+    img.paste(s, (XE - 210, 360), s)
+    _board(img, XE - 400, HOR + 62, "FC GRÄTSCHE", 380)
+    _board(img, XE + 400, HOR + 62, "KREISKLASSE C", 380)
+    # Sprecherbank (vor der Haupttribuene)
+    _paste(img, _bench(420), XE, HOR + 215)
     mic = Cv(120, 200)
     mic.line([(60, 190), (60, 80)], 8, OUT); mic.line([(30, 192), (90, 192)], 10, OUT)
     mic.rect(40, 30, 80, 82, (60, 60, 80, 255), r=18, ow=6)
     mic = mic.out()
-    img.paste(mic, (2130, 1440), mic)
-    lab = _label("SPRECHERBANK", 340)
-    img.paste(lab, (2005 - 170, 1650), lab)
-    _paste(img, _bench(380), 590, 1740)           # Ersatzbank (links)
-    lab2 = _label("ERSATZBANK", 340)
-    img.paste(lab2, (590 - 170, 1770), lab2)
-    # Vereinsheim unten links ausserhalb
-    _paste(img, _hut(), 360, 3570)
-    # Flutlichtmasten in den vier Ecken
-    for (mx, my) in ((250, 330), (2350, 330), (250, 3270), (2350, 3270)):
-        dd.rectangle([mx - 12, my, mx + 12, my + 150], fill=(70, 60, 100), outline=OUT, width=6)
-        dd.rounded_rectangle([mx - 90, my - 60, mx + 90, my + 14], 10, fill=(60, 52, 90), outline=OUT, width=7)
-        for i in range(5):
-            dd.ellipse([mx - 76 + i * 34, my - 44, mx - 52 + i * 34, my - 20], fill=(255, 245, 190))
+    img.paste(mic, (XE + 150, HOR + 60), mic)
+    lab = _label("SPRECHERBANK", 360)
+    img.paste(lab, (XE - 180, HOR + 235), lab)
+    # Sueden: Vereinsheim
+    _paste(img, _hut(), XS, HOR + 150)
+    # Westen: Ersatzbank
+    _paste(img, _bench(520), XW, HOR + 215)
+    lab2 = _label("ERSATZBANK", 360)
+    img.paste(lab2, (XW - 180, HOR + 235), lab2)
     _world = img.convert("RGB")
     return _world
 
@@ -188,22 +192,17 @@ def build_world():
 # ----------------------------------------------------------------- Sitzplaetze
 def _seats():
     rnd = random.Random(11)
-    top, right, left = [], [], []
-    for ri, yb in enumerate((380, 520, 660, 790)):
-        x = 640 + (ri % 2) * 30
-        while x < 1980:
-            top.append((x + rnd.randint(-4, 4), yb + rnd.randint(-3, 3), 0.62 + ri * 0.03, rnd.randint(0, 11)))
-            x += 70
-    for ci, xc in enumerate((2120, 2230, 2340, 2440)):
-        y = 960 + (ci % 2) * 35
-        while y < 2880:
-            right.append((xc + rnd.randint(-4, 4), y + rnd.randint(-3, 3), 0.6 + ci * 0.03, rnd.randint(0, 11)))
-            y += 70
-    for ci, xc in enumerate((480, 370, 260, 160)):
-        y = 960 + (ci % 2) * 35
-        while y < 2880:
-            left.append((xc + rnd.randint(-4, 4), y + rnd.randint(-3, 3), 0.6 + ci * 0.03, rnd.randint(0, 11)))
-            y += 70
+    top, right = [], []
+    for ri, yb in enumerate((560, 680, 800, 920, 1010)):
+        x = 1560 + (ri % 2) * 34
+        while x < 2860:
+            top.append((x + rnd.randint(-4, 4), yb + rnd.randint(-3, 3), 0.62 + ri * 0.04, rnd.randint(0, 11)))
+            x += 72
+    for ri, yb in enumerate((640, 750, 860, 970, 1010)):
+        x = 3260 + (ri % 2) * 34
+        while x < 4640:
+            right.append((x + rnd.randint(-4, 4), yb + rnd.randint(-3, 3), 0.62 + ri * 0.04, rnd.randint(0, 11)))
+            x += 66
     groups = {}
     for name, seats in (("top", top), ("right", right)):
         order = list(range(len(seats))); rnd.shuffle(order)
@@ -237,30 +236,39 @@ def _actor_sprite(a, up, hl, z):
 # ----------------------------------------------------------------- Kamera
 def view_rect(cam):
     cx, cy, z = cam
-    z = max(VH / WH, VW / WW, z)
+    z = max(VH / WH, z)
     w, h = VW / z, VH / z
-    cx = min(max(cx, w / 2), WW - w / 2)
     cy = min(max(cy, h / 2), WH - h / 2)
     return cx - w / 2, cy - h / 2, w, h
 
 
 def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
-    """cam=(cx,cy,zoom) in Weltkoordinaten. Hintergrund wird zuerst skaliert, Figuren danach scharf in Bildgroesse gezeichnet."""
+    """Rundumsicht: cam=(cx, cy, zoom); cx laeuft im Kreis (0..WW). Figuren werden scharf in Bildgroesse gezeichnet."""
     world = build_world()
     x0, y0, w, h = view_rect(cam)
     z = VW / w
+    x0 %= WW
     ix0, iy0 = int(x0), int(y0)
-    ix1, iy1 = min(WW, int(x0 + w) + 2), min(WH, int(y0 + h) + 2)
-    crop = world.crop((ix0, iy0, ix1, iy1))
-    fx, fy = x0 - ix0, y0 - iy0
-    crop = crop.crop((int(fx), int(fy), int(fx + w), int(fy + h)))
+    ext = world.crop((0, iy0, min(WW, ix0 + int(w) + 2), iy0 + int(h) + 2)) if ix0 + w + 2 <= WW else None
+    if ext is None:
+        left = world.crop((ix0, iy0, WW, iy0 + int(h) + 2))
+        right = world.crop((0, iy0, int(w) + 2 - (WW - ix0), iy0 + int(h) + 2))
+        strip = Image.new("RGB", (left.width + right.width, left.height))
+        strip.paste(left, (0, 0)); strip.paste(right, (left.width, 0))
+        crop = strip.crop((0, 0, int(w), int(h)))
+    else:
+        crop = world.crop((ix0, iy0, ix0 + int(w), iy0 + int(h)))
     img = crop.resize((VW, VH), Image.BILINEAR).convert("RGBA")
 
     def P(x, y):
-        return (x - x0) * z, (y - y0) * z
+        rel = (x - x0) % WW
+        if rel > WW - 400:
+            rel -= WW
+        return rel * z, (y - y0) * z
 
-    def in_view(x, y, m=160):
-        return x0 - m <= x <= x0 + w + m and y0 - m <= y <= y0 + h + m + 260
+    def in_view(x, y, m=200):
+        sx, sy = P(x, y)
+        return -m * z <= sx <= VW + m * z and -m * z <= sy <= VH + 400 * z
     fans = min(fans, 110)
     n_top = int(round(fans * 20 / 110))
     counts = {"top": n_top, "right": min(int(round(fans)) - n_top, len(GROUPS["right"][0]))}
@@ -309,20 +317,20 @@ def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
         d.line(pts, fill=(26, 16, 51), width=int(10 * z))
         d.line(pts, fill=(228, 60, 70), width=int(5 * z))
     if flags.get("markers"):
-        _markers(img, x0, y0, z, flags["markers"], t)
+        _markers(img, P, z, flags["markers"], t)
     return img.convert("RGB")
 
 
-def _markers(img, x0, y0, z, k, t):
-    """A Pommesbude (vor dem Vereinsheim), B Rasen (Mittelfeld), C Flutlichter (Mast rechts)."""
+def _markers(img, P, z, k, t):
+    """A Pommesbude (neben dem Vereinsheim), B Rasen (Spielfeld vor der Kamera), C Flutlichter (Mast an der Haupttribuene)."""
     d = ImageDraw.Draw(img)
     pulse = 1 + 0.06 * math.sin(t * 5)
-    items = (("a", 1900, 3420, (61, 220, 132)), ("b", 1300, 2420, (255, 77, 77)), ("c", 2350, 330, (110, 200, 255)))
+    items = (("a", 5420, 1050, (61, 220, 132)), ("b", XN, 1750, (255, 77, 77)), ("c", 3150, 520, (110, 200, 255)))
     for (lt, x, y, col) in items:
         if lt not in k:
             continue
-        cx, cy = (x - x0) * z, (y - y0) * z
-        r = int(80 * pulse * max(0.9, z))
-        d.polygon([(cx - 26, cy + r - 4), (cx + 26, cy + r - 4), (cx, cy + r + 48)], fill=col, outline=OUT)
+        cx, cy = P(x, y)
+        r = int(70 * pulse * max(0.9, z))
+        d.polygon([(cx - 24, cy + r - 4), (cx + 24, cy + r - 4), (cx, cy + r + 44)], fill=col, outline=OUT)
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col, outline=OUT, width=8)
         d.text((cx, cy), lt.upper(), font=font("blk", int(r * 1.1)), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=OUT)
