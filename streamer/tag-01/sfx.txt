@@ -1,0 +1,27 @@
+# Soundeffekte (ElevenLabs Sound Effects). Zeit = Beginn in der Szene; 'lX' = ab Zeile X der Szene.
+
+Szene 01 @ 0.0: Schallplatten-Kratzer, dann tiefer Bass-Drop mit Hall
+Szene 02 @ 0.0: Kurzer Comedy-Stinger mit Gaming-Synth, 1 Sekunde, dann Bass-Drop
+Szene 03 @ 0.0: Whoosh, dann trauriger Tuba-Ton (Wah-wah) kurz
+Szene 04 @ 0.0: Whoosh
+Szene 04 @ l3: Alter Laptop-Lüfter heult kurz auf, dann Glitch-Sound
+Szene 05 @ 0.0: Schlüsselbund klirrt, Tür quietscht
+Szene 05 @ l1: Kurzer Gruselton, Streicher-Stich
+Szene 06 @ 0.0: Alarm-Piepton, Stempel-Schlag
+Szene 06 @ l1: Herzschlag, dumpf
+Szene 07 @ 0.0: Whoosh, dann Fanfare, die peinlich abbricht
+Szene 07 @ l2: Wah-wah Posaune
+Szene 08 @ 0.0: Whoosh
+Szene 08 @ l1: Kassen-Cha-Ching
+Szene 08 @ l2: Kassen-Cha-Ching
+Szene 08 @ l3: Kassen-Cha-Ching
+Szene 08 @ l4: Großes Cha-Ching mit Münzregen
+Szene 09 @ 0.0: Twitch-ähnlicher Live-Start-Jingle, leise
+Szene 09 @ l1: Glitch / Ruckeln, Lüfter heult
+Szene 10 @ 0.0: Chat-Ploppen, drei kurze Pings
+Szene 10 @ l2: Trauriger Tuba-Ton
+Szene 11 @ 0.0: Uhr tickt laut, Sekundenzeiger
+Szene 11 @ l1: Alarm-Stinger
+Szene 12 @ 0.0: Whoosh, Trommelwirbel kurz
+
+MUSIK: Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 90 Sekunden

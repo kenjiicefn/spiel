@@ -1,0 +1,9 @@
+{
+  "account": "streameroderobdachlos",
+  "regeln": {"like": 1, "kommentar": 2, "teilen": 5, "follower": 10},
+  "start": {"konto": 47.5, "ziel": 2000000, "tage": 100, "kaution": 900, "miete": 450},
+  "tage": {
+    "1": {"url": "", "likes": 0, "kommentare": 0, "teilen": 0, "follower_neu": 0, "spende": {"name": "", "text": "", "betrag": 0}}
+  },
+  "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag"
+}
