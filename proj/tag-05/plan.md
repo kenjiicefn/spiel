@@ -86,3 +86,8 @@ Abstimmungsergebnis (A, Prozente), Name des 5-€-Spenders, aktuelle Aufrufe (Te
 ## Festgelegt (2026-11-10)
 - Spender des Top-Kommentars: **Tim** (5 € pro Aufruf, bezogen auf die Aufrufe von **Teil 2**). Kommentar-Text (Entwurf): "Tim: Ich spende dir 5 € pro Aufruf."
 - Zahlen (Abstimmung, Aufrufe Teil 2, Likes/Follower/Shares, Follower-Gesamtstand) liefert der Nutzer später.
+
+## Zahlen Tag 5 (Nutzer, 2026-11-10)
+- 1.100 Likes, 11.000 Aufrufe (Teil 2), Follower gesamt 3.308 (vorher 2.750, also 558 neu), Tim: 5 € pro Aufruf. Shares: keine Angabe (nicht angesetzt).
+- Rechnung: Likes 1.100 + Follower 558 × 5 € = 3.890 €. Tim: 11.000 × 5 € = 55.000 €. Konto: 73.026,47 → 76.916,47 → 131.916,47. Reparatur 41.000 € → 90.916,47 €. Rauswurf 55 % → 25 %. Follower-Ziel: noch 692.
+- ElevenLabs-Texte: `tag-05/elevenlabs/max.txt`, `mama.txt`, `brandt.txt`, `harry.txt`.
