@@ -558,8 +558,83 @@ def tag3(variant="A"):
     }
 
 
+def tag3w():
+    """Tag 3 als Stadion-Version mit Kamerafahrt (gleiche Sprechzeilen wie tag3)."""
+    ep = tag3("A")
+    ep["variant"] = "B"
+    ep["world_actors"] = [
+        dict(n="rob", x=1600, y=2640, s=0.5), dict(n="rob_k", x=1600, y=2640, s=0.5),
+        dict(n="liam", x=2080, y=2225, s=0.46), dict(n="toni", x=330, y=2150, s=0.5),
+        dict(n="jonas_t", x=560, y=2160, s=0.46), dict(n="max", x=790, y=2170, s=0.26, pose="pointcam", face="smug"),
+        dict(n="ben", x=1420, y=2235, s=0.44), dict(n="ahmad", x=1060, y=2235, s=0.4), dict(n="bobby", x=1250, y=2235, s=0.4),
+    ]
+    NAR = dict(pose="pointcam", face="smug", y=1390, scale=0.42)
+    cfg = {
+        "t3s1": dict(cam=(1150, 1550, 0.6), push=(550, 0, 0.06), wcheer=True, char=dict(pose="armsup", face="joy", y=1390, scale=0.42), travel=0.1),
+        "t3s2": dict(cam=(2560, 2000, 1.0), push=(-80, 0, 0.05), char=dict(pose="armsup", face="joy", y=1390, scale=0.42)),
+        "t3s3": dict(cam=(1700, 2300, 1.0), push=(120, 0, 0.05), char=NAR),
+        "t3s4": dict(cam=(1650, 2400, 1.15), push=(-60, 0, 0.04), char=NAR),
+        "t3s5": dict(cam=(1600, 2290, 1.5), push=(0, 20, 0.05), wcheer=True, char=dict(pose="armsup", face="joy", y=1390, scale=0.42)),
+        "t3s6": dict(cam=(1600, 2330, 1.9), push=(0, 0, 0.08), wcheer=True, char=None),
+        "t3s7": dict(cam=(2080, 2000, 1.7), push=(40, 0, 0.06), char=None),
+        "t3s8": dict(cam=(520, 1990, 1.45), push=(40, 0, 0.05), wcheer=True, char=None),
+        "t3s9": dict(cam=(640, 1990, 1.9), push=(50, 0, 0.06), wcheer=True, char=None),
+        "t3s10": dict(cam=(420, 1900, 1.0), push=(300, 120, 0.2), wcheer=True, char=None),
+        "t3s11": dict(cam=(1230, 2050, 1.8), push=(60, 0, 0.06), char=None),
+        "t3s12": dict(cam=(1700, 1700, 0.6), push=(0, 0, 0.04), char=None, dim=0.45, markers="abc"),
+    }
+    # Sichtbarkeit je Shot
+    hide = {}
+    for sh in ep["shots"]:
+        i = int(sh["id"][3:].replace("s", ""))
+        h = ["rob_k"] if i < 6 else ["rob"]
+        if i not in (9, 10):
+            h.append("max")
+        if i < 10:
+            h.append("jonas_t")
+        hide[sh["id"]] = h
+    wact = {"t3s6": {"rob_k": dict(up=[("l0#13", "l1")])}, "t3s7": {"liam": dict(hl=[("l0#6", "l1")])},
+            "t3s8": {"toni": dict(up=[("l1#2", "l1+3.0")])}, "t3s10": {"jonas_t": dict(hl=[("l0#9", "l2")])},
+            "t3s11": {"ahmad": dict(hl=[("l0#5", "l0#9")])}}
+    for sh in ep["shots"]:
+        c = cfg[sh["id"]]
+        sh["world"] = True
+        sh["bg"] = "world"
+        sh["cam"] = c["cam"]; sh["push"] = c.get("push", (0, 0, 0))
+        if "travel" in c:
+            sh["travel"] = c["travel"]
+        sh["wcheer"] = c.get("wcheer", False)
+        sh["char"] = c.get("char")
+        sh["whide"] = hide[sh["id"]]
+        sh["wact"] = wact.get(sh["id"], {})
+        sh.pop("crowd", None); sh.pop("actors", None)
+        if c.get("dim"):
+            sh["dim"] = c["dim"]
+        if c.get("markers"):
+            sh["markers"] = c["markers"]
+        # Overlays: Karten fuer Orte, die jetzt die Welt zeigt, entfallen
+        sh["ov"] = [o for o in sh.get("ov", []) if o["kind"] not in ("banner", "bench")]
+        for o in sh["ov"]:
+            if o["kind"] == "jersey":
+                o["y"] = 700
+    byid = {sh["id"]: sh for sh in ep["shots"]}
+    for o in byid["t3s7"]["ov"]:
+        if o["kind"] == "tag":
+            o["y"] = 900
+    for o in byid["t3s9"]["ov"]:
+        if o["kind"] == "tag":
+            o["x"], o["y"] = 700, 860
+    byid["t3s10"]["ov"] = [o for o in byid["t3s10"]["ov"] if o["kind"] != "tag"]
+    for o in byid["t3s11"]["ov"]:
+        if o["kind"] == "tag" and o["name"] == "Bobby":
+            o["x"], o["y"] = 720, 860
+        if o["kind"] == "tag" and o["name"] == "@Ahmad":
+            o["x"], o["y"] = 340, 980
+    return ep
+
+
 def get(tag, variant="A"):
-    return {1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant)}[tag]()
+    return {1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: (tag3w() if variant == "B" else tag3(variant))}[tag]()
 
 
-JOBS = [(1, "A"), (2, "A"), (3, "A")]
+JOBS = [(1, "A"), (2, "A"), (3, "A"), (3, "B")]

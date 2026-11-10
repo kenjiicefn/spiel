@@ -67,6 +67,9 @@ def build(tag, variant="A", overrides=None):
             for k in list(a.keys()):
                 if k in TIME_KEYS:
                     a[k] = res(a[k])
+        for _n, _o in sh.get("wact", {}).items():
+            for k in list(_o.keys()):
+                _o[k] = res(_o[k])
         if sh.get("crowd"):
             for k in list(sh["crowd"].keys()):
                 if k in TIME_KEYS:

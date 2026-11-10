@@ -208,11 +208,58 @@ def draw_actors(base, sh, lt, t, speaking):
         d_.ellipse([hx - 13, hy - 13, hx + 13, hy + 13], outline=(26, 16, 51), width=5)
 
 
+def _ease_io(p):
+    p = max(0.0, min(1.0, p))
+    return p * p * (3 - 2 * p)
+
+
+def cam_final(sh):
+    x, y, z = sh["cam"]
+    px, py, pz = sh.get("push", (0, 0, 0))
+    return (x + px, y + py, z + pz)
+
+
+def cam_at(ep, i, lt):
+    """Kamera (cx, cy, zoom): faehrt am Shot-Anfang vom Endpunkt des vorherigen Shots zum Ziel, danach langsamer Schub."""
+    sh = ep["shots"][i]
+    tgt = sh["cam"]
+    prev = cam_final(ep["shots"][i - 1]) if i > 0 and ep["shots"][i - 1].get("world") else sh.get("cam0", tgt)
+    p = _ease_io(lt / max(0.1, sh.get("travel", 1.7)))
+    x = prev[0] + (tgt[0] - prev[0]) * p
+    y = prev[1] + (tgt[1] - prev[1]) * p
+    z = math.exp(math.log(prev[2]) + (math.log(tgt[2]) - math.log(prev[2])) * p)
+    q = lt / max(0.1, sh["dur"])
+    px, py, pz = sh.get("push", (0, 0, 0))
+    return (x + px * q, y + py * q, z + pz * q)
+
+
 def render_frame(ep, caps, t):
     sh = find_shot(ep, t)
     lt = t - sh["t0"]
-    base = get_bg(sh["bg"]).convert("RGBA")
+    WORLD = bool(sh.get("world"))
     ln = active_line(sh, lt)
+    if WORLD:
+        import stadium
+        cur0, _, _ = hud_state(sh, lt)
+        cam = cam_at(ep, ep["shots"].index(sh), lt)
+        acts = []
+        for a in ep.get("world_actors", []):
+            if a["n"] in sh.get("whide", []):
+                continue
+            a2 = dict(a)
+            ov_ = sh.get("wact", {}).get(a["n"], {})
+            a2["up"] = in_win(ov_.get("up"), lt)
+            a2["hl"] = in_win(ov_.get("hl"), lt)
+            acts.append(a2)
+        ch_ = sh.get("wcheer", False)
+        if isinstance(ch_, (list, tuple)):
+            ch_ = in_win([ch_], lt)
+        base = stadium.render_view(cam, t, cur0["fans"], ch_, acts, {"markers": sh.get("markers")},
+                                   speaking=bool(ln)).convert("RGBA")
+        if sh.get("dim"):
+            base = Image.alpha_composite(base, Image.new("RGBA", base.size, (12, 8, 34, int(255 * sh["dim"]))))
+    else:
+        base = get_bg(sh["bg"]).convert("RGBA")
     who = ln["who"] if ln else None
     ctx = {}
     ch = sh.get("char")
@@ -291,7 +338,7 @@ def render_frame(ep, caps, t):
     img = base.convert("RGB")
     # Cut-Blitz an Schnitten
     idx = ep["shots"].index(sh)
-    if idx > 0 and lt < 0.14:
+    if idx > 0 and lt < 0.14 and not (WORLD and ep["shots"][idx - 1].get("world")):
         img = Image.blend(img, Image.new("RGB", img.size, (255, 255, 255)), 0.30 * (1 - lt / 0.14))
     # Screenshake: Titel-Einschlag, Tor
     amp = 0.0
