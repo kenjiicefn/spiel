@@ -81,3 +81,7 @@ Die Live-Idee bleibt im Plan (Follower-Ziel 4.000). Offen ist die Umsetzung:
 
 ## Offen, kommt vom Nutzer
 Abstimmungsergebnis (A, Prozente), Name des 5-€-Spenders, aktuelle Aufrufe (Teil 2) und Likes/Follower/Shares seit zuletzt, aktueller Follower-Gesamtstand.
+
+## Festgelegt (2026-11-10)
+- Spender des Top-Kommentars: **Tim** (5 € pro Aufruf, bezogen auf die Aufrufe von **Teil 2**). Kommentar-Text (Entwurf): "Tim: Ich spende dir 5 € pro Aufruf."
+- Zahlen (Abstimmung, Aufrufe Teil 2, Likes/Follower/Shares, Follower-Gesamtstand) liefert der Nutzer später.
