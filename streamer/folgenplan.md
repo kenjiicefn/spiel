@@ -56,3 +56,6 @@ Tag 2: „Chat gegen Max" (Zuschauer können Max Aufgaben geben) · Tag 6: „Ic
 
 ## Geheimnis über 100 Tage: wer ist M_aus_Dortmund?
 Der anonyme Sub aus Tag 2 ist **Mama**. Sie schaut seit Tag 1 heimlich zu und lässt jeden Tag 3 € da. Die Community rät mit (Kommentar-Futter). Auflösung an Tag 93, wenn Mama vor der Tür steht. Im Finale gibt sie ihm den gesammelten Betrag zurück, den sie „für den Notfall" aufgehoben hat.
+
+## Ideen-Speicher
+- **Max startet TikTok (Tag 3 oder 4):** Weil Twitch bei 3 Zuschauern festhängt, postet Max Clips auf TikTok. Meta-Gag: „Genau dieses Video, das ihr gerade seht." Mögliche A/B-Frage: *Twitch-Stream ausbauen* oder *mit TikTok anfangen*.
