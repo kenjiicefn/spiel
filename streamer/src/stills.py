@@ -348,7 +348,7 @@ def design():
     faces = ["shock", "worry", "deadpan", "scream", "smug", "think", "joy", "sarcasm", "strain", "beg"]
     sh = Image.new("RGB", (5 * 330 + 20, 2 * 560 + 120), BG0)
     d = ImageDraw.Draw(sh)
-    d.text((20, 18), "MAX · Streamer oder obdachlos?  (Headset mit Klebeband, Wuschelhaare, orange Hoodie)", font=font("blk", 30), fill=LIME_T[:3])
+    d.text((20, 18), "MAX · Streamer oder obdachlos?  (Headset mit Klebeband, Kurzhaarschnitt, orange Hoodie)", font=font("blk", 30), fill=LIME_T[:3])
     for i, f in enumerate(faces):
         s = sprite("idle", f, None, False, None).resize((330, 637), Image.LANCZOS)
         s = s.crop((0, 0, 330, 560))

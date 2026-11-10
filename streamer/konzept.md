@@ -40,7 +40,7 @@ Max (19) hat die Schule abgebrochen, mit seinem **letzten Geld eine Einzimmerwoh
 ## 3. Figuren
 | Figur | Rolle | Stimme (ElevenLabs) |
 |---|---|---|
-| **Max (19)** | Ich-Erzähler, schaut in die Kamera. Panisch, schlagfertig, übertreibt. Headset mit Klebeband, Wuschelhaare, orange Hoodie | jung, schnell, energisch (Max-Stimme aus der Vorserie darf wiederverwendet werden) |
+| **Max (19)** | Ich-Erzähler, schaut in die Kamera. Panisch, schlagfertig, übertreibt. Headset mit Klebeband, Kurzhaarschnitt, orange Hoodie | jung, schnell, energisch (Max-Stimme aus der Vorserie darf wiederverwendet werden) |
 | **Frau Kowalski** | Vermieterin, 60. Nur Stimme/Silhouette in der Tür mit Schlüsselbund. Streng, trocken, hat Max trotzdem heimlich gern | Frau 55–65, rauchig, genervt |
 | **Mama** | Nur Telefon: „Wenn du die Schule schmeißt, brauchst du gar nicht heimzukommen." Das ist der echte Einsatz. Im Finale taut sie auf | Frau 45–50, streng |
 | **bot_7731** | Max' erster (und einziger) Zuschauer, Spam-Bot, wird zum Running Gag und später „Co-Moderator" | Roboter-Stimme / Text im Chat |
@@ -78,7 +78,7 @@ Subs (3 €) → Donations → Mini-Sponsor (Energydrink-Dose) → Merch → Age
 | Akzent | Gold + Magenta | **Neon-Lime + Cyan + Orange** (Twitch-Lila nur im Chat) |
 | HUD | zwei dicke Karten (Gold/Magenta) | **schmale Glasleiste:** KONTO (Lime) · TAG · **RAUSWURF-Countdown mit Tages-Pips** (Orange) · bei Stream „● LIVE · n Zuschauer" |
 | Schrift | Arial Black | **Inter Black** (im Ordner `fonts/`) |
-| Max | gelbe Beanie, lila Hoodie, Sneaker mit grünem Streifen | **Headset mit Klebeband, Wuschelhaare, orange Hoodie, dunkle Jeans** |
+| Max | gelbe Beanie, lila Hoodie, Sneaker mit grünem Streifen | **Headset mit Klebeband, Kurzhaarschnitt, orange Hoodie, dunkle Jeans** |
 | Mama/Gegenspieler | Mama-Silhouette | **Vermieterin Kowalski** + große Streamer |
 | Karten | gelb umrandet | **Glas-Karten** mit farbiger Neon-Kante |
 
