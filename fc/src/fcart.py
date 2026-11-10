@@ -413,6 +413,16 @@ def make_player(spec):
         c.text((160, 340), str(spec["num"]), 56, kit["trim"] if spec.get("kit") != "ref" else WHITE, ow=0)
     if "scarf" in extra:
         c.rect(104, 250, 216, 276, GOLDJ, r=10, ow=6)
+    if "captain" in extra:      # Kapitaensbinde am linken Oberarm
+        c.rect(52, 296, 98, 326, (255, 214, 60, 255), r=6, ow=6)
+        c.text((75, 312), "C", 26, OUT, ow=0)
+    if "drum" in extra:         # Trommel vor dem Bauch + Staebe
+        c.rect(88, 330, 232, 410, (200, 50, 70, 255), r=14, ow=8)
+        c.rect(88, 330, 232, 352, GOLDJ, r=10, ow=6)
+        c.rect(88, 388, 232, 410, GOLDJ, r=10, ow=6)
+        c.line([(60, 300), (112, 332)], 8, (240, 220, 180, 255)); c.line([(260, 300), (208, 332)], 8, (240, 220, 180, 255))
+    if "mic" in extra:          # Mikrofon in der Hand
+        c.line([(250, 372), (262, 300)], 9, OUT); c.ell(264, 290, 16, 16, (210, 210, 225, 255), ow=6)
     if "whistle" in extra:
         c.line([(160, 262), (160, 330)], 4, OUT); c.ell(160, 336, 12, 9, (230, 230, 240, 255), ow=4)
     # Kopf
@@ -489,6 +499,9 @@ CAST = {
     "toni": dict(kit="ultra", num=None, skin=1, hair="short", hcol=(24, 20, 20), extra=["scarf"], mood="open"),
     "ben": dict(kit="coach", num=None, skin=0, hair="short", hcol=(110, 74, 46), extra=["whistle"], mood="smile"),
     "rob": dict(kit="home", num=10, skin=0, hair="curly", hcol=(248, 232, 160), extra=["tape", "highsocks"], mood="smile"),
+    "rob_k": dict(kit="home", num=10, skin=0, hair="curly", hcol=(248, 232, 160), extra=["tape", "highsocks", "captain"], mood="smile"),
+    "jonas_t": dict(kit="home", num=7, skin=3, hair="cap", extra=["drum"], mood="smile"),
+    "liam": dict(kit="civil", num=None, skin=2, hair="short", hcol=(60, 40, 30), extra=["mic", "headband"], mood="open"),
     "jeremy": dict(kit="home", num=11, skin=3, hair="short", hcol=(24, 20, 20), extra=["headband"], mood="open"),
     "ref": dict(kit="ref", num=None, skin=1, hair="bald", extra=["whistle"], mood="flat"),
 }

@@ -1,10 +1,12 @@
 {
   "_hinweis": "ECHTE Zahlen eintragen: fans = Follower (1 Follower = 1 Fan, 5 € für den Verein), likes = Likes (1 € je Like). Danach: python fc/src/gen_docs.py und python fc/src/render.py 2",
   "fans": {
-    "2": 67
+    "2": 67,
+    "3": 110
   },
   "likes": {
-    "2": 83
+    "2": 83,
+    "3": 169
   },
   "vote1": {
     "A": 75,
@@ -100,5 +102,6 @@
       "rolle": "Ultra-Leiter",
       "gesprochen": "Toni Jaeger"
     }
-  }
+  },
+  "teilen_regel": "Ab Tag 3: 1 Teilen = 3 EUR (Teilungen zaehlen erst ab Tag 3)"
 }

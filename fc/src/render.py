@@ -107,7 +107,7 @@ def draw_hud(base, tag, cur, flash, liga, t):
     s2 = fmt_int(cur["kasse"]) + " €"
     fit_text(c, 1020, 150, s2, 88, GREEN if cur["kasse"] > 0.5 else (255, 120, 120), "rm", 360)
     c.rect(660, 218, 1020, 248, (60, 40, 140, 255), r=15)
-    c.text((840, 233), "1 LIKE = 1 € · 1 FOLLOW = 5 €", 19, (200, 190, 255, 255), f="blk")
+    c.text((840, 233), "1 LIKE = 1 € · 1 FOLLOW = 5 €" if tag < 3 else "LIKE 1 € · FOLLOW 5 € · TEILEN 3 €", 19 if tag < 3 else 17, (200, 190, 255, 255), f="blk")
     base.paste(c.out(), (0, 10), c.out())
 
 

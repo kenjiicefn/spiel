@@ -396,8 +396,170 @@ def tag2(variant="A"):
     }
 
 
+# ----------------------------------------------------------------- TAG 3
+def tag3(variant="A"):
+    """Tag 3: Rob spendet das Trikot, Kapitaen, Stadionsprecher Liam, Ultras, Abstimmung Pommesbude/Rasen/Flutlicht."""
+    F = fans_of(3, 110)
+    LIKES_NEW = likes_of(3, 169) - likes_of(2, 83)
+    FOL_NEW = F - fans_of(2, 67)
+    PREV = 869
+    TOTAL = PREV + LIKES_NEW + FOL_NEW * 5          # 1.170 (Teilungen zaehlen erst ab diesem Video, kein Heimspiel)
+    fmt = lambda n: f"{int(n):,}".replace(",", ".")
+    H0 = {"fans": fans_of(2, 67), "kasse": PREV, "liga": 0.06}
+    H1 = {"fans": F, "kasse": PREV, "liga": 0.07}
+    H2 = {"fans": F, "kasse": TOTAL, "liga": 0.07}
+
+    def CR(**k):
+        return dict(count=F, seats=F, **k)
+    return {
+        "tag": 3, "title": "Das neue Trikot", "variant": "A",
+        "hud0": H0,
+        "shots": [
+            {"id": "t3s1", "bg": "huegel", "hud": H0,
+             "hud_events": [("l0#6", {"fans": F})],
+             "char": dict(pose="armsup", face="joy", y=1090, scale=0.7),
+             "crowd": CR(cheer=True),
+             "ov": [dict(kind="profile", t="l0#6", until=None, y=560, fans=F, likes=likes_of(3, 169))],
+             "sfx": [("l0", "Schiedsrichter-Pfiff, Stadion-Jubel steigt an, 3 Sekunden")],
+             "lines": [
+                 L("max", "[excited] Tag drei. Gestern hatten wir siebenundsechzig Fans. Heute sind es hundertzehn!",
+                   f"TAG *3.* GESTERN: *67 FANS.* HEUTE: *{F}!*"),
+             ]},
+            {"id": "t3s2", "bg": "kasse", "hud": H1,
+             "hud_events": [("l0#7", {"kasse": TOTAL})],
+             "char": dict(pose="armsup", face="joy", prop=None, y=1090, scale=0.8),
+             "ov": [dict(kind="math", t="l0#0", at=["l0#1", "l0#4", "l0#7"],
+                         rows=[(f"+ {LIKES_NEW} LIKES × 1 €", "w"), (f"+ {FOL_NEW} FOLLOWER × 5 €", "w"), (f"{fmt(PREV)} € → {fmt(TOTAL)} €", "g")]),
+                    dict(kind="kasse", t="l0#7", until=None, y=1030, v0=PREV, v1=TOTAL, count=1.2)],
+             "sfx": [("l0#1", "Taschenrechner-Tippen"), ("l0#7", "Kassen-Klingeln, 'Cha-Ching' und Jubel, Münzregen")],
+             "lines": [
+                 L("max", "Hundertneunundsechzig Likes, dreiundvierzig neue Follower. Das macht elfhundertsiebzig Euro in der Vereinskasse.",
+                   f"*{likes_of(3, 169)} LIKES,* *{FOL_NEW} NEUE FOLLOWER.* DAS MACHT *{fmt(TOTAL)} €* IN DER VEREINSKASSE."),
+             ]},
+            {"id": "t3s3", "bg": "huegel", "hud": H2,
+             "char": dict(pose="pointcam", face="smug", y=1180, scale=0.55),
+             "crowd": CR(cheer=False),
+             "ov": [dict(kind="rule", t="l0#2", y=860, share=True, title="FÜR DEN VEREIN", at=["l0#2", "l0#3", "l0#9"])],
+             "sfx": [("l0", "Jingle, triumphal, 'Ta-da!'"), ("l0#9", "Münzen klimpern, Jackpot"), ("l1#0", "Münzen klimpern, kurz")],
+             "lines": [
+                 L("max", "[excited] Und ab heute gibt es noch eine Regel: Jedes Teilen bringt dem Verein drei Euro.",
+                   "UND AB HEUTE GIBT ES NOCH EINE *REGEL:* JEDES *TEILEN* BRINGT DEM VEREIN *3 €.*"),
+                 L("max", "Likes bringen einen Euro, Follower fünf.", "*LIKES* BRINGEN *1 €,* *FOLLOWER* *5 €.*"),
+             ]},
+            {"id": "t3s4", "bg": "huegel", "hud": H2,
+             "char": dict(pose="pointcam", face="smug", y=1230, scale=0.55),
+             "crowd": CR(cheer=False),
+             "ov": [dict(kind="comment", t="l0#8", until=None, y=640, user="povrob2020", text="Trikot-Idee als Bild", likes="Top")],
+             "sfx": [("l0#8", "Messenger-Pling, Like-Pop"), ("l1#0", "Leises Raunen, gespannte Stille")],
+             "lines": [
+                 L("max", "Ihr habt Trikot-Ideen geschrieben. Der Top-Kommentar kommt von Rob. Pov Rob zweitausendzwanzig.",
+                   "IHR HABT *TRIKOT-IDEEN* GESCHRIEBEN. DER *TOP-KOMMENTAR* KOMMT VON *ROB.* *@POVROB2020.*"),
+                 L("max", "[whispers] Und er hat nicht nur geschrieben. Er hat gleich das Trikot gespendet.",
+                   "UND ER HAT NICHT NUR GESCHRIEBEN. ER HAT GLEICH DAS *TRIKOT GESPENDET.*"),
+             ]},
+            {"id": "t3s5", "bg": "huegel", "hud": H2,
+             "char": dict(pose="armsup", face="joy", y=1300, scale=0.55),
+             "crowd": CR(cheer=True),
+             "ov": [dict(kind="jersey", t=0.2, y=860),
+                    dict(kind="word", t="l1#0", y=1500, text="250 € GESPART", col="y")],
+             "sfx": [("l0", "Fanfare, Enthüllung, Jubel"), ("l1#0", "Kassen-Klingeln, kurz, und Applaus")],
+             "lines": [
+                 L("max", "[excited] Lila. Gold. Ein Wappen mit Krone. Und hinten die Nummer zehn, mit zwei Kronen.",
+                   "*LILA. GOLD.* EIN *WAPPEN* MIT KRONE. UND HINTEN DIE NUMMER *10,* MIT ZWEI *KRONEN.*"),
+                 L("max", "Die zweihundertfünfzig Euro bleiben in der Kasse. Danke, Rob!",
+                   "DIE *250 €* BLEIBEN IN DER KASSE. *DANKE, ROB!*"),
+             ]},
+            {"id": "t3s6", "bg": "huegel", "hud": H2,
+             "char": None, "actors": [act("rob_k", 540, 1840, 0.95, up=[("l0#13", "l1")])],
+             "crowd": CR(cheer=True),
+             "ov": [dict(kind="signing", t="l0#9", until=None, y=640, label="NEUER KAPITÄN", name="@povrob2020", role="NR. 10 · RECHTER FLÜGEL", price="KAPITÄNSBINDE", col="o")],
+             "sfx": [("l0#9", "Fanfare, kurz, und Trillerpfeife"), ("l0#13", "Jubel, Stadion explodiert")],
+             "lines": [
+                 L("max", "Und weil er die Nummer zehn trägt, bekommt er noch etwas: die Kapitänsbinde. Rob ist unser Kapitän!",
+                   "UND WEIL ER DIE NUMMER *10* TRÄGT, BEKOMMT ER NOCH ETWAS: DIE *KAPITÄNSBINDE.* *ROB* IST UNSER *KAPITÄN!*"),
+             ]},
+            {"id": "t3s7", "bg": "huegel", "hud": H2,
+             "char": None, "actors": [act("liam", 540, 1800, 0.9, hl=[("l0#6", "l1")])],
+             "crowd": CR(cheer=False),
+             "ov": [dict(kind="tag", t="l0#6", until=None, x=540, y=1190, name="Liam", role="STADIONSPRECHER"),
+                    dict(kind="bench", t="l0#8", y=1640, text="")],
+             "sfx": [("l0#0", "Fanfare, kurz"), ("l0#6", "Mikrofon-Test, Rückkopplung, kurz, Stadion-Durchsage-Hall")],
+             "lines": [
+                 L("max", "[excited] Neu auf dem Kartoffelacker: unser Stadionsprecher. Liam. Eigene Bank, eigenes Mikrofon.",
+                   "NEU AUF DEM KARTOFFELACKER: UNSER *STADIONSPRECHER.* *LIAM.* EIGENE *BANK,* EIGENES *MIKROFON.*"),
+             ]},
+            {"id": "t3s8", "bg": "huegel", "hud": H2,
+             "char": None, "actors": [act("toni", 540, 1840, 0.95, up=[("l1#2", "l1+3.0")])],
+             "crowd": CR(cheer=True),
+             "ov": [dict(kind="banner", t=0.2, until="l1", y=560, l1="FCG", l2="ULTRAS"),
+                    dict(kind="tickets", t="l1#0", until=None, y=640, items=[(9, "@ToniJaeger")], at=["l1#0"], title="DAUERKARTE")],
+             "sfx": [("l0", "Trommelwirbel, Fans singen, 2 Sekunden"), ("l1#0", "Pling, kurz, Jubel")],
+             "lines": [
+                 L("max", "Bei den Ultras gibt es Zuwachs.", "BEI DEN *ULTRAS* GIBT ES *ZUWACHS.*"),
+                 L("max", "Toni Jaeger bekommt eine Dauerkarte.", "*@TONIJAEGER* BEKOMMT EINE *DAUERKARTE.*"),
+             ]},
+            {"id": "t3s9", "bg": "huegel", "hud": H2,
+             "char": dict(pose="pointcam", face="smug", y=1230, scale=0.55),
+             "crowd": CR(cheer=True),
+             "ov": [dict(kind="tag", t="l0#3", until=None, x=540, y=1000, name="MAX", role="PRÄSIDENT · ULTRA", num=9),
+                    dict(kind="banner", t="l0#6", y=560, l1="FCG", l2="ULTRAS")],
+             "sfx": [("l0#3", "Trommelwirbel, kurz"), ("l0#7", "Trockener Rimshot, 'Ba-dum-tss'")],
+             "lines": [
+                 L("max", "Und ich? [deadpan] Ich bin jetzt Ultra. Präsident und Ultra.",
+                   "UND ICH? ICH BIN JETZT *ULTRA.* *PRÄSIDENT* UND *ULTRA.*"),
+             ]},
+            {"id": "t3s10", "bg": "huegel", "hud": H2,
+             "char": None,
+             "actors": [act("toni", 270, 1840, 0.85), act("jonas_t", 800, 1840, 0.95, hl=[("l0#9", "l2")])],
+             "crowd": CR(cheer=True),
+             "ov": [dict(kind="banner", t=0.2, until="l0#6", y=560, l1="FCG", l2="ULTRAS"),
+                    dict(kind="tag", t="l0#9", until=None, x=800, y=1130, name="Jonas", role="TROMMLER · 7 JAHRE")],
+             "sfx": [("l0#9", "Kindertrommel, laut, schnell, Fans jubeln"), ("l1#3", "Riesiger Trommelwirbel, Stadion bebt")],
+             "lines": [
+                 L("max", "Die Ultras haben einen eigenen Fanblock. Und einen Trommler: Jonas.",
+                   "DIE *ULTRAS* HABEN EINEN EIGENEN *FANBLOCK.* UND EINEN *TROMMLER:* *JONAS.*"),
+                 L("max", "Sieben Jahre alt. [laughs] Lauter als das ganze Stadion.",
+                   "*7 JAHRE* ALT. *LAUTER* ALS DAS GANZE *STADION.*"),
+             ]},
+            {"id": "t3s11", "bg": "huegel", "hud": H2,
+             "char": None,
+             "actors": [act("ahmad", 170, 1850, 0.72, leash=True, hl=[("l0#5", "l0#9")]), act("bobby", 690, 1850, 0.8)],
+             "crowd": CR(cheer=False),
+             "ov": [dict(kind="tag", t="l0#0", until=None, x=690, y=1130, name="Bobby", role="MASKOTTCHEN"),
+                    dict(kind="tag", t="l0#5", until=None, x=225, y=1330, name="@Ahmad", role="AUFPASSER · AUF PROBE"),
+                    dict(kind="stamp", t="l0#12", text="PROBEZEIT", color="r")],
+             "sfx": [("l0#0", "Dicke Katze miaut tief, träge, komisch"), ("l0#12", "Stempel-Schlag, laut")],
+             "lines": [
+                 L("max", "Bobby sitzt auf der Bank. Ahmad hält die Leine. Immer noch auf Probe.",
+                   "*BOBBY* SITZT AUF DER BANK. *@AHMAD* HÄLT DIE LEINE. IMMER NOCH AUF *PROBE.*"),
+             ]},
+            {"id": "t3s12", "bg": "dark", "hud": H2, "hold": 4.0,
+             "char": None,
+             "ov": [dict(kind="choice3", t=0.0, q="WAS KAUFEN WIR?", next=4, share=True,
+                         a=("POMMESBUDE", "HUNGRIGE FANS = MEHR FANS", "800 €"),
+                         b=("NEUER RASEN", "SCHLUSS MIT KARTOFFELACKER", "1.200 €"),
+                         c=("FLUTLICHTER", "RICHTIGE MASTEN STATT FUNZEL", "500 €"),
+                         at=["l1#0", "l2#0", "l3#0"])],
+             "sfx": [(0.0, "Game-Show-Fanfare, kurz"), ("l1#0", "Pling, kurz"), ("l2#0", "Pling, kurz"), ("l3#0", "Pling, kurz"),
+                     ("l5", "Ticken einer Uhr, leise, bis zum Ende")],
+             "lines": [
+                 L("max", "[excited] Jetzt entscheidet ihr, was wir kaufen.", "JETZT *ENTSCHEIDET IHR,* WAS WIR *KAUFEN.*"),
+                 L("max", "A: eine Pommesbude, achthundert Euro.", "*A:* EINE *POMMESBUDE,* *800 €.*"),
+                 L("max", "B: ein richtiger Rasen, zwölfhundert Euro.", "*B:* EIN RICHTIGER *RASEN,* *1.200 €.*"),
+                 L("max", "C: richtige Flutlichter, fünfhundert Euro.", "*C:* RICHTIGE *FLUTLICHTER,* *500 €.*"),
+                 L("max", "Die Kasse reicht für A und C. Beim Rasen fehlen noch dreißig Euro.",
+                   "DIE KASSE REICHT FÜR *A* UND *C.* BEIM *RASEN* FEHLEN NOCH *30 €.*"),
+                 L("max", "[whispers] Schreibt A, B oder C. Und teilt das Video!", "SCHREIBT *A, B ODER C.* UND *TEILT* DAS VIDEO!"),
+             ]},
+        ],
+        "caption": "",
+        "tags": "#fussball #fcgraetsche #verein #storytime #comic #deutsch #kreisklasse #fyp",
+        "pinned": "A = Pommesbude 800 € | B = Neuer Rasen 1.200 € | C = Flutlichter 500 € - schreib A, B oder C! 1 Like = 1 € · 1 Follower = 5 € · 1 Teilen = 3 € für den Verein.",
+    }
+
+
 def get(tag, variant="A"):
-    return {1: lambda: tag1(), 2: lambda: tag2(variant)}[tag]()
+    return {1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant)}[tag]()
 
 
-JOBS = [(1, "A"), (2, "A")]
+JOBS = [(1, "A"), (2, "A"), (3, "A")]

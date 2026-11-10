@@ -73,6 +73,8 @@ def main(tag, variant="A"):
     words = sync.words_for(tag, "max", mp3)
     ep = timeline.build(tag, variant)
     lines = [l for sh in ep["shots"] for l in sh["lines"]]
+    if not words:
+        return align_by_gaps(tag, variant, lines, mp3, d, suf)
     # Skript-Tokens (Untertitel-Wortlaut ist zahlenfreundlich, Whisper schreibt oft Ziffern)
     stoks, owner = [], []
     for li, l in enumerate(lines):
@@ -116,6 +118,75 @@ def main(tag, variant="A"):
     for l, (a, b) in zip(lines, ranges):
         print(f"{a:6.2f}-{b:6.2f}  {l['say'][:70]}")
     print("->", out, f"({len(lines)} Zeilen, {len(words)} Woerter)")
+
+
+def align_by_gaps(tag, variant, lines, mp3, d, suf):
+    """Ohne Whisper: Zeilengrenzen = Sprechpausen, per DP so gewaehlt, dass die Zeilendauern zur Zeichenzahl passen."""
+    import numpy as np
+    x = sync.load_audio(mp3)
+    SR = sync.SR
+    hop = int(0.01 * SR)
+    env = np.array([np.sqrt((x[i:i + 3 * hop] ** 2).mean()) for i in range(0, len(x) - 3 * hop, hop)])
+    low = env < 0.05 * np.percentile(env, 90)
+    gaps, i = [], 0
+    while i < len(low):
+        if low[i]:
+            j = i
+            while j < len(low) and low[j]:
+                j += 1
+            if j - i >= 10 and i > 30 and j < len(low) - 5:
+                gaps.append((i / 100, j / 100))
+            i = j
+        else:
+            i += 1
+    nz = np.where(~low)[0]
+    t_start, t_end = nz[0] / 100, nz[-1] / 100 + 0.1
+    chars = [max(4, len(re.sub(r"\[[^\]]*\]", "", l["say"]).strip())) for l in lines]
+    N, G = len(lines), len(gaps)
+    r = (t_end - t_start) / sum(chars)
+    INF = 1e18
+    # D[i][j]: Zeilen 0..i fertig, Zeile i endet an Pause j
+    D = [[INF] * G for _ in range(N)]
+    B = [[-1] * G for _ in range(N)]
+
+    def cost(a, b, n):
+        dur = b - a
+        e = r * n
+        return (dur - e) ** 2 / (e + 0.5)
+    for j in range(G):
+        D[0][j] = cost(t_start, gaps[j][0], chars[0])
+    for i in range(1, N - 1):
+        for j in range(G):
+            for k in range(j):
+                if D[i - 1][k] < INF:
+                    c = D[i - 1][k] + cost(gaps[k][1], gaps[j][0], chars[i])
+                    if c < D[i][j]:
+                        D[i][j], B[i][j] = c, k
+    best, bj = INF, -1
+    for k in range(G):
+        if N == 1:
+            break
+        if D[N - 2][k] < INF:
+            c = D[N - 2][k] + cost(gaps[k][1], t_end, chars[N - 1])
+            if c < best:
+                best, bj = c, k
+    cuts = [bj]
+    for i in range(N - 2, 0, -1):
+        cuts.append(B[i][cuts[-1]])
+    cuts = cuts[::-1]
+    ranges, s_ = [], t_start
+    for i in range(N):
+        if i < N - 1:
+            e_ = round(gaps[cuts[i]][0] + 0.03, 3)
+            ranges.append([round(s_, 3), e_])
+            s_ = round(gaps[cuts[i]][1] - 0.05, 3)
+        else:
+            ranges.append([round(s_, 3), round(t_end, 3)])
+    out = os.path.join(d, f"align{suf}.json")
+    json.dump({"max": ranges}, open(out, "w"), indent=1)
+    for l, (a, b) in zip(lines, ranges):
+        print(f"{a:6.2f}-{b:6.2f} ({b - a:4.1f}s)  {l['say'][:70]}")
+    print("->", out, f"({N} Zeilen, ohne Whisper)")
 
 
 if __name__ == "__main__":

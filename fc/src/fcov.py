@@ -258,6 +258,70 @@ def card_banner(o):
     return cached(("banner", o.get("l1"), o.get("l2")), mk)
 
 
+def _jersey_side(c, ox, oy, sc, back):
+    PUR, PUR_D, GOLDY = (84, 38, 168, 255), (60, 24, 128, 255), (255, 206, 30, 255)
+    def P(pts):
+        return [(ox + x * sc, oy + y * sc) for x, y in pts]
+    # Aermel
+    c.poly(P([(40, 70), (92, 40), (112, 118), (58, 150), (6, 118)]), PUR, ow=8)
+    c.poly(P([(260, 70), (208, 40), (188, 118), (242, 150), (294, 118)]), PUR, ow=8)
+    c.poly(P([(6, 118), (58, 150), (50, 176), (-4, 144)]), GOLDY, ow=6)
+    c.poly(P([(294, 118), (242, 150), (250, 176), (304, 144)]), GOLDY, ow=6)
+    # Koerper
+    c.poly(P([(92, 40), (208, 40), (226, 118), (232, 340), (68, 340), (74, 118)]), PUR, ow=8)
+    # diagonale Streifen
+    for k in range(5):
+        x0 = 70 + k * 30
+        c.poly(P([(x0, 340), (x0 + 22, 340), (x0 + 74, 120), (x0 + 52, 120)]), PUR_D)
+    # goldene Schulterstreifen
+    c.line(P([(98, 52), (82, 112)]), 10 * sc, GOLDY); c.line(P([(202, 52), (218, 112)]), 10 * sc, GOLDY)
+    # Kragen
+    if back:
+        c.ell(ox + 150 * sc, oy + 40 * sc, 36 * sc, 20 * sc, GOLDY, ow=6)
+        c.ell(ox + 150 * sc, oy + 36 * sc, 26 * sc, 12 * sc, PUR_D)
+    else:
+        c.ell(ox + 150 * sc, oy + 40 * sc, 36 * sc, 22 * sc, GOLDY, ow=6)
+        c.ell(ox + 150 * sc, oy + 38 * sc, 26 * sc, 14 * sc, (30, 16, 70, 255))
+    if back:
+        c.text((ox + 150 * sc, oy + 92 * sc), "FC Grätsche", int(26 * sc), GOLDY, ow=3)
+        c.text((ox + 150 * sc, oy + 205 * sc), "10", int(150 * sc), GOLDY, ow=6)
+        for cx in (118, 182):
+            c.poly(P([(cx - 14, 300), (cx - 14, 284), (cx - 7, 292), (cx, 280), (cx + 7, 292), (cx + 14, 284), (cx + 14, 300)]), (255, 214, 60, 255), ow=3)
+    else:
+        sh = crest(int(90 * sc))
+        c.im.alpha_composite(sh.resize((int(70 * c.S * sc), int(70 * c.S * sc)), Image.LANCZOS), (int((ox + 150 * sc) * c.S), int((oy + 90 * sc) * c.S)))
+        c.text((ox + 150 * sc, oy + 232 * sc), "FC Grätsche", int(34 * sc), GOLDY, ow=4)
+
+
+def card_jersey(side="both"):
+    def mk():
+        c = Cv(960, 700)
+        c.rect(10, 10, 950, 690, (22, 14, 48, 245), r=46, ow=11, oc=GOLDJ)
+        c.text((480, 66), "DAS NEUE TRIKOT", 54, GOLDJ, ow=5)
+        _jersey_side(c, 50, 130, 1.3, False)
+        _jersey_side(c, 510, 130, 1.3, True)
+        c.rect(180, 616, 780, 672, WHITE + (255,), r=24, ow=7)
+        c.text((480, 644), "@povrob2020 · TOP-KOMMENTAR", 26, OUT, f="blk")
+        return c.out()
+    return cached(("jersey", side), mk)
+
+
+def card_bench(o):
+    def mk():
+        c = Cv(900, 300)
+        c.rect(120, 120, 780, 150, (150, 100, 60, 255), r=8, ow=8)          # Sitzflaeche
+        c.rect(150, 150, 180, 260, (110, 70, 40, 255), r=6, ow=6)
+        c.rect(720, 150, 750, 260, (110, 70, 40, 255), r=6, ow=6)
+        c.rect(120, 80, 780, 100, (150, 100, 60, 255), r=8, ow=8)           # Lehne
+        # Mikrofon auf Staender
+        c.line([(450, 260), (450, 150)], 8, OUT); c.line([(420, 262), (480, 262)], 10, OUT)
+        c.rect(430, 100, 470, 150, (60, 60, 80, 255), r=18, ow=6)
+        if o.get("text"):
+            c.text((450, 40), o["text"], 40, GOLDJ, ow=6)
+        return c.out()
+    return cached(("bench", o.get("text")), mk)
+
+
 def card_pass(o):
     def mk():
         c = Cv(760, 150)
@@ -296,7 +360,7 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
         return
     el = lt - t0
     if k not in ("profile", "fans", "kasse", "tag", "signing", "comment", "score", "vs", "choice3", "chips", "pass",
-                 "word", "ball", "headline", "ticker", "search", "tickets", "banner"):
+                 "word", "ball", "headline", "ticker", "search", "tickets", "banner", "jersey", "bench"):
         return OV.draw_overlay(base, o, lt, shot_dur, ctx)
     dur = {"word": 1.5, "tag": 2.2}.get(k)
     if dur is None:
@@ -343,7 +407,7 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
             c2.text((450, 45), f"TAG {o['next']}: IHR ENTSCHEIDET", 44, GOLDJ, ow=6)
             pasteo(base, c2.out(), 540, 1650, 1.0, 1.0)
             c3 = Cv(960, 80)
-            c3.text((480, 40), "1 LIKE = 1 €  ·  1 FOLLOWER = 5 €", 36, GREEN, ow=6)
+            c3.text((480, 40), "LIKE 1 €  ·  FOLLOW 5 €  ·  TEILEN 3 €" if o.get("share") else "1 LIKE = 1 €  ·  1 FOLLOWER = 5 €", 36 if not o.get("share") else 33, GREEN, ow=6)
             pasteo(base, c3.out(), 540, 1760, 1.0, 1.0)
     elif k == "chips":
         n = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else len(o["items"])
@@ -361,6 +425,10 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
         n = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else len(o["items"])
         if n >= 1:
             pasteo(base, card_search(o, n), x, y, pop, fade)
+    elif k == "jersey":
+        pasteo(base, card_jersey(o.get("side", "both")), x, y, pop, fade)
+    elif k == "bench":
+        pasteo(base, card_bench(o), x, y, pop, fade)
     elif k == "word":
         col = {"g": GREEN, "y": GOLDJ, "r": RED, "w": WHITE}[o.get("col", "g")]
         sc = 1.0 + max(0, 0.35 - el * 2.0) + 0.03 * math.sin(el * 14)

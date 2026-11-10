@@ -14,7 +14,11 @@ MAG = (232, 53, 127)
 CYAN = (110, 220, 255)
 PURPLE_D = (21, 15, 51)
 
-FONTS = {"blk": "C:/Windows/Fonts/ariblk.ttf", "bold": "C:/Windows/Fonts/arialbd.ttf", "imp": "C:/Windows/Fonts/impact.ttf"}
+import os as _os
+_FALL = {"blk": ["C:/Windows/Fonts/ariblk.ttf", "/usr/share/fonts/opentype/inter/Inter-Black.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+         "bold": ["C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/opentype/inter/Inter-Bold.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+         "imp": ["C:/Windows/Fonts/impact.ttf", "/usr/share/fonts/opentype/inter/Inter-Black.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]}
+FONTS = {k: next((p for p in v if _os.path.exists(p)), v[0]) for k, v in _FALL.items()}
 _fc = {}
 
 

@@ -191,7 +191,7 @@ def card_stamp(o):
     def mk():
         c = Cv(620, 240)
         c.rect(14, 14, 606, 226, (255, 255, 255, 40), r=24, ow=14, oc=(230, 40, 60, 255))
-        c.text((310, 124), o["text"], 130, (230, 40, 60, 255))
+        c.text((310, 124), o["text"], 130 if len(o["text"]) < 8 else 96, (230, 40, 60, 255))
         return c.out().rotate(12, resample=Image.BICUBIC, expand=True)
     return cached(("stamp", id(o)), mk)
 
@@ -243,8 +243,9 @@ def card_sticker(o):
 
 def card_rule(o, n=2):
     def mk():
-        c = Cv(940, 600)
-        c.rect(10, 10, 930, 590, (20, 14, 52, 250), r=46, ow=11, oc=GOLD)
+        hh = 840 if o.get("share") else 600
+        c = Cv(940, hh)
+        c.rect(10, 10, 930, hh - 10, (20, 14, 52, 250), r=46, ow=11, oc=GOLD)
         c.text((470, 78), o.get("title", "AB JETZT"), 56, GOLD, ow=5)
         # Herz
         if n >= 1:
@@ -258,8 +259,13 @@ def card_rule(o, n=2):
             c.ell(168, 455, 36, 36, (110, 200, 255, 255), ow=6); c.pie((100, 482, 236, 600), 180, 360, (110, 200, 255, 255), ow=6)
             c.text((270, 480), "1 FOLLOWER", 48, WHITE, anchor="lm", ow=5)
             c.text((870, 480), "= 5 €", 70, GOLD, anchor="rm", ow=6)
+        if o.get("share") and n >= 3:
+            c.rect(40, 610, 900, 810, (45, 36, 92, 255), r=30, ow=8)
+            c.poly([(96, 720), (150, 666), (150, 698), (214, 698), (214, 742), (150, 742), (150, 774)], (255, 160, 60, 255), ow=6)
+            c.text((270, 710), "1 TEILEN", 56, WHITE, anchor="lm", ow=5)
+            c.text((870, 710), "= 3 €", 70, (255, 160, 60), anchor="rm", ow=6)
         return c.out()
-    return cached(("rule", o.get("title"), n), mk)
+    return cached(("rule", o.get("title"), n, bool(o.get("share"))), mk)
 
 
 def card_donate(o, n=3):
@@ -399,7 +405,7 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
         pasteo(base, card_koffer(o), 830, 1500, pop, 1.0)
     elif k == "rule":
         n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else 2
-        pasteo(base, card_rule(o, n_r), 540, 700, pop, fade)
+        pasteo(base, card_rule(o, n_r), 540, o.get("y", 700), pop, fade)
     elif k == "donate":
         n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else 4
         if n_r >= 1:

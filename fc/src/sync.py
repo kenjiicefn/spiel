@@ -51,8 +51,12 @@ def words_for(tag, spk, path):
     wav = os.path.join(ROOT, "work", f"t{tag}_{spk}_16k.wav")
     subprocess.run([ff, "-y", "-i", path, "-ac", "1", "-ar", "16000", wav], capture_output=True)
     w = _w.open(wav); x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768; w.close()
-    from faster_whisper import WhisperModel
-    m = WhisperModel("small", device="cpu", compute_type="int8")
+    try:
+        from faster_whisper import WhisperModel
+        m = WhisperModel("small", device="cpu", compute_type="int8")
+    except Exception as ex:       # kein Whisper-Modell erreichbar -> Woerter ueber Lautstaerke/Zeichenzahl schaetzen
+        print("Whisper nicht verfuegbar:", str(ex)[:80])
+        return []
     segs, _ = m.transcribe(x, language="de", word_timestamps=True)
     words = [(wd.word.strip(), round(wd.start, 3), round(wd.end, 3)) for s in segs for wd in s.words]
     json.dump(words, open(cache, "w", encoding="utf-8"), ensure_ascii=False)
