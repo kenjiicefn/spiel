@@ -7,7 +7,7 @@ Alle Beträge unten sind **Planwerte**; echte Zahlen kommen aus `community.json`
 ## AKT 1 – ÜBERLEBEN (Tag 1–10): Kaution zahlen, erste Fans, Setup 2–3
 | Tag | Inhalt | A/B am Ende | Konto (Plan) | Rauswurf |
 |---|---|---|---|---|
-| **1** ✅ Stills fertig | Zettel/Kaution 900 € bis Freitag, 47,50 €, Setup Level 1, Regeln, erster Stream (1 Bot), Cliffhanger | **A** 12-h-Marathon-Stream · **B** Streamer KingKai live anbetteln | 47,50 € | 7 Tage |
+| **1** ✅ Stills fertig | Zettel/Kaution 900 € bis Freitag, 47,50 €, Setup Level 1, Regeln, erster Stream (1 Bot), Cliffhanger | **A** 12-h-Marathon-Stream · **B** KingKais Chat zuspammen | 47,50 € | 7 Tage |
 | **2-A** (Marathon) | Abrechnung Tag 1. Max streamt 12 h, Laptop überhitzt, Kowalski beschwert sich über Lärm, Oma Inge schaut rein (erste Sub: 3 €). Um 4 Uhr nachts steigen Zuschauer auf 23 | **A** Pause machen und schlafen · **B** weiterstreamen bis 100 Zuschauer | ~400 € | 6 |
 | **2-B** (Kai-Raid) | Abrechnung. Max schreibt in Kais Chat (40.000 Zuschauer) „BITTE, ICH BIN OBDACHLOS". Kai liest es live vor und lacht. Ausschnitt geht rum (erster Mini-Viral). Fans schicken Max Mitleids-Subs | **A** Kai zum Duell herausfordern · **B** sich entschuldigen | ~400 € | 6 |
 | **3** | Konvergenz: Max hat Kai-Clip *und* Marathon-Clip. Pixel (14) erscheint als Mod und fixt das Ruckeln. Erste Donation (Top-Kommentar). Setup Level 2: **Mikrofon** | **A** Gebrauchtes Mikro kaufen (30 €) · **B** Mikro aus Kommentaren abwarten | ~900 € | 4 |
