@@ -3,7 +3,8 @@
 
   python src/apify_stats.py [account] [--force]   (Standard: obdachlosodermillion; max. 1 Abruf je 6 h)
 
-Nutzt den Apify-Actor clockworks/tiktok-scraper ueber die Apify-API (api.apify.com; der API-Token liegt als
+NUR AUF KOMMANDO DES NUTZERS AUSFUEHREN (Nutzungslimit). Nutzt den Apify-Task 'obdachlosodermillion'
+(clockworks/tiktok-scraper; Fallback: Actor direkt) ueber die Apify-API (api.apify.com; der API-Token liegt als
 Netzwerk-Secret im Cloud-Environment, es ist kein Token im Code). Schreibt community.json:
   followers_total, "stats": {Video-ID: {...}} und druckt eine Uebersicht.
 """
@@ -17,7 +18,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(ROOT, "community.json")
 
 
+TASK_ID = "eObRk61acrWHiF172"      # Apify-Task "obdachlosodermillion" (clockworks/tiktok-scraper, Videos der letzten 24 h)
+
+
 def fetch(account="obdachlosodermillion", n=12):
+    """Bevorzugt der gespeicherte Apify-Task des Nutzers (eigene Einstellungen), sonst der Actor direkt."""
+    p = subprocess.run(["curl", "-sS", "-m", "170", "-X", "POST",
+                        f"https://api.apify.com/v2/actor-tasks/{TASK_ID}/run-sync-get-dataset-items?timeout=150"],
+                       capture_output=True, text=True)
+    try:
+        items = json.loads(p.stdout)
+        if isinstance(items, list):
+            return items
+    except ValueError:
+        pass
     body = json.dumps({"profiles": [account], "resultsPerPage": n, "profileScrapeSections": ["videos"],
                        "profileSorting": "latest", "shouldDownloadVideos": False, "shouldDownloadCovers": False,
                        "shouldDownloadSubtitles": False})
@@ -55,7 +69,8 @@ def main():
             "comments": x.get("commentCount"), "url": x.get("webVideoUrl")}
     if fans is not None:
         d["followers_total"] = int(fans)
-    d["stats"] = stats
+    d.setdefault("stats", {}).update(stats)          # aeltere Videos behalten
+    stats = d["stats"]
     d["stand"] = "Apify " + time.strftime("%Y-%m-%d %H:%M")
     json.dump(d, open(FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(f"Follower gesamt: {fans}")
