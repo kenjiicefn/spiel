@@ -347,3 +347,4 @@ Daraus baust du: Rechnung (Bonus = Likes + 5 × neue Follower), Tag-4-Sprechtext
 - Plan für Tag 5: `tag-05/plan.md`.
 - Teil 2 ist im Code `story.tag4_t2()` (Variante `T2`), Audio in `tag-04/audio/T2/`, Ausrichtung `align-T2.json`. Untertitel-Timing kommt aus der Stimme (`sync.energy_wt`), nicht aus Whisper.
 - Voices: max, beamter (Brandt), mama, leitstelle, harry.
+- Vorgabe: Untertitel werden aus dem Sound getaktet (sync.energy_wt), nicht nur nach Wortlänge.

@@ -5,6 +5,7 @@
 2. **Jede Folge beginnt mit einem kurzen Rückblick** (10–15 s, "Bisher bei Obdachlos oder Millionär").
 3. Regeln bleiben im Video: 1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €. Aufrufe zählen nur über Spenden im Top-Kommentar.
 4. Zahlen werden am Tag des Renders geliefert. Render morgen gegen 11 Uhr.
+5. **Untertitel immer nach dem Sound takten** (`sync.energy_wt`: Sprechblöcke aus der Lautstärke, Buchstabieren je Buchstabe). Nach dem Render die Stellen mit vielen Zahlen prüfen.
 
 ## Stand der Zahlen (Nutzer, grob)
 - Teil 1: über 50.000 Aufrufe. Teil 2: ca. 2.000 Aufrufe (läuft noch).
