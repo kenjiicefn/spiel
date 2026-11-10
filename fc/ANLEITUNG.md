@@ -39,3 +39,6 @@ python fc/src/render.py 2 A      # Tag 2 Variante A (B oder C analog)
 python fc/src/render.py 2 --sheet   # Kontaktbogen zum Prüfen
 python fc/src/profilbild.py      # Profilbilder neu
 ```
+
+## Neue Regel ab Tag 3 (vom Nutzer)
+Videos sollen wie ein echtes Stadion wirken: eine feste Stadion-Welt (Spielfeld, Tribuene, eigener Ultra-Block, Sprecherbank, Bank, Vereinsheim) mit Kamerabewegungen (Schwenk, Zoom, Totale), damit man sieht, wo alles liegt. Wenn dafuer neue Sprechtexte noetig sind, die Texte vorab liefern (nicht rendern, bis freigegeben). Gilt fuer alle kommenden Folgen. Plan: tag-03/plan-kamera.md
