@@ -348,3 +348,9 @@ Daraus baust du: Rechnung (Bonus = Likes + 5 × neue Follower), Tag-4-Sprechtext
 - Teil 2 ist im Code `story.tag4_t2()` (Variante `T2`), Audio in `tag-04/audio/T2/`, Ausrichtung `align-T2.json`. Untertitel-Timing kommt aus der Stimme (`sync.energy_wt`), nicht aus Whisper.
 - Voices: max, beamter (Brandt), mama, leitstelle, harry.
 - Vorgabe: Untertitel werden aus dem Sound getaktet (sync.energy_wt), nicht nur nach Wortlänge.
+
+---
+## Nachtrag: Stimmen jetzt automatisch (ElevenLabs-MCP-Konnektor)
+- Die 5 Stimmen wurden neu angelegt (`voices.json`): Max, Mama, Brandt (Datei-Key `beamter`), Harry Prime, Leitstelle. Die Stimme heißt im Workspace bewusst einfach **Max**, weil der Nutzer sie auch anderswo nutzt.
+- **Ablauf ab jetzt ohne Zutun des Nutzers:** Texte pro Stimme (eine Datei pro Stimme, Zeilen durch Leerzeilen getrennt, ElevenLabs-Tags in eckigen Klammern) mit `creative_generate_speech` (Modell `eleven_v4`, `voice_id` aus `voices.json`) erzeugen, mit `creative_get_flow_run_status` abwarten, MP3 von `elevenlabsusercontent.com` laden (Host ist im Environment freigegeben), nach `tag-XX/audio/<datei>.mp3` legen, mit Whisper (sherpa-onnx) gegenprüfen, dann `align-*.json` bauen und rendern.
+- Nur bei Story-Fragen (Abstimmung, Zahlen, Entscheidungen) beim Nutzer nachfragen.
