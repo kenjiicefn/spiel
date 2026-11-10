@@ -42,3 +42,10 @@ python fc/src/profilbild.py      # Profilbilder neu
 
 ## Neue Regel ab Tag 3 (vom Nutzer)
 Videos sollen wie ein echtes Stadion wirken: eine feste Stadion-Welt (Spielfeld, Tribuene, eigener Ultra-Block, Sprecherbank, Bank, Vereinsheim) mit Kamerabewegungen (Schwenk, Zoom, Totale), damit man sieht, wo alles liegt. Wenn dafuer neue Sprechtexte noetig sind, die Texte vorab liefern (nicht rendern, bis freigegeben). Gilt fuer alle kommenden Folgen. Plan: tag-03/plan-kamera.md
+
+## Arbeitsablauf mit Apify und ElevenLabs (vom Nutzer, ab Tag 3)
+Apify-Tasks (vom Nutzer angelegt):
+- "FC Grätsche": holt Likes, Follower, Teilungen aus dem Video.
+- "FC Grätsche All": holt die Kommentare (wer kommt ins Team, wer macht was, was wird neu aus den Kommentaren, Top-Kommentar).
+ElevenLabs ist verbunden: Stimme Max ist schon da, nur Text einfuegen, Stimme erzeugen, Video rendern und dem Nutzer geben.
+STRIKTE REGEL: Apify abfragen, Stimme erzeugen (Credits!) und rendern NUR auf Zeichen des Nutzers. Reihenfolge: 1) Daten holen (auf Zeichen), 2) Story mit dem Nutzer absprechen, 3) Stimme in ElevenLabs erzeugen (auf Zeichen), 4) ein Video rendern, 5) Video dem Nutzer geben. Alles nur nach Absprache.
