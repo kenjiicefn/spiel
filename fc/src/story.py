@@ -563,25 +563,25 @@ def tag3w():
     ep = tag3("A")
     ep["variant"] = "B"
     ep["world_actors"] = [
-        dict(n="rob", x=1600, y=2640, s=0.5), dict(n="rob_k", x=1600, y=2640, s=0.5),
-        dict(n="liam", x=2080, y=2225, s=0.46), dict(n="toni", x=330, y=2150, s=0.5),
-        dict(n="jonas_t", x=560, y=2160, s=0.46), dict(n="max", x=790, y=2170, s=0.26, pose="pointcam", face="smug"),
-        dict(n="ben", x=1420, y=2235, s=0.44), dict(n="ahmad", x=1060, y=2235, s=0.4), dict(n="bobby", x=1250, y=2235, s=0.4),
+        dict(n="rob", x=1300, y=2150, s=0.5), dict(n="rob_k", x=1300, y=2150, s=0.5),
+        dict(n="liam", x=2020, y=1590, s=0.46), dict(n="toni", x=900, y=1010, s=0.5),
+        dict(n="jonas_t", x=1700, y=1010, s=0.46), dict(n="max", x=1090, y=1010, s=0.26, pose="pointcam", face="smug"),
+        dict(n="ben", x=520, y=1735, s=0.44), dict(n="ahmad", x=440, y=1795, s=0.4), dict(n="bobby", x=620, y=1800, s=0.4),
     ]
-    NAR = dict(pose="pointcam", face="smug", y=1390, scale=0.42)
+    NAR = dict(pose="pointcam", face="smug", x=190, y=1540, scale=0.36)
     cfg = {
-        "t3s1": dict(cam=(1150, 1550, 0.6), push=(550, 0, 0.06), wcheer=True, char=dict(pose="armsup", face="joy", y=1390, scale=0.42), travel=0.1),
-        "t3s2": dict(cam=(2560, 2000, 1.0), push=(-80, 0, 0.05), char=dict(pose="armsup", face="joy", y=1390, scale=0.42)),
-        "t3s3": dict(cam=(1700, 2300, 1.0), push=(120, 0, 0.05), char=NAR),
-        "t3s4": dict(cam=(1650, 2400, 1.15), push=(-60, 0, 0.04), char=NAR),
-        "t3s5": dict(cam=(1600, 2290, 1.5), push=(0, 20, 0.05), wcheer=True, char=dict(pose="armsup", face="joy", y=1390, scale=0.42)),
-        "t3s6": dict(cam=(1600, 2330, 1.9), push=(0, 0, 0.08), wcheer=True, char=None),
-        "t3s7": dict(cam=(2080, 2000, 1.7), push=(40, 0, 0.06), char=None),
-        "t3s8": dict(cam=(520, 1990, 1.45), push=(40, 0, 0.05), wcheer=True, char=None),
-        "t3s9": dict(cam=(640, 1990, 1.9), push=(50, 0, 0.06), wcheer=True, char=None),
-        "t3s10": dict(cam=(420, 1900, 1.0), push=(300, 120, 0.2), wcheer=True, char=None),
-        "t3s11": dict(cam=(1230, 2050, 1.8), push=(60, 0, 0.06), char=None),
-        "t3s12": dict(cam=(1700, 1700, 0.6), push=(0, 0, 0.04), char=None, dim=0.45, markers="abc"),
+        "t3s1": dict(cam=(1300, 1800, 0.55), push=(0, -300, 0.1), wcheer=True, char=dict(pose="armsup", face="joy", x=190, y=1540, scale=0.36), travel=0.1),
+        "t3s2": dict(cam=(800, 2700, 1.0), push=(0, 40, 0.05), char=dict(pose="armsup", face="joy", x=190, y=1540, scale=0.36)),
+        "t3s3": dict(cam=(1300, 2250, 0.9), push=(0, -60, 0.05), char=NAR),
+        "t3s4": dict(cam=(1300, 2050, 1.1), push=(0, -40, 0.04), char=NAR),
+        "t3s5": dict(cam=(1300, 1750, 1.5), push=(0, 20, 0.05), wcheer=True, char=dict(pose="armsup", face="joy", x=190, y=1540, scale=0.36)),
+        "t3s6": dict(cam=(1300, 1792, 1.9), push=(0, 0, 0.08), wcheer=True, char=None),
+        "t3s7": dict(cam=(2030, 1182, 1.7), push=(0, 0, 0.06), char=None),
+        "t3s8": dict(cam=(1100, 800, 1.2), push=(60, 0, 0.05), wcheer=True, char=None),
+        "t3s9": dict(cam=(1050, 880, 1.8), push=(30, 0, 0.06), wcheer=True, char=None),
+        "t3s10": dict(cam=(1000, 800, 0.9), push=(700, 60, 0.1), wcheer=True, char=None),
+        "t3s11": dict(cam=(560, 1560, 1.8), push=(20, 0, 0.06), char=None),
+        "t3s12": dict(cam=(1300, 1800, 0.55), push=(0, 0, 0.04), char=None, dim=0.45, markers="abc"),
     }
     # Sichtbarkeit je Shot
     hide = {}
