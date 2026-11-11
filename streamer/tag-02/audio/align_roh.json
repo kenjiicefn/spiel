@@ -222,21 +222,21 @@
   "who": "kowalski",
   "dur": 3.52,
   "speech": [
-   0.08,
+   0.24,
    3.52
   ],
   "asr": [
-   "Hab Baga!",
+   "Der Berger!",
    "Was wollen Sie denn schon wieder?"
   ],
   "words_t": [
    [
-    0.08,
-    1.26,
-    "Hab Baga!"
+    0.24,
+    1.292,
+    "Der Berger!"
    ],
    [
-    1.616,
+    1.552,
     3.52,
     "Was wollen Sie denn schon wieder?"
    ]
@@ -270,42 +270,36 @@
  "11": {
   "file": "kowalski_11.mp3",
   "who": "kowalski",
-  "dur": 3.04,
+  "dur": 2.96,
   "speech": [
-   0.08,
-   2.764
+   0.272,
+   2.476
   ],
   "asr": [
-   "Das...",
-   "Hätte ich nicht gedacht."
+   "Das hätte ich nicht gedacht."
   ],
   "words_t": [
    [
-    0.08,
-    0.588,
-    "Das..."
-   ],
-   [
-    0.976,
-    2.764,
-    "Hätte ich nicht gedacht."
+    0.272,
+    2.476,
+    "Das hätte ich nicht gedacht."
    ]
   ]
  },
  "12": {
   "file": "kowalski_12.mp3",
   "who": "kowalski",
-  "dur": 7.76,
+  "dur": 7.44,
   "speech": [
    0.08,
-   7.744
+   7.424
   ],
   "asr": [
    "Dann ist da noch die Miete.",
    "450 Euro",
    "und der Strom.",
    "120",
-   "Zum Ersten."
+   "zum ersten."
   ],
   "words_t": [
    [
@@ -314,24 +308,24 @@
     "Dann ist da noch die Miete."
    ],
    [
-    1.968,
-    3.564,
+    1.872,
+    3.532,
     "450 Euro"
    ],
    [
-    4.016,
-    4.94,
+    3.952,
+    4.78,
     "und der Strom."
    ],
    [
-    5.264,
-    6.38,
+    5.136,
+    6.156,
     "120"
    ],
    [
-    6.8,
-    7.744,
-    "Zum Ersten."
+    6.448,
+    7.424,
+    "zum ersten."
    ]
   ]
  },
@@ -634,16 +628,22 @@
   "dur": 4.48,
   "speech": [
    0.08,
-   4.204
+   4.268
   ],
   "asr": [
-   "Hey Max, dein Laptop brennt gleich. Ich bin Pixel, ich helf dir."
+   "Hey Max, dein Laptop brennt gleich!",
+   "Ich bin Pixel, ich helf dir."
   ],
   "words_t": [
    [
     0.08,
-    4.204,
-    "Hey Max, dein Laptop brennt gleich. Ich bin Pixel, ich helf dir."
+    2.444,
+    "Hey Max, dein Laptop brennt gleich!"
+   ],
+   [
+    2.608,
+    4.268,
+    "Ich bin Pixel, ich helf dir."
    ]
   ]
  },
@@ -669,13 +669,13 @@
  "26": {
   "file": "pixel_26.mp3",
   "who": "pixel",
-  "dur": 4.32,
+  "dur": 4.4,
   "speech": [
    0.048,
-   4.32
+   4.384
   ],
   "asr": [
-   "19",
+   "19.",
    "und 3/4",
    "Mach den Lüfter sauber, du Anfänger"
   ],
@@ -683,16 +683,16 @@
    [
     0.048,
     0.748,
-    "19"
+    "19."
    ],
    [
-    0.976,
-    2.028,
+    1.008,
+    2.06,
     "und 3/4"
    ],
    [
-    2.288,
-    4.32,
+    2.352,
+    4.384,
     "Mach den Lüfter sauber, du Anfänger"
    ]
   ]
@@ -719,24 +719,24 @@
  "28": {
   "file": "kowalski_28.mp3",
   "who": "kowalski",
-  "dur": 3.6,
+  "dur": 3.44,
   "speech": [
-   0.08,
-   3.276
+   0.368,
+   3.244
   ],
   "asr": [
-   "Hab' BAD!",
+   "Bagger!",
    "Es ist 2 Uhr Nacht."
   ],
   "words_t": [
    [
-    0.08,
-    1.164,
-    "Hab' BAD!"
+    0.368,
+    1.132,
+    "Bagger!"
    ],
    [
-    1.456,
-    3.276,
+    1.36,
+    3.244,
     "Es ist 2 Uhr Nacht."
    ]
   ]
@@ -899,25 +899,25 @@
  "34": {
   "file": "kowalski_34.mp3",
   "who": "kowalski",
-  "dur": 1.92,
+  "dur": 2.0,
   "speech": [
    0.08,
-   1.92
+   1.984
   ],
   "asr": [
-   "Hab erga!",
-   "Aufmachen."
+   "Herr Berge!",
+   "Auf machen!"
   ],
   "words_t": [
    [
     0.08,
-    0.876,
-    "Hab erga!"
+    0.908,
+    "Herr Berge!"
    ],
    [
-    1.136,
-    1.92,
-    "Aufmachen."
+    1.168,
+    1.984,
+    "Auf machen!"
    ]
   ]
  },
