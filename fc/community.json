@@ -2,11 +2,13 @@
   "_hinweis": "ECHTE Zahlen eintragen: fans = Follower (1 Follower = 1 Fan, 5 € für den Verein), likes = Likes (1 € je Like). Danach: python fc/src/gen_docs.py und python fc/src/render.py 2",
   "fans": {
     "2": 67,
-    "3": 110
+    "3": 110,
+    "4": 120
   },
   "likes": {
     "2": 83,
-    "3": 169
+    "3": 169,
+    "4": 49
   },
   "vote1": {
     "A": 75,
@@ -103,5 +105,22 @@
       "gesprochen": "Toni Jaeger"
     }
   },
-  "teilen_regel": "Ab Tag 3: 1 Teilen = 3 EUR (Teilungen zaehlen erst ab Tag 3)"
+  "teilen_regel": "Ab Tag 3: 1 Teilen = 3 EUR (Teilungen zaehlen erst ab Tag 3)",
+  "teilungen": {
+    "4": 46
+  },
+  "abrechnung_tag4": {
+    "quelle": "Apify 2026-11-11, Tag-3-Video",
+    "kasse_vorher": 1170,
+    "likes": 49,
+    "teilungen": 46,
+    "neue_follower": 10,
+    "eintritt_fans": 120,
+    "kasse_nachher": 1767,
+    "rasen": "gesponsert von @scary.stroysssandftedits (kein Abzug)"
+  },
+  "vote3": {
+    "gewinner": "B Rasen",
+    "hinweis": "in den Kommentaren nur B sichtbar (@jeremy151009, @sebbo503, @daripedder9)"
+  }
 }
