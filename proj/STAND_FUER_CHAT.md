@@ -362,3 +362,6 @@ Daraus baust du: Rechnung (Bonus = Likes + 5 × neue Follower), Tag-4-Sprechtext
 - Apify ist verbunden (Netzwerk-Secret im Environment). Nutzungslimit schonen: **pro Session einmal abrufen** (am Planungsanfang), `apify_stats.py` bricht ohne `--force` ab, wenn der letzte Abruf unter 6 h her ist.
 - Apify-Task des Nutzers: **obdachlosodermillion** (ID eObRk61acrWHiF172, nur Videos der letzten 24 h, 100 Ergebnisse). Ein zweiter Task "streamerobdachlos" (zwei Accounts) existiert, wird nicht genutzt. Die anderen Tasks im Account (affenland, fcgraetsche) gehoeren zu anderen Projekten: nicht anfassen.
 - **Der Abruf läuft nur auf ausdrückliches Kommando des Nutzers** ("Ja, hol die Zahlen"). Reihenfolge jeder Folge: 1. Story mit dem Nutzer absprechen, 2. Nutzer fragen, ob die Zahlen geholt werden duerfen, 3. Apify-Abruf, 4. Stimmen per ElevenLabs, 5. Video rendern.
+
+## IMMER (Nutzer-Regel)
+Untertitel muessen IMMER exakt an die Stimmen angepasst sein (Timing nach dem Sound, sync.energy_wt / Whisper-Check). Vor jedem Export pruefen, dass Text und Sprechzeit zusammenpassen.
