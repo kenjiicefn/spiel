@@ -1,0 +1,17 @@
+# STREAMER ODER OBDACHLOS? Tag 2 · Stimme: kowalski · jede Zeile einzeln erzeugen, Datei-Nummer = Zeilen-Nr.
+
+# Zeile 09 (kowalski)
+[annoyed] Herr Berger. Was wollen Sie denn schon wieder?
+
+# Zeile 11 (kowalski)
+[surprised] Das... hätte ich nicht gedacht.
+
+# Zeile 12 (kowalski)
+[firm] Dann ist da noch die Miete. Vierhundertfünfzig Euro. Und der Strom. Hundertzwanzig. Zum Ersten.
+
+# Zeile 28 (kowalski)
+[shouting] Herr Berger! Es ist zwei Uhr nachts!
+
+# Zeile 34 (kowalski)
+[firm] Herr Berger. Aufmachen.
+

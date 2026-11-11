@@ -1,0 +1,34 @@
+# Soundeffekte (ElevenLabs Sound Effects). Zeit = Beginn in der Szene; 'lX' = ab Zeile X der Szene.
+
+Szene 01 @ 0.0: Whoosh, dann kurzer Fanfaren-Stinger
+Szene 02 @ 0.0: Whoosh
+Szene 02 @ l0: Vier Kassen-Cha-Ching nacheinander, dann großes Münzregen-Cha-Ching
+Szene 03 @ 0.0: Twitch-ähnlicher Donation-Alert, Glöckchen und Fanfare
+Szene 03 @ l2: Kassen-Cha-Ching
+Szene 04 @ 0.0: Schlüsselbund klirrt, Tür quietscht
+Szene 05 @ 0.0: Geldscheine werden gezählt, Stempel
+Szene 05 @ l2: Wah-wah Posaune
+Szene 06 @ 0.0: Boxkampf-Gong
+Szene 06 @ l1: Chat-Ploppen, drei kurze Pings
+Szene 07 @ 0.0: Alert-Ping
+Szene 07 @ l1: Saurer Quietscher, kurzes Würgen
+Szene 07 @ l2: Kassen-Cha-Ching
+Szene 08 @ 0.0: Alert-Ping
+Szene 08 @ l1: Würgegeräusch
+Szene 08 @ l1: Kassen-Cha-Ching
+Szene 09 @ 0.0: Alert-Ping
+Szene 09 @ l1: Schweres Atmen, Boden-Klatschen
+Szene 09 @ l2: Kassen-Cha-Ching
+Szene 10 @ 0.0: Laptop-Lüfter heult hoch, Warn-Piepen
+Szene 10 @ l1: Glitch
+Szene 11 @ 0.0: Chat-Ploppen
+Szene 11 @ l2: Kurzer Comedy-Stinger
+Szene 12 @ 0.0: Uhr schlägt zwei
+Szene 12 @ l0: Hämmern an der Tür
+Szene 13 @ 0.0: Donation-Alert, Glöckchen
+Szene 13 @ l2: Kassen-Cha-Ching
+Szene 14 @ 0.0: Sonnenaufgang-Jingle, erschöpfter Seufzer
+Szene 14 @ l2: Klopfen an der Tür
+Szene 15 @ 0.0: Whoosh, Trommelwirbel kurz
+
+MUSIK: Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 150 Sekunden
