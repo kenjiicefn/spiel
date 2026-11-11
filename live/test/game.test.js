@@ -60,6 +60,6 @@ console.log('Spiellogik: alle Tests bestanden');
   assert.ok(g2.vote({ id: 'p1', name: 'P1' }, 'B'));
   g2.startDecision();
   assert.strictEqual(g2.snapshot().decision.votesB, 1);
-  for (const [t, r] of [['A', 'A'], ['b', 'B'], ['B!', 'B'], ['Option a', 'A'], ['ich wähle b', 'B'], ['🅰️', 'A'], ['1', 'A'], ['2', 'B'], ['AAA', null], ['hallo', null], ['a b', null]]) assert.strictEqual(g2.parseVote(t), r, t);
+  for (const [t, r] of [['A', 'A'], ['b', 'B'], ['B!', 'B'], ['Option a', 'A'], ['ich wähle b', 'B'], ['🅰️', 'A'], ['1', 'A'], ['2', 'B'], ['AAA', 'A'], ['A 🔥', 'A'], ['a\u200b', 'A'], ['ａ', 'A'], ['B bitte', 'B'], ['Option 2', 'B'], ['hallo', null], ['a b', null], ['A oder B', null], ['ich mag a nicht so gern wirklich', null]]) assert.strictEqual(g2.parseVote(t), r, t);
 }
 console.log('Pausen-Stimmen und Chat-Formen: ok');

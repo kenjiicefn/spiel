@@ -38,6 +38,7 @@ const handlers = {
   chat(user, text) {
     game.chatCount += 1;
     const v = game.parseVote(text);
+    game.lastChat = { name: user.name, text: String(text).slice(0, 40), vote: v || null };
     log('Chat:', user.name + ':', String(text).slice(0, 60), v ? '-> Stimme ' + v : '');
     if (v) { game.vote(user, v); return; }
     speech.chat(user, text);

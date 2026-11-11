@@ -20,6 +20,7 @@ class Game extends EventEmitter {
     this.pending = {};           // Stimmen, die vor Beginn der naechsten Entscheidung kommen
     this.conn = 'wait';          // wait | live | sim
     this.chatCount = 0;
+    this.lastChat = null;        // zuletzt empfangene Chat-Nachricht (Diagnose im Overlay)
     this.ev = {};                // Zaehler je TikTok-Ereignistyp (Diagnose)
     this.resetRound();
   }
@@ -46,7 +47,7 @@ class Game extends EventEmitter {
     let votesA = 0, votesB = 0;
     if (d) for (const v of Object.values(d.votes)) { if (v === 'A') votesA++; else votesB++; }
     return {
-      conn: this.conn, evTotal: Object.values(this.ev).reduce((a, b) => a + b, 0), evChat: this.ev.WebcastChatMessage || 0, chatCount: this.chatCount, viewers: this.viewers, round: this.round, record: Math.round(this.record), konto: Math.round(this.konto * 100) / 100,
+      conn: this.conn, lastChat: this.lastChat, evTotal: Object.values(this.ev).reduce((a, b) => a + b, 0), evChat: this.ev.WebcastChatMessage || 0, chatCount: this.chatCount, viewers: this.viewers, round: this.round, record: Math.round(this.record), konto: Math.round(this.konto * 100) / 100,
       rauswurf: Math.round(this.rauswurf), goal: this.goal, likes: this.likes,
       likeEvent: { at: this.nextLikeEvent, every: this.cfg.likeEventEvery }, viewers: this.viewers,
       topDonors: this.topDonors(3), feed: this.feed.slice(-4),
@@ -148,11 +149,16 @@ class Game extends EventEmitter {
 
   // Chat-Text -> Stimme (A, B, "a)", "Option B" ...)
   parseVote(text) {
-    let t = String(text || '').trim().toUpperCase().replace('\u{1F170}\uFE0F', 'A').replace('\u{1F170}', 'A').replace('\u{1F171}\uFE0F', 'B').replace('\u{1F171}', 'B');
-    if (t.length > 24) return null;
-    const m = t.match(/^(?:(?:OPTION|ICH|WÄHLE|WAEHLE|NEHME|VOTE|TEAM|ANTWORT|NR|NUMMER|FÜR|FUER)\W*)*([AB12])(?:\W+\1)*\W*$/u);
-    if (!m) return null;
-    return m[1] === '1' ? 'A' : m[1] === '2' ? 'B' : m[1];
+    // Unsichtbare Zeichen entfernen, Schreibweisen vereinheitlichen
+    let t = String(text || '').normalize('NFKC').replace(/[\u200B-\u200F\u2060\uFEFF\uFE0F]/g, '')
+      .replace(/\u{1F170}/gu, 'A').replace(/\u{1F171}/gu, 'B').toUpperCase().trim();
+    if (!t || t.length > 30) return null;
+    const FILL = new Set(['OPTION', 'ICH', 'WÄHLE', 'WAEHLE', 'NEHME', 'VOTE', 'TEAM', 'ANTWORT', 'NR', 'NUMMER', 'FÜR', 'FUER', 'BITTE', 'JA', 'NUR', 'MAX', 'DANKE', 'LOS', 'NATÜRLICH', 'KLAR', 'DAS', 'DIE', 'DER']);
+    const toks = t.split(/[^A-ZÄÖÜß0-9]+/u).filter(x => x && !FILL.has(x));
+    if (!toks.length) return null;
+    const m = toks.map(x => (x === '1' ? 'A' : x === '2' ? 'B' : /^A{1,4}$/.test(x) ? 'A' : /^B{1,4}$/.test(x) ? 'B' : x));
+    if (!m.every(x => x === m[0]) || (m[0] !== 'A' && m[0] !== 'B')) return null;
+    return m[0];
   }
 
   resolveDecision() {

@@ -19,7 +19,7 @@ function render() {
   const s = st;
   $('round').textContent = 'Runde ' + s.round;
   $('record').textContent = fmt(s.record);
-  const cn = $('conn'); if (cn) { cn.textContent = s.conn === 'live' ? 'v1.3 ● TikTok: ' + s.evTotal + ' Ereignisse · Chat: ' + s.evChat + ' (gezählt ' + s.chatCount + ')' : s.conn === 'sim' ? 'v1.3 ● TEST (Simulation)' : 'v1.3 ○ verbinde mit TikTok …'; cn.style.color = s.conn === 'live' ? '#5dffa0' : s.conn === 'sim' ? '#ffd23c' : '#ff7a7a'; }
+  const cn = $('conn'); if (cn) { cn.textContent = s.conn === 'live' ? 'v1.4 ● TikTok: ' + s.evTotal + ' Ereignisse · Chat: ' + s.evChat + ' (gezählt ' + s.chatCount + ')' : s.conn === 'sim' ? 'v1.4 ● TEST (Simulation)' : 'v1.4 ○ verbinde mit TikTok …'; cn.style.color = s.conn === 'live' ? '#5dffa0' : s.conn === 'sim' ? '#ffd23c' : '#ff7a7a'; }
   if (lastKonto !== null && Math.round(s.konto) !== Math.round(lastKonto)) { $('konto').classList.remove('pulse'); void $('konto').offsetWidth; $('konto').classList.add('pulse'); }
   lastKonto = s.konto;
   $('konto').textContent = fmt(s.konto);
@@ -53,7 +53,9 @@ function render() {
     $('optA').className = 'opt a'; $('optB').className = 'opt b';
     $('status').textContent = 'Spenden und Follower füllen das Live-Konto.';
   }
-  $('voters').innerHTML = (s.voters || []).map(v => `<div class="${v.choice}">${esc(v.name)}: ${v.choice}</div>`).join('');
+  const vh = (s.voters || []).map(v => `<div class="${v.choice}">${esc(v.name)}: ${v.choice}</div>`).join('');
+  const lc = s.lastChat ? `<div class="lc">Zuletzt im Chat: ${esc(s.lastChat.name)}: „${esc(s.lastChat.text)}“ ${s.lastChat.vote ? '→ Stimme ' + s.lastChat.vote : '→ keine Stimme'}</div>` : '';
+  $('voters').innerHTML = vh + lc;
   $('donors').innerHTML = (s.topDonors || []).map((x, i) => `<div class="row2"><span class="n ${i === 0 ? 'gold' : ''}">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)}</span><span class="v">${fmt(x.total)}</span></div>`).join('') || '<div class="row2"><span class="n">Noch niemand</span></div>';
   $('feed').innerHTML = [...(s.feed || [])].reverse().map(f => `<div class="row2"><span class="n">${esc(f.label)}</span><span class="v ${f.amount < 0 ? 'neg' : ''}">${f.amount >= 0 ? '+' : ''}${fmt(f.amount)}</span></div>`).join('');
 }
