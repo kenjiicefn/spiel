@@ -47,7 +47,7 @@ Max (19) hat die Schule abgebrochen, mit seinem **letzten Geld eine Einzimmerwoh
 | **Oma_Inge_62** | Nachbarin, schaut aus Versehen zu, schenkt Kuchen, petzt bei Kowalski | Oma, freundlich |
 | **KingKai** | Der große Streamer (2 Mio. Follower), arrogant, Rivale/Gegenspieler, später widerwillig Verbündeter | tief, Gamer-Bro, cocky |
 | **Luna** | TikTok-Queen, nett, Kollaborationspartnerin ab Akt 2 | jung, warm |
-| **Pixel (14)** | Chat-Mod und Technik-Wunderkind, hilft Max beim Setup | helle Jungenstimme |
+| **Pixel (19)** | Chat-Mod und Technik-Wunderkind, hilft Max beim Setup | helle Jungenstimme |
 | **Coach Chad** | Online-„Streaming-Coach" (Kurs: 997 €). Scam-Gegner | glatt, Verkäufer |
 | **Herr Brandt** | Hausmeister. Strom, Heizung, Flurkontrolle | Mann 55, brummig |
 

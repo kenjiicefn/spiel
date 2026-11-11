@@ -64,7 +64,7 @@ Stunde sieben. Der Laptop riecht verbrannt.
 [surprised] Wie alt bist du?
 
 # Zeile 27 (max)
-[deadpan] Ich werde von einem Kind belehrt.
+[deadpan] Ich werde von einem Kellerkind belehrt.
 
 # Zeile 29 (max)
 [whispers] Chat. Nicht bewegen. Sie hört alles.

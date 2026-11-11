@@ -233,11 +233,14 @@ def make_caps(shots):
 
 def render(tag, test=None):
     ep = story.get(tag); adir = os.path.join(ROOT, f"tag-{tag:02d}", "audio")
+    mod = T1 if tag == 1 else __import__("scenes_t2")
+    global PRE, GAP, POST
+    if tag == 2: PRE, GAP, POST = 0.12, 0.06, 0.28
     al = json.load(open(os.path.join(adir, "align.json")))
     shots, total = build_timeline(ep, al)
     print(f"Laenge {total:.1f} s, {len(shots)} Szenen")
     voice, kow, vo = build_audio(shots, total, adir)
-    ev = sfx_events(shots)
+    ev = mod.sfx(shots)
     mix = np.zeros(int((total + 1.0) * SR), dtype=np.float32)
     for (t, nm, g) in ev:
         x = sfx.S(nm); i = int(t * SR)
@@ -263,16 +266,14 @@ def render(tag, test=None):
     for f in range(nframes):
         t = f / FPS
         while si + 1 < len(shots) and t >= shots[si + 1]["t0"]: si += 1
-        s = shots[si]; lt = t - s["t0"]; sp = sc_spec(si)
+        s = shots[si]; lt = t - s["t0"]; sp = mod.spec(si)
         if si not in bgc: bgc[si] = get_bg(sp["bg"]).convert("RGBA")
         frame = bgc[si].copy()
         # Karte
         if sp.get("card"):
-            kind = sp["card"]; state = None
-            if kind == "rule": state = sum(1 for (k, dt) in rule_times(s) if lt >= dt)
-            if kind == "chat": state = sum(1 for dt in chat_times(s) if lt >= dt)
+            kind = sp["card"]; state = mod.card_state(kind, sp, s, lt)
             key = (si, state)
-            if key not in cardc: cardc[key] = draw_card(kind, sp["cardy"], state)
+            if key not in cardc: cardc[key] = mod.draw_card(sp, state)
             layer = cardc[key]
             if lt < 0.3: layer = pop_layer(layer, min(1, lt / 0.3), cx=W / 2, cy=sp["cardy"] + 380)
             frame.alpha_composite(layer)
@@ -283,6 +284,9 @@ def render(tag, test=None):
             e = mv[min(f, len(mv) - 1)] / max(mv_pk, 1e-6)
             mouth = "open" if e > 0.75 else ("small" if e > 0.25 else None)
         blink = (lt % 3.2) > 3.08
+        m = dict(m)
+        for (tf, fc) in sp.get("face_ev", []):
+            if lt >= mod.tref(s, tf): m["face"] = fc
         spr = max_sprite(m, mouth, blink)
         bob = math.sin(t * 4.2) * 5 + (math.sin(t * 9) * 3 if spk else 0)
         frame.alpha_composite(spr, (int(m["x"]), int(m["y"] + bob)))
@@ -295,6 +299,7 @@ def render(tag, test=None):
             frame.alpha_composite(lay)
         # Sticker
         for (ts, lab, val, col, x, y, rot) in sp.get("stick", []):
+            ts = mod.tref(s, ts)
             if lt >= ts:
                 p = min(1, (lt - ts) / 0.30); e = ease_back(p)
                 st = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sticker(st, lab, val, col, x, y, rot)
@@ -308,9 +313,9 @@ def render(tag, test=None):
         dx, dy = int(W * (1 - 1 / z) / 2), int(H * (1 - 1 / z) / 2)
         frame = frame.resize((W, H), Image.BILINEAR, box=(dx, dy, W - dx, H - dy))
         # HUD
-        konto, days, live = sp["hud"]
+        konto, days, live = sp["hud"]; konto = mod.konto(sp, s, lt, konto)
         if "tick" in sp and lt >= sp["tick"][0]: days = sp["tick"][1]
-        frame.alpha_composite(hud_img(konto, days, 1, live), (0, 0))
+        frame.alpha_composite(hud_img(konto, days, mod.TAG, live), (0, 0))
         if "tick" in sp and sp["tick"][0] <= lt < sp["tick"][0] + 0.5 and int((lt - sp["tick"][0]) * 10) % 2 == 0:
             fl = Image.new("RGBA", (W, H), (255, 72, 60, 40)); frame.alpha_composite(fl)
         # Untertitel
@@ -325,6 +330,28 @@ def render(tag, test=None):
 
 def draw_caption(img, chunk, who, y):
     caption(img, chunk, y=y, who=who)
+
+
+class T1:
+    TAG = 1
+    spec = staticmethod(sc_spec)
+    sfx = staticmethod(sfx_events)
+
+    @staticmethod
+    def card_state(kind, sp, s, lt):
+        if kind == "rule": return sum(1 for (k, dt) in rule_times(s) if lt >= dt)
+        if kind == "chat": return sum(1 for dt in chat_times(s) if lt >= dt)
+        return None
+
+    @staticmethod
+    def draw_card(sp, state):
+        return draw_card(sp["card"], sp["cardy"], state)
+
+    @staticmethod
+    def konto(sp, s, lt, base): return base
+
+    @staticmethod
+    def tref(s, t): return t
 
 
 if __name__ == "__main__":

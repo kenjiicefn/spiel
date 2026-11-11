@@ -8,7 +8,7 @@ VOICES = {
     "max":      ("max", "Max (19): jung, schnell, panisch-ironisch, redet direkt in die Kamera"),
     "kowalski": ("kowalski", "Frau Kowalski (Vermieterin, ca. 60): rauchig, streng, genervt, aus dem Off/Tuer"),
     "oma":      ("neben", "Oma Inge (Nachbarin, 62): freundlich, neugierig"),
-    "pixel":    ("pixel", "Pixel (14): helle, schnelle Jungenstimme, Technik-Nerd, begeistert, leicht besserwisserisch"),
+    "pixel":    ("pixel", "Pixel (19): junger Mann, helle schnelle Stimme, Technik-Nerd, begeistert, leicht besserwisserisch"),
 }
 
 
@@ -134,8 +134,8 @@ def tag2():
             {"still": "t2_11_pixel", "konto": 537.50, "tage": 6, "what": "Pixel im Chat-Fenster, Max verblüfft.",
              "sfx": [(0.0, "Chat-Ploppen"), ("l2", "Kurzer Comedy-Stinger")],
              "lines": [L("max", "[surprised] Wie alt bist du?", "WIE ALT BIST DU?"),
-                       L("pixel", "Vierzehn. Und drei Viertel. Mach den Lüfter sauber, du Anfänger.", "PIXEL: *14.* UND DREI VIERTEL. MACH DEN *LÜFTER* SAUBER, DU ANFÄNGER."),
-                       L("max", "[deadpan] Ich werde von einem Kind belehrt.", "ICH WERDE VON EINEM *KIND* BELEHRT.")]},
+                       L("pixel", "Neunzehn. Und drei Viertel. Mach den Lüfter sauber, du Anfänger.", "PIXEL: *19.* UND DREI VIERTEL. MACH DEN *LÜFTER* SAUBER, DU ANFÄNGER."),
+                       L("max", "[deadpan] Ich werde von einem Kellerkind belehrt.", "ICH WERDE VON EINEM *KELLERKIND* BELEHRT.")]},
             {"still": "t2_12_kowalski", "konto": 537.50, "tage": 6, "what": "Nachts, 02:00-Uhr-Karte. Kowalski hämmert an die Tür.",
              "sfx": [(0.0, "Uhr schlägt zwei"), ("l0", "Hämmern an der Tür")],
              "lines": [L("kowalski", "[shouting] Herr Berger! Es ist zwei Uhr nachts!", "KOWALSKI: HERR BERGER! ES IST *2 UHR* NACHTS!"),

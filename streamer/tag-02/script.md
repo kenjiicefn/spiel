@@ -83,10 +83,10 @@
 *Bild:* Pixel im Chat-Fenster, Max verblüfft.
 - **MAX** (25): [surprised] Wie alt bist du?  
   Untertitel: `WIE ALT BIST DU?`
-- **PIXEL** (26): Vierzehn. Und drei Viertel. Mach den Lüfter sauber, du Anfänger.  
-  Untertitel: `PIXEL: *14.* UND DREI VIERTEL. MACH DEN *LÜFTER* SAUBER, DU ANFÄNGER.`
-- **MAX** (27): [deadpan] Ich werde von einem Kind belehrt.  
-  Untertitel: `ICH WERDE VON EINEM *KIND* BELEHRT.`
+- **PIXEL** (26): Neunzehn. Und drei Viertel. Mach den Lüfter sauber, du Anfänger.  
+  Untertitel: `PIXEL: *19.* UND DREI VIERTEL. MACH DEN *LÜFTER* SAUBER, DU ANFÄNGER.`
+- **MAX** (27): [deadpan] Ich werde von einem Kellerkind belehrt.  
+  Untertitel: `ICH WERDE VON EINEM *KELLERKIND* BELEHRT.`
 
 ## Szene 12 · `stills/t2_12_kowalski.png` · Konto 537.50 € · Rauswurf in 6 Tagen
 *Bild:* Nachts, 02:00-Uhr-Karte. Kowalski hämmert an die Tür.

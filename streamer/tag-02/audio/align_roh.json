@@ -1,0 +1,1011 @@
+{
+ "1": {
+  "file": "max_01.mp3",
+  "who": "max",
+  "dur": 5.76,
+  "speech": [
+   0.368,
+   5.548
+  ],
+  "asr": [
+   "2. Ihr habt abgestimmt.",
+   "84% wollten, dass ich 12 Stunden streame."
+  ],
+  "words_t": [
+   [
+    0.368,
+    2.22,
+    "2. Ihr habt abgestimmt."
+   ],
+   [
+    2.48,
+    5.548,
+    "84% wollten, dass ich 12 Stunden streame."
+   ]
+  ]
+ },
+ "2": {
+  "file": "max_02.mp3",
+  "who": "max",
+  "dur": 2.4,
+  "speech": [
+   0.688,
+   2.156
+  ],
+  "asr": [
+   "Aber erst die Abrechnung."
+  ],
+  "words_t": [
+   [
+    0.688,
+    2.156,
+    "Aber erst die Abrechnung."
+   ]
+  ]
+ },
+ "3": {
+  "file": "max_03.mp3",
+  "who": "max",
+  "dur": 6.96,
+  "speech": [
+   0.112,
+   6.944
+  ],
+  "asr": [
+   "65 Likes.",
+   "20 Kommentare.",
+   "144 mal geteilt.",
+   "22 neue Follower"
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.388,
+    "65 Likes."
+   ],
+   [
+    1.712,
+    2.828,
+    "20 Kommentare."
+   ],
+   [
+    3.184,
+    4.908,
+    "144 mal geteilt."
+   ],
+   [
+    5.264,
+    6.944,
+    "22 neue Follower"
+   ]
+  ]
+ },
+ "4": {
+  "file": "max_04.mp3",
+  "who": "max",
+  "dur": 4.16,
+  "speech": [
+   0.208,
+   4.16
+  ],
+  "asr": [
+   "Das sind 1.045 Euro!",
+   "In einem Tag!"
+  ],
+  "words_t": [
+   [
+    0.208,
+    2.636,
+    "Das sind 1.045 Euro!"
+   ],
+   [
+    2.928,
+    4.16,
+    "In einem Tag!"
+   ]
+  ]
+ },
+ "5": {
+  "file": "max_05.mp3",
+  "who": "max",
+  "dur": 4.32,
+  "speech": [
+   0.112,
+   4.32
+  ],
+  "asr": [
+   "Allein das Teilen waren 720.",
+   "Ihr seid verrückt!"
+  ],
+  "words_t": [
+   [
+    0.112,
+    2.828,
+    "Allein das Teilen waren 720."
+   ],
+   [
+    3.152,
+    4.32,
+    "Ihr seid verrückt!"
+   ]
+  ]
+ },
+ "6": {
+  "file": "max_06.mp3",
+  "who": "max",
+  "dur": 5.2,
+  "speech": [
+   0.848,
+   5.184
+  ],
+  "asr": [
+   "Savio8862 schreibt",
+   "Ich spende 100 Zapps."
+  ],
+  "words_t": [
+   [
+    0.848,
+    3.276,
+    "Savio8862 schreibt"
+   ],
+   [
+    3.696,
+    5.184,
+    "Ich spende 100 Zapps."
+   ]
+  ]
+ },
+ "7": {
+  "file": "max_07.mp3",
+  "who": "max",
+  "dur": 7.28,
+  "speech": [
+   0.08,
+   7.264
+  ],
+  "asr": [
+   "100 Subs",
+   "Das sind 300 Euro.",
+   "Danke, Mann!",
+   "Ich habe jetzt 1.392,50 Euro."
+  ],
+  "words_t": [
+   [
+    0.08,
+    1.004,
+    "100 Subs"
+   ],
+   [
+    1.296,
+    2.7,
+    "Das sind 300 Euro."
+   ],
+   [
+    2.96,
+    3.756,
+    "Danke, Mann!"
+   ],
+   [
+    3.984,
+    7.264,
+    "Ich habe jetzt 1.392,50 Euro."
+   ]
+  ]
+ },
+ "8": {
+  "file": "max_08.mp3",
+  "who": "max",
+  "dur": 2.96,
+  "speech": [
+   0.176,
+   2.944
+  ],
+  "asr": [
+   "Zeit für die Caution.",
+   "Frau Kowalski"
+  ],
+  "words_t": [
+   [
+    0.176,
+    1.388,
+    "Zeit für die Caution."
+   ],
+   [
+    1.968,
+    2.944,
+    "Frau Kowalski"
+   ]
+  ]
+ },
+ "9": {
+  "file": "kowalski_09.mp3",
+  "who": "kowalski",
+  "dur": 3.52,
+  "speech": [
+   0.08,
+   3.52
+  ],
+  "asr": [
+   "Hab Baga!",
+   "Was wollen Sie denn schon wieder?"
+  ],
+  "words_t": [
+   [
+    0.08,
+    1.26,
+    "Hab Baga!"
+   ],
+   [
+    1.616,
+    3.52,
+    "Was wollen Sie denn schon wieder?"
+   ]
+  ]
+ },
+ "10": {
+  "file": "max_10.mp3",
+  "who": "max",
+  "dur": 2.4,
+  "speech": [
+   0.112,
+   2.188
+  ],
+  "asr": [
+   "900 Euro",
+   "Pa!"
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.484,
+    "900 Euro"
+   ],
+   [
+    1.776,
+    2.188,
+    "Pa!"
+   ]
+  ]
+ },
+ "11": {
+  "file": "kowalski_11.mp3",
+  "who": "kowalski",
+  "dur": 3.04,
+  "speech": [
+   0.08,
+   2.764
+  ],
+  "asr": [
+   "Das...",
+   "Hätte ich nicht gedacht."
+  ],
+  "words_t": [
+   [
+    0.08,
+    0.588,
+    "Das..."
+   ],
+   [
+    0.976,
+    2.764,
+    "Hätte ich nicht gedacht."
+   ]
+  ]
+ },
+ "12": {
+  "file": "kowalski_12.mp3",
+  "who": "kowalski",
+  "dur": 7.76,
+  "speech": [
+   0.08,
+   7.744
+  ],
+  "asr": [
+   "Dann ist da noch die Miete.",
+   "450 Euro",
+   "und der Strom.",
+   "120",
+   "Zum Ersten."
+  ],
+  "words_t": [
+   [
+    0.08,
+    1.644,
+    "Dann ist da noch die Miete."
+   ],
+   [
+    1.968,
+    3.564,
+    "450 Euro"
+   ],
+   [
+    4.016,
+    4.94,
+    "und der Strom."
+   ],
+   [
+    5.264,
+    6.38,
+    "120"
+   ],
+   [
+    6.8,
+    7.744,
+    "Zum Ersten."
+   ]
+  ]
+ },
+ "13": {
+  "file": "max_13.mp3",
+  "who": "max",
+  "dur": 6.72,
+  "speech": [
+   0.112,
+   6.72
+  ],
+  "asr": [
+   "Natürlich.",
+   "570 Euro.",
+   "in sechs Tagen.",
+   "Ich habe 492,50 Euro."
+  ],
+  "words_t": [
+   [
+    0.112,
+    0.972,
+    "Natürlich."
+   ],
+   [
+    1.328,
+    2.572,
+    "570 Euro."
+   ],
+   [
+    2.896,
+    3.692,
+    "in sechs Tagen."
+   ],
+   [
+    4.048,
+    6.72,
+    "Ich habe 492,50 Euro."
+   ]
+  ]
+ },
+ "14": {
+  "file": "max_14.mp3",
+  "who": "max",
+  "dur": 2.64,
+  "speech": [
+   0.08,
+   2.444
+  ],
+  "asr": [
+   "Mir fehlen 77,50 Euro."
+  ],
+  "words_t": [
+   [
+    0.08,
+    2.444,
+    "Mir fehlen 77,50 Euro."
+   ]
+  ]
+ },
+ "15": {
+  "file": "max_15.mp3",
+  "who": "max",
+  "dur": 3.12,
+  "speech": [
+   0.144,
+   3.104
+  ],
+  "asr": [
+   "Dann los! 12 Stunden ohne Pause!"
+  ],
+  "words_t": [
+   [
+    0.144,
+    3.104,
+    "Dann los! 12 Stunden ohne Pause!"
+   ]
+  ]
+ },
+ "16": {
+  "file": "max_16.mp3",
+  "who": "max",
+  "dur": 4.64,
+  "speech": [
+   0.144,
+   4.64
+  ],
+  "asr": [
+   "Stunde 1",
+   "3 Zuschauer",
+   "BOT",
+   "Uma",
+   "Troll"
+  ],
+  "words_t": [
+   [
+    0.144,
+    0.94,
+    "Stunde 1"
+   ],
+   [
+    1.424,
+    2.316,
+    "3 Zuschauer"
+   ],
+   [
+    2.736,
+    3.18,
+    "BOT"
+   ],
+   [
+    3.408,
+    3.916,
+    "Uma"
+   ],
+   [
+    4.144,
+    4.64,
+    "Troll"
+   ]
+  ]
+ },
+ "17": {
+  "file": "max_17.mp3",
+  "who": "max",
+  "dur": 2.88,
+  "speech": [
+   0.4,
+   2.572
+  ],
+  "asr": [
+   "Chat, ich mache alles für Geld."
+  ],
+  "words_t": [
+   [
+    0.4,
+    2.572,
+    "Chat, ich mache alles für Geld."
+   ]
+  ]
+ },
+ "18": {
+  "file": "max_18.mp3",
+  "who": "max",
+  "dur": 3.68,
+  "speech": [
+   0.048,
+   3.68
+  ],
+  "asr": [
+   "Mathe Mo schreibt",
+   "ist eine Zitrone.",
+   "10 Euro"
+  ],
+  "words_t": [
+   [
+    0.048,
+    1.228,
+    "Mathe Mo schreibt"
+   ],
+   [
+    1.552,
+    2.572,
+    "ist eine Zitrone."
+   ],
+   [
+    2.96,
+    3.68,
+    "10 Euro"
+   ]
+  ]
+ },
+ "19": {
+  "file": "max_19.mp3",
+  "who": "max",
+  "dur": 2.88,
+  "speech": [
+   0.176,
+   2.636
+  ],
+  "asr": [
+   "*Sie st",
+   "Das.",
+   "Brennt!"
+  ],
+  "words_t": [
+   [
+    0.176,
+    0.812,
+    "*Sie st"
+   ],
+   [
+    1.104,
+    1.452,
+    "Das."
+   ],
+   [
+    1.872,
+    2.636,
+    "Brennt!"
+   ]
+  ]
+ },
+ "20": {
+  "file": "max_20.mp3",
+  "who": "max",
+  "dur": 3.92,
+  "speech": [
+   0.08,
+   3.904
+  ],
+  "asr": [
+   "Pizza Paul will Pizza mit Banane und Ketchup.",
+   "20 Euro."
+  ],
+  "words_t": [
+   [
+    0.08,
+    2.668,
+    "Pizza Paul will Pizza mit Banane und Ketchup."
+   ],
+   [
+    2.992,
+    3.904,
+    "20 Euro."
+   ]
+  ]
+ },
+ "21": {
+  "file": "max_21.mp3",
+  "who": "max",
+  "dur": 3.12,
+  "speech": [
+   0.112,
+   3.104
+  ],
+  "asr": [
+   "20 Liegestütze im Hoodie.",
+   "15 Euro."
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.708,
+    "20 Liegestütze im Hoodie."
+   ],
+   [
+    2.128,
+    3.104,
+    "15 Euro."
+   ]
+  ]
+ },
+ "22": {
+  "file": "max_22.mp3",
+  "who": "max",
+  "dur": 3.6,
+  "speech": [
+   1.2,
+   3.404
+  ],
+  "asr": [
+   "20. Ich sterbe."
+  ],
+  "words_t": [
+   [
+    1.2,
+    3.404,
+    "20. Ich sterbe."
+   ]
+  ]
+ },
+ "23": {
+  "file": "max_23.mp3",
+  "who": "max",
+  "dur": 3.04,
+  "speech": [
+   0.144,
+   3.04
+  ],
+  "asr": [
+   "Stunde 7.",
+   "Der Laptop riecht verbrannt"
+  ],
+  "words_t": [
+   [
+    0.144,
+    0.908,
+    "Stunde 7."
+   ],
+   [
+    1.424,
+    3.04,
+    "Der Laptop riecht verbrannt"
+   ]
+  ]
+ },
+ "24": {
+  "file": "pixel_24.mp3",
+  "who": "pixel",
+  "dur": 4.48,
+  "speech": [
+   0.08,
+   4.204
+  ],
+  "asr": [
+   "Hey Max, dein Laptop brennt gleich. Ich bin Pixel, ich helf dir."
+  ],
+  "words_t": [
+   [
+    0.08,
+    4.204,
+    "Hey Max, dein Laptop brennt gleich. Ich bin Pixel, ich helf dir."
+   ]
+  ]
+ },
+ "25": {
+  "file": "max_25.mp3",
+  "who": "max",
+  "dur": 1.6,
+  "speech": [
+   0.272,
+   1.6
+  ],
+  "asr": [
+   "Wie alt bist du?"
+  ],
+  "words_t": [
+   [
+    0.272,
+    1.6,
+    "Wie alt bist du?"
+   ]
+  ]
+ },
+ "26": {
+  "file": "pixel_26.mp3",
+  "who": "pixel",
+  "dur": 4.32,
+  "speech": [
+   0.048,
+   4.32
+  ],
+  "asr": [
+   "19",
+   "und 3/4",
+   "Mach den Lüfter sauber, du Anfänger"
+  ],
+  "words_t": [
+   [
+    0.048,
+    0.748,
+    "19"
+   ],
+   [
+    0.976,
+    2.028,
+    "und 3/4"
+   ],
+   [
+    2.288,
+    4.32,
+    "Mach den Lüfter sauber, du Anfänger"
+   ]
+  ]
+ },
+ "27": {
+  "file": "max_27.mp3",
+  "who": "max",
+  "dur": 2.48,
+  "speech": [
+   0.144,
+   2.252
+  ],
+  "asr": [
+   "Ich werde von einem Kellerkind belehrt."
+  ],
+  "words_t": [
+   [
+    0.144,
+    2.252,
+    "Ich werde von einem Kellerkind belehrt."
+   ]
+  ]
+ },
+ "28": {
+  "file": "kowalski_28.mp3",
+  "who": "kowalski",
+  "dur": 3.6,
+  "speech": [
+   0.08,
+   3.276
+  ],
+  "asr": [
+   "Hab' BAD!",
+   "Es ist 2 Uhr Nacht."
+  ],
+  "words_t": [
+   [
+    0.08,
+    1.164,
+    "Hab' BAD!"
+   ],
+   [
+    1.456,
+    3.276,
+    "Es ist 2 Uhr Nacht."
+   ]
+  ]
+ },
+ "29": {
+  "file": "max_29.mp3",
+  "who": "max",
+  "dur": 2.96,
+  "speech": [
+   0.176,
+   2.944
+  ],
+  "asr": [
+   "Chat.",
+   "Nicht bewegen.",
+   "Sie hört alles."
+  ],
+  "words_t": [
+   [
+    0.176,
+    0.588,
+    "Chat."
+   ],
+   [
+    0.944,
+    1.708,
+    "Nicht bewegen."
+   ],
+   [
+    1.968,
+    2.944,
+    "Sie hört alles."
+   ]
+  ]
+ },
+ "30": {
+  "file": "max_30.mp3",
+  "who": "max",
+  "dur": 3.92,
+  "speech": [
+   0.176,
+   3.904
+  ],
+  "asr": [
+   "Und dann",
+   "Ein neuer Sub",
+   "M aus Dortmund",
+   "3 Euro"
+  ],
+  "words_t": [
+   [
+    0.176,
+    0.556,
+    "Und dann"
+   ],
+   [
+    0.976,
+    1.708,
+    "Ein neuer Sub"
+   ],
+   [
+    2.0,
+    2.988,
+    "M aus Dortmund"
+   ],
+   [
+    3.28,
+    3.904,
+    "3 Euro"
+   ]
+  ]
+ },
+ "31": {
+  "file": "max_31.mp3",
+  "who": "max",
+  "dur": 3.92,
+  "speech": [
+   0.208,
+   3.904
+  ],
+  "asr": [
+   "Wer ist M aus Dortmund?",
+   "Ey, Gott",
+   "Danke, M."
+  ],
+  "words_t": [
+   [
+    0.208,
+    1.9,
+    "Wer ist M aus Dortmund?"
+   ],
+   [
+    2.32,
+    2.828,
+    "Ey, Gott"
+   ],
+   [
+    3.12,
+    3.904,
+    "Danke, M."
+   ]
+  ]
+ },
+ "32": {
+  "file": "max_32.mp3",
+  "who": "max",
+  "dur": 6.8,
+  "speech": [
+   0.176,
+   6.784
+  ],
+  "asr": [
+   "12 Stunden.",
+   "geschafft.",
+   "23 Zuschauer",
+   "565 Euro."
+  ],
+  "words_t": [
+   [
+    0.176,
+    1.324,
+    "12 Stunden."
+   ],
+   [
+    1.872,
+    2.636,
+    "geschafft."
+   ],
+   [
+    3.152,
+    4.46,
+    "23 Zuschauer"
+   ],
+   [
+    4.848,
+    6.784,
+    "565 Euro."
+   ]
+  ]
+ },
+ "33": {
+  "file": "max_33.mp3",
+  "who": "max",
+  "dur": 1.84,
+  "speech": [
+   0.08,
+   1.58
+  ],
+  "asr": [
+   "Mir fehlen noch 5 Euro."
+  ],
+  "words_t": [
+   [
+    0.08,
+    1.58,
+    "Mir fehlen noch 5 Euro."
+   ]
+  ]
+ },
+ "34": {
+  "file": "kowalski_34.mp3",
+  "who": "kowalski",
+  "dur": 1.92,
+  "speech": [
+   0.08,
+   1.92
+  ],
+  "asr": [
+   "Hab erga!",
+   "Aufmachen."
+  ],
+  "words_t": [
+   [
+    0.08,
+    0.876,
+    "Hab erga!"
+   ],
+   [
+    1.136,
+    1.92,
+    "Aufmachen."
+   ]
+  ]
+ },
+ "35": {
+  "file": "max_35.mp3",
+  "who": "max",
+  "dur": 6.32,
+  "speech": [
+   0.4,
+   6.06
+  ],
+  "asr": [
+   "ihr entscheidet.",
+   "R",
+   "Pixel wird mein Moderator, will aber 10% und Pizza."
+  ],
+  "words_t": [
+   [
+    0.4,
+    1.356,
+    "ihr entscheidet."
+   ],
+   [
+    1.744,
+    2.188,
+    "R"
+   ],
+   [
+    2.576,
+    6.06,
+    "Pixel wird mein Moderator, will aber 10% und Pizza."
+   ]
+  ]
+ },
+ "36": {
+  "file": "max_36.mp3",
+  "who": "max",
+  "dur": 4.88,
+  "speech": [
+   0.112,
+   4.864
+  ],
+  "asr": [
+   "B",
+   "Ich bitte Kai, den größten Streamer der Stadt, um eine Zusammenarbeit."
+  ],
+  "words_t": [
+   [
+    0.112,
+    0.46,
+    "B"
+   ],
+   [
+    0.944,
+    4.864,
+    "Ich bitte Kai, den größten Streamer der Stadt, um eine Zusammenarbeit."
+   ]
+  ]
+ },
+ "37": {
+  "file": "max_37.mp3",
+  "who": "max",
+  "dur": 4.48,
+  "speech": [
+   0.144,
+   4.48
+  ],
+  "asr": [
+   "Stimmt in der Umfrage ab",
+   "Teilen bringt 5 Euro.",
+   "Ein Follower 10."
+  ],
+  "words_t": [
+   [
+    0.144,
+    1.292,
+    "Stimmt in der Umfrage ab"
+   ],
+   [
+    1.68,
+    3.052,
+    "Teilen bringt 5 Euro."
+   ],
+   [
+    3.28,
+    4.48,
+    "Ein Follower 10."
+   ]
+  ]
+ }
+}

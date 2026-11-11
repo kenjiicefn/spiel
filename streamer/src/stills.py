@@ -159,7 +159,7 @@ def caption(img, parts, y=1520, who="max"):
     """parts: Liste (Text, highlight?)"""
     d = ImageDraw.Draw(img)
     size = 84
-    col = WHITE if who == "max" else (CYAN if who == "chat" else (255, 140, 66))
+    col = WHITE if who == "max" else (CYAN if who in ("chat", "pixel") else (255, 140, 66))
     while True:
         f = font("blk", size)
         ws = [d.textlength(t + " ", font=f) for t, _ in parts]
