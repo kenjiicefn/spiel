@@ -1,0 +1,276 @@
+{
+ "universal": {
+  "start": [
+   "Hey, ich bin live! Setzt euch hin, es geht los.",
+   "Willkommen im Live! Schön, dass ihr da seid.",
+   "Okay, wir sind live. Kurz durchatmen, dann legen wir los.",
+   "Heute entscheidet ihr, wie es weitergeht. Schreibt A oder B in den Chat.",
+   "Hallo an alle! Ihr seid meine Chefs heute.",
+   "Es geht los! Ich bin gespannt, was ihr mit mir vorhabt."
+  ],
+  "idle": [
+   "Schreibt A oder B in den Chat, wenn eine Entscheidung kommt. Eure Stimme zählt.",
+   "Jede Stimme zählt. Wirklich jede.",
+   "Das Spielgeld hier ist nur Show, aber es fühlt sich echt gut an.",
+   "Wer folgt, bringt mir ein bisschen Spielgeld aufs Konto.",
+   "Ich habe mit fast nichts angefangen. Heute sieht es schon besser aus.",
+   "Mein Risiko-Balken füllt sich. Ich muss vorsichtig entscheiden.",
+   "Ihr seid ein toller Chat, das muss mal gesagt werden.",
+   "Gleich kommt die nächste Entscheidung. Haltet eure Finger bereit.",
+   "Teilt den Live, dann sind wir mehr Leute und es wird noch lustiger.",
+   "Ich sehe euch alle im Chat. Auch die stillen Leser, hallo!",
+   "Ein Herz kostet nichts, aber es freut mich jedes Mal.",
+   "Wer neu ist: Schreibt einfach A oder B, wenn eine Entscheidung läuft.",
+   "Mein Konto steht oben im Bild. Ich hoffe, es geht bald nach oben.",
+   "Bei mir ist heute viel los. Danke, dass ihr dabei seid.",
+   "Ich glaube, ich habe heute einen guten Lauf.",
+   "Wenn ihr Fragen habt, schreibt sie in den Chat. Ich lese mit.",
+   "Das Ziel ist noch weit weg, aber wir kommen näher.",
+   "Ich bin müde, aber ihr haltet mich wach.",
+   "Nicht vergessen: Alles hier ist Spielgeld und Spaß.",
+   "Wer hat Lust, die nächste Entscheidung zu treffen? Ihr!"
+  ],
+  "join": [
+   "Willkommen! Du kommst genau richtig.",
+   "Hey, schön, dass du da bist!",
+   "Neuer Zuschauer! Setz dich, hier gibt es Abstimmungen.",
+   "Willkommen im Live! Schreib A oder B mit.",
+   "Da ist noch jemand! Hallo!",
+   "Servus! Der Stuhl ist hart, aber gratis.",
+   "Herzlich willkommen! Schau dich in Ruhe um.",
+   "Hallo, du! Schön, dass du den Weg zu uns gefunden hast."
+  ],
+  "follow": [
+   "Danke fürs Folgen!",
+   "Ein neuer Follower! Das macht mich echt froh.",
+   "Danke, das Konto wächst. Und mein Herz auch.",
+   "Willkommen in der Familie! Danke fürs Folgen.",
+   "Follow! Mein Konto sagt: danke.",
+   "Noch einer! So macht das Spaß. Danke fürs Folgen!",
+   "Ein Follower mehr, das ist mein Gehalt. Danke!",
+   "Danke fürs Folgen! Bleib gern dabei."
+  ],
+  "share": [
+   "Danke fürs Teilen!",
+   "Du teilst den Live? Das ist Gold wert. Danke!",
+   "Geteilt! Jetzt kommen bestimmt noch mehr Leute.",
+   "Danke, dass du mich weiterempfiehlst!",
+   "Teilen hilft mir enorm. Danke dir!"
+  ],
+  "like_milestone": [
+   "Tausend Likes! Das Glücks-Event startet!",
+   "Wow, so viele Likes! Danke euch!",
+   "Likes ohne Ende! Ihr seid verrückt, danke!",
+   "Das Herz-Ziel ist geschafft! Jetzt gibt es ein Glücks-Event.",
+   "Danke für die vielen Likes! Das gibt Extra-Spielgeld."
+  ],
+  "gift_small": [
+   "Danke für das Geschenk!",
+   "Ein Geschenk! Das ist lieb von dir. Danke!",
+   "Oh, danke dir! Das freut mich richtig.",
+   "Danke, du bist ein Schatz!",
+   "Ein Geschenk für mich? Danke, danke, danke!",
+   "Das ist nett von dir. Vielen Dank!"
+  ],
+  "rose": [
+   "Eine Rose! Hundert Euro Spielgeld! Danke!",
+   "Rosen regnen! Danke dir!",
+   "Eine Rose für mich? Danke dir!",
+   "Wow, eine Rose! Ich werde rot.",
+   "Rose! Das riecht nach Gehaltserhöhung.",
+   "Danke für die Rose! Hundert Euro mehr auf dem Konto."
+  ],
+  "gift_big": [
+   "Wow! Das ist ein großes Geschenk! Danke dir!",
+   "Das ist richtig großzügig. Ich bin sprachlos, danke!",
+   "Ein riesiges Danke für dieses tolle Geschenk!",
+   "Mein Konto macht einen Sprung! Danke!",
+   "Das hätte ich nie erwartet. Du bist spitze!"
+  ],
+  "gift_huge": [
+   "Das ist der Wahnsinn! Danke für das riesige Geschenk!",
+   "Ich glaube es nicht! Danke, danke, danke!",
+   "Hat das gerade wirklich geklappt? Das ist unglaublich, danke!",
+   "Du machst gerade meinen Tag, meine Woche, mein Jahr! Danke!",
+   "Alle mal kurz Applaus für dieses Geschenk! Danke dir!"
+  ],
+  "topdonor_new": [
+   "Neuer Top-Spender! Du führst jetzt die Liste an.",
+   "Ganz oben auf der Liste! Respekt!",
+   "Das ist ein neuer Rekord auf der Spenderliste. Danke!",
+   "Ich verbeuge mich vor meinem Top-Spender.",
+   "Du hast die Spitze erobert! Danke dir!"
+  ],
+  "decision_start": [
+   "Wichtige Entscheidung! A oder B? Los, tippt!",
+   "Entscheidung! Schreibt A oder B in den Chat.",
+   "Jetzt seid ihr dran! A oder B, was meint ihr?",
+   "Neue Entscheidung! Ich bin gespannt, was ihr wählt.",
+   "Es wird ernst. Stimmt jetzt ab: A oder B.",
+   "Ihr entscheidet! Tippt A oder B und ich mache es."
+  ],
+  "decision_half": [
+   "Halbzeit! Wer hat noch nicht abgestimmt?",
+   "Noch zwanzig Sekunden! Schreibt A oder B!",
+   "Die Zeit läuft! Eure Stimme zählt.",
+   "Es ist noch nichts entschieden. Stimmt ab!"
+  ],
+  "vote_first": [
+   "Der Erste! Danke für deine Stimme.",
+   "Es geht los! Die erste Stimme ist da.",
+   "Stimme eins! Wer macht mit?",
+   "Danke, die erste Stimme! Mutig."
+  ],
+  "vote_low": [
+   "Erst wenige Stimmen! Tippt A oder B, bitte!",
+   "Da geht noch mehr! Eine Stimme kostet nichts.",
+   "Ist da jemand? Schreibt einfach A oder B.",
+   "So leise hier? Eine kleine Stimme von euch reicht."
+  ],
+  "vote_close": [
+   "Das ist knapp! Eine Stimme entscheidet!",
+   "Kopf an Kopf! Jede Stimme zählt jetzt.",
+   "Fast Gleichstand! Noch schnell abstimmen!",
+   "Spannend! Das kann noch kippen."
+  ],
+  "vote_clear": [
+   "Das ist deutlich. Ihr seid euch einig.",
+   "Klarer Fall. Da gibt es nichts zu diskutieren.",
+   "Wow, so einig wart ihr noch nie.",
+   "Das ging schnell. Eindeutige Sache."
+  ],
+  "vote_last": [
+   "Fünf Sekunden! Jetzt oder nie!",
+   "Letzte Chance! Tippt A oder B!",
+   "Gleich ist Schluss! Noch schnell abstimmen!",
+   "Die Uhr tickt! Jetzt noch eine Stimme abgeben!"
+  ],
+  "decision_end": [
+   "Die Zeit ist um. Mal sehen, was ihr gewählt habt.",
+   "Okay, Abstimmung vorbei. Ich zähle nach.",
+   "Stimmen sind drin. Gleich weiß ich mehr.",
+   "Das war es! Danke fürs Mitmachen."
+  ],
+  "result_a": [
+   "Ihr habt A gewählt!",
+   "A hat gewonnen! Dann machen wir das so.",
+   "Option A, wie ihr wollt!",
+   "Es ist A. Ich bin gespannt, was jetzt passiert."
+  ],
+  "result_b": [
+   "Ihr habt B gewählt!",
+   "B hat gewonnen! Dann los.",
+   "Option B, wie ihr wollt!",
+   "Es ist B. Mal sehen, wohin uns das bringt."
+  ],
+  "result_tie": [
+   "Unentschieden! Dann entscheidet der Zufall.",
+   "Gleich viele Stimmen! Ich werfe eine Münze.",
+   "Patt! Das Schicksal darf entscheiden."
+  ],
+  "result_novotes": [
+   "Niemand hat abgestimmt. Dann entscheide ich selbst.",
+   "Keine Stimmen? Dann traue ich mich einfach mal.",
+   "Hallo? Niemand da? Dann würfle ich."
+  ],
+  "outcome_good": [
+   "Das hat geklappt! Das Konto steigt.",
+   "Treffer! Ihr habt ein gutes Händchen.",
+   "Super Entscheidung! Das bringt uns weiter.",
+   "Das war richtig gut! Danke euch.",
+   "Geschafft! Das zahlt sich aus.",
+   "Yes! Das war genau die richtige Wahl."
+  ],
+  "outcome_bad": [
+   "Das war ein Fehler. Das Konto sinkt.",
+   "Autsch. Das ist nicht so gut gelaufen.",
+   "Das hat leider nicht geklappt. Aber wir lernen daraus.",
+   "Oh nein. Das hätte ich mir anders gewünscht.",
+   "Da ist uns was schiefgegangen. Beim nächsten Mal besser!",
+   "Pech gehabt. Aber wir geben nicht auf."
+  ],
+  "goal_reached": [
+   "Ziel erreicht! Das fühlt sich gut an.",
+   "Geschafft! Auf zum nächsten Ziel!",
+   "Das war ein wichtiger Schritt. Danke an euch alle!",
+   "Wir haben es gepackt! Applaus für euch!",
+   "Ein Ziel nach dem anderen. Das macht Spaß!"
+  ],
+  "risk_high": [
+   "Mein Risiko-Balken ist ganz weit oben. Das wird eng.",
+   "Bitte keine Dummheiten mehr, sonst ist es vorbei.",
+   "Ich muss aufpassen. Noch ein Fehler und es wird richtig knapp.",
+   "Das Risiko steigt. Wählt jetzt klug!",
+   "Mir wird warm. Der Balken ist fast voll."
+  ],
+  "risk_low": [
+   "Der Balken ist niedrig. Ich kann kurz durchatmen.",
+   "Läuft! Ich muss mir gerade keine Sorgen machen.",
+   "Alles ruhig. So darf es bleiben."
+  ],
+  "gameover": [
+   "Rausgeworfen! Das war es für diese Runde.",
+   "Der Balken ist voll. Das war es leider.",
+   "Game over! Aber wir fangen gleich von vorne an.",
+   "Das ging schief. Neue Runde, neues Glück!"
+  ],
+  "new_round": [
+   "Neue Runde! Wir starten wieder bei null.",
+   "Auf ein Neues! Ich glaube an uns.",
+   "Zweiter Versuch! Diesmal klappt es."
+  ],
+  "kw_hallo": [
+   "Hallo! Schön, dass du schreibst!",
+   "Hey, willkommen im Chat!",
+   "Hallo, hallo! Schön, dich zu lesen.",
+   "Hi! Setz dich, schreib mit."
+  ],
+  "kw_liebe": [
+   "Aww, danke, ich liebe euch auch!",
+   "Das ist lieb von dir. Danke!",
+   "Ihr seid die Besten, wirklich.",
+   "Du machst mich verlegen. Danke!"
+  ],
+  "kw_frage": [
+   "Gute Frage. Ich überlege noch.",
+   "Das kann ich dir gleich beantworten. Moment.",
+   "Spannende Frage! Schreibt mir gern mehr davon.",
+   "Hm, darüber habe ich noch nie nachgedacht."
+  ],
+  "kw_geld": [
+   "Mein Live-Konto steht oben im Bild, schau mal nach.",
+   "Alles hier ist Spielgeld. Aber es zählt für unser Spiel!",
+   "Ob das echtes Geld ist? Nein, nur Spiel. Aber der Spaß ist echt.",
+   "Mein Konto? Das siehst du oben. Es wächst, mit eurer Hilfe."
+  ],
+  "kw_hater": [
+   "Hater? Kein Problem, ich nehme es mit Humor.",
+   "Schreib ruhig, was du willst. Ich bleibe nett.",
+   "Kritik ist okay, solange sie fair bleibt.",
+   "Trolle bekommen keine Aufmerksamkeit, nur Zuschauer."
+  ],
+  "kw_wer": [
+   "Ich bin der, der heute von euch entschieden wird.",
+   "Kurz gesagt: ein Streamer, der es wissen will.",
+   "Wer ich bin? Ein Typ mit großen Plänen und kleinem Konto."
+  ],
+  "kw_tipp": [
+   "Danke für den Tipp! Ich merke ihn mir.",
+   "Gute Idee! Vielleicht probiere ich das aus.",
+   "Tipps sind willkommen. Schreibt sie in den Chat."
+  ],
+  "pause": [
+   "Moment, ich sortiere kurz meine Gedanken.",
+   "Gleich geht es weiter. Bleibt dran!",
+   "Kurze Pause, ich trinke einen Schluck.",
+   "Der Ton ruckelt kurz? Sagt Bescheid, wenn es bei euch hakt.",
+   "Ich bin gleich wieder da, rennt nicht weg!"
+  ],
+  "farewell": [
+   "Das war es für heute. Danke, dass ihr dabei wart!",
+   "Bis zum nächsten Mal! Ihr wart großartig.",
+   "Ich mache Schluss für heute. Folgt mir, damit ihr nichts verpasst.",
+   "Danke für alles! Passt auf euch auf."
+  ]
+ }
+}
