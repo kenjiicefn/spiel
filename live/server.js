@@ -64,11 +64,19 @@ app.get('/api/test', (req, res) => {
   res.json({ ok: true });
 });
 
+const VERSION = require('./package.json').version;
+const startedAt = Date.now();
+app.get('/api/status', (req, res) => {
+  const sn = game.snapshot();
+  res.json({ version: VERSION, laeuftSeit_s: Math.round((Date.now() - startedAt) / 1000), modus: SIM ? 'TEST' : 'LIVE', verbindung: game.conn,
+    ereignisseGesamt: sn.evTotal, ereignisTypen: game.ev, chatNachrichten: game.chatCount, entscheidung: sn.decision ? { nr: sn.decision.no, A: sn.decision.votesA, B: sn.decision.votesB } : null, phase: game.phase });
+});
+
 setInterval(() => { game.tick(); speech.tick(); broadcast({ type: 'state', state: game.snapshot() }); }, 1000);
 
 const port = process.env.PORT || cfg.port;
 server.listen(port, () => {
-  log(`Max LIVE läuft: Overlay http://localhost:${port}/overlay.html  (OBS: Browserquelle 1080x1920)`);
+  log(`Max LIVE v${VERSION} läuft: Overlay http://localhost:${port}/overlay.html  (OBS: Browserquelle 1080x1920)`);
   if (SIM) { game.conn = 'sim'; log('SIMULATOR aktiv (gefälschte Zuschauer, kein TikTok)'); require('./sim').startSim(handlers); }
   else require('./tiktok').connectTikTok(cfg, handlers, (...a) => { log(...a); const m = a.join(' '); if (/verbunden mit/.test(m)) game.conn = 'live'; else if (/getrennt|fehlgeschlagen/.test(m)) game.conn = 'wait'; });
 });

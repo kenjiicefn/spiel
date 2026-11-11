@@ -19,7 +19,7 @@ function render() {
   const s = st;
   $('round').textContent = 'Runde ' + s.round;
   $('record').textContent = fmt(s.record);
-  const cn = $('conn'); if (cn) { cn.textContent = s.conn === 'live' ? '● TikTok: ' + s.evTotal + ' Ereignisse · Chat: ' + s.evChat + ' (gezählt ' + s.chatCount + ')' : s.conn === 'sim' ? '● TEST (Simulation)' : '○ verbinde mit TikTok …'; cn.style.color = s.conn === 'live' ? '#5dffa0' : s.conn === 'sim' ? '#ffd23c' : '#ff7a7a'; }
+  const cn = $('conn'); if (cn) { cn.textContent = s.conn === 'live' ? 'v1.3 ● TikTok: ' + s.evTotal + ' Ereignisse · Chat: ' + s.evChat + ' (gezählt ' + s.chatCount + ')' : s.conn === 'sim' ? 'v1.3 ● TEST (Simulation)' : 'v1.3 ○ verbinde mit TikTok …'; cn.style.color = s.conn === 'live' ? '#5dffa0' : s.conn === 'sim' ? '#ffd23c' : '#ff7a7a'; }
   if (lastKonto !== null && Math.round(s.konto) !== Math.round(lastKonto)) { $('konto').classList.remove('pulse'); void $('konto').offsetWidth; $('konto').classList.add('pulse'); }
   lastKonto = s.konto;
   $('konto').textContent = fmt(s.konto);
