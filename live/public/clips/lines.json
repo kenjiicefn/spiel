@@ -201,6 +201,42 @@
    "text": "Willkommen im Chaos.",
    "voice": "max",
    "dur": 1.43
+  },
+  {
+   "file": "max_join_n0.mp3",
+   "text": "Willkommen! Du kommst genau richtig.",
+   "voice": "max",
+   "dur": 2.09
+  },
+  {
+   "file": "max_join_n1.mp3",
+   "text": "Hey, schön, dass du da bist!",
+   "voice": "max",
+   "dur": 1.6
+  },
+  {
+   "file": "max_join_n2.mp3",
+   "text": "Neuer Zuschauer! Setz dich, hier gibt es Abstimmungen.",
+   "voice": "max",
+   "dur": 2.98
+  },
+  {
+   "file": "max_join_n3.mp3",
+   "text": "Willkommen im Live! Schreib A oder B mit.",
+   "voice": "max",
+   "dur": 2.72
+  },
+  {
+   "file": "max_join_n4.mp3",
+   "text": "Da ist noch jemand! Hallo!",
+   "voice": "max",
+   "dur": 1.68
+  },
+  {
+   "file": "max_join_n5.mp3",
+   "text": "Servus! Der Stuhl ist hart, aber gratis.",
+   "voice": "max",
+   "dur": 2.89
   }
  ],
  "follow": [
@@ -239,6 +275,42 @@
    "text": "Noch einer! Danke fürs Folgen!",
    "voice": "max",
    "dur": 1.98
+  },
+  {
+   "file": "max_follow_n0.mp3",
+   "text": "Noch ein Euro! So komme ich der Miete näher.",
+   "voice": "max",
+   "dur": 2.36
+  },
+  {
+   "file": "max_follow_n1.mp3",
+   "text": "Ein neuer Follower! Das ist mein Gehalt.",
+   "voice": "max",
+   "dur": 2.36
+  },
+  {
+   "file": "max_follow_n2.mp3",
+   "text": "Danke fürs Folgen! Mama wird es nicht glauben.",
+   "voice": "max",
+   "dur": 2.54
+  },
+  {
+   "file": "max_follow_n3.mp3",
+   "text": "Follow! Mein Konto sagt: danke.",
+   "voice": "max",
+   "dur": 2.41
+  },
+  {
+   "file": "max_follow_n4.mp3",
+   "text": "Willkommen in der Familie! Danke fürs Folgen.",
+   "voice": "max",
+   "dur": 2.59
+  },
+  {
+   "file": "max_follow_n5.mp3",
+   "text": "Ein Euro mehr! Ich bin fast reich.",
+   "voice": "max",
+   "dur": 2.34
   }
  ],
  "rose": [
@@ -271,6 +343,42 @@
    "text": "Danke für die Rose, die kommt gerade richtig.",
    "voice": "max",
    "dur": 2.49
+  },
+  {
+   "file": "max_rose_n0.mp3",
+   "text": "Eine Rose! Hundert Euro Spielgeld! Danke!",
+   "voice": "max",
+   "dur": 3.3
+  },
+  {
+   "file": "max_rose_n1.mp3",
+   "text": "Rosen regnen! Mama würde sagen: Bedank dich anständig. Danke!",
+   "voice": "max",
+   "dur": 4.54
+  },
+  {
+   "file": "max_rose_n2.mp3",
+   "text": "Eine Rose für den armen Max! Danke dir!",
+   "voice": "max",
+   "dur": 2.62
+  },
+  {
+   "file": "max_rose_n3.mp3",
+   "text": "Wow, eine Rose! Ich werde rot.",
+   "voice": "max",
+   "dur": 2.66
+  },
+  {
+   "file": "max_rose_n4.mp3",
+   "text": "Rose! Das riecht nach Gehaltserhöhung.",
+   "voice": "max",
+   "dur": 2.48
+  },
+  {
+   "file": "max_rose_n5.mp3",
+   "text": "Danke für die Rose! Hundert Euro mehr auf dem Konto.",
+   "voice": "max",
+   "dur": 3.03
   }
  ],
  "gift_small": [
@@ -645,6 +753,24 @@
    "text": "Wehe, du verschwendest das Geld.",
    "voice": "mama",
    "dur": 1.72
+  },
+  {
+   "file": "mama_rauswurf_high_n0.mp3",
+   "text": "Max! Dein Koffer steht schon an der Tür!",
+   "voice": "mama",
+   "dur": 2.53
+  },
+  {
+   "file": "mama_rauswurf_high_n1.mp3",
+   "text": "Noch ein Fehler und du schläfst im Park!",
+   "voice": "mama",
+   "dur": 2.2
+  },
+  {
+   "file": "mama_rauswurf_high_n2.mp3",
+   "text": "Ich zähle bis drei, Max. Eins …",
+   "voice": "mama",
+   "dur": 2.37
   }
  ],
  "rauswurf_low": [
@@ -789,6 +915,434 @@
    "text": "Frag mich gern weiter!",
    "voice": "max",
    "dur": 1.06
+  }
+ ],
+ "dq1": [
+  {
+   "file": "max_dq1_n0.mp3",
+   "text": "Ich finde hundert Euro vor dem Supermarkt! A: behalten. B: beim Fundbüro abgeben.",
+   "voice": "max",
+   "dur": 6.19
+  }
+ ],
+ "dq2": [
+  {
+   "file": "max_dq2_n0.mp3",
+   "text": "Dieter bietet dreißig Euro für meine Konsole. A: verkaufen. B: achtzig verlangen.",
+   "voice": "max",
+   "dur": 5.8
+  }
+ ],
+ "dq3": [
+  {
+   "file": "max_dq3_n0.mp3",
+   "text": "Mama will Hausarbeit gegen Taschengeld. A: annehmen. B: verhandeln.",
+   "voice": "max",
+   "dur": 5.07
+  }
+ ],
+ "dq4": [
+  {
+   "file": "max_dq4_n0.mp3",
+   "text": "Ein Online-Coach verspricht mir die Million. A: Kurs kaufen. B: ignorieren.",
+   "voice": "max",
+   "dur": 5.31
+  }
+ ],
+ "dq5": [
+  {
+   "file": "max_dq5_n0.mp3",
+   "text": "Doppelschicht Pizza oder Videos drehen? A: Doppelschicht. B: Videos.",
+   "voice": "max",
+   "dur": 5.19
+  }
+ ],
+ "dq6": [
+  {
+   "file": "max_dq6_n0.mp3",
+   "text": "Oma ruft an und fragt, ob alles okay ist. A: alles zugeben. B: flunkern.",
+   "voice": "max",
+   "dur": 5.43
+  }
+ ],
+ "dq7": [
+  {
+   "file": "max_dq7_n0.mp3",
+   "text": "Ein Gamer will seinen Account verkaufen. A: Erfolge aufhübschen. B: als Coach arbeiten.",
+   "voice": "max",
+   "dur": 5.69
+  }
+ ],
+ "dq8": [
+  {
+   "file": "max_dq8_n0.mp3",
+   "text": "Ein Gewinnspiel auf TikTok! A: eins ohne echten Preis. B: ein echtes mit Sponsor.",
+   "voice": "max",
+   "dur": 5.99
+  }
+ ],
+ "dq9": [
+  {
+   "file": "max_dq9_n0.mp3",
+   "text": "Karl, meine Zimmerpflanze, ist krank. A: zum Pflanzenarzt. B: ignorieren.",
+   "voice": "max",
+   "dur": 5.4
+  }
+ ],
+ "dq10": [
+  {
+   "file": "max_dq10_n0.mp3",
+   "text": "Ein Spender will mir ein neues Handy schenken. A: annehmen. B: ablehnen und sparen.",
+   "voice": "max",
+   "dur": 5.42
+  }
+ ],
+ "dq11": [
+  {
+   "file": "max_dq11_n0.mp3",
+   "text": "Mama will die Miete früher haben. A: sofort zahlen. B: hinhalten.",
+   "voice": "max",
+   "dur": 4.85
+  }
+ ],
+ "dq12": [
+  {
+   "file": "max_dq12_n0.mp3",
+   "text": "Ich kann Sneaker für zweihundert Euro flippen. A: flippen. B: sicher für neunzig verkaufen.",
+   "voice": "max",
+   "dur": 5.9
+  }
+ ],
+ "dr1A": [
+  {
+   "file": "max_dr1A_n0.mp3",
+   "text": "Behalten. Mein Gewissen kriegt eine Nachricht.",
+   "voice": "max",
+   "dur": 2.5
+  }
+ ],
+ "dr1B": [
+  {
+   "file": "max_dr1B_n0.mp3",
+   "text": "Fundbüro! Ein ehrlicher Max. Mama wäre stolz.",
+   "voice": "max",
+   "dur": 3.66
+  }
+ ],
+ "dr2A": [
+  {
+   "file": "max_dr2A_n0.mp3",
+   "text": "Verkauft! Tschüss, Konsole.",
+   "voice": "max",
+   "dur": 1.93
+  }
+ ],
+ "dr2B": [
+  {
+   "file": "max_dr2B_n0.mp3",
+   "text": "Achtzig Euro? Mutig. Dieter wird weinen.",
+   "voice": "max",
+   "dur": 3.0
+  }
+ ],
+ "dr3A": [
+  {
+   "file": "max_dr3A_n0.mp3",
+   "text": "Hausarbeit! Den Staubsauger kenne ich schon.",
+   "voice": "max",
+   "dur": 2.54
+  }
+ ],
+ "dr3B": [
+  {
+   "file": "max_dr3B_n0.mp3",
+   "text": "Verhandeln. Mama hasst das. Ich liebe es.",
+   "voice": "max",
+   "dur": 3.03
+  }
+ ],
+ "dr4A": [
+  {
+   "file": "max_dr4A_n0.mp3",
+   "text": "Der Kurs! Hoffentlich hat der Coach recht.",
+   "voice": "max",
+   "dur": 2.33
+  }
+ ],
+ "dr4B": [
+  {
+   "file": "max_dr4B_n0.mp3",
+   "text": "Ignoriert. Wer die Million verspricht, lügt meistens.",
+   "voice": "max",
+   "dur": 3.06
+  }
+ ],
+ "dr5A": [
+  {
+   "file": "max_dr5A_n0.mp3",
+   "text": "Doppelschicht. Meine Füße schreiben schon Briefe.",
+   "voice": "max",
+   "dur": 2.57
+  }
+ ],
+ "dr5B": [
+  {
+   "file": "max_dr5B_n0.mp3",
+   "text": "Videos drehen! Das ist wenigstens mein Ding.",
+   "voice": "max",
+   "dur": 2.53
+  }
+ ],
+ "dr6A": [
+  {
+   "file": "max_dr6A_n0.mp3",
+   "text": "Alles zugeben. Oma, jetzt wird es ehrlich.",
+   "voice": "max",
+   "dur": 2.78
+  }
+ ],
+ "dr6B": [
+  {
+   "file": "max_dr6B_n0.mp3",
+   "text": "Flunkern. Oma, mir geht es super! Hust.",
+   "voice": "max",
+   "dur": 3.09
+  }
+ ],
+ "dr7A": [
+  {
+   "file": "max_dr7A_n0.mp3",
+   "text": "Aufhübschen. Hm, das riecht nach Ärger.",
+   "voice": "max",
+   "dur": 2.55
+  }
+ ],
+ "dr7B": [
+  {
+   "file": "max_dr7B_n0.mp3",
+   "text": "Als Coach arbeiten. Mal sehen, was ich weiß.",
+   "voice": "max",
+   "dur": 2.46
+  }
+ ],
+ "dr8A": [
+  {
+   "file": "max_dr8A_n0.mp3",
+   "text": "Gewinnspiel ohne Preis. Das riecht nach Ärger.",
+   "voice": "max",
+   "dur": 2.7
+  }
+ ],
+ "dr8B": [
+  {
+   "file": "max_dr8B_n0.mp3",
+   "text": "Echtes Gewinnspiel. Fair und mit Sponsor.",
+   "voice": "max",
+   "dur": 2.55
+  }
+ ],
+ "dr9A": [
+  {
+   "file": "max_dr9A_n0.mp3",
+   "text": "Pflanzenarzt! Karl lebt, hoffe ich.",
+   "voice": "max",
+   "dur": 2.7
+  }
+ ],
+ "dr9B": [
+  {
+   "file": "max_dr9B_n0.mp3",
+   "text": "Ignoriert. Karl muss da alleine durch.",
+   "voice": "max",
+   "dur": 2.21
+  }
+ ],
+ "dr10A": [
+  {
+   "file": "max_dr10A_n0.mp3",
+   "text": "Handy angenommen! Danke, Unbekannter.",
+   "voice": "max",
+   "dur": 2.2
+  }
+ ],
+ "dr10B": [
+  {
+   "file": "max_dr10B_n0.mp3",
+   "text": "Abgelehnt. Ich spare selbst, wie ein Profi.",
+   "voice": "max",
+   "dur": 2.7
+  }
+ ],
+ "dr11A": [
+  {
+   "file": "max_dr11A_n0.mp3",
+   "text": "Sofort zahlen. Mama lächelt. Mein Konto weint.",
+   "voice": "max",
+   "dur": 3.22
+  }
+ ],
+ "dr11B": [
+  {
+   "file": "max_dr11B_n0.mp3",
+   "text": "Hinhalten. Mama schaut sehr streng.",
+   "voice": "max",
+   "dur": 2.18
+  }
+ ],
+ "dr12A": [
+  {
+   "file": "max_dr12A_n0.mp3",
+   "text": "Flippen! Hoffentlich geht der Plan auf.",
+   "voice": "max",
+   "dur": 2.18
+  }
+ ],
+ "dr12B": [
+  {
+   "file": "max_dr12B_n0.mp3",
+   "text": "Sicher verkaufen. Nicht aufregend, aber sicher.",
+   "voice": "max",
+   "dur": 3.06
+  }
+ ],
+ "vote_low": [
+  {
+   "file": "max_vote_low_n0.mp3",
+   "text": "Erst wenige Stimmen! Tippt A oder B, bitte!",
+   "voice": "max",
+   "dur": 3.07
+  },
+  {
+   "file": "max_vote_low_n1.mp3",
+   "text": "Da geht noch mehr! Eine Stimme kostet nichts.",
+   "voice": "max",
+   "dur": 2.7
+  },
+  {
+   "file": "max_vote_low_n2.mp3",
+   "text": "Ist da jemand? Schreibt einfach A oder B.",
+   "voice": "max",
+   "dur": 2.59
+  }
+ ],
+ "vote_close": [
+  {
+   "file": "max_vote_close_n0.mp3",
+   "text": "Das ist knapp! Eine Stimme entscheidet!",
+   "voice": "max",
+   "dur": 2.45
+  },
+  {
+   "file": "max_vote_close_n1.mp3",
+   "text": "Kopf an Kopf! Jede Stimme zählt jetzt.",
+   "voice": "max",
+   "dur": 2.63
+  },
+  {
+   "file": "max_vote_close_n2.mp3",
+   "text": "Fast Gleichstand! Noch schnell abstimmen!",
+   "voice": "max",
+   "dur": 2.36
+  }
+ ],
+ "vote_clear": [
+  {
+   "file": "max_vote_clear_n0.mp3",
+   "text": "Das ist deutlich. Ihr seid euch einig.",
+   "voice": "max",
+   "dur": 2.07
+  },
+  {
+   "file": "max_vote_clear_n1.mp3",
+   "text": "Klarer Fall. Da gibt es nichts zu diskutieren.",
+   "voice": "max",
+   "dur": 2.57
+  },
+  {
+   "file": "max_vote_clear_n2.mp3",
+   "text": "Wow, so einig wart ihr noch nie.",
+   "voice": "max",
+   "dur": 2.22
+  }
+ ],
+ "vote_last": [
+  {
+   "file": "max_vote_last_n0.mp3",
+   "text": "Fünf Sekunden! Jetzt oder nie!",
+   "voice": "max",
+   "dur": 2.22
+  },
+  {
+   "file": "max_vote_last_n1.mp3",
+   "text": "Letzte Chance! Tippt A oder B!",
+   "voice": "max",
+   "dur": 2.28
+  },
+  {
+   "file": "max_vote_last_n2.mp3",
+   "text": "Gleich ist Schluss! Noch schnell abstimmen!",
+   "voice": "max",
+   "dur": 2.16
+  }
+ ],
+ "vote_first": [
+  {
+   "file": "max_vote_first_n0.mp3",
+   "text": "Der Erste! Danke für deine Stimme.",
+   "voice": "max",
+   "dur": 2.11
+  },
+  {
+   "file": "max_vote_first_n1.mp3",
+   "text": "Es geht los! Die erste Stimme ist da.",
+   "voice": "max",
+   "dur": 2.18
+  },
+  {
+   "file": "max_vote_first_n2.mp3",
+   "text": "Stimme eins! Wer macht mit?",
+   "voice": "max",
+   "dur": 1.66
+  },
+  {
+   "file": "max_vote_first_n3.mp3",
+   "text": "Danke, die erste Stimme! Mutig.",
+   "voice": "max",
+   "dur": 2.18
+  }
+ ],
+ "mama_win": [
+  {
+   "file": "mama_mama_win_n0.mp3",
+   "text": "Hm. Gar nicht schlecht, mein Junge.",
+   "voice": "mama",
+   "dur": 2.14
+  },
+  {
+   "file": "mama_mama_win_n1.mp3",
+   "text": "Das hast du gut gemacht. Aber trotzdem aufräumen!",
+   "voice": "mama",
+   "dur": 3.07
+  }
+ ],
+ "mama_gift": [
+  {
+   "file": "mama_mama_gift_n0.mp3",
+   "text": "Wer schenkt denn so viel? Bedank dich gefälligst!",
+   "voice": "mama",
+   "dur": 2.95
+  },
+  {
+   "file": "mama_mama_gift_n1.mp3",
+   "text": "Das ist aber nett von dir! Max, sag Danke!",
+   "voice": "mama",
+   "dur": 3.36
+  },
+  {
+   "file": "mama_mama_gift_n2.mp3",
+   "text": "Ein Geschenk? Für meinen Max? Bleib bitte lange.",
+   "voice": "mama",
+   "dur": 3.76
   }
  ]
 }
