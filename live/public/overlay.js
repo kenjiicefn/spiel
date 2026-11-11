@@ -32,6 +32,7 @@ function render() {
   if (lastKonto !== null && Math.round(s.konto) !== Math.round(lastKonto)) { $('konto').classList.remove('pulse'); void $('konto').offsetWidth; $('konto').classList.add('pulse'); }
   lastKonto = s.konto;
   $('konto').textContent = fmt(s.konto);
+  { const L = $('konto').textContent.length; $('konto').style.fontSize = (L <= 7 ? 112 : L <= 9 ? 92 : L <= 11 ? 76 : 62) + 'px'; }
   $('rw').textContent = s.rauswurf + ' %'; $('rwbar').style.width = s.rauswurf + '%';
   $('goalname').textContent = s.goal.name;
   $('goalval').textContent = fmt(Math.min(s.konto, s.goal.cost)) + ' / ' + fmt(s.goal.cost);
