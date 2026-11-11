@@ -361,6 +361,7 @@ KITS = {
     "coach": dict(shirt=(60, 200, 190), trim=(240, 110, 190), shorts=(60, 200, 190), socks=(240, 240, 240)),
     "ultra": dict(shirt=(30, 26, 40), trim=GOLDJ, shorts=(30, 26, 40), socks=GOLDJ),
     "potato": dict(shirt=(176, 128, 84), trim=(150, 104, 66), shorts=(150, 104, 66), socks=(176, 128, 84)),
+    "steward": dict(shirt=(255, 222, 40), trim=(60, 60, 70), shorts=(60, 60, 70), socks=(60, 60, 70)),
     "civil": dict(shirt=(240, 235, 220), trim=(200, 190, 170), shorts=(70, 80, 110), socks=(70, 80, 110)),
 }
 _pc = {}
@@ -413,6 +414,13 @@ def make_player(spec):
         c.text((160, 340), str(spec["num"]), 56, kit["trim"] if spec.get("kit") != "ref" else WHITE, ow=0)
     if "scarf" in extra:
         c.rect(104, 250, 216, 276, GOLDJ, r=10, ow=6)
+    if "tattoo" in extra:       # Tattoos an beiden Unterarmen
+        for (x0, y0, x1, y1) in ((78, 318, 70, 350), (242, 318, 250, 350)):
+            c.line([(x0, y0), (x1, y1)], 7, (40, 40, 90, 255))
+            c.line([(x0 - 6, y0 + 8), (x1 + 6, y0 + 20)], 4, (40, 40, 90, 255))
+    if "flag" in extra:         # Eckfahne in der Hand
+        c.line([(262, 400), (270, 120)], 8, OUT)
+        c.poly([(270, 120), (318, 138), (270, 160)], (255, 214, 60, 255), ow=4)
     if "captain" in extra:      # Kapitaensbinde am linken Oberarm
         c.rect(52, 296, 98, 326, (255, 214, 60, 255), r=6, ow=6)
         c.text((75, 312), "C", 26, OUT, ow=0)
@@ -502,6 +510,16 @@ CAST = {
     "rob_k": dict(kit="home", num=10, skin=0, hair="curly", hcol=(248, 232, 160), extra=["tape", "highsocks", "captain"], mood="smile"),
     "jonas_t": dict(kit="home", num=7, skin=3, hair="cap", extra=["drum"], mood="smile"),
     "liam": dict(kit="civil", num=None, skin=2, hair="short", hcol=(60, 40, 30), extra=["mic", "headband"], mood="open"),
+    "kxrlian": dict(kit="home", num=77, skin=1, hair="short", hcol=(24, 20, 20), extra=["headband", "tattoo", "highsocks"], mood="open"),
+    "sebbo": dict(kit="civil", num=None, skin=0, hair="cap", mood="smile"),
+    "hans": dict(kit="home", num=99, skin=2, hair="beanie", mood="smile"),
+    "ref1": dict(kit="ref", num=None, skin=1, hair="bald", extra=["whistle"], mood="flat"),
+    "ref2": dict(kit="ref", num=None, skin=0, hair="short", hcol=(110, 74, 46), extra=["flag"], mood="flat"),
+    "luisa": dict(kit="coach", num=None, skin=1, hair="long", hcol=(90, 54, 30), mood="smile"),
+    "mika": dict(kit="steward", num=None, skin=0, hair="short", hcol=(60, 40, 30), mood="smile"),
+    "vipolo": dict(kit="civil", num=None, skin=3, hair="curly", hcol=(30, 22, 20), extra=["flag"], mood="open"),
+    "gkeeper": dict(kit="away2", num=1, skin=0, hair="short", hcol=(60, 40, 30), mood="flat", arms="up"),
+    "gegner3": dict(kit="away", num=7, skin=2, hair="short", hcol=(30, 22, 20), mood="flat"),
     "jeremy": dict(kit="home", num=11, skin=3, hair="short", hcol=(24, 20, 20), extra=["headband"], mood="open"),
     "ref": dict(kit="ref", num=None, skin=1, hair="bald", extra=["whistle"], mood="flat"),
 }

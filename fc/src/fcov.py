@@ -84,14 +84,15 @@ def card_kasse(v, sub=None):
 
 def card_nametag(name, role, num=None, col=GOLDJ):
     def mk():
-        c = Cv(520, 150)
-        c.rect(8, 8, 512, 142, (250, 250, 252, 255), r=26, ow=8)
+        wd = max(520, 120 + int(max(len(name) * 26, len(role) * 15)))
+        c = Cv(wd, 150)
+        c.rect(8, 8, wd - 8, 142, (250, 250, 252, 255), r=26, ow=8)
         x = 40
         if num is not None:
             c.ell(66, 75, 38, 38, col + (255,), ow=6)
             c.text((66, 78), str(num), 44, OUT, f="blk")
             x = 122
-        c.text((x, 58), name, 46, OUT, anchor="lm", f="blk")
+        c.text((x, 58), name, 46 if len(name) <= 14 else 38, OUT, anchor="lm", f="blk")
         c.text((x, 108), role, 26, (110, 100, 150, 255), anchor="lm", f="blk")
         return c.out()
     return cached(("tag", name, role, num), mk)

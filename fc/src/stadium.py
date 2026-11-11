@@ -12,6 +12,7 @@ WW, WH = 5600, 2400
 VW, VH = 1080, 1920
 ULTRAS = 20                      # so viele der Fans stehen im Ultra-Block
 _world = None
+_world_grass = None
 _cache = {}
 
 
@@ -93,11 +94,13 @@ def _mast(d, x, ytop):
         d.ellipse([x - 90 + i * 40, ytop - 60, x - 62 + i * 40, ytop - 32], fill=(255, 245, 190))
 
 
-def build_world():
+def build_world(grass=False):
     """Panorama (Rundumsicht) vom Spielfeld aus: Norden Ultra-Block hinter dem Tor, Osten Haupttribuene,
     Sueden Vereinsheim, Westen Ersatzbank. Alles andere ist noch nicht gebaut."""
-    global _world
-    if _world is not None:
+    global _world, _world_grass
+    if grass and _world_grass is not None:
+        return _world_grass
+    if not grass and _world is not None:
         return _world
     img = Image.new("RGB", (WW, WH))
     d = ImageDraw.Draw(img)
@@ -109,13 +112,13 @@ def build_world():
         d.ellipse([x - 130, HOR - 200 + rnd.randint(-20, 50), x + 130, HOR + 60], fill=(46, 36, 100))
     d.rectangle([0, HOR - 60, WW, HOR + 40], fill=(46, 36, 100))
     # Acker in Perspektive (Baender werden nach vorn breiter)
-    d.rectangle([0, HOR + 30, WW, WH], fill=DIRT)
+    d.rectangle([0, HOR + 30, WW, WH], fill=(84, 168, 82) if grass else DIRT)
     N = 16
     for i in range(0, N, 2):
         y0 = HOR + 30 + (WH - HOR - 30) * (i / N) ** 1.8
         y1 = HOR + 30 + (WH - HOR - 30) * ((i + 1) / N) ** 1.8
-        d.rectangle([0, y0, WW, y1], fill=DIRT_D)
-    for _ in range(220):
+        d.rectangle([0, y0, WW, y1], fill=(64, 140, 70) if grass else DIRT_D)
+    for _ in range(0 if grass else 220):
         k = rnd.random() ** 1.5
         y = HOR + 60 + k * (WH - HOR - 80)
         r = 6 + 34 * k
@@ -185,6 +188,9 @@ def build_world():
     _paste(img, _bench(520), XW, HOR + 215)
     lab2 = _label("ERSATZBANK", 360)
     img.paste(lab2, (XW - 180, HOR + 235), lab2)
+    if grass:
+        _world_grass = img.convert("RGB")
+        return _world_grass
     _world = img.convert("RGB")
     return _world
 
@@ -244,7 +250,8 @@ def view_rect(cam):
 
 def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
     """Rundumsicht: cam=(cx, cy, zoom); cx laeuft im Kreis (0..WW). Figuren werden scharf in Bildgroesse gezeichnet."""
-    world = build_world()
+    gp = float(flags.get("grass", 0) or 0)
+    world = build_world(gp >= 1.0)
     x0, y0, w, h = view_rect(cam)
     z = VW / w
     x0 %= WW
@@ -258,6 +265,20 @@ def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
         crop = strip.crop((0, 0, int(w), int(h)))
     else:
         crop = world.crop((ix0, iy0, ix0 + int(w), iy0 + int(h)))
+    if 0 < gp < 1:          # Rasen wird von vorn nach hinten verlegt (Wipe)
+        gw = build_world(True)
+        if ix0 + w + 2 <= WW:
+            gcrop = gw.crop((ix0, iy0, ix0 + int(w), iy0 + int(h)))
+        else:
+            gl = gw.crop((ix0, iy0, WW, iy0 + int(h) + 2)); gr = gw.crop((0, iy0, int(w) + 2 - (WW - ix0), iy0 + int(h) + 2))
+            gs = Image.new("RGB", (gl.width + gr.width, gl.height)); gs.paste(gl, (0, 0)); gs.paste(gr, (gl.width, 0))
+            gcrop = gs.crop((0, 0, int(w), int(h)))
+        cut = WH - gp * (WH - HOR - 30)
+        cy_c = int((cut - y0))
+        if cy_c < crop.height:
+            cy_c = max(0, cy_c)
+            crop = crop.copy()
+            crop.paste(gcrop.crop((0, cy_c, gcrop.width, gcrop.height)), (0, cy_c))
     img = crop.resize((VW, VH), Image.BILINEAR).convert("RGBA")
 
     def P(x, y):
@@ -269,8 +290,8 @@ def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
     def in_view(x, y, m=200):
         sx, sy = P(x, y)
         return -m * z <= sx <= VW + m * z and -m * z <= sy <= VH + 400 * z
-    fans = min(fans, 110)
-    n_top = int(round(fans * 20 / 110))
+    fans = min(fans, 140)
+    n_top = min(20, int(round(fans * 20 / 110)))
     counts = {"top": n_top, "right": min(int(round(fans)) - n_top, len(GROUPS["right"][0]))}
     items = []
     for gname, (seats, order) in GROUPS.items():
@@ -294,6 +315,14 @@ def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
         if not in_view(a["x"], a["y"], 300):
             continue
         bx, by = P(a["x"], a["y"])
+        if a["n"] == "ball":
+            bs = max(14, int((20 + 0.09 * max(0, a["y"] - HOR)) * z))
+            key = ("ball", bs // 3)
+            if key not in _cache:
+                _cache[key] = fcart.football((bs // 3) * 3)
+            bsp = _cache[key]
+            img.paste(bsp, (int(bx - bsp.width / 2), int(by - bsp.height / 2)), bsp)
+            continue
         if a["n"] == "max":
             from gfx import sprite as _sprite
             mo = ["open", "small", "open", None, "small", "open"][int(t * 12) % 6] if speaking else None

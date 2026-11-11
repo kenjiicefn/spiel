@@ -633,8 +633,160 @@ def tag3w():
     return ep
 
 
+# ----------------------------------------------------------------- TAG 4
+def _sy(y):
+    """Figurengroesse nach Tiefe (Fusspunkt-y im Panorama)."""
+    return round(0.0011 * max(1.0, y - 1000), 3)
+
+
+def tag4(variant="A"):
+    """Tag 4: Rasen (Sponsor), Neuzugang @kxrlian, neue Mitarbeiter, Heimspiel 1:1 gegen FC Matschburg. Stadion-Perspektive."""
+    from numwords import num_de
+    fmt = lambda n: f"{int(n):,}".replace(",", ".")
+    F = fans_of(4, 120)
+    LIKES, SHARES, NEWF = 49, 46, 10
+    PREV = 1170
+    ADD = LIKES + SHARES * 3 + NEWF * 5          # 237
+    K1 = PREV + ADD                              # 1.407
+    EINTR = F * EINTRITT                         # 360
+    K2 = K1 + EINTR                              # 1.767
+    H0 = {"fans": 110, "kasse": PREV, "liga": 0.08}
+    H1 = {"fans": F, "kasse": PREV, "liga": 0.09}
+    H2 = {"fans": F, "kasse": K1, "liga": 0.09}
+    H3 = {"fans": F, "kasse": K2, "liga": 0.10}
+    # Figuren (Fusspunkt im Panorama, Groesse nach Tiefe)
+    ACT = [
+        ("sebbo", 2700, 1500), ("hans", 880, 1235), ("ref1", 1950, 1450), ("ref2", 2850, 1450), ("luisa", 1720, 1195),
+        ("mika", 3500, 1195), ("vipolo", 4450, 1205), ("kxrlian", 2000, 1450),
+        ("rob", 2650, 1430), ("jeremy", 2250, 1320), ("kalle", 2050, 1700), ("oemer", 2450, 1600),
+        ("gegner", 2150, 1260), ("gegner2", 2480, 1340), ("gegner3", 1850, 1380), ("gkeeper", 2200, 1170),
+    ]
+    world_actors = [dict(n=n, x=x, y=y, s=_sy(y)) for (n, x, y) in ACT]
+    world_actors.append(dict(n="ball", x=2200, y=1500, s=1))
+    ALL = [a[0] for a in ACT] + ["ball"]
+    MATCH = ["rob", "jeremy", "kalle", "oemer", "gegner", "gegner2", "gegner3", "gkeeper", "ball"]
+
+    def only(*names):
+        return [n for n in ALL if n not in names]
+
+    def shot(id_, lines, cam, push=(0, 0, 0), show=(), grass=0, **kw):
+        sh = {"id": id_, "bg": "world", "world": True, "cam": cam, "push": push, "whide": only(*show), "grass": grass,
+              "wact": kw.pop("wact", {}), "hud": kw.pop("hud"), "lines": lines}
+        sh.update(kw)
+        return sh
+    fl = lambda *a, **k: None
+    shots = [
+        shot("t4s1", [L("max", "[excited] Tag vier. Hundertzwanzig Fans!", f"TAG *4.* *{F}* FANS!")],
+             (2200, 894, 0.85), push=(1750, 0, 0.0), hud=H0, travel=0.1, wcheer=True,
+             hud_events=[("l0#2", {"fans": F})], ov=[], sfx=[("l0", "Schiedsrichter-Pfiff, Stadion-Jubel steigt an, 3 Sekunden")]),
+        shot("t4s2", [L("max", "Neunundvierzig Likes, sechsundvierzig Mal geteilt, zehn neue Follower. Das macht vierzehnhundertsieben Euro in der Vereinskasse.",
+                        f"*{LIKES} LIKES,* *{SHARES} MAL GETEILT,* *{NEWF} NEUE FOLLOWER.* DAS MACHT *{fmt(K1)} €* IN DER VEREINSKASSE.")],
+             (5000, 890, 1.0), push=(150, 0, 0.05), hud=H1, hud_events=[("l0#10", {"kasse": K1})],
+             ov=[dict(kind="math", t="l0#0", at=["l0#1", "l0#4", "l0#7", "l0#10"],
+                      rows=[(f"{LIKES} LIKES × 1 €", "w"), (f"{SHARES} TEILUNGEN × 3 €", "w"), (f"{NEWF} FOLLOWER × 5 €", "w"), (f"{fmt(PREV)} € → {fmt(K1)} €", "g")]),
+                   dict(kind="kasse", t="l0#10", until=None, y=1100, v0=PREV, v1=K1, count=1.2)],
+             sfx=[("l0#1", "Taschenrechner-Tippen"), ("l0#10", "Kassen-Klingeln, 'Cha-Ching' und Jubel, Münzregen")]),
+        shot("t4s3", [L("max", "Ihr habt abgestimmt: B, der neue Rasen, gewinnt!", "IHR HABT ABGESTIMMT: *B,* DER NEUE *RASEN,* GEWINNT!")],
+             (2200, 1050, 1.0), push=(0, 0, 0.05), hud=H2, wcheer=True,
+             ov=[dict(kind="signing", t="l0#4", until=None, y=640, label="ABSTIMMUNG: B GEWINNT", name="NEUER RASEN", role="WIRD GEBAUT", price="1.200 €", col="o")],
+             sfx=[("l0", "Game-Show-Fanfare, kurz"), ("l0#6", "Jubel, Fanfare")]),
+        shot("t4s4", [L("max", "[excited] Und den Rasen schenkt uns ein Fan: Scary Stroys und Edits.", "UND DEN *RASEN* SCHENKT UNS EIN FAN: *@SCARY.STROYSSSANDFTEDITS.*"),
+                      L("max", "Die Kasse bleibt unangetastet.", "DIE *KASSE* BLEIBT *UNANGETASTET.*")],
+             (2200, 1050, 1.15), push=(0, 0, 0.05), hud=H2,
+             ov=[dict(kind="tag", t="l0#7", until="l1+1.0", x=540, y=700, name="@scary.stroysssandftedits", role="RASEN-SPONSOR"),
+                 dict(kind="kasse", t="l1#0", until=None, y=1100, v0=K1, v1=K1, count=0.1)],
+             sfx=[("l0#7", "Messenger-Pling, kurz"), ("l1", "Kassen-Klingeln, kurz")]),
+        shot("t4s5", [L("max", "Der Kartoffelacker wird zum Rasen. Platzwart wird Sebbo.", "DER *KARTOFFELACKER* WIRD ZUM *RASEN.* *PLATZWART* WIRD *SEBBO.*")],
+             (2200, 1100, 0.9), push=(0, -80, 0.0), show=("sebbo",), grass=[0.3, "l0#5"], hud=H2, wcheer=True,
+             ov=[dict(kind="tag", t="l0#7", until=None, x=540, y=900, name="@sebbo503", role="PLATZWART")],
+             sfx=[("l0", "Rasenmäher, laut, 3 Sekunden"), ("l0#5", "Fanfare, kurz, Jubel")]),
+        shot("t4s6a", [L("max", "[excited] Neu im Team: Hans auf der Ersatzbank.", "*NEU* IM TEAM: *HANS* AUF DER *ERSATZBANK.*")],
+             (800, 960, 2.0), push=(60, 0, 0.05), show=("hans",), grass=1, hud=H2,
+             ov=[dict(kind="tag", t="l0#4", until=None, x=540, y=760, name="@hansalebt.ioo", role="BANKWÄRMER")],
+             sfx=[("l0#4", "Kurze Fanfare, dann Jubel")]),
+        shot("t4s6b", [L("max", "Its not that deep und Yannis pfeifen.", "*@ITSNOTTHATDEEP14* UND *@YANNIS.18SPR* PFEIFEN.")],
+             (2250, 1112, 1.3), push=(0, 0, 0.05), show=("ref1", "ref2"), grass=1, hud=H2,
+             ov=[dict(kind="tag", t=0.2, until="l0#4", x=300, y=720, name="@itsnotthatdeep14", role="SCHIEDSRICHTER"),
+                 dict(kind="tag", t="l0#4", until=None, x=700, y=900, name="@yannis.18spr", role="LINIENRICHTER")],
+             sfx=[("l0#4", "Trillerpfeife, laut")]),
+        shot("t4s6c", [L("max", "Luisa wird Torwarttrainerin, Mika ist Ordner, und Vipolo ist unsere Eckfahne.",
+                         "*@LUISAAAAA_ING* WIRD *TORWARTTRAINERIN,* *@MIKAZ84* IST *ORDNER,* UND *@RL_VIPOLO* IST UNSERE *ECKFAHNE.*")],
+             (1720, 1000, 1.5), push=(2800, 0, 0.0), show=("luisa", "mika", "vipolo"), grass=1, hud=H2, travel=0.1,
+             ov=[dict(kind="tag", t="l0#0", until="l0#4", x=540, y=800, name="@luisaaaaa_ing", role="TORWARTTRAINERIN"),
+                 dict(kind="tag", t="l0#4", until="l0#9", x=540, y=800, name="@mikaz84", role="ORDNER"),
+                 dict(kind="tag", t="l0#9", until=None, x=540, y=800, name="@rl_vipolo", role="ECKFAHNE")],
+             sfx=[("l0#0", "Pling, kurz"), ("l0#4", "Pling, kurz"), ("l0#9", "Pling, kurz")]),
+        shot("t4s7", [L("max", "Und im Angriff: Kxrlian. Linker Flügel, Nummer siebenundsiebzig. Kurze Haare, Haarband, Tattoos.",
+                        "UND IM *ANGRIFF:* *@KXRLIAN.* *LINKER FLÜGEL,* NUMMER *77.* KURZE HAARE, HAARBAND, *TATTOOS.*")],
+             (2000, 1103, 1.7), push=(0, 0, 0.06), show=("kxrlian",), grass=1, hud=H2, wcheer=True,
+             ov=[dict(kind="signing", t="l0#4", until=None, y=640, label="NEUZUGANG", name="@kxrlian", role="LINKER FLÜGEL · Nr. 77", price="ABLÖSEFREI", col="o")],
+             wact={"kxrlian": dict(up=[("l0#8", "l0+9")])},
+             sfx=[("l0#3", "Kurze Fanfare, dann Jubel")]),
+        shot("t4s8", [L("max", "Ballerl spendet uns einen Imbiss. [whispers] Der kommt bald.", "*@BALLERRL_27* SPENDET UNS EINEN *IMBISS.* DER KOMMT *BALD.*")],
+             (5000, 900, 1.2), push=(-100, 0, 0.0), grass=1, hud=H2, markers="a",
+             ov=[dict(kind="tag", t="l0#0", until=None, x=540, y=800, name="@ballerrl_27", role="SPENDET IMBISS · KOMMT BALD")],
+             sfx=[("l0#4", "Pling, kurz")]),
+        shot("t4s9", [L("max", "[excited] Dann das Heimspiel gegen den FC Matschburg. Auf dem neuen Rasen!", "DANN DAS *HEIMSPIEL* GEGEN DEN *FC MATSCHBURG.* AUF DEM NEUEN *RASEN!*")],
+             (2200, 1050, 0.95), push=(0, 0, 0.05), show=tuple(MATCH[:-1]), grass=1, hud=H2, wcheer=True,
+             ov=[dict(kind="vs", t=0.2, until="l0#6", y=700, title="HEIMSPIEL", home="FC GRÄTSCHE", away="FC MATSCHBURG")],
+             sfx=[("l0", "Schiedsrichter-Pfiff, Anstoß"), ("l0#6", "Fans singen, kurz")]),
+        shot("t4s10", [L("max", "Rob flankt.", "*ROB* FLANKT."),
+                       L("max", "Kxrlian zieht an drei Gegnern vorbei.", "*KXRLIAN* ZIEHT AN *DREI GEGNERN* VORBEI."),
+                       L("max", "[shouts] Tor! Eins zu null!", "*TOR!* *EINS ZU NULL!*")],
+             (2200, 1040, 1.0), push=(0, 0, 0.12), show=tuple(MATCH), grass=1, hud=H2, wcheer=("l2#0", "l2+9"),
+             ov=[dict(kind="score", t=0.1, y=400, min=62, home="FCG", away="MAT", hs=1, **{"as": 0}, flash="l2#1"),
+                 dict(kind="word", t="l2#1", y=780, text="TOOOR!", col="g")],
+             wact={"rob": dict(up=[("l0", "l0+0.6")]),
+                   "ball": dict(path=[(0.0, 2640, 1425), ("l0#0", 2640, 1425), ("l0+0.1", 2640, 1425), ("l1#0", 1780, 1395)]),
+                   "kxrlian": dict(run=True, path=[(0.0, 2000, 1450), ("l1#0", 1750, 1400), ("l1#4", 2000, 1330), ("l1+0.2", 2220, 1270), ("l2#0", 2230, 1260)]),
+                   "gegner3": dict(path=[(0.0, 1850, 1380), ("l1#2", 1830, 1360), ("l1#6", 1700, 1400)]),
+                   "gegner": dict(path=[(0.0, 2150, 1260), ("l1#4", 2100, 1300), ("l1#7", 1950, 1340)]),
+                   "gegner2": dict(path=[(0.0, 2480, 1340), ("l1#5", 2400, 1360), ("l1#8", 2300, 1420)])},
+             sfx=[("l0#0", "Fußball wird getreten, dumpfer Schlag"), ("l2#0", "Fußball wird getreten, dumpfer Schlag"),
+                  ("l2#1", "Tor-Jubel, Horn, Stadion explodiert")]),
+        shot("t4s11", [L("max", "Doch kurz vor Schluss gleicht Matschburg aus.", "DOCH KURZ VOR SCHLUSS GLEICHT *MATSCHBURG* AUS."),
+                       L("max", "[deadpan] Eins zu eins.", "*EINS ZU EINS.*")],
+             (2200, 1040, 1.1), push=(0, 0, 0.1), show=tuple(MATCH), grass=1, hud=H2,
+             ov=[dict(kind="score", t=0.1, y=400, min=88, home="FCG", away="MAT", hs=1, **{"as": 1}, flash="l1#0"),
+                 dict(kind="word", t="l1#0", y=780, text="1:1", col="r")],
+             wact={"gegner": dict(up=[("l1#0", "l1+9")], path=[(0.0, 2150, 1260), ("l0#4", 2200, 1240), ("l0#6", 2200, 1235)]),
+                   "ball": dict(path=[(0.0, 2250, 1250), ("l0#4", 2250, 1250), ("l0#7", 2200, 1180), ("l1#0", 2200, 1165)]),
+                   "kxrlian": dict(path=[(0.0, 2220, 1270), (1.0, 2000, 1450)]), "jeremy": dict(path=[(0.0, 2250, 1320), (1.0, 2300, 1400)]),
+                   "gkeeper": dict(up=[("l1#0", "l1+9")])},
+             sfx=[("l0#6", "Fußball wird getreten, dumpfer Schlag"), ("l1#0", "Gegner-Jubel, kurzes Buh der Fans, Posaune 'Wah-wah-wah'")]),
+        shot("t4s12", [L("max", "Hundertzwanzig Fans zahlen drei Euro Eintritt. Das sind dreihundertsechzig Euro. Die Kasse steht bei siebzehnhundertsiebenundsechzig Euro.",
+                         f"*{F} FANS* ZAHLEN *3 €* EINTRITT. DAS SIND *{EINTR} €.* DIE KASSE STEHT BEI *{fmt(K2)} €.*")],
+             (3950, 900, 0.9), push=(-500, 0, 0.05), grass=1, hud=H2, wcheer=True, hud_events=[("l0#12", {"kasse": K2})],
+             ov=[dict(kind="math", t="l0#0", at=["l0#3", "l0#12"],
+                      rows=[(f"{F} FANS × 3 € = {EINTR} €", "w"), (f"{fmt(K1)} € → {fmt(K2)} €", "g")]),
+                 dict(kind="kasse", t="l0#12", until=None, y=1100, v0=K1, v1=K2, count=1.2)],
+             sfx=[("l0#3", "Taschenrechner-Tippen"), ("l0#12", "Kassen-Klingeln, 'Cha-Ching' und Jubel, Münzregen")]),
+        shot("t4s13", [L("max", "[excited] Was kaufen wir?", "*WAS* KAUFEN WIR?"),
+                       L("max", "A: ein krasser Stürmer, fünfzehnhundert Euro.", "*A:* EIN KRASSER *STÜRMER,* *1.500 €.*"),
+                       L("max", "B: die Gegengerade, fünfzehnhundert Euro.", "*B:* DIE *GEGENGERADE,* *1.500 €.*"),
+                       L("max", "C: Flutlichter, fünfhundert Euro.", "*C:* *FLUTLICHTER,* *500 €.*"),
+                       L("max", "Jeder Like bringt einen Euro, jeder Follower fünf und jedes Teilen drei.", "JEDER *LIKE* BRINGT *1 €,* JEDER *FOLLOWER* *5 €* UND JEDES *TEILEN* *3 €.*"),
+                       L("max", "[whispers] Schreibt A, B oder C. Und teilt das Video!", "SCHREIBT *A, B ODER C.* UND *TEILT* DAS VIDEO!")],
+             (2800, 880, 0.85), push=(2600, 0, 0.0), grass=1, hud=H3, dim=0.5, hold=3.0,
+             ov=[dict(kind="choice3", t=0.0, q="WAS KAUFEN WIR?", next=5, share=True,
+                      a=("KRASSER STÜRMER", "VOM TABELLENFÜHRER", "1.500 €"),
+                      b=("GEGENGERADE", "NEUE TRIBÜNE LINKS", "1.500 €"),
+                      c=("FLUTLICHTER", "RICHTIGE MASTEN STATT FUNZEL", "500 €"),
+                      at=["l1#0", "l2#0", "l3#0"])],
+             sfx=[(0.0, "Game-Show-Fanfare, kurz"), ("l1#0", "Pling, kurz"), ("l2#0", "Pling, kurz"), ("l3#0", "Pling, kurz"), ("l5", "Ticken einer Uhr, leise, bis zum Ende")]),
+    ]
+    for sh in shots:
+        sh.setdefault("ov", []); sh.setdefault("hud_events", []); sh.setdefault("sfx", [])
+    return {
+        "tag": 4, "title": "Rasen und Heimspiel", "variant": variant, "hud0": H0,
+        "world_actors": world_actors, "shots": shots,
+        "caption": "", "tags": "#fussball #fcgraetsche #verein #storytime #comic #deutsch #kreisklasse #fyp",
+        "pinned": "A = Krasser Stürmer 1.500 € | B = Gegengerade 1.500 € | C = Flutlichter 500 € - schreib A, B oder C! 1 Like = 1 € · 1 Follower = 5 € · 1 Teilen = 3 € für den Verein.",
+    }
+
+
 def get(tag, variant="A"):
-    return {1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: (tag3w() if variant == "B" else tag3(variant))}[tag]()
+    return {1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: (tag3w() if variant == "B" else tag3(variant)), 4: lambda: tag4(variant)}[tag]()
 
 
-JOBS = [(1, "A"), (2, "A"), (3, "A"), (3, "B")]
+JOBS = [(1, "A"), (2, "A"), (3, "A"), (3, "B"), (4, "A")]

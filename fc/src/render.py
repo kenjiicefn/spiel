@@ -250,11 +250,29 @@ def render_frame(ep, caps, t):
             ov_ = sh.get("wact", {}).get(a["n"], {})
             a2["up"] = in_win(ov_.get("up"), lt)
             a2["hl"] = in_win(ov_.get("hl"), lt)
+            if ov_.get("path"):        # Bewegung: Keyframes (t, x, y), dazwischen weich
+                pth = sorted(ov_["path"], key=lambda k: k[0])
+                if lt <= pth[0][0]:
+                    a2["x"], a2["y"] = pth[0][1], pth[0][2]
+                elif lt >= pth[-1][0]:
+                    a2["x"], a2["y"] = pth[-1][1], pth[-1][2]
+                else:
+                    for p0, p1 in zip(pth, pth[1:]):
+                        if p0[0] <= lt <= p1[0]:
+                            u = _ease_io((lt - p0[0]) / max(0.01, p1[0] - p0[0]))
+                            a2["x"] = p0[1] + (p1[1] - p0[1]) * u
+                            a2["y"] = p0[2] + (p1[2] - p0[2]) * u
+                            a2["hl"] = a2["hl"] or ov_.get("run", False)
+                            break
+                a2["s"] = round(0.0011 * max(1.0, a2["y"] - 1000), 3) if ov_.get("scale_by_y") else a2.get("s")
             acts.append(a2)
         ch_ = sh.get("wcheer", False)
         if isinstance(ch_, (list, tuple)):
             ch_ = in_win([ch_], lt)
-        base = stadium.render_view(cam, t, cur0["fans"], ch_, acts, {"markers": sh.get("markers")},
+        gp_ = sh.get("grass", 0)
+        if isinstance(gp_, (list, tuple)):
+            gp_ = _ease_io((lt - gp_[0]) / max(0.01, gp_[1] - gp_[0]))
+        base = stadium.render_view(cam, t, cur0["fans"], ch_, acts, {"markers": sh.get("markers"), "grass": gp_},
                                    speaking=bool(ln)).convert("RGBA")
         if sh.get("dim"):
             base = Image.alpha_composite(base, Image.new("RGBA", base.size, (12, 8, 34, int(255 * sh["dim"]))))

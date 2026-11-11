@@ -67,6 +67,10 @@ def build(tag, variant="A", overrides=None):
             for k in list(a.keys()):
                 if k in TIME_KEYS:
                     a[k] = res(a[k])
+        if isinstance(sh.get("wcheer"), (list, tuple)):
+            sh["wcheer"] = res(sh["wcheer"])
+        if isinstance(sh.get("grass"), (list, tuple)):
+            sh["grass"] = res(sh["grass"])
         for _n, _o in sh.get("wact", {}).items():
             for k in list(_o.keys()):
                 _o[k] = res(_o[k])
