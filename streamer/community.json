@@ -29,9 +29,12 @@
         "summe": 1045
       },
       "abstimmung": {
-        "A": 5,
-        "B": 0,
-        "gezaehlt": "5 von 11 abgerufenen Kommentaren (TikTok meldet 20)",
+        "A": 37,
+        "B": 7,
+        "stimmen": 44,
+        "prozent_A": 84,
+        "prozent_B": 16,
+        "quelle": "TikTok-Umfrage in den Kommentaren (vom Nutzer genannt)",
         "ergebnis": "A (12 Stunden streamen)"
       },
       "spenden_kandidaten": [
