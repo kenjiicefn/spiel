@@ -10,7 +10,7 @@ Rasen kostet nichts (Sponsor), keine Abbuchung.
 - Abstimmung: **B Rasen** gewinnt
 - Top-Kommentar, alle drei: @hansalebt.ioo (Bankwaermer, 7 Likes), @scary.stroysssandftedits (Rasen-Sponsor), @ballerrl_27 (spendet den Imbiss; Imbiss kommt erst spaeter)
 - Neu im Team: Schiedsrichter (@itsnotthatdeep14, @yannis.18spr), Platzwart @sebbo503, Torwarttrainerin @luisaaaaa_ing, Ordner @mikaz84, Eckfahne @rl_vipolo
-- Neuzugang **@kxrlian**, linker Fluegel, Nr. 11 (Bewerbung im Kommentar, kostenlos), Look: kurze Haare, Haarband, Tattoos; Vorbild wird NICHT genannt. KONFLIKT: Jeremy_MGD hat schon die Nr. 11 -> klaeren
+- Neuzugang **@kxrlian**, linker Fluegel, Nr. 77 (Bewerbung im Kommentar, kostenlos), Look: kurze Haare, Haarband, Tattoos; Vorbild wird NICHT genannt. Jeremy_MGD behaelt die 11; Nr. 7 hat Jonas, deshalb 77.
 - Folge: Rasen bauen + Heimspiel gegen NEUEN Gegner, **1:1**
 - Ende: Abstimmung A krasser Stuermer 1.500 / B Gegengerade ca. 1.500 / C Flutlichter 500
 
