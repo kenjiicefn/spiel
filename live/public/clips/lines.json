@@ -1,0 +1,794 @@
+{
+ "start": [
+  {
+   "file": "max_start_0.mp3",
+   "text": "Leute! Ich bin live! Hundert Tage, eine Million, und ihr entscheidet heute mit.",
+   "voice": "max",
+   "dur": 5.02
+  },
+  {
+   "file": "max_start_1.mp3",
+   "text": "Willkommen im Live! Ich bin Max, ich bin pleite, und ihr seid mein Gehalt.",
+   "voice": "max",
+   "dur": 4.6
+  },
+  {
+   "file": "max_start_2.mp3",
+   "text": "Okay, wir sind live. Atmen, Max. Atmen.",
+   "voice": "max",
+   "dur": 3.22
+  }
+ ],
+ "idle": [
+  {
+   "file": "max_idle_0.mp3",
+   "text": "Schreibt A oder B in den Chat, wenn eine Entscheidung kommt. Eure Stimme zählt.",
+   "voice": "max",
+   "dur": 4.7
+  },
+  {
+   "file": "max_idle_1.mp3",
+   "text": "Mama fragt jeden Tag, ob ich schon Millionär bin. Noch nicht, Mama.",
+   "voice": "max",
+   "dur": 3.51
+  },
+  {
+   "file": "max_idle_2.mp3",
+   "text": "Jedes Geschenk ist Spielgeld. Das geht nicht in die Story, aber hier ist es Gold wert.",
+   "voice": "max",
+   "dur": 4.69
+  },
+  {
+   "file": "max_idle_3.mp3",
+   "text": "Wer folgt, bringt mir einen Euro aufs Live-Konto. Das ist mein Gehalt.",
+   "voice": "max",
+   "dur": 3.73
+  },
+  {
+   "file": "max_idle_4.mp3",
+   "text": "Ich habe mit drei Euro siebenundvierzig angefangen. Heute sieht das schon besser aus.",
+   "voice": "max",
+   "dur": 4.07
+  },
+  {
+   "file": "max_idle_5.mp3",
+   "text": "Mein Rauswurf-Balken füllt sich. Ich muss vorsichtig entscheiden.",
+   "voice": "max",
+   "dur": 3.5
+  },
+  {
+   "file": "max_idle_6.mp3",
+   "text": "Wer ist neu hier? Schreibt kurz Hallo in den Chat.",
+   "voice": "max",
+   "dur": 2.47
+  },
+  {
+   "file": "max_idle_7.mp3",
+   "text": "Die Miete ist mein größter Gegner. Fünfhundert Euro. Jeden Monat.",
+   "voice": "max",
+   "dur": 4.59
+  },
+  {
+   "file": "max_idle_8.mp3",
+   "text": "Karl, meine Zimmerpflanze, hat mehr Ersparnisse als ich.",
+   "voice": "max",
+   "dur": 3.24
+  },
+  {
+   "file": "max_idle_9.mp3",
+   "text": "Teilt den Live, dann sehen mehr Leute meine Entscheidungen.",
+   "voice": "max",
+   "dur": 2.64
+  },
+  {
+   "file": "max_idle_10.mp3",
+   "text": "Tippt Likes! Bei tausend Likes gibt es ein Glücks-Event.",
+   "voice": "max",
+   "dur": 2.99
+  },
+  {
+   "file": "max_idle_11.mp3",
+   "text": "Ich spüre, gleich kommt wieder eine schwere Entscheidung.",
+   "voice": "max",
+   "dur": 2.75
+  },
+  {
+   "file": "max_idle_12.mp3",
+   "text": "Der beste Berater steht oben bei den Top-Spendern.",
+   "voice": "max",
+   "dur": 2.37
+  },
+  {
+   "file": "max_idle_13.mp3",
+   "text": "Ihr seid verrückt, ich liebe das. Weiter so!",
+   "voice": "max",
+   "dur": 2.72
+  },
+  {
+   "file": "max_idle_14.mp3",
+   "text": "Ich bin Max, neunzehn, Ausbildung abgebrochen, und jetzt Entscheidungs-Experte. Zumindest laut euch.",
+   "voice": "max",
+   "dur": 5.53
+  },
+  {
+   "file": "max_idle_15.mp3",
+   "text": "Wenn der Rauswurf hundert Prozent erreicht, steht mein Koffer vor der Tür.",
+   "voice": "max",
+   "dur": 3.23
+  },
+  {
+   "file": "max_idle_16.mp3",
+   "text": "Tipp: Nicht immer A wählen. Manchmal ist B der Plan.",
+   "voice": "max",
+   "dur": 3.25
+  },
+  {
+   "file": "max_idle_17.mp3",
+   "text": "Ich sollte eigentlich schlafen. Aber Geld kommt nicht von allein.",
+   "voice": "max",
+   "dur": 3.73
+  },
+  {
+   "file": "max_idle_18.mp3",
+   "text": "Folgt dem Account, damit ihr keine Folge verpasst. Neue Folgen jeden Tag.",
+   "voice": "max",
+   "dur": 4.03
+  },
+  {
+   "file": "max_idle_19.mp3",
+   "text": "Schreibt mir, wie ihr den Tag findet. Ich lese alles. Fast alles.",
+   "voice": "max",
+   "dur": 4.31
+  },
+  {
+   "file": "max_idle_20.mp3",
+   "text": "Wenn Mama zuschaut, sage ich: Das ist Arbeit.",
+   "voice": "max",
+   "dur": 2.69
+  },
+  {
+   "file": "max_idle_21.mp3",
+   "text": "Jede Entscheidung hat Chancen und Risiken. Schaut auf die Prozente.",
+   "voice": "max",
+   "dur": 3.46
+  },
+  {
+   "file": "max_idle_22.mp3",
+   "text": "Ich habe Angst vor Entscheidung Nummer zehn. Die ist immer fies.",
+   "voice": "max",
+   "dur": 3.39
+  },
+  {
+   "file": "max_idle_23.mp3",
+   "text": "Danke, dass ihr da seid. Ohne euch wäre ich einfach nur pleite.",
+   "voice": "max",
+   "dur": 3.25
+  }
+ ],
+ "join": [
+  {
+   "file": "max_join_0.mp3",
+   "text": "Willkommen!",
+   "voice": "max",
+   "dur": 0.71
+  },
+  {
+   "file": "max_join_1.mp3",
+   "text": "Hey, neu hier? Schreib A oder B, wenn die Abstimmung läuft!",
+   "voice": "max",
+   "dur": 3.28
+  },
+  {
+   "file": "max_join_2.mp3",
+   "text": "Schön, dass du da bist!",
+   "voice": "max",
+   "dur": 1.21
+  },
+  {
+   "file": "max_join_3.mp3",
+   "text": "Neuer Zuschauer! Mama, wir haben Besuch!",
+   "voice": "max",
+   "dur": 2.77
+  },
+  {
+   "file": "max_join_4.mp3",
+   "text": "Hallo, hallo! Setz dich, es geht gleich los.",
+   "voice": "max",
+   "dur": 2.7
+  },
+  {
+   "file": "max_join_5.mp3",
+   "text": "Willkommen im Chaos.",
+   "voice": "max",
+   "dur": 1.43
+  }
+ ],
+ "follow": [
+  {
+   "file": "max_follow_0.mp3",
+   "text": "Danke fürs Folgen! Ein Euro für mich.",
+   "voice": "max",
+   "dur": 2.18
+  },
+  {
+   "file": "max_follow_1.mp3",
+   "text": "Neuer Follower! Mama, hör zu: Ich werde berühmt.",
+   "voice": "max",
+   "dur": 3.37
+  },
+  {
+   "file": "max_follow_2.mp3",
+   "text": "Danke, dass du folgst! Das zählt direkt aufs Konto.",
+   "voice": "max",
+   "dur": 2.85
+  },
+  {
+   "file": "max_follow_3.mp3",
+   "text": "Folgen! Ich liebe es. Ein Euro mehr.",
+   "voice": "max",
+   "dur": 2.89
+  },
+  {
+   "file": "max_follow_4.mp3",
+   "text": "Neu dabei und schon Teil der Familie. Danke!",
+   "voice": "max",
+   "dur": 2.78
+  },
+  {
+   "file": "max_follow_5.mp3",
+   "text": "Noch einer! Danke fürs Folgen!",
+   "voice": "max",
+   "dur": 1.98
+  }
+ ],
+ "rose": [
+  {
+   "file": "max_rose_0.mp3",
+   "text": "Danke für die Rose! Hundert Euro Spielgeld.",
+   "voice": "max",
+   "dur": 2.78
+  },
+  {
+   "file": "max_rose_1.mp3",
+   "text": "Eine Rose! Wie romantisch. Und wie teuer.",
+   "voice": "max",
+   "dur": 3.1
+  },
+  {
+   "file": "max_rose_2.mp3",
+   "text": "Rose! Danke, du bist ein Held.",
+   "voice": "max",
+   "dur": 2.28
+  },
+  {
+   "file": "max_rose_3.mp3",
+   "text": "Rosen regnen heute. Danke dir!",
+   "voice": "max",
+   "dur": 2.16
+  },
+  {
+   "file": "max_rose_4.mp3",
+   "text": "Danke für die Rose, die kommt gerade richtig.",
+   "voice": "max",
+   "dur": 2.49
+  }
+ ],
+ "gift_small": [
+  {
+   "file": "max_gift_small_0.mp3",
+   "text": "Danke für das Geschenk!",
+   "voice": "max",
+   "dur": 1.25
+  },
+  {
+   "file": "max_gift_small_1.mp3",
+   "text": "Ein Geschenk! Du bist mein Lieblingszuschauer.",
+   "voice": "max",
+   "dur": 2.87
+  },
+  {
+   "file": "max_gift_small_2.mp3",
+   "text": "Wow, danke! Das hilft mir wirklich.",
+   "voice": "max",
+   "dur": 2.61
+  },
+  {
+   "file": "max_gift_small_3.mp3",
+   "text": "Danke, danke, danke!",
+   "voice": "max",
+   "dur": 2.04
+  }
+ ],
+ "gift_big": [
+  {
+   "file": "max_gift_big_0.mp3",
+   "text": "Wow! Das ist ein großes Geschenk! Danke dir!",
+   "voice": "max",
+   "dur": 3.47
+  },
+  {
+   "file": "max_gift_big_1.mp3",
+   "text": "Mama, schau dir das an! Ein riesiges Geschenk!",
+   "voice": "max",
+   "dur": 3.82
+  },
+  {
+   "file": "max_gift_big_2.mp3",
+   "text": "Was? Danke! Ich glaube, ich träume!",
+   "voice": "max",
+   "dur": 2.92
+  },
+  {
+   "file": "max_gift_big_3.mp3",
+   "text": "Du bist verrückt, danke!",
+   "voice": "max",
+   "dur": 1.77
+  }
+ ],
+ "gift_huge": [
+  {
+   "file": "max_gift_huge_0.mp3",
+   "text": "Das ist der Wahnsinn! Danke für das riesige Geschenk!",
+   "voice": "max",
+   "dur": 4.14
+  },
+  {
+   "file": "max_gift_huge_1.mp3",
+   "text": "Ich muss mich setzen. Das ist so großzügig. Danke!",
+   "voice": "max",
+   "dur": 3.5
+  },
+  {
+   "file": "max_gift_huge_2.mp3",
+   "text": "Heute bist du der Held des Abends. Danke von ganzem Herzen!",
+   "voice": "max",
+   "dur": 3.66
+  }
+ ],
+ "topdonor_new": [
+  {
+   "file": "max_topdonor_new_0.mp3",
+   "text": "Neuer Top-Spender! Du führst jetzt die Liste an!",
+   "voice": "max",
+   "dur": 2.81
+  },
+  {
+   "file": "max_topdonor_new_1.mp3",
+   "text": "Ganz oben auf der Liste! Respekt!",
+   "voice": "max",
+   "dur": 2.33
+  },
+  {
+   "file": "max_topdonor_new_2.mp3",
+   "text": "Ich verbeuge mich vor meinem Top-Spender.",
+   "voice": "max",
+   "dur": 1.81
+  }
+ ],
+ "share": [
+  {
+   "file": "max_share_0.mp3",
+   "text": "Danke fürs Teilen!",
+   "voice": "max",
+   "dur": 1.05
+  },
+  {
+   "file": "max_share_1.mp3",
+   "text": "Geteilt! Danke, so finden mich mehr Leute.",
+   "voice": "max",
+   "dur": 2.78
+  },
+  {
+   "file": "max_share_2.mp3",
+   "text": "Danke fürs Teilen, du bist der Beste.",
+   "voice": "max",
+   "dur": 2.0
+  }
+ ],
+ "like_milestone": [
+  {
+   "file": "max_like_milestone_0.mp3",
+   "text": "Tausend Likes! Das Glücks-Event startet!",
+   "voice": "max",
+   "dur": 2.54
+  },
+  {
+   "file": "max_like_milestone_1.mp3",
+   "text": "Glücks-Event! Alles kann jetzt passieren.",
+   "voice": "max",
+   "dur": 2.21
+  },
+  {
+   "file": "max_like_milestone_2.mp3",
+   "text": "Likes ohne Ende! Danke euch!",
+   "voice": "max",
+   "dur": 2.26
+  }
+ ],
+ "decision_start": [
+  {
+   "file": "max_decision_start_0.mp3",
+   "text": "Entscheidung! Schreibt A oder B in den Chat!",
+   "voice": "max",
+   "dur": 2.6
+  },
+  {
+   "file": "max_decision_start_1.mp3",
+   "text": "Achtung, neue Entscheidung! Ihr habt vierzig Sekunden.",
+   "voice": "max",
+   "dur": 2.93
+  },
+  {
+   "file": "max_decision_start_2.mp3",
+   "text": "Wichtige Entscheidung! A oder B? Los, tippt!",
+   "voice": "max",
+   "dur": 3.35
+  },
+  {
+   "file": "max_decision_start_3.mp3",
+   "text": "Ihr entscheidet: A oder B. Aber überlegt gut.",
+   "voice": "max",
+   "dur": 3.14
+  },
+  {
+   "file": "max_decision_start_4.mp3",
+   "text": "Neue Runde, neue Entscheidung. Schreibt A oder B!",
+   "voice": "max",
+   "dur": 3.2
+  }
+ ],
+ "decision_half": [
+  {
+   "file": "max_decision_half_0.mp3",
+   "text": "Noch zwanzig Sekunden! Schreibt A oder B!",
+   "voice": "max",
+   "dur": 2.64
+  },
+  {
+   "file": "max_decision_half_1.mp3",
+   "text": "Die Zeit läuft, stimmt jetzt ab!",
+   "voice": "max",
+   "dur": 1.92
+  },
+  {
+   "file": "max_decision_half_2.mp3",
+   "text": "Halbzeit! Wer hat noch nicht abgestimmt?",
+   "voice": "max",
+   "dur": 2.09
+  }
+ ],
+ "decision_end": [
+  {
+   "file": "max_decision_end_0.mp3",
+   "text": "Die Zeit ist um. Mal sehen, was ihr entschieden habt.",
+   "voice": "max",
+   "dur": 2.46
+  },
+  {
+   "file": "max_decision_end_1.mp3",
+   "text": "Stimmen werden gezählt.",
+   "voice": "max",
+   "dur": 1.27
+  },
+  {
+   "file": "max_decision_end_2.mp3",
+   "text": "Okay, Abstimmung vorbei.",
+   "voice": "max",
+   "dur": 1.54
+  }
+ ],
+ "result_a": [
+  {
+   "file": "max_result_a_0.mp3",
+   "text": "Ihr habt A gewählt!",
+   "voice": "max",
+   "dur": 1.25
+  },
+  {
+   "file": "max_result_a_1.mp3",
+   "text": "A gewinnt! Mutig.",
+   "voice": "max",
+   "dur": 1.66
+  },
+  {
+   "file": "max_result_a_2.mp3",
+   "text": "Es wird A. Ich hoffe, ihr wisst, was ihr tut.",
+   "voice": "max",
+   "dur": 2.37
+  }
+ ],
+ "result_b": [
+  {
+   "file": "max_result_b_0.mp3",
+   "text": "Ihr habt B gewählt!",
+   "voice": "max",
+   "dur": 1.22
+  },
+  {
+   "file": "max_result_b_1.mp3",
+   "text": "B gewinnt! Ich bin gespannt.",
+   "voice": "max",
+   "dur": 1.87
+  },
+  {
+   "file": "max_result_b_2.mp3",
+   "text": "Es wird B. Bitte lasst es gut gehen.",
+   "voice": "max",
+   "dur": 2.22
+  }
+ ],
+ "result_tie": [
+  {
+   "file": "max_result_tie_0.mp3",
+   "text": "Unentschieden! Dann entscheidet der Zufall.",
+   "voice": "max",
+   "dur": 2.28
+  },
+  {
+   "file": "max_result_tie_1.mp3",
+   "text": "Gleichstand. Ich würfle.",
+   "voice": "max",
+   "dur": 1.57
+  }
+ ],
+ "result_novotes": [
+  {
+   "file": "max_result_novotes_0.mp3",
+   "text": "Niemand hat abgestimmt. Dann entscheide ich selbst. Das ist gefährlich.",
+   "voice": "max",
+   "dur": 3.85
+  },
+  {
+   "file": "max_result_novotes_1.mp3",
+   "text": "Keine Stimmen? Na gut, ich mache es allein.",
+   "voice": "max",
+   "dur": 2.57
+  }
+ ],
+ "outcome_good": [
+  {
+   "file": "max_outcome_good_0.mp3",
+   "text": "Das hat geklappt! Das Konto steigt.",
+   "voice": "max",
+   "dur": 2.23
+  },
+  {
+   "file": "max_outcome_good_1.mp3",
+   "text": "Treffer! Das war eine gute Entscheidung.",
+   "voice": "max",
+   "dur": 2.29
+  },
+  {
+   "file": "max_outcome_good_2.mp3",
+   "text": "Geld auf dem Konto! Danke, ihr Genies.",
+   "voice": "max",
+   "dur": 2.42
+  },
+  {
+   "file": "max_outcome_good_3.mp3",
+   "text": "Das lief besser als gedacht.",
+   "voice": "max",
+   "dur": 1.37
+  }
+ ],
+ "outcome_bad": [
+  {
+   "file": "max_outcome_bad_0.mp3",
+   "text": "Das war ein Fehler. Das Konto sinkt.",
+   "voice": "max",
+   "dur": 2.75
+  },
+  {
+   "file": "max_outcome_bad_1.mp3",
+   "text": "Autsch. Das ging schief.",
+   "voice": "max",
+   "dur": 1.64
+  },
+  {
+   "file": "max_outcome_bad_2.mp3",
+   "text": "Mama wird das nicht lustig finden.",
+   "voice": "max",
+   "dur": 1.67
+  },
+  {
+   "file": "max_outcome_bad_3.mp3",
+   "text": "Na toll. Der Rauswurf steigt.",
+   "voice": "max",
+   "dur": 2.12
+  }
+ ],
+ "rauswurf_high": [
+  {
+   "file": "max_rauswurf_high_0.mp3",
+   "text": "Mein Rauswurf ist über siebzig Prozent. Das wird knapp.",
+   "voice": "max",
+   "dur": 3.14
+  },
+  {
+   "file": "max_rauswurf_high_1.mp3",
+   "text": "Der Koffer steht fast an der Tür.",
+   "voice": "max",
+   "dur": 1.6
+  },
+  {
+   "file": "max_rauswurf_high_2.mp3",
+   "text": "Ich brauche dringend Hilfe, sonst fliege ich raus.",
+   "voice": "max",
+   "dur": 2.4
+  },
+  {
+   "file": "mama_rauswurf_high_0.mp3",
+   "text": "Max! Dein Zimmer sieht aus wie ein Schlachtfeld!",
+   "voice": "mama",
+   "dur": 3.12
+  },
+  {
+   "file": "mama_rauswurf_high_1.mp3",
+   "text": "Wer bezahlt das Licht? Du?",
+   "voice": "mama",
+   "dur": 1.72
+  },
+  {
+   "file": "mama_rauswurf_high_2.mp3",
+   "text": "Zeig mir das Konto, Max!",
+   "voice": "mama",
+   "dur": 1.37
+  },
+  {
+   "file": "mama_rauswurf_high_3.mp3",
+   "text": "Das ist doch kein Beruf!",
+   "voice": "mama",
+   "dur": 1.32
+  },
+  {
+   "file": "mama_rauswurf_high_4.mp3",
+   "text": "Wehe, du verschwendest das Geld.",
+   "voice": "mama",
+   "dur": 1.72
+  }
+ ],
+ "rauswurf_low": [
+  {
+   "file": "max_rauswurf_low_0.mp3",
+   "text": "Der Rauswurf ist niedrig. Mama lächelt fast.",
+   "voice": "max",
+   "dur": 2.56
+  },
+  {
+   "file": "max_rauswurf_low_1.mp3",
+   "text": "Läuft! Mama ist heute entspannt.",
+   "voice": "max",
+   "dur": 1.93
+  }
+ ],
+ "goal_reached": [
+  {
+   "file": "max_goal_reached_0.mp3",
+   "text": "Miete bezahlt! Mama, ich hab es geschafft!",
+   "voice": "max",
+   "dur": 2.61
+  },
+  {
+   "file": "max_goal_reached_1.mp3",
+   "text": "Ziel erreicht! Das fühlt sich gut an.",
+   "voice": "max",
+   "dur": 2.26
+  },
+  {
+   "file": "max_goal_reached_2.mp3",
+   "text": "Geschafft! Auf zum nächsten Ziel.",
+   "voice": "max",
+   "dur": 1.99
+  }
+ ],
+ "gameover": [
+  {
+   "file": "max_gameover_0.mp3",
+   "text": "Rausgeworfen! Der Koffer steht draußen. Wir starten eine neue Runde.",
+   "voice": "max",
+   "dur": 5.01
+  },
+  {
+   "file": "max_gameover_1.mp3",
+   "text": "Das war es. Ich bin raus. Aber ihr kennt mich, ich komme wieder.",
+   "voice": "max",
+   "dur": 3.56
+  },
+  {
+   "file": "mama_gameover_0.mp3",
+   "text": "Raus! Der Koffer steht schon vor der Tür!",
+   "voice": "mama",
+   "dur": 2.29
+  }
+ ],
+ "kw_hallo": [
+  {
+   "file": "max_kw_hallo_0.mp3",
+   "text": "Hallo! Schön, dass du schreibst!",
+   "voice": "max",
+   "dur": 1.69
+  },
+  {
+   "file": "max_kw_hallo_1.mp3",
+   "text": "Hey! Willkommen!",
+   "voice": "max",
+   "dur": 1.13
+  },
+  {
+   "file": "max_kw_hallo_2.mp3",
+   "text": "Hi! Setz dich.",
+   "voice": "max",
+   "dur": 1.21
+  }
+ ],
+ "kw_mama": [
+  {
+   "file": "max_kw_mama_0.mp3",
+   "text": "Mama? Die schaut zum Glück gerade nicht zu.",
+   "voice": "max",
+   "dur": 2.34
+  },
+  {
+   "file": "max_kw_mama_1.mp3",
+   "text": "Mama hört alles. Immer.",
+   "voice": "max",
+   "dur": 1.75
+  }
+ ],
+ "kw_geld": [
+  {
+   "file": "max_kw_geld_0.mp3",
+   "text": "Mein Live-Konto steht oben im Bild, schau mal.",
+   "voice": "max",
+   "dur": 2.22
+  },
+  {
+   "file": "max_kw_geld_1.mp3",
+   "text": "Spielgeld, aber es fühlt sich echt an.",
+   "voice": "max",
+   "dur": 2.14
+  }
+ ],
+ "kw_alter": [
+  {
+   "file": "max_kw_alter_0.mp3",
+   "text": "Ich bin neunzehn, und ja, ich habe die Ausbildung abgebrochen.",
+   "voice": "max",
+   "dur": 3.07
+  }
+ ],
+ "kw_liebe": [
+  {
+   "file": "max_kw_liebe_0.mp3",
+   "text": "Aww, danke, ich liebe euch auch!",
+   "voice": "max",
+   "dur": 2.44
+  },
+  {
+   "file": "max_kw_liebe_1.mp3",
+   "text": "Das ist lieb, danke!",
+   "voice": "max",
+   "dur": 1.5
+  }
+ ],
+ "kw_frage": [
+  {
+   "file": "max_kw_frage_0.mp3",
+   "text": "Gute Frage. Ich überlege noch.",
+   "voice": "max",
+   "dur": 2.1
+  },
+  {
+   "file": "max_kw_frage_1.mp3",
+   "text": "Ich lese alles, auch wenn ich nicht auf alles antworte.",
+   "voice": "max",
+   "dur": 2.75
+  },
+  {
+   "file": "max_kw_frage_2.mp3",
+   "text": "Frag mich gern weiter!",
+   "voice": "max",
+   "dur": 1.06
+  }
+ ]
+}
