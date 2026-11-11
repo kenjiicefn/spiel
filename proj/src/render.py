@@ -110,6 +110,61 @@ def draw_hud(base, tag, kd, rd, kf, rf, t):
     base.paste(c.out(), (0, 10), c.out())
 
 
+_clipc = {}
+
+
+def clip_dir(shot_id, k):
+    return os.path.join(ROOT, "work", "clips", f"{shot_id}_{k}")
+
+
+def prepare_clips(ep):
+    """Extrahiert die Rueckblick-Clips (ffmpeg) einmalig als JPG-Folgen (30 fps, 640 px breit)."""
+    for sh in ep["shots"]:
+        for k, c in enumerate(sh.get("clips", [])):
+            d = clip_dir(sh["id"], k)
+            if os.path.isdir(d) and len(os.listdir(d)) >= int(c["dur"] * FPS) - 2:
+                continue
+            os.makedirs(d, exist_ok=True)
+            subprocess.run([ffmpeg_exe(), "-y", "-v", "error", "-ss", str(c["ss"]), "-t", str(c["dur"]), "-i", os.path.join(ROOT, c["src"]),
+                            "-vf", f"fps={FPS},scale=640:-2", "-q:v", "3", os.path.join(d, "%04d.jpg")], check=True)
+
+
+def _draw_clips(base, sh, lt):
+    clips = sh["clips"]
+    tot = sum(c["dur"] for c in clips)
+    x = min(lt, tot - 0.001)
+    for k, c in enumerate(clips):
+        if x < c["dur"]:
+            break
+        x -= c["dur"]
+    idx = min(int(x * FPS) + 1, int(c["dur"] * FPS))
+    key = (sh["id"], k, idx)
+    if key not in _clipc:
+        p = os.path.join(clip_dir(sh["id"], k), f"{idx:04d}.jpg")
+        try:
+            im = Image.open(p).convert("RGB")
+        except Exception:
+            im = None
+        _clipc[key] = im
+    im = _clipc[key]
+    if im is None:
+        return
+    # leichter Zoom (Ken Burns) und Rahmen
+    z = 1.0 + 0.04 * (lt / max(tot, 0.1))
+    w, h = im.size
+    im2 = im.resize((int(w * z), int(h * z)), Image.BILINEAR).crop(((int(w * z) - w) // 2, (int(h * z) - h) // 2, (int(w * z) - w) // 2 + w, (int(h * z) - h) // 2 + h))
+    card = Image.new("RGBA", (w + 24, h + 24), (255, 255, 255, 255))
+    card.paste(im2, (12, 12))
+    m = Image.new("L", card.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, card.size[0] - 1, card.size[1] - 1], radius=36, fill=255)
+    card.putalpha(m)
+    cx, cy = 540, 330 + card.size[1] // 2 + 20
+    base.paste(card, (cx - card.size[0] // 2, cy - card.size[1] // 2), card)
+    d = ImageDraw.Draw(base)
+    d.rounded_rectangle([cx - card.size[0] // 2 + 20, cy - card.size[1] // 2 + 20, cx - card.size[0] // 2 + 250, cy - card.size[1] // 2 + 84], radius=18, fill=(20, 14, 52, 235), outline=(255, 214, 60), width=4)
+    d.text((cx - card.size[0] // 2 + 135, cy - card.size[1] // 2 + 52), "BISHER", font=font("blk", 36), fill=(255, 214, 60), anchor="mm")
+
+
 # ------------------------------------------------------------------ Frame
 def find_shot(ep, t):
     for sh in ep["shots"]:
@@ -134,6 +189,8 @@ def render_frame(ep, caps, t):
     sh = find_shot(ep, t)
     lt = t - sh["t0"]
     base = get_bg(sh["bg"]).convert("RGBA")
+    if sh.get("clips"):
+        _draw_clips(base, sh, lt)
     ln = active_line(sh, lt)
     who = ln["who"] if ln else None
     ctx = {"mama_talking": who == "mama"}

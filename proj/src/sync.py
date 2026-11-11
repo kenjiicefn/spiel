@@ -241,6 +241,7 @@ def main(tag, variant, do_render=True):
     json.dump(ov, open(os.path.join(d, f"timing{suf}.json"), "w"), indent=1)
     # Timeline mit echten Dauern, Audio-Spur bauen
     ep = timeline.build(tag, variant, ov)
+    render.prepare_clips(ep)
     total = int(ep["total"] * SR) + SR
     track = np.zeros(total, dtype=np.float32)
     srcs = {spk: (harry_src(os.path.join(d, f"{spk}.mp3")) if spk == "harry" else load_audio(os.path.join(d, f"{spk}.mp3"))) for spk in align}
