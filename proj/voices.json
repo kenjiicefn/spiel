@@ -3,7 +3,7 @@
   "note": "Stimmen sind im ElevenLabs-Workspace gespeichert (per MCP-Konnektor 'ElevenLabs'). Namen wie im Workspace.",
   "voices": {
     "max":        {"name": "Max",         "voice_id": "ZyWEV44j9uFQcdTowQ6c", "file": "max"},
-    "mama":       {"name": "Mama",        "voice_id": "V9qdB9dsJCCeM6jLKY0g", "file": "mama"},
+    "mama":       {"name": "Mama",        "voice_id": "bz9CeOvRJzH4ZVuugbsu", "file": "mama"},
     "beamter":    {"name": "Brandt",      "voice_id": "Nbcb0Tslcs75dWKrfi6w", "file": "beamter"},
     "harry":      {"name": "Harry Prime", "voice_id": "6q5S3LHarTzLaIGfb1T3", "file": "harry"},
     "leitstelle": {"name": "Leitstelle",  "voice_id": "WzNaBfHwOaw04Ecqs1Sb", "file": "leitstelle"}

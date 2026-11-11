@@ -76,13 +76,15 @@ class Game extends EventEmitter {
   }
 
   checkGoal() {
+    let reached = false;
     while (this.goalIndex < this.cfg.goals.length - 1 && this.konto >= this.goal.cost) {
       const g = this.goal;
       this.konto -= g.cost;
       this.rauswurf = clamp(this.rauswurf + (g.rauswurfDelta || 0), 0, 100);
       this.goalIndex += 1;
-      this.say('goal_reached', { priority: 5, mood: 'joy' });
+      reached = true;
     }
+    if (reached) this.say('goal_reached', { priority: 5, mood: 'joy' });
   }
 
   gift(user, name, diamonds, repeat = 1) {
@@ -90,7 +92,7 @@ class Game extends EventEmitter {
     const euro = total * this.cfg.euroPerDiamond;
     const isRose = /rose|rosa/i.test(name || '');
     let cat = total >= 300 ? 'gift_huge' : total >= 30 ? 'gift_big' : isRose ? 'rose' : 'gift_small';
-    this.rauswurf = clamp(this.rauswurf - Math.min(5, Math.ceil(total / 20)), 0, 100);
+    this.rauswurf = clamp(this.rauswurf - (total >= 30 ? Math.min(3, Math.ceil(total / 100)) : 0), 0, 100);
     this.addMoney(euro, `${user.name}: ${repeat}× ${name || 'Geschenk'}`, user);
     this.say(cat, { user: user.name, priority: 4, mood: 'joy', key: 'gift:' + user.id });
   }

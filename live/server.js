@@ -28,7 +28,11 @@ const speech = new Speech({ maxQueue: 5, idleEverySec: cfg.idleEverySec }, broad
 
 game.on('state', st => broadcast({ type: 'state', state: st }));
 game.on('say', ev => speech.enqueue(ev));
-wss.on('connection', ws => { ws.send(JSON.stringify({ type: 'state', state: game.snapshot() })); });
+let greeted = false;
+wss.on('connection', ws => {
+  ws.send(JSON.stringify({ type: 'state', state: game.snapshot() }));
+  if (!greeted) { greeted = true; setTimeout(() => speech.enqueue({ category: 'start', priority: 7, mood: 'joy', fixedKeep: true }), 1200); }
+});
 
 const handlers = {
   chat(user, text) {
@@ -62,7 +66,6 @@ setInterval(() => { game.tick(); speech.tick(); broadcast({ type: 'state', state
 const port = process.env.PORT || cfg.port;
 server.listen(port, () => {
   log(`Max LIVE läuft: Overlay http://localhost:${port}/overlay.html  (OBS: Browserquelle 1080x1920)`);
-  speech.enqueue({ category: 'start', priority: 7, mood: 'joy', fixedKeep: true });
   if (SIM) { log('SIMULATOR aktiv (gefälschte Zuschauer, kein TikTok)'); require('./sim').startSim(handlers); }
   else require('./tiktok').connectTikTok(cfg, handlers, log);
 });
