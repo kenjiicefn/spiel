@@ -1,0 +1,178 @@
+{
+ "max": {
+  "dq1": [
+   "Ich finde hundert Euro vor dem Supermarkt! A: behalten. B: beim Fundbüro abgeben."
+  ],
+  "dq2": [
+   "Dieter bietet dreißig Euro für meine Konsole. A: verkaufen. B: achtzig verlangen."
+  ],
+  "dq3": [
+   "Mama will Hausarbeit gegen Taschengeld. A: annehmen. B: verhandeln."
+  ],
+  "dq4": [
+   "Ein Online-Coach verspricht mir die Million. A: Kurs kaufen. B: ignorieren."
+  ],
+  "dq5": [
+   "Doppelschicht Pizza oder Videos drehen? A: Doppelschicht. B: Videos."
+  ],
+  "dq6": [
+   "Oma ruft an und fragt, ob alles okay ist. A: alles zugeben. B: flunkern."
+  ],
+  "dq7": [
+   "Ein Gamer will seinen Account verkaufen. A: Erfolge aufhübschen. B: als Coach arbeiten."
+  ],
+  "dq8": [
+   "Ein Gewinnspiel auf TikTok! A: eins ohne echten Preis. B: ein echtes mit Sponsor."
+  ],
+  "dq9": [
+   "Karl, meine Zimmerpflanze, ist krank. A: zum Pflanzenarzt. B: ignorieren."
+  ],
+  "dq10": [
+   "Ein Spender will mir ein neues Handy schenken. A: annehmen. B: ablehnen und sparen."
+  ],
+  "dq11": [
+   "Mama will die Miete früher haben. A: sofort zahlen. B: hinhalten."
+  ],
+  "dq12": [
+   "Ich kann Sneaker für zweihundert Euro flippen. A: flippen. B: sicher für neunzig verkaufen."
+  ],
+  "dr1A": [
+   "Behalten. Mein Gewissen kriegt eine Nachricht."
+  ],
+  "dr1B": [
+   "Fundbüro! Ein ehrlicher Max. Mama wäre stolz."
+  ],
+  "dr2A": [
+   "Verkauft! Tschüss, Konsole."
+  ],
+  "dr2B": [
+   "Achtzig Euro? Mutig. Dieter wird weinen."
+  ],
+  "dr3A": [
+   "Hausarbeit! Den Staubsauger kenne ich schon."
+  ],
+  "dr3B": [
+   "Verhandeln. Mama hasst das. Ich liebe es."
+  ],
+  "dr4A": [
+   "Der Kurs! Hoffentlich hat der Coach recht."
+  ],
+  "dr4B": [
+   "Ignoriert. Wer die Million verspricht, lügt meistens."
+  ],
+  "dr5A": [
+   "Doppelschicht. Meine Füße schreiben schon Briefe."
+  ],
+  "dr5B": [
+   "Videos drehen! Das ist wenigstens mein Ding."
+  ],
+  "dr6A": [
+   "Alles zugeben. Oma, jetzt wird es ehrlich."
+  ],
+  "dr6B": [
+   "Flunkern. Oma, mir geht es super! Hust."
+  ],
+  "dr7A": [
+   "Aufhübschen. Hm, das riecht nach Ärger."
+  ],
+  "dr7B": [
+   "Als Coach arbeiten. Mal sehen, was ich weiß."
+  ],
+  "dr8A": [
+   "Gewinnspiel ohne Preis. Das riecht nach Ärger."
+  ],
+  "dr8B": [
+   "Echtes Gewinnspiel. Fair und mit Sponsor."
+  ],
+  "dr9A": [
+   "Pflanzenarzt! Karl lebt, hoffe ich."
+  ],
+  "dr9B": [
+   "Ignoriert. Karl muss da alleine durch."
+  ],
+  "dr10A": [
+   "Handy angenommen! Danke, Unbekannter."
+  ],
+  "dr10B": [
+   "Abgelehnt. Ich spare selbst, wie ein Profi."
+  ],
+  "dr11A": [
+   "Sofort zahlen. Mama lächelt. Mein Konto weint."
+  ],
+  "dr11B": [
+   "Hinhalten. Mama schaut sehr streng."
+  ],
+  "dr12A": [
+   "Flippen! Hoffentlich geht der Plan auf."
+  ],
+  "dr12B": [
+   "Sicher verkaufen. Nicht aufregend, aber sicher."
+  ],
+  "vote_low": [
+   "Erst wenige Stimmen! Tippt A oder B, bitte!",
+   "Da geht noch mehr! Eine Stimme kostet nichts.",
+   "Ist da jemand? Schreibt einfach A oder B."
+  ],
+  "vote_close": [
+   "Das ist knapp! Eine Stimme entscheidet!",
+   "Kopf an Kopf! Jede Stimme zählt jetzt.",
+   "Fast Gleichstand! Noch schnell abstimmen!"
+  ],
+  "vote_clear": [
+   "Das ist deutlich. Ihr seid euch einig.",
+   "Klarer Fall. Da gibt es nichts zu diskutieren.",
+   "Wow, so einig wart ihr noch nie."
+  ],
+  "vote_last": [
+   "Fünf Sekunden! Jetzt oder nie!",
+   "Letzte Chance! Tippt A oder B!",
+   "Gleich ist Schluss! Noch schnell abstimmen!"
+  ],
+  "vote_first": [
+   "Der Erste! Danke für deine Stimme.",
+   "Es geht los! Die erste Stimme ist da.",
+   "Stimme eins! Wer macht mit?",
+   "Danke, die erste Stimme! Mutig."
+  ],
+  "follow": [
+   "Noch ein Euro! So komme ich der Miete näher.",
+   "Ein neuer Follower! Das ist mein Gehalt.",
+   "Danke fürs Folgen! Mama wird es nicht glauben.",
+   "Follow! Mein Konto sagt: danke.",
+   "Willkommen in der Familie! Danke fürs Folgen.",
+   "Ein Euro mehr! Ich bin fast reich."
+  ],
+  "join": [
+   "Willkommen! Du kommst genau richtig.",
+   "Hey, schön, dass du da bist!",
+   "Neuer Zuschauer! Setz dich, hier gibt es Abstimmungen.",
+   "Willkommen im Live! Schreib A oder B mit.",
+   "Da ist noch jemand! Hallo!",
+   "Servus! Der Stuhl ist hart, aber gratis."
+  ],
+  "rose": [
+   "Eine Rose! Hundert Euro Spielgeld! Danke!",
+   "Rosen regnen! Mama würde sagen: Bedank dich anständig. Danke!",
+   "Eine Rose für den armen Max! Danke dir!",
+   "Wow, eine Rose! Ich werde rot.",
+   "Rose! Das riecht nach Gehaltserhöhung.",
+   "Danke für die Rose! Hundert Euro mehr auf dem Konto."
+  ]
+ },
+ "mama": {
+  "rauswurf_high": [
+   "Max! Dein Koffer steht schon an der Tür!",
+   "Noch ein Fehler und du schläfst im Park!",
+   "Ich zähle bis drei, Max. Eins …"
+  ],
+  "mama_win": [
+   "Hm. Gar nicht schlecht, mein Junge.",
+   "Das hast du gut gemacht. Aber trotzdem aufräumen!"
+  ],
+  "mama_gift": [
+   "Wer schenkt denn so viel? Bedank dich gefälligst!",
+   "Das ist aber nett von dir! Max, sag Danke!",
+   "Ein Geschenk? Für meinen Max? Bleib bitte lange."
+  ]
+ }
+}

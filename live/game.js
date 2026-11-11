@@ -100,6 +100,7 @@ class Game extends EventEmitter {
     this.rauswurf = clamp(this.rauswurf - (total >= 30 ? Math.min(3, Math.ceil(total / 100)) : 0), 0, 100);
     this.addMoney(euro, `${user.name}: ${repeat}× ${name || 'Geschenk'}`, user);
     this.say(cat, { user: user.name, priority: 4, mood: 'joy', key: 'gift:' + user.id });
+    if (total >= 30 && this.rng() < 0.4) this.say('mama_gift', { priority: 3, mood: 'idle', who: 'mama', key: 'mamagift', coalesceMs: 60000 });
   }
 
   follow(user) { this.addMoney(this.cfg.followEuro, `${user.name}: Folgen`, null); this.say('follow', { user: user.name, priority: 3, mood: 'joy', key: 'follow:' + user.id }); }
@@ -122,12 +123,14 @@ class Game extends EventEmitter {
     this.lastDecisionIdx = idx;
     const d = this.decisions[idx];
     this.decisionNo += 1;
-    this.decision = { no: this.decisionNo, title: d.title, a: Object.assign({}, d.a), b: Object.assign({}, d.b), votes: {}, recent: [], result: null };
+    this.decision = { no: this.decisionNo, title: d.title, a: Object.assign({}, d.a), b: Object.assign({}, d.b), votes: {}, recent: [], result: null, idx, firstSaid: false };
     for (const [id, p] of Object.entries(this.pending)) { this.decision.votes[id] = p.choice; this.decision.recent.push({ id, name: p.name, choice: p.choice }); }
+    if (this.decision.recent.length) this.decision.firstSaid = true;   // Vorab-Stimmen: keine 'erste Stimme'-Ansage
     this.pending = {};
+    this.lastSaid = false;
     this.phase = 'announce';
     this.phaseEndsAt = Date.now() + this.cfg.decision.announceSec * 1000;
-    this.say('decision_start', { priority: 6, mood: 'think', fixedKeep: true });
+    this.say('dq' + (idx + 1), { priority: 6, mood: 'think', fixedKeep: true, fallback: 'decision_start' });
     this.emitState();
   }
 
@@ -143,6 +146,7 @@ class Game extends EventEmitter {
     d.votes[user.id] = c;
     d.recent = d.recent.filter(v => v.id !== user.id);
     d.recent.push({ id: user.id, name: user.name, choice: c });
+    if (!d.firstSaid) { d.firstSaid = true; this.say('vote_first', { priority: 3, mood: 'joy', key: 'votefirst', coalesceMs: 20000 }); }
     this.emitState();
     return true;
   }
@@ -184,8 +188,9 @@ class Game extends EventEmitter {
     if (money !== 0) this.feed.push({ label: 'Entscheidung ' + pick + (win ? ' ✓' : ' ✗'), amount: money, at: Date.now() });
     this.phase = 'result';
     this.phaseEndsAt = Date.now() + this.cfg.decision.resultSec * 1000;
-    this.say(how === 'novotes' ? 'result_novotes' : how === 'tie' ? 'result_tie' : pick === 'A' ? 'result_a' : 'result_b', { priority: 6, mood: 'think', fixedKeep: true });
+    this.say(how === 'novotes' ? 'result_novotes' : how === 'tie' ? 'result_tie' : 'dr' + (d.idx + 1) + pick, { priority: 6, mood: 'think', fixedKeep: true, fallback: pick === 'A' ? 'result_a' : 'result_b' });
     this.say(win ? 'outcome_good' : 'outcome_bad', { priority: 6, mood: win ? 'joy' : 'worry', fixedKeep: true });
+    if (win && this.rng() < 0.3) this.say('mama_win', { priority: 4, mood: 'idle', who: 'mama' });
     this.checkGoal();
     if (this.rauswurf >= 100) { this.gameOver(); return; }
     if (this.rauswurf >= this.cfg.rauswurfHigh) { this.say('rauswurf_high', { priority: 5, mood: 'worry', who: this.rng() < 0.4 ? 'mama' : 'max' }); }
@@ -205,18 +210,31 @@ class Game extends EventEmitter {
     if (now < this.phaseEndsAt) { this.maybeHalf(now); return; }
     switch (this.phase) {
       case 'pause': this.startDecision(); break;
-      case 'announce': this.phase = 'vote'; this.phaseEndsAt = now + this.cfg.decision.voteSec * 1000; this.halfSaid = false; this.emitState(); break;
-      case 'vote': this.say('decision_end', { priority: 6, mood: 'think', fixedKeep: true }); this.resolveDecision(); break;
+      case 'announce': this.phase = 'vote'; this.phaseEndsAt = now + this.cfg.decision.voteSec * 1000; this.halfSaid = false; this.lastSaid = false; this.emitState(); break;
+      case 'vote': { const t = this.tally(); const clear = t.total >= 6 && Math.abs(t.a - t.b) >= Math.max(4, Math.ceil(t.total * 0.4)); this.say(clear ? 'vote_clear' : 'decision_end', { priority: 6, mood: 'think', fixedKeep: true, fallback: 'decision_end' }); this.resolveDecision(); break; }
       case 'result': this.decision = null; this.phase = 'pause'; this.phaseEndsAt = now + this.cfg.decision.pauseSec * 1000; this.emitState(); break;
       case 'gameover': this.resetRound(); break;
       default: this.phase = 'pause'; this.phaseEndsAt = now + 5000;
     }
   }
 
+  tally() {
+    let a = 0, b = 0;
+    if (this.decision) for (const v of Object.values(this.decision.votes)) { if (v === 'A') a++; else b++; }
+    return { a, b, total: a + b };
+  }
+
   maybeHalf(now) {
-    if (this.phase === 'vote' && !this.halfSaid && this.phaseEndsAt - now <= (this.cfg.decision.voteSec * 1000) / 2) {
+    if (this.phase !== 'vote') return;
+    if (!this.halfSaid && this.phaseEndsAt - now <= (this.cfg.decision.voteSec * 1000) / 2) {
       this.halfSaid = true;
-      this.say('decision_half', { priority: 5, mood: 'think' });
+      const t = this.tally();
+      const cat = t.total < 3 ? 'vote_low' : (t.total >= 4 && Math.abs(t.a - t.b) <= 1) ? 'vote_close' : 'decision_half';
+      this.say(cat, { priority: 5, mood: 'think', fallback: 'decision_half' });
+    }
+    if (!this.lastSaid && this.phaseEndsAt - now <= 5000) {
+      this.lastSaid = true;
+      this.say('vote_last', { priority: 5, mood: 'scream' });
     }
   }
 }

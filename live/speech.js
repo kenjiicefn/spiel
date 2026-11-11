@@ -36,7 +36,7 @@ class Speech {
     const now = Date.now();
     if (ev.key && ev.coalesceMs && this.recent[ev.key] && now - this.recent[ev.key] < ev.coalesceMs) return;
     if (ev.key) this.recent[ev.key] = now;
-    const clip = this.pick(ev.category, ev.who);
+    const clip = this.pick(ev.category, ev.who) || (ev.fallback ? this.pick(ev.fallback, ev.who) : null);
     if (!clip) return;
     const item = { ...ev, clip, at: now };
     this.queue.push(item);

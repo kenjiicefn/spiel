@@ -34,7 +34,9 @@ assert.ok(g.vote(U(5), 'A')); assert.ok(g.vote(U(6), 'B')); assert.ok(g.vote(U(7
 const snap = g.snapshot(); assert.strictEqual(snap.decision.votesA, 0); assert.strictEqual(snap.decision.votesB, 3);
 g.resolveDecision();
 assert.strictEqual(g.decision.result.pick, 'B');
-assert.ok(says.includes('result_b'));
+assert.ok(says.some(s => /^dr\d+B$/.test(s)), 'ergebnisspezifischer Satz');
+assert.ok(says.some(s => /^dq\d+$/.test(s)), 'Frage wird vorgelesen');
+assert.ok(says.includes('vote_first'), 'erste Stimme');
 
 // keine Stimmen -> Zufall
 g.phase = 'pause'; g.startDecision(); g.phase = 'vote'; g.resolveDecision();
@@ -63,3 +65,18 @@ console.log('Spiellogik: alle Tests bestanden');
   for (const [t, r] of [['A', 'A'], ['b', 'B'], ['B!', 'B'], ['Option a', 'A'], ['ich wähle b', 'B'], ['🅰️', 'A'], ['1', 'A'], ['2', 'B'], ['AAA', 'A'], ['A 🔥', 'A'], ['a\u200b', 'A'], ['ａ', 'A'], ['B bitte', 'B'], ['Option 2', 'B'], ['hallo', null], ['a b', null], ['A oder B', null], ['ich mag a nicht so gern wirklich', null]]) assert.strictEqual(g2.parseVote(t), r, t);
 }
 console.log('Pausen-Stimmen und Chat-Formen: ok');
+
+// neue Ansagen: wenige Stimmen / knapp / letzte Sekunden / klarer Sieger
+{
+  const { Game: G } = require('../game.js'); const cfg3 = require('../config.json'); const dec3 = require('../decisions.json');
+  const g3 = new G(cfg3, dec3); const sy = []; g3.on('say', e => sy.push(e.category));
+  g3.startDecision(); g3.phase = 'vote'; g3.phaseEndsAt = Date.now() + 15000; g3.halfSaid = false; g3.lastSaid = false;
+  g3.maybeHalf(Date.now()); assert.ok(sy.includes('vote_low'));
+  g3.phaseEndsAt = Date.now() + 4000; g3.maybeHalf(Date.now()); assert.ok(sy.includes('vote_last'));
+  for (let i = 0; i < 6; i++) g3.vote({ id: 'a' + i, name: 'a' + i }, 'A'); g3.vote({ id: 'b0', name: 'b0' }, 'B');
+  g3.phaseEndsAt = 0; g3.tick(Date.now()); assert.ok(sy.includes('vote_clear'));
+  const g4 = new G(cfg3, dec3); const s4 = []; g4.on('say', e => s4.push(e.category));
+  g4.startDecision(); g4.phase = 'vote'; for (let i = 0; i < 3; i++) g4.vote({ id: 'x' + i, name: 'x' }, 'A'); for (let i = 0; i < 2; i++) g4.vote({ id: 'y' + i, name: 'y' }, 'B');
+  g4.phaseEndsAt = Date.now() + 10000; g4.halfSaid = false; g4.maybeHalf(Date.now()); assert.ok(s4.includes('vote_close'));
+}
+console.log('Neue Abstimmungs-Ansagen: ok');
