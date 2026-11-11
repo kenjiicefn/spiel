@@ -94,6 +94,38 @@ def _spoken_len(tok):
     return max(2, len(re.sub(r"[^A-Za-zÄÖÜäöüß]", "", t)))
 
 
+_ASR = None
+
+
+def _asr():
+    """Optionale Spracherkennung (sherpa-onnx Whisper) fuer Block-Texte. Ordner per Umgebungsvariable WHISPER_DIR."""
+    global _ASR
+    if _ASR is None:
+        _ASR = False
+        d = os.environ.get("WHISPER_DIR")
+        if d:
+            try:
+                import sherpa_onnx
+                d = d.rstrip("/") + "/"
+                _ASR = sherpa_onnx.OfflineRecognizer.from_whisper(
+                    encoder=d + "small-encoder.int8.onnx", decoder=d + "small-decoder.int8.onnx",
+                    tokens=d + "small-tokens.txt", language="de", task="transcribe", num_threads=4)
+            except Exception:
+                _ASR = False
+    return _ASR
+
+
+def _heard_len(rec, seg):
+    """Gesprochene Laenge (wie _spoken_len) des erkannten Textes eines Audio-Stuecks (44,1 kHz)."""
+    n16 = int(len(seg) * 16000 / SR)
+    spec = np.fft.rfft(seg)
+    x = np.fft.irfft(spec[:n16 // 2 + 1], n16) * (n16 / len(seg))
+    x = np.concatenate([np.zeros(3200), x, np.zeros(3200)]).astype(np.float32)
+    st = rec.create_stream(); st.accept_waveform(16000, x); rec.decode_stream(st)
+    txt = st.result.text.strip()
+    return sum(_spoken_len(t) for t in txt.replace("\u2026", " ").split() if any(c.isalnum() for c in t)), txt
+
+
 def energy_wt(audio, s, e, a, cap, skip_first=False):
     """Wortzeiten OHNE Spracherkennung: Sprechpausen aus der Lautstaerke, Woerter nach gesprochener Laenge
     auf die reine Sprechzeit verteilt, Wortgrenzen an echten Pausen eingerastet. Zeiten relativ zu a."""
@@ -142,6 +174,15 @@ def energy_wt(audio, s, e, a, cap, skip_first=False):
     if skip_first and len(ch) >= 2 and ch[0][1] - ch[0][0] < 1.0:
         ch = ch[1:]                                    # Seufzer/Lacher am Zeilenanfang: kein Wort
     D = sum(b_ - a_ for a_, b_ in ch)
+    dks = [(b_ - a_) / D for a_, b_ in ch]
+    rec = _asr()
+    if rec and len(ch) >= 2:
+        try:
+            hl = [_heard_len(rec, seg[int(max(0, a_ - 0.04) / 0.01) * hop:int((b_ + 0.04) / 0.01) * hop])[0] for a_, b_ in ch]
+            if all(v > 0 for v in hl):
+                dks = [v / sum(hl) for v in hl]     # Textanteil pro Block statt Zeitanteil
+        except Exception:
+            pass
     w = np.array([_spoken_len(t) for t in toks], dtype=float)
     W = w.sum()
     cw = np.concatenate([[0.0], np.cumsum(w)])
@@ -150,7 +191,7 @@ def energy_wt(audio, s, e, a, cap, skip_first=False):
     dp = np.full((nC + 1, nT + 1), INF); bk = np.zeros((nC + 1, nT + 1), dtype=int)
     dp[0][0] = 0.0
     for k in range(1, nC + 1):
-        dk = (ch[k - 1][1] - ch[k - 1][0]) / D
+        dk = dks[k - 1]
         for j in range(nT + 1):
             for i in range(j + 1):
                 if dp[k - 1][i] >= INF:
