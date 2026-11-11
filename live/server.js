@@ -1,0 +1,68 @@
+'use strict';
+// Max LIVE: Server fuer Overlay (OBS-Browserquelle), TikTok-Live-Anbindung (oder Simulator), Spiellogik und Sprechplaner.
+const path = require('path');
+const fs = require('fs');
+const http = require('http');
+const express = require('express');
+const { WebSocketServer } = require('ws');
+const { Game } = require('./game');
+const { Speech } = require('./speech');
+
+const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, 'decisions.json'), 'utf8'));
+const SIM = process.argv.includes('--sim');
+const log = (...a) => console.log(new Date().toLocaleTimeString('de-DE'), ...a);
+
+const app = express();
+app.use(express.static(path.join(__dirname, 'public')));
+const server = http.createServer(app);
+const wss = new WebSocketServer({ server, path: '/ws' });
+
+function broadcast(msg) {
+  const s = JSON.stringify(msg);
+  for (const c of wss.clients) if (c.readyState === 1) c.send(s);
+}
+
+const game = new Game(cfg, decisions);
+const speech = new Speech({ maxQueue: 5, idleEverySec: cfg.idleEverySec }, broadcast);
+
+game.on('state', st => broadcast({ type: 'state', state: st }));
+game.on('say', ev => speech.enqueue(ev));
+wss.on('connection', ws => { ws.send(JSON.stringify({ type: 'state', state: game.snapshot() })); });
+
+const handlers = {
+  chat(user, text) {
+    const v = game.parseVote(text);
+    if (v) { game.vote(user, v); return; }
+    speech.chat(user, text);
+    broadcast({ type: 'chat', user: user.name, text: String(text).slice(0, 80) });
+  },
+  join: u => game.join(u),
+  follow: u => game.follow(u),
+  share: u => game.share(u),
+  gift: (u, name, diamonds, repeat) => { log('Geschenk', u.name, name, diamonds, 'x' + repeat); game.gift(u, name, diamonds, repeat); },
+  like: (n, total) => game.like(n, total),
+  viewers: n => { game.viewers = n; }
+};
+
+// kleine Testsprache fuer manuelle Auslöser: /api/test?type=gift|follow|share|A|B|decision
+app.get('/api/test', (req, res) => {
+  const t = String(req.query.type || '');
+  const u = { id: 'test_' + (req.query.u || 'tester'), name: String(req.query.u || 'Tester') };
+  if (t === 'gift') handlers.gift(u, String(req.query.name || 'Rose'), Number(req.query.d || 1), Number(req.query.n || 1));
+  else if (t === 'follow') handlers.follow(u);
+  else if (t === 'share') handlers.share(u);
+  else if (t === 'A' || t === 'B') game.vote(u, t);
+  else if (t === 'decision') { game.phaseEndsAt = 0; game.tick(Date.now()); }
+  res.json({ ok: true });
+});
+
+setInterval(() => { game.tick(); speech.tick(); broadcast({ type: 'state', state: game.snapshot() }); }, 1000);
+
+const port = process.env.PORT || cfg.port;
+server.listen(port, () => {
+  log(`Max LIVE läuft: Overlay http://localhost:${port}/overlay.html  (OBS: Browserquelle 1080x1920)`);
+  speech.enqueue({ category: 'start', priority: 7, mood: 'joy', fixedKeep: true });
+  if (SIM) { log('SIMULATOR aktiv (gefälschte Zuschauer, kein TikTok)'); require('./sim').startSim(handlers); }
+  else require('./tiktok').connectTikTok(cfg, handlers, log);
+});

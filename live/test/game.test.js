@@ -1,0 +1,54 @@
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const { Game } = require('../game');
+const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config.json'), 'utf8'));
+const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'decisions.json'), 'utf8'));
+let seed = 7; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const g = new Game(cfg, decisions, rng);
+const says = []; g.on('say', e => says.push(e.category));
+const U = (n) => ({ id: 'u' + n, name: 'User' + n });
+
+// Geschenke -> Spielgeld, Top-Spender, Ziel
+g.gift(U(1), 'Rose', 1, 3);                       // 3 x 100 €
+assert.strictEqual(Math.round(g.konto), 303);
+assert.ok(says.includes('rose'));
+g.gift(U(2), 'Löwe', 29, 1);                      // 2.900 € -> Ziel 500 erreicht, Rest bleibt
+assert.ok(says.includes('goal_reached'), 'Ziel erreicht');
+assert.strictEqual(g.goalIndex >= 1, true);
+assert.strictEqual(g.topDonors(1)[0].name, 'User2');
+
+// Follower, Teilen
+const k0 = g.konto; g.follow(U(3)); assert.strictEqual(Math.round(g.konto - k0), cfg.followEuro);
+g.share(U(3)); assert.ok(says.includes('share'));
+
+// Likes-Event
+g.like(10, 1000); assert.ok(says.includes('like_milestone'));
+
+// Abstimmung A/B: Parser, eine Stimme je Nutzer (letzte zaehlt)
+assert.strictEqual(g.parseVote('a'), 'A'); assert.strictEqual(g.parseVote('Option B'), 'B'); assert.strictEqual(g.parseVote('b)'), 'B');
+assert.strictEqual(g.parseVote('ich waehle A weil'), null);
+g.startDecision(); g.phase = 'vote';
+assert.ok(g.vote(U(5), 'A')); assert.ok(g.vote(U(6), 'B')); assert.ok(g.vote(U(7), 'B')); g.vote(U(5), 'B');
+const snap = g.snapshot(); assert.strictEqual(snap.decision.votesA, 0); assert.strictEqual(snap.decision.votesB, 3);
+g.resolveDecision();
+assert.strictEqual(g.decision.result.pick, 'B');
+assert.ok(says.includes('result_b'));
+
+// keine Stimmen -> Zufall
+g.phase = 'pause'; g.startDecision(); g.phase = 'vote'; g.resolveDecision();
+assert.ok(says.includes('result_novotes'));
+
+// Rauswurf 100 % -> Game over -> neue Runde
+g.rauswurf = 99; g.startDecision(); g.phase = 'vote';
+g.decision.a = g.decision.b = { label: 'x', gain: 0, loss: 0, rauswurf: 50, chance: 0 };
+g.resolveDecision();
+assert.strictEqual(g.phase, 'gameover'); assert.ok(says.includes('gameover'));
+g.phaseEndsAt = 0; g.tick(Date.now()); assert.strictEqual(g.round, 2); assert.strictEqual(g.rauswurf, cfg.startRauswurf);
+
+// Zustandsmaschine: pause -> announce -> vote -> result -> pause
+const h = new Game(cfg, decisions, rng); h.phaseEndsAt = 0;
+const seen = []; for (let i = 0; i < 6; i++) { h.phaseEndsAt = 0; h.tick(Date.now()); seen.push(h.phase); }
+assert.deepStrictEqual(seen.slice(0, 5), ['announce', 'vote', 'result', 'pause', 'announce']);
+console.log('Spiellogik: alle Tests bestanden');

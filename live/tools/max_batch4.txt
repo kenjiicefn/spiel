@@ -1,0 +1,49 @@
+Okay, Abstimmung vorbei.
+
+Ihr habt A gewählt!
+
+A gewinnt! Mutig.
+
+Es wird A. Ich hoffe, ihr wisst, was ihr tut.
+
+Ihr habt B gewählt!
+
+B gewinnt! Ich bin gespannt.
+
+Es wird B. Bitte lasst es gut gehen.
+
+Unentschieden! Dann entscheidet der Zufall.
+
+Gleichstand. Ich würfle.
+
+Niemand hat abgestimmt. Dann entscheide ich selbst. Das ist gefährlich.
+
+Keine Stimmen? Na gut, ich mache es allein.
+
+Das hat geklappt! Das Konto steigt.
+
+[excited] Treffer! Das war eine gute Entscheidung.
+
+Geld auf dem Konto! Danke, ihr Genies.
+
+Das lief besser als gedacht.
+
+[sighs] Das war ein Fehler. Das Konto sinkt.
+
+Autsch. Das ging schief.
+
+Mama wird das nicht lustig finden.
+
+Na toll. Der Rauswurf steigt.
+
+[nervous] Mein Rauswurf ist über siebzig Prozent. Das wird knapp.
+
+Der Koffer steht fast an der Tür.
+
+Ich brauche dringend Hilfe, sonst fliege ich raus.
+
+Der Rauswurf ist niedrig. Mama lächelt fast.
+
+Läuft! Mama ist heute entspannt.
+
+[excited] Miete bezahlt! Mama, ich hab es geschafft!

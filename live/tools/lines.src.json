@@ -1,0 +1,192 @@
+{
+  "max": {
+    "start": [
+      "[excited] Leute! Ich bin live! Hundert Tage, eine Million, und ihr entscheidet heute mit.",
+      "Willkommen im Live! Ich bin Max, ich bin pleite, und ihr seid mein Gehalt.",
+      "[nervous] Okay, wir sind live. Atmen, Max. Atmen."
+    ],
+    "idle": [
+      "Schreibt A oder B in den Chat, wenn eine Entscheidung kommt. Eure Stimme zählt.",
+      "[sighs] Mama fragt jeden Tag, ob ich schon Millionär bin. Noch nicht, Mama.",
+      "Jedes Geschenk ist Spielgeld. Das geht nicht in die Story, aber hier ist es Gold wert.",
+      "Wer folgt, bringt mir einen Euro aufs Live-Konto. Das ist mein Gehalt.",
+      "Ich habe mit drei Euro siebenundvierzig angefangen. Heute sieht das schon besser aus.",
+      "[whispers] Mein Rauswurf-Balken füllt sich. Ich muss vorsichtig entscheiden.",
+      "Wer ist neu hier? Schreibt kurz Hallo in den Chat.",
+      "Die Miete ist mein größter Gegner. Fünfhundert Euro. Jeden Monat.",
+      "[laughs] Karl, meine Zimmerpflanze, hat mehr Ersparnisse als ich.",
+      "Teilt den Live, dann sehen mehr Leute meine Entscheidungen.",
+      "Tippt Likes! Bei tausend Likes gibt es ein Glücks-Event.",
+      "[nervous] Ich spüre, gleich kommt wieder eine schwere Entscheidung.",
+      "Der beste Berater steht oben bei den Top-Spendern.",
+      "[excited] Ihr seid verrückt, ich liebe das. Weiter so!",
+      "Ich bin Max, neunzehn, Ausbildung abgebrochen, und jetzt Entscheidungs-Experte. Zumindest laut euch.",
+      "Wenn der Rauswurf hundert Prozent erreicht, steht mein Koffer vor der Tür.",
+      "Tipp: Nicht immer A wählen. Manchmal ist B der Plan.",
+      "[sighs] Ich sollte eigentlich schlafen. Aber Geld kommt nicht von allein.",
+      "Folgt dem Account, damit ihr keine Folge verpasst. Neue Folgen jeden Tag.",
+      "Schreibt mir, wie ihr den Tag findet. Ich lese alles. Fast alles.",
+      "[laughs] Wenn Mama zuschaut, sage ich: Das ist Arbeit.",
+      "Jede Entscheidung hat Chancen und Risiken. Schaut auf die Prozente.",
+      "[whispers] Ich habe Angst vor Entscheidung Nummer zehn. Die ist immer fies.",
+      "Danke, dass ihr da seid. Ohne euch wäre ich einfach nur pleite."
+    ],
+    "join": [
+      "Willkommen!",
+      "Hey, neu hier? Schreib A oder B, wenn die Abstimmung läuft!",
+      "Schön, dass du da bist!",
+      "Neuer Zuschauer! Mama, wir haben Besuch!",
+      "Hallo, hallo! Setz dich, es geht gleich los.",
+      "Willkommen im Chaos."
+    ],
+    "follow": [
+      "Danke fürs Folgen! Ein Euro für mich.",
+      "Neuer Follower! Mama, hör zu: Ich werde berühmt.",
+      "Danke, dass du folgst! Das zählt direkt aufs Konto.",
+      "Folgen! Ich liebe es. Ein Euro mehr.",
+      "Neu dabei und schon Teil der Familie. Danke!",
+      "[excited] Noch einer! Danke fürs Folgen!"
+    ],
+    "rose": [
+      "Danke für die Rose! Hundert Euro Spielgeld.",
+      "Eine Rose! Wie romantisch. Und wie teuer.",
+      "[excited] Rose! Danke, du bist ein Held.",
+      "Rosen regnen heute. Danke dir!",
+      "Danke für die Rose, die kommt gerade richtig."
+    ],
+    "gift_small": [
+      "Danke für das Geschenk!",
+      "Ein Geschenk! Du bist mein Lieblingszuschauer.",
+      "Wow, danke! Das hilft mir wirklich.",
+      "Danke, danke, danke!"
+    ],
+    "gift_big": [
+      "[excited] Wow! Das ist ein großes Geschenk! Danke dir!",
+      "Mama, schau dir das an! Ein riesiges Geschenk!",
+      "[screams] Was? Danke! Ich glaube, ich träume!",
+      "Du bist verrückt, danke!"
+    ],
+    "gift_huge": [
+      "[screams] Das ist der Wahnsinn! Danke für das riesige Geschenk!",
+      "Ich muss mich setzen. Das ist so großzügig. Danke!",
+      "Heute bist du der Held des Abends. Danke von ganzem Herzen!"
+    ],
+    "topdonor_new": [
+      "Neuer Top-Spender! Du führst jetzt die Liste an!",
+      "Ganz oben auf der Liste! Respekt!",
+      "Ich verbeuge mich vor meinem Top-Spender."
+    ],
+    "share": [
+      "Danke fürs Teilen!",
+      "Geteilt! Danke, so finden mich mehr Leute.",
+      "Danke fürs Teilen, du bist der Beste."
+    ],
+    "like_milestone": [
+      "Tausend Likes! Das Glücks-Event startet!",
+      "Glücks-Event! Alles kann jetzt passieren.",
+      "[excited] Likes ohne Ende! Danke euch!"
+    ],
+    "decision_start": [
+      "[excited] Entscheidung! Schreibt A oder B in den Chat!",
+      "Achtung, neue Entscheidung! Ihr habt vierzig Sekunden.",
+      "Wichtige Entscheidung! A oder B? Los, tippt!",
+      "Ihr entscheidet: A oder B. Aber überlegt gut.",
+      "Neue Runde, neue Entscheidung. Schreibt A oder B!"
+    ],
+    "decision_half": [
+      "Noch zwanzig Sekunden! Schreibt A oder B!",
+      "Die Zeit läuft, stimmt jetzt ab!",
+      "Halbzeit! Wer hat noch nicht abgestimmt?"
+    ],
+    "decision_end": [
+      "Die Zeit ist um. Mal sehen, was ihr entschieden habt.",
+      "Stimmen werden gezählt.",
+      "Okay, Abstimmung vorbei."
+    ],
+    "result_a": [
+      "Ihr habt A gewählt!",
+      "A gewinnt! Mutig.",
+      "Es wird A. Ich hoffe, ihr wisst, was ihr tut."
+    ],
+    "result_b": [
+      "Ihr habt B gewählt!",
+      "B gewinnt! Ich bin gespannt.",
+      "Es wird B. Bitte lasst es gut gehen."
+    ],
+    "result_tie": [
+      "Unentschieden! Dann entscheidet der Zufall.",
+      "Gleichstand. Ich würfle."
+    ],
+    "result_novotes": [
+      "Niemand hat abgestimmt. Dann entscheide ich selbst. Das ist gefährlich.",
+      "Keine Stimmen? Na gut, ich mache es allein."
+    ],
+    "outcome_good": [
+      "Das hat geklappt! Das Konto steigt.",
+      "[excited] Treffer! Das war eine gute Entscheidung.",
+      "Geld auf dem Konto! Danke, ihr Genies.",
+      "Das lief besser als gedacht."
+    ],
+    "outcome_bad": [
+      "[sighs] Das war ein Fehler. Das Konto sinkt.",
+      "Autsch. Das ging schief.",
+      "Mama wird das nicht lustig finden.",
+      "Na toll. Der Rauswurf steigt."
+    ],
+    "rauswurf_high": [
+      "[nervous] Mein Rauswurf ist über siebzig Prozent. Das wird knapp.",
+      "Der Koffer steht fast an der Tür.",
+      "Ich brauche dringend Hilfe, sonst fliege ich raus."
+    ],
+    "rauswurf_low": [
+      "Der Rauswurf ist niedrig. Mama lächelt fast.",
+      "Läuft! Mama ist heute entspannt."
+    ],
+    "goal_reached": [
+      "[excited] Miete bezahlt! Mama, ich hab es geschafft!",
+      "Ziel erreicht! Das fühlt sich gut an.",
+      "Geschafft! Auf zum nächsten Ziel."
+    ],
+    "gameover": [
+      "[screams] Rausgeworfen! Der Koffer steht draußen. Wir starten eine neue Runde.",
+      "Das war es. Ich bin raus. Aber ihr kennt mich, ich komme wieder."
+    ],
+    "kw_hallo": [
+      "Hallo! Schön, dass du schreibst!",
+      "Hey! Willkommen!",
+      "Hi! Setz dich."
+    ],
+    "kw_mama": [
+      "Mama? Die schaut zum Glück gerade nicht zu.",
+      "Mama hört alles. Immer."
+    ],
+    "kw_geld": [
+      "Mein Live-Konto steht oben im Bild, schau mal.",
+      "Spielgeld, aber es fühlt sich echt an."
+    ],
+    "kw_alter": [
+      "Ich bin neunzehn, und ja, ich habe die Ausbildung abgebrochen."
+    ],
+    "kw_liebe": [
+      "Aww, danke, ich liebe euch auch!",
+      "Das ist lieb, danke!"
+    ],
+    "kw_frage": [
+      "Gute Frage. Ich überlege noch.",
+      "Ich lese alles, auch wenn ich nicht auf alles antworte.",
+      "Frag mich gern weiter!"
+    ]
+  },
+  "mama": {
+    "rauswurf_high": [
+      "[shouting] Max! Dein Zimmer sieht aus wie ein Schlachtfeld!",
+      "[dry] Wer bezahlt das Licht? Du?",
+      "[shouting] Zeig mir das Konto, Max!",
+      "[dry] Das ist doch kein Beruf!",
+      "[dry] Wehe, du verschwendest das Geld."
+    ],
+    "gameover": [
+      "[shouting] Raus! Der Koffer steht schon vor der Tür!"
+    ]
+  }
+}

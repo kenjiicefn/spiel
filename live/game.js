@@ -1,0 +1,206 @@
+'use strict';
+// Spiellogik des Max-Live (reines Modul, ohne Netzwerk): Spielgeld, Rauswurf, Ziele, Entscheidungen A/B, Top-Spender.
+// Alles hier ist Spielgeld und geht NICHT in die Story der Serie.
+const { EventEmitter } = require('events');
+
+class Game extends EventEmitter {
+  constructor(cfg, decisions, rng = Math.random) {
+    super();
+    this.cfg = cfg;
+    this.decisions = decisions;
+    this.rng = rng;
+    this.record = cfg.startKonto;
+    this.donors = new Map();
+    this.feed = [];
+    this.likes = 0;
+    this.nextLikeEvent = cfg.likeEventEvery;
+    this.round = 0;
+    this.decisionNo = 0;
+    this.viewers = 0;
+    this.resetRound();
+  }
+
+  resetRound() {
+    this.round += 1;
+    this.konto = this.cfg.startKonto;
+    this.rauswurf = this.cfg.startRauswurf;
+    this.goalIndex = 0;
+    this.decision = null;
+    this.phase = 'pause';
+    this.phaseEndsAt = Date.now() + 8000;
+    this.lastDecisionIdx = -1;
+    this.emitState();
+  }
+
+  get goal() { return this.cfg.goals[Math.min(this.goalIndex, this.cfg.goals.length - 1)]; }
+
+  say(category, extra = {}) { this.emit('say', Object.assign({ category }, extra)); }
+  emitState() { this.emit('state', this.snapshot()); }
+
+  snapshot() {
+    const d = this.decision;
+    let votesA = 0, votesB = 0;
+    if (d) for (const v of Object.values(d.votes)) { if (v === 'A') votesA++; else votesB++; }
+    return {
+      round: this.round, record: Math.round(this.record), konto: Math.round(this.konto * 100) / 100,
+      rauswurf: Math.round(this.rauswurf), goal: this.goal, likes: this.likes,
+      likeEvent: { at: this.nextLikeEvent, every: this.cfg.likeEventEvery }, viewers: this.viewers,
+      topDonors: this.topDonors(3), feed: this.feed.slice(-4),
+      phase: this.phase, phaseEndsAt: this.phaseEndsAt,
+      decision: d ? { no: d.no, title: d.title, a: d.a, b: d.b, votesA, votesB, result: d.result || null } : null,
+      voters: d ? d.recent.slice(-5) : []
+    };
+  }
+
+  topDonors(n) {
+    return [...this.donors.values()].sort((x, y) => y.total - x.total).slice(0, n).map(x => ({ name: x.name, total: Math.round(x.total) }));
+  }
+
+  // ---------- Geld ----------
+  addMoney(amount, label, user) {
+    this.konto += amount;
+    if (user) {
+      const prevTop = this.topDonors(1)[0];
+      const rec = this.donors.get(user.id) || { name: user.name, total: 0 };
+      rec.name = user.name; rec.total += Math.max(amount, 0);
+      this.donors.set(user.id, rec);
+      const top = this.topDonors(1)[0];
+      if (top && top.name === user.name && (!prevTop || prevTop.name !== user.name) && rec.total >= 200) {
+        this.say('topdonor_new', { user: user.name, priority: 4, mood: 'joy' });
+      }
+    }
+    if (label) { this.feed.push({ label, amount: Math.round(amount), at: Date.now() }); if (this.feed.length > 20) this.feed.shift(); }
+    if (this.konto > this.record) this.record = this.konto;
+    this.checkGoal();
+    this.emitState();
+  }
+
+  checkGoal() {
+    while (this.goalIndex < this.cfg.goals.length - 1 && this.konto >= this.goal.cost) {
+      const g = this.goal;
+      this.konto -= g.cost;
+      this.rauswurf = clamp(this.rauswurf + (g.rauswurfDelta || 0), 0, 100);
+      this.goalIndex += 1;
+      this.say('goal_reached', { priority: 5, mood: 'joy' });
+    }
+  }
+
+  gift(user, name, diamonds, repeat = 1) {
+    const total = Math.max(1, diamonds) * Math.max(1, repeat);
+    const euro = total * this.cfg.euroPerDiamond;
+    const isRose = /rose|rosa/i.test(name || '');
+    let cat = total >= 300 ? 'gift_huge' : total >= 30 ? 'gift_big' : isRose ? 'rose' : 'gift_small';
+    this.rauswurf = clamp(this.rauswurf - Math.min(5, Math.ceil(total / 20)), 0, 100);
+    this.addMoney(euro, `${user.name}: ${repeat}× ${name || 'Geschenk'}`, user);
+    this.say(cat, { user: user.name, priority: 4, mood: 'joy', key: 'gift:' + user.id });
+  }
+
+  follow(user) { this.addMoney(this.cfg.followEuro, `${user.name}: Folgen`, null); this.say('follow', { user: user.name, priority: 3, mood: 'joy', key: 'follow:' + user.id }); }
+  share(user) { this.addMoney(this.cfg.shareEuro, `${user.name}: Teilen`, null); this.say('share', { user: user.name, priority: 3, mood: 'joy', key: 'share:' + user.id }); }
+  join(user) { this.say('join', { user: user.name, priority: 2, mood: 'idle', key: 'join', coalesceMs: 8000 }); }
+
+  like(count, total) {
+    this.likes = Math.max(this.likes, total || this.likes + count);
+    if (this.likes >= this.nextLikeEvent) {
+      this.nextLikeEvent += this.cfg.likeEventEvery;
+      this.addMoney(this.cfg.likeEventBonus, 'Glücks-Event: +' + this.cfg.likeEventBonus + ' €', null);
+      this.say('like_milestone', { priority: 4, mood: 'joy' });
+    } else this.emitState();
+  }
+
+  // ---------- Entscheidungen ----------
+  startDecision() {
+    let idx;
+    do { idx = Math.floor(this.rng() * this.decisions.length); } while (this.decisions.length > 1 && idx === this.lastDecisionIdx);
+    this.lastDecisionIdx = idx;
+    const d = this.decisions[idx];
+    this.decisionNo += 1;
+    this.decision = { no: this.decisionNo, title: d.title, a: Object.assign({}, d.a), b: Object.assign({}, d.b), votes: {}, recent: [], result: null };
+    this.phase = 'announce';
+    this.phaseEndsAt = Date.now() + this.cfg.decision.announceSec * 1000;
+    this.say('decision_start', { priority: 6, mood: 'think', fixedKeep: true });
+    this.emitState();
+  }
+
+  vote(user, choice) {
+    const d = this.decision;
+    if (!d || (this.phase !== 'vote' && this.phase !== 'announce')) return false;
+    const c = String(choice).toUpperCase();
+    if (c !== 'A' && c !== 'B') return false;
+    d.votes[user.id] = c;
+    d.recent = d.recent.filter(v => v.id !== user.id);
+    d.recent.push({ id: user.id, name: user.name, choice: c });
+    this.emitState();
+    return true;
+  }
+
+  // Chat-Text -> Stimme (A, B, "a)", "Option B" ...)
+  parseVote(text) {
+    const t = String(text || '').trim().toUpperCase();
+    const m = t.match(/^(?:OPTION\s*)?([AB])(?:[\s).!:,-]*)$/);
+    return m ? m[1] : null;
+  }
+
+  resolveDecision() {
+    const d = this.decision;
+    let a = 0, b = 0;
+    for (const v of Object.values(d.votes)) { if (v === 'A') a++; else b++; }
+    let pick, how;
+    if (a + b === 0) { pick = this.rng() < 0.5 ? 'A' : 'B'; how = 'novotes'; }
+    else if (a === b) { pick = this.rng() < 0.5 ? 'A' : 'B'; how = 'tie'; }
+    else { pick = a > b ? 'A' : 'B'; how = 'vote'; }
+    const opt = pick === 'A' ? d.a : d.b;
+    const base = Math.max(this.konto, 200);
+    const win = this.rng() * 100 < opt.chance;
+    let money = 0, rw = 0;
+    if (win) { money = Math.round(opt.gain > 0 ? opt.gain : 0); rw = opt.rauswurf < 0 ? opt.rauswurf : Math.round(opt.rauswurf / 2); }
+    else { money = -Math.round(opt.loss); rw = Math.abs(opt.rauswurf) + 6; }
+    if (win && opt.rauswurf > 0 && opt.chance === 100) rw = opt.rauswurf;
+    void base;
+    d.result = { pick, how, win, money, rw, votesA: a, votesB: b };
+    this.konto = Math.max(0, this.konto + money);
+    this.rauswurf = clamp(this.rauswurf + rw, 0, 100);
+    if (this.konto > this.record) this.record = this.konto;
+    if (money !== 0) this.feed.push({ label: 'Entscheidung ' + pick + (win ? ' ✓' : ' ✗'), amount: money, at: Date.now() });
+    this.phase = 'result';
+    this.phaseEndsAt = Date.now() + this.cfg.decision.resultSec * 1000;
+    this.say(how === 'novotes' ? 'result_novotes' : how === 'tie' ? 'result_tie' : pick === 'A' ? 'result_a' : 'result_b', { priority: 6, mood: 'think', fixedKeep: true });
+    this.say(win ? 'outcome_good' : 'outcome_bad', { priority: 6, mood: win ? 'joy' : 'worry', fixedKeep: true });
+    this.checkGoal();
+    if (this.rauswurf >= 100) { this.gameOver(); return; }
+    if (this.rauswurf >= this.cfg.rauswurfHigh) { this.say('rauswurf_high', { priority: 5, mood: 'worry', who: this.rng() < 0.4 ? 'mama' : 'max' }); }
+    else if (this.rauswurf <= this.cfg.rauswurfLow) { this.say('rauswurf_low', { priority: 3, mood: 'joy' }); }
+    this.emitState();
+  }
+
+  gameOver() {
+    this.say('gameover', { priority: 7, mood: 'scream', who: this.rng() < 0.5 ? 'mama' : 'max', fixedKeep: true });
+    this.phase = 'gameover';
+    this.phaseEndsAt = Date.now() + 9000;
+    this.emitState();
+  }
+
+  // Zustandsmaschine, wird jede Sekunde aufgerufen
+  tick(now = Date.now()) {
+    if (now < this.phaseEndsAt) { this.maybeHalf(now); return; }
+    switch (this.phase) {
+      case 'pause': this.startDecision(); break;
+      case 'announce': this.phase = 'vote'; this.phaseEndsAt = now + this.cfg.decision.voteSec * 1000; this.halfSaid = false; this.emitState(); break;
+      case 'vote': this.say('decision_end', { priority: 6, mood: 'think', fixedKeep: true }); this.resolveDecision(); break;
+      case 'result': this.decision = null; this.phase = 'pause'; this.phaseEndsAt = now + this.cfg.decision.pauseSec * 1000; this.emitState(); break;
+      case 'gameover': this.resetRound(); break;
+      default: this.phase = 'pause'; this.phaseEndsAt = now + 5000;
+    }
+  }
+
+  maybeHalf(now) {
+    if (this.phase === 'vote' && !this.halfSaid && this.phaseEndsAt - now <= (this.cfg.decision.voteSec * 1000) / 2) {
+      this.halfSaid = true;
+      this.say('decision_half', { priority: 5, mood: 'think' });
+    }
+  }
+}
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+module.exports = { Game };
