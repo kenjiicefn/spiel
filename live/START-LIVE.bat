@@ -1,0 +1,10 @@
+@echo off
+cd /d "%~dp0"
+where node >nul 2>nul || (echo Node.js fehlt. Bitte von https://nodejs.org installieren ^(LTS^) und noch mal starten. & pause & exit /b)
+if not exist node_modules (echo Erster Start: installiere... & call npm install)
+echo.
+echo Max LIVE startet. OBS: Browser-Quelle http://localhost:3000/overlay.html  1080x1920
+echo Fenster offen lassen. Beenden mit STRG+C.
+start "" http://localhost:3000/overlay.html
+node server.js
+pause

@@ -35,3 +35,7 @@ Manuell auslösen: http://localhost:3000/api/test?type=gift (auch follow, share,
 - Max' Stimme ist KI-erzeugt: in TikTok "KI-generierter Inhalt" kennzeichnen.
 - Es werden keine neuen Sätze live generiert; nur die Clips in `public/clips` werden abgespielt (keine laufenden Kosten).
 - Neue Sätze: `tools/lines.src.json` ergänzen, aufnehmen, `tools/build_bank.py` laufen lassen.
+
+## Schnellstart (Windows)
+- `START-TEST.bat` doppelklicken: Simulation ohne TikTok (zum Ausprobieren).
+- `START-LIVE.bat` doppelklicken: echt, mit TikTok (vorher live gehen). Öffnet das Overlay im Browser, beim ersten Mal wird `npm install` automatisch ausgeführt.
