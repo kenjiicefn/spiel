@@ -8,7 +8,7 @@
   "shareEuro": 10,
   "likeEventEvery": 1000,
   "likeEventBonus": 500,
-  "decision": { "announceSec": 6, "voteSec": 40, "resultSec": 12, "pauseSec": 14 },
+  "decision": { "announceSec": 6, "voteSec": 35, "resultSec": 12, "pauseSec": 5 },
   "idleEverySec": [20, 34],
   "goals": [
     { "name": "Miete bezahlen", "cost": 500, "rauswurfDelta": -15 },

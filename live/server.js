@@ -36,7 +36,9 @@ wss.on('connection', ws => {
 
 const handlers = {
   chat(user, text) {
+    game.chatCount += 1;
     const v = game.parseVote(text);
+    log('Chat:', user.name + ':', String(text).slice(0, 60), v ? '-> Stimme ' + v : '');
     if (v) { game.vote(user, v); return; }
     speech.chat(user, text);
     broadcast({ type: 'chat', user: user.name, text: String(text).slice(0, 80) });
@@ -66,6 +68,6 @@ setInterval(() => { game.tick(); speech.tick(); broadcast({ type: 'state', state
 const port = process.env.PORT || cfg.port;
 server.listen(port, () => {
   log(`Max LIVE läuft: Overlay http://localhost:${port}/overlay.html  (OBS: Browserquelle 1080x1920)`);
-  if (SIM) { log('SIMULATOR aktiv (gefälschte Zuschauer, kein TikTok)'); require('./sim').startSim(handlers); }
-  else require('./tiktok').connectTikTok(cfg, handlers, log);
+  if (SIM) { game.conn = 'sim'; log('SIMULATOR aktiv (gefälschte Zuschauer, kein TikTok)'); require('./sim').startSim(handlers); }
+  else require('./tiktok').connectTikTok(cfg, handlers, (...a) => { log(...a); const m = a.join(' '); if (/verbunden mit/.test(m)) game.conn = 'live'; else if (/getrennt|fehlgeschlagen/.test(m)) game.conn = 'wait'; });
 });

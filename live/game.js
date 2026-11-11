@@ -17,6 +17,9 @@ class Game extends EventEmitter {
     this.round = 0;
     this.decisionNo = 0;
     this.viewers = 0;
+    this.pending = {};           // Stimmen, die vor Beginn der naechsten Entscheidung kommen
+    this.conn = 'wait';          // wait | live | sim
+    this.chatCount = 0;
     this.resetRound();
   }
 
@@ -42,7 +45,7 @@ class Game extends EventEmitter {
     let votesA = 0, votesB = 0;
     if (d) for (const v of Object.values(d.votes)) { if (v === 'A') votesA++; else votesB++; }
     return {
-      round: this.round, record: Math.round(this.record), konto: Math.round(this.konto * 100) / 100,
+      conn: this.conn, chatCount: this.chatCount, viewers: this.viewers, round: this.round, record: Math.round(this.record), konto: Math.round(this.konto * 100) / 100,
       rauswurf: Math.round(this.rauswurf), goal: this.goal, likes: this.likes,
       likeEvent: { at: this.nextLikeEvent, every: this.cfg.likeEventEvery }, viewers: this.viewers,
       topDonors: this.topDonors(3), feed: this.feed.slice(-4),
@@ -118,6 +121,8 @@ class Game extends EventEmitter {
     const d = this.decisions[idx];
     this.decisionNo += 1;
     this.decision = { no: this.decisionNo, title: d.title, a: Object.assign({}, d.a), b: Object.assign({}, d.b), votes: {}, recent: [], result: null };
+    for (const [id, p] of Object.entries(this.pending)) { this.decision.votes[id] = p.choice; this.decision.recent.push({ id, name: p.name, choice: p.choice }); }
+    this.pending = {};
     this.phase = 'announce';
     this.phaseEndsAt = Date.now() + this.cfg.decision.announceSec * 1000;
     this.say('decision_start', { priority: 6, mood: 'think', fixedKeep: true });
@@ -126,9 +131,13 @@ class Game extends EventEmitter {
 
   vote(user, choice) {
     const d = this.decision;
-    if (!d || (this.phase !== 'vote' && this.phase !== 'announce')) return false;
     const c = String(choice).toUpperCase();
     if (c !== 'A' && c !== 'B') return false;
+    if (!d || (this.phase !== 'vote' && this.phase !== 'announce')) {   // Pause/Ergebnis: Stimme gilt fuer die naechste Entscheidung
+      if (this.phase === 'gameover') return false;
+      this.pending[user.id] = { name: user.name, choice: c };
+      return true;
+    }
     d.votes[user.id] = c;
     d.recent = d.recent.filter(v => v.id !== user.id);
     d.recent.push({ id: user.id, name: user.name, choice: c });
@@ -138,9 +147,11 @@ class Game extends EventEmitter {
 
   // Chat-Text -> Stimme (A, B, "a)", "Option B" ...)
   parseVote(text) {
-    const t = String(text || '').trim().toUpperCase();
-    const m = t.match(/^(?:OPTION\s*)?([AB])(?:[\s).!:,-]*)$/);
-    return m ? m[1] : null;
+    let t = String(text || '').trim().toUpperCase().replace('\u{1F170}\uFE0F', 'A').replace('\u{1F170}', 'A').replace('\u{1F171}\uFE0F', 'B').replace('\u{1F171}', 'B');
+    if (t.length > 24) return null;
+    const m = t.match(/^(?:(?:OPTION|ICH|WÄHLE|WAEHLE|NEHME|VOTE|TEAM|ANTWORT|NR|NUMMER|FÜR|FUER)\W*)*([AB12])(?:\W+\1)*\W*$/u);
+    if (!m) return null;
+    return m[1] === '1' ? 'A' : m[1] === '2' ? 'B' : m[1];
   }
 
   resolveDecision() {

@@ -52,3 +52,14 @@ const h = new Game(cfg, decisions, rng); h.phaseEndsAt = 0;
 const seen = []; for (let i = 0; i < 6; i++) { h.phaseEndsAt = 0; h.tick(Date.now()); seen.push(h.phase); }
 assert.deepStrictEqual(seen.slice(0, 5), ['announce', 'vote', 'result', 'pause', 'announce']);
 console.log('Spiellogik: alle Tests bestanden');
+
+// Stimmen in der Pause zaehlen fuer die naechste Entscheidung; Chat-Formen
+{
+  const { Game: G } = require('../game.js'); const cfg2 = require('../config.json'); const dec2 = require('../decisions.json');
+  const g2 = new G(cfg2, dec2); g2.phase = 'pause'; g2.decision = null;
+  assert.ok(g2.vote({ id: 'p1', name: 'P1' }, 'B'));
+  g2.startDecision();
+  assert.strictEqual(g2.snapshot().decision.votesB, 1);
+  for (const [t, r] of [['A', 'A'], ['b', 'B'], ['B!', 'B'], ['Option a', 'A'], ['ich wähle b', 'B'], ['🅰️', 'A'], ['1', 'A'], ['2', 'B'], ['AAA', null], ['hallo', null], ['a b', null]]) assert.strictEqual(g2.parseVote(t), r, t);
+}
+console.log('Pausen-Stimmen und Chat-Formen: ok');
