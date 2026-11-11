@@ -1,9 +1,54 @@
 {
   "account": "streameroderobdachlos",
-  "regeln": {"like": 1, "kommentar": 2, "teilen": 5, "follower": 10},
-  "start": {"konto": 47.5, "ziel": 2000000, "tage": 100, "kaution": 900, "miete": 450},
-  "tage": {
-    "1": {"url": "", "likes": 0, "kommentare": 0, "teilen": 0, "follower_neu": 0, "spende": {"name": "", "text": "", "betrag": 0}}
+  "regeln": {
+    "like": 1,
+    "kommentar": 2,
+    "teilen": 5,
+    "follower": 10
   },
-  "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag"
+  "start": {
+    "konto": 47.5,
+    "ziel": 2000000,
+    "tage": 100,
+    "kaution": 900,
+    "miete": 450
+  },
+  "tage": {
+    "1": {
+      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7706583225732287776",
+      "aufrufe": 900,
+      "likes": 65,
+      "kommentare": 20,
+      "teilen": 144,
+      "follower_neu": 22,
+      "abrechnung": {
+        "likes": 65,
+        "kommentare": 40,
+        "teilen": 720,
+        "follower": 220,
+        "summe": 1045
+      },
+      "abstimmung": {
+        "A": 5,
+        "B": 0,
+        "gezaehlt": "5 von 11 abgerufenen Kommentaren (TikTok meldet 20)",
+        "ergebnis": "A (12 Stunden streamen)"
+      },
+      "spenden_kandidaten": [
+        {
+          "name": "sawio862",
+          "text": "ich Spende 100 subs",
+          "likes": 6
+        },
+        {
+          "name": "user964455198",
+          "text": "Ich spende 7€ pro view",
+          "likes": 0
+        }
+      ],
+      "stand": "2026-11-11 per Apify-Task streamerobdachlos"
+    }
+  },
+  "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
+  "followers_total": 22
 }
