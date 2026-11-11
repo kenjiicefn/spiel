@@ -210,7 +210,7 @@ def main(tag, variant, do_render=True):
     d = os.path.join(ROOT, f"tag-{tag:02d}", "audio")
     if variant not in ("A", "B"):
         d = os.path.join(d, variant)            # z.B. tag-04/audio/T2/ (Teil 2)
-    suf = f"-{variant}" if tag > 1 else ""
+    suf = f"-{variant}" if tag != 1 else ""
     align = json.load(open(os.path.join(d, f"align{suf}.json"), encoding="utf-8"))
     ep = timeline.build(tag, variant)
     # Zeilen pro Sprecher in Videoreihenfolge

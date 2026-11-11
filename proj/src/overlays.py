@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Einblendungen (Karten, Chat, Umfrage, A/B-Card ...)."""
 import math
-from PIL import Image
+from PIL import Image, ImageChops
 from gfx import *
 
 _c = {}
@@ -415,6 +415,143 @@ def door_mama(shake):
     return cached(("door",), mk)
 
 
+# ------------------------------------------------------------ Rollen-Karte (Raster mit Icon, Name, Einzeiler)
+def _paste_c(c, img, cx, cy, w, h):
+    """PIL-Bild (RGBA) skaliert in den Cv einsetzen (Koordinaten in Cv-Einheiten)."""
+    im = img.resize((int(w * c.S), int(h * c.S)), Image.LANCZOS)
+    c.im.alpha_composite(im, (int((cx - w / 2) * c.S), int((cy - h / 2) * c.S)))
+
+
+def _circle_clip(c, cx, cy, R):
+    """Alles ausserhalb des Kreises (cx,cy,R) transparent machen (nach dem Zeichnen des Icons aufrufen)."""
+    S = c.S
+    m = Image.new("L", c.im.size, 0)
+    from PIL import ImageDraw as _ID
+    _ID.Draw(m).ellipse([(cx - R) * S, (cy - R) * S, (cx + R) * S, (cy + R) * S], fill=255)
+    a = ImageChops.multiply(c.im.getchannel("A"), m)
+    c.im.putalpha(a)
+
+
+def _icon(kind, R=84):
+    """Rund geschnittenes Icon (eigene Zeichenflaeche), Rueckgabe: RGBA-Bild (2R+14 Pixel)."""
+    c = Cv(2 * R + 14, 2 * R + 14)
+    cx = cy = R + 7
+    SK, SKD = (246, 201, 165), (226, 172, 136)
+    DK = (14, 8, 30, 255)
+    bgc = {"max": (108, 75, 208), "mama": (150, 40, 80), "brandt": (40, 70, 130), "harry": (30, 22, 48), "leit": (30, 110, 120),
+           "hakan": (140, 96, 50), "oma": (150, 90, 160), "marvin": (30, 120, 90), "dieter": (120, 80, 50), "karl": (70, 150, 90),
+           "spender": (110, 70, 150)}[kind]
+    c.ell(cx, cy, R, R, bgc + (255,), ow=7)
+    if kind == "max":
+        sp = sprite("idle", "joy", None, False, None)
+        _paste_c(c, sp.crop((150, 8, 550, 408)), cx, cy + 6, 2 * R * 1.12, 2 * R * 1.12)
+    elif kind == "mama":
+        _paste_c(c, door_mama(0).crop((40, 150, 400, 610)), cx, cy + 6, 2 * R * 1.0, 2 * R * 1.28)
+    elif kind == "brandt":
+        c.rect(cx - 62, cy + 40, cx + 62, cy + R, (30, 44, 90, 255), r=10)
+        c.ell(cx, cy + 6, 44, 50, SK + (255,), ow=5)
+        c.rect(cx - 52, cy - 46, cx + 52, cy - 14, (22, 30, 70, 255), r=8, ow=5)
+        c.rect(cx - 64, cy - 20, cx + 64, cy - 8, (14, 18, 44, 255), r=5, ow=4)
+        c.ell(cx, cy - 31, 10, 10, GOLD + (255,), ow=3)
+        c.line([(cx - 28, cy - 2), (cx - 10, cy - 2)], 6, DK); c.line([(cx + 10, cy - 2), (cx + 28, cy - 2)], 6, DK)
+        c.rect(cx - 24, cy + 26, cx + 24, cy + 36, (60, 36, 26, 255), r=5)
+        c.line([(cx - 16, cy + 46), (cx + 16, cy + 46)], 5, DK)
+    elif kind == "harry":
+        c.ell(cx, cy + 8, 62, 70, (46, 40, 70, 255), ow=6)
+        c.ell(cx, cy + 14, 40, 46, (6, 4, 12, 255))
+        c.ell(cx - 16, cy + 6, 9, 6, (255, 60, 60, 255)); c.ell(cx + 16, cy + 6, 9, 6, (255, 60, 60, 255))
+        c.ell(cx + 38, cy + 46, 22, 22, (247, 147, 26, 255), ow=5); c.text((cx + 38, cy + 48), "B", 28, WHITE)
+    elif kind == "leit":
+        c.ell(cx, cy + 62, 58, 36, (240, 240, 245, 255), ow=5)
+        c.ell(cx, cy + 6, 42, 48, SK + (255,), ow=5)
+        c.ell(cx, cy - 22, 46, 26, (120, 70, 40, 255), ow=5)
+        c.arc((cx - 56, cy - 62, cx + 56, cy + 40), 180, 360, 8, DK)
+        c.ell(cx - 54, cy + 6, 11, 17, DK); c.ell(cx + 54, cy + 6, 11, 17, DK)
+        c.line([(cx + 54, cy + 14), (cx + 40, cy + 40)], 6, DK)
+        c.ell(cx - 16, cy + 6, 5, 6, DK); c.ell(cx + 16, cy + 6, 5, 6, DK)
+        c.line([(cx - 14, cy + 28), (cx + 14, cy + 28)], 5, DK)
+    elif kind == "hakan":
+        c.ell(cx, cy + 66, 62, 40, (60, 50, 70, 255), ow=5)
+        c.ell(cx, cy + 4, 46, 52, SK + (255,), ow=5)
+        c.ell(cx, cy - 36, 30, 10, SKD + (255,))
+        c.line([(cx - 28, cy - 12), (cx - 10, cy - 18)], 7, DK); c.line([(cx + 10, cy - 18), (cx + 28, cy - 12)], 7, DK)
+        c.ell(cx - 17, cy - 2, 5, 6, DK); c.ell(cx + 17, cy - 2, 5, 6, DK)
+        c.ell(cx + 17, cy - 2, 17, 17, None, ow=4, oc=GOLD)
+        c.poly([(cx - 36, cy + 22), (cx, cy + 14), (cx + 36, cy + 22), (cx + 28, cy + 36), (cx, cy + 28), (cx - 28, cy + 36)], DK)
+    elif kind == "oma":
+        c.ell(cx, cy - 56, 26, 22, (225, 225, 232, 255), ow=5)
+        c.ell(cx, cy + 66, 62, 40, (240, 170, 200, 255), ow=5)
+        c.ell(cx, cy + 4, 46, 52, SK + (255,), ow=5)
+        c.ell(cx, cy - 30, 48, 28, (225, 225, 232, 255), ow=5)
+        c.ell(cx - 18, cy + 2, 14, 14, WHITE + (255,), ow=4); c.ell(cx + 18, cy + 2, 14, 14, WHITE + (255,), ow=4)
+        c.ell(cx - 18, cy + 2, 4, 5, DK); c.ell(cx + 18, cy + 2, 4, 5, DK)
+        c.line([(cx - 4, cy + 2), (cx + 4, cy + 2)], 4, DK)
+        c.ell(cx - 30, cy + 22, 8, 6, (255, 140, 150, 255)); c.ell(cx + 30, cy + 22, 8, 6, (255, 140, 150, 255))
+        c.arc((cx - 16, cy + 16, cx + 16, cy + 42), 20, 160, 5, DK)
+    elif kind == "marvin":
+        c.poly([(cx - 62, cy + R), (cx - 40, cy + 44), (cx + 40, cy + 44), (cx + 62, cy + R)], (30, 30, 50, 255), ow=5)
+        c.poly([(cx - 20, cy + 44), (cx, cy + 74), (cx + 20, cy + 44)], WHITE + (255,), ow=4)
+        c.poly([(cx - 7, cy + 56), (cx + 7, cy + 56), (cx + 10, cy + R), (cx - 10, cy + R)], GOLD + (255,), ow=3)
+        c.ell(cx, cy + 4, 44, 50, SK + (255,), ow=5)
+        c.ell(cx, cy - 34, 46, 22, (40, 24, 18, 255), ow=5)
+        c.rect(cx - 40, cy - 12, cx + 40, cy + 6, DK, r=6)
+        c.rect(cx - 22, cy + 18, cx + 22, cy + 34, WHITE + (255,), r=7, ow=4)
+    elif kind == "dieter":
+        c.ell(cx, cy + 66, 62, 40, (90, 100, 60, 255), ow=5)
+        c.ell(cx, cy + 4, 44, 50, SK + (255,), ow=5)
+        c.ell(cx + 4, cy + 8, 10, 16, SKD + (255,), ow=4)
+        c.poly([(cx - 48, cy - 22), (cx + 48, cy - 22), (cx + 40, cy - 52), (cx - 40, cy - 52)], (150, 100, 60, 255), ow=5)
+        c.rect(cx - 60, cy - 26, cx + 20, cy - 16, (120, 78, 44, 255), r=5, ow=4)
+        c.ell(cx - 16, cy - 4, 5, 6, DK); c.ell(cx + 18, cy - 4, 5, 6, DK)
+        c.line([(cx - 14, cy + 28), (cx + 12, cy + 24)], 5, DK)
+        c.rect(cx - 30, cy + 44, cx + 30, cy + 70, WHITE + (255,), r=8, ow=4)
+        c.text((cx, cy + 58), "12 €", 20, OUT)
+    elif kind == "karl":
+        c.poly([(cx - 46, cy + 8), (cx + 46, cy + 8), (cx + 34, cy + R - 4), (cx - 34, cy + R - 4)], (200, 110, 70, 255), ow=5)
+        c.rect(cx - 52, cy - 2, cx + 52, cy + 16, (220, 130, 86, 255), r=6, ow=5)
+        for (dx, dy, rx, ry) in ((-34, -34, 22, 40), (0, -50, 20, 44), (34, -34, 22, 40)):
+            c.ell(cx + dx, cy + dy, rx, ry, (60, 190, 90, 255), ow=5)
+        c.ell(cx - 14, cy + 34, 6, 7, WHITE + (255,), ow=3); c.ell(cx + 14, cy + 34, 6, 7, WHITE + (255,), ow=3)
+        c.ell(cx - 14, cy + 35, 3, 3, DK); c.ell(cx + 14, cy + 35, 3, 3, DK)
+        c.arc((cx - 12, cy + 38, cx + 12, cy + 58), 20, 160, 4, DK)
+    elif kind == "spender":
+        c.ell(cx - 8, cy + 4, 46, 46, GOLD + (255,), ow=6)
+        c.text((cx - 8, cy + 6), "€", 60, OUT)
+        c.ell(cx + 30, cy - 44, 14, 13, (255, 70, 110, 255)); c.ell(cx + 52, cy - 44, 14, 13, (255, 70, 110, 255))
+        c.poly([(cx + 18, cy - 38), (cx + 64, cy - 38), (cx + 41, cy - 14)], (255, 70, 110, 255))
+    _circle_clip(c, cx, cy, R)
+    c.ell(cx, cy, R, R, None, ow=7)
+    return c.out()
+
+
+def card_cast(o, n, act):
+    """n = Anzahl sichtbarer Kacheln, act = aktive (hervorgehobene) Kachel."""
+    items = o["items"]
+    TW, TH, G = 460, 300, 20
+    rows = (len(items) + 1) // 2
+
+    def mk():
+        c = Cv(980, 100 + rows * (TH + G) + 10)
+        c.rect(10, 10, 970, c.h - 10, (20, 14, 52, 250), r=46, ow=11, oc=GOLD)
+        c.text((490, 62), o.get("title", "DIE BESETZUNG"), 52, GOLD, ow=5)
+        for i, it in enumerate(items[:n]):
+            r_, k_ = divmod(i, 2)
+            last_alone = (i == len(items) - 1 and len(items) % 2 == 1)
+            x0 = 260 + 0 if last_alone else 30 + k_ * (TW + G)
+            x0 = 260 if last_alone else x0
+            y0 = 100 + r_ * (TH + G)
+            on = (i == act)
+            col = it.get("col", GOLD)
+            c.rect(x0, y0, x0 + TW, y0 + TH, (66, 52, 128, 255) if on else (40, 32, 82, 255), r=32, ow=9 if on else 7,
+                   oc=col if on else OUT)
+            ic = _icon(it["icon"], 78)
+            c.im.alpha_composite(ic.resize((ic.width * c.S, ic.height * c.S), Image.LANCZOS), (int((x0 + TW / 2 - ic.width / 2) * c.S), int((y0 + 98 - ic.height / 2) * c.S)))
+            c.text((x0 + TW / 2, y0 + 207), it["name"], 36 if len(it["name"]) < 14 else 30, WHITE if on else (200, 192, 230), ow=5)
+            c.text((x0 + TW / 2, y0 + 258), it["sub"], 22 if len(it["sub"]) > 19 else 25, col if on else (160, 150, 200), ow=4)
+        return c.out()
+    return cached(("cast", id(o), n, act), mk)
+
+
 def pasteo(base, img, cx, cy, scale=1.0, alpha=1.0, angle=0):
     if scale <= 0.01 or alpha <= 0.01:
         return
@@ -527,5 +664,10 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
     elif k == "mama_door":
         sh = 6 * math.sin(lt * 40) if ctx.get("mama_talking") else 0
         pasteo(base, door_mama(0), 860 + sh, 960, pop, 1.0)
+    elif k == "cast":
+        n_r = sum(1 for tt in o["at"] if lt >= tt)
+        if n_r >= 1:
+            im = card_cast(o, n_r, n_r - 1)
+            pasteo(base, im, 540, 330 + im.height / 2 + 40, 1.0 if n_r > 1 else pop, fade)
     elif k == "slam":
         pass

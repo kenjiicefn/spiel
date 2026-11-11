@@ -473,6 +473,10 @@ def events(ep):
                 ev.append((t, "whoosh", 0.9))
                 for x in o.get("at", [o.get("t", 0) + 0.35, o.get("t", 0) + 0.9]):
                     ev.append((t0 + x if "at" in o else t0 + x, "coin", 1.0))
+            elif k == "cast":
+                ev.append((t, "whoosh", 0.8))
+                for x in o["at"]:
+                    ev.append((t0 + x, "pop", 0.9))
             elif k == "btc":
                 ev.append((t, "whoosh", 0.9))
                 snd = ["bloop", "kaching", "alert"]

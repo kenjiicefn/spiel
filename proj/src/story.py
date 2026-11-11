@@ -6,6 +6,7 @@ Zeilenformat: (wer, gesprochener Text mit ElevenLabs-Tags, Untertitel mit *Highl
 """
 
 SERIES = "OBDACHLOS ODER MILLIONÄR?"
+GOLD_, PINK_, CYAN_, RED_, GREEN_ = (255, 200, 46), (255, 105, 160), (110, 220, 255), (255, 77, 77), (61, 220, 132)
 
 # Stimmen: wer -> (Datei-Kuerzel, Beschreibung)
 VOICES = {
@@ -1179,8 +1180,104 @@ def tag6(variant="A"):
     }
 
 
+# ----------------------------------------------------------------- "START HIER" (Tag 0, Variante S)
+def tag0(variant="S"):
+    """Einsteiger-Video: Hook, Regeln, Rueckblick Tag 1-6 (Teaser-Niveau, keine Spoiler, keine aktuellen Zahlen), Rollen, Aufruf."""
+    T = {1: (1, "A", "tag-01/audio/timing.json"), 2: (2, "A", "tag-02/audio/timing-A.json"), 3: (3, "A", "tag-03/audio/timing-A.json"),
+         4: (4, "B", "tag-04/audio/timing-B.json"), 42: (4, "T2c", "tag-04/audio/T2c/timing-T2c.json"),
+         5: (5, "A", "tag-05/audio/timing-A.json"), 6: (6, "A", "tag-06/audio/timing-A.json")}
+    clip = lambda k, ss, dur=2.8: dict(rt=T[k], ss=ss, dur=dur)
+    D = dict(pose="armsup", face="joy", y=1230, scale=0.55)
+    R = lambda i, head, clips, lines, **kw: dict(id=f"s0r{i}", bg="dark", nohud=True, char=None, hold=1.5, head=head, clips=clips, lines=lines, **kw)
+    main = [dict(icon="max", name="MAX", sub="HAT 100 TAGE", col=GOLD_), dict(icon="mama", name="MAMA", sub="HAT DIE SCHLÜSSEL", col=PINK_),
+            dict(icon="brandt", name="BRANDT", sub="HAUPTKOMMISSAR", col=CYAN_), dict(icon="harry", name="HARRY PRIME", sub="SPENDET BITCOIN", col=RED_),
+            dict(icon="leit", name="LEITSTELLE", sub="FUNK, SACHLICH", col=GREEN_)]
+    side = [dict(icon="hakan", name="HAKAN", sub="PFANDLEIHER", col=GOLD_), dict(icon="oma", name="OMA", sub="SCHENKT GERN", col=PINK_),
+            dict(icon="marvin", name="MARVIN MILLIONÄR", sub="ONLINE-COACH", col=GREEN_), dict(icon="dieter", name="DIETER", sub="KLEINANZEIGEN-FEILSCHER", col=CYAN_),
+            dict(icon="karl", name="KARL", sub="ZIMMERPFLANZE", col=GREEN_), dict(icon="spender", name="SPENDER", sub="RAFUFU674, TIM, LUCA", col=GOLD_)]
+    shots = [
+        {"id": "s0h", "bg": "room", "nohud": True, "hold": 0.6, "char": dict(pose="pointcam", face="smug"),
+         "slam": ["OBDACHLOS", "ODER MILLIONÄR?"],
+         "ov": [dict(kind="sticker", t=0.9, y=230, col="y", label="START HIER", val="2 MINUTEN", snd="pop")],
+         "lines": [L("max", "[excited] Neu hier? Hundert Tage, drei Euro siebenundvierzig, eine Million. Und ihr entscheidet, was Max tut.",
+                     "NEU HIER? *100 TAGE,* *3,47 €,* *EINE MILLION.* UND IHR *ENTSCHEIDET,* WAS MAX TUT.")]},
+        {"id": "s0z", "bg": "kitchen", "nohud": True, "hold": 0.5, "char": dict(pose="point", face="worry"),
+         "ov": [dict(kind="note", t="l0#4", until="l0#11", text=["In 100 Tagen", "stehen deine Koffer", "vor der Tür.", "– Mama"])],
+         "lines": [L("max", "Mama hat mir einen Zettel hingelegt. In hundert Tagen schmeißt sie mich raus, außer ich werde Millionär.",
+                     "MAMA HAT MIR EINEN *ZETTEL* HINGELEGT. IN *100 TAGEN* SCHMEISST SIE MICH RAUS, AUSSER ICH WERDE *MILLIONÄR.*")]},
+        {"id": "s0a", "bg": "dark", "nohud": True, "char": None, "hold": 0.8,
+         "ov": [dict(kind="choice", t="l0#4", q="IHR ENTSCHEIDET!", qw=17, next=0, footer="none",
+                     a=("Option A", ["IN DIE KOMMENTARE"]), b=("Option B", ["MEHRHEIT GEWINNT"]))],
+         "lines": [L("max", "Am Ende jeder Folge stimmt ihr ab. A oder B, in die Kommentare. Die Mehrheit entscheidet.",
+                     "AM ENDE JEDER FOLGE STIMMT IHR AB. *A ODER B,* IN DIE KOMMENTARE. DIE *MEHRHEIT* ENTSCHEIDET.")]},
+        {"id": "s0g", "bg": "dark", "nohud": True, "hold": 0.6, "char": D,
+         "ov": [dict(kind="rule", t="l0#2", share=True, title="SO VERDIENT MAX", at=["l0#3", "l0#8", "l0#13"])],
+         "lines": [L("max", "[excited] So verdiene ich: Ein Like ist ein Euro. Ein Follower fünf Euro. Ein Share zwei Euro.",
+                     "SO VERDIENE ICH: *1 LIKE = 1 €.* *1 FOLLOWER = 5 €.* *1 SHARE = 2 €.*")]},
+        {"id": "s0d", "bg": "dark", "nohud": True, "hold": 0.7, "char": D,
+         "ov": [dict(kind="donate", t="l0#1", at=["l0#1", "l0#2", "l0#3", "l0#4"])],
+         "lines": [L("max", "Dazu die Spendenbox: Der Top-Kommentar wird gespendet. Aufrufe zählen nur über so eine Spende.",
+                     "DAZU DIE *SPENDENBOX:* DER *TOP-KOMMENTAR* WIRD GESPENDET. *AUFRUFE* ZÄHLEN NUR ÜBER SO EINE SPENDE.")]},
+        R(1, ("TAG 1", "DER ZETTEL"), [clip(1, 13.4), clip(1, 28.2), clip(1, 74.3)],
+          [L("max", "Tag eins: Mamas Zettel, vierhundert Euro Miete, und ich habe nur drei Euro siebenundvierzig. Ihr wählt: Opas Uhr verkaufen.",
+             "TAG *1:* MAMAS ZETTEL, *400 €* MIETE, UND ICH HABE NUR *3,47 €.* IHR WÄHLT: *OPAS UHR* VERKAUFEN.")]),
+        R(2, ("TAG 2", "DER PFANDLEIHER"), [clip(2, 16.0), clip(2, 51.0), clip(2, 29.0)],
+          [L("max", "Tag zwei: Pfandleiher Hakan gibt dreißig Euro für Opas Uhr. Die Spendenbox startet, und Mama will die Uhr zurück.",
+             "TAG *2:* PFANDLEIHER *HAKAN* GIBT *30 €* FÜR OPAS UHR. DIE *SPENDENBOX* STARTET, UND MAMA WILL DIE UHR ZURÜCK.")]),
+        R(3, ("TAG 3", "DER DEAL MIT EUCH"), [clip(3, 20.5), clip(3, 91.0), clip(3, 62.0)],
+          [L("max", "Tag drei: Die Miete steigt auf fünfhundert Euro. Harry Prime spendet zwei Bitcoin, und die Polizei schaut zu. Ihr sagt: Alles behalten.",
+             "TAG *3:* DIE MIETE STEIGT AUF *500 €.* *HARRY PRIME* SPENDET *ZWEI BITCOIN,* UND DIE POLIZEI SCHAUT ZU. IHR SAGT: *ALLES BEHALTEN.*")]),
+        R(4, ("TAG 4", "DIE POLIZEI"), [clip(4, 28.0, 2.6), clip(4, 57.0, 2.6), clip(4, 86.0, 2.6), clip(42, 56.0, 2.6)],
+          [L("max", "Tag vier: Teilen zählt jetzt auch. Die Bitcoin kommen an, und die Polizei steht vor der Tür.",
+             "TAG *4:* *TEILEN* ZÄHLT JETZT AUCH. DIE BITCOIN KOMMEN AN, UND DIE *POLIZEI* STEHT VOR DER TÜR."),
+           L("max", "Verhör auf der Wache. Die Bitcoin werden beschlagnahmt, und Mama platzt mittendrin rein.",
+             "*VERHÖR* AUF DER WACHE. DIE BITCOIN WERDEN *BESCHLAGNAHMT,* UND MAMA PLATZT MITTENDRIN REIN.")]),
+        R(5, ("TAG 5", "DIE RECHNUNG"), [clip(5, 33.0, 3.0), clip(5, 42.0, 3.0)],
+          [L("max", "Tag fünf: Nach der Durchsuchung ist unser Haus ein Trümmerfeld. Ich bezahle die Reparatur, und Harry Prime meldet sich wieder.",
+             "TAG *5:* NACH DER DURCHSUCHUNG IST UNSER HAUS EIN *TRÜMMERFELD.* ICH BEZAHLE DIE REPARATUR, UND *HARRY PRIME* MELDET SICH WIEDER.")]),
+        R(6, ("TAG 6", "WIE ES WEITERGEHT"), [clip(6, 64.5, 2.8), clip(6, 20.0, 2.6)],
+          [L("max", "Tag sechs: Die Lage spitzt sich zu. Und Mama will schon wieder Miete.",
+             "TAG *6:* DIE LAGE *SPITZT SICH ZU.* UND MAMA WILL SCHON WIEDER *MIETE.*")]),
+        {"id": "s0c1", "bg": "dark", "nohud": True, "hold": 1.0, "char": None,
+         "ov": [dict(kind="cast", t="l0#3", items=main, at=["l0#3", "l1", "l3", "l5", "l7"])],
+         "lines": [
+             L("max", "Wer ist dabei? Ich bin Max, neunzehn, gelbe Mütze, pleite.", "WER IST DABEI? ICH BIN *MAX,* 19, GELBE MÜTZE, PLEITE."),
+             L("max", "Mama. Sie hat die Schlüssel.", "*MAMA.* SIE HAT DIE SCHLÜSSEL."),
+             L("mama", "[firm] Max! Komm her!", "MAMA: MAX! KOMM HER!"),
+             L("max", "Dann die Polizei.", "DANN DIE *POLIZEI.*"),
+             L("beamter", "Hauptkommissar Brandt. Ich höre.", "BRANDT: HAUPTKOMMISSAR BRANDT. ICH HÖRE."),
+             L("max", "Harry Prime. Der mit den Bitcoin.", "*HARRY PRIME.* DER MIT DEN BITCOIN."),
+             L("harry", "[whispers] Gut, dass du dich meldest.", "HARRY PRIME: GUT, DASS DU DICH MELDEST."),
+             L("max", "Und die Leitstelle.", "UND DIE *LEITSTELLE.*"),
+             L("leitstelle", "Leitstelle an alle. Bitte kommen.", "LEITSTELLE: LEITSTELLE AN ALLE. BITTE KOMMEN."),
+         ]},
+        {"id": "s0c2", "bg": "dark", "nohud": True, "hold": 1.8, "char": None,
+         "ov": [dict(kind="cast", t="l0#1", title="DAZU", items=side, at=["l0#1", "l0#5", "l1#0", "l1#4", "l1#8", "l2#2"])],
+         "lines": [
+             L("max", "Dazu Hakan, der Pfandleiher, und Oma, die immer schenkt.", "DAZU *HAKAN,* DER PFANDLEIHER, UND *OMA,* DIE IMMER SCHENKT."),
+             L("max", "Marvin Millionär, der Online-Coach. Dieter, der Kleinanzeigen-Feilscher. Und Karl, meine Zimmerpflanze.",
+               "*MARVIN MILLIONÄR,* DER ONLINE-COACH. *DIETER,* DER KLEINANZEIGEN-FEILSCHER. UND *KARL,* MEINE ZIMMERPFLANZE."),
+             L("max", "Und ihr: Spender wie Rafufu674, Tim und Luca.", "UND IHR: *SPENDER* WIE *RAFUFU674,* *TIM* UND *LUCA.*"),
+         ]},
+        {"id": "s0e", "bg": "dark", "nohud": True, "char": D, "hold": 2.6,
+         "ov": [dict(kind="rule", t="l0#3", share=True, title="SO HILFST DU", at=["l0#4", "l0#9", "l0#13"]),
+                dict(kind="sticker", t="l1#0", until="l1", y=230, col="g", label="TAG 7", val="GLEICH", snd="coin")],
+         "lines": [
+             L("max", "[excited] Jetzt bist du dabei. Schreib A oder B in die Kommentare, folge mir und teile das Video.",
+               "JETZT BIST DU DABEI. SCHREIB *A ODER B* IN DIE KOMMENTARE, *FOLGE MIR* UND *TEILE* DAS VIDEO."),
+             L("max", "Tag sieben kommt gleich.", "*TAG 7* KOMMT *GLEICH.*"),
+         ]},
+    ]
+    return {
+        "tag": 0, "title": "START HIER", "variant": variant, "gap": 0.12, "lead": 0.15, "hud0": {"konto": 0, "rw": 0}, "shots": shots,
+        "caption": "START HIER: Obdachlos oder Millionär in 2 Minuten. 100 Tage, 3,47 Euro, eine Million. Ihr entscheidet. 👇 A oder B in die Kommentare",
+        "tags": "#storytime #comic #deutsch #duentscheidest #millionär #obdachlos #fyp",
+        "pinned": "Neu hier? Schreib A oder B in die Kommentare  |  1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €",
+    }
+
+
 def get(tag, variant="A"):
-    return {1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
+    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
 
 
-JOBS = [(1, "A"), (2, "A"), (2, "B"), (3, "A"), (3, "B"), (4, "B")]
+JOBS = [(1, "A"), (2, "A"), (2, "B"), (3, "A"), (3, "B"), (4, "B"), (0, "S")]

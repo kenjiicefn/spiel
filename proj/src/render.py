@@ -11,6 +11,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 FPS = 30
 EP = None
 CAPS = None
+CLEAN = False      # Clip-Rendering: ohne HUD und Untertitel
 
 
 # ------------------------------------------------------------------ Untertitel
@@ -117,16 +118,57 @@ def clip_dir(shot_id, k):
     return os.path.join(ROOT, "work", "clips", f"{shot_id}_{k}")
 
 
+_rt_ep = {}
+
+
+def _rt_get(tag, variant, tpath):
+    """Episode (mit echtem Timing) fuer Code-gerenderte Clips; pro Prozess gecacht, Referenz bleibt (Overlay-Cache nutzt id())."""
+    k = (tag, variant)
+    if k not in _rt_ep:
+        ov = None
+        if tpath and os.path.exists(os.path.join(ROOT, tpath)):
+            ov = json.load(open(os.path.join(ROOT, tpath), encoding="utf-8"))
+        ep = timeline.build(tag, variant, ov)
+        _rt_ep[k] = (ep, build_caps(ep))
+    return _rt_ep[k]
+
+
+def _rt_frame(a):
+    """Ein Clip-Frame direkt aus dem Code (ohne HUD/Untertitel), 640 px breit, als JPG."""
+    global CLEAN
+    (tag, variant, tpath), t, outp = a
+    ep, caps = _rt_get(tag, variant, tpath)
+    CLEAN = True
+    try:
+        im = render_frame(ep, caps, t)
+    finally:
+        CLEAN = False
+    im.resize((640, 1138), Image.LANCZOS).save(outp, quality=88)
+    return 1
+
+
 def prepare_clips(ep):
-    """Extrahiert die Rueckblick-Clips (ffmpeg) einmalig als JPG-Folgen (30 fps, 640 px breit)."""
+    """Extrahiert die Rueckblick-Clips einmalig als JPG-Folgen (30 fps, 640 px breit): per ffmpeg aus einem MP4 (src)
+    oder direkt aus dem Code gerendert (rt=(tag, variante, timing-pfad), ss = Startzeit in der Folge)."""
+    from multiprocessing import Pool
+    jobs = []
     for sh in ep["shots"]:
         for k, c in enumerate(sh.get("clips", [])):
             d = clip_dir(sh["id"], k)
             if os.path.isdir(d) and len(os.listdir(d)) >= int(c["dur"] * FPS) - 2:
                 continue
             os.makedirs(d, exist_ok=True)
+            if c.get("rt"):
+                for i in range(int(c["dur"] * FPS)):
+                    jobs.append((tuple(c["rt"]), c["ss"] + i / FPS, os.path.join(d, f"{i + 1:04d}.jpg")))
+                continue
             subprocess.run([ffmpeg_exe(), "-y", "-v", "error", "-ss", str(c["ss"]), "-t", str(c["dur"]), "-i", os.path.join(ROOT, c["src"]),
                             "-vf", f"fps={FPS},scale=640:-2", "-q:v", "3", os.path.join(d, "%04d.jpg")], check=True)
+    if jobs:
+        with Pool(max(1, (os.cpu_count() or 4) - 1)) as pool:
+            for n, _ in enumerate(pool.imap(_rt_frame, jobs, chunksize=4)):
+                if n % 100 == 0:
+                    print(f"  clip-frames {n}/{len(jobs)}", flush=True)
 
 
 def _draw_clips(base, sh, lt):
@@ -191,6 +233,13 @@ def render_frame(ep, caps, t):
     base = get_bg(sh["bg"]).convert("RGBA")
     if sh.get("clips"):
         _draw_clips(base, sh, lt)
+    if sh.get("head"):
+        hc = Cv(1000, 300)
+        hc.text((500, 100), sh["head"][0], 150, GOLD, ow=14)
+        hc.text((500, 230), sh["head"][1], 62, WHITE, ow=9)
+        hp = ease(lt / 0.25)
+        him = hc.out().resize((int(1000 * (0.7 + 0.3 * hp)), int(300 * (0.7 + 0.3 * hp))), Image.BILINEAR)
+        base.paste(him, (540 - him.width // 2, 20 + (300 - him.height) // 2), him)
     ln = active_line(sh, lt)
     who = ln["who"] if ln else None
     ctx = {"mama_talking": who == "mama"}
@@ -236,8 +285,9 @@ def render_frame(ep, caps, t):
             im = im.resize((int(im.width * p), int(im.height * p)), Image.BILINEAR)
             base.paste(im, (int(540 - im.width / 2), int(560 - im.height / 2)), im)
     # HUD
-    kd, rd, kf, rf = hud_state(sh, lt)
-    draw_hud(base, ep["tag"], kd, rd, kf, rf, t)
+    if not (CLEAN or sh.get("nohud")):
+        kd, rd, kf, rf = hud_state(sh, lt)
+        draw_hud(base, ep["tag"], kd, rd, kf, rf, t)
     # Muenz-Explosion bei Gewinn
     for o in sh.get("ov", []):
         if o["kind"] == "konto_pop" and o["text"].startswith("+"):
@@ -257,7 +307,7 @@ def render_frame(ep, caps, t):
     cap_y = sh.get("cap_y", cap_y)
     if not ch:
         cap_y = 1800 if sh["lines"] else cap_y
-    for (a, b, w, chunk) in caps:
+    for (a, b, w, chunk) in ([] if CLEAN else caps):
         if a <= t < b + 0.05:
             draw_caption(base, chunk, w, cap_y)
             break
@@ -339,7 +389,7 @@ def sheet(tag, variant, out):
 def out_path(tag, variant, suffix=""):
     d = os.path.join(ROOT, f"tag-{tag:02d}")
     os.makedirs(d, exist_ok=True)
-    v = f"-{variant}" if tag > 1 else ""
+    v = f"-{variant}" if tag != 1 else ""
     return os.path.join(d, f"tag-{tag:02d}{v}{suffix}.mp4")
 
 

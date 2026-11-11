@@ -20,3 +20,10 @@ Ziel: Neue Zuschauer verstehen die Serie in ca. 2:30 min (Maximallänge 150 s) u
 - Clips Tag 1-3: aus dem Code als Bilderfolgen gerendert (Gewinner-Varianten: Tag 1 A, Tag 2 A, Tag 3 mit Intro "Mama anflehen"). Clips Tag 4-6: aus den fertigen Videos (tag-04-B, tag-04-T2c, tag-05-A, tag-06-A).
 - Neue Rollen-Karte (Raster mit Namen und Einzeiler). Stimmen: Max erzählt, die Rollen sprechen je eine Zeile selbst.
 - Untertitel nach dem Sound. Stimmen werden erst am Ende bei ElevenLabs erzeugt.
+
+## UMGESETZT (2026-11-11) - Aenderungen gegenueber dem Plan
+- Video: proj/tag-00/tag-00-S.mp4 (Kopie: start-hier.mp4 im Repo-Root), 133,1 s, 1080x1920. Befehl: python3 proj/src/sync.py 0 S (Skript: story.tag0, Stimmen/Ausrichtung in proj/tag-00/audio/S/).
+- Spoiler-frei: kein Voss/Maulwurf, keine Drohung, kein Live-Stream, kein Follower-Ziel, keine aktuellen Zahlen (Punkt 5 "Stand heute" entfaellt, Voss aus den Rollen gestrichen).
+- Rueckblick-Clips sind aus dem Code gerendert (render.prepare_clips, Clip-Feld rt=(tag, variante, timing)), ohne HUD und Untertitel. Nur Szenen ohne Spoiler-Inhalt.
+- Neues Overlay "cast" (Rollen-Karte, overlays.card_cast/_icon), Shot-Flags "nohud" und "head" (Tag-Ueberschrift).
+- Stimmen: Max erzaehlt, Mama/Brandt/Harry Prime/Leitstelle je eine kurze Zeile. Hakan, Oma, Marvin, Dieter, Karl und Spender nur von Max beschrieben (keine Stimmen vorhanden).
