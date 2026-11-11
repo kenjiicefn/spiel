@@ -23,10 +23,12 @@ function broadcast(msg) {
   for (const c of wss.clients) if (c.readyState === 1) c.send(s);
 }
 
+const VERSION = require('./package.json').version;
 const game = new Game(cfg, decisions);
 const speech = new Speech({ maxQueue: 5, idleEverySec: cfg.idleEverySec }, broadcast);
 
 game.on('state', st => broadcast({ type: 'state', state: st }));
+{ const _snap = game.snapshot.bind(game); game.snapshot = () => Object.assign(_snap(), { ver: VERSION }); }
 game.on('say', ev => speech.enqueue(ev));
 let greeted = false;
 wss.on('connection', ws => {
@@ -65,7 +67,6 @@ app.get('/api/test', (req, res) => {
   res.json({ ok: true });
 });
 
-const VERSION = require('./package.json').version;
 const startedAt = Date.now();
 app.get('/api/status', (req, res) => {
   const sn = game.snapshot();
@@ -76,6 +77,7 @@ app.get('/api/status', (req, res) => {
 setInterval(() => { game.tick(); speech.tick(); broadcast({ type: 'state', state: game.snapshot() }); }, 1000);
 
 const port = process.env.PORT || cfg.port;
+server.on('error', e => { if (e.code === 'EADDRINUSE') { console.log('\nFEHLER: Port ' + port + ' ist belegt. Ein altes Max-LIVE-Fenster läuft noch. Alle schwarzen Fenster schließen und neu starten.\n'); process.exit(1); } throw e; });
 server.listen(port, () => {
   log(`Max LIVE v${VERSION} läuft: Overlay http://localhost:${port}/overlay.html  (OBS: Browserquelle 1080x1920)`);
   if (SIM) { game.conn = 'sim'; log('SIMULATOR aktiv (gefälschte Zuschauer, kein TikTok)'); require('./sim').startSim(handlers); }

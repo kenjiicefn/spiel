@@ -1,3 +1,4 @@
+const CLIENT_VER = '1.6.0';
 'use strict';
 // Overlay-Client: zeigt den Spielzustand, spielt die Max-/Mama-Sätze ab (Mund bewegt sich zur Lautstärke).
 const $ = id => document.getElementById(id);
@@ -19,7 +20,12 @@ function render() {
   const s = st;
   $('round').textContent = 'Runde ' + s.round;
   $('record').textContent = fmt(s.record);
-  const cn = $('conn'); if (cn) { cn.textContent = s.conn === 'live' ? 'v1.5 ● TikTok: ' + s.evTotal + ' Ereignisse · Chat: ' + s.evChat + ' (gezählt ' + s.chatCount + ')' : s.conn === 'sim' ? 'v1.5 ● TEST (Simulation)' : 'v1.5 ○ verbinde mit TikTok …'; cn.style.color = s.conn === 'live' ? '#5dffa0' : s.conn === 'sim' ? '#ffd23c' : '#ff7a7a'; }
+  let wb = document.getElementById('warnold');
+  if (s.ver !== CLIENT_VER) {                 // Programm im schwarzen Fenster ist aelter/anders als diese Seite
+    if (!wb) { wb = document.createElement('div'); wb.id = 'warnold'; wb.style.cssText = 'position:absolute;left:0;right:0;top:0;z-index:99;background:#d11;color:#fff;font:800 34px sans-serif;padding:18px;text-align:center'; document.getElementById('stage').appendChild(wb); }
+    wb.textContent = 'ALTES PROGRAMM LÄUFT NOCH! Alle schwarzen Fenster schließen, dann START-LIVE.bat neu starten.';
+  } else if (wb) wb.remove();
+  const cn = $('conn'); if (cn) { cn.textContent = s.conn === 'live' ? 'v' + CLIENT_VER + ' ● TikTok: ' + s.evTotal + ' Ereignisse · Chat: ' + s.evChat + ' (gezählt ' + s.chatCount + ')' : s.conn === 'sim' ? 'v' + CLIENT_VER + ' ● TEST (Simulation)' : 'v' + CLIENT_VER + ' ○ verbinde mit TikTok …'; cn.style.color = s.conn === 'live' ? '#5dffa0' : s.conn === 'sim' ? '#ffd23c' : '#ff7a7a'; }
   if (lastKonto !== null && Math.round(s.konto) !== Math.round(lastKonto)) { $('konto').classList.remove('pulse'); void $('konto').offsetWidth; $('konto').classList.add('pulse'); }
   lastKonto = s.konto;
   $('konto').textContent = fmt(s.konto);
