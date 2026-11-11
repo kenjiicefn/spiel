@@ -20,6 +20,7 @@ class Game extends EventEmitter {
     this.pending = {};           // Stimmen, die vor Beginn der naechsten Entscheidung kommen
     this.conn = 'wait';          // wait | live | sim
     this.chatCount = 0;
+    this.ev = {};                // Zaehler je TikTok-Ereignistyp (Diagnose)
     this.resetRound();
   }
 
@@ -45,7 +46,7 @@ class Game extends EventEmitter {
     let votesA = 0, votesB = 0;
     if (d) for (const v of Object.values(d.votes)) { if (v === 'A') votesA++; else votesB++; }
     return {
-      conn: this.conn, chatCount: this.chatCount, viewers: this.viewers, round: this.round, record: Math.round(this.record), konto: Math.round(this.konto * 100) / 100,
+      conn: this.conn, evTotal: Object.values(this.ev).reduce((a, b) => a + b, 0), evChat: this.ev.WebcastChatMessage || 0, chatCount: this.chatCount, viewers: this.viewers, round: this.round, record: Math.round(this.record), konto: Math.round(this.konto * 100) / 100,
       rauswurf: Math.round(this.rauswurf), goal: this.goal, likes: this.likes,
       likeEvent: { at: this.nextLikeEvent, every: this.cfg.likeEventEvery }, viewers: this.viewers,
       topDonors: this.topDonors(3), feed: this.feed.slice(-4),

@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "sim": "node server.js --sim",
-    "test": "node test/game.test.js"
+    "test": "node test/game.test.js",
+    "check": "node tools/check.js"
   },
   "dependencies": {
     "express": "^5.3.0",

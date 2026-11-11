@@ -10,7 +10,19 @@ function connectTikTok(cfg, handlers, log = console.log) {
   const u = d => ({ id: String(d?.user?.userId || d?.user?.uniqueId || d?.userId || d?.uniqueId || 'x'), name: String(d?.user?.nickname || d?.user?.uniqueId || d?.nickname || d?.uniqueId || 'Gast') });
   const likeSeen = {};
 
-  conn.on(WebcastEvent.CHAT, d => handlers.chat(u(d), String(d.comment || '')));
+  const chatSeen = new Map();
+  const onChat = d => {                                   // Doppelte (Event + Rohdaten) filtern
+    const usr = u(d), txt = String(d.comment || ''), key = usr.id + '|' + txt, now = Date.now();
+    if (now - (chatSeen.get(key) || 0) < 3000) return;
+    chatSeen.set(key, now);
+    if (chatSeen.size > 500) for (const [k, v] of chatSeen) if (now - v > 10000) chatSeen.delete(k);
+    handlers.chat(usr, txt);
+  };
+  conn.on(WebcastEvent.CHAT, onChat);
+  conn.on(ControlEvent.DECODED_DATA, (type, ev) => {
+    if (handlers.seen) handlers.seen(String(type));
+    if (type === 'WebcastChatMessage' && ev) onChat(ev);
+  });
   conn.on(WebcastEvent.MEMBER, d => handlers.join(u(d)));
   conn.on(WebcastEvent.FOLLOW, d => handlers.follow(u(d)));
   conn.on(WebcastEvent.SHARE, d => handlers.share(u(d)));
@@ -27,7 +39,7 @@ function connectTikTok(cfg, handlers, log = console.log) {
   conn.on(ControlEvent.ERROR, e => log('TikTok-Fehler:', e && (e.info || e.message || e)));
 
   function start() {
-    conn.connect().catch(err => { log('TikTok: Verbindung fehlgeschlagen (' + (err && err.message || err) + '). Ist der Live gestartet? Neuer Versuch in 20 s'); setTimeout(() => start(), 20000); });
+    conn.connect().catch(err => { log('TikTok: Verbindung fehlgeschlagen (' + (err && err.message || err) + (err && err.exception ? ' / ' + (err.exception.message || err.exception) : '') + '). Ist der Live gestartet? Neuer Versuch in 20 s'); setTimeout(() => start(), 20000); });
   }
   start();
   return conn;

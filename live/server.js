@@ -48,7 +48,8 @@ const handlers = {
   share: u => game.share(u),
   gift: (u, name, diamonds, repeat) => { log('Geschenk', u.name, name, diamonds, 'x' + repeat); game.gift(u, name, diamonds, repeat); },
   like: (n, total) => game.like(n, total),
-  viewers: n => { game.viewers = n; }
+  viewers: n => { game.viewers = n; },
+  seen: type => { game.conn = 'live'; game.ev[type] = (game.ev[type] || 0) + 1; }
 };
 
 // kleine Testsprache fuer manuelle Auslöser: /api/test?type=gift|follow|share|A|B|decision
