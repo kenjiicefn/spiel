@@ -1,8 +1,9 @@
-const CLIENT_VER = '1.6.0';
+const CLIENT_VER = '1.7.0';
 'use strict';
 // Overlay-Client: zeigt den Spielzustand, spielt die Max-/Mama-Sätze ab (Mund bewegt sich zur Lautstärke).
 const $ = id => document.getElementById(id);
 const stage = $('stage');
+if (/[?&]debug/.test(location.search)) document.body.classList.add('debug');   // ?debug zeigt Verbindungs-/Chat-Diagnose
 function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = `scale(${s})`; }
 addEventListener('resize', fit); fit();
 
@@ -25,7 +26,9 @@ function render() {
     if (!wb) { wb = document.createElement('div'); wb.id = 'warnold'; wb.style.cssText = 'position:absolute;left:0;right:0;top:0;z-index:99;background:#d11;color:#fff;font:800 34px sans-serif;padding:18px;text-align:center'; document.getElementById('stage').appendChild(wb); }
     wb.textContent = 'ALTES PROGRAMM LÄUFT NOCH! Alle schwarzen Fenster schließen, dann START-LIVE.bat neu starten.';
   } else if (wb) wb.remove();
-  const cn = $('conn'); if (cn) { cn.textContent = s.conn === 'live' ? 'v' + CLIENT_VER + ' ● TikTok: ' + s.evTotal + ' Ereignisse · Chat: ' + s.evChat + ' (gezählt ' + s.chatCount + ')' : s.conn === 'sim' ? 'v' + CLIENT_VER + ' ● TEST (Simulation)' : 'v' + CLIENT_VER + ' ○ verbinde mit TikTok …'; cn.style.color = s.conn === 'live' ? '#5dffa0' : s.conn === 'sim' ? '#ffd23c' : '#ff7a7a'; }
+  const cn = $('conn'), dot = $('dot');
+  if (cn) cn.textContent = (s.conn === 'live' ? 'v' + CLIENT_VER + ' TikTok: ' + s.evTotal + ' Ereignisse · Chat: ' + s.evChat + ' (gezählt ' + s.chatCount + ')' : s.conn === 'sim' ? 'v' + CLIENT_VER + ' TEST (Simulation)' : 'v' + CLIENT_VER + ' verbinde mit TikTok …');
+  if (dot) { dot.className = 'dot ' + (s.conn === 'live' ? 'live' : s.conn === 'sim' ? 'sim' : 'wait'); dot.title = cn ? cn.textContent : ''; }
   if (lastKonto !== null && Math.round(s.konto) !== Math.round(lastKonto)) { $('konto').classList.remove('pulse'); void $('konto').offsetWidth; $('konto').classList.add('pulse'); }
   lastKonto = s.konto;
   $('konto').textContent = fmt(s.konto);

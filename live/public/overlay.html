@@ -8,31 +8,64 @@
 </head>
 <body>
 <div id="stage">
+  <div class="skyline"></div>
+  <div class="lamp"></div>
+
   <header>
-    <div class="logo">MAX <span>LIVE</span></div>
-    <div class="sub">Obdachlos oder Millionär?<br><b id="round">Runde 1</b> · Rekord <b id="record">0 €</b><br><span id="conn"></span></div>
+    <div class="logo"><span class="l1">MAX</span><span class="l2">LIVE</span><i class="dot" id="dot" title=""></i></div>
+    <div class="sub">100 Tage · 1 Million<br><b id="round">Runde 1</b> · Rekord <b id="record">0 €</b><span id="conn" class="dbg"></span></div>
   </header>
 
-  <section class="card konto"><div class="lbl">LIVE-KONTO · SPIELGELD</div><div class="big" id="konto">0 €</div></section>
-
-  <section class="card rauswurf" id="rwcard">
-    <div class="row"><div class="lbl">RAUSWURF</div><div class="val" id="rw">40 %</div></div>
-    <div class="bar"><i id="rwbar"></i></div>
+  <!-- Kassenbon: Spielgeld-Konto -->
+  <section class="bon konto">
+    <div class="bonhead">KASSENBON · SPIELGELD</div>
+    <div class="dash"></div>
+    <div class="bonline"><span>KONTOSTAND</span><span class="eur">EUR</span></div>
+    <div class="big" id="konto">0 €</div>
+    <div class="dash"></div>
+    <div class="bonfoot">Danke für euren Einkauf ♥</div>
   </section>
 
-  <section class="card goal">
-    <div class="row"><div class="lbl">Nächstes Ziel: <b id="goalname">Miete bezahlen</b></div><div class="val small" id="goalval">0 / 500 €</div></div>
-    <div class="bar gold"><i id="goalbar"></i></div>
+  <!-- Rauswurf-Thermometer -->
+  <section class="gauge rauswurf" id="rwcard">
+    <div class="gtitle">RAUSWURF-RISIKO <b id="rw">40 %</b></div>
+    <div class="hazard"><i id="rwbar"></i><s></s></div>
+    <div class="gsub">bei 100 % steht der Koffer draußen</div>
+  </section>
+
+  <!-- Spendenglas: Ziel -->
+  <section class="gauge goal">
+    <div class="gtitle">ZIEL: <b id="goalname">Miete bezahlen</b></div>
+    <div class="jar"><i id="goalbar"></i><span id="goalval">0 / 500 €</span></div>
   </section>
 
   <section class="banner" id="likes"><div class="fill" id="likebar"></div><span id="liketext">❤ 0 / 1000 Likes = Glücks-Event</span></section>
 
-  <section class="card decision" id="decision">
-    <div class="row"><div class="lbl" id="dno">ENTSCHEIDUNG</div><div class="timer" id="timer"></div></div>
-    <div class="title" id="dtitle">Gleich geht's los …</div>
-    <div class="opts">
-      <div class="opt a" id="optA"><div class="top"><b>A</b><span class="cnt" id="cntA">0</span></div><div class="name" id="nameA"></div><div class="fx" id="fxA"></div></div>
-      <div class="opt b" id="optB"><div class="top"><b>B</b><span class="cnt" id="cntB">0</span></div><div class="name" id="nameB"></div><div class="fx" id="fxB"></div></div>
+  <!-- Abstimmung -->
+  <section class="vote" id="decision">
+    <div class="note q">
+      <div class="qtop"><span id="dno">ENTSCHEIDUNG</span><span class="timer" id="timer"></span></div>
+      <div class="title" id="dtitle">Gleich geht's los …</div>
+    </div>
+    <div class="signs">
+      <div class="opt a" id="optA">
+        <div class="post"></div>
+        <div class="board"><div class="tape"></div>
+          <div class="letter">A</div>
+          <div class="name" id="nameA"></div>
+          <div class="fx" id="fxA"></div>
+          <div class="tally"><span id="cntA" class="cnt">0</span><span class="unit">Stimmen</span></div>
+        </div>
+      </div>
+      <div class="opt b" id="optB">
+        <div class="post"></div>
+        <div class="board"><div class="tape"></div>
+          <div class="letter">B</div>
+          <div class="name" id="nameB"></div>
+          <div class="fx" id="fxB"></div>
+          <div class="tally"><span id="cntB" class="cnt">0</span><span class="unit">Stimmen</span></div>
+        </div>
+      </div>
     </div>
     <div class="status" id="status">Schreib A oder B in den Chat!</div>
   </section>
@@ -44,8 +77,8 @@
     <div class="voters" id="voters"></div>
   </section>
 
-  <section class="card donors"><div class="lbl">🏆 TOP-SPENDER</div><div id="donors"></div></section>
-  <section class="card feed"><div class="lbl">🎁 LIVE</div><div id="feed"></div></section>
+  <section class="tin donors"><div class="lbl">SPENDENDOSE · TOP 3</div><div id="donors"></div></section>
+  <section class="statement feed"><div class="lbl">KONTOAUSZUG</div><div id="feed"></div></section>
   <footer>Rose = +100 € · Folgen = +1 € · Teilen = +10 € · Spielgeld, nicht Teil der Story</footer>
   <div id="unlock" class="unlock">Zum Aktivieren des Tons einmal klicken</div>
 </div>
