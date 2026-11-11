@@ -63,6 +63,78 @@ def words_for(tag, spk, path):
     return words
 
 
+def _syll(w):
+    """Silbenzahl-Schaetzung eines Untertitel-Wortes (Zahlen werden ausgesprochen gedacht)."""
+    import re as _re
+    from numwords import num_de
+    x = w.lower().replace("€", " euro ").replace("%", " prozent ")
+    n = 0
+    for part in _re.split(r"[\s:]+", x):
+        digits = _re.sub(r"[^0-9]", "", part)
+        if digits:
+            try:
+                n += max(2, len(_re.findall(r"[aeiouäöüy]+", num_de(int(digits)).lower())))
+                continue
+            except Exception:
+                pass
+        n += len(_re.findall(r"[aeiouäöüy]+", _re.sub(r"[^a-zäöüß]", "", part))) or (1 if _re.sub(r"[^a-zäöüß]", "", part) else 0)
+    return max(1, n)
+
+
+def estimate_words(audio, s, e, a, cap):
+    """Ohne Whisper: Wortgrenzen aus den Lautstaerke-Tiefs zwischen den Silben, passend zur Silbenzahl je Wort.
+    s,e = Sprechbereich der Zeile in der MP3, a = Schnittanfang. Rueckgabe: [(wort, start, end)] relativ zu a."""
+    from capalign import parse_cap
+    words = [w for w, _ in parse_cap(cap)]
+    k = len(words)
+    hop = int(0.01 * SR)
+    seg = audio[int(max(0, s - 0.05) * SR):int((e + 0.05) * SR)]
+    env = np.array([np.sqrt((seg[i:i + 3 * hop] ** 2).mean()) for i in range(0, max(1, len(seg) - 3 * hop), hop)])
+    if len(env) < 4 or k == 1:
+        return [(words[0], max(0.0, s - a), e - a)] if k == 1 else []
+    env = np.convolve(env, np.ones(3) / 3, "same")
+    t0 = max(0, s - 0.05)
+    ref = np.percentile(env, 90) + 1e-9
+    nz = np.where(env > 0.08 * ref)[0]
+    v0, v1 = (nz[0], nz[-1]) if len(nz) else (0, len(env) - 1)
+    wts = np.array([_syll(w) + (0.3 if w[-1:] in ".,:!?" else 0) for w in words], dtype=float)
+    cum = np.cumsum(wts)[:-1] / wts.sum()
+    exp = v0 + (v1 - v0) * cum                                   # erwartete Grenzen in env-Indizes
+    # Kandidaten: lokale Minima
+    cand = [i for i in range(v0 + 2, v1 - 1) if env[i] <= env[i - 1] and env[i] <= env[i + 1] and env[i] <= env[i - 2] and env[i] <= env[i + 2]]
+    cand = sorted(set(cand + [int(round(x)) for x in exp]))
+    cand = np.array(cand)
+    depth = env[cand] / ref
+    INF = 1e18
+    nb = k - 1
+    span = max(1, v1 - v0)
+    D = np.full((nb, len(cand)), INF); B = np.full((nb, len(cand)), -1)
+    for j, c in enumerate(cand):
+        D[0, j] = 2.0 * abs(c - exp[0]) / span * 10 + 3.0 * depth[j]
+    for i in range(1, nb):
+        for j, c in enumerate(cand):
+            prev = np.where(cand < c - 9)[0]
+            if len(prev) == 0:
+                continue
+            best = prev[np.argmin(D[i - 1, prev])]
+            if D[i - 1, best] < INF:
+                D[i, j] = D[i - 1, best] + 2.0 * abs(c - exp[i]) / span * 10 + 3.0 * depth[j]
+                B[i, j] = best
+    j = int(np.argmin(D[nb - 1]))
+    if D[nb - 1, j] >= INF:
+        cuts = [int(round(x)) for x in exp]
+    else:
+        cuts = [cand[j]]
+        for i in range(nb - 1, 0, -1):
+            j = B[i, j]; cuts.append(cand[j])
+        cuts = cuts[::-1]
+    bounds = [v0] + list(cuts) + [v1]
+    out = []
+    for i, w in enumerate(words):
+        out.append((w, max(0.0, t0 + bounds[i] / 100.0 - a), max(0.0, t0 + bounds[i + 1] / 100.0 - a)))
+    return out
+
+
 def main(tag, variant, do_render=True):
     d = os.path.join(ROOT, f"tag-{tag:02d}", "audio")
     suf = f"-{variant}" if tag > 1 else ""
@@ -87,6 +159,9 @@ def main(tag, variant, do_render=True):
             b = min(e + PAD_OUT, (e + next_s) / 2)
             ws = [(max(0.0, ws_ - a), we_ - a) for (_, ws_, we_) in words if ws_ >= s - 0.05 and we_ <= e + 0.05]
             wt = [(wd_, max(0.0, ws_ - a), we_ - a) for (wd_, ws_, we_) in words if ws_ >= s - 0.05 and we_ <= e + 0.05]
+            if not wt and spk != "mama":
+                wt = estimate_words(audio, s, e, a, ln["cap"])
+                ws = [(max(0.0, x1), x2) for (_, x1, x2) in wt]
             ov[ln["id"]] = {"dur": b - a, "w": ws, "wt": wt, "src": [a, b, spk]}
     json.dump(ov, open(os.path.join(d, f"timing{suf}.json"), "w"), indent=1)
     # Timeline mit echten Dauern, Audio-Spur bauen
