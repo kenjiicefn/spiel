@@ -7,12 +7,18 @@ function connectTikTok(cfg, handlers, log = console.log) {
   const opts = {};
   if (process.env.SIGN_API_KEY) opts.signApiKey = process.env.SIGN_API_KEY;
   const conn = new TikTokLiveConnection(cfg.tiktokUsername, opts);
-  const u = d => ({ id: String(d?.user?.userId || d?.user?.uniqueId || d?.userId || d?.uniqueId || 'x'), name: String(d?.user?.nickname || d?.user?.uniqueId || d?.nickname || d?.uniqueId || 'Gast') });
+  // Feldnamen unterscheiden sich je nach Version (v3: user.id / content / gift.name), deshalb beide Varianten lesen
+  const u = d => {
+    const x = (d && d.user) || {};
+    const nm = String(x.nickname || x.displayId || x.uniqueId || d?.nickname || d?.uniqueId || 'Gast');
+    return { id: String(x.id || x.userId || x.secUid || x.displayId || x.uniqueId || d?.userId || nm), name: nm };
+  };
+  const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
   const likeSeen = {};
 
   const chatSeen = new Map();
   const onChat = d => {                                   // Doppelte (Event + Rohdaten) filtern
-    const usr = u(d), txt = String(d.comment || ''), key = usr.id + '|' + txt, now = Date.now();
+    const usr = u(d), txt = String(d.content ?? d.comment ?? ''), key = usr.id + '|' + txt, now = Date.now();
     if (now - (chatSeen.get(key) || 0) < 3000) return;
     chatSeen.set(key, now);
     if (chatSeen.size > 500) for (const [k, v] of chatSeen) if (now - v > 10000) chatSeen.delete(k);
@@ -26,13 +32,15 @@ function connectTikTok(cfg, handlers, log = console.log) {
   conn.on(WebcastEvent.MEMBER, d => handlers.join(u(d)));
   conn.on(WebcastEvent.FOLLOW, d => handlers.follow(u(d)));
   conn.on(WebcastEvent.SHARE, d => handlers.share(u(d)));
-  conn.on(WebcastEvent.LIKE, d => handlers.like(Number(d.likeCount || 1), Number(d.totalLikeCount || 0)));
-  conn.on(WebcastEvent.ROOM_USER, d => handlers.viewers(Number(d.viewerCount || 0)));
+  conn.on(WebcastEvent.LIKE, d => handlers.like(num(d.count ?? d.likeCount) || 1, num(d.total ?? d.totalLikeCount)));
+  conn.on(WebcastEvent.ROOM_USER, d => handlers.viewers(num(d.viewerCount ?? d.totalUser ?? d.popularity ?? d.total)));
   conn.on(WebcastEvent.GIFT, d => {
-    const type = d.giftDetails?.giftType;
-    if (type === 1 && !d.repeatEnd) return; // Serie laeuft noch, erst am Ende zaehlen
-    const diamonds = Number(d.giftDetails?.diamondCount ?? d.diamondCount ?? 1);
-    handlers.gift(u(d), String(d.giftDetails?.giftName || d.giftName || 'Geschenk'), diamonds, Number(d.repeatCount || 1));
+    const g = d.gift || d.giftDetails || {};
+    const type = g.type ?? g.giftType;
+    const ended = d.repeatEnd === true || num(d.repeatEnd) > 0;
+    if (type === 1 && !ended) return; // Serie laeuft noch, erst am Ende zaehlen
+    const diamonds = num(g.diamondCount ?? d.diamondCount) || 1;
+    handlers.gift(u(d), String(g.name || g.giftName || g.describe || d.giftName || 'Geschenk'), diamonds, num(d.repeatCount || d.comboCount || d.groupCount) || 1);
   });
   conn.on(ControlEvent.CONNECTED, () => log('TikTok: verbunden mit @' + cfg.tiktokUsername));
   conn.on(ControlEvent.DISCONNECTED, () => { log('TikTok: Verbindung getrennt, neuer Versuch in 15 s'); setTimeout(() => start(), 15000); });
