@@ -80,3 +80,12 @@ console.log('Pausen-Stimmen und Chat-Formen: ok');
   g4.phaseEndsAt = Date.now() + 10000; g4.halfSaid = false; g4.maybeHalf(Date.now()); assert.ok(s4.includes('vote_close'));
 }
 console.log('Neue Abstimmungs-Ansagen: ok');
+
+// Kontostand setzen: Ziele darunter ohne Abbuchung ueberspringen
+{
+  const { Game: G } = require('../game.js'); const c5 = JSON.parse(JSON.stringify(require('../config.json'))); c5.startKonto = 1000000;
+  const g5 = new G(c5, require('../decisions.json')); g5.on('say', () => {});
+  assert.strictEqual(g5.konto, 1000000); assert.strictEqual(g5.goal.name, c5.goals[c5.goals.length - 1].name);
+  g5.addMoney(100, 'x', null); assert.strictEqual(g5.konto, 1000100, 'keine Abbuchung der Ziele');
+}
+console.log('Kontostand setzen: ok');

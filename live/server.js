@@ -64,6 +64,10 @@ app.get('/api/test', (req, res) => {
   else if (t === 'share') handlers.share(u);
   else if (t === 'A' || t === 'B') game.vote(u, t);
   else if (t === 'decision') { game.phaseEndsAt = 0; game.tick(Date.now()); }
+  else if (t === 'konto') {   // Kontostand direkt setzen, z. B. /api/test?type=konto&v=1000000
+    const v = Number(req.query.v);
+    if (Number.isFinite(v) && v >= 0) { game.konto = v; if (v > game.record) game.record = v; game.skipGoals(); game.emitState(); log('Kontostand per Link gesetzt:', v); }
+  }
   res.json({ ok: true });
 });
 

@@ -39,3 +39,8 @@ Manuell auslösen: http://localhost:3002/api/test?type=gift (auch follow, share,
 ## Schnellstart (Windows)
 - `START-TEST.bat` doppelklicken: Simulation ohne TikTok (zum Ausprobieren).
 - `START-LIVE.bat` doppelklicken: echt, mit TikTok (vorher live gehen). Öffnet das Overlay im Browser, beim ersten Mal wird `npm install` automatisch ausgeführt.
+
+## Kontostand setzen
+- **Sofort per Link** (Programm läuft): `http://localhost:3002/api/test?type=konto&v=1000000` setzt das Konto auf eine Million. Andere Zahl: `v=...` ändern.
+- **Dauerhaft als Start** (nach Neustart): in `config.json` bei `startKonto` die Zahl eintragen, z. B. `"startKonto": 1000000`. Gilt auch nach einem Game Over.
+- Ziele, die unter dem gesetzten Kontostand liegen, gelten als erledigt, **ohne dass etwas abgebucht wird**. Der Betrag bleibt also genau so, wie du ihn setzt. Das letzte Ziel (Multimillionär, 1,5 Mio.) bleibt offen.

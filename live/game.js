@@ -30,6 +30,7 @@ class Game extends EventEmitter {
     this.konto = this.cfg.startKonto;
     this.rauswurf = this.cfg.startRauswurf;
     this.goalIndex = 0;
+    this.skipGoals();                 // Start-Kontostand ueber einem Ziel: Ziel gilt als erledigt, ohne Abbuchung
     this.decision = null;
     this.phase = 'pause';
     this.phaseEndsAt = Date.now() + 8000;
@@ -78,6 +79,11 @@ class Game extends EventEmitter {
     if (this.konto > this.record) this.record = this.konto;
     this.checkGoal();
     this.emitState();
+  }
+
+  // Ziele, die unter dem aktuellen Kontostand liegen, ohne Abbuchung als erledigt markieren (bei gesetztem Start-/Test-Kontostand)
+  skipGoals() {
+    while (this.goalIndex < this.cfg.goals.length - 1 && this.konto >= this.goal.cost) this.goalIndex += 1;
   }
 
   checkGoal() {
