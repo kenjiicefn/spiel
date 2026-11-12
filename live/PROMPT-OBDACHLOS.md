@@ -19,9 +19,9 @@ Jede Chat-Nachricht wird im Hintergrund gezählt und geprüft, ob sie eine Stimm
 Kategorien: Start, Dauerreden, Beitritt, Follow, Rose/Geschenke klein/groß/riesig, Top-Spender, Teilen, Likes, **Frage vorlesen je Entscheidung (dq1–dq12)**, **Ergebnis je Option (dr1A … dr12B)**, Abstimmung (erste Stimme, wenige Stimmen, knapp, klar, letzte Sekunden), Ziel erreicht, Game Over, Rauswurf hoch/niedrig, Mama (Rauswurf, Sieg, Geschenke). Stimmen laut `proj/voices.json` bzw. ElevenLabs-Workspace (Max, Mama = Workspace-Stimme „MAMA“). Neue Sätze: Text in `tools/lines2.src.json`, Aufnahme mit eleven_v4 in **einer** Variante, Zuordnung mit `tools/build_bank2.py`. **Vor dem Erzeugen immer erst Liste, Anzahl und Kosten (ca. 1 Credit/Zeichen) nennen und mein Ja abwarten.**
 
 ## Technik und bekannte Fallen
-- Node.js, Express, `ws`, `tiktok-live-connector` (inoffiziell). Overlay `public/overlay.html`, 1080×1920, OBS-Browserquelle `http://localhost:3000/overlay.html`.
+- Node.js, Express, `ws`, `tiktok-live-connector` (inoffiziell). Overlay `public/overlay.html`, 1080×1920, OBS-Browserquelle `http://localhost:3002/overlay.html`.
 - **Feldnamen der Bibliothek prüfen:** Chat-Text heißt `content` (nicht `comment`), Nutzer-ID `user.id`, Geschenk `gift.name`/`gift.diamondCount`, Zuschauer `totalUser`. Beide Schreibweisen einlesen, Chat zusätzlich über `decodedData` (`WebcastChatMessage`) abfangen, Doppelte filtern.
-- **Altes Programm:** Neue ZIP in alten Ordner entpacken, während das alte Fenster läuft, ergibt neue Seite mit altem Server. Deshalb Versionsprüfung (roter Balken im Overlay) und `START-LIVE.bat` beendet alte Läufe auf Port 3000.
+- **Altes Programm:** Neue ZIP in alten Ordner entpacken, während das alte Fenster läuft, ergibt neue Seite mit altem Server. Deshalb Versionsprüfung (roter Balken im Overlay) und `START-LIVE.bat` beendet alte Läufe auf Port 3002.
 - Start per Doppelklick: `START-LIVE.bat`, `START-TEST.bat` (Simulator), `CHECK-TIKTOK.bat` (60 s Ereignis-Diagnose). Debug im Overlay: `overlay.html?debug`. Status: `/api/status`. Testlinks: `/api/test?type=A&u=Name` (auch B, gift, follow, share, decision).
 - Kennzeichne die Stimme in TikTok als KI-generierten Inhalt.
 
