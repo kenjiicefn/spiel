@@ -160,7 +160,7 @@ class Game extends EventEmitter {
       .replace(/\u{1F170}/gu, 'A').replace(/\u{1F171}/gu, 'B')
       .replace(/@[^\s]+/g, ' ')                       // @Erwaehnungen (Antworten an andere) ignorieren
       .toUpperCase().trim();
-    if (!t || t.length > 40) return null;
+    if (!t || t.length > 400) return null;
     const FILL = new Set(['OPTION', 'ICH', 'WÄHLE', 'WAEHLE', 'NEHME', 'VOTE', 'TEAM', 'ANTWORT', 'NR', 'NUMMER', 'FÜR', 'FUER', 'BITTE', 'JA', 'NUR', 'MAX', 'DANKE', 'LOS', 'NATÜRLICH', 'KLAR', 'DAS', 'DIE', 'DER', 'SAGE', 'STIMME', 'WÄHL', 'MEINE', 'MEIN', 'IST', 'WIRD', 'NEHM', 'DANN', 'NATUERLICH']);
     const all = t.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     const toks = all.filter(x => !FILL.has(x));
@@ -169,11 +169,10 @@ class Game extends EventEmitter {
     // 2) Streng: alles zusammen ist eine Stimme (A, B, 1, 2, "a!", "Option b" ...)
     const strict = toks.map(x => (x === '1' ? 'A' : x === '2' ? 'B' : letter(x) || x));
     if (strict.every(x => x === strict[0]) && (strict[0] === 'A' || strict[0] === 'B')) return strict[0];
-    // 3) Grosszuegig: kurzer Satz, in dem genau eine Wahl (A oder B als eigenes Wort) vorkommt, z. B. "ich sage a", "B 🔥", "Team B bitte"
-    if (toks.length <= 4) {
-      const picks = toks.map(letter).filter(Boolean);
-      if (picks.length >= 1 && picks.every(p => p === picks[0])) return picks[0];
-    }
+    // 3) Grosszuegig: JEDE Nachricht wird geprueft. Kommt genau eine Wahl (A oder B als eigenes Wort) vor, zaehlt sie,
+    //    egal wie lang der Satz ist oder welche Schrift benutzt wurde. Kommen A und B beide vor (z. B. "A oder B?"), ist es keine Stimme.
+    const picks = toks.map(letter).filter(Boolean);
+    if (picks.length >= 1 && picks.every(p => p === picks[0])) return picks[0];
     return null;
   }
 
