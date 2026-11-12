@@ -146,7 +146,13 @@
    "target": 1000000
   },
   {
-   "name": "Multimillionär",
+   "name": "Multimillionär-Abfahrt",
+   "short": "1,5 Mio",
+   "icon": "🚀",
+   "target": 1500000
+  },
+  {
+   "name": "Doppelter Multimillionär",
    "short": "2 Mio",
    "icon": "👑",
    "target": 2000000
