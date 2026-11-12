@@ -1,6 +1,6 @@
 {
   "tiktokUsername": "streameroderobdachlos",
-  "port": 3000,
+  "port": 3001,
   "startKonto": 50,
   "values": { "follow": 10, "share": 5, "rose": 100, "perDiamond": 10, "maxPerGift": 50000 },
   "timing": { "pauseSec": 30, "announceSec": 3, "voteSec": 45, "resultSec": 12, "gameOverSec": 15, "rentIntervalSec": 900 },
