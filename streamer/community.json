@@ -49,9 +49,67 @@
           "likes": 0
         }
       ],
-      "stand": "2026-11-11 per Apify-Task streamerobdachlos"
+      "stand": "2026-11-11 per Apify-Task streamerobdachlos",
+      "nachzuegler": {
+        "likes": 133,
+        "kommentare": 7,
+        "teilen": 8,
+        "summe": 187,
+        "hinweis": "Stand 12.11.: Likes 198, Komm. 27, Teilen 152 (bei Abrechnung Tag 2 waren es 65/20/144)"
+      }
+    },
+    "2": {
+      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7706889481516895520",
+      "aufrufe": 58700,
+      "likes": 6206,
+      "kommentare": 232,
+      "teilen": 1693,
+      "speicherungen": 523,
+      "follower_gesamt": 1241,
+      "follower_neu": 1219,
+      "abrechnung": {
+        "likes": 6206,
+        "kommentare": 464,
+        "teilen": 8465,
+        "follower": 12190,
+        "summe": 27325,
+        "nachzuegler_tag1": 187,
+        "summe_inkl_nachzuegler": 27512
+      },
+      "spende_top": {
+        "name": "milan123368",
+        "text": "1000sub Bombe",
+        "likes": 649,
+        "subs": 1000,
+        "betrag": 3000,
+        "annahme": "1 Sub = 3 EUR"
+      },
+      "spende_weitere": [
+        {
+          "name": "mian_schwabel9850",
+          "text": "ne million auf entspannt würde ich dir geben",
+          "likes": 86
+        },
+        {
+          "name": "fxnn_1965",
+          "text": "Spende 100000 subs",
+          "likes": 38
+        },
+        {
+          "name": "novyx730",
+          "text": "Ich Spende ein Gaming PC mit Keyboard & Tastatur",
+          "likes": 2
+        },
+        {
+          "name": "mats3616",
+          "text": "Ich gebe 1000 euro für jede chilli die du isst",
+          "likes": 1
+        }
+      ],
+      "abstimmung": "vom Nutzer (TikTok-Umfrage), noch offen",
+      "stand": "2026-11-12 per Apify"
     }
   },
   "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
-  "followers_total": 22
+  "followers_total": 1241
 }
