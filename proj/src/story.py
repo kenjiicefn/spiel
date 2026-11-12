@@ -1286,10 +1286,11 @@ def tag7(variant="A"):
 
 # ----------------------------------------------------------------- "START HIER" (Tag 0, Variante S)
 def tag0(variant="S"):
-    """Einsteiger-Video: Hook, Regeln, Rueckblick Tag 1-6 (Teaser-Niveau, keine Spoiler, keine aktuellen Zahlen), Rollen, Aufruf."""
+    """Einsteiger-Video: Hook, Regeln, Rueckblick Tag 1-7 (Teaser-Niveau, keine Spoiler, keine aktuellen Zahlen), Rollen, Aufruf."""
     T = {1: (1, "A", "tag-01/audio/timing.json"), 2: (2, "A", "tag-02/audio/timing-A.json"), 3: (3, "A", "tag-03/audio/timing-A.json"),
          4: (4, "B", "tag-04/audio/timing-B.json"), 42: (4, "T2c", "tag-04/audio/T2c/timing-T2c.json"),
-         5: (5, "A", "tag-05/audio/timing-A.json"), 6: (6, "A", "tag-06/audio/timing-A.json")}
+         5: (5, "A", "tag-05/audio/timing-A.json"), 6: (6, "A", "tag-06/audio/timing-A.json"),
+         7: (7, "A", "tag-07/audio/timing-A.json")}
     clip = lambda k, ss, dur=2.8: dict(rt=T[k], ss=ss, dur=dur)
     D = dict(pose="armsup", face="joy", y=1230, scale=0.55)
     R = lambda i, head, clips, lines, **kw: dict(id=f"s0r{i}", bg="dark", nohud=True, char=None, hold=1.5, head=head, clips=clips, lines=lines, **kw)
@@ -1342,6 +1343,9 @@ def tag0(variant="S"):
         R(6, ("TAG 6", "WIE ES WEITERGEHT"), [clip(6, 64.5, 2.8), clip(6, 20.0, 2.6)],
           [L("max", "Tag sechs: Die Lage spitzt sich zu. Und Mama will schon wieder Miete.",
              "TAG *6:* DIE LAGE *SPITZT SICH ZU.* UND MAMA WILL SCHON WIEDER *MIETE.*")]),
+        R(7, ("TAG 7", "DER KÖDER"), [clip(7, 36.0, 2.6), clip(7, 42.0, 2.6)],
+          [L("max", "Tag sieben: Ihr habt entschieden. Brandt stellt dem Maulwurf eine Falle, und ein Live-Stream wird der Köder.",
+             "TAG *7:* IHR HABT *ENTSCHIEDEN.* BRANDT STELLT DEM MAULWURF EINE *FALLE,* UND EIN *LIVE-STREAM* WIRD DER *KÖDER.*")]),
         {"id": "s0c1", "bg": "dark", "nohud": True, "hold": 1.0, "char": None,
          "ov": [dict(kind="cast", t="l0#3", items=main, at=["l0#3", "l1", "l3", "l5", "l7"])],
          "lines": [
