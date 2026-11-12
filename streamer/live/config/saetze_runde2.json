@@ -1,0 +1,302 @@
+[
+ {
+  "file": "max_idle_n0.mp3",
+  "cat": "idle",
+  "text": "Falls ihr gerade erst reinkommt: Ich versuche, mein Zimmer zu retten. Ihr entscheidet."
+ },
+ {
+  "file": "max_idle_n1.mp3",
+  "cat": "idle",
+  "text": "Kowalski klopft bestimmt gleich wieder. Haltet das Konto voll!"
+ },
+ {
+  "file": "max_idle_n2.mp3",
+  "cat": "idle",
+  "text": "Folgen kostet euch nichts und hilft mir enorm. Echt jetzt."
+ },
+ {
+  "file": "max_idle_n3.mp3",
+  "cat": "idle",
+  "text": "Ich habe heute noch nichts gegessen. Aber das Konto sieht gut aus."
+ },
+ {
+  "file": "max_idle_n4.mp3",
+  "cat": "idle",
+  "text": "Eine Rose reicht, und ich bin für heute gerettet. Nur so als Idee."
+ },
+ {
+  "file": "max_idle_n5.mp3",
+  "cat": "idle",
+  "text": "Ihr wisst, dass ich euch hören kann, oder? Schreibt ruhig A oder B."
+ },
+ {
+  "file": "max_idle_n6.mp3",
+  "cat": "idle",
+  "text": "Mein Zimmer hat zwölf Quadratmeter und ein Ziel: Streamer werden."
+ },
+ {
+  "file": "max_idle_n7.mp3",
+  "cat": "idle",
+  "text": "Wenn ich heute rausfliege, wohne ich ab morgen im Chat."
+ },
+ {
+  "file": "max_idle_n8.mp3",
+  "cat": "idle",
+  "text": "Heute Abend wird entschieden, ob ich Streamer werde oder Pfandflaschen sammle."
+ },
+ {
+  "file": "max_join_n0.mp3",
+  "cat": "join",
+  "text": "Hey, du bist neu! Willkommen in meinem winzigen Zimmer."
+ },
+ {
+  "file": "max_join_n1.mp3",
+  "cat": "join",
+  "text": "Willkommen! Bleib dran, gleich gibt es wieder was zu entscheiden."
+ },
+ {
+  "file": "max_join_n2.mp3",
+  "cat": "join",
+  "text": "Moin! Schön, dass du vorbeischaust."
+ },
+ {
+  "file": "max_join_n3.mp3",
+  "cat": "join",
+  "text": "Hallo und willkommen! Du darfst gleich mitbestimmen."
+ },
+ {
+  "file": "max_join_n4.mp3",
+  "cat": "join",
+  "text": "Da ist jemand Neues! Ich mache mal Platz. Wobei, hier ist kein Platz."
+ },
+ {
+  "file": "max_join_n5.mp3",
+  "cat": "join",
+  "text": "Herzlich willkommen im Live! Schreib A oder B."
+ },
+ {
+  "file": "max_follow_n0.mp3",
+  "cat": "follow",
+  "text": "Danke für den Follow! Mein Konto freut sich."
+ },
+ {
+  "file": "max_follow_n1.mp3",
+  "cat": "follow",
+  "text": "Noch ein Follow! Ihr macht mich fertig. Im guten Sinn."
+ },
+ {
+  "file": "max_follow_n2.mp3",
+  "cat": "follow",
+  "text": "Follower! Ich schreibe deinen Namen in meine Dankesliste."
+ },
+ {
+  "file": "max_follow_n3.mp3",
+  "cat": "follow",
+  "text": "Zack, gefolgt! Danke dir!"
+ },
+ {
+  "file": "max_follow_n4.mp3",
+  "cat": "follow",
+  "text": "Das Folgen hilft mir mehr, als ihr denkt. Danke!"
+ },
+ {
+  "file": "max_follow_n5.mp3",
+  "cat": "follow",
+  "text": "Neuer Follower, und das Konto wächst. Danke!"
+ },
+ {
+  "file": "max_rose_n0.mp3",
+  "cat": "rose",
+  "text": "Eine Rose! Du bist ein Gentleman. Oder eine Lady."
+ },
+ {
+  "file": "max_rose_n1.mp3",
+  "cat": "rose",
+  "text": "Rose eingetroffen! Das Konto sagt Danke."
+ },
+ {
+  "file": "max_rose_n2.mp3",
+  "cat": "rose",
+  "text": "Danke für die Rose! Ich stelle sie in die Tasse."
+ },
+ {
+  "file": "max_rose_n3.mp3",
+  "cat": "rose",
+  "text": "Rosen für Max! Meine Mama wäre so stolz."
+ },
+ {
+  "file": "max_rose_n4.mp3",
+  "cat": "rose",
+  "text": "Rose! Jetzt fühle ich mich fast wie ein echter Streamer."
+ },
+ {
+  "file": "max_gift_small_n0.mp3",
+  "cat": "gift_small",
+  "text": "Danke für das Geschenk! Jeder Cent hilft."
+ },
+ {
+  "file": "max_gift_small_n1.mp3",
+  "cat": "gift_small",
+  "text": "Ein Geschenk! Ich öffne es sofort. Also im Kopf."
+ },
+ {
+  "file": "max_gift_small_n2.mp3",
+  "cat": "gift_small",
+  "text": "Danke dir! Das Konto wächst wieder."
+ },
+ {
+  "file": "max_gift_big_n0.mp3",
+  "cat": "gift_big",
+  "text": "Wow, ein großes Geschenk! Ich bin sprachlos. Fast."
+ },
+ {
+  "file": "max_gift_big_n1.mp3",
+  "cat": "gift_big",
+  "text": "Das ist riesig! Danke, du rettest meinen Monat."
+ },
+ {
+  "file": "max_gift_huge_n0.mp3",
+  "cat": "gift_huge",
+  "text": "Das ist unfassbar! Danke, danke, danke!"
+ },
+ {
+  "file": "max_gift_huge_n1.mp3",
+  "cat": "gift_huge",
+  "text": "Ich glaube, ich muss mich kurz setzen. Danke für dieses Riesending!"
+ },
+ {
+  "file": "max_buy_n0.mp3",
+  "cat": "buy",
+  "text": "Gekauft! Das Zimmer wird immer gemütlicher."
+ },
+ {
+  "file": "max_buy_n1.mp3",
+  "cat": "buy",
+  "text": "Neu im Zimmer: Das hat sich gelohnt. Danke an alle!"
+ },
+ {
+  "file": "max_buy_n2.mp3",
+  "cat": "buy",
+  "text": "Ich habe wieder was gekauft. Sagt nichts zu meiner Mama."
+ },
+ {
+  "file": "max_buy_n3.mp3",
+  "cat": "buy",
+  "text": "Shopping-Tag! Das Konto weint, aber ich lache."
+ },
+ {
+  "file": "max_buy_n4.mp3",
+  "cat": "buy",
+  "text": "Das sieht richtig gut aus. Danke, Chat!"
+ },
+ {
+  "file": "max_vote_first_n0.mp3",
+  "cat": "vote_first",
+  "text": "Die erste Stimme ist da! Wer legt nach?"
+ },
+ {
+  "file": "max_vote_last_n0.mp3",
+  "cat": "vote_last",
+  "text": "Letzte Chance! Schreibt jetzt A oder B."
+ },
+ {
+  "file": "max_vote_close_n0.mp3",
+  "cat": "vote_close",
+  "text": "Gleich ist Schluss! Eure Stimmen zählen."
+ },
+ {
+  "file": "max_vote_low_n0.mp3",
+  "cat": "vote_low",
+  "text": "Das sind noch zu wenige Stimmen. Los, schreibt A oder B!"
+ },
+ {
+  "file": "max_vote_clear_n0.mp3",
+  "cat": "vote_clear",
+  "text": "Das ist ziemlich klar. Ich glaube, ich weiß, was ihr wollt."
+ },
+ {
+  "file": "max_decision_start_n0.mp3",
+  "cat": "decision_start",
+  "text": "Neue Entscheidung! Ihr habt die Wahl, A oder B."
+ },
+ {
+  "file": "max_decision_start_n1.mp3",
+  "cat": "decision_start",
+  "text": "Es wird ernst! Schaut euch die Optionen an."
+ },
+ {
+  "file": "max_decision_start_n2.mp3",
+  "cat": "decision_start",
+  "text": "Okay, hier kommt die nächste Entscheidung. Ich vertraue euch. Vielleicht."
+ },
+ {
+  "file": "max_outcome_good_n0.mp3",
+  "cat": "outcome_good",
+  "text": "Das hat geklappt! Ihr seid die Besten."
+ },
+ {
+  "file": "max_outcome_good_n1.mp3",
+  "cat": "outcome_good",
+  "text": "Jackpot! Ich wusste, dass ihr es draufhabt."
+ },
+ {
+  "file": "max_outcome_bad_n0.mp3",
+  "cat": "outcome_bad",
+  "text": "Autsch. Das war nicht der Plan."
+ },
+ {
+  "file": "max_outcome_bad_n1.mp3",
+  "cat": "outcome_bad",
+  "text": "Das ging schief. Aber ich nehme es mit Humor. Fast."
+ },
+ {
+  "file": "max_like_milestone_n0.mp3",
+  "cat": "like_milestone",
+  "text": "Tausend Likes! Das Glücks-Event ist da."
+ },
+ {
+  "file": "max_like_milestone_n1.mp3",
+  "cat": "like_milestone",
+  "text": "Ihr liked wie verrückt! Das gibt einen Bonus."
+ },
+ {
+  "file": "max_kw_hallo_n0.mp3",
+  "cat": "kw_hallo",
+  "text": "Hallo auch! Schön, dass du schreibst."
+ },
+ {
+  "file": "max_result_a_n0.mp3",
+  "cat": "result_a",
+  "text": "A hat gewonnen! Mal sehen, ob das klug war."
+ },
+ {
+  "file": "max_result_b_n0.mp3",
+  "cat": "result_b",
+  "text": "B hat gewonnen! Ich hoffe, ihr wisst, was ihr tut."
+ },
+ {
+  "file": "max_topdonor_new_n0.mp3",
+  "cat": "topdonor_new",
+  "text": "Neue Nummer eins bei den Top-Spendern! Respekt!"
+ },
+ {
+  "file": "max_goal_reached_n0.mp3",
+  "cat": "goal_reached",
+  "text": "Ziel erreicht! Ich kann es kaum glauben."
+ },
+ {
+  "file": "max_rent_paid_n0.mp3",
+  "cat": "rent_paid",
+  "text": "Miete bezahlt! Kowalski lächelt. Fast."
+ },
+ {
+  "file": "max_new_round_n0.mp3",
+  "cat": "new_round",
+  "text": "Neue Runde, neues Glück. Diesmal schaffen wir es!"
+ },
+ {
+  "file": "max_game_over_n0.mp3",
+  "cat": "game_over",
+  "text": "Rausgeworfen. Aber wir fangen einfach neu an."
+ }
+]

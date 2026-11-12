@@ -19,7 +19,7 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 - `http://localhost:3001/api/status` – Zähler und Verbindungsstatus.
 - `http://localhost:3001/overlay.html?debug` – Debug-Ansicht (Stimmen, Warteschlange, Log).
 - Test-Ereignisse im Browser: `/api/test?type=A&u=Name`, `type=B`, `gift&u=Name&gift=Rose&repeat=3`, `follow`, `share`, `like&count=1000`, `decision`, `rent`, `gameover`, `reset`, `konto&v=5000`, `risk&v=80`.
-- `npm test` (29 automatische Tests), `npm run sim` (Schnelllauf mit Simulator).
+- `npm test` (29 automatische Tests; 186 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
 - Rot-Balken oben im Overlay = Overlay und Programm haben verschiedene Versionen → Browser-Quelle in OBS neu laden (Cache leeren), Programm neu starten.
 
 ## Spielregeln (alles in `config/`)

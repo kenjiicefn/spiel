@@ -77,9 +77,9 @@ test("Ziele werden freigeschaltet (nicht abgezogen) und das Regal rutscht nach",
   game.addMoney(10000); assert.ok(game.goalIndex >= 12); assert.strictEqual(game.snapshot().goalsDone, game.goalIndex);
 });
 test("Miete: bezahlt, wenn genug Geld da ist; sonst steigt das Risiko stark", () => {
-  const { game, adv } = make(); game.addMoney(2000); game.risk = 30; adv(config.timing.rentIntervalSec);
+  const { game } = make(); game.addMoney(2000); game.risk = 30; game.doRent();
   assert.strictEqual(game.rentsPaid, 1); assert.ok(game.konto < 2000 + 1); assert.ok(game.risk < 30);
-  const r = make(); r.adv(config.timing.rentIntervalSec); assert.ok(r.game.risk >= config.rent.riskOnFail); assert.strictEqual(r.game.rentsPaid, 0);
+  const r = make(); r.game.doRent(); assert.ok(r.game.risk >= config.rent.riskOnFail); assert.strictEqual(r.game.rentsPaid, 0);
   assert.ok(r.game.rentAmount() >= config.rent.base);
 });
 test("Risiko 100 %: Game Over, danach neue Runde bei Startgeld", () => {
