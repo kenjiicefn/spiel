@@ -1369,7 +1369,7 @@ def tag0(variant="S"):
          ]},
         {"id": "s0e", "bg": "dark", "nohud": True, "char": D, "hold": 2.6,
          "ov": [dict(kind="rule", t="l0#3", share=True, title="SO HILFST DU", at=["l0#4", "l0#9", "l0#13"]),
-                dict(kind="sticker", t="l0#14", y=230, col="g", label="FOLGE FÜR FOLGE", val="DU ENTSCHEIDEST", snd="coin")],
+                dict(kind="sticker", t="l0#14", y=230, col="g", label="JEDE FOLGE", val="DEINE WAHL", snd="coin")],
          "lines": [
              L("max", "[excited] Jetzt bist du dabei. Schreib A oder B in die Kommentare, folge mir und teile das Video.",
                "JETZT BIST DU DABEI. SCHREIB *A ODER B* IN DIE KOMMENTARE, *FOLGE MIR* UND *TEILE* DAS VIDEO."),
