@@ -22,3 +22,12 @@ Krasser Stuermer kostet 1.500 EUR -> **469 EUR**. Imbiss und Flutlichter sind ge
 5. Ankuendigung: Erstes Auswaertsspiel morgen -> Aufruf Auswaertstrikot (Top-Kommentar wird das Trikot)
 6. Abstimmung naechstes Upgrade (Vorschlag: A Gegengerade ~1.500, B Trainingsplatz ~800, C Mannschaftsbus fuer Auswaertsspiele ~1.200; Preise zu bestaetigen)
 Offen: @Username des Mittelfeldspielers (Nr. 8), Name/Nummer/Look des Stuermers, Gegner und Ort des Auswaertsspiels, Namen fuer die Abstimmung.
+
+## Aufstellung 4-4-2 (Vorschlag, wartet auf Bestaetigung)
+Tor: 1 Sabine
+Abwehr (RV, IV, IV, LV): 14 Tim (RV) | 5 Kalle (IV) | 6 @romeostegmann (IV, OFFEN: hat sich in Tag 2 als Sechser mit Nr. 6 beworben) | 7 Jonas (LV, Gag: 7 Jahre alt)
+Mittelfeld (RM, ZM, ZM, LM): 10 Rob (RM, Kapitaen) | 8 blonder Mittelfeldspieler (ZM) | 9 Oemer (ZM, schneller als sein Moped) | 77 @kxrlian (LM, linker Fluegel)
+Sturm (ST, ST): 11 Jeremy_MGD | NEUER krasser Stuermer (Nr./Name offen)
+Bank: 12 @maxprvt07 (Ersatztorwart), 99 Hans (Bankwaermer)
+Trainer: @Ben. Kapitaen: Rob.
+Hinweis: Mit den bekannten Figuren fehlt ein Verteidiger; Vorschlag @romeostegmann als Nr. 6.
