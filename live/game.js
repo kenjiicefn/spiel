@@ -154,8 +154,9 @@ class Game extends EventEmitter {
   // Chat-Text -> Stimme (A, B, "a)", "Option B" ...)
   parseVote(text) {
     // 1) Normalisieren: Sonderformen (vollbreit, eingekreist, fett) -> normal; unsichtbare Zeichen raus; aehnlich aussehende Buchstaben (kyrillisch/griechisch) -> A/B
-    let t = String(text || '').normalize('NFKC').replace(/[\u200B-\u200F\u2060\uFEFF\uFE0E\uFE0F]/g, '')
-      .replace(/[\u0410\u0430\u0391\u03B1]/g, 'A').replace(/[\u0412\u0432\u0392\u03B2]/g, 'B')
+    let t = String(text || '').normalize('NFKC').normalize('NFD').replace(/\p{M}+/gu, '')          // Zierschriften -> normal, Akzente/Zalgo-Zeichen entfernen
+      .replace(/[\u200B-\u200F\u2060\uFEFF\uFE0E\uFE0F\u00AD\u180E\u2061-\u2064]/g, '')
+      .replace(/[\u0410\u0430\u0391\u03B1\u1D00\u15E9\u13AA\u2C80\uA4EE\u{1F1E6}]/gu, 'A').replace(/[\u0412\u0432\u0392\u03B2\u0299\u15F7\u13F4\uA4D0\u{1F1E7}]/gu, 'B')
       .replace(/\u{1F170}/gu, 'A').replace(/\u{1F171}/gu, 'B')
       .replace(/@[^\s]+/g, ' ')                       // @Erwaehnungen (Antworten an andere) ignorieren
       .toUpperCase().trim();

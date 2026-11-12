@@ -8,10 +8,18 @@ function connectTikTok(cfg, handlers, log = console.log) {
   if (process.env.SIGN_API_KEY) opts.signApiKey = process.env.SIGN_API_KEY;
   const conn = new TikTokLiveConnection(cfg.tiktokUsername, opts);
   // Feldnamen unterscheiden sich je nach Version (v3: user.id / content / gift.name), deshalb beide Varianten lesen
+  // Anzeigenamen lesbar machen: Zierschriften (𝓜𝓪𝔁, ＭＡＸ ...) -> normale Buchstaben, Steuer-/Unsichtbare Zeichen raus, nie leer
+  const cleanName = raw => {
+    let s = String(raw == null ? '' : raw);
+    try { s = s.normalize('NFKC'); } catch (e) { /* ignorieren */ }
+    s = s.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u2064\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
+    if (s.length > 28) s = s.slice(0, 27) + '…';
+    return s || 'Gast';
+  };
   const u = d => {
     const x = (d && d.user) || {};
-    const nm = String(x.nickname || x.displayId || x.uniqueId || d?.nickname || d?.uniqueId || 'Gast');
-    const known = x.id || x.userId || x.secUid || x.displayId || x.uniqueId || d?.userId || (x.nickname ? nm : null);
+    const nm = cleanName(x.nickname || x.displayId || x.uniqueId || d?.nickname || d?.uniqueId);
+    const known = x.id || x.userId || x.secUid || x.displayId || x.uniqueId || d?.userId || (x.nickname ? String(x.nickname) : null);
     // Ohne erkennbare Nutzerkennung zaehlt jede Nachricht als eigener Zuschauer (statt alle als "Gast" zusammenzufassen)
     const anon = 'anon:' + (d?.common?.msgId || d?.msgId || (Date.now() + '-' + Math.random().toString(36).slice(2, 8)));
     return { id: String(known || anon), name: nm };
