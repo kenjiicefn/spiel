@@ -1,0 +1,274 @@
+{
+ "max": {
+  "dq13": [
+   "Der Nachbar sucht einen Hundesitter. A: annehmen. B: Videos drehen."
+  ],
+  "dq14": [
+   "Ein Kiosk sucht heute eine Aushilfe. A: aushelfen. B: schlafen."
+  ],
+  "dq15": [
+   "Ein Rubbellos im Briefkasten! A: rubbeln. B: an Mama verschenken."
+  ],
+  "dq16": [
+   "Ein Fremder will mein Fahrrad. A: für achtzig verkaufen. B: auf mehr hoffen."
+  ],
+  "dq17": [
+   "Ein Laden bietet mir einen Werbedeal. A: annehmen. B: verhandeln."
+  ],
+  "dq18": [
+   "Die Waschmaschine ist kaputt. A: selbst reparieren. B: Handwerker rufen."
+  ],
+  "dq19": [
+   "Ich bin zu einer Party eingeladen. A: hingehen. B: zuhause streamen."
+  ],
+  "dq20": [
+   "Ein Influencer will mit mir kollaborieren. A: machen. B: allein weitermachen."
+  ],
+  "dq21": [
+   "Ich kann Bücher verkaufen. A: Flohmarkt. B: online."
+  ],
+  "dq22": [
+   "Ein Fan schenkt mir einen Pizza-Gutschein. A: einlösen. B: verkaufen."
+  ],
+  "dq23": [
+   "Mama will mich zum Familienessen mitnehmen. A: mitgehen. B: Ausreden."
+  ],
+  "dq24": [
+   "Eine Firma sucht Produkttester. A: mitmachen. B: skeptisch bleiben."
+  ],
+  "dq25": [
+   "Ich könnte meine Gitarre verkaufen. A: verkaufen. B: behalten und üben."
+  ],
+  "dq26": [
+   "Der Vermieter erhöht die Miete. A: Widerspruch. B: einfach zahlen."
+  ],
+  "dq27": [
+   "Ein Streamer bietet mir einen Raid an. A: annehmen. B: allein bleiben."
+  ],
+  "dq28": [
+   "Ich habe einen Fitnessstudio-Gutschein. A: trainieren. B: weiterverkaufen."
+  ],
+  "dq29": [
+   "Ein Unbekannter verkauft Aktien-Tipps. A: kaufen. B: auf keinen Fall."
+  ],
+  "dq30": [
+   "Mein Laptop ist kaputt. A: reparieren. B: neu kaufen auf Raten."
+  ],
+  "dq31": [
+   "Eine Zeitung will ein Interview. A: Interview geben. B: absagen."
+  ],
+  "dq32": [
+   "Opa schenkt mir ein altes Radio. A: behalten. B: verkaufen."
+  ],
+  "dq33": [
+   "Ein Fan lädt mich ins Ferienhaus ein. A: hinfahren. B: zuhause bleiben."
+  ],
+  "dq34": [
+   "Ein Radiosender sucht Anrufer. A: mitmachen. B: lieber nicht."
+  ],
+  "dq35": [
+   "Die Heizung fällt aus. A: selbst reparieren. B: Vermieter anrufen."
+  ],
+  "dq36": [
+   "Ein Online-Kurs gratis! A: testen. B: keine Zeit."
+  ],
+  "dq37": [
+   "Ein Bekannter bietet mir ein Praktikum an. A: annehmen. B: weiterstreamen."
+  ],
+  "dq38": [
+   "Probetraining beim Verein! A: hingehen. B: absagen."
+  ],
+  "dq39": [
+   "Eine Freundin braucht Umzugshelfer. A: helfen. B: keine Lust."
+  ],
+  "dq40": [
+   "Ich will für ein Mikrofon sparen. A: gebraucht kaufen. B: neu auf Pump."
+  ],
+  "dq41": [
+   "Ein Fan zahlt für ein Foto. A: Foto machen. B: ablehnen."
+  ],
+  "dq42": [
+   "Ich kann auf eine Gaming-Messe. A: Ticket kaufen. B: sparen."
+  ],
+  "dr13A": [
+   "Hundesitten! Ich bin tierlieb."
+  ],
+  "dr13B": [
+   "Videos statt Hund. Der Nachbar seufzt."
+  ],
+  "dr14A": [
+   "Ich stehe hinter dem Tresen!"
+  ],
+  "dr14B": [
+   "Ich schlafe. Das Geld muss warten."
+  ],
+  "dr15A": [
+   "Ich rubble! Bitte, bitte, bitte."
+  ],
+  "dr15B": [
+   "Mama bekommt das Los. Sie wird misstrauisch."
+  ],
+  "dr16A": [
+   "Verkauft! Tschüss, Fahrrad."
+  ],
+  "dr16B": [
+   "Ich warte auf mehr. Mutig."
+  ],
+  "dr17A": [
+   "Werbedeal! Ich bin ein Profi."
+  ],
+  "dr17B": [
+   "Verhandeln! Jetzt wird es hart."
+  ],
+  "dr18A": [
+   "Ich repariere selbst. Wie schwer kann das sein?"
+  ],
+  "dr18B": [
+   "Der Handwerker kommt. Mein Konto weint."
+  ],
+  "dr19A": [
+   "Party! Ich nehme Snacks mit."
+  ],
+  "dr19B": [
+   "Ich streame lieber. Die Party feiert ohne mich."
+  ],
+  "dr20A": [
+   "Kollab! Das wird episch."
+  ],
+  "dr20B": [
+   "Ich bleibe allein. Das hat auch Stil."
+  ],
+  "dr21A": [
+   "Flohmarkt! Frühaufstehen, hurra."
+  ],
+  "dr21B": [
+   "Online einstellen. Ich liebe Klicks."
+  ],
+  "dr22A": [
+   "Pizza! Das wird ein Fest."
+  ],
+  "dr22B": [
+   "Gutschein verkauft. Keine Pizza heute."
+  ],
+  "dr23A": [
+   "Ich gehe mit. Mama strahlt."
+  ],
+  "dr23B": [
+   "Ausreden. Mama kennt sie alle."
+  ],
+  "dr24A": [
+   "Testen! Ich bin Experte."
+  ],
+  "dr24B": [
+   "Ich bleibe skeptisch. Klug oder feige?"
+  ],
+  "dr25A": [
+   "Gitarre verkauft. Mein Lied ist aus."
+  ],
+  "dr25B": [
+   "Ich übe weiter. Der Nachbar leidet."
+  ],
+  "dr26A": [
+   "Widerspruch! Jetzt wird es juristisch."
+  ],
+  "dr26B": [
+   "Ich zahle. Mein Konto seufzt."
+  ],
+  "dr27A": [
+   "Raid angenommen! Hallo, Fremde."
+  ],
+  "dr27B": [
+   "Ich bleibe allein. Das ist mein Stil."
+  ],
+  "dr28A": [
+   "Ich trainiere! Morgen tut alles weh."
+  ],
+  "dr28B": [
+   "Gutschein verkauft. Muskeln überbewertet."
+  ],
+  "dr29A": [
+   "Tipps gekauft. Das wird teuer."
+  ],
+  "dr29B": [
+   "Finger weg. Das war klug."
+  ],
+  "dr30A": [
+   "Ich repariere den Laptop. Daumen drücken."
+  ],
+  "dr30B": [
+   "Neuer Laptop auf Raten. Mutig."
+  ],
+  "dr31A": [
+   "Interview! Ich bin berühmt."
+  ],
+  "dr31B": [
+   "Interview abgesagt. Meine Zeit kommt."
+  ],
+  "dr32A": [
+   "Radio behalten. Opa wäre stolz."
+  ],
+  "dr32B": [
+   "Radio verkauft. Opa nicht so sehr."
+  ],
+  "dr33A": [
+   "Ferienhaus! Ich packe sofort."
+  ],
+  "dr33B": [
+   "Ich bleibe zuhause. Gemütlich, aber öde."
+  ],
+  "dr34A": [
+   "Ich rufe an! Hoffentlich nicht besetzt."
+  ],
+  "dr34B": [
+   "Ich lasse es. Radio ohne mich."
+  ],
+  "dr35A": [
+   "Ich repariere selbst. Es wird kalt."
+  ],
+  "dr35B": [
+   "Vermieter angerufen. Er geht nie ran."
+  ],
+  "dr36A": [
+   "Kurs getestet. Ich bin schlau."
+  ],
+  "dr36B": [
+   "Keine Zeit. Mein Terminkalender lacht."
+  ],
+  "dr37A": [
+   "Praktikum! Ich werde Profi."
+  ],
+  "dr37B": [
+   "Ich streame weiter. Das Chaos bleibt."
+  ],
+  "dr38A": [
+   "Probetraining! Ich gebe alles."
+  ],
+  "dr38B": [
+   "Abgesagt. Mein Sofa hat gewonnen."
+  ],
+  "dr39A": [
+   "Ich helfe beim Umzug. Kisten, Kisten, Kisten."
+  ],
+  "dr39B": [
+   "Keine Lust. Die Freundin schmollt."
+  ],
+  "dr40A": [
+   "Gebrauchtes Mikro! Klingt trotzdem gut."
+  ],
+  "dr40B": [
+   "Neues Mikro auf Pump. Mutig."
+  ],
+  "dr41A": [
+   "Foto! Bitte lächeln."
+  ],
+  "dr41B": [
+   "Kein Foto. Der Fan ist traurig."
+  ],
+  "dr42A": [
+   "Ticket gekauft! Ich bin ein Gamer."
+  ],
+  "dr42B": [
+   "Ich spare. Das ist erwachsen."
+  ]
+ }
+}
