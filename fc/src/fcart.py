@@ -421,6 +421,17 @@ def make_player(spec):
     if "flag" in extra:         # Eckfahne in der Hand
         c.line([(262, 400), (270, 120)], 8, OUT)
         c.poly([(270, 120), (318, 138), (270, 160)], (255, 214, 60, 255), ow=4)
+    if "chain" in extra:        # Goldkette
+        c.arc((112, 232, 208, 330), 20, 160, 7, (255, 200, 46, 255))
+        c.ell(160, 330, 10, 10, (255, 200, 46, 255), ow=3)
+    if "mega" in extra:         # Megafon (Capo)
+        c.poly([(248, 330), (300, 296), (308, 330), (300, 364)], (240, 240, 245, 255), ow=5)
+        c.rect(236, 322, 254, 338, (200, 50, 70, 255), ow=4)
+    if "bag" in extra:          # Ballsack (Zeugwart)
+        c.ell(262, 420, 44, 34, (150, 100, 60, 255), ow=6)
+        c.line([(240, 392), (262, 372)], 6, OUT)
+    if "apron" in extra:        # Schuerze (Imbiss)
+        c.poly([(110, 300), (210, 300), (216, 420), (104, 420)], (250, 250, 252, 255), ow=5)
     if "captain" in extra:      # Kapitaensbinde am linken Oberarm
         c.rect(52, 296, 98, 326, (255, 214, 60, 255), r=6, ow=6)
         c.text((75, 312), "C", 26, OUT, ow=0)
@@ -456,6 +467,10 @@ def make_player(spec):
     for ex in (118, 202):
         c.ell(ex, 162, 26, 28, WHITE, ow=6)
         c.ell(ex + (3 if ex > 160 else -3), 164, 9, 9, OUT)
+    if "sunglasses" in extra:
+        c.rect(84, 142, 156, 182, (20, 20, 30, 255), r=10, ow=5)
+        c.rect(164, 142, 236, 182, (20, 20, 30, 255), r=10, ow=5)
+        c.line([(156, 156), (164, 156)], 5, OUT)
     if "glasses" in extra:
         for ex in (118, 202):
             c.ell(ex, 162, 34, 34, None, ow=5)
@@ -520,6 +535,15 @@ CAST = {
     "vipolo": dict(kit="civil", num=None, skin=3, hair="curly", hcol=(30, 22, 20), extra=["flag"], mood="open"),
     "gkeeper": dict(kit="away2", num=1, skin=0, hair="short", hcol=(60, 40, 30), mood="flat", arms="up"),
     "gegner3": dict(kit="away", num=7, skin=2, hair="short", hcol=(30, 22, 20), mood="flat"),
+    "rocco": dict(kit="home", num=17, skin=1, hair="curly", hcol=(255, 205, 60), extra=["sunglasses", "chain", "highsocks"], mood="smile"),
+    "lennox": dict(kit="ultra", num=None, skin=0, hair="short", hcol=(90, 60, 40), extra=["scarf", "mega"], mood="open"),
+    "jelle": dict(kit="ultra", num=None, skin=2, hair="short", hcol=(30, 22, 20), extra=["scarf"], mood="open"),
+    "maxprvt": dict(kit="keeper", num=12, skin=1, hair="long", hcol=(60, 40, 30), mood="flat"),
+    "niklas": dict(kit="steward", num=None, skin=0, hair="short", hcol=(110, 74, 46), extra=["bag"], mood="smile"),
+    "verox": dict(kit="civil", num=None, skin=1, hair="short", hcol=(24, 20, 20), extra=["apron"], mood="smile"),
+    "romeo": dict(kit="home", num=6, skin=0, hair="short", hcol=(110, 74, 46), mood="smile"),
+    "domme": dict(kit="home", num=8, skin=2, hair="short", hcol=(30, 22, 20), mood="open"),
+    "tim5": dict(kit="home", num=14, skin=0, hair="curly", hcol=(220, 160, 60), mood="open"),
     "jeremy": dict(kit="home", num=11, skin=3, hair="short", hcol=(24, 20, 20), extra=["headband"], mood="open"),
     "ref": dict(kit="ref", num=None, skin=1, hair="bald", extra=["whistle"], mood="flat"),
 }

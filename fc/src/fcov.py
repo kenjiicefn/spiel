@@ -323,6 +323,31 @@ def card_bench(o):
     return cached(("bench", o.get("text")), mk)
 
 
+def card_lineup(o):
+    """Aufstellung 4-4-2: o['rows'] = [[(nr, name), ...] von Tor bis Sturm]."""
+    def mk():
+        c = Cv(960, 1180)
+        c.rect(10, 10, 950, 1170, (22, 14, 48, 245), r=46, ow=11, oc=GOLDJ)
+        c.text((480, 66), o.get("title", "AUFSTELLUNG 4-4-2"), 54, GOLDJ, ow=5)
+        c.rect(50, 120, 910, 1120, (46, 120, 60, 255), r=18, ow=8, oc=WHITE + (255,))
+        c.line([(50, 620), (910, 620)], 6, WHITE + (255,), cap=False)
+        c.ell(480, 620, 110, 110, None, ow=6, oc=WHITE + (255,))
+        rows = o["rows"]
+        ys = [1030, 830, 600, 330]
+        rows = rows[::-1] if len(rows) == 4 and False else rows
+        for ri, row in enumerate(rows):
+            y = ys[ri]
+            n = len(row)
+            for i, (nr, name, col) in enumerate(row):
+                x = 480 + (i - (n - 1) / 2) * (800 / max(n, 1)) * (0.95 if n > 1 else 0)
+                c.ell(x, y, 40, 40, col + (255,), ow=6)
+                c.text((x, y + 2), str(nr), 38, OUT, f="blk")
+                c.rect(x - 94, y + 46, x + 94, y + 84, WHITE + (255,), r=14, ow=5)
+                c.text((x, y + 66), name, 18 if len(name) > 11 else 28, OUT, f="blk")
+        return c.out()
+    return cached(("lineup", id(o)), mk)
+
+
 def card_pass(o):
     def mk():
         c = Cv(760, 150)
@@ -361,7 +386,7 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
         return
     el = lt - t0
     if k not in ("profile", "fans", "kasse", "tag", "signing", "comment", "score", "vs", "choice3", "chips", "pass",
-                 "word", "ball", "headline", "ticker", "search", "tickets", "banner", "jersey", "bench"):
+                 "word", "ball", "headline", "ticker", "search", "tickets", "banner", "jersey", "bench", "lineup"):
         return OV.draw_overlay(base, o, lt, shot_dur, ctx)
     dur = {"word": 1.5, "tag": 2.2}.get(k)
     if dur is None:
@@ -426,6 +451,8 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
         n = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else len(o["items"])
         if n >= 1:
             pasteo(base, card_search(o, n), x, y, pop, fade)
+    elif k == "lineup":
+        pasteo(base, card_lineup(o), x, y, pop, fade)
     elif k == "jersey":
         pasteo(base, card_jersey(o.get("side", "both")), x, y, pop, fade)
     elif k == "bench":

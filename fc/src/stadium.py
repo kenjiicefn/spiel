@@ -11,8 +11,7 @@ import fcov
 WW, WH = 5600, 2400
 VW, VH = 1080, 1920
 ULTRAS = 20                      # so viele der Fans stehen im Ultra-Block
-_world = None
-_world_grass = None
+_worlds = {}
 _cache = {}
 
 
@@ -94,14 +93,27 @@ def _mast(d, x, ytop):
         d.ellipse([x - 90 + i * 40, ytop - 60, x - 62 + i * 40, ytop - 32], fill=(255, 245, 190))
 
 
-def build_world(grass=False):
+def _imbiss():
+    c = Cv(420, 400)
+    c.rect(30, 150, 390, 390, (250, 244, 230, 255), r=10, ow=8)
+    for i in range(7):                                        # Markise rot-weiss
+        c.poly([(20 + i * 54, 70), (74 + i * 54, 70), (82 + i * 54, 150), (12 + i * 54, 150)], (220, 60, 70, 255) if i % 2 == 0 else (250, 250, 252, 255), ow=4)
+    c.poly([(10, 70), (210, 10), (410, 70)], (200, 60, 70, 255), ow=7)
+    c.rect(70, 200, 350, 290, (150, 210, 245, 255), ow=7)
+    c.rect(60, 290, 360, 316, (150, 100, 60, 255), ow=6)
+    c.rect(120, 160, 300, 204, (255, 214, 60, 255), r=10, ow=6)
+    c.text((210, 183), "IMBISS", 36, OUT, f="blk")
+    for fx in (150, 210, 270):                                 # Pommes-Tueten
+        c.poly([(fx - 22, 330), (fx + 22, 330), (fx + 14, 388), (fx - 14, 388)], (255, 214, 60, 255), ow=4)
+    return c.out()
+
+
+def build_world(grass=False, imbiss=False):
     """Panorama (Rundumsicht) vom Spielfeld aus: Norden Ultra-Block hinter dem Tor, Osten Haupttribuene,
     Sueden Vereinsheim, Westen Ersatzbank. Alles andere ist noch nicht gebaut."""
-    global _world, _world_grass
-    if grass and _world_grass is not None:
-        return _world_grass
-    if not grass and _world is not None:
-        return _world
+    key = (bool(grass), bool(imbiss))
+    if key in _worlds:
+        return _worlds[key]
     img = Image.new("RGB", (WW, WH))
     d = ImageDraw.Draw(img)
     _gradient(d, 0, HOR + 40, (30, 20, 82), (255, 150, 100))
@@ -188,11 +200,11 @@ def build_world(grass=False):
     _paste(img, _bench(520), XW, HOR + 215)
     lab2 = _label("ERSATZBANK", 360)
     img.paste(lab2, (XW - 180, HOR + 235), lab2)
-    if grass:
-        _world_grass = img.convert("RGB")
-        return _world_grass
-    _world = img.convert("RGB")
-    return _world
+    if imbiss:
+        _paste(img, _imbiss(), 5420, HOR + 160)
+        img = img.convert("RGBA")
+    _worlds[key] = img.convert("RGB")
+    return _worlds[key]
 
 
 # ----------------------------------------------------------------- Sitzplaetze
@@ -251,7 +263,8 @@ def view_rect(cam):
 def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
     """Rundumsicht: cam=(cx, cy, zoom); cx laeuft im Kreis (0..WW). Figuren werden scharf in Bildgroesse gezeichnet."""
     gp = float(flags.get("grass", 0) or 0)
-    world = build_world(gp >= 1.0)
+    IMB = bool(flags.get("imbiss"))
+    world = build_world(gp >= 1.0, IMB)
     x0, y0, w, h = view_rect(cam)
     z = VW / w
     x0 %= WW
@@ -266,7 +279,7 @@ def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
     else:
         crop = world.crop((ix0, iy0, ix0 + int(w), iy0 + int(h)))
     if 0 < gp < 1:          # Rasen wird von vorn nach hinten verlegt (Wipe)
-        gw = build_world(True)
+        gw = build_world(True, IMB)
         if ix0 + w + 2 <= WW:
             gcrop = gw.crop((ix0, iy0, ix0 + int(w), iy0 + int(h)))
         else:
@@ -345,6 +358,13 @@ def render_view(cam, t, fans, cheer, actors, flags, speaking=False):
         pts = [(hx * (1 - u) + cx2 * u, hy * (1 - u) + cy2 * u + 50 * z * 4 * u * (1 - u)) for u in [i / 30 for i in range(31)]]
         d.line(pts, fill=(26, 16, 51), width=int(10 * z))
         d.line(pts, fill=(228, 60, 70), width=int(5 * z))
+    if flags.get("lights"):
+        d2 = ImageDraw.Draw(img, "RGBA")
+        for mx in (250, 1250, 3150, 4650, 5450):
+            lx, ly = P(mx, 330)
+            if -400 < lx < VW + 400:
+                for rr, al in ((int(130 * z), 22), (int(80 * z), 40), (int(45 * z), 80)):
+                    d2.ellipse([lx - rr, ly - rr, lx + rr, ly + rr], fill=(255, 245, 190, al))
     if flags.get("markers"):
         _markers(img, P, z, flags["markers"], t)
     return img.convert("RGB")

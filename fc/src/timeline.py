@@ -67,6 +67,8 @@ def build(tag, variant="A", overrides=None):
             for k in list(a.keys()):
                 if k in TIME_KEYS:
                     a[k] = res(a[k])
+        if isinstance(sh.get("dimfx"), (list, tuple)):
+            sh["dimfx"] = tuple(res(v) if isinstance(v, str) else v for v in sh["dimfx"])
         if isinstance(sh.get("wcheer"), (list, tuple)):
             sh["wcheer"] = res(sh["wcheer"])
         if isinstance(sh.get("grass"), (list, tuple)):

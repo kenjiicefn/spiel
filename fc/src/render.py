@@ -272,10 +272,14 @@ def render_frame(ep, caps, t):
         gp_ = sh.get("grass", 0)
         if isinstance(gp_, (list, tuple)):
             gp_ = _ease_io((lt - gp_[0]) / max(0.01, gp_[1] - gp_[0]))
-        base = stadium.render_view(cam, t, cur0["fans"], ch_, acts, {"markers": sh.get("markers"), "grass": gp_},
+        base = stadium.render_view(cam, t, cur0["fans"], ch_, acts, {"markers": sh.get("markers"), "grass": gp_, "imbiss": sh.get("imbiss"), "lights": sh.get("lights")},
                                    speaking=bool(ln)).convert("RGBA")
-        if sh.get("dim"):
-            base = Image.alpha_composite(base, Image.new("RGBA", base.size, (12, 8, 34, int(255 * sh["dim"]))))
+        dm = sh.get("dim") or 0
+        if sh.get("dimfx"):
+            ta, tb, d0, d1 = sh["dimfx"]
+            dm = d0 + (d1 - d0) * _ease_io((lt - ta) / max(0.01, tb - ta))
+        if dm:
+            base = Image.alpha_composite(base, Image.new("RGBA", base.size, (12, 8, 34, int(255 * dm))))
     else:
         base = get_bg(sh["bg"]).convert("RGBA")
     who = ln["who"] if ln else None
