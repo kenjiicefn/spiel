@@ -233,9 +233,9 @@ def make_caps(shots):
 
 def render(tag, test=None):
     ep = story.get(tag); adir = os.path.join(ROOT, f"tag-{tag:02d}", "audio")
-    mod = T1 if tag == 1 else __import__("scenes_t2")
+    mod = T1 if tag == 1 else __import__(f"scenes_t{tag}")
     global PRE, GAP, POST
-    if tag == 2: PRE, GAP, POST = 0.12, 0.06, 0.28
+    if tag >= 2: PRE, GAP, POST = 0.12, 0.06, 0.28
     al = json.load(open(os.path.join(adir, "align.json")))
     shots, total = build_timeline(ep, al)
     print(f"Laenge {total:.1f} s, {len(shots)} Szenen")
@@ -315,6 +315,8 @@ def render(tag, test=None):
         # HUD
         konto, days, live = sp["hud"]; konto = mod.konto(sp, s, lt, konto)
         if "tick" in sp and lt >= sp["tick"][0]: days = sp["tick"][1]
+        for (td, dv) in sp.get("days_ev", []):
+            if lt >= mod.tref(s, td): days = dv
         frame.alpha_composite(hud_img(konto, days, mod.TAG, live), (0, 0))
         if "tick" in sp and sp["tick"][0] <= lt < sp["tick"][0] + 0.5 and int((lt - sp["tick"][0]) * 10) % 2 == 0:
             fl = Image.new("RGBA", (W, H), (255, 72, 60, 40)); frame.alpha_composite(fl)

@@ -1,0 +1,838 @@
+{
+ "1": {
+  "file": "prep/max_01.mp3",
+  "who": "max",
+  "dur": 6.196,
+  "speech": [
+   0.077,
+   6.042
+  ],
+  "asr": [
+   "Tag 3 3.980 Stimmen",
+   "58 Prozent wollten Pixel als Moderator."
+  ],
+  "words_t": [
+   [
+    0.077,
+    3.15,
+    "Tag 3 3.980 Stimmen"
+   ],
+   [
+    3.523,
+    6.042,
+    "58 Prozent wollten Pixel als Moderator."
+   ]
+  ]
+ },
+ "2": {
+  "file": "prep/max_02.mp3",
+  "who": "max",
+  "dur": 2.688,
+  "speech": [
+   0.077,
+   2.535
+  ],
+  "asr": [
+   "Und jetzt die Abrechnung.",
+   "Ich habe Angst."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.427,
+    "Und jetzt die Abrechnung."
+   ],
+   [
+    1.646,
+    2.535,
+    "Ich habe Angst."
+   ]
+  ]
+ },
+ "3": {
+  "file": "prep/max_03.mp3",
+  "who": "max",
+  "dur": 6.831,
+  "speech": [
+   0.077,
+   6.831
+  ],
+  "asr": [
+   "über 6000 Likes.",
+   "fast 1700 Mal geteilt.",
+   "und 1219 neue Follower."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.519,
+    "über 6000 Likes."
+   ],
+   [
+    1.769,
+    3.704,
+    "fast 1700 Mal geteilt."
+   ],
+   [
+    3.954,
+    6.831,
+    "und 1219 neue Follower."
+   ]
+  ]
+ },
+ "4": {
+  "file": "prep/max_04.mp3",
+  "who": "max",
+  "dur": 4.538,
+  "speech": [
+   0.077,
+   4.523
+  ],
+  "asr": [
+   "Das sind 27.512 Euro!",
+   "In einem Tag!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    3.212,
+    "Das sind 27.512 Euro!"
+   ],
+   [
+    3.369,
+    4.523,
+    "In einem Tag!"
+   ]
+  ]
+ },
+ "5": {
+  "file": "prep/max_05.mp3",
+  "who": "max",
+  "dur": 3.538,
+  "speech": [
+   0.077,
+   3.538
+  ],
+  "asr": [
+   "Mein Konto sagt...",
+   "Das ist ein Fehler.",
+   "Aber es ist keiner."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.027,
+    "Mein Konto sagt..."
+   ],
+   [
+    1.246,
+    2.165,
+    "Das ist ein Fehler."
+   ],
+   [
+    2.569,
+    3.538,
+    "Aber es ist keiner."
+   ]
+  ]
+ },
+ "6": {
+  "file": "prep/max_06.mp3",
+  "who": "max",
+  "dur": 2.615,
+  "speech": [
+   0.046,
+   2.615
+  ],
+  "asr": [
+   "Milan schreibt",
+   "Tausend Zapbomber"
+  ],
+  "words_t": [
+   [
+    0.046,
+    0.904,
+    "Milan schreibt"
+   ],
+   [
+    1.277,
+    2.615,
+    "Tausend Zapbomber"
+   ]
+  ]
+ },
+ "7": {
+  "file": "prep/max_07.mp3",
+  "who": "max",
+  "dur": 3.938,
+  "speech": [
+   0.077,
+   3.938
+  ],
+  "asr": [
+   "Das sind 3000 Euro. Danke, Milan."
+  ],
+  "words_t": [
+   [
+    0.077,
+    3.938,
+    "Das sind 3000 Euro. Danke, Milan."
+   ]
+  ]
+ },
+ "8": {
+  "file": "prep/max_08.mp3",
+  "who": "max",
+  "dur": 4.538,
+  "speech": [
+   0.077,
+   4.523
+  ],
+  "asr": [
+   "und einer schreibt",
+   "Eine Million auf entspannt.",
+   "Ich nehme dich beim Wort."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.904,
+    "und einer schreibt"
+   ],
+   [
+    1.246,
+    2.658,
+    "Eine Million auf entspannt."
+   ],
+   [
+    3.246,
+    4.523,
+    "Ich nehme dich beim Wort."
+   ]
+  ]
+ },
+ "9": {
+  "file": "prep/max_09.mp3",
+  "who": "max",
+  "dur": 4.231,
+  "speech": [
+   0.077,
+   4.215
+  ],
+  "asr": [
+   "Ich habe jetzt 31.000 Euro.",
+   "Ich glaub, ich muss mich setzen."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.165,
+    "Ich habe jetzt 31.000 Euro."
+   ],
+   [
+    2.508,
+    4.215,
+    "Ich glaub, ich muss mich setzen."
+   ]
+  ]
+ },
+ "10": {
+  "file": "prep/max_10.mp3",
+  "who": "max",
+  "dur": 2.631,
+  "speech": [
+   0.077,
+   2.615
+  ],
+  "asr": [
+   "Zuerst die Miete.",
+   "Frau Kowalski?"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.181,
+    "Zuerst die Miete."
+   ],
+   [
+    1.708,
+    2.615,
+    "Frau Kowalski?"
+   ]
+  ]
+ },
+ "11": {
+  "file": "prep/kowalski_11.mp3",
+  "who": "kowalski",
+  "dur": 2.462,
+  "speech": [
+   0.077,
+   2.462
+  ],
+  "asr": [
+   "Bärger.",
+   "Schon wieder sie."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.781,
+    "Bärger."
+   ],
+   [
+    1.062,
+    2.462,
+    "Schon wieder sie."
+   ]
+  ]
+ },
+ "12": {
+  "file": "prep/max_12.mp3",
+  "who": "max",
+  "dur": 3.769,
+  "speech": [
+   0.077,
+   3.754
+  ],
+  "asr": [
+   "570 Euro",
+   "\"ba\"",
+   "und der Strom ist auch dabei."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.396,
+    "570 Euro"
+   ],
+   [
+    1.769,
+    2.165,
+    "\"ba\""
+   ],
+   [
+    2.508,
+    3.754,
+    "und der Strom ist auch dabei."
+   ]
+  ]
+ },
+ "13": {
+  "file": "prep/kowalski_13.mp3",
+  "who": "kowalski",
+  "dur": 2.123,
+  "speech": [
+   0.077,
+   2.123
+  ],
+  "asr": [
+   "Woher haben Sie das Geld?"
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.123,
+    "Woher haben Sie das Geld?"
+   ]
+  ]
+ },
+ "14": {
+  "file": "prep/max_14.mp3",
+  "who": "max",
+  "dur": 3.169,
+  "speech": [
+   0.077,
+   3.169
+  ],
+  "asr": [
+   "aus dem Internet.",
+   "Legal!",
+   "glaube ich."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.965,
+    "aus dem Internet."
+   ],
+   [
+    1.338,
+    2.012,
+    "Legal!"
+   ],
+   [
+    2.385,
+    3.169,
+    "glaube ich."
+   ]
+  ]
+ },
+ "15": {
+  "file": "prep/kowalski_15.mp3",
+  "who": "kowalski",
+  "dur": 3.769,
+  "speech": [
+   0.077,
+   3.754
+  ],
+  "asr": [
+   "Das Geld ist echt.",
+   "Aber ich beobachte sie weiter."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.396,
+    "Das Geld ist echt."
+   ],
+   [
+    1.862,
+    3.754,
+    "Aber ich beobachte sie weiter."
+   ]
+  ]
+ },
+ "16": {
+  "file": "prep/max_16.mp3",
+  "who": "max",
+  "dur": 4.996,
+  "speech": [
+   0.077,
+   4.842
+  ],
+  "asr": [
+   "Jetzt wird eingekauft!",
+   "Mikrofon",
+   "Ringlicht",
+   "und ein Gaming-Pizzi."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.365,
+    "Jetzt wird eingekauft!"
+   ],
+   [
+    1.585,
+    2.196,
+    "Mikrofon"
+   ],
+   [
+    2.446,
+    3.15,
+    "Ringlicht"
+   ],
+   [
+    3.369,
+    4.842,
+    "und ein Gaming-Pizzi."
+   ]
+  ]
+ },
+ "17": {
+  "file": "prep/max_17.mp3",
+  "who": "max",
+  "dur": 2.662,
+  "speech": [
+   0.077,
+   2.646
+  ],
+  "asr": [
+   "Mein Laptop von 2014 geht in Rente."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.646,
+    "Mein Laptop von 2014 geht in Rente."
+   ]
+  ]
+ },
+ "18": {
+  "file": "prep/pixel_18.mp3",
+  "who": "pixel",
+  "dur": 4.354,
+  "speech": [
+   0.077,
+   4.338
+  ],
+  "asr": [
+   "Max, ich hab's gesehen! Ich bin dein Moderator, ich baue alles auf!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    4.338,
+    "Max, ich hab's gesehen! Ich bin dein Moderator, ich baue alles auf!"
+   ]
+  ]
+ },
+ "19": {
+  "file": "prep/max_19.mp3",
+  "who": "max",
+  "dur": 4.615,
+  "speech": [
+   0.077,
+   4.615
+  ],
+  "asr": [
+   "Pixel",
+   "Du bist eingestellt",
+   "Zehn Prozent",
+   "und Pizza.",
+   "Wie abgemacht."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.504,
+    "Pixel"
+   ],
+   [
+    0.692,
+    1.55,
+    "Du bist eingestellt"
+   ],
+   [
+    1.862,
+    2.596,
+    "Zehn Prozent"
+   ],
+   [
+    2.754,
+    3.55,
+    "und Pizza."
+   ],
+   [
+    3.8,
+    4.615,
+    "Wie abgemacht."
+   ]
+  ]
+ },
+ "20": {
+  "file": "prep/pixel_20.mp3",
+  "who": "pixel",
+  "dur": 2.565,
+  "speech": [
+   0.046,
+   2.412
+  ],
+  "asr": [
+   "Und Cola! Nicht vergessen! Cola!"
+  ],
+  "words_t": [
+   [
+    0.046,
+    2.412,
+    "Und Cola! Nicht vergessen! Cola!"
+   ]
+  ]
+ },
+ "21": {
+  "file": "prep/max_21.mp3",
+  "who": "max",
+  "dur": 1.304,
+  "speech": [
+   0.077,
+   1.15
+  ],
+  "asr": [
+   "Er verhandelt schon."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.15,
+    "Er verhandelt schon."
+   ]
+  ]
+ },
+ "22": {
+  "file": "prep/max_22.mp3",
+  "who": "max",
+  "dur": 4.123,
+  "speech": [
+   0.077,
+   4.123
+  ],
+  "asr": [
+   "Das Mikro!",
+   "Endlich klinge ich wie ein Mensch und nicht wie ein Karton."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.935,
+    "Das Mikro!"
+   ],
+   [
+    1.277,
+    4.123,
+    "Endlich klinge ich wie ein Mensch und nicht wie ein Karton."
+   ]
+  ]
+ },
+ "23": {
+  "file": "prep/max_23.mp3",
+  "who": "max",
+  "dur": 2.785,
+  "speech": [
+   0.077,
+   2.769
+  ],
+  "asr": [
+   "Das Ringlicht!",
+   "Die Taschenlampe geht in Rente."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.935,
+    "Das Ringlicht!"
+   ],
+   [
+    1.215,
+    2.769,
+    "Die Taschenlampe geht in Rente."
+   ]
+  ]
+ },
+ "24": {
+  "file": "prep/max_24.mp3",
+  "who": "max",
+  "dur": 3.846,
+  "speech": [
+   0.046,
+   3.846
+  ],
+  "asr": [
+   "Und der Gaming PC 60 FPS 60"
+  ],
+  "words_t": [
+   [
+    0.046,
+    3.846,
+    "Und der Gaming PC 60 FPS 60"
+   ]
+  ]
+ },
+ "25": {
+  "file": "prep/pixel_25.mp3",
+  "who": "pixel",
+  "dur": 3.427,
+  "speech": [
+   0.077,
+   3.273
+  ],
+  "asr": [
+   "Setup Level 4! Wir sind jetzt ein echtes Studio!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    3.273,
+    "Setup Level 4! Wir sind jetzt ein echtes Studio!"
+   ]
+  ]
+ },
+ "26": {
+  "file": "prep/max_26.mp3",
+  "who": "max",
+  "dur": 3.615,
+  "speech": [
+   0.077,
+   3.6
+  ],
+  "asr": [
+   "Dann kam eine Nachricht.",
+   "von einem Typen namens Chat."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.427,
+    "Dann kam eine Nachricht."
+   ],
+   [
+    1.831,
+    3.6,
+    "von einem Typen namens Chat."
+   ]
+  ]
+ },
+ "27": {
+  "file": "prep/chad_27.mp3",
+  "who": "chad",
+  "dur": 5.458,
+  "speech": [
+   0.046,
+   5.304
+  ],
+  "asr": [
+   "Max, mein Freund!",
+   "Streaming Masterclass - nur 999 Euro."
+  ],
+  "words_t": [
+   [
+    0.046,
+    1.581,
+    "Max, mein Freund!"
+   ],
+   [
+    1.738,
+    5.304,
+    "Streaming Masterclass - nur 999 Euro."
+   ]
+  ]
+ },
+ "28": {
+  "file": "prep/chad_28.mp3",
+  "who": "chad",
+  "dur": 3.708,
+  "speech": [
+   0.077,
+   3.692
+  ],
+  "asr": [
+   "Ich mache dich in drei Tagen zum Millionär.",
+   "Garantiert!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.412,
+    "Ich mache dich in drei Tagen zum Millionär."
+   ],
+   [
+    2.785,
+    3.692,
+    "Garantiert!"
+   ]
+  ]
+ },
+ "29": {
+  "file": "prep/pixel_29.mp3",
+  "who": "pixel",
+  "dur": 2.227,
+  "speech": [
+   0.077,
+   2.073
+  ],
+  "asr": [
+   "Max!",
+   "Das ist ein Scam!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.688,
+    "Max!"
+   ],
+   [
+    0.846,
+    2.073,
+    "Das ist ein Scam!"
+   ]
+  ]
+ },
+ "30": {
+  "file": "prep/max_30.mp3",
+  "who": "max",
+  "dur": 3.508,
+  "speech": [
+   0.077,
+   3.508
+  ],
+  "asr": [
+   "Aber ich habe noch 18.000 Euro.",
+   "Was soll schon passieren?"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.981,
+    "Aber ich habe noch 18.000 Euro."
+   ],
+   [
+    2.354,
+    3.508,
+    "Was soll schon passieren?"
+   ]
+  ]
+ },
+ "31": {
+  "file": "prep/max_31.mp3",
+  "who": "max",
+  "dur": 5.831,
+  "speech": [
+   0.077,
+   5.815
+  ],
+  "asr": [
+   "Ihr entscheidet.",
+   "A?",
+   "Ich kaufe den Kurs",
+   "B",
+   "Ich stelle Chat live bloß."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.088,
+    "Ihr entscheidet."
+   ],
+   [
+    1.585,
+    1.981,
+    "A?"
+   ],
+   [
+    2.231,
+    3.212,
+    "Ich kaufe den Kurs"
+   ],
+   [
+    3.585,
+    3.981,
+    "B"
+   ],
+   [
+    4.262,
+    5.815,
+    "Ich stelle Chat live bloß."
+   ]
+  ]
+ },
+ "32": {
+  "file": "prep/max_32.mp3",
+  "who": "max",
+  "dur": 4.323,
+  "speech": [
+   0.077,
+   4.308
+  ],
+  "asr": [
+   "Stimmt in der Umfrage ab",
+   "Teilen bringt 5 Euro.",
+   "Ein Follower 10."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.212,
+    "Stimmt in der Umfrage ab"
+   ],
+   [
+    1.554,
+    2.935,
+    "Teilen bringt 5 Euro."
+   ],
+   [
+    3.123,
+    4.308,
+    "Ein Follower 10."
+   ]
+  ]
+ }
+}
