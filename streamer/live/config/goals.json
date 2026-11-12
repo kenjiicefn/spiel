@@ -1,5 +1,5 @@
 {
- "hinweis": "ENTWURF zur Freigabe. Konto-Schwelle, bei der Max den Gegenstand bekommt. Zahlen sind Spielgeld.",
+ "hinweis": "Spielgeld. 'target' = Kontostand, bei dem Max den Gegenstand bekommt (wird nicht abgezogen).",
  "goals": [
   {
    "name": "Miete bezahlen",

@@ -1,0 +1,413 @@
+{
+ "hinweis": "Spielgeld. win/lose in Euro (lose meist negativ), chance in Prozent, riskWin/riskLose = Veraenderung des Rauswurf-Risikos in Prozentpunkten. Neue Entscheidungen einfach unten anhaengen.",
+ "decisions": [
+  {
+   "id": "sponsor",
+   "question": "Ein Energydrink-Hersteller will Max sponsern.",
+   "a": {
+    "title": "Deal annehmen",
+    "win": 450,
+    "lose": -150,
+    "chance": 70,
+    "riskWin": -5,
+    "riskLose": 10,
+    "textWin": "Der Deal klappt! Max bekommt eine Palette Dosen und Bargeld.",
+    "textLose": "Der Vertrag hat Mini-Schrift. Max zahlt eine Vertragsstrafe."
+   },
+   "b": {
+    "title": "Ablehnen",
+    "win": 60,
+    "lose": 0,
+    "chance": 90,
+    "riskWin": -3,
+    "riskLose": 3,
+    "textWin": "Max bleibt unabhängig. Die Fans feiern ihn.",
+    "textLose": "Der Hersteller schnappt sich Kai. Das ärgert Max."
+   }
+  },
+  {
+   "id": "kowalski_laerm",
+   "question": "Kowalski droht wegen Lärm mit einer Abmahnung.",
+   "a": {
+    "title": "Brav zahlen",
+    "win": -120,
+    "lose": -120,
+    "chance": 100,
+    "riskWin": -12,
+    "riskLose": -12,
+    "textWin": "Max zahlt. Kowalski nickt zufrieden.",
+    "textLose": "Max zahlt. Kowalski nickt zufrieden."
+   },
+   "b": {
+    "title": "Mit ihr streiten",
+    "win": 300,
+    "lose": -250,
+    "chance": 35,
+    "riskWin": -8,
+    "riskLose": 25,
+    "textWin": "Der Streit geht viral! Der Clip bringt Geld.",
+    "textLose": "Kowalski schaltet den Strom ab. Das wird teuer."
+   }
+  },
+  {
+   "id": "hater",
+   "question": "Troll Tom beleidigt Max live im Chat.",
+   "a": {
+    "title": "Ignorieren",
+    "win": 40,
+    "lose": -20,
+    "chance": 85,
+    "riskWin": -4,
+    "riskLose": 2,
+    "textWin": "Max bleibt cool. Der Chat liebt es.",
+    "textLose": "Tom wird lauter. Ein paar Zuschauer gehen."
+   },
+   "b": {
+    "title": "Kontern",
+    "win": 250,
+    "lose": -150,
+    "chance": 40,
+    "riskWin": -2,
+    "riskLose": 12,
+    "textWin": "Max kontert brillant. Der Clip geht rum!",
+    "textLose": "Der Konter geht nach hinten los. Peinlich."
+   }
+  },
+  {
+   "id": "zusatzjob",
+   "question": "Ein Pizza-Lieferdienst sucht dringend Fahrer.",
+   "a": {
+    "title": "Zusatzjob annehmen",
+    "win": 220,
+    "lose": -60,
+    "chance": 80,
+    "riskWin": -10,
+    "riskLose": 5,
+    "textWin": "Max liefert Pizza und kassiert gutes Trinkgeld.",
+    "textLose": "Die Pizza kommt kalt an. Kein Trinkgeld."
+   },
+   "b": {
+    "title": "Weiter streamen",
+    "win": 500,
+    "lose": -200,
+    "chance": 45,
+    "riskWin": -3,
+    "riskLose": 12,
+    "textWin": "Der Stream läuft hervorragend! Viele Geschenke.",
+    "textLose": "Der Stream ruckelt. Zuschauer springen ab."
+   }
+  },
+  {
+   "id": "chad_kurs",
+   "question": "Coach Chad verkauft Max seinen Streaming-Kurs.",
+   "a": {
+    "title": "Kurs kaufen (999 €)",
+    "win": 3000,
+    "lose": -999,
+    "chance": 15,
+    "riskWin": -10,
+    "riskLose": 15,
+    "textWin": "Unglaublich: Der Kurs enthält einen echten Tipp. Max verdient damit.",
+    "textLose": "Der Kurs ist ein Scam. 999 € sind weg."
+   },
+   "b": {
+    "title": "Chad live bloßstellen",
+    "win": 1500,
+    "lose": -200,
+    "chance": 65,
+    "riskWin": -12,
+    "riskLose": 8,
+    "textWin": "Chad fliegt auf! Der Clip bringt Max 1.500 €.",
+    "textLose": "Chad klagt und Max zahlt einen Anwalt."
+   }
+  },
+  {
+   "id": "kai_duett",
+   "question": "Der große Streamer Kai bietet ein Duett an.",
+   "a": {
+    "title": "Duett annehmen",
+    "win": 900,
+    "lose": -300,
+    "chance": 55,
+    "riskWin": -8,
+    "riskLose": 10,
+    "textWin": "Das Duett knallt! Kais Fans folgen Max.",
+    "textLose": "Kai macht sich lustig. Max steht blamiert da."
+   },
+   "b": {
+    "title": "Absagen",
+    "win": 30,
+    "lose": 0,
+    "chance": 95,
+    "riskWin": -2,
+    "riskLose": 2,
+    "textWin": "Max bleibt bescheiden und gewinnt Respekt.",
+    "textLose": "Die Absage kommt schlecht an."
+   }
+  },
+  {
+   "id": "oma_kuchen",
+   "question": "Oma Inge bringt Kuchen. Und einen Umschlag.",
+   "a": {
+    "title": "Alles annehmen",
+    "win": 180,
+    "lose": -30,
+    "chance": 85,
+    "riskWin": -6,
+    "riskLose": 3,
+    "textWin": "Der Umschlag ist dick! Der Kuchen auch.",
+    "textLose": "Der Kuchen war aus Salz. Der Umschlag leer."
+   },
+   "b": {
+    "title": "Kuchen an Kowalski",
+    "win": 0,
+    "lose": -40,
+    "chance": 60,
+    "riskWin": -20,
+    "riskLose": 5,
+    "textWin": "Kowalski ist gerührt. Das Risiko sinkt kräftig.",
+    "textLose": "Kowalski mag keinen Kuchen. Das ist beleidigend."
+   }
+  },
+  {
+   "id": "pixel_gehalt",
+   "question": "Pixel will mehr als zehn Prozent.",
+   "a": {
+    "title": "Mehr Geld geben",
+    "win": -250,
+    "lose": -250,
+    "chance": 100,
+    "riskWin": -10,
+    "riskLose": -10,
+    "textWin": "Pixel baut ein Wunder-Setup. Der Stream läuft glatt.",
+    "textLose": "Pixel baut ein Wunder-Setup. Der Stream läuft glatt."
+   },
+   "b": {
+    "title": "Nur mehr Pizza",
+    "win": 100,
+    "lose": -120,
+    "chance": 50,
+    "riskWin": -2,
+    "riskLose": 14,
+    "textWin": "Pixel ist zufrieden und streamt länger.",
+    "textLose": "Pixel streikt. Der Stream bleibt schwarz."
+   }
+  },
+  {
+   "id": "marathon",
+   "question": "Die Fans fordern einen 12-Stunden-Marathon.",
+   "a": {
+    "title": "Marathon starten",
+    "win": 1200,
+    "lose": -400,
+    "chance": 50,
+    "riskWin": -9,
+    "riskLose": 16,
+    "textWin": "Der Marathon wird Kult! Die Geschenke fliegen.",
+    "textLose": "Max schläft vor der Kamera ein. Das Konto leidet."
+   },
+   "b": {
+    "title": "Lieber schlafen",
+    "win": 0,
+    "lose": 0,
+    "chance": 100,
+    "riskWin": 0,
+    "riskLose": 0,
+    "textWin": "Max schläft gut. Nichts passiert.",
+    "textLose": "Max schläft gut. Nichts passiert."
+   }
+  },
+  {
+   "id": "mama",
+   "question": "Mama ruft an. Schon wieder.",
+   "a": {
+    "title": "Rangehen",
+    "win": 150,
+    "lose": -50,
+    "chance": 60,
+    "riskWin": -8,
+    "riskLose": 8,
+    "textWin": "Mama schickt heimlich Geld. Sie schweigt über Max' Schule.",
+    "textLose": "Mama hält einen langen Vortrag. Max verliert die Laune."
+   },
+   "b": {
+    "title": "Ignorieren",
+    "win": 0,
+    "lose": -60,
+    "chance": 50,
+    "riskWin": 0,
+    "riskLose": 10,
+    "textWin": "Der Anruf endet. Ruhe.",
+    "textLose": "Mama steht plötzlich vor der Tür."
+   }
+  },
+  {
+   "id": "fake_follower",
+   "question": "Ein Händler verkauft 10.000 Fake-Follower.",
+   "a": {
+    "title": "Kaufen",
+    "win": 800,
+    "lose": -1500,
+    "chance": 30,
+    "riskWin": 5,
+    "riskLose": 25,
+    "textWin": "Niemand merkt es. Die Zahlen steigen.",
+    "textLose": "TikTok sperrt alles. Das wird sehr teuer."
+   },
+   "b": {
+    "title": "Ablehnen",
+    "win": 50,
+    "lose": 0,
+    "chance": 95,
+    "riskWin": -4,
+    "riskLose": 0,
+    "textWin": "Echte Fans zählen mehr.",
+    "textLose": "Der Händler bleibt hartnäckig."
+   }
+  },
+  {
+   "id": "strom",
+   "question": "Die Sicherung fliegt. Mitten im Stream.",
+   "a": {
+    "title": "Nachbarn fragen",
+    "win": 120,
+    "lose": -80,
+    "chance": 60,
+    "riskWin": -3,
+    "riskLose": 8,
+    "textWin": "Oma Inge leiht Strom. Der Stream läuft weiter.",
+    "textLose": "Der Nachbar will Geld für jede Minute."
+   },
+   "b": {
+    "title": "Kerzenlicht-Stream",
+    "win": 400,
+    "lose": -150,
+    "chance": 50,
+    "riskWin": -4,
+    "riskLose": 10,
+    "textWin": "Der Kerzenlicht-Stream wird zum Hit!",
+    "textLose": "Die Kerze fällt um. Es riecht nach Rauch."
+   }
+  },
+  {
+   "id": "treppenhaus",
+   "question": "Das WLAN im Zimmer ist weg.",
+   "a": {
+    "title": "Im Treppenhaus streamen",
+    "win": 350,
+    "lose": -250,
+    "chance": 45,
+    "riskWin": -3,
+    "riskLose": 22,
+    "textWin": "Das Treppenhaus-Licht ist sensationell.",
+    "textLose": "Kowalski kommt aus der Tür. Das wird laut."
+   },
+   "b": {
+    "title": "Handy-Hotspot",
+    "win": 20,
+    "lose": -30,
+    "chance": 80,
+    "riskWin": -2,
+    "riskLose": 3,
+    "textWin": "Der Hotspot hält. Alles gut.",
+    "textLose": "Das Datenvolumen ist weg."
+   }
+  },
+  {
+   "id": "krypto",
+   "question": "Ein Zuschauer rät zu einer Krypto-Münze.",
+   "a": {
+    "title": "Investieren",
+    "win": 2000,
+    "lose": -700,
+    "chance": 25,
+    "riskWin": 0,
+    "riskLose": 15,
+    "textWin": "Die Münze explodiert! Max ist kurz reich.",
+    "textLose": "Die Münze kracht ein. Das Geld ist weg."
+   },
+   "b": {
+    "title": "Finger weg",
+    "win": 30,
+    "lose": 0,
+    "chance": 95,
+    "riskWin": -3,
+    "riskLose": 0,
+    "textWin": "Vernünftig. Der Chat klatscht.",
+    "textLose": "Alle anderen werden reich. Max ärgert sich."
+   }
+  },
+  {
+   "id": "merch",
+   "question": "Pixel schlägt Merch vor: Tassen mit Max' Gesicht.",
+   "a": {
+    "title": "Tassen bestellen",
+    "win": 700,
+    "lose": -300,
+    "chance": 55,
+    "riskWin": -4,
+    "riskLose": 9,
+    "textWin": "Die Tassen sind ausverkauft!",
+    "textLose": "Das Gesicht ist schief gedruckt. Niemand kauft sie."
+   },
+   "b": {
+    "title": "Lieber nicht",
+    "win": 0,
+    "lose": 0,
+    "chance": 100,
+    "riskWin": 0,
+    "riskLose": 0,
+    "textWin": "Max bleibt bei seinem Plan.",
+    "textLose": "Max bleibt bei seinem Plan."
+   }
+  },
+  {
+   "id": "chili",
+   "question": "Eine Fan-Wette: 1.000 € für jede gegessene Chili.",
+   "a": {
+    "title": "Chilis essen",
+    "win": 1000,
+    "lose": -100,
+    "chance": 70,
+    "riskWin": -3,
+    "riskLose": 8,
+    "textWin": "Max überlebt und kassiert die Wette.",
+    "textLose": "Max bricht nach der zweiten Chili ab."
+   },
+   "b": {
+    "title": "Nein danke",
+    "win": 0,
+    "lose": 0,
+    "chance": 100,
+    "riskWin": 0,
+    "riskLose": 0,
+    "textWin": "Max bleibt bei Wasser.",
+    "textLose": "Max bleibt bei Wasser."
+   }
+  },
+  {
+   "id": "brandt",
+   "question": "Hausmeister Brandt will eine Flurkontrolle machen.",
+   "a": {
+    "title": "Zimmer aufräumen",
+    "win": -40,
+    "lose": -40,
+    "chance": 100,
+    "riskWin": -12,
+    "riskLose": -12,
+    "textWin": "Alles blitzt. Brandt ist beeindruckt.",
+    "textLose": "Alles blitzt. Brandt ist beeindruckt."
+   },
+   "b": {
+    "title": "Alles verstecken",
+    "win": 80,
+    "lose": -100,
+    "chance": 40,
+    "riskWin": -4,
+    "riskLose": 18,
+    "textWin": "Brandt findet nichts. Glück gehabt.",
+    "textLose": "Brandt findet den Karton mit Technik. Das gibt Ärger."
+   }
+  }
+ ]
+}
