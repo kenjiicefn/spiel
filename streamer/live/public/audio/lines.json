@@ -1,0 +1,1163 @@
+{
+ "clips": [
+  {
+   "file": "max_idle_0.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Schreibt A oder B in den Chat, wenn eine Entscheidung kommt. Eure Stimme zählt.",
+   "dur": 4.7,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_6.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Wer ist neu hier? Schreibt kurz Hallo in den Chat.",
+   "dur": 2.47,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_9.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Teilt den Live, dann sehen mehr Leute meine Entscheidungen.",
+   "dur": 2.64,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_10.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Tippt Likes! Bei tausend Likes gibt es ein Glücks-Event.",
+   "dur": 2.99,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_11.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Ich spüre, gleich kommt wieder eine schwere Entscheidung.",
+   "dur": 2.75,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_12.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Der beste Berater steht oben bei den Top-Spendern.",
+   "dur": 2.37,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_13.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Ihr seid verrückt, ich liebe das. Weiter so!",
+   "dur": 2.72,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_16.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Tipp: Nicht immer A wählen. Manchmal ist B der Plan.",
+   "dur": 3.25,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_17.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Ich sollte eigentlich schlafen. Aber Geld kommt nicht von allein.",
+   "dur": 3.73,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_19.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Schreibt mir, wie ihr den Tag findet. Ich lese alles. Fast alles.",
+   "dur": 4.31,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_idle_21.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Jede Entscheidung hat Chancen und Risiken. Schaut auf die Prozente.",
+   "dur": 3.46,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_0.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Willkommen!",
+   "dur": 0.71,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_1.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Hey, neu hier? Schreib A oder B, wenn die Abstimmung läuft!",
+   "dur": 3.28,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_2.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Schön, dass du da bist!",
+   "dur": 1.21,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_4.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Hallo, hallo! Setz dich, es geht gleich los.",
+   "dur": 2.7,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_5.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Willkommen im Chaos.",
+   "dur": 1.43,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_n0.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Willkommen! Du kommst genau richtig.",
+   "dur": 2.09,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_n1.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Hey, schön, dass du da bist!",
+   "dur": 1.6,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_n2.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Neuer Zuschauer! Setz dich, hier gibt es Abstimmungen.",
+   "dur": 2.98,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_n3.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Willkommen im Live! Schreib A oder B mit.",
+   "dur": 2.72,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_n4.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Da ist noch jemand! Hallo!",
+   "dur": 1.68,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_join_n5.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Servus! Der Stuhl ist hart, aber gratis.",
+   "dur": 2.89,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_follow_0.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Danke fürs Folgen! Ein Euro für mich.",
+   "dur": 2.18,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_follow_2.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Danke, dass du folgst! Das zählt direkt aufs Konto.",
+   "dur": 2.85,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_follow_3.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Folgen! Ich liebe es. Ein Euro mehr.",
+   "dur": 2.89,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_follow_4.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Neu dabei und schon Teil der Familie. Danke!",
+   "dur": 2.78,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_follow_5.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Noch einer! Danke fürs Folgen!",
+   "dur": 1.98,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_follow_n3.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Follow! Mein Konto sagt: danke.",
+   "dur": 2.41,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_follow_n4.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Willkommen in der Familie! Danke fürs Folgen.",
+   "dur": 2.59,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_follow_n5.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Ein Euro mehr! Ich bin fast reich.",
+   "dur": 2.34,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_rose_1.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Eine Rose! Wie romantisch. Und wie teuer.",
+   "dur": 3.1,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_rose_2.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Rose! Danke, du bist ein Held.",
+   "dur": 2.28,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_rose_3.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Rosen regnen heute. Danke dir!",
+   "dur": 2.16,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_rose_4.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Danke für die Rose, die kommt gerade richtig.",
+   "dur": 2.49,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_rose_n3.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Wow, eine Rose! Ich werde rot.",
+   "dur": 2.66,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_rose_n5.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Danke für die Rose! Hundert Euro mehr auf dem Konto.",
+   "dur": 3.03,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_small_0.mp3",
+   "who": "max",
+   "cat": "gift_small",
+   "text": "Danke für das Geschenk!",
+   "dur": 1.25,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_small_1.mp3",
+   "who": "max",
+   "cat": "gift_small",
+   "text": "Ein Geschenk! Du bist mein Lieblingszuschauer.",
+   "dur": 2.87,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_small_2.mp3",
+   "who": "max",
+   "cat": "gift_small",
+   "text": "Wow, danke! Das hilft mir wirklich.",
+   "dur": 2.61,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_small_3.mp3",
+   "who": "max",
+   "cat": "gift_small",
+   "text": "Danke, danke, danke!",
+   "dur": 2.04,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_big_0.mp3",
+   "who": "max",
+   "cat": "gift_big",
+   "text": "Wow! Das ist ein großes Geschenk! Danke dir!",
+   "dur": 3.47,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_big_2.mp3",
+   "who": "max",
+   "cat": "gift_big",
+   "text": "Was? Danke! Ich glaube, ich träume!",
+   "dur": 2.92,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_big_3.mp3",
+   "who": "max",
+   "cat": "gift_big",
+   "text": "Du bist verrückt, danke!",
+   "dur": 1.77,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_huge_0.mp3",
+   "who": "max",
+   "cat": "gift_huge",
+   "text": "Das ist der Wahnsinn! Danke für das riesige Geschenk!",
+   "dur": 4.14,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_huge_1.mp3",
+   "who": "max",
+   "cat": "gift_huge",
+   "text": "Ich muss mich setzen. Das ist so großzügig. Danke!",
+   "dur": 3.5,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_gift_huge_2.mp3",
+   "who": "max",
+   "cat": "gift_huge",
+   "text": "Heute bist du der Held des Abends. Danke von ganzem Herzen!",
+   "dur": 3.66,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_topdonor_new_0.mp3",
+   "who": "max",
+   "cat": "topdonor_new",
+   "text": "Neuer Top-Spender! Du führst jetzt die Liste an!",
+   "dur": 2.81,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_topdonor_new_1.mp3",
+   "who": "max",
+   "cat": "topdonor_new",
+   "text": "Ganz oben auf der Liste! Respekt!",
+   "dur": 2.33,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_topdonor_new_2.mp3",
+   "who": "max",
+   "cat": "topdonor_new",
+   "text": "Ich verbeuge mich vor meinem Top-Spender.",
+   "dur": 1.81,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_share_0.mp3",
+   "who": "max",
+   "cat": "share",
+   "text": "Danke fürs Teilen!",
+   "dur": 1.05,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_share_1.mp3",
+   "who": "max",
+   "cat": "share",
+   "text": "Geteilt! Danke, so finden mich mehr Leute.",
+   "dur": 2.78,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_share_2.mp3",
+   "who": "max",
+   "cat": "share",
+   "text": "Danke fürs Teilen, du bist der Beste.",
+   "dur": 2.0,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_like_milestone_0.mp3",
+   "who": "max",
+   "cat": "like_milestone",
+   "text": "Tausend Likes! Das Glücks-Event startet!",
+   "dur": 2.54,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_like_milestone_1.mp3",
+   "who": "max",
+   "cat": "like_milestone",
+   "text": "Glücks-Event! Alles kann jetzt passieren.",
+   "dur": 2.21,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_like_milestone_2.mp3",
+   "who": "max",
+   "cat": "like_milestone",
+   "text": "Likes ohne Ende! Danke euch!",
+   "dur": 2.26,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_start_0.mp3",
+   "who": "max",
+   "cat": "decision_start",
+   "text": "Entscheidung! Schreibt A oder B in den Chat!",
+   "dur": 2.6,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_start_2.mp3",
+   "who": "max",
+   "cat": "decision_start",
+   "text": "Wichtige Entscheidung! A oder B? Los, tippt!",
+   "dur": 3.35,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_start_3.mp3",
+   "who": "max",
+   "cat": "decision_start",
+   "text": "Ihr entscheidet: A oder B. Aber überlegt gut.",
+   "dur": 3.14,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_start_4.mp3",
+   "who": "max",
+   "cat": "decision_start",
+   "text": "Neue Runde, neue Entscheidung. Schreibt A oder B!",
+   "dur": 3.2,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_half_0.mp3",
+   "who": "max",
+   "cat": "decision_half",
+   "text": "Noch zwanzig Sekunden! Schreibt A oder B!",
+   "dur": 2.64,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_half_1.mp3",
+   "who": "max",
+   "cat": "decision_half",
+   "text": "Die Zeit läuft, stimmt jetzt ab!",
+   "dur": 1.92,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_half_2.mp3",
+   "who": "max",
+   "cat": "decision_half",
+   "text": "Halbzeit! Wer hat noch nicht abgestimmt?",
+   "dur": 2.09,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_end_0.mp3",
+   "who": "max",
+   "cat": "decision_end",
+   "text": "Die Zeit ist um. Mal sehen, was ihr entschieden habt.",
+   "dur": 2.46,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_end_1.mp3",
+   "who": "max",
+   "cat": "decision_end",
+   "text": "Stimmen werden gezählt.",
+   "dur": 1.27,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_decision_end_2.mp3",
+   "who": "max",
+   "cat": "decision_end",
+   "text": "Okay, Abstimmung vorbei.",
+   "dur": 1.54,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_a_0.mp3",
+   "who": "max",
+   "cat": "result_a",
+   "text": "Ihr habt A gewählt!",
+   "dur": 1.25,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_a_1.mp3",
+   "who": "max",
+   "cat": "result_a",
+   "text": "A gewinnt! Mutig.",
+   "dur": 1.66,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_a_2.mp3",
+   "who": "max",
+   "cat": "result_a",
+   "text": "Es wird A. Ich hoffe, ihr wisst, was ihr tut.",
+   "dur": 2.37,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_b_0.mp3",
+   "who": "max",
+   "cat": "result_b",
+   "text": "Ihr habt B gewählt!",
+   "dur": 1.22,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_b_1.mp3",
+   "who": "max",
+   "cat": "result_b",
+   "text": "B gewinnt! Ich bin gespannt.",
+   "dur": 1.87,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_b_2.mp3",
+   "who": "max",
+   "cat": "result_b",
+   "text": "Es wird B. Bitte lasst es gut gehen.",
+   "dur": 2.22,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_tie_0.mp3",
+   "who": "max",
+   "cat": "result_tie",
+   "text": "Unentschieden! Dann entscheidet der Zufall.",
+   "dur": 2.28,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_tie_1.mp3",
+   "who": "max",
+   "cat": "result_tie",
+   "text": "Gleichstand. Ich würfle.",
+   "dur": 1.57,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_novotes_0.mp3",
+   "who": "max",
+   "cat": "result_novotes",
+   "text": "Niemand hat abgestimmt. Dann entscheide ich selbst. Das ist gefährlich.",
+   "dur": 3.85,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_result_novotes_1.mp3",
+   "who": "max",
+   "cat": "result_novotes",
+   "text": "Keine Stimmen? Na gut, ich mache es allein.",
+   "dur": 2.57,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_outcome_good_0.mp3",
+   "who": "max",
+   "cat": "outcome_good",
+   "text": "Das hat geklappt! Das Konto steigt.",
+   "dur": 2.23,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_outcome_good_1.mp3",
+   "who": "max",
+   "cat": "outcome_good",
+   "text": "Treffer! Das war eine gute Entscheidung.",
+   "dur": 2.29,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_outcome_good_2.mp3",
+   "who": "max",
+   "cat": "outcome_good",
+   "text": "Geld auf dem Konto! Danke, ihr Genies.",
+   "dur": 2.42,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_outcome_good_3.mp3",
+   "who": "max",
+   "cat": "outcome_good",
+   "text": "Das lief besser als gedacht.",
+   "dur": 1.37,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_outcome_bad_0.mp3",
+   "who": "max",
+   "cat": "outcome_bad",
+   "text": "Das war ein Fehler. Das Konto sinkt.",
+   "dur": 2.75,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_outcome_bad_1.mp3",
+   "who": "max",
+   "cat": "outcome_bad",
+   "text": "Autsch. Das ging schief.",
+   "dur": 1.64,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_outcome_bad_3.mp3",
+   "who": "max",
+   "cat": "outcome_bad",
+   "text": "Na toll. Der Rauswurf steigt.",
+   "dur": 2.12,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_rauswurf_high_0.mp3",
+   "who": "max",
+   "cat": "rauswurf_high",
+   "text": "Mein Rauswurf ist über siebzig Prozent. Das wird knapp.",
+   "dur": 3.14,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_rauswurf_high_2.mp3",
+   "who": "max",
+   "cat": "rauswurf_high",
+   "text": "Ich brauche dringend Hilfe, sonst fliege ich raus.",
+   "dur": 2.4,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_goal_reached_1.mp3",
+   "who": "max",
+   "cat": "goal_reached",
+   "text": "Ziel erreicht! Das fühlt sich gut an.",
+   "dur": 2.26,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_goal_reached_2.mp3",
+   "who": "max",
+   "cat": "goal_reached",
+   "text": "Geschafft! Auf zum nächsten Ziel.",
+   "dur": 1.99,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_kw_hallo_0.mp3",
+   "who": "max",
+   "cat": "kw_hallo",
+   "text": "Hallo! Schön, dass du schreibst!",
+   "dur": 1.69,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_kw_hallo_1.mp3",
+   "who": "max",
+   "cat": "kw_hallo",
+   "text": "Hey! Willkommen!",
+   "dur": 1.13,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_kw_hallo_2.mp3",
+   "who": "max",
+   "cat": "kw_hallo",
+   "text": "Hi! Setz dich.",
+   "dur": 1.21,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_kw_liebe_0.mp3",
+   "who": "max",
+   "cat": "kw_liebe",
+   "text": "Aww, danke, ich liebe euch auch!",
+   "dur": 2.44,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_kw_liebe_1.mp3",
+   "who": "max",
+   "cat": "kw_liebe",
+   "text": "Das ist lieb, danke!",
+   "dur": 1.5,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_kw_frage_0.mp3",
+   "who": "max",
+   "cat": "kw_frage",
+   "text": "Gute Frage. Ich überlege noch.",
+   "dur": 2.1,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_kw_frage_1.mp3",
+   "who": "max",
+   "cat": "kw_frage",
+   "text": "Ich lese alles, auch wenn ich nicht auf alles antworte.",
+   "dur": 2.75,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_kw_frage_2.mp3",
+   "who": "max",
+   "cat": "kw_frage",
+   "text": "Frag mich gern weiter!",
+   "dur": 1.06,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_low_n0.mp3",
+   "who": "max",
+   "cat": "vote_low",
+   "text": "Erst wenige Stimmen! Tippt A oder B, bitte!",
+   "dur": 3.07,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_low_n1.mp3",
+   "who": "max",
+   "cat": "vote_low",
+   "text": "Da geht noch mehr! Eine Stimme kostet nichts.",
+   "dur": 2.7,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_low_n2.mp3",
+   "who": "max",
+   "cat": "vote_low",
+   "text": "Ist da jemand? Schreibt einfach A oder B.",
+   "dur": 2.59,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_close_n0.mp3",
+   "who": "max",
+   "cat": "vote_close",
+   "text": "Das ist knapp! Eine Stimme entscheidet!",
+   "dur": 2.45,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_close_n1.mp3",
+   "who": "max",
+   "cat": "vote_close",
+   "text": "Kopf an Kopf! Jede Stimme zählt jetzt.",
+   "dur": 2.63,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_close_n2.mp3",
+   "who": "max",
+   "cat": "vote_close",
+   "text": "Fast Gleichstand! Noch schnell abstimmen!",
+   "dur": 2.36,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_clear_n0.mp3",
+   "who": "max",
+   "cat": "vote_clear",
+   "text": "Das ist deutlich. Ihr seid euch einig.",
+   "dur": 2.07,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_clear_n1.mp3",
+   "who": "max",
+   "cat": "vote_clear",
+   "text": "Klarer Fall. Da gibt es nichts zu diskutieren.",
+   "dur": 2.57,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_clear_n2.mp3",
+   "who": "max",
+   "cat": "vote_clear",
+   "text": "Wow, so einig wart ihr noch nie.",
+   "dur": 2.22,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_last_n0.mp3",
+   "who": "max",
+   "cat": "vote_last",
+   "text": "Fünf Sekunden! Jetzt oder nie!",
+   "dur": 2.22,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_last_n1.mp3",
+   "who": "max",
+   "cat": "vote_last",
+   "text": "Letzte Chance! Tippt A oder B!",
+   "dur": 2.28,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_last_n2.mp3",
+   "who": "max",
+   "cat": "vote_last",
+   "text": "Gleich ist Schluss! Noch schnell abstimmen!",
+   "dur": 2.16,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_first_n0.mp3",
+   "who": "max",
+   "cat": "vote_first",
+   "text": "Der Erste! Danke für deine Stimme.",
+   "dur": 2.11,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_first_n1.mp3",
+   "who": "max",
+   "cat": "vote_first",
+   "text": "Es geht los! Die erste Stimme ist da.",
+   "dur": 2.18,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_first_n2.mp3",
+   "who": "max",
+   "cat": "vote_first",
+   "text": "Stimme eins! Wer macht mit?",
+   "dur": 1.66,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_vote_first_n3.mp3",
+   "who": "max",
+   "cat": "vote_first",
+   "text": "Danke, die erste Stimme! Mutig.",
+   "dur": 2.18,
+   "quelle": "zip"
+  },
+  {
+   "file": "max_buy_0.mp3",
+   "who": "max",
+   "cat": "buy",
+   "text": "Gekauft! Das gönne ich mir jetzt einfach.",
+   "say": "Gekauft! Das gönne ich mir jetzt einfach.",
+   "dur": 2.69,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_buy_1.mp3",
+   "who": "max",
+   "cat": "buy",
+   "text": "Neuer Gegenstand im Zimmer! Das sieht schon besser aus.",
+   "say": "Neuer Gegenstand im Zimmer! Das sieht schon besser aus.",
+   "dur": 3.24,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_buy_2.mp3",
+   "who": "max",
+   "cat": "buy",
+   "text": "Ich habe es mir gekauft. Mama wäre stolz. Oder sauer.",
+   "say": "Ich habe es mir gekauft. Mama wäre stolz. Oder sauer.",
+   "dur": 4.05,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_buy_3.mp3",
+   "who": "max",
+   "cat": "buy",
+   "text": "Endlich! Das wollte ich schon ewig haben.",
+   "say": "Endlich! Das wollte ich schon ewig haben.",
+   "dur": 2.93,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_buy_4.mp3",
+   "who": "max",
+   "cat": "buy",
+   "text": "Kauf-Alarm! Mein Zimmer wird immer besser.",
+   "say": "Kauf-Alarm! Mein Zimmer wird immer besser.",
+   "dur": 2.77,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_buy_5.mp3",
+   "who": "max",
+   "cat": "buy",
+   "text": "Das passt sogar durch die Tür. Danke, ihr Legenden!",
+   "say": "Das passt sogar durch die Tür. Danke, ihr Legenden!",
+   "dur": 3.24,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_buy_6.mp3",
+   "who": "max",
+   "cat": "buy",
+   "text": "Das Zimmer ist voll, aber für mehr ist immer Platz.",
+   "say": "Das Zimmer ist voll, aber für mehr ist immer Platz.",
+   "dur": 3.08,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_buy_7.mp3",
+   "who": "max",
+   "cat": "buy",
+   "text": "Kowalski darf das nicht sehen. Schnell verstecken!",
+   "say": "Kowalski darf das nicht sehen. Schnell verstecken!",
+   "dur": 2.69,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_game_over_0.mp3",
+   "who": "max",
+   "cat": "game_over",
+   "text": "Das war's. Der Koffer steht vor der Tür. Ich bin obdachlos.",
+   "say": "Das war's. Der Koffer steht vor der Tür. Ich bin obdachlos.",
+   "dur": 3.79,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_game_over_1.mp3",
+   "who": "max",
+   "cat": "game_over",
+   "text": "Rausgeflogen! Kowalski hat die Schlösser getauscht.",
+   "say": "Rausgeflogen! Kowalski hat die Schlösser getauscht.",
+   "dur": 3.16,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_game_over_2.mp3",
+   "who": "max",
+   "cat": "game_over",
+   "text": "Game Over. Aber ein echter Streamer gibt nie auf. Neue Runde!",
+   "say": "Game Over. Aber ein echter Streamer gibt nie auf. Neue Runde!",
+   "dur": 4.68,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_game_over_3.mp3",
+   "who": "max",
+   "cat": "game_over",
+   "text": "Ich schlafe heute im Auto. Aber morgen fange ich wieder an.",
+   "say": "Ich schlafe heute im Auto. Aber morgen fange ich wieder an.",
+   "dur": 3.4,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_new_round_0.mp3",
+   "who": "max",
+   "cat": "new_round",
+   "text": "Von vorn! Die Miete wartet schon wieder.",
+   "say": "Von vorn! Die Miete wartet schon wieder.",
+   "dur": 2.93,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_new_round_1.mp3",
+   "who": "max",
+   "cat": "new_round",
+   "text": "Wieder bei null. Aber diesmal mache ich es besser.",
+   "say": "Wieder bei null. Aber diesmal mache ich es besser.",
+   "dur": 3.24,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_new_round_2.mp3",
+   "who": "max",
+   "cat": "new_round",
+   "text": "Zurück in die Bude. Auf geht's!",
+   "say": "Zurück in die Bude. Auf geht's!",
+   "dur": 2.04,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_rent_due_0.mp3",
+   "who": "max",
+   "cat": "rent_due",
+   "text": "Die Miete ist fällig! Hoffentlich reicht das Geld.",
+   "say": "Die Miete ist fällig! Hoffentlich reicht das Geld.",
+   "dur": 3.0,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_rent_due_1.mp3",
+   "who": "max",
+   "cat": "rent_due",
+   "text": "Heute ist Miettag. Mir wird schlecht.",
+   "say": "Heute ist Miettag. Mir wird schlecht.",
+   "dur": 2.85,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_rent_due_2.mp3",
+   "who": "max",
+   "cat": "rent_due",
+   "text": "Kowalski kommt gleich. Tut so, als wäre ich nicht da.",
+   "say": "Kowalski kommt gleich. Tut so, als wäre ich nicht da.",
+   "dur": 3.24,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_rent_paid_0.mp3",
+   "who": "max",
+   "cat": "rent_paid",
+   "text": "Miete bezahlt! Ich darf bleiben.",
+   "say": "Miete bezahlt! Ich darf bleiben.",
+   "dur": 2.43,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_rent_paid_1.mp3",
+   "who": "max",
+   "cat": "rent_paid",
+   "text": "Geschafft, noch ein Monat Dach über dem Kopf.",
+   "say": "Geschafft, noch ein Monat Dach über dem Kopf.",
+   "dur": 3.0,
+   "quelle": "neu"
+  },
+  {
+   "file": "max_rent_paid_2.mp3",
+   "who": "max",
+   "cat": "rent_paid",
+   "text": "Kowalski ist zufrieden. Das ist selten.",
+   "say": "Kowalski ist zufrieden. Das ist selten.",
+   "dur": 2.77,
+   "quelle": "neu"
+  },
+  {
+   "file": "kowalski_rent_due_0.mp3",
+   "who": "kowalski",
+   "cat": "rent_due",
+   "text": "Herr Berger! Die Miete ist fällig.",
+   "say": "[firm] Herr Berger! Die Miete ist fällig.",
+   "dur": 2.69,
+   "quelle": "neu"
+  },
+  {
+   "file": "kowalski_rent_due_1.mp3",
+   "who": "kowalski",
+   "cat": "rent_due",
+   "text": "Der Monat ist um. Das Geld bitte, Herr Berger.",
+   "say": "[firm] Der Monat ist um. Das Geld bitte, Herr Berger.",
+   "dur": 3.32,
+   "quelle": "neu"
+  },
+  {
+   "file": "kowalski_risk_high_0.mp3",
+   "who": "kowalski",
+   "cat": "risk_high",
+   "text": "Noch ein Fehler, und Sie stehen auf der Straße.",
+   "say": "[firm] Noch ein Fehler, und Sie stehen auf der Straße.",
+   "dur": 3.24,
+   "quelle": "neu"
+  },
+  {
+   "file": "kowalski_risk_high_1.mp3",
+   "who": "kowalski",
+   "cat": "risk_high",
+   "text": "Ihre Koffer sind schon gepackt. Das habe ich gesehen.",
+   "say": "[annoyed] Ihre Koffer sind schon gepackt. Das habe ich gesehen.",
+   "dur": 3.47,
+   "quelle": "neu"
+  },
+  {
+   "file": "kowalski_game_over_0.mp3",
+   "who": "kowalski",
+   "cat": "game_over",
+   "text": "Die Schlösser sind getauscht, Herr Berger.",
+   "say": "[firm] Die Schlösser sind getauscht, Herr Berger.",
+   "dur": 2.69,
+   "quelle": "neu"
+  },
+  {
+   "file": "kowalski_bought_0.mp3",
+   "who": "kowalski",
+   "cat": "bought",
+   "text": "Was ist denn das für ein Ding? Das kommt mir nicht in die Wohnung!",
+   "say": "[annoyed] Was ist denn das für ein Ding? Das kommt mir nicht in die Wohnung!",
+   "dur": 4.28,
+   "quelle": "neu"
+  },
+  {
+   "file": "kowalski_idle_0.mp3",
+   "who": "kowalski",
+   "cat": "idle",
+   "text": "Ich höre Sie, Herr Berger. Ich höre alles.",
+   "say": "[annoyed] Ich höre Sie, Herr Berger. Ich höre alles.",
+   "dur": 3.16,
+   "quelle": "neu"
+  },
+  {
+   "file": "pixel_bought_0.mp3",
+   "who": "pixel",
+   "cat": "bought",
+   "text": "Neues Equipment! Ich baue das sofort ein!",
+   "say": "[excited] Neues Equipment! Ich baue das sofort ein!",
+   "dur": 3.4,
+   "quelle": "neu"
+  },
+  {
+   "file": "pixel_lag_0.mp3",
+   "who": "pixel",
+   "cat": "lag",
+   "text": "Oh nein, der Laptop wird wieder heiß!",
+   "say": "[surprised] Oh nein, der Laptop wird wieder heiß!",
+   "dur": 2.51,
+   "quelle": "neu"
+  },
+  {
+   "file": "pixel_idle_0.mp3",
+   "who": "pixel",
+   "cat": "idle",
+   "text": "Ich bin hier der Moderator. Das heißt, ich darf alles. Fast.",
+   "say": "Ich bin hier der Moderator. Das heißt, ich darf alles. Fast.",
+   "dur": 4.44,
+   "quelle": "neu"
+  }
+ ]
+}

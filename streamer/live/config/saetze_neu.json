@@ -1,33 +1,66 @@
 {
- "hinweis": "ENTWURF zur Freigabe. Neue Saetze fuer das Live. Max nutzt zusaetzlich die 110 vorhandenen Clips. Zahlen im Text als Woerter, Tags in [eckigen Klammern] sind ElevenLabs-Regieanweisungen.",
+ "hinweis": "Test-Satz (12.11.): Max hat die meisten, andere nur wenige. Kai, Oma Inge, Chad, Troll Tom kommen spaeter (neue Stimmen noetig). Keine Doppelten zu den 110 ZIP-Clips (geprueft per Textvergleich).",
  "max": {
-  "buy": ["Gekauft! Das gönne ich mir jetzt einfach.", "Neuer Gegenstand im Zimmer! Das sieht schon besser aus.", "Ich habe es mir gekauft. Mama wäre stolz. Oder sauer.", "Endlich! Das wollte ich schon ewig haben.", "Kauf-Alarm! Mein Zimmer wird immer besser.", "Das passt sogar durch die Tür. Danke, ihr Legenden!", "Das Zimmer ist voll, aber für mehr ist immer Platz.", "Kowalski darf das nicht sehen. Schnell verstecken!"],
-  "game_over": ["Das war's. Der Koffer steht vor der Tür. Ich bin obdachlos.", "Rausgeflogen! Kowalski hat die Schlösser getauscht.", "Game Over. Aber ein echter Streamer gibt nie auf. Neue Runde!", "Ich schlafe heute im Auto. Aber morgen fange ich wieder an."],
-  "new_round": ["Neue Runde, neues Glück! Die Miete wartet schon.", "Wieder bei null. Aber diesmal mache ich es besser.", "Zurück in die Bude. Auf geht's!"],
-  "rent_due": ["Die Miete ist fällig! Hoffentlich reicht das Geld.", "Heute ist Miettag. Mir wird schlecht.", "Kowalski kommt gleich. Tut so, als wäre ich nicht da."],
-  "rent_paid": ["Miete bezahlt! Ich darf bleiben.", "Geschafft, noch ein Monat Dach über dem Kopf.", "Kowalski ist zufrieden. Das ist selten."],
-  "rent_failed": ["Ich konnte die Miete nicht zahlen. Das gibt Ärger.", "Zu wenig Geld. Der Rauswurf rückt näher."]},
+  "buy": [
+   "Gekauft! Das gönne ich mir jetzt einfach.",
+   "Neuer Gegenstand im Zimmer! Das sieht schon besser aus.",
+   "Ich habe es mir gekauft. Mama wäre stolz. Oder sauer.",
+   "Endlich! Das wollte ich schon ewig haben.",
+   "Kauf-Alarm! Mein Zimmer wird immer besser.",
+   "Das passt sogar durch die Tür. Danke, ihr Legenden!",
+   "Das Zimmer ist voll, aber für mehr ist immer Platz.",
+   "Kowalski darf das nicht sehen. Schnell verstecken!"
+  ],
+  "game_over": [
+   "Das war's. Der Koffer steht vor der Tür. Ich bin obdachlos.",
+   "Rausgeflogen! Kowalski hat die Schlösser getauscht.",
+   "Game Over. Aber ein echter Streamer gibt nie auf. Neue Runde!",
+   "Ich schlafe heute im Auto. Aber morgen fange ich wieder an."
+  ],
+  "new_round": [
+   "Von vorn! Die Miete wartet schon wieder.",
+   "Wieder bei null. Aber diesmal mache ich es besser.",
+   "Zurück in die Bude. Auf geht's!"
+  ],
+  "rent_due": [
+   "Die Miete ist fällig! Hoffentlich reicht das Geld.",
+   "Heute ist Miettag. Mir wird schlecht.",
+   "Kowalski kommt gleich. Tut so, als wäre ich nicht da."
+  ],
+  "rent_paid": [
+   "Miete bezahlt! Ich darf bleiben.",
+   "Geschafft, noch ein Monat Dach über dem Kopf.",
+   "Kowalski ist zufrieden. Das ist selten."
+  ]
+ },
  "kowalski": {
-  "rent_due": ["[firm] Herr Berger! Die Miete ist fällig.", "[annoyed] Ich stehe vor Ihrer Tür. Machen Sie auf.", "[firm] Der Monat ist um. Das Geld bitte, Herr Berger.", "[firm] Ich zähle bis drei. Eins."],
-  "risk_high": ["[annoyed] Herr Berger, ich verliere die Geduld.", "[firm] Noch ein Fehler, und Sie stehen auf der Straße.", "[annoyed] Ihre Koffer sind schon gepackt. Das habe ich gesehen.", "[firm] Das wird knapp für Sie."],
-  "rent_paid": ["[surprised] Sie haben bezahlt? Na sowas.", "[firm] Gut. Aber ich beobachte Sie weiter."],
-  "game_over": ["[firm] Die Schlösser sind getauscht, Herr Berger.", "[annoyed] Ich habe es Ihnen gesagt."],
-  "bought": ["[annoyed] Was ist denn das für ein Ding? Das kommt mir nicht in die Wohnung!", "[firm] Alles, was Sie kaufen, fliegt mit, wenn Sie fliegen.", "[annoyed] Hauptsache, Sie bezahlen die Miete."],
-  "idle": ["[annoyed] Ich höre Sie, Herr Berger. Ich höre alles.", "[firm] Das Treppenhaus putzt sich nicht von allein.", "[annoyed] Wer sind die ganzen Leute da bei Ihnen im Handy?", "[firm] Leise bitte. Es ist ein Mietshaus."],
-  "gift": ["[surprised] Die Leute schenken Ihnen Geld? Fragen Sie, ob sie auch meine Miete übernehmen.", "[annoyed] Spenden Sie mir lieber was."]},
+  "rent_due": [
+   "[firm] Herr Berger! Die Miete ist fällig.",
+   "[firm] Der Monat ist um. Das Geld bitte, Herr Berger."
+  ],
+  "risk_high": [
+   "[firm] Noch ein Fehler, und Sie stehen auf der Straße.",
+   "[annoyed] Ihre Koffer sind schon gepackt. Das habe ich gesehen."
+  ],
+  "game_over": [
+   "[firm] Die Schlösser sind getauscht, Herr Berger."
+  ],
+  "bought": [
+   "[annoyed] Was ist denn das für ein Ding? Das kommt mir nicht in die Wohnung!"
+  ],
+  "idle": [
+   "[annoyed] Ich höre Sie, Herr Berger. Ich höre alles."
+  ]
+ },
  "pixel": {
-  "bought": ["[excited] Neues Equipment! Ich baue das sofort ein!", "[excited] Das ist ein richtiges Upgrade. Endlich!", "[excited] Mit dem Ding läuft dein Stream viel besser."],
-  "idle": ["[excited] Tipp: Wer abstimmt, hilft Max wirklich!", "Ich bin hier der Moderator. Das heißt, ich darf alles. Fast.", "[excited] Hast du gesehen? Der Stream ruckelt gar nicht mehr!"],
-  "lag": ["[surprised] Oh nein, der Laptop wird wieder heiß!", "Max, mach den Lüfter sauber!"],
-  "gift": ["[excited] Wow, krass! Danke für das Geschenk!", "[excited] Das geht direkt aufs Konto, ich hab's gesehen!"]},
- "kai": {
-  "risk_high": ["[sarcastic] Na, Max? Schon obdachlos? Ich hab dir einen Karton mitgebracht.", "[sarcastic] Dein Risiko ist riesig. Das sehe ich von hier."],
-  "goal": ["[sarcastic] Netter Versuch, Kleiner. Ich hab zwei Millionen Follower.", "[sarcastic] Ein Mikro? Süß. Ich hab drei."],
-  "idle": ["[sarcastic] Ich schaue nur kurz vorbei. Von oben.", "[sarcastic] Falls du Tipps brauchst: Werde besser."]},
- "oma": {
-  "idle": ["Max, ich habe Kuchen gebracht!", "Zu meiner Zeit hatte man das Geld im Sparstrumpf.", "Dein Chat ist sehr laut, mein Junge.", "Grüß mir die Leute im Handy!"]},
- "chad": {
-  "idle": ["[smooth] Mein Kurs kostet nur neunhundertneunundneunzig Euro!", "[smooth] Ich verrate dir das Geheimnis, aber erst nach der Zahlung.", "[smooth] Streamer-Millionär in drei Tagen, garantiert!", "[smooth] Das ist kein Scam. Ehrenwort."]},
- "troll": {
-  "idle": ["Aufgeben. Jetzt.", "Dein Stream ist langweilig.", "Ich schaue nur wegen der Kommentare.", "Du schaffst das nie."]}
+  "bought": [
+   "[excited] Neues Equipment! Ich baue das sofort ein!"
+  ],
+  "lag": [
+   "[surprised] Oh nein, der Laptop wird wieder heiß!"
+  ],
+  "idle": [
+   "Ich bin hier der Moderator. Das heißt, ich darf alles. Fast."
+  ]
+ }
 }
