@@ -18,6 +18,9 @@ CLEAN = False      # Clip-Rendering: ohne HUD und Untertitel
 from capalign import parse_cap, chunk_words, token_times
 
 
+CAP_LEAD = 0.12   # Sekunden
+
+
 def build_caps(ep):
     out = []   # (t_start, t_end, who, chunk)
     for sh in ep["shots"]:
@@ -30,8 +33,8 @@ def build_caps(ep):
             for ch in chunks:
                 starts.append(st[pos]); pos += len(ch); ends.append(max(en[pos - 1], st[pos - 1]))
             for k, ch in enumerate(chunks):
-                a_ = starts[k]
-                b_ = starts[k + 1] if k + 1 < len(chunks) else ends[k] + 0.2
+                a_ = max(0.0, starts[k] - CAP_LEAD) if k else starts[k]     # Untertitel leicht vor dem Wort einblenden (Messung: im Schnitt ca. 0,1 s zu spaet)
+                b_ = max(0.0, starts[k + 1] - CAP_LEAD) if k + 1 < len(chunks) else ends[k] + 0.2
                 out.append((base + a_, base + max(b_, a_ + 0.15), ln["who"], ch))
     return out
 
