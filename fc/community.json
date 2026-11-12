@@ -3,12 +3,14 @@
   "fans": {
     "2": 67,
     "3": 110,
-    "4": 120
+    "4": 120,
+    "5": 127
   },
   "likes": {
     "2": 83,
     "3": 169,
-    "4": 49
+    "4": 49,
+    "5": 53
   },
   "vote1": {
     "A": 75,
@@ -107,7 +109,8 @@
   },
   "teilen_regel": "Ab Tag 3: 1 Teilen = 3 EUR (Teilungen zaehlen erst ab Tag 3)",
   "teilungen": {
-    "4": 46
+    "4": 46,
+    "5": 38
   },
   "abrechnung_tag4": {
     "quelle": "Apify 2026-11-11, Tag-3-Video",
@@ -122,5 +125,21 @@
   "vote3": {
     "gewinner": "B Rasen",
     "hinweis": "in den Kommentaren nur B sichtbar (@jeremy151009, @sebbo503, @daripedder9)"
+  },
+  "abrechnung_tag5": {
+    "quelle": "Apify 2026-11-12, Tag-4-Video",
+    "kasse_vorher": 1767,
+    "likes": 53,
+    "teilungen": 38,
+    "neue_follower": 7,
+    "kasse_nachher_vor_kauf": 1969,
+    "stuermer_preis": 1500,
+    "kasse_nach_kauf": 469,
+    "imbiss": "gespendet von @ballerrl_27",
+    "flutlichter": "gespendet von @daripedder9"
+  },
+  "vote4": {
+    "gewinner": "A Krasser Stuermer (1.500 EUR)",
+    "hinweis": "vom Nutzer bestaetigt; in den Kommentaren sichtbar: B von @alec.dtz, @jeremy151009, @daripedder9"
   }
 }
