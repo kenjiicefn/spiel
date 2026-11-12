@@ -31,3 +31,8 @@ Sturm (ST, ST): 11 Jeremy_MGD | NEUER krasser Stuermer (Nr./Name offen)
 Bank: 12 @maxprvt07 (Ersatztorwart), 99 Hans (Bankwaermer)
 Trainer: @Ben. Kapitaen: Rob.
 Hinweis: Mit den bekannten Figuren fehlen ein Verteidiger (Vorschlag @romeostegmann, Nr. 6) und ein zentraler Mittelfeldspieler (Vorschlag @domme_125, Nr. 8).
+
+## Freigaben
+Aufstellung bestaetigt (6 @romeostegmann, 8 @domme_125). Abstimmungs-Optionen A Gegengerade 1.500 / B Trainingsplatz 800 / C Mannschaftsbus 1.200 bestaetigt.
+Stuermer als Vorschlag erfunden (Nutzer hat Name/Look nicht geliefert): Rocco Blitz, Nr. 17, goldene Haare, Sonnenbrille, Goldkette. Auswaertsspiel ohne Gegnernamen ("morgen auswaerts").
+Sprechtext-Entwurf: tag-05/elevenlabs/max-A.txt (wartet auf Freigabe, Stimme erst auf Zeichen).
