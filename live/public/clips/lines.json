@@ -1344,5 +1344,725 @@
    "voice": "mama",
    "dur": 3.76
   }
+ ],
+ "dq13": [
+  {
+   "file": "max_dq13_n0.mp3",
+   "text": "Der Nachbar sucht einen Hundesitter. A: annehmen. B: Videos drehen.",
+   "voice": "max",
+   "dur": 5.53
+  }
+ ],
+ "dq14": [
+  {
+   "file": "max_dq14_n0.mp3",
+   "text": "Ein Kiosk sucht heute eine Aushilfe. A: aushelfen. B: schlafen.",
+   "voice": "max",
+   "dur": 5.33
+  }
+ ],
+ "dq15": [
+  {
+   "file": "max_dq15_n0.mp3",
+   "text": "Ein Rubbellos im Briefkasten! A: rubbeln. B: an Mama verschenken.",
+   "voice": "max",
+   "dur": 5.25
+  }
+ ],
+ "dq16": [
+  {
+   "file": "max_dq16_n0.mp3",
+   "text": "Ein Fremder will mein Fahrrad. A: für achtzig verkaufen. B: auf mehr hoffen.",
+   "voice": "max",
+   "dur": 5.32
+  }
+ ],
+ "dq17": [
+  {
+   "file": "max_dq17_n0.mp3",
+   "text": "Ein Laden bietet mir einen Werbedeal. A: annehmen. B: verhandeln.",
+   "voice": "max",
+   "dur": 4.81
+  }
+ ],
+ "dq18": [
+  {
+   "file": "max_dq18_n0.mp3",
+   "text": "Die Waschmaschine ist kaputt. A: selbst reparieren. B: Handwerker rufen.",
+   "voice": "max",
+   "dur": 5.12
+  }
+ ],
+ "dq19": [
+  {
+   "file": "max_dq19_n0.mp3",
+   "text": "Ich bin zu einer Party eingeladen. A: hingehen. B: zuhause streamen.",
+   "voice": "max",
+   "dur": 4.99
+  }
+ ],
+ "dq20": [
+  {
+   "file": "max_dq20_n0.mp3",
+   "text": "Ein Influencer will mit mir kollaborieren. A: machen. B: allein weitermachen.",
+   "voice": "max",
+   "dur": 5.3
+  }
+ ],
+ "dq21": [
+  {
+   "file": "max_dq21_n0.mp3",
+   "text": "Ich kann Bücher verkaufen. A: Flohmarkt. B: online.",
+   "voice": "max",
+   "dur": 4.21
+  }
+ ],
+ "dq22": [
+  {
+   "file": "max_dq22_n0.mp3",
+   "text": "Ein Fan schenkt mir einen Pizza-Gutschein. A: einlösen. B: verkaufen.",
+   "voice": "max",
+   "dur": 4.83
+  }
+ ],
+ "dq23": [
+  {
+   "file": "max_dq23_n0.mp3",
+   "text": "Mama will mich zum Familienessen mitnehmen. A: mitgehen. B: Ausreden.",
+   "voice": "max",
+   "dur": 4.97
+  }
+ ],
+ "dq24": [
+  {
+   "file": "max_dq24_n0.mp3",
+   "text": "Eine Firma sucht Produkttester. A: mitmachen. B: skeptisch bleiben.",
+   "voice": "max",
+   "dur": 4.79
+  }
+ ],
+ "dq25": [
+  {
+   "file": "max_dq25_n0.mp3",
+   "text": "Ich könnte meine Gitarre verkaufen. A: verkaufen. B: behalten und üben.",
+   "voice": "max",
+   "dur": 5.07
+  }
+ ],
+ "dq26": [
+  {
+   "file": "max_dq26_n0.mp3",
+   "text": "Der Vermieter erhöht die Miete. A: Widerspruch. B: einfach zahlen.",
+   "voice": "max",
+   "dur": 4.74
+  }
+ ],
+ "dq27": [
+  {
+   "file": "max_dq27_n0.mp3",
+   "text": "Ein Streamer bietet mir einen Raid an. A: annehmen. B: allein bleiben.",
+   "voice": "max",
+   "dur": 4.86
+  }
+ ],
+ "dq28": [
+  {
+   "file": "max_dq28_n0.mp3",
+   "text": "Ich habe einen Fitnessstudio-Gutschein. A: trainieren. B: weiterverkaufen.",
+   "voice": "max",
+   "dur": 4.79
+  }
+ ],
+ "dq29": [
+  {
+   "file": "max_dq29_n0.mp3",
+   "text": "Ein Unbekannter verkauft Aktien-Tipps. A: kaufen. B: auf keinen Fall.",
+   "voice": "max",
+   "dur": 5.11
+  }
+ ],
+ "dq30": [
+  {
+   "file": "max_dq30_n0.mp3",
+   "text": "Mein Laptop ist kaputt. A: reparieren. B: neu kaufen auf Raten.",
+   "voice": "max",
+   "dur": 4.7
+  }
+ ],
+ "dq31": [
+  {
+   "file": "max_dq31_n0.mp3",
+   "text": "Eine Zeitung will ein Interview. A: Interview geben. B: absagen.",
+   "voice": "max",
+   "dur": 4.57
+  }
+ ],
+ "dq32": [
+  {
+   "file": "max_dq32_n0.mp3",
+   "text": "Opa schenkt mir ein altes Radio. A: behalten. B: verkaufen.",
+   "voice": "max",
+   "dur": 4.37
+  }
+ ],
+ "dq33": [
+  {
+   "file": "max_dq33_n0.mp3",
+   "text": "Ein Fan lädt mich ins Ferienhaus ein. A: hinfahren. B: zuhause bleiben.",
+   "voice": "max",
+   "dur": 4.77
+  }
+ ],
+ "dq34": [
+  {
+   "file": "max_dq34_n0.mp3",
+   "text": "Ein Radiosender sucht Anrufer. A: mitmachen. B: lieber nicht.",
+   "voice": "max",
+   "dur": 4.46
+  }
+ ],
+ "dq35": [
+  {
+   "file": "max_dq35_n0.mp3",
+   "text": "Die Heizung fällt aus. A: selbst reparieren. B: Vermieter anrufen.",
+   "voice": "max",
+   "dur": 4.55
+  }
+ ],
+ "dq36": [
+  {
+   "file": "max_dq36_n0.mp3",
+   "text": "Ein Online-Kurs gratis! A: testen. B: keine Zeit.",
+   "voice": "max",
+   "dur": 4.37
+  }
+ ],
+ "dq37": [
+  {
+   "file": "max_dq37_n0.mp3",
+   "text": "Ein Bekannter bietet mir ein Praktikum an. A: annehmen. B: weiterstreamen.",
+   "voice": "max",
+   "dur": 4.83
+  }
+ ],
+ "dq38": [
+  {
+   "file": "max_dq38_n0.mp3",
+   "text": "Probetraining beim Verein! A: hingehen. B: absagen.",
+   "voice": "max",
+   "dur": 4.18
+  }
+ ],
+ "dq39": [
+  {
+   "file": "max_dq39_n0.mp3",
+   "text": "Eine Freundin braucht Umzugshelfer. A: helfen. B: keine Lust.",
+   "voice": "max",
+   "dur": 4.33
+  }
+ ],
+ "dq40": [
+  {
+   "file": "max_dq40_n0.mp3",
+   "text": "Ich will für ein Mikrofon sparen. A: gebraucht kaufen. B: neu auf Pump.",
+   "voice": "max",
+   "dur": 4.7
+  }
+ ],
+ "dq41": [
+  {
+   "file": "max_dq41_n0.mp3",
+   "text": "Ein Fan zahlt für ein Foto. A: Foto machen. B: ablehnen.",
+   "voice": "max",
+   "dur": 4.3
+  }
+ ],
+ "dq42": [
+  {
+   "file": "max_dq42_n0.mp3",
+   "text": "Ich kann auf eine Gaming-Messe. A: Ticket kaufen. B: sparen.",
+   "voice": "max",
+   "dur": 4.09
+  }
+ ],
+ "dr13A": [
+  {
+   "file": "max_dr13A_n0.mp3",
+   "text": "Hundesitten! Ich bin tierlieb.",
+   "voice": "max",
+   "dur": 1.92
+  }
+ ],
+ "dr13B": [
+  {
+   "file": "max_dr13B_n0.mp3",
+   "text": "Videos statt Hund. Der Nachbar seufzt.",
+   "voice": "max",
+   "dur": 2.56
+  }
+ ],
+ "dr14A": [
+  {
+   "file": "max_dr14A_n0.mp3",
+   "text": "Ich stehe hinter dem Tresen!",
+   "voice": "max",
+   "dur": 1.48
+  }
+ ],
+ "dr14B": [
+  {
+   "file": "max_dr14B_n0.mp3",
+   "text": "Ich schlafe. Das Geld muss warten.",
+   "voice": "max",
+   "dur": 2.15
+  }
+ ],
+ "dr15A": [
+  {
+   "file": "max_dr15A_n0.mp3",
+   "text": "Ich rubble! Bitte, bitte, bitte.",
+   "voice": "max",
+   "dur": 2.5
+  }
+ ],
+ "dr15B": [
+  {
+   "file": "max_dr15B_n0.mp3",
+   "text": "Mama bekommt das Los. Sie wird misstrauisch.",
+   "voice": "max",
+   "dur": 2.59
+  }
+ ],
+ "dr16A": [
+  {
+   "file": "max_dr16A_n0.mp3",
+   "text": "Verkauft! Tschüss, Fahrrad.",
+   "voice": "max",
+   "dur": 1.85
+  }
+ ],
+ "dr16B": [
+  {
+   "file": "max_dr16B_n0.mp3",
+   "text": "Ich warte auf mehr. Mutig.",
+   "voice": "max",
+   "dur": 1.96
+  }
+ ],
+ "dr17A": [
+  {
+   "file": "max_dr17A_n0.mp3",
+   "text": "Werbedeal! Ich bin ein Profi.",
+   "voice": "max",
+   "dur": 2.07
+  }
+ ],
+ "dr17B": [
+  {
+   "file": "max_dr17B_n0.mp3",
+   "text": "Verhandeln! Jetzt wird es hart.",
+   "voice": "max",
+   "dur": 2.11
+  }
+ ],
+ "dr18A": [
+  {
+   "file": "max_dr18A_n0.mp3",
+   "text": "Ich repariere selbst. Wie schwer kann das sein?",
+   "voice": "max",
+   "dur": 2.66
+  }
+ ],
+ "dr18B": [
+  {
+   "file": "max_dr18B_n0.mp3",
+   "text": "Der Handwerker kommt. Mein Konto weint.",
+   "voice": "max",
+   "dur": 2.53
+  }
+ ],
+ "dr19A": [
+  {
+   "file": "max_dr19A_n0.mp3",
+   "text": "Party! Ich nehme Snacks mit.",
+   "voice": "max",
+   "dur": 1.91
+  }
+ ],
+ "dr19B": [
+  {
+   "file": "max_dr19B_n0.mp3",
+   "text": "Ich streame lieber. Die Party feiert ohne mich.",
+   "voice": "max",
+   "dur": 2.76
+  }
+ ],
+ "dr20A": [
+  {
+   "file": "max_dr20A_n0.mp3",
+   "text": "Kollab! Das wird episch.",
+   "voice": "max",
+   "dur": 2.28
+  }
+ ],
+ "dr20B": [
+  {
+   "file": "max_dr20B_n0.mp3",
+   "text": "Ich bleibe allein. Das hat auch Stil.",
+   "voice": "max",
+   "dur": 2.26
+  }
+ ],
+ "dr21A": [
+  {
+   "file": "max_dr21A_n0.mp3",
+   "text": "Flohmarkt! Frühaufstehen, hurra.",
+   "voice": "max",
+   "dur": 2.55
+  }
+ ],
+ "dr21B": [
+  {
+   "file": "max_dr21B_n0.mp3",
+   "text": "Online einstellen. Ich liebe Klicks.",
+   "voice": "max",
+   "dur": 2.43
+  }
+ ],
+ "dr22A": [
+  {
+   "file": "max_dr22A_n0.mp3",
+   "text": "Pizza! Das wird ein Fest.",
+   "voice": "max",
+   "dur": 1.94
+  }
+ ],
+ "dr22B": [
+  {
+   "file": "max_dr22B_n0.mp3",
+   "text": "Gutschein verkauft. Keine Pizza heute.",
+   "voice": "max",
+   "dur": 2.35
+  }
+ ],
+ "dr23A": [
+  {
+   "file": "max_dr23A_n0.mp3",
+   "text": "Ich gehe mit. Mama strahlt.",
+   "voice": "max",
+   "dur": 2.15
+  }
+ ],
+ "dr23B": [
+  {
+   "file": "max_dr23B_n0.mp3",
+   "text": "Ausreden. Mama kennt sie alle.",
+   "voice": "max",
+   "dur": 2.04
+  }
+ ],
+ "dr24A": [
+  {
+   "file": "max_dr24A_n0.mp3",
+   "text": "Testen! Ich bin Experte.",
+   "voice": "max",
+   "dur": 1.9
+  }
+ ],
+ "dr24B": [
+  {
+   "file": "max_dr24B_n0.mp3",
+   "text": "Ich bleibe skeptisch. Klug oder feige?",
+   "voice": "max",
+   "dur": 2.83
+  }
+ ],
+ "dr25A": [
+  {
+   "file": "max_dr25A_n0.mp3",
+   "text": "Gitarre verkauft. Mein Lied ist aus.",
+   "voice": "max",
+   "dur": 2.34
+  }
+ ],
+ "dr25B": [
+  {
+   "file": "max_dr25B_n0.mp3",
+   "text": "Ich übe weiter. Der Nachbar leidet.",
+   "voice": "max",
+   "dur": 2.24
+  }
+ ],
+ "dr26A": [
+  {
+   "file": "max_dr26A_n0.mp3",
+   "text": "Widerspruch! Jetzt wird es juristisch.",
+   "voice": "max",
+   "dur": 2.38
+  }
+ ],
+ "dr26B": [
+  {
+   "file": "max_dr26B_n0.mp3",
+   "text": "Ich zahle. Mein Konto seufzt.",
+   "voice": "max",
+   "dur": 2.26
+  }
+ ],
+ "dr27A": [
+  {
+   "file": "max_dr27A_n0.mp3",
+   "text": "Raid angenommen! Hallo, Fremde.",
+   "voice": "max",
+   "dur": 2.23
+  }
+ ],
+ "dr27B": [
+  {
+   "file": "max_dr27B_n0.mp3",
+   "text": "Ich bleibe allein. Das ist mein Stil.",
+   "voice": "max",
+   "dur": 2.18
+  }
+ ],
+ "dr28A": [
+  {
+   "file": "max_dr28A_n0.mp3",
+   "text": "Ich trainiere! Morgen tut alles weh.",
+   "voice": "max",
+   "dur": 2.52
+  }
+ ],
+ "dr28B": [
+  {
+   "file": "max_dr28B_n0.mp3",
+   "text": "Gutschein verkauft. Muskeln überbewertet.",
+   "voice": "max",
+   "dur": 2.69
+  }
+ ],
+ "dr29A": [
+  {
+   "file": "max_dr29A_n0.mp3",
+   "text": "Tipps gekauft. Das wird teuer.",
+   "voice": "max",
+   "dur": 1.99
+  }
+ ],
+ "dr29B": [
+  {
+   "file": "max_dr29B_n0.mp3",
+   "text": "Finger weg. Das war klug.",
+   "voice": "max",
+   "dur": 1.84
+  }
+ ],
+ "dr30A": [
+  {
+   "file": "max_dr30A_n0.mp3",
+   "text": "Ich repariere den Laptop. Daumen drücken.",
+   "voice": "max",
+   "dur": 2.36
+  }
+ ],
+ "dr30B": [
+  {
+   "file": "max_dr30B_n0.mp3",
+   "text": "Neuer Laptop auf Raten. Mutig.",
+   "voice": "max",
+   "dur": 2.35
+  }
+ ],
+ "dr31A": [
+  {
+   "file": "max_dr31A_n0.mp3",
+   "text": "Interview! Ich bin berühmt.",
+   "voice": "max",
+   "dur": 1.95
+  }
+ ],
+ "dr31B": [
+  {
+   "file": "max_dr31B_n0.mp3",
+   "text": "Interview abgesagt. Meine Zeit kommt.",
+   "voice": "max",
+   "dur": 2.44
+  }
+ ],
+ "dr32A": [
+  {
+   "file": "max_dr32A_n0.mp3",
+   "text": "Radio behalten. Opa wäre stolz.",
+   "voice": "max",
+   "dur": 2.38
+  }
+ ],
+ "dr32B": [
+  {
+   "file": "max_dr32B_n0.mp3",
+   "text": "Radio verkauft. Opa nicht so sehr.",
+   "voice": "max",
+   "dur": 2.37
+  }
+ ],
+ "dr33A": [
+  {
+   "file": "max_dr33A_n0.mp3",
+   "text": "Ferienhaus! Ich packe sofort.",
+   "voice": "max",
+   "dur": 2.31
+  }
+ ],
+ "dr33B": [
+  {
+   "file": "max_dr33B_n0.mp3",
+   "text": "Ich bleibe zuhause. Gemütlich, aber öde.",
+   "voice": "max",
+   "dur": 2.82
+  }
+ ],
+ "dr34A": [
+  {
+   "file": "max_dr34A_n0.mp3",
+   "text": "Ich rufe an! Hoffentlich nicht besetzt.",
+   "voice": "max",
+   "dur": 2.28
+  }
+ ],
+ "dr34B": [
+  {
+   "file": "max_dr34B_n0.mp3",
+   "text": "Ich lasse es. Radio ohne mich.",
+   "voice": "max",
+   "dur": 2.14
+  }
+ ],
+ "dr35A": [
+  {
+   "file": "max_dr35A_n0.mp3",
+   "text": "Ich repariere selbst. Es wird kalt.",
+   "voice": "max",
+   "dur": 2.23
+  }
+ ],
+ "dr35B": [
+  {
+   "file": "max_dr35B_n0.mp3",
+   "text": "Vermieter angerufen. Er geht nie ran.",
+   "voice": "max",
+   "dur": 2.35
+  }
+ ],
+ "dr36A": [
+  {
+   "file": "max_dr36A_n0.mp3",
+   "text": "Kurs getestet. Ich bin schlau.",
+   "voice": "max",
+   "dur": 1.89
+  }
+ ],
+ "dr36B": [
+  {
+   "file": "max_dr36B_n0.mp3",
+   "text": "Keine Zeit. Mein Terminkalender lacht.",
+   "voice": "max",
+   "dur": 2.4
+  }
+ ],
+ "dr37A": [
+  {
+   "file": "max_dr37A_n0.mp3",
+   "text": "Praktikum! Ich werde Profi.",
+   "voice": "max",
+   "dur": 1.99
+  }
+ ],
+ "dr37B": [
+  {
+   "file": "max_dr37B_n0.mp3",
+   "text": "Ich streame weiter. Das Chaos bleibt.",
+   "voice": "max",
+   "dur": 2.32
+  }
+ ],
+ "dr38A": [
+  {
+   "file": "max_dr38A_n0.mp3",
+   "text": "Probetraining! Ich gebe alles.",
+   "voice": "max",
+   "dur": 2.15
+  }
+ ],
+ "dr38B": [
+  {
+   "file": "max_dr38B_n0.mp3",
+   "text": "Abgesagt. Mein Sofa hat gewonnen.",
+   "voice": "max",
+   "dur": 2.12
+  }
+ ],
+ "dr39A": [
+  {
+   "file": "max_dr39A_n0.mp3",
+   "text": "Ich helfe beim Umzug. Kisten, Kisten, Kisten.",
+   "voice": "max",
+   "dur": 3.1
+  }
+ ],
+ "dr39B": [
+  {
+   "file": "max_dr39B_n0.mp3",
+   "text": "Keine Lust. Die Freundin schmollt.",
+   "voice": "max",
+   "dur": 2.06
+  }
+ ],
+ "dr40A": [
+  {
+   "file": "max_dr40A_n0.mp3",
+   "text": "Gebrauchtes Mikro! Klingt trotzdem gut.",
+   "voice": "max",
+   "dur": 2.31
+  }
+ ],
+ "dr40B": [
+  {
+   "file": "max_dr40B_n0.mp3",
+   "text": "Neues Mikro auf Pump. Mutig.",
+   "voice": "max",
+   "dur": 2.23
+  }
+ ],
+ "dr41A": [
+  {
+   "file": "max_dr41A_n0.mp3",
+   "text": "Foto! Bitte lächeln.",
+   "voice": "max",
+   "dur": 1.58
+  }
+ ],
+ "dr41B": [
+  {
+   "file": "max_dr41B_n0.mp3",
+   "text": "Kein Foto. Der Fan ist traurig.",
+   "voice": "max",
+   "dur": 2.27
+  }
+ ],
+ "dr42A": [
+  {
+   "file": "max_dr42A_n0.mp3",
+   "text": "Ticket gekauft! Ich bin ein Gamer.",
+   "voice": "max",
+   "dur": 2.16
+  }
+ ],
+ "dr42B": [
+  {
+   "file": "max_dr42B_n0.mp3",
+   "text": "Ich spare. Das ist erwachsen.",
+   "voice": "max",
+   "dur": 1.9
+  }
  ]
 }
