@@ -28,7 +28,7 @@ g.like(10, 1000); assert.ok(says.includes('like_milestone'));
 
 // Abstimmung A/B: Parser, eine Stimme je Nutzer (letzte zaehlt)
 assert.strictEqual(g.parseVote('a'), 'A'); assert.strictEqual(g.parseVote('Option B'), 'B'); assert.strictEqual(g.parseVote('b)'), 'B');
-assert.strictEqual(g.parseVote('ich waehle A weil'), null);
+assert.strictEqual(g.parseVote('ich waehle A weil'), 'A');   // kurzer Satz mit genau einer Wahl zaehlt
 g.startDecision(); g.phase = 'vote';
 assert.ok(g.vote(U(5), 'A')); assert.ok(g.vote(U(6), 'B')); assert.ok(g.vote(U(7), 'B')); g.vote(U(5), 'B');
 const snap = g.snapshot(); assert.strictEqual(snap.decision.votesA, 0); assert.strictEqual(snap.decision.votesB, 3);
@@ -62,7 +62,7 @@ console.log('Spiellogik: alle Tests bestanden');
   assert.ok(g2.vote({ id: 'p1', name: 'P1' }, 'B'));
   g2.startDecision();
   assert.strictEqual(g2.snapshot().decision.votesB, 1);
-  for (const [t, r] of [['A', 'A'], ['b', 'B'], ['B!', 'B'], ['Option a', 'A'], ['ich wähle b', 'B'], ['🅰️', 'A'], ['1', 'A'], ['2', 'B'], ['AAA', 'A'], ['A 🔥', 'A'], ['a\u200b', 'A'], ['ａ', 'A'], ['B bitte', 'B'], ['Option 2', 'B'], ['hallo', null], ['a b', null], ['A oder B', null], ['ich mag a nicht so gern wirklich', null]]) assert.strictEqual(g2.parseVote(t), r, t);
+  for (const [t, r] of [['A', 'A'], ['b', 'B'], ['B!', 'B'], ['Option a', 'A'], ['ich wähle b', 'B'], ['🅰️', 'A'], ['1', 'A'], ['2', 'B'], ['AAA', 'A'], ['\u0410', 'A'], ['\u0412', 'B'], ['@Mia A', 'A'], ['ich sage a', 'A'], ['Team B 🔥', 'B'], ['A!!!', 'A'], ['b b b', 'B'], ['Ⓐ', 'A'], ['𝗕', 'B'], ['ich nehme B', 'B'], ['A und B', null], ['A 🔥', 'A'], ['a\u200b', 'A'], ['ａ', 'A'], ['B bitte', 'B'], ['Option 2', 'B'], ['hallo', null], ['a b', null], ['A oder B', null], ['ich mag a nicht so gern wirklich', null]]) assert.strictEqual(g2.parseVote(t), r, t);
 }
 console.log('Pausen-Stimmen und Chat-Formen: ok');
 

@@ -153,16 +153,27 @@ class Game extends EventEmitter {
 
   // Chat-Text -> Stimme (A, B, "a)", "Option B" ...)
   parseVote(text) {
-    // Unsichtbare Zeichen entfernen, Schreibweisen vereinheitlichen
-    let t = String(text || '').normalize('NFKC').replace(/[\u200B-\u200F\u2060\uFEFF\uFE0F]/g, '')
-      .replace(/\u{1F170}/gu, 'A').replace(/\u{1F171}/gu, 'B').toUpperCase().trim();
-    if (!t || t.length > 30) return null;
-    const FILL = new Set(['OPTION', 'ICH', 'WÄHLE', 'WAEHLE', 'NEHME', 'VOTE', 'TEAM', 'ANTWORT', 'NR', 'NUMMER', 'FÜR', 'FUER', 'BITTE', 'JA', 'NUR', 'MAX', 'DANKE', 'LOS', 'NATÜRLICH', 'KLAR', 'DAS', 'DIE', 'DER']);
-    const toks = t.split(/[^A-ZÄÖÜß0-9]+/u).filter(x => x && !FILL.has(x));
+    // 1) Normalisieren: Sonderformen (vollbreit, eingekreist, fett) -> normal; unsichtbare Zeichen raus; aehnlich aussehende Buchstaben (kyrillisch/griechisch) -> A/B
+    let t = String(text || '').normalize('NFKC').replace(/[\u200B-\u200F\u2060\uFEFF\uFE0E\uFE0F]/g, '')
+      .replace(/[\u0410\u0430\u0391\u03B1]/g, 'A').replace(/[\u0412\u0432\u0392\u03B2]/g, 'B')
+      .replace(/\u{1F170}/gu, 'A').replace(/\u{1F171}/gu, 'B')
+      .replace(/@[^\s]+/g, ' ')                       // @Erwaehnungen (Antworten an andere) ignorieren
+      .toUpperCase().trim();
+    if (!t || t.length > 40) return null;
+    const FILL = new Set(['OPTION', 'ICH', 'WÄHLE', 'WAEHLE', 'NEHME', 'VOTE', 'TEAM', 'ANTWORT', 'NR', 'NUMMER', 'FÜR', 'FUER', 'BITTE', 'JA', 'NUR', 'MAX', 'DANKE', 'LOS', 'NATÜRLICH', 'KLAR', 'DAS', 'DIE', 'DER', 'SAGE', 'STIMME', 'WÄHL', 'MEINE', 'MEIN', 'IST', 'WIRD', 'NEHM', 'DANN', 'NATUERLICH']);
+    const all = t.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const toks = all.filter(x => !FILL.has(x));
     if (!toks.length) return null;
-    const m = toks.map(x => (x === '1' ? 'A' : x === '2' ? 'B' : /^A{1,4}$/.test(x) ? 'A' : /^B{1,4}$/.test(x) ? 'B' : x));
-    if (!m.every(x => x === m[0]) || (m[0] !== 'A' && m[0] !== 'B')) return null;
-    return m[0];
+    const letter = x => (/^A{1,6}$/.test(x) ? 'A' : /^B{1,6}$/.test(x) ? 'B' : null);
+    // 2) Streng: alles zusammen ist eine Stimme (A, B, 1, 2, "a!", "Option b" ...)
+    const strict = toks.map(x => (x === '1' ? 'A' : x === '2' ? 'B' : letter(x) || x));
+    if (strict.every(x => x === strict[0]) && (strict[0] === 'A' || strict[0] === 'B')) return strict[0];
+    // 3) Grosszuegig: kurzer Satz, in dem genau eine Wahl (A oder B als eigenes Wort) vorkommt, z. B. "ich sage a", "B 🔥", "Team B bitte"
+    if (toks.length <= 4) {
+      const picks = toks.map(letter).filter(Boolean);
+      if (picks.length >= 1 && picks.every(p => p === picks[0])) return picks[0];
+    }
+    return null;
   }
 
   resolveDecision() {

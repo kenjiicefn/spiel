@@ -11,7 +11,10 @@ function connectTikTok(cfg, handlers, log = console.log) {
   const u = d => {
     const x = (d && d.user) || {};
     const nm = String(x.nickname || x.displayId || x.uniqueId || d?.nickname || d?.uniqueId || 'Gast');
-    return { id: String(x.id || x.userId || x.secUid || x.displayId || x.uniqueId || d?.userId || nm), name: nm };
+    const known = x.id || x.userId || x.secUid || x.displayId || x.uniqueId || d?.userId || (x.nickname ? nm : null);
+    // Ohne erkennbare Nutzerkennung zaehlt jede Nachricht als eigener Zuschauer (statt alle als "Gast" zusammenzufassen)
+    const anon = 'anon:' + (d?.common?.msgId || d?.msgId || (Date.now() + '-' + Math.random().toString(36).slice(2, 8)));
+    return { id: String(known || anon), name: nm };
   };
   const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
   const likeSeen = {};
