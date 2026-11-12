@@ -106,7 +106,14 @@
           "likes": 1
         }
       ],
-      "abstimmung": "vom Nutzer (TikTok-Umfrage), noch offen",
+      "abstimmung": {
+        "stimmen": 3980,
+        "prozent_A": 58,
+        "A": 2308,
+        "B": 1672,
+        "ergebnis": "A (Pixel als Mod einstellen)",
+        "quelle": "vom Nutzer (TikTok-Umfrage), Stimmen aus Prozent gerechnet"
+      },
       "stand": "2026-11-12 per Apify"
     }
   },

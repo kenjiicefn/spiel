@@ -1,0 +1,11 @@
+# STREAMER ODER OBDACHLOS? Tag 3 · Stimme: kowalski · jede Zeile einzeln erzeugen, Datei-Nummer = Zeilen-Nr.
+
+# Zeile 11 (kowalski)
+[annoyed] Herr Berger. Schon wieder Sie.
+
+# Zeile 13 (kowalski)
+[suspicious] Woher haben Sie das Geld?
+
+# Zeile 15 (kowalski)
+[firm] Das Geld ist echt. Aber ich beobachte Sie weiter.
+

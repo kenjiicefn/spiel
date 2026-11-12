@@ -8,6 +8,7 @@ VOICES = {
     "max":      ("max", "Max (19): jung, schnell, panisch-ironisch, redet direkt in die Kamera"),
     "kowalski": ("kowalski", "Frau Kowalski (Vermieterin, ca. 60): rauchig, streng, genervt, aus dem Off/Tuer"),
     "oma":      ("neben", "Oma Inge (Nachbarin, 62): freundlich, neugierig"),
+    "chad":     ("chad", "Coach Chad: glatter Online-Coach, Verkäufer-Stimme, selbstsicher, ueberheblich"),
     "pixel":    ("pixel", "Pixel (19): junger Mann, helle schnelle Stimme, Technik-Nerd, begeistert, leicht besserwisserisch"),
 }
 
@@ -161,5 +162,70 @@ def tag2():
     }
 
 
+def tag3():
+    """ENTWURF Tag 3 'Der Durchbruch' (Variante A: Pixel ist Mod). Zahlen: community.json Tag 2."""
+    return {
+        "tag": 3, "title": "Der Durchbruch",
+        "hook": "Ihr habt mir in einem Tag 27.512 € gegeben.",
+        "shots": [
+            {"still": "t3_01_umfrage", "konto": 565.0, "tage": 6, "what": "Umfrage-Karte: A Pixel als Mod 58 %, B Kai-Collab 42 %, 3.980 Stimmen, GEWONNEN.",
+             "sfx": [(0.0, "Whoosh, kurzer Fanfaren-Stinger")],
+             "lines": [L("max", "[excited] Tag drei! Dreitausendneunhundertachtzig Stimmen. Achtundfünfzig Prozent wollten Pixel als Moderator.", "TAG 3! *3.980* STIMMEN. *58 %* WOLLTEN *PIXEL* ALS MOD."),
+                       L("max", "[nervous] Und jetzt die Abrechnung. Ich hab Angst.", "UND JETZT DIE *ABRECHNUNG.* ICH HAB ANGST.")]},
+            {"still": "t3_02_abrechnung", "konto": 28077.0, "tage": 6, "what": "Abrechnungskarte: 6.206 Likes, 232 Kommentare, 1.693 Teilen, 1.219 Follower, Nachzügler 187 = +27.512 €.",
+             "sfx": [(0.0, "Whoosh"), ("l0", "Vier Kassen-Cha-Ching nacheinander, dann riesiges Münzregen-Cha-Ching")],
+             "lines": [L("max", "Über sechstausend Likes. Fast tausendsiebenhundert Mal geteilt. Und eintausendzweihundertneunzehn neue Follower!", "ÜBER *6.000* LIKES. FAST *1.700* MAL GETEILT. *1.219* NEUE FOLLOWER!"),
+                       L("max", "[shocked] Das sind siebenundzwanzigtausendfünfhundertzwölf Euro! In einem Tag!", "*27.512 €!* IN EINEM TAG!"),
+                       L("max", "[laughs] Mein Konto sagt: Das ist ein Fehler. Aber es ist keiner.", "MEIN KONTO SAGT: DAS IST EIN FEHLER. *ABER ES IST KEINER.*")]},
+            {"still": "t3_03_spende", "konto": 31077.0, "tage": 6, "what": "Twitch-Alert: milan123368 verschenkt 1.000 Subs (+3.000 €). Dann Kommentar-Gag: ne Million auf entspannt.",
+             "sfx": [(0.0, "Twitch-Donation-Alert, Fanfare"), ("l1", "Kassen-Cha-Ching, Konfetti")],
+             "lines": [L("max", "Milan schreibt: Tausend Sub-Bombe.", "*MILAN:* „1000 SUB-BOMBE.“"),
+                       L("max", "[shouting] Tausend Subs! Das sind dreitausend Euro! Danke, Milan!", "*1.000 SUBS!* = *3.000 €!* DANKE, MILAN!"),
+                       L("max", "Und einer schreibt: Ne Million auf entspannt. [laughs] Ich nehme dich beim Wort!", "„*NE MILLION* AUF ENTSPANNT.“ ICH NEHME DICH *BEIM WORT!*")]},
+            {"still": "t3_04_miete", "konto": 31077.0, "tage": 6, "what": "Max steht vor Kowalskis Tür, legt 570 € bar hin. Konto fällt.",
+             "sfx": [(0.0, "Schlüsselbund klirrt, Tür quietscht"), ("l4", "Geldscheine zählen, Stempel")],
+             "lines": [L("max", "Ich hab jetzt einunddreißigtausend Euro. Ich glaub, ich muss mich setzen.", "ICH HAB JETZT *31.000 €.* ICH MUSS MICH SETZEN."),
+                       L("max", "[whispers] Zuerst die Miete. Frau Kowalski?", "ZUERST DIE *MIETE.* FRAU KOWALSKI?"),
+                       L("kowalski", "[annoyed] Herr Berger. Schon wieder Sie.", "KOWALSKI: HERR BERGER. *SCHON WIEDER SIE.*"),
+                       L("max", "Fünfhundertsiebzig Euro. Bar. Und der Strom ist auch dabei.", "*570 €.* BAR. UND DER *STROM* IST AUCH DABEI.")]},
+            {"still": "t3_05_misstrauen", "konto": 30387.0, "tage": 30, "what": "Kowalski misstrauisch. HUD wechselt: Miete gesichert, nächste in 30 Tagen.",
+             "sfx": [(0.0, "Spannungston"), ("l2", "Streicher-Stich")],
+             "lines": [L("kowalski", "[suspicious] Woher haben Sie das Geld?", "KOWALSKI: WOHER HABEN SIE DAS *GELD?*"),
+                       L("max", "[nervous] Aus dem Internet. Legal. Glaube ich.", "AUS DEM INTERNET. *LEGAL.* GLAUBE ICH."),
+                       L("kowalski", "[firm] Das Geld ist echt. Aber ich beobachte Sie weiter.", "KOWALSKI: DAS GELD IST ECHT. ABER ICH *BEOBACHTE* SIE.")]},
+            {"still": "t3_06_einkauf", "konto": 30387.0, "tage": 30, "what": "Einkaufsliste: Mikro 1.500 €, Ringlicht 2.600 €, Gaming-PC 8.000 €. Pixel taucht auf.",
+             "sfx": [(0.0, "Whoosh"), ("l2", "Kassen-Cha-Ching dreimal")],
+             "lines": [L("max", "[excited] Jetzt wird eingekauft! Mikrofon. Ringlicht. Und ein Gaming-PC!", "JETZT WIRD *EINGEKAUFT!* MIKRO. RINGLICHT. *GAMING-PC!*"),
+                       L("max", "Mein Laptop von zweitausendvierzehn geht in Rente.", "MEIN LAPTOP VON *2014* GEHT IN RENTE."),
+                       L("pixel", "[excited] Max! Ich hab's gesehen! Ich bin dein Moderator, ich baue alles auf!", "PIXEL: MAX! ICH BIN DEIN *MODERATOR!* ICH BAUE ALLES AUF!")]},
+            {"still": "t3_07_vertrag", "konto": 18287.0, "tage": 30, "what": "Pixel-Vertrag: 10 % und Pizza. Konto fällt auf 18.287 €.",
+             "sfx": [(0.0, "Stempel"), ("l2", "Kurzer Comedy-Stinger")],
+             "lines": [L("max", "Pixel, du bist eingestellt. Zehn Prozent und Pizza, wie abgemacht.", "PIXEL, DU BIST *EINGESTELLT.* *10 %* UND *PIZZA.*"),
+                       L("pixel", "[excited] Und Cola! Nicht vergessen, Cola!", "PIXEL: UND *COLA!* NICHT VERGESSEN!"),
+                       L("max", "[deadpan] Er verhandelt schon.", "ER *VERHANDELT* SCHON.")]},
+            {"still": "t3_08_unboxing", "konto": 18287.0, "tage": 30, "what": "Unboxing-Montage: Mikro, Ringlicht, Gaming-PC. Sticker SETUP-LEVEL 2, 3, 4.",
+             "sfx": [(0.0, "Karton wird aufgerissen"), ("l1", "Karton wird aufgerissen"), ("l2", "Boom-Stinger, Fanfare")],
+             "lines": [L("max", "Das Mikro! Endlich klinge ich wie ein Mensch und nicht wie ein Karton.", "DAS *MIKRO!* ENDLICH KLINGE ICH NICHT MEHR WIE EIN *KARTON.*"),
+                       L("max", "Das Ringlicht! Die Taschenlampe geht in Rente.", "DAS *RINGLICHT!* DIE TASCHENLAMPE GEHT IN RENTE."),
+                       L("max", "[shouting] Und der Gaming-PC! Sechzig FPS! Sechzig!", "UND DER *GAMING-PC!* *60 FPS!* SECHZIG!"),
+                       L("pixel", "[excited] Setup-Level vier! Wir sind jetzt ein echtes Studio!", "PIXEL: *SETUP-LEVEL 4!* WIR SIND EIN ECHTES *STUDIO!*")]},
+            {"still": "t3_09_chad", "konto": 18287.0, "tage": 30, "what": "Chat-Nachricht von Coach Chad: Streaming-Masterclass 999 €. Max und Pixel schauen aufs Handy.",
+             "sfx": [(0.0, "Handy-Benachrichtigung, Pling"), ("l3", "Alarm-Piepton")],
+             "lines": [L("max", "Und dann kam eine Nachricht. Von einem Typen namens Chad.", "UND DANN KAM EINE NACHRICHT. VON EINEM TYPEN NAMENS *CHAD.*"),
+                       L("chad", "[smooth] Max, mein Freund! Streaming-Masterclass. Nur neunhundertneunundneunzig Euro!", "CHAD: MAX, MEIN FREUND! *STREAMING-MASTERCLASS.* NUR *999 €!*"),
+                       L("chad", "[smooth] Ich mache dich in drei Tagen zum Millionär. Garantiert.", "CHAD: ICH MACHE DICH IN *3 TAGEN* ZUM MILLIONÄR. *GARANTIERT.*"),
+                       L("pixel", "[surprised] Max, das ist ein Scam!", "PIXEL: MAX, DAS IST EIN *SCAM!*"),
+                       L("max", "[deadpan] Aber ich hab noch achtzehntausend Euro. Was soll schon passieren?", "ABER ICH HAB NOCH *18.000 €.* WAS SOLL SCHON PASSIEREN?")]},
+            {"still": "t3_10_ab", "konto": 18287.0, "tage": 30, "what": "A/B-Karte.",
+             "sfx": [(0.0, "Whoosh, Trommelwirbel kurz")],
+             "lines": [L("max", "[nervous] Ihr entscheidet. A: Ich kaufe den Kurs. B: Ich stelle Chad live bloß.", "*A:* ICH KAUFE DEN *KURS.* *B:* ICH STELLE *CHAD* LIVE BLOSS."),
+                       L("max", "Stimmt in der Umfrage ab. Teilen bringt fünf Euro, ein Follower zehn!", "STIMMT IN DER *UMFRAGE* AB. TEILEN = *5 €.* FOLLOWER = *10 €!*")]},
+        ],
+        "musik": "Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 150 Sekunden",
+        "caption": "Tag 3: Max bekommt 27.512 € von der Community! 🤯 Miete bezahlt, neues Setup, und dann schreibt Coach Chad… 😅\n♥ 1 Like = 1 € · ✎ 1 Kommentar = 2 € · ➤ 1 Teilen = 5 € · ★ 1 Follower = 10 €\nStimm ab: A oder B? (Kein echtes Geld, reine Comic-Story)\n#streameroderobdachlos #twitch #streamer #storytime #comic #fyp #viral #duentscheidest",
+        "pinned": "A oder B? 👇 A = Chads Kurs kaufen · B = Chad live bloßstellen. Teilen = 5 €, Follower = 10 €! Dein Spenden-Kommentar kann in der nächsten Folge landen.",
+    }
+
+
 def get(tag):
-    return {1: tag1, 2: tag2}[tag]()
+    return {1: tag1, 2: tag2, 3: tag3}[tag]()
