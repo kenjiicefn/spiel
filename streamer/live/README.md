@@ -10,14 +10,14 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 
 ## Live gehen
 1. TikTok LIVE Studio / OBS: Live starten.
-2. **START-LIVE.bat** doppelklicken (schwarzes Fenster offen lassen!). Es beendet alte Läufe auf Port 3001 selbst.
-3. OBS / LIVE Studio: **Browser-Quelle** `http://localhost:3001/overlay.html`, Größe **1080 × 1920**. Audio der Browser-Quelle über OBS ausgeben ("Audio über OBS steuern" an).
+2. **START-LIVE.bat** doppelklicken (schwarzes Fenster offen lassen!). Es beendet alte Läufe auf Port 3003 selbst.
+3. OBS / LIVE Studio: **Browser-Quelle** `http://localhost:3003/overlay.html`, Größe **1080 × 1920**. Audio der Browser-Quelle über OBS ausgeben ("Audio über OBS steuern" an).
 4. Nach ~10 s steht im schwarzen Fenster "Verbunden mit @streameroderobdachlos". Sonst: "Ist der Live gestartet?" – es versucht alle 15–20 s neu.
 
 ## Prüfen ohne Risiko
 - **CHECK-TIKTOK.bat**: 60 s Diagnose während du live bist. Schreib im Chat "A", gib ein Like. Zeigt, was ankommt (Chat/Geschenke/Follows …).
-- `http://localhost:3001/api/status` – Zähler und Verbindungsstatus.
-- `http://localhost:3001/overlay.html?debug` – Debug-Ansicht (Stimmen, Warteschlange, Log).
+- `http://localhost:3003/api/status` – Zähler und Verbindungsstatus.
+- `http://localhost:3003/overlay.html?debug` – Debug-Ansicht (Stimmen, Warteschlange, Log).
 - Test-Ereignisse im Browser: `/api/test?type=A&u=Name`, `type=B`, `gift&u=Name&gift=Rose&repeat=3`, `follow`, `share`, `like&count=1000`, `decision`, `rent`, `gameover`, `reset`, `konto&v=5000` (setzt das Konto, ohne Ziele abzubuchen), `event` (Doppel-Minute), `risk&v=80`.
 - `npm test` (51 automatische Tests; 264 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
 - Rot-Balken oben im Overlay = Overlay und Programm haben verschiedene Versionen → Browser-Quelle in OBS neu laden (Cache leeren), Programm neu starten.
@@ -33,7 +33,7 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 - **KI-Stimme:** Das Overlay beschriftet die Sprechblase mit „KI-STIMME“. Bitte den Live in TikTok ebenfalls als KI-generiert kennzeichnen.
 
 ## Steuerung (Panel)
-- Im normalen Browserfenster (`http://localhost:3001/overlay.html`) erscheint am rechten Rand der Reiter **STEUERUNG**, wenn neben der Bühne Platz ist. Die eigene Seite ist `http://localhost:3001/panel.html`. Im OBS-Format 1080×1920 erscheint der Reiter nie (`?panel=1` erzwingt ihn, `?panel=0` blendet ihn immer aus).
+- Im normalen Browserfenster (`http://localhost:3003/overlay.html`) erscheint am rechten Rand der Reiter **STEUERUNG**, wenn neben der Bühne Platz ist. Die eigene Seite ist `http://localhost:3003/panel.html`. Im OBS-Format 1080×1920 erscheint der Reiter nie (`?panel=1` erzwingt ihn, `?panel=0` blendet ihn immer aus).
 - Funktionen: Ziele hinzufügen, bearbeiten, löschen, umsortieren, als Ziel wählen, sofort erreichen, überspringen, zurücksetzen. Kontostand und Risiko setzen, Schnell-Buttons, Entscheidung starten oder überspringen, Abstimmungsdauer, Doppel-Minute, neue Runde, Game Over, Dauerreden (Ruhig/Leise/Normal/Viel), Tagesstimmung, einen Satz sofort sagen lassen, Geld-Werte ändern, Banner an/aus. Änderungen bleiben gespeichert (`config/goals.json`, `data/settings.json`).
 - **Sicherheit:** Panel und Testlinks (`/api/panel/...`, `/api/test`) funktionieren nur von diesem Rechner (localhost), sonst Fehler 403.
 
