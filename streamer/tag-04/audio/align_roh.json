@@ -1,0 +1,579 @@
+{
+ "1": {
+  "file": "max_01.mp3",
+  "who": "max",
+  "dur": 6.32,
+  "speech": [
+   0.208,
+   6.304
+  ],
+  "asr": [
+   "Tag 4!",
+   "589 Stimmen",
+   "83 Prozent wollten.",
+   "Chat Blosseteln!"
+  ],
+  "words_t": [
+   [
+    0.208,
+    0.908,
+    "Tag 4!"
+   ],
+   [
+    1.104,
+    2.924,
+    "589 Stimmen"
+   ],
+   [
+    3.184,
+    4.78,
+    "83 Prozent wollten."
+   ],
+   [
+    5.04,
+    6.304,
+    "Chat Blosseteln!"
+   ]
+  ]
+ },
+ "2": {
+  "file": "max_02.mp3",
+  "who": "max",
+  "dur": 3.12,
+  "speech": [
+   0.4,
+   3.104
+  ],
+  "asr": [
+   "Okay.",
+   "Aber erst die Abrechnung."
+  ],
+  "words_t": [
+   [
+    0.4,
+    0.972,
+    "Okay."
+   ],
+   [
+    1.488,
+    3.104,
+    "Aber erst die Abrechnung."
+   ]
+  ]
+ },
+ "3": {
+  "file": "max_03.mp3",
+  "who": "max",
+  "dur": 6.56,
+  "speech": [
+   0.144,
+   6.56
+  ],
+  "asr": [
+   "416 Likes",
+   "216 Mal geteilt.",
+   "383 neue Follower."
+  ],
+  "words_t": [
+   [
+    0.144,
+    1.708,
+    "416 Likes"
+   ],
+   [
+    2.032,
+    3.884,
+    "216 Mal geteilt."
+   ],
+   [
+    4.176,
+    6.56,
+    "383 neue Follower."
+   ]
+  ]
+ },
+ "4": {
+  "file": "max_04.mp3",
+  "who": "max",
+  "dur": 6.56,
+  "speech": [
+   0.272,
+   6.284
+  ],
+  "asr": [
+   "5.402 Euro!",
+   "+ Nachzügler",
+   "2824"
+  ],
+  "words_t": [
+   [
+    0.272,
+    2.604,
+    "5.402 Euro!"
+   ],
+   [
+    2.928,
+    3.884,
+    "+ Nachzügler"
+   ],
+   [
+    4.144,
+    6.284,
+    "2824"
+   ]
+  ]
+ },
+ "5": {
+  "file": "max_05.mp3",
+  "who": "max",
+  "dur": 3.6,
+  "speech": [
+   0.112,
+   3.584
+  ],
+  "asr": [
+   "Fabriesschreibt.",
+   "Ich spende 250 Subs."
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.036,
+    "Fabriesschreibt."
+   ],
+   [
+    1.36,
+    3.584,
+    "Ich spende 250 Subs."
+   ]
+  ]
+ },
+ "6": {
+  "file": "max_06.mp3",
+  "who": "max",
+  "dur": 6.08,
+  "speech": [
+   0.24,
+   6.08
+  ],
+  "asr": [
+   "750 Euro!",
+   "Danke Fabriz!",
+   "Das Konto 27.000!"
+  ],
+  "words_t": [
+   [
+    0.24,
+    2.06,
+    "750 Euro!"
+   ],
+   [
+    2.32,
+    3.212,
+    "Danke Fabriz!"
+   ],
+   [
+    3.44,
+    6.08,
+    "Das Konto 27.000!"
+   ]
+  ]
+ },
+ "7": {
+  "file": "pixel_07.mp3",
+  "who": "pixel",
+  "dur": 3.76,
+  "speech": [
+   0.048,
+   3.532
+  ],
+  "asr": [
+   "Max, ich bin im Kurs! Ich habe Chats Zugang geknackt!"
+  ],
+  "words_t": [
+   [
+    0.048,
+    3.532,
+    "Max, ich bin im Kurs! Ich habe Chats Zugang geknackt!"
+   ]
+  ]
+ },
+ "8": {
+  "file": "pixel_08.mp3",
+  "who": "pixel",
+  "dur": 4.4,
+  "speech": [
+   0.112,
+   4.204
+  ],
+  "asr": [
+   "Und rate mal, das sind alles gratis Videos!",
+   "Teilweise von dir!"
+  ],
+  "words_t": [
+   [
+    0.112,
+    2.924,
+    "Und rate mal, das sind alles gratis Videos!"
+   ],
+   [
+    3.12,
+    4.204,
+    "Teilweise von dir!"
+   ]
+  ]
+ },
+ "9": {
+  "file": "max_09.mp3",
+  "who": "max",
+  "dur": 4.96,
+  "speech": [
+   0.112,
+   4.96
+  ],
+  "asr": [
+   "Achtung, Chat.",
+   "Ich lese vor.",
+   "Schritt 1",
+   "Hol dir Follower."
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.164,
+    "Achtung, Chat."
+   ],
+   [
+    1.488,
+    2.284,
+    "Ich lese vor."
+   ],
+   [
+    2.704,
+    3.532,
+    "Schritt 1"
+   ],
+   [
+    3.856,
+    4.96,
+    "Hol dir Follower."
+   ]
+  ]
+ },
+ "10": {
+  "file": "max_10.mp3",
+  "who": "max",
+  "dur": 7.36,
+  "speech": [
+   0.752,
+   7.116
+  ],
+  "asr": [
+   "Schritt 2",
+   "Heute mehr Follower!",
+   "Das ist der ganze Kurs!",
+   "Für 999 Euro!"
+  ],
+  "words_t": [
+   [
+    0.752,
+    1.58,
+    "Schritt 2"
+   ],
+   [
+    1.84,
+    3.084,
+    "Heute mehr Follower!"
+   ],
+   [
+    3.44,
+    4.78,
+    "Das ist der ganze Kurs!"
+   ],
+   [
+    4.976,
+    7.116,
+    "Für 999 Euro!"
+   ]
+  ]
+ },
+ "11": {
+  "file": "chad_11.mp3",
+  "who": "chad",
+  "dur": 4.16,
+  "speech": [
+   0.08,
+   4.16
+  ],
+  "asr": [
+   "Max! Sofort aufhören!",
+   "Das ist geistiges Eigentum!"
+  ],
+  "words_t": [
+   [
+    0.08,
+    2.124,
+    "Max! Sofort aufhören!"
+   ],
+   [
+    2.384,
+    4.16,
+    "Das ist geistiges Eigentum!"
+   ]
+  ]
+ },
+ "12": {
+  "file": "max_12.mp3",
+  "who": "max",
+  "dur": 3.44,
+  "speech": [
+   0.752,
+   3.212
+  ],
+  "asr": [
+   "Chat!",
+   "Das ist ein gratis Video von mir."
+  ],
+  "words_t": [
+   [
+    0.752,
+    1.26,
+    "Chat!"
+   ],
+   [
+    1.456,
+    3.212,
+    "Das ist ein gratis Video von mir."
+   ]
+  ]
+ },
+ "13": {
+  "file": "chad_13.mp3",
+  "who": "chad",
+  "dur": 2.72,
+  "speech": [
+   0.112,
+   2.54
+  ],
+  "asr": [
+   "Du hörst von meinem Anwalt",
+   "Ich komme wieder."
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.42,
+    "Du hörst von meinem Anwalt"
+   ],
+   [
+    1.744,
+    2.54,
+    "Ich komme wieder."
+   ]
+  ]
+ },
+ "14": {
+  "file": "max_14.mp3",
+  "who": "max",
+  "dur": 4.24,
+  "speech": [
+   0.144,
+   4.012
+  ],
+  "asr": [
+   "ZAT!",
+   "Wir haben Chat besiegt.",
+   "Die Follower rasten aus!"
+  ],
+  "words_t": [
+   [
+    0.144,
+    0.556,
+    "ZAT!"
+   ],
+   [
+    0.72,
+    2.06,
+    "Wir haben Chat besiegt."
+   ],
+   [
+    2.256,
+    4.012,
+    "Die Follower rasten aus!"
+   ]
+  ]
+ },
+ "15": {
+  "file": "kowalski_15.mp3",
+  "who": "kowalski",
+  "dur": 3.44,
+  "speech": [
+   0.112,
+   3.244
+  ],
+  "asr": [
+   "Habagga!",
+   "Es ist spät. Ruhe."
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.164,
+    "Habagga!"
+   ],
+   [
+    1.392,
+    3.244,
+    "Es ist spät. Ruhe."
+   ]
+  ]
+ },
+ "16": {
+  "file": "max_16.mp3",
+  "who": "max",
+  "dur": 4.48,
+  "speech": [
+   0.304,
+   4.48
+  ],
+  "asr": [
+   "neue E-Mail.",
+   "Von Z.",
+   "Betreff",
+   "Abmahnung"
+  ],
+  "words_t": [
+   [
+    0.304,
+    1.292,
+    "neue E-Mail."
+   ],
+   [
+    1.68,
+    2.38,
+    "Von Z."
+   ],
+   [
+    2.736,
+    3.276,
+    "Betreff"
+   ],
+   [
+    3.76,
+    4.48,
+    "Abmahnung"
+   ]
+  ]
+ },
+ "17": {
+  "file": "max_17.mp3",
+  "who": "max",
+  "dur": 4.96,
+  "speech": [
+   0.272,
+   4.96
+  ],
+  "asr": [
+   "15.000 Euro!",
+   "oder Klage.",
+   "Frist",
+   "3 Tage"
+  ],
+  "words_t": [
+   [
+    0.272,
+    1.9,
+    "15.000 Euro!"
+   ],
+   [
+    2.32,
+    3.148,
+    "oder Klage."
+   ],
+   [
+    3.44,
+    3.916,
+    "Frist"
+   ],
+   [
+    4.144,
+    4.96,
+    "3 Tage"
+   ]
+  ]
+ },
+ "18": {
+  "file": "max_18.mp3",
+  "who": "max",
+  "dur": 7.12,
+  "speech": [
+   0.144,
+   7.104
+  ],
+  "asr": [
+   "Ihr entscheidet.",
+   "a",
+   "Ich bezahle die 15.000.",
+   "B",
+   "Ich hole einen Anwalt aus dem Chat."
+  ],
+  "words_t": [
+   [
+    0.144,
+    1.356,
+    "Ihr entscheidet."
+   ],
+   [
+    1.84,
+    2.252,
+    "a"
+   ],
+   [
+    2.48,
+    4.236,
+    "Ich bezahle die 15.000."
+   ],
+   [
+    4.56,
+    4.94,
+    "B"
+   ],
+   [
+    5.168,
+    7.104,
+    "Ich hole einen Anwalt aus dem Chat."
+   ]
+  ]
+ },
+ "19": {
+  "file": "max_19.mp3",
+  "who": "max",
+  "dur": 4.72,
+  "speech": [
+   0.176,
+   4.704
+  ],
+  "asr": [
+   "Stimmt in der Umfrage ab.",
+   "Teilen bringt fünf Euro.",
+   "Ein Follower 10"
+  ],
+  "words_t": [
+   [
+    0.176,
+    1.42,
+    "Stimmt in der Umfrage ab."
+   ],
+   [
+    1.712,
+    3.212,
+    "Teilen bringt fünf Euro."
+   ],
+   [
+    3.44,
+    4.704,
+    "Ein Follower 10"
+   ]
+  ]
+ }
+}
