@@ -1,12 +1,63 @@
 {
-  "tiktokUsername": "streameroderobdachlos",
-  "port": 3001,
-  "startKonto": 50,
-  "values": { "follow": 10, "share": 5, "rose": 100, "perDiamond": 10, "maxPerGift": 50000 },
-  "timing": { "pauseSec": 30, "announceSec": 3, "voteSec": 45, "resultSec": 12, "gameOverSec": 15, "rentIntervalSec": 900 },
-  "rent": { "base": 570, "growth": 0.08, "riskOnFail": 30, "riskOnPaid": -10 },
-  "likes": { "step": 1000, "bonusMin": 500, "bonusMax": 3000 },
-  "risk": { "highAt": 70, "doorAt": 75 },
-  "speech": { "idleEverySec": 55, "pixelIdleEverySec": 240, "kowalskiIdleEverySec": 300, "gapMs": 350 },
-  "hinweis": "Alle Werte sind Spielgeld und haben nichts mit echtem Geld oder den Videos zu tun."
+ "tiktokUsername": "streameroderobdachlos",
+ "port": 3001,
+ "startKonto": 50,
+ "values": {
+  "follow": 10,
+  "share": 5,
+  "rose": 100,
+  "perDiamond": 10,
+  "maxPerGift": 50000
+ },
+ "timing": {
+  "pauseSec": 30,
+  "announceSec": 3,
+  "voteSec": 45,
+  "resultSec": 12,
+  "gameOverSec": 15,
+  "rentIntervalSec": 900
+ },
+ "rent": {
+  "base": 570,
+  "growth": 0.08,
+  "riskOnFail": 30,
+  "riskOnPaid": -10
+ },
+ "likes": {
+  "step": 1000,
+  "bonusMin": 500,
+  "bonusMax": 3000
+ },
+ "risk": {
+  "highAt": 70,
+  "doorAt": 75
+ },
+ "speech": {
+  "idleEverySec": 55,
+  "pixelIdleEverySec": 240,
+  "kowalskiIdleEverySec": 300,
+  "gapMs": 350
+ },
+ "hinweis": "Alle Werte sind Spielgeld und haben nichts mit echtem Geld oder den Videos zu tun.",
+ "likeEuro": 1,
+ "likePer": 10,
+ "wishEvery": 4,
+ "helpPanel": true,
+ "ctaEverySec": [
+  90,
+  150
+ ],
+ "quietSec": 150,
+ "repeatBlockHours": 12,
+ "idleMode": "normal",
+ "miniEvent": {
+  "enabled": true,
+  "firstSec": 300,
+  "everySec": [
+   600,
+   900
+  ],
+  "durSec": 60,
+  "mult": 2
+ }
 }

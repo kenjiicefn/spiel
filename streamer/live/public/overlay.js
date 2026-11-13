@@ -1,5 +1,5 @@
 "use strict";
-const OVERLAY_VERSION = "1.0.0";
+const OVERLAY_VERSION = "1.2.0";
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const fmt = v => (v < 0 ? "-" : "") + Math.abs(Math.round(v * 100) / 100).toLocaleString("de-DE", {minimumFractionDigits: Math.abs(v) < 10000 && v % 1 ? 2 : 0, maximumFractionDigits: 2}) + " €";
@@ -27,6 +27,31 @@ function marks(n) {
   return h + "|".repeat(rest);
 }
 
+const shortEur = v => v >= 1e6 ? (v / 1e6).toLocaleString("de-DE", {maximumFractionDigits: 1}) + " Mio" : v >= 1000 ? (v / 1000).toLocaleString("de-DE", {maximumFractionDigits: 1}) + "k €" : v + " €";
+let lastThx = null, lastBuy = null, helpIdx = 0, helpAt = 0;
+
+// Banner "So hilfst du": rotiert, Werte kommen aus der Konfiguration
+function renderHelp(s) {
+  const h = s.help || {}, el = $("help"), L = $("helpL");
+  if (s.event) { el.className = "abs gold"; L.innerHTML = `⚡ DOPPEL-MINUTE · ALLES ×${s.event.mult} · ${Math.floor(s.event.seconds / 60)}:${String(s.event.seconds % 60).padStart(2, "0")}`; return; }
+  if (s.luck) { el.className = "abs gold"; L.innerHTML = `★ GLÜCKS-EVENT: +${fmt0(s.luck.amount)} ★`; return; }
+  if (h.enabled === false) { el.className = "abs off"; return; }
+  el.className = "abs";
+  const items = [["herz", h.likePer > 1 ? `${h.likePer} LIKES = <b>+${h.likeEuro} €</b>` : `LIKE = <b>+${h.like} €</b>`], ["stern", `FOLGEN = <b>+${h.follow} €</b>`], ["geschenk", `TEILEN = <b>+${h.share} €</b>`], ["geschenk", `ROSE = <b>+${h.rose} €</b>`], ["geschenk", `GESCHENK = <b>GELD!</b>`]]
+    .filter((x, i) => !(i === 0 && !h.likeEuro));
+  const now = Date.now(); if (now - helpAt > 3500) { helpAt = now; helpIdx = (helpIdx + 1) % items.length; }
+  const it = items[helpIdx % items.length]; L.innerHTML = icon(it[0]) + `<span>${it[1]}</span>`;
+}
+function sfxPlay(n) { if (Q.has("mute")) return; try { const a = new Audio("sfx/" + n + ".mp3"); a.volume = .6; a.play().catch(() => {}); } catch (e) {} }
+function showBuy(b) {
+  const f = $("buyfx"); $("buyIc").innerHTML = icon(b.goal.icon); $("buyName").textContent = b.goal.name;
+  $("buySub").textContent = `− ${fmt0(b.goal.cost)}` + (b.goal.rauswurfDelta ? ` · Rauswurf ${b.goal.rauswurfDelta > 0 ? "+" : "−"}${Math.abs(b.goal.rauswurfDelta)} %` : "");
+  const cols = ["#c6ff3d", "#19e3ff", "#ff7a2f", "#ff483c", "#ffe27a", "#fff"];
+  $("confetti").innerHTML = Array.from({length: 46}, () => `<i style="left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * 6)]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s;transform:rotate(${Math.floor(Math.random() * 90)}deg)"></i>`).join("");
+  f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); sfxPlay("kaching");
+  clearTimeout(showBuy.t); showBuy.t = setTimeout(() => f.classList.remove("on"), 4600);
+}
+
 let mouth = null;       // wird von der Audio-Analyse gesetzt (Max' Mund)
 
 function render(s) {
@@ -41,25 +66,24 @@ function render(s) {
   $("cases").innerHTML = Array.from({length: n}, (_, i) => `<div class="case" style="left:${30 + i * 96 + (i % 2) * 8}px;background:${CASE_COL[i % 3]};bottom:${i === 2 ? 70 : 0}px;transform:rotate(${[-3, 2, -6][i]}deg)"></div>`).join("");
   $("doorgap").classList.toggle("open", !!s.landlordAtDoor); $("kow").classList.toggle("open", !!s.landlordAtDoor);
   $("tag").style.background = r >= 75 ? "#ffb0a8" : "var(--paper)";
-  // Ziele: Regal zeigt immer 6, die naechsten rutschen nach
-  const g = s.goals, gi = s.goalIndex, cur = g[gi], done = s.goalsDone != null ? s.goalsDone : gi;
-  $("zn").textContent = `ZIEL ${Math.min(done + 1, g.length)} / ${g.length}`; $("zv").textContent = `${fmt0(s.konto)} / ${fmt0(cur.target)}`.replace(/,\d+/g, "");
-  $("zt").textContent = cur.icon + " " + cur.name; $("zb").style.width = Math.min(100, s.konto / cur.target * 100) + "%";
-  const start = Math.max(0, Math.min(Math.max(0, gi - 1), g.length - 6));
-  $("shelf").innerHTML = g.slice(start, start + 6).map((x, k) => { const i = start + k; return `<div class="${i < done ? "done" : i === gi ? "now" : ""}">${i < done ? "✔ " : ""}${esc(x.short)}</div>`; }).join("");
-  const lk = s.luck;
-  $("strip").classList.toggle("luck", !!lk);
-  $("strip").innerHTML = lk ? `<span>★ GLÜCKS-EVENT: <b>+${fmt0(lk.amount)}</b> ★</span>`
-    : `<span>FOLGEN = <b>+${s.values.follow} €</b></span><span>TEILEN = <b>+${s.values.share} €</b></span><span>ROSE = <b>+${s.values.rose} €</b></span>`;
+  // Ziele: aktuelles Ziel mit Symbol + Regal (gekauft = farbig, offen = Silhouette, naechstes blinkt)
+  const g = s.goals, cur = g.find(x => x.id === s.goalId) || g[g.length - 1], done = g.filter(x => x.bought).length;
+  $("zn").textContent = cur.final ? "ENDZIEL" : `ZIEL ${Math.min(done + 1, g.length - 1)} / ${g.length - 1}`;
+  $("zv").textContent = `${fmt0(s.konto)} / ${fmt0(cur.cost)}`.replace(/,\d+/g, "");
+  $("zt").innerHTML = `<span class="zi">${icon(cur.icon)}</span> ${esc(cur.name)}`; $("zb").style.width = Math.min(100, s.konto / cur.cost * 100) + "%";
+  const MAXC = 20; let from = 0;
+  if (g.length > MAXC) { const idx = Math.max(0, g.findIndex(x => x.id === cur.id)); from = Math.max(0, Math.min(idx - 5, g.length - MAXC)); }
+  $("regal").innerHTML = g.slice(from, from + MAXC).map(x => `<div class="c ${x.bought ? "done" : "open"} ${x.id === cur.id && !x.bought ? "now" : ""} ${x.final ? "fin" : ""}" title="${esc(x.name)}">${icon(x.icon)}<small>${x.bought ? esc(clip(x.name, 9)) : shortEur(x.cost)}</small></div>`).join("");
+  renderHelp(s);
   // Entscheidung
   const d = s.decision, res = d.result;
-  $("qn").textContent = res ? `ERGEBNIS · ${d.winner} GEWÄHLT (${d.votes.a}:${d.votes.b})` : d.waiting ? "NÄCHSTE ENTSCHEIDUNG" : `ENTSCHEIDUNG #${d.no}`;
-  $("qt").textContent = res ? `${res.ok ? "TREFFER" : "PECH"}: ${res.text} (${sgn(res.delta)} · Risiko ${res.riskDelta > 0 ? "+" : "−"}${Math.abs(res.riskDelta)} %)` : d.question;
+  $("qn").textContent = res ? `ERGEBNIS · ${d.winner} GEWÄHLT (${d.votes.a}:${d.votes.b})` : d.waiting ? "NÄCHSTE ENTSCHEIDUNG" : d.kind === "wish" ? "WUNSCHLISTE · WAS WIRD ALS NÄCHSTES GEKAUFT?" : `ENTSCHEIDUNG #${d.no}`;
+  $("qt").textContent = res ? (res.wish ? `WUNSCH: ${res.text} wird als Nächstes gekauft` : `${res.ok ? "TREFFER" : "PECH"}: ${res.text} (${sgn(res.delta)} · Risiko ${res.riskDelta > 0 ? "+" : "−"}${Math.abs(res.riskDelta)} %)`) : d.question;
   const sec = d.secondsLeft; $("clock").textContent = res ? (res.ok ? "✔" : "✘") : sec == null ? "⏸" : sec + " s"; $("clock").classList.toggle("low", sec != null && sec <= 10 && !res);
   for (const k of ["a", "b"]) {
     const o = d[k], K = k.toUpperCase();
     $(k + "T").textContent = d.waiting ? "…" : o.title;
-    $(k + "C").innerHTML = d.waiting ? "" : `<span class="g">${sgn(o.win)}</span><span class="r">${sgn(o.lose)}</span><span>Chance ${o.chance} %</span>`;
+    $(k + "C").innerHTML = d.waiting ? "" : d.kind === "wish" ? `<span class="ic2">${icon(o.icon)}</span><span>${fmt0(o.cost)}</span><span class="g">Risiko ${o.rauswurfDelta > 0 ? "+" : "−"}${Math.abs(o.rauswurfDelta)} %</span>` : `<span class="g">${sgn(o.win)}</span><span class="r">${sgn(o.lose)}</span><span>Chance ${o.chance} %</span>`;
     $(k + "N").textContent = d.votes[k]; $(k + "M").innerHTML = marks(d.votes[k]);
     $("n" + K).classList.toggle("win", d.winner === K);
   }
@@ -74,9 +98,15 @@ function render(s) {
   const talking = s.speech && s.speech.who === "max";
   $("maxImg").src = `img/max_${s.max.face}_${talking ? (mouth || "closed") : "closed"}.png`;
   const sp = s.speech; $("bubble").classList.toggle("on", !!sp);
-  if (sp) { $("bw").textContent = WHO[sp.who] || sp.who.toUpperCase(); $("bt").textContent = clip(sp.text, 90); }
+  if (sp) { $("bw").textContent = (WHO[sp.who] || sp.who.toUpperCase()) + " · KI-STIMME"; $("bt").textContent = clip(sp.text, 90); }
   $("topl").innerHTML = (s.topDonors || []).slice(0, 3).map(t => `<div class="r"><span>${esc(clip(t.name, 14))}</span><span>${fmt0(t.amount)}</span></div>`).join("");
-  const T = s.ticker || []; ["t1", "t2", "t3"].forEach((id, i) => $(id).innerHTML = T[i] ? `${esc(clip(T[i].name, 16))}: ${esc(T[i].what)} <b>+${T[i].amount} €</b>` : "");
+  const TH = s.thanks || []; const KIND = {gift: "🎁", follow: "★", share: "➤"};
+  ["t1", "t2", "t3"].forEach((id, i) => { const t = TH[i], el = $(id);
+    el.className = "thx" + (t ? " " + t.kind : "") + (t && i === 0 && t.id !== lastThx ? " new" : "");
+    el.innerHTML = t ? `<span>${KIND[t.kind] || "★"}</span><span class="n">${esc(t.name)}</span><span>${esc(t.text)}</span><b>+${t.amount.toLocaleString("de-DE")} €</b>` : ""; });
+  if (TH[0] && TH[0].id !== lastThx) { if (lastThx !== null) sfxPlay(TH[0].kind === "gift" ? "kaching" : "pop"); lastThx = TH[0].id; } else if (!TH[0] && lastThx === null) lastThx = 0;
+  if (s.buy && s.buy.id !== lastBuy) { if (lastBuy !== null) showBuy(s.buy); lastBuy = s.buy.id; } else if (!s.buy && lastBuy === null) lastBuy = 0;
+  const m = $("mood"); m.style.display = s.moodLabel ? "block" : "none"; m.textContent = s.moodLabel ? "TAGESFORM: " + s.moodLabel.toUpperCase() : "";
   $("likeb").style.width = Math.min(100, s.likes.count % s.likes.step / s.likes.step * 100) + "%";
   $("liket").textContent = `♥ ${s.likes.count % s.likes.step} / ${s.likes.step} · alle ${s.likes.step} Likes: GLÜCKS-EVENT`;
   $("ver").textContent = "v" + OVERLAY_VERSION + (s.round ? " · Runde " + s.round : "");
@@ -119,12 +149,32 @@ function connect() {
   ws.onerror = () => ws.close();
 }
 
-const GOALS_MOCK = [{name: "Miete bezahlen", short: "Miete", icon: "🏠", target: 570}, {name: "Echtes Mikrofon", short: "Mikro", icon: "🎤", target: 1500}, {name: "Ringlicht", short: "Ringlicht", icon: "💡", target: 2600}, {name: "Gaming-PC", short: "Gaming-PC", icon: "🖥", target: 8000}, {name: "Studio", short: "Studio", icon: "🎬", target: 50000}, {name: "Die Million", short: "Million", icon: "💰", target: 1000000}];
-const MOCK = {konto: 1392.5, risk: 38, goals: GOALS_MOCK, goalIndex: 1, goalsDone: 1, values: {follow: 10, share: 5, rose: 100}, statement: [{t: "Geschenk Rose ×3", v: 300}, {t: "Follower", v: 40}, {t: "Miete bezahlt", v: -570}], rent: {amount: 570, seconds: 612}, landlordAtDoor: false,
-  decision: {no: 10, question: "Ein Energydrink-Hersteller will Max sponsern.", secondsLeft: 28, winner: null, votes: {a: 3, b: 5}, a: {title: "Deal annehmen", win: 450, lose: -150, chance: 70}, b: {title: "Ablehnen", win: 60, lose: 0, chance: 90}},
+const GL = [["kaffee", "Kaffee", 20], ["pizza", "Pizza", 35], ["energy", "Energy-Drinks", 50], ["stativ", "Handy-Stativ", 60], ["kopfhoerer", "Kopfhörer", 90], ["ringlicht", "Ringlicht", 120], ["webcam", "Webcam", 150], ["tastatur", "Gaming-Tastatur", 300], ["monitor", "Monitor", 500], ["schreibtisch", "Schreibtisch", 700], ["mikro", "Neues Mikro", 900], ["stuhl", "Gaming-Stuhl", 1500], ["kamera", "Kamera", 2500], ["pc", "Gaming-PC", 8000], ["studio", "Eigenes Studio", 15000], ["auto", "Gebrauchtwagen", 40000], ["wohnung", "Eigene Wohnung", 100000], ["sportwagen", "Sportwagen", 150000], ["villa", "Villa mit Pool", 300000], ["multi", "Multimillionär", 2000000]];
+const mkGoals = n => GL.map((x, i) => ({id: x[0], icon: x[0], name: x[1], cost: x[2], bought: i < n, final: i === GL.length - 1, rauswurfDelta: -2}));
+const MOCK = {konto: 392.5, risk: 38, goals: mkGoals(7), goalId: "tastatur", goalsDone: 7, values: {follow: 10, share: 5, rose: 100}, statement: [{t: "Geschenk Rose ×3", v: 300}, {t: "Gekauft: Webcam", v: -150}, {t: "Follower", v: 10}], rent: {amount: 570, seconds: 612}, landlordAtDoor: false,
+  help: {enabled: true, like: .1, likeEuro: 1, likePer: 10, follow: 10, share: 5, rose: 100, mult: 1}, event: null, mood: "muede", moodLabel: "müde",
+  thanks: [{id: 3, kind: "gift", name: "Rosenkavalier", text: "3× Rose", amount: 300}, {id: 2, kind: "follow", name: "ZockerLisa", text: "folgt jetzt", amount: 10}, {id: 1, kind: "share", name: "NachtEule_77", text: "teilt den Live", amount: 5}],
+  decision: {no: 10, kind: "normal", question: "Ein Energydrink-Hersteller will Max sponsern.", secondsLeft: 28, winner: null, votes: {a: 3, b: 5}, a: {title: "Deal annehmen", win: 450, lose: -150, chance: 70}, b: {title: "Ablehnen", win: 60, lose: 0, chance: 90}},
   max: {face: "joy"}, speech: {id: 1, who: "max", text: "Was soll ich machen? Schreibt A oder B!", file: "x.mp3", dur: 3}, topDonors: [{name: "Rosenkavalier", amount: 10200}, {name: "ZockerLisa", amount: 4600}, {name: "NachtEule_77", amount: 1300}],
-  ticker: [{name: "Rosenkavalier", what: "11× Rose", amount: 1100}, {name: "ZockerLisa", what: "3× Rose", amount: 300}, {name: "NachtEule_77", what: "Follow", amount: 10}], likes: {count: 139, step: 1000}};
-const MOCKS = {vote: MOCK, risk: Object.assign({}, MOCK, {konto: 17928, risk: 82, goalIndex: 3, goalsDone: 3, landlordAtDoor: true, rent: {amount: 570, seconds: 42},
+  likes: {count: 139, step: 1000}};
+const WISH = Object.assign({}, MOCK, {decision: {no: "W1", kind: "wish", question: "Was soll Max als Nächstes kaufen?", secondsLeft: 31, winner: null, votes: {a: 4, b: 2}, a: {title: "Gaming-Tastatur", cost: 300, icon: "tastatur", rauswurfDelta: -3}, b: {title: "Monitor", cost: 500, icon: "monitor", rauswurfDelta: -3}}});
+const MOCKS = {vote: MOCK, wish: WISH, double: Object.assign({}, MOCK, {event: {seconds: 42, mult: 2}, help: Object.assign({}, MOCK.help, {mult: 2})}),
+  buy: Object.assign({}, MOCK, {buy: {id: 9, goal: {id: "tastatur", name: "Gaming-Tastatur", cost: 300, icon: "tastatur", rauswurfDelta: -3}}, goals: mkGoals(8), goalId: "monitor", goalsDone: 8}),
+  risk: Object.assign({}, MOCK, {konto: 17928, risk: 82, goals: mkGoals(13), goalId: "pc", goalsDone: 13, landlordAtDoor: true, rent: {amount: 570, seconds: 42},
   decision: Object.assign({}, MOCK.decision, {secondsLeft: null, winner: "B", votes: {a: 1, b: 4}, result: {ok: true, text: "Der Streit geht viral!", delta: 300, riskDelta: -8}}), max: {face: "worry"},
   speech: {id: 2, who: "kowalski", text: "Herr Berger! Die Miete! Fünfhundertsiebzig Euro!", file: "x.mp3", dur: 3}})};
-if (Q.get("mock") && MOCKS[Q.get("mock")]) render(MOCKS[Q.get("mock")]); else connect();
+// Steuerung (Slide-Modul): nur im normalen Browserfenster, wenn neben der Buehne Platz ist; nie im OBS-Format 1080x1920
+function panelSetup() {
+  const f = Q.get("panel"), k = Math.min(innerWidth / 1080, innerHeight / 1920), free = innerWidth - 1080 * k;
+  const ok = f === "1" || (f !== "0" && free >= 330);
+  document.body.classList.toggle("panel-ok", ok);
+  if (!ok) document.body.classList.remove("panel-open");
+}
+$("panelTab").onclick = () => {
+  const open = document.body.classList.toggle("panel-open");
+  if (open && $("panelFrame").getAttribute("src") === "about:blank") $("panelFrame").src = "panel.html?embed=1";
+  $("panelTab").textContent = open ? "STEUERUNG ▸" : "STEUERUNG ◂";
+};
+addEventListener("resize", panelSetup); panelSetup();
+
+if (Q.get("mock") && MOCKS[Q.get("mock")]) { render(MOCKS[Q.get("mock")]); if (Q.get("mock") === "buy") showBuy(MOCKS.buy.buy); } else connect();

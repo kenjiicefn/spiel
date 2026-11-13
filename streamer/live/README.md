@@ -1,4 +1,4 @@
-# Streamer oder Obdachlos? – LIVE (v1.0.0)
+# Streamer oder Obdachlos? – LIVE (v1.2.0)
 
 Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follows/Teilen/Likes füllen Max' **Spielgeld-Konto**. Hat nichts mit dem Geld aus den Videos zu tun. Sprachclips sind **KI-Stimmen (ElevenLabs)** – bitte im Live kennzeichnen ("KI-generierte Stimmen").
 
@@ -18,16 +18,24 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 - **CHECK-TIKTOK.bat**: 60 s Diagnose während du live bist. Schreib im Chat "A", gib ein Like. Zeigt, was ankommt (Chat/Geschenke/Follows …).
 - `http://localhost:3001/api/status` – Zähler und Verbindungsstatus.
 - `http://localhost:3001/overlay.html?debug` – Debug-Ansicht (Stimmen, Warteschlange, Log).
-- Test-Ereignisse im Browser: `/api/test?type=A&u=Name`, `type=B`, `gift&u=Name&gift=Rose&repeat=3`, `follow`, `share`, `like&count=1000`, `decision`, `rent`, `gameover`, `reset`, `konto&v=5000`, `risk&v=80`.
-- `npm test` (29 automatische Tests; 186 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
+- Test-Ereignisse im Browser: `/api/test?type=A&u=Name`, `type=B`, `gift&u=Name&gift=Rose&repeat=3`, `follow`, `share`, `like&count=1000`, `decision`, `rent`, `gameover`, `reset`, `konto&v=5000` (setzt das Konto, ohne Ziele abzubuchen), `event` (Doppel-Minute), `risk&v=80`.
+- `npm test` (51 automatische Tests; 264 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
 - Rot-Balken oben im Overlay = Overlay und Programm haben verschiedene Versionen → Browser-Quelle in OBS neu laden (Cache leeren), Programm neu starten.
 
-## Spielregeln (alles in `config/`)
-- **config.json**: Startgeld, Werte (Follow 10 €, Teilen 5 €, Rose 100 €, 1 Diamant = 10 €), Zeiten, Miete, Risiko, Likes (alle 1000 Glücks-Event).
-- **decisions.json**: 17 A/B-Entscheidungen (win/lose/chance/Risiko). Mehr einfach dazuschreiben.
-- **goals.json**: 27 Ziele nacheinander. Ziele werden freigeschaltet, nicht abgezogen.
-- Abstimmung: im Chat **A** oder **B** (auch 1/2, "Option A", mit Emojis). Pro Person zählt die letzte Stimme. Stimmen in der Pause zählen für die nächste Abstimmung. Chat-Text wird nie angezeigt.
-- Rauswurf-Risiko 100 % = Game Over, neue Runde.
+## Spielregeln (alles in `config/` und im Steuer-Panel)
+- **Ziele** (`config/goals.json`, 20 Stück): von Kaffee (20 €) bis Villa, Endziel 2.000.000 €. Beim Erreichen wird der Preis **abgebucht**, das Rauswurf-Risiko ändert sich, es gibt die Kauf-Animation und einen Kauf-Satz. Das Endziel wird nie abgebucht. Das **Regal** zeigt Gekauftes farbig, Offenes als Silhouette, das nächste Ziel blinkt.
+- **Wunschliste:** alle 4 Entscheidungen (`wishEvery`) stimmt der Chat per A/B ab, welches von zwei offenen Zielen als Nächstes gekauft wird.
+- **Geld:** Folgen, Teilen, Rose, Diamanten und Likes (1 € je 10 Likes, `likeEuro`/`likePer`). Alle 1.000 Likes gibt es ein Glücks-Event. Zufällig alle 10 bis 15 Minuten läuft eine **Doppel-Minute** (alles zählt ×2).
+- **„So hilfst du“-Banner** zeigt rotierend Like, Folgen, Teilen, Rose und Geschenk. Die Werte kommen aus `config.json`.
+- **Danke-Streifen** für Geschenke, Follower und Teilen mit Namen (lange Namen werden gekürzt). Chat-Texte werden nie angezeigt.
+- **Abstimmung:** im Chat A oder B in jeder Schrift (auch in längeren Nachrichten), pro Person zählt die letzte Stimme. Stimmen in der Pause zählen für die nächste Abstimmung.
+- **Sprechen:** Max redet bei Ereignissen und zwischendurch (Aufforderungen alle 90–150 s, Tageszeit-Begrüßung, Live-Dauer, Konto-Meilensteine, Stille, **Tagesform** pro Live). `data/history.json` merkt sich gespielte Sätze, 12 Stunden lang kommt kein Satz doppelt, auch nach einem Neustart. **Ruhiger Modus** (Panel: „Ruhig“): Max spricht nur bei Ereignissen.
+- **KI-Stimme:** Das Overlay beschriftet die Sprechblase mit „KI-STIMME“. Bitte den Live in TikTok ebenfalls als KI-generiert kennzeichnen.
+
+## Steuerung (Panel)
+- Im normalen Browserfenster (`http://localhost:3001/overlay.html`) erscheint am rechten Rand der Reiter **STEUERUNG**, wenn neben der Bühne Platz ist. Die eigene Seite ist `http://localhost:3001/panel.html`. Im OBS-Format 1080×1920 erscheint der Reiter nie (`?panel=1` erzwingt ihn, `?panel=0` blendet ihn immer aus).
+- Funktionen: Ziele hinzufügen, bearbeiten, löschen, umsortieren, als Ziel wählen, sofort erreichen, überspringen, zurücksetzen. Kontostand und Risiko setzen, Schnell-Buttons, Entscheidung starten oder überspringen, Abstimmungsdauer, Doppel-Minute, neue Runde, Game Over, Dauerreden (Ruhig/Leise/Normal/Viel), Tagesstimmung, einen Satz sofort sagen lassen, Geld-Werte ändern, Banner an/aus. Änderungen bleiben gespeichert (`config/goals.json`, `data/settings.json`).
+- **Sicherheit:** Panel und Testlinks (`/api/panel/...`, `/api/test`) funktionieren nur von diesem Rechner (localhost), sonst Fehler 403.
 
 ## Optional: TikTok-Signatur-Schlüssel
 Falls die Verbindung mit einem Sign-Fehler scheitert: `set TIKTOK_SIGN_API_KEY=dein_key` vor dem Start (in einer eigenen Eingabeaufforderung). Niemals in Dateien oder Chats schreiben.

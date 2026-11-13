@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>Streamer oder Obdachlos LIVE</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="overlay.css"></head>
+<link rel="stylesheet" href="overlay.css"><script src="icons.js"></script></head>
 <body><div id="stage">
  <div id="wall" class="abs"></div><div id="mold1" class="abs" style="left:900px;top:560px;width:120px;height:90px"></div><div id="mold2" class="abs" style="left:420px;top:1310px;width:90px;height:70px"></div>
  <div id="floor" class="abs"></div>
  <div id="window" class="abs"><i style="left:14px;width:56px;height:110px"></i><i style="left:84px;width:70px;height:150px"></i><i style="left:170px;width:50px;height:90px"></i><i style="left:232px;width:50px;height:130px"></i></div>
  <div id="neon" class="abs">STREAMER<small>oder OBDACHLOS?</small></div>
+ <div id="mood" class="abs"></div>
 
  <div id="pin1" class="abs"></div>
  <div id="bon" class="abs"><div class="h">KONTOAUSZUG · MAX B.</div><div class="k" id="konto">0 €</div><div id="rows"></div><div class="miete" id="miete"></div></div>
@@ -20,8 +21,8 @@
  </div>
 
  <div id="ziel" class="abs"><div class="t"><span id="zn">ZIEL 1 / 6</span><span id="zv"></span></div><div class="n" id="zt"></div><div class="bar"><i id="zb"></i></div></div>
- <div id="shelf" class="abs"></div>
- <div id="strip" class="abs"><span>FOLGEN = <b id="vF">+10 €</b></span><span>TEILEN = <b id="vT">+5 €</b></span><span>ROSE = <b id="vR">+100 €</b></span></div>
+ <div id="regal" class="abs"></div>
+ <div id="help" class="abs"><div id="helpL"></div><div id="helpR">Auch nur ein Geschenk zählt!<br>Like und Folgen sind nicht nötig.</div></div>
 
  <div id="board" class="abs">
   <div id="q" class="abs"><small id="qn">ENTSCHEIDUNG</small><span id="qt"></span></div>
@@ -36,9 +37,11 @@
  <div id="desk" class="abs"></div>
  <div id="bubble" class="abs"><span class="who" id="bw"></span><span id="bt"></span></div>
 
- <div id="ticker" class="abs"><h4>LIVE-GESCHENKE</h4><div id="t1"></div><div id="t2"></div><div id="t3"></div></div>
+ <div id="ticker" class="abs"><h4>DANKE AN DIE ZUSCHAUER</h4><div id="t1" class="thx"></div><div id="t2" class="thx"></div><div id="t3" class="thx"></div></div>
  <div id="likes" class="abs"><i id="likeb"></i><span id="liket"></span></div>
+ <div id="buyfx" class="abs"><div class="bx"><div id="buyIc"></div><div class="big">GEKAUFT!</div><div id="buyName"></div><div id="buySub"></div></div><div id="confetti"></div></div>
  <div id="debug"></div><div id="hint">🔇 Klick ins Fenster, damit der Ton startet</div>
  <div id="ver"></div><div id="verbar">ALTES PROGRAMM LÄUFT NOCH — bitte alle schwarzen Fenster schließen und START-LIVE.bat neu starten</div>
 </div>
+<div id="panelTab">STEUERUNG ◂</div><iframe id="panelFrame" title="Steuerung" src="about:blank"></iframe>
 <script src="overlay.js"></script></body></html>

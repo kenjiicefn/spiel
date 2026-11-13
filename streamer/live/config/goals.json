@@ -1,173 +1,145 @@
 {
- "hinweis": "Spielgeld. 'target' = Kontostand, bei dem Max den Gegenstand bekommt (wird nicht abgezogen).",
  "goals": [
   {
-   "name": "Miete bezahlen",
-   "short": "Miete",
-   "icon": "🏠",
-   "target": 570
+   "id": "kaffee",
+   "icon": "kaffee",
+   "name": "Kaffee",
+   "cost": 20,
+   "rauswurfDelta": -1
   },
   {
-   "name": "Energy-Drinks-Kiste",
-   "short": "Energy",
-   "icon": "🥤",
-   "target": 700
+   "id": "pizza",
+   "icon": "pizza",
+   "name": "Pizza",
+   "cost": 35,
+   "rauswurfDelta": -1
   },
   {
-   "name": "Bequemer Stuhl",
-   "short": "Stuhl",
-   "icon": "🪑",
-   "target": 900
+   "id": "energy",
+   "icon": "energy",
+   "name": "Energy-Drinks",
+   "cost": 50,
+   "rauswurfDelta": -1
   },
   {
-   "name": "Echtes Mikrofon",
-   "short": "Mikro",
-   "icon": "🎤",
-   "target": 1500
+   "id": "stativ",
+   "icon": "stativ",
+   "name": "Handy-Stativ",
+   "cost": 60,
+   "rauswurfDelta": -1
   },
   {
-   "name": "Mikro-Arm + Pop-Schutz",
-   "short": "Mikro-Arm",
-   "icon": "🎙",
-   "target": 2000
+   "id": "kopfhoerer",
+   "icon": "kopfhoerer",
+   "name": "Kopfhörer",
+   "cost": 90,
+   "rauswurfDelta": -2
   },
   {
+   "id": "ringlicht",
+   "icon": "ringlicht",
    "name": "Ringlicht",
-   "short": "Ringlicht",
-   "icon": "💡",
-   "target": 2600
+   "cost": 120,
+   "rauswurfDelta": -2
   },
   {
-   "name": "Greenscreen",
-   "short": "Greenscreen",
-   "icon": "🟩",
-   "target": 3200
+   "id": "webcam",
+   "icon": "webcam",
+   "name": "Webcam",
+   "cost": 150,
+   "rauswurfDelta": -2
   },
   {
-   "name": "Webcam Full-HD",
-   "short": "Webcam",
-   "icon": "📷",
-   "target": 4000
+   "id": "tastatur",
+   "icon": "tastatur",
+   "name": "Gaming-Tastatur",
+   "cost": 300,
+   "rauswurfDelta": -3
   },
   {
-   "name": "Zweiter Monitor",
-   "short": "Monitor 2",
-   "icon": "🖥",
-   "target": 5000
+   "id": "monitor",
+   "icon": "monitor",
+   "name": "Monitor",
+   "cost": 500,
+   "rauswurfDelta": -3
   },
   {
-   "name": "Mechanische Tastatur",
-   "short": "Tastatur",
-   "icon": "⌨",
-   "target": 6000
+   "id": "schreibtisch",
+   "icon": "schreibtisch",
+   "name": "Schreibtisch",
+   "cost": 700,
+   "rauswurfDelta": -3
   },
   {
+   "id": "mikro",
+   "icon": "mikro",
+   "name": "Neues Mikro",
+   "cost": 900,
+   "rauswurfDelta": -5
+  },
+  {
+   "id": "stuhl",
+   "icon": "stuhl",
+   "name": "Gaming-Stuhl",
+   "cost": 1500,
+   "rauswurfDelta": -4
+  },
+  {
+   "id": "kamera",
+   "icon": "kamera",
+   "name": "Kamera",
+   "cost": 2500,
+   "rauswurfDelta": -5
+  },
+  {
+   "id": "pc",
+   "icon": "pc",
    "name": "Gaming-PC",
-   "short": "Gaming-PC",
-   "icon": "🖥",
-   "target": 8000
+   "cost": 8000,
+   "rauswurfDelta": -8
   },
   {
-   "name": "Neon-Schild LIVE",
-   "short": "Neon",
-   "icon": "🔆",
-   "target": 10000
+   "id": "studio",
+   "icon": "studio",
+   "name": "Eigenes Studio",
+   "cost": 15000,
+   "rauswurfDelta": -20
   },
   {
-   "name": "Stream-Deck",
-   "short": "Stream-Deck",
-   "icon": "🎛",
-   "target": 12500
+   "id": "auto",
+   "icon": "auto",
+   "name": "Gebrauchtwagen",
+   "cost": 40000,
+   "rauswurfDelta": -5
   },
   {
-   "name": "Schallschutz-Platten",
-   "short": "Schallschutz",
-   "icon": "🔇",
-   "target": 15000
+   "id": "wohnung",
+   "icon": "wohnung",
+   "name": "Eigene Wohnung",
+   "cost": 100000,
+   "rauswurfDelta": -20
   },
   {
-   "name": "Gaming-Sessel",
-   "short": "Sessel",
-   "icon": "💺",
-   "target": 20000
-  },
-  {
-   "name": "4K-Kamera + Stativ",
-   "short": "4K-Kamera",
-   "icon": "🎥",
-   "target": 25000
-  },
-  {
-   "name": "Kicker-Tisch",
-   "short": "Kicker",
-   "icon": "⚽",
-   "target": 32000
-  },
-  {
-   "name": "Aquarium",
-   "short": "Aquarium",
-   "icon": "🐠",
-   "target": 40000
-  },
-  {
-   "name": "Eigenes Studio (Umzug)",
-   "short": "Studio",
-   "icon": "🎬",
-   "target": 50000
-  },
-  {
-   "name": "Elektro-Roller",
-   "short": "Roller",
-   "icon": "🛴",
-   "target": 60000
-  },
-  {
-   "name": "Pixel einstellen",
-   "short": "Pixel",
-   "icon": "🧑‍💻",
-   "target": 100000
-  },
-  {
+   "id": "sportwagen",
+   "icon": "sportwagen",
    "name": "Sportwagen",
-   "short": "Sportwagen",
-   "icon": "🏎",
-   "target": 150000
+   "cost": 150000,
+   "rauswurfDelta": -5
   },
   {
-   "name": "Loft mit Dachterrasse",
-   "short": "Loft",
-   "icon": "🏙",
-   "target": 300000
-  },
-  {
-   "name": "DIE MILLION",
-   "short": "Million",
-   "icon": "💰",
-   "target": 1000000
-  },
-  {
-   "name": "Multimillionär-Abfahrt",
-   "short": "1,5 Mio",
-   "icon": "🚀",
-   "target": 1500000
-  },
-  {
-   "name": "Doppelter Multimillionär",
-   "short": "2 Mio",
-   "icon": "👑",
-   "target": 2000000
-  },
-  {
+   "id": "villa",
+   "icon": "villa",
    "name": "Villa mit Pool",
-   "short": "Villa",
-   "icon": "🏡",
-   "target": 5000000
+   "cost": 300000,
+   "rauswurfDelta": -15
   },
   {
-   "name": "MAX MEDIA (eigene Firma)",
-   "short": "MAX MEDIA",
-   "icon": "🏢",
-   "target": 10000000
+   "id": "multi",
+   "icon": "multi",
+   "name": "Multimillionär",
+   "cost": 2000000,
+   "rauswurfDelta": -100,
+   "final": true
   }
  ]
 }

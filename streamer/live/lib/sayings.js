@@ -14,21 +14,36 @@ class Bank {
     this.rng = opts.rng || Math.random;
     this.clips = clips;                       // [{file, who, cat, text, dur}]
     this.bags = new Map();
+    this.history = opts.history || null;      // Verlauf (lib/history.js): gesperrte Saetze werden nicht gespielt
+    this.now = opts.now || (() => Date.now());
+    this.blockHours = opts.blockHours == null ? 12 : opts.blockHours;
   }
-  static load(dir, exclude = []) {
+  static load(dir, exclude = [], opts = {}) {
     const j = JSON.parse(fs.readFileSync(path.join(dir, "lines.json"), "utf8"));
     const ex = new Set(exclude);
-    return new Bank(j.clips.filter(c => !ex.has(c.file.replace(/\.mp3$/, ""))));
+    return new Bank(j.clips.filter(c => !ex.has(c.file.replace(/\.mp3$/, ""))), opts);
   }
   has(who, cat) { return this.clips.some(c => c.who === who && c.cat === cat); }
+  // Saetze der Kategorie ohne die in den letzten Stunden gespielten (ist alles gesperrt: die am laengsten ruhenden)
+  allowed(list) {
+    if (!this.history || !this.blockHours || list.length < 2) return list;
+    const lim = this.now() - this.blockHours * 3600000;
+    const pool = list.filter(x => this.history.get(x.file).t < lim);
+    if (pool.length) return pool;
+    const oldest = Math.min(...list.map(x => this.history.get(x.file).t));
+    return list.filter(x => this.history.get(x.file).t <= oldest + 1);
+  }
   // Zieht den naechsten Clip aus der Tuete; ist sie leer, wird sie neu gemischt (ohne dass derselbe Clip zweimal hintereinander kommt)
   pick(who, cat) {
-    let cats = [cat, ...(FALLBACK[cat] || [])], useWho = who;
+    let cats = [cat, ...(FALLBACK[cat] || (String(cat).startsWith("buy_") ? ["buy", "goal_reached"] : []))], useWho = who;
     let list = null;
     for (const c of cats) { list = this.clips.filter(x => x.who === useWho && x.cat === c); if (list.length) { cat = c; break; } }
     if (!list || !list.length) { if (useWho !== "max") return this.pick("max", cat); return null; }
+    list = this.allowed(list);
     const key = useWho + "|" + cat;
     let bag = this.bags.get(key);
+    const okFiles = new Set(list.map(x => x.file));
+    if (bag) { bag = bag.filter(f => okFiles.has(f)); this.bags.set(key, bag); }
     if (!bag || !bag.length) {
       bag = list.map(x => x.file).sort(() => this.rng() - 0.5);
       const last = this.last && this.last[key];
@@ -66,6 +81,7 @@ class Speaker {
     const t = this.now(); this.id++;
     this.current = { id: this.id, who, cat, prio, file: clip.file, text: clip.text, dur: clip.dur, from: t, until: t + Math.round(clip.dur * 1000) };
     this.log.push(cat + ":" + clip.file); if (this.log.length > 50) this.log.shift();
+    if (this.bank.history) this.bank.history.played(clip.file);
     this.onSpeak(this.current);
   }
   tick() {

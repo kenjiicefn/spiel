@@ -5,7 +5,7 @@ const { make, seeded, config, goals, decisions } = require("./helpers");
 
 const toVote = g => { g.startDecision(); g.phaseEnd = g.now(); g.tick(); return g; };
 
-test("Konfiguration: 12+ Entscheidungen mit allen Pflichtfeldern, Ziele aufsteigend", () => {
+test("Konfiguration: 12+ Entscheidungen mit allen Pflichtfeldern, 15-25 Ziele mit Symbol und Endziel", () => {
   assert.ok(decisions.length >= 12, "nur " + decisions.length);
   for (const d of decisions) {
     assert.ok(d.id && d.question && d.a && d.b, d.id);
@@ -15,7 +15,12 @@ test("Konfiguration: 12+ Entscheidungen mit allen Pflichtfeldern, Ziele aufsteig
     }
   }
   assert.strictEqual(new Set(decisions.map(d => d.id)).size, decisions.length);
-  for (let i = 1; i < goals.length; i++) assert.ok(goals[i].target > goals[i - 1].target, goals[i].name);
+  const { ICON_KEYS } = require("../lib/store");
+  assert.ok(goals.length >= 15 && goals.length <= 25, "Ziele: " + goals.length);
+  assert.strictEqual(new Set(goals.map(g => g.id)).size, goals.length);
+  for (let i = 0; i < goals.length; i++) { const g = goals[i]; assert.ok(ICON_KEYS.includes(g.icon), g.id + " Symbol"); assert.ok(g.cost > 0 && g.name, g.id); if (i) assert.ok(g.cost > goals[i - 1].cost, g.name + " aufsteigend"); }
+  assert.ok(goals[goals.length - 1].final === true && goals.filter(g => g.final).length === 1);
+  assert.ok(goals.filter(g => g.cost <= 150).length >= 5, "viele kleine Schritte");
 });
 test("Alle Clips aus lines.json existieren als Datei", () => {
   const j = JSON.parse(fs.readFileSync(path.join(__dirname, "../public/audio/lines.json"), "utf8")).clips;
@@ -64,17 +69,14 @@ test("Follow und Teilen zaehlen nach config", () => {
   const { game } = make(); const k = game.konto; game.follow("a", "A"); game.share("b", "B");
   assert.strictEqual(game.konto, k + config.values.follow + config.values.share);
 });
-test("Likes: alle 1000 ein Glücks-Event", () => {
-  const { game } = make(); const k = game.konto;
+test("Likes: Geld je N Likes und alle 1000 ein Glücks-Event", () => {
+  const { game } = make({ cfg: { likeEuro: 0 } }); const k = game.konto;
   game.like(600); assert.strictEqual(game.konto, k); game.like(500);
   assert.ok(game.konto >= k + config.likes.bonusMin && game.konto <= k + config.likes.bonusMax);
   assert.ok(game.snapshot().luck);
   const k2 = game.konto; game.like(10, 2100); assert.ok(game.konto > k2);          // Gesamtzahl von TikTok springt ueber die 2000
-});
-test("Ziele werden freigeschaltet (nicht abgezogen) und das Regal rutscht nach", () => {
-  const { game } = make(); const k0 = game.konto; game.addMoney(2000 - k0);
-  assert.strictEqual(game.goalIndex, goals.findIndex(g => g.target > 2000)); assert.strictEqual(game.konto, 2000);
-  game.addMoney(10000); assert.ok(game.goalIndex >= 12); assert.strictEqual(game.snapshot().goalsDone, game.goalIndex);
+  const m = make({ cfg: { likeEuro: 1, likePer: 10, likes: { step: 1000000, bonusMin: 0, bonusMax: 0 } } });
+  const k3 = m.game.konto; m.game.like(95); assert.strictEqual(m.game.konto, k3 + 9); m.game.like(5); assert.strictEqual(m.game.konto, k3 + 10);   // Rest wird mitgezaehlt
 });
 test("Miete: bezahlt, wenn genug Geld da ist; sonst steigt das Risiko stark", () => {
   const { game } = make(); game.addMoney(2000); game.risk = 30; game.doRent();
@@ -85,7 +87,7 @@ test("Miete: bezahlt, wenn genug Geld da ist; sonst steigt das Risiko stark", ()
 test("Risiko 100 %: Game Over, danach neue Runde bei Startgeld", () => {
   const { game, adv } = make(); game.addMoney(900); game.addRisk(100);
   assert.strictEqual(game.phase, "gameover"); assert.ok(game.snapshot().over);
-  adv(config.timing.gameOverSec + 1); assert.strictEqual(game.round, 2); assert.strictEqual(game.konto, config.startKonto); assert.strictEqual(game.risk, 0); assert.strictEqual(game.goalIndex, 0);
+  adv(config.timing.gameOverSec + 1); assert.strictEqual(game.round, 2); assert.strictEqual(game.konto, config.startKonto); assert.strictEqual(game.risk, 0); assert.strictEqual(game.bought.size, 0);
   assert.strictEqual(game.phase, "pause");
 });
 test("Die Vermieterin erscheint bei hohem Risiko oder faelliger Miete", () => {
@@ -98,7 +100,7 @@ test("Hohes Risiko loest Kowalski aus, jede Figur spricht nur einzeln", () => {
 });
 test("Snapshot enthaelt alles fuer das Overlay (auch in der Pause)", () => {
   const { game } = make(); const s = game.snapshot(true);
-  for (const k of ["konto", "risk", "goals", "goalIndex", "values", "rent", "decision", "max", "likes", "topDonors", "ticker", "phase", "debug"]) assert.ok(k in s, k);
+  for (const k of ["konto", "risk", "goals", "goalId", "help", "event", "mood", "thanks", "values", "rent", "decision", "max", "likes", "topDonors", "ticker", "phase", "debug"]) assert.ok(k in s, k);
   assert.strictEqual(s.decision.waiting, true);
   toVote(game); const v = game.snapshot(); assert.strictEqual(v.decision.waiting, undefined); assert.ok(v.decision.a.title);
 });

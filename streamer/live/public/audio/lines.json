@@ -1518,6 +1518,654 @@
    "text": "Rausgeworfen. Aber wir fangen einfach neu an.",
    "dur": 3.12,
    "quelle": "runde2"
+  },
+  {
+   "file": "sq_max_topdonor_new_n10.mp3",
+   "who": "max",
+   "cat": "topdonor_new",
+   "text": "Ein neuer Spitzenreiter! Der Thron hat einen neuen Besitzer.",
+   "dur": 3.76,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_topdonor_new_n11.mp3",
+   "who": "max",
+   "cat": "topdonor_new",
+   "text": "Überholt! Du bist jetzt mein größter Fan.",
+   "dur": 2.76,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_topdonor_new_n12.mp3",
+   "who": "max",
+   "cat": "topdonor_new",
+   "text": "Da hat jemand den Spitzenplatz geklaut. Glückwunsch!",
+   "dur": 2.86,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_goal_next_n0.mp3",
+   "who": "max",
+   "cat": "goal_next",
+   "text": "Weiter geht's! Das nächste Ding steht schon auf meiner Wunschliste.",
+   "dur": 3.42,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_goal_next_n2.mp3",
+   "who": "max",
+   "cat": "goal_next",
+   "text": "Ein Ding weniger auf der Wunschliste. Der Rest wartet.",
+   "dur": 3.22,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_like_n0.mp3",
+   "who": "max",
+   "cat": "cta_like",
+   "text": "Tippt auf den Bildschirm! Jedes Like füllt mein Konto.",
+   "dur": 3.19,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_like_n1.mp3",
+   "who": "max",
+   "cat": "cta_like",
+   "text": "Habt ihr schon geliked? Das kostet nichts und hilft mir sehr.",
+   "dur": 3.28,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_like_n2.mp3",
+   "who": "max",
+   "cat": "cta_like",
+   "text": "Likes, Likes, Likes! Ich brauche jeden einzelnen.",
+   "dur": 3.42,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_like_n3.mp3",
+   "who": "max",
+   "cat": "cta_like",
+   "text": "Wenn dir der Live gefällt, gib ein Like. Das war's schon.",
+   "dur": 3.01,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_like_n5.mp3",
+   "who": "max",
+   "cat": "cta_like",
+   "text": "Ein Like geht schnell, aber es hilft mir lange.",
+   "dur": 2.58,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_like_n6.mp3",
+   "who": "max",
+   "cat": "cta_like",
+   "text": "Mein Herz-Zähler wartet auf euch. Tippt auf das Herz!",
+   "dur": 3.1,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_follow_n0.mp3",
+   "who": "max",
+   "cat": "cta_follow",
+   "text": "Folgt mir! Dann verpasst ihr keinen Live und mein Konto freut sich.",
+   "dur": 4.02,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_follow_n1.mp3",
+   "who": "max",
+   "cat": "cta_follow",
+   "text": "Du bist noch nicht dabei? Drück auf Folgen, ich warte.",
+   "dur": 2.83,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_follow_n2.mp3",
+   "who": "max",
+   "cat": "cta_follow",
+   "text": "Ein Follower ist ein Freund. Ein Freund hilft beim Reichwerden.",
+   "dur": 3.53,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_follow_n3.mp3",
+   "who": "max",
+   "cat": "cta_follow",
+   "text": "Kleiner Klick, große Wirkung: Folgen!",
+   "dur": 2.72,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_follow_n5.mp3",
+   "who": "max",
+   "cat": "cta_follow",
+   "text": "Neu hier? Dann drück oben auf Folgen. Danke!",
+   "dur": 3.02,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_follow_n6.mp3",
+   "who": "max",
+   "cat": "cta_follow",
+   "text": "Wer folgt, ist beim nächsten Live sofort wieder dabei.",
+   "dur": 2.97,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_share_n0.mp3",
+   "who": "max",
+   "cat": "cta_share",
+   "text": "Teilt den Live mit einem Freund. Das bringt mir richtig viel.",
+   "dur": 3.28,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_share_n1.mp3",
+   "who": "max",
+   "cat": "cta_share",
+   "text": "Kennt ihr jemanden, der Entscheidungen liebt? Schickt ihm den Live!",
+   "dur": 3.14,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_share_n3.mp3",
+   "who": "max",
+   "cat": "cta_share",
+   "text": "Ein Klick auf Teilen, und der Live landet bei euren Freunden.",
+   "dur": 3.06,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_share_n4.mp3",
+   "who": "max",
+   "cat": "cta_share",
+   "text": "Teilen ist die beste Werbung. Und sie kostet nichts.",
+   "dur": 3.18,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_gift_n0.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Ihr müsst nicht liken oder folgen. Ein Geschenk allein reicht schon.",
+   "dur": 3.45,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_gift_n1.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Jedes Geschenk landet als Geld auf meinem Konto.",
+   "dur": 2.62,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_gift_n2.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Eine Rose ist ein kleiner Schritt zum nächsten Ziel.",
+   "dur": 2.77,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_gift_n3.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Du willst helfen? Schick ein Geschenk, mehr brauchst du nicht.",
+   "dur": 3.06,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_gift_n4.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Geschenke machen mich sprachlos. Na gut, fast.",
+   "dur": 3.39,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_gift_n5.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Auch ein kleines Geschenk bringt mich weiter. Jeder Euro zählt.",
+   "dur": 3.44,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_gift_n6.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Kein Like, kein Folgen, nur ein Geschenk? Geht auch. Danke!",
+   "dur": 4.6,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_vote_n0.mp3",
+   "who": "max",
+   "cat": "cta_vote",
+   "text": "Schreibt A oder B in den Chat. Ihr bestimmt, was passiert!",
+   "dur": 3.53,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_vote_n1.mp3",
+   "who": "max",
+   "cat": "cta_vote",
+   "text": "Nicht nur zuschauen! Stimmt ab, euer Wort zählt.",
+   "dur": 3.41,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_cta_vote_n2.mp3",
+   "who": "max",
+   "cat": "cta_vote",
+   "text": "Jede Stimme zählt, auch die einzelne. Tippt A oder B!",
+   "dur": 4.12,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_greet_morning_n0.mp3",
+   "who": "max",
+   "cat": "greet_morning",
+   "text": "Guten Morgen! Wer ist schon so früh wach? Ich brauche Kaffee.",
+   "dur": 3.63,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_greet_morning_n1.mp3",
+   "who": "max",
+   "cat": "greet_morning",
+   "text": "Morgens im Live? Ihr seid verrückt. Ich liebe es.",
+   "dur": 3.63,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_greet_day_n0.mp3",
+   "who": "max",
+   "cat": "greet_day",
+   "text": "Guten Tag, ihr Lieben! Schön, dass ihr mitten am Tag da seid.",
+   "dur": 3.15,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_greet_day_n1.mp3",
+   "who": "max",
+   "cat": "greet_day",
+   "text": "Mittagspause? Perfekt, dann entscheidet ihr gleich mit.",
+   "dur": 3.28,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_greet_evening_n0.mp3",
+   "who": "max",
+   "cat": "greet_evening",
+   "text": "Guten Abend! Der perfekte Moment für ein paar Entscheidungen.",
+   "dur": 3.22,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_greet_evening_n1.mp3",
+   "who": "max",
+   "cat": "greet_evening",
+   "text": "Feierabend, Leute! Setzt euch hin, jetzt wird es spannend.",
+   "dur": 3.59,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_greet_night_n0.mp3",
+   "who": "max",
+   "cat": "greet_night",
+   "text": "Es ist spät und wir sind immer noch da. Respekt, Nachteulen!",
+   "dur": 3.93,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_live_30_n0.mp3",
+   "who": "max",
+   "cat": "live_30",
+   "text": "Eine halbe Stunde schon! Die Zeit fliegt mit euch.",
+   "dur": 3.33,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_live_60_n0.mp3",
+   "who": "max",
+   "cat": "live_60",
+   "text": "Eine ganze Stunde! Danke, dass ihr bleibt.",
+   "dur": 2.91,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_live_120_n0.mp3",
+   "who": "max",
+   "cat": "live_120",
+   "text": "Zwei Stunden live! Ich bin heiser, aber glücklich.",
+   "dur": 3.66,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_gut_n0.mp3",
+   "who": "max",
+   "cat": "mood_gut",
+   "text": "Heute bin ich in Topform. Ich spüre es, heute klappt alles.",
+   "dur": 4.17,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_gut_n2.mp3",
+   "who": "max",
+   "cat": "mood_gut",
+   "text": "Ich habe heute richtig Lust auf Risiko. Gebt mir Entscheidungen!",
+   "dur": 3.79,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_gut_n4.mp3",
+   "who": "max",
+   "cat": "mood_gut",
+   "text": "Ich singe heute unter der Dusche. Die Nachbarn leiden.",
+   "dur": 3.05,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_muede_n0.mp3",
+   "who": "max",
+   "cat": "mood_muede",
+   "text": "Ich bin heute so müde. Ich glaube, ich habe im Stehen geschlafen.",
+   "dur": 4.22,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_muede_n1.mp3",
+   "who": "max",
+   "cat": "mood_muede",
+   "text": "Noch ein Kaffee, dann bin ich bei euch. Vielleicht.",
+   "dur": 2.86,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_muede_n2.mp3",
+   "who": "max",
+   "cat": "mood_muede",
+   "text": "Meine Augen sind zu, aber mein Mund redet weiter.",
+   "dur": 2.86,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_muede_n3.mp3",
+   "who": "max",
+   "cat": "mood_muede",
+   "text": "Wenn ich gleich A schreie, obwohl B gemeint war, bin ich müde.",
+   "dur": 4.08,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_hungrig_n1.mp3",
+   "who": "max",
+   "cat": "mood_hungrig",
+   "text": "Ich habe heute noch nichts gegessen. Außer Hoffnung.",
+   "dur": 2.82,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_hungrig_n3.mp3",
+   "who": "max",
+   "cat": "mood_hungrig",
+   "text": "Ich träume heute nur von Nudeln und Geld.",
+   "dur": 2.66,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_hungrig_n4.mp3",
+   "who": "max",
+   "cat": "mood_hungrig",
+   "text": "Mein Kühlschrank hat nur Licht. Das Licht ist gut.",
+   "dur": 2.85,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_nervoes_n2.mp3",
+   "who": "max",
+   "cat": "mood_nervoes",
+   "text": "Bitte entscheidet heute weise. Ich habe schwache Nerven.",
+   "dur": 3.51,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_nervoes_n3.mp3",
+   "who": "max",
+   "cat": "mood_nervoes",
+   "text": "Ich zittere ein bisschen. Das ist bestimmt der Kaffee.",
+   "dur": 2.98,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_mood_nervoes_n4.mp3",
+   "who": "max",
+   "cat": "mood_nervoes",
+   "text": "Ich kaue schon an den Nägeln. Und an der Tastatur.",
+   "dur": 3.08,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_milestone_1000_n0.mp3",
+   "who": "max",
+   "cat": "milestone_1000",
+   "text": "Tausend Euro auf dem Konto! Ich muss mich setzen.",
+   "dur": 3.07,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_milestone_10000_n0.mp3",
+   "who": "max",
+   "cat": "milestone_10000",
+   "text": "Zehntausend Euro! Wer hätte das gedacht, ich nicht.",
+   "dur": 3.93,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_quiet_n0.mp3",
+   "who": "max",
+   "cat": "quiet",
+   "text": "Hallo? Ist da jemand? Ich rede mit mir selbst.",
+   "dur": 3.02,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_quiet_n2.mp3",
+   "who": "max",
+   "cat": "quiet",
+   "text": "Schreibt irgendwas in den Chat. Ein A reicht schon.",
+   "dur": 2.86,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_quiet_n3.mp3",
+   "who": "max",
+   "cat": "quiet",
+   "text": "Ich höre nur mein eigenes Echo. Jemand da?",
+   "dur": 2.7,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_quiet_n4.mp3",
+   "who": "max",
+   "cat": "quiet",
+   "text": "Wenn niemand schreibt, entscheide ich alles selbst. Das will keiner.",
+   "dur": 3.55,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_wish_start_n0.mp3",
+   "who": "max",
+   "cat": "wish_start",
+   "text": "Wunschliste! Was soll ich als Nächstes kaufen? A oder B?",
+   "dur": 4.0,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_wish_start_n1.mp3",
+   "who": "max",
+   "cat": "wish_start",
+   "text": "Ihr bestimmt mein Shopping! Welches Ding soll ich zuerst holen?",
+   "dur": 3.23,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_wish_start_n2.mp3",
+   "who": "max",
+   "cat": "wish_start",
+   "text": "Einkaufsbummel! Zwei Dinge stehen zur Wahl. Ihr entscheidet.",
+   "dur": 3.68,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_wish_result_n0.mp3",
+   "who": "max",
+   "cat": "wish_result",
+   "text": "Das nehme ich! Jetzt muss nur noch das Geld reichen.",
+   "dur": 2.82,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_wish_result_n1.mp3",
+   "who": "max",
+   "cat": "wish_result",
+   "text": "Entschieden! Dafür wird jetzt gespart.",
+   "dur": 2.47,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_wish_result_n2.mp3",
+   "who": "max",
+   "cat": "wish_result",
+   "text": "Gute Wahl, ich hatte da schon ein Auge drauf.",
+   "dur": 2.23,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_event_end_n1.mp3",
+   "who": "max",
+   "cat": "event_end",
+   "text": "Vorbei! Das war eine Minute voller Geld.",
+   "dur": 2.98,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_kaffee_n0.mp3",
+   "who": "max",
+   "cat": "buy_kaffee",
+   "text": "Kaffee! Endlich bin ich wach. Danke euch.",
+   "dur": 3.05,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_pizza_n0.mp3",
+   "who": "max",
+   "cat": "buy_pizza",
+   "text": "Pizza! Mit extra Käse. Ihr seid die Besten.",
+   "dur": 3.45,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_stativ_n0.mp3",
+   "who": "max",
+   "cat": "buy_stativ",
+   "text": "Ein Stativ! Jetzt wackelt das Bild nicht mehr.",
+   "dur": 2.65,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_ringlicht_n0.mp3",
+   "who": "max",
+   "cat": "buy_ringlicht",
+   "text": "Das Ringlicht! Jetzt sehe ich aus wie ein Star.",
+   "dur": 2.9,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_kopfhoerer_n0.mp3",
+   "who": "max",
+   "cat": "buy_kopfhoerer",
+   "text": "Neue Kopfhörer! Ich höre euch jetzt gestochen scharf.",
+   "dur": 3.14,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_webcam_n0.mp3",
+   "who": "max",
+   "cat": "buy_webcam",
+   "text": "Eine Webcam! Ab jetzt in richtig scharf.",
+   "dur": 2.76,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_tastatur_n0.mp3",
+   "who": "max",
+   "cat": "buy_tastatur",
+   "text": "Die Gaming-Tastatur! Sie leuchtet in allen Farben.",
+   "dur": 3.19,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_monitor_n0.mp3",
+   "who": "max",
+   "cat": "buy_monitor",
+   "text": "Ein Monitor! Ich sehe endlich alles groß.",
+   "dur": 3.05,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_schreibtisch_n0.mp3",
+   "who": "max",
+   "cat": "buy_schreibtisch",
+   "text": "Ein richtiger Schreibtisch! Ich komme mir vor wie ein Chef.",
+   "dur": 3.19,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_mikro_n0.mp3",
+   "who": "max",
+   "cat": "buy_mikro",
+   "text": "Das neue Mikro! Ab jetzt klinge ich wie ein Profi.",
+   "dur": 3.29,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_stuhl_n0.mp3",
+   "who": "max",
+   "cat": "buy_stuhl",
+   "text": "Der Gaming-Stuhl! Mein Rücken sagt Danke.",
+   "dur": 2.88,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_kamera_n0.mp3",
+   "who": "max",
+   "cat": "buy_kamera",
+   "text": "Eine echte Kamera! Jetzt wird das richtig Kino.",
+   "dur": 3.13,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_pc_n0.mp3",
+   "who": "max",
+   "cat": "buy_pc",
+   "text": "Der Gaming-PC! Der Lüfter klingt wie ein Düsenjet.",
+   "dur": 3.31,
+   "quelle": "soundquellen"
+  },
+  {
+   "file": "sq_max_buy_studio_n0.mp3",
+   "who": "max",
+   "cat": "buy_studio",
+   "text": "Mein eigenes Studio! Ich fasse es nicht.",
+   "dur": 2.81,
+   "quelle": "soundquellen"
   }
  ]
 }

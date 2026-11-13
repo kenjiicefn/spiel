@@ -8,13 +8,18 @@ const { WebSocketServer } = require("ws");
 const pkg = require("./package.json");
 const { Bank, Speaker } = require("./lib/sayings");
 const { Game } = require("./lib/game");
+const { History } = require("./lib/history");
+const store = require("./lib/store");
+const { createPanelRouter, localOnly } = require("./lib/panel");
 
 const VERSION = pkg.version;
 const TEST = process.argv.includes("--test");
 const ROOT = __dirname;
 const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const config = readJson("config/config.json");
-const goals = readJson("config/goals.json").goals;
+store.loadSettings(config, ROOT);                                    // vom Panel gespeicherte Werte (data/settings.json)
+const goals = store.loadGoals(ROOT);
+if (goals.length < 2) { console.error("config/goals.json ist leer oder ungueltig (mindestens 2 Ziele noetig)."); process.exit(1); }
 const decisions = readJson("config/decisions.json").decisions;
 if (process.env.PORT) config.port = Number(process.env.PORT);
 
@@ -22,13 +27,14 @@ if (process.env.PORT) config.port = Number(process.env.PORT);
 const exclude = [];
 if (config.values.follow !== 1) exclude.push("max_follow_0", "max_follow_3", "max_follow_n5");
 if (config.values.rose !== 100) exclude.push("max_rose_n5");
-const bank = Bank.load(path.join(ROOT, "public/audio"), exclude);
+const history = new History(path.join(ROOT, "data/history.json"));
+const bank = Bank.load(path.join(ROOT, "public/audio"), exclude, { history, blockHours: config.repeatBlockHours });
 const speaker = new Speaker(bank, { gapMs: config.speech.gapMs });
-const game = new Game({ config, goals, decisions, speaker });
+const game = new Game({ config, goals, decisions, speaker, history });
 
 const STATE_FILE = path.join(ROOT, "data/state.json");
 if (!process.argv.includes("--fresh")) { try { game.load(JSON.parse(fs.readFileSync(STATE_FILE, "utf8"))); } catch (e) { /* erste Runde */ } }
-const save = () => { try { fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true }); fs.writeFileSync(STATE_FILE, JSON.stringify(game.dump())); } catch (e) {} };
+const save = () => { history.flush(); try { fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true }); fs.writeFileSync(STATE_FILE, JSON.stringify(game.dump())); } catch (e) {} };
 
 const status = { state: TEST ? "test" : "offline", message: TEST ? "Testmodus: Simulator laeuft, keine TikTok-Verbindung" : "Starte ...", since: null, lastEventAt: null, counts: {} };
 const app = express();
@@ -36,7 +42,8 @@ app.use(express.static(path.join(ROOT, "public"), { etag: false, maxAge: 0 }));
 app.get("/api/status", (req, res) => res.json({ version: VERSION, status, phase: game.phase, round: game.round, konto: game.konto, risk: game.risk, votes: game.counts(), stats: game.stats, clips: bank.clips.length, uptimeSec: Math.round(process.uptime()) }));
 
 // Testlinks: /api/test?type=A&u=Name  (B, gift, follow, share, like, join, chat, decision, rent, gameover, reset, konto, risk)
-app.get("/api/test", (req, res) => {
+app.use("/api/panel", createPanelRouter({ game, bank, cfg: config, log: console.log, persist: { goals: () => store.saveGoals(game.goals, ROOT), settings: () => store.saveSettings(config, ROOT) }, after: () => broadcast() }));
+app.get("/api/test", localOnly, (req, res) => {
   const q = req.query, u = String(q.u || "Tester"), id = "test_" + u, type = String(q.type || "").toLowerCase();
   switch (type) {
     case "a": game.chat(id, "A"); break;
@@ -51,9 +58,10 @@ app.get("/api/test", (req, res) => {
     case "rent": game.rent.nextAt = Date.now(); break;
     case "gameover": game.gameOver(); break;
     case "reset": game.newRound(); break;
-    case "konto": game.addMoney(Number(q.v || 0) - game.konto, "Test"); break;
+    case "konto": game.setKonto(Number(q.v || 0)); break;
+    case "event": game.startEvent(); break;
     case "risk": game.addRisk(Number(q.v || 0) - game.risk); break;
-    default: return res.status(400).json({ error: "type unbekannt", erlaubt: "A,B,chat,gift,follow,share,like,join,decision,rent,gameover,reset,konto,risk" });
+    default: return res.status(400).json({ error: "type unbekannt", erlaubt: "A,B,chat,gift,follow,share,like,join,decision,rent,gameover,reset,konto,risk,event" });
   }
   broadcast(); res.json({ ok: true, type, votes: game.counts(), konto: game.konto, risk: game.risk });
 });
@@ -76,6 +84,7 @@ server.on("error", e => {
 server.listen(config.port, () => {
   console.log(`\n=== Streamer oder Obdachlos LIVE v${VERSION} ===`);
   console.log(`Overlay:  http://localhost:${config.port}/overlay.html   (Debug: ?debug)`);
+  console.log(`Steuerung: http://localhost:${config.port}/panel.html   (nur auf diesem Rechner)`);
   console.log(`Status:   http://localhost:${config.port}/api/status`);
   console.log(`Clips:    ${bank.clips.length}, Entscheidungen: ${decisions.length}, Ziele: ${goals.length}`);
   if (TEST) { require("./lib/simulator").start(game, { speed: process.argv.includes("--fast") ? 4 : 1 }); console.log("TESTMODUS: Simulator laeuft (zufaellige Zuschauer)."); }
