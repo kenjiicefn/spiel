@@ -18,28 +18,28 @@
     20,
     34
   ],
-  "goals": [
-    {
-      "name": "Miete bezahlen",
-      "cost": 500,
-      "rauswurfDelta": -15
-    },
-    {
-      "name": "Neues Mikro",
-      "cost": 1500,
-      "rauswurfDelta": -5
-    },
-    {
-      "name": "Eigenes Studio",
-      "cost": 5000,
-      "rauswurfDelta": -20
-    },
-    {
-      "name": "Multimillionär",
-      "cost": 1500000,
-      "rauswurfDelta": -100
-    }
-  ],
   "rauswurfHigh": 70,
-  "rauswurfLow": 20
+  "rauswurfLow": 20,
+  "roseDiamonds": 1,
+  "likeEuro": 1,
+  "likePer": 1,
+  "wishEvery": 4,
+  "idleMode": "normal",
+  "helpPanel": true,
+  "ctaEverySec": [
+    90,
+    150
+  ],
+  "quietSec": 150,
+  "repeatBlockHours": 12,
+  "miniEvent": {
+    "enabled": true,
+    "firstSec": 300,
+    "everySec": [
+      600,
+      900
+    ],
+    "durSec": 60,
+    "mult": 2
+  }
 }

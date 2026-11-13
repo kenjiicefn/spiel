@@ -5,6 +5,7 @@
 <title>Max LIVE Overlay</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="overlay.css">
+<script src="icons.js"></script>
 </head>
 <body>
 <div id="stage">
@@ -13,7 +14,7 @@
 
   <header>
     <div class="logo"><span class="l1">MAX</span><span class="l2">LIVE</span><i class="dot" id="dot" title=""></i></div>
-    <div class="sub">100 Tage · 1,5 Mio.<br><b id="round">Runde 1</b> · Rekord <b id="record">0 €</b><span id="conn" class="dbg"></span></div>
+    <div class="sub">100 Tage · 1,5 Mio. · Tagesform: <b id="mood">–</b><br><b id="round">Runde 1</b> · Rekord <b id="record">0 €</b><span id="conn" class="dbg"></span></div>
   </header>
 
   <!-- Kassenbon: Spielgeld-Konto -->
@@ -35,11 +36,11 @@
 
   <!-- Spendenglas: Ziel -->
   <section class="gauge goal">
-    <div class="gtitle">ZIEL: <b id="goalname">Miete bezahlen</b></div>
+    <div class="gtitle"><span class="gico" id="goalicon"></span><span class="gl">ZIEL:</span><b id="goalname">Miete bezahlen</b></div>
     <div class="jar"><i id="goalbar"></i><span id="goalval">0 / 500 €</span></div>
   </section>
 
-  <section class="banner" id="likes"><div class="fill" id="likebar"></div><span id="liketext">❤ 0 / 1000 Likes = Glücks-Event</span></section>
+  <section class="banner" id="likes"><div class="fill" id="likebar"></div><span id="liketext">❤ 0 / 1000 Likes = Glücks-Event</span><div class="thx" id="thx"></div></section>
 
   <!-- Abstimmung -->
   <section class="vote" id="decision">
@@ -53,7 +54,7 @@
         <div class="board"><div class="tape"></div>
           <div class="letter">A</div>
           <div class="name" id="nameA"></div>
-          <div class="fx" id="fxA"></div>
+          <div class="fx" id="fxA"></div><div class="wico" id="icoA"></div>
           <div class="tally"><span id="cntA" class="cnt">0</span><span class="unit">Stimmen</span></div>
         </div>
       </div>
@@ -62,12 +63,20 @@
         <div class="board"><div class="tape"></div>
           <div class="letter">B</div>
           <div class="name" id="nameB"></div>
-          <div class="fx" id="fxB"></div>
+          <div class="fx" id="fxB"></div><div class="wico" id="icoB"></div>
           <div class="tally"><span id="cntB" class="cnt">0</span><span class="unit">Stimmen</span></div>
         </div>
       </div>
     </div>
     <div class="status" id="status">Schreib A oder B in den Chat!</div>
+  </section>
+
+  <!-- So hilfst du -->
+  <section class="help" id="help">
+    <div class="stamp">SO HILFST DU</div>
+    <div class="slides" id="slides"></div>
+    <div class="dots" id="hdots"></div>
+    <div class="only">Auch nur ein Geschenk zählt! Like und Folgen sind nicht nötig.</div>
   </section>
 
   <section class="stage">
@@ -77,9 +86,16 @@
     <div class="voters" id="voters"></div>
   </section>
 
+  <!-- Regal / Wunschliste -->
+  <section class="regal" id="regal">
+    <div class="rtop"><span class="lbl">MAX' REGAL · WUNSCHLISTE</span><span class="rcount" id="rcount"></span></div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
   <section class="tin donors"><div class="lbl">SPENDENDOSE · TOP 3</div><div id="donors"></div></section>
   <section class="statement feed"><div class="lbl">KONTOAUSZUG</div><div id="feed"></div></section>
-  <footer>Rose = +100 € · Folgen = +1 € · Teilen = +10 € · Spielgeld, nicht Teil der Story</footer>
+  <footer>Spielgeld · nicht Teil der Story</footer>
+  <div class="buyfx" id="buyfx"></div>
   <div id="unlock" class="unlock">Zum Aktivieren des Tons einmal klicken</div>
 </div>
 <script src="overlay.js"></script>

@@ -471,6 +471,24 @@
    "text": "Ich verbeuge mich vor meinem Top-Spender.",
    "voice": "max",
    "dur": 1.81
+  },
+  {
+   "file": "max_topdonor_new_n10.mp3",
+   "text": "Ein neuer Spitzenreiter! Der Thron hat einen neuen Besitzer.",
+   "voice": "max",
+   "dur": 3.76
+  },
+  {
+   "file": "max_topdonor_new_n11.mp3",
+   "text": "Überholt! Du bist jetzt mein größter Fan.",
+   "voice": "max",
+   "dur": 2.76
+  },
+  {
+   "file": "max_topdonor_new_n12.mp3",
+   "text": "Da hat jemand den Spitzenplatz geklaut. Glückwunsch!",
+   "voice": "max",
+   "dur": 2.86
   }
  ],
  "share": [
@@ -2063,6 +2081,736 @@
    "text": "Ich spare. Das ist erwachsen.",
    "voice": "max",
    "dur": 1.9
+  }
+ ],
+ "buy_kaffee": [
+  {
+   "file": "max_buy_kaffee_n0.mp3",
+   "text": "Kaffee! Endlich bin ich wach. Danke euch.",
+   "voice": "max",
+   "dur": 3.05
+  }
+ ],
+ "buy_pizza": [
+  {
+   "file": "max_buy_pizza_n0.mp3",
+   "text": "Pizza! Mit extra Käse. Ihr seid die Besten.",
+   "voice": "max",
+   "dur": 3.45
+  }
+ ],
+ "buy_stativ": [
+  {
+   "file": "max_buy_stativ_n0.mp3",
+   "text": "Ein Stativ! Jetzt wackelt das Bild nicht mehr.",
+   "voice": "max",
+   "dur": 2.65
+  }
+ ],
+ "buy_ringlicht": [
+  {
+   "file": "max_buy_ringlicht_n0.mp3",
+   "text": "Das Ringlicht! Jetzt sehe ich aus wie ein Star.",
+   "voice": "max",
+   "dur": 2.9
+  }
+ ],
+ "buy_kopfhoerer": [
+  {
+   "file": "max_buy_kopfhoerer_n0.mp3",
+   "text": "Neue Kopfhörer! Ich höre euch jetzt gestochen scharf.",
+   "voice": "max",
+   "dur": 3.14
+  }
+ ],
+ "buy_webcam": [
+  {
+   "file": "max_buy_webcam_n0.mp3",
+   "text": "Eine Webcam! Ab jetzt in richtig scharf.",
+   "voice": "max",
+   "dur": 2.76
+  }
+ ],
+ "buy_miete": [
+  {
+   "file": "max_buy_miete_n0.mp3",
+   "text": "Miete bezahlt! Mama, ich lebe noch hier!",
+   "voice": "max",
+   "dur": 2.9
+  }
+ ],
+ "buy_tastatur": [
+  {
+   "file": "max_buy_tastatur_n0.mp3",
+   "text": "Die Gaming-Tastatur! Sie leuchtet in allen Farben.",
+   "voice": "max",
+   "dur": 3.19
+  }
+ ],
+ "buy_monitor": [
+  {
+   "file": "max_buy_monitor_n0.mp3",
+   "text": "Ein Monitor! Ich sehe endlich alles groß.",
+   "voice": "max",
+   "dur": 3.05
+  }
+ ],
+ "buy_schreibtisch": [
+  {
+   "file": "max_buy_schreibtisch_n0.mp3",
+   "text": "Ein richtiger Schreibtisch! Ich komme mir vor wie ein Chef.",
+   "voice": "max",
+   "dur": 3.19
+  }
+ ],
+ "buy_mikro": [
+  {
+   "file": "max_buy_mikro_n0.mp3",
+   "text": "Das neue Mikro! Ab jetzt klinge ich wie ein Profi.",
+   "voice": "max",
+   "dur": 3.29
+  }
+ ],
+ "buy_stuhl": [
+  {
+   "file": "max_buy_stuhl_n0.mp3",
+   "text": "Der Gaming-Stuhl! Mein Rücken sagt Danke.",
+   "voice": "max",
+   "dur": 2.88
+  }
+ ],
+ "buy_kamera": [
+  {
+   "file": "max_buy_kamera_n0.mp3",
+   "text": "Eine echte Kamera! Jetzt wird das richtig Kino.",
+   "voice": "max",
+   "dur": 3.13
+  }
+ ],
+ "buy_pc": [
+  {
+   "file": "max_buy_pc_n0.mp3",
+   "text": "Der Gaming-PC! Der Lüfter klingt wie ein Düsenjet.",
+   "voice": "max",
+   "dur": 3.31
+  }
+ ],
+ "buy_studio": [
+  {
+   "file": "max_buy_studio_n0.mp3",
+   "text": "Mein eigenes Studio! Ich fasse es nicht.",
+   "voice": "max",
+   "dur": 2.81
+  }
+ ],
+ "buy_auto": [
+  {
+   "file": "max_buy_auto_n0.mp3",
+   "text": "Ein Auto! Mama will sofort mitfahren.",
+   "voice": "max",
+   "dur": 2.57
+  }
+ ],
+ "buy_wohnung": [
+  {
+   "file": "max_buy_wohnung_n0.mp3",
+   "text": "Meine eigene Wohnung! Mama, ich ziehe aus!",
+   "voice": "max",
+   "dur": 3.17
+  }
+ ],
+ "buy_sportwagen": [
+  {
+   "file": "max_buy_sportwagen_n0.mp3",
+   "text": "Ein Sportwagen! Mama, schnall dich an!",
+   "voice": "max",
+   "dur": 2.64
+  }
+ ],
+ "buy_villa": [
+  {
+   "file": "max_buy_villa_n0.mp3",
+   "text": "Eine Villa! Karl, die Pflanze, bekommt ein eigenes Zimmer.",
+   "voice": "max",
+   "dur": 3.86
+  }
+ ],
+ "goal_next": [
+  {
+   "file": "max_goal_next_n0.mp3",
+   "text": "Weiter geht's! Das nächste Ding steht schon auf meiner Wunschliste.",
+   "voice": "max",
+   "dur": 3.42
+  },
+  {
+   "file": "max_goal_next_n1.mp3",
+   "text": "Das Regal wird voller. Mama schüttelt den Kopf.",
+   "voice": "max",
+   "dur": 2.93
+  },
+  {
+   "file": "max_goal_next_n2.mp3",
+   "text": "Ein Ding weniger auf der Wunschliste. Der Rest wartet.",
+   "voice": "max",
+   "dur": 3.22
+  }
+ ],
+ "regal_hint": [
+  {
+   "file": "max_regal_hint_n0.mp3",
+   "text": "Schaut auf mein Regal! Da steht alles, was ihr mir gekauft habt.",
+   "voice": "max",
+   "dur": 3.47
+  },
+  {
+   "file": "max_regal_hint_n1.mp3",
+   "text": "Das Regal gehört euch. Jedes Ding da habt ihr möglich gemacht.",
+   "voice": "max",
+   "dur": 3.91
+  },
+  {
+   "file": "max_regal_hint_n2.mp3",
+   "text": "Seht ihr die leeren Plätze im Regal? Die füllen wir noch.",
+   "voice": "max",
+   "dur": 2.9
+  }
+ ],
+ "cta_like": [
+  {
+   "file": "max_cta_like_n0.mp3",
+   "text": "Tippt auf den Bildschirm! Jedes Like füllt mein Konto.",
+   "voice": "max",
+   "dur": 3.19
+  },
+  {
+   "file": "max_cta_like_n1.mp3",
+   "text": "Habt ihr schon geliked? Das kostet nichts und hilft mir sehr.",
+   "voice": "max",
+   "dur": 3.28
+  },
+  {
+   "file": "max_cta_like_n2.mp3",
+   "text": "Likes, Likes, Likes! Ich brauche jeden einzelnen.",
+   "voice": "max",
+   "dur": 3.42
+  },
+  {
+   "file": "max_cta_like_n3.mp3",
+   "text": "Wenn dir der Live gefällt, gib ein Like. Das war's schon.",
+   "voice": "max",
+   "dur": 3.01
+  },
+  {
+   "file": "max_cta_like_n4.mp3",
+   "text": "Tippt doppelt aufs Bild, das ist ein Like für Max!",
+   "voice": "max",
+   "dur": 2.83
+  },
+  {
+   "file": "max_cta_like_n5.mp3",
+   "text": "Ein Like geht schnell, aber es hilft mir lange.",
+   "voice": "max",
+   "dur": 2.58
+  },
+  {
+   "file": "max_cta_like_n6.mp3",
+   "text": "Mein Herz-Zähler wartet auf euch. Tippt auf das Herz!",
+   "voice": "max",
+   "dur": 3.1
+  }
+ ],
+ "cta_follow": [
+  {
+   "file": "max_cta_follow_n0.mp3",
+   "text": "Folgt mir! Dann verpasst ihr keinen Live und mein Konto freut sich.",
+   "voice": "max",
+   "dur": 4.02
+  },
+  {
+   "file": "max_cta_follow_n1.mp3",
+   "text": "Du bist noch nicht dabei? Drück auf Folgen, ich warte.",
+   "voice": "max",
+   "dur": 2.83
+  },
+  {
+   "file": "max_cta_follow_n2.mp3",
+   "text": "Ein Follower ist ein Freund. Ein Freund hilft beim Reichwerden.",
+   "voice": "max",
+   "dur": 3.53
+  },
+  {
+   "file": "max_cta_follow_n3.mp3",
+   "text": "Kleiner Klick, große Wirkung: Folgen!",
+   "voice": "max",
+   "dur": 2.72
+  },
+  {
+   "file": "max_cta_follow_n4.mp3",
+   "text": "Folgen nicht vergessen. Mama sagt, das gehört sich so.",
+   "voice": "max",
+   "dur": 3.08
+  },
+  {
+   "file": "max_cta_follow_n5.mp3",
+   "text": "Neu hier? Dann drück oben auf Folgen. Danke!",
+   "voice": "max",
+   "dur": 3.02
+  },
+  {
+   "file": "max_cta_follow_n6.mp3",
+   "text": "Wer folgt, ist beim nächsten Live sofort wieder dabei.",
+   "voice": "max",
+   "dur": 2.97
+  }
+ ],
+ "cta_share": [
+  {
+   "file": "max_cta_share_n0.mp3",
+   "text": "Teilt den Live mit einem Freund. Das bringt mir richtig viel.",
+   "voice": "max",
+   "dur": 3.28
+  },
+  {
+   "file": "max_cta_share_n1.mp3",
+   "text": "Kennt ihr jemanden, der Entscheidungen liebt? Schickt ihm den Live!",
+   "voice": "max",
+   "dur": 3.14
+  },
+  {
+   "file": "max_cta_share_n2.mp3",
+   "text": "Teilen hilft doppelt: Ich bekomme Geld und neue Zuschauer.",
+   "voice": "max",
+   "dur": 3.66
+  },
+  {
+   "file": "max_cta_share_n3.mp3",
+   "text": "Ein Klick auf Teilen, und der Live landet bei euren Freunden.",
+   "voice": "max",
+   "dur": 3.06
+  },
+  {
+   "file": "max_cta_share_n4.mp3",
+   "text": "Teilen ist die beste Werbung. Und sie kostet nichts.",
+   "voice": "max",
+   "dur": 3.18
+  }
+ ],
+ "cta_gift": [
+  {
+   "file": "max_cta_gift_n0.mp3",
+   "text": "Ihr müsst nicht liken oder folgen. Ein Geschenk allein reicht schon.",
+   "voice": "max",
+   "dur": 3.45
+  },
+  {
+   "file": "max_cta_gift_n1.mp3",
+   "text": "Jedes Geschenk landet als Geld auf meinem Konto.",
+   "voice": "max",
+   "dur": 2.62
+  },
+  {
+   "file": "max_cta_gift_n2.mp3",
+   "text": "Eine Rose ist ein kleiner Schritt zum nächsten Ziel.",
+   "voice": "max",
+   "dur": 2.77
+  },
+  {
+   "file": "max_cta_gift_n3.mp3",
+   "text": "Du willst helfen? Schick ein Geschenk, mehr brauchst du nicht.",
+   "voice": "max",
+   "dur": 3.06
+  },
+  {
+   "file": "max_cta_gift_n4.mp3",
+   "text": "Geschenke machen mich sprachlos. Na gut, fast.",
+   "voice": "max",
+   "dur": 3.39
+  },
+  {
+   "file": "max_cta_gift_n5.mp3",
+   "text": "Auch ein kleines Geschenk bringt mich weiter. Jeder Euro zählt.",
+   "voice": "max",
+   "dur": 3.44
+  },
+  {
+   "file": "max_cta_gift_n6.mp3",
+   "text": "Kein Like, kein Folgen, nur ein Geschenk? Geht auch. Danke!",
+   "voice": "max",
+   "dur": 4.6
+  }
+ ],
+ "cta_vote": [
+  {
+   "file": "max_cta_vote_n0.mp3",
+   "text": "Schreibt A oder B in den Chat. Ihr bestimmt, was passiert!",
+   "voice": "max",
+   "dur": 3.53
+  },
+  {
+   "file": "max_cta_vote_n1.mp3",
+   "text": "Nicht nur zuschauen! Stimmt ab, euer Wort zählt.",
+   "voice": "max",
+   "dur": 3.41
+  },
+  {
+   "file": "max_cta_vote_n2.mp3",
+   "text": "Jede Stimme zählt, auch die einzelne. Tippt A oder B!",
+   "voice": "max",
+   "dur": 4.12
+  }
+ ],
+ "greet_morning": [
+  {
+   "file": "max_greet_morning_n0.mp3",
+   "text": "Guten Morgen! Wer ist schon so früh wach? Ich brauche Kaffee.",
+   "voice": "max",
+   "dur": 3.63
+  },
+  {
+   "file": "max_greet_morning_n1.mp3",
+   "text": "Morgens im Live? Ihr seid verrückt. Ich liebe es.",
+   "voice": "max",
+   "dur": 3.63
+  }
+ ],
+ "greet_day": [
+  {
+   "file": "max_greet_day_n0.mp3",
+   "text": "Guten Tag, ihr Lieben! Schön, dass ihr mitten am Tag da seid.",
+   "voice": "max",
+   "dur": 3.15
+  },
+  {
+   "file": "max_greet_day_n1.mp3",
+   "text": "Mittagspause? Perfekt, dann entscheidet ihr gleich mit.",
+   "voice": "max",
+   "dur": 3.28
+  }
+ ],
+ "greet_evening": [
+  {
+   "file": "max_greet_evening_n0.mp3",
+   "text": "Guten Abend! Der perfekte Moment für ein paar Entscheidungen.",
+   "voice": "max",
+   "dur": 3.22
+  },
+  {
+   "file": "max_greet_evening_n1.mp3",
+   "text": "Feierabend, Leute! Setzt euch hin, jetzt wird es spannend.",
+   "voice": "max",
+   "dur": 3.59
+  }
+ ],
+ "greet_night": [
+  {
+   "file": "max_greet_night_n0.mp3",
+   "text": "Es ist spät und wir sind immer noch da. Respekt, Nachteulen!",
+   "voice": "max",
+   "dur": 3.93
+  },
+  {
+   "file": "max_greet_night_n1.mp3",
+   "text": "Mitternachts-Live! Mama schläft, ich entscheide in Ruhe.",
+   "voice": "max",
+   "dur": 3.66
+  }
+ ],
+ "live_30": [
+  {
+   "file": "max_live_30_n0.mp3",
+   "text": "Eine halbe Stunde schon! Die Zeit fliegt mit euch.",
+   "voice": "max",
+   "dur": 3.33
+  }
+ ],
+ "live_60": [
+  {
+   "file": "max_live_60_n0.mp3",
+   "text": "Eine ganze Stunde! Danke, dass ihr bleibt.",
+   "voice": "max",
+   "dur": 2.91
+  }
+ ],
+ "live_120": [
+  {
+   "file": "max_live_120_n0.mp3",
+   "text": "Zwei Stunden live! Ich bin heiser, aber glücklich.",
+   "voice": "max",
+   "dur": 3.66
+  }
+ ],
+ "mood_gut": [
+  {
+   "file": "max_mood_gut_n0.mp3",
+   "text": "Heute bin ich in Topform. Ich spüre es, heute klappt alles.",
+   "voice": "max",
+   "dur": 4.17
+  },
+  {
+   "file": "max_mood_gut_n1.mp3",
+   "text": "Gute Laune heute! Sogar Karl, die Pflanze, sieht glücklich aus.",
+   "voice": "max",
+   "dur": 3.9
+  },
+  {
+   "file": "max_mood_gut_n2.mp3",
+   "text": "Ich habe heute richtig Lust auf Risiko. Gebt mir Entscheidungen!",
+   "voice": "max",
+   "dur": 3.79
+  },
+  {
+   "file": "max_mood_gut_n3.mp3",
+   "text": "Heute fühle ich mich wie ein Millionär. Fast.",
+   "voice": "max",
+   "dur": 3.04
+  },
+  {
+   "file": "max_mood_gut_n4.mp3",
+   "text": "Ich singe heute unter der Dusche. Die Nachbarn leiden.",
+   "voice": "max",
+   "dur": 3.05
+  }
+ ],
+ "mood_muede": [
+  {
+   "file": "max_mood_muede_n0.mp3",
+   "text": "Ich bin heute so müde. Ich glaube, ich habe im Stehen geschlafen.",
+   "voice": "max",
+   "dur": 4.22
+  },
+  {
+   "file": "max_mood_muede_n1.mp3",
+   "text": "Noch ein Kaffee, dann bin ich bei euch. Vielleicht.",
+   "voice": "max",
+   "dur": 2.86
+  },
+  {
+   "file": "max_mood_muede_n2.mp3",
+   "text": "Meine Augen sind zu, aber mein Mund redet weiter.",
+   "voice": "max",
+   "dur": 2.86
+  },
+  {
+   "file": "max_mood_muede_n3.mp3",
+   "text": "Wenn ich gleich A schreie, obwohl B gemeint war, bin ich müde.",
+   "voice": "max",
+   "dur": 4.08
+  },
+  {
+   "file": "max_mood_muede_n4.mp3",
+   "text": "Ich gähne gleich ins Mikro. Entschuldigung.",
+   "voice": "max",
+   "dur": 2.48
+  }
+ ],
+ "mood_hungrig": [
+  {
+   "file": "max_mood_hungrig_n0.mp3",
+   "text": "Mein Magen knurrt lauter als das Mikro. Ich brauche Pizza.",
+   "voice": "max",
+   "dur": 3.73
+  },
+  {
+   "file": "max_mood_hungrig_n1.mp3",
+   "text": "Ich habe heute noch nichts gegessen. Außer Hoffnung.",
+   "voice": "max",
+   "dur": 2.82
+  },
+  {
+   "file": "max_mood_hungrig_n2.mp3",
+   "text": "Wer schickt mir eine Rose für eine Pizza? Ich frage nur so.",
+   "voice": "max",
+   "dur": 3.11
+  },
+  {
+   "file": "max_mood_hungrig_n3.mp3",
+   "text": "Ich träume heute nur von Nudeln und Geld.",
+   "voice": "max",
+   "dur": 2.66
+  },
+  {
+   "file": "max_mood_hungrig_n4.mp3",
+   "text": "Mein Kühlschrank hat nur Licht. Das Licht ist gut.",
+   "voice": "max",
+   "dur": 2.85
+  }
+ ],
+ "mood_nervoes": [
+  {
+   "file": "max_mood_nervoes_n0.mp3",
+   "text": "Ich bin heute nervös. Mama hat gestern so komisch geschaut.",
+   "voice": "max",
+   "dur": 3.62
+  },
+  {
+   "file": "max_mood_nervoes_n1.mp3",
+   "text": "Mein Herz klopft. Eine falsche Entscheidung, und der Koffer steht draußen.",
+   "voice": "max",
+   "dur": 4.0
+  },
+  {
+   "file": "max_mood_nervoes_n2.mp3",
+   "text": "Bitte entscheidet heute weise. Ich habe schwache Nerven.",
+   "voice": "max",
+   "dur": 3.51
+  },
+  {
+   "file": "max_mood_nervoes_n3.mp3",
+   "text": "Ich zittere ein bisschen. Das ist bestimmt der Kaffee.",
+   "voice": "max",
+   "dur": 2.98
+  },
+  {
+   "file": "max_mood_nervoes_n4.mp3",
+   "text": "Ich kaue schon an den Nägeln. Und an der Tastatur.",
+   "voice": "max",
+   "dur": 3.08
+  }
+ ],
+ "milestone_100": [
+  {
+   "file": "max_milestone_100_n0.mp3",
+   "text": "Hundert Euro! Das ist mehr, als ich je gespart habe.",
+   "voice": "max",
+   "dur": 3.67
+  }
+ ],
+ "milestone_1000": [
+  {
+   "file": "max_milestone_1000_n0.mp3",
+   "text": "Tausend Euro auf dem Konto! Ich muss mich setzen.",
+   "voice": "max",
+   "dur": 3.07
+  }
+ ],
+ "milestone_10000": [
+  {
+   "file": "max_milestone_10000_n0.mp3",
+   "text": "Zehntausend Euro! Wer hätte das gedacht, ich nicht.",
+   "voice": "max",
+   "dur": 3.93
+  }
+ ],
+ "milestone_100000": [
+  {
+   "file": "max_milestone_100000_n0.mp3",
+   "text": "Hunderttausend Euro! Mama, du glaubst es nicht!",
+   "voice": "max",
+   "dur": 3.48
+  }
+ ],
+ "milestone_1000000": [
+  {
+   "file": "max_milestone_1000000_n0.mp3",
+   "text": "Eine Million! Ich bin offiziell Millionär! Fast.",
+   "voice": "max",
+   "dur": 3.95
+  }
+ ],
+ "quiet": [
+  {
+   "file": "max_quiet_n0.mp3",
+   "text": "Hallo? Ist da jemand? Ich rede mit mir selbst.",
+   "voice": "max",
+   "dur": 3.02
+  },
+  {
+   "file": "max_quiet_n1.mp3",
+   "text": "Es ist so still. Sogar Karl sagt nichts.",
+   "voice": "max",
+   "dur": 2.85
+  },
+  {
+   "file": "max_quiet_n2.mp3",
+   "text": "Schreibt irgendwas in den Chat. Ein A reicht schon.",
+   "voice": "max",
+   "dur": 2.86
+  },
+  {
+   "file": "max_quiet_n3.mp3",
+   "text": "Ich höre nur mein eigenes Echo. Jemand da?",
+   "voice": "max",
+   "dur": 2.7
+  },
+  {
+   "file": "max_quiet_n4.mp3",
+   "text": "Wenn niemand schreibt, entscheide ich alles selbst. Das will keiner.",
+   "voice": "max",
+   "dur": 3.55
+  }
+ ],
+ "wish_start": [
+  {
+   "file": "max_wish_start_n0.mp3",
+   "text": "Wunschliste! Was soll ich als Nächstes kaufen? A oder B?",
+   "voice": "max",
+   "dur": 4.0
+  },
+  {
+   "file": "max_wish_start_n1.mp3",
+   "text": "Ihr bestimmt mein Shopping! Welches Ding soll ich zuerst holen?",
+   "voice": "max",
+   "dur": 3.23
+  },
+  {
+   "file": "max_wish_start_n2.mp3",
+   "text": "Einkaufsbummel! Zwei Dinge stehen zur Wahl. Ihr entscheidet.",
+   "voice": "max",
+   "dur": 3.68
+  }
+ ],
+ "wish_result": [
+  {
+   "file": "max_wish_result_n0.mp3",
+   "text": "Das nehme ich! Jetzt muss nur noch das Geld reichen.",
+   "voice": "max",
+   "dur": 2.82
+  },
+  {
+   "file": "max_wish_result_n1.mp3",
+   "text": "Entschieden! Dafür wird jetzt gespart.",
+   "voice": "max",
+   "dur": 2.47
+  },
+  {
+   "file": "max_wish_result_n2.mp3",
+   "text": "Gute Wahl, ich hatte da schon ein Auge drauf.",
+   "voice": "max",
+   "dur": 2.23
+  }
+ ],
+ "event_start": [
+  {
+   "file": "max_event_start_n0.mp3",
+   "text": "Doppel-Minute! Eine Minute lang zählt alles doppelt!",
+   "voice": "max",
+   "dur": 3.39
+  },
+  {
+   "file": "max_event_start_n1.mp3",
+   "text": "Achtung, Doppel-Minute! Jetzt zählt jede Hilfe zweimal!",
+   "voice": "max",
+   "dur": 3.91
+  },
+  {
+   "file": "max_event_start_n2.mp3",
+   "text": "Alles zählt doppelt! Schnell, solange die Minute läuft!",
+   "voice": "max",
+   "dur": 3.35
+  }
+ ],
+ "event_end": [
+  {
+   "file": "max_event_end_n0.mp3",
+   "text": "Die Doppel-Minute ist vorbei. Danke für eure Hilfe!",
+   "voice": "max",
+   "dur": 2.86
+  },
+  {
+   "file": "max_event_end_n1.mp3",
+   "text": "Vorbei! Das war eine Minute voller Geld.",
+   "voice": "max",
+   "dur": 2.98
   }
  ]
 }

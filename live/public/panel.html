@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Max LIVE Steuerung</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="panel.css">
+<script src="icons.js"></script>
+</head>
+<body>
+<header><b>MAX LIVE · STEUERUNG</b><span id="ver"></span></header>
+<div id="msg" class="msg"></div>
+
+<details open><summary>Zustand (live)</summary>
+  <div class="grid2" id="state"></div>
+</details>
+
+<details open><summary>Ziele / Wunschliste</summary>
+  <div id="goalinfo" class="hint"></div>
+  <div class="btns">
+    <button data-a="goal.buy" class="good">Aktuelles Ziel sofort erreichen</button>
+    <button data-a="goal.skip">Ziel überspringen</button>
+    <button data-a="goal.reset" class="warn">Alle Ziele zurücksetzen</button>
+  </div>
+  <div id="goals" class="goals"></div>
+  <h4 id="formtitle">Neues Ziel hinzufügen</h4>
+  <form id="gform" autocomplete="off">
+    <label>Name <input id="gname" maxlength="28" placeholder="z. B. Kaffee"></label>
+    <div class="row"><label>Preis (€) <input id="gcost" type="number" min="1" max="100000000" step="1" placeholder="20"></label>
+    <label>Rauswurf <input id="grw" type="number" min="-100" max="100" step="1" value="-2" title="Wirkung beim Kauf in Prozentpunkten, minus = besser"></label></div>
+    <div class="label">Symbol</div><div id="icons" class="icons"></div>
+    <div class="btns"><button type="submit" class="good" id="gsave">Ziel hinzufügen</button><button type="button" id="gcancel" hidden>Abbrechen</button></div>
+  </form>
+</details>
+
+<details open><summary>Konto &amp; Rauswurf</summary>
+  <div class="btns">
+    <button data-a="konto.add" data-v="100">+100</button><button data-a="konto.add" data-v="1000">+1.000</button><button data-a="konto.add" data-v="10000">+10.000</button>
+    <button data-a="konto.add" data-v="-100" class="warn">−100</button><button data-a="konto.add" data-v="-1000" class="warn">−1.000</button>
+  </div>
+  <div class="row"><label>Kontostand setzen <input id="vkonto" type="number" min="0" max="1000000000" step="1"></label><button id="bkonto">Setzen</button></div>
+  <div class="row"><label>Rauswurf setzen (%) <input id="vrw" type="number" min="0" max="100" step="1"></label><button id="brw">Setzen</button></div>
+</details>
+
+<details open><summary>Entscheidung &amp; Runde</summary>
+  <div class="btns">
+    <button data-a="decision.start" class="good">Entscheidung jetzt starten</button>
+    <button data-a="decision.skip">Entscheidung überspringen</button>
+    <button data-a="event.start">Doppel-Minute starten</button>
+  </div>
+  <div class="row"><label>Abstimmung (Sekunden) <input id="svoteSec" type="number" min="10" max="300" step="1"></label><button data-set="voteSec" data-in="svoteSec">Setzen</button></div>
+  <div class="btns"><button data-a="round.new" data-confirm="Neue Runde starten? Konto und Ziele werden zurückgesetzt.">Neue Runde</button><button data-a="round.gameover" class="warn" data-confirm="Game Over auslösen?">Game Over auslösen</button></div>
+</details>
+
+<details open><summary>Max redet</summary>
+  <div class="label">Dauerreden</div>
+  <div class="btns seg" id="idle"><button data-set="idleMode" data-val="aus">aus</button><button data-set="idleMode" data-val="leise">leise</button><button data-set="idleMode" data-val="normal">normal</button><button data-set="idleMode" data-val="viel">viel</button></div>
+  <div class="label">Tagesstimmung</div>
+  <div class="btns seg" id="moods"></div>
+  <div class="label">Max sofort einen Satz sagen lassen</div>
+  <div class="btns" id="says"></div>
+</details>
+
+<details><summary>Geld-Werte</summary>
+  <div class="vals" id="vals"></div>
+</details>
+
+<details open><summary>Overlay</summary>
+  <div class="btns seg" id="help"><button data-set="helpPanel" data-val="true">„So hilfst du“ an</button><button data-set="helpPanel" data-val="false">aus</button></div>
+  <div class="hint">Dieses Fenster erscheint nie im Stream: Die OBS-Quelle (1080×1920) zeigt kein Steuer-Panel. Alle Änderungen werden gespeichert.</div>
+</details>
+<script src="panel.js"></script>
+</body>
+</html>

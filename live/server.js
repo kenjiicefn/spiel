@@ -8,7 +8,9 @@ const { WebSocketServer } = require('ws');
 const { Game } = require('./game');
 const { Speech } = require('./speech');
 
-const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+const store = require('./store');
+const { createPanelRouter } = require('./panel');
+const cfg = store.loadConfig();
 const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, 'decisions.json'), 'utf8'));
 const SIM = process.argv.includes('--sim');
 const log = (...a) => console.log(new Date().toLocaleTimeString('de-DE'), ...a);
@@ -25,20 +27,24 @@ function broadcast(msg) {
 
 const VERSION = require('./package.json').version;
 const game = new Game(cfg, decisions);
-const speech = new Speech({ maxQueue: 5, idleEverySec: cfg.idleEverySec }, broadcast);
+const speech = new Speech({ maxQueue: 5, main: cfg }, broadcast, Math.random, { historyPath: path.join(__dirname, 'data', 'history.json') });
 
 game.on('state', st => broadcast({ type: 'state', state: st }));
-{ const _snap = game.snapshot.bind(game); game.snapshot = () => Object.assign(_snap(), { ver: VERSION }); }
+{ const _snap = game.snapshot.bind(game); game.snapshot = () => Object.assign(_snap(), { ver: VERSION, mood: speech.mood, moodLabel: speech.moodLabel() }); }
+game.on('thanks', t => broadcast(Object.assign({ type: 'thanks' }, t)));
+game.on('buy', b => broadcast(Object.assign({ type: 'buy' }, b)));
+game.on('goals-changed', gl => { try { store.saveGoals(gl); } catch (e) { log('goals.json konnte nicht gespeichert werden:', e.message); } });
+app.use('/api/panel', createPanelRouter({ game, speech, cfg, log, persist: { goals: () => {}, settings: () => { try { store.saveSettings(cfg); } catch (e) { log('Einstellungen nicht gespeichert:', e.message); } } } }));
 game.on('say', ev => speech.enqueue(ev));
 let greeted = false;
 wss.on('connection', ws => {
   ws.send(JSON.stringify({ type: 'state', state: game.snapshot() }));
-  if (!greeted) { greeted = true; setTimeout(() => speech.enqueue({ category: 'start', priority: 7, mood: 'joy', fixedKeep: true }), 1200); }
+  if (!greeted) { greeted = true; setTimeout(() => speech.greet(), 1200); }
 });
 
 const handlers = {
   chat(user, text) {
-    game.chatCount += 1;
+    game.chatCount += 1; game.touch();
     const v = game.parseVote(text);
     game.lastChat = { name: user.name, text: String(text).slice(0, 40), vote: v || null };
     log('Chat:', user.name + ':', String(text).slice(0, 60), v ? '-> Stimme ' + v : '');
@@ -78,7 +84,7 @@ app.get('/api/status', (req, res) => {
     ereignisseGesamt: sn.evTotal, ereignisTypen: game.ev, chatNachrichten: game.chatCount, entscheidung: sn.decision ? { nr: sn.decision.no, A: sn.decision.votesA, B: sn.decision.votesB } : null, phase: game.phase });
 });
 
-setInterval(() => { game.tick(); speech.tick(); broadcast({ type: 'state', state: game.snapshot() }); }, 1000);
+setInterval(() => { speech.phase = game.phase; speech.boughtCount = game.bought.size; game.tick(); speech.tick(); broadcast({ type: 'state', state: game.snapshot() }); }, 1000);
 
 const port = process.env.PORT || cfg.port;
 server.on('error', e => { if (e.code === 'EADDRINUSE') { console.log('\nFEHLER: Port ' + port + ' ist belegt. Ein altes Max-LIVE-Fenster läuft noch. Alle schwarzen Fenster schließen und neu starten.\n'); process.exit(1); } throw e; });

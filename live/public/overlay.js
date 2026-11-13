@@ -1,4 +1,4 @@
-const CLIENT_VER = '1.10.5';
+const CLIENT_VER = '1.11.0';
 'use strict';
 // Overlay-Client: zeigt den Spielzustand, spielt die Max-/Mama-Sätze ab (Mund bewegt sich zur Lautstärke).
 const $ = id => document.getElementById(id);
@@ -14,6 +14,8 @@ ws.onmessage = ev => {
   const m = JSON.parse(ev.data);
   if (m.type === 'state') { st = m.state; render(); }
   else if (m.type === 'say') say(m);
+  else if (m.type === 'thanks') thanks(m);
+  else if (m.type === 'buy') buyFx(m.goal);
 };
 ws.onclose = () => setTimeout(() => location.reload(), 3000);
 
@@ -35,27 +37,35 @@ function render() {
   { const L = $('konto').textContent.length; $('konto').style.fontSize = (L <= 7 ? 112 : L <= 9 ? 92 : L <= 11 ? 76 : 62) + 'px'; }
   $('rw').textContent = s.rauswurf + ' %'; $('rwbar').style.width = s.rauswurf + '%';
   $('goalname').textContent = s.goal.name;
+  $('goalicon').innerHTML = iconSvg(s.goal.icon, 44);
+  $('mood').textContent = s.moodLabel || '–';
   $('goalval').textContent = fmt(Math.min(s.konto, s.goal.cost)) + ' / ' + fmt(s.goal.cost);
   $('goalbar').style.width = Math.min(100, (s.konto / s.goal.cost) * 100) + '%';
+  renderShelf(s); renderHelp(s);
   const into = s.likes % s.likeEvent.every;
   $('likebar').style.width = (into / s.likeEvent.every * 100) + '%';
   $('liketext').textContent = `❤ ${into} / ${s.likeEvent.every} Likes = Glücks-Event`;
   // Entscheidung
   const d = s.decision, secs = Math.max(0, Math.ceil((s.phaseEndsAt - Date.now()) / 1000));
   if (d) {
-    $('dno').textContent = 'ENTSCHEIDUNG #' + d.no;
+    const wish = d.kind === 'wish';
+    $('dno').textContent = wish ? 'WUNSCHLISTE' : 'ENTSCHEIDUNG #' + d.no;
     $('dtitle').textContent = d.title;
     $('nameA').textContent = d.a.label; $('nameB').textContent = d.b.label;
-    $('fxA').textContent = fx(d.a); $('fxB').textContent = fx(d.b);
+    $('fxA').textContent = wish ? wfx(d.a) : fx(d.a); $('fxB').textContent = wish ? wfx(d.b) : fx(d.b);
+    $('icoA').innerHTML = wish ? iconSvg(d.a.icon, 84) : ''; $('icoB').innerHTML = wish ? iconSvg(d.b.icon, 84) : '';
+    $('decision').className = 'vote' + (wish ? ' wish' : '');
     $('cntA').textContent = d.votesA; $('cntB').textContent = d.votesB;
     $('timer').textContent = (s.phase === 'vote' || s.phase === 'announce') ? secs + 's' : '';
     const r = d.result;
     $('optA').className = 'opt a' + (r ? (r.pick === 'A' ? ' win' : ' lose') : '');
     $('optB').className = 'opt b' + (r ? (r.pick === 'B' ? ' win' : ' lose') : '');
-    $('status').textContent = r
+    $('status').textContent = r && r.wish ? `Ihr habt ${r.pick} gewählt (${r.votesA}:${r.votesB}) · Max spart jetzt auf: ${r.goal}`
+      : r
       ? `Ihr habt ${r.pick} gewählt (${r.votesA}:${r.votesB}) · ${r.win ? 'Treffer' : 'Fehlschlag'}: ${r.money >= 0 ? '+' : ''}${r.money} € · Rauswurf ${r.rw >= 0 ? '+' : ''}${r.rw} %`
-      : 'Schreib A oder B in den Chat!';
+      : (wish ? 'Schreib A oder B: Was soll Max kaufen?' : 'Schreib A oder B in den Chat!');
   } else {
+    $('decision').className = 'vote'; $('icoA').innerHTML = ''; $('icoB').innerHTML = '';
     $('dno').textContent = s.phase === 'gameover' ? 'RAUSGEWORFEN!' : 'NÄCHSTE ENTSCHEIDUNG';
     $('dtitle').textContent = s.phase === 'gameover' ? 'Der Koffer steht draußen. Neue Runde startet.' : 'Gleich geht\'s weiter …';
     $('timer').textContent = ''; $('cntA').textContent = '0'; $('cntB').textContent = '0';
@@ -69,9 +79,116 @@ function render() {
   $('donors').innerHTML = (s.topDonors || []).map((x, i) => `<div class="row2"><span class="n ${i === 0 ? 'gold' : ''}">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)}</span><span class="v">${fmt(x.total)}</span></div>`).join('') || '<div class="row2"><span class="n">Noch niemand</span></div>';
   $('feed').innerHTML = [...(s.feed || [])].reverse().map(f => `<div class="row2"><span class="n">${esc(f.label)}</span><span class="v ${f.amount < 0 ? 'neg' : ''}">${f.amount >= 0 ? '+' : ''}${fmt(f.amount)}</span></div>`).join('');
 }
-const fx = o => `${o.gain ? '+' + o.gain + ' €' : ''}${o.loss ? ' / −' + o.loss + ' €' : ''} · ${o.chance}% Chance · Rauswurf ${o.rauswurf >= 0 ? '+' : ''}${o.rauswurf} %`.replace(/^ · /, '');
+const wfx = o => `kostet ${fmt(o.cost)}${o.rauswurfDelta ? ' · Rauswurf ' + (o.rauswurfDelta > 0 ? '+' : '') + o.rauswurfDelta + ' %' : ''}`;
+const fx = o => [o.gain ? '+' + o.gain + ' €' : '', o.loss ? '−' + o.loss + ' €' : ''].filter(Boolean).join(' / ') + `${o.gain || o.loss ? ' · ' : ''}${o.chance}% Chance · Rauswurf ${o.rauswurf >= 0 ? '+' : ''}${o.rauswurf} %`;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 setInterval(() => { if (st) render(); }, 500);
+
+// ---------- Regal / Wunschliste ----------
+let shelfKey = '', knownBought = null, popIds = new Set();
+function renderShelf(s) {
+  const gl = s.goals || [];
+  const bought = new Set(gl.filter(g => g.bought).map(g => g.id));
+  if (knownBought) for (const id of bought) if (!knownBought.has(id)) popIds.add(id);
+  knownBought = bought;
+  const d = s.decision, wish = d && d.kind === 'wish' && !d.result;
+  const key = JSON.stringify([gl.map(g => [g.id, g.icon, g.bought]), s.goalId, wish ? [d.a.goalId, d.b.goalId] : 0, [...popIds]]);
+  $('rcount').textContent = `${gl.filter(g => g.bought && !g.final).length} von ${gl.filter(g => !g.final).length} gekauft`;
+  if (key === shelfKey) return;
+  shelfKey = key;
+  const n = gl.length, rows = n <= 22 ? 2 : 3, per = Math.ceil(n / rows);
+  const size = Math.max(22, Math.min(50, Math.floor(970 / per) - 8, rows === 3 ? 34 : 50));
+  $('shelf').innerHTML = gl.map(g => {
+    const cls = ['slot', g.bought ? 'bought' : 'open', g.id === s.goalId && !g.final ? 'next' : '', g.final ? 'final' : '', popIds.has(g.id) ? 'pop' : '',
+      wish && g.id === d.a.goalId ? 'cand ca' : '', wish && g.id === d.b.goalId ? 'cand cb' : ''].join(' ');
+    return `<div class="${cls}" style="width:${Math.floor(970 / per)}px;height:${size + 4}px" title="${esc(g.name)}">${iconSvg(g.icon, size)}</div>`;
+  }).join('');
+  if (popIds.size) setTimeout(() => { popIds.clear(); shelfKey = ''; }, 1200);
+}
+
+// ---------- "So hilfst du" (Werte kommen aus der config.json) ----------
+let slideIdx = 0, slideKey = '', lastSlideAt = 0;
+const eur = n => (Math.round(n * 100) / 100).toLocaleString('de-DE') + ' €';
+function helpSlides(h) {
+  const like = h.likePer > 1 ? `${h.likePer} LIKES = <b>+${eur(h.likeEuro)}</b>` : `LIKE = <b>+${eur(h.like)}</b>`;
+  return [
+    ['herz', like, 'einfach aufs Herz tippen'],
+    ['folgen', `FOLGEN = <b>+${eur(h.follow)}</b>`, ''],
+    ['teilen', `TEILEN = <b>+${eur(h.share)}</b>`, ''],
+    ['rose', `ROSE = <b>+${eur(h.rose)}</b>`, ''],
+    ['geschenk', `GESCHENK = <b>GELD</b>`, `1 💎 = ${eur(h.diamond)}`]
+  ];
+}
+function renderHelp(s) {
+  const h = s.help, box = $('help');
+  box.classList.toggle('off', !h || !h.enabled);
+  if (!h || !h.enabled) return;
+  const slides = helpSlides(h);
+  const evOn = !!s.event;
+  const key = JSON.stringify([slides, evOn]);
+  if (key !== slideKey) {
+    slideKey = key;
+    $('slides').innerHTML = slides.map(x => `<div class="slide">${iconSvg(x[0], 56)}<span>${x[1]}</span><small>${x[2]}</small></div>`).join('')
+      + `<div class="slide ev" id="evslide">${iconSvg('stern', 56)}<span>DOPPEL-MINUTE x${s.event ? s.event.mult : 2}!</span><small id="evleft"></small></div>`;
+    $('hdots').innerHTML = slides.map(() => '<i></i>').join('');
+  }
+  const now = Date.now();
+  if (now - lastSlideAt > 4500) { lastSlideAt = now; slideIdx = (slideIdx + 1) % slides.length; }
+  const els = $('slides').children, dots = $('hdots').children;
+  for (let i = 0; i < els.length; i++) els[i].classList.toggle('on', evOn ? i === els.length - 1 : i === slideIdx);
+  for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === slideIdx);
+  if (evOn) $('evleft').textContent = 'noch ' + Math.max(0, Math.ceil((s.event.endsAt - now) / 1000)) + ' s · Geschenke, Folgen, Teilen zählen mehr';
+}
+
+// ---------- Danke-Streifen ----------
+const thxQ = []; let thxBusy = false;
+function thanks(t) {
+  thxQ.push(t); while (thxQ.length > 4) thxQ.shift();
+  if (!thxBusy) nextThx();
+}
+function nextThx() {
+  const t = thxQ.shift(), el = $('thx');
+  if (!t) { thxBusy = false; el.className = 'thx'; return; }
+  thxBusy = true;
+  const icon = t.kind === 'gift' ? 'geschenk' : t.kind === 'follow' ? 'folgen' : 'teilen';
+  el.className = 'thx on ' + t.kind;
+  el.innerHTML = `${iconSvg(icon, 40)}<span class="t">DANKE @${esc(t.name)} · ${esc(t.text)}</span><span class="amt">+${fmt(t.amount)}</span>`;
+  setTimeout(nextThx, 3200);
+}
+
+// ---------- Kauf-Animation ----------
+function buyFx(g) {
+  if (!g) return;
+  const el = $('buyfx');
+  const colors = ['#ffd25a', '#ff4d3d', '#6df0b5', '#8fd2ff', '#ff7ac8'];
+  let conf = ''; for (let i = 0; i < 30; i++) conf += `<i class="conf" style="left:${Math.random() * 100}%;background:${colors[i % 5]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s"></i>`;
+  el.innerHTML = `<div class="card"><span class="big">GEKAUFT!</span><span class="ico">${iconSvg(g.icon, 130)}</span><div class="nm">${esc(g.name)}</div><div class="pr">${fmt(g.cost)}${g.rauswurfDelta ? ' · Rauswurf ' + (g.rauswurfDelta > 0 ? '+' : '') + g.rauswurfDelta + ' %' : ''}</div></div>${conf}`;
+  el.classList.add('on');
+  clearTimeout(buyFx.t); buyFx.t = setTimeout(() => { el.classList.remove('on'); el.innerHTML = ''; }, 4300);
+}
+
+// ---------- Steuer-Panel: nur im Browserfenster mit Platz neben der Buehne (oder ?panel=1), nie in OBS ----------
+(function () {
+  const q = /[?&]panel=(\d)/.exec(location.search), force = q ? q[1] : null;
+  let drawer = null;
+  function want() {
+    if (force === '0') return false;
+    if (force === '1') return true;
+    const scale = Math.min(innerWidth / 1080, innerHeight / 1920);
+    return innerWidth - 1080 * scale >= 330;
+  }
+  function sync() {
+    const w = want();
+    if (w && !drawer) {
+      drawer = document.createElement('div'); drawer.id = 'pdrawer';
+      drawer.innerHTML = '<button id="ptab" title="Steuerung ein-/ausklappen">STEUERUNG</button><iframe src="panel.html?embed=1"></iframe>';
+      document.body.appendChild(drawer);
+      $('ptab').onclick = () => drawer.classList.toggle('open');
+      if (force !== '1') drawer.classList.add('open');
+    } else if (!w && drawer) { drawer.remove(); drawer = null; }
+  }
+  addEventListener('resize', sync); sync();
+})();
 
 // ---------- Sprechen ----------
 let actx, current = null, mouthTimer = null;

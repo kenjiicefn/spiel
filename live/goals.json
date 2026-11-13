@@ -1,0 +1,22 @@
+[
+  {"id": "kaffee", "icon": "kaffee", "rauswurfDelta": -1, "name": "Kaffee", "cost": 20},
+  {"id": "pizza", "icon": "pizza", "rauswurfDelta": -1, "name": "Pizza", "cost": 45},
+  {"id": "stativ", "icon": "stativ", "rauswurfDelta": -1, "name": "Handy-Stativ", "cost": 60},
+  {"id": "ringlicht", "icon": "ringlicht", "rauswurfDelta": -2, "name": "Ringlicht", "cost": 90},
+  {"id": "kopfhoerer", "icon": "kopfhoerer", "rauswurfDelta": -2, "name": "Kopfhörer", "cost": 150},
+  {"id": "webcam", "icon": "webcam", "rauswurfDelta": -2, "name": "Webcam", "cost": 280},
+  {"id": "miete", "icon": "miete", "rauswurfDelta": -15, "name": "Miete bezahlen", "cost": 500},
+  {"id": "tastatur", "icon": "tastatur", "rauswurfDelta": -3, "name": "Gaming-Tastatur", "cost": 700},
+  {"id": "monitor", "icon": "monitor", "rauswurfDelta": -3, "name": "Monitor", "cost": 1000},
+  {"id": "schreibtisch", "icon": "schreibtisch", "rauswurfDelta": -3, "name": "Schreibtisch", "cost": 1200},
+  {"id": "mikro", "icon": "mikro", "rauswurfDelta": -5, "name": "Neues Mikro", "cost": 1500},
+  {"id": "stuhl", "icon": "stuhl", "rauswurfDelta": -4, "name": "Gaming-Stuhl", "cost": 2000},
+  {"id": "kamera", "icon": "kamera", "rauswurfDelta": -5, "name": "Kamera", "cost": 3000},
+  {"id": "pc", "icon": "pc", "rauswurfDelta": -6, "name": "Gaming-PC", "cost": 4000},
+  {"id": "studio", "icon": "studio", "rauswurfDelta": -20, "name": "Eigenes Studio", "cost": 5000},
+  {"id": "auto", "icon": "auto", "rauswurfDelta": -5, "name": "Gebrauchtwagen", "cost": 12000},
+  {"id": "wohnung", "icon": "wohnung", "rauswurfDelta": -20, "name": "Eigene Wohnung", "cost": 40000},
+  {"id": "sportwagen", "icon": "sportwagen", "rauswurfDelta": -10, "name": "Sportwagen", "cost": 150000},
+  {"id": "villa", "icon": "villa", "rauswurfDelta": -20, "name": "Villa", "cost": 400000},
+  {"id": "multi", "icon": "multi", "rauswurfDelta": -100, "name": "Multimillionär", "cost": 1500000, "final": true}
+]

@@ -1,0 +1,95 @@
+'use strict';
+// Steuer-Panel: spricht nur mit /api/panel/... (der Server erlaubt das nur vom eigenen Rechner)
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Math.round(n).toLocaleString('de-DE') + ' €';
+let P = null, editId = null, chosenIcon = 'stern', goalsKey = '', msgT = null;
+
+function msg(text, ok) { const m = $('msg'); m.textContent = text; m.className = 'msg on ' + (ok ? 'ok' : 'err'); clearTimeout(msgT); msgT = setTimeout(() => m.className = 'msg', 2600); }
+async function act(body, quiet) {
+  try {
+    const r = await fetch('/api/panel/action', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({ ok: false, error: 'Keine Antwort' }));
+    if (!quiet) msg(j.ok ? 'Erledigt' : (j.error || 'Fehler'), j.ok);
+    refresh(); return j;
+  } catch (e) { msg('Keine Verbindung zum Programm', false); return { ok: false }; }
+}
+async function refresh() {
+  try {
+    const r = await fetch('/api/panel/state');
+    if (r.status === 403) { document.body.innerHTML = '<p style="padding:20px">Dieses Steuer-Panel funktioniert nur auf dem Rechner, auf dem Max LIVE läuft (localhost).</p>'; clearInterval(timer); return; }
+    P = await r.json(); render();
+  } catch (e) { /* naechster Versuch */ }
+}
+
+function render() {
+  const s = P.state;
+  $('ver').textContent = 'v' + s.ver;
+  const kv = (k, v) => `<div class="kv"><small>${k}</small><b>${v}</b></div>`;
+  const left = Math.max(0, Math.ceil((s.phaseEndsAt - Date.now()) / 1000));
+  const phases = { pause: 'Pause', announce: 'Ansage', vote: 'Abstimmung', result: 'Ergebnis', gameover: 'Game Over' };
+  $('state').innerHTML = kv('Kontostand', fmt(s.konto)) + kv('Rauswurf', s.rauswurf + ' %') + kv('Ziel', esc(s.goal.name) + ' (' + fmt(s.goal.cost) + ')') + kv('Phase', (phases[s.phase] || s.phase) + ' · ' + left + ' s')
+    + kv('Zuschauer', s.viewers) + kv('Likes', s.likes) + kv('Runde / Rekord', s.round + ' · ' + fmt(s.record)) + kv('Tagesform', esc(P.moodLabel || '–'))
+    + kv('Doppel-Minute', s.event ? 'läuft noch ' + Math.max(0, Math.ceil((s.event.endsAt - Date.now()) / 1000)) + ' s' : 'aus') + kv('Verbindung', s.conn === 'live' ? 'TikTok live' : s.conn === 'sim' ? 'Test' : 'wartet');
+  $('goalinfo').textContent = 'Reihenfolge = Reihenfolge der Wunschliste. „Ziel“ wählt, was Max als Nächstes kauft.';
+  // Ziele
+  const gk = JSON.stringify([P.goals, s.goalId]);
+  if (gk !== goalsKey) {
+    goalsKey = gk;
+    $('goals').innerHTML = P.goals.map((g, i) => `<div class="g ${g.bought ? 'bought' : ''} ${g.id === s.goalId ? 'cur' : ''}" data-id="${esc(g.id)}"><span class="ico">${iconSvg(g.icon, 34)}</span><span class="nm">${esc(g.name)}<small>${fmt(g.cost)} · Rauswurf ${g.rauswurfDelta >= 0 ? '+' : ''}${g.rauswurfDelta} %${g.bought ? ' · gekauft' : ''}${g.final ? ' · Endziel' : ''}</small></span>`
+      + `<button data-g="move" data-dir="-1" title="nach oben">▲</button><button data-g="move" data-dir="1" title="nach unten">▼</button>`
+      + (g.final || g.bought ? '' : `<button data-g="target" title="Als nächstes Ziel wählen">Ziel</button>`) + `<button data-g="edit" title="Bearbeiten">✎</button><button data-g="del" class="warn" title="Löschen">✕</button></div>`).join('');
+  }
+  // Einstellungen anzeigen (nur wenn Feld nicht gerade bearbeitet wird)
+  const setv = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v; };
+  setv('svoteSec', P.settings.voteSec);
+  for (const k of Object.keys(P.settings)) setv('val_' + k, P.settings[k]);
+  document.querySelectorAll('#idle button').forEach(b => b.classList.toggle('on', b.dataset.val === P.settings.idleMode));
+  document.querySelectorAll('#help button').forEach(b => b.classList.toggle('on', String(P.settings.helpPanel) === b.dataset.val));
+  document.querySelectorAll('#moods button').forEach(b => b.classList.toggle('on', b.dataset.v === P.mood));
+}
+
+// einmalig aufgebaute Teile
+const VAL_LABELS = { euroPerDiamond: 'Euro je Diamant', roseDiamonds: 'Rose = Diamanten', followEuro: 'Folgen (€)', shareEuro: 'Teilen (€)', likeEuro: 'Like-Geld (€)', likePer: '… je so viele Likes', likeEventEvery: 'Likes-Event alle', likeEventBonus: 'Likes-Event Bonus (€)' };
+let built = false;
+function build() {
+  if (built || !P) return; built = true;
+  $('icons').innerHTML = P.icons.map(k => `<button type="button" data-icon="${k}" title="${esc((window.ICONS[k] || [k])[0])}">${iconSvg(k, 36)}</button>`).join('');
+  pickIcon('stern');
+  $('moods').innerHTML = Object.entries(P.moods).map(([k, v]) => `<button data-v="${k}">${esc(v)}</button>`).join('') + '<button data-v="auto">zufällig</button>';
+  $('says').innerHTML = P.say.map(x => `<button data-say="${esc(x.key)}">${esc(x.label)}</button>`).join('');
+  $('vals').innerHTML = Object.keys(VAL_LABELS).map(k => `<label>${VAL_LABELS[k]}<span class="cell"><input id="val_${k}" type="number" step="any"><button data-set="${k}" data-in="val_${k}">OK</button></span></label>`).join('');
+}
+function pickIcon(k) { chosenIcon = k; document.querySelectorAll('#icons button').forEach(b => b.classList.toggle('on', b.dataset.icon === k)); }
+function resetForm() { editId = null; $('gname').value = ''; $('gcost').value = ''; $('grw').value = -2; $('formtitle').textContent = 'Neues Ziel hinzufügen'; $('gsave').textContent = 'Ziel hinzufügen'; $('gcancel').hidden = true; pickIcon('stern'); }
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.icon) { pickIcon(t.dataset.icon); return; }
+  if (t.dataset.confirm && !confirm(t.dataset.confirm)) return;
+  if (t.dataset.a) { await act({ a: t.dataset.a, v: t.dataset.v !== undefined ? Number(t.dataset.v) : undefined }); return; }
+  if (t.dataset.say) { await act({ a: 'say', category: t.dataset.say }); return; }
+  if (t.dataset.v && t.closest('#moods')) { await act({ a: 'mood.set', v: t.dataset.v }); return; }
+  if (t.dataset.set) {
+    let v = t.dataset.val !== undefined ? t.dataset.val : $(t.dataset.in).value;
+    if (v === 'true') v = true; else if (v === 'false') v = false;
+    await act({ a: 'setting.set', key: t.dataset.set, v }); return;
+  }
+  if (t.id === 'bkonto') { await act({ a: 'konto.set', v: $('vkonto').value }); return; }
+  if (t.id === 'brw') { await act({ a: 'rauswurf.set', v: $('vrw').value }); return; }
+  if (t.id === 'gcancel') { resetForm(); return; }
+  if (t.dataset.g) {
+    const id = t.closest('.g').dataset.id, g = P.goals.find(x => x.id === id);
+    if (t.dataset.g === 'move') await act({ a: 'goal.move', id, dir: Number(t.dataset.dir) }, true);
+    else if (t.dataset.g === 'target') await act({ a: 'goal.target', id });
+    else if (t.dataset.g === 'del') { if (confirm('„' + g.name + '“ löschen?')) await act({ a: 'goal.delete', id }); }
+    else if (t.dataset.g === 'edit') { editId = id; $('gname').value = g.name; $('gcost').value = g.cost; $('grw').value = g.rauswurfDelta; pickIcon(g.icon); $('formtitle').textContent = 'Ziel bearbeiten'; $('gsave').textContent = 'Änderung speichern'; $('gcancel').hidden = false; $('gform').scrollIntoView({ block: 'center' }); }
+  }
+});
+$('gform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = { a: editId ? 'goal.update' : 'goal.add', id: editId || undefined, name: $('gname').value, cost: $('gcost').value, icon: chosenIcon, rauswurfDelta: $('grw').value };
+  const j = await act(body); if (j.ok) resetForm();
+});
+let timer = setInterval(() => { refresh().then(build); }, 1000);
+refresh().then(build);

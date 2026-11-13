@@ -14,7 +14,7 @@ function startSim(h, rng = Math.random) {
   every(31000, () => h.gift(user(), 'Universum', 400, 1));
   every(12000, () => h.follow(user()));
   every(26000, () => h.share(user()));
-  every(1000, () => { const c = 20 + Math.floor(rng() * 60); likes += c; h.like(c, likes); });
+  every(1000, () => { const c = 2 + Math.floor(rng() * 5); likes += c; h.like(c, likes); });
   every(8000, () => h.viewers(150 + Math.floor(rng() * 30)));
   return () => timers.forEach(clearInterval);
 }

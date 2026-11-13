@@ -1,0 +1,209 @@
+{
+ "max": {
+  "buy_kaffee": {
+   "0": "Kaffee! Endlich bin ich wach. Danke euch."
+  },
+  "buy_pizza": {
+   "0": "Pizza! Mit extra Käse. Ihr seid die Besten."
+  },
+  "buy_stativ": {
+   "0": "Ein Stativ! Jetzt wackelt das Bild nicht mehr."
+  },
+  "buy_ringlicht": {
+   "0": "Das Ringlicht! Jetzt sehe ich aus wie ein Star."
+  },
+  "buy_kopfhoerer": {
+   "0": "Neue Kopfhörer! Ich höre euch jetzt gestochen scharf."
+  },
+  "buy_webcam": {
+   "0": "Eine Webcam! Ab jetzt in richtig scharf."
+  },
+  "buy_miete": {
+   "0": "Miete bezahlt! Mama, ich lebe noch hier!"
+  },
+  "buy_tastatur": {
+   "0": "Die Gaming-Tastatur! Sie leuchtet in allen Farben."
+  },
+  "buy_monitor": {
+   "0": "Ein Monitor! Ich sehe endlich alles groß."
+  },
+  "buy_schreibtisch": {
+   "0": "Ein richtiger Schreibtisch! Ich komme mir vor wie ein Chef."
+  },
+  "buy_mikro": {
+   "0": "Das neue Mikro! Ab jetzt klinge ich wie ein Profi."
+  },
+  "buy_stuhl": {
+   "0": "Der Gaming-Stuhl! Mein Rücken sagt Danke."
+  },
+  "buy_kamera": {
+   "0": "Eine echte Kamera! Jetzt wird das richtig Kino."
+  },
+  "buy_pc": {
+   "0": "Der Gaming-PC! Der Lüfter klingt wie ein Düsenjet."
+  },
+  "buy_studio": {
+   "0": "Mein eigenes Studio! Ich fasse es nicht."
+  },
+  "buy_auto": {
+   "0": "Ein Auto! Mama will sofort mitfahren."
+  },
+  "buy_wohnung": {
+   "0": "Meine eigene Wohnung! Mama, ich ziehe aus!"
+  },
+  "buy_sportwagen": {
+   "0": "Ein Sportwagen! Mama, schnall dich an!"
+  },
+  "buy_villa": {
+   "0": "Eine Villa! Karl, die Pflanze, bekommt ein eigenes Zimmer."
+  },
+  "goal_next": {
+   "0": "Weiter geht's! Das nächste Ding steht schon auf meiner Wunschliste.",
+   "1": "Das Regal wird voller. Mama schüttelt den Kopf.",
+   "2": "Ein Ding weniger auf der Wunschliste. Der Rest wartet."
+  },
+  "regal_hint": {
+   "0": "Schaut auf mein Regal! Da steht alles, was ihr mir gekauft habt.",
+   "1": "Das Regal gehört euch. Jedes Ding da habt ihr möglich gemacht.",
+   "2": "Seht ihr die leeren Plätze im Regal? Die füllen wir noch."
+  },
+  "cta_like": {
+   "0": "Tippt auf den Bildschirm! Jedes Like füllt mein Konto.",
+   "1": "Habt ihr schon geliked? Das kostet nichts und hilft mir sehr.",
+   "2": "Likes, Likes, Likes! Ich brauche jeden einzelnen.",
+   "3": "Wenn dir der Live gefällt, gib ein Like. Das war's schon.",
+   "4": "Tippt doppelt aufs Bild, das ist ein Like für Max!",
+   "5": "Ein Like geht schnell, aber es hilft mir lange.",
+   "6": "Mein Herz-Zähler wartet auf euch. Tippt auf das Herz!"
+  },
+  "cta_follow": {
+   "0": "Folgt mir! Dann verpasst ihr keinen Live und mein Konto freut sich.",
+   "1": "Du bist noch nicht dabei? Drück auf Folgen, ich warte.",
+   "2": "Ein Follower ist ein Freund. Ein Freund hilft beim Reichwerden.",
+   "3": "Kleiner Klick, große Wirkung: Folgen!",
+   "4": "Folgen nicht vergessen. Mama sagt, das gehört sich so.",
+   "5": "Neu hier? Dann drück oben auf Folgen. Danke!",
+   "6": "Wer folgt, ist beim nächsten Live sofort wieder dabei."
+  },
+  "cta_share": {
+   "0": "Teilt den Live mit einem Freund. Das bringt mir richtig viel.",
+   "1": "Kennt ihr jemanden, der Entscheidungen liebt? Schickt ihm den Live!",
+   "2": "Teilen hilft doppelt: Ich bekomme Geld und neue Zuschauer.",
+   "3": "Ein Klick auf Teilen, und der Live landet bei euren Freunden.",
+   "4": "Teilen ist die beste Werbung. Und sie kostet nichts."
+  },
+  "cta_gift": {
+   "0": "Ihr müsst nicht liken oder folgen. Ein Geschenk allein reicht schon.",
+   "1": "Jedes Geschenk landet als Geld auf meinem Konto.",
+   "2": "Eine Rose ist ein kleiner Schritt zum nächsten Ziel.",
+   "3": "Du willst helfen? Schick ein Geschenk, mehr brauchst du nicht.",
+   "4": "Geschenke machen mich sprachlos. Na gut, fast.",
+   "5": "Auch ein kleines Geschenk bringt mich weiter. Jeder Euro zählt.",
+   "6": "Kein Like, kein Folgen, nur ein Geschenk? Geht auch. Danke!"
+  },
+  "cta_vote": {
+   "0": "Schreibt A oder B in den Chat. Ihr bestimmt, was passiert!",
+   "1": "Nicht nur zuschauen! Stimmt ab, euer Wort zählt.",
+   "2": "Jede Stimme zählt, auch die einzelne. Tippt A oder B!"
+  },
+  "greet_morning": {
+   "0": "Guten Morgen! Wer ist schon so früh wach? Ich brauche Kaffee.",
+   "1": "Morgens im Live? Ihr seid verrückt. Ich liebe es."
+  },
+  "greet_day": {
+   "0": "Guten Tag, ihr Lieben! Schön, dass ihr mitten am Tag da seid.",
+   "1": "Mittagspause? Perfekt, dann entscheidet ihr gleich mit."
+  },
+  "greet_evening": {
+   "0": "Guten Abend! Der perfekte Moment für ein paar Entscheidungen.",
+   "1": "Feierabend, Leute! Setzt euch hin, jetzt wird es spannend."
+  },
+  "greet_night": {
+   "0": "Es ist spät und wir sind immer noch da. Respekt, Nachteulen!",
+   "1": "Mitternachts-Live! Mama schläft, ich entscheide in Ruhe."
+  },
+  "live_30": {
+   "0": "Eine halbe Stunde schon! Die Zeit fliegt mit euch."
+  },
+  "live_60": {
+   "0": "Eine ganze Stunde! Danke, dass ihr bleibt."
+  },
+  "live_120": {
+   "0": "Zwei Stunden live! Ich bin heiser, aber glücklich."
+  },
+  "mood_gut": {
+   "0": "Heute bin ich in Topform. Ich spüre es, heute klappt alles.",
+   "1": "Gute Laune heute! Sogar Karl, die Pflanze, sieht glücklich aus.",
+   "2": "Ich habe heute richtig Lust auf Risiko. Gebt mir Entscheidungen!",
+   "3": "Heute fühle ich mich wie ein Millionär. Fast.",
+   "4": "Ich singe heute unter der Dusche. Die Nachbarn leiden."
+  },
+  "mood_muede": {
+   "0": "Ich bin heute so müde. Ich glaube, ich habe im Stehen geschlafen.",
+   "1": "Noch ein Kaffee, dann bin ich bei euch. Vielleicht.",
+   "2": "Meine Augen sind zu, aber mein Mund redet weiter.",
+   "3": "Wenn ich gleich A schreie, obwohl B gemeint war, bin ich müde.",
+   "4": "Ich gähne gleich ins Mikro. Entschuldigung."
+  },
+  "mood_hungrig": {
+   "0": "Mein Magen knurrt lauter als das Mikro. Ich brauche Pizza.",
+   "1": "Ich habe heute noch nichts gegessen. Außer Hoffnung.",
+   "2": "Wer schickt mir eine Rose für eine Pizza? Ich frage nur so.",
+   "3": "Ich träume heute nur von Nudeln und Geld.",
+   "4": "Mein Kühlschrank hat nur Licht. Das Licht ist gut."
+  },
+  "mood_nervoes": {
+   "0": "Ich bin heute nervös. Mama hat gestern so komisch geschaut.",
+   "1": "Mein Herz klopft. Eine falsche Entscheidung, und der Koffer steht draußen.",
+   "2": "Bitte entscheidet heute weise. Ich habe schwache Nerven.",
+   "3": "Ich zittere ein bisschen. Das ist bestimmt der Kaffee.",
+   "4": "Ich kaue schon an den Nägeln. Und an der Tastatur."
+  },
+  "milestone_100": {
+   "0": "Hundert Euro! Das ist mehr, als ich je gespart habe."
+  },
+  "milestone_1000": {
+   "0": "Tausend Euro auf dem Konto! Ich muss mich setzen."
+  },
+  "milestone_10000": {
+   "0": "Zehntausend Euro! Wer hätte das gedacht, ich nicht."
+  },
+  "milestone_100000": {
+   "0": "Hunderttausend Euro! Mama, du glaubst es nicht!"
+  },
+  "milestone_1000000": {
+   "0": "Eine Million! Ich bin offiziell Millionär! Fast."
+  },
+  "topdonor_new": {
+   "10": "Ein neuer Spitzenreiter! Der Thron hat einen neuen Besitzer.",
+   "11": "Überholt! Du bist jetzt mein größter Fan.",
+   "12": "Da hat jemand den Spitzenplatz geklaut. Glückwunsch!"
+  },
+  "quiet": {
+   "0": "Hallo? Ist da jemand? Ich rede mit mir selbst.",
+   "1": "Es ist so still. Sogar Karl sagt nichts.",
+   "2": "Schreibt irgendwas in den Chat. Ein A reicht schon.",
+   "3": "Ich höre nur mein eigenes Echo. Jemand da?",
+   "4": "Wenn niemand schreibt, entscheide ich alles selbst. Das will keiner."
+  },
+  "wish_start": {
+   "0": "Wunschliste! Was soll ich als Nächstes kaufen? A oder B?",
+   "1": "Ihr bestimmt mein Shopping! Welches Ding soll ich zuerst holen?",
+   "2": "Einkaufsbummel! Zwei Dinge stehen zur Wahl. Ihr entscheidet."
+  },
+  "wish_result": {
+   "0": "Das nehme ich! Jetzt muss nur noch das Geld reichen.",
+   "1": "Entschieden! Dafür wird jetzt gespart.",
+   "2": "Gute Wahl, ich hatte da schon ein Auge drauf."
+  },
+  "event_start": {
+   "0": "Doppel-Minute! Eine Minute lang zählt alles doppelt!",
+   "1": "Achtung, Doppel-Minute! Jetzt zählt jede Hilfe zweimal!",
+   "2": "Alles zählt doppelt! Schnell, solange die Minute läuft!"
+  },
+  "event_end": {
+   "0": "Die Doppel-Minute ist vorbei. Danke für eure Hilfe!",
+   "1": "Vorbei! Das war eine Minute voller Geld."
+  }
+ }
+}
