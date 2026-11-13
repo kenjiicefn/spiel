@@ -1312,7 +1312,7 @@ def tag8(variant="A"):
              L("beamter", "Max? Kommen Sie, wir fangen an.", "BRANDT: MAX? KOMMEN SIE, WIR FANGEN AN."),
          ]},
         {"id": "t9r", "bg": "dark", "hud": {"konto": K0, "rw": 25}, "char": None, "hold": 0.3,
-         "clips": [dict(src="tag-07/tag-07-A.mp4", ss=36.0, dur=2.6), dict(src="tag-07/tag-07-A.mp4", ss=72.0, dur=2.6)],
+         "clips": [dict(rt=(7, "A", "tag-07/audio/timing-A.json"), ss=36.0, dur=2.8), dict(rt=(7, "A", "tag-07/audio/timing-A.json"), ss=72.0, dur=2.8)],
          "sfx": [(0.0, "Whoosh, Karte fährt ein")],
          "lines": [L("max", "[fast] Bisher: Voss schreibt mir heimlich. Ich habe Brandt nichts gesagt. Und ihr habt entschieden: Ich ködere Voss weiter. Harry Prime droht im Hintergrund.",
                      "BISHER: *VOSS* SCHREIBT MIR HEIMLICH. ICH HABE *BRANDT* NICHTS GESAGT. UND IHR HABT ENTSCHIEDEN: ICH *KÖDERE VOSS* WEITER. *HARRY PRIME* DROHT IM HINTERGRUND.")]},
@@ -1326,8 +1326,7 @@ def tag8(variant="A"):
          "char": dict(pose="armsup", face="joy", y=1230, scale=0.55),
          "ov": [dict(kind="math", t="l0#0", at=["l0#0", "l0#2", "l0#4", "l1#7", "l2#1"], until="l3",
                      rows=[(f"{d0(LIKES)} LIKES × 1 €", "w"), (f"{d0(FOLL_NEW)} FOLLOWER × 5 €", "w"), (f"{d0(SHARES)} SHARES × 2 €", "w"),
-                           (f"{d0(VIEWS)} AUFRUFE × 2 €", "w"), (f"= +{d0(B1)} €", "g")]),
-                dict(kind="sticker", t="l1#0", until="l2", y=230, col="y", label="NEUE REGEL", val="1 AUFRUF = 2 €", snd="coin"),
+                           (f"NEU: {d0(VIEWS)} AUFRUFE × 2 €", "r"), (f"= +{d0(B1)} €", "g")]),
                 dict(kind="konto_pop", t="l2#1", text=f"+{d0(B1)} €")],
          "sfx": [("l1#0", "Kassen-Klingeln"), ("l2#1", "Kassen-Klingeln")],
          "lines": [
