@@ -1,11 +1,36 @@
 {
   "model": "eleven_v4",
-  "note": "Stimmen sind im ElevenLabs-Workspace gespeichert (per MCP-Konnektor 'ElevenLabs'). Namen wie im Workspace.",
+  "note": "13.11.2026: neues ElevenLabs-Konto (Starter). Stimmen per Instant Voice Clone aus den bisherigen Aufnahmen (proj/tag-0X/audio) neu angelegt. old_voice_id = Kennung im alten Konto (gilt dort nicht mehr). Aufnahme direkt ueber die API (Schluessel als Netzwerk-Secret api.elevenlabs.io), MCP-Connector war nicht erreichbar.",
   "voices": {
-    "max":        {"name": "Max",         "voice_id": "ZyWEV44j9uFQcdTowQ6c", "file": "max"},
-    "mama":       {"name": "Mama",        "voice_id": "bz9CeOvRJzH4ZVuugbsu", "file": "mama"},
-    "beamter":    {"name": "Brandt",      "voice_id": "Nbcb0Tslcs75dWKrfi6w", "file": "beamter"},
-    "harry":      {"name": "Harry Prime", "voice_id": "6q5S3LHarTzLaIGfb1T3", "file": "harry"},
-    "leitstelle": {"name": "Leitstelle",  "voice_id": "WzNaBfHwOaw04Ecqs1Sb", "file": "leitstelle"}
+    "max": {
+      "name": "Max",
+      "voice_id": "FQbXYdGaLb8D5OEvWxL1",
+      "file": "max",
+      "old_voice_id": "ZyWEV44j9uFQcdTowQ6c"
+    },
+    "mama": {
+      "name": "Mama",
+      "voice_id": "C5tHm44gX5JLCYMFk4p1",
+      "file": "mama",
+      "old_voice_id": "bz9CeOvRJzH4ZVuugbsu"
+    },
+    "beamter": {
+      "name": "Brandt",
+      "voice_id": "V7UoZtNlnHHST1fqhZUV",
+      "file": "beamter",
+      "old_voice_id": "Nbcb0Tslcs75dWKrfi6w"
+    },
+    "harry": {
+      "name": "Harry Prime",
+      "voice_id": "ihKzzfFLm4ZDK1z8S8Gq",
+      "file": "harry",
+      "old_voice_id": "6q5S3LHarTzLaIGfb1T3"
+    },
+    "leitstelle": {
+      "name": "Leitstelle",
+      "voice_id": "aYzBO3fgoLI2zBkn0KiT",
+      "file": "leitstelle",
+      "old_voice_id": "WzNaBfHwOaw04Ecqs1Sb"
+    }
   }
 }
