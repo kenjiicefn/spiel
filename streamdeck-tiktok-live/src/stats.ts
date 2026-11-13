@@ -83,3 +83,19 @@ export class StatsStore {
 export function earnings(diamonds: number, perDiamond: number): number {
   return Math.max(0, diamonds) * Math.max(0, perDiamond);
 }
+
+/**
+ * Aktuelle Zuschauer aus einem roomUser-Ereignis.
+ * `total` (bzw. aelter `viewerCount`) = Leute, die JETZT zuschauen.
+ * `totalUser` und `popularity` sind Gesamtzahlen/Beliebtheit ueber den ganzen Live und duerfen NICHT als Ersatz dienen.
+ */
+export function currentViewers(d: Record<string, unknown> | null | undefined): number | null {
+  if (!d) return null;
+  for (const k of ["viewerCount", "total"]) {
+    const v = d[k];
+    if (v === undefined || v === null || v === "") continue;
+    const n = Number(v);
+    if (Number.isFinite(n) && n >= 0) return Math.round(n);
+  }
+  return null;
+}

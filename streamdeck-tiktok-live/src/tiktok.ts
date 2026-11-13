@@ -1,5 +1,5 @@
 import { ControlEvent, TikTokLiveConnection, WebcastEvent } from "tiktok-live-connector";
-import type { StatsStore } from "./stats";
+import { currentViewers, type StatsStore } from "./stats";
 
 type Log = (msg: string) => void;
 const num = (v: unknown) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -52,7 +52,7 @@ export class TikTokLink {
     const live = () => gen === this.gen && this.conn === conn;
     const on = (ev: string, fn: (d: any) => void) => (conn as any).on(ev, (d: any) => { if (live()) { try { fn(d); } catch (e) { this.log("Ereignisfehler: " + e); } } });
 
-    on(WebcastEvent.ROOM_USER, d => store.setViewers(num(d.viewerCount ?? d.totalUser ?? d.popularity ?? d.total)));
+    on(WebcastEvent.ROOM_USER, d => { const n = currentViewers(d); if (n !== null) store.setViewers(n); });
     on(WebcastEvent.LIKE, d => store.addLikes(num(d.likeCount ?? d.count), num(d.totalLikeCount ?? d.total)));
     on(WebcastEvent.FOLLOW, d => store.addFollower(String(d?.user?.userId ?? d?.user?.id ?? d?.userId ?? "") || undefined));
     on(WebcastEvent.SHARE, () => store.addShare());
@@ -76,7 +76,7 @@ export class TikTokLink {
       if (!live()) return;
       store.setConnection("connected", "Verbunden");
       // Anfangswert der Zuschauer aus dem Raum-Info (kommt sonst erst mit dem naechsten roomUser-Ereignis)
-      const n = num(state?.roomInfo?.user_count ?? state?.roomInfo?.stats?.user_count);
+      const n = num(state?.roomInfo?.user_count);
       if (n > 0) store.setViewers(n);
     }).catch((err: any) => {
       if (gen !== this.gen) return;

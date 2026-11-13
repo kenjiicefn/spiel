@@ -9533,6 +9533,24 @@ class StatsStore {
 function earnings(diamonds, perDiamond) {
     return Math.max(0, diamonds) * Math.max(0, perDiamond);
 }
+/**
+ * Aktuelle Zuschauer aus einem roomUser-Ereignis.
+ * `total` (bzw. aelter `viewerCount`) = Leute, die JETZT zuschauen.
+ * `totalUser` und `popularity` sind Gesamtzahlen/Beliebtheit ueber den ganzen Live und duerfen NICHT als Ersatz dienen.
+ */
+function currentViewers(d) {
+    if (!d)
+        return null;
+    for (const k of ["viewerCount", "total"]) {
+        const v = d[k];
+        if (v === undefined || v === null || v === "")
+            continue;
+        const n = Number(v);
+        if (Number.isFinite(n) && n >= 0)
+            return Math.round(n);
+    }
+    return null;
+}
 
 const DEFAULTS = { username: "", perDiamond: 0.005, currency: "€" };
 function normalize(raw) {
@@ -98379,7 +98397,8 @@ class TikTokLink {
                 this.log("Ereignisfehler: " + e);
             }
         } });
-        on(WebcastEvent.ROOM_USER, d => store.setViewers(num(d.viewerCount ?? d.totalUser ?? d.popularity ?? d.total)));
+        on(WebcastEvent.ROOM_USER, d => { const n = currentViewers(d); if (n !== null)
+            store.setViewers(n); });
         on(WebcastEvent.LIKE, d => store.addLikes(num(d.likeCount ?? d.count), num(d.totalLikeCount ?? d.total)));
         on(WebcastEvent.FOLLOW, d => store.addFollower(String(d?.user?.userId ?? d?.user?.id ?? d?.userId ?? "") || undefined));
         on(WebcastEvent.SHARE, () => store.addShare());
@@ -98407,7 +98426,7 @@ class TikTokLink {
                 return;
             store.setConnection("connected", "Verbunden");
             // Anfangswert der Zuschauer aus dem Raum-Info (kommt sonst erst mit dem naechsten roomUser-Ereignis)
-            const n = num(state?.roomInfo?.user_count ?? state?.roomInfo?.stats?.user_count);
+            const n = num(state?.roomInfo?.user_count);
             if (n > 0)
                 store.setViewers(n);
         }).catch((err) => {

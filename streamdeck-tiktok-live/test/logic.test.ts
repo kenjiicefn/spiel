@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { compact, money, moneyValue, duration } from "../src/format.ts";
-import { StatsStore, earnings } from "../src/stats.ts";
+import { StatsStore, earnings, currentViewers } from "../src/stats.ts";
 import { normalize } from "../src/config.ts";
 import { faceSvg } from "../src/render.ts";
 
@@ -49,4 +49,12 @@ test("config normalize", () => {
 });
 test("render escapes text", () => {
   assert.ok(!faceSvg({ label: "<b>", value: "1" }).includes("<b>"));
+});
+
+test("current viewers: uses 'total', never the all-time 'totalUser'", () => {
+  assert.equal(currentViewers({ total: "123", totalUser: "99999", popularity: "5000" }), 123);
+  assert.equal(currentViewers({ viewerCount: 50, totalUser: "99999" }), 50);
+  assert.equal(currentViewers({ total: 0, totalUser: "99999" }), 0);
+  assert.equal(currentViewers({ totalUser: "99999", popularity: "5000" }), null);
+  assert.equal(currentViewers(undefined), null);
 });
