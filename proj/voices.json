@@ -1,6 +1,6 @@
 {
   "model": "eleven_v4",
-  "note": "13.11.2026: neues ElevenLabs-Konto (Starter). Stimmen per Instant Voice Clone aus den bisherigen Aufnahmen (proj/tag-0X/audio) neu angelegt. old_voice_id = Kennung im alten Konto (gilt dort nicht mehr). Aufnahme direkt ueber die API (Schluessel als Netzwerk-Secret api.elevenlabs.io), MCP-Connector war nicht erreichbar.",
+  "note": "13.11.2026: neues ElevenLabs-Konto (Starter). Max, Harry Prime, Leitstelle = Voice-Klone aus den bisherigen Aufnahmen; Brandt und Mama hat der Nutzer im neuen Konto selbst neu angelegt (Voice Design). old_voice_id = Kennung im alten Konto (gilt dort nicht mehr). Aufnahme direkt ueber die API (Schluessel als Netzwerk-Secret api.elevenlabs.io), MCP-Connector war nicht erreichbar.",
   "voices": {
     "max": {
       "name": "Max",
@@ -10,13 +10,13 @@
     },
     "mama": {
       "name": "Mama",
-      "voice_id": "C5tHm44gX5JLCYMFk4p1",
+      "voice_id": "osOSBU32DbajVf80ognH",
       "file": "mama",
       "old_voice_id": "bz9CeOvRJzH4ZVuugbsu"
     },
     "beamter": {
       "name": "Brandt",
-      "voice_id": "V7UoZtNlnHHST1fqhZUV",
+      "voice_id": "7dMOREGWJHYoCovun9lS",
       "file": "beamter",
       "old_voice_id": "Nbcb0Tslcs75dWKrfi6w"
     },
