@@ -4,7 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const ICON_KEYS = ["kaffee", "pizza", "energy", "stativ", "kopfhoerer", "ringlicht", "webcam", "tastatur", "monitor", "schreibtisch", "mikro", "stuhl", "kamera", "pc", "studio", "auto", "wohnung", "sportwagen", "villa", "multi", "stern", "geschenk", "herz"];
+const ICON_KEYS = ["kaffee", "pizza", "energy", "stativ", "kopfhoerer", "ringlicht", "webcam", "tastatur", "monitor", "schreibtisch", "mikro", "stuhl", "kamera", "pc", "studio", "auto", "wohnung", "sportwagen", "villa", "multi", "led", "maus", "pflanze", "sofa", "drohne", "stern", "geschenk", "herz"];
 const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
 // Was das Steuer-Panel aendern darf: Schluessel -> Pruefung und Ort in der Konfiguration
@@ -19,7 +19,8 @@ const SETTINGS = {
   likeEventBonus: { min: 0, max: 1000000, path: ["likes", "bonusMin"], also: [["likes", "bonusMax"]] },
   voteSec: { min: 10, max: 300, int: true, path: ["timing", "voteSec"] },
   idleMode: { enum: ["aus", "leise", "normal", "viel"], path: ["idleMode"] },
-  helpPanel: { bool: true, path: ["helpPanel"] }
+  helpPanel: { bool: true, path: ["helpPanel"] },
+  rushOn: { bool: true, path: ["mini", "rush", "enabled"] }, alarmOn: { bool: true, path: ["mini", "alarm", "enabled"] }, wheelOn: { bool: true, path: ["mini", "wheel", "enabled"] }
 };
 
 function checkSetting(key, v) {

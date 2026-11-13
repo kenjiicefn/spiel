@@ -1,5 +1,5 @@
 "use strict";
-const OVERLAY_VERSION = "1.2.0";
+const OVERLAY_VERSION = "1.3.0";
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const fmt = v => (v < 0 ? "-" : "") + Math.abs(Math.round(v * 100) / 100).toLocaleString("de-DE", {minimumFractionDigits: Math.abs(v) < 10000 && v % 1 ? 2 : 0, maximumFractionDigits: 2}) + " €";
@@ -28,11 +28,19 @@ function marks(n) {
 }
 
 const shortEur = v => v >= 1e6 ? (v / 1e6).toLocaleString("de-DE", {maximumFractionDigits: 1}) + " Mio" : v >= 1000 ? (v / 1000).toLocaleString("de-DE", {maximumFractionDigits: 1}) + "k €" : v + " €";
-let lastThx = null, lastBuy = null, helpIdx = 0, helpAt = 0;
+let lastThx = null, lastBuy = null, lastWheel = null, helpIdx = 0, helpAt = 0;
 
 // Banner "So hilfst du": rotiert, Werte kommen aus der Konfiguration
 function renderHelp(s) {
-  const h = s.help || {}, el = $("help"), L = $("helpL");
+  const h = s.help || {}, el = $("help"), L = $("helpL"), mi = s.mini;
+  if (mi && mi.kind === "rush") {
+    const pct = Math.min(100, mi.count / mi.target * 100); el.className = "abs rush"; L.style.setProperty("--p", pct + "%");
+    L.innerHTML = mi.state === "run" ? `⚡ LIKE-RUSH! TIPPT LIKES: <b>${mi.count}/${mi.target}</b> · ${mi.seconds} s` : mi.state === "win" ? `✔ LIKE-RUSH GESCHAFFT! +${fmt0(mi.bonus)}` : "✘ LIKE-RUSH VERPASST. KNAPP!"; return;
+  }
+  if (mi && mi.kind === "alarm") {
+    el.className = "abs alarm"; L.style.setProperty("--p", Math.min(100, mi.count / mi.target * 100) + "%");
+    L.innerHTML = mi.state === "run" ? `🚪 KOWALSKI KLOPFT! SCHREIBT <b>A</b>: ${mi.count}/${mi.target} · ${mi.seconds} s` : mi.state === "win" ? "✔ KOWALSKI ABGELENKT! RISIKO SINKT" : "✘ KOWALSKI WAR ZU SCHNELL!"; return;
+  }
   if (s.event) { el.className = "abs gold"; L.innerHTML = `⚡ DOPPEL-MINUTE · ALLES ×${s.event.mult} · ${Math.floor(s.event.seconds / 60)}:${String(s.event.seconds % 60).padStart(2, "0")}`; return; }
   if (s.luck) { el.className = "abs gold"; L.innerHTML = `★ GLÜCKS-EVENT: +${fmt0(s.luck.amount)} ★`; return; }
   if (h.enabled === false) { el.className = "abs off"; return; }
@@ -43,6 +51,14 @@ function renderHelp(s) {
   const it = items[helpIdx % items.length]; L.innerHTML = icon(it[0]) + `<span>${it[1]}</span>`;
 }
 function sfxPlay(n) { if (Q.has("mute")) return; try { const a = new Audio("sfx/" + n + ".mp3"); a.volume = .6; a.play().catch(() => {}); } catch (e) {} }
+function showWheel(m) {
+  const f = $("wheelfx"), r = $("wheelRes"), d = $("wheelDisc");
+  $("wheelWho").textContent = m.name ? "· " + m.name : ""; r.className = ""; r.textContent = m.label;
+  d.style.animation = "none"; void d.offsetWidth; d.style.animation = "";
+  f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); sfxPlay("Game-Show-Fanfare");
+  clearTimeout(showWheel.a); showWheel.a = setTimeout(() => { r.className = "on"; sfxPlay(/NIETE/.test(m.label) ? "bloop" : "kaching"); }, 2600);
+  clearTimeout(showWheel.t); showWheel.t = setTimeout(() => f.classList.remove("on"), 6600);
+}
 function showBuy(b) {
   const f = $("buyfx"); $("buyIc").innerHTML = icon(b.goal.icon); $("buyName").textContent = b.goal.name;
   $("buySub").textContent = `− ${fmt0(b.goal.cost)}` + (b.goal.rauswurfDelta ? ` · Rauswurf ${b.goal.rauswurfDelta > 0 ? "+" : "−"}${Math.abs(b.goal.rauswurfDelta)} %` : "");
@@ -71,9 +87,9 @@ function render(s) {
   $("zn").textContent = cur.final ? "ENDZIEL" : `ZIEL ${Math.min(done + 1, g.length - 1)} / ${g.length - 1}`;
   $("zv").textContent = `${fmt0(s.konto)} / ${fmt0(cur.cost)}`.replace(/,\d+/g, "");
   $("zt").innerHTML = `<span class="zi">${icon(cur.icon)}</span> ${esc(cur.name)}`; $("zb").style.width = Math.min(100, s.konto / cur.cost * 100) + "%";
-  const MAXC = 20; let from = 0;
+  const MAXC = 26; let from = 0;
   if (g.length > MAXC) { const idx = Math.max(0, g.findIndex(x => x.id === cur.id)); from = Math.max(0, Math.min(idx - 5, g.length - MAXC)); }
-  $("regal").innerHTML = g.slice(from, from + MAXC).map(x => `<div class="c ${x.bought ? "done" : "open"} ${x.id === cur.id && !x.bought ? "now" : ""} ${x.final ? "fin" : ""}" title="${esc(x.name)}">${icon(x.icon)}<small>${x.bought ? esc(clip(x.name, 9)) : shortEur(x.cost)}</small></div>`).join("");
+  $("regal").innerHTML = g.slice(from, from + MAXC).map(x => `<div class="c ${x.bought ? "done" : "open"} ${x.id === cur.id && !x.bought ? "now" : ""} ${x.final ? "fin" : ""}" title="${esc(x.name)}">${icon(x.icon)}<small>${x.bought ? esc(clip(x.name, 8)) : shortEur(x.cost)}</small></div>`).join("");
   renderHelp(s);
   // Entscheidung
   const d = s.decision, res = d.result;
@@ -105,6 +121,7 @@ function render(s) {
     el.className = "thx" + (t ? " " + t.kind : "") + (t && i === 0 && t.id !== lastThx ? " new" : "");
     el.innerHTML = t ? `<span>${KIND[t.kind] || "★"}</span><span class="n">${esc(t.name)}</span><span>${esc(t.text)}</span><b>+${t.amount.toLocaleString("de-DE")} €</b>` : ""; });
   if (TH[0] && TH[0].id !== lastThx) { if (lastThx !== null) sfxPlay(TH[0].kind === "gift" ? "kaching" : "pop"); lastThx = TH[0].id; } else if (!TH[0] && lastThx === null) lastThx = 0;
+  if (s.mini && s.mini.kind === "wheel" && s.mini.key !== lastWheel) { if (lastWheel !== null) showWheel(s.mini); lastWheel = s.mini.key; } else if (!(s.mini && s.mini.kind === "wheel") && lastWheel === null) lastWheel = 0;
   if (s.buy && s.buy.id !== lastBuy) { if (lastBuy !== null) showBuy(s.buy); lastBuy = s.buy.id; } else if (!s.buy && lastBuy === null) lastBuy = 0;
   const m = $("mood"); m.style.display = s.moodLabel ? "block" : "none"; m.textContent = s.moodLabel ? "TAGESFORM: " + s.moodLabel.toUpperCase() : "";
   $("likeb").style.width = Math.min(100, s.likes.count % s.likes.step / s.likes.step * 100) + "%";
@@ -149,7 +166,7 @@ function connect() {
   ws.onerror = () => ws.close();
 }
 
-const GL = [["kaffee", "Kaffee", 20], ["pizza", "Pizza", 35], ["energy", "Energy-Drinks", 50], ["stativ", "Handy-Stativ", 60], ["kopfhoerer", "Kopfhörer", 90], ["ringlicht", "Ringlicht", 120], ["webcam", "Webcam", 150], ["tastatur", "Gaming-Tastatur", 300], ["monitor", "Monitor", 500], ["schreibtisch", "Schreibtisch", 700], ["mikro", "Neues Mikro", 900], ["stuhl", "Gaming-Stuhl", 1500], ["kamera", "Kamera", 2500], ["pc", "Gaming-PC", 8000], ["studio", "Eigenes Studio", 15000], ["auto", "Gebrauchtwagen", 40000], ["wohnung", "Eigene Wohnung", 100000], ["sportwagen", "Sportwagen", 150000], ["villa", "Villa mit Pool", 300000], ["multi", "Multimillionär", 2000000]];
+const GL = [["kaffee", "Kaffee", 20],["pizza", "Pizza", 35],["energy", "Energy-Drinks", 50],["stativ", "Handy-Stativ", 60],["led", "LED-Lichtleiste", 75],["kopfhoerer", "Kopfhörer", 90],["ringlicht", "Ringlicht", 120],["webcam", "Webcam", 150],["maus", "Gaming-Maus", 200],["tastatur", "Gaming-Tastatur", 300],["pflanze", "Zimmerpflanze", 400],["monitor", "Monitor", 500],["schreibtisch", "Schreibtisch", 700],["mikro", "Neues Mikro", 900],["sofa", "Gemütliches Sofa", 1100],["stuhl", "Gaming-Stuhl", 1500],["kamera", "Kamera", 2500],["drohne", "Kamera-Drohne", 5000],["pc", "Gaming-PC", 8000],["studio", "Eigenes Studio", 15000],["auto", "Gebrauchtwagen", 40000],["wohnung", "Eigene Wohnung", 100000],["sportwagen", "Sportwagen", 150000],["villa", "Villa mit Pool", 300000],["multi", "Multimillionär", 2000000]];
 const mkGoals = n => GL.map((x, i) => ({id: x[0], icon: x[0], name: x[1], cost: x[2], bought: i < n, final: i === GL.length - 1, rauswurfDelta: -2}));
 const MOCK = {konto: 392.5, risk: 38, goals: mkGoals(7), goalId: "tastatur", goalsDone: 7, values: {follow: 10, share: 5, rose: 100}, statement: [{t: "Geschenk Rose ×3", v: 300}, {t: "Gekauft: Webcam", v: -150}, {t: "Follower", v: 10}], rent: {amount: 570, seconds: 612}, landlordAtDoor: false,
   help: {enabled: true, like: .1, likeEuro: 1, likePer: 10, follow: 10, share: 5, rose: 100, mult: 1}, event: null, mood: "muede", moodLabel: "müde",
@@ -158,7 +175,8 @@ const MOCK = {konto: 392.5, risk: 38, goals: mkGoals(7), goalId: "tastatur", goa
   max: {face: "joy"}, speech: {id: 1, who: "max", text: "Was soll ich machen? Schreibt A oder B!", file: "x.mp3", dur: 3}, topDonors: [{name: "Rosenkavalier", amount: 10200}, {name: "ZockerLisa", amount: 4600}, {name: "NachtEule_77", amount: 1300}],
   likes: {count: 139, step: 1000}};
 const WISH = Object.assign({}, MOCK, {decision: {no: "W1", kind: "wish", question: "Was soll Max als Nächstes kaufen?", secondsLeft: 31, winner: null, votes: {a: 4, b: 2}, a: {title: "Gaming-Tastatur", cost: 300, icon: "tastatur", rauswurfDelta: -3}, b: {title: "Monitor", cost: 500, icon: "monitor", rauswurfDelta: -3}}});
-const MOCKS = {vote: MOCK, wish: WISH, double: Object.assign({}, MOCK, {event: {seconds: 42, mult: 2}, help: Object.assign({}, MOCK.help, {mult: 2})}),
+const MOCKS = {vote: MOCK, wish: WISH, rush: Object.assign({}, MOCK, {mini: {kind: "rush", state: "run", count: 74, target: 120, seconds: 17, bonus: 500}}), alarm: Object.assign({}, MOCK, {landlordAtDoor: true, mini: {kind: "alarm", state: "run", count: 2, target: 5, seconds: 19}}),
+  wheel: Object.assign({}, MOCK, {mini: {kind: "wheel", state: "win", name: "Rosenkavalier", label: "JACKPOT +2.000 €", key: 5}}), double: Object.assign({}, MOCK, {event: {seconds: 42, mult: 2}, help: Object.assign({}, MOCK.help, {mult: 2})}),
   buy: Object.assign({}, MOCK, {buy: {id: 9, goal: {id: "tastatur", name: "Gaming-Tastatur", cost: 300, icon: "tastatur", rauswurfDelta: -3}}, goals: mkGoals(8), goalId: "monitor", goalsDone: 8}),
   risk: Object.assign({}, MOCK, {konto: 17928, risk: 82, goals: mkGoals(13), goalId: "pc", goalsDone: 13, landlordAtDoor: true, rent: {amount: 570, seconds: 42},
   decision: Object.assign({}, MOCK.decision, {secondsLeft: null, winner: "B", votes: {a: 1, b: 4}, result: {ok: true, text: "Der Streit geht viral!", delta: 300, riskDelta: -8}}), max: {face: "worry"},
@@ -177,4 +195,4 @@ $("panelTab").onclick = () => {
 };
 addEventListener("resize", panelSetup); panelSetup();
 
-if (Q.get("mock") && MOCKS[Q.get("mock")]) { render(MOCKS[Q.get("mock")]); if (Q.get("mock") === "buy") showBuy(MOCKS.buy.buy); } else connect();
+if (Q.get("mock") && MOCKS[Q.get("mock")]) { render(MOCKS[Q.get("mock")]); if (Q.get("mock") === "buy") showBuy(MOCKS.buy.buy); if (Q.get("mock") === "wheel") showWheel(MOCKS.wheel.mini); } else connect();

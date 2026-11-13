@@ -1,4 +1,4 @@
-# Streamer oder Obdachlos? – LIVE (v1.2.0)
+# Streamer oder Obdachlos? – LIVE (v1.3.0)
 
 Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follows/Teilen/Likes füllen Max' **Spielgeld-Konto**. Hat nichts mit dem Geld aus den Videos zu tun. Sprachclips sind **KI-Stimmen (ElevenLabs)** – bitte im Live kennzeichnen ("KI-generierte Stimmen").
 
@@ -19,11 +19,11 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 - `http://localhost:3003/api/status` – Zähler und Verbindungsstatus.
 - `http://localhost:3003/overlay.html?debug` – Debug-Ansicht (Stimmen, Warteschlange, Log).
 - Test-Ereignisse im Browser: `/api/test?type=A&u=Name`, `type=B`, `gift&u=Name&gift=Rose&repeat=3`, `follow`, `share`, `like&count=1000`, `decision`, `rent`, `gameover`, `reset`, `konto&v=5000` (setzt das Konto, ohne Ziele abzubuchen), `event` (Doppel-Minute), `risk&v=80`.
-- `npm test` (51 automatische Tests; 264 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
+- `npm test` (58 automatische Tests; 471 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
 - Rot-Balken oben im Overlay = Overlay und Programm haben verschiedene Versionen → Browser-Quelle in OBS neu laden (Cache leeren), Programm neu starten.
 
 ## Spielregeln (alles in `config/` und im Steuer-Panel)
-- **Ziele** (`config/goals.json`, 20 Stück): von Kaffee (20 €) bis Villa, Endziel 2.000.000 €. Beim Erreichen wird der Preis **abgebucht**, das Rauswurf-Risiko ändert sich, es gibt die Kauf-Animation und einen Kauf-Satz. Das Endziel wird nie abgebucht. Das **Regal** zeigt Gekauftes farbig, Offenes als Silhouette, das nächste Ziel blinkt.
+- **Ziele** (`config/goals.json`, 25 Stück): von Kaffee (20 €) bis Villa, Endziel 2.000.000 €. Beim Erreichen wird der Preis **abgebucht**, das Rauswurf-Risiko ändert sich, es gibt die Kauf-Animation und einen Kauf-Satz. Das Endziel wird nie abgebucht. Das **Regal** zeigt Gekauftes farbig, Offenes als Silhouette, das nächste Ziel blinkt.
 - **Wunschliste:** alle 4 Entscheidungen (`wishEvery`) stimmt der Chat per A/B ab, welches von zwei offenen Zielen als Nächstes gekauft wird.
 - **Geld:** Folgen, Teilen, Rose, Diamanten und Likes (1 € je 10 Likes, `likeEuro`/`likePer`). Alle 1.000 Likes gibt es ein Glücks-Event. Zufällig alle 10 bis 15 Minuten läuft eine **Doppel-Minute** (alles zählt ×2).
 - **„So hilfst du“-Banner** zeigt rotierend Like, Folgen, Teilen, Rose und Geschenk. Die Werte kommen aus `config.json`.
@@ -31,6 +31,13 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 - **Abstimmung:** im Chat A oder B in jeder Schrift (auch in längeren Nachrichten), pro Person zählt die letzte Stimme. Stimmen in der Pause zählen für die nächste Abstimmung.
 - **Sprechen:** Max redet bei Ereignissen und zwischendurch (Aufforderungen alle 90–150 s, Tageszeit-Begrüßung, Live-Dauer, Konto-Meilensteine, Stille, **Tagesform** pro Live). `data/history.json` merkt sich gespielte Sätze, 12 Stunden lang kommt kein Satz doppelt, auch nach einem Neustart. **Ruhiger Modus** (Panel: „Ruhig“): Max spricht nur bei Ereignissen.
 - **KI-Stimme:** Das Overlay beschriftet die Sprechblase mit „KI-STIMME“. Bitte den Live in TikTok ebenfalls als KI-generiert kennzeichnen.
+
+## Mini-Spiele (Interaktion mit den Zuschauern)
+- **Like-Rush:** alle 8–12 Minuten: 120 Likes in 30 Sekunden = Bonus (500 €). Fortschrittsbalken im Banner.
+- **Kowalski-Alarm:** alle 12–18 Minuten in der Pause: Kowalski klopft, mindestens 5 verschiedene Zuschauer schreiben **A** (zählt nicht als Stimme). Geschafft: Risiko −8 %, Miete 5 Minuten später. Verpasst: Risiko +12 %.
+- **Glücksrad:** jede Rose (oder Geschenk ab 500 €), höchstens alle 90 Sekunden: +100 €, +250 €, +500 €, Jackpot +2.000 €, Risiko −10 %, 30 Sekunden Doppel-Minute oder Niete.
+- **Follow-Serie:** alle 5 neuen Follower gibt es einen Bonus (50 €).
+- Alles in `config/config.json` unter `mini` und `followStreak` einstellbar, im Panel einzeln ein- und ausschaltbar und per Knopf sofort startbar. Testlinks: `/api/test?type=rush`, `alarm`, `wheel`.
 
 ## Steuerung (Panel)
 - Im normalen Browserfenster (`http://localhost:3003/overlay.html`) erscheint am rechten Rand der Reiter **STEUERUNG**, wenn neben der Bühne Platz ist. Die eigene Seite ist `http://localhost:3003/panel.html`. Im OBS-Format 1080×1920 erscheint der Reiter nie (`?panel=1` erzwingt ihn, `?panel=0` blendet ihn immer aus).

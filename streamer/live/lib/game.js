@@ -22,9 +22,11 @@ class Game {
     this.likes = { count: 0, last: 0 }; this.viewers = 0; this.stats = { chat: 0, votes: 0, gifts: 0, follows: 0, shares: 0, joins: 0 };
     this.cool = {}; this.faceUntil = 0; this.face = "joy"; this.landlordUntil = 0; this.luck = null;
     this.history = o.history || (this.speaker.bank && this.speaker.bank.history) || null;
+    this.mini = null; this.followCount = 0; this.wheelAt = 0;
     this.thanks = []; this.thanksId = 0; this.buyFx = null; this.event = null; this.likeRest = 0; this.sinceWish = 0; this.wishNo = 0;
     const t0 = this.now();
     this.liveStart = t0; this.liveDone = {}; this.greeted = false; this.lastActivity = t0; this.ctaBag = []; this.lastCta = null;
+    const M = this.cfg.mini || {}; this.nextRushAt = t0 + ((M.rush && M.rush.firstSec) || 420) * 1000; this.nextAlarmAt = t0 + ((M.alarm && M.alarm.firstSec) || 600) * 1000;
     this.nextCtaAt = t0 + 60000; this.nextEventAt = t0 + ((this.cfg.miniEvent && this.cfg.miniEvent.firstSec) || 300) * 1000;
     this.mood = this.chooseMood();
     this.newRound(true);
@@ -109,7 +111,7 @@ class Game {
   win() {
     const t = this.now();
     this.over = { kind: "win", until: t + this.cfg.timing.gameOverSec * 1000, goals: this.bought.size, konto: this.konto };
-    this.phase = "gameover"; this.setFace("joy", 8000);
+    this.phase = "gameover"; this.setFace("joy", 8000); this.speaker.queue = []; this.speaker.say("max", "win", 100, 20000);
   }
 
   // ------------------------------------------------------------------ Zuschauer-Ereignisse
@@ -121,6 +123,7 @@ class Game {
   chat(userId, text) {
     this.stats.chat++;
     const v = parseVote(text);
+    if (v && this.mini && this.mini.kind === "alarm" && this.mini.state === "run") { this.alarmHit(userId); return; }     // A/B ablenken zaehlt nicht als Stimme
     if (v) { this.vote(userId, v); return; }
     const s = String(text || "").toLowerCase();
     if (/^(hi|hallo|hey|moin|servus|yo)\b/.test(s) && this.ready("kw_hallo", 25000)) this.speaker.say("max", "kw_hallo", 15, 6000);
@@ -160,6 +163,7 @@ class Game {
     if (after && (!before || before !== after) && this.donors[after].amount > 0 && Object.keys(this.donors).length > 1 && this.ready("topdonor", 8000)) this.speaker.say("max", "topdonor_new", 50, 10000);
     else this.speaker.say("max", cat, cat === "gift_huge" ? 45 : 35, 9000);
     if (cat === "gift_huge") this.setFace("shock", 3500);
+    if (isRose || amount >= 500) this.maybeWheel(name);
   }
   leader() { let id = null, m = -1; for (const k in this.donors) if (this.donors[k].amount > m) { m = this.donors[k].amount; id = k; } return id; }
   topDonors() { return Object.values(this.donors).sort((a, b) => b.amount - a.amount).slice(0, 3); }
@@ -167,6 +171,8 @@ class Game {
     if (this.over) return; this.stats.follows++; this.touch();
     const e = this.boost(this.cfg.values.follow);
     this.addMoney(e, "Follower " + showName(name || "")); this.addThanks("follow", name, "folgt jetzt", e);
+    const fs = this.cfg.followStreak; this.followCount++;
+    if (fs && fs.every > 0 && this.followCount % fs.every === 0) { this.addMoney(this.boost(fs.bonus), "Follow-Serie ×" + this.followCount); this.addThanks("follow", "FOLLOW-SERIE", this.followCount + " neue Follower", this.boost(fs.bonus)); this.speaker.say("max", "follow_streak", 42, 8000); }
     this.ticker.unshift({ name: showName(name || "Neu"), what: "Follow", amount: Math.round(e) }); this.ticker.length = Math.min(this.ticker.length, 5);
     if (this.ready("sayfollow", 7000)) this.speaker.say("max", "follow", 30, 6000);
   }
@@ -181,6 +187,7 @@ class Game {
     const step = this.cfg.likes.step;
     const prevTotal = this.likes.count;
     this.likes.count = total && total > prevTotal ? total : prevTotal + count;
+    if (this.mini && this.mini.kind === "rush" && this.mini.state === "run") { this.mini.count += Math.max(0, count || 0); if (this.mini.count >= this.mini.target) this.endRush(true); }
     // Geld je Like (config: likeEuro Euro je likePer Likes); der Rest wird mitgezaehlt, kein Eintrag im Kontoauszug
     const c = this.cfg, per = Math.max(1, c.likePer || 1);
     this.likeRest += Math.max(0, count || 0) * (c.likeEuro || 0) / per;
@@ -277,7 +284,7 @@ class Game {
       this.speaker.tick(); return;
     }
     if (t >= this.rent.nextAt) this.doRent();
-    if (this.phase === "pause" && t >= this.phaseEnd) this.startDecision();
+    if (this.phase === "pause" && t >= this.phaseEnd) { if (!(this.mini && this.mini.kind === "alarm")) this.startDecision(); }
     else if (this.phase === "announce" && t >= this.phaseEnd) { this.phase = "vote"; this.phaseEnd = this.voteEnd; }
     else if (this.phase === "vote") {
       const left = (this.voteEnd - t) / 1000, half = T.voteSec / 2;
@@ -292,7 +299,7 @@ class Game {
       if (!this.flags.last && left <= 5) { this.flags.last = true; this.speaker.say("max", "vote_last", 56, 4000); }
       if (t >= this.voteEnd) this.resolve();
     } else if (this.phase === "result" && t >= this.phaseEnd) { this.phase = "pause"; this.phaseEnd = t + T.pauseSec * 1000; this.decision = this.decision; }
-    this.maybeEvent(t);
+    this.maybeMini(t); this.maybeEvent(t);
     this.director(t);
     this.speaker.tick();
   }
@@ -344,11 +351,20 @@ class Game {
     }
     if (t - this.speakAt.idle > S.idleEverySec * 1000 * f) {
       this.speakAt.idle = t;
-      this.speaker.say("max", this.mood && this.rng() < 0.3 ? "mood_" + this.mood : "idle", 5, 3000);
+      const r = this.rng();
+      this.speaker.say("max", this.mood && r < 0.25 ? "mood_" + this.mood : this.bought.size > 0 && r < 0.4 ? "regal_hint" : "idle", 5, 3000);
     } else if (t - this.speakAt.pixel > S.pixelIdleEverySec * 1000 * f) { this.speakAt.pixel = t; this.speaker.say("pixel", this.rng() < 0.5 ? "idle" : "lag", 4, 3000); }
     else if (t - this.speakAt.kowalski > S.kowalskiIdleEverySec * 1000 * f) { this.speakAt.kowalski = t; this.speaker.say("kowalski", "idle", 4, 3000); this.landlordUntil = t + 6000; }
   }
 
+  miniSnap(t) {
+    const m = this.mini; if (!m) return null;
+    const o = { kind: m.kind, state: m.state };
+    if (m.kind === "rush") Object.assign(o, { count: m.count, target: m.target, seconds: Math.max(0, Math.ceil((m.endsAt - t) / 1000)), bonus: m.bonus });
+    else if (m.kind === "alarm") Object.assign(o, { count: m.count, target: m.need, seconds: Math.max(0, Math.ceil((m.endsAt - t) / 1000)) });
+    else Object.assign(o, { name: m.name, label: m.label, id: m.id, key: m.until });
+    return o;
+  }
   // Mini-Event "Doppel-Minute": Geld aus Geschenken, Folgen, Teilen und Likes zaehlt mehrfach
   startEvent(t = this.now()) {
     const c = this.cfg.miniEvent || {};
@@ -367,6 +383,67 @@ class Game {
         this.speaker.say("max", "event_end", 40, 8000);
       }
     } else if (c.enabled !== false && t >= this.nextEventAt && !this.over && this.phase !== "announce" && this.phase !== "vote") this.startEvent(t);
+  }
+
+  // ------------------------------------------------------------------ Mini-Spiele (Like-Rush, Kowalski-Alarm, Gluecksrad)
+  rnd(lo, hi) { return lo + this.rng() * (hi - lo); }
+  startRush(t = this.now()) {
+    const c = ((this.cfg.mini || {}).rush) || {};
+    if (this.mini || this.over) return false;
+    this.mini = { kind: "rush", state: "run", count: 0, target: c.target || 120, endsAt: t + (c.durSec || 30) * 1000, bonus: c.bonus || 500 };
+    this.speaker.say("max", "rush_start", 78, 8000); return true;
+  }
+  endRush(win) {
+    const m = this.mini; if (!m || m.kind !== "rush") return;
+    m.state = win ? "win" : "fail"; m.resultUntil = this.now() + 6000;
+    if (win) { this.addMoney(this.boost(m.bonus), "Like-Rush geschafft"); this.addThanks("gift", "LIKE-RUSH", "geschafft!", this.boost(m.bonus)); this.speaker.say("max", "rush_win", 76, 8000); this.setFace("joy", 4000); }
+    else this.speaker.say("max", "rush_fail", 60, 8000);
+    const c = ((this.cfg.mini || {}).rush) || {}; this.nextRushAt = this.now() + this.rnd(...(c.everySec || [480, 720])) * 1000;
+  }
+  startAlarm(t = this.now()) {
+    const c = ((this.cfg.mini || {}).alarm) || {};
+    if (this.mini || this.over || this.phase !== "pause") return false;
+    this.mini = { kind: "alarm", state: "run", users: new Set(), count: 0, need: c.need || 5, endsAt: t + (c.durSec || 25) * 1000, c };
+    this.landlordUntil = t + (c.durSec || 25) * 1000 + 3000; this.setFace("worry", 4000);
+    this.speaker.say("kowalski", "alarm_start", 85, 8000); this.speaker.say("max", "alarm_start", 84, 8000); return true;
+  }
+  alarmHit(userId) { const m = this.mini; if (!m || m.users.has(userId)) return; m.users.add(userId); m.count = m.users.size; this.touch(); if (m.count >= m.need) this.endAlarm(true); }
+  endAlarm(win) {
+    const m = this.mini; if (!m || m.kind !== "alarm") return; const c = m.c, t = this.now();
+    m.state = win ? "win" : "fail"; m.resultUntil = t + 6000;
+    if (win) { this.addRisk(c.riskWin == null ? -8 : c.riskWin); this.rent.nextAt += (c.postponeSec == null ? 300 : c.postponeSec) * 1000; this.speaker.say("max", "alarm_win", 80, 8000); this.setFace("joy", 4000); }
+    else { this.addRisk(c.riskFail == null ? 12 : c.riskFail); this.speaker.say("kowalski", "alarm_fail", 80, 8000); this.setFace("scream", 3000); }
+    this.nextAlarmAt = t + this.rnd(...(c.everySec || [720, 1080])) * 1000;
+  }
+  maybeWheel(name, force = false) {
+    const c = ((this.cfg.mini || {}).wheel) || {}, t = this.now();
+    if (!force && (c.enabled === false || t - this.wheelAt < (c.minGapSec || 90) * 1000)) return false;
+    if (this.over || (this.mini && this.mini.state === "run" && this.mini.kind !== "wheel")) return false;
+    this.wheelAt = t;
+    const OUT = [["cash100", 28, "+100 €"], ["cash250", 24, "+250 €"], ["cash500", 14, "+500 €"], ["jackpot", 3, "JACKPOT +2.000 €"], ["risk", 14, "RAUSWURF −10 %"], ["double", 10, "DOPPEL-MINUTE"], ["niete", 7, "NIETE"]];
+    let r = this.rng() * OUT.reduce((a, x) => a + x[1], 0), pick = OUT[0];
+    for (const o of OUT) { if (r < o[1]) { pick = o; break; } r -= o[1]; }
+    const id = pick[0], label = pick[2];
+    this.mini = { kind: "wheel", state: "win", name: showName(name || ""), label, id, until: t + 6500, resultUntil: t + 6500 };
+    this.speaker.say("max", "wheel_start", 83, 6000);
+    if (id.startsWith("cash")) { this.addMoney(this.boost(Number(id.slice(4))), "Glücksrad"); this.speaker.say("max", "wheel_win", 70, 9000); }
+    else if (id === "jackpot") { this.addMoney(this.boost(2000), "Glücksrad JACKPOT"); this.speaker.say("max", "wheel_jackpot", 72, 9000); this.setFace("shock", 4000); }
+    else if (id === "risk") { this.addRisk(-10); this.speaker.say("max", "wheel_risk", 70, 9000); }
+    else if (id === "double") { if (!this.event) { this.event = { endsAt: t + 30000, mult: (this.cfg.miniEvent && this.cfg.miniEvent.mult) || 2 }; } this.speaker.say("max", "wheel_double", 70, 9000); }
+    else this.speaker.say("max", "wheel_niete", 60, 9000);
+    return true;
+  }
+  maybeMini(t) {
+    const M = this.cfg.mini || {}, m = this.mini;
+    if (m) {
+      if (m.kind === "rush" && m.state === "run" && t >= m.endsAt) this.endRush(false);
+      else if (m.kind === "alarm" && m.state === "run" && t >= m.endsAt) this.endAlarm(false);
+      else if (m.state !== "run" && t >= m.resultUntil) this.mini = null;
+      return;
+    }
+    if (this.over || this.event) return;
+    if (M.alarm && M.alarm.enabled !== false && t >= this.nextAlarmAt && this.phase === "pause") this.startAlarm(t);
+    else if (M.rush && M.rush.enabled !== false && t >= this.nextRushAt && this.phase !== "gameover") this.startRush(t);
   }
 
   // ------------------------------------------------------------------ Steuer-Panel
@@ -399,7 +476,7 @@ class Game {
       buy: this.buyFx && t < this.buyFx.until ? this.buyFx : null,
       help: { enabled: this.cfg.helpPanel !== false, like: (this.cfg.likeEuro || 0) / Math.max(1, this.cfg.likePer || 1), likeEuro: this.cfg.likeEuro || 0, likePer: Math.max(1, this.cfg.likePer || 1), follow: this.cfg.values.follow, share: this.cfg.values.share, rose: this.cfg.values.rose, mult: this.event ? this.event.mult : 1 },
       event: this.event ? { endsAt: this.event.endsAt, seconds: Math.max(0, Math.ceil((this.event.endsAt - t) / 1000)), mult: this.event.mult } : null,
-      mood: this.mood, moodLabel: this.moodLabel(), thanks: this.thanks.slice(0, 3),
+      mood: this.mood, moodLabel: this.moodLabel(), thanks: this.thanks.slice(0, 3), mini: this.miniSnap(t),
       values: this.cfg.values, statement: this.statement.slice(0, 3),
       rent: { amount: this.rent.amount, seconds: Math.max(0, Math.ceil((this.rent.nextAt - t) / 1000)) },
       landlordAtDoor: t < this.landlordUntil || this.risk >= this.cfg.risk.doorAt || !!(sp && sp.who === "kowalski"),

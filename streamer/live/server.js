@@ -60,8 +60,11 @@ app.get("/api/test", localOnly, (req, res) => {
     case "reset": game.newRound(); break;
     case "konto": game.setKonto(Number(q.v || 0)); break;
     case "event": game.startEvent(); break;
+    case "rush": game.startRush(); break;
+    case "alarm": game.startAlarm(); break;
+    case "wheel": game.maybeWheel(u, true); break;
     case "risk": game.addRisk(Number(q.v || 0) - game.risk); break;
-    default: return res.status(400).json({ error: "type unbekannt", erlaubt: "A,B,chat,gift,follow,share,like,join,decision,rent,gameover,reset,konto,risk,event" });
+    default: return res.status(400).json({ error: "type unbekannt", erlaubt: "A,B,chat,gift,follow,share,like,join,decision,rent,gameover,reset,konto,risk,event,rush,alarm,wheel" });
   }
   broadcast(); res.json({ ok: true, type, votes: game.counts(), konto: game.konto, risk: game.risk });
 });

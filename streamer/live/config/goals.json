@@ -29,6 +29,13 @@
    "rauswurfDelta": -1
   },
   {
+   "id": "led",
+   "icon": "led",
+   "name": "LED-Lichtleiste",
+   "cost": 75,
+   "rauswurfDelta": -1
+  },
+  {
    "id": "kopfhoerer",
    "icon": "kopfhoerer",
    "name": "Kopfhörer",
@@ -50,11 +57,25 @@
    "rauswurfDelta": -2
   },
   {
+   "id": "maus",
+   "icon": "maus",
+   "name": "Gaming-Maus",
+   "cost": 200,
+   "rauswurfDelta": -2
+  },
+  {
    "id": "tastatur",
    "icon": "tastatur",
    "name": "Gaming-Tastatur",
    "cost": 300,
    "rauswurfDelta": -3
+  },
+  {
+   "id": "pflanze",
+   "icon": "pflanze",
+   "name": "Zimmerpflanze",
+   "cost": 400,
+   "rauswurfDelta": -2
   },
   {
    "id": "monitor",
@@ -78,6 +99,13 @@
    "rauswurfDelta": -5
   },
   {
+   "id": "sofa",
+   "icon": "sofa",
+   "name": "Gemütliches Sofa",
+   "cost": 1100,
+   "rauswurfDelta": -4
+  },
+  {
    "id": "stuhl",
    "icon": "stuhl",
    "name": "Gaming-Stuhl",
@@ -89,6 +117,13 @@
    "icon": "kamera",
    "name": "Kamera",
    "cost": 2500,
+   "rauswurfDelta": -5
+  },
+  {
+   "id": "drohne",
+   "icon": "drohne",
+   "name": "Kamera-Drohne",
+   "cost": 5000,
    "rauswurfDelta": -5
   },
   {

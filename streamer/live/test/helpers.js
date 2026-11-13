@@ -13,7 +13,7 @@ function seeded(seed = 7) { let s = seed; return () => { s = (s * 1664525 + 1013
 function make(over = {}) {
   const clock = { t: 1000000 };
   const now = () => clock.t;
-  const cfg = JSON.parse(JSON.stringify(config)); cfg.miniEvent.enabled = false; cfg.idleMode = "aus"; Object.assign(cfg, over.cfg || {});
+  const cfg = JSON.parse(JSON.stringify(config)); cfg.miniEvent.enabled = false; for (const k of Object.keys(cfg.mini)) cfg.mini[k].enabled = false; cfg.idleMode = "aus"; Object.assign(cfg, over.cfg || {});
   const clips = over.clips || JSON.parse(fs.readFileSync(path.join(__dirname, "../public/audio/lines.json"), "utf8")).clips;
   const rng = over.rng || seeded();
   const history = over.history === undefined ? new History(null, now) : over.history;

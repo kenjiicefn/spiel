@@ -2166,6 +2166,1638 @@
    "text": "Mein eigenes Studio! Ich fasse es nicht.",
    "dur": 2.81,
    "quelle": "soundquellen"
+  },
+  {
+   "file": "r3_max_event_start_000.mp3",
+   "who": "max",
+   "cat": "event_start",
+   "text": "Doppel-Minute! Alles, was ihr jetzt gebt, zählt doppelt!",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_event_start_001.mp3",
+   "who": "max",
+   "cat": "event_start",
+   "text": "Achtung, jetzt zählt alles doppelt. Eine Minute lang!",
+   "dur": 3.84,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_event_start_002.mp3",
+   "who": "max",
+   "cat": "event_start",
+   "text": "Doppelte Ausbeute! Likes, Folgen, Geschenke, haut rein!",
+   "dur": 4.24,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rush_start_003.mp3",
+   "who": "max",
+   "cat": "rush_start",
+   "text": "Like-Rush! Hundertzwanzig Likes in dreißig Sekunden. Schafft ihr das?",
+   "dur": 4.56,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rush_start_004.mp3",
+   "who": "max",
+   "cat": "rush_start",
+   "text": "Los, tippt auf den Bildschirm! Ich brauche jetzt ganz viele Likes!",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rush_start_005.mp3",
+   "who": "max",
+   "cat": "rush_start",
+   "text": "Achtung, Like-Rush! Alle Finger auf den Bildschirm, Gas!",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rush_win_006.mp3",
+   "who": "max",
+   "cat": "rush_win",
+   "text": "Geschafft! Ihr seid verrückt, das gibt einen fetten Bonus!",
+   "dur": 4.16,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rush_win_007.mp3",
+   "who": "max",
+   "cat": "rush_win",
+   "text": "Like-Rush gewonnen! Ihr seid die Besten, wirklich!",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rush_win_008.mp3",
+   "who": "max",
+   "cat": "rush_win",
+   "text": "Boah, das ging schnell! Danke, Bonus gesichert!",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rush_fail_009.mp3",
+   "who": "max",
+   "cat": "rush_fail",
+   "text": "Knapp daneben. Beim nächsten Mal schaffen wir das!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rush_fail_010.mp3",
+   "who": "max",
+   "cat": "rush_fail",
+   "text": "Ach Mann, ein paar Likes haben gefehlt. Nächstes Mal!",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_alarm_start_011.mp3",
+   "who": "max",
+   "cat": "alarm_start",
+   "text": "Oh nein, sie klopft schon wieder! Schreibt A, lenkt sie ab!",
+   "dur": 4.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_alarm_start_012.mp3",
+   "who": "max",
+   "cat": "alarm_start",
+   "text": "Kowalski steht vor der Tür! Schreibt A, ich brauche Ablenkung!",
+   "dur": 4.32,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_alarm_start_013.mp3",
+   "who": "max",
+   "cat": "alarm_start",
+   "text": "Psst, Alarm! Schreibt schnell A, dann geht sie wieder!",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_kowalski_alarm_start_014.mp3",
+   "who": "kowalski",
+   "cat": "alarm_start",
+   "text": "Herr Berger! Aufmachen! Ich weiß, dass Sie da sind!",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_kowalski_alarm_start_015.mp3",
+   "who": "kowalski",
+   "cat": "alarm_start",
+   "text": "Herr Berger! Es ist wichtig, machen Sie die Tür auf!",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_kowalski_alarm_start_016.mp3",
+   "who": "kowalski",
+   "cat": "alarm_start",
+   "text": "Ich höre Sie atmen, Herr Berger. Aufmachen!",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_alarm_win_017.mp3",
+   "who": "max",
+   "cat": "alarm_win",
+   "text": "Puh, sie ist weg! Danke, ihr habt mich gerettet!",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_alarm_win_018.mp3",
+   "who": "max",
+   "cat": "alarm_win",
+   "text": "Das hat geklappt! Kowalski ist abgelenkt, ihr seid Legenden!",
+   "dur": 4.32,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_alarm_win_019.mp3",
+   "who": "max",
+   "cat": "alarm_win",
+   "text": "Geschafft! Sie schimpft im Treppenhaus. Danke, Chat!",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_kowalski_alarm_fail_020.mp3",
+   "who": "kowalski",
+   "cat": "alarm_fail",
+   "text": "Zu spät, Herr Berger! Jetzt reden wir über Ihre Miete!",
+   "dur": 3.84,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_kowalski_alarm_fail_021.mp3",
+   "who": "kowalski",
+   "cat": "alarm_fail",
+   "text": "Ich habe genug gehört. Das gibt Ärger, Herr Berger!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_kowalski_alarm_fail_022.mp3",
+   "who": "kowalski",
+   "cat": "alarm_fail",
+   "text": "Mit mir spielt man nicht, Herr Berger. Aufmachen, sofort!",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_start_023.mp3",
+   "who": "max",
+   "cat": "wheel_start",
+   "text": "Das Glücksrad dreht sich! Drückt die Daumen!",
+   "dur": 2.88,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_start_024.mp3",
+   "who": "max",
+   "cat": "wheel_start",
+   "text": "Danke fürs Geschenk! Glücksrad, bitte nicht Niete!",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_start_025.mp3",
+   "who": "max",
+   "cat": "wheel_start",
+   "text": "Rad dreht! Ich hoffe auf den Jackpot!",
+   "dur": 2.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_win_026.mp3",
+   "who": "max",
+   "cat": "wheel_win",
+   "text": "Gewonnen! Danke, Glücksrad, so gefällt mir das!",
+   "dur": 3.6,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_win_027.mp3",
+   "who": "max",
+   "cat": "wheel_win",
+   "text": "Ja! Das Rad meint es heute gut mit mir!",
+   "dur": 2.88,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_win_028.mp3",
+   "who": "max",
+   "cat": "wheel_win",
+   "text": "Mehr Geld auf dem Konto! Danke, Rad, danke, Chat!",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_jackpot_029.mp3",
+   "who": "max",
+   "cat": "wheel_jackpot",
+   "text": "Jackpot! Zweitausend! Ich glaube, ich träume!",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_jackpot_030.mp3",
+   "who": "max",
+   "cat": "wheel_jackpot",
+   "text": "Das ist der Jackpot! Ich raste gleich aus!",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_risk_031.mp3",
+   "who": "max",
+   "cat": "wheel_risk",
+   "text": "Das Risiko sinkt! Kowalski bleibt noch ein bisschen draußen!",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_risk_032.mp3",
+   "who": "max",
+   "cat": "wheel_risk",
+   "text": "Glück gehabt, der Rauswurf rückt weiter weg!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_double_033.mp3",
+   "who": "max",
+   "cat": "wheel_double",
+   "text": "Doppel-Minute vom Rad! Jetzt zählt alles doppelt!",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_double_034.mp3",
+   "who": "max",
+   "cat": "wheel_double",
+   "text": "Das Rad schenkt uns eine Doppel-Minute! Haut rein!",
+   "dur": 3.12,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_niete_035.mp3",
+   "who": "max",
+   "cat": "wheel_niete",
+   "text": "Niete. Aber danke für das Geschenk, wirklich!",
+   "dur": 3.6,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_niete_036.mp3",
+   "who": "max",
+   "cat": "wheel_niete",
+   "text": "Oh nein, eine Niete. Beim nächsten Mal klappt es!",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wheel_niete_037.mp3",
+   "who": "max",
+   "cat": "wheel_niete",
+   "text": "Nichts gewonnen, aber ich liebe euch trotzdem!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_streak_038.mp3",
+   "who": "max",
+   "cat": "follow_streak",
+   "text": "Eine ganze Serie neuer Follower! Das gibt einen Extra-Bonus!",
+   "dur": 4.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_streak_039.mp3",
+   "who": "max",
+   "cat": "follow_streak",
+   "text": "Fünf neue Follower in kurzer Zeit! Ihr rockt das hier!",
+   "dur": 3.84,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_streak_040.mp3",
+   "who": "max",
+   "cat": "follow_streak",
+   "text": "Die Follow-Serie läuft! Bonus für alle, danke!",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_energy_041.mp3",
+   "who": "max",
+   "cat": "buy_energy",
+   "text": "Energy-Drinks! Jetzt kann ich die ganze Nacht streamen.",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_led_042.mp3",
+   "who": "max",
+   "cat": "buy_led",
+   "text": "LED-Leiste! Jetzt sieht mein Zimmer endlich nach Streamer aus.",
+   "dur": 4.24,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_maus_043.mp3",
+   "who": "max",
+   "cat": "buy_maus",
+   "text": "Eine Gaming-Maus! Endlich ein Klick, der sich lohnt.",
+   "dur": 3.6,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_pflanze_044.mp3",
+   "who": "max",
+   "cat": "buy_pflanze",
+   "text": "Eine Pflanze! Jetzt ist hier wenigstens etwas Lebendiges.",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_sofa_045.mp3",
+   "who": "max",
+   "cat": "buy_sofa",
+   "text": "Ein Sofa! Mein Rücken sagt danke, euch allen!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_drohne_046.mp3",
+   "who": "max",
+   "cat": "buy_drohne",
+   "text": "Eine Drohne! Gleich fliegt sie durch mein winziges Zimmer.",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_auto_047.mp3",
+   "who": "max",
+   "cat": "buy_auto",
+   "text": "Ein eigenes Auto! Jetzt muss ich nur noch den Führerschein machen.",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_wohnung_048.mp3",
+   "who": "max",
+   "cat": "buy_wohnung",
+   "text": "Eine eigene Wohnung! Kowalski kann mir nichts mehr sagen!",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_sportwagen_049.mp3",
+   "who": "max",
+   "cat": "buy_sportwagen",
+   "text": "Ein Sportwagen! Ich glaube, ich muss mich erst mal setzen.",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_buy_villa_050.mp3",
+   "who": "max",
+   "cat": "buy_villa",
+   "text": "Eine Villa mit Pool! Aus dem Zimmer in die Villa, unfassbar!",
+   "dur": 4.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_win_051.mp3",
+   "who": "max",
+   "cat": "win",
+   "text": "Geschafft! Multimillionär! Ihr habt mich zum Streamer gemacht!",
+   "dur": 4.16,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_win_052.mp3",
+   "who": "max",
+   "cat": "win",
+   "text": "Das Endziel ist erreicht! Danke an jeden Einzelnen von euch!",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_053.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Habt ihr gesehen, wie viel wir schon gekauft haben? Das Regal füllt sich!",
+   "dur": 4.4,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_054.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Wer wünscht sich als Nächstes was für mein Zimmer? Es gibt ein Regal dafür!",
+   "dur": 3.84,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_055.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Mein Zimmer wird jeden Tag ein bisschen besser. Danke euch dafür.",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_056.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Es ist gar nicht so einfach, hier gleichzeitig zu reden und zu überleben.",
+   "dur": 4.24,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_057.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Ich verspreche, ich esse gleich was. Erst die Entscheidung.",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_058.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Wer sich traut, schreibt jetzt mal A. Nur zum Testen, ob ihr wach seid!",
+   "dur": 4.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_059.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Tippt ruhig auf den Bildschirm. Likes sind wie Applaus für mich.",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_060.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Kowalski kann nichts dafür, sie macht nur ihren Job. Fast immer.",
+   "dur": 4.32,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_061.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Ich schwöre, mein Laptop war früher schneller.",
+   "dur": 2.88,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_062.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Ein Geschenk, und der Tag ist gerettet. Kleine Erinnerung am Rande.",
+   "dur": 4.64,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_063.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Ich fühle mich gerade wie in einer Spielshow, nur ohne Showmaster.",
+   "dur": 4.16,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_064.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Euer Name steht bei den Top-Spendern. Das ist eine Ehre, wirklich!",
+   "dur": 4.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_065.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Mein größter Traum? Ein Zimmer, in dem kein Kabel auf dem Boden liegt.",
+   "dur": 4.64,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_066.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Wenn ihr wüsstet, wie warm es bei mir im Zimmer ist. Danke, Heizung!",
+   "dur": 4.64,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_067.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Gleich wird wieder entschieden. Ich habe ein gutes Gefühl. Oder doch nicht.",
+   "dur": 4.88,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_068.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Manchmal rede ich zu viel. Fällt euch das auch auf?",
+   "dur": 3.36,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_069.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Ich lese eure Stimmen mit, auch wenn ich nichts dazu sage.",
+   "dur": 3.44,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_070.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Wer hat Hunger? Ich! Aber Streamen geht vor.",
+   "dur": 3.44,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_071.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Ein bisschen Glück kann ich heute gut gebrauchen.",
+   "dur": 2.72,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_idle_072.mp3",
+   "who": "max",
+   "cat": "idle",
+   "text": "Bleibt dran, es wird gleich noch wilder!",
+   "dur": 2.64,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_073.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Hey, willkommen! Du bist genau zur richtigen Zeit da!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_074.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Neu hier? Dann bleib kurz, gleich gibt es eine Abstimmung!",
+   "dur": 3.44,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_075.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Willkommen im Chaos, wir haben dir einen Platz freigehalten!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_076.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Hallo! Hier gibt es A, B und ganz viel Spielgeld!",
+   "dur": 4.4,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_077.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Servus, schön, dass du reinschaust! Mach es dir bequem!",
+   "dur": 3.36,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_078.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Da kommt noch jemand! Willkommen in meiner Bude!",
+   "dur": 2.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_079.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Hey, du! Willkommen! Schreib einfach A oder B mit.",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_080.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Willkommen! Schön, dass du da bist. Bleib gern dabei!",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_081.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Hallo, hallo! Setz dich, die nächste Entscheidung kommt gleich!",
+   "dur": 3.6,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_join_082.mp3",
+   "who": "max",
+   "cat": "join",
+   "text": "Ein neues Gesicht! Willkommen, ich freue mich echt!",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_083.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Danke fürs Folgen! Das bedeutet mir echt viel.",
+   "dur": 2.88,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_084.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Ein neuer Follower! Ich freue mich wie ein Schneekönig!",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_085.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Danke, dass du dabei bist! Willkommen in der Familie!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_086.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Follow bei mir angekommen! Danke dir, bleib dran!",
+   "dur": 3.36,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_087.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Noch einer! Ich werde noch richtig berühmt hier.",
+   "dur": 3.12,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_088.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Danke fürs Folgen! Dein Name ist jetzt in meinem Herzen.",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_089.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Wow, ein Follow! Das Konto freut sich, ich auch!",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_follow_090.mp3",
+   "who": "max",
+   "cat": "follow",
+   "text": "Danke, danke! Jeder Follower ist ein kleiner Sieg!",
+   "dur": 3.84,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rose_091.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Eine Rose! Hundert Euro Spielgeld, danke dir!",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rose_092.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Danke für die Rose! Ich werde richtig verlegen.",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rose_093.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Rosenregen heute! Du bist ein Schatz, danke!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rose_094.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Eine Rose, wie nett! Dafür gibt es ein dickes Danke!",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rose_095.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Rose angekommen! Du machst mir den Abend schöner.",
+   "dur": 3.04,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rose_096.mp3",
+   "who": "max",
+   "cat": "rose",
+   "text": "Danke für die Rose! Ich stelle sie ins Regal. Also gedanklich.",
+   "dur": 4.24,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_small_097.mp3",
+   "who": "max",
+   "cat": "gift_small",
+   "text": "Danke für das Geschenk! Das hat mich echt überrascht!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_small_098.mp3",
+   "who": "max",
+   "cat": "gift_small",
+   "text": "Ein Geschenk für mich? Das ist so nett, danke!",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_small_099.mp3",
+   "who": "max",
+   "cat": "gift_small",
+   "text": "Oh, ein Geschenk! Du bist mein neuer Lieblingsmensch!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_small_100.mp3",
+   "who": "max",
+   "cat": "gift_small",
+   "text": "Danke dir! Jedes Geschenk bringt mich ein Stück weiter.",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_big_101.mp3",
+   "who": "max",
+   "cat": "gift_big",
+   "text": "Wow, so ein großes Geschenk! Ich bin sprachlos, ehrlich!",
+   "dur": 4.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_big_102.mp3",
+   "who": "max",
+   "cat": "gift_big",
+   "text": "Das ist ein richtig fettes Geschenk! Danke, du Held!",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_big_103.mp3",
+   "who": "max",
+   "cat": "gift_big",
+   "text": "Boah, danke! Das bringt mich echt voran!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_huge_104.mp3",
+   "who": "max",
+   "cat": "gift_huge",
+   "text": "Das ist ein Riesengeschenk! Ich muss mich festhalten!",
+   "dur": 3.36,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_huge_105.mp3",
+   "who": "max",
+   "cat": "gift_huge",
+   "text": "Unglaublich! So viel Spielgeld auf einmal, danke!",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_gift_huge_106.mp3",
+   "who": "max",
+   "cat": "gift_huge",
+   "text": "Ich glaube, mein Konto explodiert gleich! Danke dir!",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_vote_first_107.mp3",
+   "who": "max",
+   "cat": "vote_first",
+   "text": "Die erste Stimme ist drin! Wer macht mit?",
+   "dur": 2.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_vote_last_108.mp3",
+   "who": "max",
+   "cat": "vote_last",
+   "text": "Letzte Sekunden! Jetzt oder nie, schreibt A oder B!",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_vote_close_109.mp3",
+   "who": "max",
+   "cat": "vote_close",
+   "text": "Das wird eng! Jede einzelne Stimme zählt jetzt!",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_vote_low_110.mp3",
+   "who": "max",
+   "cat": "vote_low",
+   "text": "Wo seid ihr denn alle? Schreibt A oder B, bitte!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_vote_clear_111.mp3",
+   "who": "max",
+   "cat": "vote_clear",
+   "text": "Das sieht eindeutig aus. Aber noch ist alles möglich!",
+   "dur": 3.84,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_like_112.mp3",
+   "who": "max",
+   "cat": "cta_like",
+   "text": "Tippt auf den Bildschirm! Likes bringen mir Geld.",
+   "dur": 3.04,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_like_113.mp3",
+   "who": "max",
+   "cat": "cta_like",
+   "text": "Ein Like pro Finger, tippt los! Danke euch!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_like_114.mp3",
+   "who": "max",
+   "cat": "cta_like",
+   "text": "Likes! Ich will tausend Likes für das Glücks-Event!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_follow_115.mp3",
+   "who": "max",
+   "cat": "cta_follow",
+   "text": "Wer noch nicht folgt, jetzt wäre ein guter Zeitpunkt!",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_follow_116.mp3",
+   "who": "max",
+   "cat": "cta_follow",
+   "text": "Folgen kostet nichts, hilft aber ungemein. Danke dafür!",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_follow_117.mp3",
+   "who": "max",
+   "cat": "cta_follow",
+   "text": "Drückt auf Folgen, dann seid ihr offiziell Teil der Crew!",
+   "dur": 3.44,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_share_118.mp3",
+   "who": "max",
+   "cat": "cta_share",
+   "text": "Teilt den Live mit euren Freunden, dann sind wir mehr!",
+   "dur": 3.12,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_share_119.mp3",
+   "who": "max",
+   "cat": "cta_share",
+   "text": "Schickt den Live an jemanden, der Spaß haben will!",
+   "dur": 2.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_share_120.mp3",
+   "who": "max",
+   "cat": "cta_share",
+   "text": "Teilen bringt Spielgeld und neue Zuschauer. Danke!",
+   "dur": 3.6,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_gift_121.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Auch ein kleines Geschenk zählt, ihr Lieben!",
+   "dur": 2.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_gift_122.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Ein Geschenk bringt Geld, ein Danke-Streifen und Ruhm!",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_gift_123.mp3",
+   "who": "max",
+   "cat": "cta_gift",
+   "text": "Jedes Geschenk hilft mir weiter, wirklich jedes!",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_vote_124.mp3",
+   "who": "max",
+   "cat": "cta_vote",
+   "text": "Gleich kommt die nächste Abstimmung. Bereit?",
+   "dur": 2.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_vote_125.mp3",
+   "who": "max",
+   "cat": "cta_vote",
+   "text": "Stimmt ab, wenn es losgeht. Jede Stimme zählt!",
+   "dur": 3.52,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_cta_vote_126.mp3",
+   "who": "max",
+   "cat": "cta_vote",
+   "text": "Ihr entscheidet, nicht ich. Schreibt A oder B!",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_quiet_127.mp3",
+   "who": "max",
+   "cat": "quiet",
+   "text": "Hallo? Ist da noch jemand? Ich fühle mich ein bisschen einsam.",
+   "dur": 4.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_quiet_128.mp3",
+   "who": "max",
+   "cat": "quiet",
+   "text": "So still hier. Schreibt mir irgendwas, bitte!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_quiet_129.mp3",
+   "who": "max",
+   "cat": "quiet",
+   "text": "Ich höre nur Grillen. Wo seid ihr alle?",
+   "dur": 2.72,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_quiet_130.mp3",
+   "who": "max",
+   "cat": "quiet",
+   "text": "Ein kleines Hallo im Chat würde mir gerade guttun.",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_topdonor_new_131.mp3",
+   "who": "max",
+   "cat": "topdonor_new",
+   "text": "Neuer Spitzenreiter bei den Top-Spendern! Respekt!",
+   "dur": 3.6,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_topdonor_new_132.mp3",
+   "who": "max",
+   "cat": "topdonor_new",
+   "text": "Wow, du hast dir den ersten Platz geholt! Stark!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_topdonor_new_133.mp3",
+   "who": "max",
+   "cat": "topdonor_new",
+   "text": "Platz eins wechselt! Ihr seid wirklich großzügig!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_outcome_good_134.mp3",
+   "who": "max",
+   "cat": "outcome_good",
+   "text": "Das war ein Volltreffer! Ihr habt den richtigen Riecher!",
+   "dur": 3.6,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_outcome_good_135.mp3",
+   "who": "max",
+   "cat": "outcome_good",
+   "text": "Läuft! Genau so wollte ich das haben!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_outcome_good_136.mp3",
+   "who": "max",
+   "cat": "outcome_good",
+   "text": "Der Plan ging auf, danke fürs Vertrauen!",
+   "dur": 2.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_outcome_bad_137.mp3",
+   "who": "max",
+   "cat": "outcome_bad",
+   "text": "Das ging schief. Aber so lernt man eben.",
+   "dur": 3.12,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_outcome_bad_138.mp3",
+   "who": "max",
+   "cat": "outcome_bad",
+   "text": "Pech gehabt. Ich blicke trotzdem nach vorn!",
+   "dur": 2.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_outcome_bad_139.mp3",
+   "who": "max",
+   "cat": "outcome_bad",
+   "text": "Autsch. Das tat weh, aber wir stehen wieder auf!",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_kw_hallo_140.mp3",
+   "who": "max",
+   "cat": "kw_hallo",
+   "text": "Hey, du! Danke für den Gruß!",
+   "dur": 2.16,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_kw_liebe_141.mp3",
+   "who": "max",
+   "cat": "kw_liebe",
+   "text": "Ich liebe euch auch, versprochen!",
+   "dur": 2.24,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_kw_liebe_142.mp3",
+   "who": "max",
+   "cat": "kw_liebe",
+   "text": "So viel Liebe im Chat, ich werde rot!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_kw_frage_143.mp3",
+   "who": "max",
+   "cat": "kw_frage",
+   "text": "Gute Frage! Ich denke später drüber nach.",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_kw_frage_144.mp3",
+   "who": "max",
+   "cat": "kw_frage",
+   "text": "Fragen im Chat? Ich lese sie alle!",
+   "dur": 2.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_gut_145.mp3",
+   "who": "max",
+   "cat": "mood_gut",
+   "text": "Heute bin ich richtig gut drauf! Ihr merkt es sicher.",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_gut_146.mp3",
+   "who": "max",
+   "cat": "mood_gut",
+   "text": "Ich fühle mich großartig, was haben wir noch vor?",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_gut_147.mp3",
+   "who": "max",
+   "cat": "mood_gut",
+   "text": "Bester Laune! Haut raus, was ihr habt!",
+   "dur": 2.64,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_muede_148.mp3",
+   "who": "max",
+   "cat": "mood_muede",
+   "text": "Ich bin heute ein bisschen müde. Kaffee wäre toll.",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_muede_149.mp3",
+   "who": "max",
+   "cat": "mood_muede",
+   "text": "Meine Augen fallen gleich zu. Haltet mich wach!",
+   "dur": 3.12,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_muede_150.mp3",
+   "who": "max",
+   "cat": "mood_muede",
+   "text": "Müde, aber glücklich. Danke, dass ihr da seid.",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_hungrig_151.mp3",
+   "who": "max",
+   "cat": "mood_hungrig",
+   "text": "Mein Magen knurrt lauter als das Mikrofon.",
+   "dur": 2.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_hungrig_152.mp3",
+   "who": "max",
+   "cat": "mood_hungrig",
+   "text": "Ich habe so einen Hunger. Pizza wäre jetzt perfekt.",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_hungrig_153.mp3",
+   "who": "max",
+   "cat": "mood_hungrig",
+   "text": "Wenn jemand Pizza schickt, nehme ich sie sofort!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_nervoes_154.mp3",
+   "who": "max",
+   "cat": "mood_nervoes",
+   "text": "Ich bin heute total nervös. Zittert mein Mikro auch?",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_nervoes_155.mp3",
+   "who": "max",
+   "cat": "mood_nervoes",
+   "text": "Mein Herz schlägt wie verrückt. Kommt, entscheidet für mich!",
+   "dur": 3.92,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_mood_nervoes_156.mp3",
+   "who": "max",
+   "cat": "mood_nervoes",
+   "text": "Nervös, nervös, nervös. Atmen, Max, atmen.",
+   "dur": 5.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_greet_morning_157.mp3",
+   "who": "max",
+   "cat": "greet_morning",
+   "text": "Guten Morgen, ihr Frühaufsteher! Kaffee bereit?",
+   "dur": 2.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_greet_morning_158.mp3",
+   "who": "max",
+   "cat": "greet_morning",
+   "text": "Guten Morgen! Wir starten den Tag mit Spielgeld!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_greet_day_159.mp3",
+   "who": "max",
+   "cat": "greet_day",
+   "text": "Hallo am Tag! Heute wird entschieden!",
+   "dur": 2.72,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_greet_day_160.mp3",
+   "who": "max",
+   "cat": "greet_day",
+   "text": "Schön, dass ihr mittags dabei seid!",
+   "dur": 2.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_greet_evening_161.mp3",
+   "who": "max",
+   "cat": "greet_evening",
+   "text": "Guten Abend! Die beste Zeit für einen Live!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_greet_evening_162.mp3",
+   "who": "max",
+   "cat": "greet_evening",
+   "text": "Abend, ihr Nachteulen! Ich freue mich auf euch!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_greet_night_163.mp3",
+   "who": "max",
+   "cat": "greet_night",
+   "text": "Mitten in der Nacht! Ihr seid meine Helden!",
+   "dur": 2.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_greet_night_164.mp3",
+   "who": "max",
+   "cat": "greet_night",
+   "text": "Ihr seid auch noch wach? Dann entscheiden wir weiter!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_live_30_165.mp3",
+   "who": "max",
+   "cat": "live_30",
+   "text": "Eine halbe Stunde schon! Die Zeit rennt!",
+   "dur": 2.96,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_live_60_166.mp3",
+   "who": "max",
+   "cat": "live_60",
+   "text": "Eine Stunde Live! Danke, dass ihr so lange bleibt!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_live_120_167.mp3",
+   "who": "max",
+   "cat": "live_120",
+   "text": "Zwei Stunden! Ihr seid einfach unglaublich, danke!",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_milestone_100_168.mp3",
+   "who": "max",
+   "cat": "milestone_100",
+   "text": "Hundert Euro Spielgeld! Der Anfang ist gemacht!",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_milestone_100_169.mp3",
+   "who": "max",
+   "cat": "milestone_100",
+   "text": "Erste hundert geschafft! Weiter geht's!",
+   "dur": 2.64,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_milestone_1000_170.mp3",
+   "who": "max",
+   "cat": "milestone_1000",
+   "text": "Tausend! Das fühlt sich schon nach was an.",
+   "dur": 2.72,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_milestone_10000_171.mp3",
+   "who": "max",
+   "cat": "milestone_10000",
+   "text": "Zehntausend! Ich komme aus dem Staunen nicht heraus.",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_milestone_100000_172.mp3",
+   "who": "max",
+   "cat": "milestone_100000",
+   "text": "Hunderttausend Spielgeld! Das ist ein Wahnsinn, Leute!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_milestone_1000000_173.mp3",
+   "who": "max",
+   "cat": "milestone_1000000",
+   "text": "Eine Million! Ich werde verrückt, das ist krass!",
+   "dur": 3.84,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_decision_start_174.mp3",
+   "who": "max",
+   "cat": "decision_start",
+   "text": "Neue Entscheidung! Seid ihr bereit für den Plan?",
+   "dur": 2.8,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_decision_start_175.mp3",
+   "who": "max",
+   "cat": "decision_start",
+   "text": "Okay, jetzt wird es ernst. Ihr entscheidet für mich!",
+   "dur": 3.76,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_decision_start_176.mp3",
+   "who": "max",
+   "cat": "decision_start",
+   "text": "Los geht's! A oder B? Ihr habt die Macht!",
+   "dur": 3.68,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_decision_half_177.mp3",
+   "who": "max",
+   "cat": "decision_half",
+   "text": "Die Hälfte ist rum. Noch ist alles offen!",
+   "dur": 2.88,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_decision_end_178.mp3",
+   "who": "max",
+   "cat": "decision_end",
+   "text": "Zeit ist um! Ich schaue mir das Ergebnis an.",
+   "dur": 2.88,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_decision_end_179.mp3",
+   "who": "max",
+   "cat": "decision_end",
+   "text": "Das war's, die Stimmen sind gezählt!",
+   "dur": 2.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_result_a_180.mp3",
+   "who": "max",
+   "cat": "result_a",
+   "text": "A hat gewonnen! Mal sehen, wohin uns das führt!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_result_a_181.mp3",
+   "who": "max",
+   "cat": "result_a",
+   "text": "Option A! Ich vertraue euch einfach.",
+   "dur": 2.64,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_result_b_182.mp3",
+   "who": "max",
+   "cat": "result_b",
+   "text": "B ist durch! Das war eine mutige Wahl.",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_result_b_183.mp3",
+   "who": "max",
+   "cat": "result_b",
+   "text": "Option B hat das Rennen gemacht, hui!",
+   "dur": 2.72,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wish_start_184.mp3",
+   "who": "max",
+   "cat": "wish_start",
+   "text": "Wunschlisten-Zeit! Was soll ich mir als Nächstes kaufen?",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wish_start_185.mp3",
+   "who": "max",
+   "cat": "wish_start",
+   "text": "Ihr entscheidet, was in mein Zimmer kommt!",
+   "dur": 2.4,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wish_result_186.mp3",
+   "who": "max",
+   "cat": "wish_result",
+   "text": "Das wird gekauft! Gute Wahl, ihr Lieben!",
+   "dur": 2.88,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_wish_result_187.mp3",
+   "who": "max",
+   "cat": "wish_result",
+   "text": "Wunsch erfüllt, sobald das Geld reicht!",
+   "dur": 2.72,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_regal_hint_188.mp3",
+   "who": "max",
+   "cat": "regal_hint",
+   "text": "Seht euch mein Regal an, da ist schon einiges drin!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_regal_hint_189.mp3",
+   "who": "max",
+   "cat": "regal_hint",
+   "text": "Das nächste Teil im Regal blinkt! Das will ich haben!",
+   "dur": 3.36,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_regal_hint_190.mp3",
+   "who": "max",
+   "cat": "regal_hint",
+   "text": "Mein Regal füllt sich langsam. Ich liebe es!",
+   "dur": 3.28,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_like_milestone_191.mp3",
+   "who": "max",
+   "cat": "like_milestone",
+   "text": "Tausend Likes! Das Glücks-Event ist da, danke!",
+   "dur": 3.44,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_like_milestone_192.mp3",
+   "who": "max",
+   "cat": "like_milestone",
+   "text": "Ihr habt die Likes geknackt! Bonus für alle!",
+   "dur": 3.04,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_like_milestone_193.mp3",
+   "who": "max",
+   "cat": "like_milestone",
+   "text": "Boah, die Likes! Das gibt Extra-Geld, danke!",
+   "dur": 3.6,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_goal_next_194.mp3",
+   "who": "max",
+   "cat": "goal_next",
+   "text": "Das nächste Ziel ist nicht mehr weit!",
+   "dur": 2.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_goal_next_195.mp3",
+   "who": "max",
+   "cat": "goal_next",
+   "text": "Schon wieder ein Ziel in Sicht, weiter so!",
+   "dur": 2.64,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_goal_next_196.mp3",
+   "who": "max",
+   "cat": "goal_next",
+   "text": "Bald kann ich mir das nächste Ding kaufen!",
+   "dur": 2.08,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_new_round_197.mp3",
+   "who": "max",
+   "cat": "new_round",
+   "text": "Neue Runde, neues Glück! Ich bin bereit!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_new_round_198.mp3",
+   "who": "max",
+   "cat": "new_round",
+   "text": "Von vorn! Diesmal mache ich alles richtig. Fast.",
+   "dur": 4.0,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_game_over_199.mp3",
+   "who": "max",
+   "cat": "game_over",
+   "text": "Rausgeflogen! Aber wir fangen sofort neu an!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_game_over_200.mp3",
+   "who": "max",
+   "cat": "game_over",
+   "text": "Game Over, doch ich gebe nicht auf!",
+   "dur": 2.88,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rent_due_201.mp3",
+   "who": "max",
+   "cat": "rent_due",
+   "text": "Kowalski kommt gleich wegen der Miete, ich schwitze!",
+   "dur": 3.2,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rent_paid_202.mp3",
+   "who": "max",
+   "cat": "rent_paid",
+   "text": "Miete bezahlt! Ich darf noch bleiben!",
+   "dur": 2.48,
+   "quelle": "runde3"
+  },
+  {
+   "file": "r3_max_rent_paid_203.mp3",
+   "who": "max",
+   "cat": "rent_paid",
+   "text": "Puh, die Miete ist durch! Danke euch!",
+   "dur": 3.44,
+   "quelle": "runde3"
   }
  ]
 }

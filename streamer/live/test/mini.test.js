@@ -1,0 +1,52 @@
+"use strict";
+const test = require("node:test"), assert = require("node:assert");
+const { make, seeded } = require("./helpers");
+const { runAction } = require("../lib/panel");
+const T = require("../config/config.json").timing;
+const quiet = (extra = {}) => make({ cfg: Object.assign({ idleMode: "aus" }, extra) });
+
+test("Like-Rush: genug Likes in der Zeit = Bonus, sonst verpasst; Banner-Zustand im Snapshot", () => {
+  const { game, adv } = quiet(); const k = game.konto; assert.ok(game.startRush()); assert.strictEqual(game.startRush(), false);
+  game.like(60); assert.strictEqual(game.snapshot().mini.count, 60); assert.strictEqual(game.snapshot().mini.kind, "rush");
+  game.like(70); assert.strictEqual(game.mini.state, "win"); assert.ok(game.konto >= k + game.cfg.mini.rush.bonus);
+  adv(7); assert.strictEqual(game.mini, null);
+  const m = quiet(); m.game.startRush(); m.game.like(10); m.adv(m.game.cfg.mini.rush.durSec + 1); assert.strictEqual(m.game.mini.state, "fail");
+});
+test("Kowalski-Alarm: Zuschauer schreiben A (zaehlt nicht als Stimme), jeder nur einmal; Erfolg senkt Risiko und schiebt die Miete", () => {
+  const { game, adv } = quiet(); game.risk = 30; const rent = game.rent.nextAt;
+  assert.ok(game.startAlarm()); assert.strictEqual(game.snapshot().landlordAtDoor, true);
+  game.chat("u1", "A"); game.chat("u1", "a"); game.chat("u2", "𝗔"); game.chat("u3", "B"); assert.strictEqual(game.mini.count, 3); assert.deepStrictEqual(game.counts(), { a: 0, b: 0 }); assert.strictEqual(Object.keys(game.pending).length, 0);
+  game.chat("u4", "A"); game.chat("u5", "A"); assert.strictEqual(game.mini.state, "win"); assert.ok(game.risk < 30); assert.ok(game.rent.nextAt > rent);
+  adv(7); assert.strictEqual(game.mini, null);
+});
+test("Kowalski-Alarm: zu wenige Antworten = Risiko steigt; nur in der Pause; Entscheidung wartet waehrend des Alarms", () => {
+  const { game, adv } = quiet(); game.risk = 10; game.startAlarm(); game.chat("u1", "A");
+  adv(game.cfg.mini.alarm.durSec - 1); assert.strictEqual(game.phase, "pause"); assert.notStrictEqual(game.phase, "announce");
+  adv(2); assert.strictEqual(game.mini.state, "fail"); assert.ok(game.risk >= 10 + game.cfg.mini.alarm.riskFail - 1);
+  const m = quiet(); m.game.phase = "vote"; assert.strictEqual(m.game.startAlarm(), false);
+});
+test("Glücksrad: Rose startet es, Mindestabstand, alle Ausgaenge wirken richtig", () => {
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); const { game, adv } = quiet({ mini: ON }); const k = game.konto; game.gift("u1", "Lisa", "Rose", 1, 1);
+  assert.strictEqual(game.mini.kind, "wheel"); assert.ok(game.snapshot().mini.label); assert.ok(game.konto > k);
+  const key = game.mini.until; game.gift("u2", "Tom", "Rose", 1, 1); assert.strictEqual(game.mini.until, key, "Mindestabstand");
+  const seen = new Set();
+  for (let i = 0; i < 600; i++) { const m = quiet({ idleMode: "aus" }); m.game.rng = Math.random; m.game.risk = 30; const k0 = m.game.konto; assert.ok(m.game.maybeWheel("X", true)); seen.add(m.game.mini.id);
+    if (m.game.mini.id === "risk") assert.strictEqual(m.game.risk, 20); if (m.game.mini.id === "jackpot") assert.ok(m.game.konto >= k0 + 2000); if (m.game.mini.id === "double") assert.ok(m.game.event); if (m.game.mini.id === "niete") assert.strictEqual(m.game.konto, k0); }
+  assert.ok(["cash100", "cash250", "cash500", "jackpot", "risk", "double", "niete"].every(x => seen.has(x)), [...seen].join());
+  adv(8); assert.strictEqual(game.mini, null);
+});
+test("Follow-Serie: alle 5 Follower gibt es einen Bonus", () => {
+  const { game } = quiet(); const v = game.cfg.values.follow, b = game.cfg.followStreak.bonus; const k = game.konto;
+  for (let i = 0; i < 5; i++) game.follow("f" + i, "F" + i); assert.strictEqual(game.konto, k + 5 * v + b);
+});
+test("Mini-Spiele starten von selbst (Like-Rush, Kowalski-Alarm in der Pause) und lassen sich im Panel abschalten", () => {
+  const a = quiet({ mini: { rush: { enabled: true, firstSec: 10, everySec: [30, 40], durSec: 20, target: 50, bonus: 100 }, alarm: { enabled: false }, wheel: { enabled: true, minGapSec: 90 } } }); a.adv(12); assert.strictEqual(a.game.mini && a.game.mini.kind, "rush");
+  const b = quiet({ mini: { rush: { enabled: false }, alarm: { enabled: true, firstSec: 5, everySec: [30, 40], durSec: 10, need: 3 }, wheel: { enabled: true, minGapSec: 90 } } }); b.adv(7); assert.strictEqual(b.game.mini && b.game.mini.kind, "alarm");
+  const c = quiet({ mini: { rush: { enabled: false }, alarm: { enabled: false }, wheel: { enabled: false } } }); c.adv(2000); assert.strictEqual(c.game.mini, null); c.game.gift("u", "U", "Rose", 1, 1); assert.strictEqual(c.game.mini, null);
+});
+test("Panel: Mini-Spiele per Knopf, Schalter ueber Einstellungen", () => {
+  const m = quiet(); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
+  assert.ok(runAction(ctx, { a: "mini.wheel" }).ok); m.adv(8); assert.ok(runAction(ctx, { a: "mini.rush" }).ok); assert.ok(!runAction(ctx, { a: "mini.alarm" }).ok);
+  assert.ok(runAction(ctx, { a: "setting.set", key: "rushOn", v: false }).ok); assert.strictEqual(m.cfg.mini.rush.enabled, false);
+  assert.ok(!runAction(ctx, { a: "setting.set", key: "rushOn", v: "ja" }).ok);
+});

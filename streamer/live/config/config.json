@@ -59,5 +59,39 @@
   ],
   "durSec": 60,
   "mult": 2
+ },
+ "mini": {
+  "rush": {
+   "enabled": true,
+   "firstSec": 420,
+   "everySec": [
+    480,
+    720
+   ],
+   "durSec": 30,
+   "target": 120,
+   "bonus": 500
+  },
+  "alarm": {
+   "enabled": true,
+   "firstSec": 600,
+   "everySec": [
+    720,
+    1080
+   ],
+   "durSec": 25,
+   "need": 5,
+   "riskWin": -8,
+   "riskFail": 12,
+   "postponeSec": 300
+  },
+  "wheel": {
+   "enabled": true,
+   "minGapSec": 90
+  }
+ },
+ "followStreak": {
+  "every": 5,
+  "bonus": 50
  }
 }

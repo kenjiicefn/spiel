@@ -96,8 +96,9 @@ test("Tageszeit-Begruessung und Live-Dauer-Saetze", () => {
   n.adv(31 * 60); assert.ok(n.speaker.log.some(l => l.startsWith("live_30")));
 });
 test("Konto-Meilensteine werden einmal gesagt", () => {
-  const { game, speaker } = make(); game.setKonto(0); game.msDone = new Set(); game.peak = 0; game.konto = 0;
-  game.addMoney(1200); assert.ok(speaker.log.some(l => l.startsWith("milestone_1000"))); const n = speaker.log.length; game.addMoney(10); assert.strictEqual(speaker.log.length, n);
+  const { game, speaker, adv } = make(); game.setKonto(0); game.msDone = new Set(); game.peak = 0; game.konto = 0;
+  game.addMoney(1200); adv(12); assert.ok(speaker.log.some(l => l.startsWith("milestone_100:")) || speaker.log.some(l => l.startsWith("milestone_1000"))); adv(12);
+  assert.ok(speaker.log.some(l => l.startsWith("milestone_1000")), speaker.log.join()); const n = speaker.log.filter(l => l.startsWith("milestone_")).length; game.addMoney(10); adv(12); assert.strictEqual(speaker.log.filter(l => l.startsWith("milestone_")).length, n);
 });
 test("Lange Stille wird angesprochen", () => {
   const n = make({ cfg: { idleMode: "normal", quietSec: 60, timing: Object.assign({}, require("../config/config.json").timing, { pauseSec: 99999 }) } });
