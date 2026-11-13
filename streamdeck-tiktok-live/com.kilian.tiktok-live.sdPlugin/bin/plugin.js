@@ -9449,7 +9449,8 @@ function faceSvg(f) {
 <rect x="0" y="0" width="144" height="5" fill="${accent}" opacity="${op}"/>
 <text x="72" y="30" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9aa0ad" opacity="${op}">${esc(f.label)}</text>
 <text x="72" y="${80 + fs / 3}" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="${fs}" font-weight="800" fill="${accent}" opacity="${op}">${esc(f.value)}</text>
-${f.sub ? `<text x="72" y="128" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#c9ccd4" opacity="${op}">${esc(f.sub)}</text>` : ""}
+${f.sub ? `<text x="72" y="119" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#c9ccd4" opacity="${op}">${esc(f.sub)}</text>` : ""}
+${f.tag ? `<text x="72" y="137" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#7d8494" opacity="${op}">@${esc(f.tag)}</text>` : ""}
 ${f.dot ? `<circle cx="134" cy="17" r="5" fill="${f.dot}"/>` : ""}
 </svg>`;
 }
@@ -98421,24 +98422,63 @@ class TikTokLink {
     }
 }
 
-/** Gemeinsamer Zustand des Plugins: Statistik, Verbindung, Einstellungen. */
+const clean = (n) => String(n ?? "").trim().replace(/^@+/, "").toLowerCase();
+/**
+ * Gemeinsamer Zustand des Plugins. Pro TikTok-Account gibt es eine eigene Verbindung und eigene Zaehler;
+ * jede Taste nutzt entweder ihren eigenen Account (Tasten-Einstellung) oder den Standard-Namen (globale Einstellung).
+ */
 class Runtime {
-    store = new StatsStore();
-    link = new TikTokLink(this.store, m => streamDeck.logger.info(m));
     config = { ...DEFAULTS };
-    ctx() { return { s: this.store.snapshot, perDiamond: this.config.perDiamond, currency: this.config.currency }; }
-    /** Neue Einstellungen uebernehmen; bei geaendertem Namen/Key neu verbinden. */
-    apply(raw) {
-        const next = normalize(raw);
-        const changed = next.username.toLowerCase() !== this.config.username.toLowerCase() || next.signApiKey !== this.config.signApiKey;
-        this.config = next;
-        if (changed) {
-            this.store.reset();
-            this.link.start(next.username, next.signApiKey);
-        }
-        else
-            this.store.setConnection(this.store.snapshot.conn, this.store.snapshot.connMessage); // nur neu zeichnen (Rate/Waehrung)
+    sessions = new Map();
+    bound = new Map(); // Tasten-ID -> Account der Taste (leer = Standard)
+    idle = new StatsStore(); // Platzhalter, solange kein Name gesetzt ist
+    changed = () => { };
+    onAnyChange(fn) { this.changed = fn; this.idle.onChange(fn); }
+    nameOf(id) { return this.bound.get(id) || clean(this.config.username); }
+    storeOf(id) { return this.sessions.get(this.nameOf(id))?.store ?? this.idle; }
+    linkOf(id) { return this.sessions.get(this.nameOf(id))?.link; }
+    ctx(id) {
+        const name = this.nameOf(id);
+        return { s: this.storeOf(id).snapshot, perDiamond: this.config.perDiamond, currency: this.config.currency, name };
     }
+    bind(id, account) { this.bound.set(id, clean(account)); this.sync(); }
+    unbind(id) { this.bound.delete(id); this.sync(); }
+    /** Neue globale Einstellungen uebernehmen. */
+    apply(raw) {
+        const prev = this.config;
+        this.config = normalize(raw);
+        if (prev.signApiKey !== this.config.signApiKey)
+            this.dropAll();
+        this.sync();
+        this.changed(); // Rate/Waehrung koennen sich geaendert haben -> neu zeichnen
+    }
+    /** Verbindungen so abgleichen, dass genau die Accounts verbunden sind, die eine sichtbare Taste braucht. */
+    sync() {
+        const want = new Set();
+        for (const v of this.bound.values()) {
+            const n = v || clean(this.config.username);
+            if (n)
+                want.add(n);
+        }
+        for (const n of want)
+            if (!this.sessions.has(n)) {
+                const store = new StatsStore();
+                const link = new TikTokLink(store, m => streamDeck.logger.info(`[@${n}] ${m}`));
+                this.sessions.set(n, { store, link, off: store.onChange(() => this.changed()) });
+                link.start(n, this.config.signApiKey);
+            }
+        for (const [n, s] of [...this.sessions])
+            if (!want.has(n)) {
+                s.link.stop();
+                s.off();
+                this.sessions.delete(n);
+            }
+        this.changed();
+    }
+    dropAll() { for (const s of this.sessions.values()) {
+        s.link.stop();
+        s.off();
+    } this.sessions.clear(); }
 }
 const runtime = new Runtime();
 
@@ -98451,28 +98491,31 @@ function offline(c) {
     if (s.conn === "connected")
         return null;
     const text = s.conn === "idle" ? "Name fehlt" : s.conn === "connecting" ? "Verbinde …" : s.conn === "waiting" ? s.connMessage || "Nicht live" : "Fehler";
-    return { label: "TikTok", value: "–", sub: text, dim: true, dot: dot(s), color: "#8a8f9c" };
+    return { label: "TikTok", value: "–", sub: text, dim: true, dot: dot(s), color: "#8a8f9c", tag: c.name };
 }
 class StatAction extends SingletonAction {
     presses = new Map(); // pro Taste: wie oft gedrueckt (zum Umschalten der Anzeige)
-    paint(a, c) {
+    paint(a) {
+        const c = runtime.ctx(a.id);
         const f = offline(c) ?? this.face(c, this.presses.get(a.id) || 0);
         f.dot = f.dot ?? dot(c.s);
+        f.tag = f.tag ?? c.name;
         return a.setImage(faceUri(f));
     }
-    refresh() { const c = runtime.ctx(); for (const a of this.actions)
+    refresh() { for (const a of this.actions)
         if (a.isKey())
-            void this.paint(a, c); }
-    onWillAppear(ev) { if (ev.action.isKey())
-        void this.paint(ev.action, runtime.ctx()); }
+            void this.paint(a); }
+    onWillAppear(ev) { runtime.bind(ev.action.id, ev.payload.settings?.account); if (ev.action.isKey())
+        void this.paint(ev.action); }
+    onWillDisappear(ev) { runtime.unbind(ev.action.id); this.presses.delete(ev.action.id); }
+    onDidReceiveSettings(ev) { runtime.bind(ev.action.id, ev.payload.settings?.account); }
     onKeyDown(ev) {
-        const c = runtime.ctx();
-        if (c.s.conn !== "connected") {
-            runtime.link.retryNow();
+        if (runtime.storeOf(ev.action.id).snapshot.conn !== "connected") {
+            runtime.linkOf(ev.action.id)?.retryNow();
             return;
         } // Verbindung neu versuchen
         this.presses.set(ev.action.id, (this.presses.get(ev.action.id) || 0) + 1); // sonst Anzeige umschalten
-        void this.paint(ev.action, runtime.ctx());
+        void this.paint(ev.action);
     }
 }
 let ViewersFace = (() => {
@@ -98602,11 +98645,11 @@ let SessionFace = (() => {
             const t = s.startedAt ? duration((Date.now() - s.startedAt) / 1000) : "0:00";
             return { label: "LIVE-DAUER", value: t, sub: "halten = Reset", color: "#8ab4ff" };
         }
-        downAt = 0;
-        onKeyDown(ev) { this.downAt = Date.now(); if (runtime.ctx().s.conn !== "connected")
-            runtime.link.retryNow(); }
-        onKeyUp() { if (this.downAt && Date.now() - this.downAt >= 1000)
-            runtime.store.reset(); this.downAt = 0; }
+        downAt = new Map();
+        onKeyDown(ev) { this.downAt.set(ev.action.id, Date.now()); if (runtime.storeOf(ev.action.id).snapshot.conn !== "connected")
+            runtime.linkOf(ev.action.id)?.retryNow(); }
+        onKeyUp(ev) { const t = this.downAt.get(ev.action.id); this.downAt.delete(ev.action.id); if (t && Date.now() - t >= 1000)
+            runtime.storeOf(ev.action.id).reset(); }
     });
     return _classThis;
 })();
@@ -98618,7 +98661,7 @@ for (const a of all)
 let pending = false;
 const repaint = () => { pending = false; for (const a of all)
     a.refresh(); };
-runtime.store.onChange(() => { if (!pending) {
+runtime.onAnyChange(() => { if (!pending) {
     pending = true;
     setTimeout(repaint, 500);
 } });

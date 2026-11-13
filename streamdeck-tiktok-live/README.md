@@ -19,7 +19,8 @@ Ist die Verbindung nicht grün, verbindet ein Tastendruck sofort neu.
 1. Voraussetzung: **Stream Deck Software 7.1 oder neuer**.
 2. `com.kilian.tiktok-live.streamDeckPlugin` doppelklicken, Stream Deck installiert es.
 3. Aktionen aus der Kategorie **TikTok Live Stats** auf Tasten ziehen.
-4. In den Einstellungen einer beliebigen Taste den **TikTok-Namen** eintragen (ohne @). Die Einstellungen gelten für alle Tasten.
+4. In den Einstellungen einer Taste den **Standard-Namen** eintragen (ohne @). Er gilt für alle Tasten.
+5. **Mehrere Accounts:** Trage bei einer Taste unter **Account dieser Taste** einen anderen Namen ein, dann zeigt genau diese Taste die Zahlen dieses Accounts (kleiner „@name“ am unteren Rand). Pro Account läuft eine eigene Verbindung mit eigenen Zählern, und der „Live-Dauer“-Reset gilt nur für den Account seiner Taste.
 
 Sobald du live gehst, verbindet sich das Plugin automatisch (es versucht es alle ~20 Sekunden erneut).
 

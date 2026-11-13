@@ -8,7 +8,7 @@ for (const a of all) streamDeck.actions.registerAction(a);
 // Tasten hoechstens einmal pro Sekunde neu zeichnen (TikTok-Likes koennen im Sekundentakt sehr oft kommen)
 let pending = false;
 const repaint = () => { pending = false; for (const a of all) a.refresh(); };
-runtime.store.onChange(() => { if (!pending) { pending = true; setTimeout(repaint, 500); } });
+runtime.onAnyChange(() => { if (!pending) { pending = true; setTimeout(repaint, 500); } });
 setInterval(repaint, 5000); // Live-Dauer weiterlaufen lassen
 
 streamDeck.settings.onDidReceiveGlobalSettings(ev => runtime.apply(ev.settings as Record<string, unknown>));

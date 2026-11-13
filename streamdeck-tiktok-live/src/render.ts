@@ -6,6 +6,7 @@ export interface Face {
   color?: string;     // Akzentfarbe
   dim?: boolean;      // ausgegraut (nicht verbunden)
   dot?: string;       // Statuspunkt (Farbe) oben rechts
+  tag?: string;       // Account-Name ganz unten, klein
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -20,7 +21,8 @@ export function faceSvg(f: Face): string {
 <rect x="0" y="0" width="144" height="5" fill="${accent}" opacity="${op}"/>
 <text x="72" y="30" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#9aa0ad" opacity="${op}">${esc(f.label)}</text>
 <text x="72" y="${80 + fs / 3}" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="${fs}" font-weight="800" fill="${accent}" opacity="${op}">${esc(f.value)}</text>
-${f.sub ? `<text x="72" y="128" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#c9ccd4" opacity="${op}">${esc(f.sub)}</text>` : ""}
+${f.sub ? `<text x="72" y="119" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#c9ccd4" opacity="${op}">${esc(f.sub)}</text>` : ""}
+${f.tag ? `<text x="72" y="137" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#7d8494" opacity="${op}">@${esc(f.tag)}</text>` : ""}
 ${f.dot ? `<circle cx="134" cy="17" r="5" fill="${f.dot}"/>` : ""}
 </svg>`;
 }
