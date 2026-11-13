@@ -15,7 +15,7 @@ function start(opts) {
   const touch = k => { status.counts[k]++; status.lastEventAt = Date.now(); };
 
   function wire(c) {
-    const on = (ev, fn) => { try { c.on(ev, d => { try { fn(d); } catch (e) { log("Fehler im Ereignis", String(ev), e.message); } }); } catch (e) { log("Ereignis nicht verfuegbar:", String(ev)); } };
+    const on = (ev, fn) => { try { c.on(ev, (...a) => { try { fn(...a); } catch (e) { log("Fehler im Ereignis", String(ev), e.message); } }); } catch (e) { log("Ereignis nicht verfuegbar:", String(ev)); } };
     const onChat = d => {
       const n = E.chat(d); if (!n.text) return;
       if (seen("chat|" + n.userId + "|" + n.text + "|" + n.t)) return;        // Doppelte (Ereignis + decodedData) filtern
@@ -37,7 +37,6 @@ function start(opts) {
     on(ControlEvent.DISCONNECTED, () => { if (!stopped) { status.state = "offline"; status.message = "Verbindung getrennt. Neuer Versuch gleich ..."; schedule(); } });
     on(ControlEvent.ERROR, e => { status.lastError = String((e && (e.message || e.info)) || e).slice(0, 200); });
   }
-  let game = opts.game;
 
   async function connect() {
     if (stopped) return;
@@ -53,7 +52,7 @@ function start(opts) {
     } catch (e) {
       const name = (e && e.constructor && e.constructor.name) || "Fehler", msg = String((e && e.message) || e);
       status.state = "error";
-      status.message = /offline|not live|UserOffline/i.test(name + msg) ? "Ist der Live gestartet? @" + username + " ist gerade nicht live." : `${name}: ${msg}`.slice(0, 220);
+      status.message = /offline|not live|UserOffline|Room ?ID/i.test(name + msg) ? "Ist der Live gestartet? @" + username + " ist gerade nicht live oder der Name stimmt nicht (config/config.json)." : `${name}: ${msg}`.slice(0, 220);
       log(status.message); schedule();
     }
   }
