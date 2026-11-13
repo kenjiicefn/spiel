@@ -144,7 +144,8 @@
         "summe": 5402,
         "nachzuegler_tag2": 2788,
         "nachzuegler_tag1": 36,
-        "summe_inkl_nachzuegler": 8226
+        "summe_inkl_nachzuegler": 8226,
+        "summe_inkl_nachzuegler_und_spende": 8976
       },
       "spende_kandidaten": [
         {
@@ -176,7 +177,24 @@
           "likes": 2
         }
       ],
-      "stand": "2026-11-13 per Apify"
+      "stand": "2026-11-13 per Apify",
+      "abstimmung": {
+        "stimmen": 589,
+        "prozent_B": 83,
+        "prozent_A": 17,
+        "A": 100,
+        "B": 489,
+        "ergebnis": "B (Chad bloßstellen)",
+        "quelle": "vom Nutzer (TikTok-Umfrage)"
+      },
+      "spende_top": {
+        "name": "fabrice.bhmer7",
+        "text": "ich Spende 250 subs",
+        "likes": 18,
+        "subs": 250,
+        "betrag": 750,
+        "annahme": "1 Sub = 3 EUR"
+      }
     }
   },
   "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
