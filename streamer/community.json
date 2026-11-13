@@ -56,6 +56,11 @@
         "teilen": 8,
         "summe": 187,
         "hinweis": "Stand 12.11.: Likes 198, Komm. 27, Teilen 152 (bei Abrechnung Tag 2 waren es 65/20/144)"
+      },
+      "nachzuegler_stand_13_11": {
+        "likes": 229,
+        "kommentare": 27,
+        "teilen": 153
       }
     },
     "2": {
@@ -114,9 +119,66 @@
         "ergebnis": "A (Pixel als Mod einstellen)",
         "quelle": "vom Nutzer (TikTok-Umfrage), Stimmen aus Prozent gerechnet"
       },
-      "stand": "2026-11-12 per Apify"
+      "stand": "2026-11-12 per Apify",
+      "nachzuegler_stand_13_11": {
+        "likes": 7863,
+        "kommentare": 290,
+        "teilen": 1896,
+        "aufrufe": 77100
+      }
+    },
+    "3": {
+      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7707250440601111840",
+      "aufrufe": 3113,
+      "likes": 416,
+      "kommentare": 38,
+      "teilen": 216,
+      "speicherungen": 57,
+      "follower_gesamt": 1624,
+      "follower_neu": 383,
+      "abrechnung": {
+        "likes": 416,
+        "kommentare": 76,
+        "teilen": 1080,
+        "follower": 3830,
+        "summe": 5402,
+        "nachzuegler_tag2": 2788,
+        "nachzuegler_tag1": 36,
+        "summe_inkl_nachzuegler": 8226
+      },
+      "spende_kandidaten": [
+        {
+          "name": "fabrice.bhmer7",
+          "text": "ich Spende 250 subs",
+          "likes": 18,
+          "subs": 250,
+          "betrag": 750,
+          "annahme": "1 Sub = 3 EUR"
+        },
+        {
+          "name": "louis0711111",
+          "text": "5000 subs challenge nicht lachen mit mir",
+          "likes": 8
+        },
+        {
+          "name": "abd_teamclipsi",
+          "text": "400 sabs",
+          "likes": 3
+        },
+        {
+          "name": "e616074",
+          "text": "Ich spende such 5000subs",
+          "likes": 2
+        },
+        {
+          "name": "269_milan",
+          "text": "Ich sube 5000 subs + 100€",
+          "likes": 2
+        }
+      ],
+      "stand": "2026-11-13 per Apify"
     }
   },
   "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
-  "followers_total": 1241
+  "followers_total": 1624
 }
