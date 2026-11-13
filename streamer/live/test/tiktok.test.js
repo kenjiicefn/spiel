@@ -18,6 +18,7 @@ test("tiktok.js: laedt, verbindet, gibt alle Ereignisse an das Spiel weiter", as
   const h = start({ username: "test", game, status, log: () => {} });
   await new Promise(r => setTimeout(r, 20));
   assert.strictEqual(status.state, "connected");
+  assert.ok(!last.o.enableExtendedGiftInfo, "Geschenkliste darf nicht abgefragt werden (Bezahlfunktion bei Euler Stream)");
   const k0 = game.konto;
   last.emit("chat", { content: "A", user: { id: "1", nickname: "x" } });
   last.emit("chat", { comment: "𝗕", user: { userId: "2", uniqueId: "y" } });

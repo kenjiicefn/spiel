@@ -42,7 +42,7 @@ function start(opts) {
     if (stopped) return;
     status.state = "connecting"; status.message = `Verbinde mit @${username} ...`;
     try {
-      const options = { processInitialData: false, enableExtendedGiftInfo: true };
+      const options = { processInitialData: false, enableExtendedGiftInfo: false };
       if (process.env.TIKTOK_SIGN_API_KEY) options.signApiKey = process.env.TIKTOK_SIGN_API_KEY;
       conn = new TikTokLiveConnection(username, options);
       wire(conn);
