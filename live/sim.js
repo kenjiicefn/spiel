@@ -16,6 +16,21 @@ function startSim(h, rng = Math.random) {
   every(26000, () => h.share(user()));
   every(1000, () => { const c = 2 + Math.floor(rng() * 5); likes += c; h.like(c, likes); });
   every(8000, () => h.viewers(150 + Math.floor(rng() * 30)));
+  every(45000, () => h.gift(user(), 'Raumschiff', 1000, 1));
+  every(17000, () => h.gift(user(), 'Herz', 10 + Math.floor(rng() * 40), 1));
+  // v1.12: Zufalls-Events, Challenges und Mini-Spiele zeitnah ausloesen (zum Anschauen), Mitspieler tippen
+  if (h.event) {
+    every(70000, () => h.event());
+    every(110000, () => h.challenge());
+    every(160000, () => h.minigame());
+    every(2200, () => {
+      const m = h.snapshot && h.snapshot().mini;
+      if (!m || m.state !== 'open' || m.paused) return;
+      if (m.type === 'coin') h.chat(user(), pick(['KOPF', 'ZAHL']));
+      else if (m.type === 'number') h.chat(user(), String(m.min + Math.floor(rng() * (m.max - m.min + 1))));
+      else if (m.word && rng() < 0.3) h.chat(user(), m.word);
+    });
+  }
   return () => timers.forEach(clearInterval);
 }
 module.exports = { startSim };

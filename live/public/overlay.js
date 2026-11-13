@@ -1,4 +1,4 @@
-const CLIENT_VER = '1.11.0';
+const CLIENT_VER = '1.12.0';
 'use strict';
 // Overlay-Client: zeigt den Spielzustand, spielt die Max-/Mama-Sätze ab (Mund bewegt sich zur Lautstärke).
 const $ = id => document.getElementById(id);
@@ -16,6 +16,7 @@ ws.onmessage = ev => {
   else if (m.type === 'say') say(m);
   else if (m.type === 'thanks') thanks(m);
   else if (m.type === 'buy') buyFx(m.goal);
+  else if (m.type === 'giftfx' && window.FX) FX.gift(m);
 };
 ws.onclose = () => setTimeout(() => location.reload(), 3000);
 
@@ -42,6 +43,7 @@ function render() {
   $('goalval').textContent = fmt(Math.min(s.konto, s.goal.cost)) + ' / ' + fmt(s.goal.cost);
   $('goalbar').style.width = Math.min(100, (s.konto / s.goal.cost) * 100) + '%';
   renderShelf(s); renderHelp(s);
+  if (window.FX) FX.render(s);
   const into = s.likes % s.likeEvent.every;
   $('likebar').style.width = (into / s.likeEvent.every * 100) + '%';
   $('liketext').textContent = `❤ ${into} / ${s.likeEvent.every} Likes = Glücks-Event`;
@@ -76,7 +78,8 @@ function render() {
   const vh = (s.voters || []).map(v => `<div class="${v.choice}">${esc(v.name)}: ${v.choice}</div>`).join('');
   const lc = s.lastChat ? `<div class="lc">Zuletzt im Chat: ${esc(s.lastChat.name)}: „${esc(s.lastChat.text)}“ ${s.lastChat.vote ? '→ Stimme ' + s.lastChat.vote : '→ keine Stimme'}</div>` : '';
   $('voters').innerHTML = vh + lc;
-  $('donors').innerHTML = (s.topDonors || []).map((x, i) => `<div class="row2"><span class="n ${i === 0 ? 'gold' : ''}">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)}</span><span class="v">${fmt(x.total)}</span></div>`).join('') || '<div class="row2"><span class="n">Noch niemand</span></div>';
+  $('donors').innerHTML = (s.topDonors || []).map((x, i) => `<div class="row2"><span class="n ${i === 0 ? 'gold' : ''}">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)}</span><span class="v">${fmt(x.total)}</span></div>`).join('') || '<div class="row2"><span class="n">Noch niemand</span></div>'
+  if (s.honor) $('donors').innerHTML += `<div class="row2 honor"><span class="n">🏆 ${esc(s.honor.name)}</span><span class="v">${s.honor.wins} ${s.honor.wins === 1 ? 'Sieg' : 'Siege'}</span></div>`;
   $('feed').innerHTML = [...(s.feed || [])].reverse().map(f => `<div class="row2"><span class="n">${esc(f.label)}</span><span class="v ${f.amount < 0 ? 'neg' : ''}">${f.amount >= 0 ? '+' : ''}${fmt(f.amount)}</span></div>`).join('');
 }
 const wfx = o => `kostet ${fmt(o.cost)}${o.rauswurfDelta ? ' · Rauswurf ' + (o.rauswurfDelta > 0 ? '+' : '') + o.rauswurfDelta + ' %' : ''}`;

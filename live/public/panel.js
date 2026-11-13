@@ -30,7 +30,8 @@ function render() {
   const phases = { pause: 'Pause', announce: 'Ansage', vote: 'Abstimmung', result: 'Ergebnis', gameover: 'Game Over' };
   $('state').innerHTML = kv('Kontostand', fmt(s.konto)) + kv('Rauswurf', s.rauswurf + ' %') + kv('Ziel', esc(s.goal.name) + ' (' + fmt(s.goal.cost) + ')') + kv('Phase', (phases[s.phase] || s.phase) + ' · ' + left + ' s')
     + kv('Zuschauer', s.viewers) + kv('Likes', s.likes) + kv('Runde / Rekord', s.round + ' · ' + fmt(s.record)) + kv('Tagesform', esc(P.moodLabel || '–'))
-    + kv('Doppel-Minute', s.event ? 'läuft noch ' + Math.max(0, Math.ceil((s.event.endsAt - Date.now()) / 1000)) + ' s' : 'aus') + kv('Verbindung', s.conn === 'live' ? 'TikTok live' : s.conn === 'sim' ? 'Test' : 'wartet');
+    + kv('Doppel-Minute', s.event ? 'läuft noch ' + Math.max(0, Math.ceil((s.event.endsAt - Date.now()) / 1000)) + ' s' : 'aus') + kv('Verbindung', s.conn === 'live' ? 'TikTok live' : s.conn === 'sim' ? 'Test' : 'wartet')
+    + kv('Event', s.zevent ? esc(s.zevent.title) : '–') + kv('Challenge', s.challenge ? esc(s.challenge.title) + (s.challenge.state === 'run' ? ' (' + s.challenge.progress + '/' + s.challenge.target + ')' : '') : '–') + kv('Mini-Spiel', s.mini ? esc(s.mini.title) + (s.mini.paused ? ' (pausiert)' : '') : '–') + kv('Modus', s.fxCfg.calm ? 'ruhig' : 'normal');
   $('goalinfo').textContent = 'Reihenfolge = Reihenfolge der Wunschliste. „Ziel“ wählt, was Max als Nächstes kauft.';
   // Ziele
   const gk = JSON.stringify([P.goals, s.goalId]);
@@ -46,9 +47,21 @@ function render() {
   for (const k of Object.keys(P.settings)) setv('val_' + k, P.settings[k]);
   document.querySelectorAll('#idle button').forEach(b => b.classList.toggle('on', b.dataset.val === P.settings.idleMode));
   document.querySelectorAll('#help button').forEach(b => b.classList.toggle('on', String(P.settings.helpPanel) === b.dataset.val));
+  $('bhold').hidden = !!s.holdDecisions; $('bunhold').hidden = !s.holdDecisions;
+  const segOn = (id, v) => document.querySelectorAll('#' + id + ' button').forEach(b => b.classList.toggle('on', String(v) === b.dataset.val));
+  segOn('calm', P.settings.calm); segOn('evon', P.settings.eventsOn); segOn('chon', P.settings.challengesOn); segOn('mion', P.settings.miniOn); segOn('gfon', P.settings.giftFxOn);
+  fillSel('selev', P.lists.events); fillSel('selch', P.lists.challenges); fillSel('selmi', P.lists.minis);
   document.querySelectorAll('#moods button').forEach(b => b.classList.toggle('on', b.dataset.v === P.mood));
 }
 
+// Auswahllisten (Events, Challenges, Mini-Spiele): nur neu aufbauen, wenn sich die Liste aendert
+const selKeys = {};
+function fillSel(id, list) {
+  const k = JSON.stringify(list); if (selKeys[id] === k) return; selKeys[id] = k;
+  const el = $(id), cur = el.value;
+  el.innerHTML = '<option value="">zufällig</option>' + list.map(x => `<option value="${esc(x.id)}">${esc(x.icon)} ${esc(x.title)}</option>`).join('');
+  if (cur) el.value = cur;
+}
 // einmalig aufgebaute Teile
 const VAL_LABELS = { euroPerDiamond: 'Euro je Diamant', roseDiamonds: 'Rose = Diamanten', followEuro: 'Folgen (€)', shareEuro: 'Teilen (€)', likeEuro: 'Like-Geld (€)', likePer: '… je so viele Likes', likeEventEvery: 'Likes-Event alle', likeEventBonus: 'Likes-Event Bonus (€)' };
 let built = false;
@@ -75,6 +88,10 @@ document.addEventListener('click', async e => {
     if (v === 'true') v = true; else if (v === 'false') v = false;
     await act({ a: 'setting.set', key: t.dataset.set, v }); return;
   }
+  if (t.id === 'bev') { await act({ a: 'zevent.start', id: $('selev').value }); return; }
+  if (t.id === 'bch') { await act({ a: 'challenge.start', id: $('selch').value }); return; }
+  if (t.id === 'bmi') { await act({ a: 'mini.start', id: $('selmi').value }); return; }
+  if (t.id === 'bevint') { await act({ a: 'setting.set', key: 'eventMinMin', v: $('val_eventMinMin').value }); await act({ a: 'setting.set', key: 'eventMaxMin', v: $('val_eventMaxMin').value }); return; }
   if (t.id === 'bkonto') { await act({ a: 'konto.set', v: $('vkonto').value }); return; }
   if (t.id === 'brw') { await act({ a: 'rauswurf.set', v: $('vrw').value }); return; }
   if (t.id === 'gcancel') { resetForm(); return; }

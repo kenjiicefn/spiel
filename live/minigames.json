@@ -1,0 +1,9 @@
+[
+  {"id": "muenzwurf", "type": "coin", "icon": "🪙", "title": "Münzwurf", "prompt": "Tippt KOPF oder ZAHL in den Chat!", "durSec": 30, "weight": 10,
+   "reward": {"kontoPct": 1, "min": 25, "max": 1000}},
+  {"id": "zahlenraten", "type": "number", "icon": "🔢", "title": "Zahlenraten", "prompt": "Max denkt sich eine Zahl von 1 bis 10. Tippt eure Zahl!", "min": 1, "max": 10, "durSec": 35, "weight": 10,
+   "reward": {"kontoPct": 1.5, "min": 40, "max": 1500}},
+  {"id": "schnelltipp", "type": "word", "icon": "⚡", "title": "Schnelltipp", "prompt": "Wer das Wort zuerst schreibt, gewinnt!", "durSec": 30, "weight": 10,
+   "words": ["KAFFEE", "PIZZA", "KOFFER", "MIETE", "PAPPSCHILD", "ZELT", "STRASSE", "MILLIONÄR", "REGAL", "SCHLAFSACK", "BROT", "TAUBE", "FLASCHE", "KARTON", "DECKE"],
+   "reward": {"kontoPct": 1, "min": 30, "max": 1000}}
+]

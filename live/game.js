@@ -2,6 +2,7 @@
 // Spiellogik des Max-Live (reines Modul, ohne Netzwerk): Spielgeld, Rauswurf, Ziele, Entscheidungen A/B, Top-Spender.
 // Alles hier ist Spielgeld und geht NICHT in die Story der Serie.
 const { EventEmitter } = require('events');
+const { Director } = require('./events');
 const MILESTONES = [100, 1000, 10000, 100000, 1000000];
 
 class Game extends EventEmitter {
@@ -34,6 +35,8 @@ class Game extends EventEmitter {
     this.chatCount = 0;
     this.lastChat = null;        // zuletzt empfangene Chat-Nachricht (Diagnose im Overlay)
     this.ev = {};                // Zaehler je TikTok-Ereignistyp (Diagnose)
+    this.holdDecisions = false;      // Panel: Abstimmungen anhalten (z. B. damit ein Mini-Spiel ungestoert laeuft)
+    this.dir = new Director(this);   // Zufalls-Events, Challenges, Mini-Spiele, Geschenk-Stufen (events.js)
     this.resetRound();
   }
 
@@ -48,6 +51,7 @@ class Game extends EventEmitter {
     this.peak = this.konto;
     this.msDone = new Set(MILESTONES.filter(m => this.konto >= m));
     this.decision = null;
+    this.dir.reset();
     this.phase = 'pause';
     this.phaseEndsAt = this.clock() + 8000;
     this.lastDecisionIdx = -1;
@@ -81,7 +85,8 @@ class Game extends EventEmitter {
       topDonors: this.topDonors(3), feed: this.feed.slice(-4),
       phase: this.phase, phaseEndsAt: this.phaseEndsAt,
       decision: d ? { no: d.no, kind: d.kind || 'normal', title: d.title, a: d.a, b: d.b, votesA, votesB, result: d.result || null } : null,
-      voters: d ? d.recent.slice(-5) : []
+      voters: d ? d.recent.slice(-5) : [], holdDecisions: this.holdDecisions,
+      ...this.dir.snapshot()
     };
   }
 
@@ -157,15 +162,18 @@ class Game extends EventEmitter {
     this.rauswurf = clamp(this.rauswurf - (total >= 30 ? Math.min(3, Math.ceil(total / 100)) : 0), 0, 100);
     this.addMoney(euro, `${user.name}: ${repeat}× ${name || 'Geschenk'}`, user);
     this.emit('thanks', { kind: 'gift', name: user.name, text: `${repeat > 1 ? repeat + '× ' : ''}${name || 'Geschenk'}`, amount: Math.round(euro) });
+    const fx = this.dir.giftFx(user, name, total, repeat, euro);
+    if (fx) this.emit('giftfx', fx);
     this.say(cat, { user: user.name, priority: 4, mood: 'joy', key: 'gift:' + user.id });
     if (total >= 30 && this.rng() < 0.4) this.say('mama_gift', { priority: 3, mood: 'idle', who: 'mama', key: 'mamagift', coalesceMs: 60000 });
   }
 
-  follow(user) { this.touch(); const e = this.boost(this.cfg.followEuro); this.addMoney(e, `${user.name}: Folgen`, null); this.emit('thanks', { kind: 'follow', name: user.name, text: 'folgt jetzt', amount: Math.round(e) }); this.say('follow', { user: user.name, priority: 3, mood: 'joy', key: 'follow:' + user.id }); }
-  share(user) { this.touch(); const e = this.boost(this.cfg.shareEuro); this.addMoney(e, `${user.name}: Teilen`, null); this.emit('thanks', { kind: 'share', name: user.name, text: 'teilt den Live', amount: Math.round(e) }); this.say('share', { user: user.name, priority: 3, mood: 'joy', key: 'share:' + user.id }); }
+  follow(user) { this.touch(); this.dir.onFollow(user); const e = this.boost(this.cfg.followEuro); this.addMoney(e, `${user.name}: Folgen`, null); this.emit('thanks', { kind: 'follow', name: user.name, text: 'folgt jetzt', amount: Math.round(e) }); this.say('follow', { user: user.name, priority: 3, mood: 'joy', key: 'follow:' + user.id }); }
+  share(user) { this.touch(); this.dir.onShare(user); const e = this.boost(this.cfg.shareEuro); this.addMoney(e, `${user.name}: Teilen`, null); this.emit('thanks', { kind: 'share', name: user.name, text: 'teilt den Live', amount: Math.round(e) }); this.say('share', { user: user.name, priority: 3, mood: 'joy', key: 'share:' + user.id }); }
   join(user) { this.say('join', { user: user.name, priority: 2, mood: 'idle', key: 'join', coalesceMs: 8000 }); }
 
   like(count, total) {
+    this.dir.onLike(count);
     this.likes = Math.max(this.likes, total || this.likes + count);
     // Geld je Like (config: likeEuro Euro je likePer Likes), Rest wird mitgezaehlt, kein Eintrag im Kontoauszug
     this.likeRest += Math.max(0, count) * this.cfg.likeEuro / (this.cfg.likePer || 1);
@@ -237,6 +245,17 @@ class Game extends EventEmitter {
     if (!d.firstSaid) { d.firstSaid = true; this.say('vote_first', { priority: 3, mood: 'joy', key: 'votefirst', coalesceMs: 20000 }); }
     this.emitState();
     return true;
+  }
+
+  // Eine Chat-Nachricht verarbeiten: zaehlt fuer Challenges, kann ein Mini-Spiel-Tipp sein (dann keine A/B-Stimme), sonst A/B-Erkennung.
+  // Gibt { game: true } zurueck, wenn die Nachricht ein Mini-Spiel-Tipp war, sonst { vote: 'A' | 'B' | null }.
+  chat(user, text) {
+    this.chatCount += 1; this.touch();
+    if (this.dir.onChat(user, text)) { this.lastChat = { name: user.name, text: String(text).slice(0, 40), vote: null }; return { game: true, vote: null }; }
+    const v = this.parseVote(text);
+    this.lastChat = { name: user.name, text: String(text).slice(0, 40), vote: v || null };
+    if (v) this.vote(user, v);
+    return { game: false, vote: v || null };
   }
 
   // Chat-Text -> Stimme (A, B, "a)", "Option B" ...)
@@ -316,10 +335,10 @@ class Game extends EventEmitter {
 
   // Zustandsmaschine, wird jede Sekunde aufgerufen
   tick(now = this.clock()) {
-    this.maybeQuiet(now); this.maybeEvent(now);
+    this.maybeQuiet(now); this.maybeEvent(now); this.dir.tick(now);
     if (now < this.phaseEndsAt) { this.maybeHalf(now); return; }
     switch (this.phase) {
-      case 'pause': this.startDecision(); break;
+      case 'pause': if (this.holdDecisions || this.dir.holdsStage(now)) { this.phaseEndsAt = now + 1000; break; } this.startDecision(); break;
       case 'announce': this.phase = 'vote'; this.phaseEndsAt = now + this.cfg.decision.voteSec * 1000; this.halfSaid = false; this.lastSaid = false; this.emitState(); break;
       case 'vote': { const t = this.tally(); const clear = t.total >= 6 && Math.abs(t.a - t.b) >= Math.max(4, Math.ceil(t.total * 0.4)); this.say(clear ? 'vote_clear' : 'decision_end', { priority: 6, mood: 'think', fixedKeep: true, fallback: 'decision_end' }); this.resolveDecision(); break; }
       case 'result': this.decision = null; this.phase = 'pause'; this.phaseEndsAt = now + this.cfg.decision.pauseSec * 1000; this.emitState(); break;
@@ -372,6 +391,7 @@ class Game extends EventEmitter {
     this.phase = 'pause'; this.phaseEndsAt = this.clock() + 1000; this.emitState();
   }
   startDecisionNow() { if (this.phase === 'pause' || this.phase === 'result') { this.decision = null; this.phaseEndsAt = 0; this.tick(this.clock()); return true; } return false; }
+  holdDecision(on) { this.holdDecisions = !!on; this.emitState(); }
   newRound() { this.resetRound(); }
   forceGameOver() { if (this.phase !== 'gameover') this.gameOver(); }
   // Zielliste geaendert (Panel): ungueltige IDs aus "gekauft" entfernen

@@ -46,10 +46,32 @@
   <div class="btns">
     <button data-a="decision.start" class="good">Entscheidung jetzt starten</button>
     <button data-a="decision.skip">Entscheidung überspringen</button>
+    <button data-a="decision.hold" data-v="1" id="bhold">Abstimmungen anhalten</button><button data-a="decision.hold" data-v="0" id="bunhold" hidden class="warn">Abstimmungen fortsetzen</button>
     <button data-a="event.start">Doppel-Minute starten</button>
   </div>
   <div class="row"><label>Abstimmung (Sekunden) <input id="svoteSec" type="number" min="10" max="300" step="1"></label><button data-set="voteSec" data-in="svoteSec">Setzen</button></div>
   <div class="btns"><button data-a="round.new" data-confirm="Neue Runde starten? Konto und Ziele werden zurückgesetzt.">Neue Runde</button><button data-a="round.gameover" class="warn" data-confirm="Game Over auslösen?">Game Over auslösen</button></div>
+</details>
+
+<details open><summary>Events &amp; Mitmach-Spiele</summary>
+  <div class="label">Ruhiger Modus (nur Grundfunktionen: keine Events, Challenges, Mini-Spiele und Geschenk-Effekte)</div>
+  <div class="btns seg" id="calm"><button data-set="calm" data-val="true">ruhiger Modus an</button><button data-set="calm" data-val="false">aus</button></div>
+  <div class="label">Zufalls-Events (alle paar Minuten ein Ereignis)</div>
+  <div class="btns seg" id="evon"><button data-set="eventsOn" data-val="true">Events an</button><button data-set="eventsOn" data-val="false">aus</button></div>
+  <div class="row"><label>Abstand von (Min.) <input id="val_eventMinMin" type="number" min="1" max="120" step="1"></label><label>bis (Min.) <input id="val_eventMaxMin" type="number" min="1" max="120" step="1"></label><button id="bevint">OK</button></div>
+  <div class="row"><label>Event jetzt auslösen <select id="selev"></select></label><button class="good" id="bev">Auslösen</button></div>
+  <div class="label">Challenges</div>
+  <div class="btns seg" id="chon"><button data-set="challengesOn" data-val="true">Challenges an</button><button data-set="challengesOn" data-val="false">aus</button></div>
+  <div class="row"><label>Challenge starten <select id="selch"></select></label><button class="good" id="bch">Starten</button></div>
+  <div class="btns"><button data-a="challenge.stop">Challenge abbrechen</button></div>
+  <div class="label">Mini-Spiele im Chat</div>
+  <div class="btns seg" id="mion"><button data-set="miniOn" data-val="true">Mini-Spiele an</button><button data-set="miniOn" data-val="false">aus</button></div>
+  <div class="row"><label>Mini-Spiel starten <select id="selmi"></select></label><button class="good" id="bmi">Starten</button></div>
+  <div class="btns"><button data-a="mini.stop">Mini-Spiel abbrechen</button></div>
+  <div class="label">Geschenk-Effekte (Konfetti, Münzregen, Wackeln als Dank)</div>
+  <div class="btns seg" id="gfon"><button data-set="giftFxOn" data-val="true">Effekte an</button><button data-set="giftFxOn" data-val="false">aus</button></div>
+  <div class="row"><label>Stärke (0,25 bis 3) <input id="val_giftFxScale" type="number" min="0.25" max="3" step="0.25"></label><button data-set="giftFxScale" data-in="val_giftFxScale">OK</button></div>
+  <div class="hint">Texte und Wirkungen stehen in events.json, challenges.json und minigames.json. Bei einer Abstimmung bleiben Einblendungen klein, Mini-Spiele pausieren.</div>
 </details>
 
 <details open><summary>Max redet</summary>

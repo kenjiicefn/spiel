@@ -105,7 +105,8 @@ class Speech {
     const now = this.clock();
     if (ev.key && ev.coalesceMs && this.recent[ev.key] && now - this.recent[ev.key] < ev.coalesceMs) return;
     if (ev.key) this.recent[ev.key] = now;
-    const clip = this.pick(ev.category, ev.who) || (ev.fallback ? this.pick(ev.fallback, ev.who) : null);
+    let clip = this.pick(ev.category, ev.who);
+    for (const f of [].concat(ev.fallback || [])) { if (clip) break; clip = this.pick(f, ev.who); }
     if (!clip) return;
     const item = { ...ev, clip, at: now };
     this.queue.push(item);

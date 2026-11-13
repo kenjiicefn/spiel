@@ -71,7 +71,15 @@ function runAction(ctx, b) {
     case 'rauswurf.set': { const v = num(b.v, 0, 100); if (v === null) return err('0 bis 100'); game.setRauswurf(Math.round(v)); return ok(); }
     case 'decision.start': return game.startDecisionNow() ? ok() : err('Läuft schon');
     case 'decision.skip': game.skipDecision(); return ok();
+    case 'decision.hold': game.holdDecision(b.v === 1 || b.v === true); return ok();
     case 'event.start': return game.startEvent() ? ok() : err('Läuft schon');
+    case 'zevent.start': case 'challenge.start': case 'mini.start': {
+      const id = typeof b.id === 'string' && b.id ? b.id : null;
+      const r = b.a === 'zevent.start' ? game.dir.startEvent(id, { manual: true }) : b.a === 'challenge.start' ? game.dir.startChallenge(id, { manual: true }) : game.dir.startMini(id, { manual: true });
+      return r.ok ? ok() : err(r.error);
+    }
+    case 'challenge.stop': return game.dir.stopChallenge() ? ok() : err('Keine Challenge aktiv');
+    case 'mini.stop': return game.dir.stopMini() ? ok() : err('Kein Mini-Spiel aktiv');
     case 'say': {
       const k = typeof b.category === 'string' ? b.category : '';
       if (!sayable(speech.bank).some(x => x.key === k)) return err('Unbekannte Kategorie');
@@ -93,7 +101,7 @@ function panelState(ctx) {
   return {
     state: game.snapshot(), settings: store.settingsOf(cfg), mood: speech.mood, moodLabel: speech.moodLabel(), moods: require('./speech').MOODS,
     goals: game.goals.map(g => ({ id: g.id, name: g.name, cost: g.cost, icon: g.icon, rauswurfDelta: g.rauswurfDelta || 0, bought: game.bought.has(g.id), final: game.isFinal(g) })),
-    icons: store.ICON_KEYS, say: sayable(speech.bank), idleMode: cfg.idleMode || 'normal'
+    icons: store.ICON_KEYS, say: sayable(speech.bank), lists: game.dir.lists(), idleMode: cfg.idleMode || 'normal'
   };
 }
 

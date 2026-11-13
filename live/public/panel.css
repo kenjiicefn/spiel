@@ -16,7 +16,7 @@ button{background:#25394a;color:var(--txt);border:2px solid #3d5361;border-radiu
 button:hover{background:#2f4a5e}button:active{transform:scale(.97)}
 button.good{background:#14663f;border-color:#1e8f5a}button.warn{background:#6b2a22;border-color:#a8473b}
 .seg button.on{background:var(--amber);color:#10151a;border-color:var(--amber)}
-input{width:100%;background:#0b1217;color:var(--txt);border:2px solid #3d5361;border-radius:8px;padding:9px 10px;font:inherit}
+input,select{width:100%;background:#0b1217;color:var(--txt);border:2px solid #3d5361;border-radius:8px;padding:9px 10px;font:inherit}
 label{display:block;font-size:13px;color:var(--dim);flex:1}
 .row{display:flex;gap:10px;align-items:flex-end;margin:8px 0}
 .row button{flex:none}

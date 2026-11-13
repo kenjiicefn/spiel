@@ -11,7 +11,11 @@ const SETTINGS = {
   roseDiamonds: { min: 1, max: 1000, int: true }, likeEuro: { min: 0, max: 100000 }, likePer: { min: 1, max: 10000, int: true },
   likeEventEvery: { min: 10, max: 1000000, int: true }, likeEventBonus: { min: 0, max: 1000000 },
   voteSec: { min: 10, max: 300, int: true, path: ['decision', 'voteSec'] },
-  idleMode: { enum: ['aus', 'leise', 'normal', 'viel'] }, helpPanel: { bool: true }
+  idleMode: { enum: ['aus', 'leise', 'normal', 'viel'] }, helpPanel: { bool: true },
+  // v1.12: Events, Challenges, Mini-Spiele, Geschenk-Effekte, ruhiger Modus
+  eventsOn: { bool: true, path: ['zufallsEvents', 'enabled'] }, eventMinMin: { min: 1, max: 120, int: true, path: ['zufallsEvents', 'minMin'] }, eventMaxMin: { min: 1, max: 120, int: true, path: ['zufallsEvents', 'maxMin'] },
+  challengesOn: { bool: true, path: ['challenges', 'enabled'] }, miniOn: { bool: true, path: ['miniSpiele', 'enabled'] },
+  giftFxOn: { bool: true, path: ['giftFx', 'enabled'] }, giftFxScale: { min: 0.25, max: 3, path: ['giftFx', 'scale'] }, calm: { bool: true }
 };
 
 function checkSetting(key, v) {
@@ -53,6 +57,10 @@ function loadConfig(dir = __dirname) {
   if (goals && !Array.isArray(goals)) goals = goals.goals;
   if (!Array.isArray(goals) || !goals.length) goals = cfg.goals || [];
   cfg.goals = goals.map((g, i) => Object.assign({ id: 'g' + i, icon: 'stern', rauswurfDelta: 0 }, g));
+  const ex = require('./events');
+  ex.applyDefaults(cfg);
+  const defs = ex.loadDefs(dir);
+  cfg.eventDefs = defs.events; cfg.challengeDefs = defs.challenges; cfg.minigameDefs = defs.minigames;
   const saved = readJson(path.join(dir, 'data', 'settings.json'), {});
   for (const [k, v] of Object.entries(saved)) { const r = checkSetting(k, v); if (r.ok) putSetting(cfg, k, r.value); }
   return cfg;

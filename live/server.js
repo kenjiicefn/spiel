@@ -9,7 +9,7 @@ const { Game } = require('./game');
 const { Speech } = require('./speech');
 
 const store = require('./store');
-const { createPanelRouter } = require('./panel');
+const { createPanelRouter, isLocalRequest } = require('./panel');
 const cfg = store.loadConfig();
 const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, 'decisions.json'), 'utf8'));
 const SIM = process.argv.includes('--sim');
@@ -33,6 +33,7 @@ game.on('state', st => broadcast({ type: 'state', state: st }));
 { const _snap = game.snapshot.bind(game); game.snapshot = () => Object.assign(_snap(), { ver: VERSION, mood: speech.mood, moodLabel: speech.moodLabel() }); }
 game.on('thanks', t => broadcast(Object.assign({ type: 'thanks' }, t)));
 game.on('buy', b => broadcast(Object.assign({ type: 'buy' }, b)));
+game.on('giftfx', f => broadcast(Object.assign({ type: 'giftfx' }, f)));
 game.on('goals-changed', gl => { try { store.saveGoals(gl); } catch (e) { log('goals.json konnte nicht gespeichert werden:', e.message); } });
 app.use('/api/panel', createPanelRouter({ game, speech, cfg, log, persist: { goals: () => {}, settings: () => { try { store.saveSettings(cfg); } catch (e) { log('Einstellungen nicht gespeichert:', e.message); } } } }));
 game.on('say', ev => speech.enqueue(ev));
@@ -44,11 +45,9 @@ wss.on('connection', ws => {
 
 const handlers = {
   chat(user, text) {
-    game.chatCount += 1; game.touch();
-    const v = game.parseVote(text);
-    game.lastChat = { name: user.name, text: String(text).slice(0, 40), vote: v || null };
-    log('Chat:', user.name + ':', String(text).slice(0, 60), v ? '-> Stimme ' + v : '');
-    if (v) { game.vote(user, v); return; }
+    const r = game.chat(user, text);
+    log('Chat:', user.name + ':', String(text).slice(0, 60), r.game ? '-> Mini-Spiel' : r.vote ? '-> Stimme ' + r.vote : '');
+    if (r.vote || r.game) return;
     speech.chat(user, text);
     broadcast({ type: 'chat', user: user.name, text: String(text).slice(0, 80) });
   },
@@ -58,6 +57,11 @@ const handlers = {
   gift: (u, name, diamonds, repeat) => { log('Geschenk', u.name, name, diamonds, 'x' + repeat); game.gift(u, name, diamonds, repeat); },
   like: (n, total) => game.like(n, total),
   viewers: n => { game.viewers = n; },
+  // v1.12: Auslöser fuer Test, Simulator und Panel
+  event: id => game.dir.startEvent(id, { manual: true }),
+  challenge: id => game.dir.startChallenge(id, { manual: true }),
+  minigame: id => game.dir.startMini(id, { manual: true }),
+  snapshot: () => game.snapshot(),
   seen: type => { game.conn = 'live'; game.ev[type] = (game.ev[type] || 0) + 1; }
 };
 
@@ -70,6 +74,18 @@ app.get('/api/test', (req, res) => {
   else if (t === 'share') handlers.share(u);
   else if (t === 'A' || t === 'B') game.vote(u, t);
   else if (t === 'decision') { game.phaseEndsAt = 0; game.tick(Date.now()); }
+  else if (t === 'event' || t === 'challenge' || t === 'minigame' || t === 'chat' || t === 'like') {
+    // neue Test-Auslöser: nur vom eigenen Rechner. /api/test?type=event|challenge|minigame[&id=...], type=chat&u=Name&text=..., type=like&n=100
+    if (!isLocalRequest(req)) return res.status(403).json({ ok: false, error: 'Nur vom eigenen Rechner (localhost) erlaubt' });
+    let r = { ok: true };
+    const id = req.query.id ? String(req.query.id) : null;
+    if (t === 'event') r = handlers.event(id);
+    else if (t === 'challenge') r = handlers.challenge(id);
+    else if (t === 'minigame') r = handlers.minigame(id);
+    else if (t === 'chat') handlers.chat(u, String(req.query.text || '').slice(0, 200));
+    else handlers.like(Math.max(1, Math.min(10000, Number(req.query.n) || 1)), game.likes + (Number(req.query.n) || 1));
+    return res.status(r.ok ? 200 : 400).json(r);
+  }
   else if (t === 'konto') {   // Kontostand direkt setzen, z. B. /api/test?type=konto&v=1000000
     const v = Number(req.query.v);
     if (Number.isFinite(v) && v >= 0) { game.konto = v; if (v > game.record) game.record = v; game.skipGoals(); game.emitState(); log('Kontostand per Link gesetzt:', v); }

@@ -1,13 +1,13 @@
 {
   "name": "max-live",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "Max geht live auf TikTok: Overlay, Chat, A/B-Abstimmung, Spielgeld, Top-Spender, Max-Sätze (Obdachlos oder Millionär)",
   "private": true,
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "sim": "node server.js --sim",
-    "test": "node test/game.test.js",
+    "test": "node test/game.test.js && node test/events.test.js",
     "check": "node tools/check.js"
   },
   "dependencies": {
