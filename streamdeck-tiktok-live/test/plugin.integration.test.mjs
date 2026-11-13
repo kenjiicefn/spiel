@@ -1,0 +1,38 @@
+// Startet das gebaute Plugin gegen einen simulierten Stream-Deck-Server und prueft, dass Tasten gezeichnet werden.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const require = createRequire(import.meta.url);
+const { WebSocketServer } = require("ws");
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "com.kilian.tiktok-live.sdPlugin");
+const manifest = JSON.parse((await import("node:fs")).readFileSync(path.join(dir, "manifest.json"), "utf8"));
+
+test("plugin registers, paints all keys, shows 'Name fehlt' without username", async (t) => {
+  const wss = new WebSocketServer({ port: 0 });
+  const port = wss.address().port;
+  const images = new Map(); const gotRegister = { v: false };
+  const done = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout; images=" + images.size)), 15000);
+    wss.on("connection", (ws) => {
+      ws.on("message", (raw) => {
+        const m = JSON.parse(String(raw));
+        if (m.event === "registerPlugin") {
+          gotRegister.v = true;
+          ws.send(JSON.stringify({ event: "didReceiveGlobalSettings", payload: { settings: {} } }));
+          manifest.Actions.forEach((a, i) => ws.send(JSON.stringify({ event: "willAppear", action: a.UUID, context: "ctx" + i, device: "dev", payload: { controller: "Keypad", coordinates: { column: i, row: 0 }, isInMultiAction: false, settings: {}, state: 0 } })));
+        }
+        if (m.event === "setImage") { images.set(m.context, decodeURIComponent(m.payload.image)); if (images.size === manifest.Actions.length) { clearTimeout(timer); resolve(); } }
+      });
+    });
+  });
+  const info = { application: { font: "Arial", language: "de", platform: "mac", platformVersion: "14", version: "7.1.0" }, plugin: { uuid: manifest.UUID, version: manifest.Version }, devicePixelRatio: 2, colors: {}, devices: [{ id: "dev", name: "Test", size: { columns: 5, rows: 3 }, type: 0 }] };
+  const child = spawn(process.execPath, [path.join(dir, "bin", "plugin.js"), "-port", String(port), "-pluginUUID", "PLUGIN", "-registerEvent", "registerPlugin", "-info", JSON.stringify(info)], { cwd: dir, stdio: "pipe" });
+  let log = ""; child.stdout.on("data", d => log += d); child.stderr.on("data", d => log += d);
+  t.after(() => { child.kill(); wss.close(); });
+  try { await done; } catch (e) { throw new Error(e.message + "\n" + log); }
+  assert.ok(gotRegister.v);
+  for (const svg of images.values()) assert.ok(svg.includes("Name fehlt"), svg.slice(0, 200));
+});

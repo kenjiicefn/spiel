@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>TikTok Live Stats</title>
+  <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+</head>
+<body>
+  <sdpi-item label="TikTok-Name">
+    <sdpi-textfield setting="username" global placeholder="dein_name (ohne @)" required></sdpi-textfield>
+  </sdpi-item>
+  <sdpi-item label="Wert / Diamant">
+    <sdpi-textfield setting="perDiamond" global placeholder="0.005" pattern="[0-9]*[.,]?[0-9]+"></sdpi-textfield>
+  </sdpi-item>
+  <sdpi-item label="Währung">
+    <sdpi-textfield setting="currency" global placeholder="€" maxlength="4"></sdpi-textfield>
+  </sdpi-item>
+  <sdpi-item label="Euler API-Key">
+    <sdpi-password setting="signApiKey" global placeholder="optional"></sdpi-password>
+  </sdpi-item>
+  <sdpi-details open>
+    <summary>Hinweise</summary>
+    <p>Die Einstellungen gelten für alle Tasten des Plugins. Das Plugin verbindet sich automatisch, sobald du live gehst.</p>
+    <p><b>Einnahmen</b> sind eine Schätzung: Diamanten × Wert pro Diamant. TikTok zahlt je nach Land und Abzügen unterschiedlich, passe den Wert an deine Abrechnung an (Standard 0,005).</p>
+    <p>Die Daten kommen über die inoffizielle Live-Schnittstelle. Der Euler API-Key ist optional und macht die Verbindung stabiler.</p>
+    <p>Taste drücken: Anzeige umschalten (bei Verbindungsproblem: neu verbinden). „Live-Dauer“-Taste 1 s halten: alle Zähler zurücksetzen.</p>
+  </sdpi-details>
+</body>
+</html>

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "SDKVersion": 2,
+  "UUID": "com.kilian.tiktok-live",
+  "Name": "TikTok Live Stats",
+  "Version": "1.0.0.0",
+  "Author": "Kilian",
+  "Description": "Zeigt deine TikTok-Live-Zahlen live auf dem Stream Deck: Zuschauer, geschätzte Einnahmen, Likes, neue Follower und Geschenke.",
+  "Category": "TikTok Live Stats",
+  "CategoryIcon": "imgs/plugin/category",
+  "Icon": "imgs/plugin/icon",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": {
+    "Version": "20",
+    "Debug": "enabled"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "PropertyInspectorPath": "ui/settings.html",
+  "Actions": [
+    {
+      "UUID": "com.kilian.tiktok-live.viewers",
+      "Name": "Zuschauer",
+      "Tooltip": "Aktuelle Zuschauerzahl (Taste: Spitze anzeigen)",
+      "Icon": "imgs/actions/viewers",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/viewers-key",
+          "TitleAlignment": "bottom",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.kilian.tiktok-live.earnings",
+      "Name": "Einnahmen",
+      "Tooltip": "Geschätzte Einnahmen aus Geschenken (Taste: Diamanten anzeigen)",
+      "Icon": "imgs/actions/earnings",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/earnings-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.kilian.tiktok-live.likes",
+      "Name": "Likes",
+      "Tooltip": "Likes in diesem Live",
+      "Icon": "imgs/actions/likes",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/likes-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.kilian.tiktok-live.followers",
+      "Name": "Neue Follower",
+      "Tooltip": "Neue Follower seit Session-Start",
+      "Icon": "imgs/actions/followers",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/followers-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.kilian.tiktok-live.gifts",
+      "Name": "Geschenke",
+      "Tooltip": "Anzahl Geschenke und Diamanten (Taste: Top-Geschenk)",
+      "Icon": "imgs/actions/gifts",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/gifts-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.kilian.tiktok-live.session",
+      "Name": "Live-Dauer / Reset",
+      "Tooltip": "Live-Dauer. Taste 1 Sekunde halten setzt alle Zähler zurück.",
+      "Icon": "imgs/actions/session",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/session-key",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ]
+}

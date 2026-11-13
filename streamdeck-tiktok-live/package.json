@@ -1,0 +1,28 @@
+{
+  "name": "streamdeck-tiktok-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stream Deck Plugin: TikTok-Live-Statistiken (Zuschauer, Einnahmen, Likes, Follower, Geschenke)",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w",
+    "test": "node --test test/*.test.ts test/*.test.mjs",
+    "pack": "npm run build && streamdeck pack com.kilian.tiktok-live.sdPlugin -o . --force"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "^3.0.4",
+    "tiktok-live-connector": "^2.5.0"
+  },
+  "devDependencies": {
+    "@elgato/cli": "^1.10.4",
+    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "@types/node": "^26.6.6",
+    "rollup": "^4.68.3",
+    "tslib": "^2.9.1",
+    "typescript": "5.9"
+  }
+}
