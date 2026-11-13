@@ -1,0 +1,20 @@
+# Soundeffekte (ElevenLabs Sound Effects). Zeit = Beginn in der Szene; 'lX' = ab Zeile X der Szene.
+
+Szene 01 @ 0.0: Whoosh, kurzer Fanfaren-Stinger
+Szene 02 @ 0.0: Whoosh
+Szene 02 @ l0: Kassen-Cha-Ching nacheinander, dann Münzregen
+Szene 03 @ 0.0: Twitch-Donation-Alert, Fanfare
+Szene 03 @ l1: Kassen-Cha-Ching
+Szene 04 @ 0.0: Tastaturgeklapper, Hacker-Piepsen
+Szene 04 @ l1: Fehler-Ton
+Szene 05 @ 0.0: LIVE-Jingle
+Szene 05 @ l1: Lachen-Chat, Pop
+Szene 06 @ 0.0: Videocall-Klingeln
+Szene 06 @ l1: Spannungston, Streicher-Stich
+Szene 07 @ 0.0: Jubel, Zähler tickt hoch
+Szene 07 @ l1: Klopfen an der Tür
+Szene 08 @ 0.0: E-Mail-Ping
+Szene 08 @ l1: Spannungston
+Szene 09 @ 0.0: Whoosh, Trommelwirbel kurz
+
+MUSIK: Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 150 Sekunden

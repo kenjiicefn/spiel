@@ -227,5 +227,55 @@ def tag3():
     }
 
 
+def tag4():
+    """ENTWURF Tag 4 'Chads Kurs' (Abstimmung Tag 3: B, Chad blossstellen, 83 %). Zahlen: community.json Tag 3."""
+    return {
+        "tag": 4, "title": "Chads Kurs",
+        "hook": "Ihr habt entschieden: Ich stelle Chad bloß.",
+        "shots": [
+            {"still": "t4_01_umfrage", "konto": 18287.0, "tage": 29, "what": "Umfrage-Karte: B Chad bloßstellen 83 %, 589 Stimmen, GEWONNEN.",
+             "sfx": [(0.0, "Whoosh, kurzer Fanfaren-Stinger")],
+             "lines": [L("max", "[excited] Tag vier! Fünfhundertneunundachtzig Stimmen. Dreiundachtzig Prozent wollten: Chad bloßstellen!", "TAG 4! *589* STIMMEN. *83 %:* *CHAD* BLOSSSTELLEN!"),
+                       L("max", "[nervous] Okay. Aber erst die Abrechnung.", "OKAY. ABER ERST DIE *ABRECHNUNG.*")]},
+            {"still": "t4_02_abrechnung", "konto": 26513.0, "tage": 29, "what": "Abrechnungskarte: 416 Likes, 38 Kommentare, 216 Teilen, 383 Follower = +5.402 €, Nachzügler +2.824 €.",
+             "sfx": [(0.0, "Whoosh"), ("l0", "Kassen-Cha-Ching nacheinander, dann Münzregen")],
+             "lines": [L("max", "Vierhundertsechzehn Likes. Zweihundertsechzehn Mal geteilt. Dreihundertdreiundachtzig neue Follower.", "*416* LIKES. *216* MAL GETEILT. *383* NEUE FOLLOWER."),
+                       L("max", "[shocked] Fünftausendvierhundertzwei Euro! Plus Nachzügler: Zweitausendachthundertvierundzwanzig!", "*+5.402 €!* PLUS NACHZÜGLER: *+2.824 €!*")]},
+            {"still": "t4_03_spende", "konto": 27263.0, "tage": 29, "what": "Twitch-Alert: fabrice.bhmer7 spendet 250 Subs (+750 €).",
+             "sfx": [(0.0, "Twitch-Donation-Alert, Fanfare"), ("l1", "Kassen-Cha-Ching")],
+             "lines": [L("max", "Fabrice schreibt: Ich spende zweihundertfünfzig Subs.", "*FABRICE:* „ICH SPENDE *250 SUBS.*“"),
+                       L("max", "[excited] Siebenhundertfünfzig Euro! Danke, Fabrice! Das Konto: siebenundzwanzigtausend!", "*750 €!* DANKE, FABRICE! KONTO: *27.263 €!*")]},
+            {"still": "t4_04_pixel", "konto": 27263.0, "tage": 29, "what": "Pixel mit drei Bildschirmen, hackt Chads Kurs-Zugang.",
+             "sfx": [(0.0, "Tastaturgeklapper, Hacker-Piepsen"), ("l1", "Fehler-Ton")],
+             "lines": [L("pixel", "[excited] Max! Ich bin im Kurs! Ich hab Chads Zugang geknackt!", "PIXEL: MAX! ICH BIN IM *KURS!* *CHADS ZUGANG* GEKNACKT!"),
+                       L("pixel", "[excited] Und rate mal: Das sind alles Gratis-Videos. Teilweise von dir!", "PIXEL: DAS SIND ALLES *GRATIS-VIDEOS.* TEILWEISE *VON DIR!*")]},
+            {"still": "t4_05_live", "konto": 27263.0, "tage": 29, "what": "Max live, liest Chads Kurs vor. Chat tobt.",
+             "sfx": [(0.0, "LIVE-Jingle"), ("l1", "Lachen-Chat, Pop")],
+             "lines": [L("max", "[deadpan] Achtung, Chat. Ich lese vor: Schritt eins. Hol dir Follower.", "ICH LESE VOR: *SCHRITT EINS.* HOL DIR *FOLLOWER.*"),
+                       L("max", "[laughs] Schritt zwei: Hol dir mehr Follower. Das ist der ganze Kurs. Für neunhundertneunundneunzig Euro!", "*SCHRITT ZWEI:* HOL DIR *MEHR* FOLLOWER. DAS IST DER GANZE KURS! *999 €!*")]},
+            {"still": "t4_06_chad", "konto": 27263.0, "tage": 29, "what": "Chad ruft per Video rein, wird weiß, droht mit Anwalt.",
+             "sfx": [(0.0, "Videocall-Klingeln"), ("l1", "Spannungston, Streicher-Stich")],
+             "lines": [L("chad", "[angry] Max! Sofort aufhören! Das ist geistiges Eigentum!", "CHAD: MAX! *SOFORT AUFHÖREN!* DAS IST *GEISTIGES EIGENTUM!*"),
+                       L("max", "[laughs] Chad, das ist ein Gratis-Video von mir.", "CHAD, DAS IST EIN *GRATIS-VIDEO* VON *MIR.*"),
+                       L("chad", "[smooth] Du hörst von meinem Anwalt. Ich komme wieder.", "CHAD: DU HÖRST VON MEINEM *ANWALT.* ICH KOMME *WIEDER.*")]},
+            {"still": "t4_07_viral", "konto": 27263.0, "tage": 29, "what": "Follower-Zähler springt, Chat jubelt, Kowalski klopft.",
+             "sfx": [(0.0, "Jubel, Zähler tickt hoch"), ("l1", "Klopfen an der Tür")],
+             "lines": [L("max", "[excited] Chat! Wir haben Chad besiegt! Die Follower rasten aus!", "*CHAD BESIEGT!* DIE FOLLOWER RASTEN *AUS!*"),
+                       L("kowalski", "[annoyed] Herr Berger. Es ist spät. Ruhe.", "KOWALSKI: HERR BERGER. ES IST SPÄT. *RUHE.*")]},
+            {"still": "t4_08_abmahnung", "konto": 27263.0, "tage": 29, "what": "E-Mail von Chad: Abmahnung 15.000 € oder Klage, Frist 3 Tage.",
+             "sfx": [(0.0, "E-Mail-Ping"), ("l1", "Spannungston")],
+             "lines": [L("max", "[nervous] Neue E-Mail. Von Chad. Betreff: Abmahnung.", "NEUE E-MAIL. VON *CHAD.* BETREFF: *ABMAHNUNG.*"),
+                       L("max", "[shocked] Fünfzehntausend Euro. Oder Klage. Frist: drei Tage.", "*15.000 €.* ODER *KLAGE.* FRIST: *3 TAGE.*")]},
+            {"still": "t4_09_ab", "konto": 27263.0, "tage": 29, "what": "A/B-Karte.",
+             "sfx": [(0.0, "Whoosh, Trommelwirbel kurz")],
+             "lines": [L("max", "[nervous] Ihr entscheidet. A: Ich bezahle die fünfzehntausend. B: Ich hole einen Anwalt aus dem Chat.", "*A:* ICH *BEZAHLE* DIE 15.000 €. *B:* ICH HOLE EINEN *ANWALT* AUS DEM CHAT."),
+                       L("max", "Stimmt in der Umfrage ab. Teilen bringt fünf Euro, ein Follower zehn!", "STIMMT IN DER *UMFRAGE* AB. TEILEN = *5 €.* FOLLOWER = *10 €!*")]},
+        ],
+        "musik": "Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 150 Sekunden",
+        "caption": "Tag 4: Pixel hackt Chads Kurs und Max stellt ihn live bloß 😂 Aber dann kommt die Abmahnung… 15.000 €! 😱\n♥ 1 Like = 1 € · ✎ 1 Kommentar = 2 € · ➤ 1 Teilen = 5 € · ★ 1 Follower = 10 €\nStimm ab: A oder B? (Kein echtes Geld, reine Comic-Story)\n#streameroderobdachlos #twitch #streamer #storytime #comic #fyp #viral #duentscheidest",
+        "pinned": "A oder B? 👇 A = 15.000 € bezahlen · B = Anwalt aus dem Chat holen. Teilen = 5 €, Follower = 10 €! Dein Spenden-Kommentar kann in der nächsten Folge landen.",
+    }
+
+
 def get(tag):
-    return {1: tag1, 2: tag2, 3: tag3}[tag]()
+    return {1: tag1, 2: tag2, 3: tag3, 4: tag4}[tag]()
