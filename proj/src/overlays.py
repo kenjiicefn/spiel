@@ -255,9 +255,10 @@ def card_goal(o, blink):
         c.rect(58, 148, 58 + 824 * prog, 222, (110, 200, 255, 255), r=26)
         c.text((470, 185), f"{cur:,} / {goal:,}".replace(",", "."), 52, WHITE, ow=6)
         c.rect(50, 270, 890, 410, (30, 140, 80, 255) if blink else (24, 110, 66, 255), r=30, ow=8)
-        c.text((470, 312), "BEI 4.000: LIVE-STREAM", 50, WHITE, ow=6)
+        done = cur >= goal
+        c.text((470, 312), "LIVE-STREAM FREIGESCHALTET" if done else "BEI 4.000: LIVE-STREAM", 50, WHITE, ow=6)
         c.text((470, 370), "LIVE-GESCHENKE = SPENDEN", 40, (220, 255, 230, 255), ow=5)
-        c.text((470, 455), f"NOCH {goal - cur:,} FOLLOWER".replace(",", "."), 54, GOLD, ow=6)
+        c.text((470, 455), "ZIEL ERREICHT!" if done else f"NOCH {goal - cur:,} FOLLOWER".replace(",", "."), 54, GOLD, ow=6)
         return c.out()
     return cached(("goal", id(o), blink), mk)
 
