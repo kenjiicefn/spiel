@@ -186,3 +186,5 @@ body.panel-open #panelTab{right:380px}
 #sgstamp small{display:block;font-size:11px;letter-spacing:1px;font-family:"InterX","Segoe UI",sans-serif}
 .sg{font-family:"InterX","Segoe UI",sans-serif;font-size:.5em;opacity:.8;letter-spacing:1px;margin-left:6px}
 #wheelRes small{display:block;font-size:22px;color:#9fd0d8;letter-spacing:2px}
+#help.guess{background:#19e3ff;border-color:#04323a}#help.guess #helpL{width:100%;background:#04323a;color:#19e3ff;font-size:38px}#help.guess #helpR{display:none}
+#help.hearts{background:#ff7aa8;border-color:#4a0f26}#help.hearts #helpL{width:100%;background-color:#4a0f26;background-image:linear-gradient(90deg,#a3295a,#a3295a);background-repeat:no-repeat;background-size:var(--p,0%) 100%;color:#ffb3cd;font-size:38px}#help.hearts #helpR{display:none}

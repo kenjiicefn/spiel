@@ -179,5 +179,5 @@ test("Satzbank: alle Kauf-Saetze gehoeren zu einem Ziel, Aufforderungen/Begruess
   const clips = JSON.parse(fs.readFileSync(path.join(__dirname, "../public/audio/lines.json"), "utf8")).clips; const cats = new Set(clips.map(c => c.cat));
   for (const c of cats) if (c.startsWith("buy_")) assert.ok(REAL_GOALS.some(g => "buy_" + g.id === c), c);
   for (const c of ["cta_like", "cta_follow", "cta_share", "cta_gift", "cta_vote", "greet_morning", "greet_day", "greet_evening", "greet_night", "mood_gut", "mood_muede", "mood_hungrig", "mood_nervoes", "quiet", "live_30", "wish_start", "wish_result"]) assert.ok(cats.has(c), c);
-  for (const c of clips) assert.ok(fs.existsSync(path.join(__dirname, "../public/audio", c.file)), c.file);
+  for (const c of clips) if (c.file) assert.ok(fs.existsSync(path.join(__dirname, "../public/audio", c.file)), c.file);
 });

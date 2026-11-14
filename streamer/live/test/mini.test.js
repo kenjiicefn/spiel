@@ -115,11 +115,65 @@ test("Overlay-HTML enthaelt keinen festen Geschenk-Text (nur per Skript, nie im 
   assert.ok(!/geschenk|rose|spende/i.test(html));
 });
 
-test("Glücksrad ist standardmäßig aus (Konfiguration); Like-Rush und Alarm laufen von allein, das Rad geht nur per Knopf im Panel", () => {
+test("Glücksrad ist standardmäßig aus (Konfiguration); Like-Rush (nur wenn rush.auto an) und Alarm laufen von allein, das Rad geht nur per Knopf im Panel", () => {
   const cfgFile = require("../config/config.json"); assert.strictEqual(cfgFile.mini.wheel.enabled, false); assert.strictEqual(cfgFile.mini.rush.enabled, true); assert.strictEqual(cfgFile.mini.alarm.enabled, true);
-  const ON = JSON.parse(JSON.stringify(cfgFile.mini)); ON.wheel.enabled = false; ON.rush.firstSec = 5;
+  const ON = JSON.parse(JSON.stringify(cfgFile.mini)); ON.wheel.enabled = false; ON.rush.firstSec = 5; ON.rush.auto = true;
   const m = quiet({ mini: ON, wheelGifts: true, strictMode: false }); m.game.share("u", "Tom"); m.game.gift("v", "Vic", "Rose", 1, 1); assert.strictEqual(m.game.mini, null, "kein Rad von allein");
   m.adv(8); assert.strictEqual(m.game.mini && m.game.mini.kind, "rush", "Like-Rush startet von allein");
   const { runAction } = require("../lib/panel"); const n = quiet({ mini: ON }); const ctx = { game: n.game, bank: n.bank, cfg: n.cfg, persist: { goals() {}, settings() {} } };
   assert.ok(runAction(ctx, { a: "mini.wheel" }).ok); assert.ok(n.game.mini);
+});
+
+test("Maximal-sicher: Geschenke geben kein Spielgeld, keine Rangliste, nur Danke; mit Schalter wieder Geld", () => {
+  const a = quiet({ giftsGiveMoney: false }); const k = a.game.konto;
+  a.game.gift("u1", "Lisa", "Rose", 1, 3); a.game.gift("u2", "Tom", "Lion", 29999, 1);
+  assert.strictEqual(a.game.konto, k); assert.deepStrictEqual(a.game.topDonors(), []); assert.strictEqual(a.game.thanks[0].amount, 0); assert.strictEqual(a.game.thanks[0].kind, "gift"); assert.ok(a.game.speaker.busy());
+  const b = quiet({ giftsGiveMoney: true }); b.game.gift("u1", "Lisa", "Rose", 1, 1); assert.ok(b.game.konto > b.game.cfg.startKonto);
+  assert.strictEqual(require("../config/config.json").giftsGiveMoney, false, "Standard: Geschenke geben kein Spielgeld");
+});
+test("Stimme (KI-Audio): ohne Schalter nur Text, mit Schalter Audio", () => {
+  assert.strictEqual(require("../config/config.json").voice, true, "Stimme ist standardmäßig an");
+  const a = quiet({ voice: false }); a.game.speaker.say("max", "join", 10, 5000); a.adv(1); const s = a.game.snapshot(); assert.ok(s.speech && s.speech.text && s.speech.file === null); assert.strictEqual(s.voice, false);
+  const b = quiet({ voice: true }); b.game.speaker.say("max", "join", 10, 5000); b.adv(1); assert.ok(b.game.snapshot().speech.file); assert.strictEqual(b.game.snapshot().voice, true);
+});
+test("Streamer tippt einen Satz: erscheint in der Sprechblase, ohne Audio, wird gekuerzt und bereinigt", () => {
+  const m = quiet(); const { runAction } = require("../lib/panel"); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
+  assert.ok(runAction(ctx, { a: "bubble", text: "Hallo <b>Chat</b>, schön dass ihr da seid!" }).ok); const s = m.game.snapshot().speech;
+  assert.ok(s && s.text.includes("Hallo") && !s.text.includes("<") && s.file === null);
+  assert.ok(!runAction(ctx, { a: "bubble", text: "" }).ok); assert.ok(!runAction(ctx, { a: "bubble", text: "x".repeat(300) }).ok); assert.ok(!runAction(ctx, { a: "bubble", text: 5 }).ok);
+});
+test("Zahlenraten: richtige Zahl gewinnt Spielgeld, jeder nur ein Versuch, sonst niemand; zaehlt nicht als A/B-Stimme", () => {
+  const { game, adv } = quiet(); game.rng = seeded(4); assert.ok(game.startGuess()); const t = game.mini.target; assert.ok(t >= 1 && t <= 10); const k = game.konto;
+  const wrong = t === 1 ? "2" : "1"; game.chat("u1", wrong, "Eins"); game.chat("u1", String(t), "Eins"); assert.strictEqual(game.mini.state, "run", "ein Versuch pro Person");
+  assert.deepStrictEqual(game.counts(), { a: 0, b: 0 }); assert.strictEqual(Object.keys(game.pending).length, 0);
+  game.chat("u2", String(t), "𝕷𝖎𝖘𝖆"); assert.strictEqual(game.mini.state, "win"); assert.strictEqual(game.snapshot().mini.winner, "Lisa"); assert.strictEqual(game.konto, k + game.mini.bonus);
+  adv(8); assert.strictEqual(game.mini, null);
+  const m = quiet(); m.game.startGuess(); m.adv(m.game.cfg.mini.guess.durSec + 1); assert.strictEqual(m.game.mini.state, "fail");
+  const p = quiet(); p.game.phase = "vote"; assert.strictEqual(p.game.startGuess(), false);
+});
+test("Herzchen-Welle: genug Herzen im Chat (höchstens 3 je Person) = Bonus, sonst verpasst", () => {
+  const { game } = quiet(); assert.ok(game.startHearts()); const need = game.mini.need, k = game.konto;
+  for (let i = 0; i < 10; i++) game.chat("spam", "❤️❤️", "S"); assert.strictEqual(game.mini.count, 3);
+  for (let i = 0; i < need; i++) game.chat("u" + i, "💚", "U"); assert.strictEqual(game.mini.state, "win"); assert.strictEqual(game.konto, k + game.mini.bonus);
+  const m = quiet(); m.game.startHearts(); m.game.chat("a", "❤", "A"); m.adv(m.game.cfg.mini.hearts.durSec + 1); assert.strictEqual(m.game.mini.state, "fail");
+});
+test("Neue Chat-Spiele starten von allein in der Pause, im Panel schaltbar und startbar; Entscheidung wartet", () => {
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); ON.guess.firstSec = 5; ON.hearts.firstSec = 9999; ON.alarm.firstSec = 9999;
+  const m = quiet({ mini: ON }); m.adv(7); assert.strictEqual(m.game.mini && m.game.mini.kind, "guess"); m.adv(5); assert.notStrictEqual(m.game.phase, "announce");
+  const { runAction } = require("../lib/panel"); const n = quiet(); const ctx = { game: n.game, bank: n.bank, cfg: n.cfg, persist: { goals() {}, settings() {} } };
+  assert.ok(runAction(ctx, { a: "mini.guess" }).ok); n.adv(40); n.game.phase = "pause"; n.game.phaseEnd = n.game.now() + 1e9; n.game.mini = null; assert.ok(runAction(ctx, { a: "mini.hearts" }).ok);
+  for (const k of ["voice", "giftsGiveMoney", "rushAuto", "guessOn", "heartsOn"]) { assert.ok(runAction(ctx, { a: "setting.set", key: k, v: true }).ok, k); assert.ok(!runAction(ctx, { a: "setting.set", key: k, v: "ja" }).ok, k); }
+  assert.strictEqual(require("../config/config.json").mini.rush.auto, false, "Like-Rush startet standardmäßig nicht von allein");
+});
+
+test("Preset 'Maximal sicher' schaltet alles Riskante aus; Dankes-Saetze versprechen kein Geld, wenn Geschenke kein Spielgeld geben", () => {
+  const m = quiet({ strictMode: false, safeMode: false, ctaMode: "auto", giftsGiveMoney: true, wheelGifts: true });
+  const { runAction } = require("../lib/panel"); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
+  assert.ok(runAction(ctx, { a: "preset.safe" }).ok);
+  assert.deepStrictEqual([m.cfg.strictMode, m.cfg.safeMode, m.cfg.ctaMode, m.cfg.giftsGiveMoney, m.cfg.wheelGifts, m.cfg.mini.wheel.enabled, m.cfg.mini.rush.auto], [true, true, "manual", false, false, false, false]);
+  const { isGiftMoneyClip } = require("../lib/safe"); const { Bank } = require("../lib/sayings"); const { clips } = require("./helpers");
+  const bank = new Bank(clips, { reject: c => isGiftMoneyClip(c) });
+  for (const cat of ["rose", "gift_small", "gift_big", "gift_huge", "topdonor_new"]) for (let i = 0; i < 80; i++) { const c = bank.pick("max", cat); if (c) assert.ok(!isGiftMoneyClip(c) && !/(euro|konto|geld|ziel)/i.test(c.text), c.text); }
+  assert.ok(bank.pick("max", "rose") && bank.pick("max", "gift_big") && bank.pick("max", "gift_huge"), "es bleiben Dank-Saetze");
+  assert.strictEqual(bank.pick("max", "topdonor_new"), null);
 });

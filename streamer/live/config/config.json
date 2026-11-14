@@ -70,7 +70,8 @@
    ],
    "durSec": 30,
    "target": 120,
-   "bonus": 500
+   "bonus": 500,
+   "auto": false
   },
   "alarm": {
    "enabled": true,
@@ -88,6 +89,27 @@
   "wheel": {
    "enabled": false,
    "minGapSec": 90
+  },
+  "guess": {
+   "enabled": true,
+   "firstSec": 600,
+   "everySec": [
+    900,
+    1200
+   ],
+   "durSec": 25,
+   "bonus": 100
+  },
+  "hearts": {
+   "enabled": true,
+   "firstSec": 900,
+   "everySec": [
+    900,
+    1200
+   ],
+   "durSec": 30,
+   "need": 20,
+   "bonus": 150
   }
  },
  "followStreak": {
@@ -104,5 +126,7 @@
  },
  "wheelGifts": false,
  "strictMode": true,
- "ctaMode": "manual"
+ "ctaMode": "manual",
+ "voice": true,
+ "giftsGiveMoney": false
 }

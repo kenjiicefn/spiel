@@ -3798,6 +3798,102 @@
    "text": "Puh, die Miete ist durch! Danke euch!",
    "dur": 3.44,
    "quelle": "runde3"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "guess_start",
+   "text": "Zahlenraten! Ich denke an eine Zahl von eins bis zehn. Schreibt sie in den Chat!",
+   "dur": 6.2,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "guess_start",
+   "text": "Wer errät meine Zahl zwischen eins und zehn? Schreibt los!",
+   "dur": 5.0,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "guess_win",
+   "text": "Richtig! Du hast meine Zahl erraten, Respekt!",
+   "dur": 4.3,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "guess_win",
+   "text": "Volltreffer! Die Zahl war genau diese!",
+   "dur": 3.9,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "guess_none",
+   "text": "Niemand hat sie erraten. Die Zahl bleibt mein Geheimnis!",
+   "dur": 4.9,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "guess_none",
+   "text": "Keiner hat sie gefunden, beim nächsten Mal klappt es!",
+   "dur": 4.7,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "hearts_start",
+   "text": "Herzchen-Welle! Schreibt ein Herz in den Chat, so viele ihr könnt!",
+   "dur": 5.4,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "hearts_start",
+   "text": "Zeigt mir Liebe! Herzen in den Chat, los!",
+   "dur": 4.1,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "hearts_win",
+   "text": "So viele Herzen! Ihr macht mich richtig glücklich!",
+   "dur": 4.5,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "hearts_win",
+   "text": "Herzchen-Welle geschafft! Danke, ihr Lieben!",
+   "dur": 4.2,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "hearts_fail",
+   "text": "Ein paar Herzen fehlten noch. Beim nächsten Mal!",
+   "dur": 4.4,
+   "quelle": "text"
+  },
+  {
+   "file": null,
+   "who": "max",
+   "cat": "hearts_fail",
+   "text": "Fast geschafft, die Herzen reichen leider nicht ganz.",
+   "dur": 4.7,
+   "quelle": "text"
   }
  ]
 }

@@ -26,7 +26,7 @@ class Game {
     this.thanks = []; this.thanksId = 0; this.buyFx = null; this.event = null; this.likeRest = 0; this.sinceWish = 0; this.wishNo = 0;
     const t0 = this.now();
     this.liveStart = t0; this.liveDone = {}; this.greeted = false; this.lastActivity = t0; this.ctaBag = []; this.lastCta = null;
-    const M = this.cfg.mini || {}; this.nextRushAt = t0 + ((M.rush && M.rush.firstSec) || 420) * 1000; this.nextAlarmAt = t0 + ((M.alarm && M.alarm.firstSec) || 600) * 1000;
+    const M = this.cfg.mini || {}; this.nextRushAt = t0 + ((M.rush && M.rush.firstSec) || 420) * 1000; this.nextAlarmAt = t0 + ((M.alarm && M.alarm.firstSec) || 600) * 1000; this.nextGuessAt = t0 + ((M.guess && M.guess.firstSec) || 600) * 1000; this.nextHeartsAt = t0 + ((M.hearts && M.hearts.firstSec) || 900) * 1000;
     const GM = this.cfg.giftMention || { everySec: [900, 1500], showSec: 20 }; this.nextGiftAt = t0 + (GM.everySec[0] + this.rng() * (GM.everySec[1] - GM.everySec[0])) * 1000; this.giftShowUntil = 0;
     this.nextCtaAt = t0 + 60000; this.nextEventAt = t0 + ((this.cfg.miniEvent && this.cfg.miniEvent.firstSec) || 300) * 1000;
     this.mood = this.chooseMood();
@@ -121,8 +121,11 @@ class Game {
   addThanks(kind, name, text, amount) {
     this.thanksId++; this.thanks.unshift({ id: this.thanksId, kind, name: showName(name), text, amount: Math.round(amount), at: this.now() }); this.thanks.length = Math.min(this.thanks.length, 6);
   }
-  chat(userId, text) {
+  chat(userId, text, userName) {
     this.stats.chat++;
+    const m0 = this.mini;
+    if (m0 && m0.state === "run" && m0.kind === "hearts" && /[❤💚💜♥🧡💛💙🤍🖤💖💗💓💞]/u.test(String(text || ""))) { this.heartHit(userId); return; }
+    if (m0 && m0.state === "run" && m0.kind === "guess" && /^(10|[1-9])$/.test(String(text || "").normalize("NFKC").trim())) { this.guessHit(userId, userName, Number(String(text).normalize("NFKC").trim())); return; }
     const v = parseVote(text);
     if (v && this.mini && this.mini.kind === "alarm" && this.mini.state === "run") { this.alarmHit(userId); return; }     // A/B ablenken zaehlt nicht als Stimme
     if (v) { this.vote(userId, v); return; }
@@ -150,12 +153,17 @@ class Game {
     const v = this.cfg.values; this.stats.gifts++; this.touch();
     name = showName(name);
     const isRose = /^(rose|rosa|ros[ée])$/i.test(gift);
+    const what = (repeat > 1 ? repeat + "× " : "") + cleanName(gift, 20, "Geschenk");
+    if (this.cfg.giftsGiveMoney === false) {                       // Maximal-sicher (Standard): Geschenke geben KEIN Spielgeld und keine Rangliste, nur ein Danke
+      this.addThanks("gift", name, what, 0);
+      this.speaker.say("max", isRose ? "rose" : "gift_small", 35, 9000); this.setFace("joy", 3000);
+      return;
+    }
     let amount = isRose ? v.rose * repeat : Math.max(1, diamonds) * repeat * v.perDiamond;
     amount = this.boost(Math.min(amount, v.maxPerGift));
     const before = this.leader();
     this.donors[userId] = this.donors[userId] || { name, amount: 0 };
     this.donors[userId].name = name; this.donors[userId].amount += amount;
-    const what = (repeat > 1 ? repeat + "× " : "") + cleanName(gift, 20, "Geschenk");
     this.ticker.unshift({ name, what, amount: Math.round(amount) }); this.ticker.length = Math.min(this.ticker.length, 5);
     this.addThanks("gift", name, what, amount);
     this.addMoney(amount, what);
@@ -285,7 +293,7 @@ class Game {
       this.speaker.tick(); return;
     }
     if (t >= this.rent.nextAt) this.doRent();
-    if (this.phase === "pause" && t >= this.phaseEnd) { if (!(this.mini && this.mini.kind === "alarm")) this.startDecision(); }
+    if (this.phase === "pause" && t >= this.phaseEnd) { if (!(this.mini && (this.mini.kind === "alarm" || this.mini.kind === "guess" || this.mini.kind === "hearts"))) this.startDecision(); }
     else if (this.phase === "announce" && t >= this.phaseEnd) { this.phase = "vote"; this.phaseEnd = this.voteEnd; }
     else if (this.phase === "vote") {
       const left = (this.voteEnd - t) / 1000, half = T.voteSec / 2;
@@ -368,6 +376,8 @@ class Game {
     const m = this.mini; if (!m) return null;
     const o = { kind: m.kind, state: m.state };
     if (m.kind === "rush") Object.assign(o, { count: m.count, target: m.target, seconds: Math.max(0, Math.ceil((m.endsAt - t) / 1000)), bonus: m.bonus });
+    else if (m.kind === "guess") Object.assign(o, { seconds: Math.max(0, Math.ceil((m.endsAt - t) / 1000)), winner: m.winner || null, target: m.state === "run" ? null : m.target, bonus: m.bonus });
+    else if (m.kind === "hearts") Object.assign(o, { count: m.count, target: m.need, seconds: Math.max(0, Math.ceil((m.endsAt - t) / 1000)), bonus: m.bonus });
     else if (m.kind === "alarm") Object.assign(o, { count: m.count, target: m.need, seconds: Math.max(0, Math.ceil((m.endsAt - t) / 1000)) });
     else Object.assign(o, { name: m.name, label: m.label, id: m.id, key: m.until });
     return o;
@@ -422,6 +432,44 @@ class Game {
     else { this.addRisk(c.riskFail == null ? 12 : c.riskFail); this.speaker.say("kowalski", "alarm_fail", 80, 8000); this.setFace("scream", 3000); }
     this.nextAlarmAt = t + this.rnd(...(c.everySec || [720, 1080])) * 1000;
   }
+  startGuess(t = this.now()) {
+    const c = ((this.cfg.mini || {}).guess) || {};
+    if (this.mini || this.over || this.phase !== "pause") return false;
+    this.mini = { kind: "guess", state: "run", target: 1 + Math.floor(this.rng() * 10), endsAt: t + (c.durSec || 25) * 1000, bonus: c.bonus || 100, tried: new Set(), c };
+    this.speaker.say("max", "guess_start", 78, 8000); return true;
+  }
+  guessHit(userId, name, n) {
+    const m = this.mini; if (!m || m.tried.has(userId)) return; m.tried.add(userId); this.touch();
+    if (n === m.target) {
+      m.state = "win"; m.winner = showName(name || ""); m.resultUntil = this.now() + 7000;
+      this.addMoney(m.bonus, "Zahl erraten"); this.addThanks("share", m.winner, "hat die Zahl erraten!", m.bonus);
+      this.speaker.say("max", "guess_win", 76, 8000); this.setFace("joy", 4000);
+      this.nextGuessAt = this.now() + this.rnd(...(m.c.everySec || [900, 1200])) * 1000;
+    }
+  }
+  endGuess() {
+    const m = this.mini; if (!m || m.kind !== "guess") return;
+    m.state = "fail"; m.resultUntil = this.now() + 6000; this.speaker.say("max", "guess_none", 60, 8000);
+    this.nextGuessAt = this.now() + this.rnd(...(m.c.everySec || [900, 1200])) * 1000;
+  }
+  startHearts(t = this.now()) {
+    const c = ((this.cfg.mini || {}).hearts) || {};
+    if (this.mini || this.over || this.phase !== "pause") return false;
+    this.mini = { kind: "hearts", state: "run", count: 0, perUser: {}, need: c.need || 20, endsAt: t + (c.durSec || 30) * 1000, bonus: c.bonus || 150, c };
+    this.speaker.say("max", "hearts_start", 78, 8000); return true;
+  }
+  heartHit(userId) {
+    const m = this.mini; if (!m) return; m.perUser[userId] = (m.perUser[userId] || 0) + 1; if (m.perUser[userId] > 3) return;
+    m.count++; this.touch();
+    if (m.count >= m.need) this.endHearts(true);
+  }
+  endHearts(win) {
+    const m = this.mini; if (!m || m.kind !== "hearts") return; const t = this.now();
+    m.state = win ? "win" : "fail"; m.resultUntil = t + 6000;
+    if (win) { this.addMoney(m.bonus, "Herzchen-Welle"); this.addThanks("share", "HERZCHEN-WELLE", "geschafft!", m.bonus); this.speaker.say("max", "hearts_win", 76, 8000); this.setFace("joy", 4000); }
+    else this.speaker.say("max", "hearts_fail", 60, 8000);
+    this.nextHeartsAt = t + this.rnd(...(m.c.everySec || [900, 1200])) * 1000;
+  }
   maybeWheel(name, force = false, source = "other") {
     const c = ((this.cfg.mini || {}).wheel) || {}, t = this.now();
     if (!force && (c.enabled === false || t - this.wheelAt < (c.minGapSec || 90) * 1000)) return false;
@@ -446,14 +494,20 @@ class Game {
     if (m) {
       if (m.kind === "rush" && m.state === "run" && t >= m.endsAt) this.endRush(false);
       else if (m.kind === "alarm" && m.state === "run" && t >= m.endsAt) this.endAlarm(false);
+      else if (m.kind === "guess" && m.state === "run" && t >= m.endsAt) this.endGuess();
+      else if (m.kind === "hearts" && m.state === "run" && t >= m.endsAt) this.endHearts(false);
       else if (m.state !== "run" && t >= m.resultUntil) this.mini = null;
       return;
     }
     if (this.over || this.event) return;
     if (M.alarm && M.alarm.enabled !== false && t >= this.nextAlarmAt && this.phase === "pause") this.startAlarm(t);
-    else if (M.rush && M.rush.enabled !== false && t >= this.nextRushAt && this.phase !== "gameover") this.startRush(t);
+    else if (M.guess && M.guess.enabled !== false && t >= this.nextGuessAt && this.phase === "pause") this.startGuess(t);
+    else if (M.hearts && M.hearts.enabled !== false && t >= this.nextHeartsAt && this.phase === "pause") this.startHearts(t);
+    else if (M.rush && M.rush.enabled !== false && M.rush.auto !== false && t >= this.nextRushAt && this.phase !== "gameover") this.startRush(t);
   }
 
+  // Der Streamer tippt einen Satz in Echtzeit, Max sagt ihn in der Sprechblase (echte, nicht aufgezeichnete Interaktion)
+  bubble(text, who = "max") { return this.speaker.sayText(who, cleanName(text, 140, "")); }
   // ------------------------------------------------------------------ Steuer-Panel
   setKonto(v) { this.konto = Math.max(0, eur(v)); this.peak = Math.max(this.peak || 0, this.konto); this.skipGoals(); for (const m of MILESTONES) if (this.konto >= m) this.msDone.add(m); this.checkGoals(true); }
   setTarget(id) { const g = this.goalById(id); if (!g || this.isFinal(g) || this.bought.has(id)) return false; this.targetId = id; return true; }
@@ -492,7 +546,7 @@ class Game {
       decision: d && this.phase !== "pause" ? { no: d.no, kind: d.kind || "normal", question: d.question, secondsLeft: left, winner: this.result ? this.result.winner : null, votes: this.counts(), a: d.a, b: d.b, result: this.result }
         : { no: d ? d.no + 1 : 1, question: this.phase === "gameover" ? "" : "Nächste Entscheidung in " + wait + " s", secondsLeft: null, winner: null, votes: this.counts(), a: empty, b: empty, waiting: true },
       max: { face: this.face, mouth: null },
-      speech: sp ? { id: sp.id, who: sp.who, text: sp.text, file: sp.file, dur: sp.dur } : null,
+      speech: sp ? { id: sp.id, who: sp.who, text: sp.text, file: this.cfg.voice === true ? sp.file : null, dur: sp.dur } : null, voice: this.cfg.voice === true,
       topDonors: this.topDonors(), ticker: this.ticker.slice(0, 3),
       likes: { count: this.likes.count, step: this.cfg.likes.step },
       luck: this.luck && t < this.luck.until ? this.luck : null,

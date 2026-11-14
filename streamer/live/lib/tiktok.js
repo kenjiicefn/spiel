@@ -19,7 +19,7 @@ function start(opts) {
     const onChat = d => {
       const n = E.chat(d); if (!n.text) return;
       if (seen("chat|" + n.userId + "|" + n.text + "|" + n.t)) return;        // Doppelte (Ereignis + decodedData) filtern
-      touch("chat"); game.chat(n.userId, n.text);
+      touch("chat"); game.chat(n.userId, n.text, n.name);
     };
     on(WebcastEvent.CHAT, onChat);
     // zusaetzlich ueber die rohen, dekodierten Daten (falls die Bibliothek Chat-Ereignisse anders benennt)

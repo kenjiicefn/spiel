@@ -43,9 +43,19 @@ function draw() {
   <section><h3>ENTSCHEIDUNG</h3>
    <div class="row">${btn("Entscheidung starten", {a: "decision.start"})}${btn("Überspringen", {a: "decision.skip"}, "warn")}${btn("Doppel-Minute starten", {a: "event.start"}, "alt")}</div>
    <div class="row">${btn("Glücksrad drehen", {a: "mini.wheel"}, "alt")}${btn("Like-Rush starten", {a: "mini.rush"}, "alt")}${btn("Kowalski-Alarm", {a: "mini.alarm"}, "warn")}</div>
+   <div class="row">${btn("Zahlenraten", {a: "mini.guess"}, "alt")}${btn("Herzchen-Welle", {a: "mini.hearts"}, "alt")}</div>
    <div class="row"><label style="margin:0">Glücksrad bei Geschenken (riskanter):</label>${btn(st.wheelGifts ? "an" : "aus", {a: "setting.set", key: "wheelGifts", v: !st.wheelGifts}, (st.wheelGifts ? "on " : "") + "dim sm")}</div>
-   <div class="row"><label style="margin:0">Mini-Spiele automatisch:</label>${[["rushOn", "Rush"], ["alarmOn", "Alarm"], ["wheelOn", "Rad"]].map(([k, l]) => btn(l + (st[k] ? " an" : " aus"), {a: "setting.set", key: k, v: !st[k]}, (st[k] ? "on " : "") + "dim sm")).join("")}</div>
+   <div class="row"><label style="margin:0">Mini-Spiele automatisch:</label>${[["rushOn", "Rush"], ["alarmOn", "Alarm"], ["wheelOn", "Rad"], ["guessOn", "Zahlen"], ["heartsOn", "Herzen"]].map(([k, l]) => btn(l + (st[k] ? " an" : " aus"), {a: "setting.set", key: k, v: !st[k]}, (st[k] ? "on " : "") + "dim sm")).join("")}</div>
    ${SETROW("voteSec", "Abstimmung (Sekunden)")}</section>
+
+  <section><h3>GESCHENKE UND STIMME</h3>
+   <div class="row"><label style="margin:0">Geschenke geben Spielgeld:</label>${btn("an", {a: "setting.set", key: "giftsGiveMoney", v: true}, (st.giftsGiveMoney ? "on " : "") + "dim sm")}${btn("aus (sicherer)", {a: "setting.set", key: "giftsGiveMoney", v: false}, (!st.giftsGiveMoney ? "on " : "") + "sm")}</div>
+   <div class="row"><label style="margin:0">KI-Stimme:</label>${btn("an", {a: "setting.set", key: "voice", v: true}, (st.voice ? "on " : "") + "sm")}${btn("aus (nur Text)", {a: "setting.set", key: "voice", v: false}, (!st.voice ? "on " : "") + "dim sm")}</div>
+   <div class="row"><label style="margin:0">Like-Rush automatisch:</label>${btn(st.rushAuto ? "an" : "aus", {a: "setting.set", key: "rushAuto", v: !st.rushAuto}, (st.rushAuto ? "on " : "") + "dim sm")}</div>
+   <div class="row">${btn("MAXIMAL SICHER (alles Riskante aus)", {a: "preset.safe"}, "warn")}</div></section>
+
+  <section><h3>MAX SAGT (DU TIPPST)</h3>
+   <div class="row"><input class="name" id="bubbleIn" maxlength="140" placeholder="Satz für Max, erscheint in der Sprechblase"></div><div class="row"><button class="alt" id="bubbleBtn">Max sagt das</button></div></section>
 
   <section><h3>TIKTOK-SICHER</h3>
    <div class="row"><label style="margin:0">Strikt-Modus (empfohlen):</label>${btn("an", {a: "setting.set", key: "strictMode", v: true}, (st.strictMode ? "on " : "") + "sm")}${btn("aus", {a: "setting.set", key: "strictMode", v: false}, (!st.strictMode ? "on " : "") + "dim sm")}</div>
@@ -92,6 +102,7 @@ document.addEventListener("click", e => {
     act(body, "Ziel gespeichert").then(ok => { if (ok) { editing = null; openAdd = false; draw(); } }); return;
   }
   if (t.id === "riskBtn") { act({a: "risk.set", v: $("riskIn").value}, "Risiko gesetzt"); return; }
+  if (t.id === "bubbleBtn") { act({a: "bubble", text: $("bubbleIn").value}, "Max sagt es").then(ok => { if (ok) $("bubbleIn").value = ""; }); return; }
   if (t.id === "sayBtn") { act({a: "say", category: $("sayCat").value}, "Wird gesagt …"); return; }
   if (t.dataset.set) { act({a: "setting.set", key: t.dataset.set, v: $("s_" + t.dataset.set).value}, "Gespeichert"); return; }
   if (t.dataset.a) {

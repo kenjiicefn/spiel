@@ -1,5 +1,5 @@
 "use strict";
-const OVERLAY_VERSION = "1.4.2";
+const OVERLAY_VERSION = "2.0.0";
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const fmt = v => (v < 0 ? "-" : "") + Math.abs(Math.round(v * 100) / 100).toLocaleString("de-DE", {minimumFractionDigits: Math.abs(v) < 10000 && v % 1 ? 2 : 0, maximumFractionDigits: 2}) + " €";
@@ -36,6 +36,14 @@ function renderHelp(s) {
   if (mi && mi.kind === "rush") {
     const pct = Math.min(100, mi.count / mi.target * 100); el.className = "abs rush"; L.style.setProperty("--p", pct + "%");
     L.innerHTML = mi.state === "run" ? `⚡ LIKE-RUSH! TIPPT LIKES: <b>${mi.count}/${mi.target}</b> · ${mi.seconds} s` : mi.state === "win" ? `✔ LIKE-RUSH GESCHAFFT! +${fmt0(mi.bonus)}` : "✘ LIKE-RUSH VERPASST. KNAPP!"; return;
+  }
+  if (mi && mi.kind === "guess") {
+    el.className = "abs guess"; L.style.setProperty("--p", "0%");
+    L.innerHTML = mi.state === "run" ? `🔢 ZAHLENRATEN! SCHREIBT EINE ZAHL <b>1–10</b> · ${mi.seconds} s` : mi.state === "win" ? `✔ ${esc(mi.winner || "")} HAT DIE ZAHL ${mi.target} ERRATEN!` : `✘ NIEMAND HAT SIE GEFUNDEN: ${mi.target}`; return;
+  }
+  if (mi && mi.kind === "hearts") {
+    el.className = "abs hearts"; L.style.setProperty("--p", Math.min(100, mi.count / mi.target * 100) + "%");
+    L.innerHTML = mi.state === "run" ? `❤ HERZCHEN-WELLE! SCHREIBT ❤ <b>${mi.count}/${mi.target}</b> · ${mi.seconds} s` : mi.state === "win" ? "✔ HERZCHEN-WELLE GESCHAFFT!" : "✘ FAST! BEIM NÄCHSTEN MAL"; return;
   }
   if (mi && mi.kind === "alarm") {
     el.className = "abs alarm"; L.style.setProperty("--p", Math.min(100, mi.count / mi.target * 100) + "%");
@@ -116,13 +124,13 @@ function render(s) {
   const talking = s.speech && s.speech.who === "max";
   $("maxImg").src = `img/max_${s.max.face}_${talking ? (mouth || "closed") : "closed"}.png`;
   const sp = s.speech; $("bubble").classList.toggle("on", !!sp);
-  if (sp) { $("bw").textContent = (WHO[sp.who] || sp.who.toUpperCase()) + " · KI-STIMME"; $("bt").textContent = clip(sp.text, 90); }
+  if (sp) { $("bw").textContent = (WHO[sp.who] || sp.who.toUpperCase()) + (sp.file ? " · KI-STIMME" : ""); $("bt").textContent = clip(sp.text, 90); }
   $("top").style.display = s.help && s.help.strict ? "none" : "";
   $("topl").innerHTML = (s.topDonors || []).slice(0, 3).map(t => `<div class="r"><span>${esc(clip(t.name, 14))}</span><span>${fmt0(t.amount)}</span></div>`).join("");
   const TH = s.thanks || []; const KIND = {gift: "🎁", follow: "★", share: "➤"};
   ["t1", "t2", "t3"].forEach((id, i) => { const t = TH[i], el = $(id);
     el.className = "thx" + (t ? " " + t.kind : "") + (t && i === 0 && t.id !== lastThx ? " new" : "");
-    el.innerHTML = t ? `<span>${KIND[t.kind] || "★"}</span><span class="n">${esc(t.name)}</span><span>${esc(t.text)}</span><b>+${t.amount.toLocaleString("de-DE")} € <span class="sg">Spielgeld</span></b>` : ""; });
+    el.innerHTML = t ? `<span>${KIND[t.kind] || "★"}</span><span class="n">${esc(t.name)}</span><span>${esc(t.text)}</span>${t.amount ? `<b>+${t.amount.toLocaleString("de-DE")} € <span class="sg">Spielgeld</span></b>` : `<b>DANKE!</b>`}` : ""; });
   if (TH[0] && TH[0].id !== lastThx) { if (lastThx !== null) sfxPlay(TH[0].kind === "gift" ? "kaching" : "pop"); lastThx = TH[0].id; } else if (!TH[0] && lastThx === null) lastThx = 0;
   if (s.mini && s.mini.kind === "wheel" && s.mini.key !== lastWheel) { if (lastWheel !== null) showWheel(s.mini); lastWheel = s.mini.key; } else if (!(s.mini && s.mini.kind === "wheel") && lastWheel === null) lastWheel = 0;
   if (s.buy && s.buy.id !== lastBuy) { if (lastBuy !== null) showBuy(s.buy); lastBuy = s.buy.id; } else if (!s.buy && lastBuy === null) lastBuy = 0;
@@ -139,6 +147,11 @@ let ctx, analyser, buf, curId = null, curAudio = null, mouthTimer = null;
 function playSpeech(sp) {
   if (!sp || sp.id === curId) return; curId = sp.id;
   if (Q.has("mute")) return;
+  if (!sp.file) {                                   // Text ohne Audio (Stimme aus oder Satz vom Streamer): Mund bewegt sich nur kurz
+    clearInterval(mouthTimer); let n = 0, end = Date.now() + (sp.dur || 3) * 1000;
+    mouthTimer = setInterval(() => { if (Date.now() > end) { mouth = null; clearInterval(mouthTimer); if (window.__last) $("maxImg").src = `img/max_${window.__last.max.face}_closed.png`; return; } mouth = ++n % 3 ? "small" : "open"; if (window.__last) $("maxImg").src = `img/max_${window.__last.max.face}_${window.__last.speech && window.__last.speech.who === "max" ? mouth : "closed"}.png`; }, 160);
+    return;
+  }
   try {
     if (curAudio) curAudio.pause();
     const a = new Audio("audio/" + sp.file); curAudio = a;
@@ -178,7 +191,7 @@ const MOCK = {konto: 392.5, risk: 38, goals: mkGoals(7), goalId: "tastatur", goa
   max: {face: "joy"}, speech: {id: 1, who: "max", text: "Was soll ich machen? Schreibt A oder B!", file: "x.mp3", dur: 3}, topDonors: [{name: "Rosenkavalier", amount: 10200}, {name: "ZockerLisa", amount: 4600}, {name: "NachtEule_77", amount: 1300}],
   likes: {count: 139, step: 1000}};
 const WISH = Object.assign({}, MOCK, {decision: {no: "W1", kind: "wish", question: "Was soll Max als Nächstes kaufen?", secondsLeft: 31, winner: null, votes: {a: 4, b: 2}, a: {title: "Gaming-Tastatur", cost: 300, icon: "tastatur", rauswurfDelta: -3}, b: {title: "Monitor", cost: 500, icon: "monitor", rauswurfDelta: -3}}});
-const MOCKS = {vote: MOCK, wish: WISH, rush: Object.assign({}, MOCK, {mini: {kind: "rush", state: "run", count: 74, target: 120, seconds: 17, bonus: 500}}), alarm: Object.assign({}, MOCK, {landlordAtDoor: true, mini: {kind: "alarm", state: "run", count: 2, target: 5, seconds: 19}}),
+const MOCKS = {vote: MOCK, wish: WISH, guess: Object.assign({}, MOCK, {mini: {kind: "guess", state: "run", seconds: 19}}), hearts: Object.assign({}, MOCK, {mini: {kind: "hearts", state: "run", count: 9, target: 20, seconds: 21}}), rush: Object.assign({}, MOCK, {mini: {kind: "rush", state: "run", count: 74, target: 120, seconds: 17, bonus: 500}}), alarm: Object.assign({}, MOCK, {landlordAtDoor: true, mini: {kind: "alarm", state: "run", count: 2, target: 5, seconds: 19}}),
   wheel: Object.assign({}, MOCK, {mini: {kind: "wheel", state: "win", name: "Rosenkavalier", label: "JACKPOT +2.000 €", key: 5}}), double: Object.assign({}, MOCK, {event: {seconds: 42, mult: 2}, help: Object.assign({}, MOCK.help, {mult: 2})}),
   buy: Object.assign({}, MOCK, {buy: {id: 9, goal: {id: "tastatur", name: "Gaming-Tastatur", cost: 300, icon: "tastatur", rauswurfDelta: -3}}, goals: mkGoals(8), goalId: "monitor", goalsDone: 8}),
   risk: Object.assign({}, MOCK, {konto: 17928, risk: 82, goals: mkGoals(13), goalId: "pc", goalsDone: 13, landlordAtDoor: true, rent: {amount: 570, seconds: 42},

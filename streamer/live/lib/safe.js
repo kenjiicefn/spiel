@@ -26,4 +26,12 @@ function recat(clips) {
   }
   return clips;
 }
-module.exports = { isGiftAsk, recat, MILD };
+// Wenn Geschenke kein Spielgeld geben (giftsGiveMoney: false), duerfen die Dankes-Saetze nichts von Geld/Konto/Ziel/Top-Spender versprechen
+const GIFT_THANKS = /^(rose|gift_small|gift_big|gift_huge|topdonor_new|wheel_\w*gift)$/;
+const MONEY = /(euro|konto|geld|ziel|reich|teuer|spielgeld|monat|miete|rechnung|top-spender|erster platz|platz eins)/i;
+function isGiftMoneyClip(clip) {
+  if (!clip) return false;
+  if (clip.cat === "topdonor_new") return true;
+  return GIFT_THANKS.test(clip.cat) && MONEY.test(clip.text || "");
+}
+module.exports = { isGiftAsk, isGiftMoneyClip, recat, MILD };

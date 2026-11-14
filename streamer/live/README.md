@@ -1,4 +1,4 @@
-# Streamer oder Obdachlos? – LIVE (v1.4.2)
+# Streamer oder Obdachlos? – LIVE (v2.0.0)
 
 Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follows/Teilen/Likes füllen Max' **Spielgeld-Konto**. Hat nichts mit dem Geld aus den Videos zu tun. Sprachclips sind **KI-Stimmen (ElevenLabs)** – bitte im Live kennzeichnen ("KI-generierte Stimmen").
 
@@ -19,7 +19,7 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 - `http://localhost:3004/api/status` – Zähler und Verbindungsstatus.
 - `http://localhost:3004/overlay.html?debug` – Debug-Ansicht (Stimmen, Warteschlange, Log).
 - Test-Ereignisse im Browser: `/api/test?type=A&u=Name`, `type=B`, `gift&u=Name&gift=Rose&repeat=3`, `follow`, `share`, `like&count=1000`, `decision`, `rent`, `gameover`, `reset`, `konto&v=5000` (setzt das Konto, ohne Ziele abzubuchen), `event` (Doppel-Minute), `risk&v=80`.
-- `npm test` (66 automatische Tests; 471 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
+- `npm test` (73 automatische Tests; 471 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
 - Rot-Balken oben im Overlay = Overlay und Programm haben verschiedene Versionen → Browser-Quelle in OBS neu laden (Cache leeren), Programm neu starten.
 
 ## Spielregeln (alles in `config/` und im Steuer-Panel)
@@ -34,6 +34,16 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 
 ## Spielgeld
 Alles Geld im Overlay ist **Spielgeld** und hat nichts mit echtem Geld oder den Videos zu tun. Das steht sichtbar im Overlay: Stempel „SPIELGELD · KEIN ECHTES GELD“ auf dem Kontoauszug, „Spielgeld“ im Banner, bei Danke-Meldungen, Kauf-Animation und Glücksrad.
+
+## Geschenke (Standard: Maximal sicher)
+TikTok schränkt den Kanal immer wieder wegen Geschenken ein. Darum zählen Geschenke jetzt **standardmäßig kein Spielgeld mehr** (`giftsGiveMoney: false`): Wer etwas schenkt, bekommt nur einen **Danke-Streifen und ein Danke von Max**, ohne Betrag, ohne Rangliste, ohne Top-Spender, und Max verspricht dafür kein Geld. Likes, Folgen und Teilen geben weiter Spielgeld. Wenn du Geschenke wieder zählen willst, schalte im Panel unter „GESCHENKE UND STIMME“ **Geschenke geben Spielgeld** an, aber das ist das Riskante. Der Knopf **MAXIMAL SICHER** stellt alles Riskante mit einem Klick aus.
+Ich habe nur Suchergebnisse zu TikToks Regeln lesen können, nicht die offiziellen Seiten selbst. Eine Garantie, dass keine Einschränkung kommt, kann ich nicht geben.
+
+## Neue Chat-Spiele (ohne Geschenke, ohne Geld-Tausch)
+- **Zahlenraten:** Alle 15–20 Minuten in der Pause. Max denkt an eine Zahl 1–10, wer sie im Chat richtig schreibt, bekommt Spielgeld und seinen Namen auf dem Danke-Streifen. Pro Person ein Versuch.
+- **Herzchen-Welle:** Alle 15–20 Minuten: 20 Herzen im Chat in 30 Sekunden (höchstens 3 je Person) = Bonus.
+- **Max sagt (du tippst):** Im Panel tippst du einen Satz, Max sagt ihn in der Sprechblase, in Echtzeit von dir.
+- Alle Chat-Spiele sind im Panel einzeln schaltbar und per Knopf startbar. Like-Rush startet nicht mehr von allein (`rush.auto`).
 
 ## Strikt-Modus (Standard: AN) und TikTok-sicherer Modus
 Nach der zweiten Einschränkung gilt standardmäßig der **Strikt-Modus** (`strictMode`, im Panel „TIKTOK-SICHER“): keine automatischen Aufforderungen (`ctaMode: manual`, Max fordert nur auf Knopfdruck zum Liken, Folgen, Teilen oder Abstimmen auf), kein Geschenk-Hinweis, kein Rad durch Geschenke, Banner ohne Rose/Geschenk, die Liste der Top-Spender ist ausgeblendet. Das **Glücksrad ist aus** (`mini.wheel.enabled: false`), es lässt sich nur noch per Knopf im Panel auslösen oder im Panel unter „Mini-Spiele automatisch“ wieder einschalten. Max bedankt sich nur nach einem Geschenk. TikTok hat den Kanal wegen „mechanisches, automatisches oder nicht interaktives Auffordern zum Senden von Geschenken“ eingeschränkt. Darum gilt im sicheren Modus (`safeMode` in `config.json`, im Panel unter Geld-Werte umschaltbar):

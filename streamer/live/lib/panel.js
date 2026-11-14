@@ -77,6 +77,13 @@ function runAction(ctx, b) {
     case "event.start": return game.startEvent() ? ok() : err("Läuft schon");
     case "mini.rush": return game.startRush() ? ok() : err("Läuft schon oder geht gerade nicht");
     case "mini.alarm": return game.startAlarm() ? ok() : err("Nur in der Pause und wenn nichts anderes läuft");
+    case "preset.safe": {              // Maximal sicher: alles aus, was mit Geschenken zu tun hat oder Zufallsbelohnung ist
+      for (const [k, v] of [["strictMode", true], ["safeMode", true], ["ctaMode", "manual"], ["giftsGiveMoney", false], ["wheelGifts", false], ["wheelOn", false], ["rushAuto", false]]) { const r = store.checkSetting(k, v); if (r.ok) store.putSetting(cfg, k, r.value); }
+      ctx.persist.settings(); return ok();
+    }
+    case "mini.guess": return game.startGuess() ? ok() : err("Nur in der Pause und wenn nichts anderes läuft");
+    case "mini.hearts": return game.startHearts() ? ok() : err("Nur in der Pause und wenn nichts anderes läuft");
+    case "bubble": { if (typeof b.text !== "string" || !b.text.trim() || b.text.length > 200) return err("Text fehlt oder ist zu lang (höchstens 140 Zeichen)"); return game.bubble(b.text) ? ok() : err("Kein Text"); }
     case "mini.wheel": return game.maybeWheel("Panel", true) ? ok() : err("Geht gerade nicht");
     case "say": {
       const k = typeof b.category === "string" ? b.category : "";

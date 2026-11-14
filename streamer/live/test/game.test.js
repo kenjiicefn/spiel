@@ -24,7 +24,7 @@ test("Konfiguration: 12+ Entscheidungen mit allen Pflichtfeldern, 15-25 Ziele mi
 });
 test("Alle Clips aus lines.json existieren als Datei", () => {
   const j = JSON.parse(fs.readFileSync(path.join(__dirname, "../public/audio/lines.json"), "utf8")).clips;
-  for (const c of j) assert.ok(fs.existsSync(path.join(__dirname, "../public/audio", c.file)), c.file);
+  for (const c of j) if (c.file) assert.ok(fs.existsSync(path.join(__dirname, "../public/audio", c.file)), c.file); else assert.ok(c.text && c.dur, "Textzeile");
 });
 test("Phasen laufen: Pause -> Ankuendigung -> Abstimmung -> Ergebnis -> Pause", () => {
   const { game, adv } = make(); const T = config.timing;

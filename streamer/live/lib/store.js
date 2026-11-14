@@ -19,7 +19,7 @@ const SETTINGS = {
   likeEventBonus: { min: 0, max: 1000000, path: ["likes", "bonusMin"], also: [["likes", "bonusMax"]] },
   voteSec: { min: 10, max: 300, int: true, path: ["timing", "voteSec"] },
   idleMode: { enum: ["aus", "leise", "normal", "viel"], path: ["idleMode"] },
-  helpPanel: { bool: true, path: ["helpPanel"] }, safeMode: { bool: true, path: ["safeMode"] }, wheelGifts: { bool: true, path: ["wheelGifts"] }, strictMode: { bool: true, path: ["strictMode"] }, ctaMode: { enum: ["auto", "manual"], path: ["ctaMode"] },
+  helpPanel: { bool: true, path: ["helpPanel"] }, safeMode: { bool: true, path: ["safeMode"] }, wheelGifts: { bool: true, path: ["wheelGifts"] }, strictMode: { bool: true, path: ["strictMode"] }, voice: { bool: true, path: ["voice"] }, giftsGiveMoney: { bool: true, path: ["giftsGiveMoney"] }, rushAuto: { bool: true, path: ["mini", "rush", "auto"] }, guessOn: { bool: true, path: ["mini", "guess", "enabled"] }, heartsOn: { bool: true, path: ["mini", "hearts", "enabled"] }, ctaMode: { enum: ["auto", "manual"], path: ["ctaMode"] },
   rushOn: { bool: true, path: ["mini", "rush", "enabled"] }, alarmOn: { bool: true, path: ["mini", "alarm", "enabled"] }, wheelOn: { bool: true, path: ["mini", "wheel", "enabled"] }
 };
 

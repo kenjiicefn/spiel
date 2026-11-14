@@ -22,17 +22,17 @@ class Bank {
   static load(dir, exclude = [], opts = {}) {
     const j = JSON.parse(fs.readFileSync(path.join(dir, "lines.json"), "utf8"));
     const ex = new Set(exclude);
-    return new Bank(j.clips.filter(c => !ex.has(c.file.replace(/\.mp3$/, ""))), opts);
+    return new Bank(j.clips.filter(c => !ex.has(String(c.file || "").replace(/\.mp3$/, ""))), opts);
   }
   has(who, cat) { return this.clips.some(c => c.who === who && c.cat === cat && !(this.reject && this.reject(c))); }
   // Saetze der Kategorie ohne die in den letzten Stunden gespielten (ist alles gesperrt: die am laengsten ruhenden)
   allowed(list) {
     if (!this.history || !this.blockHours || list.length < 2) return list;
     const lim = this.now() - this.blockHours * 3600000;
-    const pool = list.filter(x => this.history.get(x.file).t < lim);
+    const pool = list.filter(x => this.history.get(x.file || x.text).t < lim);
     if (pool.length) return pool;
-    const oldest = Math.min(...list.map(x => this.history.get(x.file).t));
-    return list.filter(x => this.history.get(x.file).t <= oldest + 1);
+    const oldest = Math.min(...list.map(x => this.history.get(x.file || x.text).t));
+    return list.filter(x => this.history.get(x.file || x.text).t <= oldest + 1);
   }
   // Zieht den naechsten Clip aus der Tuete; ist sie leer, wird sie neu gemischt (ohne dass derselbe Clip zweimal hintereinander kommt)
   pick(who, cat) {
@@ -44,17 +44,17 @@ class Bank {
     list = this.allowed(list);
     const key = useWho + "|" + cat;
     let bag = this.bags.get(key);
-    const okFiles = new Set(list.map(x => x.file));
+    const okFiles = new Set(list.map(x => x.file || x.text));
     if (bag) { bag = bag.filter(f => okFiles.has(f)); this.bags.set(key, bag); }
     if (!bag || !bag.length) {
-      bag = list.map(x => x.file).sort(() => this.rng() - 0.5);
+      bag = list.map(x => x.file || x.text).sort(() => this.rng() - 0.5);
       const last = this.last && this.last[key];
       if (last && bag.length > 1 && bag[bag.length - 1] === last) bag.unshift(bag.pop());   // letzter Clip darf nicht gleich wieder kommen
       this.bags.set(key, bag);
     }
     const file = bag.pop();
     (this.last = this.last || {})[key] = file;
-    return list.find(x => x.file === file);
+    return list.find(x => (x.file || x.text) === file);
   }
 }
 
@@ -78,12 +78,18 @@ class Speaker {
     this.queue.sort((a, b) => b.prio - a.prio);
     return true;
   }
+  // Text ohne Audio (z. B. vom Streamer im Panel getippt): erscheint in der Sprechblase
+  sayText(who, text, prio = 99) {
+    const t = String(text || "").trim().slice(0, 140); if (!t) return false;
+    const clip = { file: null, who, cat: "text", text: t, dur: Math.max(3, Math.round((1.8 + t.length * 0.06) * 10) / 10) };
+    this.queue = this.queue.filter(q => q.prio < prio); this._play(clip, who, "text", prio); return true;
+  }
   busy() { return !!this.current || this.queue.length > 0; }
   _play(clip, who, cat, prio) {
     const t = this.now(); this.id++;
     this.current = { id: this.id, who, cat, prio, file: clip.file, text: clip.text, dur: clip.dur, from: t, until: t + Math.round(clip.dur * 1000) };
-    this.log.push(cat + ":" + clip.file); if (this.log.length > 50) this.log.shift();
-    if (this.bank.history) this.bank.history.played(clip.file);
+    this.log.push(cat + ":" + (clip.file || clip.text)); if (this.log.length > 50) this.log.shift();
+    if (this.bank.history) this.bank.history.played(clip.file || clip.text);
     this.onSpeak(this.current);
   }
   tick() {
