@@ -3,9 +3,10 @@ import type { ClipBackend } from "./clipaudio";
 
 export interface ClipOpts { minSec: number; maxSec: number; device: string; onlyWhenMuted: boolean }
 export interface MuteHold { isMuted(): boolean; beginClip(): Promise<void>; endClip(): Promise<void> }
-export interface ClipView { enabled: boolean; count: number; playing: boolean; nextSec: number | null; error: string | null }
+export type ClipRoute = "cable" | "speakers";
+export interface ClipView { enabled: boolean; count: number; playing: boolean; nextSec: number | null; error: string | null; route: ClipRoute | null }
 
-const isCable = (device: string) => /cable input/i.test(device);
+const isCable = (device: string) => /cable[\w -]*input/i.test(device);
 
 export class ClipPlayer {
   private enabled = false;
@@ -13,6 +14,7 @@ export class ClipPlayer {
   private next = 0;
   private last = "";
   private error: string | null = null;
+  private route: ClipRoute | null = null;
   private files: () => string[];
   private audio: ClipBackend;
   private mute: MuteHold;
@@ -28,11 +30,26 @@ export class ClipPlayer {
 
   private interval(): number { const o = this.opts(); return (o.minSec + this.rand() * Math.max(0, o.maxSec - o.minSec)) * 1000; }
 
-  setEnabled(on: boolean) { this.enabled = on; this.error = null; this.next = on ? this.now() + this.interval() : 0; }
+  /** "auto" = CABLE Input, wenn es das gibt (Saetze laufen dann wie dein Mikrofon), sonst Standard-Lautsprecher. */
+  private async resolve(device: string): Promise<string> {
+    if (device !== "auto") return device;
+    let names: string[] = [];
+    try { names = await this.audio.devices(); } catch { /* Geraeteliste nicht lesbar: Lautsprecher */ }
+    return names.find(isCable) ?? "default";
+  }
+
+  private async refreshRoute() {
+    try { this.route = isCable(await this.resolve(this.opts().device)) ? "cable" : "speakers"; } catch { /* egal */ }
+  }
+
+  setEnabled(on: boolean) {
+    this.enabled = on; this.error = null; this.next = on ? this.now() + this.interval() : 0;
+    if (on) void this.refreshRoute();
+  }
   toggle(): boolean { this.setEnabled(!this.enabled); return this.enabled; }
 
   view(): ClipView {
-    return { enabled: this.enabled, count: this.files().length, playing: this.playing, nextSec: this.enabled && !this.playing ? Math.max(0, Math.ceil((this.next - this.now()) / 1000)) : null, error: this.error };
+    return { enabled: this.enabled, count: this.files().length, playing: this.playing, nextSec: this.enabled && !this.playing ? Math.max(0, Math.ceil((this.next - this.now()) / 1000)) : null, error: this.error, route: this.route };
   }
 
   /** Jede Sekunde aufrufen. */
@@ -47,8 +64,10 @@ export class ClipPlayer {
     this.playing = true;
     let opened = false;
     try {
-      if (!isCable(o.device) && this.mute.isMuted()) { await this.mute.beginClip(); opened = true; await this.sleep(300); } // Mikrofon muss den Lautsprecher hoeren
-      await this.audio.play(o.device, pick);
+      const device = await this.resolve(o.device);
+      this.route = isCable(device) ? "cable" : "speakers";
+      if (!isCable(device) && this.mute.isMuted()) { await this.mute.beginClip(); opened = true; await this.sleep(300); } // Mikrofon muss den Lautsprecher hoeren
+      await this.audio.play(device, pick);
       this.error = null; this.last = pick;
       if (opened) await this.sleep(400);
     } catch (e) { this.error = (e as Error).message; }

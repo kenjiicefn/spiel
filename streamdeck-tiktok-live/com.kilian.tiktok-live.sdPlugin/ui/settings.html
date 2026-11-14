@@ -33,8 +33,8 @@
   <sdpi-item label="Dauer (Sekunden)">
     <sdpi-textfield setting="pulseSec" global placeholder="3" pattern="[0-9]+"></sdpi-textfield>
   </sdpi-item>
-  <sdpi-item label="Sätze: Ausgabe">
-    <sdpi-select setting="clipDevice" global datasource="getOutputs" loading="Lade Geräte …" default="default"></sdpi-select>
+  <sdpi-item label="Sätze laufen über">
+    <sdpi-select setting="clipDevice" global datasource="getOutputs" loading="Lade Geräte …" default="auto"></sdpi-select>
   </sdpi-item>
   <sdpi-item label="Sätze: alle (Min.)">
     <sdpi-textfield setting="clipMinMin" global placeholder="3" pattern="[0-9]*[.,]?[0-9]+"></sdpi-textfield>
@@ -55,7 +55,7 @@
     <p><b>Einnahmen</b> sind eine Schätzung: Diamanten × Wert pro Diamant. TikTok zahlt je nach Land und Abzügen unterschiedlich, passe den Wert an deine Abrechnung an (Standard 0,005).</p>
     <p>Die Daten kommen über die inoffizielle Live-Schnittstelle. Der Euler API-Key ist optional und macht die Verbindung stabiler.</p>
     <p><b>Mikrofon-Taste:</b> schaltet das gewählte Windows-Mikrofon (das du in TikTok Live Studio benutzt) stumm und wieder an. Solange es stumm ist, wird alle 20 Minuten kurz entstummt, damit der Live nicht wegen Inaktivität endet. Nur unter Windows.</p>
-    <p><b>Sätze:</b> Mit der Taste „Satz aufnehmen“ nimmst du Sätze mit deinem Windows-Standardmikrofon auf (Mikrofon darf nicht stumm sein). Die Taste „Sätze abspielen“ spielt dann alle paar Minuten einen zufälligen Satz ab. <b>Ausgabe A:</b> Standard-Lautsprecher, das Mikrofon nimmt den Satz über den Raum auf (geht nicht mit Kopfhörern). <b>Ausgabe B:</b> „CABLE Input“ (VB-CABLE), sauber, braucht einmalige Einrichtung (siehe README).</p>
+    <p><b>Sätze (als würdest du sprechen):</b> Das Plugin kann nicht direkt in dein echtes Mikrofon schreiben. Dafür gibt es das virtuelle Kabel <b>VB-CABLE</b> (einmal installieren): TikTok Live Studio hört dann „CABLE Output“, und dort laufen dein echtes Mikrofon und die Sätze zusammen. Das Plugin erkennt das Kabel selbst („Automatisch“). Einrichtung in 3 Schritten steht in der README. Ohne Kabel kommen die Sätze aus den Lautsprechern (geht nicht mit Kopfhörern).</p>
     <p>Taste drücken: Anzeige umschalten (bei Verbindungsproblem: neu verbinden). „Live-Dauer“-Taste 1 s halten: alle Zähler zurücksetzen.</p>
   </sdpi-details>
 <script>

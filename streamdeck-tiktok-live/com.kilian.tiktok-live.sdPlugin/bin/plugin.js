@@ -9553,7 +9553,7 @@ function currentViewers(d) {
     return null;
 }
 
-const DEFAULTS = { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "default", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true };
+const DEFAULTS = { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "auto", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true };
 function normalize(raw) {
     const r = raw || {};
     const user = String(r.username ?? "").trim().replace(/^@+/, "");
@@ -98987,13 +98987,14 @@ class UnavailableClipAudio {
 }
 const createClipAudio = () => (process.platform === "win32" ? new WindowsClipAudio() : new UnavailableClipAudio());
 
-const isCable = (device) => /cable input/i.test(device);
+const isCable = (device) => /cable[\w -]*input/i.test(device);
 class ClipPlayer {
     enabled = false;
     playing = false;
     next = 0;
     last = "";
     error = null;
+    route = null;
     files;
     audio;
     mute;
@@ -99011,10 +99012,33 @@ class ClipPlayer {
         this.sleep = sleep;
     }
     interval() { const o = this.opts(); return (o.minSec + this.rand() * Math.max(0, o.maxSec - o.minSec)) * 1000; }
-    setEnabled(on) { this.enabled = on; this.error = null; this.next = on ? this.now() + this.interval() : 0; }
+    /** "auto" = CABLE Input, wenn es das gibt (Saetze laufen dann wie dein Mikrofon), sonst Standard-Lautsprecher. */
+    async resolve(device) {
+        if (device !== "auto")
+            return device;
+        let names = [];
+        try {
+            names = await this.audio.devices();
+        }
+        catch { /* Geraeteliste nicht lesbar: Lautsprecher */ }
+        return names.find(isCable) ?? "default";
+    }
+    async refreshRoute() {
+        try {
+            this.route = isCable(await this.resolve(this.opts().device)) ? "cable" : "speakers";
+        }
+        catch { /* egal */ }
+    }
+    setEnabled(on) {
+        this.enabled = on;
+        this.error = null;
+        this.next = on ? this.now() + this.interval() : 0;
+        if (on)
+            void this.refreshRoute();
+    }
     toggle() { this.setEnabled(!this.enabled); return this.enabled; }
     view() {
-        return { enabled: this.enabled, count: this.files().length, playing: this.playing, nextSec: this.enabled && !this.playing ? Math.max(0, Math.ceil((this.next - this.now()) / 1000)) : null, error: this.error };
+        return { enabled: this.enabled, count: this.files().length, playing: this.playing, nextSec: this.enabled && !this.playing ? Math.max(0, Math.ceil((this.next - this.now()) / 1000)) : null, error: this.error, route: this.route };
     }
     /** Jede Sekunde aufrufen. */
     async tick() {
@@ -99037,12 +99061,14 @@ class ClipPlayer {
         this.playing = true;
         let opened = false;
         try {
-            if (!isCable(o.device) && this.mute.isMuted()) {
+            const device = await this.resolve(o.device);
+            this.route = isCable(device) ? "cable" : "speakers";
+            if (!isCable(device) && this.mute.isMuted()) {
                 await this.mute.beginClip();
                 opened = true;
                 await this.sleep(300);
             } // Mikrofon muss den Lautsprecher hoeren
-            await this.audio.play(o.device, pick);
+            await this.audio.play(device, pick);
             this.error = null;
             this.last = pick;
             if (opened)
@@ -99359,7 +99385,8 @@ let ClipsAction = (() => {
                 return { label: "SÄTZE", value: "AUS", sub: plural(v.count), color: "#8a8f9c" };
             if (v.error && !v.playing)
                 return { label: "SÄTZE", value: "AN", sub: v.error.length > 14 ? "Fehler" : v.error, color: "#ffc83d", dot: "#ff4d4d" };
-            return { label: "SÄTZE", value: "AN", sub: v.playing ? "spielt …" : v.nextSec != null ? "nächster " + mmss(v.nextSec) : "", color: "#4da3ff", dot: "#2ee66b" };
+            const via = v.route === "cable" ? "Kabel" : v.route === "speakers" ? "Boxen" : "";
+            return { label: "SÄTZE", value: "AN", sub: v.playing ? "spielt …" : v.nextSec != null ? mmss(v.nextSec) + (via ? " · " + via : "") : "", color: "#4da3ff", dot: "#2ee66b" };
         }
         refresh() { for (const a of this.actions)
             if (a.isKey())
@@ -99466,12 +99493,12 @@ streamDeck.ui.onSendToPlugin(async (ev) => {
         await streamDeck.ui.sendToPropertyInspector({ event: "getMics", items });
     }
     else if (p?.event === "getOutputs") {
-        let items = [{ label: "Standard-Lautsprecher (Windows)", value: "default" }];
+        let items = [{ label: "Automatisch (Kabel wenn vorhanden, sonst Lautsprecher)", value: "auto" }, { label: "Standard-Lautsprecher (Windows)", value: "default" }];
         try {
             items = items.concat((await clipAudio.devices()).filter(n => n).map(n => ({ label: n, value: n })));
         }
         catch {
-            items = [{ label: "Nur unter Windows verfügbar", value: "default" }];
+            items = [{ label: "Nur unter Windows verfügbar", value: "auto" }];
         }
         await streamDeck.ui.sendToPropertyInspector({ event: "getOutputs", items });
     }

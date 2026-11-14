@@ -8,13 +8,13 @@ export interface Config {
   keepAlive: boolean;     // beim Stummschalten regelmaessig kurz entstummen
   keepAliveMin: number;   // Abstand in Minuten
   pulseSec: number;       // so viele Sekunden bleibt es dann an
-  clipDevice: string;     // Ausgabegeraet fuer die Saetze ("default" = Standard-Lautsprecher, oder z. B. "CABLE Input ...")
+  clipDevice: string;     // Ausgabegeraet fuer die Saetze: "auto" (CABLE Input wenn vorhanden, sonst Lautsprecher), "default" (Lautsprecher) oder ein Geraetename
   clipMinMin: number;     // Saetze: frueheste Minute bis zum naechsten Satz
   clipMaxMin: number;     // spaetestens nach so vielen Minuten
   clipOnlyMuted: boolean; // Saetze nur abspielen, solange das Mikrofon stumm ist (du bist weg)
 }
 
-export const DEFAULTS: Config = { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "default", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true };
+export const DEFAULTS: Config = { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "auto", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true };
 
 export function normalize(raw: Record<string, unknown> | undefined): Config {
   const r = raw || {};

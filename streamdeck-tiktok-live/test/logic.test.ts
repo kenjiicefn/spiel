@@ -47,8 +47,8 @@ test("reset keeps connection, clears counters", () => {
   assert.equal(s.snapshot.conn, "connected"); assert.equal(s.snapshot.diamonds, 0); assert.equal(s.snapshot.followers, 0); assert.equal(s.snapshot.peakViewers, 0);
 });
 test("config normalize", () => {
-  assert.deepEqual(normalize({ username: " @max ", perDiamond: "0,01", currency: "$" }), { username: "max", perDiamond: 0.01, currency: "$", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "default", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true });
-  assert.deepEqual(normalize({}), { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "default", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true });
+  assert.deepEqual(normalize({ username: " @max ", perDiamond: "0,01", currency: "$" }), { username: "max", perDiamond: 0.01, currency: "$", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "auto", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true });
+  assert.deepEqual(normalize({}), { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "auto", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true });
   assert.equal(normalize({ perDiamond: "abc" }).perDiamond, 0.005);
   assert.equal(normalize({ signApiKey: " k " }).signApiKey, "k");
 });
@@ -172,7 +172,7 @@ test("clip settings", () => {
 function clipRig(opts: Partial<ClipOpts> = {}, files = ["a.wav", "b.wav", "c.wav"], micMuted = true) {
   const log: string[] = [];
   const audio: ClipBackend = {
-    async devices() { return []; },
+    async devices() { return state.devices; },
     async play(dev, file) { log.push(`play:${dev}:${file}`); if (state.failPlay) throw new Error("Geraet weg"); },
     async recStart() { log.push("recStart"); },
     async recStop(f) { log.push("recStop:" + f); },
@@ -182,7 +182,7 @@ function clipRig(opts: Partial<ClipOpts> = {}, files = ["a.wav", "b.wav", "c.wav
     isMuted() { return this.muted; },
     async beginClip() { log.push("mic:open"); }, async endClip() { log.push("mic:close"); },
   };
-  const state = { failPlay: false, files, rand: 0.5 };
+  const state = { failPlay: false, files, rand: 0.5, devices: [] as string[] };
   let t = 0;
   const o: ClipOpts = { minSec: 180, maxSec: 240, device: "default", onlyWhenMuted: true, ...opts };
   const p = new ClipPlayer(() => state.files, audio, mute, () => o, () => t, () => state.rand, async () => {});
@@ -268,4 +268,17 @@ test("recorder: start, stop saves a file, blocked while mic is muted, auto-stop 
   await r.toggle(false); assert.equal(r.view().recording, false); assert.deepEqual(log, ["start", "stop:satz-1.wav"]); assert.ok(r.view().savedAt);
   await r.toggle(false); t += 31_000; await r.tick();
   assert.equal(r.view().recording, false); assert.equal(log[log.length - 1], "stop:satz-2.wav");
+});
+
+test("clips: 'auto' uses CABLE Input when installed (mic untouched), else speakers (mic opened)", async () => {
+  const withCable = clipRig({ device: "auto" });
+  withCable.state.devices = ["Lautsprecher (Realtek)", "CABLE Input (VB-Audio Virtual "];
+  withCable.p.setEnabled(true); withCable.advance(300); await withCable.p.tick();
+  assert.deepEqual(withCable.log, ["play:CABLE Input (VB-Audio Virtual :a.wav".replace(":a.wav", ":" + withCable.log[0].split(":")[2])]);
+  assert.equal(withCable.p.view().route, "cable");
+  const without = clipRig({ device: "auto" });
+  without.state.devices = ["Lautsprecher (Realtek)"];
+  without.p.setEnabled(true); without.advance(300); await without.p.tick();
+  assert.deepEqual(without.log.map(l => l.split(":").slice(0, 2).join(":")), ["mic:open", "play:default", "mic:close"]);
+  assert.equal(without.p.view().route, "speakers");
 });

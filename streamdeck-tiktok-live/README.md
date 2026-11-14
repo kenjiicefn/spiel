@@ -35,17 +35,24 @@ Einstellungen (in den Tasten-Einstellungen): **Mikrofon** (Auswahlliste, Standar
 
 Nur unter Windows. Das Plugin startet dafür im Hintergrund ein verstecktes PowerShell-Fenster, das nichts installiert und nichts ins Internet sendet.
 
-## Sätze: eigene aufgenommene Sätze automatisch abspielen
+## Sätze: deine aufgenommenen Sätze, als würdest du sprechen
 
-Alle paar Minuten (Standard: zufällig 3 bis 4) wird einer deiner aufgenommenen Sätze abgespielt, der Zufall wählt dabei nie zweimal denselben hintereinander.
+Alle paar Minuten (Standard: zufällig 3 bis 4) wird einer deiner aufgenommenen Sätze abgespielt, nie zweimal derselbe hintereinander. Ein echtes Mikrofon kann kein Programm direkt „besprechen“, deshalb braucht es einmal das kostenlose virtuelle Kabel **VB-CABLE**. TikTok Live Studio hört dann das Kabel als Mikrofon, und dort laufen **dein echtes Mikrofon und die Sätze zusammen**.
 
-1. **Aufnehmen:** Taste **Satz aufnehmen** drücken, sprechen, nochmal drücken. Die Aufnahme kommt vom Windows-**Standard-Mikrofon** (Mikrofon darf nicht stumm sein, max. 30 Sekunden). Gespeichert wird in `Dokumente\TikTok Live Stats\Saetze` (Knopf „Ordner mit Sätzen öffnen“ in den Einstellungen). Eigene Dateien kannst du dort hineinlegen, aber nur **unkomprimierte WAV-Dateien**.
-2. **Abspielen:** Taste **Sätze abspielen** drücken (AN). Standardmäßig spielt das nur, solange dein Mikrofon **stumm** ist, also wenn du weg bist. Das lässt sich in den Einstellungen abschalten. Beim Neustart von Stream Deck ist es aus.
-3. **Ausgabe wählen** (Einstellung „Sätze: Ausgabe“):
-   - **A: Standard-Lautsprecher (geht sofort).** Der Satz kommt aus deinen Lautsprechern, dein Mikrofon nimmt ihn über den Raum auf. Dafür wird das Mikrofon für die Dauer des Satzes kurz entstummt und danach wieder stumm geschaltet. Funktioniert **nicht mit Kopfhörern**, und die Qualität hängt von Raum und Lautstärke ab.
-   - **B: „CABLE Input“ (sauber).** Einmalig [VB-CABLE](https://vb-audio.com/Cable/) installieren und neu starten. In Windows bei den Soundeinstellungen unter **Aufnahme** dein echtes Mikrofon öffnen → Eigenschaften → **Abhören** → „Dieses Gerät wiedergeben“ → Wiedergabe über **CABLE Input**. In TikTok Live Studio als Mikrofon **CABLE Output** wählen. Dann hören die Zuschauer dein Mikrofon und die Sätze sauber, auch mit Kopfhörern, und das Mikrofon muss für die Sätze nicht entstummt werden.
+**Einmalige Einrichtung (3 Schritte):**
+1. [VB-CABLE](https://vb-audio.com/Cable/) herunterladen, als Administrator installieren, PC neu starten.
+2. Windows: Rechtsklick auf das Lautsprecher-Symbol → Soundeinstellungen → **Weitere Soundeinstellungen** → Reiter **Aufnahme** → dein echtes Mikrofon doppelklicken → Reiter **Abhören** → Haken bei **„Dieses Gerät wiedergeben“** → bei „Wiedergabe über dieses Gerät“ **CABLE Input** wählen → OK.
+3. TikTok Live Studio: als Mikrofon **CABLE Output** wählen.
 
-Nur unter Windows (nutzt winmm, ohne Zusatzprogramm). Die Dauer des Satzes plus 3 Sekunden ist die maximale Wartezeit auf das Gerät.
+Das Plugin erkennt das Kabel selbst (Einstellung „Sätze laufen über“ = Automatisch); die Taste zeigt dann „· Kabel“. Weil dein echtes Mikrofon durchs Kabel läuft, schaltet die Taste **Mikrofon stumm** auch deine Stimme für TikTok stumm, während die Sätze weiterlaufen.
+
+**Benutzen:**
+- **Aufnehmen:** Taste **Satz aufnehmen** drücken, sprechen, nochmal drücken (max. 30 Sekunden, vom Windows-Standardmikrofon, es darf nicht stumm sein). Gespeichert wird in `Dokumente\TikTok Live Stats\Saetze` (Knopf „Ordner mit Sätzen öffnen“ in den Einstellungen). Eigene Dateien kannst du dort hineinlegen, aber nur **unkomprimierte WAV-Dateien**.
+- **Abspielen:** Taste **Sätze abspielen** drücken (AN). Standardmäßig spielt das nur, solange dein Mikrofon **stumm** ist, also wenn du weg bist (abschaltbar in den Einstellungen). Nach einem Neustart von Stream Deck ist es wieder aus.
+
+**Ohne Kabel:** Dann kommen die Sätze aus deinen Lautsprechern, und dein Mikrofon nimmt sie über den Raum auf (Taste zeigt „· Boxen“). Dafür wird das Mikrofon für die Dauer des Satzes kurz entstummt. Mit Kopfhörern geht das nicht, und die Qualität hängt vom Raum ab.
+
+Nur unter Windows (nutzt winmm, ohne Zusatzprogramm).
 
 ## Einnahmen
 

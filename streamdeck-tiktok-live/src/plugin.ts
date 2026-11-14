@@ -33,9 +33,9 @@ streamDeck.ui.onSendToPlugin(async ev => {
     catch { items = [{ label: "Nur unter Windows verfügbar", value: "default" }]; }
     await streamDeck.ui.sendToPropertyInspector({ event: "getMics", items });
   } else if (p?.event === "getOutputs") {
-    let items: { label: string; value: string }[] = [{ label: "Standard-Lautsprecher (Windows)", value: "default" }];
+    let items: { label: string; value: string }[] = [{ label: "Automatisch (Kabel wenn vorhanden, sonst Lautsprecher)", value: "auto" }, { label: "Standard-Lautsprecher (Windows)", value: "default" }];
     try { items = items.concat((await clipAudio.devices()).filter(n => n).map(n => ({ label: n, value: n }))); }
-    catch { items = [{ label: "Nur unter Windows verfügbar", value: "default" }]; }
+    catch { items = [{ label: "Nur unter Windows verfügbar", value: "auto" }]; }
     await streamDeck.ui.sendToPropertyInspector({ event: "getOutputs", items });
   } else if (p?.event === "openClips" && process.platform === "win32") {
     try { spawn("explorer.exe", [ensureClipDir()], { detached: true, stdio: "ignore" }).unref(); } catch { /* egal */ }

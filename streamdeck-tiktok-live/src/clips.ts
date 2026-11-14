@@ -35,7 +35,8 @@ export class ClipsAction extends SingletonAction {
     const v = player.view();
     if (!v.enabled) return { label: "SÄTZE", value: "AUS", sub: plural(v.count), color: "#8a8f9c" };
     if (v.error && !v.playing) return { label: "SÄTZE", value: "AN", sub: v.error.length > 14 ? "Fehler" : v.error, color: "#ffc83d", dot: "#ff4d4d" };
-    return { label: "SÄTZE", value: "AN", sub: v.playing ? "spielt …" : v.nextSec != null ? "nächster " + mmss(v.nextSec) : "", color: "#4da3ff", dot: "#2ee66b" };
+    const via = v.route === "cable" ? "Kabel" : v.route === "speakers" ? "Boxen" : "";
+    return { label: "SÄTZE", value: "AN", sub: v.playing ? "spielt …" : v.nextSec != null ? mmss(v.nextSec) + (via ? " · " + via : "") : "", color: "#4da3ff", dot: "#2ee66b" };
   }
   refresh() { for (const a of this.actions) if (a.isKey()) void a.setImage(faceUri(this.face())); }
   override onWillAppear(_ev: WillAppearEvent) { this.refresh(); }
