@@ -1,0 +1,184 @@
+[
+  {
+    "id": "spiess",
+    "titel": "Der Dönerspieß",
+    "frage": "Don Sero will den Spieß zurückbringen – aber nur mit Musik und rotem Teppich.",
+    "optionen": [
+      { "label": "Roter Teppich", "keywords": ["teppich"], "gewinn": 300, "verlust": 150, "chance": 0.7,
+        "wirkung": { "hunger": -25, "don": 5 }, "wirkungFail": { "chaos": 10 },
+        "text": "Der Spieß ist zurück! Ganz Heinzistan isst Döner.", "textFail": "Der Teppich war zu kurz. Don Sero ist beleidigt." },
+      { "label": "Abholen lassen", "keywords": ["abholen"], "gewinn": 100, "verlust": 200, "chance": 0.5,
+        "wirkung": { "hunger": -15, "don": -10 }, "wirkungFail": { "hunger": 10, "don": 10 },
+        "text": "Maik holt den Spieß ab. Ohne Teppich. Respekt.", "textFail": "Maik kommt mit leeren Händen zurück." }
+    ]
+  },
+  {
+    "id": "schutzgeld",
+    "titel": "Don Sero will Geld",
+    "frage": "Don Sero verlangt wieder „Gebühren“ für die Grenze.",
+    "optionen": [
+      { "label": "Verhandeln", "keywords": ["verhandeln"], "gewinn": 200, "verlust": 300, "chance": 0.6,
+        "wirkung": { "don": -15 }, "wirkungFail": { "don": 10, "chaos": 5 },
+        "text": "Navid erfindet Paragraph achtzehn. Don Sero zahlt UNS.", "textFail": "Don Sero hat auch einen Anwalt. Mist." },
+      { "label": "Ablehnen", "keywords": ["ablehnen", "nein"], "gewinn": 0, "verlust": 250, "chance": 0.5,
+        "wirkung": { "don": -20, "chaos": 5 }, "wirkungFail": { "don": 15 },
+        "text": "Heinzistan bleibt stark. Don Sero geht schmollen.", "textFail": "Don Sero sperrt die Grenze. Für alles." }
+    ]
+  },
+  {
+    "id": "verraeter",
+    "titel": "Wer ist der Verräter?",
+    "frage": "Ein neuer Hinweis! Wer hat nachts das Tor aufgemacht?",
+    "optionen": [
+      { "label": "Gustav", "keywords": ["gustav"], "gewinn": 250, "verlust": 100, "chance": 0.5,
+        "wirkung": { "chaos": -15, "don": -10 }, "wirkungFail": { "chaos": 15 },
+        "text": "Gustav gesteht: Er wollte nur nachts Döner holen.", "textFail": "Gustav war es nicht. Er hat geschlafen. Wie immer." },
+      { "label": "Frau Zahl", "keywords": ["zahl", "frau zahl"], "gewinn": 250, "verlust": 100, "chance": 0.5,
+        "wirkung": { "chaos": -15, "don": -10 }, "wirkungFail": { "chaos": 15 },
+        "text": "Frau Zahl hatte den Schlüssel. Aber nur zum Zählen.", "textFail": "Frau Zahl ist unschuldig. Und jetzt sehr beleidigt." }
+    ]
+  },
+  {
+    "id": "flughafen",
+    "titel": "Flughafen?",
+    "frage": "Die Leute wollen immer noch einen Flughafen. Er kostet nur ein paar Milliarden.",
+    "optionen": [
+      { "label": "Papierflieger", "keywords": ["papier", "papierflieger"], "gewinn": 150, "verlust": 50, "chance": 0.8,
+        "wirkung": { "chaos": -10 }, "wirkungFail": { "chaos": 5 },
+        "text": "Der erste Flug ist gestartet. Zwei Meter weit!", "textFail": "Es regnet. Alle Flüge gestrichen." },
+      { "label": "Sparen", "keywords": ["sparen"], "gewinn": 300, "verlust": 0, "chance": 0.9,
+        "wirkung": { "chaos": 5 }, "wirkungFail": { "chaos": 10 },
+        "text": "Kluge Entscheidung. Die Kasse freut sich.", "textFail": "Gespart wurde. Aber keiner weiß, wo." }
+    ]
+  },
+  {
+    "id": "pacht",
+    "titel": "Bauer Heinz",
+    "frage": "Bauer Heinz will mehr Pacht für die Wiese. Fünfundzwanzig statt zwanzig Euro!",
+    "optionen": [
+      { "label": "Bezahlen", "keywords": ["bezahlen", "zahlen"], "gewinn": 0, "verlust": 100, "chance": 0.8,
+        "wirkung": { "chaos": -15, "hunger": -5 }, "wirkungFail": { "chaos": 10 },
+        "text": "Bauer Heinz ist glücklich und bringt Kuchen.", "textFail": "Er wollte doch dreißig. Hat sich verzählt." },
+      { "label": "Kühe hüten", "keywords": ["kühe", "kuehe", "hüten", "hueten"], "gewinn": 150, "verlust": 150, "chance": 0.55,
+        "wirkung": { "chaos": -5 }, "wirkungFail": { "chaos": 15 },
+        "text": "Heinzistan hütet die Kühe. Keine ist weggelaufen!", "textFail": "Alle Kühe stehen jetzt im Schwimmbad." }
+    ]
+  },
+  {
+    "id": "huhn",
+    "titel": "Hühner-Alarm",
+    "frage": "Emmas Huhn ist abgehauen und läuft Richtung Heinzingen!",
+    "optionen": [
+      { "label": "Batheinz", "keywords": ["batheinz", "bat"], "gewinn": 200, "verlust": 100, "chance": 0.65,
+        "wirkung": { "chaos": -15, "don": -5 }, "wirkungFail": { "chaos": 10 },
+        "text": "Batheinz fängt das Huhn. Mit Umhang. Sehr cool.", "textFail": "Das Huhn war schneller als Batheinz." },
+      { "label": "Körner", "keywords": ["körner", "koerner", "futter"], "gewinn": 100, "verlust": 50, "chance": 0.8,
+        "wirkung": { "chaos": -10 }, "wirkungFail": { "chaos": 5, "don": 5 },
+        "text": "Das Huhn kommt freiwillig zurück. Es hatte nur Hunger.", "textFail": "Don Sero hat bessere Körner. Mist." }
+    ]
+  },
+  {
+    "id": "strom",
+    "titel": "Stromausfall",
+    "frage": "Stromausfall in ganz Heinzistan! Der Dönerspieß dreht sich nicht mehr.",
+    "optionen": [
+      { "label": "Fahrrad-Strom", "keywords": ["fahrrad", "rad"], "gewinn": 150, "verlust": 100, "chance": 0.6,
+        "wirkung": { "hunger": -10, "chaos": -10 }, "wirkungFail": { "hunger": 10 },
+        "text": "Alle strampeln. Der Spieß dreht sich wieder!", "textFail": "Nach zwei Minuten waren alle müde." },
+      { "label": "Kerzen", "keywords": ["kerzen", "kerze"], "gewinn": 50, "verlust": 50, "chance": 0.8,
+        "wirkung": { "chaos": -5 }, "wirkungFail": { "chaos": 10 },
+        "text": "Candlelight-Döner. Sehr romantisch.", "textFail": "Kerzen-Döner ist leider noch roh." }
+    ]
+  },
+  {
+    "id": "fest",
+    "titel": "Bürgerfest",
+    "frage": "Heinzistan feiert Geburtstag! Was soll es geben?",
+    "optionen": [
+      { "label": "Döner-Party", "keywords": ["döner", "doener", "party"], "gewinn": 250, "verlust": 200, "chance": 0.7,
+        "wirkung": { "hunger": -30, "chaos": 5 }, "wirkungFail": { "hunger": 5 },
+        "text": "Beste Party aller Zeiten. Juri ist ausverkauft!", "textFail": "Zu viele Gäste. Zu wenig Spieß." },
+      { "label": "Feuerwerk", "keywords": ["feuerwerk"], "gewinn": 150, "verlust": 300, "chance": 0.5,
+        "wirkung": { "chaos": -15, "don": -5 }, "wirkungFail": { "chaos": 20 },
+        "text": "Wunderschön! Sogar Heinzingen schaut neidisch rüber.", "textFail": "Ups. Das Feuerwerk ging in Fabis Feuerwache los." }
+    ]
+  },
+  {
+    "id": "schoenstes-haus",
+    "titel": "Schönstes Haus",
+    "frage": "Wettbewerb: das schönste Haus von Heinzistan! Was soll zählen?",
+    "optionen": [
+      { "label": "Blumen", "keywords": ["blumen"], "gewinn": 200, "verlust": 50, "chance": 0.8,
+        "wirkung": { "chaos": -10 }, "wirkungFail": { "chaos": 5 },
+        "text": "Ganz Heinzistan blüht. Sogar Emmas Huhn hat einen Hut.", "textFail": "Die Kühe haben die Blumen gefressen." },
+      { "label": "Größe", "keywords": ["größe", "groesse", "gross", "groß"], "gewinn": 300, "verlust": 150, "chance": 0.55,
+        "wirkung": { "chaos": 5, "don": -10 }, "wirkungFail": { "chaos": 10 },
+        "text": "Die Schlösser glänzen. Don Sero ist neidisch.", "textFail": "Streit unter Nachbarn. Wer hat den größten Zaun?" }
+    ]
+  },
+  {
+    "id": "kredit",
+    "titel": "Staatsbank",
+    "frage": "Markus von der Staatsbank hat eine Idee: Heinzistan-Taler!",
+    "optionen": [
+      { "label": "Taler drucken", "keywords": ["taler", "drucken"], "gewinn": 400, "verlust": 300, "chance": 0.5,
+        "wirkung": { "chaos": 10 }, "wirkungFail": { "chaos": 20 },
+        "text": "Der Taler ist der Hit. Alle wollen einen.", "textFail": "Der Drucker hat nur Döner-Bilder gedruckt." },
+      { "label": "Sparbuch", "keywords": ["sparbuch", "sparen"], "gewinn": 150, "verlust": 0, "chance": 0.9,
+        "wirkung": { "chaos": -10 }, "wirkungFail": { "chaos": 5 },
+        "text": "Langweilig, aber sicher. Frau Zahl ist stolz.", "textFail": "Das Sparbuch ist weg. Frau Zahl sucht." }
+    ]
+  },
+  {
+    "id": "grenze",
+    "titel": "An der Grenze",
+    "frage": "An der Schranke stehen Leute aus Heinzingen. Sie wollen rüber!",
+    "optionen": [
+      { "label": "Reinlassen", "keywords": ["reinlassen", "rein", "ja"], "gewinn": 250, "verlust": 150, "chance": 0.6,
+        "wirkung": { "don": -15, "chaos": 5 }, "wirkungFail": { "chaos": 15 },
+        "text": "Neue Freunde! Sie zahlen sogar Einreisegebühr.", "textFail": "Einer davon war Don Sero mit Bart." },
+      { "label": "Schranke zu", "keywords": ["schranke", "zu"], "gewinn": 100, "verlust": 100, "chance": 0.7,
+        "wirkung": { "don": 5, "chaos": -10 }, "wirkungFail": { "don": 10 },
+        "text": "Luca bewacht die Schranke. Ganz streng.", "textFail": "Die Schranke klemmt. Sie ist jetzt immer offen." }
+    ]
+  },
+  {
+    "id": "don-job",
+    "titel": "Don Sero im Dönerladen",
+    "frage": "Don Sero arbeitet jetzt im Dönerladen. Er will befördert werden!",
+    "optionen": [
+      { "label": "Befördern", "keywords": ["befördern", "befoerdern", "ja"], "gewinn": 200, "verlust": 200, "chance": 0.5,
+        "wirkung": { "don": -15, "hunger": -10 }, "wirkungFail": { "don": 20 },
+        "text": "Don Sero ist jetzt Soßenchef. Und sehr stolz.", "textFail": "Don Sero hat die Kasse gezählt. Zweimal. Für sich." },
+      { "label": "Spülen lassen", "keywords": ["spülen", "spuelen", "nein"], "gewinn": 100, "verlust": 100, "chance": 0.7,
+        "wirkung": { "don": -10 }, "wirkungFail": { "don": 10, "chaos": 5 },
+        "text": "Don Sero spült. Mit Hut. Es sieht seltsam aus.", "textFail": "Don Sero hat gekündigt. Und den Schwamm mitgenommen." }
+    ]
+  },
+  {
+    "id": "schwimmbad",
+    "titel": "Schwimmbad",
+    "frage": "Das Wasser in Shadows Schwimmbad ist eiskalt. Was tun?",
+    "optionen": [
+      { "label": "Heizung", "keywords": ["heizung", "heizen"], "gewinn": 150, "verlust": 200, "chance": 0.6,
+        "wirkung": { "chaos": -10 }, "wirkungFail": { "chaos": 10 },
+        "text": "Warmes Wasser! Alle gehen baden.", "textFail": "Jetzt ist es eine Suppe. Die Kühe freuen sich." },
+      { "label": "Eisbaden", "keywords": ["eis", "eisbaden"], "gewinn": 100, "verlust": 50, "chance": 0.75,
+        "wirkung": { "chaos": -5 }, "wirkungFail": { "chaos": 5 },
+        "text": "Eisbaden ist jetzt Trend in Heinzistan.", "textFail": "Alle sind erkältet. Hatschi." }
+    ]
+  },
+  {
+    "id": "partei",
+    "titel": "Die 3-D-ler",
+    "frage": "Huntsmans Partei will ein neues Gesetz: Jeden Freitag Döner-Tag!",
+    "optionen": [
+      { "label": "Gesetz ja", "keywords": ["ja", "gesetz"], "gewinn": 150, "verlust": 100, "chance": 0.75,
+        "wirkung": { "hunger": -20 }, "wirkungFail": { "hunger": 10 },
+        "text": "Ab jetzt ist Freitag Döner-Tag. Für immer.", "textFail": "Richter Taylan sagt: Formfehler." },
+      { "label": "Gesetz nein", "keywords": ["nein"], "gewinn": 50, "verlust": 50, "chance": 0.8,
+        "wirkung": { "chaos": 5 }, "wirkungFail": { "chaos": 10, "hunger": 5 },
+        "text": "Kein Döner-Tag. Dafür Pizza-Tag bei DaMil.", "textFail": "Die Drei-D-ler protestieren. Mit Döner." }
+    ]
+  }
+]

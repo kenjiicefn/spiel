@@ -1,0 +1,1 @@
+Anton und Poppins: SIL Open Font License 1.1 (fonts.google.com). Lokal eingebunden, damit das Overlay auch ohne Internet gleich aussieht.

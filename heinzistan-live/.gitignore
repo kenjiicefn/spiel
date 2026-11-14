@@ -1,0 +1,4 @@
+node_modules/
+data/village.json
+data/backups/
+*.log

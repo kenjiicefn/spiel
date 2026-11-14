@@ -1,0 +1,232 @@
+{
+  "tiktokUser": "unser.land47",
+  "port": 3000,
+  "start": {
+    "tag": 6,
+    "einwohner": 481,
+    "kasse": 2257,
+    "kasseNachGameOver": 500
+  },
+  "geld": {
+    "follow": 5,
+    "like": 1,
+    "share": 10
+  },
+  "einwohnerProFollow": 1,
+  "haus": {
+    "stufen": [
+      "Zelt",
+      "Holzhütte",
+      "Kleine Hütte",
+      "Häuschen",
+      "Backsteinhaus",
+      "Stadthaus",
+      "Fachwerkhaus",
+      "Villa",
+      "Herrenhaus",
+      "Schloss"
+    ],
+    "zeltBeiBeitritt": true,
+    "maxNamensLaenge": 14,
+    "sichtbareNamen": 24,
+    "maxGezeichneteHaeuser": 220,
+    "maxZelte": 12,
+    "punkteFuerStufe": [
+      0,
+      0,
+      2,
+      6,
+      14,
+      30,
+      60,
+      110,
+      180,
+      300
+    ],
+    "punkte": {
+      "abstimmen": 2,
+      "teilen": 3,
+      "likesProPunkt": 25,
+      "follow": 0
+    },
+    "grossAbStufe": 7
+  },
+  "geschenk": {
+    "dankAbklingSek": 15
+  },
+  "ablauf": {
+    "pauseSek": 75,
+    "ansageSek": 16,
+    "abstimmungSek": 60,
+    "ergebnisSek": 16,
+    "stimmenModus": "last"
+  },
+  "stimmung": {
+    "start": {
+      "hunger": 25,
+      "chaos": 20,
+      "don": 20
+    },
+    "anstiegAlleSek": {
+      "hunger": 45,
+      "chaos": 0,
+      "don": 75
+    },
+    "followSenktDon": 0.3,
+    "abstimmenSenktHunger": {
+      "proStimme": 0.5,
+      "max": 8
+    }
+  },
+  "ziele": [
+    {
+      "id": "mauer",
+      "name": "Mauer an der Grenze",
+      "kosten": 3000,
+      "icon": "🧱"
+    },
+    {
+      "id": "markt",
+      "name": "Marktplatz",
+      "kosten": 5000,
+      "icon": "🛒"
+    },
+    {
+      "id": "rathaus",
+      "name": "Rathaus-Umbau",
+      "kosten": 10000,
+      "icon": "🏛️"
+    },
+    {
+      "id": "freibad",
+      "name": "Freibad",
+      "kosten": 20000,
+      "icon": "🏊"
+    },
+    {
+      "id": "krankenhaus",
+      "name": "Krankenhaus",
+      "kosten": 35000,
+      "icon": "🏥"
+    },
+    {
+      "id": "fussball",
+      "name": "Fußballplatz",
+      "kosten": 50000,
+      "icon": "⚽"
+    },
+    {
+      "id": "flughafen",
+      "name": "Mini-Flughafen",
+      "kosten": 100000,
+      "icon": "✈️"
+    }
+  ],
+  "sprache": {
+    "lautstaerke": 1.0,
+    "pauseZwischenSaetzenSek": 1.2,
+    "dauerredenPauseSek": [
+      7,
+      14
+    ],
+    "maxWarteschlange": 6,
+    "maxAlterSek": 25,
+    "abklingSek": {
+      "beitritt": 25,
+      "follow": 6,
+      "teilen": 15,
+      "stichwort": 30,
+      "likes-meilenstein": 10,
+      "geschenk-dank": 20
+    }
+  },
+  "sperrliste": [
+    "führer",
+    "fuehrer",
+    "hitler",
+    "nazi",
+    "ss-",
+    "sturm",
+    "hure",
+    "fick",
+    "nigg",
+    "neger",
+    "porn",
+    "sex",
+    "drogen",
+    "hanf",
+    "weed",
+    "koks",
+    "isis",
+    "terror"
+  ],
+  "stichwoerter": {
+    "döner": "stichwort-doener",
+    "doener": "stichwort-doener",
+    "don sero": "stichwort-don",
+    "sero": "stichwort-don",
+    "flughafen": "stichwort-flughafen",
+    "verräter": "stichwort-verraeter",
+    "verraeter": "stichwort-verraeter",
+    "bauer heinz": "stichwort-heinz",
+    "hallo": "stichwort-hallo",
+    "moin": "stichwort-hallo",
+    "servus": "stichwort-hallo"
+  },
+  "tiktok": {
+    "wiederverbindenSek": 18,
+    "doppeltFensterSek": 4
+  },
+  "likeZiele": [
+    {
+      "id": "huehnerstall",
+      "name": "Hühnerstall",
+      "likes": 2000,
+      "icon": "🐔"
+    },
+    {
+      "id": "spielplatz",
+      "name": "Spielplatz",
+      "likes": 2000,
+      "icon": "🛝"
+    },
+    {
+      "id": "musikstudio",
+      "name": "Musikstudio",
+      "likes": 3000,
+      "icon": "🎸"
+    },
+    {
+      "id": "mangaladen",
+      "name": "Mangaladen",
+      "likes": 3000,
+      "icon": "📚"
+    },
+    {
+      "id": "werkstatt",
+      "name": "Werkstatt",
+      "likes": 4000,
+      "icon": "🔧"
+    },
+    {
+      "id": "brunnen",
+      "name": "Dorfbrunnen",
+      "likes": 5000,
+      "icon": "⛲"
+    }
+  ],
+  "folgeHinweis": "Wer folgt, bekommt ein eigenes Haus in Heinzistan",
+  "laufband": [
+    "🎮 Comic-Spiel · alles Spielgeld · kein echtes Geld",
+    "💰 Noch {restZiel} € Spielgeld bis: {ziel}",
+    "🗳 Abstimmung? A oder B in den Chat",
+    "🔊 Die Stimme des Präsidenten ist KI-generiert",
+    "❤ Noch {restLikes} Likes bis: {likeZiel}",
+    "🏠 Wer abstimmt, baut an seinem Haus mit",
+    "🎮 Keine Gewinne · keine Auszahlung · nur Spaß"
+  ],
+  "host": "127.0.0.1",
+  "teilenAbklingSek": 300,
+  "likesFuerMeilenstein": 1000,
+  "laufbandWechselSek": 8
+}

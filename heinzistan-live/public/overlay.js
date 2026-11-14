@@ -1,0 +1,548 @@
+import * as D from './draw.js';
+
+const $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search);
+const DEBUG = P.has('debug');
+const fmt = n => Math.round(n).toLocaleString('de-DE');
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const stage = $('stage');
+if (P.has('transparent')) document.body.classList.add('transparent');
+
+// ---------- Skalierung auf Fenstergröße ----------
+function fit() {
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+  stage.style.transform = `translate(${(innerWidth - 1080 * s) / 2}px,${(innerHeight - 1920 * s) / 2}px) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+// ---------- Statische Szene ----------
+const CX = 540, CY = 1120, SQ = 0.34, HS = 0.95;
+$('defs').innerHTML = D.DEFS;
+$('skyL').innerHTML = D.sky();
+$('figure').innerHTML = D.president();
+$('don').innerHTML = D.donSero();
+
+// ---------- Dorf-Geometrie ----------
+const RING0 = 720, RINGD = 300, SPACING = 300;
+const ringCache = [];
+function ringInfo(k) {
+  while (ringCache.length <= k) {
+    const i = ringCache.length, r = RING0 + i * RINGD, n = Math.floor(2 * Math.PI * r / SPACING);
+    let step = Math.round(n * 0.382); while (gcd(step, n) !== 1) step++;
+    ringCache.push({ r, n, step, start: (i ? ringCache[i - 1].start + ringCache[i - 1].n : 0) });
+  }
+  return ringCache[k];
+}
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+function slotPos(slot) {
+  let k = 0;
+  for (;;) {
+    const R = ringInfo(k);
+    if (slot < R.start + R.n) {
+      const j = slot - R.start;
+      const idx = (j * R.step) % R.n; // gleichmäßig verteilt füllen
+      const a = (idx / R.n) * Math.PI * 2 + k * 0.41 + 0.2;
+      return { wx: Math.cos(a) * R.r, wy: Math.sin(a) * R.r, ring: k };
+    }
+    k++;
+  }
+}
+const GOAL_POS = { mauer: [-430, -250], markt: [430, -230], rathaus: [0, -60], freibad: [-440, 210], krankenhaus: [470, 190], fussball: [0, 420], flughafen: [0, -470] };
+let LIKE_INFO = {};
+const TREES = [[-900, -150], [930, -80], [-760, 380], [800, 420], [-300, -620], [320, -640]];
+
+let camX = 0, camY = 0, spotCam = null; // spotCam = {x, y, z} während Spotlight
+let zoom = 0.75, zoomTarget = 0.75, villageKey = '', items = [], maxR = RING0;
+let night = false;
+const pendingAnim = new Map(); // id -> 'pop' | 'up'  (wartet, bis das Haus im Zustand auftaucht)
+const pendingAt = new Map();
+
+function toScreen(wx, wy, z = zoom) {
+  return { x: CX + (wx - camX) * z, y: CY + (wy - camY) * SQ * z, s: z * HS * (1 + (wy / 3000) * 0.25) };
+}
+
+function buildVillage(st) {
+  const H = st.houses, gebaut = st.game.gebaut;
+  const key = JSON.stringify([H.list.map(h => [h.id, h.level, h.slot, h.label, h.top, h.name]), gebaut, night, H.weitere]);
+  if (key === villageKey) return;
+  villageKey = key;
+  items = [];
+  maxR = RING0 - 100;
+  for (const h of H.list) {
+    if (h.slot == null) continue;
+    const p = slotPos(h.slot);
+    maxR = Math.max(maxR, RINGD * p.ring + RING0);
+    items.push({ kind: 'house', id: h.id, wx: p.wx, wy: p.wy, base: h.level >= 8 ? 1.15 : 1, svg: D.house(h.level, D.hash(h.id), night), h });
+  }
+  items.push({ kind: 'rathaus', id: '_rathaus', wx: 0, wy: -60, base: .95, svg: D.rathaus(gebaut.includes('rathaus')) });
+  for (const id of gebaut) if (id !== 'rathaus' && GOAL_POS[id]) items.push({ kind: 'goal', id: 'goal-' + id, wx: GOAL_POS[id][0], wy: GOAL_POS[id][1], base: 1, svg: D.goalBuilding(id) });
+  // Like-Gebäude: zweiter Ring direkt um den Platz
+  const likeIds = gebaut.filter(id => !GOAL_POS[id]);
+  likeIds.forEach((id, i) => { const a = -Math.PI / 2 + (i + .5) * (Math.PI * 2 / Math.max(6, likeIds.length)) + .3, r = 520; const z = (LIKE_INFO[id] || {}); items.push({ kind: 'goal', id: 'like-' + id, wx: Math.cos(a) * r, wy: Math.sin(a) * r, base: .85, svg: D.smallBuilding(z.name || id, z.icon || '🏠', i) }); });
+  TREES.forEach(([x, y], i) => items.push({ kind: 'tree', id: 'tree' + i, wx: x * (maxR / 900), wy: y * (maxR / 900), base: 1.1, svg: D.tree(i % 2 ? '#3f8f5f' : '#4fa86f') }));
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b], i) => items.push({ kind: 'lamp', id: 'lamp' + i, wx: a * 330, wy: b * 300, base: .9, svg: D.lamp() }));
+  items.sort((a, b) => a.wy - b.wy);
+  $('village').innerHTML = items.map(it => {
+    const anim = pendingAnim.get(it.id);
+    return `<g class="h ${anim || ''}" data-id="${esc(it.id)}"><g class="inner">${it.svg}</g></g>`;
+  }).join('') + `<rect class="nightShade" x="-100" y="0" width="1300" height="1920" fill="#0b0a2a" pointer-events="none"/>`;
+  // Namensschilder
+  const lbl = [];
+  for (const it of items) {
+    if (it.kind !== 'house' || !it.h.label) continue;
+    const big = it.h.level >= 7, cls = `tagLbl${it.h.top ? ' top' : ''}${big ? ' big' : ''}${pendingAnim.has(it.id) ? ' fresh' : ''}`;
+    const name = (it.h.top ? '👑 ' : '') + it.h.name;
+    const w = Math.min(320, measure(name, big ? 24 : 21) + 26);
+    lbl.push(`<g class="${cls}" data-id="${esc(it.id)}"><rect x="${-w / 2}" y="-15" width="${w}" height="34" rx="12"/><text x="0" y="9" text-anchor="middle">${esc(name)}</text></g>`);
+  }
+  if (H.weitere > 0) lbl.push(`<g class="tagLbl" data-id="_more"><rect x="-210" y="-17" width="420" height="38" rx="14"/><text x="0" y="10" text-anchor="middle">und ${fmt(H.weitere)} weitere Einwohner</text></g>`);
+  $('labels').innerHTML = lbl.join('');
+  zoomTarget = Math.max(0.08, Math.min(0.9, 540 / (maxR + 40)));
+  layout();
+  // Bau-Effekte
+  let fxCount = 0; // bei vielen gleichzeitigen Häusern nur die ersten paar mit Effekt (flüssig bleiben)
+  for (const [id, kind] of [...pendingAnim]) {
+    const it = items.find(x => x.id === id);
+    if (it) {
+      if (fxCount++ < 4 && $('fxLayer').childElementCount < 120) { const p = toScreen(it.wx, it.wy); if (kind === 'pop') construction(p.x, p.y); confetti(p.x, p.y - 40, kind === 'pop' ? 22 : 16); }
+      pendingAnim.delete(id);
+    }
+    else if (Date.now() - (pendingAt.get(id) || 0) > 5000) pendingAnim.delete(id);
+  }
+}
+
+const mctx = document.createElement('canvas').getContext('2d');
+function measure(t, size) { mctx.font = `700 ${size}px Poppins, 'Segoe UI', Arial`; return mctx.measureText(t).width; }
+
+function layout() {
+  const gEls = $('village').children;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i], p = toScreen(it.wx, it.wy), el = gEls[i];
+    if (el) el.setAttribute('transform', `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${(p.s * it.base).toFixed(4)})`);
+  }
+  const byId = new Map(items.map(it => [it.id, it]));
+  for (const el of $('labels').children) {
+    const id = el.dataset.id;
+    if (id === '_more') { el.setAttribute('transform', `translate(540,${CY + (maxR + 120) * SQ * zoom + 30})`); continue; }
+    const it = byId.get(id);
+    if (it) { const p = toScreen(it.wx, it.wy); el.setAttribute("transform", `translate(${Math.max(80, Math.min(1000, p.x)).toFixed(1)},${(p.y + 22).toFixed(1)})`); }
+  }
+  if (!$('plazaG')) $('groundL').innerHTML = D.ground() + `<g id="plazaG"><g transform="scale(1,${SQ})">${D.roads(0, 0, 9000)}</g>${D.plaza(0, 0, 400, 400 * SQ)}</g>`;
+  $('plazaG').setAttribute('transform', `translate(${(CX - camX * zoom).toFixed(1)},${(CY - camY * SQ * zoom).toFixed(1)}) scale(${zoom.toFixed(4)})`);
+}
+
+// ---------- Zeltplatz (Zuschauer ohne Follow) ----------
+let campKey = '';
+function buildCamp(tents) {
+  const key = tents.map(t => t.id).join(',');
+  if (key === campKey) return;
+  campKey = key;
+  let s = '';
+  tents.forEach((t, i) => {
+    const x = 70 + i * 85 + (i % 2) * 10, y = 1560 + (i % 2) * 30;
+    s += `<g transform="translate(${x},${y}) scale(.45)">${D.house(0, D.hash(t.id))}</g>`;
+  });
+  $('campL').innerHTML = s;
+}
+
+// ---------- Kamera / Mund / Tag-Nacht ----------
+let analyser = null, audioCtx = null, audioEl = null, speakingUntil = 0, audioPlaying = false;
+const buf = new Uint8Array(512);
+function frame(t) {
+  const tz = spotCam ? spotCam.z : zoomTarget, tx = spotCam ? spotCam.x : 0, ty = spotCam ? spotCam.y : 0;
+  if (Math.abs(tz - zoom) > 0.0008 || Math.abs(tx - camX) > 0.5 || Math.abs(ty - camY) > 0.5) {
+    const k = spotCam ? 0.07 : 0.04;
+    zoom += (tz - zoom) * k; camX += (tx - camX) * k; camY += (ty - camY) * k; layout();
+  }
+  // Mund
+  let open = 0;
+  if (audioPlaying && analyser) {
+    analyser.getByteTimeDomainData(buf);
+    let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+    open = Math.min(1, Math.sqrt(sum / buf.length) * 5);
+  } else if (Date.now() < speakingUntil) {
+    open = Math.abs(Math.sin(t / 70)) * 0.7 * (0.6 + 0.4 * Math.sin(t / 230));
+  }
+  const m = $('mouth'), sm = $('smile');
+  if (m) { m.setAttribute('ry', (4 + open * 30).toFixed(1)); m.setAttribute('rx', (24 + open * 6).toFixed(1)); sm.style.opacity = open > 0.12 ? 0 : 1; m.style.opacity = open > 0.12 ? 1 : 0; }
+  $('speaker').classList.toggle('talk', open > 0.05);
+  kasseTick();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function updateNight() {
+  const forced = P.get('night');
+  const n = forced != null ? forced !== '0' : (Math.floor(Date.now() / 60000) % 16) >= 11; // 11 Min Tag, 5 Min Nacht
+  if (n !== night) { night = n; stage.classList.toggle('night', n); villageKey = ''; }
+}
+
+// ---------- Effekte ----------
+function confetti(x, y, n = 30, spread = 1) {
+  const cols = ['#ffd23f', '#2f9a4a', '#d63a3a', '#3a6df0', '#fff', '#ff8fb1'];
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('div');
+    e.className = 'conf';
+    e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.background = cols[i % cols.length];
+    $('fxLayer').appendChild(e);
+    const a = Math.random() * Math.PI * 2, v = (180 + Math.random() * 320) * spread;
+    e.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * v}px,${Math.sin(a) * v * 0.7 + 260}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
+      { duration: 1400 + Math.random() * 900, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => e.remove();
+  }
+}
+function construction(x, y) {
+  for (let i = 0; i < 10; i++) {
+    const e = document.createElement('div'); e.className = 'dust';
+    const r = 20 + Math.random() * 30; e.style.width = e.style.height = r + 'px'; e.style.left = (x - r / 2) + 'px'; e.style.top = (y - r / 2) + 'px';
+    $('fxLayer').appendChild(e);
+    e.animate([{ transform: 'scale(.3)', opacity: .9 }, { transform: `translate(${(Math.random() - .5) * 160}px,${-Math.random() * 70}px) scale(1.6)`, opacity: 0 }], { duration: 1100 }).onfinish = () => e.remove();
+  }
+  const h = document.createElement('div'); h.className = 'hammer'; h.textContent = '🔨'; h.style.left = (x + 20) + 'px'; h.style.top = (y - 110) + 'px';
+  $('fxLayer').appendChild(h); setTimeout(() => h.remove(), 1600);
+}
+function fireworks() { for (let i = 0; i < 5; i++) setTimeout(() => confetti(150 + Math.random() * 780, 650 + Math.random() * 300, 40, 1.2), i * 350); }
+
+// ---------- Banner & Ticker ----------
+const bannerQ = [];
+let bannerBusy = false;
+function banner(top, main, sub, cls = '', ms = 4500) { bannerQ.push({ top, main, sub, cls, ms }); if (bannerQ.length > 4) bannerQ.splice(1, 1); nextBanner(); }
+function nextBanner() {
+  if (bannerBusy || !bannerQ.length) return;
+  bannerBusy = true;
+  if (spotBusy) endSpot();
+  const b = bannerQ.shift(), el = $('banner');
+  el.className = b.cls; $('bTop').textContent = b.top; $('bMain').textContent = b.main; $('bSub').textContent = b.sub || '';
+  const ml = Array.from(b.main).length; $('bMain').style.fontSize = (ml > 22 ? 52 : ml > 15 ? 64 : 84) + 'px';
+  void el.offsetWidth; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  setTimeout(() => { el.className = 'hidden'; bannerBusy = false; setTimeout(nextBanner, 250); }, b.ms);
+}
+const toastQ = [];
+let toastBusy = false;
+function toast(kind, icon, text, sub) { toastQ.push({ kind, icon, text, sub }); if (toastQ.length > 6) toastQ.shift(); nextToast(); }
+function nextToast() {
+  if (toastBusy || !toastQ.length) return;
+  toastBusy = true;
+  const t = toastQ.shift(), el = document.createElement('div');
+  el.className = 'toast ' + t.kind;
+  el.innerHTML = `<div class="ic">${t.icon}</div><div class="tx">${esc(t.text)}</div>${t.sub ? `<div class="sub">${esc(t.sub)}</div>` : ''}`;
+  $('toasts').appendChild(el);
+  const fast = toastQ.length > 2;
+  if (fast) el.style.animationDelay = '0s, 1.2s';
+  setTimeout(() => { toastBusy = false; nextToast(); }, fast ? 1300 : 2200);
+  setTimeout(() => el.remove(), fast ? 1700 : 3900);
+}
+
+const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const REASON_TXT = { likes: ['durch Likes ❤', '❤'], vote: ['durchs Abstimmen 🗳', '🗳'], follow: ['durch Folgen', '＋'], teilen: ['durch Teilen 📣', '📣'] };
+
+// ---------- Geld sichtbar machen ----------
+function coinsFly(x, y, n = 6) {
+  const kb = document.querySelector('#hud .box.cream'); if (!kb) return;
+  const tx = 1040 - kb.offsetWidth / 2, ty = 262 + 74 + 12 + 42; // Mitte der Kassen-Box (Stage-Koordinaten)
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div'); c.className = 'coin'; c.textContent = '🪙';
+    c.style.left = (x - 23 + (Math.random() - .5) * 120) + 'px'; c.style.top = (y - 23 + (Math.random() - .5) * 80) + 'px';
+    $('fxLayer').appendChild(c);
+    const dx = tx - parseFloat(c.style.left) - 23, dy = ty - parseFloat(c.style.top) - 23;
+    c.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * .4}px,${dy * .4 - 120}px) scale(1.2)`, opacity: 1, offset: .45 }, { transform: `translate(${dx}px,${dy}px) scale(.5)`, opacity: .9 }],
+      { duration: 900 + i * 70, delay: i * 60, easing: 'ease-in', fill: 'forwards' }).onfinish = () => { c.remove(); kb.classList.remove('glow'); void kb.offsetWidth; kb.classList.add('glow'); };
+  }
+}
+function kassePlus(n) {
+  const e = document.createElement('div'); e.className = 'kp'; e.textContent = `+${fmt(n)} €`;
+  $('kassePlus').appendChild(e); setTimeout(() => e.remove(), 1700);
+}
+
+// ---------- Laufband ----------
+let tickIdx = 0, tickAt = 0;
+function ticker(g) {
+  if (Date.now() - tickAt < (g.laufbandWechselSek || 8) * 1000) return;
+  tickAt = Date.now();
+  const v = { follow: fmt(g.geld?.follow ?? 0), like: fmt(g.geld?.like ?? 0), share: fmt(g.geld?.share ?? 0),
+    restZiel: g.ziel ? fmt(Math.max(0, g.ziel.kosten - g.kasse)) : null, ziel: g.ziel ? `${g.ziel.icon} ${g.ziel.name}` : null,
+    restLikes: g.likeZiel ? fmt(Math.max(0, g.likeZiel.likes - g.likeZiel.stand)) : null, likeZiel: g.likeZiel ? `${g.likeZiel.icon} ${g.likeZiel.name}` : null };
+  const list = (g.laufband || []).filter(t => !/\{(\w+)\}/.test(t.replace(/\{(\w+)\}/g, (m, k) => (v[k] == null ? m : ''))));
+  if (!list.length) return;
+  const t = list[tickIdx++ % list.length].replace(/\{(\w+)\}/g, (m, k) => v[k]);
+  const el = $('tText'); const icon = Array.from(t)[0];
+  $('ticker').querySelector('.tIcon').textContent = /\p{Extended_Pictographic}/u.test(icon) ? icon : '💰';
+  el.textContent = /\p{Extended_Pictographic}/u.test(icon) ? t.slice(icon.length).trim() : t;
+  el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+}
+
+// ---------- Hausbesichtigung: Kamera besucht ab und zu ein Haus ----------
+let tourAt = Date.now() + (P.has('tourtest') ? 2500 : 15000), tourOn = false;
+function tour(st) {
+  const now = Date.now();
+  if (tourOn && now > tourAt) { tourOn = false; $('tour').classList.add('hidden'); if (!spotBusy) spotCam = null; tourAt = now + 9000; return; }
+  if (tourOn || now < tourAt || spotBusy || bannerBusy || st.show.phase !== 'pause' || !$('card').classList.contains('hidden')) return;
+  const list = (st.game.groessteHaeuser || []).concat(st.houses.list.filter(h => h.level >= 1).slice(-8));
+  if (!list.length) { tourAt = now + 5000; return; }
+  const h = list[Math.floor(Math.random() * list.length)];
+  const full = st.houses.list.find(x => x.id === h.id); if (!full || full.slot == null) { tourAt = now + 3000; return; }
+  const p = slotPos(full.slot);
+  spotCam = { x: p.wx, y: p.wy + 200, z: Math.min(1.15, Math.max(zoomTarget * 1.6, .9)) };
+  $('tourName').textContent = 'Hier wohnt @' + h.name;
+  const lvlName = h.levelName || st.game.stufen?.[h.level]?.name || '';
+  $('tourSub').textContent = `Stufe ${ROMAN[h.level] || ''} · ${lvlName}`;
+  const el = $('tour'); el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  tourOn = true; tourAt = now + 5500;
+}
+
+// ---------- Spotlight: Kamera fliegt zum Haus, große Stufen-Anzeige ----------
+const spotQ = new Map(); // userId -> letzter Spot (neuere ersetzen ältere)
+let spotBusy = false, spotUntil = 0;
+function queueSpot(f) {
+  const prev = spotQ.get(f.user.id);
+  if (prev) { f.plus += prev.plus; spotQ.delete(f.user.id); }
+  spotQ.set(f.user.id, f);
+  if (spotQ.size > 5) spotQ.delete(spotQ.keys().next().value);
+  nextSpot();
+}
+let spotTimer = 0;
+function endSpot() { clearTimeout(spotTimer); $('spot').classList.add('hidden'); spotCam = null; spotBusy = false; cardKey = ''; }
+function nextSpot() {
+  if (spotBusy || !spotQ.size) return;
+  if (bannerBusy) { setTimeout(nextSpot, 800); return; } // Banner hat Vorrang
+  const phase = lastState?.show?.phase;
+  if (phase && phase !== 'pause') { // während Abstimmung nur kleiner Hinweis, keine Kamerafahrt
+    for (const f of spotQ.values()) if (f.newLevel) toast('top', '⬆️', `${f.user.name}: Stufe ${ROMAN[f.user.level]} ${f.user.levelName}`, '');
+    spotQ.clear(); return;
+  }
+  const [id, f] = spotQ.entries().next().value; spotQ.delete(id);
+  spotBusy = true; spotUntil = Date.now() + 4200;
+  const u = f.user, r = REASON_TXT[f.reason] || REASON_TXT.likes;
+  const fresh = f.reason === 'follow' && u.level >= 1;
+  $('tour').classList.add('hidden');
+  $('spTitle').textContent = u.level === 0 ? 'Zelt' : fresh ? 'Neues Zuhause' : `Stufe ${ROMAN[u.level]}`;
+  $('spTitle').style.fontSize = (fresh ? 96 : 120) + 'px';
+  $('spSub').textContent = `${u.levelName} · ${r[0]}`;
+  $('spAv').textContent = Array.from(u.name)[0]?.toUpperCase() || '?';
+  $('spName').textContent = '@' + u.name;
+  $('spBadge').textContent = f.geld ? `+${fmt(f.geld)} € Kasse` : `${r[1]} +${fmt(f.plus)}`; $('spBadge').className = 'badge ' + f.reason;
+  if (f.geld) { coinsFly(540, 900, Math.min(12, 3 + Math.round(f.geld / 20))); }
+  $('spLv').innerHTML = `<b>STUFE ${ROMAN[u.level] || 0}</b> ${esc(u.levelName)}`;
+  const cur = u.next ? u.points / (u.points + u.next.rest) : 1;
+  $('spFill').style.width = '0%'; requestAnimationFrame(() => { $('spFill').style.width = Math.round(cur * 100) + '%'; });
+  $('spPts').textContent = `${fmt(u.points || 0)} Baupunkte`;
+  $('spNext').textContent = u.next ? `noch ${fmt(u.next.rest)} bis ${u.next.name}` : 'höchste Stufe!';
+  $('spHint').textContent = u.followed ? '🗳 Wer abstimmt, baut an seinem Haus mit' : '🏠 ' + (lastState?.game?.folgeHinweis || 'Wer folgt, bekommt ein eigenes Haus');
+  const el = $('spot'); el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  $('card').classList.add('hidden'); cardKey = 'spot';
+  // Kamera aufs Haus
+  if (u.slot != null) { const p = slotPos(u.slot); spotCam = { x: p.wx, y: p.wy + 260, z: Math.min(1.25, Math.max(zoomTarget * 1.8, 0.95)) }; }
+  else spotCam = null;
+  for (const el2 of $('labels').children) el2.classList.toggle('fresh', el2.dataset.id === u.id);
+  spotTimer = setTimeout(() => { endSpot(); setTimeout(nextSpot, 600); }, 4200);
+}
+const REASON = { hunger: 'Heinzistan ist verhungert!', chaos: 'Totales Chaos in Heinzistan!', don: 'Don Sero hat übernommen!', kasse: 'Die Staatskasse ist leer!' };
+const lastSpotLevel = new Map();
+function onFx(f) {
+  switch (f.type) {
+    case 'houseNew': pendingAnim.set(f.user.id, 'pop'); pendingAt.set(f.user.id, Date.now()); break;
+    case 'houseUp': pendingAnim.set(f.user.id, 'up'); pendingAt.set(f.user.id, Date.now()); break;
+    case 'spot': f.newLevel = lastSpotLevel.get(f.user.id) !== f.user.level; lastSpotLevel.set(f.user.id, f.user.level); queueSpot(f); break;
+    case 'toast': toast(f.kind, { follow: '🏠', share: '📣', top: '👑' }[f.kind] || '⭐', f.text, f.sub); break;
+    // Geschenk: nur ein Dankeschön – ohne Geschenk-Name, ohne Wert, ohne Gegenleistung (TikTok-Regeln)
+    case 'thanks': toast('dank', '💚', `Danke, ${f.user.name}!`, ''); break;
+    case 'goal': banner(f.durchLikes ? '❤ DURCH EURE LIKES GEBAUT ❤' : '🎉 GEBAUT! 🎉', `${f.ziel.icon} ${f.ziel.name}`, 'Ganz Heinzistan feiert!', 'gold', 6000); fireworks(); break;
+    case 'lucky': if (['ansage', 'abstimmung'].includes(lastState?.show?.phase)) { toast('top', '❤', f.text, `+${fmt(f.geld)} €`); confetti(540, 1150, 30); break; }
+      banner('❤ LIKE-MEILENSTEIN ❤', `+${fmt(f.geld)} €`, f.text, 'blue', 5500); confetti(540, 760, 40); break;
+    case 'gameover': banner('GAME OVER', REASON[f.reason] || 'Game Over', 'Eure Häuser bleiben stehen. Gleich geht\'s weiter!', 'red', 6500); if (f.reason === 'don') showDon(9000); break;
+    case 'newround': banner('☀️ NEUER TAG ☀️', `TAG ${f.tag}`, 'Heinzistan baut weiter!', '', 4000); break;
+  }
+}
+
+let donTimer = 0;
+function showDon(ms = 7000) { $('don').classList.remove('hidden'); clearTimeout(donTimer); donTimer = setTimeout(() => $('don').classList.add('hidden'), ms); }
+
+// ---------- Sprechen ----------
+const KW_G = /(Heinzistan|Döner\w*|Haus|Häuser|Kasse|Einwohner\w*|Bürger\w*|Schloss|Upgrade|Ziel|Glück\w*|A|B)(?=[\s.,!?:;“"]|$)/g;
+const KW_R = /(Don Sero|Verräter|Game Over|Heinzingen)/g;
+function hl(text) { return esc(text).replace(KW_R, '<span class="kw" style="color:#d63a3a">$1</span>').replace(KW_G, '<span class="kw">$1</span>'); }
+
+function ensureAudio() {
+  if (audioEl) return;
+  audioEl = new Audio();
+  audioEl.preload = 'auto';
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaElementSource(audioEl);
+    analyser = audioCtx.createAnalyser(); analyser.fftSize = 1024;
+    src.connect(analyser); analyser.connect(audioCtx.destination);
+  } catch { analyser = null; }
+  audioEl.addEventListener('ended', () => { audioPlaying = false; endSpeech(600); });
+  audioEl.addEventListener('error', () => { audioPlaying = false; });
+}
+let bubbleTimer = 0;
+function endSpeech(ms) { clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { $('bubble').classList.add('hidden'); }, ms); }
+
+function say(msg) {
+  clearTimeout(bubbleTimer); // Timer vom vorigen Satz darf die neue Blase nicht schließen
+  const l = msg.line;
+  const b = $('bubble');
+  $('bubbleText').innerHTML = hl(l.text);
+  const ln = Array.from(l.text).length; $('bubbleText').style.fontSize = (ln > 95 ? 28 : ln > 70 ? 31 : 34) + 'px';
+  const names = msg.names || [];
+  $('bubbleNames').innerHTML = names.slice(0, 3).map(n => `<span>${esc(n)}</span>`).join('') + (names.length > 3 ? `<span>+${names.length - 3}</span>` : '');
+  b.classList.remove('hidden'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+  const dur = (l.duration || 3) * 1000;
+  speakingUntil = 0;
+  if (/don|schutzgeld|spiess/.test(msg.reqCat || l.cat)) showDon(dur + 2500);
+  if (l.file) {
+    ensureAudio();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => { });
+    audioEl.src = l.file + '?v=' + OVERLAY_VERSION;
+    audioEl.volume = Number(P.get('vol') ?? 1);
+    audioEl.play().then(() => { audioPlaying = true; }).catch(() => { audioPlaying = false; speakingUntil = Date.now() + dur; $('sound').classList.remove('hidden'); });
+    endSpeech(dur + 4000); // Sicherheit, falls "ended" nicht kommt
+  } else {
+    speakingUntil = Date.now() + dur; // ohne MP3: Mund bewegt sich trotzdem
+    endSpeech(dur + 600);
+  }
+  setTimeout(() => { if (audioCtx && audioCtx.state !== 'running' && l.file) $('sound').classList.remove('hidden'); }, 800);
+}
+$('sound').onclick = () => { ensureAudio(); audioCtx?.resume(); $('sound').classList.add('hidden'); };
+
+// ---------- HUD ----------
+let lastKasse = null, lastEw = null;
+let kasseShown = null, kasseTarget = 0;
+function kasseTick() {
+  if (kasseShown == null) return;
+  if (kasseShown !== kasseTarget) {
+    const d = kasseTarget - kasseShown; kasseShown += Math.abs(d) < 3 ? d : Math.round(d * 0.12) || Math.sign(d);
+    const k = fmt(kasseShown) + ' €', ke = $('kasse');
+    ke.textContent = k; ke.style.fontSize = (k.length > 13 ? 30 : k.length > 11 ? 35 : k.length > 9 ? 40 : 46) + 'px';
+  } else if (!$('kasse').textContent.includes(fmt(kasseShown))) { const k = fmt(kasseShown) + ' €'; $('kasse').textContent = k; }
+}
+function hud(st) {
+  const g = st.game;
+  $('tag').textContent = 'TAG ' + g.tag;
+  const k = fmt(g.kasse) + ' €', ew = fmt(g.einwohner);
+  const ke = $('kasse'); kasseTarget = g.kasse; if (kasseShown == null) kasseShown = g.kasse;
+  if (lastKasse != null && g.kasse > lastKasse) kassePlus(g.kasse - lastKasse);
+  const ee = $('ew'); ee.textContent = ew; ee.style.fontSize = (ew.length > 9 ? 30 : 40) + 'px';
+
+  if (lastEw != null && g.einwohner > lastEw) { ee.classList.add('bump'); setTimeout(() => ee.classList.remove('bump'), 250); }
+  lastKasse = g.kasse; lastEw = g.einwohner;
+  if (g.ziel) {
+    $('goalIcon').textContent = g.ziel.icon; $('goalName').textContent = g.ziel.name;
+    $('goalFill').style.width = Math.min(100, (g.kasse / g.ziel.kosten) * 100) + '%';
+    $('goalNum').textContent = `${fmt(g.kasse)} / ${fmt(g.ziel.kosten)} €`;
+  } else { $('goalIcon').textContent = '🎉'; $('goalName').textContent = 'Alles gebaut!'; $('goalFill').style.width = '100%'; $('goalNum').textContent = fmt(g.kasse) + ' €'; }
+  if (g.likeZiel) {
+    $('lgIcon').textContent = g.likeZiel.icon; $('lgName').textContent = g.likeZiel.name;
+    $('lgFill').style.width = Math.min(100, g.likeZiel.stand / g.likeZiel.likes * 100) + '%';
+    $('lgNum').textContent = `${fmt(g.likeZiel.stand)} / ${fmt(g.likeZiel.likes)} ❤`;
+  } else { $('lgIcon').textContent = '❤'; $('lgName').textContent = 'Alles gebaut!'; $('lgFill').style.width = '100%'; $('lgNum').textContent = fmt(g.likes) + ' ❤'; }
+  if (g.likeInfo) LIKE_INFO = g.likeInfo;
+  const M = [['hunger', '🥙', 'HUNGER'], ['chaos', '🌪️', 'CHAOS'], ['don', '🎩', 'DON SERO']];
+  if (!$('meters').children.length) $('meters').innerHTML = M.map(([k, i, l]) => `<div class="meter" id="m-${k}"><div class="fill"></div><div class="t"><span>${i}</span><span>${l}</span><span class="p"></span></div></div>`).join('');
+  for (const [k] of M) {
+    const v = Math.round(g.meters[k]), el = $('m-' + k);
+    const col = v >= 80 ? '#d63a3a' : v >= 55 ? '#e9a722' : '#2f9a4a';
+    el.querySelector('.fill').style.width = v + '%'; el.querySelector('.fill').style.background = col;
+    el.querySelector('.p').textContent = v + ' %';
+    el.classList.toggle('warn', v >= 80);
+  }
+}
+
+// ---------- Karte ----------
+let cardKey = '', infoIdx = 0, infoStart = 0;
+const INFO = ['preise', 'haeuser', 'likes', 'konto'];
+function timerSvg(rest, total) {
+  const c = 2 * Math.PI * 40, f = total ? rest / total : 0;
+  return `<svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="#fff" stroke="#1c1a2e" stroke-width="6"/><circle cx="48" cy="48" r="40" fill="none" stroke="${rest <= 10 ? '#d63a3a' : '#2f9a4a'}" stroke-width="10" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - f)}" style="transition:stroke-dashoffset 1s linear"/></svg><span>${rest}</span>`;
+}
+function optsHtml(d) {
+  return d.optionen.map(o => `<div class="opt ${o.key}" data-k="${o.key}"><div class="k">${o.key}</div><div class="bar"><div class="f"></div><div class="l">${esc(o.label)}</div><div class="n"></div></div></div>`).join('');
+}
+function card(st) {
+  const sh = st.show, g = st.game, el = $('card'), head = $('cardHead'), body = $('cardBody');
+  let key;
+  if (sh.phase === 'pause') {
+    if (spotBusy) { el.classList.add('hidden'); return; }
+    if (Date.now() - infoStart > 10000) { infoStart = Date.now(); infoIdx++; }
+    const visible = (infoIdx % 3) === 0 && !tourOn; // 10 s Info, 20 s freie Sicht aufs Dorf
+    if (!visible || sh.restSek < 3) { el.classList.add('hidden'); cardKey = 'hidden'; return; }
+    key = 'info-' + INFO[(infoIdx / 3) % INFO.length];
+  } else key = sh.phase + '-' + (sh.decision?.id || '');
+  if (key !== cardKey) {
+    cardKey = key;
+    el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    head.className = 'cardHead';
+    const d = sh.decision;
+    $('spot').classList.add('hidden'); spotCam = null;
+    if (sh.phase === 'ansage') { head.textContent = 'NEUE ENTSCHEIDUNG'; head.classList.add('blue'); body.innerHTML = `<div class="qt">${esc(d.titel)}</div><div class="q">${esc(d.frage)}</div>${optsHtml(d)}<div class="hint"><span>Gleich geht's los …</span><div class="timer" id="tm"></div></div>`; }
+    else if (sh.phase === 'abstimmung') { head.textContent = 'ABSTIMMUNG'; body.innerHTML = `<div class="q">${esc(d.frage)}</div>${optsHtml(d)}<div class="hint"><span class="write">SCHREIB A ODER B</span><span id="vc" style="font-size:30px"></span><div class="timer" id="tm"></div></div>`; }
+    else if (sh.phase === 'ergebnis') {
+      const r = sh.result; head.textContent = 'ERGEBNIS'; head.classList.add(r?.success ? 'gold' : 'red');
+      body.innerHTML = `<span class="stamp ${r?.success ? 'ok' : 'no'}">${r?.success ? 'GESCHAFFT ✔' : 'SCHIEFGEGANGEN ✘'}</span><div class="qt">${esc(d.titel)}</div>${optsHtml(d)}<div class="resRow"><div class="resText">${esc(r?.text || '')}</div>${r && r.amount ? `<div class="money ${r.amount > 0 ? 'plus' : 'minus'}">${r.amount > 0 ? '+' : '–'}${fmt(Math.abs(r.amount))} €</div>` : ''}</div>`;
+    } else {
+      const which = key.slice(5);
+      if (which === 'preise') {
+        head.textContent = '🎮 SO FUNKTIONIERT HEINZISTAN'; head.classList.add('gold');
+        body.innerHTML = `<div class="howto"><div><b>🗳 ABSTIMMEN</b>A oder B in den Chat – die Mehrheit entscheidet</div><div><b>🏠 DEIN HAUS</b>Wächst, wenn du mitmachst</div><div><b>❤ LIKES</b>Bauen neue Gebäude für die Stadt</div><div><b>🎮 SPIELGELD</b>Kein echtes Geld, keine Gewinne</div></div>`
+          + `<div class="empty" style="margin-top:12px">Comic-Spiel · alle Beträge sind Spielgeld · Stimme KI-generiert<br>Niemand muss etwas tun – nur zum Spaß.</div>`; }
+      else if (which === 'haeuser') { const L = g.groessteHaeuser || []; head.textContent = '🏠 DIE GRÖSSTEN HÄUSER'; head.classList.add('gold');
+        body.innerHTML = L.length ? `<div class="rows">${L.map((t, i) => `<div class="row"><div class="rank">${i + 1}</div><div class="nm">${esc(t.name)}</div><div class="v" style="color:#2f9a4a">${esc(t.levelName)}</div><div class="v">${t.points ? fmt(t.points) + ' 🔨' : ''}</div></div>`).join('')}</div>` : '<div class="empty">Noch keine Häuser. Folge und zieh als Erste:r ein! 🏠</div>'; }
+      else if (which === 'likes') { const z = g.likeZiel; head.textContent = '❤ LIKES FÜR DIE STADT'; head.classList.add('red');
+        body.innerHTML = z ? `<div class="q">${z.icon} ${esc(z.name)} wird gebaut, wenn wir ${fmt(z.likes)} Likes schaffen!</div><div class="likeBar"><div class="f" style="width:${Math.min(100, z.stand / z.likes * 100)}%"></div><span>${fmt(z.stand)} / ${fmt(z.likes)}</span></div><div class="empty">Alle Beträge im Spiel sind Spielgeld</div>` : '<div class="empty">Alle Like-Gebäude gebaut! ❤</div>'; }
+      else { head.textContent = '📜 KONTOAUSZUG'; head.classList.add('blue'); body.innerHTML = g.konto.length ? `<div class="rows">${g.konto.slice(0, 6).map(k => `<div class="row small"><div class="nm">${esc(k.text)}</div><div class="v ${k.betrag >= 0 ? 'plus' : 'minus'}">${k.betrag ? (k.betrag > 0 ? '+' : '–') + fmt(Math.abs(k.betrag)) + ' €' : ''}</div></div>`).join('')}</div>` : '<div class="empty">Noch keine Buchungen.</div>'; }
+    }
+  }
+  // Werte aktualisieren
+  if (sh.decision && sh.phase !== 'pause') {
+    const counts = sh.counts || [], total = counts.reduce((a, b) => a + b, 0);
+    const pcts = percents(counts, total);
+    body.querySelectorAll('.opt').forEach((o, i) => {
+      const pct = pcts[i] || 0;
+      if (sh.phase !== 'ansage') { o.querySelector('.f').style.width = pct + '%'; o.querySelector('.n').textContent = `${pct} %`; }
+      if (sh.phase === 'ergebnis' && sh.result) { o.classList.toggle('win', i === sh.result.idx); o.classList.toggle('lose', i !== sh.result.idx); }
+    });
+    const tm = $('tm'); if (tm) { tm.innerHTML = timerSvg(sh.restSek, sh.dauerSek); tm.classList.toggle('low', sh.restSek <= 10); }
+    const vc = $('vc'); if (vc) vc.textContent = `${fmt(total)} Stimmen`;
+  }
+}
+
+/** Prozente, die zusammen genau 100 ergeben (größter Rest) */
+function percents(counts, total) {
+  if (!total) return counts.map(() => 0);
+  const raw = counts.map(c => c / total * 100), fl = raw.map(Math.floor);
+  let rest = 100 - fl.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => [r - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0) { fl[i]++; rest--; } });
+  return fl;
+}
+
+// ---------- Debug ----------
+function debug(st) {
+  if (!DEBUG) return;
+  const d = $('debug'); d.classList.remove('hidden');
+  const ev = Object.entries(st.debug.events).map(([k, v]) => `${k}:${v}`).join('  ') || '–';
+  d.textContent = `HEINZISTAN DEBUG  Overlay v${OVERLAY_VERSION} / Server v${st.version}  Modus: ${st.mode}
+Verbindung: ${st.conn.state} – ${st.conn.text}
+Ereignisse: ${ev}
+Zuschauer: ${st.debug.viewers}   Stimmen gezählt: ${st.debug.chatVotes}
+Letzte Nachricht: ${st.debug.lastChat ? st.debug.lastChat.user + ': ' + st.debug.lastChat.text : '–'}
+Phase: ${st.show.phase} (${st.show.restSek}s)  Stimmen: ${JSON.stringify(st.show.counts)}  gemerkt: ${st.show.gemerkt}
+Häuser: ${st.houses.gesamt}  Sätze: ${st.debug.lines} (mit Ton: ${st.debug.linesWithAudio})  Audio: ${audioCtx ? audioCtx.state : 'noch nicht gestartet'}`;
+}
+
+// ---------- Verbindung ----------
+let ws, lastState = null;
+function connect() {
+  ws = new WebSocket(`ws://${location.host}/ws`);
+  ws.onopen = () => $('connBar').classList.add('hidden');
+  ws.onclose = () => { $('connBar').classList.remove('hidden'); $('connBar').textContent = 'Keine Verbindung zum Programm – läuft START-LIVE.bat? Versuche es erneut …'; setTimeout(connect, 2000); };
+  ws.onmessage = ev => {
+    const m = JSON.parse(ev.data);
+    if (m.type === 'state') {
+      lastState = m;
+      $('oldBar').classList.toggle('hidden', m.version === OVERLAY_VERSION);
+      updateNight(); hud(m); buildVillage(m); buildCamp(m.tents); card(m); ticker(m.game); tour(m); debug(m);
+    } else if (m.type === 'fx') { for (const f of m.fx) onFx(f); }
+    else if (m.type === 'say') say(m);
+  };
+}
+connect();
+window.__hz = { banner, toast, confetti, fireworks, showDon }; // für Tests/Screenshots

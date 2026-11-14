@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heinzistan LIVE</title>
+<script>const OVERLAY_VERSION = '1.3.0';</script>
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="stage">
+  <svg id="world" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+    <g id="defs"></g>
+    <g id="skyL"></g>
+    <g id="groundL"></g>
+    <g id="village"></g>
+    <g id="labels"></g>
+    <g id="campL"></g>
+    <rect width="1080" height="1920" fill="url(#vig)" pointer-events="none"/>
+  </svg>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="col left">
+      <div class="box white"><span id="tag">TAG 6</span></div>
+      <div class="box green"><span>HEINZISTAN</span></div>
+    </div>
+    <div class="col right">
+      <div class="box white"><span class="lbl">EINWOHNER:</span> <span id="ew">0</span></div>
+      <div class="box cream"><span class="lbl">KASSE:</span> <span id="kasse">0 €</span></div>
+    </div>
+  </div>
+
+  <!-- Ziel + Stimmung -->
+  <div id="goal" class="plank">
+    <div class="gRow"><div class="goalTxt"><span id="goalIcon">🧱</span> <span class="lbl">KASSE FÜR:</span> <b id="goalName">Mauer</b></div>
+      <div class="goalBar"><div id="goalFill"></div><span id="goalNum">0 / 0 €</span></div></div>
+    <div class="gRow"><div class="goalTxt"><span id="lgIcon">🐔</span> <span class="lbl pink">LIKES FÜR:</span> <b id="lgName">Hühnerstall</b></div>
+      <div class="goalBar"><div id="lgFill" class="pink"></div><span id="lgNum">0 / 0 ❤</span></div></div>
+  </div>
+  <div id="meters"></div>
+
+  <!-- Karte: Abstimmung / Ergebnis / Info -->
+  <div id="card" class="card hidden">
+    <div class="pin"></div>
+    <div id="cardHead" class="cardHead">ABSTIMMUNG</div>
+    <div id="cardBody"></div>
+  </div>
+
+  <!-- Banner (Ziel, Like-Meilenstein, Game Over) -->
+  <div id="banner" class="hidden"><div class="bTop" id="bTop"></div><div class="bMain" id="bMain"></div><div class="bSub" id="bSub"></div></div>
+
+  <!-- Ereignis-Ticker (Follow, Dank, Teilen) -->
+  <div id="toasts"></div>
+
+  <!-- Sprecher -->
+  <div id="speaker">
+    <svg id="figure" viewBox="-180 -720 360 740" width="300" height="617"></svg>
+    <div id="bubble" class="hidden">
+      <div id="bubbleText"></div>
+      <div id="bubbleNames"></div>
+      <div class="ai">🔊 KI-Stimme · Präsident</div>
+    </div>
+  </div>
+  <svg id="don" viewBox="-180 -720 360 740" width="230" height="473" class="hidden"></svg>
+
+  <!-- Spotlight: wer gerade baut -->
+  <div id="spot" class="hidden">
+    <div class="spTitle" id="spTitle">Stufe IV</div>
+    <div class="spLine"></div>
+    <div class="spSub" id="spSub">Backsteinhaus · durch Likes ❤</div>
+    <div class="spCard">
+      <div class="spHead"><div class="av" id="spAv">M</div><div class="spName" id="spName">@Mia</div><div class="badge" id="spBadge">❤ +2</div></div>
+      <div class="spLv" id="spLv"><b>STUFE IV</b> Backsteinhaus</div>
+      <div class="spBar"><i id="spFill"></i></div>
+      <div class="spRow"><span id="spPts">0 Baupunkte</span><span id="spNext"></span></div>
+    </div>
+    <div class="spHint" id="spHint"></div>
+  </div>
+
+  <!-- Laufband: neutrale Infos (Spielgeld-Hinweis, Ziel-Stand, KI-Hinweis) – keine Aufrufe zu Geschenken -->
+  <div id="ticker"><span class="tIcon">🎮</span><div class="tText" id="tText">Comic-Spiel · alles Spielgeld · kein echtes Geld</div></div>
+  <!-- Dauerhafte Kennzeichnung -->
+  <div id="notice">COMIC-SPIEL · SPIELGELD, KEIN ECHTES GELD · KEINE GEWINNE · KI-STIMME</div>
+  <!-- Hausbesichtigung -->
+  <div id="tour" class="hidden"><div class="tourIcon">🏠</div><div><div class="tourName" id="tourName">@Lena</div><div class="tourSub" id="tourSub">Villa</div></div></div>
+  <div id="kassePlus"></div>
+
+  <div id="fxLayer"></div>
+  <div id="oldBar" class="hidden">⚠ ALTES PROGRAMM LÄUFT NOCH – schwarzes Fenster schließen und START-LIVE.bat neu starten</div>
+  <div id="connBar" class="hidden">Verbinde mit dem Programm …</div>
+  <button id="sound" class="hidden">🔇 Klick hier für Ton</button>
+  <div id="debug" class="hidden"></div>
+</div>
+<script type="module" src="overlay.js"></script>
+</body>
+</html>

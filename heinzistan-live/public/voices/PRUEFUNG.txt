@@ -1,0 +1,203 @@
+Spracherkennung (Whisper small) gegen Soll-Text, Übereinstimmung 0..1.
+Niedrige Werte = nur Schreibweise von Fantasienamen (Heinzistan, Batheinz) oder Zahlen als Ziffern; manuell geprüft, kein Clip fehlerhaft.
+
+1.00  begruessung-01                   SOLL: Willkommen in Heinzistan! Schön, dass ihr da seid. Heute bauen wir zusammen weiter.
+                                       IST:  Willkommen in Heinzistan. Schön, dass ihr da seid. Heute bauen wir zusammen weiter.
+0.89  begruessung-02                   SOLL: Heinzistan ist live! Jeder, der folgt, bekommt sofort ein eigenes Haus im Dorf.
+                                       IST:  Heinz-Estan ist live! Jeder, der folgt, bekommt sofort ein eigenes Haus im Dorf.
+0.91  begruessung-03                   SOLL: Hallo Heinzistan! Die Kasse ist offen, das Dorf wartet. Los geht's!
+                                       IST:  Hallo, Heinzistan! Die Kasse ist offen, dass Dorf wartet. Los geht's!
+1.00  beitritt-01                      SOLL: Da kommt jemand rein! Willkommen in Heinzistan.
+                                       IST:  Da kommt jemand rein! Willkommen in Heinzistan!
+0.90  beitritt-02                      SOLL: Neuer Besuch an der Grenze. Luca, mach die Schranke auf!
+                                       IST:  Neuer Besuch an der Grenze. Luca, macht die Schranke auf!
+1.00  beitritt-03                      SOLL: Willkommen! Schau dich ruhig um. Wenn du folgst, bekommst du ein Haus.
+                                       IST:  Willkommen, schau dich ruhig um, wenn du folgst, bekommst du ein Haus.
+1.00  beitritt-04                      SOLL: Hallo! Schön, dass du vorbeischaust.
+                                       IST:  Hallo! Schön, dass du vorbeischaust.
+1.00  follow-01                        SOLL: Neuer Einwohner! Das Haus steht schon.
+                                       IST:  Neuer Einwohner. Das Haus steht schon.
+1.00  follow-02                        SOLL: Willkommen, neuer Bürger! Maxima hat dein Haus schon gebaut.
+                                       IST:  Willkommen, neuer Bürger. Maxima hat dein Haus schon gebaut.
+0.67  follow-03                        SOLL: Einreisegebühr bezahlt! Fünf Euro für die Staatskasse.
+                                       IST:  Ein Reisegebühr bezahlt. 5 Euro für die Staatskasse.
+0.80  follow-04                        SOLL: Noch ein Einwohner! Heinzistan wächst und wächst.
+                                       IST:  Noch ein Einwohner, Heinz-Estan wächst und wächst.
+1.00  follow-05                        SOLL: Herzlich willkommen! Dein Schild hängt schon an der Tür.
+                                       IST:  Herzlich willkommen! Dein Schild hängt schon an der Tür.
+1.00  follow-06                        SOLL: Ein neues Haus im Dorf! Danke fürs Folgen.
+                                       IST:  Ein neues Haus im Dorf. Danke fürs Folgen!
+1.00  geschenk-klein-01                SOLL: Danke für das Geschenk! Die Kasse klingelt.
+                                       IST:  Danke für das Geschenk. Die Kasse klingelt.
+1.00  geschenk-klein-02                SOLL: Eine Rose für Heinzistan! Dein Haus wird größer.
+                                       IST:  Eine Rose für Heinzistan. Dein Haus wird größer.
+1.00  geschenk-klein-03                SOLL: Danke! Frau Zahl zählt schon nach.
+                                       IST:  Danke, Frau Zahl zählt schon nach.
+1.00  geschenk-klein-04                SOLL: Geschenk angekommen! Dein Haus bekommt ein Upgrade.
+                                       IST:  Geschenk angekommen! Dein Haus bekommt ein Upgrade!
+1.00  geschenk-gross-01                SOLL: Wow, was für ein Geschenk! Das Haus wächst!
+                                       IST:  Wow, was für ein Geschenk, das Haus wächst?
+1.00  geschenk-gross-02                SOLL: Ein großes Geschenk! Maxima, hol die große Leiter!
+                                       IST:  Ein großes Geschenk. Maxima, hol die große Leiter!
+1.00  geschenk-gross-03                SOLL: Unglaublich! Das gibt ein richtig schickes Haus.
+                                       IST:  Unglaublich, das gibt ein richtig schickes Haus.
+0.90  geschenk-riesig-01               SOLL: Waaas? Ein riesiges Geschenk! Das gibt ein Feuerwerk über Heinzistan!
+                                       IST:  Was? Ein riesiges Geschenk! Das gibt ein Feuerwerk über Heinzistan!
+1.00  geschenk-riesig-02               SOLL: Stoppt alles! Wir haben einen Ehrenbürger! Danke, danke, danke!
+                                       IST:  Stoppt alles! Wir haben einen Ehrenbürger! Danke, danke, danke!
+1.00  geschenk-riesig-03               SOLL: Ich bin sprachlos. Das bekommt einen Platz auf dem Hügel!
+                                       IST:  Ich bin sprachlos. Das bekommt einen Platz auf dem Hügel.
+1.00  upgrade-01                       SOLL: Upgrade! Das Haus wird immer größer.
+                                       IST:  Upgrade! Das Haus wird immer größer!
+1.00  upgrade-02                       SOLL: Das Haus wächst! Bald braucht es einen eigenen Briefkasten.
+                                       IST:  Das Haus wächst! Bald braucht es einen eigenen Briefkasten.
+1.00  upgrade-03                       SOLL: Ausbau genehmigt! Das Bauamt stempelt schon.
+                                       IST:  Ausbau genehmigt, das Bauamt stempelt schon.
+1.00  schloss-01                       SOLL: Ein Schloss! Ab heute wohnt hier echter Adel auf dem Hügel.
+                                       IST:  Ein Schloss! Ab heute wohnt hier echter Adel auf dem Hügel.
+0.90  schloss-02                       SOLL: Das größte Haus im Land! Ein echtes Schloss für Heinzistan.
+                                       IST:  Das größte Haus im Land. Ein echtes Schloss für Heinsistan.
+0.86  top-spender-01                   SOLL: Wir haben einen neuen Top-Spender! Die Krone wechselt den Besitzer.
+                                       IST:  Wir haben einen neuen Topspender! Die Krone wechselt den Besitzer!
+1.00  top-spender-02                   SOLL: Neuer Spitzenreiter! Applaus für unseren größten Unterstützer.
+                                       IST:  Neuer Spitzenreiter, Applaus für unseren größten Unterstützer.
+0.90  teilen-01                        SOLL: Danke fürs Teilen! Jetzt erfährt die ganze Welt von Heinzistan.
+                                       IST:  Danke fürs Teilen. Jetzt erfährt die ganze Welt von Heinsistan.
+0.92  teilen-02                        SOLL: Geteilt! Zehn Euro für die Kasse und neue Touristen an der Grenze.
+                                       IST:  Geteilt! 10 Euro für die Kasse und neue Touristen an der Grenze.
+0.77  likes-meilenstein-01             SOLL: Like-Ziel geschafft! Heinzistan hat Glück!
+                                       IST:  Like-Ziel geschafft. Heinz-Estan hat Glück!
+1.00  likes-meilenstein-02             SOLL: Ihr habt das Like-Ziel geknackt! Überraschung!
+                                       IST:  Ihr habt das Like-Ziel geknackt. Überraschung!
+1.00  ziel-erreicht-01                 SOLL: Ziel erreicht! Wir bauen! Maxima, Helm auf!
+                                       IST:  Ziel erreicht. Wir bauen. Maxima Helm auf!
+0.87  ziel-erreicht-02                 SOLL: Geschafft! Die Kasse ist voll genug. Heinzistan bekommt ein neues Gebäude.
+                                       IST:  Geschafft! Die Kasse ist voll genug! Heinz Estan bekommt ein neues Gebäude.
+1.00  ziel-erreicht-03                 SOLL: Ihr habt es geschafft! Das wird heute noch eingeweiht.
+                                       IST:  Ihr habt es geschafft, das wird heute noch eingeweiht.
+0.78  ansage-01                        SOLL: Zeit für eine Entscheidung! Was macht Heinzistan jetzt?
+                                       IST:  Zeit für eine Entscheidung. Was macht Heinz es dann jetzt?
+1.00  abstimmung-start-01              SOLL: Abstimmung läuft! Schreib A oder B in den Chat.
+                                       IST:  Abstimmung läuft. Schreib A oder B in den Chat.
+1.00  abstimmung-start-02              SOLL: Jetzt seid ihr dran! A oder B? Die Mehrheit entscheidet.
+                                       IST:  Jetzt seid ihr dran. A oder B. Die Mehrheit entscheidet.
+0.80  abstimmung-start-03              SOLL: Ab in den Chat! Ein Buchstabe reicht: A oder B.
+                                       IST:  Ab in den Chat. Ein Buchstab erreicht A oder B.
+1.00  abstimmung-halbzeit-01           SOLL: Halbzeit! Es ist knapp. Schreib A oder B!
+                                       IST:  Halbzeit. Es ist knapp. Schreib A oder B.
+1.00  abstimmung-halbzeit-02           SOLL: Die Hälfte ist um. Wer noch nicht abgestimmt hat: jetzt!
+                                       IST:  Die Hälfte ist um. Wer noch nicht abgestimmt hat, jetzt!
+1.00  abstimmung-ende-01               SOLL: Die Abstimmung ist vorbei! Mal sehen, was passiert.
+                                       IST:  Die Abstimmung ist vorbei. Mal sehen, was passiert.
+1.00  abstimmung-ende-02               SOLL: Stimmen sind gezählt! Frau Zahl hat zweimal nachgerechnet.
+                                       IST:  Stimmen sind gezählt. Frau Zahl hat zweimal nachgerechnet.
+1.00  abstimmung-ende-03               SOLL: Schluss, aus, vorbei! Das Volk hat entschieden.
+                                       IST:  Schluss aus. Vorbei. Das Volk hat entschieden.
+0.40  ergebnis-gut-01                  SOLL: Hat geklappt! Heinzistan jubelt!
+                                       IST:  Hat geklappt! Heinz ist da anjubelt!
+1.00  ergebnis-gut-02                  SOLL: Volltreffer! Das war die richtige Entscheidung.
+                                       IST:  Volltreffer. Das war die richtige Entscheidung.
+1.00  ergebnis-gut-03                  SOLL: Läuft bei uns! Die Kasse freut sich.
+                                       IST:  Läuft bei uns. Die Kasse freut sich.
+0.75  ergebnis-gut-04                  SOLL: Ein Hoch auf Heinzistan!
+                                       IST:  Ein Hoch auf Heinsistan!
+1.00  ergebnis-schlecht-01             SOLL: Oh nein. Das ging schief.
+                                       IST:  Oh nein! Das ging schief!
+1.00  ergebnis-schlecht-02             SOLL: Tja. Das war wohl nichts.
+                                       IST:  Tja, das war wohl nichts.
+1.00  ergebnis-schlecht-03             SOLL: Autsch. Das kostet uns was.
+                                       IST:  Autsch, das kostet uns was.
+1.00  ergebnis-schlecht-04             SOLL: Na super. Frau Zahl weint leise in die Kasse.
+                                       IST:  Na super, Frau Zahl weint leise in die Kasse.
+0.92  game-over-01                     SOLL: Game Over! Don Sero übernimmt für einen Tag. Aber wir kommen wieder!
+                                       IST:  Game Over, Don Cero übernimmt für einen Tag, aber wir kommen wieder!
+0.92  game-over-02                     SOLL: Das war's für heute! Heinzistan braucht eine Pause. Neuer Tag, neues Glück.
+                                       IST:  Das war's für heute. Heintzistan braucht eine Pause. Neuer Tag, neues Glück!
+0.90  neue-runde-01                    SOLL: Ein neuer Tag in Heinzistan! Alles auf Anfang. Fast alles.
+                                       IST:  Ein neuer Tag in Heizestan. Alles auf Anfang. Fast alles.
+0.77  neue-runde-02                    SOLL: Guten Morgen, Heinzistan! Wir bauen weiter.
+                                       IST:  Guten Morgen, Heinz-Stahm. Wir bauen weiter.
+0.89  don-sero-01                      SOLL: Don Sero schaut wieder über die Grenze. Mit Hut.
+                                       IST:  Don Cero schaut wieder über die Grenze. Mit Hut!
+0.93  don-sero-02                      SOLL: Don Sero sagt: „Schöne Kasse habt ihr da.“ Frau Zahl hält sie ganz fest.
+                                       IST:  Don Cero sagt, schöne Kasse habt ihr da, Frau Zahl hält sie ganz fest.
+0.93  don-sero-03                      SOLL: Don Sero arbeitet ja jetzt im Dönerladen. Er trägt keine Schürze. Er trägt eine Schürze.
+                                       IST:  Don Cero arbeitet ja jetzt im Dönerladen. Er trägt keine Schürze. Er trägt eine Schürze.
+0.89  don-sero-04                      SOLL: Ich hab gehört, Don Sero übt heimlich Döner schneiden.
+                                       IST:  Ich hab gehört, Don Cero übt heimlich Döner schneiden.
+0.88  verraeter-01                     SOLL: Es gibt einen Verräter in Heinzistan. Fabian ermittelt.
+                                       IST:  Es gibt einen Verräter in Heintzistan. Fabian ermittelt.
+1.00  verraeter-02                     SOLL: Gustav, Frau Zahl oder Hund Rocky? Einer von ihnen weiß mehr.
+                                       IST:  Gustav, Frau Zahl oder Hund Rocky? Einer von ihnen weiß mehr.
+1.00  verraeter-03                     SOLL: „Der Schlüssel zur Kasse ist in Sicherheit.“ Wer hat das gesagt?
+                                       IST:  Der Schlüssel zur Kasse ist in Sicherheit. Wer hat das gesagt?
+0.82  idle-01                          SOLL: Wusstet ihr, dass Heinzistan mal nur eine Wiese war? Hundert Quadratmeter.
+                                       IST:  Wusstet ihr, dass Heinsistan mal nur eine Wiese war? 100 Quadratmeter!
+0.90  idle-02                          SOLL: Bauer Heinz bekommt immer noch zwanzig Euro im Monat. Pünktlich.
+                                       IST:  Bauer Heinz bekommt immer noch 20 Euro im Monat. Pünktlich!
+1.00  idle-03                          SOLL: Juri sagt: Der Döner ist heute besonders gut. Das sagt er jeden Tag.
+                                       IST:  Juri sagt, der Döner ist heute besonders gut, das sagt er jeden Tag.
+0.89  idle-04                          SOLL: Emmas Huhn bewacht die Stadt. Bisher ohne Zwischenfälle. Fast.
+                                       IST:  Emmers-Huhn bewacht die Stadt. Bisher ohne Zwischenfälle. Fast.
+1.00  idle-05                          SOLL: Wer folgt, bekommt ein Haus. Wer schenkt, bekommt ein größeres Haus. So einfach ist das.
+                                       IST:  Wer folgt, bekommt ein Haus. Wer schenkt, bekommt ein größeres Haus. So einfach ist das.
+1.00  idle-06                          SOLL: Jeder Like ist ein Euro für die Kasse. Also, Spielgeld. Aber trotzdem!
+                                       IST:  Jeder Like ist ein Euro für die Kasse, also Spielgeld, aber trotzdem.
+1.00  idle-07                          SOLL: Der Flughafen? Kommt. Irgendwann. Vielleicht. Wenn wir Milliarden haben.
+                                       IST:  Der Flughafen kommt irgendwann, vielleicht, wenn wir Milliarden haben.
+0.59  idle-08                          SOLL: Batheinz, Spiderheinz und Super-Heinz passen auf euch auf.
+                                       IST:  Bateins, Speiderheins und Superheins passen auf euch auf.
+0.82  idle-09                          SOLL: Navid hat schon wieder ein Gesetz erfunden. Paragraph neunzehn: Immer lächeln.
+                                       IST:  Navid hat schon wieder ein Gesetz erfunden, Paragraf 19 immer lächeln.
+1.00  idle-10                          SOLL: Sascha hat frische Brötchen gebacken. Riecht man das bis zu euch?
+                                       IST:  Sascha hat frische Brötchen gebacken. Riecht man das bis zu euch?
+1.00  idle-11                          SOLL: Im Schwimmbad ist das Wasser kalt. Aber es ist nass.
+                                       IST:  Im Schwimmbad ist das Wasser kalt, aber es ist nass.
+1.00  idle-12                          SOLL: Die Staatsbank hat geöffnet. Markus zählt Geld. Viel Geld. Spielgeld.
+                                       IST:  Die Staatsbank hat geöffnet. Markus zählt Geld. Viel Geld. Spielgeld.
+0.71  idle-13                          SOLL: Maik dreht seine Runde. Heinzistan ist sicher.
+                                       IST:  Mike dreht seine Runde. Heintzistan ist sicher.
+1.00  idle-14                          SOLL: Fabi von der Feuerwache hat heute schon drei Katzen gerettet.
+                                       IST:  Fabi von der Feuerwache hat heute schon drei Katzen gerettet.
+1.00  stichwort-doener-01              SOLL: Döner? Hat da jemand Döner gesagt? Juri, einen Döner bitte!
+                                       IST:  Döner? Hat da jemand Döner gesagt? Juri, einen Döner bitte!
+1.00  stichwort-doener-02              SOLL: Ihr denkt auch nur an Döner, oder? Ich auch.
+                                       IST:  Ihr denkt auch nur an Döner, oder? Ich auch!
+0.89  stichwort-don-01                 SOLL: Wer hat Don Sero gerufen? Psst, nicht so laut!
+                                       IST:  Wer hat Don Cero gerufen? Psst, nicht so laut!
+1.00  stichwort-flughafen-01           SOLL: Flughafen! Immer dieser Flughafen. Wir sparen schon. Seit gestern.
+                                       IST:  Flughafen. Immer dieser Flughafen. Wir sparen schon. Seit gestern.
+1.00  stichwort-heinz-01               SOLL: Bauer Heinz lässt grüßen! Er sitzt gerade auf dem Traktor.
+                                       IST:  Bauer Heinz lässt grüßen. Er sitzt gerade auf dem Traktor.
+1.00  stichwort-hallo-01               SOLL: Hallo zurück! Schön, dass du da bist.
+                                       IST:  Hallo zurück! Schön, dass du da bist.
+0.75  stichwort-hallo-02               SOLL: Moin! Willkommen in Heinzistan.
+                                       IST:  Moin, willkommen in Hainzistan.
+1.00  abschied-01                      SOLL: Das war's für heute! Danke an alle Bürger. Folgt für den nächsten Teil!
+                                       IST:  Das war's für heute. Danke an alle Bürger, folgt für den nächsten Teil!
+0.87  abschied-02                      SOLL: Heinzistan geht schlafen. Eure Häuser bleiben stehen. Bis zum nächsten Mal!
+                                       IST:  Heinz Istan geht schlafen. Eure Häuser bleiben stehen. Bis zum nächsten Mal.
+0.95  ansage-spiess-01                 SOLL: Don Sero will den Spieß zurückbringen. Aber nur mit Musik und rotem Teppich. A: Roter Teppich. Oder B: Abholen lassen.
+                                       IST:  Don Cero will den Spieß zurückbringen, aber nur mit Musik und Rotem Teppich, A roter Teppich oder B abholen lassen.
+0.92  ansage-schutzgeld-01             SOLL: Don Sero verlangt wieder „Gebühren“ für die Grenze. A: Verhandeln. Oder B: Ablehnen.
+                                       IST:  Don Cero verlangt wieder Gebühren für die Grenze, A verhandeln oder B ablehnen.
+1.00  ansage-verraeter-01              SOLL: Ein neuer Hinweis! Wer hat nachts das Tor aufgemacht? A: Gustav. Oder B: Frau Zahl.
+                                       IST:  Ein neuer Hinweis. Wer hat nachts das Tor aufgemacht? A. Gustav oder B. Frau Zahl.
+1.00  ansage-flughafen-01              SOLL: Die Leute wollen immer noch einen Flughafen. Er kostet nur ein paar Milliarden. A: Papierflieger. Oder B: Sparen.
+                                       IST:  Die Leute wollen immer noch einen Flughafen. Er kostet nur ein paar Milliarden. A. Papierflieger oder B. Sparen.
+0.89  ansage-pacht-01                  SOLL: Bauer Heinz will mehr Pacht für die Wiese. Fünfundzwanzig statt zwanzig Euro! A: Bezahlen. Oder B: Kühe hüten.
+                                       IST:  Bauer Heinz will mehr Pacht für die Wiese. 25 statt 20 Euro. A. Bezahlen oder B. Kühe hüten.
+0.74  ansage-huhn-01                   SOLL: Emmas Huhn ist abgehauen und läuft Richtung Heinzingen! A: Batheinz. Oder B: Körner.
+                                       IST:  Emmers-Huhn ist abgehauen und läuft Richtung Heinsingen. A. Bad Heinz oder B. Körner.
+0.84  ansage-strom-01                  SOLL: Stromausfall in ganz Heinzistan! Der Dönerspieß dreht sich nicht mehr. A: Fahrrad-Strom. Oder B: Kerzen.
+                                       IST:  Stromausfall in ganz Hainzistan. Der Dönerspieß dreht sich nicht mehr. A. Fahrradstrom oder B. Kerzen.
+0.71  ansage-fest-01                   SOLL: Heinzistan feiert Geburtstag! Was soll es geben? A: Döner-Party. Oder B: Feuerwerk.
+                                       IST:  Heinz ist da und feiert Geburtstag. Was soll es geben? A. Dönerparty oder B. Feuerwerk.
+0.93  ansage-schoenstes-haus-01        SOLL: Wettbewerb: das schönste Haus von Heinzistan! Was soll zählen? A: Blumen. Oder B: Größe.
+                                       IST:  Wettbewerb. Das schönste Haus von Heizestan. Was soll zählen? A. Blumen oder B. Größe?
+0.75  ansage-kredit-01                 SOLL: Markus von der Staatsbank hat eine Idee: Heinzistan-Taler! A: Taler drucken. Oder B: Sparbuch.
+                                       IST:  Markus von der Staatsbank hat eine Idee. Heinz ist da ein Taler. A. Talerdrucken. Oder B. Sparbuch.
+0.94  ansage-grenze-01                 SOLL: An der Schranke stehen Leute aus Heinzingen. Sie wollen rüber! A: Reinlassen. Oder B: Schranke zu.
+                                       IST:  An der Schranke stehen Leute aus Heinzingen. Sie wollen rüber. A. Rheinlassen. Oder B. Schranke zu.
+1.00  ansage-schwimmbad-01             SOLL: Das Wasser in Shadows Schwimmbad ist eiskalt. Was tun? A: Heizung. Oder B: Eisbaden.
+                                       IST:  Das Wasser in Shadows Schwimmbad ist eiskalt. Was tun? A. Heizung oder B. Eisbaden.

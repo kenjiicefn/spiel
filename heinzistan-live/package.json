@@ -1,0 +1,21 @@
+{
+  "name": "heinzistan-live",
+  "version": "1.3.0",
+  "description": "Heinzistan LIVE – TikTok-Live-Overlay",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "sim": "node server.js --sim",
+    "test": "node --test test/*.test.js",
+    "lines": "node tools/build-lines.js",
+    "check": "node tools/check-tiktok.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "4.21.2",
+    "tiktok-live-connector": "2.5.0",
+    "ws": "8.18.0"
+  },
+  "type": "module",
+  "private": true
+}

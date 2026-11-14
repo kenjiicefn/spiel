@@ -1,0 +1,105 @@
+begruessung-01                           Willkommen in Heinzistan! Schön, dass ihr da seid. Heute bauen wir zusammen weiter.
+begruessung-02                           Heinzistan ist live! Jeder, der folgt, bekommt sofort ein eigenes Haus im Dorf.
+begruessung-03                           Hallo Heinzistan! Die Kasse ist offen, das Dorf wartet. Los geht's!   [AUS – TikTok-Regeln]
+beitritt-01                              Da kommt jemand rein! Willkommen in Heinzistan.
+beitritt-02                              Neuer Besuch an der Grenze. Luca, mach die Schranke auf!
+beitritt-03                              Willkommen! Schau dich ruhig um. Wenn du folgst, bekommst du ein Haus.   [AUS – TikTok-Regeln]
+beitritt-04                              Hallo! Schön, dass du vorbeischaust.
+follow-01                                Neuer Einwohner! Das Haus steht schon.
+follow-02                                Willkommen, neuer Bürger! Maxima hat dein Haus schon gebaut.
+follow-03                                Einreisegebühr bezahlt! Fünf Euro für die Staatskasse.   [AUS – TikTok-Regeln]
+follow-04                                Noch ein Einwohner! Heinzistan wächst und wächst.
+follow-05                                Herzlich willkommen! Dein Schild hängt schon an der Tür.
+follow-06                                Ein neues Haus im Dorf! Danke fürs Folgen.
+geschenk-klein-01                        Danke für das Geschenk! Die Kasse klingelt.   [AUS – TikTok-Regeln]
+geschenk-klein-02                        Eine Rose für Heinzistan! Dein Haus wird größer.   [AUS – TikTok-Regeln]
+geschenk-klein-03                        Danke! Frau Zahl zählt schon nach.
+geschenk-klein-04                        Geschenk angekommen! Dein Haus bekommt ein Upgrade.   [AUS – TikTok-Regeln]
+geschenk-gross-01                        Wow, was für ein Geschenk! Das Haus wächst!   [AUS – TikTok-Regeln]
+geschenk-gross-02                        Ein großes Geschenk! Maxima, hol die große Leiter!   [AUS – TikTok-Regeln]
+geschenk-gross-03                        Unglaublich! Das gibt ein richtig schickes Haus.   [AUS – TikTok-Regeln]
+geschenk-riesig-01                       Waaas? Ein riesiges Geschenk! Das gibt ein Feuerwerk über Heinzistan!   [AUS – TikTok-Regeln]
+geschenk-riesig-02                       Stoppt alles! Wir haben einen Ehrenbürger! Danke, danke, danke!
+geschenk-riesig-03                       Ich bin sprachlos. Das bekommt einen Platz auf dem Hügel!   [AUS – TikTok-Regeln]
+upgrade-01                               Upgrade! Das Haus wird immer größer.
+upgrade-02                               Das Haus wächst! Bald braucht es einen eigenen Briefkasten.
+upgrade-03                               Ausbau genehmigt! Das Bauamt stempelt schon.
+schloss-01                               Ein Schloss! Ab heute wohnt hier echter Adel auf dem Hügel.
+schloss-02                               Das größte Haus im Land! Ein echtes Schloss für Heinzistan.
+top-spender-01                           Wir haben einen neuen Top-Spender! Die Krone wechselt den Besitzer.   [AUS – TikTok-Regeln]
+top-spender-02                           Neuer Spitzenreiter! Applaus für unseren größten Unterstützer.   [AUS – TikTok-Regeln]
+teilen-01                                Danke fürs Teilen! Jetzt erfährt die ganze Welt von Heinzistan.
+teilen-02                                Geteilt! Zehn Euro für die Kasse und neue Touristen an der Grenze.   [AUS – TikTok-Regeln]
+likes-meilenstein-01                     Like-Ziel geschafft! Heinzistan hat Glück!
+likes-meilenstein-02                     Ihr habt das Like-Ziel geknackt! Überraschung!
+ziel-erreicht-01                         Ziel erreicht! Wir bauen! Maxima, Helm auf!
+ziel-erreicht-02                         Geschafft! Die Kasse ist voll genug. Heinzistan bekommt ein neues Gebäude.
+ziel-erreicht-03                         Ihr habt es geschafft! Das wird heute noch eingeweiht.
+ansage-01                                Zeit für eine Entscheidung! Was macht Heinzistan jetzt?
+abstimmung-start-01                      Abstimmung läuft! Schreib A oder B in den Chat.
+abstimmung-start-02                      Jetzt seid ihr dran! A oder B? Die Mehrheit entscheidet.
+abstimmung-start-03                      Ab in den Chat! Ein Buchstabe reicht: A oder B.
+abstimmung-halbzeit-01                   Halbzeit! Es ist knapp. Schreib A oder B!
+abstimmung-halbzeit-02                   Die Hälfte ist um. Wer noch nicht abgestimmt hat: jetzt!
+abstimmung-ende-01                       Die Abstimmung ist vorbei! Mal sehen, was passiert.
+abstimmung-ende-02                       Stimmen sind gezählt! Frau Zahl hat zweimal nachgerechnet.
+abstimmung-ende-03                       Schluss, aus, vorbei! Das Volk hat entschieden.
+ergebnis-gut-01                          Hat geklappt! Heinzistan jubelt!
+ergebnis-gut-02                          Volltreffer! Das war die richtige Entscheidung.
+ergebnis-gut-03                          Läuft bei uns! Die Kasse freut sich.
+ergebnis-gut-04                          Ein Hoch auf Heinzistan!
+ergebnis-schlecht-01                     Oh nein. Das ging schief.
+ergebnis-schlecht-02                     Tja. Das war wohl nichts.
+ergebnis-schlecht-03                     Autsch. Das kostet uns was.
+ergebnis-schlecht-04                     Na super. Frau Zahl weint leise in die Kasse.
+game-over-01                             Game Over! Don Sero übernimmt für einen Tag. Aber wir kommen wieder!
+game-over-02                             Das war's für heute! Heinzistan braucht eine Pause. Neuer Tag, neues Glück.
+neue-runde-01                            Ein neuer Tag in Heinzistan! Alles auf Anfang. Fast alles.
+neue-runde-02                            Guten Morgen, Heinzistan! Wir bauen weiter.
+don-sero-01                              Don Sero schaut wieder über die Grenze. Mit Hut.
+don-sero-02                              Don Sero sagt: „Schöne Kasse habt ihr da.“ Frau Zahl hält sie ganz fest.
+don-sero-03                              Don Sero arbeitet ja jetzt im Dönerladen. Er trägt keine Schürze. Er trägt eine Schürze.
+don-sero-04                              Ich hab gehört, Don Sero übt heimlich Döner schneiden.
+verraeter-01                             Es gibt einen Verräter in Heinzistan. Fabian ermittelt.
+verraeter-02                             Gustav, Frau Zahl oder Hund Rocky? Einer von ihnen weiß mehr.
+verraeter-03                             „Der Schlüssel zur Kasse ist in Sicherheit.“ Wer hat das gesagt?
+idle-01                                  Wusstet ihr, dass Heinzistan mal nur eine Wiese war? Hundert Quadratmeter.
+idle-02                                  Bauer Heinz bekommt immer noch zwanzig Euro im Monat. Pünktlich.
+idle-03                                  Juri sagt: Der Döner ist heute besonders gut. Das sagt er jeden Tag.
+idle-04                                  Emmas Huhn bewacht die Stadt. Bisher ohne Zwischenfälle. Fast.
+idle-05                                  Wer folgt, bekommt ein Haus. Wer schenkt, bekommt ein größeres Haus. So einfach ist das.   [AUS – TikTok-Regeln]
+idle-06                                  Jeder Like ist ein Euro für die Kasse. Also, Spielgeld. Aber trotzdem!
+idle-07                                  Der Flughafen? Kommt. Irgendwann. Vielleicht. Wenn wir Milliarden haben.
+idle-08                                  Batheinz, Spiderheinz und Super-Heinz passen auf euch auf.
+idle-09                                  Navid hat schon wieder ein Gesetz erfunden. Paragraph neunzehn: Immer lächeln.
+idle-10                                  Sascha hat frische Brötchen gebacken. Riecht man das bis zu euch?
+idle-11                                  Im Schwimmbad ist das Wasser kalt. Aber es ist nass.
+idle-12                                  Die Staatsbank hat geöffnet. Markus zählt Geld. Viel Geld. Spielgeld.
+idle-13                                  Maik dreht seine Runde. Heinzistan ist sicher.
+idle-14                                  Fabi von der Feuerwache hat heute schon drei Katzen gerettet.
+stichwort-doener-01                      Döner? Hat da jemand Döner gesagt? Juri, einen Döner bitte!
+stichwort-doener-02                      Ihr denkt auch nur an Döner, oder? Ich auch.
+stichwort-don-01                         Wer hat Don Sero gerufen? Psst, nicht so laut!
+stichwort-flughafen-01                   Flughafen! Immer dieser Flughafen. Wir sparen schon. Seit gestern.
+stichwort-heinz-01                       Bauer Heinz lässt grüßen! Er sitzt gerade auf dem Traktor.
+stichwort-hallo-01                       Hallo zurück! Schön, dass du da bist.
+stichwort-hallo-02                       Moin! Willkommen in Heinzistan.
+abschied-01                              Das war's für heute! Danke an alle Bürger. Folgt für den nächsten Teil!
+abschied-02                              Heinzistan geht schlafen. Eure Häuser bleiben stehen. Bis zum nächsten Mal!
+ansage-spiess-01                         Don Sero will den Spieß zurückbringen. Aber nur mit Musik und rotem Teppich. A: Roter Teppich. Oder B: Abholen lassen.
+ansage-schutzgeld-01                     Don Sero verlangt wieder „Gebühren“ für die Grenze. A: Verhandeln. Oder B: Ablehnen.
+ansage-verraeter-01                      Ein neuer Hinweis! Wer hat nachts das Tor aufgemacht? A: Gustav. Oder B: Frau Zahl.
+ansage-flughafen-01                      Die Leute wollen immer noch einen Flughafen. Er kostet nur ein paar Milliarden. A: Papierflieger. Oder B: Sparen.
+ansage-pacht-01                          Bauer Heinz will mehr Pacht für die Wiese. Fünfundzwanzig statt zwanzig Euro! A: Bezahlen. Oder B: Kühe hüten.
+ansage-huhn-01                           Emmas Huhn ist abgehauen und läuft Richtung Heinzingen! A: Batheinz. Oder B: Körner.
+ansage-strom-01                          Stromausfall in ganz Heinzistan! Der Dönerspieß dreht sich nicht mehr. A: Fahrrad-Strom. Oder B: Kerzen.
+ansage-fest-01                           Heinzistan feiert Geburtstag! Was soll es geben? A: Döner-Party. Oder B: Feuerwerk.
+ansage-schoenstes-haus-01                Wettbewerb: das schönste Haus von Heinzistan! Was soll zählen? A: Blumen. Oder B: Größe.
+ansage-kredit-01                         Markus von der Staatsbank hat eine Idee: Heinzistan-Taler! A: Taler drucken. Oder B: Sparbuch.
+ansage-grenze-01                         An der Schranke stehen Leute aus Heinzingen. Sie wollen rüber! A: Reinlassen. Oder B: Schranke zu.
+ansage-don-job-01                        Don Sero arbeitet jetzt im Dönerladen. Er will befördert werden! A: Befördern. Oder B: Spülen lassen.
+ansage-schwimmbad-01                     Das Wasser in Shadows Schwimmbad ist eiskalt. Was tun? A: Heizung. Oder B: Eisbaden.
+ansage-partei-01                         Huntsmans Partei will ein neues Gesetz: Jeden Freitag Döner-Tag! A: Gesetz ja. Oder B: Gesetz nein.
+
+102 Sätze, 6179 Zeichen (≈ 6179 Credits bei Multilingual v2)
+davon noch ohne MP3: 2 Sätze, 200 Zeichen
