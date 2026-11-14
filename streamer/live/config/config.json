@@ -102,5 +102,7 @@
   ],
   "showSec": 20
  },
- "wheelGifts": false
+ "wheelGifts": false,
+ "strictMode": true,
+ "ctaMode": "manual"
 }

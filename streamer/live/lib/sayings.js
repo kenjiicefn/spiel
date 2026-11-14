@@ -36,7 +36,7 @@ class Bank {
   }
   // Zieht den naechsten Clip aus der Tuete; ist sie leer, wird sie neu gemischt (ohne dass derselbe Clip zweimal hintereinander kommt)
   pick(who, cat) {
-    let cats = [cat, ...(FALLBACK[cat] || (String(cat).startsWith("buy_") ? ["buy", "goal_reached"] : []))], useWho = who;
+    let cats = [cat, ...(FALLBACK[cat] || (String(cat).startsWith("buy_") ? ["buy", "goal_reached"] : String(cat).endsWith("_gift") ? [String(cat).slice(0, -5)] : []))], useWho = who;
     let list = null;
     for (const c of cats) { list = this.clips.filter(x => x.who === useWho && x.cat === c); if (list.length) { cat = c; break; } }
     if (!list || !list.length) { if (useWho !== "max") return this.pick("max", cat); return null; }

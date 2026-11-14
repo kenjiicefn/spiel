@@ -26,7 +26,7 @@ test("Kowalski-Alarm: zu wenige Antworten = Risiko steigt; nur in der Pause; Ent
   const m = quiet(); m.game.phase = "vote"; assert.strictEqual(m.game.startAlarm(), false);
 });
 test("Glücksrad: Rose startet es, Mindestabstand, alle Ausgaenge wirken richtig", () => {
-  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); const { game, adv } = quiet({ mini: ON, safeMode: false }); const k = game.konto; game.gift("u1", "Lisa", "Rose", 1, 1);
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); const { game, adv } = quiet({ mini: ON, safeMode: false, strictMode: false }); const k = game.konto; game.gift("u1", "Lisa", "Rose", 1, 1);
   assert.strictEqual(game.mini.kind, "wheel"); assert.ok(game.snapshot().mini.label); assert.ok(game.konto > k);
   const key = game.mini.until; game.gift("u2", "Tom", "Rose", 1, 1); assert.strictEqual(game.mini.until, key, "Mindestabstand");
   const seen = new Set();
@@ -42,7 +42,7 @@ test("Follow-Serie: alle 5 Follower gibt es einen Bonus", () => {
 test("Mini-Spiele starten von selbst (Like-Rush, Kowalski-Alarm in der Pause) und lassen sich im Panel abschalten", () => {
   const a = quiet({ mini: { rush: { enabled: true, firstSec: 10, everySec: [30, 40], durSec: 20, target: 50, bonus: 100 }, alarm: { enabled: false }, wheel: { enabled: true, minGapSec: 90 } } }); a.adv(12); assert.strictEqual(a.game.mini && a.game.mini.kind, "rush");
   const b = quiet({ mini: { rush: { enabled: false }, alarm: { enabled: true, firstSec: 5, everySec: [30, 40], durSec: 10, need: 3 }, wheel: { enabled: true, minGapSec: 90 } } }); b.adv(7); assert.strictEqual(b.game.mini && b.game.mini.kind, "alarm");
-  const c = quiet({ safeMode: false, mini: { rush: { enabled: false }, alarm: { enabled: false }, wheel: { enabled: false } } }); c.adv(2000); assert.strictEqual(c.game.mini, null); c.game.gift("u", "U", "Rose", 1, 1); assert.strictEqual(c.game.mini, null);
+  const c = quiet({ safeMode: false, strictMode: false, mini: { rush: { enabled: false }, alarm: { enabled: false }, wheel: { enabled: false } } }); c.adv(2000); assert.strictEqual(c.game.mini, null); c.game.gift("u", "U", "Rose", 1, 1); assert.strictEqual(c.game.mini, null);
 });
 test("Panel: Mini-Spiele per Knopf, Schalter ueber Einstellungen", () => {
   const m = quiet(); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
@@ -74,7 +74,7 @@ test("TikTok-sicherer Modus: Clips mit Geschenk-Aufforderung werden nie gespielt
 test("Geschenk-Hinweis: nur selten (Standard alle 15-25 Minuten), einmal weich, Banner zeigt Rose/Geschenk kurz, danach wieder nicht", () => {
   const { isGiftAsk, recat } = require("../lib/safe"); const { Bank } = require("../lib/sayings");
   const clips = recat(JSON.parse(JSON.stringify(require("../test/helpers").clips || JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../public/audio/lines.json"), "utf8")).clips)));
-  const m = make({ clips, cfg: { idleMode: "normal", giftMention: { everySec: [300, 300], showSec: 20 }, quietSec: 9999, timing: Object.assign({}, T, { pauseSec: 99999 }) } });
+  const m = make({ clips, cfg: { strictMode: false, idleMode: "normal", giftMention: { everySec: [300, 300], showSec: 20 }, quietSec: 9999, timing: Object.assign({}, T, { pauseSec: 99999 }) } });
   m.bank.reject = c => isGiftAsk(c);
   const mentions = () => m.speaker.log.filter(l => l.startsWith("gift_mention")).length;
   m.adv(290); assert.strictEqual(mentions(), 0, "nicht vor der Zeit"); m.adv(25); assert.strictEqual(mentions(), 1);
@@ -84,8 +84,33 @@ test("Geschenk-Hinweis: nur selten (Standard alle 15-25 Minuten), einmal weich, 
 
 test("Glücksrad durch Geschenke: nur wenn eingeschaltet (Schalter wheelGifts), auch im sicheren Modus", () => {
   const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
-  const a = quiet({ mini: ON, wheelGifts: true }); a.game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(a.game.mini && a.game.mini.kind, "wheel"); assert.strictEqual(a.game.cfg.safeMode, true);
+  const a = quiet({ mini: ON, wheelGifts: true, strictMode: false }); a.game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(a.game.mini && a.game.mini.kind, "wheel"); assert.strictEqual(a.game.cfg.safeMode, true);
   const b = quiet({ mini: ON, wheelGifts: false }); b.game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(b.game.mini, null);
   const m = quiet({ mini: ON }); const { runAction } = require("../lib/panel"); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
   assert.ok(runAction(ctx, { a: "setting.set", key: "wheelGifts", v: true }).ok); assert.strictEqual(m.cfg.wheelGifts, true); assert.ok(!runAction(ctx, { a: "setting.set", key: "wheelGifts", v: "an" }).ok);
+});
+
+test("Strikt-Modus (Standard): keine automatischen Aufforderungen, kein Geschenk-Hinweis, kein Rad fuer Geschenke, Banner und Top-Spender ohne Geschenk", () => {
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
+  const cfgFile = require("../config/config.json"); assert.strictEqual(cfgFile.strictMode, true); assert.strictEqual(cfgFile.ctaMode, "manual");
+  const m = make({ cfg: { idleMode: "normal", mini: ON, wheelGifts: true, giftMention: { everySec: [5, 5], showSec: 20 }, timing: Object.assign({}, T, { pauseSec: 99999 }) } });
+  m.game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(m.game.mini, null, "kein Rad fuer Geschenke");
+  m.adv(1500); const log = m.speaker.log.join(" ");
+  assert.ok(!/cta_|gift_mention/.test(log), "keine automatischen Aufforderungen: " + log);
+  const s = m.game.snapshot(); assert.strictEqual(s.help.strict, true); assert.strictEqual(s.help.giftShow, false);
+  const { runAction } = require("../lib/panel"); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
+  assert.ok(runAction(ctx, { a: "say", category: "cta_follow" }).ok, "auf Knopfdruck geht es");
+  assert.ok(runAction(ctx, { a: "setting.set", key: "ctaMode", v: "auto" }).ok); assert.ok(!runAction(ctx, { a: "setting.set", key: "ctaMode", v: "egal" }).ok);
+  assert.ok(runAction(ctx, { a: "setting.set", key: "strictMode", v: false }).ok);
+});
+
+test("Glücksrad: Sätze mit Geschenk-Dank nur, wenn das Rad wirklich durch ein Geschenk startet", () => {
+  const { recat } = require("../lib/safe"); const { Bank } = require("../lib/sayings");
+  const clips = recat(JSON.parse(JSON.stringify(require("./helpers").clips))); const bank = new Bank(clips);
+  for (const cat of ["wheel_start", "wheel_win", "wheel_jackpot", "wheel_risk", "wheel_double", "wheel_niete"]) for (let i = 0; i < 40; i++) { const c = bank.pick("max", cat); if (c) assert.ok(!/geschenk/i.test(c.text), c.text); }
+  assert.ok(bank.pick("max", "wheel_start_gift") && /geschenk/i.test(bank.pick("max", "wheel_niete_gift").text));
+});
+test("Overlay-HTML enthaelt keinen festen Geschenk-Text (nur per Skript, nie im Strikt-Modus)", () => {
+  const html = require("fs").readFileSync(require("path").join(__dirname, "../public/overlay.html"), "utf8");
+  assert.ok(!/geschenk|rose|spende/i.test(html));
 });

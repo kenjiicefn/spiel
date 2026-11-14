@@ -1,5 +1,5 @@
 "use strict";
-const OVERLAY_VERSION = "1.3.4";
+const OVERLAY_VERSION = "1.4.0";
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const fmt = v => (v < 0 ? "-" : "") + Math.abs(Math.round(v * 100) / 100).toLocaleString("de-DE", {minimumFractionDigits: Math.abs(v) < 10000 && v % 1 ? 2 : 0, maximumFractionDigits: 2}) + " €";
@@ -45,16 +45,17 @@ function renderHelp(s) {
   if (s.luck) { el.className = "abs gold"; L.innerHTML = `★ GLÜCKS-EVENT: +${fmt0(s.luck.amount)} ★`; return; }
   if (h.enabled === false) { el.className = "abs off"; return; }
   el.className = "abs";
-  const items = [["herz", h.likePer > 1 ? `${h.likePer} LIKES = <b>+${h.likeEuro} €</b>` : `LIKE = <b>+${h.like} €</b>`, "like"], ["stern", `FOLGEN = <b>+${h.follow} €</b>`, "follow"], ["geschenk", `TEILEN = <b>+${h.share} €</b>`, "share"], ["geschenk", `ROSE = <b>+${h.rose} €</b>`, "gift"], ["geschenk", `GESCHENK = <b>GELD!</b>`, "gift"]]
+  const items = [["herz", h.likePer > 1 ? `${h.likePer} LIKES = <b>+${h.likeEuro} €</b><span class="sg">SPIELGELD</span>` : `LIKE = <b>+${h.like} €</b><span class="sg">SPIELGELD</span>`, "like"], ["stern", `FOLGEN = <b>+${h.follow} €</b><span class="sg">SPIELGELD</span>`, "follow"], ["geschenk", `TEILEN = <b>+${h.share} €</b><span class="sg">SPIELGELD</span>`, "share"], ["geschenk", `ROSE = <b>+${h.rose} €</b><span class="sg">SPIELGELD</span>`, "gift"], ["geschenk", `GESCHENK = <b>SPIELGELD</b>`, "gift"]]
     .filter(x => !(x[2] === "like" && !h.likeEuro)).filter(x => !(h.safe && !h.giftShow && x[2] === "gift"));      // sicherer Modus: nur Likes, Folgen, Teilen, nie Rose/Geschenk
   $("helpR").style.display = h.safe ? "none" : ""; L.style.width = h.safe ? "100%" : "";
+  $("helpR").innerHTML = h.safe ? "" : "Auch nur ein Geschenk zählt!<br>Like und Folgen sind nicht nötig.";
   const now = Date.now(); if (now - helpAt > 3500) { helpAt = now; helpIdx = (helpIdx + 1) % items.length; }
   const it = items[helpIdx % items.length]; L.innerHTML = icon(it[0]) + `<span>${it[1]}</span>`;
 }
 function sfxPlay(n) { if (Q.has("mute")) return; try { const a = new Audio("sfx/" + n + ".mp3"); a.volume = .6; a.play().catch(() => {}); } catch (e) {} }
 function showWheel(m) {
   const f = $("wheelfx"), r = $("wheelRes"), d = $("wheelDisc");
-  $("wheelWho").textContent = m.name ? "· " + m.name : ""; r.className = ""; r.textContent = m.label;
+  $("wheelWho").textContent = m.name ? "· " + m.name : ""; r.className = ""; r.innerHTML = esc(m.label) + (/€/.test(m.label) ? "<small>SPIELGELD</small>" : "");
   d.style.animation = "none"; void d.offsetWidth; d.style.animation = "";
   f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); sfxPlay("Game-Show-Fanfare");
   clearTimeout(showWheel.a); showWheel.a = setTimeout(() => { r.className = "on"; sfxPlay(/NIETE/.test(m.label) ? "bloop" : "kaching"); }, 2600);
@@ -62,7 +63,7 @@ function showWheel(m) {
 }
 function showBuy(b) {
   const f = $("buyfx"); $("buyIc").innerHTML = icon(b.goal.icon); $("buyName").textContent = b.goal.name;
-  $("buySub").textContent = `− ${fmt0(b.goal.cost)}` + (b.goal.rauswurfDelta ? ` · Rauswurf ${b.goal.rauswurfDelta > 0 ? "+" : "−"}${Math.abs(b.goal.rauswurfDelta)} %` : "");
+  $("buySub").textContent = `− ${fmt0(b.goal.cost)} Spielgeld` + (b.goal.rauswurfDelta ? ` · Rauswurf ${b.goal.rauswurfDelta > 0 ? "+" : "−"}${Math.abs(b.goal.rauswurfDelta)} %` : "");
   const cols = ["#c6ff3d", "#19e3ff", "#ff7a2f", "#ff483c", "#ffe27a", "#fff"];
   $("confetti").innerHTML = Array.from({length: 46}, () => `<i style="left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * 6)]};animation-delay:${(Math.random() * 1.2).toFixed(2)}s;transform:rotate(${Math.floor(Math.random() * 90)}deg)"></i>`).join("");
   f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); sfxPlay("kaching");
@@ -116,11 +117,12 @@ function render(s) {
   $("maxImg").src = `img/max_${s.max.face}_${talking ? (mouth || "closed") : "closed"}.png`;
   const sp = s.speech; $("bubble").classList.toggle("on", !!sp);
   if (sp) { $("bw").textContent = (WHO[sp.who] || sp.who.toUpperCase()) + " · KI-STIMME"; $("bt").textContent = clip(sp.text, 90); }
+  $("top").style.display = s.help && s.help.strict ? "none" : "";
   $("topl").innerHTML = (s.topDonors || []).slice(0, 3).map(t => `<div class="r"><span>${esc(clip(t.name, 14))}</span><span>${fmt0(t.amount)}</span></div>`).join("");
   const TH = s.thanks || []; const KIND = {gift: "🎁", follow: "★", share: "➤"};
   ["t1", "t2", "t3"].forEach((id, i) => { const t = TH[i], el = $(id);
     el.className = "thx" + (t ? " " + t.kind : "") + (t && i === 0 && t.id !== lastThx ? " new" : "");
-    el.innerHTML = t ? `<span>${KIND[t.kind] || "★"}</span><span class="n">${esc(t.name)}</span><span>${esc(t.text)}</span><b>+${t.amount.toLocaleString("de-DE")} €</b>` : ""; });
+    el.innerHTML = t ? `<span>${KIND[t.kind] || "★"}</span><span class="n">${esc(t.name)}</span><span>${esc(t.text)}</span><b>+${t.amount.toLocaleString("de-DE")} € <span class="sg">Spielgeld</span></b>` : ""; });
   if (TH[0] && TH[0].id !== lastThx) { if (lastThx !== null) sfxPlay(TH[0].kind === "gift" ? "kaching" : "pop"); lastThx = TH[0].id; } else if (!TH[0] && lastThx === null) lastThx = 0;
   if (s.mini && s.mini.kind === "wheel" && s.mini.key !== lastWheel) { if (lastWheel !== null) showWheel(s.mini); lastWheel = s.mini.key; } else if (!(s.mini && s.mini.kind === "wheel") && lastWheel === null) lastWheel = 0;
   if (s.buy && s.buy.id !== lastBuy) { if (lastBuy !== null) showBuy(s.buy); lastBuy = s.buy.id; } else if (!s.buy && lastBuy === null) lastBuy = 0;

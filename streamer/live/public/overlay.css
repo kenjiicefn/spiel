@@ -180,3 +180,9 @@ body.panel-open #panelTab{right:380px}
 #wheelRes{font-size:52px;color:#fff;margin-top:12px;opacity:0;transition:opacity .3s}
 #wheelRes.on{opacity:1}
 #help.alarm #helpL,#help.rush #helpL{font-size:38px}
+
+/* Spielgeld-Kennzeichnung */
+#sgstamp{position:absolute;right:14px;top:62px;transform:rotate(8deg);border:4px solid #b3261e;color:#b3261e;border-radius:10px;padding:2px 10px;font-family:"InterB","Segoe UI",sans-serif;font-size:22px;line-height:1.05;text-align:center;opacity:.85;letter-spacing:1px}
+#sgstamp small{display:block;font-size:11px;letter-spacing:1px;font-family:"InterX","Segoe UI",sans-serif}
+.sg{font-family:"InterX","Segoe UI",sans-serif;font-size:.5em;opacity:.8;letter-spacing:1px;margin-left:6px}
+#wheelRes small{display:block;font-size:22px;color:#9fd0d8;letter-spacing:2px}

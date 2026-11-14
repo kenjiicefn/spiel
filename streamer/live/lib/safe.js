@@ -22,7 +22,7 @@ function isGiftAsk(clip) {
 function recat(clips) {
   for (const c of clips) {
     if (c.cat === "cta_gift" && MILD.has(c.text)) c.cat = "gift_mention";
-    if (c.cat === "wheel_start" && /geschenk/i.test(c.text)) c.cat = "wheel_start_gift";       // Reaktion auf ein Geschenk, nur dann gespielt
+    if (/^wheel_/.test(c.cat) && !/_gift$/.test(c.cat) && /geschenk/i.test(c.text)) c.cat += "_gift";   // Reaktion auf ein Geschenk, nur dann gespielt
   }
   return clips;
 }

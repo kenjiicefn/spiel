@@ -47,6 +47,11 @@ function draw() {
    <div class="row"><label style="margin:0">Mini-Spiele automatisch:</label>${[["rushOn", "Rush"], ["alarmOn", "Alarm"], ["wheelOn", "Rad"]].map(([k, l]) => btn(l + (st[k] ? " an" : " aus"), {a: "setting.set", key: k, v: !st[k]}, (st[k] ? "on " : "") + "dim sm")).join("")}</div>
    ${SETROW("voteSec", "Abstimmung (Sekunden)")}</section>
 
+  <section><h3>TIKTOK-SICHER</h3>
+   <div class="row"><label style="margin:0">Strikt-Modus (empfohlen):</label>${btn("an", {a: "setting.set", key: "strictMode", v: true}, (st.strictMode ? "on " : "") + "sm")}${btn("aus", {a: "setting.set", key: "strictMode", v: false}, (!st.strictMode ? "on " : "") + "dim sm")}</div>
+   <div class="row"><label style="margin:0">Aufforderungen:</label>${btn("nur auf Knopfdruck", {a: "setting.set", key: "ctaMode", v: "manual"}, (st.ctaMode === "manual" ? "on " : "") + "sm")}${btn("automatisch", {a: "setting.set", key: "ctaMode", v: "auto"}, (st.ctaMode === "auto" ? "on " : "") + "dim sm")}</div>
+   <div class="row">${[["cta_like", "Liken"], ["cta_follow", "Folgen"], ["cta_share", "Teilen"], ["cta_vote", "Abstimmen"]].map(([k, l]) => btn("Jetzt: " + l, {a: "say", category: k}, "alt sm")).join("")}</div></section>
+
   <section><h3>RUNDE</h3><div class="row">${btn("Neue Runde", {a: "round.new"}, "warn")}${btn("Game Over", {a: "round.gameover"}, "bad")}</div></section>
 
   <section><h3>ZIELE (${goals.length})</h3>
