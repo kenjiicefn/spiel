@@ -1,6 +1,6 @@
 {
   "name": "streamer-oder-obdachlos-live",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Live-Overlay und Spiel fuer TikTok LIVE: Streamer oder Obdachlos",
   "main": "server.js",

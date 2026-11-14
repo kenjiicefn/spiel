@@ -424,6 +424,7 @@ class Game {
   }
   maybeWheel(name, force = false, source = "other") {
     const c = ((this.cfg.mini || {}).wheel) || {}, t = this.now();
+    if (!force && this.cfg.strictMode !== false) return false;                  // Strikt-Modus: kein Gluecksrad von allein (nur per Knopf im Panel)
     if (!force && (c.enabled === false || t - this.wheelAt < (c.minGapSec || 90) * 1000)) return false;
     if (this.over || (this.mini && this.mini.state === "run" && this.mini.kind !== "wheel")) return false;
     this.wheelAt = t;
@@ -450,6 +451,7 @@ class Game {
       return;
     }
     if (this.over || this.event) return;
+    if (this.cfg.strictMode !== false) return;                                  // Strikt-Modus: Like-Rush und Kowalski-Alarm nur auf Knopfdruck
     if (M.alarm && M.alarm.enabled !== false && t >= this.nextAlarmAt && this.phase === "pause") this.startAlarm(t);
     else if (M.rush && M.rush.enabled !== false && t >= this.nextRushAt && this.phase !== "gameover") this.startRush(t);
   }

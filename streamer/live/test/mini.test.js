@@ -40,8 +40,8 @@ test("Follow-Serie: alle 5 Follower gibt es einen Bonus", () => {
   for (let i = 0; i < 5; i++) game.follow("f" + i, "F" + i); assert.strictEqual(game.konto, k + 5 * v + b);
 });
 test("Mini-Spiele starten von selbst (Like-Rush, Kowalski-Alarm in der Pause) und lassen sich im Panel abschalten", () => {
-  const a = quiet({ mini: { rush: { enabled: true, firstSec: 10, everySec: [30, 40], durSec: 20, target: 50, bonus: 100 }, alarm: { enabled: false }, wheel: { enabled: true, minGapSec: 90 } } }); a.adv(12); assert.strictEqual(a.game.mini && a.game.mini.kind, "rush");
-  const b = quiet({ mini: { rush: { enabled: false }, alarm: { enabled: true, firstSec: 5, everySec: [30, 40], durSec: 10, need: 3 }, wheel: { enabled: true, minGapSec: 90 } } }); b.adv(7); assert.strictEqual(b.game.mini && b.game.mini.kind, "alarm");
+  const a = quiet({ strictMode: false, mini: { rush: { enabled: true, firstSec: 10, everySec: [30, 40], durSec: 20, target: 50, bonus: 100 }, alarm: { enabled: false }, wheel: { enabled: true, minGapSec: 90 } } }); a.adv(12); assert.strictEqual(a.game.mini && a.game.mini.kind, "rush");
+  const b = quiet({ strictMode: false, mini: { rush: { enabled: false }, alarm: { enabled: true, firstSec: 5, everySec: [30, 40], durSec: 10, need: 3 }, wheel: { enabled: true, minGapSec: 90 } } }); b.adv(7); assert.strictEqual(b.game.mini && b.game.mini.kind, "alarm");
   const c = quiet({ safeMode: false, strictMode: false, mini: { rush: { enabled: false }, alarm: { enabled: false }, wheel: { enabled: false } } }); c.adv(2000); assert.strictEqual(c.game.mini, null); c.game.gift("u", "U", "Rose", 1, 1); assert.strictEqual(c.game.mini, null);
 });
 test("Panel: Mini-Spiele per Knopf, Schalter ueber Einstellungen", () => {
@@ -53,7 +53,7 @@ test("Panel: Mini-Spiele per Knopf, Schalter ueber Einstellungen", () => {
 
 test("TikTok-sicherer Modus: Geschenke starten kein Glücksrad, keine Geschenk-Aufforderungen, Banner ohne Rose/Geschenk, Teilen startet das Rad", () => {
   const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
-  const { game } = quiet({ mini: ON }); assert.strictEqual(game.cfg.safeMode, true);
+  const { game } = quiet({ mini: ON, strictMode: false }); assert.strictEqual(game.cfg.safeMode, true);
   game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(game.mini, null, "Rose startet im sicheren Modus kein Rad");
   game.share("u2", "Tom"); assert.strictEqual(game.mini && game.mini.kind, "wheel");
   const seq = []; for (let i = 0; i < 60; i++) seq.push(game.nextCta()); assert.ok(!seq.includes("cta_gift"));
@@ -113,4 +113,14 @@ test("Glücksrad: Sätze mit Geschenk-Dank nur, wenn das Rad wirklich durch ein 
 test("Overlay-HTML enthaelt keinen festen Geschenk-Text (nur per Skript, nie im Strikt-Modus)", () => {
   const html = require("fs").readFileSync(require("path").join(__dirname, "../public/overlay.html"), "utf8");
   assert.ok(!/geschenk|rose|spende/i.test(html));
+});
+
+test("Strikt-Modus: kein automatisches Glücksrad (auch nicht durch Teilen), Like-Rush und Alarm starten nie von allein, per Knopf gehen sie", () => {
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
+  for (const k of Object.keys(ON)) { ON[k].enabled = true; if (ON[k].firstSec !== undefined) ON[k].firstSec = 5; }
+  const m = quiet({ mini: ON, wheelGifts: true }); assert.strictEqual(m.game.cfg.strictMode, true);
+  m.game.share("u", "Tom"); m.game.gift("v", "Vic", "Rose", 1, 1); assert.strictEqual(m.game.mini, null);
+  m.adv(3000); assert.strictEqual(m.game.mini, null, "nichts von allein");
+  const { runAction } = require("../lib/panel"); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
+  assert.ok(runAction(ctx, { a: "mini.wheel" }).ok); assert.ok(m.game.mini);
 });
