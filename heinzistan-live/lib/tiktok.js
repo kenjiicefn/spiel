@@ -37,6 +37,21 @@ export function likeInfo(d) {
   return { count: Number(d?.count ?? d?.likeCount ?? 1), total: Number(d?.total ?? d?.totalLikeCount ?? 0) };
 }
 
+/** Wartezeit bis zum nächsten Verbindungsversuch: wächst mit jedem Fehlschlag, richtet sich nach "retry-after" des Signatur-Dienstes */
+export function retryDelaySec(base, fails, retryAfterMs = 0) {
+  const grow = Math.min(300, base * 2 ** Math.max(0, fails - 1));
+  return Math.round(Math.max(base, grow, retryAfterMs ? retryAfterMs / 1000 + 2 : 0));
+}
+
+/** Fehlermeldung beim Verbinden in verständliches Deutsch + Art (offline | limit | netz | sonst) */
+export function explainConnectError(e) {
+  const msg = String(e?.message || e || '').replace(/\s+/g, ' ').trim();
+  if (/offline|not live|UserOffline|LIVE has ended|isn't online/i.test(msg)) return { kind: 'offline', hint: 'Ist der Live gestartet? TikTok meldet: nicht live.' };
+  if (e?.name === 'SignatureRateLimitError' || /rate.?limit|429|too many requests/i.test(msg)) return { kind: 'limit', hint: 'Der kostenlose Signatur-Dienst (Euler Stream) hat sein Limit erreicht. Das Programm wartet automatisch länger. Dauerhaft hilft ein eigener Schlüssel (README, Abschnitt „Signatur-Limit“).' };
+  if (/ENOTFOUND|ECONN|network|timeout|ETIMEDOUT|EAI_AGAIN/i.test(msg)) return { kind: 'netz', hint: 'Keine Internetverbindung zu TikTok.' };
+  return { kind: 'sonst', hint: msg.slice(0, 160) || 'Unbekannter Fehler' };
+}
+
 /** Doppelte Chat-Nachrichten filtern (gleicher Nutzer + gleicher Text in X Sek. oder gleiche msgId) */
 export class Dedupe {
   constructor(windowSec = 4) { this.win = windowSec * 1000; this.seen = new Map(); }
@@ -66,7 +81,8 @@ export class TikTokSource extends EventEmitter {
   constructor(username, cfg = {}) {
     super();
     this.username = username;
-    this.cfg = { wiederverbindenSek: 18, doppeltFensterSek: 4, ...cfg };
+    this.cfg = { wiederverbindenSek: 18, doppeltFensterSek: 4, signApiKey: '', ...cfg };
+    this.fails = 0;
     this.dedupe = new Dedupe(this.cfg.doppeltFensterSek);
     this.state = 'aus';
     this.stateText = '';
@@ -90,30 +106,34 @@ export class TikTokSource extends EventEmitter {
       const old = this.conn; this.conn = null; // alte Verbindung sauber beenden, ihre Ereignisse zählen nicht mehr
       try { Promise.resolve(old?.disconnect?.()).catch(() => { }); } catch { }
       this.setState('verbinde', `Verbinde mit @${this.username} …`);
-      const c = new TikTokLiveConnection(this.username, { processInitialData: false, enableExtendedGiftInfo: true, fetchRoomInfoOnConnect: true });
+      const key = String(this.cfg.signApiKey || process.env.SIGN_API_KEY || '').trim();
+      const c = new TikTokLiveConnection(this.username, { processInitialData: false, enableExtendedGiftInfo: true, fetchRoomInfoOnConnect: true, ...(key ? { signApiKey: key } : {}) });
       this.conn = c;
       this.wire(c, WebcastEvent || {}, ControlEvent || {});
       try {
         const st = await c.connect();
+        this.fails = 0;
         this.setState('verbunden', `Verbunden mit @${this.username} (Raum ${st?.roomId ?? '?'})`);
       } catch (e) {
-        const msg = String(e?.message || e);
-        let hint = msg;
-        if (/offline|not live|UserOffline|LIVE has ended|isn't online/i.test(msg)) hint = 'Ist der Live gestartet? TikTok meldet: nicht live.';
-        else if (/rate|429|sign/i.test(msg)) hint = 'Signatur-Server überlastet / Limit erreicht. Versuche es gleich nochmal.';
-        else if (/ENOTFOUND|ECONN|network|timeout/i.test(msg)) hint = 'Keine Internetverbindung zu TikTok.';
-        this.setState('fehler', `${hint}  →  neuer Versuch in ${this.cfg.wiederverbindenSek} s`);
-        this.retry(connect);
+        this.fails++;
+        const { kind, hint } = explainConnectError(e);
+        const wait = retryDelaySec(this.cfg.wiederverbindenSek, this.fails, e?.retryAfter);
+        this.emit('log', `TikTok-Verbindung fehlgeschlagen (${kind}, Versuch ${this.fails}): ${String(e?.message || e).replace(/\s+/g, ' ').slice(0, 300)}`);
+        this.setState('fehler', `${hint}  →  neuer Versuch in ${wait} s`);
+        this.retry(connect, wait);
       }
     };
     await connect();
   }
 
-  retry(fn) {
+  retry(fn, sec = this.cfg.wiederverbindenSek) {
     if (this.stopped) return;
     clearTimeout(this._t);
-    this._t = setTimeout(fn, this.cfg.wiederverbindenSek * 1000);
+    this._t = setTimeout(fn, sec * 1000);
   }
+
+  /** Sofort neu verbinden (Knopf im Panel). Zu oft gedrückt verschärft ein Limit eher. */
+  async reconnect() { clearTimeout(this._t); this.stopped = false; this.fails = 0; await this.start(); }
 
   wire(c, E, C) {
     // Jeder Empfänger ist abgesichert: Ein Fehler bei EINER Nachricht darf nicht den Rest des

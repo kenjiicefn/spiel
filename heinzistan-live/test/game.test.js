@@ -5,7 +5,7 @@ import { parseVote, VoteBox, cleanText } from '../lib/votes.js';
 import { Game, cleanName } from '../lib/game.js';
 import { Show } from '../lib/show.js';
 import { SpeechPlanner } from '../lib/speech.js';
-import { giftInfo, normUser, chatText, likeInfo, Dedupe } from '../lib/tiktok.js';
+import { giftInfo, normUser, chatText, likeInfo, Dedupe, retryDelaySec, explainConnectError } from '../lib/tiktok.js';
 
 const cfg = JSON.parse(fs.readFileSync(new URL('../config.json', import.meta.url)));
 const decisions = JSON.parse(fs.readFileSync(new URL('../data/decisions.json', import.meta.url)));
@@ -493,4 +493,15 @@ test('Chat-Wünsche: Stil setzen, Haus suchen, Zelt ohne Haus', () => {
 test('Overlay zeichnet alle Haus-Stile (jede Stufe) ohne Fehler', async () => {
   const D = await import('../public/draw.js');
   for (const st of ['standard', 'militaer', 'bauernhof', 'doener', 'burg', 'pirat', 'eis']) for (let l = 0; l <= 9; l++) assert.ok(D.house(l, 5, false, st).length > 50, st + l);
+});
+
+test('TikTok-Verbindungsfehler: Wartezeit wächst, Limit wird erkannt, andere Fehler zeigen die echte Meldung', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 9].map(n => retryDelaySec(18, n)), [18, 36, 72, 144, 288, 300]);
+  assert.equal(retryDelaySec(18, 1, 120000), 122, 'Wartezeit des Dienstes wird beachtet');
+  const lim = explainConnectError(Object.assign(new Error('[Rate Limited] Retry after 30'), { name: 'SignatureRateLimitError' }));
+  assert.equal(lim.kind, 'limit'); assert.match(lim.hint, /Limit/);
+  assert.equal(explainConnectError(new Error('The user is offline')).kind, 'offline');
+  assert.equal(explainConnectError(new Error('getaddrinfo ENOTFOUND x')).kind, 'netz');
+  const o = explainConnectError(new Error('Failed to sign the websocket URL (500)'));
+  assert.equal(o.kind, 'sonst'); assert.match(o.hint, /Failed to sign/, '„sign“ allein heißt nicht Limit');
 });

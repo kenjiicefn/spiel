@@ -200,7 +200,7 @@ app.get('/api/admin/reload-lines', (req, res) => { lines = loadLines(); speech.s
 app.use(express.json({ limit: '100kb' }));
 function panelState() {
   const s = snapshot();
-  return { version: VERSION, mode: MODE, tiktokUser: TIKTOK_USER, conn: s.conn, zuschauer: stats.viewers, ereignisse: stats.events,
+  return { version: VERSION, mode: MODE, tiktokUser: TIKTOK_USER, conn: s.conn, keyGesetzt: !!(cfg.tiktok?.signApiKey || process.env.SIGN_API_KEY), zuschauer: stats.viewers, ereignisse: stats.events,
     show: { phase: s.show.phase, restSek: s.show.restSek, titel: s.show.decision?.titel ?? null, optionen: s.show.decision?.optionen.map(o => o.label) ?? [], counts: s.show.counts, gemerkt: s.show.gemerkt },
     chat: { geprueft: stats.chatChecked, stimmen: stats.chatVotes, letzte: stats.lastChat },
     spiel: { tag: s.game.tag, kasse: s.game.kasse, einwohner: s.game.einwohner, haeuser: s.houses.gesamt, meters: s.game.meters },
@@ -218,6 +218,7 @@ app.post('/api/panel/action', (req, res) => {
     case 'say': speech.request(String(b.cat || 'idle'), { prio: 99 }); break;
     case 'hide': return res.json({ ok: game.hideUser(String(b.u || '')) });
     case 'hint': lastHintAt = 0; giftHint(now, true); break;
+    case 'reconnect': if (typeof source.reconnect === 'function') source.reconnect(); else return res.json({ ok: false }); break;
     case 'reset': applySettings(SETTINGS_DEFAULT, true); break;
     case 'test': {
       const t = String(b.type);

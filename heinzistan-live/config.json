@@ -179,7 +179,8 @@
   },
   "tiktok": {
     "wiederverbindenSek": 18,
-    "doppeltFensterSek": 4
+    "doppeltFensterSek": 4,
+    "signApiKey": ""
   },
   "likeZiele": [
     {
