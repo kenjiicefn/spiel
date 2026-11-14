@@ -1,0 +1,660 @@
+{
+ "1": {
+  "file": "max_01.mp3",
+  "who": "max",
+  "dur": 6.56,
+  "speech": [
+   0.112,
+   6.56
+  ],
+  "asr": [
+   "Tag 5!",
+   "3604 Stimmen.",
+   "94% wollten.",
+   "Anwalt aus dem Chat!"
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.004,
+    "Tag 5!"
+   ],
+   [
+    1.264,
+    3.212,
+    "3604 Stimmen."
+   ],
+   [
+    3.44,
+    5.004,
+    "94% wollten."
+   ],
+   [
+    5.264,
+    6.56,
+    "Anwalt aus dem Chat!"
+   ]
+  ]
+ },
+ "2": {
+  "file": "max_02.mp3",
+  "who": "max",
+  "dur": 3.36,
+  "speech": [
+   0.304,
+   3.36
+  ],
+  "asr": [
+   "erste Abrechnung.",
+   "Ich habe wieder Angst."
+  ],
+  "words_t": [
+   [
+    0.304,
+    1.548,
+    "erste Abrechnung."
+   ],
+   [
+    2.0,
+    3.36,
+    "Ich habe wieder Angst."
+   ]
+  ]
+ },
+ "3": {
+  "file": "max_03.mp3",
+  "who": "max",
+  "dur": 8.08,
+  "speech": [
+   0.144,
+   8.064
+  ],
+  "asr": [
+   "2209 Likes!",
+   "583-mal geteilt.",
+   "4753 neue Follower!"
+  ],
+  "words_t": [
+   [
+    0.144,
+    2.316,
+    "2209 Likes!"
+   ],
+   [
+    2.608,
+    4.62,
+    "583-mal geteilt."
+   ],
+   [
+    4.88,
+    8.064,
+    "4753 neue Follower!"
+   ]
+  ]
+ },
+ "4": {
+  "file": "max_04.mp3",
+  "who": "max",
+  "dur": 6.48,
+  "speech": [
+   0.112,
+   6.464
+  ],
+  "asr": [
+   "53.000 Euro!",
+   "plus Nachzügler.",
+   "26.965"
+  ],
+  "words_t": [
+   [
+    0.112,
+    2.156,
+    "53.000 Euro!"
+   ],
+   [
+    2.576,
+    3.5,
+    "plus Nachzügler."
+   ],
+   [
+    3.728,
+    6.464,
+    "26.965"
+   ]
+  ]
+ },
+ "5": {
+  "file": "max_05.mp3",
+  "who": "max",
+  "dur": 3.52,
+  "speech": [
+   0.08,
+   3.52
+  ],
+  "asr": [
+   "USXRR schreibt",
+   "Spende 1000 Subs!"
+  ],
+  "words_t": [
+   [
+    0.08,
+    1.548,
+    "USXRR schreibt"
+   ],
+   [
+    1.968,
+    3.52,
+    "Spende 1000 Subs!"
+   ]
+  ]
+ },
+ "6": {
+  "file": "max_06.mp3",
+  "who": "max",
+  "dur": 5.2,
+  "speech": [
+   0.048,
+   5.184
+  ],
+  "asr": [
+   "3000 Euro!",
+   "Danke!",
+   "Das Konto?",
+   "über 110.000!"
+  ],
+  "words_t": [
+   [
+    0.048,
+    1.356,
+    "3000 Euro!"
+   ],
+   [
+    1.552,
+    2.156,
+    "Danke!"
+   ],
+   [
+    2.384,
+    3.116,
+    "Das Konto?"
+   ],
+   [
+    3.312,
+    5.184,
+    "über 110.000!"
+   ]
+  ]
+ },
+ "7": {
+  "file": "max_07.mp3",
+  "who": "max",
+  "dur": 5.44,
+  "speech": [
+   0.048,
+   5.44
+  ],
+  "asr": [
+   "und ein Kommentar von The Goat.",
+   "Ich bin professioneller Anwalt.",
+   "Ich brauche kein Geld."
+  ],
+  "words_t": [
+   [
+    0.048,
+    1.996,
+    "und ein Kommentar von The Goat."
+   ],
+   [
+    2.32,
+    3.948,
+    "Ich bin professioneller Anwalt."
+   ],
+   [
+    4.176,
+    5.44,
+    "Ich brauche kein Geld."
+   ]
+  ]
+ },
+ "8": {
+  "file": "max_08.mp3",
+  "who": "max",
+  "dur": 3.6,
+  "speech": [
+   0.08,
+   3.308
+  ],
+  "asr": [
+   "Du bist eingestellt!",
+   "Anwalt GOAT",
+   "Bitte in den Call."
+  ],
+  "words_t": [
+   [
+    0.08,
+    1.196,
+    "Du bist eingestellt!"
+   ],
+   [
+    1.456,
+    2.252,
+    "Anwalt GOAT"
+   ],
+   [
+    2.416,
+    3.308,
+    "Bitte in den Call."
+   ]
+  ]
+ },
+ "9": {
+  "file": "goat_09.mp3",
+  "who": "goat",
+  "dur": 6.24,
+  "speech": [
+   0.112,
+   6.24
+  ],
+  "asr": [
+   "Guten Abend Max, Anwalt Goat.",
+   "Ich habe Chats Kurs gelesen.",
+   "Das wird ein Spaziergang."
+  ],
+  "words_t": [
+   [
+    0.112,
+    2.316,
+    "Guten Abend Max, Anwalt Goat."
+   ],
+   [
+    2.704,
+    4.3,
+    "Ich habe Chats Kurs gelesen."
+   ],
+   [
+    4.816,
+    6.24,
+    "Das wird ein Spaziergang."
+   ]
+  ]
+ },
+ "10": {
+  "file": "goat_10.mp3",
+  "who": "goat",
+  "dur": 5.84,
+  "speech": [
+   0.144,
+   5.58
+  ],
+  "asr": [
+   "Herr Chat, Ihre Abmahnung hat keine Rechtsgrundlage.",
+   "Ihr Kurs besteht aus gratis Videos."
+  ],
+  "words_t": [
+   [
+    0.144,
+    3.276,
+    "Herr Chat, Ihre Abmahnung hat keine Rechtsgrundlage."
+   ],
+   [
+    3.632,
+    5.58,
+    "Ihr Kurs besteht aus gratis Videos."
+   ]
+  ]
+ },
+ "11": {
+  "file": "chad_11.mp3",
+  "who": "chad",
+  "dur": 3.76,
+  "speech": [
+   0.112,
+   3.468
+  ],
+  "asr": [
+   "Das ist...",
+   "Mein Anwalt wird das klären."
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.036,
+    "Das ist..."
+   ],
+   [
+    1.264,
+    3.468,
+    "Mein Anwalt wird das klären."
+   ]
+  ]
+ },
+ "12": {
+  "file": "goat_12.mp3",
+  "who": "goat",
+  "dur": 5.04,
+  "speech": [
+   0.048,
+   5.024
+  ],
+  "asr": [
+   "Ich habe Screenshots.",
+   "und eine Mail an die Plattform.",
+   "Wird er entscheiden Sie sich jetzt?"
+  ],
+  "words_t": [
+   [
+    0.048,
+    1.228,
+    "Ich habe Screenshots."
+   ],
+   [
+    1.616,
+    3.18,
+    "und eine Mail an die Plattform."
+   ],
+   [
+    3.6,
+    5.024,
+    "Wird er entscheiden Sie sich jetzt?"
+   ]
+  ]
+ },
+ "13": {
+  "file": "chad_13.mp3",
+  "who": "chad",
+  "dur": 4.48,
+  "speech": [
+   0.144,
+   4.48
+  ],
+  "asr": [
+   "GUT!",
+   "Ich ziehe die Abmahnung zurück.",
+   "Aber das war nicht das Ende."
+  ],
+  "words_t": [
+   [
+    0.144,
+    0.556,
+    "GUT!"
+   ],
+   [
+    0.848,
+    2.444,
+    "Ich ziehe die Abmahnung zurück."
+   ],
+   [
+    2.736,
+    4.48,
+    "Aber das war nicht das Ende."
+   ]
+  ]
+ },
+ "14": {
+  "file": "chad_14.mp3",
+  "who": "chad",
+  "dur": 4.72,
+  "speech": [
+   0.112,
+   4.704
+  ],
+  "asr": [
+   "Ich komme wieder, Max.",
+   "Done!",
+   "als dein Manager.",
+   "90 Prozent."
+  ],
+  "words_t": [
+   [
+    0.112,
+    1.292,
+    "Ich komme wieder, Max."
+   ],
+   [
+    1.584,
+    2.028,
+    "Done!"
+   ],
+   [
+    2.192,
+    3.116,
+    "als dein Manager."
+   ],
+   [
+    3.472,
+    4.704,
+    "90 Prozent."
+   ]
+  ]
+ },
+ "15": {
+  "file": "max_15.mp3",
+  "who": "max",
+  "dur": 3.28,
+  "speech": [
+   0.784,
+   3.264
+  ],
+  "asr": [
+   "90 Prozent?",
+   "Bitte nicht!"
+  ],
+  "words_t": [
+   [
+    0.784,
+    1.996,
+    "90 Prozent?"
+   ],
+   [
+    2.384,
+    3.264,
+    "Bitte nicht!"
+   ]
+  ]
+ },
+ "16": {
+  "file": "pixel_16.mp3",
+  "who": "pixel",
+  "dur": 4.64,
+  "speech": [
+   0.048,
+   4.428
+  ],
+  "asr": [
+   "Max, der Clip geht durch die Decke. Alle feiern Anwalt Goat!"
+  ],
+  "words_t": [
+   [
+    0.048,
+    4.428,
+    "Max, der Clip geht durch die Decke. Alle feiern Anwalt Goat!"
+   ]
+  ]
+ },
+ "17": {
+  "file": "kowalski_17.mp3",
+  "who": "kowalski",
+  "dur": 6.08,
+  "speech": [
+   0.496,
+   6.08
+  ],
+  "asr": [
+   "Bärger",
+   "Ich habe ihr Konto gesehen.",
+   "Über 100.000 Euro?"
+  ],
+  "words_t": [
+   [
+    0.496,
+    1.484,
+    "Bärger"
+   ],
+   [
+    1.84,
+    3.532,
+    "Ich habe ihr Konto gesehen."
+   ],
+   [
+    3.92,
+    6.08,
+    "Über 100.000 Euro?"
+   ]
+  ]
+ },
+ "18": {
+  "file": "max_18.mp3",
+  "who": "max",
+  "dur": 3.2,
+  "speech": [
+   0.432,
+   2.956
+  ],
+  "asr": [
+   "Das ist alles von der Community, Frau Kowalski."
+  ],
+  "words_t": [
+   [
+    0.432,
+    2.956,
+    "Das ist alles von der Community, Frau Kowalski."
+   ]
+  ]
+ },
+ "19": {
+  "file": "goat_19.mp3",
+  "who": "goat",
+  "dur": 5.44,
+  "speech": [
+   0.08,
+   5.44
+  ],
+  "asr": [
+   "Max, wir können Chat anzeigen.",
+   "oder wir verzeihen ihm.",
+   "Das liegt bei euch."
+  ],
+  "words_t": [
+   [
+    0.08,
+    2.316,
+    "Max, wir können Chat anzeigen."
+   ],
+   [
+    2.736,
+    4.14,
+    "oder wir verzeihen ihm."
+   ],
+   [
+    4.528,
+    5.44,
+    "Das liegt bei euch."
+   ]
+  ]
+ },
+ "20": {
+  "file": "max_20.mp3",
+  "who": "max",
+  "dur": 4.08,
+  "speech": [
+   0.4,
+   4.064
+  ],
+  "asr": [
+   "zeigen",
+   "Verzeihen?",
+   "Ich hasse Entscheidungen."
+  ],
+  "words_t": [
+   [
+    0.4,
+    1.1,
+    "zeigen"
+   ],
+   [
+    1.36,
+    2.22,
+    "Verzeihen?"
+   ],
+   [
+    2.512,
+    4.064,
+    "Ich hasse Entscheidungen."
+   ]
+  ]
+ },
+ "21": {
+  "file": "max_21.mp3",
+  "who": "max",
+  "dur": 7.2,
+  "speech": [
+   0.336,
+   7.2
+  ],
+  "asr": [
+   "Ihr entscheidet.",
+   "a",
+   "Zett kommt vor Gericht.",
+   "B",
+   "Ich verzeihe Chat und er wird mein Praktikant."
+  ],
+  "words_t": [
+   [
+    0.336,
+    1.26,
+    "Ihr entscheidet."
+   ],
+   [
+    1.68,
+    2.028,
+    "a"
+   ],
+   [
+    2.384,
+    3.596,
+    "Zett kommt vor Gericht."
+   ],
+   [
+    3.92,
+    4.3,
+    "B"
+   ],
+   [
+    4.56,
+    7.2,
+    "Ich verzeihe Chat und er wird mein Praktikant."
+   ]
+  ]
+ },
+ "22": {
+  "file": "max_22.mp3",
+  "who": "max",
+  "dur": 4.64,
+  "speech": [
+   0.176,
+   4.64
+  ],
+  "asr": [
+   "Stimmt in der Umfrage ab",
+   "Teilen bringt fünf Euro.",
+   "Ein Follower 10"
+  ],
+  "words_t": [
+   [
+    0.176,
+    1.388,
+    "Stimmt in der Umfrage ab"
+   ],
+   [
+    1.648,
+    3.148,
+    "Teilen bringt fünf Euro."
+   ],
+   [
+    3.376,
+    4.64,
+    "Ein Follower 10"
+   ]
+  ]
+ }
+}
