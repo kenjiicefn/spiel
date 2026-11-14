@@ -63,7 +63,7 @@ function toScreen(wx, wy, z = zoom) {
 
 function buildVillage(st) {
   const H = st.houses, gebaut = st.game.gebaut;
-  const key = JSON.stringify([H.list.map(h => [h.id, h.level, h.slot, h.label, h.top, h.name]), gebaut, night, H.weitere]);
+  const key = JSON.stringify([H.list.map(h => [h.id, h.level, h.slot, h.label, h.top, h.name, h.style]), gebaut, night, H.weitere]);
   if (key === villageKey) return;
   villageKey = key;
   items = [];
@@ -72,7 +72,7 @@ function buildVillage(st) {
     if (h.slot == null) continue;
     const p = slotPos(h.slot);
     maxR = Math.max(maxR, RINGD * p.ring + RING0);
-    items.push({ kind: 'house', id: h.id, wx: p.wx, wy: p.wy, base: h.level >= 8 ? 1.15 : 1, svg: D.house(h.level, D.hash(h.id), night), h });
+    items.push({ kind: 'house', id: h.id, wx: p.wx, wy: p.wy, base: h.level >= 8 ? 1.15 : 1, svg: D.house(h.level, D.hash(h.id), night, h.style), h });
   }
   items.push({ kind: 'rathaus', id: '_rathaus', wx: 0, wy: -60, base: .95, svg: D.rathaus(gebaut.includes('rathaus')) });
   for (const id of gebaut) if (id !== 'rathaus' && GOAL_POS[id]) items.push({ kind: 'goal', id: 'goal-' + id, wx: GOAL_POS[id][0], wy: GOAL_POS[id][1], base: 1, svg: D.goalBuilding(id) });
@@ -91,7 +91,7 @@ function buildVillage(st) {
   for (const it of items) {
     if (it.kind !== 'house' || !it.h.label) continue;
     const big = it.h.level >= 7, cls = `tagLbl${it.h.top ? ' top' : ''}${big ? ' big' : ''}${pendingAnim.has(it.id) ? ' fresh' : ''}`;
-    const name = (it.h.top ? '👑 ' : '') + it.h.name;
+    const ic = st.game.stile?.[it.h.style]?.icon, name = (it.h.top ? '👑 ' : '') + (ic ? ic + ' ' : '') + it.h.name;
     const w = Math.min(320, measure(name, big ? 24 : 21) + 26);
     lbl.push(`<g class="${cls}" data-id="${esc(it.id)}"><rect x="${-w / 2}" y="-15" width="${w}" height="34" rx="12"/><text x="0" y="9" text-anchor="middle">${esc(name)}</text></g>`);
   }
@@ -237,8 +237,8 @@ const REASON_TXT = { likes: ['durch Likes ❤', '❤'], vote: ['durchs Abstimmen
 
 // ---------- Geld sichtbar machen ----------
 function coinsFly(x, y, n = 6) {
-  const kb = document.querySelector('#hud .box.cream'); if (!kb) return;
-  const tx = 1040 - kb.offsetWidth / 2, ty = 262 + 74 + 12 + 42; // Mitte der Kassen-Box (Stage-Koordinaten)
+  const kb = $('konto'); if (!kb) return;
+  const tx = 540, ty = 700; // Mitte des Kontos (Stage-Koordinaten)
   for (let i = 0; i < n; i++) {
     const c = document.createElement('div'); c.className = 'coin'; c.textContent = '🪙';
     c.style.left = (x - 23 + (Math.random() - .5) * 120) + 'px'; c.style.top = (y - 23 + (Math.random() - .5) * 80) + 'px';
@@ -275,7 +275,7 @@ let tourAt = Date.now() + (P.has('tourtest') ? 2500 : 15000), tourOn = false;
 function tour(st) {
   const now = Date.now();
   if (tourOn && now > tourAt) { tourOn = false; $('tour').classList.add('hidden'); if (!spotBusy) spotCam = null; tourAt = now + 9000; return; }
-  if (tourOn || now < tourAt || spotBusy || bannerBusy || st.show.phase !== 'pause' || !$('card').classList.contains('hidden')) return;
+  if (tourOn || now < tourAt || spotBusy || bannerBusy || st.show.phase !== 'pause') return;
   const list = (st.game.groessteHaeuser || []).concat(st.houses.list.filter(h => h.level >= 1).slice(-8));
   if (!list.length) { tourAt = now + 5000; return; }
   const h = list[Math.floor(Math.random() * list.length)];
@@ -284,9 +284,25 @@ function tour(st) {
   spotCam = { x: p.wx, y: p.wy + 200, z: Math.min(1.15, Math.max(zoomTarget * 1.6, .9)) };
   $('tourName').textContent = 'Hier wohnt @' + h.name;
   const lvlName = h.levelName || st.game.stufen?.[h.level]?.name || '';
-  $('tourSub').textContent = `Stufe ${ROMAN[h.level] || ''} · ${lvlName}`;
+  const sn = st.game.stile?.[full.style]?.name;
+  $('tourSub').textContent = `Stufe ${ROMAN[h.level] || ''} · ${sn || lvlName}`;
   const el = $('tour'); el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
   tourOn = true; tourAt = now + 5500;
+}
+
+// ---------- "Wo ist mein Haus?": Kamera fliegt zum Haus des Zuschauers ----------
+function locate(u, tries = 0) {
+  if (spotBusy || bannerBusy) { if (tries < 45) setTimeout(() => locate(u, tries + 1), 800); return; }
+  const full = lastState?.houses.list.find(h => h.id === u.id);
+  if (!full || full.slot == null) return;
+  const p = slotPos(full.slot);
+  spotCam = { x: p.wx, y: p.wy + 200, z: Math.min(1.15, Math.max(zoomTarget * 1.6, .9)) };
+  $('tourName').textContent = 'Hier wohnt @' + u.name;
+  const sn = lastState?.game?.stile?.[full.style]?.name;
+  $('tourSub').textContent = `Stufe ${ROMAN[full.level] || ''} · ${sn || lastState?.game?.stufen?.[full.level]?.name || ''}`;
+  const el = $('tour'); el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  tourOn = true; tourAt = Date.now() + 7000;
+  for (const l of $('labels').children) l.classList.toggle('fresh', l.dataset.id === u.id);
 }
 
 // ---------- Spotlight: Kamera fliegt zum Haus, große Stufen-Anzeige ----------
@@ -302,7 +318,7 @@ function queueSpot(f) {
 let spotTimer = 0;
 const SPOT_MS = 6200;
 const STUFEN = () => lastState?.game?.stufen || [];
-const houseSvg = (lvl, id) => `<svg viewBox="-190 -350 380 370" preserveAspectRatio="xMidYMax meet"><g>${D.house(lvl, D.hash(id), night)}</g></svg>`;
+const houseSvg = (lvl, id, style) => `<svg viewBox="-190 -350 380 370" preserveAspectRatio="xMidYMax meet"><g>${D.house(lvl, D.hash(id), night, style)}</g></svg>`;
 /** Bildausschnitt genau aufs Haus legen, damit es die Fläche füllt (Zelt wie Schloss) */
 function fitHouses(el) {
   for (const sv of el.querySelectorAll('svg')) {
@@ -312,11 +328,11 @@ function fitHouses(el) {
 /** Baustelle im Spotlight: altes Haus → Gerüst, Hammer, Staub → neues Haus wächst von unten nach oben */
 function buildScene(u, from, built) {
   const el = $('spBuild');
-  if (!built) { el.className = 'spBuild still'; el.innerHTML = `<div class="bNew">${houseSvg(u.level, u.id)}<span>${esc(u.levelName)}</span></div>`; fitHouses(el); return; }
+  if (!built) { el.className = 'spBuild still'; el.innerHTML = `<div class="bNew">${houseSvg(u.level, u.id, u.style)}<span>${esc(u.levelName)}</span></div>`; fitHouses(el); return; }
   el.className = 'spBuild';
-  el.innerHTML = `<div class="bOld">${houseSvg(from, u.id)}<span>${esc(STUFEN()[from]?.name || '')}</span></div>`
+  el.innerHTML = `<div class="bOld">${houseSvg(from, u.id, u.style)}<span>${esc(STUFEN()[from]?.name || '')}</span></div>`
     + `<div class="bArrow">➜</div>`
-    + `<div class="bNew"><div class="bSite">${houseSvg(u.level, u.id)}<i class="bScaf"></i></div><span>${esc(u.levelName)}</span></div>`
+    + `<div class="bNew"><div class="bSite">${houseSvg(u.level, u.id, u.style)}<i class="bScaf"></i></div><span>${esc(u.levelName)}</span></div>`
     + `<div class="bHam">🔨</div><div class="bCrane">🏗️</div><div class="bSign">🚧 BAUSTELLE</div><div class="bDone">✔ FERTIG!</div>`;
   fitHouses(el);
   void el.offsetWidth; el.classList.add('go');
@@ -332,7 +348,7 @@ function dust(x, y) {
     e.animate([{ transform: 'scale(.3)', opacity: .9 }, { transform: `translate(${(Math.random() - .5) * 220}px,${-Math.random() * 90}px) scale(1.7)`, opacity: 0 }], { duration: 1000 }).onfinish = () => e.remove();
   }
 }
-function endSpot() { clearTimeout(spotTimer); $('spot').classList.add('hidden'); spotCam = null; spotBusy = false; cardKey = ''; }
+function endSpot() { clearTimeout(spotTimer); $('spot').classList.add('hidden'); spotCam = null; spotBusy = false; }
 function nextSpot() {
   if (spotBusy || !spotQ.size) return;
   if (bannerBusy) { setTimeout(nextSpot, 800); return; } // Banner hat Vorrang
@@ -365,7 +381,6 @@ function nextSpot() {
   $('spNext').textContent = u.next ? `noch ${fmt(u.next.rest)} bis ${u.next.name}` : 'höchste Stufe!';
   const el = $('spot'); el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
   fitHouses($('spBuild')); // erst jetzt messbar (vorher war das Spotlight ausgeblendet)
-  $('card').classList.add('hidden'); cardKey = 'spot';
   // Kamera aufs Haus
   if (u.slot != null) { const p = slotPos(u.slot); spotCam = { x: p.wx, y: p.wy + 260, z: Math.min(1.25, Math.max(zoomTarget * 1.8, 0.95)) }; }
   else spotCam = null;
@@ -377,6 +392,7 @@ const lastSpotLevel = new Map();
 function onFx(f) {
   switch (f.type) {
     case 'houseNew': pendingAnim.set(f.user.id, 'pop'); pendingAt.set(f.user.id, Date.now()); break;
+    case 'locate': locate(f.user); break;
     case 'houseUp': pendingAnim.set(f.user.id, 'up'); pendingAt.set(f.user.id, Date.now()); break;
     case 'built': toast('top', '🔨', [f.neu ? `${fmt(f.neu)} neue${f.neu === 1 ? 's Haus' : ' Häuser'} gebaut` : '', f.ausgebaut ? `${fmt(f.ausgebaut)} ${f.ausgebaut === 1 ? 'Haus' : 'Häuser'} ausgebaut` : ''].filter(Boolean).join(' · '), ''); break;
     case 'spot': f.newLevel = lastSpotLevel.get(f.user.id) !== f.user.level; lastSpotLevel.set(f.user.id, f.user.level); queueSpot(f); break;
@@ -454,7 +470,7 @@ function kasseTick() {
   if (kasseShown !== kasseTarget) {
     const d = kasseTarget - kasseShown; kasseShown += Math.abs(d) < 3 ? d : Math.round(d * 0.12) || Math.sign(d);
     const k = fmt(kasseShown) + ' €', ke = $('kasse');
-    ke.textContent = k; ke.style.fontSize = (k.length > 13 ? 30 : k.length > 11 ? 35 : k.length > 9 ? 40 : 46) + 'px';
+    ke.textContent = k; ke.style.fontSize = (k.length > 12 ? 70 : k.length > 10 ? 84 : k.length > 8 ? 96 : 108) + 'px';
   } else if (!$('kasse').textContent.includes(fmt(kasseShown))) { const k = fmt(kasseShown) + ' €'; $('kasse').textContent = k; }
 }
 function hud(st) {
@@ -489,62 +505,47 @@ function hud(st) {
   }
 }
 
-// ---------- Karte ----------
-let cardKey = '', infoIdx = 0, infoStart = 0;
-const INFO = ['preise', 'haeuser', 'likes', 'konto'];
+// ---------- Konto (Mitte) ----------
+let kKey = '', kSums = {};
+function konto(g) {
+  const key = JSON.stringify([g.quellen, (g.konto || []).map(k => [k.text, k.betrag])]);
+  if (key === kKey) return;
+  kKey = key;
+  $('kSrc').innerHTML = (g.quellen || []).map(q => `<div class="ks${kSums[q.key] != null && q.summe > kSums[q.key] ? ' up' : ''}"><span class="ki">${q.icon}</span><span class="kl">${esc(q.label)}</span><span class="kv">+${fmt(q.summe)} €</span></div>`).join('');
+  kSums = Object.fromEntries((g.quellen || []).map(q => [q.key, q.summe]));
+  $('kLog').innerHTML = (g.konto || []).slice(0, 2).map(k => `<div class="kr"><span class="kt">${esc(k.text)}</span><span class="kb ${k.betrag >= 0 ? 'plus' : 'minus'}">${k.betrag ? (k.betrag > 0 ? '+' : '–') + fmt(Math.abs(k.betrag)) + ' €' : ''}</span></div>`).join('') || '<div class="kr empty">Noch keine Buchungen</div>';
+}
+
+// ---------- Abstimmung (unten) ----------
+let vKey = '';
 function timerSvg(rest, total) {
   const c = 2 * Math.PI * 40, f = total ? rest / total : 0;
   return `<svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="#fff" stroke="#1c1a2e" stroke-width="6"/><circle cx="48" cy="48" r="40" fill="none" stroke="${rest <= 10 ? '#d63a3a' : '#2f9a4a'}" stroke-width="10" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - f)}" style="transition:stroke-dashoffset 1s linear"/></svg><span>${rest}</span>`;
 }
-function optsHtml(d) {
-  return d.optionen.map(o => `<div class="opt ${o.key}" data-k="${o.key}"><div class="k">${o.key}</div><div class="bar"><div class="f"></div><div class="l">${esc(o.label)}</div><div class="n"></div></div></div>`).join('');
-}
-function card(st) {
-  const sh = st.show, g = st.game, el = $('card'), head = $('cardHead'), body = $('cardBody');
-  let key;
-  if (sh.phase === 'pause') {
-    if (spotBusy) { el.classList.add('hidden'); return; }
-    if (Date.now() - infoStart > 10000) { infoStart = Date.now(); infoIdx++; }
-    const visible = (infoIdx % 3) === 0 && !tourOn; // 10 s Info, 20 s freie Sicht aufs Dorf
-    if (!visible || sh.restSek < 3) { el.classList.add('hidden'); cardKey = 'hidden'; return; }
-    key = 'info-' + INFO[(infoIdx / 3) % INFO.length];
-  } else key = sh.phase + '-' + (sh.decision?.id || '');
-  if (key !== cardKey) {
-    cardKey = key;
-    el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
-    head.className = 'cardHead';
-    const d = sh.decision;
-    $('spot').classList.add('hidden'); spotCam = null;
-    if (sh.phase === 'ansage') { head.textContent = 'NEUE ENTSCHEIDUNG'; head.classList.add('blue'); body.innerHTML = `<div class="qt">${esc(d.titel)}</div><div class="q">${esc(d.frage)}</div>${optsHtml(d)}<div class="hint"><span>Gleich geht's los …</span><div class="timer" id="tm"></div></div>`; }
-    else if (sh.phase === 'abstimmung') { head.textContent = 'ABSTIMMUNG'; body.innerHTML = `<div class="q">${esc(d.frage)}</div>${optsHtml(d)}<div class="hint"><span class="write">SCHREIB A ODER B</span><span id="vc" style="font-size:30px"></span><div class="timer" id="tm"></div></div>`; }
-    else if (sh.phase === 'ergebnis') {
-      const r = sh.result; head.textContent = 'ERGEBNIS'; head.classList.add(r?.success ? 'gold' : 'red');
-      body.innerHTML = `<span class="stamp ${r?.success ? 'ok' : 'no'}">${r?.success ? 'GESCHAFFT ✔' : 'SCHIEFGEGANGEN ✘'}</span><div class="qt">${esc(d.titel)}</div>${optsHtml(d)}<div class="resRow"><div class="resText">${esc(r?.text || '')}</div>${r && r.amount ? `<div class="money ${r.amount > 0 ? 'plus' : 'minus'}">${r.amount > 0 ? '+' : '–'}${fmt(Math.abs(r.amount))} €</div>` : ''}</div>`;
-    } else {
-      const which = key.slice(5);
-      if (which === 'preise') {
-        head.textContent = '🎮 SO FUNKTIONIERT HEINZISTAN'; head.classList.add('gold');
-        body.innerHTML = `<div class="howto"><div><b>🗳 ABSTIMMEN</b>A oder B in den Chat – die Mehrheit entscheidet</div><div><b>🏠 DEIN HAUS</b>Wächst, wenn du mitmachst</div><div><b>❤ LIKES</b>Bauen neue Gebäude für die Stadt</div><div><b>🎮 SPIELGELD</b>Kein echtes Geld, keine Gewinne</div></div>`
-          + `<div class="empty" style="margin-top:12px">Comic-Spiel · alle Beträge sind Spielgeld · Stimme KI-generiert<br>Niemand muss etwas tun – nur zum Spaß.</div>`; }
-      else if (which === 'haeuser') { const L = g.groessteHaeuser || []; head.textContent = '🏠 DIE GRÖSSTEN HÄUSER'; head.classList.add('gold');
-        body.innerHTML = L.length ? `<div class="rows">${L.map((t, i) => `<div class="row"><div class="rank">${i + 1}</div><div class="nm">${esc(t.name)}</div><div class="v" style="color:#2f9a4a">${esc(t.levelName)}</div><div class="v">${t.points ? fmt(t.points) + ' 🔨' : ''}</div></div>`).join('')}</div>` : '<div class="empty">Noch keine Häuser. Folge und zieh als Erste:r ein! 🏠</div>'; }
-      else if (which === 'likes') { const z = g.likeZiel; head.textContent = '❤ LIKES FÜR DIE STADT'; head.classList.add('red');
-        body.innerHTML = z ? `<div class="q">${z.icon} ${esc(z.name)} wird gebaut, wenn wir ${fmt(z.likes)} Likes schaffen!</div><div class="likeBar"><div class="f" style="width:${Math.min(100, z.stand / z.likes * 100)}%"></div><span>${fmt(z.stand)} / ${fmt(z.likes)}</span></div><div class="empty">Alle Beträge im Spiel sind Spielgeld</div>` : '<div class="empty">Alle Like-Gebäude gebaut! ❤</div>'; }
-      else { head.textContent = '📜 KONTOAUSZUG'; head.classList.add('blue'); body.innerHTML = g.konto.length ? `<div class="rows">${g.konto.slice(0, 6).map(k => `<div class="row small"><div class="nm">${esc(k.text)}</div><div class="v ${k.betrag >= 0 ? 'plus' : 'minus'}">${k.betrag ? (k.betrag > 0 ? '+' : '–') + fmt(Math.abs(k.betrag)) + ' €' : ''}</div></div>`).join('')}</div>` : '<div class="empty">Noch keine Buchungen.</div>'; }
-    }
+const TAGS = { pause: '🗳 NÄCHSTE ABSTIMMUNG', ansage: 'NEUE FRAGE', abstimmung: 'ABSTIMMUNG', ergebnis: 'ERGEBNIS' };
+function voteBar(st) {
+  const sh = st.show, bar = $('voteBar'), d = sh.decision;
+  if (sh.phase === 'pause' && sh.auto === false) { bar.className = 'hidden'; vKey = ''; return; }
+  const key = sh.phase === 'pause' ? 'pause' : sh.phase + '-' + (d?.id || '');
+  if (key !== vKey) {
+    vKey = key;
+    bar.className = sh.phase; bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    $('vTag').textContent = TAGS[sh.phase] || '';
+    $('vQ').textContent = d ? d.frage : 'Gleich kommt die nächste Frage – dann einfach A oder B in den Chat schreiben';
+    $('vOpts').innerHTML = d ? d.optionen.map(o => `<div class="vo ${o.key}"><div class="k">${o.key}</div><div class="vb"><i class="f"></i><span class="l">${esc(o.label)}</span><span class="n"></span></div></div>`).join('') : '';
   }
-  // Werte aktualisieren
-  if (sh.decision && sh.phase !== 'pause') {
-    const counts = sh.counts || [], total = counts.reduce((a, b) => a + b, 0);
-    const pcts = percents(counts, total);
-    body.querySelectorAll('.opt').forEach((o, i) => {
-      const pct = pcts[i] || 0;
-      if (sh.phase !== 'ansage') { o.querySelector('.f').style.width = pct + '%'; o.querySelector('.n').textContent = `${pct} %`; }
-      if (sh.phase === 'ergebnis' && sh.result) { o.classList.toggle('win', i === sh.result.idx); o.classList.toggle('lose', i !== sh.result.idx); }
-    });
-    const tm = $('tm'); if (tm) { tm.innerHTML = timerSvg(sh.restSek, sh.dauerSek); tm.classList.toggle('low', sh.restSek <= 10); }
-    const vc = $('vc'); if (vc) vc.textContent = `${fmt(total)} Stimmen`;
-  }
+  const counts = sh.counts || [], total = counts.reduce((a, b) => a + b, 0), pcts = percents(counts, total);
+  if (d) $('vOpts').querySelectorAll('.vo').forEach((o, i) => {
+    const pct = pcts[i] || 0;
+    if (sh.phase !== 'ansage') { o.querySelector('.f').style.width = pct + '%'; o.querySelector('.n').textContent = `${pct} %`; }
+    if (sh.phase === 'ergebnis' && sh.result) { o.classList.toggle('win', i === sh.result.idx); o.classList.toggle('lose', i !== sh.result.idx); }
+  });
+  const tm = $('vTm'); tm.className = 'timer' + (sh.restSek <= 10 ? ' low' : ''); tm.innerHTML = timerSvg(sh.restSek, sh.dauerSek);
+  let foot = '';
+  if (sh.phase === 'ansage') foot = `<span class="write">SCHREIB A ODER B</span><span class="feed">Gleich geht's los …</span>`;
+  else if (sh.phase === 'abstimmung') foot = `<span class="write">SCHREIB A ODER B</span><span class="vc">${fmt(total)} Stimmen</span><span class="feed">${(st.letzteStimmen || []).slice(-3).map(v => `${esc(v.name)} → ${v.key}`).join(' · ')}</span>`;
+  else if (sh.phase === 'ergebnis' && sh.result) { const r = sh.result; foot = `<span class="stamp2 ${r.success ? 'ok' : 'no'}">${r.success ? 'GESCHAFFT ✔' : 'SCHIEFGEGANGEN ✘'}</span><span class="rt">${esc(r.text || '')}</span>${r.amount ? `<span class="mon ${r.amount > 0 ? 'plus' : 'minus'}">${r.amount > 0 ? '+' : '–'}${fmt(Math.abs(r.amount))} €</span>` : ''}`; }
+  if ($('vFoot').dataset.h !== foot) { $('vFoot').innerHTML = foot; $('vFoot').dataset.h = foot; }
 }
 
 /** Prozente, die zusammen genau 100 ergeben (größter Rest) */
@@ -581,7 +582,8 @@ function connect() {
     if (m.type === 'state') {
       lastState = m;
       $('oldBar').classList.toggle('hidden', m.version === OVERLAY_VERSION);
-      updateNight(); hud(m); buildVillage(m); buildCamp(m.tents); card(m); ticker(m.game); tour(m); debug(m);
+      updateNight(); hud(m); buildVillage(m); buildCamp(m.tents); konto(m.game); voteBar(m); ticker(m.game); tour(m); debug(m);
+      $('konto').classList.toggle('away', spotBusy || tourOn || bannerBusy);
       if (m.show.phase === 'pause' && spotQ.size) nextSpot();
     } else if (m.type === 'fx') { for (const f of m.fx) onFx(f); }
     else if (m.type === 'say') say(m);

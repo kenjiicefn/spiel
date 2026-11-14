@@ -103,6 +103,7 @@ export class VoteBox {
     const box = this.active ? this.votes : this.pending;
     if (this.mode === 'first' && box.has(uid)) return true;
     box.set(uid, idx);
+    this.lastVote = { uid, idx };
     return true;
   }
 

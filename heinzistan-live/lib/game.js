@@ -2,6 +2,8 @@
 // Jede Aktion gibt eine Liste von "Effekten" zurück, die der Server ans Overlay
 // schickt bzw. an den Sprech-Planer weitergibt ({type:'say', cat, name}).
 
+import { HOUSE_STYLES, STYLE_PUBLIC, parseHouseStyle, isWhereHouse } from './houses.js';
+
 export const METERS = ['hunger', 'chaos', 'don'];
 export const METER_INFO = {
   hunger: { label: 'Dönerhunger', icon: '🥙' },
@@ -50,6 +52,8 @@ export function newState(cfg) {
     entschieden: [],
     likeZielIndex: 0,
     likesSeitZiel: 0,
+    einnahmen: { likes: 0, follow: 0, share: 0, gift: 0 },
+    likeBuf: 0,
     v2: true,
   };
 }
@@ -66,6 +70,8 @@ export class Game {
       }
       this.s.v2 = true;
     }
+    this.s.einnahmen ??= { likes: 0, follow: 0, share: 0, gift: 0 };
+    this.s.likeBuf ??= 0;
     this.rng = rng;
     this.likeStep = cfg.likesFuerMeilenstein ?? cfg.likesFuerGluecksEvent ?? 1000;
     this.dirty = true;
@@ -114,8 +120,10 @@ export class Game {
     return x;
   }
 
-  addMoney(amount, text) {
+  /** quelle: 'follow' | 'share' | 'gift' → wird im Konto als Einnahme-Quelle mitgezählt */
+  addMoney(amount, text, quelle = null) {
     if (!amount) return [];
+    if (quelle && amount > 0) this.s.einnahmen[quelle] = (this.s.einnahmen[quelle] || 0) + amount;
     this.s.kasse = Math.max(0, Math.round(this.s.kasse + amount));
     if (text) this.log(text, amount);
     this.dirty = true;
@@ -145,7 +153,7 @@ export class Game {
   pub(x) {
     const th = this.cfg.haus.punkteFuerStufe, names = this.cfg.haus.stufen;
     const nxt = x.level + 1 < th.length ? x.level + 1 : null;
-    return { id: x.id, name: x.name, level: x.level, levelName: names[x.level], slot: x.slot, points: x.points || 0, followed: x.followed,
+    return { id: x.id, name: x.name, level: x.level, levelName: names[x.level], slot: x.slot, points: x.points || 0, followed: x.followed, style: x.style || 'standard',
       next: nxt == null ? null : { name: names[nxt], rest: Math.max(0, th[nxt] - (x.points || 0)) }, avatar: x.avatar };
   }
 
@@ -169,7 +177,7 @@ export class Game {
     if (x.followed) return fx; // doppelte Follows zählen nicht doppelt
     x.followed = true;
     this.s.einwohner += this.cfg.einwohnerProFollow;
-    fx.push(...this.addMoney(this.cfg.geld.follow, `${x.name} folgt (Einreisegebühr)`));
+    fx.push(...this.addMoney(this.cfg.geld.follow, `${x.name} folgt`, 'follow'));
     this.changeMeters({ don: -this.cfg.stimmung.followSenktDon });
     fx.push(...this.addPoints(x, this.cfg.haus.punkte.follow, 'follow'));
     fx.push({ type: 'toast', kind: 'follow', text: `${x.name} ist eingezogen!`, sub: '' });
@@ -184,7 +192,7 @@ export class Game {
     const now = Date.now(), cd = (this.cfg.teilenAbklingSek ?? 300) * 1000;
     if (x.lastShare && now - x.lastShare < cd) return [];
     x.lastShare = now;
-    const fx = this.addMoney(this.cfg.geld.share, `${x.name} teilt Heinzistan`);
+    const fx = this.addMoney(this.cfg.geld.share, `${x.name} teilt Heinzistan`, 'share');
     fx.push(...this.addPoints(x, this.cfg.haus.punkte.teilen || 0, 'teilen'));
     fx.push({ type: 'toast', kind: 'share', text: `${x.name} teilt Heinzistan!`, sub: '' });
     fx.push({ type: 'say', cat: 'teilen', name: x.name });
@@ -205,7 +213,11 @@ export class Game {
       fx.push(...this.addPoints(x, pts, 'likes'));
     }
     this.s.likes += count;
-    this.s.kasse += count * this.cfg.geld.like; // gebündelt, ohne Kontoauszug pro Like
+    this.s.kasse += count * this.cfg.geld.like;
+    this.s.einnahmen.likes += count * this.cfg.geld.like;
+    // Im Kontoauszug gebündelt: je 50 Likes eine Buchung
+    this.s.likeBuf += count;
+    while (this.s.likeBuf >= 50) { this.s.likeBuf -= 50; this.log('❤ 50 Likes', 50 * this.cfg.geld.like); }
     this.dirty = true;
     fx.push(...this.checkGoals());
     fx.push(...this.checkLikeGoals());
@@ -234,15 +246,37 @@ export class Game {
     const x = this.user(u);
     if (!x || x.hidden) return [];
     const gc = this.cfg.geschenk || {};
-    const now = Date.now(), cd = (gc.dankAbklingSek ?? 15) * 1000;
-    if (x.lastThanks && now - x.lastThanks < cd) return []; // Serien-Geschenke: ein Dank reicht
-    x.lastThanks = now;
-    const fx = [{ type: 'thanks', user: this.pub(x), gross: !!gc.grosserDank, was: gc.nameZeigen && giftName ? String(giftName).slice(0, 30) : null }];
-    // Nur wenn im Control Panel eingeschaltet (Standard: aus). Immer fest, nie nach Wert des Geschenks.
-    if (gc.bonusSpielgeld > 0) fx.push(...this.addMoney(gc.bonusSpielgeld, `Danke, ${x.name}!`));
+    const fx = [];
+    // Fester Betrag je Geschenk (im Panel einstellbar, 0 = aus) – nie nach Wert oder Anzahl
+    if (gc.bonusSpielgeld > 0) fx.push(...this.addMoney(gc.bonusSpielgeld, `${x.name}: Geschenk`, 'gift'));
     if (gc.baupunkte > 0) fx.push(...this.addPoints(x, gc.baupunkte, 'dank', false));
+    const now = Date.now(), cd = (gc.dankAbklingSek ?? 15) * 1000;
+    if (x.lastThanks && now - x.lastThanks < cd) return fx; // Serien-Geschenke: ein Dank reicht
+    x.lastThanks = now;
+    fx.unshift({ type: 'thanks', user: this.pub(x), gross: !!gc.grosserDank, was: gc.nameZeigen && giftName ? String(giftName).slice(0, 30) : null });
     fx.push({ type: 'say', cat: 'geschenk-dank', name: x.name });
     return fx;
+  }
+
+  /** Chat-Wünsche: "wo ist mein Haus?" und "ich will ein Militärhaus" */
+  chatWish(u, text) {
+    const x = this.user(u);
+    if (!x || x.hidden) return [];
+    const now = Date.now();
+    if (x.lastWish && now - x.lastWish < 15000) return [];
+    if (isWhereHouse(text)) {
+      x.lastWish = now;
+      if (x.level >= 1 && x.slot != null) return [{ type: 'locate', user: this.pub(x) }];
+      return [{ type: 'toast', kind: 'top', text: `${x.name}: noch kein Haus`, sub: '➕ Folgen = Haus' }];
+    }
+    const key = parseHouseStyle(text);
+    if (!key || (x.style || 'standard') === key) return [];
+    x.lastWish = now;
+    x.style = key;
+    this.dirty = true;
+    const st = HOUSE_STYLES[key];
+    if (x.level >= 1) return [{ type: 'houseUp', user: this.pub(x), from: x.level, to: x.level, reason: 'stil' }, { type: 'toast', kind: 'top', text: `${x.name}: ${st.name}`, sub: st.icon }];
+    return [{ type: 'toast', kind: 'top', text: `${x.name}: ${st.name} ist vorgemerkt`, sub: '➕ Folgen' }];
   }
 
   /** Nach einer Abstimmung: Baupunkte für alle, die abgestimmt haben; die Stimmung im Dorf steigt. */
@@ -376,7 +410,7 @@ export class Game {
     const named = new Set(all.slice().sort((a, b) => b.last - a.last).slice(0, this.cfg.haus.sichtbareNamen).map(u => u.id));
     for (const u of all) if (u.level >= this.cfg.haus.grossAbStufe) named.add(u.id);
     return {
-      list: drawn.map(u => ({ id: u.id, name: u.name, level: u.level, slot: u.slot, label: named.has(u.id), top: false })),
+      list: drawn.map(u => ({ id: u.id, name: u.name, level: u.level, slot: u.slot, style: u.style || 'standard', label: named.has(u.id), top: false })),
       weitere: all.length - drawn.length,
       gesamt: all.length,
     };
@@ -411,7 +445,8 @@ export class Game {
         .map(u => ({ id: u.id, name: u.name, level: u.level, levelName: this.cfg.haus.stufen[u.level], points: u.points || 0 })),
       laufband: this.cfg.laufband || [], laufbandWechselSek: this.cfg.laufbandWechselSek ?? 8,
       likeInfo: Object.fromEntries((this.cfg.likeZiele || []).map(z => [z.id, { name: z.name, icon: z.icon }])),
-      gebaut: this.s.gebaut, punkte: this.cfg.haus.punkte, konto: this.s.konto.slice(0, 6),
+      gebaut: this.s.gebaut, punkte: this.cfg.haus.punkte, konto: this.s.konto.slice(0, 4), stile: STYLE_PUBLIC,
+      quellen: [['likes', '❤', 'Likes'], ['follow', '➕', 'Follower'], ['share', '📣', 'Teilen'], ['gift', '🎁', 'Geschenke']].map(([key, icon, label]) => ({ key, icon, label, summe: this.s.einnahmen[key] || 0 })),
     };
   }
 

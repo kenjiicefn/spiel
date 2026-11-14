@@ -50,3 +50,13 @@ Wer etwas davon einschaltet, geht bewusst Risiko ein. Grob von harmlos nach heik
 4. Baupunkte je Dank und Geschenk-Texte im Laufband: Geschenk gegen Gegenleistung bzw. Dauerschleife. Das ist der Zustand von 1.2.0.
 
 Die Ampel im Panel zählt diese Punkte zusammen. Sie ist eine Einschätzung, keine Auskunft von TikTok.
+
+## Nachtrag 1.6.0: Geschenke im Konto
+
+Auf Wunsch zählen Geschenke wieder in der Staatskasse, und im Konto steht „🎁 Geschenke“ als Einnahme-Quelle. Das ist ein **bewusst eingegangenes Restrisiko**: Ein Geschenk bewirkt etwas im Spiel (Gegenleistung) und wird dauerhaft im Bild gezeigt. Entschärft ist es so weit es geht:
+
+- Immer ein **fester** Betrag je Geschenk (Standard 10 € Spielgeld), nie nach Größe oder Anzahl.
+- Kein Aufruf im Bild oder in der Sprache („schenkt, dann …“), kein Geschenk-Name, keine Rangliste, kein Hauswachstum durch Geschenke.
+- Die Ampel im Panel steht dadurch im Standard auf **mittel**. Mit Betrag 0 steht sie auf niedrig und das Konto zeigt weiter 0 € bei Geschenken.
+
+Wenn TikTok wieder einschränkt: im Panel „Spielgeld für die Kasse je Geschenk“ auf 0 stellen.

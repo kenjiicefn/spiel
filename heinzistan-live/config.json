@@ -52,7 +52,8 @@
     "grossAbStufe": 7
   },
   "geschenk": {
-    "dankAbklingSek": 15
+    "dankAbklingSek": 15,
+    "bonusSpielgeld": 10
   },
   "ablauf": {
     "pauseSek": 75,

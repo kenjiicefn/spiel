@@ -97,8 +97,9 @@ test('Follow: +1 Einwohner, +5 €, Hütte; doppelter Follow zählt nicht', () =
   assert.equal(g.s.einwohner, e0 + 1);
 });
 
-test('Geschenk = nur Dank: kein Geld, kein Hauswachstum, kein Wert, keine Rangliste', () => {
-  const g = new Game(cfg);
+test('Geschenk mit Bonus aus = nur Dank: kein Geld, kein Hauswachstum, kein Wert, keine Rangliste', () => {
+  const c0 = structuredClone(cfg); c0.geschenk = { ...cfg.geschenk, bonusSpielgeld: 0 };
+  const g = new Game(c0);
   g.follow(U(2, 'Ben'));
   const k0 = g.s.kasse, snap0 = JSON.stringify(g.s.meters);
   const fx = g.gift(U(2, 'Ben'), 'Galaxy', 1000);
@@ -410,7 +411,7 @@ test('Regel-Check: keine Aufrufe zu Geschenken in Sätzen, Laufband und Overlay'
 import { defaultSettings, sanitizeSettings, riskOf } from '../lib/settings.js';
 test('Einstellungen: Standard ist sauber, Eingaben werden begrenzt, Risiko wird angezeigt', () => {
   const def = defaultSettings(cfg);
-  assert.equal(riskOf(sanitizeSettings({}, def)).stufe !== 'hoch', true);
+  assert.equal(riskOf(sanitizeSettings({}, def)).stufe, 'mittel', 'Standard: fester Spielgeld-Betrag je Geschenk im Konto');
   assert.equal(def.geschenk.hinweisAlleMin, 0);
   const s = sanitizeSettings({ ablauf: { abstimmungSek: 99999, stimmenModus: 'quatsch' }, sprache: { pauseMin: 30, pauseMax: 5 },
     laufband: ['<b>Hallo</b>', '', 'x'.repeat(200)], geschenk: { hinweisAlleMin: 1, baupunkte: 5, bonusSpielgeld: -3, hinweisText: 'y'.repeat(99) } }, def);
@@ -422,7 +423,8 @@ test('Einstellungen: Standard ist sauber, Eingaben werden begrenzt, Risiko wird 
   assert.equal(s.geschenk.bonusSpielgeld, 0);
   assert.equal(s.geschenk.hinweisText.length, 26);
   assert.equal(riskOf(s).stufe, 'hoch');
-  assert.equal(riskOf(sanitizeSettings({ laufband: ['1 Rose = 10 €'] }, def)).stufe, 'mittel');
+  assert.equal(riskOf(sanitizeSettings({ laufband: ['1 Rose = 10 €'], geschenk: { bonusSpielgeld: 0 } }, def)).stufe, 'mittel');
+  assert.equal(riskOf(sanitizeSettings({ geschenk: { bonusSpielgeld: 0 } }, def)).stufe, 'niedrig');
 });
 
 test('Geschenk-Einstellungen aus dem Panel: fester Bonus und Baupunkte, unabhängig vom Wert', () => {
@@ -442,4 +444,53 @@ test('Abstimmungen automatisch aus: Show bleibt in der Pause, per Knopf geht es 
   assert.equal(show.phase, 'pause');
   show.forceDecision(5000);
   assert.equal(show.phase, 'ansage');
+});
+
+// ---------- 1.6: Konto, Haus-Stile, "Wo ist mein Haus?" ----------
+import { parseHouseStyle, isWhereHouse } from '../lib/houses.js';
+test('Geschenk bringt einen festen Betrag ins Konto (unabhängig vom Wert), Quellen werden mitgezählt', () => {
+  const g = new Game(cfg); g.s.zielIndex = cfg.ziele.length;
+  const k0 = g.s.kasse, b = cfg.geschenk.bonusSpielgeld;
+  assert.ok(b > 0);
+  g.gift(U(1, 'Lena'), 'Rose'); g.gift(U(1, 'Lena'), 'Galaxy');
+  assert.equal(g.s.kasse, k0 + 2 * b, 'jedes Geschenk gleich viel, auch bei kurzem Abstand');
+  g.follow(U(2, 'Ben')); g.share(U(2, 'Ben')); g.like(U(2, 'Ben'), 120);
+  const q = Object.fromEntries(g.snapshot().quellen.map(x => [x.key, x.summe]));
+  assert.deepEqual(q, { likes: 120 * cfg.geld.like, follow: cfg.geld.follow, share: cfg.geld.share, gift: 2 * b });
+  assert.ok(g.snapshot().konto.some(k => k.text.includes('Likes')), 'Likes erscheinen gebündelt im Kontoauszug');
+  assert.ok(g.s.konto.some(k => k.text.includes('Geschenk')));
+});
+
+test('Haus-Stile aus dem Chat erkennen', () => {
+  for (const [t, k] of [['ich will ein Militärhaus sein', 'militaer'], ['Ich will ein Militärhaus', 'militaer'], ['ich will kaserne', 'militaer'], ['ich möchte einen Bauernhof', 'bauernhof'],
+    ['mach mir ein dönerladen', 'doener'], ['ich will eine Burg', 'burg'], ['ritterburg bitte', 'burg'], ['piratenhaus!!', 'pirat'], ['ich will ein iglu', 'eis'], ['ich will ein Eishaus sein', 'eis']])
+    assert.equal(parseHouseStyle(t), k, t);
+  for (const t of ['Döner!!', 'Bauer Heinz lässt grüßen', 'a', 'militär', 'hallo', 'wie viele Soldaten gibt es', 'burg', 'ich will A']) assert.equal(parseHouseStyle(t), null, t);
+});
+
+test('„Wo ist mein Haus?“ erkennen', () => {
+  for (const t of ['wo ist mein haus', 'Wo ist mein Haus??', 'wo steht meine hütte', 'zeig mir mein haus', 'wo is mein haus 😭']) assert.equal(isWhereHouse(t), true, t);
+  for (const t of ['wo ist der Döner', 'mein haus ist toll', 'hallo', 'a']) assert.equal(isWhereHouse(t), false, t);
+});
+
+test('Chat-Wünsche: Stil setzen, Haus suchen, Zelt ohne Haus', () => {
+  const g = new Game(cfg);
+  g.follow(U(1, 'Lena'));
+  let fx = g.chatWish(U(1, 'Lena'), 'wo ist mein haus');
+  assert.equal(fx[0].type, 'locate'); assert.equal(fx[0].user.id, '1');
+  g.s.users['1'].lastWish = 0;
+  fx = g.chatWish(U(1, 'Lena'), 'ich will ein Militärhaus sein');
+  assert.equal(g.s.users['1'].style, 'militaer');
+  assert.ok(fx.some(f => f.type === 'houseUp') && fx.some(f => f.type === 'toast' && /Militärhaus/.test(f.text)));
+  assert.equal(g.houses().list[0].style, 'militaer');
+  assert.deepEqual(g.chatWish(U(1, 'Lena'), 'ich will ein Bauernhof'), [], '15 s Pause zwischen Wünschen');
+  g.seen(U(2, 'Zelt'), 'chat');
+  fx = g.chatWish(U(2, 'Zelt'), 'wo ist mein haus');
+  assert.equal(fx[0].type, 'toast', 'ohne Haus: Hinweis statt Kamerafahrt');
+  assert.equal(new Game(cfg, JSON.parse(g.serialize())).s.users['1'].style, 'militaer', 'Stil wird gespeichert');
+});
+
+test('Overlay zeichnet alle Haus-Stile (jede Stufe) ohne Fehler', async () => {
+  const D = await import('../public/draw.js');
+  for (const st of ['standard', 'militaer', 'bauernhof', 'doener', 'burg', 'pirat', 'eis']) for (let l = 0; l <= 9; l++) assert.ok(D.house(l, 5, false, st).length > 50, st + l);
 });

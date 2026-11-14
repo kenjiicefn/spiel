@@ -95,7 +95,7 @@ export class Show {
   snapshot(now) {
     const d = this.decision;
     return {
-      phase: this.phase,
+      phase: this.phase, auto: this.cfg.autoAbstimmung !== false,
       restSek: Math.max(0, Math.ceil((this.phaseEnd - now) / 1000)),
       dauerSek: Math.round((this.phaseEnd - this.phaseStart) / 1000),
       decision: d ? { id: d.id, titel: d.titel, frage: d.frage, optionen: d.optionen.map((o, i) => ({ key: 'ABCD'[i], label: o.label, chance: o.chance, gewinn: o.gewinn, verlust: o.verlust })) } : null,

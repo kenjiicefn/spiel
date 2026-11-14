@@ -2,7 +2,7 @@
 
 TikTok-Live-Overlay für **@unser.land47**: Wer folgt, bekommt sofort ein Haus im Dorf, wer mitmacht (abstimmen, liken, teilen), dessen Haus wächst. Der Chat stimmt mit **A** oder **B** ab, der Präsident (KI-Stimme DiMario) kommentiert alles. **Alles ist Spielgeld, kein echtes Geld.**
 
-**Seit Version 1.3.0:** Geschenke lösen nur noch ein Dankeschön aus (keine Belohnung, kein Wert im Bild), und jede Chat-Nachricht wird auf eine Stimme geprüft. Warum: siehe `REGELN-TIKTOK.md`.
+**Seit Version 1.6.0:** Die **Staatskasse** steht als Konto in der Mitte (Einnahmen aus Likes, Follower, Teilen, Geschenken). Die **Abstimmung** läuft unten. Wer „ich will ein Militärhaus“ schreibt, bekommt ein Militärhaus (6 Stile), wer „wo ist mein Haus?“ schreibt, dem fliegt die Kamera zum Haus. Warum Geschenke nur mit festem Betrag zählen: siehe `REGELN-TIKTOK.md`.
 
 ## 1. Einmalig einrichten
 1. **Node.js LTS** installieren: https://nodejs.org (einfach „Weiter, Weiter, Fertig“).
@@ -56,7 +56,13 @@ Pause (≈75 s, Dorf + Infos) → **Ansage** einer Entscheidung → **Abstimmung
 - **Abstimmung:** Jede einzelne Chat-Nachricht wird geprüft. Es zählt „a“, „B!“, „aaa“, „1“/„2“, „Option b“, 🅰️/🅱️, ein einzelnes A oder B irgendwo im Satz („ich nehme A“, „definitiv b!!“) und das Stichwort der Option („verhandeln“). Nennt jemand beide („a oder b?“), zählt es nicht. Pro Zuschauer zählt die letzte Stimme. Stimmen während der Ansage werden vorgemerkt; außerhalb von Ansage und Abstimmung wird nichts gezählt.
 - Chat-Nachrichten werden **nicht angezeigt**, nur gezählt.
 - **Häuser (10 Stufen):** Zelt → Holzhütte (Folgen) → Kleine Hütte → … → Schloss. Das Haus wächst durch **Baupunkte fürs Mitmachen**: Abstimmen +2, Teilen +3 (höchstens alle 5 Minuten), 25 Likes +1. Schwellen in `config.json` → `haus.punkteFuerStufe`. Stufen sinken nie, die Position bleibt fest.
-- **Geschenke:** nur ein kurzes „Danke, Name!“ und ein Dankes-Satz. Kein Geld, kein Hauswachstum, keine Rangliste, kein Geschenk-Name, kein Wert. Das ist Absicht (TikTok-Regeln), bitte nicht zurückbauen.
+- **Geschenke:** „Danke, Name!“ plus ein **fester** Spielgeld-Betrag im Konto (Standard 10 €, im Panel einstellbar, 0 = aus), egal wie groß das Geschenk ist. Kein Hauswachstum, keine Rangliste, kein Geschenk-Name im Bild.
+- **Konto (Mitte):** große Staatskasse, darunter was woher kam (❤ Likes, ➕ Follower, 📣 Teilen, 🎁 Geschenke) und die letzten Buchungen. Likes werden im Kontoauszug je 50 gebündelt.
+- **Abstimmung (unten):** Frage, A/B-Balken, Zeit, Stimmenzahl und die letzten Stimmen („Lena → A“). In der Pause steht dort „Nächste Abstimmung“.
+- **Immer sichtbar:** Leiste „Folgen = dein Haus · Abstimmen = Haus ausbauen“ und die Chat-Befehle.
+- **Haus-Stile (Chat):** „ich will ein Militärhaus / einen Bauernhof / einen Dönerladen / eine Burg / ein Piratenhaus / ein Iglu“. Gilt ab Stufe 1, bleibt gespeichert, höchstens alle 15 Sekunden. Wer noch kein Haus hat, bekommt den Stil beim Einzug.
+- **„Wo ist mein Haus?“** (auch „zeig mir mein Haus“): Die Kamera fliegt 7 Sekunden zum Haus des Schreibers. Ohne Haus kommt ein Hinweis.
+- Test: `…?type=chat&u=Lena&text=ich will ein Militärhaus` oder im Panel „Haus-Stil testen“.
 - **Baustelle (Spotlight):** Bei Follow und neuer Hausstufe sieht man den Bau: altes Haus → Gerüst, Kran, Hammer, Staub → das neue Haus wächst von unten nach oben → „FERTIG!“. Gleichzeitig wird am echten Platz im Dorf gebaut. Während einer Abstimmung nur ein kleiner Hinweis; nach jeder Abstimmung meldet ein Hinweis, wie viele Häuser neu gebaut und ausgebaut wurden, und bis zu zwei davon werden in der Pause groß gezeigt.
 - **Hausbesichtigung:** In der Pause besucht die Kamera ab und zu ein Haus.
 - **Laufband** (wechselt alle 8 s) mit neutralen Infos: Spielgeld-Hinweis, Stand der Ziele, KI-Hinweis. Texte in `config.json` → `laufband`. Dazu steht unten dauerhaft „Comic-Spiel · Spielgeld, kein echtes Geld · keine Gewinne · KI-Stimme“.

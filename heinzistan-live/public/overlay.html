@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heinzistan LIVE</title>
-<script>const OVERLAY_VERSION = '1.5.0';</script>
+<script>const OVERLAY_VERSION = '1.6.0';</script>
 <link rel="stylesheet" href="overlay.css">
 </head>
 <body>
@@ -27,7 +27,6 @@
     </div>
     <div class="col right">
       <div class="box white"><span class="lbl">EINWOHNER:</span> <span id="ew">0</span></div>
-      <div class="box cream"><span class="lbl">KASSE:</span> <span id="kasse">0 €</span></div>
     </div>
   </div>
 
@@ -40,11 +39,19 @@
   </div>
   <div id="meters"></div>
 
-  <!-- Karte: Abstimmung / Ergebnis / Info -->
-  <div id="card" class="card hidden">
-    <div class="pin"></div>
-    <div id="cardHead" class="cardHead">ABSTIMMUNG</div>
-    <div id="cardBody"></div>
+  <!-- Mitte: die Staatskasse als Konto -->
+  <div id="konto" class="konto">
+    <div class="kHead"><span class="kTitle">🏦 STAATSKASSE</span><span class="kTag">SPIELGELD</span></div>
+    <div class="kBig"><span id="kasse">0 €</span></div>
+    <div class="kSrc" id="kSrc"></div>
+    <div class="kLog" id="kLog"></div>
+  </div>
+
+  <!-- Unten: Abstimmung / Ergebnis -->
+  <div id="voteBar" class="pause">
+    <div class="vHead"><span class="vTag" id="vTag">🗳 NÄCHSTE ABSTIMMUNG</span><span class="vQ" id="vQ"></span><div class="timer" id="vTm"></div></div>
+    <div class="vOpts" id="vOpts"></div>
+    <div class="vFoot" id="vFoot"></div>
   </div>
 
   <!-- Banner (Ziel, Like-Meilenstein, Game Over) -->
@@ -77,6 +84,11 @@
     </div>
   </div>
 
+  <!-- Immer sichtbar: wofür man ein Haus bekommt -->
+  <div id="rules">
+    <div class="r1"><b>➕ FOLGEN</b> = dein Haus · <b>🗳 ABSTIMMEN</b> = Haus ausbauen</div>
+    <div class="r2">💬 Schreib „ich will ein <b>Militärhaus</b>“ oder „<b>wo ist mein Haus?</b>“</div>
+  </div>
   <!-- Laufband: neutrale Infos (Spielgeld-Hinweis, Ziel-Stand, KI-Hinweis) – keine Aufrufe zu Geschenken -->
   <div id="ticker"><span class="tIcon">🎮</span><div class="tText" id="tText">Comic-Spiel · alles Spielgeld · kein echtes Geld</div></div>
   <!-- Dauerhafte Kennzeichnung -->

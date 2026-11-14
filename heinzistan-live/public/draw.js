@@ -99,28 +99,63 @@ const bushes = (w) => circ(-w, -8, 22, '#3f8f5f', 5) + circ(w, -8, 22, '#3f8f5f'
 // Stufe (0–9) → Grundform (0–5) + Zusätze
 const LEVEL_DRAW = [[0], [1], [1, 'big'], [2], [2, 'brick'], [3], [3, 'timber'], [4], [4, 'manor'], [5]];
 
-/** Haus zeichnen; (0,0) = Mitte unten. Stufen 0–9: Zelt … Schloss */
-export function house(level, seed = 1, lit = false) {
+// ---------- Haus-Stile (Chat: "ich will ein Militärhaus") ----------
+// pal = Farben von Wand und Dach; label = Schild auf dem Dach; flag = Fähnchen auf der Spitze
+const STYLE_DEF = {
+  militaer:  { pal: { wall: '#707f4a', roof: ['#434f2c', '#323c20'] }, label: 'KASERNE', flag: ['#5b6b36', '⭐'], base: 'sandsack' },
+  bauernhof: { pal: { wall: '#b8412f', roof: ['#7b4b2a', '#5d381f'] }, label: 'BAUERNHOF', flag: ['#e9c75a', '🐓'], base: 'heu' },
+  doener:    { pal: { wall: '#f6eedd', roof: ['#d63a3a', '#a82a2a'] }, label: 'DÖNER', flag: ['#d63a3a', '🥙'], band: 'markise' },
+  burg:      { pal: { wall: '#b9b4a8', roof: ['#7a6fa8', '#5d5388'] }, label: 'BURG', flag: ['#d63a3a', '🛡️'], band: 'zinnen' },
+  pirat:     { pal: { wall: '#6b4a33', roof: ['#2b2433', '#1b1622'] }, label: 'PIRATEN', flag: ['#1b1622', '☠️'], base: 'anker' },
+  eis:       { pal: { wall: '#e8f5ff', roof: ['#9fd3f2', '#74b9e0'] }, label: 'IGLU', flag: ['#74b9e0', '❄️'], band: 'schnee', base: 'schneemann' },
+};
+// halbe Breite, Oberkante der Wand, Dachspitze je Grundform
+const DIMS = { 1: [70, -90, -160], 2: [90, -130, -222], 3: [100, -220, -322], 4: [160, -170, -310], 5: [220, -300, -470] };
+
+function decorate(style, base, scale = 1) {
+  const D = STYLE_DEF[style];
+  const [w0, top0, apex0] = DIMS[base] || DIMS[2];
+  const w = w0 * scale, top = top0 * scale, apex = apex0 * scale;
+  let s = '';
+  if (D.band === 'zinnen') for (let x = -w; x < w - 10; x += 36) s += `<rect x="${x + 2}" y="${top - 18}" width="22" height="20" fill="#b9b4a8" stroke="${INK}" stroke-width="4"/>`;
+  if (D.band === 'markise') for (let i = 0, x = -w - 6; x < w + 6; i++, x += (2 * w + 12) / 8) s += `<path d="M${x} ${top + 4} h${(2 * w + 12) / 8} v26 q-${(2 * w + 12) / 16} 12 -${(2 * w + 12) / 8} 0z" fill="${i % 2 ? '#fff' : '#d63a3a'}" stroke="${INK}" stroke-width="4"/>`;
+  if (D.band === 'schnee') s += `<ellipse cx="0" cy="${top - 6}" rx="${w + 12}" ry="16" fill="#fff" stroke="${INK}" stroke-width="4"/><ellipse cx="${-w * .4}" cy="${top + 8}" rx="14" ry="10" fill="#fff"/><ellipse cx="${w * .5}" cy="${top + 10}" rx="18" ry="11" fill="#fff"/>`;
+  if (D.base === 'sandsack') for (const sx of [-1, 1]) for (let k = 0; k < 2; k++) s += `<ellipse cx="${sx * (w + 22 - k * 16)}" cy="${-12 - k * 18}" rx="22" ry="12" fill="#d9c58a" stroke="${INK}" stroke-width="4"/>`;
+  if (D.base === 'heu') s += `<circle cx="${-w - 28}" cy="-26" r="26" fill="#e9c75a" stroke="${INK}" stroke-width="5"/><path d="M${-w - 46} -26 h36 M${-w - 28} -44 v36" stroke="#a8862a" stroke-width="3"/><text x="${w + 26}" y="-4" font-size="46" text-anchor="middle">🐄</text>`;
+  if (D.base === 'anker') s += `<text x="${w + 24}" y="-6" font-size="46" text-anchor="middle">⚓</text><text x="${-w - 24}" y="-6" font-size="40" text-anchor="middle">💣</text>`;
+  if (D.base === 'schneemann') s += `<text x="${w + 26}" y="-4" font-size="52" text-anchor="middle">⛄</text>`;
+  // Schild auf dem Dach
+  const sy = top - (top - apex) * 0.38, sw = Math.max(54, Math.min(w * 1.25, 150)), fs = D.label.length > 7 ? 15 : 18;
+  s += `<rect x="${-sw / 2}" y="${sy - 14}" width="${sw}" height="26" rx="7" fill="#fff" stroke="${INK}" stroke-width="4"/><text x="0" y="${sy + 5}" font-family="var(--fH)" font-size="${fs}" fill="${INK}" text-anchor="middle">${D.label}</text>`;
+  // Fähnchen auf der Spitze
+  s += `<path d="M0 ${apex} v-56" stroke="${INK}" stroke-width="5"/><path d="M0 ${apex - 56} h46 l-12 15 l12 15 h-46z" fill="${D.flag[0]}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><text x="20" y="${apex - 36}" font-size="20" text-anchor="middle">${D.flag[1]}</text>`;
+  return s;
+}
+
+/** Haus zeichnen; (0,0) = Mitte unten. Stufen 0–9: Zelt … Schloss. style: z. B. 'militaer' (nur ab Stufe 1) */
+export function house(level, seed = 1, lit = false, style = 'standard') {
   const [base, extra] = LEVEL_DRAW[Math.max(0, Math.min(9, level))];
-  let s = houseBase(base, seed, lit, extra);
-  if (extra === 'big') s = `<g transform="scale(1.25)">${s}</g>` + circ(-110, -8, 16, '#3f8f5f', 4) + `<path d="M60 0 v-30 M80 0 v-30 M100 0 v-30 M50 -20 h60" stroke="#8c5428" stroke-width="5"/>`;
+  const sd = base >= 1 ? STYLE_DEF[style] : null;
+  let s = houseBase(base, seed, lit, extra, sd?.pal);
+  if (extra === 'big') s = `<g transform="scale(1.25)">${s}</g>` + (sd ? decorate(style, base, 1.25) : '') + circ(-110, -8, 16, '#3f8f5f', 4) + `<path d="M60 0 v-30 M80 0 v-30 M100 0 v-30 M50 -20 h60" stroke="#8c5428" stroke-width="5"/>`;
+  else if (sd) s += decorate(style, base);
   if (extra === 'manor') s = g(rect(-60, -130, 120, 130, '#fbf3e2', 4, 6, '#6b4a33') + `<path d="M-72 -124 L0 -180 L72 -124Z" fill="#7a6fa8" stroke="${INK}" stroke-width="6"/>` + win(-30, -100, 60, 50, lit), 'translate(-215,0) scale(.8)') +
     g(rect(-60, -130, 120, 130, '#fbf3e2', 4, 6, '#6b4a33') + `<path d="M-72 -124 L0 -180 L72 -124Z" fill="#7a6fa8" stroke="${INK}" stroke-width="6"/>` + win(-30, -100, 60, 50, lit), 'translate(215,0) scale(.8)') + s +
     circ(-120, -175, 10, '#ffd23f', 4) + circ(120, -175, 10, '#ffd23f', 4);
   return s;
 }
 
-function houseBase(level, seed, lit, extra) {
-  const [c1, c2] = ROOFS[seed % ROOFS.length];
-  const wall = extra === 'brick' ? '#c8644a' : WALLS[(seed >> 3) % WALLS.length];
+function houseBase(level, seed, lit, extra, pal = null) {
+  const [c1, c2] = pal?.roof || ROOFS[seed % ROOFS.length];
+  const wall = pal?.wall || (extra === 'brick' ? '#c8644a' : WALLS[(seed >> 3) % WALLS.length]);
   let s = `<ellipse cx="0" cy="4" rx="${[60, 80, 110, 130, 170, 230][level]}" ry="14" fill="#000" opacity=".25"/>`;
   switch (level) {
     case 0: // Zelt
       s += `<path d="M-70 0 L0 -110 L70 0Z" fill="${c1}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M0 -110 L-14 0 L14 0Z" fill="${c2}" stroke="${INK}" stroke-width="4"/><path d="M0 -110 L0 -130" stroke="${INK}" stroke-width="5"/><path d="M0 -130 l22 7 l-22 7z" fill="#fff" stroke="${INK}" stroke-width="3"/>`;
       break;
     case 1: // Hütte
-      s += rect(-70, -90, 140, 90, '#b8763e', 4, 6) + [-60, -36, -12].map(y => `<path d="M-70 ${y} H70" stroke="#8c5428" stroke-width="4"/>`).join('');
-      s += `<path d="M-92 -84 L0 -160 L92 -84Z" fill="#8c6a3a" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M-80 -92 L0 -150" stroke="#e9cf8a" stroke-width="6" opacity=".6"/>`;
+      s += rect(-70, -90, 140, 90, pal?.wall || '#b8763e', 4, 6) + [-60, -36, -12].map(y => `<path d="M-70 ${y} H70" stroke="#8c5428" stroke-width="4"/>`).join('');
+      s += `<path d="M-92 -84 L0 -160 L92 -84Z" fill="${pal?.roof?.[0] || '#8c6a3a'}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M-80 -92 L0 -150" stroke="#e9cf8a" stroke-width="6" opacity=".6"/>`;
       s += door(-30, 34, 60, '#6b3f1f') + win(14, -70, 38, 34, lit);
       break;
     case 2: // Haus

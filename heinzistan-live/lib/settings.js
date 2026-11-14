@@ -20,7 +20,7 @@ export function defaultSettings(cfg) {
       dankAbklingSek: cfg.geschenk?.dankAbklingSek ?? 15,
       grosserDank: false,      // großes Banner statt kleinem Hinweis
       nameZeigen: false,       // Name des Geschenks beim Dank zeigen
-      bonusSpielgeld: 0,       // fester Spielgeld-Bonus je Dank (0 = aus), unabhängig vom Wert
+      bonusSpielgeld: cfg.geschenk?.bonusSpielgeld ?? 0, // fester Spielgeld-Betrag je Geschenk im Konto (0 = aus), unabhängig vom Wert
       baupunkte: 0,            // Baupunkte fürs Haus je Dank (0 = aus)
       hinweisAlleMin: 0,       // Geschenk-Hinweis alle X Minuten (0 = aus, mindestens 3)
       hinweisText: 'Danke fürs Unterstützen!',

@@ -65,6 +65,7 @@ function applySettings(input, save = false) {
 }
 try { if (!args.includes('--fresh') && fs.existsSync(SETTINGS_FILE)) applySettings(JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8'))); } catch (e) { console.error('⚠ settings.json unlesbar – Standardwerte:', e.message); }
 
+const recentVotes = []; // letzte Stimmen fürs Overlay ("Lena → A")
 const stats = { start: Date.now(), events: {}, lastChat: null, lastEvent: null, viewers: 0, chatVotes: 0, chatChecked: 0, saidLines: 0 };
 const bump = t => { stats.events[t] = (stats.events[t] || 0) + 1; stats.lastEvent = { t: Date.now(), type: t }; };
 let source = { state: 'aus', stateText: '' };
@@ -81,7 +82,7 @@ const broadcast = msg => { const s = JSON.stringify(msg); for (const ws of wss.c
 
 function snapshot(now = Date.now()) {
   return {
-    type: 'state', version: VERSION, mode: MODE, now, lautstaerke: settings.sprache.lautstaerke,
+    type: 'state', version: VERSION, mode: MODE, now, lautstaerke: settings.sprache.lautstaerke, letzteStimmen: recentVotes,
     conn: { state: source.state, text: source.stateText, user: TIKTOK_USER },
     game: game.snapshot(), show: show.snapshot(now),
     houses: game.houses(), tents: game.tents(),
@@ -103,7 +104,7 @@ function handleFx(fx) {
     if (f.type === 'say') {
       if (f.clear) speech.clearBelow(85);
       speech.request(f.cat, { name: f.name });
-    } else visual.push(f);
+    } else { if (f.type === 'phase' && f.phase === 'abstimmung') recentVotes.length = 0; visual.push(f); }
   }
   if (visual.length) { broadcast({ type: 'fx', fx: visual }); stateSoon(); }
 }
@@ -123,7 +124,9 @@ function onEvent(type, e) {
       const isVote = show.chat(u?.id, e.text);
       if (isVote) stats.chatVotes++;
       stats.lastChat = { user: u?.name, text: String(e.text).slice(0, 80), t: Date.now(), stimme: isVote };
+      if (isVote && show.votes.active) { recentVotes.push({ name: u?.name || '?', key: 'ABCD'[show.votes.lastVote?.idx ?? 0] }); if (recentVotes.length > 4) recentVotes.shift(); }
       handleFx(game.seen(u, 'chat'));
+      handleFx(game.chatWish(u, e.text)); // "wo ist mein Haus?" / "ich will ein Militärhaus"
       if (!isVote) {
         const t = cleanText(e.text);
         const hit = KEYWORDS.find(([k]) => k && (` ${t} `).includes(` ${k} `));
@@ -221,6 +224,8 @@ app.post('/api/panel/action', (req, res) => {
       if (t === 'votes') { const f = ['a', 'B', 'ich nehme a', 'b!!']; for (let i = 0; i < 40; i++) onEvent('chat', { user: tester('Wähler' + i), text: f[i % f.length] }); }
       else if (t === 'follow') onEvent('follow', { user: tester('Test' + (now % 1000)) });
       else if (t === 'gift') onEvent('gift', { user: tester('Test' + (now % 1000)), name: 'Rose' });
+      else if (t === 'stil') { const who = tester('Testperson'); onEvent('follow', { user: who }); const k = ['militärhaus', 'bauernhof', 'dönerladen', 'ritterburg', 'piratenhaus', 'iglu'][now % 6]; onEvent('chat', { user: who, text: 'ich will ein ' + k }); }
+      else if (t === 'wo') onEvent('chat', { user: tester('Testperson'), text: 'wo ist mein haus?' });
       else if (t === 'like') onEvent('like', { user: tester('Testperson'), count: 100 });
       else return res.status(400).json({ ok: false });
       break;
