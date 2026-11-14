@@ -11,6 +11,10 @@ Fertig zum Benutzen: `Soundquelle-Windows.zip` entpacken, `LIESMICH.txt` lesen.
 - TikTok Live Studio wählt dann `CABLE Output` als Mikrofon.
 - Die Bedienung ist eine kleine lokale Webseite (`http://localhost:3010`), das Programm öffnet sie selbst.
 
+## Stumm und „bin noch da“
+
+`Stumm` blendet den Mix weich aus (kein Knacken). Solange stumm, wird alle `KeepAliveSeconds` (Standard 1200 = 20 Minuten) für `PulseSeconds` (Standard 3) entstummt; optional kommt dabei ein sehr leiser 1-kHz-Ton (ca. −48 dBFS) dazu, falls sonst nichts spielt. API: `POST /api/mute` (`{"value":true}` oder leer = umschalten), `POST /api/keepalive`. Das Stream-Deck-Plugin nutzt genau diese Schnittstelle.
+
 ## Entwickeln
 
 ```bash
@@ -19,6 +23,6 @@ dotnet bin/Release/net8.0/Soundquelle.dll --demo      # Oberfläche mit Beispiel
 dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 ```
 
-Optionen: `--port=3010`, `--no-browser`, `--demo`.
+Optionen: `--port=3010`, `--no-browser`, `--demo`, `--selftest` (prüft Stumm-Blende und Signalton ohne Audiogerät).
 
 Aufbau: `AppLoopbackCapture.cs` (Tonabgriff pro Programm), `MixEngine.cs` (Mischen und Ausgabe), `Service.cs` (Logik), `Program.cs` (lokaler Webserver, nur von `localhost`, Schreibzugriffe nur mit Header), `wwwroot/index.html` (Oberfläche).

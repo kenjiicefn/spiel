@@ -42,8 +42,8 @@ test("reset keeps connection, clears counters", () => {
   assert.equal(s.snapshot.conn, "connected"); assert.equal(s.snapshot.diamonds, 0); assert.equal(s.snapshot.followers, 0); assert.equal(s.snapshot.peakViewers, 0);
 });
 test("config normalize", () => {
-  assert.deepEqual(normalize({ username: " @max ", perDiamond: "0,01", currency: "$" }), { username: "max", perDiamond: 0.01, currency: "$" });
-  assert.deepEqual(normalize({}), { username: "", perDiamond: 0.005, currency: "€" });
+  assert.deepEqual(normalize({ username: " @max ", perDiamond: "0,01", currency: "$" }), { username: "max", perDiamond: 0.01, currency: "$", soundPort: 3010 });
+  assert.deepEqual(normalize({}), { username: "", perDiamond: 0.005, currency: "€", soundPort: 3010 });
   assert.equal(normalize({ perDiamond: "abc" }).perDiamond, 0.005);
   assert.equal(normalize({ signApiKey: " k " }).signApiKey, "k");
 });
@@ -57,4 +57,10 @@ test("current viewers: uses 'total', never the all-time 'totalUser'", () => {
   assert.equal(currentViewers({ total: 0, totalUser: "99999" }), 0);
   assert.equal(currentViewers({ totalUser: "99999", popularity: "5000" }), null);
   assert.equal(currentViewers(undefined), null);
+});
+
+test("sound port setting", () => {
+  assert.equal(normalize({ soundPort: "3015" }).soundPort, 3015);
+  assert.equal(normalize({ soundPort: "abc" }).soundPort, 3010);
+  assert.equal(normalize({ soundPort: 80 }).soundPort, 3010);
 });

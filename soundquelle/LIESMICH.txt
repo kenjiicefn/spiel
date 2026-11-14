@@ -18,6 +18,16 @@ BENUTZEN
 5. In TikTok Live Studio bei den Audio-Einstellungen als Mikrofon/Audioquelle
    "CABLE Output (VB-Audio Virtual Cable)" waehlen.
 
+STUMM UND "BIN NOCH DA"
+- Knopf "Stumm" (oben im Browser-Fenster, oder die Stumm-Taste am Stream Deck Plugin):
+  Es geht nichts mehr an TikTok Live Studio. Du hoerst deine Programme weiter.
+- Solange es stumm ist, wird standardmaessig alle 20 Minuten fuer 3 Sekunden kurz
+  entstummt, damit TikTok den Live nicht wegen Inaktivitaet beendet.
+  Abstand, Dauer und ein optionales sehr leises Signal (falls sonst nichts spielt)
+  stellst du im Browser-Fenster unter "4 - Stumm" ein.
+- Wirkt nur auf das, was durch die Soundquelle laeuft. Waehle in TikTok Live Studio
+  deshalb nur "CABLE Output" als Mikrofon/Audioquelle, kein zusaetzliches Mikrofon.
+
 DU HOERST WEITERHIN ALLES NORMAL
 Die Programme laufen unveraendert ueber deine Lautsprecher/Kopfhoerer weiter.
 Die Soundquelle bekommt nur eine KOPIE ihres Tons.

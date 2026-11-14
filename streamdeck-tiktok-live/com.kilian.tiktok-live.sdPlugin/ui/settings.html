@@ -21,12 +21,16 @@
   <sdpi-item label="Euler API-Key">
     <sdpi-password setting="signApiKey" global placeholder="optional"></sdpi-password>
   </sdpi-item>
+  <sdpi-item label="Soundquelle-Port">
+    <sdpi-textfield setting="soundPort" global placeholder="3010" pattern="[0-9]{4,5}"></sdpi-textfield>
+  </sdpi-item>
   <sdpi-details open>
     <summary>Hinweise</summary>
     <p><b>Mehrere Accounts:</b> Trage bei „Account dieser Taste“ den TikTok-Namen ein, den genau diese Taste anzeigen soll (ohne @). Bleibt das Feld leer, gilt der Standard-Name. So kannst du z. B. eine Reihe Tasten für Account A und eine zweite Reihe für Account B belegen.</p>
     <p>Standard-Name, Wert / Diamant, Währung und API-Key gelten für alle Tasten. Das Plugin verbindet sich automatisch, sobald ein Account live geht.</p>
     <p><b>Einnahmen</b> sind eine Schätzung: Diamanten × Wert pro Diamant. TikTok zahlt je nach Land und Abzügen unterschiedlich, passe den Wert an deine Abrechnung an (Standard 0,005).</p>
     <p>Die Daten kommen über die inoffizielle Live-Schnittstelle. Der Euler API-Key ist optional und macht die Verbindung stabiler.</p>
+    <p><b>Stumm-Taste:</b> schaltet in der Soundquelle (Programm auf deinem PC) den Ton für TikTok Live Studio stumm und wieder an. Solange es stumm ist, wird alle 20 Minuten kurz entstummt, damit der Live nicht wegen Inaktivität endet. Die Soundquelle muss laufen.</p>
     <p>Taste drücken: Anzeige umschalten (bei Verbindungsproblem: neu verbinden). „Live-Dauer“-Taste 1 s halten: alle Zähler zurücksetzen.</p>
   </sdpi-details>
 </body>

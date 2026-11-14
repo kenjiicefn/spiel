@@ -958,7 +958,7 @@ const _parse = (_Err) => (schema, value, _ctx, _params) => {
     }
     return result.value;
 };
-const parse = /* @__PURE__*/ _parse($ZodRealError);
+const parse$1 = /* @__PURE__*/ _parse($ZodRealError);
 const _parseAsync = (_Err) => async (schema, value, _ctx, params) => {
     const ctx = _ctx ? Object.assign(_ctx, { async: true }) : { async: true };
     let result = schema._zod.run({ value, issues: [] }, ctx);
@@ -1606,7 +1606,7 @@ const ZodMiniType = /*@__PURE__*/ $constructor("ZodMiniType", (inst, def) => {
         throw new Error("Uninitialized schema in ZodMiniType.");
     $ZodType.init(inst, def);
     inst.def = def;
-    inst.parse = (data, params) => parse(inst, data, params, { callee: inst.parse });
+    inst.parse = (data, params) => parse$1(inst, data, params, { callee: inst.parse });
     inst.safeParse = (data, params) => safeParse(inst, data, params);
     inst.parseAsync = async (data, params) => parseAsync(inst, data, params, { callee: inst.parseAsync });
     inst.safeParseAsync = async (data, params) => safeParseAsync(inst, data, params);
@@ -9552,17 +9552,19 @@ function currentViewers(d) {
     return null;
 }
 
-const DEFAULTS = { username: "", perDiamond: 0.005, currency: "€" };
+const DEFAULTS = { username: "", perDiamond: 0.005, currency: "€", soundPort: 3010 };
 function normalize(raw) {
     const r = raw || {};
     const user = String(r.username ?? "").trim().replace(/^@+/, "");
     const rate = Number(String(r.perDiamond ?? "").replace(",", "."));
     const cur = String(r.currency ?? "").trim().slice(0, 4);
     const key = String(r.signApiKey ?? "").trim();
+    const port = Math.round(Number(r.soundPort));
     return {
         username: user,
         perDiamond: Number.isFinite(rate) && rate >= 0 && String(r.perDiamond ?? "") !== "" ? rate : DEFAULTS.perDiamond,
         currency: cur || DEFAULTS.currency,
+        soundPort: Number.isFinite(port) && port >= 1024 && port <= 65535 ? port : DEFAULTS.soundPort,
         ...(key ? { signApiKey: key } : {}),
     };
 }
@@ -98673,9 +98675,126 @@ let SessionFace = (() => {
     return _classThis;
 })();
 
+let lastGood = null;
+let misses = 0;
+async function call(port, path, post) {
+    try {
+        const r = await fetch(`http://127.0.0.1:${port}${path}`, {
+            method: post ? "POST" : "GET",
+            headers: post ? { "X-Soundquelle": "1", "Content-Type": "application/json" } : undefined,
+            body: post ? "{}" : undefined,
+            signal: AbortSignal.timeout(800),
+        });
+        if (!r.ok)
+            return null;
+        return await r.json();
+    }
+    catch {
+        return null;
+    }
+}
+function parse(j) {
+    if (!j || typeof j.cableFound !== "boolean" || typeof j.muted !== "boolean")
+        return null; // nicht die Soundquelle
+    return { running: !!j.running, muted: j.muted, pulsing: !!j.pulsing, nextPulseSec: typeof j.nextPulseSec === "number" ? j.nextPulseSec : null };
+}
+/** Zustand lesen. Findet die Soundquelle auch, wenn sie einen der naechsten Ports genommen hat (3010..3019). */
+async function getState(basePort) {
+    const first = lastGood ?? basePort;
+    let s = parse(await call(first, "/api/state", false));
+    if (s) {
+        lastGood = first;
+        misses = 0;
+        return s;
+    }
+    lastGood = null;
+    if (misses++ % 10 === 0) { // nur gelegentlich alle Ports absuchen
+        for (let p = basePort; p < basePort + 10; p++) {
+            if (p === first)
+                continue;
+            s = parse(await call(p, "/api/state", false));
+            if (s) {
+                lastGood = p;
+                misses = 0;
+                return s;
+            }
+        }
+    }
+    return null;
+}
+/** Stumm umschalten. Gibt den neuen Zustand zurueck (null = Soundquelle nicht erreichbar). */
+async function toggleMute(basePort) {
+    const port = lastGood ?? basePort;
+    const j = await call(port, "/api/mute", true);
+    if (!j || j.ok !== true)
+        return null;
+    return getState(basePort);
+}
+
+const mmss = (n) => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+/** Taste: Ton der Soundquelle (= Audioquelle in TikTok Live Studio) stumm / an, mit Countdown zum naechsten Aktivitaets-Puls. */
+let MuteAction = (() => {
+    let _classDecorators = [action({ UUID: "com.kilian.tiktok-live.mute" })];
+    let _classDescriptor;
+    let _classExtraInitializers = [];
+    let _classThis;
+    let _classSuper = SingletonAction;
+    (class extends _classSuper {
+        static { _classThis = this; }
+        static {
+            const _metadata = typeof Symbol === "function" && Symbol.metadata ? Object.create(_classSuper[Symbol.metadata] ?? null) : void 0;
+            __esDecorate(null, _classDescriptor = { value: _classThis }, _classDecorators, { kind: "class", name: _classThis.name, metadata: _metadata }, null, _classExtraInitializers);
+            _classThis = _classDescriptor.value;
+            if (_metadata) Object.defineProperty(_classThis, Symbol.metadata, { enumerable: true, configurable: true, writable: true, value: _metadata });
+            __runInitializers(_classThis, _classExtraInitializers);
+        }
+        state = null;
+        face() {
+            const s = this.state;
+            if (!s)
+                return { label: "SOUNDQUELLE", value: "–", sub: "nicht gestartet", dim: true, dot: "#ffc83d", color: "#8a8f9c" };
+            const dot = s.running ? "#2ee66b" : "#ffc83d";
+            if (!s.muted)
+                return { label: "TON", value: "AN", sub: s.running ? "Taste = stumm" : "Quelle aus", color: "#2ee66b", dot };
+            const sub = s.pulsing ? "kurz an …" : s.nextPulseSec != null ? "Puls in " + mmss(s.nextPulseSec) : "Puls aus";
+            return { label: "TON", value: "STUMM", sub, color: "#ffc83d", dot };
+        }
+        refresh() { for (const a of this.actions)
+            if (a.isKey())
+                void a.setImage(faceUri(this.face())); }
+        /** Zustand holen und Tasten neu zeichnen (nur wenn die Taste sichtbar ist). */
+        async poll() {
+            let visible = false;
+            for (const _ of this.actions) {
+                visible = true;
+                break;
+            }
+            if (!visible)
+                return;
+            this.state = await getState(runtime.config.soundPort);
+            this.refresh();
+        }
+        async onWillAppear(_ev) { this.refresh(); await this.poll(); }
+        async onKeyDown(ev) {
+            const s = await toggleMute(runtime.config.soundPort);
+            if (!s) {
+                this.state = null;
+                this.refresh();
+                await ev.action.showAlert();
+                return;
+            }
+            this.state = s;
+            this.refresh();
+        }
+    });
+    return _classThis;
+})();
+
 const all = [new ViewersFace(), new EarningsFace(), new LikesFace(), new FollowersFace(), new GiftsFace(), new SessionFace()];
+const mute = new MuteAction();
 for (const a of all)
     streamDeck.actions.registerAction(a);
+streamDeck.actions.registerAction(mute);
 // Tasten hoechstens einmal pro Sekunde neu zeichnen (TikTok-Likes koennen im Sekundentakt sehr oft kommen)
 let pending = false;
 const repaint = () => { pending = false; for (const a of all)
@@ -98685,6 +98804,7 @@ runtime.onAnyChange(() => { if (!pending) {
     setTimeout(repaint, 500);
 } });
 setInterval(repaint, 5000); // Live-Dauer weiterlaufen lassen
+setInterval(() => void mute.poll(), 1000); // Stumm-Taste: Zustand der Soundquelle abfragen (lokal, billig)
 streamDeck.settings.onDidReceiveGlobalSettings(ev => runtime.apply(ev.settings));
 await streamDeck.connect();
 runtime.apply((await streamDeck.settings.getGlobalSettings()));

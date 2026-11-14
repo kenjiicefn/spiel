@@ -9,9 +9,10 @@ const glyph = {
   likes: (c) => `<path d="M32 50C10 35 12 16 24 15C28 15 31 18 32 21C33 18 36 15 40 15C52 16 54 35 32 50Z" fill="${c}"/>`,
   followers: (c) => `<circle cx="26" cy="22" r="9" fill="${c}"/><path d="M8 50C8 36 44 36 44 50Z" fill="${c}"/><path d="M50 20V40M40 30H60" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
   gifts: (c) => `<rect x="10" y="26" width="44" height="26" rx="3" fill="${c}"/><rect x="8" y="18" width="48" height="10" rx="3" fill="${c}"/><path d="M32 18V52" stroke="#0a0a0f" stroke-width="5"/><path d="M32 18C24 6 14 12 20 18ZM32 18C40 6 50 12 44 18Z" fill="none" stroke="${c}" stroke-width="4"/>`,
+  mute: (c) => `<path d="M10 25H20L34 14V50L20 39H10Z" fill="${c}"/><path d="M42 24L56 40M56 24L42 40" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
   session: (c) => `<circle cx="32" cy="34" r="20" fill="none" stroke="${c}" stroke-width="5"/><path d="M32 22V34L41 40M26 8H38" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
 };
-const colors = { viewers: "#25f4ee", earnings: "#2ee66b", likes: "#ff2d6f", followers: "#ffc83d", gifts: "#b46bff", session: "#8ab4ff" };
+const colors = { viewers: "#25f4ee", earnings: "#2ee66b", likes: "#ff2d6f", followers: "#ffc83d", gifts: "#b46bff", session: "#8ab4ff", mute: "#ffc83d" };
 const svg = (inner, size, bg) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">${bg ? `<rect width="64" height="64" rx="10" fill="#0a0a0f"/>` : ""}${inner}</svg>`;
 
 (async () => {
