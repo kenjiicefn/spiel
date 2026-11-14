@@ -12,6 +12,7 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Contains("--selftest")) return SelfTest.Run();
         Platform.Demo = args.Contains("--demo") || !OperatingSystem.IsWindows();
         bool noBrowser = args.Contains("--no-browser");
         int port = 3010;
@@ -77,6 +78,8 @@ internal static class Program
                     case "/api/stop": svc.Stop(); break;
                     case "/api/device": err = svc.SetDevice(S("name") ?? ""); break;
                     case "/api/master": svc.SetMaster(I("value") ?? 100); break;
+                    case "/api/mute": svc.SetMuted(B("value")); break;
+                    case "/api/keepalive": svc.SetKeepAlive(B("enabled"), I("intervalSec"), I("pulseSec"), B("tone")); break;
                     case "/api/autostart": svc.SetAutoStart(B("value") ?? false); break;
                     case "/api/app": svc.SetApp(S("exe") ?? "", B("enabled"), I("volume")); break;
                     case "/api/add": svc.AddApp(S("exe") ?? ""); break;

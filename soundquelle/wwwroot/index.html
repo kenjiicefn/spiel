@@ -21,6 +21,11 @@
   #toggle { padding:11px 22px; font-weight:700; border:0; background:var(--accent); color:#06222a; }
   #toggle.on { background:var(--bad); color:#fff; }
   .pill { padding:4px 11px; border-radius:99px; font-size:13px; font-weight:600; background:var(--line); color:var(--dim); }
+  #mute { padding:11px 18px; font-weight:700; border:2px solid var(--line); }
+  #mute.on { background:var(--warn); border-color:var(--warn); color:#1b1400; }
+  .pill.mut { background:color-mix(in srgb, var(--warn) 25%, transparent); color:var(--warn); }
+  .num { width:78px !important; text-align:center; }
+  .kline { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; color:var(--text); }
   .pill.on { background:color-mix(in srgb, var(--ok) 22%, transparent); color:var(--ok); }
   .hint { font-size:13.5px; margin-top:8px; color:var(--dim); }
   .hint.ok { color:var(--ok); } .hint.bad { color:var(--bad); }
@@ -50,6 +55,7 @@
   <header>
     <h1>Soundquelle <small>Töne einzelner Programme als eigene Audioquelle für TikTok Live Studio</small></h1>
     <span class="pill" id="pill">angehalten</span>
+    <button id="mute" title="Ton der Soundquelle stumm schalten">Stumm</button>
     <button id="toggle">Starten</button>
   </header>
 
@@ -74,6 +80,15 @@
     <div class="line"><span>Gesamtlautstärke</span><input type="range" id="master" min="0" max="150"><span class="pct" id="masterPct" style="text-align:right;color:var(--dim)"></span></div>
     <div class="line"><span>Pegel der Soundquelle</span><div class="meter"><i id="meter"></i></div><span></span></div>
     <label style="display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--dim)"><input type="checkbox" id="auto"> Beim Öffnen automatisch starten</label>
+  </section>
+
+  <section class="card">
+    <h2>4 · Stumm &amp; „bin noch da“</h2>
+    <div class="kline"><b id="muteState">Ton ist an</b><span id="muteInfo" style="color:var(--dim)"></span></div>
+    <label class="kline" style="flex-wrap:nowrap"><input type="checkbox" id="kaOn"><span>Beim Stummschalten regelmäßig kurz entstummen, damit TikTok nicht wegen Inaktivität beendet</span></label>
+    <div class="kline">Alle <input type="text" class="num" id="kaMin" inputmode="numeric"> Minuten für <input type="text" class="num" id="kaSec" inputmode="numeric"> Sekunden</div>
+    <label class="kline" style="flex-wrap:nowrap"><input type="checkbox" id="kaTone"><span>Währenddessen zusätzlich ein sehr leises Signal mitsenden (falls sonst nichts spielt)</span></label>
+    <div class="hint">„Stumm“ schaltet nur das, was durch die Soundquelle läuft. Du hörst deine Programme weiter. Ein Mikrofon, das du in TikTok Live Studio zusätzlich ausgewählt hast, bleibt davon unberührt: wähle dort nur „CABLE Output“.</div>
   </section>
 
   <section class="card">
@@ -142,8 +157,18 @@ function render(s) {
   // Gesamt
   const m = $('master'); if (!dragging.has('#master')) { m.value = s.master; $('masterPct').textContent = s.master + ' %'; }
   const au = $('auto'); if (document.activeElement !== au) au.checked = s.autoStart;
+  $('mute').textContent = s.muted ? 'Ton wieder an' : 'Stumm'; $('mute').classList.toggle('on', s.muted);
+  if (s.muted) { $('pill').textContent = s.running ? 'läuft · STUMM' : 'angehalten · STUMM'; $('pill').classList.remove('on'); $('pill').classList.add('mut'); } else $('pill').classList.remove('mut');
+  $('muteState').textContent = s.muted ? (s.pulsing ? 'Stumm, gerade kurz entstummt …' : 'Ton ist stumm') : 'Ton ist an';
+  $('muteInfo').textContent = !s.muted ? '' : s.pulsing ? '' : (s.nextPulseSec != null ? 'Nächstes kurzes Entstummen in ' + mmss(s.nextPulseSec) : 'Automatisches Entstummen ist aus');
+  const k = s.keepAlive; const ae = document.activeElement;
+  if (ae !== $('kaOn')) $('kaOn').checked = k.enabled;
+  if (ae !== $('kaTone')) $('kaTone').checked = k.tone;
+  if (ae !== $('kaMin')) $('kaMin').value = Math.max(1, Math.round(k.intervalSec / 60));
+  if (ae !== $('kaSec')) $('kaSec').value = k.pulseSec;
   $('meter').style.width = Math.min(100, Math.round(s.peak * 100)) + '%';
 }
+const mmss = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
 const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 $('toggle').onclick = () => act(S && S.running ? '/api/stop' : '/api/start');
@@ -152,6 +177,11 @@ const m = $('master');
 m.oninput = () => { $('masterPct').textContent = m.value + ' %'; };
 m.onchange = () => act('/api/master', { value: +m.value });
 m.onpointerdown = () => dragging.add('#master'); m.onpointerup = m.onpointercancel = () => setTimeout(() => dragging.delete('#master'), 600);
+$('mute').onclick = () => act('/api/mute', {});
+$('kaOn').onchange = e => act('/api/keepalive', { enabled: e.target.checked });
+$('kaTone').onchange = e => act('/api/keepalive', { tone: e.target.checked });
+$('kaMin').onchange = e => { const v = Math.max(1, Math.min(120, parseInt(e.target.value, 10) || 20)); act('/api/keepalive', { intervalSec: v * 60 }); };
+$('kaSec').onchange = e => { const v = Math.max(1, Math.min(30, parseInt(e.target.value, 10) || 3)); act('/api/keepalive', { pulseSec: v }); };
 $('auto').onchange = e => act('/api/autostart', { value: e.target.checked });
 const add = () => { const v = $('addExe').value.trim(); if (v) { $('addExe').value = ''; act('/api/add', { exe: v }); } };
 $('addBtn').onclick = add; $('addExe').onkeydown = e => { if (e.key === 'Enter') add(); };

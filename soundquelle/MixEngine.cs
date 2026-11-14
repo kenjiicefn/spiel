@@ -22,6 +22,10 @@ internal sealed class MixEngine : IMixEngine
     private WasapiOut? _out;
     private MixingSampleProvider? _mixer;
     private VolumeSampleProvider? _master;
+    private GateProvider? _gate;
+    private MixingSampleProvider? _final;
+    private SignalGenerator? _tone;
+    private bool _muted;
     private int _rate = 48000;
     private readonly Dictionary<int, Source> _sources = new();
     private readonly Dictionary<string, DateTime> _retryAt = new();
@@ -31,6 +35,20 @@ internal sealed class MixEngine : IMixEngine
     public bool Running => _out != null;
     public float MasterVolume { set { if (_master != null) _master.Volume = value; } }
 
+    /// <summary>Stumm: nichts geht mehr in die Soundquelle (die Programme selbst bleiben fuer dich hoerbar).</summary>
+    public bool Muted { set { _muted = value; if (_gate != null) _gate.Open = !value; } }
+
+    /// <summary>Sehr leiser Signalton (ca. -48 dBFS) direkt am Ausgang, auch wenn stumm. Haelt die Quelle "aktiv", falls sonst nichts spielt.</summary>
+    public bool Tone
+    {
+        set
+        {
+            if (_final == null) return;
+            if (value && _tone == null) { _tone = new SignalGenerator(_rate, 2) { Frequency = 1000, Gain = 0.004, Type = SignalGeneratorType.Sin }; _final.AddMixerInput(_tone); }
+            else if (!value && _tone != null) { _final.RemoveMixerInput(_tone); _tone = null; }
+        }
+    }
+
     public void Start(string deviceId, float masterVolume)
     {
         Stop();
@@ -39,7 +57,10 @@ internal sealed class MixEngine : IMixEngine
         _rate = device.AudioClient.MixFormat.SampleRate;
         _mixer = new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(_rate, 2)) { ReadFully = true };
         _master = new VolumeSampleProvider(_mixer) { Volume = masterVolume };
-        var meter = new MeteringSampleProvider(_master, Math.Max(1, _rate / 20));
+        _gate = new GateProvider(_master) { Open = !_muted };
+        _final = new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(_rate, 2)) { ReadFully = true };
+        _final.AddMixerInput(_gate);
+        var meter = new MeteringSampleProvider(_final, Math.Max(1, _rate / 20));
         meter.StreamVolume += (_, e) => _peak = e.MaxSampleValues.Length > 0 ? e.MaxSampleValues.Max() : 0;
         _out = new WasapiOut(device, AudioClientShareMode.Shared, true, 60);
         _out.Init(new SampleToWaveProvider(meter));
@@ -52,7 +73,7 @@ internal sealed class MixEngine : IMixEngine
         foreach (var s in _sources.Values.ToList()) Remove(s);
         _sources.Clear();
         if (_out != null) { try { _out.Stop(); } catch { } _out.Dispose(); _out = null; }
-        _mixer = null; _master = null; _peak = 0;
+        _mixer = null; _master = null; _gate = null; _final = null; _tone = null; _peak = 0;
     }
 
     /// <summary>Gleicht die laufenden Abgriffe mit der Wunschliste ab (exe-Name -> Lautstaerke 0..2). Alle paar Sekunden aufrufen.</summary>

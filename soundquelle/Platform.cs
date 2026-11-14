@@ -9,6 +9,8 @@ internal interface IMixEngine : IDisposable
     float Peak { get; }
     string? LastError { get; }
     float MasterVolume { set; }
+    bool Muted { set; }
+    bool Tone { set; }
     void Start(string deviceId, float masterVolume);
     void Stop();
     void Sync(IReadOnlyDictionary<string, float> wanted);
@@ -88,7 +90,10 @@ internal sealed class DemoEngine : IMixEngine
     private readonly HashSet<string> _on = new();
     private readonly Random _rnd = new();
     public bool Running { get; private set; }
-    public float Peak => Running && _on.Count > 0 ? (float)(0.15 + _rnd.NextDouble() * 0.5) : 0;
+    private volatile bool _muted;
+    public float Peak => Running && !_muted && _on.Count > 0 ? (float)(0.15 + _rnd.NextDouble() * 0.5) : 0;
+    public bool Muted { set => _muted = value; }
+    public bool Tone { set { } }
     public string? LastError => null;
     public float MasterVolume { set { } }
     public void Start(string deviceId, float masterVolume) => Running = true;
