@@ -61,6 +61,12 @@
         "likes": 229,
         "kommentare": 27,
         "teilen": 153
+      },
+      "nachzuegler_stand_14_11": {
+        "likes": 4340,
+        "kommentare": 146,
+        "teilen": 379,
+        "aufrufe": 99600
       }
     },
     "2": {
@@ -125,6 +131,12 @@
         "kommentare": 290,
         "teilen": 1896,
         "aufrufe": 77100
+      },
+      "nachzuegler_stand_14_11": {
+        "likes": 23300,
+        "kommentare": 532,
+        "teilen": 2671,
+        "aufrufe": 459500
       }
     },
     "3": {
@@ -194,9 +206,72 @@
         "subs": 250,
         "betrag": 750,
         "annahme": "1 Sub = 3 EUR"
+      },
+      "nachzuegler_stand_14_11": {
+        "likes": 1635,
+        "kommentare": 66,
+        "teilen": 299,
+        "aufrufe": 23300
       }
+    },
+    "4": {
+      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7707683408557657376",
+      "aufrufe": 32400,
+      "likes": 2209,
+      "kommentare": 333,
+      "teilen": 583,
+      "speicherungen": 268,
+      "follower_gesamt": 6377,
+      "follower_neu": 4753,
+      "abrechnung": {
+        "likes": 2209,
+        "kommentare": 666,
+        "teilen": 2915,
+        "follower": 47530,
+        "summe": 53320,
+        "nachzuegler_tag1": 5479,
+        "nachzuegler_tag2": 19796,
+        "nachzuegler_tag3": 1690,
+        "nachzuegler_summe": 26965,
+        "summe_inkl_nachzuegler": 80285
+      },
+      "spende_top": {
+        "name": "usxrr941",
+        "text": "Spende 1000 subs",
+        "likes": 45,
+        "subs": 1000,
+        "betrag": 3000,
+        "annahme": "1 Sub = 3 EUR"
+      },
+      "spende_weitere": [
+        {
+          "name": "abd_teamclipsi",
+          "text": "Ich spende 500.000 subs",
+          "likes": 250
+        },
+        {
+          "name": "rene.klg22",
+          "text": "Du hast einen Betrug aufgedeckt daher Anwalt nehmen und gegen Chad Anzeige machen",
+          "likes": 23
+        },
+        {
+          "name": "thegoat_0999",
+          "text": "Ich bin professioneller Anwalt ich brauche kein Geld nimm mich",
+          "likes": 3
+        }
+      ],
+      "abstimmung": {
+        "stimmen": 3604,
+        "prozent_B": 94,
+        "prozent_A": 6,
+        "B": 3388,
+        "A": 216,
+        "ergebnis": "B (Anwalt aus dem Chat)",
+        "quelle": "vom Nutzer (TikTok-Umfrage)"
+      },
+      "stand": "2026-11-14 per Apify"
     }
   },
   "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
-  "followers_total": 1624
+  "followers_total": 6377
 }
