@@ -1,6 +1,8 @@
 // TikTok-Anbindung (tiktok-live-connector 2.5.0, inoffiziell).
 // Feldnamen geprüft in node_modules/tiktok-live-proto/dist/node/v3.d.ts:
 //   Chat:   content (alt: comment), user.id (alt: userId), user.nickname, user.displayId (alt: uniqueId)
+// ACHTUNG: enableExtendedGiftInfo bleibt AUS. Die Geschenkliste wird über einen Bezahl-Endpunkt von Euler Stream signiert
+//   (Fehler "requires a Business plan"). Das Programm braucht den Wert der Geschenke nicht.
 //   Gift:   gift.name / gift.diamondCount (alt: giftDetails.giftName/diamondCount, extendedGiftInfo),
 //           gift.type === 1 → Serie; zählen erst bei repeatEnd, Anzahl = repeatCount
 //   Like:   count (alt: likeCount), total (alt: totalLikeCount)
@@ -48,6 +50,7 @@ export function explainConnectError(e) {
   const msg = String(e?.message || e || '').replace(/\s+/g, ' ').trim();
   if (/offline|not live|UserOffline|LIVE has ended|isn't online/i.test(msg)) return { kind: 'offline', hint: 'Ist der Live gestartet? TikTok meldet: nicht live.' };
   if (e?.name === 'SignatureRateLimitError' || /rate.?limit|429|too many requests/i.test(msg)) return { kind: 'limit', hint: 'Der kostenlose Signatur-Dienst (Euler Stream) hat sein Limit erreicht. Das Programm wartet automatisch länger. Dauerhaft hilft ein eigener Schlüssel (README, Abschnitt „Signatur-Limit“).' };
+  if (/Business plan|requires a .{0,20}plan|Premium Feature|Purchase one/i.test(msg)) return { kind: 'premium', hint: 'Eine Zusatzfunktion der Bibliothek braucht einen Bezahl-Tarif bei Euler Stream. Bitte Foto der Meldung schicken.' };
   if (/ENOTFOUND|ECONN|network|timeout|ETIMEDOUT|EAI_AGAIN/i.test(msg)) return { kind: 'netz', hint: 'Keine Internetverbindung zu TikTok.' };
   return { kind: 'sonst', hint: msg.slice(0, 160) || 'Unbekannter Fehler' };
 }
@@ -107,7 +110,7 @@ export class TikTokSource extends EventEmitter {
       try { Promise.resolve(old?.disconnect?.()).catch(() => { }); } catch { }
       this.setState('verbinde', `Verbinde mit @${this.username} …`);
       const key = String(this.cfg.signApiKey || process.env.SIGN_API_KEY || '').trim();
-      const c = new TikTokLiveConnection(this.username, { processInitialData: false, enableExtendedGiftInfo: true, fetchRoomInfoOnConnect: true, ...(key ? { signApiKey: key } : {}) });
+      const c = new TikTokLiveConnection(this.username, { processInitialData: false, enableExtendedGiftInfo: false, fetchRoomInfoOnConnect: true, ...(key ? { signApiKey: key } : {}) });
       this.conn = c;
       this.wire(c, WebcastEvent || {}, ControlEvent || {});
       try {

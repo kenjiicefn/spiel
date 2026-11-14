@@ -502,6 +502,8 @@ test('TikTok-Verbindungsfehler: Wartezeit wächst, Limit wird erkannt, andere Fe
   assert.equal(lim.kind, 'limit'); assert.match(lim.hint, /Limit/);
   assert.equal(explainConnectError(new Error('The user is offline')).kind, 'offline');
   assert.equal(explainConnectError(new Error('getaddrinfo ENOTFOUND x')).kind, 'netz');
+  assert.equal(explainConnectError(new Error('[Empty Payload] Failed to sign a request: This endpoint requires a Business plan.')).kind, 'premium');
+  assert.match(fs.readFileSync(new URL('../lib/tiktok.js', import.meta.url), 'utf8'), /enableExtendedGiftInfo: false/, 'Geschenkliste braucht einen Bezahl-Tarif und bleibt aus');
   const o = explainConnectError(new Error('Failed to sign the websocket URL (500)'));
   assert.equal(o.kind, 'sonst'); assert.match(o.hint, /Failed to sign/, '„sign“ allein heißt nicht Limit');
 });
