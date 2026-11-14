@@ -16,14 +16,17 @@ function start(opts) {
 
   function wire(c) {
     const on = (ev, fn) => { try { c.on(ev, (...a) => { try { fn(...a); } catch (e) { log("Fehler im Ereignis", String(ev), e.message); } }); } catch (e) { log("Ereignis nicht verfuegbar:", String(ev)); } };
-    const onChat = d => {
+    let chatEventSeen = false;
+    const onChat = (d, fromRaw) => {
       const n = E.chat(d); if (!n.text) return;
-      if (seen("chat|" + n.userId + "|" + n.text + "|" + n.t)) return;        // Doppelte (Ereignis + decodedData) filtern
-      touch("chat"); game.chat(n.userId, n.text, n.name);
+      // Doppelte nur mit echter Nachrichten-ID filtern; ohne ID gar nicht (zwei Zuschauer koennen beide "A" schreiben)
+      if (n.msgId && seen("msg|" + n.msgId)) return;
+      touch("chat"); if (game.noteChat) game.noteChat(n.name, n.text);
+      game.chat(n.userId, n.text, n.name);
     };
-    on(WebcastEvent.CHAT, onChat);
-    // zusaetzlich ueber die rohen, dekodierten Daten (falls die Bibliothek Chat-Ereignisse anders benennt)
-    on(ControlEvent.DECODED_DATA, (type, ev) => { if (type === "WebcastChatMessage" || type === "webcastChatMessage") onChat(ev); });
+    on(WebcastEvent.CHAT, d => { chatEventSeen = true; onChat(d); });
+    // zusaetzlich ueber die rohen, dekodierten Daten, aber nur solange das normale Chat-Ereignis nie ankommt (sonst wuerde alles doppelt zaehlen)
+    on(ControlEvent.DECODED_DATA, (type, ev) => { if (!chatEventSeen && (type === "WebcastChatMessage" || type === "webcastChatMessage")) onChat(ev, true); });
     on(WebcastEvent.GIFT, d => {
       const n = E.gift(d); if (!n.final) return; touch("gift");
       game.gift(n.userId, n.name, n.gift, n.diamonds, n.repeat);

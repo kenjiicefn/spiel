@@ -6,17 +6,20 @@ function pick(...vals) { for (const v of vals) if (v !== undefined && v !== null
 function num(v, d = 0) { if (v === undefined || v === null || v === "") return d; const n = Number(typeof v === "bigint" ? v.toString() : v); return Number.isFinite(n) ? n : d; }
 
 function userOf(d) {
-  const u = (d && (d.user || d.userInfo)) || {};
-  const id = pick(u.id, u.userId, u.idStr, u.uniqueId, d && d.userId, d && d.uniqueId, u.nickname, d && d.nickname);
-  const name = pick(u.nickname, u.uniqueId, d && d.nickname, d && d.uniqueId, id, "Gast");
-  return { id: String(id === undefined ? "?" : id), name: String(name) };
+  const u = (d && (d.user || d.userInfo || d.sender)) || {};
+  const id = pick(u.id, u.userId, u.userIdStr, u.idStr, u.secUid, u.uniqueId, u.displayId, d && d.userId, d && d.uniqueId, d && d.secUid);
+  const name = pick(u.nickname, u.uniqueId, u.displayId, d && d.nickname, d && d.uniqueId, id, "Gast");
+  // Ohne erkennbare ID: aus dem Namen eine Pseudo-ID machen, damit NIE alle Zuschauer als dieselbe Person gelten
+  const fallback = pick(u.nickname, u.uniqueId, d && d.nickname, d && d.uniqueId);
+  return { id: id !== undefined ? String(id) : fallback !== undefined ? "name_" + String(fallback) : "anon", name: String(name) };
 }
 
 function chat(d) {
   const text = pick(d && d.content, d && d.comment, d && d.text, "");
   const u = userOf(d);
   const t = pick(d && d.common && d.common.createTime, d && d.createTime, d && d.timestamp, "");
-  return { userId: u.id, name: u.name, text: String(text == null ? "" : text), t: String(t) };
+  const msgId = pick(d && d.msgId, d && d.messageId, d && d.common && d.common.msgId, d && d.common && d.common.logId);
+  return { userId: u.id, name: u.name, text: String(text == null ? "" : text), t: String(t), msgId: msgId === undefined ? "" : String(msgId) };
 }
 
 function gift(d) {

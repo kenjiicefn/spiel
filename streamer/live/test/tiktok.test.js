@@ -22,9 +22,9 @@ test("tiktok.js: laedt, verbindet, gibt alle Ereignisse an das Spiel weiter", as
   const k0 = game.konto;
   last.emit("chat", { content: "A", user: { id: "1", nickname: "x" } });
   last.emit("chat", { comment: "𝗕", user: { userId: "2", uniqueId: "y" } });
-  last.emit("decodedData", "WebcastChatMessage", { content: "a", user: { id: "3" } });      // nur ueber decodedData
+  last.emit("decodedData", "WebcastChatMessage", { content: "a", user: { id: "3" } });      // kommt das normale Chat-Ereignis an, zaehlt decodedData nicht doppelt
   assert.deepStrictEqual(game.counts(), { a: 0, b: 0 });                                       // Pause: noch nicht gezaehlt
-  assert.strictEqual(game.pending ? Object.keys(game.pending).length : 3, game.pending ? 3 : 3);
+  assert.strictEqual(Object.keys(game.pending).length, 2);          // die zwei Chat-Stimmen aus der Pause warten auf die naechste Abstimmung
   last.emit("gift", { user: { id: "9", nickname: "G" }, giftDetails: { giftName: "Rose", diamondCount: 1, giftType: 1 }, repeatCount: 2, repeatEnd: 0 });
   assert.strictEqual(game.konto, k0);                                                          // Serie noch nicht beendet
   last.emit("gift", { user: { id: "9", nickname: "G" }, giftDetails: { giftName: "Rose", diamondCount: 1, giftType: 1 }, repeatCount: 2, repeatEnd: 1 });
@@ -32,6 +32,6 @@ test("tiktok.js: laedt, verbindet, gibt alle Ereignisse an das Spiel weiter", as
   last.emit("follow", { user: { id: "5", nickname: "F" } }); last.emit("share", { user: { id: "6", nickname: "S" } });
   assert.strictEqual(game.konto, k0 + 200 + 10 + 5);
   last.emit("like", { likeCount: 5, totalLikeCount: 5, user: { id: "7" } }); last.emit("member", {}); last.emit("roomUser", { totalUser: "42" });
-  assert.strictEqual(status.counts.chat, 3); assert.strictEqual(status.counts.gift, 1); assert.strictEqual(game.viewers, 42);
+  assert.strictEqual(status.counts.chat, 2); assert.strictEqual(status.counts.gift, 1); assert.strictEqual(game.viewers, 42);
   h.stop();
 });

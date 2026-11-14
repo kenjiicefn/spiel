@@ -1,5 +1,5 @@
 "use strict";
-const OVERLAY_VERSION = "2.0.0";
+const OVERLAY_VERSION = "2.0.1";
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const fmt = v => (v < 0 ? "-" : "") + Math.abs(Math.round(v * 100) / 100).toLocaleString("de-DE", {minimumFractionDigits: Math.abs(v) < 10000 && v % 1 ? 2 : 0, maximumFractionDigits: 2}) + " €";

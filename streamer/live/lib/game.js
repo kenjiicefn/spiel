@@ -121,6 +121,7 @@ class Game {
   addThanks(kind, name, text, amount) {
     this.thanksId++; this.thanks.unshift({ id: this.thanksId, kind, name: showName(name), text, amount: Math.round(amount), at: this.now() }); this.thanks.length = Math.min(this.thanks.length, 6);
   }
+  noteChat(name, text) { (this.lastChats = this.lastChats || []).unshift({ name: String(name || "").slice(0, 20), text: String(text || "").slice(0, 40), vote: parseVote(text) || null }); this.lastChats.length = Math.min(this.lastChats.length, 8); }
   chat(userId, text, userName) {
     this.stats.chat++;
     const m0 = this.mini;
@@ -128,14 +129,14 @@ class Game {
     if (m0 && m0.state === "run" && m0.kind === "guess" && /^(10|[1-9])$/.test(String(text || "").normalize("NFKC").trim())) { this.guessHit(userId, userName, Number(String(text).normalize("NFKC").trim())); return; }
     const v = parseVote(text);
     if (v && this.mini && this.mini.kind === "alarm" && this.mini.state === "run") { this.alarmHit(userId); return; }     // A/B ablenken zaehlt nicht als Stimme
-    if (v) { this.vote(userId, v); return; }
+    if (v) { this.stats.voteMsgs = (this.stats.voteMsgs || 0) + 1; this.vote(userId, v); return; }
     const s = String(text || "").toLowerCase();
     if (/^(hi|hallo|hey|moin|servus|yo)\b/.test(s) && this.ready("kw_hallo", 25000)) this.speaker.say("max", "kw_hallo", 15, 6000);
     else if (/(liebe|❤|💚|💜|♥)/.test(s) && this.ready("kw_liebe", 30000)) this.speaker.say("max", "kw_liebe", 15, 6000);
     else if (s.includes("?") && this.ready("kw_frage", 30000)) this.speaker.say("max", "kw_frage", 14, 6000);
   }
   vote(userId, v) {
-    if (this.phase === "vote" && this.decision) {
+    if ((this.phase === "vote" || this.phase === "announce") && this.decision) {     // auch waehrend der Ansage zaehlt jede Stimme
       const first = Object.keys(this.votes).length === 0;
       this.votes[userId] = v; this.stats.votes++; this.touch();
       if (first) this.speaker.say("max", "vote_first", 55, 6000);
@@ -553,7 +554,7 @@ class Game {
       over: this.over ? { kind: this.over.kind, goals: this.over.goals, konto: this.over.konto, seconds: Math.ceil((this.over.until - t) / 1000) } : null,
       viewers: this.viewers
     };
-    if (debug) snap.debug = { stats: this.stats, pending: Object.keys(this.pending).length, votes: this.counts(), queue: this.speaker.queue.map(q => q.cat), log: this.speaker.log.slice(-6) };
+    if (debug) snap.debug = { lastChats: this.lastChats || [], stats: this.stats, pending: Object.keys(this.pending).length, votes: this.counts(), queue: this.speaker.queue.map(q => q.cat), log: this.speaker.log.slice(-6) };
     return snap;
   }
   // Zustand speichern/laden (damit ein Neustart die Runde nicht loescht)

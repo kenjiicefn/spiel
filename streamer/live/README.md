@@ -1,4 +1,4 @@
-# Streamer oder Obdachlos? – LIVE (v2.0.0)
+# Streamer oder Obdachlos? – LIVE (v2.0.1)
 
 Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follows/Teilen/Likes füllen Max' **Spielgeld-Konto**. Hat nichts mit dem Geld aus den Videos zu tun. Sprachclips sind **KI-Stimmen (ElevenLabs)** – bitte im Live kennzeichnen ("KI-generierte Stimmen").
 
@@ -14,12 +14,16 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 3. OBS / LIVE Studio: **Browser-Quelle** `http://localhost:3004/overlay.html`, Größe **1080 × 1920**. Audio der Browser-Quelle über OBS ausgeben ("Audio über OBS steuern" an).
 4. Nach ~10 s steht im schwarzen Fenster "Verbunden mit @streameroderobdachlos". Sonst: "Ist der Live gestartet?" – es versucht alle 15–20 s neu.
 
+## Stimmen prüfen (wenn du glaubst, es zählt zu wenig)
+- Öffne auf dem PC `http://localhost:3004/overlay.html?debug` (Browser, nicht OBS). Dort stehen die **letzten 8 Chat-Nachrichten** (Name, Text, ob eine Stimme erkannt wurde) und die Zähler `chat` (alle Nachrichten) und `voteMsgs` (erkannte Stimmen). Dasselbe steht unter `http://localhost:3004/api/status`. Nur auf diesem Rechner sichtbar.
+- Jede einzelne Nachricht wird geprüft, auch in Zierschrift. Pro Zuschauer zählt die letzte Stimme. Stimmen in der Pause und in der Ansage (erste Sekunden) zählen mit.
+
 ## Prüfen ohne Risiko
 - **CHECK-TIKTOK.bat**: 60 s Diagnose während du live bist. Schreib im Chat "A", gib ein Like. Zeigt, was ankommt (Chat/Geschenke/Follows …).
 - `http://localhost:3004/api/status` – Zähler und Verbindungsstatus.
 - `http://localhost:3004/overlay.html?debug` – Debug-Ansicht (Stimmen, Warteschlange, Log).
 - Test-Ereignisse im Browser: `/api/test?type=A&u=Name`, `type=B`, `gift&u=Name&gift=Rose&repeat=3`, `follow`, `share`, `like&count=1000`, `decision`, `rent`, `gameover`, `reset`, `konto&v=5000` (setzt das Konto, ohne Ziele abzubuchen), `event` (Doppel-Minute), `risk&v=80`.
-- `npm test` (73 automatische Tests; 471 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
+- `npm test` (80 automatische Tests; 471 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
 - Rot-Balken oben im Overlay = Overlay und Programm haben verschiedene Versionen → Browser-Quelle in OBS neu laden (Cache leeren), Programm neu starten.
 
 ## Spielregeln (alles in `config/` und im Steuer-Panel)

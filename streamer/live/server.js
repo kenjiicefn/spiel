@@ -11,7 +11,7 @@ const { Game } = require("./lib/game");
 const { History } = require("./lib/history");
 const { isGiftAsk, isGiftMoneyClip, recat } = require("./lib/safe");
 const store = require("./lib/store");
-const { createPanelRouter, localOnly } = require("./lib/panel");
+const { createPanelRouter, localOnly, isLocalRequest } = require("./lib/panel");
 
 const VERSION = pkg.version;
 const TEST = process.argv.includes("--test");
@@ -42,7 +42,7 @@ const save = () => { history.flush(); try { fs.mkdirSync(path.dirname(STATE_FILE
 const status = { state: TEST ? "test" : "offline", message: TEST ? "Testmodus: Simulator laeuft, keine TikTok-Verbindung" : "Starte ...", since: null, lastEventAt: null, counts: {} };
 const app = express();
 app.use(express.static(path.join(ROOT, "public"), { etag: false, maxAge: 0 }));
-app.get("/api/status", (req, res) => res.json({ version: VERSION, status, phase: game.phase, round: game.round, konto: game.konto, risk: game.risk, votes: game.counts(), stats: game.stats, clips: bank.clips.length, uptimeSec: Math.round(process.uptime()) }));
+app.get("/api/status", (req, res) => { const local = isLocalRequest(req); res.json({ version: VERSION, status, phase: game.phase, round: game.round, konto: game.konto, risk: game.risk, votes: game.counts(), stats: game.stats, lastChats: local ? (game.lastChats || []) : undefined, pending: Object.keys(game.pending).length, clips: bank.clips.length, uptimeSec: Math.round(process.uptime()) }); });
 
 // Testlinks: /api/test?type=A&u=Name  (B, gift, follow, share, like, join, chat, decision, rent, gameover, reset, konto, risk)
 app.use("/api/panel", createPanelRouter({ game, bank, cfg: config, log: console.log, persist: { goals: () => store.saveGoals(game.goals, ROOT), settings: () => store.saveSettings(config, ROOT) }, after: () => broadcast() }));
@@ -76,7 +76,7 @@ const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: "/ws" });
 function payload(debug) { return JSON.stringify({ version: VERSION, status: { state: status.state, message: status.message }, state: game.snapshot(debug) }); }
 function broadcast() { for (const c of wss.clients) if (c.readyState === 1) c.send(payload(c.debug)); }
-wss.on("connection", (ws, req) => { ws.debug = /debug/.test(req.url || ""); ws.send(payload(ws.debug)); });
+wss.on("connection", (ws, req) => { ws.debug = /debug/.test(req.url || "") && isLocalRequest(req); ws.send(payload(ws.debug)); });
 
 setInterval(() => { try { game.tick(); } catch (e) { console.error("tick-Fehler:", e); } broadcast(); }, 1000);
 setInterval(save, 10000);
