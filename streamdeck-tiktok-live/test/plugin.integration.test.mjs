@@ -9,7 +9,8 @@ const require = createRequire(import.meta.url);
 const { WebSocketServer } = require("ws");
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "com.kilian.tiktok-live.sdPlugin");
 const manifest = JSON.parse((await import("node:fs")).readFileSync(path.join(dir, "manifest.json"), "utf8"));
-const statActions = manifest.Actions.filter(a => !a.UUID.endsWith(".mute")); // Statistik-Tasten (Stumm-Taste wird separat getestet)
+const own = [".mute", ".clips", ".record"];
+const statActions = manifest.Actions.filter(a => !own.some(x => a.UUID.endsWith(x))); // Statistik-Tasten (Mikrofon-/Satz-Tasten werden separat getestet)
 
 test("plugin registers, paints all keys, shows 'Name fehlt' without username", async (t) => {
   const wss = new WebSocketServer({ port: 0 });
@@ -63,17 +64,17 @@ test("per-key accounts: keys with their own account are not 'Name fehlt'", async
 });
 
 // ---- Mikrofon-Taste: ausserhalb von Windows zeigt sie "nur Windows" (das Stummschalten selbst nutzt Windows-APIs) ----
-test("mic mute key on non-Windows shows 'nur Windows' (no crash)", { skip: process.platform === "win32" }, async (t) => {
-  const wss = new WebSocketServer({ port: 0 }); const port = wss.address().port; const faces = [];
+test("mic/clip/record keys on non-Windows show 'nur Windows' (no crash)", { skip: process.platform === "win32" }, async (t) => {
+  const wss = new WebSocketServer({ port: 0 }); const port = wss.address().port; const faces = new Set();
   const done = new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error("timeout " + JSON.stringify(faces))), 12000);
+    const timer = setTimeout(() => reject(new Error("timeout " + JSON.stringify([...faces]))), 12000);
     wss.on("connection", (ws) => ws.on("message", (raw) => {
       const m = JSON.parse(String(raw));
       if (m.event === "registerPlugin") {
         ws.send(JSON.stringify({ event: "didReceiveGlobalSettings", payload: { settings: {} } }));
-        ws.send(JSON.stringify({ event: "willAppear", action: "com.kilian.tiktok-live.mute", context: "m1", device: "dev", payload: { controller: "Keypad", coordinates: { column: 0, row: 0 }, isInMultiAction: false, settings: {}, state: 0 } }));
+        ["mute", "clips", "record"].forEach((k, i) => ws.send(JSON.stringify({ event: "willAppear", action: "com.kilian.tiktok-live." + k, context: "k" + i, device: "dev", payload: { controller: "Keypad", coordinates: { column: i, row: 0 }, isInMultiAction: false, settings: {}, state: 0 } })));
       }
-      if (m.event === "setImage" && m.context === "m1") { const svg = decodeURIComponent(m.payload.image); faces.push(svg); if (svg.includes("nur Windows")) { clearTimeout(timer); resolve(); } }
+      if (m.event === "setImage") { const svg = decodeURIComponent(m.payload.image); if (svg.includes("nur Windows")) { faces.add(m.context); if (faces.size === 3) { clearTimeout(timer); resolve(); } } }
     }));
   });
   const info = { application: { font: "Arial", language: "de", platform: "mac", platformVersion: "14", version: "7.1.0" }, plugin: { uuid: manifest.UUID, version: manifest.Version }, devicePixelRatio: 2, colors: {}, devices: [{ id: "dev", name: "Test", size: { columns: 5, rows: 3 }, type: 0 }] };

@@ -12,6 +12,7 @@ export class MuteController {
   private pulseEnd = 0;
   private error: string | null = null;
   private busy = false;
+  private clipOpen = false;
 
   private mic: MicBackend;
   private opts: () => MuteOpts;
@@ -27,6 +28,9 @@ export class MuteController {
     return { known: this.known, muted: this.muted, pulsing: this.pulsing, nextPulseSec: next, error: this.error };
   }
 
+  /** Soll der Mikrofon-Zustand gerade als "stumm" gelten (du bist weg)? Auch waehrend eines kurzen Entstummens. */
+  isMuted(): boolean { return this.muted; }
+
   /** Taste gedrueckt: stumm <-> an. Waehrend eines Pulses heisst das: Ton bleibt an. */
   async toggle(): Promise<void> {
     const o = this.opts();
@@ -37,6 +41,23 @@ export class MuteController {
       this.muted = next; this.known = true; this.error = null;
       this.nextPulse = next ? this.now() + o.intervalSec * 1000 : Infinity;
     } catch (e) { this.error = (e as Error).message; throw e; }
+  }
+
+  /** Fuer einen abgespielten Satz: Mikrofon oeffnen, falls es stumm ist (und offen halten, bis endClip). */
+  async beginClip(): Promise<void> {
+    if (this.pulsing) { this.pulseEnd = Infinity; this.clipOpen = true; return; }
+    if (!this.muted) return;
+    await this.mic.setMuted(this.id(), false);
+    this.pulsing = true; this.pulseEnd = Infinity; this.clipOpen = true;
+  }
+
+  /** Satz zu Ende: wieder stumm schalten (ausser du hast inzwischen selbst "Ton an" gedrueckt). */
+  async endClip(): Promise<void> {
+    if (!this.clipOpen) return;
+    this.clipOpen = false;
+    if (!this.pulsing) return;
+    await this.mic.setMuted(this.id(), true);
+    this.pulsing = false; this.muted = true; this.nextPulse = this.now() + this.opts().intervalSec * 1000;
   }
 
   /** Jede Sekunde aufrufen: Zustand des Mikrofons lesen, Puls ausloesen/beenden. */

@@ -27,10 +27,10 @@ export class MuteAction extends SingletonAction {
 
   refresh() { for (const a of this.actions) if (a.isKey()) void a.setImage(faceUri(this.face())); }
 
-  /** Jede Sekunde: Zustand lesen/Puls steuern (nur solange eine Stumm-Taste sichtbar ist) und neu zeichnen. */
+  /** Jede Sekunde: Zustand lesen/Puls steuern (solange die Taste sichtbar oder stumm ist) und neu zeichnen. */
   async poll() {
     let visible = false; for (const _ of this.actions) { visible = true; break; }
-    if (!visible) return;
+    if (!visible && !muteControl.isMuted()) return; // auch bei umgeschalteter Seite weiterlaufen, solange stumm (sonst fehlt der Puls)
     await muteControl.tick();
     this.refresh();
   }

@@ -33,6 +33,21 @@
   <sdpi-item label="Dauer (Sekunden)">
     <sdpi-textfield setting="pulseSec" global placeholder="3" pattern="[0-9]+"></sdpi-textfield>
   </sdpi-item>
+  <sdpi-item label="Sätze: Ausgabe">
+    <sdpi-select setting="clipDevice" global datasource="getOutputs" loading="Lade Geräte …" default="default"></sdpi-select>
+  </sdpi-item>
+  <sdpi-item label="Sätze: alle (Min.)">
+    <sdpi-textfield setting="clipMinMin" global placeholder="3" pattern="[0-9]*[.,]?[0-9]+"></sdpi-textfield>
+  </sdpi-item>
+  <sdpi-item label="… bis (Min.)">
+    <sdpi-textfield setting="clipMaxMin" global placeholder="4" pattern="[0-9]*[.,]?[0-9]+"></sdpi-textfield>
+  </sdpi-item>
+  <sdpi-item label="Nur wenn stumm">
+    <sdpi-checkbox setting="clipOnlyMuted" global default label="Sätze nur abspielen, solange das Mikrofon stumm ist"></sdpi-checkbox>
+  </sdpi-item>
+  <sdpi-item>
+    <sdpi-button id="openClips">Ordner mit Sätzen öffnen</sdpi-button>
+  </sdpi-item>
   <sdpi-details open>
     <summary>Hinweise</summary>
     <p><b>Mehrere Accounts:</b> Trage bei „Account dieser Taste“ den TikTok-Namen ein, den genau diese Taste anzeigen soll (ohne @). Bleibt das Feld leer, gilt der Standard-Name. So kannst du z. B. eine Reihe Tasten für Account A und eine zweite Reihe für Account B belegen.</p>
@@ -40,7 +55,11 @@
     <p><b>Einnahmen</b> sind eine Schätzung: Diamanten × Wert pro Diamant. TikTok zahlt je nach Land und Abzügen unterschiedlich, passe den Wert an deine Abrechnung an (Standard 0,005).</p>
     <p>Die Daten kommen über die inoffizielle Live-Schnittstelle. Der Euler API-Key ist optional und macht die Verbindung stabiler.</p>
     <p><b>Mikrofon-Taste:</b> schaltet das gewählte Windows-Mikrofon (das du in TikTok Live Studio benutzt) stumm und wieder an. Solange es stumm ist, wird alle 20 Minuten kurz entstummt, damit der Live nicht wegen Inaktivität endet. Nur unter Windows.</p>
+    <p><b>Sätze:</b> Mit der Taste „Satz aufnehmen“ nimmst du Sätze mit deinem Windows-Standardmikrofon auf (Mikrofon darf nicht stumm sein). Die Taste „Sätze abspielen“ spielt dann alle paar Minuten einen zufälligen Satz ab. <b>Ausgabe A:</b> Standard-Lautsprecher, das Mikrofon nimmt den Satz über den Raum auf (geht nicht mit Kopfhörern). <b>Ausgabe B:</b> „CABLE Input“ (VB-CABLE), sauber, braucht einmalige Einrichtung (siehe README).</p>
     <p>Taste drücken: Anzeige umschalten (bei Verbindungsproblem: neu verbinden). „Live-Dauer“-Taste 1 s halten: alle Zähler zurücksetzen.</p>
   </sdpi-details>
+<script>
+  document.getElementById('openClips').addEventListener('click', () => SDPIComponents.streamDeckClient.send('sendToPlugin', { event: 'openClips' }));
+</script>
 </body>
 </html>

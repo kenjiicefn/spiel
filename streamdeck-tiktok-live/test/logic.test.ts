@@ -5,7 +5,10 @@ import { StatsStore, earnings, currentViewers } from "../src/stats.ts";
 import { normalize } from "../src/config.ts";
 import { faceSvg } from "../src/render.ts";
 import { MuteController, type MuteOpts } from "../src/mutecontrol.ts";
-import { PS_SCRIPT, type MicBackend } from "../src/mic.ts";
+import { PS_SCRIPT, CLIP_PS_SCRIPT } from "../src/scripts.ts";
+import type { MicBackend } from "../src/mic.ts";
+import { ClipPlayer, Recorder, type ClipOpts } from "../src/clipplayer.ts";
+import type { ClipBackend } from "../src/clipaudio.ts";
 
 test("compact", () => {
   assert.deepEqual([0, 987, 1000, 1234, 9999, 15400, 999999, 2300000].map(compact), ["0", "987", "1K", "1,2K", "10K", "15K", "1000K", "2,3M"]);
@@ -44,8 +47,8 @@ test("reset keeps connection, clears counters", () => {
   assert.equal(s.snapshot.conn, "connected"); assert.equal(s.snapshot.diamonds, 0); assert.equal(s.snapshot.followers, 0); assert.equal(s.snapshot.peakViewers, 0);
 });
 test("config normalize", () => {
-  assert.deepEqual(normalize({ username: " @max ", perDiamond: "0,01", currency: "$" }), { username: "max", perDiamond: 0.01, currency: "$", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3 });
-  assert.deepEqual(normalize({}), { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3 });
+  assert.deepEqual(normalize({ username: " @max ", perDiamond: "0,01", currency: "$" }), { username: "max", perDiamond: 0.01, currency: "$", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "default", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true });
+  assert.deepEqual(normalize({}), { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "default", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true });
   assert.equal(normalize({ perDiamond: "abc" }).perDiamond, 0.005);
   assert.equal(normalize({ signApiKey: " k " }).signApiKey, "k");
 });
@@ -150,8 +153,119 @@ test("mute: shorter interval setting applies immediately", async () => {
   assert.equal(c.view().nextPulseSec, 300);
 });
 
-test("PowerShell script is plain ASCII with balanced braces", () => {
-  assert.ok(/^[\x09\x0a\x0d\x20-\x7e]*$/.test(PS_SCRIPT), "Nicht-ASCII-Zeichen im Skript");
-  const count = (ch: string) => PS_SCRIPT.split(ch).length - 1;
-  assert.equal(count("{"), count("}")); assert.equal(count("("), count(")"));
+test("PowerShell scripts are plain ASCII with balanced braces", () => {
+  for (const [name, script] of [["mic", PS_SCRIPT], ["clips", CLIP_PS_SCRIPT]]) {
+    assert.ok(/^[\x09\x0a\x0d\x20-\x7e]*$/.test(script), name + ": Nicht-ASCII-Zeichen im Skript");
+    const count = (ch: string) => script.split(ch).length - 1;
+    assert.equal(count("{"), count("}"), name + ": geschweifte Klammern"); assert.equal(count("("), count(")"), name + ": runde Klammern");
+  }
+});
+
+test("clip settings", () => {
+  const c = normalize({ clipDevice: " CABLE Input (VB-Audio Virtual ", clipMinMin: "2,5", clipMaxMin: "6", clipOnlyMuted: false });
+  assert.equal(c.clipDevice, "CABLE Input (VB-Audio Virtual"); assert.equal(c.clipMinMin, 2.5); assert.equal(c.clipMaxMin, 6); assert.equal(c.clipOnlyMuted, false);
+  assert.equal(normalize({ clipMinMin: "5", clipMaxMin: "2" }).clipMaxMin, 5);   // Max nie kleiner als Min
+  assert.equal(normalize({ clipMinMin: "x" }).clipMinMin, 3);
+});
+
+// ---- Saetze abspielen ----
+function clipRig(opts: Partial<ClipOpts> = {}, files = ["a.wav", "b.wav", "c.wav"], micMuted = true) {
+  const log: string[] = [];
+  const audio: ClipBackend = {
+    async devices() { return []; },
+    async play(dev, file) { log.push(`play:${dev}:${file}`); if (state.failPlay) throw new Error("Geraet weg"); },
+    async recStart() { log.push("recStart"); },
+    async recStop(f) { log.push("recStop:" + f); },
+  };
+  const mute = {
+    muted: micMuted,
+    isMuted() { return this.muted; },
+    async beginClip() { log.push("mic:open"); }, async endClip() { log.push("mic:close"); },
+  };
+  const state = { failPlay: false, files, rand: 0.5 };
+  let t = 0;
+  const o: ClipOpts = { minSec: 180, maxSec: 240, device: "default", onlyWhenMuted: true, ...opts };
+  const p = new ClipPlayer(() => state.files, audio, mute, () => o, () => t, () => state.rand, async () => {});
+  return { p, log, mute, state, o, advance: (s: number) => { t += s * 1000; } };
+}
+
+test("clips: nothing plays while off; after enabling the first clip comes after 3-4 minutes", async () => {
+  const { p, log, advance } = clipRig();
+  advance(1000); await p.tick(); assert.deepEqual(log, []);
+  p.setEnabled(true);
+  assert.equal(p.view().nextSec, 210);               // 180 + 0.5*60
+  advance(209); await p.tick(); assert.deepEqual(log, []);
+  advance(2); await p.tick();
+  assert.equal(log.filter(l => l.startsWith("play:")).length, 1);
+  assert.equal(p.view().nextSec, 210);               // naechster Satz wieder in 3-4 Minuten
+});
+
+test("clips: never the same clip twice in a row", async () => {
+  const { p, log, advance } = clipRig({}, ["a.wav", "b.wav", "c.wav"]);
+  p.setEnabled(true);
+  for (let i = 0; i < 6; i++) { advance(300); await p.tick(); }
+  const plays = log.filter(l => l.startsWith("play:"));
+  assert.equal(plays.length, 6);
+  for (let i = 1; i < plays.length; i++) assert.notEqual(plays[i], plays[i - 1]);
+});
+
+test("clips: speakers -> mic is opened for the clip and closed afterwards; CABLE -> mic untouched", async () => {
+  const a = clipRig({ device: "default" });
+  a.p.setEnabled(true); a.advance(300); await a.p.tick();
+  assert.deepEqual(a.log.map(l => l.split(":")[0] + ":" + l.split(":")[1]), ["mic:open", "play:default", "mic:close"]);
+  const b = clipRig({ device: "CABLE Input (VB-Audio Virtual" });
+  b.p.setEnabled(true); b.advance(300); await b.p.tick();
+  assert.deepEqual(b.log.map(l => l.split(":")[0]), ["play"]);
+});
+
+test("clips: only when muted -> skipped while you are present", async () => {
+  const { p, log, mute, advance } = clipRig({ onlyWhenMuted: true }, undefined, false);
+  p.setEnabled(true); advance(300); await p.tick();
+  assert.deepEqual(log, []);
+  assert.ok((p.view().nextSec ?? 0) >= 180);        // neuer Termin, kein Nachholen
+  mute.muted = true; advance(300); await p.tick();
+  assert.equal(log.filter(l => l.startsWith("play:")).length, 1);
+  const x = clipRig({ onlyWhenMuted: false }, undefined, false);
+  x.p.setEnabled(true); x.advance(300); await x.p.tick();
+  assert.equal(x.log.filter(l => l.startsWith("play:")).length, 1);
+});
+
+test("clips: no files and playback errors are reported, mic is closed again", async () => {
+  const none = clipRig({}, []);
+  none.p.setEnabled(true); none.advance(300); await none.p.tick();
+  assert.equal(none.log.length, 0); assert.equal(none.p.view().error, "keine Saetze");
+  const bad = clipRig();
+  bad.state.failPlay = true; bad.p.setEnabled(true); bad.advance(300); await bad.p.tick();
+  assert.equal(bad.p.view().error, "Geraet weg"); assert.equal(bad.log[bad.log.length - 1], "mic:close");
+  assert.equal(bad.p.view().playing, false);
+});
+
+test("clips: mute controller keeps the mic open during a clip and closes it afterwards", async () => {
+  const { m, be } = fakeMic(false);
+  let t = 5_000_000;
+  const c = new MuteController(be, () => ({ micId: "default", keepAlive: true, intervalSec: 1200, pulseSec: 3 }), () => t);
+  await c.tick(); await c.toggle();                  // stumm
+  await c.beginClip();
+  assert.equal(m.muted, false); assert.equal(c.isMuted(), true);
+  t += 60_000; await c.tick();                       // Puls-Ende darf waehrend des Satzes NICHT wieder stumm schalten
+  assert.equal(m.muted, false);
+  await c.endClip();
+  assert.equal(m.muted, true); assert.equal(c.view().pulsing, false);
+  // Taste waehrend des Satzes = Ton bleibt an
+  await c.beginClip(); await c.toggle(); await c.endClip();
+  assert.equal(m.muted, false); assert.equal(c.view().muted, false);
+});
+
+// ---- Aufnahme ----
+test("recorder: start, stop saves a file, blocked while mic is muted, auto-stop after 30 s", async () => {
+  const log: string[] = []; let t = 0, n = 0;
+  const audio: ClipBackend = { async devices() { return []; }, async play() {}, async recStart() { log.push("start"); }, async recStop(f) { log.push("stop:" + f); } };
+  const r = new Recorder(audio, () => `satz-${++n}.wav`, () => t, 30);
+  await assert.rejects(() => r.toggle(true), /stumm/);
+  assert.deepEqual(log, []);
+  await r.toggle(false); assert.equal(r.view().recording, true);
+  t += 7000; assert.equal(r.view().seconds, 7);
+  await r.toggle(false); assert.equal(r.view().recording, false); assert.deepEqual(log, ["start", "stop:satz-1.wav"]); assert.ok(r.view().savedAt);
+  await r.toggle(false); t += 31_000; await r.tick();
+  assert.equal(r.view().recording, false); assert.equal(log[log.length - 1], "stop:satz-2.wav");
 });

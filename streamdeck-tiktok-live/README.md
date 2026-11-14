@@ -10,6 +10,8 @@ Zeigt deine TikTok-Live-Zahlen live auf den Tasten deines Stream Decks.
 | **Neue Follower** | Follower seit Session-Start | – |
 | **Geschenke** | Anzahl Geschenke, Diamanten | wechselt zu Top-Geschenk |
 | **Live-Dauer / Reset** | Dauer der Session | 1 s halten = alle Zähler zurücksetzen |
+| **Satz aufnehmen** | „REC“, Zeit während der Aufnahme | Start/Stopp, speichert als `.wav` |
+| **Sätze abspielen** | „AN“/„AUS“ mit Countdown bis zum nächsten Satz | Sätze automatisch abspielen an/aus |
 | **Mikrofon stumm** | „AN“ oder „STUMM“ mit Countdown bis zum nächsten kurzen Entstummen | schaltet dein Windows-Mikrofon stumm/an |
 
 Ein kleiner Punkt oben rechts zeigt den Status: grün = verbunden, gelb = verbindet / nicht live, rot = Fehler.
@@ -32,6 +34,18 @@ Die Taste **Mikrofon stumm** schaltet das ausgewählte **Windows-Mikrofon** stum
 Einstellungen (in den Tasten-Einstellungen): **Mikrofon** (Auswahlliste, Standard = Windows-Standardmikrofon; wähle das Mikrofon, das in TikTok Live Studio eingestellt ist), **Kurz entstummen** an/aus, **Alle (Minuten)** und **Dauer (Sekunden)**.
 
 Nur unter Windows. Das Plugin startet dafür im Hintergrund ein verstecktes PowerShell-Fenster, das nichts installiert und nichts ins Internet sendet.
+
+## Sätze: eigene aufgenommene Sätze automatisch abspielen
+
+Alle paar Minuten (Standard: zufällig 3 bis 4) wird einer deiner aufgenommenen Sätze abgespielt, der Zufall wählt dabei nie zweimal denselben hintereinander.
+
+1. **Aufnehmen:** Taste **Satz aufnehmen** drücken, sprechen, nochmal drücken. Die Aufnahme kommt vom Windows-**Standard-Mikrofon** (Mikrofon darf nicht stumm sein, max. 30 Sekunden). Gespeichert wird in `Dokumente\TikTok Live Stats\Saetze` (Knopf „Ordner mit Sätzen öffnen“ in den Einstellungen). Eigene Dateien kannst du dort hineinlegen, aber nur **unkomprimierte WAV-Dateien**.
+2. **Abspielen:** Taste **Sätze abspielen** drücken (AN). Standardmäßig spielt das nur, solange dein Mikrofon **stumm** ist, also wenn du weg bist. Das lässt sich in den Einstellungen abschalten. Beim Neustart von Stream Deck ist es aus.
+3. **Ausgabe wählen** (Einstellung „Sätze: Ausgabe“):
+   - **A: Standard-Lautsprecher (geht sofort).** Der Satz kommt aus deinen Lautsprechern, dein Mikrofon nimmt ihn über den Raum auf. Dafür wird das Mikrofon für die Dauer des Satzes kurz entstummt und danach wieder stumm geschaltet. Funktioniert **nicht mit Kopfhörern**, und die Qualität hängt von Raum und Lautstärke ab.
+   - **B: „CABLE Input“ (sauber).** Einmalig [VB-CABLE](https://vb-audio.com/Cable/) installieren und neu starten. In Windows bei den Soundeinstellungen unter **Aufnahme** dein echtes Mikrofon öffnen → Eigenschaften → **Abhören** → „Dieses Gerät wiedergeben“ → Wiedergabe über **CABLE Input**. In TikTok Live Studio als Mikrofon **CABLE Output** wählen. Dann hören die Zuschauer dein Mikrofon und die Sätze sauber, auch mit Kopfhörern, und das Mikrofon muss für die Sätze nicht entstummt werden.
+
+Nur unter Windows (nutzt winmm, ohne Zusatzprogramm). Die Dauer des Satzes plus 3 Sekunden ist die maximale Wartezeit auf das Gerät.
 
 ## Einnahmen
 

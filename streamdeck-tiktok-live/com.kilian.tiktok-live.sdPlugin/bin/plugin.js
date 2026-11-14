@@ -12,8 +12,9 @@ import require$$0$1, { Buffer as Buffer$1 } from 'buffer';
 import require$$1$2 from 'util';
 import path, { join } from 'node:path';
 import process$1, { cwd } from 'node:process';
-import fs, { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import fs, { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import crypto$1, { randomUUID } from 'node:crypto';
+import { spawn } from 'node:child_process';
 import EventEmitter$1, { errorMonitor, addAbortListener, EventEmitter as EventEmitter$2 } from 'node:events';
 import * as zlib from 'node:zlib';
 import zlib__default from 'node:zlib';
@@ -28,7 +29,7 @@ import net, { isIP } from 'node:net';
 import { checkServerIdentity } from 'node:tls';
 import https$1 from 'node:https';
 import { promises, lookup, V4MAPPED, ALL, ADDRCONFIG } from 'node:dns';
-import os, { tmpdir } from 'node:os';
+import os, { tmpdir, homedir } from 'node:os';
 import http2 from 'http2';
 import require$$1$3 from 'assert';
 import diagnosticsChannel from 'node:diagnostics_channel';
@@ -36,7 +37,6 @@ import require$$1$4, { resolve } from 'path';
 import require$$6 from 'fs';
 import require$$1$5 from 'tty';
 import require$$0$6 from 'os';
-import { spawn } from 'node:child_process';
 
 /**
  * Default language supported by all i18n providers.
@@ -9553,7 +9553,7 @@ function currentViewers(d) {
     return null;
 }
 
-const DEFAULTS = { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3 };
+const DEFAULTS = { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3, clipDevice: "default", clipMinMin: 3, clipMaxMin: 4, clipOnlyMuted: true };
 function normalize(raw) {
     const r = raw || {};
     const user = String(r.username ?? "").trim().replace(/^@+/, "");
@@ -9563,6 +9563,10 @@ function normalize(raw) {
     const mic = String(r.micId ?? "").trim();
     const min = Number(String(r.keepAliveMin ?? "").replace(",", "."));
     const pulse = Number(String(r.pulseSec ?? "").replace(",", "."));
+    const cmin = Number(String(r.clipMinMin ?? "").replace(",", "."));
+    const cmax = Number(String(r.clipMaxMin ?? "").replace(",", "."));
+    const okMin = Number.isFinite(cmin) && cmin >= 0.5 && cmin <= 120 ? cmin : DEFAULTS.clipMinMin;
+    const okMax = Number.isFinite(cmax) && cmax >= 0.5 && cmax <= 120 ? cmax : Math.max(DEFAULTS.clipMaxMin, okMin);
     return {
         username: user,
         perDiamond: Number.isFinite(rate) && rate >= 0 && String(r.perDiamond ?? "") !== "" ? rate : DEFAULTS.perDiamond,
@@ -9571,6 +9575,10 @@ function normalize(raw) {
         keepAlive: r.keepAlive === undefined ? DEFAULTS.keepAlive : r.keepAlive === true || r.keepAlive === "true",
         keepAliveMin: Number.isFinite(min) && min >= 1 && min <= 120 ? min : DEFAULTS.keepAliveMin,
         pulseSec: Number.isFinite(pulse) && pulse >= 1 && pulse <= 30 ? pulse : DEFAULTS.pulseSec,
+        clipDevice: String(r.clipDevice ?? "").trim() || DEFAULTS.clipDevice,
+        clipMinMin: okMin,
+        clipMaxMin: Math.max(okMin, okMax),
+        clipOnlyMuted: r.clipOnlyMuted === undefined ? DEFAULTS.clipOnlyMuted : r.clipOnlyMuted === true || r.clipOnlyMuted === "true",
         ...(key ? { signApiKey: key } : {}),
     };
 }
@@ -98681,10 +98689,78 @@ let SessionFace = (() => {
     return _classThis;
 })();
 
-// Windows-Mikrofon stumm schalten (Endpunkt-Stummschaltung, wie der Stumm-Schalter in den Windows-Soundeinstellungen).
-// Das wirkt auf jedes Programm, das dieses Mikrofon benutzt, also auch auf TikTok Live Studio.
-/** PowerShell-Hilfsprogramm: liest Befehle von stdin (eine Zeile) und antwortet mit je einer JSON-Zeile. Nur ASCII. */
+// Dauerhaft laufender, versteckter PowerShell-Prozess: Befehle (eine Zeile) rein, JSON (eine Zeile) raus.
+class PsHost {
+    proc = null;
+    queue = [];
+    buf = "";
+    script;
+    file;
+    constructor(script, name) { this.script = script; this.file = join(tmpdir(), name); }
+    start() {
+        writeFileSync(this.file, this.script, "utf8");
+        const p = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", this.file], { windowsHide: true });
+        p.stdout.setEncoding("utf8");
+        p.stdout.on("data", (d) => {
+            this.buf += d;
+            let i;
+            while ((i = this.buf.indexOf("\n")) >= 0) {
+                const line = this.buf.slice(0, i).trim();
+                this.buf = this.buf.slice(i + 1);
+                if (!line.startsWith("{") && !line.startsWith("["))
+                    continue;
+                let j;
+                try {
+                    j = JSON.parse(line);
+                }
+                catch {
+                    continue;
+                }
+                if (j && j.ready === true)
+                    continue;
+                const w = this.queue.shift();
+                if (!w)
+                    continue;
+                clearTimeout(w.timer);
+                if (j && !Array.isArray(j) && j.error)
+                    w.reject(new Error(String(j.error)));
+                else
+                    w.resolve(j);
+            }
+        });
+        p.stderr.on("data", () => { });
+        const fail = (why) => { if (this.proc === p)
+            this.proc = null; this.buf = ""; for (const w of this.queue.splice(0)) {
+            clearTimeout(w.timer);
+            w.reject(new Error(why));
+        } };
+        p.on("error", e => fail("PowerShell nicht startbar: " + e.message));
+        p.on("exit", () => fail("PowerShell beendet"));
+        this.proc = p;
+    }
+    request(cmd, timeoutMs = 20000) {
+        if (!this.proc)
+            this.start();
+        const p = this.proc;
+        return new Promise((resolve, reject) => {
+            const timer = setTimeout(() => { try {
+                p.kill();
+            }
+            catch { /* egal */ } reject(new Error("Zeitueberschreitung")); }, timeoutMs);
+            this.queue.push({ resolve, reject, timer });
+            p.stdin.write(cmd + "\n");
+        });
+    }
+    dispose() { try {
+        this.proc?.kill();
+    }
+    catch { /* egal */ } }
+}
+
+// PowerShell-Hilfsprogramme (reiner ASCII-Text, keine Abhaengigkeiten, deshalb direkt testbar).
+/** Mikrofon: list | get <id> | set <id> 0|1 */
 const PS_SCRIPT = String.raw `$ErrorActionPreference = 'Stop'
+[Console]::InputEncoding = [System.Text.Encoding]::UTF8
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 Add-Type -TypeDefinition @'
 using System;
@@ -98774,73 +98850,284 @@ while (($line = [Console]::In.ReadLine()) -ne $null) {
   }
 }
 `;
+/** Saetze: devices | play<TAB>geraet<TAB>datei | rec_start | rec_stop<TAB>datei */
+const CLIP_PS_SCRIPT = String.raw `$ErrorActionPreference = 'Stop'
+[Console]::InputEncoding = [System.Text.Encoding]::UTF8
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+Add-Type -TypeDefinition @'
+using System;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Runtime.InteropServices;
+[StructLayout(LayoutKind.Sequential, Pack = 1)]
+public struct WAVEFORMATEX { public ushort wFormatTag; public ushort nChannels; public uint nSamplesPerSec; public uint nAvgBytesPerSec; public ushort nBlockAlign; public ushort wBitsPerSample; public ushort cbSize; }
+[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+public struct WAVEOUTCAPS { public ushort wMid; public ushort wPid; public uint vDriverVersion; [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string szPname; public uint dwFormats; public ushort wChannels; public ushort wReserved1; public uint dwSupport; }
+public static class Clip {
+  [DllImport("winmm.dll", CharSet = CharSet.Unicode)] static extern int mciSendString(string cmd, StringBuilder ret, int retLen, IntPtr cb);
+  [DllImport("winmm.dll", CharSet = CharSet.Unicode)] static extern bool mciGetErrorString(int err, StringBuilder buf, int len);
+  [DllImport("winmm.dll")] static extern int waveOutGetNumDevs();
+  [DllImport("winmm.dll", CharSet = CharSet.Unicode)] static extern int waveOutGetDevCaps(IntPtr id, ref WAVEOUTCAPS caps, int size);
+  [DllImport("winmm.dll")] static extern int waveOutOpen(out IntPtr h, IntPtr id, ref WAVEFORMATEX fmt, IntPtr cb, IntPtr inst, int flags);
+  [DllImport("winmm.dll")] static extern int waveOutPrepareHeader(IntPtr h, IntPtr hdr, int size);
+  [DllImport("winmm.dll")] static extern int waveOutWrite(IntPtr h, IntPtr hdr, int size);
+  [DllImport("winmm.dll")] static extern int waveOutUnprepareHeader(IntPtr h, IntPtr hdr, int size);
+  [DllImport("winmm.dll")] static extern int waveOutReset(IntPtr h);
+  [DllImport("winmm.dll")] static extern int waveOutClose(IntPtr h);
+
+  static void Mci(string cmd, bool ignore) {
+    StringBuilder sb = new StringBuilder(256);
+    int e = mciSendString(cmd, sb, 256, IntPtr.Zero);
+    if (e != 0 && !ignore) { StringBuilder m = new StringBuilder(256); mciGetErrorString(e, m, 256); throw new Exception("Aufnahme: " + m.ToString()); }
+  }
+  public static void RecStart() {
+    Mci("close rec", true);
+    try {
+      Mci("open new type waveaudio alias rec", false);
+      Mci("set rec time format ms", false);
+      Mci("set rec bitspersample 16", false);
+      Mci("set rec samplespersec 44100", false);
+      Mci("set rec channels 1", false);
+      Mci("set rec alignment 2", false);
+      Mci("set rec bytespersec 88200", false);
+      Mci("record rec", false);
+    } catch { Mci("close rec", true); throw; }
+  }
+  public static void RecStop(string path) {
+    try { Mci("stop rec", false); Mci("save rec \"" + path + "\" wait", false); }
+    finally { Mci("close rec", true); }
+  }
+
+  public static string[] Names() {
+    int n = waveOutGetNumDevs(); string[] r = new string[n];
+    for (int i = 0; i < n; i++) { WAVEOUTCAPS c = new WAVEOUTCAPS(); waveOutGetDevCaps(new IntPtr(i), ref c, Marshal.SizeOf(typeof(WAVEOUTCAPS))); r[i] = c.szPname; }
+    return r;
+  }
+  static IntPtr FindDev(string name) {
+    if (string.IsNullOrEmpty(name) || name == "default") return new IntPtr(-1);
+    string[] n = Names();
+    for (int i = 0; i < n.Length; i++) if (n[i] == name) return new IntPtr(i);
+    for (int i = 0; i < n.Length; i++) if (n[i].Length > 0 && (n[i].StartsWith(name) || name.StartsWith(n[i]))) return new IntPtr(i);
+    return new IntPtr(-1);
+  }
+  public static void Play(string device, string path) {
+    byte[] b = File.ReadAllBytes(path);
+    if (b.Length < 44 || Encoding.ASCII.GetString(b, 0, 4) != "RIFF" || Encoding.ASCII.GetString(b, 8, 4) != "WAVE") throw new Exception("keine gueltige WAV-Datei");
+    WAVEFORMATEX f = new WAVEFORMATEX(); bool haveFmt = false; int dataOff = -1, dataLen = 0, pos = 12;
+    while (pos + 8 <= b.Length) {
+      string id = Encoding.ASCII.GetString(b, pos, 4); int len = BitConverter.ToInt32(b, pos + 4); int body = pos + 8;
+      if (id == "fmt ") {
+        f.wFormatTag = BitConverter.ToUInt16(b, body); f.nChannels = BitConverter.ToUInt16(b, body + 2); f.nSamplesPerSec = BitConverter.ToUInt32(b, body + 4);
+        f.nAvgBytesPerSec = BitConverter.ToUInt32(b, body + 8); f.nBlockAlign = BitConverter.ToUInt16(b, body + 12); f.wBitsPerSample = BitConverter.ToUInt16(b, body + 14); f.cbSize = 0; haveFmt = true;
+      } else if (id == "data") { dataOff = body; dataLen = Math.Min(len, b.Length - body); break; }
+      pos = body + len + (len & 1);
+    }
+    if (!haveFmt || dataOff < 0 || dataLen <= 0) throw new Exception("WAV-Datei ist leer oder beschaedigt");
+    if (f.wFormatTag != 1) throw new Exception("nur unkomprimierte WAV-Dateien (PCM) werden unterstuetzt");
+    IntPtr h; int r = waveOutOpen(out h, FindDev(device), ref f, IntPtr.Zero, IntPtr.Zero, 0);
+    if (r != 0) throw new Exception("Ausgabegeraet nicht ladbar (Fehler " + r + ")");
+    IntPtr data = Marshal.AllocHGlobal(dataLen); Marshal.Copy(b, dataOff, data, dataLen);
+    IntPtr hdr = Marshal.AllocHGlobal(48); for (int i = 0; i < 48; i += 8) Marshal.WriteInt64(hdr, i, 0);
+    Marshal.WriteIntPtr(hdr, 0, data); Marshal.WriteInt32(hdr, 8, dataLen);
+    bool prepared = false;
+    try {
+      if (waveOutPrepareHeader(h, hdr, 48) != 0) throw new Exception("Wiedergabe nicht vorbereitbar");
+      prepared = true;
+      if (waveOutWrite(h, hdr, 48) != 0) throw new Exception("Wiedergabe fehlgeschlagen");
+      DateTime end = DateTime.UtcNow.AddSeconds((double)dataLen / Math.Max(1, f.nAvgBytesPerSec) + 3);
+      while ((Marshal.ReadInt32(hdr, 24) & 1) == 0 && DateTime.UtcNow < end) Thread.Sleep(40);
+    } finally {
+      waveOutReset(h);
+      if (prepared) waveOutUnprepareHeader(h, hdr, 48);
+      waveOutClose(h); Marshal.FreeHGlobal(hdr); Marshal.FreeHGlobal(data);
+    }
+  }
+}
+'@
+Write-Output '{"ready":true}'
+while (($line = [Console]::In.ReadLine()) -ne $null) {
+  try {
+    $p = $line.TrimEnd([char]13).Split([char]9)
+    if ($p[0] -eq 'devices') {
+      Write-Output (ConvertTo-Json -Compress -InputObject @([Clip]::Names()))
+    } elseif ($p[0] -eq 'play') {
+      [Clip]::Play($p[1], $p[2])
+      Write-Output '{"ok":true}'
+    } elseif ($p[0] -eq 'rec_start') {
+      [Clip]::RecStart()
+      Write-Output '{"ok":true}'
+    } elseif ($p[0] -eq 'rec_stop') {
+      [Clip]::RecStop($p[1])
+      Write-Output '{"ok":true}'
+    } else {
+      Write-Output '{"error":"unbekannter Befehl"}'
+    }
+  } catch {
+    Write-Output (ConvertTo-Json -Compress -InputObject @{ error = $_.Exception.Message })
+  }
+}
+`;
+
+// Sprach-Saetze aufnehmen (WAV) und auf einem waehlbaren Ausgabegeraet abspielen. Nur Windows-Bordmittel (winmm), nichts zu installieren.
+class WindowsClipAudio {
+    host = new PsHost(CLIP_PS_SCRIPT, "tiktok-live-stats-clips.ps1");
+    async devices() { return (await this.host.request("devices")); }
+    async play(device, file) { await this.host.request(`play\t${device || "default"}\t${file}`, 180_000); }
+    async recStart() { await this.host.request("rec_start"); }
+    async recStop(file) { await this.host.request(`rec_stop\t${file}`, 60_000); }
+    dispose() { this.host.dispose(); }
+}
+class UnavailableClipAudio {
+    fail() { throw new Error("nur Windows"); }
+    async devices() { return this.fail(); }
+    async play() { return this.fail(); }
+    async recStart() { return this.fail(); }
+    async recStop() { return this.fail(); }
+}
+const createClipAudio = () => (process.platform === "win32" ? new WindowsClipAudio() : new UnavailableClipAudio());
+
+const isCable = (device) => /cable input/i.test(device);
+class ClipPlayer {
+    enabled = false;
+    playing = false;
+    next = 0;
+    last = "";
+    error = null;
+    files;
+    audio;
+    mute;
+    opts;
+    now;
+    rand;
+    sleep;
+    constructor(files, audio, mute, opts, now = Date.now, rand = Math.random, sleep = ms => new Promise(r => setTimeout(r, ms))) {
+        this.files = files;
+        this.audio = audio;
+        this.mute = mute;
+        this.opts = opts;
+        this.now = now;
+        this.rand = rand;
+        this.sleep = sleep;
+    }
+    interval() { const o = this.opts(); return (o.minSec + this.rand() * Math.max(0, o.maxSec - o.minSec)) * 1000; }
+    setEnabled(on) { this.enabled = on; this.error = null; this.next = on ? this.now() + this.interval() : 0; }
+    toggle() { this.setEnabled(!this.enabled); return this.enabled; }
+    view() {
+        return { enabled: this.enabled, count: this.files().length, playing: this.playing, nextSec: this.enabled && !this.playing ? Math.max(0, Math.ceil((this.next - this.now()) / 1000)) : null, error: this.error };
+    }
+    /** Jede Sekunde aufrufen. */
+    async tick() {
+        if (!this.enabled || this.playing || this.now() < this.next)
+            return;
+        const o = this.opts();
+        if (o.onlyWhenMuted && !this.mute.isMuted()) {
+            this.next = this.now() + this.interval();
+            return;
+        } // du bist da: keinen Satz abspielen
+        const list = this.files();
+        if (!list.length) {
+            this.error = "keine Saetze";
+            this.next = this.now() + this.interval();
+            return;
+        }
+        let pick = list[Math.floor(this.rand() * list.length) % list.length];
+        if (list.length > 1 && pick === this.last)
+            pick = list[(list.indexOf(pick) + 1) % list.length];
+        this.playing = true;
+        let opened = false;
+        try {
+            if (!isCable(o.device) && this.mute.isMuted()) {
+                await this.mute.beginClip();
+                opened = true;
+                await this.sleep(300);
+            } // Mikrofon muss den Lautsprecher hoeren
+            await this.audio.play(o.device, pick);
+            this.error = null;
+            this.last = pick;
+            if (opened)
+                await this.sleep(400);
+        }
+        catch (e) {
+            this.error = e.message;
+        }
+        finally {
+            if (opened) {
+                try {
+                    await this.mute.endClip();
+                }
+                catch { /* naechster Tick versucht es nicht erneut; Stumm-Logik korrigiert sich ueber den Mikrofon-Zustand */ }
+            }
+            this.playing = false;
+            this.next = this.now() + this.interval();
+        }
+    }
+}
+/** Aufnahme eines neuen Satzes (Taste: starten / stoppen, nach maxSec automatisch). */
+class Recorder {
+    startedAt = 0;
+    recording = false;
+    savedAt = null;
+    error = null;
+    audio;
+    newPath;
+    now;
+    maxSec;
+    constructor(audio, newPath, now = Date.now, maxSec = 30) { this.audio = audio; this.newPath = newPath; this.now = now; this.maxSec = maxSec; }
+    view() { return { recording: this.recording, seconds: this.recording ? Math.floor((this.now() - this.startedAt) / 1000) : 0, savedAt: this.savedAt, error: this.error }; }
+    async toggle(micMuted) {
+        if (this.recording)
+            return this.stop();
+        if (micMuted) {
+            this.error = "Mikro ist stumm";
+            throw new Error(this.error);
+        }
+        try {
+            await this.audio.recStart();
+            this.recording = true;
+            this.startedAt = this.now();
+            this.error = null;
+            this.savedAt = null;
+        }
+        catch (e) {
+            this.error = e.message;
+            throw e;
+        }
+    }
+    async stop() {
+        if (!this.recording)
+            return;
+        this.recording = false;
+        try {
+            await this.audio.recStop(this.newPath());
+            this.savedAt = this.now();
+            this.error = null;
+        }
+        catch (e) {
+            this.error = e.message;
+            throw e;
+        }
+    }
+    /** Jede Sekunde: nach maxSec automatisch beenden. */
+    async tick() {
+        if (this.recording && this.now() - this.startedAt >= this.maxSec * 1000) {
+            try {
+                await this.stop();
+            }
+            catch { /* Fehler steht in view() */ }
+        }
+    }
+}
+
+// Windows-Mikrofon stumm schalten (Endpunkt-Stummschaltung, wie der Stumm-Schalter in den Windows-Soundeinstellungen).
+// Das wirkt auf jedes Programm, das dieses Mikrofon benutzt, also auch auf TikTok Live Studio.
 /** Windows-Umsetzung ueber einen dauerhaft laufenden, versteckten PowerShell-Prozess. */
 class WindowsMic {
-    proc = null;
-    queue = [];
-    buf = "";
-    scriptPath = join(tmpdir(), "tiktok-live-stats-mic.ps1");
-    start() {
-        writeFileSync(this.scriptPath, PS_SCRIPT, "utf8");
-        const p = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", this.scriptPath], { windowsHide: true });
-        p.stdout.setEncoding("utf8");
-        p.stdout.on("data", (d) => {
-            this.buf += d;
-            let i;
-            while ((i = this.buf.indexOf("\n")) >= 0) {
-                const line = this.buf.slice(0, i).trim();
-                this.buf = this.buf.slice(i + 1);
-                if (!line.startsWith("{") && !line.startsWith("["))
-                    continue;
-                let j;
-                try {
-                    j = JSON.parse(line);
-                }
-                catch {
-                    continue;
-                }
-                if (j && j.ready === true)
-                    continue;
-                const w = this.queue.shift();
-                if (!w)
-                    continue;
-                clearTimeout(w.timer);
-                if (j && j.error)
-                    w.reject(new Error(String(j.error)));
-                else
-                    w.resolve(j);
-            }
-        });
-        p.stderr.on("data", () => { });
-        const fail = (why) => { if (this.proc === p)
-            this.proc = null; for (const w of this.queue.splice(0)) {
-            clearTimeout(w.timer);
-            w.reject(new Error(why));
-        } };
-        p.on("error", e => fail("PowerShell nicht startbar: " + e.message));
-        p.on("exit", () => fail("PowerShell beendet"));
-        this.proc = p;
-    }
-    request(cmd, timeoutMs = 20000) {
-        if (!this.proc)
-            this.start();
-        const p = this.proc;
-        return new Promise((resolve, reject) => {
-            const timer = setTimeout(() => { try {
-                p.kill();
-            }
-            catch { /* egal */ } reject(new Error("Zeitueberschreitung")); }, timeoutMs);
-            this.queue.push({ resolve, reject, timer });
-            p.stdin.write(cmd + "\n");
-        });
-    }
-    async list() { return (await this.request("list")); }
-    async getMuted(id) { return (await this.request("get " + (id || "default"))).muted === true; }
-    async setMuted(id, muted) { await this.request(`set ${id || "default"} ${muted ? 1 : 0}`); }
-    dispose() { try {
-        this.proc?.kill();
-    }
-    catch { /* egal */ } }
+    host = new PsHost(PS_SCRIPT, "tiktok-live-stats-mic.ps1");
+    async list() { return (await this.host.request("list")); }
+    async getMuted(id) { return (await this.host.request("get " + (id || "default"))).muted === true; }
+    async setMuted(id, muted) { await this.host.request(`set ${id || "default"} ${muted ? 1 : 0}`); }
+    dispose() { this.host.dispose(); }
 }
 /** Ersatz fuer Systeme ohne Windows (Mac, Tests). */
 class UnavailableMic {
@@ -98852,9 +99139,6 @@ class UnavailableMic {
 const createMic = () => (process.platform === "win32" ? new WindowsMic() : new UnavailableMic());
 
 class MuteController {
-    mic;
-    opts;
-    now;
     muted = false;
     pulsing = false;
     known = false;
@@ -98862,17 +99146,19 @@ class MuteController {
     pulseEnd = 0;
     error = null;
     busy = false;
-    constructor(mic, opts, now = Date.now) {
-        this.mic = mic;
-        this.opts = opts;
-        this.now = now;
-    }
+    clipOpen = false;
+    mic;
+    opts;
+    now;
+    constructor(mic, opts, now = Date.now) { this.mic = mic; this.opts = opts; this.now = now; }
     id() { const v = this.opts().micId; return v && v !== "default" ? v : "default"; }
     view() {
         const o = this.opts();
         const next = this.muted && !this.pulsing && o.keepAlive && Number.isFinite(this.nextPulse) ? Math.max(0, Math.ceil((this.nextPulse - this.now()) / 1000)) : null;
         return { known: this.known, muted: this.muted, pulsing: this.pulsing, nextPulseSec: next, error: this.error };
     }
+    /** Soll der Mikrofon-Zustand gerade als "stumm" gelten (du bist weg)? Auch waehrend eines kurzen Entstummens. */
+    isMuted() { return this.muted; }
     /** Taste gedrueckt: stumm <-> an. Waehrend eines Pulses heisst das: Ton bleibt an. */
     async toggle() {
         const o = this.opts();
@@ -98896,6 +99182,32 @@ class MuteController {
             this.error = e.message;
             throw e;
         }
+    }
+    /** Fuer einen abgespielten Satz: Mikrofon oeffnen, falls es stumm ist (und offen halten, bis endClip). */
+    async beginClip() {
+        if (this.pulsing) {
+            this.pulseEnd = Infinity;
+            this.clipOpen = true;
+            return;
+        }
+        if (!this.muted)
+            return;
+        await this.mic.setMuted(this.id(), false);
+        this.pulsing = true;
+        this.pulseEnd = Infinity;
+        this.clipOpen = true;
+    }
+    /** Satz zu Ende: wieder stumm schalten (ausser du hast inzwischen selbst "Ton an" gedrueckt). */
+    async endClip() {
+        if (!this.clipOpen)
+            return;
+        this.clipOpen = false;
+        if (!this.pulsing)
+            return;
+        await this.mic.setMuted(this.id(), true);
+        this.pulsing = false;
+        this.muted = true;
+        this.nextPulse = this.now() + this.opts().intervalSec * 1000;
     }
     /** Jede Sekunde aufrufen: Zustand des Mikrofons lesen, Puls ausloesen/beenden. */
     async tick() {
@@ -98940,7 +99252,7 @@ class MuteController {
     }
 }
 
-const mmss = (n) => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+const mmss$1 = (n) => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
 const mic = createMic();
 const muteControl = new MuteController(mic, () => ({
     micId: runtime.config.micId, keepAlive: runtime.config.keepAlive, intervalSec: runtime.config.keepAliveMin * 60, pulseSec: runtime.config.pulseSec,
@@ -98972,21 +99284,21 @@ let MuteAction = (() => {
             const dot = v.error ? "#ff4d4d" : "#2ee66b";
             if (!v.muted)
                 return { label: "MIKROFON", value: "AN", sub: "Taste = stumm", color: "#2ee66b", dot };
-            const sub = v.pulsing ? "kurz an …" : v.nextPulseSec != null ? "Puls in " + mmss(v.nextPulseSec) : "Puls aus";
+            const sub = v.pulsing ? "kurz an …" : v.nextPulseSec != null ? "Puls in " + mmss$1(v.nextPulseSec) : "Puls aus";
             return { label: "MIKROFON", value: "STUMM", sub, color: "#ffc83d", dot };
         }
         refresh() { for (const a of this.actions)
             if (a.isKey())
                 void a.setImage(faceUri(this.face())); }
-        /** Jede Sekunde: Zustand lesen/Puls steuern (nur solange eine Stumm-Taste sichtbar ist) und neu zeichnen. */
+        /** Jede Sekunde: Zustand lesen/Puls steuern (solange die Taste sichtbar oder stumm ist) und neu zeichnen. */
         async poll() {
             let visible = false;
             for (const _ of this.actions) {
                 visible = true;
                 break;
             }
-            if (!visible)
-                return;
+            if (!visible && !muteControl.isMuted())
+                return; // auch bei umgeschalteter Seite weiterlaufen, solange stumm (sonst fehlt der Puls)
             await muteControl.tick();
             this.refresh();
         }
@@ -99004,11 +99316,130 @@ let MuteAction = (() => {
     return _classThis;
 })();
 
+const mmss = (n) => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+const win = process.platform === "win32";
+/** ...\Dokumente\TikTok Live Stats\Saetze  (hier landen aufgenommene Saetze; eigene .wav-Dateien kannst du hineinlegen) */
+const clipDir = () => join(homedir(), "Documents", "TikTok Live Stats", "Saetze");
+const ensureClipDir = () => { mkdirSync(clipDir(), { recursive: true }); return clipDir(); };
+const listClips = () => { try {
+    return readdirSync(clipDir()).filter(f => /\.wav$/i.test(f)).map(f => join(clipDir(), f));
+}
+catch {
+    return [];
+} };
+const clipAudio = createClipAudio();
+const stamp = () => new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14); // 20261114103005
+const player = new ClipPlayer(listClips, clipAudio, muteControl, () => {
+    const c = runtime.config;
+    return { minSec: c.clipMinMin * 60, maxSec: c.clipMaxMin * 60, device: c.clipDevice, onlyWhenMuted: c.clipOnlyMuted };
+});
+const recorder = new Recorder(clipAudio, () => { ensureClipDir(); return join(clipDir(), `satz-${stamp()}.wav`); });
+const plural = (n) => `${n} ${n === 1 ? "Satz" : "Sätze"}`;
+/** Taste: Saetze automatisch abspielen an/aus (Status und Countdown bis zum naechsten Satz). */
+let ClipsAction = (() => {
+    let _classDecorators = [action({ UUID: "com.kilian.tiktok-live.clips" })];
+    let _classDescriptor;
+    let _classExtraInitializers = [];
+    let _classThis;
+    let _classSuper = SingletonAction;
+    (class extends _classSuper {
+        static { _classThis = this; }
+        static {
+            const _metadata = typeof Symbol === "function" && Symbol.metadata ? Object.create(_classSuper[Symbol.metadata] ?? null) : void 0;
+            __esDecorate(null, _classDescriptor = { value: _classThis }, _classDecorators, { kind: "class", name: _classThis.name, metadata: _metadata }, null, _classExtraInitializers);
+            _classThis = _classDescriptor.value;
+            if (_metadata) Object.defineProperty(_classThis, Symbol.metadata, { enumerable: true, configurable: true, writable: true, value: _metadata });
+            __runInitializers(_classThis, _classExtraInitializers);
+        }
+        face() {
+            if (!win)
+                return { label: "SÄTZE", value: "–", sub: "nur Windows", dim: true, color: "#8a8f9c" };
+            const v = player.view();
+            if (!v.enabled)
+                return { label: "SÄTZE", value: "AUS", sub: plural(v.count), color: "#8a8f9c" };
+            if (v.error && !v.playing)
+                return { label: "SÄTZE", value: "AN", sub: v.error.length > 14 ? "Fehler" : v.error, color: "#ffc83d", dot: "#ff4d4d" };
+            return { label: "SÄTZE", value: "AN", sub: v.playing ? "spielt …" : v.nextSec != null ? "nächster " + mmss(v.nextSec) : "", color: "#4da3ff", dot: "#2ee66b" };
+        }
+        refresh() { for (const a of this.actions)
+            if (a.isKey())
+                void a.setImage(faceUri(this.face())); }
+        onWillAppear(_ev) { this.refresh(); }
+        async onKeyDown(ev) {
+            if (!win) {
+                await ev.action.showAlert();
+                return;
+            }
+            if (!player.view().enabled && listClips().length === 0) {
+                ensureClipDir();
+                await ev.action.showAlert();
+                this.refresh();
+                return;
+            } // erst Saetze aufnehmen
+            player.toggle();
+            this.refresh();
+        }
+    });
+    return _classThis;
+})();
+/** Taste: neuen Satz aufnehmen (druecken = Start, nochmal druecken = Stopp, speichert als .wav). */
+let RecordAction = (() => {
+    let _classDecorators = [action({ UUID: "com.kilian.tiktok-live.record" })];
+    let _classDescriptor;
+    let _classExtraInitializers = [];
+    let _classThis;
+    let _classSuper = SingletonAction;
+    (class extends _classSuper {
+        static { _classThis = this; }
+        static {
+            const _metadata = typeof Symbol === "function" && Symbol.metadata ? Object.create(_classSuper[Symbol.metadata] ?? null) : void 0;
+            __esDecorate(null, _classDescriptor = { value: _classThis }, _classDecorators, { kind: "class", name: _classThis.name, metadata: _metadata }, null, _classExtraInitializers);
+            _classThis = _classDescriptor.value;
+            if (_metadata) Object.defineProperty(_classThis, Symbol.metadata, { enumerable: true, configurable: true, writable: true, value: _metadata });
+            __runInitializers(_classThis, _classExtraInitializers);
+        }
+        face() {
+            if (!win)
+                return { label: "AUFNAHME", value: "–", sub: "nur Windows", dim: true, color: "#8a8f9c" };
+            const v = recorder.view();
+            if (v.recording)
+                return { label: "AUFNAHME", value: mmss(v.seconds), sub: "Taste = Stopp", color: "#ff4d4d", dot: "#ff4d4d" };
+            if (v.error)
+                return { label: "AUFNAHME", value: "!", sub: v.error.length > 16 ? "Fehler" : v.error, color: "#ff4d4d" };
+            if (v.savedAt && Date.now() - v.savedAt < 4000)
+                return { label: "AUFNAHME", value: "OK", sub: "gespeichert", color: "#2ee66b" };
+            return { label: "AUFNAHME", value: "REC", sub: plural(listClips().length), color: "#ff4d4d" };
+        }
+        refresh() { for (const a of this.actions)
+            if (a.isKey())
+                void a.setImage(faceUri(this.face())); }
+        onWillAppear(_ev) { this.refresh(); }
+        async onKeyDown(ev) {
+            if (!win) {
+                await ev.action.showAlert();
+                return;
+            }
+            try {
+                await recorder.toggle(muteControl.isMuted());
+            }
+            catch {
+                await ev.action.showAlert();
+            }
+            this.refresh();
+        }
+    });
+    return _classThis;
+})();
+
 const all = [new ViewersFace(), new EarningsFace(), new LikesFace(), new FollowersFace(), new GiftsFace(), new SessionFace()];
 const mute = new MuteAction();
 for (const a of all)
     streamDeck.actions.registerAction(a);
 streamDeck.actions.registerAction(mute);
+const clips = new ClipsAction();
+const record = new RecordAction();
+streamDeck.actions.registerAction(clips);
+streamDeck.actions.registerAction(record);
 // Tasten hoechstens einmal pro Sekunde neu zeichnen (TikTok-Likes koennen im Sekundentakt sehr oft kommen)
 let pending = false;
 const repaint = () => { pending = false; for (const a of all)
@@ -99019,20 +99450,37 @@ runtime.onAnyChange(() => { if (!pending) {
 } });
 setInterval(repaint, 5000); // Live-Dauer weiterlaufen lassen
 setInterval(() => void mute.poll(), 1000); // Stumm-Taste: Mikrofon-Zustand lesen, Puls steuern
+setInterval(() => { void player.tick(); void recorder.tick(); clips.refresh(); record.refresh(); }, 1000); // Saetze: abspielen / Aufnahme / Anzeige
 streamDeck.settings.onDidReceiveGlobalSettings(ev => runtime.apply(ev.settings));
 // Einstellungsseite fragt die Mikrofon-Liste an (Auswahlfeld "Mikrofon")
 streamDeck.ui.onSendToPlugin(async (ev) => {
     const p = ev.payload;
-    if (p?.event !== "getMics")
-        return;
-    let items = [{ label: "Standard-Mikrofon (Windows)", value: "default" }];
-    try {
-        items = items.concat((await mic.list()).map(m => ({ label: m.name + (m.isDefault ? " (Standard)" : ""), value: m.id })));
+    if (p?.event === "getMics") {
+        let items = [{ label: "Standard-Mikrofon (Windows)", value: "default" }];
+        try {
+            items = items.concat((await mic.list()).map(m => ({ label: m.name + (m.isDefault ? " (Standard)" : ""), value: m.id })));
+        }
+        catch {
+            items = [{ label: "Nur unter Windows verfügbar", value: "default" }];
+        }
+        await streamDeck.ui.sendToPropertyInspector({ event: "getMics", items });
     }
-    catch {
-        items = [{ label: "Nur unter Windows verfügbar", value: "default" }];
+    else if (p?.event === "getOutputs") {
+        let items = [{ label: "Standard-Lautsprecher (Windows)", value: "default" }];
+        try {
+            items = items.concat((await clipAudio.devices()).filter(n => n).map(n => ({ label: n, value: n })));
+        }
+        catch {
+            items = [{ label: "Nur unter Windows verfügbar", value: "default" }];
+        }
+        await streamDeck.ui.sendToPropertyInspector({ event: "getOutputs", items });
     }
-    await streamDeck.ui.sendToPropertyInspector({ event: "getMics", items });
+    else if (p?.event === "openClips" && process.platform === "win32") {
+        try {
+            spawn("explorer.exe", [ensureClipDir()], { detached: true, stdio: "ignore" }).unref();
+        }
+        catch { /* egal */ }
+    }
 });
 await streamDeck.connect();
 runtime.apply((await streamDeck.settings.getGlobalSettings()));

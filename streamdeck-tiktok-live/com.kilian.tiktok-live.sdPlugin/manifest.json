@@ -134,6 +134,36 @@
           "ShowTitle": false
         }
       ]
+    },
+    {
+      "UUID": "com.kilian.tiktok-live.clips",
+      "Name": "Sätze abspielen",
+      "Tooltip": "Spielt alle paar Minuten einen deiner aufgenommenen Sätze ab (an/aus). Nur Windows.",
+      "Icon": "imgs/actions/clips",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/clips-key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "UUID": "com.kilian.tiktok-live.record",
+      "Name": "Satz aufnehmen",
+      "Tooltip": "Drücken = Aufnahme starten, nochmal drücken = Stopp und speichern. Nur Windows.",
+      "Icon": "imgs/actions/record",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/record-key",
+          "ShowTitle": false
+        }
+      ]
     }
   ]
 }
