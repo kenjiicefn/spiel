@@ -74,8 +74,9 @@ Pause (≈75 s, Dorf + Infos) → **Ansage** einer Entscheidung → **Abstimmung
 
 ## 6. Stimmen
 - 15 Sätze sind wegen der TikTok-Regeln abgeschaltet (Liste `AUS` in `tools/saetze.js`, in `lines.json` mit `"off": true`); die MP3-Dateien bleiben liegen.
-- 100 Sätze des Präsidenten liegen als MP3 in `public/voices/` (Stimme „DiMario – Energetic and Fun“, Multilingual v2, Stability 40 %, Similarity 75 %, Style 35 %, Speed 1,1 – wie in den Videos).
-- Noch ohne Aufnahme (ElevenLabs-Guthaben war aufgebraucht): `ansage-don-job-01` und `ansage-partei-01`. Für diese zwei Entscheidungen spricht der Präsident die allgemeine Ansage („Zeit für eine Entscheidung!“); die Frage steht trotzdem auf der Karte. Nachholen: `node tools/generate-voices.js` (mit ElevenLabs-Schlüssel).
+- **Seit 1.7.0: 196 Sätze** (94 neue: Dank, Haus-Stile, „Wo ist mein Haus?“, Abstimmung, Follow, Idle, Don Sero …). Alle Clips sind aufgenommen; neue Sätze eintragen in `tools/saetze.js` (Block „Neue Sätze“), dann `npm run lines` und `node tools/generate-voices.js`. Die Stimme „DiMario – Energetic and Fun“ liegt in der ElevenLabs-Bibliothek (ID `DQ4rTqXxHr077oQgsA9D`), ein Schlüssel `ELEVENLABS_API_KEY` genügt.
+- Frühere Angabe: 100 Sätze des Präsidenten liegen als MP3 in `public/voices/` (Stimme „DiMario – Energetic and Fun“, Multilingual v2, Stability 40 %, Similarity 75 %, Style 35 %, Speed 1,1 – wie in den Videos).
+- `ansage-don-job-01` und `ansage-partei-01` sind seit 1.7.0 ebenfalls aufgenommen.
 - Das Ergebnis einer Abstimmung spricht der Präsident allgemein („Hat geklappt!“ / „Oh nein…“); der genaue Text steht auf der Ergebnis-Karte.
 
 ## 7. Anpassen

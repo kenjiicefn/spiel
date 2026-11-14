@@ -164,6 +164,158 @@ export const SAETZE = {
   ],
 };
 
+// ---------- Neue Sätze (1.7): hängen hinten an, damit die alten Nummern gleich bleiben ----------
+// Regeln: Zahlen ausschreiben, keine Zuschauer-Namen, nichts über Geschenke außer reinem Dank (Kategorie "geschenk-dank").
+const NEU = {
+  'geschenk-dank': [
+    'Danke dir! Das ist lieb von dir.',
+    'Vielen Dank! Heinzistan winkt zurück.',
+    'Oh, danke! Ich werd ganz rot.',
+    'Dankeschön! Schön, dass du da bist.',
+    'Danke, danke, danke! Frau Zahl hat es gesehen.',
+    'Das ist nett von dir. Danke!',
+    'Ein herzliches Dankeschön aus dem ganzen Dorf!',
+    'Danke! Bauer Heinz zieht seinen Hut. Also die Mütze.',
+  ],
+  'haus-stil': [
+    'Umbau genehmigt! Das Haus sieht gleich ganz anders aus.',
+    'Maxima, neuer Anstrich! Der Wunsch kam direkt aus dem Chat.',
+    'Das Bauamt stempelt: Stilwechsel erlaubt.',
+    'Ein Hoch auf die Architektur! Sieht richtig gut aus.',
+    'Frau Zahl hat die Pläne schon gezeichnet. Und zweimal nachgerechnet.',
+  ],
+  'haus-stil-militaer': [
+    'Achtung! Ein Militärhaus in Heinzistan. Stillgestanden, alle Hühner!',
+    'Die Kaserne steht. Frühstück ist um sechs, Döner um sieben.',
+  ],
+  'haus-stil-bauernhof': [
+    'Ein Bauernhof! Bauer Heinz ist begeistert und gibt sofort Tipps.',
+    'Muh! Der neue Bauernhof hat schon Besuch von einer Kuh.',
+  ],
+  'haus-stil-doener': [
+    'Ein neuer Dönerladen! Juri bekommt endlich Konkurrenz.',
+    'Döner im Dorf, die Zweite. Der Spieß dreht sich schon.',
+  ],
+  'haus-stil-burg': [
+    'Eine Ritterburg! Fehlt nur noch der Drache.',
+    'Zugbrücke hoch! Die Burg ist bezugsfertig.',
+  ],
+  'haus-stil-pirat': [
+    'Ahoi! Ein Piratenhaus mitten im Dorf. Wo ist das Meer?',
+    'Yo ho ho! Die Piraten haben angelegt. Ohne Schiff.',
+  ],
+  'haus-stil-eis': [
+    'Ein Iglu in Heinzistan! Brr, da brauche ich eine Mütze.',
+    'Das Iglu steht. Zum Glück schmilzt es nicht.',
+  ],
+  'haus-suche': [
+    'Dein Haus? Moment, ich schau mal auf den Stadtplan.',
+    'Wo dein Haus steht? Folge dem Pfeil! Also der Kamera.',
+    'Kein Problem, ich zeig es dir. Einmal quer durchs Dorf.',
+    'Hier ist es! Da wohnst du.',
+  ],
+  'haus-keins': [
+    'Noch kein Haus gefunden? Wer folgt, bekommt eins. Maxima baut sofort.',
+    'Da steht noch nichts. Folge, und es wird gebaut.',
+  ],
+  'begruessung': [
+    'Willkommen zurück in Heinzistan! Das Dorf ist wach.',
+    'Guten Tag, ihr Lieben! Heute gibt es viel zu entscheiden.',
+  ],
+  'beitritt': [
+    'Ein neuer Gast! Setz dich, es gibt Döner.',
+    'Willkommen am Dorfplatz! Schau dir in Ruhe alles an.',
+    'Hallo und herzlich willkommen! Heinzistan freut sich.',
+  ],
+  'follow': [
+    'Ein neuer Bürger! Dein Haus steht schon, der Schlüssel liegt unter der Matte.',
+    'Willkommen in der Nachbarschaft! Maxima bringt gleich Kuchen.',
+    'Ein Haus mehr, ein Freund mehr. Schön, dass du folgst.',
+    'Danke fürs Folgen! Such dir ruhig einen Stil für dein Haus aus.',
+  ],
+  'teilen': [
+    'Danke fürs Teilen! Heinzistan wird immer bekannter.',
+    'Geteilt! Da kommen bestimmt neue Nachbarn.',
+  ],
+  'upgrade': [
+    'Dein Haus wächst! Frau Zahl hat die Bauzeichnung schon unterschrieben.',
+    'Noch ein Stockwerk! Maxima trägt die Ziegel.',
+    'Ausbau fertig! Sieht richtig gut aus.',
+  ],
+  'schloss': ['Ein Schloss mit Fahne! Heinzistan hat jetzt royalen Besuch.'],
+  'likes-meilenstein': [
+    'Das Like-Ziel ist geknackt! Das Dorf tanzt.',
+    'Wow, so viele Likes! Frau Zahl kommt kaum mit dem Zählen hinterher.',
+  ],
+  'ziel-erreicht': [
+    'Ein neues Gebäude steht! Schnell, das Band zerschneiden!',
+    'Geschafft! Das Dorf wird immer größer.',
+  ],
+  'abstimmung-start': [
+    'Los geht\'s! Schreibt A oder B, ich zähle jede Nachricht.',
+    'Abstimmung offen! Ein A oder ein B, mehr braucht es nicht.',
+    'Das Dorf hört zu. A oder B, eure Stimme zählt!',
+  ],
+  'abstimmung-halbzeit': [
+    'Noch halb so viel Zeit! A oder B, jetzt oder nie.',
+    'Die Uhr tickt. Wer hat noch nicht? A oder B!',
+    'Es wird spannend! Jede Stimme kann noch kippen.',
+  ],
+  'abstimmung-ende': [
+    'Die Urne ist zu! Frau Zahl zählt alles nach.',
+    'Zeit abgelaufen! Gleich wissen wir, was ihr gewählt habt.',
+  ],
+  'ergebnis-gut': [
+    'Das war genau richtig! Heinzistan klatscht.',
+    'Die Mehrheit hatte recht! Weiter so.',
+    'Perfekt gelaufen! Don Sero ärgert sich.',
+  ],
+  'ergebnis-schlecht': [
+    'Aua. Das hat wehgetan.',
+    'Naja. Beim nächsten Mal klappt es bestimmt.',
+    'Das ging daneben. Frau Zahl seufzt.',
+  ],
+  'game-over': ['Game Over! Aber Heinzistan gibt nie auf. Morgen geht es weiter.'],
+  'neue-runde': [
+    'Ein frischer Tag! Don Sero schläft noch. Nutzen wir das.',
+    'Sonnenaufgang über Heinzistan! Auf in einen neuen Tag.',
+  ],
+  'don-sero': [
+    'Don Sero hat einen neuen Hut. Es ist derselbe, aber andersrum.',
+    'Don Sero fragt nach dem Weg. Zum Dönerladen. Natürlich.',
+    'Don Sero flüstert: Heinzistan gehört bald mir. Frau Zahl lacht.',
+  ],
+  'verraeter': [
+    'Wer hat das Tor offen gelassen? Hund Rocky schaut verdächtig unschuldig.',
+    'Ein Brief ohne Absender! Fabian ermittelt.',
+    'Gustav sagt, er war\'s nicht. Er sagt das immer.',
+  ],
+  'idle': [
+    'Wusstet ihr, dass die Kasse nur aus Spielgeld besteht? Trotzdem zählt Frau Zahl jeden Cent.',
+    'Maxima misst gerade das Dach vom Rathaus. Zum dritten Mal.',
+    'Gustav schläft. Wie immer. Pssst.',
+    'Hund Rocky hat heute schon zwei Briefe gestohlen. Er ist unschuldig.',
+    'Im Dönerladen gibt es heute Sonderangebot. Es ist derselbe Döner.',
+    'Die Mauer an der Grenze wächst. Stein für Stein. Und Navid gibt Tipps.',
+    'Der Flughafen ist noch nicht gebaut, aber die Landebahn ist schon gemalt.',
+    'Wer sein Haus nicht findet, schreibt einfach: Wo ist mein Haus?',
+    'Wer ein besonderes Haus möchte, schreibt zum Beispiel: Ich will ein Piratenhaus.',
+    'Fabi von der Feuerwache sucht eine Katze. Schon wieder. Ist es dieselbe?',
+    'Sascha backt Brötchen für alle. Die Schlange reicht bis zur Grenze.',
+    'Hier ist alles Spielgeld. Aber das Dorf ist echt gemütlich.',
+  ],
+  'stichwort-doener': [
+    'Döner, Döner, Döner! Juri hat schon die Schürze an.',
+    'Hat jemand Döner gesagt? Dann bin ich dabei.',
+  ],
+  'stichwort-don': ['Don Sero? Der steht bestimmt wieder hinter mir.'],
+  'stichwort-flughafen': ['Flughafen? Wir haben schon einen Plan. Er liegt auf dem Papierflieger.'],
+  'stichwort-heinz': ['Bauer Heinz winkt vom Traktor. Er hört euch bis auf die Wiese.'],
+  'stichwort-hallo': ['Hallo, hallo! Schön, dass du schreibst.', 'Moin moin, willkommen im Chat!'],
+  'stichwort-verraeter': ['Verräter? Da fragen wir am besten Fabian.', 'Psst, sagt das nicht so laut. Die Wände haben Ohren.'],
+};
+for (const [k, v] of Object.entries(NEU)) (SAETZE[k] ||= []).push(...v);
+
 /** Ansage-Satz für eine Entscheidung */
 export function ansageText(d) {
   const [a, b] = d.optionen;

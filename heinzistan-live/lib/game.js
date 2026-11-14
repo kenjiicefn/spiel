@@ -266,8 +266,8 @@ export class Game {
     if (x.lastWish && now - x.lastWish < 15000) return [];
     if (isWhereHouse(text)) {
       x.lastWish = now;
-      if (x.level >= 1 && x.slot != null) return [{ type: 'locate', user: this.pub(x) }];
-      return [{ type: 'toast', kind: 'top', text: `${x.name}: noch kein Haus`, sub: '➕ Folgen = Haus' }];
+      if (x.level >= 1 && x.slot != null) return [{ type: 'locate', user: this.pub(x) }, { type: 'say', cat: 'haus-suche', name: x.name }];
+      return [{ type: 'toast', kind: 'top', text: `${x.name}: noch kein Haus`, sub: '➕ Folgen = Haus' }, { type: 'say', cat: 'haus-keins', name: x.name }];
     }
     const key = parseHouseStyle(text);
     if (!key || (x.style || 'standard') === key) return [];
@@ -275,7 +275,7 @@ export class Game {
     x.style = key;
     this.dirty = true;
     const st = HOUSE_STYLES[key];
-    if (x.level >= 1) return [{ type: 'houseUp', user: this.pub(x), from: x.level, to: x.level, reason: 'stil' }, { type: 'toast', kind: 'top', text: `${x.name}: ${st.name}`, sub: st.icon }];
+    if (x.level >= 1) return [{ type: 'houseUp', user: this.pub(x), from: x.level, to: x.level, reason: 'stil' }, { type: 'toast', kind: 'top', text: `${x.name}: ${st.name}`, sub: st.icon }, { type: 'say', cat: 'haus-stil-' + key, name: x.name }];
     return [{ type: 'toast', kind: 'top', text: `${x.name}: ${st.name} ist vorgemerkt`, sub: '➕ Folgen' }];
   }
 

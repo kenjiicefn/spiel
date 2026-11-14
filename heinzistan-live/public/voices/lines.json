@@ -28,6 +28,24 @@
   "measured": true
  },
  {
+  "id": "begruessung-04",
+  "cat": "begruessung",
+  "speaker": "praesident",
+  "text": "Willkommen zurück in Heinzistan! Das Dorf ist wach.",
+  "file": "begruessung-04.mp3",
+  "duration": 3.7,
+  "measured": true
+ },
+ {
+  "id": "begruessung-05",
+  "cat": "begruessung",
+  "speaker": "praesident",
+  "text": "Guten Tag, ihr Lieben! Heute gibt es viel zu entscheiden.",
+  "file": "begruessung-05.mp3",
+  "duration": 3.5,
+  "measured": true
+ },
+ {
   "id": "beitritt-01",
   "cat": "beitritt",
   "speaker": "praesident",
@@ -62,6 +80,33 @@
   "text": "Hallo! Schön, dass du vorbeischaust.",
   "file": "beitritt-04.mp3",
   "duration": 2.53,
+  "measured": true
+ },
+ {
+  "id": "beitritt-05",
+  "cat": "beitritt",
+  "speaker": "praesident",
+  "text": "Ein neuer Gast! Setz dich, es gibt Döner.",
+  "file": "beitritt-05.mp3",
+  "duration": 2.9,
+  "measured": true
+ },
+ {
+  "id": "beitritt-06",
+  "cat": "beitritt",
+  "speaker": "praesident",
+  "text": "Willkommen am Dorfplatz! Schau dir in Ruhe alles an.",
+  "file": "beitritt-06.mp3",
+  "duration": 3.8,
+  "measured": true
+ },
+ {
+  "id": "beitritt-07",
+  "cat": "beitritt",
+  "speaker": "praesident",
+  "text": "Hallo und herzlich willkommen! Heinzistan freut sich.",
+  "file": "beitritt-07.mp3",
+  "duration": 3.4,
   "measured": true
  },
  {
@@ -117,6 +162,42 @@
   "text": "Ein neues Haus im Dorf! Danke fürs Folgen.",
   "file": "follow-06.mp3",
   "duration": 2.82,
+  "measured": true
+ },
+ {
+  "id": "follow-07",
+  "cat": "follow",
+  "speaker": "praesident",
+  "text": "Ein neuer Bürger! Dein Haus steht schon, der Schlüssel liegt unter der Matte.",
+  "file": "follow-07.mp3",
+  "duration": 4.4,
+  "measured": true
+ },
+ {
+  "id": "follow-08",
+  "cat": "follow",
+  "speaker": "praesident",
+  "text": "Willkommen in der Nachbarschaft! Maxima bringt gleich Kuchen.",
+  "file": "follow-08.mp3",
+  "duration": 3.9,
+  "measured": true
+ },
+ {
+  "id": "follow-09",
+  "cat": "follow",
+  "speaker": "praesident",
+  "text": "Ein Haus mehr, ein Freund mehr. Schön, dass du folgst.",
+  "file": "follow-09.mp3",
+  "duration": 3.4,
+  "measured": true
+ },
+ {
+  "id": "follow-10",
+  "cat": "follow",
+  "speaker": "praesident",
+  "text": "Danke fürs Folgen! Such dir ruhig einen Stil für dein Haus aus.",
+  "file": "follow-10.mp3",
+  "duration": 3.7,
   "measured": true
  },
  {
@@ -245,6 +326,33 @@
   "measured": true
  },
  {
+  "id": "upgrade-04",
+  "cat": "upgrade",
+  "speaker": "praesident",
+  "text": "Dein Haus wächst! Frau Zahl hat die Bauzeichnung schon unterschrieben.",
+  "file": "upgrade-04.mp3",
+  "duration": 4,
+  "measured": true
+ },
+ {
+  "id": "upgrade-05",
+  "cat": "upgrade",
+  "speaker": "praesident",
+  "text": "Noch ein Stockwerk! Maxima trägt die Ziegel.",
+  "file": "upgrade-05.mp3",
+  "duration": 3.2,
+  "measured": true
+ },
+ {
+  "id": "upgrade-06",
+  "cat": "upgrade",
+  "speaker": "praesident",
+  "text": "Ausbau fertig! Sieht richtig gut aus.",
+  "file": "upgrade-06.mp3",
+  "duration": 2.4,
+  "measured": true
+ },
+ {
   "id": "schloss-01",
   "cat": "schloss",
   "speaker": "praesident",
@@ -260,6 +368,15 @@
   "text": "Das größte Haus im Land! Ein echtes Schloss für Heinzistan.",
   "file": "schloss-02.mp3",
   "duration": 3.66,
+  "measured": true
+ },
+ {
+  "id": "schloss-03",
+  "cat": "schloss",
+  "speaker": "praesident",
+  "text": "Ein Schloss mit Fahne! Heinzistan hat jetzt royalen Besuch.",
+  "file": "schloss-03.mp3",
+  "duration": 3.8,
   "measured": true
  },
  {
@@ -302,6 +419,24 @@
   "measured": true
  },
  {
+  "id": "teilen-03",
+  "cat": "teilen",
+  "speaker": "praesident",
+  "text": "Danke fürs Teilen! Heinzistan wird immer bekannter.",
+  "file": "teilen-03.mp3",
+  "duration": 3.4,
+  "measured": true
+ },
+ {
+  "id": "teilen-04",
+  "cat": "teilen",
+  "speaker": "praesident",
+  "text": "Geteilt! Da kommen bestimmt neue Nachbarn.",
+  "file": "teilen-04.mp3",
+  "duration": 2.7,
+  "measured": true
+ },
+ {
   "id": "likes-meilenstein-01",
   "cat": "likes-meilenstein",
   "speaker": "praesident",
@@ -317,6 +452,24 @@
   "text": "Ihr habt das Like-Ziel geknackt! Überraschung!",
   "file": "likes-meilenstein-02.mp3",
   "duration": 2.82,
+  "measured": true
+ },
+ {
+  "id": "likes-meilenstein-03",
+  "cat": "likes-meilenstein",
+  "speaker": "praesident",
+  "text": "Das Like-Ziel ist geknackt! Das Dorf tanzt.",
+  "file": "likes-meilenstein-03.mp3",
+  "duration": 3,
+  "measured": true
+ },
+ {
+  "id": "likes-meilenstein-04",
+  "cat": "likes-meilenstein",
+  "speaker": "praesident",
+  "text": "Wow, so viele Likes! Frau Zahl kommt kaum mit dem Zählen hinterher.",
+  "file": "likes-meilenstein-04.mp3",
+  "duration": 4.8,
   "measured": true
  },
  {
@@ -344,6 +497,24 @@
   "text": "Ihr habt es geschafft! Das wird heute noch eingeweiht.",
   "file": "ziel-erreicht-03.mp3",
   "duration": 3.58,
+  "measured": true
+ },
+ {
+  "id": "ziel-erreicht-04",
+  "cat": "ziel-erreicht",
+  "speaker": "praesident",
+  "text": "Ein neues Gebäude steht! Schnell, das Band zerschneiden!",
+  "file": "ziel-erreicht-04.mp3",
+  "duration": 3.5,
+  "measured": true
+ },
+ {
+  "id": "ziel-erreicht-05",
+  "cat": "ziel-erreicht",
+  "speaker": "praesident",
+  "text": "Geschafft! Das Dorf wird immer größer.",
+  "file": "ziel-erreicht-05.mp3",
+  "duration": 2.7,
   "measured": true
  },
  {
@@ -383,6 +554,33 @@
   "measured": true
  },
  {
+  "id": "abstimmung-start-04",
+  "cat": "abstimmung-start",
+  "speaker": "praesident",
+  "text": "Los geht's! Schreibt A oder B, ich zähle jede Nachricht.",
+  "file": "abstimmung-start-04.mp3",
+  "duration": 3.6,
+  "measured": true
+ },
+ {
+  "id": "abstimmung-start-05",
+  "cat": "abstimmung-start",
+  "speaker": "praesident",
+  "text": "Abstimmung offen! Ein A oder ein B, mehr braucht es nicht.",
+  "file": "abstimmung-start-05.mp3",
+  "duration": 4.5,
+  "measured": true
+ },
+ {
+  "id": "abstimmung-start-06",
+  "cat": "abstimmung-start",
+  "speaker": "praesident",
+  "text": "Das Dorf hört zu. A oder B, eure Stimme zählt!",
+  "file": "abstimmung-start-06.mp3",
+  "duration": 3.7,
+  "measured": true
+ },
+ {
   "id": "abstimmung-halbzeit-01",
   "cat": "abstimmung-halbzeit",
   "speaker": "praesident",
@@ -398,6 +596,33 @@
   "text": "Die Hälfte ist um. Wer noch nicht abgestimmt hat: jetzt!",
   "file": "abstimmung-halbzeit-02.mp3",
   "duration": 3.94,
+  "measured": true
+ },
+ {
+  "id": "abstimmung-halbzeit-03",
+  "cat": "abstimmung-halbzeit",
+  "speaker": "praesident",
+  "text": "Noch halb so viel Zeit! A oder B, jetzt oder nie.",
+  "file": "abstimmung-halbzeit-03.mp3",
+  "duration": 4.5,
+  "measured": true
+ },
+ {
+  "id": "abstimmung-halbzeit-04",
+  "cat": "abstimmung-halbzeit",
+  "speaker": "praesident",
+  "text": "Die Uhr tickt. Wer hat noch nicht? A oder B!",
+  "file": "abstimmung-halbzeit-04.mp3",
+  "duration": 3.2,
+  "measured": true
+ },
+ {
+  "id": "abstimmung-halbzeit-05",
+  "cat": "abstimmung-halbzeit",
+  "speaker": "praesident",
+  "text": "Es wird spannend! Jede Stimme kann noch kippen.",
+  "file": "abstimmung-halbzeit-05.mp3",
+  "duration": 3,
   "measured": true
  },
  {
@@ -425,6 +650,24 @@
   "text": "Schluss, aus, vorbei! Das Volk hat entschieden.",
   "file": "abstimmung-ende-03.mp3",
   "duration": 2.93,
+  "measured": true
+ },
+ {
+  "id": "abstimmung-ende-04",
+  "cat": "abstimmung-ende",
+  "speaker": "praesident",
+  "text": "Die Urne ist zu! Frau Zahl zählt alles nach.",
+  "file": "abstimmung-ende-04.mp3",
+  "duration": 2.8,
+  "measured": true
+ },
+ {
+  "id": "abstimmung-ende-05",
+  "cat": "abstimmung-ende",
+  "speaker": "praesident",
+  "text": "Zeit abgelaufen! Gleich wissen wir, was ihr gewählt habt.",
+  "file": "abstimmung-ende-05.mp3",
+  "duration": 3.6,
   "measured": true
  },
  {
@@ -464,6 +707,33 @@
   "measured": true
  },
  {
+  "id": "ergebnis-gut-05",
+  "cat": "ergebnis-gut",
+  "speaker": "praesident",
+  "text": "Das war genau richtig! Heinzistan klatscht.",
+  "file": "ergebnis-gut-05.mp3",
+  "duration": 2.9,
+  "measured": true
+ },
+ {
+  "id": "ergebnis-gut-06",
+  "cat": "ergebnis-gut",
+  "speaker": "praesident",
+  "text": "Die Mehrheit hatte recht! Weiter so.",
+  "file": "ergebnis-gut-06.mp3",
+  "duration": 2.7,
+  "measured": true
+ },
+ {
+  "id": "ergebnis-gut-07",
+  "cat": "ergebnis-gut",
+  "speaker": "praesident",
+  "text": "Perfekt gelaufen! Don Sero ärgert sich.",
+  "file": "ergebnis-gut-07.mp3",
+  "duration": 2.8,
+  "measured": true
+ },
+ {
   "id": "ergebnis-schlecht-01",
   "cat": "ergebnis-schlecht",
   "speaker": "praesident",
@@ -500,6 +770,33 @@
   "measured": true
  },
  {
+  "id": "ergebnis-schlecht-05",
+  "cat": "ergebnis-schlecht",
+  "speaker": "praesident",
+  "text": "Aua. Das hat wehgetan.",
+  "file": "ergebnis-schlecht-05.mp3",
+  "duration": 1.8,
+  "measured": true
+ },
+ {
+  "id": "ergebnis-schlecht-06",
+  "cat": "ergebnis-schlecht",
+  "speaker": "praesident",
+  "text": "Naja. Beim nächsten Mal klappt es bestimmt.",
+  "file": "ergebnis-schlecht-06.mp3",
+  "duration": 3,
+  "measured": true
+ },
+ {
+  "id": "ergebnis-schlecht-07",
+  "cat": "ergebnis-schlecht",
+  "speaker": "praesident",
+  "text": "Das ging daneben. Frau Zahl seufzt.",
+  "file": "ergebnis-schlecht-07.mp3",
+  "duration": 2.5,
+  "measured": true
+ },
+ {
   "id": "game-over-01",
   "cat": "game-over",
   "speaker": "praesident",
@@ -518,6 +815,15 @@
   "measured": true
  },
  {
+  "id": "game-over-03",
+  "cat": "game-over",
+  "speaker": "praesident",
+  "text": "Game Over! Aber Heinzistan gibt nie auf. Morgen geht es weiter.",
+  "file": "game-over-03.mp3",
+  "duration": 4.6,
+  "measured": true
+ },
+ {
   "id": "neue-runde-01",
   "cat": "neue-runde",
   "speaker": "praesident",
@@ -533,6 +839,24 @@
   "text": "Guten Morgen, Heinzistan! Wir bauen weiter.",
   "file": "neue-runde-02.mp3",
   "duration": 2.53,
+  "measured": true
+ },
+ {
+  "id": "neue-runde-03",
+  "cat": "neue-runde",
+  "speaker": "praesident",
+  "text": "Ein frischer Tag! Don Sero schläft noch. Nutzen wir das.",
+  "file": "neue-runde-03.mp3",
+  "duration": 3.9,
+  "measured": true
+ },
+ {
+  "id": "neue-runde-04",
+  "cat": "neue-runde",
+  "speaker": "praesident",
+  "text": "Sonnenaufgang über Heinzistan! Auf in einen neuen Tag.",
+  "file": "neue-runde-04.mp3",
+  "duration": 3.8,
   "measured": true
  },
  {
@@ -572,6 +896,33 @@
   "measured": true
  },
  {
+  "id": "don-sero-05",
+  "cat": "don-sero",
+  "speaker": "praesident",
+  "text": "Don Sero hat einen neuen Hut. Es ist derselbe, aber andersrum.",
+  "file": "don-sero-05.mp3",
+  "duration": 3.8,
+  "measured": true
+ },
+ {
+  "id": "don-sero-06",
+  "cat": "don-sero",
+  "speaker": "praesident",
+  "text": "Don Sero fragt nach dem Weg. Zum Dönerladen. Natürlich.",
+  "file": "don-sero-06.mp3",
+  "duration": 3.8,
+  "measured": true
+ },
+ {
+  "id": "don-sero-07",
+  "cat": "don-sero",
+  "speaker": "praesident",
+  "text": "Don Sero flüstert: Heinzistan gehört bald mir. Frau Zahl lacht.",
+  "file": "don-sero-07.mp3",
+  "duration": 5.5,
+  "measured": true
+ },
+ {
   "id": "verraeter-01",
   "cat": "verraeter",
   "speaker": "praesident",
@@ -596,6 +947,33 @@
   "text": "„Der Schlüssel zur Kasse ist in Sicherheit.“ Wer hat das gesagt?",
   "file": "verraeter-03.mp3",
   "duration": 4.08,
+  "measured": true
+ },
+ {
+  "id": "verraeter-04",
+  "cat": "verraeter",
+  "speaker": "praesident",
+  "text": "Wer hat das Tor offen gelassen? Hund Rocky schaut verdächtig unschuldig.",
+  "file": "verraeter-04.mp3",
+  "duration": 4.3,
+  "measured": true
+ },
+ {
+  "id": "verraeter-05",
+  "cat": "verraeter",
+  "speaker": "praesident",
+  "text": "Ein Brief ohne Absender! Fabian ermittelt.",
+  "file": "verraeter-05.mp3",
+  "duration": 2.9,
+  "measured": true
+ },
+ {
+  "id": "verraeter-06",
+  "cat": "verraeter",
+  "speaker": "praesident",
+  "text": "Gustav sagt, er war's nicht. Er sagt das immer.",
+  "file": "verraeter-06.mp3",
+  "duration": 3.2,
   "measured": true
  },
  {
@@ -726,6 +1104,114 @@
   "measured": true
  },
  {
+  "id": "idle-15",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Wusstet ihr, dass die Kasse nur aus Spielgeld besteht? Trotzdem zählt Frau Zahl jeden Cent.",
+  "file": "idle-15.mp3",
+  "duration": 6.1,
+  "measured": true
+ },
+ {
+  "id": "idle-16",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Maxima misst gerade das Dach vom Rathaus. Zum dritten Mal.",
+  "file": "idle-16.mp3",
+  "duration": 3.7,
+  "measured": true
+ },
+ {
+  "id": "idle-17",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Gustav schläft. Wie immer. Pssst.",
+  "file": "idle-17.mp3",
+  "duration": 3,
+  "measured": true
+ },
+ {
+  "id": "idle-18",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Hund Rocky hat heute schon zwei Briefe gestohlen. Er ist unschuldig.",
+  "file": "idle-18.mp3",
+  "duration": 4.2,
+  "measured": true
+ },
+ {
+  "id": "idle-19",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Im Dönerladen gibt es heute Sonderangebot. Es ist derselbe Döner.",
+  "file": "idle-19.mp3",
+  "duration": 3.5,
+  "measured": true
+ },
+ {
+  "id": "idle-20",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Die Mauer an der Grenze wächst. Stein für Stein. Und Navid gibt Tipps.",
+  "file": "idle-20.mp3",
+  "duration": 5.3,
+  "measured": true
+ },
+ {
+  "id": "idle-21",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Der Flughafen ist noch nicht gebaut, aber die Landebahn ist schon gemalt.",
+  "file": "idle-21.mp3",
+  "duration": 3.7,
+  "measured": true
+ },
+ {
+  "id": "idle-22",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Wer sein Haus nicht findet, schreibt einfach: Wo ist mein Haus?",
+  "file": "idle-22.mp3",
+  "duration": 4.1,
+  "measured": true
+ },
+ {
+  "id": "idle-23",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Wer ein besonderes Haus möchte, schreibt zum Beispiel: Ich will ein Piratenhaus.",
+  "file": "idle-23.mp3",
+  "duration": 5.2,
+  "measured": true
+ },
+ {
+  "id": "idle-24",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Fabi von der Feuerwache sucht eine Katze. Schon wieder. Ist es dieselbe?",
+  "file": "idle-24.mp3",
+  "duration": 4.6,
+  "measured": true
+ },
+ {
+  "id": "idle-25",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Sascha backt Brötchen für alle. Die Schlange reicht bis zur Grenze.",
+  "file": "idle-25.mp3",
+  "duration": 4,
+  "measured": true
+ },
+ {
+  "id": "idle-26",
+  "cat": "idle",
+  "speaker": "praesident",
+  "text": "Hier ist alles Spielgeld. Aber das Dorf ist echt gemütlich.",
+  "file": "idle-26.mp3",
+  "duration": 3.6,
+  "measured": true
+ },
+ {
   "id": "stichwort-doener-01",
   "cat": "stichwort-doener",
   "speaker": "praesident",
@@ -744,12 +1230,39 @@
   "measured": true
  },
  {
+  "id": "stichwort-doener-03",
+  "cat": "stichwort-doener",
+  "speaker": "praesident",
+  "text": "Döner, Döner, Döner! Juri hat schon die Schürze an.",
+  "file": "stichwort-doener-03.mp3",
+  "duration": 3.9,
+  "measured": true
+ },
+ {
+  "id": "stichwort-doener-04",
+  "cat": "stichwort-doener",
+  "speaker": "praesident",
+  "text": "Hat jemand Döner gesagt? Dann bin ich dabei.",
+  "file": "stichwort-doener-04.mp3",
+  "duration": 2.8,
+  "measured": true
+ },
+ {
   "id": "stichwort-don-01",
   "cat": "stichwort-don",
   "speaker": "praesident",
   "text": "Wer hat Don Sero gerufen? Psst, nicht so laut!",
   "file": "stichwort-don-01.mp3",
   "duration": 2.87,
+  "measured": true
+ },
+ {
+  "id": "stichwort-don-02",
+  "cat": "stichwort-don",
+  "speaker": "praesident",
+  "text": "Don Sero? Der steht bestimmt wieder hinter mir.",
+  "file": "stichwort-don-02.mp3",
+  "duration": 3,
   "measured": true
  },
  {
@@ -762,12 +1275,30 @@
   "measured": true
  },
  {
+  "id": "stichwort-flughafen-02",
+  "cat": "stichwort-flughafen",
+  "speaker": "praesident",
+  "text": "Flughafen? Wir haben schon einen Plan. Er liegt auf dem Papierflieger.",
+  "file": "stichwort-flughafen-02.mp3",
+  "duration": 4,
+  "measured": true
+ },
+ {
   "id": "stichwort-heinz-01",
   "cat": "stichwort-heinz",
   "speaker": "praesident",
   "text": "Bauer Heinz lässt grüßen! Er sitzt gerade auf dem Traktor.",
   "file": "stichwort-heinz-01.mp3",
   "duration": 3.6,
+  "measured": true
+ },
+ {
+  "id": "stichwort-heinz-02",
+  "cat": "stichwort-heinz",
+  "speaker": "praesident",
+  "text": "Bauer Heinz winkt vom Traktor. Er hört euch bis auf die Wiese.",
+  "file": "stichwort-heinz-02.mp3",
+  "duration": 4,
   "measured": true
  },
  {
@@ -789,6 +1320,24 @@
   "measured": true
  },
  {
+  "id": "stichwort-hallo-03",
+  "cat": "stichwort-hallo",
+  "speaker": "praesident",
+  "text": "Hallo, hallo! Schön, dass du schreibst.",
+  "file": "stichwort-hallo-03.mp3",
+  "duration": 2.6,
+  "measured": true
+ },
+ {
+  "id": "stichwort-hallo-04",
+  "cat": "stichwort-hallo",
+  "speaker": "praesident",
+  "text": "Moin moin, willkommen im Chat!",
+  "file": "stichwort-hallo-04.mp3",
+  "duration": 1.9,
+  "measured": true
+ },
+ {
   "id": "abschied-01",
   "cat": "abschied",
   "speaker": "praesident",
@@ -804,6 +1353,303 @@
   "text": "Heinzistan geht schlafen. Eure Häuser bleiben stehen. Bis zum nächsten Mal!",
   "file": "abschied-02.mp3",
   "duration": 4.62,
+  "measured": true
+ },
+ {
+  "id": "geschenk-dank-01",
+  "cat": "geschenk-dank",
+  "speaker": "praesident",
+  "text": "Danke dir! Das ist lieb von dir.",
+  "file": "geschenk-dank-01.mp3",
+  "duration": 2.4,
+  "measured": true
+ },
+ {
+  "id": "geschenk-dank-02",
+  "cat": "geschenk-dank",
+  "speaker": "praesident",
+  "text": "Vielen Dank! Heinzistan winkt zurück.",
+  "file": "geschenk-dank-02.mp3",
+  "duration": 2.5,
+  "measured": true
+ },
+ {
+  "id": "geschenk-dank-03",
+  "cat": "geschenk-dank",
+  "speaker": "praesident",
+  "text": "Oh, danke! Ich werd ganz rot.",
+  "file": "geschenk-dank-03.mp3",
+  "duration": 2.6,
+  "measured": true
+ },
+ {
+  "id": "geschenk-dank-04",
+  "cat": "geschenk-dank",
+  "speaker": "praesident",
+  "text": "Dankeschön! Schön, dass du da bist.",
+  "file": "geschenk-dank-04.mp3",
+  "duration": 2.4,
+  "measured": true
+ },
+ {
+  "id": "geschenk-dank-05",
+  "cat": "geschenk-dank",
+  "speaker": "praesident",
+  "text": "Danke, danke, danke! Frau Zahl hat es gesehen.",
+  "file": "geschenk-dank-05.mp3",
+  "duration": 3.2,
+  "measured": true
+ },
+ {
+  "id": "geschenk-dank-06",
+  "cat": "geschenk-dank",
+  "speaker": "praesident",
+  "text": "Das ist nett von dir. Danke!",
+  "file": "geschenk-dank-06.mp3",
+  "duration": 1.9,
+  "measured": true
+ },
+ {
+  "id": "geschenk-dank-07",
+  "cat": "geschenk-dank",
+  "speaker": "praesident",
+  "text": "Ein herzliches Dankeschön aus dem ganzen Dorf!",
+  "file": "geschenk-dank-07.mp3",
+  "duration": 2.6,
+  "measured": true
+ },
+ {
+  "id": "geschenk-dank-08",
+  "cat": "geschenk-dank",
+  "speaker": "praesident",
+  "text": "Danke! Bauer Heinz zieht seinen Hut. Also die Mütze.",
+  "file": "geschenk-dank-08.mp3",
+  "duration": 3.4,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-01",
+  "cat": "haus-stil",
+  "speaker": "praesident",
+  "text": "Umbau genehmigt! Das Haus sieht gleich ganz anders aus.",
+  "file": "haus-stil-01.mp3",
+  "duration": 3.7,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-02",
+  "cat": "haus-stil",
+  "speaker": "praesident",
+  "text": "Maxima, neuer Anstrich! Der Wunsch kam direkt aus dem Chat.",
+  "file": "haus-stil-02.mp3",
+  "duration": 3.7,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-03",
+  "cat": "haus-stil",
+  "speaker": "praesident",
+  "text": "Das Bauamt stempelt: Stilwechsel erlaubt.",
+  "file": "haus-stil-03.mp3",
+  "duration": 2.9,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-04",
+  "cat": "haus-stil",
+  "speaker": "praesident",
+  "text": "Ein Hoch auf die Architektur! Sieht richtig gut aus.",
+  "file": "haus-stil-04.mp3",
+  "duration": 3.4,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-05",
+  "cat": "haus-stil",
+  "speaker": "praesident",
+  "text": "Frau Zahl hat die Pläne schon gezeichnet. Und zweimal nachgerechnet.",
+  "file": "haus-stil-05.mp3",
+  "duration": 4.4,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-militaer-01",
+  "cat": "haus-stil-militaer",
+  "speaker": "praesident",
+  "text": "Achtung! Ein Militärhaus in Heinzistan. Stillgestanden, alle Hühner!",
+  "file": "haus-stil-militaer-01.mp3",
+  "duration": 5.1,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-militaer-02",
+  "cat": "haus-stil-militaer",
+  "speaker": "praesident",
+  "text": "Die Kaserne steht. Frühstück ist um sechs, Döner um sieben.",
+  "file": "haus-stil-militaer-02.mp3",
+  "duration": 3.9,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-bauernhof-01",
+  "cat": "haus-stil-bauernhof",
+  "speaker": "praesident",
+  "text": "Ein Bauernhof! Bauer Heinz ist begeistert und gibt sofort Tipps.",
+  "file": "haus-stil-bauernhof-01.mp3",
+  "duration": 4.1,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-bauernhof-02",
+  "cat": "haus-stil-bauernhof",
+  "speaker": "praesident",
+  "text": "Muh! Der neue Bauernhof hat schon Besuch von einer Kuh.",
+  "file": "haus-stil-bauernhof-02.mp3",
+  "duration": 3.3,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-doener-01",
+  "cat": "haus-stil-doener",
+  "speaker": "praesident",
+  "text": "Ein neuer Dönerladen! Juri bekommt endlich Konkurrenz.",
+  "file": "haus-stil-doener-01.mp3",
+  "duration": 3.6,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-doener-02",
+  "cat": "haus-stil-doener",
+  "speaker": "praesident",
+  "text": "Döner im Dorf, die Zweite. Der Spieß dreht sich schon.",
+  "file": "haus-stil-doener-02.mp3",
+  "duration": 3.9,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-burg-01",
+  "cat": "haus-stil-burg",
+  "speaker": "praesident",
+  "text": "Eine Ritterburg! Fehlt nur noch der Drache.",
+  "file": "haus-stil-burg-01.mp3",
+  "duration": 2.8,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-burg-02",
+  "cat": "haus-stil-burg",
+  "speaker": "praesident",
+  "text": "Zugbrücke hoch! Die Burg ist bezugsfertig.",
+  "file": "haus-stil-burg-02.mp3",
+  "duration": 2.9,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-pirat-01",
+  "cat": "haus-stil-pirat",
+  "speaker": "praesident",
+  "text": "Ahoi! Ein Piratenhaus mitten im Dorf. Wo ist das Meer?",
+  "file": "haus-stil-pirat-01.mp3",
+  "duration": 3.5,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-pirat-02",
+  "cat": "haus-stil-pirat",
+  "speaker": "praesident",
+  "text": "Yo ho ho! Die Piraten haben angelegt. Ohne Schiff.",
+  "file": "haus-stil-pirat-02.mp3",
+  "duration": 3.7,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-eis-01",
+  "cat": "haus-stil-eis",
+  "speaker": "praesident",
+  "text": "Ein Iglu in Heinzistan! Brr, da brauche ich eine Mütze.",
+  "file": "haus-stil-eis-01.mp3",
+  "duration": 3.9,
+  "measured": true
+ },
+ {
+  "id": "haus-stil-eis-02",
+  "cat": "haus-stil-eis",
+  "speaker": "praesident",
+  "text": "Das Iglu steht. Zum Glück schmilzt es nicht.",
+  "file": "haus-stil-eis-02.mp3",
+  "duration": 3.2,
+  "measured": true
+ },
+ {
+  "id": "haus-suche-01",
+  "cat": "haus-suche",
+  "speaker": "praesident",
+  "text": "Dein Haus? Moment, ich schau mal auf den Stadtplan.",
+  "file": "haus-suche-01.mp3",
+  "duration": 3.5,
+  "measured": true
+ },
+ {
+  "id": "haus-suche-02",
+  "cat": "haus-suche",
+  "speaker": "praesident",
+  "text": "Wo dein Haus steht? Folge dem Pfeil! Also der Kamera.",
+  "file": "haus-suche-02.mp3",
+  "duration": 3.6,
+  "measured": true
+ },
+ {
+  "id": "haus-suche-03",
+  "cat": "haus-suche",
+  "speaker": "praesident",
+  "text": "Kein Problem, ich zeig es dir. Einmal quer durchs Dorf.",
+  "file": "haus-suche-03.mp3",
+  "duration": 3.3,
+  "measured": true
+ },
+ {
+  "id": "haus-suche-04",
+  "cat": "haus-suche",
+  "speaker": "praesident",
+  "text": "Hier ist es! Da wohnst du.",
+  "file": "haus-suche-04.mp3",
+  "duration": 1.8,
+  "measured": true
+ },
+ {
+  "id": "haus-keins-01",
+  "cat": "haus-keins",
+  "speaker": "praesident",
+  "text": "Noch kein Haus gefunden? Wer folgt, bekommt eins. Maxima baut sofort.",
+  "file": "haus-keins-01.mp3",
+  "duration": 5.2,
+  "measured": true
+ },
+ {
+  "id": "haus-keins-02",
+  "cat": "haus-keins",
+  "speaker": "praesident",
+  "text": "Da steht noch nichts. Folge, und es wird gebaut.",
+  "file": "haus-keins-02.mp3",
+  "duration": 3.1,
+  "measured": true
+ },
+ {
+  "id": "stichwort-verraeter-01",
+  "cat": "stichwort-verraeter",
+  "speaker": "praesident",
+  "text": "Verräter? Da fragen wir am besten Fabian.",
+  "file": "stichwort-verraeter-01.mp3",
+  "duration": 2.9,
+  "measured": true
+ },
+ {
+  "id": "stichwort-verraeter-02",
+  "cat": "stichwort-verraeter",
+  "speaker": "praesident",
+  "text": "Psst, sagt das nicht so laut. Die Wände haben Ohren.",
+  "file": "stichwort-verraeter-02.mp3",
+  "duration": 3.5,
   "measured": true
  },
  {
@@ -911,8 +1757,8 @@
   "speaker": "praesident",
   "text": "Don Sero arbeitet jetzt im Dönerladen. Er will befördert werden! A: Befördern. Oder B: Spülen lassen.",
   "file": "ansage-don-job-01.mp3",
-  "duration": 7.6,
-  "measured": false
+  "duration": 7.5,
+  "measured": true
  },
  {
   "id": "ansage-schwimmbad-01",
@@ -929,7 +1775,7 @@
   "speaker": "praesident",
   "text": "Huntsmans Partei will ein neues Gesetz: Jeden Freitag Döner-Tag! A: Gesetz ja. Oder B: Gesetz nein.",
   "file": "ansage-partei-01.mp3",
-  "duration": 7.5,
-  "measured": false
+  "duration": 7.6,
+  "measured": true
  }
 ]

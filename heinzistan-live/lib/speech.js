@@ -7,6 +7,7 @@ export const PRIORITY = {
   'abstimmung-start': 90, 'abstimmung-ende': 89, 'abstimmung-halbzeit': 85,
   'schloss': 79, 'likes-meilenstein': 72,
   'upgrade': 70, 'geschenk-dank': 65, 'follow': 60, 'teilen': 55,
+  'haus-suche': 56, 'haus-stil': 52, 'haus-keins': 52,
   'begruessung': 50, 'stichwort': 45, 'beitritt': 40, 'idle': 10,
 };
 
@@ -29,6 +30,7 @@ export function baseCat(cat) {
   if (cat.startsWith('ergebnis-')) return 'ergebnis';
   if (cat.startsWith('stichwort-')) return 'stichwort';
   if (cat.startsWith('idle')) return 'idle';
+  if (cat.startsWith('haus-stil')) return 'haus-stil';
   return cat;
 }
 
@@ -39,6 +41,7 @@ function fallbacksFor(cat) {
     const good = cat.endsWith('-gut');
     out.push(good ? 'ergebnis-gut' : 'ergebnis-schlecht');
   } else if (cat.startsWith('ansage-')) out.push('ansage');
+  else if (cat.startsWith('haus-stil-')) out.push('haus-stil');
   for (const f of FALLBACK[cat] || []) out.push(f);
   return out;
 }

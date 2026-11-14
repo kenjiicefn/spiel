@@ -138,7 +138,10 @@
       "teilen": 15,
       "stichwort": 30,
       "likes-meilenstein": 10,
-      "geschenk-dank": 20
+      "geschenk-dank": 20,
+      "haus-stil": 8,
+      "haus-suche": 8,
+      "haus-keins": 8
     }
   },
   "sperrliste": [

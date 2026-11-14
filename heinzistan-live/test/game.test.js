@@ -333,7 +333,7 @@ test('Sprech-Planer: Namen sammeln, Abklingzeit, Ausweich-Kategorie', () => {
 test('lines.json: jede Kategorie, die das Spiel anfordert, hat Sätze (oder Ausweich)', () => {
   const p = new SpeechPlanner(lines);
   const cats = ['begruessung', 'beitritt', 'follow', 'teilen', 'upgrade', 'schloss', 'likes-meilenstein', 'ziel-erreicht',
-    'geschenk-dank', 'abstimmung-start', 'abstimmung-halbzeit', 'abstimmung-ende', 'game-over', 'neue-runde', 'idle', 'don-sero', 'verraeter', 'abschied',
+    'geschenk-dank', 'haus-suche', 'haus-keins', 'haus-stil', 'haus-stil-militaer', 'haus-stil-eis', 'stichwort-verraeter', 'abstimmung-start', 'abstimmung-halbzeit', 'abstimmung-ende', 'game-over', 'neue-runde', 'idle', 'don-sero', 'verraeter', 'abschied',
     ...Object.values(cfg.stichwoerter)];
   for (const d of decisions) { cats.push('ansage-' + d.id); d.optionen.forEach((_, i) => cats.push(`ergebnis-${d.id}-${i}-gut`, `ergebnis-${d.id}-${i}-schlecht`)); }
   for (const c of cats) assert.ok(p.resolveCat(c), 'keine Sätze für ' + c);

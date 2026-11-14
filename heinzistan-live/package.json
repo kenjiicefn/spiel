@@ -1,6 +1,6 @@
 {
   "name": "heinzistan-live",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Heinzistan LIVE – TikTok-Live-Overlay",
   "main": "server.js",
   "scripts": {
