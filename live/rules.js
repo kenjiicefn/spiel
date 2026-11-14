@@ -27,7 +27,7 @@ const TECH_WHITELIST = {
   'speech.js': ['gift_small', 'gift_big', 'gift_huge', 'rose'],
   'fx.js': ['coin', 'coins'],            // CSS-Klasse / Animationsname der fallenden Punkte (gelbe Kreise), kein Text
   'events.js': ['coin', 'coins'],        // Schlüsselwörter für Animation/Ton in events.json und die Mini-Spiel-Art "coin" (Kopf oder Zahl), kein Text
-  'store.js': ['giftFx', 'giftsGiveMoney', 'giftMessages', 'giftBonusEuro']   // Schlüssel in config.json (müssen so heißen), kein Text
+  'store.js': ['giftFx', 'giftsGiveMoney', 'giftMessages', 'giftBonusEuro', 'dankProEinheit', 'dankMax']   // Schlüssel in config.json (müssen so heißen), kein Text
 };
 
 const find = text => { const m = FORBIDDEN.exec(String(text == null ? '' : text)); return m ? m[0].trim() : null; };

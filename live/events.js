@@ -126,7 +126,7 @@ const DEFAULTS = {
   giftFx: { enabled: true, scale: 1, tiers: [1, 10, 100, 500] },
   dailyGoal: { enabled: true, chat: 60 },
   audience: { enabled: true },
-  safeMode: true, giftMessages: true, giftsGiveMoney: true, giftBonusEuro: 5,
+  safeMode: true, giftMessages: true, giftsGiveMoney: true, giftBonusEuro: 5, dankProEinheit: 100, dankMax: 100000,
   calm: false
 };
 function applyDefaults(cfg) {

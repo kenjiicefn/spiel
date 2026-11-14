@@ -44,6 +44,8 @@
   "giftMessages": true,
   "giftsGiveMoney": true,
   "giftBonusEuro": 5,
+  "dankProEinheit": 100,
+  "dankMax": 100000,
   "likeMilestones": [
     100,
     250,

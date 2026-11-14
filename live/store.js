@@ -21,7 +21,7 @@ const SETTINGS = {
   dankFxOn: { bool: true, path: ['giftFx', 'enabled'] }, dankFxScale: { min: 0.25, max: 3, path: ['giftFx', 'scale'] }, calm: { bool: true },
   // v1.13: Sicherer Modus (Standard an), Dank-Optionen, Tagesziel, Stammgäste
   safeMode: { bool: true }, dankGeld: { bool: true, path: ['giftsGiveMoney'] }, dankMeldungen: { bool: true, path: ['giftMessages'] },
-  dankBonus: { min: 0, max: 1000, path: ['giftBonusEuro'] },
+  dankBonus: { min: 0, max: 1000, path: ['giftBonusEuro'] }, dankRate: { min: 0, max: 100000, path: ['dankProEinheit'] },
   // v1.14: Like-Rush, Töne
   rushOn: { bool: true, path: ['likeRush', 'enabled'] }, rushTarget: { min: 10, max: 100000, int: true, path: ['likeRush', 'target'] }, rushDur: { min: 15, max: 600, int: true, path: ['likeRush', 'durSec'] },
   soundOn: { bool: true, path: ['sounds', 'enabled'] }, volFollow: { min: 0, max: 1, path: ['sounds', 'follow'] }, volLike: { min: 0, max: 1, path: ['sounds', 'like'] }, volShare: { min: 0, max: 1, path: ['sounds', 'share'] },

@@ -205,7 +205,7 @@ class Game extends EventEmitter {
     const total = Math.max(1, diamonds) * Math.max(1, repeat);
     const isRose = /rose|rosa/i.test(name || '');
     const cat = total >= 300 ? 'gift_huge' : total >= 30 ? 'gift_big' : isRose ? 'rose' : 'gift_small';
-    if (this.cfg.giftsGiveMoney !== false) { const b = Math.max(0, Number(this.cfg.giftBonusEuro) || 0); if (b > 0) this.addMoney(b, null, null); }
+    if (this.cfg.giftsGiveMoney !== false) { const rate = Math.max(0, Number(this.cfg.dankProEinheit) || 0); const cap = Math.max(0, Number(this.cfg.dankMax) || 100000); const b = rate > 0 ? Math.min(cap, total * rate) : Math.max(0, Number(this.cfg.giftBonusEuro) || 0); if (b > 0) this.addMoney(b, null, null); }  // still: kein Betrag im Bild/Kontoauszug
     this.emit('thanks', { kind: 'dank', name: store.cleanName(user.name) || 'Zuschauer', text: 'Danke fürs Dabeisein', amount: 0 });
     const fx = this.dir.giftFx(user, name, total, repeat, 0);
     if (fx) this.emit('dankfx', fx);

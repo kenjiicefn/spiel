@@ -6,6 +6,7 @@ const { Game } = require('../game');
 const cfg = require('../store').loadConfig();
 const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'decisions.json'), 'utf8'));
 let seed = 7; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+cfg.dankProEinheit = 0; // Tests: fester Bonus; Staffel siehe Test unten
 const g = new Game(cfg, decisions, rng);
 const says = []; g.on('say', e => says.push(e.category));
 const U = (n) => ({ id: 'u' + n, name: 'User' + n });
@@ -267,3 +268,7 @@ const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'cl
   assert.ok(!panel.isLocalRequest({ socket: {}, headers: {} }));
 }
 console.log('v1.11: Ziele, Wunschliste, Aufforderungen, Verlauf, Panel, Zugriffsschutz: ok');
+
+{ const gr = new Game(Object.assign({}, cfg, { dankProEinheit: 100, dankMax: 1000 }), decisions, rng); const adds = []; const orig = gr.addMoney.bind(gr); gr.addMoney = (a, l, u) => { adds.push([a, l]); return orig(a, l, u); };
+  gr.gift(U(5), 'Rose', 1, 1); assert.strictEqual(adds[0][0], 100, '1 Einheit = 100 Spiel-EUR (still)'); assert.strictEqual(adds[0][1], null, 'nicht im Kontoauszug');
+  gr.gift(U(6), 'x', 5000, 1); assert.strictEqual(adds[1][0], 1000, 'Deckel dankMax'); }
