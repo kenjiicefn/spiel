@@ -26,7 +26,7 @@ test("Kowalski-Alarm: zu wenige Antworten = Risiko steigt; nur in der Pause; Ent
   const m = quiet(); m.game.phase = "vote"; assert.strictEqual(m.game.startAlarm(), false);
 });
 test("Glücksrad: Rose startet es, Mindestabstand, alle Ausgaenge wirken richtig", () => {
-  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); const { game, adv } = quiet({ mini: ON, safeMode: false, strictMode: false }); const k = game.konto; game.gift("u1", "Lisa", "Rose", 1, 1);
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); ON.wheel.enabled = true; const { game, adv } = quiet({ mini: ON, safeMode: false, strictMode: false }); const k = game.konto; game.gift("u1", "Lisa", "Rose", 1, 1);
   assert.strictEqual(game.mini.kind, "wheel"); assert.ok(game.snapshot().mini.label); assert.ok(game.konto > k);
   const key = game.mini.until; game.gift("u2", "Tom", "Rose", 1, 1); assert.strictEqual(game.mini.until, key, "Mindestabstand");
   const seen = new Set();
@@ -52,7 +52,7 @@ test("Panel: Mini-Spiele per Knopf, Schalter ueber Einstellungen", () => {
 });
 
 test("TikTok-sicherer Modus: Geschenke starten kein Glücksrad, keine Geschenk-Aufforderungen, Banner ohne Rose/Geschenk, Teilen startet das Rad", () => {
-  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); ON.wheel.enabled = true;
   const { game } = quiet({ mini: ON, strictMode: false }); assert.strictEqual(game.cfg.safeMode, true);
   game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(game.mini, null, "Rose startet im sicheren Modus kein Rad");
   game.share("u2", "Tom"); assert.strictEqual(game.mini && game.mini.kind, "wheel");
@@ -83,7 +83,7 @@ test("Geschenk-Hinweis: nur selten (Standard alle 15-25 Minuten), einmal weich, 
 });
 
 test("Glücksrad durch Geschenke: nur wenn eingeschaltet (Schalter wheelGifts), auch im sicheren Modus", () => {
-  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); ON.wheel.enabled = true;
   const a = quiet({ mini: ON, wheelGifts: true, strictMode: false }); a.game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(a.game.mini && a.game.mini.kind, "wheel"); assert.strictEqual(a.game.cfg.safeMode, true);
   const b = quiet({ mini: ON, wheelGifts: false }); b.game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(b.game.mini, null);
   const m = quiet({ mini: ON }); const { runAction } = require("../lib/panel"); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
@@ -91,7 +91,7 @@ test("Glücksrad durch Geschenke: nur wenn eingeschaltet (Schalter wheelGifts), 
 });
 
 test("Strikt-Modus (Standard): keine automatischen Aufforderungen, kein Geschenk-Hinweis, kein Rad fuer Geschenke, Banner und Top-Spender ohne Geschenk", () => {
-  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); ON.wheel.enabled = true;
   const cfgFile = require("../config/config.json"); assert.strictEqual(cfgFile.strictMode, true); assert.strictEqual(cfgFile.ctaMode, "manual");
   const m = make({ cfg: { idleMode: "normal", mini: ON, wheelGifts: true, giftMention: { everySec: [5, 5], showSec: 20 }, timing: Object.assign({}, T, { pauseSec: 99999 }) } });
   m.game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(m.game.mini, null, "kein Rad fuer Geschenke");
@@ -115,12 +115,11 @@ test("Overlay-HTML enthaelt keinen festen Geschenk-Text (nur per Skript, nie im 
   assert.ok(!/geschenk|rose|spende/i.test(html));
 });
 
-test("Strikt-Modus: kein automatisches Glücksrad (auch nicht durch Teilen), Like-Rush und Alarm starten nie von allein, per Knopf gehen sie", () => {
-  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
-  for (const k of Object.keys(ON)) { ON[k].enabled = true; if (ON[k].firstSec !== undefined) ON[k].firstSec = 5; }
-  const m = quiet({ mini: ON, wheelGifts: true }); assert.strictEqual(m.game.cfg.strictMode, true);
-  m.game.share("u", "Tom"); m.game.gift("v", "Vic", "Rose", 1, 1); assert.strictEqual(m.game.mini, null);
-  m.adv(3000); assert.strictEqual(m.game.mini, null, "nichts von allein");
-  const { runAction } = require("../lib/panel"); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
-  assert.ok(runAction(ctx, { a: "mini.wheel" }).ok); assert.ok(m.game.mini);
+test("Glücksrad ist standardmäßig aus (Konfiguration); Like-Rush und Alarm laufen von allein, das Rad geht nur per Knopf im Panel", () => {
+  const cfgFile = require("../config/config.json"); assert.strictEqual(cfgFile.mini.wheel.enabled, false); assert.strictEqual(cfgFile.mini.rush.enabled, true); assert.strictEqual(cfgFile.mini.alarm.enabled, true);
+  const ON = JSON.parse(JSON.stringify(cfgFile.mini)); ON.wheel.enabled = false; ON.rush.firstSec = 5;
+  const m = quiet({ mini: ON, wheelGifts: true, strictMode: false }); m.game.share("u", "Tom"); m.game.gift("v", "Vic", "Rose", 1, 1); assert.strictEqual(m.game.mini, null, "kein Rad von allein");
+  m.adv(8); assert.strictEqual(m.game.mini && m.game.mini.kind, "rush", "Like-Rush startet von allein");
+  const { runAction } = require("../lib/panel"); const n = quiet({ mini: ON }); const ctx = { game: n.game, bank: n.bank, cfg: n.cfg, persist: { goals() {}, settings() {} } };
+  assert.ok(runAction(ctx, { a: "mini.wheel" }).ok); assert.ok(n.game.mini);
 });

@@ -86,7 +86,7 @@
    "postponeSec": 300
   },
   "wheel": {
-   "enabled": true,
+   "enabled": false,
    "minGapSec": 90
   }
  },
