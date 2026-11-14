@@ -251,8 +251,19 @@ def crackle(_):
     return out
 
 
+def siren(_):
+    """Polizeisirene aus der Ferne: Wechselton 650/880 Hz, wird lauter."""
+    d = 3.2
+    t = T(d)
+    f = np.where((t % 0.9) < 0.45, 650.0, 880.0)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    w = np.sin(ph) + 0.3 * np.sin(2 * ph)
+    return w * np.linspace(0.15, 1.0, len(t)) * np.minimum(1, t / 0.1) * np.minimum(1, (d - t) / 0.4)
+
+
 # Schluesselwort -> (funktion, gain)
 LIB = [
+    ("Sirenen", siren, 0.45),
     ("Funk-Knacken", crackle, 0.5),
     ("Schallplatten", scratch_drop, 0.9), ("Stinger", stinger, 0.5), ("Papier", slap, 0.7),
     ("Tür knallt", lambda _: door(0.5), 0.8), ("Tür fliegt auf", lambda _: door(1.0), 0.9), ("Haustür", lambda _: door(0.9), 0.8),
