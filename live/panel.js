@@ -81,6 +81,8 @@ function runAction(ctx, b) {
       const r = b.a === 'zevent.start' ? game.dir.startEvent(id, { manual: true }) : b.a === 'challenge.start' ? game.dir.startChallenge(id, { manual: true }) : game.dir.startMini(id, { manual: true });
       return r.ok ? ok() : err(r.error);
     }
+    case 'rush.start': { const r = game.dir.startRush({ manual: true }); return r.ok ? ok() : err(r.error); }
+    case 'rush.stop': return game.dir.stopRush() ? ok() : err('Kein Like-Rush aktiv');
     case 'challenge.stop': return game.dir.stopChallenge() ? ok() : err('Keine Challenge aktiv');
     case 'mini.stop': return game.dir.stopMini() ? ok() : err('Kein Mini-Spiel aktiv');
     case 'say': {

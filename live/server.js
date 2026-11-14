@@ -75,7 +75,7 @@ app.get('/api/test', (req, res) => {
   else if (t === 'share') handlers.share(u);
   else if (t === 'A' || t === 'B') game.vote(u, t);
   else if (t === 'decision') { game.phaseEndsAt = 0; game.tick(Date.now()); }
-  else if (t === 'event' || t === 'challenge' || t === 'minigame' || t === 'chat' || t === 'like' || t === 'help' || t === 'wish' || t === 'join') {
+  else if (t === 'event' || t === 'challenge' || t === 'minigame' || t === 'rush' || t === 'chat' || t === 'like' || t === 'help' || t === 'wish' || t === 'join') {
     // neue Test-Auslöser: nur vom eigenen Rechner. /api/test?type=event|challenge|minigame[&id=...], type=chat&u=Name&text=..., type=like&n=100
     if (!isLocalRequest(req)) return res.status(403).json({ ok: false, error: 'Nur vom eigenen Rechner (localhost) erlaubt' });
     let r = { ok: true };
@@ -83,6 +83,7 @@ app.get('/api/test', (req, res) => {
     if (t === 'event') r = handlers.event(id);
     else if (t === 'challenge') r = handlers.challenge(id);
     else if (t === 'minigame') r = handlers.minigame(id);
+    else if (t === 'rush') r = game.dir.startRush({ manual: true });
     else if (t === 'chat') handlers.chat(u, String(req.query.text || '').slice(0, 200));
     else if (t === 'help') game.maybeHelp(Date.now(), true);                                   // "So kannst du mitmachen" jetzt zeigen
     else if (t === 'wish') { game.sinceWish = 999; game.phaseEndsAt = 0; game.phase = 'pause'; game.tick(Date.now()); }   // Wunschlisten-Abstimmung jetzt

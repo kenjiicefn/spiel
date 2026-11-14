@@ -92,6 +92,8 @@ class Game extends EventEmitter {
       goals: this.goals.map(g => ({ id: g.id, name: g.name, cost: g.cost, icon: g.icon, bought: this.bought.has(g.id), final: this.isFinal(g) })),
       help: this.helpInfo(), event: this.event ? { endsAt: this.event.endsAt, mult: this.event.mult } : null,
       likeEvent: { at: this.nextLikeEvent, every: this.cfg.likeEventEvery }, viewers: this.viewers,
+      rules: { likeEuro: this.cfg.likeEuro, likePer: this.cfg.likePer || 1, follow: this.cfg.followEuro, share: this.cfg.shareEuro, mult: this.event ? this.event.mult : 1 },
+      sounds: Object.assign({ enabled: true }, (this.cfg.sounds || {})),
       topHelpers: this.topHelpers(3), feed: this.feed.slice(-4), daily: this.dailyInfo(), texts: this.textsInfo(), chatActive: this.chatActive(),
       phase: this.phase, phaseEndsAt: this.phaseEndsAt,
       decision: d ? { no: d.no, kind: d.kind || 'normal', title: d.title, a: d.a, b: d.b, votesA, votesB, result: d.result || null } : null,
@@ -230,7 +232,7 @@ class Game extends EventEmitter {
     this.dir.onLike(count);
     this.likes = Math.max(this.likes, total || this.likes + count);
     // Geld je Like (config: likeEuro Euro je likePer Likes), Rest wird mitgezaehlt, kein Eintrag im Kontoauszug
-    this.likeRest += Math.max(0, count) * this.cfg.likeEuro / (this.cfg.likePer || 1);
+    this.likeRest += Math.max(0, count) * this.cfg.likeEuro / (this.cfg.likePer || 1) * this.dir.rushMult();   // Like-Rush: doppelt
     const whole = Math.floor(this.likeRest);
     if (whole >= 1) { this.likeRest -= whole; this.konto += this.boost(whole); if (this.konto > this.record) this.record = this.konto; this.peak = Math.max(this.peak, this.konto); this.checkGoal(); this.checkMilestones(); }
     if (this.likes >= this.nextLikeEvent) {

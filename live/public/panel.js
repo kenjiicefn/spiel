@@ -31,7 +31,7 @@ function render() {
   $('state').innerHTML = kv('Kontostand', fmt(s.konto)) + kv('Rauswurf', s.rauswurf + ' %') + kv('Ziel', esc(s.goal.name) + ' (' + fmt(s.goal.cost) + ')') + kv('Phase', (phases[s.phase] || s.phase) + ' · ' + left + ' s')
     + kv('Zuschauer', s.viewers) + kv('Likes', s.likes) + kv('Runde / Rekord', s.round + ' · ' + fmt(s.record)) + kv('Tagesform', esc(P.moodLabel || '–'))
     + kv('Bonus-Minute', s.event ? 'läuft noch ' + Math.max(0, Math.ceil((s.event.endsAt - Date.now()) / 1000)) + ' s' : 'aus') + kv('Verbindung', s.conn === 'live' ? 'TikTok live' : s.conn === 'sim' ? 'Test' : 'wartet')
-    + kv('Event', s.zevent ? esc(s.zevent.title) : '–') + kv('Challenge', s.challenge ? esc(s.challenge.title) + (s.challenge.state === 'run' ? ' (' + s.challenge.progress + '/' + s.challenge.target + ')' : '') : '–') + kv('Mini-Spiel', s.mini ? esc(s.mini.title) + (s.mini.paused ? ' (pausiert)' : '') : '–') + kv('Modus', s.fxCfg.calm ? 'ruhig' : 'normal');
+    + kv('Event', s.zevent ? esc(s.zevent.title) : '–') + kv('Challenge', s.challenge ? esc(s.challenge.title) + (s.challenge.state === 'run' ? ' (' + s.challenge.progress + '/' + s.challenge.target + ')' : '') : '–') + kv('Like-Rush', s.rush ? (s.rush.state === 'run' ? s.rush.progress + '/' + s.rush.target + ' Likes' : s.rush.ok ? 'geschafft' : 'verfehlt') : '–') + kv('Mini-Spiel', s.mini ? esc(s.mini.title) + (s.mini.paused ? ' (pausiert)' : '') : '–') + kv('Modus', s.fxCfg.calm ? 'ruhig' : 'normal');
   $('goalinfo').textContent = 'Reihenfolge = Reihenfolge der Wunschliste. „Ziel“ wählt, was Max als Nächstes kauft.';
   // Ziele
   const gk = JSON.stringify([P.goals, s.goalId]);
@@ -49,7 +49,7 @@ function render() {
   document.querySelectorAll('#help button').forEach(b => b.classList.toggle('on', String(P.settings.helpPanel) === b.dataset.val));
   $('bhold').hidden = !!s.holdDecisions; $('bunhold').hidden = !s.holdDecisions;
   const segOn = (id, v) => document.querySelectorAll('#' + id + ' button').forEach(b => b.classList.toggle('on', String(v) === b.dataset.val));
-  segOn('calm', P.settings.calm); segOn('evon', P.settings.eventsOn); segOn('chon', P.settings.challengesOn); segOn('mion', P.settings.miniOn); segOn('gfon', P.settings.dankFxOn); segOn('safe', P.settings.safeMode); segOn('dmon', P.settings.dankMeldungen); segOn('dgon', P.settings.dankGeld); segOn('dyon', P.settings.dailyOn); segOn('auon', P.settings.audienceOn);
+  segOn('calm', P.settings.calm); segOn('evon', P.settings.eventsOn); segOn('chon', P.settings.challengesOn); segOn('mion', P.settings.miniOn); segOn('ruon', P.settings.rushOn); segOn('snon', P.settings.soundOn); segOn('gfon', P.settings.dankFxOn); segOn('safe', P.settings.safeMode); segOn('dmon', P.settings.dankMeldungen); segOn('dgon', P.settings.dankGeld); segOn('dyon', P.settings.dailyOn); segOn('auon', P.settings.audienceOn);
   renderRules();
   fillSel('selev', P.lists.events); fillSel('selch', P.lists.challenges); fillSel('selmi', P.lists.minis);
   document.querySelectorAll('#moods button').forEach(b => b.classList.toggle('on', b.dataset.v === P.mood));
@@ -71,7 +71,8 @@ function fillSel(id, list) {
   if (cur) el.value = cur;
 }
 // einmalig aufgebaute Teile
-const VAL_LABELS = { followEuro: 'Folgen (Spiel-€)', shareEuro: 'Teilen (Spiel-€)', likeEuro: 'Like (Spiel-€)', likePer: '… je so viele Likes', likeEventEvery: 'Like-Meilenstein alle', likeEventBonus: 'Meilenstein-Bonus (Spiel-€)', dankBonus: 'Dank-Bonus (Spiel-€)' };
+const VAL_LABELS = { followEuro: 'Folgen (Spiel-€)', shareEuro: 'Teilen (Spiel-€)', likeEuro: 'Like (Spiel-€)', likePer: '… je so viele Likes', likeEventEvery: 'Like-Meilenstein alle', likeEventBonus: 'Meilenstein-Bonus (Spiel-€)', dankBonus: 'Dank-Bonus (Spiel-€)', rushTarget: 'Like-Rush: Ziel (Likes)', rushDur: 'Like-Rush: Dauer (s)' };
+const VOL_LABELS = { volFollow: 'Neuer Follower', volLike: 'Likes (dezent)', volShare: 'Teilen', volMilestone: 'Meilensteine', volEvent: 'Events, Challenge, Rush', volBuy: 'Kauf / Ziel erreicht' };
 let built = false;
 function build() {
   if (built || !P) return; built = true;
@@ -80,6 +81,7 @@ function build() {
   $('moods').innerHTML = Object.entries(P.moods).map(([k, v]) => `<button data-v="${k}">${esc(v)}</button>`).join('') + '<button data-v="auto">zufällig</button>';
   $('says').innerHTML = P.say.map(x => `<button data-say="${esc(x.key)}">${esc(x.label)}</button>`).join('');
   $('vals').innerHTML = Object.keys(VAL_LABELS).map(k => `<label>${VAL_LABELS[k]}<span class="cell"><input id="val_${k}" type="number" step="any"><button data-set="${k}" data-in="val_${k}">OK</button></span></label>`).join('');
+  $('vols').innerHTML = Object.keys(VOL_LABELS).map(k => `<label>${VOL_LABELS[k]} (0 bis 1)<span class="cell"><input id="val_${k}" type="number" min="0" max="1" step="0.05"><button data-set="${k}" data-in="val_${k}">OK</button></span></label>`).join('');
 }
 function pickIcon(k) { chosenIcon = k; document.querySelectorAll('#icons button').forEach(b => b.classList.toggle('on', b.dataset.icon === k)); }
 function resetForm() { editId = null; $('gname').value = ''; $('gcost').value = ''; $('grw').value = -2; $('formtitle').textContent = 'Neues Ziel hinzufügen'; $('gsave').textContent = 'Ziel hinzufügen'; $('gcancel').hidden = true; pickIcon('stern'); }

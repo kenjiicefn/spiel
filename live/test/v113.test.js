@@ -38,7 +38,7 @@ const advance = (g, ms) => { T += ms; g.tick(T); };
   for (const f of ['public/overlay.html', 'public/overlay.js', 'public/fx.js', 'public/panel.html', 'public/panel.js', 'public/icons.js', 'public/overlay.css', 'public/panel.css', 'public/clips/lines.json', 'game.js', 'events.js', 'speech.js', 'panel.js', 'store.js', 'events.json', 'challenges.json', 'minigames.json', 'goals.json', 'decisions.json', 'texts.json']) cp(f);
   assert.ok(rules.lint(dir).ok, 'Kopie ist sauber');
   const poke = (rel, fn) => { const p = path.join(dir, rel); const o = fs.readFileSync(p, 'utf8'); fs.writeFileSync(p, fn(o)); const res = rules.lint(dir); fs.writeFileSync(p, o); return res; };
-  assert.ok(!poke('public/overlay.html', s => s.replace('SPIELGELD · KEIN ECHTES GELD', 'Schick ein Geschenk')).ok, 'Geschenk-Text im Overlay');
+  assert.ok(!poke('public/overlay.html', s => s.replace('DANKE AN DIE ZUSCHAUER · ALLES SPIELGELD', 'Schick ein Geschenk')).ok, 'Geschenk-Text im Overlay');
   assert.ok(!poke('public/overlay.js', s => s + "\n$('x').textContent = 'Sende Rosen für Max';").ok, 'Rose im Overlay-Skript');
   assert.ok(!poke('events.json', s => s.replace('Fund im Gebüsch!', 'Spende für Max!')).ok, 'Spende im Event');
   assert.ok(!poke('texts.json', s => s.replace('NUR UNTERHALTUNG', 'Diamanten sammeln')).ok, 'Hinweistext');

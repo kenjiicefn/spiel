@@ -9,10 +9,10 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
   const stage = $('stage');
   let S = null, first = true, voting = false;
-  const seen = { ev: 0, chStart: 0, chDone: 0, mi: 0, miRes: 0 };
+  const seen = { ev: 0, chStart: 0, chDone: 0, mi: 0, miRes: 0, ru: 0, ruDone: 0, likes: null, ms: 0, likeAt: 0 };
 
   // ---------- Töne ----------
-  let ctx = null, master = null, noiseBuf = null;
+  let ctx = null, master = null, noiseBuf = null, out = null;   // out: Lautstärke-Knoten der gerade gespielten Gruppe
   function ac() {
     try {
       if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = 0.55; master.connect(ctx.destination); }
@@ -24,14 +24,14 @@
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type; o.frequency.setValueAtTime(f0, t0); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
     g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + (att || 0.01)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+    o.connect(g); g.connect(out || master); o.start(t0); o.stop(t0 + dur + 0.05);
   }
   function noise(t0, dur, vol, ftype, f0, f1, q) {
     if (!noiseBuf) { noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
     const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
     const f = ctx.createBiquadFilter(); f.type = ftype; f.frequency.setValueAtTime(f0, t0); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t0 + dur); if (q) f.Q.value = q;
     const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(0.08, dur / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    s.connect(f); f.connect(g); g.connect(master); s.start(t0); s.stop(t0 + dur + 0.05);
+    s.connect(f); f.connect(g); g.connect(out || master); s.start(t0); s.stop(t0 + dur + 0.05);
   }
   const SFX = {
     ding: t => { osc('sine', 1318, t, 0.7, 0.28); osc('sine', 2637, t, 0.4, 0.08); },
@@ -48,14 +48,26 @@
     coo: t => { [0, 0.28, 0.56].forEach((d, i) => { osc('sine', 330 - i * 20, t + d, 0.22, 0.2, 230); osc('sine', 660 - i * 40, t + d, 0.22, 0.04, 460); }); osc('triangle', 900, t + 0.95, 0.5, 0.06, 2400); },
     guitar: t => { [196, 247, 294, 392, 494, 392, 294, 247].forEach((f, i) => { osc('triangle', f, t + i * 0.17, 0.9, 0.18); osc('sine', f * 2, t + i * 0.17, 0.5, 0.05); }); },
     phone: t => { for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) { const s = t + r * 1.0 + k * 0.07; osc('square', 1000, s, 0.05, 0.07); osc('square', 1250, s + 0.035, 0.035, 0.07); } },
+    // v1.14: eigene Töne (kein Kassen- oder Münzklang)
+    follow: t => { [784, 988, 1175, 1568, 1976].forEach((f, i) => { osc('triangle', f, t + i * 0.085, 0.38, 0.2); osc('sine', f * 2, t + i * 0.085, 0.22, 0.05); }); osc('sine', 2637, t + 0.5, 0.7, 0.07); },
+    like: t => { osc('sine', 880, t, 0.09, 0.12, 1320); },
+    share: t => { noise(t, 0.28, 0.14, 'bandpass', 500, 2600, 1.1); osc('triangle', 523, t + 0.18, 0.2, 0.2); osc('triangle', 784, t + 0.3, 0.45, 0.22); },
+    milestone: t => { [[523, 659, 784], [659, 784, 1047], [784, 1047, 1319]].forEach((ch, i) => ch.forEach(f => osc('triangle', f, t + i * 0.16, i === 2 ? 0.9 : 0.3, 0.12))); osc('sine', 2093, t + 0.5, 0.8, 0.06); },
+    goal: t => { [392, 523, 659, 784, 1047].forEach((f, i) => { osc('square', f, t + i * 0.07, 0.14, 0.07); osc('triangle', f, t + i * 0.07, 0.3, 0.14); }); osc('sine', 1568, t + 0.38, 0.9, 0.12); },
     dankS: t => { SFX.ding(t); },
     dankM: t => { SFX.cash(t); },
     dankL: t => { SFX.fanfare(t); SFX.cash(t + 0.5); },
     dankXL: t => { SFX.whoosh(t); SFX.fanfare(t + 0.1); SFX.cash(t + 0.6); SFX.win(t + 1.2); noise(t + 0.55, 1.6, 0.18, 'highpass', 4000); }
   };
-  function sfx(name) {
+  // Lautstärke-Gruppen (Panel, Abschnitt "Töne"): follow, like, share, milestone, event (auch Challenge/Rush/Dank-Stufen), buy
+  const GROUP = { follow: 'follow', like: 'like', share: 'share', milestone: 'milestone', goal: 'buy' };
+  function sfx(name, grp) {
+    const sn = (S && S.sounds) || {}, g = grp || GROUP[name] || 'event';
+    if (sn.enabled === false) return;
+    const vol = sn[g] == null ? 0.7 : Number(sn[g]);
+    if (!(vol > 0)) return;
     if (!ac()) return;
-    try { (SFX[name] || SFX.ding)(ctx.currentTime + 0.03); } catch (e) { /* Ton ist nur Zugabe */ }
+    try { const gn = ctx.createGain(); gn.gain.value = Math.min(1, vol); gn.connect(master); out = gn; (SFX[name] || SFX.ding)(ctx.currentTime + 0.03); } catch (e) { /* Ton ist nur Zugabe */ } finally { out = null; }
   }
   addEventListener('click', () => { if (ctx && ctx.state === 'suspended') ctx.resume(); });
 
@@ -177,15 +189,20 @@
   }
 
   // ---------- Leiste: Challenge / Mini-Spiel ----------
+  const num = n => Math.round(n).toLocaleString('de-DE');
   const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   let lastTit = '';
   function renderAct(s) {
-    const act = $('act'), ch = s.challenge, mi = s.mini, on = !!(ch || mi);
+    const act = $('act'), ru = s.rush, ch = ru ? null : s.challenge, mi = ru ? null : s.mini, on = !!(ch || mi || ru);
     act.classList.toggle('on', on); $('help').classList.toggle('yield', on);
     if (!on) { lastTit = ''; return; }
     const now = Date.now();
     let tag, tit, timer = '', fill = 0, txt = '', cls = '';
-    if (ch) {
+    if (ru) {
+      tag = 'LIKE-RUSH'; cls = 'rush';
+      if (ru.state === 'run') { tit = 'JEDER LIKE ZÄHLT ×' + ru.mult; timer = mmss(ru.endsAt - now); fill = ru.progress / ru.target; txt = `${num(ru.progress)} / ${num(ru.target)} Likes`; }
+      else { cls += ru.ok ? ' ok' : ' fail'; tit = ru.ok ? 'RUSH GESCHAFFT!' : 'NICHT GESCHAFFT'; fill = ru.ok ? 1 : ru.progress / ru.target; txt = ru.ok ? (chips(ru.delta).map(c => c.t).join(' · ') || 'Danke euch!') : `${num(ru.progress)} / ${num(ru.target)} Likes · beim nächsten Mal`; }
+    } else if (ch) {
       tag = 'CHALLENGE';
       if (ch.state === 'run') { tit = ch.title; timer = mmss(ch.endsAt - now); fill = ch.progress / ch.target; txt = `${ch.progress} / ${ch.target} ${ch.unit}`; }
       else {
@@ -221,6 +238,7 @@
     const ev = s.zevent, ch = s.challenge, mi = s.mini;
     if (first) {   // Seite neu geladen: laufende Dinge nur anzeigen, nicht noch einmal abspielen
       first = false;
+      if (s.rush) { seen.ru = s.rush.seq; if (s.rush.state === 'done') seen.ruDone = s.rush.seq; }
       if (ev) seen.ev = ev.seq; if (ch) { seen.chStart = ch.seq; if (ch.state === 'done') seen.chDone = ch.seq; } if (mi) { seen.mi = mi.seq; if (mi.state === 'result') seen.miRes = mi.seq; }
     }
     if (ev && ev.seq !== seen.ev) { seen.ev = ev.seq; eventPop(ev); }
@@ -231,8 +249,32 @@
     }
     if (mi && mi.seq !== seen.mi) { seen.mi = mi.seq; sfx('whoosh'); setTimeout(() => sfx('ding'), 350); notePop('MINI-SPIEL', mi.icon, mi.title, mi.q || mi.prompt, 4500, 'mini'); }
     if (mi && mi.state === 'result' && mi.seq !== seen.miRes) { seen.miRes = mi.seq; if (mi.result.winner) winPop(mi); else sfx(mi.type === 'poll' ? 'ding' : 'fail'); }
+    // Like-Rush: Start (Banner + Ton), Ende (Konfetti oder Ton)
+    const ru = s.rush;
+    if (ru && ru.seq !== seen.ru) { seen.ru = ru.seq; sfx('whoosh'); setTimeout(() => sfx('ding'), 350); notePop('LIKE-RUSH', '🔥', 'LIKE-RUSH!', `${num(ru.target)} Likes in ${ru.durSec} s · jeder Like zählt ×${ru.mult}`, 4500, 'mini rush'); }
+    if (ru && ru.state === 'done' && ru.seq !== seen.ruDone) {
+      seen.ruDone = ru.seq;
+      if (ru.ok) { winRush(ru); } else sfx('fail');
+    }
+    // Töne: Likes (dezent, gedrosselt), Meilenstein
+    if (seen.likes == null) { seen.likes = s.likes; seen.ms = Math.floor(s.likes / s.likeEvent.every); }
+    else {
+      const t = Date.now();
+      if (s.likes > seen.likes && t - (seen.likeAt || 0) > (ru && ru.state === 'run' ? 1000 : 2200)) { seen.likeAt = t; sfx('like'); }
+      seen.likes = s.likes;
+      const ms = Math.floor(s.likes / s.likeEvent.every);
+      if (ms > seen.ms) { seen.ms = ms; msSfx(); }
+    }
     renderAct(s);
   }
+  let msAt = 0;
+  function msSfx() { const t = Date.now(); if (t - msAt > 3000) { msAt = t; sfx('milestone'); } }
+  function winRush(ru) {
+    pushPop({ prio: 3, kind: 'win', cls: 'win', tag: 'LIKE-RUSH', icon: '🔥', title: 'GESCHAFFT!', text: 'Alle zusammen · danke fürs Liken', chips: chips(ru.delta), dur: 5500,
+      start: small => { sfx('win'); if (!small) { confetti(70, 1.2); sparks(14); glow('rgba(255,160,60,.8)', 1600); shake(4, 400); } else confetti(10, 0.5); } });
+  }
+  // Ereignisse aus dem Overlay (WebSocket): Folgen, Teilen, Like-Marken, Kauf
+  function thx(t) { if (t.kind === 'follow') sfx('follow'); else if (t.kind === 'share') sfx('share'); else if (t.kind === 'likes') msSfx(); }
 
-  window.FX = { render, dank, sfx, _pop: pushPop };
+  window.FX = { render, dank, sfx, thx, _pop: pushPop };
 })();

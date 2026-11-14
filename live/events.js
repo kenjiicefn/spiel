@@ -120,7 +120,9 @@ function loadDefs(dir = __dirname, warn = m => console.warn('Warnung:', m)) {
 const DEFAULTS = {
   zufallsEvents: { enabled: true, firstSec: 150, minMin: 3, maxMin: 6 },
   challenges: { enabled: true, firstSec: 240, minMin: 4, maxMin: 7 },
-  miniSpiele: { enabled: true, firstSec: 180, minMin: 4, maxMin: 7 },
+  miniSpiele: { enabled: false, firstSec: 180, minMin: 4, maxMin: 7 },   // seit 1.14 standardmäßig aus (Code bleibt, im Panel nur als Option)
+  likeRush: { enabled: true, firstSec: 240, minMin: 4, maxMin: 8, durSec: 60, target: 300, mult: 2, rewardEuro: 150, rewardRw: -5 },
+  sounds: { enabled: true, follow: 0.8, like: 0.35, share: 0.7, milestone: 0.7, event: 0.7, buy: 0.8 },
   giftFx: { enabled: true, scale: 1, tiers: [1, 10, 100, 500] },
   dailyGoal: { enabled: true, chat: 60 },
   audience: { enabled: true },
@@ -135,14 +137,14 @@ function applyDefaults(cfg) {
   return cfg;
 }
 
-const KIND_CFG = { event: 'zufallsEvents', challenge: 'challenges', mini: 'miniSpiele' };
+const KIND_CFG = { event: 'zufallsEvents', challenge: 'challenges', mini: 'miniSpiele', rush: 'likeRush' };
 
 class Director {
   constructor(game) {
     this.g = game;
     this.seq = 0;
-    this.ev = null; this.ch = null; this.mini = null;
-    this.next = { event: null, challenge: null, mini: null };
+    this.ev = null; this.ch = null; this.mini = null; this.rush = null;
+    this.next = { event: null, challenge: null, mini: null, rush: null };
     this.recent = { event: [], challenge: [], mini: [] };
     this.lastEndAt = 0;
     this.lastTickAt = null;
@@ -177,6 +179,10 @@ class Director {
       if (this.ch.state === 'run' && now >= this.ch.endsAt) this.finishChallenge(false, now);
       else if (this.ch.state === 'done' && now >= this.ch.holdUntil) { this.ch = null; this.g.emitState(); }
     }
+    if (this.rush) {
+      if (this.rush.state === 'run' && now >= this.rush.endsAt) this.finishRush(false, now);
+      else if (this.rush.state === 'done' && now >= this.rush.holdUntil) { this.rush = null; this.g.emitState(); }
+    }
     if (this.mini) {
       const m = this.mini;
       if (m.state === 'open') {
@@ -191,7 +197,7 @@ class Director {
 
   autoStart(now) {
     const g = this.g;
-    for (const kind of ['event', 'challenge', 'mini']) {
+    for (const kind of ['event', 'challenge', 'mini', 'rush']) {
       if (!this.enabled(kind)) { this.next[kind] = null; continue; }
       if (this.next[kind] == null) this.schedule(kind, now, true);
     }
@@ -202,8 +208,11 @@ class Director {
     if (this.next.event != null && now >= this.next.event && !this.ev && calmPhase && !(this.mini && this.mini.state === 'result')) {
       this.schedule('event', now); this.startEvent(null, {}, now);
     }
-    if (this.next.challenge != null && now >= this.next.challenge && !this.ch && !this.mini && gap) {
+    if (this.next.challenge != null && now >= this.next.challenge && !this.ch && !this.mini && !this.rush && gap) {
       this.schedule('challenge', now); this.startChallenge(null, {}, now);
+    }
+    if (this.next.rush != null && now >= this.next.rush && !this.rush && !this.ch && gap && g.chatActive(now) && g.phase !== 'announce') {
+      this.schedule('rush', now); this.startRush({ }, now);
     }
     if (this.next.mini != null && now >= this.next.mini && !this.mini && !this.ch && gap && miniPhase && !this.ev) {
       this.schedule('mini', now); this.startMini(null, {}, now);
@@ -289,7 +298,38 @@ class Director {
     else g.say('challenge_fail', { priority: 5, mood: 'worry', fixedKeep: true, fallback: 'outcome_bad' });
     g.emitState();
   }
-  onLike(n) { if (this.ch && this.ch.def.type === 'likes') this.chProgress(Math.max(0, n | 0)); }
+  onLike(n) { if (this.ch && this.ch.def.type === 'likes') this.chProgress(Math.max(0, n | 0)); this.rushProgress(Math.max(0, n | 0)); }
+
+  // ---------- Like-Rush (v1.14): zeitlich begrenzte Runde, nur Likes zaehlen, jeder Like zaehlt doppelt Spiel-€ ----------
+  rushCfg() { const c = this.cfg.likeRush || DEFAULTS.likeRush, d = DEFAULTS.likeRush; return { durSec: clamp(Number(c.durSec) || d.durSec, 15, 600), target: Math.round(clamp(Number(c.target) || d.target, 10, 100000)), mult: clamp(Number(c.mult) || d.mult, 1, 10), rewardEuro: clamp(Number(c.rewardEuro) || 0, 0, 1e6), rewardRw: Math.min(0, Math.round(Number(c.rewardRw) || 0)) }; }
+  rushMult() { return this.rush && this.rush.state === 'run' ? this.rush.mult : 1; }
+  startRush(opts = {}, now = this.now()) {
+    if (this.calm() && opts.manual) return { ok: false, error: 'Ruhiger Modus ist an' };
+    if (this.rush) return { ok: false, error: 'Der Like-Rush läuft schon' };
+    if (this.g.phase === 'gameover') return { ok: false, error: 'Gerade Game Over' };
+    const c = this.rushCfg();
+    this.rush = { seq: ++this.seq, state: 'run', startedAt: now, endsAt: now + c.durSec * 1000, durSec: c.durSec, target: c.target, mult: c.mult, reward: { euro: c.rewardEuro, rw: c.rewardRw }, progress: 0, ok: null, delta: null, holdUntil: 0, manual: !!opts.manual };
+    this.g.say('challenge_start', { priority: 4, mood: 'joy', fallback: [] });
+    this.g.emitState();
+    return { ok: true };
+  }
+  stopRush() { if (!this.rush) return false; this.rush = null; this.g.emitState(); return true; }
+  rushProgress(n) {
+    const r = this.rush;
+    if (!r || r.state !== 'run' || !(n > 0)) return;
+    r.progress = Math.min(r.target, r.progress + n);
+    if (r.progress >= r.target) this.finishRush(true, this.now()); else this.g.emitState();
+  }
+  finishRush(ok, now) {
+    const r = this.rush, g = this.g;
+    if (!r || r.state !== 'run') return;
+    r.state = 'done'; r.ok = ok; r.holdUntil = now + 7000; this.lastEndAt = now;
+    if (ok) {
+      r.delta = this.applyEffect({ konto: r.reward.euro, rauswurf: r.reward.rw }, 'Like-Rush geschafft');   // Rauswurf wird nur gesenkt, nie ueber 99 % erhoeht
+      g.say('challenge_ok', { priority: 5, mood: 'joy', fixedKeep: true, fallback: 'outcome_good' });
+    } else g.say('challenge_fail', { priority: 4, mood: 'worry', fallback: 'outcome_bad' });
+    g.emitState();
+  }
   onFollow() { if (this.ch && this.ch.def.type === 'follows') this.chProgress(1); }
   onShare() { if (this.ch && this.ch.def.type === 'shares') this.chProgress(1); }
 
@@ -418,7 +458,7 @@ class Director {
     return now - this.holdFrom < 20000;
   }
 
-  reset() { this.ev = null; this.ch = null; this.mini = null; this.holdFrom = null; }
+  reset() { this.ev = null; this.ch = null; this.mini = null; this.rush = null; this.holdFrom = null; }
 
   // ---------- Geschenk-Stufen ----------
   // Nur eine Reaktion auf ein Geschenk (Danke-Animation), nie eine Aufforderung. Stufen nach Diamanten: klein / mittel / groß / riesig.
@@ -447,6 +487,7 @@ class Director {
     return {
       zevent: e ? { seq: e.seq, id: e.def.id, title: e.def.title, text: e.def.text, icon: e.def.icon, image: e.def.image, tone: e.def.tone, anim: e.def.anim, sound: e.def.sound, durSec: e.def.durSec, endsAt: e.endsAt, delta: e.delta, manual: e.manual } : null,
       challenge: c ? { seq: c.seq, id: c.def.id, title: c.def.title, hint: c.def.hint, icon: c.def.icon, type: c.def.type, unit: c.def.unit, target: c.def.target, progress: c.progress, state: c.state, ok: c.ok, endsAt: c.endsAt, durSec: c.def.durSec, delta: c.delta } : null,
+      rush: this.rush ? { seq: this.rush.seq, state: this.rush.state, ok: this.rush.ok, target: this.rush.target, progress: this.rush.progress, endsAt: this.rush.endsAt, durSec: this.rush.durSec, mult: this.rush.mult, reward: this.rush.reward, delta: this.rush.delta } : null,
       mini, honor: this.honor(),
       fxCfg: { calm: this.calm(), thanksOn: (this.cfg.giftFx || {}).enabled !== false, thanksScale: clamp(Number((this.cfg.giftFx || {}).scale) || 1, 0.25, 3), eventsOn: this.section('event').enabled !== false, challengesOn: this.section('challenge').enabled !== false, miniOn: this.section('mini').enabled !== false }
     };

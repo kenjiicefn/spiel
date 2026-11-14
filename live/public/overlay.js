@@ -1,4 +1,4 @@
-const CLIENT_VER = '1.13.0';
+const CLIENT_VER = '1.14.0';
 'use strict';
 // Overlay-Client: zeigt den Spielzustand, spielt die Max-/Mama-Sätze ab (Mund bewegt sich zur Lautstärke).
 const $ = id => document.getElementById(id);
@@ -17,7 +17,7 @@ ws.onmessage = ev => {
   if (m.type === 'state') { st = m.state; render(); }
   else if (m.type === 'say') say(m);
   else if (m.type === 'thanks') thanks(m);
-  else if (m.type === 'buy') buyFx(m.goal);
+  else if (m.type === 'buy') { buyFx(m.goal); if (window.FX) FX.sfx('goal'); }
   else if (m.type === 'dankfx' && window.FX) FX.dank(m);
 };
 ws.onclose = () => setTimeout(() => location.reload(), 3000);
@@ -37,18 +37,20 @@ function render() {
   if (dot) { dot.className = 'dot ' + (s.conn === 'live' ? 'live' : s.conn === 'sim' ? 'sim' : 'wait'); dot.title = cn ? cn.textContent : ''; }
   if (lastKonto !== null && Math.round(s.konto) !== Math.round(lastKonto)) { $('konto').classList.remove('pulse'); void $('konto').offsetWidth; $('konto').classList.add('pulse'); }
   lastKonto = s.konto;
-  { const t = num(s.konto); $('konto').innerHTML = esc(t) + '<small class="unit">Spiel-€</small>'; const L = t.length; $('konto').style.fontSize = (L <= 4 ? 108 : L <= 6 ? 92 : L <= 8 ? 76 : 62) + 'px'; }
-  $('rw').textContent = s.rauswurf + ' %'; $('rwbar').style.width = s.rauswurf + '%';
+  { const t = num(s.konto); $('konto').innerHTML = esc(t) + '<small class="unit">Spiel-€</small>'; const L = t.length; $('konto').style.fontSize = (L <= 4 ? 104 : L <= 6 ? 88 : L <= 8 ? 72 : 58) + 'px'; }
+  $('rwcard').classList.toggle('hot', s.rauswurf >= 70); $('rw').textContent = s.rauswurf + ' %'; $('rwbar').style.width = s.rauswurf + '%';
   $('goalname').textContent = s.goal.name;
-  $('goalicon').innerHTML = iconSvg(s.goal.icon, 44);
+  { const gl = s.goals || [], pos = Math.max(0, gl.findIndex(g => g.id === s.goalId)) + 1; $('goalno').textContent = `ZIEL ${pos} / ${gl.length}`; }
+  $('goalicon').innerHTML = iconSvg(s.goal.icon, 40);
+  renderMiete(s); renderRules(s);
   $('mood').textContent = s.moodLabel || '–';
-  { const t = num(Math.min(s.konto, s.goal.cost)) + ' / ' + num(s.goal.cost) + ' Spiel-€'; $('goalval').textContent = t; $('goalval').style.fontSize = (t.length <= 20 ? 26 : t.length <= 25 ? 22 : 19) + 'px'; }
+  { const t = num(Math.min(s.konto, s.goal.cost)) + ' / ' + num(s.goal.cost) + ' Spiel-€'; $('goalval').textContent = t; $('goalval').style.fontSize = (t.length <= 20 ? 28 : t.length <= 25 ? 24 : 20) + 'px'; }
   $('goalbar').style.width = Math.min(100, (s.konto / s.goal.cost) * 100) + '%';
   renderShelf(s); renderHelp(s);
   if (window.FX) FX.render(s);
   const into = s.likes % s.likeEvent.every;
   $('likebar').style.width = (into / s.likeEvent.every * 100) + '%';
-  $('liketext').textContent = `❤ ${into} / ${s.likeEvent.every} Likes bis zum Like-Meilenstein`;
+  $('liketext').textContent = `❤ ${num(into)} / ${num(s.likeEvent.every)} · alle ${num(s.likeEvent.every)} Likes: Like-Meilenstein`;
   // Entscheidung
   const d = s.decision, secs = Math.max(0, Math.ceil((s.phaseEndsAt - Date.now()) / 1000));
   if (d) {
@@ -80,9 +82,9 @@ function render() {
   const vh = (s.voters || []).map(v => `<div class="${v.choice}">${esc(v.name)}: ${v.choice}</div>`).join('');
   const lc = s.lastChat ? `<div class="lc">Zuletzt im Chat: ${esc(s.lastChat.name)} ${s.lastChat.vote ? '→ Stimme ' + s.lastChat.vote : '→ keine Stimme'}</div>` : '';
   $('voters').innerHTML = vh + lc;
-  $('donors').innerHTML = (s.topHelpers || []).map((x, i) => `<div class="row2"><span class="n ${i === 0 ? 'gold' : ''}">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)}</span><span class="v">${x.pts} Pkt</span></div>`).join('') || '<div class="row2"><span class="n">Noch niemand · mach gern mit</span></div>';
-  if (s.honor) $('donors').innerHTML += `<div class="row2 honor"><span class="n">🏆 ${esc(s.honor.name)}</span><span class="v">${s.honor.wins} ${s.honor.wins === 1 ? 'Sieg' : 'Siege'}</span></div>`;
-  $('feed').innerHTML = [...(s.feed || [])].reverse().map(f => `<div class="row2"><span class="n">${esc(f.label)}</span><span class="v ${f.amount < 0 ? 'neg' : ''}">${f.amount >= 0 ? '+' : ''}${fmt(f.amount)}</span></div>`).join('');
+  $('donors').innerHTML = (s.topHelpers || []).map((x, i) => `<span class="fchip ${i === 0 ? 'gold' : ''}">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)} <b>${x.pts}</b></span>`).join('') || '<span class="fchip dim">Noch niemand · mach gern mit</span>';
+  if (s.honor) $('donors').innerHTML += `<span class="fchip honor">🏆 ${esc(s.honor.name)} <b>${s.honor.wins} ${s.honor.wins === 1 ? 'Sieg' : 'Siege'}</b></span>`;
+  $('feed').innerHTML = [...(s.feed || [])].slice(-3).reverse().map(f => `<div class="row2"><span class="n">${esc(f.label)}</span><span class="v ${f.amount < 0 ? 'neg' : ''}">${f.amount >= 0 ? '+' : ''}${num(f.amount)}</span></div>`).join('') || '<div class="row2 dim"><span class="n">noch keine Buchungen</span></div>';
 }
 const wfx = o => `kostet ${fmt(o.cost)}${o.rauswurfDelta ? ' · Rauswurf ' + (o.rauswurfDelta > 0 ? '+' : '') + o.rauswurfDelta + ' %' : ''}`;
 // Entscheidungen: kein Prozentwert fuer die Zuschauer, nur ein Risiko-Wort (Abstimmen kostet nichts)
@@ -91,9 +93,10 @@ const fx = o => [o.gain ? '+' + o.gain + ' Spiel-€' : '', o.loss ? '−' + o.l
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 setInterval(() => { if (st) render(); }, 500);
 
-// ---------- Regal / Wunschliste (in Seiten, damit es auch mit vielen Wunschobjekten nicht ueberlaeuft) ----------
+// ---------- Wunschleiste (Chips in 2 Zeilen, Seiten zum Blättern) ----------
 const PAGE = 20, PAGE_MS = 9000;
 let shelfKey = '', knownBought = null, popIds = new Set();
+const priceShort = c => { const f = (v, u) => (Math.round(v * 100) / 100).toLocaleString('de-DE') + u; return c >= 1e6 ? f(c / 1e6, ' Mio') : c >= 1e3 ? f(c / 1e3, 'k') : String(c); };
 function renderShelf(s) {
   const gl = s.goals || [];
   const bought = new Set(gl.filter(g => g.bought).map(g => g.id));
@@ -105,19 +108,52 @@ function renderShelf(s) {
   let page = (pageOf(s.goalId) + Math.floor(Date.now() / PAGE_MS)) % pages;
   if (wish) { const pa = pageOf(d.a.goalId), pb = pageOf(d.b.goalId); page = pa === pb ? pa : (Math.floor(Date.now() / 4000) % 2 ? pb : pa); }
   else if (popIds.size) page = pageOf([...popIds][0]);
-  const key = JSON.stringify([gl.map(g => [g.id, g.icon, g.bought]), s.goalId, wish ? [d.a.goalId, d.b.goalId] : 0, [...popIds], page]);
+  if (typeof window.__page === 'number') page = window.__page;   // nur fuer Screenshots
+  const key = JSON.stringify([gl.map(g => [g.id, g.icon, g.bought, g.cost]), s.goalId, wish ? [d.a.goalId, d.b.goalId] : 0, [...popIds], page]);
   const real = gl.filter(g => !g.final);
   $('rcount').textContent = `${real.filter(g => g.bought).length} von ${real.length} gekauft`;
   $('rpage').textContent = pages > 1 ? Array.from({ length: pages }, (_, i) => (i === page ? '●' : '○')).join(' ') : '';
   if (key === shelfKey) return;
   shelfKey = key;
-  const per = Math.min(PAGE, n), cols = Math.ceil(per / 2), w = Math.floor(970 / cols), size = Math.min(54, w - 14);
   $('shelf').innerHTML = gl.slice(page * PAGE, page * PAGE + PAGE).map(g => {
-    const cls = ['slot', g.bought ? 'bought' : 'open', g.id === s.goalId && !g.final ? 'next' : '', g.final ? 'final' : '', popIds.has(g.id) ? 'pop' : '',
-      wish && g.id === d.a.goalId ? 'cand ca' : '', wish && g.id === d.b.goalId ? 'cand cb' : ''].join(' ');
-    return `<div class="${cls}" style="width:${w}px;height:${size + 4}px" title="${esc(g.name)}">${iconSvg(g.icon, size)}</div>`;
+    const next = g.id === s.goalId && !g.final, cand = wish && (g.id === d.a.goalId || g.id === d.b.goalId);
+    const cls = ['chip', g.bought ? 'bought' : 'open', next ? 'next' : '', g.final ? 'final' : '', popIds.has(g.id) ? 'pop' : '', wish && g.id === d.a.goalId ? 'cand ca' : '', wish && g.id === d.b.goalId ? 'cand cb' : ''].join(' ');
+    const lab = g.bought || cand || next ? g.name : priceShort(g.cost);
+    return `<div class="${cls}" title="${esc(g.name)}">${g.bought ? '<u class="ck">✓</u>' : ''}${iconSvg(g.icon, 42)}<span class="cl ${lab.length > 11 ? 'xs' : lab.length > 8 ? 'sm' : ''}">${esc(lab)}</span></div>`;
   }).join('');
   if (popIds.size) setTimeout(() => { popIds.clear(); shelfKey = ''; }, 1200);
+}
+
+// ---------- Miete (echter Fortschritt zum Wunschobjekt "Miete bezahlen") ----------
+function renderMiete(s) {
+  const g = (s.goals || []).find(x => x.id === 'miete'), el = $('miete');
+  if (!g) { el.textContent = 'MIETE: –'; return; }
+  el.innerHTML = g.bought ? 'MIETE: <b class="okk">BEZAHLT ✓</b>' : `MIETE ${num(g.cost)}: noch <b>${num(Math.max(0, g.cost - s.konto))} Spiel-€</b>`;
+}
+
+// ---------- Regel-Leiste: Werte aus config.json (kommen im Zustand als s.rules), wechselt im Takt LIKE / FOLGEN / TEILEN ----------
+const RULE_MS = 4500;
+let ruleIdx = -1;
+const nf = v => (Math.round(v * 100) / 100).toLocaleString('de-DE');
+function renderRules(s) {
+  const r = s.rules; if (!r) return;
+  const rush = s.rush && s.rush.state === 'run' ? s.rush.mult : 1, ev = r.mult || 1;
+  const rows = [
+    { k: r.likePer > 1 ? r.likePer + ' LIKES' : 'LIKE', v: r.likeEuro * rush * ev, ic: 'herz' },
+    { k: 'FOLGEN', v: r.follow * ev, ic: 'folgen' },
+    { k: 'TEILEN', v: r.share * ev, ic: 'teilen' }
+  ];
+  const idx = rush > 1 ? 0 : (typeof window.__rule === 'number' ? window.__rule : Math.floor(Date.now() / RULE_MS) % 3);   // __rule nur fuer Screenshots
+  const x = rows[idx];
+  const key = idx + '|' + x.k + '|' + x.v + '|' + rush + '|' + ev;
+  if (key === ruleIdx) return;
+  const first = ruleIdx === -1;
+  ruleIdx = key;
+  $('rk').textContent = x.k; $('rv').textContent = '+' + nf(x.v);
+  $('rstar').innerHTML = iconSvg('stern', 64);
+  $('rulebar').classList.toggle('rush', rush > 1); $('rulebar').classList.toggle('bonus2', ev > 1 && rush <= 1);
+  const t = $('rtxt'); if (!first) { t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); }
+  $('rulebar').dataset.rule = ['like', 'follow', 'share'][idx];
 }
 
 // ---------- Mitmach-Feld: nur EIN Feld, drei Zustaende ----------
@@ -126,7 +162,7 @@ function renderShelf(s) {
 let slideKey = '';
 const fill = (t, o) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : m));
 function renderHelp(s) {
-  const h = s.help || {}, d = s.daily, ev = s.event, txt = s.texts || {}, act = !!(s.challenge || s.mini);
+  const h = s.help || {}, d = s.daily, ev = s.event, txt = s.texts || {}, act = !!(s.challenge || s.mini || s.rush);
   const showBonus = !!ev && !act, showHelp = !!(h.enabled && h.show) && !act && !showBonus, showDaily = !!d && !act && !showHelp && !showBonus;
   $('help').classList.toggle('off', !showHelp); $('daily').classList.toggle('off', !showDaily); $('bonus').classList.toggle('off', !showBonus);
   if (showHelp) {
@@ -152,10 +188,10 @@ function renderHelp(s) {
 }
 
 // Texte aus texts.json: Kassenbon-Stempel, Fan-Wand-Titel und die rotierende Hinweisleiste (Spielgeld, kein echtes Geld, KI-Stimme)
-let noticeIdx = -1;
+let noticeIdx = -1, bonTxt = '';
 function renderTexts(s) {
   const t = s.texts || {};
-  if (t.bon && $('bonstamp').textContent !== t.bon) $('bonstamp').textContent = t.bon;
+  if (t.bon && bonTxt !== t.bon) { bonTxt = t.bon; const p = t.bon.split(' · '); $('bonstamp').innerHTML = `<span>${esc(p[0])}</span>${p[1] ? `<small>${esc(p.slice(1).join(' · '))}</small>` : ''}`; }
   if (t.fan && t.fan.title && $('fantitle').textContent !== t.fan.title) $('fantitle').textContent = t.fan.title;
   const list = t.ticker || [];
   if (list.length) {
@@ -167,6 +203,7 @@ function renderTexts(s) {
 // ---------- Danke-Streifen (statt der Like-Leiste): Dank, Folgen, Teilen, Willkommen, Like-Marken. Nur Namen, nie Chat-Text ----------
 const thxQ = []; let thxBusy = false;
 function thanks(t) {
+  if (window.FX) FX.thx(t);
   thxQ.push(t); while (thxQ.length > 4) thxQ.shift();
   if (!thxBusy) nextThx();
 }
@@ -177,7 +214,7 @@ function nextThx() {
   const icon = t.kind === 'follow' ? 'folgen' : t.kind === 'share' ? 'teilen' : t.kind === 'welcome' ? 'folgen' : 'herz';
   const line = t.kind === 'dank' ? `DANKE @${esc(t.name)} ♥` : t.kind === 'welcome' ? `HALLO @${esc(t.name)} · ${esc(t.text)}` : t.kind === 'likes' ? esc(t.text) : `DANKE @${esc(t.name)} · ${esc(t.text)}`;
   el.className = 'thx on ' + t.kind;
-  el.innerHTML = `${iconSvg(icon, 40)}<span class="t">${line}</span>${t.amount > 0 ? `<span class="amt">+${fmt(t.amount)}</span>` : ''}`;
+  el.innerHTML = `${iconSvg(icon, 36)}<span class="t">${line}</span>${t.amount > 0 ? `<span class="amt">+${fmt(t.amount)}</span>` : ''}`;
   setTimeout(nextThx, 3200);
 }
 
@@ -221,7 +258,7 @@ const maxImg = $('max');
 function setMood(mood, open) { maxImg.src = `sprites/max_${mood}_${open ? 'open' : 'closed'}.png`; }
 function say(m) {
   const mama = m.who === 'mama';
-  $('who').textContent = mama ? 'MAMA' : 'MAX';
+  $('who').textContent = mama ? 'MAMA · KI-STIMME' : 'MAX · KI-STIMME';
   $('said').textContent = m.text;
   $('bubble').className = 'bubble' + (mama ? ' mamab' : '');
   $('mama').className = 'mama' + (mama ? ' on' : '');

@@ -73,7 +73,10 @@
   <div class="btns seg" id="chon"><button data-set="challengesOn" data-val="true">Challenges an</button><button data-set="challengesOn" data-val="false">aus</button></div>
   <div class="row"><label>Challenge starten <select id="selch"></select></label><button class="good" id="bch">Starten</button></div>
   <div class="btns"><button data-a="challenge.stop">Challenge abbrechen</button></div>
-  <div class="label">Mini-Spiele im Chat</div>
+  <div class="label">Like-Rush (60 s, nur Likes zählen, jeder Like doppelt Spiel-€; kommt von selbst alle paar Minuten bei aktivem Chat)</div>
+  <div class="btns seg" id="ruon"><button data-set="rushOn" data-val="true">Like-Rush automatisch an</button><button data-set="rushOn" data-val="false">aus</button></div>
+  <div class="btns"><button class="good" data-a="rush.start">Like-Rush jetzt starten</button><button data-a="rush.stop">abbrechen</button></div>
+  <div class="label">Mini-Spiele (aus) – seit 1.14 standardmäßig abgeschaltet, nur noch als Option</div>
   <div class="btns seg" id="mion"><button data-set="miniOn" data-val="true">Mini-Spiele an</button><button data-set="miniOn" data-val="false">aus</button></div>
   <div class="row"><label>Mini-Spiel starten <select id="selmi"></select></label><button class="good" id="bmi">Starten</button></div>
   <div class="btns"><button data-a="mini.stop">Mini-Spiel abbrechen</button></div>
@@ -97,6 +100,12 @@
   <div class="btns seg" id="moods"></div>
   <div class="label">Max sofort einen Satz sagen lassen</div>
   <div class="btns" id="says"></div>
+</details>
+
+<details open><summary>Töne (Lautstärke je Gruppe)</summary>
+  <div class="btns seg" id="snon"><button data-set="soundOn" data-val="true">Töne an</button><button data-set="soundOn" data-val="false">aus</button></div>
+  <div class="vals" id="vols"></div>
+  <div class="hint">Die Töne entstehen im Overlay-Fenster (WebAudio). Im OBS-Browserquelle „Audio über OBS steuern“ aktivieren. 0 = stumm.</div>
 </details>
 
 <details><summary>Geld-Werte</summary>

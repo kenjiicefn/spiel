@@ -13,34 +13,49 @@
   <div class="lamp"></div>
 
   <header>
+    <div class="winpic" title="Max' Fenster"><svg viewBox="0 0 216 150" width="216" height="150" aria-hidden="true"><rect width="216" height="150" fill="#14204a"/><rect y="90" width="216" height="60" fill="#0c1633"/><g fill="#d9c27a"><rect x="14" y="62" width="40" height="88"/><rect x="62" y="30" width="46" height="120"/><rect x="116" y="74" width="30" height="76"/><rect x="154" y="48" width="44" height="102"/></g><g fill="#14204a"><rect x="14" y="76" width="40" height="3"/><rect x="14" y="92" width="40" height="3"/><rect x="14" y="108" width="40" height="3"/><rect x="14" y="124" width="40" height="3"/><rect x="62" y="44" width="46" height="3"/><rect x="62" y="60" width="46" height="3"/><rect x="62" y="76" width="46" height="3"/><rect x="62" y="92" width="46" height="3"/><rect x="62" y="108" width="46" height="3"/><rect x="62" y="124" width="46" height="3"/><rect x="116" y="88" width="30" height="3"/><rect x="116" y="104" width="30" height="3"/><rect x="116" y="120" width="30" height="3"/><rect x="154" y="62" width="44" height="3"/><rect x="154" y="78" width="44" height="3"/><rect x="154" y="94" width="44" height="3"/><rect x="154" y="110" width="44" height="3"/><rect x="154" y="126" width="44" height="3"/></g><circle cx="186" cy="20" r="9" fill="#fff6c8"/></svg></div>
     <div class="logo"><span class="l1">MAX</span><span class="l2">LIVE</span><i class="dot" id="dot" title=""></i></div>
-    <div class="sub">100 Tage · Ziel 1,5 Mio. Spiel-€ · Tagesform: <b id="mood">–</b><br><b id="round">Runde 1</b> · Rekord <b id="record">0 €</b><span id="conn" class="dbg"></span></div>
+    <div class="tsub">OBDACHLOS <em>oder</em> MILLIONÄR?</div>
+    <div class="meta"><b id="round">Runde 1</b> · Rekord <b id="record">0 €</b><br>100 Tage · Ziel 1,5 Mio. Spiel-€<span id="conn" class="dbg"></span></div>
+    <div class="pill">TAGESFORM: <b id="mood">–</b></div>
   </header>
 
   <!-- Kassenbon: Spielgeld-Konto -->
   <section class="bon konto">
-    <div class="bonhead">KASSENBON · SPIELGELD</div>
+    <div class="bonhead">SPIELGELD-KONTO · MAX</div>
     <div class="dash"></div>
-    <div class="bonline"><span>KONTOSTAND</span><span class="eur">SPIEL-€</span></div>
     <div class="big" id="konto">0 €</div>
+    <div class="stamp2" id="bonstamp"><span>SPIELGELD</span><small>KEIN ECHTES GELD</small></div>
     <div class="dash"></div>
-    <div class="bonfoot" id="bonstamp">SPIELGELD · KEIN ECHTES GELD</div>
+    <div class="miete" id="miete">MIETE: –</div>
+    <div class="dash thin"></div>
+    <div class="feed" id="feed"></div>
   </section>
 
-  <!-- Rauswurf-Thermometer -->
-  <section class="gauge rauswurf" id="rwcard">
-    <div class="gtitle">RAUSWURF-RISIKO <b id="rw">40 %</b></div>
-    <div class="hazard"><i id="rwbar"></i><s></s></div>
-    <div class="gsub">bei 100 % steht der Koffer draußen</div>
+  <!-- Tür mit Rauswurf-Zettel -->
+  <section class="door" id="rwcard">
+    <div class="doorbody"><i class="pan p1"></i><i class="pan p2"></i><i class="knob"></i><span class="nr">Nr. 4</span></div>
+    <div class="zettel"><div class="zt">RAUSWURF</div><div class="zv"><b id="rw">40 %</b></div><div class="hazard"><i id="rwbar"></i><s></s></div></div>
   </section>
 
-  <!-- Ziel-Glas -->
-  <section class="gauge goal">
-    <div class="gtitle"><span class="gico" id="goalicon"></span><span class="gl">ZIEL:</span><b id="goalname">Miete bezahlen</b></div>
-    <div class="jar"><i id="goalbar"></i><span id="goalval">0 / 500 €</span></div>
+  <!-- Ziel-Karte -->
+  <section class="goalcard goal">
+    <div class="grow"><span class="gno" id="goalno">ZIEL 1 / 37</span><span class="gico" id="goalicon"></span><b id="goalname">Miete bezahlen</b><span class="gval" id="goalval">0 / 500 €</span></div>
+    <div class="jar"><i id="goalbar"></i></div>
   </section>
 
-  <section class="banner" id="likes"><div class="fill" id="likebar"></div><span id="liketext">❤ 0 / 1000 Likes bis zum Like-Meilenstein</span><div class="thx" id="thx"></div></section>
+  <!-- Wunschleiste -->
+  <section class="regal" id="regal">
+    <div class="rtop"><span class="lbl">WUNSCHLEISTE <small>· Preise in Spiel-€</small></span><span class="rpage" id="rpage"></span><span class="rcount" id="rcount"></span></div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <!-- Regel-Leiste -->
+  <section class="rulebar" id="rulebar">
+    <span class="rstar" id="rstar"></span>
+    <div class="rtxt" id="rtxt"><span class="rk" id="rk">FOLGEN</span><span class="req">=</span><span class="rv" id="rv">+1</span><span class="ru">SPIEL-€</span></div>
+    <div class="rside"><span class="rtag">SPIELGELD</span><span class="rhint">Chat: A oder B</span></div>
+  </section>
 
   <!-- Abstimmung -->
   <section class="vote" id="decision">
@@ -91,15 +106,9 @@
     <div class="voters" id="voters"></div>
   </section>
 
-  <!-- Regal / Wunschliste -->
-  <section class="regal" id="regal">
-    <div class="rtop"><span class="lbl">MAX' REGAL · WUNSCHLISTE <small>(Spielgeld)</small></span><span class="rpage" id="rpage"></span><span class="rcount" id="rcount"></span></div>
-    <div class="shelf" id="shelf"></div>
-  </section>
-
-  <section class="tin donors"><div class="lbl" id="fantitle">FAN-WAND · HEUTE</div><div id="donors"></div></section>
-  <section class="statement feed"><div class="lbl">KONTOAUSZUG · SPIEL-€</div><div id="feed"></div></section>
   <footer id="notice"><span id="noticet">COMIC-SPIEL · ALLE BETRÄGE SIND SPIELGELD</span></footer>
+  <section class="dankbox" id="dankbox"><div class="dtitle">DANKE AN DIE ZUSCHAUER · ALLES SPIELGELD</div><div class="dbody"><div class="fan"><span class="lbl" id="fantitle">FAN-WAND · HEUTE</span><div id="donors"></div></div><div class="thx" id="thx"></div></div></section>
+  <section class="banner" id="likes"><div class="fill" id="likebar"></div><span id="liketext">❤ 0 / 1000 · alle 1000 Likes: Like-Meilenstein</span></section>
   <!-- v1.12: Challenge / Mini-Spiel (ersetzt kurz "So hilfst du"), Effekte, Einblendungen -->
   <section class="act" id="act"><div class="atag" id="atag"></div><div class="atit" id="atit"></div><div class="atime" id="atime"></div><div class="abar"><i id="abari"></i><span id="abart"></span></div></section>
   <div class="glow" id="glow"></div>
