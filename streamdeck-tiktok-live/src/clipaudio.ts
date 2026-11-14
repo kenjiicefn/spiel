@@ -11,7 +11,9 @@ export interface ClipBackend {
 
 
 export class WindowsClipAudio implements ClipBackend {
-  private host = new PsHost(CLIP_PS_SCRIPT, "tiktok-live-stats-clips.ps1");
+  private host: PsHost;
+  /** libDir = Ordner mit NLayer.dll (MP3-Decoder), normalerweise der bin-Ordner des Plugins. */
+  constructor(libDir: string) { this.host = new PsHost(CLIP_PS_SCRIPT, "tiktok-live-stats-clips.ps1", ["-LibDir", libDir]); }
   async devices(): Promise<string[]> { return (await this.host.request("devices")) as string[]; }
   async play(device: string, file: string): Promise<void> { await this.host.request(`play\t${device || "default"}\t${file}`, 180_000); }
   async recStart(): Promise<void> { await this.host.request("rec_start"); }
@@ -27,4 +29,4 @@ export class UnavailableClipAudio implements ClipBackend {
   async recStop(): Promise<void> { return this.fail(); }
 }
 
-export const createClipAudio = (): ClipBackend => (process.platform === "win32" ? new WindowsClipAudio() : new UnavailableClipAudio());
+export const createClipAudio = (libDir: string): ClipBackend => (process.platform === "win32" ? new WindowsClipAudio(libDir) : new UnavailableClipAudio());

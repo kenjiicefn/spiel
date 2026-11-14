@@ -94,10 +94,13 @@ while (($line = [Console]::In.ReadLine()) -ne $null) {
 `;
 
 /** Saetze: devices | play<TAB>geraet<TAB>datei | rec_start | rec_stop<TAB>datei */
-export const CLIP_PS_SCRIPT = String.raw`$ErrorActionPreference = 'Stop'
+export const CLIP_PS_SCRIPT = String.raw`param([string]$LibDir)
+$ErrorActionPreference = 'Stop'
 [Console]::InputEncoding = [System.Text.Encoding]::UTF8
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-Add-Type -TypeDefinition @'
+$dll = Join-Path $LibDir 'NLayer.dll'
+$haveMp3 = Test-Path $dll
+$core = @'
 using System;
 using System.IO;
 using System.Text;
@@ -154,10 +157,20 @@ public static class Clip {
     for (int i = 0; i < n.Length; i++) if (n[i].Length > 0 && (n[i].StartsWith(name) || name.StartsWith(n[i]))) return new IntPtr(i);
     return new IntPtr(-1);
   }
-  public static void Play(string device, string path) {
+
+  /// Liest WAV (PCM) oder MP3 und liefert rohe 16-Bit-PCM-Daten plus Format.
+  public static byte[] Load(string path, out WAVEFORMATEX f) {
+    f = new WAVEFORMATEX();
+    if (path.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase)) {
+      int rate, ch; byte[] pcm = Mp3Decoder.Decode(path, out rate, out ch);
+      if (pcm.Length == 0) throw new Exception("MP3 ist leer oder nicht lesbar");
+      f.wFormatTag = 1; f.nChannels = (ushort)ch; f.nSamplesPerSec = (uint)rate; f.wBitsPerSample = 16;
+      f.nBlockAlign = (ushort)(ch * 2); f.nAvgBytesPerSec = (uint)(rate * ch * 2); f.cbSize = 0;
+      return pcm;
+    }
     byte[] b = File.ReadAllBytes(path);
     if (b.Length < 44 || Encoding.ASCII.GetString(b, 0, 4) != "RIFF" || Encoding.ASCII.GetString(b, 8, 4) != "WAVE") throw new Exception("keine gueltige WAV-Datei");
-    WAVEFORMATEX f = new WAVEFORMATEX(); bool haveFmt = false; int dataOff = -1, dataLen = 0, pos = 12;
+    bool haveFmt = false; int dataOff = -1, dataLen = 0, pos = 12;
     while (pos + 8 <= b.Length) {
       string id = Encoding.ASCII.GetString(b, pos, 4); int len = BitConverter.ToInt32(b, pos + 4); int body = pos + 8;
       if (id == "fmt ") {
@@ -168,9 +181,15 @@ public static class Clip {
     }
     if (!haveFmt || dataOff < 0 || dataLen <= 0) throw new Exception("WAV-Datei ist leer oder beschaedigt");
     if (f.wFormatTag != 1) throw new Exception("nur unkomprimierte WAV-Dateien (PCM) werden unterstuetzt");
+    byte[] data = new byte[dataLen]; Buffer.BlockCopy(b, dataOff, data, 0, dataLen);
+    return data;
+  }
+
+  public static void Play(string device, string path) {
+    WAVEFORMATEX f; byte[] pcm = Load(path, out f); int dataLen = pcm.Length;
     IntPtr h; int r = waveOutOpen(out h, FindDev(device), ref f, IntPtr.Zero, IntPtr.Zero, 0);
     if (r != 0) throw new Exception("Ausgabegeraet nicht ladbar (Fehler " + r + ")");
-    IntPtr data = Marshal.AllocHGlobal(dataLen); Marshal.Copy(b, dataOff, data, dataLen);
+    IntPtr data = Marshal.AllocHGlobal(dataLen); Marshal.Copy(pcm, 0, data, dataLen);
     IntPtr hdr = Marshal.AllocHGlobal(48); for (int i = 0; i < 48; i += 8) Marshal.WriteInt64(hdr, i, 0);
     Marshal.WriteIntPtr(hdr, 0, data); Marshal.WriteInt32(hdr, 8, dataLen);
     bool prepared = false;
@@ -188,6 +207,41 @@ public static class Clip {
   }
 }
 '@
+$mp3Real = @'
+public static class Mp3Decoder {
+  public static string Dll;
+  public static byte[] Decode(string path, out int rate, out int channels) {
+    System.Reflection.Assembly asm = System.Reflection.Assembly.LoadFrom(Dll);
+    Type t = asm.GetType("NLayer.MpegFile", true);
+    object f = Activator.CreateInstance(t, new object[] { path });
+    try {
+      rate = Convert.ToInt32(t.GetProperty("SampleRate").GetValue(f, null));
+      channels = Convert.ToInt32(t.GetProperty("Channels").GetValue(f, null));
+      System.Reflection.MethodInfo read = t.GetMethod("ReadSamples", new Type[] { typeof(float[]), typeof(int), typeof(int) });
+      float[] buf = new float[8192];
+      MemoryStream ms = new MemoryStream();
+      while (true) {
+        int n = (int)read.Invoke(f, new object[] { buf, 0, buf.Length });
+        if (n <= 0) break;
+        for (int i = 0; i < n; i++) {
+          float v = buf[i]; if (v > 1f) v = 1f; if (v < -1f) v = -1f;
+          short s = (short)(v * 32767f);
+          ms.WriteByte((byte)(s & 0xff)); ms.WriteByte((byte)((s >> 8) & 0xff));
+        }
+      }
+      return ms.ToArray();
+    } finally { IDisposable d = f as IDisposable; if (d != null) d.Dispose(); }
+  }
+}
+'@
+$mp3Stub = @'
+public static class Mp3Decoder {
+  public static string Dll;
+  public static byte[] Decode(string path, out int rate, out int channels) { throw new Exception("MP3 nicht verfuegbar (NLayer.dll fehlt)"); }
+}
+'@
+if ($haveMp3) { Add-Type -TypeDefinition ($core + $mp3Real) } else { Add-Type -TypeDefinition ($core + $mp3Stub) }
+[Mp3Decoder]::Dll = $dll
 Write-Output '{"ready":true}'
 while (($line = [Console]::In.ReadLine()) -ne $null) {
   try {

@@ -25,17 +25,20 @@ setInterval(() => { void player.tick(); void recorder.tick(); clips.refresh(); r
 streamDeck.settings.onDidReceiveGlobalSettings(ev => runtime.apply(ev.settings as Record<string, unknown>));
 
 // Einstellungsseite fragt die Mikrofon-Liste an (Auswahlfeld "Mikrofon")
+/** Fehlertext fuer die Auswahllisten, damit man sieht, woran es haengt (statt einer stillen, leeren Liste). */
+const problem = (e: unknown) => { const m = (e as Error)?.message ?? String(e); return m === "nur Windows" ? "Nur unter Windows verfügbar" : "⚠ Geräteliste nicht lesbar: " + m.slice(0, 80); };
+
 streamDeck.ui.onSendToPlugin(async ev => {
   const p = ev.payload as { event?: string } | null;
   if (p?.event === "getMics") {
     let items: { label: string; value: string }[] = [{ label: "Standard-Mikrofon (Windows)", value: "default" }];
     try { items = items.concat((await mic.list()).map(m => ({ label: m.name + (m.isDefault ? " (Standard)" : ""), value: m.id }))); }
-    catch { items = [{ label: "Nur unter Windows verfügbar", value: "default" }]; }
+    catch (e) { items = items.concat([{ label: problem(e), value: "default" }]); }
     await streamDeck.ui.sendToPropertyInspector({ event: "getMics", items });
   } else if (p?.event === "getOutputs") {
     let items: { label: string; value: string }[] = [{ label: "Automatisch (Kabel wenn vorhanden, sonst Lautsprecher)", value: "auto" }, { label: "Standard-Lautsprecher (Windows)", value: "default" }];
     try { items = items.concat((await clipAudio.devices()).filter(n => n).map(n => ({ label: n, value: n }))); }
-    catch { items = [{ label: "Nur unter Windows verfügbar", value: "auto" }]; }
+    catch (e) { items = items.concat([{ label: problem(e), value: "auto" }]); }
     await streamDeck.ui.sendToPropertyInspector({ event: "getOutputs", items });
   } else if (p?.event === "openClips" && process.platform === "win32") {
     try { spawn("explorer.exe", [ensureClipDir()], { detached: true, stdio: "ignore" }).unref(); } catch { /* egal */ }

@@ -13,11 +13,13 @@ export class PsHost {
   private script: string;
   private file: string;
 
-  constructor(script: string, name: string) { this.script = script; this.file = join(tmpdir(), name); }
+  private extra: string[];
+
+  constructor(script: string, name: string, extraArgs: string[] = []) { this.script = script; this.file = join(tmpdir(), name); this.extra = extraArgs; }
 
   private start() {
     writeFileSync(this.file, this.script, "utf8");
-    const p = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", this.file], { windowsHide: true });
+    const p = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", this.file, ...this.extra], { windowsHide: true });
     p.stdout.setEncoding("utf8");
     p.stdout.on("data", (d: string) => {
       this.buf += d;

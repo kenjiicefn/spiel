@@ -10,7 +10,7 @@ import require$$0$2, { domainToASCII } from 'url';
 import zlib$1 from 'zlib';
 import require$$0$1, { Buffer as Buffer$1 } from 'buffer';
 import require$$1$2 from 'util';
-import path, { join } from 'node:path';
+import path, { join, dirname } from 'node:path';
 import process$1, { cwd } from 'node:process';
 import fs, { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import crypto$1, { randomUUID } from 'node:crypto';
@@ -24,7 +24,7 @@ import { setTimeout as setTimeout$1 } from 'node:timers/promises';
 import { Buffer as Buffer$2 } from 'node:buffer';
 import stream$2, { Readable, PassThrough, Transform, Duplex } from 'node:stream';
 import http, { ServerResponse } from 'node:http';
-import urlLib, { URL as URL$1 } from 'node:url';
+import urlLib, { URL as URL$1, fileURLToPath } from 'node:url';
 import net, { isIP } from 'node:net';
 import { checkServerIdentity } from 'node:tls';
 import https$1 from 'node:https';
@@ -98696,10 +98696,11 @@ class PsHost {
     buf = "";
     script;
     file;
-    constructor(script, name) { this.script = script; this.file = join(tmpdir(), name); }
+    extra;
+    constructor(script, name, extraArgs = []) { this.script = script; this.file = join(tmpdir(), name); this.extra = extraArgs; }
     start() {
         writeFileSync(this.file, this.script, "utf8");
-        const p = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", this.file], { windowsHide: true });
+        const p = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", this.file, ...this.extra], { windowsHide: true });
         p.stdout.setEncoding("utf8");
         p.stdout.on("data", (d) => {
             this.buf += d;
@@ -98851,10 +98852,13 @@ while (($line = [Console]::In.ReadLine()) -ne $null) {
 }
 `;
 /** Saetze: devices | play<TAB>geraet<TAB>datei | rec_start | rec_stop<TAB>datei */
-const CLIP_PS_SCRIPT = String.raw `$ErrorActionPreference = 'Stop'
+const CLIP_PS_SCRIPT = String.raw `param([string]$LibDir)
+$ErrorActionPreference = 'Stop'
 [Console]::InputEncoding = [System.Text.Encoding]::UTF8
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-Add-Type -TypeDefinition @'
+$dll = Join-Path $LibDir 'NLayer.dll'
+$haveMp3 = Test-Path $dll
+$core = @'
 using System;
 using System.IO;
 using System.Text;
@@ -98911,10 +98915,20 @@ public static class Clip {
     for (int i = 0; i < n.Length; i++) if (n[i].Length > 0 && (n[i].StartsWith(name) || name.StartsWith(n[i]))) return new IntPtr(i);
     return new IntPtr(-1);
   }
-  public static void Play(string device, string path) {
+
+  /// Liest WAV (PCM) oder MP3 und liefert rohe 16-Bit-PCM-Daten plus Format.
+  public static byte[] Load(string path, out WAVEFORMATEX f) {
+    f = new WAVEFORMATEX();
+    if (path.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase)) {
+      int rate, ch; byte[] pcm = Mp3Decoder.Decode(path, out rate, out ch);
+      if (pcm.Length == 0) throw new Exception("MP3 ist leer oder nicht lesbar");
+      f.wFormatTag = 1; f.nChannels = (ushort)ch; f.nSamplesPerSec = (uint)rate; f.wBitsPerSample = 16;
+      f.nBlockAlign = (ushort)(ch * 2); f.nAvgBytesPerSec = (uint)(rate * ch * 2); f.cbSize = 0;
+      return pcm;
+    }
     byte[] b = File.ReadAllBytes(path);
     if (b.Length < 44 || Encoding.ASCII.GetString(b, 0, 4) != "RIFF" || Encoding.ASCII.GetString(b, 8, 4) != "WAVE") throw new Exception("keine gueltige WAV-Datei");
-    WAVEFORMATEX f = new WAVEFORMATEX(); bool haveFmt = false; int dataOff = -1, dataLen = 0, pos = 12;
+    bool haveFmt = false; int dataOff = -1, dataLen = 0, pos = 12;
     while (pos + 8 <= b.Length) {
       string id = Encoding.ASCII.GetString(b, pos, 4); int len = BitConverter.ToInt32(b, pos + 4); int body = pos + 8;
       if (id == "fmt ") {
@@ -98925,9 +98939,15 @@ public static class Clip {
     }
     if (!haveFmt || dataOff < 0 || dataLen <= 0) throw new Exception("WAV-Datei ist leer oder beschaedigt");
     if (f.wFormatTag != 1) throw new Exception("nur unkomprimierte WAV-Dateien (PCM) werden unterstuetzt");
+    byte[] data = new byte[dataLen]; Buffer.BlockCopy(b, dataOff, data, 0, dataLen);
+    return data;
+  }
+
+  public static void Play(string device, string path) {
+    WAVEFORMATEX f; byte[] pcm = Load(path, out f); int dataLen = pcm.Length;
     IntPtr h; int r = waveOutOpen(out h, FindDev(device), ref f, IntPtr.Zero, IntPtr.Zero, 0);
     if (r != 0) throw new Exception("Ausgabegeraet nicht ladbar (Fehler " + r + ")");
-    IntPtr data = Marshal.AllocHGlobal(dataLen); Marshal.Copy(b, dataOff, data, dataLen);
+    IntPtr data = Marshal.AllocHGlobal(dataLen); Marshal.Copy(pcm, 0, data, dataLen);
     IntPtr hdr = Marshal.AllocHGlobal(48); for (int i = 0; i < 48; i += 8) Marshal.WriteInt64(hdr, i, 0);
     Marshal.WriteIntPtr(hdr, 0, data); Marshal.WriteInt32(hdr, 8, dataLen);
     bool prepared = false;
@@ -98945,6 +98965,41 @@ public static class Clip {
   }
 }
 '@
+$mp3Real = @'
+public static class Mp3Decoder {
+  public static string Dll;
+  public static byte[] Decode(string path, out int rate, out int channels) {
+    System.Reflection.Assembly asm = System.Reflection.Assembly.LoadFrom(Dll);
+    Type t = asm.GetType("NLayer.MpegFile", true);
+    object f = Activator.CreateInstance(t, new object[] { path });
+    try {
+      rate = Convert.ToInt32(t.GetProperty("SampleRate").GetValue(f, null));
+      channels = Convert.ToInt32(t.GetProperty("Channels").GetValue(f, null));
+      System.Reflection.MethodInfo read = t.GetMethod("ReadSamples", new Type[] { typeof(float[]), typeof(int), typeof(int) });
+      float[] buf = new float[8192];
+      MemoryStream ms = new MemoryStream();
+      while (true) {
+        int n = (int)read.Invoke(f, new object[] { buf, 0, buf.Length });
+        if (n <= 0) break;
+        for (int i = 0; i < n; i++) {
+          float v = buf[i]; if (v > 1f) v = 1f; if (v < -1f) v = -1f;
+          short s = (short)(v * 32767f);
+          ms.WriteByte((byte)(s & 0xff)); ms.WriteByte((byte)((s >> 8) & 0xff));
+        }
+      }
+      return ms.ToArray();
+    } finally { IDisposable d = f as IDisposable; if (d != null) d.Dispose(); }
+  }
+}
+'@
+$mp3Stub = @'
+public static class Mp3Decoder {
+  public static string Dll;
+  public static byte[] Decode(string path, out int rate, out int channels) { throw new Exception("MP3 nicht verfuegbar (NLayer.dll fehlt)"); }
+}
+'@
+if ($haveMp3) { Add-Type -TypeDefinition ($core + $mp3Real) } else { Add-Type -TypeDefinition ($core + $mp3Stub) }
+[Mp3Decoder]::Dll = $dll
 Write-Output '{"ready":true}'
 while (($line = [Console]::In.ReadLine()) -ne $null) {
   try {
@@ -98971,7 +99026,9 @@ while (($line = [Console]::In.ReadLine()) -ne $null) {
 
 // Sprach-Saetze aufnehmen (WAV) und auf einem waehlbaren Ausgabegeraet abspielen. Nur Windows-Bordmittel (winmm), nichts zu installieren.
 class WindowsClipAudio {
-    host = new PsHost(CLIP_PS_SCRIPT, "tiktok-live-stats-clips.ps1");
+    host;
+    /** libDir = Ordner mit NLayer.dll (MP3-Decoder), normalerweise der bin-Ordner des Plugins. */
+    constructor(libDir) { this.host = new PsHost(CLIP_PS_SCRIPT, "tiktok-live-stats-clips.ps1", ["-LibDir", libDir]); }
     async devices() { return (await this.host.request("devices")); }
     async play(device, file) { await this.host.request(`play\t${device || "default"}\t${file}`, 180_000); }
     async recStart() { await this.host.request("rec_start"); }
@@ -98985,7 +99042,7 @@ class UnavailableClipAudio {
     async recStart() { return this.fail(); }
     async recStop() { return this.fail(); }
 }
-const createClipAudio = () => (process.platform === "win32" ? new WindowsClipAudio() : new UnavailableClipAudio());
+const createClipAudio = (libDir) => (process.platform === "win32" ? new WindowsClipAudio(libDir) : new UnavailableClipAudio());
 
 const isCable = (device) => /cable[\w -]*input/i.test(device);
 class ClipPlayer {
@@ -99344,16 +99401,16 @@ let MuteAction = (() => {
 
 const mmss = (n) => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
 const win = process.platform === "win32";
-/** ...\Dokumente\TikTok Live Stats\Saetze  (hier landen aufgenommene Saetze; eigene .wav-Dateien kannst du hineinlegen) */
+/** ...\Dokumente\TikTok Live Stats\Saetze  (hier landen aufgenommene Saetze; eigene .wav- und .mp3-Dateien kannst du hineinlegen) */
 const clipDir = () => join(homedir(), "Documents", "TikTok Live Stats", "Saetze");
 const ensureClipDir = () => { mkdirSync(clipDir(), { recursive: true }); return clipDir(); };
 const listClips = () => { try {
-    return readdirSync(clipDir()).filter(f => /\.wav$/i.test(f)).map(f => join(clipDir(), f));
+    return readdirSync(clipDir()).filter(f => /\.(wav|mp3)$/i.test(f)).map(f => join(clipDir(), f));
 }
 catch {
     return [];
 } };
-const clipAudio = createClipAudio();
+const clipAudio = createClipAudio(dirname(fileURLToPath(import.meta.url))); // bin-Ordner (dort liegt NLayer.dll fuer MP3)
 const stamp = () => new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14); // 20261114103005
 const player = new ClipPlayer(listClips, clipAudio, muteControl, () => {
     const c = runtime.config;
@@ -99480,6 +99537,8 @@ setInterval(() => void mute.poll(), 1000); // Stumm-Taste: Mikrofon-Zustand lese
 setInterval(() => { void player.tick(); void recorder.tick(); clips.refresh(); record.refresh(); }, 1000); // Saetze: abspielen / Aufnahme / Anzeige
 streamDeck.settings.onDidReceiveGlobalSettings(ev => runtime.apply(ev.settings));
 // Einstellungsseite fragt die Mikrofon-Liste an (Auswahlfeld "Mikrofon")
+/** Fehlertext fuer die Auswahllisten, damit man sieht, woran es haengt (statt einer stillen, leeren Liste). */
+const problem = (e) => { const m = e?.message ?? String(e); return m === "nur Windows" ? "Nur unter Windows verfügbar" : "⚠ Geräteliste nicht lesbar: " + m.slice(0, 80); };
 streamDeck.ui.onSendToPlugin(async (ev) => {
     const p = ev.payload;
     if (p?.event === "getMics") {
@@ -99487,8 +99546,8 @@ streamDeck.ui.onSendToPlugin(async (ev) => {
         try {
             items = items.concat((await mic.list()).map(m => ({ label: m.name + (m.isDefault ? " (Standard)" : ""), value: m.id })));
         }
-        catch {
-            items = [{ label: "Nur unter Windows verfügbar", value: "default" }];
+        catch (e) {
+            items = items.concat([{ label: problem(e), value: "default" }]);
         }
         await streamDeck.ui.sendToPropertyInspector({ event: "getMics", items });
     }
@@ -99497,8 +99556,8 @@ streamDeck.ui.onSendToPlugin(async (ev) => {
         try {
             items = items.concat((await clipAudio.devices()).filter(n => n).map(n => ({ label: n, value: n })));
         }
-        catch {
-            items = [{ label: "Nur unter Windows verfügbar", value: "auto" }];
+        catch (e) {
+            items = items.concat([{ label: problem(e), value: "auto" }]);
         }
         await streamDeck.ui.sendToPropertyInspector({ event: "getOutputs", items });
     }

@@ -47,12 +47,12 @@ Alle paar Minuten (Standard: zufällig 3 bis 4) wird einer deiner aufgenommenen 
 Das Plugin erkennt das Kabel selbst (Einstellung „Sätze laufen über“ = Automatisch); die Taste zeigt dann „· Kabel“. Weil dein echtes Mikrofon durchs Kabel läuft, schaltet die Taste **Mikrofon stumm** auch deine Stimme für TikTok stumm, während die Sätze weiterlaufen.
 
 **Benutzen:**
-- **Aufnehmen:** Taste **Satz aufnehmen** drücken, sprechen, nochmal drücken (max. 30 Sekunden, vom Windows-Standardmikrofon, es darf nicht stumm sein). Gespeichert wird in `Dokumente\TikTok Live Stats\Saetze` (Knopf „Ordner mit Sätzen öffnen“ in den Einstellungen). Eigene Dateien kannst du dort hineinlegen, aber nur **unkomprimierte WAV-Dateien**.
+- **Aufnehmen:** Taste **Satz aufnehmen** drücken, sprechen, nochmal drücken (max. 30 Sekunden, vom Windows-Standardmikrofon, es darf nicht stumm sein). Gespeichert wird in `Dokumente\TikTok Live Stats\Saetze` (Knopf „Ordner mit Sätzen öffnen“ in den Einstellungen). Eigene Dateien kannst du dort hineinlegen: **WAV (unkomprimiert) oder MP3**. Andere Formate (z. B. M4A) werden nicht erkannt, bitte vorher in MP3 umwandeln.
 - **Abspielen:** Taste **Sätze abspielen** drücken (AN). Standardmäßig spielt das nur, solange dein Mikrofon **stumm** ist, also wenn du weg bist (abschaltbar in den Einstellungen). Nach einem Neustart von Stream Deck ist es wieder aus.
 
 **Ohne Kabel:** Dann kommen die Sätze aus deinen Lautsprechern, und dein Mikrofon nimmt sie über den Raum auf (Taste zeigt „· Boxen“). Dafür wird das Mikrofon für die Dauer des Satzes kurz entstummt. Mit Kopfhörern geht das nicht, und die Qualität hängt vom Raum ab.
 
-Nur unter Windows (nutzt winmm, ohne Zusatzprogramm).
+Nur unter Windows (nutzt winmm; MP3 wird mit der kleinen freien Bibliothek NLayer gelesen, siehe `THIRD-PARTY-NOTICES.md`).
 
 ## Einnahmen
 
@@ -78,4 +78,4 @@ node tools/make-icons.cjs   # Icons neu erzeugen (Playwright)
 
 Zum Testen am echten Stream Deck: `npx streamdeck link com.kilian.tiktok-live.sdPlugin`, dann `npm run watch`.
 
-Aufbau: `src/stats.ts` (Zähler), `src/tiktok.ts` (Verbindung), `src/actions.ts` (Tasten), `src/render.ts` (Tastenbild als SVG), `ui/settings.html` (Einstellungen).
+Aufbau: `src/scripts.ts` (PowerShell/C#-Hilfsprogramme für Mikrofon und Sätze), `src/stats.ts` (Zähler), `src/tiktok.ts` (Verbindung), `src/actions.ts` (Tasten), `src/render.ts` (Tastenbild als SVG), `ui/settings.html` (Einstellungen).
