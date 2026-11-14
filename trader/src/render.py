@@ -6,9 +6,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 import art
 from art import *
-import lines as LN, story
+import daymod
+from voices import VOICES
+LN = story = daymod.DAY
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "tag-01"))
+ROOT = daymod.ROOT
 AUD = os.path.join(ROOT, "audio")
 FPS = 30
 LEAD, GAP = 0.35, 0.22
@@ -140,7 +142,7 @@ def pill(c, x0, y0, x1, y1, fill, ow=8, r=40):
 def img_title():
     c = Cv(1000, 640)
     pill(c, 20, 20, 980, 600, NAVY + (255,), 10, 60)
-    c.text((500, 130), "TAG 1 VON 100", 40, CYAN, f="blk")
+    c.text((500, 130), "TAG %d VON 100" % daymod.TAG, 40, CYAN, f="blk")
     c.text((500, 270), "TRADER", 150, WHITE, f="blk", ow=10)
     c.text((500, 380), "oder", 56, VIOLET, f="blk")
     c.text((500, 490), "OBDACHLOS?", 128, (255, 90, 170), f="blk", ow=10)
@@ -284,10 +286,11 @@ def img_opt(letter, title, stake, rows, col, risk):
     return c.out()
 
 
-OPT_A = lambda: img_opt("A", "BONKI KAUFEN", "30 € REIN (Spielgeld)",
-                        [("▲", "Chance: bis +120 € Gewinn", MINT), ("▼", "Risiko: alles weg", RED)], CYAN, "VERLUST: RAUSWURF +15 %")
-OPT_B = lambda: img_opt("B", "NUR ÜBEN", "10 € REIN (Spielgeld)",
-                        [("▲", "Chance: kleiner Gewinn", MINT), ("▼", "Risiko: kleiner Verlust", RED)], GOLD, "VERLUST: RAUSWURF +5 %")
+def _opt(k, col):
+    o = story.OPTS[k]
+    return img_opt(k, o["title"], o["stake"], [("▲", o["up"], MINT), ("▼", o["down"], RED)], col, o["risk"])
+OPT_A = lambda: _opt("A", CYAN)
+OPT_B = lambda: _opt("B", GOLD)
 
 
 def img_poll_card(letter, title, sub, col):
@@ -552,7 +555,7 @@ def render_frame(T):
     # Overlays
     draw_overlays(frame, sh, lt, T)
     kd, rd, fl = hud_state(sh, lt)
-    draw_hud(frame, 1, kd, rd, fl, T)
+    draw_hud(frame, daymod.TAG, kd, rd, fl, T)
     draw_caption(frame, T)
     draw_footer(frame)
     return frame.convert("RGB")
@@ -600,8 +603,8 @@ def draw_overlays(frame, sh, lt, T):
             paste_center(frame, cached("ob", OPT_B), 540, 990, pr, 1.0)
         elif k == "poll":
             pulse = 1 + 0.025 * math.sin(T * 6)
-            paste_center(frame, cached("pa", lambda: img_poll_card("A", "BONKI KAUFEN", "30 € REIN", CYAN)), 290, 760, pr * pulse, 1.0)
-            paste_center(frame, cached("pb", lambda: img_poll_card("B", "NUR ÜBEN", "10 € REIN", GOLD)), 790, 760, pr * (2 - pulse), 1.0)
+            paste_center(frame, cached("pa", lambda: img_poll_card("A", story.OPTS["A"]["title"], story.OPTS["A"]["sub"], CYAN)), 290, 760, pr * pulse, 1.0)
+            paste_center(frame, cached("pb", lambda: img_poll_card("B", story.OPTS["B"]["title"], story.OPTS["B"]["sub"], GOLD)), 790, 760, pr * (2 - pulse), 1.0)
         elif k == "endcard":
             paste_center(frame, cached("end", img_endcard), 540, 1260, ease_out_back(ot / 0.4) * (1 + 0.02 * math.sin(T * 6)), 1.0)
 
@@ -780,7 +783,7 @@ if __name__ == "__main__":
             sheet.paste(im, ((i % cols) * 360, (i // cols) * 640))
         sheet.save(os.path.join(SCR, "sheet.png"))
     elif a and a[0] == "--video":
-        make_video(os.path.join(ROOT, "tag-01.mp4"))
+        make_video(os.path.join(ROOT, "tag-%02d.mp4" % daymod.TAG))
     else:
         print(f"Gesamtlaenge {TOTAL:.1f}s")
         for sh in SHOTS:
