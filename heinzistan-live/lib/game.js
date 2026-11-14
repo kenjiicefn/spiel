@@ -230,13 +230,19 @@ export class Game {
    * kein Geld für die Kasse, kein Hauswachstum, keine Rangliste, kein Wert, kein Geschenk-Name im Bild.
    * (TikTok wertet „Geschenk = Belohnung“ und Dauer-Hinweise darauf als Betteln um Geschenke.)
    */
-  gift(u) {
+  gift(u, giftName = null) {
     const x = this.user(u);
     if (!x || x.hidden) return [];
-    const now = Date.now(), cd = (this.cfg.geschenk?.dankAbklingSek ?? 15) * 1000;
+    const gc = this.cfg.geschenk || {};
+    const now = Date.now(), cd = (gc.dankAbklingSek ?? 15) * 1000;
     if (x.lastThanks && now - x.lastThanks < cd) return []; // Serien-Geschenke: ein Dank reicht
     x.lastThanks = now;
-    return [{ type: 'thanks', user: this.pub(x) }, { type: 'say', cat: 'geschenk-dank', name: x.name }];
+    const fx = [{ type: 'thanks', user: this.pub(x), gross: !!gc.grosserDank, was: gc.nameZeigen && giftName ? String(giftName).slice(0, 30) : null }];
+    // Nur wenn im Control Panel eingeschaltet (Standard: aus). Immer fest, nie nach Wert des Geschenks.
+    if (gc.bonusSpielgeld > 0) fx.push(...this.addMoney(gc.bonusSpielgeld, `Danke, ${x.name}!`));
+    if (gc.baupunkte > 0) fx.push(...this.addPoints(x, gc.baupunkte, 'dank', false));
+    fx.push({ type: 'say', cat: 'geschenk-dank', name: x.name });
+    return fx;
   }
 
   /** Nach einer Abstimmung: Baupunkte für alle, die abgestimmt haben; die Stimmung im Dorf steigt. */

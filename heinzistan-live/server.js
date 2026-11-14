@@ -15,6 +15,7 @@ import { TikTokSource } from './lib/tiktok.js';
 import { Simulator } from './lib/sim.js';
 import { cleanText } from './lib/votes.js';
 import { loadState, saveState } from './lib/store.js';
+import { defaultSettings, sanitizeSettings, riskOf } from './lib/settings.js';
 import { exec } from 'node:child_process';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -23,6 +24,7 @@ const VERSION = readJson('package.json').version;
 const cfg = readJson('config.json');
 const decisions = readJson('data/decisions.json');
 const STATE_FILE = path.join(ROOT, 'data', 'village.json');
+const SETTINGS_FILE = path.join(ROOT, 'data', 'settings.json');
 
 const args = process.argv.slice(2);
 const MODE = args.includes('--sim') ? 'simulator' : args.includes('--quiet') ? 'test' : 'live';
@@ -49,6 +51,20 @@ const game = new Game(cfg, saved);
 const show = new Show(game, decisions, cfg);
 const speech = new SpeechPlanner(lines, cfg.sprache);
 
+// ---------- Einstellungen aus dem Control Panel ----------
+const SETTINGS_DEFAULT = defaultSettings(cfg);
+let settings = SETTINGS_DEFAULT;
+function applySettings(input, save = false) {
+  settings = sanitizeSettings(input, SETTINGS_DEFAULT);
+  Object.assign(cfg.ablauf, settings.ablauf);            // Show liest cfg.ablauf direkt
+  show.votes.mode = settings.ablauf.stimmenModus;
+  speech.cfg.dauerredenPauseSek = [settings.sprache.pauseMin, settings.sprache.pauseMax];
+  cfg.laufband = settings.laufband; cfg.laufbandWechselSek = settings.laufbandWechselSek;
+  cfg.geschenk = { ...cfg.geschenk, ...settings.geschenk };
+  if (save) { try { fs.mkdirSync(path.dirname(SETTINGS_FILE), { recursive: true }); fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 1)); } catch (e) { console.error('Einstellungen nicht gespeichert:', e.message); } }
+}
+try { if (!args.includes('--fresh') && fs.existsSync(SETTINGS_FILE)) applySettings(JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8'))); } catch (e) { console.error('⚠ settings.json unlesbar – Standardwerte:', e.message); }
+
 const stats = { start: Date.now(), events: {}, lastChat: null, lastEvent: null, viewers: 0, chatVotes: 0, chatChecked: 0, saidLines: 0 };
 const bump = t => { stats.events[t] = (stats.events[t] || 0) + 1; stats.lastEvent = { t: Date.now(), type: t }; };
 let source = { state: 'aus', stateText: '' };
@@ -65,7 +81,7 @@ const broadcast = msg => { const s = JSON.stringify(msg); for (const ws of wss.c
 
 function snapshot(now = Date.now()) {
   return {
-    type: 'state', version: VERSION, mode: MODE, now,
+    type: 'state', version: VERSION, mode: MODE, now, lautstaerke: settings.sprache.lautstaerke,
     conn: { state: source.state, text: source.stateText, user: TIKTOK_USER },
     game: game.snapshot(), show: show.snapshot(now),
     houses: game.houses(), tents: game.tents(),
@@ -119,7 +135,7 @@ function onEvent(type, e) {
     case 'follow': handleFx(game.follow(u)); break;
     case 'share': handleFx(game.share(u)); break;
     case 'like': handleFx(game.like(u, e.count)); break;
-    case 'gift': handleFx(game.gift(u)); break;
+    case 'gift': handleFx(game.gift(u, e.name)); break;
     case 'viewers': stats.viewers = e.count; break;
   }
 }
@@ -148,7 +164,7 @@ app.get('/api/test', (req, res) => {
   switch (type) {
     case 'a': case 'b': case 'c': onEvent('chat', { user, text: type.toUpperCase() }); break;
     case 'chat': onEvent('chat', { user, text: String(req.query.text || 'hallo') }); break;
-    case 'gift': onEvent('gift', { user }); break;
+    case 'gift': onEvent('gift', { user, name: String(req.query.name || 'Rose') }); break;
     case 'follow': onEvent('follow', { user }); break;
     case 'share': onEvent('share', { user }); break;
     case 'like': onEvent('like', { user, count: n || 50 }); break;
@@ -177,6 +193,57 @@ app.get('/api/test', (req, res) => {
 app.get('/api/admin/hide', (req, res) => { const ok = game.hideUser(String(req.query.u || '')); res.json({ ok }); });
 app.get('/api/admin/reload-lines', (req, res) => { lines = loadLines(); speech.setLines(lines); broadcast({ type: 'lines', lines }); res.json({ ok: true, lines: lines.length }); });
 
+// ---------- Control Panel ----------
+app.use(express.json({ limit: '100kb' }));
+function panelState() {
+  const s = snapshot();
+  return { version: VERSION, mode: MODE, tiktokUser: TIKTOK_USER, conn: s.conn, zuschauer: stats.viewers, ereignisse: stats.events,
+    show: { phase: s.show.phase, restSek: s.show.restSek, titel: s.show.decision?.titel ?? null, optionen: s.show.decision?.optionen.map(o => o.label) ?? [], counts: s.show.counts, gemerkt: s.show.gemerkt },
+    chat: { geprueft: stats.chatChecked, stimmen: stats.chatVotes, letzte: stats.lastChat },
+    spiel: { tag: s.game.tag, kasse: s.game.kasse, einwohner: s.game.einwohner, haeuser: s.houses.gesamt, meters: s.game.meters },
+    entscheidungen: decisions.map(d => ({ id: d.id, titel: d.titel })),
+    settings, standard: SETTINGS_DEFAULT, risiko: riskOf(settings) };
+}
+app.get('/api/panel/state', (req, res) => res.json(panelState()));
+app.post('/api/panel/settings', (req, res) => { applySettings(req.body, true); stateSoon(); res.json({ ok: true, settings, risiko: riskOf(settings) }); });
+app.post('/api/panel/action', (req, res) => {
+  const b = req.body || {}, now = Date.now();
+  const tester = n => ({ id: 'test-' + n, name: n });
+  switch (String(b.action)) {
+    case 'decision': handleFx(show.forceDecision(now, b.id || null)); break;
+    case 'next': show.phaseEnd = now; break;
+    case 'say': speech.request(String(b.cat || 'idle'), { prio: 99 }); break;
+    case 'hide': return res.json({ ok: game.hideUser(String(b.u || '')) });
+    case 'hint': lastHintAt = 0; giftHint(now, true); break;
+    case 'reset': applySettings(SETTINGS_DEFAULT, true); break;
+    case 'test': {
+      const t = String(b.type);
+      if (t === 'votes') { const f = ['a', 'B', 'ich nehme a', 'b!!']; for (let i = 0; i < 40; i++) onEvent('chat', { user: tester('Wähler' + i), text: f[i % f.length] }); }
+      else if (t === 'follow') onEvent('follow', { user: tester('Test' + (now % 1000)) });
+      else if (t === 'gift') onEvent('gift', { user: tester('Test' + (now % 1000)), name: 'Rose' });
+      else if (t === 'like') onEvent('like', { user: tester('Testperson'), count: 100 });
+      else return res.status(400).json({ ok: false });
+      break;
+    }
+    default: return res.status(400).json({ ok: false, error: 'unbekannte Aktion' });
+  }
+  stateSoon();
+  res.json({ ok: true });
+});
+
+// Geschenk-Hinweis: nur wenn im Panel eingeschaltet, nur in der Pause, frühestens alle 3 Minuten
+let lastHintAt = Date.now();
+function giftHint(now, force = false) {
+  const g = settings.geschenk;
+  if (!force) {
+    if (!(g.hinweisAlleMin > 0) || show.phase !== 'pause') return;
+    if (now - lastHintAt < g.hinweisAlleMin * 60000) return;
+    if (g.hinweisNurBeiChat && !(stats.lastChat && now - stats.lastChat.t < 120000)) return;
+  }
+  lastHintAt = now;
+  broadcast({ type: 'fx', fx: [{ type: 'hint', text: g.hinweisText, sub: g.hinweisUnterzeile }] });
+}
+
 // ---------- Zeitablauf ----------
 let sec = 0;
 setInterval(() => {
@@ -184,7 +251,8 @@ setInterval(() => {
   sec++;
   handleFx(show.tick(now));
   handleFx(game.tickMeters(sec));
-  speech.idleEnabled = show.phase === 'pause';
+  speech.idleEnabled = show.phase === 'pause' && settings.sprache.dauerreden;
+  giftHint(now);
   broadcast(snapshot(now));
   if (game.dirty && sec % 10 === 0) { game.dirty = false; saveState(STATE_FILE, game.serialize()); }
 }, 1000);
@@ -212,11 +280,13 @@ server.on('error', e => {
 server.listen(PORT, HOST, () => {
   console.log(`\n  HEINZISTAN LIVE  v${VERSION}   Modus: ${MODE}`);
   console.log(`  Overlay:  http://localhost:${PORT}/overlay.html   (Debug: ?debug)`);
+  console.log(`  Panel:    http://localhost:${PORT}/panel.html   (Steuerung + Einstellungen)`);
   console.log(`  Status:   http://localhost:${PORT}/api/status`);
   console.log(`  Sätze:    ${lines.length} (davon mit Ton: ${lines.filter(l => l.hasAudio).length})\n`);
   handleFx(show.start(Date.now()));
   if (MODE === 'live') { const src = new TikTokSource(TIKTOK_USER, cfg.tiktok); source = src; attach(src); src.start(); }
   else if (MODE === 'simulator') { const sim = new Simulator(); source = { state: 'simulator', stateText: 'Simulator' }; attach(sim); sim.start(Number(process.env.SIM_RATE || 1.5)); }
   else source = { state: 'test', stateText: 'Testmodus (nur /api/test)' };
+  if (args.includes('--open') && process.platform === 'win32') exec(`start "" "http://localhost:${PORT}/panel.html"`, { shell: 'cmd.exe' });
   if (args.includes('--open') && process.platform === 'win32') exec(`start "" "http://localhost:${PORT}/overlay.html${args.includes('--debug') ? '?debug' : ''}"`, { shell: 'cmd.exe' });
 });

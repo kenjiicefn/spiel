@@ -344,7 +344,11 @@ function onFx(f) {
     case 'spot': f.newLevel = lastSpotLevel.get(f.user.id) !== f.user.level; lastSpotLevel.set(f.user.id, f.user.level); queueSpot(f); break;
     case 'toast': toast(f.kind, { follow: '🏠', share: '📣', top: '👑' }[f.kind] || '⭐', f.text, f.sub); break;
     // Geschenk: nur ein Dankeschön – ohne Geschenk-Name, ohne Wert, ohne Gegenleistung (TikTok-Regeln)
-    case 'thanks': toast('dank', '💚', `Danke, ${f.user.name}!`, ''); break;
+    case 'thanks':
+      if (f.gross) { banner('💚 DANKE 💚', f.user.name, f.was || '', 'blue', 3500); confetti(540, 760, 30); }
+      else toast('dank', '💚', `Danke, ${f.user.name}!`, f.was || '');
+      break;
+    case 'hint': banner('💚 HEINZISTAN 💚', f.text, f.sub || '', 'blue', 5000); break; // nur wenn im Control Panel eingeschaltet
     case 'goal': banner(f.durchLikes ? '❤ DURCH EURE LIKES GEBAUT ❤' : '🎉 GEBAUT! 🎉', `${f.ziel.icon} ${f.ziel.name}`, 'Ganz Heinzistan feiert!', 'gold', 6000); fireworks(); break;
     case 'lucky': if (['ansage', 'abstimmung'].includes(lastState?.show?.phase)) { toast('top', '❤', f.text, `+${fmt(f.geld)} €`); confetti(540, 1150, 30); break; }
       banner('❤ LIKE-MEILENSTEIN ❤', `+${fmt(f.geld)} €`, f.text, 'blue', 5500); confetti(540, 760, 40); break;
@@ -393,7 +397,7 @@ function say(msg) {
     ensureAudio();
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => { });
     audioEl.src = l.file + '?v=' + OVERLAY_VERSION;
-    audioEl.volume = Number(P.get('vol') ?? 1);
+    audioEl.volume = Math.max(0, Math.min(1, Number(P.get('vol') ?? lastState?.lautstaerke ?? 1)));
     audioEl.play().then(() => { audioPlaying = true; }).catch(() => { audioPlaying = false; speakingUntil = Date.now() + dur; $('sound').classList.remove('hidden'); });
     endSpeech(dur + 4000); // Sicherheit, falls "ended" nicht kommt
   } else {

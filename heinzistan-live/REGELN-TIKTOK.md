@@ -37,3 +37,16 @@ Der Test `npm test` enthält einen **Regel-Check**: Er schlägt fehl, wenn in ak
 - In TikTok als **KI-generierter Inhalt** kennzeichnen.
 - `npm test` muss grün sein.
 - Nicht stundenlang allein laufen lassen.
+
+## Nachtrag 1.4.0: Control Panel und Geschenk-Einstellungen
+
+Im Control Panel (`/panel.html`) lassen sich Geschenk-Funktionen wieder einschalten: großes Dank-Banner, Geschenk-Name, ein Hinweis-Banner alle X Minuten, Spielgeld und Baupunkte je Dank. **Im Standard ist alles aus**, und das ist die Einstellung, die zu den Regeln oben passt.
+
+Wer etwas davon einschaltet, geht bewusst Risiko ein. Grob von harmlos nach heikel:
+
+1. Großes Dank-Banner, Geschenk-Name zeigen: Dank ist erlaubt, wird aber auffälliger.
+2. Spielgeld je Dank: ein Geschenk bewirkt wieder etwas im Spiel.
+3. Hinweis-Banner alle X Minuten: ein automatisch wiederholter Hinweis auf Geschenke. Genau diese Art hat TikTok bemängelt. Darum technisch begrenzt: frühestens alle 3 Minuten, nur in der Pause, auf Wunsch nur bei aktivem Chat.
+4. Baupunkte je Dank und Geschenk-Texte im Laufband: Geschenk gegen Gegenleistung bzw. Dauerschleife. Das ist der Zustand von 1.2.0.
+
+Die Ampel im Panel zählt diese Punkte zusammen. Sie ist eine Einschätzung, keine Auskunft von TikTok.

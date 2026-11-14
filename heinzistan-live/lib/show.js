@@ -63,6 +63,8 @@ export class Show {
     }
     switch (this.phase) {
       case 'pause':
+        // Im Panel abgeschaltet: keine automatischen Abstimmungen (nur per Knopf)
+        if (this.cfg.autoAbstimmung === false) { this.phaseEnd = now + 1000; return []; }
         return this.beginAnnounce(now, this.nextDecision());
       case 'ansage':
         this.votes.open();

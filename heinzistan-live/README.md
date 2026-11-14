@@ -29,7 +29,15 @@ Für TikTok LIVE Studio: gleiche Adresse als „Link/Browser“-Quelle hinzufüg
 
 **Wichtig in TikTok:** Den Live als **„KI-generierter Inhalt“** kennzeichnen (die Stimme ist KI).
 
-## 4. Testen ohne Live
+## 4. Control Panel
+`http://localhost:3000/panel.html` (öffnet sich beim Start von selbst, **nicht** in OBS einbinden – nur für dich).
+- **Live-Stand:** Verbindung, Phase, Stimmen-Balken, wie viele Chat-Nachrichten geprüft und als Stimme gezählt wurden, letzte Nachricht.
+- **Steuerung:** Abstimmung sofort starten (zufällig oder eine bestimmte Frage), nächste Phase, Begrüßung/Abschied sagen, Namen ausblenden, Test-Ereignisse.
+- **Einstellungen** (gelten sofort nach „Speichern & anwenden“, bleiben in `data/settings.json` erhalten): Zeiten des Ablaufs, automatische Abstimmungen an/aus, erste/letzte Stimme zählt, Lautstärke und Redepausen des Präsidenten, Laufband-Texte.
+- **Geschenke:** großes Dank-Banner, Name des Geschenks zeigen, Geschenk-Hinweis alle X Minuten (mindestens 3) mit eigenem Text, fester Spielgeld-Bonus und Baupunkte je Dank. Alles im Standard **aus**. Das Panel zeigt als Ampel (niedrig/mittel/hoch), wie sehr die aktuelle Einstellung nach Geschenk-Werbung aussieht. Mehr dazu in `REGELN-TIKTOK.md`.
+- „Alles auf Standard“ setzt alles auf die vorsichtigen Werte zurück.
+
+## 4b. Testen ohne Live
 Im Browser aufrufen (während START-TEST oder START-LIVE läuft):
 - `http://localhost:3000/api/test?type=A&u=Lena` – Stimme A (auch `B`)
 - `…?type=chat&u=Lena&text=ich nehme B` – beliebige Chat-Nachricht

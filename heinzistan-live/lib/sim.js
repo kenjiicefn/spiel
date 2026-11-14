@@ -28,7 +28,7 @@ export class Simulator extends EventEmitter {
     else if (r < 0.80) this.emit('follow', { user: u });
     else if (r < 0.84) this.emit('share', { user: u });
     else {
-      this.emit('gift', { user: u });
+      this.emit('gift', { user: u, name: 'Rose' });
     }
   }
   start(perSec = 1.5) {

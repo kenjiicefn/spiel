@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heinzistan – Control Panel</title>
+<style>
+  :root { --ink: #1c1a2e; --bg: #f3efe4; --card: #fff; --line: #d9d2c0; --green: #2f9a4a; --red: #d63a3a; --gold: #e9a722; --blue: #3a6df0; --mute: #6b6880; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, 'Segoe UI', Arial, sans-serif; }
+  header { background: var(--ink); color: #fff; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .pill { background: #34314d; border-radius: 99px; padding: 3px 12px; font-size: 13px; }
+  .pill.ok { background: var(--green); } .pill.bad { background: var(--red); } .pill.warn { background: var(--gold); color: var(--ink); }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  section { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  section.wide { grid-column: 1 / -1; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  h3 { font-size: 14px; margin: 14px 0 6px; color: var(--mute); text-transform: uppercase; letter-spacing: .5px; }
+  label { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 0; }
+  label.col { flex-direction: column; align-items: stretch; }
+  label small, p.small { color: var(--mute); font-size: 12.5px; }
+  p.small { margin: 4px 0 0; }
+  input[type=number] { width: 90px; } input[type=text] { width: 100%; }
+  input, select, textarea { font: inherit; padding: 6px 8px; border: 2px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  textarea { width: 100%; min-height: 150px; resize: vertical; }
+  input[type=checkbox] { width: 20px; height: 20px; }
+  button { font: inherit; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover { background: #f1eee6; } button.primary { background: var(--green); color: #fff; } button.danger { background: #fff0f0; border-color: var(--red); color: var(--red); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .stat { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; }
+  .stat b { font-weight: 600; color: var(--mute); }
+  .bar { height: 26px; border-radius: 8px; background: #eee9dc; overflow: hidden; display: flex; font-weight: 700; color: #fff; font-size: 13px; }
+  .bar div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; min-width: 0; transition: width .4s; }
+  .risk { border-width: 3px; }
+  .risk.niedrig { border-color: var(--green); } .risk.mittel { border-color: var(--gold); } .risk.hoch { border-color: var(--red); background: #fff6f6; }
+  .risk ul { margin: 6px 0 0 18px; padding: 0; }
+  .warnbox { background: #fff6dd; border: 2px solid var(--gold); border-radius: 10px; padding: 8px 12px; font-size: 13.5px; margin-bottom: 8px; }
+  #saveBar { position: sticky; bottom: 0; background: var(--ink); color: #fff; padding: 10px 20px; display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
+  #saveMsg { margin-right: auto; font-size: 14px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #ece9f5; --bg: #17162a; --card: #22203a; --line: #3b3857; --mute: #a39fba; }
+    header, #saveBar { background: #0e0d1c; } input, select, textarea, button { background: #2b2947; color: var(--ink); } button { border-color: #6f6b91; } button:hover { background: #35325a; }
+    .bar { background: #33304f; } .warnbox { background: #3a3216; } .risk.hoch { background: #3a1c22; } button.danger { background: #3a1c22; } button.primary { background: var(--green); color: #fff; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Heinzistan – Control Panel</h1>
+  <span class="pill" id="hVer">…</span>
+  <span class="pill" id="hConn">Verbindung …</span>
+  <span class="pill" id="hView">Zuschauer: –</span>
+  <span class="pill" id="hRisk">Risiko: –</span>
+</header>
+
+<main>
+  <section>
+    <h2>Live-Stand</h2>
+    <div class="stat">
+      <b>Phase</b><span id="sPhase">–</span>
+      <b>Frage</b><span id="sFrage">–</span>
+      <b>Chat geprüft</b><span id="sChat">–</span>
+      <b>Letzte Nachricht</b><span id="sLast">–</span>
+      <b>Spiel</b><span id="sSpiel">–</span>
+    </div>
+    <h3>Stimmen</h3>
+    <div class="bar" id="sBar"></div>
+    <p class="small" id="sVotes">–</p>
+  </section>
+
+  <section>
+    <h2>Steuerung</h2>
+    <div class="row">
+      <select id="aDecision"></select>
+      <button class="primary" data-act="decision">Abstimmung jetzt starten</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button data-act="next">Nächste Phase ▶</button>
+      <button data-act="say" data-cat="begruessung">Begrüßung sagen</button>
+      <button data-act="say" data-cat="abschied">Abschied sagen</button>
+    </div>
+    <h3>Namen ausblenden</h3>
+    <div class="row"><input type="text" id="aHide" placeholder="Name im Dorf" style="flex:1;width:auto"><button data-act="hide">Ausblenden</button></div>
+    <h3>Zum Testen (erfundene Ereignisse)</h3>
+    <div class="row">
+      <button data-act="test" data-type="votes">40 Stimmen</button>
+      <button data-act="test" data-type="follow">Follow</button>
+      <button data-act="test" data-type="like">100 Likes</button>
+      <button data-act="test" data-type="gift">Geschenk</button>
+      <button data-act="hint">Geschenk-Hinweis zeigen</button>
+    </div>
+    <p class="small" id="aMsg"></p>
+  </section>
+
+  <section id="riskBox" class="risk wide">
+    <h2 id="riskTitle">TikTok-Risiko: –</h2>
+    <div id="riskWhy" class="small"></div>
+  </section>
+
+  <section>
+    <h2>Ablauf</h2>
+    <label>Abstimmungen automatisch starten <input type="checkbox" data-k="ablauf.autoAbstimmung"></label>
+    <label>Pause zwischen Abstimmungen (Sek.) <input type="number" min="10" max="1800" data-k="ablauf.pauseSek"></label>
+    <label>Ansage (Sek.) <input type="number" min="5" max="120" data-k="ablauf.ansageSek"></label>
+    <label>Abstimmung (Sek.) <input type="number" min="15" max="600" data-k="ablauf.abstimmungSek"></label>
+    <label>Ergebnis (Sek.) <input type="number" min="5" max="120" data-k="ablauf.ergebnisSek"></label>
+    <label>Bei mehreren Nachrichten zählt
+      <select data-k="ablauf.stimmenModus"><option value="last">die letzte Stimme</option><option value="first">die erste Stimme</option></select></label>
+    <p class="small">Neue Zeiten gelten ab der nächsten Phase.</p>
+  </section>
+
+  <section>
+    <h2>Stimme des Präsidenten</h2>
+    <label>Lautstärke <input type="range" min="0" max="1" step="0.05" data-k="sprache.lautstaerke"></label>
+    <label>In der Pause von selbst reden <input type="checkbox" data-k="sprache.dauerreden"></label>
+    <label>Pause zwischen den Sätzen, mindestens (Sek.) <input type="number" min="3" max="600" data-k="sprache.pauseMin"></label>
+    <label>… höchstens (Sek.) <input type="number" min="3" max="900" data-k="sprache.pauseMax"></label>
+    <p class="small">Längere Pausen wirken weniger wie eine Dauerschleife. Auf Ereignisse (Follow, Abstimmung, Dank) reagiert er immer.</p>
+  </section>
+
+  <section>
+    <h2>Laufband</h2>
+    <label class="col">Texte (eine Zeile = ein Text, höchstens 70 Zeichen)
+      <textarea id="fLaufband" spellcheck="false"></textarea></label>
+    <label>Wechsel alle (Sek.) <input type="number" min="4" max="120" data-k="laufbandWechselSek"></label>
+    <p class="small">Platzhalter: {restZiel} {ziel} {restLikes} {likeZiel} {follow} {like} {share}. Ein Emoji am Anfang wird zum Symbol.</p>
+  </section>
+
+  <section>
+    <h2>Geschenke</h2>
+    <div class="warnbox">Alles hier ist im Standard <b>aus</b>. Jede Einstellung, die Geschenke bewirbt oder belohnt, erhöht das Risiko, dass TikTok den Live wegen „Auffordern zu Geschenken“ einschränkt. Die Anzeige oben zeigt dir, wo du stehst.</div>
+    <h3>Dank nach einem Geschenk</h3>
+    <label>Großes Dank-Banner statt kleinem Hinweis <input type="checkbox" data-k="geschenk.grosserDank"></label>
+    <label>Name des Geschenks zeigen <input type="checkbox" data-k="geschenk.nameZeigen"></label>
+    <label>Dank pro Zuschauer höchstens alle (Sek.) <input type="number" min="0" max="600" data-k="geschenk.dankAbklingSek"></label>
+    <h3>Geschenk-Hinweis im Bild</h3>
+    <label>Hinweis alle … Minuten <small>(0 = aus, mindestens 3)</small> <input type="number" min="0" max="120" data-k="geschenk.hinweisAlleMin"></label>
+    <label class="col">Text (höchstens 26 Zeichen) <input type="text" maxlength="26" data-k="geschenk.hinweisText"></label>
+    <label class="col">Unterzeile (höchstens 60 Zeichen) <input type="text" maxlength="60" data-k="geschenk.hinweisUnterzeile"></label>
+    <label>Nur zeigen, wenn im Chat etwas los ist <input type="checkbox" data-k="geschenk.hinweisNurBeiChat"></label>
+    <p class="small">Der Hinweis erscheint nur in der Pause, nie während einer Abstimmung.</p>
+    <h3>Geschenk im Spiel</h3>
+    <label>Spielgeld für die Kasse je Dank <small>(0 = aus)</small> <input type="number" min="0" max="1000" data-k="geschenk.bonusSpielgeld"></label>
+    <label>Baupunkte fürs Haus je Dank <small>(0 = aus)</small> <input type="number" min="0" max="50" data-k="geschenk.baupunkte"></label>
+    <p class="small">Immer ein fester Wert, nie nach Größe des Geschenks.</p>
+  </section>
+</main>
+
+<div id="saveBar">
+  <span id="saveMsg">Keine Änderungen.</span>
+  <button class="danger" id="btnReset">Alles auf Standard</button>
+  <button id="btnUndo">Verwerfen</button>
+  <button class="primary" id="btnSave">Speichern &amp; anwenden</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const get = (o, k) => k.split('.').reduce((a, p) => a?.[p], o);
+const set = (o, k, v) => { const ps = k.split('.'); const last = ps.pop(); ps.reduce((a, p) => (a[p] ??= {}), o)[last] = v; };
+const fields = [...document.querySelectorAll('[data-k]')];
+let dirty = false, loaded = false;
+
+function fill(s) {
+  for (const f of fields) { const v = get(s, f.dataset.k); if (f.type === 'checkbox') f.checked = !!v; else f.value = v; }
+  $('fLaufband').value = (s.laufband || []).join('\n');
+  dirty = false; $('saveMsg').textContent = 'Keine Änderungen.';
+}
+function read() {
+  const s = {};
+  for (const f of fields) set(s, f.dataset.k, f.type === 'checkbox' ? f.checked : f.type === 'number' || f.type === 'range' ? Number(f.value) : f.value);
+  s.laufband = $('fLaufband').value.split('\n').map(t => t.trim()).filter(Boolean);
+  return s;
+}
+function markDirty() { dirty = true; $('saveMsg').textContent = 'Ungespeicherte Änderungen.'; }
+for (const f of [...fields, $('fLaufband')]) f.addEventListener('input', markDirty);
+
+async function post(url, body) {
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  return r.json();
+}
+$('btnSave').onclick = async () => {
+  try { const r = await post('/api/panel/settings', read()); fill(r.settings); showRisk(r.risiko); $('saveMsg').textContent = 'Gespeichert ✔ (gilt sofort)'; }
+  catch { $('saveMsg').textContent = 'Speichern fehlgeschlagen – läuft das Programm?'; }
+};
+$('btnUndo').onclick = () => { loaded = false; poll(); };
+$('btnReset').onclick = async () => { if (!confirm('Alle Einstellungen auf Standard zurücksetzen?')) return; await post('/api/panel/action', { action: 'reset' }); loaded = false; poll(); };
+
+for (const b of document.querySelectorAll('[data-act]')) b.onclick = async () => {
+  const body = { action: b.dataset.act, cat: b.dataset.cat, type: b.dataset.type };
+  if (body.action === 'decision') body.id = $('aDecision').value || null;
+  if (body.action === 'hide') body.u = $('aHide').value;
+  try { const r = await post('/api/panel/action', body); $('aMsg').textContent = r.ok ? `✔ ${b.textContent.trim()}` : `✘ ${b.textContent.trim()} – nicht gefunden / nicht möglich`; }
+  catch { $('aMsg').textContent = 'Keine Verbindung zum Programm.'; }
+};
+
+const PHASE = { pause: 'Pause', ansage: 'Ansage', abstimmung: 'Abstimmung läuft', ergebnis: 'Ergebnis' };
+function showRisk(r) {
+  $('hRisk').textContent = 'Risiko: ' + r.stufe; $('hRisk').className = 'pill ' + ({ niedrig: 'ok', mittel: 'warn', hoch: 'bad' }[r.stufe]);
+  $('riskBox').className = 'risk wide ' + r.stufe;
+  $('riskTitle').textContent = 'TikTok-Risiko (gespeicherte Einstellungen): ' + r.stufe.toUpperCase();
+  $('riskWhy').innerHTML = r.gruende.length ? '<ul>' + r.gruende.map(g => `<li>${esc(g)}</li>`).join('') + '</ul>'
+    : 'Keine Geschenk-Aufrufe, keine Gegenleistung für Geschenke. Das ist die vorsichtigste Einstellung. Eine Garantie gibt es trotzdem nicht.';
+}
+async function poll() {
+  let st;
+  try { st = await (await fetch('/api/panel/state')).json(); }
+  catch { $('hConn').textContent = 'Programm läuft nicht'; $('hConn').className = 'pill bad'; return; }
+  $('hVer').textContent = `v${st.version} · ${st.mode}`;
+  const good = ['verbunden', 'simulator', 'test'].includes(st.conn.state);
+  $('hConn').textContent = st.conn.text || st.conn.state; $('hConn').className = 'pill ' + (good ? 'ok' : st.conn.state === 'verbinde' ? 'warn' : 'bad');
+  $('hView').textContent = 'Zuschauer: ' + st.zuschauer;
+  $('sPhase').textContent = `${PHASE[st.show.phase] || st.show.phase} (noch ${st.show.restSek} s)`;
+  $('sFrage').textContent = st.show.titel || '–';
+  $('sChat').textContent = `${st.chat.geprueft} Nachrichten, davon ${st.chat.stimmen} als Stimme gezählt`;
+  $('sLast').textContent = st.chat.letzte ? `${st.chat.letzte.user}: ${st.chat.letzte.text}${st.chat.letzte.stimme ? '  ✔ Stimme' : ''}` : '–';
+  $('sSpiel').textContent = `Tag ${st.spiel.tag} · Kasse ${st.spiel.kasse.toLocaleString('de-DE')} € · ${st.spiel.haeuser} Häuser · Hunger ${Math.round(st.spiel.meters.hunger)} % · Chaos ${Math.round(st.spiel.meters.chaos)} % · Don ${Math.round(st.spiel.meters.don)} %`;
+  const c = st.show.counts, total = c ? c.reduce((a, b) => a + b, 0) : 0, cols = ['#3a6df0', '#d63a3a', '#2f9a4a', '#e9a722'];
+  $('sBar').innerHTML = c && total ? c.map((n, i) => `<div style="width:${n / total * 100}%;background:${cols[i]}">${'ABCD'[i]} ${n}</div>`).join('') : '';
+  $('sVotes').textContent = c ? `${total} Stimmen` + (st.show.optionen.length ? ' · ' + st.show.optionen.map((o, i) => `${'ABCD'[i]} = ${o}`).join(' · ') : '') + (st.show.gemerkt ? ` · ${st.show.gemerkt} vorgemerkt` : '') : 'Gerade keine Abstimmung.';
+  if (!$('aDecision').options.length) $('aDecision').innerHTML = '<option value="">Zufällige Frage</option>' + st.entscheidungen.map(d => `<option value="${esc(d.id)}">${esc(d.titel)}</option>`).join('');
+  if (!loaded) { fill(st.settings); loaded = true; }
+  if (!dirty) showRisk(st.risiko);
+}
+poll(); setInterval(poll, 1000);
+</script>
+</body>
+</html>

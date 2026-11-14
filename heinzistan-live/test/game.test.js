@@ -401,3 +401,41 @@ test('Regel-Check: keine Aufrufe zu Geschenken in Sätzen, Laufband und Overlay'
   for (const d of decisions) assert.ok(!BAD.test(JSON.stringify(d)), 'Entscheidung ' + d.id);
   assert.equal(cfg.geld.proMuenze, undefined, 'kein Umrechnungskurs Geschenk → Geld');
 });
+
+// ---------- Control Panel ----------
+import { defaultSettings, sanitizeSettings, riskOf } from '../lib/settings.js';
+test('Einstellungen: Standard ist sauber, Eingaben werden begrenzt, Risiko wird angezeigt', () => {
+  const def = defaultSettings(cfg);
+  assert.equal(riskOf(sanitizeSettings({}, def)).stufe !== 'hoch', true);
+  assert.equal(def.geschenk.hinweisAlleMin, 0);
+  const s = sanitizeSettings({ ablauf: { abstimmungSek: 99999, stimmenModus: 'quatsch' }, sprache: { pauseMin: 30, pauseMax: 5 },
+    laufband: ['<b>Hallo</b>', '', 'x'.repeat(200)], geschenk: { hinweisAlleMin: 1, baupunkte: 5, bonusSpielgeld: -3, hinweisText: 'y'.repeat(99) } }, def);
+  assert.equal(s.ablauf.abstimmungSek, 600);
+  assert.equal(s.ablauf.stimmenModus, def.ablauf.stimmenModus);
+  assert.equal(s.sprache.pauseMax, 30, 'höchstens ≥ mindestens');
+  assert.equal(s.laufband.length, 2); assert.ok(!s.laufband[0].includes('<')); assert.equal(s.laufband[1].length, 70);
+  assert.equal(s.geschenk.hinweisAlleMin, 3, 'nie öfter als alle 3 Minuten');
+  assert.equal(s.geschenk.bonusSpielgeld, 0);
+  assert.equal(s.geschenk.hinweisText.length, 26);
+  assert.equal(riskOf(s).stufe, 'hoch');
+  assert.equal(riskOf(sanitizeSettings({ laufband: ['1 Rose = 10 €'] }, def)).stufe, 'mittel');
+});
+
+test('Geschenk-Einstellungen aus dem Panel: fester Bonus und Baupunkte, unabhängig vom Wert', () => {
+  const c = structuredClone(cfg); c.geschenk = { dankAbklingSek: 0, grosserDank: true, nameZeigen: true, bonusSpielgeld: 20, baupunkte: 2 };
+  const g = new Game(c); g.s.zielIndex = c.ziele.length;
+  const k0 = g.s.kasse;
+  const fx = g.gift(U(1, 'Lena'), 'Galaxy');
+  assert.equal(g.s.kasse, k0 + 20);
+  assert.equal(g.s.users['1'].points, 2);
+  assert.deepEqual(fx[0], { type: 'thanks', user: fx[0].user, gross: true, was: 'Galaxy' });
+});
+
+test('Abstimmungen automatisch aus: Show bleibt in der Pause, per Knopf geht es trotzdem', () => {
+  const c = structuredClone(cfg); c.ablauf.autoAbstimmung = false;
+  const show = new Show(new Game(c), decisions, c, () => 0.1);
+  show.start(0); show.tick(show.phaseEnd); show.tick(show.phaseEnd);
+  assert.equal(show.phase, 'pause');
+  show.forceDecision(5000);
+  assert.equal(show.phase, 'ansage');
+});
