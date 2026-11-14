@@ -9,6 +9,7 @@ VOICES = {
     "kowalski": ("kowalski", "Frau Kowalski (Vermieterin, ca. 60): rauchig, streng, genervt, aus dem Off/Tuer"),
     "oma":      ("neben", "Oma Inge (Nachbarin, 62): freundlich, neugierig"),
     "chad":     ("chad", "Coach Chad: glatter Online-Coach, Verkäufer-Stimme, selbstsicher, ueberheblich"),
+    "goat":     ("goat", "Anwalt Goat (Ende 20): ruhig, tief, selbstsicher, trocken-witzig, wie ein junger Anwalt, der nie die Fassung verliert"),
     "pixel":    ("pixel", "Pixel (19): junger Mann, helle schnelle Stimme, Technik-Nerd, begeistert, leicht besserwisserisch"),
 }
 
@@ -277,5 +278,58 @@ def tag4():
     }
 
 
+def tag5():
+    """ENTWURF Tag 5 'Anwalt Goat' (Abstimmung Tag 4: B Anwalt aus dem Chat, 94 %). Zahlen: community.json Tag 4."""
+    return {
+        "tag": 5, "title": "Anwalt Goat",
+        "hook": "Ihr habt entschieden: Ich hole einen Anwalt aus dem Chat.",
+        "shots": [
+            {"still": "t5_01_umfrage", "konto": 27263.0, "tage": 28, "what": "Umfrage-Karte: B Anwalt aus dem Chat 94 %, 3.604 Stimmen, GEWONNEN.",
+             "sfx": [(0.0, "Whoosh, kurzer Fanfaren-Stinger")],
+             "lines": [L("max", "[excited] Tag fünf! Dreitausendsechshundertvier Stimmen. Vierundneunzig Prozent wollten: Anwalt aus dem Chat!", "TAG 5! *3.604* STIMMEN. *94 %:* *ANWALT* AUS DEM CHAT!"),
+                       L("max", "[nervous] Erst die Abrechnung. Ich habe wieder Angst.", "ERST DIE *ABRECHNUNG.* ICH HAB WIEDER *ANGST.*")]},
+            {"still": "t5_02_abrechnung", "konto": 107548.0, "tage": 28, "what": "Abrechnungskarte: 2.209 Likes, 333 Kommentare, 583 Teilen, 4.753 Follower = +53.320 €, Nachzügler +26.965 €.",
+             "sfx": [(0.0, "Whoosh"), ("l0", "Kassen-Cha-Ching nacheinander, dann Münzregen")],
+             "lines": [L("max", "Zweitausendzweihundertneun Likes. Fünfhundertdreiundachtzig Mal geteilt. Viertausendsiebenhundertdreiundfünfzig neue Follower!", "*2.209* LIKES. *583* MAL GETEILT. *4.753* NEUE FOLLOWER!"),
+                       L("max", "[shocked] Dreiundfünfzigtausend Euro! Plus Nachzügler: sechsundzwanzigtausendneunhundertfünfundsechzig!", "*+53.320 €!* PLUS NACHZÜGLER: *+26.965 €!*")]},
+            {"still": "t5_03_spende", "konto": 110548.0, "tage": 28, "what": "Twitch-Alert: usxrr941 spendet 1.000 Subs (+3.000 €).",
+             "sfx": [(0.0, "Twitch-Donation-Alert, Fanfare"), ("l1", "Kassen-Cha-Ching")],
+             "lines": [L("max", "Usxrr schreibt: Spende tausend Subs.", "*USXRR941:* „SPENDE *1000 SUBS.*“"),
+                       L("max", "[excited] Dreitausend Euro! Danke! Das Konto: über hundertzehntausend!", "*3.000 €!* DANKE! KONTO: *110.548 €!*")]},
+            {"still": "t5_04_goat", "konto": 110548.0, "tage": 28, "what": "Kommentar-Karte: thegoat_0999 ist Anwalt. Anwalt Goat im Call.",
+             "sfx": [(0.0, "Messenger-Ping"), ("l1", "Pop"), ("l2", "Videocall-Klingeln")],
+             "lines": [L("max", "Und ein Kommentar von thegoat: Ich bin professioneller Anwalt. Ich brauche kein Geld.", "*THEGOAT_0999:* „ICH BIN *PROFESSIONELLER ANWALT.* ICH BRAUCHE KEIN GELD.“"),
+                       L("max", "[excited] Du bist eingestellt! Anwalt Goat, bitte in den Call!", "*DU BIST EINGESTELLT!* ANWALT GOAT, BITTE IN DEN *CALL!*"),
+                       L("goat", "[calm] Guten Abend, Max. Anwalt Goat. Ich habe Chads Kurs gelesen. Das wird ein Spaziergang.", "GOAT: GUTEN ABEND, MAX. *ANWALT GOAT.* ICH HABE CHADS KURS GELESEN. *EIN SPAZIERGANG.*")]},
+            {"still": "t5_05_call", "konto": 110548.0, "tage": 28, "what": "Videocall mit Chad. Goat zeigt Beweise.",
+             "sfx": [(0.0, "Videocall-Klingeln"), ("l1", "Spannungston")],
+             "lines": [L("goat", "[calm] Herr Chad, Ihre Abmahnung hat keine Rechtsgrundlage. Ihr Kurs besteht aus Gratis-Videos.", "GOAT: HERR CHAD, IHRE ABMAHNUNG HAT *KEINE RECHTSGRUNDLAGE.* IHR KURS BESTEHT AUS *GRATIS-VIDEOS.*"),
+                       L("chad", "[nervous] Das ist... äh... mein Anwalt wird das klären!", "CHAD: DAS IST ÄH... *MEIN ANWALT* WIRD DAS KLÄREN!"),
+                       L("goat", "[calm] Ich habe Screenshots. Und eine Mail an die Plattform. Bitte entscheiden Sie sich jetzt.", "GOAT: ICH HABE *SCREENSHOTS.* UND EINE *MAIL* AN DIE PLATTFORM.")]},
+            {"still": "t5_06_chad", "konto": 110548.0, "tage": 28, "what": "Chad knickt ein, zieht die Abmahnung zurück, droht mit Rückkehr als Manager.",
+             "sfx": [(0.0, "Spannungston"), ("l1", "Orchester-Stich")],
+             "lines": [L("chad", "[angry] Gut! Ich ziehe die Abmahnung zurück. Aber das war nicht das Ende!", "CHAD: GUT! ICH ZIEHE DIE *ABMAHNUNG ZURÜCK.* ABER DAS WAR *NICHT DAS ENDE!*"),
+                       L("chad", "[smooth] Ich komme wieder, Max. Dann als dein Manager. Neunzig Prozent.", "CHAD: ICH KOMME WIEDER. DANN ALS DEIN *MANAGER.* *90 %.*"),
+                       L("max", "[laughs] Neunzig Prozent? Bitte nicht.", "*90 %?* BITTE NICHT.")]},
+            {"still": "t5_07_konto", "konto": 110048.0, "tage": 28, "what": "Konto-Meilenstein 110.048 €. Goat bekommt 500 €. Kowalski wittert Reichtum.",
+             "sfx": [(0.0, "Jubel"), ("l1", "Klopfen an der Tür")],
+             "lines": [L("pixel", "[excited] Max! Der Clip geht durch die Decke. Alle feiern Anwalt Goat!", "PIXEL: MAX! DER CLIP GEHT *DURCH DIE DECKE!* ALLE FEIERN *ANWALT GOAT!*"),
+                       L("kowalski", "[suspicious] Herr Berger. Ich habe Ihr Konto gesehen. Über hunderttausend Euro?", "KOWALSKI: HERR BERGER. ICH HABE IHR KONTO GESEHEN. *ÜBER 100.000 €?*"),
+                       L("max", "[nervous] Das ist alles von der Community, Frau Kowalski!", "*DAS IST ALLES VON DER COMMUNITY,* FRAU KOWALSKI!")]},
+            {"still": "t5_08_goat_frage", "konto": 110048.0, "tage": 28, "what": "Goat: Chad hat Rufschädigung angedroht, Anzeige oder verzeihen.",
+             "sfx": [(0.0, "Messenger-Ping"), ("l1", "Spannungston")],
+             "lines": [L("goat", "[calm] Max, wir können Chad anzeigen. Oder wir verzeihen ihm. Das liegt bei euch.", "GOAT: MAX, WIR KÖNNEN *CHAD ANZEIGEN.* ODER WIR *VERZEIHEN* IHM. DAS LIEGT BEI *EUCH.*"),
+                       L("max", "[nervous] Anzeigen? Verzeihen? Ich hasse Entscheidungen.", "ANZEIGEN? VERZEIHEN? ICH HASSE *ENTSCHEIDUNGEN.*")]},
+            {"still": "t5_09_ab", "konto": 110048.0, "tage": 28, "what": "A/B-Karte.",
+             "sfx": [(0.0, "Whoosh, Trommelwirbel kurz")],
+             "lines": [L("max", "[nervous] Ihr entscheidet. A: Chad kommt vor Gericht. B: Ich verzeihe Chad, und er wird mein Praktikant.", "*A:* CHAD KOMMT VOR *GERICHT.* *B:* ICH *VERZEIHE* CHAD, ER WIRD MEIN *PRAKTIKANT.*"),
+                       L("max", "Stimmt in der Umfrage ab. Teilen bringt fünf Euro, ein Follower zehn!", "STIMMT IN DER *UMFRAGE* AB. TEILEN = *5 €.* FOLLOWER = *10 €!*")]},
+        ],
+        "musik": "Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 150 Sekunden",
+        "caption": "Tag 5: Anwalt Goat aus dem Chat stellt Chad bloß ⚖️😂 Chad zieht die Abmahnung zurück, aber er kommt wieder… Und das Konto knackt 110.000 €! 🤯\n♥ 1 Like = 1 € · ✎ 1 Kommentar = 2 € · ➤ 1 Teilen = 5 € · ★ 1 Follower = 10 €\nStimm ab: A oder B? (Kein echtes Geld, reine Comic-Story)\n#streameroderobdachlos #twitch #streamer #storytime #comic #fyp #viral #duentscheidest",
+        "pinned": "A oder B? 👇 A = Chad vor Gericht · B = Chad verzeihen. Teilen = 5 €, Follower = 10 €! Dein Spenden-Kommentar kann in der nächsten Folge landen.",
+    }
+
+
 def get(tag):
-    return {1: tag1, 2: tag2, 3: tag3, 4: tag4}[tag]()
+    return {1: tag1, 2: tag2, 3: tag3, 4: tag4, 5: tag5}[tag]()
