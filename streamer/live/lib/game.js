@@ -27,6 +27,7 @@ class Game {
     const t0 = this.now();
     this.liveStart = t0; this.liveDone = {}; this.greeted = false; this.lastActivity = t0; this.ctaBag = []; this.lastCta = null;
     const M = this.cfg.mini || {}; this.nextRushAt = t0 + ((M.rush && M.rush.firstSec) || 420) * 1000; this.nextAlarmAt = t0 + ((M.alarm && M.alarm.firstSec) || 600) * 1000;
+    const GM = this.cfg.giftMention || { everySec: [900, 1500], showSec: 20 }; this.nextGiftAt = t0 + (GM.everySec[0] + this.rng() * (GM.everySec[1] - GM.everySec[0])) * 1000; this.giftShowUntil = 0;
     this.nextCtaAt = t0 + 60000; this.nextEventAt = t0 + ((this.cfg.miniEvent && this.cfg.miniEvent.firstSec) || 300) * 1000;
     this.mood = this.chooseMood();
     this.newRound(true);
@@ -345,6 +346,11 @@ class Game {
     }
     const q = (this.cfg.quietSec || 150) * 1000 * f;               // lange Stille
     if (t - this.lastActivity > q) { this.lastActivity = t; this.speaker.say("max", "quiet", 12, 8000); return; }
+    if (t >= this.nextGiftAt && this.phase !== "announce" && this.phase !== "vote") {          // seltener, weicher Hinweis auf Geschenke (nicht dauernd)
+      const GM = this.cfg.giftMention || { everySec: [900, 1500], showSec: 20 };
+      this.nextGiftAt = t + (GM.everySec[0] + this.rng() * (GM.everySec[1] - GM.everySec[0])) * 1000 * Math.max(1, f);
+      if (this.speaker.say("max", "gift_mention", 9, 6000)) { this.giftShowUntil = t + (GM.showSec || 20) * 1000; return; }
+    }
     if (t >= this.nextCtaAt && this.phase !== "announce" && this.phase !== "vote") {   // Aufforderung an die Zuschauer
       const cat = this.nextCta(), [lo, hi] = this.cfg.ctaEverySec || [90, 150];
       this.nextCtaAt = t + (lo + this.rng() * (hi - lo)) * 1000 * f;
@@ -475,7 +481,7 @@ class Game {
       goals: this.goals.map(g => ({ id: g.id, name: g.name, cost: g.cost, icon: g.icon, rauswurfDelta: g.rauswurfDelta || 0, bought: this.bought.has(g.id), final: this.isFinal(g) })),
       goalId: cur.id, goalsDone: this.bought.size,
       buy: this.buyFx && t < this.buyFx.until ? this.buyFx : null,
-      help: { enabled: this.cfg.helpPanel !== false, safe: this.cfg.safeMode !== false, like: (this.cfg.likeEuro || 0) / Math.max(1, this.cfg.likePer || 1), likeEuro: this.cfg.likeEuro || 0, likePer: Math.max(1, this.cfg.likePer || 1), follow: this.cfg.values.follow, share: this.cfg.values.share, rose: this.cfg.values.rose, mult: this.event ? this.event.mult : 1 },
+      help: { enabled: this.cfg.helpPanel !== false, safe: this.cfg.safeMode !== false, giftShow: t < this.giftShowUntil, like: (this.cfg.likeEuro || 0) / Math.max(1, this.cfg.likePer || 1), likeEuro: this.cfg.likeEuro || 0, likePer: Math.max(1, this.cfg.likePer || 1), follow: this.cfg.values.follow, share: this.cfg.values.share, rose: this.cfg.values.rose, mult: this.event ? this.event.mult : 1 },
       event: this.event ? { endsAt: this.event.endsAt, seconds: Math.max(0, Math.ceil((this.event.endsAt - t) / 1000)), mult: this.event.mult } : null,
       mood: this.mood, moodLabel: this.moodLabel(), thanks: this.thanks.slice(0, 3), mini: this.miniSnap(t),
       values: this.cfg.values, statement: this.statement.slice(0, 3),

@@ -1,4 +1,4 @@
-# Streamer oder Obdachlos? – LIVE (v1.3.1)
+# Streamer oder Obdachlos? – LIVE (v1.3.2)
 
 Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follows/Teilen/Likes füllen Max' **Spielgeld-Konto**. Hat nichts mit dem Geld aus den Videos zu tun. Sprachclips sind **KI-Stimmen (ElevenLabs)** – bitte im Live kennzeichnen ("KI-generierte Stimmen").
 
@@ -19,7 +19,7 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 - `http://localhost:3003/api/status` – Zähler und Verbindungsstatus.
 - `http://localhost:3003/overlay.html?debug` – Debug-Ansicht (Stimmen, Warteschlange, Log).
 - Test-Ereignisse im Browser: `/api/test?type=A&u=Name`, `type=B`, `gift&u=Name&gift=Rose&repeat=3`, `follow`, `share`, `like&count=1000`, `decision`, `rent`, `gameover`, `reset`, `konto&v=5000` (setzt das Konto, ohne Ziele abzubuchen), `event` (Doppel-Minute), `risk&v=80`.
-- `npm test` (60 automatische Tests; 471 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
+- `npm test` (61 automatische Tests; 471 Sprachclips), `npm run sim` (Schnelllauf mit Simulator).
 - Rot-Balken oben im Overlay = Overlay und Programm haben verschiedene Versionen → Browser-Quelle in OBS neu laden (Cache leeren), Programm neu starten.
 
 ## Spielregeln (alles in `config/` und im Steuer-Panel)
@@ -34,8 +34,8 @@ Spielgeld-Overlay für TikTok LIVE. Der Chat entscheidet (A/B), Geschenke/Follow
 
 ## TikTok-sicherer Modus (Standard: AN)
 TikTok hat den Kanal wegen „mechanisches, automatisches oder nicht interaktives Auffordern zum Senden von Geschenken“ eingeschränkt. Darum gilt im sicheren Modus (`safeMode` in `config.json`, im Panel unter Geld-Werte umschaltbar):
-- Max und die anderen **fordern nie von sich aus zu Geschenken, Rosen, Spenden oder Pizza auf** (19 Sätze sind gesperrt, die Kategorie „Aufforderung: Geschenk“ ist aus). Max **bedankt sich nur nach** einem Geschenk.
-- Das Banner „So hilfst du“ zeigt nur Likes, Folgen und Teilen, nie Rose oder Geschenk, und der Satz „Auch nur ein Geschenk zählt“ ist weg.
+- Max fordert **nicht dauernd** zu Geschenken auf: Die normalen Aufforderungen und alle Dauer-Sprüche mit Geschenk/Rose/Spende/Pizza sind gesperrt. Nur **selten** (`giftMention`, Standard alle 15 bis 25 Minuten) kommt **ein weicher Hinweis** (vier harmlose Sätze), und das Banner zeigt dann 20 Sekunden lang Rose und Geschenk. Nach einem Geschenk bedankt sich Max immer.
+- Das Banner „So hilfst du“ zeigt sonst nur Likes, Folgen und Teilen. Der Satz „Auch nur ein Geschenk zählt“ ist weg.
 - Das **Glücksrad** startet nicht mehr durch Geschenke, sondern durch **Teilen**.
 - Aufforderungen (Liken, Folgen, Teilen, Abstimmen) kommen seltener (alle 4 bis 7 Minuten) und abwechselnd.
 - Dazu: Sag selbst im Live, in der Beschreibung und im Titel nie „schenkt“ oder „schickt Rosen“. Im Panel gibt es den **Ruhig-Modus**, dann spricht Max nur bei Ereignissen.

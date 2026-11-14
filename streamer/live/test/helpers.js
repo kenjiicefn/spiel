@@ -23,4 +23,5 @@ function make(over = {}) {
   const adv = sec => { for (let i = 0; i < sec; i++) { clock.t += 1000; game.tick(); } };
   return { game, speaker, bank, clock, adv, cfg, history };
 }
-module.exports = { make, seeded, config, goals, decisions, TEST_GOALS };
+const clips = JSON.parse(fs.readFileSync(path.join(__dirname, "../public/audio/lines.json"), "utf8")).clips;
+module.exports = { make, seeded, config, goals, decisions, TEST_GOALS, clips };

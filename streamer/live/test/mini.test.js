@@ -60,12 +60,24 @@ test("TikTok-sicherer Modus: Geschenke starten kein Glücksrad, keine Geschenk-A
   assert.strictEqual(game.snapshot().help.safe, true);
 });
 test("TikTok-sicherer Modus: Clips mit Geschenk-Aufforderung werden nie gespielt (Reaktions-Danke bleibt)", () => {
-  const { isGiftAsk } = require("../lib/safe"); const { Bank } = require("../lib/sayings");
+  const { isGiftAsk, recat, MILD } = require("../lib/safe"); const { Bank } = require("../lib/sayings");
   const clips = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../public/audio/lines.json"), "utf8")).clips;
-  const bank = new Bank(clips, { reject: c => isGiftAsk(c) });
+  recat(clips); const bank = new Bank(clips, { reject: c => isGiftAsk(c) });
   for (const cat of ["cta_gift", "idle", "mood_hungrig", "cta_share", "event_start", "wheel_start"]) for (let i = 0; i < 200; i++) { const c = bank.pick("max", cat); if (c) assert.ok(!isGiftAsk(c), c.text); }
   assert.strictEqual(bank.pick("max", "cta_gift"), null);
   for (const cat of ["rose", "gift_small", "gift_big", "gift_huge", "topdonor_new"]) assert.ok(bank.pick("max", cat), cat + " Danke-Sätze bleiben");
   assert.ok(bank.pick("max", "cta_follow") && bank.pick("max", "idle"));
-  const flagged = clips.filter(isGiftAsk); assert.ok(flagged.length >= 15 && flagged.length < 40, "gesperrte Clips: " + flagged.length);
+  const flagged = clips.filter(isGiftAsk); assert.ok(flagged.length >= 12 && flagged.length < 40, "gesperrte Clips: " + flagged.length);
+  for (let i = 0; i < 50; i++) { const c = bank.pick("max", "gift_mention"); assert.ok(c && MILD.has(c.text), "weicher Hinweis"); }
+});
+
+test("Geschenk-Hinweis: nur selten (Standard alle 15-25 Minuten), einmal weich, Banner zeigt Rose/Geschenk kurz, danach wieder nicht", () => {
+  const { isGiftAsk, recat } = require("../lib/safe"); const { Bank } = require("../lib/sayings");
+  const clips = recat(JSON.parse(JSON.stringify(require("../test/helpers").clips || JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../public/audio/lines.json"), "utf8")).clips)));
+  const m = make({ clips, cfg: { idleMode: "normal", giftMention: { everySec: [300, 300], showSec: 20 }, quietSec: 9999, timing: Object.assign({}, T, { pauseSec: 99999 }) } });
+  m.bank.reject = c => isGiftAsk(c);
+  const mentions = () => m.speaker.log.filter(l => l.startsWith("gift_mention")).length;
+  m.adv(290); assert.strictEqual(mentions(), 0, "nicht vor der Zeit"); m.adv(25); assert.strictEqual(mentions(), 1);
+  assert.strictEqual(m.game.snapshot().help.giftShow, true); m.adv(25); assert.strictEqual(m.game.snapshot().help.giftShow, false);
+  m.adv(100); assert.strictEqual(mentions(), 1, "nicht zweimal kurz hintereinander"); m.adv(300); assert.strictEqual(mentions(), 2);
 });

@@ -26,7 +26,7 @@ const SAY_LABELS = {
   greet_morning: "Begrüßung Morgen", greet_day: "Begrüßung Tag", greet_evening: "Begrüßung Abend", greet_night: "Begrüßung Nacht",
   mood_gut: "Tagesform: gut", mood_muede: "Tagesform: müde", mood_hungrig: "Tagesform: hungrig", mood_nervoes: "Tagesform: nervös", wish_start: "Wunschliste Start",
   live_30: "Live-Dauer 30 Min", live_60: "Live-Dauer 60 Min", live_120: "Live-Dauer 120 Min",
-  rush_start: "Like-Rush Start", rush_win: "Like-Rush geschafft", rush_fail: "Like-Rush verpasst", alarm_start: "Kowalski-Alarm Start", alarm_win: "Kowalski abgelenkt", wheel_start: "Glücksrad dreht", wheel_win: "Glücksrad Gewinn", wheel_jackpot: "Glücksrad Jackpot", wheel_niete: "Glücksrad Niete", follow_streak: "Follow-Serie"
+  rush_start: "Like-Rush Start", rush_win: "Like-Rush geschafft", rush_fail: "Like-Rush verpasst", alarm_start: "Kowalski-Alarm Start", alarm_win: "Kowalski abgelenkt", wheel_start: "Glücksrad dreht", wheel_win: "Glücksrad Gewinn", wheel_jackpot: "Glücksrad Jackpot", wheel_niete: "Glücksrad Niete", follow_streak: "Follow-Serie", gift_mention: "Geschenk-Hinweis (weich)"
 };
 const sayable = bank => Object.keys(SAY_LABELS).filter(k => bank.has("max", k)).map(key => ({ key, label: SAY_LABELS[key] }));
 

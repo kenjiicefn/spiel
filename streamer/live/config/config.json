@@ -94,5 +94,12 @@
   "every": 5,
   "bonus": 50
  },
- "safeMode": true
+ "safeMode": true,
+ "giftMention": {
+  "everySec": [
+   900,
+   1500
+  ],
+  "showSec": 20
+ }
 }

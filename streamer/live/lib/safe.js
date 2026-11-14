@@ -1,12 +1,23 @@
 "use strict";
 // TikTok-sicherer Modus: TikTok sperrt "mechanisches, automatisches oder nicht interaktives Auffordern zum Senden von Geschenken".
-// Darum spricht und zeigt das Programm im sicheren Modus von sich aus NICHT mehr: keine Geschenk-Aufforderungen, keine Hinweise auf Rosen/Spenden/Top-Spender,
-// kein Glücksrad fuer Geschenke. Es bedankt sich nur NACH einem Geschenk (Reaktion auf einen Zuschauer).
+// Darum fordert das Programm nicht dauernd zu Geschenken auf. Im sicheren Modus gilt:
+//  - Die normalen Aufforderungs-Saetze (cta_gift) und alle Dauer-Sprueche mit Geschenk/Rose/Spende/Pizza sind gesperrt.
+//  - Nur selten (config.giftMention, Standard alle 15-25 Minuten) kommt EIN weicher Hinweis (Kategorie gift_mention) und das Banner zeigt dann kurz Rose/Geschenk.
+//  - Das Programm bedankt sich NACH einem Geschenk (Reaktion auf einen Zuschauer), das ist immer erlaubt.
 const PROACTIVE = /^(idle|mood_|quiet|cta_|join|greet_|live_|regal_|goal_next|kw_|event_|rush_|wheel_start|like_milestone|follow_streak)/;
 const ASK = /(geschenk|\brosen?\b|spende|spender|pizza|trinkgeld|schenk)/i;
+// weiche Saetze fuer den seltenen Hinweis (keine Wertversprechen, kein "nur ein Geschenk reicht")
+const MILD = new Set([
+  "Auch ein kleines Geschenk zählt, ihr Lieben!",
+  "Jedes Geschenk hilft mir weiter, wirklich jedes!",
+  "Geschenke machen mich sprachlos. Na gut, fast.",
+  "Ein Geschenk bringt Geld, ein Danke-Streifen und Ruhm!"
+]);
 function isGiftAsk(clip) {
   if (!clip) return false;
   if (clip.cat === "cta_gift") return true;
   return PROACTIVE.test(clip.cat) && ASK.test(clip.text || "");
 }
-module.exports = { isGiftAsk };
+// die weichen Hinweis-Saetze bekommen eine eigene Kategorie, damit sie nur der seltene Hinweis spielt
+function recat(clips) { for (const c of clips) if (c.cat === "cta_gift" && MILD.has(c.text)) c.cat = "gift_mention"; return clips; }
+module.exports = { isGiftAsk, recat, MILD };

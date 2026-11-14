@@ -9,7 +9,7 @@ const pkg = require("./package.json");
 const { Bank, Speaker } = require("./lib/sayings");
 const { Game } = require("./lib/game");
 const { History } = require("./lib/history");
-const { isGiftAsk } = require("./lib/safe");
+const { isGiftAsk, recat } = require("./lib/safe");
 const store = require("./lib/store");
 const { createPanelRouter, localOnly } = require("./lib/panel");
 
@@ -30,6 +30,7 @@ if (config.values.follow !== 1) exclude.push("max_follow_0", "max_follow_3", "ma
 if (config.values.rose !== 100) exclude.push("max_rose_n5");
 const history = new History(path.join(ROOT, "data/history.json"));
 const bank = Bank.load(path.join(ROOT, "public/audio"), exclude, { history, blockHours: config.repeatBlockHours });
+recat(bank.clips);
 bank.reject = clip => config.safeMode !== false && isGiftAsk(clip);          // TikTok-sicherer Modus (Panel: an/aus)
 const speaker = new Speaker(bank, { gapMs: config.speech.gapMs });
 const game = new Game({ config, goals, decisions, speaker, history });
