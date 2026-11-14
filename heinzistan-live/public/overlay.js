@@ -63,7 +63,7 @@ function toScreen(wx, wy, z = zoom) {
 
 function buildVillage(st) {
   const H = st.houses, gebaut = st.game.gebaut;
-  const key = JSON.stringify([H.list.map(h => [h.id, h.level, h.slot, h.label, h.top, h.name, h.style]), gebaut, night, H.weitere]);
+  const key = JSON.stringify([H.list.map(h => [h.id, buildOverride.get(h.id) ?? h.level, h.slot, h.label, h.top, h.name, h.style]), gebaut, night, H.weitere]);
   if (key === villageKey) return;
   villageKey = key;
   items = [];
@@ -72,7 +72,7 @@ function buildVillage(st) {
     if (h.slot == null) continue;
     const p = slotPos(h.slot);
     maxR = Math.max(maxR, RINGD * p.ring + RING0);
-    items.push({ kind: 'house', id: h.id, wx: p.wx, wy: p.wy, base: h.level >= 8 ? 1.15 : 1, svg: D.house(h.level, D.hash(h.id), night, h.style), h });
+    items.push({ kind: 'house', id: h.id, wx: p.wx, wy: p.wy, base: (buildOverride.get(h.id) ?? h.level) >= 8 ? 1.15 : 1, svg: D.house(buildOverride.get(h.id) ?? h.level, D.hash(h.id), night, h.style), h });
   }
   items.push({ kind: 'rathaus', id: '_rathaus', wx: 0, wy: -60, base: .95, svg: D.rathaus(gebaut.includes('rathaus')) });
   for (const id of gebaut) if (id !== 'rathaus' && GOAL_POS[id]) items.push({ kind: 'goal', id: 'goal-' + id, wx: GOAL_POS[id][0], wy: GOAL_POS[id][1], base: 1, svg: D.goalBuilding(id) });
@@ -99,6 +99,7 @@ function buildVillage(st) {
   $('labels').innerHTML = lbl.join('');
   zoomTarget = Math.max(0.08, Math.min(0.9, 540 / (maxR + 40)));
   layout();
+  if (site) hideItem(site.id, true);
   // Bau-Effekte
   let fxCount = 0; // bei vielen gleichzeitigen Häusern nur die ersten paar mit Effekt (flüssig bleiben)
   for (const [id, kind] of [...pendingAnim]) {
@@ -120,6 +121,7 @@ function layout() {
     const it = items[i], p = toScreen(it.wx, it.wy), el = gEls[i];
     if (el) el.setAttribute('transform', `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${(p.s * it.base).toFixed(4)})`);
   }
+  if (site) { const sg = $('siteG'); if (sg) { const p = toScreen(site.wx, site.wy); sg.setAttribute('transform', `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${(p.s * site.base).toFixed(4)})`); } }
   const byId = new Map(items.map(it => [it.id, it]));
   for (const el of $('labels').children) {
     const id = el.dataset.id;
@@ -308,38 +310,25 @@ function locate(u, tries = 0) {
 // ---------- Spotlight: Kamera fliegt zum Haus, große Stufen-Anzeige ----------
 const spotQ = new Map(); // userId -> letzter Spot (neuere ersetzen ältere)
 let spotBusy = false, spotUntil = 0;
+const STUFEN = () => lastState?.game?.stufen || [];
+// Bau-Override: Solange ein Ausbau in der Warteschlange ist, zeigt das Dorf noch das ALTE Haus.
+// Erst die Bau-Sequenz auf dem Grundstück zeigt den Wechsel alt → neu.
+const buildOverride = new Map(); // userId -> alte Stufe
+let site = null;                 // laufende Bau-Sequenz auf dem Grundstück
 function queueSpot(f) {
   const prev = spotQ.get(f.user.id);
-  if (prev) { f.plus += prev.plus; spotQ.delete(f.user.id); }
+  if (prev) { f.plus += prev.plus; f.from = Math.min(prev.from ?? f.from ?? f.user.level, f.from ?? f.user.level); f.later = prev.later && f.later; spotQ.delete(f.user.id); }
   spotQ.set(f.user.id, f);
-  if (spotQ.size > 5) spotQ.delete(spotQ.keys().next().value);
+  if (f.from != null && f.user.level > f.from) { if (!buildOverride.has(f.user.id)) buildOverride.set(f.user.id, f.from); pendingAnim.delete(f.user.id); villageKey = ''; }
+  if (spotQ.size > 5) { const old = spotQ.keys().next().value; spotQ.delete(old); buildOverride.delete(old); villageKey = ''; }
   nextSpot();
 }
 let spotTimer = 0;
-const SPOT_MS = 6200;
-const STUFEN = () => lastState?.game?.stufen || [];
-const houseSvg = (lvl, id, style) => `<svg viewBox="-190 -350 380 370" preserveAspectRatio="xMidYMax meet"><g>${D.house(lvl, D.hash(id), night, style)}</g></svg>`;
-/** Bildausschnitt genau aufs Haus legen, damit es die Fläche füllt (Zelt wie Schloss) */
-function fitHouses(el) {
-  for (const sv of el.querySelectorAll('svg')) {
-    try { const b = sv.firstElementChild.getBBox(); if (b.width > 0) sv.setAttribute('viewBox', `${b.x - 8} ${b.y - 8} ${b.width + 16} ${b.height + 12}`); } catch { }
-  }
-}
-/** Baustelle im Spotlight: altes Haus → Gerüst, Hammer, Staub → neues Haus wächst von unten nach oben */
-function buildScene(u, from, built) {
-  const el = $('spBuild');
-  if (!built) { el.className = 'spBuild still'; el.innerHTML = `<div class="bNew">${houseSvg(u.level, u.id, u.style)}<span>${esc(u.levelName)}</span></div>`; fitHouses(el); return; }
-  el.className = 'spBuild';
-  el.innerHTML = `<div class="bOld">${houseSvg(from, u.id, u.style)}<span>${esc(STUFEN()[from]?.name || '')}</span></div>`
-    + `<div class="bArrow">➜</div>`
-    + `<div class="bNew"><div class="bSite">${houseSvg(u.level, u.id, u.style)}<i class="bScaf"></i></div><span>${esc(u.levelName)}</span></div>`
-    + `<div class="bHam">🔨</div><div class="bCrane">🏗️</div><div class="bSign">🚧 BAUSTELLE</div><div class="bDone">✔ FERTIG!</div>`;
-  fitHouses(el);
-  void el.offsetWidth; el.classList.add('go');
-  const r = () => { const b = el.querySelector('.bSite')?.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / 1080; return b ? { x: (b.left + b.width / 2 - s.left) / k, y: (b.bottom - s.top) / k } : null; };
-  for (const ms of [300, 1100, 1900]) setTimeout(() => { const p = r(); if (p && spotBusy) dust(p.x, p.y - 20); }, ms);
-  setTimeout(() => { const p = r(); if (p && spotBusy) confetti(p.x, p.y - 160, 36); }, 3000);
-}
+const SPOT_MS = 7400;
+const siteTimers = [];
+let siteRaf = 0;
+const later = (ms, fn) => siteTimers.push(setTimeout(fn, ms));
+
 function dust(x, y) {
   for (let i = 0; i < 8; i++) {
     const e = document.createElement('div'); e.className = 'dust';
@@ -348,7 +337,98 @@ function dust(x, y) {
     e.animate([{ transform: 'scale(.3)', opacity: .9 }, { transform: `translate(${(Math.random() - .5) * 220}px,${-Math.random() * 90}px) scale(1.7)`, opacity: 0 }], { duration: 1000 }).onfinish = () => e.remove();
   }
 }
-function endSpot() { clearTimeout(spotTimer); $('spot').classList.add('hidden'); spotCam = null; spotBusy = false; }
+/** Mitte und Unterkante des Baugrundstücks in Bühnen-Koordinaten (für Staub/Konfetti) */
+function siteBox() {
+  const el = document.querySelector('#siteG .sNew'); if (!el) return null;
+  const b = el.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / 1080;
+  return { x: (b.left + b.width / 2 - s.left) / k, bottom: (b.bottom - s.top) / k, top: (b.top - s.top) / k, w: b.width / k };
+}
+function hideItem(id, on) {
+  const i = items.findIndex(it => it.id === id), el = i >= 0 ? $('village').children[i] : null;
+  if (el) el.style.opacity = on ? 0 : '';
+}
+
+/**
+ * Bau-Sequenz direkt auf dem Grundstück im Dorf:
+ * Kamera fliegt hin → Gerüst + Kran → altes Haus fällt zusammen → neues Haus wächst von unten nach oben (Hammer, Staub) → Gerüst weg → FERTIG
+ */
+function startSite(u, from) {
+  const full = lastState?.houses?.list?.find(h => h.id === u.id);
+  if (!full || full.slot == null) return false;
+  const p = slotPos(full.slot), base = u.level >= 8 ? 1.15 : 1, seed = D.hash(u.id);
+  site = { id: u.id, wx: p.wx, wy: p.wy, base };
+  $('siteL').innerHTML = `<g id="siteG"><defs><clipPath id="siteClip"><rect id="siteClipR" x="-400" y="40" width="800" height="1"/></clipPath></defs>`
+    + `<g class="sOld">${D.house(from, seed, night, u.style)}</g>`
+    + `<g class="sNew" clip-path="url(#siteClip)">${D.house(u.level, seed, night, u.style)}</g>`
+    + `<g class="sScaf" opacity="0"></g><g class="sTop"></g></g>`;
+  const g = $('siteG'), bb = g.querySelector('.sNew').getBBox();
+  hideItem(u.id, true);
+  // Zoom so, dass das neue Haus etwa 260 Pixel hoch ist; Kamera mittig aufs Grundstück
+  const hz = bb.height * base * HS * (1 + (p.wy / 3000) * 0.25);
+  spotCam = { x: p.wx, y: p.wy, z: Math.max(0.45, Math.min(1.45, 260 / hz)) };
+  // Gerüst aus der Größe des neuen Hauses
+  const L = bb.x - 18, R = bb.x + bb.width + 18, T = bb.y - 24;
+  let sc = `<g stroke="#7a5a2a" stroke-width="8" stroke-linecap="round" fill="none"><path d="M${L} 6 V${T} M${R} 6 V${T}"/>`;
+  for (let y = -44; y > T; y -= 48) sc += `<path d="M${L} ${y} H${R}"/>`;
+  sc += `<path d="M${L} 6 L${R} ${T} M${R} 6 L${L} ${T}" stroke-width="4" opacity=".7"/></g>`;
+  sc += `<g transform="translate(${L - 8},-30)"><rect x="-70" y="-17" width="140" height="34" rx="8" fill="#ffd23f" stroke="#1c1a2e" stroke-width="5"/><text x="0" y="8" font-family="var(--fH)" font-size="22" text-anchor="middle" fill="#1c1a2e">BAUSTELLE</text></g>`;
+  g.querySelector('.sScaf').innerHTML = sc;
+  g.querySelector('.sTop').innerHTML = `<text class="sCrane" x="${R + 70}" y="10" font-size="130" text-anchor="middle" opacity="0">🏗️</text><text class="sHam" x="${R - 20}" y="${(bb.y + 0) / 2}" font-size="72" text-anchor="middle" opacity="0" style="transform-box:fill-box;transform-origin:80% 80%">🔨</text>`
+    + `<g class="sDone" opacity="0" style="transform-box:fill-box;transform-origin:50% 50%"><rect x="-120" y="${bb.y / 2 - 30}" width="240" height="60" rx="14" fill="#2f9a4a" stroke="#1c1a2e" stroke-width="6"/><text x="0" y="${bb.y / 2 + 14}" font-family="var(--fH)" font-size="42" text-anchor="middle" fill="#fff">✔ FERTIG!</text></g>`;
+  layout();
+  const clip = $('siteClipR'), yTop = bb.y - 70;
+  const setClip = y => { clip.setAttribute('y', y); clip.setAttribute('height', Math.max(1, 60 - y)); };
+  setClip(40);
+  const scaf = g.querySelector('.sScaf'), crane = g.querySelector('.sCrane'), ham = g.querySelector('.sHam'), old = g.querySelector('.sOld'), done = g.querySelector('.sDone'), nw = g.querySelector('.sNew');
+  old.style.transformBox = 'fill-box'; old.style.transformOrigin = '50% 100%';
+  nw.style.transformBox = 'fill-box'; nw.style.transformOrigin = '50% 100%';
+  const burst = n => { const b = siteBox(); if (b && spotBusy) dust(b.x + (Math.random() - .5) * b.w * .6, b.bottom - 20); if (n > 1) later(260, () => burst(n - 1)); };
+  // 1,4 s: Gerüst, Kran, Schild
+  later(1400, () => {
+    scaf.animate([{ opacity: 0, transform: 'translateY(-60px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'ease-out', fill: 'forwards' });
+    crane.animate([{ opacity: 0, transform: 'translateX(80px)' }, { opacity: 1, transform: 'none' }], { duration: 700, fill: 'forwards' });
+    burst(1);
+  });
+  // 2,4 s: altes Haus fällt zusammen, neues wächst
+  later(2400, () => {
+    old.animate([{ opacity: 1, transform: 'scaleY(1)' }, { opacity: 0, transform: 'scaleY(.15)' }], { duration: 500, easing: 'ease-in', fill: 'forwards' });
+    burst(2);
+    ham.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 3000, fill: 'forwards' });
+    ham.animate([{ transform: 'rotate(-35deg)' }, { transform: 'rotate(25deg)' }], { duration: 260, iterations: 12, direction: 'alternate', easing: 'ease-in-out' });
+    const t0 = performance.now(), RISE = 3200;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / RISE), e = t * t * (3 - 2 * t);
+      setClip(40 + (yTop - 40) * e);
+      nw.style.transform = `translateX(${Math.sin(now / 45) * (1 - t) * 2.5}px)`; // Hämmern lässt das Haus leicht wackeln
+      if (t < 1) siteRaf = requestAnimationFrame(step); else { setClip(yTop - 200); nw.style.transform = ''; }
+    };
+    siteRaf = requestAnimationFrame(step);
+    for (const ms of [500, 1200, 1900, 2600]) later(ms, () => burst(1));
+  });
+  // 5,8 s: fertig – Gerüst weg, Stempel, Konfetti
+  later(5800, () => {
+    scaf.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: 'forwards' });
+    crane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: 'forwards' });
+    ham.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
+    done.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.15)', offset: .6 }, { opacity: 1, transform: 'scale(1)' }], { duration: 600, fill: 'forwards' });
+    nw.animate([{ filter: 'drop-shadow(0 0 0 #ffe27a)' }, { filter: 'drop-shadow(0 0 26px #ffe27a)' }, { filter: 'drop-shadow(0 0 0 #ffe27a)' }], { duration: 1400 });
+    $('spTitle').textContent = 'Fertig!';
+    const b = siteBox(); if (b) confetti(b.x, b.top + 40, 40);
+  });
+  return true;
+}
+function endSite() {
+  siteTimers.splice(0).forEach(clearTimeout); cancelAnimationFrame(siteRaf);
+  if (site) hideItem(site.id, false);
+  $('siteL').innerHTML = ''; site = null;
+}
+function endSpot() {
+  clearTimeout(spotTimer); $('spot').classList.add('hidden'); spotCam = null; spotBusy = false;
+  const id = site?.id ?? curSpotId;
+  endSite();
+  if (id != null && buildOverride.delete(id)) villageKey = ''; // jetzt zeigt das Dorf das neue Haus
+}
+let curSpotId = null;
 function nextSpot() {
   if (spotBusy || !spotQ.size) return;
   if (bannerBusy) { setTimeout(nextSpot, 800); return; } // Banner hat Vorrang
@@ -357,35 +437,34 @@ function nextSpot() {
     for (const [id, f] of [...spotQ]) {
       if (f.later) continue; // wird in der nächsten Pause groß gezeigt
       if (f.newLevel) toast('top', '🔨', `${f.user.name} baut aus: ${f.user.levelName}`, '');
-      spotQ.delete(id);
+      spotQ.delete(id); if (buildOverride.delete(id)) { villageKey = ''; pendingAnim.set(id, 'up'); pendingAt.set(id, Date.now()); }
     }
     return;
   }
-  const [id, f] = spotQ.entries().next().value; spotQ.delete(id);
-  spotBusy = true; spotUntil = Date.now() + SPOT_MS;
+  const [id, f] = spotQ.entries().next().value;
+  // Neues Haus ist erst mit dem nächsten Zustand da: kurz warten, sonst gibt es nichts zu bauen
+  if (f.user.level > (f.from ?? f.user.level) && !lastState?.houses?.list?.some(h => h.id === id) && (f.tries = (f.tries || 0) + 1) < 12) { setTimeout(nextSpot, 250); return; }
+  spotQ.delete(id);
+  spotBusy = true; curSpotId = id;
   const u = f.user, r = REASON_TXT[f.reason] || REASON_TXT.likes;
-  const fresh = f.reason === 'follow' && u.level >= 1;
+  const from = f.from ?? u.level, built = u.level > from, names = STUFEN();
   $('tour').classList.add('hidden');
-  const from = f.from ?? u.level, built = u.level > from;
-  $('spTitle').textContent = u.level === 0 ? 'Zelt' : fresh ? 'Neues Zuhause' : built ? 'Haus wird ausgebaut' : `Stufe ${ROMAN[u.level]}`;
-  buildScene(u, from, built);
-  $('spSub').textContent = `${u.levelName} · ${r[0]}`;
+  const nm = i => names[i]?.name || '';
+  $('spTitle').textContent = built ? (from === 0 ? 'Neues Zuhause' : 'Haus wird ausgebaut') : 'Danke fürs Folgen!';
+  $('spSub').textContent = built ? `${nm(from)} → ${nm(u.level)}` : `${u.levelName} · ${r[0]}`;
   $('spAv').textContent = Array.from(u.name)[0]?.toUpperCase() || '?';
   $('spName').textContent = '@' + u.name;
   $('spBadge').textContent = f.geld ? `+${fmt(f.geld)} € Kasse` : `${r[1]} +${fmt(f.plus)}`; $('spBadge').className = 'badge ' + f.reason;
-  if (f.geld) { coinsFly(540, 900, Math.min(12, 3 + Math.round(f.geld / 20))); }
-  $('spLv').innerHTML = `<b>STUFE ${ROMAN[u.level] || 0}</b> ${esc(u.levelName)}`;
-  const cur = u.next ? u.points / (u.points + u.next.rest) : 1;
-  $('spFill').style.width = '0%'; requestAnimationFrame(() => { $('spFill').style.width = Math.round(cur * 100) + '%'; });
+  if (f.geld) { coinsFly(540, 700, Math.min(12, 3 + Math.round(f.geld / 20))); }
   $('spPts').textContent = `${fmt(u.points || 0)} Baupunkte`;
   $('spNext').textContent = u.next ? `noch ${fmt(u.next.rest)} bis ${u.next.name}` : 'höchste Stufe!';
   const el = $('spot'); el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
-  fitHouses($('spBuild')); // erst jetzt messbar (vorher war das Spotlight ausgeblendet)
-  // Kamera aufs Haus
-  if (u.slot != null) { const p = slotPos(u.slot); spotCam = { x: p.wx, y: p.wy + 260, z: Math.min(1.25, Math.max(zoomTarget * 1.8, 0.95)) }; }
+  let total = 3800;
+  if (built && startSite(u, from)) total = SPOT_MS;
+  else if (u.slot != null) { const p = slotPos(u.slot); spotCam = { x: p.wx, y: p.wy + 200, z: Math.min(1.15, Math.max(zoomTarget * 1.6, 0.9)) }; }
   else spotCam = null;
   for (const el2 of $('labels').children) el2.classList.toggle('fresh', el2.dataset.id === u.id);
-  spotTimer = setTimeout(() => { endSpot(); setTimeout(nextSpot, 600); }, SPOT_MS);
+  spotTimer = setTimeout(() => { endSpot(); setTimeout(nextSpot, 600); }, total);
 }
 const REASON = { hunger: 'Heinzistan ist verhungert!', chaos: 'Totales Chaos in Heinzistan!', don: 'Don Sero hat übernommen!', kasse: 'Die Staatskasse ist leer!' };
 const lastSpotLevel = new Map();
