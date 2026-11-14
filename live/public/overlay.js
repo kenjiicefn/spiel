@@ -1,9 +1,10 @@
-const CLIENT_VER = '1.14.0';
+const CLIENT_VER = '1.15.0';
 'use strict';
 // Overlay-Client: zeigt den Spielzustand, spielt die Max-/Mama-Sätze ab (Mund bewegt sich zur Lautstärke).
 const $ = id => document.getElementById(id);
 const stage = $('stage');
-if (/[?&]debug/.test(location.search)) document.body.classList.add('debug');   // ?debug zeigt Verbindungs-/Chat-Diagnose
+if (/[?&]debug/.test(location.search)) document.body.classList.add('debug');
+if (/[?&]regal=1/.test(location.search)) document.body.classList.add('regal');   // Wunschleiste (alle Chips) nur auf Wunsch, Standard aus   // ?debug zeigt Verbindungs-/Chat-Diagnose
 function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = `scale(${s})`; }
 addEventListener('resize', fit); fit();
 
@@ -37,20 +38,19 @@ function render() {
   if (dot) { dot.className = 'dot ' + (s.conn === 'live' ? 'live' : s.conn === 'sim' ? 'sim' : 'wait'); dot.title = cn ? cn.textContent : ''; }
   if (lastKonto !== null && Math.round(s.konto) !== Math.round(lastKonto)) { $('konto').classList.remove('pulse'); void $('konto').offsetWidth; $('konto').classList.add('pulse'); }
   lastKonto = s.konto;
-  { const t = num(s.konto); $('konto').innerHTML = esc(t) + '<small class="unit">Spiel-€</small>'; const L = t.length; $('konto').style.fontSize = (L <= 4 ? 104 : L <= 6 ? 88 : L <= 8 ? 72 : 58) + 'px'; }
+  { const t = num(s.konto); $('konto').innerHTML = esc(t) + '<small class="unit">Spiel-€</small>'; const L = t.length; $('konto').style.fontSize = (L <= 4 ? 112 : L <= 6 ? 96 : L <= 8 ? 76 : 60) + 'px'; }
   $('rwcard').classList.toggle('hot', s.rauswurf >= 70); $('rw').textContent = s.rauswurf + ' %'; $('rwbar').style.width = s.rauswurf + '%';
   $('goalname').textContent = s.goal.name;
-  { const gl = s.goals || [], pos = Math.max(0, gl.findIndex(g => g.id === s.goalId)) + 1; $('goalno').textContent = `ZIEL ${pos} / ${gl.length}`; }
-  $('goalicon').innerHTML = iconSvg(s.goal.icon, 40);
-  renderMiete(s); renderRules(s);
-  $('mood').textContent = s.moodLabel || '–';
-  { const t = num(Math.min(s.konto, s.goal.cost)) + ' / ' + num(s.goal.cost) + ' Spiel-€'; $('goalval').textContent = t; $('goalval').style.fontSize = (t.length <= 20 ? 28 : t.length <= 25 ? 24 : 20) + 'px'; }
+  { const n = s.goal.name || '', gn = $('goalname'); gn.title = n; gn.style.fontSize = (n.length <= 13 ? 34 : n.length <= 18 ? 29 : 23) + 'px'; gn.classList.toggle('two', n.length > 18); }
+  $('goalicon').innerHTML = iconSvg(s.goal.icon, 44);
+  renderRules(s);
+  { const t = num(Math.min(s.konto, s.goal.cost)) + ' / ' + num(s.goal.cost) + ' Spiel-€'; $('goalval').textContent = t; $('goalval').style.fontSize = (t.length <= 17 ? 28 : t.length <= 22 ? 25 : t.length <= 27 ? 22 : 19) + 'px'; }
   $('goalbar').style.width = Math.min(100, (s.konto / s.goal.cost) * 100) + '%';
   renderShelf(s); renderHelp(s);
   if (window.FX) FX.render(s);
   const into = s.likes % s.likeEvent.every;
   $('likebar').style.width = (into / s.likeEvent.every * 100) + '%';
-  $('liketext').textContent = `❤ ${num(into)} / ${num(s.likeEvent.every)} · alle ${num(s.likeEvent.every)} Likes: Like-Meilenstein`;
+  $('liketext').textContent = `❤ ${num(into)} / ${num(s.likeEvent.every)} Likes = Like-Meilenstein`;
   // Entscheidung
   const d = s.decision, secs = Math.max(0, Math.ceil((s.phaseEndsAt - Date.now()) / 1000));
   if (d) {
@@ -68,7 +68,7 @@ function render() {
     $('optB').className = 'opt b' + (r ? (r.pick === 'B' ? ' win' : ' lose') : '');
     $('status').textContent = r && r.wish ? `Ihr habt ${r.pick} gewählt (${r.votesA}:${r.votesB}) · Max spart jetzt auf: ${r.goal}`
       : r
-      ? `Ihr habt ${r.pick} gewählt (${r.votesA}:${r.votesB}) · ${r.win ? 'Treffer' : 'Fehlschlag'}: ${r.money >= 0 ? '+' : ''}${r.money} Spiel-€ · Rauswurf ${r.rw >= 0 ? '+' : ''}${r.rw} %`
+      ? `Ihr habt ${r.pick} gewählt (${r.votesA}:${r.votesB}) · ${r.win ? 'Treffer' : 'Fehlschlag'}: ${r.money >= 0 ? '+' : ''}${r.money} Spiel-€ · Rauswurf ${r.rw >= 0 ? '+' : ''}${r.rw}\u00a0%`
       : (wish ? 'Schreib A oder B: Was soll Max kaufen?' : 'Schreib A oder B in den Chat!');
   } else {
     $('decision').className = 'vote'; $('icoA').innerHTML = ''; $('icoB').innerHTML = '';
@@ -82,14 +82,14 @@ function render() {
   const vh = (s.voters || []).map(v => `<div class="${v.choice}">${esc(v.name)}: ${v.choice}</div>`).join('');
   const lc = s.lastChat ? `<div class="lc">Zuletzt im Chat: ${esc(s.lastChat.name)} ${s.lastChat.vote ? '→ Stimme ' + s.lastChat.vote : '→ keine Stimme'}</div>` : '';
   $('voters').innerHTML = vh + lc;
-  $('donors').innerHTML = (s.topHelpers || []).map((x, i) => `<span class="fchip ${i === 0 ? 'gold' : ''}">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)} <b>${x.pts}</b></span>`).join('') || '<span class="fchip dim">Noch niemand · mach gern mit</span>';
-  if (s.honor) $('donors').innerHTML += `<span class="fchip honor">🏆 ${esc(s.honor.name)} <b>${s.honor.wins} ${s.honor.wins === 1 ? 'Sieg' : 'Siege'}</b></span>`;
-  $('feed').innerHTML = [...(s.feed || [])].slice(-3).reverse().map(f => `<div class="row2"><span class="n">${esc(f.label)}</span><span class="v ${f.amount < 0 ? 'neg' : ''}">${f.amount >= 0 ? '+' : ''}${num(f.amount)}</span></div>`).join('') || '<div class="row2 dim"><span class="n">noch keine Buchungen</span></div>';
+  $('donors').innerHTML = (s.topHelpers || []).map((x, i) => `<div class="frow ${i === 0 ? 'gold' : ''}"><span class="n">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)}</span><span class="v">${num(x.pts)} Pkt.</span></div>`).join('') || '<div class="frow dim"><span class="n">Noch niemand · mach gern mit</span></div>';
+  if (s.honor) $('donors').innerHTML += `<div class="frow honor"><span class="n">🏆 ${esc(s.honor.name)}</span><span class="v">${s.honor.wins} ${s.honor.wins === 1 ? 'Sieg' : 'Siege'}</span></div>`;
+  $('feed').innerHTML = [...(s.feed || [])].slice(-4).reverse().map(f => `<div class="row2"><span class="n">${esc(f.label)}</span><span class="v ${f.amount < 0 ? 'neg' : ''}">${f.amount >= 0 ? '+' : ''}${num(f.amount)} Spiel-€</span></div>`).join('') || '<div class="row2 dim"><span class="n">noch keine Buchungen</span></div>';
 }
-const wfx = o => `kostet ${fmt(o.cost)}${o.rauswurfDelta ? ' · Rauswurf ' + (o.rauswurfDelta > 0 ? '+' : '') + o.rauswurfDelta + ' %' : ''}`;
+const wfx = o => `kostet ${fmt(o.cost)}${o.rauswurfDelta ? ' · Rauswurf ' + (o.rauswurfDelta > 0 ? '+' : '') + o.rauswurfDelta + '\u00a0%' : ''}`;
 // Entscheidungen: kein Prozentwert fuer die Zuschauer, nur ein Risiko-Wort (Abstimmen kostet nichts)
 const risk = c => (c >= 90 ? 'sicher' : c >= 65 ? 'geringes Risiko' : c >= 45 ? 'mittleres Risiko' : 'hohes Risiko');
-const fx = o => [o.gain ? '+' + o.gain + ' Spiel-€' : '', o.loss ? '−' + o.loss + ' Spiel-€' : ''].filter(Boolean).join(' / ') + `${o.gain || o.loss ? ' · ' : ''}${risk(o.chance)} · Rauswurf ${o.rauswurf >= 0 ? '+' : ''}${o.rauswurf} %`;
+const fx = o => [o.gain ? '+' + o.gain + ' Spiel-€' : '', o.loss ? '−' + o.loss + ' Spiel-€' : ''].filter(Boolean).join(' / ') + `${o.gain || o.loss ? ' · ' : ''}${risk(o.chance)} · Rauswurf ${o.rauswurf >= 0 ? '+' : ''}${o.rauswurf}\u00a0%`;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 setInterval(() => { if (st) render(); }, 500);
 
@@ -98,6 +98,7 @@ const PAGE = 20, PAGE_MS = 9000;
 let shelfKey = '', knownBought = null, popIds = new Set();
 const priceShort = c => { const f = (v, u) => (Math.round(v * 100) / 100).toLocaleString('de-DE') + u; return c >= 1e6 ? f(c / 1e6, ' Mio') : c >= 1e3 ? f(c / 1e3, 'k') : String(c); };
 function renderShelf(s) {
+  if (!document.body.classList.contains('regal')) return;
   const gl = s.goals || [];
   const bought = new Set(gl.filter(g => g.bought).map(g => g.id));
   if (knownBought) for (const id of bought) if (!knownBought.has(id)) popIds.add(id);
@@ -124,36 +125,24 @@ function renderShelf(s) {
   if (popIds.size) setTimeout(() => { popIds.clear(); shelfKey = ''; }, 1200);
 }
 
-// ---------- Miete (echter Fortschritt zum Wunschobjekt "Miete bezahlen") ----------
-function renderMiete(s) {
-  const g = (s.goals || []).find(x => x.id === 'miete'), el = $('miete');
-  if (!g) { el.textContent = 'MIETE: –'; return; }
-  el.innerHTML = g.bought ? 'MIETE: <b class="okk">BEZAHLT ✓</b>' : `MIETE ${num(g.cost)}: noch <b>${num(Math.max(0, g.cost - s.konto))} Spiel-€</b>`;
-}
-
-// ---------- Regel-Leiste: Werte aus config.json (kommen im Zustand als s.rules), wechselt im Takt LIKE / FOLGEN / TEILEN ----------
-const RULE_MS = 4500;
-let ruleIdx = -1;
+// ---------- Regel-Zeile (Fußzeile): Werte aus config.json (kommen im Zustand als s.rules), keine Geschenk-Angaben ----------
 const nf = v => (Math.round(v * 100) / 100).toLocaleString('de-DE');
+let rulesKey = '';
 function renderRules(s) {
   const r = s.rules; if (!r) return;
   const rush = s.rush && s.rush.state === 'run' ? s.rush.mult : 1, ev = r.mult || 1;
-  const rows = [
-    { k: r.likePer > 1 ? r.likePer + ' LIKES' : 'LIKE', v: r.likeEuro * rush * ev, ic: 'herz' },
-    { k: 'FOLGEN', v: r.follow * ev, ic: 'folgen' },
-    { k: 'TEILEN', v: r.share * ev, ic: 'teilen' }
-  ];
-  const idx = rush > 1 ? 0 : (typeof window.__rule === 'number' ? window.__rule : Math.floor(Date.now() / RULE_MS) % 3);   // __rule nur fuer Screenshots
-  const x = rows[idx];
-  const key = idx + '|' + x.k + '|' + x.v + '|' + rush + '|' + ev;
-  if (key === ruleIdx) return;
-  const first = ruleIdx === -1;
-  ruleIdx = key;
-  $('rk').textContent = x.k; $('rv').textContent = '+' + nf(x.v);
-  $('rstar').innerHTML = iconSvg('stern', 64);
-  $('rulebar').classList.toggle('rush', rush > 1); $('rulebar').classList.toggle('bonus2', ev > 1 && rush <= 1);
-  const t = $('rtxt'); if (!first) { t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); }
-  $('rulebar').dataset.rule = ['like', 'follow', 'share'][idx];
+  const like = r.likeEuro * rush * ev;
+  const key = [r.likePer, like, r.follow * ev, r.share * ev, rush].join('|');
+  if (key === rulesKey) return;
+  rulesKey = key;
+  const lk = (r.likePer > 1 ? r.likePer + ' Likes' : 'Likes');
+  $('rulesline').innerHTML = `Folgen = +${nf(r.follow * ev)} Spiel-€ · Teilen = +${nf(r.share * ev)} Spiel-€ · <span class="${rush > 1 ? 'hot' : ''}">${lk} = +${nf(like)} Spiel-€</span> · Spielgeld, nicht Teil der Story`;
+  fitText($('rulesline'), 15);
+}
+function fitText(el, min) {
+  el.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth + 1 && fs > min) { fs -= 1; el.style.fontSize = fs + 'px'; }
 }
 
 // ---------- Mitmach-Feld: nur EIN Feld, drei Zustaende ----------
@@ -163,7 +152,7 @@ let slideKey = '';
 const fill = (t, o) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : m));
 function renderHelp(s) {
   const h = s.help || {}, d = s.daily, ev = s.event, txt = s.texts || {}, act = !!(s.challenge || s.mini || s.rush);
-  const showBonus = !!ev && !act, showHelp = !!(h.enabled && h.show) && !act && !showBonus, showDaily = !!d && !act && !showHelp && !showBonus;
+  const showBonus = !!ev && !act, showHelp = !!(h.enabled && h.show) && !act && !showBonus, showDaily = false && !!d && !act && !showHelp && !showBonus;   // Tagesziel standardmäßig aus (weniger Elemente gleichzeitig)
   $('help').classList.toggle('off', !showHelp); $('daily').classList.toggle('off', !showDaily); $('bonus').classList.toggle('off', !showBonus);
   if (showHelp) {
     const sl = h.slides || [], key = JSON.stringify(sl);
@@ -191,12 +180,12 @@ function renderHelp(s) {
 let noticeIdx = -1, bonTxt = '';
 function renderTexts(s) {
   const t = s.texts || {};
-  if (t.bon && bonTxt !== t.bon) { bonTxt = t.bon; const p = t.bon.split(' · '); $('bonstamp').innerHTML = `<span>${esc(p[0])}</span>${p[1] ? `<small>${esc(p.slice(1).join(' · '))}</small>` : ''}`; }
+  if (t.bon && bonTxt !== t.bon) { bonTxt = t.bon; $('bonstamp').textContent = t.bon; }
   if (t.fan && t.fan.title && $('fantitle').textContent !== t.fan.title) $('fantitle').textContent = t.fan.title;
   const list = t.ticker || [];
   if (list.length) {
     const i = Math.floor(Date.now() / ((t.tickerSec || 7) * 1000)) % list.length;
-    if (i !== noticeIdx) { noticeIdx = i; const el = $('noticet'); el.classList.remove('in'); void el.offsetWidth; el.textContent = list[i]; el.classList.add('in'); }
+    if (i !== noticeIdx) { noticeIdx = i; const el = $('noticet'); el.classList.remove('in'); void el.offsetWidth; el.textContent = list[i]; el.classList.add('in'); fitText(el, 14); }
   }
 }
 

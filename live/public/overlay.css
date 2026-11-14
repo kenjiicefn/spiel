@@ -113,7 +113,7 @@ body.debug .voters .lc{display:block;font-size:22px;font-weight:600;color:#ffd77
 .row2 .v.neg,.statement .row2 .v.neg{color:#c4161c}
 .tin .gold{color:var(--amber)}
 footer{position:absolute;left:36px;right:36px;top:1868px;height:44px;border-radius:22px;background:#0f1a22;border:2px solid #2f4655;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--head);font-weight:800;font-size:25px;letter-spacing:2px;color:#d9e4ea;white-space:nowrap}
-footer span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+footer>span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 footer span.in{animation:noticein .5s ease-out}
 @keyframes noticein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .unlock{position:absolute;left:0;right:0;top:760px;text-align:center;font-size:40px;background:rgba(0,0,0,.8);padding:20px;display:none}
@@ -321,62 +321,121 @@ footer span.in{animation:noticein .5s ease-out}
 .help .dots{top:auto;bottom:8px}
 .bonus{font-size:31px}
 
-/* ======== v1.14: neues Layout (Kopf mit Fenster und Titel, Bon + Tür, Ziel-Karte, Wunschleiste, Regel-Leiste, Pinnwand, Max, Dank, Likes) ======== */
-header{left:0;right:0;top:0;height:190px;display:block;white-space:nowrap}
-.winpic{position:absolute;left:36px;top:16px;width:216px;height:150px;border:6px solid #3a4a54;border-radius:6px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.35)}
-.winpic svg{display:block}
-.logo{position:absolute;left:276px;top:16px;font-size:66px}
-.tsub{position:absolute;left:276px;top:100px;font-family:var(--head);font-weight:900;font-size:46px;letter-spacing:2px;color:var(--amber);line-height:1;transform:rotate(-.8deg);text-shadow:0 3px 0 rgba(0,0,0,.45)}
-.tsub em{font-style:normal;color:var(--paper);font-size:34px;letter-spacing:1px}
-.meta{position:absolute;right:36px;top:14px;text-align:right;font-family:var(--head);font-size:21px;line-height:1.3;color:#aebbc4}
+/* ======== v1.15: zurück zum übersichtlichen Layout (Kopf, Bon + Risiko + Ziel, Likes, Abstimmung, Max, Fan-Wand + Kontoauszug, Fußzeile) ======== */
+header{left:0;right:0;top:0;height:120px;display:block;white-space:nowrap}
+.logo{position:absolute;left:36px;top:18px;font-size:80px}
+.meta{position:absolute;right:36px;top:22px;text-align:right;font-family:var(--head);font-size:26px;line-height:1.3;color:#aebbc4}
 .meta b{color:var(--paper)}
-.pill{position:absolute;right:36px;top:150px;font-family:var(--head);font-weight:800;font-size:25px;letter-spacing:2px;color:#cfe8ff;border:3px solid #55707f;border-radius:30px;padding:2px 20px;background:rgba(10,20,28,.75)}
-.pill b{color:var(--amber)}
+.pill,.winpic,.tsub{display:none}
 
-.bon{left:36px;top:196px;width:548px;height:342px;padding:14px 24px;transform:rotate(-1deg)}
-.bonhead{font-size:21px;letter-spacing:2px;text-align:left;height:50px;padding-top:6px}
-.konto .big{font-size:104px;display:block;margin-top:0;line-height:1.1;background:none;position:relative}
-.konto .big::before{content:"";position:absolute;left:0;right:90px;bottom:6px;height:34px;background:rgba(109,240,181,.6);z-index:-1}
-.konto .big .unit{font-size:26px;margin-left:8px}
-.stamp2{position:absolute;right:14px;top:10px;width:186px;text-align:center;border:4px solid #b3261a;border-radius:8px;color:#b3261a;transform:rotate(-8deg);padding:3px 4px 4px;font-family:var(--head);font-weight:900;background:rgba(243,236,220,.85)}
-.stamp2 span{display:block;font-size:30px;line-height:1.05;letter-spacing:1px}
-.stamp2 small{display:block;font-size:14px;letter-spacing:.5px;white-space:nowrap}
-.dash{margin:7px 0}
-.dash.thin{margin:5px 0}
-.miete{font-size:22px;font-weight:700;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.miete b{font-weight:900}.miete b.okk{color:#0c6b3f}
-.bon .feed{font-size:20px}
-.bon .row2{border:0;padding:1px 0;font-size:20px}
-.bon .row2 .v{color:#0c6b3f;font-weight:900}
-.bon .row2.dim{color:#8a8170}
+/* Kassenbon */
+.bon{left:36px;top:140px;width:536px;height:292px;padding:14px 26px;transform:rotate(-1.2deg)}
+.bonhead{font-size:25px;letter-spacing:3px;text-align:left;height:auto}
+.bon .dash{margin:8px 0}
+.bline{display:flex;justify-content:space-between;font-size:24px;font-weight:700;letter-spacing:2px}
+.konto .big{font-size:112px;display:block;margin-top:2px;line-height:1.05;background:none;position:relative;white-space:nowrap}
+.konto .big::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:34px;background:rgba(109,240,181,.6);z-index:-1}
+.konto .big .unit{font-size:30px;margin-left:10px;color:#4a4233}
+.bonfoot{margin-top:6px;font-size:25px;padding:4px 6px;text-align:center}
 .bon::after{background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/22px 16px repeat-x,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/22px 16px repeat-x}
 
-.door{position:absolute;left:612px;top:196px;width:432px;height:342px}
-.doorbody{position:absolute;left:70px;top:0;width:300px;height:342px;background:linear-gradient(90deg,#6b4627,#80552f 40%,#6b4627);border:10px solid #3e2a17;border-radius:6px 6px 0 0;box-shadow:0 8px 0 rgba(0,0,0,.35)}
-.doorbody .pan{position:absolute;left:28px;right:28px;border:5px solid #4d3320;background:rgba(0,0,0,.08);border-radius:3px}
-.doorbody .p1{top:26px;height:118px}.doorbody .p2{top:178px;height:128px}
-.doorbody .knob{position:absolute;right:16px;top:150px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a0,#c98a1d)}
-.doorbody .nr{position:absolute;left:112px;top:46px;background:#fff6a8;color:#2a2410;font-family:var(--head);font-weight:900;font-size:26px;padding:0 10px;border-radius:3px;transform:rotate(2deg)}
-.zettel{position:absolute;left:0;top:132px;width:330px;background:var(--paper);color:var(--ink);padding:8px 16px 12px;border-radius:5px;transform:rotate(-4deg);box-shadow:0 8px 0 rgba(0,0,0,.35);text-align:center}
-.zettel::before{content:"";position:absolute;left:50%;top:-10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a6b,#b3261a)}
-.zt{font-family:var(--head);font-weight:900;font-size:26px;letter-spacing:5px;color:#5b5446}
-.zv b{font-family:var(--head);font-weight:900;font-size:84px;line-height:1;color:var(--ink)}
-.door.hot .zv b{color:#c4161c}
-.door.hot .zettel{animation:pulse 1s ease-in-out infinite}
-.zettel .hazard{margin-top:4px;height:24px;border-radius:6px}
+/* Risiko + Ziel */
+.gauge{left:604px;right:36px}
+.rauswurf{top:140px;height:136px;padding:10px 20px}
+.goal{top:296px;height:136px;padding:10px 20px}
+.gtitle{font-size:26px;letter-spacing:2px;white-space:nowrap}
+.gtitle .gl{flex:none;font-size:26px;letter-spacing:2px}
+.rauswurf .gtitle b{font-size:48px;line-height:1;flex:none;max-width:none;overflow:visible}
+.rauswurf .gtitle .gl{font-size:24px;letter-spacing:1px}
+.rauswurf.hot{border-color:#c4161c;box-shadow:0 0 0 3px rgba(255,77,61,.25)}
+.hazard{height:34px;margin-top:4px}
+.gsub{font-size:20px;margin-top:5px;white-space:nowrap}
+.goal .gtitle{height:48px;align-items:center;gap:10px}
+.goal .gtitle .gico{margin:0}
+.goal .gtitle b{flex:1;min-width:0;max-width:none;text-align:right;font-size:34px;color:var(--amber);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.goal .jar{height:56px;margin-top:8px;border-radius:14px;border:3px solid #9fb6c4}
+.goal .jar span{font-weight:800;font-size:28px;white-space:nowrap}
 
-.goalcard{position:absolute;left:36px;right:36px;top:550px;height:80px;padding:6px 18px 8px;border:4px solid #8fd2ff;background:#0e1a22;border-radius:22px;box-shadow:0 0 0 3px rgba(143,210,255,.12)}
-.goalcard .grow{display:flex;align-items:center;gap:12px;height:40px;white-space:nowrap}
-.gno{font-family:var(--head);font-weight:800;font-size:26px;letter-spacing:1px;color:#cfe8ff}
-.goalcard .gico{display:inline-flex;width:40px;height:40px;flex:none}
-.goalcard #goalname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:var(--head);font-weight:900;font-size:36px;color:#fff}
-.gval{font-family:var(--head);font-weight:800;color:#cfe8ff;white-space:nowrap}
-.goalcard .jar{position:relative;height:22px;margin-top:2px;border-radius:11px;border:3px solid #55707f}
+/* Likes-Balken oben (zeigt kurz den Dank-Streifen) */
+.banner{left:36px;right:36px;top:452px;height:56px;border-radius:28px;border:3px dashed #55707f;background:#1a2630;font-size:26px;letter-spacing:1px}
+.banner .fill{background:linear-gradient(90deg,#b8650f,#e9a23a)}
+.thx{border-radius:25px;font-size:28px;padding:0 24px;z-index:3}
+.thx .amt{font-size:24px}
 
-.regal{left:36px;right:36px;top:640px;height:198px;padding:6px 12px 6px;border-radius:14px;background:#0f1d27;border:0;box-shadow:inset 0 0 0 3px rgba(255,255,255,.05)}
-.rtop .lbl{color:#cfe8ff;font-size:22px}.rtop .lbl small{font-size:17px;letter-spacing:1px;color:#8fa6b4}
+/* Abstimmung */
+.vote{left:36px;right:36px;top:524px;height:490px;border:0;background:none;box-shadow:none;padding:0;border-radius:0}
+.note.q{height:122px;padding:10px 26px;transform:rotate(.5deg);box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.note.q::before{top:-12px;width:26px;height:26px;margin-left:-13px}
+.qtop{font-size:22px;letter-spacing:3px}
+.timer{font-size:34px}
+.title{font-size:33px;margin-top:2px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.1}
+.signs{margin-top:30px;height:290px;gap:26px}
+.opt .post{display:block}
+.board{border:4px solid #7a5230;border-radius:10px;padding:14px 18px;box-shadow:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 3px,transparent 3px 7px),linear-gradient(135deg,#c99a63,#b98750)}
+.opt.b .board{background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 3px,transparent 3px 7px),linear-gradient(135deg,#c99a63,#b98750)}
+.opt.a .board{transform:rotate(-1.2deg)}.opt.b .board{transform:rotate(1deg)}
+.tape{top:-16px;width:110px;height:30px;margin-left:-55px}
+.letter{right:16px;top:0;font-size:104px}
+.name{font-size:32px;height:78px;width:64%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15}
+.fx{font-size:21px;height:76px;margin-top:6px;width:100%;line-height:1.2;color:#3a2a17;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.wish .fx{width:62%}
+.wico{top:96px;right:20px}
+.wico .ic{width:84px;height:84px}
+.tally{left:18px;right:18px;bottom:12px;padding-top:6px}
+.tally .cnt{font-size:60px}.tally .unit{font-size:24px}
+.opt.win .board{box-shadow:0 0 0 8px #ffd23c,0 0 40px rgba(255,210,60,.6)}
+.opt.win .board::after{font-size:34px;bottom:14px;right:14px;border-width:5px}
+.status{position:absolute;left:0;right:0;top:462px;margin:0;height:40px;line-height:40px;font-size:30px;font-weight:800;color:var(--amber);text-shadow:none;text-align:center}
+
+/* Mitmach-Feld / Challenge / Rush: ein Feld, nur wenn etwas läuft */
+.help,.act,.daily,.bonus{top:1046px;height:92px}
+.help .stamp{top:12px;height:56px;font-size:19px;width:176px}
+.slides{left:200px;top:6px;height:78px}
+.slide .tx span{font-size:29px;-webkit-line-clamp:1}
+.slide .tx small{font-size:22px}
+.slide .ic{width:54px;height:54px}
+.help .dots{bottom:6px}
+.atit{top:6px}
+.abar{bottom:8px;height:32px}
+
+/* Max */
+.stage{top:1150px;height:330px}
+.max{height:320px;left:30px}
+.mama{height:310px}
+.bubble{left:290px;right:40px;top:8px;min-height:140px;font-size:34px;padding:12px 22px 16px}
+.bubble::before{top:50px}
+.bubble.mamab{right:230px}
+.bubble .who{font-size:20px}
+.voters{left:290px;right:30px;top:196px;font-size:27px;line-height:1.1}
+.voters div{padding:3px 14px;margin:4px 8px 4px 0}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:12px;background:#1b2a33;z-index:-1}
+
+/* unten: Fan-Wand und Kontoauszug */
+.lbl{font-size:24px;letter-spacing:3px;margin-bottom:8px}
+.tin{left:36px;top:1500px;width:480px;height:312px;padding:14px 20px;transform:none}
+.statement{right:36px;top:1500px;width:520px;height:312px;padding:14px 22px;transform:rotate(.5deg)}
+.statement .lbl{font-size:24px;padding-bottom:6px;margin-bottom:6px}
+.statement .row2{font-size:24px;padding:5px 0}
+.frow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-family:var(--head);font-weight:800;font-size:28px;padding:6px 0;border-bottom:2px dotted rgba(255,255,255,.2);color:#fff}
+.frow .n{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.frow .v{flex:none;color:var(--mint);font-weight:900;font-size:26px}
+.frow.gold{color:var(--amber)}.frow.dim{color:#8fa6b4;font-size:24px;font-weight:700}
+.frow.honor{color:var(--amber);border-bottom:0}.frow.honor .v{color:var(--amber)}
+
+/* Fußzeile: Hinweis (rotierend) und Regel-Zeile */
+footer{left:36px;right:36px;top:1830px;height:76px;border-radius:16px;border:2px solid #2f4655;background:#0f1a22;display:block;padding:6px 18px;text-align:center;overflow:hidden;white-space:nowrap}
+footer>span{display:block;max-width:100%;overflow:hidden;text-overflow:clip}
+#noticet{font-size:23px;letter-spacing:2px;color:#9fb1bc;font-weight:800;line-height:30px;height:30px}
+#rulesline{font-family:var(--head);font-size:26px;font-weight:700;letter-spacing:0;color:#e6eef3;line-height:34px;height:34px}
+#rulesline .hot{color:#ffd23c}
+
+/* Wunschleiste nur auf Wunsch (?regal=1) */
+.regal{display:none}
+body.regal .regal{display:block;left:36px;right:36px;top:1500px;height:312px;padding:8px 12px;border-radius:14px;background:#0f1d27;border:0;z-index:5}
+body.regal .tin,body.regal .statement{display:none}
+.rtop .lbl{color:#cfe8ff;font-size:22px;margin:0}.rtop .lbl small{font-size:17px;letter-spacing:1px;color:#8fa6b4}
 .shelf{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 4px;margin-top:2px}
-.chip{position:relative;min-width:0;height:78px;border-radius:10px;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.chip{position:relative;min-width:0;height:78px;border-radius:10px;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .chip .ic{flex:none}
 .chip .cl{font-family:var(--head);font-weight:800;font-size:19px;line-height:1.05;color:#9fb1bc;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .chip .cl.sm{font-size:16px}.chip .cl.xs{font-size:13.5px}
@@ -391,93 +450,19 @@ header{left:0;right:0;top:0;height:190px;display:block;white-space:nowrap}
 .chip.ca::before{content:"A";background:#b3261a}.chip.cb::before{content:"B";background:#0e5d8a}
 .chip.cand .ic{filter:none}.chip.cand .cl{color:#fff}
 
-/* Regel-Leiste */
-.rulebar{position:absolute;left:36px;right:36px;top:848px;height:90px;border-radius:24px;background:linear-gradient(180deg,#0e3a1d,#0a2914);border:4px solid #1d7a3a;box-shadow:0 0 0 3px rgba(109,240,181,.12);display:flex;align-items:center;gap:14px;padding:0 20px;overflow:hidden}
-.rstar{flex:none;display:flex;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
-.rtxt{flex:1;min-width:0;display:flex;align-items:baseline;gap:16px;white-space:nowrap;font-family:var(--head);font-weight:900;color:#7dff9a;line-height:1}
-.rtxt.in{animation:rulein .45s ease-out}
-@keyframes rulein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.rtxt .rk{font-size:62px;letter-spacing:1px}
-.rtxt .req{font-size:50px;color:#d9ffe3}
-.rtxt .rv{font-size:62px;color:#fff}
-.rtxt .ru{font-size:30px;color:#7dff9a;letter-spacing:1px}
-.rside{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-family:var(--head);font-weight:900}
-.rtag{font-size:21px;letter-spacing:2px;color:#0a2914;background:#7dff9a;border-radius:6px;padding:0 10px}
-.rhint{font-size:21px;letter-spacing:1px;color:#d9ffe3;border:2px solid #4fbf72;border-radius:14px;padding:0 10px}
-.rulebar.rush{background:linear-gradient(180deg,#5a2a08,#3a1a05);border-color:#ff8a1f;box-shadow:0 0 28px rgba(255,138,31,.55);animation:bonusglow 1.1s ease-in-out infinite}
-.rulebar.rush .rtxt,.rulebar.rush .rtxt .ru{color:#ffd23c}.rulebar.rush .rtxt .req{color:#ffe9b0}.rulebar.rush::after{content:"LIKE-RUSH ×2";position:absolute;right:230px;top:6px;font-family:var(--head);font-weight:900;font-size:20px;letter-spacing:2px;color:#10151a;background:#ffd23c;border-radius:6px;padding:0 10px}
-.rulebar.bonus2{border-color:#ffd23c}
-
-/* Pinnwand */
-.vote{top:946px;height:336px;border-radius:12px;padding:10px 14px 8px;border:8px solid #5a3d22;background:radial-gradient(circle,rgba(0,0,0,.14) 1.5px,transparent 2px) 0 0/14px 14px,linear-gradient(135deg,#c08c54,#a9743f);box-shadow:0 8px 0 rgba(0,0,0,.35)}
-.note.q{height:78px;padding:6px 20px 4px;transform:rotate(-.4deg);box-shadow:0 5px 0 rgba(0,0,0,.28);margin-right:0}
-.note.q::before{top:-8px;width:20px;height:20px;margin-left:-10px}
-.qtop{font-size:20px;letter-spacing:3px}
-.timer{font-size:30px;line-height:1.1}
-.title{font-size:31px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.signs{margin-top:14px;height:170px;gap:22px}
-.opt .post{display:none}
-.opt{min-width:0}
-.board{border:0;border-radius:3px;padding:10px 16px;box-shadow:0 7px 0 rgba(0,0,0,.28);background:linear-gradient(135deg,#9fe3f5,#82d4ec)}
-.opt.b .board{background:linear-gradient(135deg,#ffc79a,#ffb07a)}
-.opt.a .board{transform:rotate(-1deg)}.opt.b .board{transform:rotate(.9deg)}
-.tape{top:-12px;width:90px;height:24px;margin-left:-45px;background:rgba(255,255,255,.5)}
-.letter{right:12px;top:-2px;font-size:84px}
-.name{font-size:27px;height:34px;width:68%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-.fx{font-size:18px;height:44px;margin-top:8px;width:100%;line-height:1.15}
-.wico{top:54px;right:14px}
-.wico .ic{width:60px;height:60px}
-.tally{left:16px;right:16px;bottom:8px;padding-top:2px}
-.tally .cnt{font-size:46px}.tally .unit{font-size:20px}
-.opt.win .board::after{font-size:30px;bottom:12px;right:10px;border-width:4px}
-.status{margin-top:8px;font-size:25px;font-weight:900;color:#fff7d6;text-shadow:0 2px 0 rgba(0,0,0,.55);height:30px;line-height:30px}
-
-/* Mitmach-Feld / Challenge / Rush: ein Feld */
-.help,.act,.daily,.bonus{top:1292px;height:88px}
-.help .stamp{top:11px;height:56px;font-size:19px;width:176px}
-.slides{left:200px;top:4px;height:76px}
-.slide .tx span{font-size:27px;-webkit-line-clamp:1}
-.slide .tx small{font-size:21px}
-.slide .ic{width:50px;height:50px}
-.help .dots{bottom:6px}
-.daily .stamp{height:44px;top:8px;font-size:19px;width:176px}
-.dbar{left:206px;top:8px;height:42px}.dbar span{font-size:25px}
-.dnote{left:206px;bottom:5px;font-size:19px}
-.bonus{font-size:27px}.bonus b{font-size:28px}
-.atag{top:8px;height:40px;width:170px;font-size:19px}
-.atit{left:196px;top:4px;height:44px;line-height:44px;font-size:31px;right:140px}
-.atime{top:4px;height:44px;line-height:44px;font-size:36px;width:120px}
-.abar{bottom:7px;height:30px}.abar span{font-size:22px}
+/* Aktionsleiste (Challenge / Like-Rush) */
 .act.rush{border-color:#ff8a1f;box-shadow:0 0 0 4px rgba(255,138,31,.2)}
 .act.rush .atag{background:#ffb23d}.act.rush .abar i{background:linear-gradient(90deg,#d9560f,#ffd23c)}
 .act.rush.ok{border-color:var(--mint)}.act.rush.fail{border-color:var(--red)}
 .act.rush.ok .atag{background:var(--mint)}.act.rush.fail .atag{background:var(--red);color:#fff}
 .act.rush.ok .abar i{background:linear-gradient(90deg,#1e9a63,var(--mint))}.act.rush.fail .abar i{background:linear-gradient(90deg,#a82a1f,var(--red))}
-
-/* Max */
-.stage{top:1384px;height:300px}
-.max{height:290px;left:30px}
-.mama{height:280px}
-.bubble{left:300px;right:40px;top:6px;min-height:134px;font-size:32px;padding:10px 20px 12px}
-.bubble::before{top:44px}
-.bubble.mamab{right:230px}
-.bubble .who{font-size:19px}
-.voters{left:300px;right:20px;top:176px;font-size:22px}
-.voters div{padding:1px 10px;margin:2px 0}
-.stage::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:12px;background:#1b2a33;z-index:-1}
-
-/* unten: Hinweisleiste, Dank-Streifen, Likes */
-footer{left:36px;right:36px;top:1692px;height:40px;font-size:23px;border-radius:20px}
-.dankbox{position:absolute;left:36px;right:36px;top:1742px;height:96px;border-radius:18px;border:4px solid #ff8a1f;background:#0b1118;padding:6px 18px 6px;overflow:hidden}
-.dtitle{font-family:var(--head);font-weight:900;font-size:24px;letter-spacing:2px;color:#ff9a3d;white-space:nowrap}
-.dbody{position:absolute;left:18px;right:18px;top:38px;bottom:6px}
-.fan{display:flex;align-items:center;gap:12px;height:100%;overflow:hidden}
-.fan .lbl{margin:0;font-size:17px;letter-spacing:2px;color:#8fa6b4;flex:none}
-#donors{display:flex;gap:10px;min-width:0;overflow:hidden;flex:1}
-.fchip{flex:0 1 auto;min-width:0;max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--head);font-weight:800;font-size:22px;background:#1a2630;border-radius:18px;padding:2px 14px;color:#fff}
-.fchip b{color:var(--mint);margin-left:6px}
-.fchip.gold{color:var(--amber)}.fchip.dim{max-width:none;color:#8fa6b4;background:transparent;padding-left:0}.fchip.honor{color:var(--amber)}
-.dankbox .thx{inset:0;border-radius:10px;font-size:30px}
-.banner{left:36px;right:36px;top:1848px;height:58px;border-radius:29px;border:4px solid #e0442e;background:#0b1118;font-size:27px;letter-spacing:0}
-.banner .fill{background:linear-gradient(90deg,#e0442e,#ff8a1f)}
+.atag{top:10px;height:40px;width:170px;font-size:19px}
+.atit{left:196px;height:44px;line-height:44px;font-size:31px;right:140px}
+.atime{top:6px;height:44px;line-height:44px;font-size:36px;width:120px}
+.abar span{font-size:22px}
 .pop .pbd{height:1180px}
+.bonus{font-size:27px}.bonus b{font-size:28px}
+.dot{width:14px;height:14px}
+.goal .gtitle b.two{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.05}
+.pop.on.small .pcard{height:112px}
+.pop.on.small .ptag{margin-bottom:2px}
