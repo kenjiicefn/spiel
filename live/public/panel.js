@@ -2,7 +2,7 @@
 // Steuer-Panel: spricht nur mit /api/panel/... (der Server erlaubt das nur vom eigenen Rechner)
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = n => Math.round(n).toLocaleString('de-DE') + ' €';
+const fmt = n => Math.round(n).toLocaleString('de-DE') + ' Spiel-€';
 let P = null, editId = null, chosenIcon = 'stern', goalsKey = '', msgT = null;
 
 function msg(text, ok) { const m = $('msg'); m.textContent = text; m.className = 'msg on ' + (ok ? 'ok' : 'err'); clearTimeout(msgT); msgT = setTimeout(() => m.className = 'msg', 2600); }
@@ -30,7 +30,7 @@ function render() {
   const phases = { pause: 'Pause', announce: 'Ansage', vote: 'Abstimmung', result: 'Ergebnis', gameover: 'Game Over' };
   $('state').innerHTML = kv('Kontostand', fmt(s.konto)) + kv('Rauswurf', s.rauswurf + ' %') + kv('Ziel', esc(s.goal.name) + ' (' + fmt(s.goal.cost) + ')') + kv('Phase', (phases[s.phase] || s.phase) + ' · ' + left + ' s')
     + kv('Zuschauer', s.viewers) + kv('Likes', s.likes) + kv('Runde / Rekord', s.round + ' · ' + fmt(s.record)) + kv('Tagesform', esc(P.moodLabel || '–'))
-    + kv('Doppel-Minute', s.event ? 'läuft noch ' + Math.max(0, Math.ceil((s.event.endsAt - Date.now()) / 1000)) + ' s' : 'aus') + kv('Verbindung', s.conn === 'live' ? 'TikTok live' : s.conn === 'sim' ? 'Test' : 'wartet')
+    + kv('Bonus-Minute', s.event ? 'läuft noch ' + Math.max(0, Math.ceil((s.event.endsAt - Date.now()) / 1000)) + ' s' : 'aus') + kv('Verbindung', s.conn === 'live' ? 'TikTok live' : s.conn === 'sim' ? 'Test' : 'wartet')
     + kv('Event', s.zevent ? esc(s.zevent.title) : '–') + kv('Challenge', s.challenge ? esc(s.challenge.title) + (s.challenge.state === 'run' ? ' (' + s.challenge.progress + '/' + s.challenge.target + ')' : '') : '–') + kv('Mini-Spiel', s.mini ? esc(s.mini.title) + (s.mini.paused ? ' (pausiert)' : '') : '–') + kv('Modus', s.fxCfg.calm ? 'ruhig' : 'normal');
   $('goalinfo').textContent = 'Reihenfolge = Reihenfolge der Wunschliste. „Ziel“ wählt, was Max als Nächstes kauft.';
   // Ziele
@@ -49,11 +49,19 @@ function render() {
   document.querySelectorAll('#help button').forEach(b => b.classList.toggle('on', String(P.settings.helpPanel) === b.dataset.val));
   $('bhold').hidden = !!s.holdDecisions; $('bunhold').hidden = !s.holdDecisions;
   const segOn = (id, v) => document.querySelectorAll('#' + id + ' button').forEach(b => b.classList.toggle('on', String(v) === b.dataset.val));
-  segOn('calm', P.settings.calm); segOn('evon', P.settings.eventsOn); segOn('chon', P.settings.challengesOn); segOn('mion', P.settings.miniOn); segOn('gfon', P.settings.giftFxOn);
+  segOn('calm', P.settings.calm); segOn('evon', P.settings.eventsOn); segOn('chon', P.settings.challengesOn); segOn('mion', P.settings.miniOn); segOn('gfon', P.settings.dankFxOn); segOn('safe', P.settings.safeMode); segOn('dmon', P.settings.dankMeldungen); segOn('dgon', P.settings.dankGeld); segOn('dyon', P.settings.dailyOn); segOn('auon', P.settings.audienceOn);
+  renderRules();
   fillSel('selev', P.lists.events); fillSel('selch', P.lists.challenges); fillSel('selmi', P.lists.minis);
   document.querySelectorAll('#moods button').forEach(b => b.classList.toggle('on', b.dataset.v === P.mood));
 }
 
+// Regel-Check: gruen/rot je Pruefung, darunter die ersten Treffer
+function renderRules() {
+  const R = P.rules; if (!R) return;
+  $('rulesum').innerHTML = `<b class="${R.ok ? 'okc' : 'errc'}">${R.ok ? 'Alles grün' : 'ROT: bitte beheben'}</b> · Sicherer Modus ${R.safeMode ? '<b class="okc">AN</b>' : '<b class="errc">AUS</b>'} · ${R.stats.active || 0} aktive / ${R.stats.off || 0} deaktivierte Sprachzeilen`;
+  $('rulelist').innerHTML = R.checks.map(c => `<li class="${c.ok ? 'ok' : 'bad'}"><span class="dot"></span>${esc(c.label)}</li>`).join('')
+    + R.findings.map(f => `<li class="bad sub">${esc(f.where)}: „${esc(f.text)}“ → ${esc(f.match)}</li>`).join('');
+}
 // Auswahllisten (Events, Challenges, Mini-Spiele): nur neu aufbauen, wenn sich die Liste aendert
 const selKeys = {};
 function fillSel(id, list) {
@@ -63,7 +71,7 @@ function fillSel(id, list) {
   if (cur) el.value = cur;
 }
 // einmalig aufgebaute Teile
-const VAL_LABELS = { euroPerDiamond: 'Euro je Diamant', roseDiamonds: 'Rose = Diamanten', followEuro: 'Folgen (€)', shareEuro: 'Teilen (€)', likeEuro: 'Like-Geld (€)', likePer: '… je so viele Likes', likeEventEvery: 'Likes-Event alle', likeEventBonus: 'Likes-Event Bonus (€)' };
+const VAL_LABELS = { followEuro: 'Folgen (Spiel-€)', shareEuro: 'Teilen (Spiel-€)', likeEuro: 'Like (Spiel-€)', likePer: '… je so viele Likes', likeEventEvery: 'Like-Meilenstein alle', likeEventBonus: 'Meilenstein-Bonus (Spiel-€)', dankBonus: 'Dank-Bonus (Spiel-€)' };
 let built = false;
 function build() {
   if (built || !P) return; built = true;

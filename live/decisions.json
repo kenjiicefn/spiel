@@ -133,7 +133,8 @@
    "loss": 10,
    "rauswurf": -6,
    "chance": 80
-  }
+  },
+  "off": true
  },
  {
   "title": "Karl, die Zimmerpflanze, ist krank.",
@@ -167,7 +168,8 @@
    "loss": 0,
    "rauswurf": -8,
    "chance": 100
-  }
+  },
+  "off": true
  },
  {
   "title": "Mama will die Miete früher haben.",
@@ -252,7 +254,8 @@
    "loss": 0,
    "rauswurf": -10,
    "chance": 100
-  }
+  },
+  "off": true
  },
  {
   "title": "Ein Fremder will Max' Fahrrad kaufen.",
@@ -371,7 +374,8 @@
    "loss": 0,
    "rauswurf": 3,
    "chance": 100
-  }
+  },
+  "off": true
  },
  {
   "title": "Mama will Max zum Familienessen mitnehmen.",
@@ -541,7 +545,8 @@
    "loss": 0,
    "rauswurf": 3,
    "chance": 100
-  }
+  },
+  "off": true
  },
  {
   "title": "Max darf eine Woche im Ferienhaus eines Fans wohnen.",
@@ -575,7 +580,8 @@
    "loss": 0,
    "rauswurf": 0,
    "chance": 100
-  }
+  },
+  "off": true
  },
  {
   "title": "Die Heizung in der Wohnung fällt aus.",
@@ -694,7 +700,8 @@
    "loss": 0,
    "rauswurf": 3,
    "chance": 100
-  }
+  },
+  "off": true
  },
  {
   "title": "Max kann auf eine Gaming-Messe fahren.",

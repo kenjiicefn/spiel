@@ -36,3 +36,10 @@ label{display:block;font-size:13px;color:var(--dim);flex:1}
 .vals label{display:flex;flex-direction:column;gap:3px}
 .vals button{margin-top:4px;min-height:34px;padding:2px 8px}
 .vals .cell{display:flex;gap:6px;align-items:flex-end}
+
+.rules{list-style:none;margin:6px 0;padding:0}
+.rules li{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;border-bottom:1px solid #1f3140}
+.rules li .dot{width:14px;height:14px;border-radius:50%;flex:none;background:#47e089;box-shadow:0 0 8px #47e089}
+.rules li.bad .dot{background:#ff4d3d;box-shadow:0 0 8px #ff4d3d}
+.rules li.sub{font-size:12px;color:#ff9d90;padding-left:22px}.rules li.sub .dot{display:none}
+.okc{color:#47e089}.errc{color:#ff4d3d}

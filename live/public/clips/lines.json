@@ -10,7 +10,9 @@
    "file": "max_start_1.mp3",
    "text": "Willkommen im Live! Ich bin Max, ich bin pleite, und ihr seid mein Gehalt.",
    "voice": "max",
-   "dur": 4.6
+   "dur": 4.6,
+   "off": true,
+   "offWhy": "Gehalt"
   },
   {
    "file": "max_start_2.mp3",
@@ -36,13 +38,17 @@
    "file": "max_idle_2.mp3",
    "text": "Jedes Geschenk ist Spielgeld. Das geht nicht in die Story, aber hier ist es Gold wert.",
    "voice": "max",
-   "dur": 4.69
+   "dur": 4.69,
+   "off": true,
+   "offWhy": "Sperrliste: Geschenk"
   },
   {
    "file": "max_idle_3.mp3",
    "text": "Wer folgt, bringt mir einen Euro aufs Live-Konto. Das ist mein Gehalt.",
    "voice": "max",
-   "dur": 3.73
+   "dur": 3.73,
+   "off": true,
+   "offWhy": "Gehalt/Prozent-Anzeige entfällt"
   },
   {
    "file": "max_idle_4.mp3",
@@ -84,7 +90,9 @@
    "file": "max_idle_10.mp3",
    "text": "Tippt Likes! Bei tausend Likes gibt es ein Glücks-Event.",
    "voice": "max",
-   "dur": 2.99
+   "dur": 2.99,
+   "off": true,
+   "offWhy": "Sperrliste: Glücks-Event"
   },
   {
    "file": "max_idle_11.mp3",
@@ -96,7 +104,9 @@
    "file": "max_idle_12.mp3",
    "text": "Der beste Berater steht oben bei den Top-Spendern.",
    "voice": "max",
-   "dur": 2.37
+   "dur": 2.37,
+   "off": true,
+   "offWhy": "Sperrliste: Spende"
   },
   {
    "file": "max_idle_13.mp3",
@@ -150,7 +160,9 @@
    "file": "max_idle_21.mp3",
    "text": "Jede Entscheidung hat Chancen und Risiken. Schaut auf die Prozente.",
    "voice": "max",
-   "dur": 3.46
+   "dur": 3.46,
+   "off": true,
+   "offWhy": "Gehalt/Prozent-Anzeige entfällt"
   },
   {
    "file": "max_idle_22.mp3",
@@ -244,7 +256,9 @@
    "file": "max_follow_0.mp3",
    "text": "Danke fürs Folgen! Ein Euro für mich.",
    "voice": "max",
-   "dur": 2.18
+   "dur": 2.18,
+   "off": true,
+   "offWhy": "Euro-Betrag/Gehalt klingt nach echter Zahlung"
   },
   {
    "file": "max_follow_1.mp3",
@@ -262,7 +276,9 @@
    "file": "max_follow_3.mp3",
    "text": "Folgen! Ich liebe es. Ein Euro mehr.",
    "voice": "max",
-   "dur": 2.89
+   "dur": 2.89,
+   "off": true,
+   "offWhy": "Euro-Betrag/Gehalt klingt nach echter Zahlung"
   },
   {
    "file": "max_follow_4.mp3",
@@ -280,13 +296,17 @@
    "file": "max_follow_n0.mp3",
    "text": "Noch ein Euro! So komme ich der Miete näher.",
    "voice": "max",
-   "dur": 2.36
+   "dur": 2.36,
+   "off": true,
+   "offWhy": "Euro-Betrag/Gehalt klingt nach echter Zahlung"
   },
   {
    "file": "max_follow_n1.mp3",
    "text": "Ein neuer Follower! Das ist mein Gehalt.",
    "voice": "max",
-   "dur": 2.36
+   "dur": 2.36,
+   "off": true,
+   "offWhy": "Euro-Betrag/Gehalt klingt nach echter Zahlung"
   },
   {
    "file": "max_follow_n2.mp3",
@@ -310,7 +330,9 @@
    "file": "max_follow_n5.mp3",
    "text": "Ein Euro mehr! Ich bin fast reich.",
    "voice": "max",
-   "dur": 2.34
+   "dur": 2.34,
+   "off": true,
+   "offWhy": "Euro-Betrag/Gehalt klingt nach echter Zahlung"
   }
  ],
  "rose": [
@@ -318,13 +340,17 @@
    "file": "max_rose_0.mp3",
    "text": "Danke für die Rose! Hundert Euro Spielgeld.",
    "voice": "max",
-   "dur": 2.78
+   "dur": 2.78,
+   "off": true,
+   "offWhy": "Dank mit Versprechen/Wert: Euro"
   },
   {
    "file": "max_rose_1.mp3",
    "text": "Eine Rose! Wie romantisch. Und wie teuer.",
    "voice": "max",
-   "dur": 3.1
+   "dur": 3.1,
+   "off": true,
+   "offWhy": "Dank mit Versprechen/Wert: teuer"
   },
   {
    "file": "max_rose_2.mp3",
@@ -348,7 +374,9 @@
    "file": "max_rose_n0.mp3",
    "text": "Eine Rose! Hundert Euro Spielgeld! Danke!",
    "voice": "max",
-   "dur": 3.3
+   "dur": 3.3,
+   "off": true,
+   "offWhy": "Dank mit Versprechen/Wert: Euro"
   },
   {
    "file": "max_rose_n1.mp3",
@@ -372,13 +400,17 @@
    "file": "max_rose_n4.mp3",
    "text": "Rose! Das riecht nach Gehaltserhöhung.",
    "voice": "max",
-   "dur": 2.48
+   "dur": 2.48,
+   "off": true,
+   "offWhy": "Dank mit Versprechen/Wert: Gehalt"
   },
   {
    "file": "max_rose_n5.mp3",
    "text": "Danke für die Rose! Hundert Euro mehr auf dem Konto.",
    "voice": "max",
-   "dur": 3.03
+   "dur": 3.03,
+   "off": true,
+   "offWhy": "Dank mit Versprechen/Wert: Euro"
   }
  ],
  "gift_small": [
@@ -398,7 +430,9 @@
    "file": "max_gift_small_2.mp3",
    "text": "Wow, danke! Das hilft mir wirklich.",
    "voice": "max",
-   "dur": 2.61
+   "dur": 2.61,
+   "off": true,
+   "offWhy": "Dank mit Versprechen/Wert: hilft"
   },
   {
    "file": "max_gift_small_3.mp3",
@@ -458,37 +492,49 @@
    "file": "max_topdonor_new_0.mp3",
    "text": "Neuer Top-Spender! Du führst jetzt die Liste an!",
    "voice": "max",
-   "dur": 2.81
+   "dur": 2.81,
+   "off": true,
+   "offWhy": "Sperrliste: Spende"
   },
   {
    "file": "max_topdonor_new_1.mp3",
    "text": "Ganz oben auf der Liste! Respekt!",
    "voice": "max",
-   "dur": 2.33
+   "dur": 2.33,
+   "off": true,
+   "offWhy": "Rangliste nach Geschenken (Anreiz)"
   },
   {
    "file": "max_topdonor_new_2.mp3",
    "text": "Ich verbeuge mich vor meinem Top-Spender.",
    "voice": "max",
-   "dur": 1.81
+   "dur": 1.81,
+   "off": true,
+   "offWhy": "Sperrliste: Spende"
   },
   {
    "file": "max_topdonor_new_n10.mp3",
    "text": "Ein neuer Spitzenreiter! Der Thron hat einen neuen Besitzer.",
    "voice": "max",
-   "dur": 3.76
+   "dur": 3.76,
+   "off": true,
+   "offWhy": "Rangliste nach Geschenken (Anreiz)"
   },
   {
    "file": "max_topdonor_new_n11.mp3",
    "text": "Überholt! Du bist jetzt mein größter Fan.",
    "voice": "max",
-   "dur": 2.76
+   "dur": 2.76,
+   "off": true,
+   "offWhy": "Rangliste nach Geschenken (Anreiz)"
   },
   {
    "file": "max_topdonor_new_n12.mp3",
    "text": "Da hat jemand den Spitzenplatz geklaut. Glückwunsch!",
    "voice": "max",
-   "dur": 2.86
+   "dur": 2.86,
+   "off": true,
+   "offWhy": "Rangliste nach Geschenken (Anreiz)"
   }
  ],
  "share": [
@@ -508,7 +554,7 @@
    "file": "max_share_2.mp3",
    "text": "Danke fürs Teilen, du bist der Beste.",
    "voice": "max",
-   "dur": 2.0
+   "dur": 2
   }
  ],
  "like_milestone": [
@@ -516,13 +562,17 @@
    "file": "max_like_milestone_0.mp3",
    "text": "Tausend Likes! Das Glücks-Event startet!",
    "voice": "max",
-   "dur": 2.54
+   "dur": 2.54,
+   "off": true,
+   "offWhy": "Sperrliste: Glücks-Event"
   },
   {
    "file": "max_like_milestone_1.mp3",
    "text": "Glücks-Event! Alles kann jetzt passieren.",
    "voice": "max",
-   "dur": 2.21
+   "dur": 2.21,
+   "off": true,
+   "offWhy": "Sperrliste: Glücks-Event"
   },
   {
    "file": "max_like_milestone_2.mp3",
@@ -740,7 +790,9 @@
    "file": "max_rauswurf_high_2.mp3",
    "text": "Ich brauche dringend Hilfe, sonst fliege ich raus.",
    "voice": "max",
-   "dur": 2.4
+   "dur": 2.4,
+   "off": true,
+   "offWhy": "\"Ich brauche dringend Hilfe\" wirkt wie Bitte"
   },
   {
    "file": "mama_rauswurf_high_0.mp3",
@@ -996,7 +1048,9 @@
    "file": "max_dq8_n0.mp3",
    "text": "Ein Gewinnspiel auf TikTok! A: eins ohne echten Preis. B: ein echtes mit Sponsor.",
    "voice": "max",
-   "dur": 5.99
+   "dur": 5.99,
+   "off": true,
+   "offWhy": "Sperrliste: Gewinnspiel"
   }
  ],
  "dq9": [
@@ -1012,7 +1066,9 @@
    "file": "max_dq10_n0.mp3",
    "text": "Ein Spender will mir ein neues Handy schenken. A: annehmen. B: ablehnen und sparen.",
    "voice": "max",
-   "dur": 5.42
+   "dur": 5.42,
+   "off": true,
+   "offWhy": "Sperrliste: Spende"
   }
  ],
  "dq11": [
@@ -1060,7 +1116,7 @@
    "file": "max_dr2B_n0.mp3",
    "text": "Achtzig Euro? Mutig. Dieter wird weinen.",
    "voice": "max",
-   "dur": 3.0
+   "dur": 3
   }
  ],
  "dr3A": [
@@ -1148,7 +1204,9 @@
    "file": "max_dr8A_n0.mp3",
    "text": "Gewinnspiel ohne Preis. Das riecht nach Ärger.",
    "voice": "max",
-   "dur": 2.7
+   "dur": 2.7,
+   "off": true,
+   "offWhy": "Sperrliste: Gewinnspiel"
   }
  ],
  "dr8B": [
@@ -1156,7 +1214,9 @@
    "file": "max_dr8B_n0.mp3",
    "text": "Echtes Gewinnspiel. Fair und mit Sponsor.",
    "voice": "max",
-   "dur": 2.55
+   "dur": 2.55,
+   "off": true,
+   "offWhy": "Sperrliste: Gewinnspiel"
   }
  ],
  "dr9A": [
@@ -1180,7 +1240,9 @@
    "file": "max_dr10A_n0.mp3",
    "text": "Handy angenommen! Danke, Unbekannter.",
    "voice": "max",
-   "dur": 2.2
+   "dur": 2.2,
+   "off": true,
+   "offWhy": "Entscheidung 10 deaktiviert"
   }
  ],
  "dr10B": [
@@ -1188,7 +1250,9 @@
    "file": "max_dr10B_n0.mp3",
    "text": "Abgelehnt. Ich spare selbst, wie ein Profi.",
    "voice": "max",
-   "dur": 2.7
+   "dur": 2.7,
+   "off": true,
+   "offWhy": "Entscheidung 10 deaktiviert"
   }
  ],
  "dr11A": [
@@ -1348,19 +1412,25 @@
    "file": "mama_mama_gift_n0.mp3",
    "text": "Wer schenkt denn so viel? Bedank dich gefälligst!",
    "voice": "mama",
-   "dur": 2.95
+   "dur": 2.95,
+   "off": true,
+   "offWhy": "Sperrliste: schenk"
   },
   {
    "file": "mama_mama_gift_n1.mp3",
    "text": "Das ist aber nett von dir! Max, sag Danke!",
    "voice": "mama",
-   "dur": 3.36
+   "dur": 3.36,
+   "off": true,
+   "offWhy": "Reaktion auf Geschenke mit Wertvergleich"
   },
   {
    "file": "mama_mama_gift_n2.mp3",
    "text": "Ein Geschenk? Für meinen Max? Bleib bitte lange.",
    "voice": "mama",
-   "dur": 3.76
+   "dur": 3.76,
+   "off": true,
+   "offWhy": "Sperrliste: Geschenk"
   }
  ],
  "dq13": [
@@ -1384,7 +1454,9 @@
    "file": "max_dq15_n0.mp3",
    "text": "Ein Rubbellos im Briefkasten! A: rubbeln. B: an Mama verschenken.",
    "voice": "max",
-   "dur": 5.25
+   "dur": 5.25,
+   "off": true,
+   "offWhy": "Sperrliste: schenk"
   }
  ],
  "dq16": [
@@ -1440,7 +1512,9 @@
    "file": "max_dq22_n0.mp3",
    "text": "Ein Fan schenkt mir einen Pizza-Gutschein. A: einlösen. B: verkaufen.",
    "voice": "max",
-   "dur": 4.83
+   "dur": 4.83,
+   "off": true,
+   "offWhy": "Sperrliste: schenk"
   }
  ],
  "dq23": [
@@ -1520,7 +1594,9 @@
    "file": "max_dq32_n0.mp3",
    "text": "Opa schenkt mir ein altes Radio. A: behalten. B: verkaufen.",
    "voice": "max",
-   "dur": 4.37
+   "dur": 4.37,
+   "off": true,
+   "offWhy": "Sperrliste: schenk"
   }
  ],
  "dq33": [
@@ -1536,7 +1612,9 @@
    "file": "max_dq34_n0.mp3",
    "text": "Ein Radiosender sucht Anrufer. A: mitmachen. B: lieber nicht.",
    "voice": "max",
-   "dur": 4.46
+   "dur": 4.46,
+   "off": true,
+   "offWhy": "Entscheidung 34 deaktiviert"
   }
  ],
  "dq35": [
@@ -1592,7 +1670,9 @@
    "file": "max_dq41_n0.mp3",
    "text": "Ein Fan zahlt für ein Foto. A: Foto machen. B: ablehnen.",
    "voice": "max",
-   "dur": 4.3
+   "dur": 4.3,
+   "off": true,
+   "offWhy": "Entscheidung 41 deaktiviert"
   }
  ],
  "dq42": [
@@ -1640,7 +1720,9 @@
    "file": "max_dr15A_n0.mp3",
    "text": "Ich rubble! Bitte, bitte, bitte.",
    "voice": "max",
-   "dur": 2.5
+   "dur": 2.5,
+   "off": true,
+   "offWhy": "Entscheidung 15 deaktiviert"
   }
  ],
  "dr15B": [
@@ -1648,7 +1730,9 @@
    "file": "max_dr15B_n0.mp3",
    "text": "Mama bekommt das Los. Sie wird misstrauisch.",
    "voice": "max",
-   "dur": 2.59
+   "dur": 2.59,
+   "off": true,
+   "offWhy": "Entscheidung 15 deaktiviert"
   }
  ],
  "dr16A": [
@@ -1752,7 +1836,9 @@
    "file": "max_dr22A_n0.mp3",
    "text": "Pizza! Das wird ein Fest.",
    "voice": "max",
-   "dur": 1.94
+   "dur": 1.94,
+   "off": true,
+   "offWhy": "Entscheidung 22 deaktiviert"
   }
  ],
  "dr22B": [
@@ -1760,7 +1846,9 @@
    "file": "max_dr22B_n0.mp3",
    "text": "Gutschein verkauft. Keine Pizza heute.",
    "voice": "max",
-   "dur": 2.35
+   "dur": 2.35,
+   "off": true,
+   "offWhy": "Entscheidung 22 deaktiviert"
   }
  ],
  "dr23A": [
@@ -1912,7 +2000,9 @@
    "file": "max_dr32A_n0.mp3",
    "text": "Radio behalten. Opa wäre stolz.",
    "voice": "max",
-   "dur": 2.38
+   "dur": 2.38,
+   "off": true,
+   "offWhy": "Entscheidung 32 deaktiviert"
   }
  ],
  "dr32B": [
@@ -1920,7 +2010,9 @@
    "file": "max_dr32B_n0.mp3",
    "text": "Radio verkauft. Opa nicht so sehr.",
    "voice": "max",
-   "dur": 2.37
+   "dur": 2.37,
+   "off": true,
+   "offWhy": "Entscheidung 32 deaktiviert"
   }
  ],
  "dr33A": [
@@ -1944,7 +2036,9 @@
    "file": "max_dr34A_n0.mp3",
    "text": "Ich rufe an! Hoffentlich nicht besetzt.",
    "voice": "max",
-   "dur": 2.28
+   "dur": 2.28,
+   "off": true,
+   "offWhy": "Entscheidung 34 deaktiviert"
   }
  ],
  "dr34B": [
@@ -1952,7 +2046,9 @@
    "file": "max_dr34B_n0.mp3",
    "text": "Ich lasse es. Radio ohne mich.",
    "voice": "max",
-   "dur": 2.14
+   "dur": 2.14,
+   "off": true,
+   "offWhy": "Entscheidung 34 deaktiviert"
   }
  ],
  "dr35A": [
@@ -2056,7 +2152,9 @@
    "file": "max_dr41A_n0.mp3",
    "text": "Foto! Bitte lächeln.",
    "voice": "max",
-   "dur": 1.58
+   "dur": 1.58,
+   "off": true,
+   "offWhy": "Entscheidung 41 deaktiviert"
   }
  ],
  "dr41B": [
@@ -2064,7 +2162,9 @@
    "file": "max_dr41B_n0.mp3",
    "text": "Kein Foto. Der Fan ist traurig.",
    "voice": "max",
-   "dur": 2.27
+   "dur": 2.27,
+   "off": true,
+   "offWhy": "Entscheidung 41 deaktiviert"
   }
  ],
  "dr42A": [
@@ -2260,13 +2360,17 @@
    "file": "max_regal_hint_n0.mp3",
    "text": "Schaut auf mein Regal! Da steht alles, was ihr mir gekauft habt.",
    "voice": "max",
-   "dur": 3.47
+   "dur": 3.47,
+   "off": true,
+   "offWhy": "suggeriert echte Käufe durch Zuschauer"
   },
   {
    "file": "max_regal_hint_n1.mp3",
    "text": "Das Regal gehört euch. Jedes Ding da habt ihr möglich gemacht.",
    "voice": "max",
-   "dur": 3.91
+   "dur": 3.91,
+   "off": true,
+   "offWhy": "suggeriert echte Käufe durch Zuschauer"
   },
   {
    "file": "max_regal_hint_n2.mp3",
@@ -2292,7 +2396,9 @@
    "file": "max_cta_like_n2.mp3",
    "text": "Likes, Likes, Likes! Ich brauche jeden einzelnen.",
    "voice": "max",
-   "dur": 3.42
+   "dur": 3.42,
+   "off": true,
+   "offWhy": "drängend"
   },
   {
    "file": "max_cta_like_n3.mp3",
@@ -2336,7 +2442,9 @@
    "file": "max_cta_follow_n2.mp3",
    "text": "Ein Follower ist ein Freund. Ein Freund hilft beim Reichwerden.",
    "voice": "max",
-   "dur": 3.53
+   "dur": 3.53,
+   "off": true,
+   "offWhy": "Geld-Anspielung"
   },
   {
    "file": "max_cta_follow_n3.mp3",
@@ -2368,7 +2476,9 @@
    "file": "max_cta_share_n0.mp3",
    "text": "Teilt den Live mit einem Freund. Das bringt mir richtig viel.",
    "voice": "max",
-   "dur": 3.28
+   "dur": 3.28,
+   "off": true,
+   "offWhy": "Geld-Anspielung"
   },
   {
    "file": "max_cta_share_n1.mp3",
@@ -2380,7 +2490,9 @@
    "file": "max_cta_share_n2.mp3",
    "text": "Teilen hilft doppelt: Ich bekomme Geld und neue Zuschauer.",
    "voice": "max",
-   "dur": 3.66
+   "dur": 3.66,
+   "off": true,
+   "offWhy": "Geld-Anspielung"
   },
   {
    "file": "max_cta_share_n3.mp3",
@@ -2400,43 +2512,57 @@
    "file": "max_cta_gift_n0.mp3",
    "text": "Ihr müsst nicht liken oder folgen. Ein Geschenk allein reicht schon.",
    "voice": "max",
-   "dur": 3.45
+   "dur": 3.45,
+   "off": true,
+   "offWhy": "Sperrliste: Geschenk"
   },
   {
    "file": "max_cta_gift_n1.mp3",
    "text": "Jedes Geschenk landet als Geld auf meinem Konto.",
    "voice": "max",
-   "dur": 2.62
+   "dur": 2.62,
+   "off": true,
+   "offWhy": "Sperrliste: Geschenk"
   },
   {
    "file": "max_cta_gift_n2.mp3",
    "text": "Eine Rose ist ein kleiner Schritt zum nächsten Ziel.",
    "voice": "max",
-   "dur": 2.77
+   "dur": 2.77,
+   "off": true,
+   "offWhy": "Sperrliste: Rose"
   },
   {
    "file": "max_cta_gift_n3.mp3",
    "text": "Du willst helfen? Schick ein Geschenk, mehr brauchst du nicht.",
    "voice": "max",
-   "dur": 3.06
+   "dur": 3.06,
+   "off": true,
+   "offWhy": "Sperrliste: Geschenk"
   },
   {
    "file": "max_cta_gift_n4.mp3",
    "text": "Geschenke machen mich sprachlos. Na gut, fast.",
    "voice": "max",
-   "dur": 3.39
+   "dur": 3.39,
+   "off": true,
+   "offWhy": "Sperrliste: Geschenk"
   },
   {
    "file": "max_cta_gift_n5.mp3",
    "text": "Auch ein kleines Geschenk bringt mich weiter. Jeder Euro zählt.",
    "voice": "max",
-   "dur": 3.44
+   "dur": 3.44,
+   "off": true,
+   "offWhy": "Sperrliste: Geschenk"
   },
   {
    "file": "max_cta_gift_n6.mp3",
    "text": "Kein Like, kein Folgen, nur ein Geschenk? Geht auch. Danke!",
    "voice": "max",
-   "dur": 4.6
+   "dur": 4.6,
+   "off": true,
+   "offWhy": "Sperrliste: Geschenk"
   }
  ],
  "cta_vote": [
@@ -2620,7 +2746,9 @@
    "file": "max_mood_hungrig_n2.mp3",
    "text": "Wer schickt mir eine Rose für eine Pizza? Ich frage nur so.",
    "voice": "max",
-   "dur": 3.11
+   "dur": 3.11,
+   "off": true,
+   "offWhy": "Sperrliste: Rose"
   },
   {
    "file": "max_mood_hungrig_n3.mp3",
@@ -2646,7 +2774,7 @@
    "file": "max_mood_nervoes_n1.mp3",
    "text": "Mein Herz klopft. Eine falsche Entscheidung, und der Koffer steht draußen.",
    "voice": "max",
-   "dur": 4.0
+   "dur": 4
   },
   {
    "file": "max_mood_nervoes_n2.mp3",
@@ -2744,7 +2872,7 @@
    "file": "max_wish_start_n0.mp3",
    "text": "Wunschliste! Was soll ich als Nächstes kaufen? A oder B?",
    "voice": "max",
-   "dur": 4.0
+   "dur": 4
   },
   {
    "file": "max_wish_start_n1.mp3",

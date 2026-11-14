@@ -11,6 +11,15 @@
 <header><b>MAX LIVE · STEUERUNG</b><span id="ver"></span></header>
 <div id="msg" class="msg"></div>
 
+<details open><summary>Regel-Check (TikTok)</summary>
+  <div class="label">Sicherer Modus: sperrt Wörter der Sperrliste hart (Sätze, Texte, neue Ziele)</div>
+  <div class="btns seg" id="safe"><button data-set="safeMode" data-val="true">Sicherer Modus AN</button><button data-set="safeMode" data-val="false" class="warn">aus</button></div>
+  <div id="rulesum" class="hint"></div>
+  <ul id="rulelist" class="rules"></ul>
+  <div class="btns"><button data-a="rules.check">Jetzt neu prüfen</button></div>
+  <div class="hint">Der Check prüft alle Texte im Bild (Overlay, Sätze, Events, Ziele …) gegen die Sperrliste (rules.js) und ob Spielgeld- und KI-Hinweise vorhanden sind. Er ersetzt nicht die TikTok-Regeln selbst (siehe REGELN-TIKTOK.md).</div>
+</details>
+
 <details open><summary>Zustand (live)</summary>
   <div class="grid2" id="state"></div>
 </details>
@@ -47,14 +56,14 @@
     <button data-a="decision.start" class="good">Entscheidung jetzt starten</button>
     <button data-a="decision.skip">Entscheidung überspringen</button>
     <button data-a="decision.hold" data-v="1" id="bhold">Abstimmungen anhalten</button><button data-a="decision.hold" data-v="0" id="bunhold" hidden class="warn">Abstimmungen fortsetzen</button>
-    <button data-a="event.start">Doppel-Minute starten</button>
+    <button data-a="event.start">Bonus-Minute starten</button>
   </div>
   <div class="row"><label>Abstimmung (Sekunden) <input id="svoteSec" type="number" min="10" max="300" step="1"></label><button data-set="voteSec" data-in="svoteSec">Setzen</button></div>
   <div class="btns"><button data-a="round.new" data-confirm="Neue Runde starten? Konto und Ziele werden zurückgesetzt.">Neue Runde</button><button data-a="round.gameover" class="warn" data-confirm="Game Over auslösen?">Game Over auslösen</button></div>
 </details>
 
 <details open><summary>Events &amp; Mitmach-Spiele</summary>
-  <div class="label">Ruhiger Modus (nur Grundfunktionen: keine Events, Challenges, Mini-Spiele und Geschenk-Effekte)</div>
+  <div class="label">Ruhiger Modus (nur Grundfunktionen: keine Events, Challenges, Mini-Spiele und Dank-Effekte)</div>
   <div class="btns seg" id="calm"><button data-set="calm" data-val="true">ruhiger Modus an</button><button data-set="calm" data-val="false">aus</button></div>
   <div class="label">Zufalls-Events (alle paar Minuten ein Ereignis)</div>
   <div class="btns seg" id="evon"><button data-set="eventsOn" data-val="true">Events an</button><button data-set="eventsOn" data-val="false">aus</button></div>
@@ -68,9 +77,16 @@
   <div class="btns seg" id="mion"><button data-set="miniOn" data-val="true">Mini-Spiele an</button><button data-set="miniOn" data-val="false">aus</button></div>
   <div class="row"><label>Mini-Spiel starten <select id="selmi"></select></label><button class="good" id="bmi">Starten</button></div>
   <div class="btns"><button data-a="mini.stop">Mini-Spiel abbrechen</button></div>
-  <div class="label">Geschenk-Effekte (Konfetti, Münzregen, Wackeln als Dank)</div>
-  <div class="btns seg" id="gfon"><button data-set="giftFxOn" data-val="true">Effekte an</button><button data-set="giftFxOn" data-val="false">aus</button></div>
-  <div class="row"><label>Stärke (0,25 bis 3) <input id="val_giftFxScale" type="number" min="0.25" max="3" step="0.25"></label><button data-set="giftFxScale" data-in="val_giftFxScale">OK</button></div>
+  <div class="label">Dank-Effekte (Konfetti, Punkteregen als Dank; kein Aufruf, kein Wert im Bild)</div>
+  <div class="btns seg" id="gfon"><button data-set="dankFxOn" data-val="true">Effekte an</button><button data-set="dankFxOn" data-val="false">aus</button></div>
+  <div class="row"><label>Stärke (0,25 bis 3) <input id="val_dankFxScale" type="number" min="0.25" max="3" step="0.25"></label><button data-set="dankFxScale" data-in="val_dankFxScale">OK</button></div>
+  <div class="label">Dank-Meldungen im Bild und Max' Dank-Satz</div>
+  <div class="btns seg" id="dmon"><button data-set="dankMeldungen" data-val="true">Dank an</button><button data-set="dankMeldungen" data-val="false">ganz ignorieren</button></div>
+  <div class="label">Kleiner fester Spielgeld-Bonus als Dankeschön (nie mit Wert beworben)</div>
+  <div class="btns seg" id="dgon"><button data-set="dankGeld" data-val="true">Bonus an</button><button data-set="dankGeld" data-val="false">aus</button></div>
+  <div class="label">Tagesziel (Chat-Nachrichten) und Stammgast-Erkennung</div>
+  <div class="btns seg" id="dyon"><button data-set="dailyOn" data-val="true">Tagesziel an</button><button data-set="dailyOn" data-val="false">aus</button></div>
+  <div class="btns seg" id="auon"><button data-set="audienceOn" data-val="true">Neu/Stammgast an</button><button data-set="audienceOn" data-val="false">aus</button></div>
   <div class="hint">Texte und Wirkungen stehen in events.json, challenges.json und minigames.json. Bei einer Abstimmung bleiben Einblendungen klein, Mini-Spiele pausieren.</div>
 </details>
 
@@ -88,7 +104,7 @@
 </details>
 
 <details open><summary>Overlay</summary>
-  <div class="btns seg" id="help"><button data-set="helpPanel" data-val="true">„So hilfst du“ an</button><button data-set="helpPanel" data-val="false">aus</button></div>
+  <div class="btns seg" id="help"><button data-set="helpPanel" data-val="true">„So kannst du mitmachen“ an</button><button data-set="helpPanel" data-val="false">aus</button></div>
   <div class="hint">Dieses Fenster erscheint nie im Stream: Die OBS-Quelle (1080×1920) zeigt kein Steuer-Panel. Alle Änderungen werden gespeichert.</div>
 </details>
 <script src="panel.js"></script>

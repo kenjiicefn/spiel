@@ -1,12 +1,16 @@
 'use strict';
 // Spiellogik des Max-Live (reines Modul, ohne Netzwerk): Spielgeld, Rauswurf, Ziele, Entscheidungen A/B, Top-Spender.
 // Alles hier ist Spielgeld und geht NICHT in die Story der Serie.
+// v1.13: Keine Aufforderungen zu Geschenken. Ein Geschenk loest nur Dank (Animation, Satz) und einen kleinen festen Spielgeld-Bonus aus (config: giftsGiveMoney).
 const { EventEmitter } = require('events');
 const { Director } = require('./events');
+const { Audience } = require('./audience');
 const MILESTONES = [100, 1000, 10000, 100000, 1000000];
+const store = require('./store');
+const num = n => (Math.round(n * 100) / 100).toLocaleString('de-DE');
 
 class Game extends EventEmitter {
-  constructor(cfg, decisions, rng = Math.random, clock = Date.now) {
+  constructor(cfg, decisions, rng = Math.random, clock = Date.now, opts = {}) {
     super();
     this.clock = clock;
     this.cfg = cfg;
@@ -23,7 +27,13 @@ class Game extends EventEmitter {
     this.decisions = decisions;
     this.rng = rng;
     this.record = cfg.startKonto;
-    this.donors = new Map();
+    this.helpers = new Map();              // Fan-Wand: Nutzer-ID -> { name, pts } (Punkte fuers Mitmachen, Geschenke zaehlen nie)
+    this.aud = new Audience({ path: opts.audiencePath || null, clock: this.clock });
+    this.chatTimes = [];                   // Zeitpunkte der letzten Chat-Nachrichten (fuer "Chat ist aktiv")
+    this.help = { until: 0, slides: [], next: this.clock() + 90000, last: [], variant: {} };   // "So hilfst du"-Fenster
+    this.daily = { count: 0, level: 1, doneUntil: 0, target: ((cfg.dailyGoal || {}).chat) || 60 };
+    this.likeMsDone = new Set();
+    this.lastWelcomeAt = 0;
     this.feed = [];
     this.likes = 0;
     this.nextLikeEvent = cfg.likeEventEvery;
@@ -82,7 +92,7 @@ class Game extends EventEmitter {
       goals: this.goals.map(g => ({ id: g.id, name: g.name, cost: g.cost, icon: g.icon, bought: this.bought.has(g.id), final: this.isFinal(g) })),
       help: this.helpInfo(), event: this.event ? { endsAt: this.event.endsAt, mult: this.event.mult } : null,
       likeEvent: { at: this.nextLikeEvent, every: this.cfg.likeEventEvery }, viewers: this.viewers,
-      topDonors: this.topDonors(3), feed: this.feed.slice(-4),
+      topHelpers: this.topHelpers(3), feed: this.feed.slice(-4), daily: this.dailyInfo(), texts: this.textsInfo(), chatActive: this.chatActive(),
       phase: this.phase, phaseEndsAt: this.phaseEndsAt,
       decision: d ? { no: d.no, kind: d.kind || 'normal', title: d.title, a: d.a, b: d.b, votesA, votesB, result: d.result || null } : null,
       voters: d ? d.recent.slice(-5) : [], holdDecisions: this.holdDecisions,
@@ -90,32 +100,63 @@ class Game extends EventEmitter {
     };
   }
 
-  // Geldwerte fuers "So hilfst du"-Panel (immer aus der Konfiguration, nichts fest eingebaut)
+  // "So hilfst du": nur ein Fenster alle paar Minuten, nur wenn im Chat etwas los ist, freundlich und freiwillig (nie eine Dauerschleife, nie Geschenke)
   helpInfo() {
-    const c = this.cfg;
-    return { enabled: c.helpPanel !== false, like: c.likeEuro / (c.likePer || 1), likePer: c.likePer || 1, likeEuro: c.likeEuro, follow: c.followEuro, share: c.shareEuro,
-      rose: c.euroPerDiamond * (c.roseDiamonds || 1), diamond: c.euroPerDiamond, mult: this.event ? this.event.mult : 1 };
+    const h = this.help, c = this.cfg, now = this.clock();
+    const show = c.helpPanel !== false && now < h.until;
+    return { enabled: c.helpPanel !== false, show, endsAt: h.until, showMs: (c.helpShowSec || 24) * 1000, slides: show ? h.slides : [], slideMs: 6000, mult: this.event ? this.event.mult : 1 };
   }
+  chatActive(now = this.clock()) {
+    const need = this.cfg.helpMinChat == null ? 3 : this.cfg.helpMinChat;
+    return this.chatTimes.filter(t => now - t <= 120000).length >= need;
+  }
+  textsInfo() { const t = this.cfg.texts || {}; return { bon: t.bon || '', ticker: t.ticker || [], tickerSec: t.tickerSec || 7, bonus: t.bonus || '', daily: t.daily || {}, fan: t.fan || {} }; }
+  dailyInfo() {
+    const d = this.daily, c = this.cfg.dailyGoal || {};
+    if (c.enabled === false) return null;
+    return { count: d.count, target: d.target, level: d.level, done: this.clock() < d.doneUntil };
+  }
+  // Fenster "So hilfst du" planen: waehlt 3 verschiedene Arten (Like, Folgen, Teilen, Chat, Abstimmen), je Art eine Textvariante, mit Abwechslung
+  maybeHelp(now, force = false) {
+    const h = this.help, c = this.cfg;
+    if (c.helpPanel === false || (!force && now < h.next) || now < h.until) return;
+    const t = (c.texts && c.texts.help) || {};
+    const kinds = Object.keys(t).filter(k => (t[k] || []).length);
+    // nicht waehrend Abstimmung, Challenge, Mini-Spiel, Event, und nur wenn im Chat etwas los ist (sonst spaeter erneut pruefen)
+    if (!kinds.length || (!force && (this.phase === 'gameover' || this.phase === 'announce' || this.phase === 'vote' || this.dir.ch || this.dir.mini || this.dir.ev || !this.chatActive(now)))) return;
+    const pool = this.shuffled(kinds).sort((a, b) => (h.last.includes(a) ? 1 : 0) - (h.last.includes(b) ? 1 : 0));
+    const take = pool.slice(0, Math.min(3, pool.length));
+    const fmtT = (x) => String(x || '').replace(/\{like\}/g, num(c.likeEuro / (c.likePer || 1))).replace(/\{follow\}/g, num(c.followEuro)).replace(/\{share\}/g, num(c.shareEuro));
+    h.slides = take.map(k => {
+      const list = t[k], last = h.variant[k] == null ? -1 : h.variant[k];
+      let i = Math.floor(this.rng() * list.length); if (list.length > 1 && i === last) i = (i + 1) % list.length;
+      h.variant[k] = i;
+      return { icon: ({ like: 'herz', follow: 'folgen', share: 'teilen', chat: 'chat', vote: 'stern' })[k] || 'stern', t: fmtT(list[i].t), s: fmtT(list[i].s) };
+    });
+    h.last = take;
+    const show = ((c.helpShowSec || 24) * 1000);
+    h.until = now + show;
+    const [lo, hi] = c.helpEverySec || [240, 420];
+    h.next = h.until + (lo + this.rng() * (hi - lo)) * 1000;
+    this.emitState();
+  }
+  shuffled(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(this.rng() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
 
   boost(x) { return this.event ? x * this.event.mult : x; }
 
-  topDonors(n) {
-    return [...this.donors.values()].sort((x, y) => y.total - x.total).slice(0, n).map(x => ({ name: x.name, total: Math.round(x.total) }));
+  // Fan-Wand: Punkte fuers Mitmachen (Abstimmen, Mini-Spiele, Folgen, Teilen). Geschenke geben NIE Punkte (kein Anreiz zum Schenken).
+  addPoints(user, n, why) {
+    if (!user || !user.id || !(n > 0)) return;
+    const rec = this.helpers.get(user.id) || { name: store.cleanName(user.name) || 'Zuschauer', pts: 0 };
+    rec.name = store.cleanName(user.name) || rec.name; rec.pts += n; this.helpers.set(user.id, rec);
+    if (this.helpers.size > 3000) { const keep = [...this.helpers.entries()].sort((a, b) => b[1].pts - a[1].pts).slice(0, 1000); this.helpers = new Map(keep); }
   }
+  topHelpers(n) { return [...this.helpers.values()].sort((x, y) => y.pts - x.pts).slice(0, n).map(x => ({ name: x.name, pts: x.pts })); }
+  rankOf(id) { const arr = [...this.helpers.entries()].sort((x, y) => y[1].pts - x[1].pts); const i = arr.findIndex(e => e[0] === id); return i < 0 ? null : i + 1; }
 
   // ---------- Geld ----------
   addMoney(amount, label, user) {
     this.konto += amount;
-    if (user) {
-      const prevTop = this.topDonors(1)[0];
-      const rec = this.donors.get(user.id) || { name: user.name, total: 0 };
-      rec.name = user.name; rec.total += Math.max(amount, 0);
-      this.donors.set(user.id, rec);
-      const top = this.topDonors(1)[0];
-      if (top && top.name === user.name && (!prevTop || prevTop.name !== user.name) && rec.total >= 200) {
-        this.say('topdonor_new', { user: user.name, priority: 4, mood: 'joy' });
-      }
-    }
     if (label) { this.feed.push({ label, amount: Math.round(amount), at: this.clock() }); if (this.feed.length > 20) this.feed.shift(); }
     if (this.konto > this.record) this.record = this.konto;
     this.peak = Math.max(this.peak, this.konto);
@@ -153,24 +194,37 @@ class Game extends EventEmitter {
     while (this.konto >= this.goal.cost && !this.isFinal(this.goal) && n++ < 50) this.buyGoal(this.goal);
   }
 
+  // Ein Geschenk loest NUR Dank aus: Animation (Stufe nach Menge), Satz von Max und einen kleinen FESTEN Spielgeld-Bonus (giftsGiveMoney).
+  // Kein Umrechnungskurs, kein Geschenk-Name oder Wert im Bild, keine Punkte auf der Fan-Wand, keine Doppel-Minute, keine Belohnung fuer die Menge.
+  // giftMessages:false -> Geschenke werden ignoriert (kein Dank im Bild, keine Stimme, kein Bonus).
   gift(user, name, diamonds, repeat = 1) {
-    const total = Math.max(1, diamonds) * Math.max(1, repeat);
-    const euro = this.boost(total * this.cfg.euroPerDiamond);
     this.touch();
+    if (this.cfg.giftMessages === false) return;
+    const total = Math.max(1, diamonds) * Math.max(1, repeat);
     const isRose = /rose|rosa/i.test(name || '');
-    let cat = total >= 300 ? 'gift_huge' : total >= 30 ? 'gift_big' : isRose ? 'rose' : 'gift_small';
-    this.rauswurf = clamp(this.rauswurf - (total >= 30 ? Math.min(3, Math.ceil(total / 100)) : 0), 0, 100);
-    this.addMoney(euro, `${user.name}: ${repeat}× ${name || 'Geschenk'}`, user);
-    this.emit('thanks', { kind: 'gift', name: user.name, text: `${repeat > 1 ? repeat + '× ' : ''}${name || 'Geschenk'}`, amount: Math.round(euro) });
-    const fx = this.dir.giftFx(user, name, total, repeat, euro);
-    if (fx) this.emit('giftfx', fx);
-    this.say(cat, { user: user.name, priority: 4, mood: 'joy', key: 'gift:' + user.id });
-    if (total >= 30 && this.rng() < 0.4) this.say('mama_gift', { priority: 3, mood: 'idle', who: 'mama', key: 'mamagift', coalesceMs: 60000 });
+    const cat = total >= 300 ? 'gift_huge' : total >= 30 ? 'gift_big' : isRose ? 'rose' : 'gift_small';
+    if (this.cfg.giftsGiveMoney !== false) { const b = Math.max(0, Number(this.cfg.giftBonusEuro) || 0); if (b > 0) this.addMoney(b, null, null); }
+    this.emit('thanks', { kind: 'dank', name: store.cleanName(user.name) || 'Zuschauer', text: 'Danke fürs Dabeisein', amount: 0 });
+    const fx = this.dir.giftFx(user, name, total, repeat, 0);
+    if (fx) this.emit('dankfx', fx);
+    this.say(cat, { user: user.name, priority: 4, mood: 'joy', key: 'dank:' + user.id });
   }
 
-  follow(user) { this.touch(); this.dir.onFollow(user); const e = this.boost(this.cfg.followEuro); this.addMoney(e, `${user.name}: Folgen`, null); this.emit('thanks', { kind: 'follow', name: user.name, text: 'folgt jetzt', amount: Math.round(e) }); this.say('follow', { user: user.name, priority: 3, mood: 'joy', key: 'follow:' + user.id }); }
-  share(user) { this.touch(); this.dir.onShare(user); const e = this.boost(this.cfg.shareEuro); this.addMoney(e, `${user.name}: Teilen`, null); this.emit('thanks', { kind: 'share', name: user.name, text: 'teilt den Live', amount: Math.round(e) }); this.say('share', { user: user.name, priority: 3, mood: 'joy', key: 'share:' + user.id }); }
-  join(user) { this.say('join', { user: user.name, priority: 2, mood: 'idle', key: 'join', coalesceMs: 8000 }); }
+  follow(user) { this.touch(); this.dir.onFollow(user); this.addPoints(user, 3, 'follow'); const e = this.boost(this.cfg.followEuro); this.addMoney(e, `${user.name}: Folgen`, null); this.emit('thanks', { kind: 'follow', name: user.name, text: 'folgt jetzt', amount: Math.round(e) }); this.say('follow', { user: user.name, priority: 3, mood: 'joy', key: 'follow:' + user.id }); }
+  share(user) { this.touch(); this.dir.onShare(user); this.addPoints(user, 3, 'share'); const e = this.boost(this.cfg.shareEuro); this.addMoney(e, `${user.name}: Teilen`, null); this.emit('thanks', { kind: 'share', name: user.name, text: 'teilt den Live', amount: Math.round(e) }); this.say('share', { user: user.name, priority: 3, mood: 'joy', key: 'share:' + user.id }); }
+  // Zuschauer betritt den Live (oder schreibt zum ersten Mal): neu / wieder da / Stammgast -> Namens-Streifen (nur Name) und passender Satz
+  welcome(user) {
+    const au = this.cfg.audience || {};
+    const kind = au.enabled === false ? null : this.aud.seen(user);
+    const now = this.clock();
+    if (!kind || now - this.lastWelcomeAt < 15000) return false;
+    this.lastWelcomeAt = now;
+    const txt = ((this.cfg.texts || {}).welcome || {})[kind] || '';
+    if (txt) this.emit('thanks', { kind: 'welcome', name: store.cleanName(user.name) || 'Zuschauer', text: txt, amount: 0 });
+    this.say(kind === 'new' ? 'newviewer' : kind === 'back' ? 'returning' : 'stammgast', { user: user.name, priority: 2, mood: 'joy', key: 'welcome', coalesceMs: 45000, fallback: kind === 'new' ? ['join'] : [] });
+    return true;
+  }
+  join(user) { if (!this.welcome(user)) this.say('join', { user: user.name, priority: 2, mood: 'idle', key: 'join', coalesceMs: 8000 }); }
 
   like(count, total) {
     this.dir.onLike(count);
@@ -181,9 +235,18 @@ class Game extends EventEmitter {
     if (whole >= 1) { this.likeRest -= whole; this.konto += this.boost(whole); if (this.konto > this.record) this.record = this.konto; this.peak = Math.max(this.peak, this.konto); this.checkGoal(); this.checkMilestones(); }
     if (this.likes >= this.nextLikeEvent) {
       while (this.nextLikeEvent <= this.likes) this.nextLikeEvent += this.cfg.likeEventEvery;
-      this.addMoney(this.cfg.likeEventBonus, 'Glücks-Event: +' + this.cfg.likeEventBonus + ' €', null);
+      this.addMoney(this.cfg.likeEventBonus, 'Like-Meilenstein', null);
       this.say('like_milestone', { priority: 4, mood: 'joy' });
     } else this.emitState();
+    // Max reagiert auf Like-Marken dieses Lives (nur Anzeige und Satz, kein Aufruf)
+    for (const m of (this.cfg.likeMilestones || [])) {
+      if (this.likes >= m && !this.likeMsDone.has(m)) {
+        this.likeMsDone.add(m);
+        this.emit('thanks', { kind: 'likes', name: '', text: m.toLocaleString('de-DE') + ' Likes im Live', amount: 0 });
+        this.say('likes_ms', { priority: 3, mood: 'joy', key: 'likesms', coalesceMs: 30000 });
+        break;
+      }
+    }
   }
 
   // ---------- Entscheidungen ----------
@@ -213,8 +276,11 @@ class Game extends EventEmitter {
 
   startDecision() {
     if (this.cfg.wishEvery > 0 && ++this.sinceWish > this.cfg.wishEvery) { const pair = this.wishCandidates(); if (pair) { this.startWish(pair); return; } this.sinceWish = 0; }
+    // Entscheidungen mit "off": true (v1.13, z. B. Gewinnspiel/Geschenk-Themen) werden nie gestellt; die Nummer (dq<idx>) bleibt dabei gleich
+    const act = this.decisions.map((x, i) => (x.off ? -1 : i)).filter(i => i >= 0);
+    const pool = act.length ? act : this.decisions.map((x, i) => i);
     let idx;
-    do { idx = Math.floor(this.rng() * this.decisions.length); } while (this.decisions.length > 1 && idx === this.lastDecisionIdx);
+    do { idx = pool[Math.floor(this.rng() * pool.length)]; } while (pool.length > 1 && idx === this.lastDecisionIdx);
     this.lastDecisionIdx = idx;
     const d = this.decisions[idx];
     this.decisionNo += 1;
@@ -239,6 +305,7 @@ class Game extends EventEmitter {
       return true;
     }
     this.touch();
+    if (!(user.id in d.votes)) this.addPoints(user, 1, 'vote');       // Fan-Wand: jede Abstimmung zaehlt einmal
     d.votes[user.id] = c;
     d.recent = d.recent.filter(v => v.id !== user.id);
     d.recent.push({ id: user.id, name: user.name, choice: c });
@@ -250,12 +317,27 @@ class Game extends EventEmitter {
   // Eine Chat-Nachricht verarbeiten: zaehlt fuer Challenges, kann ein Mini-Spiel-Tipp sein (dann keine A/B-Stimme), sonst A/B-Erkennung.
   // Gibt { game: true } zurueck, wenn die Nachricht ein Mini-Spiel-Tipp war, sonst { vote: 'A' | 'B' | null }.
   chat(user, text) {
-    this.chatCount += 1; this.touch();
-    if (this.dir.onChat(user, text)) { this.lastChat = { name: user.name, text: String(text).slice(0, 40), vote: null }; return { game: true, vote: null }; }
+    this.chatCount += 1; this.touch(); this.noteChat(user);
+    if (this.dir.onChat(user, text)) { this.lastChat = { name: store.cleanName(user.name), text: '', vote: null }; return { game: true, vote: null }; }
     const v = this.parseVote(text);
-    this.lastChat = { name: user.name, text: String(text).slice(0, 40), vote: v || null };
+    this.lastChat = { name: store.cleanName(user.name), text: '', vote: v || null };     // nie der Chat-Text selbst (nur Name und Stimme)
     if (v) this.vote(user, v);
     return { game: false, vote: v || null };
+  }
+
+  // Zaehlt eine Chat-Nachricht fuer "Chat ist aktiv", das Tagesziel und das Zuschauer-Gedaechtnis (nie der Text selbst)
+  noteChat(user) {
+    const now = this.clock();
+    this.chatTimes.push(now); if (this.chatTimes.length > 60) this.chatTimes.shift();
+    if (user && user.id) { this.welcome(user); this.aud.chatted(user); }
+    const dg = this.cfg.dailyGoal || {};
+    if (dg.enabled === false) return;
+    const d = this.daily; d.count += 1;
+    if (d.count >= d.target) {
+      d.doneUntil = now + 9000; d.level += 1; d.target = Math.round(d.target * 1.6 / 5) * 5 + 5;
+      this.say('daily_done', { priority: 4, mood: 'joy', fallback: 'outcome_good' });
+      this.emit('thanks', { kind: 'likes', name: '', text: ((this.cfg.texts || {}).daily || {}).done || 'Tagesziel geschafft', amount: 0 });
+    }
   }
 
   // Chat-Text -> Stimme (A, B, "a)", "Option B" ...)
@@ -335,7 +417,7 @@ class Game extends EventEmitter {
 
   // Zustandsmaschine, wird jede Sekunde aufgerufen
   tick(now = this.clock()) {
-    this.maybeQuiet(now); this.maybeEvent(now); this.dir.tick(now);
+    this.maybeQuiet(now); this.maybeEvent(now); this.dir.tick(now); this.maybeHelp(now);
     if (now < this.phaseEndsAt) { this.maybeHalf(now); return; }
     switch (this.phase) {
       case 'pause': if (this.holdDecisions || this.dir.holdsStage(now)) { this.phaseEndsAt = now + 1000; break; } this.startDecision(); break;
@@ -360,7 +442,7 @@ class Game extends EventEmitter {
     const c = this.cfg.miniEvent || {};
     if (this.event) return false;
     this.event = { endsAt: now + (c.durSec || 60) * 1000, mult: c.mult || 2 };
-    this.say('event_start', { priority: 5, mood: 'joy', fixedKeep: true });
+    this.say('event_start', { priority: 5, mood: 'joy', fixedKeep: true });   // Bonus-Minute: Likes, Folgen, Teilen zaehlen mehr (Geschenke nie)
     this.emitState();
     return true;
   }

@@ -3,7 +3,6 @@
   "port": 3002,
   "startKonto": 3.47,
   "startRauswurf": 40,
-  "euroPerDiamond": 100,
   "followEuro": 1,
   "shareEuro": 10,
   "likeEventEvery": 1000,
@@ -20,15 +19,14 @@
   ],
   "rauswurfHigh": 70,
   "rauswurfLow": 20,
-  "roseDiamonds": 1,
   "likeEuro": 1,
   "likePer": 1,
   "wishEvery": 4,
   "idleMode": "normal",
   "helpPanel": true,
   "ctaEverySec": [
-    90,
-    150
+    240,
+    420
   ],
   "quietSec": 150,
   "repeatBlockHours": 12,
@@ -41,5 +39,34 @@
     ],
     "durSec": 60,
     "mult": 2
+  },
+  "safeMode": true,
+  "giftMessages": true,
+  "giftsGiveMoney": true,
+  "giftBonusEuro": 5,
+  "likeMilestones": [
+    100,
+    250,
+    500,
+    2500,
+    5000,
+    10000
+  ],
+  "helpEverySec": [
+    240,
+    420
+  ],
+  "helpShowSec": 24,
+  "helpMinChat": 3,
+  "dailyGoal": {
+    "enabled": true,
+    "chat": 60
+  },
+  "hintEverySec": [
+    420,
+    720
+  ],
+  "audience": {
+    "enabled": true
   }
 }

@@ -1,11 +1,11 @@
 'use strict';
 // Overlay-Effekte ab v1.12: Zufalls-Events (Vollbild-Einblendung), Challenge-/Mini-Spiel-Leiste, Sieger-Einblendung,
-// Geschenk-Stufen (Konfetti, Münzregen, Leuchten, Wackeln) und alle Töne (synthetisch per WebAudio, keine Dateien, keine Sprache).
+// Dank-Stufen (Konfetti, Punkteregen, Leuchten, Wackeln) und alle Töne (synthetisch per WebAudio, keine Dateien, keine Sprache).
 // Während einer Abstimmung (Ansage/Stimmabgabe) gibt es nur kleine Banner oben (statt der Kopfzeile), nie Karten über der Abstimmung.
 (function () {
   const $ = id => document.getElementById(id);
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const eur = n => Math.round(n).toLocaleString('de-DE') + ' €';
+  const eur = n => Math.round(n).toLocaleString('de-DE') + ' Spiel-€';
   const rnd = (a, b) => a + Math.random() * (b - a);
   const stage = $('stage');
   let S = null, first = true, voting = false;
@@ -48,10 +48,10 @@
     coo: t => { [0, 0.28, 0.56].forEach((d, i) => { osc('sine', 330 - i * 20, t + d, 0.22, 0.2, 230); osc('sine', 660 - i * 40, t + d, 0.22, 0.04, 460); }); osc('triangle', 900, t + 0.95, 0.5, 0.06, 2400); },
     guitar: t => { [196, 247, 294, 392, 494, 392, 294, 247].forEach((f, i) => { osc('triangle', f, t + i * 0.17, 0.9, 0.18); osc('sine', f * 2, t + i * 0.17, 0.5, 0.05); }); },
     phone: t => { for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) { const s = t + r * 1.0 + k * 0.07; osc('square', 1000, s, 0.05, 0.07); osc('square', 1250, s + 0.035, 0.035, 0.07); } },
-    giftS: t => { SFX.ding(t); },
-    giftM: t => { SFX.cash(t); },
-    giftL: t => { SFX.fanfare(t); SFX.cash(t + 0.5); },
-    giftXL: t => { SFX.whoosh(t); SFX.fanfare(t + 0.1); SFX.cash(t + 0.6); SFX.win(t + 1.2); noise(t + 0.55, 1.6, 0.18, 'highpass', 4000); }
+    dankS: t => { SFX.ding(t); },
+    dankM: t => { SFX.cash(t); },
+    dankL: t => { SFX.fanfare(t); SFX.cash(t + 0.5); },
+    dankXL: t => { SFX.whoosh(t); SFX.fanfare(t + 0.1); SFX.cash(t + 0.6); SFX.win(t + 1.2); noise(t + 0.55, 1.6, 0.18, 'highpass', 4000); }
   };
   function sfx(name) {
     if (!ac()) return;
@@ -152,23 +152,22 @@
   function winPop(m) {
     const r = m.result;
     if (!r || !r.winner) return;
-    pushPop({ prio: 3, kind: 'win', cls: 'win', tag: 'GEWINNER · ' + m.title.toUpperCase(), icon: '🏆', title: r.winner.name, text: r.info + (r.others ? ` · ${r.others} weitere richtig` : ''), chips: chips(r.delta), dur: 7000,
+    pushPop({ prio: 3, kind: 'win', cls: 'win', tag: 'GEWINNER · ' + m.title.toUpperCase(), icon: '🏆', title: r.winner.name, text: r.info + (r.others ? ` · ${r.others} weitere richtig` : '') + (r.rank ? ` · Platz ${r.rank} auf der Fan-Wand` : ''), chips: chips(r.delta), dur: 7000,
       start: small => { sfx('win'); if (!small) { confetti(70, 1.2); sparks(14); glow('rgba(255,210,90,.8)', 1600); shake(4, 400); } else confetti(8, 0.5); } });
   }
 
-  // Geschenk-Stufen: klein / mittel / groß / riesig (nur Dank, nie eine Aufforderung)
-  function gift(m) {
+  // Dank-Stufen: klein / mittel / groß / riesig (nur Dank, nie eine Aufforderung; kein Name eines Geschenks, kein Wert, kein Betrag im Bild)
+  function dank(m) {
     const sc = Math.max(0.25, Math.min(3, m.scale || 1)), t = m.tier | 0;
     const n = x => Math.max(1, Math.round(x * sc));
     if (t === 0) {
-      sfx('giftS'); coins(voting ? 2 : n(7), 0.4); glow('rgba(255,210,90,.55)', 900);
+      sfx('dankS'); coins(voting ? 2 : n(7), 0.4); glow('rgba(255,210,90,.55)', 900);
       return;
     }
-    const names = ['', 'mittel', 'groß', 'riesig'];
     const dur = [0, 3600, 5200, 7600][t] * Math.min(1.5, Math.max(0.75, sc));
-    pushPop({ prio: 3 + t, kind: 'gift', cls: 'gift g' + t, tag: 'DANKE! · ' + names[t].toUpperCase(), icon: ['', '🎁', '🎉', '🌟'][t], title: m.name, text: (m.repeat > 1 ? m.repeat + '× ' : '') + m.gift, chips: m.amount ? [{ t: '+' + eur(m.amount), c: 'up' }] : [], dur,
+    pushPop({ prio: 3 + t, kind: 'dank', cls: 'dank g' + t, tag: 'DANKE!', icon: ['', '💛', '🎉', '🌟'][t], title: m.name, text: 'Danke fürs Dabeisein', chips: [], dur,
       start: small => {
-        sfx(['', 'giftM', 'giftL', 'giftXL'][t]);
+        sfx(['', 'dankM', 'dankL', 'dankXL'][t]);
         glow(t === 3 ? 'rgba(255,122,200,.85)' : 'rgba(255,210,90,.8)', 1500);
         if (small) { coins(n(8), 0.6); return; }
         coins(n([0, 26, 40, 70][t]), 1.2);
@@ -196,20 +195,20 @@
     } else {
       tag = 'MINI-SPIEL'; cls = 'mini';
       if (mi.state === 'open') {
-        const instr = mi.type === 'coin' ? 'KOPF oder ZAHL?' : mi.type === 'number' ? `Zahl von ${mi.min} bis ${mi.max}` : mi.word;
-        tit = `${mi.title}: ${instr}`;
+        const instr = mi.type === 'coin' ? 'KOPF oder ZAHL?' : mi.type === 'number' ? `Zahl von ${mi.min} bis ${mi.max}` : mi.type === 'riddle' ? `${mi.q} (${mi.letters} Buchst.)` : mi.type === 'poll' ? `${mi.q} JA oder NEIN?` : mi.type === 'guess' ? 'Schätze den Kontostand!' : mi.word;
+        tit = mi.type === 'poll' || mi.type === 'riddle' ? instr : `${mi.title}: ${instr}`;
         const left = mi.paused ? mi.left : mi.endsAt - now;
         timer = mi.paused ? 'PAUSE' : mmss(left); fill = Math.max(0, Math.min(1, left / (mi.durSec * 1000)));
-        txt = mi.paused ? 'Erst die Abstimmung, dann geht es weiter' : mi.type === 'coin' ? `Kopf ${mi.counts.KOPF}  ·  Zahl ${mi.counts.ZAHL}` : mi.type === 'number' ? `${mi.players} Tipps` : 'Wer es zuerst schreibt, gewinnt';
+        txt = mi.paused ? 'Erst die Abstimmung, dann geht es weiter' : mi.type === 'coin' ? `Kopf ${mi.counts.KOPF}  ·  Zahl ${mi.counts.ZAHL}` : mi.type === 'number' || mi.type === 'guess' ? `${mi.players} Tipps` : mi.type === 'poll' ? `JA ${mi.counts.JA}  ·  NEIN ${mi.counts.NEIN}` : 'Wer es zuerst schreibt, gewinnt';
         if (mi.paused) cls += ' paused';
       } else {
-        const r = mi.result; tit = r.winner ? 'SIEGER: ' + r.winner.name : 'Kein Sieger'; fill = 1; txt = r.info; cls += ' done';
+        const r = mi.result; tit = mi.type === 'poll' ? 'ERGEBNIS' : r.winner ? 'SIEGER: ' + r.winner.name : 'Kein Sieger'; fill = 1; txt = r.info; cls += ' done';
       }
     }
     act.className = 'act on ' + cls;
     $('atag').textContent = tag;
     if (tit !== lastTit) { lastTit = tit; $('atit').textContent = tit; fit($('atit'), 22); }
-    $('atime').textContent = timer;
+    $('atime').textContent = timer; $('atime').style.fontSize = timer === 'PAUSE' ? '28px' : '';
     $('abari').style.width = Math.max(0, Math.min(1, fill)) * 100 + '%';
     $('abart').textContent = txt;
   }
@@ -230,10 +229,10 @@
       seen.chDone = ch.seq; sfx(ch.ok ? 'win' : 'fail');
       if (ch.ok && !voting) { confetti(36, 1); glow('rgba(109,240,181,.7)', 1400); }
     }
-    if (mi && mi.seq !== seen.mi) { seen.mi = mi.seq; sfx('whoosh'); setTimeout(() => sfx('ding'), 350); notePop('MINI-SPIEL', mi.icon, mi.title, mi.prompt, 4500, 'mini'); }
-    if (mi && mi.state === 'result' && mi.seq !== seen.miRes) { seen.miRes = mi.seq; if (mi.result.winner) winPop(mi); else sfx('fail'); }
+    if (mi && mi.seq !== seen.mi) { seen.mi = mi.seq; sfx('whoosh'); setTimeout(() => sfx('ding'), 350); notePop('MINI-SPIEL', mi.icon, mi.title, mi.q || mi.prompt, 4500, 'mini'); }
+    if (mi && mi.state === 'result' && mi.seq !== seen.miRes) { seen.miRes = mi.seq; if (mi.result.winner) winPop(mi); else sfx(mi.type === 'poll' ? 'ding' : 'fail'); }
     renderAct(s);
   }
 
-  window.FX = { render, gift, sfx, _pop: pushPop };
+  window.FX = { render, dank, sfx, _pop: pushPop };
 })();

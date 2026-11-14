@@ -14,17 +14,17 @@
 
   <header>
     <div class="logo"><span class="l1">MAX</span><span class="l2">LIVE</span><i class="dot" id="dot" title=""></i></div>
-    <div class="sub">100 Tage · 1,5 Mio. · Tagesform: <b id="mood">–</b><br><b id="round">Runde 1</b> · Rekord <b id="record">0 €</b><span id="conn" class="dbg"></span></div>
+    <div class="sub">100 Tage · Ziel 1,5 Mio. Spiel-€ · Tagesform: <b id="mood">–</b><br><b id="round">Runde 1</b> · Rekord <b id="record">0 €</b><span id="conn" class="dbg"></span></div>
   </header>
 
   <!-- Kassenbon: Spielgeld-Konto -->
   <section class="bon konto">
     <div class="bonhead">KASSENBON · SPIELGELD</div>
     <div class="dash"></div>
-    <div class="bonline"><span>KONTOSTAND</span><span class="eur">EUR</span></div>
+    <div class="bonline"><span>KONTOSTAND</span><span class="eur">SPIEL-€</span></div>
     <div class="big" id="konto">0 €</div>
     <div class="dash"></div>
-    <div class="bonfoot">Danke für euren Einkauf ♥</div>
+    <div class="bonfoot" id="bonstamp">SPIELGELD · KEIN ECHTES GELD</div>
   </section>
 
   <!-- Rauswurf-Thermometer -->
@@ -34,13 +34,13 @@
     <div class="gsub">bei 100 % steht der Koffer draußen</div>
   </section>
 
-  <!-- Spendenglas: Ziel -->
+  <!-- Ziel-Glas -->
   <section class="gauge goal">
     <div class="gtitle"><span class="gico" id="goalicon"></span><span class="gl">ZIEL:</span><b id="goalname">Miete bezahlen</b></div>
     <div class="jar"><i id="goalbar"></i><span id="goalval">0 / 500 €</span></div>
   </section>
 
-  <section class="banner" id="likes"><div class="fill" id="likebar"></div><span id="liketext">❤ 0 / 1000 Likes = Glücks-Event</span><div class="thx" id="thx"></div></section>
+  <section class="banner" id="likes"><div class="fill" id="likebar"></div><span id="liketext">❤ 0 / 1000 Likes bis zum Like-Meilenstein</span><div class="thx" id="thx"></div></section>
 
   <!-- Abstimmung -->
   <section class="vote" id="decision">
@@ -71,13 +71,18 @@
     <div class="status" id="status">Schreib A oder B in den Chat!</div>
   </section>
 
-  <!-- So hilfst du -->
+  <!-- Mitmach-Feld (ein Feld, drei Zustände): "So hilfst du" nur gelegentlich, sonst Tagesziel; bei Bonus-Minute der Bonus-Hinweis -->
   <section class="help" id="help">
-    <div class="stamp">SO HILFST DU</div>
+    <div class="stamp">SO KANNST DU MITMACHEN</div>
     <div class="slides" id="slides"></div>
     <div class="dots" id="hdots"></div>
-    <div class="only">Auch nur ein Geschenk zählt! Like und Folgen sind nicht nötig.</div>
   </section>
+  <section class="daily" id="daily">
+    <div class="stamp" id="dtag">TAGESZIEL · MITMACHEN</div>
+    <div class="dbar"><i id="dbari"></i><span id="dbart"></span></div>
+    <div class="dnote" id="dnote">freiwillig · alles nur Spielgeld</div>
+  </section>
+  <section class="bonus" id="bonus"><span id="bonust"></span><b id="bonusleft"></b></section>
 
   <section class="stage">
     <img id="max" class="max" src="sprites/max_idle_closed.png" alt="Max">
@@ -88,13 +93,13 @@
 
   <!-- Regal / Wunschliste -->
   <section class="regal" id="regal">
-    <div class="rtop"><span class="lbl">MAX' REGAL · WUNSCHLISTE</span><span class="rcount" id="rcount"></span></div>
+    <div class="rtop"><span class="lbl">MAX' REGAL · WUNSCHLISTE <small>(Spielgeld)</small></span><span class="rpage" id="rpage"></span><span class="rcount" id="rcount"></span></div>
     <div class="shelf" id="shelf"></div>
   </section>
 
-  <section class="tin donors"><div class="lbl">SPENDENDOSE · TOP 3</div><div id="donors"></div></section>
-  <section class="statement feed"><div class="lbl">KONTOAUSZUG</div><div id="feed"></div></section>
-  <footer>Spielgeld · nicht Teil der Story</footer>
+  <section class="tin donors"><div class="lbl" id="fantitle">FAN-WAND · HEUTE</div><div id="donors"></div></section>
+  <section class="statement feed"><div class="lbl">KONTOAUSZUG · SPIEL-€</div><div id="feed"></div></section>
+  <footer id="notice"><span id="noticet">COMIC-SPIEL · ALLE BETRÄGE SIND SPIELGELD</span></footer>
   <!-- v1.12: Challenge / Mini-Spiel (ersetzt kurz "So hilfst du"), Effekte, Einblendungen -->
   <section class="act" id="act"><div class="atag" id="atag"></div><div class="atit" id="atit"></div><div class="atime" id="atime"></div><div class="abar"><i id="abari"></i><span id="abart"></span></div></section>
   <div class="glow" id="glow"></div>

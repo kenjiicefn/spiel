@@ -4,9 +4,11 @@
 // und Aufforderungen an die Zuschauer. Ein Verlauf (data/history.json) verhindert Wiederholungen ueber Neustarts und Tage hinweg.
 const fs = require('fs');
 const path = require('path');
+const rules = require('./rules');
 
 const MOODS = { gut: 'in Topform', muede: 'müde', hungrig: 'hungrig', nervoes: 'nervös' };
-const CTA_KINDS = ['like', 'follow', 'share', 'gift', 'vote'];
+// Aufforderungen: nur Liken, Folgen, Teilen, Chatten, Abstimmen (nie Geschenke; "cta_gift" ist gesperrt, siehe rules.js)
+const CTA_KINDS = ['like', 'follow', 'share', 'chat', 'vote'];
 const MODE_FACTOR = { leise: 2, normal: 1, viel: 0.5 };
 
 class Speech {
@@ -30,7 +32,9 @@ class Speech {
     this.liveDone = {};
     this.lastEnd = now;
     this.nextIdleAt = now + 6000;
-    this.nextCtaAt = now + 60000;
+    this.nextCtaAt = now + 150000;
+    this.nextHintAt = now + 240000;          // Hinweis zu Spielgeld/KI (selten)
+    this.chatActive = true;                 // wird vom Server gesetzt: nur wenn im Chat etwas los ist, wird aufgefordert
     this.ctaBag = [];
     this.lastCta = null;
     this.mood = this.chooseMood();
@@ -70,8 +74,15 @@ class Speech {
   }
 
   // Satz waehlen: bevorzugt nie oder lange nicht gespielte; zuletzt gespielte (Sperrzeit) werden nur genommen, wenn nichts anderes da ist
+  // Spielbar ist ein Satz nur, wenn er nicht abgeschaltet ist ("off": true in lines.json), die Kategorie nicht gesperrt ist
+  // und (im Sicheren Modus) kein Wort der Sperrliste enthaelt. Dank-Kategorien (Danke nach einem Geschenk) sind davon ausgenommen.
+  playable(category, x) {
+    if (x.off || rules.BLOCKED_CATS.includes(category)) return false;
+    if (this.main.safeMode !== false && !rules.isDankCat(category) && (rules.find(x.text) || rules.findGamble(x.text))) return false;
+    return true;
+  }
   pick(category, voice) {
-    const items = (this.bank[category] || []).filter(x => !voice || x.voice === voice);
+    const items = (this.bank[category] || []).filter(x => (!voice || x.voice === voice) && this.playable(category, x));
     if (!items.length) return null;
     if (items.length === 1) return items[0];
     const now = this.clock();
@@ -181,7 +192,7 @@ class Speech {
       const k = this.ctaBag.pop();
       if (k === this.lastCta) continue;
       if (k === 'vote' && (this.phase === 'announce' || this.phase === 'vote')) continue;
-      if (!(this.bank['cta_' + k] || []).length) continue;
+      if (!(this.bank['cta_' + k] || []).some(x => this.playable('cta_' + k, x))) continue;
       this.lastCta = k;
       return 'cta_' + k;
     }
@@ -193,6 +204,7 @@ class Speech {
     const r = this.rng();
     if (this.mood && r < 0.3) return 'mood_' + this.mood;
     if (this.boughtCount > 0 && r < 0.4) return 'regal_hint';
+    if (r < 0.6 && (this.bank.idle_story || []).some(x => this.playable('idle_story', x))) return 'idle_story';
     return 'idle';
   }
 
@@ -205,10 +217,18 @@ class Speech {
     for (const [min, cat] of [[30, 'live_30'], [60, 'live_60'], [120, 'live_120']]) {
       if (!this.liveDone[cat] && now - this.liveStart >= min * 60000) { this.liveDone[cat] = true; this.enqueue({ category: cat, priority: 3, mood: 'joy' }); return; }
     }
-    // Aufforderung an die Zuschauer (selten, abwechselnd)
-    if (now >= this.nextCtaAt && this.phase !== 'announce' && this.phase !== 'vote') {
+    // Hinweis zu Spielgeld / KI-Stimme (selten, ehrlich, ohne Aufforderung)
+    if (now >= this.nextHintAt && this.phase !== 'announce' && this.phase !== 'vote') {
+      const [hl, hh] = this.main.hintEverySec || [420, 720];
+      this.nextHintAt = now + (hl + this.rng() * (hh - hl)) * 1000;
+      this.hintFlip = !this.hintFlip;
+      const hc = this.hintFlip ? 'hint_spielgeld' : 'hint_ki';
+      if ((this.bank[hc] || []).some(x => this.playable(hc, x))) { this.enqueue({ category: hc, priority: 2, mood: 'idle' }); return; }
+    }
+    // Aufforderung an die Zuschauer (selten, abwechselnd, nur wenn im Chat etwas los ist)
+    if (now >= this.nextCtaAt && this.phase !== 'announce' && this.phase !== 'vote' && this.chatActive !== false) {
       const cat = this.nextCta();
-      const [lo, hi] = this.main.ctaEverySec || [90, 150];
+      const [lo, hi] = this.main.ctaEverySec || [240, 420];
       this.nextCtaAt = now + (lo + this.rng() * (hi - lo)) * 1000 * this.factor();
       if (cat) { this.enqueue({ category: cat, priority: 2, mood: 'joy' }); return; }
     }
@@ -221,7 +241,7 @@ class Speech {
 
 function bubble(item, text) {
   const u = item.user ? '@' + item.user + ': ' : '';
-  return ['gift_small', 'gift_big', 'gift_huge', 'rose', 'follow', 'share', 'join', 'topdonor_new'].includes(item.category) ? u + text : text;
+  return ['gift_small', 'gift_big', 'gift_huge', 'rose', 'follow', 'share', 'join', 'newviewer', 'returning', 'stammgast'].includes(item.category) ? u + text : text;
 }
 
 function shuffle(a, rng) {

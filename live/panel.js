@@ -2,6 +2,7 @@
 // Steuer-Panel (nur localhost): Endpunkte /api/panel/state und /api/panel/action. Alle Eingaben werden geprueft.
 const express = require('express');
 const store = require('./store');
+const rules = require('./rules');
 
 const LOCAL_ADDR = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const hostOnly = h => String(h || '').replace(/^https?:\/\//, '').replace(/[/?#].*$/, '').replace(/:\d+$/, '').replace(/^\[|\]$/g, '').toLowerCase();
@@ -20,12 +21,13 @@ function isLocalRequest(req) {
 }
 
 const SAY_LABELS = {
-  cta_follow: 'Aufforderung: Folgen', cta_like: 'Aufforderung: Liken', cta_share: 'Aufforderung: Teilen', cta_gift: 'Aufforderung: Geschenk', cta_vote: 'Aufforderung: Abstimmen',
-  idle: 'Dauerreden-Spruch', regal_hint: 'Hinweis aufs Regal', goal_next: 'Nächstes Ziel', quiet: 'Stille ansprechen', event_start: 'Doppel-Minute Start', event_end: 'Doppel-Minute Ende',
+  cta_follow: 'Bitte: Folgen', cta_like: 'Bitte: Liken', cta_share: 'Bitte: Teilen', cta_chat: 'Bitte: Chatten', cta_vote: 'Bitte: Abstimmen',
+  idle: 'Dauerreden-Spruch', idle_story: 'Dauerreden: Geschichte', regal_hint: 'Hinweis aufs Regal', goal_next: 'Nächstes Ziel', quiet: 'Stille ansprechen', event_start: 'Bonus-Minute Start', event_end: 'Bonus-Minute Ende',
+  hint_spielgeld: 'Hinweis: Spielgeld', hint_ki: 'Hinweis: KI-Stimme', bye: 'Abschied',
   greet_morning: 'Begrüßung Morgen', greet_day: 'Begrüßung Tag', greet_evening: 'Begrüßung Abend', greet_night: 'Begrüßung Nacht',
   mood_gut: 'Tagesform: gut', mood_muede: 'Tagesform: müde', mood_hungrig: 'Tagesform: hungrig', mood_nervoes: 'Tagesform: nervös', wish_start: 'Wunschliste Start'
 };
-const sayable = (bank) => Object.keys(SAY_LABELS).filter(k => (bank[k] || []).length).map(k => ({ key: k, label: SAY_LABELS[k] }));
+const sayable = (bank, safe) => Object.keys(SAY_LABELS).filter(k => (bank[k] || []).some(x => !x.off) && !rules.BLOCKED_CATS.includes(k)).map(k => ({ key: k, label: SAY_LABELS[k] }));
 
 const num = (v, lo, hi) => { const n = Number(v); return typeof v !== 'object' && v !== '' && v !== null && Number.isFinite(n) && n >= lo && n <= hi ? n : null; };
 const err = e => ({ ok: false, error: e });
@@ -39,7 +41,7 @@ function runAction(ctx, b) {
   switch (b.a) {
     case 'goal.add': {
       if (game.goals.length >= 60) return err('Höchstens 60 Ziele');
-      const r = store.checkGoal(b, false); if (!r.ok) return err(r.error);
+      const r = store.checkGoal(b, false, cfg.safeMode !== false); if (!r.ok) return err(r.error);
       let id = 'g' + Date.now().toString(36); while (game.goalById(id)) id += 'x';
       const g = Object.assign({ id }, r.goal);
       const fin = game.goals.findIndex(x => game.isFinal(x));            // vor dem letzten Ziel (Multimillionär) einfügen
@@ -48,7 +50,7 @@ function runAction(ctx, b) {
     }
     case 'goal.update': {
       const id = gid(); if (!id) return err('Ziel nicht gefunden');
-      const r = store.checkGoal(b, true); if (!r.ok) return err(r.error);
+      const r = store.checkGoal(b, true, cfg.safeMode !== false); if (!r.ok) return err(r.error);
       Object.assign(game.goalById(id), r.goal); game.goalsChanged(); ctx.persist.goals(); return ok();
     }
     case 'goal.delete': {
@@ -72,6 +74,7 @@ function runAction(ctx, b) {
     case 'decision.start': return game.startDecisionNow() ? ok() : err('Läuft schon');
     case 'decision.skip': game.skipDecision(); return ok();
     case 'decision.hold': game.holdDecision(b.v === 1 || b.v === true); return ok();
+    case 'rules.check': return Object.assign(ok(), { rules: ruleCheck(true) });
     case 'event.start': return game.startEvent() ? ok() : err('Läuft schon');
     case 'zevent.start': case 'challenge.start': case 'mini.start': {
       const id = typeof b.id === 'string' && b.id ? b.id : null;
@@ -96,12 +99,20 @@ function runAction(ctx, b) {
   }
 }
 
+// Regel-Check (Lint) mit kurzem Zwischenspeicher, damit das Panel nicht jede Sekunde alle Dateien liest
+let ruleCache = null;
+function ruleCheck(force, dir) {
+  if (!force && ruleCache && Date.now() - ruleCache.at < 20000) return ruleCache;
+  try { ruleCache = rules.lint(dir); } catch (e) { ruleCache = { ok: false, checks: [{ id: 'fehler', label: 'Regel-Check konnte nicht laufen: ' + e.message, ok: false }], findings: [], stats: {}, at: Date.now() }; }
+  return ruleCache;
+}
+
 function panelState(ctx) {
   const { game, speech, cfg } = ctx;
   return {
     state: game.snapshot(), settings: store.settingsOf(cfg), mood: speech.mood, moodLabel: speech.moodLabel(), moods: require('./speech').MOODS,
     goals: game.goals.map(g => ({ id: g.id, name: g.name, cost: g.cost, icon: g.icon, rauswurfDelta: g.rauswurfDelta || 0, bought: game.bought.has(g.id), final: game.isFinal(g) })),
-    icons: store.ICON_KEYS, say: sayable(speech.bank), lists: game.dir.lists(), idleMode: cfg.idleMode || 'normal'
+    icons: store.ICON_KEYS, say: sayable(speech.bank), rules: (() => { const r = ruleCheck(false); return { ok: r.ok, at: r.at, checks: r.checks, findings: r.findings.slice(0, 12), stats: r.stats, safeMode: cfg.safeMode !== false }; })(), lists: game.dir.lists(), idleMode: cfg.idleMode || 'normal'
   };
 }
 
@@ -119,4 +130,4 @@ function createPanelRouter(ctx) {
   return r;
 }
 
-module.exports = { isLocalRequest, runAction, panelState, createPanelRouter };
+module.exports = { isLocalRequest, runAction, panelState, createPanelRouter, ruleCheck };

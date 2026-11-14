@@ -13,6 +13,7 @@ const { createPanelRouter, isLocalRequest } = require('./panel');
 const cfg = store.loadConfig();
 const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, 'decisions.json'), 'utf8'));
 const SIM = process.argv.includes('--sim');
+const IDLE = process.argv.includes('--idle');      // weder TikTok noch Simulator (nur zum Ausprobieren per /api/test und Panel)
 const log = (...a) => console.log(new Date().toLocaleTimeString('de-DE'), ...a);
 
 const app = express();
@@ -26,14 +27,14 @@ function broadcast(msg) {
 }
 
 const VERSION = require('./package.json').version;
-const game = new Game(cfg, decisions);
+const game = new Game(cfg, decisions, Math.random, Date.now, { audiencePath: path.join(__dirname, 'data', 'audience.json') });
 const speech = new Speech({ maxQueue: 5, main: cfg }, broadcast, Math.random, { historyPath: path.join(__dirname, 'data', 'history.json') });
 
 game.on('state', st => broadcast({ type: 'state', state: st }));
 { const _snap = game.snapshot.bind(game); game.snapshot = () => Object.assign(_snap(), { ver: VERSION, mood: speech.mood, moodLabel: speech.moodLabel() }); }
 game.on('thanks', t => broadcast(Object.assign({ type: 'thanks' }, t)));
 game.on('buy', b => broadcast(Object.assign({ type: 'buy' }, b)));
-game.on('giftfx', f => broadcast(Object.assign({ type: 'giftfx' }, f)));
+game.on('dankfx', f => broadcast(Object.assign({ type: 'dankfx' }, f)));
 game.on('goals-changed', gl => { try { store.saveGoals(gl); } catch (e) { log('goals.json konnte nicht gespeichert werden:', e.message); } });
 app.use('/api/panel', createPanelRouter({ game, speech, cfg, log, persist: { goals: () => {}, settings: () => { try { store.saveSettings(cfg); } catch (e) { log('Einstellungen nicht gespeichert:', e.message); } } } }));
 game.on('say', ev => speech.enqueue(ev));
@@ -54,7 +55,7 @@ const handlers = {
   join: u => game.join(u),
   follow: u => game.follow(u),
   share: u => game.share(u),
-  gift: (u, name, diamonds, repeat) => { log('Geschenk', u.name, name, diamonds, 'x' + repeat); game.gift(u, name, diamonds, repeat); },
+  gift: (u, name, diamonds, repeat) => { log('Dank-Ereignis von', u.name, 'x' + repeat); game.gift(u, name, diamonds, repeat); },
   like: (n, total) => game.like(n, total),
   viewers: n => { game.viewers = n; },
   // v1.12: Auslöser fuer Test, Simulator und Panel
@@ -74,7 +75,7 @@ app.get('/api/test', (req, res) => {
   else if (t === 'share') handlers.share(u);
   else if (t === 'A' || t === 'B') game.vote(u, t);
   else if (t === 'decision') { game.phaseEndsAt = 0; game.tick(Date.now()); }
-  else if (t === 'event' || t === 'challenge' || t === 'minigame' || t === 'chat' || t === 'like') {
+  else if (t === 'event' || t === 'challenge' || t === 'minigame' || t === 'chat' || t === 'like' || t === 'help' || t === 'wish' || t === 'join') {
     // neue Test-Auslöser: nur vom eigenen Rechner. /api/test?type=event|challenge|minigame[&id=...], type=chat&u=Name&text=..., type=like&n=100
     if (!isLocalRequest(req)) return res.status(403).json({ ok: false, error: 'Nur vom eigenen Rechner (localhost) erlaubt' });
     let r = { ok: true };
@@ -83,6 +84,9 @@ app.get('/api/test', (req, res) => {
     else if (t === 'challenge') r = handlers.challenge(id);
     else if (t === 'minigame') r = handlers.minigame(id);
     else if (t === 'chat') handlers.chat(u, String(req.query.text || '').slice(0, 200));
+    else if (t === 'help') game.maybeHelp(Date.now(), true);                                   // "So kannst du mitmachen" jetzt zeigen
+    else if (t === 'wish') { game.sinceWish = 999; game.phaseEndsAt = 0; game.phase = 'pause'; game.tick(Date.now()); }   // Wunschlisten-Abstimmung jetzt
+    else if (t === 'join') handlers.join(u);
     else handlers.like(Math.max(1, Math.min(10000, Number(req.query.n) || 1)), game.likes + (Number(req.query.n) || 1));
     return res.status(r.ok ? 200 : 400).json(r);
   }
@@ -100,12 +104,13 @@ app.get('/api/status', (req, res) => {
     ereignisseGesamt: sn.evTotal, ereignisTypen: game.ev, chatNachrichten: game.chatCount, entscheidung: sn.decision ? { nr: sn.decision.no, A: sn.decision.votesA, B: sn.decision.votesB } : null, phase: game.phase });
 });
 
-setInterval(() => { speech.phase = game.phase; speech.boughtCount = game.bought.size; game.tick(); speech.tick(); broadcast({ type: 'state', state: game.snapshot() }); }, 1000);
+setInterval(() => { speech.phase = game.phase; speech.boughtCount = game.bought.size; speech.chatActive = game.chatActive(); game.tick(); speech.tick(); broadcast({ type: 'state', state: game.snapshot() }); }, 1000);
 
 const port = process.env.PORT || cfg.port;
 server.on('error', e => { if (e.code === 'EADDRINUSE') { console.log('\nFEHLER: Port ' + port + ' ist belegt. Ein altes Max-LIVE-Fenster läuft noch. Alle schwarzen Fenster schließen und neu starten.\n'); process.exit(1); } throw e; });
 server.listen(port, () => {
   log(`Max LIVE v${VERSION} läuft: Overlay http://localhost:${port}/overlay.html  (OBS: Browserquelle 1080x1920)`);
-  if (SIM) { game.conn = 'sim'; log('SIMULATOR aktiv (gefälschte Zuschauer, kein TikTok)'); require('./sim').startSim(handlers); }
+  if (IDLE) { game.conn = 'sim'; log('LEERLAUF (--idle): kein TikTok, kein Simulator'); }
+  else if (SIM) { game.conn = 'sim'; log('SIMULATOR aktiv (gefälschte Zuschauer, kein TikTok)'); require('./sim').startSim(handlers); }
   else require('./tiktok').connectTikTok(cfg, handlers, (...a) => { log(...a); const m = a.join(' '); if (/verbunden mit/.test(m)) game.conn = 'live'; else if (/getrennt|fehlgeschlagen/.test(m)) game.conn = 'wait'; });
 });

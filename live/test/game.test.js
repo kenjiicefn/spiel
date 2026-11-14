@@ -10,21 +10,30 @@ const g = new Game(cfg, decisions, rng);
 const says = []; g.on('say', e => says.push(e.category));
 const U = (n) => ({ id: 'u' + n, name: 'User' + n });
 
-// Geschenke -> Spielgeld, Top-Spender, Ziel
-g.gift(U(1), 'Rose', 1, 3);                       // 3 x 100 €
-assert.strictEqual(Math.round(g.record), 303); assert.strictEqual(g.bought.size, 4, 'kleine Ziele wurden gekauft'); assert.strictEqual(Math.round(g.konto), 303 - 20 - 45 - 60 - 90);
+// v1.13: Ein Geschenk loest NUR Dank aus (Satz, Animation) und einen kleinen FESTEN Spielgeld-Bonus (giftsGiveMoney). Kein Kurs, keine Rangliste.
+const k00 = g.konto;
+g.gift(U(1), 'Rose', 1, 3);
+assert.strictEqual(Math.round((g.konto - k00) * 100) / 100, cfg.giftBonusEuro, 'fester Bonus, egal wie viele');
 assert.ok(says.includes('rose'));
-g.gift(U(2), 'Löwe', 29, 1);                      // 2.900 € -> Ziel 500 erreicht, Rest bleibt
-assert.ok(says.some(s => /^buy_/.test(s)), 'Ziel gekauft');
+const k01 = g.konto; g.gift(U(2), 'Löwe', 29, 1); g.gift(U(2), 'Universum', 5000, 3);
+assert.strictEqual(Math.round((g.konto - k01) * 100) / 100, 2 * cfg.giftBonusEuro, 'Wert des Geschenks aendert nichts');
+assert.ok(says.includes('gift_small') && says.includes('gift_huge'));
+assert.ok(!says.includes('mama_gift') && !says.includes('topdonor_new'), 'keine gesperrten Kategorien');
+assert.ok(!g.topHelpers(3).length, 'Geschenke geben keine Punkte auf der Fan-Wand');
+assert.ok(!g.feed.some(f => /Rose|Löwe|Universum|Geschenk/i.test(f.label)), 'Kontoauszug nennt kein Geschenk');
+{ const gz = new Game(Object.assign({}, cfg, { giftsGiveMoney: false }), decisions, rng); const kz = gz.konto; gz.gift(U(1), 'Rose', 1, 1); assert.strictEqual(gz.konto, kz, 'giftsGiveMoney:false -> kein Bonus');
+  const gm = new Game(Object.assign({}, cfg, { giftMessages: false }), decisions, rng); const sm = []; gm.on('say', e => sm.push(e.category)); const tm = []; gm.on('thanks', t => tm.push(t)); const km = gm.konto; gm.gift(U(1), 'Rose', 5, 1); assert.ok(!sm.length && !tm.length && gm.konto === km, 'giftMessages:false -> ignoriert'); }
+const ev0 = []; g.on('dankfx', f => ev0.push(f)); g.gift(U(9), 'Rose', 1, 1); assert.ok(ev0[0] && !('gift' in ev0[0]) && !('amount' in ev0[0]) && !('diamonds' in ev0[0]), 'Dank-Effekt ohne Namen/Wert des Geschenks');
+{ const gd = new Game(Object.assign({}, cfg, { startKonto: 100 }), decisions, rng); const t = []; gd.on('thanks', x => t.push(x)); gd.addMoney(500, 'x', null); gd.konto = 100; gd.boost = x => x * 5; gd.gift(U(3), 'Rose', 1, 1); assert.ok(gd.konto <= 100 + cfg.giftBonusEuro * 1, 'Doppel-Minute zaehlt nicht fuer Geschenke'); }
+g.addMoney(30, 'x', null); assert.ok(says.some(s => /^buy_/.test(s)), 'Ziel gekauft');
 assert.ok(g.bought.size >= 1);
-assert.strictEqual(g.topDonors(1)[0].name, 'User2');
 
 // Follower, Teilen
 const k0 = g.konto; g.follow(U(3)); assert.strictEqual(Math.round(g.konto - k0), cfg.followEuro);
 g.share(U(3)); assert.ok(says.includes('share'));
 
 // Likes-Event
-g.like(10, 1000); assert.ok(says.includes('like_milestone'));
+g.like(10, 1000); assert.ok(says.includes('like_milestone')); assert.ok(says.includes('likes_ms'), 'Max reagiert auf Like-Marken (100/250/500 ...)');
 
 // Abstimmung A/B: Parser, eine Stimme je Nutzer (letzte zaehlt)
 assert.strictEqual(g.parseVote('a'), 'A'); assert.strictEqual(g.parseVote('Option B'), 'B'); assert.strictEqual(g.parseVote('b)'), 'B');
@@ -108,8 +117,9 @@ const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'cl
   assert.ok(goals[0].cost <= 30 && goals[goals.length - 2].cost >= 100000 && goals[goals.length - 1].cost === 1500000 && goals[goals.length - 1].final);
   const iconsJs = fs.readFileSync(path.join(__dirname, '..', 'public', 'icons.js'), 'utf8');
   for (const k of store.ICON_KEYS) assert.ok(new RegExp('\\b' + k + ': \\[').test(iconsJs), 'Symbol gezeichnet: ' + k);
-  for (const x of goals) { assert.ok(store.ICON_KEYS.includes(x.icon), 'Symbol ' + x.id); if (!x.final) assert.ok((bank['buy_' + x.id] || []).length >= 1, 'Kauf-Satz fehlt: ' + x.id); }
-  for (const c of ['cta_like', 'cta_follow', 'cta_share', 'cta_gift', 'cta_vote', 'greet_morning', 'greet_day', 'greet_evening', 'greet_night', 'mood_gut', 'mood_muede', 'mood_hungrig', 'mood_nervoes', 'quiet', 'wish_start', 'wish_result', 'milestone_100', 'milestone_1000', 'event_start', 'event_end', 'goal_next', 'regal_hint', 'live_30']) assert.ok((bank[c] || []).length >= 1, 'Kategorie fehlt: ' + c);
+  for (const x of goals) { assert.ok(store.ICON_KEYS.includes(x.icon), 'Symbol ' + x.id); if (!x.final) assert.ok((bank['buy_' + x.id] || []).length >= 1 || (bank.goal_next || []).length >= 1, 'Kauf-Satz oder Rueckfall goal_next fehlt: ' + x.id); }
+  assert.ok(goals.length >= 36, 'mindestens 16 neue Wunschobjekte (20 + 16)');
+  for (const c of ['cta_like', 'cta_follow', 'cta_share', 'cta_vote', 'greet_morning', 'greet_day', 'greet_evening', 'greet_night', 'mood_gut', 'mood_muede', 'mood_hungrig', 'mood_nervoes', 'quiet', 'wish_start', 'wish_result', 'milestone_100', 'milestone_1000', 'event_start', 'event_end', 'goal_next', 'regal_hint', 'live_30']) assert.ok((bank[c] || []).length >= 1, 'Kategorie fehlt: ' + c);
 }
 
 // Kauf: Abbuchung, Rauswurf, Event, Satz; mehrere Ziele nacheinander; Endziel wird nie gekauft
@@ -118,7 +128,7 @@ const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'cl
   g1.addMoney(20, 'x', null);
   assert.deepStrictEqual(g1.buys, ['kaffee']); assert.ok(g1.said.includes('buy_kaffee'));
   assert.ok(Math.abs(g1.konto - 3.47) < 0.01, 'Preis abgebucht'); assert.strictEqual(g1.rauswurf, r0 - 1);
-  assert.strictEqual(g1.goal.id, 'pizza');
+  assert.strictEqual(g1.goal.id, 'schlafsack');
   const g2 = newGame(c => { c.startKonto = 3000000; });
   assert.ok(g2.goal.final && g2.bought.size === g2.goals.length - 1, 'Start-Konto: Ziele uebersprungen');
   g2.addMoney(5, 'x', null); assert.strictEqual(g2.buys.length, 0);
@@ -145,14 +155,16 @@ const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'cl
 {
   const g = newGame();
   g.gift(U(41), 'Rose', 1, 2); g.follow(U(42)); g.share(U(43));
-  assert.deepStrictEqual(g.thx.map(t => t.kind), ['gift', 'follow', 'share']); assert.strictEqual(g.thx[0].amount, 200); assert.strictEqual(g.thx[0].name, 'User41');
+  assert.deepStrictEqual(g.thx.map(t => t.kind), ['dank', 'follow', 'share']); assert.strictEqual(g.thx[0].amount, 0, 'Dank ohne Betrag'); assert.strictEqual(g.thx[0].name, 'User41'); assert.ok(!/Rose|Geschenk/i.test(g.thx[0].text), 'Dank nennt kein Geschenk');
   const gl = newGame(); const k = gl.konto; gl.like(7, 7); assert.strictEqual(Math.round(gl.konto - k), 7 * freshCfg().likeEuro / freshCfg().likePer);
   const g2 = newGame(c => { c.likeEuro = 1; c.likePer = 10; }); const k2 = g2.konto; g2.like(25, 25); assert.strictEqual(Math.round(g2.konto - k2), 2); g2.like(5, 30); assert.strictEqual(Math.round(g2.konto - k2), 3, 'Rest wird mitgezaehlt');
   const g3 = newGame(); g3.addMoney(150, 'x', null); assert.ok(g3.said.includes('milestone_100')); assert.ok(!g3.said.includes('milestone_1000'));
   g3.addMoney(5000, 'x', null); assert.ok(g3.said.includes('milestone_1000'));
   const n = g3.said.filter(x => x === 'milestone_100').length; g3.addMoney(10, 'x', null); assert.strictEqual(g3.said.filter(x => x === 'milestone_100').length, n, 'Meilenstein nur einmal');
-  const g4 = newGame(); g4.gift(U(51), 'Rose', 1, 3); g4.said.length = 0; g4.gift(U(52), 'Rose', 1, 5);
-  assert.ok(g4.said.includes('topdonor_new'), 'Top-Spender-Wechsel');
+  // Fan-Wand: Punkte fuers Mitmachen, nie fuer Geschenke
+  const g4 = newGame(); g4.gift(U(51), 'Rose', 1, 3); g4.follow(U(52)); g4.share(U(52)); g4.phase = 'vote'; g4.startDecision(); g4.phase = 'vote'; g4.vote(U(53), 'A'); g4.vote(U(53), 'B');
+  const th = g4.topHelpers(3); assert.deepStrictEqual(th.map(x => [x.name, x.pts]), [['User52', 6], ['User53', 1]], 'Folgen 3 + Teilen 3, Abstimmen einmal je Entscheidung');
+  assert.ok(!g4.said.includes('topdonor_new'));
 }
 
 // Stille und Mini-Event (mit eigener Uhr)
@@ -177,12 +189,13 @@ const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'cl
   const out = []; const main = freshCfg();
   const mk = () => new Speech({ maxQueue: 5, main }, m => out.push(m), rng, { historyPath: hp, clock });
   const s1 = mk(); const seenFiles = new Set();
-  for (let i = 0; i < 24; i++) { const c = s1.pick('idle'); assert.ok(!seenFiles.has(c.file), 'keine Wiederholung vor Ende der Runde'); seenFiles.add(c.file); s1.markPlayed(c.file); t += 1000; }
+  const nIdle = bank.idle.filter(x => !x.off).length;
+  for (let i = 0; i < nIdle; i++) { const c = s1.pick('idle'); assert.ok(!seenFiles.has(c.file), 'keine Wiederholung vor Ende der Runde'); seenFiles.add(c.file); s1.markPlayed(c.file); t += 1000; }
   s1.saveHistory(); fs.writeFileSync(hp, JSON.stringify(s1.history));
   const s2 = mk();                               // Neustart: Verlauf bleibt
   const c2 = s2.pick('idle'); assert.ok(s1.history.clips[c2.file].n >= 1);
-  const items = bank.idle; const played = items.filter(x => s2.history.clips[x.file]);
-  assert.ok(played.length === items.length, 'alle gespielt'); t += 13 * 3600000;   // 13 h spaeter: Sperre vorbei
+  const items = bank.idle.filter(x => !x.off); const played = items.filter(x => s2.history.clips[x.file]);
+  assert.ok(played.length === items.length, 'alle aktiven gespielt'); t += 13 * 3600000;   // 13 h spaeter: Sperre vorbei
   assert.ok(items.map(x => x.file).includes(s2.pick('idle').file));
   const solo = s2.pick('dq1'); assert.ok(solo && solo.file, 'Einzelsaetze funktionieren');
   // Tagesform wechselt gegenueber dem letzten Live
@@ -194,7 +207,7 @@ const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'cl
   for (const [hh, cat] of [['14:00', 'greet_day'], ['19:00', 'greet_evening'], ['23:30', 'greet_night']]) { t = Date.parse('2026-11-13T' + hh + ':00'); const s5 = mk(); s5.greet(); assert.ok([...s5.queue.map(q => q.category), ...out.map(m => m.category)].includes(cat), cat); }
   // Aufforderungen: alle Arten, nie zweimal hintereinander, Abstimmen nicht waehrend der Abstimmung
   const s6 = mk(); const kinds = []; for (let i = 0; i < 30; i++) kinds.push(s6.nextCta());
-  assert.deepStrictEqual([...new Set(kinds)].sort(), ['cta_follow', 'cta_gift', 'cta_like', 'cta_share', 'cta_vote']);
+  assert.deepStrictEqual([...new Set(kinds)].sort(), ['cta_follow', 'cta_like', 'cta_share', 'cta_vote'], 'nur Folgen/Liken/Teilen/Abstimmen (cta_chat erst mit Clips), nie Geschenke');
   for (let i = 1; i < kinds.length; i++) assert.notStrictEqual(kinds[i], kinds[i - 1]);
   s6.phase = 'vote'; for (let i = 0; i < 30; i++) assert.notStrictEqual(s6.nextCta(), 'cta_vote');
   // Dauerreden-Modus aus: nichts von allein
@@ -217,7 +230,7 @@ const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'cl
   for (const bad of [{ name: '', cost: 5, icon: 'stern' }, { name: 'x', cost: -5, icon: 'stern' }, { name: 'x', cost: 'abc', icon: 'stern' }, { name: 'x', cost: 5, icon: '../evil' }, { name: 'x', cost: 5, icon: 'stern', rauswurfDelta: 999 }, { name: 'x', cost: 1e12, icon: 'stern' }, { name: 'x', cost: {}, icon: 'stern' }]) assert.ok(!run(Object.assign({ a: 'goal.add' }, bad)).ok, JSON.stringify(bad));
   assert.ok(run({ a: 'goal.add', name: 'x'.repeat(500), cost: 5, icon: 'stern' }).ok); assert.ok(gm.goals[gm.goals.length - 2].name.length <= 28, 'Name gekuerzt');
   assert.ok(run({ a: 'goal.update', id: ng.id, cost: 90000000 }).ok && ng.cost === 90000000); assert.ok(!run({ a: 'goal.update', id: 'nix', cost: 5 }).ok);
-  assert.ok(run({ a: 'goal.move', id: gm.goals[1].id, dir: -1 }).ok && gm.goals[0].id === 'pizza');
+  assert.ok(run({ a: 'goal.move', id: gm.goals[1].id, dir: -1 }).ok && gm.goals[0].id === 'schlafsack');
   assert.ok(run({ a: 'goal.target', id: 'webcam' }).ok && gm.goal.id === 'webcam');
   assert.ok(run({ a: 'goal.buy' }).ok && gm.bought.has('webcam') && gm.konto === 3.47, 'sofort erreichen ohne Abbuchung');
   assert.ok(run({ a: 'goal.skip' }).ok); assert.ok(run({ a: 'goal.reset' }).ok && gm.bought.size === 0);

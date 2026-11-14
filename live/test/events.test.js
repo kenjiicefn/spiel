@@ -8,6 +8,7 @@ const { Game } = require('../game');
 const store = require('../store');
 const panel = require('../panel');
 const ex = require('../events');
+const rules = require('../rules');
 const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'decisions.json'), 'utf8'));
 const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'public', 'clips', 'lines.json'), 'utf8'));
 let seed = 11; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -20,7 +21,7 @@ function mk(mod) {
   if (mod) mod(c);
   const g = new Game(c, decisions, rng, clock);
   g.said = []; g.on('say', e => g.said.push(e));
-  g.fx = []; g.on('giftfx', f => g.fx.push(f));
+  g.fx = []; g.on('dankfx', f => g.fx.push(f));
   return g;
 }
 const cats = g => g.said.map(s => s.category);
@@ -29,16 +30,18 @@ const advance = (g, ms) => { T += ms; g.tick(T); };
 // ---------- Definitionen ----------
 {
   const c = store.loadConfig();
-  assert.ok(c.eventDefs.length >= 12, 'mindestens 12 Events');
-  assert.ok(c.challengeDefs.length >= 6 && c.minigameDefs.length >= 3);
+  assert.ok(c.eventDefs.length >= 27, 'mindestens 27 Events (17 + 10 neue)');
+  assert.ok(c.challengeDefs.length >= 14 && c.minigameDefs.length >= 6, 'mehr Challenges und Mini-Spiele');
+  for (const t of ['riddle', 'poll', 'guess']) assert.ok(c.minigameDefs.some(m => m.type === t), 'Mini-Spiel-Art ' + t);
+  assert.ok(c.challengeDefs.every(d => ['likes', 'chat', 'chatters', 'follows', 'shares'].includes(d.type)), 'Challenges nur Likes, Chat, Follower, Teilen, Chatter');
   for (const d of c.eventDefs) {
     assert.ok(d.title && d.text && d.icon && d.durSec >= 3 && d.weight >= 0, d.id);
     assert.ok(ex.ANIMS.includes(d.anim) && ex.SOUNDS.includes(d.sound), 'Animation/Ton ' + d.id);
     const chain = ['ev_' + d.id, d.say.category, d.say.fallback].filter(Boolean);
     assert.ok(chain.some(k => (bank[k] || []).some(x => x.voice === d.say.who)), 'vorhandener Sprachclip fuer ' + d.id);
-    assert.ok(!ex.GIFT_RE.test(d.title + ' ' + d.text), 'keine Geschenk-Woerter ' + d.id);
+    assert.ok(!rules.find(d.title + ' ' + d.text) && !rules.findGamble(d.title + ' ' + d.text), 'keine verbotenen Woerter ' + d.id);
   }
-  for (const d of [...c.challengeDefs, ...c.minigameDefs]) assert.ok(!ex.GIFT_RE.test(JSON.stringify(d)), 'keine Geschenk-Woerter ' + d.id);
+  for (const d of [...c.challengeDefs, ...c.minigameDefs]) { const t = [d.title, d.hint, d.prompt, ...(d.words || []), ...(d.items || []).flatMap(x => [x.q, x.a])].join(' | '); assert.ok(!rules.find(t) && !rules.findGamble(t), 'keine verbotenen Woerter ' + d.id); }
   for (const k of ['events.json', 'challenges.json', 'minigames.json']) {
     const ids = JSON.parse(fs.readFileSync(path.join(__dirname, '..', k), 'utf8')).map(x => x.id);
     assert.strictEqual(new Set(ids).size, ids.length, 'IDs eindeutig in ' + k);
@@ -63,10 +66,10 @@ const advance = (g, ms) => { T += ms; g.tick(T); };
 // ---------- Zufalls-Events ----------
 {
   const g = mk(); g.setKonto(1000); g.rauswurf = 40;
-  const r = g.dir.startEvent('glueckspilz', { manual: true });
+  const r = g.dir.startEvent('fund-gebuesch', { manual: true });
   assert.ok(r.ok && g.konto > 1000, 'Fund: Geld');
-  const s = g.snapshot(); assert.strictEqual(s.zevent.id, 'glueckspilz'); assert.ok(s.zevent.delta.konto >= 25);
-  assert.ok(cats(g).includes('ev_glueckspilz') && g.said.at(-1).fallback.includes('outcome_good'), 'Sprachclip mit Rueckfall-Kategorien');
+  const s = g.snapshot(); assert.strictEqual(s.zevent.id, 'fund-gebuesch'); assert.ok(s.zevent.delta.konto >= 25);
+  assert.ok(cats(g).includes('ev_fund-gebuesch') && g.said.at(-1).fallback.includes('outcome_good'), 'Sprachclip mit Rueckfall-Kategorien');
   assert.ok(!g.dir.startEvent('polizei', { manual: true }).ok, 'nur ein Event gleichzeitig');
   advance(g, 8000); assert.strictEqual(g.snapshot().zevent, null, 'Event endet');
   g.dir.startEvent('polizei', { manual: true }); assert.strictEqual(g.rauswurf, 48); advance(g, 9000);
@@ -116,12 +119,12 @@ const advance = (g, ms) => { T += ms; g.tick(T); };
   assert.ok(!g.dir.startChallenge('likes150', { manual: true }).ok && !g.dir.startMini(null, { manual: true }).ok, 'eine Aktivitaet gleichzeitig');
   g.like(100, 100); assert.strictEqual(g.snapshot().challenge.progress, 100); advance(g, 1000);
   g.like(200, 300); let c = g.snapshot().challenge;
-  assert.strictEqual(c.state, 'done'); assert.strictEqual(c.ok, true); assert.ok(g.konto > 100000 + 300 + 40 && g.rauswurf === 47, 'Belohnung: Geld und weniger Rauswurf'); assert.ok(cats(g).includes('outcome_good'));
+  assert.strictEqual(c.state, 'done'); assert.strictEqual(c.ok, true); assert.ok(g.konto > 100000 + 300 + 40 && g.rauswurf === 47, 'Belohnung: Geld und weniger Rauswurf'); assert.ok(cats(g).includes('challenge_ok') && g.said.find(x => x.category === 'challenge_ok').fallback === 'outcome_good', 'neue Kategorie mit Rueckfall auf vorhandene');
   assert.ok(g.feed.some(f => /Challenge geschafft/.test(f.label)));
   advance(g, 8000); assert.strictEqual(g.snapshot().challenge, null, 'Anzeige verschwindet');
   // Misserfolg: kleine Strafe
   g.setKonto(100000); g.rauswurf = 50; g.dir.startChallenge('likes300', { manual: true }); g.like(10, 310); advance(g, 91000);
-  c = g.snapshot().challenge; assert.strictEqual(c.state, 'done'); assert.strictEqual(c.ok, false); assert.ok(g.konto < 100010 && g.konto >= 100010 - 100 && g.rauswurf === 52, 'Strafe klein'); assert.ok(cats(g).includes('outcome_bad'));
+  c = g.snapshot().challenge; assert.strictEqual(c.state, 'done'); assert.strictEqual(c.ok, false); assert.ok(g.konto < 100010 && g.konto >= 100010 - 100 && g.rauswurf === 52, 'Strafe klein'); assert.ok(cats(g).includes('challenge_fail'));
   advance(g, 8000);
   // Chat: eine Nachricht je Person alle 2 s, auch A/B-Stimmen zaehlen als Chat
   g.dir.startChallenge('chat20', { manual: true });
@@ -155,7 +158,7 @@ const advance = (g, ms) => { T += ms; g.tick(T); };
   advance(g, 31000); m = g.snapshot().mini; assert.strictEqual(m.state, 'result');
   assert.ok(m.result.winner && ['User1', 'User2', 'User3'].includes(m.result.winner.name) && /Es fiel (KOPF|ZAHL)/.test(m.result.info));
   assert.ok(g.konto > 1000, 'Gewinner bekommt Spielgeld'); assert.strictEqual(g.snapshot().honor.wins, 1); assert.ok(g.feed.some(f => /Mini-Spiel: User/.test(f.label)));
-  assert.ok(!g.topDonors(3).length, 'Mini-Spiel-Gewinn macht niemanden zum Top-Spender');
+  assert.ok(g.topHelpers(3).length && g.topHelpers(3)[0].pts >= 5, 'Mini-Spiel-Sieg gibt Punkte auf der Fan-Wand (5 + 1 fuers Mitmachen)');
   advance(g, 10000); assert.strictEqual(g.snapshot().mini, null);
   // Zahlenraten: "1" und "2" sind hier Tipps, keine A/B-Stimmen
   g.dir.startMini('zahlenraten', { manual: true });
@@ -208,13 +211,13 @@ const advance = (g, ms) => { T += ms; g.tick(T); };
   assert.deepStrictEqual(g.snapshot().honor, { name: 'User2', wins: 2 });
 }
 
-// ---------- Geschenk-Stufen ----------
+// ---------- Dank-Stufen ----------
 {
   const g = mk();
   const tier = (d, n = 1, name = 'Rose') => { g.fx.length = 0; g.gift(U(1), name, d, n); return g.fx[0]; };
   assert.strictEqual(tier(1).tierName, 'klein'); assert.strictEqual(tier(9).tierName, 'klein'); assert.strictEqual(tier(10).tierName, 'mittel'); assert.strictEqual(tier(99).tierName, 'mittel');
   assert.strictEqual(tier(100).tierName, 'groß'); assert.strictEqual(tier(499).tierName, 'groß'); assert.strictEqual(tier(500).tierName, 'riesig'); assert.strictEqual(tier(1, 600).tierName, 'riesig', 'Serie zaehlt mit');
-  const f = tier(29, 1, 'Löwe'); assert.ok(f.name === 'User1' && f.gift === 'Löwe' && f.amount === 2900 && f.scale === 1);
+  const f = tier(29, 1, 'Löwe'); assert.ok(f.name === 'User1' && f.scale === 1 && !('gift' in f) && !('amount' in f) && !('diamonds' in f), 'nur Name und Stufe, kein Geschenk-Name, kein Wert');
   assert.ok(cats(g).includes('gift_big') || cats(g).includes('gift_small'), 'Max reagiert mit vorhandenem Clip');
   g.cfg.giftFx.scale = 1.5; assert.strictEqual(tier(1).scale, 1.5); g.cfg.giftFx.scale = 99; assert.strictEqual(tier(1).scale, 3);
   g.cfg.giftFx.enabled = false; assert.strictEqual(tier(1), undefined); g.cfg.giftFx.enabled = true;
@@ -235,10 +238,10 @@ const advance = (g, ms) => { T += ms; g.tick(T); };
   assert.ok(run({ a: 'decision.hold', v: 1 }).ok && gm.holdDecisions); assert.ok(run({ a: 'decision.hold', v: 0 }).ok && !gm.holdDecisions);
   assert.ok(run({ a: 'challenge.start', id: 'chat20' }).ok && gm.dir.ch); assert.ok(!run({ a: 'mini.start' }).ok); assert.ok(run({ a: 'challenge.stop' }).ok && !gm.dir.ch); assert.ok(!run({ a: 'challenge.stop' }).ok);
   assert.ok(run({ a: 'mini.start', id: 'muenzwurf' }).ok && gm.dir.mini); assert.ok(run({ a: 'mini.stop' }).ok);
-  for (const [k, v] of [['eventsOn', false], ['challengesOn', false], ['miniOn', false], ['giftFxOn', false], ['calm', true], ['eventMinMin', 2], ['eventMaxMin', 8], ['giftFxScale', 1.5]]) assert.ok(run({ a: 'setting.set', key: k, v }).ok, k);
+  for (const [k, v] of [['eventsOn', false], ['challengesOn', false], ['miniOn', false], ['dankFxOn', false], ['calm', true], ['eventMinMin', 2], ['eventMaxMin', 8], ['dankFxScale', 1.5]]) assert.ok(run({ a: 'setting.set', key: k, v }).ok, k);
   assert.strictEqual(c.zufallsEvents.enabled, false); assert.strictEqual(c.calm, true); assert.strictEqual(c.giftFx.scale, 1.5); assert.strictEqual(c.zufallsEvents.minMin, 2);
   assert.ok(!run({ a: 'zevent.start' }).ok, 'ruhiger Modus sperrt');
-  for (const [k, v] of [['eventMinMin', 0], ['eventMinMin', 'x'], ['giftFxScale', 10], ['calm', 'ja'], ['eventsOn', 1]]) assert.ok(!run({ a: 'setting.set', key: k, v }).ok, k);
+  for (const [k, v] of [['eventMinMin', 0], ['eventMinMin', 'x'], ['dankFxScale', 10], ['calm', 'ja'], ['eventsOn', 1]]) assert.ok(!run({ a: 'setting.set', key: k, v }).ok, k);
   const ps = panel.panelState(ctx); assert.ok(ps.lists.events.length >= 12 && ps.lists.challenges.length >= 6 && ps.lists.minis.length >= 3); assert.strictEqual(ps.settings.calm, true);
   // Einstellungen: Rundlauf Datei
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'maxlive-v12-'));

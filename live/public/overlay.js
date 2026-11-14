@@ -1,4 +1,4 @@
-const CLIENT_VER = '1.12.0';
+const CLIENT_VER = '1.13.0';
 'use strict';
 // Overlay-Client: zeigt den Spielzustand, spielt die Max-/Mama-Sätze ab (Mund bewegt sich zur Lautstärke).
 const $ = id => document.getElementById(id);
@@ -7,7 +7,9 @@ if (/[?&]debug/.test(location.search)) document.body.classList.add('debug');   /
 function fit() { const s = Math.min(innerWidth / 1080, innerHeight / 1920); stage.style.transform = `scale(${s})`; }
 addEventListener('resize', fit); fit();
 
-const fmt = n => Math.round(n).toLocaleString('de-DE') + ' €';
+// Alle Betraege sind Spielgeld und tragen die Einheit "Spiel-€" (nie nur "€")
+const num = n => Math.round(n).toLocaleString('de-DE');
+const fmt = n => num(n) + ' Spiel-€';
 let st = null, lastKonto = null;
 const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
 ws.onmessage = ev => {
@@ -16,7 +18,7 @@ ws.onmessage = ev => {
   else if (m.type === 'say') say(m);
   else if (m.type === 'thanks') thanks(m);
   else if (m.type === 'buy') buyFx(m.goal);
-  else if (m.type === 'giftfx' && window.FX) FX.gift(m);
+  else if (m.type === 'dankfx' && window.FX) FX.dank(m);
 };
 ws.onclose = () => setTimeout(() => location.reload(), 3000);
 
@@ -24,6 +26,7 @@ function render() {
   const s = st;
   $('round').textContent = 'Runde ' + s.round;
   $('record').textContent = fmt(s.record);
+  renderTexts(s);
   let wb = document.getElementById('warnold');
   if (s.ver !== CLIENT_VER) {                 // Programm im schwarzen Fenster ist aelter/anders als diese Seite
     if (!wb) { wb = document.createElement('div'); wb.id = 'warnold'; wb.style.cssText = 'position:absolute;left:0;right:0;top:0;z-index:99;background:#d11;color:#fff;font:800 34px sans-serif;padding:18px;text-align:center'; document.getElementById('stage').appendChild(wb); }
@@ -34,19 +37,18 @@ function render() {
   if (dot) { dot.className = 'dot ' + (s.conn === 'live' ? 'live' : s.conn === 'sim' ? 'sim' : 'wait'); dot.title = cn ? cn.textContent : ''; }
   if (lastKonto !== null && Math.round(s.konto) !== Math.round(lastKonto)) { $('konto').classList.remove('pulse'); void $('konto').offsetWidth; $('konto').classList.add('pulse'); }
   lastKonto = s.konto;
-  $('konto').textContent = fmt(s.konto);
-  { const L = $('konto').textContent.length; $('konto').style.fontSize = (L <= 7 ? 112 : L <= 9 ? 92 : L <= 11 ? 76 : 62) + 'px'; }
+  { const t = num(s.konto); $('konto').innerHTML = esc(t) + '<small class="unit">Spiel-€</small>'; const L = t.length; $('konto').style.fontSize = (L <= 4 ? 108 : L <= 6 ? 92 : L <= 8 ? 76 : 62) + 'px'; }
   $('rw').textContent = s.rauswurf + ' %'; $('rwbar').style.width = s.rauswurf + '%';
   $('goalname').textContent = s.goal.name;
   $('goalicon').innerHTML = iconSvg(s.goal.icon, 44);
   $('mood').textContent = s.moodLabel || '–';
-  $('goalval').textContent = fmt(Math.min(s.konto, s.goal.cost)) + ' / ' + fmt(s.goal.cost);
+  { const t = num(Math.min(s.konto, s.goal.cost)) + ' / ' + num(s.goal.cost) + ' Spiel-€'; $('goalval').textContent = t; $('goalval').style.fontSize = (t.length <= 20 ? 26 : t.length <= 25 ? 22 : 19) + 'px'; }
   $('goalbar').style.width = Math.min(100, (s.konto / s.goal.cost) * 100) + '%';
   renderShelf(s); renderHelp(s);
   if (window.FX) FX.render(s);
   const into = s.likes % s.likeEvent.every;
   $('likebar').style.width = (into / s.likeEvent.every * 100) + '%';
-  $('liketext').textContent = `❤ ${into} / ${s.likeEvent.every} Likes = Glücks-Event`;
+  $('liketext').textContent = `❤ ${into} / ${s.likeEvent.every} Likes bis zum Like-Meilenstein`;
   // Entscheidung
   const d = s.decision, secs = Math.max(0, Math.ceil((s.phaseEndsAt - Date.now()) / 1000));
   if (d) {
@@ -64,7 +66,7 @@ function render() {
     $('optB').className = 'opt b' + (r ? (r.pick === 'B' ? ' win' : ' lose') : '');
     $('status').textContent = r && r.wish ? `Ihr habt ${r.pick} gewählt (${r.votesA}:${r.votesB}) · Max spart jetzt auf: ${r.goal}`
       : r
-      ? `Ihr habt ${r.pick} gewählt (${r.votesA}:${r.votesB}) · ${r.win ? 'Treffer' : 'Fehlschlag'}: ${r.money >= 0 ? '+' : ''}${r.money} € · Rauswurf ${r.rw >= 0 ? '+' : ''}${r.rw} %`
+      ? `Ihr habt ${r.pick} gewählt (${r.votesA}:${r.votesB}) · ${r.win ? 'Treffer' : 'Fehlschlag'}: ${r.money >= 0 ? '+' : ''}${r.money} Spiel-€ · Rauswurf ${r.rw >= 0 ? '+' : ''}${r.rw} %`
       : (wish ? 'Schreib A oder B: Was soll Max kaufen?' : 'Schreib A oder B in den Chat!');
   } else {
     $('decision').className = 'vote'; $('icoA').innerHTML = ''; $('icoB').innerHTML = '';
@@ -73,21 +75,24 @@ function render() {
     $('timer').textContent = ''; $('cntA').textContent = '0'; $('cntB').textContent = '0';
     $('nameA').textContent = ''; $('nameB').textContent = ''; $('fxA').textContent = ''; $('fxB').textContent = '';
     $('optA').className = 'opt a'; $('optB').className = 'opt b';
-    $('status').textContent = 'Spenden und Follower füllen das Live-Konto.';
+    $('status').textContent = 'Gleich geht\'s weiter · schreib A oder B, wenn es losgeht';
   }
   const vh = (s.voters || []).map(v => `<div class="${v.choice}">${esc(v.name)}: ${v.choice}</div>`).join('');
-  const lc = s.lastChat ? `<div class="lc">Zuletzt im Chat: ${esc(s.lastChat.name)}: „${esc(s.lastChat.text)}“ ${s.lastChat.vote ? '→ Stimme ' + s.lastChat.vote : '→ keine Stimme'}</div>` : '';
+  const lc = s.lastChat ? `<div class="lc">Zuletzt im Chat: ${esc(s.lastChat.name)} ${s.lastChat.vote ? '→ Stimme ' + s.lastChat.vote : '→ keine Stimme'}</div>` : '';
   $('voters').innerHTML = vh + lc;
-  $('donors').innerHTML = (s.topDonors || []).map((x, i) => `<div class="row2"><span class="n ${i === 0 ? 'gold' : ''}">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)}</span><span class="v">${fmt(x.total)}</span></div>`).join('') || '<div class="row2"><span class="n">Noch niemand</span></div>'
+  $('donors').innerHTML = (s.topHelpers || []).map((x, i) => `<div class="row2"><span class="n ${i === 0 ? 'gold' : ''}">${['🥇', '🥈', '🥉'][i] || ''} @${esc(x.name)}</span><span class="v">${x.pts} Pkt</span></div>`).join('') || '<div class="row2"><span class="n">Noch niemand · mach gern mit</span></div>';
   if (s.honor) $('donors').innerHTML += `<div class="row2 honor"><span class="n">🏆 ${esc(s.honor.name)}</span><span class="v">${s.honor.wins} ${s.honor.wins === 1 ? 'Sieg' : 'Siege'}</span></div>`;
   $('feed').innerHTML = [...(s.feed || [])].reverse().map(f => `<div class="row2"><span class="n">${esc(f.label)}</span><span class="v ${f.amount < 0 ? 'neg' : ''}">${f.amount >= 0 ? '+' : ''}${fmt(f.amount)}</span></div>`).join('');
 }
 const wfx = o => `kostet ${fmt(o.cost)}${o.rauswurfDelta ? ' · Rauswurf ' + (o.rauswurfDelta > 0 ? '+' : '') + o.rauswurfDelta + ' %' : ''}`;
-const fx = o => [o.gain ? '+' + o.gain + ' €' : '', o.loss ? '−' + o.loss + ' €' : ''].filter(Boolean).join(' / ') + `${o.gain || o.loss ? ' · ' : ''}${o.chance}% Chance · Rauswurf ${o.rauswurf >= 0 ? '+' : ''}${o.rauswurf} %`;
+// Entscheidungen: kein Prozentwert fuer die Zuschauer, nur ein Risiko-Wort (Abstimmen kostet nichts)
+const risk = c => (c >= 90 ? 'sicher' : c >= 65 ? 'geringes Risiko' : c >= 45 ? 'mittleres Risiko' : 'hohes Risiko');
+const fx = o => [o.gain ? '+' + o.gain + ' Spiel-€' : '', o.loss ? '−' + o.loss + ' Spiel-€' : ''].filter(Boolean).join(' / ') + `${o.gain || o.loss ? ' · ' : ''}${risk(o.chance)} · Rauswurf ${o.rauswurf >= 0 ? '+' : ''}${o.rauswurf} %`;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 setInterval(() => { if (st) render(); }, 500);
 
-// ---------- Regal / Wunschliste ----------
+// ---------- Regal / Wunschliste (in Seiten, damit es auch mit vielen Wunschobjekten nicht ueberlaeuft) ----------
+const PAGE = 20, PAGE_MS = 9000;
 let shelfKey = '', knownBought = null, popIds = new Set();
 function renderShelf(s) {
   const gl = s.goals || [];
@@ -95,55 +100,71 @@ function renderShelf(s) {
   if (knownBought) for (const id of bought) if (!knownBought.has(id)) popIds.add(id);
   knownBought = bought;
   const d = s.decision, wish = d && d.kind === 'wish' && !d.result;
-  const key = JSON.stringify([gl.map(g => [g.id, g.icon, g.bought]), s.goalId, wish ? [d.a.goalId, d.b.goalId] : 0, [...popIds]]);
-  $('rcount').textContent = `${gl.filter(g => g.bought && !g.final).length} von ${gl.filter(g => !g.final).length} gekauft`;
+  const n = gl.length, pages = Math.max(1, Math.ceil(n / PAGE)), pageOf = id => Math.floor(Math.max(0, gl.findIndex(g => g.id === id)) / PAGE);
+  // Seite waehlen: Abstimmung = Seite der Kandidaten, Kauf = Seite des Kaufs, sonst reihum (Start bei der Seite mit dem naechsten Ziel)
+  let page = (pageOf(s.goalId) + Math.floor(Date.now() / PAGE_MS)) % pages;
+  if (wish) { const pa = pageOf(d.a.goalId), pb = pageOf(d.b.goalId); page = pa === pb ? pa : (Math.floor(Date.now() / 4000) % 2 ? pb : pa); }
+  else if (popIds.size) page = pageOf([...popIds][0]);
+  const key = JSON.stringify([gl.map(g => [g.id, g.icon, g.bought]), s.goalId, wish ? [d.a.goalId, d.b.goalId] : 0, [...popIds], page]);
+  const real = gl.filter(g => !g.final);
+  $('rcount').textContent = `${real.filter(g => g.bought).length} von ${real.length} gekauft`;
+  $('rpage').textContent = pages > 1 ? Array.from({ length: pages }, (_, i) => (i === page ? '●' : '○')).join(' ') : '';
   if (key === shelfKey) return;
   shelfKey = key;
-  const n = gl.length, rows = n <= 22 ? 2 : 3, per = Math.ceil(n / rows);
-  const size = Math.max(22, Math.min(50, Math.floor(970 / per) - 8, rows === 3 ? 34 : 50));
-  $('shelf').innerHTML = gl.map(g => {
+  const per = Math.min(PAGE, n), cols = Math.ceil(per / 2), w = Math.floor(970 / cols), size = Math.min(54, w - 14);
+  $('shelf').innerHTML = gl.slice(page * PAGE, page * PAGE + PAGE).map(g => {
     const cls = ['slot', g.bought ? 'bought' : 'open', g.id === s.goalId && !g.final ? 'next' : '', g.final ? 'final' : '', popIds.has(g.id) ? 'pop' : '',
       wish && g.id === d.a.goalId ? 'cand ca' : '', wish && g.id === d.b.goalId ? 'cand cb' : ''].join(' ');
-    return `<div class="${cls}" style="width:${Math.floor(970 / per)}px;height:${size + 4}px" title="${esc(g.name)}">${iconSvg(g.icon, size)}</div>`;
+    return `<div class="${cls}" style="width:${w}px;height:${size + 4}px" title="${esc(g.name)}">${iconSvg(g.icon, size)}</div>`;
   }).join('');
   if (popIds.size) setTimeout(() => { popIds.clear(); shelfKey = ''; }, 1200);
 }
 
-// ---------- "So hilfst du" (Werte kommen aus der config.json) ----------
-let slideIdx = 0, slideKey = '', lastSlideAt = 0;
-const eur = n => (Math.round(n * 100) / 100).toLocaleString('de-DE') + ' €';
-function helpSlides(h) {
-  const like = h.likePer > 1 ? `${h.likePer} LIKES = <b>+${eur(h.likeEuro)}</b>` : `LIKE = <b>+${eur(h.like)}</b>`;
-  return [
-    ['herz', like, 'einfach aufs Herz tippen'],
-    ['folgen', `FOLGEN = <b>+${eur(h.follow)}</b>`, ''],
-    ['teilen', `TEILEN = <b>+${eur(h.share)}</b>`, ''],
-    ['rose', `ROSE = <b>+${eur(h.rose)}</b>`, ''],
-    ['geschenk', `GESCHENK = <b>GELD</b>`, `1 💎 = ${eur(h.diamond)}`]
-  ];
-}
+// ---------- Mitmach-Feld: nur EIN Feld, drei Zustaende ----------
+// "So kannst du mitmachen" (selten, nur wenn der Chat aktiv ist, freundlich: Liken, Folgen, Teilen, Chatten, Abstimmen),
+// sonst das Tagesziel (Chat-Nachrichten), bei der Bonus-Minute der Bonus-Hinweis, bei Challenge/Mini-Spiel die Leiste aus fx.js.
+let slideKey = '';
+const fill = (t, o) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : m));
 function renderHelp(s) {
-  const h = s.help, box = $('help');
-  box.classList.toggle('off', !h || !h.enabled);
-  if (!h || !h.enabled) return;
-  const slides = helpSlides(h);
-  const evOn = !!s.event;
-  const key = JSON.stringify([slides, evOn]);
-  if (key !== slideKey) {
-    slideKey = key;
-    $('slides').innerHTML = slides.map(x => `<div class="slide">${iconSvg(x[0], 56)}<span>${x[1]}</span><small>${x[2]}</small></div>`).join('')
-      + `<div class="slide ev" id="evslide">${iconSvg('stern', 56)}<span>DOPPEL-MINUTE x${s.event ? s.event.mult : 2}!</span><small id="evleft"></small></div>`;
-    $('hdots').innerHTML = slides.map(() => '<i></i>').join('');
+  const h = s.help || {}, d = s.daily, ev = s.event, txt = s.texts || {}, act = !!(s.challenge || s.mini);
+  const showBonus = !!ev && !act, showHelp = !!(h.enabled && h.show) && !act && !showBonus, showDaily = !!d && !act && !showHelp && !showBonus;
+  $('help').classList.toggle('off', !showHelp); $('daily').classList.toggle('off', !showDaily); $('bonus').classList.toggle('off', !showBonus);
+  if (showHelp) {
+    const sl = h.slides || [], key = JSON.stringify(sl);
+    if (key !== slideKey) {
+      slideKey = key;
+      $('slides').innerHTML = sl.map(x => `<div class="slide">${iconSvg(x.icon, 60)}<div class="tx"><span>${esc(x.t)}</span><small>${esc(x.s)}</small></div></div>`).join('');
+      $('hdots').innerHTML = sl.map(() => '<i></i>').join('');
+    }
+    const idx = sl.length ? Math.floor(Math.max(0, Date.now() - (h.endsAt - (h.showMs || 24000))) / (h.slideMs || 6000)) % sl.length : 0;
+    const els = $('slides').children, dots = $('hdots').children;
+    for (let i = 0; i < els.length; i++) els[i].classList.toggle('on', i === idx);
+    for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === idx);
   }
-  const now = Date.now();
-  if (now - lastSlideAt > 4500) { lastSlideAt = now; slideIdx = (slideIdx + 1) % slides.length; }
-  const els = $('slides').children, dots = $('hdots').children;
-  for (let i = 0; i < els.length; i++) els[i].classList.toggle('on', evOn ? i === els.length - 1 : i === slideIdx);
-  for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === slideIdx);
-  if (evOn) $('evleft').textContent = 'noch ' + Math.max(0, Math.ceil((s.event.endsAt - now) / 1000)) + ' s · Geschenke, Folgen, Teilen zählen mehr';
+  if (showDaily) {
+    const pct = Math.min(1, d.count / Math.max(1, d.target)), t = txt.daily || {};
+    $('dtag').textContent = d.done ? 'GESCHAFFT!' : (t.title || 'TAGESZIEL · MITMACHEN');
+    $('dbari').style.width = (d.done ? 100 : pct * 100) + '%';
+    $('dbart').textContent = d.done ? (t.done || '') : `${num(d.count)} / ${num(d.target)} ${t.unit || 'Chat-Nachrichten'}`;
+    $('daily').classList.toggle('done', !!d.done);
+  }
+  if (showBonus) { $('bonust').textContent = fill(txt.bonus, { mult: ev.mult }); $('bonusleft').textContent = 'noch ' + Math.max(0, Math.ceil((ev.endsAt - Date.now()) / 1000)) + ' s'; }
 }
 
-// ---------- Danke-Streifen ----------
+// Texte aus texts.json: Kassenbon-Stempel, Fan-Wand-Titel und die rotierende Hinweisleiste (Spielgeld, kein echtes Geld, KI-Stimme)
+let noticeIdx = -1;
+function renderTexts(s) {
+  const t = s.texts || {};
+  if (t.bon && $('bonstamp').textContent !== t.bon) $('bonstamp').textContent = t.bon;
+  if (t.fan && t.fan.title && $('fantitle').textContent !== t.fan.title) $('fantitle').textContent = t.fan.title;
+  const list = t.ticker || [];
+  if (list.length) {
+    const i = Math.floor(Date.now() / ((t.tickerSec || 7) * 1000)) % list.length;
+    if (i !== noticeIdx) { noticeIdx = i; const el = $('noticet'); el.classList.remove('in'); void el.offsetWidth; el.textContent = list[i]; el.classList.add('in'); }
+  }
+}
+
+// ---------- Danke-Streifen (statt der Like-Leiste): Dank, Folgen, Teilen, Willkommen, Like-Marken. Nur Namen, nie Chat-Text ----------
 const thxQ = []; let thxBusy = false;
 function thanks(t) {
   thxQ.push(t); while (thxQ.length > 4) thxQ.shift();
@@ -153,9 +174,10 @@ function nextThx() {
   const t = thxQ.shift(), el = $('thx');
   if (!t) { thxBusy = false; el.className = 'thx'; return; }
   thxBusy = true;
-  const icon = t.kind === 'gift' ? 'geschenk' : t.kind === 'follow' ? 'folgen' : 'teilen';
+  const icon = t.kind === 'follow' ? 'folgen' : t.kind === 'share' ? 'teilen' : t.kind === 'welcome' ? 'folgen' : 'herz';
+  const line = t.kind === 'dank' ? `DANKE @${esc(t.name)} ♥` : t.kind === 'welcome' ? `HALLO @${esc(t.name)} · ${esc(t.text)}` : t.kind === 'likes' ? esc(t.text) : `DANKE @${esc(t.name)} · ${esc(t.text)}`;
   el.className = 'thx on ' + t.kind;
-  el.innerHTML = `${iconSvg(icon, 40)}<span class="t">DANKE @${esc(t.name)} · ${esc(t.text)}</span><span class="amt">+${fmt(t.amount)}</span>`;
+  el.innerHTML = `${iconSvg(icon, 40)}<span class="t">${line}</span>${t.amount > 0 ? `<span class="amt">+${fmt(t.amount)}</span>` : ''}`;
   setTimeout(nextThx, 3200);
 }
 

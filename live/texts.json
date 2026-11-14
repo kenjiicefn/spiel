@@ -1,0 +1,41 @@
+{
+  "_hinweis": "Hinweis-Texte im Overlay. Werden vom Regel-Check (npm run lint:rules) mitgeprüft. Platzhalter: {like} {follow} {share} (Spiel-€ je Aktion, aus config.json).",
+  "bon": "SPIELGELD · KEIN ECHTES GELD",
+  "tickerSec": 7,
+  "ticker": [
+    "COMIC-SPIEL · ALLE BETRÄGE SIND SPIELGELD",
+    "KEIN ECHTES GELD · KEINE GEWINNE · KEINE AUSZAHLUNG",
+    "MAX' STIMME IST KI-GENERIERT",
+    "NUR UNTERHALTUNG · NIEMAND MUSS ETWAS TUN",
+    "SCHREIB A ODER B IN DEN CHAT UND ENTSCHEIDE MIT",
+    "FIGUREN UND GESCHICHTE SIND ERFUNDEN"
+  ],
+  "help": {
+    "like": [
+      { "t": "Gefällt dir der Live? Ein Like freut Max", "s": "freiwillig · +{like} Spiel-€ fürs Max-Konto" },
+      { "t": "Tipp aufs Herz, wenn dir etwas gefällt", "s": "Likes füllen das Spielgeld-Konto" },
+      { "t": "Likes zeigen Max, was dir gefällt", "s": "alles nur Spielgeld" }
+    ],
+    "follow": [
+      { "t": "Folge Max, dann verpasst du keinen Live", "s": "freiwillig · +{follow} Spiel-€ als Dankeschön" },
+      { "t": "Neu hier? Schau gern öfter vorbei", "s": "Folgen ist freiwillig" }
+    ],
+    "share": [
+      { "t": "Kennst du jemanden, der Entscheidungen liebt?", "s": "Teile den Live · freiwillig" },
+      { "t": "Teilen hilft, dass mehr Leute mitentscheiden", "s": "+{share} Spiel-€ Spielgeld" }
+    ],
+    "chat": [
+      { "t": "Sag Hallo im Chat", "s": "Max liest mit" },
+      { "t": "Schreib, wie du den Tag findest", "s": "Max antwortet auf Fragen" },
+      { "t": "Stell Max eine Frage im Chat", "s": "er freut sich über jede Nachricht" }
+    ],
+    "vote": [
+      { "t": "Schreib A oder B und entscheide mit", "s": "deine Stimme zählt" },
+      { "t": "Jede Stimme zählt, auch deine", "s": "A oder B in den Chat" }
+    ]
+  },
+  "daily": { "title": "TAGESZIEL · MITMACHEN", "unit": "Chat-Nachrichten", "done": "TAGESZIEL GESCHAFFT! DANKE EUCH" },
+  "bonus": "BONUS-MINUTE ×{mult} · Likes, Folgen und Teilen zählen mehr (Spielgeld)",
+  "welcome": { "new": "ist neu dabei", "back": "ist wieder da", "regular": "ist Stammgast" },
+  "fan": { "title": "FAN-WAND · HEUTE", "sub": "Punkte fürs Mitmachen" }
+}

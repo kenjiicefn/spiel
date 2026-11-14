@@ -5,14 +5,16 @@
 const fs = require('fs');
 const path = require('path');
 const { cleanName } = require('./store');
+const rules = require('./rules');
 
-// Aufforderungen zu Geschenken duerfen in keiner Definition vorkommen (TikTok hat den Account schon einmal gesperrt)
-const GIFT_RE = /geschenk|schenk|gift|spende|spenden|diamant|universum|l(ö|oe)we\b|(^|[^a-zäöüß])rosen?([^a-zäöüß]|$)|münzen kaufen|trinkgeld/i;
+// Aufforderungen zu Geschenken und Glücksspiel-Muster duerfen in keiner Definition vorkommen (TikTok hat den Account schon einmal gesperrt).
+// Die Sperrliste steht zentral in rules.js (gleiche Liste wie im Lint "npm run lint:rules").
+const GIFT_RE = rules.FORBIDDEN;
 const ANIMS = ['siren', 'rain', 'lightning', 'coins', 'birds', 'notes', 'phone', 'sparkle', 'shake'];
 const SOUNDS = ['siren', 'rain', 'thunder', 'coin', 'cash', 'coo', 'guitar', 'phone', 'fanfare', 'fail', 'ding', 'whoosh', 'win', 'pop'];
 const MOODS = ['idle', 'joy', 'think', 'worry', 'scream', 'shock'];
 const CHALLENGE_TYPES = { likes: 'Likes', chat: 'Nachrichten', chatters: 'Leute', follows: 'Follower', shares: 'Mal geteilt' };
-const MINI_TYPES = ['coin', 'number', 'word'];
+const MINI_TYPES = ['coin', 'number', 'word', 'riddle', 'poll', 'guess'];
 const GIFT_TIERS = ['klein', 'mittel', 'groß', 'riesig'];
 const PAUSE_PHASES = ['announce', 'vote', 'gameover'];   // waehrend einer Abstimmung pausieren Mini-Spiele
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -33,13 +35,13 @@ function cleanEffect(e) {
   if (e.rauswurf !== undefined) o.rauswurf = Math.round(numIn(e.rauswurf, -100, 100, 0));
   return o;
 }
-function giftFree(...texts) { return !texts.some(t => GIFT_RE.test(String(t || ''))); }
+function giftFree(...texts) { return !texts.some(t => rules.find(t) || rules.findGamble(t)); }
 
 function checkEvent(r) {
   if (!r || typeof r !== 'object' || !idOk(r.id)) return 'ungültige ID';
   const title = cleanText(r.title, 40), text = cleanText(r.text, 140);
   if (!title || !text) return 'Titel oder Text fehlt';
-  if (!giftFree(title, text)) return 'Wort aus der Geschenk-Sperrliste';
+  if (!giftFree(title, text)) return 'Wort aus der Sperrliste (siehe rules.js)';
   const effect = cleanEffect(r.effect);
   const rw = effect.rauswurf || 0, k = Array.isArray(effect.konto) ? effect.konto[0] + effect.konto[1] : (effect.konto || 0) + (effect.kontoPct || 0);
   const tone = ['good', 'bad', 'neutral'].includes(r.tone) ? r.tone : (rw > 0 || k < 0 ? 'bad' : rw < 0 || k > 0 ? 'good' : 'neutral');
@@ -57,7 +59,7 @@ function checkChallenge(r) {
   if (!Object.prototype.hasOwnProperty.call(CHALLENGE_TYPES, r.type)) return 'unbekannte Art (erlaubt: ' + Object.keys(CHALLENGE_TYPES).join(', ') + ')';
   const title = cleanText(r.title, 60), hint = cleanText(r.hint, 90);
   if (!title) return 'Titel fehlt';
-  if (!giftFree(title, hint)) return 'Wort aus der Geschenk-Sperrliste';
+  if (!giftFree(title, hint)) return 'Wort aus der Sperrliste (siehe rules.js)';
   return { ok: true, def: {
     id: r.id, title, hint, type: r.type, unit: CHALLENGE_TYPES[r.type], target: Math.round(numIn(r.target, 1, 100000, 10)), durSec: Math.round(numIn(r.durSec, 15, 900, 60)),
     weight: numIn(r.weight, 0, 100, 10), icon: cleanText(r.icon, 8) || '🎯', reward: cleanEffect(r.reward), penalty: cleanEffect(r.penalty)
@@ -78,7 +80,17 @@ function checkMini(r) {
     if (!words.length) return 'keine gültigen Wörter (3 bis 20 Buchstaben)';
     def.words = [...new Set(words)];
   }
-  if (!giftFree(title, prompt, ...(def.words || []))) return 'Wort aus der Geschenk-Sperrliste';
+  if (r.type === 'riddle') {      // Wort-Quiz: Rätsel (q) mit Lösungswort (a)
+    const items = (Array.isArray(r.items) ? r.items : []).map(x => ({ q: cleanText(x && x.q, 90), a: cleanText(x && x.a, 20).toUpperCase() })).filter(x => x.q && /^[A-ZÄÖÜß]{3,20}$/.test(x.a));
+    if (!items.length) return 'keine gültigen Rätsel (Frage q und Lösungswort a mit 3 bis 20 Buchstaben)';
+    def.items = items;
+  }
+  if (r.type === 'poll') {        // Ja/Nein-Umfrage "Sollte Max ...?"
+    const items = (Array.isArray(r.items) ? r.items : []).map(x => ({ q: cleanText(x && x.q, 90) })).filter(x => x.q);
+    if (!items.length) return 'keine Fragen (items mit q)';
+    def.items = items;
+  }
+  if (!giftFree(title, prompt, ...(def.words || []), ...(def.items || []).flatMap(x => [x.q, x.a]))) return 'Wort aus der Sperrliste (siehe rules.js)';
   return { ok: true, def };
 }
 
@@ -110,6 +122,9 @@ const DEFAULTS = {
   challenges: { enabled: true, firstSec: 240, minMin: 4, maxMin: 7 },
   miniSpiele: { enabled: true, firstSec: 180, minMin: 4, maxMin: 7 },
   giftFx: { enabled: true, scale: 1, tiers: [1, 10, 100, 500] },
+  dailyGoal: { enabled: true, chat: 60 },
+  audience: { enabled: true },
+  safeMode: true, giftMessages: true, giftsGiveMoney: true, giftBonusEuro: 5,
   calm: false
 };
 function applyDefaults(cfg) {
@@ -131,9 +146,10 @@ class Director {
     this.recent = { event: [], challenge: [], mini: [] };
     this.lastEndAt = 0;
     this.lastTickAt = null;
-    this.wins = new Map();            // Nutzer-ID -> { name, wins, at } (Ehrenplatz in der Spendendose)
+    this.wins = new Map();            // Nutzer-ID -> { name, wins, at } (Ehrenplatz auf der Fan-Wand)
     this.msgAt = new Map();           // Nutzer-ID -> Zeit der letzten gezaehlten Chat-Nachricht (Challenge)
     this.holdFrom = null;
+    this.usedItems = {};              // Mini-Spiele mit Fragenliste: schon gestellte Fragen (Abwechslung)
   }
 
   get cfg() { return this.g.cfg; }
@@ -252,6 +268,7 @@ class Director {
     this.remember('challenge', def.id);
     this.msgAt.clear();
     this.ch = { seq: ++this.seq, def, state: 'run', startedAt: now, endsAt: now + def.durSec * 1000, progress: 0, users: new Set(), ok: null, delta: null, holdUntil: 0 };
+    this.g.say('challenge_start', { priority: 4, mood: 'joy', fallback: [] });
     this.g.emitState();
     return { ok: true, id: def.id };
   }
@@ -268,8 +285,8 @@ class Director {
     c.state = 'done'; c.ok = ok; c.holdUntil = now + 7000;
     c.delta = this.applyEffect(ok ? c.def.reward : c.def.penalty, ok ? 'Challenge geschafft' : 'Challenge verpasst');
     this.lastEndAt = now;
-    if (ok) { g.say('outcome_good', { priority: 5, mood: 'joy', fixedKeep: true }); if (g.rng() < 0.3) g.say('mama_win', { priority: 4, mood: 'idle', who: 'mama' }); }
-    else g.say('outcome_bad', { priority: 5, mood: 'worry', fixedKeep: true });
+    if (ok) { g.say('challenge_ok', { priority: 5, mood: 'joy', fixedKeep: true, fallback: 'outcome_good' }); if (g.rng() < 0.3) g.say('mama_win', { priority: 4, mood: 'idle', who: 'mama' }); }
+    else g.say('challenge_fail', { priority: 5, mood: 'worry', fixedKeep: true, fallback: 'outcome_bad' });
     g.emitState();
   }
   onLike(n) { if (this.ch && this.ch.def.type === 'likes') this.chProgress(Math.max(0, n | 0)); }
@@ -285,10 +302,19 @@ class Director {
     const def = this.pickDef('mini', id);
     if (!def) return { ok: false, error: 'Unbekanntes Mini-Spiel' };
     this.remember('mini', def.id);
-    const m = { seq: ++this.seq, def, state: 'open', startedAt: now, endsAt: now + def.durSec * 1000, paused: this.paused(), answers: new Map(), holdUntil: 0, result: null, word: null, secret: null };
+    const m = { seq: ++this.seq, def, state: 'open', startedAt: now, endsAt: now + def.durSec * 1000, paused: this.paused(), answers: new Map(), holdUntil: 0, result: null, word: null, secret: null, item: null };
     if (def.type === 'number') m.secret = def.min + Math.floor(this.g.rng() * (def.max - def.min + 1));
     if (def.type === 'word') m.word = def.words[Math.floor(this.g.rng() * def.words.length)];
+    if (def.type === 'riddle' || def.type === 'poll') {          // Frage ziehen, dieselbe nicht gleich nochmal
+      const used = this.usedItems[def.id] || [];
+      const left = def.items.filter(x => !used.includes(x.q));
+      const pool = left.length ? left : def.items;
+      m.item = pool[Math.floor(this.g.rng() * pool.length)];
+      this.usedItems[def.id] = left.length ? used.concat(m.item.q) : [m.item.q];
+      if (def.type === 'riddle') m.word = m.item.a;
+    }
     this.mini = m;
+    this.g.say(({ riddle: 'quiz_start', poll: 'poll_start', guess: 'guess_start' })[def.type] || 'mini_start', { priority: 4, mood: 'think', fallback: [] });
     this.g.emitState();
     return { ok: true, id: def.id };
   }
@@ -316,9 +342,11 @@ class Director {
     let val = null;
     if (type === 'coin') { if (t === 'KOPF' || t === 'ZAHL') val = t; }
     else if (type === 'number') { if (/^\d{1,2}$/.test(t)) { const n = Number(t); if (n >= m.def.min && n <= m.def.max) val = n; } }
-    else if (type === 'word') { if (t.replace(/ /g, '') === m.word) val = m.word; }
+    else if (type === 'word' || type === 'riddle') { if (t.replace(/ /g, '') === m.word) val = m.word; }
+    else if (type === 'poll') { if (t === 'JA' || t === 'NEIN') val = t; }
+    else if (type === 'guess') { const d = t.replace(/ /g, ''); if (/^\d{1,9}$/.test(d)) val = Number(d); else if (/^\d{1,3}(\.\d{3})+$/.test(text.trim())) val = Number(text.trim().replace(/\./g, '')); }
     if (val === null) return false;
-    if (type === 'word') { this.finishMini(now, { id: user.id, name: user.name }); return true; }
+    if (type === 'word' || type === 'riddle') { this.finishMini(now, { id: user.id, name: user.name }); return true; }
     if (!m.answers.has(user.id)) { m.answers.set(user.id, { id: user.id, name: user.name, val, at: now }); this.g.emitState(); }
     return true;
   }
@@ -327,7 +355,7 @@ class Director {
     const m = this.mini, g = this.g;
     if (!m || m.state !== 'open') return;
     const list = [...m.answers.values()].sort((a, b) => a.at - b.at);
-    let winner = null, info = '', others = 0;
+    let winner = null, info = '', others = 0, poll = null;
     if (m.def.type === 'coin') {
       const side = g.rng() < 0.5 ? 'KOPF' : 'ZAHL';
       info = 'Es fiel ' + side;
@@ -340,20 +368,39 @@ class Director {
       const near = list.filter(a => Math.abs(a.val - m.secret) === best);
       winner = near[0] || null; others = Math.max(0, near.length - 1);
       if (winner && best > 0) info += ' · am nächsten dran';
+    } else if (m.def.type === 'poll') {
+      const ja = list.filter(a => a.val === 'JA').length, nein = list.length - ja;
+      info = ja === nein ? `Unentschieden ${ja} : ${nein}` : `Mehrheit sagt ${ja > nein ? 'JA' : 'NEIN'} (${Math.max(ja, nein)} : ${Math.min(ja, nein)})`;
+      poll = ja === nein ? 'tie' : ja > nein ? 'yes' : 'no';
+    } else if (m.def.type === 'guess') {
+      const target = Math.round(g.konto);
+      info = 'Kontostand war ' + target.toLocaleString('de-DE');
+      let best = Infinity;
+      for (const a of list) best = Math.min(best, Math.abs(a.val - target));
+      const near = list.filter(a => Math.abs(a.val - target) === best);
+      winner = near[0] || null; others = Math.max(0, near.length - 1);
+      if (winner && best > 0) info += ' · am nächsten dran';
     } else {
       info = 'Das Wort war ' + m.word;
       winner = early || null;
     }
     m.state = 'result'; m.holdUntil = now + 9000; this.lastEndAt = now;
-    m.result = { winner: winner ? { id: winner.id, name: cleanName(winner.name) || 'Zuschauer' } : null, info, others, players: m.answers.size + (early ? 1 : 0), delta: null };
-    if (winner) {
+    m.result = { winner: winner ? { id: winner.id, name: cleanName(winner.name) || 'Zuschauer' } : null, info, others, players: m.answers.size + (early ? 1 : 0), delta: null, poll: poll || null };
+    for (const a of list) g.addPoints({ id: a.id, name: a.name }, 1, 'mini');        // Mitmachen zählt für die Fan-Wand
+    if (poll) {
+      // Umfrage: kein Sieger. Kleine Spielgeld-Belohnung, wenn mindestens 3 mitgemacht haben.
+      if (m.answers.size >= 3) m.result.delta = this.applyEffect(m.def.reward, 'Umfrage: ' + info.slice(0, 18));
+      g.say(poll === 'tie' ? 'poll_result_tie' : poll === 'yes' ? 'poll_result_yes' : 'poll_result_no', { priority: 4, mood: 'think', fallback: [] });
+    } else if (winner) {
       const nm = m.result.winner.name;
       m.result.delta = this.applyEffect(m.def.reward, 'Mini-Spiel: ' + nm);
       const w = this.wins.get(winner.id) || { name: nm, wins: 0, at: 0 };
       w.name = nm; w.wins += 1; w.at = now; this.wins.set(winner.id, w);
-      g.say('outcome_good', { priority: 5, mood: 'joy', fixedKeep: true });
+      g.addPoints({ id: winner.id, name: nm }, 5, 'win');
+      m.result.rank = g.rankOf(winner.id);
+      g.say(({ riddle: 'quiz_win', guess: 'guess_win' })[m.def.type] || 'mini_win', { priority: 5, mood: 'joy', fixedKeep: true, fallback: 'outcome_good' });
     } else if (m.result.players === 0) g.say('quiet', { priority: 3, mood: 'worry' });
-    else g.say('outcome_bad', { priority: 4, mood: 'worry' });
+    else g.say('mini_nowin', { priority: 4, mood: 'worry', fallback: 'outcome_bad' });
     g.emitState();
   }
 
@@ -375,13 +422,14 @@ class Director {
 
   // ---------- Geschenk-Stufen ----------
   // Nur eine Reaktion auf ein Geschenk (Danke-Animation), nie eine Aufforderung. Stufen nach Diamanten: klein / mittel / groß / riesig.
+  // Im Bild stehen weder der Geschenk-Name noch ein Wert oder Betrag (nur Danke und der Name der Person).
   giftFx(user, giftName, diamonds, repeat, euro) {
     const c = this.cfg.giftFx || DEFAULTS.giftFx;
     if (this.calm() || c.enabled === false) return null;
     const tiers = (Array.isArray(c.tiers) && c.tiers.length === 4 ? c.tiers : DEFAULTS.giftFx.tiers).map(Number);
     let tier = 0;
     for (let i = 0; i < 4; i++) if (diamonds >= tiers[i]) tier = i;
-    return { tier, tierName: GIFT_TIERS[tier], name: cleanName(user && user.name) || 'Zuschauer', gift: cleanName(giftName) || 'Geschenk', repeat: Math.max(1, repeat | 0), diamonds, amount: Math.round(euro), scale: clamp(Number(c.scale) || 1, 0.25, 3) };
+    return { tier, tierName: GIFT_TIERS[tier], name: cleanName(user && user.name) || 'Zuschauer', scale: clamp(Number(c.scale) || 1, 0.25, 3) };
   }
 
   // ---------- Zustand fuers Overlay ----------
@@ -389,16 +437,18 @@ class Director {
     const e = this.ev, c = this.ch, m = this.mini, now = this.now();
     let mini = null;
     if (m) {
-      const counts = m.def.type === 'coin' ? { KOPF: 0, ZAHL: 0 } : null;
+      const counts = m.def.type === 'coin' ? { KOPF: 0, ZAHL: 0 } : m.def.type === 'poll' ? { JA: 0, NEIN: 0 } : null;
       if (counts) for (const a of m.answers.values()) counts[a.val]++;
-      mini = { seq: m.seq, id: m.def.id, type: m.def.type, title: m.def.title, prompt: m.def.prompt, icon: m.def.icon, state: m.state, paused: !!m.paused, endsAt: m.endsAt, left: Math.max(0, m.endsAt - now), durSec: m.def.durSec,
+      // Frage (Wort-Quiz, Umfrage): Lösungswort wird nie mitgeschickt, nur die Anzahl Buchstaben
+      const q = m.item ? m.item.q : null;
+      mini = { seq: m.seq, id: m.def.id, type: m.def.type, title: m.def.title, prompt: m.def.prompt, q, letters: m.def.type === 'riddle' ? m.word.length : null, icon: m.def.icon, state: m.state, paused: !!m.paused, endsAt: m.endsAt, left: Math.max(0, m.endsAt - now), durSec: m.def.durSec,
         players: m.answers.size, counts, min: m.def.min || null, max: m.def.max || null, word: m.def.type === 'word' ? m.word : null, result: m.state === 'result' ? m.result : null };
     }
     return {
       zevent: e ? { seq: e.seq, id: e.def.id, title: e.def.title, text: e.def.text, icon: e.def.icon, image: e.def.image, tone: e.def.tone, anim: e.def.anim, sound: e.def.sound, durSec: e.def.durSec, endsAt: e.endsAt, delta: e.delta, manual: e.manual } : null,
       challenge: c ? { seq: c.seq, id: c.def.id, title: c.def.title, hint: c.def.hint, icon: c.def.icon, type: c.def.type, unit: c.def.unit, target: c.def.target, progress: c.progress, state: c.state, ok: c.ok, endsAt: c.endsAt, durSec: c.def.durSec, delta: c.delta } : null,
       mini, honor: this.honor(),
-      fxCfg: { calm: this.calm(), giftOn: (this.cfg.giftFx || {}).enabled !== false, giftScale: clamp(Number((this.cfg.giftFx || {}).scale) || 1, 0.25, 3), eventsOn: this.section('event').enabled !== false, challengesOn: this.section('challenge').enabled !== false, miniOn: this.section('mini').enabled !== false }
+      fxCfg: { calm: this.calm(), thanksOn: (this.cfg.giftFx || {}).enabled !== false, thanksScale: clamp(Number((this.cfg.giftFx || {}).scale) || 1, 0.25, 3), eventsOn: this.section('event').enabled !== false, challengesOn: this.section('challenge').enabled !== false, miniOn: this.section('mini').enabled !== false }
     };
   }
 
