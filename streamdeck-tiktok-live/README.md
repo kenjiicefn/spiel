@@ -10,7 +10,7 @@ Zeigt deine TikTok-Live-Zahlen live auf den Tasten deines Stream Decks.
 | **Neue Follower** | Follower seit Session-Start | – |
 | **Geschenke** | Anzahl Geschenke, Diamanten | wechselt zu Top-Geschenk |
 | **Live-Dauer / Reset** | Dauer der Session | 1 s halten = alle Zähler zurücksetzen |
-| **Stumm (Soundquelle)** | „TON AN“ oder „STUMM“ mit Countdown bis zum nächsten kurzen Entstummen | schaltet den Ton für TikTok Live Studio stumm/an |
+| **Mikrofon stumm** | „AN“ oder „STUMM“ mit Countdown bis zum nächsten kurzen Entstummen | schaltet dein Windows-Mikrofon stumm/an |
 
 Ein kleiner Punkt oben rechts zeigt den Status: grün = verbunden, gelb = verbindet / nicht live, rot = Fehler.
 Ist die Verbindung nicht grün, verbindet ein Tastendruck sofort neu.
@@ -25,9 +25,13 @@ Ist die Verbindung nicht grün, verbindet ein Tastendruck sofort neu.
 
 Sobald du live gehst, verbindet sich das Plugin automatisch (es versucht es alle ~20 Sekunden erneut).
 
-## Stumm-Taste und „bin noch da“
+## Mikrofon-Taste und „bin noch da“
 
-Die Taste **Stumm (Soundquelle)** steuert das Programm [`soundquelle`](../soundquelle) auf deinem PC, dessen Ausgabe du in TikTok Live Studio als Audioquelle gewählt hast. Stumm heißt: nichts geht mehr an TikTok. Du hörst deine Programme weiter. Solange es stumm ist, wird alle 20 Minuten für 3 Sekunden entstummt, damit der Live nicht wegen Inaktivität endet (Abstand, Dauer und ein optionales leises Signal stellst du in der Soundquelle ein). Die Soundquelle muss laufen; der Port steht standardmäßig auf 3010 (Feld „Soundquelle-Port“, nur ändern wenn nötig). Ein zusätzlich in TikTok Live Studio gewähltes Mikrofon wird nicht stumm geschaltet, wähle dort nur „CABLE Output“.
+Die Taste **Mikrofon stumm** schaltet das ausgewählte **Windows-Mikrofon** stumm und wieder an (wie der Stumm-Schalter in den Windows-Soundeinstellungen). Das wirkt auf jedes Programm, das dieses Mikrofon benutzt, also auch auf TikTok Live Studio. Solange es stumm ist, wird alle 20 Minuten für 3 Sekunden entstummt und danach wieder stumm geschaltet, damit der Live nicht wegen Inaktivität endet. Drückst du die Taste während dieses kurzen Entstummens, bleibt das Mikrofon an.
+
+Einstellungen (in den Tasten-Einstellungen): **Mikrofon** (Auswahlliste, Standard = Windows-Standardmikrofon; wähle das Mikrofon, das in TikTok Live Studio eingestellt ist), **Kurz entstummen** an/aus, **Alle (Minuten)** und **Dauer (Sekunden)**.
+
+Nur unter Windows. Das Plugin startet dafür im Hintergrund ein verstecktes PowerShell-Fenster, das nichts installiert und nichts ins Internet sendet.
 
 ## Einnahmen
 

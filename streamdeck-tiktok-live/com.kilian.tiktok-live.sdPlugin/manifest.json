@@ -122,8 +122,8 @@
     },
     {
       "UUID": "com.kilian.tiktok-live.mute",
-      "Name": "Stumm (Soundquelle)",
-      "Tooltip": "Schaltet den Ton für TikTok Live Studio stumm/an. Stumm: alle 20 Min. kurz entstummen, damit der Live nicht wegen Inaktivität endet. Braucht die Soundquelle.",
+      "Name": "Mikrofon stumm",
+      "Tooltip": "Schaltet dein Windows-Mikrofon stumm/an. Stumm: alle 20 Min. kurz entstummen, damit TikTok den Live nicht wegen Inaktivität beendet.",
       "Icon": "imgs/actions/mute",
       "Controllers": [
         "Keypad"

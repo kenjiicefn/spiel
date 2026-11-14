@@ -21,8 +21,17 @@
   <sdpi-item label="Euler API-Key">
     <sdpi-password setting="signApiKey" global placeholder="optional"></sdpi-password>
   </sdpi-item>
-  <sdpi-item label="Soundquelle-Port">
-    <sdpi-textfield setting="soundPort" global placeholder="3010" pattern="[0-9]{4,5}"></sdpi-textfield>
+  <sdpi-item label="Mikrofon">
+    <sdpi-select setting="micId" global datasource="getMics" loading="Lade Mikrofone …" default="default"></sdpi-select>
+  </sdpi-item>
+  <sdpi-item label="Kurz entstummen">
+    <sdpi-checkbox setting="keepAlive" global default label="Im Stumm-Zustand regelmäßig kurz entstummen"></sdpi-checkbox>
+  </sdpi-item>
+  <sdpi-item label="Alle (Minuten)">
+    <sdpi-textfield setting="keepAliveMin" global placeholder="20" pattern="[0-9]+"></sdpi-textfield>
+  </sdpi-item>
+  <sdpi-item label="Dauer (Sekunden)">
+    <sdpi-textfield setting="pulseSec" global placeholder="3" pattern="[0-9]+"></sdpi-textfield>
   </sdpi-item>
   <sdpi-details open>
     <summary>Hinweise</summary>
@@ -30,7 +39,7 @@
     <p>Standard-Name, Wert / Diamant, Währung und API-Key gelten für alle Tasten. Das Plugin verbindet sich automatisch, sobald ein Account live geht.</p>
     <p><b>Einnahmen</b> sind eine Schätzung: Diamanten × Wert pro Diamant. TikTok zahlt je nach Land und Abzügen unterschiedlich, passe den Wert an deine Abrechnung an (Standard 0,005).</p>
     <p>Die Daten kommen über die inoffizielle Live-Schnittstelle. Der Euler API-Key ist optional und macht die Verbindung stabiler.</p>
-    <p><b>Stumm-Taste:</b> schaltet in der Soundquelle (Programm auf deinem PC) den Ton für TikTok Live Studio stumm und wieder an. Solange es stumm ist, wird alle 20 Minuten kurz entstummt, damit der Live nicht wegen Inaktivität endet. Die Soundquelle muss laufen.</p>
+    <p><b>Mikrofon-Taste:</b> schaltet das gewählte Windows-Mikrofon (das du in TikTok Live Studio benutzt) stumm und wieder an. Solange es stumm ist, wird alle 20 Minuten kurz entstummt, damit der Live nicht wegen Inaktivität endet. Nur unter Windows.</p>
     <p>Taste drücken: Anzeige umschalten (bei Verbindungsproblem: neu verbinden). „Live-Dauer“-Taste 1 s halten: alle Zähler zurücksetzen.</p>
   </sdpi-details>
 </body>

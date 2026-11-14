@@ -1,39 +1,44 @@
 import { action, SingletonAction, type KeyDownEvent, type WillAppearEvent } from "@elgato/streamdeck";
+import { createMic } from "./mic";
+import { MuteController } from "./mutecontrol";
 import { faceUri, type Face } from "./render";
-import { getState, toggleMute, type SqState } from "./soundquelle";
 import { runtime } from "./runtime";
 
 const mmss = (n: number) => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
 
-/** Taste: Ton der Soundquelle (= Audioquelle in TikTok Live Studio) stumm / an, mit Countdown zum naechsten Aktivitaets-Puls. */
+export const mic = createMic();
+export const muteControl = new MuteController(mic, () => ({
+  micId: runtime.config.micId, keepAlive: runtime.config.keepAlive, intervalSec: runtime.config.keepAliveMin * 60, pulseSec: runtime.config.pulseSec,
+}));
+
+/** Taste: Windows-Mikrofon (das TikTok Live Studio nutzt) stumm / an. Stumm: regelmaessig kurz entstummen, damit der Live nicht wegen Inaktivitaet endet. */
 @action({ UUID: "com.kilian.tiktok-live.mute" })
 export class MuteAction extends SingletonAction {
-  private state: SqState | null = null;
-
   face(): Face {
-    const s = this.state;
-    if (!s) return { label: "SOUNDQUELLE", value: "–", sub: "nicht gestartet", dim: true, dot: "#ffc83d", color: "#8a8f9c" };
-    const dot = s.running ? "#2ee66b" : "#ffc83d";
-    if (!s.muted) return { label: "TON", value: "AN", sub: s.running ? "Taste = stumm" : "Quelle aus", color: "#2ee66b", dot };
-    const sub = s.pulsing ? "kurz an …" : s.nextPulseSec != null ? "Puls in " + mmss(s.nextPulseSec) : "Puls aus";
-    return { label: "TON", value: "STUMM", sub, color: "#ffc83d", dot };
+    const v = muteControl.view();
+    if (v.error === "nur Windows") return { label: "MIKROFON", value: "–", sub: "nur Windows", dim: true, color: "#8a8f9c" };
+    if (v.error && !v.known) return { label: "MIKROFON", value: "?", sub: "Fehler", dim: true, dot: "#ff4d4d", color: "#8a8f9c" };
+    if (!v.known) return { label: "MIKROFON", value: "…", dim: true, color: "#8a8f9c" };
+    const dot = v.error ? "#ff4d4d" : "#2ee66b";
+    if (!v.muted) return { label: "MIKROFON", value: "AN", sub: "Taste = stumm", color: "#2ee66b", dot };
+    const sub = v.pulsing ? "kurz an …" : v.nextPulseSec != null ? "Puls in " + mmss(v.nextPulseSec) : "Puls aus";
+    return { label: "MIKROFON", value: "STUMM", sub, color: "#ffc83d", dot };
   }
 
   refresh() { for (const a of this.actions) if (a.isKey()) void a.setImage(faceUri(this.face())); }
 
-  /** Zustand holen und Tasten neu zeichnen (nur wenn die Taste sichtbar ist). */
+  /** Jede Sekunde: Zustand lesen/Puls steuern (nur solange eine Stumm-Taste sichtbar ist) und neu zeichnen. */
   async poll() {
     let visible = false; for (const _ of this.actions) { visible = true; break; }
     if (!visible) return;
-    this.state = await getState(runtime.config.soundPort);
+    await muteControl.tick();
     this.refresh();
   }
 
   override async onWillAppear(_ev: WillAppearEvent) { this.refresh(); await this.poll(); }
 
   override async onKeyDown(ev: KeyDownEvent) {
-    const s = await toggleMute(runtime.config.soundPort);
-    if (!s) { this.state = null; this.refresh(); await ev.action.showAlert(); return; }
-    this.state = s; this.refresh();
+    try { await muteControl.toggle(); } catch { await ev.action.showAlert(); }
+    this.refresh();
   }
 }

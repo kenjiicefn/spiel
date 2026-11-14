@@ -62,47 +62,22 @@ test("per-key accounts: keys with their own account are not 'Name fehlt'", async
   assert.ok(last.get("k2").includes("Name fehlt"));
 });
 
-// ---- Stumm-Taste gegen eine simulierte Soundquelle ----
-import http from "node:http";
-async function runMuteScenario(t, { serverUp }) {
-  let muted = false; const posts = [];
-  const srv = http.createServer((req, res) => {
-    if (req.method === "POST") { posts.push({ path: req.url, hdr: req.headers["x-soundquelle"] }); if (req.url === "/api/mute") muted = !muted; res.setHeader("content-type", "application/json"); return res.end(JSON.stringify({ ok: true })); }
-    res.setHeader("content-type", "application/json");
-    res.end(JSON.stringify({ cableFound: true, running: true, muted, pulsing: false, nextPulseSec: muted ? 1200 : null }));
+// ---- Mikrofon-Taste: ausserhalb von Windows zeigt sie "nur Windows" (das Stummschalten selbst nutzt Windows-APIs) ----
+test("mic mute key on non-Windows shows 'nur Windows' (no crash)", { skip: process.platform === "win32" }, async (t) => {
+  const wss = new WebSocketServer({ port: 0 }); const port = wss.address().port; const faces = [];
+  const done = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout " + JSON.stringify(faces))), 12000);
+    wss.on("connection", (ws) => ws.on("message", (raw) => {
+      const m = JSON.parse(String(raw));
+      if (m.event === "registerPlugin") {
+        ws.send(JSON.stringify({ event: "didReceiveGlobalSettings", payload: { settings: {} } }));
+        ws.send(JSON.stringify({ event: "willAppear", action: "com.kilian.tiktok-live.mute", context: "m1", device: "dev", payload: { controller: "Keypad", coordinates: { column: 0, row: 0 }, isInMultiAction: false, settings: {}, state: 0 } }));
+      }
+      if (m.event === "setImage" && m.context === "m1") { const svg = decodeURIComponent(m.payload.image); faces.push(svg); if (svg.includes("nur Windows")) { clearTimeout(timer); resolve(); } }
+    }));
   });
-  await new Promise(r => srv.listen(0, "127.0.0.1", r));
-  const sqPort = srv.address().port;
-  const closedPort = await new Promise(r => { const s = http.createServer(); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => r(p)); }); });
-  const usePort = serverUp ? sqPort : closedPort;
-
-  const wss = new WebSocketServer({ port: 0 }); const port = wss.address().port;
-  const muteUuid = "com.kilian.tiktok-live.mute"; const faces = []; let wsRef;
-  const wait = (pred, ms = 12000) => new Promise((resolve, reject) => { const t0 = Date.now(); const iv = setInterval(() => { const hit = pred(); if (hit) { clearInterval(iv); resolve(hit); } else if (Date.now() - t0 > ms) { clearInterval(iv); reject(new Error("timeout; faces=" + JSON.stringify(faces.slice(-3)))); } }, 50); });
-  wss.on("connection", (ws) => { wsRef = ws; ws.on("message", (raw) => {
-    const m = JSON.parse(String(raw));
-    if (m.event === "registerPlugin") {
-      ws.send(JSON.stringify({ event: "didReceiveGlobalSettings", payload: { settings: { soundPort: usePort } } }));
-      ws.send(JSON.stringify({ event: "willAppear", action: muteUuid, context: "m1", device: "dev", payload: { controller: "Keypad", coordinates: { column: 0, row: 0 }, isInMultiAction: false, settings: {}, state: 0 } }));
-    }
-    if (m.event === "setImage" && m.context === "m1") faces.push(decodeURIComponent(m.payload.image).replace(/<[^>]+>/g, "|").replace(/\|+/g, "|"));
-  }); });
   const info = { application: { font: "Arial", language: "de", platform: "mac", platformVersion: "14", version: "7.1.0" }, plugin: { uuid: manifest.UUID, version: manifest.Version }, devicePixelRatio: 2, colors: {}, devices: [{ id: "dev", name: "Test", size: { columns: 5, rows: 3 }, type: 0 }] };
   const child = spawn(process.execPath, [path.join(dir, "bin", "plugin.js"), "-port", String(port), "-pluginUUID", "PLUGIN", "-registerEvent", "registerPlugin", "-info", JSON.stringify(info)], { cwd: dir, stdio: "pipe" });
-  t.after(() => { child.kill(); wss.close(); srv.close(); });
-  return { faces, posts, wait, press: () => wsRef.send(JSON.stringify({ event: "keyDown", action: muteUuid, context: "m1", device: "dev", payload: { settings: {}, coordinates: { column: 0, row: 0 }, state: 0, isInMultiAction: false } })), muted: () => muted };
-}
-
-test("mute key: shows TON AN, toggles via Soundquelle API, then shows STUMM with countdown", async (t) => {
-  const c = await runMuteScenario(t, { serverUp: true });
-  await c.wait(() => c.faces.some(f => f.includes("AN") && f.includes("TON")));
-  c.press();
-  await c.wait(() => c.faces.some(f => f.includes("STUMM") && f.includes("Puls in 20:00")));
-  assert.equal(c.muted(), true);
-  assert.deepEqual(c.posts.map(p => [p.path, p.hdr]), [["/api/mute", "1"]]);
-});
-
-test("mute key: Soundquelle not running -> 'nicht gestartet'", async (t) => {
-  const c = await runMuteScenario(t, { serverUp: false });
-  await c.wait(() => c.faces.some(f => f.includes("nicht gestartet")));
+  t.after(() => { child.kill(); wss.close(); });
+  await done;
 });

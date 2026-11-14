@@ -12,7 +12,7 @@ import require$$0$1, { Buffer as Buffer$1 } from 'buffer';
 import require$$1$2 from 'util';
 import path, { join } from 'node:path';
 import process$1, { cwd } from 'node:process';
-import fs, { existsSync, readFileSync } from 'node:fs';
+import fs, { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import crypto$1, { randomUUID } from 'node:crypto';
 import EventEmitter$1, { errorMonitor, addAbortListener, EventEmitter as EventEmitter$2 } from 'node:events';
 import * as zlib from 'node:zlib';
@@ -28,7 +28,7 @@ import net, { isIP } from 'node:net';
 import { checkServerIdentity } from 'node:tls';
 import https$1 from 'node:https';
 import { promises, lookup, V4MAPPED, ALL, ADDRCONFIG } from 'node:dns';
-import os from 'node:os';
+import os, { tmpdir } from 'node:os';
 import http2 from 'http2';
 import require$$1$3 from 'assert';
 import diagnosticsChannel from 'node:diagnostics_channel';
@@ -36,6 +36,7 @@ import require$$1$4, { resolve } from 'path';
 import require$$6 from 'fs';
 import require$$1$5 from 'tty';
 import require$$0$6 from 'os';
+import { spawn } from 'node:child_process';
 
 /**
  * Default language supported by all i18n providers.
@@ -958,7 +959,7 @@ const _parse = (_Err) => (schema, value, _ctx, _params) => {
     }
     return result.value;
 };
-const parse$1 = /* @__PURE__*/ _parse($ZodRealError);
+const parse = /* @__PURE__*/ _parse($ZodRealError);
 const _parseAsync = (_Err) => async (schema, value, _ctx, params) => {
     const ctx = _ctx ? Object.assign(_ctx, { async: true }) : { async: true };
     let result = schema._zod.run({ value, issues: [] }, ctx);
@@ -1606,7 +1607,7 @@ const ZodMiniType = /*@__PURE__*/ $constructor("ZodMiniType", (inst, def) => {
         throw new Error("Uninitialized schema in ZodMiniType.");
     $ZodType.init(inst, def);
     inst.def = def;
-    inst.parse = (data, params) => parse$1(inst, data, params, { callee: inst.parse });
+    inst.parse = (data, params) => parse(inst, data, params, { callee: inst.parse });
     inst.safeParse = (data, params) => safeParse(inst, data, params);
     inst.parseAsync = async (data, params) => parseAsync(inst, data, params, { callee: inst.parseAsync });
     inst.safeParseAsync = async (data, params) => safeParseAsync(inst, data, params);
@@ -9552,19 +9553,24 @@ function currentViewers(d) {
     return null;
 }
 
-const DEFAULTS = { username: "", perDiamond: 0.005, currency: "€", soundPort: 3010 };
+const DEFAULTS = { username: "", perDiamond: 0.005, currency: "€", micId: "default", keepAlive: true, keepAliveMin: 20, pulseSec: 3 };
 function normalize(raw) {
     const r = raw || {};
     const user = String(r.username ?? "").trim().replace(/^@+/, "");
     const rate = Number(String(r.perDiamond ?? "").replace(",", "."));
     const cur = String(r.currency ?? "").trim().slice(0, 4);
     const key = String(r.signApiKey ?? "").trim();
-    const port = Math.round(Number(r.soundPort));
+    const mic = String(r.micId ?? "").trim();
+    const min = Number(String(r.keepAliveMin ?? "").replace(",", "."));
+    const pulse = Number(String(r.pulseSec ?? "").replace(",", "."));
     return {
         username: user,
         perDiamond: Number.isFinite(rate) && rate >= 0 && String(r.perDiamond ?? "") !== "" ? rate : DEFAULTS.perDiamond,
         currency: cur || DEFAULTS.currency,
-        soundPort: Number.isFinite(port) && port >= 1024 && port <= 65535 ? port : DEFAULTS.soundPort,
+        micId: mic || DEFAULTS.micId,
+        keepAlive: r.keepAlive === undefined ? DEFAULTS.keepAlive : r.keepAlive === true || r.keepAlive === "true",
+        keepAliveMin: Number.isFinite(min) && min >= 1 && min <= 120 ? min : DEFAULTS.keepAliveMin,
+        pulseSec: Number.isFinite(pulse) && pulse >= 1 && pulse <= 30 ? pulse : DEFAULTS.pulseSec,
         ...(key ? { signApiKey: key } : {}),
     };
 }
@@ -98675,64 +98681,271 @@ let SessionFace = (() => {
     return _classThis;
 })();
 
-let lastGood = null;
-let misses = 0;
-async function call(port, path, post) {
-    try {
-        const r = await fetch(`http://127.0.0.1:${port}${path}`, {
-            method: post ? "POST" : "GET",
-            headers: post ? { "X-Soundquelle": "1", "Content-Type": "application/json" } : undefined,
-            body: post ? "{}" : undefined,
-            signal: AbortSignal.timeout(800),
-        });
-        if (!r.ok)
-            return null;
-        return await r.json();
-    }
-    catch {
-        return null;
-    }
+// Windows-Mikrofon stumm schalten (Endpunkt-Stummschaltung, wie der Stumm-Schalter in den Windows-Soundeinstellungen).
+// Das wirkt auf jedes Programm, das dieses Mikrofon benutzt, also auch auf TikTok Live Studio.
+/** PowerShell-Hilfsprogramm: liest Befehle von stdin (eine Zeile) und antwortet mit je einer JSON-Zeile. Nur ASCII. */
+const PS_SCRIPT = String.raw `$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+[Guid("5CDF2C82-841E-4546-9722-0CF74078229A"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IAudioEndpointVolumeX {
+  int f1(); int f2(); int f3(); int f4(); int f5(); int f6(); int f7(); int f8(); int f9(); int f10(); int f11();
+  [PreserveSig] int SetMute([MarshalAs(UnmanagedType.Bool)] bool mute, IntPtr ctx);
+  [PreserveSig] int GetMute([MarshalAs(UnmanagedType.Bool)] out bool mute);
 }
-function parse(j) {
-    if (!j || typeof j.cableFound !== "boolean" || typeof j.muted !== "boolean")
-        return null; // nicht die Soundquelle
-    return { running: !!j.running, muted: j.muted, pulsing: !!j.pulsing, nextPulseSec: typeof j.nextPulseSec === "number" ? j.nextPulseSec : null };
+[Guid("D666063F-1587-4E43-81F1-B948E807363F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IMMDeviceX {
+  [PreserveSig] int Activate(ref Guid iid, int clsCtx, IntPtr p, [MarshalAs(UnmanagedType.IUnknown)] out object o);
+  [PreserveSig] int OpenPropertyStore(int access, out IntPtr ps);
+  [PreserveSig] int GetId([MarshalAs(UnmanagedType.LPWStr)] out string id);
+  [PreserveSig] int GetState(out int state);
 }
-/** Zustand lesen. Findet die Soundquelle auch, wenn sie einen der naechsten Ports genommen hat (3010..3019). */
-async function getState(basePort) {
-    const first = lastGood ?? basePort;
-    let s = parse(await call(first, "/api/state", false));
-    if (s) {
-        lastGood = first;
-        misses = 0;
-        return s;
+[Guid("0BD7A1BE-7A1A-44DB-8397-CC5392387B5E"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IMMDeviceCollectionX {
+  [PreserveSig] int GetCount(out uint n);
+  [PreserveSig] int Item(uint i, out IMMDeviceX d);
+}
+[Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IMMDeviceEnumeratorX {
+  [PreserveSig] int EnumAudioEndpoints(int flow, int mask, out IMMDeviceCollectionX c);
+  [PreserveSig] int GetDefaultAudioEndpoint(int flow, int role, out IMMDeviceX d);
+  [PreserveSig] int GetDevice([MarshalAs(UnmanagedType.LPWStr)] string id, out IMMDeviceX d);
+  [PreserveSig] int RegisterEndpointNotificationCallback(IntPtr p);
+  [PreserveSig] int UnregisterEndpointNotificationCallback(IntPtr p);
+}
+[ComImport, Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")] public class MMDeviceEnumeratorX { }
+public static class Mic {
+  static IMMDeviceEnumeratorX En() { return (IMMDeviceEnumeratorX)(new MMDeviceEnumeratorX()); }
+  static void Chk(int hr) { if (hr != 0) Marshal.ThrowExceptionForHR(hr); }
+  static IMMDeviceX Dev(string id) {
+    IMMDeviceX d;
+    if (id == "default") Chk(En().GetDefaultAudioEndpoint(1, 0, out d)); else Chk(En().GetDevice(id, out d));
+    return d;
+  }
+  static IAudioEndpointVolumeX Vol(IMMDeviceX d) {
+    Guid iid = typeof(IAudioEndpointVolumeX).GUID; object o;
+    Chk(d.Activate(ref iid, 23, IntPtr.Zero, out o));
+    return (IAudioEndpointVolumeX)o;
+  }
+  public static bool GetMuted(string id) { bool m; Chk(Vol(Dev(id)).GetMute(out m)); return m; }
+  public static void SetMuted(string id, bool m) { Chk(Vol(Dev(id)).SetMute(m, IntPtr.Zero)); }
+  public static string DefaultId() { string id; Chk(Dev("default").GetId(out id)); return id; }
+  public static string[] Ids() {
+    IMMDeviceCollectionX c; Chk(En().EnumAudioEndpoints(1, 1, out c));
+    uint n; Chk(c.GetCount(out n));
+    string[] r = new string[n];
+    for (uint i = 0; i < n; i++) { IMMDeviceX d; Chk(c.Item(i, out d)); string id; Chk(d.GetId(out id)); r[i] = id; }
+    return r;
+  }
+}
+'@
+function Get-MicName($id) {
+  try {
+    $g = ($id -split '\.')[-1]
+    $p = Get-ItemProperty -Path ('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Capture\' + $g + '\Properties')
+    $d = $p.PSObject.Properties['{a45c254e-df1c-4efd-8020-67d146a850e0},2'].Value
+    $i = $p.PSObject.Properties['{b3f8fa53-0004-438e-9003-51a46e139bfc},6'].Value
+    if ($d -and $i) { return ($d + ' (' + $i + ')') }
+    if ($d) { return [string]$d }
+  } catch { }
+  return $id
+}
+Write-Output '{"ready":true}'
+while (($line = [Console]::In.ReadLine()) -ne $null) {
+  try {
+    $p = $line.Trim().Split(' ')
+    if ($p[0] -eq 'list') {
+      $def = [Mic]::DefaultId()
+      $out = @()
+      foreach ($i in [Mic]::Ids()) { $out += [pscustomobject]@{ id = $i; name = (Get-MicName $i); isDefault = ($i -eq $def) } }
+      Write-Output (ConvertTo-Json -Compress -InputObject @($out))
+    } elseif ($p[0] -eq 'get') {
+      if ([Mic]::GetMuted($p[1])) { Write-Output '{"muted":true}' } else { Write-Output '{"muted":false}' }
+    } elseif ($p[0] -eq 'set') {
+      [Mic]::SetMuted($p[1], ($p[2] -eq '1'))
+      Write-Output '{"ok":true}'
+    } else {
+      Write-Output '{"error":"unbekannter Befehl"}'
     }
-    lastGood = null;
-    if (misses++ % 10 === 0) { // nur gelegentlich alle Ports absuchen
-        for (let p = basePort; p < basePort + 10; p++) {
-            if (p === first)
-                continue;
-            s = parse(await call(p, "/api/state", false));
-            if (s) {
-                lastGood = p;
-                misses = 0;
-                return s;
+  } catch {
+    Write-Output (ConvertTo-Json -Compress -InputObject @{ error = $_.Exception.Message })
+  }
+}
+`;
+/** Windows-Umsetzung ueber einen dauerhaft laufenden, versteckten PowerShell-Prozess. */
+class WindowsMic {
+    proc = null;
+    queue = [];
+    buf = "";
+    scriptPath = join(tmpdir(), "tiktok-live-stats-mic.ps1");
+    start() {
+        writeFileSync(this.scriptPath, PS_SCRIPT, "utf8");
+        const p = spawn("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", this.scriptPath], { windowsHide: true });
+        p.stdout.setEncoding("utf8");
+        p.stdout.on("data", (d) => {
+            this.buf += d;
+            let i;
+            while ((i = this.buf.indexOf("\n")) >= 0) {
+                const line = this.buf.slice(0, i).trim();
+                this.buf = this.buf.slice(i + 1);
+                if (!line.startsWith("{") && !line.startsWith("["))
+                    continue;
+                let j;
+                try {
+                    j = JSON.parse(line);
+                }
+                catch {
+                    continue;
+                }
+                if (j && j.ready === true)
+                    continue;
+                const w = this.queue.shift();
+                if (!w)
+                    continue;
+                clearTimeout(w.timer);
+                if (j && j.error)
+                    w.reject(new Error(String(j.error)));
+                else
+                    w.resolve(j);
             }
+        });
+        p.stderr.on("data", () => { });
+        const fail = (why) => { if (this.proc === p)
+            this.proc = null; for (const w of this.queue.splice(0)) {
+            clearTimeout(w.timer);
+            w.reject(new Error(why));
+        } };
+        p.on("error", e => fail("PowerShell nicht startbar: " + e.message));
+        p.on("exit", () => fail("PowerShell beendet"));
+        this.proc = p;
+    }
+    request(cmd, timeoutMs = 20000) {
+        if (!this.proc)
+            this.start();
+        const p = this.proc;
+        return new Promise((resolve, reject) => {
+            const timer = setTimeout(() => { try {
+                p.kill();
+            }
+            catch { /* egal */ } reject(new Error("Zeitueberschreitung")); }, timeoutMs);
+            this.queue.push({ resolve, reject, timer });
+            p.stdin.write(cmd + "\n");
+        });
+    }
+    async list() { return (await this.request("list")); }
+    async getMuted(id) { return (await this.request("get " + (id || "default"))).muted === true; }
+    async setMuted(id, muted) { await this.request(`set ${id || "default"} ${muted ? 1 : 0}`); }
+    dispose() { try {
+        this.proc?.kill();
+    }
+    catch { /* egal */ } }
+}
+/** Ersatz fuer Systeme ohne Windows (Mac, Tests). */
+class UnavailableMic {
+    fail() { throw new Error("nur Windows"); }
+    async list() { return this.fail(); }
+    async getMuted() { return this.fail(); }
+    async setMuted() { return this.fail(); }
+}
+const createMic = () => (process.platform === "win32" ? new WindowsMic() : new UnavailableMic());
+
+class MuteController {
+    mic;
+    opts;
+    now;
+    muted = false;
+    pulsing = false;
+    known = false;
+    nextPulse = Infinity;
+    pulseEnd = 0;
+    error = null;
+    busy = false;
+    constructor(mic, opts, now = Date.now) {
+        this.mic = mic;
+        this.opts = opts;
+        this.now = now;
+    }
+    id() { const v = this.opts().micId; return v && v !== "default" ? v : "default"; }
+    view() {
+        const o = this.opts();
+        const next = this.muted && !this.pulsing && o.keepAlive && Number.isFinite(this.nextPulse) ? Math.max(0, Math.ceil((this.nextPulse - this.now()) / 1000)) : null;
+        return { known: this.known, muted: this.muted, pulsing: this.pulsing, nextPulseSec: next, error: this.error };
+    }
+    /** Taste gedrueckt: stumm <-> an. Waehrend eines Pulses heisst das: Ton bleibt an. */
+    async toggle() {
+        const o = this.opts();
+        try {
+            if (this.pulsing) {
+                this.pulsing = false;
+                this.muted = false;
+                this.nextPulse = Infinity;
+                this.known = true;
+                this.error = null;
+                return;
+            }
+            const next = !this.muted;
+            await this.mic.setMuted(this.id(), next);
+            this.muted = next;
+            this.known = true;
+            this.error = null;
+            this.nextPulse = next ? this.now() + o.intervalSec * 1000 : Infinity;
+        }
+        catch (e) {
+            this.error = e.message;
+            throw e;
         }
     }
-    return null;
-}
-/** Stumm umschalten. Gibt den neuen Zustand zurueck (null = Soundquelle nicht erreichbar). */
-async function toggleMute(basePort) {
-    const port = lastGood ?? basePort;
-    const j = await call(port, "/api/mute", true);
-    if (!j || j.ok !== true)
-        return null;
-    return getState(basePort);
+    /** Jede Sekunde aufrufen: Zustand des Mikrofons lesen, Puls ausloesen/beenden. */
+    async tick() {
+        if (this.busy)
+            return;
+        this.busy = true;
+        try {
+            const o = this.opts();
+            const t = this.now();
+            const interval = o.intervalSec * 1000;
+            const actual = await this.mic.getMuted(this.id());
+            this.error = null;
+            if (!this.known) {
+                this.known = true;
+                this.muted = actual;
+                this.nextPulse = actual ? t + interval : Infinity;
+            }
+            if (!this.pulsing && actual !== this.muted) {
+                this.muted = actual;
+                this.nextPulse = actual ? t + interval : Infinity;
+            } // anderswo geaendert (z. B. in Windows)
+            if (this.muted && !this.pulsing && Number.isFinite(this.nextPulse))
+                this.nextPulse = Math.min(this.nextPulse, t + interval);
+            if (this.pulsing && t >= this.pulseEnd) {
+                await this.mic.setMuted(this.id(), true);
+                this.pulsing = false;
+                this.muted = true;
+                this.nextPulse = t + interval;
+            }
+            else if (this.muted && !this.pulsing && o.keepAlive && t >= this.nextPulse) {
+                await this.mic.setMuted(this.id(), false);
+                this.pulsing = true;
+                this.pulseEnd = t + o.pulseSec * 1000;
+            }
+        }
+        catch (e) {
+            this.error = e.message;
+        }
+        finally {
+            this.busy = false;
+        }
+    }
 }
 
 const mmss = (n) => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
-/** Taste: Ton der Soundquelle (= Audioquelle in TikTok Live Studio) stumm / an, mit Countdown zum naechsten Aktivitaets-Puls. */
+const mic = createMic();
+const muteControl = new MuteController(mic, () => ({
+    micId: runtime.config.micId, keepAlive: runtime.config.keepAlive, intervalSec: runtime.config.keepAliveMin * 60, pulseSec: runtime.config.pulseSec,
+}));
+/** Taste: Windows-Mikrofon (das TikTok Live Studio nutzt) stumm / an. Stumm: regelmaessig kurz entstummen, damit der Live nicht wegen Inaktivitaet endet. */
 let MuteAction = (() => {
     let _classDecorators = [action({ UUID: "com.kilian.tiktok-live.mute" })];
     let _classDescriptor;
@@ -98748,21 +98961,24 @@ let MuteAction = (() => {
             if (_metadata) Object.defineProperty(_classThis, Symbol.metadata, { enumerable: true, configurable: true, writable: true, value: _metadata });
             __runInitializers(_classThis, _classExtraInitializers);
         }
-        state = null;
         face() {
-            const s = this.state;
-            if (!s)
-                return { label: "SOUNDQUELLE", value: "–", sub: "nicht gestartet", dim: true, dot: "#ffc83d", color: "#8a8f9c" };
-            const dot = s.running ? "#2ee66b" : "#ffc83d";
-            if (!s.muted)
-                return { label: "TON", value: "AN", sub: s.running ? "Taste = stumm" : "Quelle aus", color: "#2ee66b", dot };
-            const sub = s.pulsing ? "kurz an …" : s.nextPulseSec != null ? "Puls in " + mmss(s.nextPulseSec) : "Puls aus";
-            return { label: "TON", value: "STUMM", sub, color: "#ffc83d", dot };
+            const v = muteControl.view();
+            if (v.error === "nur Windows")
+                return { label: "MIKROFON", value: "–", sub: "nur Windows", dim: true, color: "#8a8f9c" };
+            if (v.error && !v.known)
+                return { label: "MIKROFON", value: "?", sub: "Fehler", dim: true, dot: "#ff4d4d", color: "#8a8f9c" };
+            if (!v.known)
+                return { label: "MIKROFON", value: "…", dim: true, color: "#8a8f9c" };
+            const dot = v.error ? "#ff4d4d" : "#2ee66b";
+            if (!v.muted)
+                return { label: "MIKROFON", value: "AN", sub: "Taste = stumm", color: "#2ee66b", dot };
+            const sub = v.pulsing ? "kurz an …" : v.nextPulseSec != null ? "Puls in " + mmss(v.nextPulseSec) : "Puls aus";
+            return { label: "MIKROFON", value: "STUMM", sub, color: "#ffc83d", dot };
         }
         refresh() { for (const a of this.actions)
             if (a.isKey())
                 void a.setImage(faceUri(this.face())); }
-        /** Zustand holen und Tasten neu zeichnen (nur wenn die Taste sichtbar ist). */
+        /** Jede Sekunde: Zustand lesen/Puls steuern (nur solange eine Stumm-Taste sichtbar ist) und neu zeichnen. */
         async poll() {
             let visible = false;
             for (const _ of this.actions) {
@@ -98771,19 +98987,17 @@ let MuteAction = (() => {
             }
             if (!visible)
                 return;
-            this.state = await getState(runtime.config.soundPort);
+            await muteControl.tick();
             this.refresh();
         }
         async onWillAppear(_ev) { this.refresh(); await this.poll(); }
         async onKeyDown(ev) {
-            const s = await toggleMute(runtime.config.soundPort);
-            if (!s) {
-                this.state = null;
-                this.refresh();
-                await ev.action.showAlert();
-                return;
+            try {
+                await muteControl.toggle();
             }
-            this.state = s;
+            catch {
+                await ev.action.showAlert();
+            }
             this.refresh();
         }
     });
@@ -98804,7 +99018,21 @@ runtime.onAnyChange(() => { if (!pending) {
     setTimeout(repaint, 500);
 } });
 setInterval(repaint, 5000); // Live-Dauer weiterlaufen lassen
-setInterval(() => void mute.poll(), 1000); // Stumm-Taste: Zustand der Soundquelle abfragen (lokal, billig)
+setInterval(() => void mute.poll(), 1000); // Stumm-Taste: Mikrofon-Zustand lesen, Puls steuern
 streamDeck.settings.onDidReceiveGlobalSettings(ev => runtime.apply(ev.settings));
+// Einstellungsseite fragt die Mikrofon-Liste an (Auswahlfeld "Mikrofon")
+streamDeck.ui.onSendToPlugin(async (ev) => {
+    const p = ev.payload;
+    if (p?.event !== "getMics")
+        return;
+    let items = [{ label: "Standard-Mikrofon (Windows)", value: "default" }];
+    try {
+        items = items.concat((await mic.list()).map(m => ({ label: m.name + (m.isDefault ? " (Standard)" : ""), value: m.id })));
+    }
+    catch {
+        items = [{ label: "Nur unter Windows verfügbar", value: "default" }];
+    }
+    await streamDeck.ui.sendToPropertyInspector({ event: "getMics", items });
+});
 await streamDeck.connect();
 runtime.apply((await streamDeck.settings.getGlobalSettings()));
