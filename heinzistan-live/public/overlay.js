@@ -104,7 +104,7 @@ function buildVillage(st) {
   for (const [id, kind] of [...pendingAnim]) {
     const it = items.find(x => x.id === id);
     if (it) {
-      if (fxCount++ < 4 && $('fxLayer').childElementCount < 120) { const p = toScreen(it.wx, it.wy); if (kind === 'pop') construction(p.x, p.y); confetti(p.x, p.y - 40, kind === 'pop' ? 22 : 16); }
+      if (fxCount++ < 6 && $('fxLayer').childElementCount < 120) { const p = toScreen(it.wx, it.wy); construction(p.x, p.y); confetti(p.x, p.y - 40, kind === 'pop' ? 22 : 16); }
       pendingAnim.delete(id);
     }
     else if (Date.now() - (pendingAt.get(id) || 0) > 5000) pendingAnim.delete(id);
@@ -300,22 +300,59 @@ function queueSpot(f) {
   nextSpot();
 }
 let spotTimer = 0;
+const SPOT_MS = 6200;
+const STUFEN = () => lastState?.game?.stufen || [];
+const houseSvg = (lvl, id) => `<svg viewBox="-190 -350 380 370" preserveAspectRatio="xMidYMax meet"><g>${D.house(lvl, D.hash(id), night)}</g></svg>`;
+/** Bildausschnitt genau aufs Haus legen, damit es die Fläche füllt (Zelt wie Schloss) */
+function fitHouses(el) {
+  for (const sv of el.querySelectorAll('svg')) {
+    try { const b = sv.firstElementChild.getBBox(); if (b.width > 0) sv.setAttribute('viewBox', `${b.x - 8} ${b.y - 8} ${b.width + 16} ${b.height + 12}`); } catch { }
+  }
+}
+/** Baustelle im Spotlight: altes Haus → Gerüst, Hammer, Staub → neues Haus wächst von unten nach oben */
+function buildScene(u, from, built) {
+  const el = $('spBuild');
+  if (!built) { el.className = 'spBuild still'; el.innerHTML = `<div class="bNew">${houseSvg(u.level, u.id)}<span>${esc(u.levelName)}</span></div>`; fitHouses(el); return; }
+  el.className = 'spBuild';
+  el.innerHTML = `<div class="bOld">${houseSvg(from, u.id)}<span>${esc(STUFEN()[from]?.name || '')}</span></div>`
+    + `<div class="bArrow">➜</div>`
+    + `<div class="bNew"><div class="bSite">${houseSvg(u.level, u.id)}<i class="bScaf"></i></div><span>${esc(u.levelName)}</span></div>`
+    + `<div class="bHam">🔨</div><div class="bCrane">🏗️</div><div class="bSign">🚧 BAUSTELLE</div><div class="bDone">✔ FERTIG!</div>`;
+  fitHouses(el);
+  void el.offsetWidth; el.classList.add('go');
+  const r = () => { const b = el.querySelector('.bSite')?.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = s.width / 1080; return b ? { x: (b.left + b.width / 2 - s.left) / k, y: (b.bottom - s.top) / k } : null; };
+  for (const ms of [300, 1100, 1900]) setTimeout(() => { const p = r(); if (p && spotBusy) dust(p.x, p.y - 20); }, ms);
+  setTimeout(() => { const p = r(); if (p && spotBusy) confetti(p.x, p.y - 160, 36); }, 3000);
+}
+function dust(x, y) {
+  for (let i = 0; i < 8; i++) {
+    const e = document.createElement('div'); e.className = 'dust';
+    const r = 26 + Math.random() * 34; e.style.width = e.style.height = r + 'px'; e.style.left = (x - r / 2) + 'px'; e.style.top = (y - r / 2) + 'px'; e.style.zIndex = 9;
+    $('fxLayer').appendChild(e);
+    e.animate([{ transform: 'scale(.3)', opacity: .9 }, { transform: `translate(${(Math.random() - .5) * 220}px,${-Math.random() * 90}px) scale(1.7)`, opacity: 0 }], { duration: 1000 }).onfinish = () => e.remove();
+  }
+}
 function endSpot() { clearTimeout(spotTimer); $('spot').classList.add('hidden'); spotCam = null; spotBusy = false; cardKey = ''; }
 function nextSpot() {
   if (spotBusy || !spotQ.size) return;
   if (bannerBusy) { setTimeout(nextSpot, 800); return; } // Banner hat Vorrang
   const phase = lastState?.show?.phase;
   if (phase && phase !== 'pause') { // während Abstimmung nur kleiner Hinweis, keine Kamerafahrt
-    for (const f of spotQ.values()) if (f.newLevel) toast('top', '⬆️', `${f.user.name}: Stufe ${ROMAN[f.user.level]} ${f.user.levelName}`, '');
-    spotQ.clear(); return;
+    for (const [id, f] of [...spotQ]) {
+      if (f.later) continue; // wird in der nächsten Pause groß gezeigt
+      if (f.newLevel) toast('top', '🔨', `${f.user.name} baut aus: ${f.user.levelName}`, '');
+      spotQ.delete(id);
+    }
+    return;
   }
   const [id, f] = spotQ.entries().next().value; spotQ.delete(id);
-  spotBusy = true; spotUntil = Date.now() + 4200;
+  spotBusy = true; spotUntil = Date.now() + SPOT_MS;
   const u = f.user, r = REASON_TXT[f.reason] || REASON_TXT.likes;
   const fresh = f.reason === 'follow' && u.level >= 1;
   $('tour').classList.add('hidden');
-  $('spTitle').textContent = u.level === 0 ? 'Zelt' : fresh ? 'Neues Zuhause' : `Stufe ${ROMAN[u.level]}`;
-  $('spTitle').style.fontSize = (fresh ? 96 : 120) + 'px';
+  const from = f.from ?? u.level, built = u.level > from;
+  $('spTitle').textContent = u.level === 0 ? 'Zelt' : fresh ? 'Neues Zuhause' : built ? 'Haus wird ausgebaut' : `Stufe ${ROMAN[u.level]}`;
+  buildScene(u, from, built);
   $('spSub').textContent = `${u.levelName} · ${r[0]}`;
   $('spAv').textContent = Array.from(u.name)[0]?.toUpperCase() || '?';
   $('spName').textContent = '@' + u.name;
@@ -326,14 +363,14 @@ function nextSpot() {
   $('spFill').style.width = '0%'; requestAnimationFrame(() => { $('spFill').style.width = Math.round(cur * 100) + '%'; });
   $('spPts').textContent = `${fmt(u.points || 0)} Baupunkte`;
   $('spNext').textContent = u.next ? `noch ${fmt(u.next.rest)} bis ${u.next.name}` : 'höchste Stufe!';
-  $('spHint').textContent = u.followed ? '🗳 Wer abstimmt, baut an seinem Haus mit' : '🏠 ' + (lastState?.game?.folgeHinweis || 'Wer folgt, bekommt ein eigenes Haus');
   const el = $('spot'); el.classList.remove('hidden'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  fitHouses($('spBuild')); // erst jetzt messbar (vorher war das Spotlight ausgeblendet)
   $('card').classList.add('hidden'); cardKey = 'spot';
   // Kamera aufs Haus
   if (u.slot != null) { const p = slotPos(u.slot); spotCam = { x: p.wx, y: p.wy + 260, z: Math.min(1.25, Math.max(zoomTarget * 1.8, 0.95)) }; }
   else spotCam = null;
   for (const el2 of $('labels').children) el2.classList.toggle('fresh', el2.dataset.id === u.id);
-  spotTimer = setTimeout(() => { endSpot(); setTimeout(nextSpot, 600); }, 4200);
+  spotTimer = setTimeout(() => { endSpot(); setTimeout(nextSpot, 600); }, SPOT_MS);
 }
 const REASON = { hunger: 'Heinzistan ist verhungert!', chaos: 'Totales Chaos in Heinzistan!', don: 'Don Sero hat übernommen!', kasse: 'Die Staatskasse ist leer!' };
 const lastSpotLevel = new Map();
@@ -341,6 +378,7 @@ function onFx(f) {
   switch (f.type) {
     case 'houseNew': pendingAnim.set(f.user.id, 'pop'); pendingAt.set(f.user.id, Date.now()); break;
     case 'houseUp': pendingAnim.set(f.user.id, 'up'); pendingAt.set(f.user.id, Date.now()); break;
+    case 'built': toast('top', '🔨', [f.neu ? `${fmt(f.neu)} neue${f.neu === 1 ? 's Haus' : ' Häuser'} gebaut` : '', f.ausgebaut ? `${fmt(f.ausgebaut)} ${f.ausgebaut === 1 ? 'Haus' : 'Häuser'} ausgebaut` : ''].filter(Boolean).join(' · '), ''); break;
     case 'spot': f.newLevel = lastSpotLevel.get(f.user.id) !== f.user.level; lastSpotLevel.set(f.user.id, f.user.level); queueSpot(f); break;
     case 'toast': toast(f.kind, { follow: '🏠', share: '📣', top: '👑' }[f.kind] || '⭐', f.text, f.sub); break;
     // Geschenk: nur ein Dankeschön – ohne Geschenk-Name, ohne Wert, ohne Gegenleistung (TikTok-Regeln)
@@ -544,9 +582,31 @@ function connect() {
       lastState = m;
       $('oldBar').classList.toggle('hidden', m.version === OVERLAY_VERSION);
       updateNight(); hud(m); buildVillage(m); buildCamp(m.tents); card(m); ticker(m.game); tour(m); debug(m);
+      if (m.show.phase === 'pause' && spotQ.size) nextSpot();
     } else if (m.type === 'fx') { for (const f of m.fx) onFx(f); }
     else if (m.type === 'say') say(m);
   };
 }
 connect();
+// ---------- Knopf fürs Control Panel ----------
+// Erscheint nur, wenn die Maus bewegt wird – im Stream (OBS / LIVE Studio) ist er also nie zu sehen.
+{
+  const btn = $('panelBtn'), drawer = $('panelDrawer');
+  if (window.obsstudio || P.has('nopanel')) { btn.remove(); drawer.remove(); }
+  else {
+    let hideT = 0;
+    // Nur ECHTE Bewegung zählt: Browser schicken auch ohne Maus künstliche Bewegungen an derselben Stelle
+    let lx = null, ly = null;
+    addEventListener('mousemove', ev => {
+      if (lx === null) { lx = ev.clientX; ly = ev.clientY; return; }
+      if (ev.clientX === lx && ev.clientY === ly) return;
+      lx = ev.clientX; ly = ev.clientY;
+      document.body.classList.add('mouse'); clearTimeout(hideT); hideT = setTimeout(() => document.body.classList.remove('mouse'), 3000); });
+    btn.onclick = () => {
+      const open = document.body.classList.toggle('panelOpen');
+      if (open && !drawer.firstElementChild) drawer.innerHTML = '<iframe src="panel.html" title="Control Panel"></iframe>';
+      btn.textContent = open ? '✕ Schließen' : '⚙ Steuerung';
+    };
+  }
+}
 window.__hz = { banner, toast, confetti, fireworks, showDon }; // für Tests/Screenshots

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heinzistan LIVE</title>
-<script>const OVERLAY_VERSION = '1.4.0';</script>
+<script>const OVERLAY_VERSION = '1.5.0';</script>
 <link rel="stylesheet" href="overlay.css">
 </head>
 <body>
@@ -67,15 +67,14 @@
   <!-- Spotlight: wer gerade baut -->
   <div id="spot" class="hidden">
     <div class="spTitle" id="spTitle">Stufe IV</div>
-    <div class="spLine"></div>
     <div class="spSub" id="spSub">Backsteinhaus · durch Likes ❤</div>
     <div class="spCard">
+      <div class="spBuild" id="spBuild"></div>
       <div class="spHead"><div class="av" id="spAv">M</div><div class="spName" id="spName">@Mia</div><div class="badge" id="spBadge">❤ +2</div></div>
       <div class="spLv" id="spLv"><b>STUFE IV</b> Backsteinhaus</div>
       <div class="spBar"><i id="spFill"></i></div>
       <div class="spRow"><span id="spPts">0 Baupunkte</span><span id="spNext"></span></div>
     </div>
-    <div class="spHint" id="spHint"></div>
   </div>
 
   <!-- Laufband: neutrale Infos (Spielgeld-Hinweis, Ziel-Stand, KI-Hinweis) – keine Aufrufe zu Geschenken -->
@@ -92,6 +91,9 @@
   <button id="sound" class="hidden">🔇 Klick hier für Ton</button>
   <div id="debug" class="hidden"></div>
 </div>
+<!-- Control Panel: Knopf erscheint nur bei Mausbewegung (im Stream unsichtbar) -->
+<button id="panelBtn">⚙ Steuerung</button>
+<div id="panelDrawer"></div>
 <script type="module" src="overlay.js"></script>
 </body>
 </html>

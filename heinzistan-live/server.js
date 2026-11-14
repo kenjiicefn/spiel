@@ -287,6 +287,5 @@ server.listen(PORT, HOST, () => {
   if (MODE === 'live') { const src = new TikTokSource(TIKTOK_USER, cfg.tiktok); source = src; attach(src); src.start(); }
   else if (MODE === 'simulator') { const sim = new Simulator(); source = { state: 'simulator', stateText: 'Simulator' }; attach(sim); sim.start(Number(process.env.SIM_RATE || 1.5)); }
   else source = { state: 'test', stateText: 'Testmodus (nur /api/test)' };
-  if (args.includes('--open') && process.platform === 'win32') exec(`start "" "http://localhost:${PORT}/panel.html"`, { shell: 'cmd.exe' });
   if (args.includes('--open') && process.platform === 'win32') exec(`start "" "http://localhost:${PORT}/overlay.html${args.includes('--debug') ? '?debug' : ''}"`, { shell: 'cmd.exe' });
 });

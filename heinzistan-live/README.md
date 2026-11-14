@@ -30,7 +30,7 @@ Für TikTok LIVE Studio: gleiche Adresse als „Link/Browser“-Quelle hinzufüg
 **Wichtig in TikTok:** Den Live als **„KI-generierter Inhalt“** kennzeichnen (die Stimme ist KI).
 
 ## 4. Control Panel
-`http://localhost:3000/panel.html` (öffnet sich beim Start von selbst, **nicht** in OBS einbinden – nur für dich).
+Im Overlay-Fenster, das sich beim Start im Browser öffnet: **Maus bewegen → rechts erscheint der Knopf „⚙ Steuerung“** → Klick klappt das Panel auf. Der Knopf erscheint nur bei echter Mausbewegung und ist in OBS ganz abgeschaltet, im Stream ist er also nie zu sehen. (Direkt geht auch `http://localhost:3000/panel.html`.)
 - **Live-Stand:** Verbindung, Phase, Stimmen-Balken, wie viele Chat-Nachrichten geprüft und als Stimme gezählt wurden, letzte Nachricht.
 - **Steuerung:** Abstimmung sofort starten (zufällig oder eine bestimmte Frage), nächste Phase, Begrüßung/Abschied sagen, Namen ausblenden, Test-Ereignisse.
 - **Einstellungen** (gelten sofort nach „Speichern & anwenden“, bleiben in `data/settings.json` erhalten): Zeiten des Ablaufs, automatische Abstimmungen an/aus, erste/letzte Stimme zählt, Lautstärke und Redepausen des Präsidenten, Laufband-Texte.
@@ -57,7 +57,7 @@ Pause (≈75 s, Dorf + Infos) → **Ansage** einer Entscheidung → **Abstimmung
 - Chat-Nachrichten werden **nicht angezeigt**, nur gezählt.
 - **Häuser (10 Stufen):** Zelt → Holzhütte (Folgen) → Kleine Hütte → … → Schloss. Das Haus wächst durch **Baupunkte fürs Mitmachen**: Abstimmen +2, Teilen +3 (höchstens alle 5 Minuten), 25 Likes +1. Schwellen in `config.json` → `haus.punkteFuerStufe`. Stufen sinken nie, die Position bleibt fest.
 - **Geschenke:** nur ein kurzes „Danke, Name!“ und ein Dankes-Satz. Kein Geld, kein Hauswachstum, keine Rangliste, kein Geschenk-Name, kein Wert. Das ist Absicht (TikTok-Regeln), bitte nicht zurückbauen.
-- **Spotlight:** Bei Follow und neuer Hausstufe fliegt die Kamera zum Haus. Während einer Abstimmung nur ein kleiner Hinweis.
+- **Baustelle (Spotlight):** Bei Follow und neuer Hausstufe sieht man den Bau: altes Haus → Gerüst, Kran, Hammer, Staub → das neue Haus wächst von unten nach oben → „FERTIG!“. Gleichzeitig wird am echten Platz im Dorf gebaut. Während einer Abstimmung nur ein kleiner Hinweis; nach jeder Abstimmung meldet ein Hinweis, wie viele Häuser neu gebaut und ausgebaut wurden, und bis zu zwei davon werden in der Pause groß gezeigt.
 - **Hausbesichtigung:** In der Pause besucht die Kamera ab und zu ein Haus.
 - **Laufband** (wechselt alle 8 s) mit neutralen Infos: Spielgeld-Hinweis, Stand der Ziele, KI-Hinweis. Texte in `config.json` → `laufband`. Dazu steht unten dauerhaft „Comic-Spiel · Spielgeld, kein echtes Geld · keine Gewinne · KI-Stimme“.
 - **Zwei Gemeinschaftsziele:** KASSE FÜR (Mauer, Marktplatz, …) und LIKES FÜR (Hühnerstall, Spielplatz, …).

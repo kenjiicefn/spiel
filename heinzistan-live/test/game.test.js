@@ -122,7 +122,11 @@ test('Haus wächst durchs Mitmachen: Abstimmen, Liken, Teilen', () => {
   assert.equal(g.s.users['7'].points, cfg.haus.punkte.abstimmen);
   assert.equal(g.s.users['7'].level, 2, 'Abstimmen → Kleine Hütte, auch ohne Follow');
   assert.ok(g.s.meters.hunger < h0, 'Abstimmen senkt den Hunger');
-  assert.ok(!fx.some(f => f.type === 'spot'), 'kein Spotlight pro Stimme');
+  assert.ok(fx.every(f => f.type !== 'spot' || f.later), 'Spotlight nur als Beispiel für die nächste Pause');
+  assert.deepEqual(fx.find(f => f.type === 'built'), { type: 'built', neu: 1, ausgebaut: 0 });
+  assert.equal(fx.find(f => f.type === 'spot').from, 0, 'Bau-Animation kennt die alte Stufe');
+  const many = new Game(cfg); for (let i = 0; i < 30; i++) many.seen(U('m' + i));
+  assert.equal(many.voted(Array.from({ length: 30 }, (_, i) => 'm' + i)).filter(f => f.type === 'spot').length, 2, 'höchstens 2 große Bau-Animationen pro Abstimmung');
   g.like(U(7, 'Mia'), cfg.haus.punkte.likesProPunkt * 4);
   assert.equal(g.s.users['7'].points, cfg.haus.punkte.abstimmen + 4);
   const k0 = g.s.kasse;

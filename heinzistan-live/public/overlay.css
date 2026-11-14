@@ -211,9 +211,9 @@ body.transparent { background: transparent; }
 @keyframes donIn { from { transform: translateX(300px) rotate(15deg); } }
 
 /* ---------- Spotlight ---------- */
-#spot { position: absolute; left: 70px; right: 70px; top: 640px; text-align: center; z-index: 8; animation: spIn .45s cubic-bezier(.34, 1.56, .64, 1); pointer-events: none; }
+#spot { position: absolute; left: 70px; right: 70px; top: 618px; text-align: center; z-index: 8; animation: spIn .45s cubic-bezier(.34, 1.56, .64, 1); pointer-events: none; }
 @keyframes spIn { from { transform: translateY(30px) scale(.8); opacity: 0; } }
-.spTitle { font-family: var(--fH); font-size: 120px; line-height: 1; color: #fff; text-shadow: 0 6px 0 var(--ink), 0 0 30px rgba(0, 0, 0, .5); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; white-space: nowrap; }
+.spTitle { font-family: var(--fH); font-size: 84px; line-height: 1; color: #fff; text-shadow: 0 6px 0 var(--ink), 0 0 30px rgba(0, 0, 0, .5); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; white-space: nowrap; }
 .spLine { width: 220px; height: 8px; margin: 12px auto 8px; border-radius: 4px; background: var(--green2); border: 3px solid var(--ink); }
 .spSub { font-weight: 800; font-size: 36px; color: #fff; text-shadow: 0 3px 0 var(--ink), 0 0 10px var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .spCard { margin: 18px auto 0; background: #fff; border: 6px solid var(--ink); border-radius: 26px; padding: 16px 22px 14px; box-shadow: 0 10px 0 rgba(0, 0, 0, .3); text-align: left; }
@@ -242,3 +242,39 @@ body.transparent { background: transparent; }
 
 /* Dauerhafte Kennzeichnung: Spielgeld / keine Gewinne / KI-Stimme */
 #notice { position: absolute; left: 50%; transform: translateX(-50%); top: 1668px; padding: 7px 22px; border-radius: 22px; background: rgba(20, 18, 40, .72); font-weight: 800; font-size: 21px; letter-spacing: .5px; color: #fff; z-index: 6; pointer-events: none; white-space: nowrap; }
+
+/* Baustelle im Spotlight: man sieht, wie das Haus gebaut / ausgebaut wird */
+.spBuild { position: relative; height: 250px; margin: -4px -8px 12px; border: 4px solid var(--ink); border-radius: 18px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; gap: 18px; padding: 0 16px 8px; background: linear-gradient(#bfe6ff 0 68%, #7cc36b 68% 100%); }
+.spBuild svg { display: block; overflow: visible; }
+.spBuild span { display: block; text-align: center; font-weight: 800; font-size: 22px; background: #fff; border: 3px solid var(--ink); border-radius: 10px; padding: 0 10px; margin-top: 4px; white-space: nowrap; }
+.bOld svg { width: 130px; height: 127px; } .bOld { opacity: .9; } .bOld span { color: #777; }
+.bNew svg { width: 200px; height: 195px; } .bNew span { color: var(--green); }
+.spBuild.still .bNew svg { width: 215px; height: 209px; }
+.bArrow { font-family: var(--fH); font-size: 60px; color: var(--ink); align-self: center; }
+.bSite { position: relative; }
+.bScaf { position: absolute; inset: -4px -8px 0; pointer-events: none; opacity: 0; background:
+  repeating-linear-gradient(90deg, #8a6a3a 0 6px, transparent 6px 52px), repeating-linear-gradient(0deg, #8a6a3a 0 6px, transparent 6px 46px); }
+.bHam { position: absolute; right: 26px; top: 70px; font-size: 62px; opacity: 0; transform-origin: 80% 80%; }
+.bCrane { position: absolute; right: 8px; bottom: 30px; font-size: 80px; opacity: 0; }
+.bSign { position: absolute; left: 12px; top: 10px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 10px; font-family: var(--fH); font-size: 24px; padding: 2px 12px; opacity: 0; }
+.bDone { position: absolute; left: 12px; top: 10px; background: var(--green); color: #fff; border: 3px solid var(--ink); border-radius: 10px; font-family: var(--fH); font-size: 26px; padding: 2px 12px; opacity: 0; }
+.spBuild.go .bOld { animation: bOld 3s ease both; }
+.spBuild.go .bSite svg { animation: bRise 2.6s linear .3s both; }
+.spBuild.go .bScaf { animation: bScaf 3.3s ease both; }
+.spBuild.go .bHam { animation: bShow 3s ease both, ham .3s ease-in-out 9 alternate .3s; }
+.spBuild.go .bCrane, .spBuild.go .bSign { animation: bShow 3s ease both; }
+.spBuild.go .bDone { animation: bDone .5s cubic-bezier(.34, 1.56, .64, 1) 3s both; }
+.spBuild.go .bNew span { animation: bDone .5s cubic-bezier(.34, 1.56, .64, 1) 3s both; }
+@keyframes bRise { from { clip-path: inset(100% -20% 0 -20%); } to { clip-path: inset(-20% -20% 0 -20%); } }
+@keyframes bScaf { 0% { opacity: 0; } 10%, 85% { opacity: .85; } 100% { opacity: 0; } }
+@keyframes bShow { 0% { opacity: 0; } 10%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bOld { 0%, 70% { opacity: .9; filter: none; } 100% { opacity: .45; filter: grayscale(1); } }
+@keyframes bDone { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+
+/* Control Panel im Overlay (nur im Browserfenster, nie im Stream sichtbar) */
+#panelBtn { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 50; font: 800 18px/1 'Poppins', 'Segoe UI', Arial, sans-serif; padding: 16px 14px; border: 3px solid #1c1a2e; border-right: 0; border-radius: 14px 0 0 14px; background: #ffd23f; color: #1c1a2e; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s, right .3s; }
+body.mouse #panelBtn, body.panelOpen #panelBtn { opacity: 1; pointer-events: auto; }
+#panelDrawer { position: fixed; right: 0; top: 0; width: min(620px, 100vw); height: 100%; z-index: 49; transform: translateX(100%); transition: transform .3s; background: #f3efe4; box-shadow: -8px 0 30px rgba(0, 0, 0, .5); }
+#panelDrawer iframe { width: 100%; height: 100%; border: 0; display: block; }
+body.panelOpen #panelDrawer { transform: none; }
+body.panelOpen #panelBtn { right: min(620px, calc(100vw - 150px)); }

@@ -89,7 +89,7 @@ export class Game {
     const before = x.level;
     const fx = this.setLevel(x, this.levelFor(x), reason);
     // Spotlight nur bei Follow oder neuer Stufe – nicht bei jedem Like / jeder Stimme
-    if (spot && !x.hidden && (reason === 'follow' || x.level > before)) fx.push({ type: 'spot', user: this.pub(x), plus: pts, reason, geld: reason === 'follow' ? this.cfg.geld.follow : 0 });
+    if (spot && !x.hidden && (reason === 'follow' || x.level > before)) fx.push({ type: 'spot', user: this.pub(x), from: before, plus: pts, reason, geld: reason === 'follow' ? this.cfg.geld.follow : 0 });
     this.dirty = true;
     return fx;
   }
@@ -249,13 +249,21 @@ export class Game {
   voted(userIds) {
     const fx = [];
     const pts = this.cfg.haus.punkte.abstimmen || 0;
-    let n = 0;
+    let n = 0, neu = 0, ausgebaut = 0;
+    const zeigen = []; // ein paar Beispiele bekommen danach eine große Bau-Animation
     for (const id of userIds) {
       const x = this.s.users[String(id)];
       if (!x) continue;
       n++;
-      if (pts) fx.push(...this.addPoints(x, pts, 'vote', false));
+      if (!pts) continue;
+      const before = x.level;
+      fx.push(...this.addPoints(x, pts, 'vote', false));
+      if (x.level > before && !x.hidden) {
+        before === 0 ? neu++ : ausgebaut++;
+        if (zeigen.length < 2) zeigen.push({ type: 'spot', user: this.pub(x), from: before, plus: pts, reason: 'vote', geld: 0, later: true });
+      }
     }
+    if (neu || ausgebaut) fx.push({ type: 'built', neu, ausgebaut }, ...zeigen);
     const h = this.cfg.stimmung.abstimmenSenktHunger;
     if (h && n) this.changeMeters({ hunger: -Math.min(h.max ?? 8, n * (h.proStimme ?? 0.5)) });
     return fx;
