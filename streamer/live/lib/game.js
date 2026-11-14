@@ -164,7 +164,7 @@ class Game {
     if (after && (!before || before !== after) && this.donors[after].amount > 0 && Object.keys(this.donors).length > 1 && this.ready("topdonor", 8000)) this.speaker.say("max", "topdonor_new", 50, 10000);
     else this.speaker.say("max", cat, cat === "gift_huge" ? 45 : 35, 9000);
     if (cat === "gift_huge") this.setFace("shock", 3500);
-    if (this.cfg.safeMode === false && (isRose || amount >= 500)) this.maybeWheel(name);        // Rad fuer Geschenke nur ausserhalb des sicheren Modus
+    if ((this.cfg.wheelGifts === true || this.cfg.safeMode === false) && (isRose || amount >= 500)) this.maybeWheel(name, false, "gift");   // Rad fuer Geschenke: nur wenn eingeschaltet (Panel)
   }
   leader() { let id = null, m = -1; for (const k in this.donors) if (this.donors[k].amount > m) { m = this.donors[k].amount; id = k; } return id; }
   topDonors() { return Object.values(this.donors).sort((a, b) => b.amount - a.amount).slice(0, 3); }
@@ -422,7 +422,7 @@ class Game {
     else { this.addRisk(c.riskFail == null ? 12 : c.riskFail); this.speaker.say("kowalski", "alarm_fail", 80, 8000); this.setFace("scream", 3000); }
     this.nextAlarmAt = t + this.rnd(...(c.everySec || [720, 1080])) * 1000;
   }
-  maybeWheel(name, force = false) {
+  maybeWheel(name, force = false, source = "other") {
     const c = ((this.cfg.mini || {}).wheel) || {}, t = this.now();
     if (!force && (c.enabled === false || t - this.wheelAt < (c.minGapSec || 90) * 1000)) return false;
     if (this.over || (this.mini && this.mini.state === "run" && this.mini.kind !== "wheel")) return false;
@@ -432,7 +432,7 @@ class Game {
     for (const o of OUT) { if (r < o[1]) { pick = o; break; } r -= o[1]; }
     const id = pick[0], label = pick[2];
     this.mini = { kind: "wheel", state: "win", name: showName(name || ""), label, id, until: t + 6500, resultUntil: t + 6500 };
-    this.speaker.say("max", "wheel_start", 83, 6000);
+    this.speaker.say("max", source === "gift" ? "wheel_start_gift" : "wheel_start", 83, 6000);
     if (id.startsWith("cash")) { this.addMoney(this.boost(Number(id.slice(4))), "Glücksrad"); this.speaker.say("max", "wheel_win", 70, 9000); }
     else if (id === "jackpot") { this.addMoney(this.boost(2000), "Glücksrad JACKPOT"); this.speaker.say("max", "wheel_jackpot", 72, 9000); this.setFace("shock", 4000); }
     else if (id === "risk") { this.addRisk(-10); this.speaker.say("max", "wheel_risk", 70, 9000); }

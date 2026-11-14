@@ -81,3 +81,11 @@ test("Geschenk-Hinweis: nur selten (Standard alle 15-25 Minuten), einmal weich, 
   assert.strictEqual(m.game.snapshot().help.giftShow, true); m.adv(25); assert.strictEqual(m.game.snapshot().help.giftShow, false);
   m.adv(100); assert.strictEqual(mentions(), 1, "nicht zweimal kurz hintereinander"); m.adv(300); assert.strictEqual(mentions(), 2);
 });
+
+test("Glücksrad durch Geschenke: nur wenn eingeschaltet (Schalter wheelGifts), auch im sicheren Modus", () => {
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
+  const a = quiet({ mini: ON, wheelGifts: true }); a.game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(a.game.mini && a.game.mini.kind, "wheel"); assert.strictEqual(a.game.cfg.safeMode, true);
+  const b = quiet({ mini: ON, wheelGifts: false }); b.game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(b.game.mini, null);
+  const m = quiet({ mini: ON }); const { runAction } = require("../lib/panel"); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
+  assert.ok(runAction(ctx, { a: "setting.set", key: "wheelGifts", v: true }).ok); assert.strictEqual(m.cfg.wheelGifts, true); assert.ok(!runAction(ctx, { a: "setting.set", key: "wheelGifts", v: "an" }).ok);
+});

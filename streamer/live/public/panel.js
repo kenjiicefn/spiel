@@ -43,6 +43,7 @@ function draw() {
   <section><h3>ENTSCHEIDUNG</h3>
    <div class="row">${btn("Entscheidung starten", {a: "decision.start"})}${btn("Überspringen", {a: "decision.skip"}, "warn")}${btn("Doppel-Minute starten", {a: "event.start"}, "alt")}</div>
    <div class="row">${btn("Glücksrad drehen", {a: "mini.wheel"}, "alt")}${btn("Like-Rush starten", {a: "mini.rush"}, "alt")}${btn("Kowalski-Alarm", {a: "mini.alarm"}, "warn")}</div>
+   <div class="row"><label style="margin:0">Glücksrad bei Geschenken (riskanter):</label>${btn(st.wheelGifts ? "an" : "aus", {a: "setting.set", key: "wheelGifts", v: !st.wheelGifts}, (st.wheelGifts ? "on " : "") + "dim sm")}</div>
    <div class="row"><label style="margin:0">Mini-Spiele automatisch:</label>${[["rushOn", "Rush"], ["alarmOn", "Alarm"], ["wheelOn", "Rad"]].map(([k, l]) => btn(l + (st[k] ? " an" : " aus"), {a: "setting.set", key: k, v: !st[k]}, (st[k] ? "on " : "") + "dim sm")).join("")}</div>
    ${SETROW("voteSec", "Abstimmung (Sekunden)")}</section>
 

@@ -6,7 +6,7 @@ const path = require("path");
 
 const FALLBACK = {            // wenn es fuer eine Figur keine Clips in der Kategorie gibt
   gift_huge: ["gift_big", "gift_small"], gift_big: ["gift_small"], rose: ["gift_small"], buy: ["goal_reached"],
-  vote_first: ["decision_start"], result_a: ["decision_end"], result_b: ["decision_end"]
+  vote_first: ["decision_start"], wheel_start_gift: ["wheel_start"], result_a: ["decision_end"], result_b: ["decision_end"]
 };
 
 class Bank {

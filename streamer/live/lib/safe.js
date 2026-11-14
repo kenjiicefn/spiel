@@ -4,7 +4,7 @@
 //  - Die normalen Aufforderungs-Saetze (cta_gift) und alle Dauer-Sprueche mit Geschenk/Rose/Spende/Pizza sind gesperrt.
 //  - Nur selten (config.giftMention, Standard alle 15-25 Minuten) kommt EIN weicher Hinweis (Kategorie gift_mention) und das Banner zeigt dann kurz Rose/Geschenk.
 //  - Das Programm bedankt sich NACH einem Geschenk (Reaktion auf einen Zuschauer), das ist immer erlaubt.
-const PROACTIVE = /^(idle|mood_|quiet|cta_|join|greet_|live_|regal_|goal_next|kw_|event_|rush_|wheel_start|like_milestone|follow_streak)/;
+const PROACTIVE = /^(idle|mood_|quiet|cta_|join|greet_|live_|regal_|goal_next|kw_|event_|rush_|like_milestone|follow_streak)/;
 const ASK = /(geschenk|\brosen?\b|spende|spender|pizza|trinkgeld|schenk)/i;
 // weiche Saetze fuer den seltenen Hinweis (keine Wertversprechen, kein "nur ein Geschenk reicht")
 const MILD = new Set([
@@ -19,5 +19,11 @@ function isGiftAsk(clip) {
   return PROACTIVE.test(clip.cat) && ASK.test(clip.text || "");
 }
 // die weichen Hinweis-Saetze bekommen eine eigene Kategorie, damit sie nur der seltene Hinweis spielt
-function recat(clips) { for (const c of clips) if (c.cat === "cta_gift" && MILD.has(c.text)) c.cat = "gift_mention"; return clips; }
+function recat(clips) {
+  for (const c of clips) {
+    if (c.cat === "cta_gift" && MILD.has(c.text)) c.cat = "gift_mention";
+    if (c.cat === "wheel_start" && /geschenk/i.test(c.text)) c.cat = "wheel_start_gift";       // Reaktion auf ein Geschenk, nur dann gespielt
+  }
+  return clips;
+}
 module.exports = { isGiftAsk, recat, MILD };
