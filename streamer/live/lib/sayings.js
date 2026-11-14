@@ -14,6 +14,7 @@ class Bank {
     this.rng = opts.rng || Math.random;
     this.clips = clips;                       // [{file, who, cat, text, dur}]
     this.bags = new Map();
+    this.reject = opts.reject || null;        // Filter: Clips, die gerade nicht gespielt werden duerfen (z. B. TikTok-sicherer Modus)
     this.history = opts.history || null;      // Verlauf (lib/history.js): gesperrte Saetze werden nicht gespielt
     this.now = opts.now || (() => Date.now());
     this.blockHours = opts.blockHours == null ? 12 : opts.blockHours;
@@ -23,7 +24,7 @@ class Bank {
     const ex = new Set(exclude);
     return new Bank(j.clips.filter(c => !ex.has(c.file.replace(/\.mp3$/, ""))), opts);
   }
-  has(who, cat) { return this.clips.some(c => c.who === who && c.cat === cat); }
+  has(who, cat) { return this.clips.some(c => c.who === who && c.cat === cat && !(this.reject && this.reject(c))); }
   // Saetze der Kategorie ohne die in den letzten Stunden gespielten (ist alles gesperrt: die am laengsten ruhenden)
   allowed(list) {
     if (!this.history || !this.blockHours || list.length < 2) return list;
@@ -39,6 +40,7 @@ class Bank {
     let list = null;
     for (const c of cats) { list = this.clips.filter(x => x.who === useWho && x.cat === c); if (list.length) { cat = c; break; } }
     if (!list || !list.length) { if (useWho !== "max") return this.pick("max", cat); return null; }
+    if (this.reject) { const keep = list.filter(x => !this.reject(x)); if (!keep.length && list.length) return null; list = keep; }
     list = this.allowed(list);
     const key = useWho + "|" + cat;
     let bag = this.bags.get(key);

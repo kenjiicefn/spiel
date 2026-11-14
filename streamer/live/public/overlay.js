@@ -1,5 +1,5 @@
 "use strict";
-const OVERLAY_VERSION = "1.3.0";
+const OVERLAY_VERSION = "1.3.1";
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const fmt = v => (v < 0 ? "-" : "") + Math.abs(Math.round(v * 100) / 100).toLocaleString("de-DE", {minimumFractionDigits: Math.abs(v) < 10000 && v % 1 ? 2 : 0, maximumFractionDigits: 2}) + " €";
@@ -45,8 +45,9 @@ function renderHelp(s) {
   if (s.luck) { el.className = "abs gold"; L.innerHTML = `★ GLÜCKS-EVENT: +${fmt0(s.luck.amount)} ★`; return; }
   if (h.enabled === false) { el.className = "abs off"; return; }
   el.className = "abs";
-  const items = [["herz", h.likePer > 1 ? `${h.likePer} LIKES = <b>+${h.likeEuro} €</b>` : `LIKE = <b>+${h.like} €</b>`], ["stern", `FOLGEN = <b>+${h.follow} €</b>`], ["geschenk", `TEILEN = <b>+${h.share} €</b>`], ["geschenk", `ROSE = <b>+${h.rose} €</b>`], ["geschenk", `GESCHENK = <b>GELD!</b>`]]
-    .filter((x, i) => !(i === 0 && !h.likeEuro));
+  const items = [["herz", h.likePer > 1 ? `${h.likePer} LIKES = <b>+${h.likeEuro} €</b>` : `LIKE = <b>+${h.like} €</b>`, "like"], ["stern", `FOLGEN = <b>+${h.follow} €</b>`, "follow"], ["geschenk", `TEILEN = <b>+${h.share} €</b>`, "share"], ["geschenk", `ROSE = <b>+${h.rose} €</b>`, "gift"], ["geschenk", `GESCHENK = <b>GELD!</b>`, "gift"]]
+    .filter(x => !(x[2] === "like" && !h.likeEuro)).filter(x => !(h.safe && x[2] === "gift"));      // sicherer Modus: nur Likes, Folgen, Teilen, nie Rose/Geschenk
+  $("helpR").style.display = h.safe ? "none" : ""; L.style.width = h.safe ? "100%" : "";
   const now = Date.now(); if (now - helpAt > 3500) { helpAt = now; helpIdx = (helpIdx + 1) % items.length; }
   const it = items[helpIdx % items.length]; L.innerHTML = icon(it[0]) + `<span>${it[1]}</span>`;
 }

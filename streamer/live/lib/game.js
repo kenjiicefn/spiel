@@ -163,7 +163,7 @@ class Game {
     if (after && (!before || before !== after) && this.donors[after].amount > 0 && Object.keys(this.donors).length > 1 && this.ready("topdonor", 8000)) this.speaker.say("max", "topdonor_new", 50, 10000);
     else this.speaker.say("max", cat, cat === "gift_huge" ? 45 : 35, 9000);
     if (cat === "gift_huge") this.setFace("shock", 3500);
-    if (isRose || amount >= 500) this.maybeWheel(name);
+    if (this.cfg.safeMode === false && (isRose || amount >= 500)) this.maybeWheel(name);        // Rad fuer Geschenke nur ausserhalb des sicheren Modus
   }
   leader() { let id = null, m = -1; for (const k in this.donors) if (this.donors[k].amount > m) { m = this.donors[k].amount; id = k; } return id; }
   topDonors() { return Object.values(this.donors).sort((a, b) => b.amount - a.amount).slice(0, 3); }
@@ -179,7 +179,7 @@ class Game {
   share(userId, name) {
     if (this.over) return; this.stats.shares++; this.touch();
     const e = this.boost(this.cfg.values.share);
-    this.addMoney(e, "Teilen"); this.addThanks("share", name, "teilt den Live", e);
+    this.addMoney(e, "Teilen"); this.addThanks("share", name, "teilt den Live", e); this.maybeWheel(name);
     if (this.ready("sayshare", 9000)) this.speaker.say("max", "share", 28, 6000);
   }
   join() { this.stats.joins++; if (this.ready("sayjoin", 20000)) this.speaker.say("max", "join", 10, 5000); }
@@ -324,6 +324,7 @@ class Game {
       if (!this.ctaBag.length) this.ctaBag = CTA_KINDS.slice().sort(() => this.rng() - 0.5);
       const k = this.ctaBag.pop();
       if (k === this.lastCta) continue;
+      if (k === "gift" && this.cfg.safeMode !== false) continue;                                    // TikTok-sicher: keine Geschenk-Aufforderungen
       if (k === "vote" && (this.phase === "announce" || this.phase === "vote")) continue;       // "Abstimmen" nie waehrend einer Abstimmung
       if (!bank.has("max", "cta_" + k)) continue;
       this.lastCta = k; return "cta_" + k;
@@ -474,7 +475,7 @@ class Game {
       goals: this.goals.map(g => ({ id: g.id, name: g.name, cost: g.cost, icon: g.icon, rauswurfDelta: g.rauswurfDelta || 0, bought: this.bought.has(g.id), final: this.isFinal(g) })),
       goalId: cur.id, goalsDone: this.bought.size,
       buy: this.buyFx && t < this.buyFx.until ? this.buyFx : null,
-      help: { enabled: this.cfg.helpPanel !== false, like: (this.cfg.likeEuro || 0) / Math.max(1, this.cfg.likePer || 1), likeEuro: this.cfg.likeEuro || 0, likePer: Math.max(1, this.cfg.likePer || 1), follow: this.cfg.values.follow, share: this.cfg.values.share, rose: this.cfg.values.rose, mult: this.event ? this.event.mult : 1 },
+      help: { enabled: this.cfg.helpPanel !== false, safe: this.cfg.safeMode !== false, like: (this.cfg.likeEuro || 0) / Math.max(1, this.cfg.likePer || 1), likeEuro: this.cfg.likeEuro || 0, likePer: Math.max(1, this.cfg.likePer || 1), follow: this.cfg.values.follow, share: this.cfg.values.share, rose: this.cfg.values.rose, mult: this.event ? this.event.mult : 1 },
       event: this.event ? { endsAt: this.event.endsAt, seconds: Math.max(0, Math.ceil((this.event.endsAt - t) / 1000)), mult: this.event.mult } : null,
       mood: this.mood, moodLabel: this.moodLabel(), thanks: this.thanks.slice(0, 3), mini: this.miniSnap(t),
       values: this.cfg.values, statement: this.statement.slice(0, 3),

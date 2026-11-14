@@ -44,8 +44,8 @@
  "wishEvery": 4,
  "helpPanel": true,
  "ctaEverySec": [
-  90,
-  150
+  240,
+  420
  ],
  "quietSec": 150,
  "repeatBlockHours": 12,
@@ -93,5 +93,6 @@
  "followStreak": {
   "every": 5,
   "bonus": 50
- }
+ },
+ "safeMode": true
 }

@@ -26,7 +26,7 @@ test("Kowalski-Alarm: zu wenige Antworten = Risiko steigt; nur in der Pause; Ent
   const m = quiet(); m.game.phase = "vote"; assert.strictEqual(m.game.startAlarm(), false);
 });
 test("Glücksrad: Rose startet es, Mindestabstand, alle Ausgaenge wirken richtig", () => {
-  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); const { game, adv } = quiet({ mini: ON }); const k = game.konto; game.gift("u1", "Lisa", "Rose", 1, 1);
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini)); const { game, adv } = quiet({ mini: ON, safeMode: false }); const k = game.konto; game.gift("u1", "Lisa", "Rose", 1, 1);
   assert.strictEqual(game.mini.kind, "wheel"); assert.ok(game.snapshot().mini.label); assert.ok(game.konto > k);
   const key = game.mini.until; game.gift("u2", "Tom", "Rose", 1, 1); assert.strictEqual(game.mini.until, key, "Mindestabstand");
   const seen = new Set();
@@ -42,11 +42,30 @@ test("Follow-Serie: alle 5 Follower gibt es einen Bonus", () => {
 test("Mini-Spiele starten von selbst (Like-Rush, Kowalski-Alarm in der Pause) und lassen sich im Panel abschalten", () => {
   const a = quiet({ mini: { rush: { enabled: true, firstSec: 10, everySec: [30, 40], durSec: 20, target: 50, bonus: 100 }, alarm: { enabled: false }, wheel: { enabled: true, minGapSec: 90 } } }); a.adv(12); assert.strictEqual(a.game.mini && a.game.mini.kind, "rush");
   const b = quiet({ mini: { rush: { enabled: false }, alarm: { enabled: true, firstSec: 5, everySec: [30, 40], durSec: 10, need: 3 }, wheel: { enabled: true, minGapSec: 90 } } }); b.adv(7); assert.strictEqual(b.game.mini && b.game.mini.kind, "alarm");
-  const c = quiet({ mini: { rush: { enabled: false }, alarm: { enabled: false }, wheel: { enabled: false } } }); c.adv(2000); assert.strictEqual(c.game.mini, null); c.game.gift("u", "U", "Rose", 1, 1); assert.strictEqual(c.game.mini, null);
+  const c = quiet({ safeMode: false, mini: { rush: { enabled: false }, alarm: { enabled: false }, wheel: { enabled: false } } }); c.adv(2000); assert.strictEqual(c.game.mini, null); c.game.gift("u", "U", "Rose", 1, 1); assert.strictEqual(c.game.mini, null);
 });
 test("Panel: Mini-Spiele per Knopf, Schalter ueber Einstellungen", () => {
   const m = quiet(); const ctx = { game: m.game, bank: m.bank, cfg: m.cfg, persist: { goals() {}, settings() {} } };
   assert.ok(runAction(ctx, { a: "mini.wheel" }).ok); m.adv(8); assert.ok(runAction(ctx, { a: "mini.rush" }).ok); assert.ok(!runAction(ctx, { a: "mini.alarm" }).ok);
   assert.ok(runAction(ctx, { a: "setting.set", key: "rushOn", v: false }).ok); assert.strictEqual(m.cfg.mini.rush.enabled, false);
   assert.ok(!runAction(ctx, { a: "setting.set", key: "rushOn", v: "ja" }).ok);
+});
+
+test("TikTok-sicherer Modus: Geschenke starten kein Glücksrad, keine Geschenk-Aufforderungen, Banner ohne Rose/Geschenk, Teilen startet das Rad", () => {
+  const ON = JSON.parse(JSON.stringify(require("../config/config.json").mini));
+  const { game } = quiet({ mini: ON }); assert.strictEqual(game.cfg.safeMode, true);
+  game.gift("u1", "Lisa", "Rose", 1, 1); assert.strictEqual(game.mini, null, "Rose startet im sicheren Modus kein Rad");
+  game.share("u2", "Tom"); assert.strictEqual(game.mini && game.mini.kind, "wheel");
+  const seq = []; for (let i = 0; i < 60; i++) seq.push(game.nextCta()); assert.ok(!seq.includes("cta_gift"));
+  assert.strictEqual(game.snapshot().help.safe, true);
+});
+test("TikTok-sicherer Modus: Clips mit Geschenk-Aufforderung werden nie gespielt (Reaktions-Danke bleibt)", () => {
+  const { isGiftAsk } = require("../lib/safe"); const { Bank } = require("../lib/sayings");
+  const clips = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../public/audio/lines.json"), "utf8")).clips;
+  const bank = new Bank(clips, { reject: c => isGiftAsk(c) });
+  for (const cat of ["cta_gift", "idle", "mood_hungrig", "cta_share", "event_start", "wheel_start"]) for (let i = 0; i < 200; i++) { const c = bank.pick("max", cat); if (c) assert.ok(!isGiftAsk(c), c.text); }
+  assert.strictEqual(bank.pick("max", "cta_gift"), null);
+  for (const cat of ["rose", "gift_small", "gift_big", "gift_huge", "topdonor_new"]) assert.ok(bank.pick("max", cat), cat + " Danke-Sätze bleiben");
+  assert.ok(bank.pick("max", "cta_follow") && bank.pick("max", "idle"));
+  const flagged = clips.filter(isGiftAsk); assert.ok(flagged.length >= 15 && flagged.length < 40, "gesperrte Clips: " + flagged.length);
 });
