@@ -1,0 +1,11 @@
+# STREAMER ODER OBDACHLOS? Tag 6 · Stimme: fink · jede Zeile einzeln erzeugen, Datei-Nummer = Zeilen-Nr.
+
+# Zeile 07 (fink)
+[firm] Das Gericht ist eröffnet. Berger gegen Chad, wegen einer frechen Abmahnung.
+
+# Zeile 10 (fink)
+[firm] Der Zeuge Pixel, bitte.
+
+# Zeile 13 (fink)
+[firm] Das Gericht urteilt: Die Abmahnung ist nichtig. Herr Chad zahlt zwanzigtausend Euro Schmerzensgeld.
+

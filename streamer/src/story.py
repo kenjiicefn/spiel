@@ -10,6 +10,7 @@ VOICES = {
     "oma":      ("neben", "Oma Inge (Nachbarin, 62): freundlich, neugierig"),
     "chad":     ("chad", "Coach Chad: glatter Online-Coach, Verkäufer-Stimme, selbstsicher, ueberheblich"),
     "goat":     ("goat", "Anwalt Goat (Ende 20): ruhig, tief, selbstsicher, trocken-witzig, wie ein junger Anwalt, der nie die Fassung verliert"),
+    "fink":     ("fink", "Richterin Dr. Fink (Mitte 50): streng, klar, trocken-witzig, wie eine erfahrene Richterin, die nie laut wird"),
     "pixel":    ("pixel", "Pixel (19): junger Mann, helle schnelle Stimme, Technik-Nerd, begeistert, leicht besserwisserisch"),
 }
 
@@ -331,5 +332,58 @@ def tag5():
     }
 
 
+def tag6():
+    """ENTWURF Tag 6 'Das Urteil' (Abstimmung Tag 5: A Chad vor Gericht, 81 %). Zahlen: community.json Tag 5."""
+    return {
+        "tag": 6, "title": "Das Urteil",
+        "hook": "Ihr habt entschieden: Chad kommt vor Gericht.",
+        "shots": [
+            {"still": "t6_01_umfrage", "konto": 110048.0, "tage": 27, "what": "Umfrage-Karte: A Chad vor Gericht 81 %, 402 Stimmen, GEWONNEN.",
+             "sfx": [(0.0, "Whoosh, kurzer Fanfaren-Stinger")],
+             "lines": [L("max", "[excited] Tag sechs! Vierhundertzwei Stimmen. Einundachtzig Prozent wollten: Chad vor Gericht!", "TAG 6! *402* STIMMEN. *81 %:* *CHAD VOR GERICHT!*"),
+                       L("max", "[nervous] Erst die Abrechnung. Danach das Gericht. Ich habe Angst.", "ERST DIE *ABRECHNUNG.* DANACH DAS *GERICHT.* ICH HAB *ANGST.*")]},
+            {"still": "t6_02_abrechnung", "konto": 114478.0, "tage": 27, "what": "Abrechnungskarte: 339 Likes, 35 Kommentare, 266 Teilen, 133 Follower = +3.069 €, Nachzügler +1.361 €.",
+             "sfx": [(0.0, "Whoosh"), ("l0", "Kassen-Cha-Ching nacheinander, dann Münzregen")],
+             "lines": [L("max", "Dreihundertneununddreißig Likes. Zweihundertsechsundsechzig Mal geteilt. Hundertdreiunddreißig neue Follower.", "*339* LIKES. *266* MAL GETEILT. *133* NEUE FOLLOWER."),
+                       L("max", "[excited] Dreitausendneunundsechzig Euro! Plus Nachzügler: eintausenddreihunderteinundsechzig!", "*+3.069 €!* PLUS NACHZÜGLER: *+1.361 €!*")]},
+            {"still": "t6_03_spende", "konto": 117478.0, "tage": 27, "what": "Twitch-Alert: ricky_pro9 spendet 1.000 Subs (+3.000 €).",
+             "sfx": [(0.0, "Twitch-Donation-Alert, Fanfare"), ("l1", "Kassen-Cha-Ching")],
+             "lines": [L("max", "Ricky schreibt: Ich spende tausend Subs.", "*RICKY_PRO9:* „ICH SPENDE *1000 SUBS.*“"),
+                       L("max", "[excited] Dreitausend Euro! Danke, Ricky! Das Konto: über hundertsiebzehntausend!", "*3.000 €!* DANKE, RICKY! KONTO: *117.478 €!*")]},
+            {"still": "t6_04_gericht", "konto": 117478.0, "tage": 27, "what": "Gerichtssaal-Karte: Richterin Dr. Fink eröffnet. Goat und Chad.",
+             "sfx": [(0.0, "Gong"), ("l1", "Hammer-Schlag")],
+             "lines": [L("fink", "[firm] Das Gericht ist eröffnet. Berger gegen Chad, wegen einer frechen Abmahnung.", "FINK: DAS GERICHT IST ERÖFFNET. *BERGER GEGEN CHAD,* WEGEN EINER *FRECHEN ABMAHNUNG.*"),
+                       L("goat", "[calm] Hohes Gericht, mein Mandant sollte fünfzehntausend Euro zahlen, für einen Kurs, der gratis ist.", "GOAT: HOHES GERICHT, MEIN MANDANT SOLLTE *15.000 €* ZAHLEN, FÜR EINEN KURS, DER *GRATIS* IST."),
+                       L("chad", "[smooth] Einspruch! Mein Kurs ist ein Premium-Produkt!", "CHAD: *EINSPRUCH!* MEIN KURS IST EIN *PREMIUM-PRODUKT!*")]},
+            {"still": "t6_05_zeuge", "konto": 117478.0, "tage": 27, "what": "Zeuge Pixel mit Server-Logs.",
+             "sfx": [(0.0, "Messenger-Ping"), ("l2", "Orchester-Stich")],
+             "lines": [L("fink", "[firm] Der Zeuge Pixel, bitte.", "FINK: DER ZEUGE *PIXEL,* BITTE."),
+                       L("pixel", "[excited] Ich habe die Server-Logs! Chads Kurs-Link führt auf eine Gratis-Seite, die er nur umbenannt hat!", "PIXEL: ICH HABE DIE *SERVER-LOGS!* CHADS KURS IST EINE *UMBENANNTE GRATIS-SEITE!*"),
+                       L("chad", "[nervous] Das ist... äh... ein Betriebsgeheimnis!", "CHAD: DAS IST ÄH... EIN *BETRIEBSGEHEIMNIS!*")]},
+            {"still": "t6_06_urteil", "konto": 137478.0, "tage": 27, "what": "Urteil: Abmahnung nichtig, Chad zahlt 20.000 € Schmerzensgeld.",
+             "sfx": [(0.0, "Gong"), ("l1", "Hammer-Schlag"), ("l2", "Kassen-Cha-Ching")],
+             "lines": [L("fink", "[firm] Das Gericht urteilt: Die Abmahnung ist nichtig. Herr Chad zahlt zwanzigtausend Euro Schmerzensgeld.", "FINK: DIE ABMAHNUNG IST *NICHTIG.* HERR CHAD ZAHLT *20.000 € SCHMERZENSGELD.*"),
+                       L("chad", "[angry] Das ist ein Skandal! Ich komme wieder, und diesmal richtig!", "CHAD: DAS IST EIN *SKANDAL!* ICH KOMME *WIEDER,* UND DIESMAL *RICHTIG!*"),
+                       L("max", "[excited] Zwanzigtausend Euro! Ich gewinne im Gericht!", "*20.000 €!* ICH *GEWINNE* IM GERICHT!")]},
+            {"still": "t6_07_kowalski", "konto": 137478.0, "tage": 27, "what": "Kowalski: Miete wird auf 2.000 € erhöht.",
+             "sfx": [(0.0, "Klopfen an der Tür"), ("l1", "Spannungston")],
+             "lines": [L("kowalski", "[suspicious] Herr Berger. Über hundertdreißigtausend Euro. Die Miete wird erhöht, auf zweitausend Euro.", "KOWALSKI: HERR BERGER. ÜBER *130.000 €.* DIE MIETE WIRD ERHÖHT, AUF *2.000 €.*"),
+                       L("max", "[shocked] Zweitausend? Das ist Wucher!", "*2.000?* DAS IST *WUCHER!*"),
+                       L("kowalski", "[firm] Das ist Marktwirtschaft, Herr Berger.", "KOWALSKI: DAS IST *MARKTWIRTSCHAFT,* HERR BERGER.")]},
+            {"still": "t6_08_goat", "konto": 137478.0, "tage": 27, "what": "Goat: ausziehen oder verhandeln.",
+             "sfx": [(0.0, "Messenger-Ping"), ("l1", "Spannungston")],
+             "lines": [L("goat", "[calm] Max, Sie können ausziehen. Oder wir verhandeln und Sie bleiben. Beides hat Vor- und Nachteile.", "GOAT: MAX, SIE KÖNNEN *AUSZIEHEN.* ODER WIR *VERHANDELN* UND SIE BLEIBEN."),
+                       L("max", "[nervous] Ich hasse Entscheidungen. Schon wieder.", "ICH HASSE *ENTSCHEIDUNGEN.* SCHON *WIEDER.*")]},
+            {"still": "t6_09_ab", "konto": 137478.0, "tage": 27, "what": "A/B-Karte.",
+             "sfx": [(0.0, "Whoosh, Trommelwirbel kurz")],
+             "lines": [L("max", "[nervous] Ihr entscheidet. A: Ich ziehe in eine eigene Wohnung. B: Ich bleibe im Zimmer und baue hier mein Studio.", "*A:* ICH ZIEHE IN EINE *EIGENE WOHNUNG.* *B:* ICH BLEIBE UND BAUE MEIN *STUDIO.*"),
+                       L("max", "Stimmt in der Umfrage ab. Teilen bringt fünf Euro, ein Follower zehn!", "STIMMT IN DER *UMFRAGE* AB. TEILEN = *5 €.* FOLLOWER = *10 €!*")]},
+        ],
+        "musik": "Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 150 Sekunden",
+        "caption": "Tag 6: Das Gericht entscheidet über Chad ⚖️😂 Max gewinnt 20.000 € Schmerzensgeld, aber Kowalski erhöht die Miete auf 2.000 €! 😱\n♥ 1 Like = 1 € · ✎ 1 Kommentar = 2 € · ➤ 1 Teilen = 5 € · ★ 1 Follower = 10 €\nStimm ab: A oder B? (Kein echtes Geld, reine Comic-Story)\n#streameroderobdachlos #twitch #streamer #storytime #comic #fyp #viral #duentscheidest",
+        "pinned": "A oder B? 👇 A = In eine eigene Wohnung ziehen · B = Im Zimmer bleiben und ein Studio bauen. Teilen = 5 €, Follower = 10 €! Dein Spenden-Kommentar kann in der nächsten Folge landen.",
+    }
+
+
 def get(tag):
-    return {1: tag1, 2: tag2, 3: tag3, 4: tag4, 5: tag5}[tag]()
+    return {1: tag1, 2: tag2, 3: tag3, 4: tag4, 5: tag5, 6: tag6}[tag]()
