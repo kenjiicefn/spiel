@@ -261,9 +261,29 @@ def siren(_):
     return w * np.linspace(0.15, 1.0, len(t)) * np.minimum(1, t / 0.1) * np.minimum(1, (d - t) / 0.4)
 
 
+def zugriff(_):
+    """Polizeizugriff: Tuer kracht auf, Stiefel-Stampfen, kurzer Befehlsruf-Impuls."""
+    out = np.zeros(int(1.6 * SR))
+    place(out, door(1.0), 0, 1.0)
+    for k, tt in enumerate((0.25, 0.4, 0.52, 0.66, 0.78, 0.9)):
+        place(out, lp_fast(noise(0.12, 0.001, 0.04), 900) * 0.8, tt, 0.7)
+    place(out, A(tone(180, 0.4, 0.01, 0.2, "saw") * 0.2), 0.2, 0.6)
+    return out
+
+
+def festnahme(_):
+    """Handschellen: zwei metallische Klicks plus dumpfer Aufprall."""
+    out = np.zeros(int(1.0 * SR))
+    for tt in (0.0, 0.18, 0.5):
+        place(out, hp_fast(noise(0.05, 0.0005, 0.012), 2500) * 1.2, tt, 1)
+        place(out, tone(2400, 0.06, 0.001, 0.02, "square") * 0.15, tt, 1)
+    place(out, glide(110, 50, 0.3, "sine", 0.002, 0.1), 0.6, 0.7)
+    return out
+
+
 # Schluesselwort -> (funktion, gain)
 LIB = [
-    ("Sirenen", siren, 0.45),
+    ("Sirenen", siren, 0.45), ("Zugriff", zugriff, 0.8), ("Festnahme", festnahme, 0.7),
     ("Funk-Knacken", crackle, 0.5),
     ("Schallplatten", scratch_drop, 0.9), ("Stinger", stinger, 0.5), ("Papier", slap, 0.7),
     ("Tür knallt", lambda _: door(0.5), 0.8), ("Tür fliegt auf", lambda _: door(1.0), 0.9), ("Haustür", lambda _: door(0.9), 0.8),

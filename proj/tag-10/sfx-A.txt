@@ -1,0 +1,26 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.0  |  Sirenen
+00:00.3  |  Spannungs-Puls
+00:05.4  |  Whoosh, Karte fährt ein
+00:14.0  |  Whoosh, Karte fährt ein
+00:22.1  |  Kassen-Klingeln
+00:27.8  |  Kassen-Klingeln
+00:29.5  |  Spannungs-Puls
+00:41.6  |  Orchester-Hit
+00:56.0  |  Sirenen
+00:56.8  |  Messenger
+00:58.1  |  Messenger
+01:07.0  |  Zugriff
+01:10.6  |  Orchester-Hit
+01:17.7  |  Festnahme
+01:19.6  |  Leuchtstoffroehre brummt
+01:21.3  |  Messenger
+01:24.3  |  Messenger
+01:35.1  |  Kassen-Klingeln
+01:35.5  |  Jingle, triumphal
+01:46.3  |  Kassen-Klingeln
+01:58.1  |  Game-Show-Fanfare, kurz
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Comedy-Underscore, Lo-Fi-Beat, Pizzicato-Streicher, leicht nervös, 100 BPM, Loop, ohne Gesang
