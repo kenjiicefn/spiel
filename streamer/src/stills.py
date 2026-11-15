@@ -118,7 +118,57 @@ def bg_door():
     return c.out().convert("RGB")
 
 
-BGS = {"dark": bg_dark, "room": bg_room, "desk": bg_desk, "door": bg_door}
+def _face(c, x, y, r, skin, brow=(40, 30, 28, 255), mouth="flat", shades=False, glasses=False, sweat=False):
+    c.ell(x, y, r, r * 1.12, skin, ow=4)
+    if shades:
+        c.rect(x - r * .8, y - r * .28, x + r * .8, y + r * .12, (16, 16, 20, 255), r=8)
+    else:
+        c.ell(x - r * .38, y - r * .1, r * .13, r * .15, (20, 20, 24, 255)); c.ell(x + r * .38, y - r * .1, r * .13, r * .15, (20, 20, 24, 255))
+        c.line([(x - r * .6, y - r * .42), (x - r * .18, y - r * .36)], 4, brow); c.line([(x + r * .18, y - r * .36), (x + r * .6, y - r * .42)], 4, brow)
+    if glasses:
+        c.ell(x - r * .38, y - r * .1, r * .3, r * .3, None, ow=3, oc=(30, 30, 36, 255)); c.ell(x + r * .38, y - r * .1, r * .3, r * .3, None, ow=3, oc=(30, 30, 36, 255))
+    if mouth == "flat": c.line([(x - r * .3, y + r * .5), (x + r * .3, y + r * .5)], 4, (120, 60, 56, 255))
+    elif mouth == "open": c.ell(x, y + r * .55, r * .22, r * .18, (120, 40, 44, 255))
+    elif mouth == "smirk": c.line([(x - r * .3, y + r * .5), (x + r * .1, y + r * .55), (x + r * .34, y + r * .4)], 4, (120, 60, 56, 255))
+    if sweat: c.ell(x + r * 1.0, y - r * .1, r * .14, r * .22, (140, 210, 255, 255), ow=2)
+
+
+def bg_court():
+    c = Cv(W, H)
+    c.rect(0, 0, W, H, (58, 38, 26, 255))
+    for x in range(0, W, 120):                                   # Holztaefelung
+        c.rect(x + 8, 330, x + 112, 1540, (74, 48, 32, 255), r=6, ow=4, oc=(40, 26, 18, 255))
+    c.rect(0, 1540, W, H, (44, 34, 30, 255)); c.rect(0, 1530, W, 1552, (30, 22, 18, 255))     # Boden
+    for i in range(0, W, 140): c.rect(i, 1552, i + 4, H, (36, 28, 24, 255))
+    # Schild GERICHT mit Waage
+    c.rect(380, 118, 700, 200, (212, 170, 70, 255), r=20, ow=6, oc=(120, 84, 24, 255)); c.text((540, 160), "GERICHT", 54, (60, 36, 8, 255), f="blk")
+    for cx in ():                                                  # (Waagen entfernt, HUD verdeckt sie)
+        G = (212, 170, 70, 255)
+        c.line([(cx, 70), (cx, 190)], 8, G); c.line([(cx - 40, 190), (cx + 40, 190)], 10, G); c.line([(cx - 60, 96), (cx + 60, 96)], 8, G)
+        for dx in (-60, 60):
+            c.line([(cx + dx, 96), (cx + dx - 18, 140)], 4, G); c.line([(cx + dx, 96), (cx + dx + 18, 140)], 4, G); c.rect(cx + dx - 26, 140, cx + dx + 26, 152, G, r=6)
+    # Richterin hinter der Bank (Mitte)
+    c.poly([(380, 1040), (400, 840), (540, 810), (680, 840), (700, 1040)], (22, 22, 30, 255), ow=5)       # Robe
+    c.poly([(500, 830), (540, 920), (580, 830)], (245, 245, 250, 255), ow=4)                              # Kragen
+    c.ell(540, 760, 84, 40, (110, 96, 92, 255)); c.ell(540, 700, 40, 34, (110, 96, 92, 255), ow=4)         # Haare + Dutt
+    _face(c, 540, 770, 62, (238, 196, 168, 255), glasses=True, mouth="flat")
+    # Richterbank
+    c.rect(220, 930, 860, 1110, (98, 64, 40, 255), r=12, ow=8, oc=(40, 26, 18, 255)); c.rect(250, 960, 830, 1090, (84, 54, 34, 255), r=8, ow=4, oc=(40, 26, 18, 255))
+    c.rect(400, 1000, 680, 1050, (212, 170, 70, 255), r=10, ow=4, oc=(120, 84, 24, 255)); c.text((540, 1026), "RICHTERIN DR. FINK", 26, (60, 36, 8, 255), f="blk")
+    c.rect(700, 905, 760, 930, (120, 78, 44, 255), r=6, ow=4); c.rect(716, 880, 744, 906, (150, 100, 58, 255), r=4, ow=4)   # Hammer
+    c.line([(760, 918), (810, 880)], 8, (150, 100, 58, 255))
+    # Goat (links, Anzug, ruhig)
+    c.poly([(50, 1120), (70, 880), (250, 880), (270, 1120)], (28, 40, 74, 255), ow=5); c.poly([(130, 880), (160, 960), (190, 880)], (240, 240, 245, 255), ow=3); c.poly([(150, 900), (160, 1000), (170, 900)], (200, 50, 50, 255), ow=3)
+    c.ell(160, 820, 74, 40, (28, 22, 20, 255)); _face(c, 160, 830, 56, (214, 164, 126, 255), mouth="smirk")
+    c.rect(30, 1096, 310, 1150, (98, 64, 40, 255), r=8, ow=5, oc=(40, 26, 18, 255)); c.text((170, 1124), "ANWALT GOAT", 24, (235, 215, 180, 255), f="blk")
+    # Chad (rechts, geschniegelt, schwitzt)
+    c.poly([(810, 1120), (830, 880), (1010, 880), (1030, 1120)], (60, 60, 70, 255), ow=5); c.poly([(890, 880), (920, 960), (950, 880)], (240, 240, 245, 255), ow=3); c.poly([(910, 900), (920, 1000), (930, 900)], (255, 150, 40, 255), ow=3)
+    c.ell(920, 806, 78, 46, (245, 205, 90, 255), ow=4); _face(c, 920, 832, 56, (232, 168, 120, 255), shades=True, mouth="open", sweat=True)
+    c.rect(780, 1096, 1060, 1150, (98, 64, 40, 255), r=8, ow=5, oc=(40, 26, 18, 255)); c.text((920, 1124), "CHAD", 24, (235, 215, 180, 255), f="blk")
+    return c.out().convert("RGB")
+
+
+BGS = {"court": bg_court, "dark": bg_dark, "room": bg_room, "desk": bg_desk, "door": bg_door}
 _bg = {}
 def get_bg(n):
     if n not in _bg: _bg[n] = BGS[n]()

@@ -61,25 +61,26 @@ def _bill(img, y, n):
 
 def _panel(img, y, a, n):
     """a = (Titel, Farbe, [(Text, Textfarbe, Größe), ...]); n Zeilen sichtbar."""
-    title, col, rows = a
-    h = 150 + 120 * len(rows)
+    title, col, rows = a[:3]
+    rh = a[3] if len(a) > 3 else 120
+    h = 150 + rh * len(rows)
     c = Cv(W, h + 40)
     glass(c, 50, 10, W - 50, h + 20, col, r=40, ow=7)
     c.rect(50, 10, W - 50, 96, col, r=40); c.rect(50, 60, W - 50, 96, col)
     c.text((W / 2, 55), title, 38, WHITE_T, f="blk")
     for i, (txt, tc, sz) in enumerate(rows[:n]):
-        c.text((100, 150 + i * 120 + 60), txt, sz, tc, anchor="lm", f="blk")
+        c.text((100, 150 + i * rh + rh // 2 - 10), txt, sz, tc, anchor="lm", f="blk")
     img.alpha_composite(c.out(), (0, y))
 
 
 def _zaehler(img, y, p):
-    c = Cv(W, 560)
-    glass(c, 50, 10, W - 50, 540, LIME_T, r=44, ow=9)
-    c.text((W / 2, 80), "DAS URTEIL", 54, GREY_T, f="blk")
-    c.text((W / 2, 200), "ABMAHNUNG NICHTIG", 66, GREEN, f="blk")
-    c.text((W / 2, 320), "CHAD ZAHLT", 50, WHITE_T, f="blk")
+    c = Cv(W, 420)
+    glass(c, 50, 10, W - 50, 405, LIME_T, r=44, ow=9)
+    c.text((W / 2, 62), "DAS URTEIL", 46, GREY_T, f="blk")
+    c.text((W / 2, 140), "ABMAHNUNG NICHTIG", 58, GREEN, f="blk")
+    c.text((W / 2, 215), "CHAD ZAHLT", 40, WHITE_T, f="blk")
     v = int(20000 * min(1, p * 1.3))
-    c.text((W / 2, 430), f"{v:,}".replace(",", ".") + " €", 120, LIME_T, f="blk")
+    c.text((W / 2, 320), f"{v:,}".replace(",", ".") + " €", 104, LIME_T, f="blk")
     img.alpha_composite(c.out(), (0, y))
 
 
@@ -101,14 +102,14 @@ SPECS = [
          konto_ev=[(L_(1, 4.4), 114478.0)], face_ev=[(L_(1), "joy")]),
     dict(bg="dark", card="alert", cardy=330, cargs=("RICKY_PRO9", "spendet 1000 SUBS", "= 3.000 €", PURPLE_T),
          max=_max("point", "joy", 330, 1060), hud=(114478.0, 27, None), konto_ev=[(L_(1, 0.1), 117478.0)]),
-    dict(bg="dark", card="panel", cardy=300,
-         cargs=("GERICHT · RICHTERIN DR. FINK", PURPLE_T, [("BERGER GEGEN CHAD", WHITE_T, 48), ("ABMAHNUNG: 15.000 €", RED_T, 50), ("KURS = GRATIS?", OR_T, 52)]),
+    dict(bg="court", card="panel", cardy=215,
+         cargs=("GERICHT · RICHTERIN DR. FINK", PURPLE_T, [("BERGER GEGEN CHAD", WHITE_T, 44), ("ABMAHNUNG: 15.000 €", RED_T, 46), ("KURS = GRATIS?", OR_T, 48)], 96),
          reveal=[L_(0, 0.8), L_(1, 0.8), L_(1, 3.4)], max=_max("shrug", "think", 330, 1100, .62), hud=(117478.0, 27, None), face_ev=[(L_(2), "worry")]),
-    dict(bg="dark", card="panel", cardy=300,
-         cargs=("ZEUGE · PIXEL", CYAN_T, [("SERVER-LOGS", GREEN, 56), ("KURS = UMBENANNTE GRATIS-SEITE", OR_T, 38), ("CHAD: BETRIEBSGEHEIMNIS?", RED_T, 44)]),
+    dict(bg="court", card="panel", cardy=215,
+         cargs=("ZEUGE · PIXEL", CYAN_T, [("SERVER-LOGS", GREEN, 50), ("KURS = UMBENANNTE GRATIS-SEITE", OR_T, 34), ("CHAD: BETRIEBSGEHEIMNIS?", RED_T, 40)], 96),
          reveal=[L_(1, 0.6), L_(1, 2.6), L_(2, 0.5)], max=_max("point", "smug", 330, 1100, .62), hud=(117478.0, 27, None), face_ev=[(L_(1), "joy")]),
-    dict(bg="dark", card="zaehler", cardy=300, max=_max("armsup", "joy", 330, 1100, .62), hud=(117478.0, 27, None),
-         konto_ev=[(L_(0, 4.5), 137478.0)], stick=[(L_(0, 4.5), "SCHMERZENSGELD", "+ 20.000 €", GREEN, 800, 960, 3)], face_ev=[(L_(1), "worry"), (L_(2), "joy")]),
+    dict(bg="court", card="zaehler", cardy=215, max=_max("armsup", "joy", 330, 1100, .62), hud=(117478.0, 27, None),
+         konto_ev=[(L_(0, 4.5), 137478.0)], face_ev=[(L_(1), "worry"), (L_(2), "joy")]),
     dict(bg="dark", card="panel", cardy=300,
          cargs=("NACHRICHT · FRAU KOWALSKI", RED_T, [("ÜBER 130.000 €!", WHITE_T, 56), ("MIETE JETZT: 2.000 €", RED_T, 52), ("= MARKTWIRTSCHAFT", OR_T, 46)]),
          reveal=[L_(0, 1.2), L_(0, 4.2), L_(2, 0.4)], max=_max("clasp", "shock", 330, 1100, .62), hud=(137478.0, 27, None), face_ev=[(L_(1), "scream")]),
