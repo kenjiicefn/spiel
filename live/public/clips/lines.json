@@ -175,6 +175,150 @@
    "text": "Danke, dass ihr da seid. Ohne euch wäre ich einfach nur pleite.",
    "voice": "max",
    "dur": 3.25
+  },
+  {
+   "file": "max_idle_n100.mp3",
+   "text": "Schreibt mir ruhig, welche Entscheidung euch bisher am besten gefallen hat.",
+   "voice": "max",
+   "dur": 3.65
+  },
+  {
+   "file": "max_idle_n101.mp3",
+   "text": "Welches Ding im Regal findet ihr am wichtigsten? Schreibt es in den Chat.",
+   "voice": "max",
+   "dur": 3.67
+  },
+  {
+   "file": "max_idle_n102.mp3",
+   "text": "Ich frage mich, ob Karl, die Pflanze, eigentlich gegossen werden will.",
+   "voice": "max",
+   "dur": 4.23
+  },
+  {
+   "file": "max_idle_n103.mp3",
+   "text": "Wenn ihr eine Frage habt, stellt sie ruhig. Ich beantworte, was ich kann.",
+   "voice": "max",
+   "dur": 3.74
+  },
+  {
+   "file": "max_idle_n104.mp3",
+   "text": "Gleich kommt wieder eine Entscheidung. Haltet die Tasten bereit.",
+   "voice": "max",
+   "dur": 3.16
+  },
+  {
+   "file": "max_idle_n105.mp3",
+   "text": "Fun Fact: Ich trinke seit Tagen Leitungswasser und nenne es Sekt.",
+   "voice": "max",
+   "dur": 3.96
+  },
+  {
+   "file": "max_idle_n106.mp3",
+   "text": "Meine Mama sagt, ich soll mehr aufräumen. Mein Regal sagt das Gleiche.",
+   "voice": "max",
+   "dur": 3.81
+  },
+  {
+   "file": "max_idle_n107.mp3",
+   "text": "Ich wünsche mir einen Schlafsack, der nicht nach Keller riecht.",
+   "voice": "max",
+   "dur": 2.96
+  },
+  {
+   "file": "max_idle_n108.mp3",
+   "text": "Manchmal vergesse ich, dass so viele zuschauen. Dann winke ich einfach.",
+   "voice": "max",
+   "dur": 3.92
+  },
+  {
+   "file": "max_idle_n109.mp3",
+   "text": "Heute probiere ich eine neue Strategie: Ich entscheide nie hungrig.",
+   "voice": "max",
+   "dur": 4.17
+  },
+  {
+   "file": "max_idle_n110.mp3",
+   "text": "Wer von euch hat schon mal einen Umzug gemacht? Erzählt es mir im Chat.",
+   "voice": "max",
+   "dur": 3.48
+  },
+  {
+   "file": "max_idle_n111.mp3",
+   "text": "Ich lese gleich mal in den Chat. Ihr seid nämlich besser als jede Serie.",
+   "voice": "max",
+   "dur": 4.11
+  },
+  {
+   "file": "max_idle_n112.mp3",
+   "text": "Mein größter Traum? Ein Küchentisch, an dem niemand hinter mir sitzt.",
+   "voice": "max",
+   "dur": 3.99
+  },
+  {
+   "file": "max_idle_n113.mp3",
+   "text": "Habt ihr eure Lieblingsentscheidung schon gesehen? Es gibt viele.",
+   "voice": "max",
+   "dur": 3.16
+  },
+  {
+   "file": "max_idle_n114.mp3",
+   "text": "Meine Pflanze Karl liebt die Abstimmungen. Er stimmt immer für Wasser.",
+   "voice": "max",
+   "dur": 4.08
+  },
+  {
+   "file": "max_idle_n115.mp3",
+   "text": "Ich schaue aufs Regal und denke: Da ist noch Platz für Träume.",
+   "voice": "max",
+   "dur": 3.61
+  },
+  {
+   "file": "max_idle_n116.mp3",
+   "text": "Der Rauswurf-Balken ist wie ein Wetterbericht. Heute: wechselhaft.",
+   "voice": "max",
+   "dur": 4.2
+  },
+  {
+   "file": "max_idle_n117.mp3",
+   "text": "Jede Stimme ist ein kleiner Schubser für mich. Danke dafür.",
+   "voice": "max",
+   "dur": 3.46
+  },
+  {
+   "file": "max_idle_n118.mp3",
+   "text": "Wenn ihr mir einen Tipp geben wollt, schreibt ihn in den Chat. Ich schaue rein.",
+   "voice": "max",
+   "dur": 3.58
+  },
+  {
+   "file": "max_idle_n119.mp3",
+   "text": "Es gibt keine falsche Antwort. Nur eine, die Mama nicht lustig findet.",
+   "voice": "max",
+   "dur": 4.13
+  },
+  {
+   "file": "max_idle_n120.mp3",
+   "text": "Ich habe heute Morgen versucht, Kaffee ohne Maschine zu kochen. Fragt nicht.",
+   "voice": "max",
+   "dur": 4.29
+  },
+  {
+   "file": "max_idle_n121.mp3",
+   "text": "Zwischendurch ein kleines Mini-Spiel? Ich liebe Rätsel.",
+   "voice": "max",
+   "dur": 3.44
+  },
+  {
+   "file": "max_idle_n122.mp3",
+   "text": "Wisst ihr, was ich an euch mag? Ihr seid freundlich. Das ist selten im Netz.",
+   "voice": "max",
+   "dur": 4.36
+  },
+  {
+   "file": "max_idle_n123.mp3",
+   "text": "Wenn es still wird, bastle ich Pläne. Meistens schlechte.",
+   "voice": "max",
+   "dur": 3.49
   }
  ],
  "join": [
@@ -2939,6 +3083,1202 @@
    "text": "Vorbei! Das war eine Minute voller Geld.",
    "voice": "max",
    "dur": 2.98
+  }
+ ],
+ "hint_spielgeld": [
+  {
+   "file": "max_hint_spielgeld_n100.mp3",
+   "text": "Kleine Erinnerung: Das hier ist ein Comic-Spiel. Alle Beträge sind Spielgeld.",
+   "voice": "max",
+   "dur": 4.81
+  },
+  {
+   "file": "max_hint_spielgeld_n101.mp3",
+   "text": "Mein Kontostand ist Spielgeld. Hier fließt kein echtes Geld.",
+   "voice": "max",
+   "dur": 3.63
+  },
+  {
+   "file": "max_hint_spielgeld_n102.mp3",
+   "text": "Alles, was oben im Bild steht, ist Spielgeld. Keine Auszahlung, keine Gewinne.",
+   "voice": "max",
+   "dur": 4.68
+  },
+  {
+   "file": "max_hint_spielgeld_n103.mp3",
+   "text": "Ich spiele hier eine Figur. Das Geld, die Miete und der Rauswurf sind ausgedacht.",
+   "voice": "max",
+   "dur": 4.71
+  },
+  {
+   "file": "max_hint_spielgeld_n104.mp3",
+   "text": "Falls jemand neu dazukommt: Das ist Unterhaltung. Spielgeld, Spielregeln, Spielspaß.",
+   "voice": "max",
+   "dur": 5.89
+  },
+  {
+   "file": "max_hint_spielgeld_n105.mp3",
+   "text": "Niemand muss hier etwas tun. Zuschauen und Mitraten reicht völlig.",
+   "voice": "max",
+   "dur": 3.83
+  },
+  {
+   "file": "max_hint_spielgeld_n106.mp3",
+   "text": "Nur zur Sicherheit: Meine Geschichte ist erfunden und das Geld im Bild ist Spielgeld.",
+   "voice": "max",
+   "dur": 4.69
+  },
+  {
+   "file": "max_hint_spielgeld_n107.mp3",
+   "text": "Das Konto da oben zählt nur im Spiel. Im echten Leben spare ich noch für Socken.",
+   "voice": "max",
+   "dur": 4.4
+  }
+ ],
+ "hint_ki": [
+  {
+   "file": "max_hint_ki_n100.mp3",
+   "text": "Übrigens: Meine Stimme ist KI-generiert. Ich bin kein echter Mensch, nur eine Figur.",
+   "voice": "max",
+   "dur": 5.26
+  },
+  {
+   "file": "max_hint_ki_n101.mp3",
+   "text": "Hinweis in eigener Sache: Meine Stimme kommt von einer KI.",
+   "voice": "max",
+   "dur": 3.4
+  },
+  {
+   "file": "max_hint_ki_n102.mp3",
+   "text": "Ich klinge menschlich, bin aber eine KI-Stimme. Die Geschichte dahinter ist ausgedacht.",
+   "voice": "max",
+   "dur": 4.69
+  },
+  {
+   "file": "max_hint_ki_n103.mp3",
+   "text": "Kurz erklärt: Die Sätze sind vorgefertigt, eine KI spricht sie. Die Figur Max gibt es nur im Spiel.",
+   "voice": "max",
+   "dur": 6.52
+  },
+  {
+   "file": "max_hint_ki_n104.mp3",
+   "text": "Meine Stimme ist künstlich erzeugt. Dafür kann sie nie heiser werden.",
+   "voice": "max",
+   "dur": 3.88
+  },
+  {
+   "file": "max_hint_ki_n105.mp3",
+   "text": "Alles hier ist Fiktion. Die Stimme ist KI, die Geschichte ist erfunden.",
+   "voice": "max",
+   "dur": 4.43
+  }
+ ],
+ "newviewer": [
+  {
+   "file": "max_newviewer_n100.mp3",
+   "text": "Ein neuer Gast! Schön, dass du reinschaust.",
+   "voice": "max",
+   "dur": 2.5
+  },
+  {
+   "file": "max_newviewer_n101.mp3",
+   "text": "Willkommen, neuer Zuschauer! Schau dich in Ruhe um.",
+   "voice": "max",
+   "dur": 2.97
+  },
+  {
+   "file": "max_newviewer_n102.mp3",
+   "text": "Hey, du bist zum ersten Mal hier! Setz dich, es geht gleich weiter.",
+   "voice": "max",
+   "dur": 3.99
+  },
+  {
+   "file": "max_newviewer_n103.mp3",
+   "text": "Neu im Live? Dann bist du bei der nächsten Abstimmung ganz vorne mit dabei.",
+   "voice": "max",
+   "dur": 4.0
+  },
+  {
+   "file": "max_newviewer_n104.mp3",
+   "text": "Willkommen an Bord, ich freue mich über jeden neuen Zuschauer.",
+   "voice": "max",
+   "dur": 3.23
+  },
+  {
+   "file": "max_newviewer_n105.mp3",
+   "text": "Erster Besuch? Perfekt, du hast noch nichts verpasst.",
+   "voice": "max",
+   "dur": 3.13
+  },
+  {
+   "file": "max_newviewer_n106.mp3",
+   "text": "Ein neues Gesicht! Oder ein neuer Name, ich sehe ja nur Namen.",
+   "voice": "max",
+   "dur": 4.01
+  },
+  {
+   "file": "max_newviewer_n107.mp3",
+   "text": "Hallo, Neuling! Der Chat ist offen, wenn du magst.",
+   "voice": "max",
+   "dur": 2.54
+  }
+ ],
+ "returning": [
+  {
+   "file": "max_returning_n100.mp3",
+   "text": "Schön, dass du wieder da bist!",
+   "voice": "max",
+   "dur": 1.54
+  },
+  {
+   "file": "max_returning_n101.mp3",
+   "text": "Ah, ein bekannter Name! Willkommen zurück.",
+   "voice": "max",
+   "dur": 2.86
+  },
+  {
+   "file": "max_returning_n102.mp3",
+   "text": "Du hast es dir nicht nehmen lassen. Schön, dich wiederzusehen.",
+   "voice": "max",
+   "dur": 3.1
+  },
+  {
+   "file": "max_returning_n103.mp3",
+   "text": "Willkommen zurück, du hast ein paar Entscheidungen verpasst.",
+   "voice": "max",
+   "dur": 2.94
+  },
+  {
+   "file": "max_returning_n104.mp3",
+   "text": "Wieder da! Das freut mich ehrlich.",
+   "voice": "max",
+   "dur": 2.21
+  },
+  {
+   "file": "max_returning_n105.mp3",
+   "text": "Der Zuschauer von neulich ist zurück, super!",
+   "voice": "max",
+   "dur": 2.7
+  }
+ ],
+ "likes_ms": [
+  {
+   "file": "max_likes_ms_n100.mp3",
+   "text": "Schon so viele Likes! Danke fürs Mitmachen.",
+   "voice": "max",
+   "dur": 2.81
+  },
+  {
+   "file": "max_likes_ms_n101.mp3",
+   "text": "Das Herz-Konto füllt sich. Ihr seid großartig.",
+   "voice": "max",
+   "dur": 3.14
+  },
+  {
+   "file": "max_likes_ms_n102.mp3",
+   "text": "Die Likes steigen! Das gefällt mir.",
+   "voice": "max",
+   "dur": 2.27
+  },
+  {
+   "file": "max_likes_ms_n103.mp3",
+   "text": "Das fühlt sich gut an. Danke an alle, die mitmachen.",
+   "voice": "max",
+   "dur": 2.91
+  },
+  {
+   "file": "max_likes_ms_n104.mp3",
+   "text": "Die Marke ist geknackt! Danke, ihr Lieben.",
+   "voice": "max",
+   "dur": 2.55
+  },
+  {
+   "file": "max_likes_ms_n105.mp3",
+   "text": "So viele Herzen, ich werde ganz rot.",
+   "voice": "max",
+   "dur": 2.53
+  },
+  {
+   "file": "max_likes_ms_n106.mp3",
+   "text": "Wir kommen voran! Danke für jedes Herz.",
+   "voice": "max",
+   "dur": 2.75
+  },
+  {
+   "file": "max_likes_ms_n107.mp3",
+   "text": "Likes im Anmarsch. Ich sehe es an der Leiste, es wird bunt.",
+   "voice": "max",
+   "dur": 3.63
+  }
+ ],
+ "challenge_start": [
+  {
+   "file": "max_challenge_start_n100.mp3",
+   "text": "Neue Challenge! Macht mit, wenn ihr Lust habt.",
+   "voice": "max",
+   "dur": 2.54
+  },
+  {
+   "file": "max_challenge_start_n101.mp3",
+   "text": "Eine Aufgabe für den Chat. Wer mag, hilft mit.",
+   "voice": "max",
+   "dur": 2.87
+  },
+  {
+   "file": "max_challenge_start_n102.mp3",
+   "text": "Challenge-Zeit! Schaut auf den Balken.",
+   "voice": "max",
+   "dur": 2.2
+  },
+  {
+   "file": "max_challenge_start_n103.mp3",
+   "text": "Gemeinsames Ziel! Die Uhr läuft schon.",
+   "voice": "max",
+   "dur": 2.41
+  },
+  {
+   "file": "max_challenge_start_n104.mp3",
+   "text": "Wir haben eine Challenge. Zusammen schaffen wir das.",
+   "voice": "max",
+   "dur": 2.85
+  },
+  {
+   "file": "max_challenge_start_n105.mp3",
+   "text": "Jetzt wird es sportlich. Der Balken wartet auf euch.",
+   "voice": "max",
+   "dur": 2.92
+  }
+ ],
+ "challenge_ok": [
+  {
+   "file": "max_challenge_ok_n100.mp3",
+   "text": "Geschafft! Danke, Team.",
+   "voice": "max",
+   "dur": 1.7
+  },
+  {
+   "file": "max_challenge_ok_n101.mp3",
+   "text": "Challenge gemeistert, das habt ihr stark gemacht.",
+   "voice": "max",
+   "dur": 2.67
+  },
+  {
+   "file": "max_challenge_ok_n102.mp3",
+   "text": "Der Balken ist voll! Ihr seid der Wahnsinn.",
+   "voice": "max",
+   "dur": 2.86
+  },
+  {
+   "file": "max_challenge_ok_n103.mp3",
+   "text": "Das war knapp, aber ihr habt es geschafft.",
+   "voice": "max",
+   "dur": 2.31
+  },
+  {
+   "file": "max_challenge_ok_n104.mp3",
+   "text": "Erledigt! Mama wäre stolz auf diesen Chat.",
+   "voice": "max",
+   "dur": 2.85
+  }
+ ],
+ "mini_win": [
+  {
+   "file": "max_mini_win_n100.mp3",
+   "text": "Und wir haben einen Sieger! Glückwunsch.",
+   "voice": "max",
+   "dur": 2.57
+  },
+  {
+   "file": "max_mini_win_n101.mp3",
+   "text": "Richtig! Das war schnell.",
+   "voice": "max",
+   "dur": 1.85
+  },
+  {
+   "file": "max_mini_win_n102.mp3",
+   "text": "Der Name steht gleich auf der Fan-Wand. Glückwunsch.",
+   "voice": "max",
+   "dur": 2.91
+  },
+  {
+   "file": "max_mini_win_n103.mp3",
+   "text": "Gut gespielt! Das war die richtige Antwort.",
+   "voice": "max",
+   "dur": 2.61
+  }
+ ],
+ "quiz_start": [
+  {
+   "file": "max_quiz_start_n100.mp3",
+   "text": "Wort-Quiz! Wer errät das Wort zuerst?",
+   "voice": "max",
+   "dur": 2.7
+  },
+  {
+   "file": "max_quiz_start_n101.mp3",
+   "text": "Rätselzeit. Schreibt die Lösung in den Chat.",
+   "voice": "max",
+   "dur": 2.62
+  },
+  {
+   "file": "max_quiz_start_n102.mp3",
+   "text": "Ich habe ein Rätsel für euch. Die Buchstaben stehen im Bild.",
+   "voice": "max",
+   "dur": 3.08
+  },
+  {
+   "file": "max_quiz_start_n103.mp3",
+   "text": "Zeit für ein Wort-Quiz. Wer zuerst tippt, hat es.",
+   "voice": "max",
+   "dur": 3.12
+  },
+  {
+   "file": "max_quiz_start_n104.mp3",
+   "text": "Kopf anschalten! Ein Wort ist gesucht.",
+   "voice": "max",
+   "dur": 2.43
+  }
+ ],
+ "poll_start": [
+  {
+   "file": "max_poll_start_n100.mp3",
+   "text": "Umfrage! Sollte ich das tun? Antwortet mit Ja oder Nein.",
+   "voice": "max",
+   "dur": 3.88
+  },
+  {
+   "file": "max_poll_start_n101.mp3",
+   "text": "Ihr seid dran: Ja oder Nein?",
+   "voice": "max",
+   "dur": 2.07
+  },
+  {
+   "file": "max_poll_start_n102.mp3",
+   "text": "Eine Frage an euch. Ja oder Nein in den Chat.",
+   "voice": "max",
+   "dur": 2.9
+  },
+  {
+   "file": "max_poll_start_n103.mp3",
+   "text": "Ich brauche eure Meinung. Ja oder Nein?",
+   "voice": "max",
+   "dur": 2.58
+  },
+  {
+   "file": "max_poll_start_n104.mp3",
+   "text": "Kleine Umfrage! Jede Antwort zählt.",
+   "voice": "max",
+   "dur": 2.54
+  }
+ ],
+ "poll_result_yes": [
+  {
+   "file": "max_poll_result_yes_n100.mp3",
+   "text": "Die Mehrheit sagt Ja. Dann machen wir das.",
+   "voice": "max",
+   "dur": 2.39
+  },
+  {
+   "file": "max_poll_result_yes_n101.mp3",
+   "text": "Ja gewinnt! Ich gehe es an.",
+   "voice": "max",
+   "dur": 1.94
+  },
+  {
+   "file": "max_poll_result_yes_n102.mp3",
+   "text": "Ihr sagt Ja. Mutig, aber gut.",
+   "voice": "max",
+   "dur": 2.42
+  },
+  {
+   "file": "max_poll_result_yes_n103.mp3",
+   "text": "Ja! Ich nehme das als Auftrag.",
+   "voice": "max",
+   "dur": 2.14
+  }
+ ],
+ "poll_result_no": [
+  {
+   "file": "max_poll_result_no_n100.mp3",
+   "text": "Die Mehrheit sagt Nein. Dann lasse ich es.",
+   "voice": "max",
+   "dur": 2.44
+  },
+  {
+   "file": "max_poll_result_no_n101.mp3",
+   "text": "Nein gewinnt. Schade, aber okay.",
+   "voice": "max",
+   "dur": 2.58
+  },
+  {
+   "file": "max_poll_result_no_n102.mp3",
+   "text": "Ihr sagt Nein. Ich füge mich.",
+   "voice": "max",
+   "dur": 2.01
+  },
+  {
+   "file": "max_poll_result_no_n103.mp3",
+   "text": "Nein! Gut, dann bleibt alles, wie es ist.",
+   "voice": "max",
+   "dur": 2.9
+  }
+ ],
+ "bye": [
+  {
+   "file": "max_bye_n100.mp3",
+   "text": "Ich mache gleich Schluss. Danke, dass ihr da wart.",
+   "voice": "max",
+   "dur": 2.61
+  },
+  {
+   "file": "max_bye_n101.mp3",
+   "text": "Das war's für heute. Passt auf euch auf.",
+   "voice": "max",
+   "dur": 2.09
+  },
+  {
+   "file": "max_bye_n102.mp3",
+   "text": "Bis zum nächsten Mal! Karl und ich winken.",
+   "voice": "max",
+   "dur": 2.43
+  },
+  {
+   "file": "max_bye_n103.mp3",
+   "text": "Danke fürs Zuschauen. Bis bald!",
+   "voice": "max",
+   "dur": 1.99
+  },
+  {
+   "file": "max_bye_n104.mp3",
+   "text": "Feierabend für Max. Gute Nacht und bis morgen.",
+   "voice": "max",
+   "dur": 3.05
+  },
+  {
+   "file": "max_bye_n105.mp3",
+   "text": "Tschüss, ihr Lieben. Es war schön mit euch.",
+   "voice": "max",
+   "dur": 2.12
+  }
+ ],
+ "dq43": [
+  {
+   "file": "max_dq43_n0.mp3",
+   "text": "Pfandflaschen im Park! A: den ganzen Tag sammeln. B: nur eine Runde.",
+   "voice": "max",
+   "dur": 5.62
+  }
+ ],
+ "dr43A": [
+  {
+   "file": "max_dr43A_n0.mp3",
+   "text": "Mein Rücken protestiert, mein Beutel klirrt.",
+   "voice": "max",
+   "dur": 2.67
+  }
+ ],
+ "dr43B": [
+  {
+   "file": "max_dr43B_n0.mp3",
+   "text": "Eine Runde, dann Sofa. Mein Rücken lächelt.",
+   "voice": "max",
+   "dur": 2.89
+  }
+ ],
+ "dq44": [
+  {
+   "file": "max_dq44_n0.mp3",
+   "text": "Mein Akku stirbt! A: im Café laden. B: offline bleiben.",
+   "voice": "max",
+   "dur": 4.98
+  }
+ ],
+ "dr44A": [
+  {
+   "file": "max_dr44A_n0.mp3",
+   "text": "Café, Steckdose, ein Wasser. Gerettet.",
+   "voice": "max",
+   "dur": 3.27
+  }
+ ],
+ "dr44B": [
+  {
+   "file": "max_dr44B_n0.mp3",
+   "text": "Offline! Ich rede einfach mit der Wand.",
+   "voice": "max",
+   "dur": 2.47
+  }
+ ],
+ "dq45": [
+  {
+   "file": "max_dq45_n0.mp3",
+   "text": "Mamas Kuchen soll zum Nachbarn. A: brav hintragen. B: selbst aufessen.",
+   "voice": "max",
+   "dur": 5.33
+  }
+ ],
+ "dr45A": [
+  {
+   "file": "max_dr45A_n0.mp3",
+   "text": "Kuchen geliefert, ohne zu probieren. Fast.",
+   "voice": "max",
+   "dur": 2.91
+  }
+ ],
+ "dr45B": [
+  {
+   "file": "max_dr45B_n0.mp3",
+   "text": "Der Kuchen ist weg. Mama darf es nie erfahren.",
+   "voice": "max",
+   "dur": 2.76
+  }
+ ],
+ "dq46": [
+  {
+   "file": "max_dq46_n0.mp3",
+   "text": "Gitarre in der Fußgängerzone! A: loslegen. B: zuhause üben.",
+   "voice": "max",
+   "dur": 5.0
+  }
+ ],
+ "dr46A": [
+  {
+   "file": "max_dr46A_n0.mp3",
+   "text": "Drei Akkorde, ein Hut, großes Kino.",
+   "voice": "max",
+   "dur": 2.73
+  }
+ ],
+ "dr46B": [
+  {
+   "file": "max_dr46B_n0.mp3",
+   "text": "Zuhause üben. Die Nachbarn schweigen tapfer.",
+   "voice": "max",
+   "dur": 2.76
+  }
+ ],
+ "dq47": [
+  {
+   "file": "max_dq47_n0.mp3",
+   "text": "Schnee überall! A: Gehwege schippen. B: im Bett bleiben.",
+   "voice": "max",
+   "dur": 4.99
+  }
+ ],
+ "dr47A": [
+  {
+   "file": "max_dr47A_n0.mp3",
+   "text": "Schaufel raus. Ich bin ein Wintersportler.",
+   "voice": "max",
+   "dur": 2.53
+  }
+ ],
+ "dr47B": [
+  {
+   "file": "max_dr47B_n0.mp3",
+   "text": "Bett! Der Schnee läuft mir nicht weg.",
+   "voice": "max",
+   "dur": 2.06
+  }
+ ],
+ "dq48": [
+  {
+   "file": "max_dq48_n0.mp3",
+   "text": "Platter Reifen! A: selbst flicken. B: zu Fuß gehen.",
+   "voice": "max",
+   "dur": 4.48
+  }
+ ],
+ "dr48A": [
+  {
+   "file": "max_dr48A_n0.mp3",
+   "text": "Flicken, pumpen, beten.",
+   "voice": "max",
+   "dur": 2.08
+  }
+ ],
+ "dr48B": [
+  {
+   "file": "max_dr48B_n0.mp3",
+   "text": "Zu Fuß. Meine Schuhe haben es nicht anders verdient.",
+   "voice": "max",
+   "dur": 3.05
+  }
+ ],
+ "dq49": [
+  {
+   "file": "max_dq49_n0.mp3",
+   "text": "Zahnschmerzen! A: zum Zahnarzt. B: Hausmittel probieren.",
+   "voice": "max",
+   "dur": 5.12
+  }
+ ],
+ "dr49A": [
+  {
+   "file": "max_dr49A_n0.mp3",
+   "text": "Zahnarzt. Teuer, aber der Zahn schweigt.",
+   "voice": "max",
+   "dur": 2.99
+  }
+ ],
+ "dr49B": [
+  {
+   "file": "max_dr49B_n0.mp3",
+   "text": "Nelkenöl und Hoffnung. Mutig und dumm.",
+   "voice": "max",
+   "dur": 3.22
+  }
+ ],
+ "dq50": [
+  {
+   "file": "max_dq50_n0.mp3",
+   "text": "Frau Berger will saubere Fenster. A: vierzig Euro nehmen. B: siebzig verlangen.",
+   "voice": "max",
+   "dur": 5.74
+  }
+ ],
+ "dr50A": [
+  {
+   "file": "max_dr50A_n0.mp3",
+   "text": "Fenster blitzblank. Ich sehe sogar mich.",
+   "voice": "max",
+   "dur": 2.71
+  }
+ ],
+ "dr50B": [
+  {
+   "file": "max_dr50B_n0.mp3",
+   "text": "Siebzig! Mal sehen, ob Frau Berger lacht.",
+   "voice": "max",
+   "dur": 2.81
+  }
+ ],
+ "dq51": [
+  {
+   "file": "max_dq51_n0.mp3",
+   "text": "Mama hat Geburtstag! A: Blumen kaufen. B: Karte selbst malen.",
+   "voice": "max",
+   "dur": 5.19
+  }
+ ],
+ "dr51A": [
+  {
+   "file": "max_dr51A_n0.mp3",
+   "text": "Blumen! Mama weint, ich auch ein bisschen.",
+   "voice": "max",
+   "dur": 3.07
+  }
+ ],
+ "dr51B": [
+  {
+   "file": "max_dr51B_n0.mp3",
+   "text": "Meine Karte: ein Strichmännchen mit Herz.",
+   "voice": "max",
+   "dur": 2.62
+  }
+ ],
+ "dq52": [
+  {
+   "file": "max_dq52_n0.mp3",
+   "text": "Der Handyvertrag endet! A: neuer Vertrag. B: Prepaid.",
+   "voice": "max",
+   "dur": 4.66
+  }
+ ],
+ "dr52A": [
+  {
+   "file": "max_dr52A_n0.mp3",
+   "text": "Neuer Vertrag. Das Kleingedruckte lese ich morgen.",
+   "voice": "max",
+   "dur": 2.9
+  }
+ ],
+ "dr52B": [
+  {
+   "file": "max_dr52B_n0.mp3",
+   "text": "Prepaid. Kein Vertrag, keine Überraschungen.",
+   "voice": "max",
+   "dur": 2.92
+  }
+ ],
+ "dq53": [
+  {
+   "file": "max_dq53_n0.mp3",
+   "text": "Ein Sessel am Sperrmüll! A: aufpolieren und verkaufen. B: liegen lassen.",
+   "voice": "max",
+   "dur": 5.5
+  }
+ ],
+ "dr53A": [
+  {
+   "file": "max_dr53A_n0.mp3",
+   "text": "Der Sessel glänzt. Fast wie ein Möbelhaus.",
+   "voice": "max",
+   "dur": 2.78
+  }
+ ],
+ "dr53B": [
+  {
+   "file": "max_dr53B_n0.mp3",
+   "text": "Liegen lassen. Mama hätte ihn sowieso gesehen.",
+   "voice": "max",
+   "dur": 2.64
+  }
+ ],
+ "dq54": [
+  {
+   "file": "max_dq54_n0.mp3",
+   "text": "Stromausfall im Stream! A: im Dunkeln weitermachen. B: Kerzen und Pause.",
+   "voice": "max",
+   "dur": 5.92
+  }
+ ],
+ "dr54A": [
+  {
+   "file": "max_dr54A_n0.mp3",
+   "text": "Taschenlampe im Gesicht. Gruselig, aber spannend.",
+   "voice": "max",
+   "dur": 3.49
+  }
+ ],
+ "dr54B": [
+  {
+   "file": "max_dr54B_n0.mp3",
+   "text": "Kerzen an, Pause. Sehr romantisch, leider allein.",
+   "voice": "max",
+   "dur": 4.04
+  }
+ ],
+ "dq55": [
+  {
+   "file": "max_dq55_n0.mp3",
+   "text": "Letzter Bus weg! A: Taxi nehmen. B: nach Hause laufen.",
+   "voice": "max",
+   "dur": 4.76
+  }
+ ],
+ "dr55A": [
+  {
+   "file": "max_dr55A_n0.mp3",
+   "text": "Taxi! Der Fahrer kennt jetzt meine ganze Geschichte.",
+   "voice": "max",
+   "dur": 3.09
+  }
+ ],
+ "dr55B": [
+  {
+   "file": "max_dr55B_n0.mp3",
+   "text": "Ich laufe. Zehntausend Schritte, gratis.",
+   "voice": "max",
+   "dur": 2.86
+  }
+ ],
+ "dq56": [
+  {
+   "file": "max_dq56_n0.mp3",
+   "text": "Meine Haare! A: zum Friseur. B: selbst schneiden.",
+   "voice": "max",
+   "dur": 4.6
+  }
+ ],
+ "dr56A": [
+  {
+   "file": "max_dr56A_n0.mp3",
+   "text": "Friseur! Jetzt sehe ich fast seriös aus.",
+   "voice": "max",
+   "dur": 2.9
+  }
+ ],
+ "dr56B": [
+  {
+   "file": "max_dr56B_n0.mp3",
+   "text": "Selbst geschnitten. Ich nenne es Kunst.",
+   "voice": "max",
+   "dur": 2.29
+  }
+ ],
+ "dq57": [
+  {
+   "file": "max_dq57_n0.mp3",
+   "text": "Vorstellungsgespräch in der Bäckerei! A: pünktlich hingehen. B: ausschlafen.",
+   "voice": "max",
+   "dur": 5.45
+  }
+ ],
+ "dr57A": [
+  {
+   "file": "max_dr57A_n0.mp3",
+   "text": "Ich rieche nach Brötchen. Das muss ein Zeichen sein.",
+   "voice": "max",
+   "dur": 3.15
+  }
+ ],
+ "dr57B": [
+  {
+   "file": "max_dr57B_n0.mp3",
+   "text": "Ausgeschlafen und arbeitslos. Hauptsache fit.",
+   "voice": "max",
+   "dur": 3.13
+  }
+ ],
+ "dq58": [
+  {
+   "file": "max_dq58_n0.mp3",
+   "text": "Das Nachbarskind braucht Mathe-Nachhilfe. A: helfen. B: ehrlich zugeben, dass ich es nicht kann.",
+   "voice": "max",
+   "dur": 6.09
+  }
+ ],
+ "dr58A": [
+  {
+   "file": "max_dr58A_n0.mp3",
+   "text": "Eins plus eins ist zwei. Ich bin ein Genie.",
+   "voice": "max",
+   "dur": 2.83
+  }
+ ],
+ "dr58B": [
+  {
+   "file": "max_dr58B_n0.mp3",
+   "text": "Ehrlichkeit! Mathe war schon immer mein Feind.",
+   "voice": "max",
+   "dur": 2.86
+  }
+ ],
+ "dq59": [
+  {
+   "file": "max_dq59_n0.mp3",
+   "text": "Ein Regal zum Selbstaufbauen! A: nach Anleitung. B: ohne Anleitung.",
+   "voice": "max",
+   "dur": 5.27
+  }
+ ],
+ "dr59A": [
+  {
+   "file": "max_dr59A_n0.mp3",
+   "text": "Das Regal steht. Es sind sogar keine Schrauben übrig.",
+   "voice": "max",
+   "dur": 3.21
+  }
+ ],
+ "dr59B": [
+  {
+   "file": "max_dr59B_n0.mp3",
+   "text": "Ohne Anleitung! Das Regal hat jetzt Charakter.",
+   "voice": "max",
+   "dur": 3.22
+  }
+ ],
+ "dq60": [
+  {
+   "file": "max_dq60_n0.mp3",
+   "text": "Comedy-Abend im Café! A: selbst auftreten. B: zuschauen.",
+   "voice": "max",
+   "dur": 5.33
+  }
+ ],
+ "dr60A": [
+  {
+   "file": "max_dr60A_n0.mp3",
+   "text": "Ich war lustig. Die Kaffeemaschine hat gelacht.",
+   "voice": "max",
+   "dur": 2.76
+  }
+ ],
+ "dr60B": [
+  {
+   "file": "max_dr60B_n0.mp3",
+   "text": "Zuschauen. Zuschauen ist auch Kunst.",
+   "voice": "max",
+   "dur": 2.53
+  }
+ ],
+ "dq61": [
+  {
+   "file": "max_dq61_n0.mp3",
+   "text": "Der Lieferdienst sucht Fahrer! A: Schicht fahren. B: lieber streamen.",
+   "voice": "max",
+   "dur": 5.38
+  }
+ ],
+ "dr61A": [
+  {
+   "file": "max_dr61A_n0.mp3",
+   "text": "Pedale treten, Burger bringen. Ich bin der Burger-Bote.",
+   "voice": "max",
+   "dur": 3.67
+  }
+ ],
+ "dr61B": [
+  {
+   "file": "max_dr61B_n0.mp3",
+   "text": "Streamen! Da liefere ich Unterhaltung.",
+   "voice": "max",
+   "dur": 2.4
+  }
+ ],
+ "dq62": [
+  {
+   "file": "max_dq62_n0.mp3",
+   "text": "Eine coole Sonnenbrille! A: kaufen. B: vorbeigehen.",
+   "voice": "max",
+   "dur": 4.65
+  }
+ ],
+ "dr62A": [
+  {
+   "file": "max_dr62A_n0.mp3",
+   "text": "Sonnenbrille auf. Jetzt bin ich ein Star. Nachts.",
+   "voice": "max",
+   "dur": 3.66
+  }
+ ],
+ "dr62B": [
+  {
+   "file": "max_dr62B_n0.mp3",
+   "text": "Vorbeigehen. Mein Konto atmet auf.",
+   "voice": "max",
+   "dur": 2.42
+  }
+ ],
+ "dq63": [
+  {
+   "file": "max_dq63_n0.mp3",
+   "text": "Das Restaurant sucht Tellerwäscher! A: abwaschen. B: Pause machen.",
+   "voice": "max",
+   "dur": 5.1
+  }
+ ],
+ "dr63A": [
+  {
+   "file": "max_dr63A_n0.mp3",
+   "text": "Berge von Tellern. Aber ich bin der Boss der Spüle.",
+   "voice": "max",
+   "dur": 3.33
+  }
+ ],
+ "dr63B": [
+  {
+   "file": "max_dr63B_n0.mp3",
+   "text": "Pause! Die Teller laufen mir nicht weg.",
+   "voice": "max",
+   "dur": 2.33
+  }
+ ],
+ "dq64": [
+  {
+   "file": "max_dq64_n0.mp3",
+   "text": "Eine Katze folgt mir! A: reinlassen. B: draußen füttern.",
+   "voice": "max",
+   "dur": 4.92
+  }
+ ],
+ "dr64A": [
+  {
+   "file": "max_dr64A_n0.mp3",
+   "text": "Die Katze ist drin. Mama weiß es noch nicht.",
+   "voice": "max",
+   "dur": 2.5
+  }
+ ],
+ "dr64B": [
+  {
+   "file": "max_dr64B_n0.mp3",
+   "text": "Draußen füttern. Die Katze schmatzt zufrieden.",
+   "voice": "max",
+   "dur": 2.88
+  }
+ ],
+ "dq65": [
+  {
+   "file": "max_dq65_n0.mp3",
+   "text": "Berge von Wäsche! A: sofort waschen. B: später machen.",
+   "voice": "max",
+   "dur": 4.81
+  }
+ ],
+ "dr65A": [
+  {
+   "file": "max_dr65A_n0.mp3",
+   "text": "Wäsche gewaschen. Ich bin ein Haushaltsprofi.",
+   "voice": "max",
+   "dur": 2.72
+  }
+ ],
+ "dr65B": [
+  {
+   "file": "max_dr65B_n0.mp3",
+   "text": "Später. Die Socken können warten.",
+   "voice": "max",
+   "dur": 2.06
+  }
+ ],
+ "dq66": [
+  {
+   "file": "max_dq66_n0.mp3",
+   "text": "Stadtfest! A: Autos einweisen. B: Fest genießen.",
+   "voice": "max",
+   "dur": 5.14
+  }
+ ],
+ "dr66A": [
+  {
+   "file": "max_dr66A_n0.mp3",
+   "text": "Ich winke Autos ein. Ich bin ein Verkehrsprofi.",
+   "voice": "max",
+   "dur": 2.89
+  }
+ ],
+ "dr66B": [
+  {
+   "file": "max_dr66B_n0.mp3",
+   "text": "Bratwurst statt Verkehr. Gute Wahl.",
+   "voice": "max",
+   "dur": 2.4
+  }
+ ],
+ "dq67": [
+  {
+   "file": "max_dq67_n0.mp3",
+   "text": "Pfannkuchen für den Flohmarkt! A: verkaufen. B: selbst essen.",
+   "voice": "max",
+   "dur": 5.21
+  }
+ ],
+ "dr67A": [
+  {
+   "file": "max_dr67A_n0.mp3",
+   "text": "Alle weg! Mein Stand duftet nach Erfolg.",
+   "voice": "max",
+   "dur": 2.82
+  }
+ ],
+ "dr67B": [
+  {
+   "file": "max_dr67B_n0.mp3",
+   "text": "Alle selbst gegessen. Ich bereue nichts.",
+   "voice": "max",
+   "dur": 2.49
+  }
+ ],
+ "dq68": [
+  {
+   "file": "max_dq68_n0.mp3",
+   "text": "Der Opa braucht Hilfe im Garten! A: Rasen mähen. B: im Liegestuhl zuschauen.",
+   "voice": "max",
+   "dur": 5.81
+  }
+ ],
+ "dr68A": [
+  {
+   "file": "max_dr68A_n0.mp3",
+   "text": "Rasen gemäht. Ich fühle mich wie ein Gärtner.",
+   "voice": "max",
+   "dur": 2.86
+  }
+ ],
+ "dr68B": [
+  {
+   "file": "max_dr68B_n0.mp3",
+   "text": "Liegestuhl! Der Opa schaut etwas streng.",
+   "voice": "max",
+   "dur": 2.77
+  }
+ ],
+ "dq69": [
+  {
+   "file": "max_dq69_n0.mp3",
+   "text": "Zeitungen austragen! A: um fünf aufstehen. B: ausschlafen.",
+   "voice": "max",
+   "dur": 4.99
+  }
+ ],
+ "dr69A": [
+  {
+   "file": "max_dr69A_n0.mp3",
+   "text": "Um fünf! Selbst die Vögel sind noch müde.",
+   "voice": "max",
+   "dur": 2.63
+  }
+ ],
+ "dr69B": [
+  {
+   "file": "max_dr69B_n0.mp3",
+   "text": "Ausschlafen. Die Zeitung ist ohnehin von gestern.",
+   "voice": "max",
+   "dur": 2.83
+  }
+ ],
+ "dq70": [
+  {
+   "file": "max_dq70_n0.mp3",
+   "text": "Der Kühlschrank ist kaputt! A: reparieren lassen. B: alles aufessen.",
+   "voice": "max",
+   "dur": 5.35
+  }
+ ],
+ "dr70A": [
+  {
+   "file": "max_dr70A_n0.mp3",
+   "text": "Repariert! Meine Butter freut sich.",
+   "voice": "max",
+   "dur": 2.44
+  }
+ ],
+ "dr70B": [
+  {
+   "file": "max_dr70B_n0.mp3",
+   "text": "Alles aufgegessen. Mein Bauch ist ein Kühlschrank.",
+   "voice": "max",
+   "dur": 2.99
+  }
+ ],
+ "dq71": [
+  {
+   "file": "max_dq71_n0.mp3",
+   "text": "Die Nachbarn feiern laut! A: höflich klopfen. B: mitfeiern.",
+   "voice": "max",
+   "dur": 5.01
+  }
+ ],
+ "dr71A": [
+  {
+   "file": "max_dr71A_n0.mp3",
+   "text": "Ich klopfe höflich. Die Musik wird leiser. Fast.",
+   "voice": "max",
+   "dur": 3.38
+  }
+ ],
+ "dr71B": [
+  {
+   "file": "max_dr71B_n0.mp3",
+   "text": "Mitgefeiert! Morgen früh bereue ich alles.",
+   "voice": "max",
+   "dur": 3.04
+  }
+ ],
+ "dq72": [
+  {
+   "file": "max_dq72_n0.mp3",
+   "text": "Karaoke-Abend! A: mitsingen. B: nur klatschen.",
+   "voice": "max",
+   "dur": 4.81
+  }
+ ],
+ "dr72A": [
+  {
+   "file": "max_dr72A_n0.mp3",
+   "text": "Ich singe. Die Gläser zittern, das Publikum auch.",
+   "voice": "max",
+   "dur": 3.49
+  }
+ ],
+ "dr72B": [
+  {
+   "file": "max_dr72B_n0.mp3",
+   "text": "Klatschen. Das kann ich perfekt.",
+   "voice": "max",
+   "dur": 2.24
   }
  ]
 }

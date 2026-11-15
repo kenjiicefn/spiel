@@ -1,0 +1,401 @@
+{
+ "max": {
+  "hint_spielgeld": {
+   "100": "Kleine Erinnerung: Das hier ist ein Comic-Spiel. Alle Beträge sind Spielgeld.",
+   "101": "Mein Kontostand ist Spielgeld. Hier fließt kein echtes Geld.",
+   "102": "Alles, was oben im Bild steht, ist Spielgeld. Keine Auszahlung, keine Gewinne.",
+   "103": "Ich spiele hier eine Figur. Das Geld, die Miete und der Rauswurf sind ausgedacht.",
+   "104": "Falls jemand neu dazukommt: Das ist Unterhaltung. Spielgeld, Spielregeln, Spielspaß.",
+   "105": "Niemand muss hier etwas tun. Zuschauen und Mitraten reicht völlig.",
+   "106": "Nur zur Sicherheit: Meine Geschichte ist erfunden und das Geld im Bild ist Spielgeld.",
+   "107": "Das Konto da oben zählt nur im Spiel. Im echten Leben spare ich noch für Socken."
+  },
+  "hint_ki": {
+   "100": "Übrigens: Meine Stimme ist KI-generiert. Ich bin kein echter Mensch, nur eine Figur.",
+   "101": "Hinweis in eigener Sache: Meine Stimme kommt von einer KI.",
+   "102": "Ich klinge menschlich, bin aber eine KI-Stimme. Die Geschichte dahinter ist ausgedacht.",
+   "103": "Kurz erklärt: Die Sätze sind vorgefertigt, eine KI spricht sie. Die Figur Max gibt es nur im Spiel.",
+   "104": "Meine Stimme ist künstlich erzeugt. Dafür kann sie nie heiser werden.",
+   "105": "Alles hier ist Fiktion. Die Stimme ist KI, die Geschichte ist erfunden."
+  },
+  "newviewer": {
+   "100": "Ein neuer Gast! Schön, dass du reinschaust.",
+   "101": "Willkommen, neuer Zuschauer! Schau dich in Ruhe um.",
+   "102": "Hey, du bist zum ersten Mal hier! Setz dich, es geht gleich weiter.",
+   "103": "Neu im Live? Dann bist du bei der nächsten Abstimmung ganz vorne mit dabei.",
+   "104": "Willkommen an Bord, ich freue mich über jeden neuen Zuschauer.",
+   "105": "Erster Besuch? Perfekt, du hast noch nichts verpasst.",
+   "106": "Ein neues Gesicht! Oder ein neuer Name, ich sehe ja nur Namen.",
+   "107": "Hallo, Neuling! Der Chat ist offen, wenn du magst."
+  },
+  "returning": {
+   "100": "Schön, dass du wieder da bist!",
+   "101": "Ah, ein bekannter Name! Willkommen zurück.",
+   "102": "Du hast es dir nicht nehmen lassen. Schön, dich wiederzusehen.",
+   "103": "Willkommen zurück, du hast ein paar Entscheidungen verpasst.",
+   "104": "Wieder da! Das freut mich ehrlich.",
+   "105": "Der Zuschauer von neulich ist zurück, super!"
+  },
+  "likes_ms": {
+   "100": "Schon so viele Likes! Danke fürs Mitmachen.",
+   "101": "Das Herz-Konto füllt sich. Ihr seid großartig.",
+   "102": "Die Likes steigen! Das gefällt mir.",
+   "103": "Das fühlt sich gut an. Danke an alle, die mitmachen.",
+   "104": "Die Marke ist geknackt! Danke, ihr Lieben.",
+   "105": "So viele Herzen, ich werde ganz rot.",
+   "106": "Wir kommen voran! Danke für jedes Herz.",
+   "107": "Likes im Anmarsch. Ich sehe es an der Leiste, es wird bunt."
+  },
+  "challenge_start": {
+   "100": "Neue Challenge! Macht mit, wenn ihr Lust habt.",
+   "101": "Eine Aufgabe für den Chat. Wer mag, hilft mit.",
+   "102": "Challenge-Zeit! Schaut auf den Balken.",
+   "103": "Gemeinsames Ziel! Die Uhr läuft schon.",
+   "104": "Wir haben eine Challenge. Zusammen schaffen wir das.",
+   "105": "Jetzt wird es sportlich. Der Balken wartet auf euch."
+  },
+  "challenge_ok": {
+   "100": "Geschafft! Danke, Team.",
+   "101": "Challenge gemeistert, das habt ihr stark gemacht.",
+   "102": "Der Balken ist voll! Ihr seid der Wahnsinn.",
+   "103": "Das war knapp, aber ihr habt es geschafft.",
+   "104": "Erledigt! Mama wäre stolz auf diesen Chat."
+  },
+  "mini_win": {
+   "100": "Und wir haben einen Sieger! Glückwunsch.",
+   "101": "Richtig! Das war schnell.",
+   "102": "Der Name steht gleich auf der Fan-Wand. Glückwunsch.",
+   "103": "Gut gespielt! Das war die richtige Antwort."
+  },
+  "quiz_start": {
+   "100": "Wort-Quiz! Wer errät das Wort zuerst?",
+   "101": "Rätselzeit. Schreibt die Lösung in den Chat.",
+   "102": "Ich habe ein Rätsel für euch. Die Buchstaben stehen im Bild.",
+   "103": "Zeit für ein Wort-Quiz. Wer zuerst tippt, hat es.",
+   "104": "Kopf anschalten! Ein Wort ist gesucht."
+  },
+  "poll_start": {
+   "100": "Umfrage! Sollte ich das tun? Antwortet mit Ja oder Nein.",
+   "101": "Ihr seid dran: Ja oder Nein?",
+   "102": "Eine Frage an euch. Ja oder Nein in den Chat.",
+   "103": "Ich brauche eure Meinung. Ja oder Nein?",
+   "104": "Kleine Umfrage! Jede Antwort zählt."
+  },
+  "poll_result_yes": {
+   "100": "Die Mehrheit sagt Ja. Dann machen wir das.",
+   "101": "Ja gewinnt! Ich gehe es an.",
+   "102": "Ihr sagt Ja. Mutig, aber gut.",
+   "103": "Ja! Ich nehme das als Auftrag."
+  },
+  "poll_result_no": {
+   "100": "Die Mehrheit sagt Nein. Dann lasse ich es.",
+   "101": "Nein gewinnt. Schade, aber okay.",
+   "102": "Ihr sagt Nein. Ich füge mich.",
+   "103": "Nein! Gut, dann bleibt alles, wie es ist."
+  },
+  "bye": {
+   "100": "Ich mache gleich Schluss. Danke, dass ihr da wart.",
+   "101": "Das war's für heute. Passt auf euch auf.",
+   "102": "Bis zum nächsten Mal! Karl und ich winken.",
+   "103": "Danke fürs Zuschauen. Bis bald!",
+   "104": "Feierabend für Max. Gute Nacht und bis morgen.",
+   "105": "Tschüss, ihr Lieben. Es war schön mit euch."
+  },
+  "idle": {
+   "100": "Schreibt mir ruhig, welche Entscheidung euch bisher am besten gefallen hat.",
+   "101": "Welches Ding im Regal findet ihr am wichtigsten? Schreibt es in den Chat.",
+   "102": "Ich frage mich, ob Karl, die Pflanze, eigentlich gegossen werden will.",
+   "103": "Wenn ihr eine Frage habt, stellt sie ruhig. Ich beantworte, was ich kann.",
+   "104": "Gleich kommt wieder eine Entscheidung. Haltet die Tasten bereit.",
+   "105": "Fun Fact: Ich trinke seit Tagen Leitungswasser und nenne es Sekt.",
+   "106": "Meine Mama sagt, ich soll mehr aufräumen. Mein Regal sagt das Gleiche.",
+   "107": "Ich wünsche mir einen Schlafsack, der nicht nach Keller riecht.",
+   "108": "Manchmal vergesse ich, dass so viele zuschauen. Dann winke ich einfach.",
+   "109": "Heute probiere ich eine neue Strategie: Ich entscheide nie hungrig.",
+   "110": "Wer von euch hat schon mal einen Umzug gemacht? Erzählt es mir im Chat.",
+   "111": "Ich lese gleich mal in den Chat. Ihr seid nämlich besser als jede Serie.",
+   "112": "Mein größter Traum? Ein Küchentisch, an dem niemand hinter mir sitzt.",
+   "113": "Habt ihr eure Lieblingsentscheidung schon gesehen? Es gibt viele.",
+   "114": "Meine Pflanze Karl liebt die Abstimmungen. Er stimmt immer für Wasser.",
+   "115": "Ich schaue aufs Regal und denke: Da ist noch Platz für Träume.",
+   "116": "Der Rauswurf-Balken ist wie ein Wetterbericht. Heute: wechselhaft.",
+   "117": "Jede Stimme ist ein kleiner Schubser für mich. Danke dafür.",
+   "118": "Wenn ihr mir einen Tipp geben wollt, schreibt ihn in den Chat. Ich schaue rein.",
+   "119": "Es gibt keine falsche Antwort. Nur eine, die Mama nicht lustig findet.",
+   "120": "Ich habe heute Morgen versucht, Kaffee ohne Maschine zu kochen. Fragt nicht.",
+   "121": "Zwischendurch ein kleines Mini-Spiel? Ich liebe Rätsel.",
+   "122": "Wisst ihr, was ich an euch mag? Ihr seid freundlich. Das ist selten im Netz.",
+   "123": "Wenn es still wird, bastle ich Pläne. Meistens schlechte."
+  },
+  "dq43": {
+   "0": "Pfandflaschen im Park! A: den ganzen Tag sammeln. B: nur eine Runde."
+  },
+  "dr43A": {
+   "0": "Mein Rücken protestiert, mein Beutel klirrt."
+  },
+  "dr43B": {
+   "0": "Eine Runde, dann Sofa. Mein Rücken lächelt."
+  },
+  "dq44": {
+   "0": "Mein Akku stirbt! A: im Café laden. B: offline bleiben."
+  },
+  "dr44A": {
+   "0": "Café, Steckdose, ein Wasser. Gerettet."
+  },
+  "dr44B": {
+   "0": "Offline! Ich rede einfach mit der Wand."
+  },
+  "dq45": {
+   "0": "Mamas Kuchen soll zum Nachbarn. A: brav hintragen. B: selbst aufessen."
+  },
+  "dr45A": {
+   "0": "Kuchen geliefert, ohne zu probieren. Fast."
+  },
+  "dr45B": {
+   "0": "Der Kuchen ist weg. Mama darf es nie erfahren."
+  },
+  "dq46": {
+   "0": "Gitarre in der Fußgängerzone! A: loslegen. B: zuhause üben."
+  },
+  "dr46A": {
+   "0": "Drei Akkorde, ein Hut, großes Kino."
+  },
+  "dr46B": {
+   "0": "Zuhause üben. Die Nachbarn schweigen tapfer."
+  },
+  "dq47": {
+   "0": "Schnee überall! A: Gehwege schippen. B: im Bett bleiben."
+  },
+  "dr47A": {
+   "0": "Schaufel raus. Ich bin ein Wintersportler."
+  },
+  "dr47B": {
+   "0": "Bett! Der Schnee läuft mir nicht weg."
+  },
+  "dq48": {
+   "0": "Platter Reifen! A: selbst flicken. B: zu Fuß gehen."
+  },
+  "dr48A": {
+   "0": "Flicken, pumpen, beten."
+  },
+  "dr48B": {
+   "0": "Zu Fuß. Meine Schuhe haben es nicht anders verdient."
+  },
+  "dq49": {
+   "0": "Zahnschmerzen! A: zum Zahnarzt. B: Hausmittel probieren."
+  },
+  "dr49A": {
+   "0": "Zahnarzt. Teuer, aber der Zahn schweigt."
+  },
+  "dr49B": {
+   "0": "Nelkenöl und Hoffnung. Mutig und dumm."
+  },
+  "dq50": {
+   "0": "Frau Berger will saubere Fenster. A: vierzig Euro nehmen. B: siebzig verlangen."
+  },
+  "dr50A": {
+   "0": "Fenster blitzblank. Ich sehe sogar mich."
+  },
+  "dr50B": {
+   "0": "Siebzig! Mal sehen, ob Frau Berger lacht."
+  },
+  "dq51": {
+   "0": "Mama hat Geburtstag! A: Blumen kaufen. B: Karte selbst malen."
+  },
+  "dr51A": {
+   "0": "Blumen! Mama weint, ich auch ein bisschen."
+  },
+  "dr51B": {
+   "0": "Meine Karte: ein Strichmännchen mit Herz."
+  },
+  "dq52": {
+   "0": "Der Handyvertrag endet! A: neuer Vertrag. B: Prepaid."
+  },
+  "dr52A": {
+   "0": "Neuer Vertrag. Das Kleingedruckte lese ich morgen."
+  },
+  "dr52B": {
+   "0": "Prepaid. Kein Vertrag, keine Überraschungen."
+  },
+  "dq53": {
+   "0": "Ein Sessel am Sperrmüll! A: aufpolieren und verkaufen. B: liegen lassen."
+  },
+  "dr53A": {
+   "0": "Der Sessel glänzt. Fast wie ein Möbelhaus."
+  },
+  "dr53B": {
+   "0": "Liegen lassen. Mama hätte ihn sowieso gesehen."
+  },
+  "dq54": {
+   "0": "Stromausfall im Stream! A: im Dunkeln weitermachen. B: Kerzen und Pause."
+  },
+  "dr54A": {
+   "0": "Taschenlampe im Gesicht. Gruselig, aber spannend."
+  },
+  "dr54B": {
+   "0": "Kerzen an, Pause. Sehr romantisch, leider allein."
+  },
+  "dq55": {
+   "0": "Letzter Bus weg! A: Taxi nehmen. B: nach Hause laufen."
+  },
+  "dr55A": {
+   "0": "Taxi! Der Fahrer kennt jetzt meine ganze Geschichte."
+  },
+  "dr55B": {
+   "0": "Ich laufe. Zehntausend Schritte, gratis."
+  },
+  "dq56": {
+   "0": "Meine Haare! A: zum Friseur. B: selbst schneiden."
+  },
+  "dr56A": {
+   "0": "Friseur! Jetzt sehe ich fast seriös aus."
+  },
+  "dr56B": {
+   "0": "Selbst geschnitten. Ich nenne es Kunst."
+  },
+  "dq57": {
+   "0": "Vorstellungsgespräch in der Bäckerei! A: pünktlich hingehen. B: ausschlafen."
+  },
+  "dr57A": {
+   "0": "Ich rieche nach Brötchen. Das muss ein Zeichen sein."
+  },
+  "dr57B": {
+   "0": "Ausgeschlafen und arbeitslos. Hauptsache fit."
+  },
+  "dq58": {
+   "0": "Das Nachbarskind braucht Mathe-Nachhilfe. A: helfen. B: ehrlich zugeben, dass ich es nicht kann."
+  },
+  "dr58A": {
+   "0": "Eins plus eins ist zwei. Ich bin ein Genie."
+  },
+  "dr58B": {
+   "0": "Ehrlichkeit! Mathe war schon immer mein Feind."
+  },
+  "dq59": {
+   "0": "Ein Regal zum Selbstaufbauen! A: nach Anleitung. B: ohne Anleitung."
+  },
+  "dr59A": {
+   "0": "Das Regal steht. Es sind sogar keine Schrauben übrig."
+  },
+  "dr59B": {
+   "0": "Ohne Anleitung! Das Regal hat jetzt Charakter."
+  },
+  "dq60": {
+   "0": "Comedy-Abend im Café! A: selbst auftreten. B: zuschauen."
+  },
+  "dr60A": {
+   "0": "Ich war lustig. Die Kaffeemaschine hat gelacht."
+  },
+  "dr60B": {
+   "0": "Zuschauen. Zuschauen ist auch Kunst."
+  },
+  "dq61": {
+   "0": "Der Lieferdienst sucht Fahrer! A: Schicht fahren. B: lieber streamen."
+  },
+  "dr61A": {
+   "0": "Pedale treten, Burger bringen. Ich bin der Burger-Bote."
+  },
+  "dr61B": {
+   "0": "Streamen! Da liefere ich Unterhaltung."
+  },
+  "dq62": {
+   "0": "Eine coole Sonnenbrille! A: kaufen. B: vorbeigehen."
+  },
+  "dr62A": {
+   "0": "Sonnenbrille auf. Jetzt bin ich ein Star. Nachts."
+  },
+  "dr62B": {
+   "0": "Vorbeigehen. Mein Konto atmet auf."
+  },
+  "dq63": {
+   "0": "Das Restaurant sucht Tellerwäscher! A: abwaschen. B: Pause machen."
+  },
+  "dr63A": {
+   "0": "Berge von Tellern. Aber ich bin der Boss der Spüle."
+  },
+  "dr63B": {
+   "0": "Pause! Die Teller laufen mir nicht weg."
+  },
+  "dq64": {
+   "0": "Eine Katze folgt mir! A: reinlassen. B: draußen füttern."
+  },
+  "dr64A": {
+   "0": "Die Katze ist drin. Mama weiß es noch nicht."
+  },
+  "dr64B": {
+   "0": "Draußen füttern. Die Katze schmatzt zufrieden."
+  },
+  "dq65": {
+   "0": "Berge von Wäsche! A: sofort waschen. B: später machen."
+  },
+  "dr65A": {
+   "0": "Wäsche gewaschen. Ich bin ein Haushaltsprofi."
+  },
+  "dr65B": {
+   "0": "Später. Die Socken können warten."
+  },
+  "dq66": {
+   "0": "Stadtfest! A: Autos einweisen. B: Fest genießen."
+  },
+  "dr66A": {
+   "0": "Ich winke Autos ein. Ich bin ein Verkehrsprofi."
+  },
+  "dr66B": {
+   "0": "Bratwurst statt Verkehr. Gute Wahl."
+  },
+  "dq67": {
+   "0": "Pfannkuchen für den Flohmarkt! A: verkaufen. B: selbst essen."
+  },
+  "dr67A": {
+   "0": "Alle weg! Mein Stand duftet nach Erfolg."
+  },
+  "dr67B": {
+   "0": "Alle selbst gegessen. Ich bereue nichts."
+  },
+  "dq68": {
+   "0": "Der Opa braucht Hilfe im Garten! A: Rasen mähen. B: im Liegestuhl zuschauen."
+  },
+  "dr68A": {
+   "0": "Rasen gemäht. Ich fühle mich wie ein Gärtner."
+  },
+  "dr68B": {
+   "0": "Liegestuhl! Der Opa schaut etwas streng."
+  },
+  "dq69": {
+   "0": "Zeitungen austragen! A: um fünf aufstehen. B: ausschlafen."
+  },
+  "dr69A": {
+   "0": "Um fünf! Selbst die Vögel sind noch müde."
+  },
+  "dr69B": {
+   "0": "Ausschlafen. Die Zeitung ist ohnehin von gestern."
+  },
+  "dq70": {
+   "0": "Der Kühlschrank ist kaputt! A: reparieren lassen. B: alles aufessen."
+  },
+  "dr70A": {
+   "0": "Repariert! Meine Butter freut sich."
+  },
+  "dr70B": {
+   "0": "Alles aufgegessen. Mein Bauch ist ein Kühlschrank."
+  },
+  "dq71": {
+   "0": "Die Nachbarn feiern laut! A: höflich klopfen. B: mitfeiern."
+  },
+  "dr71A": {
+   "0": "Ich klopfe höflich. Die Musik wird leiser. Fast."
+  },
+  "dr71B": {
+   "0": "Mitgefeiert! Morgen früh bereue ich alles."
+  },
+  "dq72": {
+   "0": "Karaoke-Abend! A: mitsingen. B: nur klatschen."
+  },
+  "dr72A": {
+   "0": "Ich singe. Die Gläser zittern, das Publikum auch."
+  },
+  "dr72B": {
+   "0": "Klatschen. Das kann ich perfekt."
+  }
+ }
+}

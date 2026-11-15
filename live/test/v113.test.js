@@ -269,7 +269,7 @@ const advance = (g, ms) => { T += ms; g.tick(T); };
   assert.ok(all.length >= 150, 'mindestens 150 neue Saetze: ' + all.length);
   for (const [cat, t] of all) { assert.ok(!rules.find(t) && !rules.findGamble(t), 'neuer Satz sauber: ' + t); assert.ok(t.length >= 8 && t.length <= 200, 'Laenge: ' + t); }
   assert.ok(new Set(all.map(x => x[1])).size === all.length, 'keine doppelten Saetze');
-  const existing = new Set(Object.values(bank).flat().map(x => x.text)); assert.ok(all.every(x => !existing.has(x[1])), 'keine Saetze doppelt zur vorhandenen Bank');
+  const existing = new Set(Object.values(bank).flat().filter(x => !/_n1\d\d\.mp3$/.test(x.file)).map(x => x.text));   // seit 1.16 sind Prioritaet-A-Saetze aufgenommen (Index n1xx) assert.ok(all.every(x => !existing.has(x[1])), 'keine Saetze doppelt zur vorhandenen Bank');
   // Rueckfall: ohne die neuen Clips laeuft alles ueber vorhandene Kategorien
   const g = mk(); g.said.length = 0; g.dir.startChallenge('likes100', { manual: true }); g.like(100, 100);
   const ok = g.said.find(s => s.category === 'challenge_ok'); assert.ok(ok && ok.fallback === 'outcome_good' && (bank.outcome_good || []).length, 'Challenge-Ende faellt auf vorhandene Kategorie zurueck');

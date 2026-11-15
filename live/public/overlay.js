@@ -1,4 +1,4 @@
-const CLIENT_VER = '1.15.0';
+const CLIENT_VER = '1.16.0';
 'use strict';
 // Overlay-Client: zeigt den Spielzustand, spielt die Max-/Mama-Sätze ab (Mund bewegt sich zur Lautstärke).
 const $ = id => document.getElementById(id);

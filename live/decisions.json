@@ -1,723 +1,1233 @@
 [
- {
-  "title": "Max findet 100 Euro vor dem Supermarkt.",
-  "a": {
-   "label": "Behalten",
-   "gain": 100,
-   "loss": 0,
-   "rauswurf": 10,
-   "chance": 100
+  {
+    "title": "Max findet 100 Euro vor dem Supermarkt.",
+    "a": {
+      "label": "Behalten",
+      "gain": 100,
+      "loss": 0,
+      "rauswurf": 10,
+      "chance": 100
+    },
+    "b": {
+      "label": "Beim Fundbüro abgeben",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -8,
+      "chance": 100
+    }
   },
-  "b": {
-   "label": "Beim Fundbüro abgeben",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -8,
-   "chance": 100
+  {
+    "title": "Dieter bietet 30 Euro für Max' alte Spielekonsole.",
+    "a": {
+      "label": "Verkaufen",
+      "gain": 30,
+      "loss": 0,
+      "rauswurf": -3,
+      "chance": 100
+    },
+    "b": {
+      "label": "Mehr verlangen: 80 Euro",
+      "gain": 80,
+      "loss": 10,
+      "rauswurf": 5,
+      "chance": 45
+    }
+  },
+  {
+    "title": "Mama schlägt Hausarbeit gegen Taschengeld vor.",
+    "a": {
+      "label": "Annehmen",
+      "gain": 40,
+      "loss": 0,
+      "rauswurf": -12,
+      "chance": 100
+    },
+    "b": {
+      "label": "Verhandeln",
+      "gain": 120,
+      "loss": 20,
+      "rauswurf": 12,
+      "chance": 40
+    }
+  },
+  {
+    "title": "Ein Online-Coach verspricht den Weg zur Million.",
+    "a": {
+      "label": "Kurs kaufen",
+      "gain": 200,
+      "loss": 49,
+      "rauswurf": 8,
+      "chance": 25
+    },
+    "b": {
+      "label": "Ignorieren",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max kann heute eine Doppelschicht Pizza ausliefern.",
+    "a": {
+      "label": "Doppelschicht",
+      "gain": 35,
+      "loss": 0,
+      "rauswurf": -6,
+      "chance": 90
+    },
+    "b": {
+      "label": "Lieber Videos drehen",
+      "gain": 90,
+      "loss": 25,
+      "rauswurf": 6,
+      "chance": 55
+    }
+  },
+  {
+    "title": "Oma ruft an und fragt, ob alles okay ist.",
+    "a": {
+      "label": "Alles zugeben",
+      "gain": 50,
+      "loss": 0,
+      "rauswurf": 10,
+      "chance": 100
+    },
+    "b": {
+      "label": "Flunkern",
+      "gain": 100,
+      "loss": 0,
+      "rauswurf": 18,
+      "chance": 50
+    }
+  },
+  {
+    "title": "Ein Gamer will seinen Account verkaufen.",
+    "a": {
+      "label": "Fake-Erfolge teurer weiterverkaufen",
+      "gain": 120,
+      "loss": 40,
+      "rauswurf": 14,
+      "chance": 60
+    },
+    "b": {
+      "label": "Als Coach arbeiten",
+      "gain": 45,
+      "loss": 5,
+      "rauswurf": -5,
+      "chance": 80
+    }
+  },
+  {
+    "title": "Max könnte ein Gewinnspiel auf TikTok starten.",
+    "a": {
+      "label": "Fake-Gewinnspiel: Preis gibt es nie",
+      "gain": 150,
+      "loss": 60,
+      "rauswurf": 24,
+      "chance": 60
+    },
+    "b": {
+      "label": "Echtes Gewinnspiel mit Sponsor",
+      "gain": 70,
+      "loss": 10,
+      "rauswurf": -6,
+      "chance": 80
+    },
+    "off": true
+  },
+  {
+    "title": "Karl, die Zimmerpflanze, ist krank.",
+    "a": {
+      "label": "Zum Pflanzenarzt",
+      "gain": 0,
+      "loss": 30,
+      "rauswurf": -10,
+      "chance": 100
+    },
+    "b": {
+      "label": "Ignorieren",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 12,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Ein Spender will Max ein neues Handy schenken.",
+    "a": {
+      "label": "Annehmen",
+      "gain": 120,
+      "loss": 0,
+      "rauswurf": 8,
+      "chance": 85
+    },
+    "b": {
+      "label": "Ablehnen, selbst sparen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -8,
+      "chance": 100
+    },
+    "off": true
+  },
+  {
+    "title": "Mama will die Miete früher haben.",
+    "a": {
+      "label": "Sofort zahlen",
+      "gain": 0,
+      "loss": 150,
+      "rauswurf": -18,
+      "chance": 100
+    },
+    "b": {
+      "label": "Hinhalten",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 20,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max kann Sneaker für 200 Euro flippen.",
+    "a": {
+      "label": "Flippen",
+      "gain": 200,
+      "loss": 80,
+      "rauswurf": 10,
+      "chance": 55
+    },
+    "b": {
+      "label": "Sicher verkaufen für 90 Euro",
+      "gain": 90,
+      "loss": 0,
+      "rauswurf": -2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Der Nachbar sucht jemanden zum Hundesitten.",
+    "a": {
+      "label": "Annehmen",
+      "gain": 60,
+      "loss": 0,
+      "rauswurf": -4,
+      "chance": 100
+    },
+    "b": {
+      "label": "Absagen, Videos drehen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 6,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Ein Kiosk sucht einen Aushilfsverkäufer für heute.",
+    "a": {
+      "label": "Aushelfen",
+      "gain": 70,
+      "loss": 0,
+      "rauswurf": -5,
+      "chance": 100
+    },
+    "b": {
+      "label": "Lieber schlafen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 8,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max findet ein Rubbellos im Briefkasten.",
+    "a": {
+      "label": "Gleich rubbeln",
+      "gain": 150,
+      "loss": 10,
+      "rauswurf": 6,
+      "chance": 35
+    },
+    "b": {
+      "label": "Verschenken an Mama",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -10,
+      "chance": 100
+    },
+    "off": true
+  },
+  {
+    "title": "Ein Fremder will Max' Fahrrad kaufen.",
+    "a": {
+      "label": "Für 80 Euro verkaufen",
+      "gain": 80,
+      "loss": 0,
+      "rauswurf": 2,
+      "chance": 100
+    },
+    "b": {
+      "label": "Auf mehr Geld hoffen",
+      "gain": 160,
+      "loss": 0,
+      "rauswurf": 8,
+      "chance": 40
+    }
+  },
+  {
+    "title": "Ein kleiner Laden bietet Max einen Werbedeal an.",
+    "a": {
+      "label": "Annehmen, 120 Euro",
+      "gain": 120,
+      "loss": 20,
+      "rauswurf": 4,
+      "chance": 80
+    },
+    "b": {
+      "label": "Mehr verhandeln",
+      "gain": 250,
+      "loss": 0,
+      "rauswurf": 10,
+      "chance": 45
+    }
+  },
+  {
+    "title": "Die Waschmaschine ist kaputt.",
+    "a": {
+      "label": "Selbst reparieren",
+      "gain": 0,
+      "loss": 50,
+      "rauswurf": 6,
+      "chance": 50
+    },
+    "b": {
+      "label": "Handwerker rufen",
+      "gain": 0,
+      "loss": 90,
+      "rauswurf": -4,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max wird zu einer Freundes-Party eingeladen.",
+    "a": {
+      "label": "Hingehen",
+      "gain": 0,
+      "loss": 30,
+      "rauswurf": 6,
+      "chance": 100
+    },
+    "b": {
+      "label": "Zuhause streamen",
+      "gain": 40,
+      "loss": 0,
+      "rauswurf": -3,
+      "chance": 90
+    }
+  },
+  {
+    "title": "Ein Influencer bietet einen Kollab-Auftritt an.",
+    "a": {
+      "label": "Kollab machen",
+      "gain": 200,
+      "loss": 30,
+      "rauswurf": 8,
+      "chance": 55
+    },
+    "b": {
+      "label": "Alleine weitermachen",
+      "gain": 50,
+      "loss": 0,
+      "rauswurf": -4,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max kann alte Bücher auf dem Flohmarkt verkaufen.",
+    "a": {
+      "label": "Flohmarkt-Stand",
+      "gain": 90,
+      "loss": 10,
+      "rauswurf": -3,
+      "chance": 85
+    },
+    "b": {
+      "label": "Online einstellen",
+      "gain": 60,
+      "loss": 0,
+      "rauswurf": 0,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Ein Fan schickt Max einen Gutschein für Pizza.",
+    "a": {
+      "label": "Einlösen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -6,
+      "chance": 100
+    },
+    "b": {
+      "label": "Verkaufen für 20 Euro",
+      "gain": 20,
+      "loss": 0,
+      "rauswurf": 3,
+      "chance": 100
+    },
+    "off": true
+  },
+  {
+    "title": "Mama will Max zum Familienessen mitnehmen.",
+    "a": {
+      "label": "Mitgehen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -8,
+      "chance": 100
+    },
+    "b": {
+      "label": "Ausreden erfinden",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 10,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Eine Firma sucht Testpersonen für Produkte.",
+    "a": {
+      "label": "Mitmachen",
+      "gain": 80,
+      "loss": 0,
+      "rauswurf": -2,
+      "chance": 90
+    },
+    "b": {
+      "label": "Skeptisch bleiben",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max könnte seine Gitarre verkaufen.",
+    "a": {
+      "label": "Verkaufen",
+      "gain": 110,
+      "loss": 0,
+      "rauswurf": 4,
+      "chance": 100
+    },
+    "b": {
+      "label": "Behalten und üben",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -4,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Der Vermieter hat eine Mieterhöhung angekündigt.",
+    "a": {
+      "label": "Widerspruch einlegen",
+      "gain": 0,
+      "loss": 40,
+      "rauswurf": -4,
+      "chance": 60
+    },
+    "b": {
+      "label": "Einfach zahlen",
+      "gain": 0,
+      "loss": 120,
+      "rauswurf": 2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Ein Streamer bietet Max einen Raid an.",
+    "a": {
+      "label": "Raid annehmen",
+      "gain": 100,
+      "loss": 0,
+      "rauswurf": -3,
+      "chance": 85
+    },
+    "b": {
+      "label": "Eigenständig bleiben",
+      "gain": 20,
+      "loss": 0,
+      "rauswurf": 0,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max findet einen Gutschein für ein Fitnessstudio.",
+    "a": {
+      "label": "Trainieren gehen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -5,
+      "chance": 100
+    },
+    "b": {
+      "label": "Weiterverkaufen",
+      "gain": 30,
+      "loss": 0,
+      "rauswurf": 2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Ein Unbekannter will Max Aktien-Tipps verkaufen.",
+    "a": {
+      "label": "Tipps kaufen",
+      "gain": 250,
+      "loss": 100,
+      "rauswurf": 12,
+      "chance": 30
+    },
+    "b": {
+      "label": "Auf keinen Fall",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -3,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max kann seinen alten Laptop reparieren lassen.",
+    "a": {
+      "label": "Reparieren",
+      "gain": 0,
+      "loss": 80,
+      "rauswurf": -2,
+      "chance": 90
+    },
+    "b": {
+      "label": "Neu kaufen auf Raten",
+      "gain": 0,
+      "loss": 200,
+      "rauswurf": 10,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Eine Zeitung will ein Interview mit Max.",
+    "a": {
+      "label": "Interview geben",
+      "gain": 150,
+      "loss": 0,
+      "rauswurf": -6,
+      "chance": 70
+    },
+    "b": {
+      "label": "Absagen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 4,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Opa schenkt Max ein altes Radio.",
+    "a": {
+      "label": "Behalten",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -3,
+      "chance": 100
+    },
+    "b": {
+      "label": "Beim Trödler verkaufen",
+      "gain": 70,
+      "loss": 0,
+      "rauswurf": 3,
+      "chance": 100
+    },
+    "off": true
+  },
+  {
+    "title": "Max darf eine Woche im Ferienhaus eines Fans wohnen.",
+    "a": {
+      "label": "Hinfahren",
+      "gain": 0,
+      "loss": 40,
+      "rauswurf": -5,
+      "chance": 90
+    },
+    "b": {
+      "label": "Zuhause bleiben",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 8,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Ein Radiosender sucht Anrufer für ein Gewinnspiel.",
+    "a": {
+      "label": "Mitmachen",
+      "gain": 100,
+      "loss": 10,
+      "rauswurf": 3,
+      "chance": 40
+    },
+    "b": {
+      "label": "Lieber nicht",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 0,
+      "chance": 100
+    },
+    "off": true
+  },
+  {
+    "title": "Die Heizung in der Wohnung fällt aus.",
+    "a": {
+      "label": "Selbst reparieren",
+      "gain": 0,
+      "loss": 30,
+      "rauswurf": 6,
+      "chance": 50
+    },
+    "b": {
+      "label": "Vermieter anrufen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -3,
+      "chance": 70
+    }
+  },
+  {
+    "title": "Max kann einen Online-Kurs gratis testen.",
+    "a": {
+      "label": "Testen",
+      "gain": 40,
+      "loss": 0,
+      "rauswurf": -4,
+      "chance": 85
+    },
+    "b": {
+      "label": "Keine Zeit",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 6,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Ein Bekannter bietet Max ein Praktikum an.",
+    "a": {
+      "label": "Praktikum annehmen",
+      "gain": 80,
+      "loss": 0,
+      "rauswurf": -8,
+      "chance": 95
+    },
+    "b": {
+      "label": "Weiterstreamen",
+      "gain": 120,
+      "loss": 30,
+      "rauswurf": 6,
+      "chance": 50
+    }
+  },
+  {
+    "title": "Max hat die Chance auf ein Probetraining bei einem Verein.",
+    "a": {
+      "label": "Hingehen",
+      "gain": 0,
+      "loss": 20,
+      "rauswurf": -6,
+      "chance": 90
+    },
+    "b": {
+      "label": "Absagen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 6,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Eine Freundin braucht Hilfe beim Umzug.",
+    "a": {
+      "label": "Helfen",
+      "gain": 50,
+      "loss": 0,
+      "rauswurf": -6,
+      "chance": 100
+    },
+    "b": {
+      "label": "Keine Lust",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 8,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max will für ein Mikrofon sparen.",
+    "a": {
+      "label": "Gebrauchtes kaufen",
+      "gain": 0,
+      "loss": 60,
+      "rauswurf": -3,
+      "chance": 100
+    },
+    "b": {
+      "label": "Neues Mikro auf Pump",
+      "gain": 0,
+      "loss": 150,
+      "rauswurf": 8,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Ein Fan will für ein Foto mit Max bezahlen.",
+    "a": {
+      "label": "Foto machen",
+      "gain": 40,
+      "loss": 0,
+      "rauswurf": -3,
+      "chance": 100
+    },
+    "b": {
+      "label": "Ablehnen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 3,
+      "chance": 100
+    },
+    "off": true
+  },
+  {
+    "title": "Max kann auf eine Gaming-Messe fahren.",
+    "a": {
+      "label": "Ticket kaufen",
+      "gain": 0,
+      "loss": 70,
+      "rauswurf": -4,
+      "chance": 100
+    },
+    "b": {
+      "label": "Lieber sparen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max sammelt Pfandflaschen im Park.",
+    "a": {
+      "label": "Den ganzen Tag sammeln",
+      "gain": 45,
+      "loss": 0,
+      "rauswurf": -4,
+      "chance": 90
+    },
+    "b": {
+      "label": "Nur eine Runde drehen",
+      "gain": 15,
+      "loss": 0,
+      "rauswurf": 2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max' Handy-Akku ist fast leer.",
+    "a": {
+      "label": "Im Café laden",
+      "gain": 0,
+      "loss": 5,
+      "rauswurf": -2,
+      "chance": 100
+    },
+    "b": {
+      "label": "Offline bleiben",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 4,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Mama bittet Max, ihren Kuchen zum Nachbarn zu bringen.",
+    "a": {
+      "label": "Brav hintragen",
+      "gain": 10,
+      "loss": 0,
+      "rauswurf": -8,
+      "chance": 100
+    },
+    "b": {
+      "label": "Selbst aufessen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 16,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max könnte in der Fußgängerzone Gitarre spielen.",
+    "a": {
+      "label": "Loslegen",
+      "gain": 70,
+      "loss": 0,
+      "rauswurf": -2,
+      "chance": 70
+    },
+    "b": {
+      "label": "Lieber zuhause üben",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -3,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Über Nacht hat es geschneit.",
+    "a": {
+      "label": "Gehwege schippen",
+      "gain": 50,
+      "loss": 0,
+      "rauswurf": -5,
+      "chance": 90
+    },
+    "b": {
+      "label": "Im Bett bleiben",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 8,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max' Fahrrad hat einen Platten.",
+    "a": {
+      "label": "Selbst flicken",
+      "gain": 0,
+      "loss": 10,
+      "rauswurf": 3,
+      "chance": 60
+    },
+    "b": {
+      "label": "Zu Fuß gehen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 5,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max hat Zahnschmerzen.",
+    "a": {
+      "label": "Zum Zahnarzt",
+      "gain": 0,
+      "loss": 120,
+      "rauswurf": -8,
+      "chance": 100
+    },
+    "b": {
+      "label": "Hausmittel probieren",
+      "gain": 0,
+      "loss": 10,
+      "rauswurf": 10,
+      "chance": 40
+    }
+  },
+  {
+    "title": "Frau Berger sucht jemanden zum Fensterputzen.",
+    "a": {
+      "label": "Für 40 Euro putzen",
+      "gain": 40,
+      "loss": 0,
+      "rauswurf": -5,
+      "chance": 100
+    },
+    "b": {
+      "label": "Mehr verlangen: 70 Euro",
+      "gain": 70,
+      "loss": 10,
+      "rauswurf": 6,
+      "chance": 45
+    }
+  },
+  {
+    "title": "Mamas Geburtstag steht an.",
+    "a": {
+      "label": "Blumen kaufen",
+      "gain": 0,
+      "loss": 25,
+      "rauswurf": -14,
+      "chance": 100
+    },
+    "b": {
+      "label": "Selbst gemalte Karte",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -6,
+      "chance": 80
+    }
+  },
+  {
+    "title": "Der Handyvertrag läuft aus.",
+    "a": {
+      "label": "Neuen Vertrag abschließen",
+      "gain": 0,
+      "loss": 60,
+      "rauswurf": 4,
+      "chance": 100
+    },
+    "b": {
+      "label": "Prepaid nehmen",
+      "gain": 0,
+      "loss": 20,
+      "rauswurf": -2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max entdeckt einen Sessel am Sperrmüll.",
+    "a": {
+      "label": "Aufpolieren und verkaufen",
+      "gain": 40,
+      "loss": 0,
+      "rauswurf": 6,
+      "chance": 70
+    },
+    "b": {
+      "label": "Liegen lassen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Mitten im Stream fällt der Strom aus.",
+    "a": {
+      "label": "Im Dunkeln weitermachen",
+      "gain": 30,
+      "loss": 0,
+      "rauswurf": 5,
+      "chance": 50
+    },
+    "b": {
+      "label": "Kerzen und Pause",
+      "gain": 0,
+      "loss": 5,
+      "rauswurf": -3,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max verpasst den letzten Bus.",
+    "a": {
+      "label": "Taxi nehmen",
+      "gain": 0,
+      "loss": 40,
+      "rauswurf": -2,
+      "chance": 100
+    },
+    "b": {
+      "label": "Nach Hause laufen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 3,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max' Haare sehen wild aus.",
+    "a": {
+      "label": "Zum Friseur",
+      "gain": 0,
+      "loss": 35,
+      "rauswurf": -4,
+      "chance": 100
+    },
+    "b": {
+      "label": "Selbst schneiden",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 8,
+      "chance": 40
+    }
+  },
+  {
+    "title": "Max hat ein Vorstellungsgespräch in der Bäckerei.",
+    "a": {
+      "label": "Pünktlich hingehen",
+      "gain": 80,
+      "loss": 0,
+      "rauswurf": -8,
+      "chance": 70
+    },
+    "b": {
+      "label": "Lieber ausschlafen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 12,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Das Nachbarskind braucht Nachhilfe in Mathe.",
+    "a": {
+      "label": "Nachhilfe geben",
+      "gain": 45,
+      "loss": 0,
+      "rauswurf": -4,
+      "chance": 85
+    },
+    "b": {
+      "label": "Zugeben, dass Max es selbst nicht kann",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Mama kauft ein Regal zum Selbstaufbauen.",
+    "a": {
+      "label": "Nach Anleitung bauen",
+      "gain": 20,
+      "loss": 0,
+      "rauswurf": -6,
+      "chance": 65
+    },
+    "b": {
+      "label": "Ohne Anleitung bauen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 10,
+      "chance": 35
+    }
+  },
+  {
+    "title": "Ein Café sucht Auftritte für den Comedy-Abend.",
+    "a": {
+      "label": "Auftreten",
+      "gain": 90,
+      "loss": 0,
+      "rauswurf": 4,
+      "chance": 50
+    },
+    "b": {
+      "label": "Lieber zuschauen",
+      "gain": 0,
+      "loss": 10,
+      "rauswurf": -2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Ein Lieferdienst sucht Fahrer für den Abend.",
+    "a": {
+      "label": "Abend-Schicht fahren",
+      "gain": 60,
+      "loss": 0,
+      "rauswurf": -5,
+      "chance": 90
+    },
+    "b": {
+      "label": "Lieber streamen",
+      "gain": 40,
+      "loss": 0,
+      "rauswurf": 3,
+      "chance": 70
+    }
+  },
+  {
+    "title": "Max sieht eine Sonnenbrille im Schaufenster.",
+    "a": {
+      "label": "Kaufen",
+      "gain": 0,
+      "loss": 90,
+      "rauswurf": 6,
+      "chance": 100
+    },
+    "b": {
+      "label": "Vorbeigehen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -3,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Das Restaurant sucht jemanden zum Abwaschen.",
+    "a": {
+      "label": "Abwaschen",
+      "gain": 55,
+      "loss": 0,
+      "rauswurf": -4,
+      "chance": 95
+    },
+    "b": {
+      "label": "Lieber Pause machen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 6,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Eine streunende Katze folgt Max nach Hause.",
+    "a": {
+      "label": "Reinlassen",
+      "gain": 0,
+      "loss": 15,
+      "rauswurf": 12,
+      "chance": 100
+    },
+    "b": {
+      "label": "Draußen füttern",
+      "gain": 0,
+      "loss": 10,
+      "rauswurf": -4,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Mama sagt: Die Wäsche muss heute noch gewaschen werden.",
+    "a": {
+      "label": "Sofort waschen",
+      "gain": 0,
+      "loss": 5,
+      "rauswurf": -10,
+      "chance": 100
+    },
+    "b": {
+      "label": "Später machen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 14,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Beim Stadtfest weist Max Autos in Parklücken.",
+    "a": {
+      "label": "Mitmachen",
+      "gain": 50,
+      "loss": 0,
+      "rauswurf": 2,
+      "chance": 70
+    },
+    "b": {
+      "label": "Lieber das Fest genießen",
+      "gain": 0,
+      "loss": 15,
+      "rauswurf": -2,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max backt Pfannkuchen für den Flohmarkt.",
+    "a": {
+      "label": "Verkaufen",
+      "gain": 80,
+      "loss": 20,
+      "rauswurf": -2,
+      "chance": 70
+    },
+    "b": {
+      "label": "Alle selbst essen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 4,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Der Opa nebenan braucht Hilfe im Garten.",
+    "a": {
+      "label": "Rasen mähen",
+      "gain": 40,
+      "loss": 0,
+      "rauswurf": -6,
+      "chance": 100
+    },
+    "b": {
+      "label": "Im Liegestuhl zuschauen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 5,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Max könnte früh morgens Zeitungen austragen.",
+    "a": {
+      "label": "Um fünf Uhr aufstehen",
+      "gain": 45,
+      "loss": 0,
+      "rauswurf": -5,
+      "chance": 95
+    },
+    "b": {
+      "label": "Ausschlafen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 4,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Der Kühlschrank brummt und kühlt nicht mehr.",
+    "a": {
+      "label": "Reparieren lassen",
+      "gain": 0,
+      "loss": 70,
+      "rauswurf": -4,
+      "chance": 100
+    },
+    "b": {
+      "label": "Alles schnell aufessen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": 8,
+      "chance": 100
+    }
+  },
+  {
+    "title": "Die Nachbarn feiern bis drei Uhr nachts.",
+    "a": {
+      "label": "Höflich klopfen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -2,
+      "chance": 70
+    },
+    "b": {
+      "label": "Einfach mitfeiern",
+      "gain": 0,
+      "loss": 25,
+      "rauswurf": 10,
+      "chance": 90
+    }
+  },
+  {
+    "title": "In der Kneipe ist Karaoke-Abend.",
+    "a": {
+      "label": "Mitsingen",
+      "gain": 40,
+      "loss": 0,
+      "rauswurf": 5,
+      "chance": 60
+    },
+    "b": {
+      "label": "Nur klatschen",
+      "gain": 0,
+      "loss": 0,
+      "rauswurf": -2,
+      "chance": 100
+    }
   }
- },
- {
-  "title": "Dieter bietet 30 Euro für Max' alte Spielekonsole.",
-  "a": {
-   "label": "Verkaufen",
-   "gain": 30,
-   "loss": 0,
-   "rauswurf": -3,
-   "chance": 100
-  },
-  "b": {
-   "label": "Mehr verlangen: 80 Euro",
-   "gain": 80,
-   "loss": 10,
-   "rauswurf": 5,
-   "chance": 45
-  }
- },
- {
-  "title": "Mama schlägt Hausarbeit gegen Taschengeld vor.",
-  "a": {
-   "label": "Annehmen",
-   "gain": 40,
-   "loss": 0,
-   "rauswurf": -12,
-   "chance": 100
-  },
-  "b": {
-   "label": "Verhandeln",
-   "gain": 120,
-   "loss": 20,
-   "rauswurf": 12,
-   "chance": 40
-  }
- },
- {
-  "title": "Ein Online-Coach verspricht den Weg zur Million.",
-  "a": {
-   "label": "Kurs kaufen",
-   "gain": 200,
-   "loss": 49,
-   "rauswurf": 8,
-   "chance": 25
-  },
-  "b": {
-   "label": "Ignorieren",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -2,
-   "chance": 100
-  }
- },
- {
-  "title": "Max kann heute eine Doppelschicht Pizza ausliefern.",
-  "a": {
-   "label": "Doppelschicht",
-   "gain": 35,
-   "loss": 0,
-   "rauswurf": -6,
-   "chance": 90
-  },
-  "b": {
-   "label": "Lieber Videos drehen",
-   "gain": 90,
-   "loss": 25,
-   "rauswurf": 6,
-   "chance": 55
-  }
- },
- {
-  "title": "Oma ruft an und fragt, ob alles okay ist.",
-  "a": {
-   "label": "Alles zugeben",
-   "gain": 50,
-   "loss": 0,
-   "rauswurf": 10,
-   "chance": 100
-  },
-  "b": {
-   "label": "Flunkern",
-   "gain": 100,
-   "loss": 0,
-   "rauswurf": 18,
-   "chance": 50
-  }
- },
- {
-  "title": "Ein Gamer will seinen Account verkaufen.",
-  "a": {
-   "label": "Fake-Erfolge teurer weiterverkaufen",
-   "gain": 120,
-   "loss": 40,
-   "rauswurf": 14,
-   "chance": 60
-  },
-  "b": {
-   "label": "Als Coach arbeiten",
-   "gain": 45,
-   "loss": 5,
-   "rauswurf": -5,
-   "chance": 80
-  }
- },
- {
-  "title": "Max könnte ein Gewinnspiel auf TikTok starten.",
-  "a": {
-   "label": "Fake-Gewinnspiel: Preis gibt es nie",
-   "gain": 150,
-   "loss": 60,
-   "rauswurf": 24,
-   "chance": 60
-  },
-  "b": {
-   "label": "Echtes Gewinnspiel mit Sponsor",
-   "gain": 70,
-   "loss": 10,
-   "rauswurf": -6,
-   "chance": 80
-  },
-  "off": true
- },
- {
-  "title": "Karl, die Zimmerpflanze, ist krank.",
-  "a": {
-   "label": "Zum Pflanzenarzt",
-   "gain": 0,
-   "loss": 30,
-   "rauswurf": -10,
-   "chance": 100
-  },
-  "b": {
-   "label": "Ignorieren",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 12,
-   "chance": 100
-  }
- },
- {
-  "title": "Ein Spender will Max ein neues Handy schenken.",
-  "a": {
-   "label": "Annehmen",
-   "gain": 120,
-   "loss": 0,
-   "rauswurf": 8,
-   "chance": 85
-  },
-  "b": {
-   "label": "Ablehnen, selbst sparen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -8,
-   "chance": 100
-  },
-  "off": true
- },
- {
-  "title": "Mama will die Miete früher haben.",
-  "a": {
-   "label": "Sofort zahlen",
-   "gain": 0,
-   "loss": 150,
-   "rauswurf": -18,
-   "chance": 100
-  },
-  "b": {
-   "label": "Hinhalten",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 20,
-   "chance": 100
-  }
- },
- {
-  "title": "Max kann Sneaker für 200 Euro flippen.",
-  "a": {
-   "label": "Flippen",
-   "gain": 200,
-   "loss": 80,
-   "rauswurf": 10,
-   "chance": 55
-  },
-  "b": {
-   "label": "Sicher verkaufen für 90 Euro",
-   "gain": 90,
-   "loss": 0,
-   "rauswurf": -2,
-   "chance": 100
-  }
- },
- {
-  "title": "Der Nachbar sucht jemanden zum Hundesitten.",
-  "a": {
-   "label": "Annehmen",
-   "gain": 60,
-   "loss": 0,
-   "rauswurf": -4,
-   "chance": 100
-  },
-  "b": {
-   "label": "Absagen, Videos drehen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 6,
-   "chance": 100
-  }
- },
- {
-  "title": "Ein Kiosk sucht einen Aushilfsverkäufer für heute.",
-  "a": {
-   "label": "Aushelfen",
-   "gain": 70,
-   "loss": 0,
-   "rauswurf": -5,
-   "chance": 100
-  },
-  "b": {
-   "label": "Lieber schlafen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 8,
-   "chance": 100
-  }
- },
- {
-  "title": "Max findet ein Rubbellos im Briefkasten.",
-  "a": {
-   "label": "Gleich rubbeln",
-   "gain": 150,
-   "loss": 10,
-   "rauswurf": 6,
-   "chance": 35
-  },
-  "b": {
-   "label": "Verschenken an Mama",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -10,
-   "chance": 100
-  },
-  "off": true
- },
- {
-  "title": "Ein Fremder will Max' Fahrrad kaufen.",
-  "a": {
-   "label": "Für 80 Euro verkaufen",
-   "gain": 80,
-   "loss": 0,
-   "rauswurf": 2,
-   "chance": 100
-  },
-  "b": {
-   "label": "Auf mehr Geld hoffen",
-   "gain": 160,
-   "loss": 0,
-   "rauswurf": 8,
-   "chance": 40
-  }
- },
- {
-  "title": "Ein kleiner Laden bietet Max einen Werbedeal an.",
-  "a": {
-   "label": "Annehmen, 120 Euro",
-   "gain": 120,
-   "loss": 20,
-   "rauswurf": 4,
-   "chance": 80
-  },
-  "b": {
-   "label": "Mehr verhandeln",
-   "gain": 250,
-   "loss": 0,
-   "rauswurf": 10,
-   "chance": 45
-  }
- },
- {
-  "title": "Die Waschmaschine ist kaputt.",
-  "a": {
-   "label": "Selbst reparieren",
-   "gain": 0,
-   "loss": 50,
-   "rauswurf": 6,
-   "chance": 50
-  },
-  "b": {
-   "label": "Handwerker rufen",
-   "gain": 0,
-   "loss": 90,
-   "rauswurf": -4,
-   "chance": 100
-  }
- },
- {
-  "title": "Max wird zu einer Freundes-Party eingeladen.",
-  "a": {
-   "label": "Hingehen",
-   "gain": 0,
-   "loss": 30,
-   "rauswurf": 6,
-   "chance": 100
-  },
-  "b": {
-   "label": "Zuhause streamen",
-   "gain": 40,
-   "loss": 0,
-   "rauswurf": -3,
-   "chance": 90
-  }
- },
- {
-  "title": "Ein Influencer bietet einen Kollab-Auftritt an.",
-  "a": {
-   "label": "Kollab machen",
-   "gain": 200,
-   "loss": 30,
-   "rauswurf": 8,
-   "chance": 55
-  },
-  "b": {
-   "label": "Alleine weitermachen",
-   "gain": 50,
-   "loss": 0,
-   "rauswurf": -4,
-   "chance": 100
-  }
- },
- {
-  "title": "Max kann alte Bücher auf dem Flohmarkt verkaufen.",
-  "a": {
-   "label": "Flohmarkt-Stand",
-   "gain": 90,
-   "loss": 10,
-   "rauswurf": -3,
-   "chance": 85
-  },
-  "b": {
-   "label": "Online einstellen",
-   "gain": 60,
-   "loss": 0,
-   "rauswurf": 0,
-   "chance": 100
-  }
- },
- {
-  "title": "Ein Fan schickt Max einen Gutschein für Pizza.",
-  "a": {
-   "label": "Einlösen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -6,
-   "chance": 100
-  },
-  "b": {
-   "label": "Verkaufen für 20 Euro",
-   "gain": 20,
-   "loss": 0,
-   "rauswurf": 3,
-   "chance": 100
-  },
-  "off": true
- },
- {
-  "title": "Mama will Max zum Familienessen mitnehmen.",
-  "a": {
-   "label": "Mitgehen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -8,
-   "chance": 100
-  },
-  "b": {
-   "label": "Ausreden erfinden",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 10,
-   "chance": 100
-  }
- },
- {
-  "title": "Eine Firma sucht Testpersonen für Produkte.",
-  "a": {
-   "label": "Mitmachen",
-   "gain": 80,
-   "loss": 0,
-   "rauswurf": -2,
-   "chance": 90
-  },
-  "b": {
-   "label": "Skeptisch bleiben",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 2,
-   "chance": 100
-  }
- },
- {
-  "title": "Max könnte seine Gitarre verkaufen.",
-  "a": {
-   "label": "Verkaufen",
-   "gain": 110,
-   "loss": 0,
-   "rauswurf": 4,
-   "chance": 100
-  },
-  "b": {
-   "label": "Behalten und üben",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -4,
-   "chance": 100
-  }
- },
- {
-  "title": "Der Vermieter hat eine Mieterhöhung angekündigt.",
-  "a": {
-   "label": "Widerspruch einlegen",
-   "gain": 0,
-   "loss": 40,
-   "rauswurf": -4,
-   "chance": 60
-  },
-  "b": {
-   "label": "Einfach zahlen",
-   "gain": 0,
-   "loss": 120,
-   "rauswurf": 2,
-   "chance": 100
-  }
- },
- {
-  "title": "Ein Streamer bietet Max einen Raid an.",
-  "a": {
-   "label": "Raid annehmen",
-   "gain": 100,
-   "loss": 0,
-   "rauswurf": -3,
-   "chance": 85
-  },
-  "b": {
-   "label": "Eigenständig bleiben",
-   "gain": 20,
-   "loss": 0,
-   "rauswurf": 0,
-   "chance": 100
-  }
- },
- {
-  "title": "Max findet einen Gutschein für ein Fitnessstudio.",
-  "a": {
-   "label": "Trainieren gehen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -5,
-   "chance": 100
-  },
-  "b": {
-   "label": "Weiterverkaufen",
-   "gain": 30,
-   "loss": 0,
-   "rauswurf": 2,
-   "chance": 100
-  }
- },
- {
-  "title": "Ein Unbekannter will Max Aktien-Tipps verkaufen.",
-  "a": {
-   "label": "Tipps kaufen",
-   "gain": 250,
-   "loss": 100,
-   "rauswurf": 12,
-   "chance": 30
-  },
-  "b": {
-   "label": "Auf keinen Fall",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -3,
-   "chance": 100
-  }
- },
- {
-  "title": "Max kann seinen alten Laptop reparieren lassen.",
-  "a": {
-   "label": "Reparieren",
-   "gain": 0,
-   "loss": 80,
-   "rauswurf": -2,
-   "chance": 90
-  },
-  "b": {
-   "label": "Neu kaufen auf Raten",
-   "gain": 0,
-   "loss": 200,
-   "rauswurf": 10,
-   "chance": 100
-  }
- },
- {
-  "title": "Eine Zeitung will ein Interview mit Max.",
-  "a": {
-   "label": "Interview geben",
-   "gain": 150,
-   "loss": 0,
-   "rauswurf": -6,
-   "chance": 70
-  },
-  "b": {
-   "label": "Absagen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 4,
-   "chance": 100
-  }
- },
- {
-  "title": "Opa schenkt Max ein altes Radio.",
-  "a": {
-   "label": "Behalten",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -3,
-   "chance": 100
-  },
-  "b": {
-   "label": "Beim Trödler verkaufen",
-   "gain": 70,
-   "loss": 0,
-   "rauswurf": 3,
-   "chance": 100
-  },
-  "off": true
- },
- {
-  "title": "Max darf eine Woche im Ferienhaus eines Fans wohnen.",
-  "a": {
-   "label": "Hinfahren",
-   "gain": 0,
-   "loss": 40,
-   "rauswurf": -5,
-   "chance": 90
-  },
-  "b": {
-   "label": "Zuhause bleiben",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 8,
-   "chance": 100
-  }
- },
- {
-  "title": "Ein Radiosender sucht Anrufer für ein Gewinnspiel.",
-  "a": {
-   "label": "Mitmachen",
-   "gain": 100,
-   "loss": 10,
-   "rauswurf": 3,
-   "chance": 40
-  },
-  "b": {
-   "label": "Lieber nicht",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 0,
-   "chance": 100
-  },
-  "off": true
- },
- {
-  "title": "Die Heizung in der Wohnung fällt aus.",
-  "a": {
-   "label": "Selbst reparieren",
-   "gain": 0,
-   "loss": 30,
-   "rauswurf": 6,
-   "chance": 50
-  },
-  "b": {
-   "label": "Vermieter anrufen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": -3,
-   "chance": 70
-  }
- },
- {
-  "title": "Max kann einen Online-Kurs gratis testen.",
-  "a": {
-   "label": "Testen",
-   "gain": 40,
-   "loss": 0,
-   "rauswurf": -4,
-   "chance": 85
-  },
-  "b": {
-   "label": "Keine Zeit",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 6,
-   "chance": 100
-  }
- },
- {
-  "title": "Ein Bekannter bietet Max ein Praktikum an.",
-  "a": {
-   "label": "Praktikum annehmen",
-   "gain": 80,
-   "loss": 0,
-   "rauswurf": -8,
-   "chance": 95
-  },
-  "b": {
-   "label": "Weiterstreamen",
-   "gain": 120,
-   "loss": 30,
-   "rauswurf": 6,
-   "chance": 50
-  }
- },
- {
-  "title": "Max hat die Chance auf ein Probetraining bei einem Verein.",
-  "a": {
-   "label": "Hingehen",
-   "gain": 0,
-   "loss": 20,
-   "rauswurf": -6,
-   "chance": 90
-  },
-  "b": {
-   "label": "Absagen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 6,
-   "chance": 100
-  }
- },
- {
-  "title": "Eine Freundin braucht Hilfe beim Umzug.",
-  "a": {
-   "label": "Helfen",
-   "gain": 50,
-   "loss": 0,
-   "rauswurf": -6,
-   "chance": 100
-  },
-  "b": {
-   "label": "Keine Lust",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 8,
-   "chance": 100
-  }
- },
- {
-  "title": "Max will für ein Mikrofon sparen.",
-  "a": {
-   "label": "Gebrauchtes kaufen",
-   "gain": 0,
-   "loss": 60,
-   "rauswurf": -3,
-   "chance": 100
-  },
-  "b": {
-   "label": "Neues Mikro auf Pump",
-   "gain": 0,
-   "loss": 150,
-   "rauswurf": 8,
-   "chance": 100
-  }
- },
- {
-  "title": "Ein Fan will für ein Foto mit Max bezahlen.",
-  "a": {
-   "label": "Foto machen",
-   "gain": 40,
-   "loss": 0,
-   "rauswurf": -3,
-   "chance": 100
-  },
-  "b": {
-   "label": "Ablehnen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 3,
-   "chance": 100
-  },
-  "off": true
- },
- {
-  "title": "Max kann auf eine Gaming-Messe fahren.",
-  "a": {
-   "label": "Ticket kaufen",
-   "gain": 0,
-   "loss": 70,
-   "rauswurf": -4,
-   "chance": 100
-  },
-  "b": {
-   "label": "Lieber sparen",
-   "gain": 0,
-   "loss": 0,
-   "rauswurf": 2,
-   "chance": 100
-  }
- }
 ]

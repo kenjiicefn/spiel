@@ -1,9 +1,15 @@
 # Max LIVE – Live-Programm für TikTok (Windows + OBS)
 
-Max geht live: Er redet automatisch mit vorgefertigten Sätzen (Stimme aus ElevenLabs, rund 400 Clips),
+Max geht live: Er redet automatisch mit vorgefertigten Sätzen (Stimme aus ElevenLabs, rund 590 Clips),
 reagiert auf neue Zuschauer, Follower, Teilen, Likes und Chat-Stichwörter, lässt per Chat über **A/B**
 abstimmen und zeigt die Fan-Wand. Alles ist **Spielgeld** und geht nicht in die Story ein.
 **Seit 1.13 gibt es keine Aufforderungen zu Geschenken mehr** (TikTok-Regeln, siehe `../REGELN-TIKTOK.md`); ein Geschenk löst nur Dank aus.
+
+## Neu in 1.16: mehr Sätze und 30 neue Entscheidungen
+
+- **99 neue Max-Sätze** (Priorität A aus `SATZLISTE-NEU.md`: Spielgeld-/KI-Hinweise, neue und wiederkehrende Zuschauer, Challenges, Mini-Spiele, Abschied, Dauerreden) sind jetzt aufgenommen und in der Sprachbank (`public/clips/lines.json`, Dateien `max_<kategorie>_n1xx.mp3`).
+- **30 neue Entscheidungen** (Nr. 43 bis 72 in `decisions.json`) mit je einer gesprochenen Frage (`dq<n>`) und zwei Ergebnis-Sätzen (`dr<n>A`, `dr<n>B`), also 90 weitere Clips. Alltag von Max, ohne Geschenk-, Spenden-, Gewinnspiel- oder Echtgeld-Bezug.
+- Werkzeuge: `tools/make_lines6.py` (Texte, Entscheidungen, Aufnahmetexte `raw6_max*.txt`), `tools/build_bank6.py` (schneidet, prüft per Spracherkennung, trägt Dauer ein). `npm test` inkl. Regel-Check bleibt grün.
 
 ## Neu in 1.15: aufgeräumtes Layout (weniger Elemente)
 - Zurück zum übersichtlichen älteren Layout: Kopf „MAX LIVE“ + kleine Zeile Runde/Rekord/Ziel; links Kassenbon „KONTOSTAND“ (Spiel-€, Stempel „SPIELGELD · KEIN ECHTES GELD“), rechts Rauswurf-Risiko (Warnband) und Ziel-Karte **nur mit dem aktuellen Wunschobjekt**; darunter Likes-Balken (zeigt kurz den Dank-Streifen mit Namen), Klebezettel mit Timer, zwei Pappschilder A/B, Max mit Sprechblase „MAX · KI-STIMME“, Abstimmer-Pillen, unten FAN-WAND und Kontoauszug (ohne Geschenk-Zeilen), Fußzeile mit rotierendem Hinweis und Regel-Zeile „Folgen = +x Spiel-€ · Teilen = +y Spiel-€ · Likes = +z Spiel-€ · Spielgeld, nicht Teil der Story“ (Werte aus `config.json`, kein Geschenk-Eintrag).
@@ -56,7 +62,7 @@ Manuell auslösen: http://localhost:3002/api/test?type=gift (auch follow, share,
 ## Einstellungen (`config.json`)
 - Geld-Regeln (alles Spiel-€, werden in der Regel-Leiste angezeigt): Folgen `followEuro` (1), Teilen `shareEuro` (10), Likes `likeEuro` je `likePer` Likes (1 je Like), Like-Meilenstein alle `likeEventEvery` Likes (Bonus `likeEventBonus`). Geschenke: nur `giftsGiveMoney` / `giftBonusEuro` / `giftMessages` (siehe oben). Abstimmungszeiten, Reden-Pausen (`idleEverySec`, `ctaEverySec`), `quietSec` (Stille), `wishEvery` (alle wie viele Entscheidungen eine Wunschlisten-Abstimmung kommt), `miniEvent` (Doppel-Minute), `repeatBlockHours` (Wiederholungssperre).
   Das Mitmach-Feld im Overlay liest diese Werte und die Texte aus `texts.json`, es steht nichts fest im Bild.
-- Entscheidungen stehen in `decisions.json` (42 Stück, davon 7 mit `"off": true`, beliebig erweiterbar; `off` lässt die Nummer der Sprach-Clips unverändert).
+- Entscheidungen stehen in `decisions.json` (72 Stück, davon 7 mit `"off": true`, beliebig erweiterbar; `off` lässt die Nummer der Sprach-Clips unverändert).
 - **Ziele** stehen in `goals.json` (37 Stück, von Kaffee 20 bis Multimillionär 1,5 Mio. Spiel-€). Je Ziel: `id` (Kleinbuchstaben, eindeutig), `name`, `cost` (Preis), `icon` (Symbol, siehe unten), `rauswurfDelta` (Wirkung beim Kauf in Prozentpunkten, minus = besser). Das letzte Ziel (`"final": true`) wird nie abgebucht. Die Reihenfolge ist die Reihenfolge der Wunschliste.
   Neues Ziel: Eintrag in `goals.json` (oder bequem im Steuer-Panel) und einen Kauf-Satz `buy_<id>` aufnehmen (ohne Satz spricht Max einen allgemeinen "Weiter geht's"-Satz).
   Symbole: `public/icons.js` (selbst gezeichnetes SVG) und `ICON_KEYS` in `store.js`.
@@ -115,6 +121,8 @@ Alles Spielgeld, alles ohne neue Sprachaufnahmen: Max spricht vorhandene Clips (
 - Ziele, die unter dem gesetzten Kontostand liegen, gelten als erledigt, **ohne dass etwas abgebucht wird**. Der Betrag bleibt also genau so, wie du ihn setzt. Das letzte Ziel (Multimillionär, 1,5 Mio.) bleibt offen.
 
 ## Änderungen
+
+- **1.16.0**: 99 neue Max-Sätze (Priorität A) und 30 neue Entscheidungen (43 bis 72) mit gesprochenen Sätzen.
 - **1.13.0**: Regel-Umbau nach den TikTok-Einschränkungen: keine Aufforderungen zu Geschenken (Overlay, 64 Sprachzeilen, 7 Entscheidungen, Fan-Wand statt Top-Spender), Geschenk = nur Dank, `giftsGiveMoney`/`giftMessages`, Sicherer Modus, Regel-Check (`npm run lint:rules`, Panel), Spielgeld-/KI-Kennzeichnung (Bon-Stempel, Spiel-€, Hinweisleiste), Glücksspiel-Begriffe entfernt, Mitmach-Feld nur gelegentlich bei aktivem Chat plus Tagesziel, 17 neue Wunschobjekte (Regal mit Seiten), 15 neue Events, 11 neue Challenges, 4 neue Mini-Spiele, Zuschauer-Gedächtnis, Like-Marken, `SATZLISTE-NEU.md` (236 neue Sätze, nur Text), `REGELN-TIKTOK.md`.
 - **1.12.0**: Zufalls-Events (17, `events.json`), gemeinsame Chat-Challenges (`challenges.json`), Mini-Spiele im Chat (`minigames.json`), Geschenk-Reaktionen in vier Stufen, ruhiger Modus, neue Panel-Buttons, Test-Links `/api/test?type=event|challenge|minigame`, Simulator löst alles aus; neues Modul `events.js` und `public/fx.js`, 60+ neue Tests.
 - **1.11.0**: 20 Ziele mit Regal, Wunschlisten-Abstimmung, Aufforderungen, Tagesform, Wiederholungssperre, Steuer-Panel.
