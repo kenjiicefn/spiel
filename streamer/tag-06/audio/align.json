@@ -1,0 +1,642 @@
+{
+ "1": {
+  "file": "prep/max_01.mp3",
+  "who": "max",
+  "dur": 5.431,
+  "speech": [
+   0.077,
+   5.415
+  ],
+  "asr": [
+   "Tag 6!",
+   "402 Stimmen",
+   "81 Prozent wollten.",
+   "Chat vor Gericht."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.842,
+    "Tag 6!"
+   ],
+   [
+    1.123,
+    2.412,
+    "402 Stimmen"
+   ],
+   [
+    2.631,
+    4.104,
+    "81 Prozent wollten."
+   ],
+   [
+    4.292,
+    5.415,
+    "Chat vor Gericht."
+   ]
+  ]
+ },
+ "2": {
+  "file": "prep/max_02.mp3",
+  "who": "max",
+  "dur": 4.385,
+  "speech": [
+   0.077,
+   4.369
+  ],
+  "asr": [
+   "Er ist die Abrechnung.",
+   "Danach das Gericht.",
+   "Ich habe Angst."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.488,
+    "Er ist die Abrechnung."
+   ],
+   [
+    1.892,
+    2.904,
+    "Danach das Gericht."
+   ],
+   [
+    3.4,
+    4.369,
+    "Ich habe Angst."
+   ]
+  ]
+ },
+ "3": {
+  "file": "prep/max_03.mp3",
+  "who": "max",
+  "dur": 6.615,
+  "speech": [
+   0.046,
+   6.615
+  ],
+  "asr": [
+   "339 Likes",
+   "266 Mal geteilt.",
+   "133 neue Follower."
+  ],
+  "words_t": [
+   [
+    0.046,
+    1.796,
+    "339 Likes"
+   ],
+   [
+    2.2,
+    4.196,
+    "266 Mal geteilt."
+   ],
+   [
+    4.569,
+    6.615,
+    "133 neue Follower."
+   ]
+  ]
+ },
+ "4": {
+  "file": "prep/max_04.mp3",
+  "who": "max",
+  "dur": 5.735,
+  "speech": [
+   0.077,
+   5.581
+  ],
+  "asr": [
+   "3.069 Euro!",
+   "-Ablossen",
+   "1361"
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.196,
+    "3.069 Euro!"
+   ],
+   [
+    2.508,
+    3.365,
+    "-Ablossen"
+   ],
+   [
+    3.615,
+    5.581,
+    "1361"
+   ]
+  ]
+ },
+ "5": {
+  "file": "prep/max_05.mp3",
+  "who": "max",
+  "dur": 2.738,
+  "speech": [
+   0.077,
+   2.738
+  ],
+  "asr": [
+   "Ricky schreibt",
+   "Ich spende 1000 Subs!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.842,
+    "Ricky schreibt"
+   ],
+   [
+    1.123,
+    2.738,
+    "Ich spende 1000 Subs!"
+   ]
+  ]
+ },
+ "6": {
+  "file": "prep/max_06.mp3",
+  "who": "max",
+  "dur": 5.385,
+  "speech": [
+   0.046,
+   5.385
+  ],
+  "asr": [
+   "3000 Euro!",
+   "Danke, Ricky!",
+   "Das Konto?",
+   "über 117.000!"
+  ],
+  "words_t": [
+   [
+    0.046,
+    1.365,
+    "3000 Euro!"
+   ],
+   [
+    1.554,
+    2.381,
+    "Danke, Ricky!"
+   ],
+   [
+    2.6,
+    3.304,
+    "Das Konto?"
+   ],
+   [
+    3.492,
+    5.385,
+    "über 117.000!"
+   ]
+  ]
+ },
+ "7": {
+  "file": "prep/fink_07.mp3",
+  "who": "fink",
+  "dur": 4.923,
+  "speech": [
+   0.077,
+   4.923
+  ],
+  "asr": [
+   "Das Gericht ist eröffnet.",
+   "Berger gegen Chat",
+   "wegen einer frechen Abmanung."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.519,
+    "Das Gericht ist eröffnet."
+   ],
+   [
+    1.8,
+    2.996,
+    "Berger gegen Chat"
+   ],
+   [
+    3.215,
+    4.923,
+    "wegen einer frechen Abmanung."
+   ]
+  ]
+ },
+ "8": {
+  "file": "prep/goat_08.mp3",
+  "who": "goat",
+  "dur": 5.969,
+  "speech": [
+   0.077,
+   5.969
+  ],
+  "asr": [
+   "Hohes Gericht!",
+   "mein Mandant sollte 15.000 Euro zahlen.",
+   "für einen Kurs, der gratis ist."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.965,
+    "Hohes Gericht!"
+   ],
+   [
+    1.154,
+    3.704,
+    "mein Mandant sollte 15.000 Euro zahlen."
+   ],
+   [
+    3.985,
+    5.969,
+    "für einen Kurs, der gratis ist."
+   ]
+  ]
+ },
+ "9": {
+  "file": "prep/chad_09.mp3",
+  "who": "chad",
+  "dur": 2.969,
+  "speech": [
+   0.077,
+   2.954
+  ],
+  "asr": [
+   "Einspruch!",
+   "Mein Kurs ist ein Premium Produkt."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.658,
+    "Einspruch!"
+   ],
+   [
+    0.908,
+    2.954,
+    "Mein Kurs ist ein Premium Produkt."
+   ]
+  ]
+ },
+ "10": {
+  "file": "prep/fink_10.mp3",
+  "who": "fink",
+  "dur": 1.95,
+  "speech": [
+   0.077,
+   1.796
+  ],
+  "asr": [
+   "Der Zeugepixel bitte."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.796,
+    "Der Zeugepixel bitte."
+   ]
+  ]
+ },
+ "11": {
+  "file": "prep/pixel_11.mp3",
+  "who": "pixel",
+  "dur": 4.846,
+  "speech": [
+   0.046,
+   4.831
+  ],
+  "asr": [
+   "Ich hatte die Serverlocks!",
+   "Jets Kurs Link führt auf eine Gratis Seite, die er nur umbenannt hat"
+  ],
+  "words_t": [
+   [
+    0.046,
+    1.304,
+    "Ich hatte die Serverlocks!"
+   ],
+   [
+    1.585,
+    4.831,
+    "Jets Kurs Link führt auf eine Gratis Seite, die er nur umbenannt hat"
+   ]
+  ]
+ },
+ "12": {
+  "file": "prep/chad_12.mp3",
+  "who": "chad",
+  "dur": 3.427,
+  "speech": [
+   0.077,
+   3.273
+  ],
+  "asr": [
+   "Das ist...",
+   "*seufzt",
+   "Ein Betriebsgeheimnis."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.996,
+    "Das ist..."
+   ],
+   [
+    1.185,
+    1.735,
+    "*seufzt"
+   ],
+   [
+    1.954,
+    3.273,
+    "Ein Betriebsgeheimnis."
+   ]
+  ]
+ },
+ "13": {
+  "file": "prep/fink_13.mp3",
+  "who": "fink",
+  "dur": 6.354,
+  "speech": [
+   0.077,
+   6.338
+  ],
+  "asr": [
+   "Das Gerichturteid",
+   "Die Abmahnung ist nicht dich.",
+   "Herr Chat zahlt 20.000 Euro Schmerzensgeld."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.335,
+    "Das Gerichturteid"
+   ],
+   [
+    1.523,
+    3.088,
+    "Die Abmahnung ist nicht dich."
+   ],
+   [
+    3.4,
+    6.338,
+    "Herr Chat zahlt 20.000 Euro Schmerzensgeld."
+   ]
+  ]
+ },
+ "14": {
+  "file": "prep/chad_14.mp3",
+  "who": "chad",
+  "dur": 3.877,
+  "speech": [
+   0.077,
+   3.877
+  ],
+  "asr": [
+   "Das ist ein Skandal!",
+   "Ich komme wieder und diesmal richtig!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.242,
+    "Das ist ein Skandal!"
+   ],
+   [
+    1.523,
+    3.877,
+    "Ich komme wieder und diesmal richtig!"
+   ]
+  ]
+ },
+ "15": {
+  "file": "prep/max_15.mp3",
+  "who": "max",
+  "dur": 2.954,
+  "speech": [
+   0.077,
+   2.954
+  ],
+  "asr": [
+   "20.000 Euro!",
+   "Ich gewinne im Gericht!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.458,
+    "20.000 Euro!"
+   ],
+   [
+    1.615,
+    2.954,
+    "Ich gewinne im Gericht!"
+   ]
+  ]
+ },
+ "16": {
+  "file": "prep/kowalski_16.mp3",
+  "who": "kowalski",
+  "dur": 7.215,
+  "speech": [
+   0.077,
+   7.2
+  ],
+  "asr": [
+   "Bärger",
+   "über 130.000 Euro.",
+   "Die Miete wird erhöht auf 2000 Euro."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.904,
+    "Bärger"
+   ],
+   [
+    1.4,
+    3.796,
+    "über 130.000 Euro."
+   ],
+   [
+    4.231,
+    7.2,
+    "Die Miete wird erhöht auf 2000 Euro."
+   ]
+  ]
+ },
+ "17": {
+  "file": "prep/max_17.mp3",
+  "who": "max",
+  "dur": 2.535,
+  "speech": [
+   0.077,
+   2.381
+  ],
+  "asr": [
+   "2000?",
+   "Das ist Woche!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.027,
+    "2000?"
+   ],
+   [
+    1.4,
+    2.381,
+    "Das ist Woche!"
+   ]
+  ]
+ },
+ "18": {
+  "file": "prep/kowalski_18.mp3",
+  "who": "kowalski",
+  "dur": 2.381,
+  "speech": [
+   0.077,
+   2.227
+  ],
+  "asr": [
+   "Das ist Marktwirtschaft, Herr Berger."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.227,
+    "Das ist Marktwirtschaft, Herr Berger."
+   ]
+  ]
+ },
+ "19": {
+  "file": "prep/goat_19.mp3",
+  "who": "goat",
+  "dur": 6.231,
+  "speech": [
+   0.077,
+   6.215
+  ],
+  "asr": [
+   "Lachs, Sie können ausziehen.",
+   "oder wir verhandeln und sie bleiben.",
+   "Beides hat Vor- und Nachteile."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.827,
+    "Lachs, Sie können ausziehen."
+   ],
+   [
+    2.292,
+    4.012,
+    "oder wir verhandeln und sie bleiben."
+   ],
+   [
+    4.446,
+    6.215,
+    "Beides hat Vor- und Nachteile."
+   ]
+  ]
+ },
+ "20": {
+  "file": "prep/max_20.mp3",
+  "who": "max",
+  "dur": 2.781,
+  "speech": [
+   0.077,
+   2.627
+  ],
+  "asr": [
+   "Ich hasse Entscheidungen.",
+   "Schon wieder!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.55,
+    "Ich hasse Entscheidungen."
+   ],
+   [
+    1.8,
+    2.627,
+    "Schon wieder!"
+   ]
+  ]
+ },
+ "21": {
+  "file": "prep/max_21.mp3",
+  "who": "max",
+  "dur": 7.185,
+  "speech": [
+   0.077,
+   7.169
+  ],
+  "asr": [
+   "ihr entscheidet.",
+   "a",
+   "Ich ziehe in eine eigene Wohnung.",
+   "B",
+   "Ich bleibe im Zimmer und baue hier mein Studio."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.996,
+    "ihr entscheidet."
+   ],
+   [
+    1.492,
+    1.858,
+    "a"
+   ],
+   [
+    2.169,
+    3.765,
+    "Ich ziehe in eine eigene Wohnung."
+   ],
+   [
+    4.169,
+    4.535,
+    "B"
+   ],
+   [
+    4.815,
+    7.169,
+    "Ich bleibe im Zimmer und baue hier mein Studio."
+   ]
+  ]
+ },
+ "22": {
+  "file": "prep/max_22.mp3",
+  "who": "max",
+  "dur": 4.446,
+  "speech": [
+   0.077,
+   4.431
+  ],
+  "asr": [
+   "Stimmt in der Umfrage ab",
+   "Teilen bringt fünf Euro.",
+   "Ein Follower 10"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.242,
+    "Stimmt in der Umfrage ab"
+   ],
+   [
+    1.554,
+    2.996,
+    "Teilen bringt fünf Euro."
+   ],
+   [
+    3.215,
+    4.431,
+    "Ein Follower 10"
+   ]
+  ]
+ }
+}
