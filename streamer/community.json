@@ -67,6 +67,11 @@
         "kommentare": 146,
         "teilen": 379,
         "aufrufe": 99600
+      },
+      "nachzuegler_stand_15_11": {
+        "likes": 4429,
+        "kommentare": 154,
+        "teilen": 380
       }
     },
     "2": {
@@ -137,6 +142,11 @@
         "kommentare": 532,
         "teilen": 2671,
         "aufrufe": 459500
+      },
+      "nachzuegler_stand_15_11": {
+        "likes": 24100,
+        "kommentare": 550,
+        "teilen": 2698
       }
     },
     "3": {
@@ -212,6 +222,11 @@
         "kommentare": 66,
         "teilen": 299,
         "aufrufe": 23300
+      },
+      "nachzuegler_stand_15_11": {
+        "likes": 1706,
+        "kommentare": 67,
+        "teilen": 299
       }
     },
     "4": {
@@ -269,9 +284,66 @@
         "ergebnis": "B (Anwalt aus dem Chat)",
         "quelle": "vom Nutzer (TikTok-Umfrage)"
       },
-      "stand": "2026-11-14 per Apify"
+      "stand": "2026-11-14 per Apify",
+      "nachzuegler_stand_15_11": {
+        "likes": 2352,
+        "kommentare": 340,
+        "teilen": 593
+      }
+    },
+    "5": {
+      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7707996187026017568",
+      "aufrufe": 2989,
+      "likes": 339,
+      "kommentare": 35,
+      "teilen": 266,
+      "follower_gesamt": 6510,
+      "follower_neu": 133,
+      "abrechnung": {
+        "likes": 339,
+        "kommentare": 70,
+        "teilen": 1330,
+        "follower": 1330,
+        "summe": 3069,
+        "nachzuegler_tag1": 110,
+        "nachzuegler_tag2": 971,
+        "nachzuegler_tag3": 73,
+        "nachzuegler_tag4": 207,
+        "nachzuegler_summe": 1361,
+        "summe_inkl_nachzuegler": 4430
+      },
+      "spende_top": {
+        "name": "ricky_pro9",
+        "text": "Ich Spende 1000 subs",
+        "likes": 1,
+        "subs": 1000,
+        "betrag": 3000,
+        "annahme": "1 Sub = 3 EUR"
+      },
+      "spende_weitere": [
+        {
+          "name": "ld27708",
+          "text": "Ich spende 500.000 Subs",
+          "likes": 19
+        },
+        {
+          "name": "novyx730",
+          "text": "Ich Spende Mouse & Keyboard",
+          "likes": 2
+        }
+      ],
+      "abstimmung": {
+        "stimmen": 402,
+        "prozent_A": 81,
+        "prozent_B": 19,
+        "A": 326,
+        "B": 76,
+        "ergebnis": "A (Chad vor Gericht)",
+        "quelle": "vom Nutzer (TikTok-Umfrage)"
+      },
+      "stand": "2026-11-15 per Apify"
     }
   },
   "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
-  "followers_total": 6377
+  "followers_total": 6510
 }
