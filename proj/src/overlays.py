@@ -670,5 +670,8 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
         if n_r >= 1:
             im = card_cast(o, n_r, n_r - 1)
             pasteo(base, im, 540, 330 + im.height / 2 + 40, 1.0 if n_r > 1 else pop, fade)
+    elif k == "arrest":
+        import arrest
+        arrest.draw(base, o, lt)
     elif k == "slam":
         pass

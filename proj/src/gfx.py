@@ -401,7 +401,30 @@ def bg_chaos():
     return base.convert("RGB")
 
 
-BGS = {"chaos": bg_chaos, "auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
+def bg_garage():
+    """Parkhaus bei Nacht: Betondecke mit Leuchtroehren, Pfeiler, Boden mit Parkmarkierung, P-Schild."""
+    c = Cv(W, H)
+    c.rect(0, 0, W, H, (44, 50, 66, 255))
+    vgrad(c, 0, 1010, (30, 34, 48), (66, 74, 96))
+    c.rect(0, 0, W, 330, (24, 28, 40, 255))
+    for x in (150, 540, 930):                                        # Leuchtroehren
+        c.rect(x - 130, 338, x + 130, 358, (255, 250, 214, 255), r=8, ow=6)
+    for x in (0, 380, 760):                                          # Pfeiler
+        c.rect(x, 360, x + 110, 1010, (86, 94, 116, 255), ow=8)
+        c.rect(x, 940, x + 110, 1010, (240, 200, 50, 255)); c.rect(x + 8, 948, x + 40, 1002, (30, 30, 40, 255))
+        c.rect(x + 56, 948, x + 88, 1002, (30, 30, 40, 255))
+    c.rect(0, 1010, W, H, (74, 78, 94, 255))                         # Boden
+    vgrad(c, 1010, H, (82, 86, 104), (52, 56, 72))
+    c.rect(0, 1004, W, 1020, OUT)
+    for x in range(-60, W + 120, 270):                               # Parkmarkierungen
+        c.poly([(x, 1030), (x + 22, 1030), (x - 70, 1500), (x - 100, 1500)], (240, 240, 230, 255))
+    c.rect(0, 1560, W, 1580, (240, 200, 50, 255))
+    c.rect(780, 380, 1000, 470, (30, 80, 170, 255), r=10, ow=7)
+    c.text((890, 428), "P  3", 56, WHITE, f="blk")
+    return c.out().convert("RGB")
+
+
+BGS = {"garage": bg_garage, "chaos": bg_chaos, "auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
 _bgc = {}
 _fgc = {}
 

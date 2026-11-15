@@ -56,6 +56,7 @@ def build(tag, variant="A", overrides=None):
                 o["until"] = res(o["until"])
         sh["hud_events"] = [(res(te), v) for (te, v) in sh.get("hud_events", [])]
         sh["sfx"] = [(res(te), d) for (te, d) in sh.get("sfx", [])]
+        sh["char_at"] = [(res(te), v) for (te, v) in sh.get("char_at", [])]
         need = cur + sh.get("hold", 0)
         for o in sh.get("ov", []):
             need = max(need, o.get("t", 0) + (1.6 if o["kind"] in ("konto_pop", "stamp") else 2.0))

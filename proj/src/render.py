@@ -247,6 +247,11 @@ def render_frame(ep, caps, t):
     who = ln["who"] if ln else None
     ctx = {"mama_talking": who == "mama"}
     ch = sh.get("char")
+    if ch and sh.get("char_at"):
+        ch = dict(ch)
+        for (te, v) in sh["char_at"]:
+            if lt >= te:
+                ch.update(v)
     # Tuer-Mama + andere "hinter Max" Overlays zuerst
     for o in sh.get("ov", []):
         if o["kind"] in ("mama_door", "koffer"):

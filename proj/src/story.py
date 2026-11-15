@@ -1634,10 +1634,13 @@ def tag10(variant="A"):
              dict(L("beamter", "Brandt an alle Einheiten. Zugriff! Jetzt!", "BRANDT: BRANDT AN ALLE EINHEITEN. *ZUGRIFF!* *JETZT!*"), fx="radio"),
              L("leitstelle", "Alle Ausgänge sind gesperrt. Einheiten rücken ein.", "LEITSTELLE: ALLE *AUSGÄNGE* SIND GESPERRT. EINHEITEN RÜCKEN EIN."),
          ]},
-        {"id": "t11z", "bg": "auto", "hud": {"konto": K1, "rw": 15},
-         "char": dict(pose="handshead", face="scream", y=1190, scale=0.6),
-         "ov": [dict(kind="sticker", t="l0#0", until="l4", y=440, col="g", label="ZUGRIFF", val="POLIZEI", snd="alert")],
-         "sfx": [(0.0, "Zugriff"), ("l1", "Orchester-Hit"), ("l4", "Festnahme")],
+        {"id": "t11z", "bg": "garage", "hud": {"konto": K1, "rw": 15}, "hold": 0.9, "cap_y": 1170,
+         # Festnahme sichtbar: Beat 1 Zugriff, Beat 2 Haende hoch, Beat 3 Handschellen (Nahaufnahme + KLICK), Beat 4 Abfuehren; Max klein unten links
+         "char": dict(pose="handshead", face="scream", x=215, y=1340, scale=0.42),
+         "char_at": [("l3", dict(face="shock")), ("l4", dict(pose="idle", face="joy"))],
+         "ov": [dict(kind="arrest", t=0.0, at=["l1", "l3", "l3#2", "l3#6", "l4"]),
+                dict(kind="sticker", t="l0#0", until="l0#4", y=440, col="g", label="ZUGRIFF", val="POLIZEI", snd="alert")],
+         "sfx": [(0.0, "Zugriff"), ("l1", "Orchester-Hit"), ("l3#6", "Festnahme")],
          "lines": [
              L("beamter", "Polizei! Hände hoch, Harry Prime! Sie auch, Voss!", "BRANDT: *POLIZEI!* HÄNDE HOCH, *HARRY PRIME!* SIE AUCH, *VOSS!*"),
              L("harry", "[sharp] Das war nicht geplant.", "HARRY PRIME: DAS WAR *NICHT* GEPLANT."),
