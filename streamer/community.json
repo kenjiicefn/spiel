@@ -72,6 +72,11 @@
         "likes": 4429,
         "kommentare": 154,
         "teilen": 380
+      },
+      "nachzuegler_stand_16_11": {
+        "likes": 4436,
+        "kommentare": 155,
+        "teilen": 381
       }
     },
     "2": {
@@ -147,6 +152,11 @@
         "likes": 24100,
         "kommentare": 550,
         "teilen": 2698
+      },
+      "nachzuegler_stand_16_11": {
+        "likes": 24100,
+        "kommentare": 550,
+        "teilen": 2699
       }
     },
     "3": {
@@ -227,6 +237,11 @@
         "likes": 1706,
         "kommentare": 67,
         "teilen": 299
+      },
+      "nachzuegler_stand_16_11": {
+        "likes": 1712,
+        "kommentare": 67,
+        "teilen": 299
       }
     },
     "4": {
@@ -289,6 +304,11 @@
         "likes": 2352,
         "kommentare": 340,
         "teilen": 593
+      },
+      "nachzuegler_stand_16_11": {
+        "likes": 2359,
+        "kommentare": 341,
+        "teilen": 593
       }
     },
     "5": {
@@ -341,9 +361,67 @@
         "ergebnis": "A (Chad vor Gericht)",
         "quelle": "vom Nutzer (TikTok-Umfrage)"
       },
-      "stand": "2026-11-15 per Apify"
+      "stand": "2026-11-15 per Apify",
+      "nachzuegler_stand_16_11": {
+        "likes": 354,
+        "kommentare": 37,
+        "teilen": 266
+      }
+    },
+    "6": {
+      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7708365874574396704",
+      "aufrufe": 1198,
+      "likes": 150,
+      "kommentare": 12,
+      "teilen": 31,
+      "follower_gesamt": 6499,
+      "follower_neu": 0,
+      "hinweis": "Follower 6.499 (vorher 6.510, -11): als 0 neue gerechnet. Nur ca. 1 Tag online, wenig Reichweite.",
+      "abrechnung": {
+        "likes": 150,
+        "kommentare": 24,
+        "teilen": 155,
+        "follower": 0,
+        "summe": 329,
+        "nachzuegler_tag1": 14,
+        "nachzuegler_tag2": 5,
+        "nachzuegler_tag3": 6,
+        "nachzuegler_tag4": 9,
+        "nachzuegler_tag5": 19,
+        "nachzuegler_summe": 53,
+        "summe_inkl_nachzuegler": 382
+      },
+      "spende_kandidaten": [
+        {
+          "name": "marco.dtc227",
+          "text": "Ich Spende 750 subs",
+          "likes": 1,
+          "subs": 750,
+          "betrag": 2250
+        },
+        {
+          "name": "sophie.blk20",
+          "text": "5000 subs",
+          "likes": 1,
+          "subs": 5000,
+          "betrag": 15000
+        },
+        {
+          "name": "der.mit.riss.problem",
+          "text": "Ich spende 2tausend subs",
+          "likes": 0,
+          "subs": 2000,
+          "betrag": 6000
+        },
+        {
+          "name": "jadon.889",
+          "text": "Ich hab ein Go Fund me link erstellt und spende 1000€",
+          "likes": 5
+        }
+      ],
+      "stand": "2026-11-16 per Apify"
     }
   },
   "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
-  "followers_total": 6510
+  "followers_total": 6499
 }
