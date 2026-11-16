@@ -12,7 +12,7 @@
       "plays": 14000
     }
   },
-  "followers_total": 7168,
+  "followers_total": 7623,
   "locked": {
     "2": {
       "likes": 145,
@@ -23,7 +23,7 @@
       "followers": 259
     }
   },
-  "stand": "Apify 2026-11-15 11:01",
+  "stand": "Apify 2026-11-16 11:48",
   "bitcoin": {
     "anzahl": 2,
     "kurs_eur": 68101,
@@ -126,11 +126,20 @@
     "7707995419338362145": {
       "caption": "Tag 9: Obdachlos oder Millionär 💸",
       "created": "2026-11-14T11:59",
-      "views": 6238,
-      "likes": 378,
+      "views": 7690,
+      "likes": 435,
       "shares": 70,
-      "comments": 80,
+      "comments": 82,
       "url": "https://www.tiktok.com/@obdachlosodermillion/video/7707995419338362145"
+    },
+    "7708362930768629025": {
+      "caption": "Tag 10: Obdachlos oder Millionär 💸🗓️",
+      "created": "2026-11-15T11:45",
+      "views": 2996,
+      "likes": 185,
+      "shares": 66,
+      "comments": 30,
+      "url": "https://www.tiktok.com/@obdachlosodermillion/video/7708362930768629025"
     }
   }
 }
