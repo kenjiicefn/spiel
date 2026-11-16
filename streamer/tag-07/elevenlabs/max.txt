@@ -1,0 +1,41 @@
+# STREAMER ODER OBDACHLOS? Tag 7 · Stimme: max · jede Zeile einzeln erzeugen, Datei-Nummer = Zeilen-Nr.
+
+# Zeile 01 (max)
+[excited] Tag sieben! Ihr habt entschieden: Ich ziehe in eine eigene Wohnung!
+
+# Zeile 02 (max)
+[nervous] Aber erst die Abrechnung. Diesmal ist sie ziemlich klein.
+
+# Zeile 03 (max)
+Hundertfünfzig Likes. Einunddreißig Mal geteilt. Neue Follower: keine.
+
+# Zeile 04 (max)
+[deadpan] Dreihundertzweiundachtzig Euro. Der Algorithmus hat heute wohl frei.
+
+# Zeile 05 (max)
+Marco schreibt: Ich spende siebenhundertfünfzig Subs.
+
+# Zeile 06 (max)
+[excited] Zweitausendzweihundertfünfzig Euro! Danke, Marco! Das Konto: hundertvierzigtausend!
+
+# Zeile 08 (max)
+[suspicious] Die Stimme kenne ich doch irgendwoher.
+
+# Zeile 11 (max)
+[excited] Ein Studio, eine Terrasse und kein Kowalski!
+
+# Zeile 13 (max)
+[laughs] Frau Kowalski! Sie werden mich vermissen!
+
+# Zeile 16 (max)
+[nervous] Aber die Dachterrasse...
+
+# Zeile 18 (max)
+[nervous] Ich hasse Entscheidungen. Schon wieder.
+
+# Zeile 19 (max)
+[nervous] Ihr entscheidet. A: Ich unterschreibe sofort. B: Anwalt Goat prüft den Vertrag zuerst.
+
+# Zeile 20 (max)
+Stimmt in der Umfrage ab. Teilen bringt fünf Euro, ein Follower zehn!
+

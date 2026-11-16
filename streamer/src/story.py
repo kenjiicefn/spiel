@@ -385,5 +385,56 @@ def tag6():
     }
 
 
+def tag7():
+    """ENTWURF Tag 7 'Der Umzug' (Abstimmung Tag 6: A eigene Wohnung, ohne Prozentzahlen). Zahlen: community.json Tag 6."""
+    return {
+        "tag": 7, "title": "Der Umzug",
+        "hook": "Ihr habt entschieden: Ich ziehe in eine eigene Wohnung.",
+        "shots": [
+            {"still": "t7_01_umfrage", "konto": 137478.0, "tage": 26, "what": "Umfrage-Karte: A Eigene Wohnung GEWONNEN (ohne Prozent).",
+             "sfx": [(0.0, "Whoosh, kurzer Fanfaren-Stinger")],
+             "lines": [L("max", "[excited] Tag sieben! Ihr habt entschieden: Ich ziehe in eine eigene Wohnung!", "TAG 7! IHR HABT ENTSCHIEDEN: *EIGENE WOHNUNG!*"),
+                       L("max", "[nervous] Aber erst die Abrechnung. Diesmal ist sie ziemlich klein.", "ERST DIE *ABRECHNUNG.* DIESMAL IST SIE *KLEIN.*")]},
+            {"still": "t7_02_abrechnung", "konto": 137860.0, "tage": 26, "what": "Abrechnungskarte: 150 Likes, 12 Kommentare, 31 Teilen, 0 Follower = +329 €, Nachzügler +53 €.",
+             "sfx": [(0.0, "Whoosh"), ("l0", "Kassen-Cha-Ching nacheinander")],
+             "lines": [L("max", "Hundertfünfzig Likes. Einunddreißig Mal geteilt. Neue Follower: keine.", "*150* LIKES. *31* MAL GETEILT. NEUE FOLLOWER: *KEINE.*"),
+                       L("max", "[deadpan] Dreihundertzweiundachtzig Euro. Der Algorithmus hat heute wohl frei.", "*382 €.* DER *ALGORITHMUS* HAT HEUTE WOHL *FREI.*")]},
+            {"still": "t7_03_spende", "konto": 140110.0, "tage": 26, "what": "Twitch-Alert: marco.dtc227 spendet 750 Subs (+2.250 €).",
+             "sfx": [(0.0, "Twitch-Donation-Alert, Fanfare"), ("l1", "Kassen-Cha-Ching")],
+             "lines": [L("max", "Marco schreibt: Ich spende siebenhundertfünfzig Subs.", "*MARCO.DTC227:* „ICH SPENDE *750 SUBS.*“"),
+                       L("max", "[excited] Zweitausendzweihundertfünfzig Euro! Danke, Marco! Das Konto: hundertvierzigtausend!", "*2.250 €!* DANKE, MARCO! KONTO: *140.110 €!*")]},
+            {"still": "t7_04_makler", "konto": 140110.0, "tage": 26, "what": "Makler Herr Schuster stellt sich vor (Schnurrbart aus Klebeband). Max findet die Stimme bekannt.",
+             "sfx": [(0.0, "Klingel"), ("l1", "Spannungston")],
+             "lines": [L("chad", "[smooth] Herr Berger! Schuster, Immobilien. Ich habe die perfekte Wohnung für Sie!", "MAKLER: HERR BERGER! *SCHUSTER,* IMMOBILIEN. ICH HABE DIE *PERFEKTE WOHNUNG!*"),
+                       L("max", "[suspicious] Die Stimme kenne ich doch irgendwoher.", "DIE *STIMME* KENNE ICH DOCH IRGENDWOHER."),
+                       L("pixel", "[excited] Max! Der Schnurrbart ist aus Klebeband!", "PIXEL: MAX! DER *SCHNURRBART* IST AUS *KLEBEBAND!*")]},
+            {"still": "t7_05_wohnung", "konto": 140110.0, "tage": 26, "what": "Besichtigung: Loft mit Dachterrasse, 120 m², Kaution 9.000 €, Miete 3.000 €.",
+             "sfx": [(0.0, "Tuer fliegt auf"), ("l1", "Kassen-Cha-Ching")],
+             "lines": [L("chad", "[smooth] Hundertzwanzig Quadratmeter, Dachterrasse, nur dreitausend Euro Miete. Kaution: neuntausend, bar, sofort.", "MAKLER: *120 M²,* DACHTERRASSE. NUR *3.000 €* MIETE. KAUTION: *9.000 €,* BAR, SOFORT."),
+                       L("max", "[excited] Ein Studio, eine Terrasse und kein Kowalski!", "EIN *STUDIO,* EINE *TERRASSE* UND *KEIN KOWALSKI!*")]},
+            {"still": "t7_06_kowalski", "konto": 140110.0, "tage": 26, "what": "Kowalski weint heimlich im Treppenhaus.",
+             "sfx": [(0.0, "Klopfen an der Tür"), ("l1", "Schnief")],
+             "lines": [L("kowalski", "[sad] Herr Berger. Sie ziehen wirklich aus? Wer klopft jetzt an meine Tür?", "KOWALSKI: HERR BERGER. SIE ZIEHEN *WIRKLICH AUS?* WER KLOPFT JETZT AN *MEINE TÜR?*"),
+                       L("max", "[laughs] Frau Kowalski! Sie werden mich vermissen!", "*FRAU KOWALSKI!* SIE WERDEN MICH *VERMISSEN!*"),
+                       L("kowalski", "[firm] Nein. Nur die Miete.", "KOWALSKI: *NEIN.* NUR DIE *MIETE.*")]},
+            {"still": "t7_07_goat", "konto": 140110.0, "tage": 26, "what": "Goat warnt: nichts ohne Prüfung unterschreiben.",
+             "sfx": [(0.0, "Messenger-Ping"), ("l1", "Spannungston")],
+             "lines": [L("goat", "[calm] Max, unterschreiben Sie nichts ohne mich. Der Makler ist merkwürdig.", "GOAT: MAX, *UNTERSCHREIBEN SIE NICHTS* OHNE MICH. DER MAKLER IST *MERKWÜRDIG.*"),
+                       L("max", "[nervous] Aber die Dachterrasse...", "ABER DIE *DACHTERRASSE...*")]},
+            {"still": "t7_08_vertrag", "konto": 140110.0, "tage": 26, "what": "Mietvertrag mit Mini-Schrift. Makler drängt.",
+             "sfx": [(0.0, "Papier-Klatsch"), ("l0", "Spannungston")],
+             "lines": [L("chad", "[smooth] Hier, Herr Berger. Nur unterschreiben. Kleingedrucktes gibt es nicht. Ehrenwort!", "MAKLER: HIER, HERR BERGER. NUR UNTERSCHREIBEN. *KLEINGEDRUCKTES?* GIBT ES NICHT!"),
+                       L("max", "[nervous] Ich hasse Entscheidungen. Schon wieder.", "ICH HASSE *ENTSCHEIDUNGEN.* SCHON *WIEDER.*")]},
+            {"still": "t7_09_ab", "konto": 140110.0, "tage": 26, "what": "A/B-Karte.",
+             "sfx": [(0.0, "Whoosh, Trommelwirbel kurz")],
+             "lines": [L("max", "[nervous] Ihr entscheidet. A: Ich unterschreibe sofort. B: Anwalt Goat prüft den Vertrag zuerst.", "*A:* ICH *UNTERSCHREIBE* SOFORT. *B:* ANWALT *GOAT PRÜFT* DEN VERTRAG ZUERST."),
+                       L("max", "Stimmt in der Umfrage ab. Teilen bringt fünf Euro, ein Follower zehn!", "STIMMT IN DER *UMFRAGE* AB. TEILEN = *5 €.* FOLLOWER = *10 €!*")]},
+        ],
+        "musik": "Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 150 Sekunden",
+        "caption": "Tag 7: Max zieht um! 🏠 Der Makler hat einen Schnurrbart aus Klebeband… und eine verdächtig bekannte Stimme 🤨\n♥ 1 Like = 1 € · ✎ 1 Kommentar = 2 € · ➤ 1 Teilen = 5 € · ★ 1 Follower = 10 €\nStimm ab: A oder B? (Kein echtes Geld, reine Comic-Story)\n#streameroderobdachlos #twitch #streamer #storytime #comic #fyp #viral #duentscheidest",
+        "pinned": "A oder B? 👇 A = Vertrag sofort unterschreiben · B = Goat prüft den Vertrag zuerst. Teilen = 5 €, Follower = 10 €! Dein Spenden-Kommentar kann in der nächsten Folge landen.",
+    }
+
+
 def get(tag):
-    return {1: tag1, 2: tag2, 3: tag3, 4: tag4, 5: tag5, 6: tag6}[tag]()
+    return {1: tag1, 2: tag2, 3: tag3, 4: tag4, 5: tag5, 6: tag6, 7: tag7}[tag]()
