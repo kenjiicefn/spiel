@@ -1,0 +1,580 @@
+{
+ "1": {
+  "file": "prep/max_01.mp3",
+  "who": "max",
+  "dur": 4.123,
+  "speech": [
+   0.077,
+   4.123
+  ],
+  "asr": [
+   "Tag 7",
+   "Ihr habt entschieden.",
+   "Ich ziehe in eine eigene Wohnung!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.873,
+    "Tag 7"
+   ],
+   [
+    1.092,
+    2.012,
+    "Ihr habt entschieden."
+   ],
+   [
+    2.231,
+    4.123,
+    "Ich ziehe in eine eigene Wohnung!"
+   ]
+  ]
+ },
+ "2": {
+  "file": "prep/max_02.mp3",
+  "who": "max",
+  "dur": 3.815,
+  "speech": [
+   0.077,
+   3.815
+  ],
+  "asr": [
+   "Aber erst die Abrechnung.",
+   "Diesmal ist sie ziemlich klein."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.642,
+    "Aber erst die Abrechnung."
+   ],
+   [
+    2.015,
+    3.815,
+    "Diesmal ist sie ziemlich klein."
+   ]
+  ]
+ },
+ "3": {
+  "file": "prep/max_03.mp3",
+  "who": "max",
+  "dur": 5.212,
+  "speech": [
+   0.077,
+   5.058
+  ],
+  "asr": [
+   "150 Likes",
+   "31 mal geteilt.",
+   "Neue Follower",
+   "Keiner"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.458,
+    "150 Likes"
+   ],
+   [
+    1.769,
+    3.181,
+    "31 mal geteilt."
+   ],
+   [
+    3.431,
+    4.288,
+    "Neue Follower"
+   ],
+   [
+    4.692,
+    5.058,
+    "Keiner"
+   ]
+  ]
+ },
+ "4": {
+  "file": "prep/max_04.mp3",
+  "who": "max",
+  "dur": 4.169,
+  "speech": [
+   0.077,
+   4.154
+  ],
+  "asr": [
+   "382 Euro",
+   "Der Algorithmus hat heute wohl frei."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.888,
+    "382 Euro"
+   ],
+   [
+    2.323,
+    4.154,
+    "Der Algorithmus hat heute wohl frei."
+   ]
+  ]
+ },
+ "5": {
+  "file": "prep/max_05.mp3",
+  "who": "max",
+  "dur": 3.385,
+  "speech": [
+   0.077,
+   3.385
+  ],
+  "asr": [
+   "Marco schreibt",
+   "Ich spende 750 Subs."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.965,
+    "Marco schreibt"
+   ],
+   [
+    1.185,
+    3.385,
+    "Ich spende 750 Subs."
+   ]
+  ]
+ },
+ "6": {
+  "file": "prep/max_06.mp3",
+  "who": "max",
+  "dur": 5.954,
+  "speech": [
+   0.077,
+   5.938
+  ],
+  "asr": [
+   "2250 Euro!",
+   "Danke Marco!",
+   "Das Konto?",
+   "140.000!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.196,
+    "2250 Euro!"
+   ],
+   [
+    2.415,
+    3.304,
+    "Danke Marco!"
+   ],
+   [
+    3.523,
+    4.227,
+    "Das Konto?"
+   ],
+   [
+    4.446,
+    5.938,
+    "140.000!"
+   ]
+  ]
+ },
+ "7": {
+  "file": "prep/chad_07.mp3",
+  "who": "chad",
+  "dur": 4.935,
+  "speech": [
+   0.077,
+   4.781
+  ],
+  "asr": [
+   "Herberga!",
+   "Schuster, Immobilien",
+   "Ich habe die perfekte Wohnung für Sie."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.781,
+    "Herberga!"
+   ],
+   [
+    1.062,
+    2.35,
+    "Schuster, Immobilien"
+   ],
+   [
+    2.723,
+    4.781,
+    "Ich habe die perfekte Wohnung für Sie."
+   ]
+  ]
+ },
+ "8": {
+  "file": "prep/max_08.mp3",
+  "who": "max",
+  "dur": 2.319,
+  "speech": [
+   0.077,
+   2.165
+  ],
+  "asr": [
+   "Die Stimme kenne ich doch irgendwo her."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.165,
+    "Die Stimme kenne ich doch irgendwo her."
+   ]
+  ]
+ },
+ "9": {
+  "file": "prep/pixel_09.mp3",
+  "who": "pixel",
+  "dur": 2.965,
+  "speech": [
+   0.077,
+   2.812
+  ],
+  "asr": [
+   "Max, der Schnurrbart ist aus Klebeband!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.812,
+    "Max, der Schnurrbart ist aus Klebeband!"
+   ]
+  ]
+ },
+ "10": {
+  "file": "prep/chad_10.mp3",
+  "who": "chad",
+  "dur": 8.077,
+  "speech": [
+   0.077,
+   8.062
+  ],
+  "asr": [
+   "120 Quadratmeter",
+   "Dachterrasse - nur 3.000 Euro Miete.",
+   "Kaution",
+   "9000",
+   "\"Ba",
+   "Sofort!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.612,
+    "120 Quadratmeter"
+   ],
+   [
+    1.831,
+    4.442,
+    "Dachterrasse - nur 3.000 Euro Miete."
+   ],
+   [
+    4.785,
+    5.335,
+    "Kaution"
+   ],
+   [
+    5.646,
+    6.504,
+    "9000"
+   ],
+   [
+    6.723,
+    7.088,
+    "\"Ba"
+   ],
+   [
+    7.369,
+    8.062,
+    "Sofort!"
+   ]
+  ]
+ },
+ "11": {
+  "file": "prep/max_11.mp3",
+  "who": "max",
+  "dur": 3.365,
+  "speech": [
+   0.077,
+   3.212
+  ],
+  "asr": [
+   "Ein Studio, eine Terrasse und kein Kowalski!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    3.212,
+    "Ein Studio, eine Terrasse und kein Kowalski!"
+   ]
+  ]
+ },
+ "12": {
+  "file": "prep/kowalski_12.mp3",
+  "who": "kowalski",
+  "dur": 5.738,
+  "speech": [
+   0.077,
+   5.723
+  ],
+  "asr": [
+   "Habalger.",
+   "Sie ziehen wirklich aus?",
+   "Wer klubft jetzt an meine Tür?"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.088,
+    "Habalger."
+   ],
+   [
+    1.585,
+    3.119,
+    "Sie ziehen wirklich aus?"
+   ],
+   [
+    3.769,
+    5.723,
+    "Wer klubft jetzt an meine Tür?"
+   ]
+  ]
+ },
+ "13": {
+  "file": "prep/max_13.mp3",
+  "who": "max",
+  "dur": 3.488,
+  "speech": [
+   0.077,
+   3.335
+  ],
+  "asr": [
+   "Frau Kowalski!",
+   "Sie werden mich vermissen."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.796,
+    "Frau Kowalski!"
+   ],
+   [
+    2.108,
+    3.335,
+    "Sie werden mich vermissen."
+   ]
+  ]
+ },
+ "14": {
+  "file": "prep/kowalski_14.mp3",
+  "who": "kowalski",
+  "dur": 2.104,
+  "speech": [
+   0.046,
+   1.95
+  ],
+  "asr": [
+   "Nein!",
+   "Nur die Miete."
+  ],
+  "words_t": [
+   [
+    0.046,
+    0.596,
+    "Nein!"
+   ],
+   [
+    0.815,
+    1.95,
+    "Nur die Miete."
+   ]
+  ]
+ },
+ "15": {
+  "file": "prep/goat_15.mp3",
+  "who": "goat",
+  "dur": 4.308,
+  "speech": [
+   0.077,
+   4.308
+  ],
+  "asr": [
+   "Nax, unterschreiben Sie nichts ohne mich.",
+   "Der Markler ist merkwürdig."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.442,
+    "Nax, unterschreiben Sie nichts ohne mich."
+   ],
+   [
+    2.908,
+    4.308,
+    "Der Markler ist merkwürdig."
+   ]
+  ]
+ },
+ "16": {
+  "file": "prep/max_16.mp3",
+  "who": "max",
+  "dur": 1.95,
+  "speech": [
+   0.077,
+   1.796
+  ],
+  "asr": [
+   "Aber die Dachterrasse..."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.796,
+    "Aber die Dachterrasse..."
+   ]
+  ]
+ },
+ "17": {
+  "file": "prep/chad_17.mp3",
+  "who": "chad",
+  "dur": 4.908,
+  "speech": [
+   0.077,
+   4.892
+  ],
+  "asr": [
+   "Hier herberge.",
+   "Nur unterschreiben.",
+   "Kleingedrucktes gibt es nicht.",
+   "Ehrenwort."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.965,
+    "Hier herberge."
+   ],
+   [
+    1.308,
+    2.135,
+    "Nur unterschreiben."
+   ],
+   [
+    2.446,
+    3.827,
+    "Kleingedrucktes gibt es nicht."
+   ],
+   [
+    4.046,
+    4.892,
+    "Ehrenwort."
+   ]
+  ]
+ },
+ "18": {
+  "file": "prep/max_18.mp3",
+  "who": "max",
+  "dur": 2.904,
+  "speech": [
+   0.077,
+   2.75
+  ],
+  "asr": [
+   "Ich hasse Entscheidungen.",
+   "schon wieder."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.55,
+    "Ich hasse Entscheidungen."
+   ],
+   [
+    1.862,
+    2.75,
+    "schon wieder."
+   ]
+  ]
+ },
+ "19": {
+  "file": "prep/max_19.mp3",
+  "who": "max",
+  "dur": 6.646,
+  "speech": [
+   0.077,
+   6.646
+  ],
+  "asr": [
+   "Ihr entscheidet.",
+   "a",
+   "Ich unterschreibe sofort!",
+   "B",
+   "Anwalt Goat prüft den Vertrag zuerst."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.088,
+    "Ihr entscheidet."
+   ],
+   [
+    1.585,
+    1.95,
+    "a"
+   ],
+   [
+    2.231,
+    3.519,
+    "Ich unterschreibe sofort!"
+   ],
+   [
+    3.831,
+    4.165,
+    "B"
+   ],
+   [
+    4.446,
+    6.646,
+    "Anwalt Goat prüft den Vertrag zuerst."
+   ]
+  ]
+ },
+ "20": {
+  "file": "prep/max_20.mp3",
+  "who": "max",
+  "dur": 4.369,
+  "speech": [
+   0.077,
+   4.369
+  ],
+  "asr": [
+   "Stimmt in der Umfrage ab",
+   "Teilen bringt 5 Euro.",
+   "Ein Follower 10"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.242,
+    "Stimmt in der Umfrage ab"
+   ],
+   [
+    1.615,
+    2.965,
+    "Teilen bringt 5 Euro."
+   ],
+   [
+    3.185,
+    4.369,
+    "Ein Follower 10"
+   ]
+  ]
+ }
+}
