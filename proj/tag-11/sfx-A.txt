@@ -1,0 +1,17 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.0  |  Schlüsselbund klimpert
+00:02.8  |  Schloss klickt
+00:05.4  |  Whoosh, Karte fährt ein
+00:14.9  |  Kassen-Klingeln
+00:22.5  |  Kassen-Klingeln
+00:25.8  |  Kassen-Klingeln
+00:32.3  |  Jingle, triumphal
+00:34.3  |  Umzugskartons knarren
+00:38.2  |  Messenger
+00:44.8  |  Türklingel
+00:51.0  |  Orchester-Hit
+00:53.0  |  Game-Show-Fanfare, kurz
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Comedy-Underscore, Lo-Fi-Beat, Pizzicato-Streicher, leicht nervös, 100 BPM, Loop, ohne Gesang

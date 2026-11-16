@@ -242,6 +242,21 @@ def card_sticker(o):
     return cached(("stk", id(o)), mk)
 
 
+def card_key(o):
+    def mk():
+        c = Cv(360, 420)
+        c.ell(180, 90, 70, 70, None, ow=12, oc=(190, 190, 205, 255)); c.ell(180, 90, 70, 70, None, ow=3)
+        for i, (dx, col) in enumerate(((-60, GOLD), (0, (220, 220, 235)), (60, GOLD))):
+            x = 180 + dx
+            c.line([(x, 150), (x, 300)], 34, OUT)
+            c.line([(x, 150), (x, 300)], 20, col + (255,) if len(col) == 3 else col)
+            c.rect(x - 10, 300, x + 30, 330, col + (255,), ow=5)
+        c.rect(110, 330, 250, 400, (255, 255, 255, 255), r=10, ow=6)
+        c.text((180, 366), "NEU", 40, (200, 40, 90, 255))
+        return c.out().rotate(-12, resample=Image.BICUBIC, expand=True)
+    return cached(("key",), mk)
+
+
 def card_goal(o, blink):
     """Follower-Ziel: Fortschrittsbalken bis zur Live-Freischaltung."""
     cur, goal = o["cur"], o["goal"]
@@ -655,6 +670,13 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
             pasteo(base, im, 540, 335 + im.height * 0.72 / 2, pop * 0.72, fade)
     elif k == "sticker":
         pasteo(base, card_sticker(o), 540, o.get("y", 480), pop, fade)
+    elif k == "key":
+        pasteo(base, card_key(o), o.get("x", 840), o.get("y", 560) + 8 * math.sin(lt * 3), pop, fade)
+    elif k == "figure":
+        import arrest
+        im = arrest.person(o["who"], o.get("arms", "hip"), o.get("face", "smile"), scale=o.get("scale", 1.0), flip=o.get("flip", False))
+        slide = (1 - ease_back(min(1, el / 0.5))) * 160
+        base.paste(im, (int(o.get("x", 800) - im.width / 2 + slide), int(o.get("feet", 1100) - im.height * 0.94)), im)
     elif k == "konto_pop":
         txt = o["text"]
         col = GREEN if txt.startswith("+") else RED

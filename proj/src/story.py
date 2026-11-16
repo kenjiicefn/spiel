@@ -1696,6 +1696,105 @@ def tag10(variant="A"):
     }
 
 
+def tag11(variant="A"):
+    """Tag 11 (neuer Abschnitt: Neues Zuhause und neue Nachbarn): Abstimmung Tag 10 = A (ohne Prozentzahl), Cold Open vor der Wohnungstuer,
+    Rueckblick (rt-Clips Tag 10), Abrechnung (nur Tag-10-Video), Wohnungskauf 140.000, Einzug, Stinger Brandt als Nachbar, Endkarte Folge 12."""
+    from numwords import num_de
+    d0 = lambda v: f"{v:,}".replace(",", ".")
+    LIKES, FOLL_NEW, SHARES, VIEWS = 185, 455, 66, 2996
+    B1 = LIKES + FOLL_NEW * 5 + SHARES * 2 + VIEWS * 2   # 8.584
+    K0 = 332773.47
+    K1 = round(K0 + B1, 2)                               # 341.357,47
+    PREIS = 140000
+    K2 = round(K1 - PREIS, 2)                            # 201.357,47
+    assert B1 == 8584 and K1 == 341357.47 and K2 == 201357.47
+    RT10 = (10, "A", "tag-10/audio/timing-A.json")
+    ch_end = dict(kind="choice", t=0.0, q="WAS MACHT MAX?", qw=17, next=12, share=True, footer="short",
+                  a=("Nachbarn einladen", ["EINWEIHUNGSFEST", "NEUE FREUNDE?"]),
+                  b=("Erst renovieren", ["MÖBEL KAUFEN", "ERST MAL RUHE"]))
+    shots = [
+        {"id": "t12h", "bg": "treppenhaus", "hud": {"konto": K0, "rw": 5},
+         "char": dict(pose="hold", face="joy", y=1230, scale=0.55),
+         "ov": [dict(kind="key", t=0.2, x=860, y=560),
+                dict(kind="sticker", t="l0#0", y=440, col="y", label="NEUE TÜR", val="HAUS", snd="alert")],
+         "sfx": [(0.0, "Schlüsselbund klimpert"), ("l1", "Schloss klickt")],
+         "lines": [
+             L("max", "[whispers] Mama, nicht gucken. Ich schließe auf.", "MAMA, NICHT GUCKEN. ICH *SCHLIESSE* AUF."),
+             L("mama", "[warm] Mach schon, Junge. Mir wird kalt.", "MAMA: MACH SCHON, JUNGE. MIR WIRD *KALT.*"),
+         ]},
+        {"id": "t12r", "bg": "dark", "hud": {"konto": K0, "rw": 5}, "char": None, "hold": 0.3,
+         "clips": [dict(rt=RT10, ss=68.0, dur=2.6), dict(rt=RT10, ss=80.0, dur=2.6), dict(rt=RT10, ss=92.0, dur=2.6)],
+         "sfx": [(0.0, "Whoosh, Karte fährt ein")],
+         "lines": [L("max", "[fast] Bisher: Harry und Voss sind festgenommen, und ich habe fünfzigtausend Euro Belohnung. Ihr habt entschieden: Wir kaufen eine Wohnung.",
+                     "BISHER: *HARRY* UND *VOSS* SIND FESTGENOMMEN, UND ICH HABE *50.000 €* BELOHNUNG. IHR HABT ENTSCHIEDEN: WIR KAUFEN EINE *WOHNUNG.*")]},
+        {"id": "t12a", "bg": "dark", "hud": {"konto": K0, "rw": 5},
+         "hud_events": [("l3#4", {"konto": K1})],
+         "char": dict(pose="armsup", face="joy", y=1230, scale=0.55),
+         "ov": [dict(kind="sticker", t=0.0, until="l1#0", y=440, col="g", label="OPTION", val="A GEWINNT", snd="kaching"),
+                dict(kind="math", t="l1#0", at=["l1#0", "l1#2", "l2#0", "l2#2", "l3#0"],
+                     rows=[(f"{d0(LIKES)} LIKES × 1 €", "w"), (f"{d0(FOLL_NEW)} FOLLOWER × 5 €", "w"), (f"{d0(SHARES)} SHARES × 2 €", "w"),
+                           (f"{d0(VIEWS)} AUFRUFE × 2 €", "w"), (f"= +{d0(B1)} €", "g")]),
+                dict(kind="konto_pop", t="l3#4", text=f"+{d0(B1)} €")],
+         "sfx": [("l1#0", "Kassen-Klingeln"), ("l3#4", "Kassen-Klingeln")],
+         "lines": [
+             L("max", "[excited] A hat gewonnen!", "*A* HAT GEWONNEN!"),
+             L("max", f"{num_de(LIKES)} Likes, {num_de(FOLL_NEW)} neue Follower, {num_de(SHARES)} Shares.",
+               f"*{d0(LIKES)} LIKES,* *{d0(FOLL_NEW)} NEUE FOLLOWER,* *{d0(SHARES)} SHARES.*"),
+             L("max", f"Dazu {num_de(VIEWS)} Aufrufe, zwei Euro das Stück.", f"DAZU *{d0(VIEWS)} AUFRUFE,* 2 € DAS STÜCK."),
+             L("max", f"[excited] Zusammen {num_de(B1)} Euro. Das Konto: über {num_de(341000)} Euro!",
+               f"ZUSAMMEN *{d0(B1)} €.* DAS KONTO: ÜBER *341.000 €!*"),
+         ]},
+        {"id": "t12k", "bg": "treppenhaus", "hud": {"konto": K1, "rw": 5},
+         "hud_events": [("l0#4", {"konto": K2}), ("l2#0", {"rw": 0})],
+         "char": dict(pose="armsup", face="joy", y=1230, scale=0.55),
+         "ov": [dict(kind="math", t="l0#0", at=["l0#0", "l0#4", "l0#6"],
+                     rows=[(f"KONTO {d0(int(K1))} €", "w"), (f"WOHNUNG − {d0(PREIS)} €", "r"), (f"= {d0(int(K2))} €", "g")]),
+                dict(kind="konto_pop", t="l0#4", text=f"−{d0(PREIS)} €"),
+                dict(kind="sticker", t="l2#0", y=880, col="g", label="RAUSWURF", val="0 %", snd="kaching")],
+         "sfx": [("l0#4", "Kassen-Klingeln"), ("l2#0", "Jingle, triumphal")],
+         "lines": [
+             L("max", f"Also kaufe ich sie: {num_de(PREIS)} Euro, Spielgeld. Das Konto: noch über {num_de(201000)} Euro.",
+               f"ALSO KAUFE ICH SIE: *{d0(PREIS)} €,* SPIELGELD. DAS KONTO: NOCH ÜBER *201.000 €.*"),
+             L("mama", "[softly] Ein eigenes Zuhause. Danke, mein Junge.", "MAMA: EIN EIGENES *ZUHAUSE.* DANKE, MEIN JUNGE."),
+             L("max", "[laughs] Rauswurf-Risiko: null Prozent!", "*RAUSWURF-RISIKO:* NULL PROZENT!"),
+         ]},
+        {"id": "t12e", "bg": "wohnung", "hud": {"konto": K2, "rw": 0},
+         "char": dict(pose="shrug", face="smug", y=1230, scale=0.55),
+         "ov": [dict(kind="note", t="l1#0", until="l2#0", text=["RUHEZEIT", "AB 22 UHR!", "– Nachbar"])],
+         "sfx": [(0.0, "Umzugskartons knarren"), ("l1#0", "Messenger")],
+         "lines": [
+             L("max", "[sighs] Erster Abend. Zwei Matratzen und ein Karton als Tisch.", "ERSTER ABEND. ZWEI *MATRATZEN* UND EIN *KARTON* ALS TISCH."),
+             L("max", "Und an der Tür hängt schon ein Zettel von den Nachbarn.", "UND AN DER TÜR HÄNGT SCHON EIN *ZETTEL* VON DEN *NACHBARN.*"),
+             L("mama", "[warm] Egal. Hauptsache, es ist unseres.", "MAMA: EGAL. HAUPTSACHE, ES IST *UNSERES.*"),
+         ]},
+        {"id": "t12s", "bg": "treppenhaus", "hud": {"konto": K2, "rw": 0},
+         "char": dict(pose="idle", face="shock", y=1230, x=300, scale=0.55),
+         "ov": [dict(kind="figure", t="l1#0", who="brandt", arms="fold", face="smile", x=830, feet=1380, scale=0.95, flip=True),
+                dict(kind="sticker", t="l2#0", y=440, col="r", label="NEUER NACHBAR", val="BRANDT", snd="alert")],
+         "sfx": [(0.0, "Türklingel"), ("l2#0", "Orchester-Hit")],
+         "lines": [
+             L("max", "[whispers] Da hat jemand geklingelt.", "DA HAT JEMAND *GEKLINGELT.*"),
+             L("beamter", "Guten Abend, Max. Ich bin Brandt. Ihr neuer Nachbar, gegenüber.", "BRANDT: GUTEN ABEND, MAX. ICH BIN *BRANDT.* IHR NEUER *NACHBAR,* GEGENÜBER."),
+             L("max", "[shouting] Sie?!", "*SIE?!*"),
+         ]},
+        {"id": "t12f", "bg": "dark", "hud": {"konto": K2, "rw": 0}, "hold": 0.6, "char": None, "ov": [ch_end],
+         "sfx": [(0.0, "Game-Show-Fanfare, kurz")],
+         "lines": [
+             L("max", "[excited] Folge zwölf! A: Nachbarn zum Einweihungsfest einladen. B: Erst renovieren und Möbel kaufen.",
+               "FOLGE *12!* *A:* NACHBARN ZUM *EINWEIHUNGSFEST* EINLADEN. *B:* ERST *RENOVIEREN* UND MÖBEL KAUFEN."),
+             L("max", "Schreib A oder B. Ein Like ein Euro, ein Follower fünf, ein Share zwei, ein Aufruf zwei. Also los, Daumen hoch, teilen und folgen!",
+               "SCHREIB *A* ODER *B.* *1 LIKE = 1 €,* *1 FOLLOWER = 5 €,* *1 SHARE = 2 €,* *1 AUFRUF = 2 €.* ALSO LOS, DAUMEN HOCH, TEILEN UND FOLGEN!"),
+         ]},
+    ]
+    return {
+        "tag": 11, "title": "Neues Zuhause", "variant": variant, "gap": 0.10, "lead": 0.15,
+        "hud0": {"konto": K0, "rw": 5}, "shots": shots,
+        "caption": "Tag 11: Ihr habt entschieden, Max und Mama kaufen eine Wohnung (Spielgeld, Comic). Der erste Abend im neuen Zuhause, und wer steht plötzlich im Treppenhaus? Einweihungsfest mit den Nachbarn oder erst renovieren? 👇 A oder B",
+        "tags": "#storytime #comic #deutsch #duentscheidest #millionär #obdachlos #neuezuhause #nachbarn #fyp",
+        "pinned": "A = Nachbarn zum Einweihungsfest einladen  |  B = Erst renovieren und Möbel kaufen — schreib A oder B!  |  1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €, 1 Aufruf = 2 €",
+    }
+
+
 # ----------------------------------------------------------------- "START HIER" (Tag 0, Variante S)
 def tag0(variant="S"):
     """Einsteiger-Video: Hook, Regeln, Rueckblick Tag 1-7 (Teaser-Niveau, keine Spoiler, keine aktuellen Zahlen), Rollen, Aufruf."""
@@ -1796,7 +1895,7 @@ def tag0(variant="S"):
 
 
 def get(tag, variant="A"):
-    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
+    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 11: lambda: tag11(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
 
 
 JOBS = [(1, "A"), (2, "A"), (2, "B"), (3, "A"), (3, "B"), (4, "B"), (0, "S")]

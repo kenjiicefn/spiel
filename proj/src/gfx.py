@@ -424,7 +424,63 @@ def bg_garage():
     return c.out().convert("RGB")
 
 
-BGS = {"garage": bg_garage, "chaos": bg_chaos, "auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
+def bg_treppenhaus():
+    """Treppenhaus mit zwei Wohnungstueren (links neue Wohnung, rechts Nachbar), Gelaender, Fliesenboden."""
+    c = Cv(W, H)
+    c.rect(0, 0, W, H, (92, 112, 124, 255))
+    vgrad(c, 0, 1100, (84, 104, 118), (118, 138, 150))
+    c.rect(0, 0, W, 330, (70, 86, 100, 255))
+    c.rect(0, 1040, W, 1100, (60, 74, 88, 255))                       # Sockel
+    c.line([(380, 330), (380, 332)], 1, OUT)
+    c.rect(300, 340, 780, 380, (255, 244, 200, 255), r=14, ow=7)      # Deckenlampe
+    for (x0, num, col) in ((120, "3", (150, 98, 60)), (640, "4", (110, 82, 66))):
+        c.rect(x0 - 20, 400, x0 + 320, 1100, (60, 70, 86, 255), ow=8)  # Zarge
+        c.rect(x0, 420, x0 + 280, 1100, col + (255,), ow=8)
+        c.rect(x0 + 30, 460, x0 + 250, 700, tuple(max(0, v - 18) for v in col) + (255,), r=10, ow=6)
+        c.rect(x0 + 30, 740, x0 + 250, 1040, tuple(max(0, v - 18) for v in col) + (255,), r=10, ow=6)
+        c.ell(x0 + 140, 430, 14, 14, (230, 230, 240, 255), ow=5)       # Spion
+        c.ell(x0 + 238, 790, 20, 20, GOLD, ow=6)                        # Klinke
+        c.rect(x0 + 90, 340, x0 + 190, 390, (240, 240, 245, 255), r=8, ow=6)
+        c.text((x0 + 140, 366), num, 40, OUT, f="blk")
+        c.rect(x0 + 10, 1080, x0 + 270, 1110, (140, 60, 70, 255), r=8, ow=6)   # Fussmatte
+    c.rect(0, 1100, W, H, (150, 144, 138, 255))                         # Fliesen
+    for x in range(0, W, 120):
+        c.rect(x, 1100, x + 4, H, (120, 114, 110, 255))
+    for y in range(1100, H, 120):
+        c.rect(0, y, W, y + 4, (120, 114, 110, 255))
+    c.rect(0, 1090, W, 1112, OUT)
+    return c.out().convert("RGB")
+
+
+def bg_wohnung():
+    """Leeres Wohnzimmer am ersten Abend: Fenster mit Nachthimmel, kahle Gluehbirne, Umzugskartons, Matratze."""
+    c = Cv(W, H)
+    c.rect(0, 0, W, H, (214, 196, 168, 255))
+    vgrad(c, 0, 1100, (206, 186, 156), (226, 210, 184))
+    c.rect(0, 0, W, 330, (190, 170, 140, 255))
+    c.rect(560, 420, 960, 900, (24, 24, 70, 255), ow=12)                # Fenster
+    c.rect(570, 430, 950, 890, (36, 40, 110, 255))
+    for (x, y) in ((620, 480), (700, 560), (840, 500), (900, 620), (760, 700)):
+        c.ell(x, y, 5, 5, WHITE)
+    c.ell(870, 540, 36, 36, (255, 240, 170, 255))
+    c.line([(760, 420), (760, 900)], 12, OUT); c.line([(560, 660), (960, 660)], 12, OUT)
+    c.line([(300, 330), (300, 520)], 6, OUT)
+    c.ell(300, 540, 30, 34, (255, 236, 150, 255), ow=7)                 # nackte Birne
+    c.rect(0, 1080, W, H, (176, 128, 84, 255))                          # Dielenboden
+    for y in range(1080, H, 90):
+        c.rect(0, y, W, y + 5, (140, 98, 62, 255))
+    c.rect(0, 1070, W, 1092, OUT)
+    # Umzugskartons
+    for (x, y, w, h, lab) in ((40, 880, 300, 200, "KÜCHE"), (90, 700, 230, 180, "BÜCHER"), (360, 960, 220, 120, "MAX")):
+        c.rect(x, y, x + w, y + h, (222, 176, 112, 255), ow=9)
+        c.rect(x + w // 2 - 20, y, x + w // 2 + 20, y + h, (206, 158, 96, 255))
+        c.text((x + w // 2 + 40, y + h // 2 + 10), lab, 34, (110, 70, 40, 255), f="blk")
+    c.rect(700, 1010, 1060, 1076, (240, 236, 226, 255), r=14, ow=8)     # Matratze am Boden
+    c.rect(720, 1020, 860, 1050, (200, 220, 255, 255), r=10, ow=5)
+    return c.out().convert("RGB")
+
+
+BGS = {"treppenhaus": bg_treppenhaus, "wohnung": bg_wohnung, "garage": bg_garage, "chaos": bg_chaos, "auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
 _bgc = {}
 _fgc = {}
 
