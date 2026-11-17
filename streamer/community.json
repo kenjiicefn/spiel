@@ -420,8 +420,32 @@
         }
       ],
       "stand": "2026-11-16 per Apify"
+    },
+    "7": {
+      "url": null,
+      "aufrufe": 1630,
+      "likes": 195,
+      "kommentare": 50,
+      "teilen": 98,
+      "follower_neu": 34,
+      "abrechnung": {
+        "likes": 195,
+        "kommentare": 100,
+        "teilen": 490,
+        "follower": 340,
+        "summe": 1125,
+        "nachzuegler_summe": 0,
+        "summe_inkl_nachzuegler": 1125
+      },
+      "abstimmung": {
+        "ergebnis": "B (Goat prüft den Vertrag)",
+        "quelle": "vom Nutzer, ohne Zahlen"
+      },
+      "spende_top": null,
+      "stand": "2026-11-17 per Screenshot (Apify-Limit erreicht, Nachzügler nicht berechnet)"
     }
   },
   "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
-  "followers_total": 6499
+  "followers_total": 6499,
+  "apify_hinweis": "Monatslimit 5 USD erreicht (Reset 10.12.). Zahlen bis dahin per Screenshot/Hand."
 }

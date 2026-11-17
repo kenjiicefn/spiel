@@ -436,5 +436,51 @@ def tag7():
     }
 
 
+def tag8():
+    """ENTWURF Tag 8 'Seite 14' (Abstimmung Tag 7: B Goat prueft den Vertrag). Zahlen: community.json Tag 7."""
+    return {
+        "tag": 8, "title": "Seite 14",
+        "hook": "Ihr habt entschieden: Goat prüft den Vertrag.",
+        "shots": [
+            {"still": "t8_01_umfrage", "konto": 140110.0, "tage": 25, "what": "Umfrage-Karte: B Goat prüft den Vertrag GEWONNEN (ohne Prozent).",
+             "sfx": [(0.0, "Whoosh, kurzer Fanfaren-Stinger")],
+             "lines": [L("max", "[excited] Tag acht! Ihr habt entschieden: Anwalt Goat prüft den Vertrag!", "TAG 8! IHR HABT ENTSCHIEDEN: *GOAT PRÜFT* DEN VERTRAG!"),
+                       L("max", "[nervous] Aber erst die Abrechnung.", "ABER ERST DIE *ABRECHNUNG.*")]},
+            {"still": "t8_02_abrechnung", "konto": 141235.0, "tage": 25, "what": "Abrechnungskarte: 195 Likes, 50 Kommentare, 98 Teilen, 34 Follower = +1.125 €.",
+             "sfx": [(0.0, "Whoosh"), ("l0", "Kassen-Cha-Ching nacheinander")],
+             "lines": [L("max", "Hundertfünfundneunzig Likes. Achtundneunzig Mal geteilt. Vierunddreißig neue Follower.", "*195* LIKES. *98* MAL GETEILT. *34* NEUE FOLLOWER."),
+                       L("max", "[excited] Tausendeinhundertfünfundzwanzig Euro! Das Konto: einhunderteinundvierzigtausend!", "*+1.125 €!* KONTO: *141.235 €!*")]},
+            {"still": "t8_03_pruefung", "konto": 141235.0, "tage": 25, "what": "Vertragsprüfung: Goat liest Seite 14 vor.",
+             "sfx": [(0.0, "Papier-Klatsch"), ("l1", "Spannungston"), ("l2", "Orchester-Stich")],
+             "lines": [L("goat", "[calm] Seite vierzehn, Absatz neun. Der Mieter tritt neunzig Prozent aller Einnahmen an den Vermieter ab.", "GOAT: *SEITE 14,* ABSATZ 9. DER MIETER TRITT *90 %* ALLER EINNAHMEN AN DEN VERMIETER AB."),
+                       L("max", "[shocked] Neunzig Prozent?!", "*90 PROZENT?!*")]},
+            {"still": "t8_04_enttarnung", "konto": 141235.0, "tage": 25, "what": "Goat: Die Firma gehört Chad Schuster. Pixel jubelt. Der Makler verliert den Schnurrbart.",
+             "sfx": [(0.0, "Spannungston"), ("l1", "Pop"), ("l2", "Orchester-Stich")],
+             "lines": [L("goat", "[calm] Und die Firma gehört einem Herrn Chad Schuster. Der Makler steht übrigens hinter Ihnen.", "GOAT: UND DIE FIRMA GEHÖRT *CHAD SCHUSTER.* DER MAKLER STEHT ÜBRIGENS *HINTER IHNEN.*"),
+                       L("pixel", "[excited] Ich wusste es! Der Schnurrbart ist ab!", "PIXEL: ICH WUSSTE ES! DER *SCHNURRBART* IST AB!"),
+                       L("chad", "[nervous] Das ist... ein Missverständnis! Ich war nur... zufällig hier!", "CHAD: DAS IST ÄH... EIN *MISSVERSTÄNDNIS!* ICH WAR NUR *ZUFÄLLIG* HIER!")]},
+            {"still": "t8_05_flucht", "konto": 141235.0, "tage": 25, "what": "Chad flieht und droht erneut.",
+             "sfx": [(0.0, "Tuer knallt"), ("l1", "Spannungston")],
+             "lines": [L("chad", "[angry] Ihr habt gewonnen, aber ich bleibe dran! Ich habe noch einen Plan!", "CHAD: IHR HABT GEWONNEN, ABER ICH *BLEIBE DRAN!* ICH HABE NOCH *EINEN PLAN!*"),
+                       L("max", "[laughs] Der Mann hat mehr Pläne als Verkleidungen.", "DER MANN HAT *MEHR PLÄNE* ALS *VERKLEIDUNGEN.*")]},
+            {"still": "t8_06_kowalski", "konto": 141235.0, "tage": 25, "what": "Kowalski ist erleichtert: Max bleibt vorerst.",
+             "sfx": [(0.0, "Klopfen an der Tür"), ("l1", "Erleichtertes Seufzen")],
+             "lines": [L("kowalski", "[soft] Herr Berger. Sie bleiben also vorerst. Gut. Das Klopfen hätte mir gefehlt.", "KOWALSKI: HERR BERGER. SIE *BLEIBEN* ALSO VORERST. GUT. DAS *KLOPFEN* HÄTTE MIR GEFEHLT."),
+                       L("max", "[laughs] Ich habe es doch gewusst!", "ICH HABE ES DOCH *GEWUSST!*")]},
+            {"still": "t8_07_goat", "konto": 141235.0, "tage": 25, "what": "Goat hat zwei ehrliche Wohnungsangebote.",
+             "sfx": [(0.0, "Messenger-Ping"), ("l1", "Spannungston")],
+             "lines": [L("goat", "[calm] Max, ich habe zwei ehrliche Angebote. Ein Altbau mit Balkon, günstig. Oder ein Penthouse, sehr teuer.", "GOAT: MAX, ICH HABE *ZWEI EHRLICHE ANGEBOTE.* EIN *ALTBAU* MIT BALKON. ODER EIN *PENTHOUSE,* SEHR TEUER."),
+                       L("pixel", "[excited] Das Penthouse hat einen Pool auf dem Dach!", "PIXEL: DAS PENTHOUSE HAT EINEN *POOL* AUF DEM DACH!")]},
+            {"still": "t8_08_ab", "konto": 141235.0, "tage": 25, "what": "A/B-Karte.",
+             "sfx": [(0.0, "Whoosh, Trommelwirbel kurz")],
+             "lines": [L("max", "[nervous] Ihr entscheidet. A: Der günstige Altbau mit Balkon. B: Das teure Penthouse mit Pool.", "*A:* DER GÜNSTIGE *ALTBAU* MIT BALKON. *B:* DAS TEURE *PENTHOUSE* MIT POOL."),
+                       L("max", "Stimmt in der Umfrage ab. Teilen bringt fünf Euro, ein Follower zehn!", "STIMMT IN DER *UMFRAGE* AB. TEILEN = *5 €.* FOLLOWER = *10 €!*")]},
+        ],
+        "musik": "Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 150 Sekunden",
+        "caption": "Tag 8: Seite 14 im Vertrag verrät alles 😱 Der Makler ist Chad! Und Max sucht weiter eine Wohnung 🏠\n♥ 1 Like = 1 € · ✎ 1 Kommentar = 2 € · ➤ 1 Teilen = 5 € · ★ 1 Follower = 10 €\nStimm ab: A oder B? (Kein echtes Geld, reine Comic-Story)\n#streameroderobdachlos #twitch #streamer #storytime #comic #fyp #viral #duentscheidest",
+        "pinned": "A oder B? 👇 A = Günstiger Altbau mit Balkon · B = Teures Penthouse mit Pool. Teilen = 5 €, Follower = 10 €! Dein Spenden-Kommentar kann in der nächsten Folge landen.",
+    }
+
+
 def get(tag):
-    return {1: tag1, 2: tag2, 3: tag3, 4: tag4, 5: tag5, 6: tag6, 7: tag7}[tag]()
+    return {1: tag1, 2: tag2, 3: tag3, 4: tag4, 5: tag5, 6: tag6, 7: tag7, 8: tag8}[tag]()
