@@ -1,0 +1,475 @@
+{
+ "1": {
+  "file": "prep/max_01.mp3",
+  "who": "max",
+  "dur": 4.135,
+  "speech": [
+   0.077,
+   3.981
+  ],
+  "asr": [
+   "Tag 8!",
+   "Ihr habt entschieden.",
+   "Anwalt Goat prüft den Vertrag"
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.781,
+    "Tag 8!"
+   ],
+   [
+    1.0,
+    1.888,
+    "Ihr habt entschieden."
+   ],
+   [
+    2.169,
+    3.981,
+    "Anwalt Goat prüft den Vertrag"
+   ]
+  ]
+ },
+ "2": {
+  "file": "prep/max_02.mp3",
+  "who": "max",
+  "dur": 2.165,
+  "speech": [
+   0.077,
+   2.012
+  ],
+  "asr": [
+   "Aber erst die Abrechnung."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.012,
+    "Aber erst die Abrechnung."
+   ]
+  ]
+ },
+ "3": {
+  "file": "prep/max_03.mp3",
+  "who": "max",
+  "dur": 5.308,
+  "speech": [
+   0.077,
+   5.292
+  ],
+  "asr": [
+   "195 Likes",
+   "98 Mal geteilt.",
+   "34 neue Follower."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.642,
+    "195 Likes"
+   ],
+   [
+    1.923,
+    3.304,
+    "98 Mal geteilt."
+   ],
+   [
+    3.554,
+    5.292,
+    "34 neue Follower."
+   ]
+  ]
+ },
+ "4": {
+  "file": "prep/max_04.mp3",
+  "who": "max",
+  "dur": 5.4,
+  "speech": [
+   0.077,
+   5.385
+  ],
+  "asr": [
+   "1125 Euro!",
+   "Das Konto?",
+   "141.000!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.288,
+    "1125 Euro!"
+   ],
+   [
+    2.508,
+    3.212,
+    "Das Konto?"
+   ],
+   [
+    3.462,
+    5.385,
+    "141.000!"
+   ]
+  ]
+ },
+ "5": {
+  "file": "prep/goat_05.mp3",
+  "who": "goat",
+  "dur": 6.169,
+  "speech": [
+   0.077,
+   6.154
+  ],
+  "asr": [
+   "Seite 14 Absatz 9",
+   "Der Mieter tritt 90% aller Einnahmen an den Vermieter ab."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.981,
+    "Seite 14 Absatz 9"
+   ],
+   [
+    2.477,
+    6.154,
+    "Der Mieter tritt 90% aller Einnahmen an den Vermieter ab."
+   ]
+  ]
+ },
+ "6": {
+  "file": "prep/max_06.mp3",
+  "who": "max",
+  "dur": 1.446,
+  "speech": [
+   0.077,
+   1.446
+  ],
+  "asr": [
+   "90%?!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.446,
+    "90%?!"
+   ]
+  ]
+ },
+ "7": {
+  "file": "prep/goat_07.mp3",
+  "who": "goat",
+  "dur": 4.615,
+  "speech": [
+   0.077,
+   4.615
+  ],
+  "asr": [
+   "Und die Firma gehört einem Herrn \"Chet Shuster\".",
+   "Der Makler steht übrigens hinter Ihnen."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.442,
+    "Und die Firma gehört einem Herrn \"Chet Shuster\"."
+   ],
+   [
+    2.908,
+    4.615,
+    "Der Makler steht übrigens hinter Ihnen."
+   ]
+  ]
+ },
+ "8": {
+  "file": "prep/pixel_08.mp3",
+  "who": "pixel",
+  "dur": 2.504,
+  "speech": [
+   0.046,
+   2.35
+  ],
+  "asr": [
+   "Ich wusste es!",
+   "Der Schnobart ist ab!"
+  ],
+  "words_t": [
+   [
+    0.046,
+    1.027,
+    "Ich wusste es!"
+   ],
+   [
+    1.246,
+    2.35,
+    "Der Schnobart ist ab!"
+   ]
+  ]
+ },
+ "9": {
+  "file": "prep/chad_09.mp3",
+  "who": "chad",
+  "dur": 4.842,
+  "speech": [
+   0.077,
+   4.688
+  ],
+  "asr": [
+   "Das ist...",
+   "Ein Missverständnis.",
+   "Ich war nur zufällig hier."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.873,
+    "Das ist..."
+   ],
+   [
+    1.215,
+    2.381,
+    "Ein Missverständnis."
+   ],
+   [
+    2.754,
+    4.688,
+    "Ich war nur zufällig hier."
+   ]
+  ]
+ },
+ "10": {
+  "file": "prep/chad_10.mp3",
+  "who": "chad",
+  "dur": 3.888,
+  "speech": [
+   0.077,
+   3.735
+  ],
+  "asr": [
+   "Ihr habt gewonnen, aber ich bleibe dran!",
+   "Ich habe noch einen Plan."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.288,
+    "Ihr habt gewonnen, aber ich bleibe dran!"
+   ],
+   [
+    2.508,
+    3.735,
+    "Ich habe noch einen Plan."
+   ]
+  ]
+ },
+ "11": {
+  "file": "prep/max_11.mp3",
+  "who": "max",
+  "dur": 2.431,
+  "speech": [
+   0.077,
+   2.431
+  ],
+  "asr": [
+   "Der Mann hat mehr Pläne als Verkleidungen."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.431,
+    "Der Mann hat mehr Pläne als Verkleidungen."
+   ]
+  ]
+ },
+ "12": {
+  "file": "prep/kowalski_12.mp3",
+  "who": "kowalski",
+  "dur": 6.227,
+  "speech": [
+   0.077,
+   6.073
+  ],
+  "asr": [
+   "\"Apaga",
+   "Sie bleiben also vorerst.",
+   "Gut.",
+   "Das Klopfen hätte mir gefehlt."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.781,
+    "\"Apaga"
+   ],
+   [
+    1.338,
+    2.996,
+    "Sie bleiben also vorerst."
+   ],
+   [
+    3.431,
+    4.073,
+    "Gut."
+   ],
+   [
+    4.415,
+    6.073,
+    "Das Klopfen hätte mir gefehlt."
+   ]
+  ]
+ },
+ "13": {
+  "file": "prep/max_13.mp3",
+  "who": "max",
+  "dur": 2.319,
+  "speech": [
+   0.077,
+   2.165
+  ],
+  "asr": [
+   "Ich habe es doch gewusst!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.165,
+    "Ich habe es doch gewusst!"
+   ]
+  ]
+ },
+ "14": {
+  "file": "prep/goat_14.mp3",
+  "who": "goat",
+  "dur": 8.077,
+  "speech": [
+   0.077,
+   8.062
+  ],
+  "asr": [
+   "Max, ich habe zwei ehrliche Angebote.",
+   "Ein Altbau mit Balkonen",
+   "günstig.",
+   "oder ein Penthouse.",
+   "Sehr teuer."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.688,
+    "Max, ich habe zwei ehrliche Angebote."
+   ],
+   [
+    3.123,
+    4.412,
+    "Ein Altbau mit Balkonen"
+   ],
+   [
+    4.662,
+    5.242,
+    "günstig."
+   ],
+   [
+    5.677,
+    6.996,
+    "oder ein Penthouse."
+   ],
+   [
+    7.154,
+    8.062,
+    "Sehr teuer."
+   ]
+  ]
+ },
+ "15": {
+  "file": "prep/pixel_15.mp3",
+  "who": "pixel",
+  "dur": 2.319,
+  "speech": [
+   0.077,
+   2.165
+  ],
+  "asr": [
+   "Das Penthouse hat einen Pool auf dem Dach."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.165,
+    "Das Penthouse hat einen Pool auf dem Dach."
+   ]
+  ]
+ },
+ "16": {
+  "file": "prep/max_16.mp3",
+  "who": "max",
+  "dur": 6.719,
+  "speech": [
+   0.077,
+   6.565
+  ],
+  "asr": [
+   "ihr entscheidet.",
+   "a",
+   "Der günstige Altbau mit Balkon",
+   "B",
+   "Das teure Penthouse mit Pool"
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.996,
+    "ihr entscheidet."
+   ],
+   [
+    1.462,
+    1.827,
+    "a"
+   ],
+   [
+    2.138,
+    3.888,
+    "Der günstige Altbau mit Balkon"
+   ],
+   [
+    4.231,
+    4.596,
+    "B"
+   ],
+   [
+    4.846,
+    6.565,
+    "Das teure Penthouse mit Pool"
+   ]
+  ]
+ },
+ "17": {
+  "file": "prep/max_17.mp3",
+  "who": "max",
+  "dur": 4.473,
+  "speech": [
+   0.077,
+   4.319
+  ],
+  "asr": [
+   "Stimmt in der Umfrage ab",
+   "Teilen bringt fünf Euro.",
+   "Ein Follower, Thin."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.242,
+    "Stimmt in der Umfrage ab"
+   ],
+   [
+    1.492,
+    2.965,
+    "Teilen bringt fünf Euro."
+   ],
+   [
+    3.123,
+    4.319,
+    "Ein Follower, Thin."
+   ]
+  ]
+ }
+}
