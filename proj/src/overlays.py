@@ -59,6 +59,23 @@ def card_math(o, n):
     return cached(("math", id(o), n), mk)
 
 
+def card_tab(o, n):
+    """Preisliste: Zeilen (Label links 44 px, Wert rechts 58 px, Farbe), n Zeilen sichtbar; letzte Zeile = Summe."""
+    rows = o["rows"]
+    colmap = {"w": WHITE, "g": GREEN, "r": RED, "y": GOLD}
+
+    def mk():
+        h = 92 * n + 60
+        c = Cv(900, h)
+        c.rect(10, 10, 890, h - 10, (20, 14, 52, 245), r=36, ow=10, oc=GOLD)
+        for i, (lab, val, col) in enumerate(rows[:n]):
+            y = 62 + 46 + i * 92 - 20
+            c.text((50, y + 20), lab, 44, WHITE, anchor="lm", ow=5)
+            c.text((850, y + 20), val, 58, colmap[col], anchor="rm", ow=6)
+        return c.out()
+    return cached(("tab", id(o), n), mk)
+
+
 def card_chat(o, n):
     def mk():
         c = Cv(900, 800)
@@ -602,6 +619,9 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
         else:
             n = min(len(o["rows"]), 1 + int(el / 0.75))
         pasteo(base, card_math(o, n), 540, 330 + (120 * len(o["rows"]) + 90) / 2, pop, fade)
+    elif k == "tab":
+        n = max(1, sum(1 for tt in o["at"] if lt >= tt))
+        pasteo(base, card_tab(o, n), 540, 330 + (92 * n + 60) / 2, pop if n == 1 else 1.0, fade)
     elif k == "chat":
         n = sum(1 for tt in o["at"] if lt >= tt)
         n = min(n, len(o["msgs"]))
@@ -680,8 +700,9 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
     elif k == "konto_pop":
         txt = o["text"]
         col = GREEN if txt.startswith("+") else RED
-        c = Cv(420, 140)
-        c.text((210, 70), txt, 96, col, ow=9)
+        cw = 420 if len(txt) <= 8 else 640
+        c = Cv(cw, 140)
+        c.text((cw // 2, 70), txt, 96 if len(txt) <= 8 else 84, col, ow=9)
         p = el / dur
         pasteo(base, c.out(), 300, 345 - 50 * p, ease_back(el / 0.2), 1.0 if p < 0.6 else (1 - p) / 0.4)
     elif k == "mama_door":

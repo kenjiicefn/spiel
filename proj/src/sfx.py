@@ -487,7 +487,7 @@ def events(ep):
             k = o["kind"]; t = t0 + o.get("t", 0)
             if k in ("note", "video", "calendar", "clock", "koffer"):
                 ev.append((t, "whoosh", 1.0))
-            elif k == "math":
+            elif k in ("math", "tab"):
                 ev.append((t, "whoosh", 0.8))
                 times = [t0 + x for x in o["at"]] if "at" in o else [t + 0.04 + r * 0.75 for r in range(len(o["rows"]))]
                 for tt in times:

@@ -1,0 +1,19 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.0  |  Umzugskartons knarren
+00:07.9  |  Whoosh, Karte fährt ein
+00:16.6  |  Kassen-Klingeln
+00:28.0  |  Kassen-Klingeln
+00:30.6  |  Einkaufswagen rollt, Kaufhaus-Ambiente
+00:34.0  |  Messenger
+00:50.6  |  Posaune, Wah-wah
+00:56.2  |  Kassen-Klingeln
+01:06.3  |  Möbel rücken, Wohnzimmer-Ruhe
+01:13.0  |  Messenger
+01:15.5  |  Messenger
+01:17.8  |  Schritte im Treppenhaus
+01:20.0  |  Orchester-Hit
+01:22.0  |  Game-Show-Fanfare, kurz
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Comedy-Underscore, Lo-Fi-Beat, Pizzicato-Streicher, leicht nervös, 100 BPM, Loop, ohne Gesang

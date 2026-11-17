@@ -480,7 +480,110 @@ def bg_wohnung():
     return c.out().convert("RGB")
 
 
-BGS = {"treppenhaus": bg_treppenhaus, "wohnung": bg_wohnung, "garage": bg_garage, "chaos": bg_chaos, "auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
+def bg_moebelhaus():
+    """Moebelhaus: Hallenwand mit Schild, Regale mit Kartons und Preisschildern, Ausstellungssofa, Bett, Hallenboden."""
+    c = Cv(W, H)
+    c.rect(0, 0, W, H, (236, 226, 208, 255))
+    vgrad(c, 0, 1100, (230, 218, 196), (246, 238, 222))
+    c.rect(0, 0, W, 330, (60, 70, 140, 255))                           # Decke / Schildband
+    c.rect(150, 345, 930, 425, (255, 200, 46, 255), r=18, ow=9)
+    c.text((540, 388), "MÖBELHAUS", 62, OUT, f="blk")
+    for x in (60, 1020):
+        c.line([(x, 330), (x, 345)], 6, OUT)
+    # Regalwand links
+    c.rect(30, 470, 400, 1080, (150, 98, 60, 255), ow=9)
+    for y in (610, 750, 900):
+        c.rect(30, y, 400, y + 14, (110, 70, 42, 255), ow=6)
+    for (x, y, w, h, col) in ((50, 520, 110, 90, (222, 176, 112)), (175, 540, 90, 70, (120, 180, 230)), (280, 510, 100, 100, (222, 176, 112)),
+                              (50, 665, 130, 85, (230, 120, 110)), (200, 650, 80, 100, (222, 176, 112)), (300, 680, 85, 70, (140, 200, 140)),
+                              (60, 810, 150, 90, (222, 176, 112)), (230, 800, 140, 100, (255, 214, 90)), (70, 950, 120, 130, (120, 180, 230)),
+                              (220, 960, 150, 120, (222, 176, 112))):
+        c.rect(x, y, x + w, y + h, col + (255,), r=6, ow=7)
+    # Preisschilder
+    for (x, y, txt, col) in ((210, 590, "99 €", (255, 80, 80)), (215, 735, "49 €", (255, 80, 80)), (150, 885, "79 €", (255, 80, 80))):
+        c.rect(x - 60, y - 24, x + 60, y + 24, col + (255,), r=8, ow=6)
+        c.text((x, y), txt, 32, WHITE, ow=4)
+    # Ausstellungs-Sofa rechts (cremeweiss)
+    c.rect(520, 640, 1060, 980, (244, 236, 218, 255), r=40, ow=10)           # Lehne
+    c.rect(480, 860, 1080, 1030, (250, 244, 228, 255), r=30, ow=10)          # Sitz
+    c.rect(450, 800, 540, 1040, (236, 226, 204, 255), r=30, ow=10)           # Armlehne links
+    c.rect(1030, 800, 1100, 1040, (236, 226, 204, 255), r=30, ow=10)         # Armlehne rechts
+    c.line([(780, 880), (780, 1020)], 6, (200, 188, 160))
+    c.rect(560, 700, 700, 800, (230, 120, 130, 255), r=18, ow=8)              # Kissen
+    c.rect(880, 700, 1010, 800, (110, 190, 220, 255), r=18, ow=8)
+    c.rect(520, 1030, 560, 1075, (110, 70, 42, 255), ow=7)
+    c.rect(1000, 1030, 1040, 1075, (110, 70, 42, 255), ow=7)
+    # grosses Preisschild am Sofa
+    c.line([(790, 440), (790, 560)], 5, OUT)
+    c.rect(660, 560, 920, 660, (255, 80, 80, 255), r=14, ow=8)
+    c.text((790, 598), "SOFA", 34, WHITE, ow=4)
+    c.text((790, 636), "4.800 €", 40, WHITE, ow=5)
+    # Hallenboden
+    c.rect(0, 1100, W, H, (170, 170, 178, 255))
+    for x in range(0, W, 180):
+        c.rect(x, 1100, x + 4, H, (140, 140, 150, 255))
+    for y in range(1100, H, 180):
+        c.rect(0, y, W, y + 4, (140, 140, 150, 255))
+    c.rect(0, 1090, W, 1112, OUT)
+    # Leitlinie auf dem Boden
+    c.rect(0, 1250, W, 1290, (255, 200, 46, 255))
+    return c.out().convert("RGB")
+
+
+def bg_wohnung2():
+    """Eingerichtetes Wohnzimmer am Abend: Sofa, Stehlampe mit warmem Licht, Teppich, Regal, Karl, Nachthimmel im Fenster."""
+    c = Cv(W, H)
+    c.rect(0, 0, W, H, (222, 200, 170, 255))
+    vgrad(c, 0, 1100, (214, 190, 156), (236, 216, 186))
+    c.rect(0, 0, W, 330, (190, 170, 140, 255))
+    # Fenster mit Vorhaengen
+    c.rect(600, 420, 940, 880, (24, 24, 70, 255), ow=12)
+    c.rect(610, 430, 930, 870, (36, 40, 110, 255))
+    for (x, y) in ((650, 480), (720, 560), (830, 500), (890, 620), (770, 720)):
+        c.ell(x, y, 5, 5, WHITE)
+    c.ell(870, 530, 32, 32, (255, 240, 170, 255))
+    c.line([(770, 420), (770, 880)], 10, OUT); c.line([(600, 650), (940, 650)], 10, OUT)
+    c.poly([(560, 400), (650, 400), (620, 900), (560, 900)], (214, 80, 110, 255), ow=8)
+    c.poly([(900, 400), (990, 400), (990, 900), (920, 900)], (214, 80, 110, 255), ow=8)
+    c.line([(540, 400), (1010, 400)], 10, OUT)
+    # Boden und Teppich
+    c.rect(0, 1080, W, H, (176, 128, 84, 255))
+    for y in range(1080, H, 90):
+        c.rect(0, y, W, y + 5, (140, 98, 62, 255))
+    c.rect(0, 1070, W, 1092, OUT)
+    c.ell(540, 1250, 520, 120, (90, 160, 200, 255), ow=9)
+    c.ell(540, 1250, 400, 80, (130, 195, 225, 255))
+    # Regal links mit Buechern
+    c.rect(30, 470, 330, 1080, (150, 98, 60, 255), ow=9)
+    for y in (640, 820):
+        c.rect(30, y, 330, y + 14, (110, 70, 42, 255), ow=6)
+    for i, col in enumerate(((230, 90, 90), (90, 150, 230), (255, 214, 90), (110, 200, 140), (200, 120, 220), (255, 160, 70))):
+        c.rect(50 + i * 44, 520, 50 + i * 44 + 36, 640, col + (255,), ow=6)
+        c.rect(50 + i * 44, 700, 50 + i * 44 + 36, 820, tuple(reversed(col)) + (255,), ow=6)
+    c.rect(60, 880, 180, 1075, (222, 176, 112, 255), ow=8)
+    c.text((120, 980), "BOX", 32, (110, 70, 40, 255))
+    # Sofa
+    c.rect(380, 760, 1040, 1040, (92, 160, 130, 255), r=44, ow=10)           # Lehne
+    c.rect(340, 900, 1070, 1070, (110, 180, 150, 255), r=34, ow=10)          # Sitz
+    c.rect(310, 840, 400, 1080, (84, 150, 122, 255), r=30, ow=10)
+    c.rect(1010, 840, 1100, 1080, (84, 150, 122, 255), r=30, ow=10)
+    c.rect(450, 800, 580, 900, (255, 214, 90, 255), r=18, ow=8)
+    c.rect(820, 800, 950, 900, (230, 120, 130, 255), r=18, ow=8)
+    # Stehlampe
+    c.line([(1010, 540), (1010, 1060)], 10, OUT)
+    c.poly([(950, 520), (1070, 520), (1040, 440), (980, 440)], (255, 226, 130, 255), ow=8)
+    # Karl, die Zimmerpflanze
+    c.rect(210, 960, 290, 1070, (210, 90, 60, 255), r=10, ow=8)
+    for (dx, dy) in ((-26, -64), (0, -88), (26, -64)):
+        c.ell(250 + dx, 960 + dy, 22, 46, (60, 190, 90, 255), ow=6)
+    c.ell(240, 1010, 5, 5, OUT); c.ell(260, 1010, 5, 5, OUT)
+    # Bild an der Wand
+    c.rect(360, 460, 540, 600, (255, 214, 90, 255), r=8, ow=8)
+    c.text((450, 530), "HOME", 44, OUT)
+    return c.out().convert("RGB")
+
+
+BGS = {"moebelhaus": bg_moebelhaus, "wohnung2": bg_wohnung2, "treppenhaus": bg_treppenhaus, "wohnung": bg_wohnung, "garage": bg_garage, "chaos": bg_chaos, "auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
 _bgc = {}
 _fgc = {}
 

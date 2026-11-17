@@ -1795,6 +1795,118 @@ def tag11(variant="A"):
     }
 
 
+def tag12(variant="A"):
+    """Tag 12: Abstimmung Tag 11 = B (renovieren und Moebel kaufen, ohne Stimmenzahl), Cold Open in der leeren Wohnung, Rueckblick (rt-Clips Tag 11),
+    Abrechnung (nur Tag-11-Video), Moebelhaus mit Mama, Kontokarte, Einrichtung am Abend + Nachbarn-Zettel, Brandt-Stinger, Endkarte Folge 13."""
+    from numwords import num_de
+    d0 = lambda v: f"{v:,}".replace(",", ".")
+    LIKES, FOLL_NEW, SHARES, VIEWS = 80, 4, 35, 792
+    B1 = LIKES + FOLL_NEW * 5 + SHARES * 2 + VIEWS * 2   # 1.754
+    K0 = 201357.47
+    K1 = round(K0 + B1, 2)                               # 203.111,47
+    SOFA, BETT, KUECHE, SCHRANK, LAMPEN = 4800, 3200, 12500, 2400, 1600
+    PREIS = SOFA + BETT + KUECHE + SCHRANK + LAMPEN      # 24.500
+    K2 = round(K1 - PREIS, 2)                            # 178.611,47
+    assert B1 == 1754 and K1 == 203111.47 and PREIS == 24500 and K2 == 178611.47
+    RT11 = (11, "A", "tag-11/audio/timing-A.json")
+    ch_end = dict(kind="choice", t=0.0, q="WAS MACHT MAX?", qw=17, next=13, share=True, footer="short",
+                  a=("Einweihungsfest", ["PARTY IM", "NEUEN HEIM"]),
+                  b=("Brandt ausfragen", ["NACHBAR-CHECK", "WAS WILL ER?"]))
+    shots = [
+        {"id": "t13h", "bg": "wohnung", "hud": {"konto": K0, "rw": 0},
+         "char": dict(pose="shrug", face="smug", y=1230, scale=0.55),
+         "ov": [dict(kind="sticker", t="l0#0", y=440, col="y", label="TAG 12", val="MÖBEL", snd="alert")],
+         "sfx": [(0.0, "Umzugskartons knarren")],
+         "lines": [
+             L("max", "[sighs] Zwei Matratzen und ein Karton. So wohnt kein Millionär.", "ZWEI *MATRATZEN* UND EIN *KARTON.* SO WOHNT KEIN *MILLIONÄR.*"),
+             L("mama", "[warm] Dann kaufen wir Möbel, Junge. Aber mit Verstand.", "MAMA: DANN KAUFEN WIR *MÖBEL,* JUNGE. ABER MIT *VERSTAND.*"),
+         ]},
+        {"id": "t13r", "bg": "dark", "hud": {"konto": K0, "rw": 0}, "char": None, "hold": 0.3,
+         "clips": [dict(rt=RT11, ss=26.0, dur=2.6), dict(rt=RT11, ss=36.0, dur=2.6), dict(rt=RT11, ss=47.0, dur=2.6)],
+         "sfx": [(0.0, "Whoosh, Karte fährt ein")],
+         "lines": [L("max", "[fast] Bisher: Wir haben eine Wohnung gekauft, und Brandt wohnt gegenüber. Ihr habt entschieden: Erst renovieren und Möbel kaufen.",
+                     "BISHER: WIR HABEN EINE *WOHNUNG* GEKAUFT, UND *BRANDT* WOHNT GEGENÜBER. IHR HABT ENTSCHIEDEN: ERST *RENOVIEREN* UND *MÖBEL* KAUFEN.")]},
+        {"id": "t13a", "bg": "dark", "hud": {"konto": K0, "rw": 0},
+         "hud_events": [("l3#4", {"konto": K1})],
+         "char": dict(pose="armsup", face="joy", y=1230, scale=0.55),
+         "ov": [dict(kind="sticker", t=0.0, until="l1#0", y=440, col="g", label="OPTION", val="B GEWINNT", snd="kaching"),
+                dict(kind="math", t="l1#0", at=["l1#0", "l1#2", "l2#0", "l2#2", "l3#0"],
+                     rows=[(f"{d0(LIKES)} LIKES × 1 €", "w"), (f"{FOLL_NEW} FOLLOWER × 5 €", "w"), (f"{d0(SHARES)} SHARES × 2 €", "w"),
+                           (f"{d0(VIEWS)} AUFRUFE × 2 €", "w"), (f"= +{d0(B1)} €", "g")]),
+                dict(kind="konto_pop", t="l3#4", text=f"+{d0(B1)} €")],
+         "sfx": [("l1#0", "Kassen-Klingeln"), ("l3#4", "Kassen-Klingeln")],
+         "lines": [
+             L("max", "[excited] B hat gewonnen!", "*B* HAT GEWONNEN!"),
+             L("max", f"{num_de(LIKES)} Likes, {num_de(FOLL_NEW)} neue Follower, {num_de(SHARES)} Shares.",
+               f"*{d0(LIKES)} LIKES,* *{FOLL_NEW} NEUE FOLLOWER,* *{d0(SHARES)} SHARES.*"),
+             L("max", f"Dazu {num_de(VIEWS)} Aufrufe, zwei Euro das Stück.", f"DAZU *{d0(VIEWS)} AUFRUFE,* 2 € DAS STÜCK."),
+             L("max", f"[excited] Zusammen {num_de(B1)} Euro. Das Konto: über {num_de(203000)} Euro!",
+               f"ZUSAMMEN *{d0(B1)} €.* DAS KONTO: ÜBER *203.000 €!*"),
+         ]},
+        {"id": "t13m", "bg": "moebelhaus", "hud": {"konto": K1, "rw": 0},
+         "char": dict(pose="idle", face="shock", y=1230, scale=0.55),
+         "ov": [dict(kind="tab", t="l1#0", at=["l1#0", "l3#0", "l3#3", "l3#6", "l3#9", "l4#0"],
+                     rows=[("SOFA", f"{d0(SOFA)} €", "w"), ("BETT", f"{d0(BETT)} €", "w"), ("KÜCHE", f"{d0(KUECHE)} €", "w"),
+                           ("SCHRANK", f"{d0(SCHRANK)} €", "w"), ("LAMPEN/DEKO", f"{d0(LAMPEN)} €", "w"), ("SUMME", f"{d0(PREIS)} €", "r")])],
+         "sfx": [(0.0, "Einkaufswagen rollt, Kaufhaus-Ambiente"), ("l1#0", "Messenger"), ("l4#0", "Posaune, Wah-wah")],
+         "lines": [
+             L("mama", "[warm] Dieses Sofa, Max. Genau wie bei Tante Inge.", "MAMA: DIESES *SOFA,* MAX. GENAU WIE BEI *TANTE INGE.*"),
+             L("max", f"[nervous] {num_de(SOFA)} Euro? Mama, das ist ein Sofa, kein Auto!", f"*{d0(SOFA)} €?* MAMA, DAS IST EIN *SOFA,* KEIN *AUTO!*"),
+             L("mama", "[warm] Darauf sitzt man zwanzig Jahre. Und das Bett nehmen wir auch.", "MAMA: DARAUF SITZT MAN *ZWANZIG JAHRE.* UND DAS *BETT* NEHMEN WIR AUCH."),
+             L("max", f"[fast] Bett {num_de(BETT)}, Küche {num_de(KUECHE)}, Schrank {num_de(SCHRANK)}, Lampen und Deko {num_de(LAMPEN)}.",
+               f"BETT *{d0(BETT)} €,* KÜCHE *{d0(KUECHE)} €,* SCHRANK *{d0(SCHRANK)} €,* LAMPEN UND DEKO *{d0(LAMPEN)} €.*"),
+             L("max", f"Zusammen {num_de(PREIS)} Euro. Alles Spielgeld.", f"ZUSAMMEN *{d0(PREIS)} €.* ALLES *SPIELGELD.*"),
+         ]},
+        {"id": "t13k", "bg": "moebelhaus", "hud": {"konto": K1, "rw": 0},
+         "hud_events": [("l0#4", {"konto": K2})],
+         "char": dict(pose="armsup", face="joy", y=1230, scale=0.55),
+         "ov": [dict(kind="math", t="l0#0", at=["l0#0", "l0#4", "l0#6"],
+                     rows=[(f"KONTO {d0(int(K1))} €", "w"), (f"EINRICHTUNG − {d0(PREIS)} €", "r"), (f"= {d0(int(K2))} €", "g")]),
+                dict(kind="konto_pop", t="l0#4", text=f"−{d0(PREIS)} €"),
+                dict(kind="sticker", t="l1#0", y=880, col="g", label="RAUSWURF", val="0 %", snd="kaching")],
+         "sfx": [("l0#4", "Kassen-Klingeln")],
+         "lines": [
+             L("max", f"Ich zahle. Das Konto: noch über {num_de(178000)} Euro.", f"ICH ZAHLE. DAS KONTO: NOCH ÜBER *{d0(178000)} €.*"),
+             L("mama", "[softly] Ein Zuhause mit Möbeln. Jetzt ist es wirklich unseres.", "MAMA: EIN ZUHAUSE MIT *MÖBELN.* JETZT IST ES WIRKLICH *UNSERES.*"),
+             L("max", "[laughs] Du hast die Lampe vierzig Minuten ausgesucht.", "DU HAST DIE *LAMPE* VIERZIG MINUTEN AUSGESUCHT."),
+         ]},
+        {"id": "t13e", "bg": "wohnung2", "hud": {"konto": K2, "rw": 0},
+         "char": dict(pose="shrug", face="smug", y=1230, scale=0.55),
+         "ov": [dict(kind="chat", t="l1#0", title="NACHBARN-ZETTEL", at=["l1#0", "l1#3", "l2#0"],
+                     msgs=[("x", "Familie Weber: Willkommen im Haus!"), ("x", "Frau Kunz: Schönes Sofa!"), ("x", "Hausverwaltung: Ruhezeit ab 22 Uhr.")])],
+         "sfx": [(0.0, "Möbel rücken, Wohnzimmer-Ruhe"), ("l1#0", "Messenger"), ("l2#0", "Messenger")],
+         "lines": [
+             L("max", "[sighs] Am Abend steht alles. Sofa, Bett, Küche. Sogar die Lampen leuchten.", "AM ABEND STEHT ALLES. *SOFA,* *BETT,* *KÜCHE.* SOGAR DIE *LAMPEN* LEUCHTEN."),
+             L("max", "Und schon hängen Zettel von den Nachbarn an der Tür.", "UND SCHON HÄNGEN *ZETTEL* VON DEN *NACHBARN* AN DER TÜR."),
+             L("mama", "[warm] Nette Leute. Die laden wir bald ein.", "MAMA: NETTE LEUTE. DIE LADEN WIR BALD *EIN.*"),
+         ]},
+        {"id": "t13s", "bg": "treppenhaus", "hud": {"konto": K2, "rw": 0},
+         "char": dict(pose="idle", face="shock", y=1230, x=300, scale=0.55),
+         "ov": [dict(kind="figure", t=0.0, who="brandt", arms="fold", face="smile", x=830, feet=1380, scale=0.95, flip=True),
+                dict(kind="sticker", t="l1#0", y=440, col="r", label="NACHBAR", val="BRANDT", snd="alert")],
+         "sfx": [(0.0, "Schritte im Treppenhaus"), ("l1#0", "Orchester-Hit")],
+         "lines": [
+             L("beamter", "Schönes Sofa, Max.", "BRANDT: SCHÖNES *SOFA,* MAX."),
+             L("max", "[whispers] Woher weiß er das?", "WOHER WEISS ER *DAS?*"),
+         ]},
+        {"id": "t13f", "bg": "dark", "hud": {"konto": K2, "rw": 0}, "hold": 0.6, "char": None, "ov": [ch_end],
+         "sfx": [(0.0, "Game-Show-Fanfare, kurz")],
+         "lines": [
+             L("max", "[excited] Folge dreizehn! A: Einweihungsfest geben. B: Nachbar Brandt ausfragen.",
+               "FOLGE *13!* *A:* *EINWEIHUNGSFEST* GEBEN. *B:* NACHBAR *BRANDT* AUSFRAGEN."),
+             L("max", "Schreib A oder B. Ein Like ein Euro, ein Follower fünf, ein Share zwei, ein Aufruf zwei. Also los, Daumen hoch, teilen und folgen!",
+               "SCHREIB *A* ODER *B.* *1 LIKE = 1 €,* *1 FOLLOWER = 5 €,* *1 SHARE = 2 €,* *1 AUFRUF = 2 €.* ALSO LOS, DAUMEN HOCH, TEILEN UND FOLGEN!"),
+         ]},
+    ]
+    return {
+        "tag": 12, "title": "Möbelhaus", "variant": variant, "gap": 0.10, "lead": 0.15,
+        "hud0": {"konto": K0, "rw": 0}, "shots": shots,
+        "caption": "Tag 12: Ihr habt entschieden, erst renovieren und Möbel kaufen. Max und Mama im Möbelhaus (Spielgeld, Comic): Mama hat Meinungen, Max rechnet. Und Brandt sieht durchs Treppenhaus alles. Einweihungsfest oder Brandt ausfragen? 👇 A oder B",
+        "tags": "#storytime #comic #deutsch #duentscheidest #millionär #obdachlos #neuezuhause #nachbarn #fyp",
+        "pinned": "A = Einweihungsfest geben  |  B = Nachbar Brandt ausfragen — schreib A oder B!  |  1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €, 1 Aufruf = 2 €",
+    }
+
+
 # ----------------------------------------------------------------- "START HIER" (Tag 0, Variante S)
 def tag0(variant="S"):
     """Einsteiger-Video: Hook, Regeln, Rueckblick Tag 1-7 (Teaser-Niveau, keine Spoiler, keine aktuellen Zahlen), Rollen, Aufruf."""
@@ -1895,7 +2007,7 @@ def tag0(variant="S"):
 
 
 def get(tag, variant="A"):
-    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 11: lambda: tag11(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
+    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 11: lambda: tag11(variant), 12: lambda: tag12(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
 
 
 JOBS = [(1, "A"), (2, "A"), (2, "B"), (3, "A"), (3, "B"), (4, "B"), (0, "S")]
