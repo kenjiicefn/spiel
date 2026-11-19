@@ -1,0 +1,574 @@
+{
+ "1": {
+  "file": "prep/max_01.mp3",
+  "who": "max",
+  "dur": 3.765,
+  "speech": [
+   0.077,
+   3.612
+  ],
+  "asr": [
+   "Tak 9!",
+   "Ihr habt entschieden.",
+   "Der Altbau mit Balkon"
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.842,
+    "Tak 9!"
+   ],
+   [
+    1.062,
+    1.95,
+    "Ihr habt entschieden."
+   ],
+   [
+    2.2,
+    3.612,
+    "Der Altbau mit Balkon"
+   ]
+  ]
+ },
+ "2": {
+  "file": "prep/max_02.mp3",
+  "who": "max",
+  "dur": 2.012,
+  "speech": [
+   0.077,
+   1.858
+  ],
+  "asr": [
+   "Aber erst die Abrechnung."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.858,
+    "Aber erst die Abrechnung."
+   ]
+  ]
+ },
+ "3": {
+  "file": "prep/max_03.mp3",
+  "who": "max",
+  "dur": 4.692,
+  "speech": [
+   0.077,
+   4.677
+  ],
+  "asr": [
+   "120 Likes",
+   "39 Mal geteilt.",
+   "Fünf neue Follower!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.427,
+    "120 Likes"
+   ],
+   [
+    1.646,
+    3.15,
+    "39 Mal geteilt."
+   ],
+   [
+    3.462,
+    4.677,
+    "Fünf neue Follower!"
+   ]
+  ]
+ },
+ "4": {
+  "file": "prep/max_04.mp3",
+  "who": "max",
+  "dur": 4.631,
+  "speech": [
+   0.077,
+   4.615
+  ],
+  "asr": [
+   "419 Euro",
+   "Das Konto...",
+   "141.000"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.488,
+    "419 Euro"
+   ],
+   [
+    1.8,
+    2.504,
+    "Das Konto..."
+   ],
+   [
+    2.754,
+    4.615,
+    "141.000"
+   ]
+  ]
+ },
+ "5": {
+  "file": "prep/max_05.mp3",
+  "who": "max",
+  "dur": 3.385,
+  "speech": [
+   0.077,
+   3.385
+  ],
+  "asr": [
+   "Matteo schreibt",
+   "Ich spende 15.000 Subs."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.965,
+    "Matteo schreibt"
+   ],
+   [
+    1.246,
+    3.385,
+    "Ich spende 15.000 Subs."
+   ]
+  ]
+ },
+ "6": {
+  "file": "prep/max_06.mp3",
+  "who": "max",
+  "dur": 6.354,
+  "speech": [
+   0.077,
+   6.338
+  ],
+  "asr": [
+   "45.000 Euro?",
+   "Danke, Matteo!",
+   "Das Konto?",
+   "186.000"
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.95,
+    "45.000 Euro?"
+   ],
+   [
+    2.323,
+    3.304,
+    "Danke, Matteo!"
+   ],
+   [
+    3.585,
+    4.319,
+    "Das Konto?"
+   ],
+   [
+    4.538,
+    6.338,
+    "186.000"
+   ]
+  ]
+ },
+ "7": {
+  "file": "prep/goat_07.mp3",
+  "who": "goat",
+  "dur": 7.092,
+  "speech": [
+   0.077,
+   7.077
+  ],
+  "asr": [
+   "70 Quadratmeter",
+   "Balkonen.",
+   "Miete 800 Euro.",
+   "Der Vertrag ist ehrlich.",
+   "Ich habe ihn dreimal gelesen."
+  ],
+  "words_t": [
+   [
+    0.077,
+    1.365,
+    "70 Quadratmeter"
+   ],
+   [
+    1.523,
+    2.196,
+    "Balkonen."
+   ],
+   [
+    2.508,
+    3.981,
+    "Miete 800 Euro."
+   ],
+   [
+    4.446,
+    5.519,
+    "Der Vertrag ist ehrlich."
+   ],
+   [
+    5.677,
+    7.077,
+    "Ich habe ihn dreimal gelesen."
+   ]
+  ]
+ },
+ "8": {
+  "file": "prep/max_08.mp3",
+  "who": "max",
+  "dur": 3.585,
+  "speech": [
+   0.077,
+   3.569
+  ],
+  "asr": [
+   "Mein Balkon! Ich kann endlich meinen Kaffee in der Sonne trinken!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    3.569,
+    "Mein Balkon! Ich kann endlich meinen Kaffee in der Sonne trinken!"
+   ]
+  ]
+ },
+ "9": {
+  "file": "prep/pixel_09.mp3",
+  "who": "pixel",
+  "dur": 2.369,
+  "speech": [
+   0.077,
+   2.369
+  ],
+  "asr": [
+   "Und der Hausmeister ist superfreundlich."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.369,
+    "Und der Hausmeister ist superfreundlich."
+   ]
+  ]
+ },
+ "10": {
+  "file": "prep/chad_10.mp3",
+  "who": "chad",
+  "dur": 5.231,
+  "speech": [
+   0.077,
+   5.231
+  ],
+  "asr": [
+   "Guten Tag!",
+   "Hausmeister Schulz.",
+   "Ich repariere alles.",
+   "wirklich alles."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.719,
+    "Guten Tag!"
+   ],
+   [
+    1.092,
+    2.165,
+    "Hausmeister Schulz."
+   ],
+   [
+    2.385,
+    3.765,
+    "Ich repariere alles."
+   ],
+   [
+    3.954,
+    5.231,
+    "wirklich alles."
+   ]
+  ]
+ },
+ "11": {
+  "file": "prep/pixel_11.mp3",
+  "who": "pixel",
+  "dur": 2.781,
+  "speech": [
+   0.077,
+   2.627
+  ],
+  "asr": [
+   "Max, der Schnobart ist jetzt aus Wolle!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.627,
+    "Max, der Schnobart ist jetzt aus Wolle!"
+   ]
+  ]
+ },
+ "12": {
+  "file": "prep/chad_12.mp3",
+  "who": "chad",
+  "dur": 3.612,
+  "speech": [
+   0.077,
+   3.458
+  ],
+  "asr": [
+   "Ein Zufall!",
+   "Ich bin nur...",
+   "sehr hilfsbereit."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.904,
+    "Ein Zufall!"
+   ],
+   [
+    1.215,
+    2.012,
+    "Ich bin nur..."
+   ],
+   [
+    2.323,
+    3.458,
+    "sehr hilfsbereit."
+   ]
+  ]
+ },
+ "13": {
+  "file": "prep/kowalski_13.mp3",
+  "who": "kowalski",
+  "dur": 4.923,
+  "speech": [
+   0.077,
+   4.923
+  ],
+  "asr": [
+   "Hab Baraka!",
+   "Ich habe die Wohnung unter ihrer gemietet. Ich höre alles."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.996,
+    "Hab Baraka!"
+   ],
+   [
+    1.338,
+    4.923,
+    "Ich habe die Wohnung unter ihrer gemietet. Ich höre alles."
+   ]
+  ]
+ },
+ "14": {
+  "file": "prep/max_14.mp3",
+  "who": "max",
+  "dur": 2.0,
+  "speech": [
+   0.077,
+   2.0
+  ],
+  "asr": [
+   "Das ist doch ein Zufall, oder?"
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.0,
+    "Das ist doch ein Zufall, oder?"
+   ]
+  ]
+ },
+ "15": {
+  "file": "prep/kowalski_15.mp3",
+  "who": "kowalski",
+  "dur": 2.596,
+  "speech": [
+   0.077,
+   2.442
+  ],
+  "asr": [
+   "Nein.",
+   "Das war ein Plan."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.565,
+    "Nein."
+   ],
+   [
+    1.277,
+    2.442,
+    "Das war ein Plan."
+   ]
+  ]
+ },
+ "16": {
+  "file": "prep/goat_16.mp3",
+  "who": "goat",
+  "dur": 6.0,
+  "speech": [
+   0.046,
+   6.0
+  ],
+  "asr": [
+   "Max, der Vertrag ist sauber.",
+   "Nur ein Haken.",
+   "Frau Kowalski und Herr Schuster kennen sich."
+  ],
+  "words_t": [
+   [
+    0.046,
+    1.888,
+    "Max, der Vertrag ist sauber."
+   ],
+   [
+    2.262,
+    3.181,
+    "Nur ein Haken."
+   ],
+   [
+    3.554,
+    6.0,
+    "Frau Kowalski und Herr Schuster kennen sich."
+   ]
+  ]
+ },
+ "17": {
+  "file": "prep/max_17.mp3",
+  "who": "max",
+  "dur": 1.8,
+  "speech": [
+   0.077,
+   1.785
+  ],
+  "asr": [
+   "Was?",
+   "Seit wann?"
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.596,
+    "Was?"
+   ],
+   [
+    0.908,
+    1.785,
+    "Seit wann?"
+   ]
+  ]
+ },
+ "18": {
+  "file": "prep/max_18.mp3",
+  "who": "max",
+  "dur": 6.523,
+  "speech": [
+   0.077,
+   6.523
+  ],
+  "asr": [
+   "Ihr entscheidet.",
+   "a",
+   "Ein Weihungsparty mit allen",
+   "B",
+   "Eine Falle für Chad und Kowalski."
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.965,
+    "Ihr entscheidet."
+   ],
+   [
+    1.369,
+    1.704,
+    "a"
+   ],
+   [
+    2.046,
+    3.488,
+    "Ein Weihungsparty mit allen"
+   ],
+   [
+    3.831,
+    4.196,
+    "B"
+   ],
+   [
+    4.477,
+    6.523,
+    "Eine Falle für Chad und Kowalski."
+   ]
+  ]
+ },
+ "19": {
+  "file": "prep/max_19.mp3",
+  "who": "max",
+  "dur": 8.462,
+  "speech": [
+   0.077,
+   8.462
+  ],
+  "asr": [
+   "Denkt dran",
+   "Ein Like ist 1 Euro.",
+   "Ein Kommentar zwei.",
+   "Teilen fünf und ein Follower zehn.",
+   "Aufrufe holen neue Leute dazu!"
+  ],
+  "words_t": [
+   [
+    0.077,
+    0.596,
+    "Denkt dran"
+   ],
+   [
+    0.877,
+    2.412,
+    "Ein Like ist 1 Euro."
+   ],
+   [
+    2.631,
+    3.796,
+    "Ein Kommentar zwei."
+   ],
+   [
+    4.046,
+    6.227,
+    "Teilen fünf und ein Follower zehn."
+   ],
+   [
+    6.538,
+    8.462,
+    "Aufrufe holen neue Leute dazu!"
+   ]
+  ]
+ },
+ "20": {
+  "file": "prep/max_20.mp3",
+  "who": "max",
+  "dur": 2.873,
+  "speech": [
+   0.077,
+   2.719
+  ],
+  "asr": [
+   "Und morgen gehen wir live um 15 Uhr."
+  ],
+  "words_t": [
+   [
+    0.077,
+    2.719,
+    "Und morgen gehen wir live um 15 Uhr."
+   ]
+  ]
+ }
+}
