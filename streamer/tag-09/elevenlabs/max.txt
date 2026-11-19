@@ -1,0 +1,38 @@
+# STREAMER ODER OBDACHLOS? Tag 9 · Stimme: max · jede Zeile einzeln erzeugen, Datei-Nummer = Zeilen-Nr.
+
+# Zeile 01 (max)
+[excited] Tag neun! Ihr habt entschieden: Der Altbau mit Balkon!
+
+# Zeile 02 (max)
+[nervous] Aber erst die Abrechnung.
+
+# Zeile 03 (max)
+Hundertzwanzig Likes. Neununddreißig Mal geteilt. Fünf neue Follower.
+
+# Zeile 04 (max)
+Vierhundertneunzehn Euro. Das Konto: einhunderteinundvierzigtausend.
+
+# Zeile 05 (max)
+Mateo schreibt: Ich spende fünfzehntausend Subs.
+
+# Zeile 06 (max)
+[shocked] Fünfundvierzigtausend Euro?! Danke, Mateo! Das Konto: einhundertsechsundachtzigtausend!
+
+# Zeile 08 (max)
+[excited] Ein Balkon! Ich kann endlich meinen Kaffee in der Sonne trinken!
+
+# Zeile 14 (max)
+[nervous] Das ist doch ein Zufall, oder?
+
+# Zeile 17 (max)
+[shocked] Was?! Seit wann?
+
+# Zeile 18 (max)
+[nervous] Ihr entscheidet. A: Einweihungsparty mit allen. B: Eine Falle für Chad und Kowalski.
+
+# Zeile 19 (max)
+Denkt dran: Ein Like ist ein Euro, ein Kommentar zwei, Teilen fünf und ein Follower zehn. Aufrufe holen neue Leute dazu!
+
+# Zeile 20 (max)
+[excited] Und morgen gehen wir live! Um fünfzehn Uhr!
+

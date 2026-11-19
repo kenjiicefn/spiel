@@ -482,5 +482,55 @@ def tag8():
     }
 
 
+def tag9():
+    """ENTWURF Tag 9 'Der Altbau' (Abstimmung Tag 8: A Altbau mit Balkon). Zahlen: community.json Tag 8. Konto 141235 +419 +45000 (Mateo 15000 Subs)."""
+    K1, K2 = 141654.0, 186654.0
+    return {
+        "tag": 9, "title": "Der Altbau",
+        "hook": "Ihr habt entschieden: Der Altbau mit Balkon.",
+        "shots": [
+            {"still": "t9_01_umfrage", "konto": 141235.0, "tage": 24, "what": "Umfrage-Karte: A Altbau mit Balkon GEWONNEN (ohne Prozent).",
+             "sfx": [(0.0, "Whoosh, kurzer Fanfaren-Stinger")],
+             "lines": [L("max", "[excited] Tag neun! Ihr habt entschieden: Der Altbau mit Balkon!", "TAG 9! IHR HABT ENTSCHIEDEN: *ALTBAU* MIT *BALKON!*"),
+                       L("max", "[nervous] Aber erst die Abrechnung.", "ABER ERST DIE *ABRECHNUNG.*")]},
+            {"still": "t9_02_abrechnung", "konto": K1, "tage": 24, "what": "Abrechnungskarte: 120 Likes, 27 Kommentare, 39 Teilen, 5 Follower = +419 €.",
+             "sfx": [(0.0, "Whoosh"), ("l0", "Kassen-Cha-Ching nacheinander")],
+             "lines": [L("max", "Hundertzwanzig Likes. Neununddreißig Mal geteilt. Fünf neue Follower.", "*120* LIKES. *39* MAL GETEILT. *5* NEUE FOLLOWER."),
+                       L("max", "Vierhundertneunzehn Euro. Das Konto: einhunderteinundvierzigtausend.", "*+419 €.* KONTO: *141.654 €.*")]},
+            {"still": "t9_03_spende", "konto": K2, "tage": 24, "what": "Twitch-Alert: Mateo spendet 15.000 Subs (+45.000 €).",
+             "sfx": [(0.0, "Twitch-Donation-Alert, grosse Fanfare"), ("l1", "Kassen-Cha-Ching")],
+             "lines": [L("max", "Mateo schreibt: Ich spende fünfzehntausend Subs.", "*MATEO:* „ICH SPENDE *15.000 SUBS.*“"),
+                       L("max", "[shocked] Fünfundvierzigtausend Euro?! Danke, Mateo! Das Konto: einhundertsechsundachtzigtausend!", "*45.000 €?!* DANKE, MATEO! KONTO: *186.654 €!*")]},
+            {"still": "t9_04_besichtigung", "konto": K2, "tage": 24, "what": "Besichtigung: Altbau, 70 m², Balkon, Miete 800 €. Goat, Pixel dabei.",
+             "sfx": [(0.0, "Tuer quietscht auf"), ("l1", "Pop")],
+             "lines": [L("goat", "[calm] Siebzig Quadratmeter, Balkon, Miete achthundert Euro. Der Vertrag ist ehrlich. Ich habe ihn dreimal gelesen.", "GOAT: *70 M²,* BALKON, MIETE *800 €.* DER VERTRAG IST *EHRLICH.* ICH HABE IHN *DREIMAL* GELESEN."),
+                       L("max", "[excited] Ein Balkon! Ich kann endlich meinen Kaffee in der Sonne trinken!", "EIN *BALKON!* ICH KANN ENDLICH *KAFFEE* IN DER SONNE TRINKEN!"),
+                       L("pixel", "[excited] Und der Hausmeister ist superfreundlich!", "PIXEL: UND DER *HAUSMEISTER* IST SUPERFREUNDLICH!")]},
+            {"still": "t9_05_hausmeister", "konto": K2, "tage": 24, "what": "Der Hausmeister hat einen Wollschnurrbart. Es ist Chad.",
+             "sfx": [(0.0, "Spannungston"), ("l1", "Orchester-Stich")],
+             "lines": [L("chad", "[smooth] Guten Tag! Hausmeister Schulz. Ich repariere alles. Wirklich alles.", "HAUSMEISTER: GUTEN TAG! *SCHULZ.* ICH REPARIERE *ALLES.* WIRKLICH *ALLES.*"),
+                       L("pixel", "[excited] Max! Der Schnurrbart ist jetzt aus Wolle!", "PIXEL: MAX! DER *SCHNURRBART* IST JETZT AUS *WOLLE!*"),
+                       L("chad", "[nervous] Ein Zufall! Ich bin nur... sehr hilfsbereit!", "CHAD: EIN *ZUFALL!* ICH BIN NUR SEHR *HILFSBEREIT!*")]},
+            {"still": "t9_06_kowalski", "konto": K2, "tage": 24, "what": "Kowalski wohnt in der Wohnung darunter.",
+             "sfx": [(0.0, "Klopfen an der Decke"), ("l1", "Spannungston")],
+             "lines": [L("kowalski", "[firm] Herr Berger. Ich habe die Wohnung unter Ihrer gemietet. Ich höre alles.", "KOWALSKI: HERR BERGER. ICH HABE DIE WOHNUNG *UNTER IHRER* GEMIETET. ICH *HÖRE* ALLES."),
+                       L("max", "[nervous] Das ist doch ein Zufall, oder?", "DAS IST DOCH EIN *ZUFALL,* ODER?"),
+                       L("kowalski", "[soft] Nein. Das war ein Plan.", "KOWALSKI: *NEIN.* DAS WAR EIN *PLAN.*")]},
+            {"still": "t9_07_goat", "konto": K2, "tage": 24, "what": "Goat warnt: Nur ein Haken im Vertrag.",
+             "sfx": [(0.0, "Messenger-Ping"), ("l1", "Spannungston")],
+             "lines": [L("goat", "[calm] Max, der Vertrag ist sauber. Nur ein Haken: Frau Kowalski und Herr Schuster kennen sich.", "GOAT: MAX, DER VERTRAG IST *SAUBER.* NUR EIN HAKEN: *KOWALSKI* UND *SCHUSTER* KENNEN SICH."),
+                       L("max", "[shocked] Was?! Seit wann?", "*WAS?!* SEIT WANN?")]},
+            {"still": "t9_08_ab", "konto": K2, "tage": 24, "what": "A/B-Karte + Regel-Erinnerung + Live morgen 15 Uhr.",
+             "sfx": [(0.0, "Whoosh, Trommelwirbel kurz"), ("l2", "Pop")],
+             "lines": [L("max", "[nervous] Ihr entscheidet. A: Einweihungsparty mit allen. B: Eine Falle für Chad und Kowalski.", "*A:* EINWEIHUNGSPARTY MIT ALLEN. *B:* EINE *FALLE* FÜR CHAD UND KOWALSKI."),
+                       L("max", "Denkt dran: Ein Like ist ein Euro, ein Kommentar zwei, Teilen fünf und ein Follower zehn. Aufrufe holen neue Leute dazu!", "*1 LIKE = 1 €.* KOMMENTAR = *2 €.* TEILEN = *5 €.* FOLLOWER = *10 €.* AUFRUFE HOLEN *NEUE LEUTE!*"),
+                       L("max", "[excited] Und morgen gehen wir live! Um fünfzehn Uhr!", "UND *MORGEN* GEHEN WIR *LIVE!* UM *15 UHR!*")]},
+        ],
+        "musik": "Lo-Fi-Beat mit Gaming-Synth, 105 BPM, leicht schief und komisch, leise (-22 dB), loopbar, 150 Sekunden",
+        "caption": "Tag 9: Der Hausmeister hat einen Wollschnurrbart 🧶 und Kowalski wohnt UNTER Max 😱\n♥ 1 Like = 1 € · ✎ 1 Kommentar = 2 € · ➤ 1 Teilen = 5 € · ★ 1 Follower = 10 €\n📺 Morgen LIVE um 15 Uhr! Stimm ab: A oder B? (Kein echtes Geld, reine Comic-Story)\n#streameroderobdachlos #twitch #streamer #storytime #comic #fyp #viral #duentscheidest",
+        "pinned": "A oder B? 👇 A = Einweihungsparty mit allen · B = Falle für Chad und Kowalski. Morgen 15 Uhr LIVE! Like = 1 €, Kommentar = 2 €, Teilen = 5 €, Follower = 10 €. Dein Spenden-Kommentar kann in der nächsten Folge landen.",
+    }
+
+
 def get(tag):
-    return {1: tag1, 2: tag2, 3: tag3, 4: tag4, 5: tag5, 6: tag6, 7: tag7, 8: tag8}[tag]()
+    return {1: tag1, 2: tag2, 3: tag3, 4: tag4, 5: tag5, 6: tag6, 7: tag7, 8: tag8, 9: tag9}[tag]()

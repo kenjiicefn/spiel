@@ -1,451 +1,479 @@
 {
-  "account": "streameroderobdachlos",
-  "regeln": {
-    "like": 1,
-    "kommentar": 2,
-    "teilen": 5,
-    "follower": 10
-  },
-  "start": {
-    "konto": 47.5,
-    "ziel": 2000000,
-    "tage": 100,
-    "kaution": 900,
-    "miete": 450
-  },
-  "tage": {
-    "1": {
-      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7706583225732287776",
-      "aufrufe": 900,
-      "likes": 65,
-      "kommentare": 20,
-      "teilen": 144,
-      "follower_neu": 22,
-      "abrechnung": {
-        "likes": 65,
-        "kommentare": 40,
-        "teilen": 720,
-        "follower": 220,
-        "summe": 1045
-      },
-      "abstimmung": {
-        "A": 37,
-        "B": 7,
-        "stimmen": 44,
-        "prozent_A": 84,
-        "prozent_B": 16,
-        "quelle": "TikTok-Umfrage in den Kommentaren (vom Nutzer genannt)",
-        "ergebnis": "A (12 Stunden streamen)"
-      },
-      "spenden_kandidaten": [
-        {
-          "name": "sawio862",
-          "text": "ich Spende 100 subs",
-          "likes": 6
-        },
-        {
-          "name": "user964455198",
-          "text": "Ich spende 7€ pro view",
-          "likes": 0
-        }
-      ],
-      "stand": "2026-11-11 per Apify-Task streamerobdachlos",
-      "nachzuegler": {
-        "likes": 133,
-        "kommentare": 7,
-        "teilen": 8,
-        "summe": 187,
-        "hinweis": "Stand 12.11.: Likes 198, Komm. 27, Teilen 152 (bei Abrechnung Tag 2 waren es 65/20/144)"
-      },
-      "nachzuegler_stand_13_11": {
-        "likes": 229,
-        "kommentare": 27,
-        "teilen": 153
-      },
-      "nachzuegler_stand_14_11": {
-        "likes": 4340,
-        "kommentare": 146,
-        "teilen": 379,
-        "aufrufe": 99600
-      },
-      "nachzuegler_stand_15_11": {
-        "likes": 4429,
-        "kommentare": 154,
-        "teilen": 380
-      },
-      "nachzuegler_stand_16_11": {
-        "likes": 4436,
-        "kommentare": 155,
-        "teilen": 381
-      }
+ "account": "streameroderobdachlos",
+ "regeln": {
+  "like": 1,
+  "kommentar": 2,
+  "teilen": 5,
+  "follower": 10
+ },
+ "start": {
+  "konto": 47.5,
+  "ziel": 2000000,
+  "tage": 100,
+  "kaution": 900,
+  "miete": 450
+ },
+ "tage": {
+  "1": {
+   "url": "https://www.tiktok.com/@streameroderobdachlos/video/7706583225732287776",
+   "aufrufe": 900,
+   "likes": 65,
+   "kommentare": 20,
+   "teilen": 144,
+   "follower_neu": 22,
+   "abrechnung": {
+    "likes": 65,
+    "kommentare": 40,
+    "teilen": 720,
+    "follower": 220,
+    "summe": 1045
+   },
+   "abstimmung": {
+    "A": 37,
+    "B": 7,
+    "stimmen": 44,
+    "prozent_A": 84,
+    "prozent_B": 16,
+    "quelle": "TikTok-Umfrage in den Kommentaren (vom Nutzer genannt)",
+    "ergebnis": "A (12 Stunden streamen)"
+   },
+   "spenden_kandidaten": [
+    {
+     "name": "sawio862",
+     "text": "ich Spende 100 subs",
+     "likes": 6
     },
-    "2": {
-      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7706889481516895520",
-      "aufrufe": 58700,
-      "likes": 6206,
-      "kommentare": 232,
-      "teilen": 1693,
-      "speicherungen": 523,
-      "follower_gesamt": 1241,
-      "follower_neu": 1219,
-      "abrechnung": {
-        "likes": 6206,
-        "kommentare": 464,
-        "teilen": 8465,
-        "follower": 12190,
-        "summe": 27325,
-        "nachzuegler_tag1": 187,
-        "summe_inkl_nachzuegler": 27512
-      },
-      "spende_top": {
-        "name": "milan123368",
-        "text": "1000sub Bombe",
-        "likes": 649,
-        "subs": 1000,
-        "betrag": 3000,
-        "annahme": "1 Sub = 3 EUR"
-      },
-      "spende_weitere": [
-        {
-          "name": "mian_schwabel9850",
-          "text": "ne million auf entspannt würde ich dir geben",
-          "likes": 86
-        },
-        {
-          "name": "fxnn_1965",
-          "text": "Spende 100000 subs",
-          "likes": 38
-        },
-        {
-          "name": "novyx730",
-          "text": "Ich Spende ein Gaming PC mit Keyboard & Tastatur",
-          "likes": 2
-        },
-        {
-          "name": "mats3616",
-          "text": "Ich gebe 1000 euro für jede chilli die du isst",
-          "likes": 1
-        }
-      ],
-      "abstimmung": {
-        "stimmen": 3980,
-        "prozent_A": 58,
-        "A": 2308,
-        "B": 1672,
-        "ergebnis": "A (Pixel als Mod einstellen)",
-        "quelle": "vom Nutzer (TikTok-Umfrage), Stimmen aus Prozent gerechnet"
-      },
-      "stand": "2026-11-12 per Apify",
-      "nachzuegler_stand_13_11": {
-        "likes": 7863,
-        "kommentare": 290,
-        "teilen": 1896,
-        "aufrufe": 77100
-      },
-      "nachzuegler_stand_14_11": {
-        "likes": 23300,
-        "kommentare": 532,
-        "teilen": 2671,
-        "aufrufe": 459500
-      },
-      "nachzuegler_stand_15_11": {
-        "likes": 24100,
-        "kommentare": 550,
-        "teilen": 2698
-      },
-      "nachzuegler_stand_16_11": {
-        "likes": 24100,
-        "kommentare": 550,
-        "teilen": 2699
-      }
-    },
-    "3": {
-      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7707250440601111840",
-      "aufrufe": 3113,
-      "likes": 416,
-      "kommentare": 38,
-      "teilen": 216,
-      "speicherungen": 57,
-      "follower_gesamt": 1624,
-      "follower_neu": 383,
-      "abrechnung": {
-        "likes": 416,
-        "kommentare": 76,
-        "teilen": 1080,
-        "follower": 3830,
-        "summe": 5402,
-        "nachzuegler_tag2": 2788,
-        "nachzuegler_tag1": 36,
-        "summe_inkl_nachzuegler": 8226,
-        "summe_inkl_nachzuegler_und_spende": 8976
-      },
-      "spende_kandidaten": [
-        {
-          "name": "fabrice.bhmer7",
-          "text": "ich Spende 250 subs",
-          "likes": 18,
-          "subs": 250,
-          "betrag": 750,
-          "annahme": "1 Sub = 3 EUR"
-        },
-        {
-          "name": "louis0711111",
-          "text": "5000 subs challenge nicht lachen mit mir",
-          "likes": 8
-        },
-        {
-          "name": "abd_teamclipsi",
-          "text": "400 sabs",
-          "likes": 3
-        },
-        {
-          "name": "e616074",
-          "text": "Ich spende such 5000subs",
-          "likes": 2
-        },
-        {
-          "name": "269_milan",
-          "text": "Ich sube 5000 subs + 100€",
-          "likes": 2
-        }
-      ],
-      "stand": "2026-11-13 per Apify",
-      "abstimmung": {
-        "stimmen": 589,
-        "prozent_B": 83,
-        "prozent_A": 17,
-        "A": 100,
-        "B": 489,
-        "ergebnis": "B (Chad bloßstellen)",
-        "quelle": "vom Nutzer (TikTok-Umfrage)"
-      },
-      "spende_top": {
-        "name": "fabrice.bhmer7",
-        "text": "ich Spende 250 subs",
-        "likes": 18,
-        "subs": 250,
-        "betrag": 750,
-        "annahme": "1 Sub = 3 EUR"
-      },
-      "nachzuegler_stand_14_11": {
-        "likes": 1635,
-        "kommentare": 66,
-        "teilen": 299,
-        "aufrufe": 23300
-      },
-      "nachzuegler_stand_15_11": {
-        "likes": 1706,
-        "kommentare": 67,
-        "teilen": 299
-      },
-      "nachzuegler_stand_16_11": {
-        "likes": 1712,
-        "kommentare": 67,
-        "teilen": 299
-      }
-    },
-    "4": {
-      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7707683408557657376",
-      "aufrufe": 32400,
-      "likes": 2209,
-      "kommentare": 333,
-      "teilen": 583,
-      "speicherungen": 268,
-      "follower_gesamt": 6377,
-      "follower_neu": 4753,
-      "abrechnung": {
-        "likes": 2209,
-        "kommentare": 666,
-        "teilen": 2915,
-        "follower": 47530,
-        "summe": 53320,
-        "nachzuegler_tag1": 5479,
-        "nachzuegler_tag2": 19796,
-        "nachzuegler_tag3": 1690,
-        "nachzuegler_summe": 26965,
-        "summe_inkl_nachzuegler": 80285
-      },
-      "spende_top": {
-        "name": "usxrr941",
-        "text": "Spende 1000 subs",
-        "likes": 45,
-        "subs": 1000,
-        "betrag": 3000,
-        "annahme": "1 Sub = 3 EUR"
-      },
-      "spende_weitere": [
-        {
-          "name": "abd_teamclipsi",
-          "text": "Ich spende 500.000 subs",
-          "likes": 250
-        },
-        {
-          "name": "rene.klg22",
-          "text": "Du hast einen Betrug aufgedeckt daher Anwalt nehmen und gegen Chad Anzeige machen",
-          "likes": 23
-        },
-        {
-          "name": "thegoat_0999",
-          "text": "Ich bin professioneller Anwalt ich brauche kein Geld nimm mich",
-          "likes": 3
-        }
-      ],
-      "abstimmung": {
-        "stimmen": 3604,
-        "prozent_B": 94,
-        "prozent_A": 6,
-        "B": 3388,
-        "A": 216,
-        "ergebnis": "B (Anwalt aus dem Chat)",
-        "quelle": "vom Nutzer (TikTok-Umfrage)"
-      },
-      "stand": "2026-11-14 per Apify",
-      "nachzuegler_stand_15_11": {
-        "likes": 2352,
-        "kommentare": 340,
-        "teilen": 593
-      },
-      "nachzuegler_stand_16_11": {
-        "likes": 2359,
-        "kommentare": 341,
-        "teilen": 593
-      }
-    },
-    "5": {
-      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7707996187026017568",
-      "aufrufe": 2989,
-      "likes": 339,
-      "kommentare": 35,
-      "teilen": 266,
-      "follower_gesamt": 6510,
-      "follower_neu": 133,
-      "abrechnung": {
-        "likes": 339,
-        "kommentare": 70,
-        "teilen": 1330,
-        "follower": 1330,
-        "summe": 3069,
-        "nachzuegler_tag1": 110,
-        "nachzuegler_tag2": 971,
-        "nachzuegler_tag3": 73,
-        "nachzuegler_tag4": 207,
-        "nachzuegler_summe": 1361,
-        "summe_inkl_nachzuegler": 4430
-      },
-      "spende_top": {
-        "name": "ricky_pro9",
-        "text": "Ich Spende 1000 subs",
-        "likes": 1,
-        "subs": 1000,
-        "betrag": 3000,
-        "annahme": "1 Sub = 3 EUR"
-      },
-      "spende_weitere": [
-        {
-          "name": "ld27708",
-          "text": "Ich spende 500.000 Subs",
-          "likes": 19
-        },
-        {
-          "name": "novyx730",
-          "text": "Ich Spende Mouse & Keyboard",
-          "likes": 2
-        }
-      ],
-      "abstimmung": {
-        "stimmen": 402,
-        "prozent_A": 81,
-        "prozent_B": 19,
-        "A": 326,
-        "B": 76,
-        "ergebnis": "A (Chad vor Gericht)",
-        "quelle": "vom Nutzer (TikTok-Umfrage)"
-      },
-      "stand": "2026-11-15 per Apify",
-      "nachzuegler_stand_16_11": {
-        "likes": 354,
-        "kommentare": 37,
-        "teilen": 266
-      }
-    },
-    "6": {
-      "url": "https://www.tiktok.com/@streameroderobdachlos/video/7708365874574396704",
-      "aufrufe": 1198,
-      "likes": 150,
-      "kommentare": 12,
-      "teilen": 31,
-      "follower_gesamt": 6499,
-      "follower_neu": 0,
-      "hinweis": "Follower 6.499 (vorher 6.510, -11): als 0 neue gerechnet. Nur ca. 1 Tag online, wenig Reichweite.",
-      "abrechnung": {
-        "likes": 150,
-        "kommentare": 24,
-        "teilen": 155,
-        "follower": 0,
-        "summe": 329,
-        "nachzuegler_tag1": 14,
-        "nachzuegler_tag2": 5,
-        "nachzuegler_tag3": 6,
-        "nachzuegler_tag4": 9,
-        "nachzuegler_tag5": 19,
-        "nachzuegler_summe": 53,
-        "summe_inkl_nachzuegler": 382
-      },
-      "spende_kandidaten": [
-        {
-          "name": "marco.dtc227",
-          "text": "Ich Spende 750 subs",
-          "likes": 1,
-          "subs": 750,
-          "betrag": 2250
-        },
-        {
-          "name": "sophie.blk20",
-          "text": "5000 subs",
-          "likes": 1,
-          "subs": 5000,
-          "betrag": 15000
-        },
-        {
-          "name": "der.mit.riss.problem",
-          "text": "Ich spende 2tausend subs",
-          "likes": 0,
-          "subs": 2000,
-          "betrag": 6000
-        },
-        {
-          "name": "jadon.889",
-          "text": "Ich hab ein Go Fund me link erstellt und spende 1000€",
-          "likes": 5
-        }
-      ],
-      "stand": "2026-11-16 per Apify"
-    },
-    "7": {
-      "url": null,
-      "aufrufe": 1630,
-      "likes": 195,
-      "kommentare": 50,
-      "teilen": 98,
-      "follower_neu": 34,
-      "abrechnung": {
-        "likes": 195,
-        "kommentare": 100,
-        "teilen": 490,
-        "follower": 340,
-        "summe": 1125,
-        "nachzuegler_summe": 0,
-        "summe_inkl_nachzuegler": 1125
-      },
-      "abstimmung": {
-        "ergebnis": "B (Goat prüft den Vertrag)",
-        "quelle": "vom Nutzer, ohne Zahlen"
-      },
-      "spende_top": null,
-      "stand": "2026-11-17 per Screenshot (Apify-Limit erreicht, Nachzügler nicht berechnet)"
+    {
+     "name": "user964455198",
+     "text": "Ich spende 7€ pro view",
+     "likes": 0
     }
+   ],
+   "stand": "2026-11-11 per Apify-Task streamerobdachlos",
+   "nachzuegler": {
+    "likes": 133,
+    "kommentare": 7,
+    "teilen": 8,
+    "summe": 187,
+    "hinweis": "Stand 12.11.: Likes 198, Komm. 27, Teilen 152 (bei Abrechnung Tag 2 waren es 65/20/144)"
+   },
+   "nachzuegler_stand_13_11": {
+    "likes": 229,
+    "kommentare": 27,
+    "teilen": 153
+   },
+   "nachzuegler_stand_14_11": {
+    "likes": 4340,
+    "kommentare": 146,
+    "teilen": 379,
+    "aufrufe": 99600
+   },
+   "nachzuegler_stand_15_11": {
+    "likes": 4429,
+    "kommentare": 154,
+    "teilen": 380
+   },
+   "nachzuegler_stand_16_11": {
+    "likes": 4436,
+    "kommentare": 155,
+    "teilen": 381
+   }
   },
-  "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
-  "followers_total": 6499,
-  "apify_hinweis": "Monatslimit 5 USD erreicht (Reset 10.12.). Zahlen bis dahin per Screenshot/Hand."
+  "2": {
+   "url": "https://www.tiktok.com/@streameroderobdachlos/video/7706889481516895520",
+   "aufrufe": 58700,
+   "likes": 6206,
+   "kommentare": 232,
+   "teilen": 1693,
+   "speicherungen": 523,
+   "follower_gesamt": 1241,
+   "follower_neu": 1219,
+   "abrechnung": {
+    "likes": 6206,
+    "kommentare": 464,
+    "teilen": 8465,
+    "follower": 12190,
+    "summe": 27325,
+    "nachzuegler_tag1": 187,
+    "summe_inkl_nachzuegler": 27512
+   },
+   "spende_top": {
+    "name": "milan123368",
+    "text": "1000sub Bombe",
+    "likes": 649,
+    "subs": 1000,
+    "betrag": 3000,
+    "annahme": "1 Sub = 3 EUR"
+   },
+   "spende_weitere": [
+    {
+     "name": "mian_schwabel9850",
+     "text": "ne million auf entspannt würde ich dir geben",
+     "likes": 86
+    },
+    {
+     "name": "fxnn_1965",
+     "text": "Spende 100000 subs",
+     "likes": 38
+    },
+    {
+     "name": "novyx730",
+     "text": "Ich Spende ein Gaming PC mit Keyboard & Tastatur",
+     "likes": 2
+    },
+    {
+     "name": "mats3616",
+     "text": "Ich gebe 1000 euro für jede chilli die du isst",
+     "likes": 1
+    }
+   ],
+   "abstimmung": {
+    "stimmen": 3980,
+    "prozent_A": 58,
+    "A": 2308,
+    "B": 1672,
+    "ergebnis": "A (Pixel als Mod einstellen)",
+    "quelle": "vom Nutzer (TikTok-Umfrage), Stimmen aus Prozent gerechnet"
+   },
+   "stand": "2026-11-12 per Apify",
+   "nachzuegler_stand_13_11": {
+    "likes": 7863,
+    "kommentare": 290,
+    "teilen": 1896,
+    "aufrufe": 77100
+   },
+   "nachzuegler_stand_14_11": {
+    "likes": 23300,
+    "kommentare": 532,
+    "teilen": 2671,
+    "aufrufe": 459500
+   },
+   "nachzuegler_stand_15_11": {
+    "likes": 24100,
+    "kommentare": 550,
+    "teilen": 2698
+   },
+   "nachzuegler_stand_16_11": {
+    "likes": 24100,
+    "kommentare": 550,
+    "teilen": 2699
+   }
+  },
+  "3": {
+   "url": "https://www.tiktok.com/@streameroderobdachlos/video/7707250440601111840",
+   "aufrufe": 3113,
+   "likes": 416,
+   "kommentare": 38,
+   "teilen": 216,
+   "speicherungen": 57,
+   "follower_gesamt": 1624,
+   "follower_neu": 383,
+   "abrechnung": {
+    "likes": 416,
+    "kommentare": 76,
+    "teilen": 1080,
+    "follower": 3830,
+    "summe": 5402,
+    "nachzuegler_tag2": 2788,
+    "nachzuegler_tag1": 36,
+    "summe_inkl_nachzuegler": 8226,
+    "summe_inkl_nachzuegler_und_spende": 8976
+   },
+   "spende_kandidaten": [
+    {
+     "name": "fabrice.bhmer7",
+     "text": "ich Spende 250 subs",
+     "likes": 18,
+     "subs": 250,
+     "betrag": 750,
+     "annahme": "1 Sub = 3 EUR"
+    },
+    {
+     "name": "louis0711111",
+     "text": "5000 subs challenge nicht lachen mit mir",
+     "likes": 8
+    },
+    {
+     "name": "abd_teamclipsi",
+     "text": "400 sabs",
+     "likes": 3
+    },
+    {
+     "name": "e616074",
+     "text": "Ich spende such 5000subs",
+     "likes": 2
+    },
+    {
+     "name": "269_milan",
+     "text": "Ich sube 5000 subs + 100€",
+     "likes": 2
+    }
+   ],
+   "stand": "2026-11-13 per Apify",
+   "abstimmung": {
+    "stimmen": 589,
+    "prozent_B": 83,
+    "prozent_A": 17,
+    "A": 100,
+    "B": 489,
+    "ergebnis": "B (Chad bloßstellen)",
+    "quelle": "vom Nutzer (TikTok-Umfrage)"
+   },
+   "spende_top": {
+    "name": "fabrice.bhmer7",
+    "text": "ich Spende 250 subs",
+    "likes": 18,
+    "subs": 250,
+    "betrag": 750,
+    "annahme": "1 Sub = 3 EUR"
+   },
+   "nachzuegler_stand_14_11": {
+    "likes": 1635,
+    "kommentare": 66,
+    "teilen": 299,
+    "aufrufe": 23300
+   },
+   "nachzuegler_stand_15_11": {
+    "likes": 1706,
+    "kommentare": 67,
+    "teilen": 299
+   },
+   "nachzuegler_stand_16_11": {
+    "likes": 1712,
+    "kommentare": 67,
+    "teilen": 299
+   }
+  },
+  "4": {
+   "url": "https://www.tiktok.com/@streameroderobdachlos/video/7707683408557657376",
+   "aufrufe": 32400,
+   "likes": 2209,
+   "kommentare": 333,
+   "teilen": 583,
+   "speicherungen": 268,
+   "follower_gesamt": 6377,
+   "follower_neu": 4753,
+   "abrechnung": {
+    "likes": 2209,
+    "kommentare": 666,
+    "teilen": 2915,
+    "follower": 47530,
+    "summe": 53320,
+    "nachzuegler_tag1": 5479,
+    "nachzuegler_tag2": 19796,
+    "nachzuegler_tag3": 1690,
+    "nachzuegler_summe": 26965,
+    "summe_inkl_nachzuegler": 80285
+   },
+   "spende_top": {
+    "name": "usxrr941",
+    "text": "Spende 1000 subs",
+    "likes": 45,
+    "subs": 1000,
+    "betrag": 3000,
+    "annahme": "1 Sub = 3 EUR"
+   },
+   "spende_weitere": [
+    {
+     "name": "abd_teamclipsi",
+     "text": "Ich spende 500.000 subs",
+     "likes": 250
+    },
+    {
+     "name": "rene.klg22",
+     "text": "Du hast einen Betrug aufgedeckt daher Anwalt nehmen und gegen Chad Anzeige machen",
+     "likes": 23
+    },
+    {
+     "name": "thegoat_0999",
+     "text": "Ich bin professioneller Anwalt ich brauche kein Geld nimm mich",
+     "likes": 3
+    }
+   ],
+   "abstimmung": {
+    "stimmen": 3604,
+    "prozent_B": 94,
+    "prozent_A": 6,
+    "B": 3388,
+    "A": 216,
+    "ergebnis": "B (Anwalt aus dem Chat)",
+    "quelle": "vom Nutzer (TikTok-Umfrage)"
+   },
+   "stand": "2026-11-14 per Apify",
+   "nachzuegler_stand_15_11": {
+    "likes": 2352,
+    "kommentare": 340,
+    "teilen": 593
+   },
+   "nachzuegler_stand_16_11": {
+    "likes": 2359,
+    "kommentare": 341,
+    "teilen": 593
+   }
+  },
+  "5": {
+   "url": "https://www.tiktok.com/@streameroderobdachlos/video/7707996187026017568",
+   "aufrufe": 2989,
+   "likes": 339,
+   "kommentare": 35,
+   "teilen": 266,
+   "follower_gesamt": 6510,
+   "follower_neu": 133,
+   "abrechnung": {
+    "likes": 339,
+    "kommentare": 70,
+    "teilen": 1330,
+    "follower": 1330,
+    "summe": 3069,
+    "nachzuegler_tag1": 110,
+    "nachzuegler_tag2": 971,
+    "nachzuegler_tag3": 73,
+    "nachzuegler_tag4": 207,
+    "nachzuegler_summe": 1361,
+    "summe_inkl_nachzuegler": 4430
+   },
+   "spende_top": {
+    "name": "ricky_pro9",
+    "text": "Ich Spende 1000 subs",
+    "likes": 1,
+    "subs": 1000,
+    "betrag": 3000,
+    "annahme": "1 Sub = 3 EUR"
+   },
+   "spende_weitere": [
+    {
+     "name": "ld27708",
+     "text": "Ich spende 500.000 Subs",
+     "likes": 19
+    },
+    {
+     "name": "novyx730",
+     "text": "Ich Spende Mouse & Keyboard",
+     "likes": 2
+    }
+   ],
+   "abstimmung": {
+    "stimmen": 402,
+    "prozent_A": 81,
+    "prozent_B": 19,
+    "A": 326,
+    "B": 76,
+    "ergebnis": "A (Chad vor Gericht)",
+    "quelle": "vom Nutzer (TikTok-Umfrage)"
+   },
+   "stand": "2026-11-15 per Apify",
+   "nachzuegler_stand_16_11": {
+    "likes": 354,
+    "kommentare": 37,
+    "teilen": 266
+   }
+  },
+  "6": {
+   "url": "https://www.tiktok.com/@streameroderobdachlos/video/7708365874574396704",
+   "aufrufe": 1198,
+   "likes": 150,
+   "kommentare": 12,
+   "teilen": 31,
+   "follower_gesamt": 6499,
+   "follower_neu": 0,
+   "hinweis": "Follower 6.499 (vorher 6.510, -11): als 0 neue gerechnet. Nur ca. 1 Tag online, wenig Reichweite.",
+   "abrechnung": {
+    "likes": 150,
+    "kommentare": 24,
+    "teilen": 155,
+    "follower": 0,
+    "summe": 329,
+    "nachzuegler_tag1": 14,
+    "nachzuegler_tag2": 5,
+    "nachzuegler_tag3": 6,
+    "nachzuegler_tag4": 9,
+    "nachzuegler_tag5": 19,
+    "nachzuegler_summe": 53,
+    "summe_inkl_nachzuegler": 382
+   },
+   "spende_kandidaten": [
+    {
+     "name": "marco.dtc227",
+     "text": "Ich Spende 750 subs",
+     "likes": 1,
+     "subs": 750,
+     "betrag": 2250
+    },
+    {
+     "name": "sophie.blk20",
+     "text": "5000 subs",
+     "likes": 1,
+     "subs": 5000,
+     "betrag": 15000
+    },
+    {
+     "name": "der.mit.riss.problem",
+     "text": "Ich spende 2tausend subs",
+     "likes": 0,
+     "subs": 2000,
+     "betrag": 6000
+    },
+    {
+     "name": "jadon.889",
+     "text": "Ich hab ein Go Fund me link erstellt und spende 1000€",
+     "likes": 5
+    }
+   ],
+   "stand": "2026-11-16 per Apify"
+  },
+  "7": {
+   "url": null,
+   "aufrufe": 1630,
+   "likes": 195,
+   "kommentare": 50,
+   "teilen": 98,
+   "follower_neu": 34,
+   "abrechnung": {
+    "likes": 195,
+    "kommentare": 100,
+    "teilen": 490,
+    "follower": 340,
+    "summe": 1125,
+    "nachzuegler_summe": 0,
+    "summe_inkl_nachzuegler": 1125
+   },
+   "abstimmung": {
+    "ergebnis": "B (Goat prüft den Vertrag)",
+    "quelle": "vom Nutzer, ohne Zahlen"
+   },
+   "spende_top": null,
+   "stand": "2026-11-17 per Screenshot (Apify-Limit erreicht, Nachzügler nicht berechnet)"
+  },
+  "8": {
+   "url": null,
+   "aufrufe": 1234,
+   "likes": 120,
+   "kommentare": 27,
+   "teilen": 39,
+   "follower_neu": 5,
+   "abrechnung": {
+    "likes": 120,
+    "kommentare": 54,
+    "teilen": 195,
+    "follower": 50,
+    "summe": 419,
+    "nachzuegler_summe": 0,
+    "summe_inkl_nachzuegler": 419
+   },
+   "abstimmung": {
+    "ergebnis": "A (Altbau mit Balkon)",
+    "quelle": "Screen-Recording 19.11.: 16 von 27 Kommentaren sichtbar, 9x A, 7x B; keine Prozentzahl zeigen"
+   },
+   "spende_top": {
+    "name": "Mateo",
+    "text": "Ich spende 15000 subs",
+    "subs": 15000,
+    "betrag": 45000
+   },
+   "stand": "2026-11-19 per Screen-Recording (Apify-Limit erreicht)"
+  }
+ },
+ "hinweis": "Nach jeder Folge Zahlen eintragen. Bonus fuer Folge N+1 = likes*1 + kommentare*2 + teilen*5 + follower_neu*10 + spende.betrag",
+ "followers_total": 6551,
+ "apify_hinweis": "Monatslimit 5 USD erreicht (Reset 10.12.). Zahlen bis dahin per Screenshot/Hand."
 }

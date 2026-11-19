@@ -1,0 +1,8 @@
+# STREAMER ODER OBDACHLOS? Tag 9 · Stimme: kowalski · jede Zeile einzeln erzeugen, Datei-Nummer = Zeilen-Nr.
+
+# Zeile 13 (kowalski)
+[firm] Herr Berger. Ich habe die Wohnung unter Ihrer gemietet. Ich höre alles.
+
+# Zeile 15 (kowalski)
+[soft] Nein. Das war ein Plan.
+
