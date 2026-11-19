@@ -358,6 +358,77 @@ def card_rule(o, n=2):
     return cached(("rule", o.get("title"), n, bool(o.get("share"))), mk)
 
 
+def card_rules4(o, n):
+    """HOOK-/REGEL-KARTE 'SO SPIELST DU MIT': vier grosse Zeilen (Like, Follower, Share, Aufruf), n Zeilen sichtbar."""
+    def mk():
+        c = Cv(980, 1190)
+        c.rect(10, 10, 970, 1180, (20, 14, 52, 250), r=52, ow=12, oc=GOLD)
+        c.text((490, 92), "SO SPIELST DU MIT", 78, GOLD, ow=7)
+        c.text((490, 164), "SPIELGELD · MAX' WEG ZUR MILLION", 36, (200, 190, 240, 255), ow=4, f="bold")
+        rows = [("1 LIKE", "= 1 €", GREEN, "heart"), ("1 FOLLOWER", "= 5 €", GOLD, "person"),
+                ("1 SHARE", "= 2 €", (110, 255, 160), "share"), ("1 AUFRUF", "= 2 €", CYAN, "eye")]
+        for i, (lab, val, col, ic) in enumerate(rows[:n]):
+            y0 = 215 + i * 215
+            c.rect(40, y0, 940, y0 + 190, (45, 36, 92, 255), r=34, ow=9)
+            cx, cy = 150, y0 + 95
+            if ic == "heart":
+                c.ell(cx - 26, cy - 14, 32, 32, (255, 70, 110, 255)); c.ell(cx + 26, cy - 14, 32, 32, (255, 70, 110, 255))
+                c.poly([(cx - 56, cy + 2), (cx + 56, cy + 2), (cx, cy + 62)], (255, 70, 110, 255))
+            elif ic == "person":
+                c.ell(cx, cy - 22, 30, 30, (110, 200, 255, 255), ow=6); c.pie((cx - 56, cy + 12, cx + 56, cy + 116), 180, 360, (110, 200, 255, 255), ow=6)
+                c.rect(cx + 40, cy - 56, cx + 50, cy - 18, WHITE + (255,)); c.rect(cx + 26, cy - 42, cx + 64, cy - 32, WHITE + (255,))
+            elif ic == "share":
+                c.poly([(cx - 52, cy + 44), (cx - 52, cy - 6), (cx - 6, cy - 6), (cx - 6, cy - 40), (cx + 56, cy + 8), (cx - 6, cy + 56), (cx - 6, cy + 24), (cx - 20, cy + 24)],
+                       (110, 255, 160, 255), ow=7)
+            else:
+                c.ell(cx, cy, 62, 40, WHITE + (255,), ow=7); c.ell(cx, cy, 24, 24, (60, 120, 220, 255), ow=5); c.ell(cx, cy, 9, 9, OUT + (255,))
+            c.text((235, cy + 2), lab, 76 if len(lab) < 9 else 56, WHITE, anchor="lm", ow=7)
+            c.text((920, cy + 2), val, 82, col, anchor="rm", ow=8)
+        if n >= 4:
+            c.text((490, 1118), "ALLES SPIELGELD · 100 TAGE", 40, WHITE, ow=5)
+        return c.out()
+    return cached(("rules4", id(o), n), mk)
+
+
+def card_weg(o, n):
+    """Mitte-Erklaerung: Konto-Balken zur Million, vier Wege (liken, folgen, teilen, ansehen), A/B-Streifen. n = Anzahl erreichter Zeitpunkte."""
+    def mk():
+        c = Cv(960, 690)
+        c.rect(10, 10, 950, 680, (20, 14, 52, 250), r=46, ow=11, oc=GOLD)
+        c.text((480, 66), "WEG ZUR MILLION", 56, GOLD, ow=5)
+        c.rect(50, 108, 910, 168, (45, 36, 92, 255), r=26, ow=8)
+        prog = max(0.03, min(1.0, o["konto"] / 1_000_000))
+        c.rect(58, 116, 58 + 844 * prog, 160, GOLD + (255,), r=18)
+        c.text((480, 204), f"KONTO {o['konto']:,} € VON 1.000.000 €".replace(",", "."), 40, WHITE, ow=6)
+        chips = [("LIKEN", (255, 70, 110)), ("FOLGEN", (110, 200, 255)), ("TEILEN", (110, 255, 160)), ("ANSEHEN", (255, 214, 90))]
+        for i, (lab, col) in enumerate(chips):
+            if n < 2 + i:
+                continue
+            x0 = 50 + (i % 2) * 440
+            y0 = 248 + (i // 2) * 118
+            c.rect(x0, y0, x0 + 420, y0 + 100, (45, 36, 92, 255), r=28, ow=8, oc=col)
+            c.ell(x0 + 56, y0 + 50, 26, 26, col + (255,), ow=5)
+            c.text((x0 + 100, y0 + 52), lab, 52, WHITE, anchor="lm", ow=6)
+        if n >= 6:
+            c.rect(50, 490, 910, 665, (30, 140, 80, 255), r=34, ow=9)
+            c.ell(130, 577, 50, 50, WHITE + (255,), ow=7); c.text((130, 581), "A", 64, (30, 140, 80, 255), ow=0)
+            c.ell(830, 577, 50, 50, WHITE + (255,), ow=7); c.text((830, 581), "B", 64, (170, 30, 50, 255), ow=0)
+            c.text((480, 536), "IHR ENTSCHEIDET", 50, WHITE, ow=6)
+            c.text((480, 604), "A ODER B IM KOMMENTAR", 36, (220, 255, 230, 255), ow=5)
+        return c.out()
+    return cached(("weg", id(o), n), mk)
+
+
+def card_zzz(lt):
+    c = Cv(360, 360)
+    for i, (x, y, sz) in enumerate(((60, 300, 64), (140, 200, 88), (230, 90, 116))):
+        ph = (lt * 0.8 + i * 0.33) % 1.0
+        a = 255 if ph < 0.75 else int(255 * (1 - (ph - 0.75) / 0.25))
+        c.text((x + 6 * math.sin(lt * 2 + i), y - 14 * ph), "Z", sz, (200, 220, 255, a), ow=7, oc=(26, 16, 51, a))
+    return c.out()
+
+
+
 def card_donate(o, n=3):
     """SPENDEN-BOX: Geld / Gegenstaende / Jobangebote (Zeilen erscheinen nacheinander)."""
     def mk():
@@ -688,6 +759,24 @@ def draw_overlay(base, o, lt, shot_dur, ctx):
         if n_r >= 1:
             im = card_btc(o, min(n_r, 3))
             pasteo(base, im, 540, 335 + im.height * 0.72 / 2, pop * 0.72, fade)
+    elif k == "rules4":
+        n_r = sum(1 for tt in o["at"] if lt >= tt) if "at" in o else 4
+        if n_r >= 1:
+            pasteo(base, card_rules4(o, n_r), 540, 940, pop * 0.96 if n_r == 1 else 0.96, fade)
+    elif k == "weg":
+        n_r = max(1, sum(1 for tt in o["at"] if lt >= tt)) if "at" in o else 6
+        pasteo(base, card_weg(o, n_r), 540, 330 + 690 / 2, pop, fade)
+    elif k == "zzz":
+        pasteo(base, card_zzz(lt), 215, 640, 1.0, fade)
+    elif k == "nacht_cold":
+        import nacht
+        nacht.draw_cold(base, o, lt)
+    elif k == "nacht_sneak":
+        import nacht
+        nacht.draw_sneak(base, o, lt)
+    elif k == "nacht_stellen":
+        import nacht
+        nacht.draw_stellen(base, o, lt, get_bg("nacht"))
     elif k == "sticker":
         pasteo(base, card_sticker(o), 540, o.get("y", 480), pop, fade)
     elif k == "key":

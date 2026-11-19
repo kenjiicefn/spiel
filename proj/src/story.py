@@ -1907,6 +1907,131 @@ def tag12(variant="A"):
     }
 
 
+def tag13(variant="A"):
+    """Tag 13: Abstimmung Tag 12 = A (Einweihungsfest, ohne Stimmenzahl). Cold Open (Nacht, Einbrecher-Schatten), Hook-Karte mit den Spielregeln,
+    kurzer Rueckblick (rt-Clips Tag 12), Abrechnung (nur Tag-12-Video), Mitte-Erklaerung, Einbruch-Szene mit Brandt, Zettel, Mama, Endkarte Folge 14.
+    Keine Ausgaben, Konto bleibt bei 179.902,47."""
+    from numwords import num_de
+    d0 = lambda v: f"{v:,}".replace(",", ".")
+    LIKES, SHARES, VIEWS = 69, 32, 579                    # 0 neue Follower: keine Follower-Zeile
+    B1 = LIKES + SHARES * 2 + VIEWS * 2                   # 1.291
+    K0 = 178611.47
+    K1 = round(K0 + B1, 2)                                # 179.902,47
+    assert B1 == 1291 and K1 == 179902.47
+    RT12 = (12, "A", "tag-12/audio/timing-A.json")
+    ch_end = dict(kind="choice", t=0.0, q="WAS MACHT MAX?", qw=17, next=14, share=True, footer="short",
+                  a=("Die Polizei rufen", ["POLIZEI 110", "SICHER IST SICHER"]),
+                  b=("Selbst nachsehen", ["WAS WOLLTE ER?", "ZETTEL-SPUR"]))
+    MX = dict(y=1230, x=690, scale=0.55)
+    BR = dict(kind="figure", who="brandt", x=230, feet=1330, scale=0.8)
+    shots = [
+        {"id": "t14c", "bg": "nacht", "nohud": True, "hud": {"konto": K0, "rw": 0}, "char": None, "hold": 4.6,
+         "ov": [dict(kind="nacht_cold", t=0.0, at=["l1"]),
+                dict(kind="sticker", t=0.9, y=210, col="r", label="TAG 13", val="EINBRUCH?", snd="alert")],
+         "sfx": [(0.0, "Dunkle Drone"), (0.0, "Spannungs-Puls, Herzklopfen"), (1.6, "Knarren, Dielenboden"), ("l1", "Taschenlampe klickt"),
+                 (4.6, "Spannungs-Puls, Herzklopfen")],
+         "lines": [
+             L("max", "[whispers] Zwei Uhr nachts. Da ist jemand in der Wohnung.", "ZWEI UHR *NACHTS.* DA IST *JEMAND* IN DER WOHNUNG."),
+             L("max", "[whispers] Das ist nicht Mama.", "DAS IST NICHT *MAMA.*"),
+         ]},
+        {"id": "t14h", "bg": "dark", "hud": {"konto": K0, "rw": 0}, "char": None, "hold": 1.0,
+         "ov": [dict(kind="rules4", t=0.0, at=["l0#2", "l0#6", "l0#9", "l0#12"])],
+         "sfx": [(0.0, "Orchester-Hit")],
+         "lines": [
+             L("max", "Neu hier? Jeder Like ein Euro, jeder Follower fünf, jedes Teilen zwei, jeder Aufruf zwei. Alles Spielgeld, ihr entscheidet am Ende.",
+               "NEU HIER? *JEDER LIKE* EIN EURO, *JEDER FOLLOWER* FÜNF, *JEDES TEILEN* ZWEI, *JEDER AUFRUF* ZWEI. ALLES *SPIELGELD,* IHR ENTSCHEIDET AM ENDE."),
+         ]},
+        {"id": "t14r", "bg": "dark", "hud": {"konto": K0, "rw": 0}, "char": None, "hold": 0.3,
+         "clips": [dict(rt=RT12, ss=33.0, dur=2.3), dict(rt=RT12, ss=68.0, dur=2.3), dict(rt=RT12, ss=78.2, dur=2.3)],
+         "sfx": [(0.0, "Whoosh, Karte fährt ein")],
+         "lines": [L("max", "[fast] Bisher: Wir haben Möbel gekauft, und Brandt kennt unser Sofa. Ihr habt entschieden: Einweihungsfest!",
+                     "BISHER: WIR HABEN *MÖBEL* GEKAUFT, UND *BRANDT* KENNT UNSER *SOFA.* IHR HABT ENTSCHIEDEN: *EINWEIHUNGSFEST!*")]},
+        {"id": "t14a", "bg": "dark", "hud": {"konto": K0, "rw": 0},
+         "hud_events": [("l3#4", {"konto": K1})],
+         "char": dict(pose="armsup", face="joy", y=1230, scale=0.55),
+         "ov": [dict(kind="sticker", t=0.0, until="l1#0", y=440, col="g", label="OPTION", val="A GEWINNT", snd="kaching"),
+                dict(kind="math", t="l1#0", at=["l1#0", "l1#2", "l2#0", "l3#0"],
+                     rows=[(f"{d0(LIKES)} LIKES × 1 €", "w"), (f"{d0(SHARES)} SHARES × 2 €", "w"),
+                           (f"{d0(VIEWS)} AUFRUFE × 2 €", "w"), (f"= +{d0(B1)} €", "g")]),
+                dict(kind="konto_pop", t="l3#4", text=f"+{d0(B1)} €")],
+         "sfx": [("l1#0", "Kassen-Klingeln"), ("l3#4", "Kassen-Klingeln")],
+         "lines": [
+             L("max", "[excited] A hat gewonnen!", "*A* HAT GEWONNEN!"),
+             L("max", f"{num_de(LIKES)} Likes, {num_de(SHARES)} Shares.", f"*{d0(LIKES)} LIKES,* *{d0(SHARES)} SHARES.*"),
+             L("max", f"Dazu {num_de(VIEWS)} Aufrufe, zwei Euro das Stück.", f"DAZU *{d0(VIEWS)} AUFRUFE,* 2 € DAS STÜCK."),
+             L("max", f"[excited] Zusammen {num_de(B1)} Euro. Das Konto: über {num_de(179000)} Euro!",
+               f"ZUSAMMEN *{d0(B1)} €.* DAS KONTO: ÜBER *179.000 €!*"),
+         ]},
+        {"id": "t14e", "bg": "dark", "hud": {"konto": K1, "rw": 0},
+         "char": dict(pose="pointcam", face="smug", y=1230, scale=0.55),
+         "ov": [dict(kind="weg", t=0.0, konto=int(K1), at=["l0#3", "l0#7", "l0#8", "l0#9", "l0#10", "l0#14"])],
+         "sfx": [],
+         "lines": [
+             L("max", "So wächst das Konto bis zur Million: liken, folgen, teilen, ansehen. Und ihr entscheidet per A oder B in den Kommentaren.",
+               "SO WÄCHST DAS *KONTO* BIS ZUR *MILLION:* LIKEN, FOLGEN, TEILEN, ANSEHEN. UND IHR ENTSCHEIDET PER *A* ODER *B* IN DEN KOMMENTAREN."),
+         ]},
+        {"id": "t14q", "bg": "nacht", "hud": {"konto": K1, "rw": 0}, "hold": 4.0,
+         "char": dict(pose="hold", face="worry", **MX),
+         "ov": [dict(kind="nacht_sneak", t=0.0), dict(kind="zzz", t=0.4)],
+         "sfx": [(0.0, "Dunkle Drone"), (0.4, "Schritte schleichen"), (1.6, "Knarren, Dielenboden"), (2.4, "Spannungs-Puls, Herzklopfen")],
+         "lines": []},
+        {"id": "t14n", "bg": "nacht", "hud": {"konto": K1, "rw": 0},
+         "char": dict(pose="hold", face="worry", **MX),
+         "ov": [dict(kind="zzz", t=0.2), dict(BR, t="l2", arms="down", face="stern")],
+         "sfx": [(0.0, "Schritte schleichen"), ("l1", "Klopfen an der Tür"), ("l2", "Spannungs-Puls, Herzklopfen")],
+         "lines": [
+             L("max", "[whispers] Mama schläft. Ich schleiche mal nach vorn.", "MAMA *SCHLÄFT.* ICH SCHLEICHE MAL NACH VORN."),
+             L("max", "[whispers] Wer klopft denn jetzt?", "WER *KLOPFT* DENN JETZT?"),
+             L("beamter", "Leise, Max. Jemand ist in Ihrer Wohnung.", "BRANDT: LEISE, MAX. *JEMAND* IST IN IHRER WOHNUNG."),
+         ]},
+        {"id": "t14b", "bg": "nacht", "hud": {"konto": K1, "rw": 0}, "hold": 2.2,
+         "char": dict(pose="point", face="scream", **MX),
+         "char_at": [("l0", dict(pose="hold", face="shock")), ("l1", dict(pose="point", face="scream")), ("l2", dict(pose="handshead", face="shock"))],
+         "ov": [dict(kind="nacht_stellen", t=0.0, at=["l0", "l1", "l2"], bx=BR["x"], bfeet=BR["feet"], bscale=BR["scale"]),
+                dict(BR, t=0.0, arms="torch", face="stern"),
+                dict(kind="sticker", t="l1", y=440, col="r", label="ALARM", val="EINBRUCH", snd="alert")],
+         "sfx": [("l0", "Taschenlampe klickt"), ("l1+0.5", "Schritte rennen"), ("l1+1.3", "Balkontür schiebt"), ("l2", "Orchester-Hit")],
+         "lines": [
+             L("beamter", "Da. Hinter dem Sofa.", "BRANDT: DA. HINTER DEM *SOFA.*"),
+             L("max", "[shouting] Stehen bleiben!", "*STEHEN* BLEIBEN!"),
+             L("max", "[nervous] Er ist über den Balkon!", "ER IST ÜBER DEN *BALKON!*"),
+         ]},
+        {"id": "t14z", "bg": "nacht", "hud": {"konto": K1, "rw": 0}, "hold": 1.6,
+         "char": dict(pose="hold", face="worry", **MX),
+         "ov": [dict(BR, t=0.0, arms="fold", face="stern"),
+                dict(kind="note", t="l1", text=["ICH WEISS,", "WAS IN DER", "WOHNUNG IST.", "– ???"])],
+         "sfx": [("l0", "Papier"), ("l1", "Orchester-Hit"), ("l2", "Spannungs-Puls, Herzklopfen")],
+         "lines": [
+             L("max", "[whispers] Er hat einen Zettel dagelassen.", "ER HAT EINEN *ZETTEL* DAGELASSEN."),
+             L("max", "Ich weiß, was in der Wohnung ist.", "ICH WEISS, WAS IN DER *WOHNUNG* IST."),
+             L("beamter", "Der kommt wieder, Max.", "BRANDT: DER KOMMT *WIEDER,* MAX."),
+         ]},
+        {"id": "t14m", "bg": "nacht", "hud": {"konto": K1, "rw": 0}, "hold": 1.6,
+         "char": dict(pose="handshead", face="shock", y=1230, x=400, scale=0.55),
+         "ov": [dict(kind="mama_door", t=0.0)],
+         "sfx": [(0.0, "Tür knallt")],
+         "lines": [
+             L("mama", "[warm] Was ist denn hier los?", "MAMA: WAS IST DENN HIER *LOS?*"),
+             L("max", "[nervous] Mama, wir hatten Besuch.", "MAMA, WIR HATTEN *BESUCH.*"),
+         ]},
+        {"id": "t14f", "bg": "dark", "hud": {"konto": K1, "rw": 0}, "hold": 0.6, "char": None, "ov": [ch_end],
+         "sfx": [(0.0, "Game-Show-Fanfare, kurz")],
+         "lines": [
+             L("max", "[excited] Folge vierzehn! A: Die Polizei rufen. B: Selbst nachsehen, was er gesucht hat.",
+               "FOLGE *14!* *A:* DIE *POLIZEI* RUFEN. *B:* SELBST *NACHSEHEN,* WAS ER GESUCHT HAT."),
+             L("max", "Schreib A oder B. Und folgt mir, sonst verpasst ihr, wer da war!",
+               "SCHREIB *A* ODER *B.* UND *FOLGT* MIR, SONST VERPASST IHR, WER DA WAR!"),
+         ]},
+    ]
+    return {
+        "tag": 13, "title": "Nachts in der Wohnung", "variant": variant, "gap": 0.10, "lead": 0.15,
+        "hud0": {"konto": K0, "rw": 0}, "shots": shots,
+        "caption": "Tag 13: Wer schleicht nachts durch Max' Wohnung? 😱 Nach dem Einweihungsfest steht plötzlich ein Einbrecher im Wohnzimmer, und Brandt hilft Max (Spielgeld, Comic). Neu hier? So spielst du mit: 1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €, 1 Aufruf = 2 €. Max' Weg zur Million in 100 Tagen, ihr entscheidet. Polizei rufen oder selbst nachsehen? 👇 A oder B",
+        "tags": "#storytime #comic #deutsch #duentscheidest #millionär #obdachlos #neuezuhause #nachbarn #fyp",
+        "pinned": "A = Die Polizei rufen  |  B = Selbst nachsehen, was er gesucht hat — schreib A oder B!  |  1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €, 1 Aufruf = 2 €",
+    }
+
+
 # ----------------------------------------------------------------- "START HIER" (Tag 0, Variante S)
 def tag0(variant="S"):
     """Einsteiger-Video: Hook, Regeln, Rueckblick Tag 1-7 (Teaser-Niveau, keine Spoiler, keine aktuellen Zahlen), Rollen, Aufruf."""
@@ -2007,7 +2132,7 @@ def tag0(variant="S"):
 
 
 def get(tag, variant="A"):
-    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 11: lambda: tag11(variant), 12: lambda: tag12(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
+    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 11: lambda: tag11(variant), 12: lambda: tag12(variant), 13: lambda: tag13(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
 
 
 JOBS = [(1, "A"), (2, "A"), (2, "B"), (3, "A"), (3, "B"), (4, "B"), (0, "S")]

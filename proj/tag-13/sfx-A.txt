@@ -1,0 +1,30 @@
+# SFX-Prompts für ElevenLabs Sound Effects (Zeit = Start im Video)
+
+00:00.0  |  Dunkle Drone
+00:00.0  |  Spannungs-Puls, Herzklopfen
+00:01.6  |  Knarren, Dielenboden
+00:03.1  |  Taschenlampe klickt
+00:04.6  |  Spannungs-Puls, Herzklopfen
+00:09.4  |  Orchester-Hit
+00:19.6  |  Whoosh, Karte fährt ein
+00:27.6  |  Kassen-Klingeln
+00:37.8  |  Kassen-Klingeln
+00:49.4  |  Dunkle Drone
+00:49.8  |  Schritte schleichen
+00:51.0  |  Knarren, Dielenboden
+00:51.8  |  Spannungs-Puls, Herzklopfen
+00:53.5  |  Schritte schleichen
+00:56.4  |  Klopfen an der Tür
+00:57.7  |  Spannungs-Puls, Herzklopfen
+01:01.0  |  Taschenlampe klickt
+01:03.4  |  Schritte rennen
+01:04.2  |  Balkontür schiebt
+01:04.2  |  Orchester-Hit
+01:08.1  |  Papier
+01:09.8  |  Orchester-Hit
+01:11.7  |  Spannungs-Puls, Herzklopfen
+01:14.8  |  Tür knallt
+01:20.2  |  Game-Show-Fanfare, kurz
+
+# MUSIKBETT (durchgehend, leise unter der Stimme, -22 dB):
+Upbeat Comedy-Underscore, Lo-Fi-Beat, Pizzicato-Streicher, leicht nervös, 100 BPM, Loop, ohne Gesang

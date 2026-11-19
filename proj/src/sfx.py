@@ -281,8 +281,66 @@ def festnahme(_):
     return out
 
 
+def drone(_):
+    """Dunkle Drone: tiefer Brummton mit Schwebung, wird lauter (Cold Open)."""
+    d = 4.0
+    t = T(d)
+    y = np.sin(2 * np.pi * 55 * t) + 0.8 * np.sin(2 * np.pi * 58.5 * t) + 0.25 * np.sin(2 * np.pi * 110 * t)
+    y += 0.12 * lp_fast(RNG.standard_normal(len(t)), 300)
+    return y * np.minimum(1, t / 1.2) * np.minimum(1, (d - t) / 0.5) * 0.5
+
+
+def creak(_):
+    """Knarrende Diele: Saege mit wackelnder Tonhoehe, dumpf."""
+    d = 0.9
+    t = T(d)
+    f = 150 + 90 * np.sin(2 * np.pi * 2.2 * t) * np.exp(-t / 0.5) + 40 * t
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    w = (2 * ((ph / (2 * np.pi)) % 1) - 1) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t))
+    return lp_fast(w, 900) * np.minimum(1, t / 0.05) * np.exp(-t / 0.6)
+
+
+def torch_click(_):
+    out = np.zeros(int(0.4 * SR))
+    for tt, f in ((0.0, 1900), (0.07, 1300)):
+        place(out, A(tone(f, 0.03, 0.0005, 0.008, "square") * 0.3, hp_fast(noise(0.02, 0.0005, 0.005), 2500) * 0.5), tt, 1)
+    return out
+
+
+def sneak(_):
+    """Leise Schritte: weiche, dumpfe Tritte im Abstand."""
+    out = np.zeros(int(2.2 * SR))
+    for i, tt in enumerate(np.arange(0.0, 2.0, 0.42)):
+        place(out, lp_fast(noise(0.1, 0.004, 0.035), 600) * 0.7, tt, 1)
+        place(out, glide(120, 60, 0.12, "sine", 0.003, 0.05), tt, 0.5)
+    return out
+
+
+def run_steps(_):
+    out = np.zeros(int(1.4 * SR))
+    for tt in np.arange(0.0, 1.2, 0.13):
+        place(out, lp_fast(noise(0.08, 0.002, 0.03), 900) * 0.9, tt, 1)
+    return out
+
+
+def knock(_):
+    out = np.zeros(int(1.0 * SR))
+    for tt in (0.0, 0.26, 0.52):
+        place(out, A(glide(260, 130, 0.12, "sine", 0.001, 0.05), lp_fast(noise(0.06, 0.0005, 0.02), 1500) * 0.7), tt, 1)
+    return out
+
+
+def slide_door(_):
+    out = np.zeros(int(1.2 * SR))
+    place(out, swept_noise(0.8, 300, 1800, 0.2, 0.5) * 0.6, 0.0, 1)
+    place(out, A(glide(140, 70, 0.2, "sine", 0.001, 0.08), lp_fast(noise(0.08, 0.001, 0.02), 1200) * 0.5), 0.85, 1)
+    return out
+
+
 # Schluesselwort -> (funktion, gain)
 LIB = [
+    ("Dunkle Drone", drone, 0.5), ("Knarren, Dielenboden", creak, 0.7), ("Taschenlampe klickt", torch_click, 0.7),
+    ("Schritte schleichen", sneak, 0.6), ("Schritte rennen", run_steps, 0.6), ("Klopfen an der Tür", knock, 0.8), ("Balkontür schiebt", slide_door, 0.7),
     ("Sirenen", siren, 0.45), ("Zugriff", zugriff, 0.8), ("Festnahme", festnahme, 0.7),
     ("Funk-Knacken", crackle, 0.5),
     ("Schallplatten", scratch_drop, 0.9), ("Stinger", stinger, 0.5), ("Papier", slap, 0.7),
@@ -517,6 +575,10 @@ def events(ep):
                 ev.append((t, "whoosh", 0.9))
                 for x in o.get("at", [o.get("t", 0) + 0.3, o.get("t", 0) + 0.9, o.get("t", 0) + 1.5, o.get("t", 0) + 2.1]):
                     ev.append((t0 + x, "coin", 1.0))
+            elif k in ("rules4", "weg"):
+                ev.append((t, "whoosh", 0.9))
+                for x in o.get("at", []):
+                    ev.append((t0 + x, "coin" if k == "rules4" else "pop", 1.0))
             elif k == "sticker":
                 ev.append((t, o.get("snd", "pop"), 1.0))
             elif k in ("watch", "course"):

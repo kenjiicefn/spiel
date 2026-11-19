@@ -583,7 +583,90 @@ def bg_wohnung2():
     return c.out().convert("RGB")
 
 
-BGS = {"moebelhaus": bg_moebelhaus, "wohnung2": bg_wohnung2, "treppenhaus": bg_treppenhaus, "wohnung": bg_wohnung, "garage": bg_garage, "chaos": bg_chaos, "auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
+def bg_nacht():
+    """Wohnzimmer nachts nach dem Einweihungsfest: Luftschlangen, Girlande, Ballons, Becher, Pizzakarton, Kartons, Sofa, Balkontuer mit Mondlicht, Mamas Tuer, Flur."""
+    import random
+    rnd = random.Random(13)
+    c = Cv(W, H)
+    c.rect(0, 0, W, H, (214, 196, 168, 255))
+    vgrad(c, 0, 1100, (200, 182, 158), (222, 204, 178))
+    c.rect(0, 0, W, 330, (176, 158, 132, 255))
+    # Mamas Schlafzimmertuer (links, angelehnt) und Flur-Durchgang
+    c.rect(10, 420, 220, 1085, (62, 46, 40, 255), ow=9)
+    c.rect(26, 436, 204, 1085, (150, 106, 70, 255), ow=8)
+    c.rect(48, 470, 182, 700, (128, 88, 58, 255), r=8, ow=6)
+    c.rect(48, 740, 182, 1040, (128, 88, 58, 255), r=8, ow=6)
+    c.ell(178, 800, 14, 14, GOLD, ow=5)
+    c.rect(250, 420, 410, 1085, (30, 28, 50, 255), ow=9)                 # dunkler Flur
+    # Girlande + Luftschlangen
+    c.line([(0, 372), (260, 420), (560, 380), (860, 436), (1080, 392)], 6, OUT, cap=False)
+    cols = [(255, 90, 130), (255, 214, 90), (110, 190, 230), (110, 220, 140)]
+    for i, x in enumerate(range(30, 1080, 74)):
+        y = 384 + int(26 * math.sin(i * 0.9))
+        c.poly([(x - 22, y), (x + 22, y + 6), (x, y + 62)], cols[i % 4] + (255,), ow=5)
+    c.rect(270, 470, 810, 560, (255, 244, 220, 255), r=10, ow=8)           # Banner haengt schief
+    c.text((540, 516), "EINWEIHUNG", 58, (200, 40, 90, 255), f="blk")
+    for k in range(7):
+        x0 = rnd.randint(40, 1040)
+        pts = [(x0 + 30 * math.sin(j * 0.8 + k), 330 + j * 24) for j in range(rnd.randint(8, 16))]
+        c.line(pts, 7, cols[k % 4] + (255,), cap=True)
+    # Balkontuer rechts (Glas, Vorhang)
+    c.rect(836, 410, 1068, 1090, (24, 26, 70, 255), ow=11)
+    c.rect(850, 424, 1054, 1090, (58, 72, 150, 255))
+    c.line([(952, 424), (952, 1090)], 9, OUT); c.line([(850, 700), (1054, 700)], 9, OUT)
+    c.line([(850, 1060), (1054, 1060)], 40, (70, 60, 90, 255), cap=False)    # Gelaender draussen
+    for x in range(860, 1060, 36):
+        c.line([(x, 880), (x, 1060)], 6, (70, 60, 90, 255), cap=False)
+    c.line([(850, 880), (1054, 880)], 10, (70, 60, 90, 255), cap=False)
+    c.ell(990, 520, 28, 28, (255, 244, 190, 255))                              # Mond
+    c.poly([(800, 400), (880, 400), (860, 900), (800, 900)], (214, 80, 110, 255), ow=8)
+    # Boden
+    c.rect(0, 1080, W, H, (168, 120, 78, 255))
+    for y in range(1080, H, 90):
+        c.rect(0, y, W, y + 5, (130, 90, 56, 255))
+    c.rect(0, 1070, W, 1092, OUT)
+    # Sofa mit Decke
+    c.rect(420, 780, 800, 1040, (92, 160, 130, 255), r=44, ow=10)
+    c.rect(392, 920, 830, 1086, (110, 180, 150, 255), r=34, ow=10)
+    c.rect(372, 860, 450, 1086, (84, 150, 122, 255), r=26, ow=10)
+    c.rect(780, 860, 858, 1086, (84, 150, 122, 255), r=26, ow=10)
+    c.rect(470, 830, 580, 910, (255, 214, 90, 255), r=16, ow=8)
+    c.rect(640, 840, 740, 920, (230, 120, 130, 255), r=16, ow=8)
+    # Kartons und Reste vom Fest
+    c.rect(30, 940, 270, 1086, (222, 176, 112, 255), ow=9)
+    c.rect(130, 940, 170, 1086, (206, 158, 96, 255))
+    c.rect(70, 810, 230, 940, (222, 176, 112, 255), ow=9)
+    c.rect(150, 1270, 450, 1350, (240, 120, 80, 255), r=8, ow=8)               # Pizzakarton
+    c.rect(170, 1286, 430, 1334, (255, 200, 120, 255), r=6)
+    c.text((300, 1310), "PIZZA", 34, (200, 40, 40, 255))
+    for (x, y, col) in ((630, 1160, (255, 90, 130)), (800, 1190, (110, 190, 230)), (110, 1210, (255, 214, 90)), (930, 1320, (110, 220, 140)), (520, 1400, (255, 90, 130))):
+        c.ell(x, y, 48, 58, col + (255,), ow=7)
+        c.ell(x - 14, y - 20, 12, 18, (255, 255, 255, 190))
+        c.line([(x, y + 56), (x - 10, y + 100), (x + 6, y + 130)], 3, OUT, cap=False)
+    for (x, y, rot) in ((330, 1160, 0), (560, 1260, 1), (760, 1370, 0), (200, 1460, 1)):
+        if rot:
+            c.rect(x - 38, y - 24, x + 38, y + 24, (230, 50, 60, 255), r=6, ow=6)
+        else:
+            c.poly([(x - 24, y - 40), (x + 24, y - 40), (x + 18, y + 30), (x - 18, y + 30)], (230, 50, 60, 255), ow=6)
+    for k in range(70):                                                           # Konfetti
+        x, y = rnd.randint(0, W), rnd.randint(1100, 1800)
+        c.rect(x, y, x + 10, y + 6, cols[k % 4] + (255,))
+    for k in range(18):
+        x, y = rnd.randint(380, 830), rnd.randint(780, 1060)
+        c.rect(x, y, x + 9, y + 6, cols[k % 4] + (255,))
+    base = c.out().convert("RGB")
+    # Nacht: abdunkeln, dann Lichtquellen (Mond, Flur) obendrauf
+    night = Image.new("RGB", base.size, (10, 14, 44))
+    base = Image.blend(base, night, 0.62)
+    c2 = Cv(W, H, S=1)
+    c2.poly([(850, 1086), (1054, 1086), (860, 1500), (330, 1500)], (150, 175, 255, 38))   # Mondlicht auf dem Boden
+    c2.rect(850, 424, 1054, 1090, (120, 150, 235, 70))
+    c2.rect(190, 1070, 214, 1086, (255, 220, 150, 90))                                       # Lichtstreifen unter Mamas Tuer
+    base = base.convert("RGBA"); base.alpha_composite(c2.im)
+    return base.convert("RGB")
+
+
+BGS = {"nacht": bg_nacht, "moebelhaus": bg_moebelhaus, "wohnung2": bg_wohnung2, "treppenhaus": bg_treppenhaus, "wohnung": bg_wohnung, "garage": bg_garage, "chaos": bg_chaos, "auto": bg_auto, "hotel": bg_hotel, "verhoer": bg_verhoer, "dark": bg_dark, "room": bg_room, "kitchen": bg_kitchen, "hall": bg_hall, "street": bg_street, "pawn": bg_pawn}
 _bgc = {}
 _fgc = {}
 
