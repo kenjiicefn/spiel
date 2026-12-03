@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rein – iPhone-Sperre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, entschlossen, ehrlich – wie ein guter Freund, kein Werbeprospekt
+   IDEA: ein Vorhängeschloss / Gelöbnis-Karte – man schließt etwas ab
+   PICTURE: großes Schloss mit Schild, darin ein Werkzeug, das wirklich das Profil baut
+   COLOUR and TYPE: weiß, Tinte #111716, tiefes Grün #0b6e4f (Wachstum, Neuanfang), Akzent Koralle #e5533d; Archivo
+   LAYOUT: Titel + Schloss oben, dann drei nummerierte Schritte als Ablauf in einer Spalte */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1412);--ink:light-dark(#111716,#e9efec);--mut:light-dark(#55605c,#9aa8a3);
+--g:light-dark(#0b6e4f,#3fc495);--gs:light-dark(#e6f3ee,#132a22);--a:light-dark(#e5533d,#ff7a63);--line:light-dark(#d9e2de,#24312c);--card:light-dark(#f6f9f8,#151d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+.hero{background:var(--g);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+.hero p{font-size:17px;margin:0;opacity:.92;max-width:44ch}
+.hero svg{width:100%;max-width:300px;justify-self:center}
+h2{font-size:28px;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:34px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.num{width:52px;height:52px;border-radius:50%;background:var(--gs);color:var(--g);display:grid;place-items:center;font-weight:800;font-size:22px}
+p{margin:0 0 12px}.mut{color:var(--mut)}
+.note{background:var(--card);border-left:4px solid var(--a);padding:14px 16px;border-radius:6px;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.opt{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:var(--card)}
+.opt:has(input:checked){border-color:var(--g);background:var(--gs)}
+.opt input{accent-color:var(--g);margin-right:6px}.opt b{font-size:17px}.opt span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text],input[type=password]{width:100%;font:16px Archivo,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus-visible,button:focus-visible,.opt:focus-within{outline:3px solid var(--a);outline-offset:2px}
+button{font:600 16px Archivo,sans-serif;min-height:48px;padding:0 20px;border-radius:10px;border:0;cursor:pointer;background:var(--g);color:#fff}
+button.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+ol.ins{padding-left:22px;margin:8px 0 0}ol.ins li{margin-bottom:8px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:14px/1.6 ui-monospace,Menlo,monospace;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.err{color:var(--a);font-weight:600;min-height:1.5em;margin-top:8px}.ok{color:var(--g);font-weight:600}
+textarea{width:100%;height:160px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.hidden{display:none}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:180px;order:-1}.opts{grid-template-columns:1fr}.step{grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:no-preference){.shackle{animation:snap .9s .4s ease-out both}@keyframes snap{from{transform:translateY(-26px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Eine Sperre, die bleibt</h1>
+    <p>Pornos und KI-Chatbots auf dem ganzen iPhone sperren, in allen Apps und Browsern. Claude, ChatGPT und Gemini bleiben erlaubt.</p>
+  </div>
+  <svg viewBox="0 0 200 220" role="img" aria-label="Geschlossenes Vorhängeschloss mit Schild">
+    <path class="shackle" d="M55 100V68a45 45 0 0 1 90 0v32" fill="none" stroke="#cfe9df" stroke-width="18" stroke-linecap="round"/>
+    <rect x="25" y="95" width="150" height="118" rx="22" fill="#073f2e"/>
+    <rect x="25" y="95" width="150" height="110" rx="22" fill="#ffffff"/>
+    <rect x="25" y="95" width="150" height="20" rx="10" fill="#eef7f3"/>
+    <path d="M100 124l30 11v22c0 20-13 32-30 38-17-6-30-18-30-38v-22z" fill="#0b6e4f"/>
+    <path d="M100 124l30 11v22c0 20-13 32-30 38z" fill="#095a41"/>
+    <path d="M86 158l10 10 19-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="note"><b>So funktioniert es:</b> Eine Website allein kann auf deinem iPhone nichts sperren. Diese Seite baut dir aber ein <b>iPhone-Profil</b>. Das leitet alle Seitenaufrufe des Handys durch einen Filter, der Pornos und Chatbots gar nicht erst lädt. Ein Freund setzt ein Passwort, damit du das Profil nicht selbst löschen kannst.</div>
+
+  <section class="step">
+    <div class="num">1</div>
+    <div>
+      <h2>Filter wählen</h2>
+      <div class="opts" role="radiogroup">
+        <label class="opt"><input type="radio" name="mode" value="next" checked><b>Pornos + KI-Chatbots</b><span>Empfohlen. Kostenloses Konto bei NextDNS nötig, 5 Minuten.</span></label>
+        <label class="opt"><input type="radio" name="mode" value="clean"><b>Nur Pornos</b><span>Ohne Konto, sofort. Filter von CleanBrowsing. KI-Chatbots bleiben offen.</span></label>
+      </div>
+      <div id="nextBox">
+        <ol class="ins">
+          <li>Öffne <a href="https://my.nextdns.io/signup">my.nextdns.io</a> (my.nextdns.io/signup) und leg ein Konto an.</li>
+          <li><b>Kindersicherung</b> (Parental Control): Kategorie <b>Porn</b> hinzufügen, <b>SafeSearch</b>, <b>YouTube eingeschränkter Modus</b> und <b>Umgehungsmethoden blockieren</b> einschalten.</li>
+          <li><b>Denylist</b>: alle Domains aus der Liste unten einfügen.</li>
+          <li><b>Allowlist</b>: claude.ai, anthropic.com, chatgpt.com, openai.com, gemini.google.com</li>
+          <li>Oben im Reiter <b>Setup</b> steht deine <b>ID</b> (6 Zeichen, z. B. a1b2c3). Trag sie hier ein.</li>
+        </ol>
+        <div class="row" style="justify-content:space-between"><b>Sperrliste (KI-Chatbots)</b><button class="sec" id="copyList" type="button">Liste kopieren</button></div>
+        <div class="list" id="list"></div>
+        <label class="f" for="nid">Deine NextDNS-ID</label>
+        <input type="text" id="nid" placeholder="z. B. a1b2c3" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="6">
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">2</div>
+    <div>
+      <h2>Passwort von jemand anderem</h2>
+      <p>Gib dein Handy einem Freund oder Familienmitglied. <b>Diese Person</b> tippt ein Passwort ein, das du nicht kennst. Ohne dieses Passwort lässt sich das Profil nicht mehr löschen.</p>
+      <label class="f" for="pw1">Lösch-Passwort</label>
+      <input type="password" id="pw1" autocomplete="new-password">
+      <label class="f" for="pw2">Passwort wiederholen</label>
+      <input type="password" id="pw2" autocomplete="new-password">
+      <div class="err" id="err" aria-live="polite"></div>
+      <div class="row">
+        <button id="dl" type="button">Profil herunterladen</button>
+        <button class="sec" id="copyProf" type="button">Profil als Text kopieren</button>
+      </div>
+      <p class="mut" style="margin-top:12px;font-size:14px">Klappt der Download nicht? Öffne diese Seite am Computer, lade dort die Datei <b>rein-filter.mobileconfig</b> herunter und schick sie per AirDrop ans iPhone.</p>
+      <details><summary>Profil ansehen</summary><textarea id="out" readonly></textarea></details>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="num">3</div>
+    <div>
+      <h2>Am iPhone installieren und abschließen</h2>
+      <ol class="ins">
+        <li>Öffne <b>Einstellungen</b>. Oben steht <b>Profil geladen</b>. Tippe darauf, dann auf <b>Installieren</b>.</li>
+        <li><b>Einstellungen → Allgemein → VPN, DNS & Geräteverwaltung → DNS</b> und wähle <b>Rein-Filter</b>.</li>
+        <li><b>Einstellungen → [dein Name] → iCloud → Privat-Relay</b> ausschalten. Sonst kann der Filter umgangen werden.</li>
+        <li><b>Bildschirmzeit → Inhalt & Datenschutz</b>: <b>Websites für Erwachsene beschränken</b> einschalten. Außerdem unter App Store-Käufe <b>Apps löschen: Nicht erlauben</b>.</li>
+        <li>Lass dieselbe Person einen <b>Bildschirmzeit-Code</b> festlegen. Erst damit ist alles wirklich zu.</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="note" style="border-left-color:var(--g)"><b>Ehrlich gesagt:</b> Keine Sperre auf einem iPhone ist zu 100 % unknackbar. Mit dem fremden Passwort und dem fremden Bildschirmzeit-Code wird es aber so mühsam, dass der Moment meistens vorbei ist, bevor du es schaffst. Und genau darum geht es. Ein Rückfall heißt nicht, dass alles umsonst war.</div>
+</div></main>
+
+<footer class="band"><div class="wrap">Diese Seite speichert und sendet nichts. Das Profil wird nur in deinem Browser erzeugt.</div></footer>
+
+<script>
+{
+const KI=["character.ai","janitorai.com","crushon.ai","spicychat.ai","chub.ai","candy.ai","replika.com","replika.ai","nomi.ai","kindroid.ai","chai-research.com","chai.ml","talkie-ai.com","polybuzz.ai","joyland.ai","muah.ai","ourdream.ai","dreamgf.ai","girlfriendgpt.com","sakura.fm","moescape.ai","yodayo.com","figgs.ai","botify.ai","saucy.ai","kupid.ai","nastia.ai","promptchan.com","promptchan.ai","soulgen.net","pephop.ai","agnai.chat","venice.ai","novelai.net","janitor.ai","nectar.ai","herahaven.com","secrets.ai","fantasygf.ai","poe.com","pi.ai","perplexity.ai","grok.com","x.ai","deepseek.com","chat.mistral.ai","copilot.microsoft.com","meta.ai","huggingface.co","openrouter.ai","sillytavern.app"];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+const uuid=()=>(crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=="x"?r:(r&3|8)).toString(16)})).toUpperCase();
+$("list").textContent=KI.join("\n");
+const mode=()=>document.querySelector("input[name=mode]:checked").value;
+const sync=()=>{$("nextBox").classList.toggle("hidden",mode()!=="next");build()};
+document.querySelectorAll("input[name=mode]").forEach(r=>r.addEventListener("change",sync));
+
+function build(){
+  const err=$("err"); let msg="";
+  const id=$("nid").value.trim().toLowerCase();
+  const pw=$("pw1").value;
+  let url;
+  if(mode()==="next"){
+    if(!/^[a-z0-9]{6}$/.test(id)) msg="Trag deine 6-stellige NextDNS-ID ein.";
+    url="https://dns.nextdns.io/"+id+"/iPhone";
+  } else url="https://doh.cleanbrowsing.org/doh/adult-filter/";
+  if(!msg && pw.length<6) msg="Das Passwort braucht mindestens 6 Zeichen.";
+  else if(!msg && pw!==$("pw2").value) msg="Die Passwörter stimmen nicht überein.";
+  err.textContent=msg; err.className=msg?"err":"err";
+  $("dl").disabled=$("copyProf").disabled=!!msg;
+  if(msg){$("out").value="";return null}
+  const top=uuid(),dns=uuid(),rm=uuid();
+  const xml=`<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key><string>HTTPS</string>
+        <key>ServerURL</key><string>${esc(url)}</string>
+      </dict>
+      <key>ProhibitDisablement</key><true/>
+      <key>PayloadDisplayName</key><string>Rein-Filter</string>
+      <key>PayloadIdentifier</key><string>de.rein.dns.${dns}</string>
+      <key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
+      <key>PayloadUUID</key><string>${dns}</string>
+      <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+    <dict>
+      <key>RemovalPassword</key><string>${esc(pw)}</string>
+      <key>PayloadDisplayName</key><string>Lösch-Schutz</string>
+      <key>PayloadIdentifier</key><string>de.rein.removal.${rm}</string>
+      <key>PayloadType</key><string>com.apple.profileRemovalPassword</string>
+      <key>PayloadUUID</key><string>${rm}</string>
+      <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDescription</key><string>Sperrt Pornos${mode()==="next"?" und KI-Chatbots":""} auf dem ganzen iPhone.</string>
+  <key>PayloadDisplayName</key><string>Rein – Schutzfilter</string>
+  <key>PayloadIdentifier</key><string>de.rein.profile.${top}</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>${top}</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>
+`;
+  $("out").value=xml; return xml;
+}
+["nid","pw1","pw2"].forEach(i=>$(i).addEventListener("input",build));
+
+async function copy(text,btn){
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent="Kopiert ✓"}
+  catch{btn.textContent="Kopieren nicht möglich"}
+  setTimeout(()=>btn.textContent=old,1800);
+}
+$("copyList").addEventListener("click",e=>copy(KI.join("\n"),e.currentTarget));
+$("copyProf").addEventListener("click",e=>{const x=build();if(x)copy(x,e.currentTarget)});
+
+let dlApi=null;
+$("dl").addEventListener("click",async()=>{
+  const xml=build(); if(!xml) return;
+  const err=$("err");
+  if(dlApi){
+    try{await dlApi.save({filename:"rein-filter.mobileconfig",data:new Blob([xml],{type:"application/x-apple-aspen-config"})});
+      err.className="ok";err.textContent="Gespeichert. Jetzt Schritt 3 am iPhone."}
+    catch{err.className="err";err.textContent="Download abgebrochen oder blockiert. Nimm den Computer und AirDrop."}
+    return;
+  }
+  try{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([xml],{type:"application/x-apple-aspen-config"}));
+    a.download="rein-filter.mobileconfig";document.body.appendChild(a);a.click();a.remove();
+  }catch{err.className="err";err.textContent="Download nicht möglich. Nimm den Computer und AirDrop."}
+});
+sync();
+if(window.claude&&window.claude.use) window.claude.use("downloads").then(d=>{dlApi=d}).catch(()=>{});
+}
+</script>
+</body>
+</html>
