@@ -1,0 +1,20 @@
+# XcodeGen-Projektdatei. Auf dem Mac: brew install xcodegen && xcodegen generate
+name: Rein
+options:
+  bundleIdPrefix: de.rein
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Rein:
+    type: application
+    platform: iOS
+    sources: [Rein]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.rein.app   # auf eigene ID aendern
+        INFOPLIST_KEY_CFBundleDisplayName: Rein
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: Rein/Rein.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
