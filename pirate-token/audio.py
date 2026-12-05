@@ -308,10 +308,10 @@ def main():
     sfx = build_sfx()
     win = int(0.05 * SR)
     envv = np.convolve(np.abs(voice), np.ones(win) / win, mode='same')
-    duck = 1 - 0.6 * np.clip(envv / 0.06, 0, 1)
+    duck = 1 - 0.72 * np.clip(envv / 0.05, 0, 1)
     k = int(0.15 * SR)
     duck = np.convolve(duck, np.ones(k) / k, mode='same')
-    mus = mus / (np.abs(mus).max() + 1e-6) * 0.55 * duck
+    mus = mus / (np.abs(mus).max() + 1e-6) * 0.32 * duck
     sfx = sfx / (np.abs(sfx).max() + 1e-6) * 0.42
     mix = voice * 1.0 + mus + sfx
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
