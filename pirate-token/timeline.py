@@ -3,8 +3,8 @@ INTRO_AT = 0.25       # intro voice "THIS IS THE FINAL BATTLE" starts here
 M = 3.75              # main voice offset
 END = M + 58.05 + 1.6  # total length
 FPS = 30
-START_TIME = "17:00"  # on-screen window (user's info)
-END_TIME = "19:00"
+START_TIME = "17:20"
+END_TIME = "19:20"
 
 
 def m(t):

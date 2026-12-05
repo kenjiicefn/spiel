@@ -303,6 +303,11 @@ def main():
     mus = np.zeros(N, np.float32)
     add(mus, song, 0.0)
     add(mus, song, SONG_LEN)
+    # whisper scene: music further down, smooth ramps
+    wt = np.arange(N) / SR
+    w0, w1 = MUSIC['whisper_start'], MUSIC['drop3']
+    wenv = 1 - 0.7 * np.clip((wt - (w0 - 0.3)) / 0.3, 0, 1) * np.clip((w1 - wt) / 0.08, 0, 1)
+    mus *= wenv.astype(np.float32)
     fo = int(1.5 * SR)
     mus[-fo:] *= np.linspace(1, 0, fo)
     sfx = build_sfx()
