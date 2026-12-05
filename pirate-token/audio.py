@@ -299,16 +299,20 @@ def main():
     add(voice, load('intro.mp3'), INTRO_AT, 1.0)
     add(voice, load('voice.mp3'), M, 1.0)
     voice *= 0.95 / (np.abs(voice).max() + 1e-6)
-    mus = build_music()
+    song = load('song/song.mp3')
+    mus = np.zeros(N, np.float32)
+    add(mus, song, 0.0)
+    add(mus, song, SONG_LEN)
+    fo = int(1.5 * SR)
+    mus[-fo:] *= np.linspace(1, 0, fo)
     sfx = build_sfx()
-    # sidechain duck music under voice
     win = int(0.05 * SR)
     envv = np.convolve(np.abs(voice), np.ones(win) / win, mode='same')
-    duck = 1 - 0.55 * np.clip(envv / 0.08, 0, 1)
-    k = int(0.08 * SR)
+    duck = 1 - 0.6 * np.clip(envv / 0.06, 0, 1)
+    k = int(0.15 * SR)
     duck = np.convolve(duck, np.ones(k) / k, mode='same')
-    mus = mus / (np.abs(mus).max() + 1e-6) * 0.42 * duck
-    sfx = sfx / (np.abs(sfx).max() + 1e-6) * 0.6
+    mus = mus / (np.abs(mus).max() + 1e-6) * 0.55 * duck
+    sfx = sfx / (np.abs(sfx).max() + 1e-6) * 0.42
     mix = voice * 1.0 + mus + sfx
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
     mix = mix / (np.abs(mix).max() + 1e-6) * 0.97

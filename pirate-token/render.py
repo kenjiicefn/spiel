@@ -542,6 +542,12 @@ def draw_frame(ctx, t):
             punch += st * 0.07 * math.exp(-d * 14)
             if kind in ('boom', 'stamp'):
                 flash = max(flash, st * 0.55 * math.exp(-d * 18))
+    for bt, down in BEATS:
+        d = t - bt
+        if 0 <= d < 0.3:
+            punch += (0.035 if down else 0.018) * math.exp(-d * 12)
+            if down:
+                flash = max(flash, 0.13 * math.exp(-d * 14))
     # scene cut flash
     for st, _ in SCENES[1:]:
         d = t - st

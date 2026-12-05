@@ -42,3 +42,17 @@ MUSIC = {
     'drop3': m(51.6),         # final drop
     'end': m(58.2),
 }
+
+# ---- user's song (looped 2x), 120 BPM
+SONG_LEN = 32.392
+BEAT_P = 0.4992
+BEAT_PH = 0.035
+BEATS = []      # (time, is_downbeat)
+for _copy in range(2):
+    _k = 0
+    while True:
+        _t = _copy * SONG_LEN + BEAT_PH + _k * BEAT_P
+        if _t > (_copy + 1) * SONG_LEN or _t > END:
+            break
+        BEATS.append((_t, _k % 4 == 2))
+        _k += 1

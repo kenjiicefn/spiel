@@ -736,3 +736,73 @@ def speech_bubble(ctx, cx, cy, w, h, text_lines, size, alpha=1.0, scale=1.0, cha
 
 def number_roll(value):
     return f"{int(value):,}"
+
+
+# ---------------------------------------------------------------- image assets (user-supplied art)
+import os as _os
+_A = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'assets')
+_TOKEN = cairo.ImageSurface.create_from_png(_os.path.join(_A, 'token_cut.png'))
+_CHEST = cairo.ImageSurface.create_from_png(_os.path.join(_A, 'chest.png'))
+_CHEST_G = cairo.ImageSurface.create_from_png(_os.path.join(_A, 'chest_grey.png'))
+_TK_C, _TK_R = (282, 280), 246.0
+
+
+def token(ctx, cx, cy, r, spin=0.0, alpha=1.0, shine=0.0):
+    if r <= 1:
+        return
+    sx = max(abs(math.cos(spin)), 0.06)
+    k = r / _TK_R
+    ctx.save()
+    ctx.translate(cx, cy)
+    # coin edge while spinning
+    edge = r * 0.10 * (1 - sx)
+    if edge > 1:
+        ctx.save(); ctx.translate(-edge * 0.5, 0); ctx.scale(sx, 1)
+        ctx.arc(0, 0, r * 0.98, 0, TAU); ctx.set_source_rgba(*hexc('#8a5200', alpha)); ctx.fill()
+        ctx.restore()
+        ctx.translate(edge * 0.5, 0)
+    ctx.scale(sx * k, k)
+    ctx.set_source_surface(_TOKEN, -_TK_C[0], -_TK_C[1])
+    ctx.get_source().set_filter(cairo.FILTER_GOOD)
+    ctx.paint_with_alpha(alpha)
+    if shine > 0:
+        ctx.save()
+        ctx.arc(0, 0, _TK_R * 0.98, 0, TAU); ctx.clip()
+        x = lerp(-_TK_R * 1.6, _TK_R * 1.6, shine)
+        g4 = cairo.LinearGradient(x - 70, 0, x + 70, 0)
+        g4.add_color_stop_rgba(0, 1, 1, 1, 0)
+        g4.add_color_stop_rgba(0.5, 1, 1, 1, 0.55 * alpha)
+        g4.add_color_stop_rgba(1, 1, 1, 1, 0)
+        ctx.rotate(0.5)
+        ctx.set_source(g4)
+        ctx.paint()
+        ctx.restore()
+    ctx.restore()
+
+
+def chest(ctx, cx, cy, s, open_amt=0.0, glow_amt=0.0, t=0.0, gold=True):
+    """Chest from the user's picture. s = half width; (cx, cy) ~ chest center."""
+    ctx.save()
+    ctx.translate(cx, cy)
+    if glow_amt > 0:
+        glow(ctx, 0, -s * 0.2, s * 2.4, '#ffd23a', 0.7 * glow_amt)
+    if open_amt > 0:
+        g = cairo.LinearGradient(0, -s * 0.5, 0, -s * 3.6)
+        g.add_color_stop_rgba(0, 1, 0.95, 0.6, 0.95 * open_amt)
+        g.add_color_stop_rgba(1, 1, 0.9, 0.4, 0)
+        ctx.set_source(g)
+        ctx.move_to(-s * 0.85, -s * 0.5); ctx.line_to(s * 0.85, -s * 0.5)
+        ctx.line_to(s * 1.9, -s * 3.6); ctx.line_to(-s * 1.9, -s * 3.6); ctx.close_path(); ctx.fill()
+    k = 2 * s / 365.0
+    pop_s = 1 + 0.12 * open_amt
+    ctx.scale(k * pop_s, k * pop_s)
+    ctx.set_source_surface(_CHEST if gold else _CHEST_G, -288, -250)
+    ctx.get_source().set_filter(cairo.FILTER_GOOD)
+    ctx.paint()
+    if open_amt > 0:
+        # golden light pouring out
+        ctx.set_operator(cairo.OPERATOR_ADD)
+        ctx.set_source_surface(_CHEST, -288, -250)
+        ctx.paint_with_alpha(0.6 * open_amt)
+        ctx.set_operator(cairo.OPERATOR_OVER)
+    ctx.restore()
