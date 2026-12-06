@@ -1,6 +1,6 @@
 """Mix: user's song looped 2x + narrator (ducking) + SFX on HITS."""
 import numpy as np, subprocess, wave
-from tl3 import L, END, LINES, HITS, DROP1, DROP2
+from tl3 import L, END, LINES, HITS, DROP1, DROP2, VOICE_FILE
 
 SR = 44100
 N = int(END * SR)
@@ -128,7 +128,7 @@ def main():
         music[end_i:end_i + seg_len, c] += tl[:seg_len] * 0.6
 
     # voice
-    v = load('voice.mp3', 1)[:, 0]
+    v = load(VOICE_FILE, 1)[:, 0]
     voice = np.zeros(N, np.float32)
     for a, b, at in LINES:
         piece = v[int(a * SR):int(b * SR)].copy()
@@ -141,10 +141,10 @@ def main():
     # duck music under voice
     win = int(0.12 * SR)
     env = np.convolve(np.abs(voice), np.ones(win) / win, mode='same')
-    duck = 1 - 0.55 * np.clip(env / 0.04, 0, 1)
+    duck = 1 - 0.6 * np.clip(env / 0.03, 0, 1)
     duck = np.convolve(duck, np.ones(int(0.08 * SR)) / int(0.08 * SR), mode='same')
-    mix += music * 0.62 * duck[:, None]
-    mix += np.stack([voice, voice], 1) * 1.0
+    mix += music * 0.40 * duck[:, None]
+    mix += np.stack([voice, voice], 1) * 1.15
 
     # sfx
     sfx = np.zeros((N, 2), np.float32)
@@ -163,6 +163,8 @@ def main():
             add(sfx, shatter(s), ht)
         elif k == 'drop':
             add(sfx, boom(1.3), ht); add(sfx, impact(1.0), ht)
+        elif k == 'pop':
+            tt_ = T(0.35); add(sfx, (np.sin(2*np.pi*1320*tt_)*np.exp(-tt_*14) + 0.6*np.sin(2*np.pi*1980*tt_)*np.exp(-tt_*18)) * 0.18 * s + whoosh(s*0.5, 0.35)[:len(tt_)], ht)
         elif k == 'tick':
             add(sfx, tick(s), ht)
         elif k == 'heart':

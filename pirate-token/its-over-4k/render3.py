@@ -616,8 +616,8 @@ def bg_night(ctx, t, top='#03050c', bot='#0b1733'):
 def s_over(ctx, t):
     bg_night(ctx, t, '#020308', '#0a0f22')
     rain(ctx, t, 160, 0.18 * seg(t, 0, 0.5))
-    pk = seg(t, 0.85, 1.4)
-    radial(ctx, W / 2, 1180, 900, '#ff1f3d', 0.22 * (1 - pk * 0.5) * seg(t, 0.8, 0.9))
+    pk = seg(t, 2.0, 2.55)
+    radial(ctx, W / 2, 1130, 900, '#ff1f3d', 0.22 * (1 - pk * 0.5) * seg(t, 1.95, 2.05))
     # big words
     a1 = seg(t, 0.40, 0.46)
     if a1 > 0:
@@ -634,18 +634,18 @@ def s_over(ctx, t):
                   alpha=a2, rgb=6 * (1 - seg(t, 0.72, 1.1)), track=0.03)
         ctx.restore()
     # clock
-    if t > 0.85:
-        a = seg(t, 0.85, 0.95)
-        flick = 1 if t > 1.2 or int(t * 30) % 3 else 0.4
-        seven(ctx, '19:20', W / 2, 1210, 210, '#ff2340', a * flick, colon_on=int(t * 2) % 2 == 0)
-        n = int(seg(t, 1.05, 1.6) * 12)
-        draw_text(ctx, 'EVENT ENDED'[:n], W / 2, 1420, 46, face='InterB', fill='#ff8a9a', track=0.35, alpha=a)
+    if t > 2.0:
+        a = seg(t, 2.0, 2.1)
+        flick = 1 if t > 2.35 or int(t * 30) % 3 else 0.4
+        seven(ctx, '19:20', W / 2, 1130, 200, '#ff2340', a * flick, colon_on=int(t * 2) % 2 == 0)
+        n = int(seg(t, 2.2, 2.75) * 12)
+        draw_text(ctx, 'EVENT ENDED'[:n], W / 2, 1320, 46, face='InterB', fill='#ff8a9a', track=0.35, alpha=a)
     else:
-        seven(ctx, '19:19', W / 2, 1210, 210, '#ff2340', 0.25 * seg(t, 0.1, 0.5), glow=False)
+        seven(ctx, '19:19', W / 2, 1130, 200, '#ff2340', 0.25 * seg(t, 0.1, 0.5) + 0.5 * seg(t, 1.0, 1.6), glow=t > 1.3)
 
 
 def s_token(ctx, t):
-    lt = t - 2.30
+    lt = t - 2.96
     bg_night(ctx, t, '#030309', '#140a18')
     radial(ctx, W / 2, 860, 760, '#ff2340', 0.10 + 0.06 * math.sin(t * 6))
     rain(ctx, t, 120, 0.14)
@@ -669,14 +669,14 @@ def s_token(ctx, t):
 
 
 def s_ten(ctx, t):
-    lt = t - 3.90
-    crumble = seg(t, 6.25, 6.45)
+    lt = t - 4.30
+    crumble = seg(t, 6.95, 7.12)
     bg_night(ctx, t, '#05040a', '#1a1206')
     rays(ctx, W / 2, 820, 14, t * 0.25, '#ffcf3f', 0.20 * (1 - crumble) * seg(lt, 0, 0.3), 1400)
     radial(ctx, W / 2, 820, 700, '#ffb21a', 0.35 * (1 - crumble))
     draw_text(ctx, 'CHANCE', W / 2, 470, 70, face='InterB', fill='#ffe9a8', track=0.55,
               alpha=seg(lt, 0.15, 0.4) * (1 - crumble))
-    if t < 6.45:
+    if t < 7.12:
         bt = beat_env(t)
         s = (0.6 + 0.4 * back(seg(lt, 0, 0.3))) * (1 + 0.05 * bt)
         col_k = crumble
@@ -688,7 +688,7 @@ def s_ten(ctx, t):
             draw_text(ctx, '10X', 0, 0, 560, fill='#8a8f9a', stroke='#111111', sw=18, shadow=14, track=0.02)
         ctx.restore()
     # crumble into dust
-    p = seg(t, 6.38, 7.8)
+    p = seg(t, 7.06, 8.0)
     if p > 0:
         for i in range(260):
             x0 = W / 2 + (rnd(i, 40) - 0.5) * 900; y0 = 820 + (rnd(i, 41) - 0.5) * 420
@@ -696,12 +696,12 @@ def s_ten(ctx, t):
             s = 6 + rnd(i, 44) * 14
             ctx.rectangle(x - s / 2, y - s / 2, s, s)
         ctx.set_source_rgba(0.55, 0.57, 0.62, 1 - p); ctx.fill()
-    if t > 6.6:
-        draw_text(ctx, '0 / 1', W / 2, 860, 200, fill='#6a6f7a', alpha=seg(t, 6.7, 7.0) * 0.8, track=0.1)
+    if t > 7.3:
+        draw_text(ctx, '0 / 1', W / 2, 860, 200, fill='#6a6f7a', alpha=seg(t, 7.3, 7.6) * 0.8, track=0.1)
 
 
 def s_chests(ctx, t):
-    lt = t - 7.96
+    lt = t - 8.0
     zoom = 1.0 + lt * 0.015
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2)
     vgrad(ctx, ((0, '#02040c'), (0.55, '#0d1a3a'), (0.62, '#1a2a50')))
@@ -720,13 +720,13 @@ def s_chests(ctx, t):
     sg.add_color_stop_rgba(0, *hexc('#3a3a52')); sg.add_color_stop_rgba(1, *hexc('#0d0d18'))
     ctx.set_source(sg); ctx.fill()
     rain(ctx, t, 180, 0.2)
-    cs = [(8.58, 250, 1130, 400, -0.06), (9.94, 830, 1130, 400, 0.06), (10.98, 540, 1250, 470, 0.0)]
+    cs = [(8.46, 250, 1130, 400, -0.06), (9.90, 830, 1130, 400, 0.06), (10.94, 540, 1250, 470, 0.0)]
     for (ta, x, y, w, r) in cs:
         p = seg(t, ta - 0.05, ta + 0.18)
         if p <= 0:
             continue
         yy = y - 500 * (1 - eo(p))
-        shake = math.sin((t - ta) * 70) * 8 * math.exp(-max(0, t - 10.98) * 5) * (t > 10.98)
+        shake = math.sin((t - ta) * 70) * 8 * math.exp(-max(0, t - 10.94) * 5) * (t > 10.94)
         radial(ctx, x, yy + w * 0.3, w * 0.8, '#000000', 0.5)
         chest(ctx, x + shake, yy, w, grey=True, rot=r)
         # loot label
@@ -736,7 +736,7 @@ def s_chests(ctx, t):
                       stroke='#000000', sw=8)
             ctx.rectangle(x - 90, yy - w * 0.62 + 34, 180, 6); ctx.set_source_rgba(0.5, 0.55, 0.65, la); ctx.fill()
     # dust puff on EMPTY
-    p = seg(t, 10.98, 11.9)
+    p = seg(t, 10.94, 11.8)
     if p > 0:
         for (x, y) in ((250, 1130), (830, 1130), (540, 1250)):
             for k in range(7):
@@ -747,7 +747,7 @@ def s_chests(ctx, t):
 
 
 def s_ceiling(ctx, t, snapshot=False):
-    lt = t - 12.40
+    lt = t - 11.75
     ctx.save()
     rot = 0.03 + lt * 0.012
     z = 1.08 + lt * 0.02
@@ -787,7 +787,7 @@ def s_ceiling(ctx, t, snapshot=False):
         ctx.set_source_rgba(1, 0.75, 0.45, 0.10 * math.sin(cp * math.pi)); ctx.fill()
     # cracks creeping
     if not snapshot:
-        draw_cracks(ctx, CR_CEIL, 560, 820, eio(seg(t, 14.05, 15.6)), '#bfe6ff', 0.75, 3.0)
+        draw_cracks(ctx, CR_CEIL, 560, 820, eio(seg(t, 12.9, 13.9)), '#bfe6ff', 0.75, 3.0)
     else:
         draw_cracks(ctx, CR_CEIL, 560, 820, 1.0, '#bfe6ff', 0.75, 3.0)
     ctx.restore()
@@ -803,7 +803,7 @@ def ceiling_snapshot():
     if 'c' not in SNAP:
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, RW, RH)
         c = cairo.Context(s); c.scale(S, S)
-        s_ceiling(c, 15.70, snapshot=True)
+        s_ceiling(c, 13.90, snapshot=True)
         SNAP['c'] = s
         rng = np.random.default_rng(4)
         pts = [(x, y) for x in np.linspace(-20, W + 20, 8) for y in np.linspace(-20, H + 20, 13)]
@@ -814,8 +814,8 @@ def ceiling_snapshot():
 
 
 def s_falling(ctx, t):
-    lt = t - 15.72
-    vgrad(ctx, ((0, '#000000'), (1, '#050a18')))
+    lt = t - 13.93
+    vgrad(ctx, ((0, '#000000'), (1, '#12030a')))
     # streaks moving up (we are falling)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     for i in range(120):
@@ -825,7 +825,7 @@ def s_falling(ctx, t):
         ln = 60 + rnd(i, 73) * 240
         ctx.move_to(x, y); ctx.line_to(x, y + ln)
     ctx.set_line_width(2.2); ctx.set_source_rgba(0.6, 0.85, 1, 0.35 * seg(lt, 0.1, 0.5)); ctx.stroke()
-    radial(ctx, W / 2, 700, 700, '#2de2e6', 0.12)
+    radial(ctx, W / 2, 800, 800, '#ff2340', 0.16)
     # shards
     snap, tris = ceiling_snapshot()
     for k, tri in enumerate(tris):
@@ -848,41 +848,41 @@ def s_falling(ctx, t):
         ctx.append_path(path); ctx.set_line_width(2.0); ctx.set_source_rgba(0.75, 0.92, 1, 0.28); ctx.stroke()
         ctx.restore()
     # FALLING letters
-    word = 'FALLING'
-    size = 250
+    word = 'LOSER'
+    size = 330
     total = text_w(ctx, word, size, track=0.02)
     x = W / 2 - total / 2
     setfont(ctx, 'Anton', size)
     for i, ch in enumerate(word):
         cw = ctx.text_extents(ch).x_advance
         ap = seg(lt, 0.02 * i, 0.02 * i + 0.1)
-        fall_t = max(0.0, lt - (0.95 + i * 0.16))
+        fall_t = max(0.0, lt - (1.25 + i * 0.12))
         yy = 900 + 2400 * fall_t * fall_t
         r = (rnd(i, 90) - 0.5) * 3 * fall_t
         s = 1 + 0.5 * (1 - back(seg(lt, 0.02 * i, 0.2 + 0.02 * i)))
         if ap > 0 and yy < H + 400:
             ctx.save(); ctx.translate(x + cw / 2, yy); ctx.rotate(r); ctx.scale(s, s)
-            draw_text(ctx, ch, 0, 0, size, fill='#eaf8ff', stroke='#000000', sw=14, glow='#2de2e6', glow_w=45,
-                      glow_a=0.6, alpha=ap, rgb=5 if lt < 0.3 else 0)
+            draw_text(ctx, ch, 0, 0, size, fill='#ff2340', stroke='#000000', sw=16, glow='#ff2340', glow_w=55,
+                      glow_a=0.7, alpha=ap, rgb=7 if lt < 0.35 else 0, shadow=12)
             ctx.restore()
         x += cw + 0.02 * size
 
 
 def s_recap(ctx, t):
-    lt = t - 18.76
+    lt = t - 19.2
     vgrad(ctx, ((0, '#000000'), (1, '#000000')))
-    a = seg(lt, 0.0, 0.7)
+    a = seg(lt, 0.0, 0.5)
     z = 1.05 + lt * 0.05
     cover_img(ctx, img('recap.png'), zoom=z, px=0.42, alpha=a)
     # desaturate + darken
     ctx.set_operator(cairo.OPERATOR_HSL_SATURATION); ctx.set_source_rgba(0.5, 0.5, 0.5, 0.85); ctx.paint()
     ctx.set_operator(cairo.OPERATOR_OVER)
-    ctx.set_source_rgba(0.02, 0.03, 0.07, 0.35 + 0.35 * seg(lt, 1.2, 2.2)); ctx.paint()
+    ctx.set_source_rgba(0.02, 0.03, 0.07, 0.35 + 0.35 * seg(lt, 0.9, 1.8)); ctx.paint()
     vignette(ctx, 0.9)
     draw_text(ctx, 'TREASURE HUNTERS', W / 2, 520, 62, face='InterB', fill='#e8eef8', track=0.32,
-              alpha=seg(lt, 0.3, 0.8) * (1 - seg(lt, 2.0, 2.24)))
+              alpha=seg(lt, 0.15, 0.5) * (1 - seg(lt, 1.55, 1.8)))
     draw_text(ctx, 'FINAL DAY  ·  17:20 – 19:20', W / 2, 600, 36, face='InterB', fill='#9fb0c8', track=0.25,
-              alpha=seg(lt, 0.6, 1.0) * (1 - seg(lt, 2.0, 2.24)))
+              alpha=seg(lt, 0.35, 0.7) * (1 - seg(lt, 1.55, 1.8)))
 
 
 def s_season_over(ctx, t):
@@ -958,11 +958,11 @@ def s_notbroken1(ctx, t):
 def s_listen(ctx, t):
     lt = t - L
     vgrad(ctx, ((0, '#000000'), (1, '#000000')))
-    p = eio(seg(lt, 0.4, 1.95))
-    hb = math.exp(-((lt - 0.45) % 0.95) * 6) if lt > 0.45 else 0
+    p = eio(seg(lt, 0.3, 1.5))
+    hb = math.exp(-((lt - 0.43) % 0.95) * 6) if lt > 0.43 else 0
     w = W * p
     radial(ctx, W / 2, 1100, 300 + 600 * p, '#ff9a5a', 0.15 * p + 0.1 * hb)
-    ctx.rectangle(W / 2 - w / 2, 1098, w, 4); ctx.set_source_rgba(1, 0.85, 0.65, 0.9 * seg(lt, 0.4, 0.6)); ctx.fill()
+    ctx.rectangle(W / 2 - w / 2, 1098, w, 4); ctx.set_source_rgba(1, 0.85, 0.65, 0.9 * seg(lt, 0.3, 0.5)); ctx.fill()
 
 
 def sky(ctx, k):
@@ -971,41 +971,46 @@ def sky(ctx, k):
 
 
 def s_sunrise(ctx, t):
-    lt = t - (L + 1.95)
-    k = eio(seg(lt, 0, 2.6))
+    k = eio(seg(t, L + 3.27, L + 6.3))
     base = 1100
     sky(ctx, k)
-    # stars fade
     ctx.set_source_rgba(1, 1, 1, 0.7 * (1 - k))
     for i in range(80):
         ctx.arc(rnd(i, 100) * W, rnd(i, 101) * 900, 1 + rnd(i, 102) * 1.8, 0, TAU); ctx.new_sub_path()
     ctx.fill()
-    sun_y = base + 120 - 330 * eo(seg(lt, 0.2, 4.5))
+    sun_y = base + 120 - 330 * eo(seg(t, L + 3.4, L + 7.6))
     rays(ctx, W / 2, sun_y, 18, t * 0.06, '#ffd27a', 0.18 * k, 1500, 0.05)
-    radial(ctx, W / 2, sun_y, 700, '#ffb35a', 0.55 * k)
+    radial(ctx, W / 2, sun_y, 700, '#ffb35a', 0.2 + 0.4 * k)
     ctx.save(); ctx.rectangle(-100, -100, W + 200, base + 100); ctx.clip()
-    ctx.arc(W / 2, sun_y, 120, 0, TAU); ctx.set_source_rgba(1, 0.95, 0.8, k); ctx.fill()
+    ctx.arc(W / 2, sun_y, 120, 0, TAU); ctx.set_source_rgba(1, 0.95, 0.8, 0.3 + 0.7 * k); ctx.fill()
     ctx.restore()
     for i in range(6):
         cloud_puff(ctx, (i * 230 + t * 18) % 1500 - 200, 380 + i * 70, 160, 0.10 * k, '#ffc0a0')
-    rise = seg(t, L + 3.55, L + 4.8)
-    island_side(ctx, t, base, rise, warm=k)
+    island_side(ctx, t, base, seg(t, L + 4.95, L + 6.2), warm=k)
     sea(ctx, t, base, W / 2, warm=k)
-    # time-lapse clock
-    cp = seg(lt, 0.0, 1.45)
-    mins = int(19 * 60 + 20 + cp * (11 * 60 + 40)) % (24 * 60)
-    s = '%02d:%02d' % (mins // 60, mins % 60)
-    ca = 1 - seg(lt, 3.4, 3.8)
-    seven(ctx, s, W / 2, 380, 150, '#fff1dc' if cp >= 1 else '#ff9a7a', ca)
-    draw_text(ctx, 'TOMORROW', W / 2, 520, 54, face='InterB', fill='#ffe9c8', track=0.45, alpha=seg(lt, 1.3, 1.7) * ca)
-    # NEW MAP title
-    p = seg(t, L + 3.55, L + 3.65)
-    if p > 0:
-        s_ = 1 + 0.5 * (1 - back(seg(t, L + 3.55, L + 3.8)))
-        ctx.save(); ctx.translate(W / 2, 430); ctx.scale(s_, s_)
-        draw_text(ctx, 'NEW MAP', 0, 0, 220, fill='#ffffff', stroke='#2a0f3a', sw=14, glow='#ffb35a', glow_w=45,
-                  glow_a=0.6, shadow=10, alpha=p, track=0.05)
-        ctx.restore()
+    # LOSERS QUIT. / YOU DON'T.
+    dim = seg(t, L + 1.6, L + 1.7) * (1 - seg(t, L + 2.95, L + 3.1))
+    if dim > 0:
+        ctx.set_source_rgba(0, 0, 0, 0.45 * dim); ctx.paint()
+    slam(ctx, 'LOSERS', t, L + 1.67, 620, 240, out=L + 2.95, fill='#aab2c4', stroke='#000000', sw=14, shadow=10,
+         track=0.04)
+    slam(ctx, 'QUIT.', t, L + 2.23, 880, 330, out=L + 2.95, fill='#ff2340', stroke='#000000', sw=16, shadow=12,
+         glow='#ff2340', glow_w=40, glow_a=0.5, track=0.04)
+    ring(ctx, W / 2, 900, seg(t, L + 3.27, L + 4.0), 1000, '#ffe9a0', 60)
+    slam(ctx, 'YOU', t, L + 3.03, 640, 260, out=L + 4.25, fill='#ffffff', stroke='#000000', sw=14, shadow=10,
+         glow='#ffffff', glow_w=30, glow_a=0.4)
+    slam(ctx, "DON'T.", t, L + 3.27, 920, 340, out=L + 4.25, grad=gold(-150, 150), stroke='#2a0f00', sw=18,
+         shadow=14, glow='#ffc21f', glow_w=60, glow_a=0.6, track=0.03)
+    # time-lapse clock -> TOMORROW
+    cp = seg(t, L + 4.25, L + 5.0)
+    if t > L + 4.25:
+        mins = int(19 * 60 + 20 + cp * (11 * 60 + 40)) % (24 * 60)
+        ca = seg(t, L + 4.25, L + 4.35) * (1 - seg(t, L + 5.05, L + 5.15))
+        seven(ctx, '%02d:%02d' % (mins // 60, mins % 60), W / 2, 380, 150, '#fff1dc' if cp >= 1 else '#ff9a7a', ca)
+        draw_text(ctx, 'TOMORROW', W / 2, 520, 54, face='InterB', fill='#ffe9c8', track=0.45,
+                  alpha=seg(t, L + 4.41, L + 4.6) * ca)
+    slam(ctx, 'NEW CHAPTER', t, L + 5.15, 420, 165, fill='#ffffff', stroke='#2a0f3a', sw=14, glow='#ffb35a',
+         glow_w=45, glow_a=0.6, shadow=10, track=0.04)
     embers(ctx, t, 30, '#ffd27a', 0.6 * k, 7, 120, 3)
 
 
@@ -1030,28 +1035,35 @@ def eight_path(ctx, cx, cy, h):
 
 
 def s_chapter_teaser(ctx, t):
-    lt = t - (L + 7.90)
+    lt = t - (L + 7.60)
     vgrad(ctx, ((0, '#05020f'), (0.5, '#1a0b3a'), (1, '#0a0420')))
     radial(ctx, W / 2, 780, 900, '#7a3cff', 0.25)
     grid_floor(ctx, t, '#b06bff', 0.6)
     rays(ctx, W / 2, 780, 12, -t * 0.2, '#ffcf3f', 0.12 * seg(lt, 0, 0.5), 1500)
-    out = seg(lt, 1.25, 1.6)
+    out = seg(t, L + 9.45, L + 9.75)
     if out < 1:
-        ctx.save(); ctx.translate(W / 2, 780); s = 1 + 2.5 * ei(out); ctx.scale(s, s); ctx.translate(-W / 2, -780)
+        ctx.save(); ctx.translate(W / 2, 780); s = 1 + 2.5 * ei(out) + 0.03 * beat_env(t); ctx.scale(s, s)
+        ctx.translate(-W / 2, -780)
         draw_text(ctx, 'CHAPTER', W / 2, 420, 92, face='InterB', grad=gold(380, 460), track=0.5,
-                  alpha=seg(lt, 0.0, 0.25) * (1 - out))
-        # stroke-drawn 8 (via Anton glyph outline + dash)
+                  alpha=seg(t, L + 7.75, L + 7.95) * (1 - out))
         ctx.new_path(); text_path(ctx, '8', W / 2, 800, 640)
         path = ctx.copy_path(); ctx.new_path()
-        dp = eo(seg(lt, 0.05, 1.0))
+        dp = eo(seg(t, L + 7.75, L + 8.35))
         ctx.append_path(path); ctx.set_dash([dp * 2600 + 1, 4000]); ctx.set_line_width(14)
         ctx.set_source_rgba(*hexc('#ffe066', 1 - out)); ctx.stroke()
         ctx.set_dash([])
         if dp > 0.95:
-            ctx.append_path(path); ctx.set_source(gold(500, 1100, 0.85 * seg(lt, 0.9, 1.2) * (1 - out))); ctx.fill()
+            ctx.append_path(path); ctx.set_source(gold(500, 1100, 0.9 * seg(t, L + 7.98, L + 8.1) * (1 - out)))
+            ctx.fill()
+        ring(ctx, W / 2, 800, seg(t, L + 7.98, L + 8.7), 900, '#ffe066', 50)
         ctx.restore()
-    # trophy for "new tournaments"
-    tp = seg(t, L + 9.25, L + 9.6)
+        # NEW MAP: mini island under the 8
+        mp = seg(t, L + 8.62, L + 8.75) * (1 - out)
+        if mp > 0:
+            island_top(ctx, W / 2, 1290, 150 * (0.6 + 0.4 * back(seg(t, L + 8.62, L + 8.9))), t * 0.3, t, mp)
+            slam(ctx, 'NEW MAP', t, L + 8.62, 1520, 130, fill='#ffffff', stroke='#1a0b3a', sw=12, glow='#3ad7ff',
+                 glow_w=35, glow_a=0.6, shadow=8)
+    tp = seg(t, L + 9.6, L + 9.95)
     if tp > 0:
         y = 860 + 700 * (1 - back(tp))
         for i, sx in enumerate((-1, 1)):
@@ -1063,33 +1075,25 @@ def s_chapter_teaser(ctx, t):
             ctx.set_source(g); ctx.fill(); ctx.restore()
         radial(ctx, W / 2, y, 500, '#ffc21f', 0.45 * tp)
         trophy(ctx, W / 2, y, 330, t, tp)
-        draw_text(ctx, 'NEW TOURNAMENTS', W / 2, 330, 96, fill='#ffffff', glow='#b06bff', glow_w=30, glow_a=0.6,
-                  alpha=seg(t, L + 9.25, L + 9.4) * (1 - seg(t, L + 10.4, L + 10.5)), track=0.04, stroke='#1a0b3a', sw=10)
-        np_ = seg(t, L + 10.4, L + 10.5)
-        if np_ > 0:
-            s = 1 + 0.5 * (1 - back(seg(t, L + 10.4, L + 10.6)))
-            ctx.save(); ctx.translate(W / 2, 330); ctx.scale(s, s)
-            draw_text(ctx, 'NEW CHANCES', 0, 0, 110, grad=gold(-50, 50), stroke='#2a0f3a', sw=10, glow='#ffc21f',
-                      glow_w=35, glow_a=0.5, alpha=np_, track=0.04)
-            ctx.restore()
-        confetti(ctx, t, L + 9.35, 70, 5)
+        slam(ctx, 'NEW TOURNAMENTS', t, L + 9.74, 330, 100, out=L + 10.75, fill='#ffffff', glow='#b06bff', glow_w=30,
+             glow_a=0.6, track=0.04, stroke='#1a0b3a', sw=10)
+        slam(ctx, 'NEW CHANCES', t, L + 10.86, 330, 115, grad=gold(-50, 50), stroke='#2a0f3a', sw=10,
+             glow='#ffc21f', glow_w=35, glow_a=0.5, track=0.04)
+        confetti(ctx, t, L + 9.74, 70, 5)
     embers(ctx, t, 26, '#ffcf3f', 0.6, 9, 200, 3)
 
 
 def s_skydive(ctx, t):
-    lt = t - (L + 13.34)
-    tot = DROP2 - (L + 13.34)
+    lt = t - (L + 12.10)
     vgrad(ctx, ((0, '#3aa0e8'), (1, '#8ad8ff')))
-    R = 320 * math.exp(lt * 0.21)
+    R = 300 * math.exp(lt * 0.17)
     island_top(ctx, W / 2 + math.sin(lt * 0.5) * 30, 980, R, lt * 0.12, t)
-    # clouds tunnel
     for i in range(14):
         ph = (rnd(i, 120) + lt * 0.45) % 1
         an = rnd(i, 121) * TAU
         d = 60 + ph ** 2.2 * 1500
         x = W / 2 + math.cos(an) * d; y = 960 + math.sin(an) * d * 1.3
         cloud_puff(ctx, x, y, 80 + ph * 420, 0.28 * math.sin(ph * math.pi), '#ffffff')
-    # speed lines
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     for i in range(70):
         an = rnd(i, 130) * TAU
@@ -1098,25 +1102,15 @@ def s_skydive(ctx, t):
         ctx.move_to(W / 2 + math.cos(an) * d0, 960 + math.sin(an) * d0 * 1.3)
         ctx.line_to(W / 2 + math.cos(an) * d1, 960 + math.sin(an) * d1 * 1.3)
     ctx.set_line_width(3); ctx.set_source_rgba(1, 1, 1, 0.45); ctx.stroke()
-    p = seg(t, L + 15.72, L + 15.8)
-    if p > 0 and t < L + 18.7:
-        s = 1 + 0.6 * (1 - back(seg(t, L + 15.72, L + 15.95)))
-        ctx.save(); ctx.translate(W / 2, 560); ctx.scale(s, s)
-        draw_text(ctx, 'DROP IN', 0, 0, 260, fill='#ffffff', stroke='#0a3a7a', sw=16, glow='#3ad7ff', glow_w=50,
-                  glow_a=0.7, shadow=12, alpha=p * (1 - seg(t, L + 18.5, L + 18.7)), track=0.04)
-        ctx.restore()
-    # bouncing back + countdown (darken)
-    dk = seg(t, L + 18.7, DROP2)
+    # readability for captions
+    g = cairo.LinearGradient(0, 1250, 0, H)
+    g.add_color_stop_rgba(0, 0, 0, 0.1, 0); g.add_color_stop_rgba(1, 0, 0, 0.1, 0.45)
+    ctx.set_source(g); ctx.paint()
+    slam(ctx, 'DROP IN', t, L + 16.7, 560, 260, out=L + 18.95, fill='#ffffff', stroke='#0a3a7a', sw=16,
+         glow='#3ad7ff', glow_w=50, glow_a=0.7, shadow=12, track=0.04)
+    dk = seg(t, L + 18.9, DROP2)
     if dk > 0:
-        ctx.set_source_rgba(0.02, 0.01, 0.08, 0.78 * dk); ctx.paint()
-        for (w_, ta, y, size) in (('BOUNCING', L + 18.76, 600, 200), ('BACK', L + 19.72, 820, 280)):
-            pa = seg(t, ta, ta + 0.06)
-            if pa > 0:
-                s = 1 + 0.6 * (1 - back(seg(t, ta, ta + 0.22)))
-                ctx.save(); ctx.translate(W / 2, y); ctx.scale(s, s)
-                draw_text(ctx, w_, 0, 0, size, fill='#ffffff', stroke='#000000', sw=14, glow='#3ad7ff', glow_w=40,
-                          glow_a=0.6, shadow=10, alpha=pa * (1 - seg(t, DROP2 - 1.85, DROP2 - 1.78)), track=0.04)
-                ctx.restore()
+        ctx.set_source_rgba(0.02, 0.01, 0.08, 0.8 * dk); ctx.paint()
         for i, n in enumerate(('3', '2', '1')):
             ta = DROP2 - 1.777 + i * 0.5925
             if ta <= t < ta + 0.5925:
@@ -1127,7 +1121,6 @@ def s_skydive(ctx, t):
                 draw_text(ctx, n, 0, 0, 620, grad=gold(-300, 300), stroke='#2a0f00', sw=20, glow='#ffc21f', glow_w=70,
                           glow_a=0.7, shadow=14)
                 ctx.restore()
-        # white build
         ctx.set_source_rgba(1, 1, 1, 0.5 * ei(seg(t, DROP2 - 0.45, DROP2))); ctx.paint()
 
 
@@ -1162,7 +1155,7 @@ def s_reveal(ctx, t):
               glow_a=0.7, shadow=18, rgb=10 * math.exp(-lt * 4))
     ctx.restore()
     # token shatters on "gone"
-    tg = DROP2 + 0.22 + (21.44 - 20.46)
+    tg = DROP2 + 0.89
     if DROP2 + 0.5 < t < tg + 1.5:
         a = seg(t, DROP2 + 0.5, DROP2 + 0.8)
         if t < tg:
@@ -1209,16 +1202,154 @@ def s_end(ctx, t):
               track=0.12, alpha=seg(lt, 0.6, 1.0))
 
 
+def rrect(ctx, x, y, w, h, r):
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0); ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi); ctx.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    ctx.close_path()
+
+
+
+
+FEED = [('@sweaty.zayn', '2.4K', 16.14, 470), ('@kxng_builds', '8.1K', 16.86, 690), ('@lil.nocap', '931', 17.46, 910)]
+
+
+
+
+def post_card(ctx, x, y, name, likes, t, ta, grey, idx):
+    w, h = 920, 180
+    ctx.save(); ctx.translate(x, y)
+    rrect(ctx, -w / 2 + 6, -h / 2 + 10, w, h, 34); ctx.set_source_rgba(0, 0, 0, 0.45); ctx.fill()
+    rrect(ctx, -w / 2, -h / 2, w, h, 34)
+    g = cairo.LinearGradient(0, -h / 2, 0, h / 2)
+    g.add_color_stop_rgba(0, *hexc('#1d2440', 0.92)); g.add_color_stop_rgba(1, *hexc('#11152a', 0.92))
+    ctx.set_source(g); ctx.fill_preserve()
+    ctx.set_line_width(3); ctx.set_source_rgba(*hexc('#ffcf3f', 0.55 * (1 - grey) + 0.15)); ctx.stroke()
+    # avatar
+    ax = -w / 2 + 95
+    ag = cairo.LinearGradient(ax - 55, -55, ax + 55, 55)
+    cols = [('#ff4fa3', '#7a3cff'), ('#3ad7ff', '#2a5bff'), ('#8cff5a', '#00a36c')][idx % 3]
+    ag.add_color_stop_rgba(0, *hexc(cols[0])); ag.add_color_stop_rgba(1, *hexc(cols[1]))
+    ctx.arc(ax, 0, 56, 0, TAU); ctx.set_source(ag); ctx.fill()
+    draw_text(ctx, name[1].upper(), ax, 0, 60, fill='#ffffff')
+    draw_text(ctx, name, ax + 85, -38, 44, face='InterB', fill='#ffffff', anchor=0)
+    draw_text(ctx, 'pulled the PIRATE TOKEN', ax + 85, 18, 40, face='InterB', fill='#ffcf3f', anchor=0)
+    # likes
+    lk = likes
+    draw_text(ctx, '♥ ' + lk, ax + 85, 66, 32, face='InterB', fill='#ff4f7a', anchor=0)
+    token(ctx, w / 2 - 95, 0, 72, grey=False, rot=math.sin(t * 2 + idx) * 0.15)
+    ctx.restore()
+    if grey > 0:
+        ctx.save(); ctx.translate(x, y); rrect(ctx, -w / 2, -h / 2, w, h, 34)
+        ctx.set_source_rgba(0.02, 0.02, 0.05, 0.6 * grey); ctx.fill(); ctx.restore()
+
+
+
+
+def s_feed(ctx, t):
+    lt = t - 16.0
+    cover_img(ctx, img('recap.png'), zoom=1.3 + lt * 0.03, px=0.42)
+    ctx.set_source_rgba(0.02, 0.03, 0.08, 0.78); ctx.paint()
+    radial(ctx, W / 2, 700, 900, '#ffcf3f', 0.10)
+    dust(ctx, t, 40, '#ffcf3f', 0.25, 9, 30)
+    grey = seg(t, 18.3, 18.5)
+    for i, (name, likes, ta, y) in enumerate(FEED):
+        p = seg(t, ta - 0.08, ta + 0.22)
+        if p <= 0:
+            continue
+        x = W / 2 + 1100 * (1 - back(p, 1.5))
+        post_card(ctx, x, y, name, likes, t, ta, grey, i)
+    # YOU card
+    p = seg(t, 18.3, 18.42)
+    if p > 0:
+        s = 1 + 0.6 * (1 - back(seg(t, 18.3, 18.55)))
+        ctx.save(); ctx.translate(W / 2, 1170); ctx.rotate(-0.04); ctx.scale(s, s)
+        w, h = 920, 190
+        rrect(ctx, -w / 2, -h / 2, w, h, 34); ctx.set_source_rgba(*hexc('#2a0710', 0.95 * p)); ctx.fill_preserve()
+        ctx.set_line_width(5); ctx.set_source_rgba(*hexc('#ff2340', p)); ctx.stroke()
+        draw_text(ctx, 'YOU', -w / 2 + 60, -30, 70, fill='#ffffff', anchor=0, alpha=p)
+        draw_text(ctx, '0 / 1  ·  NOT OBTAINED', -w / 2 + 60, 45, 40, face='InterB', fill='#ff5a70', anchor=0, alpha=p)
+        token(ctx, w / 2 - 95, 0, 72, grey=True, alpha=p)
+        ctx.restore()
+
+
+
+
+def s_hurt(ctx, t):
+    lt = t - 24.18
+    z = 1.0 + lt * 0.03
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2)
+    vgrad(ctx, ((0, '#010207'), (0.6, '#070b18'), (1, '#0b1124')))
+    radial(ctx, W / 2, 250, 900, '#6f9bd8', 0.10)
+    # wet ground
+    ctx.rectangle(-200, 1150, W + 400, H); g = cairo.LinearGradient(0, 1150, 0, H)
+    g.add_color_stop_rgba(0, *hexc('#0d1428')); g.add_color_stop_rgba(1, *hexc('#03050c')); ctx.set_source(g); ctx.fill()
+    # puddle + ripples
+    ctx.save(); ctx.translate(W / 2, 1330); ctx.scale(1, 0.28)
+    radial(ctx, 0, 0, 520, '#5a7ab0', 0.25)
+    for k in range(8):
+        ph = (lt * 0.9 + rnd(k, 140)) % 1
+        x = (rnd(k, 141) - 0.5) * 700; r = 30 + ph * 260
+        ctx.set_line_width(5); ctx.set_source_rgba(0.7, 0.85, 1, 0.35 * (1 - ph))
+        ctx.arc(x, (rnd(k, 142) - 0.5) * 400, r, 0, TAU); ctx.stroke()
+    ctx.restore()
+    # grey token lying in the puddle
+    ctx.save(); ctx.translate(W / 2, 1290); ctx.scale(1, 0.42)
+    token(ctx, 0, 0, 260, grey=True, alpha=0.9)
+    ctx.restore()
+    ctx.save(); ctx.translate(W / 2, 1380); ctx.scale(1, -0.25)
+    token(ctx, 0, 0, 260, grey=True, alpha=0.18)
+    ctx.restore()
+    rain(ctx, t, 260, 0.30, 1.1)
+    ctx.restore()
+    vignette(ctx, 0.85)
+    ctx.set_source_rgba(0, 0, 0, seg(t, 28.4, 29.0)); ctx.paint()
+
+
+
+
+def slam(ctx, txt, t, ta, y, size, out=None, **kw):
+    p = seg(t, ta - 0.02, ta + 0.04)
+    if p <= 0:
+        return
+    a = p * (1 - seg(t, out, out + 0.15) if out else 1)
+    if a <= 0:
+        return
+    s = 1 + 0.7 * (1 - back(seg(t, ta - 0.02, ta + 0.22)))
+    if out:
+        s *= 1 + 0.5 * ei(seg(t, out, out + 0.15))
+    ctx.save(); ctx.translate(W / 2, y); ctx.scale(s, s)
+    draw_text(ctx, txt, 0, 0, size, alpha=a, **kw)
+    ctx.restore()
+
+
+
+
+def s_getup(ctx, t):
+    golden_world(ctx, t, 0.45)
+    radial(ctx, W / 2, 900, 900, '#ffcf3f', 0.25 + 0.2 * beat_env(t))
+    embers(ctx, t, 50, '#ffd27a', 0.9, 17, 300, 4)
+    words = [('GET UP.', L + 24.38, 560, 250), ('DROP IN.', L + 25.1, 860, 270), ('WIN.', L + 26.22, 1200, 430)]
+    for i, (w, ta, y, size) in enumerate(words):
+        if t < ta - 0.02:
+            continue
+        ring(ctx, W / 2, y, seg(t, ta, ta + 0.7), 900, '#fff1c0', 50)
+        slam(ctx, w, t, ta, y, size, grad=gold(-size * 0.4, size * 0.4), stroke='#2a0f00', sw=18, glow='#ffc21f',
+             glow_w=60, glow_a=0.6, shadow=14, track=0.03, rgb=8 * math.exp(-(t - ta) * 6))
+    burst(ctx, seg(t, L + 26.22, L + 28.0), W / 2, 1200, 160, ['#ffd23a', '#ffffff', '#ff4fa3', '#3ad7ff'], 21, 1200, 12, 700)
+    confetti(ctx, t, L + 26.22, 110, 8)
+
+
 SCENES = [
-    (0.0, 2.30, s_over), (2.30, 3.90, s_token), (3.90, 7.96, s_ten), (7.96, 12.40, s_chests),
-    (12.40, 15.72, s_ceiling), (15.72, 18.76, s_falling), (18.76, DROP1, s_recap), (DROP1, 24.18, s_season_over),
-    (24.18, L, s_notbroken1),
-    (L, L + 1.95, s_listen), (L + 1.95, L + 7.90, s_sunrise), (L + 7.90, L + 13.34, s_chapter_teaser),
-    (L + 13.34, DROP2, s_skydive), (DROP2, L + 24.18, s_reveal), (L + 24.18, 2 * L - 0.45, s_notbroken2),
+    (0.0, 3.0, s_over), (3.0, 4.30, s_token), (4.30, 8.0, s_ten), (8.0, 11.75, s_chests),
+    (11.75, 13.93, s_ceiling), (13.93, 16.0, s_falling), (16.0, 19.2, s_feed), (19.2, DROP1, s_recap),
+    (DROP1, 24.18, s_season_over), (24.18, L, s_hurt),
+    (L, L + 1.5, s_listen), (L + 1.5, L + 7.60, s_sunrise), (L + 7.60, L + 12.10, s_chapter_teaser),
+    (L + 12.10, DROP2, s_skydive), (DROP2, L + 24.0, s_reveal), (L + 24.0, 2 * L - 0.45, s_getup),
     (2 * L - 0.45, END + 1, s_end),
 ]
 CUTS = [s[0] for s in SCENES[1:]]
-GLITCH_CUTS = [2.30, 3.90, 7.96, 12.40, 18.76, 24.18, L + 7.90, L + 13.34]
+GLITCH_CUTS = [3.0, 4.30, 8.0, 11.75, 16.0, 19.2, 24.18, L + 7.60, L + 12.10]
 
 
 # ---------------------------------------------------------------- envelopes
@@ -1275,7 +1406,7 @@ def chunks():
 
 
 CHUNKS = chunks()
-HIDE_CAPTION_LINES = {0, 7, 8}   # 'It's over' is the scene text itself
+HIDE_CAPTION_LINES = {0, 8, 9, 10, 13}   # lines shown as big scene text
 
 
 def clean(w):
@@ -1285,7 +1416,7 @@ def clean(w):
 
 def captions(ctx, t):
     for ws, li, t0, t1 in CHUNKS:
-        if not (t0 <= t < t1) or li in HIDE_CAPTION_LINES:
+        if not (t0 <= t < t1) or li in HIDE_CAPTION_LINES or any(w[0] == 'loser.' for w in ws):
             continue
         loop2 = ws[0][1] > L
         act = '#ffe14d' if loop2 else '#8ff4ff'
@@ -1396,7 +1527,6 @@ def draw_frame(surf, t, fi):
         ctx.set_operator(cairo.OPERATOR_OVER)
     # text layers with partial shake
     ctx.save(); ctx.translate(sx * 0.4, sy * 0.4)
-    lyric_ticker(ctx, t)
     captions(ctx, t)
     ctx.restore()
     # flashes
