@@ -60,6 +60,36 @@ Dafür brauchst du einen Anthropic-API-Key (console.anthropic.com, nutzungsbasie
 
 Die Datei `.env.local` wird nicht ins Repo hochgeladen.
 
+### Claude über dein Abo testen (Claude-Brücke)
+
+Statt eines API-Keys kannst du auch lokal dein Claude-Abo (Pro/Max) ausprobieren. Ehrlich gesagt: Lokal läuft die Brücke nur, **solange dein PC an ist und Docker Desktop läuft**. Das eigentliche Ziel ist die Brücke auf dem Server, die rund um die Uhr antwortet: `deploy/README.md`, Schritt 9 „Claude über dein Abo (Claude-Brücke)“. Dort sind auch die Tokens genau erklärt.
+
+1. Nexus mit `start-local.bat` starten und dich anmelden.
+2. In PowerShell den Abo-Token erzeugen, im Browser bestätigen und den Token (`sk-ant-oat01-…`) kopieren:
+   ```powershell
+   claude setup-token
+   ```
+3. In Nexus: **Zahnrad unten links → API & Claude-Zugang**, Token-Name `Claude-Brücke`, **Token erstellen** und den Token (`nx_…`) kopieren.
+4. `.env.local` im Ordner `nexus` mit dem Editor öffnen und diese Zeilen ergänzen (deine echten Tokens statt der Platzhalter), dann speichern:
+   ```
+   BRIDGE_NEXUS_TOKEN=nx_DEIN_NEXUS_TOKEN
+   CLAUDE_CODE_OAUTH_TOKEN=sk-ant-oat01-DEIN_ABO_TOKEN
+   BRIDGE_CLAUDE_MODEL=
+   ```
+   Lass `ANTHROPIC_API_KEY` in `.env.local` dabei **leer**. Die lokale Brücke liest dieselbe Datei, und steht dort ein API-Key, nutzt Claude Code in der Brücke diesen Key statt deines Abos. Dann entstehen doch API-Kosten.
+5. In PowerShell im Ordner `nexus` die Brücke starten:
+   ```powershell
+   docker compose -f docker-compose.local.yml --profile bridge up -d --build
+   ```
+6. Prüfen: Unter **API & Claude-Zugang** steht „Claude-Brücke (dein Claude-Abo): verbunden“. Dann in einem Kanal `@Claude hallo` schreiben.
+
+Protokoll der Brücke ansehen (muss „Claude-Brücke bereit“ zeigen):
+```powershell
+docker compose -f docker-compose.local.yml logs claude-bridge
+```
+
+`start-local.bat` startet die Brücke nicht mit. Führe nach dem Start bei Bedarf wieder den Befehl aus Punkt 5 aus. Die Tokens sind Geheimnisse: nicht in Chats posten, nicht ins Repo.
+
 ## 6. Mit Kollegen testen?
 
 Kamera und Mikrofon funktionieren im Browser nur über HTTPS oder auf `localhost`. Im selben WLAN könnte dein Kollege zwar über `http://<deine-PC-IP>:3000` chatten, aber ohne Voice und Video. Für echte gemeinsame Tests nutzt ihr den VPS: `deploy/README.md`.

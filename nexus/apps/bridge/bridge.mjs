@@ -20,7 +20,7 @@ import { join } from "node:path";
 
 const NEXUS_URL = (process.env.NEXUS_URL ?? "").replace(/\/$/, "");
 const NEXUS_TOKEN = process.env.NEXUS_TOKEN || process.env.BRIDGE_NEXUS_TOKEN || "";
-const MODEL = process.env.CLAUDE_MODEL || process.env.BRIDGE_CLAUDE_MODEL || "";
+const MODEL = process.env.BRIDGE_CLAUDE_MODEL || process.env.CLAUDE_MODEL || "";
 const CLAUDE_BIN = process.env.CLAUDE_BIN || "claude";
 const MCP_URL = (process.env.NEXUS_MCP_URL || NEXUS_URL).replace(/\/$/, "");
 const VERSION = "0.1.0";
@@ -72,7 +72,10 @@ function runClaude(job) {
   ];
   if (MODEL) args.push("--model", MODEL);
   return new Promise((resolve, reject) => {
-    const child = spawn(CLAUDE_BIN, args, { cwd: dir, env: process.env, stdio: ["pipe", "pipe", "pipe"] });
+    // Nur das Abo verwenden: ein evtl. gesetzter API-Key hätte bei Claude Code Vorrang und würde API-Kosten verursachen
+    const env = { ...process.env };
+    delete env.ANTHROPIC_API_KEY; delete env.ANTHROPIC_AUTH_TOKEN; delete env.NEXUS_TOKEN; delete env.BRIDGE_NEXUS_TOKEN;
+    const child = spawn(CLAUDE_BIN, args, { cwd: dir, env, stdio: ["pipe", "pipe", "pipe"] });
     let out = "", err = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (err += d));

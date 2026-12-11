@@ -20,6 +20,7 @@ Selbst gehostete Firmenzentrale mit Chat, Voice/Video, Datenträger, Datenbanken
   - Wiki/Docs
 - **Claude:**
   - im Chat per `@Claude`, eigener `#claude`-Kanal oder Direktnachricht
+  - wahlweise über einen Anthropic-API-Key oder über dein eigenes Claude-Abo (Pro/Max) mit der Claude-Brücke, einem Zusatzdienst neben Nexus ohne API-Kosten: [deploy/README.md, Schritt 9 „Claude über dein Abo (Claude-Brücke)“](deploy/README.md#9-claude-über-dein-abo-claude-brücke)
   - Werkzeuge für Nachrichten, Tabellen, Dateien und Docs
   - Freigabe-Buttons für kritische Aktionen
   - Automationen per Zeitplan, Nachricht oder Webhook
