@@ -7,3 +7,4 @@ backups
 *.log
 .git
 e2e
+.env.local

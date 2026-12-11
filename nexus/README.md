@@ -38,6 +38,10 @@ e2e/           End-to-End-Test mit zwei Nutzern (Playwright)
 
 Dateien liegen auf der Festplatte (`DATA_DIR`). Voice und Video laufen über einen eigenen LiveKit-Server.
 
+## Lokal ausprobieren (Windows, ein Doppelklick)
+
+Docker Desktop installieren, dann `start-local.bat` doppelklicken. Nexus läuft danach unter http://localhost:3000. Schritt für Schritt: [LOKAL-TESTEN.md](LOKAL-TESTEN.md). Unter macOS oder Linux: `docker compose -f docker-compose.local.yml up -d --build`.
+
 ## Lokal entwickeln
 
 Voraussetzungen: Node 22, pnpm 10, Docker.
