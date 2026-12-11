@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Bildschirm teilen</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+  body{margin:0;background:#2b2d31;color:#dbdee1;font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+  header{padding:16px 20px 8px;font-size:18px;font-weight:700;color:#f2f3f5}
+  .tabs{display:flex;gap:8px;padding:0 20px 12px} .tabs button{background:#383a40;border:0;color:#dbdee1;padding:6px 14px;border-radius:4px;cursor:pointer} .tabs button.on{background:#5865f2;color:#fff}
+  .grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 20px}
+  .src{background:#1e1f22;border:2px solid transparent;border-radius:6px;padding:6px;cursor:pointer} .src.sel{border-color:#5865f2}
+  .src img.t{width:100%;aspect-ratio:16/9;object-fit:contain;background:#111} .n{display:flex;gap:6px;align-items:center;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .n img{width:16px;height:16px} footer{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#232428}
+  footer .sp{flex:1} footer button{border:0;border-radius:4px;padding:8px 18px;cursor:pointer;font-weight:600} .go{background:#5865f2;color:#fff} .go:disabled{opacity:.5} .no{background:transparent;color:#dbdee1}
+</style></head>
+<body>
+<header>Bildschirm teilen</header>
+<div class="tabs"><button id="ts" class="on">Bildschirme</button><button id="tw">Anwendungen</button></div>
+<div class="grid" id="g"></div>
+<footer><label id="al" style="display:none"><input type="checkbox" id="audio" checked> Ton mitübertragen</label><span class="sp"></span>
+<button class="no" id="cancel">Abbrechen</button><button class="go" id="go" disabled>Live gehen</button></footer>
+<script>
+  let all = [], mode = "screen", sel = null;
+  const render = () => {
+    g.innerHTML = "";
+    for (const s of all.filter((s) => s.screen === (mode === "screen"))) {
+      const d = document.createElement("div"); d.className = "src" + (sel === s.id ? " sel" : "");
+      const t = document.createElement("img"); t.className = "t"; t.src = s.thumb; d.appendChild(t);
+      const n = document.createElement("div"); n.className = "n";
+      if (s.icon) { const i = document.createElement("img"); i.src = s.icon; n.appendChild(i); }
+      n.appendChild(document.createTextNode(s.name)); d.appendChild(n);
+      d.onclick = () => { sel = s.id; go.disabled = false; render(); };
+      d.ondblclick = () => window.picker.choose(s.id, audio.checked);
+      g.appendChild(d);
+    }
+  };
+  ts.onclick = () => { mode = "screen"; ts.className = "on"; tw.className = ""; render(); };
+  tw.onclick = () => { mode = "window"; tw.className = "on"; ts.className = ""; render(); };
+  go.onclick = () => sel && window.picker.choose(sel, audio.checked);
+  cancel.onclick = () => window.close();
+  window.picker.onSources((s, audioOk) => { all = s; if (audioOk) al.style.display = ""; render(); });
+</script></body></html>

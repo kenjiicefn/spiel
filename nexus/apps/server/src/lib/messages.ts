@@ -1,0 +1,71 @@
+import { sql } from "./db.js";
+import { id } from "./ids.js";
+import { emitToChannel } from "./realtime.js";
+import { config } from "./config.js";
+import { bad } from "./access.js";
+
+export interface Attachment { id: string; name: string; size: number; mime: string }
+
+export async function serializeMessages(rows: any[], viewerId?: string) {
+  if (!rows.length) return [];
+  const ids = rows.map((r) => r.id);
+  const authorIds = [...new Set(rows.map((r) => r.author_id))];
+  const authors = await sql`SELECT id, username, display_name, avatar_url, accent_color, avatar_decoration, is_bot FROM users WHERE id IN ${sql(authorIds)}`;
+  const amap = new Map(authors.map((a) => [a.id, a]));
+  const reacts = await sql`SELECT message_id, emoji, bool_or(super) AS super, count(*)::int AS count,
+      array_agg(user_id) AS users FROM reactions WHERE message_id IN ${sql(ids)} GROUP BY message_id, emoji`;
+  const votes = await sql`SELECT message_id, option, count(*)::int AS count, array_agg(user_id) AS users
+      FROM poll_votes WHERE message_id IN ${sql(ids)} GROUP BY message_id, option`;
+  const replyIds = rows.map((r) => r.reply_to).filter(Boolean);
+  const replies = replyIds.length
+    ? await sql`SELECT m.id, m.content, u.display_name FROM messages m JOIN users u ON u.id = m.author_id WHERE m.id IN ${sql(replyIds)}`
+    : [];
+  const rmap = new Map(replies.map((r) => [r.id, r]));
+  return rows.map((r) => ({
+    id: r.id,
+    channelId: r.channel_id,
+    author: amap.get(r.author_id),
+    content: r.content,
+    kind: r.kind,
+    replyTo: r.reply_to ? rmap.get(r.reply_to) ?? { id: r.reply_to, content: "(gelöscht)" } : null,
+    attachments: r.attachments,
+    data: r.data,
+    pinned: r.pinned,
+    editedAt: r.edited_at,
+    createdAt: r.created_at,
+    reactions: reacts.filter((x) => x.message_id === r.id).map((x) => ({
+      emoji: x.emoji, count: x.count, super: x.super, me: viewerId ? x.users.includes(viewerId) : false,
+    })),
+    poll: r.data?.poll ? {
+      ...r.data.poll,
+      votes: votes.filter((v) => v.message_id === r.id).map((v) => ({ option: v.option, count: v.count, me: viewerId ? v.users.includes(viewerId) : false })),
+    } : undefined,
+  }));
+}
+
+export async function getMessage(messageId: string, viewerId?: string) {
+  const rows = await sql`SELECT * FROM messages WHERE id = ${messageId}`;
+  return (await serializeMessages(rows, viewerId))[0];
+}
+
+type Hook = (msg: any, channel: { id: string; guild_id: string | null; type: string; data: any }) => void;
+const hooks: Hook[] = [];
+export const onMessage = (h: Hook) => hooks.push(h);
+
+export async function createMessage(opts: {
+  channelId: string; authorId: string; content: string; attachments?: Attachment[];
+  replyTo?: string | null; kind?: string; data?: Record<string, unknown>;
+}) {
+  const content = (opts.content ?? "").trim();
+  if (content.length > config.maxMessageLength) throw bad(`Nachricht zu lang (max. ${config.maxMessageLength} Zeichen)`);
+  if (!content && !opts.attachments?.length && !opts.data?.poll) throw bad("Leere Nachricht");
+  const mid = id();
+  await sql`INSERT INTO messages (id, channel_id, author_id, content, kind, reply_to, attachments, data)
+    VALUES (${mid}, ${opts.channelId}, ${opts.authorId}, ${content}, ${opts.kind ?? "default"}, ${opts.replyTo ?? null},
+      ${sql.json((opts.attachments ?? []) as any)}, ${sql.json((opts.data ?? {}) as any)})`;
+  const msg = await getMessage(mid);
+  emitToChannel(opts.channelId, "message:create", msg);
+  const [ch] = await sql`SELECT id, guild_id, type, data FROM channels WHERE id = ${opts.channelId}`;
+  for (const h of hooks) { try { h(msg, ch as any); } catch (e) { console.error(e); } }
+  return msg;
+}

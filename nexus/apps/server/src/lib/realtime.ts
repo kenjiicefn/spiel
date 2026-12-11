@@ -1,0 +1,124 @@
+import type { Server, Socket } from "socket.io";
+import { sql } from "./db.js";
+import { userFromToken, SESSION_COOKIE } from "./auth.js";
+import { visibleChannelIds } from "./access.js";
+
+let io: Server;
+const online = new Map<string, number>(); // userId -> socket count
+export interface VoiceState { userId: string; muted: boolean; deafened: boolean; streaming: boolean; video: boolean }
+const voice = new Map<string, Map<string, VoiceState>>(); // channelId -> states
+const voiceGuild = new Map<string, string | null>(); // channelId -> guildId
+
+export const emitToChannel = (channelId: string, ev: string, data: unknown) => io?.to(`ch:${channelId}`).emit(ev, data);
+export const emitToUser = (userId: string, ev: string, data: unknown) => io?.to(`u:${userId}`).emit(ev, data);
+export const emitToGuild = (guildId: string, ev: string, data: unknown) => io?.to(`g:${guildId}`).emit(ev, data);
+
+export function isOnline(userId: string) { return (online.get(userId) ?? 0) > 0; }
+
+export async function presenceOf(userId: string): Promise<string> {
+  if (!isOnline(userId)) return "offline";
+  const [u] = await sql`SELECT status FROM users WHERE id = ${userId}`;
+  return u?.status === "invisible" ? "offline" : u?.status ?? "online";
+}
+
+/** Re-computes room membership for all sockets of a user (after joins, role or channel changes). */
+export async function refreshRooms(userId: string) {
+  if (!io) return;
+  const sockets = await io.in(`u:${userId}`).fetchSockets();
+  if (!sockets.length) return;
+  const chans = await visibleChannelIds(userId);
+  const guilds = (await sql`SELECT guild_id FROM members WHERE user_id = ${userId}`).map((g) => g.guild_id);
+  for (const s of sockets) {
+    for (const r of s.rooms) if (r.startsWith("ch:") || r.startsWith("g:")) s.leave(r);
+    s.join(chans.map((c) => `ch:${c}`));
+    s.join(guilds.map((g) => `g:${g}`));
+  }
+}
+
+export async function refreshGuildRooms(guildId: string) {
+  const ms = await sql`SELECT user_id FROM members WHERE guild_id = ${guildId}`;
+  await Promise.all(ms.map((m) => refreshRooms(m.user_id)));
+}
+
+async function broadcastPresence(userId: string) {
+  const status = await presenceOf(userId);
+  const gs = await sql`SELECT guild_id FROM members WHERE user_id = ${userId}`;
+  for (const g of gs) emitToGuild(g.guild_id, "presence", { userId, status });
+  const friends = await sql`SELECT other_id FROM relationships WHERE user_id = ${userId} AND state = 'friend'`;
+  for (const f of friends) emitToUser(f.other_id, "presence", { userId, status });
+}
+export { broadcastPresence };
+
+export function voiceStates() {
+  const out: Record<string, VoiceState[]> = {};
+  for (const [ch, m] of voice) out[ch] = [...m.values()];
+  return out;
+}
+
+function leaveVoice(userId: string) {
+  for (const [ch, m] of voice) {
+    if (m.delete(userId)) {
+      const g = voiceGuild.get(ch);
+      const payload = { channelId: ch, states: [...m.values()] };
+      if (g) emitToGuild(g, "voice:update", payload); else emitToChannel(ch, "voice:update", payload);
+    }
+  }
+}
+
+export function initRealtime(server: Server) {
+  io = server;
+  io.use(async (socket, next) => {
+    const cookie = socket.handshake.headers.cookie ?? "";
+    const m = cookie.match(new RegExp(`${SESSION_COOKIE}=([^;]+)`));
+    const raw = (socket.handshake.auth?.token as string | undefined) ?? (m ? decodeURIComponent(m[1]) : undefined);
+    const uid = await userFromToken(raw);
+    if (!uid) return next(new Error("unauthorized"));
+    socket.data.userId = uid;
+    next();
+  });
+  io.on("connection", async (socket: Socket) => {
+    const uid: string = socket.data.userId;
+    socket.join(`u:${uid}`);
+    online.set(uid, (online.get(uid) ?? 0) + 1);
+    await refreshRooms(uid);
+    socket.emit("voice:all", voiceStates());
+    if (online.get(uid) === 1) broadcastPresence(uid);
+
+    socket.on("typing", (channelId: string) => {
+      if (socket.rooms.has(`ch:${channelId}`)) socket.to(`ch:${channelId}`).emit("typing", { channelId, userId: uid });
+    });
+
+    socket.on("voice:join", async ({ channelId }: { channelId: string }) => {
+      if (!socket.rooms.has(`ch:${channelId}`)) return;
+      leaveVoice(uid);
+      const [ch] = await sql`SELECT guild_id FROM channels WHERE id = ${channelId}`;
+      voiceGuild.set(channelId, ch?.guild_id ?? null);
+      if (!voice.has(channelId)) voice.set(channelId, new Map());
+      voice.get(channelId)!.set(uid, { userId: uid, muted: false, deafened: false, streaming: false, video: false });
+      const payload = { channelId, states: [...voice.get(channelId)!.values()] };
+      if (ch?.guild_id) emitToGuild(ch.guild_id, "voice:update", payload); else emitToChannel(channelId, "voice:update", payload);
+    });
+    socket.on("voice:state", (patch: Partial<VoiceState>) => {
+      for (const [ch, m] of voice) {
+        const s = m.get(uid);
+        if (!s) continue;
+        Object.assign(s, { muted: !!patch.muted, deafened: !!patch.deafened, streaming: !!patch.streaming, video: !!patch.video });
+        const g = voiceGuild.get(ch);
+        const payload = { channelId: ch, states: [...m.values()] };
+        if (g) emitToGuild(g, "voice:update", payload); else emitToChannel(ch, "voice:update", payload);
+      }
+    });
+    socket.on("voice:leave", () => leaveVoice(uid));
+    socket.on("soundboard", ({ channelId, url }: { channelId: string; url: string }) => {
+      if (voice.get(channelId)?.has(uid)) {
+        for (const s of voice.get(channelId)!.keys()) emitToUser(s, "soundboard", { channelId, url, userId: uid });
+      }
+    });
+
+    socket.on("disconnect", () => {
+      const n = (online.get(uid) ?? 1) - 1;
+      online.set(uid, n);
+      if (n <= 0) { leaveVoice(uid); broadcastPresence(uid); }
+    });
+  });
+}

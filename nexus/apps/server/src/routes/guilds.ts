@@ -1,0 +1,374 @@
+import type { FastifyInstance } from "fastify";
+import { z } from "zod";
+import { sql } from "../lib/db.js";
+import { id, token } from "../lib/ids.js";
+import { requireUser, PUBLIC_USER_FIELDS } from "../lib/auth.js";
+import { P, DEFAULT_EVERYONE, has } from "../lib/perms.js";
+import { guildPerms, requireGuildPerm, channelPerms, bad, forbid, notFound, audit } from "../lib/access.js";
+import { emitToGuild, refreshGuildRooms, refreshRooms, presenceOf } from "../lib/realtime.js";
+import { ensureClaudeMember } from "../lib/claudeUser.js";
+
+const CHANNEL_TYPES = ["category", "text", "voice", "announcement", "forum", "stage", "database", "docs", "files", "claude"] as const;
+
+export async function loadGuild(guildId: string, userId: string) {
+  const [g] = await sql`SELECT * FROM guilds WHERE id = ${guildId}`;
+  const perms = await guildPerms(userId, guildId);
+  const allChannels = await sql`SELECT * FROM channels WHERE guild_id = ${guildId} AND type <> 'thread' ORDER BY position, created_at`;
+  const channels = [];
+  for (const c of allChannels) {
+    const { perms: cp } = await channelPerms(userId, c.id);
+    if (has(cp, P.VIEW_CHANNEL)) channels.push({ ...c, permissions: cp });
+  }
+  const roles = await sql`SELECT * FROM roles WHERE guild_id = ${guildId} ORDER BY position DESC`;
+  const emojis = await sql`SELECT * FROM emojis WHERE guild_id = ${guildId}`;
+  const sounds = await sql`SELECT * FROM sounds WHERE guild_id = ${guildId} OR guild_id IS NULL`;
+  return { ...g, permissions: perms, channels, roles: roles.map((r) => ({ ...r, permissions: Number(r.permissions) })), emojis, sounds };
+}
+
+export default async function guildRoutes(app: FastifyInstance) {
+  app.get("/api/guilds", async (req) => {
+    const uid = await requireUser(req);
+    const gs = await sql`SELECT g.id FROM guilds g JOIN members m ON m.guild_id = g.id WHERE m.user_id = ${uid} ORDER BY m.joined_at`;
+    return Promise.all(gs.map((g) => loadGuild(g.id, uid)));
+  });
+
+  app.post("/api/guilds", async (req) => {
+    const uid = await requireUser(req);
+    const b = z.object({ name: z.string().min(1).max(100), iconUrl: z.string().nullable().optional(), template: z.enum(["community", "business"]).optional() }).parse(req.body);
+    const gid = id();
+    await sql.begin(async (tx) => {
+      await tx`INSERT INTO guilds (id, name, icon_url, owner_id) VALUES (${gid}, ${b.name}, ${b.iconUrl ?? null}, ${uid})`;
+      await tx`INSERT INTO roles (id, guild_id, name, permissions, position, is_everyone) VALUES (${gid}, ${gid}, '@everyone', ${DEFAULT_EVERYONE}, 0, true)`;
+      await tx`INSERT INTO roles (id, guild_id, name, color, permissions, position, hoist) VALUES (${id()}, ${gid}, 'Admin', '#f04747', ${P.ADMINISTRATOR}, 10, true)`;
+      await tx`INSERT INTO members (guild_id, user_id) VALUES (${gid}, ${uid})`;
+      const mk = async (type: string, name: string, parent: string | null, pos: number, data: object = {}) => {
+        const cid = id();
+        await tx`INSERT INTO channels (id, guild_id, type, name, parent_id, position, data) VALUES (${cid}, ${gid}, ${type}, ${name}, ${parent}, ${pos}, ${tx.json(data as any)})`;
+        return cid;
+      };
+      const text = await mk("category", "Textkanäle", null, 0);
+      await mk("text", "allgemein", text, 0);
+      await mk("announcement", "ankündigungen", text, 1);
+      await mk("claude", "claude", text, 2);
+      const work = await mk("category", "Arbeitsbereich", null, 1);
+      await mk("files", "datenträger", work, 0);
+      await mk("docs", "wiki", work, 1);
+      const dbCh = await mk("database", "aufgaben", work, 2);
+      await tx`INSERT INTO db_tables (id, guild_id, channel_id, name, fields) VALUES (${id()}, ${gid}, ${dbCh}, 'Aufgaben', ${tx.json([
+        { id: "title", name: "Titel", type: "text" },
+        { id: "status", name: "Status", type: "select", options: ["Offen", "In Arbeit", "Erledigt"] },
+        { id: "owner", name: "Zuständig", type: "person" },
+        { id: "due", name: "Fällig", type: "date" },
+      ] as any)})`;
+      if (b.template === "business") {
+        const crm = await mk("database", "kunden", work, 3);
+        await tx`INSERT INTO db_tables (id, guild_id, channel_id, name, fields) VALUES (${id()}, ${gid}, ${crm}, 'Kunden', ${tx.json([
+          { id: "name", name: "Name", type: "text" }, { id: "email", name: "E-Mail", type: "text" },
+          { id: "stage", name: "Phase", type: "select", options: ["Lead", "Angebot", "Kunde", "Verloren"] },
+          { id: "value", name: "Wert (€)", type: "number" }, { id: "notes", name: "Notizen", type: "text" },
+        ] as any)})`;
+      }
+      const voice = await mk("category", "Sprachkanäle", null, 2);
+      await mk("voice", "Allgemein", voice, 0);
+      await mk("stage", "Bühne", voice, 1);
+    });
+    await ensureClaudeMember(gid);
+    await refreshRooms(uid);
+    return loadGuild(gid, uid);
+  });
+
+  app.get("/api/guilds/:gid", async (req) => {
+    const uid = await requireUser(req);
+    return loadGuild((req.params as any).gid, uid);
+  });
+
+  app.patch("/api/guilds/:gid", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_GUILD);
+    const b = z.object({
+      name: z.string().min(1).max(100).optional(), iconUrl: z.string().nullable().optional(),
+      bannerUrl: z.string().nullable().optional(), description: z.string().max(500).optional(),
+      vanity: z.string().regex(/^[a-z0-9-]{2,32}$/).nullable().optional(), claudeEnabled: z.boolean().optional(),
+    }).parse(req.body);
+    const upd = Object.fromEntries(Object.entries({
+      name: b.name, icon_url: b.iconUrl, banner_url: b.bannerUrl, description: b.description, vanity: b.vanity, claude_enabled: b.claudeEnabled,
+    }).filter(([, v]) => v !== undefined));
+    if (Object.keys(upd).length) await sql`UPDATE guilds SET ${sql(upd)} WHERE id = ${gid}`;
+    await audit(gid, uid, "guild.update", gid, upd);
+    emitToGuild(gid, "guild:update", { guildId: gid });
+    return { ok: true };
+  });
+
+  app.delete("/api/guilds/:gid", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    const [g] = await sql`SELECT owner_id FROM guilds WHERE id = ${gid}`;
+    if (!g || g.owner_id !== uid) throw forbid("Nur der Besitzer kann den Server löschen");
+    emitToGuild(gid, "guild:delete", { guildId: gid });
+    await sql`DELETE FROM guilds WHERE id = ${gid}`;
+    return { ok: true };
+  });
+
+  // --- members
+  app.get("/api/guilds/:gid/members", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await guildPerms(uid, gid);
+    const ms = await sql`SELECT m.nick, m.timeout_until, m.joined_at, m.guild_avatar_url, ${PUBLIC_USER_FIELDS},
+        coalesce((SELECT array_agg(role_id) FROM member_roles mr WHERE mr.guild_id = m.guild_id AND mr.user_id = m.user_id), '{}') AS role_ids
+      FROM members m JOIN users u ON u.id = m.user_id WHERE m.guild_id = ${gid}`;
+    return Promise.all(ms.map(async (m) => ({ ...m, status: m.is_bot ? "online" : await presenceOf(m.id) })));
+  });
+
+  app.patch("/api/guilds/:gid/members/:uid", async (req) => {
+    const me = await requireUser(req);
+    const { gid, uid } = req.params as any;
+    const b = z.object({
+      nick: z.string().max(32).nullable().optional(), roleIds: z.array(z.string()).optional(),
+      timeoutMinutes: z.number().min(0).max(40320).optional(), guildAvatarUrl: z.string().nullable().optional(),
+    }).parse(req.body);
+    const perms = await guildPerms(me, gid);
+    if (b.nick !== undefined || b.guildAvatarUrl !== undefined) {
+      if (me !== uid && !has(perms, P.MANAGE_GUILD)) throw forbid();
+      await sql`UPDATE members SET nick = ${b.nick ?? null}, guild_avatar_url = ${b.guildAvatarUrl ?? null} WHERE guild_id = ${gid} AND user_id = ${uid}`;
+    }
+    if (b.roleIds) {
+      if (!has(perms, P.MANAGE_ROLES)) throw forbid();
+      await sql.begin(async (tx) => {
+        await tx`DELETE FROM member_roles WHERE guild_id = ${gid} AND user_id = ${uid}`;
+        for (const r of b.roleIds!) if (r !== gid) await tx`INSERT INTO member_roles (guild_id, user_id, role_id) VALUES (${gid}, ${uid}, ${r})`;
+      });
+      await refreshRooms(uid);
+      await audit(gid, me, "member.roles", uid, b.roleIds);
+    }
+    if (b.timeoutMinutes !== undefined) {
+      if (!has(perms, P.MODERATE_MEMBERS)) throw forbid();
+      await sql`UPDATE members SET timeout_until = ${b.timeoutMinutes ? new Date(Date.now() + b.timeoutMinutes * 60000) : null} WHERE guild_id = ${gid} AND user_id = ${uid}`;
+      await audit(gid, me, "member.timeout", uid, { minutes: b.timeoutMinutes });
+    }
+    emitToGuild(gid, "members:update", { guildId: gid });
+    return { ok: true };
+  });
+
+  app.delete("/api/guilds/:gid/members/:uid", async (req) => {
+    const me = await requireUser(req);
+    const { gid, uid } = req.params as any;
+    const [g] = await sql`SELECT owner_id FROM guilds WHERE id = ${gid}`;
+    if (uid === g?.owner_id) throw bad("Der Besitzer kann nicht entfernt werden");
+    if (me !== uid) await requireGuildPerm(me, gid, P.KICK_MEMBERS);
+    const ban = (req.query as any).ban === "1";
+    if (ban) {
+      await requireGuildPerm(me, gid, P.BAN_MEMBERS);
+      await sql`INSERT INTO bans (guild_id, user_id) VALUES (${gid}, ${uid}) ON CONFLICT DO NOTHING`;
+    }
+    await sql`DELETE FROM members WHERE guild_id = ${gid} AND user_id = ${uid}`;
+    await audit(gid, me, ban ? "member.ban" : me === uid ? "member.leave" : "member.kick", uid);
+    await refreshRooms(uid);
+    emitToGuild(gid, "members:update", { guildId: gid });
+    return { ok: true };
+  });
+
+  // --- invites
+  app.post("/api/guilds/:gid/invites", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.CREATE_INVITE);
+    const b = z.object({ maxUses: z.number().int().positive().optional(), expiresHours: z.number().positive().optional() }).parse(req.body ?? {});
+    const code = token(6);
+    await sql`INSERT INTO invites (code, guild_id, creator_id, max_uses, expires_at) VALUES (${code}, ${gid}, ${uid}, ${b.maxUses ?? null},
+      ${b.expiresHours ? new Date(Date.now() + b.expiresHours * 3600e3) : null})`;
+    return { code };
+  });
+  app.get("/api/invites/:code", async (req) => {
+    const { code } = req.params as any;
+    const [inv] = await sql`SELECT i.code, g.id AS guild_id, g.name, g.icon_url, (SELECT count(*)::int FROM members WHERE guild_id = g.id) AS members
+      FROM invites i JOIN guilds g ON g.id = i.guild_id WHERE (i.code = ${code} OR g.vanity = ${code})`;
+    if (!inv) throw notFound("Einladung ungültig");
+    return inv;
+  });
+  app.post("/api/invites/:code", async (req) => {
+    const uid = await requireUser(req);
+    const { code } = req.params as any;
+    let [inv] = await sql`SELECT * FROM invites WHERE code = ${code} AND (expires_at IS NULL OR expires_at > now()) AND (max_uses IS NULL OR uses < max_uses)`;
+    if (!inv) {
+      const [g] = await sql`SELECT id FROM guilds WHERE vanity = ${code}`;
+      if (g) inv = { guild_id: g.id, code: null };
+    }
+    if (!inv) throw notFound("Einladung ungültig oder abgelaufen");
+    const [ban] = await sql`SELECT 1 FROM bans WHERE guild_id = ${inv.guild_id} AND user_id = ${uid}`;
+    if (ban) throw forbid("Du wurdest von diesem Server gebannt");
+    const res = await sql`INSERT INTO members (guild_id, user_id) VALUES (${inv.guild_id}, ${uid}) ON CONFLICT DO NOTHING RETURNING 1`;
+    if (res.length && inv.code) await sql`UPDATE invites SET uses = uses + 1 WHERE code = ${inv.code}`;
+    await refreshRooms(uid);
+    emitToGuild(inv.guild_id, "members:update", { guildId: inv.guild_id });
+    return loadGuild(inv.guild_id, uid);
+  });
+  app.get("/api/guilds/:gid/invites", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_GUILD);
+    return sql`SELECT * FROM invites WHERE guild_id = ${gid} ORDER BY created_at DESC`;
+  });
+
+  // --- roles
+  const roleBody = z.object({
+    name: z.string().min(1).max(100).optional(), color: z.string().max(20).optional(),
+    permissions: z.number().int().min(0).optional(), position: z.number().int().optional(), hoist: z.boolean().optional(),
+  });
+  app.post("/api/guilds/:gid/roles", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_ROLES);
+    const b = roleBody.parse(req.body);
+    const rid = id();
+    await sql`INSERT INTO roles (id, guild_id, name, color, permissions, position, hoist) VALUES (${rid}, ${gid}, ${b.name ?? "neue Rolle"},
+      ${b.color ?? "#99aab5"}, ${b.permissions ?? 0}, ${b.position ?? 1}, ${b.hoist ?? false})`;
+    emitToGuild(gid, "guild:update", { guildId: gid });
+    return { id: rid };
+  });
+  app.patch("/api/guilds/:gid/roles/:rid", async (req) => {
+    const uid = await requireUser(req);
+    const { gid, rid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_ROLES);
+    const b = roleBody.parse(req.body);
+    const upd = Object.fromEntries(Object.entries(b).filter(([, v]) => v !== undefined));
+    if (Object.keys(upd).length) await sql`UPDATE roles SET ${sql(upd)} WHERE id = ${rid} AND guild_id = ${gid}`;
+    await audit(gid, uid, "role.update", rid, upd);
+    await refreshGuildRooms(gid);
+    emitToGuild(gid, "guild:update", { guildId: gid });
+    return { ok: true };
+  });
+  app.delete("/api/guilds/:gid/roles/:rid", async (req) => {
+    const uid = await requireUser(req);
+    const { gid, rid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_ROLES);
+    await sql`DELETE FROM roles WHERE id = ${rid} AND guild_id = ${gid} AND NOT is_everyone`;
+    await refreshGuildRooms(gid);
+    emitToGuild(gid, "guild:update", { guildId: gid });
+    return { ok: true };
+  });
+
+  // --- channels
+  app.post("/api/guilds/:gid/channels", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_CHANNELS);
+    const b = z.object({
+      name: z.string().min(1).max(100), type: z.enum(CHANNEL_TYPES), parentId: z.string().nullable().optional(),
+      topic: z.string().max(1024).optional(), private: z.boolean().optional(),
+    }).parse(req.body);
+    const cid = id();
+    const name = ["voice", "stage", "category"].includes(b.type) ? b.name : b.name.toLowerCase().replace(/\s+/g, "-");
+    const [{ pos }] = await sql`SELECT coalesce(max(position), -1) + 1 AS pos FROM channels WHERE guild_id = ${gid} AND parent_id IS NOT DISTINCT FROM ${b.parentId ?? null}`;
+    await sql`INSERT INTO channels (id, guild_id, type, name, parent_id, topic, position) VALUES (${cid}, ${gid}, ${b.type}, ${name}, ${b.parentId ?? null}, ${b.topic ?? ""}, ${pos})`;
+    if (b.private) {
+      await sql`INSERT INTO channel_overrides (channel_id, target_id, allow, deny) VALUES (${cid}, ${gid}, 0, ${P.VIEW_CHANNEL})`;
+      await sql`INSERT INTO channel_overrides (channel_id, target_id, allow, deny) VALUES (${cid}, ${uid}, ${P.VIEW_CHANNEL}, 0)`;
+    }
+    if (b.type === "database") {
+      await sql`INSERT INTO db_tables (id, guild_id, channel_id, name, fields) VALUES (${id()}, ${gid}, ${cid}, ${b.name},
+        ${sql.json([{ id: "title", name: "Titel", type: "text" }, { id: "status", name: "Status", type: "select", options: ["Offen", "In Arbeit", "Erledigt"] }] as any)})`;
+    }
+    await audit(gid, uid, "channel.create", cid, { name, type: b.type });
+    await refreshGuildRooms(gid);
+    emitToGuild(gid, "guild:update", { guildId: gid });
+    return { id: cid };
+  });
+
+  app.patch("/api/channels/:cid", async (req) => {
+    const uid = await requireUser(req);
+    const { cid } = req.params as any;
+    const { channel } = await channelPerms(uid, cid);
+    if (channel.guild_id) await requireGuildPerm(uid, channel.guild_id, P.MANAGE_CHANNELS);
+    else if (channel.type !== "group_dm") throw forbid();
+    const b = z.object({
+      name: z.string().min(1).max(100).optional(), topic: z.string().max(1024).optional(),
+      parentId: z.string().nullable().optional(), position: z.number().int().optional(),
+      slowmode: z.number().int().min(0).max(21600).optional(), nsfw: z.boolean().optional(),
+      overrides: z.array(z.object({ targetId: z.string(), allow: z.number().int(), deny: z.number().int() })).optional(),
+      archived: z.boolean().optional(),
+    }).parse(req.body);
+    const upd: Record<string, unknown> = Object.fromEntries(Object.entries({ name: b.name, topic: b.topic, parent_id: b.parentId, position: b.position })
+      .filter(([, v]) => v !== undefined));
+    if (Object.keys(upd).length) await sql`UPDATE channels SET ${sql(upd)} WHERE id = ${cid}`;
+    const dataPatch = Object.fromEntries(Object.entries({ slowmode: b.slowmode, nsfw: b.nsfw, archived: b.archived }).filter(([, v]) => v !== undefined));
+    if (Object.keys(dataPatch).length) await sql`UPDATE channels SET data = data || ${sql.json(dataPatch as any)} WHERE id = ${cid}`;
+    if (b.overrides) {
+      await sql`DELETE FROM channel_overrides WHERE channel_id = ${cid}`;
+      for (const o of b.overrides) await sql`INSERT INTO channel_overrides (channel_id, target_id, allow, deny) VALUES (${cid}, ${o.targetId}, ${o.allow}, ${o.deny})`;
+    }
+    if (channel.guild_id) {
+      await audit(channel.guild_id, uid, "channel.update", cid, b);
+      if (b.overrides) await refreshGuildRooms(channel.guild_id);
+      emitToGuild(channel.guild_id, "guild:update", { guildId: channel.guild_id });
+    }
+    return { ok: true };
+  });
+
+  app.get("/api/channels/:cid/overrides", async (req) => {
+    const uid = await requireUser(req);
+    const { cid } = req.params as any;
+    await channelPerms(uid, cid);
+    return (await sql`SELECT * FROM channel_overrides WHERE channel_id = ${cid}`).map((o) => ({ targetId: o.target_id, allow: Number(o.allow), deny: Number(o.deny) }));
+  });
+
+  app.delete("/api/channels/:cid", async (req) => {
+    const uid = await requireUser(req);
+    const { cid } = req.params as any;
+    const { channel } = await channelPerms(uid, cid);
+    if (!channel.guild_id) throw forbid();
+    if (channel.type === "thread" && channel.owner_id === uid) { /* thread owner may delete */ }
+    else await requireGuildPerm(uid, channel.guild_id, P.MANAGE_CHANNELS);
+    await sql`DELETE FROM channels WHERE id = ${cid}`;
+    await audit(channel.guild_id, uid, "channel.delete", cid, { name: channel.name });
+    emitToGuild(channel.guild_id, "guild:update", { guildId: channel.guild_id });
+    return { ok: true };
+  });
+
+  // --- emojis, stickers & soundboard (premium for everyone)
+  app.post("/api/guilds/:gid/emojis", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_EMOJIS);
+    const b = z.object({ name: z.string().regex(/^[a-zA-Z0-9_]{2,32}$/), url: z.string().max(500), kind: z.enum(["emoji", "sticker"]).default("emoji"), animated: z.boolean().default(false) }).parse(req.body);
+    const eid = id();
+    await sql`INSERT INTO emojis (id, guild_id, name, url, kind, animated) VALUES (${eid}, ${gid}, ${b.name}, ${b.url}, ${b.kind}, ${b.animated})`;
+    emitToGuild(gid, "guild:update", { guildId: gid });
+    return { id: eid };
+  });
+  app.delete("/api/guilds/:gid/emojis/:eid", async (req) => {
+    const uid = await requireUser(req);
+    const { gid, eid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_EMOJIS);
+    await sql`DELETE FROM emojis WHERE id = ${eid} AND guild_id = ${gid}`;
+    emitToGuild(gid, "guild:update", { guildId: gid });
+    return { ok: true };
+  });
+  /** All custom emojis from every server you are in — usable everywhere (premium perk). */
+  app.get("/api/emojis", async (req) => {
+    const uid = await requireUser(req);
+    return sql`SELECT e.*, g.name AS guild_name FROM emojis e JOIN members m ON m.guild_id = e.guild_id AND m.user_id = ${uid} JOIN guilds g ON g.id = e.guild_id`;
+  });
+  app.post("/api/guilds/:gid/sounds", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_EMOJIS);
+    const b = z.object({ name: z.string().min(1).max(32), url: z.string().max(500), emoji: z.string().max(16).optional() }).parse(req.body);
+    const sid = id();
+    await sql`INSERT INTO sounds (id, guild_id, name, url, emoji) VALUES (${sid}, ${gid}, ${b.name}, ${b.url}, ${b.emoji ?? "🔊"})`;
+    emitToGuild(gid, "guild:update", { guildId: gid });
+    return { id: sid };
+  });
+  app.get("/api/sounds", async (req) => {
+    const uid = await requireUser(req);
+    return sql`SELECT s.* FROM sounds s LEFT JOIN members m ON m.guild_id = s.guild_id AND m.user_id = ${uid} WHERE s.guild_id IS NULL OR m.user_id IS NOT NULL`;
+  });
+
+  app.get("/api/guilds/:gid/audit-log", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_GUILD);
+    return sql`SELECT a.*, u.display_name AS actor_name FROM audit_log a LEFT JOIN users u ON u.id = a.actor_id WHERE guild_id = ${gid} ORDER BY a.id DESC LIMIT 200`;
+  });
+}

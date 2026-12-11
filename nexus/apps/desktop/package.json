@@ -1,0 +1,76 @@
+{
+  "name": "nexus-desktop",
+  "productName": "Nexus",
+  "version": "0.1.0",
+  "description": "Nexus Desktop-App",
+  "main": "src/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "app.nexus.desktop",
+    "productName": "Nexus",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Nexus-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.social-networking",
+      "icon": "build/icon.png",
+      "artifactName": "Nexus-${version}-${arch}.${ext}",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Nexus braucht das Mikrofon für Sprachkanäle.",
+        "NSCameraUsageDescription": "Nexus braucht die Kamera für Videoanrufe."
+      }
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network",
+      "icon": "build/icon.png",
+      "artifactName": "Nexus-${version}.${ext}",
+      "maintainer": "Nexus",
+      "syncDesktopName": true
+    },
+    "npmRebuild": false,
+    "executableName": "nexus",
+    "publish": null
+  },
+  "desktopName": "nexus.desktop"
+}

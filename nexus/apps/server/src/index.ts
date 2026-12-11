@@ -1,0 +1,65 @@
+import Fastify from "fastify";
+import cookie from "@fastify/cookie";
+import fstatic from "@fastify/static";
+import rateLimit from "@fastify/rate-limit";
+import fs from "node:fs";
+import { Server as IOServer } from "socket.io";
+import { ZodError } from "zod";
+import { config } from "./lib/config.js";
+import { migrate } from "./lib/db.js";
+import { HttpError } from "./lib/access.js";
+import { initRealtime } from "./lib/realtime.js";
+import { ensureClaudeUser } from "./lib/claudeUser.js";
+import { registerAgentTrigger } from "./lib/agent.js";
+import authRoutes from "./routes/auth.js";
+import guildRoutes from "./routes/guilds.js";
+import messageRoutes from "./routes/messages.js";
+import socialRoutes from "./routes/social.js";
+import fileRoutes from "./routes/files.js";
+import voiceRoutes from "./routes/voice.js";
+import dataRoutes from "./routes/data.js";
+import claudeRoutes, { startAutomations } from "./routes/claude.js";
+import mcpRoutes from "./routes/mcp.js";
+import downloadRoutes from "./routes/downloads.js";
+
+export async function buildApp() {
+  const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? "info" }, bodyLimit: 5 * 1024 * 1024, trustProxy: true });
+  await app.register(cookie);
+  await app.register(rateLimit, { max: 600, timeWindow: "1 minute", allowList: (req) => req.url.startsWith("/api/uploads") || req.url.startsWith("/downloads/") });
+
+  app.setErrorHandler((err: any, _req, reply) => {
+    if (err instanceof HttpError) return reply.code(err.status).send({ error: err.message });
+    if (err instanceof ZodError) return reply.code(400).send({ error: err.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") });
+    if (err.statusCode && err.statusCode < 500) return reply.code(err.statusCode).send({ error: err.message });
+    app.log.error(err);
+    return reply.code(500).send({ error: "Interner Fehler" });
+  });
+
+  app.get("/api/health", async () => ({ ok: true }));
+  app.get("/api/config", async () => ({ maxUploadBytes: config.maxUploadBytes, maxMessageLength: config.maxMessageLength, livekitUrl: config.livekit.url, registrationOpen: config.registrationOpen }));
+  for (const r of [authRoutes, guildRoutes, messageRoutes, socialRoutes, fileRoutes, voiceRoutes, dataRoutes, claudeRoutes, mcpRoutes, downloadRoutes]) await app.register(r);
+
+  if (fs.existsSync(config.webDist)) {
+    await app.register(fstatic, { root: config.webDist, wildcard: true });
+    app.setNotFoundHandler((req, reply) => {
+      if (req.url.startsWith("/api/") || req.url.startsWith("/mcp")) return reply.code(404).send({ error: "Nicht gefunden" });
+      return reply.sendFile("index.html");
+    });
+  }
+  return app;
+}
+
+async function main() {
+  if (config.secureCookies && (config.secretKey.startsWith("dev-secret") || config.secretKey.length < 32)) throw new Error("SECRET_KEY fehlt oder ist zu kurz (min. 32 Zeichen) – siehe .env.example");
+  await migrate();
+  await ensureClaudeUser();
+  const app = await buildApp();
+  await app.ready();
+  const io = new IOServer(app.server, { cors: { origin: true, credentials: true }, maxHttpBufferSize: 1e6 });
+  initRealtime(io);
+  registerAgentTrigger();
+  startAutomations();
+  await app.listen({ port: config.port, host: "0.0.0.0" });
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

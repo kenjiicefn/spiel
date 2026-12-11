@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Nexus verbinden</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+  body{margin:0;height:100vh;display:grid;place-items:center;background:#1e1f22;color:#dbdee1;font:15px system-ui,sans-serif}
+  .card{background:#313338;padding:32px;border-radius:8px;width:420px;box-shadow:0 8px 24px #0006}
+  h1{margin:0 0 4px;color:#f2f3f5;font-size:22px;text-align:center} p{color:#b5bac1;text-align:center;margin:0 0 20px}
+  label{font-size:12px;font-weight:700;text-transform:uppercase;color:#b5bac1}
+  input{width:100%;box-sizing:border-box;margin:8px 0 16px;padding:10px;border-radius:4px;border:0;background:#1e1f22;color:#f2f3f5;font-size:15px}
+  button{width:100%;padding:11px;border:0;border-radius:4px;background:#5865f2;color:#fff;font-size:15px;font-weight:600;cursor:pointer} button:disabled{opacity:.6}
+  .err{color:#fa777c;font-size:13px;min-height:18px;margin-top:10px;text-align:center}
+  .logo{display:block;margin:0 auto 16px;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#7c5cff,#00c2ff);color:#fff;font:800 30px system-ui;display:grid;place-items:center}
+</style></head>
+<body><form class="card" id="f">
+  <div class="logo">N</div>
+  <h1>Mit Nexus verbinden</h1>
+  <p>Gib die Adresse deines Nexus-Servers ein.</p>
+  <label for="u">Server-Adresse</label>
+  <input id="u" placeholder="nexus.deine-firma.de" autofocus required>
+  <button id="b">Verbinden</button>
+  <div class="err" id="e"></div>
+</form>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get("url")) u.value = q.get("url");
+  if (q.get("error")) e.textContent = "Der Server war nicht erreichbar. Prüfe die Adresse oder deine Verbindung.";
+  f.onsubmit = async (ev) => {
+    ev.preventDefault(); b.disabled = true; e.textContent = "";
+    const r = await window.nexusDesktop.setServer(u.value);
+    if (!r.ok) { e.textContent = r.error; b.disabled = false; }
+  };
+</script></body></html>

@@ -1,0 +1,1 @@
+{ "name": "Nexus", "short_name": "Nexus", "start_url": "/", "display": "standalone", "background_color": "#1e1f22", "theme_color": "#1e1f22", "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml" }] }

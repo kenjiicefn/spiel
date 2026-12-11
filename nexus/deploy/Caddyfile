@@ -1,0 +1,18 @@
+{$DOMAIN} {
+	encode zstd gzip
+	# Große Uploads (Chunks à 64 MB) und lange Downloads nicht abbrechen
+	request_body {
+		max_size 100MB
+	}
+	reverse_proxy nexus:3000 {
+		flush_interval -1
+		transport http {
+			read_timeout 0
+			write_timeout 0
+		}
+	}
+}
+
+{$LIVEKIT_DOMAIN} {
+	reverse_proxy livekit:7880
+}
