@@ -68,7 +68,7 @@ await a.getByText(/noch nicht eingerichtet|⚠️/).first().waitFor({ timeout: 1
 ok("Claude reagiert auf Erwähnung (ohne API-Key: Hinweis)");
 await a.screenshot({ path: `${SHOTS}/01-chat.png` });
 
-await a.getByText("aufgaben").click();
+await a.getByText("aufgaben", { exact: true }).click();
 await a.getByRole("button", { name: "Neu", exact: true }).click();
 await a.locator("tbody input").first().fill("Landingpage bauen");
 await a.locator("tbody input").first().blur();

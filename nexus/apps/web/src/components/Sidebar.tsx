@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Hash, Volume2, Megaphone, MessagesSquare, Mic2, Database, FileText, HardDrive, Sparkles, ChevronDown, ChevronRight, Plus, Settings, UserPlus, Users, X, Lock, BarChart3 } from "lucide-react";
 import { useStore, can, P, type Channel } from "../store";
 import { Avatar } from "./ui";
+import { HUB_MODULES } from "../modules";
 
 export const CHANNEL_ICON: Record<string, any> = {
   text: Hash, voice: Volume2, announcement: Megaphone, forum: MessagesSquare, stage: Mic2, database: Database, docs: FileText, files: HardDrive, claude: Sparkles, thread: MessagesSquare,
@@ -73,6 +74,17 @@ function GuildSidebar({ guild }: { guild: any }) {
         )}
       </div>
       <div className="flex-1 overflow-y-auto pt-3 pb-2">
+        <div className="mb-3" data-testid="hub-nav">
+          {HUB_MODULES.map((m) => {
+            const active = channelId === `hub:${m.id}`;
+            return (
+              <div key={m.id} onClick={() => select(guild.id, `hub:${m.id}`)} className={`row-interactive mx-2 px-2 py-1.5 flex items-center gap-2.5 cursor-pointer ${active ? "text-fg-strong" : "text-fg-muted hover:text-fg"}`} data-active={active}>
+                <span className="w-6 h-6 rounded-[7px] flex items-center justify-center text-white shrink-0" style={{ background: `linear-gradient(135deg, ${m.color}, color-mix(in oklab, ${m.color} 65%, #000))` }}><m.icon size={14} /></span>
+                <span className="truncate text-[13.5px] font-medium">{m.label}</span>
+              </div>
+            );
+          })}
+        </div>
         {loose.map(row)}
         {cats.map((cat: Channel) => (
           <div key={cat.id} className="mt-4">

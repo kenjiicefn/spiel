@@ -105,12 +105,12 @@ export const useStore = create<State>((set, get) => ({
     if (g && cid === undefined) cid = null;
     if (g && !cid) {
       const last = localStorage.getItem(`nexus.last.${g.id}`);
-      cid = g.channels.find((c) => c.id === last)?.id ?? g.channels.find((c) => c.type === "text")?.id ?? null;
+      cid = (last?.startsWith("hub:") ? last : null) ?? g.channels.find((c) => c.id === last)?.id ?? g.channels.find((c) => c.type === "text")?.id ?? null;
     }
     if (g && cid) localStorage.setItem(`nexus.last.${g.id}`, cid);
     set({ guildId, channelId: cid, replyTo: null });
     if (guildId && !get().members[guildId]) get().loadMembers(guildId);
-    if (cid) {
+    if (cid && !cid.startsWith("hub:")) {
       api(`/channels/${cid}/ack`, { method: "POST", body: {} }).catch(() => {});
       set((s) => { const { [cid!]: _, ...rest } = s.unread; return { unread: rest }; });
     }

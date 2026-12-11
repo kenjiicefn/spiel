@@ -15,6 +15,10 @@ import ForumView from "./views/ForumView";
 import Modals from "./components/Modals";
 import UploadTray from "./components/UploadTray";
 import VoiceBar from "./components/VoiceBar";
+import { Toaster, ConfirmHost } from "./components/ui";
+import { Logo } from "./design/Logo";
+import { PageTransition } from "./design/motion";
+import { isHub, HubView } from "./modules";
 
 export default function App() {
   const [state, setState] = useState<"loading" | "auth" | "app">("loading");
@@ -39,9 +43,14 @@ export default function App() {
   };
   useEffect(() => { boot(); }, []);
 
-  if (state === "loading") return <div className="h-full flex items-center justify-center bg-bg-0"><img src="/logo.svg" className="w-16 animate-pulse" /></div>;
-  if (state === "auth" || !me) return <Auth onDone={boot} />;
-  return <Shell />;
+  if (state === "loading") return <div className="h-full flex items-center justify-center"><div className="animate-pulse"><Logo size={64} /></div></div>;
+  return (
+    <>
+      {state === "auth" || !me ? <Auth onDone={boot} /> : <Shell />}
+      <Toaster />
+      <ConfirmHost />
+    </>
+  );
 }
 
 export async function logout() {
@@ -53,7 +62,8 @@ export async function logout() {
 function Shell() {
   const { guildId, channelId, guilds, dms, memberListOpen } = useStore();
   const guild = guilds.find((g) => g.id === guildId);
-  const channel = guild ? guild.channels.find((c) => c.id === channelId) : dms.find((d) => d.id === channelId);
+  const hub = isHub(channelId);
+  const channel = hub ? undefined : guild ? guild.channels.find((c) => c.id === channelId) : dms.find((d) => d.id === channelId);
   const [thread, setThread] = useState<any>(null);
   useEffect(() => { setThread(null); }, [channelId]);
   useEffect(() => {
@@ -64,7 +74,8 @@ function Shell() {
 
   let main: React.ReactNode;
   const active = thread ?? channel;
-  if (!guildId && !channelId) main = <FriendsView />;
+  if (hub && guild) main = <HubView channelId={channelId!} guild={guild} />;
+  else if (!guildId && !channelId) main = <FriendsView />;
   else if (!active) main = <div className="flex-1 chat-bg flex items-center justify-center text-fg-muted">Wähle einen Kanal</div>;
   else if (["voice", "stage"].includes(active.type)) main = <VoiceView channel={active} />;
   else if (active.type === "files") main = <FilesView guildId={guildId!} channel={active} />;
@@ -75,13 +86,16 @@ function Shell() {
 
   const showMembers = guild && memberListOpen && active && ["text", "announcement", "claude", "thread", "forum"].includes(active.type);
   return (
-    <div className="h-full flex">
+    <div className="h-full flex gap-[var(--pane-gap)] p-[var(--pane-gap)] pl-0">
       <ServerBar />
-      <div className="w-60 bg-bg-1 flex flex-col shrink-0">
+      <div className="pane w-[248px] flex flex-col shrink-0">
         <Sidebar />
         <VoiceBar />
       </div>
-      <div className="flex-1 flex min-w-0">{main}{showMembers && <MemberList guild={guild!} />}</div>
+      <div className="pane flex-1 flex min-w-0">
+        <PageTransition id={active?.id ?? guildId ?? "home"} className="flex-1 flex min-w-0">{main}</PageTransition>
+        {showMembers && <div className="divider-y flex">{<MemberList guild={guild!} />}</div>}
+      </div>
       <Modals />
       <UploadTray />
     </div>
