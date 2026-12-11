@@ -475,6 +475,7 @@ function ApiTab() {
     <div>
       <h2 className="text-xl font-bold text-fg-strong mb-2">API & Claude-Zugang</h2>
       <p className="text-sm text-fg-muted mb-4">Mit einem API-Token können deine Claude-Sessions (Claude Code, claude.ai) direkt in Nexus arbeiten: Nachrichten lesen und posten, Tabellen pflegen, Dateien lesen und schreiben, Wiki-Seiten bearbeiten. Jeder Teamkollege nutzt seinen eigenen Token und seinen eigenen Claude-Account, alle arbeiten im selben Workspace.</p>
+      <BridgeStatus />
       <div className="flex gap-2 items-end"><div className="flex-1"><Input label="Token-Name" value={name} onChange={(e: any) => setName(e.target.value)} /></div><Btn className="mb-3" onClick={create}>Token erstellen</Btn></div>
       {fresh && (
         <div className="bg-ok/15 border border-ok rounded p-3 mb-4 text-sm">
@@ -487,6 +488,32 @@ function ApiTab() {
         </div>
       )}
       {tokens.map((t) => <div key={t.id} className="flex items-center justify-between py-2 border-b border-bg-3 text-sm"><span><b>{t.name}</b> · erstellt {fmtTime(t.created_at)}{t.last_used_at && ` · zuletzt ${fmtTime(t.last_used_at)}`}</span><button className="text-danger" onClick={() => api(`/me/tokens/${t.id}`, { method: "DELETE" }).then(load)}><Trash2 size={16} /></button></div>)}
+    </div>
+  );
+}
+
+// Claude-Brücke: zeigt, ob @Claude gerade über das eigene Claude-Abo läuft
+function BridgeStatus() {
+  const [b, setB] = useState<{ online: boolean; info: any } | null>(null);
+  useEffect(() => {
+    const load = () => api("/me/bridge").then(setB).catch(() => {});
+    load();
+    const t = setInterval(load, 5000);
+    return () => clearInterval(t);
+  }, []);
+  if (!b) return null;
+  return (
+    <div className={`rounded-lg p-4 mb-5 border ${b.online ? "border-ok bg-ok/10" : "border-bg-active bg-bg-1"}`}>
+      <div className="flex items-center gap-2 font-semibold">
+        <span className="w-2.5 h-2.5 rounded-full" style={{ background: b.online ? "var(--color-ok, #23a55a)" : "#80848e" }} />
+        Claude-Brücke (dein Claude-Abo): {b.online ? "verbunden" : "nicht verbunden"}
+        {b.online && b.info?.model && b.info.model !== "abo" && <span className="text-xs text-fg-muted font-normal">· Modell {b.info.model}</span>}
+      </div>
+      <p className="text-sm text-fg-muted mt-1">
+        {b.online
+          ? "Wenn du @Claude schreibst, antwortet Claude über dein eigenes Abo. Es entstehen keine API-Kosten, es gelten die Nutzungslimits deines Abos."
+          : "Mit der Claude-Brücke läuft @Claude über dein Claude-Abo statt über einen API-Key. Sie läuft auf deinem Server neben Nexus. Erstelle unten einen Token für die Brücke und folge der Anleitung in deploy/README.md (Abschnitt „Claude über dein Abo“)."}
+      </p>
     </div>
   );
 }

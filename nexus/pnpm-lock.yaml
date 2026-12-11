@@ -8,6 +8,12 @@ importers:
 
   .: {}
 
+  apps/bridge:
+    dependencies:
+      socket.io-client:
+        specifier: ^4.8.4
+        version: 4.8.4
+
   apps/desktop:
     dependencies:
       uiohook-napi:

@@ -40,6 +40,20 @@ services:
       interval: 3s
       retries: 30
 
+  # Claude-Brücke (optional): docker compose -f docker-compose.local.yml --profile bridge up -d
+  # Braucht in .env.local: BRIDGE_NEXUS_TOKEN und CLAUDE_CODE_OAUTH_TOKEN (siehe deploy/README.md)
+  claude-bridge:
+    profiles: ["bridge"]
+    build: ./apps/bridge
+    image: nexus-bridge:local
+    restart: unless-stopped
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      NEXUS_URL: http://nexus:3000
+    depends_on: [nexus]
+
   # Voice, Video, Bildschirm teilen. --node-ip: sonst meldet LiveKit die interne Docker-IP und der Browser kommt nicht durch.
   livekit:
     image: livekit/livekit-server:latest

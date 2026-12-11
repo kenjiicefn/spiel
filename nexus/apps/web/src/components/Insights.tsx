@@ -113,14 +113,14 @@ function ClaudeSection({ c, claudeMessages }: { c: any; claudeMessages: number }
       {!c.runs ? <p className="text-sm text-fg-muted">Im Zeitraum gab es keine Claude-Aufträge. Erwähne @Claude in einem Kanal oder lege eine Automation an.</p> : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <Mini label="Aufträge" value={fmtNum(c.runs)} sub={c.ok + c.failed < c.runs ? `${c.runs - c.ok - c.failed} ohne API-Key` : `${c.automation} durch Automationen`} />
+            <Mini label="Aufträge" value={fmtNum(c.runs)} sub={c.ok + c.failed < c.runs ? `${c.runs - c.ok - c.failed} ohne API-Key` : c.abo ? `${c.abo} über eigenes Abo` : `${c.automation} durch Automationen`} />
             <Mini label="Erfolgsquote" value={success == null ? "–" : `${fmtNum(success)} %`} sub={c.failed ? `${c.failed} fehlgeschlagen` : "keine Fehler"} />
             <Mini label="Werkzeug-Aufrufe" value={fmtNum(c.tool_calls)} sub={`Ø ${fmtNum(Math.round(c.avg_turns * 10) / 10)} Schritte je Auftrag`} />
             <Mini label="Ø Dauer" value={`${fmtNum(Math.round(c.avg_seconds))} s`} sub={`${fmtNum(claudeMessages)} Antworten`} />
             <Mini label="Datenbank-Änderungen" value={fmtNum(c.dbActions)} sub={c.dbActionsTotal ? `${Math.round((c.dbActions / c.dbActionsTotal) * 100)} % aller Änderungen` : undefined} />
             <Mini label="Tokens" value={fmtNum(tokens)} sub={`${fmtNum(c.tokens.input)} ein · ${fmtNum(c.tokens.output)} aus`} />
             <Mini label="Cache-Treffer" value={fmtNum(c.tokens.cacheRead)} sub="Tokens aus dem Cache gelesen" />
-            <Mini label="Geschätzte Kosten" value={fmtUsd(c.cost)} sub={c.costKnown ? "Listenpreise der API" : "unvollständig: unbekanntes Modell"} />
+            <Mini label="Geschätzte Kosten" value={fmtUsd(c.cost)} sub={c.abo ? "nur API-Aufträge; Abo-Aufträge kosten nichts extra" : c.costKnown ? "Listenpreise der API" : "unvollständig: unbekanntes Modell"} />
           </div>
         </>
       )}

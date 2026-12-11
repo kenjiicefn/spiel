@@ -1,3 +1,4 @@
+import { attachBridge } from "./bridge.js";
 import type { Server, Socket } from "socket.io";
 import { sql } from "./db.js";
 import { userFromToken, SESSION_COOKIE } from "./auth.js";
@@ -82,6 +83,8 @@ export function initRealtime(server: Server) {
   });
   io.on("connection", async (socket: Socket) => {
     const uid: string = socket.data.userId;
+    // Claude-Brücke (eigenes Abo): kein Online-Status, eigener Kanal für Aufträge
+    if (socket.handshake.auth?.bridge) { attachBridge(socket, uid); return; }
     socket.join(`u:${uid}`);
     online.set(uid, (online.get(uid) ?? 0) + 1);
     await refreshRooms(uid);

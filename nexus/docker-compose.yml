@@ -48,6 +48,21 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
 
+  # Claude-Brücke: @Claude läuft über DEIN Claude-Abo statt über einen API-Key.
+  # Start:  docker compose --profile bridge up -d   (Einrichtung: deploy/README.md, Abschnitt „Claude über dein Abo“)
+  # Ein Abo gehört einer Person: diese Brücke beantwortet nur Nachrichten des Nutzers, dem BRIDGE_NEXUS_TOKEN gehört.
+  claude-bridge:
+    profiles: ["bridge"]
+    build: ./apps/bridge
+    image: nexus-bridge:latest
+    restart: unless-stopped
+    environment:
+      NEXUS_URL: http://nexus:3000
+      NEXUS_TOKEN: ${BRIDGE_NEXUS_TOKEN}
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN}
+      CLAUDE_MODEL: ${BRIDGE_CLAUDE_MODEL:-}
+    depends_on: [nexus]
+
   # Voice, Video, Screen-Share
   livekit:
     image: livekit/livekit-server:latest

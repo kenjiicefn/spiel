@@ -1,3 +1,4 @@
+import { hasBridge, bridgeInfo } from "../lib/bridge.js";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { sql } from "../lib/db.js";
@@ -63,6 +64,12 @@ export default async function claudeRoutes(app: FastifyInstance) {
     await guildPerms(uid, gid);
     const ct = await connectorTools(gid);
     return [...toolByName.values(), ...ct].map((t) => ({ name: t.name, description: t.description, needsApproval: !!t.needsApproval }));
+  });
+
+  // --- Claude-Brücke (eigenes Abo) – Status für die Einstellungen
+  app.get("/api/me/bridge", async (req) => {
+    const uid = await requireUser(req);
+    return { online: hasBridge(uid), info: bridgeInfo(uid) };
   });
 
   // --- approvals

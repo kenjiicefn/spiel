@@ -7,6 +7,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/server/package.json apps/server/
 COPY apps/web/package.json apps/web/
 COPY apps/desktop/package.json apps/desktop/
+COPY apps/bridge/package.json apps/bridge/
 RUN pnpm install --frozen-lockfile --filter @nexus/server --filter @nexus/web
 COPY apps/server apps/server
 COPY apps/web apps/web

@@ -95,7 +95,7 @@ export default async function statsRoutes(app: FastifyInstance) {
 
     // Claude
     const [cl] = await sql`SELECT count(*)::int AS runs, count(*) FILTER (WHERE status = 'ok')::int AS ok,
-        count(*) FILTER (WHERE status IN ('error', 'limit', 'refused'))::int AS failed, count(*) FILTER (WHERE trigger = 'automation')::int AS automation,
+        count(*) FILTER (WHERE status IN ('error', 'limit', 'refused'))::int AS failed, count(*) FILTER (WHERE trigger = 'automation')::int AS automation, count(*) FILTER (WHERE model LIKE 'abo:%')::int AS abo,
         coalesce(sum(tool_calls), 0)::int AS tool_calls, coalesce(avg(turns) FILTER (WHERE turns > 0), 0)::float AS avg_turns,
         coalesce(avg(extract(epoch FROM (finished_at - started_at))) FILTER (WHERE status = 'ok'), 0)::float AS avg_seconds
       FROM agent_runs WHERE guild_id = ${gid} AND started_at >= ${since}`;
@@ -107,6 +107,7 @@ export default async function statsRoutes(app: FastifyInstance) {
     for (const t of tok) {
       const i = Number(t.input), o = Number(t.output), r = Number(t.cache_read), w = Number(t.cache_write);
       tokens.input += i; tokens.output += o; tokens.cacheRead += r; tokens.cacheWrite += w;
+      if (String(t.model).startsWith("abo:")) continue; // läuft über das eigene Claude-Abo: keine API-Kosten
       const p = PRICES[String(t.model).replace(/-\d{8}$/, "")];
       if (p) cost += (i * p[0] + o * p[1] + r * p[2] + w * p[3]) / 1e6; else if (i + o > 0) costKnown = false;
     }

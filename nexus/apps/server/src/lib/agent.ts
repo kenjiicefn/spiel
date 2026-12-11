@@ -13,6 +13,7 @@ import { tools as baseTools, type ToolCtx, type ToolDef, checkToolInput } from "
 import { anthropicSettings, connectorTools } from "./connectors.js";
 import { CLAUDE_ID } from "./claudeUser.js";
 import { config } from "./config.js";
+import { hasBridge, runViaBridge } from "./bridge.js";
 
 const running = new Set<string>(); // one run per channel at a time
 const MAX_TURNS = 25;
@@ -40,7 +41,7 @@ async function transcript(channelId: string) {
   }).join("\n");
 }
 
-async function requestApproval(ctx: ToolCtx, tool: ToolDef, input: unknown) {
+export async function requestApproval(ctx: ToolCtx, tool: ToolDef, input: unknown) {
   const aid = id();
   await sql`INSERT INTO approvals (id, guild_id, channel_id, tool, input, requested_by) VALUES (${aid}, ${ctx.guildId ?? ""}, ${ctx.channelId!}, ${tool.name}, ${sql.json(input as any)}, ${ctx.userId})`;
   await createMessage({
@@ -59,10 +60,29 @@ export async function runAgent(opts: { channelId: string; userId: string; guildI
   const run = { id: id(), status: "error" as string, error: null as string | null, turns: 0, tools: 0, inTok: 0, outTok: 0, cacheR: 0, cacheW: 0, model: null as string | null };
   await sql`INSERT INTO agent_runs (id, guild_id, channel_id, user_id, trigger) VALUES (${run.id}, ${opts.guildId}, ${opts.channelId}, ${opts.userId}, ${opts.instruction ? "automation" : "chat"})`.catch(() => {});
   try {
+    // 1. Eigenes Claude-Abo des anfragenden Nutzers (Claude-Brücke), falls verbunden
+    if (hasBridge(opts.userId)) {
+      const [ch] = await sql`SELECT c.name, g.name AS guild_name FROM channels c LEFT JOIN guilds g ON g.id = c.guild_id WHERE c.id = ${opts.channelId}`;
+      const [u] = await sql`SELECT display_name FROM users WHERE id = ${opts.userId}`;
+      const system = systemPrompt({ guildName: ch?.guild_name ?? "Direktnachrichten", channelName: ch?.name ?? "dm", channelId: opts.channelId, guildId: opts.guildId ?? undefined, userName: u?.display_name ?? "?" })
+        + "\n- Deine Werkzeuge heißen hier mcp__nexus__… (z. B. mcp__nexus__query_table). Andere Werkzeuge hast du nicht.";
+      const prompt = `Verlauf von #${ch?.name ?? "dm"}:\n${await transcript(opts.channelId)}\n\n${opts.instruction ? `Auftrag: ${opts.instruction}` : `Antworte auf die letzte Nachricht von ${u?.display_name}.`}`;
+      await sql`UPDATE agent_runs SET trigger = ${opts.instruction ? "automation" : "abo"} WHERE id = ${run.id}`.catch(() => {});
+      const r = await runViaBridge(opts.userId, { channelId: opts.channelId, guildId: opts.guildId, system, prompt }).done;
+      run.model = `abo:${r.model ?? "claude-code"}`;
+      run.turns = r.turns ?? 0; run.tools = r.toolCalls;
+      run.inTok = r.usage?.input ?? 0; run.outTok = r.usage?.output ?? 0; run.cacheR = r.usage?.cacheRead ?? 0; run.cacheW = r.usage?.cacheWrite ?? 0;
+      if (r.isError) throw new Error(r.text || "Claude-Brücke meldet einen Fehler");
+      const text = r.text.trim() || "Erledigt.";
+      for (let i = 0; i < text.length; i += 3900) await createMessage({ channelId: opts.channelId, authorId: CLAUDE_ID, content: text.slice(i, i + 3900) });
+      run.status = "ok";
+      return;
+    }
+    // 2. Anthropic-API-Key des Servers
     const settings = opts.guildId ? await anthropicSettings(opts.guildId) : config.anthropicApiKey ? { apiKey: config.anthropicApiKey, model: config.claudeModel } : null;
     if (!settings) {
       run.status = "unconfigured";
-      await createMessage({ channelId: opts.channelId, authorId: CLAUDE_ID, content: "Ich bin noch nicht eingerichtet. Ein Admin muss unter **Server-Einstellungen → Claude & Konnektoren** einen Anthropic-API-Key hinterlegen." });
+      await createMessage({ channelId: opts.channelId, authorId: CLAUDE_ID, content: "Ich bin noch nicht eingerichtet. Zwei Wege:\n- **Eigenes Claude-Abo:** die Claude-Brücke starten (Einstellungen → API & Claude-Zugang).\n- **API-Key:** ein Admin hinterlegt unter **Server-Einstellungen → Claude & Konnektoren** einen Anthropic-API-Key." });
       return;
     }
     const [ch] = await sql`SELECT c.name, g.name AS guild_name FROM channels c LEFT JOIN guilds g ON g.id = c.guild_id WHERE c.id = ${opts.channelId}`;
