@@ -55,9 +55,13 @@ export async function runAgent(opts: { channelId: string; userId: string; guildI
   running.add(opts.channelId);
   const typing = setInterval(() => emitToChannel(opts.channelId, "typing", { channelId: opts.channelId, userId: CLAUDE_ID }), 4000);
   emitToChannel(opts.channelId, "typing", { channelId: opts.channelId, userId: CLAUDE_ID });
+  // Statistik: jeder Lauf mit Tokens, Werkzeugaufrufen und Ergebnis
+  const run = { id: id(), status: "error" as string, error: null as string | null, turns: 0, tools: 0, inTok: 0, outTok: 0, cacheR: 0, cacheW: 0, model: null as string | null };
+  await sql`INSERT INTO agent_runs (id, guild_id, channel_id, user_id, trigger) VALUES (${run.id}, ${opts.guildId}, ${opts.channelId}, ${opts.userId}, ${opts.instruction ? "automation" : "chat"})`.catch(() => {});
   try {
     const settings = opts.guildId ? await anthropicSettings(opts.guildId) : config.anthropicApiKey ? { apiKey: config.anthropicApiKey, model: config.claudeModel } : null;
     if (!settings) {
+      run.status = "unconfigured";
       await createMessage({ channelId: opts.channelId, authorId: CLAUDE_ID, content: "Ich bin noch nicht eingerichtet. Ein Admin muss unter **Server-Einstellungen → Claude & Konnektoren** einen Anthropic-API-Key hinterlegen." });
       return;
     }
@@ -84,8 +88,13 @@ export async function runAgent(opts: { channelId: string; userId: string; guildI
         tools: all.map((t) => ({ name: t.name, description: t.description, input_schema: t.input_schema as any })),
         messages,
       } as any) as Anthropic.Beta.BetaMessage;
+      run.turns++; run.model = (res as any).model ?? settings.model;
+      const usage: any = res.usage ?? {};
+      run.inTok += usage.input_tokens ?? 0; run.outTok += usage.output_tokens ?? 0;
+      run.cacheR += usage.cache_read_input_tokens ?? 0; run.cacheW += usage.cache_creation_input_tokens ?? 0;
 
       if (res.stop_reason === "refusal") {
+        run.status = "refused";
         await createMessage({ channelId: opts.channelId, authorId: CLAUDE_ID, content: "Dabei kann ich leider nicht helfen." });
         return;
       }
@@ -97,8 +106,10 @@ export async function runAgent(opts: { channelId: string; userId: string; guildI
         for (let i = 0; i < text.length; i += 3900) {
           await createMessage({ channelId: opts.channelId, authorId: CLAUDE_ID, content: text.slice(i, i + 3900) });
         }
+        run.status = "ok";
         return;
       }
+      run.tools += toolUses.length;
       const results = await Promise.all(toolUses.map(async (tu) => {
         const tool = byName.get(tu.name);
         try {
@@ -115,8 +126,10 @@ export async function runAgent(opts: { channelId: string; userId: string; guildI
       messages.push({ role: "user", content: results });
     }
     await createMessage({ channelId: opts.channelId, authorId: CLAUDE_ID, content: "Ich habe das Schritt-Limit erreicht – sag mir, ob ich weitermachen soll." });
+    run.status = "limit";
   } catch (e) {
     let msg = (e as Error).message;
+    run.status = "error"; run.error = msg.slice(0, 500);
     if (e instanceof Anthropic.AuthenticationError) msg = "Der Anthropic-API-Key ist ungültig.";
     else if (e instanceof Anthropic.RateLimitError) msg = "Rate-Limit erreicht, bitte gleich nochmal versuchen.";
     else if (e instanceof Anthropic.APIError) msg = `API-Fehler ${e.status}: ${e.message}`;
@@ -124,6 +137,9 @@ export async function runAgent(opts: { channelId: string; userId: string; guildI
   } finally {
     clearInterval(typing);
     running.delete(opts.channelId);
+    await sql`UPDATE agent_runs SET status = ${run.status}, error = ${run.error}, turns = ${run.turns}, tool_calls = ${run.tools}, model = ${run.model},
+      input_tokens = ${run.inTok}, output_tokens = ${run.outTok}, cache_read_tokens = ${run.cacheR}, cache_write_tokens = ${run.cacheW}, finished_at = now()
+      WHERE id = ${run.id}`.catch(() => {});
   }
 }
 

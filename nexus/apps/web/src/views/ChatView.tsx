@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Hash, Pin, Users, Search, PlusCircle, Smile, SendHorizontal, Reply, Pencil, Trash2, SmilePlus, MessagesSquare, X, Sparkles, ArrowLeft, BarChart3, Phone, Bell, Sticker, Megaphone, Download, FileIcon, Check, Ban } from "lucide-react";
 import { useStore, can, P, type Channel } from "../store";
 import { api, getSocket, fmtTime, fmtBytes, fileUrl } from "../api";
+import { DisplayName, GuildTag, RoleIcon } from "../premium";
 import { renderMarkdown, isEmojiOnly } from "../markdown";
 import { uploadFile } from "../upload";
 import { Avatar, EMOJI_QUICK, toast } from "../components/ui";
@@ -127,12 +128,14 @@ function Message({ m, prev, perms, me, channel, guild, userNames, emojis, openTh
   const html = useMemo(() => renderMarkdown(m.content, { emojis, users: userNames }), [m.content, emojis, userNames]);
   const author = m.author ?? {};
   const member = (useStore.getState().members[guild?.id] ?? []).find((x: any) => x.id === author.id);
-  const roleColor = member && guild ? guild.roles.filter((r: any) => member.role_ids?.includes(r.id) && r.color !== "#99aab5").sort((a: any, b: any) => b.position - a.position)[0]?.color : undefined;
+  const memberRoles = member && guild ? guild.roles.filter((r: any) => member.role_ids?.includes(r.id)).sort((a: any, b: any) => b.position - a.position) : [];
+  const topRole = memberRoles.find((r: any) => r.color !== "#99aab5");
+  const iconRole = memberRoles.find((r: any) => r.icon);
 
   if (m.kind === "system") return <div className="px-4 py-1 text-fg-muted text-sm flex items-center gap-2 mt-2"><Sparkles size={14} className="text-claude" />{m.content}<span className="text-xs">{fmtTime(m.createdAt)}</span></div>;
 
   return (
-    <div className={`group relative px-4 ${grouped ? "py-0.5" : "pt-1 pb-0.5 mt-3"} hover:bg-black/5 ${mentioned ? "bg-warn/10 border-l-2 border-warn" : ""}`}>
+    <div className={`msg-row group relative px-4 ${grouped ? "py-0.5" : "pt-1 pb-0.5 mt-3"} hover:bg-black/5 ${mentioned ? "bg-warn/10 border-l-2 border-warn" : ""}`}>
       {m.replyTo && (
         <div className="flex items-center gap-1 text-sm text-fg-muted ml-14 mb-0.5 truncate"><Reply size={14} className="-scale-x-100" /><b className="text-fg">@{m.replyTo.display_name ?? "?"}</b><span className="truncate">{m.replyTo.content}</span></div>
       )}
@@ -144,7 +147,9 @@ function Message({ m, prev, perms, me, channel, guild, userNames, emojis, openTh
         <div className="min-w-0 flex-1">
           {!grouped && (
             <div className="flex items-baseline gap-2">
-              <span className="font-medium hover:underline cursor-pointer" style={{ color: roleColor ?? "var(--fg-strong)" }} onClick={() => useStore.getState().openModal("profile", { userId: author.id })}>{member?.nick ?? author.display_name}</span>
+              <span className="font-medium hover:underline cursor-pointer text-fg-strong" onClick={() => useStore.getState().openModal("profile", { userId: author.id })}><DisplayName user={author} role={topRole} nick={member?.nick} /></span>
+              {iconRole && <span title={iconRole.name}><RoleIcon icon={iconRole.icon} size={16} /></span>}
+              <GuildTag tag={author.guild_tag} />
               {author.is_bot && <span className={`text-[10px] font-semibold px-1 rounded text-white ${author.id === "claude" ? "bg-claude" : "bg-brand"}`}>{author.id === "claude" ? "KI" : "BOT"}</span>}
               <span className="text-xs text-fg-muted">{fmtTime(m.createdAt)}</span>
             </div>

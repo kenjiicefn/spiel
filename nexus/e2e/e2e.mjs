@@ -116,5 +116,58 @@ await a.getByText("claude mcp add").waitFor();
 ok("API-Token + MCP-Anleitung");
 await a.screenshot({ path: `${SHOTS}/06-api-token.png` });
 
+// --- Premium-Profil: Namens-Stil, Profileffekt, Server-Tag
+const gid = await a.evaluate(async () => (await (await fetch("/api/guilds")).json())[0].id);
+await a.evaluate(async (gid) => fetch(`/api/guilds/${gid}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ tag: "nxs", tagBadge: "⚡" }) }), gid);
+await a.getByText("Mein Profil").click();
+await a.getByRole("button", { name: "Plakat", exact: true }).click();
+await a.getByRole("button", { name: "Neon", exact: true }).first().click();
+await a.getByRole("button", { name: /Sterne/ }).click();
+await a.locator("select").first().selectOption({ label: `⚡ NXS · Agentur ${rnd}` }).catch(async () => {
+  // Gilden-Liste ist evtl. noch alt: Seite neu laden und Einstellungen erneut öffnen
+  await a.reload(); await a.getByTitle("Einstellungen").click(); await a.getByText("Mein Profil").click();
+  await a.getByRole("button", { name: "Plakat", exact: true }).click(); await a.getByRole("button", { name: "Neon", exact: true }).first().click(); await a.getByRole("button", { name: /Sterne/ }).click();
+  await a.locator("select").first().selectOption({ label: `⚡ NXS · Agentur ${rnd}` });
+});
+await a.getByRole("button", { name: "Änderungen speichern" }).click();
+await a.getByText("Gespeichert").first().waitFor();
+const me = await a.evaluate(async () => (await fetch("/api/me")).json());
+const styleOk = me.name_style?.font === "display" && me.name_style?.effect === "neon" && me.profile_effect === "stars" && me.guild_tag?.tag === "NXS";
+console.log(styleOk ? "✓" : "✗", "Profil-Stil, Profileffekt und Server-Tag gespeichert", styleOk ? "" : JSON.stringify({ ns: me.name_style, pe: me.profile_effect, tag: me.guild_tag }));
+await a.screenshot({ path: `${SHOTS}/07-profil-premium.png` });
+
+await a.getByText("Meine Statistiken").click();
+await a.getByText("Aktiv-Serie").waitFor();
+ok("Persönliche Statistiken");
+await a.screenshot({ path: `${SHOTS}/08-meine-statistiken.png` });
+await a.getByText("Benachrichtigungen").click();
+await a.getByRole("button", { name: "Glocke" }).click();
+await a.waitForTimeout(300);
+const pref = await a.evaluate(async () => (await (await fetch("/api/me")).json()).prefs?.notifySound);
+console.log(pref === "chime" ? "✓" : "✗", "Benachrichtigungston gespeichert");
+await a.getByLabel("Schließen").click();
+
+// --- Server-Statistiken
+await a.getByText(`Agentur ${rnd}`, { exact: true }).first().click();
+await a.getByText("Server-Statistiken").click();
+await a.getByText("Nachrichten pro Tag").waitFor({ timeout: 10000 });
+await a.getByText("Effektivität").waitFor();
+const ins = await a.evaluate(async (gid) => (await fetch(`/api/guilds/${gid}/insights?days=7`)).json(), gid);
+const insOk = ins.summary.messages >= 2 && ins.summary.members === 2 && ins.daily.length === 7 && ins.productivity.length >= 0;
+console.log(insOk ? "✓" : "✗", `Server-Statistiken: ${ins.summary.messages} Nachrichten, ${ins.summary.members} Mitglieder, ${ins.summary.activeMembers} aktiv`);
+await a.locator(".viz-root svg[role=img]").first().hover({ position: { x: 300, y: 80 } });
+await a.waitForTimeout(200);
+await a.screenshot({ path: `${SHOTS}/09-server-statistiken.png`, fullPage: true });
+await a.locator(".viz-root").evaluate((el) => el.closest(".overflow-y-auto").scrollBy(0, 1400));
+await a.waitForTimeout(200);
+await a.screenshot({ path: `${SHOTS}/10-server-statistiken-unten.png` });
+
+// --- Ben sieht Annas Namens-Stil im Chat
+await b.reload();
+await b.getByText("allgemein", { exact: true }).first().click();
+await b.getByText("Hallo Ben!").waitFor();
+const benSees = await b.locator(".ns-neon").count();
+console.log(benSees > 0 ? "✓" : "✗", "Namens-Stil beim anderen Nutzer sichtbar");
+
 await browser.close();
 console.log("E2E fertig");

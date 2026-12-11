@@ -9,7 +9,11 @@ Selbst gehostete Firmenzentrale mit Chat, Voice/Video, Datenträger, Datenbanken
 - **Chat:** Server, Kategorien, Text-, Ankündigungs- und Forumskanäle, Threads, DMs und Gruppen-DMs, Markdown mit Code-Highlighting, Antworten, Erwähnungen, Reaktionen und Super-Reaktionen, Umfragen, Pins, Suche, Tipp-Anzeige, Ungelesen-Markierung, Webhooks
 - **Voice/Video:** Sprach- und Bühnenkanäle, Kamera, Bildschirm teilen bis 4K/60, Push-to-Talk (in der Desktop-App global), Lautstärke pro Person, Soundboard
 - **Community:** Rollen mit Rechten (Bitmaske wie bei Discord) und Kanal-Overrides, Einladungen und Vanity-URL, Kick, Bann, Timeout, Audit-Log, Freunde, Status
-- **Premium für alle:** Uploads bis 50 GB (fortsetzbar), 4 000 Zeichen pro Nachricht, eigene und animierte Emojis und Sticker überall, Profil-Themes, Banner, Avatar-Deko, Server-Profile, App-Themes
+- **Premium für alle:** Uploads bis 50 GB (fortsetzbar), 4 000 Zeichen pro Nachricht, eigene und animierte Emojis und Sticker überall, Super-Reaktionen, Profil-Themes, animierte Avatare und Banner, Pronomen, Status-Emoji
+- **Profil-Stile:** Anzeigenamen mit Schriftart und Effekt (Farbverlauf, Neon, Comic, Pop, Glitch), Profileffekte, Namensschilder, animierte Avatar-Deko, Server-Tags, Server-Profile mit eigenem Namen, Avatar, Banner und Bio
+- **Server-Boost-Vorteile immer aktiv:** Banner, Einladungs-Hintergrund, Vanity-URL, Audio bis 512 kbps, Rollen mit Farbverlauf, holografischem Stil und Icons
+- **Personalisierung:** Farbverlauf-Themes und eigenes Theme, App-Icons (auch in der Desktop-App), eigene Benachrichtigungstöne, Eintrittssound, Video-Hintergründe (Weichzeichnen oder eigenes Bild), kompakter Modus, Schriftgröße
+- **Statistiken:** Server-Dashboard mit Aktivität, Engagement, Heatmap nach Wochentag und Uhrzeit, Top-Kanälen und -Mitgliedern, Sprachkanal-Zeit, Claude-Nutzung mit Token- und Kostenschätzung sowie Effektivität je Datenbank (offene, überfällige und erledigte Einträge, Abschluss- und Gewinnquote, Durchlaufzeit, Wochenverlauf); CSV-Export und Tabellenansicht. Dazu persönliche Statistiken mit Aktiv-Serie
 - **Workspace:**
   - Datenträger mit Ordnern, Versionen und Vorschau
   - Datenbanken mit eigenen Feldern und Ansichten (Tabelle, Kanban, Kalender) samt Änderungshistorie

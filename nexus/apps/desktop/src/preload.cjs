@@ -8,5 +8,6 @@ contextBridge.exposeInMainWorld("nexusDesktop", {
   onPushToTalk: (cb) => { ipcRenderer.on("ptt", (_e, down) => cb(down)); },
   setBadge: (n) => ipcRenderer.send("badge", n),
   flash: () => ipcRenderer.send("flash"),
+  setAppIcon: (pngDataUrl) => ipcRenderer.send("app-icon", pngDataUrl),
   notify: (title, body) => ipcRenderer.send("notify", { title, body }),
 });

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Hash, Volume2, Megaphone, MessagesSquare, Mic2, Database, FileText, HardDrive, Sparkles, ChevronDown, ChevronRight, Plus, Settings, UserPlus, Users, X, Lock } from "lucide-react";
+import { Hash, Volume2, Megaphone, MessagesSquare, Mic2, Database, FileText, HardDrive, Sparkles, ChevronDown, ChevronRight, Plus, Settings, UserPlus, Users, X, Lock, BarChart3 } from "lucide-react";
 import { useStore, can, P, type Channel } from "../store";
 import { Avatar } from "./ui";
 
@@ -65,6 +65,7 @@ function GuildSidebar({ guild }: { guild: any }) {
           <div className="absolute z-30 left-2 right-2 top-13 bg-bg-0 rounded p-1.5 shadow-xl text-sm" onClick={() => setMenu(false)}>
             {can(guild.permissions, P.CREATE_INVITE) && <MenuItem icon={UserPlus} label="Leute einladen" accent onClick={() => openModal("invite", { guild })} />}
             {can(guild.permissions, P.MANAGE_GUILD) && <MenuItem icon={Settings} label="Server-Einstellungen" onClick={() => openModal("guildSettings", { guild })} />}
+            {can(guild.permissions, P.MANAGE_GUILD) && <MenuItem icon={BarChart3} label="Server-Statistiken" onClick={() => openModal("guildSettings", { guild, tab: "insights" })} />}
             {can(guild.permissions, P.MANAGE_CHANNELS) && <MenuItem icon={Plus} label="Kanal erstellen" onClick={() => openModal("createChannel", { guild })} />}
             <MenuItem icon={Users} label="Server-Profil bearbeiten" onClick={() => openModal("guildProfile", { guild })} />
             <MenuItem icon={X} label="Server verlassen" danger onClick={() => openModal("leaveGuild", { guild })} />

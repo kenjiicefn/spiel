@@ -1,4 +1,5 @@
 import { sql } from "./db.js";
+import { AUTHOR_FIELDS } from "./auth.js";
 import { id } from "./ids.js";
 import { emitToChannel } from "./realtime.js";
 import { config } from "./config.js";
@@ -10,7 +11,7 @@ export async function serializeMessages(rows: any[], viewerId?: string) {
   if (!rows.length) return [];
   const ids = rows.map((r) => r.id);
   const authorIds = [...new Set(rows.map((r) => r.author_id))];
-  const authors = await sql`SELECT id, username, display_name, avatar_url, accent_color, avatar_decoration, is_bot FROM users WHERE id IN ${sql(authorIds)}`;
+  const authors = await sql`SELECT ${AUTHOR_FIELDS} FROM users WHERE id IN ${sql(authorIds)}`;
   const amap = new Map(authors.map((a) => [a.id, a]));
   const reacts = await sql`SELECT message_id, emoji, bool_or(super) AS super, count(*)::int AS count,
       array_agg(user_id) AS users FROM reactions WHERE message_id IN ${sql(ids)} GROUP BY message_id, emoji`;

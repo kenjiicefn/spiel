@@ -4,12 +4,14 @@ import { useStore, P, PERM_LABELS, can } from "../store";
 import { api, fmtTime } from "../api";
 import { Btn, Input, Textarea, Toggle, Avatar, Select, toast } from "./ui";
 import { uploadAsset } from "./Modals";
+import { RoleIcon, roleColorProps } from "../premium";
+import Insights from "./Insights";
 
-export default function GuildSettings({ guild: initial }: { guild: any }) {
+export default function GuildSettings({ guild: initial, tab: initialTab }: { guild: any; tab?: string }) {
   const guild = useStore((s) => s.guilds.find((g) => g.id === initial.id)) ?? initial;
-  const [tab, setTab] = useState("overview");
+  const [tab, setTab] = useState(initialTab ?? "overview");
   const tabs: [string, string, number][] = [
-    ["overview", "Übersicht", P.MANAGE_GUILD], ["roles", "Rollen", P.MANAGE_ROLES], ["members", "Mitglieder", P.KICK_MEMBERS], ["emojis", "Emojis & Sticker", P.MANAGE_EMOJIS],
+    ["overview", "Übersicht", P.MANAGE_GUILD], ["insights", "📊 Statistiken", P.MANAGE_GUILD], ["roles", "Rollen", P.MANAGE_ROLES], ["members", "Mitglieder", P.KICK_MEMBERS], ["emojis", "Emojis & Sticker", P.MANAGE_EMOJIS],
     ["sounds", "Soundboard", P.MANAGE_EMOJIS], ["claude", "Claude & Konnektoren", P.MANAGE_CONNECTORS], ["automations", "Automationen", P.MANAGE_CONNECTORS],
     ["invites", "Einladungen", P.MANAGE_GUILD], ["audit", "Audit-Log", P.MANAGE_GUILD],
   ];
@@ -21,8 +23,9 @@ export default function GuildSettings({ guild: initial }: { guild: any }) {
           {tabs.filter(([, , p]) => can(guild.permissions, p)).map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`w-full text-left px-2 py-1.5 rounded mb-0.5 ${tab === k ? "bg-bg-active text-fg-strong" : "text-fg-muted hover:bg-bg-hover"}`}>{l}</button>)}
         </div>
       </nav>
-      <div className="flex-1 overflow-y-auto py-14 px-10 max-w-4xl">
+      <div className={`flex-1 overflow-y-auto py-14 pl-10 pr-24 ${tab === "insights" ? "max-w-6xl" : "max-w-4xl"}`}>
         {tab === "overview" && <Overview guild={guild} />}
+        {tab === "insights" && <Insights guild={guild} />}
         {tab === "roles" && <Roles guild={guild} />}
         {tab === "members" && <Members guild={guild} />}
         {tab === "emojis" && <Emojis guild={guild} />}
@@ -32,19 +35,22 @@ export default function GuildSettings({ guild: initial }: { guild: any }) {
         {tab === "invites" && <Invites guild={guild} />}
         {tab === "audit" && <Audit guild={guild} />}
       </div>
-      <button onClick={() => useStore.getState().openModal("")} className="absolute top-14 right-10 w-9 h-9 rounded-full border-2 border-fg-muted text-fg-muted flex items-center justify-center hover:text-fg"><X /></button>
+      <button onClick={() => useStore.getState().openModal("")} aria-label="Schließen" className="absolute top-14 right-10 w-9 h-9 rounded-full border-2 border-fg-muted text-fg-muted flex items-center justify-center hover:text-fg"><X /></button>
     </div>
   );
 }
 
 function Overview({ guild }: { guild: any }) {
-  const [f, setF] = useState({ name: guild.name, description: guild.description ?? "", vanity: guild.vanity ?? "" });
+  const [f, setF] = useState({ name: guild.name, description: guild.description ?? "", vanity: guild.vanity ?? "", tag: guild.tag ?? "", tagBadge: guild.tag_badge ?? "", audioBitrate: guild.audio_bitrate ?? 384000 });
   const [icon, setIcon] = useState<File | null>(null);
   const [banner, setBanner] = useState<File | null>(null);
+  const [splash, setSplash] = useState<File | null>(null);
   const save = async () => {
-    const body: any = { name: f.name, description: f.description, vanity: f.vanity || null };
+    if (f.tag && !/^[A-Za-z0-9]{2,4}$/.test(f.tag)) return toast("Server-Tag: 2–4 Buchstaben oder Ziffern");
+    const body: any = { name: f.name, description: f.description, vanity: f.vanity || null, tag: f.tag || null, tagBadge: f.tagBadge || null, audioBitrate: f.audioBitrate };
     if (icon) body.iconUrl = await uploadAsset(icon);
     if (banner) body.bannerUrl = await uploadAsset(banner);
+    if (splash) body.splashUrl = await uploadAsset(splash);
     await api(`/guilds/${guild.id}`, { method: "PATCH", body }).then(() => toast("Gespeichert")).catch((e) => toast(e.message));
   };
   return (
@@ -57,6 +63,23 @@ function Overview({ guild }: { guild: any }) {
       </div>
       <Textarea label="Beschreibung" value={f.description} onChange={(e: any) => setF({ ...f, description: e.target.value })} />
       <Input label="Vanity-URL (Einladung über eigenen Namen)" value={f.vanity} onChange={(e: any) => setF({ ...f, vanity: e.target.value.toLowerCase() })} placeholder="mein-team" />
+      <label className="block mb-3"><div className="text-xs font-bold uppercase text-fg-muted mb-1">Einladungs-Hintergrund (Splash)</div>
+        <div className="flex items-center gap-3">{(splash || guild.splash_url) && <span className="w-28 h-16 rounded bg-cover bg-center" style={{ backgroundImage: `url(${splash ? URL.createObjectURL(splash) : guild.splash_url})` }} />}
+          <input type="file" accept="image/*" onChange={(e) => setSplash(e.target.files?.[0] ?? null)} className="text-sm" /></div></label>
+      <div className="bg-bg-1 rounded-lg p-4 mb-3">
+        <div className="font-semibold mb-1">Server-Tag</div>
+        <p className="text-xs text-fg-muted mb-2">Mitglieder können den Tag neben ihrem Namen tragen (Profil → Server-Tag).</p>
+        <div className="flex gap-3 items-end">
+          <div className="w-24"><Input label="Symbol" value={f.tagBadge} maxLength={8} onChange={(e: any) => setF({ ...f, tagBadge: e.target.value })} placeholder="⚡" /></div>
+          <div className="w-32"><Input label="Tag (2–4)" value={f.tag} maxLength={4} onChange={(e: any) => setF({ ...f, tag: e.target.value.toUpperCase() })} placeholder="NXS" /></div>
+          {f.tag && <span className="mb-4 inline-flex items-center gap-0.5 px-1.5 rounded bg-bg-active text-xs font-bold">{f.tagBadge}{f.tag}</span>}
+        </div>
+      </div>
+      <div className="bg-bg-1 rounded-lg p-4 mb-4">
+        <div className="font-semibold mb-1">Audioqualität in Sprachkanälen: {Math.round(f.audioBitrate / 1000)} kbps</div>
+        <input type="range" min={64000} max={512000} step={32000} value={f.audioBitrate} onChange={(e) => setF({ ...f, audioBitrate: +e.target.value })} className="w-full" />
+        <div className="flex justify-between text-xs text-fg-muted"><span>64 kbps (spart Daten)</span><span>384 kbps Studio</span><span>512</span></div>
+      </div>
       <Btn onClick={save}>Speichern</Btn>
     </div>
   );
@@ -67,18 +90,32 @@ function Roles({ guild }: { guild: any }) {
   const role = guild.roles.find((r: any) => r.id === sel);
   const [draft, setDraft] = useState<any>(role);
   useEffect(() => setDraft(role), [sel, guild.roles]);
-  const save = () => api(`/guilds/${guild.id}/roles/${role.id}`, { method: "PATCH", body: { name: draft.name, color: draft.color, permissions: draft.permissions, hoist: draft.hoist, position: draft.position } }).then(() => toast("Gespeichert")).catch((e) => toast(e.message));
+  const save = () => api(`/guilds/${guild.id}/roles/${role.id}`, { method: "PATCH", body: { name: draft.name, color: draft.color, color2: draft.color2 ?? null, style: draft.style ?? "solid", icon: draft.icon ?? null, permissions: draft.permissions, hoist: draft.hoist, position: draft.position } }).then(() => toast("Gespeichert")).catch((e) => toast(e.message));
   return (
     <div className="flex gap-6">
       <div className="w-52">
         <Btn className="w-full mb-2" onClick={async () => { const r = await api(`/guilds/${guild.id}/roles`, { body: { name: "neue Rolle" } }); setSel(r.id); }}>Rolle erstellen</Btn>
-        {guild.roles.map((r: any) => <button key={r.id} onClick={() => setSel(r.id)} className={`w-full text-left px-2 py-1.5 rounded flex items-center gap-2 ${sel === r.id ? "bg-bg-active" : "hover:bg-bg-hover"}`}><span className="w-3 h-3 rounded-full" style={{ background: r.color }} />{r.name}</button>)}
+        {guild.roles.map((r: any) => <button key={r.id} onClick={() => setSel(r.id)} className={`w-full text-left px-2 py-1.5 rounded flex items-center gap-2 ${sel === r.id ? "bg-bg-active" : "hover:bg-bg-hover"}`}><span className="w-3 h-3 rounded-full shrink-0" style={{ background: r.style === "gradient" && r.color2 ? `linear-gradient(135deg, ${r.color}, ${r.color2})` : r.style === "holographic" ? "linear-gradient(135deg,#a9c9ff,#ffbbec,#fff5a5)" : r.color }} /><RoleIcon icon={r.icon} size={14} /><span className={`truncate ${roleColorProps(r).className}`} style={roleColorProps(r).style}>{r.name}</span></button>)}
       </div>
       {draft && (
         <div className="flex-1">
           {!draft.is_everyone && <div className="flex gap-3 items-end"><div className="flex-1"><Input label="Rollenname" value={draft.name} onChange={(e: any) => setDraft({ ...draft, name: e.target.value })} /></div>
             <label className="mb-3"><div className="text-xs font-bold uppercase text-fg-muted mb-1">Farbe</div><input type="color" value={draft.color} onChange={(e) => setDraft({ ...draft, color: e.target.value })} /></label>
             <div className="w-24"><Input label="Position" type="number" value={draft.position} onChange={(e: any) => setDraft({ ...draft, position: Number(e.target.value) })} /></div></div>}
+          {!draft.is_everyone && (
+            <div className="bg-bg-1 rounded-lg p-3 mb-3">
+              <div className="text-xs font-bold uppercase text-fg-muted mb-2">Rollen-Stil</div>
+              <div className="flex gap-2 mb-2">{([["solid", "Einfarbig"], ["gradient", "Farbverlauf"], ["holographic", "Holografisch"]] as const).map(([k, l]) => (
+                <button key={k} onClick={() => setDraft({ ...draft, style: k, color2: k === "gradient" ? draft.color2 ?? "#eb459e" : draft.color2 })} className={`px-3 py-1 rounded text-sm ${(draft.style ?? "solid") === k ? "bg-brand text-white" : "bg-bg-0 hover:bg-bg-hover"}`}>{l}</button>))}</div>
+              {draft.style === "gradient" && <label className="text-sm flex items-center gap-2 mb-2">Zweite Farbe <input type="color" value={draft.color2 ?? "#eb459e"} onChange={(e) => setDraft({ ...draft, color2: e.target.value })} /></label>}
+              <div className="flex items-end gap-2">
+                <div className="w-28"><Input label="Rollen-Icon" value={draft.icon && !draft.icon.startsWith("/") && !draft.icon.startsWith("http") ? draft.icon : ""} maxLength={8} onChange={(e: any) => setDraft({ ...draft, icon: e.target.value || null })} placeholder="⭐" /></div>
+                <label className="mb-3 text-xs text-fg-muted cursor-pointer hover:text-fg">oder Bild hochladen<input type="file" accept="image/*" hidden onChange={async (e) => { const fl = e.target.files?.[0]; if (fl) setDraft({ ...draft, icon: await uploadAsset(fl) }); }} /></label>
+                {draft.icon && <span className="mb-3 flex items-center gap-1"><RoleIcon icon={draft.icon} size={20} /><button className="text-xs text-danger" onClick={() => setDraft({ ...draft, icon: null })}>entfernen</button></span>}
+              </div>
+              <div className="text-sm">Vorschau: <b className={roleColorProps(draft).className} style={roleColorProps(draft).style}>{draft.name}</b></div>
+            </div>
+          )}
           {!draft.is_everyone && <Toggle checked={draft.hoist} onChange={(v) => setDraft({ ...draft, hoist: v })} label="Rollenmitglieder separat in der Mitgliederliste anzeigen" />}
           <div className="text-xs font-bold uppercase text-fg-muted mt-4 mb-1">Berechtigungen</div>
           {(Object.keys(P) as (keyof typeof P)[]).map((k) => (

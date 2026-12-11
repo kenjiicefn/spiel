@@ -8,6 +8,8 @@ const online = new Map<string, number>(); // userId -> socket count
 export interface VoiceState { userId: string; muted: boolean; deafened: boolean; streaming: boolean; video: boolean }
 const voice = new Map<string, Map<string, VoiceState>>(); // channelId -> states
 const voiceGuild = new Map<string, string | null>(); // channelId -> guildId
+const voiceSession = new Map<string, string>(); // userId -> voice_sessions.id (für Statistiken)
+const sessionId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 
 export const emitToChannel = (channelId: string, ev: string, data: unknown) => io?.to(`ch:${channelId}`).emit(ev, data);
 export const emitToUser = (userId: string, ev: string, data: unknown) => io?.to(`u:${userId}`).emit(ev, data);
@@ -56,6 +58,8 @@ export function voiceStates() {
 }
 
 function leaveVoice(userId: string) {
+  const sid = voiceSession.get(userId);
+  if (sid) { voiceSession.delete(userId); sql`UPDATE voice_sessions SET ended_at = now() WHERE id = ${sid}`.catch(() => {}); }
   for (const [ch, m] of voice) {
     if (m.delete(userId)) {
       const g = voiceGuild.get(ch);
@@ -97,12 +101,20 @@ export function initRealtime(server: Server) {
       voice.get(channelId)!.set(uid, { userId: uid, muted: false, deafened: false, streaming: false, video: false });
       const payload = { channelId, states: [...voice.get(channelId)!.values()] };
       if (ch?.guild_id) emitToGuild(ch.guild_id, "voice:update", payload); else emitToChannel(channelId, "voice:update", payload);
+      const sid = sessionId();
+      voiceSession.set(uid, sid);
+      sql`INSERT INTO voice_sessions (id, user_id, channel_id, guild_id) VALUES (${sid}, ${uid}, ${channelId}, ${ch?.guild_id ?? null})`.catch(() => {});
+      // Eintrittssound (Nitro): alle im Kanal hören ihn
+      const [snd] = await sql`SELECT s.url FROM users u JOIN sounds s ON s.id = u.entrance_sound_id WHERE u.id = ${uid}`;
+      if (snd) for (const s2 of voice.get(channelId)!.keys()) emitToUser(s2, "soundboard", { channelId, url: snd.url, userId: uid, entrance: true });
     });
     socket.on("voice:state", (patch: Partial<VoiceState>) => {
       for (const [ch, m] of voice) {
         const s = m.get(uid);
         if (!s) continue;
         Object.assign(s, { muted: !!patch.muted, deafened: !!patch.deafened, streaming: !!patch.streaming, video: !!patch.video });
+        const sid = voiceSession.get(uid);
+        if (sid && (patch.streaming || patch.video)) sql`UPDATE voice_sessions SET streamed = streamed OR ${!!patch.streaming}, video = video OR ${!!patch.video} WHERE id = ${sid}`.catch(() => {});
         const g = voiceGuild.get(ch);
         const payload = { channelId: ch, states: [...m.values()] };
         if (g) emitToGuild(g, "voice:update", payload); else emitToChannel(ch, "voice:update", payload);

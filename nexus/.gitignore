@@ -4,3 +4,5 @@ data
 .env
 *.log
 apps/desktop/release
+apps/web/public/mediapipe/wasm
+*.tsbuildinfo

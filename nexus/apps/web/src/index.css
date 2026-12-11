@@ -32,6 +32,7 @@
 [data-theme="sunset"] { --bg-0: #2a1020; --bg-1: #3a1528; --bg-2: transparent; --bg-3: #4a1d33; --bg-hover: #ffffff14; --bg-active: #ffffff22; --brand: #ff7a59; --chat-bg: linear-gradient(135deg, #3b1530, #5a2235 50%, #6b3a1e); }
 [data-theme="ocean"] { --bg-0: #031322; --bg-1: #06233d; --bg-2: transparent; --bg-3: #0a3150; --bg-hover: #ffffff14; --bg-active: #ffffff22; --brand: #3fa7ff; --chat-bg: linear-gradient(160deg, #052540, #08385e 60%, #0c4f6e); }
 [data-theme="forest"] { --bg-0: #0c1a10; --bg-1: #132517; --bg-2: transparent; --bg-3: #1b331f; --bg-hover: #ffffff14; --bg-active: #ffffff22; --brand: #4caf50; --chat-bg: linear-gradient(160deg, #142a17, #1f3d22 60%, #2c3d16); }
+[data-theme="custom"] { --bg-hover: #ffffff14; --bg-active: #ffffff22; }
 
 html, body, #root { height: 100%; margin: 0; }
 body { background: var(--bg-0); color: var(--fg); font-family: var(--font-sans); font-size: 15px; overflow: hidden; }
@@ -63,3 +64,46 @@ body { background: var(--bg-0); color: var(--fg); font-family: var(--font-sans);
 
 /* Vollbild-Einstellungen: immer deckend, auch bei Verlaufs-Themes */
 .settings-bg { background: var(--chat-bg); }
+
+/* ---------- Premium: Namens-Stile ---------- */
+.ns-gradient { background: linear-gradient(90deg, var(--ns-a), var(--ns-b), var(--ns-a)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: ns-shift 4s linear infinite; }
+.ns-neon { text-shadow: 0 0 4px var(--ns-a), 0 0 10px var(--ns-a), 0 0 18px var(--ns-a); color: #fff !important; }
+.ns-toon { -webkit-text-stroke: 0.6px #000; text-shadow: 1px 1px 0 #000, 2px 2px 0 #0006; font-weight: 800; }
+.ns-pop { text-shadow: 2px 2px 0 var(--ns-b); font-weight: 800; }
+.ns-glitch { text-shadow: -1px 0 var(--ns-a), 1.5px 0 var(--ns-b); animation: ns-glitch 2.4s steps(1) infinite; }
+.role-holo { background: linear-gradient(90deg, #a9c9ff, #ffbbec, #c2ffd8, #fff3b0, #a9c9ff); background-size: 300% auto; -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: ns-shift 5s linear infinite; }
+@keyframes ns-shift { to { background-position: 200% center; } }
+@keyframes ns-glitch { 0%, 92% { transform: none; } 94% { transform: translate(1px, -1px); } 96% { transform: translate(-1px, 1px); } }
+
+/* ---------- Premium: animierte Avatar-Deko ---------- */
+.deco-anim { position: relative; isolation: isolate; }
+.deco-anim::after { content: ""; position: absolute; inset: -4px; border-radius: 9999px; z-index: -1; pointer-events: none; }
+.deco-rainbow::after { background: conic-gradient(#ff5f6d, #ffc371, #47e891, #2ec5ff, #8f6bff, #ff5f6d); animation: deco-spin 3s linear infinite; }
+.deco-fire::after { background: radial-gradient(circle at 50% 80%, #ffd166, #ef476f 60%, transparent 72%); animation: deco-flicker 0.9s ease-in-out infinite alternate; inset: -6px; }
+.deco-neon::after { box-shadow: 0 0 0 2px #00f0ff, 0 0 10px 2px #00f0ff; animation: deco-pulse 1.6s ease-in-out infinite; }
+.deco-aurora::after { background: linear-gradient(135deg, #00c2a8, #7c5cff, #00c2ff); background-size: 200% 200%; animation: ns-shift 3s linear infinite, deco-spin 6s linear infinite; }
+.deco-sparkle::after { background: radial-gradient(circle, transparent 58%, #f0b232 60%, transparent 66%), conic-gradient(#fff0 0 10%, #fff 12%, #fff0 14% 35%, #fff 37%, #fff0 39% 60%, #fff 62%, #fff0 64% 85%, #fff 87%, #fff0 89%); animation: deco-spin 4s linear infinite; }
+.deco-orbit::after { background: conic-gradient(from 0deg, #5865f2, transparent 35%, transparent 65%, #eb459e, transparent 95%); animation: deco-spin 1.8s linear infinite; }
+@keyframes deco-spin { to { transform: rotate(360deg); } }
+@keyframes deco-flicker { from { transform: scale(1); opacity: .85; } to { transform: scale(1.06); opacity: 1; } }
+@keyframes deco-pulse { 50% { box-shadow: 0 0 0 2px #00f0ff, 0 0 18px 5px #00f0ff; } }
+
+/* ---------- Premium: Profileffekte ---------- */
+.pe-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; border-radius: inherit; }
+.pe-layer span { position: absolute; top: -10%; opacity: 0; will-change: transform; }
+.pe-fall { animation: pe-fall linear infinite; }
+.pe-rise { top: auto !important; bottom: -10%; animation: pe-rise linear infinite; }
+@keyframes pe-fall { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translateY(520px) rotate(300deg); opacity: 0; } }
+@keyframes pe-rise { 0% { transform: translateY(0) scale(.7); opacity: 0; } 15% { opacity: .85; } 100% { transform: translateY(-460px) scale(1.15); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-gradient, .role-holo, .ns-glitch, .deco-anim::after, .pe-layer span { animation: none !important; }
+  .pe-layer { display: none; }
+}
+
+/* ---------- Statistiken ---------- */
+.viz-root { --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --grid: #ffffff14; --text-secondary: #9c9c9c; --seq-0: #1e2a3a; --seq-1: #0f4a96; --seq-2: #1b64be; --seq-3: #338ced; --seq-4: #84b9f3; --good: #0aac23; --bad: #eb6263; }
+[data-theme="light"] .viz-root { --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --grid: #0000001a; --text-secondary: #666; --seq-0: #eef4fc; --seq-1: #b6d5f8; --seq-2: #6aabf1; --seq-3: #257de0; --seq-4: #0f4a96; --good: #008a17; --bad: #ec4647; }
+
+/* Kompakter Modus */
+[data-compact="1"] .msg-row { margin-top: 0.25rem !important; padding-top: 0 !important; padding-bottom: 0 !important; }

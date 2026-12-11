@@ -1,20 +1,23 @@
 import { useEffect, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { STATUS_COLOR, useStore } from "../store";
+import { decoProps } from "../premium";
 
 export function Avatar({ user, size = 40, status, onClick }: { user: any; size?: number; status?: string; onClick?: () => void }) {
   const name = user?.display_name ?? user?.name ?? "?";
-  const deco = user?.avatar_decoration;
+  const d = decoProps(user?.avatar_decoration);
+  const anim = d.className.startsWith("deco-anim");
+  const inner = user?.avatar_url ? (
+    <img src={user.avatar_url} alt="" className={`rounded-full object-cover w-full h-full ${anim ? "" : d.className}`} style={anim ? undefined : d.style} />
+  ) : (
+    <div className={`rounded-full w-full h-full flex items-center justify-center text-white font-semibold ${anim ? "" : d.className}`}
+      style={{ background: user?.accent_color ?? "#5865f2", fontSize: size * 0.4, ...(anim ? {} : d.style) }}>
+      {name.slice(0, 1).toUpperCase()}
+    </div>
+  );
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} onClick={onClick}>
-      {user?.avatar_url ? (
-        <img src={user.avatar_url} alt="" className={`rounded-full object-cover w-full h-full ${deco ? "deco-ring" : ""}`} style={deco ? ({ "--deco": deco } as any) : undefined} />
-      ) : (
-        <div className={`rounded-full w-full h-full flex items-center justify-center text-white font-semibold ${deco ? "deco-ring" : ""}`}
-          style={{ background: user?.accent_color ?? "#5865f2", fontSize: size * 0.4, ...(deco ? ({ "--deco": deco } as any) : {}) }}>
-          {name.slice(0, 1).toUpperCase()}
-        </div>
-      )}
+      {anim ? <div className={`w-full h-full rounded-full ${d.className}`}>{inner}</div> : inner}
       {status && (
         <span className="absolute rounded-full border-[3px] border-bg-1" style={{ background: STATUS_COLOR[status] ?? STATUS_COLOR.offline, width: size * 0.38, height: size * 0.38, right: -2, bottom: -2 }} />
       )}

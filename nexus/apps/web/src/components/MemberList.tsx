@@ -1,5 +1,6 @@
 import { useStore, type Guild } from "../store";
 import { Avatar } from "./ui";
+import { DisplayName, GuildTag, RoleIcon, nameplateBg } from "../premium";
 
 export default function MemberList({ guild }: { guild: Guild }) {
   const { members, presence, openModal } = useStore();
@@ -17,7 +18,9 @@ export default function MemberList({ guild }: { guild: Guild }) {
   if (online.length) groups.push({ name: "Online", list: online });
   const off = ms.filter((m) => status(m) === "offline");
   if (off.length) groups.push({ name: "Offline", list: off });
-  const color = (m: any) => guild.roles.filter((r) => m.role_ids?.includes(r.id) && r.color !== "#99aab5").sort((a, b) => b.position - a.position)[0]?.color;
+  const sorted = (m: any) => guild.roles.filter((r) => m.role_ids?.includes(r.id)).sort((a, b) => b.position - a.position);
+  const topRole = (m: any) => sorted(m).find((r) => r.color !== "#99aab5");
+  const iconRole = (m: any) => sorted(m).find((r: any) => r.icon) as any;
   return (
     <aside className="w-60 bg-bg-1 overflow-y-auto shrink-0 px-2 pb-4">
       {groups.map((g) => (
@@ -25,15 +28,18 @@ export default function MemberList({ guild }: { guild: Guild }) {
           <div className="text-xs font-semibold uppercase text-fg-muted px-2 pt-6 pb-1">{g.name} — {g.list.length}</div>
           {g.list.map((m) => (
             <div key={m.id} onClick={() => openModal("profile", { userId: m.id, guildId: guild.id })}
-              className={`flex items-center gap-3 px-2 py-1.5 rounded hover:bg-bg-hover cursor-pointer ${status(m) === "offline" ? "opacity-40" : ""}`}>
+              className={`flex items-center gap-3 px-2 py-1.5 rounded hover:bg-bg-hover cursor-pointer ${status(m) === "offline" ? "opacity-40" : ""}`}
+              style={m.nameplate ? { background: nameplateBg(m.nameplate) } : undefined}>
               <Avatar user={{ ...m, avatar_url: m.guild_avatar_url ?? m.avatar_url }} size={32} status={status(m)} />
               <div className="min-w-0">
-                <div className="truncate font-medium flex items-center gap-1" style={{ color: color(m) }}>
-                  {m.nick ?? m.display_name}
+                <div className="truncate font-medium flex items-center gap-1 text-fg">
+                  <DisplayName user={m} role={topRole(m)} nick={m.nick} className="truncate" />
+                  {iconRole(m) && <RoleIcon icon={iconRole(m).icon} size={14} />}
+                  <GuildTag tag={m.guild_tag} />
                   {m.is_bot && <span className={`text-[10px] px-1 rounded text-white ${m.id === "claude" ? "bg-claude" : "bg-brand"}`}>{m.id === "claude" ? "KI" : "BOT"}</span>}
                   {m.id === guild.owner_id && <span title="Server-Besitzer">👑</span>}
                 </div>
-                {m.custom_status && <div className="text-xs text-fg-muted truncate">{m.custom_status}</div>}
+                {(m.custom_status || m.status_emoji) && <div className="text-xs text-fg-muted truncate">{m.status_emoji && <span className="mr-1">{m.status_emoji}</span>}{m.custom_status}</div>}
               </div>
             </div>
           ))}

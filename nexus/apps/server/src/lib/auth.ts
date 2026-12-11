@@ -38,4 +38,9 @@ export async function requireUser(req: FastifyRequest): Promise<string> {
   return uid;
 }
 
-export const PUBLIC_USER_FIELDS = sql`id, username, display_name, avatar_url, banner_url, accent_color, profile_theme, avatar_decoration, bio, custom_status, is_bot, created_at`;
+export const PUBLIC_USER_FIELDS = sql`id, username, display_name, avatar_url, banner_url, accent_color, profile_theme, avatar_decoration, bio, custom_status, is_bot, created_at,
+  name_style, profile_effect, nameplate, pronouns, status_emoji,
+  (SELECT json_build_object('guildId', tg.id, 'tag', tg.tag, 'badge', tg.tag_badge, 'name', tg.name) FROM guilds tg WHERE tg.id = tag_guild_id AND tg.tag IS NOT NULL) AS guild_tag`;
+/** Kurzform für Nachrichten-Autoren. */
+export const AUTHOR_FIELDS = sql`id, username, display_name, avatar_url, accent_color, avatar_decoration, is_bot, name_style, nameplate,
+  (SELECT json_build_object('guildId', tg.id, 'tag', tg.tag, 'badge', tg.tag_badge, 'name', tg.name) FROM guilds tg WHERE tg.id = tag_guild_id AND tg.tag IS NOT NULL) AS guild_tag`;

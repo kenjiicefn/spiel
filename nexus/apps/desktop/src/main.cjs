@@ -145,6 +145,13 @@ ipcMain.handle("config:set-server", async (_e, url) => {
 });
 ipcMain.on("ptt:set-key", (_e, code) => { pttCode = code || null; pttDown = false; });
 ipcMain.on("badge", (_e, n) => { if (process.platform !== "win32") app.setBadgeCount(n); win?.setOverlayIcon?.(null, ""); tray?.setToolTip(n ? `Nexus – ${n} ungelesen` : "Nexus"); });
+ipcMain.on("app-icon", (_e, dataUrl) => {
+  if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/png;base64,") || dataUrl.length > 2_000_000) return;
+  const img = nativeImage.createFromDataURL(dataUrl);
+  if (img.isEmpty()) return;
+  win?.setIcon(img);
+  tray?.setImage(img.resize({ width: 18, height: 18 }));
+});
 ipcMain.on("flash", () => { if (win && !win.isFocused()) win.flashFrame(true); });
 ipcMain.on("notify", (_e, { title, body }) => { if (Notification.isSupported()) { const n = new Notification({ title, body, icon: ICON }); n.on("click", () => { win.show(); win.focus(); }); n.show(); } });
 

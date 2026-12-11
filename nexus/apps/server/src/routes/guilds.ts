@@ -90,9 +90,14 @@ export default async function guildRoutes(app: FastifyInstance) {
       name: z.string().min(1).max(100).optional(), iconUrl: z.string().nullable().optional(),
       bannerUrl: z.string().nullable().optional(), description: z.string().max(500).optional(),
       vanity: z.string().regex(/^[a-z0-9-]{2,32}$/).nullable().optional(), claudeEnabled: z.boolean().optional(),
+      splashUrl: z.string().max(500).nullable().optional(),
+      tag: z.string().regex(/^[A-Za-z0-9]{2,4}$/, "Tag: 2–4 Buchstaben/Ziffern").nullable().optional(),
+      tagBadge: z.string().max(16).nullable().optional(),
+      audioBitrate: z.number().int().min(8000).max(512000).optional(),
     }).parse(req.body);
     const upd = Object.fromEntries(Object.entries({
       name: b.name, icon_url: b.iconUrl, banner_url: b.bannerUrl, description: b.description, vanity: b.vanity, claude_enabled: b.claudeEnabled,
+      splash_url: b.splashUrl, tag: b.tag?.toUpperCase() ?? b.tag, tag_badge: b.tagBadge, audio_bitrate: b.audioBitrate,
     }).filter(([, v]) => v !== undefined));
     if (Object.keys(upd).length) await sql`UPDATE guilds SET ${sql(upd)} WHERE id = ${gid}`;
     await audit(gid, uid, "guild.update", gid, upd);
@@ -115,7 +120,7 @@ export default async function guildRoutes(app: FastifyInstance) {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
     await guildPerms(uid, gid);
-    const ms = await sql`SELECT m.nick, m.timeout_until, m.joined_at, m.guild_avatar_url, ${PUBLIC_USER_FIELDS},
+    const ms = await sql`SELECT m.nick, m.timeout_until, m.joined_at, m.guild_avatar_url, m.guild_banner_url, m.guild_bio, ${PUBLIC_USER_FIELDS},
         coalesce((SELECT array_agg(role_id) FROM member_roles mr WHERE mr.guild_id = m.guild_id AND mr.user_id = m.user_id), '{}') AS role_ids
       FROM members m JOIN users u ON u.id = m.user_id WHERE m.guild_id = ${gid}`;
     return Promise.all(ms.map(async (m) => ({ ...m, status: m.is_bot ? "online" : await presenceOf(m.id) })));
@@ -126,12 +131,14 @@ export default async function guildRoutes(app: FastifyInstance) {
     const { gid, uid } = req.params as any;
     const b = z.object({
       nick: z.string().max(32).nullable().optional(), roleIds: z.array(z.string()).optional(),
-      timeoutMinutes: z.number().min(0).max(40320).optional(), guildAvatarUrl: z.string().nullable().optional(),
+      timeoutMinutes: z.number().min(0).max(40320).optional(), guildAvatarUrl: z.string().max(500).nullable().optional(),
+      guildBannerUrl: z.string().max(500).nullable().optional(), guildBio: z.string().max(190).nullable().optional(),
     }).parse(req.body);
     const perms = await guildPerms(me, gid);
-    if (b.nick !== undefined || b.guildAvatarUrl !== undefined) {
+    const prof = Object.fromEntries(Object.entries({ nick: b.nick, guild_avatar_url: b.guildAvatarUrl, guild_banner_url: b.guildBannerUrl, guild_bio: b.guildBio }).filter(([, v]) => v !== undefined));
+    if (Object.keys(prof).length) {
       if (me !== uid && !has(perms, P.MANAGE_GUILD)) throw forbid();
-      await sql`UPDATE members SET nick = ${b.nick ?? null}, guild_avatar_url = ${b.guildAvatarUrl ?? null} WHERE guild_id = ${gid} AND user_id = ${uid}`;
+      await sql`UPDATE members SET ${sql(prof)} WHERE guild_id = ${gid} AND user_id = ${uid}`;
     }
     if (b.roleIds) {
       if (!has(perms, P.MANAGE_ROLES)) throw forbid();
@@ -182,8 +189,11 @@ export default async function guildRoutes(app: FastifyInstance) {
   });
   app.get("/api/invites/:code", async (req) => {
     const { code } = req.params as any;
-    const [inv] = await sql`SELECT i.code, g.id AS guild_id, g.name, g.icon_url, (SELECT count(*)::int FROM members WHERE guild_id = g.id) AS members
-      FROM invites i JOIN guilds g ON g.id = i.guild_id WHERE (i.code = ${code} OR g.vanity = ${code})`;
+    const [inv] = await sql`SELECT ${code} AS code, g.id AS guild_id, g.name, g.icon_url, g.banner_url, g.splash_url, g.description, g.tag, g.tag_badge,
+        (SELECT count(*)::int FROM members WHERE guild_id = g.id) AS members
+      FROM guilds g WHERE g.vanity = ${code}
+         OR g.id = (SELECT guild_id FROM invites WHERE code = ${code} AND (expires_at IS NULL OR expires_at > now()) AND (max_uses IS NULL OR uses < max_uses))
+      LIMIT 1`;
     if (!inv) throw notFound("Einladung ungültig");
     return inv;
   });
@@ -215,6 +225,8 @@ export default async function guildRoutes(app: FastifyInstance) {
   const roleBody = z.object({
     name: z.string().min(1).max(100).optional(), color: z.string().max(20).optional(),
     permissions: z.number().int().min(0).optional(), position: z.number().int().optional(), hoist: z.boolean().optional(),
+    color2: z.string().max(20).nullable().optional(), style: z.enum(["solid", "gradient", "holographic"]).optional(),
+    icon: z.string().max(500).nullable().optional(),
   });
   app.post("/api/guilds/:gid/roles", async (req) => {
     const uid = await requireUser(req);

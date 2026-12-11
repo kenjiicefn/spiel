@@ -22,6 +22,9 @@ export default async function voiceRoutes(app: FastifyInstance) {
       room: cid, roomJoin: true, canSubscribe: true, canPublishData: true,
       canPublish: has(perms, P.SPEAK) && stageSpeaker,
     });
-    return { token: await at.toJwt(), url: config.livekit.url, canStream: has(perms, P.STREAM) };
+    // Audio-Bitrate: Kanal-Einstellung vor Server-Einstellung (Boost-Vorteil, bis 384 kbps)
+    const [g] = channel.guild_id ? await sql`SELECT audio_bitrate FROM guilds WHERE id = ${channel.guild_id}` : [];
+    const audioBitrate = Number(channel.data?.bitrate) || g?.audio_bitrate || 128000;
+    return { token: await at.toJwt(), url: config.livekit.url, canStream: has(perms, P.STREAM), audioBitrate };
   });
 }

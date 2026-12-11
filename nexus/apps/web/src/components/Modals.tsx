@@ -4,6 +4,7 @@ import { useStore } from "../store";
 import { api, fmtTime, fmtBytes, BASE } from "../api";
 import { Modal, Btn, Input, Textarea, Toggle, Avatar, toast } from "./ui";
 import { toggleScreen } from "../voice";
+import { DisplayName, GuildTag, ProfileEffect, RoleIcon } from "../premium";
 import { uploadFile } from "../upload";
 import UserSettings from "./UserSettings";
 import GuildSettings from "./GuildSettings";
@@ -24,7 +25,7 @@ export default function Modals() {
     case "invite": return <Invite guild={p.guild} />;
     case "createChannel": return <CreateChannel guild={p.guild} parentId={p.parentId} />;
     case "channelSettings": return <ChannelSettings channel={p.channel} guild={p.guild} />;
-    case "guildSettings": return <GuildSettings guild={p.guild} />;
+    case "guildSettings": return <GuildSettings guild={p.guild} tab={p.tab} />;
     case "guildProfile": return <GuildProfile guild={p.guild} />;
     case "leaveGuild": return <LeaveGuild guild={p.guild} />;
     case "userSettings": return <UserSettings />;
@@ -81,7 +82,19 @@ function JoinInvite({ code: initial }: { code?: string }) {
   return (
     <Modal title="Einem Server beitreten" footer={<Btn onClick={join} disabled={!parsed}>Beitreten</Btn>}>
       <Input label="Einladungslink oder Code" value={code} onChange={(e: any) => setCode(e.target.value)} placeholder="https://…/invite/abc123" autoFocus />
-      {info && <div className="flex items-center gap-3 bg-bg-0 rounded p-3"><Avatar user={{ display_name: info.name, avatar_url: info.icon_url }} size={48} /><div><div className="font-semibold">{info.name}</div><div className="text-xs text-fg-muted">{info.members} Mitglieder</div></div></div>}
+      {info && (
+        <div className="rounded-lg overflow-hidden bg-bg-0" style={info.splash_url ? { background: `linear-gradient(#0008, #000c), url(${info.splash_url}) center/cover` } : undefined}>
+          {info.banner_url && !info.splash_url && <div className="h-20" style={{ background: `url(${info.banner_url}) center/cover` }} />}
+          <div className={`flex items-center gap-3 p-3 ${info.splash_url ? "py-8" : ""}`}>
+            <Avatar user={{ display_name: info.name, avatar_url: info.icon_url }} size={48} />
+            <div className="min-w-0">
+              <div className="font-semibold text-fg-strong flex items-center gap-1">{info.name}{info.tag && <GuildTag tag={{ tag: info.tag, badge: info.tag_badge }} />}</div>
+              <div className="text-xs text-fg-muted">{info.members} Mitglieder</div>
+              {info.description && <div className="text-xs mt-1 line-clamp-2">{info.description}</div>}
+            </div>
+          </div>
+        </div>
+      )}
       {err && <div className="text-danger text-sm mt-2">{err}</div>}
     </Modal>
   );
@@ -151,16 +164,25 @@ function GuildProfile({ guild }: { guild: any }) {
   const { me, members } = useStore();
   const m = (members[guild.id] ?? []).find((x: any) => x.id === me.id);
   const [nick, setNick] = useState(m?.nick ?? "");
+  const [bio, setBio] = useState(m?.guild_bio ?? "");
   const [av, setAv] = useState<File | null>(null);
+  const [banner, setBanner] = useState<File | null>(null);
   const save = async () => {
-    const guildAvatarUrl = av ? await uploadAsset(av) : m?.guild_avatar_url ?? null;
-    await api(`/guilds/${guild.id}/members/${me.id}`, { method: "PATCH", body: { nick: nick || null, guildAvatarUrl } }); close();
+    const body: any = { nick: nick || null, guildBio: bio || null };
+    if (av) body.guildAvatarUrl = await uploadAsset(av);
+    if (banner) body.guildBannerUrl = await uploadAsset(banner);
+    await api(`/guilds/${guild.id}/members/${me.id}`, { method: "PATCH", body }); await useStore.getState().loadMembers?.(guild.id); close(); toast("Server-Profil gespeichert");
   };
+  const reset = async () => { await api(`/guilds/${guild.id}/members/${me.id}`, { method: "PATCH", body: { nick: null, guildAvatarUrl: null, guildBannerUrl: null, guildBio: null } }); close(); toast("Server-Profil zurückgesetzt"); };
   return (
-    <Modal title="Server-Profil" footer={<Btn onClick={save}>Speichern</Btn>}>
-      <p className="text-sm text-fg-muted mb-3">Eigener Spitzname und Avatar nur auf diesem Server.</p>
-      <Input label="Spitzname" value={nick} onChange={(e: any) => setNick(e.target.value)} placeholder={me.display_name} />
-      <label className="block text-sm cursor-pointer"><span className="text-xs font-bold uppercase text-fg-muted">Server-Avatar</span><input type="file" accept="image/*" className="block mt-1" onChange={(e) => setAv(e.target.files?.[0] ?? null)} /></label>
+    <Modal title="Server-Profil" footer={<><Btn kind="ghost" onClick={reset}>Zurücksetzen</Btn><Btn onClick={save}>Speichern</Btn></>}>
+      <p className="text-sm text-fg-muted mb-3">Spitzname, Avatar, Banner und „Über mich“ nur auf <b>{guild.name}</b>.</p>
+      <Input label="Spitzname" value={nick} onChange={(e: any) => setNick(e.target.value)} placeholder={me.display_name} maxLength={32} />
+      <Textarea label="Über mich (nur hier)" rows={3} maxLength={190} value={bio} onChange={(e: any) => setBio(e.target.value)} placeholder={me.bio} />
+      <div className="grid grid-cols-2 gap-3">
+        <label className="block text-sm cursor-pointer"><span className="text-xs font-bold uppercase text-fg-muted">Server-Avatar (GIF möglich)</span><input type="file" accept="image/*" className="block mt-1 text-xs" onChange={(e) => setAv(e.target.files?.[0] ?? null)} /></label>
+        <label className="block text-sm cursor-pointer"><span className="text-xs font-bold uppercase text-fg-muted">Server-Banner</span><input type="file" accept="image/*" className="block mt-1 text-xs" onChange={(e) => setBanner(e.target.files?.[0] ?? null)} /></label>
+      </div>
     </Modal>
   );
 }
@@ -186,23 +208,47 @@ function Profile({ userId }: { userId: string }) {
   if (!u) return null;
   const member = (members[guildId ?? ""] ?? []).find((m: any) => m.id === userId);
   const guild = useStore.getState().guilds.find((g) => g.id === guildId);
-  const roles = guild?.roles.filter((r) => member?.role_ids?.includes(r.id)) ?? [];
+  const roles = (guild?.roles.filter((r) => member?.role_ids?.includes(r.id) && !r.is_everyone) ?? []).sort((a, b) => b.position - a.position);
+  const topRole = roles.find((r) => r.color !== "#99aab5");
   const theme = u.profile_theme ?? {};
+  const banner = member?.guild_banner_url ?? u.banner_url;
+  const bio = member?.guild_bio || u.bio;
   const dm = async () => { const r = await api("/dms", { body: { userIds: [userId] } }); await loadDms(); close(); select(null, r.id); };
+  const badges: [string, string][] = [];
+  if (!u.is_bot) badges.push(["💎", `Nexus Premium seit ${new Date(u.created_at).toLocaleDateString("de-DE", { month: "short", year: "numeric" })}`]);
+  if (guild && guild.owner_id === userId) badges.push(["👑", "Server-Besitzer"]);
+  if (u.is_bot) badges.push(["🤖", "KI-Mitarbeiter"]);
+  if (Date.now() - new Date(u.created_at).getTime() > 365 * 864e5) badges.push(["🎂", "Seit über einem Jahr dabei"]);
+  if (u.guild_tag) badges.push([u.guild_tag.badge ?? "🏷️", `Trägt den Tag von ${u.guild_tag.name}`]);
   return (
     <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center" onMouseDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="w-[440px] rounded-xl overflow-hidden shadow-2xl" style={{ background: theme.primary ? `linear-gradient(${theme.primary}, ${theme.secondary ?? theme.primary})` : "var(--bg-1)", padding: theme.primary ? 4 : 0 }}>
+      <div className="relative w-[440px] rounded-xl overflow-hidden shadow-2xl" style={{ background: theme.primary ? `linear-gradient(${theme.primary}, ${theme.secondary ?? theme.primary})` : "var(--bg-1)", padding: theme.primary ? 4 : 0 }}>
+        <ProfileEffect effect={u.profile_effect} />
         <div className="rounded-lg overflow-hidden" style={{ background: "var(--bg-1)" }}>
-          <div className="h-28" style={{ background: u.banner_url ? `url(${u.banner_url}) center/cover` : u.accent_color }} />
-          <div className="px-4 -mt-10"><div className="inline-block rounded-full border-[6px]" style={{ borderColor: "var(--bg-1)" }}><Avatar user={u} size={80} status={u.is_bot ? "online" : u.status} /></div></div>
+          <div className="h-28" style={{ background: banner ? `url(${banner}) center/cover` : u.accent_color }} />
+          <div className="px-4 -mt-10 flex items-end justify-between">
+            <div className="inline-block rounded-full border-[6px]" style={{ borderColor: "var(--bg-1)" }}><Avatar user={{ ...u, avatar_url: member?.guild_avatar_url ?? u.avatar_url }} size={80} status={u.is_bot ? "online" : u.status} /></div>
+            <div className="flex gap-1 bg-bg-0/60 rounded-lg px-1.5 py-1 mb-1">{badges.map(([i, t]) => <span key={t} title={t} className="text-base cursor-default">{i}</span>)}</div>
+          </div>
           <div className="p-4 pt-2">
-            <div className="text-xl font-bold text-fg-strong flex items-center gap-2">{member?.nick ?? u.display_name}{u.is_bot && <span className="text-xs bg-claude text-white rounded px-1">KI</span>}<span title="Premium für alle" className="text-sm">💎</span></div>
-            <div className="text-fg-muted text-sm">{u.username}</div>
-            {u.custom_status && <div className="text-sm mt-1">{u.custom_status}</div>}
+            <div className="text-xl font-bold text-fg-strong flex items-center gap-2 flex-wrap">
+              <DisplayName user={u} role={topRole} nick={member?.nick} />
+              <GuildTag tag={u.guild_tag} />
+              {u.is_bot && <span className="text-xs bg-claude text-white rounded px-1">KI</span>}
+            </div>
+            <div className="text-fg-muted text-sm">{u.username}{u.pronouns && <> · {u.pronouns}</>}</div>
+            {(u.custom_status || u.status_emoji) && <div className="text-sm mt-1">{u.status_emoji && <span className="mr-1">{u.status_emoji}</span>}{u.custom_status}</div>}
             <div className="bg-bg-0/50 rounded-lg p-3 mt-3 text-sm space-y-3">
-              {u.bio && <div><div className="text-xs font-bold uppercase mb-1">Über mich</div><div className="whitespace-pre-wrap">{u.bio}</div></div>}
-              <div><div className="text-xs font-bold uppercase mb-1">Mitglied seit</div>{new Date(u.created_at).toLocaleDateString("de-DE")}</div>
-              {roles.length > 0 && <div><div className="text-xs font-bold uppercase mb-1">Rollen</div><div className="flex flex-wrap gap-1">{roles.map((r) => <span key={r.id} className="text-xs bg-bg-1 rounded px-2 py-0.5 flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full" style={{ background: r.color }} />{r.name}</span>)}</div></div>}
+              {bio && <div><div className="text-xs font-bold uppercase mb-1">Über mich</div><div className="whitespace-pre-wrap">{bio}</div></div>}
+              <div className="flex gap-6">
+                <div><div className="text-xs font-bold uppercase mb-1">Nexus-Mitglied seit</div>{new Date(u.created_at).toLocaleDateString("de-DE")}</div>
+                {member?.joined_at && <div><div className="text-xs font-bold uppercase mb-1">Auf dem Server seit</div>{new Date(member.joined_at).toLocaleDateString("de-DE")}</div>}
+              </div>
+              {roles.length > 0 && <div><div className="text-xs font-bold uppercase mb-1">Rollen</div><div className="flex flex-wrap gap-1">{roles.map((r) => (
+                <span key={r.id} className="text-xs bg-bg-1 rounded px-2 py-0.5 flex items-center gap-1">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: r.style === "holographic" ? "linear-gradient(90deg,#a9c9ff,#ffbbec,#c2ffd8)" : r.style === "gradient" && r.color2 ? `linear-gradient(90deg,${r.color},${r.color2})` : r.color }} />
+                  <RoleIcon icon={r.icon} size={12} />{r.name}
+                </span>))}</div></div>}
             </div>
             {userId !== me.id ? <div className="flex gap-2 mt-3"><Btn className="flex-1" onClick={dm}>Nachricht senden</Btn>
               {!u.is_bot && <Btn kind="secondary" onClick={() => api("/relationships", { body: { userId } }).then(() => toast("Anfrage gesendet"))}>Freund hinzufügen</Btn>}</div>

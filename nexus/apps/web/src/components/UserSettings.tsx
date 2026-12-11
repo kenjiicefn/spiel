@@ -1,80 +1,208 @@
-import { useEffect, useState } from "react";
-import { X, Copy, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { X, Copy, Trash2, Play, Flame, MessageSquare, Mic, Smile, FileUp, Bot, Database } from "lucide-react";
 import { useStore, STATUS_LABEL, STATUS_COLOR } from "../store";
 import { api, fmtTime } from "../api";
 import { Btn, Input, Textarea, Toggle, Avatar, toast } from "./ui";
 import { uploadAsset } from "./Modals";
-import { useVoice } from "../voice";
+import { useVoice, setVideoBg, type VideoBg } from "../voice";
 import { logout } from "../App";
+import {
+  NAME_FONTS, NAME_EFFECTS, DECORATIONS, PROFILE_EFFECTS, NAMEPLATES, NOTIFY_SOUNDS, APP_ICONS, PREMIUM_PERKS,
+  DisplayName, GuildTag, ProfileEffect, decoProps, nameplateBg, playNotifySound, appIconSvg, applyAppIcon, applyCustomTheme,
+  type NameStyle, type CustomTheme,
+} from "../premium";
+import { StatTile, ChartCard, LineChart, ColumnChart, BarList, RangePicker, dayLabel, fmtNum, fmtMinutes } from "./Charts";
 
 const THEMES = [["dark", "Dunkel", "#313338"], ["midnight", "Mitternacht", "#000"], ["light", "Hell", "#fff"], ["aurora", "Aurora ✦", "linear-gradient(135deg,#0f2b3d,#1d1145,#0b3b37)"], ["sunset", "Sonnenuntergang ✦", "linear-gradient(135deg,#3b1530,#5a2235,#6b3a1e)"], ["ocean", "Ozean ✦", "linear-gradient(160deg,#052540,#08385e,#0c4f6e)"], ["forest", "Wald ✦", "linear-gradient(160deg,#142a17,#1f3d22,#2c3d16)"]];
-const DECOS = [null, "#f0b232", "#5865f2", "#eb459e", "#23a55a", "#00c2ff", "#d97757"];
+const Label = ({ children }: { children: any }) => <div className="text-xs font-bold uppercase text-fg-muted mb-1.5 mt-4">{children}</div>;
+const savePrefs = async (prefs: Record<string, any>) => { await api("/me", { method: "PATCH", body: { prefs } }); await useStore.getState().loadMe(); };
 
 export default function UserSettings() {
   const [tab, setTab] = useState("profile");
-  const tabs: [string, string][] = [["profile", "Mein Profil"], ["account", "Mein Account"], ["appearance", "Darstellung"], ["voice", "Sprache & Video"], ["premium", "Premium"], ["api", "API & Claude-Zugang"]];
+  const groups: [string, [string, string][]][] = [
+    ["Benutzereinstellungen", [["profile", "Mein Profil"], ["account", "Mein Account"], ["stats", "Meine Statistiken"], ["api", "API & Claude-Zugang"]]],
+    ["App-Einstellungen", [["appearance", "Darstellung"], ["notify", "Benachrichtigungen"], ["voice", "Sprache & Video"]]],
+    ["Premium", [["premium", "💎 Premium-Vorteile"]]],
+  ];
   return (
     <div className="fixed inset-0 z-50 flex settings-bg">
-      <nav className="w-[260px] bg-bg-1 flex flex-col items-end py-14 pr-2 shrink-0">
+      <nav className="w-[260px] bg-bg-1 flex flex-col items-end py-14 pr-2 shrink-0 overflow-y-auto">
         <div className="w-48">
-          <div className="text-xs font-bold uppercase text-fg-muted px-2 mb-1">Benutzereinstellungen</div>
-          {tabs.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`w-full text-left px-2 py-1.5 rounded mb-0.5 ${tab === k ? "bg-bg-active text-fg-strong" : "text-fg-muted hover:bg-bg-hover"}`}>{l}</button>)}
+          {groups.map(([g, tabs]) => (
+            <div key={g} className="mb-3">
+              <div className="text-xs font-bold uppercase text-fg-muted px-2 mb-1">{g}</div>
+              {tabs.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`w-full text-left px-2 py-1.5 rounded mb-0.5 ${tab === k ? "bg-bg-active text-fg-strong" : "text-fg-muted hover:bg-bg-hover"}`}>{l}</button>)}
+            </div>
+          ))}
           <div className="h-px bg-bg-active my-2" />
           <button onClick={logout} className="w-full text-left px-2 py-1.5 rounded text-danger hover:bg-bg-hover">Abmelden</button>
         </div>
       </nav>
-      <div className="flex-1 overflow-y-auto py-14 px-10 max-w-3xl">
+      <div className={`flex-1 overflow-y-auto py-14 pl-10 pr-24 ${tab === "stats" ? "max-w-5xl" : "max-w-3xl"}`}>
         {tab === "profile" && <ProfileTab />}
         {tab === "account" && <AccountTab />}
+        {tab === "stats" && <StatsTab />}
         {tab === "appearance" && <AppearanceTab />}
+        {tab === "notify" && <NotifyTab />}
         {tab === "voice" && <VoiceTab />}
         {tab === "premium" && <PremiumTab />}
         {tab === "api" && <ApiTab />}
       </div>
-      <button onClick={() => useStore.getState().openModal("")} className="absolute top-14 right-10 w-9 h-9 rounded-full border-2 border-fg-muted text-fg-muted flex items-center justify-center hover:text-fg"><X /></button>
+      <button onClick={() => useStore.getState().openModal("")} aria-label="Schließen" className="absolute top-14 right-10 w-9 h-9 rounded-full border-2 border-fg-muted text-fg-muted flex items-center justify-center hover:text-fg"><X /></button>
     </div>
   );
 }
 
+// ---------------- Profil ----------------
 function ProfileTab() {
-  const { me, loadMe } = useStore();
-  const [f, setF] = useState({ displayName: me.display_name, bio: me.bio ?? "", accentColor: me.accent_color ?? "#5865f2", customStatus: me.custom_status ?? "", avatarDecoration: me.avatar_decoration, primary: me.profile_theme?.primary ?? "", secondary: me.profile_theme?.secondary ?? "" });
+  const { me, loadMe, guilds } = useStore();
+  const [f, setF] = useState({
+    displayName: me.display_name, bio: me.bio ?? "", accentColor: me.accent_color ?? "#5865f2", customStatus: me.custom_status ?? "",
+    avatarDecoration: me.avatar_decoration as string | null, primary: me.profile_theme?.primary ?? "", secondary: me.profile_theme?.secondary ?? "",
+    pronouns: me.pronouns ?? "", statusEmoji: me.status_emoji ?? "", profileEffect: me.profile_effect as string | null, nameplate: me.nameplate as string | null,
+    nameStyle: (me.name_style ?? {}) as NameStyle, tagGuildId: me.tag_guild_id as string | null, entranceSoundId: me.entrance_sound_id as string | null,
+  });
   const [avatar, setAvatar] = useState<File | null>(null);
   const [banner, setBanner] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+  const avatarUrl = useMemo(() => (avatar ? URL.createObjectURL(avatar) : null), [avatar]);
+  const bannerUrl = useMemo(() => (banner ? URL.createObjectURL(banner) : null), [banner]);
+  const ns = f.nameStyle;
+  const setNs = (p: Partial<NameStyle>) => setF({ ...f, nameStyle: { ...ns, ...p } });
+  const taggable = guilds.filter((g) => g.tag);
+  const sounds = guilds.flatMap((g) => (g.sounds ?? []).filter((s: any) => s.guild_id === g.id).map((s: any) => ({ ...s, guildName: g.name })));
   const save = async () => {
-    const body: any = { displayName: f.displayName, bio: f.bio, accentColor: f.accentColor, customStatus: f.customStatus, avatarDecoration: f.avatarDecoration, profileTheme: f.primary ? { primary: f.primary, secondary: f.secondary || f.primary } : {} };
-    if (avatar) body.avatarUrl = await uploadAsset(avatar);
-    if (banner) body.bannerUrl = await uploadAsset(banner);
-    await api("/me", { method: "PATCH", body }); await loadMe(); toast("Gespeichert");
+    setBusy(true);
+    try {
+      const body: any = {
+        displayName: f.displayName, bio: f.bio, accentColor: f.accentColor, customStatus: f.customStatus, avatarDecoration: f.avatarDecoration,
+        profileTheme: f.primary ? { primary: f.primary, secondary: f.secondary || f.primary } : {},
+        pronouns: f.pronouns, statusEmoji: f.statusEmoji, profileEffect: f.profileEffect, nameplate: f.nameplate,
+        nameStyle: ns.font || ns.effect || ns.colors?.length ? { font: ns.font ?? "default", effect: ns.effect ?? "solid", colors: ns.colors?.length ? ns.colors : ns.effect && ns.effect !== "solid" ? [c1, c2] : [] } : null,
+        tagGuildId: f.tagGuildId, entranceSoundId: f.entranceSoundId,
+      };
+      if (avatar) body.avatarUrl = await uploadAsset(avatar);
+      if (banner) body.bannerUrl = await uploadAsset(banner);
+      await api("/me", { method: "PATCH", body }); await loadMe(); toast("Gespeichert");
+    } catch (e: any) { toast(e.message); } finally { setBusy(false); }
   };
-  const preview = { ...me, display_name: f.displayName, accent_color: f.accentColor, avatar_decoration: f.avatarDecoration, avatar_url: avatar ? URL.createObjectURL(avatar) : me.avatar_url };
+  const tagGuild = taggable.find((g) => g.id === f.tagGuildId);
+  const preview = {
+    ...me, display_name: f.displayName, accent_color: f.accentColor, avatar_decoration: f.avatarDecoration, avatar_url: avatarUrl ?? me.avatar_url,
+    name_style: ns.font || ns.effect ? ns : null, nameplate: f.nameplate, guild_tag: tagGuild ? { tag: tagGuild.tag, badge: tagGuild.tag_badge, name: tagGuild.name } : null,
+  };
+  const c1 = ns.colors?.[0] ?? "#00c2ff", c2 = ns.colors?.[1] ?? "#eb459e";
   return (
     <div className="flex gap-8">
-      <div className="flex-1">
-        <h2 className="text-xl font-bold text-fg-strong mb-4">Profil</h2>
-        <Input label="Anzeigename" value={f.displayName} onChange={(e: any) => setF({ ...f, displayName: e.target.value })} />
-        <Input label="Eigener Status" value={f.customStatus} onChange={(e: any) => setF({ ...f, customStatus: e.target.value })} placeholder="Arbeite an Projekt X 🚀" />
-        <Textarea label="Über mich" rows={4} maxLength={190} value={f.bio} onChange={(e: any) => setF({ ...f, bio: e.target.value })} />
-        <div className="grid grid-cols-2 gap-4 mb-3">
-          <label className="block"><div className="text-xs font-bold uppercase text-fg-muted mb-1">Avatar (GIF = animiert)</div><input type="file" accept="image/*" onChange={(e) => setAvatar(e.target.files?.[0] ?? null)} className="text-sm" /></label>
-          <label className="block"><div className="text-xs font-bold uppercase text-fg-muted mb-1">Profilbanner</div><input type="file" accept="image/*" onChange={(e) => setBanner(e.target.files?.[0] ?? null)} className="text-sm" /></label>
+      <div className="flex-1 min-w-0">
+        <h2 className="text-xl font-bold text-fg-strong mb-2">Profil</h2>
+        <div className="grid grid-cols-2 gap-x-4">
+          <Input label="Anzeigename" value={f.displayName} onChange={(e: any) => setF({ ...f, displayName: e.target.value })} />
+          <Input label="Pronomen" value={f.pronouns} maxLength={40} onChange={(e: any) => setF({ ...f, pronouns: e.target.value })} placeholder="sie/ihr, er/ihm …" />
         </div>
-        <div className="flex gap-4 mb-3">
-          <label><div className="text-xs font-bold uppercase text-fg-muted mb-1">Bannerfarbe</div><input type="color" value={f.accentColor} onChange={(e) => setF({ ...f, accentColor: e.target.value })} /></label>
-          <label><div className="text-xs font-bold uppercase text-fg-muted mb-1">Profil-Theme primär</div><input type="color" value={f.primary || "#5865f2"} onChange={(e) => setF({ ...f, primary: e.target.value })} /></label>
-          <label><div className="text-xs font-bold uppercase text-fg-muted mb-1">sekundär</div><input type="color" value={f.secondary || "#eb459e"} onChange={(e) => setF({ ...f, secondary: e.target.value })} /></label>
+        <div className="flex gap-2">
+          <div className="w-20"><Input label="Emoji" value={f.statusEmoji} maxLength={8} onChange={(e: any) => setF({ ...f, statusEmoji: e.target.value })} placeholder="🚀" /></div>
+          <div className="flex-1"><Input label="Eigener Status" value={f.customStatus} onChange={(e: any) => setF({ ...f, customStatus: e.target.value })} placeholder="Arbeite an Projekt X" /></div>
         </div>
-        <div className="text-xs font-bold uppercase text-fg-muted mb-1">Avatar-Deko</div>
-        <div className="flex gap-2 mb-4">{DECOS.map((d) => <button key={String(d)} onClick={() => setF({ ...f, avatarDecoration: d })} className={`w-10 h-10 rounded-full border-2 ${f.avatarDecoration === d ? "border-fg-strong" : "border-transparent"}`} style={{ background: d ?? "var(--bg-0)" }}>{!d && "–"}</button>)}</div>
-        <Btn onClick={save}>Änderungen speichern</Btn>
+        <Textarea label="Über mich" rows={3} maxLength={190} value={f.bio} onChange={(e: any) => setF({ ...f, bio: e.target.value })} />
+
+        <Label>Anzeigenamen-Stil</Label>
+        <div className="bg-bg-1 rounded-lg p-3">
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {Object.entries(NAME_FONTS).map(([k, v]) => (
+              <button key={k} onClick={() => setNs({ font: k })} className={`px-2.5 py-1 rounded text-sm ${(ns.font ?? "default") === k ? "bg-brand text-white" : "bg-bg-0 hover:bg-bg-hover"}`} style={{ fontFamily: v.css }}>{v.label}</button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {Object.entries(NAME_EFFECTS).map(([k, l]) => (
+              <button key={k} onClick={() => setNs({ effect: k })} className={`px-2.5 py-1 rounded text-sm ${(ns.effect ?? "solid") === k ? "bg-brand text-white" : "bg-bg-0 hover:bg-bg-hover"}`}>{l}</button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3 text-sm">
+            <label className="flex items-center gap-1.5">Farbe 1 <input type="color" value={c1} onChange={(e) => setNs({ colors: [e.target.value, c2] })} /></label>
+            {ns.effect && ns.effect !== "solid" && <label className="flex items-center gap-1.5">Farbe 2 <input type="color" value={c2} onChange={(e) => setNs({ colors: [c1, e.target.value] })} /></label>}
+            <button className="text-fg-muted hover:text-fg ml-auto text-xs" onClick={() => setF({ ...f, nameStyle: {} })}>Zurücksetzen</button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <label className="block"><Label>Avatar (GIF = animiert)</Label><input type="file" accept="image/*" onChange={(e) => setAvatar(e.target.files?.[0] ?? null)} className="text-sm w-full" /></label>
+          <label className="block"><Label>Profilbanner (GIF = animiert)</Label><input type="file" accept="image/*" onChange={(e) => setBanner(e.target.files?.[0] ?? null)} className="text-sm w-full" /></label>
+        </div>
+        <div className="flex gap-4">
+          <label><Label>Bannerfarbe</Label><input type="color" value={f.accentColor} onChange={(e) => setF({ ...f, accentColor: e.target.value })} /></label>
+          <label><Label>Profil-Theme primär</Label><input type="color" value={f.primary || "#5865f2"} onChange={(e) => setF({ ...f, primary: e.target.value })} /></label>
+          <label><Label>sekundär</Label><input type="color" value={f.secondary || "#eb459e"} onChange={(e) => setF({ ...f, secondary: e.target.value })} /></label>
+          {f.primary && <button className="text-xs text-fg-muted hover:text-fg self-end mb-1" onClick={() => setF({ ...f, primary: "", secondary: "" })}>Theme entfernen</button>}
+        </div>
+
+        <Label>Avatar-Deko</Label>
+        <div className="flex flex-wrap gap-2">
+          {DECORATIONS.map((d) => {
+            const p = decoProps(d.id);
+            return (
+              <button key={String(d.id)} title={d.label} onClick={() => setF({ ...f, avatarDecoration: d.id })} className={`p-1 rounded-lg border-2 ${f.avatarDecoration === d.id ? "border-brand" : "border-transparent hover:border-bg-active"}`}>
+                <span className={`block w-10 h-10 rounded-full ${p.className}`} style={{ ...p.style, background: d.id ? undefined : "var(--bg-0)" }}><span className="flex w-full h-full items-center justify-center text-xs text-fg-muted">{!d.id && "–"}</span></span>
+              </button>
+            );
+          })}
+        </div>
+
+        <Label>Profileffekt</Label>
+        <div className="flex flex-wrap gap-2">
+          {PROFILE_EFFECTS.map((e) => (
+            <button key={String(e.id)} onClick={() => setF({ ...f, profileEffect: e.id })} className={`px-3 py-1.5 rounded text-sm ${f.profileEffect === e.id ? "bg-brand text-white" : "bg-bg-1 hover:bg-bg-hover"}`}>{e.glyphs[0] ?? "–"} {e.label}</button>
+          ))}
+        </div>
+
+        <Label>Namensschild (Mitgliederliste)</Label>
+        <div className="grid grid-cols-3 gap-2">
+          {NAMEPLATES.map((n) => (
+            <button key={String(n.id)} onClick={() => setF({ ...f, nameplate: n.id })} className={`h-10 rounded text-xs font-semibold text-white border-2 ${f.nameplate === n.id ? "border-brand" : "border-transparent"}`} style={{ background: n.bg ?? "var(--bg-1)" }}>{n.label}</button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <label className="block"><Label>Server-Tag</Label>
+            <select value={f.tagGuildId ?? ""} onChange={(e) => setF({ ...f, tagGuildId: e.target.value || null })} className="w-full bg-bg-0 rounded px-3 py-2">
+              <option value="">Kein Tag</option>
+              {taggable.map((g) => <option key={g.id} value={g.id}>{g.tag_badge ?? ""} {g.tag} · {g.name}</option>)}
+            </select>
+            {!taggable.length && <p className="text-xs text-fg-muted mt-1">Noch kein Server hat einen Tag. Admins legen ihn in den Server-Einstellungen fest.</p>}
+          </label>
+          <label className="block"><Label>Eintrittssound im Sprachkanal</Label>
+            <div className="flex gap-1">
+              <select value={f.entranceSoundId ?? ""} onChange={(e) => setF({ ...f, entranceSoundId: e.target.value || null })} className="flex-1 min-w-0 bg-bg-0 rounded px-3 py-2">
+                <option value="">Kein Sound</option>
+                {sounds.map((s) => <option key={s.id} value={s.id}>{s.emoji} {s.name} · {s.guildName}</option>)}
+              </select>
+              {f.entranceSoundId && <button aria-label="Anhören" className="px-2 rounded bg-bg-1 hover:bg-bg-hover" onClick={() => { const s = sounds.find((x) => x.id === f.entranceSoundId); if (s) { const a = new Audio(s.url); a.volume = 0.6; a.play(); } }}><Play size={14} /></button>}
+            </div>
+          </label>
+        </div>
+        <div className="mt-6 flex gap-2"><Btn onClick={save} disabled={busy}>{busy ? "Speichert …" : "Änderungen speichern"}</Btn></div>
       </div>
-      <div className="w-72">
-        <div className="text-xs font-bold uppercase text-fg-muted mb-2">Vorschau</div>
-        <div className="rounded-lg overflow-hidden" style={{ background: f.primary ? `linear-gradient(${f.primary}, ${f.secondary || f.primary})` : "var(--bg-1)", padding: f.primary ? 3 : 0 }}>
-          <div className="rounded-lg overflow-hidden bg-bg-1" style={{ background: "var(--bg-1)" }}>
-            <div className="h-16" style={{ background: banner ? `url(${URL.createObjectURL(banner)}) center/cover` : me.banner_url ? `url(${me.banner_url}) center/cover` : f.accentColor }} />
-            <div className="px-3 -mt-8"><Avatar user={preview} size={64} status={me.status} /></div>
-            <div className="p-3"><div className="font-bold text-fg-strong">{f.displayName}</div><div className="text-xs text-fg-muted">{me.username}</div><div className="text-sm mt-2 whitespace-pre-wrap">{f.bio}</div></div>
+
+      <div className="w-72 shrink-0">
+        <div className="text-xs font-bold uppercase text-fg-muted mb-2 mt-1">Vorschau</div>
+        <div className="sticky top-0">
+          <div className="rounded-lg overflow-hidden" style={{ background: f.primary ? `linear-gradient(${f.primary}, ${f.secondary || f.primary})` : "var(--bg-1)", padding: f.primary ? 3 : 0 }}>
+            <div className="relative rounded-lg overflow-hidden" style={{ background: "var(--bg-1)" }}>
+              <ProfileEffect effect={f.profileEffect} />
+              <div className="h-20" style={{ background: bannerUrl ? `url(${bannerUrl}) center/cover` : me.banner_url ? `url(${me.banner_url}) center/cover` : f.accentColor }} />
+              <div className="px-3 -mt-9"><Avatar user={preview} size={72} status={me.status} /></div>
+              <div className="p-3">
+                <div className="text-lg font-bold"><DisplayName user={preview} /><GuildTag tag={preview.guild_tag} /></div>
+                <div className="text-xs text-fg-muted">{me.username}{f.pronouns && ` · ${f.pronouns}`}</div>
+                {(f.customStatus || f.statusEmoji) && <div className="text-sm mt-2">{f.statusEmoji} {f.customStatus}</div>}
+                <div className="text-sm mt-2 whitespace-pre-wrap">{f.bio}</div>
+              </div>
+            </div>
+          </div>
+          <div className="text-xs font-bold uppercase text-fg-muted mt-4 mb-2">In der Mitgliederliste</div>
+          <div className="flex items-center gap-2 rounded px-2 py-1.5" style={{ background: nameplateBg(f.nameplate) ?? "var(--bg-1)" }}>
+            <Avatar user={preview} size={32} status={me.status} />
+            <span className="truncate font-medium"><DisplayName user={preview} /><GuildTag tag={preview.guild_tag} /></span>
           </div>
         </div>
       </div>
@@ -82,6 +210,7 @@ function ProfileTab() {
   );
 }
 
+// ---------------- Account ----------------
 function AccountTab() {
   const { me, loadMe } = useStore();
   const [pw, setPw] = useState({ old: "", new: "" });
@@ -92,7 +221,7 @@ function AccountTab() {
       <h2 className="text-xl font-bold text-fg-strong mb-4">Mein Account</h2>
       <div className="bg-bg-1 rounded-lg p-4 mb-6">
         <div className="text-xs font-bold uppercase text-fg-muted mb-2">Online-Status</div>
-        <div className="flex gap-2">{(["online", "idle", "dnd", "invisible"] as const).map((s) => (
+        <div className="flex gap-2 flex-wrap">{(["online", "idle", "dnd", "invisible"] as const).map((s) => (
           <button key={s} onClick={async () => { await api("/me", { method: "PATCH", body: { status: s } }); loadMe(); }} className={`px-3 py-1.5 rounded flex items-center gap-2 ${me.status === s ? "bg-bg-active" : "bg-bg-0"}`}>
             <span className="w-3 h-3 rounded-full" style={{ background: STATUS_COLOR[s] }} />{STATUS_LABEL[s]}</button>))}</div>
       </div>
@@ -116,13 +245,84 @@ function AccountTab() {
   );
 }
 
+// ---------------- Meine Statistiken ----------------
+function StatsTab() {
+  const [days, setDays] = useState(30);
+  const [d, setD] = useState<any>(null);
+  const [err, setErr] = useState("");
+  useEffect(() => {
+    setD(null); setErr("");
+    api(`/me/stats?days=${days}&tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)}`).then(setD).catch((e) => setErr(e.message));
+  }, [days]);
+  const hours = useMemo(() => { const h = Array.from({ length: 24 }, (_, i) => ({ hour: i, n: 0 })); for (const x of d?.hours ?? []) h[x.hour].n = x.n; return h; }, [d]);
+  const peak = hours.reduce((a, b) => (b.n > a.n ? b : a), { hour: 0, n: 0 });
+  const s = d?.summary;
+  return (
+    <div className="viz-root">
+      <div className="flex items-center gap-3 mb-4 flex-wrap">
+        <h2 className="text-xl font-bold text-fg-strong flex-1">Meine Statistiken</h2>
+        <RangePicker value={days} onChange={setDays} />
+      </div>
+      {err && <div className="text-danger text-sm">{err}</div>}
+      {!d && !err && <div className="text-fg-muted text-sm">Lade …</div>}
+      {s && (
+        <>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+            <StatTile icon={<Flame size={14} />} label="Aktiv-Serie" value={`${s.streak} ${s.streak === 1 ? "Tag" : "Tage"}`} sub={`${s.activeDays} aktive Tage im Zeitraum`} />
+            <StatTile icon={<MessageSquare size={14} />} label="Nachrichten" value={fmtNum(s.messages)} sub={`Ø ${s.avgLength} Zeichen · ${fmtNum(s.allTimeMessages)} insgesamt`} />
+            <StatTile icon={<Mic size={14} />} label="Zeit im Sprachkanal" value={fmtMinutes(s.voiceMinutes)} sub={`${s.voiceSessions} Calls · ${s.streams} Streams`} />
+            <StatTile icon={<Smile size={14} />} label="Reaktionen" value={fmtNum(s.reactionsReceived)} sub={`erhalten · ${fmtNum(s.reactionsGiven)} vergeben`} />
+            <StatTile icon={<FileUp size={14} />} label="Hochgeladen" value={fmtBytes(s.fileBytes)} sub={`${s.files} Dateien`} />
+            <StatTile icon={<Bot size={14} />} label="Claude-Aufträge" value={fmtNum(s.claudeRuns)} sub={`${fmtNum(s.claudeToolCalls)} Werkzeug-Aufrufe`} />
+            <StatTile icon={<Database size={14} />} label="Datenbank-Änderungen" value={fmtNum(s.dbEdits)} />
+            <StatTile label="Aktivste Uhrzeit" value={peak.n ? `${peak.hour}–${peak.hour + 1} Uhr` : "–"} sub={peak.n ? `${fmtNum(peak.n)} Nachrichten` : undefined} />
+          </div>
+          <div className="grid lg:grid-cols-2 gap-3">
+            <ChartCard title="Nachrichten pro Tag" className="lg:col-span-2" table={{ head: ["Tag", "Nachrichten", "Sprachminuten"], rows: d.daily.map((x: any) => [dayLabel(x.day), x.messages, Math.round(x.voice)]) }}>
+              <LineChart data={d.daily} xKey="day" xFormat={dayLabel} series={[{ key: "messages", label: "Nachrichten", color: "var(--series-1)" }]} />
+            </ChartCard>
+            <ChartCard title="Minuten im Sprachkanal pro Tag" table={{ head: ["Tag", "Minuten"], rows: d.daily.map((x: any) => [dayLabel(x.day), Math.round(x.voice)]) }}>
+              <ColumnChart data={d.daily} xKey="day" xFormat={dayLabel} series={[{ key: "voice", label: "Minuten", color: "var(--series-3)", format: (n) => fmtMinutes(n) }]} />
+            </ChartCard>
+            <ChartCard title="Wann du schreibst" subtitle="Nachrichten nach Uhrzeit" table={{ head: ["Uhrzeit", "Nachrichten"], rows: hours.map((h) => [`${h.hour} Uhr`, h.n]) }}>
+              <ColumnChart data={hours} xKey="hour" xFormat={(h) => `${h}`} series={[{ key: "n", label: "Nachrichten", color: "var(--series-1)" }]} />
+            </ChartCard>
+            <ChartCard title="Deine Top-Kanäle">
+              <BarList items={d.topChannels.map((c: any) => ({ key: c.id, label: <span>#{c.name} <span className="text-fg-muted text-xs">{c.guild_name}</span></span>, value: c.messages }))} />
+            </ChartCard>
+            <ChartCard title="Deine Lieblings-Reaktionen">
+              <BarList items={d.topEmojis.map((e: any) => ({ key: e.emoji, label: <span className="text-lg">{e.emoji.startsWith("<") || e.emoji.length > 8 ? "⭐" : e.emoji}</span>, value: e.n }))} color="var(--series-2)" />
+            </ChartCard>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+const fmtBytes = (b: number) => { const u = ["B", "KB", "MB", "GB", "TB"]; let i = 0; while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; } return `${fmtNum(Math.round(b * 10) / 10)} ${u[i]}`; };
+
+// ---------------- Darstellung ----------------
 function AppearanceTab() {
   const { me, loadMe } = useStore();
-  const set = async (t: string) => { document.documentElement.dataset.theme = t; await api("/me", { method: "PATCH", body: { appTheme: t } }); loadMe(); };
+  const prefs = me.prefs ?? {};
+  const [ct, setCt] = useState<CustomTheme>(prefs.customTheme ?? { a: "#6a3df0", b: "#00a3c4", accent: "#ff5ca8", angle: 135 });
+  const set = async (t: string) => {
+    document.documentElement.dataset.theme = t;
+    applyCustomTheme(t === "custom" ? ct : null);
+    await api("/me", { method: "PATCH", body: { appTheme: t } }); loadMe();
+  };
+  const updateCustom = (p: Partial<CustomTheme>) => {
+    const next = { ...ct, ...p }; setCt(next);
+    if (document.documentElement.dataset.theme === "custom") applyCustomTheme(next);
+  };
+  const saveCustom = async () => { document.documentElement.dataset.theme = "custom"; applyCustomTheme(ct); await api("/me", { method: "PATCH", body: { appTheme: "custom", prefs: { customTheme: ct } } }); await loadMe(); toast("Eigenes Theme gespeichert"); };
+  const appIcon = prefs.appIcon ?? "default";
+  const [compact, setCompact] = useState(!!prefs.compact);
+  const [fontScale, setFontScale] = useState<number>(prefs.fontScale ?? 100);
   return (
     <div>
-      <h2 className="text-xl font-bold text-fg-strong mb-4">Darstellung</h2>
-      <div className="text-xs font-bold uppercase text-fg-muted mb-2">Theme (✦ = Premium-Farbverläufe, für alle frei)</div>
+      <h2 className="text-xl font-bold text-fg-strong mb-2">Darstellung</h2>
+      <Label>Theme (✦ = Farbverlauf)</Label>
       <div className="flex flex-wrap gap-3">
         {THEMES.map(([k, l, bg]) => (
           <button key={k} onClick={() => set(k)} className="flex flex-col items-center gap-1">
@@ -130,15 +330,80 @@ function AppearanceTab() {
             <span className="text-xs">{l}</span>
           </button>
         ))}
+        <button onClick={() => set("custom")} className="flex flex-col items-center gap-1">
+          <span className={`w-16 h-16 rounded-full border-4 ${me.app_theme === "custom" ? "border-brand" : "border-bg-active"}`} style={{ background: `linear-gradient(${ct.angle ?? 135}deg, ${ct.a}, ${ct.b})` }} />
+          <span className="text-xs">Eigenes ✦</span>
+        </button>
       </div>
+
+      <Label>Eigenes Theme gestalten</Label>
+      <div className="bg-bg-1 rounded-lg p-4 flex flex-wrap gap-5 items-end">
+        <label className="text-sm">Farbe 1<br /><input type="color" value={ct.a} onChange={(e) => updateCustom({ a: e.target.value })} /></label>
+        <label className="text-sm">Farbe 2<br /><input type="color" value={ct.b} onChange={(e) => updateCustom({ b: e.target.value })} /></label>
+        <label className="text-sm">Akzent<br /><input type="color" value={ct.accent} onChange={(e) => updateCustom({ accent: e.target.value })} /></label>
+        <label className="text-sm flex-1 min-w-40">Winkel {ct.angle ?? 135}°<br /><input type="range" min={0} max={360} value={ct.angle ?? 135} onChange={(e) => updateCustom({ angle: +e.target.value })} className="w-full" /></label>
+        <Btn onClick={saveCustom}>Anwenden & speichern</Btn>
+      </div>
+
+      <Label>App-Icon</Label>
+      <div className="flex flex-wrap gap-3">
+        {APP_ICONS.map((i) => (
+          <button key={i.id} title={i.label} onClick={async () => { applyAppIcon(i.id); await savePrefs({ appIcon: i.id }); }} className="flex flex-col items-center gap-1">
+            <img alt="" src={`data:image/svg+xml;utf8,${encodeURIComponent(appIconSvg(i.id))}`} className={`w-14 h-14 rounded-2xl border-4 ${appIcon === i.id ? "border-brand" : "border-transparent"}`} />
+            <span className="text-xs">{i.label}</span>
+          </button>
+        ))}
+      </div>
+      <p className="text-xs text-fg-muted mt-2">Ändert das Tab-Symbol im Browser und das Fenster- bzw. Taskleisten-Icon der Desktop-App.</p>
+
+      <Label>Chat-Darstellung</Label>
+      <Toggle checked={compact} onChange={async (x) => { setCompact(x); document.documentElement.dataset.compact = x ? "1" : ""; await savePrefs({ compact: x }); }} label="Kompakter Modus (weniger Abstand zwischen Nachrichten)" />
+      <div className="mt-3 text-sm">Schriftgröße: {fontScale} %</div>
+      <input type="range" min={85} max={125} step={5} value={fontScale} onChange={(e) => { setFontScale(+e.target.value); document.documentElement.style.fontSize = `${+e.target.value}%`; }} onPointerUp={() => savePrefs({ fontScale })} onKeyUp={() => savePrefs({ fontScale })} className="w-64" />
     </div>
   );
 }
 
+// ---------------- Benachrichtigungen ----------------
+function NotifyTab() {
+  const { me } = useStore();
+  const prefs = me.prefs ?? {};
+  const [sound, setSound] = useState<string>(prefs.notifySound ?? "default");
+  const [vol, setVol] = useState<number>(prefs.notifyVolume ?? 50);
+  const [perm, setPerm] = useState(typeof Notification !== "undefined" ? Notification.permission : "denied");
+  const [custom, setCustom] = useState<File | null>(null);
+  const pick = async (id: string) => { setSound(id); playNotifySound(id, vol / 200); await savePrefs({ notifySound: id }); };
+  return (
+    <div>
+      <h2 className="text-xl font-bold text-fg-strong mb-2">Benachrichtigungen</h2>
+      <div className="bg-bg-1 rounded-lg p-4 flex items-center gap-3">
+        <div className="flex-1 text-sm">Desktop-Benachrichtigungen: <b>{perm === "granted" ? "erlaubt" : perm === "denied" ? "blockiert (in den Browser-Einstellungen freigeben)" : "noch nicht erlaubt"}</b></div>
+        {perm === "default" && <Btn onClick={async () => setPerm(await Notification.requestPermission())}>Erlauben</Btn>}
+      </div>
+      <Label>Benachrichtigungston</Label>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {Object.entries(NOTIFY_SOUNDS).map(([k, v]) => (
+          <button key={k} onClick={() => pick(k)} className={`flex items-center gap-2 px-3 py-2 rounded text-sm ${sound === k ? "bg-brand text-white" : "bg-bg-1 hover:bg-bg-hover"}`}><Play size={12} />{v.label}</button>
+        ))}
+        {sound.startsWith("url:") && <button onClick={() => pick(sound)} className="flex items-center gap-2 px-3 py-2 rounded text-sm bg-brand text-white"><Play size={12} />Eigener Ton</button>}
+      </div>
+      <div className="flex items-center gap-2 mt-3">
+        <input type="file" accept="audio/*" onChange={(e) => setCustom(e.target.files?.[0] ?? null)} className="text-sm" />
+        {custom && <Btn onClick={async () => { if (custom.size > 1024 * 1024) return toast("Max. 1 MB"); const url = await uploadAsset(custom); await pick("url:" + url); setCustom(null); toast("Eigener Ton gespeichert"); }}>Als Ton verwenden</Btn>}
+      </div>
+      <Label>Lautstärke {vol} %</Label>
+      <input type="range" min={0} max={100} value={vol} onChange={(e) => setVol(+e.target.value)} onPointerUp={() => { playNotifySound(sound, vol / 200); savePrefs({ notifyVolume: vol }); }} className="w-64" />
+      <p className="text-xs text-fg-muted mt-4">Töne erklingen bei Erwähnungen und Direktnachrichten. Im Status „Bitte nicht stören" bleibt Nexus stumm.</p>
+    </div>
+  );
+}
+
+// ---------------- Sprache & Video ----------------
 function VoiceTab() {
   const v = useVoice();
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [recording, setRecording] = useState(false);
+  const [bgFile, setBgFile] = useState<File | null>(null);
   useEffect(() => { navigator.mediaDevices?.enumerateDevices().then(setDevices).catch(() => {}); }, []);
   useEffect(() => {
     if (!recording) return;
@@ -146,37 +411,58 @@ function VoiceTab() {
     window.addEventListener("keydown", h, { once: true });
     return () => window.removeEventListener("keydown", h);
   }, [recording]);
+  const bg = v.videoBg;
+  const setBg = (b: VideoBg) => setVideoBg(b).catch((e) => toast(e.message ?? "Hintergrund nicht verfügbar"));
   return (
     <div>
-      <h2 className="text-xl font-bold text-fg-strong mb-4">Sprache & Video</h2>
-      <div className="text-xs font-bold uppercase text-fg-muted mb-1">Eingabegeräte</div>
-      <ul className="text-sm mb-4 list-disc pl-5">{devices.filter((d) => d.kind === "audioinput").map((d) => <li key={d.deviceId}>{d.label || "Mikrofon"}</li>)}</ul>
+      <h2 className="text-xl font-bold text-fg-strong mb-2">Sprache & Video</h2>
+      <Label>Eingabegeräte</Label>
+      <ul className="text-sm mb-2 list-disc pl-5">{devices.filter((d) => d.kind === "audioinput").map((d) => <li key={d.deviceId}>{d.label || "Mikrofon"}</li>)}</ul>
       <Toggle checked={v.noiseSuppression} onChange={(x) => { localStorage.setItem("nexus.ns", x ? "1" : "0"); useVoice.setState({ noiseSuppression: x }); }} label="Rauschunterdrückung" />
-      <div className="mt-4">
-        <div className="text-xs font-bold uppercase text-fg-muted mb-1">Eingabemodus</div>
-        <div className="flex gap-2 items-center">
-          <Btn kind={v.pttKey ? "secondary" : "primary"} onClick={() => { localStorage.removeItem("nexus.ptt"); useVoice.setState({ pttKey: null }); }}>Sprachaktivierung</Btn>
-          <Btn kind={v.pttKey ? "primary" : "secondary"} onClick={() => setRecording(true)}>{recording ? "Taste drücken …" : v.pttKey ? `Push-to-Talk: ${v.pttKey}` : "Push-to-Talk"}</Btn>
-        </div>
-        <p className="text-xs text-fg-muted mt-2">In der Desktop-App funktioniert Push-to-Talk auch, wenn Nexus nicht im Vordergrund ist.</p>
+      <Label>Eingabemodus</Label>
+      <div className="flex gap-2 items-center">
+        <Btn kind={v.pttKey ? "secondary" : "primary"} onClick={() => { localStorage.removeItem("nexus.ptt"); useVoice.setState({ pttKey: null }); }}>Sprachaktivierung</Btn>
+        <Btn kind={v.pttKey ? "primary" : "secondary"} onClick={() => setRecording(true)}>{recording ? "Taste drücken …" : v.pttKey ? `Push-to-Talk: ${v.pttKey}` : "Push-to-Talk"}</Btn>
       </div>
+      <p className="text-xs text-fg-muted mt-2">In der Desktop-App funktioniert Push-to-Talk auch, wenn Nexus nicht im Vordergrund ist.</p>
+
+      <Label>Video-Hintergrund</Label>
+      <div className="flex flex-wrap gap-2">
+        <button onClick={() => setBg({ mode: "none" })} className={`w-28 h-16 rounded border-2 text-sm bg-bg-1 ${bg.mode === "none" ? "border-brand" : "border-transparent"}`}>Keiner</button>
+        <button onClick={() => setBg({ mode: "blur", blur: 10 })} className={`w-28 h-16 rounded border-2 text-sm ${bg.mode === "blur" ? "border-brand" : "border-transparent"}`} style={{ background: "linear-gradient(135deg,#556,#99a)", filter: "saturate(.7)" }}>Weichzeichnen</button>
+        {bg.mode === "image" && bg.image && <button onClick={() => setBg(bg)} className="w-28 h-16 rounded border-2 border-brand" style={{ background: `url(${bg.image}) center/cover` }} />}
+        <label className="w-28 h-16 rounded border-2 border-dashed border-bg-active text-xs flex items-center justify-center text-center cursor-pointer hover:bg-bg-hover">
+          Eigenes Bild…<input type="file" accept="image/*" className="hidden" onChange={(e) => setBgFile(e.target.files?.[0] ?? null)} />
+        </label>
+      </div>
+      {bgFile && <div className="mt-2"><Btn onClick={async () => { const url = await uploadAsset(bgFile); setBgFile(null); setBg({ mode: "image", image: url }); }}>„{bgFile.name}" als Hintergrund</Btn></div>}
+      <p className="text-xs text-fg-muted mt-2">Läuft lokal auf deinem Gerät (Personen-Erkennung im Browser) und wird beim Einschalten der Kamera angewendet.</p>
+      {v.audioBitrate > 0 && <p className="text-xs text-fg-muted mt-4">Audioqualität im aktuellen Kanal: {Math.round(v.audioBitrate / 1000)} kbps</p>}
     </div>
   );
 }
 
+// ---------------- Premium ----------------
 function PremiumTab() {
-  const perks = ["Uploads bis 50 GB pro Datei (fortsetzbar)", "Nachrichten bis 4.000 Zeichen", "Bildschirm teilen in 4K / 60 FPS", "Animierte Avatare, Profilbanner, Profil-Themes und Avatar-Deko", "Server-Profile (Spitzname + Avatar pro Server)", "Eigene & animierte Emojis und Sticker auf allen Servern", "Super-Reaktionen", "Eigene Soundboard-Sounds", "Farbverlauf-App-Themes", "Server-Boost-Vorteile immer aktiv: Banner, Vanity-URL, hohe Audioqualität", "Unbegrenzte Server und Pins"];
+  const { me } = useStore();
   return (
     <div>
-      <div className="rounded-xl p-6 mb-4 text-white" style={{ background: "linear-gradient(135deg,#7c5cff,#00c2ff)" }}>
-        <div className="text-2xl font-extrabold">💎 Premium – für alle aktiv</div>
-        <div className="opacity-90">Nexus ist euer eigener Server. Alle Premium-Funktionen sind dauerhaft freigeschaltet.</div>
+      <div className="relative overflow-hidden rounded-xl p-6 mb-5 text-white" style={{ background: "linear-gradient(135deg,#7c5cff,#d946ef 55%,#00c2ff)" }}>
+        <ProfileEffect effect="stars" />
+        <div className="relative text-2xl font-extrabold">💎 Nexus Premium – für alle aktiv</div>
+        <div className="relative opacity-90">Nexus ist euer eigener Server. Jede Premium-Funktion ist dauerhaft freigeschaltet, ohne Abo.</div>
+        {me.created_at && <div className="relative text-sm mt-2 opacity-90">Premium seit {new Date(me.created_at).toLocaleDateString("de-DE")}</div>}
       </div>
-      <ul className="space-y-2">{perks.map((p) => <li key={p} className="flex gap-2"><span className="text-ok">✓</span>{p}</li>)}</ul>
+      <div className="grid sm:grid-cols-2 gap-2">
+        {PREMIUM_PERKS.map(([icon, text]) => (
+          <div key={text} className="flex gap-3 items-start bg-bg-1 rounded-lg p-3 text-sm"><span className="text-lg leading-5">{icon}</span><span>{text}</span></div>
+        ))}
+      </div>
     </div>
   );
 }
 
+// ---------------- API ----------------
 function ApiTab() {
   const [tokens, setTokens] = useState<any[]>([]);
   const [name, setName] = useState("Claude Code");

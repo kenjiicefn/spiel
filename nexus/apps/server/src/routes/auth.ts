@@ -55,7 +55,7 @@ export default async function authRoutes(app: FastifyInstance) {
 
   app.get("/api/me", async (req) => {
     const uid = await requireUser(req);
-    const [u] = await sql`SELECT ${PUBLIC_USER_FIELDS}, status, app_theme, (totp_secret IS NOT NULL) AS totp_enabled FROM users WHERE id = ${uid}`;
+    const [u] = await sql`SELECT ${PUBLIC_USER_FIELDS}, status, app_theme, prefs, tag_guild_id, entrance_sound_id, (totp_secret IS NOT NULL) AS totp_enabled FROM users WHERE id = ${uid}`;
     return { ...u, premium: true, limits: { maxUploadBytes: config.maxUploadBytes, maxMessageLength: config.maxMessageLength } };
   });
 
@@ -72,6 +72,14 @@ export default async function authRoutes(app: FastifyInstance) {
       status: z.enum(["online", "idle", "dnd", "invisible"]).optional(),
       customStatus: z.string().max(128).optional(),
       appTheme: z.string().max(40).optional(),
+      nameStyle: z.object({ font: z.enum(["default", "serif", "mono", "rounded", "display", "hand", "pixel", "gothic"]).optional(), effect: z.enum(["solid", "gradient", "neon", "toon", "pop", "glitch"]).optional(), colors: z.array(z.string().regex(/^#[0-9a-f]{6}$/i)).max(2).optional() }).nullable().optional(),
+      profileEffect: z.string().max(40).nullable().optional(),
+      nameplate: z.string().max(40).nullable().optional(),
+      pronouns: z.string().max(40).optional(),
+      statusEmoji: z.string().max(200).nullable().optional(),
+      tagGuildId: z.string().max(40).nullable().optional(),
+      entranceSoundId: z.string().max(40).nullable().optional(),
+      prefs: z.record(z.string(), z.any()).optional(),
       password: z.object({ old: z.string(), new: z.string().min(8) }).optional(),
     }).parse(req.body);
     if (b.password) {
@@ -83,7 +91,21 @@ export default async function authRoutes(app: FastifyInstance) {
       display_name: b.displayName, avatar_url: b.avatarUrl, banner_url: b.bannerUrl, accent_color: b.accentColor,
       profile_theme: b.profileTheme ? sql.json(b.profileTheme) : undefined, avatar_decoration: b.avatarDecoration,
       bio: b.bio, status: b.status, custom_status: b.customStatus, app_theme: b.appTheme,
+      name_style: b.nameStyle === null ? null : b.nameStyle ? sql.json(b.nameStyle) : undefined, profile_effect: b.profileEffect, nameplate: b.nameplate,
+      pronouns: b.pronouns, status_emoji: b.statusEmoji, tag_guild_id: b.tagGuildId, entrance_sound_id: b.entranceSoundId,
     };
+    if (b.tagGuildId) {
+      const [ok] = await sql`SELECT 1 FROM members m JOIN guilds g ON g.id = m.guild_id WHERE m.guild_id = ${b.tagGuildId} AND m.user_id = ${uid} AND g.tag IS NOT NULL`;
+      if (!ok) throw bad("Diesen Server-Tag kannst du nicht tragen");
+    }
+    if (b.entranceSoundId) {
+      const [ok] = await sql`SELECT 1 FROM sounds s JOIN members m ON m.guild_id = s.guild_id AND m.user_id = ${uid} WHERE s.id = ${b.entranceSoundId}`;
+      if (!ok) throw bad("Sound nicht gefunden");
+    }
+    if (b.prefs) {
+      if (JSON.stringify(b.prefs).length > 4000) throw bad("Einstellungen zu groß");
+      await sql`UPDATE users SET prefs = prefs || ${sql.json(b.prefs)} WHERE id = ${uid}`;
+    }
     const upd = Object.fromEntries(Object.entries(map).filter(([, v]) => v !== undefined));
     if (Object.keys(upd).length) await sql`UPDATE users SET ${sql(upd)} WHERE id = ${uid}`;
     if (b.status) broadcastPresence(uid);

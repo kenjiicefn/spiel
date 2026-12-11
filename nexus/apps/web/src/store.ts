@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { applyAppIcon, applyCustomTheme, playNotifySound } from "./premium";
 import { api, getSocket, closeSocket } from "./api";
 import { bindVoiceSocket } from "./voice";
 
@@ -19,7 +20,7 @@ export const PERM_LABELS: Record<keyof typeof P, string> = {
 export const can = (perms: number | undefined, bit: number) => ((perms ?? 0) & bit) === bit;
 
 export type Channel = { id: string; guild_id: string | null; type: string; name: string; topic?: string; parent_id: string | null; position: number; permissions?: number; data: any; recipients?: any[] };
-export type Guild = { id: string; name: string; icon_url: string | null; banner_url: string | null; owner_id: string; permissions: number; channels: Channel[]; roles: any[]; emojis: any[]; sounds: any[]; description?: string; vanity?: string; claude_enabled: boolean };
+export type Guild = { id: string; name: string; icon_url: string | null; banner_url: string | null; owner_id: string; permissions: number; channels: Channel[]; roles: any[]; emojis: any[]; sounds: any[]; description?: string; vanity?: string; claude_enabled: boolean; splash_url?: string | null; tag?: string | null; tag_badge?: string | null; audio_bitrate?: number };
 
 interface State {
   me: any | null;
@@ -59,6 +60,10 @@ export const useStore = create<State>((set, get) => ({
   loadMe: async () => {
     const me = await api("/me");
     document.documentElement.dataset.theme = me.app_theme ?? "dark";
+    applyCustomTheme(me.prefs?.customTheme);
+    applyAppIcon(me.prefs?.appIcon ?? "default");
+    document.documentElement.dataset.compact = me.prefs?.compact ? "1" : "";
+    document.documentElement.style.fontSize = me.prefs?.fontScale ? `${me.prefs.fontScale}%` : "";
     set({ me });
   },
   loadGuilds: async () => {
@@ -165,7 +170,9 @@ function fetch_ack(cid: string) { api(`/channels/${cid}/ack`, { method: "POST", 
 
 function notify(m: any) {
   if (!("Notification" in window)) return;
-  if (Notification.permission === "granted") new Notification(m.author.display_name, { body: m.content.slice(0, 140), icon: m.author.avatar_url ?? "/logo.svg" });
+  const prefs = useStore.getState().me?.prefs ?? {};
+  playNotifySound(prefs.notifySound ?? "default", (prefs.notifyVolume ?? 50) / 200);
+  if (Notification.permission === "granted") new Notification(m.author.display_name, { body: m.content.slice(0, 140), icon: m.author.avatar_url ?? "/logo.svg", silent: true });
   (window as any).nexusDesktop?.flash?.();
 }
 

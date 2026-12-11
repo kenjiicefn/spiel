@@ -8,11 +8,15 @@ interface VoiceStore {
   muted: boolean; deafened: boolean; video: boolean; screen: boolean; noiseSuppression: boolean;
   speaking: Record<string, boolean>; volumes: Record<string, number>; tick: number;
   connecting: boolean; error: string | null; pttKey: string | null; pttActive: boolean;
+  videoBg: VideoBg; audioBitrate: number;
 }
+/** Video-Hintergrund (Premium): aus, weichzeichnen oder eigenes Bild. */
+export type VideoBg = { mode: "none" | "blur" | "image"; blur?: number; image?: string };
 export const useVoice = create<VoiceStore>(() => ({
   room: null, channelId: null, channelName: "", guildId: null, muted: false, deafened: false, video: false, screen: false,
   noiseSuppression: localStorage.getItem("nexus.ns") !== "0", speaking: {}, volumes: JSON.parse(localStorage.getItem("nexus.volumes") ?? "{}"),
   tick: 0, connecting: false, error: null, pttKey: localStorage.getItem("nexus.ptt"), pttActive: false,
+  videoBg: JSON.parse(localStorage.getItem("nexus.videobg") ?? '{"mode":"none"}'), audioBitrate: 0,
 }));
 const set = useVoice.setState;
 const bump = () => set((s) => ({ tick: s.tick + 1 }));
@@ -28,12 +32,18 @@ export async function joinVoice(channelId: string, channelName: string, guildId:
   await leaveVoice();
   set({ connecting: true, error: null, channelId, channelName, guildId });
   try {
-    const { token, url } = await api(`/channels/${channelId}/voice-token`, { method: "POST", body: {} });
+    const { token, url, audioBitrate } = await api(`/channels/${channelId}/voice-token`, { method: "POST", body: {} });
+    const br = Math.min(510_000, Math.max(32_000, Number(audioBitrate) || 64_000));
+    set({ audioBitrate: br });
     const room = new Room({
       adaptiveStream: true, dynacast: true,
       audioCaptureDefaults: { noiseSuppression: useVoice.getState().noiseSuppression, echoCancellation: true, autoGainControl: true },
       videoCaptureDefaults: { resolution: VideoPresets.h1080.resolution },
-      publishDefaults: { videoSimulcastLayers: [VideoPresets.h360, VideoPresets.h720], screenShareEncoding: ScreenSharePresets.h1080fps30.encoding },
+      publishDefaults: {
+        videoSimulcastLayers: [VideoPresets.h360, VideoPresets.h720], screenShareEncoding: ScreenSharePresets.h1080fps30.encoding,
+        // Studio-Audio (Boost-Vorteil): Bitrate aus den Server-Einstellungen, ab 128 kbps ohne Pausen-Kompression
+        audioPreset: { maxBitrate: br }, dtx: br < 128_000, red: true,
+      },
     });
     room
       .on(RoomEvent.TrackSubscribed, (track: RemoteTrack, _pub, p: Participant) => {
@@ -101,7 +111,29 @@ export async function toggleVideo() {
   if (!s.room) return;
   await s.room.localParticipant.setCameraEnabled(!s.video);
   set({ video: !s.video });
+  if (!s.video) applyVideoBg().catch((e) => console.warn("Video-Hintergrund:", e));
   syncState();
+}
+
+let bgProcessor: any = null;
+/** Setzt den Video-Hintergrund und wendet ihn auf eine laufende Kamera an. */
+export async function setVideoBg(bg: VideoBg) {
+  localStorage.setItem("nexus.videobg", JSON.stringify(bg));
+  set({ videoBg: bg });
+  await applyVideoBg();
+}
+async function applyVideoBg() {
+  const s = useVoice.getState();
+  const track = s.room?.localParticipant.getTrackPublication(Track.Source.Camera)?.track as any;
+  if (!track) return;
+  const bg = s.videoBg;
+  if (bg.mode === "none") { if (bgProcessor) { await track.stopProcessor(); bgProcessor = null; } return; }
+  const tp = await import("@livekit/track-processors");
+  if (!tp.supportsBackgroundProcessors()) throw new Error("Dieser Browser unterstützt keine Video-Hintergründe");
+  const opts = bg.mode === "blur" ? { mode: "background-blur" as const, blurRadius: bg.blur ?? 12 } : { mode: "virtual-background" as const, imagePath: bg.image! };
+  if (bgProcessor && track.getProcessor?.() === bgProcessor) { await bgProcessor.switchTo(opts); return; }
+  bgProcessor = tp.BackgroundProcessor({ ...opts, assetPaths: { tasksVisionFileSet: `${location.origin}/mediapipe/wasm`, modelAssetPath: `${location.origin}/mediapipe/selfie_segmenter.tflite` } });
+  await track.setProcessor(bgProcessor);
 }
 
 /** Screen share in up to 4K / 60 fps (premium quality for everyone). */
@@ -144,7 +176,10 @@ function playSfx(kind: string) {
 
 /** Called whenever the realtime socket is (re)created. */
 export function bindVoiceSocket(s: ReturnType<typeof getSocket>) {
-  s.on("soundboard", ({ url }: { url: string }) => { if (!useVoice.getState().deafened) new Audio(url).play().catch(() => {}); });
+  s.on("soundboard", ({ url, entrance }: { url: string; entrance?: boolean }) => {
+    if (useVoice.getState().deafened) return;
+    const a = new Audio(url); if (entrance) a.volume = 0.6; a.play().catch(() => {});
+  });
 }
 
 // push-to-talk: in-browser key handling (desktop app adds a global hotkey)
