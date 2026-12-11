@@ -230,6 +230,10 @@ export const tools: ToolDef[] = [
   },
 ];
 
+// Werkzeuge der Business-Module anhängen (lazy, um Import-Zyklen zu vermeiden: Module importieren tools.ts nur als Typ)
+import { MODULES } from "../modules/index.js";
+for (const m of MODULES) tools.push(...m.tools);
+
 export const toolByName = new Map(tools.map((t) => [t.name, t]));
 
 /** Prüft Pflichtfelder und Typen grob gegen das input_schema, bevor ein Werkzeug läuft. */
