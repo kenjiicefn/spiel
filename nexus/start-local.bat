@@ -12,6 +12,7 @@ where docker >nul 2>nul
 if errorlevel 1 (
   echo  Docker wurde nicht gefunden.
   echo  Bitte Docker Desktop installieren: https://www.docker.com/products/docker-desktop/
+  echo  Vorher in einer Administrator-PowerShell "wsl --install" ausfuehren und neu starten.
   echo  Danach den PC neu starten, Docker Desktop oeffnen und dieses Skript erneut starten.
   echo.
   pause

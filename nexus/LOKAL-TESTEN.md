@@ -4,13 +4,15 @@ So läuft Nexus auf deinem eigenen Rechner unter http://localhost:3000, ohne Dom
 
 ## 1. Docker Desktop installieren (einmalig)
 
-1. https://www.docker.com/products/docker-desktop/ öffnen und **Download for Windows** wählen.
-2. Den Installer ausführen. Fragt er nach **WSL 2**, die Option angehakt lassen.
-3. Den PC neu starten.
-4. **Docker Desktop** öffnen. Beim ersten Start kannst du die Anmeldung überspringen.
+1. **Virtualisierung einschalten:** Startmenü → „PowerShell“ eintippen → Rechtsklick → **Als Administrator ausführen**. Dort ausführen:
+   ```powershell
+   wsl --install
+   ```
+   Das schaltet „Plattform für virtuelle Computer“ und WSL ein. Danach den **PC neu starten**. Fragt nach dem Neustart ein Ubuntu-Fenster nach Benutzername und Passwort: beliebige Werte eingeben oder das Fenster schließen. Nexus braucht Ubuntu nicht.
+2. https://www.docker.com/products/docker-desktop/ öffnen und **Download for Windows** wählen.
+3. Den Installer ausführen. Fragt er, für wen installiert werden soll, **All-users installation** wählen. Die Option **WSL 2** angehakt lassen.
+4. **Docker Desktop** öffnen. Die Anmeldung kannst du überspringen.
 5. Warten, bis unten links **Engine running** steht.
-
-Falls Docker meldet, dass WSL fehlt oder veraltet ist: PowerShell als Administrator öffnen, `wsl --update` ausführen und Docker Desktop neu starten.
 
 ## 2. Code herunterladen
 
@@ -79,6 +81,8 @@ Als Server-Adresse `http://localhost:3000` eingeben. Fertige Installer gibt es s
 
 | Problem | Lösung |
 |---|---|
+| Installer: „Virtual Machine Platform … is not enabled“ | PowerShell als Administrator: `wsl --install`, PC neu starten, Installer erneut starten und „All-users installation“ wählen |
+| Docker: „Virtualisierung deaktiviert“ / „Virtualization support not detected“ | Im BIOS/UEFI Intel VT-x bzw. AMD SVM einschalten. Prüfen im Task-Manager → Leistung → CPU: „Virtualisierung: Aktiviert“ |
 | „Docker wurde nicht gefunden“ | Docker Desktop installieren, PC neu starten |
 | „Docker läuft noch nicht“ | Docker Desktop öffnen und auf „Engine running“ warten |
 | Port 3000, 7880 oder 5432 ist belegt | Das andere Programm beenden, das den Port nutzt |
