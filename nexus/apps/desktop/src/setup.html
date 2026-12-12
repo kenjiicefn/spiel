@@ -22,7 +22,8 @@
   input:focus{border-color:#7c5cff;box-shadow:0 0 0 3px rgba(124,92,255,.25)}
   .btn{width:100%;margin-top:14px;padding:11px;border:0;border-radius:12px;font:600 15px inherit;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,#7c5cff,#5b8cff)}
   .btn:disabled{opacity:.6} .link{background:none;border:0;color:#a6a9b6;font:inherit;font-size:13px;cursor:pointer;margin-top:12px;width:100%}
-  .link:hover{color:#fff} .err{color:#ff8a8f;font-size:13px;min-height:18px;margin-top:10px;text-align:center;white-space:pre-wrap}
+  .link:hover{color:#fff} .err{color:#ff8a8f;font-size:13px;min-height:18px;margin-top:10px;text-align:center;white-space:pre-wrap;max-height:260px;overflow:auto;-webkit-user-select:text;user-select:text}
+  .err:has(br),.err.long{text-align:left;font:12px/1.4 Consolas,monospace;background:rgba(0,0,0,.3);padding:10px;border-radius:10px}
   .spin{width:34px;height:34px;margin:6px auto 16px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#7c5cff;animation:r .8s linear infinite}
   @keyframes r{to{transform:rotate(360deg)}} .hide{display:none}
   .err:empty,.small:empty{display:none}
@@ -63,14 +64,14 @@
   const D = window.nexusDesktop;
   const show = (id) => { for (const x of ["choose", "f", "starting"]) document.getElementById(x).classList.toggle("hide", x !== id); };
   if (q.get("url")) u.value = q.get("url");
-  if (q.get("error")) e.textContent = q.get("error") === "1" ? "Der Server war nicht erreichbar. Prüfe die Adresse oder deine Verbindung." : q.get("error");
+  if (q.get("error")) { e.textContent = q.get("error") === "1" ? "Der Server war nicht erreichbar. Prüfe die Adresse oder deine Verbindung." : q.get("error"); if (e.textContent.includes("\n")) e.classList.add("long"); }
   if (q.get("view") === "remote") show("f");
   if (q.get("view") === "starting") show("starting");
   D.onStatus?.((s) => { stat.textContent = s; });
   local.onclick = async () => {
     e.textContent = ""; show("starting");
     const r = await D.useLocal();
-    if (!r.ok) { show("choose"); e.textContent = r.error; hint.textContent = r.log ? "Protokoll: " + r.log : ""; }
+    if (!r.ok) { show("choose"); e.textContent = r.error; e.classList.toggle("long", r.error.includes("\n")); hint.textContent = r.log ? "Protokoll: " + r.log : ""; }
   };
   remote.onclick = () => { e.textContent = ""; show("f"); u.focus(); };
   back.onclick = () => { e.textContent = ""; show("choose"); };

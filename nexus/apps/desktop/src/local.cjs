@@ -176,12 +176,21 @@ async function startLocal({ userData, resources, onStatus = () => {} }) {
       NEXUS_LOCAL: "1",
     },
   });
-  let serverUp = true;
-  server.on("exit", () => { serverUp = false; });
+  let serverUp = true, exitCode = null;
+  server.on("exit", (code) => { serverUp = false; exitCode = code; });
   rememberPids(base);
-  await waitFor(url + "/api/health", 90_000, () => serverUp);
+  try { await waitFor(url + "/api/health", 90_000, () => serverUp); }
+  catch (e) { throw new Error(serverUp ? e.message : `Der Nexus-Server wurde beendet (Code ${exitCode}).`); }
   log("Nexus lokal bereit unter", url);
   return url;
+}
+
+/** Letzte Zeilen des Protokolls (für die Fehlermeldung in der App). */
+function logTail(userData, n = 12) {
+  try {
+    const lines = fs.readFileSync(path.join(userData, "local", "nexus.log"), "utf8").split(/\r?\n/).filter((l) => l.trim() && !l.includes("[db] ") );
+    return lines.slice(-n).map((l) => l.replace(/^\[[^\]]+\] /, "")).join("\n");
+  } catch { return ""; }
 }
 
 async function stopLocal() {
@@ -190,4 +199,4 @@ async function stopLocal() {
   try { logStream?.end(); } catch {}
 }
 
-module.exports = { startLocal, stopLocal };
+module.exports = { startLocal, stopLocal, logTail };

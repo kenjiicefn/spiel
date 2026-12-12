@@ -45,6 +45,13 @@ jobs:
         working-directory: nexus/apps/desktop
         run: pnpm exec electron-builder --win --publish never
 
+      - name: Lokalen Start testen (Rauchtest unter Windows)
+        working-directory: nexus/apps/desktop
+        shell: bash
+        env:
+          ELECTRON_RUN_AS_NODE: "1"
+        run: ./release/win-unpacked/nexus.exe scripts/smoke-local.cjs release/win-unpacked/resources
+
       - uses: actions/upload-artifact@v4
         with:
           name: Nexus-Windows-Installer

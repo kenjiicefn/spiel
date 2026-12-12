@@ -8,7 +8,7 @@ const CONFIG = () => path.join(app.getPath("userData"), "config.json");
 const readConfig = () => { try { return JSON.parse(fs.readFileSync(CONFIG(), "utf8")); } catch { return {}; } };
 const writeConfig = (c) => fs.writeFileSync(CONFIG(), JSON.stringify({ ...readConfig(), ...c }, null, 2));
 const ICON = path.join(__dirname, "..", "build", "icon.png");
-const { startLocal, stopLocal } = require("./local.cjs");
+const { startLocal, stopLocal, logTail } = require("./local.cjs");
 const RESOURCES = app.isPackaged ? process.resourcesPath : path.join(__dirname, "..");
 let localRunning = false;
 
@@ -151,7 +151,8 @@ async function launchLocal() {
     console.error(e);
     await stopLocal().catch(() => {});
     localRunning = false;
-    const msg = "Nexus konnte lokal nicht starten: " + (e?.message ?? e);
+    const tail = logTail(app.getPath("userData"));
+    const msg = "Nexus konnte lokal nicht starten: " + (e?.message ?? e) + (tail ? "\n\nLetzte Meldungen:\n" + tail : "");
     win.loadFile(path.join(__dirname, "setup.html"), { query: { error: msg } });
     return { ok: false, error: msg, log: path.join(app.getPath("userData"), "local", "nexus.log") };
   }
