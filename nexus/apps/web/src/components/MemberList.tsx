@@ -1,49 +1,83 @@
+import { Crown, Sparkles, Bot } from "lucide-react";
 import { useStore, type Guild } from "../store";
 import { Avatar } from "./ui";
 import { DisplayName, GuildTag, RoleIcon, nameplateBg } from "../premium";
+import { Collapse } from "../design/motion";
+import { useState } from "react";
 
 export default function MemberList({ guild }: { guild: Guild }) {
   const { members, presence, openModal } = useStore();
+  const [closed, setClosed] = useState<Record<string, boolean>>({});
   const ms = members[guild.id] ?? [];
   const status = (m: any) => (m.is_bot ? "online" : presence[m.id] ?? m.status ?? "offline");
   const hoisted = guild.roles.filter((r) => r.hoist && !r.is_everyone).sort((a, b) => b.position - a.position);
   const groups: { name: string; color?: string; list: any[] }[] = [];
   const used = new Set<string>();
+  const byName = (a: any, b: any) => (a.nick ?? a.display_name ?? "").localeCompare(b.nick ?? b.display_name ?? "", "de");
   for (const r of hoisted) {
-    const list = ms.filter((m) => !used.has(m.id) && status(m) !== "offline" && m.role_ids?.includes(r.id));
+    const list = ms.filter((m) => !used.has(m.id) && status(m) !== "offline" && m.role_ids?.includes(r.id)).sort(byName);
     list.forEach((m) => used.add(m.id));
     if (list.length) groups.push({ name: r.name, color: r.color, list });
   }
-  const online = ms.filter((m) => !used.has(m.id) && status(m) !== "offline");
+  const online = ms.filter((m) => !used.has(m.id) && status(m) !== "offline").sort(byName);
   if (online.length) groups.push({ name: "Online", list: online });
-  const off = ms.filter((m) => status(m) === "offline");
+  const off = ms.filter((m) => status(m) === "offline").sort(byName);
   if (off.length) groups.push({ name: "Offline", list: off });
   const sorted = (m: any) => guild.roles.filter((r) => m.role_ids?.includes(r.id)).sort((a, b) => b.position - a.position);
   const topRole = (m: any) => sorted(m).find((r) => r.color !== "#99aab5");
   const iconRole = (m: any) => sorted(m).find((r: any) => r.icon) as any;
+
   return (
-    <aside className="w-60 bg-bg-1 overflow-y-auto shrink-0 px-2 pb-4">
-      {groups.map((g) => (
-        <div key={g.name}>
-          <div className="text-xs font-semibold uppercase text-fg-muted px-2 pt-6 pb-1">{g.name} — {g.list.length}</div>
-          {g.list.map((m) => (
-            <div key={m.id} onClick={() => openModal("profile", { userId: m.id, guildId: guild.id })}
-              className={`flex items-center gap-3 px-2 py-1.5 rounded hover:bg-bg-hover cursor-pointer ${status(m) === "offline" ? "opacity-40" : ""}`}
-              style={m.nameplate ? { background: nameplateBg(m.nameplate) } : undefined}>
-              <Avatar user={{ ...m, avatar_url: m.guild_avatar_url ?? m.avatar_url }} size={32} status={status(m)} />
-              <div className="min-w-0">
-                <div className="truncate font-medium flex items-center gap-1 text-fg">
-                  <DisplayName user={m} role={topRole(m)} nick={m.nick} className="truncate" />
-                  {iconRole(m) && <RoleIcon icon={iconRole(m).icon} size={14} />}
-                  <GuildTag tag={m.guild_tag} />
-                  {m.is_bot && <span className={`text-[10px] px-1 rounded text-white ${m.id === "claude" ? "bg-claude" : "bg-brand"}`}>{m.id === "claude" ? "KI" : "BOT"}</span>}
-                  {m.id === guild.owner_id && <span title="Server-Besitzer">👑</span>}
-                </div>
-                {(m.custom_status || m.status_emoji) && <div className="text-xs text-fg-muted truncate">{m.status_emoji && <span className="mr-1">{m.status_emoji}</span>}{m.custom_status}</div>}
-              </div>
-            </div>
+    <aside className="w-[244px] overflow-y-auto shrink-0 px-2 pb-4 pt-2" aria-label="Mitglieder">
+      {!ms.length && (
+        <div className="px-2 pt-4 space-y-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="flex items-center gap-2.5"><div className="skeleton w-8 h-8 !rounded-full" /><div className="skeleton h-3 flex-1" style={{ maxWidth: 80 + ((i * 37) % 60) }} /></div>
           ))}
         </div>
+      )}
+      {groups.map((g) => (
+        <section key={g.name} className="mt-2">
+          <button onClick={() => setClosed({ ...closed, [g.name]: !closed[g.name] })}
+            className="w-full flex items-center gap-1.5 px-2 h-8 section-label hover:text-fg transition-colors">
+            {g.color && g.color !== "#99aab5" && <span className="w-2 h-2 rounded-full" style={{ background: g.color }} />}
+            <span className="truncate">{g.name}</span>
+            <span className="text-fg-subtle font-medium tabular-nums">{g.list.length}</span>
+          </button>
+          <Collapse open={!closed[g.name]}>
+            <div className="stagger">
+              {g.list.map((m, i) => {
+                const st = status(m);
+                const isClaude = m.id === "claude";
+                return (
+                  <div key={m.id} style={{ "--i": Math.min(i, 14), ...(m.nameplate ? { background: nameplateBg(m.nameplate) } : {}) } as any}
+                    onClick={() => openModal("profile", { userId: m.id, guildId: guild.id })}
+                    className="row-interactive group flex items-center px-2 h-11 cursor-pointer">
+                    <div className={`flex items-center gap-2.5 flex-1 min-w-0 transition-opacity ${st === "offline" ? "opacity-45 group-hover:opacity-100" : ""}`}>
+                    <Avatar user={{ ...m, avatar_url: m.guild_avatar_url ?? m.avatar_url }} size={32} status={st} />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[13.5px] font-medium flex items-center gap-1 text-fg">
+                        <DisplayName user={m} role={topRole(m)} nick={m.nick} className="truncate" />
+                        {iconRole(m) && <RoleIcon icon={iconRole(m).icon} size={14} />}
+                        <GuildTag tag={m.guild_tag} />
+                        {m.id === guild.owner_id && <span title="Server-Besitzer" className="flex text-warn shrink-0"><Crown size={12} /></span>}
+                      </div>
+                      {isClaude ? <div className="text-[11.5px] text-fg-subtle truncate">KI-Teammitglied</div>
+                        : (m.custom_status || m.status_emoji) && <div className="text-[11.5px] text-fg-subtle truncate">{m.status_emoji && <span className="mr-1">{m.status_emoji}</span>}{m.custom_status}</div>}
+                    </div>
+                    </div>
+                    {m.is_bot && (
+                      <span className={`shrink-0 inline-flex items-center gap-0.5 h-[18px] px-1.5 rounded-md text-[10.5px] font-semibold ${isClaude ? "text-claude" : "text-brand"}`}
+                        style={{ background: isClaude ? "color-mix(in oklab, #d97757 16%, transparent)" : "color-mix(in oklab, var(--brand) 16%, transparent)" }}>
+                        {isClaude ? <><Sparkles size={10} />KI</> : <><Bot size={10} />Bot</>}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </Collapse>
+        </section>
       ))}
     </aside>
   );
