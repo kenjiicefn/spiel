@@ -82,7 +82,8 @@ export async function setUiSoundPrefs(next: Partial<UiSoundPrefs>) {
   } else listeners.forEach((l) => l());
 }
 
-let snap = getUiSoundPrefs();
+// Lazy: beim Modul-Laden darf der Store noch nicht angefasst werden (Import-Zyklus store → voice → sounds → store)
+let snap: UiSoundPrefs | null = null;
 function subscribe(cb: () => void) {
   listeners.add(cb);
   const unsub = useStore.subscribe(() => cb());
@@ -90,7 +91,7 @@ function subscribe(cb: () => void) {
 }
 function getSnapshot() {
   const n = getUiSoundPrefs();
-  if (n.enabled !== snap.enabled || n.volume !== snap.volume || n.theme !== snap.theme) snap = n;
+  if (!snap || n.enabled !== snap.enabled || n.volume !== snap.volume || n.theme !== snap.theme) snap = n;
   return snap;
 }
 /** React-Hook für Einstellungsseiten. */

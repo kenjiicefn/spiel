@@ -1,0 +1,152 @@
+// Gemeinsame Helfer für „Kunden & Deals“ und „Angebote & Rechnungen“.
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { api, getSocket } from "../../api";
+import { useStore } from "../../store";
+import { Avatar } from "../../components/ui";
+
+export type Stage = "lead" | "qualifiziert" | "angebot" | "verhandlung" | "gewonnen" | "verloren";
+export const STAGES: { id: Stage; label: string; color: string }[] = [
+  { id: "lead", label: "Lead", color: "#8e8ef5" },
+  { id: "qualifiziert", label: "Qualifiziert", color: "#64d2ff" },
+  { id: "angebot", label: "Angebot", color: "#0a84ff" },
+  { id: "verhandlung", label: "Verhandlung", color: "#ff9f0a" },
+  { id: "gewonnen", label: "Gewonnen", color: "#30d158" },
+  { id: "verloren", label: "Verloren", color: "#ff453a" },
+];
+export const stageOf = (id: string) => STAGES.find((s) => s.id === id) ?? STAGES[0];
+export const STAGE_PROBABILITY: Record<Stage, number> = { lead: 10, qualifiziert: 25, angebot: 50, verhandlung: 75, gewonnen: 100, verloren: 0 };
+
+const EUR = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
+const EUR0 = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+export const eur = (cents: number | null | undefined) => EUR.format((cents ?? 0) / 100);
+/** Kompakt ohne Cent (Kanban, KPIs). */
+export const eur0 = (cents: number | null | undefined) => EUR0.format(Math.round((cents ?? 0) / 100));
+export const fmtDate = (iso?: string | null, opts: Intl.DateTimeFormatOptions = { day: "2-digit", month: "2-digit", year: "numeric" }) =>
+  iso ? new Date(iso.length === 10 ? iso + "T12:00:00" : iso).toLocaleDateString("de-DE", opts) : "";
+export const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+export function relTime(iso: string) {
+  const d = new Date(iso), diff = (Date.now() - d.getTime()) / 1000;
+  if (diff < 60) return "gerade eben";
+  if (diff < 3600) return `vor ${Math.floor(diff / 60)} Min.`;
+  if (diff < 86400) return `vor ${Math.floor(diff / 3600)} Std.`;
+  if (diff < 86400 * 7) return `vor ${Math.floor(diff / 86400)} ${Math.floor(diff / 86400) === 1 ? "Tag" : "Tagen"}`;
+  return d.toLocaleDateString("de-DE", { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
+}
+
+export const contactName = (c: any) => [c?.first_name, c?.last_name].filter(Boolean).join(" ").trim() || c?.email || "Unbenannt";
+
+/** Lädt Daten und lädt bei „hub:update“ des Moduls automatisch nach. */
+export function useHubData<T>(guildId: string, modules: string[], path: string | null, initial: T): { data: T; loading: boolean; reload: () => Promise<void>; setData: (v: T) => void } {
+  const [data, setData] = useState<T>(initial);
+  const [loading, setLoading] = useState(true);
+  const pathRef = useRef(path); pathRef.current = path;
+  const reload = async () => {
+    const p = pathRef.current;
+    if (!p) return;
+    try { const r = await api<T>(p); if (pathRef.current === p) setData(r); } catch { /* still */ } finally { setLoading(false); }
+  };
+  useEffect(() => { setLoading(true); reload(); }, [path]);
+  useEffect(() => {
+    const s = getSocket();
+    let t: any;
+    const h = (e: any) => { if (e?.guildId === guildId && modules.includes(e.module)) { clearTimeout(t); t = setTimeout(reload, 120); } };
+    s.on("hub:update", h);
+    return () => { s.off("hub:update", h); clearTimeout(t); };
+  }, [guildId, modules.join()]);
+  return { data, loading, reload, setData };
+}
+
+export function useMembers(guildId: string) {
+  const members = useStore((s) => s.members[guildId]) ?? [];
+  const byId = (id?: string | null) => members.find((m: any) => m.id === id);
+  return { members, byId };
+}
+
+/** Avatar mit Initialen für Kontakte/Firmen (kein Bild). */
+export function InitialsAvatar({ name, size = 32, square }: { name: string; size?: number; square?: boolean }) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const ini = ((parts[0]?.[0] ?? "?") + (parts.length > 1 ? parts[parts.length - 1][0] : parts[0]?.[1] ?? "")).toUpperCase();
+  let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const hue = h % 360;
+  return (
+    <div className={`shrink-0 flex items-center justify-center font-semibold text-white select-none ${square ? "rounded-[30%]" : "rounded-full"}`}
+      style={{ width: size, height: size, fontSize: size * 0.38, letterSpacing: "-0.02em",
+        background: `linear-gradient(135deg, hsl(${hue} 72% 62%), hsl(${(hue + 40) % 360} 68% 46%))`, boxShadow: "inset 0 1px 0 rgb(255 255 255 / .25)" }}>
+      {ini}
+    </div>
+  );
+}
+
+export function OwnerAvatar({ guildId, userId, size = 22 }: { guildId: string; userId?: string | null; size?: number }) {
+  const { byId } = useMembers(guildId);
+  const m = byId(userId);
+  if (!m) return null;
+  return <span title={m.nick ?? m.display_name}><Avatar user={m} size={size} /></span>;
+}
+
+export function TagChips({ tags, max = 3 }: { tags?: string[]; max?: number }) {
+  if (!tags?.length) return null;
+  return (
+    <span className="inline-flex flex-wrap gap-1">
+      {tags.slice(0, max).map((t) => <TagChip key={t} tag={t} />)}
+      {tags.length > max && <span className="text-[11px] text-fg-subtle self-center">+{tags.length - max}</span>}
+    </span>
+  );
+}
+export function TagChip({ tag, onRemove, active, onClick }: { tag: string; onRemove?: () => void; active?: boolean; onClick?: () => void }) {
+  let h = 0; for (const ch of tag) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const c = `hsl(${h % 360} 70% 55%)`;
+  return (
+    <span onClick={onClick} className={`inline-flex items-center gap-1 h-[20px] px-2 rounded-full text-[11.5px] font-medium whitespace-nowrap ${onClick ? "cursor-pointer press" : ""}`}
+      style={{ color: `color-mix(in oklab, ${c} 75%, var(--fg-strong))`, background: `color-mix(in oklab, ${c} ${active ? 30 : 15}%, transparent)`, boxShadow: active ? `inset 0 0 0 1px ${c}` : undefined }}>
+      {tag}
+      {onRemove && <button className="opacity-60 hover:opacity-100 -mr-0.5" onClick={(e) => { e.stopPropagation(); onRemove(); }} aria-label={`Tag ${tag} entfernen`}>×</button>}
+    </span>
+  );
+}
+
+/** Tag-Eingabe: Enter oder Komma fügt hinzu. */
+export function TagInput({ value, onChange, label = "Tags" }: { value: string[]; onChange: (v: string[]) => void; label?: string }) {
+  const [txt, setTxt] = useState("");
+  const add = () => { const t = txt.trim().replace(/,$/, ""); if (t && !value.includes(t)) onChange([...value, t]); setTxt(""); };
+  return (
+    <div className="mb-3">
+      <div className="mb-1.5 text-[12.5px] font-medium text-fg-muted">{label}</div>
+      <div className="field flex flex-wrap items-center gap-1 min-h-[36px] py-1 h-auto">
+        {value.map((t) => <TagChip key={t} tag={t} onRemove={() => onChange(value.filter((x) => x !== t))} />)}
+        <input className="flex-1 min-w-[80px] bg-transparent outline-none text-[13.5px]" value={txt} placeholder={value.length ? "" : "z. B. Stammkunde"}
+          onChange={(e) => setTxt(e.target.value)} onBlur={add}
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === ",") { e.preventDefault(); add(); } else if (e.key === "Backspace" && !txt && value.length) onChange(value.slice(0, -1)); }} />
+      </div>
+    </div>
+  );
+}
+
+export function ModuleHeader({ icon, color, title, children }: { icon: ReactNode; color: string; title: string; children?: ReactNode }) {
+  return (
+    <div className="h-14 px-5 flex items-center gap-3 shrink-0" style={{ borderBottom: "1px solid var(--separator)" }}>
+      <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-white shrink-0"
+        style={{ background: `linear-gradient(135deg, color-mix(in oklab, ${color} 80%, white), ${color})`, boxShadow: `0 4px 12px -4px ${color}` }}>{icon}</div>
+      <h1 className="text-[17px] font-semibold text-fg-strong tracking-tight truncate" style={{ fontFamily: "var(--font-display)" }}>{title}</h1>
+      <div className="flex-1" />
+      {children}
+    </div>
+  );
+}
+
+/** Übergabe CRM → Rechnungen („Angebot erstellen“). */
+export const PREFILL_KEY = "nexus.invoices.prefill";
+export function openInvoicesWith(guildId: string, prefill: { kind: "quote" | "invoice"; company_id?: string | null; contact_id?: string | null; deal_id?: string | null; subject?: string }) {
+  sessionStorage.setItem(PREFILL_KEY, JSON.stringify(prefill));
+  useStore.getState().select(guildId, "hub:invoices");
+}
+
+export async function downloadCsv(path: string, filename: string) {
+  const { BASE } = await import("../../api");
+  const r = await fetch(`${BASE}/api${path}`, { credentials: "include" });
+  const blob = await r.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}

@@ -1,6 +1,3 @@
-/** Business-Modul „crm“ – Routen + Claude-Werkzeuge. Wird vom Modul-Agenten gefüllt. */
-import type { FastifyInstance } from "fastify";
-import type { ToolDef } from "../lib/tools.js";
-
-export async function routes(_app: FastifyInstance) {}
-export const tools: ToolDef[] = [];
+/** Business-Modul „crm“ (Kunden & Deals) inkl. „invoices“ (Angebote & Rechnungen). Code in ./crm/. */
+export { routes } from "./crm/routes.js";
+export { tools } from "./crm/tools.js";

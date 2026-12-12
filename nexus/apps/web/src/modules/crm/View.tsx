@@ -1,7 +1,193 @@
-import { Construction } from "lucide-react";
-import { EmptyState } from "../../components/ui";
+// Modul „Kunden & Deals“: Pipeline | Kontakte | Firmen.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Building2, Download, Handshake, Search, Upload, UserPlus, Users2, Plus, TrendingUp, Trophy, Target } from "lucide-react";
+import { Button, EmptyState, IconButton, Segmented, Skeleton, Tabs } from "../../components/ui";
+import { useStore } from "../../store";
+import { Pipeline } from "./Pipeline";
+import { RecordSheet, type RecordRef } from "./Detail";
+import { CompanyModal, ContactModal, DealModal, ImportModal, LostReasonModal } from "./Forms";
+import { InitialsAvatar, ModuleHeader, OwnerAvatar, TagChip, TagChips, contactName, downloadCsv, eur0, relTime, useHubData, type Stage } from "./shared";
 
-// Platzhalter – wird vom Modul-Agenten ersetzt.
-export default function View(_: { guild: any }) {
-  return <div className="flex-1 flex items-center justify-center"><EmptyState icon={<Construction size={26} />} title="Wird gerade gebaut" text="Dieses Modul kommt in Kürze." /></div>;
+type Tab = "pipeline" | "contacts" | "companies";
+
+export default function View({ guild }: { guild: any }) {
+  const gid = guild.id as string;
+  const [tab, setTab] = useState<Tab>(() => (localStorage.getItem("nexus.crm.tab") as Tab) || "pipeline");
+  const [q, setQ] = useState("");
+  const [dq, setDq] = useState("");
+  const [tag, setTag] = useState<string | null>(null);
+  const [open, setOpen] = useState<RecordRef | null>(null);
+  const [modal, setModal] = useState<null | { kind: "contact" | "company" | "deal" | "import"; stage?: Stage }>(null);
+  const [lost, setLost] = useState<any>(null);
+  const [onlyOpen, setOnlyOpen] = useState<"all" | "mine">("all");
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => { localStorage.setItem("nexus.crm.tab", tab); setTag(null); }, [tab]);
+  useEffect(() => { const t = setTimeout(() => setDq(q.trim()), 180); return () => clearTimeout(t); }, [q]);
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (el.closest("input,textarea,select,[contenteditable]") || document.querySelector("[role=dialog]")) return;
+      if (e.key === "/") { e.preventDefault(); searchRef.current?.focus(); }
+      else if (e.key === "n" && !e.metaKey && !e.ctrlKey) { e.preventDefault(); setModal({ kind: tab === "pipeline" ? "deal" : tab === "contacts" ? "contact" : "company" }); }
+    };
+    window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
+  }, [tab]);
+
+  const qs = dq ? `?q=${encodeURIComponent(dq)}` : "";
+  const deals = useHubData<any[]>(gid, ["crm"], tab === "pipeline" ? `/guilds/${gid}/deals${qs}` : null, []);
+  const summary = useHubData<any>(gid, ["crm"], tab === "pipeline" ? `/guilds/${gid}/deals/summary` : null, null);
+  const contacts = useHubData<any[]>(gid, ["crm"], tab === "contacts" ? `/guilds/${gid}/contacts${qs}` : null, []);
+  const companies = useHubData<any[]>(gid, ["crm"], tab === "companies" ? `/guilds/${gid}/companies${qs}` : null, []);
+
+  const newLabel = tab === "pipeline" ? "Deal" : tab === "contacts" ? "Kontakt" : "Firma";
+  return (
+    <div className="flex-1 flex flex-col min-h-0 min-w-0">
+      <ModuleHeader icon={<Users2 size={17} />} color="#0a84ff" title="Kunden & Deals">
+        <div className="relative w-[240px]">
+          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
+          <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQ("")}
+            placeholder={tab === "pipeline" ? "Deals suchen …" : tab === "contacts" ? "Name, E-Mail, Firma …" : "Firmen suchen …"} className="field h-8 pl-9 text-[13px]" aria-label="Suchen" />
+        </div>
+        {tab === "contacts" && <>
+          <IconButton label="CSV importieren" onClick={() => setModal({ kind: "import" })}><Upload size={16} /></IconButton>
+          <IconButton label="Als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/contacts/export.csv`, "kontakte.csv")}><Download size={16} /></IconButton>
+        </>}
+        {tab === "companies" && <IconButton label="Als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/companies/export.csv`, "firmen.csv")}><Download size={16} /></IconButton>}
+        <Button icon={<Plus size={15} />} onClick={() => setModal({ kind: tab === "pipeline" ? "deal" : tab === "contacts" ? "contact" : "company" })} title={`${newLabel} anlegen (N)`}>{newLabel}</Button>
+      </ModuleHeader>
+
+      <div className="px-5 pt-2 flex items-end gap-4">
+        <Tabs value={tab} onChange={setTab} tabs={[{ value: "pipeline", label: "Pipeline" }, { value: "contacts", label: "Kontakte" }, { value: "companies", label: "Firmen" }]} />
+        <div className="flex-1" />
+        {tab === "pipeline" && <div className="pb-1.5"><Segmented size="sm" value={onlyOpen} onChange={setOnlyOpen} options={[{ value: "all", label: "Alle" }, { value: "mine", label: "Meine" }]} /></div>}
+      </div>
+
+      {tab === "pipeline" && (
+        <>
+          <Kpis summary={summary.data} />
+          {!deals.loading && !deals.data.length && !dq ? (
+            <div className="flex-1 flex items-center justify-center"><EmptyState icon={<Handshake size={26} />} title="Deine Pipeline ist noch leer" text="Lege deinen ersten Deal an und zieh ihn durch die Phasen – vom Lead bis zum Abschluss." action={<Button icon={<Plus size={15} />} onClick={() => setModal({ kind: "deal" })}>Ersten Deal anlegen</Button>} /></div>
+          ) : (
+            <Pipeline guildId={gid} loading={deals.loading} deals={onlyOpen === "mine" ? deals.data.filter((d) => d.owner_id === meId()) : deals.data} setDeals={(d) => deals.setData(onlyOpen === "mine" ? mergeDeals(deals.data, d) : d)}
+              onOpen={(d) => setOpen({ kind: "deal", id: d.id })} onNew={(stage) => setModal({ kind: "deal", stage })} onLost={setLost} />
+          )}
+        </>
+      )}
+      {tab === "contacts" && <ContactsTable gid={gid} rows={contacts.data} loading={contacts.loading} tag={tag} setTag={setTag} searching={!!dq} onOpen={(c) => setOpen({ kind: "contact", id: c.id })} onNew={() => setModal({ kind: "contact" })} onImport={() => setModal({ kind: "import" })} />}
+      {tab === "companies" && <CompaniesTable rows={companies.data} loading={companies.loading} tag={tag} setTag={setTag} searching={!!dq} onOpen={(c) => setOpen({ kind: "company", id: c.id })} onNew={() => setModal({ kind: "company" })} />}
+
+      {open && <RecordSheet key={open.kind + open.id} guildId={gid} record={open} onClose={() => setOpen(null)} onOpen={setOpen} />}
+      {modal?.kind === "deal" && <DealModal guildId={gid} presetStage={modal.stage} onClose={() => setModal(null)} onSaved={() => deals.reload()} />}
+      {modal?.kind === "contact" && <ContactModal guildId={gid} onClose={() => setModal(null)} onSaved={(c) => { contacts.reload(); setOpen({ kind: "contact", id: c.id }); }} />}
+      {modal?.kind === "company" && <CompanyModal guildId={gid} onClose={() => setModal(null)} onSaved={(c) => { companies.reload(); setOpen({ kind: "company", id: c.id }); }} />}
+      {modal?.kind === "import" && <ImportModal guildId={gid} onClose={() => setModal(null)} />}
+      {lost && <LostReasonModal guildId={gid} deal={lost} onClose={() => setLost(null)} />}
+    </div>
+  );
+}
+
+const meId = () => useStore.getState().me?.id;
+const mergeDeals = (all: any[], changed: any[]) => { const m = new Map(changed.map((d) => [d.id, d])); return all.map((d) => m.get(d.id) ?? d); };
+
+function Kpis({ summary }: { summary: any }) {
+  const items = [
+    { icon: <TrendingUp size={15} />, label: "Offene Pipeline", value: summary ? eur0(summary.pipelineCents) : null, sub: summary ? `${summary.openCount} Deals` : "" , color: "#0a84ff" },
+    { icon: <Target size={15} />, label: "Gewichtet", value: summary ? eur0(summary.weightedCents) : null, sub: "nach Wahrscheinlichkeit", color: "#bf5af2" },
+    { icon: <Trophy size={15} />, label: "Gewonnen im Monat", value: summary ? eur0(summary.wonThisMonthCents) : null, sub: summary ? `${summary.wonThisMonthCount} ${summary.wonThisMonthCount === 1 ? "Deal" : "Deals"}` : "", color: "#30d158" },
+  ];
+  return (
+    <div className="px-5 py-3 flex gap-3 flex-wrap">
+      {items.map((k) => (
+        <div key={k.label} className="surface px-3.5 py-2.5 flex items-center gap-3 min-w-[200px]">
+          <span className="w-8 h-8 rounded-[9px] flex items-center justify-center" style={{ background: `color-mix(in oklab, ${k.color} 16%, transparent)`, color: k.color }}>{k.icon}</span>
+          <div>
+            <div className="text-[12px] text-fg-muted">{k.label}</div>
+            {k.value == null ? <Skeleton className="h-5 w-20 mt-0.5" /> : <div className="text-[17px] font-semibold text-fg-strong tabular-nums tracking-tight leading-tight">{k.value} <span className="text-[11.5px] font-normal text-fg-subtle">{k.sub}</span></div>}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function TagFilter({ rows, tag, setTag }: { rows: any[]; tag: string | null; setTag: (t: string | null) => void }) {
+  const tags = useMemo(() => { const c = new Map<string, number>(); for (const r of rows) for (const t of r.tags ?? []) c.set(t, (c.get(t) ?? 0) + 1); return [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12); }, [rows]);
+  if (!tags.length) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 mb-3">
+      <span className="text-[12px] text-fg-muted mr-1">Tags:</span>
+      {tags.map(([t, n]) => <TagChip key={t} tag={`${t} · ${n}`} active={tag === t} onClick={() => setTag(tag === t ? null : t)} />)}
+    </div>
+  );
+}
+
+const TH = "px-3 py-2.5 text-left text-[12px] font-medium text-fg-muted whitespace-nowrap";
+const TD = "px-3 py-2.5 text-[13.5px]";
+
+function TableShell({ children, loading, empty }: { children: React.ReactNode; loading: boolean; empty: React.ReactNode | null }) {
+  return (
+    <div className="flex-1 overflow-y-auto px-5 pb-6 pt-3">
+      {loading ? <div className="surface p-2 space-y-2">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-11 rounded-[10px]" />)}</div> : empty ?? children}
+    </div>
+  );
+}
+
+function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onNew, onImport }: { gid: string; rows: any[]; loading: boolean; tag: string | null; setTag: (t: string | null) => void; searching: boolean; onOpen: (c: any) => void; onNew: () => void; onImport: () => void }) {
+  const list = tag ? rows.filter((r) => r.tags?.includes(tag)) : rows;
+  const empty = !rows.length ? (searching ? <EmptyState icon={<Search size={24} />} title="Nichts gefunden" text="Versuch es mit einem anderen Suchbegriff." />
+    : <EmptyState icon={<UserPlus size={26} />} title="Noch keine Kontakte" text="Leg Kontakte an oder importiere sie als CSV aus Excel oder deinem alten CRM." action={<div className="flex gap-2"><Button icon={<Plus size={15} />} onClick={onNew}>Kontakt anlegen</Button><Button kind="secondary" icon={<Upload size={15} />} onClick={onImport}>CSV importieren</Button></div>} />) : null;
+  return (
+    <TableShell loading={loading && !rows.length} empty={empty}>
+      <TagFilter rows={rows} tag={tag} setTag={setTag} />
+      <div className="surface overflow-hidden">
+        <table className="w-full">
+          <thead><tr className="border-b border-[var(--separator)]"><th className={TH}>Name</th><th className={TH}>Firma</th><th className={TH}>E-Mail</th><th className={TH}>Telefon</th><th className={TH}>Tags</th><th className={TH}>Letzte Aktivität</th><th className={TH} /></tr></thead>
+          <tbody>
+            {list.map((c) => (
+                <tr key={c.id} onClick={() => onOpen(c)} className="border-b border-[var(--separator)] last:border-0 hover:bg-bg-hover cursor-pointer transition-colors" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen(c)}>
+                  <td className={TD}><div className="flex items-center gap-2.5"><InitialsAvatar name={contactName(c)} size={30} /><div className="min-w-0"><div className="font-medium text-fg-strong truncate">{contactName(c)}</div>{c.position && <div className="text-[12px] text-fg-muted truncate">{c.position}</div>}</div></div></td>
+                  <td className={`${TD} text-fg`}>{c.company_name ?? <span className="text-fg-subtle">–</span>}</td>
+                  <td className={TD}>{c.email ? <a href={`mailto:${c.email}`} onClick={(e) => e.stopPropagation()} className="text-fg hover:text-brand">{c.email}</a> : <span className="text-fg-subtle">–</span>}</td>
+                  <td className={`${TD} tabular-nums`}>{c.phone ? <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`} onClick={(e) => e.stopPropagation()} className="text-fg hover:text-brand">{c.phone}</a> : <span className="text-fg-subtle">–</span>}</td>
+                  <td className={TD}><TagChips tags={c.tags} /></td>
+                  <td className={`${TD} text-fg-muted text-[12.5px] whitespace-nowrap`}>{c.last_activity_at ? relTime(c.last_activity_at) : "–"}</td>
+                  <td className={`${TD} w-8`}><OwnerAvatar guildId={gid} userId={c.owner_id} /></td>
+                </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="text-[12px] text-fg-subtle mt-2">{list.length} {list.length === 1 ? "Kontakt" : "Kontakte"}</div>
+    </TableShell>
+  );
+}
+
+function CompaniesTable({ rows, loading, tag, setTag, searching, onOpen, onNew }: { rows: any[]; loading: boolean; tag: string | null; setTag: (t: string | null) => void; searching: boolean; onOpen: (c: any) => void; onNew: () => void }) {
+  const list = tag ? rows.filter((r) => r.tags?.includes(tag)) : rows;
+  const empty = !rows.length ? (searching ? <EmptyState icon={<Search size={24} />} title="Nichts gefunden" text="Versuch es mit einem anderen Suchbegriff." />
+    : <EmptyState icon={<Building2 size={26} />} title="Noch keine Firmen" text="Firmen bündeln Kontakte, Deals und Rechnungen eines Kunden." action={<Button icon={<Plus size={15} />} onClick={onNew}>Firma anlegen</Button>} />) : null;
+  return (
+    <TableShell loading={loading && !rows.length} empty={empty}>
+      <TagFilter rows={rows} tag={tag} setTag={setTag} />
+      <div className="surface overflow-hidden">
+        <table className="w-full">
+          <thead><tr className="border-b border-[var(--separator)]"><th className={TH}>Firma</th><th className={TH}>Ort</th><th className={TH}>Kontakte</th><th className={`${TH} text-right`}>Offene Deals</th><th className={`${TH} text-right`}>Gewonnen</th><th className={TH}>Tags</th></tr></thead>
+          <tbody>
+            {list.map((c) => (
+              <tr key={c.id} onClick={() => onOpen(c)} className="border-b border-[var(--separator)] last:border-0 hover:bg-bg-hover cursor-pointer transition-colors" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen(c)}>
+                <td className={TD}><div className="flex items-center gap-2.5"><InitialsAvatar name={c.name} size={30} square /><div className="min-w-0"><div className="font-medium text-fg-strong truncate">{c.name}</div>{(c.industry || c.website) && <div className="text-[12px] text-fg-muted truncate">{c.industry || c.website}</div>}</div></div></td>
+                <td className={`${TD} text-fg`}>{c.city || <span className="text-fg-subtle">–</span>}</td>
+                <td className={`${TD} tabular-nums`}>{c.contact_count}</td>
+                <td className={`${TD} text-right tabular-nums`}>{c.open_deals ? <span className="text-fg-strong font-medium">{eur0(c.open_cents)}</span> : <span className="text-fg-subtle">–</span>}{c.open_deals > 0 && <span className="text-[11.5px] text-fg-subtle ml-1">({c.open_deals})</span>}</td>
+                <td className={`${TD} text-right tabular-nums`}>{c.won_cents ? <span className="text-ok font-medium">{eur0(c.won_cents)}</span> : <span className="text-fg-subtle">–</span>}</td>
+                <td className={TD}><TagChips tags={c.tags} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="text-[12px] text-fg-subtle mt-2">{list.length} {list.length === 1 ? "Firma" : "Firmen"}</div>
+    </TableShell>
+  );
 }
