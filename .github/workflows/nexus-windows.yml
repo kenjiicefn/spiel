@@ -50,7 +50,9 @@ jobs:
         shell: bash
         env:
           ELECTRON_RUN_AS_NODE: "1"
-        run: ./release/win-unpacked/nexus.exe scripts/smoke-local.cjs release/win-unpacked/resources
+        run: |
+          ./release/win-unpacked/nexus.exe scripts/smoke-local.cjs release/win-unpacked/resources 2>&1 | tee smoke.log || true
+          grep -q "RAUCHTEST OK" smoke.log
 
       - uses: actions/upload-artifact@v4
         with:

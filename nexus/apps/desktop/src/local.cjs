@@ -91,6 +91,52 @@ function rememberPids(base) {
   try { fs.writeFileSync(path.join(base, "pids.json"), JSON.stringify(procs.map((p) => p.pid).filter(Boolean))); } catch {}
 }
 
+// Unter Windows startet pg_ctl den Datenbank-Prozess mit eingeschränkten Rechten.
+// So läuft PostgreSQL auch dann, wenn Nexus mit Administratorrechten gestartet wurde.
+let pgCtlDir = null;
+async function pgBin(name) {
+  const mod = await import("@embedded-postgres/windows-x64");
+  return path.join(path.dirname(mod.pg_ctl), name);
+}
+function runQuiet(cmd, args) {
+  return new Promise((resolve) => {
+    const p = spawn(cmd, args, { stdio: "ignore", windowsHide: true });
+    p.on("error", (e) => { log("[db!]", e.message); resolve(-1); });
+    p.on("exit", (code) => resolve(code));
+  });
+}
+async function pgCtlStart(dbDir, port, base) {
+  const pgLog = path.join(base, "postgres.log");
+  const code = await runQuiet(await pgBin("pg_ctl"), ["start", "-w", "-t", "90", "-D", dbDir, "-l", pgLog, "-o", `-p ${port} -c listen_addresses=127.0.0.1`]);
+  if (code !== 0) {
+    let tail = ""; try { tail = fs.readFileSync(pgLog, "utf8").split(/\r?\n/).filter(Boolean).slice(-6).join("\n"); } catch {}
+    for (const l of tail.split("\n")) if (l) log("[db!]", l);
+    throw new Error("Die Datenbank konnte nicht starten (pg_ctl Code " + code + ").");
+  }
+  pgCtlDir = dbDir;
+  log("Datenbank läuft (pg_ctl)");
+}
+
+/** Datenbank "nexus" in UTF-8 anlegen. Eine leere Datenbank mit falschem Zeichensatz wird ersetzt. */
+async function ensureDatabase(pg) {
+  const admin = pg.getPgClient("postgres", "127.0.0.1");
+  await admin.connect();
+  try {
+    const r = await admin.query("SELECT pg_encoding_to_char(encoding) AS enc FROM pg_database WHERE datname = 'nexus'");
+    let create = r.rows.length === 0;
+    if (!create && r.rows[0].enc !== "UTF8") {
+      const db = pg.getPgClient("nexus", "127.0.0.1");
+      await db.connect();
+      let users = 0;
+      try { users = Number((await db.query("SELECT CASE WHEN to_regclass('public.users') IS NULL THEN 0 ELSE (SELECT count(*) FROM users) END AS n")).rows[0].n); }
+      finally { await db.end(); }
+      if (users === 0) { log("ersetze leere Datenbank mit Zeichensatz", r.rows[0].enc, "durch UTF-8"); await admin.query("DROP DATABASE nexus"); create = true; }
+      else log("WARNUNG: Datenbank nutzt Zeichensatz", r.rows[0].enc, "– Emojis können fehlschlagen.");
+    }
+    if (create) await admin.query("CREATE DATABASE nexus ENCODING 'UTF8' TEMPLATE template0 LC_COLLATE 'C' LC_CTYPE 'C'");
+  } finally { await admin.end(); }
+}
+
 /**
  * Startet alles und gibt die Adresse zurück, z. B. http://127.0.0.1:3717
  * @param {{ userData: string, resources: string, onStatus?: (s: string) => void }} o
@@ -112,16 +158,16 @@ async function startLocal({ userData, resources, onStatus = () => {} }) {
   pg = new EmbeddedPostgres({
     databaseDir: dbDir, user: "nexus", password: s.pgPassword, port: pgPort, persistent: true, autoRehydrateSymlinks: true,
     createPostgresUser: process.getuid?.() === 0,
+    initdbFlags: ["--encoding=UTF8", "--no-locale"],
     postgresFlags: ["-c", "listen_addresses=127.0.0.1"],
     onLog: (m) => log("[db]", String(m).trim()), onError: (m) => log("[db!]", String(m).trim()),
   });
   if (fresh) { onStatus("Datenbank wird eingerichtet (nur beim ersten Start) …"); await pg.initialise(); }
   // Reste eines abgestürzten Laufs beenden bzw. entfernen
   await killLeftovers(base, dbDir);
-  await pg.start();
-  if (fresh) await pg.createDatabase("nexus");
-  else { try { await pg.createDatabase("nexus"); } catch {} }
-
+  if (process.platform === "win32") await pgCtlStart(dbDir, pgPort, base);
+  else await pg.start();
+  await ensureDatabase(pg);
   // 2) Sprachserver (optional – ohne ihn funktionieren Chat & Business-Module trotzdem)
   const lkBin = path.join(res, "livekit", process.platform === "win32" ? "livekit-server.exe" : "livekit-server");
   let livekitUrl = "";
@@ -195,6 +241,7 @@ function logTail(userData, n = 12) {
 
 async function stopLocal() {
   for (const p of procs.splice(0)) { try { p.kill(); } catch {} }
+  if (pgCtlDir) { await runQuiet(await pgBin("pg_ctl"), ["stop", "-w", "-m", "fast", "-D", pgCtlDir]); pgCtlDir = null; pg = null; }
   if (pg) { try { await pg.stop(); } catch {} pg = null; }
   try { logStream?.end(); } catch {}
 }
