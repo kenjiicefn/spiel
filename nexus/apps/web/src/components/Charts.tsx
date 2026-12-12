@@ -3,6 +3,7 @@
 // dezente Gitterlinien, Tooltip beim Überfahren und eine Tabellenansicht als Alternative.
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Table2, LineChart as LineIcon } from "lucide-react";
+import { Segmented } from "./ui";
 
 const nf = new Intl.NumberFormat("de-DE");
 export const fmtNum = (n: number) => (Math.abs(n) >= 10000 ? new Intl.NumberFormat("de-DE", { notation: "compact", maximumFractionDigits: 1 }).format(n) : nf.format(Math.round(n * 10) / 10));
@@ -21,17 +22,44 @@ function niceTicks(max: number, count = 4) {
 }
 
 // ---------- Kennzahl ----------
-export function StatTile({ label, value, delta, upIsGood = true, sub, icon }: { label: string; value: ReactNode; delta?: number | null; upIsGood?: boolean; sub?: ReactNode; icon?: ReactNode }) {
-  const good = delta == null || delta === 0 ? null : (delta > 0) === upIsGood;
+/** Kleine Verlaufslinie für KPI-Kacheln (dekorativ, aria-hidden; die Zahl steht daneben). */
+export function Sparkline({ data, color = "var(--series-1)", width = 96, height = 30 }: { data: number[]; color?: string; width?: number; height?: number }) {
+  const id = useMemo(() => "sp" + Math.random().toString(36).slice(2, 8), []);
+  if (data.length < 2) return null;
+  const max = Math.max(1, ...data), min = Math.min(0, ...data);
+  const x = (i: number) => (i / (data.length - 1)) * (width - 4) + 2;
+  const y = (v: number) => height - 3 - ((v - min) / (max - min || 1)) * (height - 6);
+  const line = data.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
   return (
-    <div className="bg-bg-1 rounded-lg p-4 min-w-0">
-      <div className="text-xs text-fg-muted flex items-center gap-1.5">{icon}{label}</div>
-      <div className="text-2xl font-semibold text-fg-strong mt-1 truncate">{value}</div>
-      <div className="text-xs mt-1 flex items-center gap-2 min-h-4">
+    <svg width={width} height={height} aria-hidden className="shrink-0 overflow-visible">
+      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color} stopOpacity={0.28} /><stop offset="1" stopColor={color} stopOpacity={0} /></linearGradient></defs>
+      <path d={`${line} L${x(data.length - 1)},${height} L${x(0)},${height} Z`} fill={`url(#${id})`} />
+      <path d={line} fill="none" stroke={color} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={x(data.length - 1)} cy={y(data[data.length - 1])} r={2.5} fill={color} />
+    </svg>
+  );
+}
+
+/** KPI-Kachel: große Zahl, Trend (grün = gut, rot = schlecht, mit Pfeil + Text), optional Sparkline. */
+export function StatTile({ label, value, delta, upIsGood = true, sub, icon, spark, size = "md" }: { label: string; value: ReactNode; delta?: number | null; upIsGood?: boolean; sub?: ReactNode; icon?: ReactNode; spark?: number[]; size?: "sm" | "md" }) {
+  const good = delta == null || delta === 0 ? null : (delta > 0) === upIsGood;
+  const tone = good === null ? "var(--text-secondary)" : good ? "var(--good)" : "var(--bad)";
+  return (
+    <div className={`surface min-w-0 flex flex-col ${size === "sm" ? "p-3" : "p-4"}`}>
+      <div className="text-[12.5px] text-fg-muted flex items-center gap-1.5 min-w-0">
+        {icon && <span className="w-5 h-5 rounded-md bg-bg-3 flex items-center justify-center shrink-0 text-fg">{icon}</span>}
+        <span className="truncate">{label}</span>
+      </div>
+      <div className="flex items-end justify-between gap-2 mt-2">
+        <div className={`${size === "sm" ? "text-[19px]" : "text-[26px]"} leading-none font-semibold text-fg-strong tabular-nums tracking-tight truncate`} style={{ fontFamily: "var(--font-display)" }}>{value}</div>
+        {spark && spark.some((v) => v > 0) && <Sparkline data={spark} width={size === "sm" ? 64 : 84} height={size === "sm" ? 22 : 28} />}
+      </div>
+      <div className="text-[12px] mt-2 flex items-center gap-2 min-h-4 min-w-0">
         {delta != null && (
-          <span className="flex items-center gap-1 text-fg">
-            <span aria-hidden style={{ color: good === null ? "var(--text-secondary)" : good ? "var(--good)" : "var(--bad)" }}>{delta > 0 ? "▲" : delta < 0 ? "▼" : "■"}</span>
-            {delta > 0 ? "+" : ""}{fmtNum(delta)} % <span className="text-fg-muted">ggü. Vorzeitraum</span>
+          <span className="inline-flex items-center gap-1 h-5 px-1.5 rounded-md font-medium tabular-nums shrink-0 text-fg" style={{ background: `color-mix(in oklab, ${tone} 16%, transparent)` }}>
+            <span aria-hidden style={{ color: tone }}>{delta > 0 ? "▲" : delta < 0 ? "▼" : "■"}</span>
+            {delta > 0 ? "+" : ""}{fmtNum(delta)} %
+            <span className="sr-only">ggü. Vorzeitraum</span>
           </span>
         )}
         {sub && <span className="text-fg-muted truncate">{sub}</span>}
@@ -41,18 +69,21 @@ export function StatTile({ label, value, delta, upIsGood = true, sub, icon }: { 
 }
 
 // ---------- Rahmen mit Titel und Tabellen-Umschalter ----------
-export function ChartCard({ title, subtitle, table, children, className = "" }: { title: string; subtitle?: string; table?: { head: string[]; rows: (string | number)[][] }; children: ReactNode; className?: string }) {
+export function ChartCard({ title, subtitle, table, children, className = "", action }: { title: string; subtitle?: string; table?: { head: string[]; rows: (string | number)[][] }; children: ReactNode; className?: string; action?: ReactNode }) {
   const [asTable, setAsTable] = useState(false);
   return (
-    <section className={`bg-bg-1 rounded-lg p-4 min-w-0 ${className}`}>
-      <div className="flex items-start gap-2 mb-3">
-        <div className="flex-1 min-w-0"><h3 className="font-semibold text-fg-strong">{title}</h3>{subtitle && <p className="text-xs text-fg-muted">{subtitle}</p>}</div>
-        {table && <button onClick={() => setAsTable(!asTable)} title={asTable ? "Als Diagramm" : "Als Tabelle"} className="text-fg-muted hover:text-fg p-1 rounded hover:bg-bg-hover">{asTable ? <LineIcon size={16} /> : <Table2 size={16} />}</button>}
-      </div>
+    <section className={`surface p-4 min-w-0 ${className}`}>
+      {(title || subtitle || table || action) && (
+        <div className="flex items-start gap-2 mb-3">
+          <div className="flex-1 min-w-0">{title && <h3 className="text-[14px] font-semibold text-fg-strong tracking-tight">{title}</h3>}{subtitle && <p className="text-[12px] text-fg-muted mt-0.5">{subtitle}</p>}</div>
+          {action}
+          {table && <button onClick={() => setAsTable(!asTable)} title={asTable ? "Als Diagramm" : "Als Tabelle"} aria-label={asTable ? "Als Diagramm" : "Als Tabelle"} className="press text-fg-muted hover:text-fg-strong w-7 h-7 flex items-center justify-center rounded-lg hover:bg-bg-hover">{asTable ? <LineIcon size={15} /> : <Table2 size={15} />}</button>}
+        </div>
+      )}
       {asTable && table ? (
-        <div className="max-h-72 overflow-auto text-sm">
-          <table className="w-full"><thead><tr>{table.head.map((h) => <th key={h} className="text-left text-xs text-fg-muted font-medium py-1 pr-3 sticky top-0 bg-bg-1">{h}</th>)}</tr></thead>
-            <tbody>{table.rows.map((r, i) => <tr key={i} className="border-t border-bg-active">{r.map((c, j) => <td key={j} className={`py-1 pr-3 ${j ? "tabular-nums" : ""}`}>{typeof c === "number" ? fmtNum(c) : c}</td>)}</tr>)}</tbody></table>
+        <div className="max-h-72 overflow-auto text-[13px] rounded-lg">
+          <table className="w-full"><thead><tr>{table.head.map((h) => <th key={h} className="text-left text-[12px] text-fg-muted font-medium py-1.5 pr-3 sticky top-0" style={{ background: "var(--glass-strong)" }}>{h}</th>)}</tr></thead>
+            <tbody>{table.rows.map((r, i) => <tr key={i} className="border-t border-[var(--separator)]">{r.map((c, j) => <td key={j} className={`py-1.5 pr-3 ${j ? "tabular-nums" : ""}`}>{typeof c === "number" ? fmtNum(c) : c}</td>)}</tr>)}</tbody></table>
         </div>
       ) : children}
     </section>
@@ -61,7 +92,7 @@ export function ChartCard({ title, subtitle, table, children, className = "" }: 
 
 function Tooltip({ x, y, w, children }: { x: number; y: number; w: number; children: ReactNode }) {
   const left = Math.min(Math.max(x + 12, 0), w - 180);
-  return <div className="absolute z-10 pointer-events-none bg-bg-0 rounded-md shadow-xl px-3 py-2 text-xs min-w-32" style={{ left, top: Math.max(0, y - 10) }}>{children}</div>;
+  return <div className="absolute z-10 pointer-events-none glass-strong rounded-xl px-3 py-2 text-[12px] min-w-32 animate-fade-in" style={{ left, top: Math.max(0, y - 10) }}>{children}</div>;
 }
 const Key = ({ color, bar }: { color: string; bar?: boolean }) => <span aria-hidden className="inline-block shrink-0" style={bar ? { width: 10, height: 10, borderRadius: 2, background: color } : { width: 12, height: 2, background: color, borderRadius: 1 }} />;
 
@@ -90,13 +121,13 @@ export function LineChart({ data, series, xKey, xFormat, height = 200 }: { data:
     <div ref={measure} className="relative w-full select-none">
       {series.length > 1 && <div className="flex gap-4 text-xs text-fg-muted mb-2">{series.map((s) => <span key={s.key} className="flex items-center gap-1.5"><Key color={s.color} />{s.label}</span>)}</div>}
       <svg width={w} height={height} onPointerMove={onMove} onPointerLeave={() => setHover(null)} role="img" aria-label={series.map((s) => s.label).join(", ")}>
-        {ticks.map((t) => <g key={t}><line x1={pad.l} x2={w - pad.r} y1={y(t)} y2={y(t)} stroke="var(--grid)" strokeWidth={1} /><text x={pad.l - 6} y={y(t) + 3} textAnchor="end" fontSize={10} fill="var(--text-secondary)">{fmtNum(t)}</text></g>)}
+        {ticks.map((t) => <g key={t}><line x1={pad.l} x2={w - pad.r} y1={y(t)} y2={y(t)} stroke="var(--grid)" strokeWidth={1} strokeDasharray={t ? "2 4" : undefined} /><text x={pad.l - 6} y={y(t) + 3} textAnchor="end" fontSize={10} fill="var(--text-secondary)">{fmtNum(t)}</text></g>)}
         {data.map((d, i) => i % every === 0 && <text key={i} x={x(i)} y={height - 6} textAnchor="middle" fontSize={10} fill="var(--text-secondary)">{xFormat(d[xKey])}</text>)}
-        {series.length === 1 && <path d={`M${x(0)},${y(0)} ` + data.map((d, i) => `L${x(i)},${y(Number(d[series[0].key]) || 0)}`).join(" ") + ` L${x(data.length - 1)},${y(0)} Z`} fill={series[0].color} opacity={0.1} />}
+        {series.length === 1 && <path d={`M${x(0)},${y(0)} ` + data.map((d, i) => `L${x(i)},${y(Number(d[series[0].key]) || 0)}`).join(" ") + ` L${x(data.length - 1)},${y(0)} Z`} fill={series[0].color} opacity={0.12} />}
         {series.map((s) => <path key={s.key} d={data.map((d, i) => `${i ? "L" : "M"}${x(i)},${y(Number(d[s.key]) || 0)}`).join(" ")} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />)}
-        {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={pad.t + ih} stroke="var(--text-secondary)" strokeWidth={1} />}
-        {hover !== null && series.map((s) => <circle key={s.key} cx={x(hover)} cy={y(Number(data[hover][s.key]) || 0)} r={4} fill={s.color} stroke="var(--bg-1)" strokeWidth={2} />)}
-        {hover === null && data.length > 0 && series.map((s) => <circle key={s.key} cx={x(data.length - 1)} cy={y(Number(data[data.length - 1][s.key]) || 0)} r={4} fill={s.color} stroke="var(--bg-1)" strokeWidth={2} />)}
+        {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={pad.t + ih} stroke="var(--text-secondary)" strokeOpacity={0.5} strokeWidth={1} strokeDasharray="3 3" />}
+        {hover !== null && series.map((s) => <circle key={s.key} cx={x(hover)} cy={y(Number(data[hover][s.key]) || 0)} r={4} fill={s.color} stroke="var(--glass-strong)" strokeWidth={2} />)}
+        {hover === null && data.length > 0 && series.map((s) => <circle key={s.key} cx={x(data.length - 1)} cy={y(Number(data[data.length - 1][s.key]) || 0)} r={4} fill={s.color} stroke="var(--glass-strong)" strokeWidth={2} />)}
       </svg>
       {hover !== null && (
         <Tooltip x={x(hover)} y={pad.t} w={w}>
@@ -133,7 +164,7 @@ export function ColumnChart({ data, series, xKey, xFormat, height = 180, stacked
     <div ref={measure} className="relative w-full select-none">
       {series.length > 1 && <div className="flex gap-4 text-xs text-fg-muted mb-2">{series.map((s) => <span key={s.key} className="flex items-center gap-1.5"><Key color={s.color} bar />{s.label}</span>)}</div>}
       <svg width={w} height={height} onPointerLeave={() => setHover(null)} role="img" aria-label={series.map((s) => s.label).join(", ")}>
-        {ticks.map((t) => <g key={t}><line x1={pad.l} x2={w - pad.r} y1={y(t)} y2={y(t)} stroke="var(--grid)" /><text x={pad.l - 6} y={y(t) + 3} textAnchor="end" fontSize={10} fill="var(--text-secondary)">{fmtNum(t)}</text></g>)}
+        {ticks.map((t) => <g key={t}><line x1={pad.l} x2={w - pad.r} y1={y(t)} y2={y(t)} stroke="var(--grid)" strokeDasharray={t ? "2 4" : undefined} /><text x={pad.l - 6} y={y(t) + 3} textAnchor="end" fontSize={10} fill="var(--text-secondary)">{fmtNum(t)}</text></g>)}
         {data.map((d, i) => {
           const cx = pad.l + band * i + band / 2;
           let acc = 0;
@@ -192,11 +223,11 @@ export function BarList({ items, format = fmtNum, color = "var(--series-1)" }: {
   const max = Math.max(1, ...items.map((i) => i.value));
   if (!items.length) return <div className="text-sm text-fg-muted py-6 text-center">Noch keine Daten im Zeitraum.</div>;
   return (
-    <ul className="space-y-2">
+    <ul className="space-y-3">
       {items.map((i) => (
         <li key={i.key} title={i.hint} className="text-sm">
-          <div className="flex items-center gap-2 mb-1"><span className="flex-1 min-w-0 truncate">{i.label}</span><span className="tabular-nums text-fg-strong">{format(i.value)}</span></div>
-          <div className="h-2 rounded-full bg-bg-active overflow-hidden"><div className="h-full rounded-full" style={{ width: `${Math.max(2, (i.value / max) * 100)}%`, background: color }} /></div>
+          <div className="flex items-center gap-2 mb-1.5"><span className="flex-1 min-w-0 truncate text-fg">{i.label}</span><span className="tabular-nums text-fg-strong font-medium">{format(i.value)}</span></div>
+          <div className="h-1.5 rounded-full bg-bg-3 overflow-hidden"><div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.max(2, (i.value / max) * 100)}%`, background: color }} /></div>
         </li>
       ))}
     </ul>
@@ -206,10 +237,10 @@ export function BarList({ items, format = fmtNum, color = "var(--series-1)" }: {
 // ---------- Anteilsbalken (ein Ganzes, mehrere Teile) ----------
 export function SegmentBar({ parts }: { parts: { label: string; value: number; color: string }[] }) {
   const total = parts.reduce((a, p) => a + p.value, 0);
-  if (!total) return <div className="h-2 rounded-full bg-bg-active" />;
+  if (!total) return <div className="h-2.5 rounded-full bg-bg-3" />;
   return (
     <div>
-      <div className="flex h-2 rounded-full overflow-hidden gap-[2px]">{parts.filter((p) => p.value > 0).map((p) => <div key={p.label} title={`${p.label}: ${fmtNum(p.value)}`} style={{ flex: p.value, background: p.color }} />)}</div>
+      <div className="flex h-2.5 rounded-full overflow-hidden gap-[2px]">{parts.filter((p) => p.value > 0).map((p) => <div key={p.label} title={`${p.label}: ${fmtNum(p.value)}`} style={{ flex: p.value, background: p.color }} />)}</div>
       <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-fg-muted">{parts.map((p) => <span key={p.label} className="flex items-center gap-1.5"><Key color={p.color} bar />{p.label} <b className="text-fg">{fmtNum(p.value)}</b></span>)}</div>
     </div>
   );
@@ -221,10 +252,7 @@ function isoWeek(dt: Date) { const t = new Date(Date.UTC(dt.getFullYear(), dt.ge
 
 export function RangePicker({ value, onChange }: { value: number; onChange: (d: number) => void }) {
   return (
-    <div className="inline-flex bg-bg-1 rounded-md p-0.5 text-sm" role="radiogroup" aria-label="Zeitraum">
-      {[[7, "7 Tage"], [30, "30 Tage"], [90, "90 Tage"], [365, "1 Jahr"]].map(([d, l]) => (
-        <button key={d} role="radio" aria-checked={value === d} onClick={() => onChange(d as number)} className={`px-3 py-1 rounded ${value === d ? "bg-bg-active text-fg-strong font-medium" : "text-fg-muted hover:text-fg"}`}>{l}</button>
-      ))}
-    </div>
+    <Segmented size="sm" value={String(value)} onChange={(v) => onChange(Number(v))}
+      options={[{ value: "7", label: "7 Tage" }, { value: "30", label: "30 Tage" }, { value: "90", label: "90 Tage" }, { value: "365", label: "1 Jahr" }]} />
   );
 }

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { applyAppIcon, applyCustomTheme, playNotifySound } from "./premium";
 import { api, getSocket, closeSocket } from "./api";
 import { bindVoiceSocket } from "./voice";
+import { applyAppearance } from "./settings/appearance";
 
 export const P = {
   VIEW_CHANNEL: 1 << 0, SEND_MESSAGES: 1 << 1, MANAGE_MESSAGES: 1 << 2, MANAGE_CHANNELS: 1 << 3, MANAGE_ROLES: 1 << 4,
@@ -64,6 +65,7 @@ export const useStore = create<State>((set, get) => ({
     applyAppIcon(me.prefs?.appIcon ?? "default");
     document.documentElement.dataset.compact = me.prefs?.compact ? "1" : "";
     document.documentElement.style.fontSize = me.prefs?.fontScale ? `${me.prefs.fontScale}%` : "";
+    applyAppearance(me); // Theme „auto“, Akzentfarbe, Bewegung reduzieren
     set({ me });
   },
   loadGuilds: async () => {

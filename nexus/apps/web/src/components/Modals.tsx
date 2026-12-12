@@ -1,14 +1,21 @@
-import { useEffect, useState } from "react";
-import { Copy, Hash, Volume2, Megaphone, MessagesSquare, Mic2, Database, FileText, HardDrive, Sparkles, Monitor, Apple, Terminal } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import {
+  Copy, Hash, Volume2, Megaphone, MessagesSquare, Mic2, Database, FileText, HardDrive, Sparkles, Monitor, Apple, Terminal, FolderTree, Plus, Server, Link2,
+  UserRound, LogOut, AlertTriangle, MessageCircle, MonitorUp, BarChart2, GitBranch, Download, Briefcase, Users, Check, Upload, Search, X, Lock, ImagePlus,
+} from "lucide-react";
 import { useStore } from "../store";
 import { api, fmtTime, fmtBytes, BASE } from "../api";
-import { Modal, Btn, Input, Textarea, Toggle, Avatar, toast } from "./ui";
+import { Modal, Button, IconButton, Input, Textarea, Select, Switch, Avatar, EmptyState, toast } from "./ui";
+import { motion, spring, tween, DUR, springBouncy, AnimatePresence } from "../design/motion";
+import { playUi } from "../design/sounds";
 import { toggleScreen } from "../voice";
-import { DisplayName, GuildTag, ProfileEffect, RoleIcon } from "../premium";
+import { GuildTag, RoleIcon } from "../premium";
 import { uploadFile } from "../upload";
 import UserSettings from "./UserSettings";
 import GuildSettings from "./GuildSettings";
 import ChannelSettings from "./ChannelSettings";
+import { ProfileCard, ProfileSection } from "../settings/ProfileCard";
 
 export async function uploadAsset(file: File): Promise<string> {
   const r = await uploadFile(file, { asset: true });
@@ -28,7 +35,7 @@ export default function Modals() {
     case "guildSettings": return <GuildSettings guild={p.guild} tab={p.tab} />;
     case "guildProfile": return <GuildProfile guild={p.guild} />;
     case "leaveGuild": return <LeaveGuild guild={p.guild} />;
-    case "userSettings": return <UserSettings />;
+    case "userSettings": return <UserSettings tab={p.tab} />;
     case "profile": return <Profile userId={p.userId} />;
     case "newDm": return <NewDm />;
     case "quickSwitch": return <NewDm />;
@@ -40,126 +47,200 @@ export default function Modals() {
   }
 }
 const close = () => useStore.getState().openModal("");
+const cx = (...c: unknown[]) => c.filter(Boolean).join(" ");
 
+/** Auswahl-Kachel mit Ring + Haken (Vorlagen, Kanaltypen, Qualität …). */
+function Tile({ selected, onClick, children, className = "" }: { selected: boolean; onClick: () => void; children: React.ReactNode; className?: string }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={selected}
+      className={cx("press relative text-left rounded-[14px] p-3 transition-colors border", selected ? "border-transparent bg-brand/10" : "border-[var(--separator)] bg-bg-2 hover:bg-bg-hover", className)}
+      style={selected ? { boxShadow: "0 0 0 2px var(--brand)" } : undefined}>
+      <AnimatePresence>
+        {selected && (
+          <motion.span className="absolute top-2 right-2 w-[18px] h-[18px] rounded-full bg-brand text-brand-fg flex items-center justify-center"
+            initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.3, opacity: 0 }} transition={springBouncy}>
+            <Check size={11} strokeWidth={3} />
+          </motion.span>
+        )}
+      </AnimatePresence>
+      {children}
+    </button>
+  );
+}
+const TileIcon = ({ icon: I, color }: { icon: any; color: string }) => (
+  <span className="w-9 h-9 rounded-[10px] flex items-center justify-center text-white shrink-0" style={{ background: `linear-gradient(180deg, color-mix(in oklab, ${color} 80%, white), ${color})`, boxShadow: "inset 0 0.5px 0 rgb(255 255 255 / .35)" }}><I size={18} strokeWidth={2.1} /></span>
+);
+
+// ---------------------------------------------------------------- Server anlegen
+const TEMPLATES = [
+  { id: "business" as const, icon: Briefcase, color: "#5e5ce6", title: "Business / Team", text: "Für eure Firma oder euer Projekt.", features: ["Kanäle", "Kunden-CRM", "Aufgaben", "Wiki", "Datenträger"] },
+  { id: "community" as const, icon: Users, color: "#30b956", title: "Community", text: "Für Gruppen, Vereine und Freunde.", features: ["Kanäle", "Aufgaben", "Wiki", "Datenträger"] },
+];
 function CreateGuild() {
   const [name, setName] = useState(`Server von ${useStore.getState().me.display_name}`);
   const [template, setTemplate] = useState<"community" | "business">("business");
   const [icon, setIcon] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+  const iconUrl = useMemo(() => (icon ? URL.createObjectURL(icon) : null), [icon]);
   const create = async () => {
-    const iconUrl = icon ? await uploadAsset(icon) : null;
-    const g = await api("/guilds", { body: { name, iconUrl, template } });
-    await useStore.getState().loadGuilds();
-    close(); useStore.getState().select(g.id);
+    setBusy(true);
+    try {
+      const iconUrl = icon ? await uploadAsset(icon) : null;
+      const g = await api("/guilds", { body: { name, iconUrl, template } });
+      await useStore.getState().loadGuilds();
+      playUi("success");
+      close(); useStore.getState().select(g.id);
+    } catch (e: any) { toast(e.message); setBusy(false); }
   };
   return (
-    <Modal title="Server erstellen" footer={<Btn onClick={create} disabled={!name}>Erstellen</Btn>}>
-      <p className="text-fg-muted text-sm mb-4">Dein Server ist dein Workspace: Chats, Calls, Datenträger, Datenbank, Wiki und Claude.</p>
-      <div className="grid grid-cols-2 gap-2 mb-4">
-        {[["business", "Business / Team", "Kanäle + Kunden-CRM, Aufgaben, Wiki, Datenträger"], ["community", "Community", "Kanäle, Aufgaben, Wiki, Datenträger"]].map(([k, t, d]) => (
-          <button key={k} onClick={() => setTemplate(k as any)} className={`text-left p-3 rounded border-2 ${template === k ? "border-brand bg-brand/10" : "border-bg-active"}`}><div className="font-semibold">{t}</div><div className="text-xs text-fg-muted">{d}</div></button>
+    <Modal title="Server erstellen" subtitle="Dein Server ist euer Workspace: Chats, Calls, Daten, Wiki und Claude." icon={<Server size={18} />} size="lg"
+      footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={create} disabled={!name.trim()} loading={busy}>Erstellen</Button></>}>
+      <div className="section-label mb-2">Vorlage</div>
+      <div className="grid grid-cols-2 gap-2.5 mb-5">
+        {TEMPLATES.map((t) => (
+          <Tile key={t.id} selected={template === t.id} onClick={() => setTemplate(t.id)} className="!p-4">
+            <TileIcon icon={t.icon} color={t.color} />
+            <div className="text-[14px] font-semibold text-fg-strong mt-3">{t.title}</div>
+            <div className="text-[12.5px] text-fg-muted mt-0.5">{t.text}</div>
+            <div className="flex flex-wrap gap-1 mt-3">{t.features.map((f) => <span key={f} className="text-[11px] font-medium px-1.5 h-5 inline-flex items-center rounded-md bg-bg-3 text-fg">{f}</span>)}</div>
+          </Tile>
         ))}
       </div>
-      <label className="flex items-center gap-3 mb-3 cursor-pointer">
-        <div className="w-16 h-16 rounded-full border-2 border-dashed border-fg-muted flex items-center justify-center overflow-hidden">{icon ? <img src={URL.createObjectURL(icon)} className="w-full h-full object-cover" /> : <span className="text-xs">ICON</span>}</div>
-        <span className="text-sm text-fg-muted">Icon hochladen (auch animiertes GIF)</span>
-        <input type="file" accept="image/*" hidden onChange={(e) => setIcon(e.target.files?.[0] ?? null)} />
-      </label>
-      <Input label="Servername" value={name} onChange={(e: any) => setName(e.target.value)} />
+      <div className="flex items-center gap-4">
+        <label className="press relative w-[72px] h-[72px] rounded-[20px] border-2 border-dashed border-[var(--field-border-hover)] flex flex-col items-center justify-center overflow-hidden cursor-pointer text-fg-muted hover:text-fg hover:bg-bg-hover shrink-0" title="Icon hochladen">
+          {iconUrl ? <img src={iconUrl} alt="" className="w-full h-full object-cover" /> : <><ImagePlus size={20} /><span className="text-[10.5px] mt-0.5 font-medium">Icon</span></>}
+          <input type="file" accept="image/*" hidden onChange={(e) => setIcon(e.target.files?.[0] ?? null)} />
+        </label>
+        <div className="flex-1">
+          <Input label="Servername" value={name} onChange={(e: any) => setName(e.target.value)} onKeyDown={(e: any) => e.key === "Enter" && name.trim() && create()} autoFocus wrapClassName="!mb-1" />
+          <div className="text-[12px] text-fg-subtle">Icon optional, auch animiertes GIF. Alles lässt sich später ändern.</div>
+        </div>
+      </div>
     </Modal>
   );
 }
 
+// ---------------------------------------------------------------- Beitreten
 function JoinInvite({ code: initial }: { code?: string }) {
   const [code, setCode] = useState(initial ?? "");
   const [info, setInfo] = useState<any>(null);
   const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
   const parsed = code.trim().split("/").pop() ?? "";
   useEffect(() => { setInfo(null); setErr(""); if (parsed.length >= 2) api(`/invites/${parsed}`).then(setInfo).catch(() => {}); }, [parsed]);
   const join = async () => {
-    try { const g = await api(`/invites/${parsed}`, { method: "POST", body: {} }); await useStore.getState().loadGuilds(); close(); useStore.getState().select(g.id); }
-    catch (e: any) { setErr(e.message); }
+    setBusy(true);
+    try { const g = await api(`/invites/${parsed}`, { method: "POST", body: {} }); await useStore.getState().loadGuilds(); playUi("join"); close(); useStore.getState().select(g.id); }
+    catch (e: any) { setErr(e.message); setBusy(false); }
   };
   return (
-    <Modal title="Einem Server beitreten" footer={<Btn onClick={join} disabled={!parsed}>Beitreten</Btn>}>
-      <Input label="Einladungslink oder Code" value={code} onChange={(e: any) => setCode(e.target.value)} placeholder="https://…/invite/abc123" autoFocus />
-      {info && (
-        <div className="rounded-lg overflow-hidden bg-bg-0" style={info.splash_url ? { background: `linear-gradient(#0008, #000c), url(${info.splash_url}) center/cover` } : undefined}>
-          {info.banner_url && !info.splash_url && <div className="h-20" style={{ background: `url(${info.banner_url}) center/cover` }} />}
-          <div className={`flex items-center gap-3 p-3 ${info.splash_url ? "py-8" : ""}`}>
-            <Avatar user={{ display_name: info.name, avatar_url: info.icon_url }} size={48} />
-            <div className="min-w-0">
-              <div className="font-semibold text-fg-strong flex items-center gap-1">{info.name}{info.tag && <GuildTag tag={{ tag: info.tag, badge: info.tag_badge }} />}</div>
-              <div className="text-xs text-fg-muted">{info.members} Mitglieder</div>
-              {info.description && <div className="text-xs mt-1 line-clamp-2">{info.description}</div>}
+    <Modal title="Einem Server beitreten" subtitle="Füge einen Einladungslink oder Code ein." icon={<Link2 size={18} />}
+      footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={join} disabled={!parsed} loading={busy}>Beitreten</Button></>}>
+      <Input label="Einladungslink oder Code" value={code} onChange={(e: any) => setCode(e.target.value)} placeholder="https://…/invite/abc123" autoFocus error={err || undefined} />
+      <AnimatePresence>
+        {info && (
+          <motion.div className="rounded-2xl overflow-hidden surface mt-1" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}
+            style={info.splash_url ? { background: `linear-gradient(#0007, #000c), url(${info.splash_url}) center/cover` } : undefined}>
+            {info.banner_url && !info.splash_url && <div className="h-20" style={{ background: `url(${info.banner_url}) center/cover` }} />}
+            <div className={cx("flex items-center gap-3 p-4", info.splash_url && "py-8 text-white")}>
+              <div className="rounded-[14px] overflow-hidden"><Avatar user={{ display_name: info.name, avatar_url: info.icon_url }} size={52} /></div>
+              <div className="min-w-0">
+                <div className={cx("text-[15px] font-semibold flex items-center gap-1", info.splash_url ? "text-white" : "text-fg-strong")}>{info.name}{info.tag && <GuildTag tag={{ tag: info.tag, badge: info.tag_badge }} />}</div>
+                <div className={cx("text-[12.5px] flex items-center gap-1.5", info.splash_url ? "text-white/80" : "text-fg-muted")}><span className="w-2 h-2 rounded-full bg-ok" />{info.members} Mitglieder</div>
+                {info.description && <div className="text-[12.5px] mt-1 line-clamp-2">{info.description}</div>}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
-      {err && <div className="text-danger text-sm mt-2">{err}</div>}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Modal>
   );
 }
 
+// ---------------------------------------------------------------- Einladen
 function Invite({ guild }: { guild: any }) {
   const [link, setLink] = useState("");
   const [opts, setOpts] = useState({ expiresHours: 168, maxUses: 0 });
-  const make = async () => {
-    const r = await api(`/guilds/${guild.id}/invites`, { body: { expiresHours: opts.expiresHours || undefined, maxUses: opts.maxUses || undefined } });
+  const [copied, setCopied] = useState(false);
+  const make = async (o = opts) => {
+    setLink("");
+    const r = await api(`/guilds/${guild.id}/invites`, { body: { expiresHours: o.expiresHours || undefined, maxUses: o.maxUses || undefined } });
     setLink(`${location.origin}/invite/${r.code}`);
   };
   useEffect(() => { make(); }, []);
+  const set = (p: Partial<typeof opts>) => { const o = { ...opts, ...p }; setOpts(o); make(o); };
+  const copy = () => { navigator.clipboard.writeText(link); setCopied(true); toast("Kopiert!"); setTimeout(() => setCopied(false), 1600); };
   return (
-    <Modal title={`Freunde auf ${guild.name} einladen`}>
-      <div className="flex bg-bg-0 rounded p-1 mb-3"><input readOnly value={link} className="flex-1 bg-transparent px-2 outline-none" />
-        <Btn onClick={() => { navigator.clipboard.writeText(link); toast("Kopiert!"); }} className="flex items-center gap-1"><Copy size={14} />Kopieren</Btn></div>
-      <div className="flex gap-2 text-sm">
-        <select value={opts.expiresHours} onChange={(e) => setOpts({ ...opts, expiresHours: Number(e.target.value) })} className="bg-bg-0 rounded px-2 py-1"><option value={1}>1 Stunde</option><option value={24}>1 Tag</option><option value={168}>7 Tage</option><option value={0}>Nie</option></select>
-        <select value={opts.maxUses} onChange={(e) => setOpts({ ...opts, maxUses: Number(e.target.value) })} className="bg-bg-0 rounded px-2 py-1"><option value={0}>unbegrenzt</option><option value={1}>1 Nutzung</option><option value={5}>5</option><option value={25}>25</option></select>
-        <Btn kind="secondary" onClick={make}>Neuen Link</Btn>
+    <Modal title="Leute einladen" subtitle={<>auf <b className="text-fg">{guild.name}</b></>} icon={<UserRound size={18} />}>
+      <div className="section-label mb-1.5">Einladungslink</div>
+      <div className="field !p-1 !pl-3 flex items-center gap-2 mb-4">
+        {link ? <input readOnly value={link} onFocus={(e) => e.currentTarget.select()} className="flex-1 bg-transparent outline-none text-[13.5px] font-mono min-w-0" aria-label="Einladungslink" />
+          : <div className="flex-1"><div className="skeleton h-4 w-3/4" /></div>}
+        <Button size="sm" onClick={copy} disabled={!link} icon={copied ? <Check size={13} /> : <Copy size={13} />} kind={copied ? "success" : "primary"}>{copied ? "Kopiert" : "Kopieren"}</Button>
       </div>
-      {guild.vanity && <div className="text-xs text-fg-muted mt-3">Vanity-URL: {location.origin}/invite/{guild.vanity}</div>}
+      <div className="grid grid-cols-2 gap-3">
+        <Select label="Läuft ab nach" value={opts.expiresHours} onChange={(e: any) => set({ expiresHours: Number(e.target.value) })}><option value={1}>1 Stunde</option><option value={24}>1 Tag</option><option value={168}>7 Tage</option><option value={0}>Nie</option></Select>
+        <Select label="Max. Nutzungen" value={opts.maxUses} onChange={(e: any) => set({ maxUses: Number(e.target.value) })}><option value={0}>Unbegrenzt</option><option value={1}>1 Nutzung</option><option value={5}>5</option><option value={25}>25</option></Select>
+      </div>
+      <div className="flex items-center justify-between">
+        {guild.vanity ? <div className="text-[12px] text-fg-muted">Vanity-URL: <span className="font-mono">{location.origin}/invite/{guild.vanity}</span></div> : <span />}
+        <Button kind="ghost" size="sm" onClick={() => make()}>Neuen Link</Button>
+      </div>
     </Modal>
   );
 }
 
-const TYPES: [string, any, string, string][] = [
-  ["text", Hash, "Text", "Nachrichten, Bilder, GIFs, Emojis, Meinungen"],
-  ["voice", Volume2, "Sprache", "Gemeinsam abhängen: Sprache, Video, Bildschirm"],
-  ["claude", Sparkles, "Claude", "Jede Nachricht geht an Claude, der im Workspace mitarbeitet"],
-  ["database", Database, "Datenbank", "Tabellen wie CRM, Aufgaben, Bestellungen (Tabelle, Kanban, Kalender)"],
-  ["docs", FileText, "Wiki / Docs", "Seiten in Markdown für Wissen und Projektstand"],
-  ["files", HardDrive, "Datenträger", "Dateiablage mit Ordnern und Versionen (bis 50 GB pro Datei)"],
-  ["forum", MessagesSquare, "Forum", "Organisierte Beiträge mit Threads und Tags"],
-  ["announcement", Megaphone, "Ankündigung", "Wichtige Updates, nur Moderatoren posten"],
-  ["stage", Mic2, "Bühne", "Events mit Sprechern und Publikum"],
-  ["category", Hash, "Kategorie", "Kanäle gruppieren"],
+// ---------------------------------------------------------------- Kanal anlegen
+const TYPES: [string, any, string, string, string][] = [
+  ["text", Hash, "Text", "Nachrichten, Bilder, GIFs, Emojis", "#5e5ce6"],
+  ["voice", Volume2, "Sprache", "Sprache, Video, Bildschirm teilen", "#30b956"],
+  ["claude", Sparkles, "Claude", "Jede Nachricht geht an Claude", "#d97757"],
+  ["database", Database, "Datenbank", "Tabellen wie CRM, Aufgaben, Bestellungen", "#0a84ff"],
+  ["docs", FileText, "Wiki / Docs", "Seiten in Markdown für Wissen", "#ff9f0a"],
+  ["files", HardDrive, "Datenträger", "Dateiablage mit Ordnern und Versionen", "#64a0b4"],
+  ["forum", MessagesSquare, "Forum", "Beiträge mit Threads und Tags", "#af52de"],
+  ["announcement", Megaphone, "Ankündigung", "Wichtige Updates, nur Moderatoren posten", "#ff375f"],
+  ["stage", Mic2, "Bühne", "Events mit Sprechern und Publikum", "#ff6b3d"],
+  ["category", FolderTree, "Kategorie", "Kanäle gruppieren", "#8e8e93"],
 ];
 function CreateChannel({ guild, parentId }: { guild: any; parentId?: string }) {
   const [type, setType] = useState("text");
   const [name, setName] = useState("");
   const [priv, setPriv] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const t = TYPES.find((x) => x[0] === type)!;
+  const slug = type === "category" ? name : name.toLowerCase().replace(/\s+/g, "-");
   const create = async () => {
+    setBusy(true);
     try {
-      const r = await api(`/guilds/${guild.id}/channels`, { body: { name, type, parentId: type === "category" ? null : parentId ?? null, private: priv } });
-      await useStore.getState().reloadGuild(guild.id); close(); if (type !== "category") useStore.getState().select(guild.id, r.id);
-    } catch (e: any) { toast(e.message); }
+      const r = await api(`/guilds/${guild.id}/channels`, { body: { name: slug, type, parentId: type === "category" ? null : parentId ?? null, private: priv } });
+      await useStore.getState().reloadGuild(guild.id); playUi("success"); close(); if (type !== "category") useStore.getState().select(guild.id, r.id);
+    } catch (e: any) { toast(e.message); setBusy(false); }
   };
+  const TIcon = t[1];
   return (
-    <Modal title="Kanal erstellen" footer={<Btn onClick={create} disabled={!name}>Kanal erstellen</Btn>}>
-      <div className="text-xs font-bold uppercase text-fg-muted mb-2">Kanaltyp</div>
-      <div className="space-y-1 mb-4 max-h-72 overflow-y-auto">
-        {TYPES.map(([k, I, l, d]) => (
-          <button key={k} onClick={() => setType(k)} className={`w-full flex items-center gap-3 p-2.5 rounded text-left ${type === k ? "bg-bg-active" : "bg-bg-0/40 hover:bg-bg-hover"}`}>
-            <I size={22} className={k === "claude" ? "text-claude" : ""} /><div><div className="font-medium">{l}</div><div className="text-xs text-fg-muted">{d}</div></div>
-          </button>
+    <Modal title={type === "category" ? "Kategorie erstellen" : "Kanal erstellen"} subtitle={guild.name} icon={<Plus size={18} />} size="lg"
+      footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={create} disabled={!name.trim()} loading={busy}>{type === "category" ? "Kategorie erstellen" : "Kanal erstellen"}</Button></>}>
+      <div className="section-label mb-2">Typ</div>
+      <div className="grid grid-cols-2 gap-2 mb-5">
+        {TYPES.map(([k, I, l, d, c]) => (
+          <Tile key={k} selected={type === k} onClick={() => setType(k)} className="!p-2.5 flex items-center gap-3">
+            <TileIcon icon={I} color={c} />
+            <div className="min-w-0 pr-5"><div className="text-[13.5px] font-semibold text-fg-strong">{l}</div><div className="text-[12px] text-fg-muted truncate">{d}</div></div>
+          </Tile>
         ))}
       </div>
-      <Input label="Name" value={name} onChange={(e: any) => setName(e.target.value)} placeholder="neuer-kanal" />
-      <Toggle checked={priv} onChange={setPriv} label="Privater Kanal (nur du und Admins sehen ihn zunächst)" />
+      <Input label="Name" value={name} onChange={(e: any) => setName(e.target.value)} placeholder={type === "category" ? "Projekte" : "neuer-kanal"} icon={<TIcon size={14} />} autoFocus
+        onKeyDown={(e: any) => e.key === "Enter" && name.trim() && create()} hint={type !== "category" && name !== slug ? `wird zu #${slug}` : undefined} />
+      <div className="surface flex items-center justify-between gap-4 px-4 py-3">
+        <div className="flex items-center gap-3"><Lock size={16} className="text-fg-muted" /><div><div className="text-[13.5px] font-medium text-fg-strong">Privat</div><div className="text-[12.5px] text-fg-muted">Nur du und Admins sehen ihn zunächst.</div></div></div>
+        <Switch checked={priv} onChange={setPriv} label="Privater Kanal" />
+      </div>
     </Modal>
   );
 }
 
+// ---------------------------------------------------------------- Server-Profil
 function GuildProfile({ guild }: { guild: any }) {
   const { me, members } = useStore();
   const m = (members[guild.id] ?? []).find((x: any) => x.id === me.id);
@@ -167,163 +248,221 @@ function GuildProfile({ guild }: { guild: any }) {
   const [bio, setBio] = useState(m?.guild_bio ?? "");
   const [av, setAv] = useState<File | null>(null);
   const [banner, setBanner] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+  const avUrl = useMemo(() => (av ? URL.createObjectURL(av) : null), [av]);
+  const bannerUrl = useMemo(() => (banner ? URL.createObjectURL(banner) : null), [banner]);
   const save = async () => {
-    const body: any = { nick: nick || null, guildBio: bio || null };
-    if (av) body.guildAvatarUrl = await uploadAsset(av);
-    if (banner) body.guildBannerUrl = await uploadAsset(banner);
-    await api(`/guilds/${guild.id}/members/${me.id}`, { method: "PATCH", body }); await useStore.getState().loadMembers?.(guild.id); close(); toast("Server-Profil gespeichert");
+    setBusy(true);
+    try {
+      const body: any = { nick: nick || null, guildBio: bio || null };
+      if (av) body.guildAvatarUrl = await uploadAsset(av);
+      if (banner) body.guildBannerUrl = await uploadAsset(banner);
+      await api(`/guilds/${guild.id}/members/${me.id}`, { method: "PATCH", body }); await useStore.getState().loadMembers?.(guild.id); close(); toast("Server-Profil gespeichert");
+    } catch (e: any) { toast(e.message); setBusy(false); }
   };
   const reset = async () => { await api(`/guilds/${guild.id}/members/${me.id}`, { method: "PATCH", body: { nick: null, guildAvatarUrl: null, guildBannerUrl: null, guildBio: null } }); close(); toast("Server-Profil zurückgesetzt"); };
+  const fileBtn = (label: string, f: File | null, set: (f: File | null) => void) => (
+    <label className="press flex items-center gap-2 h-9 px-3 rounded-[10px] text-[13px] font-medium cursor-pointer bg-bg-3 border border-[var(--separator)] hover:bg-bg-active min-w-0">
+      <Upload size={14} className="shrink-0" /><span className="truncate">{f ? f.name : label}</span>
+      <input type="file" accept="image/*" hidden onChange={(e) => set(e.target.files?.[0] ?? null)} />
+    </label>
+  );
   return (
-    <Modal title="Server-Profil" footer={<><Btn kind="ghost" onClick={reset}>Zurücksetzen</Btn><Btn onClick={save}>Speichern</Btn></>}>
-      <p className="text-sm text-fg-muted mb-3">Spitzname, Avatar, Banner und „Über mich“ nur auf <b>{guild.name}</b>.</p>
-      <Input label="Spitzname" value={nick} onChange={(e: any) => setNick(e.target.value)} placeholder={me.display_name} maxLength={32} />
-      <Textarea label="Über mich (nur hier)" rows={3} maxLength={190} value={bio} onChange={(e: any) => setBio(e.target.value)} placeholder={me.bio} />
-      <div className="grid grid-cols-2 gap-3">
-        <label className="block text-sm cursor-pointer"><span className="text-xs font-bold uppercase text-fg-muted">Server-Avatar (GIF möglich)</span><input type="file" accept="image/*" className="block mt-1 text-xs" onChange={(e) => setAv(e.target.files?.[0] ?? null)} /></label>
-        <label className="block text-sm cursor-pointer"><span className="text-xs font-bold uppercase text-fg-muted">Server-Banner</span><input type="file" accept="image/*" className="block mt-1 text-xs" onChange={(e) => setBanner(e.target.files?.[0] ?? null)} /></label>
+    <Modal title="Server-Profil" subtitle={<>Nur auf <b className="text-fg">{guild.name}</b> sichtbar</>} icon={<UserRound size={18} />} size="lg"
+      footer={<><Button kind="ghost" className="mr-auto" onClick={reset}>Zurücksetzen</Button><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={save} loading={busy}>Speichern</Button></>}>
+      <div className="flex gap-5">
+        <div className="flex-1 min-w-0">
+          <Input label="Spitzname" value={nick} onChange={(e: any) => setNick(e.target.value)} placeholder={me.display_name} maxLength={32} />
+          <Textarea label="Über mich (nur hier)" hint={`${bio.length}/190`} rows={3} maxLength={190} value={bio} onChange={(e: any) => setBio(e.target.value)} placeholder={me.bio} />
+          <div className="grid grid-cols-2 gap-2">{fileBtn("Server-Avatar", av, setAv)}{fileBtn("Server-Banner", banner, setBanner)}</div>
+          <p className="text-[12px] text-fg-subtle mt-2">GIFs werden animiert. Leere Felder nutzen dein normales Profil.</p>
+        </div>
+        <div className="w-[250px] shrink-0">
+          <ProfileCard compact user={{ ...me, avatar_url: avUrl ?? m?.guild_avatar_url ?? me.avatar_url }} nick={nick || null} banner={bannerUrl ?? m?.guild_banner_url ?? me.banner_url} accent={me.accent_color} status={me.status}>
+            {(bio || me.bio) && <div className="mt-3 glass-subtle rounded-xl p-3"><ProfileSection title="Über mich"><span className="whitespace-pre-wrap line-clamp-4">{bio || me.bio}</span></ProfileSection></div>}
+          </ProfileCard>
+        </div>
       </div>
     </Modal>
   );
 }
 
+// ---------------------------------------------------------------- Verlassen / Löschen
 function LeaveGuild({ guild }: { guild: any }) {
   const { me } = useStore();
   const owner = guild.owner_id === me.id;
+  const [confirmName, setConfirmName] = useState("");
+  const [busy, setBusy] = useState(false);
   const go = async () => {
-    if (owner) await api(`/guilds/${guild.id}`, { method: "DELETE" }); else await api(`/guilds/${guild.id}/members/${me.id}`, { method: "DELETE" });
-    await useStore.getState().loadGuilds(); close(); useStore.getState().select(null, null);
+    setBusy(true);
+    try {
+      if (owner) await api(`/guilds/${guild.id}`, { method: "DELETE" }); else await api(`/guilds/${guild.id}/members/${me.id}`, { method: "DELETE" });
+      await useStore.getState().loadGuilds(); close(); useStore.getState().select(null, null);
+    } catch (e: any) { toast(e.message); setBusy(false); }
   };
   return (
-    <Modal title={owner ? `„${guild.name}“ löschen` : `„${guild.name}“ verlassen`} footer={<><Btn kind="ghost" onClick={close}>Abbrechen</Btn><Btn kind="danger" onClick={go}>{owner ? "Server löschen" : "Verlassen"}</Btn></>}>
-      <p className="text-fg-muted">{owner ? "Du bist Besitzer. Der Server wird mit allen Nachrichten, Dateien und Tabellen dauerhaft gelöscht." : "Bist du sicher? Du kannst nur mit einer neuen Einladung zurückkehren."}</p>
+    <Modal title={owner ? `„${guild.name}“ löschen` : `„${guild.name}“ verlassen`} icon={owner ? <AlertTriangle size={18} className="text-danger" /> : <LogOut size={18} />} size="sm"
+      footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button kind="danger" onClick={go} loading={busy} disabled={owner && confirmName !== guild.name}>{owner ? "Server löschen" : "Verlassen"}</Button></>}>
+      <p className="text-[13.5px] text-fg-muted">{owner ? "Du bist Besitzer. Der Server wird mit allen Nachrichten, Dateien und Tabellen dauerhaft gelöscht." : "Bist du sicher? Du kannst nur mit einer neuen Einladung zurückkehren."}</p>
+      {owner && <Input label={<>Gib zur Bestätigung <b className="text-fg">{guild.name}</b> ein</>} value={confirmName} onChange={(e: any) => setConfirmName(e.target.value)} wrapClassName="mt-4 !mb-0" autoFocus />}
     </Modal>
   );
 }
 
+// ---------------------------------------------------------------- Profil (Karte)
 function Profile({ userId }: { userId: string }) {
   const [u, setU] = useState<any>(null);
   const { me, guildId, members, loadDms, select } = useStore();
-  useEffect(() => { api(`/users/${userId}`).then(setU); }, [userId]);
-  if (!u) return null;
+  useEffect(() => { api(`/users/${userId}`).then(setU); playUi("open"); }, [userId]);
+  useEffect(() => { const h = (e: KeyboardEvent) => e.key === "Escape" && close(); window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h); }, []);
   const member = (members[guildId ?? ""] ?? []).find((m: any) => m.id === userId);
   const guild = useStore.getState().guilds.find((g) => g.id === guildId);
   const roles = (guild?.roles.filter((r) => member?.role_ids?.includes(r.id) && !r.is_everyone) ?? []).sort((a, b) => b.position - a.position);
   const topRole = roles.find((r) => r.color !== "#99aab5");
-  const theme = u.profile_theme ?? {};
-  const banner = member?.guild_banner_url ?? u.banner_url;
-  const bio = member?.guild_bio || u.bio;
   const dm = async () => { const r = await api("/dms", { body: { userIds: [userId] } }); await loadDms(); close(); select(null, r.id); };
   const badges: [string, string][] = [];
-  if (!u.is_bot) badges.push(["💎", `Nexus Premium seit ${new Date(u.created_at).toLocaleDateString("de-DE", { month: "short", year: "numeric" })}`]);
-  if (guild && guild.owner_id === userId) badges.push(["👑", "Server-Besitzer"]);
-  if (u.is_bot) badges.push(["🤖", "KI-Mitarbeiter"]);
-  if (Date.now() - new Date(u.created_at).getTime() > 365 * 864e5) badges.push(["🎂", "Seit über einem Jahr dabei"]);
-  if (u.guild_tag) badges.push([u.guild_tag.badge ?? "🏷️", `Trägt den Tag von ${u.guild_tag.name}`]);
-  return (
-    <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center" onMouseDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="relative w-[440px] rounded-xl overflow-hidden shadow-2xl" style={{ background: theme.primary ? `linear-gradient(${theme.primary}, ${theme.secondary ?? theme.primary})` : "var(--bg-1)", padding: theme.primary ? 4 : 0 }}>
-        <ProfileEffect effect={u.profile_effect} />
-        <div className="rounded-lg overflow-hidden" style={{ background: "var(--bg-1)" }}>
-          <div className="h-28" style={{ background: banner ? `url(${banner}) center/cover` : u.accent_color }} />
-          <div className="px-4 -mt-10 flex items-end justify-between">
-            <div className="inline-block rounded-full border-[6px]" style={{ borderColor: "var(--bg-1)" }}><Avatar user={{ ...u, avatar_url: member?.guild_avatar_url ?? u.avatar_url }} size={80} status={u.is_bot ? "online" : u.status} /></div>
-            <div className="flex gap-1 bg-bg-0/60 rounded-lg px-1.5 py-1 mb-1">{badges.map(([i, t]) => <span key={t} title={t} className="text-base cursor-default">{i}</span>)}</div>
-          </div>
-          <div className="p-4 pt-2">
-            <div className="text-xl font-bold text-fg-strong flex items-center gap-2 flex-wrap">
-              <DisplayName user={u} role={topRole} nick={member?.nick} />
-              <GuildTag tag={u.guild_tag} />
-              {u.is_bot && <span className="text-xs bg-claude text-white rounded px-1">KI</span>}
-            </div>
-            <div className="text-fg-muted text-sm">{u.username}{u.pronouns && <> · {u.pronouns}</>}</div>
-            {(u.custom_status || u.status_emoji) && <div className="text-sm mt-1">{u.status_emoji && <span className="mr-1">{u.status_emoji}</span>}{u.custom_status}</div>}
-            <div className="bg-bg-0/50 rounded-lg p-3 mt-3 text-sm space-y-3">
-              {bio && <div><div className="text-xs font-bold uppercase mb-1">Über mich</div><div className="whitespace-pre-wrap">{bio}</div></div>}
+  if (u) {
+    if (!u.is_bot) badges.push(["💎", `Nexus Premium seit ${new Date(u.created_at).toLocaleDateString("de-DE", { month: "short", year: "numeric" })}`]);
+    if (guild && guild.owner_id === userId) badges.push(["👑", "Server-Besitzer"]);
+    if (u.is_bot) badges.push(["🤖", "KI-Mitarbeiter"]);
+    if (Date.now() - new Date(u.created_at).getTime() > 365 * 864e5) badges.push(["🎂", "Seit über einem Jahr dabei"]);
+    if (u.guild_tag) badges.push([u.guild_tag.badge ?? "🏷️", `Trägt den Tag von ${u.guild_tag.name}`]);
+  }
+  const bio = member?.guild_bio || u?.bio;
+  return createPortal(
+    <motion.div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "var(--overlay)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" }}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={tween(DUR.fast)} onMouseDown={(e) => e.target === e.currentTarget && close()}>
+      {u ? (
+        <motion.div role="dialog" aria-modal="true" aria-label={`Profil von ${u.display_name}`} className="w-[400px] max-w-full" initial={{ opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={spring}>
+          <ProfileCard user={{ ...u, avatar_url: member?.guild_avatar_url ?? u.avatar_url }} banner={member?.guild_banner_url ?? u.banner_url} accent={u.accent_color} theme={u.profile_theme}
+            effect={u.profile_effect} status={u.is_bot ? "online" : u.status} badges={badges} nick={member?.nick} role={topRole} pronouns={u.pronouns}
+            footer={userId !== me.id
+              ? <div className="flex gap-2"><Button className="flex-1" icon={<MessageCircle size={15} />} onClick={dm}>Nachricht senden</Button>
+                {!u.is_bot && <Button kind="secondary" onClick={() => api("/relationships", { body: { userId } }).then(() => toast("Anfrage gesendet")).catch((e) => toast(e.message))}>Freund hinzufügen</Button>}</div>
+              : <Button className="w-full" kind="secondary" onClick={() => useStore.getState().openModal("userSettings")}>Profil bearbeiten</Button>}>
+            <div className="glass-subtle rounded-xl p-3 mt-3 space-y-3">
+              {bio && <ProfileSection title="Über mich"><span className="whitespace-pre-wrap">{bio}</span></ProfileSection>}
               <div className="flex gap-6">
-                <div><div className="text-xs font-bold uppercase mb-1">Nexus-Mitglied seit</div>{new Date(u.created_at).toLocaleDateString("de-DE")}</div>
-                {member?.joined_at && <div><div className="text-xs font-bold uppercase mb-1">Auf dem Server seit</div>{new Date(member.joined_at).toLocaleDateString("de-DE")}</div>}
+                <ProfileSection title="Nexus-Mitglied seit">{new Date(u.created_at).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" })}</ProfileSection>
+                {member?.joined_at && <ProfileSection title="Auf dem Server seit">{new Date(member.joined_at).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" })}</ProfileSection>}
               </div>
-              {roles.length > 0 && <div><div className="text-xs font-bold uppercase mb-1">Rollen</div><div className="flex flex-wrap gap-1">{roles.map((r) => (
-                <span key={r.id} className="text-xs bg-bg-1 rounded px-2 py-0.5 flex items-center gap-1">
+              {roles.length > 0 && <ProfileSection title="Rollen"><div className="flex flex-wrap gap-1 mt-0.5">{roles.map((r) => (
+                <span key={r.id} className="text-[12px] bg-bg-3 rounded-full px-2 h-6 flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full" style={{ background: r.style === "holographic" ? "linear-gradient(90deg,#a9c9ff,#ffbbec,#c2ffd8)" : r.style === "gradient" && r.color2 ? `linear-gradient(90deg,${r.color},${r.color2})` : r.color }} />
                   <RoleIcon icon={r.icon} size={12} />{r.name}
-                </span>))}</div></div>}
+                </span>))}</div></ProfileSection>}
             </div>
-            {userId !== me.id ? <div className="flex gap-2 mt-3"><Btn className="flex-1" onClick={dm}>Nachricht senden</Btn>
-              {!u.is_bot && <Btn kind="secondary" onClick={() => api("/relationships", { body: { userId } }).then(() => toast("Anfrage gesendet"))}>Freund hinzufügen</Btn>}</div>
-              : <Btn className="w-full mt-3" onClick={() => useStore.getState().openModal("userSettings")}>Profil bearbeiten</Btn>}
-          </div>
-        </div>
-      </div>
-    </div>
+          </ProfileCard>
+        </motion.div>
+      ) : (
+        <div className="w-[400px] rounded-[20px] glass-strong overflow-hidden"><div className="skeleton h-28 !rounded-none" /><div className="p-4 space-y-2"><div className="skeleton h-5 w-1/2" /><div className="skeleton h-4 w-1/3" /><div className="skeleton h-16 w-full" /></div></div>
+      )}
+    </motion.div>,
+    document.body,
   );
 }
 
+// ---------------------------------------------------------------- Direktnachricht
 function NewDm() {
   const { relationships, loadDms, select } = useStore();
   const [q, setQ] = useState("");
   const [found, setFound] = useState<any[]>([]);
-  const [sel, setSel] = useState<string[]>([]);
+  const [sel, setSel] = useState<any[]>([]);
   useEffect(() => { if (q.length >= 1) api(`/users?q=${encodeURIComponent(q)}`).then(setFound); else setFound([]); }, [q]);
   const friends = relationships.filter((r) => r.state === "friend");
   const list = q ? found : friends;
-  const go = async () => { const r = await api("/dms", { body: { userIds: sel } }); await loadDms(); close(); select(null, r.id); };
+  const toggle = (u: any) => setSel(sel.some((x) => x.id === u.id) ? sel.filter((x) => x.id !== u.id) : [...sel, u]);
+  const go = async () => { const r = await api("/dms", { body: { userIds: sel.map((u) => u.id) } }); await loadDms(); close(); select(null, r.id); };
   return (
-    <Modal title="Direktnachricht / Gruppe" footer={<Btn onClick={go} disabled={!sel.length}>{sel.length > 1 ? "Gruppen-DM erstellen" : "DM öffnen"}</Btn>}>
-      <Input value={q} onChange={(e: any) => setQ(e.target.value)} placeholder="Benutzername suchen" autoFocus />
-      <div className="max-h-72 overflow-y-auto">
-        {list.map((u: any) => (
-          <label key={u.id} className="flex items-center gap-3 p-2 rounded hover:bg-bg-hover cursor-pointer">
-            <Avatar user={u} size={32} /><span className="flex-1">{u.display_name} <span className="text-fg-muted text-sm">{u.username}</span></span>
-            <input type="checkbox" checked={sel.includes(u.id)} onChange={(e) => setSel(e.target.checked ? [...sel, u.id] : sel.filter((x) => x !== u.id))} />
-          </label>
-        ))}
+    <Modal title="Neue Nachricht" subtitle="Direktnachricht oder Gruppe mit bis zu 10 Personen" icon={<MessageCircle size={18} />}
+      footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={go} disabled={!sel.length}>{sel.length > 1 ? "Gruppen-DM erstellen" : "DM öffnen"}</Button></>}>
+      {sel.length > 0 && <div className="flex flex-wrap gap-1.5 mb-2.5">{sel.map((u) => (
+        <span key={u.id} className="inline-flex items-center gap-1.5 h-7 pl-1 pr-1.5 rounded-full bg-brand/15 text-[12.5px] text-fg-strong animate-pop">
+          <Avatar user={u} size={20} />{u.display_name}<button aria-label={`${u.display_name} entfernen`} onClick={() => toggle(u)} className="text-fg-muted hover:text-fg"><X size={12} /></button>
+        </span>))}</div>}
+      <Input value={q} onChange={(e: any) => setQ(e.target.value)} placeholder="Benutzername suchen" autoFocus icon={<Search size={14} />} />
+      {!q && <div className="section-label mb-1 px-1">Freunde</div>}
+      <div className="max-h-72 overflow-y-auto -mx-1">
+        {list.map((u: any) => {
+          const on = sel.some((x) => x.id === u.id);
+          return (
+            <button key={u.id} onClick={() => toggle(u)} className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-bg-hover text-left transition-colors">
+              <Avatar user={u} size={34} status={u.status} /><span className="flex-1 min-w-0"><span className="block text-[13.5px] text-fg-strong font-medium truncate">{u.display_name}</span><span className="block text-[12px] text-fg-muted truncate">{u.username}</span></span>
+              <span className={cx("w-5 h-5 rounded-full flex items-center justify-center transition-colors", on ? "bg-brand text-brand-fg" : "border-2 border-[var(--field-border-hover)]")}>{on && <Check size={12} strokeWidth={3} />}</span>
+            </button>
+          );
+        })}
+        {!list.length && <div className="text-center text-[13px] text-fg-muted py-8">{q ? `Niemand gefunden für „${q}“.` : "Noch keine Freunde. Suche oben nach einem Benutzernamen."}</div>}
       </div>
     </Modal>
   );
 }
 
+// ---------------------------------------------------------------- Bildschirm teilen
 function ScreenShare() {
   const [q, setQ] = useState<"720p30" | "1080p60" | "4k60">("1080p60");
+  const OPTS: [typeof q, string, string][] = [["720p30", "720p", "30 FPS · spart Bandbreite"], ["1080p60", "1080p", "60 FPS · empfohlen"], ["4k60", "4K", "60 FPS · gestochen scharf"]];
   return (
-    <Modal title="Bildschirm teilen" footer={<Btn onClick={() => { close(); toggleScreen(q).catch((e) => toast(e.message)); }}>Live gehen</Btn>}>
-      <div className="text-xs font-bold uppercase text-fg-muted mb-2">Streamqualität (Premium für alle)</div>
+    <Modal title="Bildschirm teilen" subtitle="Streamqualität wählen (Premium für alle)" icon={<MonitorUp size={18} />}
+      footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={() => { close(); toggleScreen(q).catch((e) => toast(e.message)); }}>Live gehen</Button></>}>
       <div className="grid grid-cols-3 gap-2">
-        {[["720p30", "720p · 30 FPS"], ["1080p60", "1080p · 60 FPS"], ["4k60", "4K · 60 FPS"]].map(([k, l]) => (
-          <button key={k} onClick={() => setQ(k as any)} className={`p-3 rounded border-2 ${q === k ? "border-brand bg-brand/10" : "border-bg-active"}`}>{l}</button>
+        {OPTS.map(([k, l, d]) => (
+          <Tile key={k} selected={q === k} onClick={() => setQ(k)} className="!p-3.5">
+            <div className="text-[20px] font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>{l}</div>
+            <div className="text-[11.5px] text-fg-muted mt-0.5">{d}</div>
+          </Tile>
         ))}
       </div>
-      <p className="text-xs text-fg-muted mt-3">Der Browser fragt gleich, welches Fenster oder welchen Bildschirm du teilen willst. Ton wird mitgeteilt, wenn der Browser das unterstützt.</p>
+      <p className="text-[12.5px] text-fg-muted mt-4">Der Browser fragt gleich, welches Fenster oder welchen Bildschirm du teilen willst. Ton wird mitgeteilt, wenn der Browser das unterstützt.</p>
     </Modal>
   );
 }
 
+// ---------------------------------------------------------------- Umfrage
 function Poll({ channel }: { channel: any }) {
   const [q, setQ] = useState("");
   const [opts, setOpts] = useState(["", ""]);
   const [multi, setMulti] = useState(false);
   const go = async () => { await api(`/channels/${channel.id}/messages`, { body: { content: "", poll: { question: q, options: opts.filter(Boolean), multi } } }); close(); };
+  const setOpt = (i: number, v: string) => { const n = [...opts]; n[i] = v; if (i === opts.length - 1 && v && n.length < 10) n.push(""); setOpts(n); };
   return (
-    <Modal title="Umfrage erstellen" footer={<Btn onClick={go} disabled={!q || opts.filter(Boolean).length < 2}>Posten</Btn>}>
-      <Input label="Frage" value={q} onChange={(e: any) => setQ(e.target.value)} autoFocus />
-      {opts.map((o, i) => <Input key={i} label={i === 0 ? "Antworten" : undefined} value={o} placeholder={`Antwort ${i + 1}`} onChange={(e: any) => { const n = [...opts]; n[i] = e.target.value; if (i === opts.length - 1 && n.length < 10) n.push(""); setOpts(n); }} />)}
-      <Toggle checked={multi} onChange={setMulti} label="Mehrere Antworten erlauben" />
+    <Modal title="Umfrage erstellen" subtitle={`in #${channel.name}`} icon={<BarChart2 size={18} />}
+      footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={go} disabled={!q || opts.filter(Boolean).length < 2}>Posten</Button></>}>
+      <Input label="Frage" value={q} onChange={(e: any) => setQ(e.target.value)} placeholder="Wann treffen wir uns?" autoFocus />
+      <div className="section-label mb-1.5">Antworten</div>
+      {opts.map((o, i) => (
+        <div key={i} className="flex items-center gap-1.5">
+          <span className="w-5 text-[12px] text-fg-subtle tabular-nums text-right mb-3">{i + 1}.</span>
+          <Input value={o} placeholder={`Antwort ${i + 1}`} aria-label={`Antwort ${i + 1}`} onChange={(e: any) => setOpt(i, e.target.value)} wrapClassName="flex-1" />
+          {opts.length > 2 && o && <IconButton label="Antwort entfernen" size="sm" className="mb-3" onClick={() => setOpts(opts.filter((_, j) => j !== i))}><X size={13} /></IconButton>}
+        </div>
+      ))}
+      <div className="surface flex items-center justify-between px-4 py-2.5"><span className="text-[13.5px] text-fg-strong">Mehrere Antworten erlauben</span><Switch checked={multi} onChange={setMulti} label="Mehrere Antworten erlauben" /></div>
     </Modal>
   );
 }
 
+// ---------------------------------------------------------------- Threads
 function Threads({ channel, openThread }: { channel: any; openThread: any }) {
-  const [list, setList] = useState<any[]>([]);
+  const [list, setList] = useState<any[] | null>(null);
   useEffect(() => { api(`/channels/${channel.id}/threads`).then(setList); }, []);
   return (
-    <Modal title="Threads">
-      {list.map((t) => <div key={t.id} onClick={() => { close(); openThread({ ...t, permissions: channel.permissions }); }} className="p-2 rounded hover:bg-bg-hover cursor-pointer"><div className="font-medium">{t.name}</div><div className="text-xs text-fg-muted">{t.message_count} Nachrichten · {fmtTime(t.created_at)}</div></div>)}
-      {!list.length && <div className="text-fg-muted text-sm">Noch keine Threads. Fahre über eine Nachricht und klicke auf das Thread-Symbol.</div>}
+    <Modal title="Threads" subtitle={`in #${channel.name}`} icon={<GitBranch size={18} />}>
+      {list === null && <div className="space-y-2">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-12" />)}</div>}
+      <div className="-mx-2">
+        {list?.map((t) => (
+          <button key={t.id} onClick={() => { close(); openThread({ ...t, permissions: channel.permissions }); }} className="w-full text-left flex items-center gap-3 p-2.5 rounded-xl hover:bg-bg-hover transition-colors">
+            <span className="w-8 h-8 rounded-lg bg-bg-3 flex items-center justify-center text-fg-muted"><GitBranch size={14} /></span>
+            <span className="min-w-0"><span className="block text-[13.5px] font-medium text-fg-strong truncate">{t.name}</span><span className="block text-[12px] text-fg-muted">{t.message_count} Nachrichten · {fmtTime(t.created_at)}</span></span>
+          </button>
+        ))}
+      </div>
+      {list?.length === 0 && <EmptyState icon={<GitBranch size={24} />} title="Noch keine Threads" text="Fahre über eine Nachricht und klicke auf das Thread-Symbol, um einen zu starten." />}
     </Modal>
   );
 }
 
+// ---------------------------------------------------------------- Desktop-App
 function DownloadApp() {
   const [d, setD] = useState<{ files: { name: string; platform: string; size: number; url: string }[]; releaseUrl: string | null } | null>(null);
   useEffect(() => { api("/downloads").then(setD).catch(() => setD({ files: [], releaseUrl: null })); }, []);
@@ -331,23 +470,24 @@ function DownloadApp() {
   const mine = /Windows/.test(ua) ? "windows" : /Mac/.test(ua) ? "mac" : "linux";
   const PLAT: [string, any, string][] = [["windows", Monitor, "Windows"], ["mac", Apple, "macOS"], ["linux", Terminal, "Linux"]];
   return (
-    <Modal title="Nexus als App">
-      <p className="text-sm text-fg-muted mb-4">Die Desktop-App bietet globales Push-to-Talk (auch im Hintergrund), Tray-Icon, Autostart, eine Fenster-Auswahl beim Bildschirm teilen und native Benachrichtigungen.</p>
-      <div className="grid grid-cols-3 gap-2 mb-4">
+    <Modal title="Nexus als App" subtitle="Globales Push-to-Talk, Tray-Icon, Autostart und native Benachrichtigungen" icon={<Download size={18} />} size="lg">
+      <div className="grid grid-cols-3 gap-2.5 mb-4">
         {PLAT.map(([key, I, label]) => {
           const f = d?.files.find((x) => x.platform === key);
           const href = f ? BASE + f.url : d?.releaseUrl ?? undefined;
           return (
-            <a key={key} href={href} className={`bg-bg-0 rounded p-4 flex flex-col items-center gap-2 ${href ? "hover:bg-bg-hover" : "opacity-50 pointer-events-none"} ${key === mine ? "ring-2 ring-brand" : ""}`}>
-              <I size={32} /><b>{label}</b>
-              <span className="text-xs text-fg-muted text-center break-all">{f ? `${f.name} · ${fmtBytes(f.size)}` : href ? "GitHub-Releases" : "noch nicht hochgeladen"}</span>
+            <a key={key} href={href} className={cx("press relative surface p-5 flex flex-col items-center gap-2 text-center transition-colors", href ? "hover:bg-bg-hover" : "opacity-50 pointer-events-none")}
+              style={key === mine ? { boxShadow: "0 0 0 2px var(--brand)" } : undefined}>
+              {key === mine && <span className="absolute top-2 right-2 text-[10.5px] font-semibold text-brand">Dein System</span>}
+              <span className="w-12 h-12 rounded-2xl bg-bg-3 flex items-center justify-center text-fg-strong"><I size={24} /></span>
+              <b className="text-[14px] text-fg-strong">{label}</b>
+              <span className="text-[11.5px] text-fg-muted break-all">{f ? `${f.name} · ${fmtBytes(f.size)}` : href ? "GitHub-Releases" : d ? "noch nicht hochgeladen" : "…"}</span>
             </a>
           );
         })}
       </div>
-      {d && !d.files.length && !d.releaseUrl && <p className="text-xs text-fg-muted mb-3">Admin-Hinweis: Lege die Installer in den Ordner <code>data/downloads</code> auf dem Server (siehe deploy/README.md), dann erscheinen sie hier.</p>}
-      <p className="text-sm text-fg-muted">Ohne Installation: In Chrome/Edge in der Adressleiste auf „App installieren“ klicken – Nexus ist auch eine installierbare Web-App.</p>
+      {d && !d.files.length && !d.releaseUrl && <p className="text-[12px] text-fg-muted mb-3">Admin-Hinweis: Lege die Installer in den Ordner <code>data/downloads</code> auf dem Server (siehe deploy/README.md), dann erscheinen sie hier.</p>}
+      <p className="text-[13px] text-fg-muted">Ohne Installation: In Chrome/Edge in der Adressleiste auf „App installieren“ klicken – Nexus ist auch eine installierbare Web-App.</p>
     </Modal>
   );
 }
-void Textarea;
