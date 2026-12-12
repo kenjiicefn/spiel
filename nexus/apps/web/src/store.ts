@@ -164,6 +164,7 @@ export function connectRealtime() {
   s.on("voice:all", (all) => st.setState({ voice: all }));
   s.on("voice:update", ({ channelId, states }) => st.setState({ voice: { ...st.getState().voice, [channelId]: states } }));
   s.on("connect", () => { st.getState().loadGuilds(); st.getState().loadDms(); });
+  s.on("hub:reminder", (r) => { import("./modules/tasks/reminders").then((m) => m.showReminder(r)).catch(() => {}); });
 }
 
 function fetch_ack(cid: string) { api(`/channels/${cid}/ack`, { method: "POST", body: {} }).catch(() => {}); }

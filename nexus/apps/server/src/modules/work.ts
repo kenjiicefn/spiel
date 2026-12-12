@@ -1,6 +1,3 @@
-/** Business-Modul „work“ – Routen + Claude-Werkzeuge. Wird vom Modul-Agenten gefüllt. */
-import type { FastifyInstance } from "fastify";
-import type { ToolDef } from "../lib/tools.js";
-
-export async function routes(_app: FastifyInstance) {}
-export const tools: ToolDef[] = [];
+/** Business-Modul „work“: Aufgaben & Projekte (Web-Module „tasks“ und „today“). Code in ./work/. */
+export { routes } from "./work/routes.js";
+export { tools } from "./work/tools.js";

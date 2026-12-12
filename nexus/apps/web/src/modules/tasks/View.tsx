@@ -1,7 +1,370 @@
-import { Construction } from "lucide-react";
-import { EmptyState } from "../../components/ui";
+// Modul „Aufgaben“: Liste & Board mit Projekten, Filtern, Schnell-Anlegen, Drag & Drop und Detail-Schublade.
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
+import { CheckSquare, ChevronDown, CornerDownLeft, FolderKanban, LayoutList, Columns3, Plus, Search, Settings2, Tag, User2, X, MessageSquare, GitBranch, Flag } from "lucide-react";
+import { api } from "../../api";
+import { useStore } from "../../store";
+import { Button, Segmented, Skeleton, EmptyState, Kbd, toast, IconButton } from "../../components/ui";
+import { motion, AnimatePresence, spring, springSoft, Collapse } from "../../design/motion";
+import { playUi } from "../../design/sounds";
+import {
+  type Task, type Project, type Status, STATUS_ORDER, BOARD_STATUSES, STATUS_META, StatusIcon, PriorityIcon, DueChip, CheckCircle, LabelChip, MemberAvatar,
+  ProjectBadge, Picker, statusItems, priorityItems, memberItems, memberName, cx, useTasksData, isOpen,
+} from "./shared";
+import TaskSheet from "./TaskSheet";
+import ProjectsModal, { ProgressBar } from "./Projects";
 
-// Platzhalter – wird vom Modul-Agenten ersetzt.
-export default function View(_: { guild: any }) {
-  return <div className="flex-1 flex items-center justify-center"><EmptyState icon={<Construction size={26} />} title="Wird gerade gebaut" text="Dieses Modul kommt in Kürze." /></div>;
+type View = "list" | "board";
+const COLOR = "#30d158";
+
+function positionBetween(b: number | null | undefined, a: number | null | undefined) {
+  if (b == null && a == null) return 0;
+  if (b == null) return (a as number) - 1024;
+  if (a == null) return b + 1024;
+  return (b + a) / 2;
 }
+
+export default function TasksView({ guild }: { guild: any }) {
+  const gid = guild.id;
+  const members = useStore((s) => s.members[gid]) ?? [];
+  const me = useStore((s) => s.me);
+  const { tasks, setTasks, projects, load } = useTasksData(gid);
+  const ls = (k: string, d: string) => localStorage.getItem(`nexus.tasks.${gid}.${k}`) ?? d;
+  const [view, setView] = useState<View>(() => ls("view", "list") as View);
+  const [project, setProject] = useState<string>(() => ls("project", "all"));
+  const [assignee, setAssignee] = useState<string>("all");
+  const [priority, setPriority] = useState<string>("all");
+  const [label, setLabel] = useState<string>("all");
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState<string | null>(null);
+  const [projModal, setProjModal] = useState<null | "list" | "new">(null);
+  const [quick, setQuick] = useState("");
+  const [quickStatus, setQuickStatus] = useState<Status>("todo");
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({ done: true, canceled: true });
+  const quickRef = useRef<HTMLInputElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => { localStorage.setItem(`nexus.tasks.${gid}.view`, view); }, [view, gid]);
+  useEffect(() => { localStorage.setItem(`nexus.tasks.${gid}.project`, project); }, [project, gid]);
+  useEffect(() => { if (project !== "all" && project !== "none" && projects.length && !projects.some((p) => p.id === project)) setProject("all"); }, [projects, project]);
+
+  // Tastatur: C = neue Aufgabe, / = Suche
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || open || projModal || el.closest("input, textarea, select, [contenteditable=true]") || document.querySelector("[role=dialog]")) return;
+      if (e.key === "c" || e.key === "C") { e.preventDefault(); quickRef.current?.focus(); }
+      if (e.key === "/") { e.preventDefault(); searchRef.current?.focus(); }
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [open, projModal]);
+
+  const projMap = useMemo(() => new Map(projects.map((p) => [p.id, p])), [projects]);
+  const filtered = useMemo(() => {
+    if (!tasks) return [];
+    const ql = q.trim().toLowerCase();
+    return tasks.filter((t) =>
+      (project === "all" || (project === "none" ? !t.project_id : t.project_id === project)) &&
+      (assignee === "all" || (assignee === "me" ? t.assignee_id === me?.id : assignee === "none" ? !t.assignee_id : t.assignee_id === assignee)) &&
+      (priority === "all" || String(t.priority) === priority) &&
+      (label === "all" || t.labels.includes(label)) &&
+      (!ql || t.title.toLowerCase().includes(ql) || t.key.toLowerCase() === ql || t.key.toLowerCase().includes(ql) || t.description.toLowerCase().includes(ql)),
+    ).sort((a, b) => a.position - b.position || b.number - a.number);
+  }, [tasks, project, assignee, priority, label, q, me?.id]);
+  const allLabels = useMemo(() => [...new Set((tasks ?? []).flatMap((t) => t.labels))].sort(), [tasks]);
+  const curProject = projMap.get(project);
+  const hasFilter = assignee !== "all" || priority !== "all" || label !== "all" || !!q;
+
+  const patchLocal = (id: string, p: Partial<Task>) => setTasks((ts) => ts && ts.map((t) => (t.id === id ? { ...t, ...p } : t)));
+  const patch = async (t: Task, p: Partial<Task>) => {
+    patchLocal(t.id, p);
+    try { await api(`/guilds/${gid}/tasks/${t.id}`, { method: "PATCH", body: p }); }
+    catch (e: any) { toast(e.message, { kind: "error" }); load(); }
+  };
+  const toggleDone = (t: Task, done: boolean) => {
+    // kurz warten, damit das Häkchen sichtbar animiert, bevor die Zeile in „Erledigt“ wandert
+    setTimeout(() => patch(t, { status: done ? "done" : "todo", completed_at: done ? new Date().toISOString() : null }), done ? 380 : 0);
+  };
+  const create = async () => {
+    const title = quick.trim();
+    if (!title) return;
+    setQuick("");
+    const body: any = { title, status: quickStatus };
+    if (project !== "all" && project !== "none") body.project_id = project;
+    if (assignee === "me") body.assignee_id = me?.id; else if (assignee !== "all" && assignee !== "none") body.assignee_id = assignee;
+    if (priority !== "all") body.priority = Number(priority);
+    if (label !== "all") body.labels = [label];
+    try {
+      const t = await api<Task>(`/guilds/${gid}/tasks`, { body });
+      setTasks((ts) => (ts && !ts.some((x) => x.id === t.id) ? [t, ...ts] : ts));
+      playUi("success");
+      if (view === "list") setCollapsed((c) => ({ ...c, [t.status]: false }));
+    } catch (e: any) { toast(e.message, { kind: "error" }); setQuick(title); }
+  };
+  const startQuick = (s: Status) => { setQuickStatus(s); quickRef.current?.focus(); };
+
+  const projectItems = [
+    { value: "all", label: "Alle Projekte", icon: <CheckSquare size={14} className="text-fg-muted" />, hint: tasks?.filter((t) => isOpen(t.status)).length },
+    ...projects.filter((p) => p.status === "active").map((p) => ({ value: p.id, label: p.name, icon: p.icon ? <span>{p.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.color }} />, hint: p.open_count })),
+    { value: "none", label: "Ohne Projekt", icon: <FolderKanban size={14} className="text-fg-subtle" /> },
+  ];
+
+  return (
+    <div className="flex-1 flex flex-col min-w-0 min-h-0">
+      {/* Kopfzeile */}
+      <div className="h-14 px-5 flex items-center gap-3 shrink-0 border-b border-[var(--separator)]">
+        <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-white shrink-0" style={{ background: `linear-gradient(135deg, ${COLOR}, color-mix(in oklab, ${COLOR} 65%, #000))` }}><CheckSquare size={17} /></div>
+        <h1 className="text-[17px] font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Aufgaben</h1>
+        <ChevronDown size={14} className="text-fg-subtle -rotate-90 mx-0.5" />
+        <Picker items={projectItems} value={project} onSelect={setProject} placeholder="Projekt suchen …" width={260}
+          footer={<>
+            <button className="w-full flex items-center gap-2.5 h-8 px-2 rounded-lg text-[13px] text-fg hover:bg-bg-hover" onClick={() => setProjModal("new")}><Plus size={14} className="text-fg-muted" /> Neues Projekt</button>
+            <button className="w-full flex items-center gap-2.5 h-8 px-2 rounded-lg text-[13px] text-fg hover:bg-bg-hover" onClick={() => setProjModal("list")}><Settings2 size={14} className="text-fg-muted" /> Projekte verwalten</button>
+          </>}
+          trigger={(o) => (
+            <button className={cx("flex items-center gap-2 h-8 pl-2 pr-2 rounded-lg hover:bg-bg-hover text-[14px] font-medium text-fg-strong min-w-0", o && "bg-bg-hover")} aria-label="Projekt wählen">
+              {curProject ? <>{curProject.icon ? <span>{curProject.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: curProject.color }} />}<span className="truncate max-w-[220px]">{curProject.name}</span></>
+                : <span>{project === "none" ? "Ohne Projekt" : "Alle Projekte"}</span>}
+              <ChevronDown size={14} className="text-fg-subtle" />
+            </button>
+          )} />
+        {curProject && (
+          <div className="hidden md:flex items-center gap-2 ml-1 w-[140px]" title={`${curProject.done_count} von ${curProject.task_count} erledigt`}>
+            <div className="flex-1"><ProgressBar p={curProject} height={5} /></div>
+            <span className="text-[12px] text-fg-subtle tabular-nums">{curProject.task_count ? Math.round((curProject.done_count / curProject.task_count) * 100) : 0}%</span>
+          </div>
+        )}
+        <div className="flex-1" />
+        <Segmented<View> size="sm" value={view} onChange={setView} options={[
+          { value: "list", label: <span className="inline-flex items-center gap-1.5"><LayoutList size={13} />Liste</span> },
+          { value: "board", label: <span className="inline-flex items-center gap-1.5"><Columns3 size={13} />Board</span> },
+        ]} />
+        <Button size="sm" icon={<Plus size={14} />} onClick={() => startQuick(view === "board" ? "todo" : quickStatus)} sound={false}>Aufgabe <span className="opacity-70 ml-0.5 text-[11px] font-semibold">C</span></Button>
+      </div>
+
+      {/* Filter */}
+      <div className="px-5 py-2.5 flex items-center gap-1.5 flex-wrap shrink-0">
+        <div className="relative">
+          <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
+          <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Aufgaben suchen" aria-label="Aufgaben suchen"
+            onKeyDown={(e) => { if (e.key === "Escape") { setQ(""); (e.target as HTMLInputElement).blur(); } }}
+            className="h-8 w-[220px] pl-8 pr-7 rounded-lg bg-bg-3 border border-[var(--separator)] text-[13px] text-fg-strong outline-none focus:ring-2 ring-brand/40 placeholder:text-fg-subtle" />
+          {!q && <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none opacity-70"><Kbd>/</Kbd></span>}
+        </div>
+        <FilterChip icon={<User2 size={13} />} label="Zugewiesen" value={assignee === "all" ? null : assignee === "me" ? "Mir" : assignee === "none" ? "Niemand" : memberName(members, assignee)} onClear={() => setAssignee("all")}>
+          {(trigger) => <Picker items={[{ value: "me", label: "Mir" }, ...memberItems(members, me?.id).map((i) => (i.value === "" ? { ...i, value: "none" } : i))]} value={assignee} onSelect={setAssignee} trigger={trigger} placeholder="Person suchen …" />}
+        </FilterChip>
+        <FilterChip icon={<Flag size={13} />} label="Priorität" value={priority === "all" ? null : priorityItems().find((p) => p.value === priority)?.label as string} onClear={() => setPriority("all")}>
+          {(trigger) => <Picker search={false} items={priorityItems()} value={priority} onSelect={setPriority} trigger={trigger} />}
+        </FilterChip>
+        <FilterChip icon={<Tag size={13} />} label="Label" value={label === "all" ? null : label} onClear={() => setLabel("all")}>
+          {(trigger) => <Picker items={allLabels.length ? allLabels.map((l) => ({ value: l, label: l })) : []} value={label} onSelect={setLabel} trigger={trigger} placeholder="Label suchen …" />}
+        </FilterChip>
+        {hasFilter && <button className="h-8 px-2 text-[12.5px] text-fg-muted hover:text-fg-strong" onClick={() => { setAssignee("all"); setPriority("all"); setLabel("all"); setQ(""); }}>Zurücksetzen</button>}
+        <div className="flex-1" />
+        {tasks && <span className="text-[12px] text-fg-subtle tabular-nums">{filtered.filter((t) => isOpen(t.status)).length} offen · {filtered.filter((t) => t.status === "done").length} erledigt</span>}
+      </div>
+
+      {/* Schnell anlegen */}
+      <div className="px-5 pb-2 shrink-0">
+        <div className="flex items-center gap-2 h-10 px-3 rounded-xl surface focus-within:ring-2 ring-brand/40 transition-shadow">
+          <Picker search={false} items={statusItems()} value={quickStatus} onSelect={(v) => { setQuickStatus(v as Status); quickRef.current?.focus(); }}
+            trigger={() => <button className="flex items-center gap-1.5 h-7 px-1.5 rounded-md hover:bg-bg-hover text-[12px] text-fg-muted" aria-label="Status der neuen Aufgabe"><StatusIcon status={quickStatus} size={14} /><span className="hidden sm:inline">{STATUS_META[quickStatus].label}</span></button>} />
+          <input ref={quickRef} value={quick} onChange={(e) => setQuick(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") create(); if (e.key === "Escape") { setQuick(""); (e.target as HTMLInputElement).blur(); } }}
+            placeholder={`Neue Aufgabe${curProject ? ` in ${curProject.name}` : ""} … (Enter zum Anlegen)`} aria-label="Neue Aufgabe"
+            className="flex-1 bg-transparent outline-none text-[14px] text-fg-strong placeholder:text-fg-subtle" />
+          <AnimatePresence>{quick && <motion.span initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-1 text-[11.5px] text-fg-subtle"><CornerDownLeft size={12} /> anlegen</motion.span>}</AnimatePresence>
+        </div>
+      </div>
+
+      {/* Inhalt */}
+      <div className="flex-1 min-h-0 overflow-auto">
+        {!tasks ? <LoadingRows /> : tasks.length === 0 ? (
+          <EmptyState icon={<CheckSquare size={26} />} title="Noch keine Aufgaben" text="Leg deine erste Aufgabe oben an – oder bitte @Claude, Aufgaben für dich zu erstellen."
+            action={<div className="flex gap-2"><Button icon={<Plus size={15} />} onClick={() => quickRef.current?.focus()}>Aufgabe anlegen</Button><Button kind="secondary" icon={<FolderKanban size={15} />} onClick={() => setProjModal("new")}>Projekt erstellen</Button></div>} />
+        ) : view === "list" ? (
+          <ListView tasks={filtered} members={members} projMap={projMap} showProject={project === "all"} collapsed={collapsed} setCollapsed={setCollapsed}
+            onOpen={setOpen} onToggle={toggleDone} onAdd={startQuick} onPatch={patch} meId={me?.id} filtered={hasFilter} />
+        ) : (
+          <BoardView tasks={filtered} members={members} projMap={projMap} showProject={project === "all"} onOpen={setOpen} onAdd={startQuick}
+            onMove={(t, status, position) => { if (status === "done" && t.status !== "done") playUi("complete"); patch(t, { status, position, ...(status === "done" ? { completed_at: new Date().toISOString() } : {}) }); }} />
+        )}
+      </div>
+
+      <AnimatePresence>
+        {open && <TaskSheet key="sheet" guild={guild} taskId={open} projects={projects} onClose={() => setOpen(null)} onOpen={setOpen}
+          onChanged={(t) => { if (t) setTasks((ts) => ts && ts.map((x) => (x.id === t.id ? t : x))); else load(); }} />}
+      </AnimatePresence>
+      {projModal && <ProjectsModal guildId={gid} projects={projects} startNew={projModal === "new"} onClose={() => setProjModal(null)} onChanged={load} />}
+    </div>
+  );
+}
+
+function FilterChip({ icon, label, value, onClear, children }: { icon: React.ReactNode; label: string; value: string | null; onClear: () => void; children: (t: (o: boolean) => React.ReactNode) => React.ReactNode }) {
+  return (
+    <span className={cx("inline-flex items-center h-8 rounded-lg border text-[12.5px] transition-colors", value ? "border-brand/40 bg-brand/10 text-fg-strong" : "border-[var(--separator)] text-fg-muted hover:text-fg-strong hover:bg-bg-hover")}>
+      {children((o) => (
+        <button className={cx("inline-flex items-center gap-1.5 h-8 pl-2.5", value ? "pr-1" : "pr-2.5", o && "text-fg-strong")}>{icon}{label}{value && <span className="font-semibold">: {value}</span>}</button>
+      ))}
+      {value && <button className="h-8 px-1.5 text-fg-subtle hover:text-fg-strong" onClick={onClear} aria-label={`${label}-Filter entfernen`}><X size={12} /></button>}
+    </span>
+  );
+}
+
+function LoadingRows() {
+  return (
+    <div className="px-5 py-3 space-y-2">
+      {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="flex items-center gap-3 h-10"><Skeleton className="w-4 h-4 rounded-full" /><Skeleton className="h-3.5 w-12" /><Skeleton className="h-3.5" style={{ width: `${30 + ((i * 17) % 40)}%` }} /><div className="flex-1" /><Skeleton className="w-6 h-6 rounded-full" /></div>)}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ Liste
+function ListView({ tasks, members, projMap, showProject, collapsed, setCollapsed, onOpen, onToggle, onAdd, onPatch, meId, filtered }: {
+  tasks: Task[]; members: any[]; projMap: Map<string, Project>; showProject: boolean; collapsed: Record<string, boolean>; setCollapsed: (f: (c: Record<string, boolean>) => Record<string, boolean>) => void;
+  onOpen: (id: string) => void; onToggle: (t: Task, v: boolean) => void; onAdd: (s: Status) => void; onPatch: (t: Task, p: Partial<Task>) => void; meId?: string; filtered: boolean;
+}) {
+  const groups = STATUS_ORDER.map((s) => ({ s, items: tasks.filter((t) => t.status === s) })).filter((g) => g.items.length || g.s === "todo");
+  if (!tasks.length) return <EmptyState icon={<Search size={24} />} title={filtered ? "Keine passenden Aufgaben" : "Hier ist noch nichts"} text={filtered ? "Passe die Filter an oder setze sie zurück." : "Lege oben eine Aufgabe an."} />;
+  return (
+    <div className="pb-10">
+      {groups.map((g, gi) => (
+        <section key={g.s} className={gi ? "mt-1" : ""}>
+          <div className="sticky top-0 z-[2] flex items-center gap-2 h-9 px-5 bg-[color-mix(in_oklab,var(--bg-2,transparent)_70%,transparent)] backdrop-blur-md group/h border-y border-[var(--separator)]">
+            <button className="flex items-center gap-2 text-[13px] font-semibold text-fg-strong" onClick={() => setCollapsed((c) => ({ ...c, [g.s]: !c[g.s] }))} aria-expanded={!collapsed[g.s]}>
+              <ChevronDown size={13} className={cx("text-fg-subtle transition-transform", collapsed[g.s] && "-rotate-90")} />
+              <StatusIcon status={g.s} size={14} /> {STATUS_META[g.s].label}
+              <span className="text-fg-subtle font-normal tabular-nums">{g.items.length}</span>
+            </button>
+            <div className="flex-1" />
+            <IconButton size="sm" label={`Aufgabe in „${STATUS_META[g.s].label}“ anlegen`} onClick={() => onAdd(g.s)} className="opacity-0 group-hover/h:opacity-100"><Plus size={14} /></IconButton>
+          </div>
+          <Collapse open={!collapsed[g.s]}>
+            <div>
+              <AnimatePresence initial={false}>
+                {g.items.map((t, i) => (
+                  <motion.div key={t.id} layout="position" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0, transition: { ...spring, delay: Math.min(i, 12) * 0.015 } }} exit={{ opacity: 0, height: 0, transition: { duration: 0.18 } }}>
+                    <TaskRow t={t} members={members} project={showProject ? projMap.get(t.project_id ?? "") : undefined} onOpen={onOpen} onToggle={onToggle} onPatch={onPatch} meId={meId} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+              {!g.items.length && <div className="px-5 h-10 flex items-center text-[13px] text-fg-subtle">Nichts zu erledigen – drück <span className="mx-1"><Kbd>C</Kbd></span> für eine neue Aufgabe.</div>}
+            </div>
+          </Collapse>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function TaskRow({ t, members, project, onOpen, onToggle, onPatch, meId }: { t: Task; members: any[]; project?: Project; onOpen: (id: string) => void; onToggle: (t: Task, v: boolean) => void; onPatch: (t: Task, p: Partial<Task>) => void; meId?: string }) {
+  const [checked, setChecked] = useState(t.status === "done");
+  useEffect(() => setChecked(t.status === "done"), [t.status]);
+  const closed = !isOpen(t.status);
+  return (
+    <div role="button" tabIndex={0} onClick={() => onOpen(t.id)} onKeyDown={(e) => e.key === "Enter" && onOpen(t.id)} data-task={t.key}
+      className="group flex items-center gap-3 h-11 px-5 cursor-pointer hover:bg-bg-hover focus:bg-bg-hover outline-none border-b border-[color-mix(in_oklab,var(--separator)_60%,transparent)]">
+      <CheckCircle checked={checked} onChange={(v) => { setChecked(v); onToggle(t, v); }} />
+      <span onClick={(e) => e.stopPropagation()} className="flex">
+        <Picker search={false} items={priorityItems()} value={String(t.priority)} onSelect={(v) => onPatch(t, { priority: Number(v) })}
+          trigger={() => <button className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-bg-active" aria-label="Priorität ändern"><PriorityIcon priority={t.priority} /></button>} />
+      </span>
+      <span className="text-[12px] font-mono text-fg-subtle w-[52px] shrink-0 tabular-nums">{t.key}</span>
+      <span className={cx("truncate text-[14px] transition-colors", closed || checked ? "text-fg-subtle line-through decoration-1" : "text-fg-strong")}>{t.title}</span>
+      {t.subtasks_total > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-subtle tabular-nums shrink-0"><GitBranch size={12} />{t.subtasks_done}/{t.subtasks_total}</span>}
+      {t.comments_count > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-subtle tabular-nums shrink-0"><MessageSquare size={12} />{t.comments_count}</span>}
+      <div className="flex-1" />
+      <div className="hidden lg:flex items-center gap-1 shrink-0">{t.labels.slice(0, 3).map((l) => <LabelChip key={l} label={l} />)}</div>
+      {project && <ProjectBadge p={project} className="hidden md:inline-flex" />}
+      <DueChip due={t.due_date} done={closed} />
+      <span onClick={(e) => e.stopPropagation()} className="flex">
+        <Picker items={memberItems(members, meId)} value={t.assignee_id ?? ""} onSelect={(v) => onPatch(t, { assignee_id: v || null })} align="right" placeholder="Person suchen …"
+          trigger={() => <button className="rounded-full press" aria-label="Zuweisung ändern"><MemberAvatar members={members} id={t.assignee_id} /></button>} />
+      </span>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ Board
+function BoardView({ tasks, members, projMap, showProject, onOpen, onAdd, onMove }: {
+  tasks: Task[]; members: any[]; projMap: Map<string, Project>; showProject: boolean; onOpen: (id: string) => void; onAdd: (s: Status) => void; onMove: (t: Task, s: Status, pos: number) => void;
+}) {
+  const [drag, setDrag] = useState<string | null>(null);
+  const [over, setOver] = useState<{ s: Status; i: number } | null>(null);
+  const cols = BOARD_STATUSES.map((s) => ({ s, items: tasks.filter((t) => t.status === s) }));
+
+  const indexAt = (e: DragEvent<HTMLDivElement>) => {
+    const cards = [...e.currentTarget.querySelectorAll<HTMLElement>("[data-card]")].filter((c) => c.dataset.card !== drag);
+    let i = 0;
+    for (const c of cards) { const r = c.getBoundingClientRect(); if (e.clientY > r.top + r.height / 2) i++; }
+    return i;
+  };
+  const drop = (s: Status, e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const id = drag ?? e.dataTransfer.getData("text/x-task");
+    const t = tasks.find((x) => x.id === id);
+    setDrag(null); setOver(null);
+    if (!t) return;
+    const list = cols.find((c) => c.s === s)!.items.filter((x) => x.id !== id);
+    const i = indexAt(e);
+    const pos = positionBetween(list[i - 1]?.position, list[i]?.position);
+    if (t.status === s && i === cols.find((c) => c.s === s)!.items.findIndex((x) => x.id === id)) return;
+    onMove(t, s, pos);
+  };
+
+  return (
+    <div className="h-full flex gap-3 px-5 pb-5 pt-1 min-w-max">
+      {cols.map(({ s, items }) => (
+        <div key={s} className={cx("w-[272px] shrink-0 flex flex-col rounded-2xl glass-subtle transition-shadow", over?.s === s && "ring-2 ring-brand/35")}
+          onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; const i = indexAt(e); if (over?.s !== s || over.i !== i) setOver({ s, i }); }}
+          onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(null); }}
+          onDrop={(e) => drop(s, e)} data-column={s}>
+          <div className="flex items-center gap-2 h-11 px-3.5 shrink-0">
+            <StatusIcon status={s} size={14} />
+            <span className="text-[13px] font-semibold text-fg-strong">{STATUS_META[s].label}</span>
+            <span className="text-[12px] text-fg-subtle tabular-nums">{items.length}</span>
+            <div className="flex-1" />
+            <IconButton size="sm" label={`Aufgabe in „${STATUS_META[s].label}“ anlegen`} onClick={() => onAdd(s)}><Plus size={14} /></IconButton>
+          </div>
+          <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-2 min-h-[80px]">
+            {items.filter((t) => t.id !== drag || over?.s === s || !over).map((t, i, arr) => {
+              const visible = arr.filter((x) => x.id !== drag);
+              const vi = visible.findIndex((x) => x.id === t.id);
+              return (
+                <div key={t.id}>
+                  {over?.s === s && over.i === vi && t.id !== drag && <DropLine />}
+                  <motion.div layout layoutId={`card-${t.id}`} transition={springSoft} data-card={t.id} draggable
+                    onDragStart={(e: any) => { e.dataTransfer.setData("text/x-task", t.id); e.dataTransfer.effectAllowed = "move"; setTimeout(() => setDrag(t.id), 0); }}
+                    onDragEnd={() => { setDrag(null); setOver(null); }}
+                    onClick={() => onOpen(t.id)} data-task={t.key}
+                    className={cx("surface !rounded-xl p-3 cursor-grab active:cursor-grabbing hover:shadow-2 transition-[box-shadow,opacity] lift", t.id === drag && "opacity-40")}
+                    initial={{ opacity: 0, y: 6 }} animate={{ opacity: t.id === drag ? 0.4 : 1, y: 0, transition: { ...spring, delay: Math.min(i, 10) * 0.02 } }}>
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <span className="text-[11.5px] font-mono text-fg-subtle">{t.key}</span>
+                      <div className="flex-1" />
+                      <PriorityIcon priority={t.priority} size={14} />
+                    </div>
+                    <div className={cx("text-[13.5px] leading-snug font-medium", s === "done" ? "text-fg-muted line-through decoration-1" : "text-fg-strong")}>{t.title}</div>
+                    {(t.labels.length > 0 || (showProject && t.project_id)) && (
+                      <div className="flex flex-wrap gap-1 mt-2">{showProject && <ProjectBadge p={projMap.get(t.project_id ?? "")} />}{t.labels.slice(0, 3).map((l) => <LabelChip key={l} label={l} />)}</div>
+                    )}
+                    <div className="flex items-center gap-2 mt-2.5">
+                      <DueChip due={t.due_date} done={s === "done"} className="-ml-1.5" />
+                      {t.subtasks_total > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-subtle tabular-nums"><GitBranch size={12} />{t.subtasks_done}/{t.subtasks_total}</span>}
+                      {t.comments_count > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-subtle tabular-nums"><MessageSquare size={12} />{t.comments_count}</span>}
+                      <div className="flex-1" />
+                      <MemberAvatar members={members} id={t.assignee_id} size={20} />
+                    </div>
+                  </motion.div>
+                </div>
+              );
+            })}
+            {over?.s === s && over.i >= items.filter((x) => x.id !== drag).length && <DropLine />}
+            {!items.length && over?.s !== s && <div className="h-20 rounded-xl border border-dashed border-[var(--separator)] flex items-center justify-center text-[12px] text-fg-subtle">Hierher ziehen</div>}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+const DropLine = () => <motion.div layout initial={{ opacity: 0, scaleX: 0.6 }} animate={{ opacity: 1, scaleX: 1 }} className="h-[3px] rounded-full bg-brand mx-1 my-1" />;
