@@ -128,7 +128,10 @@ async function ensureDatabase(pg) {
       const db = pg.getPgClient("nexus", "127.0.0.1");
       await db.connect();
       let users = 0;
-      try { users = Number((await db.query("SELECT CASE WHEN to_regclass('public.users') IS NULL THEN 0 ELSE (SELECT count(*) FROM users) END AS n")).rows[0].n); }
+      try {
+        const hasUsers = (await db.query("SELECT to_regclass('public.users') IS NOT NULL AS t")).rows[0].t;
+        if (hasUsers) users = Number((await db.query("SELECT count(*) AS n FROM users")).rows[0].n);
+      }
       finally { await db.end(); }
       if (users === 0) { log("ersetze leere Datenbank mit Zeichensatz", r.rows[0].enc, "durch UTF-8"); await admin.query("DROP DATABASE nexus"); create = true; }
       else log("WARNUNG: Datenbank nutzt Zeichensatz", r.rows[0].enc, "– Emojis können fehlschlagen.");
