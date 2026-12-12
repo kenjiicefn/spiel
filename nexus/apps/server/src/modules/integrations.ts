@@ -1,6 +1,2 @@
-/** Business-Modul „integrations“ – Routen + Claude-Werkzeuge. Wird vom Modul-Agenten gefüllt. */
-import type { FastifyInstance } from "fastify";
-import type { ToolDef } from "../lib/tools.js";
-
-export async function routes(_app: FastifyInstance) {}
-export const tools: ToolDef[] = [];
+/** Business-Modul „integrations“: Konnektoren-Hub (Web-Modul „connectors“) + Social-Planer (Web-Modul „social“). Code in ./integrations/. */
+export { routes, tools, getAccessToken } from "./integrations/index.js";

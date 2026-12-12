@@ -2,6 +2,7 @@ import { Mic, MicOff, Headphones, HeadphoneOff, Settings, PhoneOff, Video, Scree
 import { useStore, STATUS_LABEL } from "../store";
 import { useVoice, toggleMute, toggleDeafen, leaveVoice, toggleVideo, toggleScreen } from "../voice";
 import { Avatar, IconButton } from "./ui";
+import NowPlaying from "../modules/connectors/NowPlaying";
 import { motion, AnimatePresence, spring, tween, DUR } from "../design/motion";
 
 export default function VoiceBar() {
@@ -38,6 +39,7 @@ export default function VoiceBar() {
             </motion.div>
           )}
         </AnimatePresence>
+        <div className="px-2 empty:hidden"><NowPlaying compact /></div>
         <div className="h-[52px] pl-1.5 pr-1 flex items-center gap-0.5">
           <div className="row-interactive flex items-center gap-2.5 flex-1 min-w-0 px-1.5 py-1 cursor-pointer" onClick={() => openModal("profile", { userId: me.id })}>
             <Avatar user={me} size={32} status={me.status === "invisible" ? "offline" : me.status} />
