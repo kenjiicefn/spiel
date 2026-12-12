@@ -33,6 +33,15 @@ export function uploadFile(file: File, opts: UploadOpts = {}): Promise<{ id: str
 
 export function pauseUpload(key: string) { controllers.get(key)?.abort(); }
 export function resumeUpload(key: string) { if (pending.has(key)) run(key); }
+/** Bricht einen Upload ab (auch pausierte): Promise wird mit „Upload abgebrochen“ abgelehnt. */
+export function cancelUpload(key: string) {
+  controllers.get(key)?.abort();
+  const p = pending.get(key);
+  pending.delete(key);
+  localStorage.removeItem(key);
+  useUploads.getState().remove(key);
+  p?.reject(new Error("Upload abgebrochen"));
+}
 
 async function run(key: string) {
   const p = pending.get(key)!;
@@ -65,7 +74,7 @@ async function run(key: string) {
         if (!res.ok) throw new Error(d.error ?? res.statusText);
         offset = d.received; retries = 0;
       } catch (e: any) {
-        if (ctrl.signal.aborted) { useUploads.getState().set({ ...job, sent: offset, state: "paused" }); return; }
+        if (ctrl.signal.aborted) { if (pending.has(key)) useUploads.getState().set({ ...job, sent: offset, state: "paused" }); return; }
         if (++retries > 8) throw e;
         await new Promise((r) => setTimeout(r, Math.min(30000, 1000 * 2 ** retries)));
         offset = (await api(`/uploads/${info!.id}`)).received;
@@ -81,6 +90,7 @@ async function run(key: string) {
     pending.delete(key);
     p.resolve({ id: info!.id, name: file.name, size: file.size, mime: file.type || "application/octet-stream" });
   } catch (e: any) {
+    if (!pending.has(key)) return; // abgebrochen
     useUploads.getState().set({ ...job, state: "error", error: e.message });
     pending.delete(key);
     p.reject(e);

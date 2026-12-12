@@ -1,31 +1,76 @@
-import { Pause, Play, X } from "lucide-react";
-import { useUploads, pauseUpload, resumeUpload } from "../upload";
+// Upload-Fortschritt: Glas-Karte unten rechts mit animierten Balken, Pause/Fortsetzen und Abbrechen.
+import { Pause, Play, X, Check, AlertTriangle, UploadCloud } from "lucide-react";
+import { useUploads, pauseUpload, resumeUpload, cancelUpload } from "../upload";
 import { fmtBytes } from "../api";
+import { motion, AnimatePresence, spring, tween, DUR } from "../design/motion";
+import { fileKind } from "../chat/util";
+
+const fmtEta = (s: number) => (s > 3600 ? `${Math.round(s / 3600)} h` : s > 60 ? `${Math.round(s / 60)} min` : `${s} s`);
 
 export default function UploadTray() {
   const jobs = Object.values(useUploads((s) => s.jobs));
-  if (!jobs.length) return null;
+  const running = jobs.filter((j) => j.state === "running" || j.state === "paused");
+  const total = jobs.reduce((a, j) => a + j.size, 0), sent = jobs.reduce((a, j) => a + j.sent, 0);
   return (
-    <div className="fixed bottom-4 right-4 z-40 w-80 space-y-2">
-      {jobs.map((j) => {
-        const pct = j.size ? (j.sent / j.size) * 100 : 100;
-        const eta = j.speed > 0 ? Math.round((j.size - j.sent) / j.speed) : 0;
-        return (
-          <div key={j.key} className="bg-bg-0 rounded-lg p-3 shadow-xl text-sm">
-            <div className="flex items-center gap-2">
-              <span className="truncate flex-1 font-medium">{j.name}</span>
-              {j.state === "running" && <button onClick={() => pauseUpload(j.key)}><Pause size={16} /></button>}
-              {j.state === "paused" && <button onClick={() => resumeUpload(j.key)}><Play size={16} /></button>}
-              {(j.state === "error" || j.state === "done") && <button onClick={() => useUploads.getState().remove(j.key)}><X size={16} /></button>}
-            </div>
-            <div className="h-1.5 bg-bg-3 rounded mt-2 overflow-hidden"><div className={`h-full ${j.state === "error" ? "bg-danger" : j.state === "done" ? "bg-ok" : "bg-brand"}`} style={{ width: `${pct}%` }} /></div>
-            <div className="text-xs text-fg-muted mt-1">
-              {j.state === "error" ? j.error : j.state === "done" ? "Fertig" : j.state === "paused" ? `Pausiert · ${fmtBytes(j.sent)} / ${fmtBytes(j.size)}` :
-                `${fmtBytes(j.sent)} / ${fmtBytes(j.size)} · ${fmtBytes(j.speed)}/s${eta ? ` · noch ${eta > 3600 ? Math.round(eta / 3600) + " h" : eta > 60 ? Math.round(eta / 60) + " min" : eta + " s"}` : ""}`}
-            </div>
+    <AnimatePresence>
+      {jobs.length > 0 && (
+        <motion.div key="tray" className="fixed bottom-4 right-4 z-40 w-[340px] glass-strong rounded-2xl overflow-hidden"
+          initial={{ opacity: 0, y: 16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.97, transition: tween(DUR.fast) }} transition={spring}>
+          <div className="h-11 px-4 flex items-center gap-2 border-b border-[var(--separator)]">
+            <UploadCloud size={16} className="text-brand" />
+            <span className="text-[13px] font-semibold text-fg-strong flex-1">
+              {running.length ? `${running.length} ${running.length === 1 ? "Datei wird" : "Dateien werden"} hochgeladen` : "Uploads abgeschlossen"}
+            </span>
+            {total > 0 && <span className="text-[12px] text-fg-muted tabular-nums">{Math.round((sent / total) * 100)} %</span>}
           </div>
-        );
-      })}
-    </div>
+          <div className="max-h-72 overflow-y-auto p-1.5">
+            <AnimatePresence initial={false}>
+              {jobs.map((j) => {
+                const pct = j.size ? (j.sent / j.size) * 100 : 100;
+                const eta = j.speed > 0 ? Math.round((j.size - j.sent) / j.speed) : 0;
+                const k = fileKind(j.name); const Icon = k.icon;
+                const color = j.state === "error" ? "var(--danger)" : j.state === "done" ? "var(--ok)" : j.state === "paused" ? "var(--warn)" : "var(--brand)";
+                return (
+                  <motion.div key={j.key} layout className="rounded-xl px-2.5 py-2 hover:bg-bg-hover transition-colors"
+                    initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0, transition: tween(DUR.fast) }} transition={spring}>
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0" style={{ background: `color-mix(in oklab, ${k.color} 15%, transparent)`, color: k.color }}>
+                        {j.state === "done" ? <Check size={16} className="text-ok animate-pop" /> : j.state === "error" ? <AlertTriangle size={15} className="text-danger" /> : <Icon size={16} />}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[13px] font-medium text-fg-strong truncate">{j.name}</div>
+                        <div className="text-[11.5px] text-fg-muted tabular-nums truncate">
+                          {j.state === "error" ? <span className="text-danger">{j.error}</span> : j.state === "done" ? `Fertig · ${fmtBytes(j.size)}` : j.state === "paused" ? `Pausiert · ${fmtBytes(j.sent)} von ${fmtBytes(j.size)}` :
+                            `${fmtBytes(j.sent)} von ${fmtBytes(j.size)} · ${fmtBytes(j.speed)}/s${eta ? ` · noch ${fmtEta(eta)}` : ""}`}
+                        </div>
+                      </div>
+                      <div className="flex items-center shrink-0">
+                        {j.state === "running" && <TrayBtn label="Pausieren" onClick={() => pauseUpload(j.key)}><Pause size={14} /></TrayBtn>}
+                        {j.state === "paused" && <TrayBtn label="Fortsetzen" onClick={() => resumeUpload(j.key)}><Play size={14} /></TrayBtn>}
+                        {(j.state === "running" || j.state === "paused")
+                          ? <TrayBtn label="Upload abbrechen" danger onClick={() => cancelUpload(j.key)}><X size={15} /></TrayBtn>
+                          : <TrayBtn label="Ausblenden" onClick={() => useUploads.getState().remove(j.key)}><X size={15} /></TrayBtn>}
+                      </div>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-bg-3 mt-2 overflow-hidden relative">
+                      <motion.div className="h-full rounded-full relative overflow-hidden" style={{ background: color }} initial={false} animate={{ width: `${Math.max(2, pct)}%` }} transition={{ type: "spring", stiffness: 120, damping: 24 }}>
+                        {j.state === "running" && <span className="absolute inset-0" style={{ background: "linear-gradient(90deg, transparent, rgb(255 255 255 / .35), transparent)", backgroundSize: "200% 100%", animation: "nx-shimmer 1.4s linear infinite" }} />}
+                      </motion.div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function TrayBtn({ label, onClick, children, danger }: { label: string; onClick: () => void; children: React.ReactNode; danger?: boolean }) {
+  return (
+    <button type="button" title={label} aria-label={label} onClick={onClick}
+      className={`press w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${danger ? "text-fg-muted hover:text-danger hover:bg-danger/12" : "text-fg-muted hover:text-fg-strong hover:bg-bg-active"}`}>{children}</button>
   );
 }

@@ -140,6 +140,7 @@ export function connectRealtime() {
         const mention = m.content.includes(`<@${me?.id}>`) || /@everyone/.test(m.content) || !m.channelId || st.getState().dms.some((d) => d.id === m.channelId);
         st.setState({ unread: { ...st.getState().unread, [m.channelId]: { count: u.count + 1, mention: u.mention || mention } } });
         if (mention && me?.status !== "dnd") notify(m);
+        else if (!mention && me?.status !== "dnd") receiveSound(); // Erwähnungen klingeln schon über notify()
       }
       if (st.getState().dms.some((d) => d.id === m.channelId) === false && !st.getState().guilds.some((g) => g.channels.some((c) => c.id === m.channelId))) st.getState().loadDms();
     }
@@ -167,6 +168,14 @@ export function connectRealtime() {
   s.on("voice:update", ({ channelId, states }) => st.setState({ voice: { ...st.getState().voice, [channelId]: states } }));
   s.on("connect", () => { st.getState().loadGuilds(); st.getState().loadDms(); });
   s.on("hub:reminder", (r) => { import("./modules/tasks/reminders").then((m) => m.showReminder(r)).catch(() => {}); });
+}
+
+// Dezenter Empfangston für fremde Nachrichten in Kanälen, die gerade nicht sichtbar sind (max. alle 1,5 s)
+let lastReceive = 0;
+function receiveSound() {
+  if (Date.now() - lastReceive < 1500) return;
+  lastReceive = Date.now();
+  import("./design/sounds").then((s) => s.playUi("receive")).catch(() => {});
 }
 
 function fetch_ack(cid: string) { api(`/channels/${cid}/ack`, { method: "POST", body: {} }).catch(() => {}); }
