@@ -4,6 +4,7 @@ const env = process.env;
 
 export const config = {
   port: Number(env.PORT ?? 3000),
+  host: env.HOST ?? "0.0.0.0",
   databaseUrl: env.DATABASE_URL ?? "postgres://nexus:nexus@localhost:5432/nexus",
   dataDir: path.resolve(env.DATA_DIR ?? "./data"),
   maxUploadBytes: Number(env.MAX_UPLOAD_BYTES ?? 50 * 1024 ** 3),

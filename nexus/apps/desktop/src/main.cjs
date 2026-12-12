@@ -8,6 +8,9 @@ const CONFIG = () => path.join(app.getPath("userData"), "config.json");
 const readConfig = () => { try { return JSON.parse(fs.readFileSync(CONFIG(), "utf8")); } catch { return {}; } };
 const writeConfig = (c) => fs.writeFileSync(CONFIG(), JSON.stringify({ ...readConfig(), ...c }, null, 2));
 const ICON = path.join(__dirname, "..", "build", "icon.png");
+const { startLocal, stopLocal } = require("./local.cjs");
+const RESOURCES = app.isPackaged ? process.resourcesPath : path.join(__dirname, "..");
+let localRunning = false;
 
 let win = null, tray = null, quitting = false;
 
@@ -28,7 +31,8 @@ function createWindow() {
     minWidth: 940, minHeight: 560, backgroundColor: "#1e1f22", title: "Nexus", icon: ICON, autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, sandbox: false, spellcheck: true },
   });
-  if (cfg.serverUrl) win.loadURL(cfg.serverUrl).catch(() => win.loadFile(path.join(__dirname, "setup.html"), { query: { error: "1", url: cfg.serverUrl } }));
+  if (cfg.mode === "local") launchLocal();
+  else if (cfg.serverUrl) win.loadURL(cfg.serverUrl).catch(() => win.loadFile(path.join(__dirname, "setup.html"), { query: { view: "remote", error: "1", url: cfg.serverUrl } }));
   else win.loadFile(path.join(__dirname, "setup.html"));
 
   // Links zu fremden Seiten im normalen Browser öffnen
@@ -57,7 +61,8 @@ function createTray() {
     { type: "separator" },
     { label: "Beim Anmelden starten", type: "checkbox", checked: app.getLoginItemSettings().openAtLogin, click: (i) => app.setLoginItemSettings({ openAtLogin: i.checked, openAsHidden: true }) },
     { label: "Beim Schließen in den Tray", type: "checkbox", checked: readConfig().minimizeToTray !== false, click: (i) => writeConfig({ minimizeToTray: i.checked }) },
-    { label: "Server wechseln …", click: () => { win.show(); win.loadFile(path.join(__dirname, "setup.html"), { query: { url: readConfig().serverUrl ?? "" } }); } },
+    { label: "Modus / Server wechseln …", click: () => { win.show(); win.loadFile(path.join(__dirname, "setup.html"), { query: readConfig().mode === "local" ? {} : { url: readConfig().serverUrl ?? "" } }); } },
+    { label: "Lokale Daten öffnen", visible: readConfig().mode === "local", click: () => shell.openPath(path.join(app.getPath("userData"), "local")) },
     { label: "Neu laden", click: () => win.reload() },
     { type: "separator" },
     { label: "Beenden", click: () => { quitting = true; app.quit(); } },
@@ -130,6 +135,28 @@ function setupPushToTalk() {
 
 // ---- IPC ----
 ipcMain.on("config:get-server", (e) => { e.returnValue = readConfig().serverUrl ?? null; });
+// ---- Lokaler Modus: Datenbank + Server + Sprachserver auf diesem PC ----
+async function launchLocal() {
+  win.loadFile(path.join(__dirname, "setup.html"), { query: { view: "starting" } });
+  try {
+    const url = localRunning ? readConfig().serverUrl : await startLocal({
+      userData: app.getPath("userData"), resources: RESOURCES,
+      onStatus: (s) => { if (win && !win.isDestroyed()) win.webContents.send("local:status", s); },
+    });
+    localRunning = true;
+    writeConfig({ mode: "local", serverUrl: url });
+    await win.loadURL(url);
+    return { ok: true };
+  } catch (e) {
+    console.error(e);
+    await stopLocal().catch(() => {});
+    localRunning = false;
+    const msg = "Nexus konnte lokal nicht starten: " + (e?.message ?? e);
+    win.loadFile(path.join(__dirname, "setup.html"), { query: { error: msg } });
+    return { ok: false, error: msg, log: path.join(app.getPath("userData"), "local", "nexus.log") };
+  }
+}
+ipcMain.handle("config:use-local", () => launchLocal());
 ipcMain.handle("config:set-server", async (_e, url) => {
   const origin = normalizeUrl(url);
   if (!origin) return { ok: false, error: "Ungültige Adresse" };
@@ -139,7 +166,8 @@ ipcMain.handle("config:set-server", async (_e, url) => {
     const j = await res.json();
     if (!j.ok) throw new Error("Kein Nexus-Server");
   } catch (e) { return { ok: false, error: "Server nicht erreichbar: " + e.message }; }
-  writeConfig({ serverUrl: origin });
+  writeConfig({ mode: "remote", serverUrl: origin });
+  if (localRunning) { await stopLocal().catch(() => {}); localRunning = false; }
   win.loadURL(origin);
   return { ok: true };
 });
@@ -163,6 +191,15 @@ app.whenReady().then(() => {
   setupPushToTalk();
   win.on("focus", () => win.flashFrame(false));
 });
-app.on("before-quit", () => { quitting = true; try { hook?.stop(); } catch {} globalShortcut.unregisterAll(); });
+let stopping = false;
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => app.quit());
+app.on("before-quit", (e) => {
+  quitting = true; try { hook?.stop(); } catch {} globalShortcut.unregisterAll();
+  // Datenbank sauber herunterfahren, bevor die App endet
+  if (localRunning && !stopping) {
+    e.preventDefault(); stopping = true;
+    Promise.race([stopLocal(), new Promise((r) => setTimeout(r, 8000))]).finally(() => { localRunning = false; app.quit(); });
+  }
+});
 app.on("activate", () => { if (win) win.show(); });
 app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });

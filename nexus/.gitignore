@@ -7,3 +7,4 @@ apps/desktop/release
 apps/web/public/mediapipe/wasm
 *.tsbuildinfo
 .env.local
+apps/desktop/local

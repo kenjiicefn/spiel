@@ -1,0 +1,67 @@
+# Baut den Windows-Installer von Nexus (lokal lauffähig: Datenbank, Sprachserver und Server sind eingebaut).
+# Läuft bei jedem Push, der etwas unter nexus/ ändert, oder per Hand (Actions → Nexus Windows-Installer → Run workflow).
+# Ergebnis: Release „Nexus – neueste Testversion“ mit Nexus-Setup-*.exe zum Herunterladen.
+name: Nexus Windows-Installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main", "claude/**"]
+    paths: ["nexus/**", ".github/workflows/nexus-windows.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nexus-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: nexus
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: nexus/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: nexus/pnpm-lock.yaml
+
+      - name: Abhängigkeiten installieren
+        run: pnpm install --frozen-lockfile
+
+      - name: Server, Web-App und Sprachserver einpacken
+        run: node apps/desktop/scripts/prepare-local.mjs --platform win32
+
+      - name: Installer bauen
+        working-directory: nexus/apps/desktop
+        run: pnpm exec electron-builder --win --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nexus-Windows-Installer
+          path: nexus/apps/desktop/release/*.exe
+          if-no-files-found: error
+
+      - name: Als Release „nexus-latest“ veröffentlichen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete nexus-latest --yes --cleanup-tag || true
+          gh release create nexus-latest apps/desktop/release/*.exe \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "Nexus – neueste Testversion (Windows)" \
+            --notes "Automatisch gebaut aus ${GITHUB_REF_NAME} (${GITHUB_SHA::7}).
+
+          **Installieren:** Nexus-Setup-….exe herunterladen und starten. Windows zeigt evtl. „Der Computer wurde durch Windows geschützt“ (die Datei ist nicht signiert): auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken.
+
+          **Erster Start:** „Lokal auf diesem PC“ wählen. Datenbank, Sprachserver und Nexus laufen dann komplett auf deinem Rechner, ohne Docker und ohne Internet. Daten liegen unter %APPDATA%\\Nexus\\local."

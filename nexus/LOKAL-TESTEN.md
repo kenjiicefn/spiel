@@ -1,5 +1,26 @@
 # Nexus lokal auf deinem Windows-PC testen
 
+## Am einfachsten: Windows-Installer (ohne Docker)
+
+1. Auf GitHub das Repo `kenjiicefn/spiel` öffnen, rechts auf **Releases** klicken und **„Nexus – neueste Testversion (Windows)“** öffnen.
+   (Alternativ: **Actions → Nexus Windows-Installer →** letzter Lauf **→ Artifacts → Nexus-Windows-Installer**.)
+2. **`Nexus-Setup-….exe`** herunterladen und starten.
+   Windows zeigt eventuell **„Der Computer wurde durch Windows geschützt“**, weil die Datei nicht signiert ist: auf **Weitere Informationen → Trotzdem ausführen** klicken.
+3. Nexus öffnet sich. **„Lokal auf diesem PC“** wählen. Beim ersten Start richtet Nexus seine Datenbank ein (ein paar Sekunden).
+4. **Registrieren**: der erste Account wird Besitzer. Fertig.
+
+Alles läuft auf deinem Rechner: Datenbank, Sprach-/Videoserver und Nexus selbst. Kein Docker, kein Internet nötig.
+
+- **Daten:** `%APPDATA%\Nexus\local` (im Tray-Menü: **Lokale Daten öffnen**). Protokoll: `nexus.log` im selben Ordner.
+- **Beenden:** Schließen legt Nexus in den Tray (unten rechts). Ganz beenden: Rechtsklick aufs Tray-Symbol → **Beenden**.
+- **Zurücksetzen:** Nexus beenden und den Ordner `%APPDATA%\Nexus\local` löschen.
+- Fragt die Windows-Firewall beim ersten Start nach Zugriff: **Abbrechen** reicht, Nexus lauscht nur auf diesem PC (127.0.0.1).
+- Anrufe funktionieren lokal zwischen Fenstern/Konten auf diesem PC. Für Gespräche mit deinem Kollegen über das Internet braucht ihr einen Server (`deploy/README.md`).
+
+---
+
+## Alternative: mit Docker
+
 So läuft Nexus auf deinem eigenen Rechner unter http://localhost:3000, ohne Domain und ohne Server. Gut zum Ausprobieren. Für den echten Betrieb mit deinem Kollegen ist `deploy/README.md` gedacht.
 
 ## 1. Docker Desktop installieren (einmalig)

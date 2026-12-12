@@ -1,7 +1,7 @@
 {
   "name": "nexus-desktop",
   "productName": "Nexus",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Nexus Desktop-App",
   "main": "src/main.cjs",
   "private": true,
@@ -9,10 +9,12 @@
     "start": "electron .",
     "dist": "electron-builder --publish never",
     "dist:linux": "electron-builder --linux --publish never",
-    "dist:win": "electron-builder --win --publish never",
-    "dist:mac": "electron-builder --mac --publish never"
+    "dist:win": "node scripts/prepare-local.mjs --platform win32 && electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "prepare:local": "node scripts/prepare-local.mjs"
   },
   "dependencies": {
+    "embedded-postgres": "17.12.0-beta.19",
     "uiohook-napi": "^1.5.4"
   },
   "devDependencies": {
@@ -31,19 +33,26 @@
       "build/icon.png",
       "package.json"
     ],
-    "asarUnpack": [
-      "node_modules/uiohook-napi/**"
-    ],
     "win": {
       "target": [
-        "nsis"
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
       "icon": "build/icon.png"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "Nexus-Setup-${version}.${ext}"
+      "artifactName": "Nexus-Setup-${version}.${ext}",
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nexus",
+      "runAfterFinish": true
     },
     "mac": {
       "target": [
@@ -70,7 +79,21 @@
     },
     "npmRebuild": false,
     "executableName": "nexus",
-    "publish": null
+    "publish": null,
+    "asar": false,
+    "extraResources": [
+      {
+        "from": "local",
+        "to": "local",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
   },
-  "desktopName": "nexus.desktop"
+  "desktopName": "nexus.desktop",
+  "optionalDependencies": {
+    "@embedded-postgres/linux-x64": "17.12.0-beta.19",
+    "@embedded-postgres/windows-x64": "17.12.0-beta.19"
+  }
 }

@@ -348,7 +348,9 @@ Am sichersten fügt dein Kollege seine Tokens selbst auf dem Server ein, zum Bei
 
 ## 10. Desktop-App verteilen
 
-Die Installer für Windows, macOS und Linux baut GitHub Actions (Workflow **Desktop-App**):
+Den **Windows-Installer** (mit eingebautem lokalem Modus, ohne Docker) baut GitHub Actions automatisch bei jedem Push (Workflow **Nexus Windows-Installer**, Datei `.github/workflows/nexus-windows.yml` im Repo-Hauptordner). Er liegt danach unter **Releases → „Nexus – neueste Testversion (Windows)“**.
+
+Ältere Variante für alle Systeme (Workflow-Datei `nexus/.github/workflows/desktop.yml`; GitHub führt sie nur aus, wenn sie in den Repo-Hauptordner `.github/workflows/` verschoben wird):
 
 - **Manuell:** Im Repo auf GitHub zu **Actions → Desktop-App → Run workflow**. Die fertigen Dateien liegen dann als Artefakte am Lauf.
 - **Als Release:** `git tag v0.1.0 && git push --tags`. Die Installer landen dann unter **Releases**.

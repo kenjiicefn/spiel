@@ -62,7 +62,7 @@ async function main() {
   initRealtime(io);
   registerAgentTrigger();
   startAutomations();
-  await app.listen({ port: config.port, host: "0.0.0.0" });
+  await app.listen({ port: config.port, host: config.host });
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
