@@ -2,6 +2,7 @@
 import { Room, RoomEvent, Track, VideoPresets, type RemoteTrack, type Participant, ScreenSharePresets } from "livekit-client";
 import { create } from "zustand";
 import { api, getSocket } from "./api";
+import { playUi } from "./design/sounds";
 
 interface VoiceStore {
   room: Room | null; channelId: string | null; channelName: string; guildId: string | null;
@@ -9,6 +10,8 @@ interface VoiceStore {
   speaking: Record<string, boolean>; volumes: Record<string, number>; tick: number;
   connecting: boolean; error: string | null; pttKey: string | null; pttActive: boolean;
   videoBg: VideoBg; audioBitrate: number;
+  /** Zeitpunkt des eigenen Beitritts (ms) – für den Call-Timer. */
+  joinedAt: number | null;
 }
 /** Video-Hintergrund (Premium): aus, weichzeichnen oder eigenes Bild. */
 export type VideoBg = { mode: "none" | "blur" | "image"; blur?: number; image?: string };
@@ -16,11 +19,14 @@ export const useVoice = create<VoiceStore>(() => ({
   room: null, channelId: null, channelName: "", guildId: null, muted: false, deafened: false, video: false, screen: false,
   noiseSuppression: localStorage.getItem("nexus.ns") !== "0", speaking: {}, volumes: JSON.parse(localStorage.getItem("nexus.volumes") ?? "{}"),
   tick: 0, connecting: false, error: null, pttKey: localStorage.getItem("nexus.ptt"), pttActive: false,
-  videoBg: JSON.parse(localStorage.getItem("nexus.videobg") ?? '{"mode":"none"}'), audioBitrate: 0,
+  videoBg: JSON.parse(localStorage.getItem("nexus.videobg") ?? '{"mode":"none"}'), audioBitrate: 0, joinedAt: null,
 }));
 const set = useVoice.setState;
 const bump = () => set((s) => ({ tick: s.tick + 1 }));
 const audioEls = new Map<string, HTMLMediaElement>();
+
+/** Ereignisse rund um Direktanrufe (z. B. "declined"), ausgewertet in call/calls.ts. */
+export const callEvents = new EventTarget();
 
 function syncState() {
   const s = useVoice.getState();
@@ -62,17 +68,19 @@ export async function joinVoice(channelId: string, channelName: string, guildId:
         bump();
       })
       .on(RoomEvent.ActiveSpeakersChanged, (sp: Participant[]) => set({ speaking: Object.fromEntries(sp.map((p) => [p.identity, true])) }))
-      .on(RoomEvent.ParticipantConnected, bump).on(RoomEvent.ParticipantDisconnected, bump)
+      .on(RoomEvent.ParticipantConnected, () => { playUi("join"); bump(); })
+      .on(RoomEvent.ParticipantDisconnected, () => { playUi("leave"); bump(); })
+      .on(RoomEvent.ConnectionQualityChanged, bump)
       .on(RoomEvent.LocalTrackPublished, bump).on(RoomEvent.LocalTrackUnpublished, bump).on(RoomEvent.TrackMuted, bump).on(RoomEvent.TrackUnmuted, bump)
       .on(RoomEvent.Disconnected, () => { if (useVoice.getState().room === room) cleanup(); });
     await room.connect(url, token);
-    set({ room, connecting: false });
+    set({ room, connecting: false, joinedAt: Date.now() });
     getSocket().emit("voice:join", { channelId });
     const ptt = !!useVoice.getState().pttKey;
     await room.localParticipant.setMicrophoneEnabled(!ptt).catch((e) => set({ error: "Mikrofon nicht verfügbar: " + e.message }));
     set({ muted: ptt });
     syncState();
-    playSfx("join");
+    playUi("callConnect");
   } catch (e: any) {
     set({ connecting: false, error: e.message, channelId: null });
   }
@@ -81,19 +89,21 @@ export async function joinVoice(channelId: string, channelName: string, guildId:
 function cleanup() {
   audioEls.forEach((el) => el.remove());
   audioEls.clear();
-  set({ room: null, channelId: null, video: false, screen: false, speaking: {} });
+  set({ room: null, channelId: null, video: false, screen: false, speaking: {}, joinedAt: null });
   getSocket().emit("voice:leave");
 }
 
 export async function leaveVoice() {
   const r = useVoice.getState().room;
-  if (r) { playSfx("leave"); await r.disconnect(); }
+  if (r) { playUi("hangup"); await r.disconnect(); }
   cleanup();
 }
 
-export async function toggleMute(force?: boolean) {
+/** Mikro an/aus. `silent` unterdrückt den Ton (Push-to-Talk, Taub-Schalten). */
+export async function toggleMute(force?: boolean, silent = false) {
   const s = useVoice.getState();
   const muted = force ?? !s.muted;
+  if (!silent && s.room && muted !== s.muted) playUi(muted ? "mute" : "unmute");
   await s.room?.localParticipant.setMicrophoneEnabled(!muted);
   set({ muted });
   syncState();
@@ -103,7 +113,8 @@ export function toggleDeafen() {
   const deafened = !useVoice.getState().deafened;
   audioEls.forEach((el) => (el.muted = deafened));
   set({ deafened });
-  if (deafened && !useVoice.getState().muted) toggleMute(true); else syncState();
+  playUi(deafened ? "mute" : "unmute");
+  if (deafened && !useVoice.getState().muted) toggleMute(true, true); else syncState();
 }
 
 export async function toggleVideo() {
@@ -146,6 +157,7 @@ export async function toggleScreen(quality: "720p30" | "1080p60" | "4k60" = "108
     { audio: true, resolution: { width: q.w, height: q.h, frameRate: q.fps }, contentHint: "motion" } as any,
     { screenShareEncoding: { maxBitrate: q.br, maxFramerate: q.fps } } as any);
   set({ screen: true });
+  playUi("screenShare");
   syncState();
 }
 
@@ -161,37 +173,25 @@ export function playSound(url: string) {
   if (ch) getSocket().emit("soundboard", { channelId: ch, url });
 }
 
-const sfx: Record<string, number[]> = { join: [520, 780], leave: [780, 520] };
-function playSfx(kind: string) {
-  try {
-    const ctx = new AudioContext();
-    sfx[kind].forEach((f, i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = f; g.gain.value = 0.06;
-      o.connect(g).connect(ctx.destination);
-      o.start(ctx.currentTime + i * 0.12); o.stop(ctx.currentTime + i * 0.12 + 0.1);
-    });
-  } catch { /* ignore */ }
-}
-
 /** Called whenever the realtime socket is (re)created. */
 export function bindVoiceSocket(s: ReturnType<typeof getSocket>) {
   s.on("soundboard", ({ url, entrance }: { url: string; entrance?: boolean }) => {
     if (useVoice.getState().deafened) return;
     const a = new Audio(url); if (entrance) a.volume = 0.6; a.play().catch(() => {});
   });
+  s.on("call:declined", (p: { channelId: string; userId: string }) => callEvents.dispatchEvent(new CustomEvent("declined", { detail: p })));
 }
 
 // push-to-talk: in-browser key handling (desktop app adds a global hotkey)
 window.addEventListener("keydown", (e) => {
   const k = useVoice.getState().pttKey;
-  if (k && e.code === k && !useVoice.getState().pttActive && useVoice.getState().room && !(e.target as HTMLElement).closest("input,textarea")) { set({ pttActive: true }); toggleMute(false); }
+  if (k && e.code === k && !useVoice.getState().pttActive && useVoice.getState().room && !(e.target as HTMLElement).closest("input,textarea")) { set({ pttActive: true }); toggleMute(false, true); }
 });
 window.addEventListener("keyup", (e) => {
   const k = useVoice.getState().pttKey;
-  if (k && e.code === k && useVoice.getState().pttActive) { set({ pttActive: false }); toggleMute(true); }
+  if (k && e.code === k && useVoice.getState().pttActive) { set({ pttActive: false }); toggleMute(true, true); }
 });
 // Desktop-App: PTT-Taste an den globalen Tastatur-Hook melden
 (window as any).nexusDesktop?.setPushToTalkKey?.(useVoice.getState().pttKey);
 useVoice.subscribe((st, prev) => { if (st.pttKey !== prev.pttKey) (window as any).nexusDesktop?.setPushToTalkKey?.(st.pttKey); });
-(window as any).nexusDesktop?.onPushToTalk?.((down: boolean) => { if (useVoice.getState().room) { set({ pttActive: down }); toggleMute(!down); } });
+(window as any).nexusDesktop?.onPushToTalk?.((down: boolean) => { if (useVoice.getState().room) { set({ pttActive: down }); toggleMute(!down, true); } });

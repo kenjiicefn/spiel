@@ -130,6 +130,12 @@ export function initRealtime(server: Server) {
       }
     });
 
+    // Direktanruf ablehnen: die anderen Teilnehmer der DM erfahren es (Klingeln stoppt beim Anrufer)
+    socket.on("call:decline", (p: { channelId?: unknown }) => {
+      const channelId = typeof p?.channelId === "string" ? p.channelId : "";
+      if (channelId && socket.rooms.has(`ch:${channelId}`)) io.to(`ch:${channelId}`).emit("call:declined", { channelId, userId: uid });
+    });
+
     socket.on("disconnect", () => {
       const n = (online.get(uid) ?? 1) - 1;
       online.set(uid, n);

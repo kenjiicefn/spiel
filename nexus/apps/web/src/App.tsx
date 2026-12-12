@@ -15,6 +15,8 @@ import DatabaseView from "./views/DatabaseView";
 import DocsView from "./views/DocsView";
 import ForumView from "./views/ForumView";
 import Modals from "./components/Modals";
+import IncomingCall from "./call/IncomingCall";
+import { useVoice } from "./voice";
 import UploadTray from "./components/UploadTray";
 import VoiceBar from "./components/VoiceBar";
 import { Toaster, ConfirmHost } from "./components/ui";
@@ -87,12 +89,13 @@ function Shell() {
     return () => document.removeEventListener("visibilitychange", h);
   }, [channelId]);
 
+  const voiceCh = useVoice((s) => s.channelId);
   let main: React.ReactNode;
   const active = thread ?? channel;
   if (hub && guild) main = <HubView channelId={channelId!} guild={guild} />;
   else if (!guildId && !channelId) main = <FriendsView />;
   else if (!active) main = <div className="flex-1 chat-bg flex items-center justify-center text-fg-muted">Wähle einen Kanal</div>;
-  else if (["voice", "stage"].includes(active.type)) main = <VoiceView channel={active} />;
+  else if (["voice", "stage"].includes(active.type) || (["dm", "group_dm"].includes(active.type) && voiceCh === active.id)) main = <VoiceView channel={active} />;
   else if (active.type === "files") main = <FilesView guildId={guildId!} channel={active} />;
   else if (active.type === "database") main = <DatabaseView channel={active} />;
   else if (active.type === "docs") main = <DocsView channel={active} />;
@@ -125,6 +128,7 @@ function Shell() {
         {showMembers && <div className="divider-y hidden min-[900px]:flex">{<MemberList guild={guild!} />}</div>}
       </div>
       <Modals />
+      <IncomingCall />
       <UploadTray />
       <CommandPalette />
       <ShortcutsHost />

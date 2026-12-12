@@ -1,106 +1,354 @@
-import { useEffect, useState } from "react";
-import { HardDrive, Folder, FileIcon, Upload, FolderPlus, Download, Trash2, ChevronRight, Search, History, Image as ImageIcon, Film, FileText } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { HardDrive, Folder, Upload, FolderPlus, Download, Trash2, ChevronRight, Search, History, LayoutGrid, List, Pencil, X, FolderUp, ArrowUp, ArrowDown, Play, UploadCloud } from "lucide-react";
 import { api, fmtBytes, fmtTime, fileUrl, getSocket } from "../api";
 import { uploadFile } from "../upload";
 import { useStore, can, P, type Channel } from "../store";
-import { Modal, toast } from "../components/ui";
+import { Modal, Button, IconButton, Input, Segmented, EmptyState, Skeleton, toast, confirmDialog } from "../components/ui";
+import { motion, AnimatePresence, spring, springSnappy } from "../design/motion";
+import { CheckBox } from "../workspace/dbShared";
+import { kindOf, KIND_STYLE, KindTile } from "../workspace/fileKinds";
+import { FileLightbox } from "../workspace/FileLightbox";
+
+type SortKey = "name" | "size" | "date";
 
 export default function FilesView({ guildId, channel }: { guildId: string; channel: Channel }) {
   const [folder, setFolder] = useState("/");
   const [data, setData] = useState<any>(null);
   const [q, setQ] = useState("");
-  const [preview, setPreview] = useState<any>(null);
+  const [preview, setPreview] = useState<number | null>(null);
   const [versions, setVersions] = useState<any[] | null>(null);
   const [extraFolders, setExtraFolders] = useState<string[]>([]);
   const [drag, setDrag] = useState(false);
+  const [layout, setLayout] = useState<"grid" | "list">(() => (localStorage.getItem("nexus.fileslayout") as any) || "grid");
+  const [sel, setSel] = useState<Set<string>>(new Set());
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "name", dir: 1 });
+  const [newFolder, setNewFolder] = useState(false);
+  const [rename, setRename] = useState<any>(null);
+  const [dropTarget, setDropTarget] = useState<string | null>(null);
+  const dragDepth = useRef(0);
   const guild = useStore((s) => s.guilds.find((g) => g.id === guildId));
   const canManage = can(guild?.permissions, P.MANAGE_DATA);
   const load = async () => setData(await api(`/guilds/${guildId}/files?folder=${encodeURIComponent(folder)}${q ? `&q=${encodeURIComponent(q)}` : ""}`));
-  useEffect(() => { load(); }, [folder, guildId, q]);
+  useEffect(() => { const h = setTimeout(() => load().catch((e) => toast(e.message, { kind: "error" })), q ? 220 : 0); return () => clearTimeout(h); }, [folder, guildId, q]);
+  useEffect(() => { setSel(new Set()); }, [folder, q]);
+  useEffect(() => { localStorage.setItem("nexus.fileslayout", layout); }, [layout]);
   useEffect(() => {
     const s = getSocket(); const h = (e: any) => e.guildId === guildId && load();
     s.on("files:update", h); return () => { s.off("files:update", h); };
   }, [folder, guildId, q]);
+
   const upload = (files: FileList | File[]) => {
-    for (const f of files) {
+    const list = [...files];
+    if (!list.length) return;
+    for (const f of list) {
       const rel = (f as any).webkitRelativePath as string | undefined;
       const sub = rel && rel.includes("/") ? rel.split("/").slice(0, -1).join("/") : "";
-      uploadFile(f, { guildId, folder: sub ? (folder === "/" ? "" : folder) + "/" + sub : folder }).then(load).catch((e) => toast(e.message));
+      uploadFile(f, { guildId, folder: sub ? (folder === "/" ? "" : folder) + "/" + sub : folder })
+        .then(() => load())
+        .catch((e) => toast(e.message, { kind: "error" }));
     }
   };
+  const path = (name: string) => (folder === "/" ? "" : folder) + "/" + name;
   const crumbs = folder.split("/").filter(Boolean);
-  const subfolders = [...new Set([...(data?.folders ?? []), ...extraFolders])];
-  const icon = (m: string) => m.startsWith("image/") ? ImageIcon : m.startsWith("video/") ? Film : m.startsWith("text/") || m.includes("json") ? FileText : FileIcon;
+  const subfolders = [...new Set([...(data?.folders ?? []), ...extraFolders])].sort((a, b) => a.localeCompare(b, "de"));
+  const files: any[] = useMemo(() => {
+    const fs = [...(data?.files ?? [])];
+    const k = sort.key;
+    fs.sort((a, b) => (k === "name" ? a.name.localeCompare(b.name, "de", { numeric: true }) : k === "size" ? a.size - b.size : +new Date(a.created_at) - +new Date(b.created_at)) * sort.dir);
+    return fs;
+  }, [data, sort]);
   const usage = data?.usage;
+  const selected = files.filter((f) => sel.has(f.id));
+  const toggle = (id: string, v: boolean) => { const n = new Set(sel); if (v) n.add(id); else n.delete(id); setSel(n); };
+
+  const del = async (list: any[]) => {
+    if (!list.length) return;
+    const ok = await confirmDialog({ title: list.length === 1 ? `„${list[0].name}“ löschen?` : `${list.length} Dateien löschen?`, text: "Alle Versionen werden endgültig entfernt.", confirm: "Löschen", danger: true });
+    if (!ok) return;
+    await Promise.all(list.map((f) => api(`/files/${f.id}?allVersions=1`, { method: "DELETE" }).catch((e) => toast(e.message, { kind: "error" }))));
+    setSel(new Set()); toast(list.length === 1 ? "Datei gelöscht" : `${list.length} Dateien gelöscht`, { kind: "success" }); load();
+  };
+  const downloadAll = (list: any[]) => list.forEach((f, i) => setTimeout(() => { const a = document.createElement("a"); a.href = fileUrl(f.id, f.name) + "?download=1"; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }, i * 250));
+  const moveTo = async (fileId: string, target: string) => {
+    try { await api(`/files/${fileId}`, { method: "PATCH", body: { folder: target } }); toast("Verschoben nach " + (target === "/" ? "Datenträger" : target.split("/").pop()), { kind: "success" }); load(); }
+    catch (e: any) { toast(e.message, { kind: "error" }); }
+  };
+  const isFileDrag = (e: React.DragEvent) => e.dataTransfer.types.includes("Files");
+  const empty = data && !files.length && !subfolders.length;
+
   return (
-    <div className={`flex-1 flex flex-col chat-bg min-w-0 ${drag ? "ring-4 ring-brand ring-inset" : ""}`}
-      onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={(e) => { e.preventDefault(); setDrag(false); upload(e.dataTransfer.files); }}>
-      <header className="h-12 px-4 flex items-center gap-2 shadow-[0_1px_0_rgba(0,0,0,.25)] shrink-0">
-        <HardDrive size={20} className="text-fg-muted" /><span className="font-semibold text-fg-strong">{channel.name}</span>
+    <div className="flex-1 flex flex-col min-w-0 relative"
+      onDragEnter={(e) => { if (!isFileDrag(e)) return; e.preventDefault(); dragDepth.current++; setDrag(true); }}
+      onDragOver={(e) => { if (isFileDrag(e)) e.preventDefault(); }}
+      onDragLeave={(e) => { if (!isFileDrag(e)) return; dragDepth.current = Math.max(0, dragDepth.current - 1); if (!dragDepth.current) setDrag(false); }}
+      onDrop={(e) => { if (!isFileDrag(e)) return; e.preventDefault(); dragDepth.current = 0; setDrag(false); upload(e.dataTransfer.files); }}>
+      <header className="h-14 px-5 flex items-center gap-3 shrink-0">
+        <div className="w-8 h-8 rounded-[9px] flex items-center justify-center shrink-0" style={{ background: "color-mix(in oklab, var(--warn) 16%, transparent)", color: "var(--warn)" }}><HardDrive size={17} /></div>
+        <div className="min-w-0">
+          <div className="font-semibold text-fg-strong tracking-tight truncate leading-tight">{channel.name}</div>
+          {usage && <div className="text-[12px] text-fg-muted leading-tight tabular-nums">{usage.count} Dateien · {fmtBytes(usage.bytes)}</div>}
+        </div>
         <div className="flex-1" />
-        <div className="relative"><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Dateien suchen" className="bg-bg-0 rounded px-2 py-1 text-sm w-48 outline-none" /><Search size={14} className="absolute right-2 top-2 text-fg-muted" /></div>
-        <button onClick={() => { const n = prompt("Ordnername"); if (n) setExtraFolders([...extraFolders, n.replace(/\//g, "-")]); }} className="flex items-center gap-1 bg-bg-active px-3 py-1.5 rounded text-sm"><FolderPlus size={16} />Ordner</button>
-        <label className="flex items-center gap-1 bg-brand text-white px-3 py-1.5 rounded text-sm cursor-pointer"><Upload size={16} />Hochladen<input type="file" multiple hidden onChange={(e) => e.target.files && upload(e.target.files)} /></label>
-        <label className="flex items-center gap-1 bg-bg-active px-3 py-1.5 rounded text-sm cursor-pointer" title="Ganzen Ordner hochladen"><Folder size={16} />Ordner hochladen<input type="file" hidden {...({ webkitdirectory: "" } as any)} onChange={(e) => e.target.files && upload(e.target.files)} /></label>
+        <div className="relative w-56 hidden md:block">
+          <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Dateien suchen" aria-label="Dateien suchen" className="field !h-8 !pl-8 text-[13px]" />
+          {q && <button aria-label="Suche leeren" onClick={() => setQ("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg"><X size={13} /></button>}
+        </div>
+        <Segmented size="sm" value={layout} onChange={setLayout} options={[{ value: "grid", label: <span className="flex items-center gap-1"><LayoutGrid size={13} />Raster</span> }, { value: "list", label: <span className="flex items-center gap-1"><List size={13} />Liste</span> }]} />
+        <IconButton label="Neuer Ordner" onClick={() => setNewFolder(true)}><FolderPlus size={17} /></IconButton>
+        <label className="press h-9 w-9 rounded-[10px] flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover cursor-pointer" title="Ganzen Ordner hochladen" aria-label="Ganzen Ordner hochladen">
+          <FolderUp size={17} /><input type="file" hidden {...({ webkitdirectory: "" } as any)} onChange={(e) => { e.target.files && upload(e.target.files); e.target.value = ""; }} />
+        </label>
+        <label className="press h-9 px-3.5 rounded-[10px] text-[13.5px] font-medium flex items-center gap-2 cursor-pointer text-brand-fg hover:brightness-110 shadow-1"
+          style={{ background: "linear-gradient(180deg,color-mix(in oklab,var(--brand) 88%,white),var(--brand))" }}>
+          <Upload size={15} />Hochladen<input type="file" multiple hidden onChange={(e) => { e.target.files && upload(e.target.files); e.target.value = ""; }} />
+        </label>
       </header>
-      <div className="px-4 py-2 flex items-center gap-1 text-sm">
-        <button onClick={() => setFolder("/")} className="hover:underline text-fg-strong">Datenträger</button>
-        {crumbs.map((c, i) => <span key={i} className="flex items-center gap-1"><ChevronRight size={14} /><button className="hover:underline" onClick={() => setFolder("/" + crumbs.slice(0, i + 1).join("/"))}>{c}</button></span>)}
+
+      <div className="px-5 pb-3 flex items-center gap-3 shrink-0">
+        <nav className="flex items-center gap-0.5 text-[13.5px] min-w-0" aria-label="Pfad">
+          <Crumb label="Datenträger" active={!crumbs.length} onClick={() => setFolder("/")} onDropFile={(id) => moveTo(id, "/")} />
+          {crumbs.map((c, i) => (
+            <span key={i} className="flex items-center gap-0.5 min-w-0"><ChevronRight size={14} className="text-fg-subtle shrink-0" />
+              <Crumb label={c} active={i === crumbs.length - 1} onClick={() => setFolder("/" + crumbs.slice(0, i + 1).join("/"))} onDropFile={(id) => moveTo(id, "/" + crumbs.slice(0, i + 1).join("/"))} />
+            </span>
+          ))}
+          {q && <span className="ml-2 text-fg-muted text-[12.5px]">· Suchergebnisse für „{q}“</span>}
+        </nav>
         <div className="flex-1" />
-        {usage && <span className="text-xs text-fg-muted">{usage.count} Dateien · {fmtBytes(usage.bytes)} belegt · {fmtBytes(usage.diskFree)} frei von {fmtBytes(usage.diskTotal)}</span>}
+        {usage && usage.diskTotal > 0 && (
+          <div className="hidden lg:flex items-center gap-2 text-[12px] text-fg-muted tabular-nums" title={`${fmtBytes(usage.diskFree)} frei von ${fmtBytes(usage.diskTotal)}`}>
+            <div className="w-28 h-1.5 rounded-full bg-bg-3 overflow-hidden"><div className="h-full rounded-full bg-brand" style={{ width: `${Math.min(100, ((usage.diskTotal - usage.diskFree) / usage.diskTotal) * 100)}%` }} /></div>
+            {fmtBytes(usage.diskFree)} frei
+          </div>
+        )}
       </div>
-      {usage && <div className="mx-4 h-1.5 bg-bg-3 rounded overflow-hidden"><div className="h-full bg-brand" style={{ width: `${Math.min(100, ((usage.diskTotal - usage.diskFree) / usage.diskTotal) * 100)}%` }} /></div>}
-      <div className="flex-1 overflow-y-auto p-4">
-        <table className="w-full text-sm">
-          <thead className="text-xs uppercase text-fg-muted text-left"><tr><th className="pb-2">Name</th><th>Größe</th><th>Version</th><th>Hochgeladen</th><th></th></tr></thead>
-          <tbody>
-            {!q && subfolders.map((f) => (
-              <tr key={f} className="hover:bg-bg-hover cursor-pointer" onClick={() => setFolder((folder === "/" ? "" : folder) + "/" + f)}>
-                <td className="py-2 flex items-center gap-2"><Folder size={20} className="text-warn" />{f}</td><td /><td /><td /><td />
-              </tr>
-            ))}
-            {data?.files.map((f: any) => {
-              const I = icon(f.mime);
-              return (
-                <tr key={f.id} className="hover:bg-bg-hover group">
-                  <td className="py-2"><button onClick={() => setPreview(f)} className="flex items-center gap-2 text-left hover:underline"><I size={20} className="text-brand" />{f.name}</button></td>
-                  <td className="text-fg-muted">{fmtBytes(f.size)}</td>
-                  <td className="text-fg-muted">v{f.version}{f.versions > 1 && <button title="Versionen" onClick={async () => setVersions(await api(`/files/${f.id}/versions`))} className="ml-1 align-middle"><History size={14} /></button>}</td>
-                  <td className="text-fg-muted">{f.uploader_name} · {fmtTime(f.created_at)}</td>
-                  <td className="text-right opacity-0 group-hover:opacity-100 whitespace-nowrap">
-                    <a href={fileUrl(f.id, f.name) + "?download=1"} className="inline-block p-1 hover:text-fg-strong"><Download size={16} /></a>
-                    {canManage && <button className="p-1 text-danger" onClick={async () => { if (confirm(`${f.name} (alle Versionen) löschen?`)) { await api(`/files/${f.id}?allVersions=1`, { method: "DELETE" }); load(); } }}><Trash2 size={16} /></button>}
-                  </td>
+
+      <div className="flex-1 overflow-y-auto px-5 pb-6">
+        {!data && <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(168px, 1fr))" }}>{Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="h-40 rounded-[14px]" />)}</div>}
+        {empty && (q
+          ? <EmptyState icon={<Search size={22} />} title="Nichts gefunden" text={`Keine Datei heißt wie „${q}“.`} action={<Button kind="secondary" onClick={() => setQ("")}>Suche leeren</Button>} />
+          : <div className="mt-6 rounded-3xl border-2 border-dashed border-[var(--separator)] py-4"><EmptyState icon={<UploadCloud size={26} />} title={folder === "/" ? "Euer Datenträger ist leer" : "Dieser Ordner ist leer"} text="Zieh Dateien oder ganze Ordner hierher – bis zu 50 GB pro Datei. Abgebrochene Uploads laufen beim erneuten Auswählen weiter." /></div>)}
+
+        {data && !empty && layout === "grid" && (
+          <>
+            {!q && subfolders.length > 0 && (
+              <>
+                <div className="section-label mb-2">Ordner</div>
+                <div className="grid gap-3 mb-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
+                  {subfolders.map((f) => (
+                    <FolderTile key={f} name={f} hot={dropTarget === f} onOpen={() => setFolder(path(f))}
+                      onDragState={(v) => setDropTarget(v ? f : null)} onDropFile={(id) => { setDropTarget(null); moveTo(id, path(f)); }} />
+                  ))}
+                </div>
+              </>
+            )}
+            {files.length > 0 && <div className="section-label mb-2">Dateien</div>}
+            <motion.div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(168px, 1fr))" }} initial="h" animate="s" variants={{ h: {}, s: { transition: { staggerChildren: 0.02 } } }}>
+              {files.map((f, i) => (
+                <FileCard key={f.id} f={f} selected={sel.has(f.id)} anySelected={sel.size > 0} canManage={canManage}
+                  onSelect={(v) => toggle(f.id, v)} onOpen={() => setPreview(i)} onDelete={() => del([f])} onRename={() => setRename(f)}
+                  onVersions={async () => setVersions(await api(`/files/${f.id}/versions`))} />
+              ))}
+            </motion.div>
+          </>
+        )}
+
+        {data && !empty && layout === "list" && (
+          <div className="rounded-2xl border border-[var(--separator)] overflow-hidden" style={{ background: "var(--glass-subtle)" }}>
+            <table className="w-full text-[13.5px] border-separate border-spacing-0">
+              <thead>
+                <tr className="text-left text-[12.5px] text-fg-muted">
+                  <th className="w-11 h-10 border-b border-[var(--separator)]"><div className="flex justify-center"><CheckBox label="Alle auswählen" checked={files.length > 0 && selected.length === files.length} indeterminate={selected.length > 0 && selected.length < files.length} onChange={(v) => setSel(v ? new Set(files.map((f) => f.id)) : new Set())} /></div></th>
+                  {([["name", "Name"], ["size", "Größe"], ["date", "Hochgeladen"]] as [SortKey, string][]).map(([k, l]) => (
+                    <th key={k} className={`h-10 font-medium border-b border-[var(--separator)] ${k === "size" ? "w-28 text-right pr-4" : k === "date" ? "w-64" : ""}`}>
+                      <button className={`inline-flex items-center gap-1 hover:text-fg-strong ${sort.key === k ? "text-fg-strong" : ""}`} onClick={() => setSort(sort.key === k ? { key: k, dir: (sort.dir * -1) as 1 | -1 } : { key: k, dir: 1 })}>
+                        {l}{sort.key === k && (sort.dir === 1 ? <ArrowUp size={12} /> : <ArrowDown size={12} />)}
+                      </button>
+                    </th>
+                  ))}
+                  <th className="w-32 border-b border-[var(--separator)]" />
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        {data && !data.files.length && !subfolders.length && <div className="text-center text-fg-muted mt-16"><HardDrive size={48} className="mx-auto mb-2" />Ziehe Dateien hierher – bis zu 50 GB pro Datei. Abgebrochene Uploads laufen beim erneuten Auswählen weiter.</div>}
+              </thead>
+              <tbody>
+                {!q && subfolders.map((f) => (
+                  <tr key={"d" + f} className={`cursor-pointer transition-colors ${dropTarget === f ? "bg-brand/12" : "hover:bg-bg-hover"}`} onClick={() => setFolder(path(f))}
+                    onDragOver={(e) => { if (e.dataTransfer.types.includes("text/file-id")) { e.preventDefault(); setDropTarget(f); } }} onDragLeave={() => setDropTarget(null)}
+                    onDrop={(e) => { const id = e.dataTransfer.getData("text/file-id"); if (id) { e.preventDefault(); e.stopPropagation(); setDropTarget(null); moveTo(id, path(f)); } }}>
+                    <td className="h-11 border-b border-[var(--separator)]" />
+                    <td className="border-b border-[var(--separator)]"><span className="flex items-center gap-2.5 font-medium text-fg-strong"><Folder size={18} className="text-warn" fill="currentColor" fillOpacity={0.25} />{f}</span></td>
+                    <td className="border-b border-[var(--separator)] text-right pr-4 text-fg-subtle">–</td>
+                    <td className="border-b border-[var(--separator)]" /><td className="border-b border-[var(--separator)]" />
+                  </tr>
+                ))}
+                {files.map((f, i) => {
+                  const k = kindOf(f);
+                  return (
+                    <tr key={f.id} draggable onDragStart={(e) => { e.dataTransfer.setData("text/file-id", f.id); e.dataTransfer.effectAllowed = "move"; }}
+                      className={`group transition-colors ${sel.has(f.id) ? "bg-brand/10" : "hover:bg-bg-hover"}`}>
+                      <td className="h-11 border-b border-[var(--separator)]"><div className={`flex justify-center ${sel.has(f.id) ? "" : "opacity-0 group-hover:opacity-100"}`}><CheckBox label="Datei auswählen" checked={sel.has(f.id)} onChange={(v) => toggle(f.id, v)} /></div></td>
+                      <td className="border-b border-[var(--separator)] max-w-0">
+                        <button onClick={() => setPreview(i)} className="flex items-center gap-2.5 text-left min-w-0 w-full">
+                          {k === "image" ? <img src={fileUrl(f.id, f.name)} alt="" loading="lazy" className="w-7 h-7 rounded-md object-cover shrink-0" /> : <KindTile kind={k} size={28} />}
+                          <span className="truncate text-fg-strong hover:underline">{f.name}</span>
+                          {f.versions > 1 && <span className="text-[11px] text-fg-subtle shrink-0">v{f.version}</span>}
+                        </button>
+                      </td>
+                      <td className="border-b border-[var(--separator)] text-right pr-4 text-fg-muted tabular-nums">{fmtBytes(f.size)}</td>
+                      <td className="border-b border-[var(--separator)] text-fg-muted truncate">{f.uploader_name} · {fmtTime(f.created_at)}</td>
+                      <td className="border-b border-[var(--separator)] pr-2">
+                        <div className="flex justify-end gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <FileActions f={f} canManage={canManage} onDelete={() => del([f])} onRename={() => setRename(f)} onVersions={async () => setVersions(await api(`/files/${f.id}/versions`))} />
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
-      {preview && <Preview f={preview} onClose={() => setPreview(null)} />}
+
+      {/* Drop-Zone */}
+      <AnimatePresence>
+        {drag && (
+          <motion.div className="absolute inset-3 z-30 rounded-[22px] flex items-center justify-center pointer-events-none"
+            style={{ background: "color-mix(in oklab, var(--brand) 10%, var(--glass-strong))", border: "2px dashed color-mix(in oklab, var(--brand) 70%, transparent)", backdropFilter: "blur(10px)" }}
+            initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.985 }} transition={springSnappy}>
+            <div className="flex flex-col items-center gap-3 text-center">
+              <motion.div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-brand text-brand-fg shadow-2" animate={{ y: [0, -6, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}><UploadCloud size={30} /></motion.div>
+              <div className="text-[17px] font-semibold text-fg-strong">Loslassen zum Hochladen</div>
+              <div className="text-[13px] text-fg-muted">nach {folder === "/" ? "Datenträger" : crumbs.join(" / ")}</div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Auswahl-Leiste */}
+      <AnimatePresence>
+        {selected.length > 0 && (
+          <motion.div className="absolute bottom-5 left-1/2 -translate-x-1/2 glass-strong shadow-3 rounded-full pl-4 pr-1.5 h-11 flex items-center gap-1.5 z-20"
+            initial={{ opacity: 0, y: 20, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 14, scale: 0.97 }} transition={spring}>
+            <span className="text-[13px] font-medium text-fg-strong tabular-nums mr-2">{selected.length} ausgewählt · {fmtBytes(selected.reduce((s, f) => s + f.size, 0))}</span>
+            <Button kind="ghost" size="sm" icon={<Download size={13} />} onClick={() => downloadAll(selected)}>Herunterladen</Button>
+            {canManage && <Button kind="ghost" size="sm" icon={<Trash2 size={13} />} className="!text-danger" onClick={() => del(selected)}>Löschen</Button>}
+            <IconButton label="Auswahl aufheben" size="sm" onClick={() => setSel(new Set())}><X size={15} /></IconButton>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>{preview != null && files[preview] && <FileLightbox files={files} index={preview} onIndex={setPreview} onClose={() => setPreview(null)} />}</AnimatePresence>
       {versions && (
-        <Modal title="Versionen" onClose={() => setVersions(null)}>
-          {versions.map((v) => <div key={v.id} className="flex justify-between py-1.5 border-b border-bg-3"><span>v{v.version} · {fmtBytes(Number(v.size))} · {v.uploader_name}</span><a className="text-[#00a8fc]" href={fileUrl(v.id) + "?download=1"}>Download</a></div>)}
+        <Modal title="Versionen" subtitle={versions[0] ? `Alle Stände dieser Datei` : undefined} icon={<History size={18} />} onClose={() => setVersions(null)}>
+          <div className="flex flex-col">
+            {versions.map((v, i) => (
+              <div key={v.id} className="flex items-center gap-3 py-2.5" style={{ borderBottom: "1px solid var(--separator)" }}>
+                <span className={`h-6 px-2 rounded-md text-[12px] font-semibold flex items-center tabular-nums ${i === 0 ? "bg-brand/15 text-brand" : "bg-bg-3 text-fg-muted"}`}>v{v.version}</span>
+                <div className="flex-1 min-w-0 text-[13px]"><div className="text-fg">{v.uploader_name}</div><div className="text-fg-subtle text-[12px]">{fmtTime(v.created_at)} · {fmtBytes(Number(v.size))}</div></div>
+                <a className="press h-8 px-3 rounded-lg text-[12.5px] font-medium text-fg-strong hover:bg-bg-hover flex items-center gap-1.5" href={fileUrl(v.id) + "?download=1"}><Download size={13} />Laden</a>
+              </div>
+            ))}
+          </div>
         </Modal>
       )}
+      {newFolder && <NameDialog title="Neuer Ordner" label="Name des Ordners" confirm="Anlegen" initial="" icon={<FolderPlus size={18} />}
+        hint="Der Ordner bleibt bestehen, sobald du eine Datei hineinlegst."
+        onClose={() => setNewFolder(false)} onSubmit={(n) => { const name = n.replace(/\//g, "-").trim(); if (name) { setExtraFolders([...extraFolders, name]); setFolder(path(name)); } setNewFolder(false); }} />}
+      {rename && <NameDialog title="Umbenennen" label="Dateiname" confirm="Umbenennen" initial={rename.name} icon={<Pencil size={18} />}
+        onClose={() => setRename(null)} onSubmit={async (n) => {
+          const name = n.trim(); const f = rename; setRename(null);
+          if (!name || name === f.name) return;
+          try { await api(`/files/${f.id}`, { method: "PATCH", body: { name } }); toast("Umbenannt", { kind: "success" }); load(); } catch (e: any) { toast(e.message, { kind: "error" }); }
+        }} />}
     </div>
   );
 }
 
-function Preview({ f, onClose }: { f: any; onClose: () => void }) {
-  const url = fileUrl(f.id, f.name);
-  const [text, setText] = useState<string | null>(null);
-  const isText = f.mime.startsWith("text/") || /json|xml|javascript|csv|markdown/.test(f.mime) || /\.(md|txt|ts|js|py|json|csv|yaml|yml|sh)$/.test(f.name);
-  useEffect(() => { if (isText && f.size < 2e6) fetch(url, { credentials: "include" }).then((r) => r.text()).then(setText); }, [f.id]);
+function Crumb({ label, active, onClick, onDropFile }: { label: string; active: boolean; onClick: () => void; onDropFile: (id: string) => void }) {
+  const [hot, setHot] = useState(false);
   return (
-    <Modal title={f.name} onClose={onClose} wide footer={<a href={url + "?download=1"} className="bg-brand text-white px-4 py-2 rounded text-sm">Herunterladen ({fmtBytes(f.size)})</a>}>
-      {f.mime.startsWith("image/") ? <img src={url} className="max-h-[70vh] mx-auto" />
-        : f.mime.startsWith("video/") ? <video src={url} controls autoPlay className="max-h-[70vh] w-full" />
-        : f.mime.startsWith("audio/") ? <audio src={url} controls autoPlay className="w-full" />
-        : f.mime === "application/pdf" ? <iframe src={url} className="w-full h-[70vh] rounded bg-white" />
-        : isText ? <pre className="text-xs bg-bg-0 rounded p-3 max-h-[65vh] overflow-auto whitespace-pre-wrap">{text ?? "Lade …"}</pre>
-        : <div className="text-fg-muted">Keine Vorschau für diesen Dateityp.</div>}
+    <button onClick={onClick} className={`h-7 px-2 rounded-lg truncate max-w-48 transition-colors ${active ? "text-fg-strong font-semibold" : "text-fg-muted hover:text-fg-strong hover:bg-bg-hover"} ${hot ? "bg-brand/15 text-brand" : ""}`}
+      onDragOver={(e) => { if (e.dataTransfer.types.includes("text/file-id")) { e.preventDefault(); setHot(true); } }} onDragLeave={() => setHot(false)}
+      onDrop={(e) => { const id = e.dataTransfer.getData("text/file-id"); setHot(false); if (id) { e.preventDefault(); e.stopPropagation(); onDropFile(id); } }}>{label}</button>
+  );
+}
+
+function FolderTile({ name, hot, onOpen, onDragState, onDropFile }: { name: string; hot: boolean; onOpen: () => void; onDragState: (v: boolean) => void; onDropFile: (id: string) => void }) {
+  return (
+    <motion.button onClick={onOpen} layout className={`surface lift rounded-[14px] h-14 px-3 flex items-center gap-3 text-left transition-colors ${hot ? "!border-brand" : ""}`}
+      style={hot ? { background: "color-mix(in oklab, var(--brand) 12%, var(--glass-subtle))" } : undefined}
+      onDragOver={(e) => { if (e.dataTransfer.types.includes("text/file-id")) { e.preventDefault(); onDragState(true); } }} onDragLeave={() => onDragState(false)}
+      onDrop={(e) => { const id = e.dataTransfer.getData("text/file-id"); if (id) { e.preventDefault(); e.stopPropagation(); onDropFile(id); } }}>
+      <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: "color-mix(in oklab, var(--warn) 16%, transparent)", color: "var(--warn)" }}><Folder size={19} fill="currentColor" fillOpacity={0.3} /></div>
+      <span className="font-medium text-[13.5px] text-fg-strong truncate">{name}</span>
+    </motion.button>
+  );
+}
+
+function FileActions({ f, canManage, onDelete, onRename, onVersions, dark }: { f: any; canManage: boolean; onDelete: () => void; onRename: () => void; onVersions: () => void; dark?: boolean }) {
+  const cls = dark ? "!text-white/90 hover:!bg-black/40" : "";
+  return (
+    <>
+      {f.versions > 1 && <IconButton label={`${f.versions} Versionen`} size="sm" className={cls} onClick={(e) => { e.stopPropagation(); onVersions(); }}><History size={14} /></IconButton>}
+      <a href={fileUrl(f.id, f.name) + "?download=1"} onClick={(e) => e.stopPropagation()} aria-label="Herunterladen" title="Herunterladen"
+        className={`press w-7 h-7 rounded-lg inline-flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover ${cls}`}><Download size={14} /></a>
+      {canManage && <IconButton label="Umbenennen" size="sm" className={cls} onClick={(e) => { e.stopPropagation(); onRename(); }}><Pencil size={13} /></IconButton>}
+      {canManage && <IconButton label="Löschen" size="sm" tone="danger" className={dark ? "!text-white/90 hover:!bg-danger/70" : ""} onClick={(e) => { e.stopPropagation(); onDelete(); }}><Trash2 size={14} /></IconButton>}
+    </>
+  );
+}
+
+function FileCard({ f, selected, anySelected, canManage, onSelect, onOpen, onDelete, onRename, onVersions }: {
+  f: any; selected: boolean; anySelected: boolean; canManage: boolean; onSelect: (v: boolean) => void; onOpen: () => void; onDelete: () => void; onRename: () => void; onVersions: () => void;
+}) {
+  const k = kindOf(f);
+  const st = KIND_STYLE[k];
+  const url = fileUrl(f.id, f.name);
+  const ext = (f.name.split(".").pop() ?? "").slice(0, 4).toUpperCase();
+  return (
+    <motion.div variants={{ h: { opacity: 0, y: 8 }, s: { opacity: 1, y: 0 } }} transition={spring} className="flex">
+    <div draggable onDragStart={(e) => { e.dataTransfer.setData("text/file-id", f.id); e.dataTransfer.effectAllowed = "move"; }}
+      onClick={(e) => { if (anySelected || e.metaKey || e.ctrlKey || e.shiftKey) onSelect(!selected); else onOpen(); }}
+      className={`group surface lift flex-1 min-w-0 rounded-[14px] overflow-hidden cursor-pointer flex flex-col shadow-1 hover:shadow-2 transition-shadow ${selected ? "!border-brand" : ""}`}
+      style={selected ? { boxShadow: "0 0 0 2px var(--brand)" } : undefined}>
+      <div className="relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center" style={{ background: `linear-gradient(160deg, color-mix(in oklab, ${st.color} 14%, var(--bg-2)), var(--bg-2))` }}>
+        {k === "image" ? <img src={url} alt="" loading="lazy" draggable={false} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          : k === "video" ? (
+            <>
+              <video src={url + "#t=0.5"} preload="metadata" muted className="absolute inset-0 w-full h-full object-cover" />
+              <span className="relative w-11 h-11 rounded-full flex items-center justify-center text-white" style={{ background: "rgb(0 0 0 / .45)", backdropFilter: "blur(8px)" }}><Play size={18} fill="currentColor" /></span>
+            </>
+          ) : (
+            <div className="flex flex-col items-center gap-1.5">
+              <KindTile kind={k} size={52} />
+              {ext && <span className="text-[10.5px] font-bold tracking-wide" style={{ color: st.color }}>{ext}</span>}
+            </div>
+          )}
+        <div className={`absolute top-2 left-2 transition-opacity ${selected || anySelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
+          <span className="flex rounded-[7px] p-[3px]" style={{ background: "var(--glass-strong)" }}><CheckBox label="Datei auswählen" checked={selected} onChange={onSelect} /></span>
+        </div>
+        <div className="absolute top-1.5 right-1.5 flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg p-0.5" style={{ background: "var(--glass-strong)" }} onClick={(e) => e.stopPropagation()}>
+          <FileActions f={f} canManage={canManage} onDelete={onDelete} onRename={onRename} onVersions={onVersions} />
+        </div>
+      </div>
+      <div className="px-3 py-2.5 min-w-0">
+        <div className="text-[13px] font-medium text-fg-strong truncate">{f.name}</div>
+        <div className="text-[11.5px] text-fg-subtle truncate tabular-nums">{fmtBytes(f.size)} · {fmtTime(f.created_at)}{f.versions > 1 ? ` · v${f.version}` : ""}</div>
+      </div>
+    </div>
+    </motion.div>
+  );
+}
+
+function NameDialog({ title, label, confirm, initial, hint, icon, onClose, onSubmit }: { title: string; label: string; confirm: string; initial: string; hint?: string; icon?: React.ReactNode; onClose: () => void; onSubmit: (v: string) => void }) {
+  const [v, setV] = useState(initial);
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => { const el = ref.current; if (!el) return; el.focus(); const dot = initial.lastIndexOf("."); el.setSelectionRange(0, dot > 0 ? dot : initial.length); }, []);
+  return (
+    <Modal title={title} icon={icon} size="sm" onClose={onClose} footer={<><Button kind="secondary" onClick={onClose}>Abbrechen</Button><Button disabled={!v.trim()} onClick={() => onSubmit(v)}>{confirm}</Button></>}>
+      <Input ref={ref} label={label} value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && v.trim()) onSubmit(v); }} hint={undefined} />
+      {hint && <p className="text-[12px] text-fg-subtle -mt-1">{hint}</p>}
     </Modal>
   );
 }

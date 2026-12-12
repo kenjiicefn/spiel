@@ -1,67 +1,425 @@
-import { useEffect, useRef, useState } from "react";
-import { FileText, Plus, Trash2, Eye, Pencil } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { FileText, Plus, Trash2, Pencil, Bold, Italic, Heading2, List, ListChecks, Code, Link2, Quote, ChevronRight, Search, Check, Loader2, Columns2, Eye, PenLine, BookOpen, FilePlus2 } from "lucide-react";
 import { api, getSocket, fmtTime } from "../api";
 import { renderMarkdown } from "../markdown";
 import { useStore, can, P, type Channel } from "../store";
-import { toast } from "../components/ui";
+import { toast, Button, IconButton, EmptyState, Skeleton, confirmDialog, Kbd } from "../components/ui";
+import { motion, AnimatePresence, springSnappy, spring } from "../design/motion";
+import { playUi } from "../design/sounds";
+
+const UNTITLED = "Unbenannte Seite";
+type Doc = { id: string; title: string; updated_at: string; updated_by_name?: string; content?: string };
+type Mode = "write" | "split" | "preview";
+type SaveState = "saved" | "dirty" | "saving" | "error";
+
+// ---------------------------------------------------------------- Seitenbaum (Titel „Bereich/Seite“ = Unterseite)
+type TreeNode = { path: string; name: string; doc?: Doc; children: TreeNode[] };
+function buildTree(docs: Doc[]): TreeNode[] {
+  const root: TreeNode = { path: "", name: "", children: [] };
+  const byPath = new Map<string, TreeNode>([["", root]]);
+  const ensure = (path: string): TreeNode => {
+    if (byPath.has(path)) return byPath.get(path)!;
+    const parts = path.split("/");
+    const parent = ensure(parts.slice(0, -1).join("/"));
+    const n: TreeNode = { path, name: parts[parts.length - 1], children: [] };
+    parent.children.push(n); byPath.set(path, n);
+    return n;
+  };
+  for (const d of docs) {
+    const path = d.title.split("/").map((s) => s.trim()).filter(Boolean).join("/") || d.title;
+    const n = ensure(path);
+    if (!n.doc) n.doc = d; else ensure(path + " (" + d.id.slice(-4) + ")").doc = d;
+  }
+  const sort = (ns: TreeNode[]) => { ns.sort((a, b) => a.name.localeCompare(b.name, "de", { numeric: true })); ns.forEach((n) => sort(n.children)); };
+  sort(root.children);
+  return root.children;
+}
+
+function headingsOf(md: string) {
+  const out: { level: number; text: string; id: string }[] = [];
+  let fence = false;
+  const seen = new Map<string, number>();
+  for (const line of md.split("\n")) {
+    if (/^\s*```/.test(line)) { fence = !fence; continue; }
+    if (fence) continue;
+    const m = /^(#{1,3})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!m) continue;
+    const text = m[2].replace(/[*_`~]/g, "");
+    let id = "h-" + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+    const n = seen.get(id) ?? 0; seen.set(id, n + 1); if (n) id += "-" + n;
+    out.push({ level: m[1].length, text, id });
+  }
+  return out;
+}
 
 export default function DocsView({ channel }: { channel: Channel }) {
-  const [docs, setDocs] = useState<any[]>([]);
+  const [docs, setDocs] = useState<Doc[] | null>(null);
   const [cur, setCur] = useState<any>(null);
   const [edit, setEdit] = useState(false);
   const [draft, setDraft] = useState("");
+  const [title, setTitle] = useState("");
+  const [mode, setMode] = useState<Mode>(() => (localStorage.getItem("nexus.docmode") as Mode) || "split");
+  const [save, setSave] = useState<SaveState>("saved");
+  const [filter, setFilter] = useState("");
+  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const { allEmojis } = useStore();
   const canEdit = can(channel.permissions, P.MANAGE_DATA);
-  const load = async () => setDocs(await api(`/channels/${channel.id}/docs`));
   const busy = useRef(false);
-  const open = async (id: string, startEdit = false) => { const d = await api(`/docs/${id}`); setCur(d); setDraft(d.content); setEdit(startEdit); };
+  const taRef = useRef<HTMLTextAreaElement>(null);
+  const titleRef = useRef<HTMLInputElement>(null);
+  const saveTimer = useRef(0);
+  const lastSaved = useRef({ content: "", title: "" });
+
+  const load = async () => setDocs(await api(`/channels/${channel.id}/docs`));
+  const open = async (id: string, startEdit = false) => {
+    await flush();
+    const d = await api(`/docs/${id}`);
+    setCur(d); setDraft(d.content); setTitle(d.title); setEdit(startEdit); setSave("saved");
+    lastSaved.current = { content: d.content, title: d.title };
+  };
   const refresh = async (id: string) => { const d = await api(`/docs/${id}`); setCur(d); };
-  useEffect(() => { load().then(() => {}); setCur(null); }, [channel.id]);
-  useEffect(() => { if (!cur && docs[0] && !busy.current) open(docs[0].id); }, [docs]);
+  useEffect(() => { setDocs(null); setCur(null); setEdit(false); load(); }, [channel.id]);
+  useEffect(() => { if (!cur && docs?.[0] && !busy.current) open(docs[0].id); }, [docs]);
   useEffect(() => {
     const s = getSocket();
     const h = (e: any) => { if (e.channelId === channel.id) { load(); if (e.docId === cur?.id && !edit) refresh(cur.id); } };
     s.on("docs:update", h); return () => { s.off("docs:update", h); };
   }, [channel.id, cur?.id, edit]);
-  const create = async () => {
-    const t = prompt("Titel der neuen Seite"); if (!t) return;
+  useEffect(() => { localStorage.setItem("nexus.docmode", mode); }, [mode]);
+
+  // ------------------------------------------------ Speichern (Autosave + explizit)
+  const effectiveTitle = (t: string, content: string) => {
+    const tt = t.trim();
+    if (tt && tt !== UNTITLED) return tt.slice(0, 200);
+    const h = /^#\s+(.+)$/m.exec(content)?.[1]?.trim();
+    return (h || tt || UNTITLED).slice(0, 200);
+  };
+  const persist = async (): Promise<boolean> => {
+    if (!cur) return true;
+    const content = draftRef.current, t = effectiveTitle(titleRef.current?.value ?? title, content);
+    if (content === lastSaved.current.content && t === lastSaved.current.title) { setSave("saved"); return true; }
+    setSave("saving");
+    try {
+      await api(`/docs/${cur.id}`, { method: "PATCH", body: { content, title: t } });
+      lastSaved.current = { content, title: t };
+      setSave("saved");
+      if (t !== cur.title) { setCur((c: any) => c && { ...c, title: t }); setTitle(t); load(); }
+      return true;
+    } catch (e: any) { setSave("error"); toast(e.message, { kind: "error" }); return false; }
+  };
+  const draftRef = useRef(draft); draftRef.current = draft;
+  const flush = async () => { if (saveTimer.current) { clearTimeout(saveTimer.current); saveTimer.current = 0; await persist(); } };
+  const schedule = () => { setSave("dirty"); clearTimeout(saveTimer.current); saveTimer.current = window.setTimeout(() => { saveTimer.current = 0; persist(); }, 1200); };
+  useEffect(() => () => { clearTimeout(saveTimer.current); }, []);
+  const finish = async () => {
+    clearTimeout(saveTimer.current); saveTimer.current = 0;
+    if (await persist()) { setEdit(false); refresh(cur.id); playUi("success"); }
+  };
+
+  const create = async (parent?: string) => {
+    if (!canEdit) return;
     busy.current = true;
-    try { const r = await api(`/channels/${channel.id}/docs`, { body: { title: t, content: `# ${t}\n\n` } }); await open(r.id, true); }
-    catch (e: any) { toast(e.message); }
+    try {
+      await flush();
+      const t = parent ? `${parent}/${UNTITLED}` : UNTITLED;
+      const r = await api(`/channels/${channel.id}/docs`, { body: { title: t, content: "" } });
+      await open(r.id, true);
+      if (parent) setCollapsed((c) => { const n = new Set(c); n.delete(parent); return n; });
+      setTimeout(() => { titleRef.current?.focus(); titleRef.current?.select(); }, 60);
+    } catch (e: any) { toast(e.message, { kind: "error" }); }
     finally { busy.current = false; }
     load();
   };
-  const save = async () => { await api(`/docs/${cur.id}`, { method: "PATCH", body: { content: draft } }).catch((e) => toast(e.message)); setEdit(false); open(cur.id); };
+  const remove = async () => {
+    if (!cur) return;
+    if (!(await confirmDialog({ title: "Seite löschen?", text: `„${cur.title}“ wird für alle gelöscht.`, confirm: "Löschen", danger: true }))) return;
+    clearTimeout(saveTimer.current); saveTimer.current = 0;
+    await api(`/docs/${cur.id}`, { method: "DELETE" });
+    setCur(null); setEdit(false); toast("Seite gelöscht", { kind: "success" }); load();
+  };
+
+  // ------------------------------------------------ Markdown-Werkzeuge
+  const apply = (kind: string) => {
+    const ta = taRef.current; if (!ta) return;
+    const { selectionStart: s, selectionEnd: e, value } = ta;
+    const sel = value.slice(s, e);
+    let next = value, a = s, b = e;
+    const wrap = (l: string, r = l, ph = "Text") => { const inner = sel || ph; next = value.slice(0, s) + l + inner + r + value.slice(e); a = s + l.length; b = a + inner.length; };
+    const linePrefix = (p: string | ((i: number) => string)) => {
+      const ls = value.lastIndexOf("\n", s - 1) + 1;
+      const le = value.indexOf("\n", e); const end = le < 0 ? value.length : le;
+      const lines = value.slice(ls, end).split("\n").map((l, i) => (typeof p === "string" ? p : p(i)) + l);
+      const block = lines.join("\n");
+      next = value.slice(0, ls) + block + value.slice(end); a = ls; b = ls + block.length;
+    };
+    switch (kind) {
+      case "bold": wrap("**"); break;
+      case "italic": wrap("_"); break;
+      case "code": sel.includes("\n") ? wrap("```\n", "\n```", "Code") : wrap("`", "`", "Code"); break;
+      case "link": { const url = "https://"; next = value.slice(0, s) + `[${sel || "Linktext"}](${url})` + value.slice(e); a = s + (sel || "Linktext").length + 3; b = a + url.length; break; }
+      case "h2": linePrefix("## "); break;
+      case "list": linePrefix("- "); break;
+      case "task": linePrefix("- [ ] "); break;
+      case "quote": linePrefix("> "); break;
+    }
+    setDraft(next); schedule();
+    requestAnimationFrame(() => { ta.focus(); ta.setSelectionRange(a, b); });
+  };
+  const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && e.key === "s") { e.preventDefault(); flush().then(() => persist()); }
+    else if (mod && e.key === "b") { e.preventDefault(); apply("bold"); }
+    else if (mod && e.key === "i") { e.preventDefault(); apply("italic"); }
+    else if (mod && e.key === "k") { e.preventDefault(); apply("link"); }
+    else if (e.key === "Enter" && !e.shiftKey) {
+      // Listen fortsetzen
+      const ta = e.currentTarget; const { selectionStart: s, value } = ta;
+      const ls = value.lastIndexOf("\n", s - 1) + 1; const line = value.slice(ls, s);
+      const m = /^(\s*)([-*+] \[[ xX]\] |[-*+] |(\d+)\. )(.*)$/.exec(line);
+      if (!m) return;
+      e.preventDefault();
+      if (!m[4]) { const nv = value.slice(0, ls) + value.slice(s); setDraft(nv); schedule(); requestAnimationFrame(() => ta.setSelectionRange(ls, ls)); return; }
+      const bullet = m[3] ? `${Number(m[3]) + 1}. ` : m[2].replace(/\[[xX]\]/, "[ ]");
+      const ins = "\n" + m[1] + bullet;
+      const nv = value.slice(0, s) + ins + value.slice(ta.selectionEnd);
+      setDraft(nv); schedule(); requestAnimationFrame(() => ta.setSelectionRange(s + ins.length, s + ins.length));
+    }
+  };
+
+  const tree = useMemo(() => buildTree((docs ?? []).filter((d) => !filter || d.title.toLowerCase().includes(filter.toLowerCase()))), [docs, filter]);
+  const crumbs = (cur?.title ?? "").split("/").map((s: string) => s.trim()).filter(Boolean);
+  // Im Lesemodus doppelte Titelzeile („# Titel“ am Anfang) ausblenden – der Seitentitel steht schon groß darüber
+  const body = useMemo(() => {
+    const c: string = cur?.content ?? "";
+    const m = /^\s*#\s+(.+?)\s*(\n|$)/.exec(c);
+    return m && m[1].trim() === (crumbs[crumbs.length - 1] ?? "") ? c.slice(m[0].length).replace(/^\s*\n/, "") : c;
+  }, [cur?.content, cur?.title]);
+  const content = edit ? draft : body;
+  const heads = useMemo(() => headingsOf(content), [content]);
+  const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+
   return (
-    <div className="flex-1 flex min-w-0 chat-bg">
-      <aside className="w-60 bg-bg-1/50 border-r border-bg-0 flex flex-col">
-        <div className="h-12 px-3 flex items-center gap-2 font-semibold"><FileText size={18} />{channel.name}<div className="flex-1" />{canEdit && <button title="Neue Seite" onClick={create}><Plus size={18} /></button>}</div>
-        <div className="overflow-y-auto flex-1 px-2">
-          {docs.map((d) => <div key={d.id} onClick={() => open(d.id)} className={`px-2 py-1.5 rounded cursor-pointer truncate ${cur?.id === d.id ? "bg-bg-active text-fg-strong" : "text-fg-muted hover:bg-bg-hover"}`}>{d.title}</div>)}
-          {!docs.length && <div className="text-sm text-fg-muted p-2">Noch keine Seiten.</div>}
+    <div className="flex-1 flex min-w-0">
+      {/* ---------------- Seitenbaum */}
+      <aside className="w-64 shrink-0 flex flex-col" style={{ borderRight: "1px solid var(--separator)" }}>
+        <div className="h-14 px-4 flex items-center gap-2.5 shrink-0">
+          <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-info shrink-0" style={{ background: "color-mix(in oklab, var(--info) 16%, transparent)" }}><BookOpen size={16} /></div>
+          <span className="font-semibold text-fg-strong truncate flex-1">{channel.name}</span>
+          {canEdit && <IconButton label="Neue Seite" size="sm" onClick={() => create()}><Plus size={16} /></IconButton>}
         </div>
+        <div className="px-3 pb-2 relative">
+          <Search size={13} className="absolute left-5.5 top-1/2 -translate-y-[calc(50%+4px)] text-fg-subtle pointer-events-none" style={{ left: 22 }} />
+          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Seiten filtern" className="field !h-8 !pl-8 text-[13px]" aria-label="Seiten filtern" />
+        </div>
+        <nav className="overflow-y-auto flex-1 px-2 pb-3">
+          {docs === null && Array.from({ length: 5 }, (_, i) => <Skeleton key={i} className="h-7 rounded-lg mb-1 mx-1" style={{ width: `${80 - i * 9}%` }} />)}
+          <TreeList nodes={tree} depth={0} curId={cur?.id} collapsed={collapsed} setCollapsed={setCollapsed} onOpen={(id) => open(id)} onAddChild={canEdit ? (p) => create(p) : undefined} />
+          {docs?.length === 0 && <div className="text-[12.5px] text-fg-subtle px-3 py-2">Noch keine Seiten.</div>}
+          {docs && docs.length > 0 && !tree.length && <div className="text-[12.5px] text-fg-subtle px-3 py-2">Keine Seite passt zu „{filter}“.</div>}
+        </nav>
       </aside>
+
+      {/* ---------------- Inhalt */}
       <div className="flex-1 flex flex-col min-w-0">
+        {!cur && docs?.length === 0 && (
+          <div className="flex-1 flex items-center justify-center">
+            <EmptyState icon={<FileText size={24} />} title="Euer Wiki ist noch leer" text="Halte Abläufe, Entscheidungen und Wissen fest – für dein Team und für Claude, der hier mitlesen kann."
+              action={canEdit ? <Button icon={<FilePlus2 size={15} />} onClick={() => create()}>Erste Seite anlegen</Button> : undefined} />
+          </div>
+        )}
+        {!cur && docs === null && <div className="p-10 max-w-3xl w-full mx-auto"><Skeleton className="h-9 w-2/3 rounded-xl mb-6" />{[90, 75, 82, 60].map((w, i) => <Skeleton key={i} className="h-4 rounded mb-3" style={{ width: w + "%" }} />)}</div>}
         {cur && (
           <>
-            <header className="h-12 px-6 flex items-center gap-3 shadow-[0_1px_0_rgba(0,0,0,.25)]">
-              <span className="font-semibold text-fg-strong">{cur.title}</span>
-              <span className="text-xs text-fg-muted">zuletzt von {cur.updated_by_name} · {fmtTime(cur.updated_at)}</span>
-              <div className="flex-1" />
-              {canEdit && (edit ? <><button onClick={() => setEdit(false)} className="text-sm flex items-center gap-1"><Eye size={16} />Vorschau</button><button onClick={save} className="bg-brand text-white px-3 py-1 rounded text-sm">Speichern</button></>
-                : <button onClick={() => setEdit(true)} className="text-sm flex items-center gap-1"><Pencil size={16} />Bearbeiten</button>)}
-              {canEdit && <button className="text-danger" onClick={async () => { if (confirm("Seite löschen?")) { await api(`/docs/${cur.id}`, { method: "DELETE" }); setCur(null); load(); } }}><Trash2 size={16} /></button>}
-            </header>
-            {edit ? (
-              <div className="flex-1 flex min-h-0">
-                <textarea value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(); } }}
-                  className="flex-1 bg-bg-0/40 p-6 font-mono text-sm outline-none resize-none" />
-                <div className="flex-1 overflow-y-auto p-6 md doc-md border-l border-bg-0" dangerouslySetInnerHTML={{ __html: renderMarkdown(draft, { emojis: allEmojis }) }} />
+            <header className="h-14 px-5 flex items-center gap-3 shrink-0">
+              <div className="flex items-center gap-1 text-[13px] text-fg-muted min-w-0 flex-1">
+                {crumbs.map((c: string, i: number) => (
+                  <span key={i} className="flex items-center gap-1 min-w-0">{i > 0 && <ChevronRight size={13} className="text-fg-subtle shrink-0" />}<span className={`truncate ${i === crumbs.length - 1 ? "text-fg-strong font-medium" : ""}`}>{c}</span></span>
+                ))}
               </div>
-            ) : <div className="flex-1 overflow-y-auto px-10 py-6 md doc-md max-w-4xl" dangerouslySetInnerHTML={{ __html: renderMarkdown(cur.content, { emojis: allEmojis }) }} />}
+              {edit && <SaveBadge state={save} />}
+              {edit && (
+                <ModeSwitch value={mode} onChange={setMode} />
+              )}
+              {canEdit && (edit
+                ? <Button size="sm" icon={<Check size={14} />} onClick={finish}>Speichern</Button>
+                : <Button size="sm" kind="secondary" icon={<Pencil size={13} />} onClick={() => { setDraft(cur.content); setTitle(cur.title); lastSaved.current = { content: cur.content, title: cur.title }; setEdit(true); }}>Bearbeiten</Button>)}
+              {canEdit && <IconButton label="Seite löschen" tone="danger" size="sm" onClick={remove}><Trash2 size={15} /></IconButton>}
+            </header>
+
+            {edit ? (
+              <div className="flex-1 flex flex-col min-h-0">
+                <div className="px-8 pt-2 pb-3 shrink-0">
+                  <input ref={titleRef} value={title} onChange={(e) => { setTitle(e.target.value); schedule(); }} placeholder={UNTITLED} aria-label="Seitentitel"
+                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); taRef.current?.focus(); } }}
+                    className="w-full bg-transparent outline-none text-[28px] font-semibold text-fg-strong tracking-tight placeholder:text-fg-subtle" style={{ fontFamily: "var(--font-display)" }} />
+                  <div className="text-[11.5px] text-fg-subtle mt-0.5">Mit „/“ im Titel legst du Unterseiten an, z. B. „Handbuch/Onboarding“.</div>
+                </div>
+                <div className="px-6 pb-2 shrink-0"><MdToolbar onAction={apply} /></div>
+                <div className="flex-1 flex min-h-0 mx-6 mb-5 rounded-2xl overflow-hidden" style={{ border: "1px solid var(--separator)" }}>
+                  {mode !== "preview" && (
+                    <textarea ref={taRef} value={draft} onChange={(e) => { setDraft(e.target.value); schedule(); }} onKeyDown={onKey} onBlur={() => flush()} spellCheck
+                      placeholder={"Schreib los … Markdown wird unterstützt.\n\n# Überschrift\n- Liste\n- [ ] Aufgabe"}
+                      className="flex-1 min-w-0 p-6 font-mono text-[13.5px] leading-relaxed outline-none resize-none bg-transparent text-fg placeholder:text-fg-subtle" style={{ background: "var(--glass-subtle)" }} />
+                  )}
+                  {mode !== "write" && (
+                    <div className={`flex-1 min-w-0 overflow-y-auto px-8 py-6 ${mode === "split" ? "" : "max-w-3xl mx-auto"}`} style={mode === "split" ? { borderLeft: "1px solid var(--separator)" } : undefined}>
+                      <Rendered md={draft} emojis={allEmojis} />
+                      {!draft.trim() && <div className="text-fg-subtle text-[13.5px]">Die Vorschau erscheint, sobald du schreibst.</div>}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="flex-1 flex min-h-0">
+                <div className="flex-1 overflow-y-auto" id="doc-scroll">
+                  <motion.article key={cur.id} className="max-w-3xl mx-auto px-10 pt-6 pb-24" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
+                    <h1 className="text-[32px] font-semibold text-fg-strong tracking-tight leading-tight" style={{ fontFamily: "var(--font-display)" }}>{crumbs[crumbs.length - 1] ?? cur.title}</h1>
+                    <div className="text-[12.5px] text-fg-muted mt-2 mb-6 flex items-center gap-2 flex-wrap">
+                      <span>Zuletzt bearbeitet von <b className="text-fg font-medium">{cur.updated_by_name ?? "Unbekannt"}</b> · {fmtTime(cur.updated_at)}</span>
+                      {words > 0 && <><span className="text-fg-subtle">·</span><span>{words} Wörter · {Math.max(1, Math.round(words / 200))} Min. Lesezeit</span></>}
+                    </div>
+                    {body.trim()
+                      ? <Rendered md={body} emojis={allEmojis} onToggleTask={canEdit ? async (i) => {
+                          let n = -1;
+                          const next = cur.content.replace(/^(\s*[-*+]\s+)\[( |x|X)\]/gm, (m: string, p: string, x: string) => (++n === i ? `${p}[${x === " " ? "x" : " "}]` : m));
+                          setCur({ ...cur, content: next });
+                          if (next.split("[x]").length > cur.content.split("[x]").length) playUi("complete");
+                          await api(`/docs/${cur.id}`, { method: "PATCH", body: { content: next } }).catch((e) => toast(e.message, { kind: "error" }));
+                        } : undefined} />
+                      : <div className="text-fg-muted text-[14px]">Diese Seite ist noch leer. {canEdit && <button className="text-brand hover:underline" onClick={() => { setDraft(""); setTitle(cur.title); setEdit(true); }}>Jetzt schreiben</button>}</div>}
+                  </motion.article>
+                </div>
+                {heads.length > 1 && <Toc heads={heads} />}
+              </div>
+            )}
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Bausteine
+function TreeList({ nodes, depth, curId, collapsed, setCollapsed, onOpen, onAddChild }: { nodes: TreeNode[]; depth: number; curId?: string; collapsed: Set<string>; setCollapsed: (s: Set<string>) => void; onOpen: (id: string) => void; onAddChild?: (path: string) => void }) {
+  return (
+    <>
+      {nodes.map((n) => {
+        const isOpen = !collapsed.has(n.path);
+        const active = n.doc && n.doc.id === curId;
+        const toggle = () => { const s = new Set(collapsed); if (isOpen) s.add(n.path); else s.delete(n.path); setCollapsed(s); };
+        return (
+          <div key={n.path}>
+            <div className={`group h-8 rounded-lg flex items-center gap-1 pr-1 cursor-pointer text-[13.5px] transition-colors ${active ? "bg-bg-active text-fg-strong font-medium" : "text-fg-muted hover:bg-bg-hover hover:text-fg"}`}
+              style={{ paddingLeft: 6 + depth * 14 }} onClick={() => (n.doc ? onOpen(n.doc.id) : toggle())}>
+              {n.children.length ? (
+                <button aria-label={isOpen ? "Zuklappen" : "Aufklappen"} onClick={(e) => { e.stopPropagation(); toggle(); }} className="w-5 h-5 rounded flex items-center justify-center hover:bg-bg-hover shrink-0">
+                  <motion.span animate={{ rotate: isOpen ? 90 : 0 }} transition={springSnappy} className="flex"><ChevronRight size={13} /></motion.span>
+                </button>
+              ) : <span className="w-5 shrink-0 flex justify-center"><FileText size={13} className="text-fg-subtle" /></span>}
+              <span className={`truncate flex-1 ${n.doc ? "" : "italic"}`}>{n.name}</span>
+              {onAddChild && <button aria-label="Unterseite anlegen" title="Unterseite anlegen" onClick={(e) => { e.stopPropagation(); onAddChild(n.path); }} className="w-5 h-5 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-bg-hover text-fg-muted shrink-0"><Plus size={13} /></button>}
+            </div>
+            <AnimatePresence initial={false}>
+              {isOpen && n.children.length > 0 && (
+                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={springSnappy} className="overflow-hidden">
+                  <TreeList nodes={n.children} depth={depth + 1} curId={curId} collapsed={collapsed} setCollapsed={setCollapsed} onOpen={onOpen} onAddChild={onAddChild} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+function Rendered({ md, emojis, onToggleTask }: { md: string; emojis: any[]; onToggleTask?: (i: number) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const html = useMemo(() => renderMarkdown(md, { emojis }), [md, emojis]);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const heads = headingsOf(md);
+    el.querySelectorAll("h1,h2,h3").forEach((h, i) => { if (heads[i]) h.id = heads[i].id; });
+    el.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((c) => { c.disabled = !onToggleTask; c.classList.add("doc-task"); c.closest("li")?.classList.add("list-none", "-ml-5"); });
+    el.querySelectorAll("a").forEach((a) => { a.target = "_blank"; a.rel = "noreferrer"; });
+  }, [html, !!onToggleTask]);
+  return (
+    <div ref={ref} className="md doc-md text-[15px] leading-relaxed text-fg" dangerouslySetInnerHTML={{ __html: html }}
+      onClick={(e) => {
+        const t = e.target as HTMLElement;
+        if (onToggleTask && t instanceof HTMLInputElement && t.type === "checkbox") {
+          const all = [...(ref.current?.querySelectorAll('input[type="checkbox"]') ?? [])];
+          onToggleTask(all.indexOf(t));
+        }
+      }} />
+  );
+}
+
+function Toc({ heads }: { heads: { level: number; text: string; id: string }[] }) {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    const root = document.getElementById("doc-scroll"); if (!root) return;
+    const obs = new IntersectionObserver((es) => { const v = es.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (v) setActive(v.target.id); }, { root, rootMargin: "0px 0px -70% 0px" });
+    const t = setTimeout(() => heads.forEach((h) => { const el = document.getElementById(h.id); if (el) obs.observe(el); }), 50);
+    return () => { clearTimeout(t); obs.disconnect(); };
+  }, [heads.map((h) => h.id).join()]);
+  const min = Math.min(...heads.map((h) => h.level));
+  return (
+    <nav className="w-56 shrink-0 hidden xl:block pt-8 pr-5 overflow-y-auto" aria-label="Inhaltsverzeichnis">
+      <div className="section-label mb-2 px-2">Auf dieser Seite</div>
+      {heads.map((h) => (
+        <button key={h.id} onClick={() => document.getElementById(h.id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          className={`block w-full text-left text-[12.5px] leading-snug py-1 pr-2 rounded-md truncate transition-colors border-l-2 ${active === h.id ? "text-brand border-brand font-medium" : "text-fg-muted hover:text-fg-strong border-transparent"}`}
+          style={{ paddingLeft: 8 + (h.level - min) * 12 }}>{h.text}</button>
+      ))}
+    </nav>
+  );
+}
+
+function SaveBadge({ state }: { state: SaveState }) {
+  const m: Record<SaveState, [ReactNode, string]> = {
+    saved: [<><Check size={12} />Gespeichert</>, "text-fg-subtle"],
+    dirty: [<><span className="w-1.5 h-1.5 rounded-full bg-warn" />Ungesicherte Änderungen</>, "text-fg-muted"],
+    saving: [<><Loader2 size={12} className="animate-spin" />Sichert …</>, "text-fg-muted"],
+    error: [<>Nicht gesichert</>, "text-danger"],
+  };
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span key={state} role="status" className={`text-[12px] flex items-center gap-1.5 whitespace-nowrap ${m[state][1]}`} initial={{ opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -3 }} transition={{ duration: 0.14 }}>{m[state][0]}</motion.span>
+    </AnimatePresence>
+  );
+}
+
+function ModeSwitch({ value, onChange }: { value: Mode; onChange: (m: Mode) => void }) {
+  const opts: [Mode, typeof Eye, string][] = [["write", PenLine, "Schreiben"], ["split", Columns2, "Geteilt"], ["preview", Eye, "Vorschau"]];
+  return (
+    <div className="inline-flex p-0.5 rounded-[10px] bg-bg-3 border border-[var(--separator)]">
+      {opts.map(([k, I, l]) => (
+        <button key={k} aria-pressed={value === k} title={l} aria-label={l} onClick={() => onChange(k)}
+          className={`relative h-7 w-8 flex items-center justify-center transition-colors ${value === k ? "text-fg-strong" : "text-fg-muted hover:text-fg"}`}>
+          {value === k && <motion.span layoutId="doc-mode" className="absolute inset-0 rounded-lg shadow-1" style={{ background: "var(--glass-strong)" }} transition={springSnappy} />}
+          <I size={14} className="relative" />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function MdToolbar({ onAction }: { onAction: (k: string) => void }) {
+  const items: [string, typeof Bold, string, string?][] = [
+    ["bold", Bold, "Fett", "Strg B"], ["italic", Italic, "Kursiv", "Strg I"], ["h2", Heading2, "Überschrift"], ["list", List, "Liste"],
+    ["task", ListChecks, "Aufgabenliste"], ["quote", Quote, "Zitat"], ["code", Code, "Code"], ["link", Link2, "Link", "Strg K"],
+  ];
+  return (
+    <div className="inline-flex items-center gap-0.5 p-1 rounded-xl glass-subtle" style={{ border: "1px solid var(--separator)" }} role="toolbar" aria-label="Formatierung">
+      {items.map(([k, I, l, kb], i) => (
+        <span key={k} className="flex items-center">
+          {(i === 2 || i === 6) && <span className="w-px h-4 bg-[var(--separator)] mx-1" />}
+          <button onMouseDown={(e) => e.preventDefault()} onClick={() => onAction(k)} aria-label={l} title={kb ? `${l} (${kb})` : l}
+            className="press w-8 h-8 rounded-lg flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover"><I size={15} /></button>
+        </span>
+      ))}
+      <span className="ml-2 mr-1 text-[11px] text-fg-subtle hidden lg:inline">Markdown · <Kbd>Strg</Kbd> <Kbd>S</Kbd> sichert</span>
     </div>
   );
 }
