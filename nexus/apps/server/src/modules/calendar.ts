@@ -1,6 +1,3 @@
-/** Business-Modul „calendar“ – Routen + Claude-Werkzeuge. Wird vom Modul-Agenten gefüllt. */
-import type { FastifyInstance } from "fastify";
-import type { ToolDef } from "../lib/tools.js";
-
-export async function routes(_app: FastifyInstance) {}
-export const tools: ToolDef[] = [];
+/** Business-Modul „calendar“: Kalender + Zeiterfassung. Code in ./calendar/. */
+export { routes } from "./calendar/routes.js";
+export { tools } from "./calendar/tools.js";

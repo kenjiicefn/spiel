@@ -35,6 +35,7 @@ export default function App() {
       await useStore.getState().loadMe();
       await Promise.all([useStore.getState().loadGuilds(), useStore.getState().loadDms(), useStore.getState().loadRelationships()]);
       connectRealtime();
+      import("./modules/calendar/reminders").then((m) => m.installCalendarReminders()).catch(() => {});
       const inv = location.pathname.match(/^\/invite\/([\w-]+)/)?.[1] ?? sessionStorage.getItem("nexus.invite");
       if (inv) { sessionStorage.removeItem("nexus.invite"); history.replaceState(null, "", "/"); useStore.getState().openModal("joinInvite", { code: inv }); }
       const [, g, c] = location.hash.match(/^#\/([^/]+)\/?([^/]*)/) ?? [];
