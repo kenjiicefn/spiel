@@ -6,27 +6,27 @@ import {
 } from "lucide-react";
 import { useStore, STATUS_LABEL, STATUS_COLOR } from "../store";
 import { api, fmtTime } from "../api";
-import { Button, IconButton, Input, Textarea, Select, Switch, Avatar, Badge, Segmented, toast, confirmDialog } from "./ui";
+import { Button, IconButton, Input, Switch, Avatar, Badge, Segmented, toast, confirmDialog } from "./ui";
 import { uploadAsset } from "./Modals";
 import { useVoice, setVideoBg, type VideoBg } from "../voice";
 import { logout } from "../App";
-import {
-  NAME_FONTS, NAME_EFFECTS, DECORATIONS, PROFILE_EFFECTS, NAMEPLATES, NOTIFY_SOUNDS, PREMIUM_PERKS,
-  DisplayName, GuildTag, ProfileEffect, decoProps, nameplateBg, playNotifySound, type NameStyle,
-} from "../premium";
+import { NOTIFY_SOUNDS, PREMIUM_PERKS, ProfileEffect, playNotifySound, normalizeNotifySound } from "../premium";
 import { StatTile, ChartCard, LineChart, ColumnChart, BarList, RangePicker, dayLabel, fmtNum, fmtMinutes } from "./Charts";
-import { SettingsShell, PageHeader, Group, Row, Pad, Slider, FilePick, ColorDot, type SettingsItem, type SettingsSection } from "../settings/kit";
-import { ProfileCard, ProfileSection } from "../settings/ProfileCard";
+import { SettingsShell, PageHeader, Group, Row, Pad, Slider, FilePick, type SettingsItem, type SettingsSection } from "../settings/kit";
+import ProfilePage from "../settings/ProfilePage";
 import AppearancePage from "../settings/AppearancePage";
 import SoundsPage from "../settings/SoundsPage";
+import ClaudeAboPage from "../settings/ClaudeAboPage";
+import { Sparkles as ClaudeAboIcon } from "lucide-react";
 
 const savePrefs = async (prefs: Record<string, any>) => { await api("/me", { method: "PATCH", body: { prefs } }); await useStore.getState().loadMe(); };
 
 const SECTIONS: SettingsSection[] = [
   { title: "Persönlich", items: [
-    { id: "profile", label: "Mein Profil", icon: User, color: "#5e5ce6", keywords: "name avatar banner bio über mich pronomen status deko effekt namensschild server-tag eintrittssound" },
+    { id: "profile", label: "Mein Profil", icon: User, color: "#5e5ce6", keywords: "name avatar banner bio über mich pronomen status deko effekt namensschild server-tag eintrittssound", wide: true },
     { id: "account", label: "Mein Account", icon: KeyRound, color: "#8e8e93", keywords: "passwort 2fa zwei-faktor sicherheit online status konto abmelden" },
     { id: "stats", label: "Meine Statistiken", icon: BarChart3, color: "#0a84ff", keywords: "statistik aktivität nachrichten sprachkanal serie", wide: true },
+    { id: "claude-abo", label: "Claude über mein Abo", icon: ClaudeAboIcon, color: "#d97757", keywords: "claude abo pro max setup-token claude code ki verbinden" },
     { id: "api", label: "API & Claude-Zugang", icon: TerminalSquare, color: "#d97757", keywords: "token mcp claude code brücke abo rest schnittstelle" },
   ] },
   { title: "App", items: [
@@ -58,180 +58,17 @@ export default function UserSettings({ tab: initialTab }: { tab?: string } = {})
         </div>
       }
       footer={<button onClick={logout} className="w-full flex items-center gap-2.5 h-8 px-2 rounded-lg text-[13.5px] text-danger hover:bg-danger/10 transition-colors"><LogOut size={15} className="mx-[3.5px]" />Abmelden</button>}>
-      {tab === "profile" && <ProfileTab item={item} />}
+      {tab === "profile" && <ProfilePage item={item} />}
       {tab === "account" && <AccountTab item={item} />}
       {tab === "stats" && <StatsTab item={item} />}
       {tab === "api" && <ApiTab item={item} />}
+      {tab === "claude-abo" && <ClaudeAboPage item={item} />}
       {tab === "appearance" && <AppearancePage item={item} />}
       {tab === "notify" && <NotifyTab item={item} onOpenSounds={() => setTab("sounds")} />}
       {tab === "sounds" && <SoundsPage item={item} onOpenNotify={() => setTab("notify")} />}
       {tab === "voice" && <VoiceTab item={item} />}
       {tab === "premium" && <PremiumTab item={item} />}
     </SettingsShell>
-  );
-}
-
-const Chip = ({ active, onClick, children, style, title }: { active: boolean; onClick: () => void; children: React.ReactNode; style?: React.CSSProperties; title?: string }) => (
-  <button type="button" onClick={onClick} title={title} aria-pressed={active}
-    className={`press h-8 px-3 rounded-[9px] text-[13px] font-medium transition-colors ${active ? "bg-brand text-brand-fg shadow-1" : "bg-bg-3 text-fg hover:bg-bg-active"}`} style={style}>{children}</button>
-);
-
-// ---------------- Profil ----------------
-function ProfileTab({ item }: { item: SettingsItem }) {
-  const { me, loadMe, guilds } = useStore();
-  const [f, setF] = useState({
-    displayName: me.display_name, bio: me.bio ?? "", accentColor: me.accent_color ?? "#5865f2", customStatus: me.custom_status ?? "",
-    avatarDecoration: me.avatar_decoration as string | null, primary: me.profile_theme?.primary ?? "", secondary: me.profile_theme?.secondary ?? "",
-    pronouns: me.pronouns ?? "", statusEmoji: me.status_emoji ?? "", profileEffect: me.profile_effect as string | null, nameplate: me.nameplate as string | null,
-    nameStyle: (me.name_style ?? {}) as NameStyle, tagGuildId: me.tag_guild_id as string | null, entranceSoundId: me.entrance_sound_id as string | null,
-  });
-  const [avatar, setAvatar] = useState<File | null>(null);
-  const [banner, setBanner] = useState<File | null>(null);
-  const [busy, setBusy] = useState(false);
-  const avatarUrl = useMemo(() => (avatar ? URL.createObjectURL(avatar) : null), [avatar]);
-  const bannerUrl = useMemo(() => (banner ? URL.createObjectURL(banner) : null), [banner]);
-  const ns = f.nameStyle;
-  const setNs = (p: Partial<NameStyle>) => setF({ ...f, nameStyle: { ...ns, ...p } });
-  const taggable = guilds.filter((g) => g.tag);
-  const sounds = guilds.flatMap((g) => (g.sounds ?? []).filter((s: any) => s.guild_id === g.id).map((s: any) => ({ ...s, guildName: g.name })));
-  const c1 = ns.colors?.[0] ?? "#00c2ff", c2 = ns.colors?.[1] ?? "#eb459e";
-  const save = async () => {
-    setBusy(true);
-    try {
-      const body: any = {
-        displayName: f.displayName, bio: f.bio, accentColor: f.accentColor, customStatus: f.customStatus, avatarDecoration: f.avatarDecoration,
-        profileTheme: f.primary ? { primary: f.primary, secondary: f.secondary || f.primary } : {},
-        pronouns: f.pronouns, statusEmoji: f.statusEmoji, profileEffect: f.profileEffect, nameplate: f.nameplate,
-        nameStyle: ns.font || ns.effect || ns.colors?.length ? { font: ns.font ?? "default", effect: ns.effect ?? "solid", colors: ns.colors?.length ? ns.colors : ns.effect && ns.effect !== "solid" ? [c1, c2] : [] } : null,
-        tagGuildId: f.tagGuildId, entranceSoundId: f.entranceSoundId,
-      };
-      if (avatar) body.avatarUrl = await uploadAsset(avatar);
-      if (banner) body.bannerUrl = await uploadAsset(banner);
-      await api("/me", { method: "PATCH", body }); await loadMe(); toast("Gespeichert");
-    } catch (e: any) { toast(e.message); } finally { setBusy(false); }
-  };
-  const tagGuild = taggable.find((g) => g.id === f.tagGuildId);
-  const preview = {
-    ...me, display_name: f.displayName, accent_color: f.accentColor, avatar_decoration: f.avatarDecoration, avatar_url: avatarUrl ?? me.avatar_url,
-    name_style: ns.font || ns.effect ? ns : null, nameplate: f.nameplate, custom_status: f.customStatus, status_emoji: f.statusEmoji,
-    guild_tag: tagGuild ? { tag: tagGuild.tag, badge: tagGuild.tag_badge, name: tagGuild.name } : null,
-  };
-  return (
-    <div>
-      <PageHeader item={item} title="Mein Profil" description="So sehen dich andere in Nexus: Name, Bild, Status und dein persönlicher Stil." />
-      <div className="flex gap-7 items-start">
-        <div className="flex-1 min-w-0">
-          <Group title="Über dich" flush>
-            <Pad className="!pb-1">
-              <div className="grid grid-cols-2 gap-x-3">
-                <Input label="Anzeigename" value={f.displayName} onChange={(e: any) => setF({ ...f, displayName: e.target.value })} />
-                <Input label="Pronomen" value={f.pronouns} maxLength={40} onChange={(e: any) => setF({ ...f, pronouns: e.target.value })} placeholder="sie/ihr, er/ihm …" />
-              </div>
-              <div className="flex gap-3">
-                <div className="w-20"><Input label="Emoji" value={f.statusEmoji} maxLength={8} onChange={(e: any) => setF({ ...f, statusEmoji: e.target.value })} placeholder="🚀" /></div>
-                <div className="flex-1"><Input label="Eigener Status" value={f.customStatus} onChange={(e: any) => setF({ ...f, customStatus: e.target.value })} placeholder="Arbeite an Projekt X" /></div>
-              </div>
-              <Textarea label="Über mich" hint={`${f.bio.length}/190`} rows={3} maxLength={190} value={f.bio} onChange={(e: any) => setF({ ...f, bio: e.target.value })} />
-            </Pad>
-          </Group>
-
-          <Group title="Bilder & Farben">
-            <Row label="Avatar" description="Quadratisch wirkt am besten. GIF wird animiert."><FilePick label="Bild wählen" accept="image/*" file={avatar} onFile={setAvatar} /></Row>
-            <Row label="Profilbanner" description="Breites Bild oben auf deiner Karte. GIF wird animiert."><FilePick label="Bild wählen" accept="image/*" file={banner} onFile={setBanner} /></Row>
-            <Row label="Bannerfarbe" description="Wird gezeigt, solange du kein Banner hast."><ColorDot label="Bannerfarbe" value={f.accentColor} onChange={(v) => setF({ ...f, accentColor: v })} /></Row>
-            <Row label="Profil-Theme" description="Farbiger Rahmen um deine Profilkarte.">
-              {f.primary && <button className="text-[12px] text-fg-muted hover:text-fg mr-1" onClick={() => setF({ ...f, primary: "", secondary: "" })}>Entfernen</button>}
-              <ColorDot label="Profil-Theme primär" value={f.primary || "#5865f2"} onChange={(v) => setF({ ...f, primary: v })} />
-              <ColorDot label="Profil-Theme sekundär" value={f.secondary || "#eb459e"} onChange={(v) => setF({ ...f, secondary: v })} />
-            </Row>
-          </Group>
-
-          <Group title="Anzeigenamen-Stil" flush>
-            <Pad>
-              <div className="text-[12.5px] text-fg-muted mb-2">Schrift</div>
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {Object.entries(NAME_FONTS).map(([k, v]) => <Chip key={k} active={(ns.font ?? "default") === k} onClick={() => setNs({ font: k })} style={{ fontFamily: v.css }}>{v.label}</Chip>)}
-              </div>
-              <div className="text-[12.5px] text-fg-muted mb-2">Effekt</div>
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {Object.entries(NAME_EFFECTS).map(([k, l]) => <Chip key={k} active={(ns.effect ?? "solid") === k} onClick={() => setNs({ effect: k })}>{l}</Chip>)}
-              </div>
-              <div className="flex items-center gap-4 text-[12.5px] text-fg-muted">
-                <span className="flex items-center gap-2">Farbe 1 <ColorDot label="Namensfarbe 1" value={c1} onChange={(v) => setNs({ colors: [v, c2] })} /></span>
-                {ns.effect && ns.effect !== "solid" && <span className="flex items-center gap-2">Farbe 2 <ColorDot label="Namensfarbe 2" value={c2} onChange={(v) => setNs({ colors: [c1, v] })} /></span>}
-                <button className="ml-auto hover:text-fg" onClick={() => setF({ ...f, nameStyle: {} })}>Zurücksetzen</button>
-              </div>
-            </Pad>
-          </Group>
-
-          <Group title="Avatar-Deko" flush>
-            <div className="flex flex-wrap gap-1.5 p-3">
-              {DECORATIONS.map((d) => {
-                const p = decoProps(d.id);
-                const sel = f.avatarDecoration === d.id;
-                return (
-                  <button key={String(d.id)} title={d.label} onClick={() => setF({ ...f, avatarDecoration: d.id })}
-                    className={`press p-1.5 rounded-xl transition-colors ${sel ? "bg-brand/15" : "hover:bg-bg-hover"}`} style={sel ? { boxShadow: "0 0 0 2px var(--brand)" } : undefined}>
-                    <span className={`block w-10 h-10 rounded-full ${p.className}`} style={{ ...p.style, background: d.id ? undefined : "var(--bg-3)" }}><span className="flex w-full h-full items-center justify-center text-xs text-fg-muted">{!d.id && "–"}</span></span>
-                  </button>
-                );
-              })}
-            </div>
-          </Group>
-
-          <Group title="Profileffekt" flush>
-            <div className="flex flex-wrap gap-1.5 p-3">
-              {PROFILE_EFFECTS.map((e) => <Chip key={String(e.id)} active={f.profileEffect === e.id} onClick={() => setF({ ...f, profileEffect: e.id })}>{e.glyphs[0] ?? "–"} {e.label}</Chip>)}
-            </div>
-          </Group>
-
-          <Group title="Namensschild" description="Hintergrund deines Namens in der Mitgliederliste." flush>
-            <div className="grid grid-cols-3 gap-1.5 p-3">
-              {NAMEPLATES.map((n) => (
-                <button key={String(n.id)} onClick={() => setF({ ...f, nameplate: n.id })}
-                  className="press h-10 rounded-[10px] text-[12px] font-semibold text-fg-strong px-3 text-left border border-[var(--separator)]"
-                  style={{ background: n.id ? n.bg : "var(--bg-3)", boxShadow: f.nameplate === n.id ? "0 0 0 2px var(--brand)" : undefined }}>{n.label}</button>
-              ))}
-            </div>
-          </Group>
-
-          <Group title="Server-Tag & Eintrittssound" flush>
-            <Pad className="!pb-1 grid grid-cols-2 gap-x-3">
-              <div>
-                <Select label="Server-Tag" value={f.tagGuildId ?? ""} onChange={(e: any) => setF({ ...f, tagGuildId: e.target.value || null })}>
-                  <option value="">Kein Tag</option>
-                  {taggable.map((g) => <option key={g.id} value={g.id}>{g.tag_badge ?? ""} {g.tag} · {g.name}</option>)}
-                </Select>
-                {!taggable.length && <p className="text-[12px] text-fg-subtle -mt-1 mb-3">Noch kein Server hat einen Tag. Admins legen ihn in den Server-Einstellungen fest.</p>}
-              </div>
-              <div className="flex gap-1.5 items-end">
-                <div className="flex-1 min-w-0">
-                  <Select label="Eintrittssound im Sprachkanal" value={f.entranceSoundId ?? ""} onChange={(e: any) => setF({ ...f, entranceSoundId: e.target.value || null })}>
-                    <option value="">Kein Sound</option>
-                    {sounds.map((s) => <option key={s.id} value={s.id}>{s.emoji} {s.name} · {s.guildName}</option>)}
-                  </Select>
-                </div>
-                {f.entranceSoundId && <IconButton label="Anhören" className="mb-3" onClick={() => { const s = sounds.find((x) => x.id === f.entranceSoundId); if (s) { const a = new Audio(s.url); a.volume = 0.6; a.play(); } }}><Play size={14} /></IconButton>}
-              </div>
-            </Pad>
-          </Group>
-        </div>
-
-        <div className="w-[300px] shrink-0 sticky top-6">
-          <div className="section-label px-1 mb-2">Vorschau</div>
-          <ProfileCard user={preview} banner={bannerUrl ?? me.banner_url} accent={f.accentColor} theme={f.primary ? { primary: f.primary, secondary: f.secondary || f.primary } : null}
-            effect={f.profileEffect} status={me.status} pronouns={f.pronouns} badges={[["💎", "Nexus Premium"]]} compact>
-            {f.bio && <div className="mt-3 glass-subtle rounded-xl p-3"><ProfileSection title="Über mich"><span className="whitespace-pre-wrap">{f.bio}</span></ProfileSection></div>}
-          </ProfileCard>
-          <div className="section-label px-1 mt-5 mb-2">In der Mitgliederliste</div>
-          <div className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 surface" style={{ background: nameplateBg(f.nameplate) ?? undefined }}>
-            <Avatar user={preview} size={32} status={me.status} />
-            <span className="truncate font-medium text-[13.5px]"><DisplayName user={preview} /><GuildTag tag={preview.guild_tag} /></span>
-          </div>
-          <Button className="w-full mt-5" size="lg" onClick={save} loading={busy}>{busy ? "Speichert …" : "Änderungen speichern"}</Button>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -354,7 +191,7 @@ const fmtBytes = (b: number) => { const u = ["B", "KB", "MB", "GB", "TB"]; let i
 function NotifyTab({ item, onOpenSounds }: { item: SettingsItem; onOpenSounds: () => void }) {
   const { me } = useStore();
   const prefs = me.prefs ?? {};
-  const [sound, setSound] = useState<string>(prefs.notifySound ?? "default");
+  const [sound, setSound] = useState<string>(normalizeNotifySound(prefs.notifySound));
   const [vol, setVol] = useState<number>(prefs.notifyVolume ?? 50);
   const [perm, setPerm] = useState(typeof Notification !== "undefined" ? Notification.permission : "denied");
   const [custom, setCustom] = useState<File | null>(null);

@@ -279,7 +279,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
           {typers.length > 0 ? (
             <motion.div key="typing" className="flex items-center gap-2 min-w-0" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={tween(DUR.fast)}>
               <TypingDots />
-              <span className="truncate"><b className="text-fg font-semibold">{typers.length > 3 ? `${typers.length} Personen` : typers.join(", ").replace(/, ([^,]*)$/, " und $1")}</b> {typers.length > 1 ? "schreiben" : "schreibt"} …</span>
+              <span className="truncate"><b className="text-fg font-semibold">{typers.length > 3 ? `${typers.length} Personen` : typers.join(", ").replace(/, ([^,]*)$/, " und $1")}</b> {typers.length > 1 ? "schreiben" : typers[0] === "Claude" ? "denkt" : "schreibt"} …</span>
             </motion.div>
           ) : slashHint ? (
             <motion.div key="slash" className="flex items-center gap-1.5 text-fg-subtle truncate" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

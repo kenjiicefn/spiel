@@ -13,6 +13,7 @@ import { runAgent } from "../lib/agent.js";
 import { toolByName } from "../lib/tools.js";
 import { connectorTools } from "../lib/connectors.js";
 import { CLAUDE_ID } from "../lib/claudeUser.js";
+import claudeAboRoutes from "./claudeAbo.js";
 
 const trigger = z.discriminatedUnion("type", [
   z.object({ type: z.literal("interval"), minutes: z.number().int().min(5).max(10080) }),
@@ -22,6 +23,8 @@ const trigger = z.discriminatedUnion("type", [
 ]);
 
 export default async function claudeRoutes(app: FastifyInstance) {
+  // Claude über das eigene Abo (Einstellungen, Abbrechen, Neuer Chat)
+  await app.register(claudeAboRoutes);
   // --- connectors
   app.get("/api/guilds/:gid/connectors", async (req) => {
     const uid = await requireUser(req);

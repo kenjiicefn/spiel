@@ -9,10 +9,11 @@ import { ListToolsRequestSchema, CallToolRequestSchema } from "@modelcontextprot
 import { userFromToken } from "../lib/auth.js";
 import { tools, toolByName, checkToolInput, type ToolCtx } from "../lib/tools.js";
 import { activeJob } from "../lib/bridge.js";
+import { aboMcpAuth } from "../lib/claudeAbo.js";
 import { requestApproval } from "../lib/agent.js";
 import { CLAUDE_ID } from "../lib/claudeUser.js";
 
-function buildServer(userId: string, jobId?: string) {
+function buildServer(userId: string, jobId?: string, aboJob?: { guildId: string | null; channelId: string; toolCalls: number }) {
   const server = new Server({ name: "nexus", version: "0.1.0" }, { capabilities: { tools: {} } });
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
     tools: tools.map((t) => ({ name: t.name, description: t.description, inputSchema: t.input_schema })),
@@ -24,7 +25,7 @@ function buildServer(userId: string, jobId?: string) {
     if (bad) return { isError: true, content: [{ type: "text", text: bad }] };
     try {
       // Läuft ein Brücken-Auftrag dieses Nutzers, arbeitet die Sitzung als Claude (mit den Rechten des Nutzers)
-      const job = activeJob(jobId, userId);
+      const job = aboJob ?? activeJob(jobId, userId);
       const ctx: ToolCtx = job
         ? { userId, actorId: CLAUDE_ID, guildId: job.guildId ?? undefined, channelId: job.channelId, viaAgent: true }
         : { userId, actorId: userId, viaAgent: false };
@@ -41,9 +42,12 @@ function buildServer(userId: string, jobId?: string) {
 export default async function mcpRoutes(app: FastifyInstance) {
   const handler = async (req: any, reply: any) => {
     const auth = req.headers.authorization as string | undefined;
-    const uid = await userFromToken(auth?.startsWith("Bearer ") ? auth.slice(7) : (req.query as any)?.token);
+    const raw = auth?.startsWith("Bearer ") ? auth.slice(7) : (req.query as any)?.token;
+    // Kurzlebiger Zugang eines laufenden Abo-Auftrags (nur im Speicher, nur für diesen Auftrag)
+    const abo = aboMcpAuth(raw);
+    const uid = abo?.userId ?? (raw?.startsWith("abo_") ? null : await userFromToken(raw));
     if (!uid) { reply.code(401).header("WWW-Authenticate", "Bearer").send({ error: "API-Token fehlt oder ungültig" }); return; }
-    const server = buildServer(uid, (req.query as any)?.job);
+    const server = buildServer(uid, (req.query as any)?.job, abo?.job);
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     reply.hijack();
     reply.raw.on("close", () => { transport.close(); server.close(); });

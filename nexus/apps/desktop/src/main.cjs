@@ -8,14 +8,22 @@ const CONFIG = () => path.join(app.getPath("userData"), "config.json");
 const readConfig = () => { try { return JSON.parse(fs.readFileSync(CONFIG(), "utf8")); } catch { return {}; } };
 const writeConfig = (c) => fs.writeFileSync(CONFIG(), JSON.stringify({ ...readConfig(), ...c }, null, 2));
 const ICON = path.join(__dirname, "..", "build", "icon.png");
-const { startLocal, stopLocal, logTail } = require("./local.cjs");
+const { startLocal, stopLocal, logTail, setLan, getInfo, PORT } = require("./local.cjs");
 const RESOURCES = app.isPackaged ? process.resourcesPath : path.join(__dirname, "..");
 let localRunning = false;
+let refreshTray = () => {};
 
-let win = null, tray = null, quitting = false;
+let win = null, tray = null, quitting = false, settingsWin = null, hintShown = false;
+// Autostart „im Hintergrund“: Fenster bleibt verborgen, Nexus läuft im Tray
+const START_HIDDEN = process.argv.includes("--hidden") || app.getLoginItemSettings?.().wasOpenedAsHidden;
+const AUTOSTART_ARGS = ["--hidden"];
+const autostartOn = () => app.getLoginItemSettings({ args: AUTOSTART_ARGS }).openAtLogin;
+const setAutostart = (on) => app.setLoginItemSettings({ openAtLogin: !!on, openAsHidden: true, args: AUTOSTART_ARGS });
 
 if (!app.requestSingleInstanceLock()) app.quit();
 app.on("second-instance", () => { if (win) { win.show(); win.focus(); } });
+const isLocal = () => readConfig().mode === "local";
+const browserUrl = () => getInfo().browserUrl || `http://localhost:${PORT}`;
 
 function normalizeUrl(u) {
   u = String(u || "").trim().replace(/\/+$/, "");
@@ -28,7 +36,7 @@ function createWindow() {
   const cfg = readConfig();
   win = new BrowserWindow({
     width: cfg.bounds?.width ?? 1280, height: cfg.bounds?.height ?? 800, x: cfg.bounds?.x, y: cfg.bounds?.y,
-    minWidth: 940, minHeight: 560, backgroundColor: "#1e1f22", title: "Nexus", icon: ICON, autoHideMenuBar: true,
+    minWidth: 940, minHeight: 560, backgroundColor: "#1e1f22", title: "Nexus", icon: ICON, autoHideMenuBar: true, show: !START_HIDDEN,
     webPreferences: { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, sandbox: false, spellcheck: true },
   });
   if (cfg.mode === "local") launchLocal();
@@ -48,7 +56,14 @@ function createWindow() {
   });
   win.on("close", (e) => {
     writeConfig({ bounds: win.getBounds() });
-    if (!quitting && readConfig().minimizeToTray !== false) { e.preventDefault(); win.hide(); }
+    if (!quitting && readConfig().minimizeToTray !== false) {
+      e.preventDefault(); win.hide();
+      // Einmal erklären, dass Nexus (und der lokale Server) im Hintergrund weiterläuft
+      if (!hintShown && !readConfig().trayHintShown && Notification.isSupported()) {
+        hintShown = true; writeConfig({ trayHintShown: true });
+        new Notification({ title: "Nexus läuft weiter", body: isLocal() ? `Im Tray (unten rechts). Im Browser erreichbar unter ${browserUrl()}.` : "Nexus ist ins Tray minimiert.", icon: ICON }).show();
+      }
+    }
   });
 }
 
@@ -56,17 +71,26 @@ function createTray() {
   const img = nativeImage.createFromPath(ICON).resize({ width: 18, height: 18 });
   tray = new Tray(img);
   tray.setToolTip("Nexus");
-  const menu = () => Menu.buildFromTemplate([
-    { label: "Nexus öffnen", click: () => { win.show(); win.focus(); } },
-    { type: "separator" },
-    { label: "Beim Anmelden starten", type: "checkbox", checked: app.getLoginItemSettings().openAtLogin, click: (i) => app.setLoginItemSettings({ openAtLogin: i.checked, openAsHidden: true }) },
-    { label: "Beim Schließen in den Tray", type: "checkbox", checked: readConfig().minimizeToTray !== false, click: (i) => writeConfig({ minimizeToTray: i.checked }) },
-    { label: "Modus / Server wechseln …", click: () => { win.show(); win.loadFile(path.join(__dirname, "setup.html"), { query: readConfig().mode === "local" ? {} : { url: readConfig().serverUrl ?? "" } }); } },
-    { label: "Lokale Daten öffnen", visible: readConfig().mode === "local", click: () => shell.openPath(path.join(app.getPath("userData"), "local")) },
-    { label: "Neu laden", click: () => win.reload() },
-    { type: "separator" },
-    { label: "Beenden", click: () => { quitting = true; app.quit(); } },
-  ]);
+  const menu = () => {
+    const local = isLocal(), inf = getInfo();
+    return Menu.buildFromTemplate([
+      { label: "Nexus öffnen", click: () => { win.show(); win.focus(); } },
+      { label: "Im Browser öffnen", visible: local && localRunning, click: () => shell.openExternal(browserUrl()) },
+      { type: "separator", visible: local },
+      { label: "Im WLAN freigeben (Handy)", type: "checkbox", visible: local, enabled: localRunning && !inf.external, checked: !!readConfig().lan, click: (i) => toggleLan(i.checked) },
+      { label: "Handy verbinden …", visible: local, click: () => openSettings() },
+      { type: "separator" },
+      { label: process.platform === "win32" ? "Mit Windows starten (im Hintergrund)" : "Beim Anmelden starten (im Hintergrund)", type: "checkbox", checked: autostartOn(), click: (i) => setAutostart(i.checked) },
+      { label: "Beim Schließen in den Tray", type: "checkbox", checked: readConfig().minimizeToTray !== false, click: (i) => writeConfig({ minimizeToTray: i.checked }) },
+      { label: "Einstellungen …", click: () => openSettings() },
+      { label: "Modus / Server wechseln …", click: () => { win.show(); win.loadFile(path.join(__dirname, "setup.html"), { query: local ? {} : { url: readConfig().serverUrl ?? "" } }); } },
+      { label: "Lokale Daten öffnen", visible: local, click: () => shell.openPath(path.join(app.getPath("userData"), "local")) },
+      { label: "Neu laden", click: () => win.reload() },
+      { type: "separator" },
+      { label: "Beenden", click: () => { quitting = true; app.quit(); } },
+    ]);
+  };
+  refreshTray = () => tray?.setContextMenu(menu());
   tray.setContextMenu(menu());
   tray.on("click", () => { win.isVisible() && win.isFocused() ? win.hide() : (win.show(), win.focus()); });
   tray.on("right-click", () => tray.setContextMenu(menu()));
@@ -140,11 +164,12 @@ async function launchLocal() {
   win.loadFile(path.join(__dirname, "setup.html"), { query: { view: "starting" } });
   try {
     const url = localRunning ? readConfig().serverUrl : await startLocal({
-      userData: app.getPath("userData"), resources: RESOURCES,
+      userData: app.getPath("userData"), resources: RESOURCES, lan: readConfig().lan === true,
       onStatus: (s) => { if (win && !win.isDestroyed()) win.webContents.send("local:status", s); },
     });
     localRunning = true;
     writeConfig({ mode: "local", serverUrl: url });
+    refreshTray(); pushState();
     await win.loadURL(url);
     return { ok: true };
   } catch (e) {
@@ -158,6 +183,53 @@ async function launchLocal() {
   }
 }
 ipcMain.handle("config:use-local", () => launchLocal());
+
+// ---- Einstellungsfenster: Browser-Adresse, WLAN-Freigabe (Handy), Autostart ----
+let lanBusy = false;
+async function localState() {
+  const inf = getInfo();
+  let qr = null;
+  if (inf.lan?.enabled && inf.lan.url) {
+    try { qr = await require("qrcode").toDataURL(inf.lan.url, { margin: 1, width: 440, errorCorrectionLevel: "M", color: { dark: "#111318", light: "#ffffff" } }); } catch (e) { console.warn("QR-Code:", e.message); }
+  }
+  return {
+    mode: readConfig().mode ?? null, running: localRunning, busy: lanBusy, platform: process.platform,
+    browserUrl: browserUrl(), external: !!inf.external, lanWanted: readConfig().lan === true, lan: inf.lan, qr,
+    autostart: autostartOn(), minimizeToTray: readConfig().minimizeToTray !== false,
+  };
+}
+async function pushState() { if (settingsWin && !settingsWin.isDestroyed()) settingsWin.webContents.send("local:state", await localState()); }
+async function toggleLan(on) {
+  if (lanBusy) return localState();
+  writeConfig({ lan: !!on });
+  if (!localRunning) { refreshTray(); return localState(); }
+  lanBusy = true; refreshTray(); pushState();
+  try { await setLan(!!on, (st) => { if (settingsWin && !settingsWin.isDestroyed()) settingsWin.webContents.send("local:status", st); }); }
+  catch (e) { console.error(e); dialogError("WLAN-Freigabe", e.message); }
+  finally { lanBusy = false; }
+  // Das Fenster hängt an Socket-Verbindungen zum neu gestarteten Server: neu laden
+  if (win && !win.isDestroyed() && win.webContents.getURL().startsWith(readConfig().serverUrl ?? "-")) win.reload();
+  refreshTray(); pushState();
+  return localState();
+}
+function dialogError(title, msg) { require("electron").dialog.showErrorBox(title, String(msg)); }
+function openSettings() {
+  if (settingsWin && !settingsWin.isDestroyed()) { settingsWin.show(); settingsWin.focus(); return; }
+  settingsWin = new BrowserWindow({
+    width: 560, height: 760, minWidth: 480, minHeight: 560, title: "Nexus – Einstellungen", icon: ICON, backgroundColor: "#0d0e14", autoHideMenuBar: true,
+    webPreferences: { preload: path.join(__dirname, "settings-preload.cjs"), contextIsolation: true },
+  });
+  settingsWin.loadFile(path.join(__dirname, "settings.html"));
+  settingsWin.on("closed", () => { settingsWin = null; });
+}
+const fromSettings = (e) => settingsWin && e.sender === settingsWin.webContents;
+ipcMain.handle("local:state", (e) => (fromSettings(e) ? localState() : null));
+ipcMain.handle("local:set-lan", (e, on) => (fromSettings(e) ? toggleLan(on) : null));
+ipcMain.handle("local:set-autostart", (e, on) => { if (fromSettings(e)) { setAutostart(on); refreshTray(); } return localState(); });
+ipcMain.handle("local:set-tray", (e, on) => { if (fromSettings(e)) { writeConfig({ minimizeToTray: !!on }); refreshTray(); } return localState(); });
+ipcMain.handle("local:open-browser", (e) => { if (fromSettings(e)) shell.openExternal(browserUrl()); });
+ipcMain.handle("local:copy", (e, text) => { if (fromSettings(e) && typeof text === "string" && text.length < 500) require("electron").clipboard.writeText(text); });
+ipcMain.on("local:open-settings", () => openSettings());
 ipcMain.handle("config:set-server", async (_e, url) => {
   const origin = normalizeUrl(url);
   if (!origin) return { ok: false, error: "Ungültige Adresse" };

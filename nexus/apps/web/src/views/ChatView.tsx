@@ -11,6 +11,7 @@ import { CHANNEL_ICON } from "../components/Sidebar";
 import { MessageItem } from "../chat/MessageItem";
 import { Composer } from "../chat/Composer";
 import { dayKey, dayLabel, shouldGroup } from "../chat/util";
+import { NewChatButton, isClaudeChat } from "../chat/ClaudeAbo";
 
 // Für Rückwärtskompatibilität (andere Ansichten importierten diese früher von hier)
 export { EmojiPicker, EmojiGlyph } from "../chat/EmojiPicker";
@@ -253,6 +254,7 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
             {channel.topic && <div className="text-[12px] text-fg-muted truncate leading-tight mt-0.5" title={channel.topic}>{channel.topic}</div>}
           </div>
           <div className="flex items-center gap-0.5 shrink-0">
+            {isClaudeChat(channel, parent, dm) && <NewChatButton channelId={channel.id} />}
             {isDm && <IconButton label="Anruf starten" onClick={() => startDmCall(channel.id)}><Phone size={18} /></IconButton>}
             {!isDm && channel.type !== "thread" && <IconButton label="Threads" onClick={() => openModal("threads", { channel, openThread })}><MessagesSquare size={18} /></IconButton>}
             <IconButton label="Angepinnte Nachrichten" active={panel?.kind === "pins"} onClick={togglePins}><Pin size={18} /></IconButton>

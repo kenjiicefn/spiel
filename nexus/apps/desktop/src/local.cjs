@@ -11,6 +11,13 @@ const procs = [];
 let pg = null;
 let logStream = null;
 
+// Fester Port: Desktop-App und Browser (http://localhost:3717) nutzen dieselbe Nexus-Instanz und Datenbank.
+const PORT = Number(process.env.NEXUS_PORT || 3717);
+const HTTPS_PORT = PORT + 1; // WLAN-Zugang fürs Handy (HTTPS, selbst signiertes Zertifikat)
+let ctx = null;   // { base, res, s, pgPort, dataDir }
+let svc = [];     // Sprachserver + Nexus-Server (werden beim Umschalten des WLAN-Modus neu gestartet)
+let info = { url: null, browserUrl: null, external: false, lan: { enabled: false, ip: null, url: null, error: null } };
+
 function log(...a) {
   const line = `[${new Date().toISOString()}] ${a.join(" ")}\n`;
   try { logStream?.write(line); } catch {}
@@ -26,6 +33,53 @@ function freePort(start) {
       s.listen(p, "127.0.0.1", () => s.close(() => resolve(p)));
     };
     tryPort(start);
+  });
+}
+
+/** Ist der Port auf dieser Adresse frei? */
+function portFree(port, host) {
+  return new Promise((resolve) => {
+    const srv = net.createServer();
+    srv.once("error", () => resolve(false));
+    srv.listen(port, host, () => srv.close(() => resolve(true)));
+  });
+}
+
+/** Läuft auf dem Port schon ein Nexus? */
+async function probeNexus(port) {
+  try {
+    const r = await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(2500) });
+    return r.ok && (await r.json()).ok === true;
+  } catch { return false; }
+}
+
+/** Adresse dieses PCs im WLAN/LAN (privates IPv4-Netz, keine virtuellen Adapter). */
+function lanAddress() {
+  const os = require("node:os");
+  const all = [];
+  for (const [name, list] of Object.entries(os.networkInterfaces())) {
+    if (/vethernet|virtualbox|vmware|docker|br-|veth|wsl|loopback|tailscale|zerotier|hyper-v/i.test(name)) continue;
+    for (const a of list || []) if (a.family === "IPv4" && !a.internal && !a.address.startsWith("169.254.")) all.push({ name, ip: a.address });
+  }
+  const priv = (ip) => /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip);
+  const score = (x) => (priv(x.ip) ? 0 : 10) + (/wi-?fi|wlan|wireless/i.test(x.name) ? 0 : /ethernet|^en|^eth/i.test(x.name) ? 1 : 2) + (x.ip.startsWith("192.168.") ? 0 : 1);
+  all.sort((a, b) => score(a) - score(b));
+  return all[0]?.ip ?? null;
+}
+
+/** HTTPS-Health mit selbst signiertem Zertifikat prüfen. */
+function httpsHealth(port, ms) {
+  const https = require("node:https");
+  const end = Date.now() + ms;
+  return new Promise((resolve) => {
+    const tryOnce = () => {
+      const req = https.get({ host: "127.0.0.1", port, path: "/api/health", rejectUnauthorized: false, timeout: 2000 }, (res) => {
+        res.resume(); if (res.statusCode === 200) resolve(true); else retry();
+      });
+      req.on("error", retry); req.on("timeout", () => req.destroy());
+    };
+    const retry = () => { if (Date.now() > end) resolve(false); else setTimeout(tryOnce, 400); };
+    tryOnce();
   });
 }
 
@@ -141,16 +195,32 @@ async function ensureDatabase(pg) {
 }
 
 /**
- * Startet alles und gibt die Adresse zurück, z. B. http://127.0.0.1:3717
- * @param {{ userData: string, resources: string, onStatus?: (s: string) => void }} o
+ * Startet alles und gibt die Adresse zurück (http://127.0.0.1:3717).
+ * Läuft auf Port 3717 schon ein Nexus (z. B. aus einer anderen Installation), wird dieser genutzt.
+ * @param {{ userData: string, resources: string, onStatus?: (s: string) => void, lan?: boolean }} o
  */
-async function startLocal({ userData, resources, onStatus = () => {} }) {
+async function startLocal({ userData, resources, onStatus = () => {}, lan = false }) {
   const base = path.join(userData, "local");
   fs.mkdirSync(base, { recursive: true });
   logStream = fs.createWriteStream(path.join(base, "nexus.log"), { flags: "a" });
   const s = secrets(base);
   const res = path.join(resources, "local");
   if (!fs.existsSync(path.join(res, "server"))) throw new Error("Lokale Server-Dateien fehlen in " + res);
+
+  // 0) Fester Port: frei, schon ein Nexus oder ein fremdes Programm?
+  if (!(await portFree(PORT, "127.0.0.1"))) {
+    // Vielleicht ein übrig gebliebener eigener Server aus einem Absturz → erst aufräumen
+    await killLeftovers(base, path.join(base, "db"));
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  if (!(await portFree(PORT, "127.0.0.1"))) {
+    if (await probeNexus(PORT)) {
+      log(`Auf Port ${PORT} läuft bereits ein Nexus – dieser wird genutzt.`);
+      info = { url: `http://127.0.0.1:${PORT}`, browserUrl: `http://localhost:${PORT}`, external: true, lan: { enabled: false, ip: null, url: null, error: null } };
+      return info.url;
+    }
+    throw new Error(`Port ${PORT} ist schon belegt – ein anderes Programm nutzt ihn. Beende dieses Programm (oder starte den PC neu) und öffne Nexus noch einmal.`);
+  }
 
   // 1) Datenbank
   onStatus("Datenbank wird gestartet …");
@@ -171,6 +241,24 @@ async function startLocal({ userData, resources, onStatus = () => {} }) {
   if (process.platform === "win32") await pgCtlStart(dbDir, pgPort, base);
   else await pg.start();
   await ensureDatabase(pg);
+
+  ctx = { base, res, s, pgPort, dataDir: path.join(base, "data") };
+  fs.mkdirSync(ctx.dataDir, { recursive: true });
+  await startServices(lan, onStatus);
+  return info.url;
+}
+
+/** Sprachserver + Nexus-Server starten (WLAN-Modus: zusätzlich HTTPS auf allen Netzwerkkarten). */
+async function startServices(lan, onStatus = () => {}) {
+  const { base, res, s, pgPort, dataDir } = ctx;
+  const lanState = { enabled: false, ip: null, url: null, error: null };
+  if (lan) {
+    const ip = lanAddress();
+    if (!ip) lanState.error = "Kein WLAN bzw. Netzwerk gefunden. Ist der PC mit dem WLAN verbunden?";
+    else if (!(await portFree(HTTPS_PORT, "0.0.0.0"))) lanState.error = `Port ${HTTPS_PORT} ist schon belegt – die WLAN-Freigabe ist nicht möglich.`;
+    else Object.assign(lanState, { enabled: true, ip, url: `https://${ip}:${HTTPS_PORT}` });
+  }
+
   // 2) Sprachserver (optional – ohne ihn funktionieren Chat & Business-Module trotzdem)
   const lkBin = path.join(res, "livekit", process.platform === "win32" ? "livekit-server.exe" : "livekit-server");
   let livekitUrl = "";
@@ -181,30 +269,28 @@ async function startLocal({ userData, resources, onStatus = () => {} }) {
     const cfg = path.join(base, "livekit.yaml");
     fs.writeFileSync(cfg, [
       `port: ${lkPort}`,
-      `bind_addresses: ["127.0.0.1"]`,
+      // Im WLAN-Modus auch fürs Handy erreichbar (Medien direkt per UDP/TCP an die WLAN-Adresse)
+      `bind_addresses: ["${lanState.enabled ? "0.0.0.0" : "127.0.0.1"}"]`,
       "log_level: warn",
       "rtc:",
       `  tcp_port: ${rtcTcp}`,
       "  port_range_start: 50000",
       "  port_range_end: 50100",
       "  use_external_ip: false",
-      "  node_ip: 127.0.0.1",
+      `  node_ip: ${lanState.enabled ? lanState.ip : "127.0.0.1"}`,
       "keys:",
       `  ${s.livekitKey}: ${s.livekitSecret}`,
       "",
     ].join("\n"), { mode: 0o600 });
     try { fs.chmodSync(lkBin, 0o755); } catch {}
-    run("livekit", lkBin, ["--config", cfg]);
+    svc.push(run("livekit", lkBin, ["--config", cfg]));
     livekitUrl = `ws://127.0.0.1:${lkPort}`;
   } else log("LiveKit nicht gefunden – Sprach-/Videoanrufe sind lokal deaktiviert.");
 
   // 3) Nexus-Server (läuft mit dem in Electron eingebauten Node.js)
-  onStatus("Nexus wird gestartet …");
-  const port = await freePort(3717);
-  const url = `http://127.0.0.1:${port}`;
+  onStatus(lan ? "Nexus wird mit WLAN-Freigabe gestartet …" : "Nexus wird gestartet …");
+  const url = `http://127.0.0.1:${PORT}`;
   const serverDir = path.join(res, "server");
-  const dataDir = path.join(base, "data");
-  fs.mkdirSync(dataDir, { recursive: true });
   const server = run("server", process.execPath, ["--import", "tsx", "src/index.ts"], {
     cwd: serverDir,
     env: {
@@ -212,27 +298,58 @@ async function startLocal({ userData, resources, onStatus = () => {} }) {
       ELECTRON_RUN_AS_NODE: "1",
       NODE_ENV: "production",
       LOG_LEVEL: "warn",
-      PORT: String(port),
+      PORT: String(PORT),
       HOST: "127.0.0.1",
       DATABASE_URL: `postgres://nexus:${s.pgPassword}@127.0.0.1:${pgPort}/nexus`,
       DATA_DIR: dataDir,
       WEB_DIST: path.join(res, "web"),
       SECRET_KEY: s.secretKey,
-      PUBLIC_URL: url,
+      PUBLIC_URL: `http://localhost:${PORT}`,
       LIVEKIT_URL: livekitUrl || "ws://127.0.0.1:1",
       LIVEKIT_API_KEY: s.livekitKey,
       LIVEKIT_API_SECRET: s.livekitSecret,
+      LIVEKIT_PROXY: "1",
       NEXUS_LOCAL: "1",
+      ...(lanState.enabled ? { LAN_HTTPS_PORT: String(HTTPS_PORT), LAN_HOST: "0.0.0.0", LAN_TLS_DIR: path.join(base, "tls") } : {}),
     },
   });
+  svc.push(server);
   let serverUp = true, exitCode = null;
   server.on("exit", (code) => { serverUp = false; exitCode = code; });
   rememberPids(base);
   try { await waitFor(url + "/api/health", 90_000, () => serverUp); }
   catch (e) { throw new Error(serverUp ? e.message : `Der Nexus-Server wurde beendet (Code ${exitCode}).`); }
-  log("Nexus lokal bereit unter", url);
+  if (lanState.enabled && !(await httpsHealth(HTTPS_PORT, 30_000))) {
+    lanState.error = "Der WLAN-Zugang (HTTPS) konnte nicht starten. Details im Protokoll.";
+    lanState.enabled = false;
+  }
+  info = { url, browserUrl: `http://localhost:${PORT}`, external: false, lan: lanState };
+  log("Nexus lokal bereit unter", url, lanState.enabled ? `und im WLAN unter ${lanState.url}` : "");
   return url;
 }
+
+/** Nur Sprachserver + Nexus-Server beenden (Datenbank läuft weiter). */
+async function stopServices() {
+  const list = svc.splice(0);
+  await Promise.all(list.map((p) => new Promise((resolve) => {
+    if (p.exitCode !== null || p.signalCode) return resolve();
+    p.once("exit", resolve);
+    try { p.kill(); } catch { resolve(); }
+    setTimeout(() => { try { p.kill("SIGKILL"); } catch {} resolve(); }, 6000);
+  })));
+  for (const p of list) { const i = procs.indexOf(p); if (i >= 0) procs.splice(i, 1); }
+  for (let i = 0; i < 30 && !(await portFree(PORT, "127.0.0.1")); i++) await new Promise((r) => setTimeout(r, 200));
+}
+
+/** WLAN-Freigabe an/aus: Server und Sprachserver mit neuer Einstellung neu starten. */
+async function setLan(on, onStatus) {
+  if (!ctx || info.external) throw new Error("Die WLAN-Freigabe lässt sich nur für den Nexus dieser App einstellen.");
+  await stopServices();
+  await startServices(!!on, onStatus);
+  return getInfo();
+}
+
+const getInfo = () => JSON.parse(JSON.stringify(info));
 
 /** Letzte Zeilen des Protokolls (für die Fehlermeldung in der App). */
 function logTail(userData, n = 12) {
@@ -243,10 +360,11 @@ function logTail(userData, n = 12) {
 }
 
 async function stopLocal() {
+  svc = [];
   for (const p of procs.splice(0)) { try { p.kill(); } catch {} }
   if (pgCtlDir) { await runQuiet(await pgBin("pg_ctl"), ["stop", "-w", "-m", "fast", "-D", pgCtlDir]); pgCtlDir = null; pg = null; }
   if (pg) { try { await pg.stop(); } catch {} pg = null; }
   try { logStream?.end(); } catch {}
 }
 
-module.exports = { startLocal, stopLocal, logTail };
+module.exports = { startLocal, stopLocal, logTail, setLan, getInfo, lanAddress, probeNexus, PORT, HTTPS_PORT };

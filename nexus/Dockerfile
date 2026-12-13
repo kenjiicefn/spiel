@@ -20,6 +20,9 @@ ENV NODE_ENV=production DATA_DIR=/data WEB_DIST=/app/web PORT=3000
 WORKDIR /app/server
 COPY --from=build /out ./
 COPY --from=build /app/apps/web/dist /app/web
+# Claude Code CLI für „Claude über mein Abo“ (abschaltbar: --build-arg CLAUDE_CODE=0)
+ARG CLAUDE_CODE=1
+RUN if [ "$CLAUDE_CODE" = "1" ]; then npm install -g @anthropic-ai/claude-code && npm cache clean --force; fi
 RUN mkdir -p /data && chown -R node:node /data
 USER node
 EXPOSE 3000

@@ -14,6 +14,7 @@ import { anthropicSettings, connectorTools } from "./connectors.js";
 import { CLAUDE_ID } from "./claudeUser.js";
 import { config } from "./config.js";
 import { hasBridge, runViaBridge } from "./bridge.js";
+import { hasAbo, enqueueAbo } from "./claudeAbo.js";
 
 const running = new Set<string>(); // one run per channel at a time
 const MAX_TURNS = 25;
@@ -51,7 +52,12 @@ export async function requestApproval(ctx: ToolCtx, tool: ToolDef, input: unknow
   return { status: "approval_requested", approval_id: aid, note: "Ein Mensch muss im Chat auf „Freigeben“ klicken. Die Aktion wird dann automatisch ausgeführt." };
 }
 
-export async function runAgent(opts: { channelId: string; userId: string; guildId: string | null; instruction?: string }) {
+export async function runAgent(opts: { channelId: string; userId: string; guildId: string | null; instruction?: string; messageId?: string }) {
+  // 0. Eigenes Claude-Abo der Person (direkt im Server, mit Live-Antwort und fortlaufender Sitzung)
+  if (await hasAbo(opts.userId).catch(() => false)) {
+    await enqueueAbo({ channelId: opts.channelId, userId: opts.userId, guildId: opts.guildId, triggerId: opts.messageId, instruction: opts.instruction });
+    return;
+  }
   if (running.has(opts.channelId)) return;
   running.add(opts.channelId);
   const typing = setInterval(() => emitToChannel(opts.channelId, "typing", { channelId: opts.channelId, userId: CLAUDE_ID }), 4000);
@@ -82,7 +88,7 @@ export async function runAgent(opts: { channelId: string; userId: string; guildI
     const settings = opts.guildId ? await anthropicSettings(opts.guildId) : config.anthropicApiKey ? { apiKey: config.anthropicApiKey, model: config.claudeModel } : null;
     if (!settings) {
       run.status = "unconfigured";
-      await createMessage({ channelId: opts.channelId, authorId: CLAUDE_ID, content: "Ich bin noch nicht eingerichtet. Zwei Wege:\n- **Eigenes Claude-Abo:** die Claude-Brücke starten (Einstellungen → API & Claude-Zugang).\n- **API-Key:** ein Admin hinterlegt unter **Server-Einstellungen → Claude & Konnektoren** einen Anthropic-API-Key." });
+      await createMessage({ channelId: opts.channelId, authorId: CLAUDE_ID, data: { aboHint: opts.userId }, content: "Ich bin für dich noch nicht eingerichtet. Zwei Wege:\n- **Dein eigenes Claude-Abo:** unter **Einstellungen → Claude über mein Abo** verbinden – dann antworte ich über dein Abo, ohne API-Kosten.\n- **API-Key:** ein Admin hinterlegt unter **Server-Einstellungen → Claude & Konnektoren** einen Anthropic-API-Key." });
       return;
     }
     const [ch] = await sql`SELECT c.name, g.name AS guild_name FROM channels c LEFT JOIN guilds g ON g.id = c.guild_id WHERE c.id = ${opts.channelId}`;
@@ -178,6 +184,6 @@ export function registerAgentTrigger() {
       const { perms } = await channelPerms(msg.author.id, channel.id);
       if (!has(perms, P.USE_CLAUDE)) return;
     }
-    if (trigger) runAgent({ channelId: channel.id, userId: msg.author.id, guildId: channel.guild_id });
+    if (trigger) runAgent({ channelId: channel.id, userId: msg.author.id, guildId: channel.guild_id, messageId: msg.id });
   });
 }

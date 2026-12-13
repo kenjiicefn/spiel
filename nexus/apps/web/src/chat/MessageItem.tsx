@@ -14,6 +14,7 @@ import { Floating } from "./Floating";
 import { Lightbox, type LightboxItem } from "./Lightbox";
 import { findEmbeds, fileKind, fullDate, timeShort, type Embed } from "./util";
 import { pushRecentEmoji } from "./emojiData";
+import { AboStatus, AboHint } from "./ClaudeAbo";
 
 export type MessageProps = {
   m: any; grouped: boolean; fresh: boolean; perms: number; me: any; channel: any; guild: any; userNames: Record<string, string>; emojis: any[];
@@ -108,6 +109,7 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
           {embeds.map((e) => <EmbedCard key={e.url} e={e} />)}
           {m.poll && <Poll m={m} />}
           {m.kind === "approval" && <Approval m={m} />}
+          {isClaude && (m.data?.abo || m.data?.aboHint) && <><AboStatus m={m} me={me} canManage={canManage} /><AboHint m={m} me={me} /></>}
           {m.data?.threadId && (
             <button onClick={() => openThread?.({ id: m.data.threadId, name: m.data.threadName, type: "thread", guild_id: channel.guild_id, parent_id: channel.id, data: {} })}
               className="press mt-1.5 inline-flex items-center gap-2 text-[13px] surface !rounded-xl px-3 py-1.5 hover:bg-bg-hover max-w-full">
