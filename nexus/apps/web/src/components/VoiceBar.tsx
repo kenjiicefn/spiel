@@ -11,7 +11,7 @@ export default function VoiceBar() {
   const inCall = !!(v.channelId || v.connecting);
   return (
     <div className="shrink-0 p-2 pt-0">
-      <div className="glass-subtle rounded-[14px] overflow-hidden">
+      <div className="glass-subtle edge rounded-[14px] overflow-hidden">
         <AnimatePresence initial={false}>
           {inCall && (
             <motion.div key="call" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0, transition: tween(DUR.fast) }} transition={spring} style={{ overflow: "hidden" }}>

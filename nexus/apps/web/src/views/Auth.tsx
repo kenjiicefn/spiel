@@ -51,7 +51,7 @@ export default function Auth({ onDone }: { onDone: () => void }) {
         <motion.div className="absolute w-[40vw] h-[40vw] rounded-full blur-[90px] opacity-35" style={{ background: "radial-gradient(circle, #25c3f2, transparent 65%)", right: "-10vw", bottom: "-8vw" }}
           animate={{ x: [0, -36, 0], y: [0, -24, 0] }} transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }} />
       </div>
-      <div className="relative min-h-full flex flex-col items-center justify-center px-4 py-10">
+      <div className="relative min-h-full flex flex-col items-center justify-center px-4 py-10 max-md:pt-[calc(var(--sat)+32px)] max-md:pb-[calc(var(--sab)+24px)]">
         <motion.div className="flex flex-col items-center mb-7" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={springSoft}>
           <motion.div initial={{ scale: 0.7, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 16 }}
             style={{ filter: "drop-shadow(0 14px 30px rgb(91 108 246 / .45))" }}>
@@ -60,7 +60,7 @@ export default function Auth({ onDone }: { onDone: () => void }) {
           <div className="mt-3 text-[22px] font-semibold tracking-[-0.03em] text-fg-strong" style={{ fontFamily: "var(--font-display)" }}>Nexus</div>
         </motion.div>
 
-        <motion.form ref={scope} onSubmit={submit} layout className="glass-strong rounded-[22px] w-full max-w-[400px] px-7 pt-7 pb-6"
+        <motion.form ref={scope} onSubmit={submit} layout className="glass-strong rounded-[24px] w-full max-w-[400px] px-7 max-md:px-5 pt-7 pb-6 [box-shadow:inset_0_1px_0_var(--glass-highlight),var(--shadow-3),0_0_90px_-34px_color-mix(in_oklab,var(--brand)_70%,transparent)]"
           initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...spring, layout: springSoft }} noValidate>
           <AnimatePresence mode="wait" initial={false}>
@@ -111,9 +111,11 @@ export default function Auth({ onDone }: { onDone: () => void }) {
               : <a role="button" tabIndex={0} className="text-brand font-medium cursor-pointer hover:underline underline-offset-2" onClick={() => switchMode("login")} onKeyDown={(e) => e.key === "Enter" && switchMode("login")}>Du hast schon einen Account? Anmelden</a>}
           </div>
         </motion.form>
-        <motion.p className="mt-6 text-[12px] text-fg-subtle text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-          Chat, Calls, Datenbanken, Wiki und Claude – an einem Ort.
-        </motion.p>
+        <motion.div className="mt-6 flex flex-wrap justify-center gap-2" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...springSoft }}>
+          {["Team-Chat", "Calls", "Aufgaben & CRM", "Rechnungen", "Claude als Teammitglied"].map((t) => (
+            <span key={t} className="glass-subtle rounded-full px-3 h-7 inline-flex items-center text-[12px] text-fg-muted">{t}</span>
+          ))}
+        </motion.div>
       </div>
     </div>
   );

@@ -28,7 +28,8 @@ export default function MemberList({ guild }: { guild: Guild }) {
   const iconRole = (m: any) => sorted(m).find((r: any) => r.icon) as any;
 
   return (
-    <aside className="w-[244px] overflow-y-auto shrink-0 px-2 pb-4 pt-2" aria-label="Mitglieder">
+    <aside className="w-[244px] max-md:w-full max-md:h-full overflow-y-auto shrink-0 px-2 pb-4 pt-2" aria-label="Mitglieder">
+      <div className="md:hidden flex items-center gap-2 px-2 h-12 mb-1 text-[16px] font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)", borderBottom: "1px solid var(--separator)" }}>Mitglieder <span className="text-[12.5px] text-fg-subtle font-medium tabular-nums">{ms.length}</span></div>
       {!ms.length && (
         <div className="px-2 pt-4 space-y-3">
           {Array.from({ length: 6 }).map((_, i) => (
@@ -52,7 +53,7 @@ export default function MemberList({ guild }: { guild: Guild }) {
                 return (
                   <div key={m.id} style={{ "--i": Math.min(i, 14), ...(m.nameplate ? { background: nameplateBg(m.nameplate) } : {}) } as any}
                     onClick={() => openModal("profile", { userId: m.id, guildId: guild.id })}
-                    className="row-interactive group flex items-center px-2 h-11 cursor-pointer">
+                    className="row-interactive group flex items-center px-2 h-11 max-md:h-[52px] cursor-pointer">
                     <div className={`flex items-center gap-2.5 flex-1 min-w-0 transition-opacity ${st === "offline" ? "opacity-45 group-hover:opacity-100" : ""}`}>
                     <Avatar user={{ ...m, avatar_url: m.guild_avatar_url ?? m.avatar_url }} size={32} status={st} />
                     <div className="min-w-0 flex-1">

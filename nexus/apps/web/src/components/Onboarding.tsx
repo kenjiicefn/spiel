@@ -40,7 +40,7 @@ export default function Onboarding() {
 
   return (
     <motion.section data-testid="onboarding" aria-label="Willkommen bei Nexus"
-      className="relative surface overflow-hidden !rounded-[20px]"
+      className="edge relative surface overflow-hidden !rounded-[20px] [box-shadow:inset_0_1px_0_var(--glass-highlight),var(--shadow-2)]"
       initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98, transition: tween(DUR.fast) }} transition={spring}>
       <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(600px 220px at 0% 0%, color-mix(in oklab, var(--brand) 22%, transparent), transparent 70%), radial-gradient(500px 200px at 100% 100%, rgb(37 195 242 / .14), transparent 70%)" }} />
       <div className="relative flex items-center gap-2 px-5 pt-4">
@@ -127,7 +127,7 @@ export default function Onboarding() {
           </motion.div>
         </AnimatePresence>
         {step > 0 && (
-          <div className="absolute right-5 bottom-4 flex gap-1.5">
+          <div className="absolute right-5 bottom-4 flex gap-1.5 max-md:static max-md:mt-4 max-md:justify-end">
             <IconButton label="Zurück" size="sm" onClick={() => go(step - 1)}><ArrowLeft size={15} /></IconButton>
             {step < STEPS.length - 1 && <Button size="sm" kind="glass" onClick={() => go(step + 1)} sound={false}>Nächster Schritt <ArrowRight size={13} /></Button>}
           </div>

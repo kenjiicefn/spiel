@@ -1,6 +1,6 @@
 // sounds vor store auswerten: store → voice → sounds → store wäre sonst ein Zyklus (useStore noch nicht initialisiert)
 import "./design/sounds";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore, connectRealtime } from "./store";
 import { api, closeSocket } from "./api";
 import Auth from "./views/Auth";
@@ -25,8 +25,14 @@ import { PageTransition, motion, AnimatePresence, spring, tween, DUR } from "./d
 import CommandPalette from "./components/CommandPalette";
 import { ShortcutsHost, useGlobalShortcuts, useNavUi, setDrawer } from "./components/Shortcuts";
 import { IconButton } from "./components/ui";
-import { PanelLeft } from "lucide-react";
+import { playUi } from "./design/sounds";
+import { Menu } from "lucide-react";
+import { useIsMobile } from "./design/mobile";
+import { installSpotlight } from "./design/spotlight";
+import { TabBar, CallsSheet } from "./design/MobileNav";
 import { isHub, HubView } from "./modules";
+
+installSpotlight();
 
 export default function App() {
   const [state, setState] = useState<"loading" | "auth" | "app">("loading");
@@ -105,28 +111,61 @@ function Shell() {
   const showMembers = guild && memberListOpen && active && ["text", "announcement", "claude", "thread", "forum"].includes(active.type);
   useGlobalShortcuts();
   const drawer = useNavUi((s) => s.drawer);
-  useEffect(() => { setDrawer(false); }, [channelId, guildId]);
+  const mobile = useIsMobile();
+
+  // Seitenleisten-Schublade (Handy): beim Kanalwechsel im selben Server schließen, beim Serverwechsel offen lassen (man will gleich einen Kanal wählen)
+  const prevGuild = useRef(guildId);
+  useEffect(() => { if (prevGuild.current === guildId) setDrawer(false); prevGuild.current = guildId; }, [channelId, guildId]);
+  // Mitgliederliste ist auf dem Handy eine Schublade und startet geschlossen
+  useEffect(() => { if (mobile) useStore.setState({ memberListOpen: false }); }, [mobile]);
+  useEffect(() => { if (!mobile) setDrawer(false); }, [mobile]);
+
+  // Tab-Leiste ausblenden, solange die Bildschirmtastatur offen ist
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    if (!mobile) return;
+    const isField = (t: EventTarget | null) => t instanceof HTMLElement && !!t.closest("input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, [contenteditable=true]");
+    const on = (e: FocusEvent) => setTyping(isField(e.target));
+    const off = () => setTyping(false);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    return () => { document.removeEventListener("focusin", on); document.removeEventListener("focusout", off); };
+  }, [mobile]);
+  useEffect(() => { document.documentElement.dataset.tabbar = mobile && !typing ? "1" : "0"; return () => { delete document.documentElement.dataset.tabbar; }; }, [mobile, typing]);
+
+  const membersDrawer = mobile && !!showMembers;
   return (
-    <div className="h-full flex gap-[var(--pane-gap)] p-[var(--pane-gap)]">
-      <ServerBar />
-      {/* Unter 700 px: Seitenleiste als einblendbare Schublade */}
+    <div className="h-full flex gap-[var(--pane-gap)] p-[var(--pane-gap)] max-md:overflow-hidden">
+      {/* Handy: Scrim hinter den Schubladen */}
       <AnimatePresence>
-        {drawer && <motion.div key="scrim" className="min-[700px]:hidden fixed inset-0 z-30" style={{ background: "var(--overlay)" }}
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: tween(DUR.fast) }} onClick={() => setDrawer(false)} />}
+        {mobile && (drawer || membersDrawer) && <motion.div key="scrim" className="fixed inset-0 z-30" style={{ background: "var(--overlay)", backdropFilter: "blur(3px)", WebkitBackdropFilter: "blur(3px)" }}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: tween(DUR.fast) }}
+          onClick={() => { setDrawer(false); useStore.setState({ memberListOpen: false }); }} />}
       </AnimatePresence>
-      <div data-drawer={drawer ? "open" : "closed"}
-        className={`pane w-[256px] flex flex-col shrink-0 max-[700px]:fixed max-[700px]:z-40 max-[700px]:top-[var(--pane-gap)] max-[700px]:bottom-[var(--pane-gap)] max-[700px]:left-[80px] max-[700px]:transition-[transform,opacity] max-[700px]:duration-300 ${drawer ? "" : "max-[700px]:-translate-x-[calc(100%+90px)] max-[700px]:opacity-0 max-[700px]:pointer-events-none"}`}
-        style={{ transitionTimingFunction: "var(--ease-smooth)" }}>
-        <Sidebar />
-        <VoiceBar />
-      </div>
-      <div className="pane flex-1 flex min-w-0 relative max-[700px]:pl-10">
-        <div className="min-[700px]:hidden absolute left-1.5 top-2.5 z-20">
-          <IconButton label="Seitenleiste öffnen" onClick={() => setDrawer(true)}><PanelLeft size={18} /></IconButton>
+      {/* Desktop: zwei Panes nebeneinander (display: contents). Handy: gemeinsame ausfahrbare Schublade. */}
+      <div className="nav-drawer contents" data-open={drawer} data-drawer={drawer ? "open" : "closed"} inert={mobile && !drawer}
+        onClick={(e) => { if (mobile && (e.target as HTMLElement).closest("[data-channel-id],[data-active]") && !(e.target as HTMLElement).closest("button")) setDrawer(false); }}>
+        <ServerBar />
+        <div className="pane w-[256px] flex flex-col shrink-0 max-md:flex-1 max-md:w-auto max-md:min-w-0">
+          <Sidebar />
+          <VoiceBar />
         </div>
-        <PageTransition id={active?.id ?? channelId ?? guildId ?? "home"} className="flex-1 flex min-w-0">{main}</PageTransition>
-        {showMembers && <div className="divider-y hidden min-[900px]:flex">{<MemberList guild={guild!} />}</div>}
       </div>
+      <div className="pane main-pane flex-1 flex min-w-0 relative">
+        {mobile && (
+          <div className="absolute z-20" style={{ left: "calc(var(--sal) + 4px)", top: "calc(var(--sat) + 6px)" }}>
+            <IconButton label="Seitenleiste öffnen" size="lg" onClick={() => { playUi("tap"); setDrawer(true); }} className="!bg-transparent"><Menu size={20} /></IconButton>
+          </div>
+        )}
+        <PageTransition id={active?.id ?? channelId ?? guildId ?? "home"} className="main-pane-slot flex-1 flex min-w-0">{main}</PageTransition>
+        {showMembers && !mobile && <div className="divider-y hidden min-[900px]:flex">{<MemberList guild={guild!} />}</div>}
+      </div>
+      {mobile && (
+        <div className="member-drawer" data-open={membersDrawer} inert={!membersDrawer}>
+          <div className="pane">{guild && <MemberList guild={guild} />}</div>
+        </div>
+      )}
+      {mobile && <TabBar hidden={typing} />}
+      {mobile && <CallsSheet />}
       <Modals />
       <IncomingCall />
       <UploadTray />

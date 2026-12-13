@@ -103,7 +103,7 @@ export default function ServerBar() {
               <div className="relative">
                 <Pill active={active} dot={u.length > 0} />
                 <motion.button {...tileMotion} onClick={() => select(g.id)} aria-label={g.name} aria-current={active ? "page" : undefined}
-                  className={`w-11 h-11 rounded-2xl flex items-center justify-center overflow-hidden border transition-[background-color,border-color,box-shadow] duration-200 ${active ? "border-transparent" : "border-[var(--separator)] bg-bg-2 hover:bg-bg-3"}`}
+                  className={`w-11 h-11 rounded-2xl flex items-center justify-center overflow-hidden border transition-[background-color,border-color,box-shadow,border-radius] duration-200 ${active ? "border-transparent" : "border-[var(--separator)] bg-bg-2 hover:bg-bg-3 hover:border-[var(--glass-border)] [box-shadow:inset_0_1px_0_var(--glass-highlight)]"}`}
                   style={active ? {
                     background: g.icon_url ? undefined : "linear-gradient(135deg, color-mix(in oklab, var(--brand) 92%, white), color-mix(in oklab, var(--brand) 70%, #000))",
                     boxShadow: "0 0 0 2px color-mix(in oklab, var(--brand) 55%, transparent), 0 8px 20px -8px color-mix(in oklab, var(--brand) 80%, transparent)",

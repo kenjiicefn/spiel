@@ -220,22 +220,22 @@ function Palette() {
 
   let lastGroup = "";
   return (
-    <motion.div className="fixed inset-0 z-[70] flex justify-center items-start px-4 pt-[12vh]"
-      style={{ background: "var(--overlay)", backdropFilter: "blur(4px)", WebkitBackdropFilter: "blur(4px)" }}
+    <motion.div className="fixed inset-0 z-[70] flex justify-center items-start px-4 pt-[12vh] max-md:px-3 max-md:pt-[calc(var(--sat)+10px)]"
+      style={{ background: "var(--overlay)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: tween(DUR.fast) }} transition={tween(DUR.fast)}
       onMouseDown={(e) => e.target === e.currentTarget && close()}>
       <motion.div role="dialog" aria-modal="true" aria-label="Befehlspalette" data-testid="command-palette"
-        className="glass-strong rounded-2xl w-full max-w-[640px] overflow-hidden flex flex-col"
+        className="glass-strong rounded-[20px] w-full max-w-[640px] overflow-hidden flex flex-col"
         initial={{ opacity: 0, scale: 0.96, y: -8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, y: -4, transition: tween(DUR.fast) }} transition={spring}
         onKeyDown={onKey}>
-        <div className="flex items-center gap-3 px-4 h-[58px]" style={{ borderBottom: "1px solid var(--separator)" }}>
+        <div className="flex items-center gap-3 px-4 h-[58px] max-md:h-[56px]" style={{ borderBottom: "1px solid var(--separator)", background: "linear-gradient(180deg, rgb(255 255 255 / .035), transparent)" }}>
           <Search size={19} className="text-fg-muted shrink-0" />
           <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Suche nach Kanälen, Personen oder Aktionen …"
             role="combobox" aria-expanded="true" aria-controls="palette-list" aria-activedescendant={`pal-${sel}`}
-            className="flex-1 bg-transparent outline-none text-[16.5px] text-fg-strong placeholder:text-fg-subtle tracking-tight" spellCheck={false} autoComplete="off" />
+            className="flex-1 min-w-0 text-ellipsis bg-transparent outline-none text-[16.5px] text-fg-strong placeholder:text-fg-subtle tracking-tight" spellCheck={false} autoComplete="off" />
           <Kbd>Esc</Kbd>
         </div>
-        <div ref={listRef} id="palette-list" role="listbox" className="max-h-[min(56vh,460px)] overflow-y-auto p-2"
+        <div ref={listRef} id="palette-list" role="listbox" className="max-h-[min(56vh,460px)] max-md:max-h-[calc(100dvh-170px)] overflow-y-auto p-2"
           onMouseMove={() => { mouseMoved.current = true; }}>
           {results.length === 0 && (
             <div className="py-12 text-center">
@@ -250,11 +250,11 @@ function Palette() {
               <div key={r.id}>
                 {header && <div className="section-label px-2.5 pt-2.5 pb-1.5 first:pt-1">{header}</div>}
                 <div id={`pal-${i}`} data-idx={i} role="option" aria-selected={active}
-                  className="row-interactive relative flex items-center gap-3 px-2.5 h-11 cursor-pointer animate-slide-up"
+                  className="row-interactive relative flex items-center gap-3 px-2.5 h-11 max-md:h-12 cursor-pointer animate-slide-up !shadow-none aria-selected:![background:transparent]"
                   style={{ animationDelay: `${Math.min(i, 14) * 14}ms`, animationDuration: "260ms" }}
                   onMouseEnter={() => { if (mouseMoved.current) setSel(i); }}
                   onClick={() => run(r)}>
-                  {active && <motion.span layoutId="pal-active" className="absolute inset-0 rounded-[8px] bg-bg-active" transition={{ type: "spring", stiffness: 700, damping: 44, mass: 0.5 }} />}
+                  {active && <motion.span layoutId="pal-active" className="absolute inset-0 rounded-[10px]" style={{ background: "linear-gradient(90deg, color-mix(in oklab, var(--brand) 20%, transparent), var(--bg-active) 75%)", boxShadow: "inset 0 0 0 0.5px color-mix(in oklab, var(--brand) 35%, transparent), 0 6px 18px -10px color-mix(in oklab, var(--brand) 60%, transparent)" }} transition={{ type: "spring", stiffness: 700, damping: 44, mass: 0.5 }} />}
                   <span className="relative flex items-center gap-3 min-w-0 flex-1">
                     {r.icon}
                     <span className="min-w-0 flex-1 flex items-baseline gap-2">
@@ -269,7 +269,7 @@ function Palette() {
             );
           })}
         </div>
-        <div className="flex items-center gap-4 px-4 h-9 text-[11.5px] text-fg-subtle" style={{ borderTop: "1px solid var(--separator)" }}>
+        <div className="flex items-center gap-4 px-4 h-9 text-[11.5px] text-fg-subtle max-md:hidden" style={{ borderTop: "1px solid var(--separator)" }}>
           <span className="flex items-center gap-1"><Kbd>↑</Kbd><Kbd>↓</Kbd> auswählen</span>
           <span className="flex items-center gap-1"><Kbd>↵</Kbd> öffnen</span>
           <span className="flex items-center gap-1 ml-auto"><Kbd>?</Kbd> alle Tastenkürzel</span>

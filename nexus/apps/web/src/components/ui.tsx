@@ -1,11 +1,14 @@
 // Nexus UI-Bausteine. Doku & Regeln: src/design/README.md
 import { forwardRef, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes } from "react";
 import { createPortal } from "react-dom";
-import { X, Check, AlertTriangle, Info, Loader2 } from "lucide-react";
+import { X, Check, AlertTriangle, Info, Loader2, ChevronRight, ArrowUpRight, ArrowDownRight, Minus, type LucideIcon } from "lucide-react";
 import { STATUS_COLOR, useStore } from "../store";
 import { decoProps } from "../premium";
 import { motion, AnimatePresence, spring, springSnappy, DUR, tween } from "../design/motion";
 import { playUi } from "../design/sounds";
+import { useIsMobile } from "../design/mobile";
+
+export { useIsMobile };
 
 const cx = (...c: unknown[]) => c.filter(Boolean).join(" ");
 
@@ -58,16 +61,17 @@ export function Modal({ title, subtitle, children, onClose, wide, size, footer, 
   useEscape(doClose);
   useEffect(() => { playUi("open"); }, []);
   const max = size === "sm" ? "max-w-sm" : size === "lg" || wide ? "max-w-3xl" : size === "xl" ? "max-w-5xl" : "max-w-md";
+  const mobile = useIsMobile();
   return createPortal(
-    <motion.div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "var(--overlay)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" }}
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={tween(DUR.fast)}
+    <motion.div className="sheet-backdrop fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "var(--overlay)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={tween(DUR.fast)}
       onMouseDown={(e) => e.target === e.currentTarget && doClose()}>
-      <motion.div role="dialog" aria-modal="true" className={cx("glass-strong rounded-2xl w-full max-h-[90vh] flex flex-col", max)}
-        initial={{ opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={spring}>
+      <motion.div role="dialog" aria-modal="true" className={cx("sheet-panel glass-strong rounded-2xl w-full max-h-[90vh] flex flex-col", max)}
+        initial={mobile ? { y: "100%" } : { opacity: 0, scale: 0.94, y: 12 }} animate={mobile ? { y: 0 } : { opacity: 1, scale: 1, y: 0 }} transition={spring}>
         {title && (
-          <div className="flex items-start justify-between gap-3 px-6 pt-5 pb-3">
+          <div className="flex items-start justify-between gap-3 px-6 max-md:px-5 pt-5 max-md:pt-6 pb-3">
             <div className="flex items-center gap-3 min-w-0">
-              {icon && <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-brand/15 text-brand shrink-0">{icon}</div>}
+              {icon && <div className="w-9 h-9 rounded-xl flex items-center justify-center text-brand shrink-0" style={{ background: "linear-gradient(145deg, color-mix(in oklab, var(--brand) 26%, transparent), color-mix(in oklab, var(--brand) 10%, transparent))", boxShadow: "inset 0 0 0 1px color-mix(in oklab, var(--brand) 28%, transparent), inset 0 1px 0 rgb(255 255 255 / .12)" }}>{icon}</div>}
               <div className="min-w-0">
                 <h2 className="text-[17px] font-semibold text-fg-strong tracking-tight truncate" style={{ fontFamily: "var(--font-display)" }}>{title}</h2>
                 {subtitle && <div className="text-[13px] text-fg-muted mt-0.5">{subtitle}</div>}
@@ -76,8 +80,8 @@ export function Modal({ title, subtitle, children, onClose, wide, size, footer, 
             <IconButton label="Schließen" onClick={doClose} size="sm"><X size={16} /></IconButton>
           </div>
         )}
-        <div className={cx("px-6 pb-5 overflow-y-auto", !title && "pt-5")}>{children}</div>
-        {footer && <div className="px-6 py-3.5 flex justify-end gap-2 divider-x">{footer}</div>}
+        <div className={cx("px-6 max-md:px-5 pb-5 overflow-y-auto overflow-x-hidden", !title && "pt-5 max-md:pt-7")}>{children}</div>
+        {footer && <div className="px-6 max-md:px-5 py-3.5 flex justify-end gap-2 divider-x max-md:[&>button]:flex-1 max-md:[&>button]:min-h-11">{footer}</div>}
       </motion.div>
     </motion.div>,
     document.body,
@@ -87,9 +91,11 @@ export function Modal({ title, subtitle, children, onClose, wide, size, footer, 
 /** Seitliche Schublade (z. B. Details zu einem Datensatz). */
 export function Sheet({ title, children, onClose, width = 440, footer }: { title?: ReactNode; children: ReactNode; onClose: () => void; width?: number; footer?: ReactNode }) {
   useEscape(onClose);
+  const mobile = useIsMobile();
   return createPortal(
-    <motion.div className="fixed inset-0 z-50 flex justify-end" style={{ background: "var(--overlay)" }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <motion.div className="glass-strong h-full flex flex-col rounded-l-2xl" style={{ width, maxWidth: "100vw" }} initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={spring}>
+    <motion.div className={cx("fixed inset-0 z-50 flex justify-end", mobile && "sheet-backdrop")} style={{ background: "var(--overlay)", backdropFilter: "blur(4px)", WebkitBackdropFilter: "blur(4px)" }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <motion.div className={cx("glass-strong flex flex-col", mobile ? "sheet-panel max-h-[88dvh] min-h-[40dvh]" : "h-full rounded-l-2xl")} style={mobile ? undefined : { width, maxWidth: "100vw" }}
+        initial={mobile ? { y: "100%" } : { x: 40, opacity: 0 }} animate={mobile ? { y: 0 } : { x: 0, opacity: 1 }} transition={spring}>
         <div className="flex items-center justify-between px-5 h-14 divider-x" style={{ borderTop: 0, borderBottom: "1px solid var(--separator)" }}>
           <div className="font-semibold text-fg-strong truncate">{title}</div>
           <IconButton label="Schließen" onClick={onClose} size="sm"><X size={16} /></IconButton>
@@ -106,8 +112,8 @@ export function Sheet({ title, children, onClose, width = 440, footer }: { title
 type BtnKind = "primary" | "secondary" | "ghost" | "danger" | "glass" | "success";
 type BtnSize = "sm" | "md" | "lg";
 const BTN_KIND: Record<BtnKind, string> = {
-  primary: "text-brand-fg shadow-1 hover:brightness-110 [background:linear-gradient(180deg,color-mix(in_oklab,var(--brand)_88%,white),var(--brand))] [box-shadow:inset_0_1px_0_rgb(255_255_255/.25),0_6px_16px_-6px_color-mix(in_oklab,var(--brand)_70%,transparent)]",
-  secondary: "bg-bg-3 text-fg-strong hover:bg-bg-active border border-[var(--separator)]",
+  primary: "text-brand-fg hover:brightness-110 [background:linear-gradient(180deg,color-mix(in_oklab,var(--brand)_86%,white),var(--brand)_60%,color-mix(in_oklab,var(--brand)_92%,black))] [box-shadow:inset_0_1px_0_rgb(255_255_255/.3),inset_0_-1px_0_rgb(0_0_0/.12),0_1px_2px_rgb(0_0_0/.25),0_8px_20px_-8px_color-mix(in_oklab,var(--brand)_75%,transparent)] hover:[box-shadow:inset_0_1px_0_rgb(255_255_255/.34),inset_0_-1px_0_rgb(0_0_0/.12),0_1px_2px_rgb(0_0_0/.25),0_10px_26px_-6px_color-mix(in_oklab,var(--brand)_85%,transparent)]",
+  secondary: "bg-bg-3 text-fg-strong hover:bg-bg-active border border-[var(--separator)] [box-shadow:inset_0_1px_0_var(--glass-highlight)]",
   glass: "glass-subtle text-fg-strong hover:bg-bg-hover",
   ghost: "text-fg hover:bg-bg-hover",
   danger: "bg-danger text-white hover:brightness-110 [box-shadow:inset_0_1px_0_rgb(255_255_255/.2),0_6px_16px_-6px_color-mix(in_oklab,var(--danger)_70%,transparent)]",
@@ -117,9 +123,9 @@ const BTN_SIZE: Record<BtnSize, string> = { sm: "h-7 px-2.5 text-[12.5px] rounde
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { kind?: BtnKind; size?: BtnSize; loading?: boolean; icon?: ReactNode; sound?: boolean };
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ children, kind = "primary", size = "md", loading, icon, className = "", disabled, onClick, sound = true, ...p }, ref) => (
-  <button ref={ref} {...p} disabled={disabled || loading}
+  <button ref={ref} {...p} disabled={disabled || loading} data-size={size}
     onClick={(e) => { if (sound) playUi("tap"); onClick?.(e); }}
-    className={cx("press inline-flex items-center justify-center font-medium whitespace-nowrap select-none disabled:opacity-50 disabled:cursor-not-allowed", BTN_KIND[kind], BTN_SIZE[size], className)}>
+    className={cx("nx-btn press inline-flex items-center justify-center font-medium whitespace-nowrap select-none disabled:opacity-50 disabled:cursor-not-allowed", BTN_KIND[kind], BTN_SIZE[size], className)}>
     {loading ? <Loader2 size={size === "sm" ? 13 : 15} className="animate-spin" /> : icon}
     {children}
   </button>
@@ -132,7 +138,7 @@ export const IconButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTM
     const dim = size === "sm" ? "w-7 h-7 rounded-lg" : size === "lg" ? "w-11 h-11 rounded-xl" : "w-9 h-9 rounded-[10px]";
     return (
       <button ref={ref} aria-label={label} title={label} {...p}
-        className={cx("press inline-flex items-center justify-center shrink-0 transition-colors disabled:opacity-40", dim,
+        className={cx("press touch-keep relative inline-flex items-center justify-center shrink-0 transition-colors disabled:opacity-40 [@media(pointer:coarse)]:before:content-[''] [@media(pointer:coarse)]:before:absolute [@media(pointer:coarse)]:before:-inset-[7px]", dim,
           active ? "bg-bg-active text-fg-strong" : tone === "danger" ? "text-danger hover:bg-danger/12" : "text-fg-muted hover:text-fg-strong hover:bg-bg-hover", className)}>
         {children}
       </button>
@@ -210,7 +216,7 @@ export function Segmented<T extends string>({ value, onChange, options, size = "
     <div className="inline-flex p-0.5 rounded-[10px] bg-bg-3 border border-[var(--separator)]" role="tablist">
       {options.map((o) => (
         <button key={o.value} role="tab" aria-selected={value === o.value} onClick={() => { playUi("tap"); onChange(o.value); }}
-          className={cx("relative px-3 font-medium transition-colors", size === "sm" ? "h-6 text-[12px]" : "h-7 text-[13px]", value === o.value ? "text-fg-strong" : "text-fg-muted hover:text-fg")}>
+          className={cx("relative px-3 font-medium whitespace-nowrap transition-colors", size === "sm" ? "h-6 text-[12px]" : "h-7 text-[13px]", value === o.value ? "text-fg-strong" : "text-fg-muted hover:text-fg")}>
           {value === o.value && <motion.span layoutId={`seg-${id}`} className="absolute inset-0 rounded-lg bg-bg-2 shadow-1" style={{ background: "var(--glass-strong)" }} transition={springSnappy} />}
           <span className="relative">{o.label}</span>
         </button>
@@ -245,10 +251,18 @@ export const Kbd = ({ children }: { children: ReactNode }) => <kbd className="kb
 export const Skeleton = ({ className = "", style }: { className?: string; style?: React.CSSProperties }) => <div className={cx("skeleton", className)} style={style} />;
 export const Spinner = ({ size = 16 }: { size?: number }) => <Loader2 size={size} className="animate-spin text-fg-muted" />;
 
-export function Card({ children, className = "", title, action, padded = true }: { children: ReactNode; className?: string; title?: ReactNode; action?: ReactNode; padded?: boolean }) {
+export type CardVariant = "surface" | "glass" | "outline" | "brand";
+const CARD_CLS: Record<CardVariant, string> = { surface: "surface", glass: "surface-glass", outline: "surface-outline", brand: "surface-brand" };
+/** Karte. `variant`: surface (Standard) | glass (Milchglas, für Flächen direkt auf dem Mesh) | outline | brand (Akzent-Tönung).
+ *  `interactive` (oder `onClick`): hebt sich beim Hover, Lichtfleck folgt der Maus, Tastatur-fokussierbar. */
+export function Card({ children, className = "", title, action, padded = true, variant = "surface", interactive, onClick }: {
+  children: ReactNode; className?: string; title?: ReactNode; action?: ReactNode; padded?: boolean; variant?: CardVariant; interactive?: boolean; onClick?: () => void;
+}) {
+  const act = interactive ?? !!onClick;
   return (
-    <div className={cx("surface", padded && "p-4", className)}>
-      {(title || action) && <div className={cx("flex items-center justify-between mb-3", !padded && "px-4 pt-4")}><div className="font-semibold text-fg-strong text-[14px]">{title}</div>{action}</div>}
+    <div className={cx(CARD_CLS[variant], padded && "p-4", act && "card-interactive spotlight", className)} onClick={onClick}
+      {...(act && onClick ? { role: "button", tabIndex: 0, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } } } : {})}>
+      {(title || action) && <div className={cx("flex items-center justify-between gap-3 mb-3", !padded && "px-4 pt-4")}><div className="font-semibold text-fg-strong text-[14px] tracking-tight min-w-0 truncate">{title}</div>{action}</div>}
       {children}
     </div>
   );
@@ -308,7 +322,7 @@ export function Toaster() {
   const list = useSyncExternalStore((cb) => { toastListeners.add(cb); return () => toastListeners.delete(cb); }, () => toasts, () => toasts);
   const icon = (k: ToastKind) => k === "success" ? <Check size={15} className="text-ok" /> : k === "error" ? <AlertTriangle size={15} className="text-danger" /> : k === "warn" ? <AlertTriangle size={15} className="text-warn" /> : <Info size={15} className="text-info" />;
   return createPortal(
-    <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 pointer-events-none" aria-live="polite">
+    <div className="toast-host fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 pointer-events-none" aria-live="polite">
       <AnimatePresence initial={false}>
         {list.map((t) => (
           <motion.div key={t.id} layout className="glass-strong pointer-events-auto rounded-2xl pl-3 pr-4 py-2.5 flex items-center gap-2.5 text-[13.5px] text-fg-strong max-w-[min(92vw,480px)]"
@@ -341,6 +355,149 @@ export function ConfirmHost() {
       {st.text && <p className="text-fg-muted text-[14px]">{st.text}</p>}
     </Modal>
   );
+}
+
+// ------------------------------------------------------------------ Seitenbausteine (Module, Dashboards, Einstellungen)
+type IconLike = ReactNode | LucideIcon;
+const isComp = (i: unknown): i is LucideIcon => typeof i === "function" || (typeof i === "object" && i !== null && "render" in (i as object));
+const renderIcon = (i: IconLike, size: number) => { if (isComp(i)) { const I = i; return <I size={size} strokeWidth={2.1} />; } return i as ReactNode; };
+
+/** Farbige Symbol-Kachel (wie in den Einstellungen). `icon` darf ein Lucide-Icon (Komponente) oder ein Element sein. */
+export function IconTile({ icon, color = "var(--brand)", size = 32, className = "" }: { icon: IconLike; color?: string; size?: number; className?: string }) {
+  return (
+    <span className={cx("icon-tile", className)} aria-hidden
+      style={{ width: size, height: size, borderRadius: Math.round(size * 0.3), ["--tile" as any]: color, background: `linear-gradient(160deg, color-mix(in oklab, ${color} 78%, white), ${color} 55%, color-mix(in oklab, ${color} 82%, black))` }}>
+      {renderIcon(icon, Math.round(size * 0.55))}
+    </span>
+  );
+}
+
+/** Kopfzeile einer Seite/eines Moduls: Symbol-Kachel + Titel (+ Untertitel) links, Aktionen rechts, optional Tabs darunter.
+ *  Sticky mit Milchglas; auf dem Handy rückt sie links für den Burger-Button ein. Ersetzt das handgebaute `h-14 px-5 flex …`. */
+export function PageHeader({ title, subtitle, icon, color, actions, tabs, className = "" }: { title: ReactNode; subtitle?: ReactNode; icon?: IconLike; color?: string; actions?: ReactNode; tabs?: ReactNode; className?: string }) {
+  return (
+    <header className={cx("page-header", className)}>
+      <div className="page-header-row max-md:flex-wrap max-md:gap-y-0">
+        {icon && <IconTile icon={icon} color={color} size={30} />}
+        <div className="min-w-0 flex-1 max-md:min-w-[96px]">
+          <h1 className="text-[16px] leading-tight font-semibold text-fg-strong tracking-tight truncate" style={{ fontFamily: "var(--font-display)" }}>{title}</h1>
+          {subtitle && <div className="text-[12.5px] text-fg-muted truncate leading-tight mt-0.5 max-md:hidden">{subtitle}</div>}
+        </div>
+        {actions && <div className="flex items-center gap-2 shrink min-w-0 max-md:order-last max-md:basis-[calc(100%+2.5rem)] max-md:-ml-10 max-md:pb-2.5 max-md:overflow-x-auto max-md:[scrollbar-width:none] max-md:[&>*]:shrink-0">{actions}</div>}
+      </div>
+      {tabs && <div className="page-header-tabs">{tabs}</div>}
+    </header>
+  );
+}
+
+/** Scrollbarer Seiteninhalt unter dem PageHeader: responsives Padding, optionale Maximalbreite, nie horizontal scrollend. */
+export function PageBody({ children, max = 1180, className = "" }: { children: ReactNode; max?: number | false; className?: string }) {
+  return (
+    <div className="page-body">
+      <div className={cx("mx-auto w-full min-w-0 flex flex-col gap-6", className)} style={max ? { maxWidth: max } : undefined}>{children}</div>
+    </div>
+  );
+}
+
+/** Abschnitt mit Titel (Sentence case), optionaler Beschreibung/Aktion. `card` (Standard) setzt den Inhalt auf eine Karte,
+ *  Kinder werden dann durch feine Linien getrennt; `plain` lässt den Inhalt frei. */
+export function Section({ title, description, action, children, variant = "card", className = "" }: { title?: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; variant?: "card" | "plain" | "glass"; className?: string }) {
+  return (
+    <section className={cx("min-w-0", className)}>
+      {(title || action) && (
+        <div className="flex items-end justify-between gap-3 px-1 mb-2.5">
+          <div className="min-w-0">
+            {title && <h2 className="section-label text-[12.5px] truncate">{title}</h2>}
+            {description && <p className="text-[12px] text-fg-subtle mt-0.5 leading-snug">{description}</p>}
+          </div>
+          {action}
+        </div>
+      )}
+      {variant === "plain" ? children : <div className={cx(variant === "glass" ? "surface-glass" : "surface", "overflow-hidden [&>*+*]:border-t [&>*+*]:border-[var(--separator)]")}>{children}</div>}
+    </section>
+  );
+}
+
+/** Kennzahl-Kachel: Beschriftung, große Zahl (tabular-nums), optional Veränderung in %, Hinweis, Mini-Verlauf. Mit `onClick` anklickbar. */
+export function Stat({ label, value, hint, delta, deltaGoodWhen = "up", icon, color, spark, onClick, loading, className = "" }: {
+  label: ReactNode; value: ReactNode; hint?: ReactNode; /** Veränderung in Prozent (z. B. 12.5 oder -4) */ delta?: number | null; deltaGoodWhen?: "up" | "down";
+  icon?: IconLike; color?: string; /** Werte für einen kleinen Verlauf */ spark?: number[]; onClick?: () => void; loading?: boolean; className?: string;
+}) {
+  const good = delta == null || delta === 0 ? null : (delta > 0) === (deltaGoodWhen === "up");
+  const tone = good == null ? "var(--fg-muted)" : good ? "var(--ok)" : "var(--danger)";
+  const D = delta == null ? null : delta === 0 ? Minus : delta > 0 ? ArrowUpRight : ArrowDownRight;
+  const pts = spark && spark.length > 1 ? (() => {
+    const mx = Math.max(...spark), mn = Math.min(...spark), rg = mx - mn || 1;
+    return spark.map((v, i) => `${(i / (spark.length - 1)) * 100},${28 - ((v - mn) / rg) * 24 - 2}`).join(" ");
+  })() : null;
+  return (
+    <div className={cx("surface spotlight relative p-4 min-w-0 overflow-hidden", onClick && "card-interactive", className)} onClick={onClick}
+      {...(onClick ? { role: "button", tabIndex: 0, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } } } : {})}>
+      <div className="flex items-center gap-2 text-[12.5px] font-medium text-fg-muted min-w-0">
+        {icon && <IconTile icon={icon} color={color ?? "var(--brand)"} size={22} />}
+        <span className="truncate">{label}</span>
+      </div>
+      <div className="mt-2.5 flex items-end justify-between gap-2">
+        {loading ? <Skeleton className="h-8 w-24" /> : (
+          <div className="text-[26px] max-md:text-[23px] leading-none font-semibold text-fg-strong tabular-nums tracking-tight truncate" style={{ fontFamily: "var(--font-display)" }}>{value}</div>
+        )}
+        {pts && !loading && (
+          <svg viewBox="0 0 100 28" preserveAspectRatio="none" className="w-16 h-7 shrink-0 overflow-visible max-[520px]:hidden" aria-hidden>
+            <polyline points={pts} fill="none" stroke={color ?? "var(--brand)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+        )}
+      </div>
+      {(D || hint) && (
+        <div className="mt-2 flex items-center gap-1.5 text-[12px] text-fg-subtle min-w-0">
+          {D && delta != null && <span className="inline-flex items-center gap-0.5 font-semibold tabular-nums shrink-0" style={{ color: tone }}><D size={13} strokeWidth={2.4} />{Math.abs(delta).toLocaleString("de-DE", { maximumFractionDigits: 1 })} %</span>}
+          {hint && <span className="truncate">{hint}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Responsives Raster für Stat-Kacheln (auf dem Handy 2 Spalten, nie abgeschnitten). */
+export function StatGrid({ children, min = 160, className = "" }: { children: ReactNode; min?: number; className?: string }) {
+  return <div className={cx("grid gap-3 md:gap-4", className)} style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))` }}>{children}</div>;
+}
+
+/** Horizontale Reihe (Schnellzugriff, Chips, Kacheln): scrollt auf schmalen Bildschirmen mit weichen Rändern, statt abgeschnitten zu werden.
+ *  `wrap` bricht stattdessen um. */
+export function ScrollRow({ children, wrap, className = "" }: { children: ReactNode; wrap?: boolean; className?: string }) {
+  return <div className={cx(wrap ? "wrap-row" : "scroll-row", className)}>{children}</div>;
+}
+
+/** Chip/Filter-Pille. */
+export function Chip({ children, active, onClick, icon, count, className = "" }: { children: ReactNode; active?: boolean; onClick?: () => void; icon?: ReactNode; count?: number; className?: string }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={active}
+      className={cx("press touch-keep inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[13px] font-medium whitespace-nowrap border transition-colors max-md:h-9",
+        active ? "text-fg-strong border-[color-mix(in_oklab,var(--brand)_45%,transparent)] bg-[color-mix(in_oklab,var(--brand)_16%,transparent)] [box-shadow:0_0_0_3px_color-mix(in_oklab,var(--brand)_10%,transparent)]" : "text-fg-muted border-[var(--separator)] bg-bg-2 hover:text-fg hover:bg-bg-3", className)}>
+      {icon}{children}{count != null && <span className="text-[11px] tabular-nums text-fg-subtle">{count}</span>}
+    </button>
+  );
+}
+
+/** Listenzeile (min. 52 px): Symbol, Titel, Untertitel, rechts frei; mit `onClick` ein Button mit Hover-Licht und Chevron. */
+export function ListRow({ icon, color, title, subtitle, right, onClick, active, chevron, className = "" }: {
+  icon?: IconLike; color?: string; title: ReactNode; subtitle?: ReactNode; right?: ReactNode; onClick?: () => void; active?: boolean; chevron?: boolean; className?: string;
+}) {
+  const body = (
+    <>
+      {icon && (isComp(icon) ? <IconTile icon={icon} color={color} size={32} /> : <span className="shrink-0">{icon as ReactNode}</span>)}
+      <div className="min-w-0 flex-1 text-left">
+        <div className="text-[14px] font-medium text-fg-strong truncate">{title}</div>
+        {subtitle && <div className="text-[12.5px] text-fg-muted truncate mt-px">{subtitle}</div>}
+      </div>
+      {right && <div className="shrink-0 flex items-center gap-2 text-[13px] text-fg-muted">{right}</div>}
+      {(chevron ?? !!onClick) && <ChevronRight size={16} className="shrink-0 text-fg-subtle" />}
+    </>
+  );
+  const cls = cx("row-interactive w-full min-h-[52px] px-3.5 py-2 flex items-center gap-3 min-w-0", className);
+  return onClick
+    ? <button type="button" onClick={onClick} data-active={active || undefined} className={cls}>{body}</button>
+    : <div data-active={active || undefined} className={cls}>{body}</div>;
 }
 
 export const EMOJI_QUICK = ["👍", "❤️", "😂", "😮", "😢", "🔥", "🎉", "✅", "👀", "🙏", "💯", "🚀", "😎", "🤔", "👏", "😍", "🥳", "💀", "⭐", "❌"];
