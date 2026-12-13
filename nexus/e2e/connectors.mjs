@@ -53,7 +53,32 @@ try {
   await hub(a, "Konnektoren");
   await a.getByText("Verbinde Nexus mit deinen Tools").waitFor({ timeout: 10000 });
   const total = await a.getByTestId(/^provider-/).count();
-  check(total >= 26, `Katalog zeigt ${total} Dienste`);
+  check(total >= 150, `Katalog zeigt ${total} Dienste`);
+  const ids = await a.evaluate(() => [...document.querySelectorAll('[data-testid^="provider-"]')].map((e) => e.getAttribute("data-testid")));
+  check(new Set(ids).size === ids.length, "Jeder Dienst erscheint genau einmal");
+  // Beliebt + Verbindungsart
+  await a.getByRole("tab", { name: "Beliebt" }).click();
+  await a.waitForFunction(() => !document.querySelector('[data-testid="provider-hetzner"]'), null, { timeout: 5000 }).catch(() => {});
+  const popular = await a.getByTestId(/^provider-/).count();
+  check(popular >= 15 && popular < 60 && await a.getByTestId("provider-stripe").isVisible(), `„Beliebt“ zeigt ${popular} Dienste`);
+  await a.getByRole("tab", { name: "Alle" }).click();
+  await a.getByRole("group", { name: "Verbindungsart" }).getByRole("button", { name: /^API-Schlüssel/ }).click();
+  await a.waitForFunction(() => !document.querySelector('[data-testid="provider-github"]'), null, { timeout: 5000 }).catch(() => {});
+  check(await a.getByTestId("provider-lexoffice").isVisible() && !(await a.getByTestId("provider-github").isVisible().catch(() => false)), "Filter „API-Schlüssel“ greift");
+  await a.getByRole("group", { name: "Verbindungsart" }).getByRole("button", { name: "Alle Arten" }).click();
+  // Suche über Kategorie/Schlüsselwörter
+  await a.getByPlaceholder("Dienst suchen …").fill("versand");
+  await a.waitForFunction(() => document.querySelectorAll('[data-testid^="provider-"]').length < 30, null, { timeout: 5000 }).catch(() => {});
+  check(await a.getByTestId("provider-dhl").isVisible() && await a.getByTestId("provider-sendcloud").isVisible(), "Suche „versand“ findet DHL und Sendcloud");
+  await a.screenshot({ path: `${SHOTS}/c0-suche.png` });
+  // Detail mit Ereignis-Vorschau
+  await a.getByPlaceholder("Dienst suchen …").fill("paypal");
+  await a.getByTestId("provider-paypal").click();
+  await a.getByTestId("event-preview").waitFor();
+  check(await a.getByText("Geheimer Schlüssel in der Webhook-URL").first().isVisible(), "Detail zeigt Prüfverfahren und Beispiel-Nachricht");
+  await a.screenshot({ path: `${SHOTS}/c0-detail.png` });
+  await a.keyboard.press("Escape");
+  await a.getByPlaceholder("Dienst suchen …").fill("");
   await a.getByRole("tab", { name: "Zahlungen" }).click();
   await a.waitForFunction(() => !document.querySelector('[data-testid="provider-shopify"]'), null, { timeout: 5000 }).catch(() => {});
   check(await a.getByTestId("provider-stripe").isVisible() && !(await a.getByTestId("provider-shopify").isVisible().catch(() => false)), "Kategorie „Zahlungen“ filtert");
@@ -102,6 +127,8 @@ try {
   await hub(a, "Social-Planer");
   await a.getByRole("button", { name: "Beitrag erstellen" }).click();
   await a.getByPlaceholder(/Arbeitstitel/).fill("Sommer-Teaser " + rnd);
+  await a.waitForTimeout(300);
+  if ((await a.getByPlaceholder(/Arbeitstitel/).inputValue()) !== "Sommer-Teaser " + rnd) await a.getByPlaceholder(/Arbeitstitel/).fill("Sommer-Teaser " + rnd);
   await a.getByLabel("Beitragstext").fill("Bald ist es so weit ☀️ Unser Sommer-Drop kommt! #sommer #launch");
   await a.getByRole("group", { name: "Plattformen" }).getByText("X", { exact: true }).click();
   const when = new Date(); when.setDate(when.getDate() + 1); when.setHours(10, 30, 0, 0);

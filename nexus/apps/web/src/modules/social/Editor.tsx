@@ -338,7 +338,7 @@ function PublishBox({ post, draft, conns, onDone }: { post: Post; draft: Draft; 
     setOpened({ ...opened, [pl]: true });
     toast(`Text kopiert – ${PLATFORM[pl].label} geöffnet`, { kind: "success" });
   };
-  const connectedFor = (pl: PlatformId) => conns.some((c) => (pl === "instagram" || pl === "facebook" ? c.provider === "meta" : c.provider === pl) && c.status === "active");
+  const connectedFor = (pl: PlatformId) => conns.some((c) => (c.provider === pl || ((pl === "instagram" || pl === "facebook") && c.provider === "meta")) && c.status === "active");
   const notApproved = !["freigegeben", "geplant", "veroeffentlicht"].includes(post.status);
   return (
     <div className="surface p-4" data-testid="publish-box">

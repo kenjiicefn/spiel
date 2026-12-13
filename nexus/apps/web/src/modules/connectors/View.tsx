@@ -1,14 +1,20 @@
-// Modul „Konnektoren“: Katalog aller Dienste mit Suche, Kategorien, ehrlichem Status und Detail-Schublade.
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Plug, Search, X, ShieldCheck, Webhook, Link2 } from "lucide-react";
+// Modul „Konnektoren“: Katalog aller Dienste mit Suche, Kategorien, Filtern, ehrlichem Status und Detail-Schublade.
+import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { Plug, Search, X, ShieldCheck, Webhook, Link2, Star, LayoutGrid, CircleCheck } from "lucide-react";
 import { useStore } from "../../store";
 import { Badge, EmptyState, Skeleton, Kbd, toast } from "../../components/ui";
-import { motion, AnimatePresence, spring } from "../../design/motion";
+import { motion, AnimatePresence } from "../../design/motion";
 import { playUi } from "../../design/sounds";
-import { useCatalog, ProviderTile, statusOf, cx, type Provider } from "./shared";
+import { useCatalog, ProviderTile, statusOf, cx, searchScore, searchTerms, authKindOf, AUTH_KINDS, CATEGORY_ICONS, type Provider, type Status, type AuthKind } from "./shared";
 import ProviderSheet from "./ProviderSheet";
 
 const COLOR = "#64d2ff";
+type Kind = "all" | AuthKind;
+const KINDS: { id: Kind; label: string }[] = [
+  { id: "all", label: "Alle Arten" }, { id: "oauth", label: "OAuth" }, { id: "key", label: "API-Schlüssel" }, { id: "hook", label: "Webhooks" },
+];
+/** „Webhooks“ = Dienst kann Ereignisse an Nexus schicken (unabhängig von der Anmeldung). */
+const matchesKind = (p: Provider, k: Kind) => k === "all" || (k === "hook" ? !!p.webhook : authKindOf(p) === k);
 
 export default function ConnectorsView({ guild }: { guild: any }) {
   const gid = guild.id;
@@ -16,8 +22,11 @@ export default function ConnectorsView({ guild }: { guild: any }) {
   const { data, error, load } = useCatalog(gid);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("Alle");
+  const [kind, setKind] = useState<Kind>("all");
   const [open, setOpen] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
 
   // Ergebnis aus dem OAuth-Fenster
   useEffect(() => {
@@ -40,21 +49,56 @@ export default function ConnectorsView({ guild }: { guild: any }) {
     return () => window.removeEventListener("keydown", h);
   }, [open]);
 
-  const statuses = useMemo(() => new Map((data?.providers ?? []).map((p) => [p.id, statusOf(p, data!, me?.id)])), [data, me?.id]);
-  const list = useMemo(() => {
-    if (!data) return [];
-    const s = q.trim().toLowerCase();
-    return data.providers.filter((p) => {
-      if (cat === "Verbunden" && !statuses.get(p.id)?.connected) return false;
-      if (cat !== "Alle" && cat !== "Verbunden" && p.category !== cat) return false;
-      if (!s) return true;
-      return [p.name, p.description, p.category, ...p.keywords, ...p.capabilities].join(" ").toLowerCase().includes(s);
-    });
-  }, [data, q, cat, statuses]);
+  const providers = data?.providers ?? [];
+  const statuses = useMemo(() => new Map(providers.map((p) => [p.id, statusOf(p, data!, me?.id)])), [data, me?.id]);
+  const terms = useMemo(() => searchTerms(q), [q]);
+
+  // Treffer der Suche (vor Kategorie/Art) – Grundlage für die Zähler in der Seitenleiste
+  const searched = useMemo(() => {
+    const scored = providers.map((p) => [p, searchScore(p, terms)] as const).filter(([, s]) => s > 0);
+    if (terms.length) scored.sort((a, b) => b[1] - a[1]);
+    return scored.map(([p]) => p);
+  }, [providers, terms]);
+  const byKind = useMemo(() => searched.filter((p) => matchesKind(p, kind)), [searched, kind]);
+  const inCat = (p: Provider, c: string) => c === "Alle" || (c === "Beliebt" ? !!p.popular : c === "Verbunden" ? !!statuses.get(p.id)?.connected : p.category === c);
+  const list = useMemo(() => byKind.filter((p) => inCat(p, cat)), [byKind, cat, statuses]); // eslint-disable-line react-hooks/exhaustive-deps
+  const counts = useMemo(() => {
+    const m = new Map<string, number>([["Alle", byKind.length], ["Beliebt", 0], ["Verbunden", 0]]);
+    for (const p of byKind) {
+      m.set(p.category, (m.get(p.category) ?? 0) + 1);
+      if (p.popular) m.set("Beliebt", m.get("Beliebt")! + 1);
+      if (statuses.get(p.id)?.connected) m.set("Verbunden", m.get("Verbunden")! + 1);
+    }
+    return m;
+  }, [byKind, statuses]);
+  const kindCounts = useMemo(() => {
+    const base = searched.filter((p) => inCat(p, cat));
+    return Object.fromEntries(KINDS.map((k) => [k.id, base.filter((p) => matchesKind(p, k.id)).length])) as Record<Kind, number>;
+  }, [searched, cat, statuses]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Ohne Suche/Filter in „Alle“: nach Kategorien gruppiert
+  const grouped = cat === "Alle" && !terms.length && kind === "all";
+  const groups = useMemo(() => grouped ? (data?.categories ?? []).map((c) => ({ c, items: list.filter((p) => p.category === c) })).filter((g) => g.items.length) : [], [grouped, list, data?.categories]);
+
   const connectedCount = [...statuses.values()].filter((s) => s.connected).length;
   const hookCount = data?.hooks.filter((h) => h.enabled).length ?? 0;
-  const chips = ["Alle", "Verbunden", ...(data?.categories ?? [])];
-  const provider = data?.providers.find((p) => p.id === open);
+  const provider = providers.find((p) => p.id === open);
+  const openP = (id: string) => { playUi("open"); setOpen(id); };
+
+  const pick = (c: string) => {
+    playUi("tap"); setCat(c);
+    const sc = scrollRef.current, nav = navRef.current;
+    if (sc && nav) { const top = nav.offsetTop - 16; if (sc.scrollTop > top) sc.scrollTo({ top, behavior: "smooth" }); }
+  };
+  // In der schmalen Ansicht (waagerechte Leiste) den aktiven Eintrag sichtbar halten
+  useEffect(() => { navRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" }); }, [cat]);
+  const reset = () => { setQ(""); setCat("Alle"); setKind("all"); };
+
+  const nav: { id: string; label: string; icon: React.ComponentType<{ size?: number; className?: string }> }[] = [
+    { id: "Alle", label: "Alle", icon: LayoutGrid },
+    { id: "Beliebt", label: "Beliebt", icon: Star },
+    { id: "Verbunden", label: "Verbunden", icon: CircleCheck },
+  ];
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
@@ -62,72 +106,137 @@ export default function ConnectorsView({ guild }: { guild: any }) {
         <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-white shrink-0" style={{ background: `linear-gradient(135deg, ${COLOR}, color-mix(in oklab, ${COLOR} 60%, #000))` }}><Plug size={17} /></div>
         <h1 className="text-[17px] font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Konnektoren</h1>
         <div className="flex-1" />
-        <div className="relative w-[260px] max-w-[40vw]">
+        <div className="relative w-[320px] max-w-[42vw]">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
           <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Dienst suchen …" aria-label="Dienst suchen"
-            onKeyDown={(e) => { if (e.key === "Escape") { setQ(""); (e.target as HTMLInputElement).blur(); } }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") { setQ(""); (e.target as HTMLInputElement).blur(); }
+              if (e.key === "Enter" && list[0]) openP(list[0].id);
+            }}
             className="field h-8 pl-9 pr-8 text-[13px]" />
           {q ? <button className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg" onClick={() => setQ("")} aria-label="Suche leeren"><X size={14} /></button>
             : <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"><Kbd>/</Kbd></span>}
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto">
-        <div className="max-w-[1180px] mx-auto px-6 pb-10">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto" style={{ scrollbarGutter: "stable" }}>
+        <div className="max-w-[1280px] mx-auto px-6 pb-12 @container">
           {/* Hero */}
-          <div className="relative mt-6 rounded-[22px] overflow-hidden surface px-7 py-7">
+          <div className="relative mt-6 rounded-[22px] overflow-hidden surface px-7 py-6">
             <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(600px 220px at 12% 0%, color-mix(in oklab, ${COLOR} 22%, transparent), transparent), radial-gradient(500px 240px at 95% 120%, color-mix(in oklab, var(--brand) 22%, transparent), transparent)` }} />
             <div className="relative flex flex-wrap items-end gap-6 justify-between">
               <div className="max-w-xl">
                 <div className="text-[13px] font-medium text-fg-muted mb-1.5">Integrationen</div>
                 <h2 className="text-[26px] leading-tight font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Verbinde Nexus mit deinen Tools</h2>
-                <p className="text-[14px] text-fg-muted mt-2">Zahlungen, Bestellungen und Ereignisse landen direkt im Team-Chat. Mit eigenen Entwickler-Zugängen funktionieren alle Verbindungen live – Secrets werden verschlüsselt gespeichert.</p>
+                <p className="text-[14px] text-fg-muted mt-2">Zahlungen, Bestellungen, Leads und Ereignisse landen direkt im Team-Chat. Mit eigenen Entwickler-Zugängen funktionieren alle Verbindungen live – Secrets werden verschlüsselt gespeichert.</p>
               </div>
               <div className="flex gap-3">
                 <Stat icon={<Link2 size={15} />} value={connectedCount} label="aktiv" />
                 <Stat icon={<Webhook size={15} />} value={hookCount} label="Webhooks" />
-                <Stat icon={<ShieldCheck size={15} />} value={data?.providers.length ?? 0} label="Dienste" />
+                <Stat icon={<ShieldCheck size={15} />} value={providers.length} label="Dienste" />
               </div>
             </div>
           </div>
 
-          {/* Kategorien */}
-          <div className="flex gap-1.5 flex-wrap mt-5 mb-4" role="tablist" aria-label="Kategorien">
-            {chips.map((c) => (
-              <button key={c} role="tab" aria-selected={cat === c} onClick={() => { playUi("tap"); setCat(c); }}
-                className={cx("press h-8 px-3 rounded-full text-[13px] font-medium transition-colors border",
-                  cat === c ? "bg-brand text-brand-fg border-transparent shadow-1" : "border-[var(--separator)] text-fg-muted hover:text-fg-strong hover:bg-bg-hover")}>
-                {c}{c === "Verbunden" && connectedCount > 0 && <span className="ml-1.5 tabular-nums opacity-80">{connectedCount}</span>}
-              </button>
-            ))}
-          </div>
+          <div ref={navRef} className="mt-5 grid gap-5 @min-[860px]:grid-cols-[238px_minmax(0,1fr)] items-start">
+            {/* Seitenleiste: Kategorien (bei schmaler Ansicht als waagerechte Leiste) */}
+            <nav className="@min-[860px]:sticky @min-[860px]:top-4 @min-[860px]:max-h-[calc(100dvh-104px)] @min-[860px]:overflow-y-auto min-w-0 -mr-1 pr-1 [scrollbar-width:thin]" aria-label="Kategorien">
+              <div role="tablist" aria-label="Kategorien" aria-orientation="vertical"
+                className="flex gap-1 overflow-x-auto pb-1 -mx-1 px-1 @min-[860px]:flex-col @min-[860px]:overflow-visible @min-[860px]:pb-0 [scrollbar-width:none]">
+                {nav.map((n) => <NavItem key={n.id} active={cat === n.id} label={n.label} Icon={n.icon} count={counts.get(n.id) ?? 0} onClick={() => pick(n.id)} />)}
+                <div className="hidden @min-[860px]:block section-label px-2.5 pt-3 pb-1">Kategorien</div>
+                {(data?.categories ?? []).map((c) => (
+                  <NavItem key={c} active={cat === c} label={c} Icon={CATEGORY_ICONS[c] ?? LayoutGrid} count={counts.get(c) ?? 0} dim={!counts.get(c)} onClick={() => pick(c)} />
+                ))}
+              </div>
+            </nav>
 
-          {error && <div className="surface p-4 text-danger text-[13.5px]">{error}</div>}
-          {!data && !error && (
-            <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">
-              {Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-[132px] rounded-[14px]" />)}
+            <div className="min-w-0">
+              {/* Werkzeugleiste: Trefferzahl + Verbindungsart */}
+              <div className="flex flex-wrap items-center gap-3 mb-4 min-h-8">
+                <div className="text-[13px] text-fg-muted mr-auto" aria-live="polite">
+                  {data && <>
+                    <span className="text-fg-strong font-semibold tabular-nums">{list.length}</span> {list.length === 1 ? "Dienst" : "Dienste"}
+                    {cat !== "Alle" && <> in <span className="text-fg">{cat}</span></>}
+                    {terms.length > 0 && <> für „<span className="text-fg">{q.trim()}</span>“</>}
+                  </>}
+                </div>
+                <div className="inline-flex items-center gap-0.5 p-0.5 rounded-[10px] bg-bg-3 border border-[var(--separator)]" role="group" aria-label="Verbindungsart">
+                  {KINDS.map((k) => (
+                    <button key={k.id} aria-pressed={kind === k.id} onClick={() => { playUi("tap"); setKind(k.id); }}
+                      className={cx("press h-7 px-2.5 rounded-[8px] text-[12.5px] font-medium transition-colors inline-flex items-center gap-1.5",
+                        kind === k.id ? "bg-bg-2 text-fg-strong shadow-1" : "text-fg-muted hover:text-fg-strong")}>
+                      {k.label}{k.id !== "all" && <span className="tabular-nums text-fg-subtle text-[11.5px]">{kindCounts[k.id]}</span>}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {error && <div className="surface p-4 text-danger text-[13.5px]">{error}</div>}
+              {!data && !error && (
+                <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+                  {Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-[138px] rounded-[14px]" />)}
+                </div>
+              )}
+              {data && !list.length && (
+                <EmptyState icon={<Search size={24} />} title={cat === "Verbunden" && !terms.length ? "Noch nichts verbunden" : "Kein Dienst gefunden"}
+                  text={cat === "Verbunden" && !terms.length ? "Wähle einen Dienst aus dem Katalog und folge den Einrichtungsschritten."
+                    : terms.length ? `Für „${q.trim()}“ gibt es keine Vorlage${cat !== "Alle" || kind !== "all" ? " mit diesen Filtern" : ""}. Mit „Generischer Webhook“, „Eigener OAuth2-Dienst“ oder einem MCP-Server bindest du fast alles an.`
+                      : "Mit diesen Filtern gibt es keinen Dienst."}
+                  action={<button className="text-brand font-medium hover:underline" onClick={reset}>Alle Dienste zeigen</button>} />
+              )}
+              {data && list.length > 0 && (
+                <motion.div key={`${cat}|${kind}|${grouped}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}>
+                  {grouped ? groups.map((g) => (
+                    <section key={g.c} className="mb-7" aria-label={g.c}>
+                      <div className="flex items-center gap-2 mb-2.5 px-0.5">
+                        <CatIcon c={g.c} />
+                        <h3 className="text-[14px] font-semibold text-fg-strong tracking-tight">{g.c}</h3>
+                        <span className="text-[12px] text-fg-subtle tabular-nums">{g.items.length}</span>
+                        <div className="flex-1 h-px bg-[var(--separator)] ml-2" />
+                        <button className="text-[12px] text-fg-muted hover:text-brand font-medium" onClick={() => pick(g.c)}>Nur diese</button>
+                      </div>
+                      <Grid items={g.items} statuses={statuses} onOpen={openP} />
+                    </section>
+                  )) : <Grid items={list} statuses={statuses} onOpen={openP} />}
+                </motion.div>
+              )}
+              {data && !data.canManage && (
+                <p className="text-[12.5px] text-fg-subtle mt-6 text-center">Einrichten können nur Personen mit dem Recht „Konnektoren & Automationen verwalten“. Persönliche Verbindungen (z. B. Spotify) kann jede Person selbst herstellen.</p>
+              )}
             </div>
-          )}
-          {data && !list.length && (
-            <EmptyState icon={<Search size={24} />} title={cat === "Verbunden" ? "Noch nichts verbunden" : "Kein Dienst gefunden"}
-              text={cat === "Verbunden" ? "Wähle einen Dienst aus dem Katalog und folge den Einrichtungsschritten." : `Für „${q}“ gibt es keine Vorlage. Mit „Generischer Webhook“, „Eigener OAuth2-Dienst“ oder einem MCP-Server bindest du fast alles an.`}
-              action={<button className="text-brand font-medium hover:underline" onClick={() => { setQ(""); setCat("Alle"); }}>Alle Dienste zeigen</button>} />
-          )}
-          {data && list.length > 0 && (
-            <motion.div layout className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">
-              <AnimatePresence initial={false}>
-                {list.map((p, i) => <ProviderCard key={p.id} p={p} i={i} status={statuses.get(p.id)!} onOpen={() => { playUi("open"); setOpen(p.id); }} />)}
-              </AnimatePresence>
-            </motion.div>
-          )}
-          {data && !data.canManage && (
-            <p className="text-[12.5px] text-fg-subtle mt-6 text-center">Einrichten können nur Personen mit dem Recht „Konnektoren & Automationen verwalten“. Persönliche Verbindungen (z. B. Spotify) kann jede Person selbst herstellen.</p>
-          )}
+          </div>
         </div>
       </div>
       <AnimatePresence>
         {provider && data && <ProviderSheet key={provider.id} guild={guild} p={provider} data={data} reload={load} onClose={() => setOpen(null)} />}
       </AnimatePresence>
+    </div>
+  );
+}
+
+function CatIcon({ c }: { c: string }) {
+  const I = CATEGORY_ICONS[c] ?? LayoutGrid;
+  return <span className="w-6 h-6 rounded-[7px] flex items-center justify-center text-fg-muted bg-bg-3"><I size={14} /></span>;
+}
+
+function NavItem({ active, label, Icon, count, dim, onClick }: { active: boolean; label: string; Icon: React.ComponentType<{ size?: number; className?: string }>; count: number; dim?: boolean; onClick: () => void }) {
+  return (
+    <button role="tab" aria-selected={active} onClick={onClick}
+      className={cx("press shrink-0 h-8 @min-[860px]:h-[30px] pl-2.5 pr-2 rounded-[9px] text-[13px] font-medium transition-colors flex items-center gap-2 whitespace-nowrap text-left",
+        "border @min-[860px]:border-0 @min-[860px]:w-full",
+        active ? "bg-brand text-brand-fg border-transparent shadow-1" : cx("border-[var(--separator)] hover:bg-bg-hover hover:text-fg-strong", dim ? "text-fg-subtle" : "text-fg-muted"))}>
+      <Icon size={15} className="shrink-0 opacity-90" />
+      <span className="flex-1 truncate">{label}</span>
+      <span aria-hidden className={cx("tabular-nums text-[11.5px] min-w-5 text-right", active ? "opacity-85" : "text-fg-subtle")}>{count}</span>
+    </button>
+  );
+}
+
+function Grid({ items, statuses, onOpen }: { items: Provider[]; statuses: Map<string, Status>; onOpen: (id: string) => void }) {
+  return (
+    <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+      {items.map((p) => <ProviderCard key={p.id} p={p} status={statuses.get(p.id)!} onOpen={onOpen} />)}
     </div>
   );
 }
@@ -141,20 +250,31 @@ function Stat({ icon, value, label }: { icon: React.ReactNode; value: number; la
   );
 }
 
-function ProviderCard({ p, i, status, onOpen }: { p: Provider; i: number; status: ReturnType<typeof statusOf>; onOpen: () => void }) {
+/** Karte; „content-visibility“ lässt den Browser Karten außerhalb des Sichtbereichs überspringen (flüssig bei ~200 Diensten). */
+const ProviderCard = memo(function ProviderCard({ p, status, onOpen }: { p: Provider; status: Status; onOpen: (id: string) => void }) {
+  const k = AUTH_KINDS[authKindOf(p)];
+  const showStatus = status.tone !== "neutral";
   return (
-    <motion.button layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0, transition: { ...spring, delay: Math.min(i, 14) * 0.018 } }} exit={{ opacity: 0, scale: 0.97 }}
-      onClick={onOpen} data-testid={`provider-${p.id}`}
-      className="surface lift press text-left p-4 flex flex-col gap-3 min-h-[132px] focus-visible:outline-2 focus-visible:outline-brand">
+    <button onClick={() => onOpen(p.id)} data-testid={`provider-${p.id}`}
+      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 138px" }}
+      className="surface lift press text-left p-4 flex flex-col gap-2.5 min-h-[138px] focus-visible:outline-2 focus-visible:outline-brand">
       <div className="flex items-start gap-3">
-        <ProviderTile p={p} size={42} />
+        <ProviderTile p={p} size={42} badge />
         <div className="min-w-0 flex-1">
-          <div className="font-semibold text-fg-strong text-[14.5px] truncate">{p.name}</div>
-          <div className="text-[12px] text-fg-subtle">{p.category}{p.scope === "user" ? " · persönlich" : ""}</div>
+          <div className="flex items-center gap-1.5">
+            <span className="font-semibold text-fg-strong text-[14.5px] truncate">{p.name}</span>
+            {p.popular && <Star size={12} className="shrink-0 text-warn fill-current opacity-80" aria-label="Beliebt" />}
+          </div>
+          <div className="text-[12px] text-fg-subtle truncate">{p.category}{p.scope === "user" ? " · persönlich" : ""}</div>
         </div>
-        <Badge tone={status.tone}>{status.connected && <span className="w-1.5 h-1.5 rounded-full bg-current" />}{status.label}</Badge>
+        {showStatus && <Badge tone={status.tone}>{status.connected && <span className="w-1.5 h-1.5 rounded-full bg-current" />}{status.label}</Badge>}
       </div>
-      <p className="text-[13px] text-fg-muted line-clamp-2">{p.description}</p>
-    </motion.button>
+      <p className="text-[13px] text-fg-muted line-clamp-2 flex-1">{p.description}</p>
+      <div className="flex items-center gap-1.5 text-[11.5px] text-fg-subtle">
+        <span className="inline-flex items-center gap-1 h-5 px-1.5 rounded-md bg-bg-3"><k.icon size={11} />{k.short}</span>
+        {p.webhook && authKindOf(p) !== "hook" && <span className="inline-flex items-center gap-1 h-5 px-1.5 rounded-md bg-bg-3"><Webhook size={11} />{p.webhook.events.length ? `${p.webhook.events.length} Ereignisse` : "Webhook"}</span>}
+        {p.webhook && authKindOf(p) === "hook" && p.webhook.events.length > 0 && <span className="inline-flex items-center h-5 px-1.5 rounded-md bg-bg-3">{p.webhook.events.length} Ereignisse</span>}
+      </div>
+    </button>
   );
-}
+});

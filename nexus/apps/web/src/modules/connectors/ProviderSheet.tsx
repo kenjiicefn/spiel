@@ -2,14 +2,15 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Check, Copy, ExternalLink, Eye, EyeOff, FlaskConical, KeyRound, Link2, Plus, RefreshCw, RotateCw, ShieldAlert, Trash2, Unplug, ChevronRight,
-  CircleCheck, CircleX, CircleSlash, CircleAlert, Info,
+  CircleCheck, CircleX, CircleSlash, CircleAlert, Info, ShieldCheck, User, Building2, Webhook, MessageSquareText,
 } from "lucide-react";
+import { renderMarkdown } from "../../markdown";
 import { api, BASE } from "../../api";
 import { useStore } from "../../store";
 import { Sheet, Button, Input, Select, Switch, Badge, Spinner, toast, confirmDialog, IconButton } from "../../components/ui";
 import { motion, AnimatePresence, Collapse, spring } from "../../design/motion";
 import { playUi } from "../../design/sounds";
-import { ProviderTile, statusOf, copy, relTime, cx, type Provider, type Catalog, type Hook } from "./shared";
+import { ProviderTile, statusOf, copy, relTime, cx, authKindOf, AUTH_KINDS, type Provider, type Catalog, type Hook } from "./shared";
 import NowPlaying from "./NowPlaying";
 
 type Props = { guild: any; p: Provider; data: Catalog; reload: () => void; onClose: () => void };
@@ -30,6 +31,8 @@ export default function ProviderSheet({ guild, p, data, reload, onClose }: Props
           <p className="text-[13.5px] text-fg-muted mt-2">{p.description}</p>
         </div>
       </div>
+
+      <Facts p={p} />
 
       <ul className="grid gap-1.5 mb-5">
         {p.capabilities.map((c) => <li key={c} className="flex gap-2 text-[13px] text-fg"><Check size={15} className="text-ok shrink-0 mt-[2px]" />{c}</li>)}
@@ -53,6 +56,8 @@ export default function ProviderSheet({ guild, p, data, reload, onClose }: Props
         </ol>
       </Section>
 
+      {p.webhook && (p.webhook.events.length > 0 || p.webhook.preview) && <EventsPreview p={p} />}
+
       {(p.authType === "oauth2" || p.authType === "custom_oauth2") && <OAuthPanel {...{ guild, p, data, reload }} />}
       {p.authType === "apikey" && <ApiKeyPanel {...{ guild, p, data, reload }} />}
       {p.authType === "mcp" && <McpPanel {...{ guild, data, reload }} />}
@@ -60,6 +65,57 @@ export default function ProviderSheet({ guild, p, data, reload, onClose }: Props
       {p.webhook && <HooksPanel {...{ guild, p, data, reload }} />}
       {(p.id === "webhook" || p.authType === "webhook") && data.canManage && <OutgoingPanel {...{ guild, data, reload }} />}
     </Sheet>
+  );
+}
+
+// ------------------------------------------------------------------ Steckbrief & Ereignisse
+function Facts({ p }: { p: Provider }) {
+  const k = AUTH_KINDS[authKindOf(p)];
+  const auth = p.authType === "oauth2" ? `OAuth 2.0${p.pkce ? " mit PKCE" : ""}` : p.authType === "custom_oauth2" ? "OAuth 2.0 (eigene Endpunkte)" : p.authType === "mcp" ? "MCP-Server-URL" : p.authType === "webhook" ? "Eingehender Webhook" : "API-Schlüssel";
+  const items: { icon: ReactNode; label: string; value: string }[] = [
+    { icon: <k.icon size={14} />, label: "Verbindung", value: auth },
+    { icon: p.scope === "user" ? <User size={14} /> : <Building2 size={14} />, label: "Gilt für", value: p.scope === "user" ? "jede Person einzeln" : "den ganzen Server" },
+  ];
+  if (p.webhook) items.push({ icon: <ShieldCheck size={14} />, label: "Webhook-Prüfung", value: p.webhook.verifyLabel ?? "Signatur" });
+  return (
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2 mb-5">
+      {items.map((i) => (
+        <div key={i.label} className="rounded-xl bg-bg-3 px-3 py-2 min-w-0">
+          <div className="flex items-center gap-1.5 text-[11.5px] text-fg-subtle">{i.icon}{i.label}</div>
+          <div className="text-[12.5px] text-fg-strong font-medium mt-0.5 leading-snug">{i.value}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function EventsPreview({ p }: { p: Provider }) {
+  const w = p.webhook!;
+  return (
+    <Section title="Ereignisse im Chat" hint={w.events.length ? "Diese Ereignisse kann Nexus in einen Kanal posten – pro Webhook einzeln schaltbar." : "Nexus postet jedes eingehende Ereignis als kompakte Nachricht."}>
+      {w.events.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {w.events.map((e) => (
+            <span key={e.type} title={e.type} className="inline-flex items-center gap-1 h-6 px-2 rounded-lg bg-bg-3 text-[12px] text-fg">
+              <Webhook size={11} className="text-fg-subtle" />{e.label}{e.markPaid && <span className="text-ok font-medium"> · Rechnung bezahlt</span>}
+            </span>
+          ))}
+        </div>
+      )}
+      {w.preview && (
+        <div className="rounded-[14px] border border-[var(--separator)] p-3 flex gap-3" data-testid="event-preview">
+          <ProviderTile p={p} size={32} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2 text-[12.5px]">
+              <span className="font-semibold text-fg-strong">{p.name}</span>
+              <span className="text-[10.5px] font-semibold px-1 rounded bg-brand text-brand-fg leading-4">APP</span>
+              <span className="text-fg-subtle inline-flex items-center gap-1"><MessageSquareText size={11} />Beispiel</span>
+            </div>
+            <div className="md text-[13.5px] text-fg mt-1 leading-relaxed break-words" dangerouslySetInnerHTML={{ __html: renderMarkdown(w.preview) }} />
+          </div>
+        </div>
+      )}
+    </Section>
   );
 }
 
@@ -405,7 +461,9 @@ function HooksPanel({ guild, p, data, reload }: { guild: any; p: Provider; data:
   };
   return (
     <Section title="Eingehende Webhooks" action={!adding && <Button size="sm" kind="secondary" icon={<Plus size={13} />} onClick={() => setAdding(true)}>Webhook anlegen</Button>}
-      hint={p.webhook!.signature === "generic" ? "Jede Anfrage wird per HMAC-SHA256 (Header X-Nexus-Signature) geprüft." : `Jede Anfrage wird anhand der ${p.name}-Signatur geprüft. Ungültige Anfragen werden abgelehnt und protokolliert.`}>
+      hint={p.webhook!.signature === "generic" ? "Jede Anfrage wird per HMAC-SHA256 (Header X-Nexus-Signature) geprüft."
+        : p.webhook!.signature === "path" ? `${p.name} signiert keine Webhooks – die URL enthält deshalb einen geheimen Schlüssel. Behandle sie wie ein Passwort; Anfragen ohne gültigen Schlüssel werden abgelehnt und protokolliert.`
+          : `Jede Anfrage wird geprüft – ${p.webhook!.verifyLabel ?? `${p.name}-Signatur`}. Ungültige Anfragen werden abgelehnt und protokolliert.`}>
       <Collapse open={adding}>
         <div className="surface p-4 mb-3">
           <div className="grid grid-cols-2 gap-x-3">
@@ -441,11 +499,13 @@ function HookItem({ guild, p, h, open, onToggle, fresh, reload }: { guild: any; 
   const [newSecret, setNewSecret] = useState("");
   const [testing, setTesting] = useState(false);
   const generic = p.webhook!.signature === "generic";
+  const pathHook = p.webhook!.signature === "path";
   const patch = async (body: any) => { try { await api(`/integrations/hooks/${h.id}`, { method: "PATCH", body }); reload(); } catch (e) { toast(errMsg(e), { kind: "error" }); } };
   const reveal = async () => { const r = await api(`/integrations/hooks/${h.id}/secret`); setSecret(r.secret); };
   const rotate = async () => {
-    if (!(await confirmDialog({ title: "Neues Secret erzeugen?", text: "Das alte Secret ist danach sofort ungültig. Trage das neue im sendenden System ein.", confirm: "Neu erzeugen", danger: true }))) return;
-    const r = await api(`/integrations/hooks/${h.id}/rotate`, { body: {} }); setSecret(r.secret); toast("Neues Secret erzeugt", { kind: "success" });
+    if (!(await confirmDialog({ title: pathHook ? "Neuen URL-Schlüssel erzeugen?" : "Neues Secret erzeugen?", text: pathHook ? "Die bisherige URL ist danach sofort ungültig. Trage die neue URL beim Anbieter ein." : "Das alte Secret ist danach sofort ungültig. Trage das neue im sendenden System ein.", confirm: "Neu erzeugen", danger: true }))) return;
+    const r = await api(`/integrations/hooks/${h.id}/rotate`, { body: {} }); setSecret(r.secret); toast(pathHook ? "Neuer Schlüssel erzeugt – trage die neue URL beim Anbieter ein" : "Neues Secret erzeugt", { kind: "success" });
+    if (pathHook) reload();
   };
   const test = async () => {
     setTesting(true);
@@ -476,8 +536,13 @@ function HookItem({ guild, p, h, open, onToggle, fresh, reload }: { guild: any; 
       </button>
       <Collapse open={open}>
         <div className="px-3.5 pb-4 pt-1 border-t border-[var(--separator)]">
-          <div className="mt-3"><CopyRow label="Webhook-URL" value={h.url} testId="hook-url" /></div>
-          {p.webhook!.secretFrom === "nexus" ? (
+          <div className="mt-3"><CopyRow label="Webhook-URL" value={h.url} testId="hook-url" secret={pathHook} /></div>
+          {pathHook ? (
+            <div className="flex items-center gap-2 mb-3 text-[12.5px] text-fg-muted">
+              <ShieldCheck size={14} className="shrink-0" /><span className="flex-1">Der Schlüssel am Ende der URL ersetzt die Signatur.</span>
+              <Button size="sm" kind="ghost" icon={<RotateCw size={13} />} onClick={rotate}>Neuen Schlüssel erzeugen</Button>
+            </div>
+          ) : p.webhook!.secretFrom === "nexus" ? (
             secret ? <CopyRow label="Secret" value={secret} secret={!fresh} />
               : <div className="flex items-center gap-2 mb-3"><Button size="sm" kind="secondary" icon={<Eye size={13} />} onClick={reveal}>Secret anzeigen</Button><Button size="sm" kind="ghost" icon={<RotateCw size={13} />} onClick={rotate}>Neu erzeugen</Button></div>
           ) : (

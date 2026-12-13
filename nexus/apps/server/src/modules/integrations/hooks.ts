@@ -37,7 +37,7 @@ async function logEvent(hookId: string, e: { type: string; status: "ok" | "ignor
 }
 
 /** Rechnung mit passender Nummer als bezahlt markieren – nur wenn das Rechnungsmodul (biz_documents) vorhanden ist. */
-export async function markInvoicePaid(guildId: string, number: string, amountCents: number, currency: string, actor: string | null): Promise<{ ok: boolean; note: string }> {
+export async function markInvoicePaid(guildId: string, number: string, amountCents: number, currency: string, actor: string | null, source = "Stripe"): Promise<{ ok: boolean; note: string }> {
   try {
     return await sql.begin(async (tx: any) => {
       const [d] = await tx`SELECT id, number, status, gross_cents, paid_cents, currency FROM biz_documents
@@ -50,7 +50,7 @@ export async function markInvoicePaid(guildId: string, number: string, amountCen
       const amount = Math.min(amountCents > 0 ? amountCents : gross - before, gross - before);
       if (amount <= 0) return { ok: false, note: "Nichts mehr offen" };
       const paid = before + amount, full = paid >= gross;
-      await tx`INSERT INTO biz_payments (id, document_id, amount_cents, note, created_by) VALUES (${id()}, ${d.id}, ${amount}, ${"Stripe (automatisch)"}, ${actor})`;
+      await tx`INSERT INTO biz_payments (id, document_id, amount_cents, note, created_by) VALUES (${id()}, ${d.id}, ${amount}, ${`${source} (automatisch)`}, ${actor})`;
       await tx`UPDATE biz_documents SET paid_cents = ${paid}, status = ${full ? "paid" : d.status}, paid_at = ${full ? tx`now()` : null}, updated_at = now() WHERE id = ${d.id}`;
       return { ok: true, note: full ? `Rechnung ${number} als bezahlt markiert ✓` : `Teilzahlung ${money(amount, currency)} auf Rechnung ${number} verbucht` };
     });
@@ -61,10 +61,29 @@ export async function markInvoicePaid(guildId: string, number: string, amountCen
   }
 }
 
+/** Einfache multipart/form-data-Auswertung (nur Textfelder, z. B. Jotform). */
+export function parseMultipart(text: string, contentType: string): Record<string, string> | null {
+  const m = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(contentType);
+  if (!m) return null;
+  const boundary = `--${(m[1] ?? m[2]).trim()}`;
+  const out: Record<string, string> = {};
+  for (const part of text.split(boundary)) {
+    const idx = part.indexOf("\r\n\r\n");
+    if (idx < 0) continue;
+    const head = part.slice(0, idx), value = part.slice(idx + 4).replace(/\r\n$/, "");
+    const name = /name="([^"]*)"/i.exec(head)?.[1];
+    if (!name || /filename=/i.test(head)) continue;
+    out[name] = value.slice(0, 20_000);
+  }
+  if (out.rawRequest) { try { Object.assign(out, { answers: JSON.parse(out.rawRequest) }); } catch { /* egal */ } delete out.rawRequest; }
+  return out;
+}
+
 function parseBody(raw: Buffer, contentType: string | undefined): any {
   const text = raw.toString("utf8");
   if (!text.trim()) return {};
   try { return JSON.parse(text); } catch { /* weiter */ }
+  if ((contentType ?? "").includes("multipart/form-data")) { const mp = parseMultipart(text, contentType!); if (mp) return mp; }
   if ((contentType ?? "").includes("x-www-form-urlencoded")) return Object.fromEntries(new URLSearchParams(text));
   return { text: text.slice(0, 2000) };
 }
@@ -79,7 +98,7 @@ export async function ensureHookBot(hook: { id: string; name: string; provider: 
 
 export type HookResult = { code: number; body: Record<string, unknown> };
 
-export async function processHook(hookId: string, raw: Buffer, headers: Record<string, string | string[] | undefined>): Promise<HookResult> {
+export async function processHook(hookId: string, raw: Buffer, headers: Record<string, string | string[] | undefined>, pathToken?: string): Promise<HookResult> {
   const [hook] = await sql`SELECT * FROM integration_hooks WHERE id = ${hookId}`;
   if (!hook || !hook.enabled) return { code: 404, body: { error: "Unbekannter oder deaktivierter Webhook" } };
   const def = providerById.get(hook.provider);
@@ -88,11 +107,11 @@ export async function processHook(hookId: string, raw: Buffer, headers: Record<s
   const test = String(headers["x-nexus-test"] ?? "") === "1";
   const secret = decrypt(hook.secret);
   const body = parseBody(raw, headers["content-type"] as string | undefined);
-  const type = eventTypeOf(kind, headers, body) || "unbekannt";
+  const type = eventTypeOf(kind, headers, body, def?.webhook?.event) || "unbekannt";
 
   const unsignedAllowed = kind === "generic" && actions.allowUnsigned;
   if (!unsignedAllowed) {
-    const v = verifySignature(kind, raw, headers, secret);
+    const v = verifySignature(kind, raw, headers, secret, undefined, def?.webhook?.spec, pathToken);
     if (!v.ok) {
       await logEvent(hookId, { type, status: "rejected", summary: "Signatur abgelehnt", detail: v.reason, test });
       emitToGuild(hook.guild_id, "hub:update", { guildId: hook.guild_id, module: "connectors" });
@@ -117,7 +136,7 @@ export async function processHook(hookId: string, raw: Buffer, headers: Record<s
   try {
     let paidNote: string | undefined;
     if (rule.markPaid && f.payment?.invoiceNumber) {
-      const r = await markInvoicePaid(hook.guild_id, f.payment.invoiceNumber, f.payment.amountCents, f.payment.currency, hook.created_by);
+      const r = await markInvoicePaid(hook.guild_id, f.payment.invoiceNumber, f.payment.amountCents, f.payment.currency, hook.created_by, def?.name ?? "Webhook");
       paidNote = r.note; notes.push(r.note);
       if (r.ok) emitToGuild(hook.guild_id, "hub:update", { guildId: hook.guild_id, module: "invoices" });
     }

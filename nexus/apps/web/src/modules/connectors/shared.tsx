@@ -2,7 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CreditCard, Wallet, ShoppingBag, Store, Camera, Music2, Clapperboard, AtSign, Briefcase, Pin, Music, Mail, LayoutGrid, CalendarCheck, Send, BookOpen,
-  Hash, FileSpreadsheet, Calculator, GitPullRequest, Webhook, KeyRound, Blocks, Zap, Workflow, GitBranch, Sparkles, Plug, type LucideIcon,
+  Hash, FileSpreadsheet, Calculator, GitPullRequest, Webhook, KeyRound, Blocks, Zap, Workflow, GitBranch, Sparkles, Plug,
+  Landmark, Truck, Megaphone, Handshake, ListChecks, FolderOpen, CalendarDays, Video, LifeBuoy, ClipboardList, ChartLine, Code, PenLine, Users,
+  type LucideIcon,
 } from "lucide-react";
 import { api, getSocket } from "../../api";
 
@@ -11,12 +13,29 @@ export const ICONS: Record<string, LucideIcon> = {
   Hash, FileSpreadsheet, Calculator, GitPullRequest, Webhook, KeyRound, Blocks, Zap, Workflow, GitBranch, Sparkles,
 };
 
+/** Symbol je Kategorie – für die Seitenleiste und als kleines Abzeichen auf den Monogramm-Kacheln. */
+export const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  "Zahlungen": CreditCard, "Buchhaltung & Banking": Landmark, "E-Commerce": ShoppingBag, "Versand & Logistik": Truck, "Social Media": AtSign,
+  "Marketing & Werbung": Megaphone, "CRM & Vertrieb": Handshake, "Projekte & Produktivität": ListChecks, "Speicher & Dokumente": FolderOpen,
+  "Mail & Kalender": CalendarDays, "Kommunikation & Video": Video, "Support": LifeBuoy, "Formulare & Umfragen": ClipboardList, "Automatisierung": Workflow,
+  "Analytics": ChartLine, "Entwicklung": Code, "Musik & Medien": Music2, "KI": Sparkles, "Recht & Signatur": PenLine, "HR & Personal": Users,
+};
+
+export const AUTH_KINDS = {
+  oauth: { label: "OAuth-Anmeldung", short: "OAuth", icon: Plug, types: ["oauth2", "custom_oauth2"] },
+  key: { label: "API-Schlüssel", short: "API-Schlüssel", icon: KeyRound, types: ["apikey", "anthropic", "mcp"] },
+  hook: { label: "Nur Webhook", short: "Webhook", icon: Webhook, types: ["webhook"] },
+} as const;
+export type AuthKind = keyof typeof AUTH_KINDS;
+export const authKindOf = (p: Pick<Provider, "authType">): AuthKind =>
+  (Object.keys(AUTH_KINDS) as AuthKind[]).find((k) => (AUTH_KINDS[k].types as readonly string[]).includes(p.authType)) ?? "key";
+
 export type Field = { key: string; label: string; secret?: boolean; placeholder?: string; hint?: string; optional?: boolean; default?: string };
 export type Provider = {
-  id: string; name: string; category: string; color: string; icon?: string; description: string; capabilities: string[];
+  id: string; name: string; category: string; color: string; icon?: string; mono?: string; popular?: boolean; description: string; capabilities: string[];
   authType: "oauth2" | "apikey" | "webhook" | "mcp" | "anthropic" | "custom_oauth2"; scope: "guild" | "user"; docsUrl: string; setup: string[]; verified: boolean;
   fields?: Field[]; urlParams?: Field[]; scopes?: string[]; pkce?: boolean; hasTest?: boolean;
-  webhook?: { signature: string; events: { type: string; label: string; markPaid?: boolean }[]; secretFrom: "provider" | "nexus"; secretHint?: string };
+  webhook?: { signature: string; events: { type: string; label: string; markPaid?: boolean }[]; secretFrom: "provider" | "nexus"; secretHint?: string; verifyLabel?: string; preview?: string };
   socialPlatforms?: string[]; keywords: string[];
 };
 export type AppInfo = { provider: string; clientId?: string; hasSecret?: boolean; params?: Record<string, string>; custom?: any; configured?: boolean; updated_at?: string };
@@ -38,8 +57,16 @@ export function useCatalog(gid: string) {
   const [data, setData] = useState<Catalog | null>(null);
   const [error, setError] = useState<string | null>(null);
   const tRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const provRef = useRef<{ gid: string; providers: Provider[] } | null>(null);
   const load = useCallback(async () => {
-    try { setData(await api<Catalog>(`/guilds/${gid}/integrations`)); setError(null); } catch (e: any) { setError(e.message); }
+    try {
+      // Der Katalog (~200 Dienste) ändert sich nicht – nach dem ersten Laden nur noch den Zustand holen.
+      const cached = provRef.current?.gid === gid ? provRef.current.providers : null;
+      const d = await api<Catalog>(`/guilds/${gid}/integrations${cached ? "?providers=0" : ""}`);
+      if (!d.providers && cached) d.providers = cached;
+      if (d.providers) provRef.current = { gid, providers: d.providers };
+      setData(d); setError(null);
+    } catch (e: any) { setError(e.message); }
   }, [gid]);
   useEffect(() => {
     setData(null); load();
@@ -58,20 +85,57 @@ export function isLight(hex: string) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 170;
 }
 
-export function ProviderTile({ p, size = 44 }: { p: Pick<Provider, "name" | "color" | "icon">; size?: number }) {
+/** Eigene Monogramm-Kachel in der Markenfarbe (keine fremden Logos); optional mit Kategorie-Abzeichen. */
+export function ProviderTile({ p, size = 44, badge = false }: { p: Pick<Provider, "name" | "color" | "icon" | "mono" | "category">; size?: number; badge?: boolean }) {
   const Icon = (p.icon && ICONS[p.icon]) || null;
+  const Cat = badge && !Icon ? CATEGORY_ICONS[p.category] : null;
   const light = isLight(p.color);
+  const mono = p.mono ?? p.name.slice(0, 1).toUpperCase();
+  const fs = size * (mono.length >= 3 ? 0.3 : mono.length === 2 ? 0.36 : 0.44);
   return (
-    <div className="shrink-0 flex items-center justify-center font-semibold select-none"
-      style={{
-        width: size, height: size, borderRadius: size * 0.28, color: light ? "#1d1d1f" : "#fff", fontSize: size * 0.42,
-        background: `linear-gradient(145deg, color-mix(in oklab, ${p.color} 82%, white), ${p.color} 55%, color-mix(in oklab, ${p.color} 78%, black))`,
-        boxShadow: `inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 .5px rgb(0 0 0 / .12), 0 6px 14px -8px ${p.color}`,
-      }} aria-hidden>
-      {Icon ? <Icon size={size * 0.48} strokeWidth={2} /> : p.name.slice(0, 1)}
+    <div className="relative shrink-0" style={{ width: size, height: size }} aria-hidden>
+      <div className="w-full h-full flex items-center justify-center font-semibold select-none"
+        style={{
+          borderRadius: size * 0.28, color: light ? "#1d1d1f" : "#fff", fontSize: fs, letterSpacing: mono.length > 1 ? "-0.02em" : undefined,
+          fontFamily: "var(--font-display)",
+          background: `linear-gradient(145deg, color-mix(in oklab, ${p.color} 82%, white), ${p.color} 55%, color-mix(in oklab, ${p.color} 78%, black))`,
+          boxShadow: `inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 .5px rgb(0 0 0 / .12), 0 6px 14px -8px ${p.color}`,
+        }}>
+        {Icon ? <Icon size={size * 0.48} strokeWidth={2} /> : mono}
+      </div>
+      {Cat && (
+        <span className="absolute -right-1 -bottom-1 rounded-full flex items-center justify-center text-white"
+          style={{ width: size * 0.42, height: size * 0.42, background: "#26262d", boxShadow: "0 0 0 1px rgb(255 255 255 / .14), 0 2px 5px rgb(0 0 0 / .3)" }}>
+          <Cat size={size * 0.24} strokeWidth={2.2} />
+        </span>
+      )}
     </div>
   );
 }
+
+/** Suche mit Gewichtung: Name > Schlüsselwörter > Kategorie > Beschreibung/Fähigkeiten. 0 = kein Treffer. */
+export function searchScore(p: Provider, terms: string[]): number {
+  if (!terms.length) return 1;
+  const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const name = norm(p.name), id = p.id, kw = p.keywords.map(norm), cat = norm(p.category);
+  const rest = norm([p.description, ...p.capabilities, AUTH_KINDS[authKindOf(p)].label, ...(p.webhook?.events.map((e) => e.label) ?? [])].join(" "));
+  let score = 0;
+  for (const t of terms) {
+    let s = 0;
+    if (name === t || id === t) s = 100;
+    else if (name.startsWith(t) || id.startsWith(t)) s = 60;
+    else if (name.split(/[\s\-()/.]+/).some((w) => w.startsWith(t))) s = 45;
+    else if (kw.some((k) => k === t)) s = 40;
+    else if (kw.some((k) => k.startsWith(t))) s = 30;
+    else if (cat.includes(t)) s = 20;
+    else if (name.includes(t)) s = 18;
+    else if (t.length >= 3 && rest.includes(t)) s = 6;
+    if (!s) return 0;
+    score += s;
+  }
+  return score + (p.popular ? 2 : 0);
+}
+export const searchTerms = (q: string) => q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
 
 export type Status = { label: string; tone: "ok" | "warn" | "danger" | "info" | "neutral"; connected: boolean };
 

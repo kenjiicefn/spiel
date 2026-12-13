@@ -16,13 +16,31 @@ import {
   accessTokenFor, fetchAccount, testApiKey, type ConnRow,
 } from "./connections.js";
 import { processHook, defaultActions, type HookActions } from "./hooks.js";
-import { signHeaders } from "./signatures.js";
-import { sampleEvent } from "./format.js";
+import { signHeaders, safeEqual } from "./signatures.js";
+import { sampleEvent, formatEvent } from "./format.js";
 import { nowPlaying, clearNowPlaying, spotifyConnectionOf } from "./spotify.js";
 
 const notify = (gid: string) => emitToGuild(gid, "hub:update", { guildId: gid, module: "connectors" });
 const prov = (pid: string) => { const d = providerById.get(pid); if (!d) throw notFound("Unbekannter Anbieter"); return d; };
 const isOAuth = (d: ProviderDef) => d.auth.type === "oauth2" || d.auth.type === "custom_oauth2";
+const isPathHook = (provider: string) => providerById.get(provider)?.webhook?.signature === "path";
+/** Webhook-URL; bei Diensten ohne Signatur steckt der geheime Schlüssel im Pfad (nur für Verwaltende sichtbar). */
+const hookUrl = (base: string, h: { id: string; provider: string; secret?: string }, reveal: boolean) =>
+  isPathHook(h.provider) ? (reveal && h.secret ? `${base}/api/hooks/${h.id}/${decrypt(h.secret)}` : `${base}/api/hooks/${h.id}/•••`) : `${base}/api/hooks/${h.id}`;
+
+/** Öffentlicher Katalog inkl. Beispiel-Nachricht je Webhook (einmal berechnet). */
+let catalogCache: ReturnType<typeof publicProvider>[] | null = null;
+function catalog() {
+  if (catalogCache) return catalogCache;
+  catalogCache = PROVIDERS.map((p) => {
+    const pub = publicProvider(p);
+    if (pub.webhook && p.webhook) {
+      try { const s = sampleEvent(p.id, p.webhook.signature); (pub.webhook as any).preview = formatEvent(p.webhook.signature, p.id, p.name, s.type, s.body).message; } catch { /* ohne Vorschau */ }
+    }
+    return pub;
+  });
+  return catalogCache;
+}
 
 function htmlPage(reply: FastifyReply, ok: boolean, title: string, text: string, payload: Record<string, unknown> = {}) {
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
@@ -48,7 +66,7 @@ export async function connectorRoutes(app: FastifyInstance) {
     const conns = await sql<ConnRow[]>`SELECT * FROM integration_connections WHERE guild_id = ${gid} AND (user_id IS NULL OR user_id = ${uid}) ORDER BY created_at`;
     const apps = await listApps(gid);
     const hooks = canManage
-      ? await sql`SELECT h.id, h.provider, h.name, h.channel_id, h.actions, h.enabled, h.created_at, h.last_event_at,
+      ? await sql`SELECT h.id, h.provider, h.name, h.channel_id, h.actions, h.enabled, h.created_at, h.last_event_at, h.secret,
           (SELECT count(*)::int FROM integration_hook_events e WHERE e.hook_id = h.id) AS event_count,
           (SELECT status FROM integration_hook_events e WHERE e.hook_id = h.id ORDER BY id DESC LIMIT 1) AS last_status
           FROM integration_hooks h WHERE h.guild_id = ${gid} ORDER BY h.created_at`
@@ -56,12 +74,13 @@ export async function connectorRoutes(app: FastifyInstance) {
     let legacy: any[] = [];
     if (canManage) { try { legacy = await listConnectors(gid); } catch { legacy = []; } }
     const base = publicBase(req);
+    const q = req.query as { providers?: string };
     return {
       categories: CATEGORIES,
-      providers: PROVIDERS.map(publicProvider),
+      providers: q.providers === "0" ? undefined : catalog(),
       apps: canManage ? apps : apps.map((a) => ({ provider: a.provider, configured: true })),
       connections: conns.map(publicConnection),
-      hooks: hooks.map((h: any) => ({ ...h, url: `${base}/api/hooks/${h.id}` })),
+      hooks: hooks.map(({ secret, ...h }: any) => ({ ...h, url: hookUrl(base, { ...h, secret }, canManage) })),
       legacy,
       redirectUri: redirectUri(req),
       canManage,
@@ -251,7 +270,7 @@ export async function connectorRoutes(app: FastifyInstance) {
       VALUES (${hid}, ${gid}, ${b.provider}, ${b.name}, ${encrypt(secret)}, ${b.channelId ?? null}, ${sql.json(defaultActions(b.provider) as any)}, ${uid})`;
     await audit(gid, uid, "integration.hook.create", hid, { provider: b.provider });
     notify(gid);
-    return { id: hid, url: `${publicBase(req)}/api/hooks/${hid}`, secret: def.webhook.secretFrom === "nexus" ? secret : undefined };
+    return { id: hid, url: hookUrl(publicBase(req), { id: hid, provider: b.provider, secret: encrypt(secret) }, true), secret: def.webhook.secretFrom === "nexus" ? secret : undefined };
   });
 
   const loadHook = async (uid: string, hid: string) => {
@@ -322,8 +341,9 @@ export async function connectorRoutes(app: FastifyInstance) {
     if (!secret) throw bad("Noch kein Secret hinterlegt – ohne Secret lehnt Nexus alle Ereignisse ab");
     const sample = sampleEvent(h.provider, kind);
     const raw = JSON.stringify(sample.body);
-    const res = await app.inject({ method: "POST", url: `/api/hooks/${h.id}`, payload: raw,
-      headers: { "content-type": "application/json", "x-nexus-test": "1", ...signHeaders(kind, raw, secret, sample.type) } });
+    const evHeader = def?.webhook?.event?.header;
+    const res = await app.inject({ method: "POST", url: kind === "path" ? `/api/hooks/${h.id}/${encodeURIComponent(secret)}` : `/api/hooks/${h.id}`, payload: raw,
+      headers: { "content-type": "application/json", "x-nexus-test": "1", ...signHeaders(kind, raw, secret, sample.type, def?.webhook?.spec), ...(evHeader ? { [evHeader.toLowerCase()]: sample.type } : {}) } });
     const body = res.json();
     return { status: res.statusCode, ...body };
   });
@@ -332,11 +352,22 @@ export async function connectorRoutes(app: FastifyInstance) {
   await app.register(async (sub) => {
     sub.removeAllContentTypeParsers();
     sub.addContentTypeParser("*", { parseAs: "buffer", bodyLimit: 1024 * 1024 }, (_req, body, done) => done(null, body));
-    sub.post("/api/hooks/:hookId", { config: { rateLimit: { max: 120, timeWindow: "1 minute" } } }, async (req, reply) => {
+    const receive = async (req: any, reply: FastifyReply) => {
       const raw = Buffer.isBuffer(req.body) ? req.body : Buffer.from(typeof req.body === "string" ? req.body : "");
-      const r = await processHook((req.params as any).hookId, raw, req.headers as any);
+      const r = await processHook(req.params.hookId, raw, req.headers as any, req.params.token);
       return reply.code(r.code).send(r.body);
-    });
+    };
+    const limit = { config: { rateLimit: { max: 120, timeWindow: "1 minute" } } };
+    sub.post("/api/hooks/:hookId", limit, receive);
+    sub.post("/api/hooks/:hookId/:token", limit, receive);
+    // Manche Dienste (Mailchimp, Trello) prüfen die URL vorab per GET/HEAD
+    const probe = async (req: any, reply: FastifyReply) => {
+      const [h] = await sql`SELECT id, provider, secret, enabled FROM integration_hooks WHERE id = ${req.params.hookId}`;
+      const ok = !!h?.enabled && (!isPathHook(h.provider) || (!!req.params.token && safeEqual(String(req.params.token), decrypt(h.secret))));
+      return reply.code(ok ? 200 : 404).send(ok ? { ok: true, hint: "Nexus-Webhook – Ereignisse bitte per POST senden" } : { error: "Unbekannter oder deaktivierter Webhook" });
+    };
+    sub.get("/api/hooks/:hookId", limit, probe);
+    sub.get("/api/hooks/:hookId/:token", limit, probe);
   });
 
   // ------------------------------------------------------------ Spotify „Hört gerade“

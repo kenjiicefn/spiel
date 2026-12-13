@@ -131,12 +131,20 @@ export async function testApiKey(def: ProviderDef, fields: Record<string, string
   if (def.auth.type !== "apikey" || !def.auth.test) return { tested: false };
   const t = def.auth.test;
   const sub = (s?: string) => (s ?? "").replace(/\{(\w+)\}/g, (_, k) => fields[k] ?? "");
-  const headers: Record<string, string> = { Accept: "application/json" };
+  // In URLs: „https://“ und abschließende „/“ entfernen, Abfragewerte kodieren
+  const subUrl = (s: string) => s.replace(/\{(\w+)\}/g, (_, k, off: number) => {
+    const v = (fields[k] ?? "").trim();
+    return s.lastIndexOf("?", off) >= 0 ? encodeURIComponent(v) : v.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+  });
+  const headers: Record<string, string> = { Accept: "application/json", "User-Agent": "Nexus-Konnektoren/1.0", ...(t.headers ?? {}) };
   if (t.auth === "bearer") headers.Authorization = `Bearer ${sub(t.token)}`;
   else if (t.auth === "basic") headers.Authorization = "Basic " + Buffer.from(`${sub(t.user)}:${sub(t.pass)}`).toString("base64");
-  else headers[t.header ?? "Authorization"] = sub(t.token);
+  else if (t.auth === "header") headers[t.header ?? "Authorization"] = sub(t.token);
+  let url: URL;
+  try { url = new URL(subUrl(t.url)); } catch { return { tested: true, ok: false, error: "Adresse ungültig – bitte Eingaben prüfen" }; }
+  if (url.protocol !== "https:" || /^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(url.hostname)) return { tested: true, ok: false, error: "Nur öffentliche HTTPS-Adressen werden geprüft" };
   try {
-    const r = await fetch(sub(t.url), { headers, signal: AbortSignal.timeout(10_000) });
+    const r = await fetch(url, { headers, signal: AbortSignal.timeout(10_000) });
     if (!r.ok) return { tested: true, ok: false, error: `Anbieter antwortete ${r.status}` };
     const j = await r.json().catch(() => ({}));
     return { tested: true, ok: true, account: { name: firstPath(j, t.name) } };
