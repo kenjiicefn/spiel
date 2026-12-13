@@ -10,8 +10,9 @@ import { getMessage } from "../lib/messages.js";
 import { emitToChannel } from "../lib/realtime.js";
 import { CLAUDE_ID } from "../lib/claudeUser.js";
 import {
-  detectCli, aboAccount, saveAboToken, deleteAbo, testAbo, cancelRun, runOwner, resetSession, hasSession, runningFor, openTerminal, INSTALL_CMDS, normalizeToken,
+  detectCli, aboAccount, saveAboToken, deleteAbo, testAbo, cancelRun, runOwner, resetSession, hasSession, runningFor, openTerminal, INSTALL_CMDS, normalizeToken, workDir, aboConfigDir, adoptSession,
 } from "../lib/claudeAbo.js";
+import { listLocalSessions, copySessionInto, isSessionId } from "../lib/claudeSessions.js";
 
 const isLoopback = (ip: string) => ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
 
@@ -26,6 +27,7 @@ export default async function claudeAboRoutes(app: FastifyInstance) {
       platform: process.platform,
       install: process.platform === "win32" ? { shell: "PowerShell", cmd: INSTALL_CMDS.windows } : { shell: "Terminal", cmd: INSTALL_CMDS.unix },
       canOpenTerminal: local,
+      canImportSessions: local,
       account: await aboAccount(uid),
     };
   });
@@ -96,5 +98,39 @@ export default async function claudeAboRoutes(app: FastifyInstance) {
     emitToChannel(cid, "message:create", await getMessage(mid));
     await resetSession(cid, uid, mid);
     return { ok: true };
+  });
+
+  const localOnly = (req: any) => {
+    if (process.env.NEXUS_LOCAL !== "1" || !isLoopback(req.socket.remoteAddress ?? "")) throw forbid("Nur in der Desktop-App auf dem Rechner möglich, auf dem Nexus läuft");
+  };
+
+  /** Lokale Claude-Code-Sitzungen dieses Rechners (nur Desktop-App, nur mit verbundenem Abo). Inhalte werden nie geloggt. */
+  app.get("/api/me/claude-sessions", async (req) => {
+    const uid = await requireUser(req);
+    localOnly(req);
+    if (!(await aboAccount(uid))) throw bad("Verbinde zuerst dein Claude-Abo (Einstellungen → Claude über mein Abo)");
+    return { sessions: await listLocalSessions() };
+  });
+
+  /** Eine lokale Sitzung für diesen Kanal übernehmen: Datei ins Konfig-Verzeichnis der Person kopieren, Sitzung setzen. */
+  app.post("/api/channels/:cid/claude-abo/adopt", async (req) => {
+    const uid = await requireUser(req);
+    localOnly(req);
+    const { cid } = req.params as any;
+    await requireChannelPerm(uid, cid, P.SEND_MESSAGES);
+    const { sessionId } = z.object({ sessionId: z.string().max(64) }).parse(req.body);
+    if (!isSessionId(sessionId)) throw bad("Ungültige Sitzungs-ID");
+    if (!(await aboAccount(uid))) throw bad("Verbinde zuerst dein Claude-Abo");
+    if (runningFor(cid).some((r) => r.userId === uid)) throw bad("Claude arbeitet gerade – warte, bis die Antwort fertig ist");
+    let info;
+    try { info = await copySessionInto(sessionId, aboConfigDir(uid), workDir(uid, cid)); }
+    catch (e) { throw bad((e as Error).message); }
+    const [u] = await sql`SELECT display_name FROM users WHERE id = ${uid}`;
+    const mid = id();
+    await sql`INSERT INTO messages (id, channel_id, author_id, content, kind, data)
+      VALUES (${mid}, ${cid}, ${CLAUDE_ID}, ${`Sitzung „${info.title}“ übernommen – von ${u?.display_name ?? "?"}. Claude macht dort weiter, wo du aufgehört hast.`}, 'system', ${sql.json({ aboAdopt: uid } as any)})`;
+    emitToChannel(cid, "message:create", await getMessage(mid));
+    await adoptSession(cid, uid, sessionId, mid);
+    return { ok: true, title: info.title, project: info.project, messages: info.messages };
   });
 }

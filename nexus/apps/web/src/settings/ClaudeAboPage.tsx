@@ -1,7 +1,7 @@
 // Einstellungen → Claude über mein Abo: Claude Code prüfen, Abo-Token verbinden (verschlüsselt gespeichert), testen, trennen.
 // Danach antwortet @Claude bzw. der Claude-Kanal über das eigene Abo – in der Desktop-App und im Browser gleich.
 import { useEffect, useState } from "react";
-import { Check, Copy, RefreshCw, TerminalSquare, KeyRound, Zap, Unplug, Sparkles, ShieldCheck, MessagesSquare, AlertTriangle, ExternalLink, Download, Eye, EyeOff } from "lucide-react";
+import { Check, Copy, RefreshCw, TerminalSquare, KeyRound, Zap, Unplug, Sparkles, ShieldCheck, MessagesSquare, AlertTriangle, ExternalLink, Download, Eye, EyeOff, FolderInput } from "lucide-react";
 import { api, fmtTime } from "../api";
 import { Button, IconButton, Badge, toast, confirmDialog } from "../components/ui";
 import { motion, AnimatePresence, spring, tween, DUR } from "../design/motion";
@@ -13,6 +13,7 @@ type Status = {
   platform: string;
   install: { shell: string; cmd: string };
   canOpenTerminal: boolean;
+  canImportSessions?: boolean;
   account: null | { tokenHint: string; connectedAt: string; lastTestAt: string | null; lastTestOk: boolean | null; lastError: string | null };
 };
 type TestResult = { ok: boolean; message: string; ms: number; model?: string };
@@ -127,6 +128,9 @@ export default function ClaudeAboPage({ item }: { item: SettingsItem }) {
 
         <Group title="So funktioniert’s" className="mt-7">
           <Info icon={<MessagesSquare size={15} />} title="Wie in Claude selbst">Schreib im Claude-Kanal oder erwähne @Claude. Die Antwort erscheint live, Folgefragen setzen die Unterhaltung fort. „Neuer Chat“ beginnt von vorn, „Abbrechen“ stoppt Claude.</Info>
+          <Info icon={<FolderInput size={15} />} title="Sitzung übernehmen">{s.canImportSessions
+            ? "Im Claude-Kanal findest du oben den Knopf „Sitzung übernehmen“: Damit setzt du eine Claude-Code-Sitzung von diesem PC in Nexus fort. Cloud-Sitzungen von claude.ai lassen sich nicht auslesen – hol sie vorher mit „claude --teleport“ auf den PC."
+            : "Eine Claude-Code-Sitzung von deinem PC in Nexus fortzusetzen geht nur in der Desktop-App (Nexus und Claude Code auf demselben Rechner)."}</Info>
           <Info icon={<ShieldCheck size={15} />} title="Sicher">Dein Token wird verschlüsselt gespeichert und nie wieder angezeigt. Claude bekommt nur die Nexus-Werkzeuge mit deinen Rechten – keine Kommandozeile, keine Dateien auf dem Rechner.</Info>
           <Info icon={<Sparkles size={15} />} title="Jede Person ihr eigenes Abo">Fragst du, läuft es über dein Abo; fragt jemand anderes, über dessen Abo. Ohne verbundenes Abo nutzt Nexus den API-Key des Servers, falls ein Admin einen hinterlegt hat.</Info>
         </Group>

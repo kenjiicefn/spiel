@@ -143,8 +143,8 @@ function killTree(child: ChildProcess) {
 }
 
 const safeName = (s: string) => s.replace(/[^a-zA-Z0-9._-]+/g, "_").slice(0, 80) || "datei";
-const userDir = (uid: string) => path.join(config.dataDir, "claude-abo", safeName(uid));
-const workDir = (uid: string, channelId: string) => path.join(userDir(uid), "chats", crypto.createHash("sha256").update(channelId).digest("hex").slice(0, 20));
+export const userDir = (uid: string) => path.join(config.dataDir, "claude-abo", safeName(uid));
+export const workDir = (uid: string, channelId: string) => path.join(userDir(uid), "chats", crypto.createHash("sha256").update(channelId).digest("hex").slice(0, 20));
 
 // ------------------------------------------------------------------ Token pro Person
 
@@ -374,6 +374,12 @@ export async function resetSession(channelId: string, userId: string, sinceMessa
   await sql`INSERT INTO claude_abo_sessions (channel_id, user_id, session_id, since_message_id, last_message_id) VALUES (${channelId}, ${userId}, NULL, ${sinceMessageId}, ${sinceMessageId})
     ON CONFLICT (channel_id, user_id) DO UPDATE SET session_id = NULL, since_message_id = EXCLUDED.since_message_id, last_message_id = EXCLUDED.last_message_id, updated_at = now()`;
 }
+/** Bestehende (lokal kopierte) Claude-Code-Sitzung für diesen Kanal setzen; der bisherige Nexus-Verlauf wird nicht erneut übergeben. */
+export async function adoptSession(channelId: string, userId: string, sessionId: string, sinceMessageId: string | null) {
+  await sql`INSERT INTO claude_abo_sessions (channel_id, user_id, session_id, since_message_id, last_message_id) VALUES (${channelId}, ${userId}, ${sessionId}, ${sinceMessageId}, ${sinceMessageId})
+    ON CONFLICT (channel_id, user_id) DO UPDATE SET session_id = EXCLUDED.session_id, since_message_id = EXCLUDED.since_message_id, last_message_id = EXCLUDED.last_message_id, updated_at = now()`;
+}
+export const aboConfigDir = (userId: string) => path.join(userDir(userId), "config");
 export async function hasSession(channelId: string, userId: string) {
   return !!(await sessionOf(channelId, userId))?.session_id;
 }

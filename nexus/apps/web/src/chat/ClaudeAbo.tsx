@@ -7,6 +7,7 @@ import { useStore } from "../store";
 import { Button, IconButton, toast } from "../components/ui";
 import { motion, AnimatePresence, tween, DUR } from "../design/motion";
 import { playUi } from "../design/sounds";
+import { ImportSessionButton } from "./ClaudeSessions";
 
 type Abo = { runId: string; state: "queued" | "running" | "done" | "cancelled" | "error" | "continued"; requester: string; requesterName?: string; activity?: string; ms?: number; tools?: number };
 
@@ -99,5 +100,10 @@ export function NewChatButton({ channelId }: { channelId: string }) {
     catch (e: any) { toast(e.message); }
     setBusy(false);
   };
-  return <IconButton label="Neuer Chat mit Claude" onClick={go} disabled={busy}><SquarePen size={18} /></IconButton>;
+  return (
+    <>
+      <ImportSessionButton channelId={channelId} />
+      <IconButton label="Neuer Chat mit Claude" onClick={go} disabled={busy}><SquarePen size={18} /></IconButton>
+    </>
+  );
 }
