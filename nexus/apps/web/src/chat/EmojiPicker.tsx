@@ -4,6 +4,7 @@ import { Search, Clock, Sparkles, Sticker as StickerIcon, Zap } from "lucide-rea
 import { useStore } from "../store";
 import { motion, springSnappy } from "../design/motion";
 import { EMOJI_CATS, getRecentEmojis, pushRecentEmoji } from "./emojiData";
+import { NEXUS_STICKERS } from "../sound/nexusStickers";
 
 export function EmojiGlyph({ e, emojis, size = 16 }: { e: string; emojis: any[]; size?: number }) {
   const custom = e.match(/^:([\w]+):$/);
@@ -142,24 +143,72 @@ export function EmojiPicker({ onPick, onClose, allowSuper, stickers, onSticker, 
           </div>
         </>
       ) : (
-        <div className="h-[340px] overflow-y-auto p-2.5">
-          {stick.length ? (
-            <div className="grid grid-cols-3 gap-2">
-              {stick.map((s) => (
-                <button key={s.id} type="button" title={s.name} className="press lift p-1.5 rounded-xl hover:bg-bg-hover" onClick={() => onSticker?.(s)}>
-                  <img src={s.url} alt={s.name} className="w-full aspect-square object-contain" />
+        <StickerTab stickers={stick} onSticker={onSticker} />
+      )}
+    </div>
+  );
+}
+
+/** Sticker-Tab: eingebautes Paket „Nexus“ (Maskottchen Nexi) oben, darunter Server-Sticker nach Server gruppiert. */
+function StickerTab({ stickers, onSticker }: { stickers: any[]; onSticker?: (s: any) => void }) {
+  const [q, setQ] = useState("");
+  const [hover, setHover] = useState<{ name: string; url: string; group: string } | null>(null);
+  const search = useRef<HTMLInputElement>(null);
+  useEffect(() => { search.current?.focus({ preventScroll: true }); }, []);
+  const query = q.trim().toLowerCase();
+  const groups = useMemo(() => {
+    const out: { id: string; label: string; icon?: string; items: { id: string; name: string; url: string; keywords: string }[] }[] = [];
+    out.push({ id: "nexus", label: "Nexus", icon: "/stickers/nexus/hallo.svg", items: NEXUS_STICKERS });
+    const byGuild = new Map<string, any[]>();
+    for (const s of stickers) { const k = s.guild_name ?? "Server"; byGuild.set(k, [...(byGuild.get(k) ?? []), s]); }
+    for (const [g, list] of byGuild) out.push({ id: "g:" + g, label: g, items: list.map((s) => ({ id: s.id, name: s.name, url: s.url, keywords: "" })) });
+    return out.map((g) => ({ ...g, items: g.items.filter((s) => !query || s.name.toLowerCase().includes(query) || s.keywords.includes(query)) })).filter((g) => g.items.length);
+  }, [stickers, query]);
+  const send = (s: { id: string; name: string; url: string }) => onSticker?.({ id: s.id, name: s.name, url: s.url });
+  return (
+    <>
+      <div className="px-2.5 pt-2">
+        <div className="relative">
+          <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
+          <input ref={search} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sticker suchen …" className="field !h-8 !py-1 !pl-8 !text-[13px]"
+            onKeyDown={(e) => { if (e.key === "Enter" && groups[0]?.items[0]) { e.preventDefault(); send(groups[0].items[0]); } }} />
+        </div>
+      </div>
+      <div className="h-[300px] overflow-y-auto px-2 pb-2" role="list" aria-label="Sticker">
+        {groups.length ? groups.map((g) => (
+          <div key={g.id}>
+            <div className="section-label pt-2.5 pb-1 px-1 flex items-center gap-1.5">
+              {g.icon ? <img src={g.icon} alt="" className="w-4 h-4 object-contain" /> : <StickerIcon size={13} />}
+              {g.label}
+              {g.id === "nexus" && <span className="text-fg-subtle font-normal">· mit Nexi</span>}
+            </div>
+            <div className="grid grid-cols-3 gap-1">
+              {g.items.map((s) => (
+                <button key={s.id} type="button" title={s.name} aria-label={`Sticker ${s.name} senden`} data-sticker={s.id}
+                  className="press lift p-1 rounded-xl hover:bg-bg-hover focus-visible:bg-bg-hover"
+                  onMouseEnter={() => setHover({ name: s.name, url: s.url, group: g.label })} onFocus={() => setHover({ name: s.name, url: s.url, group: g.label })}
+                  onClick={() => send(s)}>
+                  <img src={s.url} alt={s.name} loading="lazy" draggable={false} className="w-full aspect-square object-contain" />
                 </button>
               ))}
             </div>
-          ) : (
-            <div className="h-full flex flex-col items-center justify-center text-center gap-2 px-6">
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-brand" style={{ background: "color-mix(in oklab, var(--brand) 14%, transparent)" }}><StickerIcon size={22} /></div>
-              <div className="text-[14px] font-semibold text-fg-strong">Noch keine Sticker</div>
-              <div className="text-[12.5px] text-fg-muted">Lade welche in den Server-Einstellungen hoch.</div>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+          </div>
+        )) : (
+          <div className="h-full flex flex-col items-center justify-center text-center text-fg-muted text-[13px] gap-1"><span className="text-3xl">🔍</span>Kein Sticker für „{q}“</div>
+        )}
+        {!query && !stickers.length && (
+          <div className="mt-3 mx-1 rounded-xl px-3 py-2.5 text-[12px] text-fg-muted flex items-center gap-2" style={{ background: "color-mix(in oklab, var(--brand) 8%, transparent)" }}>
+            <StickerIcon size={14} className="text-brand shrink-0" />Eigene Sticker lädst du in den Server-Einstellungen hoch.
+          </div>
+        )}
+      </div>
+      <div className="h-11 px-3 flex items-center gap-2.5 border-t border-[var(--separator)] bg-bg-1">
+        {hover ? <>
+          <img src={hover.url} alt="" className="w-7 h-7 object-contain" />
+          <span className="text-[13px] text-fg-strong font-medium truncate">{hover.name}</span>
+          <span className="text-[12px] text-fg-subtle truncate">· {hover.group}</span>
+        </> : <span className="text-[12.5px] text-fg-subtle">Tippe auf einen Sticker, um ihn zu senden</span>}
+      </div>
+    </>
   );
 }

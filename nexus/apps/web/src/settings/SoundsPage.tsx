@@ -4,6 +4,9 @@ import { Play, Square, PhoneIncoming, PhoneOutgoing, Bell, Check } from "lucide-
 import { Button, IconButton, Switch } from "../components/ui";
 import { motion, AnimatePresence, springBouncy } from "../design/motion";
 import { UI_SOUNDS, UI_SOUND_THEMES, playUi, startRing, setUiSoundPrefs, useUiSoundPrefs, type UiSound, type UiSoundTheme } from "../design/sounds";
+import { NOTIFY_SOUNDS, normalizeNotifySound, playNotifySound } from "../premium";
+import { useStore } from "../store";
+import { api } from "../api";
 import { Group, Row, Slider, ChoiceCard, PageHeader, type SettingsItem } from "./kit";
 
 const CATS: { title: string; ids: UiSound[] }[] = [
@@ -122,12 +125,7 @@ export default function SoundsPage({ item, onOpenNotify }: { item: SettingsItem;
         ))}
       </div>
 
-      <Group>
-        <Row label="Benachrichtigungston" description="Der Ton bei Erwähnungen und Direktnachrichten (auch eigene Töne) wird unter Benachrichtigungen eingestellt."
-          icon={<span className="w-8 h-8 rounded-full flex items-center justify-center bg-warn/15 text-warn"><Bell size={15} /></span>}>
-          <Button kind="secondary" size="sm" onClick={onOpenNotify}>Öffnen</Button>
-        </Row>
-      </Group>
+      <NotifyPicker onOpenNotify={onOpenNotify} />
     </div>
   );
 }
@@ -140,5 +138,57 @@ function RingButton({ active, onClick }: { active: boolean; onClick: () => void 
         {active && <motion.span className="absolute -bottom-1 left-0 h-[2px] rounded-full bg-current opacity-70" initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 3, ease: "linear" }} />}
       </span>
     </Button>
+  );
+}
+
+/** Auswahl des Benachrichtigungstons (Erwähnungen, Direktnachrichten): Karte wählt + spielt, ▶ hört nur vor. */
+function NotifyPicker({ onOpenNotify }: { onOpenNotify: () => void }) {
+  const prefs = useStore((s) => s.me?.prefs) ?? {};
+  const stored = normalizeNotifySound(prefs.notifySound);
+  const [sel, setSel] = useState(stored);
+  const [hot, setHot] = useState<string | null>(null);
+  useEffect(() => setSel(stored), [stored]);
+  const vol = (prefs.notifyVolume ?? 50) / 200;
+  const hear = (id: string) => { playNotifySound(id, vol || 0.2); setHot(id); window.setTimeout(() => setHot((h) => (h === id ? null : h)), 600); };
+  const pick = async (id: string) => {
+    setSel(id); hear(id);
+    try { await api("/me", { method: "PATCH", body: { prefs: { notifySound: id } } }); await useStore.getState().loadMe(); } catch { /* bleibt lokal gewählt */ }
+  };
+  const custom = sel.startsWith("url:");
+  return (
+    <Group title="Benachrichtigungston" description="Erklingt bei Erwähnungen und Direktnachrichten. Kurz, weich und gut erkennbar – wie am Handy." flush>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 p-2.5" role="group" aria-label="Benachrichtigungston">
+        {Object.entries(NOTIFY_SOUNDS).map(([id, s]) => {
+          const on = sel === id;
+          return (
+            <div key={id} className="relative group">
+              <ChoiceCard selected={on} onClick={() => pick(id)} layoutGroup="notify-sound" label={s.label} className="w-full !p-0">
+                <div className="flex items-center gap-2.5 h-[52px] pl-2 pr-9">
+                  <span className="w-9 h-9 shrink-0 rounded-[10px] flex items-center justify-center text-[18px] leading-none"
+                    style={{ background: on ? "color-mix(in oklab, var(--brand) 18%, transparent)" : "var(--bg-3)" }}>
+                    <motion.span animate={hot === id ? { scale: [1, 1.25, 1], rotate: [0, -8, 0] } : { scale: 1 }} transition={{ duration: 0.4 }}>{s.emoji}</motion.span>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[13px] font-semibold text-fg-strong truncate">{s.label}</span>
+                    <span className="block text-[11.5px] text-fg-muted truncate">{s.desc}</span>
+                  </span>
+                </div>
+              </ChoiceCard>
+              {id !== "none" && (
+                <span className="absolute right-1.5 top-1/2 -translate-y-1/2">
+                  <IconButton label={`${s.label} probehören`} size="sm" onClick={() => hear(id)} className={hot === id ? "!text-brand" : ""}><Play size={12} fill="currentColor" /></IconButton>
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <div className="divider-x">
+        <Row label={custom ? "Eigener Ton aktiv" : "Eigener Ton & Lautstärke"} description="Eigene Audiodatei hochladen und die Lautstärke des Benachrichtigungstons einstellen."
+          icon={<span className="w-8 h-8 rounded-full flex items-center justify-center bg-warn/15 text-warn"><Bell size={15} /></span>}>
+          <Button kind="secondary" size="sm" onClick={onOpenNotify}>Öffnen</Button>
+        </Row>
+      </div>
+    </Group>
   );
 }

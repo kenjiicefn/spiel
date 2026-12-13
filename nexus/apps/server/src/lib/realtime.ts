@@ -11,6 +11,10 @@ const voice = new Map<string, Map<string, VoiceState>>(); // channelId -> states
 const voiceGuild = new Map<string, string | null>(); // channelId -> guildId
 const voiceSession = new Map<string, string>(); // userId -> voice_sessions.id (für Statistiken)
 const sessionId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+/** Mitgelieferte Soundboard-Sounds (apps/web/public/soundboard). */
+export const BUILTIN_SOUND = /^\/soundboard\/[a-z0-9-]{1,40}\.mp3$/;
+const SOUNDBOARD_COOLDOWN_MS = 1200;
+const soundboardLast = new Map<string, number>(); // userId -> letzter Soundboard-Sound
 
 export const emitToChannel = (channelId: string, ev: string, data: unknown) => io?.to(`ch:${channelId}`).emit(ev, data);
 export const emitToUser = (userId: string, ev: string, data: unknown) => io?.to(`u:${userId}`).emit(ev, data);
@@ -124,10 +128,23 @@ export function initRealtime(server: Server) {
       }
     });
     socket.on("voice:leave", () => leaveVoice(uid));
-    socket.on("soundboard", ({ channelId, url }: { channelId: string; url: string }) => {
-      if (voice.get(channelId)?.has(uid)) {
-        for (const s of voice.get(channelId)!.keys()) emitToUser(s, "soundboard", { channelId, url, userId: uid });
+    // Soundboard: nur mitgelieferte Sounds (/soundboard/<id>.mp3) oder Sounds aus der DB (eigene Server / global),
+    // nur im eigenen Call, mit Abklingzeit gegen Spam.
+    socket.on("soundboard", async (p: { channelId?: unknown; url?: unknown }) => {
+      const channelId = typeof p?.channelId === "string" ? p.channelId : "";
+      const url = typeof p?.url === "string" ? p.url : "";
+      if (!channelId || !url || url.length > 500 || !voice.get(channelId)?.has(uid)) return;
+      const now = Date.now();
+      if (now - (soundboardLast.get(uid) ?? 0) < SOUNDBOARD_COOLDOWN_MS) return;
+      soundboardLast.set(uid, now);
+      let ok = BUILTIN_SOUND.test(url);
+      if (!ok) {
+        const [row] = await sql`SELECT 1 FROM sounds s WHERE s.url = ${url}
+          AND (s.guild_id IS NULL OR s.guild_id IN (SELECT guild_id FROM members WHERE user_id = ${uid})) LIMIT 1`.catch(() => []);
+        ok = !!row;
       }
+      if (!ok || !voice.get(channelId)?.has(uid)) return;
+      for (const s of voice.get(channelId)!.keys()) emitToUser(s, "soundboard", { channelId, url, userId: uid });
     });
 
     // Direktanruf ablehnen: die anderen Teilnehmer der DM erfahren es (Klingeln stoppt beim Anrufer)

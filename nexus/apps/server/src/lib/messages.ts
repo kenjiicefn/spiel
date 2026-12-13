@@ -59,7 +59,7 @@ export async function createMessage(opts: {
 }) {
   const content = (opts.content ?? "").trim();
   if (content.length > config.maxMessageLength) throw bad(`Nachricht zu lang (max. ${config.maxMessageLength} Zeichen)`);
-  if (!content && !opts.attachments?.length && !opts.data?.poll) throw bad("Leere Nachricht");
+  if (!content && !opts.attachments?.length && !opts.data?.poll && !opts.data?.sticker) throw bad("Leere Nachricht");
   const mid = id();
   await sql`INSERT INTO messages (id, channel_id, author_id, content, kind, reply_to, attachments, data)
     VALUES (${mid}, ${opts.channelId}, ${opts.authorId}, ${content}, ${opts.kind ?? "default"}, ${opts.replyTo ?? null},

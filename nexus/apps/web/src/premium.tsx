@@ -1,6 +1,7 @@
 // Premium-Funktionen (wie Nitro, für alle freigeschaltet): Namens-Stile, Profileffekte,
 // Namensschilder, animierte Avatar-Deko, Server-Tags, Rollen-Stile, Benachrichtigungstöne, App-Icons, eigene Themes.
 import type { CSSProperties, ReactNode } from "react";
+import { normalizeNotifySound, playNotifyRecipe } from "./sound/notify";
 
 // ---------- Anzeigenamen-Stile ----------
 export const NAME_FONTS: Record<string, { label: string; css: string }> = {
@@ -138,33 +139,25 @@ export const NAMEPLATES: { id: string | null; label: string; bg: string }[] = [
 export const nameplateBg = (id?: string | null) => NAMEPLATES.find((n) => n.id === id)?.bg;
 
 // ---------- Benachrichtigungstöne (synthetisiert, keine Dateien nötig) ----------
-export const NOTIFY_SOUNDS: Record<string, { label: string; notes: [number, number, number][] }> = {
-  default: { label: "Nexus", notes: [[880, 0, 0.09], [1320, 0.09, 0.14]] },
-  ping: { label: "Ping", notes: [[1568, 0, 0.12]] },
-  chime: { label: "Glocke", notes: [[1047, 0, 0.25], [1319, 0.08, 0.25], [1568, 0.16, 0.3]] },
-  pop: { label: "Pop", notes: [[420, 0, 0.05], [760, 0.04, 0.06]] },
-  bubble: { label: "Blubb", notes: [[600, 0, 0.06], [900, 0.06, 0.06], [1200, 0.12, 0.08]] },
-  retro: { label: "Retro", notes: [[523, 0, 0.07], [659, 0.07, 0.07], [784, 0.14, 0.07], [1047, 0.21, 0.12]] },
-  soft: { label: "Sanft", notes: [[660, 0, 0.35]] },
-  none: { label: "Stumm", notes: [] },
+// Natürlich klingende, kurze Töne „wie am Handy“ (Rezepte in sound/notify.ts).
+// IDs bleiben stabil gespeichert (prefs.notifySound); alte IDs werden auf ähnliche neue abgebildet.
+export const NOTIFY_SOUNDS: Record<string, { label: string; emoji: string; desc: string }> = {
+  default: { label: "Marimba", emoji: "🎵", desc: "Standard · warm" },
+  drop: { label: "Tropfen", emoji: "💧", desc: "Kurz und rund" },
+  glass: { label: "Glas", emoji: "🥂", desc: "Klares Ting" },
+  ping: { label: "Ping", emoji: "🔵", desc: "Schlicht, weich" },
+  pop: { label: "Pop", emoji: "🫧", desc: "Kleine Blase" },
+  chime: { label: "Glocke", emoji: "🔔", desc: "Zwei sanfte Glocken" },
+  soft: { label: "Hauch", emoji: "🌬️", desc: "Luftig, kaum hörbar" },
+  crystal: { label: "Kristall", emoji: "💎", desc: "Heller Lauf" },
+  knock: { label: "Klopfen", emoji: "🚪", desc: "Zweimal auf Holz" },
+  quiet: { label: "Leise", emoji: "🤫", desc: "Ein gedämpfter Ton" },
+  none: { label: "Stumm", emoji: "🔕", desc: "Kein Ton" },
 };
-let actx: AudioContext | null = null;
+export { normalizeNotifySound };
 export function playNotifySound(id: string = "default", volume = 0.25) {
   if (id.startsWith("url:")) { const a = new Audio(id.slice(4)); a.volume = Math.min(1, volume * 3); a.play().catch(() => {}); return; }
-  const s = NOTIFY_SOUNDS[id] ?? NOTIFY_SOUNDS.default;
-  if (!s.notes.length) return;
-  try {
-    actx ??= new AudioContext();
-    const t0 = actx.currentTime + 0.01;
-    for (const [freq, at, dur] of s.notes) {
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.type = id === "retro" ? "square" : "sine"; o.frequency.value = freq;
-      g.gain.setValueAtTime(0, t0 + at);
-      g.gain.linearRampToValueAtTime(id === "retro" ? volume * 0.4 : volume, t0 + at + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
-      o.connect(g).connect(actx.destination); o.start(t0 + at); o.stop(t0 + at + dur + 0.02);
-    }
-  } catch { /* kein Audio verfügbar */ }
+  try { playNotifyRecipe(id, volume); } catch { /* kein Audio verfügbar */ }
 }
 
 // ---------- App-Icons ----------

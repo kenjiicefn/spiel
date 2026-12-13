@@ -10,6 +10,8 @@ import { emitToChannel, emitToGuild, refreshGuildRooms } from "../lib/realtime.j
 
 const attachment = z.object({ id: z.string(), name: z.string(), size: z.number(), mime: z.string() });
 const lastSent = new Map<string, number>();
+/** Eingebaute Sticker (apps/web/public/stickers/nexus/<id>.svg) */
+const NEXUS_STICKER = /^\/stickers\/nexus\/([a-z0-9-]{1,40})\.svg$/;
 
 export default async function messageRoutes(app: FastifyInstance) {
   app.get("/api/channels/:cid/messages", async (req) => {
@@ -29,7 +31,7 @@ export default async function messageRoutes(app: FastifyInstance) {
     const b = z.object({
       content: z.string().default(""), attachments: z.array(attachment).max(10).optional(), replyTo: z.string().nullable().optional(),
       poll: z.object({ question: z.string().min(1).max(300), options: z.array(z.string().min(1).max(55)).min(2).max(10), multi: z.boolean().default(false) }).optional(),
-      sticker: z.object({ id: z.string(), url: z.string(), name: z.string() }).optional(),
+      sticker: z.object({ id: z.string().max(64), url: z.string().max(500), name: z.string().max(64) }).optional(),
     }).parse(req.body);
     const { perms, channel } = await requireChannelPerm(uid, cid, P.SEND_MESSAGES);
     if (channel.type === "announcement" && !has(perms, P.MANAGE_MESSAGES)) throw forbid("Nur Moderatoren können hier posten");
@@ -50,7 +52,17 @@ export default async function messageRoutes(app: FastifyInstance) {
     }
     const data: Record<string, unknown> = {};
     if (b.poll) data.poll = b.poll;
-    if (b.sticker) data.sticker = b.sticker;
+    if (b.sticker) {
+      // Eingebautes Nexus-Paket (öffentliche SVGs) oder ein Server-Sticker aus einem Server, in dem du Mitglied bist
+      const nx = b.sticker.url.match(NEXUS_STICKER);
+      if (nx && b.sticker.id === `nexus:${nx[1]}`) data.sticker = { id: b.sticker.id, url: b.sticker.url, name: b.sticker.name };
+      else {
+        const [st] = await sql`SELECT e.id, e.url, e.name FROM emojis e JOIN members m ON m.guild_id = e.guild_id AND m.user_id = ${uid}
+          WHERE e.id = ${b.sticker.id} AND e.kind = 'sticker'`;
+        if (!st) throw bad("Unbekannter Sticker");
+        data.sticker = { id: st.id, url: st.url, name: st.name };
+      }
+    }
     return createMessage({ channelId: cid, authorId: uid, content: b.content, attachments: b.attachments, replyTo: b.replyTo, data });
   });
 

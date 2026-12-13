@@ -5,6 +5,7 @@
 import { useSyncExternalStore } from "react";
 import { useStore } from "../store";
 import { api } from "../api";
+import { BODY, breath, strike, impulse as softImpulse, type Bus } from "../sound/engine";
 
 export type UiSound =
   | "send" | "receive" | "mention"
@@ -120,23 +121,13 @@ function audio() {
     master.connect(tone).connect(comp).connect(ctx.destination);
     // kleiner, heller Raum (synthetische Impulsantwort) für Luftigkeit
     verb = ctx.createConvolver();
-    verb.buffer = impulse(ctx, 0.9, 3.2);
+    verb.buffer = softImpulse(ctx, 0.9, 3.2);
     verbSend = ctx.createGain();
     verbSend.gain.value = 0.16;
     verbSend.connect(verb).connect(master);
   }
   if (ctx.state === "suspended") ctx.resume().catch(() => {});
   return ctx;
-}
-
-function impulse(c: AudioContext, seconds: number, decay: number) {
-  const len = Math.floor(c.sampleRate * seconds);
-  const buf = c.createBuffer(2, len, c.sampleRate);
-  for (let ch = 0; ch < 2; ch++) {
-    const d = buf.getChannelData(ch);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay) * (i < 40 ? i / 40 : 1);
-  }
-  return buf;
 }
 
 /** Erst nach einer Nutzergeste darf Audio starten. Einmal global aufrufen (macht App.tsx). */
@@ -238,24 +229,32 @@ function noise(c: AudioContext, t0: number, o: { at?: number; dur: number; gain:
 // Noten (Hz)
 const N = { C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, B5: 987.77, C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, A4: 440, F4: 349.23, E4: 329.63, G4: 392, B4: 493.88, D4: 293.66 };
 
+const bus = (c: AudioContext): Bus => ({ c, out: master!, verb: verbSend });
+
 const MOTIF = [329.63 * 2, 493.88 * 2, 659.25 * 2]; // E5 · H5 · E6 – das Nexus-Motiv
 
 const RECIPES: Record<UiSound, (c: AudioContext, t: number, v: number) => void> = {
-  // kurzer, aufsteigender Luftzug mit weichem Tropfen
+  // kurzer Luftzug mit kleinem, weichem Tropfen (natürlich statt Piepton)
   send: (c, t, v) => {
-    noise(c, t, { dur: 0.11, gain: 0.08, from: 900, to: 4200, q: 0.8 }, v);
-    tone(c, t, { f: N.E5, glide: N.B5, glideTime: 0.07, dur: 0.12, gain: 0.22, verb: 0.3, lp: 4000 }, v);
+    if (theme === "arcade") { tone(c, t, { f: N.E5, glide: N.B5, glideTime: 0.07, dur: 0.12, gain: 0.22 }, v); return; }
+    const b = bus(c), k = theme === "soft" ? 0.75 : 1;
+    breath(b, t, { dur: 0.085, gain: 0.04 * v, from: 1300 * k, to: 4200 * k, q: 0.7 });
+    strike(b, t + 0.008, { f: 1180 * k, dur: 0.13, gain: 0.2 * v, partials: BODY.pure, glideFrom: 0.55, glideTime: 0.035, attack: 0.003, verb: 0.22, lp: theme === "soft" ? 2600 : 5000 });
   },
-  // zwei sanfte Glockentöne (Quinte abwärts → Terz), warm
+  // zwei warme Marimba-Töne (Quarte aufwärts)
   receive: (c, t, v) => {
-    tone(c, t, { f: N.G5, dur: 0.32, gain: 0.26, bell: 1.2, ratio: 2, verb: 0.6, lp: 5200 }, v);
-    tone(c, t, { f: N.C6, at: 0.085, dur: 0.42, gain: 0.22, bell: 1.0, ratio: 2, verb: 0.7, lp: 5200 }, v);
+    if (theme === "arcade") { tone(c, t, { f: N.G5, dur: 0.2, gain: 0.26 }, v); tone(c, t, { f: N.C6, at: 0.085, dur: 0.24, gain: 0.22 }, v); return; }
+    const b = bus(c), k = theme === "soft" ? 0.75 : 1, lp = theme === "soft" ? 2800 : 6000;
+    strike(b, t, { f: N.G5 * k, dur: 0.45, gain: 0.27 * v, partials: BODY.marimba, attack: 0.003, verb: 0.3, lp });
+    strike(b, t + 0.09, { f: N.C6 * k, dur: 0.6, gain: 0.23 * v, partials: BODY.marimba, attack: 0.003, verb: 0.4, lp });
   },
-  // heller Dreiklang, etwas präsenter
+  // klares Glas-„Ting-Ting“ – präsenter als receive, aber nicht schrill
   mention: (c, t, v) => {
-    tone(c, t, { f: N.C6, dur: 0.3, gain: 0.26, bell: 1.6, ratio: 3.5, verb: 0.7 }, v);
-    tone(c, t, { f: N.E6, at: 0.075, dur: 0.32, gain: 0.24, bell: 1.4, ratio: 3.5, verb: 0.7 }, v);
-    tone(c, t, { f: N.G6, at: 0.15, dur: 0.55, gain: 0.22, bell: 1.2, ratio: 3.5, verb: 0.9 }, v);
+    if (theme === "arcade") { [N.C6, N.E6, N.G6].forEach((f, i) => tone(c, t, { f, at: i * 0.075, dur: 0.22, gain: 0.24 }, v)); return; }
+    const b = bus(c), k = theme === "soft" ? 0.75 : 1, lp = theme === "soft" ? 3200 : 9000;
+    strike(b, t, { f: N.E6 * k, dur: 0.7, gain: 0.2 * v, partials: BODY.glass, attack: 0.002, verb: 0.45, lp });
+    strike(b, t + 0.085, { f: N.E6 * 1.5 * k, dur: 0.9, gain: 0.18 * v, partials: BODY.glass, attack: 0.002, verb: 0.55, lp });
+    strike(b, t + 0.085, { f: N.E5 * k, dur: 0.6, gain: 0.08 * v, partials: BODY.marimba, attack: 0.003, verb: 0.3, lp: 3000 });
   },
   // aufsteigende, weiche Zweiklang-„Tür auf“
   join: (c, t, v) => {
@@ -323,10 +322,12 @@ const RECIPES: Record<UiSound, (c: AudioContext, t: number, v: number) => void> 
     tone(c, t, { f: N.E5, glide: N.E6, glideTime: 0.18, dur: 0.24, gain: 0.12, lp: 5000, verb: 0.5 }, v);
     tone(c, t, { f: N.B5, at: 0.18, dur: 0.4, gain: 0.16, bell: 0.9, verb: 0.7 }, v);
   },
-  // dezenter Zweiklang für System-Hinweise (Erinnerungen, Aufgaben fällig)
+  // zwei weiche Glocken (Quarte aufwärts) für System-Hinweise (Erinnerungen, Aufgaben fällig)
   notify: (c, t, v) => {
-    tone(c, t, { f: N.B5, dur: 0.28, gain: 0.2, bell: 0.8, ratio: 3, verb: 0.6 }, v);
-    tone(c, t, { f: N.E6, at: 0.11, dur: 0.5, gain: 0.18, bell: 0.7, ratio: 3, verb: 0.75 }, v);
+    if (theme === "arcade") { tone(c, t, { f: N.B5, dur: 0.2, gain: 0.2 }, v); tone(c, t, { f: N.E6, at: 0.11, dur: 0.3, gain: 0.18 }, v); return; }
+    const b = bus(c), k = theme === "soft" ? 0.75 : 1, lp = theme === "soft" ? 3000 : 7000;
+    strike(b, t, { f: N.B5 * k, dur: 0.8, gain: 0.22 * v, partials: BODY.bell, attack: 0.003, verb: 0.45, lp });
+    strike(b, t + 0.12, { f: N.E6 * k, dur: 1.0, gain: 0.2 * v, partials: BODY.bell, attack: 0.003, verb: 0.55, lp });
   },
   // „Häkchen“: kurzer Klick + helle Terz nach oben
   complete: (c, t, v) => {

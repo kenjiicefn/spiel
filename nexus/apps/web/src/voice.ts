@@ -3,6 +3,7 @@ import { Room, RoomEvent, Track, VideoPresets, type RemoteTrack, type Participan
 import { create } from "zustand";
 import { api, getSocket } from "./api";
 import { playUi } from "./design/sounds";
+import { playIncomingSound } from "./sound/soundboard";
 
 interface VoiceStore {
   room: Room | null; channelId: string | null; channelName: string; guildId: string | null;
@@ -175,9 +176,9 @@ export function playSound(url: string) {
 
 /** Called whenever the realtime socket is (re)created. */
 export function bindVoiceSocket(s: ReturnType<typeof getSocket>) {
-  s.on("soundboard", ({ url, entrance }: { url: string; entrance?: boolean }) => {
+  s.on("soundboard", ({ url, entrance, userId, channelId }: { url: string; entrance?: boolean; userId?: string; channelId?: string }) => {
     if (useVoice.getState().deafened) return;
-    const a = new Audio(url); if (entrance) a.volume = 0.6; a.play().catch(() => {});
+    playIncomingSound(url, { entrance, userId, channelId });
   });
   s.on("call:declined", (p: { channelId: string; userId: string }) => callEvents.dispatchEvent(new CustomEvent("declined", { detail: p })));
 }

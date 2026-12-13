@@ -2,10 +2,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Track, ConnectionQuality, type Participant, type TrackPublication } from "livekit-client";
 import { Volume2, Mic2, Maximize2, MicOff, PhoneOff, Video, VideoOff, ScreenShare, ScreenShareOff, Mic, Music, MessageSquare, Sparkles, Pin, PinOff, Users, Phone } from "lucide-react";
 import { useStore, type Channel } from "../store";
-import { useVoice, joinVoice, leaveVoice, toggleMute, toggleVideo, toggleScreen, setUserVolume, playSound, setVideoBg } from "../voice";
+import { useVoice, joinVoice, leaveVoice, toggleMute, toggleVideo, toggleScreen, setUserVolume, setVideoBg } from "../voice";
 import { Avatar, Button, Badge, toast } from "../components/ui";
 import { motion, AnimatePresence, spring, springSnappy, tween, DUR } from "../design/motion";
 import ChatView from "./ChatView";
+import { SoundboardPanel, SoundboardActivity } from "../sound/Soundboard";
 
 type TileT = { key: string; p: Participant; pub?: TrackPublication; screen?: boolean };
 
@@ -103,6 +104,7 @@ export default function VoiceView({ channel }: { channel: Channel }) {
           </div>
         )}
 
+        <SoundboardActivity channelId={channel.id} guildSounds={guild?.sounds ?? []} nameOf={(uid) => (uid === me?.id ? "Du" : memberMap[uid ?? ""]?.nick ?? memberMap[uid ?? ""]?.display_name ?? "Jemand")} />
         <ControlPill guildSounds={guild?.sounds ?? []} onScreen={() => (v.screen ? toggleScreen() : openModal("screenShare"))} />
       </div>
       <AnimatePresence>
@@ -207,12 +209,8 @@ function ControlPill({ guildSounds, onScreen }: { guildSounds: any[]; onScreen: 
           <CtrlBtn label="Soundboard" hideTip={pop === "sounds"} active={pop === "sounds"} onClick={() => setPop(pop === "sounds" ? "" : "sounds")}><Music size={20} /></CtrlBtn>
           <AnimatePresence>
             {pop === "sounds" && (
-              <motion.div className="absolute bottom-[60px] left-1/2 -translate-x-1/2 glass-strong shadow-3 rounded-2xl p-3 w-72" initial={{ opacity: 0, y: 8, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6, scale: 0.96 }} transition={springSnappy}>
-                <div className="section-label pb-2">Soundboard</div>
-                <div className="grid grid-cols-3 gap-1.5">
-                  {guildSounds.map((s: any) => <button key={s.id} onClick={() => playSound(s.url)} className="press bg-bg-3 hover:bg-bg-active rounded-lg px-2 py-2 text-[12px] truncate">{s.emoji} {s.name}</button>)}
-                </div>
-                {!guildSounds.length && <div className="text-[12.5px] text-fg-muted">Noch keine Sounds. Füge welche in den Server-Einstellungen hinzu.</div>}
+              <motion.div className="absolute bottom-[60px] left-1/2 -translate-x-1/2" initial={{ opacity: 0, y: 8, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6, scale: 0.96 }} transition={springSnappy}>
+                <SoundboardPanel guildSounds={guildSounds} onClose={() => setPop("")} />
               </motion.div>
             )}
           </AnimatePresence>
