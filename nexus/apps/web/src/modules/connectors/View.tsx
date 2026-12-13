@@ -2,7 +2,8 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Plug, Search, X, ShieldCheck, Webhook, Link2, Star, LayoutGrid, CircleCheck } from "lucide-react";
 import { useStore } from "../../store";
-import { Badge, EmptyState, Skeleton, Kbd, toast } from "../../components/ui";
+import { Badge, Skeleton, Kbd, toast, PageHeader, useIsMobile } from "../../components/ui";
+import { HubEmpty, rise } from "../tasks/hubkit";
 import { motion, AnimatePresence } from "../../design/motion";
 import { playUi } from "../../design/sounds";
 import { useCatalog, ProviderTile, statusOf, cx, searchScore, searchTerms, authKindOf, AUTH_KINDS, CATEGORY_ICONS, type Provider, type Status, type AuthKind } from "./shared";
@@ -18,6 +19,7 @@ const matchesKind = (p: Provider, k: Kind) => k === "all" || (k === "hook" ? !!p
 
 export default function ConnectorsView({ guild }: { guild: any }) {
   const gid = guild.id;
+  const mobile = useIsMobile();
   const me = useStore((s) => s.me);
   const { data, error, load } = useCatalog(gid);
   const [q, setQ] = useState("");
@@ -100,37 +102,38 @@ export default function ConnectorsView({ guild }: { guild: any }) {
     { id: "Verbunden", label: "Verbunden", icon: CircleCheck },
   ];
 
+  const searchBox = (
+    <div className="relative w-full">
+      <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
+      <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Dienst suchen …" aria-label="Dienst suchen"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") { setQ(""); (e.target as HTMLInputElement).blur(); }
+          if (e.key === "Enter" && list[0]) openP(list[0].id);
+        }}
+        className="field h-10 md:h-8 pl-9 pr-8 text-[13px]" />
+      {q ? <button className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-fg-subtle hover:text-fg" onClick={() => setQ("")} aria-label="Suche leeren"><X size={14} /></button>
+        : <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none max-md:hidden"><Kbd>/</Kbd></span>}
+    </div>
+  );
+
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      <div className="h-14 px-5 flex items-center gap-3 shrink-0 border-b border-[var(--separator)]">
-        <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-white shrink-0" style={{ background: `linear-gradient(135deg, ${COLOR}, color-mix(in oklab, ${COLOR} 60%, #000))` }}><Plug size={17} /></div>
-        <h1 className="text-[17px] font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Konnektoren</h1>
-        <div className="flex-1" />
-        <div className="relative w-[320px] max-w-[42vw]">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-          <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Dienst suchen …" aria-label="Dienst suchen"
-            onKeyDown={(e) => {
-              if (e.key === "Escape") { setQ(""); (e.target as HTMLInputElement).blur(); }
-              if (e.key === "Enter" && list[0]) openP(list[0].id);
-            }}
-            className="field h-8 pl-9 pr-8 text-[13px]" />
-          {q ? <button className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg" onClick={() => setQ("")} aria-label="Suche leeren"><X size={14} /></button>
-            : <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"><Kbd>/</Kbd></span>}
-        </div>
-      </div>
+      <PageHeader icon={Plug} color={COLOR} title="Konnektoren"
+        tabs={mobile ? <div className="pr-3 pb-1">{searchBox}</div> : undefined}
+        actions={mobile ? undefined : <div className="w-[320px] max-w-[42vw]">{searchBox}</div>} />
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto" style={{ scrollbarGutter: "stable" }}>
-        <div className="max-w-[1280px] mx-auto px-6 pb-12 @container">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-6 pb-12 @container overflow-x-clip">
           {/* Hero */}
-          <div className="relative mt-6 rounded-[22px] overflow-hidden surface px-7 py-6">
+          <div className="relative mt-4 md:mt-6 rounded-[22px] overflow-hidden surface px-5 py-5 md:px-7 md:py-6">
             <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(600px 220px at 12% 0%, color-mix(in oklab, ${COLOR} 22%, transparent), transparent), radial-gradient(500px 240px at 95% 120%, color-mix(in oklab, var(--brand) 22%, transparent), transparent)` }} />
             <div className="relative flex flex-wrap items-end gap-6 justify-between">
               <div className="max-w-xl">
                 <div className="text-[13px] font-medium text-fg-muted mb-1.5">Integrationen</div>
-                <h2 className="text-[26px] leading-tight font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Verbinde Nexus mit deinen Tools</h2>
+                <h2 className="text-[22px] md:text-[26px] leading-tight font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Verbinde Nexus mit deinen Tools</h2>
                 <p className="text-[14px] text-fg-muted mt-2">Zahlungen, Bestellungen, Leads und Ereignisse landen direkt im Team-Chat. Mit eigenen Entwickler-Zugängen funktionieren alle Verbindungen live – Secrets werden verschlüsselt gespeichert.</p>
               </div>
-              <div className="flex gap-3">
+              <div className="grid grid-cols-3 gap-2 md:gap-3 w-full md:w-auto">
                 <Stat icon={<Link2 size={15} />} value={connectedCount} label="aktiv" />
                 <Stat icon={<Webhook size={15} />} value={hookCount} label="Webhooks" />
                 <Stat icon={<ShieldCheck size={15} />} value={providers.length} label="Dienste" />
@@ -138,9 +141,9 @@ export default function ConnectorsView({ guild }: { guild: any }) {
             </div>
           </div>
 
-          <div ref={navRef} className="mt-5 grid gap-5 @min-[860px]:grid-cols-[238px_minmax(0,1fr)] items-start">
+          <div ref={navRef} className="mt-3 md:mt-5 grid gap-3 md:gap-5 @min-[860px]:grid-cols-[238px_minmax(0,1fr)] items-start">
             {/* Seitenleiste: Kategorien (bei schmaler Ansicht als waagerechte Leiste) */}
-            <nav className="@min-[860px]:sticky @min-[860px]:top-4 @min-[860px]:max-h-[calc(100dvh-104px)] @min-[860px]:overflow-y-auto min-w-0 -mr-1 pr-1 [scrollbar-width:thin]" aria-label="Kategorien">
+            <nav className="@max-[859px]:sticky @max-[859px]:top-0 @max-[859px]:z-10 @max-[859px]:py-2 @max-[859px]:-mx-4 @max-[859px]:px-4 @max-[859px]:bg-[color-mix(in_oklab,var(--bg-1)_72%,transparent)] @max-[859px]:backdrop-blur-xl @max-[859px]:[mask-image:linear-gradient(90deg,transparent,#000_10px,#000_calc(100%-28px),transparent)] @min-[860px]:sticky @min-[860px]:top-4 @min-[860px]:max-h-[calc(100dvh-104px)] @min-[860px]:overflow-y-auto min-w-0 -mr-1 pr-1 [scrollbar-width:thin]" aria-label="Kategorien">
               <div role="tablist" aria-label="Kategorien" aria-orientation="vertical"
                 className="flex gap-1 overflow-x-auto pb-1 -mx-1 px-1 @min-[860px]:flex-col @min-[860px]:overflow-visible @min-[860px]:pb-0 [scrollbar-width:none]">
                 {nav.map((n) => <NavItem key={n.id} active={cat === n.id} label={n.label} Icon={n.icon} count={counts.get(n.id) ?? 0} onClick={() => pick(n.id)} />)}
@@ -161,10 +164,10 @@ export default function ConnectorsView({ guild }: { guild: any }) {
                     {terms.length > 0 && <> für „<span className="text-fg">{q.trim()}</span>“</>}
                   </>}
                 </div>
-                <div className="inline-flex items-center gap-0.5 p-0.5 rounded-[10px] bg-bg-3 border border-[var(--separator)]" role="group" aria-label="Verbindungsart">
+                <div className="inline-flex items-center gap-0.5 p-0.5 rounded-[10px] bg-bg-3 border border-[var(--separator)] max-w-full overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Verbindungsart">
                   {KINDS.map((k) => (
                     <button key={k.id} aria-pressed={kind === k.id} onClick={() => { playUi("tap"); setKind(k.id); }}
-                      className={cx("press h-7 px-2.5 rounded-[8px] text-[12.5px] font-medium transition-colors inline-flex items-center gap-1.5",
+                      className={cx("press h-9 md:h-7 px-2.5 rounded-[8px] text-[12.5px] font-medium transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0",
                         kind === k.id ? "bg-bg-2 text-fg-strong shadow-1" : "text-fg-muted hover:text-fg-strong")}>
                       {k.label}{k.id !== "all" && <span className="tabular-nums text-fg-subtle text-[11.5px]">{kindCounts[k.id]}</span>}
                     </button>
@@ -175,15 +178,15 @@ export default function ConnectorsView({ guild }: { guild: any }) {
               {error && <div className="surface p-4 text-danger text-[13.5px]">{error}</div>}
               {!data && !error && (
                 <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
-                  {Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-[138px] rounded-[14px]" />)}
+                  {Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-[138px] !rounded-[14px]" style={{ animationDelay: `${i * 70}ms` }} />)}
                 </div>
               )}
               {data && !list.length && (
-                <EmptyState icon={<Search size={24} />} title={cat === "Verbunden" && !terms.length ? "Noch nichts verbunden" : "Kein Dienst gefunden"}
+                <HubEmpty icon={<Search size={28} />} color={COLOR} title={cat === "Verbunden" && !terms.length ? "Noch nichts verbunden" : "Kein Dienst gefunden"}
                   text={cat === "Verbunden" && !terms.length ? "Wähle einen Dienst aus dem Katalog und folge den Einrichtungsschritten."
                     : terms.length ? `Für „${q.trim()}“ gibt es keine Vorlage${cat !== "Alle" || kind !== "all" ? " mit diesen Filtern" : ""}. Mit „Generischer Webhook“, „Eigener OAuth2-Dienst“ oder einem MCP-Server bindest du fast alles an.`
                       : "Mit diesen Filtern gibt es keinen Dienst."}
-                  action={<button className="text-brand font-medium hover:underline" onClick={reset}>Alle Dienste zeigen</button>} />
+                  actions={<button className="press h-10 px-4 rounded-[10px] glass-subtle text-brand font-medium hover:bg-bg-hover" onClick={reset}>Alle Dienste zeigen</button>} />
               )}
               {data && list.length > 0 && (
                 <motion.div key={`${cat}|${kind}|${grouped}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}>
@@ -223,7 +226,7 @@ function CatIcon({ c }: { c: string }) {
 function NavItem({ active, label, Icon, count, dim, onClick }: { active: boolean; label: string; Icon: React.ComponentType<{ size?: number; className?: string }>; count: number; dim?: boolean; onClick: () => void }) {
   return (
     <button role="tab" aria-selected={active} onClick={onClick}
-      className={cx("press shrink-0 h-8 @min-[860px]:h-[30px] pl-2.5 pr-2 rounded-[9px] text-[13px] font-medium transition-colors flex items-center gap-2 whitespace-nowrap text-left",
+      className={cx("press shrink-0 h-10 @min-[860px]:h-[30px] pl-2.5 pr-2 rounded-[9px] text-[13px] font-medium transition-colors flex items-center gap-2 whitespace-nowrap text-left",
         "border @min-[860px]:border-0 @min-[860px]:w-full",
         active ? "bg-brand text-brand-fg border-transparent shadow-1" : cx("border-[var(--separator)] hover:bg-bg-hover hover:text-fg-strong", dim ? "text-fg-subtle" : "text-fg-muted"))}>
       <Icon size={15} className="shrink-0 opacity-90" />
@@ -235,15 +238,15 @@ function NavItem({ active, label, Icon, count, dim, onClick }: { active: boolean
 
 function Grid({ items, statuses, onOpen }: { items: Provider[]; statuses: Map<string, Status>; onOpen: (id: string) => void }) {
   return (
-    <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
-      {items.map((p) => <ProviderCard key={p.id} p={p} status={statuses.get(p.id)!} onOpen={onOpen} />)}
+    <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))]">
+      {items.map((p, i) => <ProviderCard key={p.id} p={p} status={statuses.get(p.id)!} onOpen={onOpen} i={i} />)}
     </div>
   );
 }
 
 function Stat({ icon, value, label }: { icon: React.ReactNode; value: number; label: string }) {
   return (
-    <div className="glass-subtle rounded-2xl px-4 py-2.5 min-w-[92px]">
+    <div className="glass-subtle spotlight rounded-2xl px-3 md:px-4 py-2.5 md:min-w-[92px] min-w-0">
       <div className="flex items-center gap-1.5 text-fg-muted text-[12px]">{icon}{label}</div>
       <div className="text-[22px] font-semibold text-fg-strong tabular-nums tracking-tight">{value}</div>
     </div>
@@ -251,13 +254,13 @@ function Stat({ icon, value, label }: { icon: React.ReactNode; value: number; la
 }
 
 /** Karte; „content-visibility“ lässt den Browser Karten außerhalb des Sichtbereichs überspringen (flüssig bei ~200 Diensten). */
-const ProviderCard = memo(function ProviderCard({ p, status, onOpen }: { p: Provider; status: Status; onOpen: (id: string) => void }) {
+const ProviderCard = memo(function ProviderCard({ p, status, onOpen, i }: { p: Provider; status: Status; onOpen: (id: string) => void; i: number }) {
   const k = AUTH_KINDS[authKindOf(p)];
   const showStatus = status.tone !== "neutral";
   return (
     <button onClick={() => onOpen(p.id)} data-testid={`provider-${p.id}`}
-      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 138px" }}
-      className="surface lift press text-left p-4 flex flex-col gap-2.5 min-h-[138px] focus-visible:outline-2 focus-visible:outline-brand">
+      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 138px", ...(i < 12 ? rise(i).style : {}) }}
+      className={(i < 12 ? "animate-slide-up " : "") + "surface lift spotlight press text-left p-4 flex flex-col gap-2.5 min-h-[138px] focus-visible:outline-2 focus-visible:outline-brand"}>
       <div className="flex items-start gap-3">
         <ProviderTile p={p} size={42} badge />
         <div className="min-w-0 flex-1">

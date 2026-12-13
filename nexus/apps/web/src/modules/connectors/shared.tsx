@@ -104,8 +104,8 @@ export function ProviderTile({ p, size = 44, badge = false }: { p: Pick<Provider
         {Icon ? <Icon size={size * 0.48} strokeWidth={2} /> : mono}
       </div>
       {Cat && (
-        <span className="absolute -right-1 -bottom-1 rounded-full flex items-center justify-center text-white"
-          style={{ width: size * 0.42, height: size * 0.42, background: "#26262d", boxShadow: "0 0 0 1px rgb(255 255 255 / .14), 0 2px 5px rgb(0 0 0 / .3)" }}>
+        <span className="absolute -right-1 -bottom-1 rounded-full flex items-center justify-center text-fg-muted"
+          style={{ width: size * 0.42, height: size * 0.42, background: "var(--cat-badge-bg, var(--bg-3))", boxShadow: "0 0 0 1px var(--separator), 0 0 0 2px var(--bg-2), 0 2px 5px rgb(20 25 60 / .18)" }}>
           <Cat size={size * 0.24} strokeWidth={2.2} />
         </span>
       )}

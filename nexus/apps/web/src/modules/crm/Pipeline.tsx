@@ -104,7 +104,7 @@ export function Pipeline({ guildId, deals, setDeals, loading, onOpen, onNew, onL
 
   return (
     <div className="flex-1 min-h-0 overflow-x-auto overflow-y-hidden">
-      <div className="flex gap-3 h-full px-5 pb-5 pt-1 min-w-max">
+      <div className="flex gap-3 h-full px-4 md:px-5 pb-5 pt-1 min-w-max max-md:snap-x max-md:snap-mandatory">
         {STAGES.map((s) => {
           const list = columns[s.id] ?? [];
           const all = deals.filter((d) => d.stage === s.id);
@@ -113,7 +113,7 @@ export function Pipeline({ guildId, deals, setDeals, loading, onOpen, onNew, onL
           const over = drag?.stage === s.id;
           const closed = s.id === "gewonnen" || s.id === "verloren";
           return (
-            <div key={s.id} className="w-[272px] shrink-0 flex flex-col min-h-0 rounded-2xl transition-colors"
+            <div key={s.id} className="w-[84vw] max-w-[320px] md:w-[272px] max-md:snap-start shrink-0 flex flex-col min-h-0 rounded-2xl transition-colors"
               style={{ background: over ? `color-mix(in oklab, ${s.color} 9%, var(--bg-hover))` : "color-mix(in oklab, var(--bg-2) 45%, transparent)", boxShadow: over ? `inset 0 0 0 1.5px color-mix(in oklab, ${s.color} 55%, transparent)` : "inset 0 0 0 1px var(--separator)" }}>
               <div className="px-3.5 pt-3 pb-2.5">
                 <div className="flex items-center gap-2">
@@ -121,7 +121,7 @@ export function Pipeline({ guildId, deals, setDeals, loading, onOpen, onNew, onL
                   <span className="font-semibold text-fg-strong text-[13.5px]">{s.label}</span>
                   <span className="text-[12px] text-fg-subtle tabular-nums">{all.length}</span>
                   <div className="flex-1" />
-                  {closed ? <span className="w-6 h-6" /> : <button aria-label={`Deal in ${s.label} anlegen`} title="Deal anlegen" onClick={() => onNew(s.id)} className="press w-6 h-6 rounded-md flex items-center justify-center text-fg-subtle hover:text-fg-strong hover:bg-bg-hover"><Plus size={14} /></button>}
+                  {closed ? <span className="w-8 h-8 -mr-1" /> : <button aria-label={`Deal in ${s.label} anlegen`} title="Deal anlegen" onClick={() => onNew(s.id)} className="press w-8 h-8 -mr-1 rounded-lg flex items-center justify-center text-fg-subtle hover:text-fg-strong hover:bg-bg-hover"><Plus size={15} /></button>}
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-2">
                   <span className="text-[15px] font-semibold text-fg-strong tabular-nums tracking-tight" data-testid={`sum-${s.id}`}>{eur0(sum)}</span>
@@ -129,7 +129,7 @@ export function Pipeline({ guildId, deals, setDeals, loading, onOpen, onNew, onL
                 </div>
               </div>
               <div ref={(el) => { colRefs.current[s.id] = el; }} data-stage={s.id} className="flex-1 min-h-[80px] overflow-y-auto px-2.5 pb-3 flex flex-col gap-2">
-                {loading && !deals.length && [0, 1].map((i) => <Skeleton key={i} className="h-[92px] rounded-[14px]" />)}
+                {loading && !deals.length && [0, 1].map((i) => <Skeleton key={i} className="h-[92px] !rounded-[14px]" style={{ animationDelay: `${i * 90}ms` }} />)}
                 {list.map((d, i) => (
                   <FragmentWithPlaceholder key={d.id} show={over && drag!.index === i} h={drag?.h ?? 90}>
                     <motion.div layout="position" transition={springSnappy} data-deal={d.id}
@@ -171,7 +171,7 @@ function Placeholder({ h }: { h: number }) {
 export function DealCard({ guildId, d, lifted }: { guildId: string; d: Deal; lifted?: boolean }) {
   const overdue = d.expected_close && d.expected_close < todayIso() && !["gewonnen", "verloren"].includes(d.stage);
   return (
-    <div className={`surface p-3 select-none cursor-grab active:cursor-grabbing ${lifted ? "" : "lift"}`} style={{ borderRadius: 14 }}>
+    <div className={`surface p-3 select-none cursor-grab active:cursor-grabbing ${lifted ? "" : "lift spotlight"}`} style={{ borderRadius: 14 }}>
       <div className="text-[13.5px] font-semibold text-fg-strong leading-snug line-clamp-2">{d.title}</div>
       {(d.company_name || d.contact_name) && <div className="text-[12.5px] text-fg-muted mt-0.5 truncate">{d.company_name ?? d.contact_name}</div>}
       <div className="flex items-center gap-2 mt-2.5">

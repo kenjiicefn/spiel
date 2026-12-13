@@ -1,7 +1,8 @@
 // Modul „Kunden & Deals“: Pipeline | Kontakte | Firmen.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Building2, Download, Handshake, Search, Upload, UserPlus, Users2, Plus, TrendingUp, Trophy, Target } from "lucide-react";
-import { Button, EmptyState, IconButton, Segmented, Skeleton, Tabs } from "../../components/ui";
+import { Button, IconButton, Segmented, Tabs, Stat, StatGrid, useIsMobile } from "../../components/ui";
+import { HubEmpty, SkelRows, CountUp, rise } from "../tasks/hubkit";
 import { useStore } from "../../store";
 import { Pipeline } from "./Pipeline";
 import { RecordSheet, type RecordRef } from "./Detail";
@@ -44,11 +45,6 @@ export default function View({ guild }: { guild: any }) {
   return (
     <div className="flex-1 flex flex-col min-h-0 min-w-0">
       <ModuleHeader icon={<Users2 size={17} />} color="#0a84ff" title="Kunden & Deals">
-        <div className="relative w-[240px]">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-          <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQ("")}
-            placeholder={tab === "pipeline" ? "Deals suchen …" : tab === "contacts" ? "Name, E-Mail, Firma …" : "Firmen suchen …"} className="field h-8 pl-9 text-[13px]" aria-label="Suchen" />
-        </div>
         {tab === "contacts" && <>
           <IconButton label="CSV importieren" onClick={() => setModal({ kind: "import" })}><Upload size={16} /></IconButton>
           <IconButton label="Als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/contacts/export.csv`, "kontakte.csv")}><Download size={16} /></IconButton>
@@ -57,17 +53,22 @@ export default function View({ guild }: { guild: any }) {
         <Button icon={<Plus size={15} />} onClick={() => setModal({ kind: tab === "pipeline" ? "deal" : tab === "contacts" ? "contact" : "company" })} title={`${newLabel} anlegen (N)`}>{newLabel}</Button>
       </ModuleHeader>
 
-      <div className="px-5 pt-2 flex items-end gap-4">
-        <Tabs value={tab} onChange={setTab} tabs={[{ value: "pipeline", label: "Pipeline" }, { value: "contacts", label: "Kontakte" }, { value: "companies", label: "Firmen" }]} />
-        <div className="flex-1" />
-        {tab === "pipeline" && <div className="pb-1.5"><Segmented size="sm" value={onlyOpen} onChange={setOnlyOpen} options={[{ value: "all", label: "Alle" }, { value: "mine", label: "Meine" }]} /></div>}
+      <div className="px-4 md:px-5 pt-2 flex items-end gap-x-4 gap-y-2 flex-wrap">
+        <div className="max-w-full overflow-x-auto [scrollbar-width:none]"><Tabs value={tab} onChange={setTab} tabs={[{ value: "pipeline", label: "Pipeline" }, { value: "contacts", label: "Kontakte" }, { value: "companies", label: "Firmen" }]} /></div>
+        <div className="flex-1 max-md:hidden" />
+        {tab === "pipeline" && <div className="pb-1.5 max-md:ml-auto"><Segmented size="sm" value={onlyOpen} onChange={setOnlyOpen} options={[{ value: "all", label: "Alle" }, { value: "mine", label: "Meine" }]} /></div>}
+        <div className="relative w-full md:w-[240px] order-last md:order-none pb-1.5">
+          <Search size={15} className="absolute left-3 top-[calc(50%-3px)] -translate-y-1/2 text-fg-subtle pointer-events-none" />
+          <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQ("")}
+            placeholder={tab === "pipeline" ? "Deals suchen …" : tab === "contacts" ? "Name, E-Mail, Firma …" : "Firmen suchen …"} className="field h-10 md:h-8 pl-9 text-[13px]" aria-label="Suchen" />
+        </div>
       </div>
 
       {tab === "pipeline" && (
         <>
           <Kpis summary={summary.data} />
           {!deals.loading && !deals.data.length && !dq ? (
-            <div className="flex-1 flex items-center justify-center"><EmptyState icon={<Handshake size={26} />} title="Deine Pipeline ist noch leer" text="Lege deinen ersten Deal an und zieh ihn durch die Phasen – vom Lead bis zum Abschluss." action={<Button icon={<Plus size={15} />} onClick={() => setModal({ kind: "deal" })}>Ersten Deal anlegen</Button>} /></div>
+            <div className="flex-1 overflow-y-auto flex items-center justify-center"><HubEmpty icon={<Handshake size={28} />} color="#0a84ff" title="Deine Pipeline ist noch leer" text="Lege deinen ersten Deal an und zieh ihn durch die Phasen – vom Lead bis zum Abschluss." actions={<Button icon={<Plus size={15} />} onClick={() => setModal({ kind: "deal" })}>Ersten Deal anlegen</Button>} /></div>
           ) : (
             <Pipeline guildId={gid} loading={deals.loading} deals={onlyOpen === "mine" ? deals.data.filter((d) => d.owner_id === meId()) : deals.data} setDeals={(d) => deals.setData(onlyOpen === "mine" ? mergeDeals(deals.data, d) : d)}
               onOpen={(d) => setOpen({ kind: "deal", id: d.id })} onNew={(stage) => setModal({ kind: "deal", stage })} onLost={setLost} />
@@ -91,22 +92,28 @@ const meId = () => useStore.getState().me?.id;
 const mergeDeals = (all: any[], changed: any[]) => { const m = new Map(changed.map((d) => [d.id, d])); return all.map((d) => m.get(d.id) ?? d); };
 
 function Kpis({ summary }: { summary: any }) {
-  const items = [
-    { icon: <TrendingUp size={15} />, label: "Offene Pipeline", value: summary ? eur0(summary.pipelineCents) : null, sub: summary ? `${summary.openCount} Deals` : "" , color: "#0a84ff" },
-    { icon: <Target size={15} />, label: "Gewichtet", value: summary ? eur0(summary.weightedCents) : null, sub: "nach Wahrscheinlichkeit", color: "#bf5af2" },
-    { icon: <Trophy size={15} />, label: "Gewonnen im Monat", value: summary ? eur0(summary.wonThisMonthCents) : null, sub: summary ? `${summary.wonThisMonthCount} ${summary.wonThisMonthCount === 1 ? "Deal" : "Deals"}` : "", color: "#30d158" },
+  const loading = !summary;
+  const mobile = useIsMobile();
+  const mini = [
+    { l: "Pipeline", v: summary?.pipelineCents, c: "#0a84ff" }, { l: "Gewichtet", v: summary?.weightedCents, c: "#bf5af2" }, { l: "Gewonnen", v: summary?.wonThisMonthCents, c: "#30d158" },
   ];
-  return (
-    <div className="px-5 py-3 flex gap-3 flex-wrap">
-      {items.map((k) => (
-        <div key={k.label} className="surface px-3.5 py-2.5 flex items-center gap-3 min-w-[200px]">
-          <span className="w-8 h-8 rounded-[9px] flex items-center justify-center" style={{ background: `color-mix(in oklab, ${k.color} 16%, transparent)`, color: k.color }}>{k.icon}</span>
-          <div>
-            <div className="text-[12px] text-fg-muted">{k.label}</div>
-            {k.value == null ? <Skeleton className="h-5 w-20 mt-0.5" /> : <div className="text-[17px] font-semibold text-fg-strong tabular-nums tracking-tight leading-tight">{k.value} <span className="text-[11.5px] font-normal text-fg-subtle">{k.sub}</span></div>}
-          </div>
+  if (mobile) return (
+    <div className="px-4 py-3 grid grid-cols-3 gap-2">
+      {mini.map((m, i) => (
+        <div key={m.l} {...rise(i)} className={`${rise(i).className} surface px-2.5 py-2 min-w-0`}>
+          <div className="text-[11px] text-fg-muted truncate flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: m.c }} />{m.l}</div>
+          <div className="text-[15px] font-semibold text-fg-strong tabular-nums tracking-tight truncate mt-0.5">{loading ? <span className="skeleton block h-4 w-14 mt-1" /> : eur0(m.v)}</div>
         </div>
       ))}
+    </div>
+  );
+  return (
+    <div className="px-5 py-3">
+      <StatGrid min={190}>
+        <div {...rise(0)}><Stat className="h-full" icon={TrendingUp} color="#0a84ff" label="Offene Pipeline" loading={loading} value={summary && <CountUp value={summary.pipelineCents} format={(n) => eur0(n)} />} hint={summary ? `${summary.openCount} ${summary.openCount === 1 ? "Deal" : "Deals"}` : ""} /></div>
+        <div {...rise(1)}><Stat className="h-full" icon={Target} color="#bf5af2" label="Gewichtet" loading={loading} value={summary && <CountUp value={summary.weightedCents} format={(n) => eur0(n)} />} hint="nach Wahrscheinlichkeit" /></div>
+        <div {...rise(2)}><Stat className="h-full" icon={Trophy} color="#30d158" label="Gewonnen im Monat" loading={loading} value={summary && <CountUp value={summary.wonThisMonthCents} format={(n) => eur0(n)} />} hint={summary ? `${summary.wonThisMonthCount} ${summary.wonThisMonthCount === 1 ? "Deal" : "Deals"}` : ""} /></div>
+      </StatGrid>
     </div>
   );
 }
@@ -127,19 +134,31 @@ const TD = "px-3 py-2.5 text-[13.5px]";
 
 function TableShell({ children, loading, empty }: { children: React.ReactNode; loading: boolean; empty: React.ReactNode | null }) {
   return (
-    <div className="flex-1 overflow-y-auto px-5 pb-6 pt-3">
-      {loading ? <div className="surface p-2 space-y-2">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-11 rounded-[10px]" />)}</div> : empty ?? children}
+    <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 md:px-5 pb-6 pt-3">
+      {loading ? <SkelRows n={6} h="h-14" /> : empty ?? children}
     </div>
   );
 }
 
 function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onNew, onImport }: { gid: string; rows: any[]; loading: boolean; tag: string | null; setTag: (t: string | null) => void; searching: boolean; onOpen: (c: any) => void; onNew: () => void; onImport: () => void }) {
+  const mobile = useIsMobile();
   const list = tag ? rows.filter((r) => r.tags?.includes(tag)) : rows;
-  const empty = !rows.length ? (searching ? <EmptyState icon={<Search size={24} />} title="Nichts gefunden" text="Versuch es mit einem anderen Suchbegriff." />
-    : <EmptyState icon={<UserPlus size={26} />} title="Noch keine Kontakte" text="Leg Kontakte an oder importiere sie als CSV aus Excel oder deinem alten CRM." action={<div className="flex gap-2"><Button icon={<Plus size={15} />} onClick={onNew}>Kontakt anlegen</Button><Button kind="secondary" icon={<Upload size={15} />} onClick={onImport}>CSV importieren</Button></div>} />) : null;
+  const empty = !rows.length ? (searching ? <HubEmpty compact icon={<Search size={26} />} color="#0a84ff" title="Nichts gefunden" text="Versuch es mit einem anderen Suchbegriff." />
+    : <HubEmpty icon={<UserPlus size={28} />} color="#0a84ff" title="Noch keine Kontakte" text="Leg Kontakte an oder importiere sie als CSV aus Excel oder deinem alten CRM." actions={<><Button icon={<Plus size={15} />} onClick={onNew}>Kontakt anlegen</Button><Button kind="secondary" icon={<Upload size={15} />} onClick={onImport}>CSV importieren</Button></>} />) : null;
   return (
     <TableShell loading={loading && !rows.length} empty={empty}>
       <TagFilter rows={rows} tag={tag} setTag={setTag} />
+      {mobile ? (
+        <div className="surface overflow-hidden">
+          {list.map((c, i) => (
+            <button key={c.id} onClick={() => onOpen(c)} style={rise(i).style} className={`${rise(i).className} row-interactive w-full min-h-[60px] px-3.5 py-2.5 flex items-center gap-3 text-left border-b border-[var(--separator)] last:border-0`}>
+              <InitialsAvatar name={contactName(c)} size={36} />
+              <div className="min-w-0 flex-1"><div className="text-[14px] font-medium text-fg-strong truncate">{contactName(c)}</div><div className="text-[12.5px] text-fg-muted truncate">{[c.position, c.company_name].filter(Boolean).join(" · ") || c.email || "–"}</div></div>
+              <span className="text-[11.5px] text-fg-subtle whitespace-nowrap">{c.last_activity_at ? relTime(c.last_activity_at) : ""}</span>
+            </button>
+          ))}
+        </div>
+      ) : (
       <div className="surface overflow-hidden">
         <table className="w-full">
           <thead><tr className="border-b border-[var(--separator)]"><th className={TH}>Name</th><th className={TH}>Firma</th><th className={TH}>E-Mail</th><th className={TH}>Telefon</th><th className={TH}>Tags</th><th className={TH}>Letzte Aktivität</th><th className={TH} /></tr></thead>
@@ -158,18 +177,31 @@ function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onN
           </tbody>
         </table>
       </div>
+      )}
       <div className="text-[12px] text-fg-subtle mt-2">{list.length} {list.length === 1 ? "Kontakt" : "Kontakte"}</div>
     </TableShell>
   );
 }
 
 function CompaniesTable({ rows, loading, tag, setTag, searching, onOpen, onNew }: { rows: any[]; loading: boolean; tag: string | null; setTag: (t: string | null) => void; searching: boolean; onOpen: (c: any) => void; onNew: () => void }) {
+  const mobile = useIsMobile();
   const list = tag ? rows.filter((r) => r.tags?.includes(tag)) : rows;
-  const empty = !rows.length ? (searching ? <EmptyState icon={<Search size={24} />} title="Nichts gefunden" text="Versuch es mit einem anderen Suchbegriff." />
-    : <EmptyState icon={<Building2 size={26} />} title="Noch keine Firmen" text="Firmen bündeln Kontakte, Deals und Rechnungen eines Kunden." action={<Button icon={<Plus size={15} />} onClick={onNew}>Firma anlegen</Button>} />) : null;
+  const empty = !rows.length ? (searching ? <HubEmpty compact icon={<Search size={26} />} color="#0a84ff" title="Nichts gefunden" text="Versuch es mit einem anderen Suchbegriff." />
+    : <HubEmpty icon={<Building2 size={28} />} color="#0a84ff" title="Noch keine Firmen" text="Firmen bündeln Kontakte, Deals und Rechnungen eines Kunden." actions={<Button icon={<Plus size={15} />} onClick={onNew}>Firma anlegen</Button>} />) : null;
   return (
     <TableShell loading={loading && !rows.length} empty={empty}>
       <TagFilter rows={rows} tag={tag} setTag={setTag} />
+      {mobile ? (
+        <div className="surface overflow-hidden">
+          {list.map((c, i) => (
+            <button key={c.id} onClick={() => onOpen(c)} className={`${rise(i).className} row-interactive w-full min-h-[60px] px-3.5 py-2.5 flex items-center gap-3 text-left border-b border-[var(--separator)] last:border-0`} style={rise(i).style}>
+              <InitialsAvatar name={c.name} size={36} square />
+              <div className="min-w-0 flex-1"><div className="text-[14px] font-medium text-fg-strong truncate">{c.name}</div><div className="text-[12.5px] text-fg-muted truncate">{[c.industry, c.city].filter(Boolean).join(" · ") || "–"}</div></div>
+              {c.open_deals > 0 && <span className="text-[12.5px] text-fg-strong font-medium tabular-nums whitespace-nowrap">{eur0(c.open_cents)}</span>}
+            </button>
+          ))}
+        </div>
+      ) : (
       <div className="surface overflow-hidden">
         <table className="w-full">
           <thead><tr className="border-b border-[var(--separator)]"><th className={TH}>Firma</th><th className={TH}>Ort</th><th className={TH}>Kontakte</th><th className={`${TH} text-right`}>Offene Deals</th><th className={`${TH} text-right`}>Gewonnen</th><th className={TH}>Tags</th></tr></thead>
@@ -187,6 +219,7 @@ function CompaniesTable({ rows, loading, tag, setTag, searching, onOpen, onNew }
           </tbody>
         </table>
       </div>
+      )}
       <div className="text-[12px] text-fg-subtle mt-2">{list.length} {list.length === 1 ? "Firma" : "Firmen"}</div>
     </TableShell>
   );

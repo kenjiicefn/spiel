@@ -1,7 +1,7 @@
 // Kalender & Zeiterfassung (Modul „calendar“): Tag | Woche | Monat | Liste, Mini-Monat, Filter nach Person, Tab „Zeiten“.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Plus, Rss, Upload, Timer, Check } from "lucide-react";
-import { Button, IconButton, Segmented, Kbd, Avatar, toast, Tooltip } from "../../components/ui";
+import { Button, IconButton, Segmented, Kbd, Avatar, toast, Tooltip, PageHeader, useIsMobile } from "../../components/ui";
 import { getSocket, api } from "../../api";
 import { useStore } from "../../store";
 import { motion, AnimatePresence } from "../../design/motion";
@@ -34,7 +34,7 @@ const isoWeek = (d: Date) => {
 
 export default function View({ guild }: { guild: any }) {
   const [tab, setTab] = useState<Tab>(() => (localStorage.getItem(LS("tab")) as Tab) || "calendar");
-  const [view, setView] = useState<CalView>(() => (localStorage.getItem(LS("view")) as CalView) || "week");
+  const [view, setView] = useState<CalView>(() => (localStorage.getItem(LS("view")) as CalView) || (window.matchMedia("(max-width: 767px)").matches ? "day" : "week"));
   const [cursor, setCursor] = useState(() => new Date());
   const [miniMonth, setMiniMonth] = useState(() => startOfMonth(new Date()));
   const [dir, setDir] = useState(0);
@@ -44,6 +44,7 @@ export default function View({ guild }: { guild: any }) {
   const [modal, setModal] = useState<"feed" | "import" | null>(null);
   const [hidden, setHidden] = useState<Set<string>>(() => new Set(JSON.parse(localStorage.getItem(LS(`hidden.${guild.id}`)) ?? "[]")));
   const [timer, setTimer] = useState<{ start: string; description: string } | null>(null);
+  const mobile = useIsMobile();
   const me = useStore((s) => s.me);
   const members = (useStore((s) => s.members[guild.id]) ?? []).filter((m: any) => !m.is_bot);
   const memberMap = useMemo(() => Object.fromEntries(members.map((m: any) => [m.id, m])), [members]);
@@ -137,27 +138,27 @@ export default function View({ guild }: { guild: any }) {
   const toggleHidden = (id: string) => setHidden((h) => { const n = new Set(h); n.has(id) ? n.delete(id) : n.add(id); return n; });
 
   return (
-    <div className="flex-1 flex flex-col min-w-0" style={{ ["--cal-accent" as any]: MODULE_COLOR }}>
+    <div className="flex-1 flex flex-col min-w-0 min-h-0" style={{ ["--cal-accent" as any]: MODULE_COLOR }}>
       {/* Kopfzeile */}
-      <div className="h-14 px-5 flex items-center gap-3 shrink-0 border-b border-[var(--separator)]">
-        <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-white shrink-0" style={{ background: `linear-gradient(135deg, ${MODULE_COLOR}, color-mix(in oklab, ${MODULE_COLOR} 65%, #000))` }}><CalendarDays size={17} /></div>
-        <h1 className="text-[17px] font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Kalender</h1>
-        <div className="ml-2">
-          <Segmented<Tab> size="sm" value={tab} onChange={setTab} options={[
+      <PageHeader icon={CalendarDays} color={MODULE_COLOR}
+        title={<span className="inline-flex items-center gap-3">Kalender{!mobile && <span className="ml-1 inline-flex items-center gap-3 font-normal"><Segmented<Tab> size="sm" value={tab} onChange={setTab} options={[
             { value: "calendar", label: <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} />Termine</span> },
             { value: "time", label: <span className="inline-flex items-center gap-1.5"><Timer size={13} />Zeiten</span> },
-          ]} />
-        </div>
-        {timer && tab === "calendar" && <RunningPill start={timer.start} label={timer.description} onClick={() => setTab("time")} />}
-        <div className="flex-1" />
-        {tab === "calendar" && (
+          ]} />{timer && tab === "calendar" && <RunningPill start={timer.start} label={timer.description} onClick={() => setTab("time")} />}</span>}</span>}
+        tabs={mobile ? <div className="flex items-center gap-2 pr-3"><Segmented<Tab> size="sm" value={tab} onChange={setTab} options={[
+            { value: "calendar", label: <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} />Termine</span> },
+            { value: "time", label: <span className="inline-flex items-center gap-1.5"><Timer size={13} />Zeiten</span> },
+          ]} />{timer && tab === "calendar" && <RunningPill start={timer.start} label={timer.description} onClick={() => setTab("time")} />}
+          <div className="flex-1" />
+          {tab === "calendar" && <><IconButton label="Kalender importieren (.ics)" onClick={() => setModal("import")}><Upload size={16} /></IconButton><IconButton label="Kalender abonnieren" onClick={() => setModal("feed")}><Rss size={16} /></IconButton></>}
+        </div> : undefined}
+        actions={tab === "calendar" ? (
           <>
-            <IconButton label="Kalender importieren (.ics)" onClick={() => setModal("import")}><Upload size={16} /></IconButton>
-            <IconButton label="Kalender abonnieren" onClick={() => setModal("feed")}><Rss size={16} /></IconButton>
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => newEvent()}>Neuer Termin</Button>
+            {!mobile && <><IconButton label="Kalender importieren (.ics)" onClick={() => setModal("import")}><Upload size={16} /></IconButton>
+            <IconButton label="Kalender abonnieren" onClick={() => setModal("feed")}><Rss size={16} /></IconButton></>}
+            <Button size="sm" icon={<Plus size={14} />} onClick={() => newEvent()} aria-label="Neuer Termin" title="Neuer Termin"><span className="max-md:hidden">Neuer Termin</span></Button>
           </>
-        )}
-      </div>
+        ) : undefined} />
 
       {tab === "time" ? <TimeView guild={guild} /> : (
         <div className="flex-1 flex min-h-0">
@@ -190,18 +191,18 @@ export default function View({ guild }: { guild: any }) {
 
           <div className="flex-1 flex flex-col min-w-0">
             {/* Navigation */}
-            <div className="h-12 px-4 flex items-center gap-2 shrink-0 border-b border-[var(--separator)]">
+            <div className="min-h-12 px-3 md:px-4 max-md:py-2 flex items-center gap-2 max-md:flex-wrap shrink-0 border-b border-[var(--separator)]">
               <Button kind="secondary" size="sm" onClick={today}>Heute</Button>
               <div className="flex">
                 <IconButton size="sm" label="Zurück" onClick={() => go(-1)}><ChevronLeft size={16} /></IconButton>
                 <IconButton size="sm" label="Weiter" onClick={() => go(1)}><ChevronRight size={16} /></IconButton>
               </div>
-              <h2 className="text-[17px] font-semibold text-fg-strong tracking-tight capitalize" style={{ fontFamily: "var(--font-display)" }} data-testid="cal-title">{title}</h2>
-              {view === "week" && <span className="text-[12px] text-fg-subtle tabular-nums">KW {isoWeek(days[0])}</span>}
-              <div className="flex-1" />
-              <Segmented<CalView> size="sm" value={view} onChange={setView} options={[
+              <h2 className="text-[17px] max-md:text-[16px] font-semibold text-fg-strong tracking-tight capitalize truncate min-w-0" style={{ fontFamily: "var(--font-display)" }} data-testid="cal-title">{title}</h2>
+              {view === "week" && <span className="text-[12px] text-fg-subtle tabular-nums max-md:hidden">KW {isoWeek(days[0])}</span>}
+              <div className="flex-1 max-md:hidden" />
+              <div className="max-md:order-last max-md:w-full max-md:[&>*]:w-full max-md:[&_button]:flex-1"><Segmented<CalView> size="sm" value={view} onChange={setView} options={[
                 { value: "day", label: "Tag" }, { value: "week", label: "Woche" }, { value: "month", label: "Monat" }, { value: "list", label: "Liste" },
-              ]} />
+              ]} /></div>
             </div>
             <div className="flex-1 flex min-h-0 overflow-hidden relative">
               <AnimatePresence mode="wait" initial={false} custom={dir}>

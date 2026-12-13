@@ -5,7 +5,8 @@ import {
 } from "lucide-react";
 import { api, ApiError } from "../../api";
 import { useStore } from "../../store";
-import { Avatar, Skeleton, toast } from "../../components/ui";
+import { Avatar, Skeleton, toast, PageHeader, Stat, StatGrid, ScrollRow } from "../../components/ui";
+import { HubEmpty, CountUp, rise } from "../tasks/hubkit";
 import { motion, spring } from "../../design/motion";
 import { type Task, CheckCircle, PriorityIcon, DueChip, cx, tz, useHubUpdates } from "../tasks/shared";
 
@@ -64,15 +65,10 @@ export default function TodayView({ guild }: { guild: any }) {
 
   return (
     <div className="flex-1 flex flex-col min-w-0 min-h-0">
-      <div className="h-14 px-5 flex items-center gap-3 shrink-0 border-b border-[var(--separator)]">
-        <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-white shrink-0" style={{ background: `linear-gradient(135deg, ${COLOR}, color-mix(in oklab, ${COLOR} 65%, #000))` }}><LayoutDashboard size={17} /></div>
-        <h1 className="text-[17px] font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>Heute</h1>
-        <div className="flex-1" />
-        <span className="text-[13px] text-fg-muted hidden sm:block">{guild.name}</span>
-      </div>
+      <PageHeader title="Heute" icon={LayoutDashboard} color={COLOR} actions={<span className="text-[13px] text-fg-muted hidden sm:block truncate">{guild.name}</span>} />
 
-      <div className="flex-1 overflow-y-auto">
-        <div className="max-w-[1240px] mx-auto p-6 space-y-5">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden">
+        <div className="max-w-[1240px] mx-auto p-4 md:p-6 space-y-4 md:space-y-5">
           {/* Begrüßung + Schnellaktionen */}
           <motion.div {...tile()} className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -80,35 +76,38 @@ export default function TodayView({ guild }: { guild: any }) {
               <h2 className="text-[28px] font-semibold tracking-tight text-fg-strong mt-0.5" style={{ fontFamily: "var(--font-display)" }}>{greeting(now.getHours())}{firstName ? `, ${firstName}` : ""}</h2>
               <p className="text-[14px] text-fg-muted mt-1">{tasks.state === "ok" ? dayLine(tasks.data, events.state === "ok" ? events.data.length : null) : "Hier ist dein Überblick für heute."}</p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <ScrollRow className="w-full md:w-auto md:max-w-full">
               <QuickAction icon={<ListPlus size={13} />} label="Aufgabe" onClick={() => go("tasks")} />
               <QuickAction icon={<UserPlus size={13} />} label="Kontakt" onClick={() => go("crm")} />
               <QuickAction icon={<FilePlus2 size={13} />} label="Rechnung" onClick={() => go("invoices")} />
               <QuickAction icon={<CalendarPlus size={13} />} label="Termin" onClick={() => go("calendar")} />
-            </div>
+            </ScrollRow>
           </motion.div>
 
           {/* KPIs */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <motion.div {...tile()}><Kpi icon={<TrendingUp size={16} />} color="#30d158" label="Umsatz diesen Monat" slot={inv} module="invoices" go={go}
-              render={(d) => {
-                const diff = d.revenueLastMonthCents ? ((d.revenueThisMonthCents - d.revenueLastMonthCents) / d.revenueLastMonthCents) * 100 : null;
-                return <><Big>{eur(d.revenueThisMonthCents)}</Big><Sub>{diff === null ? "Vormonat: kein Umsatz" : <Trend pct={diff} />} <span className="text-fg-subtle">vs. Vormonat</span></Sub></>;
-              }} /></motion.div>
-            <motion.div {...tile()}><Kpi icon={<Receipt size={16} />} color="#ff9f0a" label="Offene Rechnungen" slot={inv} module="invoices" go={go}
-              render={(d) => <><Big>{eur(d.outstandingCents)}</Big><Sub>{d.overdueCount ? <span className="text-danger font-medium">{d.overdueCount} überfällig · {eur(d.overdueCents)}</span> : <span className="text-ok">Nichts überfällig</span>}</Sub></>} /></motion.div>
-            <motion.div {...tile()}><Kpi icon={<Target size={16} />} color="#0a84ff" label="Pipeline (gewichtet)" slot={deals} module="crm" go={go}
-              render={(d) => <><Big>{eur(d.weightedCents)}</Big><Sub><span className="tabular-nums">{d.openCount} offene Deals · {eur(d.pipelineCents, true)} gesamt</span></Sub></>} /></motion.div>
-            <motion.div {...tile()}><Kpi icon={<CheckSquare size={16} />} color="#30d158" label="Offene Aufgaben" slot={tasks} module="tasks" go={go}
-              render={(d) => <><Big>{d.open}</Big><Sub>{d.overdue ? <span className="text-danger font-medium tabular-nums">{d.overdue} überfällig</span> : <span className="text-ok">Nichts überfällig</span>}<span className="text-fg-subtle tabular-nums"> · {d.doneThisWeek} diese Woche erledigt</span></Sub></>} /></motion.div>
-          </div>
+          <StatGrid min={150}>
+            <div {...rise(1)}><Kpi icon={TrendingUp} color="#30d158" label="Umsatz diesen Monat" slot={inv} module="invoices" go={go}
+              value={(d) => <CountUp value={d.revenueThisMonthCents} format={(n) => eur(n)} />}
+              delta={(d) => (d.revenueLastMonthCents ? ((d.revenueThisMonthCents - d.revenueLastMonthCents) / d.revenueLastMonthCents) * 100 : null)}
+              hint={(d) => (d.revenueLastMonthCents ? "vs. Vormonat" : "Vormonat: kein Umsatz")}
+              spark={(d) => { const v = d.monthly.slice(-6).map((m) => m.cents); return v.filter(Boolean).length >= 2 ? v : []; }} /></div>
+            <div {...rise(2)}><Kpi icon={Receipt} color="#ff9f0a" label="Offene Rechnungen" slot={inv} module="invoices" go={go}
+              value={(d) => <CountUp value={d.outstandingCents} format={(n) => eur(n)} />}
+              hint={(d) => (d.overdueCount ? <span className="text-danger font-medium">{d.overdueCount} überfällig · {eur(d.overdueCents)}</span> : <span className="text-ok">Nichts überfällig</span>)} /></div>
+            <div {...rise(3)}><Kpi icon={Target} color="#0a84ff" label="Pipeline (gewichtet)" slot={deals} module="crm" go={go}
+              value={(d) => <CountUp value={d.weightedCents} format={(n) => eur(n)} />}
+              hint={(d) => <span className="tabular-nums">{d.openCount} offene Deals · {eur(d.pipelineCents, true)} gesamt</span>} /></div>
+            <div {...rise(4)}><Kpi icon={CheckSquare} color="#30d158" label="Offene Aufgaben" slot={tasks} module="tasks" go={go}
+              value={(d) => <CountUp value={d.open} />}
+              hint={(d) => <>{d.overdue ? <span className="text-danger font-medium tabular-nums">{d.overdue} überfällig</span> : <span className="text-ok">Nichts überfällig</span>}<span className="tabular-nums"> · {d.doneThisWeek} diese Woche erledigt</span></>} /></div>
+          </StatGrid>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {/* Umsatz-Chart */}
             <motion.div {...tile()} className="lg:col-span-2">
               <Panel title="Umsatz der letzten 12 Monate" icon={<TrendingUp size={15} />} action={inv.state === "ok" ? <Link onClick={() => go("invoices")}>Rechnungen</Link> : null}>
                 {inv.state === "loading" ? <Skeleton className="h-[220px] w-full" /> : inv.state === "ok" ? <RevenueChart monthly={inv.data.monthly} /> :
-                  <Placeholder icon={<Receipt size={20} />} text="Sobald du Rechnungen stellst, siehst du hier deine Umsatzentwicklung." cta="Zu Angebote & Rechnungen" onClick={() => go("invoices")} error={inv.state === "error" ? inv.msg : undefined} />}
+                  <Placeholder icon={<Receipt size={26} />} text="Sobald du Rechnungen stellst, siehst du hier deine Umsatzentwicklung." cta="Zu Angebote & Rechnungen" onClick={() => go("invoices")} error={inv.state === "error" ? inv.msg : undefined} />}
               </Panel>
             </motion.div>
 
@@ -116,7 +115,7 @@ export default function TodayView({ guild }: { guild: any }) {
             <motion.div {...tile()} className="lg:row-span-2">
               <Panel title="Meine Aufgaben" icon={<CheckSquare size={15} />} action={<Link onClick={() => go("tasks")}>Alle</Link>} className="h-full">
                 {tasks.state === "loading" ? <div className="space-y-3">{[0, 1, 2, 3].map((k) => <Skeleton key={k} className="h-9 w-full" />)}</div>
-                  : tasks.state !== "ok" ? <Placeholder icon={<CheckSquare size={20} />} text="Aufgaben konnten nicht geladen werden." cta="Zu Aufgaben" onClick={() => go("tasks")} />
+                  : tasks.state !== "ok" ? <Placeholder icon={<CheckSquare size={26} />} text="Aufgaben konnten nicht geladen werden." cta="Zu Aufgaben" onClick={() => go("tasks")} />
                   : tasks.data.mine.length === 0 ? (
                     <div className="flex flex-col items-center text-center py-8">
                       <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3 text-ok" style={{ background: "color-mix(in oklab, var(--ok) 14%, transparent)" }}><Sparkles size={22} /></div>
@@ -136,8 +135,8 @@ export default function TodayView({ guild }: { guild: any }) {
             <motion.div {...tile()}>
               <Panel title="Heute im Kalender" icon={<CalendarDays size={15} />} action={events.state === "ok" ? <Link onClick={() => go("calendar")}>Kalender</Link> : null} className="h-full">
                 {events.state === "loading" ? <div className="space-y-2">{[0, 1, 2].map((k) => <Skeleton key={k} className="h-10 w-full" />)}</div>
-                  : events.state !== "ok" ? <Placeholder icon={<CalendarDays size={20} />} text="Verbinde deinen Kalender, um deine Termine hier zu sehen." cta="Zum Kalender" onClick={() => go("calendar")} error={events.state === "error" ? events.msg : undefined} />
-                  : events.data.length === 0 ? <div className="text-[13px] text-fg-muted py-6 text-center">Keine Termine heute – Zeit für Fokusarbeit.</div>
+                  : events.state !== "ok" ? <Placeholder icon={<CalendarDays size={26} />} text="Verbinde deinen Kalender, um deine Termine hier zu sehen." cta="Zum Kalender" onClick={() => go("calendar")} error={events.state === "error" ? events.msg : undefined} />
+                  : events.data.length === 0 ? <HubEmpty compact icon={<CalendarDays size={24} />} color="#ff375f" title="Keine Termine heute" text="Zeit für Fokusarbeit – oder plane etwas Neues ein." actions={<button onClick={() => go("calendar")} className="text-[13px] text-brand font-medium hover:underline">Termin anlegen</button>} />
                   : <div className="space-y-1.5">{[...events.data].sort((a, b) => Number(b.all_day) - Number(a.all_day) || a.start.localeCompare(b.start)).map((e) => <EventRow key={e.id} e={e} />)}</div>}
               </Panel>
             </motion.div>
@@ -146,7 +145,7 @@ export default function TodayView({ guild }: { guild: any }) {
             <motion.div {...tile()}>
               <Panel title="Deal-Pipeline" icon={<Target size={15} />} action={deals.state === "ok" ? <Link onClick={() => go("crm")}>Deals</Link> : null} className="h-full">
                 {deals.state === "loading" ? <div className="space-y-2">{[0, 1, 2, 3].map((k) => <Skeleton key={k} className="h-6 w-full" />)}</div>
-                  : deals.state !== "ok" ? <Placeholder icon={<Target size={20} />} text="Pflege Kunden und Deals, um deine Pipeline zu sehen." cta="Zu Kunden & Deals" onClick={() => go("crm")} error={deals.state === "error" ? deals.msg : undefined} />
+                  : deals.state !== "ok" ? <Placeholder icon={<Target size={26} />} text="Pflege Kunden und Deals, um deine Pipeline zu sehen." cta="Zu Kunden & Deals" onClick={() => go("crm")} error={deals.state === "error" ? deals.msg : undefined} />
                   : <Pipeline d={deals.data} />}
               </Panel>
             </motion.div>
@@ -201,38 +200,32 @@ function Trend({ pct }: { pct: number }) {
   return <span className={cx("inline-flex items-center gap-0.5 font-semibold tabular-nums", up ? "text-ok" : "text-danger")}>{up ? <TrendingUp size={13} /> : <TrendingDown size={13} />}{up ? "+" : "−"}{Math.abs(pct).toLocaleString("de-DE", { maximumFractionDigits: 1 })} %</span>;
 }
 
-function Kpi<T>({ icon, color, label, slot, render, module, go }: { icon: ReactNode; color: string; label: string; slot: Slot<T>; render: (d: T) => ReactNode; module: string; go: (m: string) => void }) {
+function Kpi<T>({ icon, color, label, slot, value, delta, hint, spark, module, go }: {
+  icon: any; color: string; label: string; slot: Slot<T>; value: (d: T) => ReactNode; delta?: (d: T) => number | null; hint?: (d: T) => ReactNode; spark?: (d: T) => number[]; module: string; go: (m: string) => void;
+}) {
+  const ok = slot.state === "ok";
   return (
-    <div className="surface p-4 h-full lift" data-kpi={label}>
-      <div className="flex items-center gap-2 mb-2.5">
-        <span className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ color, background: `color-mix(in oklab, ${color} 16%, transparent)` }}>{icon}</span>
-        <span className="text-[13px] text-fg-muted font-medium">{label}</span>
-      </div>
-      {slot.state === "loading" ? <><Skeleton className="h-7 w-32" /><Skeleton className="h-3.5 w-40 mt-2" /></>
-        : slot.state === "ok" ? render(slot.data)
-        : (
-          <div>
-            <div className="text-[26px] font-semibold text-fg-subtle leading-tight">—</div>
-            <button onClick={() => go(module)} className="text-[12.5px] text-brand font-medium hover:underline mt-1 inline-flex items-center gap-1">{slot.state === "missing" ? "Modul einrichten" : "Erneut versuchen"} <ArrowRight size={12} /></button>
-          </div>
-        )}
+    <div data-kpi={label} className="h-full">
+      <Stat className="h-full" icon={icon} color={color} label={label} loading={slot.state === "loading"}
+        onClick={() => go(module)}
+        value={ok ? value(slot.data) : <span className="text-fg-subtle">—</span>}
+        delta={ok && delta ? delta(slot.data) : null}
+        spark={ok && spark ? spark(slot.data) : undefined}
+        hint={ok ? (hint ? hint(slot.data) : undefined) : <span className="text-brand font-medium">{slot.state === "missing" ? "Modul einrichten" : slot.state === "error" ? "Erneut versuchen" : ""}</span>} />
     </div>
   );
 }
 
 function Placeholder({ icon, text, cta, onClick, error }: { icon: ReactNode; text: string; cta: string; onClick: () => void; error?: string }) {
   return (
-    <div className="h-full min-h-[160px] flex flex-col items-center justify-center text-center rounded-xl border border-dashed border-[var(--separator)] px-6 py-6">
-      <div className="w-10 h-10 rounded-xl flex items-center justify-center text-brand mb-2.5" style={{ background: "color-mix(in oklab, var(--brand) 12%, transparent)" }}>{icon}</div>
-      <div className="text-[13px] text-fg-muted max-w-[300px]">{error ? `Konnte nicht geladen werden: ${error}` : text}</div>
-      <button onClick={onClick} className="mt-3 text-[13px] text-brand font-medium hover:underline inline-flex items-center gap-1">{cta} <ArrowRight size={13} /></button>
-    </div>
+    <HubEmpty compact icon={icon} color="var(--brand)" title={error ? "Konnte nicht geladen werden" : "Noch nichts zu sehen"} text={error ?? text}
+      actions={<button onClick={onClick} className="press h-10 px-3.5 rounded-[10px] glass-subtle hover:bg-bg-hover text-[13px] text-brand font-medium inline-flex items-center gap-1.5">{cta} <ArrowRight size={13} /></button>} />
   );
 }
 
 function QuickAction({ icon, label, onClick }: { icon: ReactNode; label: string; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="press lift inline-flex items-center gap-2 h-9 pl-2.5 pr-3.5 rounded-[10px] glass-subtle hover:bg-bg-hover text-[13px] font-medium text-fg-strong">
+    <button onClick={onClick} className="press spotlight inline-flex items-center gap-2 h-11 md:h-9 pl-2.5 pr-3.5 rounded-[10px] glass-subtle hover:bg-bg-hover text-[13px] font-medium text-fg-strong whitespace-nowrap">
       <span className="w-5 h-5 rounded-md flex items-center justify-center bg-brand/15 text-brand">{icon}</span>{label}
     </button>
   );
@@ -271,7 +264,7 @@ function EventRow({ e }: { e: Ev }) {
 function Pipeline({ d }: { d: DealSummary }) {
   const stages = d.stages.filter((s) => s.stage !== "verloren");
   const max = Math.max(1, ...stages.map((s) => s.cents));
-  if (!stages.some((s) => s.count)) return <div className="text-[13px] text-fg-muted py-6 text-center">Noch keine Deals in der Pipeline.</div>;
+  if (!stages.some((s) => s.count)) return <HubEmpty compact icon={<Target size={24} />} color="#0a84ff" title="Noch keine Deals" text="Sobald du Deals anlegst, siehst du hier jede Phase." />;
   return (
     <div className="space-y-2.5">
       {stages.map((s, i) => (

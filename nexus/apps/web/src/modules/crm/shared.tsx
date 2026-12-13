@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api, getSocket } from "../../api";
 import { useStore } from "../../store";
-import { Avatar } from "../../components/ui";
+import { Avatar, PageHeader } from "../../components/ui";
 
 export type Stage = "lead" | "qualifiziert" | "angebot" | "verhandlung" | "gewonnen" | "verloren";
 export const STAGES: { id: Stage; label: string; color: string }[] = [
@@ -123,16 +123,8 @@ export function TagInput({ value, onChange, label = "Tags" }: { value: string[];
   );
 }
 
-export function ModuleHeader({ icon, color, title, children }: { icon: ReactNode; color: string; title: string; children?: ReactNode }) {
-  return (
-    <div className="h-14 px-5 flex items-center gap-3 shrink-0" style={{ borderBottom: "1px solid var(--separator)" }}>
-      <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-white shrink-0"
-        style={{ background: `linear-gradient(135deg, color-mix(in oklab, ${color} 80%, white), ${color})`, boxShadow: `0 4px 12px -4px ${color}` }}>{icon}</div>
-      <h1 className="text-[17px] font-semibold text-fg-strong tracking-tight truncate" style={{ fontFamily: "var(--font-display)" }}>{title}</h1>
-      <div className="flex-1" />
-      {children}
-    </div>
-  );
+export function ModuleHeader({ icon, color, title, children, tabs }: { icon: ReactNode; color: string; title: string; children?: ReactNode; tabs?: ReactNode }) {
+  return <PageHeader icon={icon} color={color} title={title} actions={children} tabs={tabs} />;
 }
 
 /** Übergabe CRM → Rechnungen („Angebot erstellen“). */

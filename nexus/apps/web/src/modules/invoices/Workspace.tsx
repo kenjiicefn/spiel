@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, Ban, Building2, CheckCircle2, Copy, CreditCard, FileCheck2, GripVertical, Lock, Mail, Plus, Printer, Search, Trash2, User, X, XCircle, ArrowRightLeft, Save, Info } from "lucide-react";
 import { Reorder, useDragControls } from "motion/react";
 import { api } from "../../api";
-import { Badge, Button, IconButton, Input, Modal, Spinner, Textarea, confirmDialog, toast } from "../../components/ui";
+import { Badge, Button, IconButton, Input, Modal, Segmented, Spinner, Textarea, confirmDialog, toast, useIsMobile } from "../../components/ui";
 import { motion, spring, AnimatePresence, springSnappy } from "../../design/motion";
 import { playUi } from "../../design/sounds";
 import { calcDocument, lineNet, parseMoney } from "./calc";
@@ -32,6 +32,8 @@ export function Workspace({ guildId, docId, profile, onClose, onOpenDoc }: { gui
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [pay, setPay] = useState(false);
+  const mobile = useIsMobile();
+  const [mview, setMview] = useState<"edit" | "preview">("edit");
   const previewRef = useRef<HTMLDivElement>(null);
   const [pw, setPw] = useState(560);
   const base = `/guilds/${guildId}/documents/${docId}`;
@@ -40,7 +42,7 @@ export function Workspace({ guildId, docId, profile, onClose, onOpenDoc }: { gui
   useEffect(() => { load(); }, [docId]);
   useEffect(() => {
     const el = previewRef.current; if (!el) return;
-    const ro = new ResizeObserver(() => setPw(Math.min(720, Math.max(320, el.clientWidth - 64))));
+    const ro = new ResizeObserver(() => setPw(Math.min(720, Math.max(280, el.clientWidth - (window.innerWidth < 768 ? 24 : 64)))));
     ro.observe(el); return () => ro.disconnect();
   }, [doc != null]);
 
@@ -115,10 +117,10 @@ export function Workspace({ guildId, docId, profile, onClose, onOpenDoc }: { gui
   return createPortal(
     <motion.div className="fixed inset-0 z-50 flex flex-col" style={{ background: "var(--overlay)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <PrintStyles />
-      <motion.div className="glass-strong m-3 flex-1 min-h-0 rounded-2xl flex flex-col overflow-hidden" initial={{ opacity: 0, scale: 0.97, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={spring} role="dialog" aria-label="Dokument">
+      <motion.div className="glass-strong m-3 max-md:m-0 max-md:rounded-none flex-1 min-h-0 rounded-2xl flex flex-col overflow-hidden" initial={{ opacity: 0, scale: 0.97, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={spring} role="dialog" aria-label="Dokument">
         {!doc ? <div className="flex-1 flex items-center justify-center"><Spinner size={22} /></div> : <>
           {/* Kopfzeile */}
-          <div className="h-14 px-4 flex items-center gap-3 shrink-0" style={{ borderBottom: "1px solid var(--separator)" }}>
+          <div className="min-h-14 px-4 max-md:pt-[max(8px,var(--sat))] max-md:pb-2 flex items-center gap-3 max-md:gap-2 max-md:flex-wrap shrink-0" style={{ borderBottom: "1px solid var(--separator)" }}>
             <IconButton label="Zurück" onClick={close}><ArrowLeft size={17} /></IconButton>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -130,8 +132,9 @@ export function Workspace({ guildId, docId, profile, onClose, onOpenDoc }: { gui
               <div className="text-[12px] text-fg-muted truncate">{doc.recipient?.company || doc.recipient?.name || "Kein Empfänger"}</div>
             </div>
             <div className="flex-1" />
-            <Button kind="glass" size="sm" icon={<Printer size={14} />} onClick={() => window.print()}>Drucken / als PDF speichern</Button>
-            <Button kind="glass" size="sm" icon={<Mail size={14} />} onClick={mail}>Per E-Mail senden</Button>
+            {mobile && <div className="order-last w-full"><Segmented size="sm" value={mview} onChange={setMview} options={[{ value: "edit", label: isDraft ? "Bearbeiten" : "Aktionen" }, { value: "preview", label: "Vorschau" }]} /></div>}
+            <Button kind="glass" size="sm" icon={<Printer size={14} />} onClick={() => window.print()} title="Drucken / als PDF speichern"><span className="max-md:hidden">Drucken / als PDF speichern</span></Button>
+            <Button kind="glass" size="sm" icon={<Mail size={14} />} onClick={mail} title="Per E-Mail senden"><span className="max-md:hidden">Per E-Mail senden</span></Button>
             {isDraft && <>
               <Button kind="secondary" size="sm" icon={<Save size={14} />} loading={saving} onClick={() => save()}>Entwurf speichern</Button>
               <Button size="sm" icon={<FileCheck2 size={14} />} onClick={finalize}>Finalisieren</Button>
@@ -139,13 +142,13 @@ export function Workspace({ guildId, docId, profile, onClose, onOpenDoc }: { gui
           </div>
 
           <div className="flex-1 min-h-0 flex">
-            <div className="w-[min(640px,52%)] shrink-0 overflow-y-auto p-5" style={{ borderRight: "1px solid var(--separator)" }}>
+            <div className={`w-[min(640px,52%)] max-md:w-full shrink-0 overflow-y-auto p-5 max-md:p-4 ${mobile && mview === "preview" ? "hidden" : ""}`} style={{ borderRight: mobile ? undefined : "1px solid var(--separator)" }}>
               {isDraft ? <Editor guildId={guildId} doc={doc} upd={upd} profile={profile} onDelete={async () => {
                 if (!(await confirmDialog({ title: "Entwurf löschen?", danger: true, confirm: "Löschen" }))) return;
                 await api(base, { method: "DELETE" }); toast("Entwurf gelöscht", { kind: "success" }); onClose();
               }} /> : <Actions doc={doc} guildId={guildId} onPay={() => setPay(true)} onChanged={(d) => d && setDoc({ ...d, items: withKeys(d.items) })} onOpenDoc={onOpenDoc} act={act} />}
             </div>
-            <div ref={previewRef} className="flex-1 min-w-0 overflow-y-auto flex flex-col items-center py-8 px-8" style={{ background: "color-mix(in oklab, var(--bg-0) 55%, transparent)" }}>
+            <div ref={previewRef} className={`flex-1 min-w-0 overflow-y-auto flex flex-col items-center py-8 px-8 max-md:py-4 max-md:px-3 ${mobile && mview === "edit" ? "hidden" : ""}`} style={{ background: "color-mix(in oklab, var(--bg-0) 55%, transparent)" }}>
               <ScaledPaper doc={doc} profile={effProfile} width={pw} />
               <p className="text-[11.5px] text-fg-subtle mt-4 max-w-[480px] text-center">Pflichtangaben je nach Fall prüfen (§ 14 UStG); kein Ersatz für Steuerberatung.</p>
             </div>
