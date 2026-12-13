@@ -27,6 +27,17 @@ import { MODULES } from "./modules/index.js";
 export async function buildApp() {
   const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? "info" }, bodyLimit: 5 * 1024 * 1024, trustProxy: true });
   await app.register(cookie);
+  // Lokaler Betrieb: Seite immer unter derselben Adresse wie die Weiterleitungs-URL (localhost) öffnen.
+  // Sonst liegt das Login-Cookie unter 127.0.0.1 und die Rückkehr der Anbieter-Anmeldung (localhost) sieht es nicht.
+  if (process.env.NEXUS_LOCAL === "1" && process.env.PUBLIC_URL) {
+    const pub = new URL(process.env.PUBLIC_URL);
+    app.addHook("onRequest", async (req, reply) => {
+      if (req.method !== "GET" || req.url.startsWith("/api/") || req.url.startsWith("/socket.io") || req.url.startsWith("/livekit")) return;
+      if (!String(req.headers.accept ?? "").includes("text/html")) return;
+      const host = String(req.headers.host ?? "");
+      if (host === `127.0.0.1:${pub.port}`) return reply.redirect(`${pub.origin}${req.url}`);
+    });
+  }
   await app.register(rateLimit, { max: 600, timeWindow: "1 minute", allowList: (req) => req.url.startsWith("/api/uploads") || req.url.startsWith("/downloads/") });
 
   app.setErrorHandler((err: any, _req, reply) => {
