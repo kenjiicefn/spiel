@@ -9,6 +9,7 @@ import { Avatar, Skeleton, toast, PageHeader, Stat, StatGrid, ScrollRow } from "
 import { HubEmpty, CountUp, rise } from "../tasks/hubkit";
 import { motion, spring } from "../../design/motion";
 import { type Task, CheckCircle, PriorityIcon, DueChip, cx, tz, useHubUpdates } from "../tasks/shared";
+import { MOBILE_HEADER } from "../crm/shared";
 
 const COLOR = "#6865f5";
 type Slot<T> = { state: "loading" } | { state: "ok"; data: T } | { state: "missing" } | { state: "error"; msg: string };
@@ -65,7 +66,7 @@ export default function TodayView({ guild }: { guild: any }) {
 
   return (
     <div className="flex-1 flex flex-col min-w-0 min-h-0">
-      <PageHeader title="Heute" icon={LayoutDashboard} color={COLOR} actions={<span className="text-[13px] text-fg-muted hidden sm:block truncate">{guild.name}</span>} />
+      <PageHeader title="Heute" className={MOBILE_HEADER} icon={LayoutDashboard} color={COLOR} actions={<span className="text-[13px] text-fg-muted hidden sm:block truncate">{guild.name}</span>} />
 
       <div className="flex-1 overflow-y-auto overflow-x-hidden">
         <div className="max-w-[1240px] mx-auto p-4 md:p-6 space-y-4 md:space-y-5">
@@ -153,14 +154,14 @@ export default function TodayView({ guild }: { guild: any }) {
 
           {/* Team */}
           <motion.div {...tile()}>
-            <Panel title="Online im Team" icon={<Users2 size={15} />} action={<span className="text-[12px] text-fg-subtle tabular-nums">{online.length} von {members.length}</span>}>
+            <Panel title="Online im Team" icon={<Users2 size={15} />} action={<span className="text-[12px] text-fg-muted tabular-nums">{online.length} von {members.length}</span>}>
               {members.length === 0 ? <Skeleton className="h-10 w-1/2" /> : online.length === 0 ? <div className="text-[13px] text-fg-muted">Gerade ist niemand online.</div> : (
                 <div className="flex flex-wrap gap-2">
                   {online.map((m: any) => (
                     <div key={m.id} className="flex items-center gap-2.5 pl-1.5 pr-3.5 h-11 rounded-full glass-subtle">
                       <Avatar user={m} size={30} status={presence[m.id] ?? m.status} />
-                      <div className="leading-tight"><div className="text-[13px] font-medium text-fg-strong">{m.nick ?? m.display_name}{m.id === me?.id && <span className="text-fg-subtle font-normal"> (du)</span>}</div>
-                        {m.custom_status?.text ? <div className="text-[11.5px] text-fg-subtle truncate max-w-[160px]">{m.custom_status.text}</div> : m.is_bot ? <div className="text-[11.5px] text-fg-subtle">KI-Mitarbeiter</div> : null}</div>
+                      <div className="leading-tight"><div className="text-[13px] font-medium text-fg-strong">{m.nick ?? m.display_name}{m.id === me?.id && <span className="text-fg-muted font-normal"> (du)</span>}</div>
+                        {m.custom_status?.text ? <div className="text-[11.5px] text-fg-muted truncate max-w-[160px]">{m.custom_status.text}</div> : m.is_bot ? <div className="text-[11.5px] text-fg-muted">KI-Mitarbeiter</div> : null}</div>
                     </div>
                   ))}
                 </div>
@@ -208,7 +209,7 @@ function Kpi<T>({ icon, color, label, slot, value, delta, hint, spark, module, g
     <div data-kpi={label} className="h-full">
       <Stat className="h-full" icon={icon} color={color} label={label} loading={slot.state === "loading"}
         onClick={() => go(module)}
-        value={ok ? value(slot.data) : <span className="text-fg-subtle">—</span>}
+        value={ok ? value(slot.data) : <span className="text-fg-muted">—</span>}
         delta={ok && delta ? delta(slot.data) : null}
         spark={ok && spark ? spark(slot.data) : undefined}
         hint={ok ? (hint ? hint(slot.data) : undefined) : <span className="text-brand font-medium">{slot.state === "missing" ? "Modul einrichten" : slot.state === "error" ? "Erneut versuchen" : ""}</span>} />
@@ -237,7 +238,7 @@ function MyTask({ t, onDone, onOpen }: { t: Task; onDone: () => void; onOpen: ()
     <motion.div layout initial={{ opacity: 0 }} animate={{ opacity: done ? 0.5 : 1 }} className="flex items-center gap-2.5 h-10 px-2 rounded-lg hover:bg-bg-hover cursor-pointer" onClick={onOpen}>
       <CheckCircle size={17} checked={done} onChange={(v) => { if (v) { setDone(true); onDone(); } }} />
       <PriorityIcon priority={t.priority} size={13} />
-      <span className={cx("flex-1 truncate text-[13.5px]", done ? "line-through text-fg-subtle" : "text-fg-strong")}>{t.title}</span>
+      <span className={cx("flex-1 truncate text-[13.5px]", done ? "line-through text-fg-muted" : "text-fg-strong")}>{t.title}</span>
       <DueChip due={t.due_date} />
     </motion.div>
   );
@@ -270,7 +271,7 @@ function Pipeline({ d }: { d: DealSummary }) {
       {stages.map((s, i) => (
         <div key={s.stage} className="group" title={`${STAGE_LABEL[s.stage] ?? s.stage}: ${s.count} Deals · ${eur(s.cents)}`}>
           <div className="flex items-center justify-between text-[12.5px] mb-1">
-            <span className="text-fg">{STAGE_LABEL[s.stage] ?? s.stage} <span className="text-fg-subtle tabular-nums">{s.count}</span></span>
+            <span className="text-fg">{STAGE_LABEL[s.stage] ?? s.stage} <span className="text-fg-muted tabular-nums">{s.count}</span></span>
             <span className="text-fg-muted tabular-nums">{eur(s.cents, true)}</span>
           </div>
           <div className="h-2 rounded-full bg-bg-3 overflow-hidden">
@@ -304,7 +305,7 @@ function RevenueChart({ monthly }: { monthly: { month: string; cents: number }[]
       <div className="flex items-baseline gap-2 mb-3"><span className="text-[13px] text-fg-muted">Summe 12 Monate</span><span className="text-[15px] font-semibold text-fg-strong tabular-nums">{eur(total)}</span></div>
       <div className="flex gap-2">
         <div className="relative w-12 shrink-0" style={{ height: H }}>
-          {ticks.map((t) => <span key={t} className="absolute right-0 text-[11px] text-fg-subtle tabular-nums -translate-y-1/2" style={{ top: H - (t / top) * H }}>{eur(t, true)}</span>)}
+          {ticks.map((t) => <span key={t} className="absolute right-0 text-[11px] text-fg-muted tabular-nums -translate-y-1/2" style={{ top: H - (t / top) * H }}>{eur(t, true)}</span>)}
         </div>
         <div className="relative flex-1" style={{ height: H }} onMouseLeave={() => setHover(null)}>
           {ticks.map((t) => <div key={t} className="absolute left-0 right-0 border-t" style={{ top: H - (t / top) * H, borderColor: t === 0 ? "var(--separator)" : "color-mix(in oklab, var(--separator) 55%, transparent)" }} />)}
@@ -329,7 +330,7 @@ function RevenueChart({ monthly }: { monthly: { month: string; cents: number }[]
         </div>
       </div>
       <div className="flex gap-[2px] ml-14 mt-1.5">
-        {data.map((m, i) => <span key={m.month} className={cx("flex-1 text-center text-[11px] tabular-nums", hover === i ? "text-fg-strong" : "text-fg-subtle")}>{label(m.month)}</span>)}
+        {data.map((m, i) => <span key={m.month} className={cx("flex-1 text-center text-[11px] tabular-nums", hover === i ? "text-fg-strong" : "text-fg-muted")}>{label(m.month)}</span>)}
       </div>
     </div>
   );

@@ -170,9 +170,9 @@ export default function Editor({ guild, postId, initialDate, onClose, onSaved }:
             </div>
             {suggestions.length > 0 && (
               <div className="mb-4">
-                <div className="text-[12px] text-fg-subtle mb-1.5 flex items-center gap-1"><Hash size={12} />Häufig genutzt</div>
+                <div className="text-[12px] text-fg-muted mb-1.5 flex items-center gap-1"><Hash size={12} />Häufig genutzt</div>
                 <div className="flex flex-wrap gap-1">
-                  {suggestions.map((t) => <button key={t.tag} onClick={() => insertTag(t.tag)} className="press h-6 px-2 rounded-md text-[12px] bg-bg-3 text-fg hover:bg-bg-active border border-[var(--separator)]">#{t.tag}<span className="text-fg-subtle ml-1 tabular-nums">{t.count}</span></button>)}
+                  {suggestions.map((t) => <button key={t.tag} onClick={() => insertTag(t.tag)} className="press h-6 px-2 rounded-md text-[12px] bg-bg-3 text-fg hover:bg-bg-active border border-[var(--separator)]">#{t.tag}<span className="text-fg-muted ml-1 tabular-nums">{t.count}</span></button>)}
                 </div>
               </div>
             )}
@@ -214,7 +214,7 @@ export default function Editor({ guild, postId, initialDate, onClose, onSaved }:
                   <button key={pl} onClick={() => setPreview(pl)} aria-pressed={preview === pl} className={cx("rounded-[7px] p-0.5 transition-all", preview === pl ? "ring-2 ring-brand" : "opacity-60 hover:opacity-100")} title={PLATFORM[pl].label}><PlatformDot id={pl} size={18} /></button>
                 ))}</div>
               </div>
-              {d.platforms.length ? <Preview platform={preview} draft={d} guild={guild} /> : <div className="text-[12.5px] text-fg-subtle">Wähle mindestens eine Plattform.</div>}
+              {d.platforms.length ? <Preview platform={preview} draft={d} guild={guild} /> : <div className="text-[12.5px] text-fg-muted">Wähle mindestens eine Plattform.</div>}
             </div>
 
             <ApprovalBox post={post} dirty={dirty} canApprove={!!canApprove} requester={requester} approver={approver} meId={me?.id} onAction={approval} />
@@ -256,10 +256,10 @@ function Preview({ platform, draft, guild }: { platform: PlatformId; draft: Draf
   const head = (
     <div className="flex items-center gap-2 px-3 py-2.5">
       <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[12px] font-semibold" style={{ background: `linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand) 55%, #000))` }}>{guild.name.slice(0, 1)}</div>
-      <div className="min-w-0 leading-tight"><div className="text-[12.5px] font-semibold text-fg-strong truncate">{guild.name}</div><div className="text-[10.5px] text-fg-subtle">{P.label} · {draft.scheduled_at ? fmtWhen(draft.scheduled_at) : "Entwurf"}</div></div>
+      <div className="min-w-0 leading-tight"><div className="text-[12.5px] font-semibold text-fg-strong truncate">{guild.name}</div><div className="text-[10.5px] text-fg-muted">{P.label} · {draft.scheduled_at ? fmtWhen(draft.scheduled_at) : "Entwurf"}</div></div>
     </div>
   );
-  const body = <div className={cx("px-3 py-2 text-[12.5px] whitespace-pre-wrap break-words", over ? "text-danger" : "text-fg")}>{renderTags(shown) || <span className="text-fg-subtle">Noch kein Text</span>}</div>;
+  const body = <div className={cx("px-3 py-2 text-[12.5px] whitespace-pre-wrap break-words", over ? "text-danger" : "text-fg")}>{renderTags(shown) || <span className="text-fg-muted">Noch kein Text</span>}</div>;
   return (
     <motion.div key={platform} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring} data-testid="preview"
       className={cx("rounded-2xl overflow-hidden border border-[var(--separator)] bg-bg-1 shadow-2 mx-auto", vertical ? "max-w-[230px]" : "w-full")}>
@@ -271,10 +271,10 @@ function Preview({ platform, draft, guild }: { platform: PlatformId; draft: Draf
           </div>
         </div>
       ) : platform === "youtube" ? (
-        <>{Media}<div className="p-3"><div className={cx("text-[13px] font-semibold line-clamp-2", over ? "text-danger" : "text-fg-strong")}>{text || "Videotitel"}</div><div className="text-[11px] text-fg-subtle mt-1">{guild.name} · 0 Aufrufe</div></div></>
+        <>{Media}<div className="p-3"><div className={cx("text-[13px] font-semibold line-clamp-2", over ? "text-danger" : "text-fg-strong")}>{text || "Videotitel"}</div><div className="text-[11px] text-fg-muted mt-1">{guild.name} · 0 Aufrufe</div></div></>
       ) : platform === "x" || platform === "linkedin" || platform === "facebook" ? (
         <>{head}{body}{draft.media.length > 0 && <div className="px-3 pb-2"><div className="rounded-xl overflow-hidden">{Media}</div></div>}
-          <div className="flex justify-around px-3 py-2 text-fg-subtle border-t border-[var(--separator)]"><MessageCircle size={15} /><Repeat2 size={15} /><Heart size={15} /><Send size={15} /></div></>
+          <div className="flex justify-around px-3 py-2 text-fg-muted border-t border-[var(--separator)]"><MessageCircle size={15} /><Repeat2 size={15} /><Heart size={15} /><Send size={15} /></div></>
       ) : (
         <>{head}{Media}<div className="flex gap-3 px-3 pt-2.5 text-fg-strong"><Heart size={17} /><MessageCircle size={17} /><Send size={17} /><Bookmark size={17} className="ml-auto" /></div>{body}</>
       )}
@@ -356,14 +356,14 @@ function PublishBox({ post, draft, conns, onDone }: { post: Post; draft: Draft; 
                   : <Button size="sm" kind="secondary" icon={<Copy size={12} />} onClick={() => copyOpen(pl)}>Kopieren & öffnen</Button>}
               </div>
               {done && post.published_urls[pl] && <a href={post.published_urls[pl]} target="_blank" rel="noreferrer" className="text-[12px] text-brand hover:underline flex items-center gap-1 mt-1.5 truncate"><ExternalLink size={11} />{post.published_urls[pl]}</a>}
-              {!done && connectedFor(pl) && <div className="text-[11.5px] text-fg-subtle mt-1.5">Konto ist verbunden – direktes Veröffentlichen über die API ist für {PLATFORM[pl].label} noch nicht implementiert.</div>}
+              {!done && connectedFor(pl) && <div className="text-[11.5px] text-fg-muted mt-1.5">Konto ist verbunden – direktes Veröffentlichen über die API ist für {PLATFORM[pl].label} noch nicht implementiert.</div>}
               <Collapse open={!done && !!opened[pl]}>
                 <div className="flex gap-1.5 mt-2">
                   <input className="field h-8 text-[12.5px] flex-1" placeholder="Link zum Beitrag (optional)" value={urls[pl] ?? ""} onChange={(e) => setUrls({ ...urls, [pl]: e.target.value })} />
                   <Button size="sm" kind="success" onClick={() => mark(pl)}>Erledigt</Button>
                 </div>
               </Collapse>
-              {!done && !opened[pl] && <button className="text-[11.5px] text-fg-subtle hover:text-fg mt-1.5" onClick={() => setOpened({ ...opened, [pl]: true })}>Schon gepostet? Als veröffentlicht markieren</button>}
+              {!done && !opened[pl] && <button className="text-[11.5px] text-fg-muted hover:text-fg mt-1.5" onClick={() => setOpened({ ...opened, [pl]: true })}>Schon gepostet? Als veröffentlicht markieren</button>}
             </div>
           );
         })}
@@ -393,7 +393,7 @@ function Comments({ post, onAdded }: { post: Post & { comments: Comment[] }; onA
             </div>
           </div>
         ))}
-        {!post.comments.length && <div className="text-[12px] text-fg-subtle">Noch keine Kommentare.</div>}
+        {!post.comments.length && <div className="text-[12px] text-fg-muted">Noch keine Kommentare.</div>}
       </div>
       <div className="flex gap-1.5">
         <input className="field h-8 text-[13px] flex-1" placeholder="Kommentar schreiben …" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }} />

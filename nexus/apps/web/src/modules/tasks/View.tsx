@@ -13,6 +13,7 @@ import {
 } from "./shared";
 import TaskSheet from "./TaskSheet";
 import ProjectsModal, { ProgressBar } from "./Projects";
+import { MOBILE_HEADER } from "../crm/shared";
 
 type View = "list" | "board";
 const COLOR = "#30d158";
@@ -139,7 +140,7 @@ export default function TasksView({ guild }: { guild: any }) {
   return (
     <div className="flex-1 flex flex-col min-w-0 min-h-0">
       {/* Kopfzeile */}
-      <PageHeader icon={CheckSquare} color={COLOR}
+      <PageHeader icon={CheckSquare} color={COLOR} className={MOBILE_HEADER}
         tabs={mobile ? <div className="px-4 flex items-center gap-2">{picker}</div> : undefined}
         title={<span className="inline-flex items-center gap-1 min-w-0">
           <span>Aufgaben</span>
@@ -148,7 +149,7 @@ export default function TasksView({ guild }: { guild: any }) {
           {!mobile && curProject && (
             <span className="hidden lg:flex items-center gap-2 ml-2 w-[140px]" title={`${curProject.done_count} von ${curProject.task_count} erledigt`}>
               <span className="flex-1"><ProgressBar p={curProject} height={5} /></span>
-              <span className="text-[12px] text-fg-subtle tabular-nums font-normal">{curProject.task_count ? Math.round((curProject.done_count / curProject.task_count) * 100) : 0}%</span>
+              <span className="text-[12px] text-fg-muted tabular-nums font-normal">{curProject.task_count ? Math.round((curProject.done_count / curProject.task_count) * 100) : 0}%</span>
             </span>
           )}
         </span>}
@@ -192,7 +193,7 @@ export default function TasksView({ guild }: { guild: any }) {
         </FilterChip>
         {hasFilter && <button className="h-10 md:h-8 px-2 text-[12.5px] text-fg-muted hover:text-fg-strong whitespace-nowrap" onClick={() => { setAssignee("all"); setPriority("all"); setLabel("all"); setQ(""); }}>Zurücksetzen</button>}
         <div className="flex-1" />
-        {tasks && <span className="text-[12px] text-fg-subtle tabular-nums whitespace-nowrap max-md:hidden">{filtered.filter((t) => isOpen(t.status)).length} offen · {filtered.filter((t) => t.status === "done").length} erledigt</span>}
+        {tasks && <span className="text-[12px] text-fg-muted tabular-nums whitespace-nowrap max-md:hidden">{filtered.filter((t) => isOpen(t.status)).length} offen · {filtered.filter((t) => t.status === "done").length} erledigt</span>}
       </div>
 
       {/* Schnell anlegen */}
@@ -203,7 +204,7 @@ export default function TasksView({ guild }: { guild: any }) {
           <input ref={quickRef} value={quick} onChange={(e) => setQuick(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") create(); if (e.key === "Escape") { setQuick(""); (e.target as HTMLInputElement).blur(); } }}
             placeholder={`Neue Aufgabe${curProject ? ` in ${curProject.name}` : ""} … (Enter zum Anlegen)`} aria-label="Neue Aufgabe"
             className="flex-1 bg-transparent outline-none text-[14px] text-fg-strong placeholder:text-fg-subtle" />
-          <AnimatePresence>{quick && <motion.span initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-1 text-[11.5px] text-fg-subtle"><CornerDownLeft size={12} /> anlegen</motion.span>}</AnimatePresence>
+          <AnimatePresence>{quick && <motion.span initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-1 text-[11.5px] text-fg-muted"><CornerDownLeft size={12} /> anlegen</motion.span>}</AnimatePresence>
         </div>
       </div>
 
@@ -236,7 +237,7 @@ function FilterChip({ icon, label, value, onClear, children }: { icon: React.Rea
       {children((o) => (
         <button className={cx("inline-flex items-center gap-1.5 h-10 md:h-8 pl-2.5", value ? "pr-1" : "pr-2.5", o && "text-fg-strong")}>{icon}{label}{value && <span className="font-semibold">: {value}</span>}</button>
       ))}
-      {value && <button className="h-10 md:h-8 px-2 text-fg-subtle hover:text-fg-strong" onClick={onClear} aria-label={`${label}-Filter entfernen`}><X size={12} /></button>}
+      {value && <button className="h-10 md:h-8 px-2 text-fg-muted hover:text-fg-strong" onClick={onClear} aria-label={`${label}-Filter entfernen`}><X size={12} /></button>}
     </span>
   );
 }
@@ -256,7 +257,7 @@ function ListView({ tasks, members, projMap, showProject, collapsed, setCollapse
             <button className="flex items-center gap-2 text-[13px] font-semibold text-fg-strong" onClick={() => setCollapsed((c) => ({ ...c, [g.s]: !c[g.s] }))} aria-expanded={!collapsed[g.s]}>
               <ChevronDown size={13} className={cx("text-fg-subtle transition-transform", collapsed[g.s] && "-rotate-90")} />
               <StatusIcon status={g.s} size={14} /> {STATUS_META[g.s].label}
-              <span className="text-fg-subtle font-normal tabular-nums">{g.items.length}</span>
+              <span className="text-fg-muted font-normal tabular-nums">{g.items.length}</span>
             </button>
             <div className="flex-1" />
             <IconButton size="sm" label={`Aufgabe in „${STATUS_META[g.s].label}“ anlegen`} onClick={() => onAdd(g.s)} className="md:opacity-0 group-hover/h:opacity-100"><Plus size={14} /></IconButton>
@@ -270,7 +271,7 @@ function ListView({ tasks, members, projMap, showProject, collapsed, setCollapse
                   </motion.div>
                 ))}
               </AnimatePresence>
-              {!g.items.length && <div className="px-5 h-10 flex items-center text-[13px] text-fg-subtle">Nichts zu erledigen – drück <span className="mx-1"><Kbd>C</Kbd></span> für eine neue Aufgabe.</div>}
+              {!g.items.length && <div className="px-5 h-10 flex items-center text-[13px] text-fg-muted">Nichts zu erledigen – drück <span className="mx-1"><Kbd>C</Kbd></span> für eine neue Aufgabe.</div>}
             </div>
           </Collapse>
         </section>
@@ -291,10 +292,10 @@ function TaskRow({ t, members, project, onOpen, onToggle, onPatch, meId }: { t: 
         <Picker search={false} items={priorityItems()} value={String(t.priority)} onSelect={(v) => onPatch(t, { priority: Number(v) })}
           trigger={() => <button className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-bg-active" aria-label="Priorität ändern"><PriorityIcon priority={t.priority} /></button>} />
       </span>
-      <span className="text-[12px] font-mono text-fg-subtle w-[52px] shrink-0 tabular-nums max-md:hidden">{t.key}</span>
-      <span className={cx("truncate min-w-0 text-[14px] transition-colors", closed || checked ? "text-fg-subtle line-through decoration-1" : "text-fg-strong")}>{t.title}</span>
-      {t.subtasks_total > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-subtle tabular-nums shrink-0"><GitBranch size={12} />{t.subtasks_done}/{t.subtasks_total}</span>}
-      {t.comments_count > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-subtle tabular-nums shrink-0"><MessageSquare size={12} />{t.comments_count}</span>}
+      <span className="text-[12px] font-mono text-fg-muted w-[52px] shrink-0 tabular-nums max-md:hidden">{t.key}</span>
+      <span className={cx("truncate min-w-0 text-[14px] transition-colors", closed || checked ? "text-fg-muted line-through decoration-1" : "text-fg-strong")}>{t.title}</span>
+      {t.subtasks_total > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-muted tabular-nums shrink-0"><GitBranch size={12} />{t.subtasks_done}/{t.subtasks_total}</span>}
+      {t.comments_count > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-muted tabular-nums shrink-0"><MessageSquare size={12} />{t.comments_count}</span>}
       <div className="flex-1 max-md:min-w-0" />
       <div className="hidden lg:flex items-center gap-1 shrink-0">{t.labels.slice(0, 3).map((l) => <LabelChip key={l} label={l} />)}</div>
       {project && <ProjectBadge p={project} className="max-md:!hidden" />}
@@ -344,7 +345,7 @@ function BoardView({ tasks, members, projMap, showProject, onOpen, onAdd, onMove
           <div className="flex items-center gap-2 h-11 px-3.5 shrink-0">
             <StatusIcon status={s} size={14} />
             <span className="text-[13px] font-semibold text-fg-strong">{STATUS_META[s].label}</span>
-            <span className="text-[12px] text-fg-subtle tabular-nums">{items.length}</span>
+            <span className="text-[12px] text-fg-muted tabular-nums">{items.length}</span>
             <div className="flex-1" />
             <IconButton size="sm" label={`Aufgabe in „${STATUS_META[s].label}“ anlegen`} onClick={() => onAdd(s)}><Plus size={14} /></IconButton>
           </div>
@@ -362,7 +363,7 @@ function BoardView({ tasks, members, projMap, showProject, onOpen, onAdd, onMove
                     className={cx("surface !rounded-xl p-3 cursor-grab active:cursor-grabbing hover:shadow-2 transition-[box-shadow,opacity] lift", t.id === drag && "opacity-40")}
                     initial={{ opacity: 0, y: 6 }} animate={{ opacity: t.id === drag ? 0.4 : 1, y: 0, transition: { ...spring, delay: Math.min(i, 10) * 0.02 } }}>
                     <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[11.5px] font-mono text-fg-subtle">{t.key}</span>
+                      <span className="text-[11.5px] font-mono text-fg-muted">{t.key}</span>
                       <div className="flex-1" />
                       <PriorityIcon priority={t.priority} size={14} />
                     </div>
@@ -372,8 +373,8 @@ function BoardView({ tasks, members, projMap, showProject, onOpen, onAdd, onMove
                     )}
                     <div className="flex items-center gap-2 mt-2.5">
                       <DueChip due={t.due_date} done={s === "done"} className="-ml-1.5" />
-                      {t.subtasks_total > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-subtle tabular-nums"><GitBranch size={12} />{t.subtasks_done}/{t.subtasks_total}</span>}
-                      {t.comments_count > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-subtle tabular-nums"><MessageSquare size={12} />{t.comments_count}</span>}
+                      {t.subtasks_total > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-muted tabular-nums"><GitBranch size={12} />{t.subtasks_done}/{t.subtasks_total}</span>}
+                      {t.comments_count > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-muted tabular-nums"><MessageSquare size={12} />{t.comments_count}</span>}
                       <div className="flex-1" />
                       <MemberAvatar members={members} id={t.assignee_id} size={20} />
                     </div>
@@ -382,7 +383,7 @@ function BoardView({ tasks, members, projMap, showProject, onOpen, onAdd, onMove
               );
             })}
             {over?.s === s && over.i >= items.filter((x) => x.id !== drag).length && <DropLine />}
-            {!items.length && over?.s !== s && <div className="h-20 rounded-xl border border-dashed border-[var(--separator)] flex items-center justify-center text-[12px] text-fg-subtle">Hierher ziehen</div>}
+            {!items.length && over?.s !== s && <div className="h-20 rounded-xl border border-dashed border-[var(--separator)] flex items-center justify-center text-[12px] text-fg-muted">Hierher ziehen</div>}
           </div>
         </div>
       ))}

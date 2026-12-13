@@ -1,31 +1,96 @@
 # Nexus
 
-Selbst gehostete Firmenzentrale mit Chat, Voice/Video, Datenträger, Datenbanken, Wiki und Claude als Mitarbeiter. Aufbau und Bedienung sind wie bei Discord. Alle Premium-Funktionen sind für alle Nutzer freigeschaltet. Nexus läuft im Browser und als Desktop-App für Windows, macOS und Linux.
+Selbst gehostete Firmenzentrale für kleine Teams: Chat, Voice/Video, Business-Module (Aufgaben, Kunden, Rechnungen, Kalender, Social-Planer), 196 Konnektoren und Claude als Teammitglied. Aufbau und Bedienung sind vertraut wie bei Discord, das Design ist ruhig und hell oder dunkel nutzbar. Alle Premium-Funktionen sind für alle Nutzer freigeschaltet. Nexus läuft im Browser, als Desktop-App (Windows, macOS, Linux) und auf dem Handy.
 
-**Auf einen Server bringen:** [deploy/README.md](deploy/README.md)
+![Chat im dunklen Design](docs/screenshots/chat-dunkel.webp)
+
+**Auf einen Server bringen:** [deploy/README.md](deploy/README.md) · **Lokal auf dem Windows-PC testen:** [LOKAL-TESTEN.md](LOKAL-TESTEN.md)
+
+## Screenshots
+
+Beispieldaten, kein echter Kunde. Jede Seite gibt es in Hell und Dunkel.
+
+| Hell | Dunkel |
+|---|---|
+| ![Heute hell](docs/screenshots/heute-hell.webp) | ![Heute dunkel](docs/screenshots/heute-dunkel.webp) |
+| ![Aufgaben hell](docs/screenshots/aufgaben-hell.webp) | ![Aufgaben dunkel](docs/screenshots/aufgaben-dunkel.webp) |
+| ![Kunden und Deals hell](docs/screenshots/kunden-hell.webp) | ![Kunden und Deals dunkel](docs/screenshots/kunden-dunkel.webp) |
+| ![Rechnungen hell](docs/screenshots/rechnungen-hell.webp) | ![Rechnungen dunkel](docs/screenshots/rechnungen-dunkel.webp) |
+| ![Kalender hell](docs/screenshots/kalender-hell.webp) | ![Kalender dunkel](docs/screenshots/kalender-dunkel.webp) |
+| ![Social-Planer hell](docs/screenshots/social-hell.webp) | ![Social-Planer dunkel](docs/screenshots/social-dunkel.webp) |
+| ![Konnektoren hell](docs/screenshots/konnektoren-hell.webp) | ![Konnektoren dunkel](docs/screenshots/konnektoren-dunkel.webp) |
+| ![Claude-Kanal hell](docs/screenshots/claude-kanal-hell.webp) | ![Claude-Kanal dunkel](docs/screenshots/claude-kanal-dunkel.webp) |
+| ![Call mit Soundboard hell](docs/screenshots/call-soundboard-hell.webp) | ![Call mit Soundboard dunkel](docs/screenshots/call-soundboard-dunkel.webp) |
+| ![Rollen hell](docs/screenshots/rollen-hell.webp) | ![Rollen dunkel](docs/screenshots/rollen-dunkel.webp) |
+| ![Einstellungen Darstellung hell](docs/screenshots/einstellungen-darstellung-hell.webp) | ![Einstellungen Darstellung dunkel](docs/screenshots/einstellungen-darstellung-dunkel.webp) |
+| ![Einstellungen Profil hell](docs/screenshots/einstellungen-profil-hell.webp) | ![Einstellungen Profil dunkel](docs/screenshots/einstellungen-profil-dunkel.webp) |
+
+Auf dem Handy (Chat mit Seitenleiste, Heute, Konnektoren, Einstellungen):
+
+<p>
+<img src="docs/screenshots/handy-chat-schublade-hell.webp" width="190" alt="Handy: Chat mit Schublade">
+<img src="docs/screenshots/handy-heute-hell.webp" width="190" alt="Handy: Heute">
+<img src="docs/screenshots/handy-konnektoren-hell.webp" width="190" alt="Handy: Konnektoren">
+<img src="docs/screenshots/handy-einstellungen-hell.webp" width="190" alt="Handy: Einstellungen">
+</p>
+<p>
+<img src="docs/screenshots/handy-chat-schublade-dunkel.webp" width="190" alt="Handy dunkel: Chat mit Schublade">
+<img src="docs/screenshots/handy-heute-dunkel.webp" width="190" alt="Handy dunkel: Heute">
+<img src="docs/screenshots/handy-konnektoren-dunkel.webp" width="190" alt="Handy dunkel: Konnektoren">
+<img src="docs/screenshots/handy-einstellungen-dunkel.webp" width="190" alt="Handy dunkel: Einstellungen">
+</p>
 
 ## Funktionen
 
 - **Chat:** Server, Kategorien, Text-, Ankündigungs- und Forumskanäle, Threads, DMs und Gruppen-DMs, Markdown mit Code-Highlighting, Antworten, Erwähnungen, Reaktionen und Super-Reaktionen, Umfragen, Pins, Suche, Tipp-Anzeige, Ungelesen-Markierung, Webhooks
-- **Voice/Video:** Sprach- und Bühnenkanäle, Kamera, Bildschirm teilen bis 4K/60, Push-to-Talk (in der Desktop-App global), Lautstärke pro Person, Soundboard
-- **Community:** Rollen mit Rechten (Bitmaske wie bei Discord) und Kanal-Overrides, Einladungen und Vanity-URL, Kick, Bann, Timeout, Audit-Log, Freunde, Status
-- **Premium für alle:** Uploads bis 50 GB (fortsetzbar), 4 000 Zeichen pro Nachricht, eigene und animierte Emojis und Sticker überall, Super-Reaktionen, Profil-Themes, animierte Avatare und Banner, Pronomen, Status-Emoji
-- **Profil-Stile:** Anzeigenamen mit Schriftart und Effekt (Farbverlauf, Neon, Comic, Pop, Glitch), Profileffekte, Namensschilder, animierte Avatar-Deko, Server-Tags, Server-Profile mit eigenem Namen, Avatar, Banner und Bio
-- **Server-Boost-Vorteile immer aktiv:** Banner, Einladungs-Hintergrund, Vanity-URL, Audio bis 512 kbps, Rollen mit Farbverlauf, holografischem Stil und Icons
-- **Personalisierung:** Farbverlauf-Themes und eigenes Theme, App-Icons (auch in der Desktop-App), eigene Benachrichtigungstöne, Eintrittssound, Video-Hintergründe (Weichzeichnen oder eigenes Bild), kompakter Modus, Schriftgröße
-- **Statistiken:** Server-Dashboard mit Aktivität, Engagement, Heatmap nach Wochentag und Uhrzeit, Top-Kanälen und -Mitgliedern, Sprachkanal-Zeit, Claude-Nutzung mit Token- und Kostenschätzung sowie Effektivität je Datenbank (offene, überfällige und erledigte Einträge, Abschluss- und Gewinnquote, Durchlaufzeit, Wochenverlauf); CSV-Export und Tabellenansicht. Dazu persönliche Statistiken mit Aktiv-Serie
-- **Workspace:**
-  - Datenträger mit Ordnern, Versionen und Vorschau
-  - Datenbanken mit eigenen Feldern und Ansichten (Tabelle, Kanban, Kalender) samt Änderungshistorie
-  - Wiki/Docs
-- **Claude:**
-  - im Chat per `@Claude`, eigener `#claude`-Kanal oder Direktnachricht
-  - wahlweise über einen Anthropic-API-Key oder über dein eigenes Claude-Abo (Pro/Max) mit der Claude-Brücke, einem Zusatzdienst neben Nexus ohne API-Kosten: [deploy/README.md, Schritt 9 „Claude über dein Abo (Claude-Brücke)“](deploy/README.md#9-claude-über-dein-abo-claude-brücke)
-  - Werkzeuge für Nachrichten, Tabellen, Dateien und Docs
-  - Freigabe-Buttons für kritische Aktionen
-  - Automationen per Zeitplan, Nachricht oder Webhook
-  - beliebige MCP-Server als Konnektoren
+- **Calls:** Sprach- und Bühnenkanäle, Kamera, Bildschirm teilen bis 4K/60, Push-to-Talk (in der Desktop-App global), Lautstärke pro Person, Video-Hintergründe (Weichzeichnen oder eigenes Bild)
+- **Sticker und Soundboard:** eigene und animierte Emojis und Sticker überall nutzbar, Soundboard im Call mit Kategorien, Favoriten und Lautstärke, eigene Sounds pro Server
+- **Workspace:** Datenträger mit Ordnern, Versionen und Vorschau (Uploads bis 50 GB, fortsetzbar), Datenbanken mit Tabellen-, Kanban- und Kalenderansicht samt Änderungshistorie, Wiki/Docs
+- **Business-Module:** alle erreichbar über die Seitenleiste und für Claude als Werkzeuge nutzbar
+  - **Heute:** Tagesübersicht mit Umsatz, offenen Rechnungen, Pipeline, eigenen Aufgaben und Terminen
+  - **Aufgaben:** Projekte, Liste und Board, Prioritäten, Labels, Unteraufgaben, Fälligkeiten, Erinnerungen
+  - **Kunden und Deals:** Firmen, Kontakte, Deal-Pipeline mit Phasen, Aktivitäten, CSV-Import und -Export
+  - **Angebote und Rechnungen:** Positionen mit Steuersatz und Rabatt, fortlaufende Nummern, Teilzahlungen, Stornierung, Vorschau und Druck/PDF, Kleinunternehmer-Modus
+  - **Kalender:** Termine mit Wiederholung und Erinnerung, Tag/Woche/Monat/Liste, Zeiterfassung, ICS-Import, Kalender-Feed
+  - **Social-Planer:** Beiträge für sieben Plattformen planen, Kalender-, Board- und Listenansicht, Freigabe durch Teammitglieder (Veröffentlichen läuft manuell)
+- **196 Konnektoren:** Katalog nach Kategorien und Verbindungsart (OAuth, API-Schlüssel, Webhook) mit Einrichtungsanleitung, Signaturprüfung und Ereignis-Vorschau; eingehende Ereignisse landen im Kanal, Zahlungen können Rechnungen als bezahlt markieren. Secrets werden verschlüsselt gespeichert.
+- **Claude über das eigene Abo:** @Claude im Chat, eigener `#claude`-Kanal oder Direktnachricht. Wahlweise mit Anthropic-API-Key oder über dein eigenes Claude-Abo (Pro/Max) mit der Claude-Brücke ohne API-Kosten ([deploy/README.md, Schritt 9](deploy/README.md#9-claude-über-dein-abo-claude-brücke)). Werkzeuge für Nachrichten, Tabellen, Dateien, Docs und alle Business-Module, Freigabe-Buttons für kritische Aktionen, Automationen per Zeitplan, Nachricht oder Webhook, beliebige MCP-Server
+- **Premium für alle:** Uploads bis 50 GB, 4 000 Zeichen pro Nachricht, animierte Avatare und Banner, Server-Boost-Vorteile (Banner, Vanity-URL, Audio bis 512 kbps) sind immer aktiv
+- **Community:** Rollen mit Rechten und Kanal-Overrides, Einladungen und Vanity-URL, Kick, Bann, Timeout, Audit-Log, Freunde, Status
+- **Personalisierung:** Hell, Dunkel und Farbverlauf-Themes, Akzentfarbe, eigenes Theme, App-Icons, eigene Töne, Profil-Stile (Schriftarten, Effekte, Deko, Server-Tags), kompakter Modus, Schriftgröße
+- **Statistiken:** Server-Dashboard mit Aktivität, Heatmap, Top-Kanälen, Claude-Nutzung mit Kostenschätzung und Effektivität je Datenbank, CSV-Export; persönliche Statistiken
+- **Handy:** die Oberfläche passt sich dem Handy an (Seitenleiste als Schublade, Tab-Leiste, Bottom-Sheets). Im WLAN erreichst du deine lokale Nexus-Instanz mit Mikrofon und Kamera (siehe unten).
 - **Von außen:** REST-API mit persönlichen Tokens und ein Remote-MCP-Server unter `/mcp` für Claude Code
+
+## Installation
+
+### Windows-Installer (ohne Docker)
+
+1. Auf GitHub im Repo `kenjiicefn/spiel` unter **Releases** das Release **`nexus-latest`** („Nexus – neueste Testversion (Windows)“) öffnen.
+2. `Nexus-Setup-….exe` herunterladen und starten. Die Datei ist nicht signiert: Bei der Meldung „Der Computer wurde durch Windows geschützt“ auf **Weitere Informationen → Trotzdem ausführen** klicken.
+3. In der App **„Lokal auf diesem PC“** wählen und den ersten Account registrieren. Der erste Account ist Besitzer.
+
+Datenbank, Sprach-/Videoserver und Nexus laufen dann auf deinem PC, Daten liegen in `%APPDATA%\Nexus\local`. Mehr Details und Fehlersuche: [LOKAL-TESTEN.md](LOKAL-TESTEN.md).
+
+### Handy im WLAN
+
+Im Tray-Menü bzw. im Einstellungsfenster der Desktop-App **„Im WLAN freigeben (Handy)“** einschalten. Nexus zeigt dann einen QR-Code mit der Adresse (HTTPS auf Port 3718). Handy im selben WLAN scannen, die Zertifikatswarnung einmal bestätigen (selbst signiertes Zertifikat, nötig für Mikrofon und Kamera) und anmelden.
+
+### Eigener Server
+
+Für den Betrieb mit Kollegen über das Internet (Domain, HTTPS, LiveKit): [deploy/README.md](deploy/README.md). Mit Docker lokal: `docker compose -f docker-compose.local.yml up -d --build` oder `start-local.bat`.
+
+## Ehrliche Grenzen
+
+- Der Windows-Installer ist **nicht signiert** und eine Vorabversion (Pre-Release); Windows warnt beim Start. macOS- und Linux-Installer entstehen über den Workflow „Desktop-App“, sind aber weniger getestet.
+- **Lokaler Betrieb** läuft nur, solange der PC an ist. Anrufe mit Kollegen über das Internet brauchen einen Server mit Domain und HTTPS ([deploy/README.md](deploy/README.md)).
+- **Handy im WLAN:** nur im selben Netz, mit Zertifikatswarnung. Eine native Handy-App gibt es nicht, Nexus läuft dort im Browser.
+- **Claude über das Abo** setzt die Claude-Brücke voraus. Lokal läuft sie nur, solange dein PC an ist; rund um die Uhr nur auf einem Server. Nutzungsgrenzen deines Abos gelten weiter. Ohne Brücke oder API-Key antwortet Claude nicht.
+- **Konnektoren:** Der Katalog enthält 196 Dienste mit Anleitung und Webhook-Empfang. Wie weit eine Verbindung geht, hängt vom Dienst ab (OAuth-Zugänge brauchen deine eigene Entwickler-App beim Anbieter). Nicht jede Integration wurde gegen den echten Dienst getestet.
+- **Social-Planer:** plant, gibt frei und erinnert. Beiträge werden nicht automatisch auf den Plattformen veröffentlicht.
+- **Rechnungen:** Hinweise zu Pflichtangaben ersetzen keine Steuerberatung. Ein eingebauter Export für ELSTER oder DATEV und die E-Rechnung (XRechnung/ZUGFeRD) fehlen; Buchhaltungsdienste lassen sich über Konnektoren anbinden.
+- **Calls:** Qualität und Teilnehmerzahl hängen vom LiveKit-Server und der Bandbreite ab.
+- Die Screenshots zeigen Beispieldaten.
 
 ## Aufbau
 

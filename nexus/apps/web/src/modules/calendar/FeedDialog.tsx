@@ -42,7 +42,7 @@ export function FeedDialog({ guild, onClose }: { guild: any; onClose: () => void
                   <input readOnly value={url} className="field h-9 font-mono text-[12px]" onFocus={(e) => e.currentTarget.select()} aria-label="Abo-Link" />
                   <Button kind="secondary" icon={<Copy size={14} />} onClick={copy}>Kopieren</Button>
                 </div>
-                <div className="text-[12px] text-fg-subtle mt-1.5">Behandle den Link wie ein Passwort: Wer ihn kennt, sieht deine Termine.</div>
+                <div className="text-[12px] text-fg-muted mt-1.5">Behandle den Link wie ein Passwort: Wer ihn kennt, sieht deine Termine.</div>
               </div>
               <div className="flex flex-wrap gap-2">
                 <a href={webcal} className="press inline-flex items-center gap-2 h-9 px-3.5 text-[13.5px] rounded-[10px] font-medium glass-subtle text-fg-strong hover:bg-bg-hover"><LinkIcon size={14} />In Kalender-App öffnen</a>
@@ -94,7 +94,7 @@ export function ImportDialog({ guild, onClose }: { guild: any; onClose: () => vo
           over ? "border-[var(--cal-accent)] bg-bg-hover" : "border-[var(--separator)] hover:bg-bg-hover")}>
         <Upload size={22} className="text-fg-muted" />
         <div className="text-[14px] font-medium text-fg-strong">{file ? file.name : ".ics-Datei hierher ziehen oder auswählen"}</div>
-        <div className="text-[12px] text-fg-subtle">{file ? `${Math.max(1, Math.round(file.size / 1024))} KB` : "Bereits importierte Termine werden übersprungen."}</div>
+        <div className="text-[12px] text-fg-muted">{file ? `${Math.max(1, Math.round(file.size / 1024))} KB` : "Bereits importierte Termine werden übersprungen."}</div>
       </button>
       <input ref={input} type="file" accept=".ics,text/calendar" hidden onChange={(e) => setFile(e.target.files?.[0] ?? null)} data-testid="ics-input" />
     </Modal>

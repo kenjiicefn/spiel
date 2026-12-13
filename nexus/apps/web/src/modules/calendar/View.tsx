@@ -15,6 +15,7 @@ import EventDialog, { type DialogInit } from "./EventDialog";
 import { FeedDialog, ImportDialog } from "./FeedDialog";
 import TimeView from "./TimeView";
 import { installCalendarReminders } from "./reminders";
+import { MOBILE_HEADER } from "../crm/shared";
 
 type Tab = "calendar" | "time";
 const LS = (k: string) => `nexus.cal.${k}`;
@@ -140,7 +141,7 @@ export default function View({ guild }: { guild: any }) {
   return (
     <div className="flex-1 flex flex-col min-w-0 min-h-0" style={{ ["--cal-accent" as any]: MODULE_COLOR }}>
       {/* Kopfzeile */}
-      <PageHeader icon={CalendarDays} color={MODULE_COLOR}
+      <PageHeader icon={CalendarDays} color={MODULE_COLOR} className={MOBILE_HEADER}
         title={<span className="inline-flex items-center gap-3">Kalender{!mobile && <span className="ml-1 inline-flex items-center gap-3 font-normal"><Segmented<Tab> size="sm" value={tab} onChange={setTab} options={[
             { value: "calendar", label: <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} />Termine</span> },
             { value: "time", label: <span className="inline-flex items-center gap-1.5"><Timer size={13} />Zeiten</span> },
@@ -177,13 +178,13 @@ export default function View({ guild }: { guild: any }) {
                         {on && <Check size={11} strokeWidth={3} className="text-white" />}
                       </span>
                       <Avatar user={m} size={20} />
-                      <span className={cx("text-[13px] truncate flex-1", on ? "text-fg" : "text-fg-subtle")}>{m.nick ?? m.display_name}{m.id === me?.id && <span className="text-fg-subtle"> (ich)</span>}</span>
+                      <span className={cx("text-[13px] truncate flex-1", on ? "text-fg" : "text-fg-muted")}>{m.nick ?? m.display_name}{m.id === me?.id && <span className="text-fg-muted"> (ich)</span>}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
-            <div className="mt-auto text-[11.5px] text-fg-subtle leading-relaxed px-1">
+            <div className="mt-auto text-[11.5px] text-fg-muted leading-relaxed px-1">
               <div className="flex items-center gap-1.5"><Kbd>T</Kbd> Heute <Kbd>←</Kbd><Kbd>→</Kbd> Blättern</div>
               <div className="flex items-center gap-1.5 mt-1"><Kbd>N</Kbd> Neu <Kbd>D</Kbd><Kbd>W</Kbd><Kbd>M</Kbd><Kbd>L</Kbd> Ansicht</div>
             </div>
@@ -198,7 +199,7 @@ export default function View({ guild }: { guild: any }) {
                 <IconButton size="sm" label="Weiter" onClick={() => go(1)}><ChevronRight size={16} /></IconButton>
               </div>
               <h2 className="text-[17px] max-md:text-[16px] font-semibold text-fg-strong tracking-tight capitalize truncate min-w-0" style={{ fontFamily: "var(--font-display)" }} data-testid="cal-title">{title}</h2>
-              {view === "week" && <span className="text-[12px] text-fg-subtle tabular-nums max-md:hidden">KW {isoWeek(days[0])}</span>}
+              {view === "week" && <span className="text-[12px] text-fg-muted tabular-nums max-md:hidden">KW {isoWeek(days[0])}</span>}
               <div className="flex-1 max-md:hidden" />
               <div className="max-md:order-last max-md:w-full max-md:[&>*]:w-full max-md:[&_button]:flex-1"><Segmented<CalView> size="sm" value={view} onChange={setView} options={[
                 { value: "day", label: "Tag" }, { value: "week", label: "Woche" }, { value: "month", label: "Monat" }, { value: "list", label: "Liste" },

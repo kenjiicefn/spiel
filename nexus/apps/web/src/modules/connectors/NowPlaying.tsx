@@ -29,7 +29,7 @@ export default function NowPlaying({ userId, compact }: { userId?: string; compa
   const playing = !!np?.track?.isPlaying;
   useEffect(() => { if (!playing) return; const t = setInterval(() => tick((x) => x + 1), 1000); return () => clearInterval(t); }, [playing]);
   if (!np?.connected || !np.track) {
-    if (!compact && !userId && np?.connected) return <div className="flex items-center gap-2 text-[12.5px] text-fg-subtle"><Music size={14} />{np.error ? `Spotify: ${np.error}` : "Gerade läuft nichts."}</div>;
+    if (!compact && !userId && np?.connected) return <div className="flex items-center gap-2 text-[12.5px] text-fg-muted"><Music size={14} />{np.error ? `Spotify: ${np.error}` : "Gerade läuft nichts."}</div>;
     return null;
   }
   const t = np.track;
@@ -43,7 +43,7 @@ export default function NowPlaying({ userId, compact }: { userId?: string; compa
         {t.cover ? <img src={t.cover} alt="" className="w-6 h-6 rounded-[5px] object-cover shrink-0" /> : <Music size={14} className="text-[#1db954] shrink-0" />}
         <div className="min-w-0 flex-1 leading-tight">
           <div className="text-[11.5px] font-medium text-fg-strong truncate">{t.title}</div>
-          <div className="text-[10.5px] text-fg-subtle truncate">{t.artists}</div>
+          <div className="text-[10.5px] text-fg-muted truncate">{t.artists}</div>
         </div>
         {playing && <Bars />}
       </Wrap>
@@ -57,9 +57,9 @@ export default function NowPlaying({ userId, compact }: { userId?: string; compa
         <div className="text-[13.5px] font-semibold text-fg-strong truncate">{t.title}</div>
         <div className="text-[12px] text-fg-muted truncate">{t.artists}{t.album ? ` · ${t.album}` : ""}</div>
         <div className="flex items-center gap-2 mt-1.5">
-          <span className="text-[10.5px] text-fg-subtle tabular-nums w-8">{fmt(progress)}</span>
+          <span className="text-[10.5px] text-fg-muted tabular-nums w-8">{fmt(progress)}</span>
           <div className="flex-1 h-[3px] rounded-full bg-[color-mix(in_oklab,var(--fg-muted)_25%,transparent)] overflow-hidden"><div className="h-full rounded-full bg-fg-strong transition-[width] duration-1000 ease-linear" style={{ width: `${pct}%` }} /></div>
-          <span className="text-[10.5px] text-fg-subtle tabular-nums w-8 text-right">{fmt(t.durationMs)}</span>
+          <span className="text-[10.5px] text-fg-muted tabular-nums w-8 text-right">{fmt(t.durationMs)}</span>
         </div>
       </div>
     </Wrap>

@@ -108,7 +108,7 @@ export default function View({ guild }: { guild: any }) {
                     text={tab === "quote" ? "Schreib dein erstes Angebot – mit einem Klick wird später daraus eine Rechnung." : "Erstelle deine erste Rechnung. Nummern werden fortlaufend und lückenlos vergeben."}
                     actions={<Button icon={<Plus size={15} />} onClick={() => create(tab === "quote" ? "quote" : "invoice")}>{tab === "quote" ? "Angebot erstellen" : "Rechnung erstellen"}</Button>} />)
               : <DocTable rows={list} onOpen={(d) => setOpenId(d.id)} />}
-            <p className="text-[11.5px] text-fg-subtle mt-4">Hinweis: Pflichtangaben je nach Fall prüfen; kein Ersatz für Steuerberatung.</p>
+            <p className="text-[11.5px] text-fg-muted mt-4">Hinweis: Pflichtangaben je nach Fall prüfen; kein Ersatz für Steuerberatung.</p>
           </div>
         )}
       </div>
@@ -178,7 +178,7 @@ function DocTable({ rows, onOpen }: { rows: any[]; onOpen: (d: any) => void }) {
             const who = d.recipient?.company || d.recipient?.name || d.recipient?.contact || "–";
             return (
               <tr key={d.id} onClick={() => { playUi("tap"); onOpen(d); }} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen(d)} className="border-b border-[var(--separator)] last:border-0 hover:bg-bg-hover cursor-pointer transition-colors">
-                <td className={`${TD} font-medium tabular-nums whitespace-nowrap ${d.number ? "text-fg-strong" : "text-fg-subtle italic"}`}>{d.number ?? "Entwurf"}{d.kind === "credit_note" && <span className="ml-1.5 text-[11px] text-fg-muted not-italic">Storno</span>}</td>
+                <td className={`${TD} font-medium tabular-nums whitespace-nowrap ${d.number ? "text-fg-strong" : "text-fg-muted italic"}`}>{d.number ?? "Entwurf"}{d.kind === "credit_note" && <span className="ml-1.5 text-[11px] text-fg-muted not-italic">Storno</span>}</td>
                 <td className={TD}><div className="flex items-center gap-2"><InitialsAvatar name={who} size={24} square={!!d.recipient?.company} /><span className="text-fg-strong truncate max-w-[180px]">{who}</span></div></td>
                 <td className={`${TD} text-fg-muted truncate max-w-[200px]`}>{d.subject}</td>
                 <td className={`${TD} tabular-nums text-fg whitespace-nowrap`}>{fmtDate(d.issue_date) || "–"}</td>

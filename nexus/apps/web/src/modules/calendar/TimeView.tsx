@@ -124,7 +124,7 @@ export default function TimeView({ guild }: { guild: any }) {
               <label className="flex items-center gap-2 text-[13px] text-fg-muted"><Switch checked={billable} onChange={setBillable} label="Abrechenbar" /><Euro size={13} />Abrechenbar</label>
             </div>
           </div>
-          <div className={cx("text-[44px] font-semibold tabular-nums tracking-tight leading-none", running ? "text-fg-strong" : "text-fg-subtle")} style={{ fontFamily: "var(--font-display)" }} data-testid="timer-clock">
+          <div className={cx("text-[44px] font-semibold tabular-nums tracking-tight leading-none", running ? "text-fg-strong" : "text-fg-muted")} style={{ fontFamily: "var(--font-display)" }} data-testid="timer-clock">
             {fmtClock(elapsed)}
           </div>
           <motion.button whileTap={{ scale: 0.92 }} transition={springSoft} onClick={running ? stop : start} disabled={busy}
@@ -210,7 +210,7 @@ export default function TimeView({ guild }: { guild: any }) {
                     return (
                       <tr key={uid} className="border-t border-[var(--separator)]">
                         <td className="px-4 py-2"><div className="flex items-center gap-2"><Avatar user={m} size={22} /><span className="text-fg-strong font-medium truncate">{m?.display_name ?? "?"}</span></div></td>
-                        {row.slice(0, 7).map((v, i) => <td key={i} className={cx("text-right px-2 py-2", v ? "text-fg" : "text-fg-subtle")}>{v ? fmtHM(v) : "–"}</td>)}
+                        {row.slice(0, 7).map((v, i) => <td key={i} className={cx("text-right px-2 py-2", v ? "text-fg" : "text-fg-muted")}>{v ? fmtHM(v) : "–"}</td>)}
                         <td className="text-right px-3 py-2 font-semibold text-fg-strong">{fmtHM(sum)}</td>
                         <td className="text-right px-4 py-2 text-fg-muted">{fmtHM(stats.billByUser.get(uid) ?? 0)}</td>
                       </tr>
@@ -251,7 +251,7 @@ export default function TimeView({ guild }: { guild: any }) {
                         <div key={e.id} className="group flex items-center gap-3 px-4 h-12 border-t border-[var(--separator)] first:border-t-0 hover:bg-bg-hover/60 transition-colors">
                           {!person && <Avatar user={u} size={22} />}
                           <div className="min-w-0 flex-1 flex items-center gap-2">
-                            <span className={cx("truncate text-[13.5px]", e.description ? "text-fg-strong" : "text-fg-subtle")}>{e.description || "Ohne Beschreibung"}</span>
+                            <span className={cx("truncate text-[13.5px]", e.description ? "text-fg-strong" : "text-fg-muted")}>{e.description || "Ohne Beschreibung"}</span>
                             {e.project && <span className="shrink-0 text-[11.5px] font-medium px-1.5 h-5 inline-flex items-center rounded-md" style={{ background: "color-mix(in oklab, var(--cal-accent) 14%, transparent)", color: "color-mix(in oklab, var(--cal-accent) 60%, var(--fg-strong))" }}>{e.project}</span>}
                           </div>
                           {e.billable ? <Euro size={13} className="text-ok shrink-0" aria-label="abrechenbar" /> : <Euro size={13} className="text-fg-subtle/50 shrink-0" aria-label="nicht abrechenbar" />}
@@ -284,7 +284,7 @@ function Kpi({ label, value, sub }: { label: string; value: string; sub?: string
     <div className="surface px-4 py-3">
       <div className="text-[12px] text-fg-muted">{label}</div>
       <div className="text-[22px] font-semibold text-fg-strong tabular-nums tracking-tight mt-0.5" style={{ fontFamily: "var(--font-display)" }}>{value}</div>
-      {sub && <div className="text-[11.5px] text-fg-subtle mt-0.5 truncate">{sub}</div>}
+      {sub && <div className="text-[11.5px] text-fg-muted mt-0.5 truncate">{sub}</div>}
     </div>
   );
 }
@@ -332,7 +332,7 @@ function EntryDialog({ guild, entry, projects, onClose, onSaved }: { guild: any;
           <label className="text-[12.5px] font-medium text-fg-muted">Von<input type="time" className="field h-9 mt-1.5 tabular-nums" value={st} onChange={(ev) => setSt(ev.target.value)} /></label>
           <label className="text-[12.5px] font-medium text-fg-muted">Bis<input type="time" className="field h-9 mt-1.5 tabular-nums" value={et} disabled={entry?.running} onChange={(ev) => setEt(ev.target.value)} /></label>
         </div>
-        <div className="text-[12px] text-fg-subtle mb-3 tabular-nums">{entry?.running ? "Timer läuft noch" : `Dauer ${fmtHM(Math.max(0, mins))} h`}</div>
+        <div className="text-[12px] text-fg-muted mb-3 tabular-nums">{entry?.running ? "Timer läuft noch" : `Dauer ${fmtHM(Math.max(0, mins))} h`}</div>
         <div className="grid grid-cols-2 gap-3 items-end">
           <Input label="Stundensatz (€)" inputMode="decimal" value={rate} onChange={(ev) => setRate(ev.target.value)} placeholder="optional" wrapClassName="!mb-0" />
           <div className="flex items-center justify-between h-9"><span className="text-[13.5px] text-fg">Abrechenbar</span><Switch checked={billable} onChange={setBillable} label="Abrechenbar" /></div>

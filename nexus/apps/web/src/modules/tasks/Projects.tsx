@@ -86,7 +86,7 @@ export default function ProjectsModal({ guildId, projects, onClose, onChanged, s
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2">
           <span className={cx("font-medium truncate", p.status === "archived" ? "text-fg-muted" : "text-fg-strong")}>{p.name}</span>
-          <span className="text-[12px] text-fg-subtle tabular-nums shrink-0">{p.done_count}/{p.task_count} erledigt</span>
+          <span className="text-[12px] text-fg-muted tabular-nums shrink-0">{p.done_count}/{p.task_count} erledigt</span>
         </div>
         <div className="mt-1.5"><ProgressBar p={p} height={5} /></div>
       </div>

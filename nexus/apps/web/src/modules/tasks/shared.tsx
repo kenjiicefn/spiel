@@ -146,7 +146,7 @@ export function LabelChip({ label, onRemove }: { label: string; onRemove?: () =>
   return (
     <span className="inline-flex items-center gap-1 h-[22px] px-1.5 rounded-md text-[11.5px] font-medium text-fg border border-[var(--separator)] whitespace-nowrap">
       <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />{label}
-      {onRemove && <button onClick={onRemove} className="text-fg-subtle hover:text-fg-strong ml-0.5" aria-label={`Label ${label} entfernen`}>×</button>}
+      {onRemove && <button onClick={onRemove} className="text-fg-muted hover:text-fg-strong ml-0.5" aria-label={`Label ${label} entfernen`}>×</button>}
     </span>
   );
 }
@@ -226,11 +226,11 @@ export function Picker({ trigger, items, value, onSelect, search = true, width =
                     className={cx("w-full flex items-center gap-2.5 h-8 px-2 rounded-lg text-[13px] text-left", idx === hi ? "bg-bg-hover text-fg-strong" : "text-fg")}>
                     {i.icon && <span className="w-4 flex items-center justify-center shrink-0">{i.icon}</span>}
                     <span className="flex-1 truncate">{i.label}</span>
-                    {i.hint && <span className="text-[11.5px] text-fg-subtle tabular-nums">{i.hint}</span>}
+                    {i.hint && <span className="text-[11.5px] text-fg-muted tabular-nums">{i.hint}</span>}
                     {selected(i.value) && <Check size={14} className="text-brand shrink-0" />}
                   </button>
                 ))}
-                {!filtered.length && <div className="px-2 py-3 text-[12.5px] text-fg-subtle text-center">Keine Treffer</div>}
+                {!filtered.length && <div className="px-2 py-3 text-[12.5px] text-fg-muted text-center">Keine Treffer</div>}
               </div>
               {footer && <div className="border-t border-[var(--separator)] mt-1 pt-1">{footer}</div>}
             </motion.div>

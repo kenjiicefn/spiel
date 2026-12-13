@@ -18,7 +18,7 @@ const LINKS = [{ v: "", l: "Keine" }, { v: "task", l: "Aufgabe" }, { v: "deal", 
 function Row({ icon, children, className = "" }: { icon: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
     <div className={cx("flex items-start gap-3 py-2", className)}>
-      <div className="w-5 h-9 flex items-center justify-center text-fg-subtle shrink-0">{icon}</div>
+      <div className="w-5 h-9 flex items-center justify-center text-fg-muted shrink-0">{icon}</div>
       <div className="flex-1 min-w-0">{children}</div>
     </div>
   );
@@ -170,7 +170,7 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
                 <input type="date" className="field h-9" value={ed} onChange={(e) => setEd(e.target.value)} aria-label="Enddatum" />
                 {!allDay && <input type="time" step={900} className="field h-9 w-[132px] tabular-nums" value={et} onChange={(e) => setEt(e.target.value)} aria-label="Endzeit" />}
               </div>
-              {durLabel && <div className="text-[12px] text-fg-subtle mt-1.5">Dauer {durLabel}</div>}
+              {durLabel && <div className="text-[12px] text-fg-muted mt-1.5">Dauer {durLabel}</div>}
             </Row>
             <Row icon={<Repeat size={16} />}>
               <div className={cx("grid gap-2", rec !== "none" ? "grid-cols-2" : "grid-cols-1")}>
@@ -179,7 +179,7 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
                 </select>
                 {rec !== "none" && <input type="date" className="field h-9" value={until} onChange={(e) => setUntil(e.target.value)} aria-label="Wiederholen bis" title="Wiederholen bis (leer = endlos)" />}
               </div>
-              {rec !== "none" && <div className="text-[12px] text-fg-subtle mt-1">{until ? `bis einschließlich ${new Date(until + "T00:00").toLocaleDateString("de-DE")}` : "endlos – rechts ein Enddatum wählen"}</div>}
+              {rec !== "none" && <div className="text-[12px] text-fg-muted mt-1">{until ? `bis einschließlich ${new Date(until + "T00:00").toLocaleDateString("de-DE")}` : "endlos – rechts ein Enddatum wählen"}</div>}
             </Row>
             <Row icon={<Bell size={16} />}>
               <select className={selCls} style={selBg} value={reminder} onChange={(e) => setReminder(e.target.value)} aria-label="Erinnerung">

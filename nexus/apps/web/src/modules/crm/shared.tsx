@@ -90,7 +90,7 @@ export function TagChips({ tags, max = 3 }: { tags?: string[]; max?: number }) {
   return (
     <span className="inline-flex flex-wrap gap-1">
       {tags.slice(0, max).map((t) => <TagChip key={t} tag={t} />)}
-      {tags.length > max && <span className="text-[11px] text-fg-subtle self-center">+{tags.length - max}</span>}
+      {tags.length > max && <span className="text-[11px] text-fg-muted self-center">+{tags.length - max}</span>}
     </span>
   );
 }
@@ -123,8 +123,11 @@ export function TagInput({ value, onChange, label = "Tags" }: { value: string[];
   );
 }
 
+/** Handy: erste Zeile der Kopfzeile bleibt 56 px hoch (Burger-Button sitzt links daneben), Aktionen rutschen sauber in Zeile zwei. */
+export const MOBILE_HEADER = "max-md:[&_.page-header-row>div:has(>h1)]:min-h-14 max-md:[&_.page-header-row>div:has(>h1)]:flex max-md:[&_.page-header-row>div:has(>h1)]:flex-col max-md:[&_.page-header-row>div:has(>h1)]:justify-center";
+
 export function ModuleHeader({ icon, color, title, children, tabs }: { icon: ReactNode; color: string; title: string; children?: ReactNode; tabs?: ReactNode }) {
-  return <PageHeader icon={icon} color={color} title={title} actions={children} tabs={tabs} />;
+  return <PageHeader icon={icon} color={color} title={title} actions={children} tabs={tabs} className={MOBILE_HEADER} />;
 }
 
 /** Übergabe CRM → Rechnungen („Angebot erstellen“). */

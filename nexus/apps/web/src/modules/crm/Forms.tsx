@@ -227,7 +227,7 @@ export function ImportModal({ guildId, onClose }: { guildId: string; onClose: ()
             <table className="w-full text-[12.5px]">
               <thead><tr className="text-fg-muted text-left"><th className="px-3 py-2 font-medium">Name</th><th className="px-3 py-2 font-medium">E-Mail</th><th className="px-3 py-2 font-medium">Telefon</th><th className="px-3 py-2 font-medium">Firma</th></tr></thead>
               <tbody>{prev.preview.map((r: any, i: number) => (
-                <tr key={i} className="border-t border-[var(--separator)]">{r ? <><td className="px-3 py-1.5 text-fg-strong">{[r.first_name, r.last_name].filter(Boolean).join(" ")}</td><td className="px-3 py-1.5">{r.email}</td><td className="px-3 py-1.5">{r.phone}</td><td className="px-3 py-1.5">{r.company}</td></> : <td colSpan={4} className="px-3 py-1.5 text-fg-subtle">wird übersprungen (kein Name/E-Mail)</td>}</tr>
+                <tr key={i} className="border-t border-[var(--separator)]">{r ? <><td className="px-3 py-1.5 text-fg-strong">{[r.first_name, r.last_name].filter(Boolean).join(" ")}</td><td className="px-3 py-1.5">{r.email}</td><td className="px-3 py-1.5">{r.phone}</td><td className="px-3 py-1.5">{r.company}</td></> : <td colSpan={4} className="px-3 py-1.5 text-fg-muted">wird übersprungen (kein Name/E-Mail)</td>}</tr>
               ))}</tbody>
             </table>
           </div>

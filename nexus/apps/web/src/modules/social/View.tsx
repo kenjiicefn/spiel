@@ -10,6 +10,7 @@ import { playUi } from "../../design/sounds";
 import { usePosts, PLATFORMS, PLATFORM, STATUSES, STATUS, PlatformDot, StatusPill, cx, fmtWhen, type Post, type PlatformId, type StatusId } from "./shared";
 import Editor from "./Editor";
 import { installSocialReminders } from "./reminders";
+import { MOBILE_HEADER } from "../crm/shared";
 
 const COLOR = "#bf5af2";
 type View = "calendar" | "board" | "list";
@@ -101,8 +102,8 @@ export default function SocialView({ guild }: { guild: any }) {
     : (() => { const s = startOfWeek(cursor), e = new Date(s.getTime() + 6 * DAY); return `${s.toLocaleDateString("de-DE", { day: "numeric", month: "short" })} – ${e.toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" })}`; })();
 
   return (
-    <div className="flex-1 flex flex-col min-h-0">
-      <PageHeader icon={Megaphone} color={COLOR}
+    <div className="flex-1 flex flex-col min-h-0 min-w-0">
+      <PageHeader icon={Megaphone} color={COLOR} className={MOBILE_HEADER}
         title={<span className="inline-flex items-center gap-3">Social-Planer{!mobile && <span className="ml-2 font-normal inline-flex"><Segmented value={view} onChange={setView} options={[
           { value: "calendar", label: <span className="flex items-center gap-1.5"><CalendarDays size={13} />Kalender</span> },
           { value: "board", label: <span className="flex items-center gap-1.5"><Columns3 size={13} />Board</span> },
@@ -117,7 +118,7 @@ export default function SocialView({ guild }: { guild: any }) {
           {wide && <div className="w-[200px]"><div className="relative w-full lg:w-[200px]">
           <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Beiträge suchen …" className="field h-10 md:h-8 pl-8 pr-7 text-[13px]" aria-label="Beiträge suchen" />
-          {q && <button className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-subtle" onClick={() => setQ("")} aria-label="Suche leeren"><X size={13} /></button>}
+          {q && <button className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-muted" onClick={() => setQ("")} aria-label="Suche leeren"><X size={13} /></button>}
         </div></div>}
           <Button icon={<Plus size={15} />} onClick={() => setEditing({})} title="Neuer Beitrag (N)" aria-label="Beitrag erstellen"><span className="max-md:hidden">Beitrag erstellen</span></Button>
         </>} />
@@ -127,7 +128,7 @@ export default function SocialView({ guild }: { guild: any }) {
         {!wide && <div><div className="relative w-full lg:w-[200px]">
           <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Beiträge suchen …" className="field h-10 md:h-8 pl-8 pr-7 text-[13px]" aria-label="Beiträge suchen" />
-          {q && <button className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-subtle" onClick={() => setQ("")} aria-label="Suche leeren"><X size={13} /></button>}
+          {q && <button className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-muted" onClick={() => setQ("")} aria-label="Suche leeren"><X size={13} /></button>}
         </div></div>}
         <div className="flex items-center gap-1.5 max-md:overflow-x-auto max-md:[scrollbar-width:none] md:flex-wrap max-md:[&>*]:shrink-0 -mx-1 px-1">
           <FilterChip active={platform === "all"} onClick={() => setPlatform("all")}>Alle Plattformen</FilterChip>
@@ -231,7 +232,7 @@ function CalendarView({ posts, cursor, mode, onOpen, onNew, onDrop }: { posts: P
     const dayList = byDay.get(sel.toDateString()) ?? [];
     return (
       <div className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden p-3">
-        <div className="grid grid-cols-7 gap-1 mb-1">{WEEKDAYS.map((w) => <div key={w} className="text-[11.5px] font-medium text-fg-subtle text-center">{w}</div>)}</div>
+        <div className="grid grid-cols-7 gap-1 mb-1">{WEEKDAYS.map((w) => <div key={w} className="text-[11.5px] font-medium text-fg-muted text-center">{w}</div>)}</div>
         <div className="grid grid-cols-7 gap-1" data-testid="cal-mobile-grid">
           {days.map((d) => {
             const k = d.toDateString(); const list = byDay.get(k) ?? [];
@@ -252,11 +253,11 @@ function CalendarView({ posts, cursor, mode, onOpen, onNew, onDrop }: { posts: P
         </div>
         <div className="mt-2 flex flex-col gap-2">
           {dayList.length ? dayList.map((p, i) => <div key={p.id} {...rise(i)}><PostChip p={p} onOpen={() => onOpen(p.id)} /></div>)
-            : <div className="rounded-xl border border-dashed border-[var(--separator)] text-[12.5px] text-fg-subtle text-center py-5">Kein Beitrag an diesem Tag.</div>}
+            : <div className="rounded-xl border border-dashed border-[var(--separator)] text-[12.5px] text-fg-muted text-center py-5">Kein Beitrag an diesem Tag.</div>}
         </div>
-        <div className="mt-5 flex items-center gap-2 px-1"><Inbox size={14} className="text-fg-muted" /><span className="section-label">Ohne Termin</span><span className="text-[12px] text-fg-subtle tabular-nums">{unscheduled.length}</span></div>
+        <div className="mt-5 flex items-center gap-2 px-1"><Inbox size={14} className="text-fg-muted" /><span className="section-label">Ohne Termin</span><span className="text-[12px] text-fg-muted tabular-nums">{unscheduled.length}</span></div>
         <div className="mt-2 flex flex-col gap-2 pb-4">
-          {unscheduled.length ? unscheduled.map((p) => <PostChip key={p.id} p={p} onOpen={() => onOpen(p.id)} />) : <div className="rounded-xl border border-dashed border-[var(--separator)] text-[12.5px] text-fg-subtle text-center py-5 px-3">Ideen ohne Datum landen hier.</div>}
+          {unscheduled.length ? unscheduled.map((p) => <PostChip key={p.id} p={p} onOpen={() => onOpen(p.id)} />) : <div className="rounded-xl border border-dashed border-[var(--separator)] text-[12.5px] text-fg-muted text-center py-5 px-3">Ideen ohne Datum landen hier.</div>}
         </div>
       </div>
     );
@@ -265,7 +266,7 @@ function CalendarView({ posts, cursor, mode, onOpen, onNew, onDrop }: { posts: P
   return (
     <>
       <div className="flex-1 min-w-0 flex flex-col p-4 pr-2">
-        <div className="grid grid-cols-7 gap-1.5 mb-1.5">{WEEKDAYS.map((w) => <div key={w} className="text-[12px] font-medium text-fg-subtle px-2">{w}</div>)}</div>
+        <div className="grid grid-cols-7 gap-1.5 mb-1.5">{WEEKDAYS.map((w) => <div key={w} className="text-[12px] font-medium text-fg-muted px-2">{w}</div>)}</div>
         <div className="flex-1 grid grid-cols-7 gap-1.5 min-h-0" style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
           {days.map((d) => {
             const k = d.toDateString();
@@ -292,10 +293,10 @@ function CalendarView({ posts, cursor, mode, onOpen, onNew, onDrop }: { posts: P
       </div>
       <aside className="w-[240px] shrink-0 p-4 pl-2 flex flex-col min-h-0" onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { e.preventDefault(); const id = e.dataTransfer.getData("text/post"); const p = posts.find((x) => x.id === id); if (p?.scheduled_at) api(`/social/posts/${p.id}`, { method: "PATCH", body: { scheduled_at: null } }).catch((er) => toast(er.message)); }}>
-        <div className="flex items-center gap-2 mb-2"><Inbox size={14} className="text-fg-muted" /><span className="section-label">Ohne Termin</span><span className="text-[12px] text-fg-subtle tabular-nums">{unscheduled.length}</span></div>
+        <div className="flex items-center gap-2 mb-2"><Inbox size={14} className="text-fg-muted" /><span className="section-label">Ohne Termin</span><span className="text-[12px] text-fg-muted tabular-nums">{unscheduled.length}</span></div>
         <div className="flex-1 overflow-y-auto flex flex-col gap-1.5 rounded-xl p-1.5 border border-dashed border-[var(--separator)]">
           {unscheduled.length ? unscheduled.map((p) => <PostChip key={p.id} p={p} onOpen={() => onOpen(p.id)} />)
-            : <div className="text-[12px] text-fg-subtle text-center px-3 py-6">Ideen ohne Datum landen hier. Zieh sie in den Kalender, um sie einzuplanen.</div>}
+            : <div className="text-[12px] text-fg-muted text-center px-3 py-6">Ideen ohne Datum landen hier. Zieh sie in den Kalender, um sie einzuplanen.</div>}
         </div>
       </aside>
     </>
@@ -317,7 +318,7 @@ function BoardView({ posts, onOpen, onMove }: { posts: Post[]; onOpen: (id: stri
             <div className="flex items-center gap-2 px-3 h-10">
               <span className="w-2 h-2 rounded-full" style={{ background: s.color }} />
               <span className="text-[13px] font-semibold text-fg-strong">{s.label}</span>
-              <span className="text-[12px] text-fg-subtle tabular-nums">{list.length}</span>
+              <span className="text-[12px] text-fg-muted tabular-nums">{list.length}</span>
             </div>
             <div className="flex-1 overflow-y-auto px-2 pb-2 flex flex-col gap-2">
               <AnimatePresence initial={false}>
@@ -331,10 +332,10 @@ function BoardView({ posts, onOpen, onMove }: { posts: Post[]; onOpen: (id: stri
                     {p.title && p.body && <div className="text-[12px] text-fg-muted line-clamp-2 mt-0.5">{p.body}</div>}
                     <div className="flex items-center gap-1 mt-2">
                       {p.platforms.map((pl) => <PlatformDot key={pl} id={pl} size={15} />)}
-                      <span className="ml-auto text-[11.5px] text-fg-subtle tabular-nums">{p.scheduled_at ? fmtWhen(p.scheduled_at) : ""}</span>
+                      <span className="ml-auto text-[11.5px] text-fg-muted tabular-nums">{p.scheduled_at ? fmtWhen(p.scheduled_at) : ""}</span>
                     </div>
                     {(p.comment_count > 0 || p.assignee_id || p.media.length > 0) && (
-                      <div className="flex items-center gap-2 mt-2 text-[11.5px] text-fg-subtle">
+                      <div className="flex items-center gap-2 mt-2 text-[11.5px] text-fg-muted">
                         {p.media.length > 0 && <span className="flex items-center gap-1"><ImageIcon size={12} />{p.media.length}</span>}
                         {p.comment_count > 0 && <span className="flex items-center gap-1"><MessageSquare size={12} />{p.comment_count}</span>}
                         {p.assignee_id && <span className="ml-auto"><Avatar user={members[p.guild_id]?.find((m: any) => m.id === p.assignee_id)} size={18} /></span>}
@@ -343,7 +344,7 @@ function BoardView({ posts, onOpen, onMove }: { posts: Post[]; onOpen: (id: stri
                   </motion.div>
                 ))}
               </AnimatePresence>
-              {!list.length && <div className="text-[12px] text-fg-subtle text-center py-6">Hierher ziehen</div>}
+              {!list.length && <div className="text-[12px] text-fg-muted text-center py-6">Hierher ziehen</div>}
             </div>
           </div>
         );
@@ -373,7 +374,7 @@ function ListView({ posts, guild, onOpen, onNew }: { posts: Post[]; guild: any; 
       ) : (
       <div className="surface overflow-hidden">
         <table className="w-full text-[13px]">
-          <thead><tr className="text-left text-[12px] text-fg-subtle border-b border-[var(--separator)]">
+          <thead><tr className="text-left text-[12px] text-fg-muted border-b border-[var(--separator)]">
             <th className="font-medium px-4 py-2.5">Beitrag</th><th className="font-medium px-3">Plattformen</th><th className="font-medium px-3">Status</th><th className="font-medium px-3">Termin</th><th className="font-medium px-3">Zuständig</th><th className="font-medium px-3">Kampagne</th>
           </tr></thead>
           <tbody>
@@ -385,7 +386,7 @@ function ListView({ posts, guild, onOpen, onNew }: { posts: Post[]; guild: any; 
                   <td className="px-3"><div className="flex gap-1">{p.platforms.map((pl) => <PlatformDot key={pl} id={pl} size={16} />)}</div></td>
                   <td className="px-3"><StatusPill s={p.status} /></td>
                   <td className="px-3 tabular-nums text-fg-muted whitespace-nowrap">{fmtWhen(p.scheduled_at)}</td>
-                  <td className="px-3">{a ? <span className="flex items-center gap-1.5"><Avatar user={a} size={20} /><span className="truncate max-w-[110px]">{a.display_name}</span></span> : <span className="text-fg-subtle">–</span>}</td>
+                  <td className="px-3">{a ? <span className="flex items-center gap-1.5"><Avatar user={a} size={20} /><span className="truncate max-w-[110px]">{a.display_name}</span></span> : <span className="text-fg-muted">–</span>}</td>
                   <td className="px-3 text-fg-muted">{p.campaign || "–"}</td>
                 </tr>
               );
@@ -394,7 +395,7 @@ function ListView({ posts, guild, onOpen, onNew }: { posts: Post[]; guild: any; 
         </table>
       </div>
       )}
-      <p className="text-[12px] text-fg-subtle mt-3 text-center max-md:hidden">Tipp: <Kbd>N</Kbd> erstellt einen neuen Beitrag.</p>
+      <p className="text-[12px] text-fg-muted mt-3 text-center max-md:hidden">Tipp: <Kbd>N</Kbd> erstellt einen neuen Beitrag.</p>
     </div>
   );
 }

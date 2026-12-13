@@ -154,7 +154,7 @@ function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onN
             <button key={c.id} onClick={() => onOpen(c)} style={rise(i).style} className={`${rise(i).className} row-interactive w-full min-h-[60px] px-3.5 py-2.5 flex items-center gap-3 text-left border-b border-[var(--separator)] last:border-0`}>
               <InitialsAvatar name={contactName(c)} size={36} />
               <div className="min-w-0 flex-1"><div className="text-[14px] font-medium text-fg-strong truncate">{contactName(c)}</div><div className="text-[12.5px] text-fg-muted truncate">{[c.position, c.company_name].filter(Boolean).join(" · ") || c.email || "–"}</div></div>
-              <span className="text-[11.5px] text-fg-subtle whitespace-nowrap">{c.last_activity_at ? relTime(c.last_activity_at) : ""}</span>
+              <span className="text-[11.5px] text-fg-muted whitespace-nowrap">{c.last_activity_at ? relTime(c.last_activity_at) : ""}</span>
             </button>
           ))}
         </div>
@@ -166,9 +166,9 @@ function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onN
             {list.map((c) => (
                 <tr key={c.id} onClick={() => onOpen(c)} className="border-b border-[var(--separator)] last:border-0 hover:bg-bg-hover cursor-pointer transition-colors" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen(c)}>
                   <td className={TD}><div className="flex items-center gap-2.5"><InitialsAvatar name={contactName(c)} size={30} /><div className="min-w-0"><div className="font-medium text-fg-strong truncate">{contactName(c)}</div>{c.position && <div className="text-[12px] text-fg-muted truncate">{c.position}</div>}</div></div></td>
-                  <td className={`${TD} text-fg`}>{c.company_name ?? <span className="text-fg-subtle">–</span>}</td>
-                  <td className={TD}>{c.email ? <a href={`mailto:${c.email}`} onClick={(e) => e.stopPropagation()} className="text-fg hover:text-brand">{c.email}</a> : <span className="text-fg-subtle">–</span>}</td>
-                  <td className={`${TD} tabular-nums`}>{c.phone ? <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`} onClick={(e) => e.stopPropagation()} className="text-fg hover:text-brand">{c.phone}</a> : <span className="text-fg-subtle">–</span>}</td>
+                  <td className={`${TD} text-fg`}>{c.company_name ?? <span className="text-fg-muted">–</span>}</td>
+                  <td className={TD}>{c.email ? <a href={`mailto:${c.email}`} onClick={(e) => e.stopPropagation()} className="text-fg hover:text-brand">{c.email}</a> : <span className="text-fg-muted">–</span>}</td>
+                  <td className={`${TD} tabular-nums`}>{c.phone ? <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`} onClick={(e) => e.stopPropagation()} className="text-fg hover:text-brand">{c.phone}</a> : <span className="text-fg-muted">–</span>}</td>
                   <td className={TD}><TagChips tags={c.tags} /></td>
                   <td className={`${TD} text-fg-muted text-[12.5px] whitespace-nowrap`}>{c.last_activity_at ? relTime(c.last_activity_at) : "–"}</td>
                   <td className={`${TD} w-8`}><OwnerAvatar guildId={gid} userId={c.owner_id} /></td>
@@ -178,7 +178,7 @@ function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onN
         </table>
       </div>
       )}
-      <div className="text-[12px] text-fg-subtle mt-2">{list.length} {list.length === 1 ? "Kontakt" : "Kontakte"}</div>
+      <div className="text-[12px] text-fg-muted mt-2">{list.length} {list.length === 1 ? "Kontakt" : "Kontakte"}</div>
     </TableShell>
   );
 }
@@ -209,10 +209,10 @@ function CompaniesTable({ rows, loading, tag, setTag, searching, onOpen, onNew }
             {list.map((c) => (
               <tr key={c.id} onClick={() => onOpen(c)} className="border-b border-[var(--separator)] last:border-0 hover:bg-bg-hover cursor-pointer transition-colors" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen(c)}>
                 <td className={TD}><div className="flex items-center gap-2.5"><InitialsAvatar name={c.name} size={30} square /><div className="min-w-0"><div className="font-medium text-fg-strong truncate">{c.name}</div>{(c.industry || c.website) && <div className="text-[12px] text-fg-muted truncate">{c.industry || c.website}</div>}</div></div></td>
-                <td className={`${TD} text-fg`}>{c.city || <span className="text-fg-subtle">–</span>}</td>
+                <td className={`${TD} text-fg`}>{c.city || <span className="text-fg-muted">–</span>}</td>
                 <td className={`${TD} tabular-nums`}>{c.contact_count}</td>
-                <td className={`${TD} text-right tabular-nums`}>{c.open_deals ? <span className="text-fg-strong font-medium">{eur0(c.open_cents)}</span> : <span className="text-fg-subtle">–</span>}{c.open_deals > 0 && <span className="text-[11.5px] text-fg-subtle ml-1">({c.open_deals})</span>}</td>
-                <td className={`${TD} text-right tabular-nums`}>{c.won_cents ? <span className="text-ok font-medium">{eur0(c.won_cents)}</span> : <span className="text-fg-subtle">–</span>}</td>
+                <td className={`${TD} text-right tabular-nums`}>{c.open_deals ? <span className="text-fg-strong font-medium">{eur0(c.open_cents)}</span> : <span className="text-fg-muted">–</span>}{c.open_deals > 0 && <span className="text-[11.5px] text-fg-muted ml-1">({c.open_deals})</span>}</td>
+                <td className={`${TD} text-right tabular-nums`}>{c.won_cents ? <span className="text-ok font-medium">{eur0(c.won_cents)}</span> : <span className="text-fg-muted">–</span>}</td>
                 <td className={TD}><TagChips tags={c.tags} /></td>
               </tr>
             ))}
@@ -220,7 +220,7 @@ function CompaniesTable({ rows, loading, tag, setTag, searching, onOpen, onNew }
         </table>
       </div>
       )}
-      <div className="text-[12px] text-fg-subtle mt-2">{list.length} {list.length === 1 ? "Firma" : "Firmen"}</div>
+      <div className="text-[12px] text-fg-muted mt-2">{list.length} {list.length === 1 ? "Firma" : "Firmen"}</div>
     </TableShell>
   );
 }

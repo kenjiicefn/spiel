@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "../../design/motion";
 import { playUi } from "../../design/sounds";
 import { useCatalog, ProviderTile, statusOf, cx, searchScore, searchTerms, authKindOf, AUTH_KINDS, CATEGORY_ICONS, type Provider, type Status, type AuthKind } from "./shared";
 import ProviderSheet from "./ProviderSheet";
+import { MOBILE_HEADER } from "../crm/shared";
 
 const COLOR = "#64d2ff";
 type Kind = "all" | AuthKind;
@@ -111,14 +112,14 @@ export default function ConnectorsView({ guild }: { guild: any }) {
           if (e.key === "Enter" && list[0]) openP(list[0].id);
         }}
         className="field h-10 md:h-8 pl-9 pr-8 text-[13px]" />
-      {q ? <button className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-fg-subtle hover:text-fg" onClick={() => setQ("")} aria-label="Suche leeren"><X size={14} /></button>
+      {q ? <button className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-fg-muted hover:text-fg" onClick={() => setQ("")} aria-label="Suche leeren"><X size={14} /></button>
         : <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none max-md:hidden"><Kbd>/</Kbd></span>}
     </div>
   );
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      <PageHeader icon={Plug} color={COLOR} title="Konnektoren"
+      <PageHeader icon={Plug} color={COLOR} title="Konnektoren" className={MOBILE_HEADER}
         tabs={mobile ? <div className="pr-3 pb-1">{searchBox}</div> : undefined}
         actions={mobile ? undefined : <div className="w-[320px] max-w-[42vw]">{searchBox}</div>} />
 
@@ -169,7 +170,7 @@ export default function ConnectorsView({ guild }: { guild: any }) {
                     <button key={k.id} aria-pressed={kind === k.id} onClick={() => { playUi("tap"); setKind(k.id); }}
                       className={cx("press h-9 md:h-7 px-2.5 rounded-[8px] text-[12.5px] font-medium transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0",
                         kind === k.id ? "bg-bg-2 text-fg-strong shadow-1" : "text-fg-muted hover:text-fg-strong")}>
-                      {k.label}{k.id !== "all" && <span className="tabular-nums text-fg-subtle text-[11.5px]">{kindCounts[k.id]}</span>}
+                      {k.label}{k.id !== "all" && <span className="tabular-nums text-fg-muted text-[11.5px]">{kindCounts[k.id]}</span>}
                     </button>
                   ))}
                 </div>
@@ -195,7 +196,7 @@ export default function ConnectorsView({ guild }: { guild: any }) {
                       <div className="flex items-center gap-2 mb-2.5 px-0.5">
                         <CatIcon c={g.c} />
                         <h3 className="text-[14px] font-semibold text-fg-strong tracking-tight">{g.c}</h3>
-                        <span className="text-[12px] text-fg-subtle tabular-nums">{g.items.length}</span>
+                        <span className="text-[12px] text-fg-muted tabular-nums">{g.items.length}</span>
                         <div className="flex-1 h-px bg-[var(--separator)] ml-2" />
                         <button className="text-[12px] text-fg-muted hover:text-brand font-medium" onClick={() => pick(g.c)}>Nur diese</button>
                       </div>
@@ -205,7 +206,7 @@ export default function ConnectorsView({ guild }: { guild: any }) {
                 </motion.div>
               )}
               {data && !data.canManage && (
-                <p className="text-[12.5px] text-fg-subtle mt-6 text-center">Einrichten können nur Personen mit dem Recht „Konnektoren & Automationen verwalten“. Persönliche Verbindungen (z. B. Spotify) kann jede Person selbst herstellen.</p>
+                <p className="text-[12.5px] text-fg-muted mt-6 text-center">Einrichten können nur Personen mit dem Recht „Konnektoren & Automationen verwalten“. Persönliche Verbindungen (z. B. Spotify) kann jede Person selbst herstellen.</p>
               )}
             </div>
           </div>
@@ -228,10 +229,10 @@ function NavItem({ active, label, Icon, count, dim, onClick }: { active: boolean
     <button role="tab" aria-selected={active} onClick={onClick}
       className={cx("press shrink-0 h-10 @min-[860px]:h-[30px] pl-2.5 pr-2 rounded-[9px] text-[13px] font-medium transition-colors flex items-center gap-2 whitespace-nowrap text-left",
         "border @min-[860px]:border-0 @min-[860px]:w-full",
-        active ? "bg-brand text-brand-fg border-transparent shadow-1" : cx("border-[var(--separator)] hover:bg-bg-hover hover:text-fg-strong", dim ? "text-fg-subtle" : "text-fg-muted"))}>
+        active ? "bg-brand text-brand-fg border-transparent shadow-1" : cx("border-[var(--separator)] hover:bg-bg-hover hover:text-fg-strong", dim ? "text-fg-muted" : "text-fg-muted"))}>
       <Icon size={15} className="shrink-0 opacity-90" />
       <span className="flex-1 truncate">{label}</span>
-      <span aria-hidden className={cx("tabular-nums text-[11.5px] min-w-5 text-right", active ? "opacity-85" : "text-fg-subtle")}>{count}</span>
+      <span aria-hidden className={cx("tabular-nums text-[11.5px] min-w-5 text-right", active ? "opacity-85" : "text-fg-muted")}>{count}</span>
     </button>
   );
 }
@@ -268,12 +269,12 @@ const ProviderCard = memo(function ProviderCard({ p, status, onOpen, i }: { p: P
             <span className="font-semibold text-fg-strong text-[14.5px] truncate">{p.name}</span>
             {p.popular && <Star size={12} className="shrink-0 text-warn fill-current opacity-80" aria-label="Beliebt" />}
           </div>
-          <div className="text-[12px] text-fg-subtle truncate">{p.category}{p.scope === "user" ? " · persönlich" : ""}</div>
+          <div className="text-[12px] text-fg-muted truncate">{p.category}{p.scope === "user" ? " · persönlich" : ""}</div>
         </div>
         {showStatus && <Badge tone={status.tone}>{status.connected && <span className="w-1.5 h-1.5 rounded-full bg-current" />}{status.label}</Badge>}
       </div>
       <p className="text-[13px] text-fg-muted line-clamp-2 flex-1">{p.description}</p>
-      <div className="flex items-center gap-1.5 text-[11.5px] text-fg-subtle">
+      <div className="flex items-center gap-1.5 text-[11.5px] text-fg-muted">
         <span className="inline-flex items-center gap-1 h-5 px-1.5 rounded-md bg-bg-3"><k.icon size={11} />{k.short}</span>
         {p.webhook && authKindOf(p) !== "hook" && <span className="inline-flex items-center gap-1 h-5 px-1.5 rounded-md bg-bg-3"><Webhook size={11} />{p.webhook.events.length ? `${p.webhook.events.length} Ereignisse` : "Webhook"}</span>}
         {p.webhook && authKindOf(p) === "hook" && p.webhook.events.length > 0 && <span className="inline-flex items-center h-5 px-1.5 rounded-md bg-bg-3">{p.webhook.events.length} Ereignisse</span>}

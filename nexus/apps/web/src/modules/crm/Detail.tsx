@@ -141,7 +141,7 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
 function InfoRow({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
     <div className="flex items-center gap-3 px-3 py-2 text-[13.5px] rounded-[10px]">
-      <span className="text-fg-subtle shrink-0">{icon}</span>
+      <span className="text-fg-muted shrink-0">{icon}</span>
       <span className="w-[100px] shrink-0 text-fg-muted">{label}</span>
       <span className="min-w-0 truncate text-fg-strong">{children}</span>
     </div>
@@ -179,7 +179,7 @@ function Composer({ guildId, record, onAdded }: { guildId: string; record: Recor
         onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) add(); }}
         className="w-full mt-2 bg-transparent outline-none resize-none text-[13.5px] text-fg-strong placeholder:text-fg-subtle" />
       <div className="flex items-center justify-end gap-2">
-        <span className="text-[11.5px] text-fg-subtle mr-auto">⌘/Strg + Enter</span>
+        <span className="text-[11.5px] text-fg-muted mr-auto">⌘/Strg + Enter</span>
         <Button size="sm" loading={busy} disabled={!text.trim()} onClick={add}>Notiz hinzufügen</Button>
       </div>
     </div>

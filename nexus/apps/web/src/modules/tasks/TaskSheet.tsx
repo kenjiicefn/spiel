@@ -112,7 +112,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
     };
     if (a.field === "description") return <>{who} hat die Beschreibung bearbeitet</>;
     if (a.field === "title") return <>{who} hat den Titel geändert in „{a.new_value}“</>;
-    return <>{who} hat {f} geändert: <span className="text-fg-subtle line-through decoration-1">{v(a.old_value)}</span> → <span className="text-fg">{v(a.new_value)}</span></>;
+    return <>{who} hat {f} geändert: <span className="text-fg-muted line-through decoration-1">{v(a.old_value)}</span> → <span className="text-fg">{v(a.new_value)}</span></>;
   };
 
   return (
@@ -127,9 +127,9 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
       {!t ? (
         <div className="space-y-3"><Skeleton className="h-8 w-2/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-32 w-full mt-6" /></div>
       ) : (
-        <div className="flex gap-6 -m-5 min-h-full">
+        <div className="flex gap-6 -m-5 min-h-full max-md:flex-col max-md:gap-0">
           {/* Hauptspalte */}
-          <div className="flex-1 min-w-0 p-5 pr-0">
+          <div className="flex-1 min-w-0 p-5 pr-0 max-md:pr-5">
             <div className="flex items-start gap-3">
               <div className="pt-[9px]"><CheckCircle size={20} checked={t.status === "done"} onChange={(v) => patch({ status: v ? "done" : "todo" })} /></div>
               <textarea ref={titleRef} key={t.id} defaultValue={t.title} rows={1} aria-label="Titel"
@@ -148,7 +148,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                     onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { patch({ description: desc }); setDesc(null); } if (e.key === "Escape") { e.stopPropagation(); setDesc(null); } }}
                     className="field min-h-[140px] resize-y font-[inherit] text-[14px] leading-relaxed" />
                   <div className="flex items-center justify-end gap-2 mt-2">
-                    <span className="text-[11.5px] text-fg-subtle mr-auto">Markdown · ⌘/Strg + Enter speichert</span>
+                    <span className="text-[11.5px] text-fg-muted mr-auto">Markdown · ⌘/Strg + Enter speichert</span>
                     <Button kind="ghost" size="sm" onClick={() => setDesc(null)}>Abbrechen</Button>
                     <Button size="sm" onClick={() => { patch({ description: desc }); setDesc(null); }}>Speichern</Button>
                   </div>
@@ -157,14 +157,14 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                 <div className="group relative rounded-lg -mx-2 px-2 py-1.5 hover:bg-bg-hover cursor-text md text-[14px] leading-relaxed text-fg" onClick={(e) => { if ((e.target as HTMLElement).tagName !== "A") setDesc(t.description); }}
                   dangerouslySetInnerHTML={{ __html: renderMarkdown(t.description, { users: userNames }) }} />
               ) : (
-                <button className="text-[14px] text-fg-subtle hover:text-fg-muted inline-flex items-center gap-1.5 py-1" onClick={() => setDesc("")}><Pencil size={13} /> Beschreibung hinzufügen …</button>
+                <button className="text-[14px] text-fg-muted hover:text-fg-muted inline-flex items-center gap-1.5 py-1" onClick={() => setDesc("")}><Pencil size={13} /> Beschreibung hinzufügen …</button>
               )}
             </div>
 
             {/* Unteraufgaben */}
             <section className="mt-7">
               <div className="flex items-center justify-between mb-2">
-                <div className="section-label flex items-center gap-2">Unteraufgaben {d.subtasks.length > 0 && <span className="tabular-nums text-fg-subtle">{d.subtasks.filter((s) => s.status === "done").length}/{d.subtasks.length}</span>}</div>
+                <div className="section-label flex items-center gap-2">Unteraufgaben {d.subtasks.length > 0 && <span className="tabular-nums text-fg-muted">{d.subtasks.filter((s) => s.status === "done").length}/{d.subtasks.length}</span>}</div>
               </div>
               {d.subtasks.length > 0 && (
                 <div className="h-1 rounded-full bg-bg-3 overflow-hidden mb-2">
@@ -177,8 +177,8 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                     <motion.div key={s.id} layout initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="flex items-center gap-2.5 h-9 px-2 -mx-2 rounded-lg hover:bg-bg-hover cursor-pointer group" onClick={() => onOpen(s.id)}>
                       <CheckCircle size={16} checked={s.status === "done"} onChange={(v) => toggleSub(s, v)} />
-                      <span className="text-[11.5px] font-mono text-fg-subtle">{s.key}</span>
-                      <span className={cx("flex-1 truncate text-[13.5px]", s.status === "done" ? "text-fg-subtle line-through" : "text-fg")}>{s.title}</span>
+                      <span className="text-[11.5px] font-mono text-fg-muted">{s.key}</span>
+                      <span className={cx("flex-1 truncate text-[13.5px]", s.status === "done" ? "text-fg-muted line-through" : "text-fg")}>{s.title}</span>
                       <DueChip due={s.due_date} done={s.status === "done"} />
                       <MemberAvatar members={members} id={s.assignee_id} size={20} />
                       <ArrowUpRight size={14} className="text-fg-subtle opacity-0 group-hover:opacity-100" />
@@ -206,8 +206,8 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                       <div className="flex-1 min-w-0 surface !rounded-xl px-3.5 py-2.5">
                         <div className="flex items-center gap-2 text-[12.5px]">
                           <span className="font-semibold text-fg-strong">{x.author?.display_name ?? "Unbekannt"}</span>
-                          <span className="text-fg-subtle">{relTime(x.created_at)}</span>
-                          {(x.author_id === me?.id) && <button className="ml-auto text-fg-subtle hover:text-danger opacity-0 group-hover:opacity-100" onClick={() => delComment(x)} aria-label="Kommentar löschen"><Trash2 size={13} /></button>}
+                          <span className="text-fg-muted">{relTime(x.created_at)}</span>
+                          {(x.author_id === me?.id) && <button className="ml-auto text-fg-muted hover:text-danger opacity-0 group-hover:opacity-100" onClick={() => delComment(x)} aria-label="Kommentar löschen"><Trash2 size={13} /></button>}
                         </div>
                         <div className="md text-[13.5px] text-fg mt-1 leading-relaxed" dangerouslySetInnerHTML={{ __html: renderMarkdown(x.content, { users: userNames }) }} />
                       </div>
@@ -215,7 +215,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                   ) : (
                     <div key={x.id} className="relative flex items-center gap-3 text-[12.5px] text-fg-muted">
                       <div className="relative z-[1] w-6 flex justify-center"><span className="w-2 h-2 rounded-full bg-bg-3 ring-4 ring-[var(--glass-strong,transparent)]" style={{ background: "color-mix(in oklab, var(--fg-muted) 50%, transparent)" }} /></div>
-                      <span className="flex-1 min-w-0">{describe(x)} <span className="text-fg-subtle">· {relTime(x.created_at)}</span></span>
+                      <span className="flex-1 min-w-0">{describe(x)} <span className="text-fg-muted">· {relTime(x.created_at)}</span></span>
                     </div>
                   ))}
                 </div>
@@ -227,7 +227,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                     onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendComment(); } }}
                     className="w-full resize-none bg-transparent outline-none text-[13.5px] text-fg-strong placeholder:text-fg-subtle px-2 py-1.5" />
                   <div className="flex items-center justify-between px-1">
-                    <span className="text-[11px] text-fg-subtle">Enter sendet · Shift + Enter neue Zeile</span>
+                    <span className="text-[11px] text-fg-muted">Enter sendet · Shift + Enter neue Zeile</span>
                     <Button size="sm" kind={comment.trim() ? "primary" : "secondary"} disabled={!comment.trim()} onClick={sendComment} icon={<MessageSquare size={13} />} sound={false}>Kommentieren</Button>
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
           </div>
 
           {/* Eigenschaften */}
-          <aside className="w-[236px] shrink-0 border-l border-[var(--separator)] p-4 space-y-1 self-stretch">
+          <aside className="w-[236px] shrink-0 border-l border-[var(--separator)] p-4 space-y-1 self-stretch max-md:w-auto max-md:border-l-0 max-md:border-t max-md:pb-6">
             <Prop label="Status">
               <Picker block search={false} items={statusItems()} value={t.status} onSelect={(v) => { if (v === "done" && t.status !== "done") playUi("complete"); patch({ status: v as Status }); }}
                 trigger={() => <PropBtn><StatusIcon status={t.status} />{STATUS_META[t.status].label}</PropBtn>} />
@@ -247,7 +247,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
             </Prop>
             <Prop label="Zuweisung">
               <Picker block items={memberItems(members, me?.id)} value={t.assignee_id ?? ""} onSelect={(v) => patch({ assignee_id: v || null })} placeholder="Person suchen …"
-                trigger={() => <PropBtn>{t.assignee_id ? <MemberAvatar members={members} id={t.assignee_id} size={18} /> : <User2 size={15} className="text-fg-subtle" />}<span className={t.assignee_id ? "" : "text-fg-subtle"}>{t.assignee_id ? memberName(members, t.assignee_id) : "Niemand"}</span></PropBtn>} />
+                trigger={() => <PropBtn>{t.assignee_id ? <MemberAvatar members={members} id={t.assignee_id} size={18} /> : <User2 size={15} className="text-fg-subtle" />}<span className={t.assignee_id ? "" : "text-fg-muted"}>{t.assignee_id ? memberName(members, t.assignee_id) : "Niemand"}</span></PropBtn>} />
             </Prop>
             <Prop label="Fällig">
               <DateProp value={t.due_date} onChange={(v) => patch({ due_date: v })} chip={<DueChip due={t.due_date} done={!["todo", "backlog", "in_progress", "review"].includes(t.status)} className="!px-0 !bg-transparent" />} />
@@ -258,15 +258,15 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
             <Prop label="Projekt">
               <Picker block items={[{ value: "", label: "Kein Projekt", icon: <FolderKanban size={14} className="text-fg-subtle" /> }, ...projects.filter((p) => p.status === "active" || p.id === t.project_id).map((p) => ({ value: p.id, label: p.name, icon: p.icon ? <span>{p.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.color }} /> }))]}
                 value={t.project_id ?? ""} onSelect={(v) => patch({ project_id: v || null })} placeholder="Projekt suchen …"
-                trigger={() => <PropBtn>{project ? <>{project.icon ? <span>{project.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: project.color }} />}<span className="truncate">{project.name}</span></> : <><FolderKanban size={15} className="text-fg-subtle" /><span className="text-fg-subtle">Kein Projekt</span></>}</PropBtn>} />
+                trigger={() => <PropBtn>{project ? <>{project.icon ? <span>{project.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: project.color }} />}<span className="truncate">{project.name}</span></> : <><FolderKanban size={15} className="text-fg-subtle" /><span className="text-fg-muted">Kein Projekt</span></>}</PropBtn>} />
             </Prop>
             <Prop label="Schätzung">
               <Picker block search={false} items={[["", "Keine"], ["15", "15 min"], ["30", "30 min"], ["60", "1 h"], ["120", "2 h"], ["240", "4 h"], ["480", "1 Tag"], ["960", "2 Tage"]].map(([v, l]) => ({ value: v, label: l }))}
                 value={t.estimate_minutes == null ? "" : String(t.estimate_minutes)} onSelect={(v) => patch({ estimate_minutes: v ? Number(v) : null })}
-                trigger={() => <PropBtn><Hourglass size={15} className="text-fg-subtle" /><span className={t.estimate_minutes == null ? "text-fg-subtle" : ""}>{fmtEstimate(t.estimate_minutes)}</span></PropBtn>} />
+                trigger={() => <PropBtn><Hourglass size={15} className="text-fg-subtle" /><span className={t.estimate_minutes == null ? "text-fg-muted" : ""}>{fmtEstimate(t.estimate_minutes)}</span></PropBtn>} />
             </Prop>
             <div className="pt-2">
-              <div className="text-[12px] text-fg-subtle mb-1.5 flex items-center gap-1.5"><Tag size={12} /> Labels</div>
+              <div className="text-[12px] text-fg-muted mb-1.5 flex items-center gap-1.5"><Tag size={12} /> Labels</div>
               <div className="flex flex-wrap gap-1">
                 {t.labels.map((l) => <LabelChip key={l} label={l} onRemove={() => patch({ labels: t.labels.filter((x) => x !== l) })} />)}
               </div>
@@ -274,7 +274,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                 onKeyDown={(e) => { if (e.key === "Enter" && labelDraft.trim()) { patch({ labels: [...t.labels, labelDraft.trim()] }); setLabelDraft(""); } }}
                 className="mt-1.5 w-full h-7 px-2 rounded-lg bg-transparent hover:bg-bg-hover focus:bg-bg-hover outline-none text-[12.5px] text-fg-strong placeholder:text-fg-subtle" />
             </div>
-            <div className="pt-4 mt-3 border-t border-[var(--separator)] text-[11.5px] text-fg-subtle space-y-1">
+            <div className="pt-4 mt-3 border-t border-[var(--separator)] text-[11.5px] text-fg-muted space-y-1">
               <div>Erstellt {relTime(t.created_at)}{t.created_by ? ` von ${memberName(members, t.created_by)}` : ""}</div>
               <div>Aktualisiert {relTime(t.updated_at)}</div>
               {t.completed_at && <div>Erledigt {relTime(t.completed_at)}</div>}
@@ -290,7 +290,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
 }
 
 function Prop({ label, children }: { label: string; children: ReactNode }) {
-  return <div className="flex items-center gap-2 min-h-[34px]"><div className="w-[68px] shrink-0 text-[12px] text-fg-subtle">{label}</div><div className="flex-1 min-w-0">{children}</div></div>;
+  return <div className="flex items-center gap-2 min-h-[34px]"><div className="w-[68px] shrink-0 text-[12px] text-fg-muted">{label}</div><div className="flex-1 min-w-0">{children}</div></div>;
 }
 function PropBtn({ children }: { children: ReactNode }) {
   return <button className="w-full flex items-center gap-2 h-8 px-2 -mx-2 rounded-lg hover:bg-bg-hover text-[13px] text-fg-strong text-left min-w-0 whitespace-nowrap overflow-hidden">{children}</button>;
@@ -301,7 +301,7 @@ function DateProp({ value, onChange, chip }: { value: string | null; onChange: (
     <Picker block search={false} width={220} value={value} onSelect={(v) => onChange(v === "none" ? null : v)}
       items={[...quick.map(([v, l]) => ({ value: v, label: l, hint: new Date(v + "T12:00").toLocaleDateString("de-DE", { day: "numeric", month: "short" }) })), ...(value ? [{ value: "none", label: "Entfernen" }] : [])]}
       footer={<input type="date" value={value ?? ""} onChange={(e) => onChange(e.target.value || null)} className="field !h-8 !text-[12.5px]" aria-label="Datum wählen" />}
-      trigger={() => <PropBtn>{value ? chip : <><CalendarDays size={15} className="text-fg-subtle" /><span className="text-fg-subtle">Kein Datum</span></>}</PropBtn>} />
+      trigger={() => <PropBtn>{value ? chip : <><CalendarDays size={15} className="text-fg-subtle" /><span className="text-fg-muted">Kein Datum</span></>}</PropBtn>} />
   );
 }
 

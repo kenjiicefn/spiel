@@ -18,7 +18,7 @@ export function MonthGrid({ cursor, events, colors, now, onOpen, onCreateDay, on
   return (
     <div className="flex-1 flex flex-col min-h-0 select-none">
       <div className="grid grid-cols-7 shrink-0 border-b border-[var(--separator)]">
-        {WEEKDAYS_SHORT.map((w, i) => <div key={w} className={cx("h-9 flex items-center justify-end px-3 text-[12px] font-medium", i >= 5 ? "text-fg-subtle" : "text-fg-muted")}>{w}</div>)}
+        {WEEKDAYS_SHORT.map((w, i) => <div key={w} className={cx("h-9 flex items-center justify-end px-3 text-[12px] font-medium", i >= 5 ? "text-fg-muted" : "text-fg-muted")}>{w}</div>)}
       </div>
       <div className="flex-1 grid grid-cols-7 min-h-0" style={{ gridTemplateRows: `repeat(${weeks}, minmax(0, 1fr))` }}>
         {days.map((d, i) => {
@@ -32,7 +32,7 @@ export function MonthGrid({ cursor, events, colors, now, onOpen, onCreateDay, on
               onClick={(e) => { if (e.target === e.currentTarget) onCreateDay(d); }}>
               <div className="flex justify-end pointer-events-none">
                 <button className={cx("pointer-events-auto min-w-[24px] h-6 px-1 rounded-full text-[12.5px] font-semibold tabular-nums transition-colors",
-                  today ? "bg-[var(--cal-accent)] text-white shadow-1" : inMonth ? "text-fg-strong hover:bg-bg-hover" : "text-fg-subtle hover:bg-bg-hover")}
+                  today ? "bg-[var(--cal-accent)] text-white shadow-1" : inMonth ? "text-fg-strong hover:bg-bg-hover" : "text-fg-muted hover:bg-bg-hover")}
                   onClick={() => onShowDay(d)} title="Tag anzeigen">{d.getDate() === 1 && !today ? d.toLocaleDateString("de-DE", { day: "numeric", month: "short" }) : d.getDate()}</button>
               </div>
               {list.slice(0, MAX_PILLS).map((ev) => {
@@ -73,7 +73,7 @@ export function MiniMonth({ month, selected, now, busyDays, onPick, onMonth }: {
         </div>
       </div>
       <div className="grid grid-cols-7 text-center">
-        {WEEKDAYS_SHORT.map((w) => <div key={w} className="text-[10.5px] font-medium text-fg-subtle h-6 leading-6">{w.slice(0, 2)}</div>)}
+        {WEEKDAYS_SHORT.map((w) => <div key={w} className="text-[10.5px] font-medium text-fg-muted h-6 leading-6">{w.slice(0, 2)}</div>)}
         {days.map((d, i) => {
           const inMonth = d.getMonth() === month.getMonth();
           const today = sameDay(d, now), sel = sameDay(d, selected);
@@ -83,7 +83,7 @@ export function MiniMonth({ month, selected, now, busyDays, onPick, onMonth }: {
             <button key={i} onClick={() => onPick(d)}
               className={cx("relative h-7 text-[12px] tabular-nums transition-colors", inWeek && "bg-bg-hover", inWeek && i % 7 === 0 && "rounded-l-lg", inWeek && i % 7 === 6 && "rounded-r-lg")}>
               <span className={cx("mx-auto w-6 h-6 rounded-full flex items-center justify-center",
-                today ? "bg-[var(--cal-accent)] text-white font-semibold" : sel ? "bg-bg-active text-fg-strong font-semibold" : inMonth ? "text-fg hover:bg-bg-hover" : "text-fg-subtle hover:bg-bg-hover")}>{d.getDate()}</span>
+                today ? "bg-[var(--cal-accent)] text-white font-semibold" : sel ? "bg-bg-active text-fg-strong font-semibold" : inMonth ? "text-fg hover:bg-bg-hover" : "text-fg-muted hover:bg-bg-hover")}>{d.getDate()}</span>
               {busyDays.has(key) && !today && <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-fg-subtle" />}
             </button>
           );
@@ -123,7 +123,7 @@ export function AgendaList({ events, colors, now, from, onOpen, onNew, members, 
               <div className="w-[92px] shrink-0 pt-1">
                 <div className={cx("text-[22px] font-semibold tabular-nums leading-none tracking-tight", today ? "text-[var(--cal-accent)]" : "text-fg-strong")} style={{ fontFamily: "var(--font-display)" }}>{d.getDate()}</div>
                 <div className="text-[12px] text-fg-muted mt-1">{today ? "Heute" : sameDay(d, addDays(now, 1)) ? "Morgen" : d.toLocaleDateString("de-DE", { weekday: "long" })}</div>
-                <div className="text-[11px] text-fg-subtle">{d.toLocaleDateString("de-DE", { month: "short", year: d.getFullYear() !== now.getFullYear() ? "numeric" : undefined })}</div>
+                <div className="text-[11px] text-fg-muted">{d.toLocaleDateString("de-DE", { month: "short", year: d.getFullYear() !== now.getFullYear() ? "numeric" : undefined })}</div>
               </div>
               <div className="flex-1 min-w-0 flex flex-col gap-1">
                 {list.map((ev) => {

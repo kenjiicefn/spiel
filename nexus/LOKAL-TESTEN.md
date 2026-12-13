@@ -113,7 +113,7 @@ docker compose -f docker-compose.local.yml logs claude-bridge
 
 ## 6. Mit Kollegen testen?
 
-Kamera und Mikrofon funktionieren im Browser nur über HTTPS oder auf `localhost`. Im selben WLAN könnte dein Kollege zwar über `http://<deine-PC-IP>:3000` chatten, aber ohne Voice und Video. Für echte gemeinsame Tests nutzt ihr den VPS: `deploy/README.md`.
+Kamera und Mikrofon funktionieren im Browser nur über HTTPS oder auf `localhost`. Mit dem **Windows-Installer** geht es trotzdem auch mit dem Handy: Tray-Menü bzw. Einstellungsfenster → **„Im WLAN freigeben (Handy)“** einschalten, den QR-Code mit dem Handy im selben WLAN scannen und die Zertifikatswarnung einmal bestätigen (selbst signiertes Zertifikat, HTTPS auf Port 3718). Bei der Docker-Variante erreicht dein Kollege Nexus im selben WLAN nur per `http://<deine-PC-IP>:3000` ohne Voice und Video. Für echte gemeinsame Tests über das Internet nutzt ihr den VPS: `deploy/README.md`.
 
 ## 7. Desktop-App (optional)
 
@@ -126,7 +126,7 @@ pnpm install
 pnpm desktop
 ```
 
-Als Server-Adresse `http://localhost:3000` eingeben. Fertige Installer gibt es später über GitHub Releases.
+Als Server-Adresse `http://localhost:3000` eingeben. Den fertigen Windows-Installer findest du auf GitHub unter Releases (`nexus-latest`), siehe oben.
 
 ## Probleme
 

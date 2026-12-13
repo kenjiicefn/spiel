@@ -127,7 +127,7 @@ export function Workspace({ guildId, docId, profile, onClose, onOpenDoc }: { gui
                 <h2 className="text-[16px] font-semibold text-fg-strong tracking-tight truncate" style={{ fontFamily: "var(--font-display)" }}>{KIND_TITLE[doc.kind]} {doc.number ?? ""}</h2>
                 <Badge tone={statusOf(doc).tone}>{statusOf(doc).label}</Badge>
                 {!isDraft && <span title="Festgeschrieben"><Lock size={13} className="text-fg-subtle" /></span>}
-                {dirty && <span className="text-[12px] text-fg-subtle">· ungespeichert</span>}
+                {dirty && <span className="text-[12px] text-fg-muted">· ungespeichert</span>}
               </div>
               <div className="text-[12px] text-fg-muted truncate">{doc.recipient?.company || doc.recipient?.name || "Kein Empfänger"}</div>
             </div>
@@ -150,7 +150,7 @@ export function Workspace({ guildId, docId, profile, onClose, onOpenDoc }: { gui
             </div>
             <div ref={previewRef} className={`flex-1 min-w-0 overflow-y-auto flex flex-col items-center py-8 px-8 max-md:py-4 max-md:px-3 ${mobile && mview === "edit" ? "hidden" : ""}`} style={{ background: "color-mix(in oklab, var(--bg-0) 55%, transparent)" }}>
               <ScaledPaper doc={doc} profile={effProfile} width={pw} />
-              <p className="text-[11.5px] text-fg-subtle mt-4 max-w-[480px] text-center">Pflichtangaben je nach Fall prüfen (§ 14 UStG); kein Ersatz für Steuerberatung.</p>
+              <p className="text-[11.5px] text-fg-muted mt-4 max-w-[480px] text-center">Pflichtangaben je nach Fall prüfen (§ 14 UStG); kein Ersatz für Steuerberatung.</p>
             </div>
           </div>
         </>}
@@ -203,7 +203,7 @@ function Editor({ guildId, doc, upd, profile, onDelete }: { guildId: string; doc
       </section>
 
       <section>
-        <div className="flex items-center mb-2"><div className="section-label">Positionen</div><div className="flex-1" /><span className="text-[12px] text-fg-subtle">Ziehen zum Sortieren</span></div>
+        <div className="flex items-center mb-2"><div className="section-label">Positionen</div><div className="flex-1" /><span className="text-[12px] text-fg-muted">Ziehen zum Sortieren</span></div>
         <Reorder.Group axis="y" values={doc.items} onReorder={(items) => upd({ items })} className="space-y-2">
           {doc.items.map((it: any, i: number) => (
             <ItemRow key={it._k} it={it} idx={i} small={!!profile?.small_business} onChange={(p) => setItem(it._k, p)} onRemove={() => upd({ items: doc.items.filter((x: any) => x._k !== it._k) })} />
@@ -225,7 +225,7 @@ function Editor({ guildId, doc, upd, profile, onDelete }: { guildId: string; doc
       <section>
         <Textarea label="Schlusstext" value={doc.outro_text ?? ""} onChange={(e: any) => upd({ outro_text: e.target.value })} rows={2} />
       </section>
-      <div className="flex items-center gap-2 text-[12px] text-fg-subtle"><Info size={13} />Nummer wird beim Finalisieren fortlaufend vergeben.<div className="flex-1" /><Button kind="ghost" size="sm" icon={<Trash2 size={14} />} onClick={onDelete}>Entwurf löschen</Button></div>
+      <div className="flex items-center gap-2 text-[12px] text-fg-muted"><Info size={13} />Nummer wird beim Finalisieren fortlaufend vergeben.<div className="flex-1" /><Button kind="ghost" size="sm" icon={<Trash2 size={14} />} onClick={onDelete}>Entwurf löschen</Button></div>
     </div>
   );
 }
@@ -264,27 +264,27 @@ function ItemRow({ it, idx, small, onChange, onRemove }: { it: any; idx: number;
       whileDrag={{ scale: 1.02, boxShadow: "0 16px 36px -12px rgb(0 0 0 / .4)", zIndex: 5 }} transition={springSnappy}>
       <div className="flex gap-2">
         <div className="flex flex-col items-center pt-1.5 gap-1">
-          <button className="cursor-grab active:cursor-grabbing text-fg-subtle hover:text-fg touch-none" onPointerDown={(e) => controls.start(e)} aria-label="Position verschieben"><GripVertical size={15} /></button>
-          <span className="text-[11px] text-fg-subtle tabular-nums">{idx + 1}</span>
+          <button className="cursor-grab active:cursor-grabbing text-fg-muted hover:text-fg touch-none" onPointerDown={(e) => controls.start(e)} aria-label="Position verschieben"><GripVertical size={15} /></button>
+          <span className="text-[11px] text-fg-muted tabular-nums">{idx + 1}</span>
         </div>
         <div className="flex-1 min-w-0">
           <input className="w-full bg-transparent outline-none text-[14px] font-medium text-fg-strong placeholder:text-fg-subtle h-7" placeholder="Bezeichnung, z. B. Webdesign" value={it.title}
             onChange={(e) => onChange({ title: e.target.value })} aria-label="Bezeichnung" />
           <textarea className="w-full bg-transparent outline-none text-[12.5px] text-fg-muted placeholder:text-fg-subtle resize-none" rows={it.description ? Math.min(4, it.description.split("\n").length) : 1}
             placeholder="Beschreibung (optional)" value={it.description} onChange={(e) => onChange({ description: e.target.value })} aria-label="Beschreibung" />
-          <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
-            <input aria-label="Menge" className="field h-8 w-[68px] text-right tabular-nums" inputMode="decimal" value={String(it.quantity).replace(".", ",")}
+          <div className="flex items-center gap-1.5 mt-1.5 flex-wrap max-md:grid max-md:grid-cols-6 max-md:gap-2">
+            <input aria-label="Menge" className="field h-8 w-[68px] text-right tabular-nums max-md:w-full max-md:col-span-2 max-md:h-10" inputMode="decimal" value={String(it.quantity).replace(".", ",")}
               onChange={(e) => onChange({ quantity: e.target.value.replace(",", ".") })} />
-            <input aria-label="Einheit" list="nx-units" className="field h-8 w-[84px]" value={it.unit} onChange={(e) => onChange({ unit: e.target.value })} />
-            <span className="text-fg-subtle text-[12px]">×</span>
-            <MoneyInput label="Einzelpreis" cents={it.unit_price_cents} onChange={(c) => onChange({ unit_price_cents: c })} className="w-[104px]" />
-            <span className="text-fg-subtle text-[12px]">€</span>
-            {!small && <select aria-label="USt-Satz" className="field h-8 w-[72px]" value={it.tax_rate} onChange={(e) => onChange({ tax_rate: Number(e.target.value) })}>
+            <input aria-label="Einheit" list="nx-units" className="field h-8 w-[84px] max-md:w-full max-md:col-span-4 max-md:h-10" value={it.unit} onChange={(e) => onChange({ unit: e.target.value })} />
+            <span className="text-fg-muted text-[12px] max-md:hidden">×</span>
+            <div className="flex items-center gap-1.5 max-md:col-span-3 min-w-0"><MoneyInput label="Einzelpreis" cents={it.unit_price_cents} onChange={(c) => onChange({ unit_price_cents: c })} className="w-[104px] max-md:w-full max-md:min-w-0 max-md:h-10" />
+            <span className="text-fg-muted text-[12px]">€</span></div>
+            {!small && <select aria-label="USt-Satz" className="field h-8 w-[72px] max-md:w-full max-md:col-span-3 max-md:h-10" value={it.tax_rate} onChange={(e) => onChange({ tax_rate: Number(e.target.value) })}>
               <option value={19}>19 %</option><option value={7}>7 %</option><option value={0}>0 %</option></select>}
-            <input aria-label="Rabatt %" title="Positionsrabatt in %" className="field h-8 w-[58px] text-right tabular-nums" inputMode="decimal" placeholder="Rab." value={Number(it.discount_percent) ? String(it.discount_percent).replace(".", ",") : ""}
+            <input aria-label="Rabatt %" title="Positionsrabatt in %" className="field h-8 w-[58px] text-right tabular-nums max-md:w-full max-md:col-span-3 max-md:h-10" inputMode="decimal" placeholder="Rabatt %" value={Number(it.discount_percent) ? String(it.discount_percent).replace(".", ",") : ""}
               onChange={(e) => onChange({ discount_percent: e.target.value.replace(",", ".") || 0 })} />
-            <div className="flex-1" />
-            <span className="text-[13.5px] font-semibold tabular-nums text-fg-strong">{eur(net)}</span>
+            <div className="flex-1 max-md:hidden" />
+            <span className="text-[13.5px] font-semibold tabular-nums text-fg-strong max-md:col-span-3 max-md:text-right">{eur(net)}</span>
           </div>
         </div>
         <IconButton label="Position entfernen" size="sm" tone="danger" onClick={onRemove}><X size={14} /></IconButton>
@@ -414,7 +414,7 @@ function Actions({ doc, guildId, onPay, onChanged, onOpenDoc, act }: { doc: any;
           </div>
         </div>
       )}
-      <p className="text-[12px] text-fg-subtle flex gap-1.5"><Lock size={13} className="shrink-0 mt-0.5" />Festgeschriebene Dokumente lassen sich nicht mehr ändern (GoBD). Korrekturen per Storno und neuer Rechnung.</p>
+      <p className="text-[12px] text-fg-muted flex gap-1.5"><Lock size={13} className="shrink-0 mt-0.5" />Festgeschriebene Dokumente lassen sich nicht mehr ändern (GoBD). Korrekturen per Storno und neuer Rechnung.</p>
     </div>
   );
 }

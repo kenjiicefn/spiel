@@ -27,7 +27,7 @@ export default function ProviderSheet({ guild, p, data, reload, onClose }: Props
             <h2 className="text-[20px] font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>{p.name}</h2>
             <Badge tone={st.tone}>{st.label}</Badge>
           </div>
-          <div className="text-[12.5px] text-fg-subtle mt-0.5">{p.category}{p.scope === "user" ? " · jede Person verbindet ihr eigenes Konto" : ""}</div>
+          <div className="text-[12.5px] text-fg-muted mt-0.5">{p.category}{p.scope === "user" ? " · jede Person verbindet ihr eigenes Konto" : ""}</div>
           <p className="text-[13.5px] text-fg-muted mt-2">{p.description}</p>
         </div>
       </div>
@@ -81,7 +81,7 @@ function Facts({ p }: { p: Provider }) {
     <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2 mb-5">
       {items.map((i) => (
         <div key={i.label} className="rounded-xl bg-bg-3 px-3 py-2 min-w-0">
-          <div className="flex items-center gap-1.5 text-[11.5px] text-fg-subtle">{i.icon}{i.label}</div>
+          <div className="flex items-center gap-1.5 text-[11.5px] text-fg-muted">{i.icon}{i.label}</div>
           <div className="text-[12.5px] text-fg-strong font-medium mt-0.5 leading-snug">{i.value}</div>
         </div>
       ))}
@@ -109,7 +109,7 @@ function EventsPreview({ p }: { p: Provider }) {
             <div className="flex items-center gap-2 text-[12.5px]">
               <span className="font-semibold text-fg-strong">{p.name}</span>
               <span className="text-[10.5px] font-semibold px-1 rounded bg-brand text-brand-fg leading-4">APP</span>
-              <span className="text-fg-subtle inline-flex items-center gap-1"><MessageSquareText size={11} />Beispiel</span>
+              <span className="text-fg-muted inline-flex items-center gap-1"><MessageSquareText size={11} />Beispiel</span>
             </div>
             <div className="md text-[13.5px] text-fg mt-1 leading-relaxed break-words" dangerouslySetInnerHTML={{ __html: renderMarkdown(w.preview) }} />
           </div>
@@ -227,7 +227,7 @@ function OAuthPanel({ guild, p, data, reload }: { guild: any; p: Provider; data:
             <KeyRound size={16} className="text-fg-muted" />
             <div className="min-w-0 flex-1 text-[13px]">
               <div className="text-fg-strong truncate">Client-ID <code className="font-mono text-[12.5px]">{app?.clientId}</code></div>
-              <div className="text-fg-subtle text-[12px]">Secret {app?.hasSecret ? "hinterlegt" : "fehlt"}{Object.entries(app?.params ?? {}).map(([k, v]) => ` · ${k}: ${v}`).join("")}{app?.updated_at ? ` · geändert ${relTime(app.updated_at)}` : ""}</div>
+              <div className="text-fg-muted text-[12px]">Secret {app?.hasSecret ? "hinterlegt" : "fehlt"}{Object.entries(app?.params ?? {}).map(([k, v]) => ` · ${k}: ${v}`).join("")}{app?.updated_at ? ` · geändert ${relTime(app.updated_at)}` : ""}</div>
             </div>
             <Button size="sm" kind="secondary" onClick={() => setEditing(true)}>Ändern</Button>
             <IconButton size="sm" tone="danger" label="Zugangsdaten entfernen" onClick={removeApp}><Trash2 size={14} /></IconButton>
@@ -245,7 +245,7 @@ function OAuthPanel({ guild, p, data, reload }: { guild: any; p: Provider; data:
               {conn.account?.avatar ? <img src={conn.account.avatar} alt="" className="w-10 h-10 rounded-full object-cover" /> : <ProviderTile p={p} size={40} />}
               <div className="min-w-0 flex-1">
                 <div className="font-semibold text-fg-strong truncate">{conn.account?.name ?? p.name}</div>
-                <div className="text-[12px] text-fg-subtle">Verbunden {relTime(conn.created_at)}{conn.expires_at ? ` · Token gültig bis ${new Date(conn.expires_at).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}` : ""}{conn.hasRefresh ? " · erneuert sich automatisch" : ""}</div>
+                <div className="text-[12px] text-fg-muted">Verbunden {relTime(conn.created_at)}{conn.expires_at ? ` · Token gültig bis ${new Date(conn.expires_at).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}` : ""}{conn.hasRefresh ? " · erneuert sich automatisch" : ""}</div>
               </div>
               <Badge tone={conn.status === "active" ? "ok" : "danger"}>{conn.status === "active" ? "Aktiv" : "Fehler"}</Badge>
             </div>
@@ -307,7 +307,7 @@ function ApiKeyPanel({ guild, p, data, reload }: { guild: any; p: Provider; data
             <KeyRound size={18} className="text-fg-muted" />
             <div className="min-w-0 flex-1 text-[13px]">
               <div className="text-fg-strong">{conn.account?.name ?? "Schlüssel hinterlegt"}</div>
-              <div className="text-fg-subtle text-[12px]">{Object.entries(conn.account?.hints ?? {}).map(([k, v]) => `${p.fields?.find((f) => f.key === k)?.label ?? k}: ${v}`).join(" · ")} · gespeichert {relTime(conn.updated_at)}</div>
+              <div className="text-fg-muted text-[12px]">{Object.entries(conn.account?.hints ?? {}).map(([k, v]) => `${p.fields?.find((f) => f.key === k)?.label ?? k}: ${v}`).join(" · ")} · gespeichert {relTime(conn.updated_at)}</div>
             </div>
             {conn.account?.tested ? (conn.account?.testedOk ? <Badge tone="ok">Geprüft</Badge> : <Badge tone="warn">Prüfung fehlgeschlagen</Badge>) : <Badge tone="info">Nicht geprüft</Badge>}
           </div>
@@ -378,7 +378,7 @@ function LegacyRow({ guild, l, reload, sub }: { guild: any; l: any; reload: () =
   return (
     <div className="surface px-3.5 py-2.5 flex items-center gap-3">
       <CircleCheck size={16} className="text-ok shrink-0" />
-      <div className="min-w-0 flex-1"><div className="text-[13.5px] font-medium text-fg-strong truncate">{l.name}</div><div className="text-[12px] text-fg-subtle truncate">{sub}</div></div>
+      <div className="min-w-0 flex-1"><div className="text-[13.5px] font-medium text-fg-strong truncate">{l.name}</div><div className="text-[12px] text-fg-muted truncate">{sub}</div></div>
       <IconButton size="sm" tone="danger" label="Entfernen" onClick={del}><Trash2 size={14} /></IconButton>
     </div>
   );
@@ -521,7 +521,7 @@ function HookItem({ guild, p, h, open, onToggle, fresh, reload }: { guild: any; 
   };
   const rules = h.actions?.events ?? {};
   const setRule = (type: string, k: "post" | "markPaid", v: boolean) => patch({ actions: { events: { ...rules, [type]: { ...rules[type], [k]: v } } } });
-  const lastTone = h.last_status === "ok" ? "text-ok" : h.last_status === "rejected" || h.last_status === "error" ? "text-danger" : "text-fg-subtle";
+  const lastTone = h.last_status === "ok" ? "text-ok" : h.last_status === "rejected" || h.last_status === "error" ? "text-danger" : "text-fg-muted";
 
   return (
     <div className="surface overflow-hidden" data-testid="hook-item">
@@ -529,7 +529,7 @@ function HookItem({ guild, p, h, open, onToggle, fresh, reload }: { guild: any; 
         <span className={cx("w-2 h-2 rounded-full shrink-0", h.enabled ? "bg-ok" : "bg-fg-subtle")} />
         <div className="min-w-0 flex-1">
           <div className="text-[13.5px] font-medium text-fg-strong truncate">{h.name}</div>
-          <div className="text-[12px] text-fg-subtle truncate">{chan ? <>→ #{chan.name}</> : "postet nicht"} · {h.last_event_at ? <span className={lastTone}>letztes Ereignis {relTime(h.last_event_at)}</span> : "noch keine Ereignisse"}</div>
+          <div className="text-[12px] text-fg-muted truncate">{chan ? <>→ #{chan.name}</> : "postet nicht"} · {h.last_event_at ? <span className={lastTone}>letztes Ereignis {relTime(h.last_event_at)}</span> : "noch keine Ereignisse"}</div>
         </div>
         {!h.enabled && <Badge>Pausiert</Badge>}
         <motion.span animate={{ rotate: open ? 90 : 0 }} transition={spring}><ChevronRight size={16} className="text-fg-subtle" /></motion.span>
@@ -564,7 +564,7 @@ function HookItem({ guild, p, h, open, onToggle, fresh, reload }: { guild: any; 
             <div className="rounded-xl border border-[var(--separator)] mb-3 divide-y divide-[var(--separator)]">
               {p.webhook!.events.map((e) => (
                 <div key={e.type} className="flex items-center gap-3 px-3 py-2 text-[13px]">
-                  <div className="min-w-0 flex-1"><div className="text-fg">{e.label}</div><code className="text-[11.5px] text-fg-subtle">{e.type}</code></div>
+                  <div className="min-w-0 flex-1"><div className="text-fg">{e.label}</div><code className="text-[11.5px] text-fg-muted">{e.type}</code></div>
                   <label className="flex items-center gap-2 text-[12px] text-fg-muted">Posten<Switch checked={!!rules[e.type]?.post} onChange={(v) => setRule(e.type, "post", v)} label={`${e.label} posten`} /></label>
                   {e.markPaid && <label className="flex items-center gap-2 text-[12px] text-fg-muted">Rechnung bezahlt<Switch checked={!!rules[e.type]?.markPaid} onChange={(v) => setRule(e.type, "markPaid", v)} label={`${e.label}: Rechnung als bezahlt markieren`} /></label>}
                 </div>
@@ -577,7 +577,7 @@ function HookItem({ guild, p, h, open, onToggle, fresh, reload }: { guild: any; 
           )}
           {generic && (
             <div className="flex items-center justify-between gap-3 px-1 mb-3 text-[13px]">
-              <div><div className="text-fg">Ohne Signatur annehmen</div><div className="text-[12px] text-fg-subtle">Nur für Dienste ohne HMAC (z. B. Zapier). Die URL ist dann das einzige Geheimnis.</div></div>
+              <div><div className="text-fg">Ohne Signatur annehmen</div><div className="text-[12px] text-fg-muted">Nur für Dienste ohne HMAC (z. B. Zapier). Die URL ist dann das einzige Geheimnis.</div></div>
               <Switch checked={!!h.actions?.allowUnsigned} onChange={(v) => patch({ actions: { allowUnsigned: v } })} label="Ohne Signatur annehmen" />
             </div>
           )}
@@ -597,7 +597,7 @@ function HookItem({ guild, p, h, open, onToggle, fresh, reload }: { guild: any; 
 type Ev = { id: string; event_type: string; status: "ok" | "ignored" | "rejected" | "error"; summary: string; detail: string | null; payload: any; test: boolean; received_at: string };
 const EV_META = {
   ok: { icon: CircleCheck, cls: "text-ok", label: "Verarbeitet" },
-  ignored: { icon: CircleSlash, cls: "text-fg-subtle", label: "Ignoriert" },
+  ignored: { icon: CircleSlash, cls: "text-fg-muted", label: "Ignoriert" },
   rejected: { icon: CircleX, cls: "text-danger", label: "Abgelehnt" },
   error: { icon: CircleAlert, cls: "text-warn", label: "Fehler" },
 };
@@ -607,9 +607,9 @@ function EventLog({ hookId, stamp }: { hookId: string; stamp: string | null }) {
   useEffect(() => { api<Ev[]>(`/integrations/hooks/${hookId}/events`).then(setList).catch(() => setList([])); }, [hookId, stamp]);
   return (
     <div className="mt-4">
-      <div className="section-label mb-2 flex items-center gap-2">Ereignisprotokoll {list && <span className="text-fg-subtle tabular-nums">{list.length}</span>}</div>
+      <div className="section-label mb-2 flex items-center gap-2">Ereignisprotokoll {list && <span className="text-fg-muted tabular-nums">{list.length}</span>}</div>
       {!list ? <div className="py-3 flex justify-center"><Spinner /></div> : !list.length ? (
-        <div className="text-[12.5px] text-fg-subtle py-2">Noch keine Ereignisse. Klick auf „Testen“, um ein Beispiel zu senden.</div>
+        <div className="text-[12.5px] text-fg-muted py-2">Noch keine Ereignisse. Klick auf „Testen“, um ein Beispiel zu senden.</div>
       ) : (
         <div className="rounded-xl border border-[var(--separator)] divide-y divide-[var(--separator)] max-h-[320px] overflow-y-auto" data-testid="event-log">
           <AnimatePresence initial={false}>
@@ -622,7 +622,7 @@ function EventLog({ hookId, stamp }: { hookId: string; stamp: string | null }) {
                     <span className="font-mono text-[11.5px] text-fg-muted shrink-0 max-w-[140px] truncate">{e.event_type}</span>
                     <span className="flex-1 min-w-0 truncate text-fg">{e.summary}</span>
                     {e.test && <Badge>Test</Badge>}
-                    <span className="text-fg-subtle shrink-0 tabular-nums">{new Date(e.received_at).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>
+                    <span className="text-fg-muted shrink-0 tabular-nums">{new Date(e.received_at).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>
                   </button>
                   <Collapse open={open === e.id}>
                     <div className="px-3 pb-3">

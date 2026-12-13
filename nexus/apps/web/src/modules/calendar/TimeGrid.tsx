@@ -142,7 +142,7 @@ export default function TimeGrid({ days, events, colors, now, onCreate, onOpen, 
             </div>
           );
         })}
-        <div className="text-[10px] text-fg-subtle text-right pr-1.5 pt-1.5 whitespace-nowrap overflow-hidden">ganztägig</div>
+        <div className="text-[10px] text-fg-muted text-right pr-1.5 pt-1.5 whitespace-nowrap overflow-hidden">ganztägig</div>
         <div className="relative" style={{ gridColumn: `2 / span ${days.length}`, height: laneRows * 24 + 8 }}>
           <div className="absolute inset-0 flex">
             {days.map((d, i) => (
@@ -169,7 +169,7 @@ export default function TimeGrid({ days, events, colors, now, onCreate, onOpen, 
         <div className="relative" style={{ display: "grid", gridTemplateColumns: gridCols, height: 24 * HOUR_H }}>
           <div className="relative">
             {Array.from({ length: 24 }, (_, h) => (
-              <div key={h} className="absolute right-2 text-[10.5px] text-fg-subtle tabular-nums -translate-y-1/2" style={{ top: h * HOUR_H }}>{h === 0 ? "" : `${pad(h)}:00`}</div>
+              <div key={h} className="absolute right-2 text-[10.5px] text-fg-muted tabular-nums -translate-y-1/2" style={{ top: h * HOUR_H }}>{h === 0 ? "" : `${pad(h)}:00`}</div>
             ))}
             {todayIdx >= 0 && (
               <div className="absolute right-1.5 -translate-y-1/2 text-[10.5px] font-semibold tabular-nums px-1 rounded text-[var(--cal-accent)] z-[3]" style={{ top: (nowMin / 60) * HOUR_H, background: "var(--glass-strong)" }}>{fmtTime(now)}</div>
