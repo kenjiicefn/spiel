@@ -32,7 +32,7 @@ function Elapsed({ since }: { since: number }) {
 
 const RoundAction = ({ kind, label, onClick, children }: { kind: "ok" | "danger"; label: string; onClick: () => void; children: React.ReactNode }) => (
   <button onClick={onClick} aria-label={label} title={label}
-    className="press flex-1 h-10 rounded-xl flex items-center justify-center gap-1.5 text-white text-[13.5px] font-semibold hover:brightness-110 transition"
+    className="press flex-1 h-10 max-md:h-12 rounded-xl flex items-center justify-center gap-1.5 text-white text-[13.5px] font-semibold hover:brightness-110 transition"
     style={{ background: `var(--${kind})`, boxShadow: `inset 0 1px 0 rgb(255 255 255 / .22), 0 8px 20px -8px color-mix(in oklab, var(--${kind}) 80%, transparent)` }}>
     {children}{label}
   </button>
@@ -46,7 +46,7 @@ export default function IncomingCall() {
   const outChannel = outgoing ? dms.find((d) => d.id === outgoing.channelId) : undefined;
   const outPeer = outChannel?.recipients?.find((r: any) => r.id !== me.id);
   return createPortal(
-    <div className="fixed top-4 right-4 z-[90] flex flex-col gap-3 w-[320px] max-w-[calc(100vw-2rem)] pointer-events-none" aria-live="assertive">
+    <div className="fixed top-[max(1rem,var(--sat,0px))] right-4 max-md:right-3 z-[90] flex flex-col gap-3 w-[320px] max-w-[calc(100vw-2rem)] pointer-events-none" aria-live="assertive">
       <AnimatePresence initial={false}>
         {incoming.map((c) => {
           const ch = dms.find((d) => d.id === c.channelId);

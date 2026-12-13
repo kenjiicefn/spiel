@@ -3,7 +3,7 @@
 // dezente Gitterlinien, Tooltip beim Überfahren und eine Tabellenansicht als Alternative.
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Table2, LineChart as LineIcon } from "lucide-react";
-import { Segmented } from "./ui";
+import { Segmented, IconTile, ScrollRow } from "./ui";
 
 const nf = new Intl.NumberFormat("de-DE");
 export const fmtNum = (n: number) => (Math.abs(n) >= 10000 ? new Intl.NumberFormat("de-DE", { notation: "compact", maximumFractionDigits: 1 }).format(n) : nf.format(Math.round(n * 10) / 10));
@@ -45,16 +45,16 @@ export function StatTile({ label, value, delta, upIsGood = true, sub, icon, spar
   const good = delta == null || delta === 0 ? null : (delta > 0) === upIsGood;
   const tone = good === null ? "var(--text-secondary)" : good ? "var(--good)" : "var(--bad)";
   return (
-    <div className={`surface min-w-0 flex flex-col ${size === "sm" ? "p-3" : "p-4"}`}>
-      <div className="text-[12.5px] text-fg-muted flex items-center gap-1.5 min-w-0">
-        {icon && <span className="w-5 h-5 rounded-md bg-bg-3 flex items-center justify-center shrink-0 text-fg">{icon}</span>}
+    <div className={`surface spotlight min-w-0 flex flex-col ${size === "sm" ? "p-3" : "p-4"}`}>
+      <div className="text-[12.5px] font-medium text-fg-muted flex items-center gap-2 min-w-0">
+        {icon && <IconTile icon={icon} size={22} className="shrink-0" />}
         <span className="truncate">{label}</span>
       </div>
       <div className="flex items-end justify-between gap-2 mt-2">
-        <div className={`${size === "sm" ? "text-[19px]" : "text-[26px]"} leading-none font-semibold text-fg-strong tabular-nums tracking-tight truncate`} style={{ fontFamily: "var(--font-display)" }}>{value}</div>
-        {spark && spark.some((v) => v > 0) && <Sparkline data={spark} width={size === "sm" ? 64 : 84} height={size === "sm" ? 22 : 28} />}
+        <div className={`${size === "sm" ? "text-[19px]" : "text-[26px] max-md:text-[23px]"} leading-none font-semibold text-fg-strong tabular-nums tracking-tight truncate`} style={{ fontFamily: "var(--font-display)" }}>{value}</div>
+        {spark && spark.some((v) => v > 0) && <span className="max-md:hidden"><Sparkline data={spark} width={size === "sm" ? 64 : 84} height={size === "sm" ? 22 : 28} /></span>}
       </div>
-      <div className="text-[12px] mt-2 flex items-center gap-2 min-h-4 min-w-0">
+      <div className="text-[12px] mt-2 flex items-center gap-2 min-h-4 min-w-0 flex-wrap">
         {delta != null && (
           <span className="inline-flex items-center gap-1 h-5 px-1.5 rounded-md font-medium tabular-nums shrink-0 text-fg" style={{ background: `color-mix(in oklab, ${tone} 16%, transparent)` }}>
             <span aria-hidden style={{ color: tone }}>{delta > 0 ? "▲" : delta < 0 ? "▼" : "■"}</span>
@@ -62,7 +62,7 @@ export function StatTile({ label, value, delta, upIsGood = true, sub, icon, spar
             <span className="sr-only">ggü. Vorzeitraum</span>
           </span>
         )}
-        {sub && <span className="text-fg-muted truncate">{sub}</span>}
+        {sub && <span className="text-fg-muted leading-snug line-clamp-2">{sub}</span>}
       </div>
     </div>
   );
@@ -72,12 +72,12 @@ export function StatTile({ label, value, delta, upIsGood = true, sub, icon, spar
 export function ChartCard({ title, subtitle, table, children, className = "", action }: { title: string; subtitle?: string; table?: { head: string[]; rows: (string | number)[][] }; children: ReactNode; className?: string; action?: ReactNode }) {
   const [asTable, setAsTable] = useState(false);
   return (
-    <section className={`surface p-4 min-w-0 ${className}`}>
+    <section className={`surface p-4 max-md:p-3.5 min-w-0 ${className}`}>
       {(title || subtitle || table || action) && (
         <div className="flex items-start gap-2 mb-3">
           <div className="flex-1 min-w-0">{title && <h3 className="text-[14px] font-semibold text-fg-strong tracking-tight">{title}</h3>}{subtitle && <p className="text-[12px] text-fg-muted mt-0.5">{subtitle}</p>}</div>
           {action}
-          {table && <button onClick={() => setAsTable(!asTable)} title={asTable ? "Als Diagramm" : "Als Tabelle"} aria-label={asTable ? "Als Diagramm" : "Als Tabelle"} className="press text-fg-muted hover:text-fg-strong w-7 h-7 flex items-center justify-center rounded-lg hover:bg-bg-hover">{asTable ? <LineIcon size={15} /> : <Table2 size={15} />}</button>}
+          {table && <button onClick={() => setAsTable(!asTable)} title={asTable ? "Als Diagramm" : "Als Tabelle"} aria-label={asTable ? "Als Diagramm" : "Als Tabelle"} className="press text-fg-muted hover:text-fg-strong w-7 h-7 max-md:w-11 max-md:h-11 max-md:-mt-2 max-md:-mr-2 flex items-center justify-center rounded-lg hover:bg-bg-hover shrink-0">{asTable ? <LineIcon size={15} /> : <Table2 size={15} />}</button>}
         </div>
       )}
       {asTable && table ? (
@@ -120,7 +120,7 @@ export function LineChart({ data, series, xKey, xFormat, height = 200 }: { data:
   return (
     <div ref={measure} className="relative w-full select-none">
       {series.length > 1 && <div className="flex gap-4 text-xs text-fg-muted mb-2">{series.map((s) => <span key={s.key} className="flex items-center gap-1.5"><Key color={s.color} />{s.label}</span>)}</div>}
-      <svg width={w} height={height} onPointerMove={onMove} onPointerLeave={() => setHover(null)} role="img" aria-label={series.map((s) => s.label).join(", ")}>
+      <svg width={w} height={height} style={{ touchAction: "pan-y" }} onPointerMove={onMove} onPointerLeave={() => setHover(null)} role="img" aria-label={series.map((s) => s.label).join(", ")}>
         {ticks.map((t) => <g key={t}><line x1={pad.l} x2={w - pad.r} y1={y(t)} y2={y(t)} stroke="var(--grid)" strokeWidth={1} strokeDasharray={t ? "2 4" : undefined} /><text x={pad.l - 6} y={y(t) + 3} textAnchor="end" fontSize={10} fill="var(--text-secondary)">{fmtNum(t)}</text></g>)}
         {data.map((d, i) => i % every === 0 && <text key={i} x={x(i)} y={height - 6} textAnchor="middle" fontSize={10} fill="var(--text-secondary)">{xFormat(d[xKey])}</text>)}
         {series.length === 1 && <path d={`M${x(0)},${y(0)} ` + data.map((d, i) => `L${x(i)},${y(Number(d[series[0].key]) || 0)}`).join(" ") + ` L${x(data.length - 1)},${y(0)} Z`} fill={series[0].color} opacity={0.12} />}
@@ -252,7 +252,9 @@ function isoWeek(dt: Date) { const t = new Date(Date.UTC(dt.getFullYear(), dt.ge
 
 export function RangePicker({ value, onChange }: { value: number; onChange: (d: number) => void }) {
   return (
-    <Segmented size="sm" value={String(value)} onChange={(v) => onChange(Number(v))}
-      options={[{ value: "7", label: "7 Tage" }, { value: "30", label: "30 Tage" }, { value: "90", label: "90 Tage" }, { value: "365", label: "1 Jahr" }]} />
+    <ScrollRow className="max-w-full">
+      <Segmented size="sm" value={String(value)} onChange={(v) => onChange(Number(v))}
+        options={[{ value: "7", label: "7 Tage" }, { value: "30", label: "30 Tage" }, { value: "90", label: "90 Tage" }, { value: "365", label: "1 Jahr" }]} />
+    </ScrollRow>
   );
 }

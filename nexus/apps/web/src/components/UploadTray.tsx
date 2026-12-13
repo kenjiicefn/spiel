@@ -14,7 +14,7 @@ export default function UploadTray() {
   return (
     <AnimatePresence>
       {jobs.length > 0 && (
-        <motion.div key="tray" className="fixed bottom-4 right-4 z-40 w-[340px] glass-strong rounded-2xl overflow-hidden"
+        <motion.div key="tray" className="fixed bottom-4 right-4 z-40 w-[340px] glass-strong edge rounded-2xl overflow-hidden max-md:left-3 max-md:right-3 max-md:w-auto max-md:bottom-[calc(var(--tabbar-h,60px)+var(--sab,0px)+12px)]"
           initial={{ opacity: 0, y: 16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.97, transition: tween(DUR.fast) }} transition={spring}>
           <div className="h-11 px-4 flex items-center gap-2 border-b border-[var(--separator)]">
             <UploadCloud size={16} className="text-brand" />
@@ -23,7 +23,7 @@ export default function UploadTray() {
             </span>
             {total > 0 && <span className="text-[12px] text-fg-muted tabular-nums">{Math.round((sent / total) * 100)} %</span>}
           </div>
-          <div className="max-h-72 overflow-y-auto p-1.5">
+          <div className="max-h-72 max-md:max-h-[40dvh] overflow-y-auto p-1.5">
             <AnimatePresence initial={false}>
               {jobs.map((j) => {
                 const pct = j.size ? (j.sent / j.size) * 100 : 100;
@@ -71,6 +71,6 @@ export default function UploadTray() {
 function TrayBtn({ label, onClick, children, danger }: { label: string; onClick: () => void; children: React.ReactNode; danger?: boolean }) {
   return (
     <button type="button" title={label} aria-label={label} onClick={onClick}
-      className={`press w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${danger ? "text-fg-muted hover:text-danger hover:bg-danger/12" : "text-fg-muted hover:text-fg-strong hover:bg-bg-active"}`}>{children}</button>
+      className={`press w-7 h-7 max-md:w-11 max-md:h-11 rounded-lg flex items-center justify-center transition-colors ${danger ? "text-fg-muted hover:text-danger hover:bg-danger/12" : "text-fg-muted hover:text-fg-strong hover:bg-bg-active"}`}>{children}</button>
   );
 }

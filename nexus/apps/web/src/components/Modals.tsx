@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { useStore } from "../store";
 import { api, fmtTime, fmtBytes, BASE } from "../api";
-import { Modal, Button, IconButton, Input, Textarea, Select, Switch, Avatar, EmptyState, toast } from "./ui";
+import { Modal, Button, IconButton, Input, Textarea, Select, Switch, Avatar, EmptyState, IconTile, toast } from "./ui";
 import { motion, spring, tween, DUR, springBouncy, AnimatePresence } from "../design/motion";
 import { playUi } from "../design/sounds";
 import { toggleScreen } from "../voice";
@@ -53,7 +53,7 @@ const cx = (...c: unknown[]) => c.filter(Boolean).join(" ");
 function Tile({ selected, onClick, children, className = "" }: { selected: boolean; onClick: () => void; children: React.ReactNode; className?: string }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={selected}
-      className={cx("press relative text-left rounded-[14px] p-3 transition-colors border", selected ? "border-transparent bg-brand/10" : "border-[var(--separator)] bg-bg-2 hover:bg-bg-hover", className)}
+      className={cx("press relative text-left rounded-[14px] p-3 transition-colors border min-h-11", selected ? "border-transparent bg-brand/10" : "border-[var(--separator)] bg-bg-2 hover:bg-bg-hover", className)}
       style={selected ? { boxShadow: "0 0 0 2px var(--brand)" } : undefined}>
       <AnimatePresence>
         {selected && (
@@ -67,9 +67,7 @@ function Tile({ selected, onClick, children, className = "" }: { selected: boole
     </button>
   );
 }
-const TileIcon = ({ icon: I, color }: { icon: any; color: string }) => (
-  <span className="w-9 h-9 rounded-[10px] flex items-center justify-center text-white shrink-0" style={{ background: `linear-gradient(180deg, color-mix(in oklab, ${color} 80%, white), ${color})`, boxShadow: "inset 0 0.5px 0 rgb(255 255 255 / .35)" }}><I size={18} strokeWidth={2.1} /></span>
-);
+const TileIcon = ({ icon, color }: { icon: any; color: string }) => <IconTile icon={icon} color={color} size={36} className="shrink-0" />;
 
 // ---------------------------------------------------------------- Server anlegen
 const TEMPLATES = [
@@ -176,15 +174,15 @@ function Invite({ guild }: { guild: any }) {
       <div className="field !p-1 !pl-3 flex items-center gap-2 mb-4">
         {link ? <input readOnly value={link} onFocus={(e) => e.currentTarget.select()} className="flex-1 bg-transparent outline-none text-[13.5px] font-mono min-w-0" aria-label="Einladungslink" />
           : <div className="flex-1"><div className="skeleton h-4 w-3/4" /></div>}
-        <Button size="sm" onClick={copy} disabled={!link} icon={copied ? <Check size={13} /> : <Copy size={13} />} kind={copied ? "success" : "primary"}>{copied ? "Kopiert" : "Kopieren"}</Button>
+        <Button size="sm" className="max-md:!h-11 max-md:!px-4" onClick={copy} disabled={!link} icon={copied ? <Check size={13} /> : <Copy size={13} />} kind={copied ? "success" : "primary"}>{copied ? "Kopiert" : "Kopieren"}</Button>
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 max-[420px]:grid-cols-1 gap-x-3">
         <Select label="Läuft ab nach" value={opts.expiresHours} onChange={(e: any) => set({ expiresHours: Number(e.target.value) })}><option value={1}>1 Stunde</option><option value={24}>1 Tag</option><option value={168}>7 Tage</option><option value={0}>Nie</option></Select>
         <Select label="Max. Nutzungen" value={opts.maxUses} onChange={(e: any) => set({ maxUses: Number(e.target.value) })}><option value={0}>Unbegrenzt</option><option value={1}>1 Nutzung</option><option value={5}>5</option><option value={25}>25</option></Select>
       </div>
       <div className="flex items-center justify-between">
         {guild.vanity ? <div className="text-[12px] text-fg-muted">Vanity-URL: <span className="font-mono">{location.origin}/invite/{guild.vanity}</span></div> : <span />}
-        <Button kind="ghost" size="sm" onClick={() => make()}>Neuen Link</Button>
+        <Button kind="ghost" size="sm" className="max-md:!min-h-11" onClick={() => make()}>Neuen Link</Button>
       </div>
     </Modal>
   );
@@ -222,7 +220,7 @@ function CreateChannel({ guild, parentId }: { guild: any; parentId?: string }) {
     <Modal title={type === "category" ? "Kategorie erstellen" : "Kanal erstellen"} subtitle={guild.name} icon={<Plus size={18} />} size="lg"
       footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={create} disabled={!name.trim()} loading={busy}>{type === "category" ? "Kategorie erstellen" : "Kanal erstellen"}</Button></>}>
       <div className="section-label mb-2">Typ</div>
-      <div className="grid grid-cols-2 gap-2 mb-5">
+      <div className="grid grid-cols-1 min-[520px]:grid-cols-2 gap-2 mb-5">
         {TYPES.map(([k, I, l, d, c]) => (
           <Tile key={k} selected={type === k} onClick={() => setType(k)} className="!p-2.5 flex items-center gap-3">
             <TileIcon icon={I} color={c} />
@@ -262,7 +260,7 @@ function GuildProfile({ guild }: { guild: any }) {
   };
   const reset = async () => { await api(`/guilds/${guild.id}/members/${me.id}`, { method: "PATCH", body: { nick: null, guildAvatarUrl: null, guildBannerUrl: null, guildBio: null } }); close(); toast("Server-Profil zurückgesetzt"); };
   const fileBtn = (label: string, f: File | null, set: (f: File | null) => void) => (
-    <label className="press flex items-center gap-2 h-9 px-3 rounded-[10px] text-[13px] font-medium cursor-pointer bg-bg-3 border border-[var(--separator)] hover:bg-bg-active min-w-0">
+    <label className="press flex items-center gap-2 h-9 max-md:h-11 px-3 rounded-[10px] text-[13px] font-medium cursor-pointer bg-bg-3 border border-[var(--separator)] hover:bg-bg-active min-w-0">
       <Upload size={14} className="shrink-0" /><span className="truncate">{f ? f.name : label}</span>
       <input type="file" accept="image/*" hidden onChange={(e) => set(e.target.files?.[0] ?? null)} />
     </label>
@@ -270,14 +268,14 @@ function GuildProfile({ guild }: { guild: any }) {
   return (
     <Modal title="Server-Profil" subtitle={<>Nur auf <b className="text-fg">{guild.name}</b> sichtbar</>} icon={<UserRound size={18} />} size="lg"
       footer={<><Button kind="ghost" className="mr-auto" onClick={reset}>Zurücksetzen</Button><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={save} loading={busy}>Speichern</Button></>}>
-      <div className="flex gap-5">
+      <div className="flex gap-5 max-md:flex-col">
         <div className="flex-1 min-w-0">
           <Input label="Spitzname" value={nick} onChange={(e: any) => setNick(e.target.value)} placeholder={me.display_name} maxLength={32} />
           <Textarea label="Über mich (nur hier)" hint={`${bio.length}/190`} rows={3} maxLength={190} value={bio} onChange={(e: any) => setBio(e.target.value)} placeholder={me.bio} />
-          <div className="grid grid-cols-2 gap-2">{fileBtn("Server-Avatar", av, setAv)}{fileBtn("Server-Banner", banner, setBanner)}</div>
+          <div className="grid grid-cols-2 max-[420px]:grid-cols-1 gap-2">{fileBtn("Server-Avatar", av, setAv)}{fileBtn("Server-Banner", banner, setBanner)}</div>
           <p className="text-[12px] text-fg-subtle mt-2">GIFs werden animiert. Leere Felder nutzen dein normales Profil.</p>
         </div>
-        <div className="w-[250px] shrink-0">
+        <div className="w-[250px] max-md:w-full shrink-0">
           <ProfileCard compact user={{ ...me, avatar_url: avUrl ?? m?.guild_avatar_url ?? me.avatar_url }} nick={nick || null} banner={bannerUrl ?? m?.guild_banner_url ?? me.banner_url} accent={me.accent_color} status={me.status}>
             {(bio || me.bio) && <div className="mt-3 glass-subtle rounded-xl p-3"><ProfileSection title="Über mich"><span className="whitespace-pre-wrap line-clamp-4">{bio || me.bio}</span></ProfileSection></div>}
           </ProfileCard>
@@ -377,8 +375,8 @@ function NewDm() {
     <Modal title="Neue Nachricht" subtitle="Direktnachricht oder Gruppe mit bis zu 10 Personen" icon={<MessageCircle size={18} />}
       footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={go} disabled={!sel.length}>{sel.length > 1 ? "Gruppen-DM erstellen" : "DM öffnen"}</Button></>}>
       {sel.length > 0 && <div className="flex flex-wrap gap-1.5 mb-2.5">{sel.map((u) => (
-        <span key={u.id} className="inline-flex items-center gap-1.5 h-7 pl-1 pr-1.5 rounded-full bg-brand/15 text-[12.5px] text-fg-strong animate-pop">
-          <Avatar user={u} size={20} />{u.display_name}<button aria-label={`${u.display_name} entfernen`} onClick={() => toggle(u)} className="text-fg-muted hover:text-fg"><X size={12} /></button>
+        <span key={u.id} className="inline-flex items-center gap-1.5 h-7 max-md:h-10 pl-1 pr-1.5 max-md:pr-0 rounded-full bg-brand/15 text-[12.5px] text-fg-strong animate-pop">
+          <Avatar user={u} size={20} />{u.display_name}<button aria-label={`${u.display_name} entfernen`} onClick={() => toggle(u)} className="text-fg-muted hover:text-fg max-md:w-11 max-md:h-11 max-md:-my-0.5 flex items-center justify-center"><X size={12} /></button>
         </span>))}</div>}
       <Input value={q} onChange={(e: any) => setQ(e.target.value)} placeholder="Benutzername suchen" autoFocus icon={<Search size={14} />} />
       {!q && <div className="section-label mb-1 px-1">Freunde</div>}
@@ -405,7 +403,7 @@ function ScreenShare() {
   return (
     <Modal title="Bildschirm teilen" subtitle="Streamqualität wählen (Premium für alle)" icon={<MonitorUp size={18} />}
       footer={<><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={() => { close(); toggleScreen(q).catch((e) => toast(e.message)); }}>Live gehen</Button></>}>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 max-[440px]:grid-cols-1 gap-2">
         {OPTS.map(([k, l, d]) => (
           <Tile key={k} selected={q === k} onClick={() => setQ(k)} className="!p-3.5">
             <div className="text-[20px] font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>{l}</div>
@@ -434,7 +432,7 @@ function Poll({ channel }: { channel: any }) {
         <div key={i} className="flex items-center gap-1.5">
           <span className="w-5 text-[12px] text-fg-subtle tabular-nums text-right mb-3">{i + 1}.</span>
           <Input value={o} placeholder={`Antwort ${i + 1}`} aria-label={`Antwort ${i + 1}`} onChange={(e: any) => setOpt(i, e.target.value)} wrapClassName="flex-1" />
-          {opts.length > 2 && o && <IconButton label="Antwort entfernen" size="sm" className="mb-3" onClick={() => setOpts(opts.filter((_, j) => j !== i))}><X size={13} /></IconButton>}
+          {opts.length > 2 && o && <IconButton label="Antwort entfernen" size="sm" className="mb-3 max-md:!w-11 max-md:!h-11" onClick={() => setOpts(opts.filter((_, j) => j !== i))}><X size={13} /></IconButton>}
         </div>
       ))}
       <div className="surface flex items-center justify-between px-4 py-2.5"><span className="text-[13.5px] text-fg-strong">Mehrere Antworten erlauben</span><Switch checked={multi} onChange={setMulti} label="Mehrere Antworten erlauben" /></div>
@@ -471,7 +469,7 @@ function DownloadApp() {
   const PLAT: [string, any, string][] = [["windows", Monitor, "Windows"], ["mac", Apple, "macOS"], ["linux", Terminal, "Linux"]];
   return (
     <Modal title="Nexus als App" subtitle="Globales Push-to-Talk, Tray-Icon, Autostart und native Benachrichtigungen" icon={<Download size={18} />} size="lg">
-      <div className="grid grid-cols-3 gap-2.5 mb-4">
+      <div className="grid grid-cols-3 max-md:grid-cols-1 gap-2.5 mb-4">
         {PLAT.map(([key, I, label]) => {
           const f = d?.files.find((x) => x.platform === key);
           const href = f ? BASE + f.url : d?.releaseUrl ?? undefined;

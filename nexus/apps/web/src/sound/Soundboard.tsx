@@ -65,36 +65,36 @@ export function SoundboardPanel({ guildSounds, onClose }: { guildSounds: any[]; 
   return (
     <div className="glass-strong shadow-3 rounded-2xl w-[408px] max-w-[calc(100vw-24px)] overflow-hidden flex flex-col" role="dialog" aria-label="Soundboard"
       onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } }}>
-      <div className="flex items-center gap-2 px-3.5 pt-3">
+      <div className="flex items-center gap-2 px-3.5 pt-3 max-md:pt-2 max-md:pr-2">
         <div className="text-[14px] font-semibold text-fg-strong tracking-tight">Soundboard</div>
         <span className="text-[11.5px] text-fg-subtle tabular-nums">{all.length} Sounds</span>
         <div className="flex-1" />
         <label className="flex items-center gap-1.5 text-fg-muted" title={`Lautstärke ${volume} %`}>
-          <button type="button" className="press w-6 h-6 flex items-center justify-center rounded-md hover:bg-bg-hover" aria-label={volume ? "Soundboard stumm" : "Soundboard laut"} onClick={() => setSbVolume(volume ? 0 : 70)}><VolIcon size={15} /></button>
-          <input type="range" min={0} max={100} step={5} value={volume} onChange={(e) => setSbVolume(Number(e.target.value))} aria-label="Soundboard-Lautstärke" className="w-24" />
+          <button type="button" className="press w-6 h-6 max-md:w-11 max-md:h-11 flex items-center justify-center rounded-md hover:bg-bg-hover" aria-label={volume ? "Soundboard stumm" : "Soundboard laut"} onClick={() => setSbVolume(volume ? 0 : 70)}><VolIcon size={15} /></button>
+          <input type="range" min={0} max={100} step={5} value={volume} onChange={(e) => setSbVolume(Number(e.target.value))} aria-label="Soundboard-Lautstärke" className="w-24 max-md:w-16" />
         </label>
-        <button type="button" onClick={onClose} aria-label="Soundboard schließen" className="press w-7 h-7 rounded-lg flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover"><X size={15} /></button>
+        <button type="button" onClick={onClose} aria-label="Soundboard schließen" className="press w-7 h-7 max-md:w-11 max-md:h-11 rounded-lg flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover"><X size={15} /></button>
       </div>
       <div className="px-3.5 pt-2.5">
         <div className="relative">
           <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-          <input ref={search} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sound suchen …" className="field !h-8 !py-1 !pl-8 !text-[13px]"
+          <input ref={search} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sound suchen …" className="field !h-8 max-md:!h-11 !py-1 !pl-8 !text-[13px]"
             onKeyDown={(e) => { if (e.key === "Enter") { const first = (filter === "fav" ? favList : filter === "all" ? all : all.filter((s) => s.category === filter)).find(matches); if (first) fire(first); } }} />
         </div>
       </div>
       <div className="flex items-center gap-1 px-3 pt-2 pb-2 overflow-x-auto [scrollbar-width:none] border-b border-[var(--separator)]" role="tablist" aria-label="Kategorien">
         {([["all", "Alle", ""], ["fav", "Favoriten", "⭐"], ...cats.map((c) => [c.id, c.label, c.emoji])] as [Filter, string, string][]).map(([id, label, emo]) => (
           <button key={id} type="button" role="tab" aria-selected={filter === id} onClick={() => setFilter(id)}
-            className={`relative shrink-0 h-7 px-2.5 rounded-full text-[12px] font-medium transition-colors ${filter === id ? "text-fg-strong" : "text-fg-muted hover:text-fg hover:bg-bg-hover"}`}>
+            className={`relative shrink-0 h-7 max-md:h-11 px-2.5 max-md:px-3.5 rounded-full text-[12px] font-medium transition-colors ${filter === id ? "text-fg-strong" : "text-fg-muted hover:text-fg hover:bg-bg-hover"}`}>
             {filter === id && <motion.span layoutId="sb-cat" className="absolute inset-0 rounded-full bg-bg-active" transition={springSnappy} />}
             <span className="relative flex items-center gap-1">{emo && <span className="text-[12px] leading-none">{emo}</span>}{label}</span>
           </button>
         ))}
       </div>
-      <motion.div className="h-[316px] overflow-y-auto px-3 pb-3 relative" animate={blocked ? { x: [0, -5, 5, -3, 0] } : { x: 0 }} transition={{ duration: 0.3 }}>
+      <motion.div className="h-[316px] max-md:h-[min(316px,38dvh)] overflow-y-auto px-3 pb-3 relative" animate={blocked ? { x: [0, -5, 5, -3, 0] } : { x: 0 }} transition={{ duration: 0.3 }}>
         {body}
       </motion.div>
-      <div className="h-9 px-3.5 flex items-center gap-2 border-t border-[var(--separator)] bg-bg-1 text-[11.5px] text-fg-subtle relative">
+      <div className="min-h-9 px-3.5 py-1.5 flex items-center gap-2 border-t border-[var(--separator)] bg-bg-1 text-[11.5px] text-fg-subtle relative">
         {cooling ? <span className="text-fg-muted tabular-nums">Gleich wieder bereit · {(left / 1000).toFixed(1)} s</span> : <span>Klick: für alle · Rechtsklick oder <Headphones size={11} className="inline -mt-px" />: nur du hörst es</span>}
         <AnimatePresence>
           {cooling && (
@@ -109,7 +109,7 @@ export function SoundboardPanel({ guildSounds, onClose }: { guildSounds: any[]; 
 
 type TileProps = { favs: string[]; flash: string | null; cooling: boolean; onFire: (s: SbSound) => void; onPreview: (s: SbSound) => void };
 function Grid({ list, ...p }: TileProps & { list: SbSound[] }) {
-  return <div className="grid grid-cols-4 gap-1.5">{list.map((s) => <Tile key={s.key} s={s} {...p} />)}</div>;
+  return <div className="grid grid-cols-4 max-[420px]:grid-cols-3 gap-1.5">{list.map((s) => <Tile key={s.key} s={s} {...p} />)}</div>;
 }
 function Tile({ s, favs, flash, cooling, onFire, onPreview }: TileProps & { s: SbSound }) {
   const fav = favs.includes(s.key);
@@ -118,16 +118,16 @@ function Tile({ s, favs, flash, cooling, onFire, onPreview }: TileProps & { s: S
     <div className="group relative" data-sound={s.key}>
       <button type="button" onClick={() => onFire(s)} onContextMenu={(e) => { e.preventDefault(); onPreview(s); }}
         aria-label={`${s.name} für alle abspielen`} title={`${s.name} – Klick: für alle · Rechtsklick: nur vorhören`}
-        className={`press w-full h-[68px] rounded-xl flex flex-col items-center justify-center gap-1 px-1 transition-[background-color,border-color,opacity] border ${on ? "bg-brand/15 border-brand/40" : "bg-bg-3 border-transparent hover:bg-bg-active hover:border-[var(--separator)]"} ${cooling ? "opacity-60" : ""}`}>
+        className={`press w-full h-[68px] max-md:h-[76px] rounded-xl flex flex-col items-center justify-center gap-1 px-1 transition-[background-color,border-color,opacity] border ${on ? "bg-brand/15 border-brand/40" : "bg-bg-3 border-transparent hover:bg-bg-active hover:border-[var(--separator)]"} ${cooling ? "opacity-60" : ""}`}>
         <motion.span className="text-[24px] leading-none" animate={on ? { scale: [1, 1.35, 1], rotate: [0, -10, 6, 0] } : pv ? { scale: [1, 1.15, 1] } : { scale: 1 }} transition={{ duration: 0.45 }}>{s.emoji}</motion.span>
         <span className="text-[11.5px] font-medium text-fg leading-tight max-w-full truncate">{s.name}</span>
       </button>
       <button type="button" onClick={() => toggleFavorite(s.key)} aria-label={fav ? `${s.name} aus Favoriten entfernen` : `${s.name} zu Favoriten`} aria-pressed={fav}
-        className={`absolute top-1 right-1 w-6 h-6 rounded-md flex items-center justify-center transition-opacity hover:bg-bg-hover ${fav ? "opacity-100 text-warn" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-fg-subtle hover:text-warn"}`}>
+        className={`absolute top-0.5 right-0.5 w-6 h-6 max-md:w-8 max-md:h-8 rounded-md flex items-center justify-center transition-opacity hover:bg-bg-hover ${fav ? "opacity-100 text-warn" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-70 text-fg-subtle hover:text-warn"}`}>
         <Star size={13} fill={fav ? "currentColor" : "none"} />
       </button>
       <button type="button" onClick={() => onPreview(s)} aria-label={`${s.name} nur für dich vorhören`}
-        className={`absolute top-1 left-1 w-6 h-6 rounded-md flex items-center justify-center transition-opacity hover:bg-bg-hover ${pv ? "opacity-100 text-brand" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-fg-subtle hover:text-fg-strong"}`}>
+        className={`absolute top-0.5 left-0.5 w-6 h-6 max-md:w-8 max-md:h-8 rounded-md flex items-center justify-center transition-opacity hover:bg-bg-hover ${pv ? "opacity-100 text-brand" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-70 text-fg-subtle hover:text-fg-strong"}`}>
         <Headphones size={12} />
       </button>
     </div>

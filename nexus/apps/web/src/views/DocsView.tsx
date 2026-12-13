@@ -66,6 +66,8 @@ export default function DocsView({ channel }: { channel: Channel }) {
   const { allEmojis } = useStore();
   const canEdit = can(channel.permissions, P.MANAGE_DATA);
   const busy = useRef(false);
+  const curId = useRef<string | null>(null); // synchron gesetzt: die Seite, die gerade geöffnet wird/ist (State hinkt hinterher)
+  const openSeq = useRef(0); // nur die jüngste open()-Anfrage darf den Zustand setzen
   const taRef = useRef<HTMLTextAreaElement>(null);
   const titleRef = useRef<HTMLInputElement>(null);
   const saveTimer = useRef(0);
@@ -73,14 +75,17 @@ export default function DocsView({ channel }: { channel: Channel }) {
 
   const load = async () => setDocs(await api(`/channels/${channel.id}/docs`));
   const open = async (id: string, startEdit = false) => {
+    const seq = ++openSeq.current;
+    curId.current = id;
     await flush();
-    const d = await api(`/docs/${id}`);
+    const d = await api(`/docs/${id}`).catch((e) => { if (seq === openSeq.current) curId.current = null; throw e; });
+    if (seq !== openSeq.current) return; // inzwischen wurde eine andere Seite geöffnet (z. B. neue Seite angelegt)
     setCur(d); setDraft(d.content); setTitle(d.title); setEdit(startEdit); setSave("saved");
     lastSaved.current = { content: d.content, title: d.title };
   };
   const refresh = async (id: string) => { const d = await api(`/docs/${id}`); setCur(d); };
-  useEffect(() => { setDocs(null); setCur(null); setEdit(false); setMList(true); load(); }, [channel.id]);
-  useEffect(() => { if (!cur && docs?.[0] && !busy.current) open(docs[0].id); }, [docs]);
+  useEffect(() => { curId.current = null; openSeq.current++; setDocs(null); setCur(null); setEdit(false); setMList(true); load(); }, [channel.id]);
+  useEffect(() => { if (!curId.current && docs?.[0] && !busy.current) open(docs[0].id); }, [docs]);
   useEffect(() => {
     const s = getSocket();
     const h = (e: any) => { if (e.channelId === channel.id) { load(); if (e.docId === cur?.id && !edit) refresh(cur.id); } };
@@ -136,7 +141,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
     if (!(await confirmDialog({ title: "Seite löschen?", text: `„${cur.title}“ wird für alle gelöscht.`, confirm: "Löschen", danger: true }))) return;
     clearTimeout(saveTimer.current); saveTimer.current = 0;
     await api(`/docs/${cur.id}`, { method: "DELETE" });
-    setCur(null); setEdit(false); toast("Seite gelöscht", { kind: "success" }); load();
+    curId.current = null; setCur(null); setEdit(false); toast("Seite gelöscht", { kind: "success" }); load();
   };
 
   // ------------------------------------------------ Markdown-Werkzeuge

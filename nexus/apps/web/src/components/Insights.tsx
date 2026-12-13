@@ -44,11 +44,11 @@ export default function Insights({ guild, item }: { guild: any; item?: SettingsI
       <PageHeader item={item} title="Server-Statistiken" description={`Vergleichswerte beziehen sich auf die ${days} Tage davor. Nachrichten von Claude werden getrennt gezählt.`}
         actions={<>
           <RangePicker value={days} onChange={setDays} />
-          <IconButton label="Aktualisieren" size="sm" onClick={() => setTick(tick + 1)}><RefreshCw size={15} /></IconButton>
-          <IconButton label="Als CSV exportieren" size="sm" onClick={exportCsv}><Download size={15} /></IconButton>
+          <IconButton label="Aktualisieren" size="sm" className="max-md:!w-11 max-md:!h-11" onClick={() => setTick(tick + 1)}><RefreshCw size={15} /></IconButton>
+          <IconButton label="Als CSV exportieren" size="sm" className="max-md:!w-11 max-md:!h-11" onClick={exportCsv}><Download size={15} /></IconButton>
         </>} />
       {err && <div className="text-danger text-sm">{err}</div>}
-      {!d && !err && <div className="grid grid-cols-4 gap-3">{Array.from({ length: 4 }, (_, i) => <div key={i} className="skeleton h-[118px]" />)}<div className="skeleton h-[260px] col-span-4" /></div>}
+      {!d && !err && <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{Array.from({ length: 4 }, (_, i) => <div key={i} className="skeleton h-[118px]" />)}<div className="skeleton h-[260px] col-span-2 lg:col-span-4" /></div>}
       {s && (
         <div className="space-y-3">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -136,7 +136,7 @@ function ClaudeSection({ c, claudeMessages }: { c: any; claudeMessages: number }
   );
 }
 const Mini = ({ label, value, sub }: { label: string; value: string; sub?: string }) => (
-  <div className="rounded-xl p-3 min-w-0 bg-bg-0"><div className="text-[12px] text-fg-muted truncate">{label}</div><div className="text-[19px] leading-tight mt-1 font-semibold text-fg-strong tabular-nums truncate" style={{ fontFamily: "var(--font-display)" }}>{value}</div>{sub && <div className="text-[11.5px] text-fg-muted truncate mt-0.5">{sub}</div>}</div>
+  <div className="rounded-xl p-3 min-w-0 bg-bg-0"><div className="text-[12px] text-fg-muted truncate">{label}</div><div className="text-[19px] leading-tight mt-1 font-semibold text-fg-strong tabular-nums truncate" style={{ fontFamily: "var(--font-display)" }}>{value}</div>{sub && <div className="text-[11.5px] text-fg-muted leading-snug line-clamp-2 mt-0.5">{sub}</div>}</div>
 );
 
 function Productivity({ items, days }: { items: any[]; days: number }) {
@@ -158,7 +158,7 @@ function Productivity({ items, days }: { items: any[]; days: number }) {
       <div className="flex items-center gap-2 mb-2 flex-wrap">
         <h3 className="text-[14px] font-semibold text-fg-strong flex-1 flex items-center gap-2"><span className="w-6 h-6 rounded-lg flex items-center justify-center bg-ok/15 text-ok"><CheckCircle2 size={14} /></span> Effektivität</h3>
         {items.length > 1 && (
-          <div className="flex gap-1 flex-wrap p-0.5 rounded-[10px] bg-bg-3">{items.map((x, i) => <button key={x.tableId} onClick={() => setSel(i)} className={`press px-2.5 h-6 rounded-lg text-[12px] font-medium ${i === sel ? "text-fg-strong shadow-1" : "text-fg-muted hover:text-fg"}`} style={i === sel ? { background: "var(--glass-strong)" } : undefined}>{x.name}</button>)}</div>
+          <div className="flex gap-1 flex-wrap p-0.5 rounded-[10px] bg-bg-3">{items.map((x, i) => <button key={x.tableId} onClick={() => setSel(i)} className={`press px-2.5 h-6 max-md:h-10 max-md:px-3.5 rounded-lg text-[12px] font-medium ${i === sel ? "text-fg-strong shadow-1" : "text-fg-muted hover:text-fg"}`} style={i === sel ? { background: "var(--glass-strong)" } : undefined}>{x.name}</button>)}</div>
         )}
       </div>
       {!t ? <p className="text-sm text-fg-muted">Lege eine Datenbank mit einem Status-Feld an (z. B. Aufgaben oder Kunden), dann erscheinen hier Abschlussquote, überfällige Einträge und Durchlaufzeiten.</p> : (

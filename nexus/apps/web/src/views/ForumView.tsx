@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { MessagesSquare, Plus, Search, LayoutGrid, List, MessageCircle, Clock, X, Tag, Eye, PenLine } from "lucide-react";
 import { api, getSocket, fmtTime } from "../api";
 import { useStore, can, P, type Channel } from "../store";
-import { Modal, Button, Input, Segmented, EmptyState, Skeleton, Avatar, toast, Kbd } from "../components/ui";
+import { Modal, Button, Input, Segmented, EmptyState, Skeleton, Avatar, toast, Kbd, PageHeader, PageBody, ScrollRow, Chip } from "../components/ui";
 import { motion, AnimatePresence, spring, springSnappy } from "../design/motion";
 import { playUi } from "../design/sounds";
 import { renderMarkdown } from "../markdown";
@@ -27,7 +27,8 @@ const ago = (d?: string) => {
 export function TagChip({ t, active, onClick, onRemove }: { t: string; active?: boolean; onClick?: () => void; onRemove?: () => void }) {
   const c = tagColor(t);
   return (
-    <span onClick={onClick} className={`inline-flex items-center gap-1 h-[22px] px-2 rounded-full text-[11.5px] font-semibold whitespace-nowrap transition-shadow ${onClick ? "cursor-pointer" : ""}`}
+    <span onClick={onClick} {...(onClick ? { role: "button", tabIndex: 0, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } } } : {})}
+      className={`inline-flex items-center gap-1 h-[22px] px-2 rounded-full text-[11.5px] font-semibold whitespace-nowrap transition-shadow ${onClick ? "cursor-pointer max-md:h-11 max-md:px-3.5 max-md:text-[12.5px]" : ""}`}
       style={{ color: `color-mix(in oklab, ${c} 80%, var(--fg-strong))`, background: `color-mix(in oklab, ${c} ${active ? 30 : 15}%, transparent)`, boxShadow: active ? `inset 0 0 0 1px ${c}` : undefined }}>
       <span className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />{t}
       {onRemove && <button type="button" aria-label={`Tag ${t} entfernen`} onClick={(e) => { e.stopPropagation(); onRemove(); }} className="ml-0.5 -mr-1 w-4 h-4 rounded-full flex items-center justify-center hover:bg-black/10"><X size={10} /></button>}
@@ -76,30 +77,30 @@ export default function ForumView({ channel, openThread }: { channel: Channel; o
 
   return (
     <div className="flex-1 flex flex-col chat-bg min-w-0">
-      <header className="h-14 px-5 flex items-center gap-3 shrink-0 border-b border-[var(--separator)]">
-        <span className="w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 text-white" style={{ background: "linear-gradient(180deg,#c17ff0,#af52de)" }}><MessagesSquare size={17} /></span>
-        <div className="min-w-0 flex-1">
-          <div className="font-semibold text-fg-strong truncate text-[15px] tracking-tight leading-tight" style={{ fontFamily: "var(--font-display)" }}>{channel.name}</div>
-          {channel.topic && <div className="text-[12px] text-fg-muted truncate leading-tight mt-0.5">{channel.topic}</div>}
-        </div>
-        <div className="hidden min-[640px]:block"><Segmented size="sm" value={view} onChange={setView} options={[{ value: "grid", label: <span className="flex items-center gap-1"><LayoutGrid size={13} />Raster</span> }, { value: "list", label: <span className="flex items-center gap-1"><List size={13} />Liste</span> }]} /></div>
-        {canPost && <Button onClick={() => setCreate(true)} icon={<Plus size={16} />}>Neuer Beitrag</Button>}
-      </header>
+      <PageHeader title={channel.name} subtitle={channel.topic} icon={MessagesSquare} color="#af52de" className="max-md:[&_.page-header-row]:pt-3.5 max-md:[&_.page-header-row]:!gap-y-2"
+        actions={<>
+          <div className="hidden min-[640px]:block"><Segmented size="sm" value={view} onChange={setView} options={[{ value: "grid", label: <span className="flex items-center gap-1"><LayoutGrid size={13} />Raster</span> }, { value: "list", label: <span className="flex items-center gap-1"><List size={13} />Liste</span> }]} /></div>
+          {canPost && <Button onClick={() => setCreate(true)} icon={<Plus size={16} />}>Neuer Beitrag</Button>}
+        </>} />
 
-      <div className="flex-1 overflow-y-auto">
-        <div className="max-w-5xl w-full mx-auto px-6 py-5">
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <div className="relative w-full min-[640px]:w-72">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Beiträge durchsuchen" className="field !pl-9 !h-9" />
-            </div>
-            <Segmented size="sm" value={sort} onChange={setSort} options={[{ value: "activity", label: "Letzte Aktivität" }, { value: "new", label: "Neueste" }]} />
-            {allTags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 w-full mt-1">
-                <Tag size={13} className="text-fg-subtle mr-0.5" />
-                {allTags.map((t) => <TagChip key={t} t={t} active={tag === t} onClick={() => { playUi("tap"); setTag(tag === t ? null : t); }} />)}
-                {tag && <button className="text-[12px] text-fg-muted hover:text-fg ml-1" onClick={() => setTag(null)}>Filter zurücksetzen</button>}
+      <PageBody max={1024}>
+          <div className="flex flex-col gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative w-full min-[640px]:w-72">
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Beiträge durchsuchen" className="field !pl-9 !h-9" />
               </div>
+              <ScrollRow className="max-md:w-full">
+                <Chip className="max-md:!h-11" active={sort === "activity"} onClick={() => setSort("activity")}>Letzte Aktivität</Chip>
+                <Chip className="max-md:!h-11" active={sort === "new"} onClick={() => setSort("new")}>Neueste</Chip>
+              </ScrollRow>
+            </div>
+            {allTags.length > 0 && (
+              <ScrollRow className="items-center !gap-1.5">
+                <Tag size={13} className="text-fg-subtle mr-0.5 shrink-0" />
+                {allTags.map((t) => <TagChip key={t} t={t} active={tag === t} onClick={() => { playUi("tap"); setTag(tag === t ? null : t); }} />)}
+                {tag && <button className="text-[12px] text-fg-muted hover:text-fg ml-1 whitespace-nowrap min-h-8" onClick={() => setTag(null)}>Filter zurücksetzen</button>}
+              </ScrollRow>
             )}
           </div>
 
@@ -119,7 +120,7 @@ export default function ForumView({ channel, openThread }: { channel: Channel; o
                 const lm = last[p.id];
                 return view === "grid" ? (
                   <motion.button layout="position" key={p.id} type="button" onClick={() => open(p)} style={{ ["--i" as any]: Math.min(i, 12) }}
-                    className="surface lift text-left p-4 flex flex-col gap-2 min-h-44 hover:bg-bg-hover transition-colors !rounded-[16px]">
+                    className="surface card-interactive spotlight text-left p-4 flex flex-col gap-2 min-h-44 !rounded-[16px]">
                     {(p.data?.tags ?? []).length > 0 && <div className="flex flex-wrap gap-1">{p.data.tags.slice(0, 3).map((t: string) => <TagChip key={t} t={t} />)}</div>}
                     <div className="font-semibold text-fg-strong text-[15.5px] leading-snug tracking-tight line-clamp-2">{p.name}</div>
                     <div className="text-[13px] text-fg-muted line-clamp-3 flex-1">{strip(p.first_message) || <span className="italic text-fg-subtle">Kein Text</span>}</div>
@@ -132,13 +133,13 @@ export default function ForumView({ channel, openThread }: { channel: Channel; o
                   </motion.button>
                 ) : (
                   <motion.button layout="position" key={p.id} type="button" onClick={() => open(p)} style={{ ["--i" as any]: Math.min(i, 12) }}
-                    className="w-full surface text-left px-4 py-3 flex items-center gap-4 hover:bg-bg-hover transition-colors !rounded-[14px]">
+                    className="w-full surface card-interactive spotlight text-left px-4 py-3 flex items-center gap-3 md:gap-4 min-h-[64px] !rounded-[14px]">
                     <Avatar user={{ display_name: p.owner_name ?? "?" }} size={34} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 min-w-0"><span className="font-semibold text-fg-strong truncate">{p.name}</span>{(p.data?.tags ?? []).slice(0, 3).map((t: string) => <TagChip key={t} t={t} />)}</div>
                       <div className="text-[13px] text-fg-muted truncate">{p.owner_name}: {strip(p.first_message)}</div>
                     </div>
-                    <div className="text-right shrink-0">
+                    <div className="text-right shrink-0 max-sm:hidden">
                       <div className="text-[13px] text-fg flex items-center gap-1 justify-end tabular-nums"><MessageCircle size={13} className="text-fg-subtle" />{replies} {replies === 1 ? "Antwort" : "Antworten"}</div>
                       <div className="text-[11.5px] text-fg-subtle">{lm?.author?.display_name && replies > 0 ? `${lm.author.display_name} · ` : ""}{ago(activity(p))}</div>
                     </div>
@@ -147,8 +148,7 @@ export default function ForumView({ channel, openThread }: { channel: Channel; o
               })}
             </motion.div>
           )}
-        </div>
-      </div>
+      </PageBody>
       <AnimatePresence>{create && <NewPost channel={channel} knownTags={allTags} onClose={() => setCreate(false)} onCreated={(p) => open(p)} />}</AnimatePresence>
     </div>
   );

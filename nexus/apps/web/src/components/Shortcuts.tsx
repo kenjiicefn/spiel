@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { Keyboard } from "lucide-react";
 import { useStore, type Guild } from "../store";
 import { HUB_MODULES } from "../modules";
-import { Modal, Kbd } from "./ui";
+import { Modal, Kbd, Section } from "./ui";
 
 // ---------------------------------------------------------------- UI-Zustand der Navigation
 type NavUi = { palette: boolean; shortcuts: boolean; drawer: boolean };
@@ -125,13 +125,12 @@ export function ShortcutsHost() {
     <Modal title="Tastenkürzel" subtitle="Schneller durch Nexus – ganz ohne Maus." icon={<Keyboard size={18} />} size="lg" onClose={closeShortcuts}>
       <div className="grid sm:grid-cols-2 gap-x-8 gap-y-5 stagger" data-testid="shortcuts">
         {GROUPS.map((g, gi) => (
-          <section key={g.title} style={{ "--i": gi } as any}>
-            <div className="section-label mb-1.5">{g.title}</div>
-            <div className="surface divide-y divide-[var(--separator)] !rounded-xl">
+          <div key={g.title} style={{ "--i": gi } as any} className="min-w-0">
+            <Section title={g.title}>
               {g.items.map((it) => (
-                <div key={it.label} className="flex items-center justify-between gap-3 px-3 h-10 text-[13.5px]">
-                  <span className="text-fg truncate">{it.label}</span>
-                  <span className="flex items-center gap-1.5 shrink-0">
+                <div key={it.label} className="flex items-center justify-between gap-3 px-3.5 min-h-11 py-1.5 text-[13.5px]">
+                  <span className="text-fg md:truncate">{it.label}</span>
+                  <span className="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
                     {it.keys.map((combo, ci) => (
                       <span key={ci} className="flex items-center gap-0.5">
                         {ci > 0 && <span className="text-fg-subtle text-[11px] mr-1">oder</span>}
@@ -141,8 +140,8 @@ export function ShortcutsHost() {
                   </span>
                 </div>
               ))}
-            </div>
-          </section>
+            </Section>
+          </div>
         ))}
       </div>
     </Modal>
