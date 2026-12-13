@@ -22,3 +22,16 @@
 }
 [data-reduce-motion="1"] .pe-layer { display: none; }
 [data-reduce-motion="1"] .press:active:not(:disabled), [data-reduce-motion="1"] .lift:hover { transform: none; }
+
+/* Gruppen: Glas mit Lichtkante, Zeilen leuchten beim Überfahren */
+.nx-group { position: relative; box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--shadow-1); border-radius: 16px; }
+.nx-row { transition: background-color var(--dur-base) var(--ease-smooth); }
+.nx-row:hover { background: color-mix(in oklab, var(--bg-hover) 60%, transparent); }
+.nx-group > .nx-row:first-child:hover { border-top-left-radius: 15px; border-top-right-radius: 15px; }
+.nx-group > .nx-row:last-child:hover { border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; }
+/* Seiten blenden ihre Gruppen gestaffelt ein */
+.nx-rise { animation: nx-slide-up var(--dur-slow) var(--ease-smooth) both; }
+.nx-rise:nth-child(2) { animation-delay: 40ms; } .nx-rise:nth-child(3) { animation-delay: 80ms; } .nx-rise:nth-child(4) { animation-delay: 120ms; }
+.nx-rise:nth-child(5) { animation-delay: 160ms; } .nx-rise:nth-child(n+6) { animation-delay: 200ms; }
+/* Touch-Ziele */
+@media (pointer: coarse) { .nx-group button:not(.nx-slider), .nx-group select { min-height: 40px; } }

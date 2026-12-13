@@ -80,14 +80,14 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
 
   return (
     <div className="flex-1 flex flex-col min-w-0 relative">
-      <header className="h-14 px-5 flex items-center gap-3 shrink-0">
+      <header className="min-h-14 px-4 md:px-5 py-1.5 flex items-center gap-x-3 gap-y-1 flex-wrap shrink-0">
         <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-brand shrink-0" style={{ background: "color-mix(in oklab, var(--brand) 15%, transparent)" }}><Database size={17} /></div>
-        <div className="min-w-0">
+        <div className="min-w-0 max-md:flex-1">
           <div className="font-semibold text-fg-strong tracking-tight truncate leading-tight">{table.name}</div>
           <div className="text-[12px] text-fg-muted leading-tight tabular-nums">{shown.length === rows.length ? `${rows.length} Einträge` : `${shown.length} von ${rows.length} Einträgen`}</div>
         </div>
         <ViewSwitch value={view} onChange={setView} />
-        <div className="flex-1" />
+        <div className="flex-1 max-md:hidden" />
         <div className="relative w-52 hidden lg:block">
           <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Suchen" className="field !h-8 !pl-8 text-[13px]" aria-label="Einträge durchsuchen" />
@@ -96,7 +96,7 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
         <IconButton label="Als CSV exportieren" onClick={() => exportCsv(shown)}><Download size={17} /></IconButton>
         <IconButton label="Felder" onClick={() => setEditFields(true)}><Settings2 size={17} /></IconButton>
         <IconButton label="Verlauf" onClick={async () => setHist(await api(`/tables/${table.id}/history`))}><History size={17} /></IconButton>
-        <Button icon={<Plus size={15} />} onClick={() => addRow()}>Neu</Button>
+        <Button icon={<Plus size={15} />} onClick={() => addRow()} className="max-md:order-2 max-md:ml-auto">Neu</Button>
       </header>
 
       <Toolbar fields={fields} filters={filters} setFilters={setFilters} sort={sort} setSort={setSort} people={people}
@@ -106,7 +106,7 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
           </label>
         ) : null} />
 
-      <div className="flex-1 overflow-auto px-5 pb-5 relative">
+      <div className="flex-1 overflow-auto px-4 md:px-5 pb-5 relative">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={view} className="min-h-full" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
             {view === "table" && (
@@ -148,12 +148,12 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
 // ---------------------------------------------------------------- Ansicht wählen (Buttons, damit sie per Rolle „button“ auffindbar sind)
 function ViewSwitch({ value, onChange }: { value: ViewId; onChange: (v: ViewId) => void }) {
   return (
-    <div className="hidden md:inline-flex p-0.5 rounded-[10px] bg-bg-3 border border-[var(--separator)] ml-2">
+    <div className="inline-flex p-0.5 rounded-[10px] bg-bg-3 border border-[var(--separator)] md:ml-2 max-md:order-3">
       {VIEWS.map(([k, I, l]) => (
-        <button key={k} aria-pressed={value === k} onClick={() => { if (value !== k) playUi("tap"); onChange(k); }}
-          className={`relative h-7 px-2.5 text-[13px] font-medium flex items-center gap-1.5 transition-colors ${value === k ? "text-fg-strong" : "text-fg-muted hover:text-fg"}`}>
+        <button key={k} aria-pressed={value === k} aria-label={l} onClick={() => { if (value !== k) playUi("tap"); onChange(k); }}
+          className={`relative h-7 pointer-coarse:h-9 px-2.5 text-[13px] font-medium flex items-center gap-1.5 transition-colors ${value === k ? "text-fg-strong" : "text-fg-muted hover:text-fg"}`}>
           {value === k && <motion.span layoutId="db-view-pill" className="absolute inset-0 rounded-lg shadow-1" style={{ background: "var(--glass-strong)" }} transition={springSnappy} />}
-          <I size={14} className="relative" /><span className="relative">{l}</span>
+          <I size={14} className="relative" /><span className="relative max-sm:hidden">{l}</span>
         </button>
       ))}
     </div>
@@ -199,7 +199,7 @@ function Toolbar({ fields, filters, setFilters, sort, setSort, people, extra }: 
   };
   const sf = sort && fields.find((f) => f.id === sort.field);
   return (
-    <div className="px-5 pb-3 flex items-center gap-2 flex-wrap shrink-0 min-h-10">
+    <div className="px-4 md:px-5 pb-3 flex items-center gap-2 flex-wrap shrink-0 min-h-10">
       <div className="relative">
         <button className={`${chip} ${sort ? "bg-brand/15 text-brand" : "text-fg-muted hover:text-fg-strong hover:bg-bg-hover"}`} onClick={() => setSorting(!sorting)}>
           {sort ? (sort.dir === "asc" ? <ArrowUp size={13} /> : <ArrowDown size={13} />) : <ArrowUpDown size={13} />}{sf ? sf.name : "Sortieren"}
@@ -352,11 +352,11 @@ function TableGrid({ table, fields, rows, total, people, sort, setSort, selected
           </tfoot>
         )}
       </table>
-      {!rows.length && (total ? (
+      {!rows.length && <div className="sticky left-0 max-w-[calc(100vw-2.5rem)]">{total ? (
         <EmptyState icon={<FilterIcon size={22} />} title="Keine Treffer" text="Kein Eintrag passt zu Suche und Filtern." action={<Button kind="secondary" onClick={onClearFilters}>Filter zurücksetzen</Button>} />
       ) : (
         <EmptyState icon={<Table2 size={24} />} title="Noch keine Einträge" text="Lege den ersten Eintrag an – oder bitte Claude, die Tabelle für dich zu füllen." action={<Button icon={<Plus size={15} />} onClick={onAdd}>Ersten Eintrag anlegen</Button>} />
-      ))}
+      )}</div>}
     </div>
   );
 }

@@ -247,7 +247,7 @@ function Emojis({ guild, item }: { guild: any; item: SettingsItem }) {
       </Group>
       <Group title={`Vorhanden (${guild.emojis.length})`} flush>
         {guild.emojis.length ? (
-          <div className="grid grid-cols-6 gap-1.5 p-2.5">
+          <div className="grid grid-cols-3 @lg:grid-cols-6 gap-1.5 p-2.5">
             {guild.emojis.map((e: any) => (
               <div key={e.id} className="rounded-xl p-2.5 text-center group relative hover:bg-bg-hover transition-colors">
                 <img src={e.url} alt="" className="w-12 h-12 mx-auto object-contain" />
@@ -279,7 +279,7 @@ function Sounds({ guild, item }: { guild: any; item: SettingsItem }) {
       </Group>
       <Group title={`Sounds (${guild.sounds.length})`} flush>
         {guild.sounds.length ? (
-          <div className="grid grid-cols-4 gap-1.5 p-2.5">
+          <div className="grid grid-cols-2 @lg:grid-cols-4 gap-1.5 p-2.5">
             {guild.sounds.map((s: any) => (
               <button key={s.id} onClick={() => new Audio(s.url).play()} className="press rounded-xl p-3 flex items-center gap-2.5 bg-bg-3 hover:bg-bg-active text-left">
                 <span className="text-[18px]">{s.emoji}</span><span className="flex-1 truncate text-[13px] text-fg-strong">{s.name}</span><Play size={12} className="text-fg-muted" fill="currentColor" />
@@ -323,7 +323,7 @@ function ClaudeTab({ guild, item }: { guild: any; item: SettingsItem }) {
       </Group>
       <Group title="MCP-Konnektor hinzufügen" description="Jeder Remote-MCP-Server (Streamable HTTP) wird zum Werkzeug für Claude: Notion, Linear, GitHub, Shopify, Stripe oder deine eigenen Dienste." flush>
         <Pad className="!pb-1">
-          <div className="grid grid-cols-2 gap-x-3">
+          <div className="grid grid-cols-1 @lg:grid-cols-2 gap-x-3">
             <Input label="Name" value={mcp.name} onChange={(e: any) => setMcp({ ...mcp, name: e.target.value })} placeholder="z. B. shopify" />
             <Input label="URL" value={mcp.url} onChange={(e: any) => setMcp({ ...mcp, url: e.target.value })} placeholder="https://…/mcp" />
           </div>
@@ -334,7 +334,7 @@ function ClaudeTab({ guild, item }: { guild: any; item: SettingsItem }) {
       </Group>
       <Group title="Ausgehender Webhook" description="Schickt Ereignisse an n8n, Zapier, Make oder dein eigenes Backend (Events: message.create oder *)." flush>
         <Pad className="!pb-1">
-          <div className="grid grid-cols-3 gap-x-3">
+          <div className="grid grid-cols-1 @lg:grid-cols-3 gap-x-3">
             <Input label="Name" value={wh.name} onChange={(e: any) => setWh({ ...wh, name: e.target.value })} />
             <Input label="URL" value={wh.url} onChange={(e: any) => setWh({ ...wh, url: e.target.value })} placeholder="https://…" />
             <Input label="Events" value={wh.events} onChange={(e: any) => setWh({ ...wh, events: e.target.value })} />
@@ -352,7 +352,7 @@ function ClaudeTab({ guild, item }: { guild: any; item: SettingsItem }) {
         {!list.length && <div className="px-4 py-6 text-center text-[13px] text-fg-muted">Noch nichts verbunden.</div>}
       </Group>
       <Group title={`Werkzeuge, die Claude hier nutzen kann (${tools.length})`} flush>
-        <div className="grid grid-cols-2 gap-1 p-2.5 text-[12px]">{tools.map((t) => <div key={t.name} className="rounded-lg px-2.5 py-1.5 bg-bg-0 flex items-center gap-2 min-w-0" title={t.description}><code className="truncate text-fg">{t.name}</code>{t.needsApproval && <Badge tone="warn" className="ml-auto">Freigabe</Badge>}</div>)}</div>
+        <div className="grid grid-cols-1 @lg:grid-cols-2 gap-1 p-2.5 text-[12px]">{tools.map((t) => <div key={t.name} className="rounded-lg px-2.5 py-1.5 bg-bg-0 flex items-center gap-2 min-w-0" title={t.description}><code className="truncate text-fg">{t.name}</code>{t.needsApproval && <Badge tone="warn" className="ml-auto">Freigabe</Badge>}</div>)}</div>
       </Group>
     </div>
   );
@@ -371,7 +371,7 @@ function Automations({ guild, item }: { guild: any; item: SettingsItem }) {
       <PageHeader item={item} title="Automationen" description="Claude arbeitet selbstständig: zu festen Zeiten, bei neuen Nachrichten oder wenn ein externes System (Shop, Formular, Zahlung) einen Webhook schickt. Das Ergebnis landet im gewählten Kanal." />
       <Group title="Neue Automation" flush>
         <Pad className="!pb-1">
-          <div className="grid grid-cols-2 gap-x-3">
+          <div className="grid grid-cols-1 @lg:grid-cols-2 gap-x-3">
             <Input label="Name" value={f.name} onChange={(e: any) => setF({ ...f, name: e.target.value })} placeholder="Täglicher Bericht" />
             <Select label="Ergebnis posten in" value={f.channelId} onChange={(e: any) => setF({ ...f, channelId: e.target.value })}>{chans.map((c: any) => <option key={c.id} value={c.id}>#{c.name}</option>)}</Select>
             <Select label="Auslöser" value={f.type} onChange={(e: any) => setF({ ...f, type: e.target.value })}><option value="daily">Täglich um …</option><option value="interval">Alle X Minuten</option><option value="message">Neue Nachricht in Kanal</option><option value="webhook">Webhook (externe Systeme)</option></Select>

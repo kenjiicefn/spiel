@@ -15,6 +15,7 @@ import { Lightbox, type LightboxItem } from "./Lightbox";
 import { findEmbeds, fileKind, fullDate, timeShort, type Embed } from "./util";
 import { pushRecentEmoji } from "./emojiData";
 import { AboStatus, AboHint } from "./ClaudeAbo";
+import "./chat.css";
 
 export type MessageProps = {
   m: any; grouped: boolean; fresh: boolean; perms: number; me: any; channel: any; guild: any; userNames: Record<string, string>; emojis: any[];
@@ -64,12 +65,13 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
     </div>
   );
 
-  const tone = highlight ? "bg-brand/15" : mentioned ? "bg-warn/[0.07] shadow-[inset_2px_0_0_var(--warn)]" : isClaude ? "bg-claude/[0.045] shadow-[inset_2px_0_0_color-mix(in_oklab,var(--color-claude)_70%,transparent)]" : mine ? "bg-brand/[0.035]" : "";
+  const tone = highlight ? "hl" : mentioned ? "mention" : isClaude ? "claude" : mine ? "mine" : "";
   const barOpen = !!pickerAnchor || !!menuAnchor;
+  const spot = (e: React.MouseEvent<HTMLElement>) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`); };
 
   return (
-    <div data-mid={m.id} data-grouped={grouped ? "1" : undefined} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-      className={`msg-row group relative px-5 transition-colors duration-500 ${grouped ? "py-[3px]" : "pt-2 pb-[3px] mt-2"} ${tone} hover:bg-bg-hover/60 ${fresh ? "animate-slide-up" : ""}`}>
+    <div data-mid={m.id} data-grouped={grouped ? "1" : undefined} data-tone={tone || undefined} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onMouseMove={spot}
+      className={`msg-row nx-msg group ${grouped ? "py-[3px]" : "pt-2 pb-[3px] mt-2"} ${fresh ? "animate-slide-up" : ""}`}>
       {m.replyTo && (
         <button type="button" onClick={() => m.replyTo.id && onJump(m.replyTo.id)} className="flex items-center gap-1.5 text-[12.5px] text-fg-muted ml-[18px] mb-1 max-w-full min-w-0 group/reply">
           <span className="w-[26px] h-[11px] mt-[9px] shrink-0 rounded-tl-[8px] border-l-2 border-t-2 border-[color-mix(in_oklab,var(--fg-muted)_40%,transparent)]" />
@@ -120,14 +122,14 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
             <div className="flex flex-wrap items-center gap-1 mt-1.5">
               {m.reactions.map((r: any) => (
                 <button key={r.emoji} type="button" onClick={() => react(r.emoji)} title={r.me ? "Reaktion entfernen" : "Mitreagieren"}
-                  className={`press animate-pop h-7 pl-1.5 pr-2 rounded-full text-[13px] flex items-center gap-1.5 border transition-colors ${r.me ? "bg-brand/18 border-brand/60 text-fg-strong" : "bg-bg-2 border-[var(--separator)] hover:border-[var(--field-border-hover)] text-fg"}`}
+                  className={`nx-react press animate-pop h-7 pointer-coarse:h-9 pl-1.5 pr-2 rounded-full text-[13px] flex items-center gap-1.5 border transition-colors ${r.me ? "bg-brand/18 border-brand/60 text-fg-strong" : "bg-bg-2 border-[var(--separator)] hover:border-[var(--field-border-hover)] text-fg"}`}
                   style={r.super ? { boxShadow: "0 0 0 1px #ffb34088, 0 0 14px -2px #ffb340aa" } : undefined}>
                   <EmojiGlyph e={r.emoji} emojis={emojis} size={16} />
                   <span key={r.count} className="text-[12px] font-semibold tabular-nums inline-block animate-pop">{r.count}</span>
                 </button>
               ))}
               <button type="button" aria-label="Reaktion hinzufügen" onClick={(e) => setPickerAnchor(e.currentTarget)}
-                className="press h-7 w-8 rounded-full flex items-center justify-center text-fg-subtle hover:text-fg bg-bg-2 border border-[var(--separator)] opacity-0 group-hover:opacity-100 transition-opacity">
+                className="press h-7 w-8 pointer-coarse:h-9 pointer-coarse:w-11 rounded-full flex items-center justify-center text-fg-subtle hover:text-fg bg-bg-2 border border-[var(--separator)] opacity-0 pointer-coarse:opacity-100 group-hover:opacity-100 transition-opacity">
                 <SmilePlus size={14} />
               </button>
             </div>
@@ -136,10 +138,10 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
       </div>
 
       {!editing && (hover || barOpen) && (
-        <div className="absolute -top-4 right-5 z-10 glass-strong rounded-xl p-0.5 flex items-center text-fg-muted animate-[nx-slide-up_160ms_var(--ease-smooth)_both]"
+        <div className="absolute -top-4 right-3 z-10 glass-strong rounded-xl p-0.5 flex items-center text-fg-muted animate-[nx-slide-up_160ms_var(--ease-smooth)_both]"
           style={{ boxShadow: "inset 0 1px 0 0 var(--glass-highlight), var(--shadow-2)" }}>
           {EMOJI_QUICK.slice(0, 3).map((e) => (
-            <button key={e} type="button" className="press w-8 h-8 rounded-[9px] text-[17px] hover:bg-bg-active hover:scale-110 transition-transform" onClick={() => { pushRecentEmoji(e); react(e); }}>{e}</button>
+            <button key={e} type="button" className="press w-8 h-8 pointer-coarse:w-11 pointer-coarse:h-11 rounded-[9px] text-[17px] hover:bg-bg-active hover:scale-110 transition-transform" onClick={() => { pushRecentEmoji(e); react(e); }}>{e}</button>
           ))}
           <span className="w-px h-5 bg-[var(--separator)] mx-0.5" />
           <BarBtn label="Reaktion" onClick={(e) => setPickerAnchor(pickerAnchor ? null : e.currentTarget)} active={!!pickerAnchor}><SmilePlus size={17} /></BarBtn>
@@ -178,7 +180,7 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
 function BarBtn({ label, onClick, children, active }: { label: string; onClick: (e: React.MouseEvent<HTMLButtonElement>) => void; children: React.ReactNode; active?: boolean }) {
   return (
     <button type="button" title={label} aria-label={label} onClick={onClick}
-      className={`press w-8 h-8 rounded-[9px] flex items-center justify-center transition-colors ${active ? "bg-bg-active text-fg-strong" : "hover:bg-bg-active hover:text-fg-strong"}`}>{children}</button>
+      className={`press w-8 h-8 pointer-coarse:w-11 pointer-coarse:h-11 rounded-[9px] flex items-center justify-center transition-colors ${active ? "bg-bg-active text-fg-strong" : "hover:bg-bg-active hover:text-fg-strong"}`}>{children}</button>
   );
 }
 function MenuItem({ icon, children, onClick, danger }: { icon: React.ReactNode; children: React.ReactNode; onClick: (e: React.MouseEvent) => void; danger?: boolean }) {

@@ -62,7 +62,7 @@ export default function SoundsPage({ item, onOpenNotify }: { item: SettingsItem;
       </Group>
 
       <Group title="Klangthema" description="Beim Wählen hörst du eine Vorschau. Das Thema gilt für alle Töne, auch für Anrufe." flush>
-        <div className="grid grid-cols-3 gap-2 p-2.5">
+        <div className="grid grid-cols-1 @md:grid-cols-3 gap-2 p-2.5">
           {UI_SOUND_THEMES.map((t) => {
             const sel = p.theme === t.id;
             return (

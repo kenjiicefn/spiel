@@ -87,7 +87,7 @@ function AccountTab({ item }: { item: SettingsItem }) {
         {me.created_at && <Row label="Dabei seit"><span className="text-[13px] text-fg-muted">{new Date(me.created_at).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })}</span></Row>}
       </Group>
       <Group title="Online-Status" description="„Bitte nicht stören“ schaltet Benachrichtigungen und Töne bei Erwähnungen stumm.">
-        <div className="grid grid-cols-4 gap-1.5 p-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-2.5">
           {(["online", "idle", "dnd", "invisible"] as const).map((s) => (
             <button key={s} onClick={() => setStatus(s)} aria-pressed={me.status === s}
               className={`press flex items-center gap-2 h-10 px-3 rounded-[10px] text-[13px] font-medium transition-colors ${me.status === s ? "bg-bg-active text-fg-strong" : "text-fg hover:bg-bg-hover"}`}
@@ -100,10 +100,10 @@ function AccountTab({ item }: { item: SettingsItem }) {
       </Group>
       <Group title="Passwort ändern" flush>
         <Pad className="!pb-1">
-          <div className="flex gap-3 items-end">
+          <div className="flex gap-3 items-end max-sm:flex-col max-sm:items-stretch">
             <div className="flex-1"><Input type="password" label="Aktuelles Passwort" autoComplete="current-password" value={pw.old} onChange={(e: any) => setPw({ ...pw, old: e.target.value })} icon={<Lock size={14} />} /></div>
             <div className="flex-1"><Input type="password" label="Neues Passwort" hint="min. 8 Zeichen" autoComplete="new-password" value={pw.new} onChange={(e: any) => setPw({ ...pw, new: e.target.value })} icon={<Lock size={14} />} /></div>
-            <Button className="mb-3" disabled={!pw.old || pw.new.length < 8} onClick={() => api("/me", { method: "PATCH", body: { password: pw } }).then(() => { toast("Passwort geändert"); setPw({ old: "", new: "" }); }).catch((e) => toast(e.message))}>Ändern</Button>
+            <Button className="sm:mb-3 max-sm:mb-3" disabled={!pw.old || pw.new.length < 8} onClick={() => api("/me", { method: "PATCH", body: { password: pw } }).then(() => { toast("Passwort geändert"); setPw({ old: "", new: "" }); }).catch((e) => toast(e.message))}>Ändern</Button>
           </div>
         </Pad>
       </Group>
@@ -150,7 +150,7 @@ function StatsTab({ item }: { item: SettingsItem }) {
     <div className="viz-root">
       <PageHeader item={item} title="Meine Statistiken" description="Deine Aktivität in allen Servern. Nur du siehst diese Zahlen." actions={<RangePicker value={days} onChange={setDays} />} />
       {err && <div className="text-danger text-sm">{err}</div>}
-      {!s && !err && <div className="grid grid-cols-4 gap-3">{Array.from({ length: 8 }, (_, i) => <div key={i} className="skeleton h-[118px]" />)}</div>}
+      {!s && !err && <div className="grid grid-cols-2 @3xl:grid-cols-4 gap-3">{Array.from({ length: 8 }, (_, i) => <div key={i} className="skeleton h-[118px]" />)}</div>}
       {s && (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
@@ -207,7 +207,7 @@ function NotifyTab({ item, onOpenSounds }: { item: SettingsItem; onOpenSounds: (
         </Row>
       </Group>
       <Group title="Benachrichtigungston" flush>
-        <div className="grid grid-cols-4 gap-1.5 p-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-2.5">
           {Object.entries(NOTIFY_SOUNDS).map(([k, v]) => (
             <button key={k} onClick={() => pick(k)} aria-pressed={sound === k}
               className={`press flex items-center gap-2 h-10 px-3 rounded-[10px] text-[13px] font-medium transition-colors ${sound === k ? "bg-brand text-brand-fg shadow-1" : "bg-bg-3 text-fg hover:bg-bg-active"}`}>

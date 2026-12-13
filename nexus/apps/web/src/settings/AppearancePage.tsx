@@ -89,7 +89,7 @@ export default function AppearancePage({ item }: { item: SettingsItem }) {
       <PageHeader item={item} title="Darstellung" description="Wähle Farben, Akzent und Dichte. Änderungen gelten sofort und auf allen deinen Geräten." />
 
       <Group title="Erscheinungsbild" flush description="✦ = Theme mit Farbverlauf. „Automatisch“ folgt der Hell-/Dunkel-Einstellung deines Systems.">
-        <div className="grid grid-cols-4 gap-1.5 p-2.5">
+        <div className="grid grid-cols-2 @lg:grid-cols-4 gap-1.5 p-2.5">
           {tile("auto", "Automatisch", (
             <>
               <Mockup look={LOOKS.dark} accent={accent} />

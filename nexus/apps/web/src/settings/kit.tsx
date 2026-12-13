@@ -1,7 +1,7 @@
 // Bausteine für die Einstellungen (macOS-Systemeinstellungen / Linear-Stil):
 // Vollbild-Ansicht mit Glas-Seitenleiste + Suche, Seiten mit Karten-Gruppen aus Zeilen (Label links, Steuerelement rechts).
 import { useEffect, useMemo, useRef, useState, type ReactNode, type ComponentType } from "react";
-import { Search, X, ImagePlus, RotateCcw, Check } from "lucide-react";
+import { Search, X, ImagePlus, RotateCcw, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence, spring, springSnappy, springBouncy, tween, DUR } from "../design/motion";
 import { playUi } from "../design/sounds";
 import { Button, IconButton, Kbd } from "../components/ui";
@@ -44,6 +44,8 @@ export function SettingsShell({ header, sections, active, onSelect, onClose, foo
   const searchRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose); closeRef.current = onClose;
+  // Mobil: entweder Liste oder Seite (Vollbild mit Rückpfeil). Wurde direkt eine Seite geöffnet, startet sie sofort.
+  const [mobilePage, setMobilePage] = useState(() => active !== sections[0]?.items[0]?.id);
 
   const filtered = useMemo(() => {
     const n = norm(q.trim());
@@ -73,7 +75,7 @@ export function SettingsShell({ header, sections, active, onSelect, onClose, foo
     return () => window.removeEventListener("keydown", h, true);
   }, []);
 
-  const pick = (id: string) => { if (id !== active) onSelect(id); };
+  const pick = (id: string) => { setMobilePage(true); if (id !== active) onSelect(id); };
   const onSearchKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setCursor((c) => Math.min(flat.length - 1, c + 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setCursor((c) => Math.max(0, c - 1)); }
@@ -83,14 +85,15 @@ export function SettingsShell({ header, sections, active, onSelect, onClose, foo
 
   return (
     <div data-settings-root="" role="dialog" aria-modal="true" aria-label={ariaLabel} className="fixed inset-0 z-50 flex settings-bg animate-fade-in">
-      <aside className="w-[276px] shrink-0 p-2.5 pr-0 flex">
+      <aside className={cx("w-full md:w-[276px] shrink-0 p-2.5 md:pr-0 flex", mobilePage ? "max-md:hidden" : "")}>
         <div className="pane flex-1 flex flex-col min-h-0">
-          <div className="px-3.5 pt-4 pb-3">{header}</div>
+          <div className="px-3.5 pt-4 pb-3 flex items-center gap-2"><div className="flex-1 min-w-0">{header}</div>
+            <IconButton label="Einstellungen verlassen" onClick={() => { playUi("close"); onClose(); }} className="md:!hidden glass-subtle !rounded-full shrink-0"><X size={17} /></IconButton></div>
           <div className="px-3 pb-2">
             <div className="relative">
               <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
               <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onSearchKey} placeholder="Suchen" aria-label="Einstellungen durchsuchen"
-                className="field !h-8 !py-0 !pl-8 !pr-7 !text-[13px] !rounded-lg" />
+                className="field !h-11 md:!h-8 !py-0 !pl-8 !pr-7 !text-[14px] md:!text-[13px] !rounded-lg" />
               {q && <button onClick={() => { setQ(""); searchRef.current?.focus(); }} aria-label="Suche leeren" className="absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full flex items-center justify-center bg-bg-3 text-fg-muted hover:text-fg"><X size={11} /></button>}
             </div>
           </div>
@@ -102,10 +105,11 @@ export function SettingsShell({ header, sections, active, onSelect, onClose, foo
                   const sel = i.id === active, hot = q && flat[cursor]?.id === i.id;
                   return (
                     <button key={i.id} onClick={() => pick(i.id)} aria-current={sel ? "page" : undefined}
-                      className={cx("relative w-full flex items-center gap-2.5 h-8 px-2 rounded-lg text-left text-[13.5px] transition-colors", sel ? "text-fg-strong font-medium" : "text-fg hover:bg-bg-hover", hot && !sel && "bg-bg-hover")}>
+                      className={cx("relative w-full flex items-center gap-2.5 h-12 md:h-8 px-2 rounded-lg text-left text-[15px] md:text-[13.5px] transition-colors", sel ? "text-fg-strong font-medium" : "text-fg hover:bg-bg-hover", hot && !sel && "bg-bg-hover")}>
                       {sel && <motion.span layoutId="settings-nav-pill" className="absolute inset-0 rounded-lg bg-bg-active" style={{ boxShadow: "inset 0 0 0 0.5px var(--separator)" }} transition={springSnappy} />}
                       <span className="relative"><IconTile icon={i.icon} color={i.color} size={22} /></span>
-                      <span className="relative truncate">{i.label}</span>
+                      <span className="relative truncate flex-1">{i.label}</span>
+                      <ChevronRight size={16} className="relative text-fg-subtle md:hidden" />
                     </button>
                   );
                 })}
@@ -122,14 +126,19 @@ export function SettingsShell({ header, sections, active, onSelect, onClose, foo
         </div>
       </aside>
 
-      <main className="flex-1 min-w-0 relative">
-        <div className="absolute top-4 right-5 z-20 flex flex-col items-center gap-1">
+      <main className={cx("flex-1 min-w-0 relative flex-col md:flex", mobilePage ? "flex" : "max-md:hidden")}>
+        <div className="md:hidden shrink-0 h-14 px-2 flex items-center gap-1 border-b border-[var(--separator)] glass-subtle !rounded-none">
+          <IconButton label="Zur Übersicht" onClick={() => { playUi("tap"); setMobilePage(false); }}><ChevronLeft size={22} /></IconButton>
+          <div className="flex-1 min-w-0 text-[16px] font-semibold text-fg-strong truncate tracking-tight">{activeItem?.label}</div>
+          <IconButton label="Einstellungen verlassen" onClick={() => { playUi("close"); onClose(); }}><X size={18} /></IconButton>
+        </div>
+        <div className="hidden md:flex absolute top-4 right-5 z-20 flex-col items-center gap-1">
           <IconButton label="Schließen" onClick={() => { playUi("close"); onClose(); }} className="glass-subtle !rounded-full"><X size={17} /></IconButton>
           <span className="text-[10.5px] text-fg-subtle select-none" aria-hidden><Kbd>esc</Kbd></span>
         </div>
-        <div ref={scrollRef} className="h-full overflow-y-auto">
+        <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={active} className={cx("@container mx-auto pl-6 pr-16 lg:pl-10 lg:pr-[72px] pt-12 pb-24", activeItem?.wide ? "max-w-[1180px]" : "max-w-[780px]")}
+            <motion.div key={active} className={cx("@container mx-auto px-4 md:pl-6 md:pr-16 lg:pl-10 lg:pr-[72px] pt-5 md:pt-12 pb-24", activeItem?.wide ? "max-w-[1180px]" : "max-w-[780px]")}
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0, transition: tween(DUR.base) }} exit={{ opacity: 0, y: -4, transition: tween(DUR.instant) }}>
               {children}
             </motion.div>
@@ -143,13 +152,13 @@ export function SettingsShell({ header, sections, active, onSelect, onClose, foo
 /** Seitenkopf: große Kachel + Titel + Beschreibung, Aktionen rechts. */
 export function PageHeader({ item, title, description, actions }: { item?: SettingsItem; title: ReactNode; description?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="flex items-start gap-4 mb-7">
+    <header className="flex items-start gap-3 md:gap-4 mb-6 md:mb-7 flex-wrap">
       {item && <IconTile icon={item.icon} color={item.color} size={44} />}
       <div className="flex-1 min-w-0">
-        <h1 className="text-[24px] leading-tight font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>{title}</h1>
+        <h1 className="text-[22px] md:text-[24px] leading-tight font-semibold text-fg-strong tracking-tight" style={{ fontFamily: "var(--font-display)" }}>{title}</h1>
         {description && <p className="text-[13.5px] text-fg-muted mt-1 max-w-[560px]">{description}</p>}
       </div>
-      {actions && <div className="flex items-center gap-2 shrink-0 pt-1 pr-12">{actions}</div>}
+      {actions && <div className="flex items-center gap-2 shrink-0 pt-1 md:pr-12">{actions}</div>}
     </header>
   );
 }
@@ -157,14 +166,14 @@ export function PageHeader({ item, title, description, actions }: { item?: Setti
 /** Karten-Gruppe mit Abschnittstitel. Kinder sind meist <Row>s (werden durch Linien getrennt). */
 export function Group({ title, description, children, action, flush, className = "" }: { title?: ReactNode; description?: ReactNode; children: ReactNode; action?: ReactNode; flush?: boolean; className?: string }) {
   return (
-    <section className={cx("mb-7", className)}>
+    <section className={cx("mb-6 md:mb-7 nx-rise", className)}>
       {(title || action) && (
         <div className="flex items-end justify-between gap-3 px-1 mb-2">
           {title && <h2 className="section-label text-[12.5px]">{title}</h2>}
           {action}
         </div>
       )}
-      <div className={cx("surface", flush ? "" : "[&>*+*]:border-t [&>*+*]:border-[var(--separator)]")}>{children}</div>
+      <div className={cx("surface nx-group", flush ? "" : "[&>*+*]:border-t [&>*+*]:border-[var(--separator)]")}>{children}</div>
       {description && <p className="text-[12px] text-fg-subtle px-1 mt-2 leading-relaxed">{description}</p>}
     </section>
   );
@@ -173,7 +182,7 @@ export function Group({ title, description, children, action, flush, className =
 /** Zeile: Label + Beschreibung links, Steuerelement rechts. `stacked` legt das Steuerelement darunter. */
 export function Row({ label, description, children, stacked, icon, className = "" }: { label: ReactNode; description?: ReactNode; children?: ReactNode; stacked?: boolean; icon?: ReactNode; className?: string }) {
   return (
-    <div className={cx("px-4 py-3", stacked ? "" : "flex items-center justify-between gap-6", className)}>
+    <div className={cx("nx-row px-4 py-3", stacked ? "" : "flex items-center justify-between gap-3 md:gap-6 max-sm:flex-wrap", className)}>
       <div className="flex items-center gap-3 min-w-0">
         {icon}
         <div className="min-w-0">

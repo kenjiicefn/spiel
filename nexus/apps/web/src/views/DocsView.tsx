@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { FileText, Plus, Trash2, Pencil, Bold, Italic, Heading2, List, ListChecks, Code, Link2, Quote, ChevronRight, Search, Check, Loader2, Columns2, Eye, PenLine, BookOpen, FilePlus2 } from "lucide-react";
+import { ChevronLeft, FileText, Plus, Trash2, Pencil, Bold, Italic, Heading2, List, ListChecks, Code, Link2, Quote, ChevronRight, Search, Check, Loader2, Columns2, Eye, PenLine, BookOpen, FilePlus2 } from "lucide-react";
 import { api, getSocket, fmtTime } from "../api";
 import { renderMarkdown } from "../markdown";
 import { useStore, can, P, type Channel } from "../store";
@@ -62,6 +62,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
   const [save, setSave] = useState<SaveState>("saved");
   const [filter, setFilter] = useState("");
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  const [mList, setMList] = useState(true); // mobil: Seitenliste oder Seite
   const { allEmojis } = useStore();
   const canEdit = can(channel.permissions, P.MANAGE_DATA);
   const busy = useRef(false);
@@ -78,7 +79,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
     lastSaved.current = { content: d.content, title: d.title };
   };
   const refresh = async (id: string) => { const d = await api(`/docs/${id}`); setCur(d); };
-  useEffect(() => { setDocs(null); setCur(null); setEdit(false); load(); }, [channel.id]);
+  useEffect(() => { setDocs(null); setCur(null); setEdit(false); setMList(true); load(); }, [channel.id]);
   useEffect(() => { if (!cur && docs?.[0] && !busy.current) open(docs[0].id); }, [docs]);
   useEffect(() => {
     const s = getSocket();
@@ -123,7 +124,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
       await flush();
       const t = parent ? `${parent}/${UNTITLED}` : UNTITLED;
       const r = await api(`/channels/${channel.id}/docs`, { body: { title: t, content: "" } });
-      await open(r.id, true);
+      await open(r.id, true); setMList(false);
       if (parent) setCollapsed((c) => { const n = new Set(c); n.delete(parent); return n; });
       setTimeout(() => { titleRef.current?.focus(); titleRef.current?.select(); }, 60);
     } catch (e: any) { toast(e.message, { kind: "error" }); }
@@ -201,7 +202,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
   return (
     <div className="flex-1 flex min-w-0">
       {/* ---------------- Seitenbaum */}
-      <aside className="w-64 shrink-0 flex flex-col" style={{ borderRight: "1px solid var(--separator)" }}>
+      <aside className={`w-64 max-md:w-full shrink-0 flex flex-col ${mList && docs?.length !== 0 ? "" : "max-md:hidden"}`} style={{ borderRight: "1px solid var(--separator)" }}>
         <div className="h-14 px-4 flex items-center gap-2.5 shrink-0">
           <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-info shrink-0" style={{ background: "color-mix(in oklab, var(--info) 16%, transparent)" }}><BookOpen size={16} /></div>
           <span className="font-semibold text-fg-strong truncate flex-1">{channel.name}</span>
@@ -213,14 +214,14 @@ export default function DocsView({ channel }: { channel: Channel }) {
         </div>
         <nav className="overflow-y-auto flex-1 px-2 pb-3">
           {docs === null && Array.from({ length: 5 }, (_, i) => <Skeleton key={i} className="h-7 rounded-lg mb-1 mx-1" style={{ width: `${80 - i * 9}%` }} />)}
-          <TreeList nodes={tree} depth={0} curId={cur?.id} collapsed={collapsed} setCollapsed={setCollapsed} onOpen={(id) => open(id)} onAddChild={canEdit ? (p) => create(p) : undefined} />
+          <TreeList nodes={tree} depth={0} curId={cur?.id} collapsed={collapsed} setCollapsed={setCollapsed} onOpen={(id) => { setMList(false); open(id); }} onAddChild={canEdit ? (p) => create(p) : undefined} />
           {docs?.length === 0 && <div className="text-[12.5px] text-fg-subtle px-3 py-2">Noch keine Seiten.</div>}
           {docs && docs.length > 0 && !tree.length && <div className="text-[12.5px] text-fg-subtle px-3 py-2">Keine Seite passt zu „{filter}“.</div>}
         </nav>
       </aside>
 
       {/* ---------------- Inhalt */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className={`flex-1 flex flex-col min-w-0 ${mList && docs?.length ? "max-md:hidden" : ""}`}>
         {!cur && docs?.length === 0 && (
           <div className="flex-1 flex items-center justify-center">
             <EmptyState icon={<FileText size={24} />} title="Euer Wiki ist noch leer" text="Halte Abläufe, Entscheidungen und Wissen fest – für dein Team und für Claude, der hier mitlesen kann."
@@ -230,7 +231,8 @@ export default function DocsView({ channel }: { channel: Channel }) {
         {!cur && docs === null && <div className="p-10 max-w-3xl w-full mx-auto"><Skeleton className="h-9 w-2/3 rounded-xl mb-6" />{[90, 75, 82, 60].map((w, i) => <Skeleton key={i} className="h-4 rounded mb-3" style={{ width: w + "%" }} />)}</div>}
         {cur && (
           <>
-            <header className="h-14 px-5 flex items-center gap-3 shrink-0">
+            <header className="h-14 px-3 md:px-5 flex items-center gap-2 md:gap-3 shrink-0">
+              <IconButton label="Zur Seitenliste" size="sm" className="md:!hidden" onClick={async () => { await flush(); setMList(true); }}><ChevronLeft size={18} /></IconButton>
               <div className="flex items-center gap-1 text-[13px] text-fg-muted min-w-0 flex-1">
                 {crumbs.map((c: string, i: number) => (
                   <span key={i} className="flex items-center gap-1 min-w-0">{i > 0 && <ChevronRight size={13} className="text-fg-subtle shrink-0" />}<span className={`truncate ${i === crumbs.length - 1 ? "text-fg-strong font-medium" : ""}`}>{c}</span></span>
@@ -248,21 +250,21 @@ export default function DocsView({ channel }: { channel: Channel }) {
 
             {edit ? (
               <div className="flex-1 flex flex-col min-h-0">
-                <div className="px-8 pt-2 pb-3 shrink-0">
+                <div className="px-4 md:px-8 pt-2 pb-3 shrink-0">
                   <input ref={titleRef} value={title} onChange={(e) => { setTitle(e.target.value); schedule(); }} placeholder={UNTITLED} aria-label="Seitentitel"
                     onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); taRef.current?.focus(); } }}
                     className="w-full bg-transparent outline-none text-[28px] font-semibold text-fg-strong tracking-tight placeholder:text-fg-subtle" style={{ fontFamily: "var(--font-display)" }} />
                   <div className="text-[11.5px] text-fg-subtle mt-0.5">Mit „/“ im Titel legst du Unterseiten an, z. B. „Handbuch/Onboarding“.</div>
                 </div>
-                <div className="px-6 pb-2 shrink-0"><MdToolbar onAction={apply} /></div>
-                <div className="flex-1 flex min-h-0 mx-6 mb-5 rounded-2xl overflow-hidden" style={{ border: "1px solid var(--separator)" }}>
+                <div className="px-3 md:px-6 pb-2 shrink-0 overflow-x-auto"><MdToolbar onAction={apply} /></div>
+                <div className="flex-1 flex min-h-0 mx-3 md:mx-6 mb-5 rounded-2xl overflow-hidden" style={{ border: "1px solid var(--separator)" }}>
                   {mode !== "preview" && (
                     <textarea ref={taRef} value={draft} onChange={(e) => { setDraft(e.target.value); schedule(); }} onKeyDown={onKey} onBlur={() => flush()} spellCheck
                       placeholder={"Schreib los … Markdown wird unterstützt.\n\n# Überschrift\n- Liste\n- [ ] Aufgabe"}
                       className="flex-1 min-w-0 p-6 font-mono text-[13.5px] leading-relaxed outline-none resize-none bg-transparent text-fg placeholder:text-fg-subtle" style={{ background: "var(--glass-subtle)" }} />
                   )}
                   {mode !== "write" && (
-                    <div className={`flex-1 min-w-0 overflow-y-auto px-8 py-6 ${mode === "split" ? "" : "max-w-3xl mx-auto"}`} style={mode === "split" ? { borderLeft: "1px solid var(--separator)" } : undefined}>
+                    <div className={`flex-1 min-w-0 overflow-y-auto px-4 md:px-8 py-6 ${mode === "split" ? "" : "max-w-3xl mx-auto"}`} style={mode === "split" ? { borderLeft: "1px solid var(--separator)" } : undefined}>
                       <Rendered md={draft} emojis={allEmojis} />
                       {!draft.trim() && <div className="text-fg-subtle text-[13.5px]">Die Vorschau erscheint, sobald du schreibst.</div>}
                     </div>
@@ -272,7 +274,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
             ) : (
               <div className="flex-1 flex min-h-0">
                 <div className="flex-1 overflow-y-auto" id="doc-scroll">
-                  <motion.article key={cur.id} className="max-w-3xl mx-auto px-10 pt-6 pb-24" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
+                  <motion.article key={cur.id} className="max-w-3xl mx-auto px-5 md:px-10 pt-6 pb-24" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
                     <h1 className="text-[32px] font-semibold text-fg-strong tracking-tight leading-tight" style={{ fontFamily: "var(--font-display)" }}>{crumbs[crumbs.length - 1] ?? cur.title}</h1>
                     <div className="text-[12.5px] text-fg-muted mt-2 mb-6 flex items-center gap-2 flex-wrap">
                       <span>Zuletzt bearbeitet von <b className="text-fg font-medium">{cur.updated_by_name ?? "Unbekannt"}</b> · {fmtTime(cur.updated_at)}</span>

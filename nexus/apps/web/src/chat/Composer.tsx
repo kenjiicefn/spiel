@@ -1,5 +1,6 @@
 // Composer: Glas-Eingabefeld mit Auto-Höhe, Anhängen, Emoji-Picker, Slash-Befehlen, @-Erwähnungen, #-Kanälen,
 // :emoji:-Kurzwahl, Antwort-Leiste, Entwurf pro Kanal und Tipp-Anzeige.
+import "./chat.css";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Plus, Smile, SendHorizontal, BarChart3, Sticker, X, Reply, Hash, Sparkles, Type, CornerDownLeft, Loader2 } from "lucide-react";
 import { useStore, can, P, type Channel } from "../store";
@@ -196,11 +197,11 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
   const slashHint = (() => { const p = parseSlash(text.trim(), { channel, guildId: channel.guild_id }); return p && !showSuggest ? p.cmd : null; })();
 
   return (
-    <div className="px-5 pb-1.5 pt-1 relative">
+    <div className="px-3 sm:px-5 pb-1.5 pt-1 relative">
       {/* Vorschlagsliste */}
       <AnimatePresence>
         {showSuggest && suggest && (
-          <motion.div key={suggest.kind} className="absolute left-5 right-5 bottom-full mb-1 z-30 glass-strong rounded-2xl p-1.5 max-h-80 overflow-y-auto"
+          <motion.div key={suggest.kind} className="absolute left-3 right-3 sm:left-5 sm:right-5 bottom-full mb-1 z-30 glass-strong rounded-2xl p-1.5 max-h-80 overflow-y-auto"
             initial={{ opacity: 0, y: 6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, transition: tween(DUR.fast) }} transition={spring} role="listbox" style={{ background: "linear-gradient(var(--glass-strong), var(--glass-strong)), var(--app-base)" }}>
             <div className="section-label px-2.5 pt-1 pb-1.5 flex justify-between">
               <span>{suggest.kind === "slash" ? "Befehle" : suggest.kind === "mention" ? "Mitglieder" : suggest.kind === "channel" ? "Kanäle" : "Emojis"}</span>
@@ -229,8 +230,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
         )}
       </AnimatePresence>
 
-      <div className="glass-subtle rounded-[20px] transition-shadow focus-within:shadow-[0_0_0_3px_color-mix(in_oklab,var(--brand)_22%,transparent),inset_0_1px_0_0_var(--glass-highlight)] focus-within:border-[color-mix(in_oklab,var(--brand)_55%,transparent)]"
-        style={{ background: "color-mix(in oklab, var(--field-bg) 70%, transparent)" }}>
+      <div className="nx-composer" data-claude={channel.type === "claude" ? "1" : undefined}>
         <AnimatePresence initial={false}>
           {replyTo && (
             <motion.div key="reply" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={tween(DUR.base)} className="overflow-hidden">
@@ -248,24 +248,24 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
             {files.map((f, i) => <FileChip key={f.name + f.size + i} f={f} onRemove={() => setFiles(files.filter((_, j) => j !== i))} />)}
           </div>
         )}
-        <div className="flex items-end gap-1 px-1.5 py-1.5">
+        <div className="flex items-end gap-1 px-1.5 py-1.5 max-sm:flex-wrap">
           {can(perms, P.ATTACH_FILES) && (
-            <label className="press w-9 h-9 rounded-full flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover cursor-pointer shrink-0" title="Datei hochladen (bis 50 GB)">
+            <label className="press w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover cursor-pointer shrink-0" title="Datei hochladen (bis 50 GB)">
               <Plus size={20} /><input type="file" multiple hidden onChange={(e) => { setFiles([...files, ...(e.target.files ?? [])]); e.target.value = ""; }} />
             </label>
           )}
           <textarea ref={ta} value={text} rows={1} placeholder={placeholder} aria-label={placeholder}
             onChange={(e) => onChange(e.target.value, e.target.selectionStart)} onKeyDown={onKey} onPaste={onPaste}
             onSelect={(e) => setCaret((e.target as HTMLTextAreaElement).selectionStart)} onClick={(e) => setCaret((e.target as HTMLTextAreaElement).selectionStart)}
-            className="flex-1 min-w-0 bg-transparent px-1.5 py-[7px] outline-none resize-none text-[14.5px] leading-[22px] text-fg-strong placeholder:text-fg-subtle max-h-80" />
+            className="flex-1 min-w-0 max-sm:order-first max-sm:basis-full max-sm:px-3 bg-transparent px-1.5 py-[7px] outline-none resize-none text-[16px] sm:text-[14.5px] leading-[22px] text-fg-strong placeholder:text-fg-subtle max-h-80" />
           {text.length > max - 300 && <span className={`self-center text-[12px] tabular-nums mr-1 ${text.length > max ? "text-danger font-semibold" : "text-fg-subtle"}`}>{max - text.length}</span>}
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center shrink-0 max-sm:flex-1 max-sm:justify-end">
             <ToolBtn label="Formatierung" ref_={helpBtn} active={help} onClick={() => setHelp(!help)}><Type size={18} /></ToolBtn>
             {!isDm && <ToolBtn label="Umfrage" onClick={() => useStore.getState().openModal("poll", { channel })}><BarChart3 size={18} /></ToolBtn>}
             <ToolBtn label="Sticker" onClick={() => setPicker(picker === "sticker" ? null : "sticker")}><Sticker size={18} /></ToolBtn>
             <ToolBtn label="Emoji" ref_={emojiBtn} active={!!picker} onClick={() => setPicker(picker ? null : "emoji")}><Smile size={19} /></ToolBtn>
             <button type="button" title="Senden" aria-label="Senden" onClick={send} disabled={busy || !canSend}
-              className={`press ml-1 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${canSend ? "text-brand-fg shadow-1 scale-100" : "text-fg-subtle bg-bg-3 scale-95"}`}
+              className={`press ml-1 w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center transition-all duration-200 ${canSend ? "text-brand-fg shadow-1 scale-100" : "text-fg-subtle bg-bg-3 scale-95"}`}
               style={canSend ? { background: "linear-gradient(180deg, color-mix(in oklab, var(--brand) 85%, white), var(--brand))" } : undefined}>
               {busy ? <Loader2 size={17} className="animate-spin" /> : <SendHorizontal size={17} />}
             </button>
@@ -319,7 +319,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
 function ToolBtn({ label, onClick, children, active, ref_ }: { label: string; onClick: () => void; children: React.ReactNode; active?: boolean; ref_?: React.Ref<HTMLButtonElement> }) {
   return (
     <button ref={ref_} type="button" title={label} aria-label={label} onClick={onClick}
-      className={`press w-9 h-9 rounded-full flex items-center justify-center transition-colors ${active ? "text-fg-strong bg-bg-active" : "text-fg-muted hover:text-fg-strong hover:bg-bg-hover"}`}>{children}</button>
+      className={`press w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center transition-colors ${active ? "text-fg-strong bg-bg-active" : "text-fg-muted hover:text-fg-strong hover:bg-bg-hover"}`}>{children}</button>
   );
 }
 

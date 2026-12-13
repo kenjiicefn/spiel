@@ -82,30 +82,30 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
       onDragOver={(e) => { if (isFileDrag(e)) e.preventDefault(); }}
       onDragLeave={(e) => { if (!isFileDrag(e)) return; dragDepth.current = Math.max(0, dragDepth.current - 1); if (!dragDepth.current) setDrag(false); }}
       onDrop={(e) => { if (!isFileDrag(e)) return; e.preventDefault(); dragDepth.current = 0; setDrag(false); upload(e.dataTransfer.files); }}>
-      <header className="h-14 px-5 flex items-center gap-3 shrink-0">
+      <header className="min-h-14 px-4 md:px-5 py-1.5 flex items-center gap-x-2 sm:gap-x-3 gap-y-1 flex-wrap shrink-0">
         <div className="w-8 h-8 rounded-[9px] flex items-center justify-center shrink-0" style={{ background: "color-mix(in oklab, var(--warn) 16%, transparent)", color: "var(--warn)" }}><HardDrive size={17} /></div>
-        <div className="min-w-0">
+        <div className="min-w-0 max-sm:flex-1">
           <div className="font-semibold text-fg-strong tracking-tight truncate leading-tight">{channel.name}</div>
           {usage && <div className="text-[12px] text-fg-muted leading-tight tabular-nums">{usage.count} Dateien · {fmtBytes(usage.bytes)}</div>}
         </div>
-        <div className="flex-1" />
+        <div className="flex-1 max-sm:hidden" />
         <div className="relative w-56 hidden md:block">
           <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Dateien suchen" aria-label="Dateien suchen" className="field !h-8 !pl-8 text-[13px]" />
           {q && <button aria-label="Suche leeren" onClick={() => setQ("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg"><X size={13} /></button>}
         </div>
-        <Segmented size="sm" value={layout} onChange={setLayout} options={[{ value: "grid", label: <span className="flex items-center gap-1"><LayoutGrid size={13} />Raster</span> }, { value: "list", label: <span className="flex items-center gap-1"><List size={13} />Liste</span> }]} />
+        <span className="max-sm:order-3"><Segmented size="sm" value={layout} onChange={setLayout} options={[{ value: "grid", label: <span className="flex items-center gap-1"><LayoutGrid size={13} />Raster</span> }, { value: "list", label: <span className="flex items-center gap-1"><List size={13} />Liste</span> }]} /></span>
         <IconButton label="Neuer Ordner" onClick={() => setNewFolder(true)}><FolderPlus size={17} /></IconButton>
-        <label className="press h-9 w-9 rounded-[10px] flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover cursor-pointer" title="Ganzen Ordner hochladen" aria-label="Ganzen Ordner hochladen">
+        <label className="press h-9 w-9 max-sm:hidden rounded-[10px] flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover cursor-pointer" title="Ganzen Ordner hochladen" aria-label="Ganzen Ordner hochladen">
           <FolderUp size={17} /><input type="file" hidden {...({ webkitdirectory: "" } as any)} onChange={(e) => { e.target.files && upload(e.target.files); e.target.value = ""; }} />
         </label>
-        <label className="press h-9 px-3.5 rounded-[10px] text-[13.5px] font-medium flex items-center gap-2 cursor-pointer text-brand-fg hover:brightness-110 shadow-1"
+        <label className="press h-9 pointer-coarse:h-11 px-3.5 rounded-[10px] text-[13.5px] font-medium flex items-center gap-2 cursor-pointer text-brand-fg max-sm:order-2 hover:brightness-110 shadow-1"
           style={{ background: "linear-gradient(180deg,color-mix(in oklab,var(--brand) 88%,white),var(--brand))" }}>
           <Upload size={15} />Hochladen<input type="file" multiple hidden onChange={(e) => { e.target.files && upload(e.target.files); e.target.value = ""; }} />
         </label>
       </header>
 
-      <div className="px-5 pb-3 flex items-center gap-3 shrink-0">
+      <div className="px-4 md:px-5 pb-3 flex items-center gap-3 shrink-0">
         <nav className="flex items-center gap-0.5 text-[13.5px] min-w-0" aria-label="Pfad">
           <Crumb label="Datenträger" active={!crumbs.length} onClick={() => setFolder("/")} onDropFile={(id) => moveTo(id, "/")} />
           {crumbs.map((c, i) => (
@@ -124,11 +124,11 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
         )}
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 pb-6">
+      <div className="flex-1 overflow-y-auto px-4 md:px-5 pb-6">
         {!data && <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(168px, 1fr))" }}>{Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="h-40 rounded-[14px]" />)}</div>}
         {empty && (q
           ? <EmptyState icon={<Search size={22} />} title="Nichts gefunden" text={`Keine Datei heißt wie „${q}“.`} action={<Button kind="secondary" onClick={() => setQ("")}>Suche leeren</Button>} />
-          : <div className="mt-6 rounded-3xl border-2 border-dashed border-[var(--separator)] py-4"><EmptyState icon={<UploadCloud size={26} />} title={folder === "/" ? "Euer Datenträger ist leer" : "Dieser Ordner ist leer"} text="Zieh Dateien oder ganze Ordner hierher – bis zu 50 GB pro Datei. Abgebrochene Uploads laufen beim erneuten Auswählen weiter." /></div>)}
+          : <div className="mt-4 rounded-3xl border-2 border-dashed border-[var(--field-border-hover)] bg-[var(--glass-subtle)] py-10 transition-[border-color,box-shadow] duration-300 hover:border-[color-mix(in_oklab,var(--brand)_55%,transparent)] hover:shadow-[0_0_40px_-12px_color-mix(in_oklab,var(--brand)_60%,transparent)] animate-fade-in"><EmptyState icon={<UploadCloud size={26} />} title={folder === "/" ? "Euer Datenträger ist leer" : "Dieser Ordner ist leer"} text="Zieh Dateien oder ganze Ordner hierher – bis zu 50 GB pro Datei. Abgebrochene Uploads laufen beim erneuten Auswählen weiter." /></div>)}
 
         {data && !empty && layout === "grid" && (
           <>
