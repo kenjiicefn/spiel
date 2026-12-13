@@ -1,15 +1,16 @@
 // Server-Einstellungen: Vollbild mit Glas-Seitenleiste (wie die Nutzer-Einstellungen).
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Trash2, Play, Copy, Settings, BarChart3, Shield, Users, Smile, Volume2, Sparkles, Zap, Link2, ScrollText, Plus, Search, Upload, Check, Clock, Webhook, Plug, KeyRound,
 } from "lucide-react";
-import { useStore, P, PERM_LABELS, can } from "../store";
+import { useStore, P, can } from "../store";
 import { api, fmtTime } from "../api";
 import { Button, IconButton, Input, Textarea, Switch, Avatar, Select, Badge, Segmented, EmptyState, toast, confirmDialog } from "./ui";
 import { uploadAsset } from "./Modals";
-import { RoleIcon, roleColorProps } from "../premium";
 import Insights from "./Insights";
-import { SettingsShell, PageHeader, Group, Row, Pad, Slider, FilePick, ColorDot, type SettingsItem, type SettingsSection } from "../settings/kit";
+import RolesPage from "../settings/RolesPage";
+import { SettingsShell, PageHeader, Group, Row, Pad, Slider, DropZone, SaveBar, type SettingsItem, type SettingsSection } from "../settings/kit";
+import { ImageCropper, type CropKind } from "../settings/ImageCropper";
 
 type Tab = SettingsItem & { perm: number };
 const TABS: { title: string; items: Tab[] }[] = [
@@ -19,7 +20,7 @@ const TABS: { title: string; items: Tab[] }[] = [
     { id: "invites", label: "Einladungen", icon: Link2, color: "#32ade6", perm: P.MANAGE_GUILD, keywords: "einladungslink code" },
   ] },
   { title: "Mitglieder", items: [
-    { id: "roles", label: "Rollen", icon: Shield, color: "#ff9f0a", perm: P.MANAGE_ROLES, keywords: "berechtigungen rechte farbe admin" },
+    { id: "roles", label: "Rollen", icon: Shield, color: "#ff9f0a", perm: P.MANAGE_ROLES, keywords: "berechtigungen rechte farbe admin hierarchie reihenfolge vorlagen", wide: true },
     { id: "members", label: "Mitglieder", icon: Users, color: "#30b956", perm: P.KICK_MEMBERS, keywords: "kicken bannen timeout rollen" },
     { id: "audit", label: "Audit-Log", icon: ScrollText, color: "#636366", perm: P.MANAGE_GUILD, keywords: "protokoll verlauf änderungen" },
   ] },
@@ -53,7 +54,7 @@ export default function GuildSettings({ guild: initial, tab: initialTab }: { gui
       }>
       {tab === "overview" && <Overview guild={guild} item={item} />}
       {tab === "insights" && <Insights guild={guild} item={item} />}
-      {tab === "roles" && <Roles guild={guild} item={item} />}
+      {tab === "roles" && <RolesPage guild={guild} item={item} />}
       {tab === "members" && <Members guild={guild} item={item} />}
       {tab === "emojis" && <Emojis guild={guild} item={item} />}
       {tab === "sounds" && <Sounds guild={guild} item={item} />}
@@ -65,55 +66,84 @@ export default function GuildSettings({ guild: initial, tab: initialTab }: { gui
   );
 }
 
-const objUrl = (f: File | null) => (f ? URL.createObjectURL(f) : null);
+type Img = { file: File; url: string } | null;
 
 function Overview({ guild, item }: { guild: any; item: SettingsItem }) {
-  const [f, setF] = useState({ name: guild.name, description: guild.description ?? "", vanity: guild.vanity ?? "", tag: guild.tag ?? "", tagBadge: guild.tag_badge ?? "", audioBitrate: guild.audio_bitrate ?? 384000 });
-  const [icon, setIcon] = useState<File | null>(null);
-  const [banner, setBanner] = useState<File | null>(null);
-  const [splash, setSplash] = useState<File | null>(null);
+  const fromGuild = (g: any) => ({ name: g.name, description: g.description ?? "", vanity: g.vanity ?? "", tag: g.tag ?? "", tagBadge: g.tag_badge ?? "", audioBitrate: g.audio_bitrate ?? 384000 });
+  const [base, setBase] = useState(() => fromGuild(guild));
+  const [f, setF] = useState(base);
+  const [icon, setIcon] = useState<Img>(null);
+  const [banner, setBanner] = useState<Img>(null);
+  const [splash, setSplash] = useState<Img>(null);
+  const [crop, setCrop] = useState<{ file: File; kind: CropKind } | null>(null);
   const [busy, setBusy] = useState(false);
-  const iconUrl = useMemo(() => objUrl(icon), [icon]), bannerUrl = useMemo(() => objUrl(banner), [banner]), splashUrl = useMemo(() => objUrl(splash), [splash]);
+  const dirty = JSON.stringify(f) !== JSON.stringify(base) || !!icon || !!banner || !!splash;
+  const gKey = JSON.stringify(fromGuild(guild));
+  useEffect(() => { if (!dirty) { const d = fromGuild(guild); setBase(d); setF(d); } /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [gKey]);
+  const pick = (file: File, kind: CropKind | "splash") => {
+    const v = { file, url: URL.createObjectURL(file) };
+    if (kind === "splash") return setSplash(v);
+    if (file.type === "image/gif") return kind === "avatar" ? setIcon(v) : setBanner(v);
+    setCrop({ file, kind });
+  };
+  const reset = () => { const d = fromGuild(guild); setBase(d); setF(d); setIcon(null); setBanner(null); setSplash(null); };
   const save = async () => {
-    if (f.tag && !/^[A-Za-z0-9]{2,4}$/.test(f.tag)) return toast("Server-Tag: 2–4 Buchstaben oder Ziffern");
+    if (f.tag && !/^[A-Za-z0-9]{2,4}$/.test(f.tag)) return toast("Server-Tag: 2–4 Buchstaben oder Ziffern", { kind: "error" });
+    if (!f.name.trim()) return toast("Der Server braucht einen Namen", { kind: "error" });
     setBusy(true);
     try {
-      const body: any = { name: f.name, description: f.description, vanity: f.vanity || null, tag: f.tag || null, tagBadge: f.tagBadge || null, audioBitrate: f.audioBitrate };
-      if (icon) body.iconUrl = await uploadAsset(icon);
-      if (banner) body.bannerUrl = await uploadAsset(banner);
-      if (splash) body.splashUrl = await uploadAsset(splash);
-      await api(`/guilds/${guild.id}`, { method: "PATCH", body }); toast("Gespeichert");
-    } catch (e: any) { toast(e.message); } finally { setBusy(false); }
+      const body: any = { name: f.name.trim(), description: f.description, vanity: f.vanity || null, tag: f.tag || null, tagBadge: f.tagBadge || null, audioBitrate: f.audioBitrate };
+      if (icon) body.iconUrl = await uploadAsset(icon.file);
+      if (banner) body.bannerUrl = await uploadAsset(banner.file);
+      if (splash) body.splashUrl = await uploadAsset(splash.file);
+      await api(`/guilds/${guild.id}`, { method: "PATCH", body });
+      setBase(f); setIcon(null); setBanner(null); setSplash(null);
+      await useStore.getState().reloadGuild(guild.id);
+      toast("Gespeichert", { kind: "success" });
+    } catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
   };
-  const bannerBg = bannerUrl ?? guild.banner_url;
+  const iconUrl = icon?.url ?? guild.icon_url, bannerUrl = banner?.url ?? guild.banner_url, splashUrl = splash?.url ?? guild.splash_url;
   return (
     <div>
-      <PageHeader item={item} title="Übersicht" description="Name, Bilder und Auftritt deines Servers." actions={<Button onClick={save} loading={busy}>Speichern</Button>} />
+      <PageHeader item={item} title="Übersicht" description="Name, Bilder und Auftritt deines Servers. Bilder ziehst du einfach auf die Flächen." />
       <section className="surface overflow-hidden mb-7">
-        <div className="h-32 relative" style={{ background: bannerBg ? `url(${bannerBg}) center/cover` : "linear-gradient(135deg, color-mix(in oklab, var(--brand) 70%, #000), color-mix(in oklab, var(--brand) 30%, #000))" }}>
-          <div className="absolute right-3 top-3"><FilePick kind="glass" label="Banner ändern" accept="image/*" file={banner} onFile={setBanner} /></div>
-        </div>
+        <DropZone label="Banner hochladen" hint="Breites Bild, ideal 1500 × 500" className="h-36 [&>button]:!rounded-none" preview={bannerUrl}
+          style={bannerUrl ? undefined : { background: "linear-gradient(135deg, color-mix(in oklab, var(--brand) 70%, #000), color-mix(in oklab, var(--brand) 30%, #000))" }}
+          onFile={(fl) => pick(fl, "banner")} />
         <div className="px-5 pb-5 flex gap-5 items-start">
-          <label className="relative -mt-10 cursor-pointer group shrink-0" title="Icon ändern">
-            <div className="rounded-full p-1" style={{ background: "var(--glass-strong)" }}><div className="rounded-full overflow-hidden"><Avatar user={{ display_name: f.name, avatar_url: iconUrl ?? guild.icon_url }} size={88} /></div></div>
-            <span className="absolute inset-1 rounded-full bg-black/45 text-white text-[11.5px] font-medium flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">Icon ändern</span>
-            <input type="file" accept="image/*" hidden onChange={(e) => setIcon(e.target.files?.[0] ?? null)} />
-          </label>
-          <div className="flex-1 pt-4">
-            <Input label="Servername" value={f.name} onChange={(e: any) => setF({ ...f, name: e.target.value })} />
+          <div className="relative -mt-10 shrink-0 rounded-full p-1" style={{ background: "var(--glass-strong)" }}>
+            <DropZone label="Icon ändern" shape="circle" className="w-[88px] h-[88px]" preview={iconUrl} onFile={(fl) => pick(fl, "avatar")}>
+              <Avatar user={{ display_name: f.name || "?", avatar_url: null }} size={88} />
+            </DropZone>
+          </div>
+          <div className="flex-1 pt-4 min-w-0">
+            <Input label="Servername" hint={`${f.name.length}/100`} maxLength={100} value={f.name} onChange={(e: any) => setF({ ...f, name: e.target.value })} />
             <Textarea label="Beschreibung" rows={2} value={f.description} onChange={(e: any) => setF({ ...f, description: e.target.value })} placeholder="Worum geht es hier?" />
           </div>
         </div>
       </section>
 
-      <Group title="Einladungen">
+      <Group title="Einladungen" flush>
         <Row label="Vanity-URL" description={f.vanity ? `${location.origin}/invite/${f.vanity}` : "Einladung über einen eigenen Namen statt eines Codes."}>
-          <Input value={f.vanity} onChange={(e: any) => setF({ ...f, vanity: e.target.value.toLowerCase() })} placeholder="mein-team" wrapClassName="!mb-0 w-48" />
+          <Input value={f.vanity} onChange={(e: any) => setF({ ...f, vanity: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })} placeholder="mein-team" aria-label="Vanity-URL" wrapClassName="!mb-0 w-48" />
         </Row>
-        <Row label="Einladungs-Hintergrund" description="Wird beim Öffnen eines Einladungslinks gezeigt.">
-          {(splashUrl || guild.splash_url) && <span className="w-24 h-14 rounded-lg bg-cover bg-center" style={{ backgroundImage: `url(${splashUrl ?? guild.splash_url})` }} />}
-          <FilePick label="Bild wählen" accept="image/*" file={splash} onFile={setSplash} />
-        </Row>
+        <div className="divider-x p-4 grid gap-4 @xl:grid-cols-[minmax(0,1fr)_260px] items-start">
+          <div>
+            <div className="text-[13.5px] text-fg-strong font-medium">Einladungs-Hintergrund</div>
+            <div className="text-[12.5px] text-fg-muted mt-0.5 mb-3">Wird beim Öffnen eines Einladungslinks gezeigt.</div>
+            <DropZone label="Hintergrund wählen" hint="Querformat" className="w-full h-24" preview={splashUrl} onFile={(fl) => pick(fl, "splash")} />
+          </div>
+          <div>
+            <div className="text-[11.5px] font-medium text-fg-subtle mb-1.5">Vorschau</div>
+            <div className="rounded-[14px] overflow-hidden relative h-[150px] flex items-center justify-center p-3" style={{ background: splashUrl ? `center/cover url("${splashUrl}")` : "linear-gradient(135deg, color-mix(in oklab, var(--brand) 60%, #000), #111)" }}>
+              <div className="glass-strong rounded-xl px-3 py-2.5 w-full flex items-center gap-2.5">
+                <div className="rounded-[10px] overflow-hidden shrink-0"><Avatar user={{ display_name: f.name || "?", avatar_url: iconUrl }} size={34} /></div>
+                <div className="min-w-0 flex-1"><div className="text-[13px] font-semibold text-fg-strong truncate">{f.name || "Server"}</div><div className="text-[11px] text-fg-muted truncate">{f.description || "Du wurdest eingeladen"}</div></div>
+                <span className="h-7 px-2.5 rounded-lg bg-ok text-white text-[12px] font-semibold flex items-center">Beitreten</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </Group>
 
       <Group title="Server-Tag" description="Mitglieder können den Tag neben ihrem Namen tragen (Profil → Server-Tag).">
@@ -129,77 +159,14 @@ function Overview({ guild, item }: { guild: any; item: SettingsItem }) {
           <Slider label="Audioqualität" value={f.audioBitrate} min={64000} max={512000} step={32000} width={260} format={(v) => `${Math.round(v / 1000)} kbps`} onChange={(v) => setF({ ...f, audioBitrate: v })} />
         </Row>
       </Group>
+      <SaveBar dirty={dirty} busy={busy} onSave={save} onReset={reset} />
+      {crop && <ImageCropper file={crop.file} kind={crop.kind} onCancel={() => setCrop(null)}
+        onDone={(file) => { const v = { file, url: URL.createObjectURL(file) }; crop.kind === "avatar" ? setIcon(v) : setBanner(v); setCrop(null); }} />}
     </div>
   );
 }
 
 const roleDot = (r: any) => (r.style === "gradient" && r.color2 ? `linear-gradient(135deg, ${r.color}, ${r.color2})` : r.style === "holographic" ? "linear-gradient(135deg,#a9c9ff,#ffbbec,#fff5a5)" : r.color);
-
-function Roles({ guild, item }: { guild: any; item: SettingsItem }) {
-  const [sel, setSel] = useState(guild.roles[0]?.id);
-  const role = guild.roles.find((r: any) => r.id === sel);
-  const [draft, setDraft] = useState<any>(role);
-  const [q, setQ] = useState("");
-  useEffect(() => setDraft(role), [sel, guild.roles]);
-  const save = () => api(`/guilds/${guild.id}/roles/${role.id}`, { method: "PATCH", body: { name: draft.name, color: draft.color, color2: draft.color2 ?? null, style: draft.style ?? "solid", icon: draft.icon ?? null, permissions: draft.permissions, hoist: draft.hoist, position: draft.position } }).then(() => toast("Gespeichert")).catch((e) => toast(e.message));
-  const remove = async () => { if (await confirmDialog({ title: `Rolle „${role.name}“ löschen?`, text: "Mitglieder verlieren die Rolle und ihre Berechtigungen.", confirm: "Löschen", danger: true })) api(`/guilds/${guild.id}/roles/${role.id}`, { method: "DELETE" }).then(() => setSel(guild.roles[0].id)); };
-  const perms = (Object.keys(P) as (keyof typeof P)[]).filter((k) => PERM_LABELS[k].toLowerCase().includes(q.toLowerCase()));
-  return (
-    <div>
-      <PageHeader item={item} title="Rollen" description="Rollen bündeln Berechtigungen und geben Mitgliedern Farbe und Symbol."
-        actions={<Button icon={<Plus size={15} />} onClick={async () => { const r = await api(`/guilds/${guild.id}/roles`, { body: { name: "neue Rolle" } }); setSel(r.id); }}>Rolle erstellen</Button>} />
-      <div className="flex gap-5 items-start">
-        <div className="w-52 shrink-0 surface p-1.5 sticky top-0">
-          {guild.roles.map((r: any) => (
-            <button key={r.id} onClick={() => setSel(r.id)} className={`w-full text-left px-2.5 h-8 rounded-lg flex items-center gap-2 text-[13px] transition-colors ${sel === r.id ? "bg-bg-active text-fg-strong" : "hover:bg-bg-hover"}`}>
-              <span className="w-3 h-3 rounded-full shrink-0" style={{ background: roleDot(r) }} /><RoleIcon icon={r.icon} size={14} />
-              <span className={`truncate ${roleColorProps(r).className}`} style={roleColorProps(r).style}>{r.is_everyone ? "@everyone" : r.name}</span>
-            </button>
-          ))}
-        </div>
-        {draft && (
-          <div className="flex-1 min-w-0">
-            {!draft.is_everyone && (
-              <Group title="Aussehen">
-                <Row label="Name"><Input value={draft.name} onChange={(e: any) => setDraft({ ...draft, name: e.target.value })} aria-label="Rollenname" wrapClassName="!mb-0 w-56" /></Row>
-                <Row label="Stil">
-                  <Segmented size="sm" value={draft.style ?? "solid"} onChange={(k) => setDraft({ ...draft, style: k, color2: k === "gradient" ? draft.color2 ?? "#eb459e" : draft.color2 })}
-                    options={[{ value: "solid", label: "Einfarbig" }, { value: "gradient", label: "Farbverlauf" }, { value: "holographic", label: "Holografisch" }]} />
-                </Row>
-                <Row label="Farbe">
-                  <ColorDot label="Farbe" value={draft.color} onChange={(v) => setDraft({ ...draft, color: v })} />
-                  {draft.style === "gradient" && <ColorDot label="Zweite Farbe" value={draft.color2 ?? "#eb459e"} onChange={(v) => setDraft({ ...draft, color2: v })} />}
-                </Row>
-                <Row label="Rollen-Icon" description="Emoji oder eigenes Bild.">
-                  {draft.icon && <span className="flex items-center gap-1"><RoleIcon icon={draft.icon} size={20} /><button className="text-[12px] text-danger" onClick={() => setDraft({ ...draft, icon: null })}>entfernen</button></span>}
-                  <Input value={draft.icon && !draft.icon.startsWith("/") && !draft.icon.startsWith("http") ? draft.icon : ""} maxLength={8} onChange={(e: any) => setDraft({ ...draft, icon: e.target.value || null })} placeholder="⭐" aria-label="Rollen-Icon" wrapClassName="!mb-0 w-16" className="text-center" />
-                  <label className="press h-8 px-3 rounded-[10px] text-[12.5px] font-medium bg-bg-3 border border-[var(--separator)] flex items-center cursor-pointer">Bild<input type="file" accept="image/*" hidden onChange={async (e) => { const fl = e.target.files?.[0]; if (fl) setDraft({ ...draft, icon: await uploadAsset(fl) }); }} /></label>
-                </Row>
-                <Row label="Position" description="Höhere Rollen stehen weiter oben."><Input type="number" value={draft.position} onChange={(e: any) => setDraft({ ...draft, position: Number(e.target.value) })} aria-label="Position" wrapClassName="!mb-0 w-20" /></Row>
-                <Row label="Separat anzeigen" description="Rollenmitglieder separat in der Mitgliederliste anzeigen."><Switch checked={!!draft.hoist} onChange={(v) => setDraft({ ...draft, hoist: v })} label="Separat anzeigen" /></Row>
-                <Row label="Vorschau"><b className={`text-[14px] ${roleColorProps(draft).className}`} style={roleColorProps(draft).style}><RoleIcon icon={draft.icon} size={14} /> {draft.name}</b></Row>
-              </Group>
-            )}
-            <Group title="Berechtigungen" action={<div className="relative w-48"><Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Berechtigung suchen" className="field !h-7 !py-0 !pl-7 !text-[12.5px] !rounded-lg" /></div>}>
-              {perms.map((k) => (
-                <Row key={k} label={PERM_LABELS[k]} description={k === "ADMINISTRATOR" ? "Alle Rechte, unabhängig von Kanal-Einstellungen. Nur vertrauenswürdigen Personen geben." : undefined}>
-                  <Switch checked={(draft.permissions & P[k]) === P[k]} label={PERM_LABELS[k]} onChange={(v) => setDraft({ ...draft, permissions: v ? draft.permissions | P[k] : draft.permissions & ~P[k] })} />
-                </Row>
-              ))}
-              {!perms.length && <div className="px-4 py-5 text-[13px] text-fg-muted text-center">Keine Berechtigung gefunden.</div>}
-            </Group>
-            <div className="sticky bottom-4 flex justify-end z-10">
-              <div className="glass-strong rounded-2xl p-1.5 flex gap-1.5">
-                {!draft.is_everyone && <Button kind="ghost" className="!text-danger" onClick={remove} icon={<Trash2 size={14} />}>Löschen</Button>}
-                <Button onClick={save}>Änderungen speichern</Button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
 function Members({ guild, item }: { guild: any; item: SettingsItem }) {
   const { members, loadMembers } = useStore();
@@ -207,6 +174,10 @@ function Members({ guild, item }: { guild: any; item: SettingsItem }) {
   const [q, setQ] = useState("");
   useEffect(() => { loadMembers(guild.id); }, []);
   const setRoles = (uid: string, roleIds: string[]) => api(`/guilds/${guild.id}/members/${uid}`, { method: "PATCH", body: { roleIds } }).catch((e) => toast(e.message));
+  const me = useStore((s) => s.me);
+  const mine: string[] = ms.find((m: any) => m.id === me?.id)?.role_ids ?? [];
+  const myTop = guild.owner_id === me?.id ? Infinity : Math.max(0, ...guild.roles.filter((r: any) => mine.includes(r.id)).map((r: any) => r.position));
+  const sortedRoles = [...guild.roles].filter((r: any) => !r.is_everyone).sort((a: any, b: any) => b.position - a.position);
   const list = ms.filter((m: any) => `${m.nick ?? ""} ${m.display_name} ${m.username}`.toLowerCase().includes(q.toLowerCase()));
   const kick = async (m: any, ban: boolean) => {
     if (await confirmDialog({ title: `${m.display_name} ${ban ? "bannen" : "kicken"}?`, text: ban ? "Die Person wird entfernt und kann nicht wieder beitreten." : "Die Person wird entfernt, kann aber mit einer Einladung zurückkommen.", confirm: ban ? "Bannen" : "Kicken", danger: true }))
@@ -225,11 +196,13 @@ function Members({ guild, item }: { guild: any; item: SettingsItem }) {
               <div className="text-[12px] text-fg-muted truncate">{m.username}</div>
             </div>
             <div className="flex-1 flex flex-wrap gap-1">
-              {guild.roles.filter((r: any) => !r.is_everyone).map((r: any) => {
+              {sortedRoles.map((r: any) => {
                 const has = m.role_ids?.includes(r.id);
+                const locked = r.position >= myTop;
                 return (
-                  <button key={r.id} onClick={() => setRoles(m.id, has ? m.role_ids.filter((x: string) => x !== r.id) : [...(m.role_ids ?? []), r.id])}
-                    className={`press inline-flex items-center gap-1 h-6 px-2 rounded-full text-[11.5px] font-medium transition-opacity ${has ? "text-fg-strong" : "text-fg-muted opacity-60 hover:opacity-100"}`}
+                  <button key={r.id} disabled={locked} title={locked ? "Steht auf oder über deiner höchsten Rolle" : has ? `${r.name} entziehen` : `${r.name} vergeben`}
+                    onClick={() => setRoles(m.id, has ? m.role_ids.filter((x: string) => x !== r.id) : [...(m.role_ids ?? []), r.id])}
+                    className={`press inline-flex items-center gap-1 h-6 px-2 rounded-full text-[11.5px] font-medium transition-opacity disabled:cursor-not-allowed ${has ? "text-fg-strong" : "text-fg-muted opacity-60 hover:opacity-100 disabled:hover:opacity-60"}`}
                     style={{ background: has ? `color-mix(in oklab, ${r.color} 22%, transparent)` : "transparent", boxShadow: has ? "none" : "inset 0 0 0 1px var(--separator)" }}>
                     <span className="w-2 h-2 rounded-full" style={{ background: roleDot(r) }} />{r.name}{has && <Check size={11} />}
                   </button>

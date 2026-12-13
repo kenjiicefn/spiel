@@ -7,6 +7,7 @@ import { P, DEFAULT_EVERYONE, has } from "../lib/perms.js";
 import { guildPerms, requireGuildPerm, channelPerms, bad, forbid, notFound, audit } from "../lib/access.js";
 import { emitToGuild, refreshGuildRooms, refreshRooms, presenceOf } from "../lib/realtime.js";
 import { ensureClaudeMember } from "../lib/claudeUser.js";
+import { topPosition, canManageRole, grantsOnlyOwn, planReorder } from "../lib/hierarchy.js";
 
 const CHANNEL_TYPES = ["category", "text", "voice", "announcement", "forum", "stage", "database", "docs", "files", "claude"] as const;
 
@@ -142,6 +143,18 @@ export default async function guildRoutes(app: FastifyInstance) {
     }
     if (b.roleIds) {
       if (!has(perms, P.MANAGE_ROLES)) throw forbid();
+      const [g] = await sql`SELECT owner_id FROM guilds WHERE id = ${gid}`;
+      if (g?.owner_id !== me) {
+        // Hierarchie: nur Rollen unter der eigenen höchsten Rolle vergeben oder entziehen
+        const all = await sql`SELECT id, position FROM roles WHERE guild_id = ${gid}`;
+        const pos = new Map(all.map((r) => [r.id, r.position as number]));
+        const myRoles = await sql`SELECT r.position FROM roles r JOIN member_roles mr ON mr.role_id = r.id WHERE mr.guild_id = ${gid} AND mr.user_id = ${me}`;
+        const top = topPosition(false, myRoles as any);
+        const cur = (await sql`SELECT role_id FROM member_roles WHERE guild_id = ${gid} AND user_id = ${uid}`).map((r) => r.role_id as string);
+        const next = new Set(b.roleIds.filter((r) => r !== gid));
+        const changed = [...cur.filter((r) => !next.has(r)), ...[...next].filter((r) => !cur.includes(r))];
+        if (changed.some((r) => !pos.has(r) || !canManageRole(top, pos.get(r)!))) throw forbid("Rollen auf oder über deiner höchsten Rolle kannst du nicht vergeben");
+      }
       await sql.begin(async (tx) => {
         await tx`DELETE FROM member_roles WHERE guild_id = ${gid} AND user_id = ${uid}`;
         for (const r of b.roleIds!) if (r !== gid) await tx`INSERT INTO member_roles (guild_id, user_id, role_id) VALUES (${gid}, ${uid}, ${r})`;
@@ -226,24 +239,65 @@ export default async function guildRoutes(app: FastifyInstance) {
     name: z.string().min(1).max(100).optional(), color: z.string().max(20).optional(),
     permissions: z.number().int().min(0).optional(), position: z.number().int().optional(), hoist: z.boolean().optional(),
     color2: z.string().max(20).nullable().optional(), style: z.enum(["solid", "gradient", "holographic"]).optional(),
-    icon: z.string().max(500).nullable().optional(),
+    icon: z.string().max(500).nullable().optional(), mentionable: z.boolean().optional(),
   });
+  /** Hierarchie-Kontext: eigene Rechte und höchste Rollenposition (Besitzer: unendlich). */
+  const roleCtx = async (uid: string, gid: string) => {
+    const perms = await requireGuildPerm(uid, gid, P.MANAGE_ROLES);
+    const [g] = await sql`SELECT owner_id FROM guilds WHERE id = ${gid}`;
+    const mine = await sql`SELECT r.position FROM roles r JOIN member_roles mr ON mr.role_id = r.id WHERE mr.guild_id = ${gid} AND mr.user_id = ${uid}`;
+    return { perms, owner: g?.owner_id === uid, top: topPosition(g?.owner_id === uid, mine as any) };
+  };
+  const HIGHER = "Diese Rolle steht auf oder über deiner höchsten Rolle";
   app.post("/api/guilds/:gid/roles", async (req) => {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
-    await requireGuildPerm(uid, gid, P.MANAGE_ROLES);
+    const ctx = await roleCtx(uid, gid);
     const b = roleBody.parse(req.body);
+    if (!grantsOnlyOwn(ctx.perms, 0, b.permissions ?? 0)) throw forbid("Du kannst keine Rechte vergeben, die du selbst nicht hast");
+    if (!ctx.owner && ctx.top < 1) throw forbid(HIGHER);
     const rid = id();
-    await sql`INSERT INTO roles (id, guild_id, name, color, permissions, position, hoist) VALUES (${rid}, ${gid}, ${b.name ?? "neue Rolle"},
-      ${b.color ?? "#99aab5"}, ${b.permissions ?? 0}, ${b.position ?? 1}, ${b.hoist ?? false})`;
+    await sql.begin(async (tx) => {
+      // Neue Rolle kommt ganz nach unten (direkt über @everyone), alle anderen rücken eins hoch.
+      await tx`UPDATE roles SET position = position + 1 WHERE guild_id = ${gid} AND NOT is_everyone`;
+      await tx`INSERT INTO roles (id, guild_id, name, color, permissions, position, hoist, color2, style, icon, mentionable) VALUES (${rid}, ${gid}, ${b.name ?? "neue Rolle"},
+        ${b.color ?? "#99aab5"}, ${b.permissions ?? 0}, 1, ${b.hoist ?? false}, ${b.color2 ?? null}, ${b.style ?? "solid"}, ${b.icon ?? null}, ${b.mentionable ?? false})`;
+    });
+    await audit(gid, uid, "role.create", rid, { name: b.name });
     emitToGuild(gid, "guild:update", { guildId: gid });
     return { id: rid };
+  });
+  // Reihenfolge speichern: order = Rollen-ids von oben nach unten (ohne @everyone)
+  app.put("/api/guilds/:gid/roles/order", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    const ctx = await roleCtx(uid, gid);
+    const b = z.object({ order: z.array(z.string()).max(250) }).parse(req.body);
+    const current = await sql`SELECT id, position, is_everyone FROM roles WHERE guild_id = ${gid}`;
+    const plan = planReorder(current as any, b.order, ctx.top);
+    if (plan.error) throw forbid(plan.error);
+    await sql.begin(async (tx) => {
+      for (const [rid, pos] of Object.entries(plan.positions!)) await tx`UPDATE roles SET position = ${pos} WHERE id = ${rid} AND guild_id = ${gid}`;
+    });
+    await audit(gid, uid, "role.reorder", gid, b.order);
+    emitToGuild(gid, "guild:update", { guildId: gid });
+    emitToGuild(gid, "members:update", { guildId: gid });
+    return { ok: true };
   });
   app.patch("/api/guilds/:gid/roles/:rid", async (req) => {
     const uid = await requireUser(req);
     const { gid, rid } = req.params as any;
-    await requireGuildPerm(uid, gid, P.MANAGE_ROLES);
+    const ctx = await roleCtx(uid, gid);
     const b = roleBody.parse(req.body);
+    const [role] = await sql`SELECT position, permissions, is_everyone FROM roles WHERE id = ${rid} AND guild_id = ${gid}`;
+    if (!role) throw notFound("Rolle nicht gefunden");
+    if (!ctx.owner) {
+      if (!role.is_everyone && !canManageRole(ctx.top, role.position)) throw forbid(HIGHER);
+      if (role.is_everyone && ctx.top < 1) throw forbid(HIGHER);
+      if (b.position !== undefined && !canManageRole(ctx.top, b.position)) throw forbid("Du kannst eine Rolle nicht über deine höchste Rolle schieben");
+      if (b.permissions !== undefined && !grantsOnlyOwn(ctx.perms, Number(role.permissions), b.permissions)) throw forbid("Du kannst keine Rechte vergeben, die du selbst nicht hast");
+    }
+    if (role.is_everyone) { delete (b as any).position; delete (b as any).name; }
     const upd = Object.fromEntries(Object.entries(b).filter(([, v]) => v !== undefined));
     if (Object.keys(upd).length) await sql`UPDATE roles SET ${sql(upd)} WHERE id = ${rid} AND guild_id = ${gid}`;
     await audit(gid, uid, "role.update", rid, upd);
@@ -254,12 +308,36 @@ export default async function guildRoutes(app: FastifyInstance) {
   app.delete("/api/guilds/:gid/roles/:rid", async (req) => {
     const uid = await requireUser(req);
     const { gid, rid } = req.params as any;
-    await requireGuildPerm(uid, gid, P.MANAGE_ROLES);
+    const ctx = await roleCtx(uid, gid);
+    const [role] = await sql`SELECT position, name FROM roles WHERE id = ${rid} AND guild_id = ${gid} AND NOT is_everyone`;
+    if (!role) throw notFound("Rolle nicht gefunden");
+    if (!ctx.owner && !canManageRole(ctx.top, role.position)) throw forbid(HIGHER);
     await sql`DELETE FROM roles WHERE id = ${rid} AND guild_id = ${gid} AND NOT is_everyone`;
+    await audit(gid, uid, "role.delete", rid, { name: role.name });
     await refreshGuildRooms(gid);
     emitToGuild(gid, "guild:update", { guildId: gid });
+    emitToGuild(gid, "members:update", { guildId: gid });
     return { ok: true };
   });
+  // Einzelne Rolle einem Mitglied geben / entziehen (Rollen-Editor → Tab „Mitglieder“)
+  for (const method of ["put", "delete"] as const) {
+    app[method]("/api/guilds/:gid/roles/:rid/members/:uid", async (req) => {
+      const me = await requireUser(req);
+      const { gid, rid, uid } = req.params as any;
+      const ctx = await roleCtx(me, gid);
+      const [role] = await sql`SELECT position FROM roles WHERE id = ${rid} AND guild_id = ${gid} AND NOT is_everyone`;
+      if (!role) throw notFound("Rolle nicht gefunden");
+      if (!ctx.owner && !canManageRole(ctx.top, role.position)) throw forbid(HIGHER);
+      const [m] = await sql`SELECT 1 FROM members WHERE guild_id = ${gid} AND user_id = ${uid}`;
+      if (!m) throw notFound("Mitglied nicht gefunden");
+      if (method === "put") await sql`INSERT INTO member_roles (guild_id, user_id, role_id) VALUES (${gid}, ${uid}, ${rid}) ON CONFLICT DO NOTHING`;
+      else await sql`DELETE FROM member_roles WHERE guild_id = ${gid} AND user_id = ${uid} AND role_id = ${rid}`;
+      await audit(gid, me, method === "put" ? "member.role_add" : "member.role_remove", uid, { role: rid });
+      await refreshRooms(uid);
+      emitToGuild(gid, "members:update", { guildId: gid });
+      return { ok: true };
+    });
+  }
 
   // --- channels
   app.post("/api/guilds/:gid/channels", async (req) => {

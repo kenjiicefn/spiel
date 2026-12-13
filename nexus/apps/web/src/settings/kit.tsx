@@ -1,10 +1,10 @@
 // Bausteine für die Einstellungen (macOS-Systemeinstellungen / Linear-Stil):
 // Vollbild-Ansicht mit Glas-Seitenleiste + Suche, Seiten mit Karten-Gruppen aus Zeilen (Label links, Steuerelement rechts).
 import { useEffect, useMemo, useRef, useState, type ReactNode, type ComponentType } from "react";
-import { Search, X } from "lucide-react";
-import { motion, AnimatePresence, springSnappy, tween, DUR } from "../design/motion";
+import { Search, X, ImagePlus, RotateCcw, Check } from "lucide-react";
+import { motion, AnimatePresence, spring, springSnappy, springBouncy, tween, DUR } from "../design/motion";
 import { playUi } from "../design/sounds";
-import { IconButton, Kbd } from "../components/ui";
+import { Button, IconButton, Kbd } from "../components/ui";
 import "./settings.css";
 
 const cx = (...c: unknown[]) => c.filter(Boolean).join(" ");
@@ -59,7 +59,7 @@ export function SettingsShell({ header, sections, active, onSelect, onClose, foo
     playUi("open");
     const h = (e: KeyboardEvent) => {
       // Ein Dialog über den Einstellungen (z. B. Bestätigung) hat Vorrang
-      const others = [...document.querySelectorAll('[aria-modal="true"]')].filter((el) => !el.hasAttribute("data-settings-root"));
+      const others = [...document.querySelectorAll('[aria-modal="true"], [data-esc-layer]')].filter((el) => !el.hasAttribute("data-settings-root"));
       if (others.length) return;
       const inField = (e.target as HTMLElement)?.closest?.("input, textarea, select, [contenteditable=true]");
       if (e.key === "Escape") {
@@ -129,7 +129,7 @@ export function SettingsShell({ header, sections, active, onSelect, onClose, foo
         </div>
         <div ref={scrollRef} className="h-full overflow-y-auto">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={active} className={cx("mx-auto px-10 pt-12 pb-24", activeItem?.wide ? "max-w-[1120px]" : "max-w-[780px]")}
+            <motion.div key={active} className={cx("@container mx-auto pl-6 pr-16 lg:pl-10 lg:pr-[72px] pt-12 pb-24", activeItem?.wide ? "max-w-[1180px]" : "max-w-[780px]")}
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0, transition: tween(DUR.base) }} exit={{ opacity: 0, y: -4, transition: tween(DUR.instant) }}>
               {children}
             </motion.div>
@@ -235,5 +235,113 @@ export function ColorDot({ value, onChange, label }: { value: string; onChange: 
     <label className="relative inline-flex w-8 h-8 rounded-full cursor-pointer press" title={label} style={{ background: value, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / .15), 0 0 0 3px var(--bg-2), 0 0 0 4px var(--separator)" }}>
       <input type="color" aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="absolute inset-0 opacity-0 cursor-pointer" />
     </label>
+  );
+}
+
+/** Feld-Raster für Formulare in einer Gruppe (zwei Spalten, auf schmalen Seiten eine). */
+export const FieldGrid = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <div className={cx("grid grid-cols-1 @xl:grid-cols-2 gap-x-4 px-4 pt-4 pb-1", className)}>{children}</div>
+);
+
+/** Farbfelder (Palette) + eigene Farbe. `value` null = „keine“. */
+export function Swatches({ value, onChange, colors, label, allowNone, noneLabel = "Keine" }: {
+  value: string | null; onChange: (v: string | null) => void; colors: string[]; label: string; allowNone?: boolean; noneLabel?: string;
+}) {
+  const custom = value && !colors.some((c) => c.toLowerCase() === value.toLowerCase());
+  return (
+    <div className="flex items-center gap-2 flex-wrap" role="group" aria-label={label}>
+      {allowNone && (
+        <button type="button" onClick={() => onChange(null)} aria-pressed={!value} title={noneLabel}
+          className="press h-7 px-2.5 rounded-full text-[12px] font-medium border border-[var(--separator)] bg-bg-3 text-fg-strong"
+          style={!value ? { boxShadow: "0 0 0 2px var(--bg-2), 0 0 0 4px var(--brand)" } : undefined}>{noneLabel}</button>
+      )}
+      {colors.map((c) => {
+        const sel = value?.toLowerCase() === c.toLowerCase();
+        return (
+          <button key={c} type="button" onClick={() => onChange(c)} aria-pressed={sel} aria-label={`${label}: ${c}`} title={c}
+            className="press relative w-7 h-7 rounded-full flex items-center justify-center"
+            style={{ background: `linear-gradient(180deg, color-mix(in oklab, ${c} 82%, white), ${c})`, boxShadow: sel ? `0 0 0 2px var(--bg-2), 0 0 0 4px ${c}` : "inset 0 0 0 .5px rgb(0 0 0 / .2)" }}>
+            <AnimatePresence>{sel && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={springBouncy} className="text-white drop-shadow"><Check size={13} strokeWidth={3} /></motion.span>}</AnimatePresence>
+          </button>
+        );
+      })}
+      <span className="w-px h-5 bg-[var(--separator)] mx-0.5" />
+      <label className="press relative w-7 h-7 rounded-full cursor-pointer" title="Eigene Farbe"
+        style={{ background: custom ? value! : "conic-gradient(#ff5f6d,#ffc371,#47e891,#2ec5ff,#8f6bff,#ff5f6d)", boxShadow: custom ? `0 0 0 2px var(--bg-2), 0 0 0 4px ${value}` : "inset 0 0 0 .5px rgb(0 0 0 / .2)" }}>
+        <input type="color" aria-label={`${label}: eigene Farbe`} value={value ?? "#6865f5"} onChange={(e) => onChange(e.target.value)} className="absolute inset-0 opacity-0 cursor-pointer" />
+      </label>
+    </div>
+  );
+}
+
+/** Bildfläche mit Drag & Drop: zeigt das aktuelle Bild, Klick oder Ablegen wählt ein neues. */
+export function DropZone({ label, hint, accept = "image/*", onFile, preview, shape = "rect", onRemove, className = "", style, children }: {
+  label: string; hint?: ReactNode; accept?: string; onFile: (f: File) => void; preview?: string | null; shape?: "rect" | "circle";
+  onRemove?: () => void; className?: string; style?: React.CSSProperties; /** Platzhalter-Inhalt ohne Bild (z. B. Standard-Avatar) */ children?: ReactNode;
+}) {
+  const filled = !!preview || !!children || !!style?.background;
+  const [over, setOver] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const take = (f?: File | null) => { if (f && f.type.startsWith(accept.replace("/*", "/")) ) onFile(f); };
+  return (
+    <div className={cx("relative group", className)}>
+      <button type="button" aria-label={label} onClick={() => inputRef.current?.click()}
+        onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
+        onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files?.[0]); }}
+        className={cx("press relative w-full h-full overflow-hidden flex flex-col items-center justify-center text-center transition-[box-shadow,background] duration-200",
+          shape === "circle" ? "rounded-full" : "rounded-[14px]")}
+        style={{
+          background: preview ? `center/cover no-repeat url("${preview}")` : "color-mix(in oklab, var(--bg-3) 70%, transparent)",
+          boxShadow: over ? "inset 0 0 0 2px var(--brand), 0 0 0 4px color-mix(in oklab, var(--brand) 25%, transparent)" : filled ? "inset 0 0 0 1px rgb(0 0 0 / .12)" : "inset 0 0 0 1.5px color-mix(in oklab, var(--fg-muted) 35%, transparent)",
+          ...style,
+        }}>
+        {!preview && children && <span className="absolute inset-0 pointer-events-none">{children}</span>}
+        <span className={cx("absolute inset-0 flex flex-col items-center justify-center gap-1 px-3 transition-opacity", filled ? "text-white" : "text-fg-muted",
+          (preview || children) && "bg-black/45 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100", over && "!opacity-100")}
+          style={filled && !preview && !children ? { textShadow: "0 1px 2px rgb(0 0 0 / .3)" } : undefined}>
+          <ImagePlus size={shape === "circle" ? 18 : 20} />
+          <span className="text-[12px] font-medium leading-tight">{over ? "Loslassen zum Hochladen" : preview ? "Ändern" : label}</span>
+          {!preview && hint && <span className="text-[11px] opacity-80 leading-tight">{hint}</span>}
+        </span>
+      </button>
+      {preview && onRemove && (
+        <IconButton label={`${label}: entfernen`} size="sm" onClick={onRemove}
+          className={cx("!absolute glass-strong !rounded-full opacity-0 group-hover:opacity-100 focus-visible:opacity-100", shape === "circle" ? "-top-1 -right-1" : "top-2 right-2")}><X size={13} /></IconButton>
+      )}
+      <input ref={inputRef} type="file" accept={accept} hidden onChange={(e) => { take(e.target.files?.[0]); e.target.value = ""; }} />
+    </div>
+  );
+}
+
+/** Schwebende Leiste „Ungespeicherte Änderungen“ unten auf der Seite (Strg+S speichert). */
+export function SaveBar({ dirty, busy, onSave, onReset, saveLabel = "Änderungen speichern" }: { dirty: boolean; busy?: boolean; onSave: () => void; onReset: () => void; saveLabel?: string }) {
+  const show = dirty || !!busy;
+  const saveRef = useRef(onSave); saveRef.current = onSave;
+  useEffect(() => {
+    if (!dirty) return;
+    const h = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveRef.current(); } };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [dirty]);
+  return (
+    <div className="sticky bottom-5 z-30 flex justify-center pointer-events-none mt-4">
+      <AnimatePresence>
+        {show && (
+          <motion.div role="region" aria-label="Ungespeicherte Änderungen" className="pointer-events-auto glass-strong rounded-2xl pl-4 pr-1.5 py-1.5 flex items-center gap-3 w-full max-w-[640px]"
+            initial={{ opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.98, transition: tween(DUR.fast) }} transition={spring}>
+            <span className="relative flex w-2 h-2 shrink-0">
+              {!busy && <span className="absolute inset-0 rounded-full bg-warn animate-ping opacity-60" />}
+              <span className={cx("relative w-2 h-2 rounded-full", busy ? "bg-brand" : "bg-warn")} />
+            </span>
+            <div className="flex-1 min-w-0">
+              <div className="text-[13.5px] font-medium text-fg-strong truncate">{busy ? "Speichert …" : dirty ? "Ungespeicherte Änderungen" : "Alles gesichert"}</div>
+              <div className="text-[11.5px] text-fg-muted truncate hidden @lg:block">Speichern mit <Kbd>Strg</Kbd> <Kbd>S</Kbd></div>
+            </div>
+            <Button kind="ghost" size="md" icon={<RotateCcw size={14} />} onClick={onReset} disabled={busy} aria-label="Zurücksetzen" title="Zurücksetzen"><span className="hidden @2xl:inline">Zurücksetzen</span></Button>
+            <Button size="md" onClick={onSave} loading={busy}>{saveLabel}</Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

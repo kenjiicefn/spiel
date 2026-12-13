@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Copy, Trash2, Hash, Plus, Webhook } from "lucide-react";
 import { useStore, P } from "../store";
 import { api } from "../api";
-import { Modal, Button, IconButton, Input, Textarea, Select, Switch, Tabs, toast, confirmDialog } from "./ui";
+import { Modal, Button, IconButton, Input, Textarea, Switch, Tabs, Segmented, toast, confirmDialog } from "./ui";
+import { Group, Row } from "../settings/kit";
+import { roleColorProps } from "../premium";
 
 const OV: [string, number][] = [["Ansehen", P.VIEW_CHANNEL], ["Schreiben", P.SEND_MESSAGES], ["Dateien", P.ATTACH_FILES], ["Verbinden", P.CONNECT], ["Sprechen", P.SPEAK], ["Claude nutzen", P.USE_CLAUDE], ["Daten bearbeiten", P.MANAGE_DATA]];
 
@@ -40,27 +42,31 @@ export default function ChannelSettings({ channel, guild }: { channel: any; guil
         <div>
           <Input label="Name" value={f.name} onChange={(e: any) => setF({ ...f, name: e.target.value })} icon={<Hash size={14} />} />
           <Textarea label="Thema" value={f.topic} onChange={(e: any) => setF({ ...f, topic: e.target.value })} placeholder="Worum geht es in diesem Kanal?" />
-          <div className="surface [&>*+*]:border-t [&>*+*]:border-[var(--separator)]">
-            <div className="flex items-center justify-between gap-4 px-4 py-3">
-              <div><div className="text-[13.5px] font-medium text-fg-strong">Slowmode</div><div className="text-[12.5px] text-fg-muted">Wartezeit zwischen zwei Nachrichten pro Person.</div></div>
-              <div className="w-32"><Select value={f.slowmode} onChange={(e: any) => setF({ ...f, slowmode: Number(e.target.value) })} className="!mb-0" aria-label="Slowmode"><option value={0}>Aus</option><option value={5}>5 s</option><option value={30}>30 s</option><option value={60}>1 Min</option><option value={300}>5 Min</option><option value={3600}>1 Std</option></Select></div>
-            </div>
-            <div className="flex items-center justify-between gap-4 px-4 py-3">
-              <div><div className="text-[13.5px] font-medium text-fg-strong">Archiviert</div><div className="text-[12.5px] text-fg-muted">Schreibgeschützt, bleibt aber lesbar.</div></div>
+          <Group title="Verhalten" className="!mb-1">
+            <Row label="Slowmode" description="Wartezeit zwischen zwei Nachrichten pro Person." stacked>
+              <Segmented size="sm" value={String(f.slowmode)} onChange={(v) => setF({ ...f, slowmode: Number(v) })}
+                options={[["0", "Aus"], ["5", "5 s"], ["30", "30 s"], ["60", "1 Min"], ["300", "5 Min"], ["3600", "1 Std"]].map(([value, label]) => ({ value, label }))} />
+            </Row>
+            <Row label="Archiviert" description="Schreibgeschützt, bleibt aber lesbar.">
               <Switch checked={f.archived} onChange={(v) => setF({ ...f, archived: v })} label="Archiviert (schreibgeschützt)" />
-            </div>
-          </div>
+            </Row>
+          </Group>
         </div>
       )}
       {tab === "perms" && (
         <div>
-          <p className="text-[12.5px] text-fg-muted mb-3">Klicke ein Feld an: <b className="text-ok">✓</b> erlauben · <b className="text-danger">✕</b> verweigern · <b>/</b> von der Rolle übernehmen.</p>
+          <div className="flex items-center gap-3 flex-wrap text-[12.5px] text-fg-muted mb-3">
+            <span>Klicke ein Feld an, um zu wechseln:</span>
+            <span className="inline-flex items-center gap-1.5"><span className="w-5 h-5 rounded-md bg-ok text-white text-[11px] font-bold flex items-center justify-center">✓</span>erlauben</span>
+            <span className="inline-flex items-center gap-1.5"><span className="w-5 h-5 rounded-md bg-danger text-white text-[11px] font-bold flex items-center justify-center">✕</span>verweigern</span>
+            <span className="inline-flex items-center gap-1.5"><span className="w-5 h-5 rounded-md bg-bg-3 text-fg-subtle text-[11px] font-bold flex items-center justify-center">/</span>von der Rolle</span>
+          </div>
           <div className="surface overflow-x-auto">
             <table className="text-[13px] w-full">
               <thead><tr className="border-b border-[var(--separator)]"><th className="text-left font-medium text-fg-muted text-[12px] px-3 py-2">Rolle</th>{OV.map(([l]) => <th key={l} className="text-[11.5px] font-medium text-fg-muted px-1 py-2 whitespace-nowrap">{l}</th>)}</tr></thead>
-              <tbody>{guild.roles.map((r: any) => (
+              <tbody>{[...guild.roles].sort((a: any, b: any) => b.position - a.position).map((r: any) => (
                 <tr key={r.id} className="border-b last:border-0 border-[var(--separator)]">
-                  <td className="px-3 py-1.5"><span className="inline-flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full" style={{ background: r.color }} />{r.is_everyone ? "@everyone" : r.name}</span></td>
+                  <td className="px-3 py-1.5"><span className="inline-flex items-center gap-2 font-medium"><span className="w-2.5 h-2.5 rounded-full" style={{ background: r.is_everyone || r.color === "#99aab5" ? "var(--fg-subtle)" : r.color }} /><span className={r.is_everyone ? "text-fg" : roleColorProps(r).className} style={r.is_everyone ? undefined : roleColorProps(r).style}>{r.is_everyone ? "@everyone" : r.name}</span></span></td>
                   {OV.map(([l, bit]) => { const s = state(r.id, bit); return (
                     <td key={l} className="text-center py-1.5">
                       <button aria-label={`${r.name}: ${l}`} onClick={() => setBit(r.id, bit, s === 0 ? 1 : s === 1 ? -1 : 0)}
