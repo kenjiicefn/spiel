@@ -3,7 +3,7 @@ import { Room, RoomEvent, Track, VideoPresets, type RemoteTrack, type Participan
 import { create } from "zustand";
 import { api, getSocket } from "./api";
 import { playUi } from "./design/sounds";
-import { playIncomingSound } from "./sound/soundboard";
+import { playIncomingSound } from "./sound/soundboardState";
 
 interface VoiceStore {
   room: Room | null; channelId: string | null; channelName: string; guildId: string | null;

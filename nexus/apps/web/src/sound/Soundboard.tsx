@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, Star, Headphones, Volume1, Volume2, VolumeX, X } from "lucide-react";
 import { motion, AnimatePresence, springSnappy, spring } from "../design/motion";
 import { playSound } from "../voice";
-import { SB_CATEGORIES, SB_COOLDOWN_MS, describeSoundUrl, previewSound, setSbVolume, soundsFor, takeCooldown, toggleFavorite, useCooldownUntil, useSbPrefs, warmup, type SbCategory, type SbSound } from "./soundboard";
+import { SB_CATEGORIES, SB_COOLDOWN_MS, describeSoundUrl, previewSound, setSbVolume, soundsFor, takeCooldown, toggleFavorite, useCooldownUntil, useSbPrefs, warmup, type SbCategory, type SbSound } from "./soundboardState";
 
 type Filter = "all" | "fav" | SbCategory;
 
