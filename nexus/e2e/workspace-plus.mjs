@@ -132,7 +132,7 @@ await step("Dateien", async () => {
   await page.locator("input[type=file][multiple]").first().setInputFiles({ name: "notiz.txt", mimeType: "text/plain", buffer: Buffer.from("Das Mondfinsternis-Protokoll") });
   await page.getByText("notiz.txt").first().waitFor();
   ok("Datei hochgeladen");
-  const fid = (await J(`/guilds/${g.id}/files?folder=/`)).data.files[0].id;
+  let fid; for (let i = 0; i < 40 && !fid; i++) { fid = (await J(`/guilds/${g.id}/files?folder=/`)).data.files?.[0]?.id; if (!fid) await page.waitForTimeout(250); }
   const sh = await J(`/files/${fid}/shares`, "POST", { password: "geheim1", maxDownloads: 2 });
   check(sh.status < 300 && sh.data.path, "Freigabelink erstellt");
   const pub = await fetch(BASE + sh.data.path); const html = await pub.text();

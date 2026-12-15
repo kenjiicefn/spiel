@@ -106,7 +106,7 @@ await b.screenshot({ path: `${SHOTS}/soundboard-hinweis.png` });
 await a.getByRole("button", { name: "Tada für alle abspielen" }).click();
 await a.waitForTimeout(800);
 check(!(await b.evaluate(() => window.__sb.some((d) => d.url === "/soundboard/tada.mp3"))), "Abklingzeit verhindert Spam");
-check(await a.getByText(/Gleich wieder bereit/).isVisible().catch(() => false), "Abklingzeit wird angezeigt");
+check(await a.getByText(/Gleich wieder bereit/).first().isVisible().catch(() => false), "Abklingzeit wird angezeigt");
 // Server-Validierung: fremde URL wird nicht verteilt
 await a.waitForTimeout(2200);
 await a.evaluate(async () => {
@@ -117,22 +117,22 @@ await a.evaluate(async () => {
 await a.waitForTimeout(1500);
 check(!(await b.evaluate(() => window.__sb.some((d) => d.url.includes("example.com")))), "Server verwirft fremde Sound-URLs");
 // Favoriten + Suche + Vorhören
-await a.locator('[data-sound="nx:kasse"]').hover();
+await a.locator('[data-sound="nx:kasse"]:visible').first().hover();
 await a.getByRole("button", { name: "Cha-Ching zu Favoriten" }).click();
 const favs = await a.evaluate(() => JSON.parse(localStorage.getItem("nexus.sb.favs") ?? "[]"));
 check(favs.includes("nx:kasse"), "Favorit gespeichert (localStorage)");
 await a.getByRole("tab", { name: /Favoriten/ }).click();
-check((await a.locator("[data-sound]").count()) === 1, "Favoriten-Filter zeigt nur Favoriten");
+check((await a.locator("[data-sound]:visible").count()) === 1, "Favoriten-Filter zeigt nur Favoriten");
 await a.getByRole("tab", { name: "Alle" }).click();
-await a.getByPlaceholder("Sound suchen …").fill("geld");
-const found = await a.locator("[data-sound]").allInnerTexts();
+await a.locator(`input[placeholder="Sound suchen …"]:visible`).first().fill("geld");
+const found = await a.locator("[data-sound]:visible").allInnerTexts();
 check(found.some((t) => t.includes("Cha-Ching")), "Suche findet über Stichwörter („geld“ → Cha-Ching)", JSON.stringify(found));
-await a.getByPlaceholder("Sound suchen …").fill("");
+await a.locator(`input[placeholder="Sound suchen …"]:visible`).first().fill("");
 const before = await b.evaluate(() => window.__sb.length);
 await a.locator('[data-sound="nx:gong"] button').first().click({ button: "right" });
 await a.waitForTimeout(700);
 check((await b.evaluate(() => window.__sb.length)) === before, "Rechtsklick = Vorhören nur für dich (nichts gesendet)");
-await a.locator('[data-sound="nx:airhorn"]').hover();
+await a.locator(`[data-sound="nx:airhorn"]:visible`).first().hover();
 await a.screenshot({ path: `${SHOTS}/soundboard-dark.png` });
 await setTheme(a, "light");
 await a.waitForTimeout(200);
