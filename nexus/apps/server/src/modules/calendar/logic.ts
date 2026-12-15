@@ -597,6 +597,7 @@ export function computeBookableSlots(busy: Busy[], rule: BookingRule, from: Date
   const latest = Math.min(to.getTime(), now.getTime() + (rule.maxDaysAhead ?? 30) * DAY);
   if (!(dur > 0) || latest <= earliest) return [];
   const b = busy.map((x) => [ms(x.start), ms(x.end)] as const).filter(([s, e]) => e > s).sort((x, y) => x[0] - y[0]);
+  const own = (rule.existing ?? []).map(ms);
   const out: Date[] = [];
   const w0 = wallClock(earliest, tz);
   for (let i = 0; i < 400; i++) {
@@ -617,6 +618,8 @@ export function computeBookableSlots(busy: Busy[], rule: BookingRule, from: Date
         if (c < earliest) continue;
         if (c >= latest) break;
         if (b.some(([s, e]) => s < c + dur + after && e > c - before)) continue;
+        // bereits gebuchte Termine dieser Art tragen ihre eigenen Puffer (vor/nach) mit
+        if (own.some((x) => x - before < c + dur && x + dur + after > c)) continue;
         if (rule.maxPerDay && perDay >= rule.maxPerDay) continue;
         out.push(new Date(c));
       }

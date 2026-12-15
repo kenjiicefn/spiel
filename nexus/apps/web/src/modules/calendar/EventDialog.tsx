@@ -1,10 +1,10 @@
 // Termin anlegen/bearbeiten: Titel, Ganztägig, Start/Ende, Wiederholung, Ort, Videocall in Nexus, Teilnehmer, Erinnerung, Farbe, Beschreibung, Verknüpfung.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CalendarPlus, Check, Clock, Link2, MapPin, Repeat, Trash2, Users, Video, Bell, AlignLeft, Palette, PhoneCall, Mail } from "lucide-react";
+import { CalendarPlus, Check, Clock, Link2, MapPin, Repeat, Trash2, Users, Video, Bell, AlignLeft, Palette, PhoneCall, Mail, DoorOpen, X, HelpCircle } from "lucide-react";
 import { Modal, Button, Input, Switch, Avatar, toast, confirmDialog } from "../../components/ui";
 import { api } from "../../api";
 import { useStore } from "../../store";
-import { type CalEvent, PALETTE, addDays, allDayDate, calApi, cx, hm, ymd } from "./lib";
+import { type CalEvent, type Resource, type Rsvp, PALETTE, addDays, allDayDate, calApi, cx, hm, ymd } from "./lib";
 
 export type DialogInit = { event?: CalEvent; start?: Date; end?: Date; allDay?: boolean };
 
@@ -12,7 +12,11 @@ const REMINDERS: { v: string; l: string }[] = [
   { v: "", l: "Keine" }, { v: "0", l: "Zum Beginn" }, { v: "5", l: "5 Minuten vorher" }, { v: "10", l: "10 Minuten vorher" }, { v: "15", l: "15 Minuten vorher" },
   { v: "30", l: "30 Minuten vorher" }, { v: "60", l: "1 Stunde vorher" }, { v: "120", l: "2 Stunden vorher" }, { v: "1440", l: "1 Tag vorher" },
 ];
-const REC = [{ v: "none", l: "Nie" }, { v: "daily", l: "Täglich" }, { v: "weekly", l: "Wöchentlich" }, { v: "monthly", l: "Monatlich" }];
+const REC = [{ v: "none", l: "Nie" }, { v: "daily", l: "Täglich" }, { v: "weekly", l: "Wöchentlich" }, { v: "monthly", l: "Monatlich" }, { v: "yearly", l: "Jährlich" }];
+const UNIT: Record<string, string> = { daily: "Tag(e)", weekly: "Woche(n)", monthly: "Monat(e)", yearly: "Jahr(e)" };
+const WD = [{ d: 1, l: "Mo" }, { d: 2, l: "Di" }, { d: 3, l: "Mi" }, { d: 4, l: "Do" }, { d: 5, l: "Fr" }, { d: 6, l: "Sa" }, { d: 0, l: "So" }];
+const WD_LONG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+const nthOf = (d: Date) => { const n = Math.ceil(d.getDate() / 7); const last = d.getDate() + 7 > new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return { n: Math.min(n, 4), last }; };
 const LINKS = [{ v: "", l: "Keine" }, { v: "task", l: "Aufgabe" }, { v: "deal", l: "Deal" }, { v: "contact", l: "Kontakt" }];
 
 function Row({ icon, children, className = "" }: { icon: React.ReactNode; children: React.ReactNode; className?: string }) {
@@ -40,6 +44,15 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
   const [ed, setEd] = useState(ymd(e0)); const [et, setEt] = useState(init.allDay && !ev ? "10:00" : hm(e0));
   const [rec, setRec] = useState<string>(ev?.recurrence ?? "none");
   const [until, setUntil] = useState(ev?.recurrence_until ? ymd(new Date(ev.recurrence_until)) : "");
+  const [interval, setInterval_] = useState(ev?.recurrence_interval ?? 1);
+  const [byday, setByday] = useState<number[]>(ev?.recurrence !== "monthly" ? ev?.recurrence_byday ?? [] : []);
+  const [monthMode, setMonthMode] = useState<"day" | "nth" | "last">(ev?.recurrence === "monthly" && ev.recurrence_nth ? (ev.recurrence_nth === -1 ? "last" : "nth") : "day");
+  const [endMode, setEndMode] = useState<"never" | "until" | "count">(ev?.recurrence_count ? "count" : ev?.recurrence_until ? "until" : "never");
+  const [count, setCount] = useState(ev?.recurrence_count ?? 10);
+  const [resources, setResources] = useState<string[]>(ev?.resource_ids ?? []);
+  const [resList, setResList] = useState<Resource[]>([]);
+  const [myRsvp, setMyRsvp] = useState<Record<string, Rsvp>>(ev?.rsvp ?? {});
+  const [askScope, setAskScope] = useState(false);
   const [location, setLocation] = useState(ev?.location ?? "");
   const [video, setVideo] = useState<string>(ev?.video_channel_id ?? "");
   const [attendees, setAttendees] = useState<string[]>(ev?.attendees ?? (me ? [me.id] : []));
@@ -56,6 +69,7 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
   const titleRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { setTimeout(() => titleRef.current?.focus(), 60); }, []);
+  useEffect(() => { api<Resource[]>(`/guilds/${guild.id}/calendar/resources`).then((r) => setResList(r.filter((x) => x.active || resources.includes(x.id)))).catch(() => {}); }, [guild.id]);
   // Ende mitschieben, wenn der Beginn geändert wird (Dauer bleibt)
   const prevStart = useRef({ sd, st });
   useEffect(() => {
@@ -89,13 +103,23 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
     return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`;
   }, [allDay, sd, st, ed, et, invalid]);
 
-  const save = async () => {
+  const startSave = () => {
+    if (invalid) { setErr(invalid); return; }
+    if (ev?.recurring) { setAskScope(true); return; }
+    save("all");
+  };
+  const save = async (scope: "this" | "following" | "all" = "all") => {
+    setAskScope(false);
     if (invalid) { setErr(invalid); return; }
     const ext = external.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean);
     const bad = ext.find((x) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
     if (bad) { setErr(`Ungültige E-Mail: ${bad}`); return; }
     const body: any = {
-      title: title.trim(), all_day: allDay, recurrence: rec, recurrence_until: rec !== "none" && until ? until : null,
+      title: title.trim(), all_day: allDay, recurrence: rec, recurrence_until: rec !== "none" && endMode === "until" && until ? until : null,
+      recurrence_interval: rec === "none" ? 1 : Math.max(1, Math.min(99, Math.round(interval) || 1)), resource_ids: resources,
+      recurrence_byday: rec === "weekly" ? byday : rec === "monthly" && monthMode !== "day" ? [startDate.getDay()] : [],
+      recurrence_nth: rec === "monthly" ? (monthMode === "last" ? -1 : monthMode === "nth" ? nthOf(startDate).n : null) : null,
+      recurrence_count: rec !== "none" && endMode === "count" ? Math.max(1, Math.min(1000, Math.round(count) || 1)) : null,
       location, video_channel_id: video || null, attendees, external_attendees: ext,
       reminder_minutes: reminder === "" ? null : Number(reminder), color, description: desc,
       link_type: linkType || null, link_id: linkType ? linkId || null : null,
@@ -107,7 +131,8 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
       let out: CalEvent;
       if (ev) {
         const timeChanged = ymd(s0) !== sd || ymd(e0) !== ed || allDay !== ev.all_day || (!allDay && (hm(s0) !== st || hm(e0) !== et));
-        if (timeChanged) { body.start = startStr; body.end = endStr; if (ev.recurring) body.occurrence_start = ev.all_day ? ev.start : ev.start; }
+        if (timeChanged) { body.start = startStr; body.end = endStr; }
+        if (ev.recurring) { body.occurrence_start = ev.start; body.scope = scope; }
         out = await calApi.update(guild.id, ev.event_id, body);
         toast("Termin aktualisiert");
       } else {
@@ -120,7 +145,14 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
     finally { setBusy(false); }
   };
 
-  const remove = async (scope: "series" | "occurrence") => {
+  const rsvpTo = async (status: Rsvp) => {
+    if (!ev || !me) return;
+    const prev = myRsvp;
+    setMyRsvp({ ...myRsvp, [me.id]: status });
+    try { await calApi.rsvp(guild.id, ev.event_id, status); toast(status === "accepted" ? "Zugesagt" : status === "declined" ? "Abgesagt" : "Mit „Vielleicht“ beantwortet"); onSaved?.(ev); }
+    catch (e: any) { setMyRsvp(prev); toast(e.message, { kind: "error" }); }
+  };
+  const remove = async (scope: "series" | "occurrence" | "following") => {
     if (!ev) return;
     if (!ev.recurring) { if (!(await confirmDialog({ title: "Termin löschen?", text: `„${ev.title}“ wird für alle Teilnehmer entfernt.`, confirm: "Löschen", danger: true }))) return; }
     setBusy(true);
@@ -139,19 +171,28 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
       <span className="mr-auto self-center text-[13px] text-fg-muted">Wiederkehrenden Termin löschen:</span>
       <Button kind="secondary" onClick={() => setAskDelete(false)}>Abbrechen</Button>
       <Button kind="secondary" onClick={() => remove("occurrence")} loading={busy}>Nur diesen</Button>
+      <Button kind="secondary" onClick={() => remove("following")} loading={busy}>Diesen und folgende</Button>
       <Button kind="danger" onClick={() => remove("series")} loading={busy}>Ganze Serie</Button>
+    </>
+  ) : askScope && ev?.recurring ? (
+    <>
+      <span className="mr-auto self-center text-[13px] text-fg-muted">Änderung anwenden auf:</span>
+      <Button kind="secondary" onClick={() => setAskScope(false)}>Zurück</Button>
+      <Button kind="secondary" onClick={() => save("this")} loading={busy}>Nur diesen Termin</Button>
+      <Button kind="secondary" onClick={() => save("following")} loading={busy}>Diesen und folgende</Button>
+      <Button onClick={() => save("all")} loading={busy}>Alle Termine</Button>
     </>
   ) : (
     <>
       {ev && <Button kind="ghost" className="mr-auto text-danger" icon={<Trash2 size={15} />} onClick={() => (ev.recurring ? setAskDelete(true) : remove("series"))}>Löschen</Button>}
       <Button kind="secondary" onClick={onClose}>Abbrechen</Button>
-      <Button onClick={save} loading={busy} icon={<Check size={15} />}>{ev ? "Speichern" : "Termin anlegen"}</Button>
+      <Button onClick={startSave} loading={busy} icon={<Check size={15} />}>{ev ? "Speichern" : "Termin anlegen"}</Button>
     </>
   );
 
   return (
     <Modal title={ev ? "Termin bearbeiten" : "Neuer Termin"} icon={<CalendarPlus size={18} />} size="lg" onClose={onClose} footer={footer}>
-      <form onSubmit={(e) => { e.preventDefault(); save(); }} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) save(); }}>
+      <form onSubmit={(e) => { e.preventDefault(); startSave(); }} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) startSave(); }}>
         <input ref={titleRef} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Titel des Termins" aria-label="Titel"
           className="w-full bg-transparent outline-none text-[22px] font-semibold text-fg-strong placeholder:text-fg-subtle tracking-tight py-1 mb-1" style={{ fontFamily: "var(--font-display)" }} maxLength={300} />
         {ev?.video_channel_id && (
@@ -173,13 +214,41 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
               {durLabel && <div className="text-[12px] text-fg-muted mt-1.5">Dauer {durLabel}</div>}
             </Row>
             <Row icon={<Repeat size={16} />}>
-              <div className={cx("grid gap-2", rec !== "none" ? "grid-cols-2" : "grid-cols-1")}>
-                <select className={selCls} style={selBg} value={rec} onChange={(e) => setRec(e.target.value)} aria-label="Wiederholung">
-                  {REC.map((r) => <option key={r.v} value={r.v}>{r.v === "none" ? "Keine Wiederholung" : r.l}</option>)}
-                </select>
-                {rec !== "none" && <input type="date" className="field h-9" value={until} onChange={(e) => setUntil(e.target.value)} aria-label="Wiederholen bis" title="Wiederholen bis (leer = endlos)" />}
-              </div>
-              {rec !== "none" && <div className="text-[12px] text-fg-muted mt-1">{until ? `bis einschließlich ${new Date(until + "T00:00").toLocaleDateString("de-DE")}` : "endlos – rechts ein Enddatum wählen"}</div>}
+              <select className={selCls} style={selBg} value={rec} onChange={(e) => setRec(e.target.value)} aria-label="Wiederholung">
+                {REC.map((r) => <option key={r.v} value={r.v}>{r.v === "none" ? "Keine Wiederholung" : r.l}</option>)}
+              </select>
+              {rec !== "none" && (
+                <div className="mt-2 flex flex-col gap-2">
+                  <div className="flex items-center gap-2 text-[13px] text-fg-muted">
+                    <span>Alle</span>
+                    <input type="number" min={1} max={99} className="field h-9 w-[70px] tabular-nums" value={interval} onChange={(e) => setInterval_(Number(e.target.value))} aria-label="Intervall" />
+                    <span>{UNIT[rec]}</span>
+                  </div>
+                  {rec === "weekly" && (
+                    <div className="flex gap-1" role="group" aria-label="Wochentage">
+                      {WD.map((w) => {
+                        const on = byday.includes(w.d);
+                        return <button type="button" key={w.d} aria-pressed={on} onClick={() => setByday((b) => (on ? b.filter((x) => x !== w.d) : [...b, w.d]))}
+                          className={cx("press h-8 w-9 rounded-full text-[12px] font-medium border transition-colors", on ? "bg-[var(--cal-accent)] border-transparent text-white" : "border-[var(--separator)] text-fg-muted hover:bg-bg-hover")}>{w.l}</button>;
+                      })}
+                    </div>
+                  )}
+                  {rec === "monthly" && (
+                    <select className={selCls} style={selBg} value={monthMode} onChange={(e) => setMonthMode(e.target.value as any)} aria-label="Monatliche Wiederholung">
+                      <option value="day">am {startDate.getDate() || "…"}. des Monats</option>
+                      <option value="nth">am {nthOf(startDate).n}. {WD_LONG[startDate.getDay()] ?? "Wochentag"} des Monats</option>
+                      <option value="last">am letzten {WD_LONG[startDate.getDay()] ?? "Wochentag"} des Monats</option>
+                    </select>
+                  )}
+                  <div className="grid grid-cols-2 gap-2">
+                    <select className={selCls} style={selBg} value={endMode} onChange={(e) => setEndMode(e.target.value as any)} aria-label="Serienende">
+                      <option value="never">Endet nie</option><option value="until">Endet am …</option><option value="count">Endet nach …</option>
+                    </select>
+                    {endMode === "until" && <input type="date" className="field h-9" value={until} onChange={(e) => setUntil(e.target.value)} aria-label="Wiederholen bis" title="Wiederholen bis (einschließlich)" />}
+                    {endMode === "count" && <div className="flex items-center gap-2 text-[13px] text-fg-muted"><input type="number" min={1} max={1000} className="field h-9 w-[80px] tabular-nums" value={count} onChange={(e) => setCount(Number(e.target.value))} aria-label="Anzahl Termine" />Terminen</div>}
+                  </div>
+                </div>
+              )}
             </Row>
             <Row icon={<Bell size={16} />}>
               <select className={selCls} style={selBg} value={reminder} onChange={(e) => setReminder(e.target.value)} aria-label="Erinnerung">
@@ -195,8 +264,32 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
                 {voice.map((c: any) => <option key={c.id} value={c.id}>Videocall in Nexus: {c.name}</option>)}
               </select>
             </Row>
+            <Row icon={<DoorOpen size={16} />}>
+              {resList.length ? (
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Räume und Geräte">
+                  {resList.map((r) => {
+                    const on = resources.includes(r.id);
+                    return <button type="button" key={r.id} aria-pressed={on} onClick={() => setResources((x) => (on ? x.filter((i) => i !== r.id) : [...x, r.id]))}
+                      className={cx("press h-8 px-3 rounded-full text-[12.5px] border transition-colors", on ? "bg-[color-mix(in_oklab,var(--cal-accent)_16%,transparent)] border-[color-mix(in_oklab,var(--cal-accent)_45%,transparent)] text-fg-strong" : "border-[var(--separator)] text-fg-muted hover:bg-bg-hover")}>
+                      {r.name}{on && <Check size={12} className="inline ml-1.5 text-[var(--cal-accent)]" />}</button>;
+                  })}
+                </div>
+              ) : <div className="text-[12.5px] text-fg-muted h-9 flex items-center">Keine Räume/Geräte angelegt – lege sie unter „Verfügbarkeit“ an.</div>}
+            </Row>
           </div>
           <div>
+            {ev && me && (ev.created_by === me.id || ev.attendees.includes(me.id)) && (
+              <Row icon={<Users size={16} />}>
+                <div className="text-[12.5px] font-medium text-fg-muted h-9 flex items-center">Deine Antwort</div>
+                <div className="flex gap-1.5" role="group" aria-label="Zu- oder Absage">
+                  {([["accepted", "Zusagen", <Check size={13} />], ["tentative", "Vielleicht", <HelpCircle size={13} />], ["declined", "Absagen", <X size={13} />]] as [Rsvp, string, React.ReactNode][]).map(([k, l, ic]) => {
+                    const cur = myRsvp[me.id] ?? (ev.created_by === me.id ? "accepted" : undefined);
+                    return <button type="button" key={k} aria-pressed={cur === k} onClick={() => rsvpTo(k)}
+                      className={cx("press flex items-center gap-1.5 h-8 px-3 rounded-full text-[12.5px] border transition-colors", cur === k ? (k === "accepted" ? "bg-ok/15 border-ok/50 text-fg-strong" : k === "declined" ? "bg-danger/15 border-danger/50 text-fg-strong" : "bg-warn/15 border-warn/50 text-fg-strong") : "border-[var(--separator)] text-fg-muted hover:bg-bg-hover")}>{ic}{l}</button>;
+                  })}
+                </div>
+              </Row>
+            )}
             <Row icon={<Users size={16} />}>
               <div className="text-[12.5px] font-medium text-fg-muted h-9 flex items-center">Teilnehmer</div>
               <div className="flex flex-wrap gap-1.5">
@@ -206,7 +299,10 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
                     <button type="button" key={m.id} onClick={() => toggleAtt(m.id)} aria-pressed={on}
                       className={cx("press flex items-center gap-1.5 h-8 pl-1 pr-2.5 rounded-full text-[12.5px] border transition-colors",
                         on ? "bg-[color-mix(in_oklab,var(--cal-accent)_16%,transparent)] border-[color-mix(in_oklab,var(--cal-accent)_45%,transparent)] text-fg-strong" : "border-[var(--separator)] text-fg-muted hover:bg-bg-hover")}>
-                      <Avatar user={m} size={22} />{m.nick ?? m.display_name}{on && <Check size={12} className="text-[var(--cal-accent)]" />}
+                      <Avatar user={m} size={22} />{m.nick ?? m.display_name}
+                      {on && ev && (() => { const st = myRsvp[m.id] ?? (ev.created_by === m.id ? "accepted" : undefined);
+                        return st === "accepted" ? <Check size={12} className="text-ok" aria-label="hat zugesagt" /> : st === "declined" ? <X size={12} className="text-danger" aria-label="hat abgesagt" /> : st === "tentative" ? <HelpCircle size={12} className="text-warn" aria-label="vielleicht" /> : <span className="text-[10.5px] text-fg-subtle">offen</span>; })()}
+                      {on && !ev && <Check size={12} className="text-[var(--cal-accent)]" />}
                     </button>
                   );
                 })}

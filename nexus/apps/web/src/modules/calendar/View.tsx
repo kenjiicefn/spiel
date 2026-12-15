@@ -1,6 +1,6 @@
 // Kalender & Zeiterfassung (Modul „calendar“): Tag | Woche | Monat | Liste, Mini-Monat, Filter nach Person, Tab „Zeiten“.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CalendarDays, ChevronLeft, ChevronRight, Plus, Rss, Upload, Timer, Check } from "lucide-react";
+import { CalendarClock, CalendarDays, ChevronLeft, ChevronRight, Plus, Rss, Upload, Timer, Check } from "lucide-react";
 import { Button, IconButton, Segmented, Kbd, Avatar, toast, Tooltip, PageHeader, useIsMobile } from "../../components/ui";
 import { getSocket, api } from "../../api";
 import { useStore } from "../../store";
@@ -13,6 +13,7 @@ import TimeGrid from "./TimeGrid";
 import { AgendaList, MiniMonth, MonthGrid } from "./Views";
 import EventDialog, { type DialogInit } from "./EventDialog";
 import { FeedDialog, ImportDialog } from "./FeedDialog";
+import PlusDialog from "./PlusDialogs";
 import TimeView from "./TimeView";
 import { installCalendarReminders } from "./reminders";
 import { MOBILE_HEADER } from "../crm/shared";
@@ -42,7 +43,7 @@ export default function View({ guild }: { guild: any }) {
   const [events, setEvents] = useState<CalEvent[] | null>(null);
   const [now, setNow] = useState(() => new Date());
   const [dialog, setDialog] = useState<DialogInit | null>(null);
-  const [modal, setModal] = useState<"feed" | "import" | null>(null);
+  const [modal, setModal] = useState<"feed" | "import" | "plus" | null>(null);
   const [hidden, setHidden] = useState<Set<string>>(() => new Set(JSON.parse(localStorage.getItem(LS(`hidden.${guild.id}`)) ?? "[]")));
   const [timer, setTimer] = useState<{ start: string; description: string } | null>(null);
   const mobile = useIsMobile();
@@ -151,12 +152,12 @@ export default function View({ guild }: { guild: any }) {
             { value: "time", label: <span className="inline-flex items-center gap-1.5"><Timer size={13} />Zeiten</span> },
           ]} />{timer && tab === "calendar" && <RunningPill start={timer.start} label={timer.description} onClick={() => setTab("time")} />}
           <div className="flex-1" />
-          {tab === "calendar" && <><IconButton label="Kalender importieren (.ics)" onClick={() => setModal("import")}><Upload size={16} /></IconButton><IconButton label="Kalender abonnieren" onClick={() => setModal("feed")}><Rss size={16} /></IconButton></>}
+          {tab === "calendar" && <><IconButton label="Kalender importieren (.ics)" onClick={() => setModal("import")}><Upload size={16} /></IconButton><IconButton label="Kalender abonnieren" onClick={() => setModal("feed")}><Rss size={16} /></IconButton><IconButton label="Verfügbarkeit und Buchung" onClick={() => setModal("plus")}><CalendarClock size={16} /></IconButton></>}
         </div> : undefined}
         actions={tab === "calendar" ? (
           <>
             {!mobile && <><IconButton label="Kalender importieren (.ics)" onClick={() => setModal("import")}><Upload size={16} /></IconButton>
-            <IconButton label="Kalender abonnieren" onClick={() => setModal("feed")}><Rss size={16} /></IconButton></>}
+            <IconButton label="Kalender abonnieren" onClick={() => setModal("feed")}><Rss size={16} /></IconButton><IconButton label="Verfügbarkeit und Buchung" onClick={() => setModal("plus")}><CalendarClock size={16} /></IconButton></>}
             <Button size="sm" icon={<Plus size={14} />} onClick={() => newEvent()} aria-label="Neuer Termin" title="Neuer Termin"><span className="max-md:hidden">Neuer Termin</span></Button>
           </>
         ) : undefined} />
@@ -214,7 +215,7 @@ export default function View({ guild }: { guild: any }) {
                       onCreateDay={(d) => { const s = new Date(d); s.setHours(9); newEvent(s, new Date(s.getTime() + 3600_000)); }}
                       onShowDay={(d) => { setCursor(d); setView("day"); }} />
                   ) : view === "list" ? (
-                    <AgendaList events={visible} colors={colors} now={now} from={from} onOpen={(e) => setDialog({ event: e })} onNew={() => newEvent()} members={memberMap} voiceName={voiceName} />
+                    <AgendaList guildId={guild.id} events={visible} colors={colors} now={now} from={from} onOpen={(e) => setDialog({ event: e })} onNew={() => newEvent()} members={memberMap} voiceName={voiceName} />
                   ) : (
                     <TimeGrid days={days} events={visible} colors={colors} now={now} onCreate={(s, e, a) => setDialog({ start: s, end: e, allDay: a })} onOpen={(e) => setDialog({ event: e })} onChange={change} />
                   )}
@@ -226,6 +227,7 @@ export default function View({ guild }: { guild: any }) {
       )}
 
       {dialog && <EventDialog guild={guild} init={dialog} onClose={() => setDialog(null)} onSaved={() => load()} />}
+      {modal === "plus" && <PlusDialog guild={guild} onClose={() => setModal(null)} />}
       {modal === "feed" && <FeedDialog guild={guild} onClose={() => setModal(null)} />}
       {modal === "import" && <ImportDialog guild={guild} onClose={() => { setModal(null); load(); }} />}
     </div>

@@ -70,33 +70,53 @@ export function FeedDialog({ guild, onClose }: { guild: any; onClose: () => void
 export function ImportDialog({ guild, onClose }: { guild: any; onClose: () => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
+  const [ics, setIcs] = useState("");
+  const [prev, setPrev] = useState<{ total: number; series: number; lossy: number; preview: { title: string; start: string; all_day: boolean }[] } | null>(null);
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);
-  const run = async () => {
-    if (!file) return;
-    if (file.size > 4_000_000) { toast("Datei zu groß (max. 4 MB)", { kind: "error" }); return; }
+  const pick = async (f: File | null | undefined) => {
+    setPrev(null); setIcs(""); setFile(f ?? null);
+    if (!f) return;
+    if (f.size > 4_000_000) { toast("Datei zu groß (max. 4 MB)", { kind: "error" }); setFile(null); return; }
     setBusy(true);
     try {
-      const ics = await file.text();
+      const text = await f.text();
+      setIcs(text);
+      setPrev(await api(`/guilds/${guild.id}/events/import`, { method: "POST", body: { ics: text, tz: TZ, dry_run: true } }));
+    } catch (e: any) { toast(e.message, { kind: "error" }); setFile(null); }
+    finally { setBusy(false); }
+  };
+  const run = async () => {
+    if (!file || !ics) return;
+    setBusy(true);
+    try {
       const r = await api(`/guilds/${guild.id}/events/import`, { method: "POST", body: { ics, tz: TZ } });
-      toast(r.imported ? `${r.imported} Termin${r.imported === 1 ? "" : "e"} importiert${r.skipped ? ` · ${r.skipped} schon vorhanden` : ""}` : r.skipped ? "Alle Termine waren schon vorhanden" : "Keine Termine in der Datei gefunden", { kind: r.imported ? "success" : "info" });
+      const extra = [r.skipped ? `${r.skipped} schon vorhanden` : "", r.failed?.length ? `${r.failed.length} fehlerhaft` : ""].filter(Boolean).join(" · ");
+      toast(r.imported ? `${r.imported} Termin${r.imported === 1 ? "" : "e"} importiert${extra ? ` · ${extra}` : ""}` : r.skipped ? "Alle Termine waren schon vorhanden" : "Keine Termine in der Datei gefunden", { kind: r.imported ? "success" : "info" });
       onClose();
     } catch (e: any) { toast(e.message, { kind: "error" }); }
     finally { setBusy(false); }
   };
   return (
     <Modal title="Kalender importieren" subtitle="Übernimm Termine aus einer .ics-Datei (Apple, Google, Outlook)." icon={<FileUp size={18} />} onClose={onClose}
-      footer={<><Button kind="secondary" onClick={onClose}>Abbrechen</Button><Button onClick={run} disabled={!file} loading={busy} icon={<Upload size={14} />}>Importieren</Button></>}>
+      footer={<><Button kind="secondary" onClick={onClose}>Abbrechen</Button><Button onClick={run} disabled={!prev || !prev.total} loading={busy} icon={<Upload size={14} />}>Importieren</Button></>}>
       <button type="button" onClick={() => input.current?.click()}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
-        onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) setFile(f); }}
+        onDrop={(e) => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files[0]); }}
         className={cx("w-full rounded-2xl border-2 border-dashed py-10 px-6 flex flex-col items-center gap-2 transition-colors",
           over ? "border-[var(--cal-accent)] bg-bg-hover" : "border-[var(--separator)] hover:bg-bg-hover")}>
         <Upload size={22} className="text-fg-muted" />
         <div className="text-[14px] font-medium text-fg-strong">{file ? file.name : ".ics-Datei hierher ziehen oder auswählen"}</div>
         <div className="text-[12px] text-fg-muted">{file ? `${Math.max(1, Math.round(file.size / 1024))} KB` : "Bereits importierte Termine werden übersprungen."}</div>
       </button>
-      <input ref={input} type="file" accept=".ics,text/calendar" hidden onChange={(e) => setFile(e.target.files?.[0] ?? null)} data-testid="ics-input" />
+      <input ref={input} type="file" accept=".ics,text/calendar" hidden onChange={(e) => pick(e.target.files?.[0])} data-testid="ics-input" />
+      {prev && (
+        <div className="mt-3 text-[13px]" data-testid="ics-preview">
+          <div className="text-fg-strong font-medium">{prev.total ? `${prev.total} Termin${prev.total === 1 ? "" : "e"} gefunden${prev.series ? `, davon ${prev.series} Serie${prev.series === 1 ? "" : "n"}` : ""}` : "Keine Termine in der Datei gefunden"}</div>
+          {prev.preview.slice(0, 5).map((p, i) => <div key={i} className="text-fg-muted truncate">{new Date(p.start).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", ...(p.all_day ? { timeZone: "UTC" } : {}) })} · {p.title}</div>)}
+          {prev.lossy > 0 && <div className="text-warn mt-1">{prev.lossy} Serie{prev.lossy === 1 ? "" : "n"} nutzen Regeln, die Nexus nur näherungsweise abbildet.</div>}
+        </div>
+      )}
     </Modal>
   );
 }

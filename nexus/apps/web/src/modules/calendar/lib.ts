@@ -9,12 +9,16 @@ export type CalEvent = {
   id: string; event_id: string; title: string; description: string; start: string; end: string; all_day: boolean; tz: string;
   location: string | null; color: string | null; link_type: "deal" | "contact" | "task" | null; link_id: string | null;
   video_channel_id: string | null; video_url: string | null; attendees: string[]; external_attendees: string[];
-  recurrence: "none" | "daily" | "weekly" | "monthly"; recurrence_until: string | null; reminder_minutes: number | null;
+  recurrence: "none" | "daily" | "weekly" | "monthly" | "yearly"; recurrence_until: string | null; reminder_minutes: number | null;
   recurring: boolean; series_start: string; created_by: string | null;
+  recurrence_interval?: number; recurrence_byday?: number[]; recurrence_nth?: number | null; recurrence_count?: number | null;
+  resource_ids?: string[]; rsvp?: Record<string, "accepted" | "declined" | "tentative">; exception?: boolean; booked?: boolean;
 };
+export type Rsvp = "accepted" | "declined" | "tentative";
+export type Resource = { id: string; name: string; kind: "room" | "device"; capacity: number | null; note: string; active: boolean };
 export type TimeEntry = {
   id: string; user_id: string; description: string; project: string; task_id: string | null; start: string; end: string | null;
-  billable: boolean; rate_cents: number | null; running: boolean; user?: { id: string; display_name: string; username: string; avatar_url: string | null; accent_color: string | null };
+  billable: boolean; rate_cents: number | null; running: boolean; company_id?: string | null; company_name?: string | null; user?: { id: string; display_name: string; username: string; avatar_url: string | null; accent_color: string | null };
 };
 export type CalView = "day" | "week" | "month" | "list";
 
@@ -102,7 +106,8 @@ export const calApi = {
   events: (gid: string, from: Date, to: Date) => api<CalEvent[]>(`/guilds/${gid}/events?from=${from.toISOString()}&to=${to.toISOString()}`),
   create: (gid: string, body: any) => api<CalEvent>(`/guilds/${gid}/events`, { method: "POST", body: { tz: TZ, ...body } }),
   update: (gid: string, id: string, body: any) => api<CalEvent>(`/guilds/${gid}/events/${encodeURIComponent(id)}`, { method: "PATCH", body: { tz: TZ, ...body } }),
-  remove: (gid: string, id: string, scope: "series" | "occurrence", occurrence?: string) =>
+  rsvp: (gid: string, id: string, status: Rsvp | "needs-action") => api<CalEvent>(`/guilds/${gid}/events/${encodeURIComponent(id)}/rsvp`, { method: "PUT", body: { status } }),
+  remove: (gid: string, id: string, scope: "series" | "occurrence" | "following", occurrence?: string) =>
     api(`/guilds/${gid}/events/${encodeURIComponent(id)}?scope=${scope}${occurrence ? `&occurrence=${encodeURIComponent(occurrence)}` : ""}`, { method: "DELETE" }),
 };
 

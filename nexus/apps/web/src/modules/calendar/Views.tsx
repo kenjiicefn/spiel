@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Repeat, Video } from "lucide-react";
 import { EmptyState, Button, IconButton } from "../../components/ui";
+import { useStore } from "../../store";
 import {
   type CalEvent, addDays, addMonths, cx, evRange, eventColor, eventsOnDay, fmtEventWhen, fmtTime, sameDay, startOfDay, startOfMonth, startOfWeek, WEEKDAYS_SHORT,
 } from "./lib";
@@ -93,7 +94,8 @@ export function MiniMonth({ month, selected, now, busyDays, onPick, onMonth }: {
   );
 }
 
-export function AgendaList({ events, colors, now, from, onOpen, onNew, members, voiceName }: {
+export function AgendaList({ events, colors, now, from, onOpen, onNew, members, voiceName, guildId }: {
+  guildId?: string;
   events: CalEvent[]; colors: Record<string, string>; now: Date; from: Date; onOpen: (e: CalEvent) => void; onNew: () => void;
   members: Record<string, any>; voiceName: (id: string) => string | undefined;
 }) {
@@ -142,6 +144,11 @@ export function AgendaList({ events, colors, now, from, onOpen, onNew, members, 
                           {ev.attendees.length > 1 && <span className="truncate">{ev.attendees.map((a) => members[a]?.display_name).filter(Boolean).join(", ")}</span>}
                         </div>
                       </div>
+                      {ev.video_channel_id && guildId && !past && (() => { const s = new Date(ev.start).getTime(); return s - now.getTime() < 15 * 60_000; })() && (
+                        <span role="button" tabIndex={0} title="Dem Videocall beitreten" className="press shrink-0 self-center h-7 px-3 rounded-full text-[12px] font-semibold bg-ok/15 text-ok inline-flex items-center gap-1.5 hover:bg-ok/25"
+                          onClick={(e) => { e.stopPropagation(); useStore.getState().select(guildId, ev.video_channel_id!); }}
+                          onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); useStore.getState().select(guildId, ev.video_channel_id!); } }}><Video size={12} />Beitreten</span>
+                      )}
                     </button>
                   );
                 })}

@@ -33,6 +33,23 @@ export function showCalendarReminder(r: CalendarReminder) {
   }
 }
 
+const fmtWhen = (iso: string, allDay?: boolean) => new Date(iso).toLocaleString("de-DE", allDay ? { weekday: "short", day: "2-digit", month: "2-digit" } : { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const STATUS: Record<string, string> = { accepted: "hat zugesagt", declined: "hat abgesagt", tentative: "hat mit „Vielleicht“ geantwortet" };
+
+/** Weitere Kalender-Ereignisse: Einladung, Zu-/Absage, neue Buchung, Stundenzettel. */
+function installExtra(s: ReturnType<typeof getSocket>) {
+  const sel = useStore.getState().select;
+  const open = (g: string) => () => sel(g, "hub:calendar");
+  const hs: [string, (p: any) => void][] = [
+    ["calendar:invite", (p) => { playUi("notify"); toast(`${p.by} hat dich zu „${p.title}“ eingeladen · ${fmtWhen(p.start, p.all_day)}`, { kind: "info", duration: 9000, action: { label: "Ansehen", onClick: open(p.guildId) } }); }],
+    ["calendar:rsvp", (p) => { playUi("notify"); toast(`${p.name} ${STATUS[p.status] ?? "hat geantwortet"}: ${p.title}`, { kind: p.status === "declined" ? "info" : "success", action: { label: "Öffnen", onClick: open(p.guildId) } }); }],
+    ["calendar:booking", (p) => { playUi("notify"); toast(p.kind === "cancelled" ? `${p.name} hat „${p.title}“ am ${fmtWhen(p.start)} abgesagt` : `${p.name} hat „${p.title}“ gebucht · ${fmtWhen(p.start)}`, { kind: "info", duration: 10000, action: { label: "Öffnen", onClick: open(p.guildId) } }); }],
+    ["calendar:timesheet", (p) => { playUi("notify"); toast(p.status === "submitted" ? `${p.name} hat einen Stundenzettel eingereicht` : p.status === "approved" ? `${p.name} hat deinen Stundenzettel freigegeben` : p.status === "rejected" ? `${p.name} hat deinen Stundenzettel abgelehnt${p.note ? `: ${p.note}` : ""}` : `${p.name} hat deine Woche wieder geöffnet`, { kind: "info", duration: 9000, action: { label: "Öffnen", onClick: open(p.guildId) } }); }],
+  ];
+  for (const [e, h] of hs) s.on(e, h);
+  return () => { for (const [e, h] of hs) s.off(e, h); };
+}
+
 /** Registriert den Listener am aktuellen Socket. Gibt eine Abmelde-Funktion zurück. */
 export function installCalendarReminders(): () => void {
   const s = getSocket();
@@ -40,7 +57,8 @@ export function installCalendarReminders(): () => void {
   installed?.off();
   const h = (r: CalendarReminder) => showCalendarReminder(r);
   s.on("calendar:reminder", h);
-  const off = () => { s.off("calendar:reminder", h); if (installed?.socket === s) installed = null; };
+  const offExtra = installExtra(s);
+  const off = () => { s.off("calendar:reminder", h); offExtra(); if (installed?.socket === s) installed = null; };
   installed = { socket: s, off };
   return off;
 }

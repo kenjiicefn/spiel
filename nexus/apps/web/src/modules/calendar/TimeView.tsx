@@ -1,11 +1,12 @@
 // Zeiterfassung: großer Timer, Wochenbalken, Übersicht pro Person, Einträge nach Tag, manuelle Einträge, CSV-Export.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, Euro, Pause, Play, Plus, Timer, Trash2, Pencil, Clock } from "lucide-react";
-import { Avatar, Button, EmptyState, IconButton, Input, Modal, Skeleton, Switch, Tooltip, toast, confirmDialog } from "../../components/ui";
+import { Avatar, Button, EmptyState, IconButton, Input, Modal, Segmented, Skeleton, Switch, Tooltip, toast, confirmDialog } from "../../components/ui";
 import { api, BASE, getSocket } from "../../api";
 import { useStore } from "../../store";
 import { playUi } from "../../design/sounds";
 import { motion, AnimatePresence, springSoft } from "../../design/motion";
+import { SheetBar, ReportView, useCompanies } from "./TimeExtras";
 import { type TimeEntry, TZ, WEEKDAYS_SHORT, addDays, cx, fmtClock, fmtEUR, fmtHM, fmtHours, hm, sameDay, startOfDay, startOfWeek, ymd } from "./lib";
 
 const minutesIn = (e: TimeEntry, from: number, to: number, now: number) => {
@@ -27,13 +28,18 @@ export default function TimeView({ guild }: { guild: any }) {
   const [billable, setBillable] = useState(true);
   const [busy, setBusy] = useState(false);
   const [edit, setEdit] = useState<TimeEntry | "new" | null>(null);
+  const [mode, setMode] = useState<"week" | "report">("week");
+  const [company, setCompany] = useState("");
+  const [sheetKey, setSheetKey] = useState(0);
+  const companies = useCompanies(guild.id);
   const from = week, to = addDays(week, 7);
 
   const load = async () => {
     const q = `from=${from.toISOString()}&to=${to.toISOString()}${person ? `&user=${person}` : ""}`;
     const [list, cur] = await Promise.all([api<TimeEntry[]>(`/guilds/${guild.id}/time?${q}`), api<{ entry: TimeEntry | null }>(`/guilds/${guild.id}/time/current`)]);
     setEntries(list); setRunning(cur.entry);
-    if (cur.entry) { setDesc(cur.entry.description); setProject(cur.entry.project); setBillable(cur.entry.billable); }
+    if (cur.entry) { setDesc(cur.entry.description); setProject(cur.entry.project); setBillable(cur.entry.billable); setCompany(cur.entry.company_id ?? ""); }
+    setSheetKey((k) => k + 1);
   };
   useEffect(() => { setEntries(null); load().catch((e) => toast(e.message, { kind: "error" })); }, [guild.id, week.getTime(), person]);
   useEffect(() => {
@@ -49,7 +55,7 @@ export default function TimeView({ guild }: { guild: any }) {
 
   const start = async () => {
     setBusy(true);
-    try { const r = await api(`/guilds/${guild.id}/time/start`, { method: "POST", body: { description: desc, project, billable } }); setRunning(r.entry); setNow(Date.now()); playUi("toggleOn"); await load(); }
+    try { const r = await api(`/guilds/${guild.id}/time/start`, { method: "POST", body: { description: desc, project, billable, company_id: company || null } }); setRunning(r.entry); setNow(Date.now()); playUi("toggleOn"); await load(); }
     catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
   };
   const stop = async () => {
@@ -121,6 +127,7 @@ export default function TimeView({ guild }: { guild: any }) {
               <input list="nx-time-projects" value={project} onChange={(e) => setProject(e.target.value)} placeholder="Projekt / Kunde" aria-label="Projekt"
                 className="field h-8 w-[220px] text-[13px]" />
               <datalist id="nx-time-projects">{projects.map((p) => <option key={p} value={p} />)}</datalist>
+              <select className="field h-8 w-[170px] text-[13px]" value={company} onChange={(e) => setCompany(e.target.value)} aria-label="Kunde" disabled={!!running}><option value="">Kein Kunde</option>{companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
               <label className="flex items-center gap-2 text-[13px] text-fg-muted"><Switch checked={billable} onChange={setBillable} label="Abrechenbar" /><Euro size={13} />Abrechenbar</label>
             </div>
           </div>
@@ -149,6 +156,7 @@ export default function TimeView({ guild }: { guild: any }) {
           </div>
           {!thisWeek && <Button kind="ghost" size="sm" onClick={() => setWeek(startOfWeek(new Date()))}>Diese Woche</Button>}
           <div className="flex-1" />
+          <Segmented size="sm" value={mode} onChange={setMode} options={[{ value: "week", label: "Woche" }, { value: "report", label: "Auswertung" }]} />
           <select className="field h-8 w-[180px] text-[13px]" value={person} onChange={(e) => setPerson(e.target.value)} aria-label="Person">
             <option value="">Alle Personen</option>
             {members.filter((m: any) => !m.is_bot).map((m: any) => <option key={m.id} value={m.id}>{m.id === me?.id ? `${m.display_name} (ich)` : m.display_name}</option>)}
@@ -157,6 +165,9 @@ export default function TimeView({ guild }: { guild: any }) {
           <Button size="sm" icon={<Plus size={14} />} onClick={() => setEdit("new")}>Eintrag</Button>
         </div>
 
+        <SheetBar guild={guild} week={week} reloadKey={sheetKey} onChanged={() => load().catch(() => {})} />
+
+        {mode === "report" ? <ReportView guild={guild} /> : <>
         {/* Kennzahlen + Wochenbalken */}
         <div className="grid md:grid-cols-[260px_1fr] gap-5">
           <div className="grid grid-cols-2 md:grid-cols-1 gap-3">
@@ -252,6 +263,7 @@ export default function TimeView({ guild }: { guild: any }) {
                           {!person && <Avatar user={u} size={22} />}
                           <div className="min-w-0 flex-1 flex items-center gap-2">
                             <span className={cx("truncate text-[13.5px]", e.description ? "text-fg-strong" : "text-fg-muted")}>{e.description || "Ohne Beschreibung"}</span>
+                            {e.company_name && <span className="shrink-0 text-[11.5px] text-fg-muted">{e.company_name}</span>}
                             {e.project && <span className="shrink-0 text-[11.5px] font-medium px-1.5 h-5 inline-flex items-center rounded-md" style={{ background: "color-mix(in oklab, var(--cal-accent) 14%, transparent)", color: "color-mix(in oklab, var(--cal-accent) 60%, var(--fg-strong))" }}>{e.project}</span>}
                           </div>
                           {e.billable ? <Euro size={13} className="text-ok shrink-0" aria-label="abrechenbar" /> : <Euro size={13} className="text-fg-subtle/50 shrink-0" aria-label="nicht abrechenbar" />}
@@ -271,6 +283,7 @@ export default function TimeView({ guild }: { guild: any }) {
             </div>
           )}
         </div>
+        </>}
       </div>
       {edit && <EntryDialog guild={guild} entry={edit === "new" ? null : edit} projects={projects} onClose={() => setEdit(null)} onSaved={load} />}
     </div>
@@ -299,6 +312,8 @@ function EntryDialog({ guild, entry, projects, onClose, onSaved }: { guild: any;
   const [project, setProject] = useState(entry?.project ?? "");
   const [billable, setBillable] = useState(entry?.billable ?? true);
   const [rate, setRate] = useState(entry?.rate_cents != null ? String(entry.rate_cents / 100).replace(".", ",") : "");
+  const [companyId, setCompanyId] = useState(entry?.company_id ?? "");
+  const companies = useCompanies(guild.id);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const first = useRef<HTMLInputElement>(null);
@@ -310,7 +325,7 @@ function EntryDialog({ guild, entry, projects, onClose, onSaved }: { guild: any;
     if (isNaN(s.getTime()) || isNaN(e.getTime())) { setErr("Datum oder Uhrzeit ungültig"); return; }
     const rc = rate.trim() ? Math.round(Number(rate.replace(",", ".")) * 100) : null;
     if (rc !== null && (isNaN(rc) || rc < 0)) { setErr("Stundensatz ungültig"); return; }
-    const body: any = { description: desc, project, billable, rate_cents: rc, start: s.toISOString() };
+    const body: any = { description: desc, project, billable, rate_cents: rc, start: s.toISOString(), company_id: companyId || null };
     if (!entry?.running) body.end = e.toISOString();
     setBusy(true); setErr("");
     try {
@@ -326,6 +341,7 @@ function EntryDialog({ guild, entry, projects, onClose, onSaved }: { guild: any;
       <form onSubmit={(ev) => { ev.preventDefault(); save(); }}>
         <Input ref={first} label="Beschreibung" value={desc} onChange={(ev) => setDesc(ev.target.value)} placeholder="z. B. Konzept Startseite" />
         <Input label="Projekt / Kunde" list="nx-time-projects-dlg" value={project} onChange={(ev) => setProject(ev.target.value)} placeholder="Freitext" />
+        <label className="block text-[12.5px] font-medium text-fg-muted mb-3">Kunde<select className="field h-9 mt-1.5" value={companyId} onChange={(ev) => setCompanyId(ev.target.value)}><option value="">Kein Kunde</option>{companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
         <datalist id="nx-time-projects-dlg">{projects.map((p) => <option key={p} value={p} />)}</datalist>
         <div className="grid grid-cols-[1fr_96px_96px] gap-2 mb-1">
           <label className="text-[12.5px] font-medium text-fg-muted">Datum<input type="date" className="field h-9 mt-1.5" value={date} onChange={(ev) => setDate(ev.target.value)} /></label>
