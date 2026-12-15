@@ -216,7 +216,7 @@ async function startLocal({ userData, resources, onStatus = () => {}, lan = fals
   if (!(await portFree(PORT, "127.0.0.1"))) {
     if (await probeNexus(PORT)) {
       log(`Auf Port ${PORT} läuft bereits ein Nexus – dieser wird genutzt.`);
-      info = { url: `http://127.0.0.1:${PORT}`, browserUrl: `http://localhost:${PORT}`, external: true, lan: { enabled: false, ip: null, url: null, error: null } };
+      info = { url: `http://localhost:${PORT}`, browserUrl: `http://localhost:${PORT}`, external: true, lan: { enabled: false, ip: null, url: null, error: null } };
       return info.url;
     }
     throw new Error(`Port ${PORT} ist schon belegt – ein anderes Programm nutzt ihn. Beende dieses Programm (oder starte den PC neu) und öffne Nexus noch einmal.`);
@@ -289,7 +289,7 @@ async function startServices(lan, onStatus = () => {}) {
 
   // 3) Nexus-Server (läuft mit dem in Electron eingebauten Node.js)
   onStatus(lan ? "Nexus wird mit WLAN-Freigabe gestartet …" : "Nexus wird gestartet …");
-  const url = `http://127.0.0.1:${PORT}`;
+  const url = `http://localhost:${PORT}`; // dieselbe Adresse wie im Browser; der Server lauscht intern nur auf 127.0.0.1
   const serverDir = path.join(res, "server");
   const server = run("server", process.execPath, ["--import", "tsx", "src/index.ts"], {
     cwd: serverDir,

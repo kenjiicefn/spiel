@@ -30,6 +30,7 @@ function req(method, url, { body, headers = {} } = {}) {
   const t = Date.now();
   const url = await startLocal({ userData, resources, onStatus: (s) => console.log("STATUS:", s) });
   console.log("bereit:", url, "nach", Date.now() - t, "ms");
+  if (!url.startsWith("http://localhost:")) throw new Error("Adresse muss localhost sein (nicht 127.0.0.1): " + url);
   if (!url.endsWith(":" + PORT)) throw new Error("Nicht auf dem festen Port " + PORT);
   const health = await (await fetch(url + "/api/health")).json();
   if (!health.ok) throw new Error("health nicht ok");
@@ -38,6 +39,7 @@ function req(method, url, { body, headers = {} } = {}) {
   if (!(await probeNexus(PORT))) throw new Error("Laufender Nexus wird nicht erkannt");
   const reg = await fetch(url + "/api/auth/register", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ username: "smoketest", password: "smoke-test-pw-123" }) });
   console.log("Registrierung:", reg.status);
+  { const me = await fetch(url + "/api/me", { headers: { cookie: (reg.headers.get("set-cookie") || "").split(";")[0] } }); if (!me.ok) throw new Error("Anmeldung per localhost funktioniert nicht: " + me.status); }
   if (reg.status >= 500) throw new Error("Registrierung fehlgeschlagen: " + (await reg.text()));
   const cookie = (reg.headers.get("set-cookie") || "").split(";")[0];
 

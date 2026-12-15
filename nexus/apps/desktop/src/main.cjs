@@ -5,8 +5,18 @@ const path = require("node:path");
 const fs = require("node:fs");
 
 const CONFIG = () => path.join(app.getPath("userData"), "config.json");
-const readConfig = () => { try { return JSON.parse(fs.readFileSync(CONFIG(), "utf8")); } catch { return {}; } };
-const writeConfig = (c) => fs.writeFileSync(CONFIG(), JSON.stringify({ ...readConfig(), ...c }, null, 2));
+// Immer „localhost“ statt „127.0.0.1“: Browser und App teilen so denselben Ursprung (Login-Cookie, GitHub-Rückkehr, API-Anfragen).
+// Ältere Versionen haben 127.0.0.1 in config.json gespeichert – das wird beim Lesen und Schreiben umgestellt.
+const normUrl = (u) => (typeof u === "string" ? u.replace(/^(https?:\/\/)(127\.0\.0\.1|\[::1\])(?=[:/]|$)/i, "$1localhost") : u);
+const readConfig = () => {
+  let c; try { c = JSON.parse(fs.readFileSync(CONFIG(), "utf8")); } catch { return {}; }
+  if (c && typeof c.serverUrl === "string") {
+    const n = normUrl(c.serverUrl);
+    if (n !== c.serverUrl) { c.serverUrl = n; try { fs.writeFileSync(CONFIG(), JSON.stringify(c, null, 2)); } catch {} }
+  }
+  return c;
+};
+const writeConfig = (c) => fs.writeFileSync(CONFIG(), JSON.stringify({ ...readConfig(), ...c, ...(c.serverUrl ? { serverUrl: normUrl(c.serverUrl) } : {}) }, null, 2));
 const ICON = path.join(__dirname, "..", "build", "icon.png");
 const { startLocal, stopLocal, logTail, setLan, getInfo, PORT } = require("./local.cjs");
 const RESOURCES = app.isPackaged ? process.resourcesPath : path.join(__dirname, "..");
