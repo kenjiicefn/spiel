@@ -1,8 +1,11 @@
 /** Voice/video/screen-share session (LiveKit). One active call at a time. */
 import { Room, RoomEvent, Track, VideoPresets, type RemoteTrack, type Participant, ScreenSharePresets } from "livekit-client";
+import { handleCallData, handleAttrChange, resetCallFeatures } from "./call/features";
+import "./call/link";
 import { create } from "zustand";
 import { api, getSocket } from "./api";
 import { playUi } from "./design/sounds";
+import { toast } from "./components/ui";
 import { playIncomingSound } from "./sound/soundboardState";
 
 interface VoiceStore {
@@ -13,6 +16,10 @@ interface VoiceStore {
   videoBg: VideoBg; audioBitrate: number;
   /** Zeitpunkt des eigenen Beitritts (ms) – für den Call-Timer. */
   joinedAt: number | null;
+  /** Rechte aus dem Token (Server-geprüft). */
+  canSpeak: boolean; canStream: boolean; canModerate: boolean; canManageStage: boolean; channelType: string;
+  /** Geräte und Audio-Verarbeitung (Browser-eigen). */
+  echoCancellation: boolean; autoGain: boolean; micId: string; camId: string; spkId: string; screenAudio: boolean;
 }
 /** Video-Hintergrund (Premium): aus, weichzeichnen oder eigenes Bild. */
 export type VideoBg = { mode: "none" | "blur" | "image"; blur?: number; image?: string };
@@ -21,6 +28,10 @@ export const useVoice = create<VoiceStore>(() => ({
   noiseSuppression: localStorage.getItem("nexus.ns") !== "0", speaking: {}, volumes: JSON.parse(localStorage.getItem("nexus.volumes") ?? "{}"),
   tick: 0, connecting: false, error: null, pttKey: localStorage.getItem("nexus.ptt"), pttActive: false,
   videoBg: JSON.parse(localStorage.getItem("nexus.videobg") ?? '{"mode":"none"}'), audioBitrate: 0, joinedAt: null,
+  canSpeak: true, canStream: true, canModerate: false, canManageStage: false, channelType: "voice",
+  echoCancellation: localStorage.getItem("nexus.echo") !== "0", autoGain: localStorage.getItem("nexus.agc") !== "0",
+  micId: localStorage.getItem("nexus.micId") ?? "", camId: localStorage.getItem("nexus.camId") ?? "", spkId: localStorage.getItem("nexus.spkId") ?? "",
+  screenAudio: localStorage.getItem("nexus.screenAudio") !== "0",
 }));
 const set = useVoice.setState;
 const bump = () => set((s) => ({ tick: s.tick + 1 }));
@@ -28,6 +39,35 @@ const audioEls = new Map<string, HTMLMediaElement>();
 
 /** Ereignisse rund um Direktanrufe (z. B. "declined"), ausgewertet in call/calls.ts. */
 export const callEvents = new EventTarget();
+
+/** getUserMedia-Constraints für das Mikrofon (Browser-eigene Rauschunterdrückung, Echo, Auto-Pegel). */
+export function audioConstraints() {
+  const s = useVoice.getState();
+  return { noiseSuppression: s.noiseSuppression, echoCancellation: s.echoCancellation, autoGainControl: s.autoGain, ...(s.micId ? { deviceId: s.micId } : {}) };
+}
+
+/** Audio-Verarbeitung ändern; wirkt sofort auch bei laufendem Mikrofon. */
+export async function setAudioProcessing(patch: { noiseSuppression?: boolean; echoCancellation?: boolean; autoGain?: boolean }) {
+  if (patch.noiseSuppression !== undefined) localStorage.setItem("nexus.ns", patch.noiseSuppression ? "1" : "0");
+  if (patch.echoCancellation !== undefined) localStorage.setItem("nexus.echo", patch.echoCancellation ? "1" : "0");
+  if (patch.autoGain !== undefined) localStorage.setItem("nexus.agc", patch.autoGain ? "1" : "0");
+  set(patch as any);
+  const pub = useVoice.getState().room?.localParticipant.getTrackPublication(Track.Source.Microphone);
+  const t: any = pub?.audioTrack;
+  if (t?.restartTrack) await t.restartTrack(audioConstraints()).catch((e: any) => console.warn("Mikrofon-Neustart:", e));
+}
+
+/** Gerät wählen (Mikrofon, Kamera, Lautsprecher); merkt es sich und schaltet im Call sofort um. */
+export async function setDevice(kind: "audioinput" | "videoinput" | "audiooutput", id: string) {
+  const key = { audioinput: "micId", videoinput: "camId", audiooutput: "spkId" }[kind] as "micId" | "camId" | "spkId";
+  localStorage.setItem("nexus." + key, id);
+  set({ [key]: id } as any);
+  const room = useVoice.getState().room;
+  if (room) await room.switchActiveDevice(kind, id || "default").catch((e) => toastErr(e));
+}
+function toastErr(e: any) { console.warn("Gerätewechsel:", e); }
+
+export function setScreenAudio(on: boolean) { localStorage.setItem("nexus.screenAudio", on ? "1" : "0"); set({ screenAudio: on }); }
 
 function syncState() {
   const s = useVoice.getState();
@@ -39,13 +79,14 @@ export async function joinVoice(channelId: string, channelName: string, guildId:
   await leaveVoice();
   set({ connecting: true, error: null, channelId, channelName, guildId });
   try {
-    const { token, url, audioBitrate } = await api(`/channels/${channelId}/voice-token`, { method: "POST", body: {} });
+    const { token, url, audioBitrate, canStream, canSpeak, canModerate, canManageStage, channelType } = await api(`/channels/${channelId}/voice-token`, { method: "POST", body: {} });
     const br = Math.min(510_000, Math.max(32_000, Number(audioBitrate) || 64_000));
-    set({ audioBitrate: br });
+    set({ audioBitrate: br, canSpeak: canSpeak !== false, canStream: canStream !== false, canModerate: !!canModerate, canManageStage: !!canManageStage, channelType: channelType ?? "voice" });
     const room = new Room({
       adaptiveStream: true, dynacast: true,
-      audioCaptureDefaults: { noiseSuppression: useVoice.getState().noiseSuppression, echoCancellation: true, autoGainControl: true },
-      videoCaptureDefaults: { resolution: VideoPresets.h1080.resolution },
+      audioCaptureDefaults: audioConstraints(),
+      videoCaptureDefaults: { resolution: VideoPresets.h1080.resolution, ...(useVoice.getState().camId ? { deviceId: useVoice.getState().camId } : {}) },
+      ...(useVoice.getState().spkId ? { audioOutput: { deviceId: useVoice.getState().spkId } } : {}),
       publishDefaults: {
         videoSimulcastLayers: [VideoPresets.h360, VideoPresets.h720], screenShareEncoding: ScreenSharePresets.h1080fps30.encoding,
         // Studio-Audio (Boost-Vorteil): Bitrate aus den Server-Einstellungen, ab 128 kbps ohne Pausen-Kompression
@@ -72,14 +113,28 @@ export async function joinVoice(channelId: string, channelName: string, guildId:
       .on(RoomEvent.ParticipantConnected, () => { playUi("join"); bump(); })
       .on(RoomEvent.ParticipantDisconnected, () => { playUi("leave"); bump(); })
       .on(RoomEvent.ConnectionQualityChanged, bump)
-      .on(RoomEvent.LocalTrackPublished, bump).on(RoomEvent.LocalTrackUnpublished, bump).on(RoomEvent.TrackMuted, bump).on(RoomEvent.TrackUnmuted, bump)
+      .on(RoomEvent.DataReceived, (payload, p, _k, topic) => handleCallData(payload, p?.identity, topic))
+      .on(RoomEvent.ParticipantAttributesChanged, (changed, p) => { handleAttrChange(changed, p); bump(); })
+      .on(RoomEvent.ParticipantPermissionsChanged, (_prev, p) => {
+        if (p && p === room.localParticipant) {
+          const can = !!p.permissions?.canPublish;
+          set({ canSpeak: can });
+          if (!can) set({ muted: true, video: false, screen: false }); else if (!useVoice.getState().muted) set({ muted: true });
+          if (can) playUi("success");
+          syncState();
+        }
+        bump();
+      })
+      .on(RoomEvent.ActiveDeviceChanged, bump)
+      .on(RoomEvent.LocalTrackPublished, bump).on(RoomEvent.LocalTrackUnpublished, bump).on(RoomEvent.TrackMuted, (pub, p) => { onMicMuteChange(pub, p, true); bump(); }).on(RoomEvent.TrackUnmuted, (pub, p) => { onMicMuteChange(pub, p, false); bump(); })
       .on(RoomEvent.Disconnected, () => { if (useVoice.getState().room === room) cleanup(); });
     await room.connect(url, token);
     set({ room, connecting: false, joinedAt: Date.now() });
     getSocket().emit("voice:join", { channelId });
     const ptt = !!useVoice.getState().pttKey;
-    await room.localParticipant.setMicrophoneEnabled(!ptt).catch((e) => set({ error: "Mikrofon nicht verfügbar: " + e.message }));
-    set({ muted: ptt });
+    const mayTalk = useVoice.getState().canSpeak;
+    await (mayTalk ? room.localParticipant.setMicrophoneEnabled(!ptt) : Promise.resolve()).catch((e) => set({ error: "Mikrofon nicht verfügbar: " + e.message }));
+    set({ muted: ptt || !mayTalk });
     syncState();
     playUi("callConnect");
   } catch (e: any) {
@@ -87,9 +142,21 @@ export async function joinVoice(channelId: string, channelName: string, guildId:
   }
 }
 
+/** Moderator schaltet das Mikrofon stumm: eigenen Zustand nachführen. */
+function onMicMuteChange(pub: any, p: Participant, muted: boolean) {
+  const room = useVoice.getState().room;
+  if (!room || p !== room.localParticipant || pub.source !== Track.Source.Microphone) return;
+  if (useVoice.getState().muted === muted) return;
+  set({ muted });
+  if (muted) toastMuted();
+  syncState();
+}
+function toastMuted() { try { toast("Dein Mikrofon wurde stummgeschaltet", { kind: "info" }); } catch { /* */ } }
+
 function cleanup() {
   audioEls.forEach((el) => el.remove());
   audioEls.clear();
+  resetCallFeatures();
   set({ room: null, channelId: null, video: false, screen: false, speaking: {}, joinedAt: null });
   getSocket().emit("voice:leave");
 }
@@ -155,7 +222,7 @@ export async function toggleScreen(quality: "720p30" | "1080p60" | "4k60" = "108
   if (s.screen) { await s.room.localParticipant.setScreenShareEnabled(false); set({ screen: false }); syncState(); return; }
   const q = { "720p30": { w: 1280, h: 720, fps: 30, br: 2_500_000 }, "1080p60": { w: 1920, h: 1080, fps: 60, br: 6_000_000 }, "4k60": { w: 3840, h: 2160, fps: 60, br: 16_000_000 } }[quality];
   await s.room.localParticipant.setScreenShareEnabled(true,
-    { audio: true, resolution: { width: q.w, height: q.h, frameRate: q.fps }, contentHint: "motion" } as any,
+    { audio: s.screenAudio ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : false, systemAudio: "include", selfBrowserSurface: "exclude", resolution: { width: q.w, height: q.h, frameRate: q.fps }, contentHint: "motion" } as any,
     { screenShareEncoding: { maxBitrate: q.br, maxFramerate: q.fps } } as any);
   set({ screen: true });
   playUi("screenShare");
