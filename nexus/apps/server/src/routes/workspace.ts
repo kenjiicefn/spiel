@@ -7,6 +7,11 @@ import workspaceFiles from "./workspaceFiles.js";
 import { workspaceTools } from "./workspaceTools.js";
 
 export default async function workspace(app: FastifyInstance) {
+  app.addContentTypeParser("application/x-www-form-urlencoded", { parseAs: "string", bodyLimit: 128 * 1024 }, (_req, body, done) => {
+    const out: Record<string, string[]> = {};
+    for (const [k, v] of new URLSearchParams(body as string)) (out[k] ??= []).push(v);
+    done(null, out);
+  });
   await app.register(workspaceDb);
   await app.register(workspaceDocs);
   await app.register(workspaceFiles);

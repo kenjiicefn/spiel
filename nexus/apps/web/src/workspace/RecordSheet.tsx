@@ -4,13 +4,16 @@ import { Trash2, Upload, ExternalLink, X } from "lucide-react";
 import { Sheet, Button, Avatar, toast, Spinner } from "../components/ui";
 import { fileUrl, fmtTime } from "../api";
 import { uploadFile } from "../upload";
-import { type Field, type Row, fieldIcon, OptionPill, CheckBox, isImageUrl, fileNameOf, optionColor } from "./dbShared";
+import { type Field, type Row, fieldIcon, OptionPill, CheckBox, isImageUrl, fileNameOf, optionColor, isCalc } from "./dbShared";
+import { RelationPicker, CalcCell } from "./DbExtras";
 
-export function FieldInput({ f, value, onChange, people, guildId, autoFocus }: { f: Field; value: any; onChange: (v: any) => void; people: any[]; guildId: string | null; autoFocus?: boolean }) {
+export function FieldInput({ f, value, onChange, people, guildId, autoFocus, tableId, row }: { f: Field; value: any; onChange: (v: any) => void; people: any[]; guildId: string | null; autoFocus?: boolean; tableId?: string; row?: Row }) {
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const base = "field h-9";
   switch (f.type) {
+    case "formula": case "rollup": return row ? <div className="-mx-3"><CalcCell r={row} f={f} /></div> : <span className="text-[12.5px] text-fg-subtle">Wird automatisch berechnet.</span>;
+    case "relation": return tableId ? <RelationPicker tableId={tableId} field={f} value={Array.isArray(value) ? value : []} links={row?.links?.[f.id] ?? []} onChange={onChange} /> : <span className="text-[12.5px] text-fg-subtle">Im Formular nicht verfügbar.</span>;
     case "checkbox": return <div className="h-9 flex items-center"><CheckBox checked={!!value} onChange={onChange} label={f.name} /></div>;
     case "select": return (
       <div className="flex flex-wrap gap-1.5 py-1">
@@ -69,10 +72,11 @@ export function FieldInput({ f, value, onChange, people, guildId, autoFocus }: {
   }
 }
 
-export function RecordSheet({ row, fields, people, guildId, onUpdate, onDelete, onClose }: {
-  row: Row; fields: Field[]; people: any[]; guildId: string | null; onUpdate: (fid: string, v: any) => void; onDelete: () => void; onClose: () => void;
+export function RecordSheet({ row, fields, people, guildId, tableId, onUpdate, onDelete, onClose }: {
+  tableId?: string; row: Row; fields: Field[]; people: any[]; guildId: string | null; onUpdate: (fid: string, v: any) => void; onDelete: () => void; onClose: () => void;
 }) {
   const titleF = fields[0];
+  void isCalc;
   const creator = people.find((p) => p.id === (row as any).created_by);
   return (
     <Sheet title="Eintrag" width={480} onClose={onClose}
@@ -88,7 +92,7 @@ export function RecordSheet({ row, fields, people, guildId, onUpdate, onDelete, 
           return (
             <div key={f.id} className="grid grid-cols-[130px_1fr] gap-3 items-start">
               <div className="h-9 flex items-center gap-2 text-[13px] text-fg-muted min-w-0"><I size={14} className="shrink-0 text-fg-subtle" /><span className="truncate">{f.name}</span></div>
-              <div className="min-w-0"><FieldInput key={row.id + f.id + JSON.stringify(row.data[f.id] ?? null)} f={f} value={row.data[f.id]} onChange={(v) => onUpdate(f.id, v)} people={people} guildId={guildId} /></div>
+              <div className="min-w-0"><FieldInput key={row.id + f.id + JSON.stringify(row.data[f.id] ?? null) + JSON.stringify(row.computed?.[f.id] ?? null)} tableId={tableId} row={row} f={f} value={row.data[f.id]} onChange={(v) => onUpdate(f.id, v)} people={people} guildId={guildId} /></div>
             </div>
           );
         })}

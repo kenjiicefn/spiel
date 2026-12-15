@@ -1,9 +1,17 @@
 // Gemeinsame Helfer für die Datenbank-Ansichten (Tabelle, Kanban, Kalender, Galerie).
-import { Type, Hash, CalendarDays, CircleDot, Tags, CheckSquare, User, Link2, Paperclip, GitBranch, type LucideIcon } from "lucide-react";
+import { Type, Hash, CalendarDays, CircleDot, Tags, CheckSquare, User, Link2, Paperclip, GitBranch, Sigma, FunctionSquare, type LucideIcon } from "lucide-react";
 import { Check } from "lucide-react";
 
-export type Field = { id: string; name: string; type: string; options?: string[] };
-export type Row = { id: string; data: Record<string, any>; created_at?: string; updated_at?: string };
+export type Field = { id: string; name: string; type: string; options?: string[]; relationTable?: string; formula?: string; rollupRelation?: string; rollupField?: string; rollupFn?: string; format?: "plain" | "currency" | "percent" };
+export type Row = { id: string; data: Record<string, any>; created_at?: string; updated_at?: string; computed?: Record<string, any>; links?: Record<string, { id: string; title: string }[]> };
+export const isCalc = (f: Field) => f.type === "formula" || f.type === "rollup";
+export const isErr = (v: any): v is { error: string } => !!v && typeof v === "object" && !Array.isArray(v) && "error" in v;
+/** Wert eines Feldes in einer Zeile – berechnete Felder kommen vom Server (computed), Verknüpfungen als Titelliste. */
+export function rv(r: Row, f: Field): any {
+  if (isCalc(f)) { const c = r.computed?.[f.id]; return isErr(c) ? null : c ?? null; }
+  if (f.type === "relation") return (r.links?.[f.id] ?? []).map((x) => x.title);
+  return r.data[f.id];
+}
 
 export const FIELD_TYPES: { id: string; label: string; icon: LucideIcon }[] = [
   { id: "text", label: "Text", icon: Type },
@@ -15,6 +23,9 @@ export const FIELD_TYPES: { id: string; label: string; icon: LucideIcon }[] = [
   { id: "person", label: "Person", icon: User },
   { id: "url", label: "Link", icon: Link2 },
   { id: "file", label: "Datei / Bild", icon: Paperclip },
+  { id: "relation", label: "Verknüpfung", icon: GitBranch },
+  { id: "formula", label: "Formel", icon: FunctionSquare },
+  { id: "rollup", label: "Rollup", icon: Sigma },
 ];
 export const fieldIcon = (t: string): LucideIcon => FIELD_TYPES.find((x) => x.id === t)?.icon ?? (t === "relation" ? GitBranch : Type);
 
@@ -64,14 +75,19 @@ export function plain(f: Field, v: any, people: any[]): string {
     case "multiselect": return (Array.isArray(v) ? v : [v]).join("; ");
     case "person": { const p = people.find((x) => x.id === v); return p ? (p.nick ?? p.display_name) : String(v); }
     case "number": return typeof v === "number" ? String(v).replace(".", ",") : String(v);
-    default: return String(v);
+    case "relation": return (Array.isArray(v) ? v : [v]).join("; ");
+    default: return typeof v === "number" ? String(v).replace(".", ",") : typeof v === "boolean" ? (v ? "Ja" : "Nein") : String(v);
   }
 }
+export const cellPlain = (f: Field, r: Row, people: any[]) => { const c = isCalc(f) ? r.computed?.[f.id] : null; return isErr(c) ? "#FEHLER" : plain(f, rv(r, f), people); };
 
+/** Schützt Zellen vor Formel-Injektion in Excel/Sheets (Zahlen bleiben unverändert). */
+export const csvGuard = (t: string, isNum: boolean) => (!isNum && /^[=+\-@\t\r]/.test(t) ? "'" + t : t);
 export function downloadCsv(name: string, fields: Field[], rows: Row[], people: any[]) {
   const esc = (s: string) => /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  const lines = [fields.map((f) => esc(f.name)).join(";"), ...rows.map((r) => fields.map((f) => esc(plain(f, r.data[f.id], people))).join(";"))];
-  const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const cell = (f: Field, r: Row) => { const v = rv(r, f); return esc(csvGuard(cellPlain(f, r, people), typeof v === "number")); };
+  const lines = [fields.map((f) => esc(csvGuard(f.name, false))).join(";"), ...rows.map((r) => fields.map((f) => cell(f, r)).join(";"))];
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `${name.replace(/[^\p{L}\p{N} _-]/gu, "").trim() || "tabelle"}.csv`;
@@ -86,7 +102,7 @@ export type Sort = { field: string; dir: "asc" | "desc" } | null;
 export function opsFor(t: string): { id: string; label: string; needsValue: boolean }[] {
   const empty = [{ id: "empty", label: "ist leer", needsValue: false }, { id: "notEmpty", label: "ist nicht leer", needsValue: false }];
   switch (t) {
-    case "number": return [{ id: "eq", label: "=", needsValue: true }, { id: "gt", label: ">", needsValue: true }, { id: "lt", label: "<", needsValue: true }, ...empty];
+    case "number": case "formula": case "rollup": return [{ id: "eq", label: "=", needsValue: true }, { id: "gt", label: ">", needsValue: true }, { id: "lt", label: "<", needsValue: true }, { id: "contains", label: "enthält", needsValue: true }, ...empty];
     case "date": return [{ id: "eq", label: "ist am", needsValue: true }, { id: "gt", label: "nach", needsValue: true }, { id: "lt", label: "vor", needsValue: true }, ...empty];
     case "select": case "person": return [{ id: "eq", label: "ist", needsValue: true }, { id: "ne", label: "ist nicht", needsValue: true }, ...empty];
     case "multiselect": return [{ id: "has", label: "enthält", needsValue: true }, ...empty];
@@ -98,7 +114,7 @@ export function opsFor(t: string): { id: string; label: string; needsValue: bool
 export function applyFilters(rows: Row[], fields: Field[], filters: Filter[], sort: Sort, people: any[]) {
   let out = rows.filter((r) => filters.every((fl) => {
     const f = fields.find((x) => x.id === fl.field); if (!f) return true;
-    const v = r.data[f.id];
+    const v = rv(r, f);
     const isEmpty = v == null || v === "" || (Array.isArray(v) && !v.length);
     switch (fl.op) {
       case "empty": return isEmpty;
@@ -108,16 +124,16 @@ export function applyFilters(rows: Row[], fields: Field[], filters: Filter[], so
       case "contains": return plain(f, v, people).toLowerCase().includes(fl.value.toLowerCase());
       case "has": return (Array.isArray(v) ? v : []).includes(fl.value);
       case "ne": return String(v ?? "") !== fl.value;
-      case "eq": return f.type === "number" ? Number(v) === Number(fl.value) : f.type === "text" || f.type === "url" ? String(v ?? "").toLowerCase() === fl.value.toLowerCase() : String(v ?? "") === fl.value;
-      case "gt": return !isEmpty && (f.type === "number" ? Number(v) > Number(fl.value) : String(v) > fl.value);
-      case "lt": return !isEmpty && (f.type === "number" ? Number(v) < Number(fl.value) : String(v) < fl.value);
+      case "eq": return f.type === "number" || (isCalc(f) && typeof v === "number") ? Number(v) === Number(fl.value) : f.type === "text" || f.type === "url" ? String(v ?? "").toLowerCase() === fl.value.toLowerCase() : String(v ?? "") === fl.value;
+      case "gt": return !isEmpty && (f.type === "number" || typeof v === "number" ? Number(v) > Number(fl.value) : String(v) > fl.value);
+      case "lt": return !isEmpty && (f.type === "number" || typeof v === "number" ? Number(v) < Number(fl.value) : String(v) < fl.value);
       default: return true;
     }
   }));
   if (sort) {
     const f = fields.find((x) => x.id === sort.field);
     if (f) {
-      const key = (r: Row) => { const v = r.data[f.id]; if (f.type === "number") return v == null || v === "" ? null : Number(v); if (f.type === "select") { const i = f.options?.indexOf(v) ?? -1; return v ? (i >= 0 ? i : 999) : null; } const s = plain(f, v, people); return s ? s.toLowerCase() : null; };
+      const key = (r: Row) => { const v = rv(r, f); if (f.type === "number" || typeof v === "number") return v == null || v === "" ? null : Number(v); if (f.type === "select") { const i = f.options?.indexOf(v) ?? -1; return v ? (i >= 0 ? i : 999) : null; } const s = plain(f, v, people); return s ? s.toLowerCase() : null; };
       out = [...out].sort((a, b) => {
         const x = key(a), y = key(b);
         if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;

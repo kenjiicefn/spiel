@@ -175,11 +175,6 @@ export async function importRows(uid: string, tid: string, input: unknown) {
 }
 
 export default async function workspaceDb(app: FastifyInstance) {
-  app.addContentTypeParser("application/x-www-form-urlencoded", { parseAs: "string", bodyLimit: 128 * 1024 }, (_req, body, done) => {
-    const out: Record<string, string[]> = {};
-    for (const [k, v] of new URLSearchParams(body as string)) (out[k] ??= []).push(v);
-    done(null, out);
-  });
   data.rowHooks.push((e) => fireRowEvent(e.table, e.rowId, e.action, e.data));
 
   // ---------------------------------------------------------- Relationen

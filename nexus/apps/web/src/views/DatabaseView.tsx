@@ -1,16 +1,17 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Database, Plus, Table2, Columns3, CalendarDays, History, Trash2, Settings2, Sparkles, Search, ArrowUpDown, ArrowUp, ArrowDown, Filter as FilterIcon, X, Download, Maximize2, LayoutGrid, ExternalLink, GripVertical } from "lucide-react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Database, Plus, Table2, Columns3, CalendarDays, History, Trash2, Settings2, Sparkles, Search, ArrowUpDown, ArrowUp, ArrowDown, Filter as FilterIcon, X, Download, Maximize2, LayoutGrid, ExternalLink, GripVertical, ClipboardList, Upload, Webhook, Layers, Pencil, ChevronRight } from "lucide-react";
 import { api, getSocket, fmtTime } from "../api";
-import { useStore, type Channel } from "../store";
+import { useStore, can, P, type Channel } from "../store";
 import { Modal, Button, Input, Textarea, IconButton, EmptyState, Skeleton, Avatar, toast, confirmDialog } from "../components/ui";
 import { motion, AnimatePresence, spring, springSnappy } from "../design/motion";
 import { playUi } from "../design/sounds";
-import { type Field, type Row, type Filter, type Sort, FIELD_TYPES, fieldIcon, OptionPill, CheckBox, fmtNum, isImageUrl, fileNameOf, opsFor, applyFilters, downloadCsv } from "../workspace/dbShared";
+import { type Field, type Row, type Filter, type Sort, FIELD_TYPES, fieldIcon, OptionPill, CheckBox, fmtNum, isImageUrl, fileNameOf, opsFor, applyFilters, downloadCsv, rv, isCalc } from "../workspace/dbShared";
+import { CalcCell, RelationPicker, FieldConfig, ViewsBar, ImportModal, BulkEditModal, FormPanel, IntegrationsModal, fmtCalc, type ViewCfg } from "../workspace/DbExtras";
 import { RecordSheet } from "../workspace/RecordSheet";
 import { Kanban, CalendarView, Gallery } from "../workspace/DbBoards";
 
-type ViewId = "table" | "kanban" | "calendar" | "gallery";
-const VIEWS: [ViewId, typeof Table2, string][] = [["table", Table2, "Tabelle"], ["kanban", Columns3, "Kanban"], ["calendar", CalendarDays, "Kalender"], ["gallery", LayoutGrid, "Galerie"]];
+type ViewId = "table" | "kanban" | "calendar" | "gallery" | "form";
+const VIEWS: [ViewId, typeof Table2, string][] = [["table", Table2, "Tabelle"], ["kanban", Columns3, "Kanban"], ["calendar", CalendarDays, "Kalender"], ["gallery", LayoutGrid, "Galerie"], ["form", ClipboardList, "Formular"]];
 
 export default function DatabaseView({ channel }: { channel: Channel }) {
   const [table, setTable] = useState<any>(null);
@@ -26,7 +27,16 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
   const [sort, setSort] = useState<Sort>(null);
   const [groupId, setGroupId] = useState<string | null>(null);
   const [focusRow, setFocusRow] = useState<string | null>(null);
+  const [aggs, setAggs] = useState<Record<string, string>>({});
+  const [tableGroup, setTableGroup] = useState<string | null>(null);
+  const [savedViews, setSavedViews] = useState<{ id: string; name: string; config: ViewCfg }[]>([]);
+  const [activeView, setActiveView] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [bulkEdit, setBulkEdit] = useState(false);
+  const [integ, setInteg] = useState(false);
   const { members, guildId } = useStore();
+  const guildPerms = useStore((s) => s.guilds.find((g) => g.id === guildId)?.permissions);
+  const canManage = can(channel.permissions ?? guildPerms, P.MANAGE_DATA);
   const people = members[guildId ?? ""] ?? [];
   const tableId = table?.id;
   const load = async () => {
@@ -34,15 +44,27 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
     const r = await api(`/tables/${t.id}/rows${q ? `?q=${encodeURIComponent(q)}` : ""}`);
     setTable(r.table); setRows(r.rows);
   };
-  useEffect(() => { setTable(null); setSelected(new Set()); setFilters([]); setSort(null); setOpenId(null); }, [channel.id]);
+  useEffect(() => { setTable(null); setSelected(new Set()); setFilters([]); setSort(null); setOpenId(null); setActiveView(null); setSavedViews([]); setTableGroup(null); setAggs({}); }, [channel.id]);
+  const loadViews = () => tableId && api(`/tables/${tableId}/views`).then(setSavedViews).catch(() => {});
+  useEffect(() => { loadViews(); }, [tableId]);
   useEffect(() => { const h = setTimeout(() => load().catch((e) => toast(e.message, { kind: "error" })), q ? 220 : 0); return () => clearTimeout(h); }, [channel.id, q]);
   useEffect(() => { localStorage.setItem("nexus.dbview." + channel.id, view); }, [view, channel.id]);
   useEffect(() => {
-    const s = getSocket(); const h = (e: any) => e.tableId === tableId && load();
+    const s = getSocket(); const h = (e: any) => e.tableId === tableId && (load(), loadViews());
     s.on("table:update", h); return () => { s.off("table:update", h); };
   }, [tableId, q]);
   const fields: Field[] = table?.fields ?? [];
   const shown = useMemo(() => applyFilters(rows, fields, filters, sort, people), [rows, fields, filters, sort, people]);
+
+  const curCfg: ViewCfg = { view, filters, sort, groupBy: tableGroup, aggs, kanbanField: groupId };
+  const active = savedViews.find((v) => v.id === activeView);
+  const norm = (c?: ViewCfg) => JSON.stringify({ view: c?.view ?? "table", filters: (c?.filters ?? []).map((f: any) => [f.field, f.op, f.value]), sort: c?.sort ?? null, groupBy: c?.groupBy ?? null, aggs: c?.aggs ?? {}, kanbanField: c?.kanbanField ?? null });
+  const dirty = !!active && norm(active.config) !== norm(curCfg);
+  const applyCfg = (c?: ViewCfg) => {
+    setView((c?.view as ViewId) ?? "table"); setFilters((c?.filters ?? []).map((f: any, i: number) => ({ id: Date.now() + i, field: f.field, op: f.op, value: f.value ?? "" })));
+    setSort(c?.sort ?? null); setTableGroup(c?.groupBy ?? null); setAggs(c?.aggs ?? {}); setGroupId(c?.kanbanField ?? null);
+  };
+  const cleanCfg = () => ({ ...curCfg, filters: filters.map(({ field, op, value }) => ({ field, op, value })) });
 
   if (!table) return (
     <div className="flex-1 flex flex-col min-w-0">
@@ -67,7 +89,8 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
     if (!ids.length) return;
     const ok = await confirmDialog({ title: ids.length === 1 ? "Eintrag löschen?" : `${ids.length} Einträge löschen?`, text: "Das lässt sich im Änderungsverlauf nachvollziehen, aber nicht rückgängig machen.", confirm: "Löschen", danger: true });
     if (!ok) return;
-    await Promise.all(ids.map((id) => api(`/rows/${id}`, { method: "DELETE" }).catch(() => {})));
+    if (ids.length > 1) await api(`/tables/${table.id}/rows/bulk`, { body: { ids, delete: true } }).catch((e) => toast(e.message, { kind: "error" }));
+    else await api(`/rows/${ids[0]}`, { method: "DELETE" }).catch(() => {});
     setSelected(new Set()); setOpenId(null);
     toast(ids.length === 1 ? "Eintrag gelöscht" : `${ids.length} Einträge gelöscht`, { kind: "success" });
     load();
@@ -94,12 +117,21 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
         </div>
         <IconButton label="Claude fragen" onClick={() => setAskClaude(true)} className="!text-claude"><Sparkles size={17} /></IconButton>
         <IconButton label="Als CSV exportieren" onClick={() => exportCsv(shown)}><Download size={17} /></IconButton>
+        {canManage && <IconButton label="CSV importieren" onClick={() => setImporting(true)}><Upload size={17} /></IconButton>}
+        {canManage && <IconButton label="Webhooks und API" onClick={() => setInteg(true)}><Webhook size={17} /></IconButton>}
         <IconButton label="Felder" onClick={() => setEditFields(true)}><Settings2 size={17} /></IconButton>
         <IconButton label="Verlauf" onClick={async () => setHist(await api(`/tables/${table.id}/history`))}><History size={17} /></IconButton>
         <Button icon={<Plus size={15} />} onClick={() => addRow()} className="max-md:order-2 max-md:ml-auto">Neu</Button>
       </header>
 
+      <ViewsBar views={savedViews} activeId={activeView} dirty={dirty} canEdit={canManage}
+        onPick={(v) => { setActiveView(v?.id ?? null); applyCfg(v?.config); }}
+        onSave={async (name) => { try { const r = await api(`/tables/${table.id}/views`, { body: { name, config: cleanCfg() } }); await loadViews(); setActiveView(r.id); toast("Ansicht gespeichert", { kind: "success" }); } catch (e: any) { toast(e.message, { kind: "error" }); } }}
+        onUpdate={async (id) => { await api(`/views/${id}`, { method: "PATCH", body: { config: cleanCfg() } }).catch((e) => toast(e.message, { kind: "error" })); loadViews(); toast("Ansicht aktualisiert", { kind: "success" }); }}
+        onRename={async (id, name) => { await api(`/views/${id}`, { method: "PATCH", body: { name } }).catch((e) => toast(e.message, { kind: "error" })); loadViews(); }}
+        onDelete={async (id) => { if (await confirmDialog({ title: "Ansicht löschen?", text: "Die Einträge bleiben erhalten.", confirm: "Löschen", danger: true })) { await api(`/views/${id}`, { method: "DELETE" }); setActiveView(null); loadViews(); } }} />
       <Toolbar fields={fields} filters={filters} setFilters={setFilters} sort={sort} setSort={setSort} people={people}
+        groupBy={view === "table" ? tableGroup : undefined} setGroupBy={setTableGroup}
         extra={view === "kanban" && selectFields.length > 1 ? (
           <label className="flex items-center gap-1.5 text-[12.5px] text-fg-muted">Gruppieren nach
             <select value={group?.id} onChange={(e) => setGroupId(e.target.value)} className="h-7 rounded-lg bg-bg-3 border border-[var(--separator)] px-2 text-[12.5px] text-fg-strong outline-none">{selectFields.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}</select>
@@ -109,8 +141,9 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
       <div className="flex-1 overflow-auto px-4 md:px-5 pb-5 relative">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={view} className="min-h-full" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
+            {view === "form" && <FormPanel table={table} people={people} guildId={guildId} canManage={canManage} onSubmitted={load} />}
             {view === "table" && (
-              <TableGrid table={table} fields={fields} rows={shown} total={rows.length} people={people} sort={sort} setSort={setSort} selected={selected} setSelected={setSelected}
+              <TableGrid table={table} fields={fields} rows={shown} total={rows.length} people={people} sort={sort} setSort={setSort} selected={selected} setSelected={setSelected} groupBy={tableGroup} aggs={aggs} setAggs={setAggs}
                 onUpdate={update} onOpen={(r) => setOpenId(r.id)} onAdd={() => addRow()} focusRow={focusRow} onFocused={() => setFocusRow(null)}
                 onClearFilters={() => { setFilters([]); setQ(""); }} />
             )}
@@ -128,6 +161,7 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
             initial={{ opacity: 0, y: 20, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 14, scale: 0.97 }} transition={spring}>
             <span className="text-[13px] font-medium text-fg-strong tabular-nums mr-2">{selected.size} ausgewählt</span>
             <Button kind="ghost" size="sm" icon={<Download size={13} />} onClick={() => exportCsv(rows.filter((r) => selected.has(r.id)))}>CSV</Button>
+            {canManage && <Button kind="ghost" size="sm" icon={<Pencil size={13} />} onClick={() => setBulkEdit(true)}>Bearbeiten</Button>}
             <Button kind="ghost" size="sm" icon={<Trash2 size={13} />} className="!text-danger" onClick={() => deleteRows([...selected])}>Löschen</Button>
             <IconButton label="Auswahl aufheben" size="sm" onClick={() => setSelected(new Set())}><X size={15} /></IconButton>
           </motion.div>
@@ -135,11 +169,14 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
       </AnimatePresence>
 
       <AnimatePresence>
-        {openRow && <RecordSheet key={openRow.id} row={openRow} fields={fields} people={people} guildId={guildId} onClose={() => setOpenId(null)}
+        {openRow && <RecordSheet key={openRow.id} tableId={table.id} row={openRow} fields={fields} people={people} guildId={guildId} onClose={() => setOpenId(null)}
           onUpdate={(fid, v) => update(openRow.id, fid, v)} onDelete={() => deleteRows([openRow.id])} />}
       </AnimatePresence>
       {hist && <HistoryModal hist={hist} fields={fields} onClose={() => setHist(null)} />}
-      {editFields && <FieldEditor table={table} onClose={() => { setEditFields(false); load(); }} />}
+      {editFields && <FieldEditor table={table} guildId={guildId} onClose={() => { setEditFields(false); load(); }} />}
+      {importing && <ImportModal table={table} onClose={() => setImporting(false)} onDone={load} />}
+      {bulkEdit && <BulkEditModal table={table} ids={[...selected]} people={people} guildId={guildId} onClose={() => setBulkEdit(false)} onDone={() => { load(); setSelected(new Set()); }} />}
+      {integ && <IntegrationsModal table={table} onClose={() => setInteg(false)} />}
       {askClaude && <AskClaude table={table} guildId={guildId} onClose={() => setAskClaude(false)} />}
     </div>
   );
@@ -179,7 +216,8 @@ function Popover({ open, onClose, children, className = "" }: { open: boolean; o
 }
 
 const chip = "press h-7 px-2.5 rounded-full text-[12.5px] font-medium flex items-center gap-1.5 transition-colors";
-function Toolbar({ fields, filters, setFilters, sort, setSort, people, extra }: { fields: Field[]; filters: Filter[]; setFilters: (f: Filter[]) => void; sort: Sort; setSort: (s: Sort) => void; people: any[]; extra?: ReactNode }) {
+function Toolbar({ fields, filters, setFilters, sort, setSort, people, extra, groupBy, setGroupBy }: { fields: Field[]; filters: Filter[]; setFilters: (f: Filter[]) => void; sort: Sort; setSort: (s: Sort) => void; people: any[]; extra?: ReactNode; groupBy?: string | null; setGroupBy?: (g: string | null) => void }) {
+  const [grouping, setGrouping] = useState(false);
   const [adding, setAdding] = useState(false);
   const [sorting, setSorting] = useState(false);
   const [draft, setDraft] = useState<{ field: string; op: string; value: string }>({ field: fields[0]?.id ?? "", op: "", value: "" });
@@ -221,6 +259,20 @@ function Toolbar({ fields, filters, setFilters, sort, setSort, people, extra }: 
           })}
         </Popover>
       </div>
+      {groupBy !== undefined && setGroupBy && (
+        <div className="relative">
+          <button className={`${chip} ${groupBy ? "bg-brand/15 text-brand" : "text-fg-muted hover:text-fg-strong hover:bg-bg-hover"}`} onClick={() => setGrouping(!grouping)}>
+            <Layers size={13} />{groupBy ? `Gruppiert: ${fields.find((f) => f.id === groupBy)?.name ?? ""}` : "Gruppieren"}
+            {groupBy && <span role="button" aria-label="Gruppierung entfernen" onClick={(e) => { e.stopPropagation(); setGroupBy(null); }} className="ml-0.5 opacity-70 hover:opacity-100"><X size={12} /></span>}
+          </button>
+          <Popover open={grouping} onClose={() => setGrouping(false)} className="w-56">
+            <div className="section-label px-2 pb-1">Gruppieren nach</div>
+            {fields.filter((f) => !["file", "relation"].includes(f.type) || f.type === "relation").map((f) => { const I = fieldIcon(f.type); return (
+              <button key={f.id} onClick={() => { setGroupBy(f.id); setGrouping(false); }} className={`w-full flex items-center gap-2 px-2 h-8 rounded-lg text-[13px] text-left hover:bg-bg-hover ${groupBy === f.id ? "text-brand font-medium" : "text-fg"}`}><I size={13} className="text-fg-subtle shrink-0" />{f.name}</button>
+            ); })}
+          </Popover>
+        </div>
+      )}
       <span className="w-px h-4 bg-[var(--separator)]" />
       <AnimatePresence initial={false}>
         {filters.map((fl) => (
@@ -253,9 +305,32 @@ function Toolbar({ fields, filters, setFilters, sort, setSort, people, extra }: 
   );
 }
 
+// ---------------------------------------------------------------- Zusammenfassungen
+const AGG_LABEL: Record<string, string> = { sum: "Summe", avg: "Durchschnitt", min: "Minimum", max: "Maximum", count: "Anzahl", countValues: "Ausgefüllt" };
+const isNumField = (f: Field, rows: Row[]) => f.type === "number" || (isCalc(f) && rows.some((r) => typeof rv(r, f) === "number"));
+function aggOf(rows: Row[], f: Field, agg: string): number | null {
+  if (agg === "count") return rows.length;
+  const vs = rows.map((r) => rv(r, f)).filter((v) => v != null && v !== "");
+  if (agg === "countValues") return vs.length;
+  const ns = vs.map(Number).filter((n) => !Number.isNaN(n));
+  if (!ns.length) return null;
+  return agg === "avg" ? ns.reduce((a, b) => a + b, 0) / ns.length : agg === "min" ? Math.min(...ns) : agg === "max" ? Math.max(...ns) : ns.reduce((a, b) => a + b, 0);
+}
+function groupRows(rows: Row[], f: Field | undefined): { key: string; rows: Row[] }[] {
+  if (!f) return [{ key: "", rows }];
+  const m = new Map<string, Row[]>();
+  for (const r of rows) {
+    const v = rv(r, f); const keys = Array.isArray(v) ? (v.length ? v.map(String) : [""]) : [v == null || v === "" ? "" : f.type === "checkbox" ? (v ? "Ja" : "Nein") : String(v)];
+    for (const k of keys) { if (!m.has(k)) m.set(k, []); m.get(k)!.push(r); }
+  }
+  const out = [...m.entries()].map(([key, rs]) => ({ key, rows: rs }));
+  out.sort((a, b) => { if (a.key === "") return 1; if (b.key === "") return -1; if (f.type === "select" && f.options) return (f.options.indexOf(a.key) + 1 || 999) - (f.options.indexOf(b.key) + 1 || 999); return a.key.localeCompare(b.key, "de", { numeric: true }); });
+  return out;
+}
+
 // ---------------------------------------------------------------- Tabelle
-function TableGrid({ table, fields, rows, total, people, sort, setSort, selected, setSelected, onUpdate, onOpen, onAdd, focusRow, onFocused, onClearFilters }: {
-  table: any; fields: Field[]; rows: Row[]; total: number; people: any[]; sort: Sort; setSort: (s: Sort) => void; selected: Set<string>; setSelected: (s: Set<string>) => void;
+function TableGrid({ table, fields, rows, total, people, sort, setSort, selected, setSelected, onUpdate, onOpen, onAdd, focusRow, onFocused, onClearFilters, groupBy, aggs, setAggs }: {
+  groupBy: string | null; aggs: Record<string, string>; setAggs: (a: Record<string, string>) => void; table: any; fields: Field[]; rows: Row[]; total: number; people: any[]; sort: Sort; setSort: (s: Sort) => void; selected: Set<string>; setSelected: (s: Set<string>) => void;
   onUpdate: (rid: string, fid: string, v: any) => void; onOpen: (r: Row) => void; onAdd: () => void; focusRow: string | null; onFocused: () => void; onClearFilters: () => void;
 }) {
   const lsKey = "nexus.dbcols." + table.id;
@@ -278,8 +353,35 @@ function TableGrid({ table, fields, rows, total, people, sort, setSort, selected
   };
   const allSel = rows.length > 0 && rows.every((r) => selected.has(r.id));
   const someSel = rows.some((r) => selected.has(r.id));
-  const nums = fields.filter((f) => f.type === "number");
   const totalWidth = 44 + fields.reduce((s, f, i) => s + w(f, i), 0) + 48;
+  const gf = groupBy ? fields.find((f) => f.id === groupBy) : undefined;
+  const groups = useMemo(() => groupRows(rows, gf), [rows, gf]);
+  const [collapsedG, setCollapsedG] = useState<Set<string>>(new Set());
+  const fmtAgg = (f: Field, n: number | null) => (n == null ? "–" : f.type === "number" || isCalc(f) ? fmtCalc(f, n) : fmtNum(n));
+      const renderRow = (r: Row) => {
+            const sel = selected.has(r.id);
+            return (
+              <tr key={r.id} data-row={r.id} className={`group/row transition-colors ${sel ? "bg-brand/10" : "hover:bg-bg-hover"}`}>
+                <td className="border-b border-[var(--separator)] h-10">
+                  <div className={`flex justify-center ${sel ? "" : "opacity-0 group-hover/row:opacity-100 focus-within:opacity-100"}`}>
+                    <CheckBox checked={sel} label="Eintrag auswählen" onChange={(v) => { const n = new Set(selected); if (v) n.add(r.id); else n.delete(r.id); setSelected(n); }} />
+                  </div>
+                </td>
+                {fields.map((f, i) => (
+                  <td key={f.id} className="border-b border-[var(--separator)] p-0 h-10 relative">
+                    <Cell r={r} f={f} people={people} onUpdate={onUpdate} tableId={table.id} />
+                    {i === 0 && (
+                      <button onClick={() => onOpen(r)} className="absolute right-1.5 top-1/2 -translate-y-1/2 h-6 px-1.5 rounded-md text-[11.5px] font-medium flex items-center gap-1 opacity-0 group-hover/row:opacity-100 glass-strong shadow-1 text-fg-muted hover:text-fg-strong">
+                        <Maximize2 size={11} />Öffnen
+                      </button>
+                    )}
+                  </td>
+                ))}
+                <td className="border-b border-[var(--separator)]" />
+              </tr>
+            );
+      };
+
   return (
     <div className="rounded-2xl border border-[var(--separator)] overflow-hidden" style={{ background: "var(--glass-subtle)", minWidth: "min-content" }}>
       <table className="text-[13.5px] border-separate border-spacing-0 table-fixed" style={{ width: Math.max(totalWidth, 0), minWidth: "100%" }}>
@@ -309,27 +411,24 @@ function TableGrid({ table, fields, rows, total, people, sort, setSort, selected
           </tr>
         </thead>
         <tbody ref={bodyRef}>
-          {rows.map((r) => {
-            const sel = selected.has(r.id);
+          {groups.map((g) => {
+            const open = !collapsedG.has(g.key);
             return (
-              <tr key={r.id} data-row={r.id} className={`group/row transition-colors ${sel ? "bg-brand/10" : "hover:bg-bg-hover"}`}>
-                <td className="border-b border-[var(--separator)] h-10">
-                  <div className={`flex justify-center ${sel ? "" : "opacity-0 group-hover/row:opacity-100 focus-within:opacity-100"}`}>
-                    <CheckBox checked={sel} label="Eintrag auswählen" onChange={(v) => { const n = new Set(selected); if (v) n.add(r.id); else n.delete(r.id); setSelected(n); }} />
-                  </div>
-                </td>
-                {fields.map((f, i) => (
-                  <td key={f.id} className="border-b border-[var(--separator)] p-0 h-10 relative">
-                    <Cell r={r} f={f} people={people} onUpdate={onUpdate} />
-                    {i === 0 && (
-                      <button onClick={() => onOpen(r)} className="absolute right-1.5 top-1/2 -translate-y-1/2 h-6 px-1.5 rounded-md text-[11.5px] font-medium flex items-center gap-1 opacity-0 group-hover/row:opacity-100 glass-strong shadow-1 text-fg-muted hover:text-fg-strong">
-                        <Maximize2 size={11} />Öffnen
-                      </button>
-                    )}
-                  </td>
-                ))}
-                <td className="border-b border-[var(--separator)]" />
-              </tr>
+              <Fragment key={"g" + g.key}>
+                {gf && (
+                  <tr className="bg-bg-3/50">
+                    <td className="h-9 border-b border-[var(--separator)]"><button aria-label={open ? "Gruppe zuklappen" : "Gruppe aufklappen"} onClick={() => { const n = new Set(collapsedG); if (open) n.add(g.key); else n.delete(g.key); setCollapsedG(n); }} className="w-full h-9 flex items-center justify-center text-fg-muted hover:text-fg-strong"><motion.span animate={{ rotate: open ? 90 : 0 }} transition={springSnappy} className="flex"><ChevronRight size={14} /></motion.span></button></td>
+                    {fields.map((f, i) => (
+                      <td key={f.id} className={`h-9 px-3 border-b border-[var(--separator)] text-[12.5px] ${i > 0 ? "text-right tabular-nums text-fg-muted" : ""}`}>
+                        {i === 0 ? <span className="flex items-center gap-2">{gf.type === "select" && g.key ? <OptionPill value={g.key} options={gf.options} small /> : <b className="text-fg-strong">{g.key || "(leer)"}</b>}<span className="text-fg-subtle font-normal">{g.rows.length}</span></span>
+                          : isNumField(f, rows) ? <span title={AGG_LABEL[aggs[f.id] ?? "sum"]}>{fmtAgg(f, aggOf(g.rows, f, aggs[f.id] ?? "sum"))}</span> : null}
+                      </td>
+                    ))}
+                    <td className="border-b border-[var(--separator)]" />
+                  </tr>
+                )}
+                {open && g.rows.map(renderRow)}
+              </Fragment>
             );
           })}
           <tr>
@@ -338,13 +437,20 @@ function TableGrid({ table, fields, rows, total, people, sort, setSort, selected
             </td>
           </tr>
         </tbody>
-        {nums.length > 0 && rows.length > 0 && (
+        {rows.length > 0 && fields.some((f) => isNumField(f, rows)) && (
           <tfoot>
             <tr className="text-[12px] text-fg-muted">
               <td className="h-9 border-t border-[var(--separator)]" />
               {fields.map((f) => (
-                <td key={f.id} className={`h-9 px-3 border-t border-[var(--separator)] tabular-nums ${f.type === "number" ? "text-right" : ""}`}>
-                  {f.type === "number" ? <><span className="text-fg-subtle mr-1.5">Summe</span><span className="text-fg-strong font-medium">{fmtNum(rows.reduce((s, r) => s + (Number(r.data[f.id]) || 0), 0))}</span></> : null}
+                <td key={f.id} className={`h-9 px-3 border-t border-[var(--separator)] tabular-nums ${isNumField(f, rows) ? "text-right" : ""}`}>
+                  {isNumField(f, rows) ? (
+                    <span className="inline-flex items-center gap-1.5 justify-end">
+                      <select aria-label={`Berechnung ${f.name}`} value={aggs[f.id] ?? "sum"} onChange={(e) => setAggs({ ...aggs, [f.id]: e.target.value })} className="bg-transparent text-fg-subtle outline-none cursor-pointer hover:text-fg text-[12px]">
+                        {Object.entries(AGG_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                      </select>
+                      <span className="text-fg-strong font-medium">{fmtAgg(f, aggOf(rows, f, aggs[f.id] ?? "sum"))}</span>
+                    </span>
+                  ) : null}
                 </td>
               ))}
               <td className="border-t border-[var(--separator)]" />
@@ -362,12 +468,14 @@ function TableGrid({ table, fields, rows, total, people, sort, setSort, selected
 }
 
 /** Inline-Bearbeitung einer Zelle. Texteingaben sind echte <input>-Felder (Tastatur, E2E). */
-function Cell({ r, f, people, onUpdate }: { r: Row; f: Field; people: any[]; onUpdate: (rid: string, fid: string, v: any) => void }) {
+function Cell({ r, f, people, onUpdate, tableId }: { r: Row; f: Field; people: any[]; onUpdate: (rid: string, fid: string, v: any) => void; tableId: string }) {
   const v = r.data[f.id];
   const k = r.id + f.id + JSON.stringify(v ?? null);
   const inp = "w-full h-10 bg-transparent outline-none px-3 rounded-none focus:bg-bg-0/40 focus:shadow-[inset_0_0_0_2px_var(--brand)] transition-shadow";
   const keys = (e: React.KeyboardEvent<HTMLInputElement>) => { if (e.key === "Enter") e.currentTarget.blur(); if (e.key === "Escape") { e.currentTarget.value = v ?? ""; e.currentTarget.blur(); } };
   switch (f.type) {
+    case "formula": case "rollup": return <CalcCell r={r} f={f} />;
+    case "relation": return <RelationPicker compact tableId={tableId} field={f} value={Array.isArray(v) ? v : []} links={r.links?.[f.id] ?? []} onChange={(x) => onUpdate(r.id, f.id, x)} />;
     case "checkbox": return <div className="h-10 px-3 flex items-center"><CheckBox checked={!!v} label={f.name} onChange={(x) => onUpdate(r.id, f.id, x)} /></div>;
     case "select": return (
       <div className="relative h-10 px-2.5 flex items-center">
@@ -457,8 +565,10 @@ function AskClaude({ table, guildId, onClose }: { table: any; guildId: string | 
   );
 }
 
-function FieldEditor({ table, onClose }: { table: any; onClose: () => void }) {
+function FieldEditor({ table, guildId, onClose }: { table: any; guildId: string | null; onClose: () => void }) {
   const [fields, setFields] = useState<any[]>(table.fields);
+  const [tables, setTables] = useState<any[]>([]);
+  useEffect(() => { if (guildId) api(`/guilds/${guildId}/tables`).then(setTables).catch(() => {}); }, [guildId]);
   const [name, setName] = useState(table.name);
   const [dragI, setDragI] = useState<number | null>(null);
   const upd = (i: number, p: any) => setFields(fields.map((f, j) => (j === i ? { ...f, ...p } : f)));
@@ -479,7 +589,8 @@ function FieldEditor({ table, onClose }: { table: any; onClose: () => void }) {
             <GripVertical size={15} className="text-fg-subtle mt-2.5 cursor-grab shrink-0" />
             <div className="flex-1 min-w-0 grid grid-cols-[1fr_170px] gap-2">
               <input className="field !h-9" value={f.name} aria-label="Feldname" onChange={(e) => upd(i, { name: e.target.value, id: f.id || e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 40) })} />
-              <select className="field !h-9" value={f.type} aria-label="Feldtyp" onChange={(e) => upd(i, { type: e.target.value })}>{FIELD_TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}{f.type === "relation" && <option value="relation">Verknüpfung</option>}</select>
+              <select className="field !h-9" value={f.type} aria-label="Feldtyp" onChange={(e) => upd(i, { type: e.target.value })}>{FIELD_TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select>
+              <FieldConfig field={f} fields={fields} tables={tables} onChange={(p) => upd(i, p)} />
               {(f.type === "select" || f.type === "multiselect") && (
                 <div className="col-span-2">
                   <input className="field !h-9" placeholder="Optionen, mit Komma getrennt" defaultValue={(f.options ?? []).join(", ")} onBlur={(e) => upd(i, { options: e.target.value.split(",").map((s: string) => s.trim()).filter(Boolean) })} />

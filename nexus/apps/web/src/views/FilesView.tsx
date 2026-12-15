@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HardDrive, Folder, Upload, FolderPlus, Download, Trash2, ChevronRight, Search, History, LayoutGrid, List, Pencil, X, FolderUp, ArrowUp, ArrowDown, Play, UploadCloud } from "lucide-react";
+import { HardDrive, Folder, Upload, FolderPlus, Download, Trash2, ChevronRight, Search, History, LayoutGrid, List, Pencil, X, FolderUp, ArrowUp, ArrowDown, Play, UploadCloud, Share2, FolderInput, HardDrive as Drive2 } from "lucide-react";
 import { api, fmtBytes, fmtTime, fileUrl, getSocket } from "../api";
 import { uploadFile } from "../upload";
 import { useStore, can, P, type Channel } from "../store";
@@ -8,6 +8,7 @@ import { motion, AnimatePresence, spring, springSnappy } from "../design/motion"
 import { CheckBox } from "../workspace/dbShared";
 import { kindOf, KIND_STYLE, KindTile } from "../workspace/fileKinds";
 import { FileLightbox } from "../workspace/FileLightbox";
+import { ShareModal, TrashModal, StorageModal, MoveModal } from "../workspace/FilesExtras";
 
 type SortKey = "name" | "size" | "date";
 
@@ -25,6 +26,10 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
   const [newFolder, setNewFolder] = useState(false);
   const [rename, setRename] = useState<any>(null);
   const [dropTarget, setDropTarget] = useState<string | null>(null);
+  const [shareFile, setShareFile] = useState<any>(null);
+  const [trashOpen, setTrashOpen] = useState(false);
+  const [storageOpen, setStorageOpen] = useState(false);
+  const [moveOpen, setMoveOpen] = useState(false);
   const dragDepth = useRef(0);
   const guild = useStore((s) => s.guilds.find((g) => g.id === guildId));
   const canManage = can(guild?.permissions, P.MANAGE_DATA);
@@ -63,10 +68,10 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
 
   const del = async (list: any[]) => {
     if (!list.length) return;
-    const ok = await confirmDialog({ title: list.length === 1 ? `„${list[0].name}“ löschen?` : `${list.length} Dateien löschen?`, text: "Alle Versionen werden endgültig entfernt.", confirm: "Löschen", danger: true });
+    const ok = await confirmDialog({ title: list.length === 1 ? `„${list[0].name}“ löschen?` : `${list.length} Dateien löschen?`, text: "Die Dateien landen im Papierkorb und lassen sich 30 Tage lang wiederherstellen.", confirm: "Löschen", danger: true });
     if (!ok) return;
     await Promise.all(list.map((f) => api(`/files/${f.id}?allVersions=1`, { method: "DELETE" }).catch((e) => toast(e.message, { kind: "error" }))));
-    setSel(new Set()); toast(list.length === 1 ? "Datei gelöscht" : `${list.length} Dateien gelöscht`, { kind: "success" }); load();
+    setSel(new Set()); toast(list.length === 1 ? "Datei in den Papierkorb verschoben" : `${list.length} Dateien in den Papierkorb verschoben`, { kind: "success" }); load();
   };
   const downloadAll = (list: any[]) => list.forEach((f, i) => setTimeout(() => { const a = document.createElement("a"); a.href = fileUrl(f.id, f.name) + "?download=1"; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }, i * 250));
   const moveTo = async (fileId: string, target: string) => {
@@ -95,6 +100,8 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
           {q && <button aria-label="Suche leeren" onClick={() => setQ("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg"><X size={13} /></button>}
         </div>
         <span className="max-sm:order-3"><Segmented size="sm" value={layout} onChange={setLayout} options={[{ value: "grid", label: <span className="flex items-center gap-1"><LayoutGrid size={13} />Raster</span> }, { value: "list", label: <span className="flex items-center gap-1"><List size={13} />Liste</span> }]} /></span>
+        <IconButton label="Speicher" onClick={() => setStorageOpen(true)}><Drive2 size={17} /></IconButton>
+        <IconButton label={usage?.trashCount ? `Papierkorb (${usage.trashCount})` : "Papierkorb"} onClick={() => setTrashOpen(true)}><Trash2 size={17} /></IconButton>
         <IconButton label="Neuer Ordner" onClick={() => setNewFolder(true)}><FolderPlus size={17} /></IconButton>
         <label className="press h-9 w-9 max-sm:hidden rounded-[10px] flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover cursor-pointer" title="Ganzen Ordner hochladen" aria-label="Ganzen Ordner hochladen">
           <FolderUp size={17} /><input type="file" hidden {...({ webkitdirectory: "" } as any)} onChange={(e) => { e.target.files && upload(e.target.files); e.target.value = ""; }} />
@@ -148,7 +155,7 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
               {files.map((f, i) => (
                 <FileCard key={f.id} f={f} selected={sel.has(f.id)} anySelected={sel.size > 0} canManage={canManage}
                   onSelect={(v) => toggle(f.id, v)} onOpen={() => setPreview(i)} onDelete={() => del([f])} onRename={() => setRename(f)}
-                  onVersions={async () => setVersions(await api(`/files/${f.id}/versions`))} />
+                  onShare={() => setShareFile(f)} onVersions={async () => setVersions(await api(`/files/${f.id}/versions`))} />
               ))}
             </motion.div>
           </>
@@ -190,7 +197,7 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
                       <td className="border-b border-[var(--separator)] max-w-0">
                         <button onClick={() => setPreview(i)} className="flex items-center gap-2.5 text-left min-w-0 w-full">
                           {k === "image" ? <img src={fileUrl(f.id, f.name)} alt="" loading="lazy" className="w-7 h-7 rounded-md object-cover shrink-0" /> : <KindTile kind={k} size={28} />}
-                          <span className="truncate text-fg-strong hover:underline">{f.name}</span>
+                          <span className="min-w-0"><span className="block truncate text-fg-strong hover:underline">{f.name}</span>{f.match && <span className="block truncate text-[11.5px] text-fg-muted">…{f.match}…</span>}</span>
                           {f.versions > 1 && <span className="text-[11px] text-fg-subtle shrink-0">v{f.version}</span>}
                         </button>
                       </td>
@@ -198,7 +205,7 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
                       <td className="border-b border-[var(--separator)] text-fg-muted truncate">{f.uploader_name} · {fmtTime(f.created_at)}</td>
                       <td className="border-b border-[var(--separator)] pr-2">
                         <div className="flex justify-end gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <FileActions f={f} canManage={canManage} onDelete={() => del([f])} onRename={() => setRename(f)} onVersions={async () => setVersions(await api(`/files/${f.id}/versions`))} />
+                          <FileActions f={f} canManage={canManage} onDelete={() => del([f])} onRename={() => setRename(f)} onShare={() => setShareFile(f)} onVersions={async () => setVersions(await api(`/files/${f.id}/versions`))} />
                         </div>
                       </td>
                     </tr>
@@ -232,6 +239,7 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
             initial={{ opacity: 0, y: 20, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 14, scale: 0.97 }} transition={spring}>
             <span className="text-[13px] font-medium text-fg-strong tabular-nums mr-2">{selected.length} ausgewählt · {fmtBytes(selected.reduce((s, f) => s + f.size, 0))}</span>
             <Button kind="ghost" size="sm" icon={<Download size={13} />} onClick={() => downloadAll(selected)}>Herunterladen</Button>
+            {canManage && <Button kind="ghost" size="sm" icon={<FolderInput size={13} />} onClick={() => setMoveOpen(true)}>Verschieben</Button>}
             {canManage && <Button kind="ghost" size="sm" icon={<Trash2 size={13} />} className="!text-danger" onClick={() => del(selected)}>Löschen</Button>}
             <IconButton label="Auswahl aufheben" size="sm" onClick={() => setSel(new Set())}><X size={15} /></IconButton>
           </motion.div>
@@ -252,9 +260,16 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
           </div>
         </Modal>
       )}
+      {shareFile && <ShareModal file={shareFile} onClose={() => setShareFile(null)} />}
+      {trashOpen && <TrashModal guildId={guildId} canManage={canManage} onClose={() => setTrashOpen(false)} onChanged={load} />}
+      {storageOpen && <StorageModal guildId={guildId} onClose={() => setStorageOpen(false)} onTrash={() => { setStorageOpen(false); setTrashOpen(true); }} />}
+      {moveOpen && <MoveModal count={selected.length} folders={subfolders.map(path)} current={folder} onClose={() => setMoveOpen(false)} onMove={async (to) => {
+        setMoveOpen(false);
+        try { await api(`/guilds/${guildId}/files/bulk`, { body: { action: "move", ids: selected.map((f) => f.id), folder: to } }); setSel(new Set()); toast("Verschoben", { kind: "success" }); load(); } catch (e: any) { toast(e.message, { kind: "error" }); }
+      }} />}
       {newFolder && <NameDialog title="Neuer Ordner" label="Name des Ordners" confirm="Anlegen" initial="" icon={<FolderPlus size={18} />}
         hint="Der Ordner bleibt bestehen, sobald du eine Datei hineinlegst."
-        onClose={() => setNewFolder(false)} onSubmit={(n) => { const name = n.replace(/\//g, "-").trim(); if (name) { setExtraFolders([...extraFolders, name]); setFolder(path(name)); } setNewFolder(false); }} />}
+        onClose={() => setNewFolder(false)} onSubmit={(n) => { const name = n.replace(/\//g, "-").trim(); if (name) { const full = path(name); api(`/guilds/${guildId}/folders`, { body: { path: full } }).then(() => load()).catch(() => {}); setExtraFolders([...extraFolders, name]); setFolder(full); } setNewFolder(false); }} />}
       {rename && <NameDialog title="Umbenennen" label="Dateiname" confirm="Umbenennen" initial={rename.name} icon={<Pencil size={18} />}
         onClose={() => setRename(null)} onSubmit={async (n) => {
           const name = n.trim(); const f = rename; setRename(null);
@@ -286,21 +301,22 @@ function FolderTile({ name, hot, onOpen, onDragState, onDropFile }: { name: stri
   );
 }
 
-function FileActions({ f, canManage, onDelete, onRename, onVersions, dark }: { f: any; canManage: boolean; onDelete: () => void; onRename: () => void; onVersions: () => void; dark?: boolean }) {
+function FileActions({ f, canManage, onDelete, onRename, onVersions, onShare, dark }: { f: any; canManage: boolean; onDelete: () => void; onRename: () => void; onVersions: () => void; onShare?: () => void; dark?: boolean }) {
   const cls = dark ? "!text-white/90 hover:!bg-black/40" : "";
   return (
     <>
       {f.versions > 1 && <IconButton label={`${f.versions} Versionen`} size="sm" className={cls} onClick={(e) => { e.stopPropagation(); onVersions(); }}><History size={14} /></IconButton>}
       <a href={fileUrl(f.id, f.name) + "?download=1"} onClick={(e) => e.stopPropagation()} aria-label="Herunterladen" title="Herunterladen"
         className={`press w-7 h-7 rounded-lg inline-flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover ${cls}`}><Download size={14} /></a>
+      {canManage && onShare && <IconButton label="Teilen" size="sm" className={cls} onClick={(e) => { e.stopPropagation(); onShare(); }}><Share2 size={14} /></IconButton>}
       {canManage && <IconButton label="Umbenennen" size="sm" className={cls} onClick={(e) => { e.stopPropagation(); onRename(); }}><Pencil size={13} /></IconButton>}
       {canManage && <IconButton label="Löschen" size="sm" tone="danger" className={dark ? "!text-white/90 hover:!bg-danger/70" : ""} onClick={(e) => { e.stopPropagation(); onDelete(); }}><Trash2 size={14} /></IconButton>}
     </>
   );
 }
 
-function FileCard({ f, selected, anySelected, canManage, onSelect, onOpen, onDelete, onRename, onVersions }: {
-  f: any; selected: boolean; anySelected: boolean; canManage: boolean; onSelect: (v: boolean) => void; onOpen: () => void; onDelete: () => void; onRename: () => void; onVersions: () => void;
+function FileCard({ f, selected, anySelected, canManage, onSelect, onOpen, onDelete, onRename, onVersions, onShare }: {
+  onShare?: () => void; f: any; selected: boolean; anySelected: boolean; canManage: boolean; onSelect: (v: boolean) => void; onOpen: () => void; onDelete: () => void; onRename: () => void; onVersions: () => void;
 }) {
   const k = kindOf(f);
   const st = KIND_STYLE[k];
@@ -329,11 +345,12 @@ function FileCard({ f, selected, anySelected, canManage, onSelect, onOpen, onDel
           <span className="flex rounded-[7px] p-[3px]" style={{ background: "var(--glass-strong)" }}><CheckBox label="Datei auswählen" checked={selected} onChange={onSelect} /></span>
         </div>
         <div className="absolute top-1.5 right-1.5 flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg p-0.5" style={{ background: "var(--glass-strong)" }} onClick={(e) => e.stopPropagation()}>
-          <FileActions f={f} canManage={canManage} onDelete={onDelete} onRename={onRename} onVersions={onVersions} />
+          <FileActions f={f} canManage={canManage} onDelete={onDelete} onRename={onRename} onVersions={onVersions} onShare={onShare} />
         </div>
       </div>
       <div className="px-3 py-2.5 min-w-0">
         <div className="text-[13px] font-medium text-fg-strong truncate">{f.name}</div>
+        {f.match && <div className="text-[11.5px] text-fg-muted truncate">…{f.match}…</div>}
         <div className="text-[11.5px] text-fg-subtle truncate tabular-nums">{fmtBytes(f.size)} · {fmtTime(f.created_at)}{f.versions > 1 ? ` · v${f.version}` : ""}</div>
       </div>
     </div>

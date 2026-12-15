@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, FileText, Plus, Trash2, Pencil, Bold, Italic, Heading2, List, ListChecks, Code, Link2, Quote, ChevronRight, Search, Check, Loader2, Columns2, Eye, PenLine, BookOpen, FilePlus2 } from "lucide-react";
+import { ChevronLeft, FileText, Plus, Trash2, Pencil, Bold, Italic, Heading2, List, ListChecks, Code, Link2, Quote, ChevronRight, Search, Check, Loader2, Columns2, Eye, PenLine, BookOpen, FilePlus2, History, MessageSquare, Download, Printer, LayoutTemplate, BookmarkPlus } from "lucide-react";
 import { api, getSocket, fmtTime } from "../api";
 import { renderMarkdown } from "../markdown";
 import { useStore, can, P, type Channel } from "../store";
 import { toast, Button, IconButton, EmptyState, Skeleton, confirmDialog, Kbd } from "../components/ui";
 import { motion, AnimatePresence, springSnappy, spring } from "../design/motion";
 import { playUi } from "../design/sounds";
+import { VersionsModal, CommentsSheet, Backlinks, TemplateModal, SlashMenu, slashFilter, exportMarkdown, printDoc, linkifyWiki, type SlashItem } from "../workspace/DocsExtras";
+import { Modal, Input } from "../components/ui";
 
 const UNTITLED = "Unbenannte Seite";
 type Doc = { id: string; title: string; updated_at: string; updated_by_name?: string; content?: string };
@@ -63,7 +65,14 @@ export default function DocsView({ channel }: { channel: Channel }) {
   const [filter, setFilter] = useState("");
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [mList, setMList] = useState(true); // mobil: Seitenliste oder Seite
-  const { allEmojis } = useStore();
+  const [versionsOpen, setVersionsOpen] = useState(false);
+  const [commentsOpen, setCommentsOpen] = useState(false);
+  const [commentCount, setCommentCount] = useState(0);
+  const [tplOpen, setTplOpen] = useState(false);
+  const [saveTpl, setSaveTpl] = useState<string | null>(null);
+  const [hits, setHits] = useState<{ id: string; title: string; snippet: string }[] | null>(null);
+  const [slash, setSlash] = useState<{ start: number; query: string; index: number; top: number } | null>(null);
+  const { allEmojis, guildId, me } = useStore();
   const canEdit = can(channel.permissions, P.MANAGE_DATA);
   const busy = useRef(false);
   const curId = useRef<string | null>(null); // synchron gesetzt: die Seite, die gerade geöffnet wird/ist (State hinkt hinterher)
@@ -84,11 +93,18 @@ export default function DocsView({ channel }: { channel: Channel }) {
     lastSaved.current = { content: d.content, title: d.title };
   };
   const refresh = async (id: string) => { const d = await api(`/docs/${id}`); setCur(d); };
+  useEffect(() => {
+    const q = filter.trim();
+    if (q.length < 2) { setHits(null); return; }
+    const h = setTimeout(() => api(`/channels/${channel.id}/docs/search?q=${encodeURIComponent(q)}`).then(setHits).catch(() => setHits(null)), 220);
+    return () => clearTimeout(h);
+  }, [filter, channel.id]);
+  useEffect(() => { setCommentCount(0); if (!cur?.id) return; api(`/docs/${cur.id}/comments`).then((l) => setCommentCount(l.filter((c: any) => !c.resolved).length)).catch(() => {}); }, [cur?.id]);
   useEffect(() => { curId.current = null; openSeq.current++; setDocs(null); setCur(null); setEdit(false); setMList(true); load(); }, [channel.id]);
   useEffect(() => { if (!curId.current && docs?.[0] && !busy.current) open(docs[0].id); }, [docs]);
   useEffect(() => {
     const s = getSocket();
-    const h = (e: any) => { if (e.channelId === channel.id) { load(); if (e.docId === cur?.id && !edit) refresh(cur.id); } };
+    const h = (e: any) => { if (e.channelId === channel.id) { load(); if (e.docId === cur?.id && !edit) refresh(cur.id); if (e.comments && e.docId === cur?.id) api(`/docs/${cur.id}/comments`).then((l) => setCommentCount(l.filter((c: any) => !c.resolved).length)).catch(() => {}); } };
     s.on("docs:update", h); return () => { s.off("docs:update", h); };
   }, [channel.id, cur?.id, edit]);
   useEffect(() => { localStorage.setItem("nexus.docmode", mode); }, [mode]);
@@ -122,13 +138,14 @@ export default function DocsView({ channel }: { channel: Channel }) {
     if (await persist()) { setEdit(false); refresh(cur.id); playUi("success"); }
   };
 
-  const create = async (parent?: string) => {
+  const create = async (parent?: string, tpl?: { title: string; content: string }) => {
     if (!canEdit) return;
     busy.current = true;
     try {
       await flush();
-      const t = parent ? `${parent}/${UNTITLED}` : UNTITLED;
-      const r = await api(`/channels/${channel.id}/docs`, { body: { title: t, content: "" } });
+      const base = tpl?.title || UNTITLED;
+      const t = parent ? `${parent}/${base}` : base;
+      const r = await api(`/channels/${channel.id}/docs`, { body: { title: t, content: tpl?.content ?? "" } });
       await open(r.id, true); setMList(false);
       if (parent) setCollapsed((c) => { const n = new Set(c); n.delete(parent); return n; });
       setTimeout(() => { titleRef.current?.focus(); titleRef.current?.select(); }, 60);
@@ -171,12 +188,46 @@ export default function DocsView({ channel }: { channel: Channel }) {
     setDraft(next); schedule();
     requestAnimationFrame(() => { ta.focus(); ta.setSelectionRange(a, b); });
   };
+  const pickSlash = (it: SlashItem) => {
+    const ta = taRef.current; if (!ta || !slash) return;
+    const end = ta.selectionStart;
+    const nv = draft.slice(0, slash.start) + it.insert + draft.slice(end);
+    const pos = slash.start + (it.cursor ?? it.insert.length);
+    setDraft(nv); setSlash(null); schedule();
+    requestAnimationFrame(() => { ta.focus(); ta.setSelectionRange(pos, pos); });
+  };
+  const detectSlash = (value: string, caret: number, ta: HTMLTextAreaElement) => {
+    const ls = value.lastIndexOf("\n", caret - 1) + 1;
+    const m = /(^|\s)\/([^\s/]{0,20})$/.exec(value.slice(ls, caret));
+    if (!m) { setSlash(null); return; }
+    const line = value.slice(0, caret).split("\n").length - 1;
+    setSlash((p) => ({ start: caret - m[2].length - 1, query: m[2], index: p && p.query === m[2] ? p.index : 0, top: Math.max(8, Math.min(24 + (line + 1) * 22 - ta.scrollTop, (ta.clientHeight || 300) - 250)) }));
+  };
   const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (slash) {
+      const items = slashFilter(slash.query);
+      if (e.key === "ArrowDown") { e.preventDefault(); setSlash({ ...slash, index: (slash.index + 1) % Math.max(1, items.length) }); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); setSlash({ ...slash, index: (slash.index - 1 + items.length) % Math.max(1, items.length) }); return; }
+      if ((e.key === "Enter" || e.key === "Tab") && items[slash.index]) { e.preventDefault(); pickSlash(items[slash.index]); return; }
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setSlash(null); return; }
+    }
     const mod = e.ctrlKey || e.metaKey;
+    if (e.key === "Tab" && !slash) {
+      // Einrücken in Listen / Tab im Text
+      e.preventDefault();
+      const ta = e.currentTarget; const { selectionStart: s0, selectionEnd: e0, value } = ta;
+      const ls = value.lastIndexOf("\n", s0 - 1) + 1; const le = value.indexOf("\n", e0); const end = le < 0 ? value.length : le;
+      const block = value.slice(ls, end).split("\n").map((l) => (e.shiftKey ? l.replace(/^( {1,2}|\t)/, "") : "  " + l)).join("\n");
+      setDraft(value.slice(0, ls) + block + value.slice(end)); schedule();
+      requestAnimationFrame(() => ta.setSelectionRange(ls, ls + block.length));
+      return;
+    }
     if (mod && e.key === "s") { e.preventDefault(); flush().then(() => persist()); }
     else if (mod && e.key === "b") { e.preventDefault(); apply("bold"); }
     else if (mod && e.key === "i") { e.preventDefault(); apply("italic"); }
     else if (mod && e.key === "k") { e.preventDefault(); apply("link"); }
+    else if (mod && e.shiftKey && e.key.toLowerCase() === "x") { e.preventDefault(); apply("task"); }
+    else if (mod && e.altKey && e.key === "2") { e.preventDefault(); apply("h2"); }
     else if (e.key === "Enter" && !e.shiftKey) {
       // Listen fortsetzen
       const ta = e.currentTarget; const { selectionStart: s, value } = ta;
@@ -192,6 +243,12 @@ export default function DocsView({ channel }: { channel: Channel }) {
     }
   };
 
+  const navTo = async (href: string) => {
+    if (href.startsWith("#doc:")) { setMList(false); open(href.slice(5)).catch((e) => toast(e.message, { kind: "error" })); return; }
+    const title = decodeURIComponent(href.slice(8));
+    if (!canEdit) { toast(`Die Seite „${title}“ gibt es noch nicht.`); return; }
+    if (await confirmDialog({ title: `Seite „${title}“ anlegen?`, text: "Dieser Verweis zeigt noch ins Leere.", confirm: "Seite anlegen" })) create(undefined, { title, content: "" });
+  };
   const tree = useMemo(() => buildTree((docs ?? []).filter((d) => !filter || d.title.toLowerCase().includes(filter.toLowerCase()))), [docs, filter]);
   const crumbs = (cur?.title ?? "").split("/").map((s: string) => s.trim()).filter(Boolean);
   // Im Lesemodus doppelte Titelzeile („# Titel“ am Anfang) ausblenden – der Seitentitel steht schon groß darüber
@@ -211,6 +268,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
         <div className="h-14 px-4 flex items-center gap-2.5 shrink-0">
           <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-info shrink-0" style={{ background: "color-mix(in oklab, var(--info) 16%, transparent)" }}><BookOpen size={16} /></div>
           <span className="font-semibold text-fg-strong truncate flex-1">{channel.name}</span>
+          {canEdit && <IconButton label="Aus Vorlage starten" size="sm" onClick={() => setTplOpen(true)}><LayoutTemplate size={15} /></IconButton>}
           {canEdit && <IconButton label="Neue Seite" size="sm" onClick={() => create()}><Plus size={16} /></IconButton>}
         </div>
         <div className="px-3 pb-2 relative">
@@ -219,9 +277,13 @@ export default function DocsView({ channel }: { channel: Channel }) {
         </div>
         <nav className="overflow-y-auto flex-1 px-2 pb-3">
           {docs === null && Array.from({ length: 5 }, (_, i) => <Skeleton key={i} className="h-7 rounded-lg mb-1 mx-1" style={{ width: `${80 - i * 9}%` }} />)}
+          {hits && hits.length > 0 && (
+            <div className="mb-2"><div className="section-label px-3 pb-1">Treffer im Text</div>
+              {hits.map((h) => <button key={h.id} onClick={() => { setMList(false); open(h.id); }} className="w-full text-left px-3 py-1.5 rounded-lg hover:bg-bg-hover"><div className="text-[13px] text-fg-strong truncate">{h.title.split("/").pop()}</div><div className="text-[11.5px] text-fg-muted line-clamp-2">{h.snippet}</div></button>)}</div>
+          )}
           <TreeList nodes={tree} depth={0} curId={cur?.id} collapsed={collapsed} setCollapsed={setCollapsed} onOpen={(id) => { setMList(false); open(id); }} onAddChild={canEdit ? (p) => create(p) : undefined} />
           {docs?.length === 0 && <div className="text-[12.5px] text-fg-subtle px-3 py-2">Noch keine Seiten.</div>}
-          {docs && docs.length > 0 && !tree.length && <div className="text-[12.5px] text-fg-subtle px-3 py-2">Keine Seite passt zu „{filter}“.</div>}
+          {docs && docs.length > 0 && !tree.length && !hits?.length && <div className="text-[12.5px] text-fg-subtle px-3 py-2">Keine Seite passt zu „{filter}“.</div>}
         </nav>
       </aside>
 
@@ -230,7 +292,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
         {!cur && docs?.length === 0 && (
           <div className="flex-1 flex items-center justify-center">
             <EmptyState icon={<FileText size={24} />} title="Euer Wiki ist noch leer" text="Halte Abläufe, Entscheidungen und Wissen fest – für dein Team und für Claude, der hier mitlesen kann."
-              action={canEdit ? <Button icon={<FilePlus2 size={15} />} onClick={() => create()}>Erste Seite anlegen</Button> : undefined} />
+              action={canEdit ? <div className="flex gap-2"><Button icon={<FilePlus2 size={15} />} onClick={() => create()}>Erste Seite anlegen</Button><Button kind="secondary" icon={<LayoutTemplate size={15} />} onClick={() => setTplOpen(true)}>Aus Vorlage</Button></div> : undefined} />
           </div>
         )}
         {!cur && docs === null && <div className="p-10 max-w-3xl w-full mx-auto"><Skeleton className="h-9 w-2/3 rounded-xl mb-6" />{[90, 75, 82, 60].map((w, i) => <Skeleton key={i} className="h-4 rounded mb-3" style={{ width: w + "%" }} />)}</div>}
@@ -250,6 +312,16 @@ export default function DocsView({ channel }: { channel: Channel }) {
               {canEdit && (edit
                 ? <Button size="sm" icon={<Check size={14} />} onClick={finish}>Speichern</Button>
                 : <Button size="sm" kind="secondary" icon={<Pencil size={13} />} onClick={() => { setDraft(cur.content); setTitle(cur.title); lastSaved.current = { content: cur.content, title: cur.title }; setEdit(true); }}>Bearbeiten</Button>)}
+              <>
+                <span className="relative"><IconButton label="Kommentare" size="sm" onClick={() => setCommentsOpen(true)}><MessageSquare size={15} /></IconButton>
+                  {commentCount > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-brand text-brand-fg text-[10px] font-semibold flex items-center justify-center tabular-nums pointer-events-none">{commentCount}</span>}</span>
+                <IconButton label="Versionen" size="sm" onClick={async () => { await flush(); setVersionsOpen(true); }}><History size={15} /></IconButton>
+              </>
+              {!edit && <>
+                <IconButton label="Als Markdown exportieren" size="sm" onClick={() => exportMarkdown(cur.title, cur.content)}><Download size={15} /></IconButton>
+                <IconButton label="Drucken oder als PDF speichern" size="sm" onClick={() => printDoc(cur.title, cur.content, allEmojis)}><Printer size={15} /></IconButton>
+                {canEdit && <IconButton label="Als Vorlage speichern" size="sm" onClick={() => setSaveTpl(crumbs[crumbs.length - 1] ?? cur.title)}><BookmarkPlus size={15} /></IconButton>}
+              </>}
               {canEdit && <IconButton label="Seite löschen" tone="danger" size="sm" onClick={remove}><Trash2 size={15} /></IconButton>}
             </header>
 
@@ -262,15 +334,16 @@ export default function DocsView({ channel }: { channel: Channel }) {
                   <div className="text-[11.5px] text-fg-subtle mt-0.5">Mit „/“ im Titel legst du Unterseiten an, z. B. „Handbuch/Onboarding“.</div>
                 </div>
                 <div className="px-3 md:px-6 pb-2 shrink-0 overflow-x-auto"><MdToolbar onAction={apply} /></div>
-                <div className="flex-1 flex min-h-0 mx-3 md:mx-6 mb-5 rounded-2xl overflow-hidden" style={{ border: "1px solid var(--separator)" }}>
+                <div className="flex-1 flex min-h-0 mx-3 md:mx-6 mb-5 rounded-2xl relative" style={{ border: "1px solid var(--separator)" }}>
+                  {slash && mode !== "preview" && <SlashMenu query={slash.query} index={slash.index} onPick={pickSlash} onHover={(i) => setSlash({ ...slash, index: i })} style={{ left: 28, top: slash.top }} />}
                   {mode !== "preview" && (
-                    <textarea ref={taRef} value={draft} onChange={(e) => { setDraft(e.target.value); schedule(); }} onKeyDown={onKey} onBlur={() => flush()} spellCheck
-                      placeholder={"Schreib los … Markdown wird unterstützt.\n\n# Überschrift\n- Liste\n- [ ] Aufgabe"}
-                      className="flex-1 min-w-0 p-6 font-mono text-[13.5px] leading-relaxed outline-none resize-none bg-transparent text-fg placeholder:text-fg-subtle" style={{ background: "var(--glass-subtle)" }} />
+                    <textarea ref={taRef} value={draft} onChange={(e) => { setDraft(e.target.value); schedule(); detectSlash(e.target.value, e.target.selectionStart, e.target); }} onKeyDown={onKey} onBlur={() => { flush(); setTimeout(() => setSlash(null), 120); }} onClick={() => setSlash(null)} spellCheck
+                      placeholder={"Schreib los … Tippe „/“ für Blöcke, [[Seite]] für Verweise.\n\n# Überschrift\n- Liste\n- [ ] Aufgabe"}
+                      className="flex-1 min-w-0 p-6 font-mono text-[13.5px] leading-relaxed outline-none resize-none bg-transparent text-fg placeholder:text-fg-subtle rounded-l-2xl" style={{ background: "var(--glass-subtle)" }} />
                   )}
                   {mode !== "write" && (
-                    <div className={`flex-1 min-w-0 overflow-y-auto px-4 md:px-8 py-6 ${mode === "split" ? "" : "max-w-3xl mx-auto"}`} style={mode === "split" ? { borderLeft: "1px solid var(--separator)" } : undefined}>
-                      <Rendered md={draft} emojis={allEmojis} />
+                    <div className={`flex-1 min-w-0 overflow-y-auto px-4 md:px-8 py-6 rounded-r-2xl ${mode === "split" ? "" : "max-w-3xl mx-auto"}`} style={mode === "split" ? { borderLeft: "1px solid var(--separator)" } : undefined}>
+                      <Rendered md={draft} emojis={allEmojis} docs={docs ?? []} onNav={navTo} />
                       {!draft.trim() && <div className="text-fg-subtle text-[13.5px]">Die Vorschau erscheint, sobald du schreibst.</div>}
                     </div>
                   )}
@@ -286,7 +359,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
                       {words > 0 && <><span className="text-fg-subtle">·</span><span>{words} Wörter · {Math.max(1, Math.round(words / 200))} Min. Lesezeit</span></>}
                     </div>
                     {body.trim()
-                      ? <Rendered md={body} emojis={allEmojis} onToggleTask={canEdit ? async (i) => {
+                      ? <Rendered md={body} emojis={allEmojis} docs={docs ?? []} onNav={navTo} onToggleTask={canEdit ? async (i) => {
                           let n = -1;
                           const next = cur.content.replace(/^(\s*[-*+]\s+)\[( |x|X)\]/gm, (m: string, p: string, x: string) => (++n === i ? `${p}[${x === " " ? "x" : " "}]` : m));
                           setCur({ ...cur, content: next });
@@ -294,6 +367,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
                           await api(`/docs/${cur.id}`, { method: "PATCH", body: { content: next } }).catch((e) => toast(e.message, { kind: "error" }));
                         } : undefined} />
                       : <div className="text-fg-muted text-[14px]">Diese Seite ist noch leer. {canEdit && <button className="text-brand hover:underline" onClick={() => { setDraft(""); setTitle(cur.title); setEdit(true); }}>Jetzt schreiben</button>}</div>}
+                    <Backlinks docId={cur.id} refreshKey={cur.updated_at} onOpen={(id) => open(id)} />
                   </motion.article>
                 </div>
                 {heads.length > 1 && <Toc heads={heads} />}
@@ -302,6 +376,10 @@ export default function DocsView({ channel }: { channel: Channel }) {
           </>
         )}
       </div>
+      {versionsOpen && cur && <VersionsModal doc={edit ? { ...cur, content: draft } : cur} canEdit={canEdit} onClose={() => setVersionsOpen(false)} onRestored={() => { refresh(cur.id); load(); }} />}
+      {commentsOpen && cur && <CommentsSheet doc={cur} me={me} canComment={can(channel.permissions, P.SEND_MESSAGES)} onClose={() => setCommentsOpen(false)} onCount={setCommentCount} />}
+      {tplOpen && guildId && <TemplateModal guildId={guildId} canManage={canEdit} onClose={() => setTplOpen(false)} onPick={(title, content) => { setTplOpen(false); create(undefined, { title, content }); }} />}
+      {saveTpl !== null && cur && guildId && <SaveTemplate name={saveTpl} onClose={() => setSaveTpl(null)} onSave={async (name) => { try { await api(`/guilds/${guildId}/doc-templates`, { body: { name, content: cur.content } }); toast("Vorlage gespeichert", { kind: "success" }); setSaveTpl(null); } catch (e: any) { toast(e.message, { kind: "error" }); } }} />}
     </div>
   );
 }
@@ -340,20 +418,23 @@ function TreeList({ nodes, depth, curId, collapsed, setCollapsed, onOpen, onAddC
   );
 }
 
-function Rendered({ md, emojis, onToggleTask }: { md: string; emojis: any[]; onToggleTask?: (i: number) => void }) {
+function Rendered({ md, emojis, docs, onNav, onToggleTask }: { md: string; emojis: any[]; docs: Doc[]; onNav: (href: string) => void; onToggleTask?: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
-  const html = useMemo(() => renderMarkdown(md, { emojis }), [md, emojis]);
+  const html = useMemo(() => renderMarkdown(linkifyWiki(md, docs), { emojis }), [md, emojis, docs]);
   useEffect(() => {
     const el = ref.current; if (!el) return;
     const heads = headingsOf(md);
     el.querySelectorAll("h1,h2,h3").forEach((h, i) => { if (heads[i]) h.id = heads[i].id; });
     el.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((c) => { c.disabled = !onToggleTask; c.classList.add("doc-task"); c.closest("li")?.classList.add("list-none", "-ml-5"); });
-    el.querySelectorAll("a").forEach((a) => { a.target = "_blank"; a.rel = "noreferrer"; });
+    el.querySelectorAll("a").forEach((a) => { const h = a.getAttribute("href") ?? ""; if (h.startsWith("#doc:") || h.startsWith("#newdoc:")) { a.removeAttribute("target"); a.classList.add("wikilink"); if (h.startsWith("#newdoc:")) a.classList.add("opacity-60"); } else { a.target = "_blank"; a.rel = "noreferrer"; } });
   }, [html, !!onToggleTask]);
   return (
     <div ref={ref} className="md doc-md text-[15px] leading-relaxed text-fg" dangerouslySetInnerHTML={{ __html: html }}
       onClick={(e) => {
         const t = e.target as HTMLElement;
+        const a = t.closest("a");
+        const href = a?.getAttribute("href") ?? "";
+        if (href.startsWith("#doc:") || href.startsWith("#newdoc:")) { e.preventDefault(); onNav(href); return; }
         if (onToggleTask && t instanceof HTMLInputElement && t.type === "checkbox") {
           const all = [...(ref.current?.querySelectorAll('input[type="checkbox"]') ?? [])];
           onToggleTask(all.indexOf(t));
@@ -428,5 +509,15 @@ function MdToolbar({ onAction }: { onAction: (k: string) => void }) {
       ))}
       <span className="ml-2 mr-1 text-[11px] text-fg-subtle hidden lg:inline">Markdown · <Kbd>Strg</Kbd> <Kbd>S</Kbd> sichert</span>
     </div>
+  );
+}
+
+function SaveTemplate({ name, onClose, onSave }: { name: string; onClose: () => void; onSave: (n: string) => void }) {
+  const [v, setV] = useState(name);
+  return (
+    <Modal title="Als Vorlage speichern" subtitle="Der aktuelle Inhalt steht allen künftig als Startpunkt zur Verfügung." size="sm" icon={<BookmarkPlus size={18} />} onClose={onClose}
+      footer={<><Button kind="secondary" onClick={onClose}>Abbrechen</Button><Button disabled={!v.trim()} onClick={() => onSave(v.trim())}>Speichern</Button></>}>
+      <Input autoFocus label="Name der Vorlage" value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && v.trim()) onSave(v.trim()); }} />
+    </Modal>
   );
 }
