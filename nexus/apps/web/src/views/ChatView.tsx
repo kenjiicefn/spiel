@@ -1,10 +1,9 @@
 // Chat-Ansicht: Kopfzeile, Nachrichtenliste (Tages-Trenner, „Neu“-Trenner, Gruppierung), Composer, Suche & Pins.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Hash, Pin, Users, Search, MessagesSquare, X, Sparkles, ArrowLeft, Phone, ArrowDown, UploadCloud, Lock, Archive } from "lucide-react";
+import { Hash, Pin, Users, Search, MessagesSquare, Sparkles, ArrowLeft, Phone, ArrowDown, UploadCloud, Lock, Archive, Bookmark, Bell, BellOff, AtSign, CheckCheck, ArrowUp } from "lucide-react";
 import { useStore, can, P, type Channel } from "../store";
-import { api, fmtTime } from "../api";
-import { renderMarkdown } from "../markdown";
-import { Avatar, IconButton, Kbd, Skeleton, toast, EmptyState, Spinner } from "../components/ui";
+import { api } from "../api";
+import { Avatar, IconButton, Kbd, Skeleton, toast, Spinner } from "../components/ui";
 import { motion, AnimatePresence, spring, tween, DUR } from "../design/motion";
 import { startDmCall } from "../call/calls";
 import { CHANNEL_ICON } from "../components/Sidebar";
@@ -12,6 +11,10 @@ import { MessageItem } from "../chat/MessageItem";
 import { Composer } from "../chat/Composer";
 import { dayKey, dayLabel, shouldGroup } from "../chat/util";
 import { NewChatButton, isClaudeChat } from "../chat/ClaudeAbo";
+import { ChatPanel, type PanelKind } from "../chat/ChatPanel";
+import { Floating } from "../chat/Floating";
+import { NotifyMenu } from "../chat/ChatDialogs";
+import { useChat, bindChatSocket, levelFor } from "../chat/chatState";
 
 // Für Rückwärtskompatibilität (andere Ansichten importierten diese früher von hier)
 export { EmojiPicker, EmojiGlyph } from "../chat/EmojiPicker";
@@ -50,7 +53,13 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
   const [newCount, setNewCount] = useState(0);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [search, setSearch] = useState("");
-  const [panel, setPanel] = useState<null | { kind: "search" | "pins"; items: any[] | null; q?: string }>(null);
+  const [panel, setPanel] = useState<null | { kind: PanelKind }>(null);
+  const [searchNonce, setSearchNonce] = useState(0);
+  const [notifyAnchor, setNotifyAnchor] = useState<HTMLElement | null>(null);
+  const [markerAbove, setMarkerAbove] = useState(false);
+  const notifyPrefs = useChat((s) => s.notify);
+  const panelRequest = useChat((s) => s.panelRequest);
+  const pendingJump = useChat((s) => s.pendingJump);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [highlight, setHighlight] = useState<string | null>(null);
   const [files, setFiles] = useState<File[]>([]);
@@ -66,6 +75,8 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
   const Icon = CHANNEL_ICON[channel.type] ?? Hash;
   const canWrite = !(channel.type === "announcement" && !can(perms, P.MANAGE_MESSAGES)) && !channel.data?.archived;
   const canDrop = canWrite && can(perms, P.ATTACH_FILES);
+  const lvl = (void notifyPrefs, levelFor(channel.id, channel.guild_id));
+  const roleMap = useMemo(() => Object.fromEntries((guild?.roles ?? []).filter((r: any) => !r.is_everyone).map((r: any) => [r.id, { name: r.name, color: r.color }])), [guild?.roles]);
 
   // ---------------------------------------------------------------- Laden & Kanalwechsel
   const seen = useRef(new Set<string>());
@@ -79,8 +90,9 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
     setPanel(null); setEditingId(null); setFiles([]); setNewCount(0); setShowJump(false);
     initialDone.current = false; seen.current = new Set(); atBottom.current = true;
     pendingUnread.current = lastUnread[channel.id] ?? 0; delete lastUnread[channel.id];
-    setNewMarker(null);
+    setNewMarker(null); setMarkerAbove(false);
   }, [channel.id]);
+  useEffect(() => { bindChatSocket(); }, []);
 
   // Erste Darstellung: „Neu“-Trenner bestimmen, dann zum Trenner bzw. ans Ende springen
   useLayoutEffect(() => {
@@ -141,6 +153,8 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
     const dist = el.scrollHeight - el.scrollTop - el.clientHeight;
     atBottom.current = dist < 80 || Date.now() < stickUntil.current;
     setShowJump(dist > 400);
+    const div = el.querySelector<HTMLElement>("[data-new-divider]");
+    setMarkerAbove(!!div && div.offsetTop + div.offsetHeight < el.scrollTop + 8);
     if (atBottom.current) setNewCount(0);
     if (el.scrollTop < 200 && hasMore && list?.length && !loadingOlder) {
       setLoadingOlder(true);
@@ -168,25 +182,41 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
     setTimeout(() => setHighlight((h) => (h === id ? null : h)), 1800);
   }, [channel.id]);
 
-  // ---------------------------------------------------------------- Suche & Pins
-  const doSearch = async (e?: React.FormEvent) => {
+  // ---------------------------------------------------------------- Suche, Pins, Gespeichert, Geplant
+  const doSearch = (e?: React.FormEvent) => {
     e?.preventDefault();
-    const q = search.trim();
-    if (!q) return setPanel(null);
-    setPanel({ kind: "search", items: null, q });
-    try { setPanel({ kind: "search", q, items: await api(`/search?q=${encodeURIComponent(q)}&${isDm ? `channelId=${channel.id}` : `guildId=${channel.guild_id ?? guildId}`}`) }); }
-    catch (err: any) { toast(err.message); setPanel(null); }
+    if (!search.trim()) return setPanel(null);
+    setPanel({ kind: "search" }); setSearchNonce((n) => n + 1);
   };
-  const togglePins = async () => {
-    if (panel?.kind === "pins") return setPanel(null);
-    setPanel({ kind: "pins", items: null });
-    try { setPanel({ kind: "pins", items: await api(`/channels/${channel.id}/messages?pinned=1`) }); } catch (err: any) { toast(err.message); setPanel(null); }
-  };
+  const togglePanel = (kind: PanelKind) => setPanel((p) => (p?.kind === kind ? null : { kind }));
   const openResult = (m: any) => {
     if (m.channelId === channel.id) return jumpTo(m.id);
     const g = guilds.find((x) => x.channels.some((c) => c.id === m.channelId));
+    useChat.setState({ pendingJump: { channelId: m.channelId, messageId: m.id } });
     useStore.getState().select(g?.id ?? null, m.channelId);
   };
+  // Solange das Seitenpanel offen ist, wird die Mitgliederliste eingeklappt (mehr Platz für Nachrichten)
+  const memberWas = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (compact) return;
+    if (panel && memberWas.current === null) { memberWas.current = useStore.getState().memberListOpen; if (memberWas.current) setState({ memberListOpen: false }); }
+    if (!panel && memberWas.current !== null) { if (memberWas.current) setState({ memberListOpen: true }); memberWas.current = null; }
+  }, [!!panel]);
+  useEffect(() => () => { if (memberWas.current) useStore.getState().setState({ memberListOpen: true }); }, []);
+  // Panel von außen (Slash-Befehle) öffnen
+  useEffect(() => {
+    if (!panelRequest || compact) return;
+    useChat.setState({ panelRequest: null });
+    if (panelRequest.q !== undefined) setSearch(panelRequest.q);
+    setPanel({ kind: panelRequest.kind });
+    if (panelRequest.kind === "search" && panelRequest.q) setSearchNonce((n) => n + 1);
+  }, [panelRequest]);
+  // Sprung zu einer Nachricht in einem anderen Kanal (aus Suche/Gespeichert/Erinnerung)
+  useEffect(() => {
+    if (!pendingJump || pendingJump.channelId !== channel.id || !list || !initialDone.current) return;
+    useChat.setState({ pendingJump: null });
+    setTimeout(() => jumpTo(pendingJump.messageId), 150);
+  }, [pendingJump, channel.id, !!list]);
   useEffect(() => {
     if (compact) return;
     const h = (e: KeyboardEvent) => {
@@ -195,13 +225,6 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [compact]);
-  // Pins aktuell halten
-  useEffect(() => {
-    if (panel?.kind !== "pins" || !list) return;
-    const pinned = list.filter((m) => m.pinned);
-    setPanel((p) => p && p.kind === "pins" && p.items ? { ...p, items: [...pinned.reverse(), ...p.items.filter((x) => !list.some((m) => m.id === x.id))] } : p);
-  }, [list]);
-
   // ---------------------------------------------------------------- Tippen
   const [, force] = useState(0);
   useEffect(() => { const t = setInterval(() => force((x) => x + 1), 2000); return () => clearInterval(t); }, []);
@@ -257,7 +280,11 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
             {isClaudeChat(channel, parent, dm) && <NewChatButton channelId={channel.id} />}
             {isDm && <IconButton label="Anruf starten" onClick={() => startDmCall(channel.id)}><Phone size={18} /></IconButton>}
             {!isDm && channel.type !== "thread" && <IconButton label="Threads" onClick={() => openModal("threads", { channel, openThread })}><MessagesSquare size={18} /></IconButton>}
-            <IconButton label="Angepinnte Nachrichten" active={panel?.kind === "pins"} onClick={togglePins}><Pin size={18} /></IconButton>
+            <IconButton label="Benachrichtigungen" active={!!notifyAnchor || lvl !== "all"} onClick={(e) => setNotifyAnchor(notifyAnchor ? null : (e.currentTarget as HTMLElement))}>
+              {lvl === "none" ? <BellOff size={18} /> : lvl === "mentions" ? <AtSign size={18} /> : <Bell size={18} />}
+            </IconButton>
+            <IconButton label="Angepinnte Nachrichten" active={panel?.kind === "pins"} onClick={() => togglePanel("pins")}><Pin size={18} /></IconButton>
+            <IconButton label="Gespeicherte Nachrichten" active={panel?.kind === "saved" || panel?.kind === "scheduled"} onClick={() => togglePanel("saved")}><Bookmark size={18} /></IconButton>
             {!isDm && <IconButton label="Mitgliederliste" active={memberListOpen} onClick={() => setState({ memberListOpen: !memberListOpen })}><Users size={18} /></IconButton>}
           </div>
           <form onSubmit={doSearch} className="relative shrink-0 hidden min-[560px]:block group/search">
@@ -270,8 +297,24 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
         </header>
       )}
 
-      <div className="flex-1 flex min-h-0">
+      {notifyAnchor && (
+        <Floating anchor={notifyAnchor} onClose={() => setNotifyAnchor(null)} placement="bottom-end" offset={8}>
+          <NotifyMenu channelId={channel.id} guildId={channel.guild_id} guildName={guild?.name} channelName={title ?? ""} onClose={() => setNotifyAnchor(null)} />
+        </Floating>
+      )}
+      <div className="flex-1 flex min-h-0 relative">
         <div className="flex-1 flex flex-col min-w-0 relative">
+          <AnimatePresence>
+            {newMarker && markerAbove && (
+              <motion.div key="unread-banner" className="absolute top-2 left-1/2 z-20 glass-strong rounded-full h-9 pl-3.5 pr-1.5 flex items-center gap-1 text-[13px] text-fg-strong shadow-2" style={{ x: "-50%" }}
+                initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8, transition: tween(DUR.fast) }} transition={spring} role="status">
+                <button type="button" className="press flex items-center gap-1.5 font-medium" onClick={() => { const el = scroller.current; const d = el?.querySelector<HTMLElement>("[data-new-divider]"); if (el && d) el.scrollTo({ top: d.offsetTop - 60, behavior: "smooth" }); }}>
+                  <ArrowUp size={14} />Zu den ungelesenen Nachrichten
+                </button>
+                <button type="button" aria-label="Als gelesen markieren" title="Als gelesen markieren" className="press w-7 h-7 rounded-full flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover" onClick={() => { setNewMarker(null); setMarkerAbove(false); }}><CheckCheck size={15} /></button>
+              </motion.div>
+            )}
+          </AnimatePresence>
           <div ref={scroller} onScroll={onScroll} className="flex-1 overflow-y-auto overflow-x-hidden [overflow-anchor:none]" onClick={onContentClick}>
             <div ref={content} className="pb-3 min-h-full flex flex-col justify-end">
               {!list ? <MessageSkeleton /> : <>
@@ -323,30 +366,10 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
 
         <AnimatePresence>
           {panel && (
-            <motion.aside key="panel" className="w-[360px] max-w-[45%] divider-y flex flex-col min-h-0 shrink-0" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 24, transition: tween(DUR.fast) }} transition={spring}>
-              <div className="h-12 px-4 flex items-center gap-2 border-b border-[var(--separator)] shrink-0">
-                {panel.kind === "pins" ? <Pin size={16} className="text-warn" /> : <Search size={16} className="text-brand" />}
-                <div className="font-semibold text-fg-strong text-[14px] truncate flex-1">
-                  {panel.kind === "pins" ? "Angepinnt" : panel.items ? `${panel.items.length} ${panel.items.length === 1 ? "Ergebnis" : "Ergebnisse"}` : "Suche …"}
-                  {panel.kind === "search" && panel.q && <span className="text-fg-muted font-normal"> für „{panel.q}“</span>}
-                </div>
-                <IconButton label="Ausblenden" size="sm" onClick={() => setPanel(null)}><X size={16} /></IconButton>
-              </div>
-              <div className="overflow-y-auto flex-1 p-3 space-y-2" onClick={onContentClick}>
-                {!panel.items ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-20 !rounded-[14px]" />)
-                  : !panel.items.length ? <EmptyState icon={panel.kind === "pins" ? <Pin size={22} /> : <Search size={22} />} title={panel.kind === "pins" ? "Noch nichts angepinnt" : "Keine Treffer"}
-                    text={panel.kind === "pins" ? "Wichtige Nachrichten kannst du über „Mehr“ an einer Nachricht anpinnen." : "Versuch es mit einem anderen Suchbegriff."} />
-                  : panel.items.map((m, i) => (
-                    <button key={m.id} type="button" onClick={() => openResult(m)} style={{ ["--i" as any]: i }}
-                      className="w-full text-left surface !rounded-[14px] p-3 hover:bg-bg-hover transition-colors animate-slide-up">
-                      <div className="flex gap-2 items-center text-[13px]">
-                        <Avatar user={m.author} size={20} /><b className="text-fg-strong font-semibold truncate">{m.author?.display_name}</b>
-                        <span className="text-fg-subtle text-[11.5px] ml-auto shrink-0">{fmtTime(m.createdAt)}</span>
-                      </div>
-                      {m.channelId !== channel.id && channelNames[m.channelId] && <div className="text-[11.5px] text-fg-subtle mt-0.5 flex items-center gap-1"><Hash size={11} />{channelNames[m.channelId]}</div>}
-                      <div className="md text-[13.5px] mt-1.5 line-clamp-4 text-fg" dangerouslySetInnerHTML={{ __html: renderMarkdown(m.content || (m.attachments?.length ? "📎 Anhang" : ""), { emojis: allEmojis, users: userNames, channels: channelNames }) }} />
-                    </button>
-                  ))}
+            <motion.aside key="panel" className="w-[380px] max-w-[48%] max-sm:max-w-none max-sm:w-full max-sm:absolute max-sm:inset-0 max-sm:z-30 max-sm:[background:linear-gradient(var(--glass-strong),var(--glass-strong)),var(--app-base)] divider-y flex flex-col min-h-0 shrink-0" aria-label="Seitenpanel" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 24, transition: tween(DUR.fast) }} transition={spring}>
+              <div className="contents" onClick={onContentClick}>
+                <ChatPanel kind={panel.kind} setKind={(k) => setPanel({ kind: k })} query={search} setQuery={setSearch} nonce={searchNonce} channel={channel} guild={guild} isDm={isDm}
+                  onJump={openResult} onClose={() => setPanel(null)} userNames={userNames} channelNames={channelNames} roles={roleMap} emojis={allEmojis} listPinned={(list ?? []).filter((m) => m.pinned)} />
               </div>
             </motion.aside>
           )}

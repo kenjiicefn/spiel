@@ -3,6 +3,7 @@ import { applyAppIcon, applyCustomTheme, playNotifySound } from "./premium";
 import { api, getSocket, closeSocket } from "./api";
 import { bindVoiceSocket } from "./voice";
 import { applyAppearance } from "./settings/appearance";
+import { levelFor, isMentioned } from "./chat/chatState";
 
 export const P = {
   VIEW_CHANNEL: 1 << 0, SEND_MESSAGES: 1 << 1, MANAGE_MESSAGES: 1 << 2, MANAGE_CHANNELS: 1 << 3, MANAGE_ROLES: 1 << 4,
@@ -137,9 +138,12 @@ export function connectRealtime() {
         fetch_ack(m.channelId);
       } else {
         const u = st.getState().unread[m.channelId] ?? { count: 0, mention: false };
-        const mention = m.content.includes(`<@${me?.id}>`) || /@everyone/.test(m.content) || !m.channelId || st.getState().dms.some((d) => d.id === m.channelId);
-        st.setState({ unread: { ...st.getState().unread, [m.channelId]: { count: u.count + 1, mention: u.mention || mention } } });
-        if (mention && me?.status !== "dnd") notify(m);
+        const gid = st.getState().guilds.find((g) => g.channels.some((c) => c.id === m.channelId))?.id ?? null;
+        const mention = isMentioned(m, me?.id, gid) || !m.channelId || st.getState().dms.some((d) => d.id === m.channelId);
+        const level = levelFor(m.channelId, gid); // Kanal-/Server-Einstellung: alle · nur Erwähnungen · stumm
+        st.setState({ unread: { ...st.getState().unread, [m.channelId]: { count: u.count + 1, mention: u.mention || (mention && level !== "none") } } });
+        if (level === "none" || (level === "mentions" && !mention)) { /* still */ }
+        else if (mention && me?.status !== "dnd") notify(m);
         else if (!mention && me?.status !== "dnd") receiveSound(); // Erwähnungen klingeln schon über notify()
       }
       if (st.getState().dms.some((d) => d.id === m.channelId) === false && !st.getState().guilds.some((g) => g.channels.some((c) => c.id === m.channelId))) st.getState().loadDms();

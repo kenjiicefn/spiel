@@ -25,8 +25,13 @@ marked.use({
 export interface EmojiRef { name: string; url: string }
 
 /** Renders chat markdown: mentions, channel refs, custom emojis (from every server — premium perk), spoilers, code highlighting, task lists, tables. */
-export function renderMarkdown(src: string, opts: { emojis?: EmojiRef[]; users?: Record<string, string>; channels?: Record<string, string> } = {}) {
+export function renderMarkdown(src: string, opts: { emojis?: EmojiRef[]; users?: Record<string, string>; channels?: Record<string, string>; roles?: Record<string, { name: string; color?: string | null }> } = {}) {
   let s = src.replace(/\|\|(.+?)\|\|/g, '<span class="spoiler">$1</span>');
+  s = s.replace(/<@&([a-z0-9_]+)>/g, (_, id) => {
+    const r = opts.roles?.[id];
+    const c = r?.color && /^#[0-9a-fA-F]{3,8}$/.test(r.color) && r.color !== "#99aab5" ? r.color : null;
+    return `<span class="mention role-mention"${c ? ` style="color:${c};background:color-mix(in oklab, ${c} 16%, transparent)"` : ""} data-role="${id}">@${esc(r?.name ?? "Rolle")}</span>`;
+  });
   s = s.replace(/<@([a-z0-9_]+)>/g, (_, id) => `<span class="mention">@${esc(opts.users?.[id] ?? id)}</span>`);
   s = s.replace(/<#([a-z0-9_]+)>/g, (_, id) => `<span class="mention channel-ref" data-channel="${id}">#${esc(opts.channels?.[id] ?? "kanal")}</span>`);
   s = s.replace(/(^|\s)@(everyone|here|claude)\b/gi, '$1<span class="mention">@$2</span>');
@@ -36,6 +41,10 @@ export function renderMarkdown(src: string, opts: { emojis?: EmojiRef[]; users?:
   html = html.replace(/<table>/g, '<div class="md-table"><table>').replace(/<\/table>/g, "</table></div>");
   return DOMPurify.sanitize(html, { ADD_ATTR: ["target"] });
 }
+
+DOMPurify.addHook("afterSanitizeAttributes", (n) => {
+  if (n.tagName === "A" && n.getAttribute("href")) { n.setAttribute("target", "_blank"); n.setAttribute("rel", "noopener noreferrer nofollow"); }
+});
 
 export const isEmojiOnly = (s: string) => /^(\s*(:[a-zA-Z0-9_]{2,32}:|\p{Extended_Pictographic}️?)\s*){1,6}$/u.test(s);
 

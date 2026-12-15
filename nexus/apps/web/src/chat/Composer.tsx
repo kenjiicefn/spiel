@@ -2,7 +2,7 @@
 // :emoji:-Kurzwahl, Antwort-Leiste, Entwurf pro Kanal und Tipp-Anzeige.
 import "./chat.css";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Plus, Smile, SendHorizontal, BarChart3, Sticker, X, Reply, Hash, Sparkles, Type, CornerDownLeft, Loader2 } from "lucide-react";
+import { Plus, Smile, SendHorizontal, BarChart3, Sticker, X, Reply, Hash, Sparkles, Type, CornerDownLeft, Loader2, CalendarClock, Users } from "lucide-react";
 import { useStore, can, P, type Channel } from "../store";
 import { api, getSocket, fmtBytes } from "../api";
 import { uploadFile } from "../upload";
@@ -14,6 +14,9 @@ import { Floating } from "./Floating";
 import { matchSlash, parseSlash, type SlashCommand } from "./SlashCommands";
 import { searchEmojis, pushRecentEmoji } from "./emojiData";
 import { fileKind } from "./util";
+import { PollDialog, ScheduleMenu } from "./ChatDialogs";
+import { VoiceRecorder, RecordButton, canRecord } from "./VoiceMessage";
+import { useChat, loadScheduled } from "./chatState";
 
 const draftKey = (cid: string) => `nexus.draft.${cid}`;
 export const readDraft = (cid: string) => { try { return localStorage.getItem(draftKey(cid)) ?? ""; } catch { return ""; } };
@@ -21,7 +24,7 @@ const writeDraft = (cid: string, v: string) => { try { if (v) localStorage.setIt
 
 type Suggest =
   | { kind: "slash"; items: SlashCommand[] }
-  | { kind: "mention"; items: { id: string; name: string; sub: string; user: any }[] }
+  | { kind: "mention"; items: { id: string; name: string; sub: string; user: any; role?: { color?: string } }[] }
   | { kind: "channel"; items: { id: string; name: string; type: string }[] }
   | { kind: "emoji"; items: { e: string; k: string; url?: string }[] };
 
@@ -39,6 +42,10 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
   const [dismissed, setDismissed] = useState<string | null>(null);
   const [picker, setPicker] = useState<null | "emoji" | "sticker">(null);
   const [help, setHelp] = useState(false);
+  const [schedMenu, setSchedMenu] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const schedBtn = useRef<HTMLButtonElement>(null);
+  const dialog = useChat((s) => s.dialog);
   const emojiBtn = useRef<HTMLButtonElement>(null);
   const helpBtn = useRef<HTMLButtonElement>(null);
   const ta = useRef<HTMLTextAreaElement>(null);
@@ -76,10 +83,15 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
     const [, , sigil, q] = tok;
     const ql = q.toLowerCase();
     if (sigil === "@") {
-      const list = (members ?? []).map((m: any) => ({ id: m.id, name: m.nick ?? m.display_name, sub: m.username ?? "", user: m }));
+      const list: { id: string; name: string; sub: string; user: any; role?: { color?: string } }[] = (members ?? []).map((m: any) => ({ id: m.id, name: m.nick ?? m.display_name, sub: m.username ?? "", user: m }));
       if (!isDm && guild?.claude_enabled !== false && !list.some((x) => x.id === "claude")) list.unshift({ id: "claude", name: "Claude", sub: "KI-Teammitglied", user: { id: "claude", display_name: "Claude" } });
       if (isDm) for (const r of (channel.recipients ?? useStore.getState().dms.find((d) => d.id === channel.id)?.recipients ?? [])) list.push({ id: r.id, name: r.display_name, sub: r.username ?? "", user: r });
       const items = list.filter((x) => x.id !== me.id && (x.name.toLowerCase().startsWith(ql) || x.sub.toLowerCase().startsWith(ql) || (ql.length > 1 && x.name.toLowerCase().includes(ql)))).slice(0, 8);
+      if (!isDm && guild) {
+        const canAll = can(perms, P.MENTION_EVERYONE);
+        for (const r of guild.roles ?? []) if (!r.is_everyone && (r.mentionable || canAll) && (r.name.toLowerCase().startsWith(ql) || (ql.length > 1 && r.name.toLowerCase().includes(ql))) && items.length < 10)
+          items.push({ id: "role:" + r.id, name: r.name, sub: r.mentionable ? "Rolle – alle Träger benachrichtigen" : "Rolle (nur mit Berechtigung)", user: { display_name: "@" }, role: { color: r.color } });
+      }
       if (!isDm && "everyone".startsWith(ql) && ql && can(perms, P.MENTION_EVERYONE)) items.push({ id: "everyone", name: "everyone", sub: "Alle in diesem Kanal benachrichtigen", user: { display_name: "@" } });
       return items.length ? { kind: "mention", items } : null;
     }
@@ -119,6 +131,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
       const it = suggest.items[i];
       if (it.id === "claude") return replaceToken("@Claude ");
       if (it.id === "everyone") return replaceToken("@everyone ");
+      if (it.id.startsWith("role:")) { refs.current.set("@" + it.name, `<@&${it.id.slice(5)}>`); return replaceToken(`@${it.name} `); }
       refs.current.set("@" + it.name, `<@${it.id}>`);
       return replaceToken(`@${it.name} `);
     }
@@ -167,6 +180,44 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
     });
   };
 
+  /** Später senden: Text (+ Dateien) wird beim Server geplant. */
+  const schedule = (when: Date) => {
+    const content = text.trim(); const sentFiles = files;
+    if (!content && !sentFiles.length) { toast("Schreib zuerst eine Nachricht, die du planen möchtest.", { kind: "warn" }); return; }
+    if (content.length > max) { toast(`Höchstens ${max} Zeichen`, { kind: "error" }); return; }
+    const map = new Map(refs.current); const reply = replyTo?.id;
+    setText(""); refs.current.clear(); useStore.getState().setState({ replyTo: null });
+    queue.current = queue.current.then(async () => {
+      try {
+        const atts = [];
+        for (const f of sentFiles) atts.push(await uploadFile(f, { channelId: channel.id, guildId: channel.guild_id }));
+        await api(`/channels/${channel.id}/scheduled`, { body: { content: resolveRefs(content, map), sendAt: when.toISOString(), attachments: atts, replyTo: reply } });
+        if (sentFiles.length) setFiles(filesRef.current.filter((f) => !sentFiles.includes(f)));
+        loadScheduled(); playUi("success");
+        toast(`Geplant für ${when.toLocaleString("de-DE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`, { kind: "success", action: { label: "Anzeigen", onClick: () => useChat.setState({ panelRequest: { kind: "scheduled", n: Date.now() } }) } });
+      } catch (e: any) { toast(e.message, { kind: "error" }); setText((t) => (t ? t : content)); }
+    });
+  };
+  const sendVoice = async (r: { file: File; duration: number; waveform: number[] }) => {
+    setRecording(false); setBusy(true);
+    try {
+      const att = await uploadFile(r.file, { channelId: channel.id, guildId: channel.guild_id });
+      await api(`/channels/${channel.id}/messages`, { body: { content: "", attachments: [att], voice: { duration: r.duration, waveform: r.waveform }, replyTo: replyTo?.id } });
+      useStore.getState().setState({ replyTo: null }); playUi("send");
+    } catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
+  };
+  // „Zitieren“ aus dem Nachrichtenmenü
+  useEffect(() => {
+    const h = (e: Event) => {
+      const d = (e as CustomEvent).detail; if (d?.channelId !== channel.id) return;
+      const q = String(d.text).split("\n").map((l: string) => `> ${l}`).join("\n") + "\n\n";
+      setText((t) => (t ? t.replace(/\s*$/, "\n") : "") + q);
+      requestAnimationFrame(() => { const el = ta.current; if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); setCaret(el.value.length); } });
+    };
+    window.addEventListener("nexus:quote", h);
+    return () => window.removeEventListener("nexus:quote", h);
+  }, [channel.id]);
+
   const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.nativeEvent.isComposing) return;
     if (showSuggest && suggest) {
@@ -177,6 +228,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setDismissed(sugKey); return; }
     }
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); return; }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.altKey) { e.preventDefault(); setSchedMenu(true); return; }
     if (e.key === "Escape" && replyTo) { e.preventDefault(); useStore.getState().setState({ replyTo: null }); return; }
     if (e.key === "ArrowUp" && !text && !files.length) { e.preventDefault(); onEditLast(); }
   };
@@ -204,7 +256,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
           <motion.div key={suggest.kind} className="absolute left-3 right-3 sm:left-5 sm:right-5 bottom-full mb-1 z-30 glass-strong rounded-2xl p-1.5 max-h-80 overflow-y-auto"
             initial={{ opacity: 0, y: 6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, transition: tween(DUR.fast) }} transition={spring} role="listbox" style={{ background: "linear-gradient(var(--glass-strong), var(--glass-strong)), var(--app-base)" }}>
             <div className="section-label px-2.5 pt-1 pb-1.5 flex justify-between">
-              <span>{suggest.kind === "slash" ? "Befehle" : suggest.kind === "mention" ? "Mitglieder" : suggest.kind === "channel" ? "Kanäle" : "Emojis"}</span>
+              <span>{suggest.kind === "slash" ? "Befehle" : suggest.kind === "mention" ? "Mitglieder & Rollen" : suggest.kind === "channel" ? "Kanäle" : "Emojis"}</span>
               <span className="font-normal text-fg-subtle flex items-center gap-1"><Kbd>↑</Kbd><Kbd>↓</Kbd> wählen · <Kbd>Tab</Kbd> übernehmen</span>
             </div>
             {suggest.items.map((it: any, i: number) => (
@@ -219,6 +271,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
                 {suggest.kind === "mention" && <>
                   {it.id === "claude" ? <span className="w-7 h-7 rounded-full flex items-center justify-center text-white" style={{ background: "linear-gradient(135deg,#e08a6a,#c4623f)" }}><Sparkles size={14} /></span>
                     : it.id === "everyone" ? <span className="w-7 h-7 rounded-full bg-bg-3 flex items-center justify-center font-semibold">@</span>
+                    : it.role ? <span className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: `color-mix(in oklab, ${it.role.color && it.role.color !== "#99aab5" ? it.role.color : "var(--brand)"} 22%, transparent)`, color: it.role.color && it.role.color !== "#99aab5" ? it.role.color : "var(--brand)" }}><Users size={14} /></span>
                     : <Avatar user={it.user} size={28} status={useStore.getState().presence[it.id]} />}
                   <span className="font-medium">{it.name}</span><span className="text-[12.5px] text-fg-subtle truncate">{it.sub}</span>
                 </>}
@@ -248,7 +301,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
             {files.map((f, i) => <FileChip key={f.name + f.size + i} f={f} onRemove={() => setFiles(files.filter((_, j) => j !== i))} />)}
           </div>
         )}
-        <div className="flex items-end gap-1 px-1.5 py-1.5 max-sm:flex-wrap">
+        {recording ? <VoiceRecorder onSend={sendVoice} onCancel={() => setRecording(false)} /> : <div className="flex items-end gap-1 px-1.5 py-1.5 max-sm:flex-wrap">
           {can(perms, P.ATTACH_FILES) && (
             <label className="press w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover cursor-pointer shrink-0" title="Datei hochladen (bis 50 GB)">
               <Plus size={20} /><input type="file" multiple hidden onChange={(e) => { setFiles([...files, ...(e.target.files ?? [])]); e.target.value = ""; }} />
@@ -261,16 +314,18 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
           {text.length > max - 300 && <span className={`self-center text-[12px] tabular-nums mr-1 ${text.length > max ? "text-danger font-semibold" : "text-fg-subtle"}`}>{max - text.length}</span>}
           <div className="flex items-center shrink-0 max-sm:flex-1 max-sm:justify-end">
             <ToolBtn label="Formatierung" ref_={helpBtn} active={help} onClick={() => setHelp(!help)}><Type size={18} /></ToolBtn>
-            {!isDm && <ToolBtn label="Umfrage" onClick={() => useStore.getState().openModal("poll", { channel })}><BarChart3 size={18} /></ToolBtn>}
+            {!isDm && <ToolBtn label="Umfrage" onClick={() => useChat.setState({ dialog: "poll" })}><BarChart3 size={18} /></ToolBtn>}
             <ToolBtn label="Sticker" onClick={() => setPicker(picker === "sticker" ? null : "sticker")}><Sticker size={18} /></ToolBtn>
             <ToolBtn label="Emoji" ref_={emojiBtn} active={!!picker} onClick={() => setPicker(picker ? null : "emoji")}><Smile size={19} /></ToolBtn>
+            {canSend && <ToolBtn label="Später senden" ref_={schedBtn} active={schedMenu} onClick={() => setSchedMenu(!schedMenu)}><CalendarClock size={18} /></ToolBtn>}
+            {!canSend && !busy && canRecord() && can(perms, P.ATTACH_FILES) && <RecordButton onClick={() => setRecording(true)} />}
             <button type="button" title="Senden" aria-label="Senden" onClick={send} disabled={busy || !canSend}
               className={`press ml-1 w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center transition-all duration-200 ${canSend ? "text-brand-fg shadow-1 scale-100" : "text-fg-subtle bg-bg-3 scale-95"}`}
               style={canSend ? { background: "linear-gradient(180deg, color-mix(in oklab, var(--brand) 85%, white), var(--brand))" } : undefined}>
               {busy ? <Loader2 size={17} className="animate-spin" /> : <SendHorizontal size={17} />}
             </button>
           </div>
-        </div>
+        </div>}
       </div>
 
       {/* Fußzeile: Tipp-Anzeige bzw. Hinweise */}
@@ -293,6 +348,12 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
         </AnimatePresence>
       </div>
 
+      {schedMenu && schedBtn.current && (
+        <Floating anchor={schedBtn.current} onClose={() => setSchedMenu(false)} placement="top-end" offset={12}>
+          <ScheduleMenu onPick={schedule} onClose={() => setSchedMenu(false)} />
+        </Floating>
+      )}
+      {dialog === "poll" && <PollDialog channel={channel} onClose={() => useChat.setState({ dialog: null })} />}
       {picker && emojiBtn.current && (
         <Floating anchor={emojiBtn.current} onClose={() => setPicker(null)} placement="top-end" offset={12}>
           <EmojiPicker stickers initialTab={picker} onClose={() => setPicker(null)} onPick={(e) => { insertAtCaret(e); }}

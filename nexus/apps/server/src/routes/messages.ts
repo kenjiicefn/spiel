@@ -5,8 +5,10 @@ import { id } from "../lib/ids.js";
 import { requireUser } from "../lib/auth.js";
 import { P, has } from "../lib/perms.js";
 import { channelPerms, requireChannelPerm, forbid, bad, notFound } from "../lib/access.js";
-import { createMessage, getMessage, serializeMessages } from "../lib/messages.js";
+import { createMessage, getMessage, serializeMessages, guardRoleMentions, voiceData } from "../lib/messages.js";
 import { emitToChannel, emitToGuild, refreshGuildRooms } from "../lib/realtime.js";
+import { pollIsClosed } from "../lib/chatLogic.js";
+import chatPlus from "./chatPlus.js";
 
 const attachment = z.object({ id: z.string(), name: z.string(), size: z.number(), mime: z.string() });
 const lastSent = new Map<string, number>();
@@ -14,6 +16,7 @@ const lastSent = new Map<string, number>();
 const NEXUS_STICKER = /^\/stickers\/nexus\/([a-z0-9-]{1,40})\.svg$/;
 
 export default async function messageRoutes(app: FastifyInstance) {
+  await app.register(chatPlus);
   app.get("/api/channels/:cid/messages", async (req) => {
     const uid = await requireUser(req);
     const { cid } = req.params as any;
@@ -30,7 +33,8 @@ export default async function messageRoutes(app: FastifyInstance) {
     const { cid } = req.params as any;
     const b = z.object({
       content: z.string().default(""), attachments: z.array(attachment).max(10).optional(), replyTo: z.string().nullable().optional(),
-      poll: z.object({ question: z.string().min(1).max(300), options: z.array(z.string().min(1).max(55)).min(2).max(10), multi: z.boolean().default(false) }).optional(),
+      poll: z.object({ question: z.string().min(1).max(300), options: z.array(z.string().min(1).max(55)).min(2).max(10), multi: z.boolean().default(false), endsAt: z.string().datetime().nullable().optional() }).optional(),
+      voice: z.object({ duration: z.number().min(0).max(3600), waveform: z.array(z.number()).max(200) }).optional(),
       sticker: z.object({ id: z.string().max(64), url: z.string().max(500), name: z.string().max(64) }).optional(),
     }).parse(req.body);
     const { perms, channel } = await requireChannelPerm(uid, cid, P.SEND_MESSAGES);
@@ -44,6 +48,7 @@ export default async function messageRoutes(app: FastifyInstance) {
       lastSent.set(k, Date.now());
     }
     if (/@(everyone|here)/.test(b.content) && !has(perms, P.MENTION_EVERYONE)) b.content = b.content.replace(/@(everyone|here)/g, "@​$1");
+    b.content = await guardRoleMentions(b.content, cid, has(perms, P.MENTION_EVERYONE));
     if (b.attachments?.length) {
       const ids = b.attachments.map((a) => a.id);
       const ok = await sql`SELECT id FROM files WHERE id IN ${sql(ids)} AND uploader_id = ${uid} AND complete`;
@@ -51,7 +56,15 @@ export default async function messageRoutes(app: FastifyInstance) {
       await sql`UPDATE files SET channel_id = ${cid} WHERE id IN ${sql(ids)} AND channel_id IS NULL`;
     }
     const data: Record<string, unknown> = {};
-    if (b.poll) data.poll = b.poll;
+    if (b.poll) {
+      const ends = b.poll.endsAt ? new Date(b.poll.endsAt).getTime() : null;
+      if (ends !== null && (ends < Date.now() + 30_000 || ends > Date.now() + 32 * 86_400_000)) throw bad("Das Ende der Umfrage muss zwischen 1 Minute und 32 Tagen in der Zukunft liegen");
+      data.poll = { question: b.poll.question, options: b.poll.options, multi: b.poll.multi, endsAt: b.poll.endsAt ?? null, createdBy: uid };
+    }
+    if (b.voice) {
+      if (!b.attachments?.some((a) => a.mime.startsWith("audio/"))) throw bad("Sprachnachricht braucht eine Audiodatei");
+      data.voice = voiceData(b.voice);
+    }
     if (b.sticker) {
       // Eingebautes Nexus-Paket (öffentliche SVGs) oder ein Server-Sticker aus einem Server, in dem du Mitglied bist
       const nx = b.sticker.url.match(NEXUS_STICKER);
@@ -75,7 +88,11 @@ export default async function messageRoutes(app: FastifyInstance) {
     const { perms } = await channelPerms(uid, m.channel_id);
     if (b.content !== undefined) {
       if (m.author_id !== uid) throw forbid();
-      await sql`UPDATE messages SET content = ${b.content}, edited_at = now() WHERE id = ${mid}`;
+      if (b.content !== m.content) {
+        const nc = await guardRoleMentions(b.content, m.channel_id, has(perms, P.MENTION_EVERYONE));
+        await sql`INSERT INTO message_edits (id, message_id, content, edited_at) VALUES (${id()}, ${mid}, ${m.content}, ${m.edited_at ?? m.created_at})`;
+        await sql`UPDATE messages SET content = ${nc}, edited_at = now() WHERE id = ${mid}`;
+      }
     }
     if (b.pinned !== undefined) {
       if (!has(perms, P.MANAGE_MESSAGES)) throw forbid();
@@ -121,6 +138,8 @@ export default async function messageRoutes(app: FastifyInstance) {
     const [m] = await sql`SELECT channel_id, data FROM messages WHERE id = ${mid}`;
     if (!m?.data?.poll) throw notFound();
     await requireChannelPerm(uid, m.channel_id, P.VIEW_CHANNEL);
+    if (pollIsClosed(m.data.poll)) throw bad("Diese Umfrage ist beendet");
+    if (option >= m.data.poll.options.length) throw bad("Unbekannte Option");
     const [existing] = await sql`SELECT 1 FROM poll_votes WHERE message_id = ${mid} AND user_id = ${uid} AND option = ${option}`;
     if (existing) await sql`DELETE FROM poll_votes WHERE message_id = ${mid} AND user_id = ${uid} AND option = ${option}`;
     else {
@@ -164,40 +183,5 @@ export default async function messageRoutes(app: FastifyInstance) {
     return { ...channel, permissions: perms };
   });
 
-  // search (Postgres full-text + ILIKE fallback) within a guild or DM
-  app.get("/api/search", async (req) => {
-    const uid = await requireUser(req);
-    const q = z.object({ q: z.string().min(1).max(200), guildId: z.string().optional(), channelId: z.string().optional() }).parse(req.query);
-    let channelIds: string[];
-    if (q.channelId) { await requireChannelPerm(uid, q.channelId, P.VIEW_CHANNEL); channelIds = [q.channelId]; }
-    else if (q.guildId) {
-      const chans = await sql`SELECT id FROM channels WHERE guild_id = ${q.guildId}`;
-      channelIds = [];
-      for (const c of chans) { try { await requireChannelPerm(uid, c.id, P.VIEW_CHANNEL); channelIds.push(c.id); } catch { /* skip */ } }
-    } else throw bad("guildId oder channelId nötig");
-    if (!channelIds.length) return [];
-    const rows = await sql`SELECT * FROM messages WHERE channel_id IN ${sql(channelIds)}
-      AND (tsv @@ plainto_tsquery('simple', ${q.q}) OR content ILIKE ${"%" + q.q + "%"}) ORDER BY id DESC LIMIT 50`;
-    return serializeMessages(rows, uid);
-  });
-
-  app.post("/api/channels/:cid/ack", async (req) => {
-    const uid = await requireUser(req);
-    const { cid } = req.params as any;
-    await sql`INSERT INTO read_states (user_id, channel_id, last_read_at) VALUES (${uid}, ${cid}, now())
-      ON CONFLICT (user_id, channel_id) DO UPDATE SET last_read_at = now()`;
-    return { ok: true };
-  });
-  app.get("/api/unread", async (req) => {
-    const uid = await requireUser(req);
-    const rows = await sql`SELECT m.channel_id, count(*)::int AS count,
-        bool_or(m.content LIKE ${"%<@" + uid + ">%"} OR m.content LIKE '%@everyone%') AS mention
-      FROM messages m LEFT JOIN read_states r ON r.channel_id = m.channel_id AND r.user_id = ${uid}
-      WHERE m.author_id <> ${uid} AND m.created_at > coalesce(r.last_read_at, now() - interval '7 days')
-      AND m.channel_id IN (SELECT c.id FROM channels c JOIN members mb ON mb.guild_id = c.guild_id AND mb.user_id = ${uid}
-                           UNION SELECT channel_id FROM dm_participants WHERE user_id = ${uid})
-      GROUP BY m.channel_id`;
-    return Object.fromEntries(rows.map((r) => [r.channel_id, { count: r.count, mention: r.mention }]));
-  });
   void emitToGuild;
 }

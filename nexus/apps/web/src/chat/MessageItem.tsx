@@ -1,7 +1,7 @@
 // Eine Chat-Nachricht: Kopf (Avatar, Name, Rolle, Zeit), Inhalt, Anhänge, Einbettungen, Umfrage, Freigabe,
 // Reaktionen und die schwebende Aktionsleiste.
-import { memo, useMemo, useRef, useState } from "react";
-import { Reply, Pencil, Trash2, SmilePlus, MessagesSquare, Sparkles, BarChart3, Check, Ban, Pin, PinOff, MoreHorizontal, Copy, Download, Play, Music2, CornerUpLeft, ShieldCheck } from "lucide-react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { Reply, Pencil, Trash2, SmilePlus, MessagesSquare, Sparkles, BarChart3, Check, Ban, Pin, PinOff, MoreHorizontal, Copy, Download, Play, Music2, CornerUpLeft, ShieldCheck, Bookmark, Forward, Quote, History, MailOpen, BellPlus, Lock, Users } from "lucide-react";
 import { useStore, can, P } from "../store";
 import { api, fmtBytes, fileUrl } from "../api";
 import { DisplayName, GuildTag, RoleIcon } from "../premium";
@@ -15,6 +15,10 @@ import { Lightbox, type LightboxItem } from "./Lightbox";
 import { findEmbeds, fileKind, fullDate, timeShort, type Embed } from "./util";
 import { pushRecentEmoji } from "./emojiData";
 import { AboStatus, AboHint } from "./ClaudeAbo";
+import { VoicePlayer } from "./VoiceMessage";
+import { LinkPreviewCard, previewUrls } from "./LinkPreview";
+import { ForwardDialog, HistoryDialog } from "./ChatDialogs";
+import { useChat, toggleBookmark, isMentioned } from "./chatState";
 import "./chat.css";
 
 export type MessageProps = {
@@ -26,19 +30,26 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
   const [pickerAnchor, setPickerAnchor] = useState<HTMLElement | null>(null);
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const [threadDlg, setThreadDlg] = useState(false);
+  const [fwdDlg, setFwdDlg] = useState(false);
+  const [histDlg, setHistDlg] = useState(false);
+  const [remindOpen, setRemindOpen] = useState(false);
+  const saved = useChat((s) => s.bookmarks.has(m.id));
   const [hover, setHover] = useState(false);
   const author = m.author ?? {};
   const mine = author.id === me.id;
   const isClaude = author.id === "claude";
-  const mentioned = !mine && (m.content.includes(`<@${me.id}>`) || /@(everyone|here)\b/.test(m.content));
+  const mentioned = !mine && isMentioned(m, me.id, guild?.id);
   const members = useStore((s) => s.members[guild?.id ?? ""]);
   const member = members?.find((x: any) => x.id === author.id);
   const memberRoles = member && guild ? guild.roles.filter((r: any) => member.role_ids?.includes(r.id)).sort((a: any, b: any) => b.position - a.position) : [];
   const topRole = memberRoles.find((r: any) => r.color !== "#99aab5");
   const iconRole = memberRoles.find((r: any) => r.icon);
   const emojiOnly = isEmojiOnly(m.content);
-  const html = useMemo(() => renderMarkdown(m.content, { emojis, users: userNames, channels: channelNames }), [m.content, emojis, userNames, channelNames]);
+  const roleMap = useMemo(() => Object.fromEntries((guild?.roles ?? []).filter((r: any) => !r.is_everyone).map((r: any) => [r.id, { name: r.name, color: r.color }])), [guild?.roles]);
+  const html = useMemo(() => renderMarkdown(m.content, { emojis, users: userNames, channels: channelNames, roles: roleMap }), [m.content, emojis, userNames, channelNames, roleMap]);
   const embeds = useMemo(() => findEmbeds(m.content), [m.content]);
+  const previews = useMemo(() => (m.content ? previewUrls(m.content, embeds.map((e) => e.url)) : []), [m.content, embeds]);
+  const voice = m.data?.voice ? m.attachments?.find((a: any) => a.mime?.startsWith("audio/")) : null;
   const canManage = can(perms, P.MANAGE_MESSAGES);
   const openProfile = () => useStore.getState().openModal("profile", { userId: author.id });
 
@@ -55,6 +66,14 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
   };
   const togglePin = () => { setMenuAnchor(null); api(`/messages/${m.id}`, { method: "PATCH", body: { pinned: !m.pinned } }).then(() => toast(m.pinned ? "Nachricht gelöst" : "Nachricht angepinnt", { kind: "success" })).catch((e) => toast(e.message)); };
   const reply = () => useStore.getState().setState({ replyTo: m });
+  const quote = () => { setMenuAnchor(null); window.dispatchEvent(new CustomEvent("nexus:quote", { detail: { channelId: channel.id, text: `${m.author?.display_name ?? ""} schrieb:\n${(m.content || "").replace(/<@([a-z0-9_]+)>/g, (_: string, id: string) => "@" + (userNames[id] ?? id))}` } })); };
+  const bookmark = async () => { setMenuAnchor(null); try { const on = await toggleBookmark(m.id); toast(on ? "Gespeichert – du findest die Nachricht unter „Gespeichert“" : "Aus Gespeichert entfernt", { kind: "success" }); } catch (e: any) { toast(e.message); } };
+  const markUnread = () => { setMenuAnchor(null); api(`/messages/${m.id}/mark-unread`, { method: "POST", body: {} }).then(() => toast("Ab hier als ungelesen markiert", { kind: "success" })).catch((e) => toast(e.message)); };
+  const remind = (ms: number, label: string) => {
+    setMenuAnchor(null); setRemindOpen(false);
+    api("/reminders", { body: { text: (m.content || "Nachricht").replace(/<@&?[a-z0-9_]+>/g, "").slice(0, 120) || "Nachricht", at: new Date(Date.now() + ms).toISOString(), channelId: channel.id, messageId: m.id } })
+      .then(() => toast(`Ich erinnere dich ${label}`, { kind: "success" })).catch((e) => toast(e.message));
+  };
   const canThread = !!channel.guild_id && channel.type !== "thread" && !m.data?.threadId;
 
   if (m.kind === "system") return (
@@ -97,19 +116,25 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
                 : <Badge tone="brand" className="self-center !h-[18px] !text-[10.5px]">BOT</Badge>)}
               <span className="text-[11.5px] text-fg-subtle tabular-nums" title={fullDate(m.createdAt)}>{timeShort(m.createdAt)}</span>
               {m.pinned && <Pin size={11} className="text-warn self-center" aria-label="Angepinnt" />}
+              {saved && <Bookmark size={11} className="text-brand self-center" fill="currentColor" aria-label="Gespeichert" />}
             </div>
+          )}
+          {m.data?.forwarded && (
+            <div className="flex items-center gap-1.5 text-[12px] text-fg-muted mb-0.5"><Forward size={12} className="text-fg-subtle" />Weitergeleitet von <b className="text-fg font-semibold">{m.data.forwarded.authorName}</b>{m.data.forwarded.channelName && <span className="text-fg-subtle">in #{m.data.forwarded.channelName}</span>}</div>
           )}
           {editing ? <EditBox m={m} onDone={() => setEditing(null)} onDelete={() => del()} /> : m.content && (
             <div className={`md text-[14.5px] leading-[1.5] text-fg ${emojiOnly ? "jumbo text-[44px] leading-tight py-0.5" : ""}`}
               onClick={(e) => { const t = e.target as HTMLElement; if (t.classList.contains("spoiler")) t.classList.toggle("open"); }}>
               <span dangerouslySetInnerHTML={{ __html: html }} />
-              {m.editedAt && <span className="text-[11px] text-fg-subtle ml-1.5 select-none" title={`Bearbeitet: ${fullDate(m.editedAt)}`}>(bearbeitet)</span>}
+              {m.editedAt && <button type="button" className="text-[11px] text-fg-subtle ml-1.5 hover:text-fg hover:underline" title={`Bearbeitet: ${fullDate(m.editedAt)} – Verlauf anzeigen`} onClick={() => setHistDlg(true)}>(bearbeitet)</button>}
             </div>
           )}
           {m.data?.sticker && <img src={m.data.sticker.url} alt={m.data.sticker.name} title={m.data.sticker.name} className="w-36 h-36 object-contain mt-1 animate-pop" />}
-          {m.attachments?.length > 0 && <Attachments list={m.attachments} />}
+          {voice && <VoicePlayer attachment={voice} voice={m.data.voice} />}
+          {m.attachments?.length > 0 && <Attachments list={voice ? m.attachments.filter((a: any) => a.id !== voice.id) : m.attachments} />}
           {embeds.map((e) => <EmbedCard key={e.url} e={e} />)}
-          {m.poll && <Poll m={m} />}
+          {previews.map((u) => <LinkPreviewCard key={u} url={u} />)}
+          {m.poll && <Poll m={m} canClose={mine || canManage} />}
           {m.kind === "approval" && <Approval m={m} />}
           {isClaude && (m.data?.abo || m.data?.aboHint) && <><AboStatus m={m} me={me} canManage={canManage} /><AboHint m={m} me={me} /></>}
           {m.data?.threadId && (
@@ -159,11 +184,19 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
       )}
       {menuAnchor && (
         <Floating anchor={menuAnchor} onClose={() => setMenuAnchor(null)} placement="bottom-end" offset={6}>
-          <div className="glass-strong rounded-xl p-1 w-56 text-[13.5px]" role="menu">
+          <div className="glass-strong rounded-xl p-1 w-64 text-[13.5px] max-h-[70vh] overflow-y-auto" role="menu">
             <MenuItem icon={<Reply size={15} />} onClick={() => { setMenuAnchor(null); reply(); }}>Antworten</MenuItem>
             {canThread && <MenuItem icon={<MessagesSquare size={15} />} onClick={() => { setMenuAnchor(null); setThreadDlg(true); }}>Thread erstellen</MenuItem>}
             {mine && !m.poll && <MenuItem icon={<Pencil size={15} />} onClick={() => { setMenuAnchor(null); setEditing(m.id); }}>Bearbeiten</MenuItem>}
             {canManage && <MenuItem icon={m.pinned ? <PinOff size={15} /> : <Pin size={15} />} onClick={togglePin}>{m.pinned ? "Lösen" : "Anpinnen"}</MenuItem>}
+            <MenuItem icon={<Bookmark size={15} fill={saved ? "currentColor" : "none"} />} onClick={bookmark}>{saved ? "Aus Gespeichert entfernen" : "Speichern"}</MenuItem>
+            <MenuItem icon={<Forward size={15} />} onClick={() => { setMenuAnchor(null); setFwdDlg(true); }}>Weiterleiten</MenuItem>
+            {m.content && <MenuItem icon={<Quote size={15} />} onClick={quote}>Zitieren</MenuItem>}
+            {m.editedAt && <MenuItem icon={<History size={15} />} onClick={() => { setMenuAnchor(null); setHistDlg(true); }}>Bearbeitungsverlauf</MenuItem>}
+            <MenuItem icon={<MailOpen size={15} />} onClick={markUnread}>Ab hier als ungelesen markieren</MenuItem>
+            <MenuItem icon={<BellPlus size={15} />} onClick={() => setRemindOpen(!remindOpen)}>Erinnere mich …</MenuItem>
+            {remindOpen && <div className="pl-9 pr-1 pb-1 space-y-0.5">{([["in 20 Minuten", 20 * 60_000], ["in 1 Stunde", 3_600_000], ["in 3 Stunden", 3 * 3_600_000], ["morgen früh", (() => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d.getTime() - Date.now(); })()]] as const).map(([l, ms]) => (
+              <button key={l} type="button" role="menuitem" onClick={() => remind(ms, l)} className="w-full h-7 px-2 rounded-lg text-left text-[13px] text-fg-muted hover:bg-bg-active hover:text-fg-strong">{l}</button>))}</div>}
             {m.content && <MenuItem icon={<Copy size={15} />} onClick={() => { setMenuAnchor(null); navigator.clipboard?.writeText(m.content); toast("Text kopiert", { kind: "success" }); }}>Text kopieren</MenuItem>}
             {(mine || canManage) && <>
               <div className="h-px bg-[var(--separator)] my-1 mx-2" />
@@ -172,6 +205,8 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
           </div>
         </Floating>
       )}
+      {fwdDlg && <ForwardDialog m={m} onClose={() => setFwdDlg(false)} />}
+      {histDlg && <HistoryDialog m={m} onClose={() => setHistDlg(false)} />}
       {threadDlg && <ThreadDialog m={m} channel={channel} openThread={openThread} onClose={() => setThreadDlg(false)} />}
     </div>
   );
@@ -318,17 +353,34 @@ function EmbedCard({ e }: { e: Embed }) {
 }
 
 // ---------------------------------------------------------------- Umfrage
-function Poll({ m }: { m: any }) {
+function leftLabel(endsAt: string, now: number) {
+  const ms = new Date(endsAt).getTime() - now;
+  if (ms <= 0) return "beendet";
+  const min = Math.ceil(ms / 60_000);
+  if (min < 60) return `noch ${min} Min.`;
+  if (min < 48 * 60) return `noch ${Math.ceil(min / 60)} Std.`;
+  return `noch ${Math.ceil(min / 1440)} Tage`;
+}
+function Poll({ m, canClose }: { m: any; canClose: boolean }) {
+  const [now, setNow] = useState(Date.now());
+  const [voters, setVoters] = useState<Record<number, any[]> | null>(null);
+  const [showVoters, setShowVoters] = useState(false);
+  const endsAt: string | null = m.poll.endsAt ?? null;
+  const closed = !!m.poll.closed || (!!endsAt && new Date(endsAt).getTime() <= now) || !!m.poll.closedAt;
+  useEffect(() => { if (!endsAt || closed) return; const t = setInterval(() => setNow(Date.now()), 20_000); return () => clearInterval(t); }, [endsAt, closed]);
+  useEffect(() => { if (showVoters) api(`/messages/${m.id}/poll/voters`).then(setVoters).catch(() => setVoters({})); }, [showVoters, m.poll.votes]);
   const total = m.poll.votes.reduce((s: number, v: any) => s + v.count, 0);
   const max = Math.max(0, ...m.poll.votes.map((v: any) => v.count));
+  const close = async () => { if (await confirmDialog({ title: "Umfrage beenden?", text: "Danach kann niemand mehr abstimmen.", confirm: "Beenden" })) api(`/messages/${m.id}/poll/close`, { body: {} }).catch((e) => toast(e.message)); };
   return (
-    <div className="mt-2 surface !rounded-2xl p-4 max-w-md">
+    <div className="mt-2 surface !rounded-2xl p-4 max-w-md" data-poll data-closed={closed ? "1" : undefined}>
       <div className="flex items-start gap-2.5 mb-3">
         <div className="w-8 h-8 rounded-[10px] flex items-center justify-center text-brand shrink-0" style={{ background: "color-mix(in oklab, var(--brand) 15%, transparent)" }}><BarChart3 size={16} /></div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="font-semibold text-fg-strong leading-snug">{m.poll.question}</div>
-          <div className="text-[12px] text-fg-muted">{m.poll.multi ? "Mehrere Antworten möglich" : "Eine Antwort wählen"}</div>
+          <div className="text-[12px] text-fg-muted">{closed ? "Umfrage beendet" : m.poll.multi ? "Mehrere Antworten möglich" : "Eine Antwort wählen"}{endsAt && !closed && <> · <span className="tabular-nums" title={fullDate(endsAt)}>{leftLabel(endsAt, now)}</span></>}</div>
         </div>
+        {closed && <span className="inline-flex items-center gap-1 h-5 px-2 rounded-full text-[11px] font-semibold bg-bg-3 text-fg-muted shrink-0"><Lock size={10} />Beendet</span>}
       </div>
       <div className="space-y-1.5">
         {m.poll.options.map((o: string, i: number) => {
@@ -336,21 +388,27 @@ function Poll({ m }: { m: any }) {
           const pct = total ? Math.round(((v?.count ?? 0) / total) * 100) : 0;
           const lead = total > 0 && (v?.count ?? 0) === max;
           return (
-            <button key={i} type="button" onClick={() => { playUi("tap"); api(`/messages/${m.id}/vote`, { body: { option: i } }).catch((e) => toast(e.message)); }}
-              className={`press relative w-full text-left rounded-xl border overflow-hidden transition-colors ${v?.me ? "border-brand/70" : "border-[var(--separator)] hover:border-[var(--field-border-hover)]"}`}>
-              <motion.div className={`absolute inset-y-0 left-0 ${lead ? "bg-brand/30" : "bg-brand/15"}`} initial={false} animate={{ width: `${pct}%` }} transition={spring} />
+            <button key={i} type="button" disabled={closed} onClick={() => { playUi("tap"); api(`/messages/${m.id}/vote`, { body: { option: i } }).catch((e) => toast(e.message)); }}
+              className={`press relative w-full text-left rounded-xl border overflow-hidden transition-colors disabled:cursor-default ${v?.me ? "border-brand/70" : "border-[var(--separator)] hover:border-[var(--field-border-hover)]"} ${closed ? "!transform-none" : ""}`}>
+              <motion.div className={`absolute inset-y-0 left-0 ${lead ? (closed ? "bg-ok/30" : "bg-brand/30") : "bg-brand/15"}`} initial={false} animate={{ width: `${pct}%` }} transition={spring} />
               <div className="relative flex items-center justify-between gap-3 px-3 py-2 text-[13.5px]">
                 <span className="flex items-center gap-2 min-w-0">
                   <span className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${v?.me ? "bg-brand border-brand text-white" : "border-[var(--field-border-hover)]"}`}>{v?.me && <Check size={11} strokeWidth={3} />}</span>
                   <span className="truncate text-fg-strong">{o}</span>
+                  {closed && lead && <span className="text-[11px] font-semibold text-ok shrink-0">Gewinnt</span>}
                 </span>
                 <span className="text-fg-muted tabular-nums text-[12.5px] shrink-0">{v?.count ?? 0} · {pct} %</span>
               </div>
+              {showVoters && voters?.[i]?.length ? <div className="relative px-3 pb-2 -mt-0.5 flex flex-wrap gap-1">{voters[i].slice(0, 12).map((u: any) => <span key={u.id} className="inline-flex items-center gap-1 h-5 pl-0.5 pr-1.5 rounded-full bg-bg-3 text-[11px] text-fg-muted"><Avatar user={u} size={16} />{u.display_name}</span>)}</div> : null}
             </button>
           );
         })}
       </div>
-      <div className="text-[12px] text-fg-subtle mt-2.5">{total} {total === 1 ? "Stimme" : "Stimmen"}</div>
+      <div className="flex items-center gap-3 text-[12px] text-fg-subtle mt-2.5">
+        <span>{total} {total === 1 ? "Stimme" : "Stimmen"}</span>
+        {total > 0 && <button type="button" className="hover:text-fg hover:underline flex items-center gap-1" onClick={() => setShowVoters(!showVoters)}><Users size={12} />{showVoters ? "Verbergen" : "Wer hat abgestimmt?"}</button>}
+        {canClose && !closed && <button type="button" className="ml-auto hover:text-fg hover:underline" onClick={close}>Umfrage beenden</button>}
+      </div>
     </div>
   );
 }

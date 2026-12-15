@@ -233,6 +233,9 @@ export const tools: ToolDef[] = [
 // Werkzeuge der Business-Module anhängen (lazy, um Import-Zyklen zu vermeiden: Module importieren tools.ts nur als Typ)
 import { MODULES } from "../modules/index.js";
 for (const m of MODULES) tools.push(...m.tools);
+// Chat-Werkzeuge (erweiterte Suche, Umfragen, geplantes Senden, Erinnerungen)
+import { chatTools } from "./chatTools.js";
+tools.push(...chatTools);
 
 export const toolByName = new Map(tools.map((t) => [t.name, t]));
 

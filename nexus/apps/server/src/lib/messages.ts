@@ -4,6 +4,7 @@ import { id } from "./ids.js";
 import { emitToChannel } from "./realtime.js";
 import { config } from "./config.js";
 import { bad } from "./access.js";
+import { pollIsClosed, sanitizeRoleMentions, roleMentionIds, cleanWaveform } from "./chatLogic.js";
 
 export interface Attachment { id: string; name: string; size: number; mime: string }
 
@@ -39,10 +40,23 @@ export async function serializeMessages(rows: any[], viewerId?: string) {
     })),
     poll: r.data?.poll ? {
       ...r.data.poll,
+      closed: pollIsClosed(r.data.poll),
       votes: votes.filter((v) => v.message_id === r.id).map((v) => ({ option: v.option, count: v.count, me: viewerId ? v.users.includes(viewerId) : false })),
     } : undefined,
   }));
 }
+
+/** Rollen-Erwähnungen prüfen: nur erwähnbare Rollen (oder mit @everyone-Recht) bleiben wirksam. */
+export async function guardRoleMentions(content: string, channelId: string, canMentionAll: boolean): Promise<string> {
+  const ids = roleMentionIds(content);
+  if (!ids.length) return content;
+  const [ch] = await sql`SELECT guild_id FROM channels WHERE id = ${channelId}`;
+  const roles = ch?.guild_id ? await sql`SELECT id, name, mentionable FROM roles WHERE guild_id = ${ch.guild_id} AND id IN ${sql(ids)} AND NOT is_everyone` : [];
+  return sanitizeRoleMentions(content, roles as any, canMentionAll);
+}
+
+/** Sprachnachrichten-Daten bereinigen. */
+export const voiceData = (v: { duration: number; waveform: number[] }) => ({ duration: Math.max(0, Math.min(3600, Number(v.duration) || 0)), waveform: cleanWaveform(v.waveform) });
 
 export async function getMessage(messageId: string, viewerId?: string) {
   const rows = await sql`SELECT * FROM messages WHERE id = ${messageId}`;
@@ -59,7 +73,7 @@ export async function createMessage(opts: {
 }) {
   const content = (opts.content ?? "").trim();
   if (content.length > config.maxMessageLength) throw bad(`Nachricht zu lang (max. ${config.maxMessageLength} Zeichen)`);
-  if (!content && !opts.attachments?.length && !opts.data?.poll && !opts.data?.sticker) throw bad("Leere Nachricht");
+  if (!content && !opts.attachments?.length && !opts.data?.poll && !opts.data?.sticker && !opts.data?.voice) throw bad("Leere Nachricht");
   const mid = id();
   await sql`INSERT INTO messages (id, channel_id, author_id, content, kind, reply_to, attachments, data)
     VALUES (${mid}, ${opts.channelId}, ${opts.authorId}, ${content}, ${opts.kind ?? "default"}, ${opts.replyTo ?? null},
