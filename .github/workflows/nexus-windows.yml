@@ -43,7 +43,12 @@ jobs:
 
       - name: Installer bauen
         working-directory: nexus/apps/desktop
-        run: pnpm exec electron-builder --win --publish never
+        shell: bash
+        # Jeder Build bekommt eine höhere Versionsnummer (0.2.<Lauf>), damit installierte Apps ihn als Update erkennen.
+        run: |
+          pnpm exec electron-builder --win --publish never --config.extraMetadata.version="0.2.${GITHUB_RUN_NUMBER}"
+          ls release
+          test -f release/latest.yml
 
       - name: Lokalen Start testen (Rauchtest unter Windows)
         working-directory: nexus/apps/desktop
@@ -66,11 +71,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete nexus-latest --yes --cleanup-tag || true
-          gh release create nexus-latest apps/desktop/release/*.exe \
+          gh release create nexus-latest apps/desktop/release/*.exe apps/desktop/release/*.exe.blockmap apps/desktop/release/latest.yml \
             --target "$GITHUB_SHA" --prerelease \
             --title "Nexus – neueste Testversion (Windows)" \
             --notes "Automatisch gebaut aus ${GITHUB_REF_NAME} (${GITHUB_SHA::7}).
 
           **Installieren:** Nexus-Setup-….exe herunterladen und starten. Windows zeigt evtl. „Der Computer wurde durch Windows geschützt“ (die Datei ist nicht signiert): auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken.
+
+          **Updates:** Die installierte App sucht selbst nach neuen Versionen (Start + alle 4 Stunden, Tray-Menü → „nach Updates suchen“), lädt sie im Hintergrund und fragt dann nach einem Neustart. Neu installieren ist nicht nötig.
 
           **Erster Start:** „Lokal auf diesem PC“ wählen. Datenbank, Sprachserver und Nexus laufen dann komplett auf deinem Rechner, ohne Docker und ohne Internet. Daten liegen unter %APPDATA%\\Nexus\\local."

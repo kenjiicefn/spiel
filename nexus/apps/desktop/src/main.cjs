@@ -67,6 +67,15 @@ function createWindow() {
   });
 }
 
+const updater = require("./updater.cjs");
+function updateItem() {
+  const s = updater.getState();
+  if (!s.enabled) return { label: `Version ${s.current}`, enabled: false };
+  if (s.phase === "ready") return { label: `Update ${s.version} installieren – neu starten`, click: () => updater.install() };
+  if (s.phase === "downloading") return { label: `Update ${s.version ?? ""} wird geladen … ${s.percent}%`, enabled: false };
+  if (s.phase === "checking") return { label: "Suche nach Updates …", enabled: false };
+  return { label: s.phase === "error" ? `Version ${s.current} – Update-Suche erneut versuchen` : `Version ${s.current} – nach Updates suchen`, click: () => updater.check() };
+}
 function createTray() {
   const img = nativeImage.createFromPath(ICON).resize({ width: 18, height: 18 });
   tray = new Tray(img);
@@ -86,6 +95,8 @@ function createTray() {
       { label: "Modus / Server wechseln …", click: () => { win.show(); win.loadFile(path.join(__dirname, "setup.html"), { query: local ? {} : { url: readConfig().serverUrl ?? "" } }); } },
       { label: "Lokale Daten öffnen", visible: local, click: () => shell.openPath(path.join(app.getPath("userData"), "local")) },
       { label: "Neu laden", click: () => win.reload() },
+      { type: "separator" },
+      updateItem(),
       { type: "separator" },
       { label: "Beenden", click: () => { quitting = true; app.quit(); } },
     ]);
@@ -260,6 +271,7 @@ app.whenReady().then(() => {
   if (process.platform === "win32") app.setAppUserModelId("app.nexus.desktop");
   createWindow();
   createTray();
+  updater.init({ getWindow: () => win, icon: ICON, onState: () => refreshTray?.() });
   setupScreenShare();
   setupPushToTalk();
   win.on("focus", () => win.flashFrame(false));

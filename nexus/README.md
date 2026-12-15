@@ -67,7 +67,7 @@ Auf dem Handy (Chat mit Seitenleiste, Heute, Konnektoren, Einstellungen):
 ### Windows-Installer (ohne Docker)
 
 1. Auf GitHub im Repo `kenjiicefn/spiel` unter **Releases** das Release **`nexus-latest`** („Nexus – neueste Testversion (Windows)“) öffnen.
-2. `Nexus-Setup-….exe` herunterladen und starten. Die Datei ist nicht signiert: Bei der Meldung „Der Computer wurde durch Windows geschützt“ auf **Weitere Informationen → Trotzdem ausführen** klicken.
+2. `Nexus-Setup-….exe` herunterladen und starten. Die Datei ist nicht signiert: Bei der Meldung „Der Computer wurde durch Windows geschützt“ auf **Weitere Informationen → Trotzdem ausführen** klicken. Ab dieser Version aktualisiert sich die App selbst (Tray-Menü → „nach Updates suchen“), neu installieren ist nicht mehr nötig.
 3. In der App **„Lokal auf diesem PC“** wählen und den ersten Account registrieren. Der erste Account ist Besitzer.
 
 Datenbank, Sprach-/Videoserver und Nexus laufen dann auf deinem PC, Daten liegen in `%APPDATA%\Nexus\local`. Mehr Details und Fehlersuche: [LOKAL-TESTEN.md](LOKAL-TESTEN.md).

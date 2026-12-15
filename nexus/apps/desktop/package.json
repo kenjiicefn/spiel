@@ -14,6 +14,7 @@
     "prepare:local": "node scripts/prepare-local.mjs"
   },
   "dependencies": {
+    "electron-updater": "^6.6.2",
     "embedded-postgres": "17.12.0-beta.19",
     "qrcode": "^1.5.4",
     "uiohook-napi": "^1.5.4"
@@ -80,7 +81,12 @@
     },
     "npmRebuild": false,
     "executableName": "nexus",
-    "publish": null,
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/kenjiicefn/spiel/releases/download/nexus-latest"
+      }
+    ],
     "asar": false,
     "extraResources": [
       {
