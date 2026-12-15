@@ -22,6 +22,7 @@ import claudeRoutes, { startAutomations } from "./routes/claude.js";
 import mcpRoutes from "./routes/mcp.js";
 import downloadRoutes from "./routes/downloads.js";
 import statsRoutes from "./routes/stats.js";
+import codeChannelRoutes from "./routes/codeChannel.js";
 import { MODULES } from "./modules/index.js";
 
 export async function buildApp() {
@@ -50,7 +51,7 @@ export async function buildApp() {
 
   app.get("/api/health", async () => ({ ok: true }));
   app.get("/api/config", async () => ({ maxUploadBytes: config.maxUploadBytes, maxMessageLength: config.maxMessageLength, livekitUrl: config.livekit.url, registrationOpen: config.registrationOpen }));
-  for (const r of [authRoutes, guildRoutes, messageRoutes, socialRoutes, fileRoutes, voiceRoutes, dataRoutes, claudeRoutes, mcpRoutes, downloadRoutes, statsRoutes]) await app.register(r);
+  for (const r of [authRoutes, guildRoutes, messageRoutes, socialRoutes, fileRoutes, voiceRoutes, dataRoutes, claudeRoutes, mcpRoutes, downloadRoutes, statsRoutes, codeChannelRoutes]) await app.register(r);
   for (const m of MODULES) await app.register(m.routes);
 
   if (fs.existsSync(config.webDist)) {

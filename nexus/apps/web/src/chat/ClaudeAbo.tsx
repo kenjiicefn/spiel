@@ -8,6 +8,8 @@ import { Button, IconButton, toast } from "../components/ui";
 import { motion, AnimatePresence, tween, DUR } from "../design/motion";
 import { playUi } from "../design/sounds";
 import { ImportSessionButton } from "./ClaudeSessions";
+import { CodeCard } from "./CodeCards";
+import { CodeHeaderButton } from "./CodeHeaderButton";
 
 type Abo = { runId: string; state: "queued" | "running" | "done" | "cancelled" | "error" | "continued"; requester: string; requesterName?: string; activity?: string; ms?: number; tools?: number; trigger?: string };
 
@@ -84,6 +86,7 @@ export function AboStatus({ m, me, canManage }: { m: any; me: any; canManage: bo
 
 /** Wenn Claude für die Person noch nicht eingerichtet ist: Knopf direkt zur Einstellungsseite. */
 export function AboHint({ m, me }: { m: any; me: any }) {
+  if (m.data?.code) return <CodeCard m={m} me={me} />; // Code-Kanal: Freigabe-/Änderungs-Karten
   if (!m.data?.aboHint || m.data.aboHint !== me?.id) return null;
   return (
     <div className="mt-2">
@@ -112,6 +115,7 @@ export function NewChatButton({ channelId }: { channelId: string }) {
   };
   return (
     <>
+      <CodeHeaderButton channelId={channelId} />
       <ImportSessionButton channelId={channelId} />
       <IconButton label="Neuer Chat mit Claude" onClick={go} disabled={busy}><SquarePen size={18} /></IconButton>
     </>

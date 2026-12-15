@@ -6,6 +6,7 @@ import { Modal, Button, IconButton, Input, Textarea, Switch, Tabs, Segmented, to
 import { Group, Row } from "../settings/kit";
 import { roleColorProps } from "../premium";
 import { NotesEditor } from "../settings/AdminPages";
+import CodeRepoTab from "../chat/CodeRepoTab";
 
 const OV: [string, number][] = [["Ansehen", P.VIEW_CHANNEL], ["Schreiben", P.SEND_MESSAGES], ["Dateien", P.ATTACH_FILES], ["Verbinden", P.CONNECT], ["Sprechen", P.SPEAK], ["Claude nutzen", P.USE_CLAUDE], ["Daten bearbeiten", P.MANAGE_DATA]];
 
@@ -14,7 +15,7 @@ export default function ChannelSettings({ channel, guild }: { channel: any; guil
   const [ovs, setOvs] = useState<{ targetId: string; allow: number; deny: number }[]>([]);
   const [hooks, setHooks] = useState<any[]>([]);
   const [hookName, setHookName] = useState("");
-  const [tab, setTab] = useState<"general" | "perms" | "hooks" | "claude">("general");
+  const [tab, setTab] = useState<"general" | "perms" | "hooks" | "claude" | "repo">("general");
   const [busy, setBusy] = useState(false);
   const hasHooks = ["text", "announcement", "claude"].includes(channel.type);
   useEffect(() => {
@@ -38,7 +39,7 @@ export default function ChannelSettings({ channel, guild }: { channel: any; guil
   return (
     <Modal title="Kanal bearbeiten" subtitle={`#${channel.name}`} icon={<Hash size={18} />} size="lg"
       footer={<><Button kind="ghost" className="!text-danger mr-auto" icon={<Trash2 size={14} />} onClick={remove}>Löschen</Button><Button kind="secondary" onClick={close}>Abbrechen</Button><Button onClick={save} loading={busy}>Speichern</Button></>}>
-      <div className="mb-4"><Tabs value={tab} onChange={setTab} tabs={[{ value: "general", label: "Allgemein" }, { value: "perms", label: "Berechtigungen" }, ...(hasHooks ? [{ value: "hooks" as const, label: "Webhooks", count: hooks.length }, { value: "claude" as const, label: "Claude" }] : [])]} /></div>
+      <div className="mb-4"><Tabs value={tab} onChange={setTab} tabs={[{ value: "general", label: "Allgemein" }, { value: "perms", label: "Berechtigungen" }, ...(hasHooks ? [{ value: "hooks" as const, label: "Webhooks", count: hooks.length }, { value: "claude" as const, label: "Claude" }] : []), ...(channel.type === "claude" ? [{ value: "repo" as const, label: "Repository" }] : [])]} /></div>
       {tab === "general" && (
         <div>
           <Input label="Name" value={f.name} onChange={(e: any) => setF({ ...f, name: e.target.value })} icon={<Hash size={14} />} />
@@ -55,6 +56,7 @@ export default function ChannelSettings({ channel, guild }: { channel: any; guil
         </div>
       )}
       {tab === "claude" && <div><p className="text-[13px] text-fg-muted mb-4">Anweisungen und Gedächtnis, die nur für #{channel.name} gelten – zusätzlich zu denen des ganzen Servers.</p><NotesEditor guild={guild} channelId={channel.id} canInstruct canRemember /></div>}
+      {tab === "repo" && channel.type === "claude" && <CodeRepoTab channel={channel} />}
       {tab === "perms" && (
         <div>
           <div className="flex items-center gap-3 flex-wrap text-[12.5px] text-fg-muted mb-3">

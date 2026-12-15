@@ -125,7 +125,7 @@ export async function detectCli(force = false): Promise<Cli> {
 
 /** Nur harmlose Variablen weitergeben – keine Server-Geheimnisse, kein API-Key. */
 const ENV_ALLOW = /^(PATH|PATHEXT|HOME|USERPROFILE|HOMEDRIVE|HOMEPATH|APPDATA|LOCALAPPDATA|PROGRAMDATA|PROGRAMFILES|PROGRAMFILES\(X86\)|COMMONPROGRAMFILES|SYSTEMROOT|SYSTEMDRIVE|WINDIR|COMSPEC|TEMP|TMP|TMPDIR|LANG|LC_ALL|LC_CTYPE|TZ|USER|USERNAME|LOGNAME|SHELL|NUMBER_OF_PROCESSORS|PROCESSOR_ARCHITECTURE|OS|XDG_RUNTIME_DIR|HTTPS?_PROXY|NO_PROXY|https?_proxy|no_proxy|NODE_EXTRA_CA_CERTS|SSL_CERT_FILE|SSL_CERT_DIR)$/i;
-function baseEnv(): NodeJS.ProcessEnv {
+export function baseEnv(): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = {};
   for (const [k, v] of Object.entries(process.env)) if (v !== undefined && ENV_ALLOW.test(k)) env[k] = v;
   env.DISABLE_AUTOUPDATER = "1";
@@ -248,6 +248,17 @@ type Run = {
 const runs = new Map<string, Run>();
 const queues = new Map<string, Run[]>(); // userId -> Aufträge (der erste läuft)
 
+// --- Code-Kanal (lib/codeChannel.ts): optionaler Einhängepunkt. Ohne Anbieter oder wenn er null liefert, läuft alles wie bisher
+// (keine Shell, kein Schreiben). Der Anbieter liefert Arbeitsordner, Werkzeug-/Rechte-Optionen und System-Prompt eines Repo-Auftrags.
+export class RunBlocked extends Error {} // Auftrag wird nicht gestartet; die Meldung wird unverändert im Chat gezeigt
+export type CodeSpec = {
+  cwd: string; extraDirs: string[]; args: string[]; promptTool: boolean; env: Record<string, string>; system: string;
+  redact?: (t: string) => string; onAssistant?: (message: any) => void; finish?: () => Promise<void>;
+};
+type CodeProvider = (r: { id: string; userId: string; channelId: string; guildId: string | null }) => Promise<CodeSpec | null>;
+let codeProvider: CodeProvider | null = null;
+export function setCodeProvider(fn: CodeProvider | null) { codeProvider = fn; }
+
 /** Für /mcp: gehört der Bearer zu einem laufenden Abo-Auftrag? Dann arbeitet die Sitzung als Claude mit den Rechten der Person. */
 export function aboMcpAuth(bearer: string | undefined): { userId: string; job: { guildId: string | null; channelId: string; toolCalls: number } } | null {
   const m = /^abo_([a-z0-9]+)_([A-Za-z0-9_-]+)$/.exec(bearer ?? "");
@@ -335,7 +346,7 @@ async function pump(userId: string) {
   try { await execute(r); }
   catch (e) {
     r.state = "error";
-    await sync(r, { content: (r.text ? r.text + "\n\n" : "") + "⚠️ " + friendlyError((e as Error).message) }).catch(() => {});
+    await sync(r, { content: (r.text ? r.text + "\n\n" : "") + "⚠️ " + (e instanceof RunBlocked ? e.message : friendlyError((e as Error).message)) }).catch(() => {});
   } finally {
     q!.shift();
     setTimeout(() => runs.delete(r.id), 60_000).unref();
@@ -362,6 +373,13 @@ export async function cancelRun(runId: string, byUserId: string, force = false) 
 }
 /** Darf `uid` den Auftrag abbrechen (eigener Auftrag)? Für Moderatoren prüft die Route zusätzlich Rechte. */
 export const runOwner = (runId: string) => runs.get(runId) ?? null;
+/** Status-Text eines laufenden Auftrags setzen (z. B. „wartet auf deine Freigabe“) und sofort in die Nachricht schreiben. */
+export function touchRun(runId: string, activity: string) {
+  const r = runs.get(runId);
+  if (!r || r.state !== "running") return;
+  r.activity = activity;
+  sync(r).catch(() => {});
+}
 
 // ------------------------------------------------------------------ Sitzung (fortlaufende Unterhaltung)
 
@@ -416,7 +434,7 @@ async function buildPrompt(r: Run, sess: Awaited<ReturnType<typeof sessionOf>>, 
   const rows = await sql`SELECT * FROM messages WHERE channel_id = ${r.channelId}
     ${after ? sql`AND id > ${after}` : sql``} ${r.triggerId ? sql`AND id < ${r.triggerId}` : sql``}
     AND NOT (${resume} AND author_id = ${CLAUDE_ID} AND COALESCE(data->'abo'->>'requester', '') = ${r.userId})
-    AND COALESCE(data->'abo'->>'runId', '') <> ${r.id}
+    AND COALESCE(data->'abo'->>'runId', '') <> ${r.id} AND data->'code' IS NULL
     ORDER BY id DESC LIMIT ${resume ? 30 : 40}`;
   const ctx = (await serializeMessages(rows)).reverse().filter((m: any) => m.content || m.attachments?.length);
   if (ctx.length) lines.push(resume ? "Neue Nachrichten im Kanal seit deiner letzten Antwort:" : "Bisheriger Verlauf im Kanal:", ...ctx.map(fmtLine), "");
@@ -515,24 +533,31 @@ async function execute(r: Run) {
 type Attempt = { result: any; sessionId?: string; model?: string; errorText: string; resumeFailed: boolean };
 
 async function attempt(r: Run, cli: Extract<Cli, { found: true }>, tok: string, sess: Awaited<ReturnType<typeof sessionOf>>, resume: boolean): Promise<Attempt> {
-  const cwd = workDir(r.userId, r.channelId);
-  await fsp.mkdir(cwd, { recursive: true });
+  const attachDir = workDir(r.userId, r.channelId); // Anhänge liegen nie im Repository
+  await fsp.mkdir(attachDir, { recursive: true });
+  const code = codeProvider ? await codeProvider({ id: r.id, userId: r.userId, channelId: r.channelId, guildId: r.guildId }) : null;
+  const cwd = code?.cwd ?? attachDir;
   const runDir = path.join(userDir(r.userId), "runs", r.id); // außerhalb des Arbeitsordners: Claude kann es nicht lesen
   await fsp.mkdir(runDir, { recursive: true });
   const [ch] = await sql`SELECT c.name, g.name AS guild_name FROM channels c LEFT JOIN guilds g ON g.id = c.guild_id WHERE c.id = ${r.channelId}`;
-  const { prompt, hasFiles } = await buildPrompt(r, sess, resume, cwd);
+  const { prompt, hasFiles } = await buildPrompt(r, sess, resume, attachDir);
   const mcpFile = path.join(runDir, "mcp.json");
+  const bearer = { Authorization: `Bearer abo_${r.id}_${r.secret}` };
   await fsp.writeFile(mcpFile, JSON.stringify({
-    mcpServers: { nexus: { type: "http", url: `http://127.0.0.1:${config.port}/mcp`, headers: { Authorization: `Bearer abo_${r.id}_${r.secret}` } } },
+    mcpServers: code
+      ? (code.promptTool ? { nexuscode: { type: "http", url: `http://127.0.0.1:${config.port}/mcp-code`, headers: bearer } } : {}) // Code-Kanal: nur das Freigabe-Werkzeug
+      : { nexus: { type: "http", url: `http://127.0.0.1:${config.port}/mcp`, headers: bearer } },
   }), { mode: 0o600 });
   const notes = await notesPrompt(r.guildId, r.channelId, ch?.name).catch(() => "");
-  const system = systemPrompt({ guildName: ch?.guild_name ?? "Direktnachrichten", channelName: ch?.name || "dm", channelId: r.channelId, guildId: r.guildId, userName: r.requesterName, hasFiles, notes });
+  const system = code?.system ?? systemPrompt({ guildName: ch?.guild_name ?? "Direktnachrichten", channelName: ch?.name || "dm", channelId: r.channelId, guildId: r.guildId, userName: r.requesterName, hasFiles, notes });
   const args = [
     "-p", "--output-format", "stream-json", "--verbose", "--include-partial-messages",
     "--mcp-config", mcpFile, "--strict-mcp-config",
-    "--tools", hasFiles ? "Read" : "",             // keine Shell, kein Schreiben; Read nur für Anhänge
-    "--allowedTools", hasFiles ? "mcp__nexus,Read" : "mcp__nexus",
-    "--permission-mode", "dontAsk",                 // alles andere wird ohne Rückfrage abgelehnt
+    ...(code ? [...code.args, ...code.extraDirs.flatMap((d) => ["--add-dir", d])] : [
+      "--tools", hasFiles ? "Read" : "",             // keine Shell, kein Schreiben; Read nur für Anhänge
+      "--allowedTools", hasFiles ? "mcp__nexus,Read" : "mcp__nexus",
+      "--permission-mode", "dontAsk",                 // alles andere wird ohne Rückfrage abgelehnt
+    ]),
   ];
   if (cli.kind === "shell") {
     // Über cmd.exe keine freien Texte als Argument übergeben
@@ -547,7 +572,7 @@ async function attempt(r: Run, cli: Extract<Cli, { found: true }>, tok: string, 
   const turnText = new Map<string, string>();
   const sawDelta = new Set<string>();
   let cur = "m0", dirty = false, flushing = false;
-  const compose = () => [...turnText.values()].map((t) => t.trim()).filter(Boolean).join("\n\n");
+  const compose = () => { const t = [...turnText.values()].map((x) => x.trim()).filter(Boolean).join("\n\n"); return code?.redact ? code.redact(t) : t; };
   const flush = async () => {
     if (flushing || !dirty) return;
     flushing = true; dirty = false;
@@ -559,7 +584,7 @@ async function attempt(r: Run, cli: Extract<Cli, { found: true }>, tok: string, 
 
   try {
     await new Promise<void>((resolve) => {
-      const child = launch(cli, args, { cwd, env: claudeEnv(r.userId, tok) });
+      const child = launch(cli, args, { cwd, env: { ...claudeEnv(r.userId, tok), ...(code?.env ?? {}) } });
       r.child = child;
       let stderr = "";
       const timer = setTimeout(() => { out.errorText = "Zeitüberschreitung (15 Minuten)."; killTree(child); }, RUN_TIMEOUT_MS);
@@ -586,6 +611,7 @@ async function attempt(r: Run, cli: Extract<Cli, { found: true }>, tok: string, 
         }
         if (j.type === "assistant" && j.message) {
           const mid = j.message.id ?? `a${turnText.size}`;
+          try { code?.onAssistant?.(j.message); } catch {}
           if (sawDelta.has(mid)) return;
           for (const b of j.message.content ?? []) {
             if (b.type === "text" && b.text) { turnText.set(mid, (turnText.get(mid) ?? "") + b.text); dirty = true; }
@@ -613,6 +639,7 @@ async function attempt(r: Run, cli: Extract<Cli, { found: true }>, tok: string, 
     clearInterval(ticker);
     r.text = compose();
     await fsp.rm(runDir, { recursive: true, force: true }).catch(() => {});
+    await code?.finish?.().catch(() => {});
   }
   return out;
 }
