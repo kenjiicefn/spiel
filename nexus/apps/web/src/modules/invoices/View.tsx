@@ -1,6 +1,6 @@
 // Modul „Angebote & Rechnungen“.
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, CheckCircle2, Clock, FilePlus2, FileText, Receipt, Search, Plus, Settings as Cog } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, FilePlus2, FileText, Receipt, Search, Plus, Settings as Cog, ClipboardCheck } from "lucide-react";
 import { api } from "../../api";
 import { useStore, can, P } from "../../store";
 import { Badge, Button, Segmented, Skeleton, Tabs, toast, Stat, StatGrid, useIsMobile } from "../../components/ui";
@@ -9,11 +9,16 @@ import { playUi } from "../../design/sounds";
 import { ModuleHeader, PREFILL_KEY, eur, eur0, fmtDate, useHubData, InitialsAvatar } from "../crm/shared";
 import { Workspace, statusOf } from "./Workspace";
 import { Settings } from "./Settings";
+import { DunningTab } from "./Dunning";
+import { RecurringTab } from "./Recurring";
+import { CatalogTab } from "./Catalog";
+import { ReportsTab } from "./Reports";
 
-type Tab = "invoice" | "quote" | "settings";
+type Tab = "invoice" | "quote" | "dunning" | "recurring" | "catalog" | "reports" | "settings";
 const FILTERS: Record<string, { value: string; label: string }[]> = {
   invoice: [{ value: "all", label: "Alle" }, { value: "open", label: "Offen" }, { value: "overdue", label: "Überfällig" }, { value: "paid", label: "Bezahlt" }, { value: "draft", label: "Entwürfe" }],
   quote: [{ value: "all", label: "Alle" }, { value: "draft", label: "Entwürfe" }, { value: "sent", label: "Versendet" }, { value: "accepted", label: "Angenommen" }, { value: "declined", label: "Abgelehnt" }],
+  credit: [],
 };
 
 export default function View({ guild }: { guild: any }) {
@@ -26,10 +31,11 @@ export default function View({ guild }: { guild: any }) {
   const summary = useHubData<any>(gid, ["invoices"], `/guilds/${gid}/invoices/summary`, null);
   const profile = useHubData<any>(gid, ["invoices"], `/guilds/${gid}/invoices/profile`, null);
   const canAdmin = can(guild.permissions, P.MANAGE_GUILD);
+  const canWrite = can(guild.permissions, P.MANAGE_DATA);
 
   useEffect(() => { localStorage.setItem("nexus.invoices.tab", tab); setFilter("all"); }, [tab]);
 
-  const create = async (kind: "quote" | "invoice", extra: any = {}) => {
+  const create = async (kind: "quote" | "invoice" | "order_confirmation", extra: any = {}) => {
     try { const d = await api(`/guilds/${gid}/documents`, { body: { kind, items: [{ title: "", quantity: 1, unit: "Std.", unit_price_cents: 0, tax_rate: 19 }], ...extra } }); setOpenId(d.id); docs.reload(); }
     catch (e: any) { toast(e.message, { kind: "error" }); }
   };
@@ -46,7 +52,7 @@ export default function View({ guild }: { guild: any }) {
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
     return docs.data.filter((d) => {
-      if (tab === "invoice" ? d.kind === "quote" : d.kind !== "quote") return false;
+      if (tab === "invoice" ? ["quote", "order_confirmation"].includes(d.kind) : !["quote", "order_confirmation"].includes(d.kind)) return false;
       if (filter === "open" && !["sent", "overdue"].includes(d.status)) return false;
       if (filter !== "all" && filter !== "open" && d.status !== filter) return false;
       if (s && !`${d.number ?? ""} ${d.subject} ${d.recipient?.company ?? ""} ${d.recipient?.name ?? ""} ${d.recipient?.contact ?? ""}`.toLowerCase().includes(s)) return false;
@@ -54,12 +60,13 @@ export default function View({ guild }: { guild: any }) {
     });
   }, [docs.data, tab, filter, q]);
 
-  const counts = useMemo(() => ({ invoice: docs.data.filter((d) => d.kind !== "quote").length, quote: docs.data.filter((d) => d.kind === "quote").length }), [docs.data]);
+  const counts = useMemo(() => ({ invoice: docs.data.filter((d) => !["quote", "order_confirmation"].includes(d.kind)).length, quote: docs.data.filter((d) => ["quote", "order_confirmation"].includes(d.kind)).length, overdue: docs.data.filter((d) => d.kind === "invoice" && d.status === "overdue").length }), [docs.data]);
   const openQuotes = docs.data.filter((d) => d.kind === "quote" && d.status === "sent");
 
   return (
     <div className="flex-1 flex flex-col min-h-0 min-w-0">
       <ModuleHeader icon={<Receipt size={17} />} color="#ff9f0a" title="Angebote & Rechnungen">
+        <Button kind="ghost" icon={<ClipboardCheck size={15} />} onClick={() => create("order_confirmation")} aria-label="Auftragsbestätigung erstellen" title="Auftragsbestätigung erstellen"><span className="max-lg:hidden">Auftragsbestätigung</span></Button>
         <Button kind="secondary" icon={<FilePlus2 size={15} />} onClick={() => create("quote")} aria-label="Angebot erstellen" title="Angebot erstellen"><span className="max-md:hidden">Angebot erstellen</span></Button>
         <Button icon={<Plus size={15} />} onClick={() => create("invoice")} aria-label="Rechnung erstellen" title="Rechnung erstellen"><span className="max-md:hidden">Rechnung erstellen</span></Button>
       </ModuleHeader>
@@ -78,12 +85,16 @@ export default function View({ guild }: { guild: any }) {
         </div>
 
         <div className="px-4 md:px-5 mt-4 flex items-end gap-3 max-w-full overflow-x-auto [scrollbar-width:none]">
-          <Tabs value={tab} onChange={setTab} tabs={[{ value: "invoice", label: "Rechnungen", count: counts.invoice }, { value: "quote", label: "Angebote", count: counts.quote }, { value: "settings", label: "Einstellungen" }]} />
+          <Tabs value={tab} onChange={setTab} tabs={[{ value: "invoice", label: "Rechnungen", count: counts.invoice }, { value: "quote", label: "Angebote & AB", count: counts.quote }, { value: "dunning", label: "Mahnwesen", count: counts.overdue || undefined }, { value: "recurring", label: "Wiederkehrend" }, { value: "catalog", label: "Katalog" }, { value: "reports", label: "Auswertung" }, { value: "settings", label: "Einstellungen" }]} />
         </div>
 
         {tab === "settings" ? (
           <div className="p-4 md:p-5"><Settings guildId={gid} profile={profile.data} canEdit={canAdmin} onSaved={profile.setData} /></div>
-        ) : (
+        ) : tab === "dunning" ? <DunningTab guildId={gid} canWrite={canWrite} onOpenDoc={setOpenId} onChanged={() => { docs.reload(); summary.reload(); }} />
+        : tab === "recurring" ? <RecurringTab guildId={gid} canWrite={canWrite} onOpenDoc={setOpenId} />
+        : tab === "catalog" ? <CatalogTab guildId={gid} canEdit={canWrite} />
+        : tab === "reports" ? <ReportsTab guildId={gid} />
+        : (
           <div className="p-4 md:p-5 pt-4">
             {profile.data && profile.data.configured === false && !docs.loading && (
               <div className="surface p-3.5 mb-4 flex items-center gap-3" style={{ background: "color-mix(in oklab, var(--warn) 9%, var(--glass))" }}>
@@ -178,7 +189,7 @@ function DocTable({ rows, onOpen }: { rows: any[]; onOpen: (d: any) => void }) {
             const who = d.recipient?.company || d.recipient?.name || d.recipient?.contact || "–";
             return (
               <tr key={d.id} onClick={() => { playUi("tap"); onOpen(d); }} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen(d)} className="border-b border-[var(--separator)] last:border-0 hover:bg-bg-hover cursor-pointer transition-colors">
-                <td className={`${TD} font-medium tabular-nums whitespace-nowrap ${d.number ? "text-fg-strong" : "text-fg-muted italic"}`}>{d.number ?? "Entwurf"}{d.kind === "credit_note" && <span className="ml-1.5 text-[11px] text-fg-muted not-italic">Storno</span>}</td>
+                <td className={`${TD} font-medium tabular-nums whitespace-nowrap ${d.number ? "text-fg-strong" : "text-fg-muted italic"}`}>{d.number ?? "Entwurf"}{d.kind === "credit_note" && <span className="ml-1.5 text-[11px] text-fg-muted not-italic">{/^Storno/i.test(d.subject ?? "") ? "Storno" : "Gutschrift"}</span>}{d.kind === "order_confirmation" && <span className="ml-1.5 text-[11px] text-fg-muted not-italic">AB</span>}</td>
                 <td className={TD}><div className="flex items-center gap-2"><InitialsAvatar name={who} size={24} square={!!d.recipient?.company} /><span className="text-fg-strong truncate max-w-[180px]">{who}</span></div></td>
                 <td className={`${TD} text-fg-muted truncate max-w-[200px]`}>{d.subject}</td>
                 <td className={`${TD} tabular-nums text-fg whitespace-nowrap`}>{fmtDate(d.issue_date) || "–"}</td>

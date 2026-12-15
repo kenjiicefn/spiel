@@ -12,7 +12,7 @@ export const canAdmin = (uid: string, gid: string) => requireGuildPerm(uid, gid,
 
 export const notify = (gid: string, module: "crm" | "invoices") => emitToGuild(gid, "hub:update", { guildId: gid, module });
 
-const DATE_KEYS = new Set(["birthday", "expected_close", "issue_date", "due_date", "service_date", "service_end", "paid_on"]);
+const DATE_KEYS = new Set(["birthday", "expected_close", "issue_date", "due_date", "service_date", "service_end", "paid_on", "start_date", "end_date", "next_run", "last_run", "new_due_date", "last_dunned_on", "sent_on"]);
 const NUM_KEYS = new Set(["quantity", "discount_percent"]);
 
 /** Postgres-Zeilen JSON-freundlich machen: bigint/numeric → Number, date → "YYYY-MM-DD". */

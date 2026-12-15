@@ -4,7 +4,7 @@ import { api, getSocket } from "../../api";
 import { useStore } from "../../store";
 import { Avatar, PageHeader } from "../../components/ui";
 
-export type Stage = "lead" | "qualifiziert" | "angebot" | "verhandlung" | "gewonnen" | "verloren";
+export type Stage = string;
 export const STAGES: { id: Stage; label: string; color: string }[] = [
   { id: "lead", label: "Lead", color: "#8e8ef5" },
   { id: "qualifiziert", label: "Qualifiziert", color: "#64d2ff" },
@@ -13,7 +13,28 @@ export const STAGES: { id: Stage; label: string; color: string }[] = [
   { id: "gewonnen", label: "Gewonnen", color: "#30d158" },
   { id: "verloren", label: "Verloren", color: "#ff453a" },
 ];
-export const stageOf = (id: string) => STAGES.find((s) => s.id === id) ?? STAGES[0];
+export const stageOf = (id: string) => STAGES.find((s) => s.id === id) ?? { id, label: id.charAt(0).toUpperCase() + id.slice(1).replace(/-/g, " "), color: "#8e8ef5" };
+
+// ---- Mehrere Pipelines: Phasen kommen vom Server (offene Phasen frei, „gewonnen“/„verloren“ fest)
+export interface StageDef { key: string; label: string; probability: number; kind: "open" | "won" | "lost" }
+export interface PipelineDef { id: string; name: string; stages: StageDef[]; open_count?: number; open_cents?: number }
+const PALETTE = ["#8e8ef5", "#64d2ff", "#0a84ff", "#ff9f0a", "#bf5af2", "#ff375f", "#5ac8fa", "#ffd60a", "#ac8e68", "#32ade6"];
+export function stageColor(stages: StageDef[], key: string): string {
+  const s = stages.find((x) => x.key === key);
+  if (s?.kind === "won") return "#30d158";
+  if (s?.kind === "lost") return "#ff453a";
+  const i = stages.filter((x) => x.kind === "open").findIndex((x) => x.key === key);
+  return PALETTE[Math.max(0, i) % PALETTE.length];
+}
+export function usePipelines(guildId: string) {
+  const r = useHubData<PipelineDef[]>(guildId, ["crm"], `/guilds/${guildId}/pipelines`, []);
+  const info = (pipelineId: string | null | undefined, key: string) => {
+    const pl = r.data.find((p) => p.id === pipelineId) ?? r.data[0];
+    const st = pl?.stages.find((x) => x.key === key);
+    return { label: st?.label ?? stageOf(key).label, color: pl ? stageColor(pl.stages, key) : stageOf(key).color, kind: st?.kind ?? "open", pipeline: pl?.name };
+  };
+  return { ...r, pipelines: r.data, info };
+}
 export const STAGE_PROBABILITY: Record<Stage, number> = { lead: 10, qualifiziert: 25, angebot: 50, verhandlung: 75, gewonnen: 100, verloren: 0 };
 
 const EUR = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });

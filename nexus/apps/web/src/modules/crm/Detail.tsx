@@ -6,7 +6,8 @@ import { Badge, Button, IconButton, Segmented, Sheet, Spinner, confirmDialog, to
 import { motion, AnimatePresence, springSnappy } from "../../design/motion";
 import { playUi } from "../../design/sounds";
 import { ContactModal, CompanyModal, DealModal } from "./Forms";
-import { InitialsAvatar, OwnerAvatar, TagChips, contactName, eur, fmtDate, openInvoicesWith, relTime, stageOf, useHubData, useMembers } from "./shared";
+import { InitialsAvatar, OwnerAvatar, TagChips, contactName, eur, fmtDate, openInvoicesWith, relTime, useHubData, useMembers, usePipelines } from "./shared";
+import { SendTemplateModal } from "./Templates";
 
 export type RecordRef = { kind: "contact" | "company" | "deal"; id: string };
 
@@ -30,6 +31,10 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
   const [newDeal, setNewDeal] = useState(false);
   const [newContact, setNewContact] = useState(false);
   const { byId } = useMembers(guildId);
+  const pl = usePipelines(guildId);
+  const stageOf = (key: string, pid?: string | null) => pl.info(pid ?? data?.pipeline_id, key);
+  const [filter, setFilter] = useState<"all" | "note" | "call" | "email" | "task">("all");
+  const [mailing, setMailing] = useState(false);
 
   const del = async () => {
     const what = record.kind === "contact" ? "Kontakt" : record.kind === "company" ? "Firma" : "Deal";
@@ -65,6 +70,7 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
 
           <div className="flex flex-wrap gap-2 mt-4">
             <Button size="sm" icon={<FileText size={14} />} onClick={quote}>Angebot erstellen</Button>
+            <Button size="sm" kind="secondary" icon={<Mail size={14} />} onClick={() => setMailing(true)}>Mit Vorlage mailen</Button>
             {record.kind !== "deal" && <Button size="sm" kind="secondary" icon={<Plus size={14} />} onClick={() => setNewDeal(true)}>Deal</Button>}
             {record.kind === "company" && <Button size="sm" kind="secondary" icon={<Users size={14} />} onClick={() => setNewContact(true)}>Kontakt</Button>}
             <div className="flex-1" />
@@ -106,8 +112,8 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
           {record.kind !== "deal" && data.deals?.length > 0 && (
             <Section title={`Deals · ${data.deals.length}`}>
               {data.deals.map((d: any) => (
-                <LinkRow key={d.id} onClick={() => onOpen({ kind: "deal", id: d.id })} left={<span className="w-2.5 h-2.5 rounded-full mx-[9px]" style={{ background: stageOf(d.stage).color }} />}
-                  title={d.title} sub={stageOf(d.stage).label} right={<span className="tabular-nums font-medium text-fg-strong">{eur(d.value_cents)}</span>} />
+                <LinkRow key={d.id} onClick={() => onOpen({ kind: "deal", id: d.id })} left={<span className="w-2.5 h-2.5 rounded-full mx-[9px]" style={{ background: stageOf(d.stage, d.pipeline_id).color }} />}
+                  title={d.title} sub={stageOf(d.stage, d.pipeline_id).label} right={<span className="tabular-nums font-medium text-fg-strong">{eur(d.value_cents)}</span>} />
               ))}
             </Section>
           )}
@@ -125,13 +131,16 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
           <div className="mt-6">
             <div className="section-label mb-2">Aktivitäten</div>
             <Composer guildId={guildId} record={record} onAdded={() => acts.reload()} />
-            <Timeline items={acts.data} loading={acts.loading} guildId={guildId} record={record} onChange={acts.reload} />
+            <div className="mt-3 overflow-x-auto [scrollbar-width:none]"><Segmented size="sm" value={filter} onChange={setFilter} options={[{ value: "all", label: `Alle · ${acts.data.length}` }, { value: "note", label: "Notizen" }, { value: "call", label: "Anrufe" }, { value: "email", label: "E-Mails" }, { value: "task", label: "Aufgaben" }]} /></div>
+            <Timeline items={filter === "all" ? acts.data : acts.data.filter((a) => a.type === filter || (filter === "note" && a.type === "meeting"))} loading={acts.loading} guildId={guildId} record={record} onChange={acts.reload} />
           </div>
         </div>
       )}
       {edit && data && record.kind === "contact" && <ContactModal guildId={guildId} initial={data} onClose={() => setEdit(false)} onSaved={reload} />}
       {edit && data && record.kind === "company" && <CompanyModal guildId={guildId} initial={data} onClose={() => setEdit(false)} onSaved={reload} />}
       {edit && data && record.kind === "deal" && <DealModal guildId={guildId} initial={data} onClose={() => setEdit(false)} onSaved={reload} />}
+      {mailing && data && <SendTemplateModal guildId={guildId} ctx={{ contact_id: record.kind === "contact" ? data.id : data.contact_id ?? null, company_id: record.kind === "company" ? data.id : data.company_id ?? null, deal_id: record.kind === "deal" ? data.id : null }}
+        onClose={() => setMailing(false)} onSent={(m) => { api(`/guilds/${guildId}/activities`, { body: { type: "email", body: `${m.subject}\n\n${m.body}`.slice(0, 1500), [`${record.kind}_id`]: record.id } }).then(() => acts.reload()).catch(() => {}); }} />}
       {newDeal && data && <DealModal guildId={guildId} presetCompanyId={record.kind === "company" ? data.id : data.company_id ?? undefined} presetContactId={record.kind === "contact" ? data.id : undefined} onClose={() => setNewDeal(false)} onSaved={reload} />}
       {newContact && data && <ContactModal guildId={guildId} presetCompanyId={data.id} onClose={() => setNewContact(false)} onSaved={reload} />}
     </Sheet>
@@ -163,13 +172,14 @@ function LinkRow({ left, title, sub, right, onClick }: { left: ReactNode; title:
 function Composer({ guildId, record, onAdded }: { guildId: string; record: RecordRef; onAdded: () => void }) {
   const [type, setType] = useState<"note" | "call" | "email" | "meeting" | "task">("note");
   const [text, setText] = useState("");
+  const [due, setDue] = useState("");
   const [busy, setBusy] = useState(false);
   const add = async () => {
     if (!text.trim()) return;
     setBusy(true);
     try {
-      await api(`/guilds/${guildId}/activities`, { body: { type, body: text.trim(), [`${record.kind}_id`]: record.id } });
-      setText(""); playUi("success"); onAdded();
+      await api(`/guilds/${guildId}/activities`, { body: { type, body: text.trim(), [`${record.kind}_id`]: record.id, ...(type === "task" && due ? { due_at: `${due}T09:00:00+01:00` } : {}) } });
+      setText(""); setDue(""); playUi("success"); onAdded();
     } catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
   };
   return (
@@ -179,8 +189,9 @@ function Composer({ guildId, record, onAdded }: { guildId: string; record: Recor
         onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) add(); }}
         className="w-full mt-2 bg-transparent outline-none resize-none text-[13.5px] text-fg-strong placeholder:text-fg-subtle" />
       <div className="flex items-center justify-end gap-2">
-        <span className="text-[11.5px] text-fg-muted mr-auto">⌘/Strg + Enter</span>
-        <Button size="sm" loading={busy} disabled={!text.trim()} onClick={add}>Notiz hinzufügen</Button>
+        {type === "task" && <label className="flex items-center gap-1.5 text-[12px] text-fg-muted">Fällig<input type="date" value={due} onChange={(e) => setDue(e.target.value)} className="field h-7 w-[132px] text-[12.5px]" aria-label="Fällig am" /></label>}
+        <span className="text-[11.5px] text-fg-muted mr-auto max-md:hidden">⌘/Strg + Enter</span>
+        <Button size="sm" loading={busy} disabled={!text.trim()} onClick={add}>{type === "task" ? "Aufgabe hinzufügen" : "Notiz hinzufügen"}</Button>
       </div>
     </div>
   );
@@ -212,6 +223,7 @@ function Timeline({ items, loading, guildId, record, onChange }: { items: any[];
                 <div className={`text-[13.5px] mt-0.5 whitespace-pre-wrap ${a.type === "system" ? "text-fg-muted" : "text-fg-strong"} ${a.done ? "line-through opacity-60" : ""}`}>
                   {a.type === "task" && <input type="checkbox" checked={a.done} onChange={() => toggle(a)} className="mr-2 align-middle accent-[var(--brand)]" aria-label="Erledigt" />}
                   {a.body}
+                  {a.type === "task" && a.due_at && !a.done && <span className={`ml-2 inline-flex items-center gap-1 text-[12px] align-middle ${new Date(a.due_at).getTime() < Date.now() ? "text-danger font-medium" : "text-fg-muted"}`}><CalendarClock size={12} />fällig {fmtDate(a.due_at)}</span>}
                 </div>
               </div>
             </motion.div>

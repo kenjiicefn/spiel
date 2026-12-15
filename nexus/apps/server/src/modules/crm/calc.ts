@@ -48,6 +48,14 @@ export interface CalcResult {
 }
 
 export const SMALL_BUSINESS_NOTE = "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.";
+export type TaxMode = "standard" | "reverse_charge" | "eu_delivery" | "export";
+/** Hinweistexte bei steuerfreien/ausländischen Umsätzen (Orientierung, keine Steuerberatung). */
+export const TAX_MODE_NOTES: Record<Exclude<TaxMode, "standard">, string> = {
+  reverse_charge: "Steuerschuldnerschaft des Leistungsempfängers (Reverse-Charge, § 13b UStG).",
+  eu_delivery: "Steuerfreie innergemeinschaftliche Lieferung gemäß § 4 Nr. 1b i. V. m. § 6a UStG.",
+  export: "Steuerfreie Ausfuhrlieferung gemäß § 4 Nr. 1a i. V. m. § 6 UStG.",
+};
+export const TAX_MODE_LABEL: Record<TaxMode, string> = { standard: "Normal (mit USt)", reverse_charge: "Reverse-Charge (§ 13b)", eu_delivery: "EU-Lieferung steuerfrei", export: "Ausfuhr steuerfrei" };
 
 /** Netto einer Position in Cent: Menge × Einzelpreis, abzüglich Positionsrabatt, auf Cent gerundet. */
 export function lineNet(item: CalcItem): { net_cents: number; gross_list_cents: number; discount_cents: number } {
@@ -68,13 +76,14 @@ export function normalizeRate(r: number): TaxRate {
  * Belegsummen: Positionen netto → je Steuersatz gruppieren → Belegrabatt je Gruppe → USt je Gruppe (auf Cent) → Summen.
  * Kleinunternehmer (§ 19 UStG): keine USt, Hinweistext.
  */
-export function calcDocument(input: { items: CalcItem[]; discount_percent?: number | string | null; small_business?: boolean }): CalcResult {
+export function calcDocument(input: { items: CalcItem[]; discount_percent?: number | string | null; small_business?: boolean; tax_mode?: string | null }): CalcResult {
   const small = !!input.small_business;
+  const mode = input.tax_mode && input.tax_mode in TAX_MODE_NOTES ? (input.tax_mode as Exclude<TaxMode, "standard">) : null;
   const lines = input.items.map(lineNet);
   const docDisc = toMilli(input.discount_percent ?? 0);
   const groups = new Map<number, bigint>();
   input.items.forEach((it, i) => {
-    const rate = small ? 0 : normalizeRate(it.tax_rate);
+    const rate = small || mode ? 0 : normalizeRate(it.tax_rate);
     groups.set(rate, (groups.get(rate) ?? 0n) + BigInt(lines[i].net_cents));
   });
   let subtotal = 0n, net = 0n, tax = 0n;
@@ -96,17 +105,21 @@ export function calcDocument(input: { items: CalcItem[]; discount_percent?: numb
     tax_cents: Number(tax),
     gross_cents: Number(net + tax),
     small_business: small,
-    tax_note: small ? SMALL_BUSINESS_NOTE : null,
+    tax_note: small ? SMALL_BUSINESS_NOTE : mode ? TAX_MODE_NOTES[mode] : null,
   };
 }
 
 // ------------------------------------------------------------------ Nummern & Status
 /** RE-2026-0001 */
-export function formatDocNumber(prefix: string, year: number, seq: number): string {
-  return `${prefix}${year}-${String(seq).padStart(4, "0")}`;
+export function formatDocNumber(prefix: string, year: number, seq: number, opts: { digits?: number; withYear?: boolean } = {}): string {
+  const digits = Math.min(10, Math.max(1, opts.digits ?? 4));
+  return `${prefix}${opts.withYear === false ? "" : year + "-"}${String(seq).padStart(digits, "0")}`;
 }
+/** Kundennummer mit optionalem Präfix, z. B. K-10001. */
+export const formatCustomerNo = (prefix: string, n: number) => `${prefix}${n}`;
 
-export type DocKind = "quote" | "invoice" | "credit_note";
+export type DocKind = "quote" | "order_confirmation" | "invoice" | "credit_note";
+export const KIND_LABEL: Record<DocKind, string> = { quote: "Angebot", order_confirmation: "Auftragsbestätigung", invoice: "Rechnung", credit_note: "Gutschrift" };
 export const QUOTE_STATUSES = ["draft", "sent", "accepted", "declined"] as const;
 export const INVOICE_STATUSES = ["draft", "sent", "paid", "overdue", "canceled"] as const;
 
@@ -162,7 +175,7 @@ export const STAGES = ["lead", "qualifiziert", "angebot", "verhandlung", "gewonn
 export type Stage = (typeof STAGES)[number];
 export const STAGE_PROBABILITY: Record<Stage, number> = { lead: 10, qualifiziert: 25, angebot: 50, verhandlung: 75, gewonnen: 100, verloren: 0 };
 export const OPEN_STAGES: Stage[] = ["lead", "qualifiziert", "angebot", "verhandlung"];
-export const isOpenStage = (s: string) => (OPEN_STAGES as string[]).includes(s);
+export const isOpenStage = (s: string) => s !== "gewonnen" && s !== "verloren";
 
 export function weightedCents(value: number, probability: number): number {
   return Number(roundDiv(BigInt(Math.round(value)) * BigInt(Math.round(probability)), 100n));
@@ -170,7 +183,7 @@ export function weightedCents(value: number, probability: number): number {
 
 export interface DealLike { stage: string; value_cents: number; probability: number; won_at?: string | Date | null }
 /** Pipeline-Kennzahlen gemäß Vertrag /deals/summary. `monthStart` = Beginn des aktuellen Monats. */
-export function dealSummary(deals: DealLike[], monthStart: Date) {
+export function dealSummary(deals: DealLike[], monthStart: Date, stageKeys: readonly string[] = STAGES) {
   const open = deals.filter((d) => isOpenStage(d.stage));
   const won = deals.filter((d) => d.stage === "gewonnen" && d.won_at && new Date(d.won_at) >= monthStart);
   return {
@@ -179,7 +192,7 @@ export function dealSummary(deals: DealLike[], monthStart: Date) {
     weightedCents: open.reduce((s, d) => s + weightedCents(Number(d.value_cents), d.probability), 0),
     wonThisMonthCount: won.length,
     wonThisMonthCents: won.reduce((s, d) => s + Number(d.value_cents), 0),
-    stages: STAGES.map((stage) => {
+    stages: stageKeys.map((stage) => {
       const ds = deals.filter((d) => d.stage === stage);
       return { stage, count: ds.length, cents: ds.reduce((s, d) => s + Number(d.value_cents), 0) };
     }),

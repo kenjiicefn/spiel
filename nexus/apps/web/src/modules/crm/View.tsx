@@ -1,15 +1,17 @@
 // Modul „Kunden & Deals“: Pipeline | Kontakte | Firmen.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Building2, Download, Handshake, Search, Upload, UserPlus, Users2, Plus, TrendingUp, Trophy, Target } from "lucide-react";
+import { BarChart3, Building2, CheckSquare, Download, FileText, GitMerge, Handshake, Layers, Search, Upload, UserPlus, Users2, Plus, TrendingUp, Trophy, Target } from "lucide-react";
 import { Button, IconButton, Segmented, Tabs, Stat, StatGrid, useIsMobile } from "../../components/ui";
 import { HubEmpty, SkelRows, CountUp, rise } from "../tasks/hubkit";
 import { useStore } from "../../store";
 import { Pipeline } from "./Pipeline";
 import { RecordSheet, type RecordRef } from "./Detail";
-import { CompanyModal, ContactModal, DealModal, ImportModal, LostReasonModal } from "./Forms";
-import { InitialsAvatar, ModuleHeader, OwnerAvatar, TagChip, TagChips, contactName, downloadCsv, eur0, relTime, useHubData, type Stage } from "./shared";
+import { CompanyImportModal, CompanyModal, ContactModal, DealModal, ImportModal, LostReasonModal } from "./Forms";
+import { DuplicatesModal, ForecastCard, PipelineManager, TasksTab } from "./Plus";
+import { TemplatesTab } from "./Templates";
+import { InitialsAvatar, ModuleHeader, OwnerAvatar, TagChip, TagChips, contactName, downloadCsv, eur0, relTime, useHubData, usePipelines, type Stage } from "./shared";
 
-type Tab = "pipeline" | "contacts" | "companies";
+type Tab = "pipeline" | "contacts" | "companies" | "tasks" | "templates";
 
 export default function View({ guild }: { guild: any }) {
   const gid = guild.id as string;
@@ -18,7 +20,14 @@ export default function View({ guild }: { guild: any }) {
   const [dq, setDq] = useState("");
   const [tag, setTag] = useState<string | null>(null);
   const [open, setOpen] = useState<RecordRef | null>(null);
-  const [modal, setModal] = useState<null | { kind: "contact" | "company" | "deal" | "import"; stage?: Stage }>(null);
+  const [modal, setModal] = useState<null | { kind: "contact" | "company" | "deal" | "import" | "company-import"; stage?: Stage }>(null);
+  const [manage, setManage] = useState(false);
+  const [dups, setDups] = useState<null | "companies" | "contacts">(null);
+  const [forecast, setForecast] = useState(() => localStorage.getItem("nexus.crm.forecast") === "1");
+  const [pipelineId, setPipelineId] = useState(() => localStorage.getItem("nexus.crm.pipeline") ?? "");
+  const pls = usePipelines(gid);
+  const pipeline = pls.pipelines.find((p) => p.id === pipelineId) ?? pls.pipelines[0];
+  useEffect(() => { localStorage.setItem("nexus.crm.forecast", forecast ? "1" : "0"); }, [forecast]);
   const [lost, setLost] = useState<any>(null);
   const [onlyOpen, setOnlyOpen] = useState<"all" | "mine">("all");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -36,53 +45,77 @@ export default function View({ guild }: { guild: any }) {
   }, [tab]);
 
   const qs = dq ? `?q=${encodeURIComponent(dq)}` : "";
-  const deals = useHubData<any[]>(gid, ["crm"], tab === "pipeline" ? `/guilds/${gid}/deals${qs}` : null, []);
+  const dealQs = `?${[dq && `q=${encodeURIComponent(dq)}`, pipeline && `pipeline_id=${pipeline.id}`].filter(Boolean).join("&")}`;
+  const deals = useHubData<any[]>(gid, ["crm"], tab === "pipeline" && pipeline ? `/guilds/${gid}/deals${dealQs}` : null, []);
   const summary = useHubData<any>(gid, ["crm"], tab === "pipeline" ? `/guilds/${gid}/deals/summary` : null, null);
   const contacts = useHubData<any[]>(gid, ["crm"], tab === "contacts" ? `/guilds/${gid}/contacts${qs}` : null, []);
   const companies = useHubData<any[]>(gid, ["crm"], tab === "companies" ? `/guilds/${gid}/companies${qs}` : null, []);
 
   const newLabel = tab === "pipeline" ? "Deal" : tab === "contacts" ? "Kontakt" : "Firma";
+  const hasNew = tab === "pipeline" || tab === "contacts" || tab === "companies";
   return (
     <div className="flex-1 flex flex-col min-h-0 min-w-0">
       <ModuleHeader icon={<Users2 size={17} />} color="#0a84ff" title="Kunden & Deals">
+        {tab === "pipeline" && <>
+          <IconButton label="Deals als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/deals/export.csv`, "deals.csv")}><Download size={16} /></IconButton>
+        </>}
         {tab === "contacts" && <>
+          <IconButton label="Doppelte Kontakte finden" onClick={() => setDups("contacts")}><GitMerge size={16} /></IconButton>
           <IconButton label="CSV importieren" onClick={() => setModal({ kind: "import" })}><Upload size={16} /></IconButton>
           <IconButton label="Als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/contacts/export.csv`, "kontakte.csv")}><Download size={16} /></IconButton>
         </>}
-        {tab === "companies" && <IconButton label="Als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/companies/export.csv`, "firmen.csv")}><Download size={16} /></IconButton>}
-        <Button icon={<Plus size={15} />} onClick={() => setModal({ kind: tab === "pipeline" ? "deal" : tab === "contacts" ? "contact" : "company" })} title={`${newLabel} anlegen (N)`}>{newLabel}</Button>
+        {tab === "companies" && <>
+          <IconButton label="Doppelte Firmen finden" onClick={() => setDups("companies")}><GitMerge size={16} /></IconButton>
+          <IconButton label="Firmen-CSV importieren" onClick={() => setModal({ kind: "company-import" })}><Upload size={16} /></IconButton>
+          <IconButton label="Als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/companies/export.csv`, "firmen.csv")}><Download size={16} /></IconButton>
+        </>}
+        {hasNew && <Button icon={<Plus size={15} />} onClick={() => setModal({ kind: tab === "pipeline" ? "deal" : tab === "contacts" ? "contact" : "company" })} title={`${newLabel} anlegen (N)`}>{newLabel}</Button>}
       </ModuleHeader>
 
       <div className="px-4 md:px-5 pt-2 flex items-end gap-x-4 gap-y-2 flex-wrap">
-        <div className="max-w-full overflow-x-auto [scrollbar-width:none]"><Tabs value={tab} onChange={setTab} tabs={[{ value: "pipeline", label: "Pipeline" }, { value: "contacts", label: "Kontakte" }, { value: "companies", label: "Firmen" }]} /></div>
+        <div className="max-w-full overflow-x-auto [scrollbar-width:none]"><Tabs value={tab} onChange={setTab} tabs={[{ value: "pipeline", label: "Pipeline" }, { value: "contacts", label: "Kontakte" }, { value: "companies", label: "Firmen" }, { value: "tasks", label: "Aufgaben" }, { value: "templates", label: "Vorlagen" }]} /></div>
         <div className="flex-1 max-md:hidden" />
         {tab === "pipeline" && <div className="pb-1.5 max-md:ml-auto"><Segmented size="sm" value={onlyOpen} onChange={setOnlyOpen} options={[{ value: "all", label: "Alle" }, { value: "mine", label: "Meine" }]} /></div>}
-        <div className="relative w-full md:w-[240px] order-last md:order-none pb-1.5">
+        {(tab === "pipeline" || tab === "contacts" || tab === "companies") && <div className="relative w-full md:w-[240px] order-last md:order-none pb-1.5">
           <Search size={15} className="absolute left-3 top-[calc(50%-3px)] -translate-y-1/2 text-fg-subtle pointer-events-none" />
           <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQ("")}
             placeholder={tab === "pipeline" ? "Deals suchen …" : tab === "contacts" ? "Name, E-Mail, Firma …" : "Firmen suchen …"} className="field h-10 md:h-8 pl-9 text-[13px]" aria-label="Suchen" />
-        </div>
+        </div>}
       </div>
 
       {tab === "pipeline" && (
         <>
-          <Kpis summary={summary.data} />
+          <div className="px-4 md:px-5 pt-3 flex items-center gap-2 max-w-full">
+            <div className="min-w-0 overflow-x-auto [scrollbar-width:none]">
+              {pls.pipelines.length > 1 && pipeline && <Segmented size="sm" value={pipeline.id} onChange={(v) => { setPipelineId(v); localStorage.setItem("nexus.crm.pipeline", v); }} options={pls.pipelines.map((p) => ({ value: p.id, label: p.name }))} />}
+            </div>
+            <div className="flex-1" />
+            <Button kind={forecast ? "secondary" : "ghost"} size="sm" icon={<BarChart3 size={14} />} onClick={() => setForecast(!forecast)} aria-pressed={forecast}>Prognose</Button>
+            <Button kind="ghost" size="sm" icon={<Layers size={14} />} onClick={() => setManage(true)}>Pipelines</Button>
+          </div>
+          <Kpis summary={pipeline && summary.data?.pipelines?.length > 1 ? { ...summary.data, ...summary.data.pipelines.find((x: any) => x.id === pipeline.id), wonThisMonthCents: summary.data.wonThisMonthCents, wonThisMonthCount: summary.data.wonThisMonthCount } : summary.data} />
+          {forecast && <ForecastCard guildId={gid} pipelineId={pipeline?.id} onClose={() => setForecast(false)} />}
           {!deals.loading && !deals.data.length && !dq ? (
             <div className="flex-1 overflow-y-auto flex items-center justify-center"><HubEmpty icon={<Handshake size={28} />} color="#0a84ff" title="Deine Pipeline ist noch leer" text="Lege deinen ersten Deal an und zieh ihn durch die Phasen – vom Lead bis zum Abschluss." actions={<Button icon={<Plus size={15} />} onClick={() => setModal({ kind: "deal" })}>Ersten Deal anlegen</Button>} /></div>
           ) : (
-            <Pipeline guildId={gid} loading={deals.loading} deals={onlyOpen === "mine" ? deals.data.filter((d) => d.owner_id === meId()) : deals.data} setDeals={(d) => deals.setData(onlyOpen === "mine" ? mergeDeals(deals.data, d) : d)}
+            <Pipeline guildId={gid} stages={pipeline?.stages ?? []} loading={deals.loading || !pipeline} deals={onlyOpen === "mine" ? deals.data.filter((d) => d.owner_id === meId()) : deals.data} setDeals={(d) => deals.setData(onlyOpen === "mine" ? mergeDeals(deals.data, d) : d)}
               onOpen={(d) => setOpen({ kind: "deal", id: d.id })} onNew={(stage) => setModal({ kind: "deal", stage })} onLost={setLost} />
           )}
         </>
       )}
       {tab === "contacts" && <ContactsTable gid={gid} rows={contacts.data} loading={contacts.loading} tag={tag} setTag={setTag} searching={!!dq} onOpen={(c) => setOpen({ kind: "contact", id: c.id })} onNew={() => setModal({ kind: "contact" })} onImport={() => setModal({ kind: "import" })} />}
+      {tab === "tasks" && <TasksTab guildId={gid} onOpen={setOpen} />}
+      {tab === "templates" && <TemplatesTab guildId={gid} />}
       {tab === "companies" && <CompaniesTable rows={companies.data} loading={companies.loading} tag={tag} setTag={setTag} searching={!!dq} onOpen={(c) => setOpen({ kind: "company", id: c.id })} onNew={() => setModal({ kind: "company" })} />}
 
       {open && <RecordSheet key={open.kind + open.id} guildId={gid} record={open} onClose={() => setOpen(null)} onOpen={setOpen} />}
-      {modal?.kind === "deal" && <DealModal guildId={gid} presetStage={modal.stage} onClose={() => setModal(null)} onSaved={() => deals.reload()} />}
+      {modal?.kind === "deal" && <DealModal guildId={gid} presetStage={modal.stage} presetPipelineId={pipeline?.id} onClose={() => setModal(null)} onSaved={() => deals.reload()} />}
       {modal?.kind === "contact" && <ContactModal guildId={gid} onClose={() => setModal(null)} onSaved={(c) => { contacts.reload(); setOpen({ kind: "contact", id: c.id }); }} />}
       {modal?.kind === "company" && <CompanyModal guildId={gid} onClose={() => setModal(null)} onSaved={(c) => { companies.reload(); setOpen({ kind: "company", id: c.id }); }} />}
       {modal?.kind === "import" && <ImportModal guildId={gid} onClose={() => setModal(null)} />}
+      {modal?.kind === "company-import" && <CompanyImportModal guildId={gid} onClose={() => { setModal(null); companies.reload(); }} />}
+      {manage && <PipelineManager guildId={gid} pipelines={pls.pipelines} onClose={() => setManage(false)} onChanged={(id) => { pls.reload(); deals.reload(); summary.reload(); if (id) { setPipelineId(id); localStorage.setItem("nexus.crm.pipeline", id); } }} />}
+      {dups && <DuplicatesModal guildId={gid} kind={dups} onClose={() => { setDups(null); contacts.reload(); companies.reload(); }} />}
       {lost && <LostReasonModal guildId={gid} deal={lost} onClose={() => setLost(null)} />}
     </div>
   );

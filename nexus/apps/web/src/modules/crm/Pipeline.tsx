@@ -7,15 +7,16 @@ import { useMotionValue, animate } from "motion/react";
 import { playUi } from "../../design/sounds";
 import { api } from "../../api";
 import { toast, Skeleton } from "../../components/ui";
-import { STAGES, eur0, fmtDate, todayIso, OwnerAvatar, type Stage, STAGE_PROBABILITY } from "./shared";
+import { eur0, fmtDate, todayIso, OwnerAvatar, stageColor, type Stage, type StageDef } from "./shared";
 
 type Deal = any;
 type Drag = { id: string; stage: Stage; index: number; w: number; h: number; ox: number; oy: number };
 
-export function Pipeline({ guildId, deals, setDeals, loading, onOpen, onNew, onLost }: {
-  guildId: string; deals: Deal[]; setDeals: (d: Deal[]) => void; loading: boolean;
+export function Pipeline({ guildId, stages: stageDefs, deals, setDeals, loading, onOpen, onNew, onLost }: {
+  guildId: string; stages: StageDef[]; deals: Deal[]; setDeals: (d: Deal[]) => void; loading: boolean;
   onOpen: (d: Deal) => void; onNew: (stage: Stage) => void; onLost: (d: Deal) => void;
 }) {
+  const STAGES = useMemo(() => stageDefs.map((s) => ({ id: s.key, label: s.label, color: stageColor(stageDefs, s.key), probability: s.probability })), [stageDefs]);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [confetti, setConfetti] = useState<{ x: number; y: number; key: number } | null>(null);
   const x = useMotionValue(0), y = useMotionValue(0);
@@ -84,7 +85,7 @@ export function Pipeline({ guildId, deals, setDeals, loading, onOpen, onNew, onL
       const next = deals.map((d) => {
         const i = col.indexOf(d.id);
         if (i < 0) return d;
-        return d.id === deal.id ? { ...d, stage: cur.stage, position: i, probability: prevStage !== cur.stage ? STAGE_PROBABILITY[cur.stage] : d.probability } : { ...d, position: i };
+        return d.id === deal.id ? { ...d, stage: cur.stage, position: i, probability: prevStage !== cur.stage ? STAGES.find((x) => x.id === cur.stage)?.probability ?? d.probability : d.probability } : { ...d, position: i };
       });
       setDeals(next);
       setDrag(null);
