@@ -239,7 +239,9 @@ function detectDelimiter(line: string): string {
 }
 
 const csvCell = (v: unknown, d: string) => {
-  const s = v == null ? "" : Array.isArray(v) ? v.join(", ") : String(v);
+  let s = v == null ? "" : Array.isArray(v) ? v.join(", ") : String(v);
+  // Formel-Schutz für Excel: Text, der mit = + - @ beginnt (und keine Zahl ist), wird entschärft
+  if (typeof v === "string" && /^[=+\-@\t\r]/.test(s) && !/^[+-]?[\d.,]+$/.test(s)) s = "'" + s;
   return /["\r\n]/.test(s) || s.includes(d) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 /** CSV schreiben (Standard „;“ für deutsches Excel, mit BOM). */
