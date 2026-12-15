@@ -16,7 +16,22 @@ export type Task = {
   estimate_minutes: number | null; labels: string[]; parent_id: string | null; position: number; link_type: string | null; link_id: string | null;
   created_by: string | null; created_at: string; updated_at: string; completed_at: string | null;
   subtasks_total: number; subtasks_done: number; comments_count: number;
+  recurrence: Recurrence | null; tracked_minutes: number; blocked_by: string[]; open_blockers: number; blocking_count: number;
 };
+export type Recurrence = { freq: "daily" | "weekly" | "monthly" | "yearly"; interval: number; weekdays?: number[] };
+export type LabelInfo = { label: string; count: number; color: string | null };
+export type SavedView = { id: string; name: string; filter: ViewFilter };
+export type ViewFilter = { project?: string; assignee?: string; priority?: string; label?: string; q?: string; due?: string; blocked?: boolean; mode?: string };
+
+export function describeRecurrence(r: Recurrence | null | undefined) {
+  if (!r) return "Keine Wiederholung";
+  const n = r.interval, names = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  if (r.freq === "daily") return n === 1 ? "Täglich" : `Alle ${n} Tage`;
+  if (r.freq === "weekly") return (n === 1 ? "Wöchentlich" : `Alle ${n} Wochen`) + (r.weekdays?.length ? ` (${r.weekdays.map((d) => names[d]).join(", ")})` : "");
+  if (r.freq === "monthly") return n === 1 ? "Monatlich" : `Alle ${n} Monate`;
+  return n === 1 ? "Jährlich" : `Alle ${n} Jahre`;
+}
+export const fmtMinutes = (m: number | null | undefined) => (m == null ? "—" : m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
 export type Project = {
   id: string; name: string; color: string; icon: string | null; description: string; status: "active" | "archived";
   task_count: number; done_count: number; open_count: number; created_by: string | null; position: number;
@@ -140,11 +155,21 @@ export function ProjectBadge({ p, className = "" }: { p: Project | undefined; cl
   );
 }
 
-export function LabelChip({ label, onRemove }: { label: string; onRemove?: () => void }) {
+/** Label-Farben des Servers (wird von useTasksData gefüllt; Fallback: Farbe aus dem Namen). */
+const labelColors = new Map<string, string>();
+export const setLabelColors = (list: LabelInfo[]) => { labelColors.clear(); for (const l of list) if (l.color) labelColors.set(l.label, l.color); };
+export const labelColor = (label: string) => {
+  const c = labelColors.get(label);
+  if (c) return c;
   let h = 0; for (const ch of label) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const color = PROJECT_COLORS[h % 8];
+  return PROJECT_COLORS[h % 8];
+};
+
+export function LabelChip({ label, onRemove }: { label: string; onRemove?: () => void }) {
+  const color = labelColor(label);
   return (
-    <span className="inline-flex items-center gap-1 h-[22px] px-1.5 rounded-md text-[11.5px] font-medium text-fg border border-[var(--separator)] whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 h-[22px] px-1.5 rounded-md text-[11.5px] font-medium text-fg border whitespace-nowrap"
+      style={{ borderColor: `color-mix(in oklab, ${color} 45%, transparent)`, background: `color-mix(in oklab, ${color} 13%, transparent)` }}>
       <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />{label}
       {onRemove && <button onClick={onRemove} className="text-fg-muted hover:text-fg-strong ml-0.5" aria-label={`Label ${label} entfernen`}>×</button>}
     </span>
@@ -232,7 +257,7 @@ export function Picker({ trigger, items, value, onSelect, search = true, width =
                 ))}
                 {!filtered.length && <div className="px-2 py-3 text-[12.5px] text-fg-muted text-center">Keine Treffer</div>}
               </div>
-              {footer && <div className="border-t border-[var(--separator)] mt-1 pt-1">{footer}</div>}
+              {footer && <div className="border-t border-[var(--separator)] mt-1 pt-1" onClick={(e) => { if ((e.target as HTMLElement).closest("button")) setOpen(false); }}>{footer}</div>}
             </motion.div>
           )}
         </AnimatePresence>,
@@ -270,14 +295,19 @@ export function useHubUpdates(guildId: string, modules: string[] | null, fn: () 
 export function useTasksData(guildId: string) {
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [labels, setLabels] = useState<LabelInfo[]>([]);
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(async () => {
     try {
-      const [t, p] = await Promise.all([api<Task[]>(`/guilds/${guildId}/tasks`), api<Project[]>(`/guilds/${guildId}/projects?archived=1`)]);
-      setTasks(t); setProjects(p); setError(null);
+      const [t, p, l] = await Promise.all([
+        api<Task[]>(`/guilds/${guildId}/tasks?parent=any`), api<Project[]>(`/guilds/${guildId}/projects?archived=1`),
+        api<LabelInfo[]>(`/guilds/${guildId}/tasks/labels`).catch(() => [] as LabelInfo[]),
+      ]);
+      setLabelColors(l);
+      setTasks(t); setProjects(p); setLabels(l); setError(null);
     } catch (e: any) { setError(e.message); setTasks((x) => x ?? []); }
   }, [guildId]);
   useEffect(() => { setTasks(null); load(); }, [load]);
   useHubUpdates(guildId, ["tasks"], load);
-  return { tasks, setTasks, projects, setProjects, load, error };
+  return { tasks, setTasks, projects, setProjects, labels, load, error };
 }

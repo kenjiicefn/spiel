@@ -8,7 +8,7 @@ import { id } from "../../lib/ids.js";
 import { createMessage } from "../../lib/messages.js";
 import { CLAUDE_ID } from "../../lib/claudeUser.js";
 import { emitToUser, refreshRooms } from "../../lib/realtime.js";
-import { OPEN_STATUSES, hourIn, isValidTz, reminderText, todayIn } from "./logic.js";
+import { OPEN_STATUSES, addDays, hourIn, isValidTz, reminderText, todayIn } from "./logic.js";
 
 const TZ = (() => { const t = process.env.REMINDER_TZ ?? "Europe/Berlin"; return isValidTz(t) ? t : "UTC"; })();
 const START_HOUR = Number(process.env.REMINDER_HOUR ?? 8);
@@ -28,6 +28,12 @@ async function dmChannel(userId: string): Promise<string> {
   return cid;
 }
 
+/** Direktnachricht von Claude an eine Person (Erinnerungen, Erwähnungen). */
+export async function notifyUser(userId: string, text: string) {
+  const cid = await dmChannel(userId);
+  await createMessage({ channelId: cid, authorId: CLAUDE_ID, content: text });
+}
+
 /** Ein Durchlauf. `force` ignoriert die Uhrzeit (für Tests). Gibt die Zahl der benachrichtigten Personen zurück. */
 export async function runReminders(force = false): Promise<number> {
   if (running) return 0;
@@ -35,12 +41,14 @@ export async function runReminders(force = false): Promise<number> {
   running = true;
   try {
     const today = todayIn(TZ);
+    const tomorrow = addDays(today, 1);
     const due = await sql`SELECT t.id, t.guild_id, t.number, t.title, to_char(t.due_date, 'YYYY-MM-DD') AS due_date, t.assignee_id,
-        coalesce(c.prefix, 'NX') AS prefix, g.name AS guild_name
+        coalesce(c.prefix, 'NX') AS prefix, g.name AS guild_name,
+        EXISTS (SELECT 1 FROM task_deps d JOIN tasks b ON b.id = d.blocked_by WHERE d.task_id = t.id AND b.status IN ${sql(OPEN_STATUSES)}) AS blocked
       FROM tasks t JOIN users u ON u.id = t.assignee_id JOIN guilds g ON g.id = t.guild_id
       JOIN members m ON m.guild_id = t.guild_id AND m.user_id = t.assignee_id
       LEFT JOIN task_counters c ON c.guild_id = t.guild_id
-      WHERE t.status IN ${sql(OPEN_STATUSES)} AND t.due_date <= ${today}::date AND u.is_bot = false
+      WHERE t.status IN ${sql(OPEN_STATUSES)} AND t.due_date <= ${tomorrow}::date AND u.is_bot = false
         AND NOT EXISTS (SELECT 1 FROM task_reminders r WHERE r.task_id = t.id AND r.user_id = t.assignee_id AND r.day = ${today}::date)
       ORDER BY t.due_date, t.priority DESC LIMIT 2000`;
     if (!due.length) return 0;
@@ -58,15 +66,16 @@ export async function runReminders(force = false): Promise<number> {
       const inserted = await sql`INSERT INTO task_reminders (task_id, user_id, day)
         SELECT x, ${uid}, ${today}::date FROM unnest(${list.map((t) => t.id)}::text[]) x ON CONFLICT DO NOTHING RETURNING task_id`;
       const ids = new Set(inserted.map((r) => r.task_id));
-      const fresh = list.filter((t) => ids.has(t.id)).map((t) => ({ id: t.id, key: `${t.prefix}-${t.number}`, title: t.title, due_date: t.due_date }));
-      if (!fresh.length) continue;
+      const fresh = list.filter((t) => ids.has(t.id)).map((t) => ({ id: t.id, key: `${t.prefix}-${t.number}`, title: t.title, due_date: t.due_date, blocked: !!list.find((x) => x.id === t.id)?.blocked }));
+      // nur Vorschau auf morgen? Dann keine Nachricht (der Eintrag verhindert doppelte Erinnerung heute)
+      if (!fresh.some((t) => t.due_date && t.due_date <= today)) continue;
       try {
         const cid = await dmChannel(uid);
         await createMessage({ channelId: cid, authorId: CLAUDE_ID, content: reminderText(fresh, today, guild_name) });
       } catch (e) { console.error("[tasks] Erinnerung als DM fehlgeschlagen", e); }
       emitToUser(uid, "hub:reminder", {
         guildId: gid, module: "tasks", today,
-        tasks: fresh.map((t) => ({ ...t, overdue: !!t.due_date && t.due_date < today })),
+        tasks: fresh.filter((t) => t.due_date && t.due_date <= today).map((t) => ({ ...t, overdue: !!t.due_date && t.due_date < today })),
       });
       n++;
     }

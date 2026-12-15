@@ -184,17 +184,20 @@ export function cleanLabels(labels: unknown): string[] {
   return out;
 }
 
-/** Text der täglichen Erinnerung. */
-export function reminderText(tasks: { key: string; title: string; due_date: string | null }[], today: string, guildName: string): string {
+/** Text der täglichen Erinnerung (überfällig, heute, Vorschau auf morgen). */
+export function reminderText(tasks: { key: string; title: string; due_date: string | null; blocked?: boolean }[], today: string, guildName: string): string {
   const overdue = tasks.filter((t) => t.due_date && t.due_date < today);
   const dueToday = tasks.filter((t) => t.due_date === today);
+  const soon = tasks.filter((t) => t.due_date && t.due_date > today);
   const fmt = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`;
   const parts: string[] = [];
-  const head = [dueToday.length && `${dueToday.length} heute fällig`, overdue.length && `${overdue.length} überfällig`].filter(Boolean).join(", ");
+  const head = [dueToday.length && `${dueToday.length} heute fällig`, overdue.length && `${overdue.length} überfällig`, soon.length && `${soon.length} morgen`].filter(Boolean).join(", ");
   parts.push(`⏰ **Erinnerung aus ${guildName}:** ${head}.`);
-  for (const t of [...overdue, ...dueToday].slice(0, 10)) {
-    parts.push(`• \`${t.key}\` ${t.title}${t.due_date && t.due_date < today ? ` – fällig seit ${fmt(t.due_date)}` : ""}`);
+  const line = (t: (typeof tasks)[number], extra = "") => `• \`${t.key}\` ${t.title}${extra}${t.blocked ? " – 🔒 blockiert" : ""}`;
+  const shown = [...overdue, ...dueToday, ...soon].slice(0, 12);
+  for (const t of shown) {
+    parts.push(line(t, t.due_date && t.due_date < today ? ` – fällig seit ${fmt(t.due_date)}` : t.due_date && t.due_date > today ? " – morgen" : ""));
   }
-  if (tasks.length > 10) parts.push(`… und ${tasks.length - 10} weitere.`);
+  if (tasks.length > shown.length) parts.push(`… und ${tasks.length - shown.length} weitere.`);
   return parts.join("\n");
 }

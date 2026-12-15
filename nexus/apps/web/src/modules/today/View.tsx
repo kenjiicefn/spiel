@@ -1,20 +1,22 @@
 // Modul „Heute“: Startbildschirm des Unternehmens – KPIs, Umsatz, eigene Aufgaben, Termine, Pipeline, Team.
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
-  LayoutDashboard, TrendingUp, TrendingDown, Receipt, Target, CheckSquare, CalendarDays, Users2, ArrowRight, UserPlus, FilePlus2, CalendarPlus, ListPlus, Sparkles, Clock, MapPin,
+  LayoutDashboard, TrendingUp, TrendingDown, Receipt, Target, CheckSquare, CalendarDays, Users2, ArrowRight, UserPlus, FilePlus2, CalendarPlus, ListPlus, Sparkles, Clock, MapPin, AlertTriangle, Flame, Lock, Repeat,
 } from "lucide-react";
 import { api, ApiError } from "../../api";
 import { useStore } from "../../store";
 import { Avatar, Skeleton, toast, PageHeader, Stat, StatGrid, ScrollRow } from "../../components/ui";
 import { HubEmpty, CountUp, rise } from "../tasks/hubkit";
 import { motion, spring } from "../../design/motion";
-import { type Task, CheckCircle, PriorityIcon, DueChip, cx, tz, useHubUpdates } from "../tasks/shared";
+import { playUi } from "../../design/sounds";
+import { type Task, CheckCircle, PriorityIcon, DueChip, MemberAvatar, cx, tz, useHubUpdates, fmtMinutes } from "../tasks/shared";
 import { MOBILE_HEADER } from "../crm/shared";
 
 const COLOR = "#6865f5";
 type Slot<T> = { state: "loading" } | { state: "ok"; data: T } | { state: "missing" } | { state: "error"; msg: string };
 
-type TaskSummary = { open: number; overdue: number; dueToday: number; doneThisWeek: number; mine: Task[] };
+type WeekDay = { day: string; open: number; mine: number; done: number };
+type TaskSummary = { open: number; overdue: number; dueToday: number; doneThisWeek: number; mine: Task[]; focus?: Task[]; overdueList?: Task[]; week?: WeekDay[]; trackedThisWeekMinutes?: number; today?: string };
 type DealSummary = { openCount: number; pipelineCents: number; weightedCents: number; wonThisMonthCount: number; wonThisMonthCents: number; stages: { stage: string; count: number; cents: number }[] };
 type InvoiceSummary = { revenueThisMonthCents: number; revenueLastMonthCents: number; outstandingCents: number; overdueCount: number; overdueCents: number; monthly: { month: string; cents: number }[] };
 type Ev = { id: string; title: string; start: string; end: string; all_day: boolean; location?: string | null; color?: string | null };
@@ -56,8 +58,9 @@ export default function TodayView({ guild }: { guild: any }) {
   const firstName = (me?.display_name ?? "").split(" ")[0];
 
   const complete = async (t: Task) => {
-    setTimeout(() => setTasks((s) => s.state === "ok" ? { state: "ok", data: { ...s.data, open: s.data.open - 1, doneThisWeek: s.data.doneThisWeek + 1, mine: s.data.mine.filter((x) => x.id !== t.id) } } : s), 420);
-    try { await api(`/guilds/${gid}/tasks/${t.id}`, { method: "PATCH", body: { status: "done" } }); }
+    setTimeout(() => setTasks((s) => s.state === "ok" ? { state: "ok", data: { ...s.data, open: s.data.open - 1, doneThisWeek: s.data.doneThisWeek + 1, mine: s.data.mine.filter((x) => x.id !== t.id), focus: s.data.focus?.filter((x) => x.id !== t.id), overdueList: s.data.overdueList?.filter((x) => x.id !== t.id),
+      overdue: t.due_date && s.data.today && t.due_date < s.data.today ? Math.max(0, s.data.overdue - 1) : s.data.overdue } } : s), 420);
+    try { await api(`/guilds/${gid}/tasks/${t.id}`, { method: "PATCH", body: { status: "done" } }); playUi("complete"); setTimeout(loadTasks, 900); }
     catch (e: any) { toast(e.message, { kind: "error" }); loadTasks(); }
   };
 
@@ -117,18 +120,25 @@ export default function TodayView({ guild }: { guild: any }) {
               <Panel title="Meine Aufgaben" icon={<CheckSquare size={15} />} action={<Link onClick={() => go("tasks")}>Alle</Link>} className="h-full">
                 {tasks.state === "loading" ? <div className="space-y-3">{[0, 1, 2, 3].map((k) => <Skeleton key={k} className="h-9 w-full" />)}</div>
                   : tasks.state !== "ok" ? <Placeholder icon={<CheckSquare size={26} />} text="Aufgaben konnten nicht geladen werden." cta="Zu Aufgaben" onClick={() => go("tasks")} />
-                  : tasks.data.mine.length === 0 ? (
+                  : (tasks.data.focus?.length ?? 0) + tasks.data.mine.length === 0 ? (
                     <div className="flex flex-col items-center text-center py-8">
                       <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3 text-ok" style={{ background: "color-mix(in oklab, var(--ok) 14%, transparent)" }}><Sparkles size={22} /></div>
                       <div className="font-semibold text-fg-strong">Alles erledigt</div>
                       <div className="text-[13px] text-fg-muted mt-1 max-w-[220px]">Dir ist gerade keine offene Aufgabe zugewiesen.</div>
                       <button className="mt-4 text-[13px] text-brand font-medium hover:underline" onClick={() => go("tasks")}>Aufgabe anlegen</button>
                     </div>
-                  ) : (
-                    <div className="-mx-2">
-                      {tasks.data.mine.map((t) => <MyTask key={t.id} t={t} onDone={() => complete(t)} onOpen={() => go("tasks")} />)}
-                    </div>
-                  )}
+                  ) : (() => {
+                    const focus = tasks.data.focus ?? [];
+                    const rest = tasks.data.mine.filter((m) => !focus.some((f) => f.id === m.id)).slice(0, 4);
+                    return (
+                      <div className="-mx-2" data-section="focus">
+                        {focus.length > 0 && <div className="section-label px-2 mb-1 flex items-center gap-1.5"><Flame size={12} className="text-warn" /> Fokus für heute</div>}
+                        {focus.map((t) => <MyTask key={t.id} t={t} onDone={() => complete(t)} onOpen={() => go("tasks")} />)}
+                        {rest.length > 0 && <div className="section-label px-2 mt-3 mb-1">{focus.length ? "Als Nächstes" : "Deine Aufgaben"}</div>}
+                        {rest.map((t) => <MyTask key={t.id} t={t} onDone={() => complete(t)} onOpen={() => go("tasks")} />)}
+                      </div>
+                    );
+                  })()}
               </Panel>
             </motion.div>
 
@@ -148,6 +158,29 @@ export default function TodayView({ guild }: { guild: any }) {
                 {deals.state === "loading" ? <div className="space-y-2">{[0, 1, 2, 3].map((k) => <Skeleton key={k} className="h-6 w-full" />)}</div>
                   : deals.state !== "ok" ? <Placeholder icon={<Target size={26} />} text="Pflege Kunden und Deals, um deine Pipeline zu sehen." cta="Zu Kunden & Deals" onClick={() => go("crm")} error={deals.state === "error" ? deals.msg : undefined} />
                   : <Pipeline d={deals.data} />}
+              </Panel>
+            </motion.div>
+          </div>
+
+          {/* Überfälliges + Wochenüberblick */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <motion.div {...tile()}>
+              <Panel title="Überfällig" icon={<AlertTriangle size={15} />} action={<Link onClick={() => go("tasks")}>Zu den Aufgaben</Link>} className="h-full">
+                {tasks.state === "loading" ? <div className="space-y-2">{[0, 1, 2].map((k) => <Skeleton key={k} className="h-9 w-full" />)}</div>
+                  : tasks.state !== "ok" || !(tasks.data.overdueList?.length) ? (
+                    <div className="flex items-center gap-3 py-4 text-[13.5px] text-fg-muted" data-section="overdue-empty"><span className="w-9 h-9 rounded-xl flex items-center justify-center text-ok bg-ok/12"><Sparkles size={17} /></span>Nichts überfällig – alles im Plan.</div>
+                  ) : (
+                    <div className="-mx-2" data-section="overdue">
+                      {tasks.data.overdueList.map((t) => <MyTask key={t.id} t={t} members={members} onDone={() => complete(t)} onOpen={() => go("tasks")} />)}
+                      {tasks.data.overdue > tasks.data.overdueList.length && <div className="px-2 pt-1.5 text-[12.5px] text-fg-muted">… und {tasks.data.overdue - tasks.data.overdueList.length} weitere</div>}
+                    </div>
+                  )}
+              </Panel>
+            </motion.div>
+            <motion.div {...tile()}>
+              <Panel title="Diese Woche" icon={<CalendarDays size={15} />} className="h-full"
+                action={tasks.state === "ok" && tasks.data.trackedThisWeekMinutes ? <span className="text-[12px] text-fg-muted tabular-nums inline-flex items-center gap-1"><Clock size={12} />{fmtMinutes(tasks.data.trackedThisWeekMinutes)} gebucht</span> : <Link onClick={() => go("tasks")}>Zeitplan</Link>}>
+                {tasks.state === "loading" ? <Skeleton className="h-[150px] w-full" /> : tasks.state !== "ok" || !tasks.data.week ? <Placeholder icon={<CalendarDays size={26} />} text="Der Wochenüberblick erscheint, sobald Aufgaben Fälligkeiten haben." cta="Zu Aufgaben" onClick={() => go("tasks")} /> : <WeekStrip week={tasks.data.week} today={tasks.data.today} onClick={() => go("tasks")} />}
               </Panel>
             </motion.div>
           </div>
@@ -232,13 +265,45 @@ function QuickAction({ icon, label, onClick }: { icon: ReactNode; label: string;
   );
 }
 
-function MyTask({ t, onDone, onOpen }: { t: Task; onDone: () => void; onOpen: () => void }) {
+function WeekStrip({ week, today, onClick }: { week: WeekDay[]; today?: string; onClick: () => void }) {
+  const max = Math.max(3, ...week.map((d) => d.open + d.done));
+  const total = week.reduce((a, d) => a + d.open, 0), done = week.reduce((a, d) => a + d.done, 0);
+  const H = 96;
+  return (
+    <div data-section="week">
+      <div className="flex items-baseline gap-4 mb-3 text-[13px] text-fg-muted"><span><b className="text-fg-strong text-[15px] tabular-nums">{total}</b> fällig</span><span><b className="text-ok text-[15px] tabular-nums">{done}</b> erledigt</span></div>
+      <div className="grid grid-cols-7 gap-1.5">
+        {week.map((d, i) => {
+          const isT = d.day === today, past = !!today && d.day < today;
+          const wd = new Date(d.day + "T12:00").toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "");
+          return (
+            <button key={d.day} onClick={onClick} title={`${new Date(d.day + "T12:00").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}: ${d.open} fällig, ${d.done} erledigt`}
+              className={cx("flex flex-col items-center gap-1.5 rounded-xl py-2 px-1 hover:bg-bg-hover press", isT && "bg-brand/10 ring-1 ring-brand/40")}>
+              <div className="w-full flex flex-col justify-end items-center gap-[2px]" style={{ height: H }}>
+                <motion.div className="w-[55%] max-w-[22px] rounded-[4px]" style={{ background: past && d.open ? "var(--danger)" : "var(--brand)", opacity: d.open ? 1 : 0.15 }} initial={{ height: 0 }} animate={{ height: Math.max(d.open ? 4 : 2, (d.open / max) * (H - 4)) }} transition={{ ...spring, delay: i * 0.03 }} />
+                {d.done > 0 && <motion.div className="w-[55%] max-w-[22px] rounded-[4px] bg-ok" initial={{ height: 0 }} animate={{ height: Math.max(4, (d.done / max) * (H - 4)) }} transition={{ ...spring, delay: i * 0.03 + 0.05 }} />}
+              </div>
+              <div className={cx("text-[11.5px] leading-none", isT ? "text-brand font-semibold" : "text-fg-muted")}>{wd}</div>
+              <div className={cx("text-[12.5px] tabular-nums font-medium leading-none", isT ? "text-brand" : "text-fg-strong")}>{d.open || "·"}</div>
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex items-center gap-4 mt-3 text-[11.5px] text-fg-muted"><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-brand" />fällig</span><span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-ok" />erledigt</span></div>
+    </div>
+  );
+}
+
+function MyTask({ t, onDone, onOpen, members }: { t: Task; onDone: () => void; onOpen: () => void; members?: any[] }) {
   const [done, setDone] = useState(false);
   return (
     <motion.div layout initial={{ opacity: 0 }} animate={{ opacity: done ? 0.5 : 1 }} className="flex items-center gap-2.5 h-10 px-2 rounded-lg hover:bg-bg-hover cursor-pointer" onClick={onOpen}>
       <CheckCircle size={17} checked={done} onChange={(v) => { if (v) { setDone(true); onDone(); } }} />
       <PriorityIcon priority={t.priority} size={13} />
       <span className={cx("flex-1 truncate text-[13.5px]", done ? "line-through text-fg-muted" : "text-fg-strong")}>{t.title}</span>
+      {t.open_blockers > 0 && <Lock size={12} className="text-warn shrink-0" aria-label="Blockiert" />}
+      {t.recurrence && <Repeat size={12} className="text-fg-muted shrink-0" aria-label="Wiederholt sich" />}
+      {members && <MemberAvatar members={members} id={t.assignee_id} size={20} />}
       <DueChip due={t.due_date} />
     </motion.div>
   );

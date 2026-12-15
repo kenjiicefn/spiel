@@ -7,16 +7,17 @@ import { renderMarkdown } from "../../markdown";
 import { Sheet, Button, Skeleton, toast, confirmDialog, Avatar } from "../../components/ui";
 import { motion, AnimatePresence, spring } from "../../design/motion";
 import { playUi } from "../../design/sounds";
+import { SubTree, RecurrenceProp, DepsSection, TimeSection, LabelPicker, MentionBox } from "./SheetParts";
 import {
-  type Task, type Project, type Status, STATUS_META, PRIORITY_LABEL, StatusIcon, PriorityIcon, CheckCircle, DueChip, LabelChip, MemberAvatar, Picker,
-  statusItems, priorityItems, memberItems, memberName, cx, useHubUpdates, fmtDue, addDays, today,
+  type Task, type Project, type Status, type LabelInfo, fmtMinutes as fmtMin, STATUS_META, PRIORITY_LABEL, StatusIcon, PriorityIcon, CheckCircle, DueChip, LabelChip, MemberAvatar, Picker,
+  statusItems, priorityItems, memberItems, memberName, cx, useHubUpdates, fmtDue, addDays, today, describeRecurrence,
 } from "./shared";
 
-type Detail = { task: Task; subtasks: Task[]; comments: any[]; activity: any[]; parent: Task | null };
+type Detail = { task: Task; subtasks: Task[]; comments: any[]; activity: any[]; parent: Task | null; blockers: Task[]; blocking: Task[]; time: any[] };
 
 const FIELD_LABEL: Record<string, string> = {
   title: "Titel", description: "Beschreibung", status: "Status", priority: "Priorität", assignee_id: "Zuweisung", due_date: "Fälligkeit",
-  start_date: "Start", estimate_minutes: "Schätzung", labels: "Labels", project_id: "Projekt", parent_id: "Übergeordnete Aufgabe",
+  start_date: "Start", estimate_minutes: "Schätzung", labels: "Labels", project_id: "Projekt", parent_id: "Übergeordnete Aufgabe", recurrence: "Wiederholung", blocked_by: "Abhängigkeiten",
 };
 
 function relTime(d: string) {
@@ -29,8 +30,8 @@ function relTime(d: string) {
 }
 const fmtEstimate = (m: number | null) => (m == null ? "—" : m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
 
-export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, onChanged }: {
-  guild: any; taskId: string; projects: Project[]; onClose: () => void; onOpen: (id: string) => void; onChanged?: (t: Task | null) => void;
+export default function TaskSheet({ guild, taskId, projects, allLabels = [], onClose, onOpen, onChanged }: {
+  guild: any; taskId: string; projects: Project[]; allLabels?: LabelInfo[]; onClose: () => void; onOpen: (id: string) => void; onChanged?: (t: Task | null) => void;
 }) {
   const members = useStore((s) => s.members[guild.id]) ?? [];
   const me = useStore((s) => s.me);
@@ -38,7 +39,6 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
   const [desc, setDesc] = useState<string | null>(null);
   const [comment, setComment] = useState("");
   const [sub, setSub] = useState("");
-  const [labelDraft, setLabelDraft] = useState("");
   const titleRef = useRef<HTMLTextAreaElement>(null);
 
   const load = async () => {
@@ -72,11 +72,6 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
     try { await api(`/guilds/${guild.id}/tasks/${t.id}/subtasks`, { body: { title } }); playUi("success"); load(); }
     catch (e: any) { toast(e.message, { kind: "error" }); }
   };
-  const toggleSub = async (s: Task, done: boolean) => {
-    setD((x) => x && { ...x, subtasks: x.subtasks.map((y) => (y.id === s.id ? { ...y, status: done ? "done" : "todo" } : y)) });
-    await api(`/guilds/${guild.id}/tasks/${s.id}`, { method: "PATCH", body: { status: done ? "done" : "todo" } }).catch((e) => toast(e.message, { kind: "error" }));
-    load();
-  };
   const sendComment = async () => {
     if (!t || !comment.trim()) return;
     const content = comment.trim(); setComment("");
@@ -91,12 +86,15 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
 
   const project = projects.find((p) => p.id === t?.project_id);
   const userNames = Object.fromEntries(members.map((m: any) => [m.id, m.display_name]));
+  const withMentions = (text: string) => text.replace(/(^|[\s(])@([\p{L}\p{N}_.-]{2,32})/gu, (all, pre, n) => { const u = members.find((m: any) => m.username?.toLowerCase() === String(n).toLowerCase()); return u ? `${pre}<@${u.id}>` : all; });
   const timeline = d ? [...d.activity.filter((a) => a.kind !== "commented").map((a) => ({ ...a, _t: "a" })), ...d.comments.map((c) => ({ ...c, _t: "c" }))]
     .sort((a, b) => a.created_at.localeCompare(b.created_at)) : [];
 
   const describe = (a: any) => {
     const who = <b className="font-medium text-fg">{a.actor?.display_name ?? "Jemand"}</b>;
     if (a.kind === "created") return <>{who} hat die Aufgabe erstellt</>;
+    if (a.kind === "recurred") return <>{who} hat die Aufgabe erledigt – nächste Wiederholung <b className="font-medium text-fg">{a.new_value?.key}</b> ist fällig {a.new_value?.due_date ? fmtDue(a.new_value.due_date) : ""}</>;
+    if (a.kind === "rule") return <><b className="font-medium text-fg">Regel</b> „{a.new_value?.rule || "ohne Namen"}“ ausgeführt</>;
     if (a.kind === "subtask") return <>{who} hat die Unteraufgabe „{a.new_value?.title}“ hinzugefügt</>;
     const f = FIELD_LABEL[a.field] ?? a.field;
     const v = (x: any) => {
@@ -108,6 +106,8 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
       if (a.field === "due_date" || a.field === "start_date") return fmtDue(x);
       if (a.field === "labels") return (x as string[]).join(", ");
       if (a.field === "estimate_minutes") return fmtEstimate(x);
+      if (a.field === "recurrence") return describeRecurrence(x);
+      if (a.field === "blocked_by") return `${(x as string[]).length} Aufgabe(n)`;
       return String(x);
     };
     if (a.field === "description") return <>{who} hat die Beschreibung bearbeitet</>;
@@ -171,21 +171,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                   <motion.div className="h-full rounded-full bg-ok" initial={false} animate={{ width: `${(d.subtasks.filter((s) => s.status === "done").length / d.subtasks.length) * 100}%` }} transition={spring} />
                 </div>
               )}
-              <div className="space-y-0.5">
-                <AnimatePresence initial={false}>
-                  {d.subtasks.map((s) => (
-                    <motion.div key={s.id} layout initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className="flex items-center gap-2.5 h-9 px-2 -mx-2 rounded-lg hover:bg-bg-hover cursor-pointer group" onClick={() => onOpen(s.id)}>
-                      <CheckCircle size={16} checked={s.status === "done"} onChange={(v) => toggleSub(s, v)} />
-                      <span className="text-[11.5px] font-mono text-fg-muted">{s.key}</span>
-                      <span className={cx("flex-1 truncate text-[13.5px]", s.status === "done" ? "text-fg-muted line-through" : "text-fg")}>{s.title}</span>
-                      <DueChip due={s.due_date} done={s.status === "done"} />
-                      <MemberAvatar members={members} id={s.assignee_id} size={20} />
-                      <ArrowUpRight size={14} className="text-fg-subtle opacity-0 group-hover:opacity-100" />
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
+              <SubTree guildId={guild.id} parentId={t.id} members={members} seed={d.subtasks} onOpen={onOpen} onToggled={() => { onChanged?.(null); load(); }} />
               <div className="flex items-center gap-2.5 h-9 px-2 -mx-2 rounded-lg focus-within:bg-bg-hover">
                 <Plus size={15} className="text-fg-subtle" />
                 <input value={sub} onChange={(e) => setSub(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addSub()} placeholder="Unteraufgabe hinzufügen …"
@@ -193,6 +179,12 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                 {sub && <CornerDownLeft size={13} className="text-fg-subtle" />}
               </div>
             </section>
+
+            {/* Abhängigkeiten */}
+            <DepsSection guildId={guild.id} task={t} blockers={d.blockers} blocking={d.blocking} onOpen={onOpen} onChange={(ids) => patch({ blocked_by: ids } as any)} />
+
+            {/* Zeit */}
+            <TimeSection guildId={guild.id} task={t} entries={d.time} members={members} meId={me?.id} onChanged={() => { onChanged?.(null); load(); }} />
 
             {/* Verlauf + Kommentare */}
             <section className="mt-7 pb-4">
@@ -209,7 +201,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                           <span className="text-fg-muted">{relTime(x.created_at)}</span>
                           {(x.author_id === me?.id) && <button className="ml-auto text-fg-muted hover:text-danger opacity-0 group-hover:opacity-100" onClick={() => delComment(x)} aria-label="Kommentar löschen"><Trash2 size={13} /></button>}
                         </div>
-                        <div className="md text-[13.5px] text-fg mt-1 leading-relaxed" dangerouslySetInnerHTML={{ __html: renderMarkdown(x.content, { users: userNames }) }} />
+                        <div className="md text-[13.5px] text-fg mt-1 leading-relaxed" dangerouslySetInnerHTML={{ __html: renderMarkdown(withMentions(x.content), { users: userNames }) }} />
                       </div>
                     </motion.div>
                   ) : (
@@ -223,11 +215,9 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
               <div className="mt-4 flex gap-3">
                 <Avatar user={me} size={24} />
                 <div className="flex-1 surface !rounded-xl p-1.5 focus-within:ring-2 ring-brand/40 transition-shadow">
-                  <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={comment.includes("\n") ? 3 : 1} placeholder="Kommentar schreiben …"
-                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendComment(); } }}
-                    className="w-full resize-none bg-transparent outline-none text-[13.5px] text-fg-strong placeholder:text-fg-subtle px-2 py-1.5" />
+                  <MentionBox value={comment} onChange={setComment} onSubmit={sendComment} members={members} rows={comment.includes("\n") ? 3 : 1} placeholder="Kommentar schreiben … (@ erwähnt jemanden)" />
                   <div className="flex items-center justify-between px-1">
-                    <span className="text-[11px] text-fg-muted">Enter sendet · Shift + Enter neue Zeile</span>
+                    <span className="text-[11px] text-fg-muted">Enter sendet · @ erwähnt · Shift + Enter neue Zeile</span>
                     <Button size="sm" kind={comment.trim() ? "primary" : "secondary"} disabled={!comment.trim()} onClick={sendComment} icon={<MessageSquare size={13} />} sound={false}>Kommentieren</Button>
                   </div>
                 </div>
@@ -255,6 +245,9 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
             <Prop label="Start">
               <DateProp value={t.start_date} onChange={(v) => patch({ start_date: v })} chip={t.start_date ? <span className="text-[13px] tabular-nums">{fmtDue(t.start_date)}</span> : null} />
             </Prop>
+            <Prop label="Wiederholt">
+              <RecurrenceProp value={t.recurrence} onChange={(r) => patch({ recurrence: r } as any)} />
+            </Prop>
             <Prop label="Projekt">
               <Picker block items={[{ value: "", label: "Kein Projekt", icon: <FolderKanban size={14} className="text-fg-subtle" /> }, ...projects.filter((p) => p.status === "active" || p.id === t.project_id).map((p) => ({ value: p.id, label: p.name, icon: p.icon ? <span>{p.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.color }} /> }))]}
                 value={t.project_id ?? ""} onSelect={(v) => patch({ project_id: v || null })} placeholder="Projekt suchen …"
@@ -265,15 +258,7 @@ export default function TaskSheet({ guild, taskId, projects, onClose, onOpen, on
                 value={t.estimate_minutes == null ? "" : String(t.estimate_minutes)} onSelect={(v) => patch({ estimate_minutes: v ? Number(v) : null })}
                 trigger={() => <PropBtn><Hourglass size={15} className="text-fg-subtle" /><span className={t.estimate_minutes == null ? "text-fg-muted" : ""}>{fmtEstimate(t.estimate_minutes)}</span></PropBtn>} />
             </Prop>
-            <div className="pt-2">
-              <div className="text-[12px] text-fg-muted mb-1.5 flex items-center gap-1.5"><Tag size={12} /> Labels</div>
-              <div className="flex flex-wrap gap-1">
-                {t.labels.map((l) => <LabelChip key={l} label={l} onRemove={() => patch({ labels: t.labels.filter((x) => x !== l) })} />)}
-              </div>
-              <input value={labelDraft} onChange={(e) => setLabelDraft(e.target.value)} placeholder="+ Label"
-                onKeyDown={(e) => { if (e.key === "Enter" && labelDraft.trim()) { patch({ labels: [...t.labels, labelDraft.trim()] }); setLabelDraft(""); } }}
-                className="mt-1.5 w-full h-7 px-2 rounded-lg bg-transparent hover:bg-bg-hover focus:bg-bg-hover outline-none text-[12.5px] text-fg-strong placeholder:text-fg-subtle" />
-            </div>
+            <div className="pt-2"><LabelPicker labels={t.labels} all={allLabels} onChange={(l) => patch({ labels: l })} /></div>
             <div className="pt-4 mt-3 border-t border-[var(--separator)] text-[11.5px] text-fg-muted space-y-1">
               <div>Erstellt {relTime(t.created_at)}{t.created_by ? ` von ${memberName(members, t.created_by)}` : ""}</div>
               <div>Aktualisiert {relTime(t.updated_at)}</div>
