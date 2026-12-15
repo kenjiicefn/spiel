@@ -9,7 +9,9 @@ import { uploadFile } from "../../upload";
 import { Sheet, Button, Input, Textarea, Select, Avatar, Modal, Spinner, toast, confirmDialog, Badge } from "../../components/ui";
 import { motion, AnimatePresence, spring, Collapse } from "../../design/motion";
 import { playUi } from "../../design/sounds";
-import { PLATFORMS, PLATFORM, STATUSES, STATUS, PlatformDot, StatusPill, cx, textFor, countChars, toLocalInput, fmtWhen, type Post, type PlatformId, type Comment, type Media } from "./shared";
+import { PLATFORMS, PLATFORM, STATUSES, STATUS, PlatformDot, StatusPill, cx, textFor, countChars, toLocalInput, fmtWhen, usePlatformInfo, type Post, type PlatformId, type Comment, type Media } from "./shared";
+import PublishPanel from "./PublishPanel";
+import { HashtagSetBar } from "./HashtagSets";
 
 type Draft = Pick<Post, "title" | "body" | "variants" | "platforms" | "media" | "scheduled_at" | "status" | "assignee_id" | "campaign" | "tags" | "notes">;
 
@@ -27,7 +29,7 @@ export default function Editor({ guild, postId, initialDate, onClose, onSaved }:
   const [tab, setTab] = useState<"all" | PlatformId>("all");
   const [preview, setPreview] = useState<PlatformId>("instagram");
   const [tags, setTags] = useState<{ tag: string; count: number }[]>([]);
-  const [conns, setConns] = useState<any[]>([]);
+  const pinfo = usePlatformInfo(gid);
   const [picker, setPicker] = useState(false);
   const [uploading, setUploading] = useState(0);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
@@ -45,7 +47,6 @@ export default function Editor({ guild, postId, initialDate, onClose, onSaved }:
   useEffect(() => { if (postId) loadPost(postId); else setTimeout(() => bodyRef.current?.focus(), 200); }, [postId]);
   useEffect(() => {
     api(`/guilds/${gid}/social/hashtags`).then(setTags).catch(() => {});
-    api(`/guilds/${gid}/integrations`).then((c) => setConns(c.connections ?? [])).catch(() => {});
   }, [gid]);
   useEffect(() => { if (!d.platforms.includes(preview) && d.platforms[0]) setPreview(d.platforms[0]); if (tab !== "all" && !d.platforms.includes(tab)) setTab("all"); }, [d.platforms]);
 
@@ -177,6 +178,8 @@ export default function Editor({ guild, postId, initialDate, onClose, onSaved }:
               </div>
             )}
 
+            <HashtagSetBar gid={gid} text={curText} onInsert={(tags) => { const add = tags.filter((t) => !curText.toLowerCase().includes(`#${t}`)).map((t) => `#${t}`).join(" "); if (add) setCurText(curText + (curText && !/\s$/.test(curText) ? " " : "") + add); }} />
+
             {/* Medien */}
             <div className="text-[12.5px] font-medium text-fg-muted mb-1.5">Medien</div>
             <div className="flex flex-wrap gap-2 mb-4">
@@ -219,7 +222,7 @@ export default function Editor({ guild, postId, initialDate, onClose, onSaved }:
 
             <ApprovalBox post={post} dirty={dirty} canApprove={!!canApprove} requester={requester} approver={approver} meId={me?.id} onAction={approval} />
 
-            {post && <PublishBox post={post} draft={d} conns={conns} onDone={() => { onSaved(); loadPost(post.id); }} />}
+            {post && <PublishPanel post={post} draft={d} dirty={dirty} info={pinfo} onDone={() => { onSaved(); loadPost(post.id); }} />}
 
             {post && <Comments post={post} onAdded={() => loadPost(post.id)} />}
           </div>
@@ -272,7 +275,7 @@ function Preview({ platform, draft, guild }: { platform: PlatformId; draft: Draf
         </div>
       ) : platform === "youtube" ? (
         <>{Media}<div className="p-3"><div className={cx("text-[13px] font-semibold line-clamp-2", over ? "text-danger" : "text-fg-strong")}>{text || "Videotitel"}</div><div className="text-[11px] text-fg-muted mt-1">{guild.name} · 0 Aufrufe</div></div></>
-      ) : platform === "x" || platform === "linkedin" || platform === "facebook" ? (
+      ) : ["x", "linkedin", "facebook", "bluesky", "mastodon", "telegram", "discord", "wordpress"].includes(platform) ? (
         <>{head}{body}{draft.media.length > 0 && <div className="px-3 pb-2"><div className="rounded-xl overflow-hidden">{Media}</div></div>}
           <div className="flex justify-around px-3 py-2 text-fg-muted border-t border-[var(--separator)]"><MessageCircle size={15} /><Repeat2 size={15} /><Heart size={15} /><Send size={15} /></div></>
       ) : (
@@ -317,57 +320,6 @@ function ApprovalBox({ post, dirty, canApprove, requester, approver, meId, onAct
           <Button icon={<Send size={14} />} onClick={() => onAction("request")} disabled={!post && !dirty}>Freigabe anfordern</Button>
         </>
       )}
-    </div>
-  );
-}
-
-// ------------------------------------------------------------------ Veröffentlichen
-function PublishBox({ post, draft, conns, onDone }: { post: Post; draft: Draft; conns: any[]; onDone: () => void }) {
-  const [opened, setOpened] = useState<Record<string, boolean>>({});
-  const [urls, setUrls] = useState<Record<string, string>>({});
-  const mark = async (pl: PlatformId) => {
-    try {
-      await api(`/social/posts/${post.id}/published`, { body: { platform: pl, url: urls[pl] || "" } });
-      playUi("complete"); toast(`Auf ${PLATFORM[pl].label} als veröffentlicht markiert`, { kind: "success" }); onDone();
-    } catch (e: any) { toast(e.message, { kind: "error" }); }
-  };
-  const copyOpen = async (pl: PlatformId) => {
-    const t = textFor(draft, pl);
-    try { await navigator.clipboard.writeText(t); } catch { /* Fallback unten */ }
-    window.open(PLATFORM[pl].compose(t), "_blank", "noopener");
-    setOpened({ ...opened, [pl]: true });
-    toast(`Text kopiert – ${PLATFORM[pl].label} geöffnet`, { kind: "success" });
-  };
-  const connectedFor = (pl: PlatformId) => conns.some((c) => (c.provider === pl || ((pl === "instagram" || pl === "facebook") && c.provider === "meta")) && c.status === "active");
-  const notApproved = !["freigegeben", "geplant", "veroeffentlicht"].includes(post.status);
-  return (
-    <div className="surface p-4" data-testid="publish-box">
-      <div className="section-label mb-2">Veröffentlichen</div>
-      {notApproved && <div className="flex gap-2 text-[12px] text-fg-muted mb-3"><Info size={14} className="shrink-0 mt-px" />Noch nicht freigegeben – du kannst trotzdem veröffentlichen.</div>}
-      <div className="flex flex-col gap-2.5">
-        {post.platforms.map((pl) => {
-          const done = pl in (post.published_urls ?? {});
-          return (
-            <div key={pl} className="rounded-xl border border-[var(--separator)] p-2.5">
-              <div className="flex items-center gap-2">
-                <PlatformDot id={pl} size={20} />
-                <span className="text-[13px] font-medium text-fg-strong flex-1">{PLATFORM[pl].label}</span>
-                {done ? <Badge tone="ok"><Check size={11} />Veröffentlicht</Badge>
-                  : <Button size="sm" kind="secondary" icon={<Copy size={12} />} onClick={() => copyOpen(pl)}>Kopieren & öffnen</Button>}
-              </div>
-              {done && post.published_urls[pl] && <a href={post.published_urls[pl]} target="_blank" rel="noreferrer" className="text-[12px] text-brand hover:underline flex items-center gap-1 mt-1.5 truncate"><ExternalLink size={11} />{post.published_urls[pl]}</a>}
-              {!done && connectedFor(pl) && <div className="text-[11.5px] text-fg-muted mt-1.5">Konto ist verbunden – direktes Veröffentlichen über die API ist für {PLATFORM[pl].label} noch nicht implementiert.</div>}
-              <Collapse open={!done && !!opened[pl]}>
-                <div className="flex gap-1.5 mt-2">
-                  <input className="field h-8 text-[12.5px] flex-1" placeholder="Link zum Beitrag (optional)" value={urls[pl] ?? ""} onChange={(e) => setUrls({ ...urls, [pl]: e.target.value })} />
-                  <Button size="sm" kind="success" onClick={() => mark(pl)}>Erledigt</Button>
-                </div>
-              </Collapse>
-              {!done && !opened[pl] && <button className="text-[11.5px] text-fg-muted hover:text-fg mt-1.5" onClick={() => setOpened({ ...opened, [pl]: true })}>Schon gepostet? Als veröffentlicht markieren</button>}
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 }

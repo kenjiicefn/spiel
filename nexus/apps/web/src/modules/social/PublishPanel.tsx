@@ -20,11 +20,16 @@ export default function PublishPanel({ post, draft, dirty, info, onDone }: { pos
   const [urls, setUrls] = useState<Record<string, string>>({});
   const [showLog, setShowLog] = useState(false);
   const t = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const synced = useRef(new Set<string>());
+  const postRef = useRef(post); postRef.current = post;
+  const onDoneRef = useRef(onDone); onDoneRef.current = onDone;
 
   const load = useCallback(async () => {
     try {
       const [c, i] = await Promise.all([api<CheckT[]>(`/social/posts/${post.id}/check`), api<Info>(`/social/posts/${post.id}/deliveries`)]);
       setChecks(c); setD(i);
+      const fresh = i.deliveries.filter((x) => x.status === "sent" && !(x.platform in (postRef.current.published_urls ?? {})) && !synced.current.has(x.id));
+      if (fresh.length) { fresh.forEach((x) => synced.current.add(x.id)); onDoneRef.current(); }
     } catch { /* bleibt leer */ }
   }, [post.id]);
   useEffect(() => { load(); }, [load, post.updated_at, post.platforms.join(","), post.media.length]);

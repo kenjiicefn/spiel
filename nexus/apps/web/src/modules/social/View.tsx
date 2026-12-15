@@ -1,6 +1,6 @@
 // Modul „Social-Planer“: Kalender (Monat/Woche), Board nach Status (Drag & Drop) und Liste; Editor in der Schublade.
 import { useEffect, useMemo, useState, type DragEvent } from "react";
-import { Megaphone, Plus, ChevronLeft, ChevronRight, CalendarDays, Columns3, LayoutList, Image as ImageIcon, MessageSquare, Search, X, Inbox } from "lucide-react";
+import { Megaphone, Flag, ImagePlus, BarChart3, Plus, ChevronLeft, ChevronRight, CalendarDays, Columns3, LayoutList, Image as ImageIcon, MessageSquare, Search, X, Inbox } from "lucide-react";
 import { api } from "../../api";
 import { useStore } from "../../store";
 import { Button, Segmented, IconButton, Skeleton, toast, Avatar, Kbd, PageHeader, useIsMobile } from "../../components/ui";
@@ -9,11 +9,14 @@ import { motion, AnimatePresence, spring } from "../../design/motion";
 import { playUi } from "../../design/sounds";
 import { usePosts, PLATFORMS, PLATFORM, STATUSES, STATUS, PlatformDot, StatusPill, cx, fmtWhen, type Post, type PlatformId, type StatusId } from "./shared";
 import Editor from "./Editor";
+import Campaigns from "./Campaigns";
+import MediaLibrary from "./MediaLibrary";
+import Insights from "./Insights";
 import { installSocialReminders } from "./reminders";
 import { MOBILE_HEADER } from "../crm/shared";
 
 const COLOR = "#bf5af2";
-type View = "calendar" | "board" | "list";
+type View = "calendar" | "board" | "list" | "campaigns" | "media" | "insights";
 const DAY = 86400000;
 const startOfDay = (d: Date) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
 const startOfWeek = (d: Date) => { const x = startOfDay(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
@@ -104,16 +107,15 @@ export default function SocialView({ guild }: { guild: any }) {
   return (
     <div className="flex-1 flex flex-col min-h-0 min-w-0">
       <PageHeader icon={Megaphone} color={COLOR} className={MOBILE_HEADER}
-        title={<span className="inline-flex items-center gap-3">Social-Planer{!mobile && <span className="ml-2 font-normal inline-flex"><Segmented value={view} onChange={setView} options={[
+        title="Social-Planer"
+        tabs={<div className="pr-3 max-w-full overflow-x-auto [scrollbar-width:none]"><Segmented value={view} onChange={setView} options={[
           { value: "calendar", label: <span className="flex items-center gap-1.5"><CalendarDays size={13} />Kalender</span> },
           { value: "board", label: <span className="flex items-center gap-1.5"><Columns3 size={13} />Board</span> },
           { value: "list", label: <span className="flex items-center gap-1.5"><LayoutList size={13} />Liste</span> },
-        ]} /></span>}</span>}
-        tabs={mobile ? <div className="pr-3 max-w-full overflow-x-auto [scrollbar-width:none]"><Segmented value={view} onChange={setView} options={[
-          { value: "calendar", label: <span className="flex items-center gap-1.5"><CalendarDays size={13} />Kalender</span> },
-          { value: "board", label: <span className="flex items-center gap-1.5"><Columns3 size={13} />Board</span> },
-          { value: "list", label: <span className="flex items-center gap-1.5"><LayoutList size={13} />Liste</span> },
-        ]} /></div> : undefined}
+          { value: "campaigns", label: <span className="flex items-center gap-1.5"><Flag size={13} />Kampagnen</span> },
+          { value: "media", label: <span className="flex items-center gap-1.5"><ImagePlus size={13} />Medien</span> },
+          { value: "insights", label: <span className="flex items-center gap-1.5"><BarChart3 size={13} />Auswertung</span> },
+        ]} /></div>}
         actions={<>
           {wide && <div className="w-[200px]"><div className="relative w-full lg:w-[200px]">
           <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
@@ -124,7 +126,7 @@ export default function SocialView({ guild }: { guild: any }) {
         </>} />
 
       {/* Plattform-Filter */}
-      <div className="px-4 md:px-5 py-2.5 flex flex-col gap-2 md:flex-row md:items-center md:flex-wrap border-b border-[var(--separator)]">
+      {["calendar", "board", "list"].includes(view) && <div className="px-4 md:px-5 py-2.5 flex flex-col gap-2 md:flex-row md:items-center md:flex-wrap border-b border-[var(--separator)]">
         {!wide && <div><div className="relative w-full lg:w-[200px]">
           <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Beiträge suchen …" className="field h-10 md:h-8 pl-8 pr-7 text-[13px]" aria-label="Beiträge suchen" />
@@ -145,13 +147,19 @@ export default function SocialView({ guild }: { guild: any }) {
             <div className="text-[14px] font-semibold text-fg-strong md:min-w-[150px] md:text-right tabular-nums max-md:flex-1 max-md:text-right" data-testid="cal-title">{title}</div>
           </div>
         )}
-      </div>
+      </div>}
 
       <div className="flex-1 min-h-0 overflow-hidden flex">
         {!posts ? (
           <div className="flex-1 p-3 md:p-5 grid grid-cols-7 gap-1.5 md:gap-2 content-start">{Array.from({ length: 35 }).map((_, i) => <Skeleton key={i} className="h-12 md:h-24 !rounded-xl" style={{ animationDelay: `${(i % 7) * 60 + Math.floor(i / 7) * 40}ms` }} />)}</div>
         ) : view === "calendar" ? (
           <CalendarView posts={filtered} cursor={cursor} mode={mode} onOpen={(id) => setEditing({ id })} onNew={(date) => setEditing({ date })} onDrop={reschedule} />
+        ) : view === "campaigns" ? (
+          <Campaigns gid={gid} onOpen={(name) => { setQ(name); setView("list"); }} />
+        ) : view === "media" ? (
+          <MediaLibrary gid={gid} onOpenPost={(id) => setEditing({ id })} />
+        ) : view === "insights" ? (
+          <Insights gid={gid} onOpenPost={(id) => setEditing({ id })} />
         ) : view === "board" ? (
           <BoardView posts={filtered} onOpen={(id) => setEditing({ id })} onMove={moveStatus} />
         ) : (
