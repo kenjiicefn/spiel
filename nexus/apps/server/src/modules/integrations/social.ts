@@ -8,10 +8,10 @@ import { P, has } from "../../lib/perms.js";
 import { requireGuildPerm, notFound, bad, forbid } from "../../lib/access.js";
 import { emitToGuild, emitToUser } from "../../lib/realtime.js";
 
-export const PLATFORMS = ["instagram", "tiktok", "youtube", "linkedin", "x", "facebook", "pinterest"] as const;
+export const PLATFORMS = ["instagram", "tiktok", "youtube", "linkedin", "x", "facebook", "pinterest", "bluesky", "mastodon", "telegram", "discord", "wordpress"] as const;
 export const STATUSES = ["idee", "entwurf", "in_pruefung", "freigegeben", "geplant", "veroeffentlicht"] as const;
 /** Zeichenlimits (YouTube: Titel). */
-export const LIMITS: Record<string, number> = { x: 280, instagram: 2200, tiktok: 2200, linkedin: 3000, youtube: 100, facebook: 63206, pinterest: 500 };
+export const LIMITS: Record<string, number> = { x: 280, instagram: 2200, tiktok: 2200, linkedin: 3000, youtube: 100, facebook: 63206, pinterest: 500, bluesky: 300, mastodon: 500, telegram: 4096, discord: 2000, wordpress: 60000 };
 
 const notify = (gid: string) => emitToGuild(gid, "hub:update", { guildId: gid, module: "social" });
 
@@ -20,7 +20,7 @@ export const postInput = z.object({
   title: z.string().max(200).optional(),
   body: z.string().max(70000).optional(),
   variants: z.partialRecord(z.enum(PLATFORMS), z.string().max(70000)).optional(),
-  platforms: z.array(z.enum(PLATFORMS)).max(7).optional(),
+  platforms: z.array(z.enum(PLATFORMS)).max(12).optional(),
   media: z.array(mediaItem).max(20).optional(),
   scheduled_at: z.string().datetime({ offset: true }).nullable().optional(),
   status: z.enum(STATUSES).optional(),
@@ -45,14 +45,7 @@ export function topHashtags(texts: string[], limit = 20): { tag: string; count: 
   for (const t of texts) for (const h of extractHashtags(t)) c.set(h, (c.get(h) ?? 0) + 1);
   return [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit).map(([tag, count]) => ({ tag, count }));
 }
-/** Zeichen zählen wie die Plattformen (Grapheme statt UTF-16-Einheiten, X zählt Links als 23). */
-export function countChars(text: string, platform: string): number {
-  const seg = typeof Intl !== "undefined" && (Intl as any).Segmenter ? [...new (Intl as any).Segmenter("de", { granularity: "grapheme" }).segment(text)].length : [...text].length;
-  if (platform !== "x") return seg;
-  let n = seg;
-  for (const m of text.matchAll(/https?:\/\/\S+/g)) n += 23 - [...m[0]].length;
-  return n;
-}
+export { countChars } from "./publishers.js";
 
 const SELECT = sql`p.*, (SELECT count(*)::int FROM social_comments c WHERE c.post_id = p.id) AS comment_count`;
 
@@ -127,13 +120,16 @@ export async function socialRoutes(app: FastifyInstance) {
     const schedChanged = b.scheduled_at !== undefined && ts(b.scheduled_at) !== ts(p.scheduled_at);
     let status = b.status ?? p.status;
     if (revoke) status = "entwurf";
+    const nextSched = b.scheduled_at !== undefined ? b.scheduled_at : p.scheduled_at;
+    // Automatisches Veröffentlichen gilt nur für den freigegebenen Stand: Inhaltsänderung, Status- oder Terminverlust heben es auf
+    const keepAuto = !!p.auto_publish && !revoke && status === "geplant" && !!nextSched;
     await sql`UPDATE social_posts SET
       title = ${b.title ?? p.title}, body = ${b.body ?? p.body}, variants = ${sql.json((b.variants ?? p.variants) as any)},
       platforms = ${b.platforms ?? p.platforms}, media = ${sql.json((b.media ?? p.media) as any)},
       scheduled_at = ${b.scheduled_at !== undefined ? b.scheduled_at : p.scheduled_at}, status = ${status}, position = ${b.position ?? p.position},
       assignee_id = ${b.assignee_id !== undefined ? b.assignee_id : p.assignee_id}, campaign = ${b.campaign ?? p.campaign}, tags = ${b.tags ?? p.tags},
       notes = ${b.notes ?? p.notes}, published_urls = ${sql.json((b.published_urls ?? p.published_urls) as any)},
-      approved_by = ${revoke ? null : p.approved_by}, approved_at = ${revoke ? null : p.approved_at},
+      approved_by = ${revoke ? null : p.approved_by}, approved_at = ${revoke ? null : p.approved_at}, auto_publish = ${keepAuto},
       reminded_at = ${schedChanged ? null : p.reminded_at},
       published_at = ${status === "veroeffentlicht" ? p.published_at ?? new Date() : null},
       updated_at = now() WHERE id = ${p.id}`;

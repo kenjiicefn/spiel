@@ -147,13 +147,28 @@ export async function listLocalSessions(home = claudeHome()): Promise<SessionInf
   return out;
 }
 
+/** Übersetzt Dateisystem-Fehler in verständliche Meldungen – ohne Pfade (die sollen nicht in Fehlermeldungen landen). */
+export function friendlyFsError(e: unknown): string {
+  const code = (e as NodeJS.ErrnoException)?.code;
+  switch (code) {
+    case "ENOENT": return "Die Sitzungsdatei ist nicht mehr vorhanden – wurde sie gelöscht oder verschoben?";
+    case "EACCES": case "EPERM": return "Der Zugriff auf die Sitzungsdatei oder den Zielordner wurde verweigert (Dateirechte prüfen).";
+    case "ENOSPC": return "Auf dem Server-Rechner ist nicht genug Speicherplatz frei, um die Sitzung zu kopieren.";
+    case "ENAMETOOLONG": return "Der Pfad ist zu lang für das Dateisystem dieses Rechners.";
+    case "EBUSY": case "EMFILE": return "Die Sitzungsdatei ist gerade gesperrt oder zu viele Dateien sind offen – versuch es gleich noch einmal.";
+    default: return (e as Error)?.message && !/[\\/]/.test((e as Error).message) ? (e as Error).message : "Die Sitzung konnte nicht gelesen werden.";
+  }
+}
+
 /** Findet die Datei einer Sitzung im echten Home. Wirft bei ungültiger ID, Symlink, falschem Ort oder zu großer Datei. */
 export async function locateSession(sessionId: string, home = claudeHome()): Promise<{ file: string; size: number; dir: string }> {
   if (!isSessionId(sessionId)) throw new Error("Ungültige Sitzungs-ID");
   const root = path.join(home, "projects");
   const realRoot = await fsp.realpath(root).catch(() => null);
   if (!realRoot) throw new Error("Keine Claude-Code-Sitzungen auf diesem Rechner gefunden");
-  for (const d of await fsp.readdir(root, { withFileTypes: true })) {
+  let entries: fs.Dirent[];
+  try { entries = await fsp.readdir(root, { withFileTypes: true }); } catch (e) { throw new Error(friendlyFsError(e)); }
+  for (const d of entries) {
     if (!d.isDirectory()) continue;
     const file = path.join(root, d.name, `${sessionId}.jsonl`);
     let st: fs.Stats;
@@ -171,7 +186,12 @@ export async function locateSession(sessionId: string, home = claudeHome()): Pro
 /** Kopiert die Sitzung nach <configDir>/projects/<bereinigter Arbeitsordner>/<id>.jsonl und liefert Titel + Zielpfad. */
 export async function copySessionInto(sessionId: string, configDir: string, cwd: string, home = claudeHome()) {
   const src = await locateSession(sessionId, home);
-  const parsed = await parseFile(src.file, src.size);
+  let parsed: ParsedSession;
+  try { parsed = await parseFile(src.file, src.size); } catch (e) { throw new Error(friendlyFsError(e)); }
+  try { return await copyParsed(src, parsed, sessionId, configDir, cwd); } catch (e) { throw new Error(friendlyFsError(e)); }
+}
+
+async function copyParsed(src: { file: string; dir: string }, parsed: ParsedSession, sessionId: string, configDir: string, cwd: string) {
   await fsp.mkdir(cwd, { recursive: true });
   const realCwd = await fsp.realpath(cwd).catch(() => cwd);
   const destDir = path.join(configDir, "projects", sanitizeProjectPath(realCwd));

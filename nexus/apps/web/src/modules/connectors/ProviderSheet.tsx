@@ -12,6 +12,7 @@ import { motion, AnimatePresence, Collapse, spring } from "../../design/motion";
 import { playUi } from "../../design/sounds";
 import { ProviderTile, statusOf, copy, relTime, cx, authKindOf, AUTH_KINDS, type Provider, type Catalog, type Hook } from "./shared";
 import NowPlaying from "./NowPlaying";
+import { HealthPanel } from "./Health";
 
 type Props = { guild: any; p: Provider; data: Catalog; reload: () => void; onClose: () => void };
 
@@ -60,6 +61,7 @@ export default function ProviderSheet({ guild, p, data, reload, onClose }: Props
 
       {(p.authType === "oauth2" || p.authType === "custom_oauth2") && <OAuthPanel {...{ guild, p, data, reload }} />}
       {p.authType === "apikey" && <ApiKeyPanel {...{ guild, p, data, reload }} />}
+      {(p.authType === "oauth2" || p.authType === "custom_oauth2" || p.authType === "apikey") && <HealthPanel {...{ guild, p, data, reload }} />}
       {p.authType === "mcp" && <McpPanel {...{ guild, data, reload }} />}
       {p.authType === "anthropic" && <AnthropicPanel {...{ guild, data, reload }} />}
       {p.webhook && <HooksPanel {...{ guild, p, data, reload }} />}

@@ -1,9 +1,9 @@
 // Social-Planer: Plattformen, Status, Typen, Daten-Hook.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Camera, Music2, Clapperboard, Briefcase, AtSign, ThumbsUp, Pin, type LucideIcon } from "lucide-react";
+import { Camera, Music2, Clapperboard, Briefcase, AtSign, ThumbsUp, Pin, Cloud, Share2, Send, MessageCircle, Newspaper, type LucideIcon } from "lucide-react";
 import { api, getSocket } from "../../api";
 
-export type PlatformId = "instagram" | "tiktok" | "youtube" | "linkedin" | "x" | "facebook" | "pinterest";
+export type PlatformId = "instagram" | "tiktok" | "youtube" | "linkedin" | "x" | "facebook" | "pinterest" | "bluesky" | "mastodon" | "telegram" | "discord" | "wordpress";
 export type StatusId = "idee" | "entwurf" | "in_pruefung" | "freigegeben" | "geplant" | "veroeffentlicht";
 
 export const PLATFORMS: { id: PlatformId; label: string; color: string; icon: LucideIcon; limit: number; limitLabel?: string; aspect: number; aspectLabel: string; compose: (text: string) => string }[] = [
@@ -14,7 +14,14 @@ export const PLATFORMS: { id: PlatformId; label: string; color: string; icon: Lu
   { id: "x", label: "X", color: "#71717a", icon: AtSign, limit: 280, aspect: 16 / 9, aspectLabel: "16:9", compose: (t) => `https://x.com/intent/post?text=${encodeURIComponent(t)}` },
   { id: "facebook", label: "Facebook", color: "#1877f2", icon: ThumbsUp, limit: 63206, aspect: 1.91, aspectLabel: "1.91:1", compose: () => "https://www.facebook.com/" },
   { id: "pinterest", label: "Pinterest", color: "#e60023", icon: Pin, limit: 500, aspect: 2 / 3, aspectLabel: "2:3", compose: () => "https://www.pinterest.com/pin-creation-tool/" },
+  { id: "bluesky", label: "Bluesky", color: "#1185fe", icon: Cloud, limit: 300, aspect: 1.91, aspectLabel: "1.91:1", compose: (t) => `https://bsky.app/intent/compose?text=${encodeURIComponent(t)}` },
+  { id: "mastodon", label: "Mastodon", color: "#6364ff", icon: Share2, limit: 500, aspect: 16 / 9, aspectLabel: "16:9", compose: () => "https://mastodon.social/publish" },
+  { id: "telegram", label: "Telegram", color: "#26a5e4", icon: Send, limit: 4096, aspect: 1.91, aspectLabel: "frei", compose: (t) => `https://t.me/share/url?url=%20&text=${encodeURIComponent(t)}` },
+  { id: "discord", label: "Discord", color: "#5865f2", icon: MessageCircle, limit: 2000, aspect: 16 / 9, aspectLabel: "frei", compose: () => "https://discord.com/channels/@me" },
+  { id: "wordpress", label: "WordPress", color: "#21759b", icon: Newspaper, limit: 60000, aspect: 1.91, aspectLabel: "1.91:1", compose: () => "https://wordpress.com/post" },
 ];
+/** Plattformen, die Nexus per API bedienen kann (der Server prüft das zusätzlich und nennt Gründe). */
+export const API_PLATFORM_IDS: PlatformId[] = ["bluesky", "mastodon", "telegram", "discord", "linkedin", "x", "pinterest", "wordpress"];
 export const PLATFORM = Object.fromEntries(PLATFORMS.map((p) => [p.id, p])) as Record<PlatformId, (typeof PLATFORMS)[number]>;
 
 export const STATUSES: { id: StatusId; label: string; color: string }[] = [
@@ -28,11 +35,14 @@ export const STATUSES: { id: StatusId; label: string; color: string }[] = [
 export const STATUS = Object.fromEntries(STATUSES.map((s) => [s.id, s])) as Record<StatusId, (typeof STATUSES)[number]>;
 
 export type Media = { id: string; name: string; mime?: string; size?: number };
+export type Delivery = { id: string; platform: PlatformId; status: "queued" | "sending" | "sent" | "failed" | "canceled"; trigger: string; attempts: number; next_attempt_at: string; last_error: string | null; remote_url: string | null; sent_at: string | null; updated_at: string };
+export type PlatformInfo = { mode: "api" | "manual"; connected?: boolean; status?: string | null; error?: string | null; account?: string | null; limit?: number; media?: { maxCount: number; mimes: string[]; maxBytes: number; required?: boolean; note?: string }; review?: string | null; reason?: string };
+export type Check = { platform: PlatformId; mode: "api" | "manual"; connected: boolean; connStatus?: string; reason?: string; issues: { level: "error" | "warn"; message: string }[] };
 export type Post = {
   id: string; guild_id: string; title: string; body: string; variants: Partial<Record<PlatformId, string>>; platforms: PlatformId[]; media: Media[];
   scheduled_at: string | null; status: StatusId; position: number; assignee_id: string | null; approval_requested_by: string | null; approval_requested_at: string | null;
   approved_by: string | null; approved_at: string | null; campaign: string; tags: string[]; notes: string; published_urls: Partial<Record<PlatformId, string>>;
-  published_at: string | null; created_by: string | null; created_at: string; updated_at: string; comment_count: number;
+  published_at: string | null; auto_publish?: boolean; auto_publish_by?: string | null; auto_publish_at?: string | null; created_by: string | null; created_at: string; updated_at: string; comment_count: number;
 };
 export type Comment = { id: string; post_id: string; author_id: string | null; body: string; kind: string; created_at: string; display_name?: string; avatar_url?: string; accent_color?: string };
 
@@ -81,3 +91,34 @@ export const toLocalInput = (iso: string | null) => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
 export const fmtWhen = (iso: string | null) => iso ? new Date(iso).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "Ohne Termin";
+
+/** Fähigkeiten und Verbindungsstand je Plattform (Server: /social/platforms). */
+export function usePlatformInfo(gid: string) {
+  const [info, setInfo] = useState<Record<string, PlatformInfo> | null>(null);
+  const load = useCallback(() => api<Record<string, PlatformInfo>>(`/guilds/${gid}/social/platforms`).then(setInfo).catch(() => setInfo({})), [gid]);
+  useEffect(() => {
+    load();
+    const s = getSocket();
+    const h = (e: any) => { if (e?.guildId === gid && e?.module === "connectors") load(); };
+    s.on("hub:update", h);
+    return () => { s.off("hub:update", h); };
+  }, [gid, load]);
+  return info;
+}
+
+export const DELIVERY: Record<Delivery["status"], { label: string; color: string }> = {
+  queued: { label: "Wartet", color: "#ff9f0a" }, sending: { label: "Wird gesendet", color: "#0a84ff" }, sent: { label: "Gesendet", color: "#30d158" },
+  failed: { label: "Fehlgeschlagen", color: "#ff453a" }, canceled: { label: "Abgebrochen", color: "#8e8e93" },
+};
+
+/** „in 5 Min.“ / „vor 2 Min.“ */
+export function relTimeShort(iso: string | null) {
+  if (!iso) return "";
+  const diff = (new Date(iso).getTime() - Date.now()) / 1000;
+  const rtf = new Intl.RelativeTimeFormat("de", { numeric: "auto" });
+  const a = Math.abs(diff);
+  if (a < 45) return diff >= 0 ? "in Kürze" : "gerade eben";
+  if (a < 3600) return rtf.format(Math.round(diff / 60), "minute");
+  if (a < 86400) return rtf.format(Math.round(diff / 3600), "hour");
+  return rtf.format(Math.round(diff / 86400), "day");
+}

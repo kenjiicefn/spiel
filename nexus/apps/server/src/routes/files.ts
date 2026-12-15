@@ -10,6 +10,8 @@ import { config } from "../lib/config.js";
 import { requireGuildPerm, requireChannelPerm, guildPerms, channelPerms, bad, forbid, notFound, HttpError } from "../lib/access.js";
 import * as storage from "../lib/storage.js";
 import { emitToGuild } from "../lib/realtime.js";
+import { cleanFolder, indexFile, indexPendingFiles, trashRows } from "./workspaceFiles.js";
+import { likeEsc, snippet } from "./workspaceText.js";
 
 const normFolder = (f: string) => {
   const p = path.posix.normalize("/" + (f || "/")).replace(/\/+$/, "");
@@ -44,7 +46,7 @@ export default async function fileRoutes(app: FastifyInstance) {
     else if (b.guildId) await requireGuildPerm(uid, b.guildId, P.ATTACH_FILES);
     const fid = id();
     const key = fid + "-" + token(8);
-    const folder = b.asset ? "/_assets" : normFolder(b.folder);
+    const folder = b.asset ? "/_assets" : cleanFolder(b.folder);
     // versioning: same name in same folder → bump version
     const [prev] = b.guildId && !b.channelId
       ? await sql`SELECT max(version) AS v FROM files WHERE guild_id = ${b.guildId} AND folder = ${folder} AND name = ${b.name} AND complete`
@@ -83,6 +85,7 @@ export default async function fileRoutes(app: FastifyInstance) {
     const now = received + n;
     const complete = now >= size;
     await sql`UPDATE files SET received = ${now}, complete = ${complete} WHERE id = ${fid}`;
+    if (complete) void indexFile({ ...(f as any), size }).catch(() => {});
     if (complete && f.guild_id) emitToGuild(f.guild_id, "files:update", { guildId: f.guild_id, folder: f.folder });
     return { received: now, complete };
   });
@@ -91,22 +94,33 @@ export default async function fileRoutes(app: FastifyInstance) {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
     await guildPerms(uid, gid);
-    const { folder, q } = z.object({ folder: z.string().default("/"), q: z.string().optional() }).parse(req.query);
+    const { folder, q } = z.object({ folder: z.string().default("/"), q: z.string().max(100).optional() }).parse(req.query);
     const f = normFolder(folder);
-    const files = q
-      ? await sql`SELECT f.*, u.display_name AS uploader_name FROM files f JOIN users u ON u.id = f.uploader_id WHERE guild_id = ${gid} AND complete AND name ILIKE ${"%" + q + "%"} ORDER BY created_at DESC LIMIT 200`
-      : await sql`SELECT DISTINCT ON (f.name) f.*, u.display_name AS uploader_name,
-            (SELECT count(*)::int FROM files f2 WHERE f2.guild_id = f.guild_id AND f2.folder = f.folder AND f2.name = f.name AND f2.complete) AS versions
+    let files: any[];
+    if (q?.trim()) {
+      await indexPendingFiles(gid, 60);
+      const like = "%" + likeEsc(q.trim()) + "%";
+      files = await sql`SELECT DISTINCT ON (f.folder, f.name) f.*, u.display_name AS uploader_name FROM files f JOIN users u ON u.id = f.uploader_id
+        WHERE f.guild_id = ${gid} AND f.complete AND f.deleted_at IS NULL AND f.channel_id IS NULL AND f.folder <> '/_assets' AND (f.name ILIKE ${like} OR f.search_text ILIKE ${like})
+        ORDER BY f.folder, f.name, f.version DESC LIMIT 200`;
+      files = files.map((x) => ({ ...x, search_text: undefined, match: !x.name.toLowerCase().includes(q.trim().toLowerCase()) && x.search_text ? snippet(x.search_text, q.trim()) : undefined }));
+    } else {
+      files = await sql`SELECT DISTINCT ON (f.name) f.*, u.display_name AS uploader_name,
+            (SELECT count(*)::int FROM files f2 WHERE f2.guild_id = f.guild_id AND f2.folder = f.folder AND f2.name = f.name AND f2.complete AND f2.deleted_at IS NULL) AS versions
           FROM files f JOIN users u ON u.id = f.uploader_id
-          WHERE guild_id = ${gid} AND folder = ${f} AND complete AND channel_id IS NULL ORDER BY f.name, f.version DESC`;
+          WHERE guild_id = ${gid} AND folder = ${f} AND complete AND deleted_at IS NULL AND channel_id IS NULL ORDER BY f.name, f.version DESC`;
+      files = files.map((x) => ({ ...x, search_text: undefined }));
+    }
     const prefix = f === "/" ? "/" : f + "/";
     const sub = await sql`SELECT DISTINCT split_part(substr(folder, ${prefix.length + 1}), '/', 1) AS name FROM files
-      WHERE guild_id = ${gid} AND folder LIKE ${prefix + "%"} AND folder <> ${f} AND folder <> '/_assets'`;
-    const [usage] = await sql`SELECT coalesce(sum(size), 0)::text AS bytes, count(*)::int AS count FROM files WHERE guild_id = ${gid} AND complete`;
+      WHERE guild_id = ${gid} AND deleted_at IS NULL AND folder LIKE ${likeEsc(prefix) + "%"} AND folder <> ${f} AND folder NOT LIKE '/\\_%' ESCAPE '\\'
+      UNION SELECT split_part(substr(path, ${prefix.length + 1}), '/', 1) FROM file_folders WHERE guild_id = ${gid} AND path LIKE ${likeEsc(prefix) + "%"} AND path <> ${f}`;
+    const [usage] = await sql`SELECT coalesce(sum(size), 0)::text AS bytes, count(*)::int AS count FROM files WHERE guild_id = ${gid} AND complete AND deleted_at IS NULL AND channel_id IS NULL AND folder <> '/_assets'`;
+    const [trash] = await sql`SELECT count(*)::int AS count FROM files WHERE guild_id = ${gid} AND complete AND deleted_at IS NOT NULL`;
     const disk = await storage.diskUsage();
     return {
-      folder: f, folders: sub.map((s) => s.name).filter(Boolean), files: files.map((x) => ({ ...x, size: Number(x.size) })),
-      usage: { bytes: Number(usage.bytes), count: usage.count, diskFree: disk.free, diskTotal: disk.total },
+      folder: f, folders: [...new Set(sub.map((s) => s.name).filter(Boolean))], files: files.map((x) => ({ ...x, size: Number(x.size) })),
+      usage: { bytes: Number(usage.bytes), count: usage.count, trashCount: trash.count, diskFree: disk.free, diskTotal: disk.total },
     };
   });
 
@@ -115,7 +129,7 @@ export default async function fileRoutes(app: FastifyInstance) {
     const [f] = await sql`SELECT * FROM files WHERE id = ${(req.params as any).fid}`;
     if (!f || !(await canReadFile(uid, f))) throw notFound();
     return sql`SELECT f.id, f.version, f.size::text, f.created_at, u.display_name AS uploader_name FROM files f JOIN users u ON u.id = f.uploader_id
-      WHERE guild_id = ${f.guild_id} AND folder = ${f.folder} AND name = ${f.name} AND complete ORDER BY version DESC`;
+      WHERE guild_id = ${f.guild_id} AND folder = ${f.folder} AND name = ${f.name} AND complete AND deleted_at IS NULL ORDER BY version DESC`;
   });
 
   app.patch("/api/files/:fid", async (req) => {
@@ -124,18 +138,31 @@ export default async function fileRoutes(app: FastifyInstance) {
     if (!f) throw notFound();
     const b = z.object({ name: z.string().min(1).max(255).optional(), folder: z.string().max(500).optional() }).parse(req.body);
     if (f.uploader_id !== uid) { if (!f.guild_id) throw forbid(); await requireGuildPerm(uid, f.guild_id, P.MANAGE_DATA); }
-    await sql`UPDATE files SET name = ${b.name ?? f.name}, folder = ${b.folder ? normFolder(b.folder) : f.folder}
-      WHERE guild_id IS NOT DISTINCT FROM ${f.guild_id} AND folder = ${f.folder} AND name = ${f.name}`;
+    if (f.deleted_at) throw bad("Die Datei liegt im Papierkorb");
+    const target = b.folder ? cleanFolder(b.folder) : f.folder;
+    await sql`UPDATE files SET name = ${b.name ?? f.name}, folder = ${target}
+      WHERE guild_id IS NOT DISTINCT FROM ${f.guild_id} AND folder = ${f.folder} AND name = ${f.name} AND deleted_at IS NULL`;
+    if (f.guild_id && target !== "/" && target !== f.folder) await sql`INSERT INTO file_folders (guild_id, path, created_by) VALUES (${f.guild_id}, ${target}, ${uid}) ON CONFLICT DO NOTHING`;
     if (f.guild_id) emitToGuild(f.guild_id, "files:update", { guildId: f.guild_id });
     return { ok: true };
   });
 
+  /** Löscht in den Papierkorb (30 Tage, wiederherstellbar). Chat-Anhänge und Dateien ohne Server werden endgültig entfernt. */
   app.delete("/api/files/:fid", async (req) => {
     const uid = await requireUser(req);
     const [f] = await sql`SELECT * FROM files WHERE id = ${(req.params as any).fid}`;
     if (!f) throw notFound();
     if (f.uploader_id !== uid) { if (!f.guild_id) throw forbid(); await requireGuildPerm(uid, f.guild_id, P.MANAGE_DATA); }
-    const all = (req.query as any).allVersions === "1"
+    const allVersions = (req.query as any).allVersions === "1";
+    if (f.guild_id && !f.channel_id && f.folder !== "/_assets" && !f.deleted_at) {
+      const rows = allVersions
+        ? await sql`SELECT id, folder FROM files WHERE guild_id = ${f.guild_id} AND folder = ${f.folder} AND name = ${f.name} AND deleted_at IS NULL AND channel_id IS NULL`
+        : [{ id: f.id, folder: f.folder }];
+      await trashRows(rows as any, uid);
+      emitToGuild(f.guild_id, "files:update", { guildId: f.guild_id });
+      return { ok: true, trashed: rows.length };
+    }
+    const all = allVersions
       ? await sql`DELETE FROM files WHERE guild_id IS NOT DISTINCT FROM ${f.guild_id} AND folder = ${f.folder} AND name = ${f.name} AND channel_id IS NOT DISTINCT FROM ${f.channel_id} RETURNING storage_key`
       : await sql`DELETE FROM files WHERE id = ${f.id} RETURNING storage_key`;
     for (const r of all) await storage.remove(r.storage_key);
@@ -148,7 +175,7 @@ export default async function fileRoutes(app: FastifyInstance) {
     const { fid } = req.params as any;
     if (fid === "versions") return;
     const [f] = await sql`SELECT * FROM files WHERE id = ${fid}`;
-    if (!f || !f.complete) throw notFound();
+    if (!f || !f.complete || f.deleted_at) throw notFound();
     if (f.folder !== "/_assets") {
       const uid = await requireUser(req);
       if (!(await canReadFile(uid, f))) throw notFound();

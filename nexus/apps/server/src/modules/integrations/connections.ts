@@ -6,6 +6,7 @@ import { config } from "../../lib/config.js";
 import { id } from "../../lib/ids.js";
 import { providerById, type ProviderDef } from "./providers.js";
 import { resolveSpec, ensureFreshToken, firstPath, type AppCreds, type TokenSet } from "./oauthCore.js";
+import { safeFetch, safeRequest, assertPublicUrl, allowedPrivate, rebase } from "./safeHttp.js";
 
 export const CALLBACK_PATH = "/api/integrations/oauth/callback";
 
@@ -42,6 +43,7 @@ export async function listApps(guildId: string) {
 export interface ConnRow {
   id: string; guild_id: string; provider: string; user_id: string | null; kind: "oauth2" | "apikey"; secrets: string; scope: string | null;
   expires_at: string | null; account: any; settings: any; status: string; last_error: string | null; created_at: string; updated_at: string;
+  last_checked_at?: string | null; last_ok_at?: string | null; last_check_ms?: number | null;
 }
 export async function findConnection(guildId: string, provider: string, userId: string | null): Promise<ConnRow | undefined> {
   const [r] = await sql<ConnRow[]>`SELECT * FROM integration_connections WHERE guild_id = ${guildId} AND provider = ${provider} AND coalesce(user_id, '') = ${userId ?? ""}`;
@@ -63,6 +65,7 @@ export async function upsertConnection(o: { guildId: string; provider: string; u
 export const publicConnection = (r: ConnRow) => ({
   id: r.id, provider: r.provider, personal: !!r.user_id, userId: r.user_id, kind: r.kind, scope: r.scope, expires_at: r.expires_at,
   account: r.account ?? {}, settings: r.settings ?? {}, status: r.status, last_error: r.last_error, created_at: r.created_at, updated_at: r.updated_at,
+  last_checked_at: r.last_checked_at ?? null, last_ok_at: r.last_ok_at ?? null, last_check_ms: r.last_check_ms ?? null,
   hasRefresh: r.kind === "oauth2" ? !!(JSON.parse(decrypt(r.secrets)).refresh_token) : undefined,
 });
 
@@ -83,10 +86,11 @@ export async function accessTokenFor(conn: ConnRow, opts: { force?: boolean } = 
     return await ensureFreshToken({
       key: conn.id, spec: resolveSpec(def, app), app, tokens: secrets,
       expiresAt: opts.force ? new Date(0) : conn.expires_at,
-      save: (t) => saveTokens(conn, t),
+      save: (t) => saveTokens(conn, t), fetchImpl: safeFetch as any,
     });
   } catch (e) {
     await sql`UPDATE integration_connections SET status = 'error', last_error = ${(e as Error).message.slice(0, 500)}, updated_at = now() WHERE id = ${conn.id}`;
+    await sql`INSERT INTO integration_log (guild_id, provider, kind, ok, message) VALUES (${conn.guild_id}, ${conn.provider}, 'refresh', false, ${`Token-Erneuerung fehlgeschlagen: ${(e as Error).message}`.slice(0, 500)})`.catch(() => {});
     throw e;
   }
 }
@@ -113,7 +117,7 @@ export async function fetchAccount(def: ProviderDef, app: AppCreds, t: TokenSet)
   if (spec.userInfo) {
     try {
       const url = spec.userInfo.url.replace(/\{(\w+)\}/g, (_, k) => app.params?.[k] ?? "");
-      const r = await fetch(url, { headers: { Authorization: `${spec.userInfo.authHeader ?? "Bearer"} ${t.access_token}`, Accept: "application/json" }, signal: AbortSignal.timeout(10_000) });
+      const r = await safeRequest(url, { headers: { Authorization: `${spec.userInfo.authHeader ?? "Bearer"} ${t.access_token}`, Accept: "application/json" }, timeoutMs: 10_000 });
       if (r.ok) {
         const j = await r.json();
         acc.name = acc.name ?? firstPath(j, spec.userInfo.name);
@@ -141,10 +145,11 @@ export async function testApiKey(def: ProviderDef, fields: Record<string, string
   else if (t.auth === "basic") headers.Authorization = "Basic " + Buffer.from(`${sub(t.user)}:${sub(t.pass)}`).toString("base64");
   else if (t.auth === "header") headers[t.header ?? "Authorization"] = sub(t.token);
   let url: URL;
-  try { url = new URL(subUrl(t.url)); } catch { return { tested: true, ok: false, error: "Adresse ungültig – bitte Eingaben prüfen" }; }
-  if (url.protocol !== "https:" || /^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(url.hostname)) return { tested: true, ok: false, error: "Nur öffentliche HTTPS-Adressen werden geprüft" };
+  try { url = new URL(rebase(def.id, subUrl(t.url))); } catch { return { tested: true, ok: false, error: "Adresse ungültig – bitte Eingaben prüfen" }; }
+  try { assertPublicUrl(url.toString()); } catch (e) { return { tested: true, ok: false, error: (e as Error).message }; }
+  if (url.protocol !== "https:" && !allowedPrivate().size) return { tested: true, ok: false, error: "Nur öffentliche HTTPS-Adressen werden geprüft" };
   try {
-    const r = await fetch(url, { headers, signal: AbortSignal.timeout(10_000) });
+    const r = await safeRequest(url.toString(), { headers, timeoutMs: 10_000 });
     if (!r.ok) return { tested: true, ok: false, error: `Anbieter antwortete ${r.status}` };
     const j = await r.json().catch(() => ({}));
     return { tested: true, ok: true, account: { name: firstPath(j, t.name) } };

@@ -3,10 +3,12 @@ import { z } from "zod";
 import { sql } from "../lib/db.js";
 import { id, token } from "../lib/ids.js";
 import { requireUser, PUBLIC_USER_FIELDS } from "../lib/auth.js";
-import { P, DEFAULT_EVERYONE, has } from "../lib/perms.js";
+import { P, ALL, DEFAULT_EVERYONE, has } from "../lib/perms.js";
+import { csvRow, redactSecrets, inviteState, overrideProblem } from "../lib/adminLogic.js";
 import { guildPerms, requireGuildPerm, channelPerms, bad, forbid, notFound, audit } from "../lib/access.js";
 import { emitToGuild, refreshGuildRooms, refreshRooms, presenceOf } from "../lib/realtime.js";
 import { ensureClaudeMember } from "../lib/claudeUser.js";
+import adminPlusRoutes from "./adminPlus.js";
 import { topPosition, canManageRole, grantsOnlyOwn, planReorder } from "../lib/hierarchy.js";
 
 const CHANNEL_TYPES = ["category", "text", "voice", "announcement", "forum", "stage", "database", "docs", "files", "claude"] as const;
@@ -27,6 +29,7 @@ export async function loadGuild(guildId: string, userId: string) {
 }
 
 export default async function guildRoutes(app: FastifyInstance) {
+  await app.register(adminPlusRoutes);
   app.get("/api/guilds", async (req) => {
     const uid = await requireUser(req);
     const gs = await sql`SELECT g.id FROM guilds g JOIN members m ON m.guild_id = g.id WHERE m.user_id = ${uid} ORDER BY m.joined_at`;
@@ -194,10 +197,17 @@ export default async function guildRoutes(app: FastifyInstance) {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
     await requireGuildPerm(uid, gid, P.CREATE_INVITE);
-    const b = z.object({ maxUses: z.number().int().positive().optional(), expiresHours: z.number().positive().optional() }).parse(req.body ?? {});
+    const b = z.object({
+      maxUses: z.number().int().min(1).max(10000).nullable().optional(),
+      expiresHours: z.number().min(0.1).max(24 * 365).nullable().optional(),
+      note: z.string().trim().max(80).optional(),
+    }).parse(req.body ?? {});
+    const [{ n }] = await sql`SELECT count(*)::int AS n FROM invites WHERE guild_id = ${gid} AND (expires_at IS NULL OR expires_at > now()) AND (max_uses IS NULL OR uses < max_uses)`;
+    if (n >= 100) throw bad("Es gibt schon 100 aktive Einladungen – lösche nicht benötigte zuerst");
     const code = token(6);
-    await sql`INSERT INTO invites (code, guild_id, creator_id, max_uses, expires_at) VALUES (${code}, ${gid}, ${uid}, ${b.maxUses ?? null},
-      ${b.expiresHours ? new Date(Date.now() + b.expiresHours * 3600e3) : null})`;
+    await sql`INSERT INTO invites (code, guild_id, creator_id, max_uses, expires_at, note) VALUES (${code}, ${gid}, ${uid}, ${b.maxUses ?? null},
+      ${b.expiresHours ? new Date(Date.now() + b.expiresHours * 3600e3) : null}, ${b.note || null})`;
+    await audit(gid, uid, "invite.create", code, { maxUses: b.maxUses ?? null, expiresHours: b.expiresHours ?? null });
     return { code };
   });
   app.get("/api/invites/:code", async (req) => {
@@ -213,25 +223,46 @@ export default async function guildRoutes(app: FastifyInstance) {
   app.post("/api/invites/:code", async (req) => {
     const uid = await requireUser(req);
     const { code } = req.params as any;
-    let [inv] = await sql`SELECT * FROM invites WHERE code = ${code} AND (expires_at IS NULL OR expires_at > now()) AND (max_uses IS NULL OR uses < max_uses)`;
-    if (!inv) {
+    const [inv] = await sql`SELECT guild_id FROM invites WHERE code = ${code}`;
+    let guildId: string | null = inv?.guild_id ?? null;
+    let viaCode = !!inv;
+    if (!guildId) {
       const [g] = await sql`SELECT id FROM guilds WHERE vanity = ${code}`;
-      if (g) inv = { guild_id: g.id, code: null };
+      guildId = g?.id ?? null; viaCode = false;
     }
-    if (!inv) throw notFound("Einladung ungültig oder abgelaufen");
-    const [ban] = await sql`SELECT 1 FROM bans WHERE guild_id = ${inv.guild_id} AND user_id = ${uid}`;
+    if (!guildId) throw notFound("Einladung ungültig oder abgelaufen");
+    const [ban] = await sql`SELECT 1 FROM bans WHERE guild_id = ${guildId} AND user_id = ${uid}`;
     if (ban) throw forbid("Du wurdest von diesem Server gebannt");
-    const res = await sql`INSERT INTO members (guild_id, user_id) VALUES (${inv.guild_id}, ${uid}) ON CONFLICT DO NOTHING RETURNING 1`;
-    if (res.length && inv.code) await sql`UPDATE invites SET uses = uses + 1 WHERE code = ${inv.code}`;
+    const [already] = await sql`SELECT 1 FROM members WHERE guild_id = ${guildId} AND user_id = ${uid}`;
+    if (!already) {
+      // Nutzung atomar zählen: Limit und Ablauf werden in derselben Anweisung geprüft (keine Überschreitung bei gleichzeitigen Beitritten)
+      await sql.begin(async (tx) => {
+        if (viaCode) {
+          const u = await tx`UPDATE invites SET uses = uses + 1 WHERE code = ${code} AND (expires_at IS NULL OR expires_at > now()) AND (max_uses IS NULL OR uses < max_uses) RETURNING 1`;
+          if (!u.length) throw notFound("Einladung ungültig oder abgelaufen");
+        }
+        await tx`INSERT INTO members (guild_id, user_id) VALUES (${guildId}, ${uid}) ON CONFLICT DO NOTHING`;
+      });
+    }
     await refreshRooms(uid);
-    emitToGuild(inv.guild_id, "members:update", { guildId: inv.guild_id });
-    return loadGuild(inv.guild_id, uid);
+    emitToGuild(guildId, "members:update", { guildId });
+    return loadGuild(guildId, uid);
   });
   app.get("/api/guilds/:gid/invites", async (req) => {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
     await requireGuildPerm(uid, gid, P.MANAGE_GUILD);
-    return sql`SELECT * FROM invites WHERE guild_id = ${gid} ORDER BY created_at DESC`;
+    const rows = await sql`SELECT i.*, u.display_name AS creator_name FROM invites i LEFT JOIN users u ON u.id = i.creator_id WHERE i.guild_id = ${gid} ORDER BY i.created_at DESC LIMIT 200`;
+    return rows.map((i) => ({ ...i, state: inviteState(i as any) }));
+  });
+  app.delete("/api/guilds/:gid/invites/:code", async (req) => {
+    const uid = await requireUser(req);
+    const { gid, code } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_GUILD);
+    const r = await sql`DELETE FROM invites WHERE code = ${code} AND guild_id = ${gid} RETURNING code`;
+    if (!r.length) throw notFound("Einladung nicht gefunden");
+    await audit(gid, uid, "invite.delete", code);
+    return { ok: true };
   });
 
   // --- roles
@@ -385,6 +416,24 @@ export default async function guildRoutes(app: FastifyInstance) {
     const dataPatch = Object.fromEntries(Object.entries({ slowmode: b.slowmode, nsfw: b.nsfw, archived: b.archived }).filter(([, v]) => v !== undefined));
     if (Object.keys(dataPatch).length) await sql`UPDATE channels SET data = data || ${sql.json(dataPatch as any)} WHERE id = ${cid}`;
     if (b.overrides) {
+      if (b.overrides.length > 100) throw bad("Zu viele Überschreibungen");
+      if (channel.guild_id) {
+        // Wer Kanalrechte setzt, kann nur Rechte vergeben/verweigern, die er selbst hat; Ziele müssen Rollen oder Mitglieder dieses Servers sein
+        const gperms = await guildPerms(uid, channel.guild_id);
+        const [gr] = await sql`SELECT owner_id FROM guilds WHERE id = ${channel.guild_id}`;
+        const targets = new Set<string>([
+          ...(await sql`SELECT id FROM roles WHERE guild_id = ${channel.guild_id}`).map((r) => r.id as string),
+          ...(await sql`SELECT user_id FROM members WHERE guild_id = ${channel.guild_id}`).map((r) => r.user_id as string),
+        ]);
+        for (const o of b.overrides) {
+          if (!targets.has(o.targetId)) throw bad("Unbekannte Rolle oder Person in den Kanalrechten");
+          const prev = (await sql`SELECT allow, deny FROM channel_overrides WHERE channel_id = ${cid} AND target_id = ${o.targetId}`)[0];
+          // Unveränderte Einträge sind erlaubt (z. B. Rechte, die man selbst nicht hat, aber nicht angefasst hat)
+          const same = prev && Number(prev.allow) === o.allow && Number(prev.deny) === o.deny;
+          const problem = same ? null : overrideProblem(gperms, gr?.owner_id === uid || has(gperms, P.ADMINISTRATOR), ALL, o);
+          if (problem) throw forbid(problem);
+        }
+      }
       await sql`DELETE FROM channel_overrides WHERE channel_id = ${cid}`;
       for (const o of b.overrides) await sql`INSERT INTO channel_overrides (channel_id, target_id, allow, deny) VALUES (${cid}, ${o.targetId}, ${o.allow}, ${o.deny})`;
     }
@@ -455,10 +504,48 @@ export default async function guildRoutes(app: FastifyInstance) {
     return sql`SELECT s.* FROM sounds s LEFT JOIN members m ON m.guild_id = s.guild_id AND m.user_id = ${uid} WHERE s.guild_id IS NULL OR m.user_id IS NOT NULL`;
   });
 
+  // Audit-Log: Filter (Aktion, Person, Zeitraum, Suche) und seitenweises Laden; Export als CSV
+  const auditQuery = z.object({
+    action: z.string().max(60).optional(), actor: z.string().max(40).optional(), q: z.string().max(100).optional(),
+    from: z.string().max(40).optional(), to: z.string().max(40).optional(),
+    before: z.coerce.number().int().optional(), limit: z.coerce.number().int().min(1).max(500).default(200),
+  });
+  const auditWhere = (gid: string, q: z.infer<typeof auditQuery>) => {
+    const from = q.from ? new Date(q.from) : null, to = q.to ? new Date(q.to) : null;
+    if ((from && isNaN(+from)) || (to && isNaN(+to))) throw bad("Ungültiges Datum");
+    const like = q.q ? `%${q.q.replace(/[\\%_]/g, "\\$&")}%` : null;
+    return sql`a.guild_id = ${gid}
+      ${q.action ? (q.action.endsWith(".*") ? sql`AND a.action LIKE ${q.action.slice(0, -1) + "%"}` : sql`AND a.action = ${q.action}`) : sql``}
+      ${q.actor ? (q.actor === "system" ? sql`AND a.actor_id IS NULL` : sql`AND a.actor_id = ${q.actor}`) : sql``}
+      ${from ? sql`AND a.at >= ${from}` : sql``} ${to ? sql`AND a.at < ${to}` : sql``}
+      ${like ? sql`AND (a.action ILIKE ${like} OR a.target ILIKE ${like} OR a.data::text ILIKE ${like} OR u.display_name ILIKE ${like})` : sql``}`;
+  };
   app.get("/api/guilds/:gid/audit-log", async (req) => {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
     await requireGuildPerm(uid, gid, P.MANAGE_GUILD);
-    return sql`SELECT a.*, u.display_name AS actor_name FROM audit_log a LEFT JOIN users u ON u.id = a.actor_id WHERE guild_id = ${gid} ORDER BY a.id DESC LIMIT 200`;
+    const q = auditQuery.parse(req.query);
+    const rows = await sql`SELECT a.id, a.actor_id, a.action, a.target, a.data, a.at, u.display_name AS actor_name FROM audit_log a LEFT JOIN users u ON u.id = a.actor_id
+      WHERE ${auditWhere(gid, q)} ${q.before ? sql`AND a.id < ${q.before}` : sql``} ORDER BY a.id DESC LIMIT ${q.limit}`;
+    return rows.map((r) => ({ ...r, data: redactSecrets(r.data) }));
+  });
+  app.get("/api/guilds/:gid/audit-log/actions", async (req) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_GUILD);
+    return (await sql`SELECT DISTINCT action FROM audit_log WHERE guild_id = ${gid} ORDER BY action`).map((r) => r.action);
+  });
+  app.get("/api/guilds/:gid/audit-log/export", async (req, reply) => {
+    const uid = await requireUser(req);
+    const { gid } = req.params as any;
+    await requireGuildPerm(uid, gid, P.MANAGE_GUILD);
+    const q = auditQuery.parse(req.query);
+    const rows = await sql`SELECT a.id, a.action, a.target, a.data, a.at, a.actor_id, u.display_name AS actor_name FROM audit_log a LEFT JOIN users u ON u.id = a.actor_id
+      WHERE ${auditWhere(gid, q)} ORDER BY a.id DESC LIMIT 10000`;
+    await audit(gid, uid, "auditlog.export", undefined, { rows: rows.length });
+    const lines = [csvRow(["Zeit", "Person", "Person-ID", "Aktion", "Ziel", "Details"]),
+      ...rows.map((r) => csvRow([new Date(r.at).toISOString(), r.actor_name ?? "System", r.actor_id ?? "", r.action, r.target ?? "", redactSecrets(r.data) ?? ""]))];
+    reply.header("Content-Type", "text/csv; charset=utf-8").header("Content-Disposition", `attachment; filename="audit-log-${new Date().toISOString().slice(0, 10)}.csv"`);
+    return "\ufeff" + lines.join("\r\n") + "\r\n";
   });
 }

@@ -10,8 +10,9 @@ import { getMessage } from "../lib/messages.js";
 import { emitToChannel } from "../lib/realtime.js";
 import { CLAUDE_ID } from "../lib/claudeUser.js";
 import {
-  detectCli, aboAccount, saveAboToken, deleteAbo, testAbo, cancelRun, runOwner, resetSession, hasSession, runningFor, openTerminal, INSTALL_CMDS, normalizeToken, workDir, aboConfigDir, adoptSession,
+  detectCli, aboAccount, saveAboToken, deleteAbo, testAbo, cancelRun, runOwner, resetSession, hasSession, runningFor, openTerminal, INSTALL_CMDS, normalizeToken, workDir, aboConfigDir, adoptSession, enqueueAbo, hasAbo,
 } from "../lib/claudeAbo.js";
+import { guildPerms } from "../lib/access.js";
 import { listLocalSessions, copySessionInto, isSessionId } from "../lib/claudeSessions.js";
 
 const isLoopback = (ip: string) => ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
@@ -132,5 +133,55 @@ export default async function claudeAboRoutes(app: FastifyInstance) {
     emitToChannel(cid, "message:create", await getMessage(mid));
     await adoptSession(cid, uid, sessionId, mid);
     return { ok: true, title: info.title, project: info.project, messages: info.messages };
+  });
+
+  /** Antwort neu generieren: dieselbe Nachricht wird erneut an Claude gegeben (nur eigene Aufträge, über das eigene Abo). */
+  app.post("/api/channels/:cid/claude-abo/regenerate", async (req) => {
+    const uid = await requireUser(req);
+    const { cid } = req.params as any;
+    const { perms, channel } = await requireChannelPerm(uid, cid, P.SEND_MESSAGES);
+    if (!has(perms, P.USE_CLAUDE)) throw forbid("Du darfst Claude hier nicht nutzen");
+    const { messageId } = z.object({ messageId: z.string().max(40) }).parse(req.body);
+    const [m] = await sql`SELECT author_id, data FROM messages WHERE id = ${messageId} AND channel_id = ${cid}`;
+    const abo = m?.data?.abo;
+    if (!m || m.author_id !== CLAUDE_ID || !abo) throw notFound("Diese Antwort kann nicht neu generiert werden");
+    if (abo.requester !== uid) throw forbid("Nur die Person, die gefragt hat, kann die Antwort neu generieren");
+    if (!abo.trigger) throw bad("Zu dieser Antwort gibt es keine Frage, die erneut gestellt werden könnte");
+    if (!["done", "error", "cancelled"].includes(abo.state)) throw bad("Claude arbeitet noch an dieser Antwort");
+    if (!(await hasAbo(uid))) throw bad("Dein Claude-Abo ist nicht verbunden");
+    if (runningFor(cid).some((r) => r.userId === uid)) throw bad("Claude arbeitet gerade – warte, bis die Antwort fertig ist");
+    const runId = await enqueueAbo({ channelId: cid, userId: uid, guildId: channel.guild_id, triggerId: abo.trigger,
+      instruction: "Die Person möchte eine neue, bessere Antwort auf ihre letzte Nachricht (die bisherige Antwort hat sie nicht überzeugt). Beantworte sie noch einmal, eigenständig und ohne dich auf die vorige Antwort zu beziehen." });
+    return { ok: true, runId };
+  });
+
+  /** Nutzung: Aufträge, Tokens und Limit-Hinweise der letzten Tage. Mit ?guildId= (und Server-Recht) für den ganzen Server. */
+  app.get("/api/me/claude-usage", async (req) => {
+    const uid = await requireUser(req);
+    const q = z.object({ days: z.coerce.number().int().min(1).max(90).default(30), guildId: z.string().max(40).optional() }).parse(req.query);
+    let scope = sql`agent_runs.user_id = ${uid}`;
+    if (q.guildId) {
+      const perms = await guildPerms(uid, q.guildId);
+      if (!has(perms, P.MANAGE_GUILD)) throw forbid("Nur Server-Admins sehen die Nutzung des ganzen Servers");
+      scope = sql`agent_runs.guild_id = ${q.guildId}`;
+    }
+    const since = new Date(Date.now() - q.days * 86_400_000);
+    const [tot] = await sql`SELECT count(*)::int AS runs, count(*) FILTER (WHERE status = 'error')::int AS errors, count(*) FILTER (WHERE status = 'cancelled')::int AS cancelled,
+        coalesce(sum(input_tokens), 0)::bigint AS input_tokens, coalesce(sum(output_tokens), 0)::bigint AS output_tokens,
+        coalesce(sum(cache_read_tokens), 0)::bigint AS cache_read_tokens, coalesce(sum(tool_calls), 0)::int AS tool_calls,
+        coalesce(avg(extract(epoch FROM finished_at - started_at)) FILTER (WHERE finished_at IS NOT NULL), 0)::float AS avg_seconds
+      FROM agent_runs WHERE ${scope} AND started_at >= ${since}`;
+    const byDay = await sql`SELECT to_char(started_at AT TIME ZONE 'Europe/Berlin', 'YYYY-MM-DD') AS day, count(*)::int AS runs,
+        (coalesce(sum(input_tokens), 0) + coalesce(sum(output_tokens), 0))::bigint AS tokens
+      FROM agent_runs WHERE ${scope} AND started_at >= ${since} GROUP BY 1 ORDER BY 1`;
+    const byChannel = await sql`SELECT agent_runs.channel_id, c.name, count(*)::int AS runs FROM agent_runs LEFT JOIN channels c ON c.id = agent_runs.channel_id
+      WHERE ${scope} AND agent_runs.started_at >= ${since} GROUP BY 1, 2 ORDER BY runs DESC LIMIT 5`;
+    const [lim] = await sql`SELECT count(*)::int AS hits, max(started_at) AS last_at FROM agent_runs
+      WHERE ${scope} AND started_at >= now() - interval '24 hours' AND status = 'error' AND error ~* '(limit|rate|quota|überlastet|usage)'`;
+    return {
+      days: q.days, totals: { ...tot, input_tokens: Number(tot.input_tokens), output_tokens: Number(tot.output_tokens), cache_read_tokens: Number(tot.cache_read_tokens) },
+      byDay: byDay.map((d) => ({ ...d, tokens: Number(d.tokens) })), byChannel, limit: { hits24h: lim.hits, lastAt: lim.last_at },
+      account: q.guildId ? undefined : await aboAccount(uid),
+    };
   });
 }

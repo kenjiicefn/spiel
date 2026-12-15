@@ -5,6 +5,7 @@ import { P, has } from "../../lib/perms.js";
 import { requireGuildPerm, bad } from "../../lib/access.js";
 import { PROVIDERS } from "./providers.js";
 import { createPost, listPosts, postInput, PLATFORMS, STATUSES, LIMITS, countChars } from "./social.js";
+import { toolsPlus } from "./toolsPlus.js";
 
 const gidOf = (ctx: { guildId?: string }, i: any) => { const g = i.guild_id ?? ctx.guildId; if (!g) throw bad("guild_id fehlt"); return g as string; };
 
@@ -26,7 +27,7 @@ export const tools: ToolDef[] = [
   },
   {
     name: "create_social_post",
-    description: `Legt im Social-Planer einen Beitrag als Entwurf an (wird NICHT veröffentlicht). Für jede Plattform kann ein eigener Text in "variants" stehen (Schlüssel: ${PLATFORMS.join(", ")}). Zeichenlimits: X 280, Instagram 2200, TikTok 2200, LinkedIn 3000, YouTube-Titel 100. Hashtags direkt in den Text schreiben.`,
+    description: `Legt im Social-Planer einen Beitrag als Entwurf an (wird NICHT veröffentlicht). Für jede Plattform kann ein eigener Text in "variants" stehen (Schlüssel: ${PLATFORMS.join(", ")}). Zeichenlimits: X 280, Bluesky 300, Mastodon 500, Instagram 2200, TikTok 2200, Discord 2000, LinkedIn 3000, Telegram 4096, YouTube-Titel 100. Hashtags direkt in den Text schreiben.`,
     input_schema: { type: "object", properties: {
       guild_id: { type: "string", description: "Server-ID (optional)" },
       title: { type: "string", description: "Interner Titel / Arbeitstitel" },
@@ -69,4 +70,5 @@ export const tools: ToolDef[] = [
       };
     },
   },
+  ...toolsPlus,
 ];

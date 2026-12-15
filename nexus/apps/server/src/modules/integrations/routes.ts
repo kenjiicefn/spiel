@@ -18,6 +18,7 @@ import {
 import { processHook, defaultActions, type HookActions } from "./hooks.js";
 import { signHeaders, safeEqual } from "./signatures.js";
 import { sampleEvent, formatEvent } from "./format.js";
+import { safeFetch } from "./safeHttp.js";
 import { nowPlaying, clearNowPlaying, spotifyConnectionOf } from "./spotify.js";
 
 const notify = (gid: string) => emitToGuild(gid, "hub:update", { guildId: gid, module: "connectors" });
@@ -172,7 +173,7 @@ export async function connectorRoutes(app: FastifyInstance) {
     if (!creds) return htmlPage(reply.code(400), false, "Nicht eingerichtet", "Die App-Zugangsdaten wurden inzwischen entfernt.");
     try {
       const spec = resolveSpec(def, creds);
-      const t = await exchangeCode(spec, creds, { code: q.code, redirectUri: st.redirect_uri, codeVerifier: st.code_verifier });
+      const t = await exchangeCode(spec, creds, { code: q.code, redirectUri: st.redirect_uri, codeVerifier: st.code_verifier }, safeFetch as any);
       const account = await fetchAccount(def, creds, t);
       await upsertConnection({ guildId: st.guild_id, provider: st.provider, userId: st.personal ? st.user_id : null, kind: "oauth2",
         secrets: { access_token: t.access_token, refresh_token: t.refresh_token }, scope: t.scope ?? spec.scopes.join(" "), expiresAt: t.expires_at, account, by: st.user_id });
@@ -247,7 +248,7 @@ export async function connectorRoutes(app: FastifyInstance) {
     const def = prov(provider);
     const personal = def.scope === "user";
     await requireGuildPerm(uid, gid, personal ? P.VIEW_CHANNEL : P.MANAGE_CONNECTORS);
-    const b = z.object({ showOnProfile: z.boolean().optional() }).parse(req.body);
+    const b = z.object({ showOnProfile: z.boolean().optional(), boardId: z.string().trim().max(100).optional() }).parse(req.body);
     const conn = await findConnection(gid, provider, personal ? uid : null);
     if (!conn) throw notFound("Nicht verbunden");
     await sql`UPDATE integration_connections SET settings = settings || ${sql.json(b as any)}, updated_at = now() WHERE id = ${conn.id}`;

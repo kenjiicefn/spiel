@@ -42,6 +42,7 @@ export type AppInfo = { provider: string; clientId?: string; hasSecret?: boolean
 export type Connection = {
   id: string; provider: string; personal: boolean; userId: string | null; kind: "oauth2" | "apikey"; scope: string | null; expires_at: string | null;
   account: any; settings: any; status: "active" | "error"; last_error: string | null; created_at: string; updated_at: string; hasRefresh?: boolean;
+  last_checked_at?: string | null; last_ok_at?: string | null; last_check_ms?: number | null;
 };
 export type Hook = {
   id: string; provider: string; name: string; channel_id: string | null; actions?: { allowUnsigned?: boolean; defaultPost?: boolean; events?: Record<string, { post?: boolean; markPaid?: boolean }> };

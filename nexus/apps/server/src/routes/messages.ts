@@ -9,6 +9,7 @@ import { createMessage, getMessage, serializeMessages, guardRoleMentions, voiceD
 import { emitToChannel, emitToGuild, refreshGuildRooms } from "../lib/realtime.js";
 import { pollIsClosed } from "../lib/chatLogic.js";
 import chatPlus from "./chatPlus.js";
+import { enforceAutomod } from "../lib/automod.js";
 
 const attachment = z.object({ id: z.string(), name: z.string(), size: z.number(), mime: z.string() });
 const lastSent = new Map<string, number>();
@@ -47,6 +48,7 @@ export default async function messageRoutes(app: FastifyInstance) {
       if (Date.now() - (lastSent.get(k) ?? 0) < slow * 1000) throw bad(`Slowmode: warte ${slow}s`);
       lastSent.set(k, Date.now());
     }
+    await enforceAutomod({ guildId: channel.guild_id, channelId: cid, userId: uid, perms, content: b.content });
     if (/@(everyone|here)/.test(b.content) && !has(perms, P.MENTION_EVERYONE)) b.content = b.content.replace(/@(everyone|here)/g, "@​$1");
     b.content = await guardRoleMentions(b.content, cid, has(perms, P.MENTION_EVERYONE));
     if (b.attachments?.length) {
@@ -85,10 +87,11 @@ export default async function messageRoutes(app: FastifyInstance) {
     const b = z.object({ content: z.string().max(4000).optional(), pinned: z.boolean().optional() }).parse(req.body);
     const [m] = await sql`SELECT * FROM messages WHERE id = ${mid}`;
     if (!m) throw notFound();
-    const { perms } = await channelPerms(uid, m.channel_id);
+    const { perms, channel } = await channelPerms(uid, m.channel_id);
     if (b.content !== undefined) {
       if (m.author_id !== uid) throw forbid();
       if (b.content !== m.content) {
+        await enforceAutomod({ guildId: channel.guild_id, channelId: m.channel_id, userId: uid, perms, content: b.content });
         const nc = await guardRoleMentions(b.content, m.channel_id, has(perms, P.MENTION_EVERYONE));
         await sql`INSERT INTO message_edits (id, message_id, content, edited_at) VALUES (${id()}, ${mid}, ${m.content}, ${m.edited_at ?? m.created_at})`;
         await sql`UPDATE messages SET content = ${nc}, edited_at = now() WHERE id = ${mid}`;

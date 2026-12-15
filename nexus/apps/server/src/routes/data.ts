@@ -2,8 +2,11 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { requireUser } from "../lib/auth.js";
 import * as data from "../lib/dataService.js";
+import workspace from "./workspace.js";
+import { listRowsEnriched } from "./workspaceDb.js";
 
 export default async function dataRoutes(app: FastifyInstance) {
+  await app.register(workspace); // Workspace Plus (Ansichten, Formulare, Versionen, Freigaben …)
   app.get("/api/guilds/:gid/tables", async (req) => data.listTables(await requireUser(req), (req.params as any).gid));
   app.get("/api/channels/:cid/table", async (req) => data.tableForChannel(await requireUser(req), (req.params as any).cid));
   app.post("/api/guilds/:gid/tables", async (req) => {
@@ -17,7 +20,7 @@ export default async function dataRoutes(app: FastifyInstance) {
   app.delete("/api/tables/:tid", async (req) => data.deleteTable(await requireUser(req), (req.params as any).tid));
   app.get("/api/tables/:tid/rows", async (req) => {
     const q = z.object({ filter: z.string().optional(), q: z.string().optional() }).parse(req.query);
-    return data.queryRows(await requireUser(req), (req.params as any).tid, { where: q.filter ? JSON.parse(q.filter) : undefined, search: q.q });
+    return listRowsEnriched(await requireUser(req), (req.params as any).tid, { where: q.filter ? JSON.parse(q.filter) : undefined, search: q.q });
   });
   app.post("/api/tables/:tid/rows", async (req) => data.createRow(await requireUser(req), (req.params as any).tid, z.record(z.string(), z.any()).parse(req.body)));
   app.patch("/api/rows/:rid", async (req) => data.updateRow(await requireUser(req), (req.params as any).rid, z.record(z.string(), z.any()).parse(req.body)));

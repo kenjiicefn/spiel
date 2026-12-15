@@ -4,7 +4,7 @@ export default category("Social Media", [
   {
     id: "meta", name: "Instagram & Facebook", color: "#0866ff", mono: "IF", popular: true,
     description: "Meta-Business-Konto verbinden: Facebook-Seiten und Instagram-Business-Profile.",
-    capabilities: ["Seiten & Instagram-Konten lesen", "Grundlage für Veröffentlichen aus dem Social-Planer (noch nicht freigeschaltet)"],
+    capabilities: ["Seiten & Instagram-Konten lesen", "Veröffentlichen aus dem Social-Planer folgt (Meta-App-Prüfung nötig)"],
     auth: meta(["pages_show_list", "pages_read_engagement", "instagram_basic", "instagram_content_publish", "business_management"]),
     docsUrl: "https://developers.facebook.com/apps/",
     setup: [
@@ -19,7 +19,7 @@ export default category("Social Media", [
   {
     id: "instagram", name: "Instagram (direkt)", color: "#e1306c", mono: "Ig",
     description: "Instagram-Profi-Konto ohne Facebook-Seite verbinden (Instagram API mit Instagram-Login).",
-    capabilities: ["Profil, Beiträge und Kommentare lesen", "Grundlage für Veröffentlichen aus dem Social-Planer (noch nicht freigeschaltet)"],
+    capabilities: ["Profil, Beiträge und Kommentare lesen", "Veröffentlichen aus dem Social-Planer folgt (Meta-App-Prüfung nötig)"],
     auth: oauth({ authorizeUrl: "https://www.instagram.com/oauth/authorize", tokenUrl: "https://api.instagram.com/oauth/access_token",
       scopes: ["instagram_business_basic", "instagram_business_content_publish", "instagram_business_manage_comments"], scopeSeparator: ",",
       userInfo: { url: "https://graph.instagram.com/me?fields=user_id,username", name: ["username"], id: ["user_id"] } }),
@@ -58,7 +58,7 @@ export default category("Social Media", [
   {
     id: "x", name: "X (Twitter)", color: "#2b2b2b", mono: "X",
     description: "X-Konto per OAuth 2.0 verbinden.",
-    capabilities: ["Profil lesen", "Grundlage für Posts aus dem Social-Planer (noch nicht freigeschaltet)"],
+    capabilities: ["Profil lesen", "Posts (Text) aus dem Social-Planer veröffentlichen"],
     auth: oauth({ authorizeUrl: "https://x.com/i/oauth2/authorize", tokenUrl: "https://api.x.com/2/oauth2/token", pkce: true, tokenAuth: "basic",
       scopes: ["tweet.read", "tweet.write", "users.read", "offline.access"], userInfo: { url: "https://api.x.com/2/users/me", name: ["data.username"], id: ["data.id"] } }),
     docsUrl: "https://developer.x.com/en/portal/dashboard",
@@ -73,7 +73,7 @@ export default category("Social Media", [
   {
     id: "linkedin", name: "LinkedIn", color: "#0a66c2", mono: "Li", popular: true,
     description: "LinkedIn-Profil verbinden (Sign In with LinkedIn + Share on LinkedIn).",
-    capabilities: ["Profil lesen", "Grundlage für Beiträge aus dem Social-Planer (noch nicht freigeschaltet)"],
+    capabilities: ["Profil lesen", "Text-Beiträge aus dem Social-Planer veröffentlichen"],
     auth: oauth({ authorizeUrl: "https://www.linkedin.com/oauth/v2/authorization", tokenUrl: "https://www.linkedin.com/oauth/v2/accessToken",
       scopes: ["openid", "profile", "email", "w_member_social"], userInfo: { url: "https://api.linkedin.com/v2/userinfo", name: ["name", "email"], id: ["sub"], avatar: ["picture"] } }),
     docsUrl: "https://www.linkedin.com/developers/apps",
@@ -88,7 +88,7 @@ export default category("Social Media", [
   {
     id: "pinterest", name: "Pinterest", color: "#e60023",
     description: "Pinterest-Business-Konto verbinden: Boards und Pins.",
-    capabilities: ["Boards & Pins lesen", "Grundlage für Pins aus dem Social-Planer (noch nicht freigeschaltet)"],
+    capabilities: ["Boards & Pins lesen", "Pins aus dem Social-Planer veröffentlichen"],
     auth: oauth({ authorizeUrl: "https://www.pinterest.com/oauth/", tokenUrl: "https://api.pinterest.com/v5/oauth/token", tokenAuth: "basic",
       scopes: ["boards:read", "pins:read", "pins:write", "user_accounts:read"], scopeSeparator: ",", userInfo: { url: "https://api.pinterest.com/v5/user_account", name: ["username"], avatar: ["profile_image"] } }),
     docsUrl: "https://developers.pinterest.com/apps/",
@@ -111,7 +111,7 @@ export default category("Social Media", [
     auth: apiKey([plain("handle", "Handle", { placeholder: "firma.bsky.social" }), secret("appPassword", "App-Passwort", { placeholder: "xxxx-xxxx-xxxx-xxxx" }), plain("service", "PDS-Server", { default: "https://bsky.social", optional: true })]),
     docsUrl: "https://docs.bsky.app/",
     setup: keySteps("Bluesky → Einstellungen → Datenschutz und Sicherheit → App-Passwörter → neues App-Passwort erstellen.", "Nie das Haupt-Passwort verwenden – App-Passwörter lassen sich jederzeit widerrufen."),
-    keywords: ["atproto", "twitter-alternative"],
+    socialPlatforms: ["bluesky"], keywords: ["atproto", "twitter-alternative"],
   },
   {
     id: "mastodon", name: "Mastodon", color: "#6364ff",
@@ -121,7 +121,17 @@ export default category("Social Media", [
       userInfo: { url: "https://{instance}/api/v1/accounts/verify_credentials", name: ["display_name", "username"], id: ["id"], avatar: ["avatar"] } }),
     docsUrl: "https://docs.joinmastodon.org/client/token/",
     setup: oauthSteps("Auf deiner Instanz: Einstellungen → Entwicklung → Neue Anwendung (Berechtigungen read, write:statuses).", "Als Instanz die Domain ohne https:// eintragen."),
-    keywords: ["fediverse", "twitter-alternative"],
+    socialPlatforms: ["mastodon"], keywords: ["fediverse", "twitter-alternative"],
+  },
+  {
+    id: "wordpress", name: "WordPress (Blog)", color: "#21759b", mono: "WP",
+    description: "Beiträge im WordPress-Blog veröffentlichen – per Anwendungspasswort, ohne Plugin.",
+    capabilities: ["Beiträge mit Beitragsbild aus dem Social-Planer veröffentlichen", "Verbindungsprüfung über die REST-API"],
+    auth: apiKey([plain("siteUrl", "Website-Adresse", { placeholder: "blog.beispiel.de" }), plain("username", "Benutzername"), secret("appPassword", "Anwendungspasswort", { placeholder: "xxxx xxxx xxxx xxxx xxxx xxxx" })],
+      { url: "https://{siteUrl}/wp-json/wp/v2/users/me", auth: "basic", user: "{username}", pass: "{appPassword}", name: ["name"] }),
+    docsUrl: "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/",
+    setup: keySteps("WordPress-Admin → Benutzer → Profil → „Anwendungspasswörter“ → neuen Namen „Nexus“ vergeben und erzeugen.", "Die Website muss per HTTPS erreichbar sein und die REST-API darf nicht gesperrt sein.", "Nutze einen Nutzer mit der Rolle Autor oder höher."),
+    socialPlatforms: ["wordpress"], keywords: ["blog", "cms", "artikel"],
   },
   {
     id: "snapchat", name: "Snapchat", color: "#fffc00",
@@ -152,15 +162,15 @@ export default category("Social Media", [
   {
     id: "discord", name: "Discord", color: "#5865f2",
     description: "Discord-Bot verbinden, um Community-Server zu lesen und Nachrichten zu senden.",
-    auth: apiKey([secret("apiKey", "Bot-Token")], { url: "https://discord.com/api/v10/users/@me", auth: "header", header: "Authorization", token: "Bot {apiKey}", name: ["username"] }),
+    auth: apiKey([secret("apiKey", "Bot-Token"), plain("channelId", "Kanal-ID zum Veröffentlichen", { placeholder: "123456789012345678", optional: true })], { url: "https://discord.com/api/v10/users/@me", auth: "header", header: "Authorization", token: "Bot {apiKey}", name: ["username"] }),
     docsUrl: "https://discord.com/developers/applications",
     setup: keySteps("Discord Developer Portal → New Application → Bot → „Reset Token“ und Token kopieren.", "Bot über OAuth2 → URL Generator (Scope „bot“) in deinen Server einladen.", "Nur posten? Ein Kanal-Webhook (Servereinstellungen → Integrationen) als ausgehender Nexus-Webhook reicht."),
-    keywords: ["community", "chat", "bot"],
+    socialPlatforms: ["discord"], keywords: ["community", "chat", "bot"],
   },
   {
     id: "telegram", name: "Telegram", color: "#26a5e4",
     description: "Telegram-Bot: Nachrichten an den Bot landen im Kanal, Nexus kann über den Bot antworten.",
-    auth: apiKey([secret("apiKey", "Bot-Token", { placeholder: "123456:ABC-DEF…" })], { url: "https://api.telegram.org/bot{apiKey}/getMe", auth: "none", name: ["result.username"] }),
+    auth: apiKey([secret("apiKey", "Bot-Token", { placeholder: "123456:ABC-DEF…" }), plain("chatId", "Chat-/Kanal-ID zum Veröffentlichen", { placeholder: "@meinkanal oder -100123…", optional: true })], { url: "https://api.telegram.org/bot{apiKey}/getMe", auth: "none", name: ["result.username"] }),
     webhook: tokenHook("X-Telegram-Bot-Api-Secret-Token", [
       ev("message", "Neue Nachricht", "💬 **Telegram · {message.from.first_name,message.from.username}**{message.chat.title|pre: in }", "{message.text,message.caption|quote}"),
       ev("edited_message", "Nachricht bearbeitet", "✏️ **Telegram · {edited_message.from.first_name} hat eine Nachricht bearbeitet**", "{edited_message.text|quote}"),
@@ -174,7 +184,7 @@ export default category("Social Media", [
       "Unten einen Webhook anlegen (URL und Secret kopieren).",
       "Webhook setzen: https://api.telegram.org/bot<TOKEN>/setWebhook?url=<Nexus-URL>&secret_token=<Secret> im Browser aufrufen.",
     ],
-    keywords: ["messenger", "bot", "chat"],
+    socialPlatforms: ["telegram"], keywords: ["messenger", "bot", "chat"],
   },
   {
     id: "whatsapp", name: "WhatsApp Business", color: "#25d366", mono: "WA", popular: true,
