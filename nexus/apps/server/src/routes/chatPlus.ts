@@ -320,6 +320,10 @@ export default async function chatPlus(app: FastifyInstance) {
   app.post("/api/channels/:cid/ack", async (req) => {
     const uid = await requireUser(req);
     const { cid } = req.params as any;
+    // nur für Kanäle, in denen die Person Mitglied/Teilnehmer ist (sonst ließen sich Zeilen für beliebige Kanal-IDs anlegen)
+    const [mine] = await sql`SELECT 1 FROM channels c WHERE c.id = ${cid} AND (EXISTS (SELECT 1 FROM members m WHERE m.guild_id = c.guild_id AND m.user_id = ${uid})
+      OR EXISTS (SELECT 1 FROM dm_participants d WHERE d.channel_id = c.id AND d.user_id = ${uid}))`;
+    if (!mine) throw notFound();
     const [prev] = await sql`SELECT last_read_at FROM read_states WHERE user_id = ${uid} AND channel_id = ${cid}`;
     await sql`INSERT INTO read_states (user_id, channel_id, last_read_at) VALUES (${uid}, ${cid}, now())
       ON CONFLICT (user_id, channel_id) DO UPDATE SET last_read_at = now()`;

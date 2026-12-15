@@ -131,7 +131,7 @@ export default async function authRoutes(app: FastifyInstance) {
       tagGuildId: z.string().max(40).nullable().optional(),
       entranceSoundId: z.string().max(40).nullable().optional(),
       prefs: z.record(z.string(), z.any()).optional(),
-      password: z.object({ old: z.string(), new: z.string().min(8) }).optional(),
+      password: z.object({ old: z.string().max(200), new: z.string().min(8).max(200) }).optional(),
     }).parse(req.body);
     if (b.password) {
       if (rawToken(req)?.startsWith("nx_")) throw forbid("Das Passwort kann nicht mit einem API-Token geändert werden");
@@ -142,6 +142,9 @@ export default async function authRoutes(app: FastifyInstance) {
       if (!(await checkPassword(u.password_hash, b.password.old))) { sensitiveLimiter.fail(pk); throw bad("Altes Passwort falsch"); }
       sensitiveLimiter.success(pk);
       await sql`UPDATE users SET password_hash = ${await hashPassword(b.password.new)} WHERE id = ${uid}`;
+      // Nach einer Passwortänderung alle anderen Sitzungen beenden (gestohlene Cookies werden damit wertlos)
+      const cur = rawToken(req);
+      await sql`DELETE FROM sessions WHERE user_id = ${uid} ${cur ? sql`AND token <> ${sha256(cur)}` : sql``}`;
     }
     const map: Record<string, unknown> = {
       display_name: b.displayName, avatar_url: b.avatarUrl, banner_url: b.bannerUrl, accent_color: b.accentColor,

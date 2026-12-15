@@ -7,6 +7,7 @@ import { requireUser } from "../../lib/auth.js";
 import { P, has } from "../../lib/perms.js";
 import { requireGuildPerm, notFound, bad, forbid } from "../../lib/access.js";
 import { emitToGuild, emitToUser } from "../../lib/realtime.js";
+import { notify as notifyCenter } from "../../lib/notify.js";
 
 export const PLATFORMS = ["instagram", "tiktok", "youtube", "linkedin", "x", "facebook", "pinterest", "bluesky", "mastodon", "telegram", "discord", "wordpress"] as const;
 export const STATUSES = ["idee", "entwurf", "in_pruefung", "freigegeben", "geplant", "veroeffentlicht"] as const;
@@ -160,7 +161,7 @@ export async function socialRoutes(app: FastifyInstance) {
       await sql`UPDATE social_posts SET status = 'in_pruefung', approval_requested_by = ${uid}, approval_requested_at = now(), approved_by = NULL, approved_at = NULL, updated_at = now() WHERE id = ${p.id}`;
       await addComment(p.id, uid, b.note?.trim() || "Bitte um Freigabe.", "approval_request");
       const targets = b.reviewerId ? [b.reviewerId] : (await sql`SELECT m.user_id FROM members m JOIN users u ON u.id = m.user_id WHERE m.guild_id = ${p.guild_id} AND m.user_id <> ${uid} AND NOT u.is_bot`).map((r) => r.user_id);
-      for (const t of targets) emitToUser(t, "social:notify", { kind: "approval_request", guildId: p.guild_id, postId: p.id, title, by: me?.display_name });
+      for (const t of targets) { emitToUser(t, "social:notify", { kind: "approval_request", guildId: p.guild_id, postId: p.id, title, by: me?.display_name }); void notifyCenter(t, "approval", { title: `${me?.display_name ?? "Jemand"} bittet um Freigabe`, body: title, guildId: p.guild_id, actorId: uid, link: { guildId: p.guild_id, hub: "social", postId: p.id }, dedupeKey: `social-appr:${p.id}:${Date.now()}`, toast: false }); }
     } else if (b.action === "approve") {
       if (p.status !== "in_pruefung") throw bad("Dieser Beitrag wartet nicht auf Freigabe");
       if (p.approval_requested_by === uid && !has(perms, P.MANAGE_GUILD)) throw forbid("Eine Kollegin oder ein Kollege muss freigeben");
@@ -168,14 +169,14 @@ export async function socialRoutes(app: FastifyInstance) {
       await sql`UPDATE social_posts SET status = ${next}, approved_by = ${uid}, approved_at = now(), updated_at = now() WHERE id = ${p.id}`;
       await addComment(p.id, uid, b.note?.trim() || "Freigegeben ✓", "approved");
       const to = new Set([p.approval_requested_by, p.assignee_id, p.created_by].filter((x) => x && x !== uid));
-      for (const t of to) emitToUser(t, "social:notify", { kind: "approved", guildId: p.guild_id, postId: p.id, title, by: me?.display_name });
+      for (const t of to) { emitToUser(t, "social:notify", { kind: "approved", guildId: p.guild_id, postId: p.id, title, by: me?.display_name }); void notifyCenter(t, "approval", { title: `${me?.display_name ?? "Jemand"} hat deinen Beitrag freigegeben`, body: title, guildId: p.guild_id, actorId: uid, link: { guildId: p.guild_id, hub: "social", postId: p.id }, toast: false }); }
     } else if (b.action === "changes") {
       if (p.status !== "in_pruefung") throw bad("Dieser Beitrag wartet nicht auf Freigabe");
       if (!b.note?.trim()) throw bad("Beschreib kurz, was geändert werden soll");
       await sql`UPDATE social_posts SET status = 'entwurf', updated_at = now() WHERE id = ${p.id}`;
       await addComment(p.id, uid, b.note.trim(), "changes_requested");
       const to = new Set([p.approval_requested_by, p.assignee_id].filter((x) => x && x !== uid));
-      for (const t of to) emitToUser(t, "social:notify", { kind: "changes", guildId: p.guild_id, postId: p.id, title, by: me?.display_name, note: b.note.trim() });
+      for (const t of to) { emitToUser(t, "social:notify", { kind: "changes", guildId: p.guild_id, postId: p.id, title, by: me?.display_name, note: b.note.trim() }); void notifyCenter(t, "approval", { title: `${me?.display_name ?? "Jemand"} wünscht Änderungen`, body: `${title}: ${b.note.trim()}`, guildId: p.guild_id, actorId: uid, link: { guildId: p.guild_id, hub: "social", postId: p.id }, toast: false }); }
     } else {
       if (p.status !== "in_pruefung") throw bad("Keine offene Freigabe-Anfrage");
       await sql`UPDATE social_posts SET status = 'entwurf', updated_at = now() WHERE id = ${p.id}`;
@@ -227,7 +228,7 @@ export async function runSocialReminders() {
     RETURNING id, guild_id, title, body, status, platforms, assignee_id, created_by, scheduled_at`;
   for (const p of due) {
     const to = p.assignee_id ?? p.created_by;
-    if (to) emitToUser(to, "social:notify", { kind: "due", guildId: p.guild_id, postId: p.id, title: p.title || String(p.body).slice(0, 60) || "Beitrag", status: p.status, platforms: p.platforms });
+    if (to) { emitToUser(to, "social:notify", { kind: "due", guildId: p.guild_id, postId: p.id, title: p.title || String(p.body).slice(0, 60) || "Beitrag", status: p.status, platforms: p.platforms }); void notifyCenter(to, "due", { title: "Beitrag ist zur Veröffentlichung geplant", body: p.title || String(p.body).slice(0, 60) || "Beitrag", guildId: p.guild_id, link: { guildId: p.guild_id, hub: "social", postId: p.id }, dedupeKey: `social-due:${p.id}`, toast: false }); }
     notify(p.guild_id);
   }
   return due.length;

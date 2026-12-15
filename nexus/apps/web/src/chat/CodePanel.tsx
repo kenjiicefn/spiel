@@ -5,6 +5,7 @@ import { api } from "../api";
 import { Modal, Button, IconButton, Tabs, Badge, Skeleton, EmptyState, toast, confirmDialog, Input } from "../components/ui";
 import { motion, AnimatePresence, tween, DUR } from "../design/motion";
 import { playUi } from "../design/sounds";
+import { ConflictBanner, useChannelConflicts } from "../modules/team/ConflictBanner";
 
 export type CodeStatus = {
   configured: boolean; canUse?: boolean; accessReason?: string | null; isOwner?: boolean; repo?: string; base?: string; work?: string; mode?: "fragen" | "aenderungen" | "alles";
@@ -79,6 +80,7 @@ export function CodePanel({ channelId, onClose }: { channelId: string; onClose: 
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState("");
   const [msg, setMsg] = useState("");
+  const { conflicts: teamConf, has: hasConf } = useChannelConflicts(channelId);
 
   const load = useCallback(async () => {
     setLoading(true); setErr("");
@@ -106,11 +108,11 @@ export function CodePanel({ channelId, onClose }: { channelId: string; onClose: 
     if (!status || !ch) return;
     const ok = await confirmDialog({
       title: `Auf GitHub pushen?`,
-      text: `${ch.unpushed} Commit${ch.unpushed === 1 ? "" : "s"} werden auf den Branch „${status.work}“ in ${status.repo} gepusht. Auf main/master wird nie gepusht.`,
-      confirm: "Pushen",
+      text: `${ch.unpushed} Commit${ch.unpushed === 1 ? "" : "s"} werden auf den Branch „${status.work}“ in ${status.repo} gepusht. Auf main/master wird nie gepusht.${hasConf ? ` ACHTUNG: ${teamConf!.files.length} Datei(en) ändern auch andere im Team (${teamConf!.files.slice(0, 3).map((f) => f.file).join(", ")}${teamConf!.files.length > 3 ? " …" : ""}).` : ""}`,
+      confirm: hasConf ? "Trotzdem pushen" : "Pushen",
     });
     if (!ok) return;
-    await run("push", async () => { await api(`/channels/${channelId}/code/push`, { body: { confirm: true, head: ch.head } }); playUi("success"); }, "Gepusht");
+    await run("push", async () => { await api(`/channels/${channelId}/code/push`, { body: { confirm: true, head: ch.head, ackConflicts: hasConf || undefined } }); playUi("success"); }, "Gepusht");
   };
   const mkHandover = () => run("handover", () => api(`/channels/${channelId}/code/handover`, { body: {} }), "Übergabe-Datei angelegt");
 
@@ -134,6 +136,7 @@ export function CodePanel({ channelId, onClose }: { channelId: string; onClose: 
             action={<Button loading={busy === "sync"} onClick={sync}>Repo aktualisieren</Button>} />
         : (
           <div>
+            {teamConf && <ConflictBanner conflicts={teamConf} />}
             <div className="flex items-center gap-2 flex-wrap text-[12.5px] mb-3" role="status">
               <Badge tone="brand"><GitBranch size={11} />{ch.branch}</Badge>
               <Badge tone="neutral">{ch.ahead ?? 0} vor · {ch.behind ?? 0} hinter {status.base}</Badge>

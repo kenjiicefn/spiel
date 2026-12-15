@@ -8,6 +8,7 @@ import { id } from "../../lib/ids.js";
 import { createMessage } from "../../lib/messages.js";
 import { CLAUDE_ID } from "../../lib/claudeUser.js";
 import { emitToUser, refreshRooms } from "../../lib/realtime.js";
+import { notify } from "../../lib/notify.js";
 import { OPEN_STATUSES, addDays, hourIn, isValidTz, reminderText, todayIn } from "./logic.js";
 
 const TZ = (() => { const t = process.env.REMINDER_TZ ?? "Europe/Berlin"; return isValidTz(t) ? t : "UTC"; })();
@@ -77,6 +78,8 @@ export async function runReminders(force = false): Promise<number> {
         guildId: gid, module: "tasks", today,
         tasks: fresh.filter((t) => t.due_date && t.due_date <= today).map((t) => ({ ...t, overdue: !!t.due_date && t.due_date < today })),
       });
+      const now = fresh.filter((t) => t.due_date && t.due_date <= today);
+      void notify(uid, "due", { title: now.length === 1 ? `${now[0].due_date < today ? "Überfällig" : "Heute fällig"}: ${now[0].key} ${now[0].title}` : `${now.length} Aufgaben sind fällig`, body: now.slice(0, 3).map((t) => `${t.key} ${t.title}`).join(" · "), guildId: gid, link: { guildId: gid, hub: "tasks", ...(now.length === 1 ? { taskId: now[0].id } : {}) }, dedupeKey: `tasks-due:${gid}:${today}`, toast: false });
       n++;
     }
     return n;

@@ -140,8 +140,8 @@ export async function createShare(uid: string, fid: string, input: unknown) {
 
 export async function restoreFile(uid: string, fid: string) {
     const f = await loadFile(fid);
-    if (!f.deleted_at || !f.guild_id) throw bad("Die Datei liegt nicht im Papierkorb");
     await requireFileManage(uid, f);
+    if (!f.deleted_at || !f.guild_id) throw bad("Die Datei liegt nicht im Papierkorb");
     const group = await sql`SELECT id, version FROM files WHERE guild_id = ${f.guild_id} AND deleted_at IS NOT NULL AND trashed_from = ${f.trashed_from} AND name = ${f.name} ORDER BY version`;
     const [live] = await sql`SELECT coalesce(max(version), 0)::int AS v FROM files WHERE guild_id = ${f.guild_id} AND folder = ${f.trashed_from} AND name = ${f.name} AND deleted_at IS NULL`;
     await sql`UPDATE files SET folder = trashed_from, trashed_from = NULL, deleted_at = NULL, deleted_by = NULL, version = version + ${live.v} WHERE id IN ${sql(group.map((g) => g.id))}`;
@@ -289,8 +289,8 @@ export default async function workspaceFiles(app: FastifyInstance) {
   app.post("/api/files/:fid/restore", async (req) => restoreFile(await requireUser(req), (req.params as any).fid));
   app.delete("/api/files/:fid/permanent", async (req) => {
     const uid = await requireUser(req); const f = await loadFile((req.params as any).fid);
+    await requireFileManage(uid, f); // erst Rechte, dann Zustand – sonst verrät die Antwort fremden Personen den Zustand der Datei
     if (!f.deleted_at || !f.guild_id) throw bad("Nur Dateien im Papierkorb können endgültig gelöscht werden");
-    await requireFileManage(uid, f);
     const rows = await sql`DELETE FROM files WHERE guild_id = ${f.guild_id} AND deleted_at IS NOT NULL AND trashed_from = ${f.trashed_from} AND name = ${f.name} RETURNING storage_key`;
     for (const r of rows) await storage.remove(r.storage_key).catch(() => {});
     emitToGuild(f.guild_id, "files:update", { guildId: f.guild_id });

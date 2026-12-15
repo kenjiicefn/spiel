@@ -36,11 +36,24 @@ export function renderMarkdown(src: string, opts: { emojis?: EmojiRef[]; users?:
   s = s.replace(/<#([a-z0-9_]+)>/g, (_, id) => `<span class="mention channel-ref" data-channel="${id}">#${esc(opts.channels?.[id] ?? "kanal")}</span>`);
   s = s.replace(/(^|\s)@(everyone|here|claude)\b/gi, '$1<span class="mention">@$2</span>');
   const map = new Map((opts.emojis ?? []).map((e) => [e.name, e.url]));
-  s = s.replace(/:([a-zA-Z0-9_]{2,32}):/g, (m, n) => (map.has(n) ? `<img class="emoji" alt=":${n}:" title=":${n}:" src="${map.get(n)}">` : m));
+  s = s.replace(/:([a-zA-Z0-9_]{2,32}):/g, (m, n) => (map.has(n) ? `<img class="emoji" alt=":${n}:" title=":${n}:" src="${esc(map.get(n)!)}">` : m));
   let html = marked.parse(s, { async: false }) as string;
   html = html.replace(/<table>/g, '<div class="md-table"><table>').replace(/<\/table>/g, "</table></div>");
-  return DOMPurify.sanitize(html, { ADD_ATTR: ["target"] });
+  return DOMPurify.sanitize(html, { ADD_ATTR: ["target"], FORBID_TAGS: ["form", "textarea", "select", "option", "button-group"] });
 }
+
+// Sicherheit: Nutzer dürfen kein eigenes class/style-Markup einschleusen (sonst lassen sich per Tailwind-Klassen wie "fixed inset-0" ganze Oberflächen überdecken).
+// Erlaubt sind nur die Klassen, die dieser Renderer selbst erzeugt, und der Rollenfarbe-Stil der Erwähnungen.
+const OK_CLASS = /^(md-[a-z-]+|hljs(-[a-z0-9_-]+)?|mention|role-mention|channel-ref|spoiler|emoji|task-list-item|contains-task-list|language-[\w-]+|[a-z]+_{1,2})$/;
+const OK_STYLE = /^color:#[0-9a-f]{3,8};background:color-mix\(in oklab, #[0-9a-f]{3,8} 16%, transparent\)$/i;
+DOMPurify.addHook("uponSanitizeAttribute", (node, data) => {
+  if (data.attrName === "class") {
+    const kept = data.attrValue.split(/\s+/).filter((c) => OK_CLASS.test(c));
+    if (kept.length) data.attrValue = kept.join(" "); else data.keepAttr = false;
+  } else if (data.attrName === "style") {
+    if (!(node as Element).classList?.contains("role-mention") || !OK_STYLE.test(data.attrValue.trim())) data.keepAttr = false;
+  }
+});
 
 DOMPurify.addHook("afterSanitizeAttributes", (n) => {
   if (n.tagName === "A" && n.getAttribute("href")) { n.setAttribute("target", "_blank"); n.setAttribute("rel", "noopener noreferrer nofollow"); }

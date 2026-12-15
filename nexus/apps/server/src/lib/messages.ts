@@ -20,16 +20,21 @@ export async function serializeMessages(rows: any[], viewerId?: string) {
       FROM poll_votes WHERE message_id IN ${sql(ids)} GROUP BY message_id, option`;
   const replyIds = rows.map((r) => r.reply_to).filter(Boolean);
   const replies = replyIds.length
-    ? await sql`SELECT m.id, m.content, u.display_name FROM messages m JOIN users u ON u.id = m.author_id WHERE m.id IN ${sql(replyIds)}`
+    ? await sql`SELECT m.id, m.channel_id, m.content, u.display_name FROM messages m JOIN users u ON u.id = m.author_id WHERE m.id IN ${sql(replyIds)}`
     : [];
   const rmap = new Map(replies.map((r) => [r.id, r]));
+  // Sicherheit: Antwort-Vorschau nur aus demselben Kanal (sonst ließe sich fremder Nachrichteninhalt per ID auslesen)
+  const replyOf = (r: any) => {
+    const x = rmap.get(r.reply_to);
+    return x && x.channel_id === r.channel_id ? { id: x.id, content: x.content, display_name: x.display_name } : { id: r.reply_to, content: "(gelöscht)" };
+  };
   return rows.map((r) => ({
     id: r.id,
     channelId: r.channel_id,
     author: amap.get(r.author_id),
     content: r.content,
     kind: r.kind,
-    replyTo: r.reply_to ? rmap.get(r.reply_to) ?? { id: r.reply_to, content: "(gelöscht)" } : null,
+    replyTo: r.reply_to ? replyOf(r) : null,
     attachments: r.attachments,
     data: r.data,
     pinned: r.pinned,
@@ -75,8 +80,11 @@ export async function createMessage(opts: {
   if (content.length > config.maxMessageLength) throw bad(`Nachricht zu lang (max. ${config.maxMessageLength} Zeichen)`);
   if (!content && !opts.attachments?.length && !opts.data?.poll && !opts.data?.sticker && !opts.data?.voice) throw bad("Leere Nachricht");
   const mid = id();
+  // Antworten nur auf Nachrichten desselben Kanals
+  let replyTo = opts.replyTo ?? null;
+  if (replyTo) { const [ok] = await sql`SELECT 1 FROM messages WHERE id = ${replyTo} AND channel_id = ${opts.channelId}`; if (!ok) replyTo = null; }
   await sql`INSERT INTO messages (id, channel_id, author_id, content, kind, reply_to, attachments, data)
-    VALUES (${mid}, ${opts.channelId}, ${opts.authorId}, ${content}, ${opts.kind ?? "default"}, ${opts.replyTo ?? null},
+    VALUES (${mid}, ${opts.channelId}, ${opts.authorId}, ${content}, ${opts.kind ?? "default"}, ${replyTo},
       ${sql.json((opts.attachments ?? []) as any)}, ${sql.json((opts.data ?? {}) as any)})`;
   const msg = await getMessage(mid);
   emitToChannel(opts.channelId, "message:create", msg);

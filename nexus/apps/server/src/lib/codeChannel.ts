@@ -26,6 +26,27 @@ import {
   type CodeMode, MODES, HANDOVER_FILE, checkCodeAccess, permissionArgs, codeSystemPrompt, reviewToolRequest, describeToolUse, redact, assertInside, handoverTemplate,
 } from "./codeChannelLogic.js";
 import { git, gitVersion, repoDir, isCloned, syncClone, repoStatus, claudeGitEnv, GitError } from "./codeChannelGit.js";
+import type { ToolDef } from "./tools.js";
+
+// ------------------------------------------------------------------ Erweiterungen (Team-Arbeit: modules/team)
+
+/**
+ * Einhängepunkt für Zusatzfunktionen im Code-Kanal. Das Team-Modul registriert hier seine Werkzeuge (erscheinen für Claude als
+ * `mcp__nexuscode__<name>`, laufen mit den Rechten der Person des Auftrags), einen Prompt-Zusatz und Hooks für Laufbeginn/-ende.
+ * Die Zugriffsprüfung (checkCodeAccess) bleibt unverändert davor: Erweiterungen laufen nur, wenn die Person den Code-Kanal nutzen darf.
+ */
+export type CodeRunInfo = { userId: string; channelId: string; guildId: string | null };
+export type CodeExtension = {
+  tools: ToolDef[];
+  prompt?: (r: CodeRunInfo) => Promise<string>;
+  onRunStart?: (r: CodeRunInfo) => Promise<void>;
+  onRunEnd?: (r: CodeRunInfo) => Promise<void>;
+  /** Konflikte vor dem Pushen (nur Dateinamen/Personen) – leer = keine. */
+  prePush?: (r: CodeRunInfo) => Promise<{ files: { file: string; names: string[] }[]; sameTask: { key: string; names: string[] }[] }>;
+};
+let extension: CodeExtension | null = null;
+export const registerCodeExtension = (e: CodeExtension | null) => { extension = e; };
+export const codeExtension = () => extension;
 
 // ------------------------------------------------------------------ Konfiguration
 
@@ -193,14 +214,18 @@ async function provide(r: { id: string; userId: string; channelId: string; guild
   }
   const dir = repoDir(r.channelId);
   const mode = isMode(row.mode) ? row.mode : "fragen";
-  const perm = permissionArgs(mode);
+  const perm = permissionArgs(mode, (extension?.tools ?? []).map((t) => `mcp__nexuscode__${t.name}`));
   const before = await repoStatus(r.channelId, row.base_branch, row.work_branch).catch(() => null);
   const cur = before?.branch;
   if (cur && cur !== row.work_branch) throw new RunBlocked(`Das Repository steht auf „${cur}“ statt auf dem Arbeits-Branch „${row.work_branch}“. Klicke unter Kanal bearbeiten → Repository auf „Repo aktualisieren“.`);
   const handover = await readHandover(r.channelId);
   const notes = ctx?.guild_id ? await notesPrompt(ctx.guild_id, r.channelId, ctx.name).catch(() => "") : "";
   const [u] = await sql`SELECT display_name FROM users WHERE id = ${r.userId}`;
-  const system = codeSystemPrompt({ guildName: ctx?.guild_name ?? "Nexus", channelName: ctx?.name ?? "code", channelId: r.channelId, userName: u?.display_name ?? "?", repo: row.repo, baseBranch: row.base_branch, workBranch: row.work_branch, mode, notes, handover });
+  const ext = extension;
+  const extra = ext?.prompt ? await ext.prompt({ userId: r.userId, channelId: r.channelId, guildId: r.guildId }).catch(() => "") : "";
+  const system = codeSystemPrompt({ guildName: ctx?.guild_name ?? "Nexus", channelName: ctx?.name ?? "code", channelId: r.channelId, userName: u?.display_name ?? "?", repo: row.repo, baseBranch: row.base_branch, workBranch: row.work_branch, mode, notes: [notes, extra].filter(Boolean).join("\n\n"), handover });
+  const info: CodeRunInfo = { userId: r.userId, channelId: r.channelId, guildId: r.guildId };
+  if (ext?.onRunStart) void ext.onRunStart(info).catch(() => {});
   await auditCode(r.guildId, r.userId, "code.run", r.channelId, { runId: r.id, repo: row.repo, work: row.work_branch, mode }, [token]);
   const seen = new Set<string>();
   const secrets = token ? [token] : [];
@@ -208,7 +233,7 @@ async function provide(r: { id: string; userId: string; channelId: string; guild
     cwd: dir,
     extraDirs: [workDir(r.userId, r.channelId)],
     args: perm.args,
-    promptTool: perm.promptTool,
+    promptTool: perm.promptTool || !!extension?.tools.length, // MCP-Server `nexuscode` auch ohne Rückfragen (Modus „Alles frei“), wenn es Zusatzwerkzeuge gibt
     env: await claudeGitEnv(), // gesperrte Git-Umgebung, KEIN Token
     system,
     redact: (t) => redact(t, secrets),
@@ -221,6 +246,7 @@ async function provide(r: { id: string; userId: string; channelId: string; guild
       }
     },
     finish: async () => {
+      if (ext?.onRunEnd) await ext.onRunEnd(info).catch(() => {});
       const now = await repoStatus(r.channelId, row.base_branch, row.work_branch).catch(() => null);
       if (!now) return;
       if (before && now.head === before.head && now.dirty === before.dirty) return; // nichts geändert

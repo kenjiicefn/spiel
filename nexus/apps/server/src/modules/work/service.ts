@@ -12,6 +12,7 @@ import { CLAUDE_ID } from "../../lib/claudeUser.js";
 import { createMessage } from "../../lib/messages.js";
 import { emitToUser } from "../../lib/realtime.js";
 import { notifyUser } from "./reminders.js";
+import { notify } from "../../lib/notify.js";
 
 // ------------------------------------------------------------------ Rechte
 export async function canRead(uid: string, gid: string) {
@@ -257,6 +258,7 @@ export async function updateTask(gid: string, uid: string, tid: string, b: TaskI
 function notifyAssigned(gid: string, actor: string, to: string, tid: string, title: string) {
   sql`SELECT display_name FROM users WHERE id = ${actor}`.then(([u]) => {
     emitToUser(to, "hub:reminder", { kind: "assigned", guildId: gid, taskId: tid, title, by: u?.display_name ?? "Jemand", tasks: [] });
+    void notify(to, "assignment", { title: `${u?.display_name ?? "Jemand"} hat dir eine Aufgabe zugewiesen`, body: title, guildId: gid, actorId: actor, link: { guildId: gid, hub: "tasks", taskId: tid }, toast: false });
   }).catch(() => {});
 }
 
@@ -387,6 +389,7 @@ async function notifyMentions(gid: string, uid: string, tid: string, text: strin
   const [who] = await sql`SELECT display_name FROM users WHERE id = ${uid}`;
   for (const to of hit) {
     emitToUser(to, "hub:reminder", { kind: "mention", guildId: gid, taskId: tid, key: t.key, title: t.title, by: who?.display_name ?? "Jemand", tasks: [] });
+    void notify(to, "mention", { title: `${who?.display_name ?? "Jemand"} hat dich in ${t.key} erwähnt`, body: t.title, guildId: gid, actorId: uid, link: { guildId: gid, hub: "tasks", taskId: tid }, toast: false });
     await notifyUser(to, `💬 **${who?.display_name ?? "Jemand"}** hat dich in \`${t.key}\` ${t.title} erwähnt:\n> ${text.replace(/\n/g, "\n> ").slice(0, 400)}`).catch(() => {});
   }
 }

@@ -42,18 +42,21 @@ export default async function fileRoutes(app: FastifyInstance) {
     if (b.size > config.maxUploadBytes) throw new HttpError(413, `Datei zu groß (max. ${(config.maxUploadBytes / 1024 ** 3).toFixed(0)} GB)`);
     const { free } = await storage.diskUsage();
     if (b.size > free - 1024 ** 3) throw new HttpError(507, "Nicht genug Speicherplatz auf dem Server");
-    if (b.channelId) await requireChannelPerm(uid, b.channelId, P.ATTACH_FILES);
+    // Sicherheit: Der Server kommt immer aus dem Kanal bzw. wird geprüft – nie blind aus dem Request (sonst Dateien in fremde Laufwerke einschleusbar)
+    let guildId: string | null = b.guildId ?? null;
+    if (b.channelId) { const { channel } = await requireChannelPerm(uid, b.channelId, P.ATTACH_FILES); guildId = channel.guild_id; }
     else if (b.guildId) await requireGuildPerm(uid, b.guildId, P.ATTACH_FILES);
+    const mime = /^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}\/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$/i.test(b.mime.split(";")[0].trim()) ? b.mime.split(";")[0].trim().toLowerCase() : "application/octet-stream";
     const fid = id();
     const key = fid + "-" + token(8);
     const folder = b.asset ? "/_assets" : cleanFolder(b.folder);
     // versioning: same name in same folder → bump version
-    const [prev] = b.guildId && !b.channelId
-      ? await sql`SELECT max(version) AS v FROM files WHERE guild_id = ${b.guildId} AND folder = ${folder} AND name = ${b.name} AND complete`
+    const [prev] = guildId && !b.channelId
+      ? await sql`SELECT max(version) AS v FROM files WHERE guild_id = ${guildId} AND folder = ${folder} AND name = ${b.name} AND complete`
       : [{ v: 0 }];
     await storage.createEmpty(key);
     await sql`INSERT INTO files (id, guild_id, channel_id, folder, name, size, mime, storage_key, uploader_id, version, complete)
-      VALUES (${fid}, ${b.guildId ?? null}, ${null}, ${folder}, ${b.name}, ${b.size}, ${b.mime}, ${key}, ${uid}, ${Number(prev?.v ?? 0) + 1}, ${b.size === 0})`;
+      VALUES (${fid}, ${guildId}, ${null}, ${folder}, ${b.name}, ${b.size}, ${mime}, ${key}, ${uid}, ${Number(prev?.v ?? 0) + 1}, ${b.size === 0})`;
     return { id: fid, received: 0, chunkSize: config.chunkBytes };
   });
 
@@ -105,10 +108,11 @@ export default async function fileRoutes(app: FastifyInstance) {
         ORDER BY f.folder, f.name, f.version DESC LIMIT 200`;
       files = files.map((x) => ({ ...x, search_text: undefined, match: !x.name.toLowerCase().includes(q.trim().toLowerCase()) && x.search_text ? snippet(x.search_text, q.trim()) : undefined }));
     } else {
-      files = await sql`SELECT DISTINCT ON (f.name) f.*, u.display_name AS uploader_name,
-            (SELECT count(*)::int FROM files f2 WHERE f2.guild_id = f.guild_id AND f2.folder = f.folder AND f2.name = f.name AND f2.complete AND f2.deleted_at IS NULL) AS versions
-          FROM files f JOIN users u ON u.id = f.uploader_id
-          WHERE guild_id = ${gid} AND folder = ${f} AND complete AND deleted_at IS NULL AND channel_id IS NULL ORDER BY f.name, f.version DESC`;
+      // Versionszähler per Fensterfunktion statt korrelierter Unterabfrage (O(n) statt O(n²))
+      files = await sql`SELECT DISTINCT ON (f.name) f.*, u.display_name AS uploader_name
+          FROM (SELECT x.*, count(*) OVER (PARTITION BY x.name)::int AS versions FROM files x
+                WHERE x.guild_id = ${gid} AND x.folder = ${f} AND x.complete AND x.deleted_at IS NULL AND x.channel_id IS NULL) f
+          JOIN users u ON u.id = f.uploader_id ORDER BY f.name, f.version DESC`;
       files = files.map((x) => ({ ...x, search_text: undefined }));
     }
     const prefix = f === "/" ? "/" : f + "/";
@@ -187,7 +191,9 @@ export default async function fileRoutes(app: FastifyInstance) {
     reply.header("Content-Type", f.mime);
     reply.header("Content-Disposition", `${inline ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(f.name)}`);
     reply.header("Cache-Control", f.folder === "/_assets" ? "public, max-age=31536000, immutable" : "private, max-age=3600");
-    if (/^(text\/html|image\/svg)/.test(f.mime)) reply.header("Content-Security-Policy", "sandbox");
+    // Nur bekannte, passive Medientypen laufen ohne Sandbox; alles andere (HTML, SVG, XML, JS …) bekommt eine Sandbox-CSP – kein Skript im Ursprung der App
+    reply.header("X-Content-Type-Options", "nosniff");
+    if (!/^(image\/(png|jpeg|gif|webp|avif|bmp|x-icon)|audio\/|video\/|application\/pdf$|text\/plain$)/.test(f.mime)) reply.header("Content-Security-Policy", "sandbox");
     const range = req.headers.range?.match(/bytes=(\d*)-(\d*)/);
     if (range) {
       const start = range[1] ? Number(range[1]) : stat.size - Number(range[2]);

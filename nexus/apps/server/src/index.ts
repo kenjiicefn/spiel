@@ -24,9 +24,11 @@ import downloadRoutes from "./routes/downloads.js";
 import statsRoutes from "./routes/stats.js";
 import codeChannelRoutes from "./routes/codeChannel.js";
 import { MODULES } from "./modules/index.js";
+import { registerSecurityHeaders, originAllowed, redactUrl, trustProxySetting } from "./lib/security.js";
 
 export async function buildApp() {
-  const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? "info" }, bodyLimit: 5 * 1024 * 1024, trustProxy: true });
+  const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? "info", serializers: { req: (req: any) => ({ method: req.method, url: redactUrl(req.url), host: req.host, remoteAddress: req.ip }) } }, bodyLimit: 5 * 1024 * 1024, trustProxy: trustProxySetting() });
+  registerSecurityHeaders(app);
   await app.register(cookie);
   // Lokaler Betrieb: Seite immer unter derselben Adresse wie die Weiterleitungs-URL (localhost) öffnen.
   // Sonst liegt das Login-Cookie unter 127.0.0.1 und die Rückkehr der Anbieter-Anmeldung (localhost) sieht es nicht.
@@ -70,7 +72,10 @@ async function main() {
   await ensureClaudeUser();
   const app = await buildApp();
   await app.ready();
-  const io = new IOServer(app.server, { cors: { origin: true, credentials: true }, maxHttpBufferSize: 1e6 });
+  const io = new IOServer(app.server, {
+    cors: { origin: true, credentials: true }, maxHttpBufferSize: 1e6,
+    allowRequest: (req, cb) => cb(null, originAllowed(req.headers.origin, req.headers.host, req.headers.cookie)),
+  });
   initRealtime(io);
   registerAgentTrigger();
   startAutomations();

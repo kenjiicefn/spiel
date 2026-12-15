@@ -10,8 +10,9 @@ export default async function dataRoutes(app: FastifyInstance) {
   app.get("/api/guilds/:gid/tables", async (req) => data.listTables(await requireUser(req), (req.params as any).gid));
   app.get("/api/channels/:cid/table", async (req) => data.tableForChannel(await requireUser(req), (req.params as any).cid));
   app.post("/api/guilds/:gid/tables", async (req) => {
+    const uid = await requireUser(req);
     const b = z.object({ name: z.string().min(1).max(100), fields: z.array(data.fieldSchema).optional(), channelId: z.string().optional() }).parse(req.body);
-    return data.createTable(await requireUser(req), (req.params as any).gid, b.name, b.fields ?? [], b.channelId);
+    return data.createTable(uid, (req.params as any).gid, b.name, b.fields ?? [], b.channelId);
   });
   app.patch("/api/tables/:tid", async (req) => {
     const b = z.object({ name: z.string().min(1).max(100).optional(), fields: z.array(data.fieldSchema).optional() }).parse(req.body);
@@ -29,8 +30,9 @@ export default async function dataRoutes(app: FastifyInstance) {
 
   app.get("/api/channels/:cid/docs", async (req) => data.listDocs(await requireUser(req), (req.params as any).cid));
   app.post("/api/channels/:cid/docs", async (req) => {
+    const uid = await requireUser(req);
     const b = z.object({ title: z.string().min(1).max(200), content: z.string().max(500_000).default("") }).parse(req.body);
-    return data.createDoc(await requireUser(req), (req.params as any).cid, b.title, b.content);
+    return data.createDoc(uid, (req.params as any).cid, b.title, b.content);
   });
   app.get("/api/docs/:did", async (req) => data.getDoc(await requireUser(req), (req.params as any).did));
   app.patch("/api/docs/:did", async (req) => {

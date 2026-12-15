@@ -4,6 +4,7 @@
  */
 import { sql } from "../../lib/db.js";
 import { emitToUser } from "../../lib/realtime.js";
+import { notify } from "../../lib/notify.js";
 import { expandOccurrences } from "./logic.js";
 
 let timer: NodeJS.Timeout | null = null;
@@ -38,7 +39,10 @@ export async function runCalendarReminders(now = new Date()): Promise<number> {
           guildId: e.guild_id, guildName: e.guild_name, eventId: e.id, title: e.title, start: o.start.toISOString(), end: o.end.toISOString(),
           all_day: e.all_day, minutes: e.reminder_minutes, location: e.location || null, video_channel_id: e.video_channel_id ?? null,
         };
-        for (const m of members) emitToUser(m.user_id, "calendar:reminder", payload);
+        for (const m of members) {
+          emitToUser(m.user_id, "calendar:reminder", payload);
+          void notify(m.user_id, "reminder", { title: `Termin: ${e.title}`, body: e.all_day ? "ganztägig" : `ab ${o.start.toLocaleTimeString("de-DE", { timeZone: e.tz || "Europe/Berlin", hour: "2-digit", minute: "2-digit" })}${e.location ? ` · ${e.location}` : ""}`, guildId: e.guild_id, link: { guildId: e.guild_id, hub: "calendar", eventId: e.id }, dedupeKey: `cal-rem:${e.id}:${o.start.getTime()}`, toast: false });
+        }
         n += members.length;
       }
     }

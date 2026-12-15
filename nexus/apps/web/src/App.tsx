@@ -1,6 +1,6 @@
 // sounds vor store auswerten: store → voice → sounds → store wäre sonst ein Zyklus (useStore noch nicht initialisiert)
 import "./design/sounds";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useStore, connectRealtime } from "./store";
 import { api, closeSocket } from "./api";
 import Auth from "./views/Auth";
@@ -9,11 +9,12 @@ import Sidebar from "./components/Sidebar";
 import MemberList from "./components/MemberList";
 import ChatView from "./views/ChatView";
 import FriendsView from "./views/FriendsView";
-import VoiceView from "./views/VoiceView";
-import FilesView from "./views/FilesView";
-import DatabaseView from "./views/DatabaseView";
+const VoiceView = lazy(() => import("./views/VoiceView"));
+const FilesView = lazy(() => import("./views/FilesView"));
+const DatabaseView = lazy(() => import("./views/DatabaseView"));
 import DocsView from "./views/DocsView";
-import ForumView from "./views/ForumView";
+const ForumView = lazy(() => import("./views/ForumView"));
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import Modals from "./components/Modals";
 import IncomingCall from "./call/IncomingCall";
 import { useVoice } from "./voice";
@@ -31,8 +32,11 @@ import { useIsMobile } from "./design/mobile";
 import { installSpotlight } from "./design/spotlight";
 import { TabBar, CallsSheet } from "./design/MobileNav";
 import { isHub, HubView } from "./modules";
+import { MenuBadge } from "./notifications/NotificationBell";
 
 installSpotlight();
+// PWA: Service Worker + Installations-Hinweis gleich beim Start (auch auf der Anmeldeseite)
+import("./notifications/install").then((m) => m.earlyInstall()).catch(() => {});
 
 export default function App() {
   const [state, setState] = useState<"loading" | "auth" | "app">("loading");
@@ -45,6 +49,7 @@ export default function App() {
       connectRealtime();
       import("./modules/calendar/reminders").then((m) => m.installCalendarReminders()).catch(() => {});
       import("./modules/social/reminders").then((m) => m.installSocialReminders()).catch(() => {});
+      import("./notifications/install").then((m) => m.installNotifications()).catch(() => {});
       const inv = location.pathname.match(/^\/invite\/([\w-]+)/)?.[1] ?? sessionStorage.getItem("nexus.invite");
       if (inv) { sessionStorage.removeItem("nexus.invite"); history.replaceState(null, "", "/"); useStore.getState().openModal("joinInvite", { code: inv }); }
       const [, g, c] = location.hash.match(/^#\/([^/]+)\/?([^/]*)/) ?? [];
@@ -154,9 +159,10 @@ function Shell() {
         {mobile && (
           <div className="absolute z-20" style={{ left: "calc(var(--sal) + 4px)", top: "calc(var(--sat) + 6px)" }}>
             <IconButton label="Seitenleiste öffnen" size="lg" onClick={() => { playUi("tap"); setDrawer(true); }} className="!bg-transparent"><Menu size={20} /></IconButton>
+            <MenuBadge />
           </div>
         )}
-        <PageTransition id={active?.id ?? channelId ?? guildId ?? "home"} className="main-pane-slot flex-1 flex min-w-0">{main}</PageTransition>
+        <PageTransition id={active?.id ?? channelId ?? guildId ?? "home"} className="main-pane-slot flex-1 flex min-w-0"><ErrorBoundary key={active?.id ?? channelId ?? guildId ?? "home"}><Suspense fallback={<div className="flex-1 flex items-center justify-center text-fg-muted text-sm">Lädt …</div>}>{main}</Suspense></ErrorBoundary></PageTransition>
         {showMembers && !mobile && <div className="divider-y hidden min-[900px]:flex">{<MemberList guild={guild!} />}</div>}
       </div>
       {mobile && (

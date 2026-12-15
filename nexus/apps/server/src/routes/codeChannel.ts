@@ -16,8 +16,9 @@ import {
 import { git, gitVersion, repoDir, isCloned, repoStatus, fileDiff, commitAll, pushWork, remoteUrl, GitError } from "../lib/codeChannelGit.js";
 import {
   getRow, tokenOf, channelCtx, syncRepo, withLock, claudeBusy, auditCode, readHandover, createHandover, removeClone, decideCard, pendingApproval, decidePermission,
-  expireStaleApprovals, postCard, type CodeRow, type RunRef,
+  expireStaleApprovals, postCard, codeExtension, type CodeRow, type RunRef,
 } from "../lib/codeChannel.js";
+import { CLAUDE_ID } from "../lib/claudeUser.js";
 
 const gitErr = (e: unknown) => (e instanceof HttpError ? e : bad(redact((e as Error).message)));
 
@@ -167,9 +168,14 @@ export default async function codeChannelRoutes(app: FastifyInstance) {
   app.post("/api/channels/:cid/code/push", async (req) => {
     const { cid } = req.params as any;
     const { uid, ctx } = await guard(req, cid, true);
-    const b = z.object({ confirm: z.literal(true), head: z.string().regex(/^[0-9a-f]{40}$/).optional() }).parse(req.body);
+    const b = z.object({ confirm: z.literal(true), head: z.string().regex(/^[0-9a-f]{40}$/).optional(), ackConflicts: z.boolean().optional() }).parse(req.body);
     const row = await needRow(cid);
     idle(cid);
+    // Team-Arbeit: überschneiden sich Dateien mit anderen Personen, muss die Warnung ausdrücklich bestätigt werden (nur Dateinamen, keine Inhalte)
+    const pre = await codeExtension()?.prePush?.({ userId: uid, channelId: cid, guildId: ctx.guild_id }).catch(() => null);
+    if (pre && (pre.files.length || pre.sameTask.length) && !b.ackConflicts) {
+      throw new HttpError(409, `Konflikt-Warnung: ${pre.files.length} Datei(en) werden auch von anderen im Team geändert. Prüfe die Liste im Team-Stand und bestätige das Pushen ausdrücklich.`);
+    }
     if (!isCloned(cid)) throw bad("Das Repository ist noch nicht geklont");
     const token = tokenOf(row);
     try {
@@ -224,15 +230,24 @@ export default async function codeChannelRoutes(app: FastifyInstance) {
 
   function buildServer(run: RunRef, aborted: AbortSignal) {
     const server = new Server({ name: "nexuscode", version: "0.1.0" }, { capabilities: { tools: {} } });
+    const extTools = codeExtension()?.tools ?? [];
     server.setRequestHandler(ListToolsRequestSchema, async () => ({
-      tools: [{
+      tools: [...extTools.map((t) => ({ name: t.name, description: t.description, inputSchema: t.input_schema })), {
         name: "approve", description: "Fragt die Person im Nexus-Chat, ob eine Aktion von Claude Code erlaubt ist (wird von Claude Code selbst aufgerufen).",
         inputSchema: { type: "object", properties: { tool_name: { type: "string" }, input: { type: "object" }, tool_use_id: { type: "string" } }, required: ["tool_name", "input"] },
       }],
     }));
     server.setRequestHandler(CallToolRequestSchema, async (req) => {
-      if (req.params.name !== "approve") return { isError: true, content: [{ type: "text", text: "Unbekanntes Werkzeug" }] };
       const a: any = req.params.arguments ?? {};
+      const ext = extTools.find((t) => t.name === req.params.name);
+      if (ext) {
+        // Team-Werkzeuge: die Person kommt aus dem Auftrag (Bearer), nie aus den Argumenten
+        try {
+          const out = await ext.run({ userId: run.userId, actorId: CLAUDE_ID, guildId: run.guildId ?? undefined, channelId: run.channelId, viaAgent: true }, a);
+          return { content: [{ type: "text", text: redact(JSON.stringify(out ?? { ok: true })).slice(0, 20_000) }] };
+        } catch (e) { return { isError: true, content: [{ type: "text", text: redact((e as Error).message) }] }; }
+      }
+      if (req.params.name !== "approve") return { isError: true, content: [{ type: "text", text: "Unbekanntes Werkzeug" }] };
       let out: unknown;
       try { out = await decidePermission(run, String(a.tool_name ?? ""), a.input ?? {}, aborted); }
       catch (e) { out = { behavior: "deny", message: `Freigabe nicht möglich: ${redact((e as Error).message)}` }; }

@@ -7,6 +7,7 @@ import { renderMarkdown } from "../../markdown";
 import { Sheet, Button, Skeleton, toast, confirmDialog, Avatar } from "../../components/ui";
 import { motion, AnimatePresence, spring } from "../../design/motion";
 import { playUi } from "../../design/sounds";
+import TaskWorkSection from "../team/TaskWork";
 import { SubTree, RecurrenceProp, DepsSection, TimeSection, LabelPicker, MentionBox } from "./SheetParts";
 import {
   type Task, type Project, type Status, type LabelInfo, fmtMinutes as fmtMin, STATUS_META, PRIORITY_LABEL, StatusIcon, PriorityIcon, CheckCircle, DueChip, LabelChip, MemberAvatar, Picker,
@@ -179,6 +180,9 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
                 {sub && <CornerDownLeft size={13} className="text-fg-subtle" />}
               </div>
             </section>
+
+            {/* Team-Arbeit: an Claude übergeben (modules/team) */}
+            <TaskWorkSection guildId={guild.id} taskId={t.id} open={t.status !== "done" && t.status !== "canceled"} />
 
             {/* Abhängigkeiten */}
             <DepsSection guildId={guild.id} task={t} blockers={d.blockers} blocking={d.blocking} onOpen={onOpen} onChange={(ids) => patch({ blocked_by: ids } as any)} />

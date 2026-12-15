@@ -188,15 +188,16 @@ export const PROMPT_TOOL = "mcp__nexuscode__approve";
 /** Wird immer verweigert (zusätzlich zu den Prüfungen im Freigabe-Werkzeug). Pushen macht nur Nexus. */
 export const DISALLOWED = ["Bash(git push:*)", "Bash(git remote:*)", "Bash(git config:*)", "Bash(sudo:*)"];
 
-export function permissionArgs(mode: CodeMode): { args: string[]; promptTool: boolean } {
+export function permissionArgs(mode: CodeMode, extraAllowed: string[] = []): { args: string[]; promptTool: boolean } {
+  const ro = ["Read", "Glob", "Grep", ...extraAllowed].join(",");
   const base = ["--tools", CODE_TOOLS, "--disallowedTools", DISALLOWED.join(",")];
   switch (mode) {
     case "alles": // keine Rückfragen: alles, was in --allowedTools steht, ist erlaubt; der Rest wird abgelehnt
-      return { args: [...base, "--allowedTools", CODE_TOOLS, "--permission-mode", "dontAsk"], promptTool: false };
+      return { args: [...base, "--allowedTools", [CODE_TOOLS, ...extraAllowed].join(","), "--permission-mode", "dontAsk"], promptTool: false };
     case "aenderungen": // Dateien frei, Befehle fragen über die Freigabe-Karte
-      return { args: [...base, "--allowedTools", "Read,Glob,Grep", "--permission-mode", "acceptEdits", "--permission-prompt-tool", PROMPT_TOOL], promptTool: true };
+      return { args: [...base, "--allowedTools", ro, "--permission-mode", "acceptEdits", "--permission-prompt-tool", PROMPT_TOOL], promptTool: true };
     default: // fragen: jede Änderung und jeder Befehl fragt über die Freigabe-Karte
-      return { args: [...base, "--allowedTools", "Read,Glob,Grep", "--permission-mode", "default", "--permission-prompt-tool", PROMPT_TOOL], promptTool: true };
+      return { args: [...base, "--allowedTools", ro, "--permission-mode", "default", "--permission-prompt-tool", PROMPT_TOOL], promptTool: true };
   }
 }
 

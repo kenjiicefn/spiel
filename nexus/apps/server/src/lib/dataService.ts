@@ -77,6 +77,11 @@ export async function tableForChannel(uid: string, cid: string) {
 
 export async function createTable(uid: string, gid: string, name: string, fields: Field[], channelId?: string) {
   await requireGuildPerm(uid, gid, P.MANAGE_DATA);
+  if (channelId) {
+    // Der Kanal muss zu diesem Server gehören (sonst ließen sich Tabellen in Kanäle fremder Server hängen)
+    const [ch] = await sql`SELECT type FROM channels WHERE id = ${channelId} AND guild_id = ${gid}`;
+    if (!ch) throw bad("Kanal gehört nicht zu diesem Server");
+  }
   const tid = id();
   const fs = fields.length ? fields : [{ id: "title", name: "Titel", type: "text" }];
   const fe = validateFields(fs as any); if (fe) throw bad(fe);

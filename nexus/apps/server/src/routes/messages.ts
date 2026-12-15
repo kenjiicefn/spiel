@@ -24,7 +24,7 @@ export default async function messageRoutes(app: FastifyInstance) {
     const q = z.object({ before: z.string().optional(), limit: z.coerce.number().min(1).max(100).default(50), pinned: z.string().optional() }).parse(req.query);
     await requireChannelPerm(uid, cid, P.VIEW_CHANNEL);
     const rows = q.pinned
-      ? await sql`SELECT * FROM messages WHERE channel_id = ${cid} AND pinned ORDER BY created_at DESC`
+      ? await sql`SELECT * FROM messages WHERE channel_id = ${cid} AND pinned ORDER BY created_at DESC LIMIT 200`
       : await sql`SELECT * FROM messages WHERE channel_id = ${cid} ${q.before ? sql`AND id < ${q.before}` : sql``} ORDER BY id DESC LIMIT ${q.limit}`;
     return (await serializeMessages(rows, uid)).reverse();
   });
@@ -175,7 +175,7 @@ export default async function messageRoutes(app: FastifyInstance) {
       ${sql.json({ fromMessage: b.messageId ?? null, tags: b.tags ?? [] } as any)})`;
     await refreshGuildRooms(channel.guild_id);
     if (b.content) await createMessage({ channelId: tid, authorId: uid, content: b.content });
-    if (b.messageId) await sql`UPDATE messages SET data = data || ${sql.json({ threadId: tid, threadName: b.name } as any)} WHERE id = ${b.messageId}`;
+    if (b.messageId) await sql`UPDATE messages SET data = data || ${sql.json({ threadId: tid, threadName: b.name } as any)} WHERE id = ${b.messageId} AND channel_id = ${cid}`;
     emitToChannel(cid, "threads:update", { channelId: cid });
     return { id: tid };
   });

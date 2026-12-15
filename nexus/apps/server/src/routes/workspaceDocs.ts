@@ -148,7 +148,7 @@ export default async function workspaceDocs(app: FastifyInstance) {
   });
 
   // ---------------------------------------------------------- Suche über Wiki, Dateien und Tabellen
-  app.get("/api/guilds/:gid/search", async (req) => searchWorkspace(await requireUser(req), (req.params as any).gid, z.object({ q: z.string().trim().min(2).max(100) }).parse(req.query).q));
+  // GET /api/guilds/:gid/search liegt jetzt in routes/search.ts (globale Suche, W3C); searchWorkspace() bleibt für Werkzeuge erhalten.
 }
 
 export async function backlinksOf(d: any) {

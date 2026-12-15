@@ -7,6 +7,7 @@ import { config } from "./config.js";
 export const sql = postgres(config.databaseUrl, {
   max: 20,
   onnotice: () => {},
+  connection: { jit: "off" }, // JIT kostet bei kleinen OLTP-Abfragen mehr als es bringt
   transform: { undefined: null },
 });
 

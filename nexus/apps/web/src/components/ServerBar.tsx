@@ -6,6 +6,7 @@ import { Logo } from "../design/Logo";
 import { motion, AnimatePresence, springSnappy, springBouncy, tween, DUR } from "../design/motion";
 import { openPalette, MOD } from "./Shortcuts";
 import { Avatar } from "./ui";
+import { NotificationBell } from "../notifications/NotificationBell";
 
 /**
  * Schwebender Tooltip rechts neben dem Element. Wie <Tooltip side="right"> aus ui.tsx,
@@ -122,7 +123,8 @@ export default function ServerBar() {
           <ActionBtn title="App herunterladen" tip="App herunterladen" onClick={() => openModal("download")}><Download size={18} /></ActionBtn>
         )}
       </div>
-      <div className="w-full flex justify-center py-2.5" style={{ borderTop: "1px solid var(--separator)" }}>
+      <div className="w-full flex flex-col items-center gap-1 py-2.5" style={{ borderTop: "1px solid var(--separator)" }}>
+        <SideTip label="Benachrichtigungen"><NotificationBell /></SideTip>
         <SideTip label={<span className="flex items-center gap-1.5">Befehlspalette <kbd className="kbd">{MOD}</kbd><kbd className="kbd">K</kbd></span>}>
           <motion.button {...tileMotion} onClick={openPalette} aria-label="Befehlspalette öffnen"
             className="w-10 h-10 rounded-xl flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover transition-colors">

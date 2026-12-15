@@ -8,6 +8,7 @@ import { id } from "./ids.js";
 import { P, has } from "./perms.js";
 import { channelPerms } from "./access.js";
 import { createMessage, onMessage, serializeMessages } from "./messages.js";
+import { notify } from "./notify.js";
 import { emitToChannel } from "./realtime.js";
 import { tools as baseTools, type ToolCtx, type ToolDef, checkToolInput } from "./tools.js";
 import { anthropicSettings, connectorTools } from "./connectors.js";
@@ -49,6 +50,7 @@ export async function requestApproval(ctx: ToolCtx, tool: ToolDef, input: unknow
     channelId: ctx.channelId!, authorId: CLAUDE_ID, kind: "approval",
     content: `Freigabe nötig: **${tool.name}**`, data: { approvalId: aid, tool: tool.name, input, state: "pending" },
   });
+  void notify(ctx.userId, "approval", { title: "Claude wartet auf deine Freigabe", body: tool.name, link: { ...(ctx.guildId ? { guildId: ctx.guildId } : {}), channelId: ctx.channelId!, approvalId: aid }, guildId: ctx.guildId || null, dedupeKey: `approval:${aid}` });
   return { status: "approval_requested", approval_id: aid, note: "Ein Mensch muss im Chat auf „Freigeben“ klicken. Die Aktion wird dann automatisch ausgeführt." };
 }
 

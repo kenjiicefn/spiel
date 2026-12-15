@@ -17,6 +17,7 @@ import ProfilePage from "../settings/ProfilePage";
 import AppearancePage from "../settings/AppearancePage";
 import SoundsPage from "../settings/SoundsPage";
 import ClaudeAboPage from "../settings/ClaudeAboPage";
+import NotificationCenterPage from "../settings/NotificationCenterPage";
 import { UsernameGroup, TwoFactorGroup, TokenOptions } from "../settings/SecurityPage";
 import { Sparkles as ClaudeAboIcon } from "lucide-react";
 
@@ -33,6 +34,7 @@ const SECTIONS: SettingsSection[] = [
   { title: "App", items: [
     { id: "appearance", label: "Darstellung", icon: Palette, color: "#af52de", keywords: "theme hell dunkel automatisch farbe akzent schrift schriftgröße kompakt bewegung animation app-icon" },
     { id: "notify", label: "Benachrichtigungen", icon: Bell, color: "#ff3b30", keywords: "benachrichtigungston desktop erwähnung ton lautstärke" },
+    { id: "notify-center", label: "Zentrale & Push", icon: Bell, color: "#ff9500", keywords: "benachrichtigungen zentrale posteingang glocke push web-push fokus ruhezeiten nicht stören zusammenfassung installieren app pwa" },
     { id: "sounds", label: "Töne", icon: Volume2, color: "#ff2d55", keywords: "sound klang klangthema lautstärke klingelton anruf audio" },
     { id: "voice", label: "Sprache & Video", icon: Video, color: "#30b956", keywords: "mikrofon kamera push-to-talk rauschunterdrückung hintergrund weichzeichnen" },
   ] },
@@ -66,6 +68,7 @@ export default function UserSettings({ tab: initialTab }: { tab?: string } = {})
       {tab === "claude-abo" && <ClaudeAboPage item={item} />}
       {tab === "appearance" && <AppearancePage item={item} />}
       {tab === "notify" && <NotifyTab item={item} onOpenSounds={() => setTab("sounds")} />}
+      {tab === "notify-center" && <NotificationCenterPage item={item} />}
       {tab === "sounds" && <SoundsPage item={item} onOpenNotify={() => setTab("notify")} />}
       {tab === "voice" && <VoiceTab item={item} />}
       {tab === "premium" && <PremiumTab item={item} />}

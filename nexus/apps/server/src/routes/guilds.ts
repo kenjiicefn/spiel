@@ -9,9 +9,22 @@ import { guildPerms, requireGuildPerm, channelPerms, bad, forbid, notFound, audi
 import { emitToGuild, refreshGuildRooms, refreshRooms, presenceOf } from "../lib/realtime.js";
 import { ensureClaudeMember } from "../lib/claudeUser.js";
 import adminPlusRoutes from "./adminPlus.js";
+import notificationRoutes from "./notifications.js";
 import { topPosition, canManageRole, grantsOnlyOwn, planReorder } from "../lib/hierarchy.js";
 
+/** Medien-URL: relativer App-Pfad oder http(s)-Adresse ohne Leerzeichen/Anführungszeichen (landet in HTML-Attributen). */
+const mediaUrl = z.string().max(500).regex(/^(\/(?!\/)|https?:\/\/)[^\s"<>\\`]+$/, "Ungültige Adresse");
 const CHANNEL_TYPES = ["category", "text", "voice", "announcement", "forum", "stage", "database", "docs", "files", "claude"] as const;
+
+/** Rollen-Hierarchie auch bei Moderation: Wer nicht Besitzer ist, darf nur Mitglieder moderieren, deren höchste Rolle unter der eigenen liegt. */
+async function assertCanModerate(me: string, gid: string, target: string) {
+  if (me === target) return;
+  const [g] = await sql`SELECT owner_id FROM guilds WHERE id = ${gid}`;
+  if (g?.owner_id === me) return;
+  if (g?.owner_id === target) throw forbid("Der Besitzer kann nicht moderiert werden");
+  const tops = async (u: string) => topPosition(false, (await sql`SELECT r.position FROM roles r JOIN member_roles mr ON mr.role_id = r.id WHERE mr.guild_id = ${gid} AND mr.user_id = ${u}`) as any);
+  if ((await tops(target)) >= (await tops(me))) throw forbid("Dieses Mitglied steht auf oder über deiner höchsten Rolle");
+}
 
 export async function loadGuild(guildId: string, userId: string) {
   const [g] = await sql`SELECT * FROM guilds WHERE id = ${guildId}`;
@@ -30,6 +43,7 @@ export async function loadGuild(guildId: string, userId: string) {
 
 export default async function guildRoutes(app: FastifyInstance) {
   await app.register(adminPlusRoutes);
+  await app.register(notificationRoutes); // Benachrichtigungszentrale (Posteingang, Push)
   app.get("/api/guilds", async (req) => {
     const uid = await requireUser(req);
     const gs = await sql`SELECT g.id FROM guilds g JOIN members m ON m.guild_id = g.id WHERE m.user_id = ${uid} ORDER BY m.joined_at`;
@@ -139,6 +153,8 @@ export default async function guildRoutes(app: FastifyInstance) {
       guildBannerUrl: z.string().max(500).nullable().optional(), guildBio: z.string().max(190).nullable().optional(),
     }).parse(req.body);
     const perms = await guildPerms(me, gid);
+    const [tm] = await sql`SELECT 1 FROM members WHERE guild_id = ${gid} AND user_id = ${uid}`;
+    if (!tm) throw notFound("Mitglied nicht gefunden");
     const prof = Object.fromEntries(Object.entries({ nick: b.nick, guild_avatar_url: b.guildAvatarUrl, guild_banner_url: b.guildBannerUrl, guild_bio: b.guildBio }).filter(([, v]) => v !== undefined));
     if (Object.keys(prof).length) {
       if (me !== uid && !has(perms, P.MANAGE_GUILD)) throw forbid();
@@ -147,6 +163,9 @@ export default async function guildRoutes(app: FastifyInstance) {
     if (b.roleIds) {
       if (!has(perms, P.MANAGE_ROLES)) throw forbid();
       const [g] = await sql`SELECT owner_id FROM guilds WHERE id = ${gid}`;
+      // Nur Rollen dieses Servers (sonst ließen sich Rollen fremder Server zuweisen)
+      const own = new Set((await sql`SELECT id FROM roles WHERE guild_id = ${gid}`).map((r) => r.id as string));
+      if (b.roleIds.some((r) => r !== gid && !own.has(r))) throw bad("Unbekannte Rolle");
       if (g?.owner_id !== me) {
         // Hierarchie: nur Rollen unter der eigenen höchsten Rolle vergeben oder entziehen
         const all = await sql`SELECT id, position FROM roles WHERE guild_id = ${gid}`;
@@ -167,6 +186,7 @@ export default async function guildRoutes(app: FastifyInstance) {
     }
     if (b.timeoutMinutes !== undefined) {
       if (!has(perms, P.MODERATE_MEMBERS)) throw forbid();
+      await assertCanModerate(me, gid, uid);
       await sql`UPDATE members SET timeout_until = ${b.timeoutMinutes ? new Date(Date.now() + b.timeoutMinutes * 60000) : null} WHERE guild_id = ${gid} AND user_id = ${uid}`;
       await audit(gid, me, "member.timeout", uid, { minutes: b.timeoutMinutes });
     }
@@ -180,6 +200,7 @@ export default async function guildRoutes(app: FastifyInstance) {
     const [g] = await sql`SELECT owner_id FROM guilds WHERE id = ${gid}`;
     if (uid === g?.owner_id) throw bad("Der Besitzer kann nicht entfernt werden");
     if (me !== uid) await requireGuildPerm(me, gid, P.KICK_MEMBERS);
+    await assertCanModerate(me, gid, uid);
     const ban = (req.query as any).ban === "1";
     if (ban) {
       await requireGuildPerm(me, gid, P.BAN_MEMBERS);
@@ -470,7 +491,7 @@ export default async function guildRoutes(app: FastifyInstance) {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
     await requireGuildPerm(uid, gid, P.MANAGE_EMOJIS);
-    const b = z.object({ name: z.string().regex(/^[a-zA-Z0-9_]{2,32}$/), url: z.string().max(500), kind: z.enum(["emoji", "sticker"]).default("emoji"), animated: z.boolean().default(false) }).parse(req.body);
+    const b = z.object({ name: z.string().regex(/^[a-zA-Z0-9_]{2,32}$/), url: mediaUrl, kind: z.enum(["emoji", "sticker"]).default("emoji"), animated: z.boolean().default(false) }).parse(req.body);
     const eid = id();
     await sql`INSERT INTO emojis (id, guild_id, name, url, kind, animated) VALUES (${eid}, ${gid}, ${b.name}, ${b.url}, ${b.kind}, ${b.animated})`;
     emitToGuild(gid, "guild:update", { guildId: gid });
@@ -493,7 +514,7 @@ export default async function guildRoutes(app: FastifyInstance) {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
     await requireGuildPerm(uid, gid, P.MANAGE_EMOJIS);
-    const b = z.object({ name: z.string().min(1).max(32), url: z.string().max(500), emoji: z.string().max(16).optional() }).parse(req.body);
+    const b = z.object({ name: z.string().min(1).max(32), url: mediaUrl, emoji: z.string().max(16).optional() }).parse(req.body);
     const sid = id();
     await sql`INSERT INTO sounds (id, guild_id, name, url, emoji) VALUES (${sid}, ${gid}, ${b.name}, ${b.url}, ${b.emoji ?? "🔊"})`;
     emitToGuild(gid, "guild:update", { guildId: gid });

@@ -5,6 +5,7 @@ import { id } from "../../lib/ids.js";
 import { P, has } from "../../lib/perms.js";
 import { HttpError, bad, forbid, guildPerms, notFound } from "../../lib/access.js";
 import { emitToGuild, emitToUser } from "../../lib/realtime.js";
+import { notify } from "../../lib/notify.js";
 import { expandOccurrences, occurrencesBefore, parseDateInput, safeTz, summarizeTime, untilFromDate, wallClock, weekBounds as weekBoundsOf } from "./logic.js";
 
 export const changed = (gid: string, extra: Record<string, unknown> = {}) => emitToGuild(gid, "hub:update", { guildId: gid, module: "calendar", ...extra });
@@ -217,6 +218,7 @@ async function notifyInvites(gid: string, ev: any, userIds: string[], by: string
   if (!targets.length) return;
   const [u] = await sql`SELECT display_name FROM users WHERE id = ${by}`;
   for (const t of targets) emitToUser(t, "calendar:invite", { guildId: gid, eventId: ev.id, title: ev.title, start: new Date(ev.start_at).toISOString(), all_day: ev.all_day, by: u?.display_name ?? "Jemand" });
+  for (const t of targets) void notify(t, "invite", { title: `${u?.display_name ?? "Jemand"} hat dich zu „${ev.title}“ eingeladen`, body: new Date(ev.start_at).toLocaleString("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }), guildId: gid, actorId: by, link: { guildId: gid, hub: "calendar", eventId: ev.id }, dedupeKey: `invite:${ev.id}:${new Date(ev.start_at).getTime()}`, toast: false });
 }
 
 type Next = {
@@ -462,6 +464,7 @@ export async function setRsvp(uid: string, gid: string, rawId: string, status: (
   if (cur.created_by && cur.created_by !== uid) {
     const [u] = await sql`SELECT display_name FROM users WHERE id = ${uid}`;
     emitToUser(cur.created_by, "calendar:rsvp", { guildId: gid, eventId: cur.id, title: cur.title, start: new Date(cur.start_at).toISOString(), userId: uid, name: u?.display_name ?? "Jemand", status });
+    if (status !== "needs-action") void notify(cur.created_by, "rsvp", { title: `${u?.display_name ?? "Jemand"} ${status === "accepted" ? "hat zugesagt" : status === "declined" ? "hat abgesagt" : "hat mit „Vielleicht“ geantwortet"}`, body: cur.title, guildId: gid, actorId: uid, link: { guildId: gid, hub: "calendar", eventId: cur.id }, toast: false });
   }
   changed(gid);
   return getEventFull(gid, cur.id);
