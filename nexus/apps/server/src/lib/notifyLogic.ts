@@ -131,7 +131,9 @@ export function digestText(opts: { unread: Partial<Record<Category, number>>; du
   const parts: string[] = [];
   if (opts.overdue) parts.push(`${opts.overdue} überfällige Aufgabe${opts.overdue === 1 ? "" : "n"}`);
   if (opts.dueToday) parts.push(`${opts.dueToday} heute fällig`);
-  for (const c of CATEGORIES) { const n = opts.unread[c] ?? 0; if (n) parts.push(`${n} ${CATEGORY_LABEL[c]}`); }
+  const ONE: Record<string, string> = { mentions: "Erwähnung", assignments: "Zuweisung", due: "Fälligkeit", commitments: "Zusage", approvals: "Freigabe", system: "Systemhinweis" };
+  const MANY: Record<string, string> = { mentions: "Erwähnungen", assignments: "Zuweisungen", due: "Fälligkeiten", commitments: "Zusagen", approvals: "Freigaben", system: "Systemhinweise" };
+  for (const c of CATEGORIES) { const n = opts.unread[c] ?? 0; if (n) parts.push(`${n} ${n === 1 ? (ONE[c] ?? CATEGORY_LABEL[c]) : (MANY[c] ?? CATEGORY_LABEL[c])}`); }
   return { title: "Deine Tageszusammenfassung", body: parts.join(" · ") };
 }
 

@@ -113,7 +113,7 @@ describe("Inhalte", () => {
   it("Tageszusammenfassung", () => {
     expect(digestText({ unread: {}, dueToday: 0, overdue: 0 })).toBeNull();
     const d = digestText({ unread: { mentions: 2, approvals: 1 }, dueToday: 3, overdue: 1 })!;
-    expect(d.body).toBe("1 überfällige Aufgabe · 3 heute fällig · 2 Erwähnungen · 1 Freigaben");
+    expect(d.body).toBe("1 überfällige Aufgabe · 3 heute fällig · 2 Erwähnungen · 1 Freigabe");
   });
   it("Zusammenfassung ist einmal pro Tag und erst ab der Uhrzeit fällig", () => {
     const p = defaultPrefs(); p.digest = { enabled: true, time: "08:00" };
