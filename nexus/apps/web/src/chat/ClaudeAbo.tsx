@@ -1,7 +1,7 @@
 // Claude über das eigene Abo im Chat: Live-Status einer Antwort („Claude denkt …“, Abbrechen),
 // Hinweis-Knopf zur Einrichtung und „Neuer Chat“ für Claude-Kanäle.
 import { useState } from "react";
-import { Square, Sparkles, SquarePen, Settings2, Ban } from "lucide-react";
+import { Square, Sparkles, SquarePen, Settings2, Ban, RefreshCw } from "lucide-react";
 import { api } from "../api";
 import { useStore } from "../store";
 import { Button, IconButton, toast } from "../components/ui";
@@ -9,7 +9,7 @@ import { motion, AnimatePresence, tween, DUR } from "../design/motion";
 import { playUi } from "../design/sounds";
 import { ImportSessionButton } from "./ClaudeSessions";
 
-type Abo = { runId: string; state: "queued" | "running" | "done" | "cancelled" | "error" | "continued"; requester: string; requesterName?: string; activity?: string; ms?: number; tools?: number };
+type Abo = { runId: string; state: "queued" | "running" | "done" | "cancelled" | "error" | "continued"; requester: string; requesterName?: string; activity?: string; ms?: number; tools?: number; trigger?: string };
 
 const ACT_LABEL = (a?: string) => {
   if (!a) return "denkt nach";
@@ -35,6 +35,13 @@ export function AboStatus({ m, me, canManage }: { m: any; me: any; canManage: bo
   if (!abo || abo.state === "continued") return null;
   const live = abo.state === "queued" || abo.state === "running";
   const mayCancel = live && (abo.requester === me?.id || canManage);
+  const regenerate = async () => {
+    setBusy(true);
+    try { await api(`/channels/${m.channelId}/claude-abo/regenerate`, { body: { messageId: m.id } }); playUi("tap"); }
+    catch (e: any) { toast(e.message); }
+    setBusy(false);
+  };
+  const mayRegen = abo.requester === me?.id && !!abo.trigger && ["done", "error", "cancelled"].includes(abo.state);
   const cancel = async () => {
     setBusy(true);
     try { await api(`/claude-abo/runs/${abo.runId}/cancel`, { body: {} }); playUi("tap"); }
@@ -61,11 +68,14 @@ export function AboStatus({ m, me, canManage }: { m: any; me: any; canManage: bo
         </motion.div>
       ) : abo.state === "cancelled" ? (
         <motion.div key="cancel" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-1 inline-flex items-center gap-1.5 text-[11.5px] text-fg-subtle">
-          <Ban size={11} />Abgebrochen
+          <Ban size={11} /><span>Abgebrochen</span>
+          {mayRegen && <button type="button" onClick={regenerate} disabled={busy} className="ml-2 inline-flex items-center gap-1 hover:text-fg transition-colors"><RefreshCw size={11} />Neu generieren</button>}
         </motion.div>
       ) : abo.state === "done" && abo.requesterName ? (
         <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-1 inline-flex items-center gap-1 text-[11.5px] text-fg-subtle select-none" title={abo.ms ? `${(abo.ms / 1000).toFixed(1)} s${abo.tools ? ` · ${abo.tools} Werkzeug${abo.tools === 1 ? "" : "e"}` : ""}` : undefined}>
           <Sparkles size={10} className="text-claude/70" />über das Claude-Abo von {abo.requesterName}
+          {abo.tools ? <span className="ml-1.5">· {abo.tools} Werkzeug{abo.tools === 1 ? "" : "e"}</span> : null}
+          {mayRegen && <button type="button" onClick={regenerate} disabled={busy} title="Antwort neu generieren" className="ml-2 inline-flex items-center gap-1 hover:text-fg transition-colors disabled:opacity-50"><RefreshCw size={11} />Neu generieren</button>}
         </motion.div>
       ) : null}
     </AnimatePresence>

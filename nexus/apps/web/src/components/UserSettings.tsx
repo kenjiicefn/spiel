@@ -17,6 +17,7 @@ import ProfilePage from "../settings/ProfilePage";
 import AppearancePage from "../settings/AppearancePage";
 import SoundsPage from "../settings/SoundsPage";
 import ClaudeAboPage from "../settings/ClaudeAboPage";
+import { UsernameGroup, TwoFactorGroup, TokenOptions } from "../settings/SecurityPage";
 import { Sparkles as ClaudeAboIcon } from "lucide-react";
 
 const savePrefs = async (prefs: Record<string, any>) => { await api("/me", { method: "PATCH", body: { prefs } }); await useStore.getState().loadMe(); };
@@ -82,8 +83,8 @@ function AccountTab({ item }: { item: SettingsItem }) {
   return (
     <div>
       <PageHeader item={item} title="Mein Account" description="Anmeldung, Sicherheit und dein Online-Status." />
+      <UsernameGroup />
       <Group>
-        <Row label="Benutzername" description="Damit meldest du dich an. Andere finden dich darüber."><code className="text-[13px] text-fg-strong bg-bg-3 rounded-md px-2 py-1">{me.username}</code></Row>
         {me.created_at && <Row label="Dabei seit"><span className="text-[13px] text-fg-muted">{new Date(me.created_at).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })}</span></Row>}
       </Group>
       <Group title="Online-Status" description="„Bitte nicht stören“ schaltet Benachrichtigungen und Töne bei Erwähnungen stumm.">
@@ -107,28 +108,7 @@ function AccountTab({ item }: { item: SettingsItem }) {
           </div>
         </Pad>
       </Group>
-      <Group title="Zwei-Faktor-Authentifizierung">
-        <Row label={me.totp_enabled ? "2FA ist aktiv" : "2FA ist aus"} description={me.totp_enabled ? "Bei der Anmeldung fragen wir zusätzlich nach einem Code aus deiner Authenticator-App." : "Schütze deinen Account mit einem Code aus einer Authenticator-App (1Password, Aegis, Google Authenticator …)."}
-          icon={<span className={`w-9 h-9 rounded-full flex items-center justify-center ${me.totp_enabled ? "bg-ok/15 text-ok" : "bg-bg-3 text-fg-muted"}`}><ShieldCheck size={17} /></span>}>
-          {me.totp_enabled
-            ? <Button kind="secondary" onClick={async () => { if (await confirmDialog({ title: "2FA deaktivieren?", text: "Dein Account ist danach nur noch durch das Passwort geschützt.", confirm: "Deaktivieren", danger: true })) api("/me/2fa/disable", { body: {} }).then(loadMe); }}>2FA deaktivieren</Button>
-            : !totp && <Button onClick={async () => setTotp(await api("/me/2fa/setup", { body: {} }))}>2FA einrichten</Button>}
-        </Row>
-        {totp && !me.totp_enabled && (
-          <Pad>
-            <p className="text-[13px] text-fg-muted mb-2">1. Füge diesen Schlüssel in deiner Authenticator-App hinzu oder <a href={totp.uri} className="text-[var(--link)] hover:underline">öffne ihn direkt</a>:</p>
-            <div className="flex items-center gap-2 mb-4">
-              <code className="flex-1 bg-bg-0 rounded-lg px-3 py-2 break-all text-[13px] font-mono tracking-wider text-fg-strong">{totp.secret}</code>
-              <IconButton label="Schlüssel kopieren" onClick={() => { navigator.clipboard.writeText(totp.secret); toast("Kopiert"); }}><Copy size={15} /></IconButton>
-            </div>
-            <p className="text-[13px] text-fg-muted mb-2">2. Gib den 6-stelligen Code aus der App ein:</p>
-            <div className="flex gap-2 items-start">
-              <Input value={code} onChange={(e: any) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="123456" inputMode="numeric" className="w-36 tracking-[0.3em] font-mono" wrapClassName="!mb-0" />
-              <Button disabled={code.length !== 6} onClick={() => api("/me/2fa/enable", { body: { secret: totp.secret, code } }).then(() => { setTotp(null); setCode(""); loadMe(); toast("2FA aktiv"); }).catch((e) => toast(e.message))}>Aktivieren</Button>
-            </div>
-          </Pad>
-        )}
-      </Group>
+      <TwoFactorGroup />
     </div>
   );
 }
@@ -330,11 +310,12 @@ function PremiumTab({ item }: { item: SettingsItem }) {
 function ApiTab({ item }: { item: SettingsItem }) {
   const [tokens, setTokens] = useState<any[] | null>(null);
   const [name, setName] = useState("Claude Code");
+  const [scope, setScope] = useState("write"); const [days, setDays] = useState("90");
   const [fresh, setFresh] = useState<string | null>(null);
   const load = async () => setTokens(await api("/me/tokens"));
   useEffect(() => { load(); }, []);
   const origin = (window as any).nexusDesktop?.serverUrl ?? location.origin;
-  const create = async () => { const r = await api("/me/tokens", { body: { name } }); setFresh(r.token); load(); };
+  const create = async () => { const r = await api("/me/tokens", { body: { name, scope, expiresDays: days ? Number(days) : null } }).catch((e) => { toast(e.message); return null; }); if (r) { setFresh(r.token); load(); } };
   const tok = fresh ?? "<DEIN_TOKEN>";
   const copy = (s: string) => { navigator.clipboard.writeText(s); toast("Kopiert"); };
   const mcpCmd = `claude mcp add --transport http nexus ${origin}/mcp --header "Authorization: Bearer ${tok}"`;
@@ -350,6 +331,7 @@ function ApiTab({ item }: { item: SettingsItem }) {
             <div className="flex-1"><Input label="Token-Name" value={name} onChange={(e: any) => setName(e.target.value)} placeholder="z. B. Claude Code Laptop" /></div>
             <Button className="mb-3" onClick={create} disabled={!name.trim()}>Token erstellen</Button>
           </div>
+          <TokenOptions scope={scope} setScope={setScope} days={days} setDays={setDays} />
         </Pad>
         {fresh && (
           <div className="mx-4 mb-4 rounded-xl p-3 border border-ok/40 bg-ok/10">
@@ -366,7 +348,7 @@ function ApiTab({ item }: { item: SettingsItem }) {
         {tokens === null && <div className="p-4"><div className="skeleton h-5 w-1/2" /></div>}
         {tokens?.length === 0 && <div className="px-4 py-6 text-center text-[13px] text-fg-muted">Noch keine Tokens. Erstelle oben einen für Claude Code oder die Claude-Brücke.</div>}
         {tokens?.map((t) => (
-          <Row key={t.id} label={t.name} description={`erstellt ${fmtTime(t.created_at)}${t.last_used_at ? ` · zuletzt genutzt ${fmtTime(t.last_used_at)}` : " · noch nie genutzt"}`}
+          <Row key={t.id} label={t.name} description={`${({ read: "Nur lesen", write: "Lesen & schreiben", full: "Voller Zugriff" } as any)[t.scope] ?? t.scope} · ${t.expired ? "abgelaufen" : t.expires_at ? `gültig bis ${new Date(t.expires_at).toLocaleDateString("de-DE")}` : "unbegrenzt"} · erstellt ${fmtTime(t.created_at)}${t.last_used_at ? ` · zuletzt genutzt ${fmtTime(t.last_used_at)}` : " · noch nie genutzt"}`}
             icon={<span className="w-8 h-8 rounded-lg bg-bg-3 flex items-center justify-center text-fg-muted"><KeyRound size={14} /></span>}>
             <IconButton label="Token widerrufen" tone="danger" onClick={() => del(t)}><Trash2 size={15} /></IconButton>
           </Row>

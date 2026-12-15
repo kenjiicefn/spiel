@@ -1,7 +1,7 @@
 // Server-Einstellungen: Vollbild mit Glas-Seitenleiste (wie die Nutzer-Einstellungen).
 import { useEffect, useState } from "react";
 import {
-  Trash2, Play, Copy, Settings, BarChart3, Shield, Users, Smile, Volume2, Sparkles, Zap, Link2, ScrollText, Plus, Search, Upload, Check, Clock, Webhook, Plug, KeyRound,
+  Trash2, Play, Copy, Settings, BarChart3, Shield, Users, Smile, Volume2, Sparkles, Zap, Link2, ScrollText, Plus, Search, Upload, Check, Clock, Webhook, Plug, KeyRound, Server, ShieldAlert, Brain, CalendarClock,
 } from "lucide-react";
 import { useStore, P, can } from "../store";
 import { api, fmtTime } from "../api";
@@ -9,6 +9,7 @@ import { Button, IconButton, Input, Textarea, Switch, Avatar, Select, Badge, Seg
 import { uploadAsset } from "./Modals";
 import Insights from "./Insights";
 import RolesPage from "../settings/RolesPage";
+import { InvitesPage, AuditPage, ModerationPage, ClaudeMemoryPage, ClaudeSchedulesPage, OpsPage } from "../settings/AdminPages";
 import { SettingsShell, PageHeader, Group, Row, Pad, Slider, DropZone, SaveBar, type SettingsItem, type SettingsSection } from "../settings/kit";
 import { ImageCropper, type CropKind } from "../settings/ImageCropper";
 
@@ -17,12 +18,14 @@ const TABS: { title: string; items: Tab[] }[] = [
   { title: "Allgemein", items: [
     { id: "overview", label: "Übersicht", icon: Settings, color: "#8e8e93", perm: P.MANAGE_GUILD, keywords: "name icon banner beschreibung vanity tag splash audio bitrate" },
     { id: "insights", label: "Statistiken", icon: BarChart3, color: "#0a84ff", perm: P.MANAGE_GUILD, wide: true, keywords: "server-statistiken aktivität nachrichten effektivität claude kosten" },
-    { id: "invites", label: "Einladungen", icon: Link2, color: "#32ade6", perm: P.MANAGE_GUILD, keywords: "einladungslink code" },
+    { id: "invites", label: "Einladungen", icon: Link2, color: "#32ade6", perm: P.MANAGE_GUILD, keywords: "einladungslink code limit ablauf nutzung" },
+    { id: "ops", label: "Betrieb", icon: Server, color: "#636366", perm: P.ADMINISTRATOR, keywords: "docker datenbank backup sicherung update logs" },
   ] },
   { title: "Mitglieder", items: [
     { id: "roles", label: "Rollen", icon: Shield, color: "#ff9f0a", perm: P.MANAGE_ROLES, keywords: "berechtigungen rechte farbe admin hierarchie reihenfolge vorlagen", wide: true },
     { id: "members", label: "Mitglieder", icon: Users, color: "#30b956", perm: P.KICK_MEMBERS, keywords: "kicken bannen timeout rollen" },
-    { id: "audit", label: "Audit-Log", icon: ScrollText, color: "#636366", perm: P.MANAGE_GUILD, keywords: "protokoll verlauf änderungen" },
+    { id: "moderation", label: "Moderation", icon: ShieldAlert, color: "#ff3b30", perm: P.MANAGE_GUILD, keywords: "auto-mod automod wörter links spam erwähnungen filter" },
+    { id: "audit", label: "Audit-Log", icon: ScrollText, color: "#636366", perm: P.MANAGE_GUILD, keywords: "protokoll verlauf änderungen export csv filter" },
   ] },
   { title: "Inhalte", items: [
     { id: "emojis", label: "Emojis & Sticker", icon: Smile, color: "#ffcc00", perm: P.MANAGE_EMOJIS, keywords: "emoji sticker hochladen" },
@@ -30,6 +33,8 @@ const TABS: { title: string; items: Tab[] }[] = [
   ] },
   { title: "Claude & Automatisierung", items: [
     { id: "claude", label: "Claude & Konnektoren", icon: Sparkles, color: "#d97757", perm: P.MANAGE_CONNECTORS, keywords: "api key anthropic mcp webhook werkzeuge" },
+    { id: "claude-memory", label: "Gedächtnis & Anweisungen", icon: Brain, color: "#d97757", perm: P.MANAGE_GUILD, keywords: "claude gedächtnis memory anweisungen instruktionen notizen kanal" },
+    { id: "claude-schedules", label: "Geplante Aufgaben", icon: CalendarClock, color: "#af52de", perm: P.USE_CLAUDE, keywords: "claude zeitplan montag wöchentlich nutzung limits tokens" },
     { id: "automations", label: "Automationen", icon: Zap, color: "#af52de", perm: P.MANAGE_CONNECTORS, keywords: "zeitplan täglich webhook auslöser" },
   ] },
 ];
@@ -60,8 +65,12 @@ export default function GuildSettings({ guild: initial, tab: initialTab }: { gui
       {tab === "sounds" && <Sounds guild={guild} item={item} />}
       {tab === "claude" && <ClaudeTab guild={guild} item={item} />}
       {tab === "automations" && <Automations guild={guild} item={item} />}
-      {tab === "invites" && <Invites guild={guild} item={item} />}
-      {tab === "audit" && <Audit guild={guild} item={item} />}
+      {tab === "invites" && <InvitesPage guild={guild} item={item} />}
+      {tab === "audit" && <AuditPage guild={guild} item={item} />}
+      {tab === "moderation" && <ModerationPage guild={guild} item={item} />}
+      {tab === "claude-memory" && <ClaudeMemoryPage guild={guild} item={item} />}
+      {tab === "claude-schedules" && <ClaudeSchedulesPage guild={guild} item={item} />}
+      {tab === "ops" && <OpsPage guild={guild} item={item} />}
     </SettingsShell>
   );
 }
@@ -406,49 +415,6 @@ function Automations({ guild, item }: { guild: any; item: SettingsItem }) {
             </div>
           );
         })}
-      </Group>
-    </div>
-  );
-}
-
-function Invites({ guild, item }: { guild: any; item: SettingsItem }) {
-  const [list, setList] = useState<any[] | null>(null);
-  const load = () => api(`/guilds/${guild.id}/invites`).then(setList);
-  useEffect(() => { load(); }, []);
-  const create = async () => { const r = await api(`/guilds/${guild.id}/invites`, { body: { expiresHours: 168 } }); navigator.clipboard?.writeText(`${location.origin}/invite/${r.code}`).catch(() => {}); toast("Einladungslink kopiert"); load(); };
-  return (
-    <div>
-      <PageHeader item={item} title="Einladungen" description="Alle aktiven Einladungslinks dieses Servers." actions={<Button icon={<Plus size={15} />} onClick={create}>Neuer Link</Button>} />
-      <Group>
-        {list === null && <div className="p-4"><div className="skeleton h-5 w-1/2" /></div>}
-        {list?.length === 0 && <EmptyState icon={<Link2 size={24} />} title="Keine aktiven Einladungen" text="Erstelle einen Link und schick ihn deinem Team." />}
-        {list?.map((i) => (
-          <Row key={i.code} label={<code className="font-mono">{i.code}</code>} description={`${i.uses}${i.max_uses ? ` von ${i.max_uses}` : ""} Nutzungen · ${i.expires_at ? `gültig bis ${fmtTime(i.expires_at)}` : "unbegrenzt gültig"}`}
-            icon={<span className="w-8 h-8 rounded-lg bg-bg-3 flex items-center justify-center text-fg-muted"><Link2 size={14} /></span>}>
-            <IconButton label="Link kopieren" onClick={() => { navigator.clipboard.writeText(`${location.origin}/invite/${i.code}`); toast("Kopiert"); }}><Copy size={15} /></IconButton>
-          </Row>
-        ))}
-      </Group>
-    </div>
-  );
-}
-
-function Audit({ guild, item }: { guild: any; item: SettingsItem }) {
-  const [list, setList] = useState<any[] | null>(null);
-  useEffect(() => { api(`/guilds/${guild.id}/audit-log`).then(setList); }, []);
-  return (
-    <div>
-      <PageHeader item={item} title="Audit-Log" description="Wer hat wann was geändert." />
-      <Group>
-        {list === null && <div className="p-4"><div className="skeleton h-5 w-1/2" /></div>}
-        {list?.length === 0 && <div className="px-4 py-8 text-center text-[13px] text-fg-muted">Noch keine Einträge.</div>}
-        {list?.map((a) => (
-          <div key={a.id} className="flex items-center gap-3 px-4 py-2.5 text-[13px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" />
-            <span className="flex-1 min-w-0 truncate"><b className="text-fg-strong font-medium">{a.actor_name ?? "System"}</b> <span className="text-fg">{a.action}</span> <span className="text-fg-muted">{a.target}</span></span>
-            <span className="text-[12px] text-fg-subtle tabular-nums shrink-0">{fmtTime(a.at)}</span>
-          </div>
-        ))}
       </Group>
     </div>
   );
