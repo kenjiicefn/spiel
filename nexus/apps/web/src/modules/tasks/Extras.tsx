@@ -1,4 +1,5 @@
 // Aufgaben+: Dialoge für Labels, Vorlagen, Regeln sowie CSV-Import/Export.
+import { t as tr, getLocale } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRightLeft, Download, FileUp, FolderPlus, LayoutTemplate, Plus, Tag, Trash2, Upload, Workflow, Pencil, Check } from "lucide-react";
 import { api, BASE } from "../../api";
@@ -16,15 +17,15 @@ export function LabelsModal({ guildId, labels, onClose, onChanged }: { guildId: 
   const run = async (fn: () => Promise<any>) => { try { await fn(); onChanged(); } catch (e: any) { toast(e.message, { kind: "error" }); } };
   const setColor = (l: string, c: string) => run(() => api(`${base}/color`, { method: "PUT", body: { name: l, color: c } }));
   const rename = (l: string) => { const n = name.trim(); setEdit(null); if (n && n !== l) run(() => api(`${base}/rename`, { body: { from: l, to: n } })); };
-  const del = async (l: string) => { if (await confirmDialog({ title: `Label „${l}“ löschen?`, text: "Es wird von allen Aufgaben entfernt.", confirm: "Löschen", danger: true })) run(() => api(`${base}?name=${encodeURIComponent(l)}`, { method: "DELETE" })); };
+  const del = async (l: string) => { if (await confirmDialog({ title: tr("tasksExtras.label_l_loeschen", { l }), text: tr("tasksExtras.es_wird_von_allen_aufgaben"), confirm: tr("chatChatPanel.loeschen"), danger: true })) run(() => api(`${base}?name=${encodeURIComponent(l)}`, { method: "DELETE" })); };
   const add = () => { const n = newName.trim(); if (!n) return; setNewName(""); run(() => api(`${base}/color`, { method: "PUT", body: { name: n, color: PROJECT_COLORS[Math.floor(Math.random() * 8)] } })); };
   return (
-    <Modal size="md" icon={<Tag size={18} />} title="Labels" subtitle="Farben und Namen für den ganzen Server." onClose={onClose}>
+    <Modal size="md" icon={<Tag size={18} />} title="Labels" subtitle={tr("tasksExtras.farben_und_namen_fuer_den")} onClose={onClose}>
       <div className="flex gap-2 mb-3">
-        <Input aria-label="Neues Label" value={newName} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} placeholder="Neues Label …" wrapClassName="flex-1" maxLength={32} />
-        <Button icon={<Plus size={15} />} onClick={add} disabled={!newName.trim()} sound={false}>Anlegen</Button>
+        <Input aria-label={tr("tasksExtras.neues_label_2")} value={newName} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} placeholder={tr("tasksExtras.neues_label")} wrapClassName="flex-1" maxLength={32} />
+        <Button icon={<Plus size={15} />} onClick={add} disabled={!newName.trim()} sound={false}>{tr("connectorsProviderSheet.anlegen")}</Button>
       </div>
-      {labels.length === 0 ? <EmptyState icon={<Tag size={22} />} title="Noch keine Labels" text="Labels vergibst du in der Aufgabe – oder legst sie hier vorab an." /> : (
+      {labels.length === 0 ? <EmptyState icon={<Tag size={22} />} title={tr("tasksExtras.noch_keine_labels")} text={tr("tasksExtras.labels_vergibst_du_in_der")} /> : (
         <div className="-mx-2 space-y-0.5">
           {labels.map((l) => (
             <div key={l.label} className="flex items-center gap-2 px-2 h-11 md:h-10 rounded-lg hover:bg-bg-hover group">
@@ -33,10 +34,10 @@ export function LabelsModal({ guildId, labels, onClose, onChanged }: { guildId: 
                 <input autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={() => rename(l.label)} onKeyDown={(e) => { if (e.key === "Enter") rename(l.label); if (e.key === "Escape") setEdit(null); }}
                   className="flex-1 h-8 px-2 rounded-lg bg-bg-3 border border-[var(--separator)] text-[13.5px] text-fg-strong outline-none focus:ring-2 ring-brand/40" maxLength={32} />
               ) : <span className="flex-1 truncate text-[14px] text-fg-strong">{l.label}</span>}
-              <span className="text-[12px] text-fg-muted tabular-nums">{l.count} {l.count === 1 ? "Aufgabe" : "Aufgaben"}</span>
+              <span className="text-[12px] text-fg-muted tabular-nums">{l.count} {l.count === 1 ? tr("calendarEventDialog.aufgabe") : tr("crmDetail.aufgaben")}</span>
               <span className="flex md:opacity-0 group-hover:opacity-100 focus-within:opacity-100">
-                <IconButton size="sm" label="Umbenennen" onClick={() => { setEdit(l.label); setName(l.label); }}><Pencil size={14} /></IconButton>
-                <IconButton size="sm" label="Löschen" tone="danger" onClick={() => del(l.label)}><Trash2 size={14} /></IconButton>
+                <IconButton size="sm" label={tr("tasksExtras.umbenennen")} onClick={() => { setEdit(l.label); setName(l.label); }}><Pencil size={14} /></IconButton>
+                <IconButton size="sm" label={tr("chatChatPanel.loeschen")} tone="danger" onClick={() => del(l.label)}><Trash2 size={14} /></IconButton>
               </span>
             </div>
           ))}
@@ -50,7 +51,7 @@ export function ColorDot({ color, onPick }: { color: string; onPick: (c: string)
   const [open, setOpen] = useState(false);
   return (
     <span className="relative">
-      <button type="button" aria-label="Farbe ändern" onClick={() => setOpen((o) => !o)} className="w-5 h-5 rounded-full press shrink-0" style={{ background: color, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / .12)" }} />
+      <button type="button" aria-label={tr("tasksExtras.farbe_aendern")} onClick={() => setOpen((o) => !o)} className="w-5 h-5 rounded-full press shrink-0" style={{ background: color, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / .12)" }} />
       {open && (
         <span className="absolute left-0 top-7 z-20 glass-strong rounded-xl p-2 shadow-2 grid grid-cols-5 gap-1.5 w-[148px]">
           {PROJECT_COLORS.map((c) => (
@@ -110,40 +111,40 @@ export function TemplatesModal({ guildId, projects, currentProject, onClose, onC
     try {
       const body: any = { kind: tab, name: name.trim(), data: tab === "project" ? { project: { color, description: desc }, tasks: parseTemplateLines(text) } : { title: text.trim() || name.trim(), description: desc } };
       if (cur) await api(`/guilds/${guildId}/tasks/templates/${cur.id}`, { method: "PATCH", body }); else await api(`/guilds/${guildId}/tasks/templates`, { body });
-      toast("Vorlage gespeichert", { kind: "success" }); setMode("list"); load();
+      toast(tr("crmTemplates.vorlage_gespeichert"), { kind: "success" }); setMode("list"); load();
     } catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
   };
   const fromCurrent = async () => {
     if (!fromProject || !name.trim()) return;
     setBusy(true);
-    try { await api(`/guilds/${guildId}/tasks/templates`, { body: { kind: "project", name: name.trim(), data: {}, from_project: fromProject } }); toast("Projekt als Vorlage gespeichert", { kind: "success" }); setMode("list"); load(); }
+    try { await api(`/guilds/${guildId}/tasks/templates`, { body: { kind: "project", name: name.trim(), data: {}, from_project: fromProject } }); toast(tr("tasksExtras.projekt_als_vorlage_gespeichert"), { kind: "success" }); setMode("list"); load(); }
     catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
   };
-  const del = async (t: Tpl) => { if (await confirmDialog({ title: `Vorlage „${t.name}“ löschen?`, confirm: "Löschen", danger: true })) { await api(`/guilds/${guildId}/tasks/templates/${t.id}`, { method: "DELETE" }).catch((e) => toast(e.message, { kind: "error" })); load(); } };
+  const del = async (t: Tpl) => { if (await confirmDialog({ title: tr("tasksExtras.vorlage_name_loeschen", { name: t.name }), confirm: tr("chatChatPanel.loeschen"), danger: true })) { await api(`/guilds/${guildId}/tasks/templates/${t.id}`, { method: "DELETE" }).catch((e) => toast(e.message, { kind: "error" })); load(); } };
   const use = async () => {
     if (!cur) return;
     setBusy(true);
     try {
       const r: any = await api(`/guilds/${guildId}/tasks/templates/${cur.id}/use`, { body: { name: useName.trim() || undefined, start, project_id: currentProject && currentProject !== "all" && currentProject !== "none" ? currentProject : undefined } });
-      toast(cur.kind === "project" ? `Projekt „${r.project.name}“ mit ${r.created} Aufgaben erstellt` : `${r.key} angelegt`, { kind: "success" });
+      toast(cur.kind === "project" ? tr("tasksExtras.projekt_name_mit_created_aufgaben", { name: r.project.name, created: r.created }) : `${r.key} angelegt`, { kind: "success" });
       onCreated(cur.kind === "project" ? r.project.id : undefined); onClose();
     } catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
   };
 
   return (
     <Modal size="lg" icon={<LayoutTemplate size={18} />} onClose={onClose}
-      title={mode === "list" ? "Vorlagen" : mode === "use" ? `„${cur?.name}“ verwenden` : cur ? "Vorlage bearbeiten" : "Neue Vorlage"}
-      subtitle={mode === "list" ? "Wiederkehrende Abläufe mit einem Klick starten." : undefined}>
+      title={mode === "list" ? tr("crmView.vorlagen") : mode === "use" ? `„${cur?.name}“ verwenden` : cur ? tr("crmTemplates.vorlage_bearbeiten") : tr("crmTemplates.neue_vorlage")}
+      subtitle={mode === "list" ? tr("tasksExtras.wiederkehrende_ablaeufe_mit_einem_klick") : undefined}>
       {mode === "list" && (
         <div>
           <div className="flex items-center gap-3 mb-3">
-            <Segmented size="sm" value={tab} onChange={setTab} options={[{ value: "project", label: "Projektvorlagen" }, { value: "task", label: "Aufgabenvorlagen" }]} />
+            <Segmented size="sm" value={tab} onChange={setTab} options={[{ value: "project", label: tr("tasksExtras.projektvorlagen") }, { value: "task", label: tr("tasksExtras.aufgabenvorlagen") }]} />
             <div className="flex-1" />
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => openEdit(null)} sound={false}>Neue Vorlage</Button>
+            <Button size="sm" icon={<Plus size={14} />} onClick={() => openEdit(null)} sound={false}>{tr("crmTemplates.neue_vorlage")}</Button>
           </div>
           {list === null ? <div className="h-24" /> : shown.length === 0 ? (
-            <EmptyState icon={<LayoutTemplate size={24} />} title={tab === "project" ? "Noch keine Projektvorlagen" : "Noch keine Aufgabenvorlagen"}
-              text={tab === "project" ? "Speichere ein bestehendes Projekt als Vorlage oder lege eine neue an – z. B. „Kunden-Onboarding“." : "Z. B. „Monatsabschluss“ mit Beschreibung und Checkliste."} />
+            <EmptyState icon={<LayoutTemplate size={24} />} title={tab === "project" ? tr("tasksExtras.noch_keine_projektvorlagen") : tr("tasksExtras.noch_keine_aufgabenvorlagen")}
+              text={tab === "project" ? tr("tasksExtras.speichere_ein_bestehendes_projekt_als") : tr("tasksExtras.z_b_monatsabschluss_mit_beschreibung")} />
           ) : (
             <div className="-mx-2 space-y-0.5">
               {shown.map((t, i) => (
@@ -154,10 +155,10 @@ export function TemplatesModal({ guildId, projects, currentProject, onClose, onC
                     <div className="text-[12px] text-fg-muted">{t.kind === "project" ? `${countT(t.data.tasks)} Aufgaben` : t.data.title}</div>
                   </div>
                   <span className="flex md:opacity-0 group-hover:opacity-100 focus-within:opacity-100">
-                    <IconButton size="sm" label="Bearbeiten" onClick={() => { setTab(t.kind); openEdit(t); }}><Pencil size={14} /></IconButton>
-                    <IconButton size="sm" label="Löschen" tone="danger" onClick={() => del(t)}><Trash2 size={14} /></IconButton>
+                    <IconButton size="sm" label={tr("chatMessageItem.bearbeiten")} onClick={() => { setTab(t.kind); openEdit(t); }}><Pencil size={14} /></IconButton>
+                    <IconButton size="sm" label={tr("chatChatPanel.loeschen")} tone="danger" onClick={() => del(t)}><Trash2 size={14} /></IconButton>
                   </span>
-                  <Button size="sm" kind="secondary" onClick={() => { setCur(t); setUseName(""); setStart(today()); setMode("use"); }} sound={false}>Verwenden</Button>
+                  <Button size="sm" kind="secondary" onClick={() => { setCur(t); setUseName(""); setStart(today()); setMode("use"); }} sound={false}>{tr("tasksExtras.verwenden")}</Button>
                 </motion.div>
               ))}
             </div>
@@ -166,40 +167,40 @@ export function TemplatesModal({ guildId, projects, currentProject, onClose, onC
       )}
       {mode === "edit" && (
         <div>
-          <Input label="Name der Vorlage" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder={tab === "project" ? "z. B. Kunden-Onboarding" : "z. B. Monatsabschluss"} maxLength={80} />
+          <Input label={tr("tasksExtras.name_der_vorlage")} autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder={tab === "project" ? "z. B. Kunden-Onboarding" : "z. B. Monatsabschluss"} maxLength={80} />
           {tab === "project" ? (
             <>
-              <Textarea label="Aufgaben" hint="eine pro Zeile · „- “ davor = Unteraufgabe · „| 5“ am Ende = fällig nach 5 Tagen" value={text} onChange={(e: any) => setText(e.target.value)} rows={8}
+              <Textarea label={tr("crmDetail.aufgaben")} hint="eine pro Zeile · „- “ davor = Unteraufgabe · „| 5“ am Ende = fällig nach 5 Tagen" value={text} onChange={(e: any) => setText(e.target.value)} rows={8}
                 placeholder={"Kickoff-Termin | 2\nVertrag unterschreiben | 5\n- Entwurf prüfen | 3\nZugänge einrichten | 7"} />
-              <div className="section-label mb-1.5">Farbe</div>
+              <div className="section-label mb-1.5">{tr("socialCampaigns.farbe")}</div>
               <div className="flex flex-wrap gap-2 mb-3">{PROJECT_COLORS.map((c) => <button key={c} onClick={() => setColor(c)} aria-label={`Farbe ${c}`} className="w-7 h-7 rounded-full press" style={{ background: c, boxShadow: color === c ? `0 0 0 2px var(--bg-1, #fff), 0 0 0 4px ${c}` : "inset 0 0 0 1px rgb(0 0 0 / .1)" }} />)}</div>
             </>
           ) : (
             <>
-              <Input label="Aufgabentitel" value={text} onChange={(e) => setText(e.target.value)} placeholder="Titel der angelegten Aufgabe" maxLength={300} />
-              <Textarea label="Beschreibung" hint="Markdown, z. B. eine Checkliste" value={desc} onChange={(e: any) => setDesc(e.target.value)} rows={5} />
+              <Input label={tr("tasksExtras.aufgabentitel")} value={text} onChange={(e) => setText(e.target.value)} placeholder={tr("tasksExtras.titel_der_angelegten_aufgabe")} maxLength={300} />
+              <Textarea label={tr("guildSettings.beschreibung")} hint={tr("tasksExtras.markdown_z_b_eine_checkliste")} value={desc} onChange={(e: any) => setDesc(e.target.value)} rows={5} />
             </>
           )}
           {!cur && tab === "project" && projects.length > 0 && (
             <div className="rounded-xl glass-subtle p-3 mb-3">
-              <div className="text-[13px] font-medium text-fg-strong mb-2">…oder ein bestehendes Projekt übernehmen</div>
+              <div className="text-[13px] font-medium text-fg-strong mb-2">{tr("tasksExtras.oder_ein_bestehendes_projekt_uebernehmen")}</div>
               <div className="flex gap-2">
-                <Select aria-label="Projekt" value={fromProject} onChange={(e: any) => setFromProject(e.target.value)} className="flex-1">
-                  <option value="">Projekt wählen …</option>{projects.filter((p) => p.status === "active").map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                <Select aria-label={tr("calendarTimeExtras.projekt")} value={fromProject} onChange={(e: any) => setFromProject(e.target.value)} className="flex-1">
+                  <option value="">{tr("tasksExtras.projekt_waehlen")}</option>{projects.filter((p) => p.status === "active").map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                 </Select>
-                <Button kind="secondary" onClick={fromCurrent} disabled={!fromProject || !name.trim()} loading={busy} sound={false}>Übernehmen</Button>
+                <Button kind="secondary" onClick={fromCurrent} disabled={!fromProject || !name.trim()} loading={busy} sound={false}>{tr("chatClaudeSessions.uebernehmen")}</Button>
               </div>
             </div>
           )}
-          <div className="flex justify-end gap-2"><Button kind="secondary" onClick={() => setMode("list")}>Zurück</Button><Button onClick={save} loading={busy} disabled={!name.trim() || (tab === "project" && !parseTemplateLines(text).length)} sound={false}>Speichern</Button></div>
+          <div className="flex justify-end gap-2"><Button kind="secondary" onClick={() => setMode("list")}>{tr("chatChatDialogs.zurueck")}</Button><Button onClick={save} loading={busy} disabled={!name.trim() || (tab === "project" && !parseTemplateLines(text).length)} sound={false}>{tr("chatMessageItem.speichern")}</Button></div>
         </div>
       )}
       {mode === "use" && cur && (
         <div>
-          <Input label={cur.kind === "project" ? "Projektname" : "Titel"} hint="optional" value={useName} onChange={(e) => setUseName(e.target.value)} placeholder={cur.name} maxLength={80} />
-          <Input label="Startdatum" type="date" value={start} onChange={(e) => setStart(e.target.value)} hint="Fälligkeiten der Vorlage zählen ab diesem Tag." />
-          {cur.kind === "project" && <div className="text-[12.5px] text-fg-muted mb-3">Es werden {countT(cur.data.tasks)} Aufgaben angelegt{cur.data.tasks?.some((t: any) => t.offset_days != null) ? `, die letzte fällig am ${new Date(addDays(start, Math.max(...cur.data.tasks.map((t: any) => t.offset_days ?? 0)))+"T12:00").toLocaleDateString("de-DE", { day: "numeric", month: "long" })}` : ""}.</div>}
-          <div className="flex justify-end gap-2"><Button kind="secondary" onClick={() => setMode("list")}>Zurück</Button><Button icon={<FolderPlus size={15} />} onClick={use} loading={busy} sound={false}>{cur.kind === "project" ? "Projekt erstellen" : "Aufgabe anlegen"}</Button></div>
+          <Input label={cur.kind === "project" ? tr("tasksExtras.projektname") : tr("calendarEventDialog.titel")} hint="optional" value={useName} onChange={(e) => setUseName(e.target.value)} placeholder={cur.name} maxLength={80} />
+          <Input label={tr("calendarEventDialog.startdatum")} type="date" value={start} onChange={(e) => setStart(e.target.value)} hint={tr("tasksExtras.faelligkeiten_der_vorlage_zaehlen_ab")} />
+          {cur.kind === "project" && <div className="text-[12.5px] text-fg-muted mb-3">Es werden {countT(cur.data.tasks)} Aufgaben angelegt{cur.data.tasks?.some((t: any) => t.offset_days != null) ? tr("tasksExtras.die_letzte_faellig_am_v", { v: new Date(addDays(start, Math.max(...cur.data.tasks.map((t: any) => t.offset_days ?? 0)))+"T12:00").toLocaleDateString(getLocale(), { day: "numeric", month: "long" }) }) : ""}.</div>}
+          <div className="flex justify-end gap-2"><Button kind="secondary" onClick={() => setMode("list")}>{tr("chatChatDialogs.zurueck")}</Button><Button icon={<FolderPlus size={15} />} onClick={use} loading={busy} sound={false}>{cur.kind === "project" ? tr("tasksExtras.projekt_erstellen") : tr("tasksExtras.aufgabe_anlegen")}</Button></div>
         </div>
       )}
     </Modal>
@@ -221,33 +222,33 @@ export function RulesModal({ guild, projects, onClose }: { guild: any; projects:
   const channels = (guild.channels ?? []).filter((c: any) => c.type === "text");
   const load = () => api<Rule[]>(`/guilds/${gid}/tasks/rules`).then(setRules).catch((e) => toast(e.message, { kind: "error" }));
   useEffect(() => { load(); }, []);
-  const describe = (a: any) => a.type === "assign" ? (a.user_id ? `weise ${memberName(members, a.user_id)} zu` : "entferne die Zuweisung") : a.type === "label" ? `setze das Label „${a.label}“`
-    : a.type === "message" ? `poste in #${channels.find((c: any) => c.id === a.channel_id)?.name ?? "Kanal"}: „${a.text}“` : `kommentiere: „${a.text}“`;
+  const describe = (a: any) => a.type === "assign" ? (a.user_id ? tr("tasksExtras.weise_v_zu", { v: memberName(members, a.user_id) }) : tr("tasksExtras.entferne_die_zuweisung")) : a.type === "label" ? tr("tasksExtras.setze_das_label_label", { label: a.label })
+    : a.type === "message" ? tr("tasksExtras.poste_in_v_text", { v: channels.find((c: any) => c.id === a.channel_id)?.name ?? tr("connectorsProviderSheet.kanal"), text: a.text }) : `kommentiere: „${a.text}“`;
   const valid = type === "assign" ? true : type === "label" ? !!label.trim() : type === "message" ? !!channel && !!text.trim() : !!text.trim();
   const save = async () => {
     const action = type === "assign" ? { type, user_id: person || null } : type === "label" ? { type, label: label.trim() } : type === "message" ? { type, channel_id: channel, text: text.trim() } : { type, text: text.trim() };
-    try { await api(`/guilds/${gid}/tasks/rules`, { body: { trigger_status: trigger, project_id: project || null, action } }); setAdding(false); setLabel(""); setText(""); toast("Regel gespeichert", { kind: "success" }); load(); }
+    try { await api(`/guilds/${gid}/tasks/rules`, { body: { trigger_status: trigger, project_id: project || null, action } }); setAdding(false); setLabel(""); setText(""); toast(tr("tasksExtras.regel_gespeichert"), { kind: "success" }); load(); }
     catch (e: any) { toast(e.message, { kind: "error" }); }
   };
   const toggle = async (r: Rule) => { setRules((l) => l && l.map((x) => (x.id === r.id ? { ...x, enabled: !x.enabled } : x))); await api(`/guilds/${gid}/tasks/rules/${r.id}`, { method: "PATCH", body: { trigger_status: r.trigger_status, project_id: r.project_id, action: r.action, name: r.name, enabled: !r.enabled } }).catch((e) => { toast(e.message, { kind: "error" }); load(); }); };
   const del = async (r: Rule) => { await api(`/guilds/${gid}/tasks/rules/${r.id}`, { method: "DELETE" }).catch((e) => toast(e.message, { kind: "error" })); load(); };
 
   return (
-    <Modal size="lg" icon={<Workflow size={18} />} title="Regeln" subtitle="Wenn eine Aufgabe ihren Status wechselt, passiert automatisch etwas." onClose={onClose}>
+    <Modal size="lg" icon={<Workflow size={18} />} title={tr("tasksExtras.regeln")} subtitle={tr("tasksExtras.wenn_eine_aufgabe_ihren_status")} onClose={onClose}>
       {rules === null ? <div className="h-20" /> : rules.length === 0 && !adding ? (
-        <EmptyState icon={<Workflow size={24} />} title="Noch keine Regeln" text="Z. B. „Wenn eine Aufgabe in Prüfung kommt, weise Lea zu“ oder „Wenn erledigt, poste in #allgemein“."
-          action={<Button icon={<Plus size={15} />} onClick={() => setAdding(true)} sound={false}>Regel anlegen</Button>} />
+        <EmptyState icon={<Workflow size={24} />} title={tr("tasksExtras.noch_keine_regeln")} text={tr("tasksExtras.z_b_wenn_eine_aufgabe")}
+          action={<Button icon={<Plus size={15} />} onClick={() => setAdding(true)} sound={false}>{tr("tasksExtras.regel_anlegen")}</Button>} />
       ) : (
         <div className="-mx-2 space-y-1 mb-3">
           {rules.map((r) => (
             <div key={r.id} className={cx("flex items-center gap-3 px-3 py-2.5 rounded-xl glass-subtle", !r.enabled && "opacity-60")}>
               <ArrowRightLeft size={15} className="text-fg-muted shrink-0" />
               <div className="flex-1 min-w-0 text-[13.5px] text-fg leading-snug">
-                Wenn <span className="inline-flex items-center gap-1 font-medium text-fg-strong align-middle"><StatusIcon status={r.trigger_status} size={13} />{STATUS_META[r.trigger_status].label}</span>
-                {r.project_id && <> in <b className="font-medium text-fg-strong">{projects.find((p) => p.id === r.project_id)?.name ?? "Projekt"}</b></>}, dann {describe(r.action)}.
+                {tr("tasksExtras.wenn")} <span className="inline-flex items-center gap-1 font-medium text-fg-strong align-middle"><StatusIcon status={r.trigger_status} size={13} />{STATUS_META[r.trigger_status].label}</span>
+                {r.project_id && <> in <b className="font-medium text-fg-strong">{projects.find((p) => p.id === r.project_id)?.name ?? tr("calendarTimeExtras.projekt")}</b></>}, dann {describe(r.action)}.
               </div>
-              <Switch checked={r.enabled} onChange={() => toggle(r)} label="Regel aktiv" />
-              <IconButton size="sm" label="Regel löschen" tone="danger" onClick={() => del(r)}><Trash2 size={14} /></IconButton>
+              <Switch checked={r.enabled} onChange={() => toggle(r)} label={tr("tasksExtras.regel_aktiv")} />
+              <IconButton size="sm" label={tr("tasksExtras.regel_loeschen")} tone="danger" onClick={() => del(r)}><Trash2 size={14} /></IconButton>
             </div>
           ))}
         </div>
@@ -255,19 +256,19 @@ export function RulesModal({ guild, projects, onClose }: { guild: any; projects:
       {adding ? (
         <div className="rounded-xl surface p-4 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Select label="Wenn der Status wechselt zu" value={trigger} onChange={(e: any) => setTrigger(e.target.value)}>{STATUS_ORDER.map((s) => <option key={s} value={s}>{STATUS_META[s].label}</option>)}</Select>
-            <Select label="In Projekt" value={project} onChange={(e: any) => setProject(e.target.value)}><option value="">Alle Projekte</option>{projects.filter((p) => p.status === "active").map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select>
+            <Select label={tr("tasksExtras.wenn_der_status_wechselt_zu")} value={trigger} onChange={(e: any) => setTrigger(e.target.value)}>{STATUS_ORDER.map((s) => <option key={s} value={s}>{STATUS_META[s].label}</option>)}</Select>
+            <Select label={tr("tasksExtras.in_projekt")} value={project} onChange={(e: any) => setProject(e.target.value)}><option value="">{tr("tasksExtras.alle_projekte")}</option>{projects.filter((p) => p.status === "active").map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select>
           </div>
-          <Select label="Dann" value={type} onChange={(e: any) => setType(e.target.value)}>
-            <option value="label">Label setzen</option><option value="assign">Person zuweisen</option><option value="message">Nachricht in Kanal posten</option><option value="comment">Kommentar schreiben</option>
+          <Select label={tr("tasksExtras.dann")} value={type} onChange={(e: any) => setType(e.target.value)}>
+            <option value="label">{tr("tasksExtras.label_setzen")}</option><option value="assign">{tr("tasksExtras.person_zuweisen")}</option><option value="message">{tr("tasksExtras.nachricht_in_kanal_posten")}</option><option value="comment">{tr("tasksExtras.kommentar_schreiben")}</option>
           </Select>
-          {type === "assign" && <Select label="Person" value={person} onChange={(e: any) => setPerson(e.target.value)}><option value="">Niemand (Zuweisung entfernen)</option>{members.map((m: any) => <option key={m.id} value={m.id}>{m.nick ?? m.display_name}</option>)}</Select>}
-          {type === "label" && <Input label="Label" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="z. B. Geprüft" maxLength={32} />}
-          {type === "message" && <Select label="Kanal" value={channel} onChange={(e: any) => setChannel(e.target.value)}><option value="">Kanal wählen …</option>{channels.map((c: any) => <option key={c.id} value={c.id}>#{c.name}</option>)}</Select>}
+          {type === "assign" && <Select label="Person" value={person} onChange={(e: any) => setPerson(e.target.value)}><option value="">{tr("tasksExtras.niemand_zuweisung_entfernen")}</option>{members.map((m: any) => <option key={m.id} value={m.id}>{m.nick ?? m.display_name}</option>)}</Select>}
+          {type === "label" && <Input label="Label" value={label} onChange={(e) => setLabel(e.target.value)} placeholder={tr("tasksExtras.z_b_geprueft")} maxLength={32} />}
+          {type === "message" && <Select label={tr("connectorsProviderSheet.kanal")} value={channel} onChange={(e: any) => setChannel(e.target.value)}><option value="">{tr("tasksExtras.kanal_waehlen")}</option>{channels.map((c: any) => <option key={c.id} value={c.id}>#{c.name}</option>)}</Select>}
           {(type === "message" || type === "comment") && <Textarea label="Text" hint="Platzhalter: {key} {title} {assignee} {status} {project}" value={text} onChange={(e: any) => setText(e.target.value)} rows={2} placeholder="✅ {key} „{title}“ ist {status}" />}
-          <div className="flex justify-end gap-2"><Button kind="secondary" onClick={() => setAdding(false)}>Abbrechen</Button><Button onClick={save} disabled={!valid} sound={false}>Regel speichern</Button></div>
+          <div className="flex justify-end gap-2"><Button kind="secondary" onClick={() => setAdding(false)}>{tr("chatChatDialogs.abbrechen")}</Button><Button onClick={save} disabled={!valid} sound={false}>{tr("tasksExtras.regel_speichern")}</Button></div>
         </div>
-      ) : rules && rules.length > 0 && <Button kind="secondary" icon={<Plus size={15} />} onClick={() => setAdding(true)} sound={false}>Regel hinzufügen</Button>}
+      ) : rules && rules.length > 0 && <Button kind="secondary" icon={<Plus size={15} />} onClick={() => setAdding(true)} sound={false}>{tr("tasksExtras.regel_hinzufuegen")}</Button>}
     </Modal>
   );
 }
@@ -281,10 +282,10 @@ export function CsvModal({ guildId, onClose, onImported }: { guildId: string; on
   const doExport = async () => {
     try {
       const r = await fetch(`${BASE}/api/guilds/${guildId}/tasks/export`, { credentials: "include" });
-      if (!r.ok) throw new Error("Export fehlgeschlagen");
+      if (!r.ok) throw new Error(tr("tasksExtras.export_fehlgeschlagen"));
       const url = URL.createObjectURL(await r.blob());
       const a = document.createElement("a"); a.href = url; a.download = `aufgaben-${today()}.csv`; a.click(); URL.revokeObjectURL(url);
-      toast("Export gestartet", { kind: "success" });
+      toast(tr("tasksExtras.export_gestartet"), { kind: "success" });
     } catch (e: any) { toast(e.message, { kind: "error" }); }
   };
   const run = async (dry: boolean) => {
@@ -297,29 +298,29 @@ export function CsvModal({ guildId, onClose, onImported }: { guildId: string; on
   };
   const pick = async (f?: File | null) => { if (!f) return; setCsv(await f.text()); setRes(null); };
   return (
-    <Modal size="lg" icon={<FileUp size={18} />} title="Import & Export" subtitle="Aufgaben als CSV mitnehmen oder aus Excel, Asana oder Trello hereinholen." onClose={onClose}>
+    <Modal size="lg" icon={<FileUp size={18} />} title={tr("tasksExtras.import_export")} subtitle={tr("tasksExtras.aufgaben_als_csv_mitnehmen_oder")} onClose={onClose}>
       <div className="rounded-xl glass-subtle p-3.5 flex items-center gap-3 mb-4">
-        <div className="flex-1"><div className="font-medium text-fg-strong text-[14px]">Alle Aufgaben exportieren</div><div className="text-[12.5px] text-fg-muted">Semikolon-getrennte CSV, öffnet direkt in Excel.</div></div>
-        <Button kind="secondary" icon={<Download size={15} />} onClick={doExport} sound={false}>CSV laden</Button>
+        <div className="flex-1"><div className="font-medium text-fg-strong text-[14px]">{tr("tasksExtras.alle_aufgaben_exportieren")}</div><div className="text-[12.5px] text-fg-muted">{tr("tasksExtras.semikolon_getrennte_csv_oeffnet_direkt")}</div></div>
+        <Button kind="secondary" icon={<Download size={15} />} onClick={doExport} sound={false}>{tr("tasksExtras.csv_laden")}</Button>
       </div>
-      <div className="section-label mb-1.5">Importieren</div>
-      <div className="text-[12.5px] text-fg-muted mb-2">Kopfzeile mit <b>Titel</b>; optional Beschreibung, Status, Priorität, Zuweisung, Projekt, Fällig, Start, Schätzung (min), Labels, Wiederholung. Fehlende Projekte werden angelegt.</div>
+      <div className="section-label mb-1.5">{tr("calendarFeedDialog.importieren")}</div>
+      <div className="text-[12.5px] text-fg-muted mb-2">{tr("tasksExtras.kopfzeile_mit")} <b>{tr("calendarEventDialog.titel")}</b>; optional Beschreibung, Status, Priorität, Zuweisung, Projekt, Fällig, Start, Schätzung (min), Labels, Wiederholung. Fehlende Projekte werden angelegt.</div>
       <div className="flex gap-2 mb-2">
-        <input ref={file} type="file" accept=".csv,text/csv,text/plain" hidden onChange={(e) => pick(e.target.files?.[0])} aria-label="CSV-Datei wählen" />
-        <Button kind="secondary" icon={<Upload size={15} />} onClick={() => file.current?.click()} sound={false}>Datei wählen</Button>
-        <span className="text-[12.5px] text-fg-muted self-center">oder Inhalt einfügen:</span>
+        <input ref={file} type="file" accept=".csv,text/csv,text/plain" hidden onChange={(e) => pick(e.target.files?.[0])} aria-label={tr("tasksExtras.csv_datei_waehlen")} />
+        <Button kind="secondary" icon={<Upload size={15} />} onClick={() => file.current?.click()} sound={false}>{tr("userSettings.datei_waehlen")}</Button>
+        <span className="text-[12.5px] text-fg-muted self-center">{tr("tasksExtras.oder_inhalt_einfuegen")}</span>
       </div>
-      <Textarea aria-label="CSV-Inhalt" value={csv} onChange={(e: any) => { setCsv(e.target.value); setRes(null); }} rows={6} placeholder={"Titel;Status;Fällig;Projekt\nAngebot schreiben;In Arbeit;morgen;Vertrieb"} className="font-mono text-[12.5px]" />
+      <Textarea aria-label={tr("tasksExtras.csv_inhalt")} value={csv} onChange={(e: any) => { setCsv(e.target.value); setRes(null); }} rows={6} placeholder={"Titel;Status;Fällig;Projekt\nAngebot schreiben;In Arbeit;morgen;Vertrieb"} className="font-mono text-[12.5px]" />
       {res && (
         <div className={cx("rounded-xl p-3 text-[13px] mb-3", res.errors.length ? "bg-warn/10" : "bg-ok/10")}>
-          <div className="font-medium text-fg-strong">{res.preview !== undefined ? `${res.preview} Aufgaben bereit zum Import` : `${res.created} Aufgaben importiert`}{res.errors.length ? ` · ${res.errors.length} Hinweise` : ""}</div>
+          <div className="font-medium text-fg-strong">{res.preview !== undefined ? tr("tasksExtras.preview_aufgaben_bereit_zum_import", { preview: res.preview }) : `${res.created} Aufgaben importiert`}{res.errors.length ? ` · ${res.errors.length} Hinweise` : ""}</div>
           {res.errors.slice(0, 6).map((e, i) => <div key={i} className="text-fg-muted text-[12.5px] mt-0.5">{e}</div>)}
           {res.errors.length > 6 && <div className="text-fg-muted text-[12.5px]">… und {res.errors.length - 6} weitere</div>}
         </div>
       )}
       <div className="flex justify-end gap-2">
-        <Button kind="secondary" onClick={() => run(true)} disabled={!csv.trim()} loading={busy} sound={false}>Prüfen</Button>
-        <Button onClick={() => run(false)} disabled={!csv.trim()} loading={busy} sound={false}>Importieren</Button>
+        <Button kind="secondary" onClick={() => run(true)} disabled={!csv.trim()} loading={busy} sound={false}>{tr("tasksExtras.pruefen")}</Button>
+        <Button onClick={() => run(false)} disabled={!csv.trim()} loading={busy} sound={false}>{tr("calendarFeedDialog.importieren")}</Button>
       </div>
     </Modal>
   );

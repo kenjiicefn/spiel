@@ -1,5 +1,6 @@
 // Schwebendes Popover, das sich an einem Anker-Element ausrichtet (per Portal, position: fixed).
 // Klappt automatisch nach oben/unten und bleibt im Fenster.
+import { useFocusTrap } from "../a11y/focus";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { motion, spring } from "../design/motion";
@@ -10,6 +11,7 @@ export function Floating({ anchor, children, onClose, placement = "top-end", off
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number; origin: string } | null>(null);
   const closeRef = useRef(onClose); closeRef.current = onClose;
+  useFocusTrap(ref, { trap: false });
 
   useLayoutEffect(() => {
     const place = () => {

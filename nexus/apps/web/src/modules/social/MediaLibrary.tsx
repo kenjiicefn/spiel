@@ -1,4 +1,5 @@
 // Medienbibliothek: Bilder und Videos des Servers mit Verwendung in Beiträgen und Eignung je Plattform; Hochladen.
+import { t as tr, getLocale } from "../../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ImagePlus, Film, Search, X, Check, Ban, Upload } from "lucide-react";
 import { api, fileUrl, getSocket } from "../../api";
@@ -40,14 +41,14 @@ export default function MediaLibrary({ gid, onOpenPost }: { gid: string; onOpenP
       onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={(e) => { e.preventDefault(); setDrag(false); add(e.dataTransfer.files); }}>
       <div className="flex items-center gap-2 mb-4">
         <div className="relative w-full max-w-[280px]"><Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Medien suchen …" aria-label="Medien suchen" className="field h-9 pl-8 text-[13px]" /></div>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("socialMediaLibrary.medien_suchen_2")} aria-label={tr("socialMediaLibrary.medien_suchen")} className="field h-9 pl-8 text-[13px]" /></div>
         <div className="flex-1" />
-        <Button icon={<Upload size={15} />} loading={busy > 0} onClick={() => fileRef.current?.click()} data-testid="media-upload">Hochladen</Button>
+        <Button icon={<Upload size={15} />} loading={busy > 0} onClick={() => fileRef.current?.click()} data-testid="media-upload">{tr("guildSettings.hochladen")}</Button>
         <input ref={fileRef} type="file" accept="image/*,video/*" multiple hidden onChange={(e) => { add(e.target.files); e.target.value = ""; }} data-testid="media-input" />
       </div>
       <div className={cx("rounded-2xl transition-colors", drag && "ring-2 ring-brand bg-brand/5")}>
         {!items ? <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">{Array.from({ length: 10 }).map((_, i) => <Skeleton key={i} className="aspect-square !rounded-2xl" />)}</div>
-          : !items.length ? <HubEmpty icon={<ImagePlus size={28} />} color="#bf5af2" title={q ? "Nichts gefunden" : "Noch keine Medien"} text={q ? "Versuch einen anderen Suchbegriff." : "Lade Bilder und Videos hoch oder zieh sie hierher. Nexus zeigt dir, auf welchen Plattformen sie passen."} actions={!q && <Button icon={<Upload size={15} />} onClick={() => fileRef.current?.click()}>Erstes Medium hochladen</Button>} />
+          : !items.length ? <HubEmpty icon={<ImagePlus size={28} />} color="#bf5af2" title={q ? tr("chatChatDialogs.nichts_gefunden") : tr("socialMediaLibrary.noch_keine_medien")} text={q ? tr("socialMediaLibrary.versuch_einen_anderen_suchbegriff") : tr("socialMediaLibrary.lade_bilder_und_videos_hoch")} actions={!q && <Button icon={<Upload size={15} />} onClick={() => fileRef.current?.click()}>{tr("socialMediaLibrary.erstes_medium_hochladen")}</Button>} />
           : (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {items.map((m) => (
@@ -67,14 +68,14 @@ export default function MediaLibrary({ gid, onOpenPost }: { gid: string; onOpenP
           <div className="rounded-xl overflow-hidden bg-bg-3 mb-3 max-h-[320px] flex items-center justify-center">
             {sel.mime.startsWith("image/") ? <img src={fileUrl(sel.id)} alt={sel.name} className="max-h-[320px] object-contain" /> : <video src={fileUrl(sel.id)} controls className="max-h-[320px] w-full" />}
           </div>
-          <div className="text-[12px] text-fg-muted mb-3">{sel.mime} · {size(sel.size)} · {new Date(sel.created_at).toLocaleDateString("de-DE")}</div>
-          <div className="section-label mb-1.5">Eignung für direktes Veröffentlichen</div>
+          <div className="text-[12px] text-fg-muted mb-3">{sel.mime} · {size(sel.size)} · {new Date(sel.created_at).toLocaleDateString(getLocale())}</div>
+          <div className="section-label mb-1.5">{tr("socialMediaLibrary.eignung_fuer_direktes_veroeffentlichen")}</div>
           <div className="flex flex-wrap gap-1.5 mb-4">{API_PLATFORM_IDS.map((p: PlatformId) => (
-            <span key={p} className={cx("inline-flex items-center gap-1.5 h-7 pl-1 pr-2 rounded-full text-[12px] border", sel.fits[p] ? "border-[var(--separator)] text-fg" : "border-transparent text-fg-muted opacity-60")} title={sel.fits[p] ? "passt" : "wird nicht unterstützt (Format/Größe)"}>
+            <span key={p} className={cx("inline-flex items-center gap-1.5 h-7 pl-1 pr-2 rounded-full text-[12px] border", sel.fits[p] ? "border-[var(--separator)] text-fg" : "border-transparent text-fg-muted opacity-60")} title={sel.fits[p] ? "passt" : tr("socialMediaLibrary.wird_nicht_unterstuetzt_format_groesse")}>
               <PlatformDot id={p} size={18} />{PLATFORM[p].label}{sel.fits[p] ? <Check size={12} className="text-ok" /> : <Ban size={12} />}</span>))}</div>
-          <div className="section-label mb-1.5">Verwendet in</div>
-          {sel.usedIn.length ? <ul className="grid gap-1">{sel.usedIn.map((u) => <li key={u.id}><button className="text-[13px] text-brand hover:underline" onClick={() => { setSel(null); onOpenPost(u.id); }}>{u.title || "Ohne Titel"}</button></li>)}</ul> : <div className="text-[12.5px] text-fg-muted">Noch in keinem Beitrag.</div>}
-          <div className="flex justify-end mt-4"><Button kind="secondary" icon={<X size={14} />} onClick={() => setSel(null)}>Schließen</Button></div>
+          <div className="section-label mb-1.5">{tr("socialMediaLibrary.verwendet_in")}</div>
+          {sel.usedIn.length ? <ul className="grid gap-1">{sel.usedIn.map((u) => <li key={u.id}><button className="text-[13px] text-brand hover:underline" onClick={() => { setSel(null); onOpenPost(u.id); }}>{u.title || tr("socialMediaLibrary.ohne_titel")}</button></li>)}</ul> : <div className="text-[12.5px] text-fg-muted">{tr("socialMediaLibrary.noch_in_keinem_beitrag")}</div>}
+          <div className="flex justify-end mt-4"><Button kind="secondary" icon={<X size={14} />} onClick={() => setSel(null)}>{tr("callRoster.schliessen")}</Button></div>
         </Modal>
       )}
     </div>

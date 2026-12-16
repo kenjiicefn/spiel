@@ -1,7 +1,8 @@
 // Gemeinsame Helfer für Kalender + Zeiterfassung (Datum, Farben, Layout überlappender Termine).
+import { t as tr, getLocale } from "../../i18n";
 import { api } from "../../api";
 
-export const MODULE_COLOR = "#ff375f";
+export const MODULE_COLOR = "#d6224a";
 export const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Berlin";
 export const cx = (...c: unknown[]) => c.filter(Boolean).join(" ");
 
@@ -50,22 +51,22 @@ export function eventsOnDay(list: CalEvent[], day: Date) {
 }
 
 export const WEEKDAYS_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-export const fmtDayLong = (d: Date) => d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
-export const fmtMonthYear = (d: Date) => d.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
-export const fmtTime = (d: Date) => d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+export const fmtDayLong = (d: Date) => d.toLocaleDateString(getLocale(), { weekday: "long", day: "numeric", month: "long" });
+export const fmtMonthYear = (d: Date) => d.toLocaleDateString(getLocale(), { month: "long", year: "numeric" });
+export const fmtTime = (d: Date) => d.toLocaleTimeString(getLocale(), { hour: "2-digit", minute: "2-digit" });
 export function fmtEventWhen(e: CalEvent) {
   const r = evRange(e);
   if (e.all_day) {
     const last = addDays(r.e, -1);
-    return sameDay(r.s, last) ? "Ganztägig" : `${r.s.toLocaleDateString("de-DE", { day: "numeric", month: "short" })} – ${last.toLocaleDateString("de-DE", { day: "numeric", month: "short" })}`;
+    return sameDay(r.s, last) ? tr("calendarEventDialog.ganztaegig") : `${r.s.toLocaleDateString(getLocale(), { day: "numeric", month: "short" })} – ${last.toLocaleDateString(getLocale(), { day: "numeric", month: "short" })}`;
   }
   return `${fmtTime(r.s)} – ${fmtTime(r.e)}`;
 }
 /** Minuten → „1:05 h“ bzw. „0:45“ */
 export const fmtHM = (min: number) => `${Math.floor(min / 60)}:${pad(Math.floor(min % 60))}`;
-export const fmtHours = (min: number) => (min / 60).toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: min % 60 ? 1 : 0 });
+export const fmtHours = (min: number) => (min / 60).toLocaleString(getLocale(), { maximumFractionDigits: 1, minimumFractionDigits: min % 60 ? 1 : 0 });
 export const fmtClock = (sec: number) => `${pad(Math.floor(sec / 3600))}:${pad(Math.floor((sec % 3600) / 60))}:${pad(Math.floor(sec % 60))}`;
-export const fmtEUR = (cents: number) => (cents / 100).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+export const fmtEUR = (cents: number) => (cents / 100).toLocaleString(getLocale(), { style: "currency", currency: "EUR" });
 
 // ------------------------------------------------------------------ Farben
 export const PALETTE = ["#0a84ff", "#ff375f", "#30d158", "#ff9f0a", "#bf5af2", "#64d2ff", "#ffd60a", "#ac8e68", "#5e5ce6", "#ff6482"];

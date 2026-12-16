@@ -1,4 +1,5 @@
 // PWA: Service Worker, Update-Hinweis, Installierbarkeit und Web-Push-Abos pro Gerät.
+import { t } from "../i18n";
 import { api } from "../api";
 
 export type PushSupport = { ok: true } | { ok: false; reason: string; hint?: string };
@@ -8,15 +9,15 @@ const isIos = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.p
 
 /** Kann dieses Gerät Web-Push nutzen? Ehrliche Begründung, wenn nicht. */
 export function pushSupport(): PushSupport {
-  if ((window as any).nexusDesktop) return { ok: false, reason: "In der Desktop-App erscheinen Benachrichtigungen direkt – Push ist dort nicht nötig." };
+  if ((window as any).nexusDesktop) return { ok: false, reason: t("notificationspwa.in_der_desktop_app_erscheinen") };
   if (!window.isSecureContext) {
-    return { ok: false, reason: `Web-Push braucht eine verschlüsselte Verbindung (HTTPS). Du nutzt Nexus gerade über ${location.protocol}//${location.host}.`,
-      hint: "Im lokalen Netzwerk ohne HTTPS stellen Browser keine Push-Funktion bereit. Richte HTTPS für deinen Server ein (z. B. über deinen Reverse-Proxy) oder nutze die Desktop-App." };
+    return { ok: false, reason: t("notificationspwa.web_push_braucht_eine_verschluesselte", { protocol: location.protocol, host: location.host }),
+      hint: t("notificationspwa.im_lokalen_netzwerk_ohne_https") };
   }
-  if (!("serviceWorker" in navigator)) return { ok: false, reason: "Dein Browser unterstützt keine Service Worker und damit kein Web-Push." };
+  if (!("serviceWorker" in navigator)) return { ok: false, reason: t("notificationspwa.dein_browser_unterstuetzt_keine_service") };
   if (!("PushManager" in window) || !("Notification" in window)) {
-    if (isIos() && !isStandalone()) return { ok: false, reason: "Auf iPhone und iPad funktioniert Push nur, wenn Nexus als App auf dem Home-Bildschirm liegt (iOS 16.4 oder neuer).", hint: "Tippe in Safari auf Teilen → „Zum Home-Bildschirm“ und öffne Nexus von dort." };
-    return { ok: false, reason: "Dieser Browser unterstützt kein Web-Push." };
+    if (isIos() && !isStandalone()) return { ok: false, reason: t("notificationspwa.auf_iphone_und_ipad_funktioniert"), hint: t("notificationspwa.tippe_in_safari_auf_teilen_2") };
+    return { ok: false, reason: t("notificationspwa.dieser_browser_unterstuetzt_kein_web") };
   }
   return { ok: true };
 }
@@ -67,8 +68,8 @@ export async function promptInstall(): Promise<boolean> {
   return r?.outcome === "accepted";
 }
 export const installHelp = () => isIos()
-  ? "Tippe in Safari auf Teilen → „Zum Home-Bildschirm“."
-  : "Öffne das Browser-Menü und wähle „App installieren“ bzw. „Nexus installieren“ (in Chrome und Edge auch das Symbol in der Adressleiste).";
+  ? t("notificationspwa.tippe_in_safari_auf_teilen")
+  : t("notificationspwa.oeffne_das_browser_menue_und");
 
 // ---------------------------------------------------------------- Web-Push
 const urlB64ToBytes = (s: string) => {
@@ -85,7 +86,7 @@ export async function currentSubscription(): Promise<PushSubscription | null> {
 
 export const deviceLabel = () => {
   const ua = navigator.userAgent;
-  const os = /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iOS" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "Gerät";
+  const os = /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iOS" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : t("calendarPlusDialogs.geraet");
   const br = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
   return `${br} auf ${os}${isStandalone() ? " (App)" : ""}`;
 };
@@ -95,7 +96,7 @@ export async function enablePush(): Promise<void> {
   const s = pushSupport();
   if (!s.ok) throw new Error(s.reason);
   const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
-  if (perm !== "granted") throw new Error(perm === "denied" ? "Benachrichtigungen sind im Browser blockiert. Erlaube sie in den Website-Einstellungen." : "Du hast die Erlaubnis nicht erteilt.");
+  if (perm !== "granted") throw new Error(perm === "denied" ? t("notificationspwa.benachrichtigungen_sind_im_browser_blockiert") : t("notificationspwa.du_hast_die_erlaubnis_nicht"));
   const r = await getRegistration() ?? await navigator.serviceWorker.ready;
   const { publicKey } = await api<{ publicKey: string }>("/notifications/push/key");
   let sub = await r.pushManager.getSubscription();
@@ -105,7 +106,7 @@ export async function enablePush(): Promise<void> {
     if (cur && cur !== publicKey) { await sub.unsubscribe(); sub = null; }
   }
   try { sub ??= await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToBytes(publicKey) }); }
-  catch (e: any) { throw new Error(`Der Push-Dienst deines Browsers hat die Anmeldung abgelehnt (${e?.name ?? "Fehler"}). Manche Browser (z. B. Brave ohne Google-Dienste) bieten kein Push.`); }
+  catch (e: any) { throw new Error(t("notificationspwa.der_push_dienst_deines_browsers", { v: e?.name ?? t("designsounds.fehler") })); }
   await api("/notifications/push/subscribe", { body: { subscription: sub.toJSON(), label: deviceLabel() } });
 }
 

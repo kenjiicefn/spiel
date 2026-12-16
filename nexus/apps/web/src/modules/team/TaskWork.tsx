@@ -1,4 +1,5 @@
 // Aufgaben-Schublade: „An Claude übergeben“, Stand der Arbeit an dieser Aufgabe, Zurücknehmen/Abschließen.
+import { t } from "../../i18n";
 import { useCallback, useEffect, useState } from "react";
 import { Bot, GitBranch, Undo2, CheckCheck, Loader2 } from "lucide-react";
 import { api } from "../../api";
@@ -26,7 +27,7 @@ export default function TaskWorkSection({ guildId, taskId, open }: { guildId: st
   };
   const handover = () => run("h", () => api(`/guilds/${guildId}/tasks/${taskId}/work/handover`, { body: {} }), "An Claude übergeben – der Auftrag steht in deinem Code-Kanal");
   const release = async () => {
-    if (!(await confirmDialog({ title: "Arbeit zurücknehmen?", text: "Die Verknüpfung mit Claude und dem Branch wird beendet. Bereits committete Änderungen bleiben im Repository.", confirm: "Zurücknehmen" }))) return;
+    if (!(await confirmDialog({ title: "Arbeit zurücknehmen?", text: t("teamTaskWork.die_verknuepfung_mit_claude_und"), confirm: t("teamTaskWork.zuruecknehmen") }))) return;
     run("r", () => api(`/guilds/${guildId}/tasks/${taskId}/work/release`, { body: {} }), "Zurückgenommen");
   };
   const finish = () => run("f", () => api(`/guilds/${guildId}/tasks/${taskId}/work/finish`, { body: {} }), "Abgeschlossen und mit dem letzten Commit verknüpft");
@@ -37,28 +38,28 @@ export default function TaskWorkSection({ guildId, taskId, open }: { guildId: st
   const show = d.work.filter((w) => w.state !== "released").slice(0, 4);
   if (!show.length && (!open || !d.mineTask)) return null;
   return (
-    <section className="mt-7" aria-label="Arbeit mit Claude">
+    <section className="mt-7" aria-label={t("teamTaskWork.arbeit_mit_claude")}>
       <div className="section-label mb-2">Claude</div>
       {show.map((w) => (
         <div key={w.userId} className="surface p-3 mb-2 text-[13px]">
           <div className="flex items-center gap-2 flex-wrap">
             <Bot size={15} className={w.claudeRunning ? "text-info" : "text-fg-subtle"} />
-            <span className="text-fg-strong font-medium">{w.mine ? "Du" : w.name}</span>
+            <span className="text-fg-strong font-medium">{w.mine ? t("teamTaskWork.du") : w.name}</span>
             <Badge tone={w.state === "finished" ? "ok" : w.state === "working" ? "info" : "brand"}>{STATE_TEXT[w.state]}</Badge>
-            {w.claudeRunning && <Badge tone="info"><Loader2 size={11} className="animate-spin" />Claude läuft</Badge>}
+            {w.claudeRunning && <Badge tone="info"><Loader2 size={11} className="animate-spin" />{t("teamTaskWork.claude_laeuft")}</Badge>}
             <span className="text-fg-muted ml-auto text-[12px]">{relTime(w.lastActivityAt)}</span>
           </div>
           <div className="mt-1.5 flex items-center gap-2 flex-wrap text-[12.5px] text-fg-muted">
             {w.branch && <span className="inline-flex items-center gap-1 font-mono"><GitBranch size={12} />{w.branch}</span>}
             {(w.finishedCommit ?? w.lastCommit) && <span>Commit <code className="font-mono text-fg">{w.finishedCommit ?? w.lastCommit}</code></span>}
-            {w.files.length > 0 && <span>{w.files.length} {w.files.length === 1 ? "Datei" : "Dateien"} geändert</span>}
+            {w.files.length > 0 && <span>{w.files.length} {w.files.length === 1 ? t("chatChatPanel.datei") : t("chatCodeCards.dateien")} geändert</span>}
           </div>
         </div>
       ))}
       <div className="flex items-center gap-2 flex-wrap">
-        {d.canHandover && <Button icon={<Bot size={14} />} loading={busy === "h"} onClick={handover} title={`Erzeugt einen Arbeitsauftrag im Code-Kanal (Branch ${d.workspace?.branch ?? ""}) und setzt die Aufgabe auf „In Arbeit“`}>An Claude übergeben</Button>}
-        {d.canFinish && <Button kind="secondary" icon={<CheckCheck size={14} />} loading={busy === "f"} onClick={finish}>Abschließen</Button>}
-        {d.canRelease && active.length > 0 && <Button kind="ghost" icon={<Undo2 size={14} />} loading={busy === "r"} onClick={release}>Zurücknehmen</Button>}
+        {d.canHandover && <Button icon={<Bot size={14} />} loading={busy === "h"} onClick={handover} title={t("teamTaskWork.erzeugt_einen_arbeitsauftrag_im_code", { v: d.workspace?.branch ?? "" })}>{t("teamTaskWork.an_claude_uebergeben")}</Button>}
+        {d.canFinish && <Button kind="secondary" icon={<CheckCheck size={14} />} loading={busy === "f"} onClick={finish}>{t("teamTaskWork.abschliessen")}</Button>}
+        {d.canRelease && active.length > 0 && <Button kind="ghost" icon={<Undo2 size={14} />} loading={busy === "r"} onClick={release}>{t("teamTaskWork.zuruecknehmen")}</Button>}
       </div>
       {!d.canHandover && d.blockedReason && !active.some((w) => w.mine) && <div className="text-[12.5px] text-fg-muted mt-2 max-w-md leading-relaxed" role="note">{d.blockedReason}</div>}
     </section>

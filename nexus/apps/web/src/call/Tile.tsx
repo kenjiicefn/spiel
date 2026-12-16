@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { type Participant, type TrackPublication } from "livekit-client";
 import { Maximize2, MicOff, Pin, PinOff, PictureInPicture2, ScreenShare, Hand } from "lucide-react";
@@ -57,7 +58,7 @@ export function Tile({ t, user, speaking, local, big, pinned, onPin, hand }: { t
       <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 max-md:opacity-100 transition-opacity">
         {!t.screen && (
           <span className="relative">
-            <button onClick={(e) => { e.stopPropagation(); setDet(!det); }} aria-label="Verbindungsdetails" className="press h-7 px-2 rounded-full flex items-center" style={{ background: "rgb(10 10 14 / .5)", backdropFilter: "blur(12px)" }}>
+            <button onClick={(e) => { e.stopPropagation(); setDet(!det); }} aria-label={tr("callTile.verbindungsdetails")} className="press h-7 px-2 rounded-full flex items-center" style={{ background: "rgb(10 10 14 / .5)", backdropFilter: "blur(12px)" }}>
               <QualityIndicator q={t.p.connectionQuality} onDark />
             </button>
             <AnimatePresence>
@@ -69,15 +70,15 @@ export function Tile({ t, user, speaking, local, big, pinned, onPin, hand }: { t
             </AnimatePresence>
           </span>
         )}
-        <TileBtn noMobile label={pinned ? "Lösen" : "Anheften"} onClick={onPin}>{pinned ? <PinOff size={14} /> : <Pin size={14} />}</TileBtn>
-        {canPip && <TileBtn noMobile label="Bild-in-Bild" onClick={() => { const el = ref.current; if (!el) return; if ((document as any).pictureInPictureElement) (document as any).exitPictureInPicture(); else el.requestPictureInPicture?.().catch(() => {}); }}><PictureInPicture2 size={14} /></TileBtn>}
-        {track && <TileBtn label="Vollbild" onClick={() => ref.current?.requestFullscreen()}><Maximize2 size={14} /></TileBtn>}
+        <TileBtn noMobile label={pinned ? tr("callTile.loesen") : tr("callTile.anheften")} onClick={onPin}>{pinned ? <PinOff size={14} /> : <Pin size={14} />}</TileBtn>
+        {canPip && <TileBtn noMobile label={tr("callTile.bild_in_bild")} onClick={() => { const el = ref.current; if (!el) return; if ((document as any).pictureInPictureElement) (document as any).exitPictureInPicture(); else el.requestPictureInPicture?.().catch(() => {}); }}><PictureInPicture2 size={14} /></TileBtn>}
+        {track && <TileBtn label={tr("callControls.vollbild")} onClick={() => ref.current?.requestFullscreen()}><Maximize2 size={14} /></TileBtn>}
       </div>
       <AnimatePresence>
         {menu && (
           <motion.div className="absolute top-12 left-2.5 glass-strong shadow-2 rounded-xl p-3 text-[13px] w-56 z-10" onMouseLeave={() => setMenu(false)}
             initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={springSnappy}>
-            <div className="flex justify-between mb-1.5 text-fg"><span>Lautstärke</span><span className="tabular-nums text-fg-muted">{v.volumes[t.p.identity] ?? 100}%</span></div>
+            <div className="flex justify-between mb-1.5 text-fg"><span>{tr("callTile.lautstaerke")}</span><span className="tabular-nums text-fg-muted">{v.volumes[t.p.identity] ?? 100}%</span></div>
             <input type="range" min={0} max={200} value={v.volumes[t.p.identity] ?? 100} onChange={(e) => setUserVolume(t.p.identity, Number(e.target.value))} className="w-full accent-[var(--brand)]" />
           </motion.div>
         )}

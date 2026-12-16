@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { create } from "zustand";
 import { applyAppIcon, applyCustomTheme, playNotifySound } from "./premium";
 import { api, getSocket, closeSocket } from "./api";
@@ -12,12 +13,12 @@ export const P = {
   MODERATE_MEMBERS: 1 << 16, USE_CLAUDE: 1 << 17, MANAGE_DATA: 1 << 18, CREATE_INVITE: 1 << 19, MANAGE_CONNECTORS: 1 << 20,
 } as const;
 export const PERM_LABELS: Record<keyof typeof P, string> = {
-  VIEW_CHANNEL: "Kanäle ansehen", SEND_MESSAGES: "Nachrichten senden", MANAGE_MESSAGES: "Nachrichten verwalten", MANAGE_CHANNELS: "Kanäle verwalten",
-  MANAGE_ROLES: "Rollen verwalten", MANAGE_GUILD: "Server verwalten", KICK_MEMBERS: "Mitglieder kicken", BAN_MEMBERS: "Mitglieder bannen",
-  CONNECT: "Sprachkanälen beitreten", SPEAK: "Sprechen", STREAM: "Video & Bildschirm teilen", ATTACH_FILES: "Dateien anhängen",
-  ADD_REACTIONS: "Reaktionen hinzufügen", MENTION_EVERYONE: "@everyone erwähnen", MANAGE_EMOJIS: "Emojis, Sticker & Sounds verwalten",
-  ADMINISTRATOR: "Administrator", MODERATE_MEMBERS: "Mitglieder timeouten", USE_CLAUDE: "Claude nutzen", MANAGE_DATA: "Daten, Dateien & Wiki bearbeiten",
-  CREATE_INVITE: "Einladungen erstellen", MANAGE_CONNECTORS: "Konnektoren & Automationen verwalten",
+  VIEW_CHANNEL: t("store.kanaele_ansehen"), SEND_MESSAGES: t("store.nachrichten_senden"), MANAGE_MESSAGES: t("store.nachrichten_verwalten"), MANAGE_CHANNELS: t("store.kanaele_verwalten"),
+  MANAGE_ROLES: t("store.rollen_verwalten"), MANAGE_GUILD: t("store.server_verwalten"), KICK_MEMBERS: t("store.mitglieder_kicken"), BAN_MEMBERS: t("store.mitglieder_bannen"),
+  CONNECT: t("store.sprachkanaelen_beitreten"), SPEAK: t("store.sprechen"), STREAM: t("store.video_bildschirm_teilen"), ATTACH_FILES: t("store.dateien_anhaengen"),
+  ADD_REACTIONS: t("store.reaktionen_hinzufuegen"), MENTION_EVERYONE: t("store.everyone_erwaehnen"), MANAGE_EMOJIS: t("store.emojis_sticker_sounds_verwalten"),
+  ADMINISTRATOR: "Administrator", MODERATE_MEMBERS: t("store.mitglieder_timeouten"), USE_CLAUDE: t("store.claude_nutzen"), MANAGE_DATA: t("store.daten_dateien_wiki_bearbeiten"),
+  CREATE_INVITE: t("store.einladungen_erstellen"), MANAGE_CONNECTORS: t("store.konnektoren_automationen_verwalten"),
 };
 export const can = (perms: number | undefined, bit: number) => ((perms ?? 0) & bit) === bit;
 
@@ -202,4 +203,4 @@ if ((window as any).nexusDesktop?.setBadge) {
 }
 
 export const STATUS_COLOR: Record<string, string> = { online: "#23a55a", idle: "#f0b232", dnd: "#f23f43", offline: "#80848e", invisible: "#80848e" };
-export const STATUS_LABEL: Record<string, string> = { online: "Online", idle: "Abwesend", dnd: "Bitte nicht stören", invisible: "Unsichtbar", offline: "Offline" };
+export const STATUS_LABEL: Record<string, string> = { online: "Online", idle: t("sidebar.abwesend"), dnd: t("sidebar.bitte_nicht_stoeren"), invisible: t("store.unsichtbar"), offline: "Offline" };

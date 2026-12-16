@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { CornerDownLeft } from "lucide-react";
 import { Segs } from "./Segs";
 import { TYPE_META, type SearchHit } from "./types";
@@ -28,10 +29,10 @@ export function PreviewPane({ hit, tokens }: { hit: SearchHit; tokens: string[] 
             ))}
           </dl>
         )}
-        {!hit.preview.text && !hit.preview.fields.length && <p className="text-fg-muted">Keine Vorschau verfügbar.</p>}
+        {!hit.preview.text && !hit.preview.fields.length && <p className="text-fg-muted">{t("searchPreview.keine_vorschau_verfuegbar")}</p>}
       </div>
       <div className="px-4 h-9 flex items-center gap-1.5 text-[11.5px] text-fg-subtle shrink-0" style={{ borderTop: "1px solid var(--separator)" }}>
-        <CornerDownLeft size={12} /> Enter zum Öffnen
+        <CornerDownLeft size={12} /> {t("searchPreview.enter_zum_oeffnen")}
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 // Schwebende Anruf-Karten oben rechts: eingehende Direktanrufe (Annehmen/Ablehnen) und
 // der eigene ausgehende Anruf („Rufe … an“). Einmal global in App.tsx einhängen: <IncomingCall />
+import { t } from "../i18n";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Phone, PhoneOff, PhoneOutgoing } from "lucide-react";
@@ -53,20 +54,20 @@ export default function IncomingCall() {
           const caller = findUser(c.callerId);
           const group = ch?.type === "group_dm";
           return (
-            <motion.div key={c.channelId} layout role="alertdialog" aria-label={`Eingehender Anruf von ${caller.display_name}`}
+            <motion.div key={c.channelId} layout role="alertdialog" aria-label={t("callIncomingCall.eingehender_anruf_von_display_name", { display_name: caller.display_name })}
               className="glass-strong pointer-events-auto rounded-2xl p-4 shadow-3"
               initial={{ opacity: 0, y: -16, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, x: 40, scale: 0.96 }} transition={spring}>
               <div className="flex items-center gap-3.5">
                 <PulseAvatar user={caller} />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[12px] text-fg-muted flex items-center gap-1.5"><Phone size={12} className="text-ok" />{group ? "Gruppenanruf" : "Eingehender Anruf"}</div>
+                  <div className="text-[12px] text-fg-muted flex items-center gap-1.5"><Phone size={12} className="text-ok" />{group ? t("callIncomingCall.gruppenanruf") : t("callIncomingCall.eingehender_anruf")}</div>
                   <div className="text-[16px] font-semibold text-fg-strong truncate tracking-tight">{caller.nick ?? caller.display_name}</div>
                   {group && <div className="text-[12px] text-fg-subtle truncate">{dmTitle(ch)}</div>}
                 </div>
               </div>
               <div className="flex gap-2 mt-4">
-                <RoundAction kind="danger" label="Ablehnen" onClick={() => declineCall(c.channelId)}><PhoneOff size={16} /></RoundAction>
-                <RoundAction kind="ok" label="Annehmen" onClick={() => acceptCall(c.channelId)}><Phone size={16} /></RoundAction>
+                <RoundAction kind="danger" label={t("callIncomingCall.ablehnen")} onClick={() => declineCall(c.channelId)}><PhoneOff size={16} /></RoundAction>
+                <RoundAction kind="ok" label={t("callIncomingCall.annehmen")} onClick={() => acceptCall(c.channelId)}><Phone size={16} /></RoundAction>
               </div>
             </motion.div>
           );
@@ -77,12 +78,12 @@ export default function IncomingCall() {
             <div className="flex items-center gap-3.5">
               <PulseAvatar user={outPeer ?? { display_name: dmTitle(outChannel) }} tone="var(--brand)" />
               <div className="min-w-0 flex-1">
-                <div className="text-[12px] text-fg-muted flex items-center gap-1.5"><PhoneOutgoing size={12} className="text-brand" />Rufe an … <Elapsed since={outgoing.since} /></div>
+                <div className="text-[12px] text-fg-muted flex items-center gap-1.5"><PhoneOutgoing size={12} className="text-brand" />{t("callIncomingCall.rufe_an")} <Elapsed since={outgoing.since} /></div>
                 <div className="text-[16px] font-semibold text-fg-strong truncate tracking-tight">{dmTitle(outChannel)}</div>
               </div>
             </div>
             <div className="flex gap-2 mt-4">
-              <RoundAction kind="danger" label="Auflegen" onClick={() => cancelOutgoing()}><PhoneOff size={16} /></RoundAction>
+              <RoundAction kind="danger" label={t("callControls.auflegen")} onClick={() => cancelOutgoing()}><PhoneOff size={16} /></RoundAction>
             </div>
           </motion.div>
         )}

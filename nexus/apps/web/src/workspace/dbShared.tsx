@@ -1,4 +1,5 @@
 // Gemeinsame Helfer für die Datenbank-Ansichten (Tabelle, Kanban, Kalender, Galerie).
+import { t as tr, getLocale } from "../i18n";
 import { Type, Hash, CalendarDays, CircleDot, Tags, CheckSquare, User, Link2, Paperclip, GitBranch, Sigma, FunctionSquare, type LucideIcon } from "lucide-react";
 import { Check } from "lucide-react";
 
@@ -15,16 +16,16 @@ export function rv(r: Row, f: Field): any {
 
 export const FIELD_TYPES: { id: string; label: string; icon: LucideIcon }[] = [
   { id: "text", label: "Text", icon: Type },
-  { id: "number", label: "Zahl", icon: Hash },
-  { id: "date", label: "Datum", icon: CalendarDays },
-  { id: "select", label: "Auswahl", icon: CircleDot },
-  { id: "multiselect", label: "Mehrfachauswahl", icon: Tags },
-  { id: "checkbox", label: "Kontrollkästchen", icon: CheckSquare },
+  { id: "number", label: tr("workspaceDbExtras.zahl"), icon: Hash },
+  { id: "date", label: tr("calendarTimeView.datum"), icon: CalendarDays },
+  { id: "select", label: tr("workspacedbShared.auswahl"), icon: CircleDot },
+  { id: "multiselect", label: tr("workspacedbShared.mehrfachauswahl"), icon: Tags },
+  { id: "checkbox", label: tr("workspacedbShared.kontrollkaestchen"), icon: CheckSquare },
   { id: "person", label: "Person", icon: User },
   { id: "url", label: "Link", icon: Link2 },
-  { id: "file", label: "Datei / Bild", icon: Paperclip },
-  { id: "relation", label: "Verknüpfung", icon: GitBranch },
-  { id: "formula", label: "Formel", icon: FunctionSquare },
+  { id: "file", label: tr("workspacedbShared.datei_bild"), icon: Paperclip },
+  { id: "relation", label: tr("calendarEventDialog.verknuepfung"), icon: GitBranch },
+  { id: "formula", label: tr("workspaceDbExtras.formel"), icon: FunctionSquare },
   { id: "rollup", label: "Rollup", icon: Sigma },
 ];
 export const fieldIcon = (t: string): LucideIcon => FIELD_TYPES.find((x) => x.id === t)?.icon ?? (t === "relation" ? GitBranch : Type);
@@ -62,8 +63,8 @@ export function CheckBox({ checked, onChange, label, indeterminate }: { checked:
   );
 }
 
-export const fmtNum = (n: number) => n.toLocaleString("de-DE", { maximumFractionDigits: 2 });
-export const fmtDate = (s: string) => { const d = new Date(s + "T00:00:00"); return isNaN(+d) ? s : d.toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" }); };
+export const fmtNum = (n: number) => n.toLocaleString(getLocale(), { maximumFractionDigits: 2 });
+export const fmtDate = (s: string) => { const d = new Date(s + "T00:00:00"); return isNaN(+d) ? s : d.toLocaleDateString(getLocale(), { day: "numeric", month: "short", year: "numeric" }); };
 export const isImageUrl = (s: unknown) => typeof s === "string" && (/\.(png|jpe?g|gif|webp|avif|svg)(\?|$)/i.test(s) || /\/api\/files\/[^/]+\/[^/]+\.(png|jpe?g|gif|webp|avif|svg)/i.test(s));
 export const fileNameOf = (s: string) => decodeURIComponent(s.split("?")[0].split("/").pop() ?? s);
 
@@ -71,12 +72,12 @@ export const fileNameOf = (s: string) => decodeURIComponent(s.split("?")[0].spli
 export function plain(f: Field, v: any, people: any[]): string {
   if (v == null || v === "") return "";
   switch (f.type) {
-    case "checkbox": return v ? "Ja" : "Nein";
+    case "checkbox": return v ? tr("databaseView.ja") : "Nein";
     case "multiselect": return (Array.isArray(v) ? v : [v]).join("; ");
     case "person": { const p = people.find((x) => x.id === v); return p ? (p.nick ?? p.display_name) : String(v); }
     case "number": return typeof v === "number" ? String(v).replace(".", ",") : String(v);
     case "relation": return (Array.isArray(v) ? v : [v]).join("; ");
-    default: return typeof v === "number" ? String(v).replace(".", ",") : typeof v === "boolean" ? (v ? "Ja" : "Nein") : String(v);
+    default: return typeof v === "number" ? String(v).replace(".", ",") : typeof v === "boolean" ? (v ? tr("databaseView.ja") : tr("databaseView.nein")) : String(v);
   }
 }
 export const cellPlain = (f: Field, r: Row, people: any[]) => { const c = isCalc(f) ? r.computed?.[f.id] : null; return isErr(c) ? "#FEHLER" : plain(f, rv(r, f), people); };
@@ -100,14 +101,14 @@ export type Filter = { id: number; field: string; op: string; value: string };
 export type Sort = { field: string; dir: "asc" | "desc" } | null;
 
 export function opsFor(t: string): { id: string; label: string; needsValue: boolean }[] {
-  const empty = [{ id: "empty", label: "ist leer", needsValue: false }, { id: "notEmpty", label: "ist nicht leer", needsValue: false }];
+  const empty = [{ id: "empty", label: tr("workspacedbShared.ist_leer"), needsValue: false }, { id: "notEmpty", label: tr("workspacedbShared.ist_nicht_leer"), needsValue: false }];
   switch (t) {
-    case "number": case "formula": case "rollup": return [{ id: "eq", label: "=", needsValue: true }, { id: "gt", label: ">", needsValue: true }, { id: "lt", label: "<", needsValue: true }, { id: "contains", label: "enthält", needsValue: true }, ...empty];
-    case "date": return [{ id: "eq", label: "ist am", needsValue: true }, { id: "gt", label: "nach", needsValue: true }, { id: "lt", label: "vor", needsValue: true }, ...empty];
-    case "select": case "person": return [{ id: "eq", label: "ist", needsValue: true }, { id: "ne", label: "ist nicht", needsValue: true }, ...empty];
-    case "multiselect": return [{ id: "has", label: "enthält", needsValue: true }, ...empty];
-    case "checkbox": return [{ id: "on", label: "ist an", needsValue: false }, { id: "off", label: "ist aus", needsValue: false }];
-    default: return [{ id: "contains", label: "enthält", needsValue: true }, { id: "eq", label: "ist genau", needsValue: true }, ...empty];
+    case "number": case "formula": case "rollup": return [{ id: "eq", label: "=", needsValue: true }, { id: "gt", label: ">", needsValue: true }, { id: "lt", label: "<", needsValue: true }, { id: "contains", label: tr("workspacedbShared.enthaelt"), needsValue: true }, ...empty];
+    case "date": return [{ id: "eq", label: tr("workspacedbShared.ist_am"), needsValue: true }, { id: "gt", label: "nach", needsValue: true }, { id: "lt", label: "vor", needsValue: true }, ...empty];
+    case "select": case "person": return [{ id: "eq", label: "ist", needsValue: true }, { id: "ne", label: tr("workspacedbShared.ist_nicht"), needsValue: true }, ...empty];
+    case "multiselect": return [{ id: "has", label: tr("workspacedbShared.enthaelt"), needsValue: true }, ...empty];
+    case "checkbox": return [{ id: "on", label: tr("workspacedbShared.ist_an"), needsValue: false }, { id: "off", label: tr("workspacedbShared.ist_aus"), needsValue: false }];
+    default: return [{ id: "contains", label: tr("workspacedbShared.enthaelt"), needsValue: true }, { id: "eq", label: tr("workspacedbShared.ist_genau"), needsValue: true }, ...empty];
   }
 }
 

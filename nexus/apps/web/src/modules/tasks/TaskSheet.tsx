@@ -1,4 +1,5 @@
 // Detailansicht einer Aufgabe als Schublade rechts.
+import { t as tr, getLocale } from "../../i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, CalendarDays, CornerDownLeft, FolderKanban, Hourglass, Plus, Tag, Trash2, User2, Pencil, MessageSquare, ChevronRight } from "lucide-react";
 import { api } from "../../api";
@@ -17,8 +18,8 @@ import {
 type Detail = { task: Task; subtasks: Task[]; comments: any[]; activity: any[]; parent: Task | null; blockers: Task[]; blocking: Task[]; time: any[] };
 
 const FIELD_LABEL: Record<string, string> = {
-  title: "Titel", description: "Beschreibung", status: "Status", priority: "Priorität", assignee_id: "Zuweisung", due_date: "Fälligkeit",
-  start_date: "Start", estimate_minutes: "Schätzung", labels: "Labels", project_id: "Projekt", parent_id: "Übergeordnete Aufgabe", recurrence: "Wiederholung", blocked_by: "Abhängigkeiten",
+  title: tr("calendarEventDialog.titel"), description: tr("guildSettings.beschreibung"), status: "Status", priority: tr("tasksBulkBar.prioritaet"), assignee_id: tr("tasksTaskSheet.zuweisung"), due_date: tr("tasksTaskSheet.faelligkeit"),
+  start_date: "Start", estimate_minutes: tr("tasksTaskSheet.schaetzung"), labels: "Labels", project_id: tr("calendarTimeExtras.projekt"), parent_id: tr("tasksTaskSheet.uebergeordnete_aufgabe"), recurrence: tr("calendarEventDialog.wiederholung"), blocked_by: tr("tasksTaskSheet.abhaengigkeiten"),
 };
 
 function relTime(d: string) {
@@ -27,7 +28,7 @@ function relTime(d: string) {
   if (s < 3600) return `vor ${Math.floor(s / 60)} Min.`;
   if (s < 86400) return `vor ${Math.floor(s / 3600)} Std.`;
   if (s < 86400 * 7) return `vor ${Math.floor(s / 86400)} T.`;
-  return new Date(d).toLocaleDateString("de-DE", { day: "numeric", month: "short" });
+  return new Date(d).toLocaleDateString(getLocale(), { day: "numeric", month: "short" });
 }
 const fmtEstimate = (m: number | null) => (m == null ? "—" : m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
 
@@ -61,9 +62,9 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
     } catch (e: any) { toast(e.message, { kind: "error" }); load(); }
   };
   const del = async () => {
-    if (!t || !(await confirmDialog({ title: `${t.key} löschen?`, text: "Die Aufgabe wird mit Unteraufgaben und Kommentaren endgültig gelöscht.", confirm: "Löschen", danger: true }))) return;
+    if (!t || !(await confirmDialog({ title: tr("tasksTaskSheet.key_loeschen", { key: t.key }), text: tr("tasksTaskSheet.die_aufgabe_wird_mit_unteraufgaben"), confirm: tr("chatChatPanel.loeschen"), danger: true }))) return;
     await api(`/guilds/${guild.id}/tasks/${t.id}`, { method: "DELETE" });
-    toast(`${t.key} gelöscht`, { kind: "info" });
+    toast(tr("tasksTaskSheet.key_geloescht", { key: t.key }), { kind: "info" });
     onChanged?.(null);
     onClose();
   };
@@ -92,10 +93,10 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
     .sort((a, b) => a.created_at.localeCompare(b.created_at)) : [];
 
   const describe = (a: any) => {
-    const who = <b className="font-medium text-fg">{a.actor?.display_name ?? "Jemand"}</b>;
+    const who = <b className="font-medium text-fg">{a.actor?.display_name ?? tr("callLobby.jemand")}</b>;
     if (a.kind === "created") return <>{who} hat die Aufgabe erstellt</>;
     if (a.kind === "recurred") return <>{who} hat die Aufgabe erledigt – nächste Wiederholung <b className="font-medium text-fg">{a.new_value?.key}</b> ist fällig {a.new_value?.due_date ? fmtDue(a.new_value.due_date) : ""}</>;
-    if (a.kind === "rule") return <><b className="font-medium text-fg">Regel</b> „{a.new_value?.rule || "ohne Namen"}“ ausgeführt</>;
+    if (a.kind === "rule") return <><b className="font-medium text-fg">{tr("tasksTaskSheet.regel")}</b> „{a.new_value?.rule || "ohne Namen"}“ ausgeführt</>;
     if (a.kind === "subtask") return <>{who} hat die Unteraufgabe „{a.new_value?.title}“ hinzugefügt</>;
     const f = FIELD_LABEL[a.field] ?? a.field;
     const v = (x: any) => {
@@ -119,7 +120,7 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
   return (
     <Sheet width={860} onClose={onClose} title={
       <div className="flex items-center gap-2 text-[13px] font-medium text-fg-muted min-w-0">
-        {project ? <span className="inline-flex items-center gap-1.5 truncate">{project.icon ?? <span className="w-2 h-2 rounded-full" style={{ background: project.color }} />}{project.name}</span> : <span>Aufgaben</span>}
+        {project ? <span className="inline-flex items-center gap-1.5 truncate">{project.icon ?? <span className="w-2 h-2 rounded-full" style={{ background: project.color }} />}{project.name}</span> : <span>{tr("crmDetail.aufgaben")}</span>}
         <ChevronRight size={13} className="text-fg-subtle shrink-0" />
         {d?.parent && <><button className="hover:text-fg-strong truncate" onClick={() => onOpen(d.parent!.id)}>{d.parent.key}</button><ChevronRight size={13} className="text-fg-subtle shrink-0" /></>}
         <span className="text-fg-strong font-mono text-[12.5px]">{t?.key ?? "…"}</span>
@@ -133,7 +134,7 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
           <div className="flex-1 min-w-0 p-5 pr-0 max-md:pr-5">
             <div className="flex items-start gap-3">
               <div className="pt-[9px]"><CheckCircle size={20} checked={t.status === "done"} onChange={(v) => patch({ status: v ? "done" : "todo" })} /></div>
-              <textarea ref={titleRef} key={t.id} defaultValue={t.title} rows={1} aria-label="Titel"
+              <textarea ref={titleRef} key={t.id} defaultValue={t.title} rows={1} aria-label={tr("calendarEventDialog.titel")}
                 onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== t.title) patch({ title: v }); else e.target.value = t.title; }}
                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLTextAreaElement).blur(); } }}
                 onInput={(e) => { const el = e.currentTarget; el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; }}
@@ -145,20 +146,20 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
             <div className="mt-3 ml-8">
               {desc !== null ? (
                 <div>
-                  <textarea autoFocus value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="Beschreibung in Markdown …"
+                  <textarea autoFocus value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={tr("tasksTaskSheet.beschreibung_in_markdown")}
                     onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { patch({ description: desc }); setDesc(null); } if (e.key === "Escape") { e.stopPropagation(); setDesc(null); } }}
                     className="field min-h-[140px] resize-y font-[inherit] text-[14px] leading-relaxed" />
                   <div className="flex items-center justify-end gap-2 mt-2">
-                    <span className="text-[11.5px] text-fg-muted mr-auto">Markdown · ⌘/Strg + Enter speichert</span>
-                    <Button kind="ghost" size="sm" onClick={() => setDesc(null)}>Abbrechen</Button>
-                    <Button size="sm" onClick={() => { patch({ description: desc }); setDesc(null); }}>Speichern</Button>
+                    <span className="text-[11.5px] text-fg-muted mr-auto">{tr("tasksTaskSheet.markdown_strg_enter_speichert")}</span>
+                    <Button kind="ghost" size="sm" onClick={() => setDesc(null)}>{tr("chatChatDialogs.abbrechen")}</Button>
+                    <Button size="sm" onClick={() => { patch({ description: desc }); setDesc(null); }}>{tr("chatMessageItem.speichern")}</Button>
                   </div>
                 </div>
               ) : t.description ? (
                 <div className="group relative rounded-lg -mx-2 px-2 py-1.5 hover:bg-bg-hover cursor-text md text-[14px] leading-relaxed text-fg" onClick={(e) => { if ((e.target as HTMLElement).tagName !== "A") setDesc(t.description); }}
                   dangerouslySetInnerHTML={{ __html: renderMarkdown(t.description, { users: userNames }) }} />
               ) : (
-                <button className="text-[14px] text-fg-muted hover:text-fg-muted inline-flex items-center gap-1.5 py-1" onClick={() => setDesc("")}><Pencil size={13} /> Beschreibung hinzufügen …</button>
+                <button className="text-[14px] text-fg-muted hover:text-fg-muted inline-flex items-center gap-1.5 py-1" onClick={() => setDesc("")}><Pencil size={13} /> {tr("tasksTaskSheet.beschreibung_hinzufuegen")}</button>
               )}
             </div>
 
@@ -175,7 +176,7 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
               <SubTree guildId={guild.id} parentId={t.id} members={members} seed={d.subtasks} onOpen={onOpen} onToggled={() => { onChanged?.(null); load(); }} />
               <div className="flex items-center gap-2.5 h-9 px-2 -mx-2 rounded-lg focus-within:bg-bg-hover">
                 <Plus size={15} className="text-fg-subtle" />
-                <input value={sub} onChange={(e) => setSub(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addSub()} placeholder="Unteraufgabe hinzufügen …"
+                <input value={sub} onChange={(e) => setSub(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addSub()} placeholder={tr("tasksTaskSheet.unteraufgabe_hinzufuegen")}
                   className="flex-1 bg-transparent outline-none text-[13.5px] text-fg-strong placeholder:text-fg-subtle" />
                 {sub && <CornerDownLeft size={13} className="text-fg-subtle" />}
               </div>
@@ -192,7 +193,7 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
 
             {/* Verlauf + Kommentare */}
             <section className="mt-7 pb-4">
-              <div className="section-label mb-3">Aktivität</div>
+              <div className="section-label mb-3">{tr("tasksTaskSheet.aktivitaet")}</div>
               <div className="relative">
                 <div className="absolute left-[11px] top-2 bottom-2 w-px bg-[var(--separator)]" />
                 <div className="space-y-3">
@@ -201,9 +202,9 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
                       <div className="relative z-[1]"><Avatar user={x.author ?? { display_name: "?" }} size={24} /></div>
                       <div className="flex-1 min-w-0 surface !rounded-xl px-3.5 py-2.5">
                         <div className="flex items-center gap-2 text-[12.5px]">
-                          <span className="font-semibold text-fg-strong">{x.author?.display_name ?? "Unbekannt"}</span>
+                          <span className="font-semibold text-fg-strong">{x.author?.display_name ?? tr("callcalls.unbekannt")}</span>
                           <span className="text-fg-muted">{relTime(x.created_at)}</span>
-                          {(x.author_id === me?.id) && <button className="ml-auto text-fg-muted hover:text-danger opacity-0 group-hover:opacity-100" onClick={() => delComment(x)} aria-label="Kommentar löschen"><Trash2 size={13} /></button>}
+                          {(x.author_id === me?.id) && <button className="ml-auto text-fg-muted hover:text-danger opacity-0 group-hover:opacity-100" onClick={() => delComment(x)} aria-label={tr("tasksTaskSheet.kommentar_loeschen")}><Trash2 size={13} /></button>}
                         </div>
                         <div className="md text-[13.5px] text-fg mt-1 leading-relaxed" dangerouslySetInnerHTML={{ __html: renderMarkdown(withMentions(x.content), { users: userNames }) }} />
                       </div>
@@ -219,10 +220,10 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
               <div className="mt-4 flex gap-3">
                 <Avatar user={me} size={24} />
                 <div className="flex-1 surface !rounded-xl p-1.5 focus-within:ring-2 ring-brand/40 transition-shadow">
-                  <MentionBox value={comment} onChange={setComment} onSubmit={sendComment} members={members} rows={comment.includes("\n") ? 3 : 1} placeholder="Kommentar schreiben … (@ erwähnt jemanden)" />
+                  <MentionBox value={comment} onChange={setComment} onSubmit={sendComment} members={members} rows={comment.includes("\n") ? 3 : 1} placeholder={tr("tasksTaskSheet.kommentar_schreiben_erwaehnt_jemanden")} />
                   <div className="flex items-center justify-between px-1">
-                    <span className="text-[11px] text-fg-muted">Enter sendet · @ erwähnt · Shift + Enter neue Zeile</span>
-                    <Button size="sm" kind={comment.trim() ? "primary" : "secondary"} disabled={!comment.trim()} onClick={sendComment} icon={<MessageSquare size={13} />} sound={false}>Kommentieren</Button>
+                    <span className="text-[11px] text-fg-muted">{tr("tasksTaskSheet.enter_sendet_erwaehnt_shift_enter")}</span>
+                    <Button size="sm" kind={comment.trim() ? "primary" : "secondary"} disabled={!comment.trim()} onClick={sendComment} icon={<MessageSquare size={13} />} sound={false}>{tr("tasksTaskSheet.kommentieren")}</Button>
                   </div>
                 </div>
               </div>
@@ -235,30 +236,30 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
               <Picker block search={false} items={statusItems()} value={t.status} onSelect={(v) => { if (v === "done" && t.status !== "done") playUi("complete"); patch({ status: v as Status }); }}
                 trigger={() => <PropBtn><StatusIcon status={t.status} />{STATUS_META[t.status].label}</PropBtn>} />
             </Prop>
-            <Prop label="Priorität">
+            <Prop label={tr("tasksBulkBar.prioritaet")}>
               <Picker block search={false} items={priorityItems()} value={String(t.priority)} onSelect={(v) => patch({ priority: Number(v) })}
-                trigger={() => <PropBtn><PriorityIcon priority={t.priority} />{t.priority ? PRIORITY_LABEL[t.priority] : "Keine"}</PropBtn>} />
+                trigger={() => <PropBtn><PriorityIcon priority={t.priority} />{t.priority ? PRIORITY_LABEL[t.priority] : tr("calendarEventDialog.keine")}</PropBtn>} />
             </Prop>
-            <Prop label="Zuweisung">
-              <Picker block items={memberItems(members, me?.id)} value={t.assignee_id ?? ""} onSelect={(v) => patch({ assignee_id: v || null })} placeholder="Person suchen …"
-                trigger={() => <PropBtn>{t.assignee_id ? <MemberAvatar members={members} id={t.assignee_id} size={18} /> : <User2 size={15} className="text-fg-subtle" />}<span className={t.assignee_id ? "" : "text-fg-muted"}>{t.assignee_id ? memberName(members, t.assignee_id) : "Niemand"}</span></PropBtn>} />
+            <Prop label={tr("tasksTaskSheet.zuweisung")}>
+              <Picker block items={memberItems(members, me?.id)} value={t.assignee_id ?? ""} onSelect={(v) => patch({ assignee_id: v || null })} placeholder={tr("tasksBulkBar.person_suchen")}
+                trigger={() => <PropBtn>{t.assignee_id ? <MemberAvatar members={members} id={t.assignee_id} size={18} /> : <User2 size={15} className="text-fg-subtle" />}<span className={t.assignee_id ? "" : "text-fg-muted"}>{t.assignee_id ? memberName(members, t.assignee_id) : tr("socialEditor.niemand")}</span></PropBtn>} />
             </Prop>
-            <Prop label="Fällig">
+            <Prop label={tr("crmDetail.faellig")}>
               <DateProp value={t.due_date} onChange={(v) => patch({ due_date: v })} chip={<DueChip due={t.due_date} done={!["todo", "backlog", "in_progress", "review"].includes(t.status)} className="!px-0 !bg-transparent" />} />
             </Prop>
             <Prop label="Start">
               <DateProp value={t.start_date} onChange={(v) => patch({ start_date: v })} chip={t.start_date ? <span className="text-[13px] tabular-nums">{fmtDue(t.start_date)}</span> : null} />
             </Prop>
-            <Prop label="Wiederholt">
+            <Prop label={tr("tasksTaskSheet.wiederholt")}>
               <RecurrenceProp value={t.recurrence} onChange={(r) => patch({ recurrence: r } as any)} />
             </Prop>
-            <Prop label="Projekt">
-              <Picker block items={[{ value: "", label: "Kein Projekt", icon: <FolderKanban size={14} className="text-fg-subtle" /> }, ...projects.filter((p) => p.status === "active" || p.id === t.project_id).map((p) => ({ value: p.id, label: p.name, icon: p.icon ? <span>{p.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.color }} /> }))]}
-                value={t.project_id ?? ""} onSelect={(v) => patch({ project_id: v || null })} placeholder="Projekt suchen …"
-                trigger={() => <PropBtn>{project ? <>{project.icon ? <span>{project.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: project.color }} />}<span className="truncate">{project.name}</span></> : <><FolderKanban size={15} className="text-fg-subtle" /><span className="text-fg-muted">Kein Projekt</span></>}</PropBtn>} />
+            <Prop label={tr("calendarTimeExtras.projekt")}>
+              <Picker block items={[{ value: "", label: tr("tasksBulkBar.kein_projekt"), icon: <FolderKanban size={14} className="text-fg-subtle" /> }, ...projects.filter((p) => p.status === "active" || p.id === t.project_id).map((p) => ({ value: p.id, label: p.name, icon: p.icon ? <span>{p.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.color }} /> }))]}
+                value={t.project_id ?? ""} onSelect={(v) => patch({ project_id: v || null })} placeholder={tr("tasksBulkBar.projekt_suchen")}
+                trigger={() => <PropBtn>{project ? <>{project.icon ? <span>{project.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: project.color }} />}<span className="truncate">{project.name}</span></> : <><FolderKanban size={15} className="text-fg-subtle" /><span className="text-fg-muted">{tr("tasksBulkBar.kein_projekt")}</span></>}</PropBtn>} />
             </Prop>
-            <Prop label="Schätzung">
-              <Picker block search={false} items={[["", "Keine"], ["15", "15 min"], ["30", "30 min"], ["60", "1 h"], ["120", "2 h"], ["240", "4 h"], ["480", "1 Tag"], ["960", "2 Tage"]].map(([v, l]) => ({ value: v, label: l }))}
+            <Prop label={tr("tasksTaskSheet.schaetzung")}>
+              <Picker block search={false} items={[["", "Keine"], ["15", "15 min"], ["30", "30 min"], ["60", "1 h"], ["120", "2 h"], ["240", "4 h"], ["480", "1 Tag"], ["960", tr("tasksTaskSheet.2_tage")]].map(([v, l]) => ({ value: v, label: l }))}
                 value={t.estimate_minutes == null ? "" : String(t.estimate_minutes)} onSelect={(v) => patch({ estimate_minutes: v ? Number(v) : null })}
                 trigger={() => <PropBtn><Hourglass size={15} className="text-fg-subtle" /><span className={t.estimate_minutes == null ? "text-fg-muted" : ""}>{fmtEstimate(t.estimate_minutes)}</span></PropBtn>} />
             </Prop>
@@ -269,7 +270,7 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
               {t.completed_at && <div>Erledigt {relTime(t.completed_at)}</div>}
             </div>
             <div className="pt-3">
-              <Button kind="ghost" size="sm" className="!text-danger w-full !justify-start" icon={<Trash2 size={13} />} onClick={del}>Aufgabe löschen</Button>
+              <Button kind="ghost" size="sm" className="!text-danger w-full !justify-start" icon={<Trash2 size={13} />} onClick={del}>{tr("tasksTaskSheet.aufgabe_loeschen")}</Button>
             </div>
           </aside>
         </div>
@@ -288,9 +289,9 @@ function DateProp({ value, onChange, chip }: { value: string | null; onChange: (
   const quick: [string, string][] = [[today(), "Heute"], [addDays(today(), 1), "Morgen"], [addDays(today(), 7), "In einer Woche"]];
   return (
     <Picker block search={false} width={220} value={value} onSelect={(v) => onChange(v === "none" ? null : v)}
-      items={[...quick.map(([v, l]) => ({ value: v, label: l, hint: new Date(v + "T12:00").toLocaleDateString("de-DE", { day: "numeric", month: "short" }) })), ...(value ? [{ value: "none", label: "Entfernen" }] : [])]}
-      footer={<input type="date" value={value ?? ""} onChange={(e) => onChange(e.target.value || null)} className="field !h-8 !text-[12.5px]" aria-label="Datum wählen" />}
-      trigger={() => <PropBtn>{value ? chip : <><CalendarDays size={15} className="text-fg-subtle" /><span className="text-fg-muted">Kein Datum</span></>}</PropBtn>} />
+      items={[...quick.map(([v, l]) => ({ value: v, label: l, hint: new Date(v + "T12:00").toLocaleDateString(getLocale(), { day: "numeric", month: "short" }) })), ...(value ? [{ value: "none", label: tr("callRoster.entfernen") }] : [])]}
+      footer={<input type="date" value={value ?? ""} onChange={(e) => onChange(e.target.value || null)} className="field !h-8 !text-[12.5px]" aria-label={tr("tasksBulkBar.datum_waehlen")} />}
+      trigger={() => <PropBtn>{value ? chip : <><CalendarDays size={15} className="text-fg-subtle" /><span className="text-fg-muted">{tr("tasksTaskSheet.kein_datum")}</span></>}</PropBtn>} />
   );
 }
 

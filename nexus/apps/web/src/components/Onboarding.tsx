@@ -1,5 +1,6 @@
 // Begrüßung nach dem ersten Login: nicht-modale, schließbare Karte auf der Startseite (blockiert nichts).
 // Schritte: Willkommen → Design → Töne → Los geht's. Speichert me.prefs.onboarded = true (PATCH /me führt prefs zusammen).
+import { t } from "../i18n";
 import { useState } from "react";
 import { X, Sun, Moon, Volume2, VolumeX, Play, Sparkles, Plus, Command, Check, ArrowRight, ArrowLeft } from "lucide-react";
 import { useStore } from "../store";
@@ -21,7 +22,7 @@ export async function finishOnboarding() {
   await api("/me", { method: "PATCH", body: { prefs: { onboarded: true } } }).catch(() => {});
 }
 
-const STEPS = ["Willkommen", "Design", "Töne", "Los geht's"];
+const STEPS = ["Willkommen", "Design", t("onboarding.toene"), "Los geht's"];
 
 export default function Onboarding() {
   const me = useStore((s) => s.me);
@@ -39,19 +40,19 @@ export default function Onboarding() {
   const done = (then?: () => void) => { finishOnboarding(); then?.(); };
 
   return (
-    <motion.section data-testid="onboarding" aria-label="Willkommen bei Nexus"
+    <motion.section data-testid="onboarding" aria-label={t("onboarding.willkommen_bei_nexus")}
       className="edge relative surface overflow-hidden !rounded-[20px] [box-shadow:inset_0_1px_0_var(--glass-highlight),var(--shadow-2)]"
       initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98, transition: tween(DUR.fast) }} transition={spring}>
       <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(600px 220px at 0% 0%, color-mix(in oklab, var(--brand) 22%, transparent), transparent 70%), radial-gradient(500px 200px at 100% 100%, rgb(37 195 242 / .14), transparent 70%)" }} />
       <div className="relative flex items-center gap-2 px-5 pt-4">
-        <div className="flex items-center gap-1.5" aria-label={`Schritt ${step + 1} von ${STEPS.length}`}>
+        <div className="flex items-center gap-1.5" aria-label={t("onboarding.schritt_v_von_length", { v: step + 1, length: STEPS.length })}>
           {STEPS.map((s, i) => (
             <button key={s} onClick={() => go(i)} aria-label={s} className="h-1.5 rounded-full transition-all duration-300"
               style={{ width: i === step ? 22 : 6, background: i <= step ? "var(--brand)" : "var(--bg-active)" }} />
           ))}
         </div>
         <span className="text-[12px] text-fg-subtle ml-1">{STEPS[step]}</span>
-        <IconButton label="Begrüßung ausblenden" size="sm" className="ml-auto" onClick={() => done()}><X size={15} /></IconButton>
+        <IconButton label={t("onboarding.begruessung_ausblenden")} size="sm" className="ml-auto" onClick={() => done()}><X size={15} /></IconButton>
       </div>
 
       <div className="relative px-5 pb-5 pt-2 min-h-[150px]">
@@ -65,18 +66,18 @@ export default function Onboarding() {
                 </motion.div>
                 <div className="min-w-0">
                   <h2 className="text-[20px] font-semibold tracking-tight text-fg-strong" style={{ fontFamily: "var(--font-display)" }}>Willkommen bei Nexus, {me?.display_name}!</h2>
-                  <p className="text-[13.5px] text-fg-muted mt-1 max-w-lg">Deine Zentrale für Team-Chat, Calls, Aufgaben, Kunden, Rechnungen und Claude als Teammitglied. In drei kurzen Schritten richten wir alles ein.</p>
+                  <p className="text-[13.5px] text-fg-muted mt-1 max-w-lg">{t("onboarding.deine_zentrale_fuer_team_chat")}</p>
                   <div className="flex gap-2 mt-4">
-                    <Button onClick={() => go(1)} icon={<ArrowRight size={15} />} sound={false}>Einrichten</Button>
-                    <Button kind="ghost" onClick={() => done()} sound={false}>Später</Button>
+                    <Button onClick={() => go(1)} icon={<ArrowRight size={15} />} sound={false}>{t("onboarding.einrichten")}</Button>
+                    <Button kind="ghost" onClick={() => done()} sound={false}>{t("onboarding.spaeter")}</Button>
                   </div>
                 </div>
               </div>
             )}
             {step === 1 && (
               <div>
-                <h2 className="text-[17px] font-semibold tracking-tight text-fg-strong">Wähle dein Design</h2>
-                <p className="text-[13px] text-fg-muted mt-0.5">Jederzeit änderbar – auch über die Befehlspalette.</p>
+                <h2 className="text-[17px] font-semibold tracking-tight text-fg-strong">{t("onboarding.waehle_dein_design")}</h2>
+                <p className="text-[13px] text-fg-muted mt-0.5">{t("onboarding.jederzeit_aenderbar_auch_ueber_die")}</p>
                 <div className="grid grid-cols-2 gap-3 mt-3 max-w-md">
                   {([["light", "Hell", Sun], ["dark", "Dunkel", Moon]] as const).map(([k, label, Icon]) => (
                     <button key={k} onClick={() => setTheme(k)} aria-pressed={theme === k}
@@ -99,28 +100,28 @@ export default function Onboarding() {
             )}
             {step === 2 && (
               <div>
-                <h2 className="text-[17px] font-semibold tracking-tight text-fg-strong">Dezente Töne</h2>
-                <p className="text-[13px] text-fg-muted mt-0.5">Nexus bestätigt Ergebnisse mit leisen Klängen – gesendet, verbunden, erledigt.</p>
+                <h2 className="text-[17px] font-semibold tracking-tight text-fg-strong">{t("onboarding.dezente_toene")}</h2>
+                <p className="text-[13px] text-fg-muted mt-0.5">{t("onboarding.nexus_bestaetigt_ergebnisse_mit_leisen")}</p>
                 <div className="flex flex-wrap items-center gap-3 mt-4">
-                  <Button kind="secondary" icon={<Play size={14} />} sound={false} onClick={() => playUi("callConnect", { force: true })}>Anhören</Button>
-                  <Button kind="ghost" size="sm" sound={false} onClick={() => playUi("success", { force: true })}>Erfolg</Button>
-                  <Button kind="ghost" size="sm" sound={false} onClick={() => playUi("complete", { force: true })}>Erledigt</Button>
+                  <Button kind="secondary" icon={<Play size={14} />} sound={false} onClick={() => playUi("callConnect", { force: true })}>{t("onboarding.anhoeren")}</Button>
+                  <Button kind="ghost" size="sm" sound={false} onClick={() => playUi("success", { force: true })}>{t("onboarding.erfolg")}</Button>
+                  <Button kind="ghost" size="sm" sound={false} onClick={() => playUi("complete", { force: true })}>{t("insights.erledigt")}</Button>
                   <div className="flex items-center gap-2.5 ml-auto pr-1 text-[13px] text-fg">
                     {sounds.enabled ? <Volume2 size={15} className="text-fg-muted" /> : <VolumeX size={15} className="text-fg-muted" />}
                     Töne {sounds.enabled ? "an" : "aus"}
-                    <Switch checked={sounds.enabled} onChange={(v) => setUiSoundPrefs({ enabled: v })} label="Töne" />
+                    <Switch checked={sounds.enabled} onChange={(v) => setUiSoundPrefs({ enabled: v })} label={t("onboarding.toene")} />
                   </div>
                 </div>
               </div>
             )}
             {step === 3 && (
               <div>
-                <h2 className="text-[17px] font-semibold tracking-tight text-fg-strong">Alles bereit</h2>
-                <p className="text-[13px] text-fg-muted mt-0.5">Leg deinen ersten Server an – mit der Business-Vorlage bekommst du Aufgaben, CRM, Rechnungen und Wiki direkt dazu.</p>
+                <h2 className="text-[17px] font-semibold tracking-tight text-fg-strong">{t("onboarding.alles_bereit")}</h2>
+                <p className="text-[13px] text-fg-muted mt-0.5">{t("onboarding.leg_deinen_ersten_server_an")}</p>
                 <div className="flex flex-wrap gap-2 mt-4">
-                  <Button icon={<Plus size={15} />} sound={false} onClick={() => done(() => useStore.getState().openModal("createGuild"))}>Ersten Server anlegen</Button>
-                  <Button kind="secondary" icon={<Command size={14} />} sound={false} onClick={() => done(() => openPalette())}>Befehlspalette <span className="flex gap-0.5 ml-1"><Kbd>{MOD}</Kbd><Kbd>K</Kbd></span></Button>
-                  <Button kind="ghost" icon={<Sparkles size={14} />} onClick={() => { playUi("complete"); done(); }} sound={false}>Los geht's</Button>
+                  <Button icon={<Plus size={15} />} sound={false} onClick={() => done(() => useStore.getState().openModal("createGuild"))}>{t("onboarding.ersten_server_anlegen")}</Button>
+                  <Button kind="secondary" icon={<Command size={14} />} sound={false} onClick={() => done(() => openPalette())}>{t("commandPalette.befehlspalette")} <span className="flex gap-0.5 ml-1"><Kbd>{MOD}</Kbd><Kbd>K</Kbd></span></Button>
+                  <Button kind="ghost" icon={<Sparkles size={14} />} onClick={() => { playUi("complete"); done(); }} sound={false}>{t("onboarding.los_geht_s")}</Button>
                 </div>
               </div>
             )}
@@ -128,8 +129,8 @@ export default function Onboarding() {
         </AnimatePresence>
         {step > 0 && (
           <div className="absolute right-5 bottom-4 flex gap-1.5 max-md:static max-md:mt-4 max-md:justify-end">
-            <IconButton label="Zurück" size="sm" onClick={() => go(step - 1)}><ArrowLeft size={15} /></IconButton>
-            {step < STEPS.length - 1 && <Button size="sm" kind="glass" onClick={() => go(step + 1)} sound={false}>Nächster Schritt <ArrowRight size={13} /></Button>}
+            <IconButton label={t("chatChatDialogs.zurueck")} size="sm" onClick={() => go(step - 1)}><ArrowLeft size={15} /></IconButton>
+            {step < STEPS.length - 1 && <Button size="sm" kind="glass" onClick={() => go(step + 1)} sound={false}>{t("onboarding.naechster_schritt")} <ArrowRight size={13} /></Button>}
           </div>
         )}
       </div>

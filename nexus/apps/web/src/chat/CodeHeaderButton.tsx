@@ -1,4 +1,5 @@
 // Kopfzeilen-Knopf im Code-Kanal: öffnet Änderungen/Commits/Pushen. Erscheint nur für den Besitzer, wenn ein Repository eingerichtet ist.
+import { t } from "../i18n";
 import { useEffect, useState } from "react";
 import { FolderGit2 } from "lucide-react";
 import { api } from "../api";
@@ -15,7 +16,7 @@ export function CodeHeaderButton({ channelId }: { channelId: string }) {
   if (!s?.configured || !s.canUse) return null;
   return (
     <>
-      <IconButton label="Repository & Änderungen" onClick={() => setOpen(true)} active={open}><FolderGit2 size={18} /></IconButton>
+      <IconButton label={t("chatCodeHeaderButton.repository_aenderungen")} onClick={() => setOpen(true)} active={open}><FolderGit2 size={18} /></IconButton>
       {open && <CodePanel channelId={channelId} onClose={() => setOpen(false)} />}
     </>
   );

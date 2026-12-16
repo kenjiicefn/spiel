@@ -1,4 +1,5 @@
 // Bildansicht im Vollbild mit Zoom-Animation, Blättern und Download.
+import { t } from "../i18n";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Download, ExternalLink, X } from "lucide-react";
@@ -38,9 +39,9 @@ export function Lightbox({ items, index: start, onClose }: { items: LightboxItem
           <div className="text-[14px] font-medium truncate">{it.name}</div>
           <div className="text-[12px] text-white/55">{items.length > 1 ? `${i + 1} von ${items.length}` : ""}{it.size ? `${items.length > 1 ? " · " : ""}${fmtBytes(it.size)}` : ""}</div>
         </div>
-        <a href={it.url} target="_blank" rel="noreferrer" title="Im neuen Tab öffnen" className="press w-9 h-9 rounded-[10px] flex items-center justify-center hover:bg-white/10"><ExternalLink size={18} /></a>
-        <a href={it.url + "?download=1"} title="Herunterladen" className="press w-9 h-9 rounded-[10px] flex items-center justify-center hover:bg-white/10"><Download size={18} /></a>
-        <button onClick={onClose} title="Zurück zum Chat (Esc)" aria-label="Zurück zum Chat" className="press w-9 h-9 rounded-[10px] flex items-center justify-center hover:bg-white/10"><X size={20} /></button>
+        <a href={it.url} target="_blank" rel="noreferrer" title={t("chatLightbox.im_neuen_tab_oeffnen")} className="press w-9 h-9 rounded-[10px] flex items-center justify-center hover:bg-white/10"><ExternalLink size={18} /></a>
+        <a href={it.url + "?download=1"} title={t("chatLightbox.herunterladen")} className="press w-9 h-9 rounded-[10px] flex items-center justify-center hover:bg-white/10"><Download size={18} /></a>
+        <button onClick={onClose} title={t("chatLightbox.zurueck_zum_chat_esc")} aria-label={t("chatLightbox.zurueck_zum_chat")} className="press w-9 h-9 rounded-[10px] flex items-center justify-center hover:bg-white/10"><X size={20} /></button>
       </div>
       <div className="flex-1 min-h-0 relative flex items-center justify-center p-6 overflow-hidden" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
         <AnimatePresence mode="popLayout" initial={true}>
@@ -51,8 +52,8 @@ export function Lightbox({ items, index: start, onClose }: { items: LightboxItem
             initial={{ opacity: 0, ...from }} animate={{ opacity: 1, x: 0, y: 0, scale: zoom ? 1.8 : 1 }} exit={{ opacity: 0, scale: 0.96, transition: tween(DUR.fast) }}
             transition={spring} />
         </AnimatePresence>
-        {i > 0 && <button aria-label="Vorheriges Bild" onClick={() => { setI(i - 1); setZoom(false); }} className="press absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"><ChevronLeft size={22} /></button>}
-        {i < items.length - 1 && <button aria-label="Nächstes Bild" onClick={() => { setI(i + 1); setZoom(false); }} className="press absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"><ChevronRight size={22} /></button>}
+        {i > 0 && <button aria-label={t("chatLightbox.vorheriges_bild")} onClick={() => { setI(i - 1); setZoom(false); }} className="press absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"><ChevronLeft size={22} /></button>}
+        {i < items.length - 1 && <button aria-label={t("chatLightbox.naechstes_bild")} onClick={() => { setI(i + 1); setZoom(false); }} className="press absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"><ChevronRight size={22} /></button>}
       </div>
     </motion.div>,
     document.body,

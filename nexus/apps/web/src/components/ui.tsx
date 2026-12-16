@@ -1,4 +1,5 @@
 // Nexus UI-Bausteine. Doku & Regeln: src/design/README.md
+import { t as tr, getLocale } from "../i18n";
 import { forwardRef, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes } from "react";
 import { createPortal } from "react-dom";
 import { X, Check, AlertTriangle, Info, Loader2, ChevronRight, ArrowUpRight, ArrowDownRight, Minus, type LucideIcon } from "lucide-react";
@@ -7,6 +8,7 @@ import { decoProps } from "../premium";
 import { motion, AnimatePresence, spring, springSnappy, DUR, tween } from "../design/motion";
 import { playUi } from "../design/sounds";
 import { useIsMobile } from "../design/mobile";
+import { useFocusTrap } from "../a11y/focus";
 
 export { useIsMobile };
 
@@ -62,22 +64,24 @@ export function Modal({ title, subtitle, children, onClose, wide, size, footer, 
   useEffect(() => { playUi("open"); }, []);
   const max = size === "sm" ? "max-w-sm" : size === "lg" || wide ? "max-w-3xl" : size === "xl" ? "max-w-5xl" : "max-w-md";
   const mobile = useIsMobile();
+  const panel = useRef<HTMLDivElement>(null); const titleId = useId();
+  useFocusTrap(panel);
   return createPortal(
     <motion.div className="sheet-backdrop fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "var(--overlay)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={tween(DUR.fast)}
       onMouseDown={(e) => e.target === e.currentTarget && doClose()}>
-      <motion.div role="dialog" aria-modal="true" className={cx("sheet-panel glass-strong rounded-2xl w-full max-h-[90vh] flex flex-col", max)}
+      <motion.div ref={panel} data-focus-trap role="dialog" aria-modal="true" aria-labelledby={title ? titleId : undefined} className={cx("sheet-panel glass-strong rounded-2xl w-full max-h-[90vh] flex flex-col", max)}
         initial={mobile ? { y: "100%" } : { opacity: 0, scale: 0.94, y: 12 }} animate={mobile ? { y: 0 } : { opacity: 1, scale: 1, y: 0 }} transition={spring}>
         {title && (
           <div className="flex items-start justify-between gap-3 px-6 max-md:px-5 pt-5 max-md:pt-6 pb-3">
             <div className="flex items-center gap-3 min-w-0">
               {icon && <div className="w-9 h-9 rounded-xl flex items-center justify-center text-brand shrink-0" style={{ background: "linear-gradient(145deg, color-mix(in oklab, var(--brand) 26%, transparent), color-mix(in oklab, var(--brand) 10%, transparent))", boxShadow: "inset 0 0 0 1px color-mix(in oklab, var(--brand) 28%, transparent), inset 0 1px 0 rgb(255 255 255 / .12)" }}>{icon}</div>}
               <div className="min-w-0">
-                <h2 className="text-[17px] font-semibold text-fg-strong tracking-tight truncate" style={{ fontFamily: "var(--font-display)" }}>{title}</h2>
+                <h2 id={titleId} className="text-[17px] font-semibold text-fg-strong tracking-tight truncate" style={{ fontFamily: "var(--font-display)" }}>{title}</h2>
                 {subtitle && <div className="text-[13px] text-fg-muted mt-0.5">{subtitle}</div>}
               </div>
             </div>
-            <IconButton label="Schließen" onClick={doClose} size="sm"><X size={16} /></IconButton>
+            <IconButton data-dialog-close label={tr("callRoster.schliessen")} onClick={doClose} size="sm"><X size={16} /></IconButton>
           </div>
         )}
         <div className={cx("px-6 max-md:px-5 pb-5 overflow-y-auto overflow-x-hidden", !title && "pt-5 max-md:pt-7")}>{children}</div>
@@ -92,13 +96,15 @@ export function Modal({ title, subtitle, children, onClose, wide, size, footer, 
 export function Sheet({ title, children, onClose, width = 440, footer }: { title?: ReactNode; children: ReactNode; onClose: () => void; width?: number; footer?: ReactNode }) {
   useEscape(onClose);
   const mobile = useIsMobile();
+  const panel = useRef<HTMLDivElement>(null); const titleId = useId();
+  useFocusTrap(panel);
   return createPortal(
     <motion.div className={cx("fixed inset-0 z-50 flex justify-end", mobile && "sheet-backdrop")} style={{ background: "var(--overlay)", backdropFilter: "blur(4px)", WebkitBackdropFilter: "blur(4px)" }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <motion.div className={cx("glass-strong flex flex-col", mobile ? "sheet-panel max-h-[88dvh] min-h-[40dvh]" : "h-full rounded-l-2xl")} style={mobile ? undefined : { width, maxWidth: "100vw" }}
+      <motion.div ref={panel} data-focus-trap role="dialog" aria-modal="true" aria-labelledby={title ? titleId : undefined} className={cx("glass-strong flex flex-col", mobile ? "sheet-panel max-h-[88dvh] min-h-[40dvh]" : "h-full rounded-l-2xl")} style={mobile ? undefined : { width, maxWidth: "100vw" }}
         initial={mobile ? { y: "100%" } : { x: 40, opacity: 0 }} animate={mobile ? { y: 0 } : { x: 0, opacity: 1 }} transition={spring}>
         <div className="flex items-center justify-between px-5 h-14 divider-x" style={{ borderTop: 0, borderBottom: "1px solid var(--separator)" }}>
-          <div className="font-semibold text-fg-strong truncate">{title}</div>
-          <IconButton label="Schließen" onClick={onClose} size="sm"><X size={16} /></IconButton>
+          <div id={titleId} className="font-semibold text-fg-strong truncate">{title}</div>
+          <IconButton data-dialog-close label={tr("callRoster.schliessen")} onClick={onClose} size="sm"><X size={16} /></IconButton>
         </div>
         <div className="flex-1 overflow-y-auto p-5">{children}</div>
         {footer && <div className="px-5 py-3 flex justify-end gap-2" style={{ borderTop: "1px solid var(--separator)" }}>{footer}</div>}
@@ -112,7 +118,7 @@ export function Sheet({ title, children, onClose, width = 440, footer }: { title
 type BtnKind = "primary" | "secondary" | "ghost" | "danger" | "glass" | "success";
 type BtnSize = "sm" | "md" | "lg";
 const BTN_KIND: Record<BtnKind, string> = {
-  primary: "text-brand-fg hover:brightness-110 [background:linear-gradient(180deg,color-mix(in_oklab,var(--brand)_86%,white),var(--brand)_60%,color-mix(in_oklab,var(--brand)_92%,black))] [box-shadow:inset_0_1px_0_rgb(255_255_255/.3),inset_0_-1px_0_rgb(0_0_0/.12),0_1px_2px_rgb(0_0_0/.25),0_8px_20px_-8px_color-mix(in_oklab,var(--brand)_75%,transparent)] hover:[box-shadow:inset_0_1px_0_rgb(255_255_255/.34),inset_0_-1px_0_rgb(0_0_0/.12),0_1px_2px_rgb(0_0_0/.25),0_10px_26px_-6px_color-mix(in_oklab,var(--brand)_85%,transparent)]",
+  primary: "text-brand-fg hover:brightness-110 [background:linear-gradient(180deg,color-mix(in_oklab,var(--brand)_96%,white),var(--brand)_60%,color-mix(in_oklab,var(--brand)_92%,black))] [box-shadow:inset_0_1px_0_rgb(255_255_255/.3),inset_0_-1px_0_rgb(0_0_0/.12),0_1px_2px_rgb(0_0_0/.25),0_8px_20px_-8px_color-mix(in_oklab,var(--brand)_75%,transparent)] hover:[box-shadow:inset_0_1px_0_rgb(255_255_255/.34),inset_0_-1px_0_rgb(0_0_0/.12),0_1px_2px_rgb(0_0_0/.25),0_10px_26px_-6px_color-mix(in_oklab,var(--brand)_85%,transparent)]",
   secondary: "bg-bg-3 text-fg-strong hover:bg-bg-active border border-[var(--separator)] [box-shadow:inset_0_1px_0_var(--glass-highlight)]",
   glass: "glass-subtle text-fg-strong hover:bg-bg-hover",
   ghost: "text-fg hover:bg-bg-hover",
@@ -152,34 +158,36 @@ function FieldLabel({ label, hint, htmlFor }: { label?: ReactNode; hint?: ReactN
 }
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { label?: ReactNode; hint?: ReactNode; error?: string; icon?: ReactNode; wrapClassName?: string }>(
   ({ label, hint, error, icon, className = "", wrapClassName = "", id, ...p }, ref) => {
-    const auto = useId(); const fid = id ?? auto;
+    const auto = useId(); const fid = id ?? auto; const eid = fid + "-err";
     return (
       <div className={cx("block mb-3", wrapClassName)}>
         <FieldLabel label={label} hint={hint} htmlFor={fid} />
         <div className="relative">
-          {icon && <span className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none">{icon}</span>}
-          <input ref={ref} id={fid} aria-invalid={!!error || undefined} {...p} className={cx("field", icon && "pl-9", className)} />
+          {icon && <span className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" aria-hidden>{icon}</span>}
+          <input ref={ref} id={fid} aria-invalid={!!error || undefined} aria-describedby={error ? eid : p["aria-describedby"]} {...p} className={cx("field", icon && "pl-9", className)} />
         </div>
-        {error && <div className="text-[12px] text-danger mt-1">{error}</div>}
+        {error && <div id={eid} role="alert" className="text-[12px] text-danger mt-1">{error}</div>}
       </div>
     );
   });
-export const Textarea = ({ label, hint, className = "", id, ...p }: any) => {
-  const auto = useId(); const fid = id ?? auto;
+export const Textarea = ({ label, hint, className = "", id, error, ...p }: any) => {
+  const auto = useId(); const fid = id ?? auto; const eid = fid + "-err";
   return (
     <div className="block mb-3">
       <FieldLabel label={label} hint={hint} htmlFor={fid} />
-      <textarea id={fid} {...p} className={cx("field resize-y min-h-[76px]", className)} />
+      <textarea id={fid} aria-invalid={!!error || undefined} aria-describedby={error ? eid : undefined} {...p} className={cx("field resize-y min-h-[76px]", className)} />
+      {error && <div id={eid} role="alert" className="text-[12px] text-danger mt-1">{error}</div>}
     </div>
   );
 };
-export const Select = ({ label, hint, children, className = "", id, ...p }: any) => {
-  const auto = useId(); const fid = id ?? auto;
+export const Select = ({ label, hint, children, className = "", id, error, ...p }: any) => {
+  const auto = useId(); const fid = id ?? auto; const eid = fid + "-err";
   return (
     <div className="block mb-3">
       <FieldLabel label={label} hint={hint} htmlFor={fid} />
-      <select id={fid} {...p} className={cx("field appearance-none pr-8 bg-no-repeat bg-[right_0.6rem_center] bg-[length:14px]", className)}
+      <select id={fid} aria-invalid={!!error || undefined} aria-describedby={error ? eid : undefined} {...p} className={cx("field appearance-none pr-8 bg-no-repeat bg-[right_0.6rem_center] bg-[length:14px]", className)}
         style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'><path d='m6 9 6 6 6-6'/></svg>\")" }}>{children}</select>
+      {error && <div id={eid} role="alert" className="text-[12px] text-danger mt-1">{error}</div>}
     </div>
   );
 };
@@ -216,7 +224,7 @@ export function Segmented<T extends string>({ value, onChange, options, size = "
     <div className="inline-flex p-0.5 rounded-[10px] bg-bg-3 border border-[var(--separator)]" role="tablist">
       {options.map((o) => (
         <button key={o.value} role="tab" aria-selected={value === o.value} onClick={() => { playUi("tap"); onChange(o.value); }}
-          className={cx("relative px-3 font-medium whitespace-nowrap transition-colors", size === "sm" ? "h-6 text-[12px]" : "h-7 text-[13px]", value === o.value ? "text-fg-strong" : "text-fg-muted hover:text-fg")}>
+          className={cx("relative px-3 font-medium whitespace-nowrap transition-colors max-md:min-h-11", size === "sm" ? "h-6 text-[12px]" : "h-7 text-[13px]", value === o.value ? "text-fg-strong" : "text-fg-muted hover:text-fg")}>
           {value === o.value && <motion.span layoutId={`seg-${id}`} className="absolute inset-0 rounded-lg bg-bg-2 shadow-1" style={{ background: "var(--glass-strong)" }} transition={springSnappy} />}
           <span className="relative">{o.label}</span>
         </button>
@@ -322,10 +330,10 @@ export function Toaster() {
   const list = useSyncExternalStore((cb) => { toastListeners.add(cb); return () => toastListeners.delete(cb); }, () => toasts, () => toasts);
   const icon = (k: ToastKind) => k === "success" ? <Check size={15} className="text-ok" /> : k === "error" ? <AlertTriangle size={15} className="text-danger" /> : k === "warn" ? <AlertTriangle size={15} className="text-warn" /> : <Info size={15} className="text-info" />;
   return createPortal(
-    <div className="toast-host fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 pointer-events-none" aria-live="polite">
+    <div className="toast-host fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 pointer-events-none" role="status" aria-live="polite" aria-relevant="additions">
       <AnimatePresence initial={false}>
         {list.map((t) => (
-          <motion.div key={t.id} layout className="glass-strong pointer-events-auto rounded-2xl pl-3 pr-4 py-2.5 flex items-center gap-2.5 text-[13.5px] text-fg-strong max-w-[min(92vw,480px)]"
+          <motion.div key={t.id} layout role={t.kind === "error" ? "alert" : undefined} className="glass-strong pointer-events-auto rounded-2xl pl-3 pr-4 py-2.5 flex items-center gap-2.5 text-[13.5px] text-fg-strong max-w-[min(92vw,480px)]"
             initial={{ opacity: 0, y: 18, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.96, transition: tween(DUR.fast) }} transition={spring}>
             <span className="w-6 h-6 rounded-full flex items-center justify-center bg-bg-3 shrink-0">{icon(t.kind)}</span>
             <span className="min-w-0">{t.msg}</span>
@@ -351,7 +359,7 @@ export function ConfirmHost() {
   const done = (v: boolean) => { st.resolve(v); confirmState = null; confirmListeners.forEach((l) => l()); };
   return (
     <Modal title={st.title} size="sm" onClose={() => done(false)}
-      footer={<><Button kind="secondary" onClick={() => done(false)}>Abbrechen</Button><Button kind={st.danger ? "danger" : "primary"} autoFocus onClick={() => done(true)}>{st.confirm ?? "Bestätigen"}</Button></>}>
+      footer={<><Button kind="secondary" onClick={() => done(false)}>{tr("chatChatDialogs.abbrechen")}</Button><Button kind={st.danger ? "danger" : "primary"} autoFocus onClick={() => done(true)}>{st.confirm ?? tr("ui.bestaetigen")}</Button></>}>
       {st.text && <p className="text-fg-muted text-[14px]">{st.text}</p>}
     </Modal>
   );
@@ -449,7 +457,7 @@ export function Stat({ label, value, hint, delta, deltaGoodWhen = "up", icon, co
       </div>
       {(D || hint) && (
         <div className="mt-2 flex items-center gap-1.5 text-[12px] text-fg-subtle min-w-0">
-          {D && delta != null && <span className="inline-flex items-center gap-0.5 font-semibold tabular-nums shrink-0" style={{ color: tone }}><D size={13} strokeWidth={2.4} />{Math.abs(delta).toLocaleString("de-DE", { maximumFractionDigits: 1 })} %</span>}
+          {D && delta != null && <span className="inline-flex items-center gap-0.5 font-semibold tabular-nums shrink-0" style={{ color: tone }}><D size={13} strokeWidth={2.4} />{Math.abs(delta).toLocaleString(getLocale(), { maximumFractionDigits: 1 })} %</span>}
           {hint && <span className="truncate">{hint}</span>}
         </div>
       )}

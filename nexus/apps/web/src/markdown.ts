@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 import hljs from "highlight.js/lib/common";
@@ -17,7 +18,7 @@ marked.use({
       const known = l && hljs.getLanguage(l);
       const html = known ? hljs.highlight(text, { language: l }).value : hljs.highlightAuto(text).value;
       const label = l ? LANG_LABEL[l] ?? l : "Code";
-      return `<div class="md-code"><div class="md-code-head"><span class="md-code-lang">${esc(label)}</span><button type="button" class="md-copy" aria-label="Code kopieren">Kopieren</button></div><pre><code class="hljs">${html}</code></pre></div>`;
+      return `<div class="md-code"><div class="md-code-head"><span class="md-code-lang">${esc(label)}</span><button type="button" class="md-copy" aria-label={t("markdown.code_kopieren")}>{t("modals.kopieren")}</button></div><pre><code class="hljs">${html}</code></pre></div>`;
     },
   },
 });
@@ -30,7 +31,7 @@ export function renderMarkdown(src: string, opts: { emojis?: EmojiRef[]; users?:
   s = s.replace(/<@&([a-z0-9_]+)>/g, (_, id) => {
     const r = opts.roles?.[id];
     const c = r?.color && /^#[0-9a-fA-F]{3,8}$/.test(r.color) && r.color !== "#99aab5" ? r.color : null;
-    return `<span class="mention role-mention"${c ? ` style="color:${c};background:color-mix(in oklab, ${c} 16%, transparent)"` : ""} data-role="${id}">@${esc(r?.name ?? "Rolle")}</span>`;
+    return `<span class="mention role-mention"${c ? ` style="color:${c};background:color-mix(in oklab, ${c} 16%, transparent)"` : ""} data-role="${id}">@${esc(r?.name ?? t("channelSettings.rolle"))}</span>`;
   });
   s = s.replace(/<@([a-z0-9_]+)>/g, (_, id) => `<span class="mention">@${esc(opts.users?.[id] ?? id)}</span>`);
   s = s.replace(/<#([a-z0-9_]+)>/g, (_, id) => `<span class="mention channel-ref" data-channel="${id}">#${esc(opts.channels?.[id] ?? "kanal")}</span>`);

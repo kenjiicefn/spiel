@@ -1,4 +1,5 @@
 // Gemeinsame Bausteine für Aufgaben (auch vom Dashboard „Heute“ genutzt).
+import { t as tr, getLocale } from "../../i18n";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Check, Search } from "lucide-react";
@@ -26,10 +27,10 @@ export type ViewFilter = { project?: string; assignee?: string; priority?: strin
 export function describeRecurrence(r: Recurrence | null | undefined) {
   if (!r) return "Keine Wiederholung";
   const n = r.interval, names = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-  if (r.freq === "daily") return n === 1 ? "Täglich" : `Alle ${n} Tage`;
-  if (r.freq === "weekly") return (n === 1 ? "Wöchentlich" : `Alle ${n} Wochen`) + (r.weekdays?.length ? ` (${r.weekdays.map((d) => names[d]).join(", ")})` : "");
-  if (r.freq === "monthly") return n === 1 ? "Monatlich" : `Alle ${n} Monate`;
-  return n === 1 ? "Jährlich" : `Alle ${n} Jahre`;
+  if (r.freq === "daily") return n === 1 ? tr("calendarEventDialog.taeglich") : tr("tasksshared.alle_n_tage", { n });
+  if (r.freq === "weekly") return (n === 1 ? tr("calendarEventDialog.woechentlich") : `Alle ${n} Wochen`) + (r.weekdays?.length ? ` (${r.weekdays.map((d) => names[d]).join(", ")})` : "");
+  if (r.freq === "monthly") return n === 1 ? tr("calendarEventDialog.monatlich") : `Alle ${n} Monate`;
+  return n === 1 ? tr("calendarEventDialog.jaehrlich") : `Alle ${n} Jahre`;
 }
 export const fmtMinutes = (m: number | null | undefined) => (m == null ? "—" : m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
 export type Project = {
@@ -41,14 +42,14 @@ export const STATUS_ORDER: Status[] = ["in_progress", "review", "todo", "backlog
 export const BOARD_STATUSES: Status[] = ["backlog", "todo", "in_progress", "review", "done"];
 export const STATUS_META: Record<Status, { label: string; color: string }> = {
   backlog: { label: "Backlog", color: "var(--fg-subtle)" },
-  todo: { label: "Zu erledigen", color: "var(--fg-muted)" },
-  in_progress: { label: "In Arbeit", color: "var(--warn)" },
-  review: { label: "Prüfung", color: "var(--info)" },
-  done: { label: "Erledigt", color: "var(--ok)" },
-  canceled: { label: "Abgebrochen", color: "var(--fg-subtle)" },
+  todo: { label: tr("tasksshared.zu_erledigen"), color: "var(--fg-muted)" },
+  in_progress: { label: tr("tasksshared.in_arbeit"), color: "var(--warn)" },
+  review: { label: tr("connectorsHealth.pruefung"), color: "var(--info)" },
+  done: { label: tr("insights.erledigt"), color: "var(--ok)" },
+  canceled: { label: tr("chatClaudeAbo.abgebrochen"), color: "var(--fg-subtle)" },
 };
 export const PRIORITIES = [
-  { value: 0, label: "Keine Priorität" }, { value: 4, label: "Dringend" }, { value: 3, label: "Hoch" }, { value: 2, label: "Mittel" }, { value: 1, label: "Niedrig" },
+  { value: 0, label: tr("tasksshared.keine_prioritaet") }, { value: 4, label: tr("tasksshared.dringend") }, { value: 3, label: tr("tasksshared.hoch") }, { value: 2, label: tr("tasksshared.mittel") }, { value: 1, label: tr("tasksshared.niedrig") },
 ];
 export const PRIORITY_LABEL = ["Keine", "Niedrig", "Mittel", "Hoch", "Dringend"];
 export const PROJECT_COLORS = ["#6865f5", "#0a84ff", "#30d158", "#ff9f0a", "#ff375f", "#bf5af2", "#64d2ff", "#ffd60a", "#ac8e68", "#8e8e93"];
@@ -66,8 +67,8 @@ export function fmtDue(day: string) {
   if (day === addDays(t, -1)) return "Gestern";
   const d = new Date(day + "T12:00:00");
   const diff = Math.round((d.getTime() - new Date(t + "T12:00:00").getTime()) / 86400000);
-  if (diff > 1 && diff < 7) return d.toLocaleDateString("de-DE", { weekday: "long" });
-  return d.toLocaleDateString("de-DE", { day: "numeric", month: "short", ...(d.getFullYear() !== new Date().getFullYear() ? { year: "numeric" } : {}) });
+  if (diff > 1 && diff < 7) return d.toLocaleDateString(getLocale(), { weekday: "long" });
+  return d.toLocaleDateString(getLocale(), { day: "numeric", month: "short", ...(d.getFullYear() !== new Date().getFullYear() ? { year: "numeric" } : {}) });
 }
 export const tz = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
@@ -96,13 +97,13 @@ export function StatusIcon({ status, size = 15 }: { status: Status; size?: numbe
 /** Prioritäts-Balken; „dringend“ als Ausrufezeichen-Kachel. */
 export function PriorityIcon({ priority, size = 15 }: { priority: number; size?: number }) {
   if (priority === 4) return (
-    <svg width={size} height={size} viewBox="0 0 16 16" aria-label="Dringend" className="shrink-0">
+    <svg width={size} height={size} viewBox="0 0 16 16" aria-label={tr("tasksshared.dringend")} className="shrink-0">
       <rect x="1" y="1" width="14" height="14" rx="4" fill="var(--danger)" />
       <path d="M8 4.2v4.6" stroke="white" strokeWidth="1.9" strokeLinecap="round" /><circle cx="8" cy="11.4" r="1.1" fill="white" />
     </svg>
   );
   if (priority === 0) return (
-    <svg width={size} height={size} viewBox="0 0 16 16" aria-label="Keine Priorität" className="shrink-0">
+    <svg width={size} height={size} viewBox="0 0 16 16" aria-label={tr("tasksshared.keine_prioritaet")} className="shrink-0">
       {[3, 7, 11].map((x) => <rect key={x} x={x} y="7.2" width="2.2" height="1.6" rx=".8" fill="var(--fg-subtle)" />)}
     </svg>
   );
@@ -131,7 +132,7 @@ export function DueChip({ due, done, className = "" }: { due: string | null; don
 /** Runde Abhak-Checkbox mit Feder + Häkchen-Animation und Ton. */
 export function CheckCircle({ checked, onChange, size = 18, color = "var(--ok)" }: { checked: boolean; onChange: (v: boolean) => void; size?: number; color?: string }) {
   return (
-    <motion.button type="button" role="checkbox" aria-checked={checked} aria-label={checked ? "Als offen markieren" : "Als erledigt markieren"}
+    <motion.button type="button" role="checkbox" aria-checked={checked} aria-label={checked ? tr("tasksshared.als_offen_markieren") : tr("tasksshared.als_erledigt_markieren")}
       onClick={(e) => { e.stopPropagation(); if (!checked) playUi("complete"); else playUi("tap"); onChange(!checked); }}
       whileTap={{ scale: 0.82 }} transition={springBouncy}
       className="relative shrink-0 rounded-full flex items-center justify-center group/check"
@@ -178,10 +179,10 @@ export function LabelChip({ label, onRemove }: { label: string; onRemove?: () =>
 
 export function MemberAvatar({ members, id, size = 22 }: { members: any[]; id: string | null; size?: number }) {
   if (!id) return (
-    <span className="rounded-full border border-dashed border-[color-mix(in_oklab,var(--fg-muted)_55%,transparent)] shrink-0 inline-block" style={{ width: size, height: size }} title="Nicht zugewiesen" />
+    <span className="rounded-full border border-dashed border-[color-mix(in_oklab,var(--fg-muted)_55%,transparent)] shrink-0 inline-block" style={{ width: size, height: size }} title={tr("tasksshared.nicht_zugewiesen")} />
   );
   const m = members.find((x) => x.id === id);
-  return <span title={m?.nick ?? m?.display_name ?? "Unbekannt"} className="inline-flex"><Avatar user={m ?? { display_name: "?" }} size={size} /></span>;
+  return <span title={m?.nick ?? m?.display_name ?? tr("callcalls.unbekannt")} className="inline-flex"><Avatar user={m ?? { display_name: "?" }} size={size} /></span>;
 }
 export const memberName = (members: any[], id: string | null) => {
   if (!id) return "Niemand";
@@ -255,7 +256,7 @@ export function Picker({ trigger, items, value, onSelect, search = true, width =
                     {selected(i.value) && <Check size={14} className="text-brand shrink-0" />}
                   </button>
                 ))}
-                {!filtered.length && <div className="px-2 py-3 text-[12.5px] text-fg-muted text-center">Keine Treffer</div>}
+                {!filtered.length && <div className="px-2 py-3 text-[12.5px] text-fg-muted text-center">{tr("chatChatPanel.keine_treffer")}</div>}
               </div>
               {footer && <div className="border-t border-[var(--separator)] mt-1 pt-1" onClick={(e) => { if ((e.target as HTMLElement).closest("button")) setOpen(false); }}>{footer}</div>}
             </motion.div>
@@ -270,7 +271,7 @@ export function Picker({ trigger, items, value, onSelect, search = true, width =
 export const statusItems = (): MenuItem[] => STATUS_ORDER.map((s) => ({ value: s, label: STATUS_META[s].label, icon: <StatusIcon status={s} size={14} /> }));
 export const priorityItems = (): MenuItem[] => PRIORITIES.map((p) => ({ value: String(p.value), label: p.label, icon: <PriorityIcon priority={p.value} size={14} /> }));
 export const memberItems = (members: any[], meId?: string): MenuItem[] => [
-  { value: "", label: "Niemand", icon: <MemberAvatar members={members} id={null} size={16} /> },
+  { value: "", label: tr("socialEditor.niemand"), icon: <MemberAvatar members={members} id={null} size={16} /> },
   ...[...members].sort((a, b) => (a.id === meId ? -1 : b.id === meId ? 1 : (a.is_bot ? 1 : 0) - (b.is_bot ? 1 : 0))).map((m) => ({
     value: m.id, label: (m.nick ?? m.display_name ?? m.username) + (m.id === meId ? " (ich)" : ""), keywords: m.username, icon: <Avatar user={m} size={16} />,
   })),

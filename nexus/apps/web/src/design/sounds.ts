@@ -2,6 +2,7 @@
 // Nutzung:  import { playUi } from "../design/sounds";  playUi("send");
 // Einstellungen: me.prefs.uiSounds (boolean, Standard an) und me.prefs.uiVolume (0–100, Standard 60).
 // Bis die Prefs geladen sind, gilt ein lokaler Fallback (localStorage "nexus.uiSounds").
+import { t as tr } from "../i18n";
 import { useSyncExternalStore } from "react";
 import { useStore } from "../store";
 import { api } from "../api";
@@ -19,34 +20,34 @@ export type UiSound =
 
 export type UiSoundTheme = "signature" | "soft" | "arcade";
 export const UI_SOUND_THEMES: { id: UiSoundTheme; label: string; desc: string }[] = [
-  { id: "signature", label: "Nexus Signature", desc: "Glasklare Glocken, das Nexus-Motiv" },
-  { id: "soft", label: "Soft", desc: "Warm, gedämpft, fürs Großraumbüro" },
-  { id: "arcade", label: "Arcade", desc: "Retro-Chiptune mit Charakter" },
+  { id: "signature", label: "Nexus Signature", desc: tr("designsounds.glasklare_glocken_das_nexus_motiv") },
+  { id: "soft", label: "Soft", desc: tr("designsounds.warm_gedaempft_fuers_grossraumbuero") },
+  { id: "arcade", label: "Arcade", desc: tr("designsounds.retro_chiptune_mit_charakter") },
 ];
 
 export const UI_SOUNDS: { id: UiSound; label: string }[] = [
-  { id: "send", label: "Nachricht gesendet" },
-  { id: "receive", label: "Nachricht empfangen" },
-  { id: "mention", label: "Erwähnung" },
-  { id: "join", label: "Call beitreten" },
-  { id: "leave", label: "Call verlassen" },
-  { id: "mute", label: "Mikro stumm" },
-  { id: "unmute", label: "Mikro an" },
-  { id: "toggleOn", label: "Schalter an" },
-  { id: "toggleOff", label: "Schalter aus" },
-  { id: "success", label: "Erfolg" },
-  { id: "error", label: "Fehler" },
-  { id: "open", label: "Dialog öffnen" },
-  { id: "close", label: "Dialog schließen" },
-  { id: "tap", label: "Klick" },
-  { id: "ringIn", label: "Eingehender Anruf" },
-  { id: "ringOut", label: "Ausgehender Anruf" },
-  { id: "callConnect", label: "Anruf verbunden" },
-  { id: "hangup", label: "Aufgelegt" },
-  { id: "screenShare", label: "Bildschirm teilen" },
-  { id: "notify", label: "Benachrichtigung" },
-  { id: "complete", label: "Aufgabe erledigt" },
-  { id: "cash", label: "Zahlung eingegangen" },
+  { id: "send", label: tr("designsounds.nachricht_gesendet") },
+  { id: "receive", label: tr("designsounds.nachricht_empfangen") },
+  { id: "mention", label: tr("designsounds.erwaehnung") },
+  { id: "join", label: tr("designsounds.call_beitreten") },
+  { id: "leave", label: tr("callControls.call_verlassen") },
+  { id: "mute", label: tr("designsounds.mikro_stumm") },
+  { id: "unmute", label: tr("designsounds.mikro_an") },
+  { id: "toggleOn", label: tr("designsounds.schalter_an") },
+  { id: "toggleOff", label: tr("designsounds.schalter_aus") },
+  { id: "success", label: tr("onboarding.erfolg") },
+  { id: "error", label: tr("designsounds.fehler") },
+  { id: "open", label: tr("designsounds.dialog_oeffnen") },
+  { id: "close", label: tr("designsounds.dialog_schliessen") },
+  { id: "tap", label: tr("designsounds.klick") },
+  { id: "ringIn", label: tr("callIncomingCall.eingehender_anruf") },
+  { id: "ringOut", label: tr("designsounds.ausgehender_anruf") },
+  { id: "callConnect", label: tr("designsounds.anruf_verbunden") },
+  { id: "hangup", label: tr("designsounds.aufgelegt") },
+  { id: "screenShare", label: tr("callControls.bildschirm_teilen") },
+  { id: "notify", label: tr("designsounds.benachrichtigung") },
+  { id: "complete", label: tr("designsounds.aufgabe_erledigt") },
+  { id: "cash", label: tr("designsounds.zahlung_eingegangen") },
 ];
 
 // ---------------------------------------------------------------- Einstellungen

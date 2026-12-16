@@ -1,5 +1,6 @@
 // Gemeinsame Optik-Bausteine der Business-Module (nur Darstellung, keine Logik):
 // schöner leerer Zustand mit Illustration, Skeleton-Gruppen, gestaffeltes Einblenden, Zähl-Animation.
+import { t } from "../../i18n";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { motion } from "../../design/motion";
 import { Skeleton } from "../../components/ui";
@@ -43,7 +44,7 @@ export function HubEmpty({ icon, color = "var(--brand)", title, text, actions, c
 /** Platzhalter-Zeilen (Listen/Tabellen) mit gestaffeltem Aufbau. */
 export function SkelRows({ n = 6, h = "h-11", className = "" }: { n?: number; h?: string; className?: string }) {
   return (
-    <div className={cx("space-y-2", className)} aria-busy="true" aria-label="Lädt …">
+    <div className={cx("space-y-2", className)} aria-busy="true" aria-label={t("app.laedt")}>
       {Array.from({ length: n }, (_, i) => <Skeleton key={i} className={cx(h, "w-full !rounded-xl")} style={{ opacity: 1 - i * 0.09, animationDelay: `${i * 80}ms` }} />)}
     </div>
   );
@@ -52,7 +53,7 @@ export function SkelRows({ n = 6, h = "h-11", className = "" }: { n?: number; h?
 /** Platzhalter-Kacheln (Raster). */
 export function SkelCards({ n = 6, h = "h-[120px]", min = 260, className = "" }: { n?: number; h?: string; min?: number; className?: string }) {
   return (
-    <div className={cx("grid gap-3", className)} style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}px), 1fr))` }} aria-busy="true" aria-label="Lädt …">
+    <div className={cx("grid gap-3", className)} style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}px), 1fr))` }} aria-busy="true" aria-label={t("app.laedt")}>
       {Array.from({ length: n }, (_, i) => <Skeleton key={i} className={cx(h, "!rounded-2xl")} style={{ animationDelay: `${i * 70}ms` }} />)}
     </div>
   );

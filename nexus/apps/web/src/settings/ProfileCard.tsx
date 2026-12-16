@@ -1,4 +1,5 @@
 // Profilkarte: Banner, großer Avatar, Badges, Name, Status, Über mich. Genutzt im Profil-Dialog und als Vorschau in den Einstellungen.
+import { t as tr } from "../i18n";
 import type { ReactNode } from "react";
 import { Avatar, Tooltip } from "../components/ui";
 import { DisplayName, GuildTag, ProfileEffect } from "../premium";
@@ -29,7 +30,7 @@ export function ProfileCard({ user, banner, accent, theme, effect, status, badge
           <div className="text-[19px] font-semibold text-fg-strong tracking-tight flex items-center gap-1.5 flex-wrap" style={{ fontFamily: "var(--font-display)" }}>
             <DisplayName user={user} role={role} nick={nick} />
             <GuildTag tag={user?.guild_tag} />
-            {user?.is_bot && <span className="text-[10.5px] font-semibold bg-claude text-white rounded-md px-1.5 py-0.5">KI</span>}
+            {user?.is_bot && <span className="text-[10.5px] font-semibold bg-claude text-white rounded-md px-1.5 py-0.5">{tr("chatMessageItem.ki")}</span>}
           </div>
           <div className="text-[12.5px] text-fg-muted">{user?.username}{pronouns && <> · {pronouns}</>}</div>
           {(user?.custom_status || user?.status_emoji) && <div className="text-[13px] text-fg mt-2">{user.status_emoji && <span className="mr-1">{user.status_emoji}</span>}{user.custom_status}</div>}

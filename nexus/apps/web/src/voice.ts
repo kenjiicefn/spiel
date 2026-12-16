@@ -1,4 +1,5 @@
 /** Voice/video/screen-share session (LiveKit). One active call at a time. */
+import { t as tr } from "./i18n";
 import { Room, RoomEvent, Track, VideoPresets, type RemoteTrack, type Participant, ScreenSharePresets } from "livekit-client";
 import { handleCallData, handleAttrChange, resetCallFeatures } from "./call/features";
 import "./call/link";
@@ -54,7 +55,7 @@ export async function setAudioProcessing(patch: { noiseSuppression?: boolean; ec
   set(patch as any);
   const pub = useVoice.getState().room?.localParticipant.getTrackPublication(Track.Source.Microphone);
   const t: any = pub?.audioTrack;
-  if (t?.restartTrack) await t.restartTrack(audioConstraints()).catch((e: any) => console.warn("Mikrofon-Neustart:", e));
+  if (t?.restartTrack) await t.restartTrack(audioConstraints()).catch((e: any) => console.warn(tr("voice.mikrofon_neustart"), e));
 }
 
 /** Gerät wählen (Mikrofon, Kamera, Lautsprecher); merkt es sich und schaltet im Call sofort um. */
@@ -65,7 +66,7 @@ export async function setDevice(kind: "audioinput" | "videoinput" | "audiooutput
   const room = useVoice.getState().room;
   if (room) await room.switchActiveDevice(kind, id || "default").catch((e) => toastErr(e));
 }
-function toastErr(e: any) { console.warn("Gerätewechsel:", e); }
+function toastErr(e: any) { console.warn(tr("voice.geraetewechsel"), e); }
 
 export function setScreenAudio(on: boolean) { localStorage.setItem("nexus.screenAudio", on ? "1" : "0"); set({ screenAudio: on }); }
 
@@ -133,7 +134,7 @@ export async function joinVoice(channelId: string, channelName: string, guildId:
     getSocket().emit("voice:join", { channelId });
     const ptt = !!useVoice.getState().pttKey;
     const mayTalk = useVoice.getState().canSpeak;
-    await (mayTalk ? room.localParticipant.setMicrophoneEnabled(!ptt) : Promise.resolve()).catch((e) => set({ error: "Mikrofon nicht verfügbar: " + e.message }));
+    await (mayTalk ? room.localParticipant.setMicrophoneEnabled(!ptt) : Promise.resolve()).catch((e) => set({ error: tr("callDevices.mikrofon_nicht_verfuegbar") + e.message }));
     set({ muted: ptt || !mayTalk });
     syncState();
     playUi("callConnect");
@@ -151,7 +152,7 @@ function onMicMuteChange(pub: any, p: Participant, muted: boolean) {
   if (muted) toastMuted();
   syncState();
 }
-function toastMuted() { try { toast("Dein Mikrofon wurde stummgeschaltet", { kind: "info" }); } catch { /* */ } }
+function toastMuted() { try { toast(tr("voice.dein_mikrofon_wurde_stummgeschaltet"), { kind: "info" }); } catch { /* */ } }
 
 function cleanup() {
   audioEls.forEach((el) => el.remove());
@@ -190,7 +191,7 @@ export async function toggleVideo() {
   if (!s.room) return;
   await s.room.localParticipant.setCameraEnabled(!s.video);
   set({ video: !s.video });
-  if (!s.video) applyVideoBg().catch((e) => console.warn("Video-Hintergrund:", e));
+  if (!s.video) applyVideoBg().catch((e) => console.warn(tr("voice.video_hintergrund"), e));
   syncState();
 }
 
@@ -208,7 +209,7 @@ async function applyVideoBg() {
   const bg = s.videoBg;
   if (bg.mode === "none") { if (bgProcessor) { await track.stopProcessor(); bgProcessor = null; } return; }
   const tp = await import("@livekit/track-processors");
-  if (!tp.supportsBackgroundProcessors()) throw new Error("Dieser Browser unterstützt keine Video-Hintergründe");
+  if (!tp.supportsBackgroundProcessors()) throw new Error(tr("voice.dieser_browser_unterstuetzt_keine_video"));
   const opts = bg.mode === "blur" ? { mode: "background-blur" as const, blurRadius: bg.blur ?? 12 } : { mode: "virtual-background" as const, imagePath: bg.image! };
   if (bgProcessor && track.getProcessor?.() === bgProcessor) { await bgProcessor.switchTo(opts); return; }
   bgProcessor = tp.BackgroundProcessor({ ...opts, assetPaths: { tasksVisionFileSet: `${location.origin}/mediapipe/wasm`, modelAssetPath: `${location.origin}/mediapipe/selfie_segmenter.tflite` } });

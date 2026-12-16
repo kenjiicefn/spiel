@@ -1,4 +1,5 @@
 // Zeitplan: Balken nach Start/Fälligkeit mit Heute-Linie, Abhängigkeits-Pfeilen und Drag zum Verschieben.
+import { t as tr, getLocale } from "../../i18n";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CalendarRange, ChevronDown, Lock } from "lucide-react";
 import { Segmented } from "../../components/ui";
@@ -48,7 +49,7 @@ export default function Timeline({ tasks, projects, members, showProject, onOpen
       const d = new Date((from + i) * 86400000);
       const dim = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
       const len = Math.min(dim - d.getUTCDate() + 1, days - i);
-      out.push({ label: d.toLocaleDateString("de-DE", { month: "long", year: "numeric", timeZone: "UTC" }), left: i * px, w: len * px });
+      out.push({ label: d.toLocaleDateString(getLocale(), { month: "long", year: "numeric", timeZone: "UTC" }), left: i * px, w: len * px });
       i += len;
     }
     return out;
@@ -83,7 +84,7 @@ export default function Timeline({ tasks, projects, members, showProject, onOpen
     else { const st = addDays(t.start_date ?? t.due_date!, delta); onPatch(t, { start_date: st, due_date: t.due_date && t.due_date < st ? st : t.due_date }); }
   };
 
-  if (!tasks.length) return <HubEmpty icon={<CalendarRange size={28} />} color="#0a84ff" title="Noch nichts im Zeitplan" text="Gib Aufgaben ein Start- und Fälligkeitsdatum, dann erscheinen sie hier als Balken." />;
+  if (!tasks.length) return <HubEmpty icon={<CalendarRange size={28} />} color="#0a84ff" title={tr("tasksTimeline.noch_nichts_im_zeitplan")} text={tr("tasksTimeline.gib_aufgaben_ein_start_und")} />;
 
   const rowOf = new Map(dated.map((t, i) => [t.id, i]));
   const labelW = 232;
@@ -97,10 +98,10 @@ export default function Timeline({ tasks, projects, members, showProject, onOpen
   return (
     <div className="h-full flex flex-col min-h-0">
       <div className="flex items-center gap-3 px-4 md:px-5 pb-2 shrink-0">
-        <Segmented<Zoom> size="sm" value={zoom} onChange={setZoom} options={[{ value: "week", label: "Woche" }, { value: "month", label: "Monat" }, { value: "quarter", label: "Quartal" }]} />
+        <Segmented<Zoom> size="sm" value={zoom} onChange={setZoom} options={[{ value: "week", label: tr("calendarTimeView.woche") }, { value: "month", label: tr("calendarView.monat") }, { value: "quarter", label: tr("invoicesReports.quartal") }]} />
         <button className="h-7 px-2.5 rounded-lg text-[12.5px] text-fg-muted hover:text-fg-strong hover:bg-bg-hover border border-[var(--separator)]"
-          onClick={() => scroller.current?.scrollTo({ left: Math.max(0, x(t0) - scroller.current.clientWidth * 0.3), behavior: "smooth" })}>Heute</button>
-        <label className="flex items-center gap-1.5 text-[12.5px] text-fg-muted cursor-pointer select-none"><input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} className="accent-[var(--brand)]" /> Erledigte zeigen</label>
+          onClick={() => scroller.current?.scrollTo({ left: Math.max(0, x(t0) - scroller.current.clientWidth * 0.3), behavior: "smooth" })}>{tr("designMobileNav.heute")}</button>
+        <label className="flex items-center gap-1.5 text-[12.5px] text-fg-muted cursor-pointer select-none"><input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} className="accent-[var(--brand)]" /> {tr("tasksTimeline.erledigte_zeigen")}</label>
         <div className="flex-1" />
         <span className="text-[12px] text-fg-muted tabular-nums max-md:hidden">{dated.length} im Zeitplan{undatedList.length ? ` · ${undatedList.length} ohne Datum` : ""} · Balken ziehen verschiebt, Rand ziehen ändert die Dauer</span>
       </div>
@@ -109,7 +110,7 @@ export default function Timeline({ tasks, projects, members, showProject, onOpen
         <div className="relative" style={{ width: width + labelW, minHeight: "100%" }}>
           {/* Kopf */}
           <div className="sticky top-0 z-[5] flex" style={{ height: 50, background: "color-mix(in oklab, var(--bg-2, #222) 82%, transparent)", backdropFilter: "blur(12px)" }}>
-            <div className="sticky left-0 z-[6] shrink-0 border-b border-r border-[var(--separator)] flex items-end px-3 pb-1.5 text-[12px] text-fg-muted" style={{ width: labelW, background: "color-mix(in oklab, var(--bg-2, #222) 92%, transparent)" }}>Aufgabe</div>
+            <div className="sticky left-0 z-[6] shrink-0 border-b border-r border-[var(--separator)] flex items-end px-3 pb-1.5 text-[12px] text-fg-muted" style={{ width: labelW, background: "color-mix(in oklab, var(--bg-2, #222) 92%, transparent)" }}>{tr("calendarEventDialog.aufgabe")}</div>
             <div className="relative border-b border-[var(--separator)]" style={{ width }}>
               {months.map((m) => <div key={m.left} className="absolute top-0 h-6 px-2 flex items-center text-[12px] font-semibold text-fg-strong border-l border-[var(--separator)] whitespace-nowrap overflow-hidden" style={{ left: m.left, width: m.w }}>{m.label}</div>)}
               {Array.from({ length: days }, (_, i) => {
@@ -144,7 +145,7 @@ export default function Timeline({ tasks, projects, members, showProject, onOpen
                     {showGroup && pr && <span className="absolute left-0 top-0 h-[2px] w-full" style={{ background: pr.color }} />}
                     <StatusIcon status={t.status} size={14} />
                     <span className="text-[13px] text-fg-strong truncate flex-1" title={t.title}>{t.title}</span>
-                    {t.open_blockers > 0 && <Lock size={12} className="text-warn shrink-0" aria-label="Blockiert" />}
+                    {t.open_blockers > 0 && <Lock size={12} className="text-warn shrink-0" aria-label={tr("userSettings.blockiert")} />}
                     <MemberAvatar members={members} id={t.assignee_id} size={18} />
                   </div>
                   <div className="relative border-b border-[color-mix(in_oklab,var(--separator)_55%,transparent)]" style={{ width }}>
@@ -176,13 +177,13 @@ export default function Timeline({ tasks, projects, members, showProject, onOpen
             </svg>
           </div>
 
-          {!dated.length && <div className="absolute inset-x-0 top-[90px] flex justify-center" style={{ left: labelW }}><div className="text-[13px] text-fg-muted">Keine Aufgaben mit Datum in dieser Ansicht.</div></div>}
+          {!dated.length && <div className="absolute inset-x-0 top-[90px] flex justify-center" style={{ left: labelW }}><div className="text-[13px] text-fg-muted">{tr("tasksTimeline.keine_aufgaben_mit_datum_in")}</div></div>}
 
           {/* Ohne Datum */}
           {undatedList.length > 0 && (
             <div className="sticky left-0 border-t border-[var(--separator)]" style={{ width: Math.min(width + labelW, 640) }}>
               <button className="w-full flex items-center gap-2 h-9 px-3 text-[12.5px] text-fg-muted hover:text-fg-strong" onClick={() => setUndated((u) => !u)} aria-expanded={undated}>
-                <ChevronDown size={13} className={cx("transition-transform", !undated && "-rotate-90")} /> Ohne Datum <span className="tabular-nums">{undatedList.length}</span>
+                <ChevronDown size={13} className={cx("transition-transform", !undated && "-rotate-90")} /> {tr("tasksTimeline.ohne_datum")} <span className="tabular-nums">{undatedList.length}</span>
               </button>
               {undated && undatedList.slice(0, 40).map((t) => (
                 <div key={t.id} className="flex items-center gap-2 h-8 px-4 hover:bg-bg-hover cursor-pointer text-[13px]" onClick={() => onOpen(t.id)}>

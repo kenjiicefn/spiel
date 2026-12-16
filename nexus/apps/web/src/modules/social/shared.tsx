@@ -1,4 +1,5 @@
 // Social-Planer: Plattformen, Status, Typen, Daten-Hook.
+import { t as tr, getLocale, getLang } from "../../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Camera, Music2, Clapperboard, Briefcase, AtSign, ThumbsUp, Pin, Cloud, Share2, Send, MessageCircle, Newspaper, type LucideIcon } from "lucide-react";
 import { api, getSocket } from "../../api";
@@ -9,7 +10,7 @@ export type StatusId = "idee" | "entwurf" | "in_pruefung" | "freigegeben" | "gep
 export const PLATFORMS: { id: PlatformId; label: string; color: string; icon: LucideIcon; limit: number; limitLabel?: string; aspect: number; aspectLabel: string; compose: (text: string) => string }[] = [
   { id: "instagram", label: "Instagram", color: "#e1306c", icon: Camera, limit: 2200, aspect: 1, aspectLabel: "1:1", compose: () => "https://www.instagram.com/" },
   { id: "tiktok", label: "TikTok", color: "#ff0050", icon: Music2, limit: 2200, aspect: 9 / 16, aspectLabel: "9:16", compose: () => "https://www.tiktok.com/upload" },
-  { id: "youtube", label: "YouTube", color: "#ff0000", icon: Clapperboard, limit: 100, limitLabel: "Titel", aspect: 16 / 9, aspectLabel: "16:9", compose: () => "https://studio.youtube.com/" },
+  { id: "youtube", label: "YouTube", color: "#ff0000", icon: Clapperboard, limit: 100, limitLabel: tr("calendarEventDialog.titel"), aspect: 16 / 9, aspectLabel: "16:9", compose: () => "https://studio.youtube.com/" },
   { id: "linkedin", label: "LinkedIn", color: "#0a66c2", icon: Briefcase, limit: 3000, aspect: 1.91, aspectLabel: "1.91:1", compose: (t) => `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(t)}` },
   { id: "x", label: "X", color: "#71717a", icon: AtSign, limit: 280, aspect: 16 / 9, aspectLabel: "16:9", compose: (t) => `https://x.com/intent/post?text=${encodeURIComponent(t)}` },
   { id: "facebook", label: "Facebook", color: "#1877f2", icon: ThumbsUp, limit: 63206, aspect: 1.91, aspectLabel: "1.91:1", compose: () => "https://www.facebook.com/" },
@@ -25,12 +26,12 @@ export const API_PLATFORM_IDS: PlatformId[] = ["bluesky", "mastodon", "telegram"
 export const PLATFORM = Object.fromEntries(PLATFORMS.map((p) => [p.id, p])) as Record<PlatformId, (typeof PLATFORMS)[number]>;
 
 export const STATUSES: { id: StatusId; label: string; color: string }[] = [
-  { id: "idee", label: "Idee", color: "#8e8e93" },
-  { id: "entwurf", label: "Entwurf", color: "#0a84ff" },
-  { id: "in_pruefung", label: "In Prüfung", color: "#ff9f0a" },
-  { id: "freigegeben", label: "Freigegeben", color: "#30d158" },
-  { id: "geplant", label: "Geplant", color: "#bf5af2" },
-  { id: "veroeffentlicht", label: "Veröffentlicht", color: "#64d2ff" },
+  { id: "idee", label: tr("socialshared.idee"), color: "#8e8e93" },
+  { id: "entwurf", label: tr("invoicesPaper.entwurf"), color: "#0a84ff" },
+  { id: "in_pruefung", label: tr("socialshared.in_pruefung"), color: "#ff9f0a" },
+  { id: "freigegeben", label: tr("chatMessageItem.freigegeben"), color: "#30d158" },
+  { id: "geplant", label: tr("chatChatPanel.geplant"), color: "#bf5af2" },
+  { id: "veroeffentlicht", label: tr("socialInsights.veroeffentlicht"), color: "#64d2ff" },
 ];
 export const STATUS = Object.fromEntries(STATUSES.map((s) => [s.id, s])) as Record<StatusId, (typeof STATUSES)[number]>;
 
@@ -52,7 +53,7 @@ export const cx = (...c: unknown[]) => c.filter(Boolean).join(" ");
 export const textFor = (p: Pick<Post, "body" | "variants" | "title">, pl: PlatformId) => (p.variants?.[pl]?.trim() ? p.variants[pl]! : pl === "youtube" ? p.title || p.body : p.body);
 
 /** Zeichen wie die Plattform zählen (Grapheme; X zählt Links als 23). */
-const seg = typeof Intl !== "undefined" && (Intl as any).Segmenter ? new (Intl as any).Segmenter("de", { granularity: "grapheme" }) : null;
+const seg = typeof Intl !== "undefined" && (Intl as any).Segmenter ? new (Intl as any).Segmenter(getLang(), { granularity: "grapheme" }) : null;
 export function countChars(text: string, pl: PlatformId) {
   let n = seg ? [...seg.segment(text)].length : [...text].length;
   if (pl === "x") for (const m of text.matchAll(/https?:\/\/\S+/g)) n += 23 - [...m[0]].length;
@@ -90,7 +91,7 @@ export const toLocalInput = (iso: string | null) => {
   const d = new Date(iso); const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
-export const fmtWhen = (iso: string | null) => iso ? new Date(iso).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "Ohne Termin";
+export const fmtWhen = (iso: string | null) => iso ? new Date(iso).toLocaleString(getLocale(), { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "Ohne Termin";
 
 /** Fähigkeiten und Verbindungsstand je Plattform (Server: /social/platforms). */
 export function usePlatformInfo(gid: string) {
@@ -107,17 +108,17 @@ export function usePlatformInfo(gid: string) {
 }
 
 export const DELIVERY: Record<Delivery["status"], { label: string; color: string }> = {
-  queued: { label: "Wartet", color: "#ff9f0a" }, sending: { label: "Wird gesendet", color: "#0a84ff" }, sent: { label: "Gesendet", color: "#30d158" },
-  failed: { label: "Fehlgeschlagen", color: "#ff453a" }, canceled: { label: "Abgebrochen", color: "#8e8e93" },
+  queued: { label: tr("socialshared.wartet"), color: "#ff9f0a" }, sending: { label: tr("socialshared.wird_gesendet"), color: "#0a84ff" }, sent: { label: tr("socialshared.gesendet"), color: "#30d158" },
+  failed: { label: tr("socialshared.fehlgeschlagen"), color: "#ff453a" }, canceled: { label: tr("chatClaudeAbo.abgebrochen"), color: "#8e8e93" },
 };
 
 /** „in 5 Min.“ / „vor 2 Min.“ */
 export function relTimeShort(iso: string | null) {
   if (!iso) return "";
   const diff = (new Date(iso).getTime() - Date.now()) / 1000;
-  const rtf = new Intl.RelativeTimeFormat("de", { numeric: "auto" });
+  const rtf = new Intl.RelativeTimeFormat(getLang(), { numeric: "auto" });
   const a = Math.abs(diff);
-  if (a < 45) return diff >= 0 ? "in Kürze" : "gerade eben";
+  if (a < 45) return diff >= 0 ? tr("connectorsshared.in_kuerze") : "gerade eben";
   if (a < 3600) return rtf.format(Math.round(diff / 60), "minute");
   if (a < 86400) return rtf.format(Math.round(diff / 3600), "hour");
   return rtf.format(Math.round(diff / 86400), "day");

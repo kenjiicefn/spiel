@@ -1,12 +1,13 @@
 // Kleine, abhängigkeitsfreie SVG-Diagramme für die Statistiken.
 // Regeln: feste Serienfarben (--series-1..3), 2px-Linien, Balken max. 24px mit 4px-Rundung am Datenende,
 // dezente Gitterlinien, Tooltip beim Überfahren und eine Tabellenansicht als Alternative.
+import { t as tr, getLocale } from "../i18n";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Table2, LineChart as LineIcon } from "lucide-react";
 import { Segmented, IconTile, ScrollRow } from "./ui";
 
-const nf = new Intl.NumberFormat("de-DE");
-export const fmtNum = (n: number) => (Math.abs(n) >= 10000 ? new Intl.NumberFormat("de-DE", { notation: "compact", maximumFractionDigits: 1 }).format(n) : nf.format(Math.round(n * 10) / 10));
+const nf = new Intl.NumberFormat(getLocale());
+export const fmtNum = (n: number) => (Math.abs(n) >= 10000 ? new Intl.NumberFormat(getLocale(), { notation: "compact", maximumFractionDigits: 1 }).format(n) : nf.format(Math.round(n * 10) / 10));
 export const fmtMinutes = (m: number) => (m >= 60 ? `${fmtNum(Math.floor(m / 60))} Std. ${Math.round(m % 60)} Min.` : `${Math.round(m)} Min.`);
 
 /** Saubere Achsenwerte (0, 5, 10 … / 0, 1.000, 2.000 …). */
@@ -59,7 +60,7 @@ export function StatTile({ label, value, delta, upIsGood = true, sub, icon, spar
           <span className="inline-flex items-center gap-1 h-5 px-1.5 rounded-md font-medium tabular-nums shrink-0 text-fg" style={{ background: `color-mix(in oklab, ${tone} 16%, transparent)` }}>
             <span aria-hidden style={{ color: tone }}>{delta > 0 ? "▲" : delta < 0 ? "▼" : "■"}</span>
             {delta > 0 ? "+" : ""}{fmtNum(delta)} %
-            <span className="sr-only">ggü. Vorzeitraum</span>
+            <span className="sr-only">{tr("charts.ggue_vorzeitraum")}</span>
           </span>
         )}
         {sub && <span className="text-fg-muted leading-snug line-clamp-2">{sub}</span>}
@@ -77,7 +78,7 @@ export function ChartCard({ title, subtitle, table, children, className = "", ac
         <div className="flex items-start gap-2 mb-3">
           <div className="flex-1 min-w-0">{title && <h3 className="text-[14px] font-semibold text-fg-strong tracking-tight">{title}</h3>}{subtitle && <p className="text-[12px] text-fg-muted mt-0.5">{subtitle}</p>}</div>
           {action}
-          {table && <button onClick={() => setAsTable(!asTable)} title={asTable ? "Als Diagramm" : "Als Tabelle"} aria-label={asTable ? "Als Diagramm" : "Als Tabelle"} className="press text-fg-muted hover:text-fg-strong w-7 h-7 max-md:w-11 max-md:h-11 max-md:-mt-2 max-md:-mr-2 flex items-center justify-center rounded-lg hover:bg-bg-hover shrink-0">{asTable ? <LineIcon size={15} /> : <Table2 size={15} />}</button>}
+          {table && <button onClick={() => setAsTable(!asTable)} title={asTable ? tr("charts.als_diagramm") : tr("charts.als_tabelle")} aria-label={asTable ? tr("charts.als_diagramm") : tr("charts.als_tabelle")} className="press text-fg-muted hover:text-fg-strong w-7 h-7 max-md:w-11 max-md:h-11 max-md:-mt-2 max-md:-mr-2 flex items-center justify-center rounded-lg hover:bg-bg-hover shrink-0">{asTable ? <LineIcon size={15} /> : <Table2 size={15} />}</button>}
         </div>
       )}
       {asTable && table ? (
@@ -201,8 +202,8 @@ export function Heatmap({ cells, label = "Nachrichten" }: { cells: { dow: number
   const cs = 18, gap = 2, left = 24, topPad = 16;
   return (
     <div className="relative overflow-x-auto">
-      <svg width={left + 24 * (cs + gap)} height={topPad + 7 * (cs + gap)} onPointerLeave={() => setHover(null)} role="img" aria-label={`${label} nach Wochentag und Uhrzeit`}>
-        {[0, 6, 12, 18].map((h) => <text key={h} x={left + h * (cs + gap)} y={10} fontSize={10} fill="var(--text-secondary)">{h} Uhr</text>)}
+      <svg width={left + 24 * (cs + gap)} height={topPad + 7 * (cs + gap)} onPointerLeave={() => setHover(null)} role="img" aria-label={tr("charts.label_nach_wochentag_und_uhrzeit", { label })}>
+        {[0, 6, 12, 18].map((h) => <text key={h} x={left + h * (cs + gap)} y={10} fontSize={10} fill="var(--text-secondary)">{tr("charts.h_uhr", { h })}</text>)}
         {grid.map((row, d) => (
           <g key={d}>
             <text x={0} y={topPad + d * (cs + gap) + 13} fontSize={10} fill="var(--text-secondary)">{DOW[d]}</text>
@@ -221,7 +222,7 @@ export function Heatmap({ cells, label = "Nachrichten" }: { cells: { dow: number
 // ---------- Rangliste als horizontale Balken ----------
 export function BarList({ items, format = fmtNum, color = "var(--series-1)" }: { items: { key: string; label: ReactNode; value: number; hint?: string }[]; format?: (n: number) => string; color?: string }) {
   const max = Math.max(1, ...items.map((i) => i.value));
-  if (!items.length) return <div className="text-sm text-fg-muted py-6 text-center">Noch keine Daten im Zeitraum.</div>;
+  if (!items.length) return <div className="text-sm text-fg-muted py-6 text-center">{tr("charts.noch_keine_daten_im_zeitraum")}</div>;
   return (
     <ul className="space-y-3">
       {items.map((i) => (
@@ -246,7 +247,7 @@ export function SegmentBar({ parts }: { parts: { label: string; value: number; c
   );
 }
 
-export const dayLabel = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
+export const dayLabel = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(getLocale(), { day: "2-digit", month: "2-digit" });
 export const weekLabel = (d: string) => "KW " + isoWeek(new Date(d + "T12:00:00"));
 function isoWeek(dt: Date) { const t = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); return Math.ceil(((+t - +new Date(Date.UTC(t.getUTCFullYear(), 0, 1))) / 864e5 + 1) / 7); }
 
@@ -254,7 +255,7 @@ export function RangePicker({ value, onChange }: { value: number; onChange: (d: 
   return (
     <ScrollRow className="max-w-full">
       <Segmented size="sm" value={String(value)} onChange={(v) => onChange(Number(v))}
-        options={[{ value: "7", label: "7 Tage" }, { value: "30", label: "30 Tage" }, { value: "90", label: "90 Tage" }, { value: "365", label: "1 Jahr" }]} />
+        options={[{ value: "7", label: tr("charts.7_tage") }, { value: "30", label: tr("charts.30_tage") }, { value: "90", label: tr("charts.90_tage") }, { value: "365", label: tr("charts.1_jahr") }]} />
     </ScrollRow>
   );
 }

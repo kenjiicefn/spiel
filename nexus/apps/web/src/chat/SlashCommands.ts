@@ -1,4 +1,5 @@
 // Slash-Befehle im Composer. run() liefert den zu sendenden Text (oder null, wenn der Befehl selbst etwas erledigt hat).
+import { t, getLocale } from "../i18n";
 import { api, ApiError } from "../api";
 import { useStore, type Channel } from "../store";
 import { toast } from "../components/ui";
@@ -23,11 +24,11 @@ export type SlashCommand = {
 
 export const SLASH_COMMANDS: SlashCommand[] = [
   {
-    name: "claude", args: "<frage>", icon: "✨", description: "Claude etwas fragen oder beauftragen", needsArg: true,
+    name: "claude", args: "<frage>", icon: "✨", description: t("chatSlashCommands.claude_etwas_fragen_oder_beauftragen"), needsArg: true,
     run: (a) => `@Claude ${a}`,
   },
   {
-    name: "aufgabe", args: "<titel>", icon: "✅", description: "Neue Aufgabe anlegen", needsArg: true,
+    name: "aufgabe", args: "<titel>", icon: "✅", description: t("chatSlashCommands.neue_aufgabe_anlegen"), needsArg: true,
     run: async (a, { guildId }) => {
       if (guildId) {
         try {
@@ -40,22 +41,22 @@ export const SLASH_COMMANDS: SlashCommand[] = [
           if (!(e instanceof ApiError && (e.status === 404 || e.status === 405))) throw e;
         }
       }
-      return `@Claude leg eine Aufgabe an: ${a}`;
+      return t("chatSlashCommands.claude_leg_eine_aufgabe_an", { a });
     },
   },
   {
-    name: "umfrage", icon: "📊", description: "Umfrage erstellen",
+    name: "umfrage", icon: "📊", description: t("chatChatDialogs.umfrage_erstellen"),
     available: ({ channel }) => !!channel,
     run: () => { useChat.setState({ dialog: "poll" }); return null; },
   },
   {
-    name: "poll", args: "Frage | Antwort 1 | Antwort 2 [| 24h]", icon: "📊", description: "Schnelle Umfrage direkt posten", needsArg: true,
+    name: "poll", args: "Frage | Antwort 1 | Antwort 2 [| 24h]", icon: "📊", description: t("chatSlashCommands.schnelle_umfrage_direkt_posten"), needsArg: true,
     available: ({ channel }) => !!channel && !!channel.guild_id,
     run: async (a, { channel }) => {
       const parts = a.split("|").map((x) => x.trim()).filter(Boolean);
       let ms: number | null = null;
       if (parts.length > 3) { const d = parseShortDuration(parts[parts.length - 1]); if (d) { ms = d; parts.pop(); } }
-      if (parts.length < 3) throw new Error("Eine Umfrage braucht eine Frage und mindestens zwei Antworten, getrennt durch |");
+      if (parts.length < 3) throw new Error(t("chatSlashCommands.eine_umfrage_braucht_eine_frage"));
       const [question, ...options] = parts;
       await api(`/channels/${channel.id}/messages`, { body: { content: "", poll: { question, options: options.slice(0, 10), multi: false, endsAt: ms ? new Date(Date.now() + ms).toISOString() : null } } });
       playUi("send");
@@ -63,44 +64,44 @@ export const SLASH_COMMANDS: SlashCommand[] = [
     },
   },
   {
-    name: "remind", args: "<wann> <woran>", icon: "⏰", description: "Erinnerung an dich selbst (z. B. 30m, 18:30, morgen 9:00)", needsArg: true,
+    name: "remind", args: "<wann> <woran>", icon: "⏰", description: t("chatSlashCommands.erinnerung_an_dich_selbst_z"), needsArg: true,
     run: async (a, { channel }) => {
       const r = await api<{ at: string; text: string }>("/reminders", { body: { when: a, channelId: channel.id } });
-      toast(`Ich erinnere dich am ${new Date(r.at).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" })} an „${r.text}“`, { kind: "success" });
+      toast(t("chatSlashCommands.ich_erinnere_dich_am_v", { v: new Date(r.at).toLocaleString(getLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }), text: r.text }), { kind: "success" });
       return null;
     },
   },
   {
-    name: "plan", args: "<wann> <nachricht>", icon: "🗓️", description: "Nachricht später senden (z. B. 18:30 Bis morgen!)", needsArg: true,
+    name: "plan", args: "<wann> <nachricht>", icon: "🗓️", description: t("chatSlashCommands.nachricht_spaeter_senden_z_b"), needsArg: true,
     run: async (a, { channel }) => {
       const r = await api<{ sendAt: string }>(`/channels/${channel.id}/scheduled`, { body: { when: a } });
-      toast(`Geplant für ${new Date(r.sendAt).toLocaleString("de-DE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`, { kind: "success" });
+      toast(t("chatComposer.geplant_fuer_v", { v: new Date(r.sendAt).toLocaleString(getLocale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) }), { kind: "success" });
       return null;
     },
   },
-  { name: "suche", args: "<begriff>", icon: "🔎", description: "Im Server suchen (von:, in:, hat:, vor:, nach:)", needsArg: true, run: (a) => { requestPanel("search", a); return null; } },
-  { name: "gespeichert", icon: "🔖", description: "Gespeicherte Nachrichten öffnen", run: () => { requestPanel("saved"); return null; } },
-  { name: "angepinnt", icon: "📌", description: "Angepinnte Nachrichten öffnen", run: () => { requestPanel("pins"); return null; } },
-  { name: "geplant", icon: "🗓️", description: "Geplante Nachrichten & Erinnerungen", run: () => { requestPanel("scheduled"); return null; } },
+  { name: "suche", args: "<begriff>", icon: "🔎", description: t("chatSlashCommands.im_server_suchen_von_in"), needsArg: true, run: (a) => { requestPanel("search", a); return null; } },
+  { name: "gespeichert", icon: "🔖", description: t("chatSlashCommands.gespeicherte_nachrichten_oeffnen"), run: () => { requestPanel("saved"); return null; } },
+  { name: "angepinnt", icon: "📌", description: t("chatSlashCommands.angepinnte_nachrichten_oeffnen"), run: () => { requestPanel("pins"); return null; } },
+  { name: "geplant", icon: "🗓️", description: t("chatSlashCommands.geplante_nachrichten_erinnerungen"), run: () => { requestPanel("scheduled"); return null; } },
   {
-    name: "stumm", args: "[dauer|aus]", icon: "🔕", description: "Kanal stummschalten (z. B. 1h) oder mit „aus“ wieder aktivieren",
+    name: "stumm", args: "[dauer|aus]", icon: "🔕", description: t("chatSlashCommands.kanal_stummschalten_z_b_1h"),
     run: async (a, { channel }) => {
-      if (a.trim().toLowerCase() === "aus") { await setNotify(channel.id, "all"); toast("Kanal ist nicht mehr stumm", { kind: "success" }); return null; }
+      if (a.trim().toLowerCase() === "aus") { await setNotify(channel.id, "all"); toast(t("chatSlashCommands.kanal_ist_nicht_mehr_stumm"), { kind: "success" }); return null; }
       const ms = a.trim() ? parseShortDuration(a) : null;
-      if (a.trim() && !ms) throw new Error("Dauer nicht verstanden – z. B. 30m, 2h oder 1d");
+      if (a.trim() && !ms) throw new Error(t("chatSlashCommands.dauer_nicht_verstanden_z_b"));
       await setNotify(channel.id, "none", ms ? new Date(Date.now() + ms).toISOString() : null);
-      toast(ms ? `Kanal ist für ${a.trim()} stumm` : "Kanal ist stumm", { kind: "success" });
+      toast(ms ? t("chatSlashCommands.kanal_ist_fuer_v_stumm", { v: a.trim() }) : t("chatSlashCommands.kanal_ist_stumm"), { kind: "success" });
       return null;
     },
   },
-  { name: "zusammenfassen", icon: "🧾", description: "Claude fasst die letzten Nachrichten zusammen", available: ({ channel }) => channel.type !== "claude", run: () => "@Claude fasse die letzten Nachrichten dieses Kanals kurz zusammen: Entscheidungen, offene Fragen, Aufgaben." },
-  { name: "uebersetzen", args: "<text>", icon: "🌍", description: "Claude übersetzt einen Text (Deutsch ⇄ Englisch)", needsArg: true, run: (a) => `@Claude übersetze ins Englische (falls der Text schon Englisch ist, ins Deutsche): ${a}` },
-  { name: "lenny", args: "[text]", icon: "😏", description: "( ͡° ͜ʖ ͡°) anhängen", run: (a) => `${a ? a + " " : ""}( ͡° ͜ʖ ͡°)` },
-  { name: "me", args: "<aktion>", icon: "💬", description: "Als Aktion schreiben (kursiv)", needsArg: true, run: (a) => `_${a}_` },
-  { name: "spoiler", args: "<text>", icon: "🙈", description: "Text als Spoiler verstecken", needsArg: true, run: (a) => `||${a}||` },
+  { name: "zusammenfassen", icon: "🧾", description: t("chatSlashCommands.claude_fasst_die_letzten_nachrichten"), available: ({ channel }) => channel.type !== "claude", run: () => "@Claude fasse die letzten Nachrichten dieses Kanals kurz zusammen: Entscheidungen, offene Fragen, Aufgaben." },
+  { name: "uebersetzen", args: "<text>", icon: "🌍", description: t("chatSlashCommands.claude_uebersetzt_einen_text_deutsch"), needsArg: true, run: (a) => t("chatSlashCommands.claude_uebersetze_ins_englische_falls", { a }) },
+  { name: "lenny", args: "[text]", icon: "😏", description: t("chatSlashCommands.anhaengen_3"), run: (a) => `${a ? a + " " : ""}( ͡° ͜ʖ ͡°)` },
+  { name: "me", args: "<aktion>", icon: "💬", description: t("chatSlashCommands.als_aktion_schreiben_kursiv"), needsArg: true, run: (a) => `_${a}_` },
+  { name: "spoiler", args: "<text>", icon: "🙈", description: t("chatSlashCommands.text_als_spoiler_verstecken"), needsArg: true, run: (a) => `||${a}||` },
   { name: "shrug", args: "[text]", icon: "🤷", description: "¯\\_(ツ)_/¯ anhängen", run: (a) => `${a ? a + " " : ""}¯\\\\\\_(ツ)\\_/¯` },
-  { name: "tableflip", args: "[text]", icon: "😤", description: "(╯°□°)╯︵ ┻━┻ anhängen", run: (a) => `${a ? a + " " : ""}(╯°□°)╯︵ ┻━┻` },
-  { name: "unflip", args: "[text]", icon: "😌", description: "┬─┬ノ( º _ ºノ) anhängen", run: (a) => `${a ? a + " " : ""}┬─┬ノ( º _ ºノ)` },
+  { name: "tableflip", args: "[text]", icon: "😤", description: t("chatSlashCommands.anhaengen_2"), run: (a) => `${a ? a + " " : ""}(╯°□°)╯︵ ┻━┻` },
+  { name: "unflip", args: "[text]", icon: "😌", description: t("chatSlashCommands.anhaengen"), run: (a) => `${a ? a + " " : ""}┬─┬ノ( º _ ºノ)` },
 ];
 
 export function matchSlash(text: string, ctx: SlashCtx) {

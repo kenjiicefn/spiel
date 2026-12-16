@@ -1,4 +1,5 @@
 // Sprachnachrichten: Aufnahme (MediaRecorder + Live-Wellenform) und Player mit Wellenform, Suchen und Tempo.
+import { t as tr, getLocale } from "../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Mic, Trash2, SendHorizontal, Play, Pause } from "lucide-react";
 import { fileUrl } from "../api";
@@ -54,7 +55,7 @@ export function VoiceRecorder({ onSend, onCancel }: { onSend: (r: { file: File; 
           const mime = (r.mimeType || "audio/webm").split(";")[0];
           const ext = mime.includes("mp4") ? "m4a" : mime.includes("ogg") ? "ogg" : "webm";
           const duration = Math.max(1, Math.round((Date.now() - t0.current) / 1000));
-          const file = new File(chunks.current, `Sprachnachricht ${new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }).replace(":", "-")}.${ext}`, { type: mime });
+          const file = new File(chunks.current, `Sprachnachricht ${new Date().toLocaleTimeString(getLocale(), { hour: "2-digit", minute: "2-digit" }).replace(":", "-")}.${ext}`, { type: mime });
           onSend({ file, duration, waveform: downsample(peaks.current) });
         };
         ctx = new AudioContext();
@@ -74,7 +75,7 @@ export function VoiceRecorder({ onSend, onCancel }: { onSend: (r: { file: File; 
         raf = requestAnimationFrame(tick);
         timer = setInterval(() => { const sec = Math.floor((Date.now() - t0.current) / 1000); setSecs(sec); if (sec >= MAX_SECONDS) finish(true); }, 250);
       } catch (e: any) {
-        toast(e?.name === "NotAllowedError" ? "Mikrofon-Zugriff wurde nicht erlaubt." : "Aufnahme konnte nicht gestartet werden.", { kind: "error" });
+        toast(e?.name === "NotAllowedError" ? tr("chatVoiceMessage.mikrofon_zugriff_wurde_nicht_erlaubt") : tr("chatVoiceMessage.aufnahme_konnte_nicht_gestartet_werden"), { kind: "error" });
         onCancel();
       }
     })();
@@ -92,17 +93,17 @@ export function VoiceRecorder({ onSend, onCancel }: { onSend: (r: { file: File; 
   };
 
   return (
-    <motion.div className="flex items-center gap-2 px-2 py-1.5 min-h-[48px]" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring} role="group" aria-label="Sprachnachricht aufnehmen">
-      <button type="button" title="Aufnahme verwerfen" aria-label="Aufnahme verwerfen" onClick={() => finish(false)}
+    <motion.div className="flex items-center gap-2 px-2 py-1.5 min-h-[48px]" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring} role="group" aria-label={tr("chatVoiceMessage.sprachnachricht_aufnehmen")}>
+      <button type="button" title={tr("chatVoiceMessage.aufnahme_verwerfen")} aria-label={tr("chatVoiceMessage.aufnahme_verwerfen")} onClick={() => finish(false)}
         className="press w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center text-fg-muted hover:text-danger hover:bg-danger/12 shrink-0"><Trash2 size={18} /></button>
       <span className="flex items-center gap-2 text-[13px] font-semibold tabular-nums text-fg-strong shrink-0 w-14">
         <span className={`w-2.5 h-2.5 rounded-full bg-danger ${ready ? "animate-pulse" : "opacity-40"}`} />{fmtDur(secs)}
       </span>
       <div className="flex-1 min-w-0 h-8 flex items-center justify-end gap-[3px] overflow-hidden" aria-hidden>
-        {live.length === 0 && <span className="text-[12.5px] text-fg-subtle mr-auto">{ready ? "Sprich jetzt …" : "Mikrofon wird gestartet …"}</span>}
+        {live.length === 0 && <span className="text-[12.5px] text-fg-subtle mr-auto">{ready ? tr("chatVoiceMessage.sprich_jetzt") : tr("chatVoiceMessage.mikrofon_wird_gestartet")}</span>}
         {live.map((v, i) => <span key={i} className="w-[3px] rounded-full bg-danger/80 shrink-0" style={{ height: `${Math.max(12, (v / 255) * 100)}%` }} />)}
       </div>
-      <button type="button" title="Sprachnachricht senden" aria-label="Sprachnachricht senden" disabled={!ready || secs < 1} onClick={() => finish(true)}
+      <button type="button" title={tr("chatVoiceMessage.sprachnachricht_senden")} aria-label={tr("chatVoiceMessage.sprachnachricht_senden")} disabled={!ready || secs < 1} onClick={() => finish(true)}
         className="press w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center text-brand-fg shadow-1 shrink-0 disabled:opacity-40"
         style={{ background: "linear-gradient(180deg, color-mix(in oklab, var(--brand) 85%, white), var(--brand))" }}><SendHorizontal size={17} /></button>
     </motion.div>
@@ -111,7 +112,7 @@ export function VoiceRecorder({ onSend, onCancel }: { onSend: (r: { file: File; 
 
 export function RecordButton({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" title="Sprachnachricht" aria-label="Sprachnachricht" onClick={onClick}
+    <button type="button" title={tr("chatVoiceMessage.sprachnachricht")} aria-label={tr("chatVoiceMessage.sprachnachricht")} onClick={onClick}
       className="press w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover transition-colors"><Mic size={18} /></button>
   );
 }
@@ -136,7 +137,7 @@ export function VoicePlayer({ attachment, voice }: { attachment: { id: string; n
   useEffect(() => { const a = audio.current; if (a) a.playbackRate = speed; }, [speed]);
   const toggle = () => {
     const a = audio.current; if (!a) return;
-    if (a.paused) { document.querySelectorAll("audio[data-voice]").forEach((x) => { if (x !== a) (x as HTMLAudioElement).pause(); }); a.play().catch(() => toast("Wiedergabe nicht möglich", { kind: "error" })); playUi("tap"); }
+    if (a.paused) { document.querySelectorAll("audio[data-voice]").forEach((x) => { if (x !== a) (x as HTMLAudioElement).pause(); }); a.play().catch(() => toast(tr("chatVoiceMessage.wiedergabe_nicht_moeglich"), { kind: "error" })); playUi("tap"); }
     else a.pause();
   };
   const seek = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -151,7 +152,7 @@ export function VoicePlayer({ attachment, voice }: { attachment: { id: string; n
         onLoadedMetadata={(e) => { const d = e.currentTarget.duration; if (Number.isFinite(d) && d > 0) setDur(d); }}
         onDurationChange={(e) => { const d = e.currentTarget.duration; if (Number.isFinite(d) && d > 0) setDur(d); }}
         onTimeUpdate={(e) => setPos(e.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => { setPlaying(false); setPos(0); }} />
-      <button type="button" onClick={toggle} aria-label={playing ? "Pausieren" : "Abspielen"} title={playing ? "Pausieren" : "Abspielen"}
+      <button type="button" onClick={toggle} aria-label={playing ? tr("chatVoiceMessage.pausieren") : tr("chatVoiceMessage.abspielen")} title={playing ? tr("chatVoiceMessage.pausieren") : tr("chatVoiceMessage.abspielen")}
         className="press w-9 h-9 rounded-full flex items-center justify-center text-brand-fg shrink-0 shadow-1" style={{ background: "linear-gradient(180deg, color-mix(in oklab, var(--brand) 85%, white), var(--brand))" }}>
         {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
       </button>
@@ -164,7 +165,7 @@ export function VoicePlayer({ attachment, voice }: { attachment: { id: string; n
       </div>
       <div className="flex flex-col items-end shrink-0 leading-tight">
         <span className="text-[12px] tabular-nums text-fg-muted">{fmtDur(playing || pos > 0 ? pos : dur)}</span>
-        <button type="button" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} title="Wiedergabetempo" aria-label={`Tempo ${speed}x`}
+        <button type="button" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} title={tr("chatVoiceMessage.wiedergabetempo")} aria-label={`Tempo ${speed}x`}
           className="press text-[11px] font-semibold text-fg-muted hover:text-fg-strong rounded-md px-1 bg-bg-3 tabular-nums">{speed}×</button>
       </div>
     </div>

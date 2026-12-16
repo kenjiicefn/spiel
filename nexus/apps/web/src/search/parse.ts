@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n";
 // Reine Logik der Befehlspalette-Suche (ohne React, unit-getestet): Präfixe, Schnellaktionen, Termin-Zeitangaben.
 export type SearchType = "message" | "task" | "company" | "contact" | "deal" | "document" | "event" | "wiki" | "file" | "row" | "member" | "channel";
 
@@ -5,15 +6,15 @@ export const ALL_TYPES: SearchType[] = ["message", "task", "company", "contact",
 
 /** Kurzpräfixe, die man in der Palette tippt (`t: angebot`, `#allgemein`, `@anna`, `>design`). */
 export const PREFIXES: { key: string; types: SearchType[]; label: string; hint: string }[] = [
-  { key: "t", types: ["task"], label: "Aufgaben", hint: "t:" },
-  { key: "k", types: ["company", "contact"], label: "Kunden", hint: "k:" },
+  { key: "t", types: ["task"], label: tr("crmDetail.aufgaben"), hint: "t:" },
+  { key: "k", types: ["company", "contact"], label: tr("searchparse.kunden"), hint: "k:" },
   { key: "d", types: ["deal"], label: "Deals", hint: "d:" },
-  { key: "r", types: ["document"], label: "Rechnungen & Angebote", hint: "r:" },
-  { key: "e", types: ["event"], label: "Termine", hint: "e:" },
+  { key: "r", types: ["document"], label: tr("searchparse.rechnungen_angebote"), hint: "r:" },
+  { key: "e", types: ["event"], label: tr("calendarView.termine"), hint: "e:" },
   { key: "w", types: ["wiki"], label: "Wiki", hint: "w:" },
-  { key: "f", types: ["file"], label: "Dateien", hint: "f:" },
-  { key: "m", types: ["message"], label: "Nachrichten", hint: "m:" },
-  { key: "db", types: ["row"], label: "Datenbankzeilen", hint: "db:" },
+  { key: "f", types: ["file"], label: tr("chatCodeCards.dateien"), hint: "f:" },
+  { key: "m", types: ["message"], label: tr("insights.nachrichten"), hint: "m:" },
+  { key: "db", types: ["row"], label: tr("searchparse.datenbankzeilen"), hint: "db:" },
 ];
 
 /** Ausgeschriebene Varianten: `aufgaben: x`, `kunden: x` … */
@@ -40,9 +41,9 @@ export interface ParsedQuery {
 export function parseQuery(raw: string): ParsedQuery {
   const base = { raw, text: raw.trim(), mode: "all" as const, types: null, label: null, prefix: null };
   const s = raw.replace(/^\s+/, "");
-  if (s.startsWith(">")) return { ...base, text: s.slice(1).trim(), mode: "commands", label: "Befehle", prefix: ">" };
-  if (s.startsWith("#")) return { ...base, text: s.slice(1).trim(), mode: "types", types: ["channel"], label: "Kanäle", prefix: "#" };
-  if (s.startsWith("@")) return { ...base, text: s.slice(1).trim(), mode: "types", types: ["member"], label: "Personen", prefix: "@" };
+  if (s.startsWith(">")) return { ...base, text: s.slice(1).trim(), mode: "commands", label: tr("chatComposer.befehle_2"), prefix: ">" };
+  if (s.startsWith("#")) return { ...base, text: s.slice(1).trim(), mode: "types", types: ["channel"], label: tr("chatComposer.kanaele"), prefix: "#" };
+  if (s.startsWith("@")) return { ...base, text: s.slice(1).trim(), mode: "types", types: ["member"], label: tr("guildSettings.personen"), prefix: "@" };
   const m = /^([a-zäöüß]{1,10}):\s?(.*)$/i.exec(s);
   if (m) {
     const k = m[1].toLowerCase();
@@ -96,5 +97,5 @@ export function parseEventQuick(input: string, now = new Date()): { title: strin
   if (h === null && dayOffset === null) { start.setMinutes(0, 0, 0); start.setHours(now.getHours() + 1); }
   else { start.setDate(now.getDate() + (dayOffset ?? 0)); start.setHours(h ?? 9, min, 0, 0); if (dayOffset === null && start.getTime() < now.getTime()) start.setDate(start.getDate() + 1); }
   const end = new Date(start.getTime() + 3_600_000);
-  return { title: rest.trim() || "Neuer Termin", start, end };
+  return { title: rest.trim() || tr("calendarEventDialog.neuer_termin"), start, end };
 }

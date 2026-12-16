@@ -1,4 +1,5 @@
 // Einstiegspunkte: früh (Service Worker, Installations-Hinweis) und nach der Anmeldung (Echtzeit, Push-Klicks).
+import { t } from "../i18n";
 import { toast } from "../components/ui";
 
 let early = false;
@@ -6,7 +7,7 @@ export async function earlyInstall() {
   if (early) return; early = true;
   const pwa = await import("./pwa");
   pwa.captureInstallPrompt();
-  pwa.registerServiceWorker((apply) => toast("Eine neue Version von Nexus ist bereit.", { kind: "info", duration: 15000, action: { label: "Neu laden", onClick: apply } }));
+  pwa.registerServiceWorker((apply) => toast(t("notificationsinstall.eine_neue_version_von_nexus"), { kind: "info", duration: 15000, action: { label: t("chatCodePanel.neu_laden"), onClick: apply } }));
 }
 
 let wired = false;

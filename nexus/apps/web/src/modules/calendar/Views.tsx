@@ -1,4 +1,5 @@
 // Monatsraster, Mini-Monat (Seitenleiste) und Listenansicht.
+import { t as tr, getLocale } from "../../i18n";
 import { useMemo } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Repeat, Video } from "lucide-react";
 import { EmptyState, Button, IconButton } from "../../components/ui";
@@ -34,7 +35,7 @@ export function MonthGrid({ cursor, events, colors, now, onOpen, onCreateDay, on
               <div className="flex justify-end pointer-events-none">
                 <button className={cx("pointer-events-auto min-w-[24px] h-6 px-1 rounded-full text-[12.5px] font-semibold tabular-nums transition-colors",
                   today ? "bg-[var(--cal-accent)] text-white shadow-1" : inMonth ? "text-fg-strong hover:bg-bg-hover" : "text-fg-muted hover:bg-bg-hover")}
-                  onClick={() => onShowDay(d)} title="Tag anzeigen">{d.getDate() === 1 && !today ? d.toLocaleDateString("de-DE", { day: "numeric", month: "short" }) : d.getDate()}</button>
+                  onClick={() => onShowDay(d)} title={tr("calendarViews.tag_anzeigen")}>{d.getDate() === 1 && !today ? d.toLocaleDateString(getLocale(), { day: "numeric", month: "short" }) : d.getDate()}</button>
               </div>
               {list.slice(0, MAX_PILLS).map((ev) => {
                 const c = eventColor(ev, colors);
@@ -49,7 +50,7 @@ export function MonthGrid({ cursor, events, colors, now, onOpen, onCreateDay, on
                   </button>
                 );
               })}
-              {extra > 0 && <button className="h-[18px] shrink-0 text-left px-1.5 text-[11.5px] font-semibold text-fg-muted hover:text-fg-strong" onClick={() => onShowDay(d)}>+{extra} weitere</button>}
+              {extra > 0 && <button className="h-[18px] shrink-0 text-left px-1.5 text-[11.5px] font-semibold text-fg-muted hover:text-fg-strong" onClick={() => onShowDay(d)}>{tr("calendarViews.extra_weitere", { extra })}</button>}
             </div>
           );
         })}
@@ -67,10 +68,10 @@ export function MiniMonth({ month, selected, now, busyDays, onPick, onMonth }: {
   return (
     <div className="select-none">
       <div className="flex items-center justify-between mb-1.5 pl-1">
-        <div className="text-[13.5px] font-semibold text-fg-strong capitalize">{month.toLocaleDateString("de-DE", { month: "long", year: "numeric" })}</div>
+        <div className="text-[13.5px] font-semibold text-fg-strong capitalize">{month.toLocaleDateString(getLocale(), { month: "long", year: "numeric" })}</div>
         <div className="flex">
-          <IconButton size="sm" label="Vorheriger Monat" onClick={() => onMonth(addMonths(month, -1))}><ChevronLeft size={15} /></IconButton>
-          <IconButton size="sm" label="Nächster Monat" onClick={() => onMonth(addMonths(month, 1))}><ChevronRight size={15} /></IconButton>
+          <IconButton size="sm" label={tr("calendarViews.vorheriger_monat")} onClick={() => onMonth(addMonths(month, -1))}><ChevronLeft size={15} /></IconButton>
+          <IconButton size="sm" label={tr("calendarViews.naechster_monat")} onClick={() => onMonth(addMonths(month, 1))}><ChevronRight size={15} /></IconButton>
         </div>
       </div>
       <div className="grid grid-cols-7 text-center">
@@ -110,8 +111,8 @@ export function AgendaList({ events, colors, now, from, onOpen, onNew, members, 
   }, [events, from]);
   if (!groups.length) return (
     <div className="flex-1 flex items-center justify-center">
-      <EmptyState icon={<CalendarDays size={26} />} title="Keine Termine in den nächsten 60 Tagen" text="Lege einen Termin an oder importiere eine .ics-Datei aus deinem bisherigen Kalender."
-        action={<Button onClick={onNew}>Termin anlegen</Button>} />
+      <EmptyState icon={<CalendarDays size={26} />} title={tr("calendarViews.keine_termine_in_den_naechsten")} text={tr("calendarViews.lege_einen_termin_an_oder")}
+        action={<Button onClick={onNew}>{tr("calendarEventDialog.termin_anlegen")}</Button>} />
     </div>
   );
   return (
@@ -123,9 +124,9 @@ export function AgendaList({ events, colors, now, from, onOpen, onNew, members, 
           return (
             <div key={t} className="flex gap-5 py-3 border-b border-[var(--separator)] last:border-0">
               <div className="w-[92px] shrink-0 pt-1">
-                <div className={cx("text-[22px] font-semibold tabular-nums leading-none tracking-tight", today ? "text-[var(--cal-accent)]" : "text-fg-strong")} style={{ fontFamily: "var(--font-display)" }}>{d.getDate()}</div>
-                <div className="text-[12px] text-fg-muted mt-1">{today ? "Heute" : sameDay(d, addDays(now, 1)) ? "Morgen" : d.toLocaleDateString("de-DE", { weekday: "long" })}</div>
-                <div className="text-[11px] text-fg-muted">{d.toLocaleDateString("de-DE", { month: "short", year: d.getFullYear() !== now.getFullYear() ? "numeric" : undefined })}</div>
+                <div className={cx("text-[22px] font-semibold tabular-nums leading-none tracking-tight", today ? "text-[color-mix(in_oklab,var(--cal-accent)_62%,var(--fg-strong))]" : "text-fg-strong")} style={{ fontFamily: "var(--font-display)" }}>{d.getDate()}</div>
+                <div className="text-[12px] text-fg-muted mt-1">{today ? tr("designMobileNav.heute") : sameDay(d, addDays(now, 1)) ? tr("calendarViews.morgen") : d.toLocaleDateString(getLocale(), { weekday: "long" })}</div>
+                <div className="text-[11px] text-fg-muted">{d.toLocaleDateString(getLocale(), { month: "short", year: d.getFullYear() !== now.getFullYear() ? "numeric" : undefined })}</div>
               </div>
               <div className="flex-1 min-w-0 flex flex-col gap-1">
                 {list.map((ev) => {
@@ -140,14 +141,14 @@ export function AgendaList({ events, colors, now, from, onOpen, onNew, members, 
                         <div className="text-[14px] font-medium text-fg-strong truncate flex items-center gap-1.5">{ev.title}{ev.recurring && <Repeat size={12} className="text-fg-subtle" />}</div>
                         <div className="flex items-center gap-3 text-[12px] text-fg-muted mt-0.5 min-w-0">
                           {ev.location && <span className="flex items-center gap-1 truncate"><MapPin size={11} />{ev.location}</span>}
-                          {ev.video_channel_id && <span className="flex items-center gap-1 truncate"><Video size={11} />{voiceName(ev.video_channel_id) ?? "Videocall"}</span>}
+                          {ev.video_channel_id && <span className="flex items-center gap-1 truncate"><Video size={11} />{voiceName(ev.video_channel_id) ?? tr("calendarViews.videocall")}</span>}
                           {ev.attendees.length > 1 && <span className="truncate">{ev.attendees.map((a) => members[a]?.display_name).filter(Boolean).join(", ")}</span>}
                         </div>
                       </div>
                       {ev.video_channel_id && guildId && !past && (() => { const s = new Date(ev.start).getTime(); return s - now.getTime() < 15 * 60_000; })() && (
-                        <span role="button" tabIndex={0} title="Dem Videocall beitreten" className="press shrink-0 self-center h-7 px-3 rounded-full text-[12px] font-semibold bg-ok/15 text-ok inline-flex items-center gap-1.5 hover:bg-ok/25"
+                        <span role="button" tabIndex={0} title={tr("calendarViews.dem_videocall_beitreten")} className="press shrink-0 self-center h-7 px-3 rounded-full text-[12px] font-semibold bg-ok/15 text-ok inline-flex items-center gap-1.5 hover:bg-ok/25"
                           onClick={(e) => { e.stopPropagation(); useStore.getState().select(guildId, ev.video_channel_id!); }}
-                          onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); useStore.getState().select(guildId, ev.video_channel_id!); } }}><Video size={12} />Beitreten</span>
+                          onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); useStore.getState().select(guildId, ev.video_channel_id!); } }}><Video size={12} />{tr("guildSettings.beitreten")}</span>
                       )}
                     </button>
                   );

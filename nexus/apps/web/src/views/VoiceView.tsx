@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { Track, type Participant } from "livekit-client";
 import { Volume2, Mic2, MessageSquare, Users, Phone, Link2, Hand, Headphones } from "lucide-react";
@@ -73,7 +74,7 @@ export default function VoiceView({ channel }: { channel: Channel }) {
   const listeners = participants.filter((p) => !onStage(p));
   const hands = handQueue(participants);
   const nameOf = (p: Participant) => memberMap[p.identity]?.nick ?? memberMap[p.identity]?.display_name ?? p.name ?? "Gast";
-  const user = (p: Participant) => memberMap[p.identity] ?? { display_name: p.name || "Gast" };
+  const user = (p: Participant) => memberMap[p.identity] ?? { display_name: p.name || tr("callRoster.gast") };
   const tiles: TileT[] = [];
   for (const p of speakers) {
     const cam = p.getTrackPublication(Track.Source.Camera);
@@ -96,7 +97,7 @@ export default function VoiceView({ channel }: { channel: Channel }) {
   const tileProps = (t: TileT) => ({ t, user: user(t.p), speaking: !!v.speaking[t.p.identity] && !t.screen, local: t.p === room.localParticipant, pinned: pinned === t.key, onPin: () => setPinned(pinned === t.key ? null : t.key), hand: handOfTile(t) });
   const horizontalStrip = ui.layout === "speaker";
   const recorders = participants.filter(isRecording);
-  const copy = async () => { try { await navigator.clipboard.writeText(callLink(channel.id)); toast("Link zum Call kopiert", { kind: "success" }); } catch { toast("Kopieren nicht möglich", { kind: "error" }); } };
+  const copy = async () => { try { await navigator.clipboard.writeText(callLink(channel.id)); toast(tr("callControls.link_zum_call_kopiert"), { kind: "success" }); } catch { toast(tr("callControls.kopieren_nicht_moeglich"), { kind: "error" }); } };
   const panel = ui.panel;
   const myHand = handOf(room.localParticipant) > 0;
 
@@ -104,13 +105,13 @@ export default function VoiceView({ channel }: { channel: Channel }) {
     <div ref={root} className="flex-1 flex min-w-0 relative bg-[var(--bg-0)]/0" data-testid="call-root">
       <div className={`flex-1 flex flex-col min-w-0 relative ${panel ? "max-md:hidden" : ""}`}>
         <PageHeader title={title} icon={Icon} color="var(--ok)" className="max-md:[&_.page-header-row]:pt-3.5 max-md:[&_.page-header-row]:!gap-y-2"
-          subtitle={<span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-ok" />Verbunden · <span data-testid="call-timer"><CallTimer since={v.joinedAt} /></span>{isStage && <> · {listeners.length} {listeners.length === 1 ? "Zuhörer" : "Zuhörer"}</>}</span>}
+          subtitle={<span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-ok" />{tr("voiceView.verbunden")} <span data-testid="call-timer"><CallTimer since={v.joinedAt} /></span>{isStage && <> · {listeners.length} {listeners.length === 1 ? tr("callRoster.zuhoerer") : tr("callRoster.zuhoerer")}</>}</span>}
           actions={<>
             <span className="md:hidden text-[12px] text-fg-muted inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-ok" /><CallTimer since={v.joinedAt} /></span>
             <div className="flex-1" />
             <QualityIndicator q={room.localParticipant.connectionQuality} withLabel={!panel} />
-            {!isDm && <HeaderBtn label="Link zum Call kopieren" onClick={copy}><Link2 size={15} /></HeaderBtn>}
-            <HeaderBtn label="Teilnehmer" active={panel === "people"} onClick={() => togglePanel("people")} testid="btn-people">
+            {!isDm && <HeaderBtn label={tr("callControls.link_zum_call_kopieren")} onClick={copy}><Link2 size={15} /></HeaderBtn>}
+            <HeaderBtn label={tr("callRoster.teilnehmer")} active={panel === "people"} onClick={() => togglePanel("people")} testid="btn-people">
               <Users size={15} /><span className="tabular-nums">{participants.length}</span>
               {hands.length > 0 && <span className="inline-flex items-center gap-0.5 text-warn" title={`${hands.length} Hand gehoben`}><Hand size={12} />{hands.length}</span>}
             </HeaderBtn>
@@ -121,15 +122,15 @@ export default function VoiceView({ channel }: { channel: Channel }) {
           <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={spring} data-testid="rec-banner" role="status"
             className="mx-4 max-md:mx-3 mb-2 h-8 px-3 rounded-full bg-danger/15 text-danger text-[12.5px] font-medium inline-flex items-center gap-2 self-start">
             <span className="w-2 h-2 rounded-full bg-danger animate-pulse" />
-            {fx.recording ? "Du nimmst diesen Call lokal auf – alle sehen diesen Hinweis" : `${recorders.map(nameOf).join(", ")} ${recorders.length > 1 ? "nehmen" : "nimmt"} diesen Call auf`}
+            {fx.recording ? tr("voiceView.du_nimmst_diesen_call_lokal") : tr("voiceView.v_v2_diesen_call_auf", { v: recorders.map(nameOf).join(", "), v2: recorders.length > 1 ? "nehmen" : "nimmt" })}
           </motion.div>
         )}
 
         {isStage && !v.canSpeak && (
           <div className="mx-4 max-md:mx-3 mb-2 px-3.5 py-2.5 rounded-xl glass-subtle flex items-center gap-3 text-[13px]" data-testid="stage-listener-note">
             <Headphones size={16} className="text-fg-muted shrink-0" />
-            <span className="flex-1 text-fg">Du hörst zu. {myHand ? `Deine Hand ist gehoben (Platz ${hands.indexOf(room.localParticipant) + 1}) – ein Moderator kann dich einladen.` : "Hebe die Hand, wenn du sprechen möchtest."}</span>
-            <button onClick={() => toggleHand()} className="press h-8 px-3 rounded-lg bg-bg-3 hover:bg-bg-active text-fg-strong text-[12.5px] font-medium shrink-0">{myHand ? "Hand senken" : "Hand heben"}</button>
+            <span className="flex-1 text-fg">Du hörst zu. {myHand ? tr("voiceView.deine_hand_ist_gehoben_platz", { v: hands.indexOf(room.localParticipant) + 1 }) : tr("voiceView.hebe_die_hand_wenn_du")}</span>
+            <button onClick={() => toggleHand()} className="press h-8 px-3 rounded-lg bg-bg-3 hover:bg-bg-active text-fg-strong text-[12.5px] font-medium shrink-0">{myHand ? tr("callControls.hand_senken") : tr("callControls.hand_heben")}</button>
           </div>
         )}
 
@@ -158,20 +159,20 @@ export default function VoiceView({ channel }: { channel: Channel }) {
 
         {isStage && listeners.length > 0 && (
           <div className="absolute bottom-24 max-md:bottom-[72px] left-4 max-md:left-3 right-4 max-md:right-3 flex items-center gap-2 pointer-events-none z-[4]" data-testid="stage-listeners">
-            <Badge className="pointer-events-auto"><Headphones size={11} />{listeners.length} {listeners.length === 1 ? "Zuhörer" : "Zuhörer"}</Badge>
+            <Badge className="pointer-events-auto"><Headphones size={11} />{listeners.length} {listeners.length === 1 ? tr("callRoster.zuhoerer") : tr("callRoster.zuhoerer")}</Badge>
             <div className="flex -space-x-2 overflow-hidden">{listeners.slice(0, 8).map((p) => <div key={p.identity} className="rounded-full relative shrink-0" style={{ boxShadow: "0 0 0 2px var(--status-ring)" }}><Avatar user={user(p)} size={26} />{handOf(p) > 0 && <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-warn flex items-center justify-center"><Hand size={8} color="#1a1204" /></span>}</div>)}</div>
           </div>
         )}
 
-        <ReactionLayer nameOf={(id) => { const p = participants.find((x) => x.identity === id); return p ? (p === room.localParticipant ? "Du" : nameOf(p)) : "Jemand"; }} />
-        <SoundboardActivity channelId={channel.id} guildSounds={guild?.sounds ?? []} nameOf={(uid) => (uid === me?.id ? "Du" : memberMap[uid ?? ""]?.nick ?? memberMap[uid ?? ""]?.display_name ?? "Jemand")} />
+        <ReactionLayer nameOf={(id) => { const p = participants.find((x) => x.identity === id); return p ? (p === room.localParticipant ? tr("teamTaskWork.du") : nameOf(p)) : "Jemand"; }} />
+        <SoundboardActivity channelId={channel.id} guildSounds={guild?.sounds ?? []} nameOf={(uid) => (uid === me?.id ? tr("teamTaskWork.du") : memberMap[uid ?? ""]?.nick ?? memberMap[uid ?? ""]?.display_name ?? tr("callLobby.jemand"))} />
         <ControlPill guildSounds={guild?.sounds ?? []} channelId={channel.id} canStream={v.canStream} container={() => root.current} onScreen={() => (v.screen ? toggleScreen() : openModal("screenShare"))} />
       </div>
       <AnimatePresence>
         {panel && (
           <motion.div className="flex divider-y overflow-hidden max-md:flex-1 max-md:min-w-0" initial={mob ? { opacity: 0, y: 24 } : { width: 0, opacity: 0 }} animate={mob ? { opacity: 1, y: 0 } : { width: 384, opacity: 1 }} exit={mob ? { opacity: 0, y: 24 } : { width: 0, opacity: 0 }} transition={spring}>
             <div className="w-96 max-md:w-full flex shrink-0 max-md:flex-1 max-md:min-w-0 flex-col md:flex-row">
-              {mob && <button onClick={() => setPanel("")} className="press h-14 pl-14 pr-4 flex items-center gap-2 text-[13.5px] font-medium text-fg-strong shrink-0" style={{ borderBottom: "1px solid var(--separator)" }}>← Zurück zum Call</button>}
+              {mob && <button onClick={() => setPanel("")} className="press h-14 pl-14 pr-4 flex items-center gap-2 text-[13.5px] font-medium text-fg-strong shrink-0" style={{ borderBottom: "1px solid var(--separator)" }}>{tr("voiceView.zurueck_zum_call")}</button>}
               {panel === "chat" ? <ChatView channel={channel} compact /> : <div className="flex-1 flex flex-col min-w-0"><Roster channelId={channel.id} participants={participants} userOf={user} isStage={isStage} /></div>}
             </div>
           </motion.div>

@@ -1,4 +1,5 @@
 // Gemeinsame Helfer für „Kunden & Deals“ und „Angebote & Rechnungen“.
+import { t as tr, getLocale } from "../../i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api, getSocket } from "../../api";
 import { useStore } from "../../store";
@@ -7,11 +8,11 @@ import { Avatar, PageHeader } from "../../components/ui";
 export type Stage = string;
 export const STAGES: { id: Stage; label: string; color: string }[] = [
   { id: "lead", label: "Lead", color: "#8e8ef5" },
-  { id: "qualifiziert", label: "Qualifiziert", color: "#64d2ff" },
-  { id: "angebot", label: "Angebot", color: "#0a84ff" },
-  { id: "verhandlung", label: "Verhandlung", color: "#ff9f0a" },
-  { id: "gewonnen", label: "Gewonnen", color: "#30d158" },
-  { id: "verloren", label: "Verloren", color: "#ff453a" },
+  { id: "qualifiziert", label: tr("crmshared.qualifiziert"), color: "#64d2ff" },
+  { id: "angebot", label: tr("crmPlus.angebot"), color: "#0a84ff" },
+  { id: "verhandlung", label: tr("crmshared.verhandlung"), color: "#ff9f0a" },
+  { id: "gewonnen", label: tr("crmPlus.gewonnen"), color: "#30d158" },
+  { id: "verloren", label: tr("crmPlus.verloren"), color: "#ff453a" },
 ];
 export const stageOf = (id: string) => STAGES.find((s) => s.id === id) ?? { id, label: id.charAt(0).toUpperCase() + id.slice(1).replace(/-/g, " "), color: "#8e8ef5" };
 
@@ -37,13 +38,13 @@ export function usePipelines(guildId: string) {
 }
 export const STAGE_PROBABILITY: Record<Stage, number> = { lead: 10, qualifiziert: 25, angebot: 50, verhandlung: 75, gewonnen: 100, verloren: 0 };
 
-const EUR = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
-const EUR0 = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const EUR = new Intl.NumberFormat(getLocale(), { style: "currency", currency: "EUR" });
+const EUR0 = new Intl.NumberFormat(getLocale(), { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 export const eur = (cents: number | null | undefined) => EUR.format((cents ?? 0) / 100);
 /** Kompakt ohne Cent (Kanban, KPIs). */
 export const eur0 = (cents: number | null | undefined) => EUR0.format(Math.round((cents ?? 0) / 100));
 export const fmtDate = (iso?: string | null, opts: Intl.DateTimeFormatOptions = { day: "2-digit", month: "2-digit", year: "numeric" }) =>
-  iso ? new Date(iso.length === 10 ? iso + "T12:00:00" : iso).toLocaleDateString("de-DE", opts) : "";
+  iso ? new Date(iso.length === 10 ? iso + "T12:00:00" : iso).toLocaleDateString(getLocale(), opts) : "";
 export const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 export function relTime(iso: string) {
@@ -51,8 +52,8 @@ export function relTime(iso: string) {
   if (diff < 60) return "gerade eben";
   if (diff < 3600) return `vor ${Math.floor(diff / 60)} Min.`;
   if (diff < 86400) return `vor ${Math.floor(diff / 3600)} Std.`;
-  if (diff < 86400 * 7) return `vor ${Math.floor(diff / 86400)} ${Math.floor(diff / 86400) === 1 ? "Tag" : "Tagen"}`;
-  return d.toLocaleDateString("de-DE", { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
+  if (diff < 86400 * 7) return `vor ${Math.floor(diff / 86400)} ${Math.floor(diff / 86400) === 1 ? tr("guildSettings.tag") : tr("crmshared.tagen")}`;
+  return d.toLocaleDateString(getLocale(), { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
 }
 
 export const contactName = (c: any) => [c?.first_name, c?.last_name].filter(Boolean).join(" ").trim() || c?.email || "Unbenannt";

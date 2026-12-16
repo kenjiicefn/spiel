@@ -1,5 +1,6 @@
 // Claude über das eigene Abo im Chat: Live-Status einer Antwort („Claude denkt …“, Abbrechen),
 // Hinweis-Knopf zur Einrichtung und „Neuer Chat“ für Claude-Kanäle.
+import { t } from "../i18n";
 import { useState } from "react";
 import { Square, Sparkles, SquarePen, Settings2, Ban, RefreshCw } from "lucide-react";
 import { api } from "../api";
@@ -58,26 +59,26 @@ export function AboStatus({ m, me, canManage }: { m: any; me: any; canManage: bo
           <span className="inline-flex items-center gap-2 h-7 pl-2.5 pr-3 rounded-full bg-claude/10 text-claude font-medium">
             <ThinkingDots />
             <span key={abo.activity ?? abo.state} className="animate-fade-in">
-              {abo.state === "queued" ? (abo.activity ? `Wartet – ${abo.activity}` : "Wartet …") : `Claude ${ACT_LABEL(abo.activity)} …`}
+              {abo.state === "queued" ? (abo.activity ? `Wartet – ${abo.activity}` : t("chatClaudeAbo.wartet")) : `Claude ${ACT_LABEL(abo.activity)} …`}
             </span>
           </span>
           {mayCancel && (
-            <button type="button" onClick={cancel} disabled={busy} title="Antwort abbrechen"
+            <button type="button" onClick={cancel} disabled={busy} title={t("chatClaudeAbo.antwort_abbrechen")}
               className="press inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full border border-[var(--separator)] text-fg-muted hover:text-fg hover:bg-bg-hover transition-colors disabled:opacity-50">
-              <Square size={10} fill="currentColor" />Abbrechen
+              <Square size={10} fill="currentColor" />{t("chatChatDialogs.abbrechen")}
             </button>
           )}
         </motion.div>
       ) : abo.state === "cancelled" ? (
         <motion.div key="cancel" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-1 inline-flex items-center gap-1.5 text-[11.5px] text-fg-subtle">
-          <Ban size={11} /><span>Abgebrochen</span>
-          {mayRegen && <button type="button" onClick={regenerate} disabled={busy} className="ml-2 inline-flex items-center gap-1 hover:text-fg transition-colors"><RefreshCw size={11} />Neu generieren</button>}
+          <Ban size={11} /><span>{t("chatClaudeAbo.abgebrochen")}</span>
+          {mayRegen && <button type="button" onClick={regenerate} disabled={busy} className="ml-2 inline-flex items-center gap-1 hover:text-fg transition-colors"><RefreshCw size={11} />{t("chatClaudeAbo.neu_generieren")}</button>}
         </motion.div>
       ) : abo.state === "done" && abo.requesterName ? (
         <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-1 inline-flex items-center gap-1 text-[11.5px] text-fg-subtle select-none" title={abo.ms ? `${(abo.ms / 1000).toFixed(1)} s${abo.tools ? ` · ${abo.tools} Werkzeug${abo.tools === 1 ? "" : "e"}` : ""}` : undefined}>
           <Sparkles size={10} className="text-claude/70" />über das Claude-Abo von {abo.requesterName}
           {abo.tools ? <span className="ml-1.5">· {abo.tools} Werkzeug{abo.tools === 1 ? "" : "e"}</span> : null}
-          {mayRegen && <button type="button" onClick={regenerate} disabled={busy} title="Antwort neu generieren" className="ml-2 inline-flex items-center gap-1 hover:text-fg transition-colors disabled:opacity-50"><RefreshCw size={11} />Neu generieren</button>}
+          {mayRegen && <button type="button" onClick={regenerate} disabled={busy} title={t("chatClaudeAbo.antwort_neu_generieren")} className="ml-2 inline-flex items-center gap-1 hover:text-fg transition-colors disabled:opacity-50"><RefreshCw size={11} />{t("chatClaudeAbo.neu_generieren")}</button>}
         </motion.div>
       ) : null}
     </AnimatePresence>
@@ -91,7 +92,7 @@ export function AboHint({ m, me }: { m: any; me: any }) {
   return (
     <div className="mt-2">
       <Button size="sm" kind="secondary" icon={<Settings2 size={14} />} onClick={() => useStore.getState().openModal("userSettings", { tab: "claude-abo" })}>
-        Claude über mein Abo einrichten
+        {t("chatClaudeAbo.claude_ueber_mein_abo_einrichten")}
       </Button>
     </div>
   );
@@ -117,7 +118,7 @@ export function NewChatButton({ channelId }: { channelId: string }) {
     <>
       <CodeHeaderButton channelId={channelId} />
       <ImportSessionButton channelId={channelId} />
-      <IconButton label="Neuer Chat mit Claude" onClick={go} disabled={busy}><SquarePen size={18} /></IconButton>
+      <IconButton label={t("chatClaudeAbo.neuer_chat_mit_claude")} onClick={go} disabled={busy}><SquarePen size={18} /></IconButton>
     </>
   );
 }

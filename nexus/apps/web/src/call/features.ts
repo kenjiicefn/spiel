@@ -2,6 +2,7 @@
  * Call-Zusatzfunktionen über LiveKit: Hand heben (Teilnehmer-Attribut "hand" = Zeitstempel → Reihenfolge),
  * Reaktionen (Datennachricht, Topic "nx-react"), Aufnahme-Hinweis (Attribut "rec").
  */
+import { t as tr } from "../i18n";
 import { create } from "zustand";
 import type { Participant } from "livekit-client";
 import { useVoice } from "../voice";
@@ -63,8 +64,8 @@ export function handleAttrChange(changed: Record<string, string>, p: Participant
   if ("hand" in changed && changed.hand) playUi("notify");
   if ("rec" in changed) {
     const name = p.name || "Jemand";
-    if (changed.rec === "1") toast(`${name} nimmt diesen Call auf`, { kind: "warn" });
-    else if (changed.rec === "") toast(`${name} hat die Aufnahme beendet`, { kind: "info" });
+    if (changed.rec === "1") toast(tr("callfeatures.name_nimmt_diesen_call_auf", { name }), { kind: "warn" });
+    else if (changed.rec === "") toast(tr("callfeatures.name_hat_die_aufnahme_beendet", { name }), { kind: "info" });
   }
 }
 
@@ -107,14 +108,14 @@ export async function startRecording() {
     recCtx?.close().catch(() => {}); recCtx = null; recorder = null;
     useCallFx.setState({ recording: false, recStartedAt: null });
     useVoice.getState().room?.localParticipant.setAttributes({ rec: "" }).catch(() => {});
-    if (blob.size < 200) { toast("Aufnahme war leer", { kind: "warn" }); return; }
+    if (blob.size < 200) { toast(tr("callfeatures.aufnahme_war_leer"), { kind: "warn" }); return; }
     const a = document.createElement("a");
     const name = (useVoice.getState().channelName || "call").replace(/[^\w\-äöüÄÖÜß ]+/g, "").trim() || "call";
     a.href = URL.createObjectURL(blob);
     a.download = `${name} ${new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-")}.${hasVideo ? "webm" : "weba"}`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 30_000);
-    toast("Aufnahme gespeichert (Download)", { kind: "success" });
+    toast(tr("callfeatures.aufnahme_gespeichert_download"), { kind: "success" });
   };
   mr.start(1000);
   recorder = mr;

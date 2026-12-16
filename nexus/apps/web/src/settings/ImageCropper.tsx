@@ -1,5 +1,6 @@
 // Zuschnitt-Dialog für Avatar (rund) und Banner (3:1): Bild ziehen zum Verschieben, Zoom per Regler, Mausrad oder +/−.
 // GIFs werden nicht zugeschnitten (sonst ginge die Animation verloren) – das entscheidet der Aufrufer.
+import { t } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { ZoomIn, ZoomOut, Move } from "lucide-react";
 import { Modal, Button } from "../components/ui";
@@ -7,8 +8,8 @@ import { Slider } from "./kit";
 
 export type CropKind = "avatar" | "banner";
 const SPEC: Record<CropKind, { w: number; h: number; outW: number; outH: number; type: string; title: string }> = {
-  avatar: { w: 300, h: 300, outW: 512, outH: 512, type: "image/png", title: "Avatar zuschneiden" },
-  banner: { w: 540, h: 180, outW: 1500, outH: 500, type: "image/jpeg", title: "Banner zuschneiden" },
+  avatar: { w: 300, h: 300, outW: 512, outH: 512, type: "image/png", title: t("settingsImageCropper.avatar_zuschneiden") },
+  banner: { w: 540, h: 180, outW: 1500, outH: 500, type: "image/jpeg", title: t("settingsImageCropper.banner_zuschneiden") },
 };
 
 export function ImageCropper({ file, kind, onDone, onCancel }: { file: File; kind: CropKind; onDone: (f: File) => void; onCancel: () => void }) {
@@ -64,11 +65,11 @@ export function ImageCropper({ file, kind, onDone, onCancel }: { file: File; kin
   };
 
   return (
-    <Modal title={s.title} subtitle="Ziehe das Bild zurecht und zoome bei Bedarf." size={kind === "banner" ? "lg" : "md"} onClose={onCancel}
-      footer={<><Button kind="secondary" onClick={onCancel}>Abbrechen</Button><Button onClick={apply} loading={busy} disabled={!nat}>Übernehmen</Button></>}>
+    <Modal title={s.title} subtitle={t("settingsImageCropper.ziehe_das_bild_zurecht_und")} size={kind === "banner" ? "lg" : "md"} onClose={onCancel}
+      footer={<><Button kind="secondary" onClick={onCancel}>{t("chatChatDialogs.abbrechen")}</Button><Button onClick={apply} loading={busy} disabled={!nat}>{t("chatClaudeSessions.uebernehmen")}</Button></>}>
       <div className="flex flex-col items-center gap-4 pt-1">
         <div className="rounded-2xl p-5 w-full flex justify-center" style={{ background: "repeating-conic-gradient(color-mix(in oklab, var(--fg-muted) 10%, transparent) 0 25%, transparent 0 50%) 0 0/18px 18px" }}>
-          <div tabIndex={0} role="application" aria-label="Bildausschnitt. Pfeiltasten verschieben, Plus und Minus zoomen." onKeyDown={onKey}
+          <div tabIndex={0} role="application" aria-label={t("settingsImageCropper.bildausschnitt_pfeiltasten_verschieben_plus_und")} onKeyDown={onKey}
             className="relative overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none outline-none focus-visible:ring-2 ring-brand rounded-[14px] max-w-full"
             style={{ width: s.w, height: s.h, boxShadow: "0 12px 40px -12px rgb(0 0 0 / .5)" }}
             onPointerDown={(e) => { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY, ox: off.x, oy: off.y }; }}
@@ -84,11 +85,11 @@ export function ImageCropper({ file, kind, onDone, onCancel }: { file: File; kin
           </div>
         </div>
         <div className="flex items-center gap-3 w-full max-w-[380px]">
-          <button type="button" aria-label="Verkleinern" onClick={() => setZ(zoom - 0.2)} className="press text-fg-muted hover:text-fg-strong"><ZoomOut size={16} /></button>
+          <button type="button" aria-label={t("settingsImageCropper.verkleinern")} onClick={() => setZ(zoom - 0.2)} className="press text-fg-muted hover:text-fg-strong"><ZoomOut size={16} /></button>
           <Slider label="Zoom" value={Math.round(zoom * 100)} min={100} max={400} step={5} width="100%" onChange={(v) => setZ(v / 100)} format={(v) => `${v} %`} />
-          <button type="button" aria-label="Vergrößern" onClick={() => setZ(zoom + 0.2)} className="press text-fg-muted hover:text-fg-strong"><ZoomIn size={16} /></button>
+          <button type="button" aria-label={t("settingsImageCropper.vergroessern")} onClick={() => setZ(zoom + 0.2)} className="press text-fg-muted hover:text-fg-strong"><ZoomIn size={16} /></button>
         </div>
-        <p className="text-[12px] text-fg-subtle flex items-center gap-1.5"><Move size={12} />Ziehen zum Verschieben · Mausrad zum Zoomen · Pfeiltasten für Feinarbeit</p>
+        <p className="text-[12px] text-fg-subtle flex items-center gap-1.5"><Move size={12} />{t("settingsImageCropper.ziehen_zum_verschieben_mausrad_zum")}</p>
       </div>
     </Modal>
   );

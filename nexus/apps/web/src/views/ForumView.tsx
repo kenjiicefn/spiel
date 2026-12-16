@@ -1,4 +1,5 @@
 // Forum: Beiträge als Karten-Raster oder Liste, Tags zum Filtern, Antwortzahl, letzte Aktivität, moderner „Neuer Beitrag“-Dialog.
+import { t as tr, getLocale } from "../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MessagesSquare, Plus, Search, LayoutGrid, List, MessageCircle, Clock, X, Tag, Eye, PenLine } from "lucide-react";
 import { api, getSocket, fmtTime } from "../api";
@@ -20,8 +21,8 @@ const ago = (d?: string) => {
   if (s < 60) return "gerade eben";
   if (s < 3600) return `vor ${Math.floor(s / 60)} min`;
   if (s < 86400) return `vor ${Math.floor(s / 3600)} h`;
-  if (s < 86400 * 7) { const n = Math.floor(s / 86400); return n === 1 ? "gestern" : `vor ${n} Tagen`; }
-  return new Date(d).toLocaleDateString("de-DE", { day: "numeric", month: "short" });
+  if (s < 86400 * 7) { const n = Math.floor(s / 86400); return n === 1 ? "gestern" : tr("forumView.vor_n_tagen", { n }); }
+  return new Date(d).toLocaleDateString(getLocale(), { day: "numeric", month: "short" });
 };
 
 export function TagChip({ t, active, onClick, onRemove }: { t: string; active?: boolean; onClick?: () => void; onRemove?: () => void }) {
@@ -79,8 +80,8 @@ export default function ForumView({ channel, openThread }: { channel: Channel; o
     <div className="flex-1 flex flex-col chat-bg min-w-0">
       <PageHeader title={channel.name} subtitle={channel.topic} icon={MessagesSquare} color="#af52de" className="max-md:[&_.page-header-row]:pt-3.5 max-md:[&_.page-header-row]:!gap-y-2"
         actions={<>
-          <div className="hidden min-[640px]:block"><Segmented size="sm" value={view} onChange={setView} options={[{ value: "grid", label: <span className="flex items-center gap-1"><LayoutGrid size={13} />Raster</span> }, { value: "list", label: <span className="flex items-center gap-1"><List size={13} />Liste</span> }]} /></div>
-          {canPost && <Button onClick={() => setCreate(true)} icon={<Plus size={16} />}>Neuer Beitrag</Button>}
+          <div className="hidden min-[640px]:block"><Segmented size="sm" value={view} onChange={setView} options={[{ value: "grid", label: <span className="flex items-center gap-1"><LayoutGrid size={13} />{tr("callControls.raster")}</span> }, { value: "list", label: <span className="flex items-center gap-1"><List size={13} />{tr("calendarView.liste")}</span> }]} /></div>
+          {canPost && <Button onClick={() => setCreate(true)} icon={<Plus size={16} />}>{tr("socialEditor.neuer_beitrag")}</Button>}
         </>} />
 
       <PageBody max={1024}>
@@ -88,18 +89,18 @@ export default function ForumView({ channel, openThread }: { channel: Channel; o
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative w-full min-[640px]:w-72">
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Beiträge durchsuchen" className="field !pl-9 !h-9" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("forumView.beitraege_durchsuchen")} className="field !pl-9 !h-9" />
               </div>
               <ScrollRow className="max-md:w-full">
-                <Chip className="max-md:!h-11" active={sort === "activity"} onClick={() => setSort("activity")}>Letzte Aktivität</Chip>
-                <Chip className="max-md:!h-11" active={sort === "new"} onClick={() => setSort("new")}>Neueste</Chip>
+                <Chip className="max-md:!h-11" active={sort === "activity"} onClick={() => setSort("activity")}>{tr("crmView.letzte_aktivitaet")}</Chip>
+                <Chip className="max-md:!h-11" active={sort === "new"} onClick={() => setSort("new")}>{tr("forumView.neueste")}</Chip>
               </ScrollRow>
             </div>
             {allTags.length > 0 && (
               <ScrollRow className="items-center !gap-1.5">
                 <Tag size={13} className="text-fg-subtle mr-0.5 shrink-0" />
                 {allTags.map((t) => <TagChip key={t} t={t} active={tag === t} onClick={() => { playUi("tap"); setTag(tag === t ? null : t); }} />)}
-                {tag && <button className="text-[12px] text-fg-muted hover:text-fg ml-1 whitespace-nowrap min-h-8" onClick={() => setTag(null)}>Filter zurücksetzen</button>}
+                {tag && <button className="text-[12px] text-fg-muted hover:text-fg ml-1 whitespace-nowrap min-h-8" onClick={() => setTag(null)}>{tr("settingsAdminPages.filter_zuruecksetzen")}</button>}
               </ScrollRow>
             )}
           </div>
@@ -109,10 +110,10 @@ export default function ForumView({ channel, openThread }: { channel: Channel; o
               {[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} className={view === "grid" ? "h-44 !rounded-[16px]" : "h-20 !rounded-[14px]"} />)}
             </div>
           ) : !posts.length ? (
-            <EmptyState icon={<MessagesSquare size={24} />} title="Noch keine Beiträge" text="Starte die erste Diskussion – mit Titel, Text und Tags, damit dein Team sie leicht wiederfindet."
-              action={canPost ? <Button icon={<Plus size={16} />} onClick={() => setCreate(true)}>Ersten Beitrag schreiben</Button> : undefined} />
+            <EmptyState icon={<MessagesSquare size={24} />} title={tr("socialView.noch_keine_beitraege")} text={tr("forumView.starte_die_erste_diskussion_mit")}
+              action={canPost ? <Button icon={<Plus size={16} />} onClick={() => setCreate(true)}>{tr("forumView.ersten_beitrag_schreiben")}</Button> : undefined} />
           ) : !shown.length ? (
-            <EmptyState icon={<Search size={22} />} title="Nichts gefunden" text="Kein Beitrag passt zu Suche oder Tag." action={<Button kind="secondary" onClick={() => { setQ(""); setTag(null); }}>Filter zurücksetzen</Button>} />
+            <EmptyState icon={<Search size={22} />} title={tr("chatChatDialogs.nichts_gefunden")} text={tr("forumView.kein_beitrag_passt_zu_suche")} action={<Button kind="secondary" onClick={() => { setQ(""); setTag(null); }}>{tr("settingsAdminPages.filter_zuruecksetzen")}</Button>} />
           ) : (
             <motion.div layout className={view === "grid" ? "grid gap-3 grid-cols-[repeat(auto-fill,minmax(260px,1fr))] stagger" : "space-y-2 stagger"}>
               {shown.map((p, i) => {
@@ -123,12 +124,12 @@ export default function ForumView({ channel, openThread }: { channel: Channel; o
                     className="surface card-interactive spotlight text-left p-4 flex flex-col gap-2 min-h-44 !rounded-[16px]">
                     {(p.data?.tags ?? []).length > 0 && <div className="flex flex-wrap gap-1">{p.data.tags.slice(0, 3).map((t: string) => <TagChip key={t} t={t} />)}</div>}
                     <div className="font-semibold text-fg-strong text-[15.5px] leading-snug tracking-tight line-clamp-2">{p.name}</div>
-                    <div className="text-[13px] text-fg-muted line-clamp-3 flex-1">{strip(p.first_message) || <span className="italic text-fg-subtle">Kein Text</span>}</div>
+                    <div className="text-[13px] text-fg-muted line-clamp-3 flex-1">{strip(p.first_message) || <span className="italic text-fg-subtle">{tr("forumView.kein_text")}</span>}</div>
                     <div className="flex items-center gap-2 text-[12px] text-fg-subtle pt-2 border-t border-[var(--separator)]">
                       <Avatar user={{ display_name: p.owner_name ?? "?" }} size={18} />
                       <span className="truncate text-fg-muted">{p.owner_name}</span>
                       <span className="ml-auto flex items-center gap-1 tabular-nums" title={`${replies} Antworten`}><MessageCircle size={12} />{replies}</span>
-                      <span className="flex items-center gap-1" title={`Letzte Aktivität: ${fmtTime(activity(p))}`}><Clock size={12} />{ago(activity(p))}</span>
+                      <span className="flex items-center gap-1" title={tr("forumView.letzte_aktivitaet_v", { v: fmtTime(activity(p)) })}><Clock size={12} />{ago(activity(p))}</span>
                     </div>
                   </motion.button>
                 ) : (
@@ -140,7 +141,7 @@ export default function ForumView({ channel, openThread }: { channel: Channel; o
                       <div className="text-[13px] text-fg-muted truncate">{p.owner_name}: {strip(p.first_message)}</div>
                     </div>
                     <div className="text-right shrink-0 max-sm:hidden">
-                      <div className="text-[13px] text-fg flex items-center gap-1 justify-end tabular-nums"><MessageCircle size={13} className="text-fg-subtle" />{replies} {replies === 1 ? "Antwort" : "Antworten"}</div>
+                      <div className="text-[13px] text-fg flex items-center gap-1 justify-end tabular-nums"><MessageCircle size={13} className="text-fg-subtle" />{replies} {replies === 1 ? tr("forumView.antwort") : tr("chatChatDialogs.antworten")}</div>
                       <div className="text-[11.5px] text-fg-subtle">{lm?.author?.display_name && replies > 0 ? `${lm.author.display_name} · ` : ""}{ago(activity(p))}</div>
                     </div>
                   </motion.button>
@@ -176,31 +177,31 @@ function NewPost({ channel, knownTags, onClose, onCreated }: { channel: Channel;
     } catch (e: any) { toast(e.message); setBusy(false); }
   };
   return (
-    <Modal title="Neuer Beitrag" subtitle={`in #${channel.name}`} icon={<PenLine size={18} />} size="lg" onClose={onClose}
-      footer={<><span className="mr-auto self-center text-[12px] text-fg-subtle hidden min-[560px]:flex items-center gap-1"><Kbd>⌘</Kbd><Kbd>↵</Kbd> posten</span><Button kind="secondary" onClick={onClose}>Abbrechen</Button><Button onClick={submit} loading={busy} disabled={!name.trim() || !content.trim()}>Posten</Button></>}>
+    <Modal title={tr("socialEditor.neuer_beitrag")} subtitle={`in #${channel.name}`} icon={<PenLine size={18} />} size="lg" onClose={onClose}
+      footer={<><span className="mr-auto self-center text-[12px] text-fg-subtle hidden min-[560px]:flex items-center gap-1"><Kbd>⌘</Kbd><Kbd>↵</Kbd> posten</span><Button kind="secondary" onClick={onClose}>{tr("chatChatDialogs.abbrechen")}</Button><Button onClick={submit} loading={busy} disabled={!name.trim() || !content.trim()}>{tr("chatChatDialogs.posten")}</Button></>}>
       <div onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); submit(); } }}>
-        <Input label="Titel" value={name} maxLength={100} placeholder="Worum geht es?" onChange={(e) => setName(e.target.value)} autoFocus className="!text-[15px] !h-11 font-medium" />
+        <Input label={tr("calendarEventDialog.titel")} value={name} maxLength={100} placeholder="Worum geht es?" onChange={(e) => setName(e.target.value)} autoFocus className="!text-[15px] !h-11 font-medium" />
         <div className="mb-3">
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-[12.5px] font-medium text-fg-muted">Nachricht</label>
-            <Segmented size="sm" value={preview ? "p" : "e"} onChange={(v) => setPreview(v === "p")} options={[{ value: "e", label: <span className="flex items-center gap-1"><PenLine size={12} />Schreiben</span> }, { value: "p", label: <span className="flex items-center gap-1"><Eye size={12} />Vorschau</span> }]} />
+            <label className="text-[12.5px] font-medium text-fg-muted">{tr("chatMessageItem.nachricht")}</label>
+            <Segmented size="sm" value={preview ? "p" : "e"} onChange={(v) => setPreview(v === "p")} options={[{ value: "e", label: <span className="flex items-center gap-1"><PenLine size={12} />{tr("forumView.schreiben")}</span> }, { value: "p", label: <span className="flex items-center gap-1"><Eye size={12} />{tr("commandPalette.vorschau")}</span> }]} />
           </div>
           {preview
-            ? <div className="field md min-h-[180px] max-h-[320px] overflow-y-auto" dangerouslySetInnerHTML={{ __html: content.trim() ? renderMarkdown(content, { emojis: allEmojis }) : '<span style="color:var(--fg-subtle)">Nichts zum Anzeigen</span>' }} />
-            : <textarea value={content} onChange={(e) => setContent(e.target.value)} rows={8} placeholder="Beschreib dein Anliegen. **Markdown** wird unterstützt." className="field resize-y min-h-[180px]" />}
+            ? <div className="field md min-h-[180px] max-h-[320px] overflow-y-auto" dangerouslySetInnerHTML={{ __html: content.trim() ? renderMarkdown(content, { emojis: allEmojis }) : '<span style="color:var(--fg-subtle)">{tr("forumView.nichts_zum_anzeigen")}</span>' }} />
+            : <textarea value={content} onChange={(e) => setContent(e.target.value)} rows={8} placeholder={tr("forumView.beschreib_dein_anliegen_markdown_wird")} className="field resize-y min-h-[180px]" />}
         </div>
-        <label className="block text-[12.5px] font-medium text-fg-muted mb-1.5">Tags <span className="text-fg-subtle font-normal">(bis zu 5)</span></label>
+        <label className="block text-[12.5px] font-medium text-fg-muted mb-1.5">Tags <span className="text-fg-subtle font-normal">{tr("forumView.bis_zu_5")}</span></label>
         <div className="field !h-auto min-h-10 flex flex-wrap items-center gap-1.5 !py-1.5 cursor-text" onClick={() => tagRef.current?.focus()}>
           <AnimatePresence initial={false}>
             {tags.map((t) => <motion.span key={t} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={springSnappy}><TagChip t={t} onRemove={() => setTags(tags.filter((x) => x !== t))} /></motion.span>)}
           </AnimatePresence>
           <input ref={tagRef} value={tagInput} onChange={(e) => { const v = e.target.value; if (v.endsWith(",")) addTag(v); else setTagInput(v); }}
             onKeyDown={(e) => { if (e.key === "Enter" && tagInput.trim()) { e.preventDefault(); addTag(tagInput); } if (e.key === "Backspace" && !tagInput && tags.length) setTags(tags.slice(0, -1)); }}
-            placeholder={tags.length ? "" : "z. B. Frage, Idee, Bug – Enter zum Hinzufügen"} className="flex-1 min-w-[120px] bg-transparent outline-none text-[13.5px] text-fg-strong placeholder:text-fg-subtle" />
+            placeholder={tags.length ? "" : tr("forumView.z_b_frage_idee_bug")} className="flex-1 min-w-[120px] bg-transparent outline-none text-[13.5px] text-fg-strong placeholder:text-fg-subtle" />
         </div>
         {suggestions.length > 0 && (
           <motion.div className="flex flex-wrap gap-1.5 mt-2 items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={spring}>
-            <span className="text-[11.5px] text-fg-subtle">Vorschläge:</span>
+            <span className="text-[11.5px] text-fg-subtle">{tr("forumView.vorschlaege")}</span>
             {suggestions.map((t) => <TagChip key={t} t={t} onClick={() => addTag(t)} />)}
           </motion.div>
         )}

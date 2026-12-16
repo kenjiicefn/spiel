@@ -1,3 +1,4 @@
+import { getLocale, getLang } from "./i18n";
 import { io, type Socket } from "socket.io-client";
 
 /** Base URL: empty in the browser (same origin); set by the desktop app via localStorage. */
@@ -9,7 +10,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
   const res = await fetch(BASE + "/api" + path, {
     method: opts.method ?? (opts.body !== undefined ? "POST" : "GET"),
     credentials: "include",
-    headers: opts.body !== undefined ? { "Content-Type": "application/json" } : {},
+    headers: { "Accept-Language": getLang(), ...(opts.body !== undefined ? { "Content-Type": "application/json" } : {}) },
     body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
@@ -35,9 +36,9 @@ export const fmtBytes = (n: number) => {
 
 export const fmtTime = (d: string | Date) => {
   const date = new Date(d), now = new Date();
-  const t = date.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  const t = date.toLocaleTimeString(getLocale(), { hour: "2-digit", minute: "2-digit" });
   if (date.toDateString() === now.toDateString()) return `Heute um ${t}`;
   const y = new Date(now); y.setDate(now.getDate() - 1);
   if (date.toDateString() === y.toDateString()) return `Gestern um ${t}`;
-  return `${date.toLocaleDateString("de-DE")} ${t}`;
+  return `${date.toLocaleDateString(getLocale())} ${t}`;
 };

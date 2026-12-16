@@ -1,4 +1,5 @@
 // Kalender & Zeiterfassung (Modul „calendar“): Tag | Woche | Monat | Liste, Mini-Monat, Filter nach Person, Tab „Zeiten“.
+import { t as tr, getLocale } from "../../i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CalendarClock, CalendarDays, ChevronLeft, ChevronRight, Plus, Rss, Upload, Timer, Check } from "lucide-react";
 import { Button, IconButton, Segmented, Kbd, Avatar, toast, Tooltip, PageHeader, useIsMobile } from "../../components/ui";
@@ -126,16 +127,16 @@ export default function View({ guild }: { guild: any }) {
     setEvents((list) => (list ?? []).map((x) => (x.event_id === ev.event_id ? { ...x, start: new Date(new Date(x.start).getTime() + shift).toISOString(), end: new Date(new Date(x.start).getTime() + shift + dur).toISOString() } : x)));
     try {
       await calApi.update(guild.id, ev.event_id, { start: start.toISOString(), end: end.toISOString(), ...(ev.recurring ? { occurrence_start: ev.start } : {}) });
-      if (ev.recurring) toast("Ganze Serie verschoben", { kind: "info" });
+      if (ev.recurring) toast(tr("calendarView.ganze_serie_verschoben"), { kind: "info" });
       load();
     } catch (e: any) { toast(e.message, { kind: "error" }); load(); }
   };
 
   const days = view === "day" ? [startOfDay(cursor)] : Array.from({ length: 7 }, (_, i) => addDays(startOfWeek(cursor), i));
   const title = view === "day"
-    ? cursor.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })
+    ? cursor.toLocaleDateString(getLocale(), { day: "numeric", month: "long", year: "numeric" })
     : view === "week"
-      ? (() => { const a = days[0], b = days[6]; return a.getMonth() === b.getMonth() ? fmtMonthYear(a) : `${a.toLocaleDateString("de-DE", { month: "short" })} – ${b.toLocaleDateString("de-DE", { month: "short", year: "numeric" })}`; })()
+      ? (() => { const a = days[0], b = days[6]; return a.getMonth() === b.getMonth() ? fmtMonthYear(a) : `${a.toLocaleDateString(getLocale(), { month: "short" })} – ${b.toLocaleDateString(getLocale(), { month: "short", year: "numeric" })}`; })()
       : view === "month" ? fmtMonthYear(cursor) : "Anstehende Termine";
   const toggleHidden = (id: string) => setHidden((h) => { const n = new Set(h); n.has(id) ? n.delete(id) : n.add(id); return n; });
 
@@ -144,21 +145,21 @@ export default function View({ guild }: { guild: any }) {
       {/* Kopfzeile */}
       <PageHeader icon={CalendarDays} color={MODULE_COLOR} className={MOBILE_HEADER}
         title={<span className="inline-flex items-center gap-3">Kalender{!mobile && <span className="ml-1 inline-flex items-center gap-3 font-normal"><Segmented<Tab> size="sm" value={tab} onChange={setTab} options={[
-            { value: "calendar", label: <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} />Termine</span> },
-            { value: "time", label: <span className="inline-flex items-center gap-1.5"><Timer size={13} />Zeiten</span> },
+            { value: "calendar", label: <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} />{tr("calendarView.termine")}</span> },
+            { value: "time", label: <span className="inline-flex items-center gap-1.5"><Timer size={13} />{tr("calendarView.zeiten")}</span> },
           ]} />{timer && tab === "calendar" && <RunningPill start={timer.start} label={timer.description} onClick={() => setTab("time")} />}</span>}</span>}
         tabs={mobile ? <div className="flex items-center gap-2 pr-3"><Segmented<Tab> size="sm" value={tab} onChange={setTab} options={[
-            { value: "calendar", label: <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} />Termine</span> },
-            { value: "time", label: <span className="inline-flex items-center gap-1.5"><Timer size={13} />Zeiten</span> },
+            { value: "calendar", label: <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} />{tr("calendarView.termine")}</span> },
+            { value: "time", label: <span className="inline-flex items-center gap-1.5"><Timer size={13} />{tr("calendarView.zeiten")}</span> },
           ]} />{timer && tab === "calendar" && <RunningPill start={timer.start} label={timer.description} onClick={() => setTab("time")} />}
           <div className="flex-1" />
-          {tab === "calendar" && <><IconButton label="Kalender importieren (.ics)" onClick={() => setModal("import")}><Upload size={16} /></IconButton><IconButton label="Kalender abonnieren" onClick={() => setModal("feed")}><Rss size={16} /></IconButton><IconButton label="Verfügbarkeit und Buchung" onClick={() => setModal("plus")}><CalendarClock size={16} /></IconButton></>}
+          {tab === "calendar" && <><IconButton label={tr("calendarView.kalender_importieren_ics")} onClick={() => setModal("import")}><Upload size={16} /></IconButton><IconButton label={tr("calendarFeedDialog.kalender_abonnieren")} onClick={() => setModal("feed")}><Rss size={16} /></IconButton><IconButton label={tr("calendarView.verfuegbarkeit_und_buchung")} onClick={() => setModal("plus")}><CalendarClock size={16} /></IconButton></>}
         </div> : undefined}
         actions={tab === "calendar" ? (
           <>
-            {!mobile && <><IconButton label="Kalender importieren (.ics)" onClick={() => setModal("import")}><Upload size={16} /></IconButton>
-            <IconButton label="Kalender abonnieren" onClick={() => setModal("feed")}><Rss size={16} /></IconButton><IconButton label="Verfügbarkeit und Buchung" onClick={() => setModal("plus")}><CalendarClock size={16} /></IconButton></>}
-            <Button size="sm" icon={<Plus size={14} />} onClick={() => newEvent()} aria-label="Neuer Termin" title="Neuer Termin"><span className="max-md:hidden">Neuer Termin</span></Button>
+            {!mobile && <><IconButton label={tr("calendarView.kalender_importieren_ics")} onClick={() => setModal("import")}><Upload size={16} /></IconButton>
+            <IconButton label={tr("calendarFeedDialog.kalender_abonnieren")} onClick={() => setModal("feed")}><Rss size={16} /></IconButton><IconButton label={tr("calendarView.verfuegbarkeit_und_buchung")} onClick={() => setModal("plus")}><CalendarClock size={16} /></IconButton></>}
+            <Button size="sm" icon={<Plus size={14} />} onClick={() => newEvent()} aria-label={tr("calendarEventDialog.neuer_termin")} title={tr("calendarEventDialog.neuer_termin")}><span className="max-md:hidden">{tr("calendarEventDialog.neuer_termin")}</span></Button>
           </>
         ) : undefined} />
 
@@ -168,7 +169,7 @@ export default function View({ guild }: { guild: any }) {
           <aside className="w-[236px] shrink-0 border-r border-[var(--separator)] p-4 overflow-y-auto hidden md:flex flex-col gap-5">
             <MiniMonth month={miniMonth} selected={cursor} now={now} busyDays={busyDays} onPick={pick} onMonth={setMiniMonth} />
             <div>
-              <div className="section-label mb-1.5 px-1">Meine Kalender</div>
+              <div className="section-label mb-1.5 px-1">{tr("calendarView.meine_kalender")}</div>
               <div className="flex flex-col">
                 {members.map((m: any) => {
                   const on = !hidden.has(m.id);
@@ -186,24 +187,24 @@ export default function View({ guild }: { guild: any }) {
               </div>
             </div>
             <div className="mt-auto text-[11.5px] text-fg-muted leading-relaxed px-1">
-              <div className="flex items-center gap-1.5"><Kbd>T</Kbd> Heute <Kbd>←</Kbd><Kbd>→</Kbd> Blättern</div>
-              <div className="flex items-center gap-1.5 mt-1"><Kbd>N</Kbd> Neu <Kbd>D</Kbd><Kbd>W</Kbd><Kbd>M</Kbd><Kbd>L</Kbd> Ansicht</div>
+              <div className="flex items-center gap-1.5"><Kbd>T</Kbd> {tr("designMobileNav.heute")} <Kbd>←</Kbd><Kbd>→</Kbd> {tr("calendarView.blaettern")}</div>
+              <div className="flex items-center gap-1.5 mt-1"><Kbd>N</Kbd> {tr("calendarView.neu")} <Kbd>D</Kbd><Kbd>W</Kbd><Kbd>M</Kbd><Kbd>L</Kbd> {tr("calendarView.ansicht")}</div>
             </div>
           </aside>
 
           <div className="flex-1 flex flex-col min-w-0">
             {/* Navigation */}
             <div className="min-h-12 px-3 md:px-4 max-md:py-2 flex items-center gap-2 max-md:flex-wrap shrink-0 border-b border-[var(--separator)]">
-              <Button kind="secondary" size="sm" onClick={today}>Heute</Button>
+              <Button kind="secondary" size="sm" onClick={today}>{tr("designMobileNav.heute")}</Button>
               <div className="flex">
-                <IconButton size="sm" label="Zurück" onClick={() => go(-1)}><ChevronLeft size={16} /></IconButton>
-                <IconButton size="sm" label="Weiter" onClick={() => go(1)}><ChevronRight size={16} /></IconButton>
+                <IconButton size="sm" label={tr("chatChatDialogs.zurueck")} onClick={() => go(-1)}><ChevronLeft size={16} /></IconButton>
+                <IconButton size="sm" label={tr("calendarView.weiter")} onClick={() => go(1)}><ChevronRight size={16} /></IconButton>
               </div>
               <h2 className="text-[17px] max-md:text-[16px] font-semibold text-fg-strong tracking-tight capitalize truncate min-w-0" style={{ fontFamily: "var(--font-display)" }} data-testid="cal-title">{title}</h2>
               {view === "week" && <span className="text-[12px] text-fg-muted tabular-nums max-md:hidden">KW {isoWeek(days[0])}</span>}
               <div className="flex-1 max-md:hidden" />
               <div className="max-md:order-last max-md:w-full max-md:[&>*]:w-full max-md:[&_button]:flex-1"><Segmented<CalView> size="sm" value={view} onChange={setView} options={[
-                { value: "day", label: "Tag" }, { value: "week", label: "Woche" }, { value: "month", label: "Monat" }, { value: "list", label: "Liste" },
+                { value: "day", label: tr("guildSettings.tag") }, { value: "week", label: tr("calendarTimeView.woche") }, { value: "month", label: tr("calendarView.monat") }, { value: "list", label: tr("calendarView.liste") },
               ]} /></div>
             </div>
             <div className="flex-1 flex min-h-0 overflow-hidden relative">
@@ -238,7 +239,7 @@ function RunningPill({ start, label, onClick }: { start: string; label: string; 
   const [t, setT] = useState(Date.now());
   useEffect(() => { const i = setInterval(() => setT(Date.now()), 1000); return () => clearInterval(i); }, []);
   return (
-    <Tooltip label="Zur Zeiterfassung" side="bottom">
+    <Tooltip label={tr("calendarView.zur_zeiterfassung")} side="bottom">
       <button onClick={onClick} className="press ml-1 flex items-center gap-2 h-7 pl-2 pr-2.5 rounded-full text-[12.5px] font-semibold tabular-nums text-fg-strong"
         style={{ background: "color-mix(in oklab, var(--cal-accent) 16%, transparent)" }}>
         <span className="relative w-2 h-2"><span className="absolute inset-0 rounded-full bg-[var(--cal-accent)] animate-ping opacity-60" /><span className="absolute inset-0 rounded-full bg-[var(--cal-accent)]" /></span>

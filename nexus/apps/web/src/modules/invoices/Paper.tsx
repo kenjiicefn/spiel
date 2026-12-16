@@ -1,11 +1,12 @@
 // A4-Seite im DIN-5008-Briefstil (Form B). Bewusst feste Papierfarben: das ist ein Druckdokument, kein UI-Element.
+import { t as tr } from "../../i18n";
 import { fileUrl } from "../../api";
 import { calcDocument, lineNet } from "./calc";
 import { eur, fmtDate, todayIso } from "../crm/shared";
 
-export const KIND_TITLE: Record<string, string> = { quote: "Angebot", order_confirmation: "Auftragsbestätigung", invoice: "Rechnung", credit_note: "Gutschrift" };
+export const KIND_TITLE: Record<string, string> = { quote: tr("crmPlus.angebot"), order_confirmation: tr("invoicesPaper.auftragsbestaetigung"), invoice: tr("invoicesDunning.rechnung"), credit_note: tr("invoicesPaper.gutschrift") };
 /** Titel eines Dokuments: Storno-Gutschriften heißen „Stornorechnung“. */
-export const titleOf = (doc: any) => (doc.kind === "credit_note" && /^Storno/i.test(doc.subject ?? "") ? "Stornorechnung" : KIND_TITLE[doc.kind] ?? "Dokument");
+export const titleOf = (doc: any) => (doc.kind === "credit_note" && /^Storno/i.test(doc.subject ?? "") ? tr("invoicesPaper.stornorechnung") : KIND_TITLE[doc.kind] ?? tr("chatutil.dokument"));
 
 export interface PaperLayout { font?: "sans" | "serif" | "mono"; logo_align?: "left" | "right"; logo_height?: number; table_style?: "lines" | "zebra" | "minimal"; show_bank?: boolean; footer_columns?: string[]; header_text?: string; margin?: "compact" | "normal" | "wide"; title_size?: number }
 const FONTS = { sans: "-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif", serif: "Georgia, 'Times New Roman', serif", mono: "ui-monospace, 'SF Mono', Menlo, Consolas, monospace" };
@@ -39,13 +40,13 @@ export function Paper({ doc, profile }: { doc: any; profile: any }) {
     }}>
       {/* Falz- und Lochmarken */}
       {[105, 148.5, 210].map((t) => <div key={t} style={{ position: "absolute", left: "5mm", top: `${t}mm`, width: t === 148.5 ? "6mm" : "4mm", borderTop: "0.2mm solid #b8b8bd" }} />)}
-      {doc.status === "draft" && <div style={{ position: "absolute", top: "120mm", left: 0, right: 0, textAlign: "center", fontSize: "70pt", fontWeight: 800, color: "rgba(0,0,0,.045)", transform: "rotate(-24deg)", pointerEvents: "none", letterSpacing: "4mm" }}>ENTWURF</div>}
-      {doc.status === "canceled" && <div style={{ position: "absolute", top: "120mm", left: 0, right: 0, textAlign: "center", fontSize: "64pt", fontWeight: 800, color: "rgba(255,59,48,.10)", transform: "rotate(-24deg)", pointerEvents: "none", letterSpacing: "3mm" }}>STORNIERT</div>}
+      {doc.status === "draft" && <div style={{ position: "absolute", top: "120mm", left: 0, right: 0, textAlign: "center", fontSize: "70pt", fontWeight: 800, color: "rgba(0,0,0,.045)", transform: "rotate(-24deg)", pointerEvents: "none", letterSpacing: "4mm" }}>{tr("invoicesPaper.entwurf_2")}</div>}
+      {doc.status === "canceled" && <div style={{ position: "absolute", top: "120mm", left: 0, right: 0, textAlign: "center", fontSize: "64pt", fontWeight: 800, color: "rgba(255,59,48,.10)", transform: "rotate(-24deg)", pointerEvents: "none", letterSpacing: "3mm" }}>{tr("invoicesPaper.storniert")}</div>}
 
       {/* Briefkopf */}
       <div style={{ height: "45mm", display: "flex", flexDirection: alignRight ? "row" : "row-reverse", alignItems: "flex-start", justifyContent: "space-between", paddingTop: "14mm", boxSizing: "border-box" }}>
         <div style={{ textAlign: alignRight ? "left" : "right" }}>
-          <div style={{ fontSize: "15pt", fontWeight: 700, letterSpacing: "-0.02em", color: "#1d1d1f" }}>{p.company_name || "Dein Firmenname"}</div>
+          <div style={{ fontSize: "15pt", fontWeight: 700, letterSpacing: "-0.02em", color: "#1d1d1f" }}>{p.company_name || tr("invoicesPaper.dein_firmenname")}</div>
           {(L.header_text || p.owner_name) && <div style={{ fontSize: "8.5pt", color: "#6e6e73", marginTop: "0.8mm" }}>{L.header_text || p.owner_name}</div>}
         </div>
         {p.logo_file_id ? <img src={fileUrl(p.logo_file_id)} alt="" style={{ maxHeight: `${Math.round(((L.logo_height ?? 68) / 96) * 25.4)}mm`, maxWidth: "55mm", objectFit: "contain" }} />
@@ -56,7 +57,7 @@ export function Paper({ doc, profile }: { doc: any; profile: any }) {
       <div style={{ position: "relative", height: "55mm" }}>
         <div style={{ position: "absolute", left: "-5mm", top: 0, width: "85mm", height: "45mm" }}>
           <div style={{ fontSize: "6.5pt", color: "#6e6e73", height: "5mm", paddingTop: "1mm", boxSizing: "border-box", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-            <span style={{ borderBottom: "0.15mm solid #b8b8bd" }}>{senderLine || "Absender"}</span>
+            <span style={{ borderBottom: "0.15mm solid #b8b8bd" }}>{senderLine || tr("invoicesPaper.absender")}</span>
           </div>
           <div style={{ paddingTop: "3mm", fontSize: "10pt", lineHeight: 1.4 }}>
             {r.company && <div>{r.company}</div>}
@@ -65,18 +66,18 @@ export function Paper({ doc, profile }: { doc: any; profile: any }) {
             {r.street && <div>{r.street}</div>}
             {(r.zip || r.city) && <div>{[r.zip, r.city].filter(Boolean).join(" ")}</div>}
             {r.country && <div style={{ textTransform: "uppercase" }}>{r.country}</div>}
-            {!r.company && !r.contact && !r.name && <div style={{ color: "#aeaeb2" }}>Empfänger</div>}
+            {!r.company && !r.contact && !r.name && <div style={{ color: "#aeaeb2" }}>{tr("invoicesPaper.empfaenger")}</div>}
           </div>
         </div>
         <div style={{ position: "absolute", left: "100mm", top: "5mm", width: "65mm", fontSize: "8.5pt" }}>
-          <InfoLine label={doc.kind === "credit_note" ? (title === "Stornorechnung" ? "Storno-Nr." : "Gutschrift-Nr.") : doc.kind === "order_confirmation" ? "AB-Nr." : `${title}snr.`} value={doc.number || "Entwurf"} strong />
-          <InfoLine label="Datum" value={fmtDate(issue)} />
-          {doc.customer_no && <InfoLine label="Kundennr." value={doc.customer_no} />}
-          {doc.order_reference && <InfoLine label="Bestellnr." value={doc.order_reference} />}
+          <InfoLine label={doc.kind === "credit_note" ? (title === "Stornorechnung" ? "Storno-Nr." : "Gutschrift-Nr.") : doc.kind === "order_confirmation" ? "AB-Nr." : `${title}snr.`} value={doc.number || tr("invoicesPaper.entwurf")} strong />
+          <InfoLine label={tr("calendarTimeView.datum")} value={fmtDate(issue)} />
+          {doc.customer_no && <InfoLine label={tr("invoicesPaper.kundennr")} value={doc.customer_no} />}
+          {doc.order_reference && <InfoLine label={tr("invoicesPaper.bestellnr")} value={doc.order_reference} />}
           {doc.buyer_reference && <InfoLine label="Leitweg-ID" value={doc.buyer_reference} />}
           {doc.kind === "invoice" && <InfoLine label={doc.service_end ? "Leistungszeitraum" : "Leistungsdatum"} value={service ?? fmtDate(issue)} />}
-          {doc.kind === "quote" && due && <InfoLine label="Gültig bis" value={fmtDate(due)} />}
-          {doc.kind === "invoice" && due && <InfoLine label="Fällig am" value={fmtDate(due)} />}
+          {doc.kind === "quote" && due && <InfoLine label={tr("invoicesPaper.gueltig_bis")} value={fmtDate(due)} />}
+          {doc.kind === "invoice" && due && <InfoLine label={tr("crmDetail.faellig_am")} value={fmtDate(due)} />}
           {r.vat_id && <InfoLine label="Ihre USt-IdNr." value={r.vat_id} />}
           {p.email && <div style={{ marginTop: "3mm", color: "#6e6e73" }}>{p.email}{p.phone ? <><br />{p.phone}</> : null}</div>}
         </div>
@@ -115,26 +116,26 @@ export function Paper({ doc, profile }: { doc: any; profile: any }) {
               </tr>
             );
           })}
-          {!items.length && <tr><td colSpan={6} style={{ padding: "6mm 1.5mm", color: "#aeaeb2", textAlign: "center", borderBottom: tableStyle === "minimal" ? "none" : "0.2mm solid #e5e5ea" }}>Noch keine Positionen</td></tr>}
+          {!items.length && <tr><td colSpan={6} style={{ padding: "6mm 1.5mm", color: "#aeaeb2", textAlign: "center", borderBottom: tableStyle === "minimal" ? "none" : "0.2mm solid #e5e5ea" }}>{tr("invoicesPaper.noch_keine_positionen")}</td></tr>}
         </tbody>
       </table>
-      {hasLineDiscount && <div style={{ fontSize: "7.5pt", color: "#8e8e93", marginTop: "1mm" }}>Gesamtpreise verstehen sich nach Positionsrabatt.</div>}
+      {hasLineDiscount && <div style={{ fontSize: "7.5pt", color: "#8e8e93", marginTop: "1mm" }}>{tr("invoicesPaper.gesamtpreise_verstehen_sich_nach_positionsrabatt")}</div>}
 
       {/* Summen */}
       <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "4mm", breakInside: "avoid" }}>
         <div style={{ width: "78mm", fontSize: "9pt" }}>
           {totals.discount_cents !== 0 && <>
-            <SumLine label="Zwischensumme" value={eur(totals.subtotal_cents)} />
+            <SumLine label={tr("invoicesPaper.zwischensumme")} value={eur(totals.subtotal_cents)} />
             <SumLine label={`Rabatt ${Number(doc.discount_percent).toLocaleString("de-DE")} %`} value={`−${eur(totals.discount_cents)}`} />
           </>}
-          <SumLine label={small ? "Summe" : "Summe netto"} value={eur(totals.net_cents)} />
+          <SumLine label={small ? tr("calendarTimeExtras.summe") : tr("invoicesPaper.summe_netto")} value={eur(totals.net_cents)} />
           {!small && totals.tax_groups.filter((g) => g.rate > 0).map((g) => <SumLine key={g.rate} label={`zzgl. ${g.rate} % USt. auf ${eur(g.net_cents)}`} value={eur(g.tax_cents)} muted />)}
           <div style={{ display: "flex", justifyContent: "space-between", padding: "2mm 0 1.5mm", marginTop: "1mm", borderTop: `0.5mm solid ${accent}`, fontWeight: 700, fontSize: "11pt" }}>
-            <span>{doc.kind === "quote" ? "Angebotssumme" : doc.kind === "order_confirmation" ? "Auftragssumme" : "Gesamtbetrag"}</span><span>{eur(totals.gross_cents)}</span>
+            <span>{doc.kind === "quote" ? tr("invoicesPaper.angebotssumme") : doc.kind === "order_confirmation" ? tr("invoicesPaper.auftragssumme") : tr("invoicesPaper.gesamtbetrag")}</span><span>{eur(totals.gross_cents)}</span>
           </div>
           {doc.kind === "invoice" && Number(doc.paid_cents) > 0 && doc.paid_cents < totals.gross_cents && <>
-            <SumLine label="Bereits bezahlt" value={`−${eur(doc.paid_cents)}`} muted />
-            <SumLine label="Offener Betrag" value={eur(totals.gross_cents - doc.paid_cents)} />
+            <SumLine label={tr("invoicesPaper.bereits_bezahlt")} value={`−${eur(doc.paid_cents)}`} muted />
+            <SumLine label={tr("invoicesPaper.offener_betrag")} value={eur(totals.gross_cents - doc.paid_cents)} />
           </>}
         </div>
       </div>

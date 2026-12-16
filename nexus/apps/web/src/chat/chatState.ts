@@ -1,4 +1,5 @@
 // Gemeinsamer Chat-Zustand: Lesezeichen, Benachrichtigungs-Einstellungen, geplante Nachrichten, Erinnerungen, Sprung-Ziele.
+import { t, getLocale } from "../i18n";
 import { create } from "zustand";
 import { api, getSocket } from "../api";
 import { useStore } from "../store";
@@ -61,9 +62,9 @@ export function isMentioned(m: { content: string; channelId: string }, meId: str
 }
 
 export function describeUntil(until: string | null) {
-  if (!until) return "bis du es änderst";
+  if (!until) return t("chatchatState.bis_du_es_aenderst");
   const d = new Date(until);
-  return `bis ${d.toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit", ...(d.getTime() - Date.now() > 86_400_000 * 5 ? { day: "numeric", month: "short" } : {}) })}`;
+  return `bis ${d.toLocaleString(getLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit", ...(d.getTime() - Date.now() > 86_400_000 * 5 ? { day: "numeric", month: "short" } : {}) })}`;
 }
 
 // ---------------------------------------------------------------- Socket (einmal pro Verbindung)
@@ -87,11 +88,11 @@ async function showReminder(r: { id: string; text: string; channelId: string; me
   const { toast } = await import("../components/ui");
   const { playUi } = await import("../design/sounds");
   playUi("notify");
-  toast(`Erinnerung: ${r.text}`, { kind: "info", duration: 15000, action: r.channelId ? { label: "Öffnen", onClick: () => {
+  toast(`Erinnerung: ${r.text}`, { kind: "info", duration: 15000, action: r.channelId ? { label: t("chatchatState.oeffnen"), onClick: () => {
     const g = useStore.getState().guilds.find((x) => x.channels.some((c) => c.id === r.channelId));
     if (r.messageId) useChat.setState({ pendingJump: { channelId: r.channelId, messageId: r.messageId } });
     useStore.getState().select(g?.id ?? null, r.channelId);
   } } : undefined });
-  if ("Notification" in window && Notification.permission === "granted") new Notification("Erinnerung", { body: r.text, silent: true });
+  if ("Notification" in window && Notification.permission === "granted") new Notification(t("chatchatState.erinnerung"), { body: r.text, silent: true });
   api(`/reminders/${r.id}`, { method: "DELETE" }).catch(() => {});
 }

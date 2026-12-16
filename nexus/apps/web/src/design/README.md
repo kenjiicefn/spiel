@@ -54,3 +54,10 @@ Deutsch, Du-Form, kurz. Buttons mit Verb („Rechnung erstellen“). Leere Zust�
 
 ## Tests
 E2E: `node e2e/e2e.mjs http://localhost:<port>` muss grün bleiben. Vorhandene sichtbare Texte, `title`-Attribute und Platzhalter, die das E2E nutzt, nicht umbenennen.
+
+## Sprache (i18n) & Barrierefreiheit
+- Texte stehen in `src/i18n/de.ts` (Quelle, wortgleich) und `en.ts`; im Code `import { t } from "../i18n"` und `t("bereich.schluessel", { name })`. Pluralformen: Schlüssel `x_one` / `x_other` + `{ count }`. Fehlt eine Übersetzung, gilt Deutsch. Der Test `apps/server/test/i18n-web.test.ts` prüft Schlüssel- und Platzhalter-Gleichheit.
+- Neue sichtbare Texte (auch `title`, `aria-label`, `placeholder`, Toasts) **immer** über `t()`; Datum/Zahl/Währung über `fmtDate/fmtNumber/fmtCurrency` bzw. `getLocale()`. Die Sprache steht beim Start fest (Wechsel lädt neu), daher dürfen Modul-Konstanten `t()` nutzen.
+- Dialoge: `Modal`/`Sheet` haben Fokusfalle, Fokus-Rückgabe und Esc. Eigene Overlays: `useFocusTrap(ref)` aus `a11y/focus.ts` + `data-focus-trap`. Popover (`Floating`) geben den Fokus zurück.
+- Ansagen für Bildschirmleser: `announce("…")` aus `a11y/announce.tsx`. Icon-Buttons brauchen `label`. Text auf Flächen ≥ 4,5:1 (`text-fg-subtle` ist bereits so abgestimmt; Akzent als Text → `text-brand`, nicht `bg-brand` + Text mischen).
+- Prüfen: `node e2e/a11y.mjs <url>` (Landmarks, Namen, Fokus, Kontrast dark/light, Touch-Ziele) und `node e2e/i18n.mjs <url>`.

@@ -115,13 +115,14 @@
 
   /* Text */
   --fg: #e4e5ec;
-  --fg-muted: #9a9bab;
-  --fg-subtle: #6e6f7d;
+  --fg-muted: #b4b5c4;
+  --fg-subtle: #a0a1b3; /* ≥ 4,5:1 auf den dunklen Flächen (WCAG AA) */
   --fg-strong: #ffffff;
 
   /* Akzent & Status */
-  --brand: #6865f5;
+  --brand: #5f5cf0;
   --brand-fg: #ffffff;
+  --brand-text: color-mix(in oklab, var(--brand) 50%, white); /* Akzent als Textfarbe: heller im dunklen Theme */
   --ok: #30d158;
   --warn: #ffb340;
   --danger: #ff4d45;
@@ -239,16 +240,17 @@
   --field-border-hover: rgb(20 24 48 / 0.2);
 
   --fg: #1d1d22;
-  --fg-muted: #676876;
-  --fg-subtle: #9b9ca8;
+  --fg-muted: #5a5b69;
+  --fg-subtle: #6b6c7a; /* ≥ 4,5:1 auf hellen Flächen (WCAG AA) */
   --fg-strong: #000000;
 
   --brand: #5753e0;
   --brand-fg: #ffffff;
-  --ok: #23a447;
-  --warn: #d97a00;
-  --danger: #e3342b;
-  --info: #0b84c6;
+  --brand-text: var(--brand);
+  --ok: #157a32;
+  --warn: #9a5400;
+  --danger: #c9261e;
+  --info: #0a6ea8;
   --link: #3b5bdb;
   --focus: color-mix(in oklab, var(--brand) 80%, white);
 
@@ -302,6 +304,13 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 button:focus-visible, [role="button"]:focus-visible, a:focus-visible { box-shadow: var(--ring); }
 input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+
+.text-brand { color: var(--brand-text, var(--brand)); }
+.hover\:text-brand:hover { color: var(--brand-text, var(--brand)); }
+
+/* Skip-Link: nur bei Tastaturfokus sichtbar */
+.skip-link { position: fixed; left: 12px; top: -80px; z-index: 300; padding: 10px 16px; border-radius: 12px; background: var(--brand); color: var(--brand-fg); font-weight: 600; font-size: 14px; box-shadow: var(--shadow-3); transition: top .15s; }
+.skip-link:focus, .skip-link:focus-visible { top: 12px; outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* Scrollbars: schmal, ruhig */
 * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
@@ -633,3 +642,19 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); }
 }
 .nav-drawer, .member-drawer { display: contents; }
 @media (max-width: 767px) { .nav-drawer { display: flex; } .member-drawer { display: block; } }
+
+/* =====================================================================
+   Touch-Ziele ≥ 44 px (WCAG 2.5.5): auf dem Handy bekommen kleine Bedienelemente eine unsichtbare, auf 44 px
+   erweiterte Trefferfläche (::after), ohne das Layout zu ändern. Eigene ::after-Regeln gewinnen (:where = Spezifität 0).
+   ===================================================================== */
+@media (max-width: 767px), (pointer: coarse) {
+  :where(button, [role="button"], [role="tab"], [role="switch"], [role="menuitem"], summary):where(:not(.absolute):not(.fixed):not(.sticky):not(.relative)) { position: relative; }
+  :where(button, [role="button"], [role="tab"], [role="switch"], [role="menuitem"], summary)::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+  }
+  .kbd { min-height: 0; }
+}
+.text-claude { color: color-mix(in oklab, #d97757 55%, var(--fg-strong)); }
+/* Namens-Stile im hellen Theme: Neon bekommt dunklen Kern + Leuchten, Verlauf wird abgedunkelt (Kontrast ≥ 4,5:1 auf hellem Grund) */
+[data-theme="light"] .ns-neon { color: color-mix(in oklab, var(--ns-a) 38%, #000) !important; text-shadow: 0 0 5px color-mix(in oklab, var(--ns-a) 45%, transparent); font-weight: 700; }
+[data-theme="light"] .ns-gradient { background-image: linear-gradient(90deg, color-mix(in oklab, var(--ns-a) 62%, #000), color-mix(in oklab, var(--ns-b) 62%, #000), color-mix(in oklab, var(--ns-a) 62%, #000)); }

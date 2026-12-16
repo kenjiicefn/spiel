@@ -1,4 +1,5 @@
 // Text-/E-Mail-Vorlagen mit Platzhaltern: Verwaltung (Tab) und „Vorlage verwenden“-Dialog (Mail öffnen / kopieren).
+import { t as tr } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import { Copy, FileText, Mail, Plus, Send, Trash2 } from "lucide-react";
 import { api } from "../../api";
@@ -9,10 +10,10 @@ import { useHubData } from "./shared";
 
 const PLACEHOLDERS: [string, string][] = [
   ["anrede", "Anrede"], ["kunde", "Kunde"], ["ansprechpartner", "Ansprechpartner"], ["vorname", "Vorname"], ["nachname", "Nachname"], ["rechnungsnummer", "Dokumentnr."], ["betrag", "Betrag"], ["offen", "Offen"],
-  ["faellig", "Fällig"], ["tage_ueberfaellig", "Tage überfällig"], ["mahnstufe", "Mahnstufe"], ["gebuehr", "Gebühr"], ["zinsen", "Zinsen"], ["gesamt", "Gesamtforderung"], ["neue_frist", "Neue Frist"],
+  ["faellig", tr("crmDetail.faellig")], ["tage_ueberfaellig", tr("crmTemplates.tage_ueberfaellig")], ["mahnstufe", "Mahnstufe"], ["gebuehr", tr("crmTemplates.gebuehr")], ["zinsen", "Zinsen"], ["gesamt", "Gesamtforderung"], ["neue_frist", "Neue Frist"],
   ["iban", "IBAN"], ["bic", "BIC"], ["firma", "Meine Firma"], ["absender", "Absender"], ["datum", "Heute"], ["deal", "Deal"],
 ];
-const KIND_LABEL: Record<string, string> = { email: "E-Mail", text: "Kurztext", dunning: "Mahnwesen", document: "Dokument" };
+const KIND_LABEL: Record<string, string> = { email: tr("crmDetail.e_mail"), text: tr("crmTemplates.kurztext"), dunning: tr("crmTemplates.mahnwesen"), document: tr("chatutil.dokument") };
 
 export function TemplatesTab({ guildId }: { guildId: string }) {
   const t = useHubData<any[]>(guildId, ["crm"], `/guilds/${guildId}/templates`, []);
@@ -20,11 +21,11 @@ export function TemplatesTab({ guildId }: { guildId: string }) {
   return (
     <div className="flex-1 overflow-y-auto px-4 md:px-5 pb-6 pt-3">
       <div className="flex items-center gap-2 mb-3">
-        <div className="text-[13px] text-fg-muted flex-1">Vorlagen mit Platzhaltern wie <code className="text-fg-strong">{"{{kunde}}"}</code> – beim Verwenden werden sie aus Dokument, Kontakt oder Deal gefüllt.</div>
-        <Button icon={<Plus size={15} />} onClick={() => setEdit({ kind: "email", name: "", subject: "", body: "" })}>Vorlage</Button>
+        <div className="text-[13px] text-fg-muted flex-1">{tr("crmTemplates.vorlagen_mit_platzhaltern_wie")} <code className="text-fg-strong">{"{{kunde}}"}</code> {tr("crmTemplates.beim_verwenden_werden_sie_aus")}</div>
+        <Button icon={<Plus size={15} />} onClick={() => setEdit({ kind: "email", name: "", subject: "", body: "" })}>{tr("modals.vorlage")}</Button>
       </div>
       {t.loading && !t.data.length ? <div className="space-y-2">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-16" />)}</div>
-        : !t.data.length ? <HubEmpty icon={<FileText size={28} />} color="#bf5af2" title="Noch keine Vorlagen" text="Lege Texte für Angebote, Nachfassen oder Mahnungen an." />
+        : !t.data.length ? <HubEmpty icon={<FileText size={28} />} color="#bf5af2" title={tr("crmTemplates.noch_keine_vorlagen")} text={tr("crmTemplates.lege_texte_fuer_angebote_nachfassen")} />
         : <div className="surface overflow-hidden">{t.data.map((x, i) => (
           <button key={x.id} onClick={() => setEdit(x)} style={rise(i).style} className={`${rise(i).className} row-interactive w-full px-3.5 py-2.5 flex items-center gap-3 text-left border-b border-[var(--separator)] last:border-0`}>
             <span className="w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0" style={{ background: "color-mix(in oklab, #bf5af2 16%, transparent)", color: "#bf5af2" }}><Mail size={15} /></span>
@@ -48,30 +49,30 @@ function TemplateEditor({ guildId, tpl, onClose }: { guildId: string; tpl: any; 
     setTimeout(() => { el.focus(); el.setSelectionRange(a + ins.length, a + ins.length); }, 0);
   };
   const save = async () => {
-    if (!f.name.trim()) return toast("Bitte einen Namen eingeben", { kind: "error" });
+    if (!f.name.trim()) return toast(tr("crmTemplates.bitte_einen_namen_eingeben"), { kind: "error" });
     setBusy(true);
     try {
       if (tpl.id) await api(`/guilds/${guildId}/templates/${tpl.id}`, { method: "PATCH", body: tpl.key ? { name: f.name, subject: f.subject, body: f.body } : f });
       else await api(`/guilds/${guildId}/templates`, { body: f });
-      playUi("success"); toast("Vorlage gespeichert", { kind: "success" }); onClose();
+      playUi("success"); toast(tr("crmTemplates.vorlage_gespeichert"), { kind: "success" }); onClose();
     } catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
   };
   const del = async () => {
-    if (!(await confirmDialog({ title: "Vorlage löschen?", confirm: "Löschen", danger: true }))) return;
+    if (!(await confirmDialog({ title: "Vorlage löschen?", confirm: tr("chatChatPanel.loeschen"), danger: true }))) return;
     try { await api(`/guilds/${guildId}/templates/${tpl.id}`, { method: "DELETE" }); onClose(); } catch (e: any) { toast(e.message, { kind: "error" }); }
   };
   return (
-    <Modal title={tpl.id ? "Vorlage bearbeiten" : "Neue Vorlage"} icon={<FileText size={18} />} size="lg" onClose={onClose}
-      footer={<>{tpl.id && !tpl.key && <Button kind="ghost" icon={<Trash2 size={14} />} onClick={del}>Löschen</Button>}<div className="flex-1" /><Button kind="secondary" onClick={onClose}>Abbrechen</Button><Button loading={busy} onClick={save}>Speichern</Button></>}>
+    <Modal title={tpl.id ? tr("crmTemplates.vorlage_bearbeiten") : tr("crmTemplates.neue_vorlage")} icon={<FileText size={18} />} size="lg" onClose={onClose}
+      footer={<>{tpl.id && !tpl.key && <Button kind="ghost" icon={<Trash2 size={14} />} onClick={del}>{tr("chatChatPanel.loeschen")}</Button>}<div className="flex-1" /><Button kind="secondary" onClick={onClose}>{tr("chatChatDialogs.abbrechen")}</Button><Button loading={busy} onClick={save}>{tr("chatMessageItem.speichern")}</Button></>}>
       <div className="grid grid-cols-2 gap-x-3">
         <Input label="Name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoFocus />
-        <Select label="Art" value={f.kind} disabled={!!tpl.key} onChange={(e: any) => setF({ ...f, kind: e.target.value })}>{Object.entries(KIND_LABEL).filter(([k]) => k !== "document").map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
-        <div className="col-span-2"><Input label="Betreff" value={f.subject} onChange={(e) => setF({ ...f, subject: e.target.value })} hint="bei E-Mail" /></div>
+        <Select label={tr("calendarPlusDialogs.art")} value={f.kind} disabled={!!tpl.key} onChange={(e: any) => setF({ ...f, kind: e.target.value })}>{Object.entries(KIND_LABEL).filter(([k]) => k !== "document").map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
+        <div className="col-span-2"><Input label={tr("crmTemplates.betreff")} value={f.subject} onChange={(e) => setF({ ...f, subject: e.target.value })} hint={tr("crmTemplates.bei_e_mail")} /></div>
         <div className="col-span-2"><Textarea label="Text" ref={bodyRef as any} rows={9} value={f.body} onChange={(e: any) => setF({ ...f, body: e.target.value })} /></div>
       </div>
-      <div className="section-label mb-1.5">Platzhalter einfügen</div>
+      <div className="section-label mb-1.5">{tr("crmTemplates.platzhalter_einfuegen")}</div>
       <div className="flex flex-wrap gap-1.5">{PLACEHOLDERS.map(([k, l]) => <button key={k} type="button" onClick={() => insert(k)} className="press h-6 px-2 rounded-full text-[12px] border border-[var(--separator)] text-fg hover:bg-bg-hover" title={`{{${k}}}`}>{l}</button>)}</div>
-      {tpl.key && <p className="text-[12px] text-fg-muted mt-3">System-Vorlage für das Mahnwesen – du kannst den Text anpassen, sie wird bei Zahlungserinnerung/Mahnung automatisch verwendet.</p>}
+      {tpl.key && <p className="text-[12px] text-fg-muted mt-3">{tr("crmTemplates.system_vorlage_fuer_das_mahnwesen")}</p>}
     </Modal>
   );
 }
@@ -92,16 +93,16 @@ export function SendTemplateModal({ guildId, ctx, kinds = ["email", "text"], onC
     api(`/guilds/${guildId}/templates/${sel}/render`, { body: ctx }).then((x: any) => { if (!live) return; setR(x); setSubject(x.subject); setBody(x.body); setTo(x.to ?? ""); }).catch((e) => toast(e.message, { kind: "error" }));
     return () => { live = false; };
   }, [sel]);
-  const open = () => { window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; onSent?.({ subject, body }); toast("Mailprogramm geöffnet – Anhang bitte selbst hinzufügen", { kind: "info" }); };
-  const copy = async () => { await navigator.clipboard?.writeText(`${subject ? subject + "\n\n" : ""}${body}`); toast("Text kopiert", { kind: "success" }); };
+  const open = () => { window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; onSent?.({ subject, body }); toast(tr("crmTemplates.mailprogramm_geoeffnet_anhang_bitte_selbst"), { kind: "info" }); };
+  const copy = async () => { await navigator.clipboard?.writeText(`${subject ? subject + "\n\n" : ""}${body}`); toast(tr("chatMessageItem.text_kopiert"), { kind: "success" }); };
   return (
-    <Modal title="Vorlage verwenden" subtitle="Platzhalter sind bereits gefüllt – prüfe den Text vor dem Senden" icon={<Mail size={18} />} size="lg" onClose={onClose}
-      footer={<><Button kind="secondary" icon={<Copy size={14} />} onClick={copy} disabled={!r}>Kopieren</Button><Button icon={<Send size={14} />} onClick={open} disabled={!r}>In Mailprogramm öffnen</Button></>}>
-      {!options.length ? <div className="text-[13px] text-fg-muted">Keine passenden Vorlagen vorhanden.</div> : <>
+    <Modal title={tr("crmTemplates.vorlage_verwenden")} subtitle={tr("crmTemplates.platzhalter_sind_bereits_gefuellt_pruefe")} icon={<Mail size={18} />} size="lg" onClose={onClose}
+      footer={<><Button kind="secondary" icon={<Copy size={14} />} onClick={copy} disabled={!r}>{tr("modals.kopieren")}</Button><Button icon={<Send size={14} />} onClick={open} disabled={!r}>{tr("crmTemplates.in_mailprogramm_oeffnen")}</Button></>}>
+      {!options.length ? <div className="text-[13px] text-fg-muted">{tr("crmTemplates.keine_passenden_vorlagen_vorhanden")}</div> : <>
         <div className="mb-3"><Segmented size="sm" value={sel} onChange={setSel} options={options.map((o) => ({ value: o.id, label: o.name }))} /></div>
         {r?.missing?.length > 0 && <div className="text-[12.5px] mb-3 rounded-lg p-2.5" style={{ background: "color-mix(in oklab, var(--warn) 12%, transparent)" }}>Nicht gefüllt: {r.missing.map((m: string) => `{{${m}}}`).join(", ")} – bitte von Hand ergänzen.</div>}
-        <Input label="An" value={to} onChange={(e) => setTo(e.target.value)} placeholder="empfaenger@beispiel.de" />
-        <Input label="Betreff" value={subject} onChange={(e) => setSubject(e.target.value)} />
+        <Input label={tr("crmTemplates.an")} value={to} onChange={(e) => setTo(e.target.value)} placeholder="empfaenger@beispiel.de" />
+        <Input label={tr("crmTemplates.betreff")} value={subject} onChange={(e) => setSubject(e.target.value)} />
         <Textarea label="Text" rows={10} value={body} onChange={(e: any) => setBody(e.target.value)} />
       </>}
     </Modal>

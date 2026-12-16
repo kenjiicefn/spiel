@@ -1,5 +1,6 @@
 // Handy-Navigation (unter 768 px): untere Tab-Leiste (Chat · Heute · Anrufe · Profil) und das Anrufe-Sheet.
 // Wird von App.tsx eingebunden; auf dem Desktop rendert nichts davon.
+import { t as tr } from "../i18n";
 import { useEffect, useState } from "react";
 import { MessageCircle, LayoutDashboard, Phone, UserRound, Volume2, Mic2, MicOff, Mic, PhoneOff, Headphones, HeadphoneOff } from "lucide-react";
 import { useStore } from "../store";
@@ -38,12 +39,12 @@ export function TabBar({ hidden }: { hidden: boolean }) {
 
   const tabs = [
     { id: "chat", label: "Chat", icon: MessageCircle, active: !hub && !inVoiceView && !calls, badge: mentions, onClick: goChat },
-    { id: "today", label: "Heute", icon: LayoutDashboard, active: hub && !calls, onClick: goToday },
-    { id: "calls", label: "Anrufe", icon: Phone, active: calls || inVoiceView, dot: !!v.channelId, onClick: () => { playUi("tap"); setCallsSheet(true); } },
-    { id: "me", label: "Profil", icon: UserRound, active: false, onClick: () => { playUi("tap"); openModal("profile", { userId: me?.id }); } },
+    { id: "today", label: tr("designMobileNav.heute"), icon: LayoutDashboard, active: hub && !calls, onClick: goToday },
+    { id: "calls", label: tr("designMobileNav.anrufe"), icon: Phone, active: calls || inVoiceView, dot: !!v.channelId, onClick: () => { playUi("tap"); setCallsSheet(true); } },
+    { id: "me", label: tr("designMobileNav.profil"), icon: UserRound, active: false, onClick: () => { playUi("tap"); openModal("profile", { userId: me?.id }); } },
   ];
   return (
-    <nav className="tabbar" data-hidden={hidden} aria-label="Hauptnavigation">
+    <nav className="tabbar" data-hidden={hidden} aria-label={tr("designMobileNav.hauptnavigation")}>
       {tabs.map((t) => (
         <button key={t.id} onClick={t.onClick} aria-current={t.active ? "page" : undefined} data-tab={t.id}
           className={`touch-keep relative flex-1 min-w-0 h-[60px] flex flex-col items-center justify-center gap-0.5 transition-colors ${t.active ? "text-fg-strong" : "text-fg-muted"}`}>
@@ -72,42 +73,42 @@ export function CallsSheet() {
   const memberMap = Object.fromEntries((members[guildId ?? ""] ?? []).map((m: any) => [m.id, m]));
   const go = (gid: string | null, cid: string) => { setCallsSheet(false); select(gid, cid); };
   return (
-    <Sheet title="Anrufe" onClose={() => setCallsSheet(false)}>
+    <Sheet title={tr("designMobileNav.anrufe")} onClose={() => setCallsSheet(false)}>
       {v.channelId && (
         <div className="surface-brand p-3.5 mb-5">
           <div className="flex items-center gap-2.5">
             <span className="w-9 h-9 rounded-xl flex items-center justify-center text-ok" style={{ background: "color-mix(in oklab, var(--ok) 16%, transparent)" }}><Volume2 size={18} /></span>
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-semibold text-ok">{v.connecting ? "Verbinde …" : "Verbunden"}</div>
+              <div className="text-[13px] font-semibold text-ok">{v.connecting ? tr("callLobby.verbinde") : tr("designMobileNav.verbunden")}</div>
               <div className="text-[13px] text-fg-strong truncate">{v.channelName}</div>
             </div>
-            <button className="text-[13px] text-brand font-semibold px-2 min-h-11" onClick={() => go(v.guildId, v.channelId!)}>Öffnen</button>
+            <button className="text-[13px] text-brand font-semibold px-2 min-h-11" onClick={() => go(v.guildId, v.channelId!)}>{tr("chatchatState.oeffnen")}</button>
           </div>
           <div className="flex gap-2 mt-3">
-            <IconButton label={v.muted ? "Stummschaltung aufheben" : "Stummschalten"} size="lg" onClick={() => toggleMute()} className={`flex-1 !w-auto bg-bg-3 ${v.muted ? "!text-danger" : ""}`}>{v.muted ? <MicOff size={19} /> : <Mic size={19} />}</IconButton>
-            <IconButton label="Ton aus" size="lg" onClick={toggleDeafen} className={`flex-1 !w-auto bg-bg-3 ${v.deafened ? "!text-danger" : ""}`}>{v.deafened ? <HeadphoneOff size={19} /> : <Headphones size={19} />}</IconButton>
-            <IconButton label="Trennen" size="lg" tone="danger" onClick={leaveVoice} className="flex-1 !w-auto bg-danger/12"><PhoneOff size={19} /></IconButton>
+            <IconButton label={v.muted ? tr("voiceBar.stummschaltung_aufheben") : tr("callControls.stummschalten")} size="lg" onClick={() => toggleMute()} className={`flex-1 !w-auto bg-bg-3 ${v.muted ? "!text-danger" : ""}`}>{v.muted ? <MicOff size={19} /> : <Mic size={19} />}</IconButton>
+            <IconButton label={tr("voiceBar.ton_aus")} size="lg" onClick={toggleDeafen} className={`flex-1 !w-auto bg-bg-3 ${v.deafened ? "!text-danger" : ""}`}>{v.deafened ? <HeadphoneOff size={19} /> : <Headphones size={19} />}</IconButton>
+            <IconButton label={tr("chatCodeRepoTab.trennen")} size="lg" tone="danger" onClick={leaveVoice} className="flex-1 !w-auto bg-danger/12"><PhoneOff size={19} /></IconButton>
           </div>
         </div>
       )}
       {guild ? (
         chans.length ? (
           <>
-            <div className="section-label px-1 mb-2">Sprachkanäle in {guild.name}</div>
+            <div className="section-label px-1 mb-2">{tr("designMobileNav.sprachkanaele_in_name", { name: guild.name })}</div>
             <div className="surface overflow-hidden [&>*+*]:border-t [&>*+*]:border-[var(--separator)]">
               {chans.map((c) => {
                 const vs = voice[c.id] ?? [];
                 return (
                   <ListRow key={c.id} icon={c.type === "stage" ? Mic2 : Volume2} color={c.type === "stage" ? "#bf5af2" : "#30d158"} title={c.name}
-                    subtitle={vs.length ? vs.map((s: any) => memberMap[s.userId]?.nick ?? memberMap[s.userId]?.display_name ?? "…").join(", ") : "Niemand da"}
-                    right={vs.length ? <span className="flex -space-x-2">{vs.slice(0, 3).map((s: any) => <Avatar key={s.userId} user={memberMap[s.userId]} size={24} />)}</span> : c.id === v.channelId ? <Badge tone="ok">Verbunden</Badge> : undefined}
+                    subtitle={vs.length ? vs.map((s: any) => memberMap[s.userId]?.nick ?? memberMap[s.userId]?.display_name ?? "…").join(", ") : tr("designMobileNav.niemand_da")}
+                    right={vs.length ? <span className="flex -space-x-2">{vs.slice(0, 3).map((s: any) => <Avatar key={s.userId} user={memberMap[s.userId]} size={24} />)}</span> : c.id === v.channelId ? <Badge tone="ok">{tr("designMobileNav.verbunden")}</Badge> : undefined}
                     onClick={() => go(guild.id, c.id)} />
                 );
               })}
             </div>
           </>
-        ) : <EmptyState icon={<Phone size={24} />} title="Keine Sprachkanäle" text="Lege in diesem Server einen Sprachkanal an, um mit dem Team zu telefonieren." />
-      ) : !v.channelId && <EmptyState icon={<Phone size={24} />} title="Wähle einen Server" text="Sprachkanäle findest du in deinen Servern. Direktanrufe startest du im Chat mit einer Person." />}
+        ) : <EmptyState icon={<Phone size={24} />} title={tr("designMobileNav.keine_sprachkanaele")} text={tr("designMobileNav.lege_in_diesem_server_einen")} />
+      ) : !v.channelId && <EmptyState icon={<Phone size={24} />} title={tr("designMobileNav.waehle_einen_server")} text={tr("designMobileNav.sprachkanaele_findest_du_in_deinen")} />}
     </Sheet>
   );
 }

@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { Keyboard } from "lucide-react";
 import { useCallFx } from "./features";
 import { useCallUi, setHelp } from "./ui";
@@ -22,12 +23,12 @@ export function ReactionLayer({ nameOf }: { nameOf: (identity: string) => string
   );
 }
 
-const KEYS: [string, string][] = [["M", "Mikrofon an/aus"], ["V", "Kamera an/aus"], ["S", "Bildschirm teilen / beenden"], ["H", "Hand heben / senken"], ["C", "Call-Chat"], ["P", "Teilnehmerliste"], ["F", "Vollbild"], ["G", "Layout wechseln"], ["?", "Diese Hilfe"]];
+const KEYS: [string, string][] = [["M", t("callOverlay.mikrofon_an_aus")], ["V", t("callOverlay.kamera_an_aus")], ["S", "Bildschirm teilen / beenden"], ["H", "Hand heben / senken"], ["C", "Call-Chat"], ["P", "Teilnehmerliste"], ["F", "Vollbild"], ["G", "Layout wechseln"], ["?", "Diese Hilfe"]];
 export function ShortcutsHelp() {
   const open = useCallUi((s) => s.help);
   if (!open) return null;
   return (
-    <Modal title="Tastenkürzel im Call" subtitle="Funktionieren, solange du kein Textfeld bearbeitest" icon={<Keyboard size={18} />} onClose={() => setHelp(false)}>
+    <Modal title={t("callOverlay.tastenkuerzel_im_call")} subtitle={t("callOverlay.funktionieren_solange_du_kein_textfeld")} icon={<Keyboard size={18} />} onClose={() => setHelp(false)}>
       <div className="space-y-1.5" data-testid="shortcut-help">
         {KEYS.map(([k, l]) => <div key={k} className="flex items-center justify-between text-[13.5px]"><span className="text-fg">{l}</span><Kbd>{k}</Kbd></div>)}
       </div>

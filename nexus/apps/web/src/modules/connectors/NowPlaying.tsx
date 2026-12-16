@@ -2,6 +2,7 @@
 //   Profil:       <NowPlaying userId={user.id} />            (zeigt nichts, wenn nicht verbunden/nichts läuft)
 //   Nutzerleiste: <NowPlaying compact />                      (eigener Status, eine Zeile)
 // Daten: GET /api/me/now-playing bzw. /api/users/:id/now-playing (Server-Cache 20 s), Fortschritt wird lokal hochgezählt.
+import { t as tr } from "../../i18n";
 import { useEffect, useState } from "react";
 import { Music } from "lucide-react";
 import { api } from "../../api";
@@ -29,7 +30,7 @@ export default function NowPlaying({ userId, compact }: { userId?: string; compa
   const playing = !!np?.track?.isPlaying;
   useEffect(() => { if (!playing) return; const t = setInterval(() => tick((x) => x + 1), 1000); return () => clearInterval(t); }, [playing]);
   if (!np?.connected || !np.track) {
-    if (!compact && !userId && np?.connected) return <div className="flex items-center gap-2 text-[12.5px] text-fg-muted"><Music size={14} />{np.error ? `Spotify: ${np.error}` : "Gerade läuft nichts."}</div>;
+    if (!compact && !userId && np?.connected) return <div className="flex items-center gap-2 text-[12.5px] text-fg-muted"><Music size={14} />{np.error ? `Spotify: ${np.error}` : tr("connectorsNowPlaying.gerade_laeuft_nichts")}</div>;
     return null;
   }
   const t = np.track;
@@ -53,7 +54,7 @@ export default function NowPlaying({ userId, compact }: { userId?: string; compa
     <Wrap className="flex items-center gap-3 rounded-[14px] p-2.5 glass-subtle hover:bg-bg-hover transition-colors" data-testid="now-playing">
       {t.cover ? <img src={t.cover} alt="" className="w-14 h-14 rounded-[10px] object-cover shrink-0 shadow-1" /> : <div className="w-14 h-14 rounded-[10px] bg-bg-3 flex items-center justify-center"><Music size={20} /></div>}
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] font-medium flex items-center gap-1.5" style={{ color: "color-mix(in oklab, #1db954 75%, var(--fg-strong))" }}>{playing ? <><Bars /> Hört gerade auf Spotify</> : "Pausiert auf Spotify"}</div>
+        <div className="text-[11px] font-medium flex items-center gap-1.5" style={{ color: "color-mix(in oklab, #1db954 75%, var(--fg-strong))" }}>{playing ? <><Bars /> {tr("connectorsNowPlaying.hoert_gerade_auf_spotify")}</> : tr("connectorsNowPlaying.pausiert_auf_spotify")}</div>
         <div className="text-[13.5px] font-semibold text-fg-strong truncate">{t.title}</div>
         <div className="text-[12px] text-fg-muted truncate">{t.artists}{t.album ? ` · ${t.album}` : ""}</div>
         <div className="flex items-center gap-2 mt-1.5">

@@ -1,4 +1,5 @@
 // Verbindungsgesundheit eines Konnektors: Prüfung per Knopfdruck, letzter Erfolg, Antwortzeit, Token-Ablauf, Verlauf; bei Social-Diensten die Veröffentlichen-Fähigkeit.
+import { t, getLocale } from "../../i18n";
 import { useEffect, useState } from "react";
 import { Activity, CircleCheck, CircleX, RotateCw, Megaphone, Info, Clock } from "lucide-react";
 import { api } from "../../api";
@@ -7,7 +8,7 @@ import { playUi } from "../../design/sounds";
 import { relTime, cx, type Provider, type Catalog } from "./shared";
 
 type LogRow = { id: string; provider: string; kind: string; ok: boolean; message: string; ms: number | null; at: string };
-const KIND: Record<string, string> = { health: "Prüfung", refresh: "Token", publish: "Veröffentlichen", error: "Fehler", connect: "Verbinden" };
+const KIND: Record<string, string> = { health: t("connectorsHealth.pruefung"), refresh: "Token", publish: t("connectorsHealth.veroeffentlichen"), error: t("designsounds.fehler"), connect: t("guildSettings.verbinden") };
 
 export function HealthPanel({ guild, p, data, reload }: { guild: any; p: Provider; data: Catalog; reload: () => void }) {
   const conn = data.connections.find((c) => c.provider === p.id && !c.personal);
@@ -29,20 +30,20 @@ export function HealthPanel({ guild, p, data, reload }: { guild: any; p: Provide
   return (
     <section className="mb-6" data-testid="health-panel">
       <div className="flex items-center justify-between mb-2.5">
-        <h3 className="section-label flex items-center gap-1.5"><Activity size={13} />Gesundheit</h3>
-        <Button size="sm" kind="secondary" icon={<RotateCw size={13} />} loading={busy} onClick={check} data-testid="health-check">Jetzt prüfen</Button>
+        <h3 className="section-label flex items-center gap-1.5"><Activity size={13} />{t("connectorsHealth.gesundheit")}</h3>
+        <Button size="sm" kind="secondary" icon={<RotateCw size={13} />} loading={busy} onClick={check} data-testid="health-check">{t("connectorsHealth.jetzt_pruefen")}</Button>
       </div>
       <div className="surface p-3.5">
         <div className="flex items-center gap-3 flex-wrap text-[13px]">
-          <Badge tone={conn.status === "active" ? "ok" : "danger"}>{conn.status === "active" ? "Gesund" : "Gestört"}</Badge>
-          <span className="text-fg-muted">{conn.last_checked_at ? <>Zuletzt geprüft {relTime(conn.last_checked_at)}{conn.last_check_ms != null ? ` · ${conn.last_check_ms} ms` : ""}</> : "Noch nicht geprüft"}</span>
+          <Badge tone={conn.status === "active" ? "ok" : "danger"}>{conn.status === "active" ? t("connectorsHealth.gesund") : t("connectorsHealth.gestoert")}</Badge>
+          <span className="text-fg-muted">{conn.last_checked_at ? <>Zuletzt geprüft {relTime(conn.last_checked_at)}{conn.last_check_ms != null ? ` · ${conn.last_check_ms} ms` : ""}</> : t("connectorsHealth.noch_nicht_geprueft")}</span>
           {conn.last_ok_at && conn.status !== "active" && <span className="text-fg-muted">Letzter Erfolg {relTime(conn.last_ok_at)}</span>}
         </div>
-        {exp && <div className={cx("mt-2 text-[12.5px] flex items-center gap-1.5", expSoon ? "text-warn" : "text-fg-muted")}><Clock size={13} />Token läuft {relTime(conn.expires_at)} ab{conn.hasRefresh ? " – Nexus erneuert ihn automatisch im Hintergrund" : " – kein Refresh-Token: bitte rechtzeitig neu verbinden"}</div>}
+        {exp && <div className={cx("mt-2 text-[12.5px] flex items-center gap-1.5", expSoon ? "text-warn" : "text-fg-muted")}><Clock size={13} />Token läuft {relTime(conn.expires_at)} ab{conn.hasRefresh ? t("connectorsHealth.nexus_erneuert_ihn_automatisch_im") : t("connectorsHealth.kein_refresh_token_bitte_rechtzeitig")}</div>}
         {res && <div className={cx("mt-2 text-[12.5px] flex items-center gap-1.5", res.ok ? "text-ok" : "text-danger")} data-testid="health-result">{res.ok ? <CircleCheck size={14} /> : <CircleX size={14} />}{res.message}</div>}
         <div className="mt-3 pt-3 border-t border-[var(--separator)]">
-          <div className="text-[12px] text-fg-muted mb-1.5">Verlauf</div>
-          {log === null ? <Spinner size={14} /> : !log.length ? <div className="text-[12.5px] text-fg-muted">Noch keine Einträge.</div> : (
+          <div className="text-[12px] text-fg-muted mb-1.5">{t("connectorsHealth.verlauf")}</div>
+          {log === null ? <Spinner size={14} /> : !log.length ? <div className="text-[12.5px] text-fg-muted">{t("connectorsHealth.noch_keine_eintraege")}</div> : (
             <ul className="grid gap-1" data-testid="health-log">
               {log.map((l) => (
                 <li key={l.id} className="flex items-start gap-2 text-[12.5px]">
@@ -68,11 +69,11 @@ function SocialInfo({ guild, p, conn, reload }: { guild: any; p: Provider; conn:
   if (!pls.length) return null;
   return (
     <div className="surface p-3.5 mt-3" data-testid="social-info">
-      <div className="text-[12.5px] font-medium text-fg-strong flex items-center gap-1.5 mb-2"><Megaphone size={13} />Social-Planer</div>
+      <div className="text-[12.5px] font-medium text-fg-strong flex items-center gap-1.5 mb-2"><Megaphone size={13} />{t("connectorsHealth.social_planer")}</div>
       {pls.map(({ id, i }) => (
         <div key={id} className="text-[12.5px] text-fg-muted mb-2 last:mb-0">
           {i.mode === "api" ? (
-            <><span className="text-fg">Veröffentlichen aus dem Planer: möglich</span> · bis {i.limit.toLocaleString("de-DE")} Zeichen{i.media.maxCount > 0 ? ` · bis ${i.media.maxCount} ${i.media.maxCount === 1 ? "Bild" : "Medien"}` : " · nur Text"}
+            <><span className="text-fg">{t("connectorsHealth.veroeffentlichen_aus_dem_planer_moeglich")}</span> · bis {i.limit.toLocaleString(getLocale())} Zeichen{i.media.maxCount > 0 ? ` · bis ${i.media.maxCount} ${i.media.maxCount === 1 ? t("chatChatPanel.bild") : t("connectorsHealth.medien")}` : " · nur Text"}
               {i.review && <div className="flex gap-1.5 mt-1 text-warn"><Info size={13} className="shrink-0 mt-px" /><span>{i.review}</span></div>}</>
           ) : <div className="flex gap-1.5"><Info size={13} className="shrink-0 mt-px" /><span>{i.reason}</span></div>}
         </div>
@@ -80,7 +81,7 @@ function SocialInfo({ guild, p, conn, reload }: { guild: any; p: Provider; conn:
       {p.id === "pinterest" && (
         <div className="flex gap-2 items-end mt-2">
           <div className="flex-1"><Input label="Board-ID (optional)" hint="leer = erstes Board" value={board} onChange={(e) => setBoard(e.target.value)} /></div>
-          <Button size="sm" kind="secondary" className="mb-3" onClick={async () => { await api(`/guilds/${guild.id}/integrations/${p.id}/connection`, { method: "PATCH", body: { boardId: board } }); toast("Gespeichert", { kind: "success" }); reload(); }}>Speichern</Button>
+          <Button size="sm" kind="secondary" className="mb-3" onClick={async () => { await api(`/guilds/${guild.id}/integrations/${p.id}/connection`, { method: "PATCH", body: { boardId: board } }); toast(t("chatChatPanel.gespeichert"), { kind: "success" }); reload(); }}>{t("chatMessageItem.speichern")}</Button>
         </div>
       )}
     </div>

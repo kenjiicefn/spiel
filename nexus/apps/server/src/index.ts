@@ -1,4 +1,5 @@
 import Fastify from "fastify";
+import { localizeError } from "./lib/i18n.js";
 import cookie from "@fastify/cookie";
 import fstatic from "@fastify/static";
 import rateLimit from "@fastify/rate-limit";
@@ -43,12 +44,13 @@ export async function buildApp() {
   }
   await app.register(rateLimit, { max: 600, timeWindow: "1 minute", allowList: (req) => req.url.startsWith("/api/uploads") || req.url.startsWith("/downloads/") });
 
-  app.setErrorHandler((err: any, _req, reply) => {
-    if (err instanceof HttpError) return reply.code(err.status).send({ error: err.message });
+  app.setErrorHandler((err: any, req, reply) => {
+    const L = (m: string) => localizeError(m, req.headers["accept-language"]);
+    if (err instanceof HttpError) return reply.code(err.status).send({ error: L(err.message) });
     if (err instanceof ZodError) return reply.code(400).send({ error: err.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") });
-    if (err.statusCode && err.statusCode < 500) return reply.code(err.statusCode).send({ error: err.message });
+    if (err.statusCode && err.statusCode < 500) return reply.code(err.statusCode).send({ error: L(err.message) });
     app.log.error(err);
-    return reply.code(500).send({ error: "Interner Fehler" });
+    return reply.code(500).send({ error: L("Interner Fehler") });
   });
 
   app.get("/api/health", async () => ({ ok: true }));

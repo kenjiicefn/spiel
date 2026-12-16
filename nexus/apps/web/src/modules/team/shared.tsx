@@ -1,4 +1,5 @@
 // Team-Arbeit: Typen und kleine Helfer (nur Metadaten – Dateinamen, Commit-Kennung; nie Inhalte).
+import { t as tr, getLocale } from "../../i18n";
 import { useEffect, useState } from "react";
 
 export type WorkView = {
@@ -14,7 +15,7 @@ export type TeamStatus = {
   conflicts: { files: { file: string; people: { id: string; name: string }[]; tasks: string[] }[]; sameTask: { task: string; people: { id: string; name: string }[] }[] };
   reportEnabled: boolean; generatedAt: string;
 };
-export const STATE_TEXT: Record<WorkView["state"], string> = { handed_over: "an Claude übergeben", working: "in Arbeit", finished: "abgeschlossen", released: "zurückgegeben" };
+export const STATE_TEXT: Record<WorkView["state"], string> = { handed_over: tr("teamshared.an_claude_uebergeben"), working: tr("teamshared.in_arbeit"), finished: "abgeschlossen", released: tr("teamshared.zurueckgegeben") };
 
 export function relTime(d: string | null | undefined, now = Date.now()) {
   if (!d) return "—";
@@ -23,7 +24,7 @@ export function relTime(d: string | null | undefined, now = Date.now()) {
   if (s < 3600) return `vor ${Math.max(1, Math.floor(s / 60))} Min.`;
   if (s < 86400) return `vor ${Math.floor(s / 3600)} Std.`;
   if (s < 86400 * 7) return `vor ${Math.floor(s / 86400)} T.`;
-  return new Date(d).toLocaleDateString("de-DE", { day: "numeric", month: "short" });
+  return new Date(d).toLocaleDateString(getLocale(), { day: "numeric", month: "short" });
 }
 /** Minütlich neu rendern, damit „vor 3 Min.“ stimmt. */
 export function useNow(ms = 30_000) {

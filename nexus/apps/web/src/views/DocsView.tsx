@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, FileText, Plus, Trash2, Pencil, Bold, Italic, Heading2, List, ListChecks, Code, Link2, Quote, ChevronRight, Search, Check, Loader2, Columns2, Eye, PenLine, BookOpen, FilePlus2, History, MessageSquare, Download, Printer, LayoutTemplate, BookmarkPlus } from "lucide-react";
 import { api, getSocket, fmtTime } from "../api";
@@ -155,10 +156,10 @@ export default function DocsView({ channel }: { channel: Channel }) {
   };
   const remove = async () => {
     if (!cur) return;
-    if (!(await confirmDialog({ title: "Seite löschen?", text: `„${cur.title}“ wird für alle gelöscht.`, confirm: "Löschen", danger: true }))) return;
+    if (!(await confirmDialog({ title: "Seite löschen?", text: tr("docsView.title_wird_fuer_alle_geloescht", { title: cur.title }), confirm: tr("chatChatPanel.loeschen"), danger: true }))) return;
     clearTimeout(saveTimer.current); saveTimer.current = 0;
     await api(`/docs/${cur.id}`, { method: "DELETE" });
-    curId.current = null; setCur(null); setEdit(false); toast("Seite gelöscht", { kind: "success" }); load();
+    curId.current = null; setCur(null); setEdit(false); toast(tr("docsView.seite_geloescht"), { kind: "success" }); load();
   };
 
   // ------------------------------------------------ Markdown-Werkzeuge
@@ -179,7 +180,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
       case "bold": wrap("**"); break;
       case "italic": wrap("_"); break;
       case "code": sel.includes("\n") ? wrap("```\n", "\n```", "Code") : wrap("`", "`", "Code"); break;
-      case "link": { const url = "https://"; next = value.slice(0, s) + `[${sel || "Linktext"}](${url})` + value.slice(e); a = s + (sel || "Linktext").length + 3; b = a + url.length; break; }
+      case "link": { const url = "https://"; next = value.slice(0, s) + `[${sel || tr("docsView.linktext")}](${url})` + value.slice(e); a = s + (sel || tr("docsView.linktext")).length + 3; b = a + url.length; break; }
       case "h2": linePrefix("## "); break;
       case "list": linePrefix("- "); break;
       case "task": linePrefix("- [ ] "); break;
@@ -246,8 +247,8 @@ export default function DocsView({ channel }: { channel: Channel }) {
   const navTo = async (href: string) => {
     if (href.startsWith("#doc:")) { setMList(false); open(href.slice(5)).catch((e) => toast(e.message, { kind: "error" })); return; }
     const title = decodeURIComponent(href.slice(8));
-    if (!canEdit) { toast(`Die Seite „${title}“ gibt es noch nicht.`); return; }
-    if (await confirmDialog({ title: `Seite „${title}“ anlegen?`, text: "Dieser Verweis zeigt noch ins Leere.", confirm: "Seite anlegen" })) create(undefined, { title, content: "" });
+    if (!canEdit) { toast(tr("docsView.die_seite_title_gibt_es", { title })); return; }
+    if (await confirmDialog({ title: `Seite „${title}“ anlegen?`, text: tr("docsView.dieser_verweis_zeigt_noch_ins"), confirm: tr("docsView.seite_anlegen") })) create(undefined, { title, content: "" });
   };
   const tree = useMemo(() => buildTree((docs ?? []).filter((d) => !filter || d.title.toLowerCase().includes(filter.toLowerCase()))), [docs, filter]);
   const crumbs = (cur?.title ?? "").split("/").map((s: string) => s.trim()).filter(Boolean);
@@ -268,22 +269,22 @@ export default function DocsView({ channel }: { channel: Channel }) {
         <div className="h-14 px-4 flex items-center gap-2.5 shrink-0">
           <div className="w-8 h-8 rounded-[9px] flex items-center justify-center text-info shrink-0" style={{ background: "color-mix(in oklab, var(--info) 16%, transparent)" }}><BookOpen size={16} /></div>
           <span className="font-semibold text-fg-strong truncate flex-1">{channel.name}</span>
-          {canEdit && <IconButton label="Aus Vorlage starten" size="sm" onClick={() => setTplOpen(true)}><LayoutTemplate size={15} /></IconButton>}
-          {canEdit && <IconButton label="Neue Seite" size="sm" onClick={() => create()}><Plus size={16} /></IconButton>}
+          {canEdit && <IconButton label={tr("docsView.aus_vorlage_starten")} size="sm" onClick={() => setTplOpen(true)}><LayoutTemplate size={15} /></IconButton>}
+          {canEdit && <IconButton label={tr("docsView.neue_seite")} size="sm" onClick={() => create()}><Plus size={16} /></IconButton>}
         </div>
         <div className="px-3 pb-2 relative">
           <Search size={13} className="absolute left-5.5 top-1/2 -translate-y-[calc(50%+4px)] text-fg-subtle pointer-events-none" style={{ left: 22 }} />
-          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Seiten filtern" className="field !h-8 !pl-8 text-[13px]" aria-label="Seiten filtern" />
+          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={tr("docsView.seiten_filtern")} className="field !h-8 !pl-8 text-[13px]" aria-label={tr("docsView.seiten_filtern")} />
         </div>
         <nav className="overflow-y-auto flex-1 px-2 pb-3">
           {docs === null && Array.from({ length: 5 }, (_, i) => <Skeleton key={i} className="h-7 rounded-lg mb-1 mx-1" style={{ width: `${80 - i * 9}%` }} />)}
           {hits && hits.length > 0 && (
-            <div className="mb-2"><div className="section-label px-3 pb-1">Treffer im Text</div>
+            <div className="mb-2"><div className="section-label px-3 pb-1">{tr("docsView.treffer_im_text")}</div>
               {hits.map((h) => <button key={h.id} onClick={() => { setMList(false); open(h.id); }} className="w-full text-left px-3 py-1.5 rounded-lg hover:bg-bg-hover"><div className="text-[13px] text-fg-strong truncate">{h.title.split("/").pop()}</div><div className="text-[11.5px] text-fg-muted line-clamp-2">{h.snippet}</div></button>)}</div>
           )}
           <TreeList nodes={tree} depth={0} curId={cur?.id} collapsed={collapsed} setCollapsed={setCollapsed} onOpen={(id) => { setMList(false); open(id); }} onAddChild={canEdit ? (p) => create(p) : undefined} />
-          {docs?.length === 0 && <div className="text-[12.5px] text-fg-subtle px-3 py-2">Noch keine Seiten.</div>}
-          {docs && docs.length > 0 && !tree.length && !hits?.length && <div className="text-[12.5px] text-fg-subtle px-3 py-2">Keine Seite passt zu „{filter}“.</div>}
+          {docs?.length === 0 && <div className="text-[12.5px] text-fg-subtle px-3 py-2">{tr("docsView.noch_keine_seiten")}</div>}
+          {docs && docs.length > 0 && !tree.length && !hits?.length && <div className="text-[12.5px] text-fg-subtle px-3 py-2">{tr("docsView.keine_seite_passt_zu_filter", { filter })}</div>}
         </nav>
       </aside>
 
@@ -291,15 +292,15 @@ export default function DocsView({ channel }: { channel: Channel }) {
       <div className={`flex-1 flex flex-col min-w-0 ${mList && docs?.length ? "max-md:hidden" : ""}`}>
         {!cur && docs?.length === 0 && (
           <div className="flex-1 flex items-center justify-center">
-            <EmptyState icon={<FileText size={24} />} title="Euer Wiki ist noch leer" text="Halte Abläufe, Entscheidungen und Wissen fest – für dein Team und für Claude, der hier mitlesen kann."
-              action={canEdit ? <div className="flex gap-2"><Button icon={<FilePlus2 size={15} />} onClick={() => create()}>Erste Seite anlegen</Button><Button kind="secondary" icon={<LayoutTemplate size={15} />} onClick={() => setTplOpen(true)}>Aus Vorlage</Button></div> : undefined} />
+            <EmptyState icon={<FileText size={24} />} title={tr("docsView.euer_wiki_ist_noch_leer")} text={tr("docsView.halte_ablaeufe_entscheidungen_und_wissen")}
+              action={canEdit ? <div className="flex gap-2"><Button icon={<FilePlus2 size={15} />} onClick={() => create()}>{tr("docsView.erste_seite_anlegen")}</Button><Button kind="secondary" icon={<LayoutTemplate size={15} />} onClick={() => setTplOpen(true)}>{tr("tasksView.aus_vorlage")}</Button></div> : undefined} />
           </div>
         )}
         {!cur && docs === null && <div className="p-10 max-w-3xl w-full mx-auto"><Skeleton className="h-9 w-2/3 rounded-xl mb-6" />{[90, 75, 82, 60].map((w, i) => <Skeleton key={i} className="h-4 rounded mb-3" style={{ width: w + "%" }} />)}</div>}
         {cur && (
           <>
             <header className="h-14 px-3 md:px-5 flex items-center gap-2 md:gap-3 shrink-0">
-              <IconButton label="Zur Seitenliste" size="sm" className="md:!hidden" onClick={async () => { await flush(); setMList(true); }}><ChevronLeft size={18} /></IconButton>
+              <IconButton label={tr("docsView.zur_seitenliste")} size="sm" className="md:!hidden" onClick={async () => { await flush(); setMList(true); }}><ChevronLeft size={18} /></IconButton>
               <div className="flex items-center gap-1 text-[13px] text-fg-muted min-w-0 flex-1">
                 {crumbs.map((c: string, i: number) => (
                   <span key={i} className="flex items-center gap-1 min-w-0">{i > 0 && <ChevronRight size={13} className="text-fg-subtle shrink-0" />}<span className={`truncate ${i === crumbs.length - 1 ? "text-fg-strong font-medium" : ""}`}>{c}</span></span>
@@ -310,28 +311,28 @@ export default function DocsView({ channel }: { channel: Channel }) {
                 <ModeSwitch value={mode} onChange={setMode} />
               )}
               {canEdit && (edit
-                ? <Button size="sm" icon={<Check size={14} />} onClick={finish}>Speichern</Button>
-                : <Button size="sm" kind="secondary" icon={<Pencil size={13} />} onClick={() => { setDraft(cur.content); setTitle(cur.title); lastSaved.current = { content: cur.content, title: cur.title }; setEdit(true); }}>Bearbeiten</Button>)}
+                ? <Button size="sm" icon={<Check size={14} />} onClick={finish}>{tr("chatMessageItem.speichern")}</Button>
+                : <Button size="sm" kind="secondary" icon={<Pencil size={13} />} onClick={() => { setDraft(cur.content); setTitle(cur.title); lastSaved.current = { content: cur.content, title: cur.title }; setEdit(true); }}>{tr("chatMessageItem.bearbeiten")}</Button>)}
               <>
-                <span className="relative"><IconButton label="Kommentare" size="sm" onClick={() => setCommentsOpen(true)}><MessageSquare size={15} /></IconButton>
+                <span className="relative"><IconButton label={tr("docsView.kommentare")} size="sm" onClick={() => setCommentsOpen(true)}><MessageSquare size={15} /></IconButton>
                   {commentCount > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-brand text-brand-fg text-[10px] font-semibold flex items-center justify-center tabular-nums pointer-events-none">{commentCount}</span>}</span>
-                <IconButton label="Versionen" size="sm" onClick={async () => { await flush(); setVersionsOpen(true); }}><History size={15} /></IconButton>
+                <IconButton label={tr("docsView.versionen")} size="sm" onClick={async () => { await flush(); setVersionsOpen(true); }}><History size={15} /></IconButton>
               </>
               {!edit && <>
-                <IconButton label="Als Markdown exportieren" size="sm" onClick={() => exportMarkdown(cur.title, cur.content)}><Download size={15} /></IconButton>
-                <IconButton label="Drucken oder als PDF speichern" size="sm" onClick={() => printDoc(cur.title, cur.content, allEmojis)}><Printer size={15} /></IconButton>
-                {canEdit && <IconButton label="Als Vorlage speichern" size="sm" onClick={() => setSaveTpl(crumbs[crumbs.length - 1] ?? cur.title)}><BookmarkPlus size={15} /></IconButton>}
+                <IconButton label={tr("docsView.als_markdown_exportieren")} size="sm" onClick={() => exportMarkdown(cur.title, cur.content)}><Download size={15} /></IconButton>
+                <IconButton label={tr("docsView.drucken_oder_als_pdf_speichern")} size="sm" onClick={() => printDoc(cur.title, cur.content, allEmojis)}><Printer size={15} /></IconButton>
+                {canEdit && <IconButton label={tr("docsView.als_vorlage_speichern")} size="sm" onClick={() => setSaveTpl(crumbs[crumbs.length - 1] ?? cur.title)}><BookmarkPlus size={15} /></IconButton>}
               </>}
-              {canEdit && <IconButton label="Seite löschen" tone="danger" size="sm" onClick={remove}><Trash2 size={15} /></IconButton>}
+              {canEdit && <IconButton label={tr("docsView.seite_loeschen")} tone="danger" size="sm" onClick={remove}><Trash2 size={15} /></IconButton>}
             </header>
 
             {edit ? (
               <div className="flex-1 flex flex-col min-h-0">
                 <div className="px-4 md:px-8 pt-2 pb-3 shrink-0">
-                  <input ref={titleRef} value={title} onChange={(e) => { setTitle(e.target.value); schedule(); }} placeholder={UNTITLED} aria-label="Seitentitel"
+                  <input ref={titleRef} value={title} onChange={(e) => { setTitle(e.target.value); schedule(); }} placeholder={UNTITLED} aria-label={tr("docsView.seitentitel")}
                     onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); taRef.current?.focus(); } }}
                     className="w-full bg-transparent outline-none text-[28px] font-semibold text-fg-strong tracking-tight placeholder:text-fg-subtle" style={{ fontFamily: "var(--font-display)" }} />
-                  <div className="text-[11.5px] text-fg-subtle mt-0.5">Mit „/“ im Titel legst du Unterseiten an, z. B. „Handbuch/Onboarding“.</div>
+                  <div className="text-[11.5px] text-fg-subtle mt-0.5">{tr("docsView.mit_im_titel_legst_du")}</div>
                 </div>
                 <div className="px-3 md:px-6 pb-2 shrink-0 overflow-x-auto"><MdToolbar onAction={apply} /></div>
                 <div className="flex-1 flex min-h-0 mx-3 md:mx-6 mb-5 rounded-2xl relative" style={{ border: "1px solid var(--separator)" }}>
@@ -344,7 +345,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
                   {mode !== "write" && (
                     <div className={`flex-1 min-w-0 overflow-y-auto px-4 md:px-8 py-6 rounded-r-2xl ${mode === "split" ? "" : "max-w-3xl mx-auto"}`} style={mode === "split" ? { borderLeft: "1px solid var(--separator)" } : undefined}>
                       <Rendered md={draft} emojis={allEmojis} docs={docs ?? []} onNav={navTo} />
-                      {!draft.trim() && <div className="text-fg-subtle text-[13.5px]">Die Vorschau erscheint, sobald du schreibst.</div>}
+                      {!draft.trim() && <div className="text-fg-subtle text-[13.5px]">{tr("docsView.die_vorschau_erscheint_sobald_du")}</div>}
                     </div>
                   )}
                 </div>
@@ -355,7 +356,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
                   <motion.article key={cur.id} className="max-w-3xl mx-auto px-5 md:px-10 pt-6 pb-24" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
                     <h1 className="text-[32px] font-semibold text-fg-strong tracking-tight leading-tight" style={{ fontFamily: "var(--font-display)" }}>{crumbs[crumbs.length - 1] ?? cur.title}</h1>
                     <div className="text-[12.5px] text-fg-muted mt-2 mb-6 flex items-center gap-2 flex-wrap">
-                      <span>Zuletzt bearbeitet von <b className="text-fg font-medium">{cur.updated_by_name ?? "Unbekannt"}</b> · {fmtTime(cur.updated_at)}</span>
+                      <span>{tr("docsView.zuletzt_bearbeitet_von")} <b className="text-fg font-medium">{cur.updated_by_name ?? tr("callcalls.unbekannt")}</b> · {fmtTime(cur.updated_at)}</span>
                       {words > 0 && <><span className="text-fg-subtle">·</span><span>{words} Wörter · {Math.max(1, Math.round(words / 200))} Min. Lesezeit</span></>}
                     </div>
                     {body.trim()
@@ -366,7 +367,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
                           if (next.split("[x]").length > cur.content.split("[x]").length) playUi("complete");
                           await api(`/docs/${cur.id}`, { method: "PATCH", body: { content: next } }).catch((e) => toast(e.message, { kind: "error" }));
                         } : undefined} />
-                      : <div className="text-fg-muted text-[14px]">Diese Seite ist noch leer. {canEdit && <button className="text-brand hover:underline" onClick={() => { setDraft(""); setTitle(cur.title); setEdit(true); }}>Jetzt schreiben</button>}</div>}
+                      : <div className="text-fg-muted text-[14px]">Diese Seite ist noch leer. {canEdit && <button className="text-brand hover:underline" onClick={() => { setDraft(""); setTitle(cur.title); setEdit(true); }}>{tr("docsView.jetzt_schreiben")}</button>}</div>}
                     <Backlinks docId={cur.id} refreshKey={cur.updated_at} onOpen={(id) => open(id)} />
                   </motion.article>
                 </div>
@@ -379,7 +380,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
       {versionsOpen && cur && <VersionsModal doc={edit ? { ...cur, content: draft } : cur} canEdit={canEdit} onClose={() => setVersionsOpen(false)} onRestored={() => { refresh(cur.id); load(); }} />}
       {commentsOpen && cur && <CommentsSheet doc={cur} me={me} canComment={can(channel.permissions, P.SEND_MESSAGES)} onClose={() => setCommentsOpen(false)} onCount={setCommentCount} />}
       {tplOpen && guildId && <TemplateModal guildId={guildId} canManage={canEdit} onClose={() => setTplOpen(false)} onPick={(title, content) => { setTplOpen(false); create(undefined, { title, content }); }} />}
-      {saveTpl !== null && cur && guildId && <SaveTemplate name={saveTpl} onClose={() => setSaveTpl(null)} onSave={async (name) => { try { await api(`/guilds/${guildId}/doc-templates`, { body: { name, content: cur.content } }); toast("Vorlage gespeichert", { kind: "success" }); setSaveTpl(null); } catch (e: any) { toast(e.message, { kind: "error" }); } }} />}
+      {saveTpl !== null && cur && guildId && <SaveTemplate name={saveTpl} onClose={() => setSaveTpl(null)} onSave={async (name) => { try { await api(`/guilds/${guildId}/doc-templates`, { body: { name, content: cur.content } }); toast(tr("crmTemplates.vorlage_gespeichert"), { kind: "success" }); setSaveTpl(null); } catch (e: any) { toast(e.message, { kind: "error" }); } }} />}
     </div>
   );
 }
@@ -397,12 +398,12 @@ function TreeList({ nodes, depth, curId, collapsed, setCollapsed, onOpen, onAddC
             <div className={`group h-8 rounded-lg flex items-center gap-1 pr-1 cursor-pointer text-[13.5px] transition-colors ${active ? "bg-bg-active text-fg-strong font-medium" : "text-fg-muted hover:bg-bg-hover hover:text-fg"}`}
               style={{ paddingLeft: 6 + depth * 14 }} onClick={() => (n.doc ? onOpen(n.doc.id) : toggle())}>
               {n.children.length ? (
-                <button aria-label={isOpen ? "Zuklappen" : "Aufklappen"} onClick={(e) => { e.stopPropagation(); toggle(); }} className="w-5 h-5 rounded flex items-center justify-center hover:bg-bg-hover shrink-0">
+                <button aria-label={isOpen ? tr("tasksSheetParts.zuklappen") : tr("tasksSheetParts.aufklappen")} onClick={(e) => { e.stopPropagation(); toggle(); }} className="w-5 h-5 rounded flex items-center justify-center hover:bg-bg-hover shrink-0">
                   <motion.span animate={{ rotate: isOpen ? 90 : 0 }} transition={springSnappy} className="flex"><ChevronRight size={13} /></motion.span>
                 </button>
               ) : <span className="w-5 shrink-0 flex justify-center"><FileText size={13} className="text-fg-subtle" /></span>}
               <span className={`truncate flex-1 ${n.doc ? "" : "italic"}`}>{n.name}</span>
-              {onAddChild && <button aria-label="Unterseite anlegen" title="Unterseite anlegen" onClick={(e) => { e.stopPropagation(); onAddChild(n.path); }} className="w-5 h-5 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-bg-hover text-fg-muted shrink-0"><Plus size={13} /></button>}
+              {onAddChild && <button aria-label={tr("docsView.unterseite_anlegen")} title={tr("docsView.unterseite_anlegen")} onClick={(e) => { e.stopPropagation(); onAddChild(n.path); }} className="w-5 h-5 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-bg-hover text-fg-muted shrink-0"><Plus size={13} /></button>}
             </div>
             <AnimatePresence initial={false}>
               {isOpen && n.children.length > 0 && (
@@ -453,8 +454,8 @@ function Toc({ heads }: { heads: { level: number; text: string; id: string }[] }
   }, [heads.map((h) => h.id).join()]);
   const min = Math.min(...heads.map((h) => h.level));
   return (
-    <nav className="w-56 shrink-0 hidden xl:block pt-8 pr-5 overflow-y-auto" aria-label="Inhaltsverzeichnis">
-      <div className="section-label mb-2 px-2">Auf dieser Seite</div>
+    <nav className="w-56 shrink-0 hidden xl:block pt-8 pr-5 overflow-y-auto" aria-label={tr("docsView.inhaltsverzeichnis")}>
+      <div className="section-label mb-2 px-2">{tr("docsView.auf_dieser_seite")}</div>
       {heads.map((h) => (
         <button key={h.id} onClick={() => document.getElementById(h.id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
           className={`block w-full text-left text-[12.5px] leading-snug py-1 pr-2 rounded-md truncate transition-colors border-l-2 ${active === h.id ? "text-brand border-brand font-medium" : "text-fg-muted hover:text-fg-strong border-transparent"}`}
@@ -466,9 +467,9 @@ function Toc({ heads }: { heads: { level: number; text: string; id: string }[] }
 
 function SaveBadge({ state }: { state: SaveState }) {
   const m: Record<SaveState, [ReactNode, string]> = {
-    saved: [<><Check size={12} />Gespeichert</>, "text-fg-subtle"],
-    dirty: [<><span className="w-1.5 h-1.5 rounded-full bg-warn" />Ungesicherte Änderungen</>, "text-fg-muted"],
-    saving: [<><Loader2 size={12} className="animate-spin" />Sichert …</>, "text-fg-muted"],
+    saved: [<><Check size={12} />{tr("chatChatPanel.gespeichert")}</>, "text-fg-subtle"],
+    dirty: [<><span className="w-1.5 h-1.5 rounded-full bg-warn" />{tr("docsView.ungesicherte_aenderungen")}</>, "text-fg-muted"],
+    saving: [<><Loader2 size={12} className="animate-spin" />{tr("docsView.sichert")}</>, "text-fg-muted"],
     error: [<>Nicht gesichert</>, "text-danger"],
   };
   return (
@@ -499,7 +500,7 @@ function MdToolbar({ onAction }: { onAction: (k: string) => void }) {
     ["task", ListChecks, "Aufgabenliste"], ["quote", Quote, "Zitat"], ["code", Code, "Code"], ["link", Link2, "Link", "Strg K"],
   ];
   return (
-    <div className="inline-flex items-center gap-0.5 p-1 rounded-xl glass-subtle" style={{ border: "1px solid var(--separator)" }} role="toolbar" aria-label="Formatierung">
+    <div className="inline-flex items-center gap-0.5 p-1 rounded-xl glass-subtle" style={{ border: "1px solid var(--separator)" }} role="toolbar" aria-label={tr("chatComposer.formatierung")}>
       {items.map(([k, I, l, kb], i) => (
         <span key={k} className="flex items-center">
           {(i === 2 || i === 6) && <span className="w-px h-4 bg-[var(--separator)] mx-1" />}
@@ -507,7 +508,7 @@ function MdToolbar({ onAction }: { onAction: (k: string) => void }) {
             className="press w-8 h-8 rounded-lg flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover"><I size={15} /></button>
         </span>
       ))}
-      <span className="ml-2 mr-1 text-[11px] text-fg-subtle hidden lg:inline">Markdown · <Kbd>Strg</Kbd> <Kbd>S</Kbd> sichert</span>
+      <span className="ml-2 mr-1 text-[11px] text-fg-subtle hidden lg:inline">Markdown · <Kbd>{tr("settingskit.strg")}</Kbd> <Kbd>S</Kbd> sichert</span>
     </div>
   );
 }
@@ -515,9 +516,9 @@ function MdToolbar({ onAction }: { onAction: (k: string) => void }) {
 function SaveTemplate({ name, onClose, onSave }: { name: string; onClose: () => void; onSave: (n: string) => void }) {
   const [v, setV] = useState(name);
   return (
-    <Modal title="Als Vorlage speichern" subtitle="Der aktuelle Inhalt steht allen künftig als Startpunkt zur Verfügung." size="sm" icon={<BookmarkPlus size={18} />} onClose={onClose}
-      footer={<><Button kind="secondary" onClick={onClose}>Abbrechen</Button><Button disabled={!v.trim()} onClick={() => onSave(v.trim())}>Speichern</Button></>}>
-      <Input autoFocus label="Name der Vorlage" value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && v.trim()) onSave(v.trim()); }} />
+    <Modal title={tr("docsView.als_vorlage_speichern")} subtitle={tr("docsView.der_aktuelle_inhalt_steht_allen")} size="sm" icon={<BookmarkPlus size={18} />} onClose={onClose}
+      footer={<><Button kind="secondary" onClick={onClose}>{tr("chatChatDialogs.abbrechen")}</Button><Button disabled={!v.trim()} onClick={() => onSave(v.trim())}>{tr("chatMessageItem.speichern")}</Button></>}>
+      <Input autoFocus label={tr("tasksExtras.name_der_vorlage")} value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && v.trim()) onSave(v.trim()); }} />
     </Modal>
   );
 }

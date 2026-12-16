@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { api, BASE } from "./api";
 import { create } from "zustand";
 
@@ -40,7 +41,7 @@ export function cancelUpload(key: string) {
   pending.delete(key);
   localStorage.removeItem(key);
   useUploads.getState().remove(key);
-  p?.reject(new Error("Upload abgebrochen"));
+  p?.reject(new Error(t("upload.upload_abgebrochen")));
 }
 
 async function run(key: string) {

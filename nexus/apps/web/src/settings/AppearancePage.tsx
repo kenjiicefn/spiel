@@ -1,9 +1,10 @@
 // Einstellungen → Darstellung: Theme-Kacheln (Mini-Fenster), Akzentfarbe, Text & Dichte, Bewegung, App-Icon, eigenes Theme.
+import { t as tr, getLang, setLang, clearLang, hasStoredLang } from "../i18n";
 import { useState } from "react";
 import { Check, Monitor } from "lucide-react";
 import { useStore } from "../store";
 import { api } from "../api";
-import { Button, Switch, toast } from "../components/ui";
+import { Button, Switch, toast, Segmented } from "../components/ui";
 import { motion, AnimatePresence, springBouncy, Collapse } from "../design/motion";
 import { APP_ICONS, appIconSvg, applyAppIcon, type CustomTheme } from "../premium";
 import { ACCENTS, applyAccent, applyReduceMotion, applyTheme } from "./appearance";
@@ -63,7 +64,7 @@ export default function AppearancePage({ item }: { item: SettingsItem }) {
     loadMe();
   };
   const updateCustom = (p: Partial<CustomTheme>) => { const next = { ...ct, ...p }; setCt(next); if (theme === "custom") applyTheme("custom", next); };
-  const saveCustom = async () => { setThemeState("custom"); applyTheme("custom", ct); await api("/me", { method: "PATCH", body: { appTheme: "custom", prefs: { customTheme: ct } } }); await loadMe(); toast("Eigenes Theme gespeichert"); };
+  const saveCustom = async () => { setThemeState("custom"); applyTheme("custom", ct); await api("/me", { method: "PATCH", body: { appTheme: "custom", prefs: { customTheme: ct } } }); await loadMe(); toast(tr("settingsAppearancePage.eigenes_theme_gespeichert")); };
   const pickAccent = async (c: string | null) => { setAccent(c); applyAccent(c); await savePrefs({ accent: c }); };
   const customLook: Look = { bg: `linear-gradient(${ct.angle ?? 135}deg, color-mix(in oklab, ${ct.a} 55%, #0b0b10), color-mix(in oklab, ${ct.b} 55%, #0b0b10))`, pane: "rgb(20 20 28 / .6)", brand: ct.accent, fg: "#eee", line: "rgb(255 255 255 / .12)" };
 
@@ -86,9 +87,9 @@ export default function AppearancePage({ item }: { item: SettingsItem }) {
 
   return (
     <div>
-      <PageHeader item={item} title="Darstellung" description="Wähle Farben, Akzent und Dichte. Änderungen gelten sofort und auf allen deinen Geräten." />
+      <PageHeader item={item} title={tr("userSettings.darstellung")} description={tr("settingsAppearancePage.waehle_farben_akzent_und_dichte")} />
 
-      <Group title="Erscheinungsbild" flush description="✦ = Theme mit Farbverlauf. „Automatisch“ folgt der Hell-/Dunkel-Einstellung deines Systems.">
+      <Group title={tr("settingsAppearancePage.erscheinungsbild")} flush description="✦ = Theme mit Farbverlauf. „Automatisch“ folgt der Hell-/Dunkel-Einstellung deines Systems.">
         <div className="grid grid-cols-2 @lg:grid-cols-4 gap-1.5 p-2.5">
           {tile("auto", "Automatisch", (
             <>
@@ -102,19 +103,19 @@ export default function AppearancePage({ item }: { item: SettingsItem }) {
         </div>
         <Collapse open={theme === "custom"}>
           <div className="px-4 py-3.5 divider-x flex flex-wrap items-center gap-5">
-            <span className="text-[13px] font-medium text-fg-strong mr-auto">Eigenes Theme gestalten</span>
-            <span className="flex items-center gap-2 text-[12.5px] text-fg-muted">Farbe 1 <ColorDot label="Farbe 1" value={ct.a} onChange={(v) => updateCustom({ a: v })} /></span>
-            <span className="flex items-center gap-2 text-[12.5px] text-fg-muted">Farbe 2 <ColorDot label="Farbe 2" value={ct.b} onChange={(v) => updateCustom({ b: v })} /></span>
-            <span className="flex items-center gap-2 text-[12.5px] text-fg-muted">Akzent <ColorDot label="Akzent des eigenen Themes" value={ct.accent} onChange={(v) => updateCustom({ accent: v })} /></span>
-            <span className="flex items-center gap-2 text-[12.5px] text-fg-muted">Winkel <Slider label="Winkel" value={ct.angle ?? 135} min={0} max={360} step={5} width={170} format={(v) => `${v}°`} onChange={(v) => updateCustom({ angle: v })} /></span>
-            <Button size="sm" onClick={saveCustom}>Anwenden & speichern</Button>
+            <span className="text-[13px] font-medium text-fg-strong mr-auto">{tr("settingsAppearancePage.eigenes_theme_gestalten")}</span>
+            <span className="flex items-center gap-2 text-[12.5px] text-fg-muted">{tr("settingsAppearancePage.farbe_1")} <ColorDot label={tr("settingsAppearancePage.farbe_1")} value={ct.a} onChange={(v) => updateCustom({ a: v })} /></span>
+            <span className="flex items-center gap-2 text-[12.5px] text-fg-muted">{tr("settingsAppearancePage.farbe_2")} <ColorDot label={tr("settingsAppearancePage.farbe_2")} value={ct.b} onChange={(v) => updateCustom({ b: v })} /></span>
+            <span className="flex items-center gap-2 text-[12.5px] text-fg-muted">{tr("settingsAppearancePage.akzent")} <ColorDot label={tr("settingsAppearancePage.akzent_des_eigenen_themes")} value={ct.accent} onChange={(v) => updateCustom({ accent: v })} /></span>
+            <span className="flex items-center gap-2 text-[12.5px] text-fg-muted">{tr("settingsAppearancePage.winkel")} <Slider label={tr("settingsAppearancePage.winkel")} value={ct.angle ?? 135} min={0} max={360} step={5} width={170} format={(v) => `${v}°`} onChange={(v) => updateCustom({ angle: v })} /></span>
+            <Button size="sm" onClick={saveCustom}>{tr("settingsAppearancePage.anwenden_speichern")}</Button>
           </div>
         </Collapse>
       </Group>
 
-      <Group title="Akzentfarbe" description={theme === "custom" ? "Beim eigenen Theme gilt dessen Akzentfarbe." : "Färbt Knöpfe, Auswahl und Hervorhebungen. „Theme“ nutzt die Farbe des gewählten Themes."}>
+      <Group title={tr("invoicesSettings.akzentfarbe")} description={theme === "custom" ? tr("settingsAppearancePage.beim_eigenen_theme_gilt_dessen") : tr("settingsAppearancePage.faerbt_knoepfe_auswahl_und_hervorhebungen")}>
         <div className="flex items-center gap-2.5 flex-wrap px-4 py-3.5">
-          <button onClick={() => pickAccent(null)} aria-pressed={!accent} title="Farbe des Themes"
+          <button onClick={() => pickAccent(null)} aria-pressed={!accent} title={tr("settingsAppearancePage.farbe_des_themes")}
             className="press h-8 px-3 rounded-full text-[12.5px] font-medium border border-[var(--separator)] bg-bg-3 text-fg-strong" style={!accent ? { boxShadow: "0 0 0 2px var(--brand)" } : undefined}>Theme</button>
           {ACCENTS.map((a) => (
             <button key={a.id} onClick={() => pickAccent(a.color)} aria-pressed={accent === a.color} aria-label={`Akzent ${a.label}`} title={a.label}
@@ -124,28 +125,38 @@ export default function AppearancePage({ item }: { item: SettingsItem }) {
             </button>
           ))}
           <span className="w-px h-6 bg-[var(--separator)] mx-1" />
-          <ColorDot label="Eigene Akzentfarbe" value={accent ?? "#6865f5"} onChange={(v) => { setAccent(v); applyAccent(v); }} />
-          {accent && !ACCENTS.some((a) => a.color === accent) && <Button size="sm" kind="secondary" onClick={() => pickAccent(accent)}>Übernehmen</Button>}
+          <ColorDot label={tr("settingsAppearancePage.eigene_akzentfarbe")} value={accent ?? "#6865f5"} onChange={(v) => { setAccent(v); applyAccent(v); }} />
+          {accent && !ACCENTS.some((a) => a.color === accent) && <Button size="sm" kind="secondary" onClick={() => pickAccent(accent)}>{tr("chatClaudeSessions.uebernehmen")}</Button>}
         </div>
       </Group>
 
-      <Group title="Text & Dichte">
-        <Row label="Schriftgröße" description="Skaliert die gesamte Oberfläche.">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] text-fg-muted">A</span>
-            <Slider label="Schriftgröße" value={fontScale} min={85} max={125} step={5} width={200} format={(v) => `${v} %`}
-              onChange={(v) => { setFontScale(v); document.documentElement.style.fontSize = `${v}%`; }} onCommit={(v) => savePrefs({ fontScale: v })} />
-          </div>
-        </Row>
-        <Row label="Kompakter Modus" description="Weniger Abstand zwischen Nachrichten.">
-          <Switch checked={compact} label="Kompakter Modus" onChange={async (x) => { setCompact(x); document.documentElement.dataset.compact = x ? "1" : ""; await savePrefs({ compact: x }); }} />
-        </Row>
-        <Row label="Bewegung reduzieren" description="Schaltet Übergänge und Animationen weitgehend ab. Die Systemeinstellung wird immer beachtet.">
-          <Switch checked={reduce} label="Bewegung reduzieren" onChange={async (x) => { setReduce(x); applyReduceMotion(x); await savePrefs({ reduceMotion: x }); }} />
+      <Group title={tr("appearance.language")} description={tr("appearance.languageDesc")}>
+        <Row label={tr("appearance.languageRow")} description={tr("appearance.languageRowDesc")}>
+          <Segmented<"auto" | "de" | "en"> value={hasStoredLang() ? getLang() : "auto"} options={[{ value: "auto", label: tr("appearance.langAuto") }, { value: "de", label: "Deutsch" }, { value: "en", label: "English" }]}
+            onChange={async (v) => {
+              await api("/me", { method: "PATCH", body: { prefs: { lang: v === "auto" ? null : v } } }).catch(() => {});
+              if (v === "auto") clearLang(); else setLang(v);
+            }} />
         </Row>
       </Group>
 
-      <Group title="App-Icon" flush description="Ändert das Tab-Symbol im Browser und das Fenster- bzw. Taskleisten-Icon der Desktop-App.">
+      <Group title={tr("settingsAppearancePage.text_dichte")}>
+        <Row label={tr("settingsAppearancePage.schriftgroesse")} description={tr("settingsAppearancePage.skaliert_die_gesamte_oberflaeche")}>
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] text-fg-muted">A</span>
+            <Slider label={tr("settingsAppearancePage.schriftgroesse")} value={fontScale} min={85} max={125} step={5} width={200} format={(v) => `${v} %`}
+              onChange={(v) => { setFontScale(v); document.documentElement.style.fontSize = `${v}%`; }} onCommit={(v) => savePrefs({ fontScale: v })} />
+          </div>
+        </Row>
+        <Row label={tr("settingsAppearancePage.kompakter_modus")} description={tr("settingsAppearancePage.weniger_abstand_zwischen_nachrichten")}>
+          <Switch checked={compact} label={tr("settingsAppearancePage.kompakter_modus")} onChange={async (x) => { setCompact(x); document.documentElement.dataset.compact = x ? "1" : ""; await savePrefs({ compact: x }); }} />
+        </Row>
+        <Row label={tr("settingsAppearancePage.bewegung_reduzieren")} description={tr("settingsAppearancePage.schaltet_uebergaenge_und_animationen_weitgehend")}>
+          <Switch checked={reduce} label={tr("settingsAppearancePage.bewegung_reduzieren")} onChange={async (x) => { setReduce(x); applyReduceMotion(x); await savePrefs({ reduceMotion: x }); }} />
+        </Row>
+      </Group>
+
+      <Group title={tr("settingsAppearancePage.app_icon")} flush description={tr("settingsAppearancePage.aendert_das_tab_symbol_im")}>
         <div className="grid grid-cols-8 gap-1 p-2.5">
           {APP_ICONS.map((i) => (
             <ChoiceCard key={i.id} selected={appIcon === i.id} onClick={async () => { applyAppIcon(i.id); await savePrefs({ appIcon: i.id }); }} layoutGroup="app-icon" label={i.label}>

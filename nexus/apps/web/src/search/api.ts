@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "../api";
 import type { SearchHit, SearchResponse, SearchType } from "./types";
@@ -41,7 +42,7 @@ export function useRemoteSearch(guildId: string | null | undefined, text: string
         setState({ status: "done", hits: data.results, counts: data.counts, error: null, query: q });
       } catch (e: any) {
         if (e?.name === "AbortError" || mine !== seq.current) return;
-        const msg = e instanceof ApiError && e.status === 429 ? e.message : e instanceof ApiError && e.status === 403 ? "Du hast hier keinen Zugriff auf die Suche." : "Die Suche ist gerade nicht erreichbar.";
+        const msg = e instanceof ApiError && e.status === 429 ? e.message : e instanceof ApiError && e.status === 403 ? tr("searchapi.du_hast_hier_keinen_zugriff") : tr("searchapi.die_suche_ist_gerade_nicht");
         setState({ status: "error", hits: [], counts: {}, error: msg, query: q });
       }
     }, debounceMs);

@@ -1,15 +1,16 @@
+import { t as tr } from "../i18n";
 import { useEffect, useState } from "react";
 import { ConnectionQuality, Track, type Participant } from "livekit-client";
 
 export const QUALITY: Record<string, { bars: number; label: string; color: string }> = {
-  [ConnectionQuality.Excellent]: { bars: 3, label: "Ausgezeichnet", color: "var(--ok)" },
-  [ConnectionQuality.Good]: { bars: 2, label: "Gut", color: "var(--ok)" },
-  [ConnectionQuality.Poor]: { bars: 1, label: "Schwach", color: "var(--warn)" },
-  [ConnectionQuality.Lost]: { bars: 0, label: "Unterbrochen", color: "var(--danger)" },
+  [ConnectionQuality.Excellent]: { bars: 3, label: tr("callQuality.ausgezeichnet"), color: "var(--ok)" },
+  [ConnectionQuality.Good]: { bars: 2, label: tr("callQuality.gut"), color: "var(--ok)" },
+  [ConnectionQuality.Poor]: { bars: 1, label: tr("callQuality.schwach"), color: "var(--warn)" },
+  [ConnectionQuality.Lost]: { bars: 0, label: tr("callQuality.unterbrochen"), color: "var(--danger)" },
 };
 
 export function QualityIndicator({ q, withLabel, onDark }: { q: ConnectionQuality; withLabel?: boolean; onDark?: boolean }) {
-  const info = QUALITY[q] ?? { bars: 3, label: "Wird gemessen", color: onDark ? "rgb(255 255 255 / .7)" : "var(--fg-muted)" };
+  const info = QUALITY[q] ?? { bars: 3, label: tr("callQuality.wird_gemessen"), color: onDark ? "rgb(255 255 255 / .7)" : "var(--fg-muted)" };
   return (
     <span className={`inline-flex items-center gap-1.5 text-[12px] ${onDark ? "text-white/85" : "text-fg-muted"}`} title={`Verbindung: ${info.label}`} aria-label={`Verbindung: ${info.label}`}>
       <span className="inline-flex items-end gap-[2px] h-3">
@@ -50,15 +51,15 @@ export function useAudioStats(p: Participant, local: boolean, active: boolean): 
 
 export function QualityDetails({ p, local }: { p: Participant; local: boolean }) {
   const s = useAudioStats(p, local, true);
-  const info = QUALITY[p.connectionQuality] ?? { label: "Wird gemessen" };
+  const info = QUALITY[p.connectionQuality] ?? { label: tr("callQuality.wird_gemessen") };
   const row = (l: string, v: string | undefined) => <div className="flex justify-between gap-6"><span className="text-fg-muted">{l}</span><span className="tabular-nums text-fg-strong">{v ?? "–"}</span></div>;
   return (
     <div className="text-[12.5px] space-y-1 min-w-44" data-testid="quality-details">
-      <div className="flex justify-between gap-6 mb-1"><span className="font-semibold text-fg-strong">Verbindung</span><span style={{ color: (QUALITY[p.connectionQuality] ?? { color: "var(--fg-muted)" }).color }}>{info.label}</span></div>
-      {row(local ? "Senderate" : "Empfangsrate", s?.kbps != null ? `${s.kbps.toFixed(0)} kbit/s` : undefined)}
-      {row("Paketverlust", s?.loss != null ? `${s.loss.toFixed(1)} %` : undefined)}
+      <div className="flex justify-between gap-6 mb-1"><span className="font-semibold text-fg-strong">{tr("callQuality.verbindung")}</span><span style={{ color: (QUALITY[p.connectionQuality] ?? { color: "var(--fg-muted)" }).color }}>{info.label}</span></div>
+      {row(local ? tr("callQuality.senderate") : tr("callQuality.empfangsrate"), s?.kbps != null ? `${s.kbps.toFixed(0)} kbit/s` : undefined)}
+      {row(tr("callQuality.paketverlust"), s?.loss != null ? `${s.loss.toFixed(1)} %` : undefined)}
       {row("Jitter", s?.jitter != null ? `${s.jitter.toFixed(0)} ms` : undefined)}
-      {local && row("Laufzeit", s?.rtt != null ? `${s.rtt.toFixed(0)} ms` : undefined)}
+      {local && row(tr("callQuality.laufzeit"), s?.rtt != null ? `${s.rtt.toFixed(0)} ms` : undefined)}
     </div>
   );
 }

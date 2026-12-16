@@ -1,4 +1,5 @@
 // Modul „Kunden & Deals“: Pipeline | Kontakte | Firmen.
+import { t as tr } from "../../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BarChart3, Building2, CheckSquare, Download, FileText, GitMerge, Handshake, Layers, Search, Upload, UserPlus, Users2, Plus, TrendingUp, Trophy, Target } from "lucide-react";
 import { Button, IconButton, Segmented, Tabs, Stat, StatGrid, useIsMobile } from "../../components/ui";
@@ -51,35 +52,35 @@ export default function View({ guild }: { guild: any }) {
   const contacts = useHubData<any[]>(gid, ["crm"], tab === "contacts" ? `/guilds/${gid}/contacts${qs}` : null, []);
   const companies = useHubData<any[]>(gid, ["crm"], tab === "companies" ? `/guilds/${gid}/companies${qs}` : null, []);
 
-  const newLabel = tab === "pipeline" ? "Deal" : tab === "contacts" ? "Kontakt" : "Firma";
+  const newLabel = tab === "pipeline" ? "Deal" : tab === "contacts" ? tr("calendarEventDialog.kontakt") : "Firma";
   const hasNew = tab === "pipeline" || tab === "contacts" || tab === "companies";
   return (
     <div className="flex-1 flex flex-col min-h-0 min-w-0">
-      <ModuleHeader icon={<Users2 size={17} />} color="#0a84ff" title="Kunden & Deals">
+      <ModuleHeader icon={<Users2 size={17} />} color="#0a84ff" title={tr("crmView.kunden_deals")}>
         {tab === "pipeline" && <>
-          <IconButton label="Deals als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/deals/export.csv`, "deals.csv")}><Download size={16} /></IconButton>
+          <IconButton label={tr("crmView.deals_als_csv_exportieren")} onClick={() => downloadCsv(`/guilds/${gid}/deals/export.csv`, "deals.csv")}><Download size={16} /></IconButton>
         </>}
         {tab === "contacts" && <>
-          <IconButton label="Doppelte Kontakte finden" onClick={() => setDups("contacts")}><GitMerge size={16} /></IconButton>
-          <IconButton label="CSV importieren" onClick={() => setModal({ kind: "import" })}><Upload size={16} /></IconButton>
-          <IconButton label="Als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/contacts/export.csv`, "kontakte.csv")}><Download size={16} /></IconButton>
+          <IconButton label={tr("crmView.doppelte_kontakte_finden")} onClick={() => setDups("contacts")}><GitMerge size={16} /></IconButton>
+          <IconButton label={tr("crmView.csv_importieren")} onClick={() => setModal({ kind: "import" })}><Upload size={16} /></IconButton>
+          <IconButton label={tr("insights.als_csv_exportieren")} onClick={() => downloadCsv(`/guilds/${gid}/contacts/export.csv`, "kontakte.csv")}><Download size={16} /></IconButton>
         </>}
         {tab === "companies" && <>
-          <IconButton label="Doppelte Firmen finden" onClick={() => setDups("companies")}><GitMerge size={16} /></IconButton>
-          <IconButton label="Firmen-CSV importieren" onClick={() => setModal({ kind: "company-import" })}><Upload size={16} /></IconButton>
-          <IconButton label="Als CSV exportieren" onClick={() => downloadCsv(`/guilds/${gid}/companies/export.csv`, "firmen.csv")}><Download size={16} /></IconButton>
+          <IconButton label={tr("crmView.doppelte_firmen_finden")} onClick={() => setDups("companies")}><GitMerge size={16} /></IconButton>
+          <IconButton label={tr("crmView.firmen_csv_importieren")} onClick={() => setModal({ kind: "company-import" })}><Upload size={16} /></IconButton>
+          <IconButton label={tr("insights.als_csv_exportieren")} onClick={() => downloadCsv(`/guilds/${gid}/companies/export.csv`, "firmen.csv")}><Download size={16} /></IconButton>
         </>}
         {hasNew && <Button icon={<Plus size={15} />} onClick={() => setModal({ kind: tab === "pipeline" ? "deal" : tab === "contacts" ? "contact" : "company" })} title={`${newLabel} anlegen (N)`}>{newLabel}</Button>}
       </ModuleHeader>
 
       <div className="px-4 md:px-5 pt-2 flex items-end gap-x-4 gap-y-2 flex-wrap">
-        <div className="max-w-full overflow-x-auto [scrollbar-width:none]"><Tabs value={tab} onChange={setTab} tabs={[{ value: "pipeline", label: "Pipeline" }, { value: "contacts", label: "Kontakte" }, { value: "companies", label: "Firmen" }, { value: "tasks", label: "Aufgaben" }, { value: "templates", label: "Vorlagen" }]} /></div>
+        <div className="max-w-full overflow-x-auto [scrollbar-width:none]"><Tabs value={tab} onChange={setTab} tabs={[{ value: "pipeline", label: "Pipeline" }, { value: "contacts", label: tr("crmView.kontakte") }, { value: "companies", label: tr("crmView.firmen") }, { value: "tasks", label: tr("crmDetail.aufgaben") }, { value: "templates", label: tr("crmView.vorlagen") }]} /></div>
         <div className="flex-1 max-md:hidden" />
-        {tab === "pipeline" && <div className="pb-1.5 max-md:ml-auto"><Segmented size="sm" value={onlyOpen} onChange={setOnlyOpen} options={[{ value: "all", label: "Alle" }, { value: "mine", label: "Meine" }]} /></div>}
+        {tab === "pipeline" && <div className="pb-1.5 max-md:ml-auto"><Segmented size="sm" value={onlyOpen} onChange={setOnlyOpen} options={[{ value: "all", label: tr("commandPalette.alle") }, { value: "mine", label: tr("crmView.meine") }]} /></div>}
         {(tab === "pipeline" || tab === "contacts" || tab === "companies") && <div className="relative w-full md:w-[240px] order-last md:order-none pb-1.5">
           <Search size={15} className="absolute left-3 top-[calc(50%-3px)] -translate-y-1/2 text-fg-subtle pointer-events-none" />
           <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQ("")}
-            placeholder={tab === "pipeline" ? "Deals suchen …" : tab === "contacts" ? "Name, E-Mail, Firma …" : "Firmen suchen …"} className="field h-10 md:h-8 pl-9 text-[13px]" aria-label="Suchen" />
+            placeholder={tab === "pipeline" ? tr("crmView.deals_suchen") : tab === "contacts" ? tr("crmView.name_e_mail_firma") : tr("crmView.firmen_suchen")} className="field h-10 md:h-8 pl-9 text-[13px]" aria-label={tr("chatChatPanel.suchen")} />
         </div>}
       </div>
 
@@ -90,13 +91,13 @@ export default function View({ guild }: { guild: any }) {
               {pls.pipelines.length > 1 && pipeline && <Segmented size="sm" value={pipeline.id} onChange={(v) => { setPipelineId(v); localStorage.setItem("nexus.crm.pipeline", v); }} options={pls.pipelines.map((p) => ({ value: p.id, label: p.name }))} />}
             </div>
             <div className="flex-1" />
-            <Button kind={forecast ? "secondary" : "ghost"} size="sm" icon={<BarChart3 size={14} />} onClick={() => setForecast(!forecast)} aria-pressed={forecast}>Prognose</Button>
+            <Button kind={forecast ? "secondary" : "ghost"} size="sm" icon={<BarChart3 size={14} />} onClick={() => setForecast(!forecast)} aria-pressed={forecast}>{tr("crmView.prognose")}</Button>
             <Button kind="ghost" size="sm" icon={<Layers size={14} />} onClick={() => setManage(true)}>Pipelines</Button>
           </div>
           <Kpis summary={pipeline && summary.data?.pipelines?.length > 1 ? { ...summary.data, ...summary.data.pipelines.find((x: any) => x.id === pipeline.id), wonThisMonthCents: summary.data.wonThisMonthCents, wonThisMonthCount: summary.data.wonThisMonthCount } : summary.data} />
           {forecast && <ForecastCard guildId={gid} pipelineId={pipeline?.id} onClose={() => setForecast(false)} />}
           {!deals.loading && !deals.data.length && !dq ? (
-            <div className="flex-1 overflow-y-auto flex items-center justify-center"><HubEmpty icon={<Handshake size={28} />} color="#0a84ff" title="Deine Pipeline ist noch leer" text="Lege deinen ersten Deal an und zieh ihn durch die Phasen – vom Lead bis zum Abschluss." actions={<Button icon={<Plus size={15} />} onClick={() => setModal({ kind: "deal" })}>Ersten Deal anlegen</Button>} /></div>
+            <div className="flex-1 overflow-y-auto flex items-center justify-center"><HubEmpty icon={<Handshake size={28} />} color="#0a84ff" title={tr("crmView.deine_pipeline_ist_noch_leer")} text={tr("crmView.lege_deinen_ersten_deal_an")} actions={<Button icon={<Plus size={15} />} onClick={() => setModal({ kind: "deal" })}>{tr("crmView.ersten_deal_anlegen")}</Button>} /></div>
           ) : (
             <Pipeline guildId={gid} stages={pipeline?.stages ?? []} loading={deals.loading || !pipeline} deals={onlyOpen === "mine" ? deals.data.filter((d) => d.owner_id === meId()) : deals.data} setDeals={(d) => deals.setData(onlyOpen === "mine" ? mergeDeals(deals.data, d) : d)}
               onOpen={(d) => setOpen({ kind: "deal", id: d.id })} onNew={(stage) => setModal({ kind: "deal", stage })} onLost={setLost} />
@@ -128,7 +129,7 @@ function Kpis({ summary }: { summary: any }) {
   const loading = !summary;
   const mobile = useIsMobile();
   const mini = [
-    { l: "Pipeline", v: summary?.pipelineCents, c: "#0a84ff" }, { l: "Gewichtet", v: summary?.weightedCents, c: "#bf5af2" }, { l: "Gewonnen", v: summary?.wonThisMonthCents, c: "#30d158" },
+    { l: "Pipeline", v: summary?.pipelineCents, c: "#0a84ff" }, { l: tr("crmView.gewichtet"), v: summary?.weightedCents, c: "#bf5af2" }, { l: tr("crmPlus.gewonnen"), v: summary?.wonThisMonthCents, c: "#30d158" },
   ];
   if (mobile) return (
     <div className="px-4 py-3 grid grid-cols-3 gap-2">
@@ -143,9 +144,9 @@ function Kpis({ summary }: { summary: any }) {
   return (
     <div className="px-5 py-3">
       <StatGrid min={190}>
-        <div {...rise(0)}><Stat className="h-full" icon={TrendingUp} color="#0a84ff" label="Offene Pipeline" loading={loading} value={summary && <CountUp value={summary.pipelineCents} format={(n) => eur0(n)} />} hint={summary ? `${summary.openCount} ${summary.openCount === 1 ? "Deal" : "Deals"}` : ""} /></div>
-        <div {...rise(1)}><Stat className="h-full" icon={Target} color="#bf5af2" label="Gewichtet" loading={loading} value={summary && <CountUp value={summary.weightedCents} format={(n) => eur0(n)} />} hint="nach Wahrscheinlichkeit" /></div>
-        <div {...rise(2)}><Stat className="h-full" icon={Trophy} color="#30d158" label="Gewonnen im Monat" loading={loading} value={summary && <CountUp value={summary.wonThisMonthCents} format={(n) => eur0(n)} />} hint={summary ? `${summary.wonThisMonthCount} ${summary.wonThisMonthCount === 1 ? "Deal" : "Deals"}` : ""} /></div>
+        <div {...rise(0)}><Stat className="h-full" icon={TrendingUp} color="#0a84ff" label={tr("crmView.offene_pipeline")} loading={loading} value={summary && <CountUp value={summary.pipelineCents} format={(n) => eur0(n)} />} hint={summary ? `${summary.openCount} ${summary.openCount === 1 ? "Deal" : "Deals"}` : ""} /></div>
+        <div {...rise(1)}><Stat className="h-full" icon={Target} color="#bf5af2" label={tr("crmView.gewichtet")} loading={loading} value={summary && <CountUp value={summary.weightedCents} format={(n) => eur0(n)} />} hint={tr("crmView.nach_wahrscheinlichkeit")} /></div>
+        <div {...rise(2)}><Stat className="h-full" icon={Trophy} color="#30d158" label={tr("crmView.gewonnen_im_monat")} loading={loading} value={summary && <CountUp value={summary.wonThisMonthCents} format={(n) => eur0(n)} />} hint={summary ? `${summary.wonThisMonthCount} ${summary.wonThisMonthCount === 1 ? "Deal" : "Deals"}` : ""} /></div>
       </StatGrid>
     </div>
   );
@@ -176,8 +177,8 @@ function TableShell({ children, loading, empty }: { children: React.ReactNode; l
 function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onNew, onImport }: { gid: string; rows: any[]; loading: boolean; tag: string | null; setTag: (t: string | null) => void; searching: boolean; onOpen: (c: any) => void; onNew: () => void; onImport: () => void }) {
   const mobile = useIsMobile();
   const list = tag ? rows.filter((r) => r.tags?.includes(tag)) : rows;
-  const empty = !rows.length ? (searching ? <HubEmpty compact icon={<Search size={26} />} color="#0a84ff" title="Nichts gefunden" text="Versuch es mit einem anderen Suchbegriff." />
-    : <HubEmpty icon={<UserPlus size={28} />} color="#0a84ff" title="Noch keine Kontakte" text="Leg Kontakte an oder importiere sie als CSV aus Excel oder deinem alten CRM." actions={<><Button icon={<Plus size={15} />} onClick={onNew}>Kontakt anlegen</Button><Button kind="secondary" icon={<Upload size={15} />} onClick={onImport}>CSV importieren</Button></>} />) : null;
+  const empty = !rows.length ? (searching ? <HubEmpty compact icon={<Search size={26} />} color="#0a84ff" title={tr("chatChatDialogs.nichts_gefunden")} text={tr("crmView.versuch_es_mit_einem_anderen")} />
+    : <HubEmpty icon={<UserPlus size={28} />} color="#0a84ff" title={tr("crmView.noch_keine_kontakte")} text={tr("crmView.leg_kontakte_an_oder_importiere")} actions={<><Button icon={<Plus size={15} />} onClick={onNew}>{tr("crmView.kontakt_anlegen")}</Button><Button kind="secondary" icon={<Upload size={15} />} onClick={onImport}>{tr("crmView.csv_importieren")}</Button></>} />) : null;
   return (
     <TableShell loading={loading && !rows.length} empty={empty}>
       <TagFilter rows={rows} tag={tag} setTag={setTag} />
@@ -194,7 +195,7 @@ function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onN
       ) : (
       <div className="surface overflow-hidden">
         <table className="w-full">
-          <thead><tr className="border-b border-[var(--separator)]"><th className={TH}>Name</th><th className={TH}>Firma</th><th className={TH}>E-Mail</th><th className={TH}>Telefon</th><th className={TH}>Tags</th><th className={TH}>Letzte Aktivität</th><th className={TH} /></tr></thead>
+          <thead><tr className="border-b border-[var(--separator)]"><th className={TH}>Name</th><th className={TH}>{tr("crmDetail.firma")}</th><th className={TH}>{tr("crmDetail.e_mail")}</th><th className={TH}>{tr("crmDetail.telefon")}</th><th className={TH}>Tags</th><th className={TH}>{tr("crmView.letzte_aktivitaet")}</th><th className={TH} /></tr></thead>
           <tbody>
             {list.map((c) => (
                 <tr key={c.id} onClick={() => onOpen(c)} className="border-b border-[var(--separator)] last:border-0 hover:bg-bg-hover cursor-pointer transition-colors" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen(c)}>
@@ -211,7 +212,7 @@ function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onN
         </table>
       </div>
       )}
-      <div className="text-[12px] text-fg-muted mt-2">{list.length} {list.length === 1 ? "Kontakt" : "Kontakte"}</div>
+      <div className="text-[12px] text-fg-muted mt-2">{list.length} {list.length === 1 ? tr("calendarEventDialog.kontakt") : tr("crmView.kontakte")}</div>
     </TableShell>
   );
 }
@@ -219,8 +220,8 @@ function ContactsTable({ gid, rows, loading, tag, setTag, searching, onOpen, onN
 function CompaniesTable({ rows, loading, tag, setTag, searching, onOpen, onNew }: { rows: any[]; loading: boolean; tag: string | null; setTag: (t: string | null) => void; searching: boolean; onOpen: (c: any) => void; onNew: () => void }) {
   const mobile = useIsMobile();
   const list = tag ? rows.filter((r) => r.tags?.includes(tag)) : rows;
-  const empty = !rows.length ? (searching ? <HubEmpty compact icon={<Search size={26} />} color="#0a84ff" title="Nichts gefunden" text="Versuch es mit einem anderen Suchbegriff." />
-    : <HubEmpty icon={<Building2 size={28} />} color="#0a84ff" title="Noch keine Firmen" text="Firmen bündeln Kontakte, Deals und Rechnungen eines Kunden." actions={<Button icon={<Plus size={15} />} onClick={onNew}>Firma anlegen</Button>} />) : null;
+  const empty = !rows.length ? (searching ? <HubEmpty compact icon={<Search size={26} />} color="#0a84ff" title={tr("chatChatDialogs.nichts_gefunden")} text={tr("crmView.versuch_es_mit_einem_anderen")} />
+    : <HubEmpty icon={<Building2 size={28} />} color="#0a84ff" title={tr("crmView.noch_keine_firmen")} text={tr("crmView.firmen_buendeln_kontakte_deals_und")} actions={<Button icon={<Plus size={15} />} onClick={onNew}>{tr("crmView.firma_anlegen")}</Button>} />) : null;
   return (
     <TableShell loading={loading && !rows.length} empty={empty}>
       <TagFilter rows={rows} tag={tag} setTag={setTag} />
@@ -237,7 +238,7 @@ function CompaniesTable({ rows, loading, tag, setTag, searching, onOpen, onNew }
       ) : (
       <div className="surface overflow-hidden">
         <table className="w-full">
-          <thead><tr className="border-b border-[var(--separator)]"><th className={TH}>Firma</th><th className={TH}>Ort</th><th className={TH}>Kontakte</th><th className={`${TH} text-right`}>Offene Deals</th><th className={`${TH} text-right`}>Gewonnen</th><th className={TH}>Tags</th></tr></thead>
+          <thead><tr className="border-b border-[var(--separator)]"><th className={TH}>{tr("crmDetail.firma")}</th><th className={TH}>{tr("calendarEventDialog.ort")}</th><th className={TH}>{tr("crmView.kontakte")}</th><th className={`${TH} text-right`}>{tr("crmView.offene_deals")}</th><th className={`${TH} text-right`}>{tr("crmPlus.gewonnen")}</th><th className={TH}>Tags</th></tr></thead>
           <tbody>
             {list.map((c) => (
               <tr key={c.id} onClick={() => onOpen(c)} className="border-b border-[var(--separator)] last:border-0 hover:bg-bg-hover cursor-pointer transition-colors" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen(c)}>
@@ -253,7 +254,7 @@ function CompaniesTable({ rows, loading, tag, setTag, searching, onOpen, onNew }
         </table>
       </div>
       )}
-      <div className="text-[12px] text-fg-muted mt-2">{list.length} {list.length === 1 ? "Firma" : "Firmen"}</div>
+      <div className="text-[12px] text-fg-muted mt-2">{list.length} {list.length === 1 ? tr("crmDetail.firma") : tr("crmView.firmen")}</div>
     </TableShell>
   );
 }

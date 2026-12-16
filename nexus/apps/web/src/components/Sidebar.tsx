@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Hash, Volume2, Megaphone, MessagesSquare, Mic2, Database, FileText, HardDrive, Sparkles, ChevronDown, Plus, Settings, UserPlus, Users,
@@ -75,7 +76,7 @@ function GuildSidebar({ guild }: { guild: any }) {
           <span className={`truncate flex-1 text-[13.5px] ${u ? "font-semibold" : "font-medium"}`}>{c.name}</span>
           {u?.mention && <CountBadge n={u.count} />}
           {manage && (
-            <button aria-label="Kanal bearbeiten" onClick={(e) => { e.stopPropagation(); openModal("channelSettings", { channel: c, guild }); }}
+            <button aria-label={t("channelSettings.kanal_bearbeiten")} onClick={(e) => { e.stopPropagation(); openModal("channelSettings", { channel: c, guild }); }}
               className={`w-6 h-6 rounded-md flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover transition-opacity ${active ? "opacity-60 hover:opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
               <Settings size={13} />
             </button>
@@ -118,7 +119,7 @@ function GuildSidebar({ guild }: { guild: any }) {
             <motion.span animate={{ rotate: menu ? 180 : 0 }} transition={springSnappy} className="ml-auto flex opacity-70"><ChevronDown size={16} /></motion.span>
           </button>
           {can(guild.permissions, P.CREATE_INVITE) && (
-            <IconButton label="Leute einladen" size="sm" onClick={() => openModal("invite", { guild })} className={guild.banner_url ? "!text-white hover:!bg-white/15" : ""}><UserPlus size={16} /></IconButton>
+            <IconButton label={t("modals.leute_einladen")} size="sm" onClick={() => openModal("invite", { guild })} className={guild.banner_url ? "!text-white hover:!bg-white/15" : ""}><UserPlus size={16} /></IconButton>
           )}
         </div>
         <AnimatePresence>
@@ -128,13 +129,13 @@ function GuildSidebar({ guild }: { guild: any }) {
               <motion.div role="menu" className="absolute z-40 left-2 right-2 top-[52px] glass-strong rounded-xl p-1.5 text-[13.5px] origin-top"
                 initial={{ opacity: 0, scale: 0.94, y: -6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, y: -4, transition: tween(DUR.fast) }} transition={spring}
                 onClick={() => setMenu(false)}>
-                {can(guild.permissions, P.CREATE_INVITE) && <MenuItem icon={UserPlus} label="Leute einladen" accent onClick={() => openModal("invite", { guild })} />}
-                {can(guild.permissions, P.MANAGE_GUILD) && <MenuItem icon={Settings} label="Server-Einstellungen" onClick={() => openModal("guildSettings", { guild })} />}
-                {can(guild.permissions, P.MANAGE_GUILD) && <MenuItem icon={BarChart3} label="Server-Statistiken" onClick={() => openModal("guildSettings", { guild, tab: "insights" })} />}
-                {manage && <MenuItem icon={Plus} label="Kanal erstellen" onClick={() => openModal("createChannel", { guild })} />}
-                <MenuItem icon={Pencil} label="Server-Profil bearbeiten" onClick={() => openModal("guildProfile", { guild })} />
+                {can(guild.permissions, P.CREATE_INVITE) && <MenuItem icon={UserPlus} label={t("modals.leute_einladen")} accent onClick={() => openModal("invite", { guild })} />}
+                {can(guild.permissions, P.MANAGE_GUILD) && <MenuItem icon={Settings} label={t("guildSettings.server_einstellungen")} onClick={() => openModal("guildSettings", { guild })} />}
+                {can(guild.permissions, P.MANAGE_GUILD) && <MenuItem icon={BarChart3} label={t("insights.server_statistiken")} onClick={() => openModal("guildSettings", { guild, tab: "insights" })} />}
+                {manage && <MenuItem icon={Plus} label={t("modals.kanal_erstellen")} onClick={() => openModal("createChannel", { guild })} />}
+                <MenuItem icon={Pencil} label={t("sidebar.server_profil_bearbeiten")} onClick={() => openModal("guildProfile", { guild })} />
                 <div className="h-px bg-[var(--separator)] my-1 mx-1.5" />
-                <MenuItem icon={LogOut} label="Server verlassen" danger onClick={() => openModal("leaveGuild", { guild })} />
+                <MenuItem icon={LogOut} label={t("sidebar.server_verlassen")} danger onClick={() => openModal("leaveGuild", { guild })} />
               </motion.div>
             </>
           )}
@@ -181,7 +182,7 @@ function GuildSidebar({ guild }: { guild: any }) {
             <div key={cat.id} className="mt-2">
               <SectionHeader label={cat.name} open={open} onToggle={() => toggle(cat.id)}
                 action={manage ? (
-                  <button aria-label="Kanal hinzufügen" onClick={() => openModal("createChannel", { guild, parentId: cat.id })}
+                  <button aria-label={t("sidebar.kanal_hinzufuegen")} onClick={() => openModal("createChannel", { guild, parentId: cat.id })}
                     className="w-5 h-5 rounded flex items-center justify-center hover:bg-bg-hover hover:text-fg-strong"><Plus size={14} /></button>
                 ) : undefined} />
               <Collapse open={open}><div className="pt-0.5">{children.map(row)}</div></Collapse>
@@ -210,21 +211,21 @@ function DmSidebar() {
       <div className="h-14 px-2.5 flex items-center shrink-0" style={{ borderBottom: "1px solid var(--separator)" }}>
         <button onClick={openPalette} className="w-full h-9 px-2.5 rounded-[10px] flex items-center gap-2 text-[13px] text-fg-subtle bg-[var(--field-bg)] border border-[var(--field-border)] hover:border-[var(--field-border-hover)] transition-colors">
           <Search size={15} className="shrink-0" />
-          <span className="flex-1 text-left truncate">Suchen …</span>
+          <span className="flex-1 text-left truncate">{t("sidebar.suchen")}</span>
           <span className="flex gap-0.5"><Kbd>{MOD}</Kbd><Kbd>K</Kbd></span>
         </button>
       </div>
       <div className="flex-1 overflow-y-auto py-2">
         <div onClick={() => select(null, null)} data-active={!channelId} className={`row-interactive mx-2 px-2 h-9 flex items-center gap-2.5 cursor-pointer ${!channelId ? "" : "text-fg-muted hover:text-fg"}`}>
-          <span className="w-6 h-6 rounded-[7px] flex items-center justify-center bg-bg-3"><Home size={14} /></span><span className="font-medium text-[13.5px]">Startseite</span>
+          <span className="w-6 h-6 rounded-[7px] flex items-center justify-center bg-bg-3"><Home size={14} /></span><span className="font-medium text-[13.5px]">{t("commandPalette.startseite")}</span>
         </div>
         <div onClick={openClaude} className="row-interactive mx-2 px-2 h-9 flex items-center gap-2.5 cursor-pointer text-fg-muted hover:text-fg">
           <span className="w-6 h-6 rounded-[7px] flex items-center justify-center text-white" style={{ background: "linear-gradient(135deg,#e8926f,#c4623e)" }}><Sparkles size={13} /></span>
-          <span className="font-medium text-[13.5px]">Mit Claude chatten</span>
+          <span className="font-medium text-[13.5px]">{t("sidebar.mit_claude_chatten")}</span>
         </div>
         <div className="flex items-center justify-between pl-4 pr-2.5 mt-4 mb-1">
-          <span className="section-label">Direktnachrichten</span>
-          <IconButton label="Neue Direktnachricht" size="sm" onClick={() => openModal("newDm")} className="!w-6 !h-6"><Plus size={14} /></IconButton>
+          <span className="section-label">{t("serverBar.direktnachrichten")}</span>
+          <IconButton label={t("sidebar.neue_direktnachricht")} size="sm" onClick={() => openModal("newDm")} className="!w-6 !h-6"><Plus size={14} /></IconButton>
         </div>
         <div className="stagger">
           {dms.map((d, i) => {
@@ -241,7 +242,7 @@ function DmSidebar() {
                 <div className="min-w-0 flex-1">
                   <div className={`truncate text-[13.5px] ${unread[d.id] ? "font-semibold" : "font-medium"}`}>{name}</div>
                   <div className="text-[11.5px] text-fg-subtle truncate">
-                    {d.type === "group_dm" ? `${(d.recipients?.length ?? 0) + 1} Mitglieder` : other?.is_bot ? "KI-Teammitglied" : other?.custom_status || (st === "offline" ? "Offline" : st === "idle" ? "Abwesend" : st === "dnd" ? "Bitte nicht stören" : "Online")}
+                    {d.type === "group_dm" ? `${(d.recipients?.length ?? 0) + 1} Mitglieder` : other?.is_bot ? t("chatComposer.ki_teammitglied") : other?.custom_status || (st === "offline" ? "Offline" : st === "idle" ? t("sidebar.abwesend") : st === "dnd" ? t("sidebar.bitte_nicht_stoeren") : "Online")}
                   </div>
                 </div>
                 {unread[d.id] && <CountBadge n={unread[d.id].count} />}

@@ -1,4 +1,5 @@
 // Detail-Schublade für Kontakt, Firma oder Deal – mit Timeline und Schnellaktionen.
+import { t as tr } from "../../i18n";
 import { useEffect, useState, type ReactNode } from "react";
 import { Building2, CalendarClock, CheckSquare, FileText, Globe, Mail, MapPin, MessageSquare, Pencil, Phone, Plus, StickyNote, Trash2, Users, Video, Cake, Tag, Sparkles, Receipt } from "lucide-react";
 import { api } from "../../api";
@@ -12,11 +13,11 @@ import { SendTemplateModal } from "./Templates";
 export type RecordRef = { kind: "contact" | "company" | "deal"; id: string };
 
 const ACT = {
-  note: { label: "Notiz", icon: StickyNote, color: "#ffd60a" },
-  call: { label: "Anruf", icon: Phone, color: "#30d158" },
-  email: { label: "E-Mail", icon: Mail, color: "#0a84ff" },
+  note: { label: tr("crmDetail.notiz"), icon: StickyNote, color: "#ffd60a" },
+  call: { label: tr("crmDetail.anruf"), icon: Phone, color: "#30d158" },
+  email: { label: tr("crmDetail.e_mail"), icon: Mail, color: "#0a84ff" },
   meeting: { label: "Meeting", icon: Video, color: "#bf5af2" },
-  task: { label: "Aufgabe", icon: CheckSquare, color: "#ff9f0a" },
+  task: { label: tr("calendarEventDialog.aufgabe"), icon: CheckSquare, color: "#ff9f0a" },
   system: { label: "System", icon: Sparkles, color: "#8e8e93" },
 } as const;
 const DOC_STATUS: Record<string, [string, any]> = {
@@ -37,9 +38,9 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
   const [mailing, setMailing] = useState(false);
 
   const del = async () => {
-    const what = record.kind === "contact" ? "Kontakt" : record.kind === "company" ? "Firma" : "Deal";
-    if (!(await confirmDialog({ title: `${what} löschen?`, text: "Aktivitäten werden mitgelöscht. Das lässt sich nicht rückgängig machen.", confirm: "Löschen", danger: true }))) return;
-    try { await api(path, { method: "DELETE" }); toast(`${what} gelöscht`, { kind: "success" }); onClose(); } catch (e: any) { toast(e.message, { kind: "error" }); }
+    const what = record.kind === "contact" ? tr("calendarEventDialog.kontakt") : record.kind === "company" ? tr("crmDetail.firma") : "Deal";
+    if (!(await confirmDialog({ title: tr("crmDetail.what_loeschen", { what }), text: tr("crmDetail.aktivitaeten_werden_mitgeloescht_das_laesst"), confirm: tr("chatChatPanel.loeschen"), danger: true }))) return;
+    try { await api(path, { method: "DELETE" }); toast(tr("crmDetail.what_geloescht", { what }), { kind: "success" }); onClose(); } catch (e: any) { toast(e.message, { kind: "error" }); }
   };
 
   const title = !data ? "" : record.kind === "contact" ? contactName(data) : record.kind === "company" ? data.name : data.title;
@@ -49,8 +50,8 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
   });
 
   return (
-    <Sheet title={record.kind === "contact" ? "Kontakt" : record.kind === "company" ? "Firma" : "Deal"} width={580} onClose={onClose}>
-      {loading && !data ? <div className="flex justify-center py-20"><Spinner size={22} /></div> : !data ? <div className="text-fg-muted">Nicht gefunden.</div> : (
+    <Sheet title={record.kind === "contact" ? tr("calendarEventDialog.kontakt") : record.kind === "company" ? tr("crmDetail.firma") : "Deal"} width={580} onClose={onClose}>
+      {loading && !data ? <div className="flex justify-center py-20"><Spinner size={22} /></div> : !data ? <div className="text-fg-muted">{tr("crmDetail.nicht_gefunden")}</div> : (
         <div className="-mt-1">
           {/* Kopf */}
           <div className="flex items-start gap-4">
@@ -61,7 +62,7 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
               <h2 className="text-[22px] font-semibold text-fg-strong tracking-tight leading-tight" style={{ fontFamily: "var(--font-display)" }}>{title}</h2>
               <div className="text-[13.5px] text-fg-muted mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
                 {record.kind === "contact" && <>{data.position && <span>{data.position}</span>}{data.company_name && <button className="text-brand hover:underline" onClick={() => onOpen({ kind: "company", id: data.company_id })}>{data.company_name}</button>}</>}
-                {record.kind === "company" && <>{data.industry && <span>{data.industry}</span>}{data.city && <span>· {data.city}</span>}{data.customer_no && <span>· Kd.-Nr. {data.customer_no}</span>}</>}
+                {record.kind === "company" && <>{data.industry && <span>{data.industry}</span>}{data.city && <span>· {data.city}</span>}{data.customer_no && <span>{tr("crmDetail.kd_nr_customer_no", { customer_no: data.customer_no })}</span>}</>}
                 {record.kind === "deal" && <><Badge tone="neutral"><span className="w-1.5 h-1.5 rounded-full" style={{ background: stageOf(data.stage).color }} />{stageOf(data.stage).label}</Badge><span className="tabular-nums font-semibold text-fg-strong">{eur(data.value_cents)}</span><span>· {data.probability} %</span></>}
               </div>
               {data.tags?.length > 0 && <div className="mt-2"><TagChips tags={data.tags} max={8} /></div>}
@@ -69,35 +70,35 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
           </div>
 
           <div className="flex flex-wrap gap-2 mt-4">
-            <Button size="sm" icon={<FileText size={14} />} onClick={quote}>Angebot erstellen</Button>
-            <Button size="sm" kind="secondary" icon={<Mail size={14} />} onClick={() => setMailing(true)}>Mit Vorlage mailen</Button>
+            <Button size="sm" icon={<FileText size={14} />} onClick={quote}>{tr("crmDetail.angebot_erstellen")}</Button>
+            <Button size="sm" kind="secondary" icon={<Mail size={14} />} onClick={() => setMailing(true)}>{tr("crmDetail.mit_vorlage_mailen")}</Button>
             {record.kind !== "deal" && <Button size="sm" kind="secondary" icon={<Plus size={14} />} onClick={() => setNewDeal(true)}>Deal</Button>}
-            {record.kind === "company" && <Button size="sm" kind="secondary" icon={<Users size={14} />} onClick={() => setNewContact(true)}>Kontakt</Button>}
+            {record.kind === "company" && <Button size="sm" kind="secondary" icon={<Users size={14} />} onClick={() => setNewContact(true)}>{tr("calendarEventDialog.kontakt")}</Button>}
             <div className="flex-1" />
-            <IconButton label="Bearbeiten" size="sm" onClick={() => setEdit(true)}><Pencil size={15} /></IconButton>
-            <IconButton label="Löschen" size="sm" tone="danger" onClick={del}><Trash2 size={15} /></IconButton>
+            <IconButton label={tr("chatMessageItem.bearbeiten")} size="sm" onClick={() => setEdit(true)}><Pencil size={15} /></IconButton>
+            <IconButton label={tr("chatChatPanel.loeschen")} size="sm" tone="danger" onClick={del}><Trash2 size={15} /></IconButton>
           </div>
 
           {/* Daten */}
           <div className="surface mt-4 p-1.5">
             {record.kind !== "deal" && <>
-              {data.email && <InfoRow icon={<Mail size={15} />} label="E-Mail"><a className="text-brand hover:underline" href={`mailto:${data.email}`}>{data.email}</a></InfoRow>}
-              {data.phone && <InfoRow icon={<Phone size={15} />} label="Telefon"><a className="text-brand hover:underline" href={`tel:${data.phone.replace(/[^\d+]/g, "")}`}>{data.phone}</a></InfoRow>}
+              {data.email && <InfoRow icon={<Mail size={15} />} label={tr("crmDetail.e_mail")}><a className="text-brand hover:underline" href={`mailto:${data.email}`}>{data.email}</a></InfoRow>}
+              {data.phone && <InfoRow icon={<Phone size={15} />} label={tr("crmDetail.telefon")}><a className="text-brand hover:underline" href={`tel:${data.phone.replace(/[^\d+]/g, "")}`}>{data.phone}</a></InfoRow>}
               {data.website && <InfoRow icon={<Globe size={15} />} label="Website"><a className="text-brand hover:underline" target="_blank" rel="noreferrer" href={/^https?:/.test(data.website) ? data.website : `https://${data.website}`}>{data.website}</a></InfoRow>}
-              {(data.street || data.city) && <InfoRow icon={<MapPin size={15} />} label="Adresse">{[data.street, [data.zip, data.city].filter(Boolean).join(" ")].filter(Boolean).join(", ")}</InfoRow>}
-              {data.vat_id && <InfoRow icon={<FileText size={15} />} label="USt-IdNr.">{data.vat_id}</InfoRow>}
-              {data.birthday && <InfoRow icon={<Cake size={15} />} label="Geburtstag">{fmtDate(data.birthday, { day: "numeric", month: "long" })}</InfoRow>}
-              {data.source && <InfoRow icon={<Tag size={15} />} label="Quelle">{data.source}</InfoRow>}
+              {(data.street || data.city) && <InfoRow icon={<MapPin size={15} />} label={tr("crmDetail.adresse")}>{[data.street, [data.zip, data.city].filter(Boolean).join(" ")].filter(Boolean).join(", ")}</InfoRow>}
+              {data.vat_id && <InfoRow icon={<FileText size={15} />} label={tr("crmDetail.ust_idnr")}>{data.vat_id}</InfoRow>}
+              {data.birthday && <InfoRow icon={<Cake size={15} />} label={tr("crmDetail.geburtstag")}>{fmtDate(data.birthday, { day: "numeric", month: "long" })}</InfoRow>}
+              {data.source && <InfoRow icon={<Tag size={15} />} label={tr("crmDetail.quelle")}>{data.source}</InfoRow>}
             </>}
             {record.kind === "deal" && <>
-              {data.company_name && <InfoRow icon={<Building2 size={15} />} label="Firma"><button className="text-brand hover:underline" onClick={() => onOpen({ kind: "company", id: data.company_id })}>{data.company_name}</button></InfoRow>}
-              {data.contact_name && <InfoRow icon={<Users size={15} />} label="Kontakt"><button className="text-brand hover:underline" onClick={() => onOpen({ kind: "contact", id: data.contact_id })}>{data.contact_name}</button>
-                {data.contact_email && <a className="ml-2 text-fg-muted hover:text-brand" href={`mailto:${data.contact_email}`} title="E-Mail schreiben"><Mail size={13} className="inline" /></a>}
-                {data.contact_phone && <a className="ml-1.5 text-fg-muted hover:text-brand" href={`tel:${data.contact_phone.replace(/[^\d+]/g, "")}`} title="Anrufen"><Phone size={13} className="inline" /></a>}</InfoRow>}
-              {data.expected_close && <InfoRow icon={<CalendarClock size={15} />} label="Abschluss">{fmtDate(data.expected_close)}</InfoRow>}
-              {data.lost_reason && <InfoRow icon={<MessageSquare size={15} />} label="Verlustgrund">{data.lost_reason}</InfoRow>}
+              {data.company_name && <InfoRow icon={<Building2 size={15} />} label={tr("crmDetail.firma")}><button className="text-brand hover:underline" onClick={() => onOpen({ kind: "company", id: data.company_id })}>{data.company_name}</button></InfoRow>}
+              {data.contact_name && <InfoRow icon={<Users size={15} />} label={tr("calendarEventDialog.kontakt")}><button className="text-brand hover:underline" onClick={() => onOpen({ kind: "contact", id: data.contact_id })}>{data.contact_name}</button>
+                {data.contact_email && <a className="ml-2 text-fg-muted hover:text-brand" href={`mailto:${data.contact_email}`} title={tr("crmDetail.e_mail_schreiben")}><Mail size={13} className="inline" /></a>}
+                {data.contact_phone && <a className="ml-1.5 text-fg-muted hover:text-brand" href={`tel:${data.contact_phone.replace(/[^\d+]/g, "")}`} title={tr("crmDetail.anrufen")}><Phone size={13} className="inline" /></a>}</InfoRow>}
+              {data.expected_close && <InfoRow icon={<CalendarClock size={15} />} label={tr("crmDetail.abschluss")}>{fmtDate(data.expected_close)}</InfoRow>}
+              {data.lost_reason && <InfoRow icon={<MessageSquare size={15} />} label={tr("crmDetail.verlustgrund")}>{data.lost_reason}</InfoRow>}
             </>}
-            <InfoRow icon={<span className="w-[15px] flex justify-center"><OwnerAvatar guildId={guildId} userId={data.owner_id} size={16} /></span>} label="Verantwortlich">{byId(data.owner_id)?.display_name ?? "–"}</InfoRow>
+            <InfoRow icon={<span className="w-[15px] flex justify-center"><OwnerAvatar guildId={guildId} userId={data.owner_id} size={16} /></span>} label={tr("crmDetail.verantwortlich")}>{byId(data.owner_id)?.display_name ?? "–"}</InfoRow>
             {data.notes && <div className="px-3 py-2.5 text-[13.5px] text-fg whitespace-pre-wrap border-t border-[var(--separator)] mt-1">{data.notes}</div>}
           </div>
 
@@ -118,10 +119,10 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
             </Section>
           )}
           {data.documents?.length > 0 && (
-            <Section title="Angebote & Rechnungen">
+            <Section title={tr("crmDetail.angebote_rechnungen")}>
               {data.documents.map((d: any) => (
                 <LinkRow key={d.id} onClick={() => { sessionStorage.setItem("nexus.invoices.open", d.id); openInvoicesWith(guildId, { kind: d.kind }); sessionStorage.removeItem("nexus.invoices.prefill"); }}
-                  left={<FileText size={16} className="text-fg-muted mx-1.5" />} title={d.number ?? (d.kind === "quote" ? "Angebot (Entwurf)" : "Rechnung (Entwurf)")} sub={fmtDate(d.issue_date)}
+                  left={<FileText size={16} className="text-fg-muted mx-1.5" />} title={d.number ?? (d.kind === "quote" ? tr("crmDetail.angebot_entwurf") : tr("crmDetail.rechnung_entwurf"))} sub={fmtDate(d.issue_date)}
                   right={<span className="flex items-center gap-2"><Badge tone={DOC_STATUS[d.status]?.[1]}>{DOC_STATUS[d.status]?.[0]}</Badge><span className="tabular-nums">{eur(d.gross_cents)}</span></span>} />
               ))}
             </Section>
@@ -129,9 +130,9 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
 
           {/* Timeline */}
           <div className="mt-6">
-            <div className="section-label mb-2">Aktivitäten</div>
+            <div className="section-label mb-2">{tr("crmDetail.aktivitaeten")}</div>
             <Composer guildId={guildId} record={record} onAdded={() => acts.reload()} />
-            <div className="mt-3 overflow-x-auto [scrollbar-width:none]"><Segmented size="sm" value={filter} onChange={setFilter} options={[{ value: "all", label: `Alle · ${acts.data.length}` }, { value: "note", label: "Notizen" }, { value: "call", label: "Anrufe" }, { value: "email", label: "E-Mails" }, { value: "task", label: "Aufgaben" }]} /></div>
+            <div className="mt-3 overflow-x-auto [scrollbar-width:none]"><Segmented size="sm" value={filter} onChange={setFilter} options={[{ value: "all", label: `Alle · ${acts.data.length}` }, { value: "note", label: tr("crmDetail.notizen") }, { value: "call", label: tr("designMobileNav.anrufe") }, { value: "email", label: tr("crmDetail.e_mails") }, { value: "task", label: tr("crmDetail.aufgaben") }]} /></div>
             <Timeline items={filter === "all" ? acts.data : acts.data.filter((a) => a.type === filter || (filter === "note" && a.type === "meeting"))} loading={acts.loading} guildId={guildId} record={record} onChange={acts.reload} />
           </div>
         </div>
@@ -185,13 +186,13 @@ function Composer({ guildId, record, onAdded }: { guildId: string; record: Recor
   return (
     <div className="surface p-3">
       <Segmented size="sm" value={type} onChange={setType} options={(["note", "call", "email", "meeting", "task"] as const).map((k) => ({ value: k, label: ACT[k].label }))} />
-      <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder={type === "call" ? "Worüber habt ihr gesprochen?" : type === "task" ? "Was ist zu tun?" : "Notiz schreiben …"} rows={2}
+      <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder={type === "call" ? "Worüber habt ihr gesprochen?" : type === "task" ? "Was ist zu tun?" : tr("crmDetail.notiz_schreiben")} rows={2}
         onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) add(); }}
         className="w-full mt-2 bg-transparent outline-none resize-none text-[13.5px] text-fg-strong placeholder:text-fg-subtle" />
       <div className="flex items-center justify-end gap-2">
-        {type === "task" && <label className="flex items-center gap-1.5 text-[12px] text-fg-muted">Fällig<input type="date" value={due} onChange={(e) => setDue(e.target.value)} className="field h-7 w-[132px] text-[12.5px]" aria-label="Fällig am" /></label>}
-        <span className="text-[11.5px] text-fg-muted mr-auto max-md:hidden">⌘/Strg + Enter</span>
-        <Button size="sm" loading={busy} disabled={!text.trim()} onClick={add}>{type === "task" ? "Aufgabe hinzufügen" : "Notiz hinzufügen"}</Button>
+        {type === "task" && <label className="flex items-center gap-1.5 text-[12px] text-fg-muted">{tr("crmDetail.faellig")}<input type="date" value={due} onChange={(e) => setDue(e.target.value)} className="field h-7 w-[132px] text-[12.5px]" aria-label={tr("crmDetail.faellig_am")} /></label>}
+        <span className="text-[11.5px] text-fg-muted mr-auto max-md:hidden">{tr("crmDetail.strg_enter")}</span>
+        <Button size="sm" loading={busy} disabled={!text.trim()} onClick={add}>{type === "task" ? tr("crmDetail.aufgabe_hinzufuegen") : tr("crmDetail.notiz_hinzufuegen")}</Button>
       </div>
     </div>
   );
@@ -199,7 +200,7 @@ function Composer({ guildId, record, onAdded }: { guildId: string; record: Recor
 
 function Timeline({ items, loading, guildId, record, onChange }: { items: any[]; loading: boolean; guildId: string; record: RecordRef; onChange: () => void }) {
   if (loading && !items.length) return <div className="py-6 flex justify-center"><Spinner /></div>;
-  if (!items.length) return <div className="text-[13px] text-fg-muted text-center py-6">Noch keine Aktivitäten – halte Gespräche und Notizen hier fest.</div>;
+  if (!items.length) return <div className="text-[13px] text-fg-muted text-center py-6">{tr("crmDetail.noch_keine_aktivitaeten_halte_gespraeche")}</div>;
   const toggle = async (a: any) => { await api(`/guilds/${guildId}/activities/${a.id}`, { method: "PATCH", body: { done: !a.done } }); if (!a.done) playUi("complete"); onChange(); };
   const remove = async (a: any) => { await api(`/guilds/${guildId}/activities/${a.id}`, { method: "DELETE" }); onChange(); };
   return (
@@ -215,13 +216,13 @@ function Timeline({ items, loading, guildId, record, onChange }: { items: any[];
               <span className="relative z-10 w-[34px] h-[34px] rounded-full flex items-center justify-center shrink-0" style={{ background: `color-mix(in oklab, ${t.color} 18%, var(--bg-1))`, color: t.color, boxShadow: "0 0 0 3px var(--bg-1)" }}><Icon size={15} /></span>
               <div className="min-w-0 flex-1 pt-0.5">
                 <div className="flex items-center gap-1.5 text-[12px] text-fg-muted">
-                  <span className="font-medium text-fg">{a.type === "system" ? "Änderung" : t.label}</span>
+                  <span className="font-medium text-fg">{a.type === "system" ? tr("chatCodePanel.aenderung") : t.label}</span>
                   {ctx && <span className="truncate">· {ctx}</span>}
-                  <span>· {a.author_name ?? "Unbekannt"} · {relTime(a.at)}</span>
-                  {a.type !== "system" && <button onClick={() => remove(a)} className="ml-auto opacity-0 group-hover:opacity-100 text-fg-subtle hover:text-danger transition-opacity" aria-label="Aktivität löschen"><Trash2 size={13} /></button>}
+                  <span>· {a.author_name ?? tr("callcalls.unbekannt")} · {relTime(a.at)}</span>
+                  {a.type !== "system" && <button onClick={() => remove(a)} className="ml-auto opacity-0 group-hover:opacity-100 text-fg-subtle hover:text-danger transition-opacity" aria-label={tr("crmDetail.aktivitaet_loeschen")}><Trash2 size={13} /></button>}
                 </div>
                 <div className={`text-[13.5px] mt-0.5 whitespace-pre-wrap ${a.type === "system" ? "text-fg-muted" : "text-fg-strong"} ${a.done ? "line-through opacity-60" : ""}`}>
-                  {a.type === "task" && <input type="checkbox" checked={a.done} onChange={() => toggle(a)} className="mr-2 align-middle accent-[var(--brand)]" aria-label="Erledigt" />}
+                  {a.type === "task" && <input type="checkbox" checked={a.done} onChange={() => toggle(a)} className="mr-2 align-middle accent-[var(--brand)]" aria-label={tr("insights.erledigt")} />}
                   {a.body}
                   {a.type === "task" && a.due_at && !a.done && <span className={`ml-2 inline-flex items-center gap-1 text-[12px] align-middle ${new Date(a.due_at).getTime() < Date.now() ? "text-danger font-medium" : "text-fg-muted"}`}><CalendarClock size={12} />fällig {fmtDate(a.due_at)}</span>}
                 </div>

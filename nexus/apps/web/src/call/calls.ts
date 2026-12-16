@@ -6,6 +6,7 @@
  * Server per "call:decline" → "call:declined" an den Anrufer (ohne Server-Unterstützung klingelt
  * der Anrufer einfach bis zur Zeitüberschreitung).
  */
+import { t as tr } from "../i18n";
 import { create } from "zustand";
 import { useStore, type Channel } from "../store";
 import { useVoice, joinVoice, leaveVoice, callEvents } from "../voice";
@@ -37,7 +38,7 @@ export function findUser(userId: string): any {
   if (st.me?.id === userId) return st.me;
   for (const d of st.dms) { const r = d.recipients?.find((x: any) => x.id === userId); if (r) return r; }
   for (const list of Object.values(st.members)) { const m = list.find((x: any) => x.id === userId); if (m) return m; }
-  return { id: userId, display_name: "Unbekannt" };
+  return { id: userId, display_name: tr("callcalls.unbekannt") };
 }
 
 /** Startet einen Anruf in einem DM-/Gruppen-DM-Kanal. Der Angerufene klingelt, der Anrufer hört das Freizeichen. */
@@ -100,7 +101,7 @@ function evaluateIncoming() {
     timers.set(c.id, window.setTimeout(() => {
       if (!useCalls.getState().incoming.some((i) => i.channelId === c.id)) return;
       dismiss(c.id);
-      toast(`Verpasster Anruf von ${findUser(call.callerId).display_name}`, { kind: "info" });
+      toast(tr("callcalls.verpasster_anruf_von_v", { v: findUser(call.callerId).display_name }), { kind: "info" });
     }, RING_IN_MS));
   }
   // Kanäle, die es nicht mehr gibt
@@ -120,7 +121,7 @@ function evaluateOutgoing() {
       if (useCalls.getState().outgoing?.channelId !== cid) return;
       clearOutgoing();
       leaveVoice();
-      toast("Keine Antwort", { kind: "info" });
+      toast(tr("callcalls.keine_antwort"), { kind: "info" });
     }, RING_OUT_MS);
   } else if (out && (!alone || out.channelId !== v.channelId)) {
     clearOutgoing();

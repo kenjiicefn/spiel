@@ -1,4 +1,5 @@
 // Gemeinsame Typen, Daten-Hook und Kachel für den Konnektoren-Hub.
+import { t as tr, getLocale, getLang } from "../../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CreditCard, Wallet, ShoppingBag, Store, Camera, Music2, Clapperboard, AtSign, Briefcase, Pin, Music, Mail, LayoutGrid, CalendarCheck, Send, BookOpen,
@@ -22,9 +23,9 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
 };
 
 export const AUTH_KINDS = {
-  oauth: { label: "OAuth-Anmeldung", short: "OAuth", icon: Plug, types: ["oauth2", "custom_oauth2"] },
-  key: { label: "API-Schlüssel", short: "API-Schlüssel", icon: KeyRound, types: ["apikey", "anthropic", "mcp"] },
-  hook: { label: "Nur Webhook", short: "Webhook", icon: Webhook, types: ["webhook"] },
+  oauth: { label: tr("connectorsshared.oauth_anmeldung"), short: "OAuth", icon: Plug, types: ["oauth2", "custom_oauth2"] },
+  key: { label: tr("connectorsProviderSheet.api_schluessel"), short: tr("connectorsProviderSheet.api_schluessel"), icon: KeyRound, types: ["apikey", "anthropic", "mcp"] },
+  hook: { label: tr("connectorsshared.nur_webhook"), short: "Webhook", icon: Webhook, types: ["webhook"] },
 } as const;
 export type AuthKind = keyof typeof AUTH_KINDS;
 export const authKindOf = (p: Pick<Provider, "authType">): AuthKind =>
@@ -146,19 +147,19 @@ export function statusOf(p: Provider, d: Catalog, meId?: string): Status {
   const app = d.apps.find((a) => a.provider === p.id);
   const hooks = d.hooks.filter((h) => h.provider === p.id);
   const activeHooks = hooks.filter((h) => h.enabled);
-  if (p.authType === "mcp") { const n = d.legacy.filter((l) => l.kind === "mcp").length; return n ? { label: `${n} verbunden`, tone: "ok", connected: true } : { label: "Einrichten", tone: "neutral", connected: false }; }
-  if (p.authType === "anthropic") return d.legacy.some((l) => l.kind === "anthropic") ? { label: "Verbunden", tone: "ok", connected: true } : { label: "Einrichten", tone: "neutral", connected: false };
-  if (conn?.status === "error") return { label: conn.kind === "apikey" ? "Prüfung fehlgeschlagen" : "Fehler", tone: conn.kind === "apikey" ? "warn" : "danger", connected: false };
-  if (conn && conn.kind === "apikey" && conn.account?.testedOk !== true) return { label: "Hinterlegt", tone: "info", connected: false };
-  if (conn) return { label: "Verbunden", tone: "ok", connected: true };
+  if (p.authType === "mcp") { const n = d.legacy.filter((l) => l.kind === "mcp").length; return n ? { label: `${n} verbunden`, tone: "ok", connected: true } : { label: tr("onboarding.einrichten"), tone: "neutral", connected: false }; }
+  if (p.authType === "anthropic") return d.legacy.some((l) => l.kind === "anthropic") ? { label: tr("designMobileNav.verbunden"), tone: "ok", connected: true } : { label: tr("onboarding.einrichten"), tone: "neutral", connected: false };
+  if (conn?.status === "error") return { label: conn.kind === "apikey" ? tr("connectorsProviderSheet.pruefung_fehlgeschlagen") : tr("designsounds.fehler"), tone: conn.kind === "apikey" ? "warn" : "danger", connected: false };
+  if (conn && conn.kind === "apikey" && conn.account?.testedOk !== true) return { label: tr("connectorsshared.hinterlegt"), tone: "info", connected: false };
+  if (conn) return { label: tr("designMobileNav.verbunden"), tone: "ok", connected: true };
   if (p.authType === "webhook") {
     const out = p.id === "webhook" ? d.legacy.filter((l) => l.kind === "webhook_out").length : 0;
     const n = activeHooks.length + out;
-    return n ? { label: `${n} Webhook${n === 1 ? "" : "s"} aktiv`, tone: "ok", connected: true } : { label: "Einrichten", tone: "neutral", connected: false };
+    return n ? { label: `${n} Webhook${n === 1 ? "" : "s"} aktiv`, tone: "ok", connected: true } : { label: tr("onboarding.einrichten"), tone: "neutral", connected: false };
   }
-  if (activeHooks.length) return { label: "Webhook aktiv", tone: "ok", connected: true };
-  if (app && (p.authType === "oauth2" || p.authType === "custom_oauth2")) return { label: "Bereit zum Verbinden", tone: "info", connected: false };
-  return { label: "Einrichten", tone: "neutral", connected: false };
+  if (activeHooks.length) return { label: tr("connectorsProviderSheet.webhook_aktiv"), tone: "ok", connected: true };
+  if (app && (p.authType === "oauth2" || p.authType === "custom_oauth2")) return { label: tr("connectorsshared.bereit_zum_verbinden"), tone: "info", connected: false };
+  return { label: tr("onboarding.einrichten"), tone: "neutral", connected: false };
 }
 
 export async function copy(text: string, label = "Kopiert") {
@@ -172,11 +173,11 @@ export async function copy(text: string, label = "Kopiert") {
 export const relTime = (iso: string | null | undefined) => {
   if (!iso) return "–";
   const d = new Date(iso), diff = (Date.now() - d.getTime()) / 1000;
-  if (Math.abs(diff) < 60) return diff >= 0 ? "gerade eben" : "in Kürze";
-  const rtf = new Intl.RelativeTimeFormat("de", { numeric: "auto" });
+  if (Math.abs(diff) < 60) return diff >= 0 ? "gerade eben" : tr("connectorsshared.in_kuerze");
+  const rtf = new Intl.RelativeTimeFormat(getLang(), { numeric: "auto" });
   const units: [Intl.RelativeTimeFormatUnit, number][] = [["day", 86400], ["hour", 3600], ["minute", 60]];
   for (const [u, s] of units) if (Math.abs(diff) >= s) return rtf.format(-Math.round(diff / s), u);
-  return d.toLocaleString("de-DE");
+  return d.toLocaleString(getLocale());
 };
 
 export const PlugIcon = Plug;

@@ -1,3 +1,4 @@
+import { t as tr } from "../i18n";
 import { useState } from "react";
 import { useAnimate } from "motion/react";
 import { User, AtSign, Lock, Eye, EyeOff, ShieldCheck, AlertCircle, ArrowRight } from "lucide-react";
@@ -26,7 +27,7 @@ export default function Auth({ onDone }: { onDone: () => void }) {
   };
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setErr("");
-    const local = !f.username.trim() ? "Bitte gib deinen Benutzernamen ein." : !f.password ? "Bitte gib dein Passwort ein." : reg && f.password.length < 8 ? "Das Passwort braucht mindestens 8 Zeichen." : "";
+    const local = !f.username.trim() ? tr("auth.bitte_gib_deinen_benutzernamen_ein") : !f.password ? tr("auth.bitte_gib_dein_passwort_ein") : reg && f.password.length < 8 ? tr("auth.das_passwort_braucht_mindestens_8") : "";
     if (local) { fail(local); return; }
     setBusy(true);
     try {
@@ -37,7 +38,7 @@ export default function Auth({ onDone }: { onDone: () => void }) {
       }
       playUi("success");
       onDone();
-    } catch (e: any) { fail(e.message || "Das hat nicht geklappt."); }
+    } catch (e: any) { fail(e.message || tr("auth.das_hat_nicht_geklappt")); }
     setBusy(false);
   };
   const switchMode = (m: "login" | "register") => { setMode(m); setErr(""); setNeedTotp(false); playUi("tap"); };
@@ -66,28 +67,28 @@ export default function Auth({ onDone }: { onDone: () => void }) {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={mode} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6, transition: tween(DUR.fast) }} transition={tween(DUR.base)} className="mb-6 text-center">
               <h1 className="text-[22px] font-semibold tracking-tight text-fg-strong" style={{ fontFamily: "var(--font-display)" }}>
-                {reg ? "Account anlegen" : "Willkommen zurück"}
+                {reg ? tr("auth.account_anlegen") : tr("auth.willkommen_zurueck")}
               </h1>
               <p className="text-fg-muted text-[13.5px] mt-1">
-                {reg ? (invited ? "Lege kurz deinen Account an – dann geht's direkt in den Server." : "Dein Workspace für Chat, Calls, Daten und Claude.") : "Schön, dich wiederzusehen. Melde dich an."}
+                {reg ? (invited ? "Lege kurz deinen Account an – dann geht's direkt in den Server." : tr("auth.dein_workspace_fuer_chat_calls")) : tr("auth.schoen_dich_wiederzusehen_melde_dich")}
               </p>
             </motion.div>
           </AnimatePresence>
 
-          <Input label="Benutzername" value={f.username} onChange={set("username")} autoFocus required autoComplete="username" icon={<AtSign size={15} />} placeholder="z. B. anna" spellCheck={false} />
+          <Input label={tr("settingsProfilePage.benutzername")} value={f.username} onChange={set("username")} autoFocus required autoComplete="username" icon={<AtSign size={15} />} placeholder={tr("auth.z_b_anna")} spellCheck={false} />
           <Collapse open={reg}>
-            <Input label="Anzeigename" hint="optional" value={f.displayName} onChange={set("displayName")} icon={<User size={15} />} placeholder="So sehen dich andere" autoComplete="nickname" />
+            <Input label={tr("settingsProfilePage.anzeigename")} hint="optional" value={f.displayName} onChange={set("displayName")} icon={<User size={15} />} placeholder={tr("settingsProfilePage.so_sehen_dich_andere")} autoComplete="nickname" />
           </Collapse>
           <div className="relative">
-            <Input label="Passwort" type={showPw ? "text" : "password"} value={f.password} onChange={set("password")} required minLength={8}
+            <Input label={tr("settingsSecurityPage.passwort")} type={showPw ? "text" : "password"} value={f.password} onChange={set("password")} required minLength={8}
               autoComplete={reg ? "new-password" : "current-password"} icon={<Lock size={15} />} className="pr-10" hint={reg ? "mind. 8 Zeichen" : undefined} />
-            <button type="button" tabIndex={-1} aria-label={showPw ? "Passwort verbergen" : "Passwort anzeigen"} onClick={() => setShowPw(!showPw)}
+            <button type="button" tabIndex={-1} aria-label={showPw ? tr("auth.passwort_verbergen") : tr("auth.passwort_anzeigen")} onClick={() => setShowPw(!showPw)}
               className="absolute right-1.5 top-[27px] w-8 h-8 rounded-lg flex items-center justify-center text-fg-subtle hover:text-fg transition-colors">
               {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
             </button>
           </div>
           <Collapse open={needTotp}>
-            <Input label="2FA-Code" value={f.totp} onChange={set("totp")} autoFocus inputMode="numeric" icon={<ShieldCheck size={15} />} placeholder="123 456" autoComplete="one-time-code" />
+            <Input label={tr("settingsSecurityPage.2fa_code")} value={f.totp} onChange={set("totp")} autoFocus inputMode="numeric" icon={<ShieldCheck size={15} />} placeholder="123 456" autoComplete="one-time-code" />
           </Collapse>
 
           <AnimatePresence>
@@ -101,14 +102,14 @@ export default function Auth({ onDone }: { onDone: () => void }) {
           </AnimatePresence>
 
           <Btn size="lg" className="w-full mt-1 group" loading={busy} sound={false}>
-            {reg ? "Weiter" : "Anmelden"}
+            {reg ? tr("calendarView.weiter") : tr("auth.anmelden")}
             {!busy && <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />}
           </Btn>
 
           <div className="text-[13px] mt-5 text-fg-muted text-center">
             {mode === "login"
-              ? <>Neu bei Nexus? <a role="button" tabIndex={0} className="text-brand font-medium cursor-pointer hover:underline underline-offset-2" onClick={() => switchMode("register")} onKeyDown={(e) => e.key === "Enter" && switchMode("register")}>Registrieren</a></>
-              : <a role="button" tabIndex={0} className="text-brand font-medium cursor-pointer hover:underline underline-offset-2" onClick={() => switchMode("login")} onKeyDown={(e) => e.key === "Enter" && switchMode("login")}>Du hast schon einen Account? Anmelden</a>}
+              ? <>Neu bei Nexus? <a role="button" tabIndex={0} className="text-brand font-medium cursor-pointer hover:underline underline-offset-2" onClick={() => switchMode("register")} onKeyDown={(e) => e.key === "Enter" && switchMode("register")}>{tr("auth.registrieren")}</a></>
+              : <a role="button" tabIndex={0} className="text-brand font-medium cursor-pointer hover:underline underline-offset-2" onClick={() => switchMode("login")} onKeyDown={(e) => e.key === "Enter" && switchMode("login")}>{tr("auth.du_hast_schon_einen_account")}</a>}
           </div>
         </motion.form>
         <motion.div className="mt-6 flex flex-wrap justify-center gap-2" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, ...springSoft }}>

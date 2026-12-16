@@ -1,4 +1,5 @@
 /** Geräte-Auswahl, Audio-Optionen und Mikrofon-Test mit Pegelanzeige (Lobby und Einstellungen im Call). */
+import { t as tr } from "../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Mic, Video, Play } from "lucide-react";
 import { useVoice, setDevice, setAudioProcessing, audioConstraints } from "../voice";
@@ -19,7 +20,7 @@ export function useDevices() {
 export function LevelMeter({ level }: { level: number }) {
   const bars = 24;
   return (
-    <div className="flex items-end gap-[3px] h-5" role="meter" aria-label="Mikrofon-Pegel" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)} data-testid="mic-level">
+    <div className="flex items-end gap-[3px] h-5" role="meter" aria-label={tr("callDevices.mikrofon_pegel")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)} data-testid="mic-level">
       {Array.from({ length: bars }, (_, i) => {
         const on = level * bars > i;
         return <span key={i} className="flex-1 rounded-full transition-[background,opacity] duration-75" style={{ height: 6 + (i / bars) * 14, background: on ? (i > bars * 0.8 ? "var(--danger)" : i > bars * 0.6 ? "var(--warn)" : "var(--ok)") : "color-mix(in oklab, var(--fg-muted) 25%, transparent)" }} />;
@@ -62,7 +63,7 @@ export function useMicTest() {
       ref.current.raf = requestAnimationFrame(loop);
       setOn(true);
       navigator.mediaDevices.enumerateDevices().then(() => window.dispatchEvent(new Event("nx-devices"))).catch(() => {});
-    } catch (e: any) { setErr(e?.name === "NotAllowedError" ? "Zugriff aufs Mikrofon wurde blockiert." : "Mikrofon nicht verfügbar: " + (e?.message ?? e)); }
+    } catch (e: any) { setErr(e?.name === "NotAllowedError" ? tr("callDevices.zugriff_aufs_mikrofon_wurde_blockiert") : tr("callDevices.mikrofon_nicht_verfuegbar") + (e?.message ?? e)); }
   }, [stop]);
   useEffect(() => { if (ref.current) ref.current.gain.gain.value = monitor ? 1 : 0; }, [monitor, on]);
   useEffect(() => stop, [stop]);
@@ -80,27 +81,27 @@ export function DevicePanel({ compact }: { compact?: boolean }) {
   const sinkOk = "setSinkId" in HTMLMediaElement.prototype;
   return (
     <div className="space-y-3.5 text-left">
-      <Select label="Mikrofon" value={v.micId} onChange={(e: any) => setDevice("audioinput", e.target.value)} data-testid="sel-mic">
-        <option value="">Standard</option>{d.mics.filter((x) => x.deviceId && x.deviceId !== "default").map((x, i) => opt(x, i, "Mikrofon"))}
+      <Select label={tr("callDevices.mikrofon")} value={v.micId} onChange={(e: any) => setDevice("audioinput", e.target.value)} data-testid="sel-mic">
+        <option value="">{tr("callDevices.standard")}</option>{d.mics.filter((x) => x.deviceId && x.deviceId !== "default").map((x, i) => opt(x, i, "Mikrofon"))}
       </Select>
       <div>
         <div className="flex items-center gap-3">
-          <Button kind="secondary" size="sm" icon={<Mic size={14} />} onClick={() => (test.on ? test.stop() : test.start())}>{test.on ? "Test beenden" : "Mikrofon testen"}</Button>
+          <Button kind="secondary" size="sm" icon={<Mic size={14} />} onClick={() => (test.on ? test.stop() : test.start())}>{test.on ? tr("callDevices.test_beenden") : tr("callDevices.mikrofon_testen")}</Button>
           <div className="flex-1 min-w-0"><LevelMeter level={test.level} /></div>
         </div>
-        {test.on && <label className="flex items-center gap-2 mt-2 text-[12.5px] text-fg-muted cursor-pointer"><Switch checked={test.monitor} onChange={test.setMonitor} label="Mich selbst hören (Kopfhörer empfohlen)" />Mich selbst hören (Kopfhörer empfohlen)</label>}
+        {test.on && <label className="flex items-center gap-2 mt-2 text-[12.5px] text-fg-muted cursor-pointer"><Switch checked={test.monitor} onChange={test.setMonitor} label={tr("callDevices.mich_selbst_hoeren_kopfhoerer_empfohlen")} />{tr("callDevices.mich_selbst_hoeren_kopfhoerer_empfohlen")}</label>}
         {test.err && <div className="text-danger text-[12.5px] mt-1.5">{test.err}</div>}
       </div>
       {sinkOk && (
-        <Select label="Lautsprecher" value={v.spkId} onChange={(e: any) => setDevice("audiooutput", e.target.value)}>
-          <option value="">Standard</option>{d.spks.filter((x) => x.deviceId && x.deviceId !== "default").map((x, i) => opt(x, i, "Lautsprecher"))}
+        <Select label={tr("callDevices.lautsprecher")} value={v.spkId} onChange={(e: any) => setDevice("audiooutput", e.target.value)}>
+          <option value="">{tr("callDevices.standard")}</option>{d.spks.filter((x) => x.deviceId && x.deviceId !== "default").map((x, i) => opt(x, i, "Lautsprecher"))}
         </Select>
       )}
-      <Select label="Kamera" value={v.camId} onChange={(e: any) => setDevice("videoinput", e.target.value)}>
-        <option value="">Standard</option>{d.cams.filter((x) => x.deviceId).map((x, i) => opt(x, i, "Kamera"))}
+      <Select label={tr("callControls.kamera")} value={v.camId} onChange={(e: any) => setDevice("videoinput", e.target.value)}>
+        <option value="">{tr("callDevices.standard")}</option>{d.cams.filter((x) => x.deviceId).map((x, i) => opt(x, i, "Kamera"))}
       </Select>
       <div className={`rounded-xl ${compact ? "" : "surface"} space-y-2.5`}>
-        {([["Rauschunterdrückung", "noiseSuppression", v.noiseSuppression, "Filtert Tastatur, Lüfter und Hintergrundgeräusche."], ["Echounterdrückung", "echoCancellation", v.echoCancellation, "Verhindert Rückkopplung, wenn du Lautsprecher nutzt."], ["Automatische Lautstärke", "autoGain", v.autoGain, "Gleicht leises und lautes Sprechen an."]] as const).map(([l, k, val, hint]) => (
+        {([[tr("userSettings.rauschunterdrueckung"), "noiseSuppression", v.noiseSuppression, tr("userSettings.filtert_tastatur_luefter_und_hintergrundgeraeusche")], [tr("callDevices.echounterdrueckung"), "echoCancellation", v.echoCancellation, tr("callDevices.verhindert_rueckkopplung_wenn_du_lautsprecher")], [tr("callDevices.automatische_lautstaerke"), "autoGain", v.autoGain, tr("callDevices.gleicht_leises_und_lautes_sprechen")]] as const).map(([l, k, val, hint]) => (
           <div key={k} className="flex items-center gap-3">
             <div className="flex-1 min-w-0"><div className="text-[13.5px] text-fg-strong">{l}</div><div className="text-[12px] text-fg-muted">{hint}</div></div>
             <Switch checked={val} label={l} onChange={(x) => setAudioProcessing({ [k]: x })} />
@@ -123,15 +124,15 @@ export function CameraPreview() {
     navigator.mediaDevices.getUserMedia({ video: v.camId ? { deviceId: { exact: v.camId } } : true }).then((s) => {
       if (dead) { s.getTracks().forEach((t) => t.stop()); return; }
       stream = s; if (ref.current) ref.current.srcObject = s;
-    }).catch((e) => { setErr("Kamera nicht verfügbar: " + (e?.message ?? e)); setOn(false); });
+    }).catch((e) => { setErr(tr("callDevices.kamera_nicht_verfuegbar") + (e?.message ?? e)); setOn(false); });
     return () => { dead = true; stream?.getTracks().forEach((t) => t.stop()); };
   }, [on, v.camId]);
   return (
     <div>
       <div className="relative aspect-video rounded-xl overflow-hidden flex items-center justify-center" style={{ background: "var(--bg-2)", border: "1px solid var(--separator)" }}>
-        {on ? <video ref={ref} autoPlay playsInline muted className="w-full h-full object-cover -scale-x-100" /> : <div className="text-fg-muted text-[12.5px] flex flex-col items-center gap-2"><Video size={22} />Kamera-Vorschau aus</div>}
+        {on ? <video ref={ref} autoPlay playsInline muted className="w-full h-full object-cover -scale-x-100" /> : <div className="text-fg-muted text-[12.5px] flex flex-col items-center gap-2"><Video size={22} />{tr("callDevices.kamera_vorschau_aus")}</div>}
       </div>
-      <div className="mt-2 flex justify-center"><Button kind="secondary" size="sm" icon={on ? <Play size={14} /> : <Video size={14} />} onClick={() => setOn(!on)}>{on ? "Vorschau beenden" : "Kamera ansehen"}</Button></div>
+      <div className="mt-2 flex justify-center"><Button kind="secondary" size="sm" icon={on ? <Play size={14} /> : <Video size={14} />} onClick={() => setOn(!on)}>{on ? tr("callDevices.vorschau_beenden") : tr("callDevices.kamera_ansehen")}</Button></div>
       {err && <div className="text-danger text-[12.5px] mt-1.5">{err}</div>}
     </div>
   );

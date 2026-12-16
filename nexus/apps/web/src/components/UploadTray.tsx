@@ -1,4 +1,5 @@
 // Upload-Fortschritt: Glas-Karte unten rechts mit animierten Balken, Pause/Fortsetzen und Abbrechen.
+import { t } from "../i18n";
 import { Pause, Play, X, Check, AlertTriangle, UploadCloud } from "lucide-react";
 import { useUploads, pauseUpload, resumeUpload, cancelUpload } from "../upload";
 import { fmtBytes } from "../api";
@@ -19,7 +20,7 @@ export default function UploadTray() {
           <div className="h-11 px-4 flex items-center gap-2 border-b border-[var(--separator)]">
             <UploadCloud size={16} className="text-brand" />
             <span className="text-[13px] font-semibold text-fg-strong flex-1">
-              {running.length ? `${running.length} ${running.length === 1 ? "Datei wird" : "Dateien werden"} hochgeladen` : "Uploads abgeschlossen"}
+              {running.length ? `${running.length} ${running.length === 1 ? t("uploadTray.datei_wird") : t("uploadTray.dateien_werden")} hochgeladen` : t("uploadTray.uploads_abgeschlossen")}
             </span>
             {total > 0 && <span className="text-[12px] text-fg-muted tabular-nums">{Math.round((sent / total) * 100)} %</span>}
           </div>
@@ -40,16 +41,16 @@ export default function UploadTray() {
                       <div className="min-w-0 flex-1">
                         <div className="text-[13px] font-medium text-fg-strong truncate">{j.name}</div>
                         <div className="text-[11.5px] text-fg-muted tabular-nums truncate">
-                          {j.state === "error" ? <span className="text-danger">{j.error}</span> : j.state === "done" ? `Fertig · ${fmtBytes(j.size)}` : j.state === "paused" ? `Pausiert · ${fmtBytes(j.sent)} von ${fmtBytes(j.size)}` :
-                            `${fmtBytes(j.sent)} von ${fmtBytes(j.size)} · ${fmtBytes(j.speed)}/s${eta ? ` · noch ${fmtEta(eta)}` : ""}`}
+                          {j.state === "error" ? <span className="text-danger">{j.error}</span> : j.state === "done" ? `Fertig · ${fmtBytes(j.size)}` : j.state === "paused" ? t("uploadTray.pausiert_v_von_v2", { v: fmtBytes(j.sent), v2: fmtBytes(j.size) }) :
+                            `${fmtBytes(j.sent)} von ${fmtBytes(j.size)} · ${fmtBytes(j.speed)}/s${eta ? t("uploadTray.noch_v", { v: fmtEta(eta) }) : ""}`}
                         </div>
                       </div>
                       <div className="flex items-center shrink-0">
-                        {j.state === "running" && <TrayBtn label="Pausieren" onClick={() => pauseUpload(j.key)}><Pause size={14} /></TrayBtn>}
-                        {j.state === "paused" && <TrayBtn label="Fortsetzen" onClick={() => resumeUpload(j.key)}><Play size={14} /></TrayBtn>}
+                        {j.state === "running" && <TrayBtn label={t("chatVoiceMessage.pausieren")} onClick={() => pauseUpload(j.key)}><Pause size={14} /></TrayBtn>}
+                        {j.state === "paused" && <TrayBtn label={t("uploadTray.fortsetzen")} onClick={() => resumeUpload(j.key)}><Play size={14} /></TrayBtn>}
                         {(j.state === "running" || j.state === "paused")
-                          ? <TrayBtn label="Upload abbrechen" danger onClick={() => cancelUpload(j.key)}><X size={15} /></TrayBtn>
-                          : <TrayBtn label="Ausblenden" onClick={() => useUploads.getState().remove(j.key)}><X size={15} /></TrayBtn>}
+                          ? <TrayBtn label={t("uploadTray.upload_abbrechen")} danger onClick={() => cancelUpload(j.key)}><X size={15} /></TrayBtn>
+                          : <TrayBtn label={t("chatChatPanel.ausblenden")} onClick={() => useUploads.getState().remove(j.key)}><X size={15} /></TrayBtn>}
                       </div>
                     </div>
                     <div className="h-1.5 rounded-full bg-bg-3 mt-2 overflow-hidden relative">

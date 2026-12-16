@@ -1,4 +1,5 @@
 // Einstellungen → Töne: UI-Töne an/aus, Lautstärke, Klangthema, alle Töne zum Probehören, Klingelton.
+import { t as tr } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { Play, Square, PhoneIncoming, PhoneOutgoing, Bell, Check } from "lucide-react";
 import { Button, IconButton, Switch } from "../components/ui";
@@ -10,9 +11,9 @@ import { api } from "../api";
 import { Group, Row, Slider, ChoiceCard, PageHeader, type SettingsItem } from "./kit";
 
 const CATS: { title: string; ids: UiSound[] }[] = [
-  { title: "Nachrichten", ids: ["send", "receive", "mention", "notify"] },
-  { title: "Anrufe", ids: ["join", "leave", "mute", "unmute", "callConnect", "hangup", "screenShare", "ringIn", "ringOut"] },
-  { title: "Oberfläche", ids: ["toggleOn", "toggleOff", "open", "close", "tap", "success", "error"] },
+  { title: tr("insights.nachrichten"), ids: ["send", "receive", "mention", "notify"] },
+  { title: tr("designMobileNav.anrufe"), ids: ["join", "leave", "mute", "unmute", "callConnect", "hangup", "screenShare", "ringIn", "ringOut"] },
+  { title: tr("settingsSoundsPage.oberflaeche"), ids: ["toggleOn", "toggleOff", "open", "close", "tap", "success", "error"] },
   { title: "Business", ids: ["complete", "cash"] },
 ];
 // Wellenformen als Wiedererkennung je Thema (rein dekorativ)
@@ -47,21 +48,21 @@ export default function SoundsPage({ item, onOpenNotify }: { item: SettingsItem;
 
   return (
     <div>
-      <PageHeader item={item} title="Töne" description="Dezente Klänge für Ergebnisse: gesendet, erledigt, verbunden. Alles wird live im Browser erzeugt, ohne Audiodateien." />
+      <PageHeader item={item} title={tr("onboarding.toene")} description={tr("settingsSoundsPage.dezente_klaenge_fuer_ergebnisse_gesendet")} />
 
       <Group>
-        <Row label="Oberflächen-Töne" description="Kurze Klänge beim Senden, bei Schaltern, Dialogen und in Anrufen.">
-          <Switch checked={p.enabled} onChange={(v) => setUiSoundPrefs({ enabled: v })} label="Oberflächen-Töne" />
+        <Row label={tr("settingsSoundsPage.oberflaechen_toene")} description={tr("settingsSoundsPage.kurze_klaenge_beim_senden_bei")}>
+          <Switch checked={p.enabled} onChange={(v) => setUiSoundPrefs({ enabled: v })} label={tr("settingsSoundsPage.oberflaechen_toene")} />
         </Row>
-        <Row label="Lautstärke" description={p.enabled ? "Gilt für alle Oberflächen-Töne." : "Töne sind ausgeschaltet."}>
+        <Row label={tr("callTile.lautstaerke")} description={p.enabled ? tr("settingsSoundsPage.gilt_fuer_alle_oberflaechen_toene") : tr("settingsSoundsPage.toene_sind_ausgeschaltet")}>
           <div className={p.enabled ? "" : "opacity-50"}>
-            <Slider label="Lautstärke der Töne" value={vol} min={0} max={100} step={5} width={240} format={(v) => `${v} %`}
+            <Slider label={tr("settingsSoundsPage.lautstaerke_der_toene")} value={vol} min={0} max={100} step={5} width={240} format={(v) => `${v} %`}
               onChange={setVol} onCommit={(v) => { setUiSoundPrefs({ volume: v }); playUi("tap", { force: true, volume: v }); }} />
           </div>
         </Row>
       </Group>
 
-      <Group title="Klangthema" description="Beim Wählen hörst du eine Vorschau. Das Thema gilt für alle Töne, auch für Anrufe." flush>
+      <Group title={tr("settingsSoundsPage.klangthema")} description={tr("settingsSoundsPage.beim_waehlen_hoerst_du_eine")} flush>
         <div className="grid grid-cols-1 @md:grid-cols-3 gap-2 p-2.5">
           {UI_SOUND_THEMES.map((t) => {
             const sel = p.theme === t.id;
@@ -93,18 +94,18 @@ export default function SoundsPage({ item, onOpenNotify }: { item: SettingsItem;
         </div>
       </Group>
 
-      <Group title="Klingelton">
-        <Row label="Eingehender Anruf" description="So klingelt es, wenn dich jemand anruft (3 Sekunden Vorschau)."
+      <Group title={tr("settingsSoundsPage.klingelton")}>
+        <Row label={tr("callIncomingCall.eingehender_anruf")} description={tr("settingsSoundsPage.so_klingelt_es_wenn_dich")}
           icon={<span className="w-8 h-8 rounded-full flex items-center justify-center bg-ok/15 text-ok"><PhoneIncoming size={15} /></span>}>
           <RingButton active={ring === "in"} onClick={() => ringFor("in")} />
         </Row>
-        <Row label="Ausgehender Anruf" description="Freizeichen, während du wartest."
+        <Row label={tr("designsounds.ausgehender_anruf")} description={tr("settingsSoundsPage.freizeichen_waehrend_du_wartest")}
           icon={<span className="w-8 h-8 rounded-full flex items-center justify-center bg-info/15 text-info"><PhoneOutgoing size={15} /></span>}>
           <RingButton active={ring === "out"} onClick={() => ringFor("out")} />
         </Row>
       </Group>
 
-      <h2 className="section-label text-[12.5px] px-1 mb-2">Alle Töne</h2>
+      <h2 className="section-label text-[12.5px] px-1 mb-2">{tr("settingsSoundsPage.alle_toene")}</h2>
       <div className="grid md:grid-cols-2 gap-x-4">
         {CATS.map((c) => (
           <Group key={c.title} title={c.title} className="!mb-5">
@@ -115,7 +116,7 @@ export default function SoundsPage({ item, onOpenNotify }: { item: SettingsItem;
               return (
                 <div key={id} className="flex items-center gap-3 pl-4 pr-2 h-11">
                   <span className="flex-1 text-[13px] text-fg truncate">{s.label}</span>
-                  <IconButton label={`${s.label} anhören`} size="sm" onClick={() => preview(id)} className={on ? "!text-brand" : ""}>
+                  <IconButton label={tr("sounds.listenTo", { name: s.label })} size="sm" onClick={() => preview(id)} className={on ? "!text-brand" : ""}>
                     <motion.span animate={on ? { scale: [1, 1.25, 1] } : { scale: 1 }} transition={{ duration: 0.35 }} className="flex"><Play size={13} fill="currentColor" /></motion.span>
                   </IconButton>
                 </div>
@@ -134,7 +135,7 @@ function RingButton({ active, onClick }: { active: boolean; onClick: () => void 
   return (
     <Button kind={active ? "primary" : "secondary"} size="sm" sound={false} onClick={onClick} icon={active ? <Square size={11} fill="currentColor" /> : <Play size={11} fill="currentColor" />}>
       <span className="relative">
-        {active ? "Stopp" : "Probehören"}
+        {active ? tr("settingsSoundsPage.stopp") : tr("settingsSoundsPage.probehoeren")}
         {active && <motion.span className="absolute -bottom-1 left-0 h-[2px] rounded-full bg-current opacity-70" initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 3, ease: "linear" }} />}
       </span>
     </Button>
@@ -156,8 +157,8 @@ function NotifyPicker({ onOpenNotify }: { onOpenNotify: () => void }) {
   };
   const custom = sel.startsWith("url:");
   return (
-    <Group title="Benachrichtigungston" description="Erklingt bei Erwähnungen und Direktnachrichten. Kurz, weich und gut erkennbar – wie am Handy." flush>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 p-2.5" role="group" aria-label="Benachrichtigungston">
+    <Group title={tr("userSettings.benachrichtigungston")} description={tr("settingsSoundsPage.erklingt_bei_erwaehnungen_und_direktnachrichten")} flush>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 p-2.5" role="group" aria-label={tr("userSettings.benachrichtigungston")}>
         {Object.entries(NOTIFY_SOUNDS).map(([id, s]) => {
           const on = sel === id;
           return (
@@ -176,7 +177,7 @@ function NotifyPicker({ onOpenNotify }: { onOpenNotify: () => void }) {
               </ChoiceCard>
               {id !== "none" && (
                 <span className="absolute right-1.5 top-1/2 -translate-y-1/2">
-                  <IconButton label={`${s.label} probehören`} size="sm" onClick={() => hear(id)} className={hot === id ? "!text-brand" : ""}><Play size={12} fill="currentColor" /></IconButton>
+                  <IconButton label={tr("settingsSoundsPage.label_probehoeren", { label: s.label })} size="sm" onClick={() => hear(id)} className={hot === id ? "!text-brand" : ""}><Play size={12} fill="currentColor" /></IconButton>
                 </span>
               )}
             </div>
@@ -184,9 +185,9 @@ function NotifyPicker({ onOpenNotify }: { onOpenNotify: () => void }) {
         })}
       </div>
       <div className="divider-x">
-        <Row label={custom ? "Eigener Ton aktiv" : "Eigener Ton & Lautstärke"} description="Eigene Audiodatei hochladen und die Lautstärke des Benachrichtigungstons einstellen."
+        <Row label={custom ? tr("settingsSoundsPage.eigener_ton_aktiv") : tr("settingsSoundsPage.eigener_ton_lautstaerke")} description={tr("settingsSoundsPage.eigene_audiodatei_hochladen_und_die")}
           icon={<span className="w-8 h-8 rounded-full flex items-center justify-center bg-warn/15 text-warn"><Bell size={15} /></span>}>
-          <Button kind="secondary" size="sm" onClick={onOpenNotify}>Öffnen</Button>
+          <Button kind="secondary" size="sm" onClick={onOpenNotify}>{tr("chatchatState.oeffnen")}</Button>
         </Row>
       </div>
     </Group>

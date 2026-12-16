@@ -1,4 +1,5 @@
 // Dateitypen: Icon, Farbe, Vorschau-Art.
+import { t } from "../i18n";
 import { FileIcon, FileText, Film, Music, Image as ImageIcon, FileArchive, FileSpreadsheet, FileCode2, Presentation, type LucideIcon } from "lucide-react";
 
 export type FileKind = "image" | "video" | "audio" | "pdf" | "text" | "code" | "sheet" | "slides" | "archive" | "other";
@@ -19,16 +20,16 @@ export function kindOf(f: { mime?: string; name: string }): FileKind {
 }
 
 export const KIND_STYLE: Record<FileKind, { icon: LucideIcon; color: string; label: string }> = {
-  image: { icon: ImageIcon, color: "#e64980", label: "Bild" },
+  image: { icon: ImageIcon, color: "#e64980", label: t("chatChatPanel.bild") },
   video: { icon: Film, color: "#7c6cff", label: "Video" },
   audio: { icon: Music, color: "#f59f00", label: "Audio" },
   pdf: { icon: FileText, color: "#fa5252", label: "PDF" },
   text: { icon: FileText, color: "#4c6ef5", label: "Text" },
   code: { icon: FileCode2, color: "#12b886", label: "Code" },
-  sheet: { icon: FileSpreadsheet, color: "#2fb344", label: "Tabelle" },
-  slides: { icon: Presentation, color: "#fd7e14", label: "Präsentation" },
-  archive: { icon: FileArchive, color: "#868e96", label: "Archiv" },
-  other: { icon: FileIcon, color: "#868e96", label: "Datei" },
+  sheet: { icon: FileSpreadsheet, color: "#2fb344", label: t("chatutil.tabelle") },
+  slides: { icon: Presentation, color: "#fd7e14", label: t("chatutil.praesentation") },
+  archive: { icon: FileArchive, color: "#868e96", label: t("chatutil.archiv") },
+  other: { icon: FileIcon, color: "#868e96", label: t("chatChatPanel.datei") },
 };
 
 export const previewable = (k: FileKind) => k !== "archive" && k !== "other" && k !== "slides";

@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Plus, Compass, Download, Search } from "lucide-react";
@@ -70,10 +71,10 @@ export default function ServerBar() {
   return (
     <nav className="pane w-[64px] shrink-0 flex flex-col items-center" aria-label="Server">
       <div className="flex-1 w-full overflow-y-auto overflow-x-hidden flex flex-col items-center gap-2 py-3 [scrollbar-width:none]">
-        <SideTip label="Startseite & Direktnachrichten">
+        <SideTip label={t("serverBar.startseite_direktnachrichten")}>
           <div className="relative">
             <Pill active={!guildId} dot={false} />
-            <motion.button {...tileMotion} onClick={() => select(null, null)} aria-label="Direktnachrichten" data-testid="home-button"
+            <motion.button {...tileMotion} onClick={() => select(null, null)} aria-label={t("serverBar.direktnachrichten")} data-testid="home-button"
               className="w-11 h-11 rounded-2xl flex items-center justify-center"
               style={{ filter: guildId ? "saturate(.85)" : undefined, boxShadow: !guildId ? "0 8px 22px -8px color-mix(in oklab, var(--brand) 85%, transparent)" : undefined }}>
               <Logo size={44} />
@@ -84,7 +85,7 @@ export default function ServerBar() {
         <AnimatePresence initial={false}>
           {dmUnread.map((d) => (
             <motion.div key={d.id} className="w-full" initial={{ opacity: 0, scale: 0.6, height: 0 }} animate={{ opacity: 1, scale: 1, height: 44 }} exit={{ opacity: 0, scale: 0.6, height: 0 }} transition={springSnappy}>
-              <SideTip label={d.recipients?.[0]?.display_name ?? d.name ?? "Direktnachricht"}>
+              <SideTip label={d.recipients?.[0]?.display_name ?? d.name ?? t("chatChatDialogs.direktnachricht")}>
                 <motion.button {...tileMotion} onClick={() => select(null, d.id)} className="relative" aria-label={`Direktnachricht ${d.recipients?.[0]?.display_name ?? ""}`}>
                   <Avatar user={d.recipients?.[0]} size={44} />
                   <Badge n={unread[d.id].count} />
@@ -117,16 +118,16 @@ export default function ServerBar() {
             </SideTip>
           );
         })}
-        <ActionBtn title="Server hinzufügen" tip="Server hinzufügen" onClick={() => openModal("createGuild")}><Plus size={20} /></ActionBtn>
-        <ActionBtn title="Server beitreten" tip="Server beitreten" onClick={() => openModal("joinInvite", {})}><Compass size={19} /></ActionBtn>
+        <ActionBtn title={t("serverBar.server_hinzufuegen")} tip={t("serverBar.server_hinzufuegen")} onClick={() => openModal("createGuild")}><Plus size={20} /></ActionBtn>
+        <ActionBtn title={t("serverBar.server_beitreten")} tip={t("serverBar.server_beitreten")} onClick={() => openModal("joinInvite", {})}><Compass size={19} /></ActionBtn>
         {!(window as any).nexusDesktop && (
-          <ActionBtn title="App herunterladen" tip="App herunterladen" onClick={() => openModal("download")}><Download size={18} /></ActionBtn>
+          <ActionBtn title={t("serverBar.app_herunterladen")} tip={t("serverBar.app_herunterladen")} onClick={() => openModal("download")}><Download size={18} /></ActionBtn>
         )}
       </div>
       <div className="w-full flex flex-col items-center gap-1 py-2.5" style={{ borderTop: "1px solid var(--separator)" }}>
-        <SideTip label="Benachrichtigungen"><NotificationBell /></SideTip>
-        <SideTip label={<span className="flex items-center gap-1.5">Befehlspalette <kbd className="kbd">{MOD}</kbd><kbd className="kbd">K</kbd></span>}>
-          <motion.button {...tileMotion} onClick={openPalette} aria-label="Befehlspalette öffnen"
+        <SideTip label={t("chatChatDialogs.benachrichtigungen")}><NotificationBell /></SideTip>
+        <SideTip label={<span className="flex items-center gap-1.5">{t("commandPalette.befehlspalette")} <kbd className="kbd">{MOD}</kbd><kbd className="kbd">K</kbd></span>}>
+          <motion.button {...tileMotion} onClick={openPalette} aria-label={t("serverBar.befehlspalette_oeffnen")}
             className="w-10 h-10 rounded-xl flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover transition-colors">
             <Search size={18} />
           </motion.button>

@@ -1,4 +1,5 @@
 // „Sitzung übernehmen“: eine bestehende Claude-Code-Sitzung von diesem PC im Claude-Kanal weiterführen.
+import { t as tr, getLocale } from "../i18n";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence } from "../design/motion";
 import { FolderInput, Search, MessageSquare, Cloud, Monitor, Check, FolderOpen } from "lucide-react";
@@ -18,8 +19,8 @@ export function relDate(iso: string, now = Date.now()) {
   if (h < 24) return `vor ${h} Std.`;
   const d = Math.round(h / 24);
   if (d === 1) return "gestern";
-  if (d < 7) return `vor ${d} Tagen`;
-  return new Date(t).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: new Date(t).getFullYear() === new Date(now).getFullYear() ? undefined : "numeric" });
+  if (d < 7) return tr("chatClaudeSessions.vor_d_tagen", { d });
+  return new Date(t).toLocaleDateString(getLocale(), { day: "numeric", month: "short", year: new Date(t).getFullYear() === new Date(now).getFullYear() ? undefined : "numeric" });
 }
 
 /** Kopfzeilen-Knopf; nur sichtbar, wenn für dieses Konto ein Claude-Abo verbunden ist. */
@@ -34,7 +35,7 @@ export function ImportSessionButton({ channelId }: { channelId: string }) {
   if (!connected) return null;
   return (
     <>
-      <IconButton label="Sitzung übernehmen" onClick={() => setOpen(true)}><FolderInput size={18} /></IconButton>
+      <IconButton label={tr("chatClaudeSessions.sitzung_uebernehmen")} onClick={() => setOpen(true)}><FolderInput size={18} /></IconButton>
       <AnimatePresence>{open && <SessionsModal channelId={channelId} onClose={() => setOpen(false)} />}</AnimatePresence>
     </>
   );
@@ -73,41 +74,41 @@ function SessionsModal({ channelId, onClose }: { channelId: string; onClose: () 
     if (!chosen) return;
     const ok = await confirmDialog({
       title: "Sitzung übernehmen?",
-      text: `„${chosen.title}“ wird in diesem Kanal fortgesetzt. Deine bisherige Claude-Unterhaltung hier wird dadurch abgelöst. Die Sitzung wird kopiert – das Original auf deinem PC bleibt unverändert.`,
-      confirm: "Übernehmen",
+      text: tr("chatClaudeSessions.title_wird_in_diesem_kanal", { title: chosen.title }),
+      confirm: tr("chatClaudeSessions.uebernehmen"),
     });
     if (!ok) return;
     setBusy(true);
     try {
       await api(`/channels/${channelId}/claude-abo/adopt`, { body: { sessionId: chosen.id } });
       playUi("success");
-      toast(`Sitzung „${chosen.title}“ übernommen`, { kind: "success" });
+      toast(tr("chatClaudeSessions.sitzung_title_uebernommen", { title: chosen.title }), { kind: "success" });
       onClose();
     } catch (e: any) { toast(e.message); setBusy(false); }
   };
 
   return (
-    <Modal title="Sitzung übernehmen" icon={<FolderInput size={18} />} onClose={onClose} size="lg"
-      subtitle="Führe eine Claude-Code-Sitzung von diesem PC hier in Nexus weiter."
+    <Modal title={tr("chatClaudeSessions.sitzung_uebernehmen")} icon={<FolderInput size={18} />} onClose={onClose} size="lg"
+      subtitle={tr("chatClaudeSessions.fuehre_eine_claude_code_sitzung")}
       footer={state === "ready" ? <>
-        <Button kind="ghost" onClick={onClose}>Abbrechen</Button>
-        <Button onClick={adopt} disabled={!chosen || chosen.tooLarge} loading={busy} icon={<Check size={15} />}>Übernehmen</Button>
-      </> : <Button kind="ghost" onClick={onClose}>Schließen</Button>}>
+        <Button kind="ghost" onClick={onClose}>{tr("chatChatDialogs.abbrechen")}</Button>
+        <Button onClick={adopt} disabled={!chosen || chosen.tooLarge} loading={busy} icon={<Check size={15} />}>{tr("chatClaudeSessions.uebernehmen")}</Button>
+      </> : <Button kind="ghost" onClick={onClose}>{tr("callRoster.schliessen")}</Button>}>
       {state === "loading" && <div className="space-y-2" aria-busy="true">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[56px] rounded-xl" />)}</div>}
       {state === "remote" && (
-        <EmptyState icon={<Monitor size={24} />} title="Nur in der Desktop-App"
-          text="Deine Claude-Code-Sitzungen liegen auf deinem PC. Sie lassen sich nur übernehmen, wenn Nexus auf demselben Rechner läuft, also in der Desktop-App." />
+        <EmptyState icon={<Monitor size={24} />} title={tr("chatClaudeSessions.nur_in_der_desktop_app")}
+          text={tr("chatClaudeSessions.deine_claude_code_sitzungen_liegen")} />
       )}
-      {state === "error" && <EmptyState icon={<FolderOpen size={24} />} title="Sitzungen konnten nicht geladen werden" text={error} />}
+      {state === "error" && <EmptyState icon={<FolderOpen size={24} />} title={tr("chatClaudeSessions.sitzungen_konnten_nicht_geladen_werden")} text={error} />}
       {state === "ready" && (
         <>
-          <Input autoFocus icon={<Search size={15} />} placeholder="Sitzungen durchsuchen …" aria-label="Sitzungen durchsuchen" value={q} onChange={(e) => setQ(e.target.value)} wrapClassName="!mb-2.5" />
+          <Input autoFocus icon={<Search size={15} />} placeholder={tr("chatClaudeSessions.sitzungen_durchsuchen_2")} aria-label={tr("chatClaudeSessions.sitzungen_durchsuchen")} value={q} onChange={(e) => setQ(e.target.value)} wrapClassName="!mb-2.5" />
           {list.length === 0 ? (
-            <EmptyState icon={<MessageSquare size={24} />} title="Keine Sitzungen gefunden" text="Auf diesem PC liegen noch keine Claude-Code-Sitzungen. Starte eine mit „claude“ im Terminal – danach erscheint sie hier." />
+            <EmptyState icon={<MessageSquare size={24} />} title={tr("chatClaudeSessions.keine_sitzungen_gefunden")} text={tr("chatClaudeSessions.auf_diesem_pc_liegen_noch")} />
           ) : shown.length === 0 ? (
-            <div className="text-center text-[13.5px] text-fg-muted py-8">Nichts gefunden für „{q}“.</div>
+            <div className="text-center text-[13.5px] text-fg-muted py-8">{tr("chatClaudeSessions.nichts_gefunden_fuer_q", { q })}</div>
           ) : (
-            <ul role="listbox" aria-label="Lokale Claude-Code-Sitzungen" className="max-h-[46vh] overflow-y-auto -mx-1.5 px-1.5 space-y-1">
+            <ul role="listbox" aria-label={tr("chatClaudeSessions.lokale_claude_code_sitzungen")} className="max-h-[46vh] overflow-y-auto -mx-1.5 px-1.5 space-y-1">
               {shown.map((s) => {
                 const on = s.id === sel;
                 return (
@@ -121,7 +122,7 @@ function SessionsModal({ channelId, onClose }: { channelId: string; onClose: () 
                           <span className="inline-flex items-center gap-1 min-w-0 max-w-full truncate" title={s.projectPath ?? s.project}><FolderOpen size={11} className="shrink-0" /><span className="truncate">{s.project}</span></span>
                           <span>·</span><span>{relDate(s.at)}</span>
                           <span>·</span><span>{s.messages}{s.partial ? "+" : ""} Nachricht{s.messages === 1 ? "" : "en"}</span>
-                          {s.tooLarge && <Badge tone="warn">Zu groß</Badge>}
+                          {s.tooLarge && <Badge tone="warn">{tr("chatClaudeSessions.zu_gross")}</Badge>}
                         </span>
                       </span>
                     </button>
@@ -135,7 +136,7 @@ function SessionsModal({ channelId, onClose }: { channelId: string; onClose: () 
       <div className="mt-4 rounded-xl bg-bg-2 px-3.5 py-3 flex gap-3 text-[12.5px] text-fg-muted leading-relaxed">
         <Cloud size={16} className="shrink-0 mt-0.5 text-fg-subtle" />
         <div>
-          Sitzungen aus <b className="text-fg">claude.ai</b> oder der Cloud lassen sich nicht auslesen. Tipp: Mit <code className="px-1 rounded bg-bg-hover text-fg">claude --teleport</code> holst du eine Cloud-Sitzung auf deinen PC – dann erscheint sie hier.
+          {tr("chatClaudeSessions.sitzungen_aus")} <b className="text-fg">claude.ai</b> {tr("chatClaudeSessions.oder_der_cloud_lassen_sich")} <code className="px-1 rounded bg-bg-hover text-fg">claude --teleport</code> {tr("chatClaudeSessions.holst_du_eine_cloud_sitzung")}
         </div>
       </div>
     </Modal>

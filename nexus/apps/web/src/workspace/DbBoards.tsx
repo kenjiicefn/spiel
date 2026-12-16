@@ -1,4 +1,5 @@
 // Kanban-, Kalender- und Galerie-Ansicht einer Datenbank-Tabelle.
+import { t, getLocale } from "../i18n";
 import { useState } from "react";
 import { Plus, ChevronLeft, ChevronRight, CalendarDays, Image as ImageIcon, Columns3 } from "lucide-react";
 import { motion, AnimatePresence, springBouncy, spring } from "../design/motion";
@@ -31,7 +32,7 @@ function CardProps({ r, fields, people, skip }: { r: Row; fields: Field[]; peopl
 export function Kanban({ fields, rows, people, onOpen, onUpdate, onAdd, group }: Common & { group: Field | undefined }) {
   const [dragId, setDragId] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
-  if (!group) return <EmptyState icon={<Columns3 size={24} />} title="Kanban braucht ein Auswahlfeld" text="Lege unter „Felder“ ein Feld vom Typ Auswahl an (z. B. Status), dann erscheinen hier Spalten." />;
+  if (!group) return <EmptyState icon={<Columns3 size={24} />} title={t("workspaceDbBoards.kanban_braucht_ein_auswahlfeld")} text={t("workspaceDbBoards.lege_unter_felder_ein_feld_2")} />;
   const numField = fields.find((f) => f.type === "number");
   const cols = [...(group.options ?? []), ""];
   const titleF = fields[0];
@@ -61,14 +62,14 @@ export function Kanban({ fields, rows, people, onOpen, onUpdate, onAdd, group }:
                     <div draggable onDragStart={(e) => { e.dataTransfer.setData("text/row", r.id); e.dataTransfer.effectAllowed = "move"; setDragId(r.id); }} onDragEnd={() => { setDragId(null); setOver(null); }}
                       onClick={() => onOpen(r)}
                       className="surface lift rounded-[14px] p-3 cursor-grab active:cursor-grabbing shadow-1 hover:shadow-2 transition-shadow">
-                      <div className="font-medium text-[13.5px] text-fg-strong leading-snug break-words">{r.data[titleF.id] || <span className="text-fg-subtle">Ohne Titel</span>}</div>
+                      <div className="font-medium text-[13.5px] text-fg-strong leading-snug break-words">{r.data[titleF.id] || <span className="text-fg-subtle">{t("socialMediaLibrary.ohne_titel")}</span>}</div>
                       <CardProps r={r} fields={fields} people={people} skip={[group.id]} />
                     </div>
                   </motion.div>
                 ))}
               </AnimatePresence>
             </div>
-            <button onClick={() => onAdd({ [group.id]: opt || null })} className="press mt-2 h-8 px-2 rounded-lg text-[13px] text-fg-muted hover:text-fg-strong hover:bg-bg-hover flex items-center gap-1.5"><Plus size={14} />Hinzufügen</button>
+            <button onClick={() => onAdd({ [group.id]: opt || null })} className="press mt-2 h-8 px-2 rounded-lg text-[13px] text-fg-muted hover:text-fg-strong hover:bg-bg-hover flex items-center gap-1.5"><Plus size={14} />{t("guildSettings.hinzufuegen")}</button>
           </div>
         );
       })}
@@ -80,7 +81,7 @@ export function Kanban({ fields, rows, people, onOpen, onUpdate, onAdd, group }:
 export function CalendarView({ fields, rows, onOpen, onUpdate, onAdd, dateField }: Common & { dateField: Field | undefined }) {
   const [month, setMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const [over, setOver] = useState<string | null>(null);
-  if (!dateField) return <EmptyState icon={<CalendarDays size={24} />} title="Kalender braucht ein Datumsfeld" text="Lege unter „Felder“ ein Feld vom Typ Datum an, z. B. „Fällig“." />;
+  if (!dateField) return <EmptyState icon={<CalendarDays size={24} />} title={t("workspaceDbBoards.kalender_braucht_ein_datumsfeld")} text={t("workspaceDbBoards.lege_unter_felder_ein_feld")} />;
   const start = new Date(month); start.setDate(1 - ((month.getDay() + 6) % 7));
   const days = Array.from({ length: 42 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
   const key = (d: Date) => d.toLocaleDateString("sv-SE");
@@ -91,12 +92,12 @@ export function CalendarView({ fields, rows, onOpen, onUpdate, onAdd, dateField 
   return (
     <div className="flex flex-col h-full min-h-[560px]">
       <div className="flex items-center gap-2 mb-3">
-        <h3 className="text-[18px] font-semibold text-fg-strong tracking-tight capitalize w-48" style={{ fontFamily: "var(--font-display)" }}>{month.toLocaleDateString("de-DE", { month: "long", year: "numeric" })}</h3>
-        <IconButton label="Voriger Monat" size="sm" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><ChevronLeft size={16} /></IconButton>
-        <Button kind="secondary" size="sm" onClick={() => { const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); }}>Heute</Button>
-        <IconButton label="Nächster Monat" size="sm" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}><ChevronRight size={16} /></IconButton>
+        <h3 className="text-[18px] font-semibold text-fg-strong tracking-tight capitalize w-48" style={{ fontFamily: "var(--font-display)" }}>{month.toLocaleDateString(getLocale(), { month: "long", year: "numeric" })}</h3>
+        <IconButton label={t("workspaceDbBoards.voriger_monat")} size="sm" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><ChevronLeft size={16} /></IconButton>
+        <Button kind="secondary" size="sm" onClick={() => { const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); }}>{t("designMobileNav.heute")}</Button>
+        <IconButton label={t("calendarViews.naechster_monat")} size="sm" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}><ChevronRight size={16} /></IconButton>
         <div className="flex-1" />
-        {undated > 0 && <span className="text-[12px] text-fg-subtle">{undated} ohne {dateField.name}</span>}
+        {undated > 0 && <span className="text-[12px] text-fg-subtle">{t("workspaceDbBoards.undated_ohne_name", { undated, name: dateField.name })}</span>}
       </div>
       <div className="grid grid-cols-7 text-[12px] text-fg-muted font-medium mb-1.5">{["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((d) => <div key={d} className="px-2">{d}</div>)}</div>
       <div className="grid grid-cols-7 grid-rows-6 flex-1 rounded-2xl overflow-hidden gap-px" style={{ background: "var(--separator)", border: "1px solid var(--separator)" }}>
@@ -111,7 +112,7 @@ export function CalendarView({ fields, rows, onOpen, onUpdate, onAdd, dateField 
               onDrop={(e) => { e.preventDefault(); setOver(null); const id = e.dataTransfer.getData("text/row"); if (id) onUpdate(id, dateField.id, k); }}>
               <div className="flex items-center justify-between">
                 <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[12px] tabular-nums ${k === today ? "bg-brand text-brand-fg font-semibold" : other ? "text-fg-subtle" : "text-fg"}`}>{d.getDate()}</span>
-                <button onClick={() => onAdd({ [dateField.id]: k })} aria-label="Eintrag an diesem Tag" className="opacity-0 group-hover:opacity-100 w-5 h-5 rounded-md flex items-center justify-center text-fg-muted hover:bg-bg-hover hover:text-fg-strong"><Plus size={13} /></button>
+                <button onClick={() => onAdd({ [dateField.id]: k })} aria-label={t("workspaceDbBoards.eintrag_an_diesem_tag")} className="opacity-0 group-hover:opacity-100 w-5 h-5 rounded-md flex items-center justify-center text-fg-muted hover:bg-bg-hover hover:text-fg-strong"><Plus size={13} /></button>
               </div>
               {items.slice(0, 4).map((r) => {
                 const c = statusF && r.data[statusF.id] ? optionColor(r.data[statusF.id], statusF.options) : "var(--brand)";
@@ -119,7 +120,7 @@ export function CalendarView({ fields, rows, onOpen, onUpdate, onAdd, dateField 
                   <div key={r.id} draggable onDragStart={(e) => e.dataTransfer.setData("text/row", r.id)} onClick={() => onOpen(r)}
                     className={`press text-[11.5px] font-medium truncate rounded-md px-1.5 py-0.5 cursor-pointer ${other ? "opacity-60" : ""}`}
                     style={{ background: `color-mix(in oklab, ${c} 18%, transparent)`, color: `color-mix(in oklab, ${c} 65%, var(--fg-strong))`, borderLeft: `2px solid ${c}` }}>
-                    {r.data[titleF.id] || "Ohne Titel"}
+                    {r.data[titleF.id] || t("socialMediaLibrary.ohne_titel")}
                   </div>
                 );
               })}
@@ -136,7 +137,7 @@ export function CalendarView({ fields, rows, onOpen, onUpdate, onAdd, dateField 
 export function Gallery({ fields, rows, people, onOpen, onAdd }: Common) {
   const titleF = fields[0];
   const imgFields = fields.filter((f) => f.type === "file" || f.type === "url");
-  if (!rows.length) return <EmptyState icon={<ImageIcon size={24} />} title="Noch keine Karten" text="Jeder Eintrag wird hier als Karte gezeigt – mit Bild, wenn ein Datei- oder Link-Feld ein Bild enthält." action={<Button icon={<Plus size={15} />} onClick={() => onAdd()}>Eintrag anlegen</Button>} />;
+  if (!rows.length) return <EmptyState icon={<ImageIcon size={24} />} title={t("workspaceDbBoards.noch_keine_karten")} text={t("workspaceDbBoards.jeder_eintrag_wird_hier_als")} action={<Button icon={<Plus size={15} />} onClick={() => onAdd()}>{t("workspaceDbBoards.eintrag_anlegen")}</Button>} />;
   return (
     <motion.div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }} initial="hidden" animate="show"
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.025 } } }}>

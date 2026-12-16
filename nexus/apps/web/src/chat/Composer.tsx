@@ -1,5 +1,6 @@
 // Composer: Glas-Eingabefeld mit Auto-Höhe, Anhängen, Emoji-Picker, Slash-Befehlen, @-Erwähnungen, #-Kanälen,
 // :emoji:-Kurzwahl, Antwort-Leiste, Entwurf pro Kanal und Tipp-Anzeige.
+import { t as tr, getLocale } from "../i18n";
 import "./chat.css";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Plus, Smile, SendHorizontal, BarChart3, Sticker, X, Reply, Hash, Sparkles, Type, CornerDownLeft, Loader2, CalendarClock, Users } from "lucide-react";
@@ -84,15 +85,15 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
     const ql = q.toLowerCase();
     if (sigil === "@") {
       const list: { id: string; name: string; sub: string; user: any; role?: { color?: string } }[] = (members ?? []).map((m: any) => ({ id: m.id, name: m.nick ?? m.display_name, sub: m.username ?? "", user: m }));
-      if (!isDm && guild?.claude_enabled !== false && !list.some((x) => x.id === "claude")) list.unshift({ id: "claude", name: "Claude", sub: "KI-Teammitglied", user: { id: "claude", display_name: "Claude" } });
+      if (!isDm && guild?.claude_enabled !== false && !list.some((x) => x.id === "claude")) list.unshift({ id: "claude", name: "Claude", sub: tr("chatComposer.ki_teammitglied"), user: { id: "claude", display_name: "Claude" } });
       if (isDm) for (const r of (channel.recipients ?? useStore.getState().dms.find((d) => d.id === channel.id)?.recipients ?? [])) list.push({ id: r.id, name: r.display_name, sub: r.username ?? "", user: r });
       const items = list.filter((x) => x.id !== me.id && (x.name.toLowerCase().startsWith(ql) || x.sub.toLowerCase().startsWith(ql) || (ql.length > 1 && x.name.toLowerCase().includes(ql)))).slice(0, 8);
       if (!isDm && guild) {
         const canAll = can(perms, P.MENTION_EVERYONE);
         for (const r of guild.roles ?? []) if (!r.is_everyone && (r.mentionable || canAll) && (r.name.toLowerCase().startsWith(ql) || (ql.length > 1 && r.name.toLowerCase().includes(ql))) && items.length < 10)
-          items.push({ id: "role:" + r.id, name: r.name, sub: r.mentionable ? "Rolle – alle Träger benachrichtigen" : "Rolle (nur mit Berechtigung)", user: { display_name: "@" }, role: { color: r.color } });
+          items.push({ id: "role:" + r.id, name: r.name, sub: r.mentionable ? tr("chatComposer.rolle_alle_traeger_benachrichtigen") : tr("chatComposer.rolle_nur_mit_berechtigung"), user: { display_name: "@" }, role: { color: r.color } });
       }
-      if (!isDm && "everyone".startsWith(ql) && ql && can(perms, P.MENTION_EVERYONE)) items.push({ id: "everyone", name: "everyone", sub: "Alle in diesem Kanal benachrichtigen", user: { display_name: "@" } });
+      if (!isDm && "everyone".startsWith(ql) && ql && can(perms, P.MENTION_EVERYONE)) items.push({ id: "everyone", name: "everyone", sub: tr("chatComposer.alle_in_diesem_kanal_benachrichtigen"), user: { display_name: "@" } });
       return items.length ? { kind: "mention", items } : null;
     }
     if (sigil === "#" && guild) {
@@ -150,9 +151,9 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
     const sentFiles = files;
     if (!content.trim() && !sentFiles.length) return;
     if (sentFiles.length && busy) return; // ein Upload-Paket nach dem anderen
-    if (content.length > max) { toast(`Höchstens ${max} Zeichen`, { kind: "error" }); return; }
+    if (content.length > max) { toast(tr("chatComposer.hoechstens_max_zeichen", { max }), { kind: "error" }); return; }
     const slash = parseSlash(content.trim(), { channel, guildId: channel.guild_id });
-    if (slash?.cmd.needsArg && !slash.arg) { toast(`/${slash.cmd.name} ${slash.cmd.args ?? ""} – da fehlt noch etwas`, { kind: "warn" }); return; }
+    if (slash?.cmd.needsArg && !slash.arg) { toast(tr("chatComposer.name_v_da_fehlt_noch", { name: slash.cmd.name, v: slash.cmd.args ?? "" }), { kind: "warn" }); return; }
     const reply = replyTo?.id;
     const map = new Map(refs.current);
     // Eingabe sofort leeren – gesendet wird im Hintergrund, streng in Reihenfolge
@@ -183,8 +184,8 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
   /** Später senden: Text (+ Dateien) wird beim Server geplant. */
   const schedule = (when: Date) => {
     const content = text.trim(); const sentFiles = files;
-    if (!content && !sentFiles.length) { toast("Schreib zuerst eine Nachricht, die du planen möchtest.", { kind: "warn" }); return; }
-    if (content.length > max) { toast(`Höchstens ${max} Zeichen`, { kind: "error" }); return; }
+    if (!content && !sentFiles.length) { toast(tr("chatComposer.schreib_zuerst_eine_nachricht_die"), { kind: "warn" }); return; }
+    if (content.length > max) { toast(tr("chatComposer.hoechstens_max_zeichen", { max }), { kind: "error" }); return; }
     const map = new Map(refs.current); const reply = replyTo?.id;
     setText(""); refs.current.clear(); useStore.getState().setState({ replyTo: null });
     queue.current = queue.current.then(async () => {
@@ -194,7 +195,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
         await api(`/channels/${channel.id}/scheduled`, { body: { content: resolveRefs(content, map), sendAt: when.toISOString(), attachments: atts, replyTo: reply } });
         if (sentFiles.length) setFiles(filesRef.current.filter((f) => !sentFiles.includes(f)));
         loadScheduled(); playUi("success");
-        toast(`Geplant für ${when.toLocaleString("de-DE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`, { kind: "success", action: { label: "Anzeigen", onClick: () => useChat.setState({ panelRequest: { kind: "scheduled", n: Date.now() } }) } });
+        toast(tr("chatComposer.geplant_fuer_v", { v: when.toLocaleString(getLocale(), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) }), { kind: "success", action: { label: tr("chatComposer.anzeigen"), onClick: () => useChat.setState({ panelRequest: { kind: "scheduled", n: Date.now() } }) } });
       } catch (e: any) { toast(e.message, { kind: "error" }); setText((t) => (t ? t : content)); }
     });
   };
@@ -244,7 +245,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
     pendingCaret.current = pos + s.length; setCaret(pos + s.length);
   };
 
-  const placeholder = channel.type === "claude" ? "Schreib Claude einen Auftrag …" : `Nachricht an ${channel.guild_id ? "#" : "@"}${title}`;
+  const placeholder = channel.type === "claude" ? tr("chatComposer.schreib_claude_einen_auftrag") : tr("chatComposer.nachricht_an_v_title", { v: channel.guild_id ? "#" : "@", title });
   const canSend = !!(text.trim() || files.length) && text.length <= max;
   const slashHint = (() => { const p = parseSlash(text.trim(), { channel, guildId: channel.guild_id }); return p && !showSuggest ? p.cmd : null; })();
 
@@ -256,8 +257,8 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
           <motion.div key={suggest.kind} className="absolute left-3 right-3 sm:left-5 sm:right-5 bottom-full mb-1 z-30 glass-strong rounded-2xl p-1.5 max-h-80 overflow-y-auto"
             initial={{ opacity: 0, y: 6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, transition: tween(DUR.fast) }} transition={spring} role="listbox" style={{ background: "linear-gradient(var(--glass-strong), var(--glass-strong)), var(--app-base)" }}>
             <div className="section-label px-2.5 pt-1 pb-1.5 flex justify-between">
-              <span>{suggest.kind === "slash" ? "Befehle" : suggest.kind === "mention" ? "Mitglieder & Rollen" : suggest.kind === "channel" ? "Kanäle" : "Emojis"}</span>
-              <span className="font-normal text-fg-subtle flex items-center gap-1"><Kbd>↑</Kbd><Kbd>↓</Kbd> wählen · <Kbd>Tab</Kbd> übernehmen</span>
+              <span>{suggest.kind === "slash" ? tr("chatComposer.befehle_2") : suggest.kind === "mention" ? tr("chatComposer.mitglieder_rollen") : suggest.kind === "channel" ? tr("chatComposer.kanaele") : "Emojis"}</span>
+              <span className="font-normal text-fg-subtle flex items-center gap-1"><Kbd>↑</Kbd><Kbd>↓</Kbd> {tr("chatComposer.waehlen")} <Kbd>Tab</Kbd> {tr("chatComposer.uebernehmen")}</span>
             </div>
             {suggest.items.map((it: any, i: number) => (
               <button key={suggest.kind === "emoji" ? it.e : suggest.kind === "slash" ? it.name : it.id} type="button" role="option" aria-selected={i === sel}
@@ -289,9 +290,9 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
             <motion.div key="reply" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={tween(DUR.base)} className="overflow-hidden">
               <div className="flex items-center gap-2 pl-4 pr-2 pt-2 text-[13px] text-fg-muted">
                 <Reply size={14} className="text-brand shrink-0" />
-                <span className="shrink-0">Antwort an <b className="text-fg-strong font-semibold">{replyTo.author?.display_name}</b></span>
+                <span className="shrink-0">{tr("chatComposer.antwort_an")} <b className="text-fg-strong font-semibold">{replyTo.author?.display_name}</b></span>
                 <span className="truncate text-fg-subtle">{(replyTo.content ?? "").slice(0, 120)}</span>
-                <button type="button" aria-label="Antwort verwerfen" title="Antwort verwerfen (Esc)" onClick={() => useStore.getState().setState({ replyTo: null })} className="press ml-auto w-6 h-6 rounded-full flex items-center justify-center hover:bg-bg-hover text-fg-muted shrink-0"><X size={14} /></button>
+                <button type="button" aria-label={tr("chatComposer.antwort_verwerfen")} title={tr("chatComposer.antwort_verwerfen_esc")} onClick={() => useStore.getState().setState({ replyTo: null })} className="press ml-auto w-6 h-6 rounded-full flex items-center justify-center hover:bg-bg-hover text-fg-muted shrink-0"><X size={14} /></button>
               </div>
             </motion.div>
           )}
@@ -303,7 +304,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
         )}
         {recording ? <VoiceRecorder onSend={sendVoice} onCancel={() => setRecording(false)} /> : <div className="flex items-end gap-1 px-1.5 py-1.5 max-sm:flex-wrap">
           {can(perms, P.ATTACH_FILES) && (
-            <label className="press w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover cursor-pointer shrink-0" title="Datei hochladen (bis 50 GB)">
+            <label className="press w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover cursor-pointer shrink-0" title={tr("chatComposer.datei_hochladen_bis_50_gb")}>
               <Plus size={20} /><input type="file" multiple hidden onChange={(e) => { setFiles([...files, ...(e.target.files ?? [])]); e.target.value = ""; }} />
             </label>
           )}
@@ -313,14 +314,14 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
             className="flex-1 min-w-0 max-sm:order-first max-sm:basis-full max-sm:px-3 bg-transparent px-1.5 py-[7px] outline-none resize-none text-[16px] sm:text-[14.5px] leading-[22px] text-fg-strong placeholder:text-fg-subtle max-h-80" />
           {text.length > max - 300 && <span className={`self-center text-[12px] tabular-nums mr-1 ${text.length > max ? "text-danger font-semibold" : "text-fg-subtle"}`}>{max - text.length}</span>}
           <div className="flex items-center shrink-0 max-sm:flex-1 max-sm:justify-end">
-            <ToolBtn label="Formatierung" ref_={helpBtn} active={help} onClick={() => setHelp(!help)}><Type size={18} /></ToolBtn>
-            {!isDm && <ToolBtn label="Umfrage" onClick={() => useChat.setState({ dialog: "poll" })}><BarChart3 size={18} /></ToolBtn>}
-            <ToolBtn label="Sticker" onClick={() => setPicker(picker === "sticker" ? null : "sticker")}><Sticker size={18} /></ToolBtn>
+            <ToolBtn label={tr("chatComposer.formatierung")} ref_={helpBtn} active={help} onClick={() => setHelp(!help)}><Type size={18} /></ToolBtn>
+            {!isDm && <ToolBtn label={tr("chatChatPanel.umfrage")} onClick={() => useChat.setState({ dialog: "poll" })}><BarChart3 size={18} /></ToolBtn>}
+            <ToolBtn label={tr("chatComposer.sticker")} onClick={() => setPicker(picker === "sticker" ? null : "sticker")}><Sticker size={18} /></ToolBtn>
             <ToolBtn label="Emoji" ref_={emojiBtn} active={!!picker} onClick={() => setPicker(picker ? null : "emoji")}><Smile size={19} /></ToolBtn>
-            {canSend && <ToolBtn label="Später senden" ref_={schedBtn} active={schedMenu} onClick={() => setSchedMenu(!schedMenu)}><CalendarClock size={18} /></ToolBtn>}
+            {canSend && <ToolBtn label={tr("chatChatDialogs.spaeter_senden")} ref_={schedBtn} active={schedMenu} onClick={() => setSchedMenu(!schedMenu)}><CalendarClock size={18} /></ToolBtn>}
             {!canSend && !busy && canRecord() && can(perms, P.ATTACH_FILES) && <RecordButton onClick={() => setRecording(true)} />}
-            <button type="button" title="Senden" aria-label="Senden" onClick={send} disabled={busy || !canSend}
-              className={`press ml-1 w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center transition-all duration-200 ${canSend ? "text-brand-fg shadow-1 scale-100" : "text-fg-subtle bg-bg-3 scale-95"}`}
+            <button type="button" title={tr("chatComposer.senden_2")} aria-label={tr("chatComposer.senden_2")} onClick={send} disabled={busy || !canSend}
+              className={`press ml-1 w-9 h-9 max-md:w-11 max-md:h-11 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full flex items-center justify-center transition-all duration-200 ${canSend ? "text-brand-fg shadow-1 scale-100" : "text-fg-subtle bg-bg-3 scale-95"}`}
               style={canSend ? { background: "linear-gradient(180deg, color-mix(in oklab, var(--brand) 85%, white), var(--brand))" } : undefined}>
               {busy ? <Loader2 size={17} className="animate-spin" /> : <SendHorizontal size={17} />}
             </button>
@@ -342,7 +343,7 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
             </motion.div>
           ) : text.length > 0 ? (
             <motion.div key="hint" className="ml-auto flex items-center gap-1 text-fg-subtle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <CornerDownLeft size={11} />Senden · <Kbd>⇧</Kbd><Kbd>↵</Kbd> neue Zeile
+              <CornerDownLeft size={11} />{tr("chatComposer.senden")} <Kbd>⇧</Kbd><Kbd>↵</Kbd> {tr("chatComposer.neue_zeile")}
             </motion.div>
           ) : null}
         </AnimatePresence>
@@ -363,13 +364,13 @@ export function Composer({ channel, title, perms, guild, files, setFiles, onEdit
       {help && helpBtn.current && (
         <Floating anchor={helpBtn.current} onClose={() => setHelp(false)} placement="top-end" offset={12}>
           <div className="glass-strong rounded-2xl p-3 w-72 text-[13px]">
-            <div className="font-semibold text-fg-strong mb-2">Formatierung</div>
-            {[["**fett**", <b>fett</b>], ["_kursiv_", <i>kursiv</i>], ["~~durch~~", <s>durch</s>], ["`code`", <code className="font-mono text-[12px] bg-bg-3 rounded px-1">code</code>], ["||Spoiler||", <span className="bg-fg-subtle rounded px-1 text-transparent">Spoiler</span>], ["> Zitat", <span className="border-l-2 border-brand/60 pl-1.5 text-fg-muted">Zitat</span>], ["- [ ] Aufgabe", <span>☐ Aufgabe</span>], ["```js", <span className="font-mono text-[12px]">Codeblock</span>]].map(([k, v], i) => (
+            <div className="font-semibold text-fg-strong mb-2">{tr("chatComposer.formatierung")}</div>
+            {[["**fett**", <b>fett</b>], ["_kursiv_", <i>kursiv</i>], ["~~durch~~", <s>durch</s>], ["`code`", <code className="font-mono text-[12px] bg-bg-3 rounded px-1">code</code>], ["||Spoiler||", <span className="bg-fg-subtle rounded px-1 text-transparent">Spoiler</span>], ["> Zitat", <span className="border-l-2 border-brand/60 pl-1.5 text-fg-muted">{tr("chatComposer.zitat")}</span>], ["- [ ] Aufgabe", <span>{tr("chatComposer.aufgabe")}</span>], ["```js", <span className="font-mono text-[12px]">{tr("chatComposer.codeblock")}</span>]].map(([k, v], i) => (
               <div key={i} className="flex items-center justify-between h-7 border-b border-[var(--separator)] last:border-0">
                 <span className="font-mono text-[12px] text-fg-muted">{k}</span><span className="text-fg">{v}</span>
               </div>
             ))}
-            <div className="mt-2.5 text-[12px] text-fg-subtle leading-relaxed"><b className="text-fg-muted">/</b> Befehle · <b className="text-fg-muted">@</b> erwähnen · <b className="text-fg-muted">#</b> Kanal · <b className="text-fg-muted">:</b> Emoji · <Kbd>↑</Kbd> letzte Nachricht bearbeiten</div>
+            <div className="mt-2.5 text-[12px] text-fg-subtle leading-relaxed"><b className="text-fg-muted">/</b> {tr("chatComposer.befehle")} <b className="text-fg-muted">@</b> {tr("chatComposer.erwaehnen")} <b className="text-fg-muted">#</b> {tr("chatComposer.kanal")} <b className="text-fg-muted">:</b> Emoji · <Kbd>↑</Kbd> {tr("chatComposer.letzte_nachricht_bearbeiten")}</div>
           </div>
         </Floating>
       )}
@@ -396,7 +397,7 @@ function FileChip({ f, onRemove }: { f: File; onRemove: () => void }) {
         <div className="text-[12px] text-fg-strong truncate font-medium">{f.name}</div>
         <div className="text-[11px] text-fg-subtle tabular-nums">{fmtBytes(f.size)}</div>
       </div>
-      <button type="button" aria-label="Anhang entfernen" title="Anhang entfernen" onClick={onRemove}
+      <button type="button" aria-label={tr("chatComposer.anhang_entfernen")} title={tr("chatComposer.anhang_entfernen")} onClick={onRemove}
         className="press absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-danger text-white flex items-center justify-center shadow-1 opacity-90 hover:opacity-100"><X size={13} /></button>
     </motion.div>
   );

@@ -1,3 +1,4 @@
+import { t as tr } from "../../i18n";
 /**
  * Reine, getestete Logik für CRM & Rechnungen (keine DB, kein I/O).
  * Geld immer als Cent-Integer. Rundung: kaufmännisch (half away from zero) auf ganze Cent.
@@ -55,7 +56,7 @@ export const TAX_MODE_NOTES: Record<Exclude<TaxMode, "standard">, string> = {
   eu_delivery: "Steuerfreie innergemeinschaftliche Lieferung gemäß § 4 Nr. 1b i. V. m. § 6a UStG.",
   export: "Steuerfreie Ausfuhrlieferung gemäß § 4 Nr. 1a i. V. m. § 6 UStG.",
 };
-export const TAX_MODE_LABEL: Record<TaxMode, string> = { standard: "Normal (mit USt)", reverse_charge: "Reverse-Charge (§ 13b)", eu_delivery: "EU-Lieferung steuerfrei", export: "Ausfuhr steuerfrei" };
+export const TAX_MODE_LABEL: Record<TaxMode, string> = { standard: tr("invoicesWorkspace.normal_mit_ust"), reverse_charge: tr("invoicesWorkspace.reverse_charge_13b"), eu_delivery: tr("invoicesWorkspace.eu_lieferung_steuerfrei"), export: tr("invoicesWorkspace.ausfuhr_steuerfrei") };
 
 /** Netto einer Position in Cent: Menge × Einzelpreis, abzüglich Positionsrabatt, auf Cent gerundet. */
 export function lineNet(item: CalcItem): { net_cents: number; gross_list_cents: number; discount_cents: number } {
@@ -119,7 +120,7 @@ export function formatDocNumber(prefix: string, year: number, seq: number, opts:
 export const formatCustomerNo = (prefix: string, n: number) => `${prefix}${n}`;
 
 export type DocKind = "quote" | "order_confirmation" | "invoice" | "credit_note";
-export const KIND_LABEL: Record<DocKind, string> = { quote: "Angebot", order_confirmation: "Auftragsbestätigung", invoice: "Rechnung", credit_note: "Gutschrift" };
+export const KIND_LABEL: Record<DocKind, string> = { quote: tr("crmPlus.angebot"), order_confirmation: tr("invoicesPaper.auftragsbestaetigung"), invoice: tr("invoicesDunning.rechnung"), credit_note: tr("invoicesPaper.gutschrift") };
 export const QUOTE_STATUSES = ["draft", "sent", "accepted", "declined"] as const;
 export const INVOICE_STATUSES = ["draft", "sent", "paid", "overdue", "canceled"] as const;
 
@@ -147,7 +148,7 @@ export function effectiveStatus(doc: { kind: string; status: string; due_date?: 
 
 /** Zahlung verbuchen: neue Summe + Status (Teilzahlung bleibt offen). */
 export function applyPayment(doc: { gross_cents: number; paid_cents: number; status: string }, amount: number): { paid_cents: number; status: string; fully_paid: boolean } {
-  if (!Number.isFinite(amount) || amount <= 0) throw new Error("Betrag muss positiv sein");
+  if (!Number.isFinite(amount) || amount <= 0) throw new Error(tr("invoicescalc.betrag_muss_positiv_sein"));
   const paid = doc.paid_cents + Math.round(amount);
   const fully = paid >= doc.gross_cents;
   return { paid_cents: paid, status: fully ? "paid" : doc.status === "draft" ? "sent" : doc.status, fully_paid: fully };

@@ -1,4 +1,5 @@
 // Zustand der Benachrichtigungszentrale (Posteingang, Zähler, Fokus) + Echtzeit-Anbindung.
+import { t, getLocale } from "../i18n";
 import { create } from "zustand";
 import { api, getSocket } from "../api";
 import { toast } from "../components/ui";
@@ -34,7 +35,7 @@ export async function loadNotifications() {
     if (seq !== reqSeq) return;
     set({ items: r.items, hasMore: r.hasMore, unread: r.unread, loading: false, loaded: true });
   } catch (e: any) {
-    if (seq === reqSeq) set({ loading: false, error: e?.message ?? "Konnte nicht geladen werden" });
+    if (seq === reqSeq) set({ loading: false, error: e?.message ?? t("todayView.konnte_nicht_geladen_werden") });
   }
 }
 export async function loadMoreNotifications() {
@@ -92,7 +93,7 @@ export async function clearReadNotifications() {
 export async function setFocus(minutes: number | null) {
   const r = await api<{ focusUntil: string | null }>("/notifications/focus", { body: { minutes } });
   set({ focusUntil: r.focusUntil });
-  toast(r.focusUntil ? `Fokus-Modus bis ${new Date(r.focusUntil).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}: kein Ton, kein Push` : "Fokus-Modus beendet", { kind: "success" });
+  toast(r.focusUntil ? t("notificationsstore.fokus_modus_bis_v_kein", { v: new Date(r.focusUntil).toLocaleTimeString(getLocale(), { hour: "2-digit", minute: "2-digit" }) }) : t("notificationsstore.fokus_modus_beendet"), { kind: "success" });
 }
 export const focusActive = (until: string | null) => !!until && new Date(until).getTime() > Date.now();
 
@@ -105,7 +106,7 @@ export function openNotification(n: NItem) {
   const l = n.link ?? {};
   const gid = l.guildId ?? n.guildId ?? null;
   const ch = l.channelId ?? (l.hub ? `hub:${l.hub}` : null);
-  if (gid && !st.guilds.some((g) => g.id === gid)) { toast("Dieser Server ist für dich nicht mehr verfügbar.", { kind: "warn" }); return; }
+  if (gid && !st.guilds.some((g) => g.id === gid)) { toast(t("notificationsstore.dieser_server_ist_fuer_dich"), { kind: "warn" }); return; }
   if (gid) st.select(gid, ch);
   else if (ch) st.select(null, ch);
   // Module können auf dieses Ereignis hören, um z. B. die Aufgabe/den Termin direkt zu öffnen
@@ -132,7 +133,7 @@ function onNew(p: { item: NItem; unread: Unread; sound: boolean; silent: boolean
   if (!fromModule) {
     if (p.sound) playUi("notify");
     toast(<span><b className="font-semibold">{item.title}</b>{item.body ? <span className="text-fg-muted"> · {item.body.slice(0, 90)}</span> : null}</span>,
-      { kind: "info", duration: 8000, action: { label: "Öffnen", onClick: () => openNotification(item) } });
+      { kind: "info", duration: 8000, action: { label: t("chatchatState.oeffnen"), onClick: () => openNotification(item) } });
   }
   showSystem(item);
 }

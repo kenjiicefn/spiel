@@ -1,5 +1,6 @@
 // Einstellungen → Mein Profil: breite Live-Vorschau (Profilkarte, Chat-Zeile, Mitgliederliste) + gruppierte Karten.
 // Alle Änderungen sind ein Entwurf; die schwebende Leiste unten speichert oder setzt zurück.
+import { t as tr, getLocale } from "../i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Copy, Play, Pause, Smile, X, Bold, Italic, Code, Link2, Eye, Check, AtSign, Volume2, Sparkles } from "lucide-react";
 import { useStore, STATUS_LABEL, STATUS_COLOR } from "../store";
@@ -63,7 +64,7 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
   useEffect(() => { if (!dirty) { const d = fromMe(me); setBaseline(d); setF(d); } /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [meKey]);
 
   const pickImage = (file: File, kind: CropKind) => {
-    if (file.size > 8 * 1024 * 1024) return toast("Das Bild ist größer als 8 MB", { kind: "error" });
+    if (file.size > 8 * 1024 * 1024) return toast(tr("settingsProfilePage.das_bild_ist_groesser_als"), { kind: "error" });
     if (file.type === "image/gif") { // GIFs bleiben animiert, darum ohne Zuschnitt
       const v = { file, url: URL.createObjectURL(file) };
       kind === "avatar" ? setAvatar(v) : setBanner(v);
@@ -76,7 +77,7 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
 
   const reset = () => { const d = fromMe(useStore.getState().me); setBaseline(d); setF(d); setAvatar(null); setBanner(null); playUi("tap"); };
   const save = async () => {
-    if (!f.displayName.trim()) return toast("Der Anzeigename darf nicht leer sein", { kind: "error" });
+    if (!f.displayName.trim()) return toast(tr("settingsProfilePage.der_anzeigename_darf_nicht_leer"), { kind: "error" });
     setBusy(true);
     try {
       const body: any = {
@@ -91,7 +92,7 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
       await api("/me", { method: "PATCH", body });
       await loadMe();
       { const d = fromMe(useStore.getState().me); setBaseline(d); setF(d); } setAvatar(null); setBanner(null);
-      toast("Gespeichert", { kind: "success" });
+      toast(tr("chatChatPanel.gespeichert"), { kind: "success" });
     } catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
   };
 
@@ -105,61 +106,61 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
 
   return (
     <div>
-      <PageHeader item={item} title="Mein Profil" description="So sehen dich andere in Nexus. Die Vorschau zeigt jede Änderung sofort, gespeichert wird erst mit „Änderungen speichern“." />
+      <PageHeader item={item} title={tr("userSettings.mein_profil")} description={tr("settingsProfilePage.so_sehen_dich_andere_in")} />
       <div className="grid gap-7 @4xl:grid-cols-[minmax(0,1fr)_368px] items-start">
         {/* ---------- Vorschau ---------- */}
-        <aside className="@4xl:order-2 @4xl:sticky @4xl:top-4 min-w-0" aria-label="Vorschau">
+        <aside className="@4xl:order-2 @4xl:sticky @4xl:top-4 min-w-0" aria-label={tr("commandPalette.vorschau")}>
           <PreviewStage user={preview} banner={bannerUrl} accent={f.accentColor} theme={theme} effect={f.profileEffect} status={f.status} pronouns={f.pronouns} bio={f.bio} createdAt={me.created_at} />
         </aside>
 
         {/* ---------- Formular ---------- */}
         <div className="@4xl:order-1 min-w-0">
-          <Group title="Identität" flush>
+          <Group title={tr("settingsProfilePage.identitaet")} flush>
             <FieldGrid>
-              <Input label="Anzeigename" hint={`${f.displayName.length}/32`} maxLength={32} value={f.displayName} onChange={(e: any) => set({ displayName: e.target.value })} placeholder={me.username} />
+              <Input label={tr("settingsProfilePage.anzeigename")} hint={`${f.displayName.length}/32`} maxLength={32} value={f.displayName} onChange={(e: any) => set({ displayName: e.target.value })} placeholder={me.username} />
               <div className="mb-3">
-                <div className="flex items-baseline justify-between mb-1.5 text-[12.5px] font-medium text-fg-muted">Benutzername<span className="text-fg-subtle font-normal">zum Anmelden</span></div>
+                <div className="flex items-baseline justify-between mb-1.5 text-[12.5px] font-medium text-fg-muted">{tr("settingsProfilePage.benutzername")}<span className="text-fg-subtle font-normal">{tr("settingsProfilePage.zum_anmelden")}</span></div>
                 <div className="field !flex items-center gap-2 !pr-1 !bg-transparent" style={{ borderStyle: "dashed" }}>
                   <AtSign size={14} className="text-fg-subtle shrink-0" />
                   <span className="flex-1 truncate text-fg-strong">{me.username}</span>
-                  <IconButton label="Benutzernamen kopieren" size="sm" onClick={() => { navigator.clipboard?.writeText(me.username); toast("Kopiert", { kind: "success" }); }}><Copy size={13} /></IconButton>
+                  <IconButton label={tr("settingsProfilePage.benutzernamen_kopieren")} size="sm" onClick={() => { navigator.clipboard?.writeText(me.username); toast(tr("channelSettings.kopiert"), { kind: "success" }); }}><Copy size={13} /></IconButton>
                 </div>
               </div>
             </FieldGrid>
             <div className="px-4 pb-4">
-              <Input label="Pronomen" hint={`${f.pronouns.length}/40`} maxLength={40} value={f.pronouns} onChange={(e: any) => set({ pronouns: e.target.value })} placeholder="z. B. sie/ihr" wrapClassName="!mb-2" />
+              <Input label={tr("settingsProfilePage.pronomen")} hint={`${f.pronouns.length}/40`} maxLength={40} value={f.pronouns} onChange={(e: any) => set({ pronouns: e.target.value })} placeholder={tr("settingsProfilePage.z_b_sie_ihr")} wrapClassName="!mb-2" />
               <div className="flex gap-1.5 flex-wrap">
                 {PRONOUNS.map((p) => <Pill key={p} active={f.pronouns === p} onClick={() => set({ pronouns: f.pronouns === p ? "" : p })}>{p}</Pill>)}
               </div>
             </div>
           </Group>
 
-          <Group title="Bilder" flush description="Avatar und Banner kannst du nach dem Auswählen zuschneiden. GIFs bleiben animiert und werden ohne Zuschnitt übernommen.">
+          <Group title={tr("settingsProfilePage.bilder")} flush description={tr("settingsProfilePage.avatar_und_banner_kannst_du")}>
             <div className="p-4 grid gap-4 @xl:grid-cols-[132px_minmax(0,1fr)] items-start">
               <div>
                 <div className="section-label text-[12px] mb-2">Avatar</div>
-                <DropZone label="Avatar hochladen" hint="PNG, JPG, GIF" shape="circle" className="w-[116px] h-[116px]" preview={avatarUrl}
+                <DropZone label={tr("settingsProfilePage.avatar_hochladen")} hint="PNG, JPG, GIF" shape="circle" className="w-[116px] h-[116px]" preview={avatarUrl}
                   onFile={(fl) => pickImage(fl, "avatar")} onRemove={() => setAvatar(me.avatar_url ? "remove" : null)}>
                   <Avatar user={{ ...preview, avatar_decoration: null }} size={116} />
                 </DropZone>
               </div>
               <div className="min-w-0">
                 <div className="section-label text-[12px] mb-2">Banner</div>
-                <DropZone label="Banner hochladen" hint="Breites Bild, ideal 1500 × 500" className="w-full aspect-[3/1] max-h-[150px]" preview={bannerUrl}
+                <DropZone label={tr("guildSettings.banner_hochladen")} hint={tr("guildSettings.breites_bild_ideal_1500_500")} className="w-full aspect-[3/1] max-h-[150px]" preview={bannerUrl}
                   style={bannerUrl ? undefined : { background: `linear-gradient(135deg, ${f.accentColor}, color-mix(in oklab, ${f.accentColor} 55%, #000))` }}
                   onFile={(fl) => pickImage(fl, "banner")} onRemove={() => setBanner(me.banner_url ? "remove" : null)} />
               </div>
             </div>
             <div className="divider-x">
-              <Row label="Bannerfarbe" description="Wird gezeigt, solange du kein Banner hast.">
-                <Swatches label="Bannerfarbe" value={f.accentColor} onChange={(v) => v && set({ accentColor: v })} colors={ACCENTS.slice(0, 7).map((a) => a.color)} />
+              <Row label={tr("settingsProfilePage.bannerfarbe")} description={tr("settingsProfilePage.wird_gezeigt_solange_du_kein")}>
+                <Swatches label={tr("settingsProfilePage.bannerfarbe")} value={f.accentColor} onChange={(v) => v && set({ accentColor: v })} colors={ACCENTS.slice(0, 7).map((a) => a.color)} />
               </Row>
             </div>
           </Group>
 
           <BioEditor value={f.bio} onChange={(bio) => set({ bio })} />
 
-          <Group title="Status & Aktivität" flush>
+          <Group title={tr("settingsProfilePage.status_aktivitaet")} flush>
             <div className="grid grid-cols-2 @xl:grid-cols-4 gap-1.5 p-2.5">
               {(["online", "idle", "dnd", "invisible"] as const).map((s) => (
                 <button key={s} type="button" onClick={() => set({ status: s })} aria-pressed={f.status === s}
@@ -171,11 +172,11 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
               ))}
             </div>
             <div className="divider-x p-4">
-              <div className="text-[12.5px] font-medium text-fg-muted mb-1.5">Eigener Status</div>
+              <div className="text-[12.5px] font-medium text-fg-muted mb-1.5">{tr("settingsProfilePage.eigener_status")}</div>
               <div className="flex gap-2 items-center">
                 <EmojiButton value={f.statusEmoji} onChange={(statusEmoji) => set({ statusEmoji })} />
-                <Input value={f.customStatus} maxLength={128} onChange={(e: any) => set({ customStatus: e.target.value })} placeholder="Woran arbeitest du gerade?" aria-label="Eigener Status" wrapClassName="!mb-0 flex-1" />
-                {(f.customStatus || f.statusEmoji) && <IconButton label="Status löschen" onClick={() => set({ customStatus: "", statusEmoji: "" })}><X size={15} /></IconButton>}
+                <Input value={f.customStatus} maxLength={128} onChange={(e: any) => set({ customStatus: e.target.value })} placeholder={tr("profile.workingOn")} aria-label={tr("settingsProfilePage.eigener_status")} wrapClassName="!mb-0 flex-1" />
+                {(f.customStatus || f.statusEmoji) && <IconButton label={tr("settingsProfilePage.status_loeschen")} onClick={() => set({ customStatus: "", statusEmoji: "" })}><X size={15} /></IconButton>}
               </div>
               <div className="flex gap-1.5 flex-wrap mt-2.5">
                 {STATUS_PRESETS.map(([e, t]) => <Pill key={t} active={f.customStatus === t && f.statusEmoji === e} onClick={() => set({ customStatus: t, statusEmoji: e })}><span className="mr-1">{e}</span>{t}</Pill>)}
@@ -183,11 +184,11 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
             </div>
           </Group>
 
-          <Group title="Profil-Theme" flush description="Farbiger Rahmen um deine Profilkarte. Wähle eine Vorlage oder eigene Farben.">
+          <Group title={tr("settingsProfilePage.profil_theme")} flush description={tr("settingsProfilePage.farbiger_rahmen_um_deine_profilkarte")}>
             <div className="grid grid-cols-3 @xl:grid-cols-5 gap-1.5 p-2.5">
-              <ChoiceCard selected={!f.primary} onClick={() => set({ primary: "", secondary: "" })} layoutGroup="pt-tile" label="Kein Theme">
+              <ChoiceCard selected={!f.primary} onClick={() => set({ primary: "", secondary: "" })} layoutGroup="pt-tile" label={tr("settingsProfilePage.kein_theme")}>
                 <MiniCard accent={f.accentColor} />
-                <TileLabel>Ohne</TileLabel>
+                <TileLabel>{tr("settingsProfilePage.ohne")}</TileLabel>
               </ChoiceCard>
               {THEME_PRESETS.map(([l, a, b]) => (
                 <ChoiceCard key={l} selected={f.primary === a && f.secondary === b} onClick={() => set({ primary: a, secondary: b })} layoutGroup="pt-tile" label={`Theme ${l}`}>
@@ -197,15 +198,15 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
               ))}
             </div>
             <div className="divider-x">
-              <Row label="Eigene Farben" description="Oben und unten im Verlauf.">
-                <ColorPick label="Profil-Theme primär" value={f.primary || "#5865f2"} onChange={(v) => set({ primary: v, secondary: f.secondary || "#eb459e" })} />
-                <ColorPick label="Profil-Theme sekundär" value={f.secondary || "#eb459e"} onChange={(v) => set({ secondary: v, primary: f.primary || "#5865f2" })} />
+              <Row label={tr("settingsProfilePage.eigene_farben")} description={tr("settingsProfilePage.oben_und_unten_im_verlauf")}>
+                <ColorPick label={tr("settingsProfilePage.profil_theme_primaer")} value={f.primary || "#5865f2"} onChange={(v) => set({ primary: v, secondary: f.secondary || "#eb459e" })} />
+                <ColorPick label={tr("settingsProfilePage.profil_theme_sekundaer")} value={f.secondary || "#eb459e"} onChange={(v) => set({ secondary: v, primary: f.primary || "#5865f2" })} />
               </Row>
             </div>
           </Group>
 
-          <Group title="Anzeigenamen-Stil" flush action={(ns.font || ns.effect || ns.colors?.length) ? <button className="text-[12px] text-fg-muted hover:text-fg" onClick={() => set({ nameStyle: {} })}>Zurücksetzen</button> : undefined}>
-            <div className="px-4 pt-3.5 text-[12.5px] font-medium text-fg-muted">Schrift</div>
+          <Group title={tr("settingsProfilePage.anzeigenamen_stil")} flush action={(ns.font || ns.effect || ns.colors?.length) ? <button className="text-[12px] text-fg-muted hover:text-fg" onClick={() => set({ nameStyle: {} })}>{tr("modals.zuruecksetzen")}</button> : undefined}>
+            <div className="px-4 pt-3.5 text-[12.5px] font-medium text-fg-muted">{tr("invoicesSettings.schrift")}</div>
             <div className="grid grid-cols-2 @xl:grid-cols-4 gap-1.5 p-2.5">
               {Object.entries(NAME_FONTS).map(([k, v]) => (
                 <ChoiceCard key={k} selected={(ns.font ?? "default") === k} onClick={() => setNs({ font: k })} layoutGroup="font-tile" label={v.label}>
@@ -216,7 +217,7 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
                 </ChoiceCard>
               ))}
             </div>
-            <div className="px-4 pt-2 text-[12.5px] font-medium text-fg-muted divider-x">Effekt</div>
+            <div className="px-4 pt-2 text-[12.5px] font-medium text-fg-muted divider-x">{tr("settingsProfilePage.effekt")}</div>
             <div className="grid grid-cols-3 @xl:grid-cols-6 gap-1.5 p-2.5">
               {Object.entries(NAME_EFFECTS).map(([k, l]) => {
                 const p = nameStyleProps({ font: ns.font, effect: k, colors: k === "solid" ? [c1] : [c1, c2] });
@@ -231,17 +232,17 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
               })}
             </div>
             <div className="divider-x">
-              <Row label="Farbe" description={ns.effect && ns.effect !== "solid" ? "Zwei Farben für Verlauf und Effekt." : "Ohne eigene Farbe gilt die Rollenfarbe."}>
+              <Row label={tr("socialCampaigns.farbe")} description={ns.effect && ns.effect !== "solid" ? tr("settingsProfilePage.zwei_farben_fuer_verlauf_und") : tr("settingsProfilePage.ohne_eigene_farbe_gilt_die")}>
                 <div className="flex flex-col gap-2 items-end">
-                  <Swatches label="Namensfarbe 1" value={ns.colors?.[0] ?? null} allowNone noneLabel="Rolle" colors={NAME_COLORS.slice(0, 6)}
+                  <Swatches label={tr("settingsProfilePage.namensfarbe_1")} value={ns.colors?.[0] ?? null} allowNone noneLabel="Rolle" colors={NAME_COLORS.slice(0, 6)}
                     onChange={(v) => setNs({ colors: v ? (ns.effect && ns.effect !== "solid" ? [v, c2] : [v]) : [] })} />
-                  {ns.effect && ns.effect !== "solid" && <Swatches label="Namensfarbe 2" value={c2} colors={NAME_COLORS.slice(2, 8)} onChange={(v) => v && setNs({ colors: [c1, v] })} />}
+                  {ns.effect && ns.effect !== "solid" && <Swatches label={tr("settingsProfilePage.namensfarbe_2")} value={c2} colors={NAME_COLORS.slice(2, 8)} onChange={(v) => v && setNs({ colors: [c1, v] })} />}
                 </div>
               </Row>
             </div>
           </Group>
 
-          <Group title="Avatar-Deko" flush>
+          <Group title={tr("settingsProfilePage.avatar_deko")} flush>
             <div className="grid grid-cols-4 @xl:grid-cols-6 gap-1.5 p-2.5">
               {DECORATIONS.map((d) => (
                 <ChoiceCard key={String(d.id)} selected={f.avatarDecoration === d.id} onClick={() => set({ avatarDecoration: d.id })} layoutGroup="deco-tile" label={`Deko ${d.label}`}>
@@ -254,7 +255,7 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
             </div>
           </Group>
 
-          <Group title="Profileffekt" flush description="Animierte Ebene über deiner Profilkarte. Bei „Bewegung reduzieren“ bleibt sie aus.">
+          <Group title={tr("settingsProfilePage.profileffekt")} flush description={tr("settingsProfilePage.animierte_ebene_ueber_deiner_profilkarte")}>
             <div className="grid grid-cols-3 @xl:grid-cols-5 gap-1.5 p-2.5">
               {PROFILE_EFFECTS.map((e) => (
                 <ChoiceCard key={String(e.id)} selected={f.profileEffect === e.id} onClick={() => set({ profileEffect: e.id })} layoutGroup="pe-tile" label={`Profileffekt ${e.label}`}>
@@ -268,7 +269,7 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
             </div>
           </Group>
 
-          <Group title="Namensschild" flush description="Hintergrund deines Eintrags in der Mitgliederliste.">
+          <Group title={tr("settingsProfilePage.namensschild")} flush description={tr("settingsProfilePage.hintergrund_deines_eintrags_in_der")}>
             <div className="grid grid-cols-2 @xl:grid-cols-3 gap-1.5 p-2.5">
               {NAMEPLATES.map((n) => (
                 <ChoiceCard key={String(n.id)} selected={f.nameplate === n.id} onClick={() => set({ nameplate: n.id })} layoutGroup="np-tile" label={`Namensschild ${n.label}`}>
@@ -282,12 +283,12 @@ export default function ProfilePage({ item }: { item: SettingsItem }) {
             </div>
           </Group>
 
-          <Group title="Server-Tag" description={taggable.length ? "Der Tag steht neben deinem Namen, überall in Nexus." : "Noch kein Server hat einen Tag. Admins legen ihn in den Server-Einstellungen unter „Übersicht“ fest."}>
-            <Row label="Tag tragen" description="Nur Server, in denen du Mitglied bist und die einen Tag haben.">
+          <Group title={tr("guildSettings.server_tag")} description={taggable.length ? tr("settingsProfilePage.der_tag_steht_neben_deinem") : tr("settingsProfilePage.noch_kein_server_hat_einen")}>
+            <Row label={tr("settingsProfilePage.tag_tragen")} description={tr("settingsProfilePage.nur_server_in_denen_du")}>
               {tagGuild && <span className="hidden @lg:inline-flex"><GuildTag tag={{ tag: tagGuild.tag!, badge: tagGuild.tag_badge, name: tagGuild.name }} /></span>}
               <div className="w-56 [&>div]:!mb-0">
-                <Select value={f.tagGuildId ?? ""} onChange={(e: any) => set({ tagGuildId: e.target.value || null })} aria-label="Server-Tag" disabled={!taggable.length}>
-                  <option value="">Kein Tag</option>
+                <Select value={f.tagGuildId ?? ""} onChange={(e: any) => set({ tagGuildId: e.target.value || null })} aria-label={tr("guildSettings.server_tag")} disabled={!taggable.length}>
+                  <option value="">{tr("settingsProfilePage.kein_tag")}</option>
                   {taggable.map((g) => <option key={g.id} value={g.id}>{g.tag_badge ?? ""} {g.tag} · {g.name}</option>)}
                 </Select>
               </div>
@@ -310,39 +311,39 @@ function PreviewStage({ user, banner, accent, theme, effect, status, pronouns, b
   user: any; banner: string | null; accent: string; theme: { primary: string; secondary: string } | null; effect: string | null; status: string; pronouns: string; bio: string; createdAt?: string;
 }) {
   const bioHtml = useMemo(() => (bio ? renderMarkdown(bio) : ""), [bio]);
-  const time = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  const time = new Date().toLocaleTimeString(getLocale(), { hour: "2-digit", minute: "2-digit" });
   return (
     <div className="rounded-[20px] p-4 @4xl:p-5 relative overflow-hidden" style={{ background: "radial-gradient(120% 70% at 0% 0%, color-mix(in oklab, var(--brand) 22%, transparent), transparent 60%), radial-gradient(90% 70% at 100% 100%, color-mix(in oklab, " + accent + " 20%, transparent), transparent 60%), color-mix(in oklab, var(--bg-1) 70%, transparent)", boxShadow: "inset 0 0 0 1px var(--separator)" }}>
       <div className="flex items-center justify-between mb-3 px-0.5">
-        <div className="section-label text-[12px] flex items-center gap-1.5"><Eye size={13} />Live-Vorschau</div>
-        <Badge tone="brand"><Sparkles size={10} />So sehen dich andere</Badge>
+        <div className="section-label text-[12px] flex items-center gap-1.5"><Eye size={13} />{tr("settingsProfilePage.live_vorschau")}</div>
+        <Badge tone="brand"><Sparkles size={10} />{tr("settingsProfilePage.so_sehen_dich_andere")}</Badge>
       </div>
       <div className="grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-1 items-start">
         <ProfileCard user={user} banner={banner} accent={accent} theme={theme} effect={effect} status={status} pronouns={pronouns} badges={[["💎", "Nexus Premium"]]} compact>
           {(bio || createdAt) && (
             <div className="mt-3 glass-subtle rounded-xl p-3 space-y-3">
-              {bio && <ProfileSection title="Über mich"><div className="md break-words" dangerouslySetInnerHTML={{ __html: bioHtml }} /></ProfileSection>}
-              {createdAt && <ProfileSection title="Dabei seit">{new Date(createdAt).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" })}</ProfileSection>}
+              {bio && <ProfileSection title={tr("modals.ueber_mich")}><div className="md break-words" dangerouslySetInnerHTML={{ __html: bioHtml }} /></ProfileSection>}
+              {createdAt && <ProfileSection title={tr("userSettings.dabei_seit")}>{new Date(createdAt).toLocaleDateString(getLocale(), { day: "numeric", month: "long", year: "numeric" })}</ProfileSection>}
             </div>
           )}
         </ProfileCard>
         <div className="space-y-4 min-w-0">
           <div>
-            <div className="text-[11.5px] font-medium text-fg-subtle mb-1.5 px-0.5">Im Chat</div>
+            <div className="text-[11.5px] font-medium text-fg-subtle mb-1.5 px-0.5">{tr("settingsProfilePage.im_chat")}</div>
             <div className="pane !rounded-[14px] px-3 py-3 flex gap-3">
               <Avatar user={user} size={38} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-1.5 flex-wrap">
                   <span className="text-[14px] font-semibold"><DisplayName user={user} /></span>
                   <GuildTag tag={user.guild_tag} />
-                  <span className="text-[11px] text-fg-subtle">Heute um {time}</span>
+                  <span className="text-[11px] text-fg-subtle">{tr("settingsProfilePage.heute_um_time", { time })}</span>
                 </div>
-                <div className="text-[13.5px] text-fg mt-0.5">Moin zusammen! Das Angebot für Kunde X ist raus 🚀</div>
+                <div className="text-[13.5px] text-fg mt-0.5">{tr("settingsProfilePage.moin_zusammen_das_angebot_fuer")}</div>
               </div>
             </div>
           </div>
           <div>
-            <div className="text-[11.5px] font-medium text-fg-subtle mb-1.5 px-0.5">In der Mitgliederliste</div>
+            <div className="text-[11.5px] font-medium text-fg-subtle mb-1.5 px-0.5">{tr("settingsProfilePage.in_der_mitgliederliste")}</div>
             <div className="pane !rounded-[14px] p-1.5">
               <div className="flex items-center gap-2.5 px-2 h-11 rounded-[10px]" style={{ background: nameplateBg(user.nameplate) }}>
                 <Avatar user={user} size={32} status={status === "invisible" ? "offline" : status} />
@@ -375,20 +376,20 @@ function BioEditor({ value, onChange }: { value: string; onChange: (v: string) =
   };
   const n = value.length;
   return (
-    <Group title="Über mich" flush description="Markdown geht: **fett**, *kursiv*, `Code` und Links.">
+    <Group title={tr("modals.ueber_mich")} flush description={tr("settingsProfilePage.markdown_geht_fett_kursiv_code")}>
       <div className="flex items-center gap-0.5 px-2 pt-2">
-        <IconButton label="Fett" size="sm" onClick={() => wrap("**")}><Bold size={14} /></IconButton>
-        <IconButton label="Kursiv" size="sm" onClick={() => wrap("*")}><Italic size={14} /></IconButton>
+        <IconButton label={tr("settingsProfilePage.fett")} size="sm" onClick={() => wrap("**")}><Bold size={14} /></IconButton>
+        <IconButton label={tr("settingsProfilePage.kursiv")} size="sm" onClick={() => wrap("*")}><Italic size={14} /></IconButton>
         <IconButton label="Code" size="sm" onClick={() => wrap("`")}><Code size={14} /></IconButton>
         <IconButton label="Link" size="sm" onClick={() => wrap("[", "](https://)", "Linktext")}><Link2 size={14} /></IconButton>
         <span className={cx("ml-auto pr-2 text-[12px] tabular-nums transition-colors", n >= 190 ? "text-danger font-semibold" : n > 160 ? "text-warn" : "text-fg-subtle")}>{n}/190</span>
       </div>
       <div className="px-4 pt-1">
-        <Textarea ref={ref} aria-label="Über mich" rows={4} maxLength={190} value={value} onChange={(e: any) => onChange(e.target.value)} placeholder="Erzähl kurz, wer du bist und woran du arbeitest." />
+        <Textarea ref={ref} aria-label={tr("modals.ueber_mich")} rows={4} maxLength={190} value={value} onChange={(e: any) => onChange(e.target.value)} placeholder={tr("settingsProfilePage.erzaehl_kurz_wer_du_bist")} />
       </div>
       <div className="divider-x px-4 py-3">
-        <div className="text-[11.5px] font-medium text-fg-subtle mb-1">Vorschau</div>
-        {html ? <div className="md text-[13.5px] text-fg break-words" dangerouslySetInnerHTML={{ __html: html }} /> : <div className="text-[13px] text-fg-subtle italic">Noch nichts geschrieben.</div>}
+        <div className="text-[11.5px] font-medium text-fg-subtle mb-1">{tr("commandPalette.vorschau")}</div>
+        {html ? <div className="md text-[13.5px] text-fg break-words" dangerouslySetInnerHTML={{ __html: html }} /> : <div className="text-[13px] text-fg-subtle italic">{tr("settingsProfilePage.noch_nichts_geschrieben")}</div>}
       </div>
     </Group>
   );
@@ -406,11 +407,11 @@ function SoundPicker({ sounds, value, onChange }: { sounds: any[]; value: string
     a.onended = () => setPlaying(null); a.play().catch(() => setPlaying(null));
   };
   return (
-    <Group title="Eintrittssound" flush description={sounds.length ? "Spielt für alle, wenn du einem Sprachkanal beitrittst." : "Noch keine Sounds. Lade sie in den Server-Einstellungen unter „Soundboard“ hoch."}>
+    <Group title={tr("settingsProfilePage.eintrittssound")} flush description={sounds.length ? tr("settingsProfilePage.spielt_fuer_alle_wenn_du") : tr("settingsProfilePage.noch_keine_sounds_lade_sie")}>
       <div className="grid grid-cols-2 @xl:grid-cols-3 gap-1.5 p-2.5">
-        <ChoiceCard selected={!value} onClick={() => onChange(null)} layoutGroup="snd-tile" label="Kein Eintrittssound">
+        <ChoiceCard selected={!value} onClick={() => onChange(null)} layoutGroup="snd-tile" label={tr("settingsProfilePage.kein_eintrittssound")}>
           <div className="h-12 rounded-[10px] flex items-center gap-2.5 px-3 text-fg-muted" style={{ boxShadow: "inset 0 0 0 1px var(--separator)" }}>
-            <Volume2 size={16} /><span className="text-[13px] font-medium">Kein Sound</span>
+            <Volume2 size={16} /><span className="text-[13px] font-medium">{tr("settingsProfilePage.kein_sound")}</span>
           </div>
         </ChoiceCard>
         {sounds.map((s) => (
@@ -421,7 +422,7 @@ function SoundPicker({ sounds, value, onChange }: { sounds: any[]; value: string
                 <span className="min-w-0"><span className="block truncate text-[13px] font-medium text-fg-strong">{s.name}</span><span className="block truncate text-[11px] text-fg-subtle">{s.guildName}</span></span>
               </div>
             </ChoiceCard>
-            <IconButton label={playing === s.id ? `${s.name} stoppen` : `${s.name} anhören`} size="sm" onClick={() => play(s)} className="!absolute right-3 top-1/2 -translate-y-1/2" active={playing === s.id}>
+            <IconButton label={playing === s.id ? tr("sounds.stop", { name: s.name }) : tr("sounds.listenTo", { name: s.name })} size="sm" onClick={() => play(s)} className="!absolute right-3 top-1/2 -translate-y-1/2" active={playing === s.id}>
               {playing === s.id ? <Pause size={13} /> : <Play size={13} />}
             </IconButton>
           </div>
@@ -478,7 +479,7 @@ function EmojiButton({ value, onChange }: { value: string; onChange: (v: string)
   }, [open]);
   return (
     <div ref={ref} className="relative">
-      <button type="button" aria-label="Status-Emoji wählen" aria-expanded={open} onClick={() => setOpen(!open)}
+      <button type="button" aria-label={tr("settingsProfilePage.status_emoji_waehlen")} aria-expanded={open} onClick={() => setOpen(!open)}
         className="press w-10 h-10 rounded-[10px] flex items-center justify-center text-[19px] bg-bg-3 border border-[var(--separator)] hover:bg-bg-active">
         {value || <Smile size={17} className="text-fg-muted" />}
       </button>
@@ -492,8 +493,8 @@ function EmojiButton({ value, onChange }: { value: string; onChange: (v: string)
               ))}
             </div>
             <div className="divider-x mt-2 pt-2 flex items-center gap-2">
-              <input aria-label="Eigenes Emoji" maxLength={8} placeholder="Eigenes …" className="field !h-7 !py-0 !text-[12.5px] flex-1" onKeyDown={(e) => { const v = (e.target as HTMLInputElement).value.trim(); if (e.key === "Enter" && v) { onChange(v); setOpen(false); } }} />
-              {value && <button type="button" onClick={() => { onChange(""); setOpen(false); }} className="text-[12px] text-fg-muted hover:text-fg">Entfernen</button>}
+              <input aria-label={tr("settingsProfilePage.eigenes_emoji")} maxLength={8} placeholder={tr("settingsProfilePage.eigenes")} className="field !h-7 !py-0 !text-[12.5px] flex-1" onKeyDown={(e) => { const v = (e.target as HTMLInputElement).value.trim(); if (e.key === "Enter" && v) { onChange(v); setOpen(false); } }} />
+              {value && <button type="button" onClick={() => { onChange(""); setOpen(false); }} className="text-[12px] text-fg-muted hover:text-fg">{tr("callRoster.entfernen")}</button>}
             </div>
           </motion.div>
         )}

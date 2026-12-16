@@ -1,5 +1,6 @@
 // Soundboard-Logik: mitgelieferte + eigene Sounds, Favoriten, Lautstärke, Abklingzeit, Vorhören.
 // Bewusst ohne Import von voice.ts (voice.ts importiert dieses Modul für die Wiedergabe eingehender Sounds).
+import { t } from "../i18n";
 import { useSyncExternalStore } from "react";
 import { BUILTIN_SOUNDS, type BuiltinSoundCategory } from "./soundboardCatalog";
 
@@ -7,12 +8,12 @@ export type SbCategory = BuiltinSoundCategory | "server";
 export type SbSound = { key: string; name: string; emoji: string; category: SbCategory; url: string; keywords: string; builtin: boolean; duration?: number };
 
 export const SB_CATEGORIES: { id: SbCategory; label: string; emoji: string }[] = [
-  { id: "reaktionen", label: "Reaktionen", emoji: "😂" },
-  { id: "musik", label: "Musik", emoji: "🎵" },
-  { id: "effekte", label: "Effekte", emoji: "💥" },
+  { id: "reaktionen", label: t("userSettings.reaktionen"), emoji: "😂" },
+  { id: "musik", label: t("soundsoundboardState.musik"), emoji: "🎵" },
+  { id: "effekte", label: t("soundsoundboardState.effekte"), emoji: "💥" },
   { id: "retro", label: "Retro", emoji: "🕹️" },
   { id: "business", label: "Business", emoji: "💼" },
-  { id: "server", label: "Dieser Server", emoji: "🔊" },
+  { id: "server", label: t("soundsoundboardState.dieser_server"), emoji: "🔊" },
 ];
 
 export const BUILTIN: SbSound[] = BUILTIN_SOUNDS.map((s) => ({ key: "nx:" + s.id, name: s.name, emoji: s.emoji, category: s.category, url: s.url, keywords: s.keywords, builtin: true, duration: s.duration }));

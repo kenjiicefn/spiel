@@ -1,4 +1,5 @@
 // Modul „Aufgaben“: Liste & Board mit Projekten, Filtern, Schnell-Anlegen, Drag & Drop und Detail-Schublade.
+import { t as tr } from "../../i18n";
 import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import {
   CheckSquare, CalendarClock, AlertTriangle, CircleCheck, ChevronDown, ChevronRight, CornerDownLeft, FolderKanban, LayoutList, Columns3, Plus, Search, Settings2, Tag, User2, X, MessageSquare, GitBranch, Flag,
@@ -31,7 +32,7 @@ function positionBetween(b: number | null | undefined, a: number | null | undefi
   return (b + a) / 2;
 }
 
-const DUE_OPTS = [{ value: "overdue", label: "Überfällig" }, { value: "today", label: "Heute" }, { value: "week", label: "Diese Woche" }, { value: "none", label: "Ohne Datum" }];
+const DUE_OPTS = [{ value: "overdue", label: tr("insights.ueberfaellig") }, { value: "today", label: tr("designMobileNav.heute") }, { value: "week", label: tr("calendarTimeView.diese_woche") }, { value: "none", label: tr("tasksTimeline.ohne_datum") }];
 const sameFilter = (a: ViewFilter, b: ViewFilter) => (["project", "assignee", "priority", "label", "q", "due", "mode"] as const).every((k) => (a[k] ?? "") === (b[k] ?? "")) && !!a.blocked === !!b.blocked;
 
 export default function TasksView({ guild }: { guild: any }) {
@@ -130,7 +131,7 @@ export default function TasksView({ guild }: { guild: any }) {
   const toggleDone = (t: Task, done: boolean) => {
     // kurz warten, damit das Häkchen sichtbar animiert, bevor die Zeile in „Erledigt“ wandert
     setTimeout(() => patch(t, { status: done ? "done" : "todo", completed_at: done ? new Date().toISOString() : null }), done ? 380 : 0);
-    if (done && t.recurrence) setTimeout(() => toast(`Nächste Wiederholung angelegt · ${describeRecurrence(t.recurrence)}`, { kind: "info" }), 700);
+    if (done && t.recurrence) setTimeout(() => toast(tr("tasksView.naechste_wiederholung_angelegt_v", { v: describeRecurrence(t.recurrence) }), { kind: "info" }), 700);
   };
   const create = async () => {
     const title = quick.trim();
@@ -157,14 +158,14 @@ export default function TasksView({ guild }: { guild: any }) {
     const ids = [...sel];
     try {
       const r = await api<{ updated: number; errors: string[] }>(`/guilds/${gid}/tasks/bulk`, { body: { ids, patch: p } });
-      toast(r.errors.length ? `${r.updated} geändert, ${r.errors.length} fehlgeschlagen` : `${r.updated} ${r.updated === 1 ? "Aufgabe" : "Aufgaben"} geändert`, { kind: r.errors.length ? "warn" : "success" });
+      toast(r.errors.length ? tr("tasksView.updated_geaendert_length_fehlgeschlagen", { updated: r.updated, length: r.errors.length }) : tr("tasksView.updated_v_geaendert", { updated: r.updated, v: r.updated === 1 ? tr("calendarEventDialog.aufgabe") : tr("crmDetail.aufgaben") }), { kind: r.errors.length ? "warn" : "success" });
       playUi("success"); load();
     } catch (e: any) { toast(e.message, { kind: "error" }); }
   };
   const bulkDelete = async () => {
     const n = sel.size;
-    if (!(await confirmDialog({ title: `${n} ${n === 1 ? "Aufgabe" : "Aufgaben"} löschen?`, text: "Sie werden mit Unteraufgaben und Kommentaren endgültig gelöscht.", confirm: "Löschen", danger: true }))) return;
-    try { await api(`/guilds/${gid}/tasks/bulk`, { body: { ids: [...sel], delete: true } }); toast(`${n} gelöscht`, { kind: "info" }); clearSel(); load(); }
+    if (!(await confirmDialog({ title: tr("tasksView.n_v_loeschen", { n, v: n === 1 ? tr("calendarEventDialog.aufgabe") : tr("crmDetail.aufgaben") }), text: tr("tasksView.sie_werden_mit_unteraufgaben_und"), confirm: tr("chatChatPanel.loeschen"), danger: true }))) return;
+    try { await api(`/guilds/${gid}/tasks/bulk`, { body: { ids: [...sel], delete: true } }); toast(tr("tasksView.n_geloescht", { n }), { kind: "info" }); clearSel(); load(); }
     catch (e: any) { toast(e.message, { kind: "error" }); }
   };
 
@@ -174,11 +175,11 @@ export default function TasksView({ guild }: { guild: any }) {
     if (f.mode === "list" || f.mode === "board" || f.mode === "timeline") setView(f.mode);
   };
   const BUILTIN: { id: string; name: string; filter: ViewFilter }[] = [
-    { id: "b:mine", name: "Meine Aufgaben", filter: { assignee: "me" } },
-    { id: "b:overdue", name: "Überfällig", filter: { due: "overdue" } },
-    { id: "b:week", name: "Diese Woche fällig", filter: { due: "week" } },
-    { id: "b:unassigned", name: "Ohne Zuweisung", filter: { assignee: "none" } },
-    { id: "b:blocked", name: "Blockiert", filter: { blocked: true } },
+    { id: "b:mine", name: tr("tasksView.meine_aufgaben"), filter: { assignee: "me" } },
+    { id: "b:overdue", name: tr("insights.ueberfaellig"), filter: { due: "overdue" } },
+    { id: "b:week", name: tr("tasksView.diese_woche_faellig"), filter: { due: "week" } },
+    { id: "b:unassigned", name: tr("tasksView.ohne_zuweisung"), filter: { assignee: "none" } },
+    { id: "b:blocked", name: tr("userSettings.blockiert"), filter: { blocked: true } },
   ];
   const saveView = async () => {
     const name = viewName.trim();
@@ -190,7 +191,7 @@ export default function TasksView({ guild }: { guild: any }) {
   };
   const deleteView = async (v: SavedView) => {
     await api(`/guilds/${gid}/tasks/views/${v.id}`, { method: "DELETE" }).catch((e) => toast(e.message, { kind: "error" }));
-    setViews((l) => l.filter((x) => x.id !== v.id)); toast(`Ansicht „${v.name}“ gelöscht`, { kind: "info" });
+    setViews((l) => l.filter((x) => x.id !== v.id)); toast(tr("tasksView.ansicht_name_geloescht", { name: v.name }), { kind: "info" });
   };
 
   // Tastatur: C = neue Aufgabe, X = auswählen, ↑/↓ (J/K) = bewegen, Enter = öffnen, / = Suche, Esc = Auswahl aufheben
@@ -222,21 +223,21 @@ export default function TasksView({ guild }: { guild: any }) {
   useEffect(() => { if (cursor) document.querySelector(`[data-id="${cursor}"]`)?.scrollIntoView({ block: "nearest" }); }, [cursor]);
 
   const projectItems = [
-    { value: "all", label: "Alle Projekte", icon: <CheckSquare size={14} className="text-fg-muted" />, hint: tasks?.filter((t) => isOpen(t.status) && !t.parent_id).length },
+    { value: "all", label: tr("tasksExtras.alle_projekte"), icon: <CheckSquare size={14} className="text-fg-muted" />, hint: tasks?.filter((t) => isOpen(t.status) && !t.parent_id).length },
     ...projects.filter((p) => p.status === "active").map((p) => ({ value: p.id, label: p.name, icon: p.icon ? <span>{p.icon}</span> : <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.color }} />, hint: p.open_count })),
-    { value: "none", label: "Ohne Projekt", icon: <FolderKanban size={14} className="text-fg-subtle" /> },
+    { value: "none", label: tr("calendarTimeView.ohne_projekt"), icon: <FolderKanban size={14} className="text-fg-subtle" /> },
   ];
 
   const picker = (
-    <Picker items={projectItems} value={project} onSelect={setProject} placeholder="Projekt suchen …" width={260}
+    <Picker items={projectItems} value={project} onSelect={setProject} placeholder={tr("tasksBulkBar.projekt_suchen")} width={260}
       footer={<>
-        <button className="w-full flex items-center gap-2.5 h-10 md:h-8 px-2 rounded-lg text-[13px] text-fg hover:bg-bg-hover" onClick={() => setModal("newProject")}><Plus size={14} className="text-fg-muted" /> Neues Projekt</button>
-        <button className="w-full flex items-center gap-2.5 h-10 md:h-8 px-2 rounded-lg text-[13px] text-fg hover:bg-bg-hover" onClick={() => setModal("projects")}><Settings2 size={14} className="text-fg-muted" /> Projekte verwalten</button>
+        <button className="w-full flex items-center gap-2.5 h-10 md:h-8 px-2 rounded-lg text-[13px] text-fg hover:bg-bg-hover" onClick={() => setModal("newProject")}><Plus size={14} className="text-fg-muted" /> {tr("tasksProjects.neues_projekt")}</button>
+        <button className="w-full flex items-center gap-2.5 h-10 md:h-8 px-2 rounded-lg text-[13px] text-fg hover:bg-bg-hover" onClick={() => setModal("projects")}><Settings2 size={14} className="text-fg-muted" /> {tr("tasksView.projekte_verwalten")}</button>
       </>}
       trigger={(o) => (
-        <button className={cx("flex items-center gap-2 h-10 md:h-8 pl-2 pr-2 rounded-lg hover:bg-bg-hover text-[14px] font-medium text-fg-strong min-w-0", o && "bg-bg-hover")} aria-label="Projekt wählen">
+        <button className={cx("flex items-center gap-2 h-10 md:h-8 pl-2 pr-2 rounded-lg hover:bg-bg-hover text-[14px] font-medium text-fg-strong min-w-0", o && "bg-bg-hover")} aria-label={tr("tasksView.projekt_waehlen")}>
           {curProject ? <>{curProject.icon ? <span>{curProject.icon}</span> : <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: curProject.color }} />}<span className="truncate max-w-[220px]">{curProject.name}</span></>
-            : <span className="truncate">{project === "none" ? "Ohne Projekt" : "Alle Projekte"}</span>}
+            : <span className="truncate">{project === "none" ? tr("calendarTimeView.ohne_projekt") : tr("tasksExtras.alle_projekte")}</span>}
           <ChevronDown size={14} className="text-fg-subtle shrink-0" />
         </button>
       )} />
@@ -245,12 +246,12 @@ export default function TasksView({ guild }: { guild: any }) {
   const moreMenu = (
     <Picker search={false} width={220} align="right" onSelect={(v) => setModal(v as any)}
       items={[
-        { value: "templates", label: "Vorlagen", icon: <LayoutTemplate size={14} className="text-fg-muted" /> },
-        { value: "rules", label: "Regeln", icon: <Workflow size={14} className="text-fg-muted" /> },
-        { value: "labels", label: "Labels verwalten", icon: <Tag size={14} className="text-fg-muted" /> },
-        { value: "csv", label: "Import & Export", icon: <FileUp size={14} className="text-fg-muted" /> },
+        { value: "templates", label: tr("crmView.vorlagen"), icon: <LayoutTemplate size={14} className="text-fg-muted" /> },
+        { value: "rules", label: tr("tasksExtras.regeln"), icon: <Workflow size={14} className="text-fg-muted" /> },
+        { value: "labels", label: tr("tasksView.labels_verwalten"), icon: <Tag size={14} className="text-fg-muted" /> },
+        { value: "csv", label: tr("tasksExtras.import_export"), icon: <FileUp size={14} className="text-fg-muted" /> },
       ]}
-      trigger={() => <IconButton label="Mehr Optionen" size="sm"><MoreHorizontal size={16} /></IconButton>} />
+      trigger={() => <IconButton label={tr("tasksView.mehr_optionen")} size="sm"><MoreHorizontal size={16} /></IconButton>} />
   );
 
   return (
@@ -259,11 +260,11 @@ export default function TasksView({ guild }: { guild: any }) {
       <PageHeader icon={CheckSquare} color={COLOR} className={MOBILE_HEADER}
         tabs={mobile ? <div className="px-4 flex items-center gap-2">{picker}</div> : undefined}
         title={<span className="inline-flex items-center gap-1 min-w-0">
-          <span>Aufgaben</span>
+          <span>{tr("crmDetail.aufgaben")}</span>
           {!mobile && <ChevronDown size={14} className="text-fg-subtle -rotate-90 mx-0.5" />}
           {!mobile && picker}
           {!mobile && curProject && (
-            <span className="hidden lg:flex items-center gap-2 ml-2 w-[140px]" title={`${curProject.done_count} von ${curProject.task_count} erledigt`}>
+            <span className="hidden lg:flex items-center gap-2 ml-2 w-[140px]" title={tr("tasksView.done_count_von_task_count", { done_count: curProject.done_count, task_count: curProject.task_count })}>
               <span className="flex-1"><ProgressBar p={curProject} height={5} /></span>
               <span className="text-[12px] text-fg-muted tabular-nums font-normal">{curProject.task_count ? Math.round((curProject.done_count / curProject.task_count) * 100) : 0}%</span>
             </span>
@@ -271,22 +272,22 @@ export default function TasksView({ guild }: { guild: any }) {
         </span>}
         actions={<>
           <Segmented<View> size="sm" value={view} onChange={setView} options={[
-            { value: "list", label: <span className="inline-flex items-center gap-1.5" aria-label="Liste"><LayoutList size={13} /><span className="max-sm:hidden">Liste</span></span> },
+            { value: "list", label: <span className="inline-flex items-center gap-1.5" aria-label={tr("calendarView.liste")}><LayoutList size={13} /><span className="max-sm:hidden">{tr("calendarView.liste")}</span></span> },
             { value: "board", label: <span className="inline-flex items-center gap-1.5" aria-label="Board"><Columns3 size={13} /><span className="max-sm:hidden">Board</span></span> },
-            { value: "timeline", label: <span className="inline-flex items-center gap-1.5" aria-label="Zeitplan"><CalendarRange size={13} /><span className="max-sm:hidden">Zeitplan</span></span> },
+            { value: "timeline", label: <span className="inline-flex items-center gap-1.5" aria-label={tr("tasksView.zeitplan")}><CalendarRange size={13} /><span className="max-sm:hidden">{tr("tasksView.zeitplan")}</span></span> },
           ]} />
           {moreMenu}
-          <Button size="sm" icon={<Plus size={14} />} onClick={() => startQuick(view === "board" ? "todo" : quickStatus)} sound={false}>Aufgabe <span className="opacity-70 ml-0.5 text-[11px] font-semibold max-md:hidden">C</span></Button>
+          <Button size="sm" icon={<Plus size={14} />} onClick={() => startQuick(view === "board" ? "todo" : quickStatus)} sound={false}>{tr("calendarEventDialog.aufgabe")} <span className="opacity-70 ml-0.5 text-[11px] font-semibold max-md:hidden">C</span></Button>
         </>} />
 
       {/* Kennzahlen */}
       {tasks && tasks.length > 0 && view !== "timeline" && (
         <div className="px-4 md:px-5 pt-3 max-md:hidden">
           <StatGrid min={170}>
-            <div {...rise(0)}><Stat className="h-full !p-3" icon={CheckSquare} color="#30d158" label="Offen" value={<CountUp value={stats.open} />} hint="in diesem Filter" /></div>
-            <div {...rise(1)}><Stat className="h-full !p-3" icon={CalendarClock} color="#ff9f0a" label="Heute fällig" value={<CountUp value={stats.dueToday} />} hint={stats.dueToday ? "heute dran" : "nichts für heute"} /></div>
-            <div {...rise(2)}><Stat className="h-full !p-3" icon={AlertTriangle} color="#ff453a" label="Überfällig" value={<CountUp value={stats.overdue} />} hint={stats.overdue ? <span className="text-danger">braucht Aufmerksamkeit</span> : "alles im Plan"} /></div>
-            <div {...rise(3)}><Stat className="h-full !p-3" icon={CircleCheck} color="#0a84ff" label="Diese Woche erledigt" value={<CountUp value={stats.doneWeek} />} hint="letzte 7 Tage" /></div>
+            <div {...rise(0)}><Stat className="h-full !p-3" icon={CheckSquare} color="#30d158" label={tr("insights.offen")} value={<CountUp value={stats.open} />} hint={tr("tasksView.in_diesem_filter")} /></div>
+            <div {...rise(1)}><Stat className="h-full !p-3" icon={CalendarClock} color="#ff9f0a" label={tr("tasksView.heute_faellig")} value={<CountUp value={stats.dueToday} />} hint={stats.dueToday ? "heute dran" : tr("tasksView.nichts_fuer_heute")} /></div>
+            <div {...rise(2)}><Stat className="h-full !p-3" icon={AlertTriangle} color="#ff453a" label={tr("insights.ueberfaellig")} value={<CountUp value={stats.overdue} />} hint={stats.overdue ? <span className="text-danger">{tr("tasksView.braucht_aufmerksamkeit")}</span> : tr("insights.alles_im_plan")} /></div>
+            <div {...rise(3)}><Stat className="h-full !p-3" icon={CircleCheck} color="#0a84ff" label={tr("tasksView.diese_woche_erledigt")} value={<CountUp value={stats.doneWeek} />} hint={tr("tasksView.letzte_7_tage")} /></div>
           </StatGrid>
         </div>
       )}
@@ -295,34 +296,34 @@ export default function TasksView({ guild }: { guild: any }) {
       <div className="px-4 md:px-5 py-2.5 flex items-center gap-1.5 md:flex-wrap shrink-0 max-md:overflow-x-auto max-md:[scrollbar-width:none] max-md:[&>*]:shrink-0">
         <div className="relative">
           <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
-          <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Aufgaben suchen" aria-label="Aufgaben suchen"
+          <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("tasksView.aufgaben_suchen")} aria-label={tr("tasksView.aufgaben_suchen")}
             onKeyDown={(e) => { if (e.key === "Escape") { setQ(""); (e.target as HTMLInputElement).blur(); } }}
             className="h-10 md:h-8 w-[200px] md:w-[220px] pl-8 pr-7 rounded-lg bg-bg-3 border border-[var(--separator)] text-[13px] text-fg-strong outline-none focus:ring-2 ring-brand/40 placeholder:text-fg-subtle" />
           {!q && <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none opacity-70"><Kbd>/</Kbd></span>}
         </div>
-        <FilterChip icon={<User2 size={13} />} label="Zugewiesen" value={assignee === "all" ? null : assignee === "me" ? "Mir" : assignee === "none" ? "Niemand" : memberName(members, assignee)} onClear={() => setAssignee("all")}>
-          {(trigger) => <Picker items={[{ value: "me", label: "Mir" }, ...memberItems(members, me?.id).map((i) => (i.value === "" ? { ...i, value: "none" } : i))]} value={assignee} onSelect={setAssignee} trigger={trigger} placeholder="Person suchen …" />}
+        <FilterChip icon={<User2 size={13} />} label={tr("tasksView.zugewiesen")} value={assignee === "all" ? null : assignee === "me" ? tr("tasksView.mir") : assignee === "none" ? tr("socialEditor.niemand") : memberName(members, assignee)} onClear={() => setAssignee("all")}>
+          {(trigger) => <Picker items={[{ value: "me", label: tr("tasksView.mir") }, ...memberItems(members, me?.id).map((i) => (i.value === "" ? { ...i, value: "none" } : i))]} value={assignee} onSelect={setAssignee} trigger={trigger} placeholder={tr("tasksBulkBar.person_suchen")} />}
         </FilterChip>
-        <FilterChip icon={<Flag size={13} />} label="Priorität" value={priority === "all" ? null : priorityItems().find((p) => p.value === priority)?.label as string} onClear={() => setPriority("all")}>
+        <FilterChip icon={<Flag size={13} />} label={tr("tasksBulkBar.prioritaet")} value={priority === "all" ? null : priorityItems().find((p) => p.value === priority)?.label as string} onClear={() => setPriority("all")}>
           {(trigger) => <Picker search={false} items={priorityItems()} value={priority} onSelect={setPriority} trigger={trigger} />}
         </FilterChip>
         <FilterChip icon={<Tag size={13} />} label="Label" value={label === "all" ? null : label} onClear={() => setLabel("all")}>
-          {(trigger) => <Picker items={labels.map((l) => ({ value: l.label, label: l.label, icon: <span className="w-2 h-2 rounded-full" style={{ background: l.color ?? "var(--brand)" }} />, hint: l.count }))} value={label} onSelect={setLabel} trigger={trigger} placeholder="Label suchen …" />}
+          {(trigger) => <Picker items={labels.map((l) => ({ value: l.label, label: l.label, icon: <span className="w-2 h-2 rounded-full" style={{ background: l.color ?? "var(--brand)" }} />, hint: l.count }))} value={label} onSelect={setLabel} trigger={trigger} placeholder={tr("tasksBulkBar.label_suchen")} />}
         </FilterChip>
-        <FilterChip icon={<CalendarDays size={13} />} label="Fällig" value={due === "all" ? null : DUE_OPTS.find((o) => o.value === due)?.label ?? null} onClear={() => setDue("all")}>
+        <FilterChip icon={<CalendarDays size={13} />} label={tr("crmDetail.faellig")} value={due === "all" ? null : DUE_OPTS.find((o) => o.value === due)?.label ?? null} onClear={() => setDue("all")}>
           {(trigger) => <Picker search={false} items={DUE_OPTS} value={due} onSelect={setDue} trigger={trigger} />}
         </FilterChip>
-        {blocked && <FilterChip icon={<Lock size={13} />} label="Blockiert" value="ja" onClear={() => setBlocked(false)}>{(trigger) => trigger(false)}</FilterChip>}
-        {hasFilter && <button className="h-10 md:h-8 px-2 text-[12.5px] text-fg-muted hover:text-fg-strong whitespace-nowrap" onClick={() => { setAssignee("all"); setPriority("all"); setLabel("all"); setDue("all"); setBlocked(false); setQ(""); }}>Zurücksetzen</button>}
-        <Picker width={250} align="left" placeholder="Ansicht suchen …" value={activeView?.id ?? null}
+        {blocked && <FilterChip icon={<Lock size={13} />} label={tr("userSettings.blockiert")} value="ja" onClear={() => setBlocked(false)}>{(trigger) => trigger(false)}</FilterChip>}
+        {hasFilter && <button className="h-10 md:h-8 px-2 text-[12.5px] text-fg-muted hover:text-fg-strong whitespace-nowrap" onClick={() => { setAssignee("all"); setPriority("all"); setLabel("all"); setDue("all"); setBlocked(false); setQ(""); }}>{tr("modals.zuruecksetzen")}</button>}
+        <Picker width={250} align="left" placeholder={tr("tasksView.ansicht_suchen")} value={activeView?.id ?? null}
           items={[...BUILTIN.map((b) => ({ value: b.id, label: b.name, icon: <Bookmark size={13} className="text-fg-subtle" /> })), ...views.map((v) => ({ value: v.id, label: v.name, icon: <Bookmark size={13} className="text-brand" fill="currentColor" /> }))]}
           onSelect={(id) => { const b = BUILTIN.find((x) => x.id === id); const v = views.find((x) => x.id === id); applyFilter(b ? { ...b.filter } : v!.filter); }}
           footer={activeView
-            ? <button className="w-full flex items-center gap-2.5 h-10 md:h-8 px-2 rounded-lg text-[13px] text-danger hover:bg-bg-hover" onClick={() => deleteView(activeView)}><Trash2 size={14} /> „{activeView.name}“ löschen</button>
-            : <button className="w-full flex items-center gap-2.5 h-10 md:h-8 px-2 rounded-lg text-[13px] text-fg hover:bg-bg-hover" onClick={() => setModal("saveView")}><Plus size={14} className="text-fg-muted" /> Aktuelle Ansicht speichern</button>}
+            ? <button className="w-full flex items-center gap-2.5 h-10 md:h-8 px-2 rounded-lg text-[13px] text-danger hover:bg-bg-hover" onClick={() => deleteView(activeView)}><Trash2 size={14} /> {tr("tasksView.name_loeschen", { name: activeView.name })}</button>
+            : <button className="w-full flex items-center gap-2.5 h-10 md:h-8 px-2 rounded-lg text-[13px] text-fg hover:bg-bg-hover" onClick={() => setModal("saveView")}><Plus size={14} className="text-fg-muted" /> {tr("tasksView.aktuelle_ansicht_speichern")}</button>}
           trigger={() => (
-            <button className={cx("inline-flex items-center gap-1.5 h-10 md:h-8 px-2.5 rounded-lg border text-[12.5px] whitespace-nowrap", activeView ? "border-brand/40 bg-brand/10 text-fg-strong" : "border-[var(--separator)] text-fg-muted hover:text-fg-strong hover:bg-bg-hover")} aria-label="Ansichten">
-              <Bookmark size={13} />{activeView ? activeView.name : "Ansichten"}
+            <button className={cx("inline-flex items-center gap-1.5 h-10 md:h-8 px-2.5 rounded-lg border text-[12.5px] whitespace-nowrap", activeView ? "border-brand/40 bg-brand/10 text-fg-strong" : "border-[var(--separator)] text-fg-muted hover:text-fg-strong hover:bg-bg-hover")} aria-label={tr("tasksView.ansichten")}>
+              <Bookmark size={13} />{activeView ? activeView.name : tr("tasksView.ansichten")}
             </button>
           )} />
         <div className="flex-1" />
@@ -333,9 +334,9 @@ export default function TasksView({ guild }: { guild: any }) {
       <div className="px-4 md:px-5 pb-2 shrink-0">
         <div className="flex items-center gap-2 h-11 md:h-10 px-3 rounded-xl surface focus-within:ring-2 ring-brand/40 focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--brand)_10%,transparent)] transition-shadow">
           <Picker search={false} items={statusItems()} value={quickStatus} onSelect={(v) => { setQuickStatus(v as Status); quickRef.current?.focus(); }}
-            trigger={() => <button className="flex items-center gap-1.5 h-7 px-1.5 rounded-md hover:bg-bg-hover text-[12px] text-fg-muted" aria-label="Status der neuen Aufgabe"><StatusIcon status={quickStatus} size={14} /><span className="hidden sm:inline">{STATUS_META[quickStatus].label}</span></button>} />
+            trigger={() => <button className="flex items-center gap-1.5 h-7 px-1.5 rounded-md hover:bg-bg-hover text-[12px] text-fg-muted" aria-label={tr("tasksView.status_der_neuen_aufgabe")}><StatusIcon status={quickStatus} size={14} /><span className="hidden sm:inline">{STATUS_META[quickStatus].label}</span></button>} />
           <input ref={quickRef} value={quick} onChange={(e) => setQuick(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") create(); if (e.key === "Escape") { setQuick(""); (e.target as HTMLInputElement).blur(); } }}
-            placeholder={`Neue Aufgabe${curProject ? ` in ${curProject.name}` : ""} … (Enter zum Anlegen)`} aria-label="Neue Aufgabe"
+            placeholder={`Neue Aufgabe${curProject ? ` in ${curProject.name}` : ""} … (Enter zum Anlegen)`} aria-label={tr("tasksView.neue_aufgabe")}
             className="flex-1 bg-transparent outline-none text-[14px] text-fg-strong placeholder:text-fg-subtle" />
           <AnimatePresence>{quick && <motion.span initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-1 text-[11.5px] text-fg-muted"><CornerDownLeft size={12} /> anlegen</motion.span>}</AnimatePresence>
         </div>
@@ -344,8 +345,8 @@ export default function TasksView({ guild }: { guild: any }) {
       {/* Inhalt */}
       <div className={cx("flex-1 min-h-0", view === "timeline" ? "overflow-hidden" : "overflow-auto", sel.size > 0 && "pb-20")}>
         {!tasks ? <div className="px-4 md:px-5 py-3"><SkelRows n={7} h="h-11" /></div> : tasks.length === 0 ? (
-          <HubEmpty icon={<CheckSquare size={28} />} color={COLOR} title="Noch keine Aufgaben" text="Leg deine erste Aufgabe an – oder bitte @Claude, Aufgaben für dich zu erstellen."
-            actions={<><Button icon={<Plus size={15} />} onClick={() => quickRef.current?.focus()}>Aufgabe anlegen</Button><Button kind="secondary" icon={<FolderKanban size={15} />} onClick={() => setModal("newProject")}>Projekt erstellen</Button><Button kind="ghost" icon={<LayoutTemplate size={15} />} onClick={() => setModal("templates")}>Aus Vorlage</Button></>} />
+          <HubEmpty icon={<CheckSquare size={28} />} color={COLOR} title={tr("tasksView.noch_keine_aufgaben")} text={tr("tasksView.leg_deine_erste_aufgabe_an")}
+            actions={<><Button icon={<Plus size={15} />} onClick={() => quickRef.current?.focus()}>{tr("tasksExtras.aufgabe_anlegen")}</Button><Button kind="secondary" icon={<FolderKanban size={15} />} onClick={() => setModal("newProject")}>{tr("tasksExtras.projekt_erstellen")}</Button><Button kind="ghost" icon={<LayoutTemplate size={15} />} onClick={() => setModal("templates")}>{tr("tasksView.aus_vorlage")}</Button></>} />
         ) : view === "list" ? (
           <ListView roots={roots} kids={kids} members={members} projMap={projMap} showProject={project === "all"} collapsed={collapsed} setCollapsed={setCollapsed} expanded={expanded} setExpanded={setExpanded}
             sel={sel} onSel={toggleSel} cursor={cursor} onOpen={setOpen} onToggle={toggleDone} onAdd={startQuick} onPatch={patch} meId={me?.id} filtered={hasFilter} />
@@ -370,9 +371,9 @@ export default function TasksView({ guild }: { guild: any }) {
       {modal === "rules" && <RulesModal guild={guild} projects={projects} onClose={() => setModal(null)} />}
       {modal === "csv" && <CsvModal guildId={gid} onClose={() => setModal(null)} onImported={load} />}
       {modal === "saveView" && (
-        <Modal size="sm" icon={<Bookmark size={18} />} title="Ansicht speichern" subtitle="Filter und Darstellung, nur für dich." onClose={() => setModal(null)}
-          footer={<><Button kind="secondary" onClick={() => setModal(null)}>Abbrechen</Button><Button onClick={saveView} disabled={!viewName.trim()} sound={false}>Speichern</Button></>}>
-          <Input label="Name" autoFocus value={viewName} onChange={(e) => setViewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && saveView()} placeholder="z. B. Meine Prio-Aufgaben" maxLength={60} />
+        <Modal size="sm" icon={<Bookmark size={18} />} title={tr("tasksView.ansicht_speichern")} subtitle={tr("tasksView.filter_und_darstellung_nur_fuer")} onClose={() => setModal(null)}
+          footer={<><Button kind="secondary" onClick={() => setModal(null)}>{tr("chatChatDialogs.abbrechen")}</Button><Button onClick={saveView} disabled={!viewName.trim()} sound={false}>{tr("chatMessageItem.speichern")}</Button></>}>
+          <Input label="Name" autoFocus value={viewName} onChange={(e) => setViewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && saveView()} placeholder={tr("tasksView.z_b_meine_prio_aufgaben")} maxLength={60} />
         </Modal>
       )}
     </div>
@@ -400,7 +401,7 @@ type ListProps = {
 function ListView(p: ListProps) {
   const { roots, collapsed, setCollapsed, onAdd, sel, onSel } = p;
   const groups = STATUS_ORDER.map((s) => ({ s, items: roots.filter((t) => t.status === s) })).filter((g) => g.items.length || g.s === "todo");
-  if (!roots.length) return <HubEmpty compact icon={<Search size={26} />} color={COLOR} title={p.filtered ? "Keine passenden Aufgaben" : "Hier ist noch nichts"} text={p.filtered ? "Passe die Filter an oder setze sie zurück." : "Lege oben eine Aufgabe an."} />;
+  if (!roots.length) return <HubEmpty compact icon={<Search size={26} />} color={COLOR} title={p.filtered ? tr("tasksView.keine_passenden_aufgaben") : tr("tasksView.hier_ist_noch_nichts")} text={p.filtered ? tr("tasksView.passe_die_filter_an_oder") : tr("tasksView.lege_oben_eine_aufgabe_an")} />;
   const renderRow = (t: Task, depth: number, i: number): React.ReactNode => {
     const children = p.kids.get(t.id) ?? [];
     const isExp = !!p.expanded[t.id];
@@ -427,26 +428,26 @@ function ListView(p: ListProps) {
               </button>
               <div className="flex-1" />
               {g.items.length > 0 && <button className={cx("text-[12px] px-1.5 h-6 rounded-md hover:bg-bg-hover", allSel ? "text-brand font-medium" : "text-fg-muted md:opacity-0 group-hover/h:opacity-100 focus:opacity-100")}
-                aria-label={`Alle in „${STATUS_META[g.s].label}“ ${allSel ? "abwählen" : "auswählen"}`} onClick={() => g.items.forEach((t) => onSel(t.id, !allSel))}>{allSel ? "Abwählen" : "Alle auswählen"}</button>}
-              <IconButton size="sm" label={`Aufgabe in „${STATUS_META[g.s].label}“ anlegen`} onClick={() => onAdd(g.s)} className="md:opacity-0 group-hover/h:opacity-100"><Plus size={14} /></IconButton>
+                aria-label={tr("tasksView.alle_in_v_v2", { v: STATUS_META[g.s].label, v2: allSel ? tr("tasksView.abwaehlen_2") : tr("commandPalette.auswaehlen") })} onClick={() => g.items.forEach((t) => onSel(t.id, !allSel))}>{allSel ? tr("tasksView.abwaehlen") : tr("tasksView.alle_auswaehlen")}</button>}
+              <IconButton size="sm" label={tr("tasksView.aufgabe_in_v_anlegen", { v: STATUS_META[g.s].label })} onClick={() => onAdd(g.s)} className="md:opacity-0 group-hover/h:opacity-100"><Plus size={14} /></IconButton>
             </div>
             <Collapse open={!collapsed[g.s]}>
               <div>
                 <AnimatePresence initial={false}>{g.items.map((t, i) => renderRow(t, 0, i))}</AnimatePresence>
-                {!g.items.length && <div className="px-5 h-10 flex items-center text-[13px] text-fg-muted">Nichts zu erledigen – drück <span className="mx-1"><Kbd>C</Kbd></span> für eine neue Aufgabe.</div>}
+                {!g.items.length && <div className="px-5 h-10 flex items-center text-[13px] text-fg-muted">{tr("tasksView.nichts_zu_erledigen_drueck")} <span className="mx-1"><Kbd>C</Kbd></span> {tr("tasksView.fuer_eine_neue_aufgabe")}</div>}
               </div>
             </Collapse>
           </section>
         );
       })}
-      <div className="px-5 pt-4 text-[12px] text-fg-subtle max-md:hidden"><Kbd>↑</Kbd> <Kbd>↓</Kbd> bewegen · <Kbd>X</Kbd> auswählen · <Kbd>Enter</Kbd> öffnen · <Kbd>→</Kbd> Unteraufgaben · <Kbd>C</Kbd> neu · <Kbd>/</Kbd> suchen</div>
+      <div className="px-5 pt-4 text-[12px] text-fg-subtle max-md:hidden"><Kbd>↑</Kbd> <Kbd>↓</Kbd> {tr("tasksView.bewegen")} <Kbd>X</Kbd> {tr("tasksView.auswaehlen_2")} <Kbd>Enter</Kbd> {tr("tasksView.oeffnen")} <Kbd>→</Kbd> {tr("tasksView.unteraufgaben")} <Kbd>C</Kbd> {tr("tasksView.neu")} <Kbd>/</Kbd> suchen</div>
     </div>
   );
 }
 
 function SelBox({ on, onClick, show }: { on: boolean; onClick: () => void; show: boolean }) {
   return (
-    <button type="button" aria-label={on ? "Auswahl entfernen" : "Auswählen"} aria-pressed={on} onClick={(e) => { e.stopPropagation(); onClick(); }}
+    <button type="button" aria-label={on ? tr("tasksView.auswahl_entfernen") : tr("tasksView.auswaehlen")} aria-pressed={on} onClick={(e) => { e.stopPropagation(); onClick(); }}
       className={cx("w-[18px] h-[18px] rounded-[5px] border flex items-center justify-center shrink-0 transition-all", on ? "bg-brand border-brand opacity-100" : "border-[color-mix(in_oklab,var(--fg-muted)_55%,transparent)] hover:border-brand", on || show ? "opacity-100" : "md:opacity-0 group-hover:opacity-100 focus:opacity-100 max-md:hidden")}>
       {on && <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
     </button>
@@ -468,24 +469,24 @@ function TaskRow({ t, depth, childCount, expanded, onExpand, members, project, s
       style={{ paddingLeft: `calc(var(--row-pad, 16px) + ${depth * 22}px)` }}>
       <SelBox on={selected} show={selecting} onClick={onSel} />
       {childCount > 0 || t.subtasks_total > 0
-        ? <button className="w-4 h-4 -mx-1 flex items-center justify-center text-fg-subtle hover:text-fg-strong shrink-0" aria-label={expanded ? "Unteraufgaben einklappen" : "Unteraufgaben aufklappen"} aria-expanded={expanded}
+        ? <button className="w-4 h-4 -mx-1 flex items-center justify-center text-fg-subtle hover:text-fg-strong shrink-0" aria-label={expanded ? tr("tasksView.unteraufgaben_einklappen") : tr("tasksView.unteraufgaben_aufklappen")} aria-expanded={expanded}
             onClick={(e) => { e.stopPropagation(); onExpand(); }}><ChevronRight size={13} className={cx("transition-transform", expanded && "rotate-90")} /></button>
         : <span className="w-2 shrink-0" />}
       <CheckCircle checked={checked} onChange={(v) => { setChecked(v); onToggle(t, v); }} />
       <span onClick={(e) => e.stopPropagation()} className="flex">
         <Picker search={false} items={priorityItems()} value={String(t.priority)} onSelect={(v) => onPatch(t, { priority: Number(v) })}
-          trigger={() => <button className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-bg-active" aria-label="Priorität ändern"><PriorityIcon priority={t.priority} /></button>} />
+          trigger={() => <button className="w-6 h-6 rounded-md flex items-center justify-center hover:bg-bg-active" aria-label={tr("tasksView.prioritaet_aendern")}><PriorityIcon priority={t.priority} /></button>} />
       </span>
       <span className="text-[12px] font-mono text-fg-muted w-[52px] shrink-0 tabular-nums max-md:hidden">{t.key}</span>
       <span className={cx("truncate min-w-0 text-[14px] transition-colors", closed || checked ? "text-fg-muted line-through decoration-1" : "text-fg-strong")}>{t.title}</span>
-      {t.open_blockers > 0 && isOpen(t.status) && <span title={`Blockiert von ${t.open_blockers} offenen Aufgabe(n)`} className="inline-flex shrink-0 text-warn"><Lock size={12} aria-label="Blockiert" /></span>}
-      {t.recurrence && <span title={describeRecurrence(t.recurrence)} className="inline-flex shrink-0 text-fg-muted"><Repeat size={12} aria-label="Wiederholt sich" /></span>}
-      {t.subtasks_total > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-muted tabular-nums shrink-0" title={`${t.subtasks_done} von ${t.subtasks_total} Unteraufgaben erledigt`}>
+      {t.open_blockers > 0 && isOpen(t.status) && <span title={tr("tasksView.blockiert_von_open_blockers_offenen", { open_blockers: t.open_blockers })} className="inline-flex shrink-0 text-warn"><Lock size={12} aria-label={tr("userSettings.blockiert")} /></span>}
+      {t.recurrence && <span title={describeRecurrence(t.recurrence)} className="inline-flex shrink-0 text-fg-muted"><Repeat size={12} aria-label={tr("tasksView.wiederholt_sich")} /></span>}
+      {t.subtasks_total > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-muted tabular-nums shrink-0" title={tr("tasksView.subtasks_done_von_subtasks_total", { subtasks_done: t.subtasks_done, subtasks_total: t.subtasks_total })}>
         <GitBranch size={12} />{t.subtasks_done}/{t.subtasks_total}<span className="w-8 h-1 rounded-full bg-bg-3 overflow-hidden max-md:hidden"><span className="block h-full bg-ok rounded-full" style={{ width: `${(t.subtasks_done / t.subtasks_total) * 100}%` }} /></span></span>}
       {t.comments_count > 0 && <span className="inline-flex items-center gap-1 text-[11.5px] text-fg-muted tabular-nums shrink-0"><MessageSquare size={12} />{t.comments_count}</span>}
       <div className="flex-1 max-md:min-w-0" />
       {(t.estimate_minutes || t.tracked_minutes > 0) && (
-        <span className={cx("hidden xl:inline-flex items-center gap-1 text-[11.5px] tabular-nums shrink-0", t.estimate_minutes && t.tracked_minutes > t.estimate_minutes ? "text-danger" : "text-fg-muted")} title="Gebucht / geschätzt">
+        <span className={cx("hidden xl:inline-flex items-center gap-1 text-[11.5px] tabular-nums shrink-0", t.estimate_minutes && t.tracked_minutes > t.estimate_minutes ? "text-danger" : "text-fg-muted")} title={tr("tasksView.gebucht_geschaetzt")}>
           <Clock size={12} />{t.tracked_minutes > 0 ? fmtMinutes(t.tracked_minutes) : "0"}{t.estimate_minutes ? ` / ${fmtMinutes(t.estimate_minutes)}` : ""}
         </span>
       )}
@@ -493,8 +494,8 @@ function TaskRow({ t, depth, childCount, expanded, onExpand, members, project, s
       {project && <ProjectBadge p={project} className="max-md:!hidden" />}
       <DueChip due={t.due_date} done={closed} className="shrink-0" />
       <span onClick={(e) => e.stopPropagation()} className="flex">
-        <Picker items={memberItems(members, meId)} value={t.assignee_id ?? ""} onSelect={(v) => onPatch(t, { assignee_id: v || null })} align="right" placeholder="Person suchen …"
-          trigger={() => <button className="rounded-full press" aria-label="Zuweisung ändern"><MemberAvatar members={members} id={t.assignee_id} /></button>} />
+        <Picker items={memberItems(members, meId)} value={t.assignee_id ?? ""} onSelect={(v) => onPatch(t, { assignee_id: v || null })} align="right" placeholder={tr("tasksBulkBar.person_suchen")}
+          trigger={() => <button className="rounded-full press" aria-label={tr("tasksView.zuweisung_aendern")}><MemberAvatar members={members} id={t.assignee_id} /></button>} />
       </span>
     </div>
   );
@@ -540,7 +541,7 @@ function BoardView({ tasks, members, projMap, showProject, onOpen, onAdd, onMove
             <span className="text-[13px] font-semibold text-fg-strong">{STATUS_META[s].label}</span>
             <span className="text-[12px] text-fg-muted tabular-nums">{items.length}</span>
             <div className="flex-1" />
-            <IconButton size="sm" label={`Aufgabe in „${STATUS_META[s].label}“ anlegen`} onClick={() => onAdd(s)}><Plus size={14} /></IconButton>
+            <IconButton size="sm" label={tr("tasksView.aufgabe_in_v_anlegen", { v: STATUS_META[s].label })} onClick={() => onAdd(s)}><Plus size={14} /></IconButton>
           </div>
           <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-2 min-h-[80px]">
             {items.filter((t) => t.id !== drag || over?.s === s || !over).map((t, i, arr) => {
@@ -558,8 +559,8 @@ function BoardView({ tasks, members, projMap, showProject, onOpen, onAdd, onMove
                     <div className="flex items-center gap-2 mb-1.5">
                       <SelBox on={sel.has(t.id)} show={sel.size > 0} onClick={() => onSel(t.id)} />
                       <span className="text-[11.5px] font-mono text-fg-muted">{t.key}</span>
-                      {t.open_blockers > 0 && isOpen(t.status) && <Lock size={11} className="text-warn" aria-label="Blockiert" />}
-                      {t.recurrence && <Repeat size={11} className="text-fg-muted" aria-label="Wiederholt sich" />}
+                      {t.open_blockers > 0 && isOpen(t.status) && <Lock size={11} className="text-warn" aria-label={tr("userSettings.blockiert")} />}
+                      {t.recurrence && <Repeat size={11} className="text-fg-muted" aria-label={tr("tasksView.wiederholt_sich")} />}
                       <div className="flex-1" />
                       <PriorityIcon priority={t.priority} size={14} />
                     </div>
@@ -579,7 +580,7 @@ function BoardView({ tasks, members, projMap, showProject, onOpen, onAdd, onMove
               );
             })}
             {over?.s === s && over.i >= items.filter((x) => x.id !== drag).length && <DropLine />}
-            {!items.length && over?.s !== s && <div className="h-20 rounded-xl border border-dashed border-[var(--separator)] flex items-center justify-center text-[12px] text-fg-muted">Hierher ziehen</div>}
+            {!items.length && over?.s !== s && <div className="h-20 rounded-xl border border-dashed border-[var(--separator)] flex items-center justify-center text-[12px] text-fg-muted">{tr("socialView.hierher_ziehen")}</div>}
           </div>
         </div>
       ))}

@@ -1,4 +1,5 @@
 // Code-Kanal: Änderungen (git diff --stat, Dateien mit Diff), Commit-Liste, Übergabe-Datei und „Pushen“ mit Bestätigung.
+import { t as tr, getLocale } from "../i18n";
 import { useCallback, useEffect, useState } from "react";
 import { GitBranch, GitCommit, FileText, RefreshCw, ArrowUpFromLine, ChevronRight, Check, AlertTriangle, FilePlus2, FolderGit2, GitCommitHorizontal } from "lucide-react";
 import { api } from "../api";
@@ -18,12 +19,12 @@ type Changes = {
 };
 
 export const MODE_INFO = {
-  fragen: { label: "Fragen", text: "Vor jeder Änderung und jedem Befehl fragt Claude dich im Chat (Erlauben/Ablehnen). Empfohlen." },
-  aenderungen: { label: "Änderungen frei", text: "Dateien bearbeitet Claude ohne Rückfrage; Befehle (Bash) brauchen deine Freigabe." },
-  alles: { label: "Alles frei", text: "Claude darf Dateien und Befehle ohne Rückfrage nutzen. Nur für Repos, denen du vertraust – Befehle laufen auf deinem Rechner." },
+  fragen: { label: tr("chatCodePanel.fragen"), text: tr("chatCodePanel.vor_jeder_aenderung_und_jedem") },
+  aenderungen: { label: tr("chatCodePanel.aenderungen_frei"), text: "Dateien bearbeitet Claude ohne Rückfrage; Befehle (Bash) brauchen deine Freigabe." },
+  alles: { label: tr("chatCodePanel.alles_frei"), text: tr("chatCodePanel.claude_darf_dateien_und_befehle") },
 } as const;
 
-const STATE_LABEL: Record<string, string> = { M: "geändert", A: "neu", D: "gelöscht", "?": "neu", R: "umbenannt" };
+const STATE_LABEL: Record<string, string> = { M: tr("chatCodePanel.geaendert"), A: "neu", D: tr("chatCodePanel.geloescht"), "?": "neu", R: "umbenannt" };
 
 function DiffView({ text }: { text: string }) {
   const lines = text.split("\n");
@@ -53,7 +54,7 @@ function FileRow({ channelId, f }: { channelId: string; f: NonNullable<Changes["
       <button type="button" onClick={toggle} aria-expanded={open} className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-bg-hover transition-colors min-h-11">
         <ChevronRight size={14} className={`text-fg-subtle shrink-0 transition-transform ${open ? "rotate-90" : ""}`} />
         <span className="font-mono text-[12.5px] text-fg truncate flex-1" title={f.path}>{f.path}</span>
-        <Badge tone={f.untracked || f.state === "A" ? "ok" : f.state === "D" ? "danger" : "info"}>{STATE_LABEL[f.state] ?? "geändert"}</Badge>
+        <Badge tone={f.untracked || f.state === "A" ? "ok" : f.state === "D" ? "danger" : "info"}>{STATE_LABEL[f.state] ?? tr("chatCodePanel.geaendert")}</Badge>
         {f.added !== null && <span className="text-[12px] tabular-nums text-ok shrink-0">+{f.added}</span>}
         {f.deleted !== null && <span className="text-[12px] tabular-nums text-danger shrink-0">−{f.deleted}</span>}
       </button>
@@ -61,8 +62,8 @@ function FileRow({ channelId, f }: { channelId: string; f: NonNullable<Changes["
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={tween(DUR.base)} className="overflow-hidden">
             <div className="px-3 pb-3">
-              {err ? <div className="text-[12.5px] text-danger">{err}</div> : !d ? <Skeleton className="h-16 w-full" /> : d.binary ? <div className="text-[12.5px] text-fg-muted">Binärdatei – keine Textansicht.</div>
-                : d.diff ? <><DiffView text={d.diff} />{d.truncated && <div className="text-[11.5px] text-fg-subtle mt-1">Anzeige gekürzt.</div>}</> : <div className="text-[12.5px] text-fg-muted">Kein Unterschied zum Basis-Branch.</div>}
+              {err ? <div className="text-[12.5px] text-danger">{err}</div> : !d ? <Skeleton className="h-16 w-full" /> : d.binary ? <div className="text-[12.5px] text-fg-muted">{tr("chatCodePanel.binaerdatei_keine_textansicht")}</div>
+                : d.diff ? <><DiffView text={d.diff} />{d.truncated && <div className="text-[11.5px] text-fg-subtle mt-1">{tr("chatCodePanel.anzeige_gekuerzt")}</div>}</> : <div className="text-[12.5px] text-fg-muted">{tr("chatCodePanel.kein_unterschied_zum_basis_branch")}</div>}
             </div>
           </motion.div>
         )}
@@ -103,75 +104,75 @@ export function CodePanel({ channelId, onClose }: { channelId: string; onClose: 
     setBusy("");
   };
   const sync = () => run("sync", () => api(`/channels/${channelId}/code/sync`, { body: {} }), "Repository aktualisiert");
-  const commit = () => run("commit", () => api(`/channels/${channelId}/code/commit`, { body: { message: msg.trim() || "Änderungen über Nexus" } }).then(() => setMsg("")), "Committet");
+  const commit = () => run("commit", () => api(`/channels/${channelId}/code/commit`, { body: { message: msg.trim() || tr("chatCodePanel.aenderungen_ueber_nexus") } }).then(() => setMsg("")), "Committet");
   const push = async () => {
     if (!status || !ch) return;
     const ok = await confirmDialog({
       title: `Auf GitHub pushen?`,
-      text: `${ch.unpushed} Commit${ch.unpushed === 1 ? "" : "s"} werden auf den Branch „${status.work}“ in ${status.repo} gepusht. Auf main/master wird nie gepusht.${hasConf ? ` ACHTUNG: ${teamConf!.files.length} Datei(en) ändern auch andere im Team (${teamConf!.files.slice(0, 3).map((f) => f.file).join(", ")}${teamConf!.files.length > 3 ? " …" : ""}).` : ""}`,
-      confirm: hasConf ? "Trotzdem pushen" : "Pushen",
+      text: tr("chatCodePanel.unpushed_commit_v_werden_auf", { unpushed: ch.unpushed, v: ch.unpushed === 1 ? "" : "s", work: status.work, repo: status.repo, v2: hasConf ? tr("chatCodePanel.achtung_length_datei_en_aendern", { length: teamConf!.files.length, v: teamConf!.files.slice(0, 3).map((f) => f.file).join(", "), v2: teamConf!.files.length > 3 ? " …" : "" }) : "" }),
+      confirm: hasConf ? tr("chatCodePanel.trotzdem_pushen") : tr("chatCodePanel.pushen"),
     });
     if (!ok) return;
     await run("push", async () => { await api(`/channels/${channelId}/code/push`, { body: { confirm: true, head: ch.head, ackConflicts: hasConf || undefined } }); playUi("success"); }, "Gepusht");
   };
-  const mkHandover = () => run("handover", () => api(`/channels/${channelId}/code/handover`, { body: {} }), "Übergabe-Datei angelegt");
+  const mkHandover = () => run("handover", () => api(`/channels/${channelId}/code/handover`, { body: {} }), tr("chatCodePanel.uebergabe_datei_angelegt"));
 
   const canPush = !!ch && !!ch.unpushed && !ch.dirty && !status?.running;
   const blockedReason = status && !status.canUse ? status.accessReason : null;
 
   return (
-    <Modal title="Repository & Änderungen" size="xl" icon={<FolderGit2 size={18} />} onClose={onClose}
+    <Modal title={tr("chatCodeHeaderButton.repository_aenderungen")} size="xl" icon={<FolderGit2 size={18} />} onClose={onClose}
       subtitle={status?.configured ? <span className="inline-flex items-center gap-1.5 flex-wrap"><span className="font-mono">{status.repo}</span><GitBranch size={12} className="text-fg-subtle" /><span className="font-mono">{status.work}</span></span> : undefined}
       footer={status?.configured && status.canUse ? <>
-        <IconButton label="Neu laden" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} /></IconButton>
-        <Button kind="secondary" icon={<RefreshCw size={14} />} loading={busy === "sync"} onClick={sync} disabled={!!status.running}>Repo aktualisieren</Button>
+        <IconButton label={tr("chatCodePanel.neu_laden")} onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? "animate-spin" : ""} /></IconButton>
+        <Button kind="secondary" icon={<RefreshCw size={14} />} loading={busy === "sync"} onClick={sync} disabled={!!status.running}>{tr("chatCodePanel.repo_aktualisieren")}</Button>
         <Button icon={<ArrowUpFromLine size={14} />} loading={busy === "push"} disabled={!canPush} onClick={push}
-          title={!ch?.unpushed ? "Keine neuen Commits zum Pushen" : ch.dirty ? "Erst die uncommitteten Änderungen committen" : status.running ? "Claude arbeitet gerade" : undefined}>Pushen</Button>
+          title={!ch?.unpushed ? tr("chatCodePanel.keine_neuen_commits_zum_pushen") : ch.dirty ? tr("chatCodePanel.erst_die_uncommitteten_aenderungen_committen") : status.running ? tr("chatCodePanel.claude_arbeitet_gerade") : undefined}>{tr("chatCodePanel.pushen")}</Button>
       </> : undefined}>
       {loading && !status ? <div className="space-y-3 py-2" aria-busy="true"><Skeleton className="h-8 w-2/3" /><Skeleton className="h-24 w-full" /><Skeleton className="h-24 w-full" /></div>
-        : err ? <div className="py-10 text-center"><AlertTriangle className="mx-auto text-danger mb-2" size={22} /><div className="text-[14px] text-fg-strong font-medium">Das hat nicht geklappt</div><div className="text-[13px] text-fg-muted mt-1">{err}</div><Button kind="secondary" className="mt-4" onClick={load}>Nochmal versuchen</Button></div>
-        : !status?.configured ? <EmptyState icon={<FolderGit2 size={24} />} title="Noch kein Repository" text="Richte es unter Kanal bearbeiten → Repository ein." />
-        : blockedReason ? <EmptyState icon={<AlertTriangle size={24} />} title="Kein Zugriff" text={blockedReason} />
-        : !ch?.cloned ? <EmptyState icon={<FolderGit2 size={24} />} title="Repository noch nicht geladen" text={status.lastSyncError ? `Letzter Versuch: ${status.lastSyncError}` : `Lade ${status.repo} auf diesen Rechner, damit Claude damit arbeiten kann.`}
-            action={<Button loading={busy === "sync"} onClick={sync}>Repo aktualisieren</Button>} />
+        : err ? <div className="py-10 text-center"><AlertTriangle className="mx-auto text-danger mb-2" size={22} /><div className="text-[14px] text-fg-strong font-medium">{tr("chatCodePanel.das_hat_nicht_geklappt")}</div><div className="text-[13px] text-fg-muted mt-1">{err}</div><Button kind="secondary" className="mt-4" onClick={load}>{tr("chatCodePanel.nochmal_versuchen")}</Button></div>
+        : !status?.configured ? <EmptyState icon={<FolderGit2 size={24} />} title={tr("chatCodePanel.noch_kein_repository")} text={tr("chatCodePanel.richte_es_unter_kanal_bearbeiten")} />
+        : blockedReason ? <EmptyState icon={<AlertTriangle size={24} />} title={tr("chatCodePanel.kein_zugriff")} text={blockedReason} />
+        : !ch?.cloned ? <EmptyState icon={<FolderGit2 size={24} />} title={tr("chatCodePanel.repository_noch_nicht_geladen")} text={status.lastSyncError ? `Letzter Versuch: ${status.lastSyncError}` : tr("chatCodePanel.lade_repo_auf_diesen_rechner", { repo: status.repo })}
+            action={<Button loading={busy === "sync"} onClick={sync}>{tr("chatCodePanel.repo_aktualisieren")}</Button>} />
         : (
           <div>
             {teamConf && <ConflictBanner conflicts={teamConf} />}
             <div className="flex items-center gap-2 flex-wrap text-[12.5px] mb-3" role="status">
               <Badge tone="brand"><GitBranch size={11} />{ch.branch}</Badge>
               <Badge tone="neutral">{ch.ahead ?? 0} vor · {ch.behind ?? 0} hinter {status.base}</Badge>
-              {ch.unpushed ? <Badge tone="warn">{ch.unpushed} nicht gepusht</Badge> : ch.commits?.length ? <Badge tone="ok"><Check size={11} />alles gepusht</Badge> : null}
-              {!!ch.dirty && <Badge tone="warn">{ch.dirty} uncommittet</Badge>}
-              {status.running && <Badge tone="info">Claude arbeitet …</Badge>}
+              {ch.unpushed ? <Badge tone="warn">{tr("chatCodeCards.unpushed_nicht_gepusht", { unpushed: ch.unpushed })}</Badge> : ch.commits?.length ? <Badge tone="ok"><Check size={11} />{tr("chatCodePanel.alles_gepusht")}</Badge> : null}
+              {!!ch.dirty && <Badge tone="warn">{tr("chatCodeCards.dirty_uncommittet", { dirty: ch.dirty })}</Badge>}
+              {status.running && <Badge tone="info">{tr("chatCodePanel.claude_arbeitet")}</Badge>}
             </div>
-            <div className="mb-3"><Tabs value={tab} onChange={setTab} tabs={[{ value: "changes", label: "Änderungen", count: ch.totals?.files }, { value: "commits", label: "Commits", count: ch.commits?.length }, { value: "handover", label: "Übergabe" }]} /></div>
+            <div className="mb-3"><Tabs value={tab} onChange={setTab} tabs={[{ value: "changes", label: tr("chatCodePanel.aenderungen"), count: ch.totals?.files }, { value: "commits", label: "Commits", count: ch.commits?.length }, { value: "handover", label: tr("chatCodePanel.uebergabe") }]} /></div>
             {tab === "changes" && (
-              !ch.files?.length ? <EmptyState icon={<GitCommit size={22} />} title="Noch keine Änderungen" text="Bitte Claude im Kanal, etwas im Repository zu tun – die Änderungen erscheinen hier." />
+              !ch.files?.length ? <EmptyState icon={<GitCommit size={22} />} title={tr("chatCodePanel.noch_keine_aenderungen")} text={tr("chatCodePanel.bitte_claude_im_kanal_etwas")} />
               : <div>
-                <div className="flex items-center gap-3 text-[13px] mb-2 tabular-nums"><span className="text-fg-muted">{ch.totals!.files} {ch.totals!.files === 1 ? "Datei" : "Dateien"}</span><span className="text-ok">+{ch.totals!.added}</span><span className="text-danger">−{ch.totals!.deleted}</span><span className="text-fg-subtle text-[12px]">gegenüber {status.base}</span></div>
+                <div className="flex items-center gap-3 text-[13px] mb-2 tabular-nums"><span className="text-fg-muted">{ch.totals!.files} {ch.totals!.files === 1 ? tr("chatChatPanel.datei") : tr("chatCodeCards.dateien")}</span><span className="text-ok">+{ch.totals!.added}</span><span className="text-danger">−{ch.totals!.deleted}</span><span className="text-fg-subtle text-[12px]">{tr("chatCodePanel.gegenueber_base", { base: status.base })}</span></div>
                 <div className="surface overflow-hidden">{ch.files.map((f) => <FileRow key={f.path} channelId={channelId} f={f} />)}</div>
                 {!!ch.dirty && (
                   <div className="mt-4 surface p-3">
-                    <div className="text-[13px] text-fg-strong font-medium mb-2 flex items-center gap-1.5"><GitCommitHorizontal size={14} />{ch.dirty} uncommittete {ch.dirty === 1 ? "Änderung" : "Änderungen"} committen</div>
-                    <div className="flex gap-2 items-start max-sm:flex-col"><Input value={msg} onChange={(e: any) => setMsg(e.target.value)} placeholder="Commit-Nachricht (optional)" aria-label="Commit-Nachricht" wrapClassName="!mb-0 flex-1 w-full" onKeyDown={(e: any) => e.key === "Enter" && !busy && commit()} />
-                      <Button kind="secondary" loading={busy === "commit"} onClick={commit} disabled={!!status.running}>Committen</Button></div>
+                    <div className="text-[13px] text-fg-strong font-medium mb-2 flex items-center gap-1.5"><GitCommitHorizontal size={14} />{ch.dirty} uncommittete {ch.dirty === 1 ? tr("chatCodePanel.aenderung") : tr("chatCodePanel.aenderungen")} committen</div>
+                    <div className="flex gap-2 items-start max-sm:flex-col"><Input value={msg} onChange={(e: any) => setMsg(e.target.value)} placeholder={tr("chatCodePanel.commit_nachricht_optional")} aria-label={tr("chatCodePanel.commit_nachricht")} wrapClassName="!mb-0 flex-1 w-full" onKeyDown={(e: any) => e.key === "Enter" && !busy && commit()} />
+                      <Button kind="secondary" loading={busy === "commit"} onClick={commit} disabled={!!status.running}>{tr("chatCodePanel.committen")}</Button></div>
                   </div>
                 )}
               </div>
             )}
             {tab === "commits" && (
-              !ch.commits?.length ? <EmptyState icon={<GitCommit size={22} />} title="Keine neuen Commits" text={`Auf „${ch.branch}“ gibt es noch nichts, was nicht schon in ${status.base} ist.`} />
+              !ch.commits?.length ? <EmptyState icon={<GitCommit size={22} />} title={tr("chatCodePanel.keine_neuen_commits")} text={tr("chatCodePanel.auf_branch_gibt_es_noch", { branch: ch.branch, base: status.base })} />
               : <div className="surface [&>*+*]:border-t [&>*+*]:border-[var(--separator)]">{ch.commits.map((c) => (
                 <div key={c.sha} className="flex items-start gap-3 px-3 py-2.5 min-h-11">
                   <GitCommit size={15} className="text-fg-subtle mt-0.5 shrink-0" />
-                  <div className="min-w-0 flex-1"><div className="text-[13.5px] text-fg-strong truncate" title={c.subject}>{c.subject}</div><div className="text-[12px] text-fg-muted">{c.author} · {new Date(c.date).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}</div></div>
+                  <div className="min-w-0 flex-1"><div className="text-[13.5px] text-fg-strong truncate" title={c.subject}>{c.subject}</div><div className="text-[12px] text-fg-muted">{c.author} · {new Date(c.date).toLocaleString(getLocale(), { dateStyle: "short", timeStyle: "short" })}</div></div>
                   <code className="text-[11.5px] font-mono text-fg-muted shrink-0">{c.sha.slice(0, 7)}</code>
                   <Badge tone={c.pushed ? "ok" : "warn"}>{c.pushed ? "gepusht" : "lokal"}</Badge>
                 </div>))}</div>
             )}
             {tab === "handover" && (
               !handover ? <Skeleton className="h-32 w-full" /> : !handover.exists
-                ? <EmptyState icon={<FilePlus2 size={22} />} title="Noch keine Übergabe-Datei" text="NEXUS-UEBERGABE.md hält Ziel, Stand und Offenes fest. Claude liest sie zu Beginn jeder Arbeit und aktualisiert sie am Ende." action={<Button loading={busy === "handover"} icon={<FilePlus2 size={14} />} onClick={mkHandover} disabled={!!status.running}>Vorlage anlegen</Button>} />
+                ? <EmptyState icon={<FilePlus2 size={22} />} title={tr("chatCodePanel.noch_keine_uebergabe_datei")} text={tr("chatCodePanel.nexus_uebergabe_md_haelt_ziel")} action={<Button loading={busy === "handover"} icon={<FilePlus2 size={14} />} onClick={mkHandover} disabled={!!status.running}>{tr("chatCodePanel.vorlage_anlegen")}</Button>} />
                 : <div><div className="flex items-center gap-2 text-[12.5px] text-fg-muted mb-2"><FileText size={14} />NEXUS-UEBERGABE.md</div><pre className="text-[12.5px] leading-relaxed whitespace-pre-wrap bg-bg-0 rounded-xl p-3 border border-[var(--separator)] max-h-96 overflow-auto">{handover.text}</pre></div>
             )}
           </div>

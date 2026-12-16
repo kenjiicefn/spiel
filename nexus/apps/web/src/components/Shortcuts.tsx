@@ -1,4 +1,5 @@
 // Tastenkürzel: globale Tasten (Palette, Kanalwechsel, Übersicht) und der Dialog „Tastenkürzel“.
+import { t } from "../i18n";
 import { useEffect, type ReactNode } from "react";
 import { create } from "zustand";
 import { Keyboard } from "lucide-react";
@@ -17,7 +18,7 @@ export const closeShortcuts = () => useNavUi.setState({ shortcuts: false });
 export const setDrawer = (drawer: boolean) => useNavUi.setState({ drawer });
 
 export const IS_MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-export const MOD = IS_MAC ? "⌘" : "Strg";
+export const MOD = IS_MAC ? "⌘" : t("shortcuts.ctrl");
 export const ALT = IS_MAC ? "⌥" : "Alt";
 
 // ---------------------------------------------------------------- Reihenfolge in der Seitenleiste
@@ -87,33 +88,72 @@ const GROUPS: { title: string; items: { label: string; keys: ReactNode[][] }[] }
   {
     title: "Navigation",
     items: [
-      { label: "Befehlspalette öffnen", keys: [[MOD, "K"], [MOD, "P"]] },
-      { label: "Nächster Kanal", keys: [[ALT, "↓"]] },
-      { label: "Vorheriger Kanal", keys: [[ALT, "↑"]] },
-      { label: "Nächster ungelesener Kanal", keys: [[ALT, "⇧", "↓"]] },
-      { label: "Vorheriger ungelesener Kanal", keys: [[ALT, "⇧", "↑"]] },
+      { label: t("serverBar.befehlspalette_oeffnen"), keys: [[MOD, "K"], [MOD, "P"]] },
+      { label: t("shortcuts.naechster_kanal"), keys: [[ALT, "↓"]] },
+      { label: t("shortcuts.vorheriger_kanal"), keys: [[ALT, "↑"]] },
+      { label: t("shortcuts.naechster_ungelesener_kanal"), keys: [[ALT, "⇧", "↓"]] },
+      { label: t("shortcuts.vorheriger_ungelesener_kanal"), keys: [[ALT, "⇧", "↑"]] },
     ],
   },
   {
-    title: "Allgemein",
+    title: t("channelSettings.allgemein"),
     items: [
-      { label: "Tastenkürzel anzeigen", keys: [["?"], [MOD, "/"]] },
-      { label: "Einstellungen öffnen", keys: [[MOD, ","]] },
-      { label: "Dialog oder Palette schließen", keys: [["Esc"]] },
+      { label: t("shortcuts.tastenkuerzel_anzeigen"), keys: [["?"], [MOD, "/"]] },
+      { label: t("shortcuts.einstellungen_oeffnen"), keys: [[MOD, ","]] },
+      { label: t("shortcuts.dialog_oder_palette_schliessen"), keys: [["Esc"]] },
     ],
   },
   {
-    title: "In der Befehlspalette",
+    title: t("shortcuts.in_der_befehlspalette"),
     items: [
-      { label: "Auswahl bewegen", keys: [["↑"], ["↓"]] },
-      { label: "Ausführen", keys: [["↵"]] },
+      { label: t("shortcuts.auswahl_bewegen"), keys: [["↑"], ["↓"]] },
+      { label: t("shortcuts.ausfuehren"), keys: [["↵"]] },
     ],
   },
   {
-    title: "Nachrichten",
+    title: t("shortcuts.paletteFilters"),
     items: [
-      { label: "Senden", keys: [["↵"]] },
-      { label: "Neue Zeile", keys: [["⇧", "↵"]] },
+      { label: t("chatComposer.befehle_2"), keys: [[">"]] },
+      { label: t("chatComposer.kanaele"), keys: [["#"]] },
+      { label: t("guildSettings.personen"), keys: [["@"]] },
+      { label: t("crmDetail.aufgaben"), keys: [["t:"]] },
+      { label: t("searchparse.kunden"), keys: [["k:"]] },
+      { label: "Deals", keys: [["d:"]] },
+      { label: t("searchparse.rechnungen_angebote"), keys: [["r:"]] },
+      { label: t("calendarView.termine"), keys: [["e:"]] },
+      { label: "Wiki", keys: [["w:"]] },
+      { label: t("chatCodeCards.dateien"), keys: [["f:"]] },
+      { label: t("insights.nachrichten"), keys: [["m:"]] },
+      { label: t("searchparse.datenbankzeilen"), keys: [["db:"]] },
+    ],
+  },
+  {
+    title: t("insights.nachrichten"),
+    items: [
+      { label: t("chatComposer.senden_2"), keys: [["↵"]] },
+      { label: t("shortcuts.neue_zeile"), keys: [["⇧", "↵"]] },
+      { label: t("shortcuts.editLast"), keys: [["↑"]] },
+      { label: t("shortcuts.slashCommands"), keys: [["/"]] },
+      { label: t("shortcuts.mentionSomeone"), keys: [["@"]] },
+      { label: t("shortcuts.emojiSuggest"), keys: [[":"]] },
+      { label: t("shortcuts.searchChannel"), keys: [[MOD, "F"]] },
+      { label: t("shortcuts.discardReply"), keys: [["Esc"]] },
+    ],
+  },
+  {
+    title: t("shortcuts.inCalls"),
+    items: [
+      { label: t("shortcuts.toggleMic"), keys: [["M"]] },
+      { label: t("shortcuts.toggleScreen"), keys: [["S"]] },
+      { label: t("shortcuts.raiseHand"), keys: [["H"]] },
+    ],
+  },
+  {
+    title: t("shortcuts.accessibility"),
+    items: [
+      { label: t("shortcuts.skipLink"), keys: [["Tab"]] },
+      { label: t("shortcuts.moveFocus"), keys: [["Tab"], ["⇧", "Tab"]] },
+      { label: t("shortcuts.activate"), keys: [["↵"], ["␣"]] },
     ],
   },
 ];
@@ -122,7 +162,7 @@ export function ShortcutsHost() {
   const open = useNavUi((s) => s.shortcuts);
   if (!open) return null;
   return (
-    <Modal title="Tastenkürzel" subtitle="Schneller durch Nexus – ganz ohne Maus." icon={<Keyboard size={18} />} size="lg" onClose={closeShortcuts}>
+    <Modal title={t("callControls.tastenkuerzel")} subtitle={t("shortcuts.schneller_durch_nexus_ganz_ohne")} icon={<Keyboard size={18} />} size="lg" onClose={closeShortcuts}>
       <div className="grid sm:grid-cols-2 gap-x-8 gap-y-5 stagger" data-testid="shortcuts">
         {GROUPS.map((g, gi) => (
           <div key={g.title} style={{ "--i": gi } as any} className="min-w-0">
@@ -133,7 +173,7 @@ export function ShortcutsHost() {
                   <span className="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
                     {it.keys.map((combo, ci) => (
                       <span key={ci} className="flex items-center gap-0.5">
-                        {ci > 0 && <span className="text-fg-subtle text-[11px] mr-1">oder</span>}
+                        {ci > 0 && <span className="text-fg-subtle text-[11px] mr-1">{t("shortcuts.or")}</span>}
                         {combo.map((k, ki) => <Kbd key={ki}>{k}</Kbd>)}
                       </span>
                     ))}

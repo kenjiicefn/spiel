@@ -1,4 +1,5 @@
 // Kampagnenübersicht: Zeitraum, Ziel, Fortschritt (veröffentlicht/geplant/offen), Plattformen; Kampagnen anlegen, bearbeiten, löschen.
+import { t, getLocale } from "../../i18n";
 import { useCallback, useEffect, useState } from "react";
 import { Flag, Plus, Pencil, Trash2, ArrowRight, CalendarRange } from "lucide-react";
 import { api, getSocket } from "../../api";
@@ -9,7 +10,7 @@ import { PlatformDot, cx, type PlatformId } from "./shared";
 
 export type Campaign = { id: string; name: string; color: string; starts_on: string | null; ends_on: string | null; goal: string; notes: string; total: number; published: number; planned: number; open: number; next_at: string | null; platforms: PlatformId[] };
 const COLORS = ["#bf5af2", "#0a84ff", "#30d158", "#ff9f0a", "#ff453a", "#64d2ff", "#ff375f", "#8e8e93"];
-const fmt = (d: string | null) => d ? new Date(d + "T12:00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "short", year: "numeric" }) : null;
+const fmt = (d: string | null) => d ? new Date(d + "T12:00:00").toLocaleDateString(getLocale(), { day: "2-digit", month: "short", year: "numeric" }) : null;
 
 export default function Campaigns({ gid, onOpen }: { gid: string; onOpen: (name: string) => void }) {
   const [list, setList] = useState<Campaign[] | null>(null);
@@ -23,18 +24,18 @@ export default function Campaigns({ gid, onOpen }: { gid: string; onOpen: (name:
     return () => { s.off("hub:update", h); };
   }, [gid, load]);
   const del = async (c: Campaign) => {
-    if (!(await confirmDialog({ title: `Kampagne „${c.name}“ löschen?`, text: "Die Beiträge bleiben erhalten, behalten aber nur den Namen.", confirm: "Löschen", danger: true }))) return;
-    await api(`/social/campaigns/${c.id}`, { method: "DELETE" }); toast("Kampagne gelöscht"); load();
+    if (!(await confirmDialog({ title: t("socialCampaigns.kampagne_name_loeschen_2", { name: c.name }), text: t("socialCampaigns.die_beitraege_bleiben_erhalten_behalten"), confirm: t("chatChatPanel.loeschen"), danger: true }))) return;
+    await api(`/social/campaigns/${c.id}`, { method: "DELETE" }); toast(t("socialCampaigns.kampagne_geloescht")); load();
   };
   const today = new Date().toISOString().slice(0, 10);
   return (
     <div className="flex-1 overflow-y-auto p-4 md:p-5" data-testid="campaigns-view">
       <div className="flex items-center mb-4">
-        <div className="text-[13px] text-fg-muted flex-1">Bündele Beiträge zu Aktionen – Zeitraum, Ziel und Fortschritt auf einen Blick.</div>
-        <Button icon={<Plus size={15} />} onClick={() => setDlg({})} data-testid="campaign-new">Neue Kampagne</Button>
+        <div className="text-[13px] text-fg-muted flex-1">{t("socialCampaigns.buendele_beitraege_zu_aktionen_zeitraum")}</div>
+        <Button icon={<Plus size={15} />} onClick={() => setDlg({})} data-testid="campaign-new">{t("socialCampaigns.neue_kampagne")}</Button>
       </div>
       {!list ? <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-36 !rounded-2xl" />)}</div>
-        : !list.length ? <HubEmpty icon={<Flag size={28} />} color="#bf5af2" title="Noch keine Kampagnen" text="Lege eine Kampagne an und trage ihren Namen in den Beiträgen ein – schon siehst du den Fortschritt." actions={<Button icon={<Plus size={15} />} onClick={() => setDlg({})}>Erste Kampagne anlegen</Button>} />
+        : !list.length ? <HubEmpty icon={<Flag size={28} />} color="#bf5af2" title={t("socialCampaigns.noch_keine_kampagnen")} text={t("socialCampaigns.lege_eine_kampagne_an_und")} actions={<Button icon={<Plus size={15} />} onClick={() => setDlg({})}>{t("socialCampaigns.erste_kampagne_anlegen")}</Button>} />
         : (
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {list.map((c, i) => {
@@ -46,22 +47,22 @@ export default function Campaigns({ gid, onOpen }: { gid: string; onOpen: (name:
                   <div className="flex items-start gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="text-[15px] font-semibold text-fg-strong truncate">{c.name}</div>
-                      <div className="text-[12px] text-fg-muted flex items-center gap-1.5 mt-0.5"><CalendarRange size={12} />{c.starts_on || c.ends_on ? `${fmt(c.starts_on) ?? "…"} – ${fmt(c.ends_on) ?? "offen"}` : "Ohne Zeitraum"}{live && <span className="text-ok font-medium">· läuft</span>}{over && <span>· beendet</span>}</div>
+                      <div className="text-[12px] text-fg-muted flex items-center gap-1.5 mt-0.5"><CalendarRange size={12} />{c.starts_on || c.ends_on ? `${fmt(c.starts_on) ?? "…"} – ${fmt(c.ends_on) ?? "offen"}` : t("socialCampaigns.ohne_zeitraum")}{live && <span className="text-ok font-medium">{t("socialCampaigns.laeuft")}</span>}{over && <span>{t("socialCampaigns.beendet")}</span>}</div>
                     </div>
-                    {c.id && <><IconButton size="sm" label={`Kampagne ${c.name} bearbeiten`} onClick={() => setDlg(c)}><Pencil size={13} /></IconButton><IconButton size="sm" tone="danger" label={`Kampagne ${c.name} löschen`} onClick={() => del(c)}><Trash2 size={13} /></IconButton></>}
+                    {c.id && <><IconButton size="sm" label={`Kampagne ${c.name} bearbeiten`} onClick={() => setDlg(c)}><Pencil size={13} /></IconButton><IconButton size="sm" tone="danger" label={t("socialCampaigns.kampagne_name_loeschen", { name: c.name })} onClick={() => del(c)}><Trash2 size={13} /></IconButton></>}
                   </div>
                   {c.goal && <div className="text-[12.5px] text-fg line-clamp-2">{c.goal}</div>}
                   <div>
-                    <div className="h-2 rounded-full bg-bg-3 overflow-hidden flex" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Fortschritt">
+                    <div className="h-2 rounded-full bg-bg-3 overflow-hidden flex" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={t("socialCampaigns.fortschritt")}>
                       <div style={{ width: `${c.total ? (c.published / c.total) * 100 : 0}%`, background: "var(--ok)" }} />
                       <div style={{ width: `${c.total ? (c.planned / c.total) * 100 : 0}%`, background: c.color }} />
                     </div>
-                    <div className="flex gap-3 mt-1.5 text-[11.5px] text-fg-muted tabular-nums"><span><b className="text-fg-strong">{c.published}</b> veröffentlicht</span><span><b className="text-fg-strong">{c.planned}</b> geplant</span><span><b className="text-fg-strong">{c.open}</b> offen</span></div>
+                    <div className="flex gap-3 mt-1.5 text-[11.5px] text-fg-muted tabular-nums"><span><b className="text-fg-strong">{c.published}</b> {t("socialCampaigns.veroeffentlicht")}</span><span><b className="text-fg-strong">{c.planned}</b> geplant</span><span><b className="text-fg-strong">{c.open}</b> offen</span></div>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <div className="flex gap-1">{(c.platforms ?? []).map((p) => <PlatformDot key={p} id={p} size={16} />)}</div>
-                    {c.next_at && <span className="text-[11.5px] text-fg-muted ml-1">nächster: {new Date(c.next_at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span>}
-                    <Button size="sm" kind="ghost" className="ml-auto" icon={<ArrowRight size={13} />} onClick={() => onOpen(c.name)}>Beiträge</Button>
+                    {c.next_at && <span className="text-[11.5px] text-fg-muted ml-1">nächster: {new Date(c.next_at).toLocaleString(getLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span>}
+                    <Button size="sm" kind="ghost" className="ml-auto" icon={<ArrowRight size={13} />} onClick={() => onOpen(c.name)}>{t("socialCampaigns.beitraege")}</Button>
                   </div>
                 </div>
               );
@@ -81,21 +82,21 @@ function CampaignDialog({ gid, c, onClose }: { gid: string; c: Partial<Campaign>
     try {
       const body = { ...f, starts_on: f.starts_on || null, ends_on: f.ends_on || null };
       if (c.id) await api(`/social/campaigns/${c.id}`, { method: "PATCH", body }); else await api(`/guilds/${gid}/social/campaigns`, { body });
-      playUi("success"); toast(c.id ? "Gespeichert" : "Kampagne angelegt", { kind: "success" }); onClose();
+      playUi("success"); toast(c.id ? t("chatChatPanel.gespeichert") : t("socialCampaigns.kampagne_angelegt"), { kind: "success" }); onClose();
     } catch (e: any) { toast(e.message, { kind: "error" }); } finally { setBusy(false); }
   };
   return (
-    <Modal title={c.id ? "Kampagne bearbeiten" : "Neue Kampagne"} icon={<Flag size={18} />} onClose={onClose} size="md"
-      footer={<><Button kind="secondary" onClick={onClose}>Abbrechen</Button><Button onClick={save} loading={busy} disabled={!f.name.trim()} data-testid="campaign-save">{c.id ? "Speichern" : "Anlegen"}</Button></>}>
-      <Input label="Name" placeholder="z. B. Sommer 2027" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoFocus data-testid="campaign-name" />
+    <Modal title={c.id ? t("socialCampaigns.kampagne_bearbeiten") : t("socialCampaigns.neue_kampagne")} icon={<Flag size={18} />} onClose={onClose} size="md"
+      footer={<><Button kind="secondary" onClick={onClose}>{t("chatChatDialogs.abbrechen")}</Button><Button onClick={save} loading={busy} disabled={!f.name.trim()} data-testid="campaign-save">{c.id ? t("chatMessageItem.speichern") : t("connectorsProviderSheet.anlegen")}</Button></>}>
+      <Input label="Name" placeholder={t("socialCampaigns.z_b_sommer_2027")} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoFocus data-testid="campaign-name" />
       <div className="grid grid-cols-2 gap-x-3">
         <Input label="Start" type="date" value={f.starts_on} onChange={(e) => setF({ ...f, starts_on: e.target.value })} />
-        <Input label="Ende" type="date" value={f.ends_on} onChange={(e) => setF({ ...f, ends_on: e.target.value })} />
+        <Input label={t("socialCampaigns.ende")} type="date" value={f.ends_on} onChange={(e) => setF({ ...f, ends_on: e.target.value })} />
       </div>
-      <Input label="Ziel" placeholder="z. B. 200 Anmeldungen zum Launch-Webinar" value={f.goal} onChange={(e) => setF({ ...f, goal: e.target.value })} />
-      <div className="text-[12.5px] font-medium text-fg-muted mb-1.5">Farbe</div>
-      <div className="flex gap-2 mb-3" role="group" aria-label="Farbe">{COLORS.map((col) => <button key={col} aria-label={col} aria-pressed={f.color === col} onClick={() => setF({ ...f, color: col })} className={cx("w-7 h-7 rounded-full press", f.color === col && "ring-2 ring-offset-2 ring-offset-[var(--bg-2)] ring-brand")} style={{ background: col }} />)}</div>
-      <Textarea label="Notizen" value={f.notes} onChange={(e: any) => setF({ ...f, notes: e.target.value })} className="min-h-[70px]" />
+      <Input label={t("socialCampaigns.ziel")} placeholder={t("socialCampaigns.z_b_200_anmeldungen_zum")} value={f.goal} onChange={(e) => setF({ ...f, goal: e.target.value })} />
+      <div className="text-[12.5px] font-medium text-fg-muted mb-1.5">{t("socialCampaigns.farbe")}</div>
+      <div className="flex gap-2 mb-3" role="group" aria-label={t("socialCampaigns.farbe")}>{COLORS.map((col) => <button key={col} aria-label={col} aria-pressed={f.color === col} onClick={() => setF({ ...f, color: col })} className={cx("w-7 h-7 rounded-full press", f.color === col && "ring-2 ring-offset-2 ring-offset-[var(--bg-2)] ring-brand")} style={{ background: col }} />)}</div>
+      <Textarea label={t("crmDetail.notizen")} value={f.notes} onChange={(e: any) => setF({ ...f, notes: e.target.value })} className="min-h-[70px]" />
     </Modal>
   );
 }

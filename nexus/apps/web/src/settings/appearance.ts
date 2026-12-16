@@ -1,19 +1,20 @@
 // Darstellung anwenden: Theme (inkl. „auto“ = folgt dem System), Akzentfarbe, Bewegung reduzieren.
 // Wird von store.loadMe() und den Einstellungen aufgerufen. Kein Import aus store.ts (Zyklen vermeiden).
+import { t } from "../i18n";
 import { applyCustomTheme, type CustomTheme } from "../premium";
 import "./settings.css";
 
 export const ACCENTS: { id: string; label: string; color: string }[] = [
   { id: "#6865f5", label: "Indigo", color: "#6865f5" },
-  { id: "#0a84ff", label: "Blau", color: "#0a84ff" },
-  { id: "#19c3ac", label: "Türkis", color: "#19c3ac" },
-  { id: "#30b956", label: "Grün", color: "#30b956" },
-  { id: "#f5a623", label: "Gelb", color: "#f5a623" },
+  { id: "#0a84ff", label: t("settingsappearance.blau"), color: "#0a84ff" },
+  { id: "#19c3ac", label: t("settingsappearance.tuerkis"), color: "#19c3ac" },
+  { id: "#30b956", label: t("premium.gruen"), color: "#30b956" },
+  { id: "#f5a623", label: t("settingsappearance.gelb"), color: "#f5a623" },
   { id: "#f2683f", label: "Orange", color: "#f2683f" },
-  { id: "#ff4f6d", label: "Rot", color: "#ff4f6d" },
+  { id: "#ff4f6d", label: t("settingsappearance.rot"), color: "#ff4f6d" },
   { id: "#e05ad7", label: "Pink", color: "#e05ad7" },
-  { id: "#9b6bff", label: "Lila", color: "#9b6bff" },
-  { id: "#8e8e98", label: "Graphit", color: "#8e8e98" },
+  { id: "#9b6bff", label: t("settingsappearance.lila"), color: "#9b6bff" },
+  { id: "#8e8e98", label: t("settingsappearance.graphit"), color: "#8e8e98" },
 ];
 
 const mq = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;

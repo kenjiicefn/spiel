@@ -1,4 +1,5 @@
 // Kanban-Pipeline mit eigenem Drag & Drop (Feder-Animation über motion „layout“).
+import { t as tr } from "../../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CalendarClock, Plus, Trophy } from "lucide-react";
@@ -122,11 +123,11 @@ export function Pipeline({ guildId, stages: stageDefs, deals, setDeals, loading,
                   <span className="font-semibold text-fg-strong text-[13.5px]">{s.label}</span>
                   <span className="text-[12px] text-fg-muted tabular-nums">{all.length}</span>
                   <div className="flex-1" />
-                  {closed ? <span className="w-8 h-8 -mr-1" /> : <button aria-label={`Deal in ${s.label} anlegen`} title="Deal anlegen" onClick={() => onNew(s.id)} className="press w-8 h-8 -mr-1 rounded-lg flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover"><Plus size={15} /></button>}
+                  {closed ? <span className="w-8 h-8 -mr-1" /> : <button aria-label={tr("crmPipeline.deal_in_label_anlegen", { label: s.label })} title={tr("crmPipeline.deal_anlegen")} onClick={() => onNew(s.id)} className="press w-8 h-8 -mr-1 rounded-lg flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover"><Plus size={15} /></button>}
                 </div>
                 <div className="mt-1.5 flex items-baseline gap-2">
                   <span className="text-[15px] font-semibold text-fg-strong tabular-nums tracking-tight" data-testid={`sum-${s.id}`}>{eur0(sum)}</span>
-                  {!closed && sum > 0 && <span className="text-[11.5px] text-fg-muted tabular-nums" title="Gewichtet nach Wahrscheinlichkeit">gewichtet {eur0(weighted)}</span>}
+                  {!closed && sum > 0 && <span className="text-[11.5px] text-fg-muted tabular-nums" title={tr("crmPipeline.gewichtet_nach_wahrscheinlichkeit")}>gewichtet {eur0(weighted)}</span>}
                 </div>
               </div>
               <div ref={(el) => { colRefs.current[s.id] = el; }} data-stage={s.id} className="flex-1 min-h-[80px] overflow-y-auto px-2.5 pb-3 flex flex-col gap-2">
@@ -143,7 +144,7 @@ export function Pipeline({ guildId, stages: stageDefs, deals, setDeals, loading,
                 {over && drag!.index >= list.length && <Placeholder h={drag!.h} />}
                 {!loading && !list.length && !over && (
                   <div className="flex-1 min-h-[72px] rounded-[14px] border border-dashed border-[var(--separator)] flex items-center justify-center text-[12px] text-fg-muted text-center px-3">
-                    {s.id === "gewonnen" ? <span className="inline-flex items-center gap-1.5"><Trophy size={13} />Hierher ziehen, wenn's klappt</span> : "Keine Deals"}
+                    {s.id === "gewonnen" ? <span className="inline-flex items-center gap-1.5"><Trophy size={13} />{tr("crmPipeline.hierher_ziehen_wenn_s_klappt")}</span> : tr("crmPipeline.keine_deals")}
                   </div>
                 )}
               </div>
@@ -180,7 +181,7 @@ export function DealCard({ guildId, d, lifted }: { guildId: string; d: Deal; lif
         {d.stage !== "gewonnen" && d.stage !== "verloren" && <span className="text-[11px] text-fg-muted tabular-nums">{d.probability} %</span>}
         <div className="flex-1" />
         {d.expected_close && (
-          <span className={`inline-flex items-center gap-1 text-[11.5px] tabular-nums ${overdue ? "text-danger font-medium" : "text-fg-muted"}`} title={overdue ? "Abschlussdatum überschritten" : "Erwarteter Abschluss"}>
+          <span className={`inline-flex items-center gap-1 text-[11.5px] tabular-nums ${overdue ? "text-danger font-medium" : "text-fg-muted"}`} title={overdue ? tr("crmPipeline.abschlussdatum_ueberschritten") : tr("crmForms.erwarteter_abschluss")}>
             <CalendarClock size={12} />{fmtDate(d.expected_close, { day: "numeric", month: "short" })}
           </span>
         )}

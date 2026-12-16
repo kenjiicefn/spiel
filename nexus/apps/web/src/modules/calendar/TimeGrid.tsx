@@ -1,4 +1,5 @@
 // Tages-/Wochenansicht: Zeitraster mit Jetzt-Linie, Ziehen zum Anlegen, Verschieben und Größe ändern (Raster 15 min).
+import { t, getLocale } from "../../i18n";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Repeat, Video, MapPin } from "lucide-react";
 import {
@@ -136,18 +137,18 @@ export default function TimeGrid({ days, events, colors, now, onCreate, onOpen, 
           const today = sameDay(d, now);
           return (
             <div key={i} className={cx("h-12 flex items-center gap-2 px-2.5", single ? "justify-start" : "justify-center")}>
-              <span className={cx("text-[12.5px] font-medium", today ? "text-[var(--cal-accent)]" : "text-fg-muted")}>{single ? d.toLocaleDateString("de-DE", { weekday: "long" }) : WEEKDAYS_SHORT[(d.getDay() + 6) % 7]}</span>
+              <span className={cx("text-[12.5px] font-medium", today ? "text-[color-mix(in_oklab,var(--cal-accent)_62%,var(--fg-strong))]" : "text-fg-muted")}>{single ? d.toLocaleDateString(getLocale(), { weekday: "long" }) : WEEKDAYS_SHORT[(d.getDay() + 6) % 7]}</span>
               <span className={cx("min-w-[28px] h-7 px-1 rounded-full flex items-center justify-center text-[15px] font-semibold tabular-nums",
                 today ? "text-white bg-[var(--cal-accent)] shadow-1" : (d.getDay() % 6 === 0 ? "text-fg-muted" : "text-fg-strong"))}>{d.getDate()}</span>
             </div>
           );
         })}
-        <div className="text-[10px] text-fg-muted text-right pr-1.5 pt-1.5 whitespace-nowrap overflow-hidden">ganztägig</div>
+        <div className="text-[10px] text-fg-muted text-right pr-1.5 pt-1.5 whitespace-nowrap overflow-hidden">{t("calendarTimeGrid.ganztaegig")}</div>
         <div className="relative" style={{ gridColumn: `2 / span ${days.length}`, height: laneRows * 24 + 8 }}>
           <div className="absolute inset-0 flex">
             {days.map((d, i) => (
               <div key={i} className="flex-1 border-l border-[var(--separator)] hover:bg-bg-hover/60 cursor-copy transition-colors"
-                onClick={() => onCreate(startOfDay(d), addDays(startOfDay(d), 1), true)} title="Ganztägigen Termin anlegen" />
+                onClick={() => onCreate(startOfDay(d), addDays(startOfDay(d), 1), true)} title={t("calendarTimeGrid.ganztaegigen_termin_anlegen")} />
             ))}
           </div>
           {bars.map(({ ev, a, b, row }) => {
@@ -169,10 +170,10 @@ export default function TimeGrid({ days, events, colors, now, onCreate, onOpen, 
         <div className="relative" style={{ display: "grid", gridTemplateColumns: gridCols, height: 24 * HOUR_H }}>
           <div className="relative">
             {Array.from({ length: 24 }, (_, h) => (
-              <div key={h} className="absolute right-2 text-[10.5px] text-fg-muted tabular-nums -translate-y-1/2" style={{ top: h * HOUR_H }}>{h === 0 ? "" : `${pad(h)}:00`}</div>
+              <div key={h} className="absolute right-2 text-[10.5px] text-fg tabular-nums -translate-y-1/2" style={{ top: h * HOUR_H }}>{h === 0 ? "" : `${pad(h)}:00`}</div>
             ))}
             {todayIdx >= 0 && (
-              <div className="absolute right-1.5 -translate-y-1/2 text-[10.5px] font-semibold tabular-nums px-1 rounded text-[var(--cal-accent)] z-[3]" style={{ top: (nowMin / 60) * HOUR_H, background: "var(--glass-strong)" }}>{fmtTime(now)}</div>
+              <div className="absolute right-1.5 -translate-y-1/2 text-[10.5px] font-semibold tabular-nums px-1 rounded text-[color-mix(in_oklab,var(--cal-accent)_62%,var(--fg-strong))] z-[3]" style={{ top: (nowMin / 60) * HOUR_H, background: "var(--glass-strong)" }}>{fmtTime(now)}</div>
             )}
           </div>
           <div ref={cols} className="relative" style={{ gridColumn: `2 / span ${days.length}` }}>
@@ -279,7 +280,7 @@ function Block({ p, color, past, hidden, onPointerDown, resizeDy, onOpen }: {
         {!compact && h > 64 && ev.location && <div className="text-[11px] opacity-70 truncate flex items-center gap-1 mt-0.5"><MapPin size={10} />{ev.location}</div>}
       </div>
       <div className="absolute left-0 right-0 bottom-0 h-2 cursor-ns-resize opacity-0 group-hover:opacity-100 flex justify-center items-end pb-0.5"
-        onPointerDown={(e) => onPointerDown(e, ev, "resize")} title="Dauer ändern">
+        onPointerDown={(e) => onPointerDown(e, ev, "resize")} title={t("calendarTimeGrid.dauer_aendern")}>
         <div className="w-6 h-[3px] rounded-full" style={{ background: color }} />
       </div>
     </div>

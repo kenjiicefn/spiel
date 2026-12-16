@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Bell, BellOff } from "lucide-react";
@@ -18,7 +19,7 @@ export function NotificationBell() {
   return (
     <>
       <motion.button ref={ref} whileHover={{ scale: 1.06, y: -1 }} whileTap={{ scale: 0.94 }} transition={springSnappy}
-        onClick={() => { playUi("tap"); setPanelOpen(!open); }} data-testid="notification-bell" title="Benachrichtigungen"
+        onClick={() => { playUi("tap"); setPanelOpen(!open); }} data-testid="notification-bell" title={t("chatChatDialogs.benachrichtigungen")}
         aria-label={`Benachrichtigungen${total ? `, ${total} ungelesen` : ""}${focus ? ", Fokus-Modus aktiv" : ""}`} aria-haspopup="dialog" aria-expanded={open}
         className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${open ? "bg-bg-active text-fg-strong" : "text-fg-muted hover:text-fg-strong hover:bg-bg-hover"}`}>
         <Icon size={18} className={focus ? "text-brand" : ""} />

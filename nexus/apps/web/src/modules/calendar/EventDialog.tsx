@@ -1,4 +1,5 @@
 // Termin anlegen/bearbeiten: Titel, Ganztägig, Start/Ende, Wiederholung, Ort, Videocall in Nexus, Teilnehmer, Erinnerung, Farbe, Beschreibung, Verknüpfung.
+import { t } from "../../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarPlus, Check, Clock, Link2, MapPin, Repeat, Trash2, Users, Video, Bell, AlignLeft, Palette, PhoneCall, Mail, DoorOpen, X, HelpCircle } from "lucide-react";
 import { Modal, Button, Input, Switch, Avatar, toast, confirmDialog } from "../../components/ui";
@@ -9,15 +10,15 @@ import { type CalEvent, type Resource, type Rsvp, PALETTE, addDays, allDayDate, 
 export type DialogInit = { event?: CalEvent; start?: Date; end?: Date; allDay?: boolean };
 
 const REMINDERS: { v: string; l: string }[] = [
-  { v: "", l: "Keine" }, { v: "0", l: "Zum Beginn" }, { v: "5", l: "5 Minuten vorher" }, { v: "10", l: "10 Minuten vorher" }, { v: "15", l: "15 Minuten vorher" },
-  { v: "30", l: "30 Minuten vorher" }, { v: "60", l: "1 Stunde vorher" }, { v: "120", l: "2 Stunden vorher" }, { v: "1440", l: "1 Tag vorher" },
+  { v: "", l: t("calendarEventDialog.keine") }, { v: "0", l: t("calendarEventDialog.zum_beginn") }, { v: "5", l: t("calendarEventDialog.5_minuten_vorher") }, { v: "10", l: t("calendarEventDialog.10_minuten_vorher") }, { v: "15", l: t("calendarEventDialog.15_minuten_vorher") },
+  { v: "30", l: t("calendarEventDialog.30_minuten_vorher") }, { v: "60", l: "1 Stunde vorher" }, { v: "120", l: t("calendarEventDialog.2_stunden_vorher") }, { v: "1440", l: "1 Tag vorher" },
 ];
-const REC = [{ v: "none", l: "Nie" }, { v: "daily", l: "Täglich" }, { v: "weekly", l: "Wöchentlich" }, { v: "monthly", l: "Monatlich" }, { v: "yearly", l: "Jährlich" }];
-const UNIT: Record<string, string> = { daily: "Tag(e)", weekly: "Woche(n)", monthly: "Monat(e)", yearly: "Jahr(e)" };
-const WD = [{ d: 1, l: "Mo" }, { d: 2, l: "Di" }, { d: 3, l: "Mi" }, { d: 4, l: "Do" }, { d: 5, l: "Fr" }, { d: 6, l: "Sa" }, { d: 0, l: "So" }];
+const REC = [{ v: "none", l: t("modals.nie") }, { v: "daily", l: t("calendarEventDialog.taeglich") }, { v: "weekly", l: t("calendarEventDialog.woechentlich") }, { v: "monthly", l: t("calendarEventDialog.monatlich") }, { v: "yearly", l: t("calendarEventDialog.jaehrlich") }];
+const UNIT: Record<string, string> = { daily: t("calendarEventDialog.tag_e"), weekly: t("calendarEventDialog.woche_n"), monthly: t("calendarEventDialog.monat_e"), yearly: t("calendarEventDialog.jahr_e") };
+const WD = [{ d: 1, l: t("calendarEventDialog.mo") }, { d: 2, l: t("calendarEventDialog.di") }, { d: 3, l: t("calendarEventDialog.mi") }, { d: 4, l: t("calendarEventDialog.do") }, { d: 5, l: t("calendarEventDialog.fr") }, { d: 6, l: t("calendarEventDialog.sa") }, { d: 0, l: t("calendarEventDialog.so") }];
 const WD_LONG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 const nthOf = (d: Date) => { const n = Math.ceil(d.getDate() / 7); const last = d.getDate() + 7 > new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return { n: Math.min(n, 4), last }; };
-const LINKS = [{ v: "", l: "Keine" }, { v: "task", l: "Aufgabe" }, { v: "deal", l: "Deal" }, { v: "contact", l: "Kontakt" }];
+const LINKS = [{ v: "", l: t("calendarEventDialog.keine") }, { v: "task", l: t("calendarEventDialog.aufgabe") }, { v: "deal", l: "Deal" }, { v: "contact", l: t("calendarEventDialog.kontakt") }];
 
 function Row({ icon, children, className = "" }: { icon: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
@@ -96,7 +97,7 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
 
   const startDate = allDay ? new Date(`${sd}T00:00`) : new Date(`${sd}T${st}`);
   const endDate = allDay ? new Date(`${ed}T00:00`) : new Date(`${ed}T${et}`);
-  const invalid = !title.trim() ? "Gib dem Termin einen Titel." : isNaN(startDate.getTime()) || isNaN(endDate.getTime()) ? "Datum ungültig." : endDate < startDate ? "Das Ende liegt vor dem Beginn." : "";
+  const invalid = !title.trim() ? t("calendarEventDialog.gib_dem_termin_einen_titel") : isNaN(startDate.getTime()) || isNaN(endDate.getTime()) ? t("calendarEventDialog.datum_ungueltig") : endDate < startDate ? t("calendarEventDialog.das_ende_liegt_vor_dem") : "";
   const durLabel = useMemo(() => {
     if (allDay || invalid) return "";
     const m = Math.round((endDate.getTime() - startDate.getTime()) / 60000);
@@ -113,7 +114,7 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
     if (invalid) { setErr(invalid); return; }
     const ext = external.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean);
     const bad = ext.find((x) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
-    if (bad) { setErr(`Ungültige E-Mail: ${bad}`); return; }
+    if (bad) { setErr(t("calendarEventDialog.ungueltige_e_mail_bad", { bad })); return; }
     const body: any = {
       title: title.trim(), all_day: allDay, recurrence: rec, recurrence_until: rec !== "none" && endMode === "until" && until ? until : null,
       recurrence_interval: rec === "none" ? 1 : Math.max(1, Math.min(99, Math.round(interval) || 1)), resource_ids: resources,
@@ -134,14 +135,14 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
         if (timeChanged) { body.start = startStr; body.end = endStr; }
         if (ev.recurring) { body.occurrence_start = ev.start; body.scope = scope; }
         out = await calApi.update(guild.id, ev.event_id, body);
-        toast("Termin aktualisiert");
+        toast(t("calendarEventDialog.termin_aktualisiert"));
       } else {
         out = await calApi.create(guild.id, { ...body, start: startStr, end: endStr });
-        toast("Termin erstellt");
+        toast(t("calendarEventDialog.termin_erstellt"));
       }
       onSaved?.(out);
       onClose();
-    } catch (e: any) { setErr(e.message ?? "Speichern fehlgeschlagen"); }
+    } catch (e: any) { setErr(e.message ?? t("calendarEventDialog.speichern_fehlgeschlagen")); }
     finally { setBusy(false); }
   };
 
@@ -149,16 +150,16 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
     if (!ev || !me) return;
     const prev = myRsvp;
     setMyRsvp({ ...myRsvp, [me.id]: status });
-    try { await calApi.rsvp(guild.id, ev.event_id, status); toast(status === "accepted" ? "Zugesagt" : status === "declined" ? "Abgesagt" : "Mit „Vielleicht“ beantwortet"); onSaved?.(ev); }
+    try { await calApi.rsvp(guild.id, ev.event_id, status); toast(status === "accepted" ? t("calendarEventDialog.zugesagt") : status === "declined" ? t("calendarEventDialog.abgesagt") : t("calendarEventDialog.mit_vielleicht_beantwortet")); onSaved?.(ev); }
     catch (e: any) { setMyRsvp(prev); toast(e.message, { kind: "error" }); }
   };
   const remove = async (scope: "series" | "occurrence" | "following") => {
     if (!ev) return;
-    if (!ev.recurring) { if (!(await confirmDialog({ title: "Termin löschen?", text: `„${ev.title}“ wird für alle Teilnehmer entfernt.`, confirm: "Löschen", danger: true }))) return; }
+    if (!ev.recurring) { if (!(await confirmDialog({ title: "Termin löschen?", text: t("calendarEventDialog.title_wird_fuer_alle_teilnehmer", { title: ev.title }), confirm: t("chatChatPanel.loeschen"), danger: true }))) return; }
     setBusy(true);
     try {
       await calApi.remove(guild.id, ev.id, scope, scope === "occurrence" ? ev.start : undefined);
-      toast(scope === "occurrence" ? "Termin entfernt" : "Termin gelöscht", { kind: "success" });
+      toast(scope === "occurrence" ? t("calendarEventDialog.termin_entfernt") : t("calendarEventDialog.termin_geloescht"), { kind: "success" });
       onClose();
     } catch (e: any) { setErr(e.message); setBusy(false); }
   };
@@ -168,64 +169,64 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
 
   const footer = askDelete && ev?.recurring ? (
     <>
-      <span className="mr-auto self-center text-[13px] text-fg-muted">Wiederkehrenden Termin löschen:</span>
-      <Button kind="secondary" onClick={() => setAskDelete(false)}>Abbrechen</Button>
-      <Button kind="secondary" onClick={() => remove("occurrence")} loading={busy}>Nur diesen</Button>
-      <Button kind="secondary" onClick={() => remove("following")} loading={busy}>Diesen und folgende</Button>
-      <Button kind="danger" onClick={() => remove("series")} loading={busy}>Ganze Serie</Button>
+      <span className="mr-auto self-center text-[13px] text-fg-muted">{t("calendarEventDialog.wiederkehrenden_termin_loeschen")}</span>
+      <Button kind="secondary" onClick={() => setAskDelete(false)}>{t("chatChatDialogs.abbrechen")}</Button>
+      <Button kind="secondary" onClick={() => remove("occurrence")} loading={busy}>{t("calendarEventDialog.nur_diesen")}</Button>
+      <Button kind="secondary" onClick={() => remove("following")} loading={busy}>{t("calendarEventDialog.diesen_und_folgende")}</Button>
+      <Button kind="danger" onClick={() => remove("series")} loading={busy}>{t("calendarEventDialog.ganze_serie")}</Button>
     </>
   ) : askScope && ev?.recurring ? (
     <>
-      <span className="mr-auto self-center text-[13px] text-fg-muted">Änderung anwenden auf:</span>
-      <Button kind="secondary" onClick={() => setAskScope(false)}>Zurück</Button>
-      <Button kind="secondary" onClick={() => save("this")} loading={busy}>Nur diesen Termin</Button>
-      <Button kind="secondary" onClick={() => save("following")} loading={busy}>Diesen und folgende</Button>
-      <Button onClick={() => save("all")} loading={busy}>Alle Termine</Button>
+      <span className="mr-auto self-center text-[13px] text-fg-muted">{t("calendarEventDialog.aenderung_anwenden_auf")}</span>
+      <Button kind="secondary" onClick={() => setAskScope(false)}>{t("chatChatDialogs.zurueck")}</Button>
+      <Button kind="secondary" onClick={() => save("this")} loading={busy}>{t("calendarEventDialog.nur_diesen_termin")}</Button>
+      <Button kind="secondary" onClick={() => save("following")} loading={busy}>{t("calendarEventDialog.diesen_und_folgende")}</Button>
+      <Button onClick={() => save("all")} loading={busy}>{t("calendarEventDialog.alle_termine")}</Button>
     </>
   ) : (
     <>
-      {ev && <Button kind="ghost" className="mr-auto text-danger" icon={<Trash2 size={15} />} onClick={() => (ev.recurring ? setAskDelete(true) : remove("series"))}>Löschen</Button>}
-      <Button kind="secondary" onClick={onClose}>Abbrechen</Button>
-      <Button onClick={startSave} loading={busy} icon={<Check size={15} />}>{ev ? "Speichern" : "Termin anlegen"}</Button>
+      {ev && <Button kind="ghost" className="mr-auto text-danger" icon={<Trash2 size={15} />} onClick={() => (ev.recurring ? setAskDelete(true) : remove("series"))}>{t("chatChatPanel.loeschen")}</Button>}
+      <Button kind="secondary" onClick={onClose}>{t("chatChatDialogs.abbrechen")}</Button>
+      <Button onClick={startSave} loading={busy} icon={<Check size={15} />}>{ev ? t("chatMessageItem.speichern") : t("calendarEventDialog.termin_anlegen")}</Button>
     </>
   );
 
   return (
-    <Modal title={ev ? "Termin bearbeiten" : "Neuer Termin"} icon={<CalendarPlus size={18} />} size="lg" onClose={onClose} footer={footer}>
+    <Modal title={ev ? t("calendarEventDialog.termin_bearbeiten") : t("calendarEventDialog.neuer_termin")} icon={<CalendarPlus size={18} />} size="lg" onClose={onClose} footer={footer}>
       <form onSubmit={(e) => { e.preventDefault(); startSave(); }} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) startSave(); }}>
-        <input ref={titleRef} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Titel des Termins" aria-label="Titel"
+        <input ref={titleRef} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("calendarEventDialog.titel_des_termins")} aria-label={t("calendarEventDialog.titel")}
           className="w-full bg-transparent outline-none text-[22px] font-semibold text-fg-strong placeholder:text-fg-subtle tracking-tight py-1 mb-1" style={{ fontFamily: "var(--font-display)" }} maxLength={300} />
         {ev?.video_channel_id && (
-          <div className="mb-2"><Button type="button" kind="success" size="sm" icon={<PhoneCall size={13} />} onClick={joinCall}>Videocall beitreten</Button></div>
+          <div className="mb-2"><Button type="button" kind="success" size="sm" icon={<PhoneCall size={13} />} onClick={joinCall}>{t("calendarEventDialog.videocall_beitreten")}</Button></div>
         )}
         <div className="grid md:grid-cols-[1fr_1fr] gap-x-6">
           <div>
             <Row icon={<Clock size={16} />}>
               <div className="flex items-center justify-between h-9">
-                <span className="text-[13.5px] text-fg">Ganztägig</span>
-                <Switch checked={allDay} onChange={setAllDay} label="Ganztägig" />
+                <span className="text-[13.5px] text-fg">{t("calendarEventDialog.ganztaegig")}</span>
+                <Switch checked={allDay} onChange={setAllDay} label={t("calendarEventDialog.ganztaegig")} />
               </div>
               <div className="grid grid-cols-[1fr_auto] gap-2 mt-1.5 items-center">
-                <input type="date" className="field h-9" value={sd} onChange={(e) => setSd(e.target.value)} aria-label="Startdatum" />
-                {!allDay && <input type="time" step={900} className="field h-9 w-[132px] tabular-nums" value={st} onChange={(e) => setSt(e.target.value)} aria-label="Startzeit" />}
-                <input type="date" className="field h-9" value={ed} onChange={(e) => setEd(e.target.value)} aria-label="Enddatum" />
-                {!allDay && <input type="time" step={900} className="field h-9 w-[132px] tabular-nums" value={et} onChange={(e) => setEt(e.target.value)} aria-label="Endzeit" />}
+                <input type="date" className="field h-9" value={sd} onChange={(e) => setSd(e.target.value)} aria-label={t("calendarEventDialog.startdatum")} />
+                {!allDay && <input type="time" step={900} className="field h-9 w-[132px] tabular-nums" value={st} onChange={(e) => setSt(e.target.value)} aria-label={t("calendarEventDialog.startzeit")} />}
+                <input type="date" className="field h-9" value={ed} onChange={(e) => setEd(e.target.value)} aria-label={t("calendarEventDialog.enddatum")} />
+                {!allDay && <input type="time" step={900} className="field h-9 w-[132px] tabular-nums" value={et} onChange={(e) => setEt(e.target.value)} aria-label={t("calendarEventDialog.endzeit")} />}
               </div>
-              {durLabel && <div className="text-[12px] text-fg-muted mt-1.5">Dauer {durLabel}</div>}
+              {durLabel && <div className="text-[12px] text-fg-muted mt-1.5">{t("calendarEventDialog.dauer_durlabel", { durLabel })}</div>}
             </Row>
             <Row icon={<Repeat size={16} />}>
-              <select className={selCls} style={selBg} value={rec} onChange={(e) => setRec(e.target.value)} aria-label="Wiederholung">
-                {REC.map((r) => <option key={r.v} value={r.v}>{r.v === "none" ? "Keine Wiederholung" : r.l}</option>)}
+              <select className={selCls} style={selBg} value={rec} onChange={(e) => setRec(e.target.value)} aria-label={t("calendarEventDialog.wiederholung")}>
+                {REC.map((r) => <option key={r.v} value={r.v}>{r.v === "none" ? t("calendarEventDialog.keine_wiederholung") : r.l}</option>)}
               </select>
               {rec !== "none" && (
                 <div className="mt-2 flex flex-col gap-2">
                   <div className="flex items-center gap-2 text-[13px] text-fg-muted">
-                    <span>Alle</span>
-                    <input type="number" min={1} max={99} className="field h-9 w-[70px] tabular-nums" value={interval} onChange={(e) => setInterval_(Number(e.target.value))} aria-label="Intervall" />
+                    <span>{t("commandPalette.alle")}</span>
+                    <input type="number" min={1} max={99} className="field h-9 w-[70px] tabular-nums" value={interval} onChange={(e) => setInterval_(Number(e.target.value))} aria-label={t("calendarEventDialog.intervall")} />
                     <span>{UNIT[rec]}</span>
                   </div>
                   {rec === "weekly" && (
-                    <div className="flex gap-1" role="group" aria-label="Wochentage">
+                    <div className="flex gap-1" role="group" aria-label={t("calendarEventDialog.wochentage")}>
                       {WD.map((w) => {
                         const on = byday.includes(w.d);
                         return <button type="button" key={w.d} aria-pressed={on} onClick={() => setByday((b) => (on ? b.filter((x) => x !== w.d) : [...b, w.d]))}
@@ -234,54 +235,54 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
                     </div>
                   )}
                   {rec === "monthly" && (
-                    <select className={selCls} style={selBg} value={monthMode} onChange={(e) => setMonthMode(e.target.value as any)} aria-label="Monatliche Wiederholung">
+                    <select className={selCls} style={selBg} value={monthMode} onChange={(e) => setMonthMode(e.target.value as any)} aria-label={t("calendarEventDialog.monatliche_wiederholung")}>
                       <option value="day">am {startDate.getDate() || "…"}. des Monats</option>
-                      <option value="nth">am {nthOf(startDate).n}. {WD_LONG[startDate.getDay()] ?? "Wochentag"} des Monats</option>
-                      <option value="last">am letzten {WD_LONG[startDate.getDay()] ?? "Wochentag"} des Monats</option>
+                      <option value="nth">am {nthOf(startDate).n}. {WD_LONG[startDate.getDay()] ?? t("calendarEventDialog.wochentag")} des Monats</option>
+                      <option value="last">am letzten {WD_LONG[startDate.getDay()] ?? t("calendarEventDialog.wochentag")} des Monats</option>
                     </select>
                   )}
                   <div className="grid grid-cols-2 gap-2">
-                    <select className={selCls} style={selBg} value={endMode} onChange={(e) => setEndMode(e.target.value as any)} aria-label="Serienende">
-                      <option value="never">Endet nie</option><option value="until">Endet am …</option><option value="count">Endet nach …</option>
+                    <select className={selCls} style={selBg} value={endMode} onChange={(e) => setEndMode(e.target.value as any)} aria-label={t("calendarEventDialog.serienende")}>
+                      <option value="never">{t("calendarEventDialog.endet_nie")}</option><option value="until">{t("calendarEventDialog.endet_am")}</option><option value="count">{t("calendarEventDialog.endet_nach")}</option>
                     </select>
-                    {endMode === "until" && <input type="date" className="field h-9" value={until} onChange={(e) => setUntil(e.target.value)} aria-label="Wiederholen bis" title="Wiederholen bis (einschließlich)" />}
-                    {endMode === "count" && <div className="flex items-center gap-2 text-[13px] text-fg-muted"><input type="number" min={1} max={1000} className="field h-9 w-[80px] tabular-nums" value={count} onChange={(e) => setCount(Number(e.target.value))} aria-label="Anzahl Termine" />Terminen</div>}
+                    {endMode === "until" && <input type="date" className="field h-9" value={until} onChange={(e) => setUntil(e.target.value)} aria-label={t("calendarEventDialog.wiederholen_bis")} title={t("calendarEventDialog.wiederholen_bis_einschliesslich")} />}
+                    {endMode === "count" && <div className="flex items-center gap-2 text-[13px] text-fg-muted"><input type="number" min={1} max={1000} className="field h-9 w-[80px] tabular-nums" value={count} onChange={(e) => setCount(Number(e.target.value))} aria-label={t("calendarEventDialog.anzahl_termine")} />{t("calendarEventDialog.terminen")}</div>}
                   </div>
                 </div>
               )}
             </Row>
             <Row icon={<Bell size={16} />}>
-              <select className={selCls} style={selBg} value={reminder} onChange={(e) => setReminder(e.target.value)} aria-label="Erinnerung">
-                {REMINDERS.map((r) => <option key={r.v} value={r.v}>{r.v === "" ? "Keine Erinnerung" : `Erinnerung: ${r.l}`}</option>)}
+              <select className={selCls} style={selBg} value={reminder} onChange={(e) => setReminder(e.target.value)} aria-label={t("chatchatState.erinnerung")}>
+                {REMINDERS.map((r) => <option key={r.v} value={r.v}>{r.v === "" ? t("calendarEventDialog.keine_erinnerung") : `Erinnerung: ${r.l}`}</option>)}
               </select>
             </Row>
             <Row icon={<MapPin size={16} />}>
-              <Input wrapClassName="!mb-0" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Ort hinzufügen" aria-label="Ort" />
+              <Input wrapClassName="!mb-0" value={location} onChange={(e) => setLocation(e.target.value)} placeholder={t("calendarEventDialog.ort_hinzufuegen")} aria-label={t("calendarEventDialog.ort")} />
             </Row>
             <Row icon={<Video size={16} />}>
-              <select className={selCls} style={selBg} value={video} onChange={(e) => setVideo(e.target.value)} aria-label="Videocall in Nexus">
-                <option value="">Kein Videocall</option>
-                {voice.map((c: any) => <option key={c.id} value={c.id}>Videocall in Nexus: {c.name}</option>)}
+              <select className={selCls} style={selBg} value={video} onChange={(e) => setVideo(e.target.value)} aria-label={t("calendarEventDialog.videocall_in_nexus")}>
+                <option value="">{t("calendarEventDialog.kein_videocall")}</option>
+                {voice.map((c: any) => <option key={c.id} value={c.id}>{t("calendarEventDialog.videocall_in_nexus_name", { name: c.name })}</option>)}
               </select>
             </Row>
             <Row icon={<DoorOpen size={16} />}>
               {resList.length ? (
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Räume und Geräte">
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("calendarEventDialog.raeume_und_geraete")}>
                   {resList.map((r) => {
                     const on = resources.includes(r.id);
                     return <button type="button" key={r.id} aria-pressed={on} onClick={() => setResources((x) => (on ? x.filter((i) => i !== r.id) : [...x, r.id]))}
                       className={cx("press h-8 px-3 rounded-full text-[12.5px] border transition-colors", on ? "bg-[color-mix(in_oklab,var(--cal-accent)_16%,transparent)] border-[color-mix(in_oklab,var(--cal-accent)_45%,transparent)] text-fg-strong" : "border-[var(--separator)] text-fg-muted hover:bg-bg-hover")}>
-                      {r.name}{on && <Check size={12} className="inline ml-1.5 text-[var(--cal-accent)]" />}</button>;
+                      {r.name}{on && <Check size={12} className="inline ml-1.5 text-[color-mix(in_oklab,var(--cal-accent)_62%,var(--fg-strong))]" />}</button>;
                   })}
                 </div>
-              ) : <div className="text-[12.5px] text-fg-muted h-9 flex items-center">Keine Räume/Geräte angelegt – lege sie unter „Verfügbarkeit“ an.</div>}
+              ) : <div className="text-[12.5px] text-fg-muted h-9 flex items-center">{t("calendarEventDialog.keine_raeume_geraete_angelegt_lege")}</div>}
             </Row>
           </div>
           <div>
             {ev && me && (ev.created_by === me.id || ev.attendees.includes(me.id)) && (
               <Row icon={<Users size={16} />}>
-                <div className="text-[12.5px] font-medium text-fg-muted h-9 flex items-center">Deine Antwort</div>
-                <div className="flex gap-1.5" role="group" aria-label="Zu- oder Absage">
+                <div className="text-[12.5px] font-medium text-fg-muted h-9 flex items-center">{t("calendarEventDialog.deine_antwort")}</div>
+                <div className="flex gap-1.5" role="group" aria-label={t("calendarEventDialog.zu_oder_absage")}>
                   {([["accepted", "Zusagen", <Check size={13} />], ["tentative", "Vielleicht", <HelpCircle size={13} />], ["declined", "Absagen", <X size={13} />]] as [Rsvp, string, React.ReactNode][]).map(([k, l, ic]) => {
                     const cur = myRsvp[me.id] ?? (ev.created_by === me.id ? "accepted" : undefined);
                     return <button type="button" key={k} aria-pressed={cur === k} onClick={() => rsvpTo(k)}
@@ -291,7 +292,7 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
               </Row>
             )}
             <Row icon={<Users size={16} />}>
-              <div className="text-[12.5px] font-medium text-fg-muted h-9 flex items-center">Teilnehmer</div>
+              <div className="text-[12.5px] font-medium text-fg-muted h-9 flex items-center">{t("callRoster.teilnehmer")}</div>
               <div className="flex flex-wrap gap-1.5">
                 {members.map((m: any) => {
                   const on = attendees.includes(m.id);
@@ -301,20 +302,20 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
                         on ? "bg-[color-mix(in_oklab,var(--cal-accent)_16%,transparent)] border-[color-mix(in_oklab,var(--cal-accent)_45%,transparent)] text-fg-strong" : "border-[var(--separator)] text-fg-muted hover:bg-bg-hover")}>
                       <Avatar user={m} size={22} />{m.nick ?? m.display_name}
                       {on && ev && (() => { const st = myRsvp[m.id] ?? (ev.created_by === m.id ? "accepted" : undefined);
-                        return st === "accepted" ? <Check size={12} className="text-ok" aria-label="hat zugesagt" /> : st === "declined" ? <X size={12} className="text-danger" aria-label="hat abgesagt" /> : st === "tentative" ? <HelpCircle size={12} className="text-warn" aria-label="vielleicht" /> : <span className="text-[10.5px] text-fg-subtle">offen</span>; })()}
-                      {on && !ev && <Check size={12} className="text-[var(--cal-accent)]" />}
+                        return st === "accepted" ? <Check size={12} className="text-ok" aria-label={t("calendarEventDialog.hat_zugesagt")} /> : st === "declined" ? <X size={12} className="text-danger" aria-label={t("calendarEventDialog.hat_abgesagt")} /> : st === "tentative" ? <HelpCircle size={12} className="text-warn" aria-label="vielleicht" /> : <span className="text-[10.5px] text-fg-subtle">offen</span>; })()}
+                      {on && !ev && <Check size={12} className="text-[color-mix(in_oklab,var(--cal-accent)_62%,var(--fg-strong))]" />}
                     </button>
                   );
                 })}
               </div>
               <div className="mt-2 relative">
                 <Mail size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle" />
-                <input className="field h-9 pl-9" value={external} onChange={(e) => setExternal(e.target.value)} placeholder="Externe Gäste (E-Mails, mit Komma)" aria-label="Externe Gäste" />
+                <input className="field h-9 pl-9" value={external} onChange={(e) => setExternal(e.target.value)} placeholder={t("calendarEventDialog.externe_gaeste_e_mails_mit")} aria-label={t("calendarEventDialog.externe_gaeste")} />
               </div>
             </Row>
             <Row icon={<Palette size={16} />}>
               <div className="flex items-center gap-1.5 h-9">
-                <button type="button" onClick={() => setColor(null)} title="Farbe der Person" className={cx("w-6 h-6 rounded-full border border-dashed border-fg-subtle text-[10px] text-fg-muted flex items-center justify-center", color === null && "ring-2 ring-offset-2 ring-offset-transparent ring-fg-muted")}>A</button>
+                <button type="button" onClick={() => setColor(null)} title={t("calendarEventDialog.farbe_der_person")} className={cx("w-6 h-6 rounded-full border border-dashed border-fg-subtle text-[10px] text-fg-muted flex items-center justify-center", color === null && "ring-2 ring-offset-2 ring-offset-transparent ring-fg-muted")}>A</button>
                 {PALETTE.slice(0, 8).map((c) => (
                   <button type="button" key={c} onClick={() => setColor(c)} aria-label={`Farbe ${c}`}
                     className="w-6 h-6 rounded-full transition-transform hover:scale-110 flex items-center justify-center" style={{ background: c, boxShadow: color === c ? `0 0 0 2px var(--glass-strong), 0 0 0 4px ${c}` : undefined }}>
@@ -325,19 +326,19 @@ export default function EventDialog({ guild, init, onClose, onSaved }: { guild: 
             </Row>
             <Row icon={<Link2 size={16} />}>
               <div className={cx("grid gap-2", linkType ? "grid-cols-[130px_1fr]" : "grid-cols-1")}>
-                <select className={selCls} style={selBg} value={linkType} onChange={(e) => { setLinkType(e.target.value); setLinkId(""); }} aria-label="Verknüpfung">
-                  {LINKS.map((l) => <option key={l.v} value={l.v}>{l.v ? l.l : "Keine Verknüpfung"}</option>)}
+                <select className={selCls} style={selBg} value={linkType} onChange={(e) => { setLinkType(e.target.value); setLinkId(""); }} aria-label={t("calendarEventDialog.verknuepfung")}>
+                  {LINKS.map((l) => <option key={l.v} value={l.v}>{l.v ? l.l : t("calendarEventDialog.keine_verknuepfung")}</option>)}
                 </select>
                 {linkType && (linkOpts && linkOpts.length ? (
-                  <select className={selCls} style={selBg} value={linkId} onChange={(e) => setLinkId(e.target.value)} aria-label="Verknüpfter Datensatz">
-                    <option value="">Auswählen …</option>
+                  <select className={selCls} style={selBg} value={linkId} onChange={(e) => setLinkId(e.target.value)} aria-label={t("calendarEventDialog.verknuepfter_datensatz")}>
+                    <option value="">{t("calendarEventDialog.auswaehlen")}</option>
                     {linkOpts.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
                   </select>
-                ) : <input className="field h-9" value={linkId} onChange={(e) => setLinkId(e.target.value)} placeholder={linkOpts ? "ID eingeben" : "Lädt …"} aria-label="Verknüpfte ID" />)}
+                ) : <input className="field h-9" value={linkId} onChange={(e) => setLinkId(e.target.value)} placeholder={linkOpts ? t("calendarEventDialog.id_eingeben") : t("app.laedt")} aria-label={t("calendarEventDialog.verknuepfte_id")} />)}
               </div>
             </Row>
             <Row icon={<AlignLeft size={16} />}>
-              <textarea className="field resize-y min-h-[92px]" value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="Beschreibung, Agenda, Links …" aria-label="Beschreibung" />
+              <textarea className="field resize-y min-h-[92px]" value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={t("calendarEventDialog.beschreibung_agenda_links")} aria-label={t("guildSettings.beschreibung")} />
             </Row>
           </div>
         </div>

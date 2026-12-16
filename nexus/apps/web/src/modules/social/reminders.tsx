@@ -1,5 +1,6 @@
 // Social-Planer-Benachrichtigungen: Socket-Event „social:notify“ (Planzeitpunkt erreicht, Freigabe angefragt/erteilt, Änderungswunsch)
 // → Toast + Ton (+ System-Benachrichtigung im Hintergrund). Einmal beim App-Start aufrufen: installSocialReminders(). Mehrfachaufrufe sind unschädlich.
+import { t as tr } from "../../i18n";
 import { getSocket } from "../../api";
 import { toast } from "../../components/ui";
 import { playUi } from "../../design/sounds";
@@ -17,14 +18,14 @@ export function openSocialPost(guildId: string, postId: string) {
 export function showSocialNotify(n: SocialNotify) {
   if (!n?.postId) return;
   const t = `„${n.title}“`;
-  const text = n.kind === "due" ? `Jetzt veröffentlichen: ${t}`
-    : n.kind === "approval_request" ? `${n.by ?? "Jemand"} bittet um Freigabe: ${t}`
-    : n.kind === "approved" ? `${n.by ?? "Jemand"} hat ${t} freigegeben ✓`
-    : `${n.by ?? "Jemand"} wünscht Änderungen an ${t}${n.note ? `: ${n.note.slice(0, 80)}` : ""}`;
+  const text = n.kind === "due" ? tr("socialreminders.jetzt_veroeffentlichen_t", { t })
+    : n.kind === "approval_request" ? `${n.by ?? tr("callLobby.jemand")} bittet um Freigabe: ${t}`
+    : n.kind === "approved" ? `${n.by ?? tr("callLobby.jemand")} hat ${t} freigegeben ✓`
+    : `${n.by ?? tr("callLobby.jemand")} wünscht Änderungen an ${t}${n.note ? `: ${n.note.slice(0, 80)}` : ""}`;
   playUi(n.kind === "approved" ? "complete" : "notify");
-  toast(text, { kind: n.kind === "changes" ? "warn" : n.kind === "approved" ? "success" : "info", duration: 10000, action: { label: "Öffnen", onClick: () => openSocialPost(n.guildId, n.postId) } });
+  toast(text, { kind: n.kind === "changes" ? "warn" : n.kind === "approved" ? "success" : "info", duration: 10000, action: { label: tr("chatchatState.oeffnen"), onClick: () => openSocialPost(n.guildId, n.postId) } });
   if (document.hidden && "Notification" in window && Notification.permission === "granted") {
-    try { new Notification("Social-Planer", { body: text, tag: `social-${n.kind}-${n.postId}` }); } catch { /* */ }
+    try { new Notification(tr("connectorsHealth.social_planer"), { body: text, tag: `social-${n.kind}-${n.postId}` }); } catch { /* */ }
   }
 }
 

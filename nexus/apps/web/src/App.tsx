@@ -1,4 +1,6 @@
 // sounds vor store auswerten: store → voice → sounds → store wäre sonst ein Zyklus (useStore noch nicht initialisiert)
+import { t, syncLangFromProfile } from "./i18n";
+import { LiveRegion } from "./a11y/announce";
 import "./design/sounds";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useStore, connectRealtime } from "./store";
@@ -45,6 +47,7 @@ export default function App() {
   const boot = async () => {
     try {
       await useStore.getState().loadMe();
+      syncLangFromProfile(useStore.getState().me?.prefs?.lang);
       await Promise.all([useStore.getState().loadGuilds(), useStore.getState().loadDms(), useStore.getState().loadRelationships()]);
       connectRealtime();
       import("./modules/calendar/reminders").then((m) => m.installCalendarReminders()).catch(() => {});
@@ -105,7 +108,7 @@ function Shell() {
   const active = thread ?? channel;
   if (hub && guild) main = <HubView channelId={channelId!} guild={guild} />;
   else if (!guildId && !channelId) main = <FriendsView />;
-  else if (!active) main = <div className="flex-1 chat-bg flex items-center justify-center text-fg-muted">Wähle einen Kanal</div>;
+  else if (!active) main = <div className="flex-1 chat-bg flex items-center justify-center text-fg-muted">{t("app.waehle_einen_kanal")}</div>;
   else if (["voice", "stage"].includes(active.type) || (["dm", "group_dm"].includes(active.type) && voiceCh === active.id)) main = <VoiceView channel={active} />;
   else if (active.type === "files") main = <FilesView guildId={guildId!} channel={active} />;
   else if (active.type === "database") main = <DatabaseView channel={active} />;
@@ -140,6 +143,8 @@ function Shell() {
   const membersDrawer = mobile && !!showMembers;
   return (
     <div className="h-full flex gap-[var(--pane-gap)] p-[var(--pane-gap)] max-md:overflow-hidden">
+      <a href="#main-content" className="skip-link" onClick={(e) => { e.preventDefault(); const m = document.getElementById("main-content"); m?.focus(); m?.scrollIntoView?.({ block: "start" }); }}>{t("a11y.skipToContent")}</a>
+      <LiveRegion />
       {/* Handy: Scrim hinter den Schubladen */}
       <AnimatePresence>
         {mobile && (drawer || membersDrawer) && <motion.div key="scrim" className="fixed inset-0 z-30" style={{ background: "var(--overlay)", backdropFilter: "blur(3px)", WebkitBackdropFilter: "blur(3px)" }}
@@ -150,19 +155,19 @@ function Shell() {
       <div className="nav-drawer contents" data-open={drawer} data-drawer={drawer ? "open" : "closed"} inert={mobile && !drawer}
         onClick={(e) => { if (mobile && (e.target as HTMLElement).closest("[data-channel-id],[data-active]") && !(e.target as HTMLElement).closest("button")) setDrawer(false); }}>
         <ServerBar />
-        <div className="pane w-[256px] flex flex-col shrink-0 max-md:flex-1 max-md:w-auto max-md:min-w-0">
+        <aside aria-label={t("a11y.sidebar")} className="pane w-[256px] flex flex-col shrink-0 max-md:flex-1 max-md:w-auto max-md:min-w-0">
           <Sidebar />
           <VoiceBar />
-        </div>
+        </aside>
       </div>
-      <div className="pane main-pane flex-1 flex min-w-0 relative">
+      <div id="main-content" role="main" tabIndex={-1} aria-label={t("a11y.mainContent")} className="pane main-pane flex-1 flex min-w-0 relative outline-none">
         {mobile && (
           <div className="absolute z-20" style={{ left: "calc(var(--sal) + 4px)", top: "calc(var(--sat) + 6px)" }}>
-            <IconButton label="Seitenleiste öffnen" size="lg" onClick={() => { playUi("tap"); setDrawer(true); }} className="!bg-transparent"><Menu size={20} /></IconButton>
+            <IconButton label={t("app.seitenleiste_oeffnen")} size="lg" onClick={() => { playUi("tap"); setDrawer(true); }} className="!bg-transparent"><Menu size={20} /></IconButton>
             <MenuBadge />
           </div>
         )}
-        <PageTransition id={active?.id ?? channelId ?? guildId ?? "home"} className="main-pane-slot flex-1 flex min-w-0"><ErrorBoundary key={active?.id ?? channelId ?? guildId ?? "home"}><Suspense fallback={<div className="flex-1 flex items-center justify-center text-fg-muted text-sm">Lädt …</div>}>{main}</Suspense></ErrorBoundary></PageTransition>
+        <PageTransition id={active?.id ?? channelId ?? guildId ?? "home"} className="main-pane-slot flex-1 flex min-w-0"><ErrorBoundary key={active?.id ?? channelId ?? guildId ?? "home"}><Suspense fallback={<div className="flex-1 flex items-center justify-center text-fg-muted text-sm">{t("app.laedt")}</div>}>{main}</Suspense></ErrorBoundary></PageTransition>
         {showMembers && !mobile && <div className="divider-y hidden min-[900px]:flex">{<MemberList guild={guild!} />}</div>}
       </div>
       {mobile && (

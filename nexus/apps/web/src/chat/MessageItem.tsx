@@ -1,5 +1,6 @@
 // Eine Chat-Nachricht: Kopf (Avatar, Name, Rolle, Zeit), Inhalt, Anhänge, Einbettungen, Umfrage, Freigabe,
 // Reaktionen und die schwebende Aktionsleiste.
+import { t as tr } from "../i18n";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Reply, Pencil, Trash2, SmilePlus, MessagesSquare, Sparkles, BarChart3, Check, Ban, Pin, PinOff, MoreHorizontal, Copy, Download, Play, Music2, CornerUpLeft, ShieldCheck, Bookmark, Forward, Quote, History, MailOpen, BellPlus, Lock, Users } from "lucide-react";
 import { useStore, can, P } from "../store";
@@ -61,17 +62,17 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
   };
   const del = async (e?: React.MouseEvent) => {
     setMenuAnchor(null);
-    if (!e?.shiftKey && !(await confirmDialog({ title: "Nachricht löschen?", text: "Das kann nicht rückgängig gemacht werden. Tipp: Mit gedrückter Umschalttaste löschst du ohne Nachfrage.", confirm: "Löschen", danger: true }))) return;
+    if (!e?.shiftKey && !(await confirmDialog({ title: "Nachricht löschen?", text: tr("chatMessageItem.das_kann_nicht_rueckgaengig_gemacht"), confirm: tr("chatChatPanel.loeschen"), danger: true }))) return;
     api(`/messages/${m.id}`, { method: "DELETE" }).catch((err) => toast(err.message));
   };
-  const togglePin = () => { setMenuAnchor(null); api(`/messages/${m.id}`, { method: "PATCH", body: { pinned: !m.pinned } }).then(() => toast(m.pinned ? "Nachricht gelöst" : "Nachricht angepinnt", { kind: "success" })).catch((e) => toast(e.message)); };
+  const togglePin = () => { setMenuAnchor(null); api(`/messages/${m.id}`, { method: "PATCH", body: { pinned: !m.pinned } }).then(() => toast(m.pinned ? tr("chatMessageItem.nachricht_geloest") : tr("chatMessageItem.nachricht_angepinnt"), { kind: "success" })).catch((e) => toast(e.message)); };
   const reply = () => useStore.getState().setState({ replyTo: m });
   const quote = () => { setMenuAnchor(null); window.dispatchEvent(new CustomEvent("nexus:quote", { detail: { channelId: channel.id, text: `${m.author?.display_name ?? ""} schrieb:\n${(m.content || "").replace(/<@([a-z0-9_]+)>/g, (_: string, id: string) => "@" + (userNames[id] ?? id))}` } })); };
-  const bookmark = async () => { setMenuAnchor(null); try { const on = await toggleBookmark(m.id); toast(on ? "Gespeichert – du findest die Nachricht unter „Gespeichert“" : "Aus Gespeichert entfernt", { kind: "success" }); } catch (e: any) { toast(e.message); } };
-  const markUnread = () => { setMenuAnchor(null); api(`/messages/${m.id}/mark-unread`, { method: "POST", body: {} }).then(() => toast("Ab hier als ungelesen markiert", { kind: "success" })).catch((e) => toast(e.message)); };
+  const bookmark = async () => { setMenuAnchor(null); try { const on = await toggleBookmark(m.id); toast(on ? tr("chatMessageItem.gespeichert_du_findest_die_nachricht") : tr("chatMessageItem.aus_gespeichert_entfernt"), { kind: "success" }); } catch (e: any) { toast(e.message); } };
+  const markUnread = () => { setMenuAnchor(null); api(`/messages/${m.id}/mark-unread`, { method: "POST", body: {} }).then(() => toast(tr("chatMessageItem.ab_hier_als_ungelesen_markiert"), { kind: "success" })).catch((e) => toast(e.message)); };
   const remind = (ms: number, label: string) => {
     setMenuAnchor(null); setRemindOpen(false);
-    api("/reminders", { body: { text: (m.content || "Nachricht").replace(/<@&?[a-z0-9_]+>/g, "").slice(0, 120) || "Nachricht", at: new Date(Date.now() + ms).toISOString(), channelId: channel.id, messageId: m.id } })
+    api("/reminders", { body: { text: (m.content || tr("chatMessageItem.nachricht")).replace(/<@&?[a-z0-9_]+>/g, "").slice(0, 120) || tr("chatMessageItem.nachricht"), at: new Date(Date.now() + ms).toISOString(), channelId: channel.id, messageId: m.id } })
       .then(() => toast(`Ich erinnere dich ${label}`, { kind: "success" })).catch((e) => toast(e.message));
   };
   const canThread = !!channel.guild_id && channel.type !== "thread" && !m.data?.threadId;
@@ -95,8 +96,8 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
         <button type="button" onClick={() => m.replyTo.id && onJump(m.replyTo.id)} className="flex items-center gap-1.5 text-[12.5px] text-fg-muted ml-[18px] mb-1 max-w-full min-w-0 group/reply">
           <span className="w-[26px] h-[11px] mt-[9px] shrink-0 rounded-tl-[8px] border-l-2 border-t-2 border-[color-mix(in_oklab,var(--fg-muted)_40%,transparent)]" />
           <CornerUpLeft size={12} className="shrink-0 text-fg-subtle" />
-          <b className="text-fg font-semibold shrink-0">{m.replyTo.display_name ?? "Unbekannt"}</b>
-          <span className="truncate group-hover/reply:text-fg transition-colors">{(m.replyTo.content ?? "").replace(/<@([a-z0-9_]+)>/g, (_: string, id: string) => "@" + (userNames[id] ?? id)).slice(0, 140) || "Anhang"}</span>
+          <b className="text-fg font-semibold shrink-0">{m.replyTo.display_name ?? tr("callcalls.unbekannt")}</b>
+          <span className="truncate group-hover/reply:text-fg transition-colors">{(m.replyTo.content ?? "").replace(/<@([a-z0-9_]+)>/g, (_: string, id: string) => "@" + (userNames[id] ?? id)).slice(0, 140) || tr("chatMessageItem.anhang")}</span>
         </button>
       )}
       <div className="flex gap-3">
@@ -112,15 +113,15 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
               {iconRole && <span title={iconRole.name} className="self-center"><RoleIcon icon={iconRole.icon} size={15} /></span>}
               <GuildTag tag={author.guild_tag} />
               {author.is_bot && (isClaude
-                ? <span className="self-center inline-flex items-center gap-1 h-[18px] px-1.5 rounded-md text-[10.5px] font-semibold text-claude bg-claude/15"><Sparkles size={10} />KI</span>
+                ? <span className="self-center inline-flex items-center gap-1 h-[18px] px-1.5 rounded-md text-[10.5px] font-semibold text-claude bg-claude/15"><Sparkles size={10} />{tr("chatMessageItem.ki")}</span>
                 : <Badge tone="brand" className="self-center !h-[18px] !text-[10.5px]">BOT</Badge>)}
               <span className="text-[11.5px] text-fg-subtle tabular-nums" title={fullDate(m.createdAt)}>{timeShort(m.createdAt)}</span>
-              {m.pinned && <Pin size={11} className="text-warn self-center" aria-label="Angepinnt" />}
-              {saved && <Bookmark size={11} className="text-brand self-center" fill="currentColor" aria-label="Gespeichert" />}
+              {m.pinned && <Pin size={11} className="text-warn self-center" aria-label={tr("chatChatPanel.angepinnt")} />}
+              {saved && <Bookmark size={11} className="text-brand self-center" fill="currentColor" aria-label={tr("chatChatPanel.gespeichert")} />}
             </div>
           )}
           {m.data?.forwarded && (
-            <div className="flex items-center gap-1.5 text-[12px] text-fg-muted mb-0.5"><Forward size={12} className="text-fg-subtle" />Weitergeleitet von <b className="text-fg font-semibold">{m.data.forwarded.authorName}</b>{m.data.forwarded.channelName && <span className="text-fg-subtle">in #{m.data.forwarded.channelName}</span>}</div>
+            <div className="flex items-center gap-1.5 text-[12px] text-fg-muted mb-0.5"><Forward size={12} className="text-fg-subtle" />{tr("chatMessageItem.weitergeleitet_von")} <b className="text-fg font-semibold">{m.data.forwarded.authorName}</b>{m.data.forwarded.channelName && <span className="text-fg-subtle">in #{m.data.forwarded.channelName}</span>}</div>
           )}
           {editing ? <EditBox m={m} onDone={() => setEditing(null)} onDelete={() => del()} /> : m.content && (
             <div className={`md text-[14.5px] leading-[1.5] text-fg ${emojiOnly ? "jumbo text-[44px] leading-tight py-0.5" : ""}`}
@@ -140,20 +141,20 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
           {m.data?.threadId && (
             <button onClick={() => openThread?.({ id: m.data.threadId, name: m.data.threadName, type: "thread", guild_id: channel.guild_id, parent_id: channel.id, data: {} })}
               className="press mt-1.5 inline-flex items-center gap-2 text-[13px] surface !rounded-xl px-3 py-1.5 hover:bg-bg-hover max-w-full">
-              <MessagesSquare size={15} className="text-brand shrink-0" /><span className="font-medium text-fg-strong truncate">{m.data.threadName}</span><span className="text-link shrink-0">Thread ansehen ›</span>
+              <MessagesSquare size={15} className="text-brand shrink-0" /><span className="font-medium text-fg-strong truncate">{m.data.threadName}</span><span className="text-link shrink-0">{tr("chatMessageItem.thread_ansehen")}</span>
             </button>
           )}
           {m.reactions?.length > 0 && (
             <div className="flex flex-wrap items-center gap-1 mt-1.5">
               {m.reactions.map((r: any) => (
-                <button key={r.emoji} type="button" onClick={() => react(r.emoji)} title={r.me ? "Reaktion entfernen" : "Mitreagieren"}
+                <button key={r.emoji} type="button" onClick={() => react(r.emoji)} title={r.me ? tr("chatMessageItem.reaktion_entfernen") : tr("chatMessageItem.mitreagieren")}
                   className={`nx-react press animate-pop h-7 pointer-coarse:h-9 pl-1.5 pr-2 rounded-full text-[13px] flex items-center gap-1.5 border transition-colors ${r.me ? "bg-brand/18 border-brand/60 text-fg-strong" : "bg-bg-2 border-[var(--separator)] hover:border-[var(--field-border-hover)] text-fg"}`}
                   style={r.super ? { boxShadow: "0 0 0 1px #ffb34088, 0 0 14px -2px #ffb340aa" } : undefined}>
                   <EmojiGlyph e={r.emoji} emojis={emojis} size={16} />
                   <span key={r.count} className="text-[12px] font-semibold tabular-nums inline-block animate-pop">{r.count}</span>
                 </button>
               ))}
-              <button type="button" aria-label="Reaktion hinzufügen" onClick={(e) => setPickerAnchor(e.currentTarget)}
+              <button type="button" aria-label={tr("chatMessageItem.reaktion_hinzufuegen")} onClick={(e) => setPickerAnchor(e.currentTarget)}
                 className="press h-7 w-8 pointer-coarse:h-9 pointer-coarse:w-11 rounded-full flex items-center justify-center text-fg-subtle hover:text-fg bg-bg-2 border border-[var(--separator)] opacity-0 pointer-coarse:opacity-100 group-hover:opacity-100 transition-opacity">
                 <SmilePlus size={14} />
               </button>
@@ -169,11 +170,11 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
             <button key={e} type="button" className="press w-8 h-8 pointer-coarse:w-11 pointer-coarse:h-11 rounded-[9px] text-[17px] hover:bg-bg-active hover:scale-110 transition-transform" onClick={() => { pushRecentEmoji(e); react(e); }}>{e}</button>
           ))}
           <span className="w-px h-5 bg-[var(--separator)] mx-0.5" />
-          <BarBtn label="Reaktion" onClick={(e) => setPickerAnchor(pickerAnchor ? null : e.currentTarget)} active={!!pickerAnchor}><SmilePlus size={17} /></BarBtn>
-          <BarBtn label="Antworten" onClick={reply}><Reply size={17} /></BarBtn>
-          {canThread && <BarBtn label="Thread erstellen" onClick={() => setThreadDlg(true)}><MessagesSquare size={17} /></BarBtn>}
-          {mine && !m.poll && <BarBtn label="Bearbeiten" onClick={() => setEditing(m.id)}><Pencil size={16} /></BarBtn>}
-          <BarBtn label="Mehr" onClick={(e) => setMenuAnchor(menuAnchor ? null : e.currentTarget)} active={!!menuAnchor}><MoreHorizontal size={17} /></BarBtn>
+          <BarBtn label={tr("chatMessageItem.reaktion")} onClick={(e) => setPickerAnchor(pickerAnchor ? null : e.currentTarget)} active={!!pickerAnchor}><SmilePlus size={17} /></BarBtn>
+          <BarBtn label={tr("chatChatDialogs.antworten")} onClick={reply}><Reply size={17} /></BarBtn>
+          {canThread && <BarBtn label={tr("chatMessageItem.thread_erstellen")} onClick={() => setThreadDlg(true)}><MessagesSquare size={17} /></BarBtn>}
+          {mine && !m.poll && <BarBtn label={tr("chatMessageItem.bearbeiten")} onClick={() => setEditing(m.id)}><Pencil size={16} /></BarBtn>}
+          <BarBtn label={tr("callControls.mehr")} onClick={(e) => setMenuAnchor(menuAnchor ? null : e.currentTarget)} active={!!menuAnchor}><MoreHorizontal size={17} /></BarBtn>
         </div>
       )}
 
@@ -185,22 +186,22 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
       {menuAnchor && (
         <Floating anchor={menuAnchor} onClose={() => setMenuAnchor(null)} placement="bottom-end" offset={6}>
           <div className="glass-strong rounded-xl p-1 w-64 text-[13.5px] max-h-[70vh] overflow-y-auto" role="menu">
-            <MenuItem icon={<Reply size={15} />} onClick={() => { setMenuAnchor(null); reply(); }}>Antworten</MenuItem>
-            {canThread && <MenuItem icon={<MessagesSquare size={15} />} onClick={() => { setMenuAnchor(null); setThreadDlg(true); }}>Thread erstellen</MenuItem>}
-            {mine && !m.poll && <MenuItem icon={<Pencil size={15} />} onClick={() => { setMenuAnchor(null); setEditing(m.id); }}>Bearbeiten</MenuItem>}
-            {canManage && <MenuItem icon={m.pinned ? <PinOff size={15} /> : <Pin size={15} />} onClick={togglePin}>{m.pinned ? "Lösen" : "Anpinnen"}</MenuItem>}
-            <MenuItem icon={<Bookmark size={15} fill={saved ? "currentColor" : "none"} />} onClick={bookmark}>{saved ? "Aus Gespeichert entfernen" : "Speichern"}</MenuItem>
-            <MenuItem icon={<Forward size={15} />} onClick={() => { setMenuAnchor(null); setFwdDlg(true); }}>Weiterleiten</MenuItem>
-            {m.content && <MenuItem icon={<Quote size={15} />} onClick={quote}>Zitieren</MenuItem>}
-            {m.editedAt && <MenuItem icon={<History size={15} />} onClick={() => { setMenuAnchor(null); setHistDlg(true); }}>Bearbeitungsverlauf</MenuItem>}
-            <MenuItem icon={<MailOpen size={15} />} onClick={markUnread}>Ab hier als ungelesen markieren</MenuItem>
-            <MenuItem icon={<BellPlus size={15} />} onClick={() => setRemindOpen(!remindOpen)}>Erinnere mich …</MenuItem>
-            {remindOpen && <div className="pl-9 pr-1 pb-1 space-y-0.5">{([["in 20 Minuten", 20 * 60_000], ["in 1 Stunde", 3_600_000], ["in 3 Stunden", 3 * 3_600_000], ["morgen früh", (() => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d.getTime() - Date.now(); })()]] as const).map(([l, ms]) => (
+            <MenuItem icon={<Reply size={15} />} onClick={() => { setMenuAnchor(null); reply(); }}>{tr("chatChatDialogs.antworten")}</MenuItem>
+            {canThread && <MenuItem icon={<MessagesSquare size={15} />} onClick={() => { setMenuAnchor(null); setThreadDlg(true); }}>{tr("chatMessageItem.thread_erstellen")}</MenuItem>}
+            {mine && !m.poll && <MenuItem icon={<Pencil size={15} />} onClick={() => { setMenuAnchor(null); setEditing(m.id); }}>{tr("chatMessageItem.bearbeiten")}</MenuItem>}
+            {canManage && <MenuItem icon={m.pinned ? <PinOff size={15} /> : <Pin size={15} />} onClick={togglePin}>{m.pinned ? tr("callTile.loesen") : tr("chatMessageItem.anpinnen")}</MenuItem>}
+            <MenuItem icon={<Bookmark size={15} fill={saved ? "currentColor" : "none"} />} onClick={bookmark}>{saved ? tr("chatChatPanel.aus_gespeichert_entfernen") : tr("chatMessageItem.speichern")}</MenuItem>
+            <MenuItem icon={<Forward size={15} />} onClick={() => { setMenuAnchor(null); setFwdDlg(true); }}>{tr("chatChatDialogs.weiterleiten")}</MenuItem>
+            {m.content && <MenuItem icon={<Quote size={15} />} onClick={quote}>{tr("chatMessageItem.zitieren")}</MenuItem>}
+            {m.editedAt && <MenuItem icon={<History size={15} />} onClick={() => { setMenuAnchor(null); setHistDlg(true); }}>{tr("chatChatDialogs.bearbeitungsverlauf")}</MenuItem>}
+            <MenuItem icon={<MailOpen size={15} />} onClick={markUnread}>{tr("chatMessageItem.ab_hier_als_ungelesen_markieren")}</MenuItem>
+            <MenuItem icon={<BellPlus size={15} />} onClick={() => setRemindOpen(!remindOpen)}>{tr("chatMessageItem.erinnere_mich")}</MenuItem>
+            {remindOpen && <div className="pl-9 pr-1 pb-1 space-y-0.5">{([[tr("chatMessageItem.in_20_minuten"), 20 * 60_000], [tr("chatMessageItem.in_1_stunde"), 3_600_000], [tr("chatMessageItem.in_3_stunden"), 3 * 3_600_000], [tr("chatMessageItem.morgen_frueh"), (() => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d.getTime() - Date.now(); })()]] as const).map(([l, ms]) => (
               <button key={l} type="button" role="menuitem" onClick={() => remind(ms, l)} className="w-full h-7 px-2 rounded-lg text-left text-[13px] text-fg-muted hover:bg-bg-active hover:text-fg-strong">{l}</button>))}</div>}
-            {m.content && <MenuItem icon={<Copy size={15} />} onClick={() => { setMenuAnchor(null); navigator.clipboard?.writeText(m.content); toast("Text kopiert", { kind: "success" }); }}>Text kopieren</MenuItem>}
+            {m.content && <MenuItem icon={<Copy size={15} />} onClick={() => { setMenuAnchor(null); navigator.clipboard?.writeText(m.content); toast(tr("chatMessageItem.text_kopiert"), { kind: "success" }); }}>{tr("chatMessageItem.text_kopieren")}</MenuItem>}
             {(mine || canManage) && <>
               <div className="h-px bg-[var(--separator)] my-1 mx-2" />
-              <MenuItem icon={<Trash2 size={15} />} danger onClick={(e) => del(e)}>Löschen</MenuItem>
+              <MenuItem icon={<Trash2 size={15} />} danger onClick={(e) => del(e)}>{tr("chatChatPanel.loeschen")}</MenuItem>
             </>}
           </div>
         </Floating>
@@ -242,7 +243,7 @@ function EditBox({ m, onDone, onDelete }: { m: any; onDone: () => void; onDelete
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); save(); } if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); onDone(); } }}
           className="w-full bg-transparent px-3 py-2 outline-none resize-none text-[14.5px] text-fg-strong" rows={Math.min(10, v.split("\n").length)} />
       </div>
-      <div className="text-[11.5px] text-fg-subtle mt-1">Esc zum <button type="button" className="text-link hover:underline" onClick={onDone}>Abbrechen</button> · Enter zum <button type="button" className="text-link hover:underline" onClick={save}>Speichern</button></div>
+      <div className="text-[11.5px] text-fg-subtle mt-1">{tr("chatMessageItem.esc_zum")} <button type="button" className="text-link hover:underline" onClick={onDone}>{tr("chatChatDialogs.abbrechen")}</button> {tr("chatMessageItem.enter_zum")} <button type="button" className="text-link hover:underline" onClick={save}>{tr("chatMessageItem.speichern")}</button></div>
     </div>
   );
 }
@@ -261,9 +262,9 @@ function ThreadDialog({ m, channel, openThread, onClose }: { m: any; channel: an
     } catch (e: any) { toast(e.message); setBusy(false); }
   };
   return (
-    <Modal title="Thread erstellen" subtitle="Eine eigene Unterhaltung zu dieser Nachricht" icon={<MessagesSquare size={18} />} onClose={onClose} size="sm"
-      footer={<><Button kind="secondary" onClick={onClose}>Abbrechen</Button><Button onClick={go} loading={busy} disabled={!name.trim()}>Thread starten</Button></>}>
-      <Input label="Titel des Threads" value={name} autoFocus maxLength={100} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()} />
+    <Modal title={tr("chatMessageItem.thread_erstellen")} subtitle={tr("chatMessageItem.eine_eigene_unterhaltung_zu_dieser")} icon={<MessagesSquare size={18} />} onClose={onClose} size="sm"
+      footer={<><Button kind="secondary" onClick={onClose}>{tr("chatChatDialogs.abbrechen")}</Button><Button onClick={go} loading={busy} disabled={!name.trim()}>{tr("chatMessageItem.thread_starten")}</Button></>}>
+      <Input label={tr("chatMessageItem.titel_des_threads")} value={name} autoFocus maxLength={100} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()} />
     </Modal>
   );
 }
@@ -305,7 +306,7 @@ function Attachments({ list }: { list: any[] }) {
               <a href={url} target="_blank" rel="noreferrer" className="block truncate text-[13.5px] font-medium text-fg-strong hover:text-link">{a.name}</a>
               <div className="text-[11.5px] text-fg-subtle tabular-nums">{k.label} · {fmtBytes(a.size)}</div>
             </div>
-            <a href={url + "?download=1"} title="Herunterladen" aria-label="Herunterladen" className="press w-8 h-8 rounded-[9px] flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover"><Download size={17} /></a>
+            <a href={url + "?download=1"} title={tr("chatLightbox.herunterladen")} aria-label={tr("chatLightbox.herunterladen")} className="press w-8 h-8 rounded-[9px] flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-bg-hover"><Download size={17} /></a>
           </div>
         );
       })}
@@ -334,7 +335,7 @@ function EmbedCard({ e }: { e: Embed }) {
           <iframe title="YouTube" src={`https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1${e.start ? `&start=${e.start}` : ""}`} className="absolute inset-0 w-full h-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ border: 0 }} />
         ) : (
-          <button type="button" onClick={() => setPlay(true)} className="absolute inset-0 group/yt" aria-label="Video abspielen">
+          <button type="button" onClick={() => setPlay(true)} className="absolute inset-0 group/yt" aria-label={tr("chatMessageItem.video_abspielen")}>
             {thumbOk
               ? <img src={`https://i.ytimg.com/vi/${e.id}/hqdefault.jpg`} alt="" className="w-full h-full object-cover opacity-90 group-hover/yt:opacity-100 transition-opacity" onError={() => setThumbOk(false)} />
               : <div className="w-full h-full" style={{ background: "linear-gradient(135deg,#2a1b3d,#44203a 50%,#1b1f3a)" }} />}
@@ -357,9 +358,9 @@ function leftLabel(endsAt: string, now: number) {
   const ms = new Date(endsAt).getTime() - now;
   if (ms <= 0) return "beendet";
   const min = Math.ceil(ms / 60_000);
-  if (min < 60) return `noch ${min} Min.`;
-  if (min < 48 * 60) return `noch ${Math.ceil(min / 60)} Std.`;
-  return `noch ${Math.ceil(min / 1440)} Tage`;
+  if (min < 60) return tr("chatMessageItem.noch_min_min", { min });
+  if (min < 48 * 60) return tr("chatMessageItem.noch_v_std", { v: Math.ceil(min / 60) });
+  return tr("chatMessageItem.noch_v_tage", { v: Math.ceil(min / 1440) });
 }
 function Poll({ m, canClose }: { m: any; canClose: boolean }) {
   const [now, setNow] = useState(Date.now());
@@ -371,16 +372,16 @@ function Poll({ m, canClose }: { m: any; canClose: boolean }) {
   useEffect(() => { if (showVoters) api(`/messages/${m.id}/poll/voters`).then(setVoters).catch(() => setVoters({})); }, [showVoters, m.poll.votes]);
   const total = m.poll.votes.reduce((s: number, v: any) => s + v.count, 0);
   const max = Math.max(0, ...m.poll.votes.map((v: any) => v.count));
-  const close = async () => { if (await confirmDialog({ title: "Umfrage beenden?", text: "Danach kann niemand mehr abstimmen.", confirm: "Beenden" })) api(`/messages/${m.id}/poll/close`, { body: {} }).catch((e) => toast(e.message)); };
+  const close = async () => { if (await confirmDialog({ title: "Umfrage beenden?", text: tr("chatMessageItem.danach_kann_niemand_mehr_abstimmen"), confirm: tr("chatMessageItem.beenden") })) api(`/messages/${m.id}/poll/close`, { body: {} }).catch((e) => toast(e.message)); };
   return (
     <div className="mt-2 surface !rounded-2xl p-4 max-w-md" data-poll data-closed={closed ? "1" : undefined}>
       <div className="flex items-start gap-2.5 mb-3">
         <div className="w-8 h-8 rounded-[10px] flex items-center justify-center text-brand shrink-0" style={{ background: "color-mix(in oklab, var(--brand) 15%, transparent)" }}><BarChart3 size={16} /></div>
         <div className="min-w-0 flex-1">
           <div className="font-semibold text-fg-strong leading-snug">{m.poll.question}</div>
-          <div className="text-[12px] text-fg-muted">{closed ? "Umfrage beendet" : m.poll.multi ? "Mehrere Antworten möglich" : "Eine Antwort wählen"}{endsAt && !closed && <> · <span className="tabular-nums" title={fullDate(endsAt)}>{leftLabel(endsAt, now)}</span></>}</div>
+          <div className="text-[12px] text-fg-muted">{closed ? tr("chatMessageItem.umfrage_beendet") : m.poll.multi ? tr("chatMessageItem.mehrere_antworten_moeglich") : tr("chatMessageItem.eine_antwort_waehlen")}{endsAt && !closed && <> · <span className="tabular-nums" title={fullDate(endsAt)}>{leftLabel(endsAt, now)}</span></>}</div>
         </div>
-        {closed && <span className="inline-flex items-center gap-1 h-5 px-2 rounded-full text-[11px] font-semibold bg-bg-3 text-fg-muted shrink-0"><Lock size={10} />Beendet</span>}
+        {closed && <span className="inline-flex items-center gap-1 h-5 px-2 rounded-full text-[11px] font-semibold bg-bg-3 text-fg-muted shrink-0"><Lock size={10} />{tr("chatMessageItem.beendet")}</span>}
       </div>
       <div className="space-y-1.5">
         {m.poll.options.map((o: string, i: number) => {
@@ -395,7 +396,7 @@ function Poll({ m, canClose }: { m: any; canClose: boolean }) {
                 <span className="flex items-center gap-2 min-w-0">
                   <span className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${v?.me ? "bg-brand border-brand text-white" : "border-[var(--field-border-hover)]"}`}>{v?.me && <Check size={11} strokeWidth={3} />}</span>
                   <span className="truncate text-fg-strong">{o}</span>
-                  {closed && lead && <span className="text-[11px] font-semibold text-ok shrink-0">Gewinnt</span>}
+                  {closed && lead && <span className="text-[11px] font-semibold text-ok shrink-0">{tr("chatMessageItem.gewinnt")}</span>}
                 </span>
                 <span className="text-fg-muted tabular-nums text-[12.5px] shrink-0">{v?.count ?? 0} · {pct} %</span>
               </div>
@@ -405,9 +406,9 @@ function Poll({ m, canClose }: { m: any; canClose: boolean }) {
         })}
       </div>
       <div className="flex items-center gap-3 text-[12px] text-fg-subtle mt-2.5">
-        <span>{total} {total === 1 ? "Stimme" : "Stimmen"}</span>
-        {total > 0 && <button type="button" className="hover:text-fg hover:underline flex items-center gap-1" onClick={() => setShowVoters(!showVoters)}><Users size={12} />{showVoters ? "Verbergen" : "Wer hat abgestimmt?"}</button>}
-        {canClose && !closed && <button type="button" className="ml-auto hover:text-fg hover:underline" onClick={close}>Umfrage beenden</button>}
+        <span>{total} {total === 1 ? tr("chatMessageItem.stimme") : tr("chatMessageItem.stimmen")}</span>
+        {total > 0 && <button type="button" className="hover:text-fg hover:underline flex items-center gap-1" onClick={() => setShowVoters(!showVoters)}><Users size={12} />{showVoters ? tr("chatMessageItem.verbergen") : "Wer hat abgestimmt?"}</button>}
+        {canClose && !closed && <button type="button" className="ml-auto hover:text-fg hover:underline" onClick={close}>{tr("chatMessageItem.umfrage_beenden")}</button>}
       </div>
     </div>
   );
@@ -420,14 +421,14 @@ function Approval({ m }: { m: any }) {
   const decide = async (approve: boolean) => { setBusy(true); try { await api(`/approvals/${d.approvalId}`, { body: { approve } }); playUi(approve ? "success" : "tap"); } catch (e: any) { toast(e.message); } setBusy(false); };
   return (
     <div className="mt-1.5 surface !rounded-2xl p-3.5 max-w-lg" style={{ boxShadow: "inset 3px 0 0 var(--color-claude), var(--shadow-1)" }}>
-      <div className="text-[13px] text-fg-muted mb-2 flex items-center gap-1.5"><ShieldCheck size={15} className="text-claude" />Claude möchte ausführen:</div>
+      <div className="text-[13px] text-fg-muted mb-2 flex items-center gap-1.5"><ShieldCheck size={15} className="text-claude" />{tr("chatMessageItem.claude_moechte_ausfuehren")}</div>
       <pre className="text-[12px] font-mono bg-bg-0 rounded-xl p-2.5 overflow-x-auto max-h-56 text-fg">{d.tool}({JSON.stringify(d.input, null, 2)})</pre>
       {d.state === "pending" ? (
         <div className="flex gap-2 mt-3">
-          <Button kind="success" size="sm" icon={<Check size={14} />} disabled={busy} onClick={() => decide(true)}>Freigeben</Button>
-          <Button kind="secondary" size="sm" icon={<Ban size={14} />} disabled={busy} onClick={() => decide(false)}>Ablehnen</Button>
+          <Button kind="success" size="sm" icon={<Check size={14} />} disabled={busy} onClick={() => decide(true)}>{tr("chatMessageItem.freigeben")}</Button>
+          <Button kind="secondary" size="sm" icon={<Ban size={14} />} disabled={busy} onClick={() => decide(false)}>{tr("callIncomingCall.ablehnen")}</Button>
         </div>
-      ) : <div className={`mt-2.5 text-[13px] font-medium flex items-center gap-1.5 ${d.state === "approved" ? "text-ok" : "text-danger"}`}>{d.state === "approved" ? <><Check size={14} />Freigegeben</> : <><Ban size={14} />Abgelehnt</>}</div>}
+      ) : <div className={`mt-2.5 text-[13px] font-medium flex items-center gap-1.5 ${d.state === "approved" ? "text-ok" : "text-danger"}`}>{d.state === "approved" ? <><Check size={14} />{tr("chatMessageItem.freigegeben")}</> : <><Ban size={14} />{tr("chatCodeCards.abgelehnt")}</>}</div>}
     </div>
   );
 }

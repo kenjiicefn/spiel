@@ -175,7 +175,7 @@ try {
   await apiCall(b, `/notify-prefs/${general}`, { method: "PUT", body: { level: "none", until: new Date(Date.now() + 3600_000).toISOString() } });
   const lv = (await apiCall(b, "/notify-prefs")).json[general];
   if (lv?.level !== "none") fail("Stumm-Einstellung nicht gespeichert");
-  await b.getByRole("button", { name: "Benachrichtigungen" }).click();
+  await b.getByRole("button", { name: "Benachrichtigungen" }).last().click();
   await b.getByRole("menuitemradio", { name: /Nur Erwähnungen/ }).click();
   await b.getByRole("menuitem", { name: "1 Stunde" }).click();
   await b.waitForTimeout(400);
@@ -256,7 +256,7 @@ try {
   await a.getByRole("button", { name: "Gespeicherte Nachrichten" }).click();
   await a.waitForTimeout(500);
   await a.screenshot({ path: `${SHOTS}/hell-geplant.png` });
-  await a.getByRole("button", { name: "Ausblenden" }).click();
+  await a.getByRole("button", { name: "Ausblenden", exact: true }).first().click();
   await a.waitForTimeout(300);
   await a.screenshot({ path: `${SHOTS}/hell-chat.png` });
   await a.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
