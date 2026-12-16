@@ -1,7 +1,7 @@
-import { t } from "../i18n";
+import { t, t as tr } from "../i18n";
 import { useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Plus, Compass, Download, Search } from "lucide-react";
+import { Plus, Compass, Download, Search, ArchiveRestore } from "lucide-react";
 import { useStore } from "../store";
 import { Logo } from "../design/Logo";
 import { motion, AnimatePresence, springSnappy, springBouncy, tween, DUR } from "../design/motion";
@@ -120,6 +120,7 @@ export default function ServerBar() {
         })}
         <ActionBtn title={t("serverBar.server_hinzufuegen")} tip={t("serverBar.server_hinzufuegen")} onClick={() => openModal("createGuild")}><Plus size={20} /></ActionBtn>
         <ActionBtn title={t("serverBar.server_beitreten")} tip={t("serverBar.server_beitreten")} onClick={() => openModal("joinInvite", {})}><Compass size={19} /></ActionBtn>
+        <ActionBtn title={tr("backup.serverBar")} tip={tr("backup.serverBar")} onClick={() => openModal("importGuild")}><ArchiveRestore size={18} /></ActionBtn>
         {!(window as any).nexusDesktop && (
           <ActionBtn title={t("serverBar.app_herunterladen")} tip={t("serverBar.app_herunterladen")} onClick={() => openModal("download")}><Download size={18} /></ActionBtn>
         )}

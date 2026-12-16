@@ -1,6 +1,7 @@
 import { t as tr, getLocale } from "../i18n";
 import { useFocusTrap } from "../a11y/focus";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+const ImportGuildModal = lazy(() => import("../modules/backup/ImportGuildModal"));
 import { createPortal } from "react-dom";
 import {
   Copy, Hash, Volume2, Megaphone, MessagesSquare, Mic2, Database, FileText, HardDrive, Sparkles, Monitor, Apple, Terminal, FolderTree, Plus, Server, Link2,
@@ -30,6 +31,7 @@ export default function Modals() {
   const p = modal.props ?? {};
   switch (modal.kind) {
     case "createGuild": return <CreateGuild />;
+    case "importGuild": return <Suspense fallback={null}><ImportGuildModal /></Suspense>;
     case "joinInvite": return <JoinInvite code={p.code} />;
     case "invite": return <Invite guild={p.guild} />;
     case "createChannel": return <CreateChannel guild={p.guild} parentId={p.parentId} />;
@@ -293,18 +295,46 @@ function LeaveGuild({ guild }: { guild: any }) {
   const owner = guild.owner_id === me.id;
   const [confirmName, setConfirmName] = useState("");
   const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState<"transfer" | "delete">("transfer");
+  const [cands, setCands] = useState<any[] | null>(null);
+  const [target, setTarget] = useState("");
+  useEffect(() => {
+    if (!owner) return;
+    api(`/guilds/${guild.id}/members`).then((ms: any[]) => {
+      const l = ms.filter((m) => m.id !== me.id && !m.is_bot);
+      setCands(l); setTarget(l[0]?.id ?? ""); if (!l.length) setMode("delete");
+    }).catch(() => { setCands([]); setMode("delete"); });
+  }, [guild.id, owner, me.id]);
   const go = async () => {
     setBusy(true);
     try {
-      if (owner) await api(`/guilds/${guild.id}`, { method: "DELETE" }); else await api(`/guilds/${guild.id}/members/${me.id}`, { method: "DELETE" });
+      if (owner && mode === "delete") await api(`/guilds/${guild.id}`, { method: "DELETE" });
+      else if (owner) { await api(`/guilds/${guild.id}/transfer`, { body: { userId: target } }); await api(`/guilds/${guild.id}/members/${me.id}`, { method: "DELETE" }); }
+      else await api(`/guilds/${guild.id}/members/${me.id}`, { method: "DELETE" });
       await useStore.getState().loadGuilds(); close(); useStore.getState().select(null, null);
     } catch (e: any) { toast(e.message); setBusy(false); }
   };
+  const del = owner && mode === "delete";
   return (
-    <Modal title={owner ? tr("tasksView.name_loeschen", { name: guild.name }) : `„${guild.name}“ verlassen`} icon={owner ? <AlertTriangle size={18} className="text-danger" /> : <LogOut size={18} />} size="sm"
-      footer={<><Button kind="secondary" onClick={close}>{tr("chatChatDialogs.abbrechen")}</Button><Button kind="danger" onClick={go} loading={busy} disabled={owner && confirmName !== guild.name}>{owner ? tr("modals.server_loeschen") : tr("callControls.verlassen")}</Button></>}>
-      <p className="text-[13.5px] text-fg-muted">{owner ? tr("modals.du_bist_besitzer_der_server") : tr("modals.bist_du_sicher_du_kannst")}</p>
-      {owner && <Input label={<>Gib zur Bestätigung <b className="text-fg">{guild.name}</b> ein</>} value={confirmName} onChange={(e: any) => setConfirmName(e.target.value)} wrapClassName="mt-4 !mb-0" autoFocus />}
+    <Modal title={del ? tr("tasksView.name_loeschen", { name: guild.name }) : `„${guild.name}“ verlassen`} icon={del ? <AlertTriangle size={18} className="text-danger" /> : <LogOut size={18} />} size="sm"
+      footer={<><Button kind="secondary" onClick={close}>{tr("chatChatDialogs.abbrechen")}</Button><Button kind="danger" onClick={go} loading={busy} disabled={(del && confirmName !== guild.name) || (owner && !del && !target)}>{del ? tr("modals.server_loeschen") : owner ? tr("backup.leave.transferAndLeave") : tr("callControls.verlassen")}</Button></>}>
+      {owner && cands && cands.length > 0 && (
+        <div className="flex gap-1.5 mb-4" role="tablist">
+          {(["transfer", "delete"] as const).map((m) => (
+            <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={cx("flex-1 h-9 rounded-lg text-[13px] font-medium border transition-colors", mode === m ? "bg-bg-3 border-[var(--field-border-hover)] text-fg-strong" : "border-[var(--separator)] text-fg-muted hover:bg-bg-hover")}>{m === "transfer" ? tr("backup.leave.transfer") : tr("backup.leave.delete")}</button>
+          ))}
+        </div>
+      )}
+      {owner && !del ? (
+        <>
+          <p className="text-[13.5px] text-fg-muted mb-3">{tr("backup.leave.transferText")}</p>
+          <Select label={tr("backup.leave.newOwner")} value={target} onChange={(e: any) => setTarget(e.target.value)}>{(cands ?? []).map((m) => <option key={m.id} value={m.id}>{m.display_name} (@{m.username})</option>)}</Select>
+        </>
+      ) : (
+        <p className="text-[13.5px] text-fg-muted">{owner ? tr("modals.du_bist_besitzer_der_server") : tr("modals.bist_du_sicher_du_kannst")}</p>
+      )}
+      {del && <Input label={<>Gib zur Bestätigung <b className="text-fg">{guild.name}</b> ein</>} value={confirmName} onChange={(e: any) => setConfirmName(e.target.value)} wrapClassName="mt-4 !mb-0" autoFocus />}
+      {del && <p className="text-[12px] text-fg-subtle mt-3">{tr("backup.leave.backupHint")}</p>}
     </Modal>
   );
 }

@@ -4,6 +4,10 @@ import * as crm from "./crm.js";
 import * as calendar from "./calendar.js";
 import * as integrations from "./integrations.js";
 import * as team from "./team.js";
+import * as forms from "./forms.js";
+import * as reports from "./reports.js";
+import * as automations from "./automations.js";
+import * as backup from "./backup.js";
 import * as search from "../routes/search.js";
 
-export const MODULES = [work, crm, calendar, integrations, team, search];
+export const MODULES = [work, crm, calendar, integrations, team, forms, reports, automations, backup, search];

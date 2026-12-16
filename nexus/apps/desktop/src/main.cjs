@@ -251,6 +251,12 @@ ipcMain.handle("local:set-tray", (e, on) => { if (fromSettings(e)) { writeConfig
 ipcMain.handle("local:open-browser", (e) => { if (fromSettings(e)) shell.openExternal(browserUrl()); });
 ipcMain.handle("local:copy", (e, text) => { if (fromSettings(e) && typeof text === "string" && text.length < 500) require("electron").clipboard.writeText(text); });
 ipcMain.on("local:open-settings", () => openSettings());
+// Sicherung: Zielordner wählen (nur aus dem Hauptfenster; der Server prüft den Pfad zusätzlich)
+ipcMain.handle("backup:pick-folder", async (e) => {
+  if (!win || e.sender !== win.webContents) return null;
+  const r = await require("electron").dialog.showOpenDialog(win, { title: "Ordner für automatische Sicherungen", properties: ["openDirectory", "createDirectory"] });
+  return r.canceled || !r.filePaths[0] ? null : r.filePaths[0];
+});
 ipcMain.handle("config:set-server", async (_e, url) => {
   const origin = normalizeUrl(url);
   if (!origin) return { ok: false, error: "Ungültige Adresse" };

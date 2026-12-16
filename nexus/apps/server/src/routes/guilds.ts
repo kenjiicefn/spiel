@@ -6,7 +6,7 @@ import { requireUser, PUBLIC_USER_FIELDS } from "../lib/auth.js";
 import { P, ALL, DEFAULT_EVERYONE, has } from "../lib/perms.js";
 import { csvRow, redactSecrets, inviteState, overrideProblem } from "../lib/adminLogic.js";
 import { guildPerms, requireGuildPerm, channelPerms, bad, forbid, notFound, audit } from "../lib/access.js";
-import { emitToGuild, refreshGuildRooms, refreshRooms, presenceOf } from "../lib/realtime.js";
+import { emitToGuild, emitToUser, refreshGuildRooms, refreshRooms, presenceOf } from "../lib/realtime.js";
 import { ensureClaudeMember } from "../lib/claudeUser.js";
 import adminPlusRoutes from "./adminPlus.js";
 import notificationRoutes from "./notifications.js";
@@ -47,7 +47,9 @@ export default async function guildRoutes(app: FastifyInstance) {
   app.get("/api/guilds", async (req) => {
     const uid = await requireUser(req);
     const gs = await sql`SELECT g.id FROM guilds g JOIN members m ON m.guild_id = g.id WHERE m.user_id = ${uid} ORDER BY m.joined_at`;
-    return Promise.all(gs.map((g) => loadGuild(g.id, uid)));
+    // Ein defekter Server darf nicht alle anderen blockieren
+    const res = await Promise.allSettled(gs.map((g) => loadGuild(g.id, uid)));
+    return res.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
   });
 
   app.post("/api/guilds", async (req) => {
@@ -209,6 +211,7 @@ export default async function guildRoutes(app: FastifyInstance) {
     await sql`DELETE FROM members WHERE guild_id = ${gid} AND user_id = ${uid}`;
     await audit(gid, me, ban ? "member.ban" : me === uid ? "member.leave" : "member.kick", uid);
     await refreshRooms(uid);
+    emitToUser(uid, "guild:delete", { guildId: gid }); // andere Geräte des Betroffenen aktualisieren
     emitToGuild(gid, "members:update", { guildId: gid });
     return { ok: true };
   });

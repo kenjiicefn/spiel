@@ -2,7 +2,7 @@
 import { t as tr } from "../i18n";
 import { useEffect, useState } from "react";
 import {
-  Trash2, Play, Copy, Settings, BarChart3, Shield, Users, Smile, Volume2, Sparkles, Zap, Link2, ScrollText, Plus, Search, Upload, Check, Clock, Webhook, Plug, KeyRound, Server, ShieldAlert, Brain, CalendarClock,
+  Trash2, Play, Copy, Settings, BarChart3, Shield, Users, Smile, Volume2, Sparkles, Zap, Link2, ScrollText, Plus, Search, Upload, Check, Clock, Webhook, Plug, KeyRound, Server, ShieldAlert, Brain, CalendarClock, DatabaseBackup,
 } from "lucide-react";
 import { useStore, P, can } from "../store";
 import { api, fmtTime } from "../api";
@@ -13,6 +13,7 @@ import RolesPage from "../settings/RolesPage";
 import { InvitesPage, AuditPage, ModerationPage, ClaudeMemoryPage, ClaudeSchedulesPage, OpsPage } from "../settings/AdminPages";
 import { SettingsShell, PageHeader, Group, Row, Pad, Slider, DropZone, SaveBar, type SettingsItem, type SettingsSection } from "../settings/kit";
 import { ImageCropper, type CropKind } from "../settings/ImageCropper";
+import BackupPage from "../modules/backup/BackupPage";
 
 type Tab = SettingsItem & { perm: number };
 const TABS: { title: string; items: Tab[] }[] = [
@@ -21,6 +22,7 @@ const TABS: { title: string; items: Tab[] }[] = [
     { id: "insights", label: tr("guildSettings.statistiken"), icon: BarChart3, color: "#0a84ff", perm: P.MANAGE_GUILD, wide: true, keywords: "server-statistiken aktivität nachrichten effektivität claude kosten" },
     { id: "invites", label: tr("guildSettings.einladungen"), icon: Link2, color: "#32ade6", perm: P.MANAGE_GUILD, keywords: "einladungslink code limit ablauf nutzung" },
     { id: "ops", label: tr("guildSettings.betrieb"), icon: Server, color: "#636366", perm: P.ADMINISTRATOR, keywords: "docker datenbank backup sicherung update logs" },
+    { id: "backup", label: tr("backup.nav"), icon: DatabaseBackup, color: "#30b956", perm: P.ADMINISTRATOR, keywords: "sicherung backup export import umzug wiederherstellen archiv nexus datei automatisch aufbewahrung server wechseln" },
   ] },
   { title: tr("guildSettings.mitglieder"), items: [
     { id: "roles", label: tr("guildSettings.rollen"), icon: Shield, color: "#ff9f0a", perm: P.MANAGE_ROLES, keywords: "berechtigungen rechte farbe admin hierarchie reihenfolge vorlagen", wide: true },
@@ -72,6 +74,7 @@ export default function GuildSettings({ guild: initial, tab: initialTab }: { gui
       {tab === "claude-memory" && <ClaudeMemoryPage guild={guild} item={item} />}
       {tab === "claude-schedules" && <ClaudeSchedulesPage guild={guild} item={item} />}
       {tab === "ops" && <OpsPage guild={guild} item={item} />}
+      {tab === "backup" && <BackupPage guild={guild} item={item} />}
     </SettingsShell>
   );
 }

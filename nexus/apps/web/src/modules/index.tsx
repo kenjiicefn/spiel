@@ -3,7 +3,7 @@
 // unter src/modules/<id>/View.tsx und bekommt { guild } als Props.
 import { t } from "../i18n";
 import { lazy, Suspense, type ComponentType } from "react";
-import { LayoutDashboard, CheckSquare, Users2, Receipt, CalendarDays, Plug, Megaphone, Users, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, CheckSquare, Users2, Receipt, CalendarDays, Plug, Megaphone, Users, FileInput, BarChart3, Zap, type LucideIcon } from "lucide-react";
 import { Spinner } from "../components/ui";
 
 export type HubModule = { id: string; label: string; icon: LucideIcon; color: string; view: ComponentType<{ guild: any }> };
@@ -18,6 +18,9 @@ export const HUB_MODULES: HubModule[] = [
   { id: "team", label: t("modulesindex.team_stand"), icon: Users, color: "#5e5ce6", view: L(() => import("./team/View")) },
   { id: "calendar", label: t("modulesindex.kalender"), icon: CalendarDays, color: "#ff375f", view: L(() => import("./calendar/View")) },
   { id: "social", label: t("connectorsHealth.social_planer"), icon: Megaphone, color: "#bf5af2", view: L(() => import("./social/View")) },
+  { id: "reports", label: t("reports.titel"), icon: BarChart3, color: "#0fb5ae", view: L(() => import("./reports/View")) },
+  { id: "forms", label: t("forms.titel"), icon: FileInput, color: "#ac8e68", view: L(() => import("./forms/View")) },
+  { id: "automations", label: t("automations.title"), icon: Zap, color: "#14c8a8", view: L(() => import("./automations/View")) },
   { id: "connectors", label: t("connectorsView.konnektoren"), icon: Plug, color: "#64d2ff", view: L(() => import("./connectors/View")) },
 ];
 

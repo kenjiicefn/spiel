@@ -12,6 +12,10 @@ export default defineConfig({
       "/api": { target, changeOrigin: true },
       "/mcp": { target, changeOrigin: true },
       "/socket.io": { target, ws: true },
+      // Öffentliche Seiten (Formulare, Kundenportal) liefert der Server aus
+      "^/f/": { target, changeOrigin: true },
+      "^/portal(/|$)": { target, changeOrigin: true },
+      "^/pub/": { target, changeOrigin: true },
     },
   },
   build: { chunkSizeWarningLimit: 2000 },

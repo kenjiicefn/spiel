@@ -72,7 +72,8 @@ export const useStore = create<State>((set, get) => ({
   },
   loadGuilds: async () => {
     const [guilds, allEmojis, unread] = await Promise.all([api<Guild[]>("/guilds"), api("/emojis"), api("/unread")]);
-    set({ guilds, allEmojis, unread });
+    // Ausgewählter Server nicht mehr vorhanden (verlassen, gelöscht, entfernt) → zurück zu „Start“
+    set((st) => ({ guilds, allEmojis, unread, ...(st.guildId && !guilds.some((g) => g.id === st.guildId) ? { guildId: null, channelId: null } : {}) }));
   },
   reloadGuild: async (id) => {
     try {
@@ -165,7 +166,7 @@ export function connectRealtime() {
   });
   s.on("presence", ({ userId, status }) => st.setState({ presence: { ...st.getState().presence, [userId]: status } }));
   s.on("guild:update", ({ guildId }) => st.getState().reloadGuild(guildId));
-  s.on("guild:delete", ({ guildId }) => st.setState({ guilds: st.getState().guilds.filter((g) => g.id !== guildId) }));
+  s.on("guild:delete", ({ guildId }) => st.setState((x) => ({ guilds: x.guilds.filter((g) => g.id !== guildId), ...(x.guildId === guildId ? { guildId: null, channelId: null } : {}) })));
   s.on("members:update", ({ guildId }) => { st.getState().loadMembers(guildId); st.getState().reloadGuild(guildId); });
   s.on("relationships:update", () => st.getState().loadRelationships());
   s.on("dms:update", () => st.getState().loadDms());

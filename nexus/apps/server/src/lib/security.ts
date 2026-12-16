@@ -68,6 +68,7 @@ export function redactUrl(url: string): string {
     .replace(/^(\/api\/hooks\/(?!automation\/)[^/]+\/)[^/]+/, "$1[token]")
     .replace(/^(\/api\/public\/(?:share|forms)\/)[^/]+/, "$1[token]")
     .replace(/^(\/api\/calendar\/feed\/)[^/]+/, "$1[token].ics")
+    .replace(/^(\/portal\/)(?!api\/)[A-Za-z0-9_-]{20,}/, "$1[token]")
     .replace(/^(\/api\/public\/book\/[^/]+\/cancel\/)[^/]+/, "$1[token]");
   if (!query) return p;
   const q = query.replace(/(^|&)(token|access_token|api_key|apikey|key|secret|password|code|state)=[^&]*/gi, "$1$2=[redacted]");

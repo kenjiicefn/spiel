@@ -13,4 +13,5 @@ contextBridge.exposeInMainWorld("nexusDesktop", {
   setAppIcon: (pngDataUrl) => ipcRenderer.send("app-icon", pngDataUrl),
   notify: (title, body) => ipcRenderer.send("notify", { title, body }),
   openSettings: () => ipcRenderer.send("local:open-settings"),
+  pickFolder: () => ipcRenderer.invoke("backup:pick-folder"),
 });

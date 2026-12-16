@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { createPortal } from "react-dom";
 import {
   Search, Hash, Home, Plus, UserPlus, Settings, SunMoon, Volume2, VolumeX, Keyboard, LogOut, Sparkles, Users, Compass,
-  PanelRight, CornerDownLeft, MessageCircle, Server, TriangleAlert, RotateCw, SearchX, History, X, Zap, type LucideIcon,
+  PanelRight, CornerDownLeft, MessageCircle, Server, TriangleAlert, RotateCw, SearchX, History, X, Zap, type LucideIcon, DatabaseBackup, ArchiveRestore,
 } from "lucide-react";
 import { useStore, can, P } from "../store";
 import { api, closeSocket } from "../api";
@@ -110,6 +110,10 @@ function useItems(): Item[] {
       id: `hub:${hubGuild.id}:${m.id}`, group: tr("commandPalette.springen_zu"), title: m.label, subtitle: `Business · ${hubGuild.name}`, keywords: `business modul ${m.id}`,
       icon: <Tile icon={m.icon} color={m.color} />, run: () => select(hubGuild.id, `hub:${m.id}`), rank: cur ? 10 + i : 200,
     }));
+    if (hubGuild) items.push({
+      id: `auto-new:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("automations.new"), subtitle: `${tr("automations.title")} · ${hubGuild.name}`, keywords: "automation automationen workflow neu erstellen trigger",
+      icon: <Tile icon={Zap} color="#14c8a8" />, run: () => { try { sessionStorage.setItem("nexus.automations.new", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:automations"); }, rank: cur ? 40 : 205,
+    });
 
     for (const g of guilds) {
       items.push({
@@ -170,6 +174,8 @@ function useItems(): Item[] {
     A("newDm", "Neue Direktnachricht", <Tile icon={MessageCircle} />, () => openModal("newDm"), { keywords: "dm unterhaltung beginnen", rank: 130 });
     A("createGuild", "Neuen Server anlegen", <Tile icon={Plus} color="#30d158" />, () => openModal("createGuild"), { keywords: "server erstellen hinzufügen workspace", rank: 160 });
     A("joinGuild", "Server beitreten", <Tile icon={Compass} />, () => openModal("joinInvite", {}), { keywords: "einladung code", rank: 170 });
+    if (cur && cur.owner_id === me?.id) A("backupNow", tr("backup.palette.now"), <Tile icon={DatabaseBackup} color="#30b956" />, () => openModal("guildSettings", { guild: cur, tab: "backup" }), { subtitle: cur.name, keywords: "backup sicherung export exportieren archiv wiederherstellen nexus datei automatisch", rank: 175 });
+    A("importGuild", tr("backup.palette.import"), <Tile icon={ArchiveRestore} color="#30b956" />, () => openModal("importGuild"), { keywords: "import wiederherstellen backup sicherung umzug nexus datei server", rank: 176 });
     A("friend", tr("modals.freund_hinzufuegen"), <Tile icon={UserPlus} />, () => { select(null, null); setTimeout(() => window.dispatchEvent(new CustomEvent("nexus:add-friend")), 50); }, { keywords: "freunde anfrage", rank: 165 });
     A("logout", "Abmelden", <Tile icon={LogOut} />, async () => { await api("/auth/logout", { method: "POST", body: {} }).catch(() => {}); closeSocket(); location.reload(); }, { keywords: "logout ausloggen", rank: 900 });
     return items;
