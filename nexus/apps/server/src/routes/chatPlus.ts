@@ -343,7 +343,7 @@ export default async function chatPlus(app: FastifyInstance) {
   app.get("/api/unread", async (req) => {
     const uid = await requireUser(req);
     const roleIds = (await sql`SELECT role_id FROM member_roles WHERE user_id = ${uid}`).map((r) => r.role_id as string);
-    const rows = await sql`SELECT m.channel_id, count(*)::int AS count, min(m.id) AS first_id,
+    const allRows = await sql`SELECT m.channel_id, count(*)::int AS count, min(m.id) AS first_id,
         bool_or(m.content LIKE ${"%<@" + uid + ">%"} OR m.content LIKE '%@everyone%' OR m.content LIKE '%@here%'
           OR EXISTS (SELECT 1 FROM unnest(string_to_array(${roleIds.join(",")}, ',')) rid WHERE m.content LIKE '%<@&' || rid || '>%')) AS mention
       FROM messages m LEFT JOIN read_states r ON r.channel_id = m.channel_id AND r.user_id = ${uid}
@@ -351,6 +351,8 @@ export default async function chatPlus(app: FastifyInstance) {
       AND m.channel_id IN (SELECT c.id FROM channels c JOIN members mb ON mb.guild_id = c.guild_id AND mb.user_id = ${uid}
                            UNION SELECT channel_id FROM dm_participants WHERE user_id = ${uid})
       GROUP BY m.channel_id`;
+    const viewable = await filterViewable(uid, allRows.map((r) => r.channel_id as string));
+    const rows = allRows.filter((r) => viewable.has(r.channel_id));
     const prefs = await sql`SELECT target_id, level, until FROM notify_prefs WHERE user_id = ${uid}`;
     const pm = new Map(prefs.map((p) => [p.target_id, p]));
     const guilds = rows.length ? await sql`SELECT id, guild_id FROM channels WHERE id IN ${sql(rows.map((r) => r.channel_id))}` : [];
@@ -362,4 +364,16 @@ export default async function chatPlus(app: FastifyInstance) {
     }
     return out;
   });
+}
+
+/** Nur Kanäle behalten, die der Nutzer sehen darf (VIEW_CHANNEL inkl. Überschreibungen privater Kanäle; DMs: Teilnehmer). */
+export async function filterViewable(uid: string, channelIds: string[]): Promise<Set<string>> {
+  const ok = new Set<string>();
+  await Promise.all(channelIds.map(async (cid) => {
+    try {
+      const { perms } = await channelPerms(uid, cid);
+      if (has(perms, P.VIEW_CHANNEL)) ok.add(cid);
+    } catch { /* kein Zugriff */ }
+  }));
+  return ok;
 }

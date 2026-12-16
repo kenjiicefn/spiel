@@ -106,6 +106,35 @@ export function decideDelivery(prefs: Prefs, type: NotificationType, now: Date, 
   return { inApp: true, push: p.push, sound: p.sound, silentReason: null };
 }
 
+/** Socket-Events der Module, die in der Oberfläche als Toast (+ Ton) erscheinen. Der Posteingang hat über `notify` jeweils einen eigenen Eintrag. */
+export const TOAST_EVENTS = ["hub:reminder", "calendar:reminder", "calendar:invite", "calendar:rsvp", "calendar:booking", "calendar:timesheet", "social:notify"] as const;
+export const isToastEvent = (ev: string) => (TOAST_EVENTS as readonly string[]).includes(ev);
+/** Zu welchem Benachrichtigungstyp gehört ein Modul-Toast (bestimmt Einstellungen, Erwähnungs-Ausnahme im Fokus)? */
+export function toastType(ev: string, data: any): NotificationType {
+  const kind = typeof data?.kind === "string" ? data.kind : "";
+  switch (ev) {
+    case "hub:reminder": return kind === "mention" ? "mention" : kind === "assigned" ? "assignment" : "due";
+    case "calendar:reminder": return "reminder";
+    case "calendar:invite": return "invite";
+    case "calendar:rsvp": return "rsvp";
+    case "social:notify": return kind === "due" ? "reminder" : "approval";
+    default: return "system";
+  }
+}
+/** Soll dieser Modul-Toast jetzt unterdrückt werden (Ruhezeiten, Fokus oder Typ in der App abgeschaltet)? Der Posteingangs-Eintrag bleibt. */
+export function toastSuppressed(prefs: Prefs, ev: string, data: unknown, now: Date, focusUntil: Date | null): boolean {
+  if (!isToastEvent(ev)) return false;
+  const d = decideDelivery(prefs, toastType(ev, data), now, focusUntil);
+  return !d.inApp || !!d.silentReason;
+}
+
+/** Query-Boolean: z.coerce.boolean() macht aus "false" true – hier zählen nur 1/true/yes/on als wahr. */
+export const queryBool = (v: unknown): boolean | undefined => {
+  if (v === undefined || v === null || v === "") return undefined;
+  if (typeof v === "boolean") return v;
+  return ["1", "true", "yes", "on"].includes(String(v).toLowerCase());
+};
+
 // ---------------------------------------------------------------- Inhalte bereinigen
 export const clip = (s: unknown, n: number) => String(s ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n);
 

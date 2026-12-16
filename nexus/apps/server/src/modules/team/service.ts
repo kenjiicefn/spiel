@@ -31,6 +31,16 @@ const nameOf = async (uid: string) => (await sql`SELECT display_name FROM users 
 // ------------------------------------------------------------------ Klon-Stand aktualisieren (nur Metadaten)
 
 const lastRefresh = new Map<string, number>();
+const gate = new Map<string, number>();
+/** Mindestabstand erzwungener Auffrischungen je Person und Server. Gibt die Wartezeit in Sekunden zurück (0 = frei, zählt dann als Aufruf). */
+export function refreshGate(gid: string, uid: string, now = Date.now(), minMs = 5000): number {
+  const k = `${gid}:${uid}`;
+  const last = gate.get(k) ?? 0;
+  if (now - last < minMs) return Math.ceil((last + minMs - now) / 1000);
+  if (gate.size > 5000) gate.clear();
+  gate.set(k, now);
+  return 0;
+}
 async function refreshRow(r: Row): Promise<boolean> {
   if (r.source !== "clone" || !r.channel_id) return false;
   const [cc] = await sql`SELECT base_branch FROM code_channels WHERE channel_id = ${r.channel_id}`;

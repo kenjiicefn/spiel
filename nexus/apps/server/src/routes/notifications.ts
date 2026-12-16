@@ -3,13 +3,22 @@ import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { requireUser } from "../lib/auth.js";
 import { sql } from "../lib/db.js";
-import { channelPerms, bad, notFound } from "../lib/access.js";
+import { channelPerms, bad, notFound, HttpError } from "../lib/access.js";
 import { P, has } from "../lib/perms.js";
 import { onMessage } from "../lib/messages.js";
 import * as n from "../lib/notify.js";
-import { CATEGORIES, CATEGORY_LABEL, clip, describeLink, isValidTz } from "../lib/notifyLogic.js";
+import { CATEGORIES, CATEGORY_LABEL, clip, describeLink, isValidTz, queryBool } from "../lib/notifyLogic.js";
+import { AttemptLimiter } from "../lib/authSecurity.js";
 import { validateSubscription, vapidPublicKey } from "../lib/notifyPush.js";
 import type { ToolDef } from "../lib/tools.js";
+
+/** Pro Person: Testbenachrichtigungen, Test-Push und Geräte-Registrierungen sind teuer bzw. erzeugen Daten – jede Anfrage zählt. */
+export const notifyLimiter = new AttemptLimiter({ test: { max: 10, windowMs: 60_000 }, push: { max: 5, windowMs: 60_000 }, subscribe: { max: 10, windowMs: 60_000 } });
+export function takeNotifySlot(kind: "test" | "push" | "subscribe", userId: string) {
+  const wait = notifyLimiter.check({ [kind]: userId });
+  if (wait > 0) throw new HttpError(429, `Zu viele Anfragen – bitte warte ${wait} Sekunden.`);
+  notifyLimiter.fail({ [kind]: userId });
+}
 
 const idList = z.array(z.string().min(1).max(40)).max(500);
 
@@ -85,9 +94,9 @@ export default async function notificationRoutes(app: FastifyInstance) {
   const B = "/api/notifications";
   app.get(B, async (req) => {
     const uid = await requireUser(req);
-    const q = z.object({ category: z.string().optional(), unread: z.coerce.boolean().optional(), before: z.string().max(40).optional(), limit: z.coerce.number().int().min(1).max(100).optional() }).parse(req.query);
+    const q = z.object({ category: z.string().optional(), unread: z.union([z.string(), z.boolean()]).optional(), before: z.string().max(40).optional(), limit: z.coerce.number().int().min(1).max(100).optional() }).parse(req.query);
     if (q.category && q.category !== "all" && !(CATEGORIES as readonly string[]).includes(q.category)) throw bad("Unbekannte Kategorie");
-    const r = await n.list(uid, { category: q.category === "all" ? undefined : q.category, unread: q.unread, before: q.before, limit: q.limit });
+    const r = await n.list(uid, { category: q.category === "all" ? undefined : q.category, unread: queryBool(q.unread), before: q.before, limit: q.limit });
     return { ...r, categories: CATEGORIES.map((c) => ({ id: c, label: CATEGORY_LABEL[c] })) };
   });
   app.get(`${B}/count`, async (req) => (await n.unreadCounts(await requireUser(req))));
@@ -100,8 +109,8 @@ export default async function notificationRoutes(app: FastifyInstance) {
   app.delete(`${B}/:id`, async (req) => ({ unread: await n.remove(await requireUser(req), [(req.params as any).id]) }));
   app.delete(B, async (req) => {
     const uid = await requireUser(req);
-    const q = z.object({ read: z.coerce.boolean().optional() }).parse(req.query);
-    if (!q.read) throw bad("Nur gelesene Benachrichtigungen können gesammelt gelöscht werden (?read=1)");
+    const q = z.object({ read: z.union([z.string(), z.boolean()]).optional() }).parse(req.query);
+    if (!queryBool(q.read)) throw bad("Nur gelesene Benachrichtigungen können gesammelt gelöscht werden (?read=1)");
     return n.clearRead(uid);
   });
 
@@ -125,6 +134,7 @@ export default async function notificationRoutes(app: FastifyInstance) {
   app.get(`${B}/push/subscriptions`, async (req) => n.listSubscriptions(await requireUser(req)));
   app.post(`${B}/push/subscribe`, async (req) => {
     const uid = await requireUser(req);
+    takeNotifySlot("subscribe", uid);
     const b = z.object({
       subscription: z.object({ endpoint: z.string().max(1000), keys: z.object({ p256dh: z.string().max(200), auth: z.string().max(100) }) }),
       label: z.string().max(80).optional(),
@@ -150,6 +160,7 @@ export default async function notificationRoutes(app: FastifyInstance) {
   });
   app.post(`${B}/push/test`, async (req) => {
     const uid = await requireUser(req);
+    takeNotifySlot("push", uid);
     const r = await n.deliverPush(uid, { id: "test", type: "system", title: "Test: Push funktioniert" });
     return r;
   });
@@ -157,6 +168,7 @@ export default async function notificationRoutes(app: FastifyInstance) {
   /** Testbenachrichtigung an dich selbst (zum Ausprobieren der Einstellungen). */
   app.post(`${B}/test`, async (req) => {
     const uid = await requireUser(req);
+    takeNotifySlot("test", uid);
     const item = await n.notify(uid, "system", { title: "Testbenachrichtigung", body: "So sehen Hinweise in deiner Zentrale aus.", link: { hub: "today" }, data: { test: true } });
     return { item };
   });

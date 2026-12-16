@@ -1,5 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
+import { seal, unseal } from "../lib/crypto.js";
 import { generateSecret, verify as verifyTotp, generateURI } from "otplib";
 import { sql } from "../lib/db.js";
 import { id, token, sha256 } from "../lib/ids.js";
@@ -76,6 +77,7 @@ export default async function authRoutes(app: FastifyInstance) {
     const wait = loginLimiter.check(keys);
     if (wait) { reply.header("Retry-After", String(wait)); throw new HttpError(429, waitMessage(wait)); }
     const [u] = await sql`SELECT id, password_hash, totp_secret FROM users WHERE username = ${name} AND NOT is_bot`;
+    if (u?.totp_secret) u.totp_secret = unseal(u.totp_secret);
     if (!u || !u.password_hash) await burnPasswordCheck(b.password);
     if (!u || !u.password_hash || !(await checkPassword(u.password_hash, b.password))) {
       loginLimiter.fail(keys);
@@ -196,7 +198,7 @@ export default async function authRoutes(app: FastifyInstance) {
     if (wait) throw new HttpError(429, waitMessage(wait));
     if (!(await verifyTotp({ secret: b.secret, token: b.code })).valid) { sensitiveLimiter.fail(keys); throw bad("Code falsch"); }
     sensitiveLimiter.success(keys);
-    await sql`UPDATE users SET totp_secret = ${b.secret} WHERE id = ${uid}`;
+    await sql`UPDATE users SET totp_secret = ${seal(b.secret)} WHERE id = ${uid}`;
     return { ok: true, recoveryCodes: await issueRecoveryCodes(uid) };
   });
   app.post("/api/me/2fa/disable", async (req) => {
@@ -205,7 +207,7 @@ export default async function authRoutes(app: FastifyInstance) {
     await confirmPassword(uid, b.password);
     const [u] = await sql`SELECT totp_secret FROM users WHERE id = ${uid}`;
     if (u?.totp_secret) {
-      if (!(await checkSecondFactor(uid, u.totp_secret, b.code))) { sensitiveLimiter.fail({ user: uid }); throw bad("2FA-Code falsch"); }
+      if (!(await checkSecondFactor(uid, unseal(u.totp_secret), b.code))) { sensitiveLimiter.fail({ user: uid }); throw bad("2FA-Code falsch"); }
     }
     await sql`UPDATE users SET totp_secret = NULL WHERE id = ${uid}`;
     await sql`DELETE FROM totp_recovery_codes WHERE user_id = ${uid}`;
@@ -223,7 +225,7 @@ export default async function authRoutes(app: FastifyInstance) {
     await confirmPassword(uid, b.password);
     const [u] = await sql`SELECT totp_secret FROM users WHERE id = ${uid}`;
     if (!u?.totp_secret) throw bad("2FA ist nicht aktiv");
-    if (!looksLikeTotp(b.code) || !(await verifyTotp({ secret: u.totp_secret, token: b.code.trim() })).valid) { sensitiveLimiter.fail({ user: uid }); throw bad("2FA-Code falsch"); }
+    if (!looksLikeTotp(b.code) || !(await verifyTotp({ secret: unseal(u.totp_secret), token: b.code.trim() })).valid) { sensitiveLimiter.fail({ user: uid }); throw bad("2FA-Code falsch"); }
     return { recoveryCodes: await issueRecoveryCodes(uid) };
   });
 

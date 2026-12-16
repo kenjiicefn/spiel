@@ -11,6 +11,7 @@ import {
   type Category, type NotificationType, type Prefs,
 } from "./notifyLogic.js";
 import { sendPush } from "./notifyPush.js";
+import { invalidateQuietCache } from "./notifyQuiet.js";
 
 export interface NotifyPayload {
   title: string;
@@ -53,6 +54,7 @@ export async function setPrefs(userId: string, raw: unknown): Promise<Prefs> {
   const prefs = normalizePrefs(raw);
   await sql`INSERT INTO notification_prefs (user_id, data) VALUES (${userId}, ${sql.json(prefs as any)})
     ON CONFLICT (user_id) DO UPDATE SET data = excluded.data, updated_at = now()`;
+  invalidateQuietCache(userId);
   return prefs;
 }
 /** Fokus-Modus: minutes>0 setzt das Ende, null/0 beendet ihn. */
@@ -60,6 +62,7 @@ export async function setFocus(userId: string, minutes: number | null): Promise<
   const until = minutes && minutes > 0 ? new Date(Date.now() + Math.min(minutes, 24 * 60) * 60_000) : null;
   await sql`INSERT INTO notification_prefs (user_id, focus_until) VALUES (${userId}, ${until})
     ON CONFLICT (user_id) DO UPDATE SET focus_until = excluded.focus_until, updated_at = now()`;
+  invalidateQuietCache(userId);
   emitToUser(userId, "notification:sync", { focusUntil: until?.toISOString() ?? null });
   return until?.toISOString() ?? null;
 }

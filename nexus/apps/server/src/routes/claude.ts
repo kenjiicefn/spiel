@@ -13,6 +13,8 @@ import { runAgent } from "../lib/agent.js";
 import { toolByName } from "../lib/tools.js";
 import { connectorTools } from "../lib/connectors.js";
 import { CLAUDE_ID } from "../lib/claudeUser.js";
+import { seal, unseal, safeEqual } from "../lib/crypto.js";
+import { sealLegacySecrets } from "../lib/secretsAtRest.js";
 import claudeAboRoutes from "./claudeAbo.js";
 
 const trigger = z.discriminatedUnion("type", [
@@ -23,6 +25,7 @@ const trigger = z.discriminatedUnion("type", [
 ]);
 
 export default async function claudeRoutes(app: FastifyInstance) {
+  sealLegacySecrets().catch((e) => console.error("[secrets] Altbestand verschlüsseln fehlgeschlagen:", (e as Error).message));
   // Claude über das eigene Abo (Einstellungen, Abbrechen, Neuer Chat)
   await app.register(claudeAboRoutes);
   // --- connectors
@@ -110,7 +113,7 @@ export default async function claudeRoutes(app: FastifyInstance) {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
     await requireGuildPerm(uid, gid, P.MANAGE_CONNECTORS);
-    return sql`SELECT * FROM automations WHERE guild_id = ${gid} ORDER BY name`;
+    return (await sql`SELECT * FROM automations WHERE guild_id = ${gid} ORDER BY name`).map((a) => ({ ...a, token: unseal(a.token) }));
   });
   app.post("/api/guilds/:gid/automations", async (req) => {
     const uid = await requireUser(req);
@@ -120,7 +123,7 @@ export default async function claudeRoutes(app: FastifyInstance) {
     await requireChannelPerm(uid, b.channelId, P.SEND_MESSAGES);
     const aid = id();
     await sql`INSERT INTO automations (id, guild_id, channel_id, name, trigger, prompt, token, enabled) VALUES (${aid}, ${gid}, ${b.channelId}, ${b.name},
-      ${sql.json(b.trigger as any)}, ${b.prompt}, ${token(24)}, ${b.enabled})`;
+      ${sql.json(b.trigger as any)}, ${b.prompt}, ${seal(token(24))}, ${b.enabled})`;
     await sql`UPDATE automations SET trigger = trigger || ${sql.json({ ownerId: uid } as any)} WHERE id = ${aid}`;
     return { id: aid };
   });
@@ -152,8 +155,8 @@ export default async function claudeRoutes(app: FastifyInstance) {
   /** Public trigger URL for external systems (Shopify, Stripe, Zapier, n8n …). */
   app.post("/api/hooks/automation/:aid/:token", async (req) => {
     const { aid, token: t } = req.params as any;
-    const [a] = await sql`SELECT * FROM automations WHERE id = ${aid} AND token = ${t} AND enabled`;
-    if (!a) throw notFound();
+    const [a] = await sql`SELECT * FROM automations WHERE id = ${aid} AND enabled`;
+    if (!a || !safeEqual(unseal(a.token), String(t))) throw notFound();
     runAutomation(a, `Webhook-Daten:\n${JSON.stringify(req.body ?? {}, null, 2).slice(0, 20000)}`);
     return { ok: true };
   });
@@ -163,7 +166,7 @@ export default async function claudeRoutes(app: FastifyInstance) {
     const uid = await requireUser(req);
     const { cid } = req.params as any;
     await requireChannelPerm(uid, cid, P.MANAGE_CHANNELS);
-    return sql`SELECT * FROM webhooks WHERE channel_id = ${cid}`;
+    return (await sql`SELECT * FROM webhooks WHERE channel_id = ${cid}`).map((w) => ({ ...w, token: unseal(w.token) }));
   });
   app.post("/api/channels/:cid/webhooks", async (req) => {
     const uid = await requireUser(req);
@@ -171,7 +174,7 @@ export default async function claudeRoutes(app: FastifyInstance) {
     await requireChannelPerm(uid, cid, P.MANAGE_CHANNELS);
     const b = z.object({ name: z.string().min(1).max(80) }).parse(req.body);
     const wid = id(), t = token(24);
-    await sql`INSERT INTO webhooks (id, channel_id, name, token) VALUES (${wid}, ${cid}, ${b.name}, ${t})`;
+    await sql`INSERT INTO webhooks (id, channel_id, name, token) VALUES (${wid}, ${cid}, ${b.name}, ${seal(t)})`;
     return { id: wid, token: t, url: `/api/webhooks/${wid}/${t}` };
   });
   app.delete("/api/webhooks/:wid", async (req) => {
@@ -184,8 +187,8 @@ export default async function claudeRoutes(app: FastifyInstance) {
   });
   app.post("/api/webhooks/:wid/:token", async (req) => {
     const { wid, token: t } = req.params as any;
-    const [w] = await sql`SELECT * FROM webhooks WHERE id = ${wid} AND token = ${t}`;
-    if (!w) throw notFound();
+    const [w] = await sql`SELECT * FROM webhooks WHERE id = ${wid}`;
+    if (!w || !safeEqual(unseal(w.token), String(t))) throw notFound();
     const b = z.object({ content: z.string().min(1).max(4000), username: z.string().max(80).optional() }).parse(req.body);
     const botId = `wh_${w.id}`;
     await sql`INSERT INTO users (id, username, display_name, is_bot) VALUES (${botId}, ${botId}, ${b.username ?? w.name}, true)

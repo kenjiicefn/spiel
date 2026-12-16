@@ -2,7 +2,7 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { requireUser } from "../../lib/auth.js";
-import { requireChannelPerm, notFound } from "../../lib/access.js";
+import { requireChannelPerm, notFound, HttpError } from "../../lib/access.js";
 import { P } from "../../lib/perms.js";
 import { sql } from "../../lib/db.js";
 import { registerCodeExtension, channelCtx } from "../../lib/codeChannel.js";
@@ -42,6 +42,9 @@ export async function routes(app: FastifyInstance) {
     const uid = await requireUser(req);
     const { gid } = req.params as any;
     await (await import("../work/service.js")).canRead(uid, gid);
+    // erzwungene Auffrischung startet git-Prozesse für alle aktiven Klone – pro Person und Server höchstens alle 5 s
+    const wait = team.refreshGate(gid, uid);
+    if (wait > 0) throw new HttpError(429, `Zu viele Aktualisierungen – bitte warte ${wait} Sekunden.`);
     await team.refreshGuild(gid, { force: true });
     return { ok: true };
   });
@@ -53,6 +56,7 @@ export async function routes(app: FastifyInstance) {
     await requireChannelPerm(uid, cid, P.VIEW_CHANNEL);
     const ctx = await channelCtx(cid);
     if (!ctx?.guild_id) throw notFound("Kanal nicht gefunden");
+    await (await import("../work/service.js")).canRead(uid, ctx.guild_id);
     return { guildId: ctx.guild_id, ...(await team.conflictsForUser(ctx.guild_id, uid)) };
   });
 

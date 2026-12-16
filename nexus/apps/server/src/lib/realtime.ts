@@ -3,6 +3,8 @@ import type { Server, Socket } from "socket.io";
 import { sql } from "./db.js";
 import { userFromToken, SESSION_COOKIE } from "./auth.js";
 import { visibleChannelIds } from "./access.js";
+import { isToastEvent } from "./notifyLogic.js";
+import { showToastOrArchive } from "./notifyQuiet.js";
 
 let io: Server;
 const online = new Map<string, number>(); // userId -> socket count
@@ -17,7 +19,11 @@ const SOUNDBOARD_COOLDOWN_MS = 1200;
 const soundboardLast = new Map<string, number>(); // userId -> letzter Soundboard-Sound
 
 export const emitToChannel = (channelId: string, ev: string, data: unknown) => io?.to(`ch:${channelId}`).emit(ev, data);
-export const emitToUser = (userId: string, ev: string, data: unknown) => io?.to(`u:${userId}`).emit(ev, data);
+/** Modul-Toasts (siehe notifyLogic.TOAST_EVENTS) respektieren Ruhezeiten und Fokus der Person; alle anderen Events gehen sofort raus. */
+export const emitToUser = (userId: string, ev: string, data: unknown) => {
+  if (!isToastEvent(ev)) { io?.to(`u:${userId}`).emit(ev, data); return; }
+  void showToastOrArchive(userId, ev, data).then((ok) => { if (ok) io?.to(`u:${userId}`).emit(ev, data); });
+};
 export const emitToGuild = (guildId: string, ev: string, data: unknown) => io?.to(`g:${guildId}`).emit(ev, data);
 
 export function isOnline(userId: string) { return (online.get(userId) ?? 0) > 0; }
