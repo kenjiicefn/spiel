@@ -208,6 +208,7 @@ try {
   await page.getByRole("button", { name: "Prüfen" }).click();
   await page.getByText(/2 Aufgaben bereit/).waitFor();
   await page.getByRole("button", { name: "Importieren" }).click();
+  await page.getByText("2 Aufgaben importiert").first().waitFor(); // Flake-Fix: „Zeile 4“ steht schon in der Vorprüfung
   await page.getByText("Zeile 4: Titel fehlt").waitFor();
   must((await all()).filter((t) => t.title.startsWith("Import ")).length === 2, "CSV-Import");
   ok("CSV: Export-Download, Import mit Vorprüfung und Fehlerzeile");

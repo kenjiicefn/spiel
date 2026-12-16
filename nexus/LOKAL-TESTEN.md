@@ -9,7 +9,9 @@
 3. Nexus öffnet sich. **„Lokal auf diesem PC“** wählen. Beim ersten Start richtet Nexus seine Datenbank ein (ein paar Sekunden).
 4. **Registrieren**: der erste Account wird Besitzer. Fertig.
 
-Alles läuft auf deinem Rechner: Datenbank, Sprach-/Videoserver und Nexus selbst. Kein Docker, kein Internet nötig.
+Alles läuft auf deinem Rechner: Datenbank, Sprach-/Videoserver und Nexus selbst. Kein Docker, kein Internet nötig (nur für Updates und für Dienste, die du selbst anbindest).
+
+- **Updates:** Die Desktop-App aktualisiert sich selbst. Sie prüft das Release `nexus-latest` auf GitHub, lädt eine neue Version im Hintergrund und installiert sie beim nächsten Beenden. Sofort prüfen: Tray-Menü → „nach Updates suchen“. Deine Daten bleiben erhalten. Neu herunterladen musst du nur, wenn das Auto-Update fehlschlägt (Protokoll: `nexus.log`, Zeilen mit `[update]`).
 
 - **Daten:** `%APPDATA%\Nexus\local` (im Tray-Menü: **Lokale Daten öffnen**). Protokoll: `nexus.log` im selben Ordner.
 - **Beenden:** Schließen legt Nexus in den Tray (unten rechts). Ganz beenden: Rechtsklick aufs Tray-Symbol → **Beenden**.
@@ -67,10 +69,17 @@ Beenden: **`stop-local.bat`** doppelklicken. Deine Daten (Nachrichten, Dateien, 
 ## 4. Was du ausprobieren kannst
 
 - **Zweiter Nutzer:** ein Inkognito-Fenster öffnen (Strg+Umschalt+N), dort einen zweiten Account registrieren und per Einladungslink beitreten. Dann kannst du dir selbst schreiben.
-- **Voice/Video/Bildschirm teilen:** beide Fenster im selben Sprachkanal. Kamera und Mikrofon erlauben, wenn der Browser fragt.
-- **Statistiken:** Servername oben links → „Server-Statistiken“. Unter Einstellungen (Zahnrad) → „Meine Statistiken“.
-- **Premium-Funktionen:** Einstellungen → Mein Profil, Darstellung, Benachrichtigungen, Sprache & Video.
+- **Chat:** Suche mit Filtern, Umfrage, Pins und Lesezeichen, Nachricht für später planen, Sprachnachricht, Slash-Befehle (`/` tippen).
+- **Calls:** Sprachkanal öffnen: Lobby mit Geräte- und Mikrofontest, Hand heben, Reaktionen, Call-Chat, Soundboard. Kamera und Mikrofon erlauben, wenn der Browser fragt. Mit zwei Fenstern im selben Kanal siehst du beide Seiten.
+- **Aufgaben, Kunden, Rechnungen, Kalender:** in der Seitenleiste unter „Business“. Lege eine Firma, einen Deal und daraus ein Angebot und eine Rechnung an; „Heute“ fasst alles zusammen. Alle Eingaben sind Testdaten, nichts verlässt deinen PC.
+- **Social-Planer, Team-Stand, Konnektoren:** der Planer plant und gibt frei; veröffentlicht wird nur, wenn du einen Dienst verbunden hast. Der Team-Stand zeigt, wer woran arbeitet.
+- **Globale Suche:** Strg+K (Mac: ⌘K) und lostippen. Treffer öffnen die konkrete Aufgabe, Rechnung, Nachricht usw.
+- **Benachrichtigungen:** Glocke links unten. Unter Einstellungen → Zentrale & Push stellst du Ruhezeiten und Push ein. Nexus lässt sich im Browser als App installieren.
+- **Englisch:** Einstellungen → Darstellung → Sprache.
 - **Datenbanken, Wiki, Datenträger:** neuen Kanal anlegen und den Typ wählen.
+- **Statistiken:** Servername oben links → „Server-Statistiken“; Einstellungen (Zahnrad) → „Meine Statistiken“.
+
+Tastatur: `?` zeigt die Kürzel. Die Bedienung funktioniert komplett ohne Maus (Skip-Link, sichtbarer Fokus); auf dem Handy sind die Touch-Ziele groß genug.
 
 ## 5. Claude aktivieren (optional)
 
@@ -127,6 +136,14 @@ pnpm desktop
 ```
 
 Als Server-Adresse `http://localhost:3000` eingeben. Den fertigen Windows-Installer findest du auf GitHub unter Releases (`nexus-latest`), siehe oben.
+
+## Sicherheit und Grenzen beim lokalen Test
+
+- Der lokale Server lauscht nur auf diesem PC (127.0.0.1). Die WLAN-Freigabe schaltest du bewusst ein und aus; wer im selben WLAN ist, erreicht dann die Anmeldeseite.
+- Tokens (Claude-Abo, GitHub, Konnektoren) werden verschlüsselt in der lokalen Datenbank abgelegt. Teile sie nie im Chat und lade `.env.local` nirgends hoch.
+- Der **Code-Kanal** (Claude Code mit Shell und GitHub-Repo) läuft nur im lokalen Modus und nur für den Besitzer. Claude bekommt dein GitHub-Token nicht; gepusht wird nur auf Arbeits-Branches und nach deiner Bestätigung.
+- **Ehrlich:** Getestet wurde mit Simulationen. Mit einem echten Claude-Abo, echtem GitHub und echten Plattformen (Social-Netzwerke, Zahlungsdienste) wurde Nexus nicht ausprobiert. Der Windows-Installer ist unsigniert, das Auto-Update wurde nicht über viele echte Releases hinweg geprüft. Weitere bekannte Grenzen: [README.md](README.md#ehrliche-grenzen).
+- Für Entwickler: die automatischen Tests (`e2e/`) laufen gegen einen Entwicklungsserver, nicht gegen die Installer-Version; siehe „Tests“ in der README.
 
 ## Probleme
 

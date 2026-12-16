@@ -18,7 +18,7 @@ marked.use({
       const known = l && hljs.getLanguage(l);
       const html = known ? hljs.highlight(text, { language: l }).value : hljs.highlightAuto(text).value;
       const label = l ? LANG_LABEL[l] ?? l : "Code";
-      return `<div class="md-code"><div class="md-code-head"><span class="md-code-lang">${esc(label)}</span><button type="button" class="md-copy" aria-label={t("markdown.code_kopieren")}>{t("modals.kopieren")}</button></div><pre><code class="hljs">${html}</code></pre></div>`;
+      return `<div class="md-code"><div class="md-code-head"><span class="md-code-lang">${esc(label)}</span><button type="button" class="md-copy" aria-label="${esc(t("markdown.code_kopieren"))}">${esc(t("modals.kopieren"))}</button></div><pre><code class="hljs">${html}</code></pre></div>`;
     },
   },
 });
@@ -96,8 +96,8 @@ if (typeof document !== "undefined" && !document.getElementById("nx-md-style")) 
     if (!b) return;
     const code = b.closest(".md-code")?.querySelector("pre")?.textContent ?? "";
     navigator.clipboard?.writeText(code).then(() => {
-      b.textContent = "Kopiert ✓"; b.classList.add("done");
-      setTimeout(() => { b.textContent = "Kopieren"; b.classList.remove("done"); }, 1600);
+      const orig = b.textContent; b.textContent = t("channelSettings.kopiert") + " ✓"; b.classList.add("done");
+      setTimeout(() => { b.textContent = orig; b.classList.remove("done"); }, 1600);
     }).catch(() => {});
   });
 }

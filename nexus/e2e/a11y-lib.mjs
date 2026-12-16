@@ -38,15 +38,24 @@ export async function measureContrast(page, helper) {
     const img = new Image(); await new Promise((res) => { img.onload = res; img.src = "data:image/png;base64," + b64; });
     const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height; const g = cv.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0);
     // Hintergrund = häufigste Farbe im Textrahmen (Glyphen-Pixel sind in der Minderheit)
-    return pts.map(([x0, y0, x1, y1]) => {
+    return pts.map(([x0, y0, x1, y1, fg]) => {
+      const X0 = x0, Y0 = y0, X1 = x1, Y1 = y1;
       if (y1 - y0 > 10) { y0 += 3; y1 -= 3; } if (x1 - x0 > 10) { x0 += 3; x1 -= 3; }
       x0 = Math.max(0, x0); y0 = Math.max(0, y0); x1 = Math.min(img.width - 1, x1); y1 = Math.min(img.height - 1, y1);
       const w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0); const cnt = new Map();
       const sx = Math.max(1, Math.floor(w / 14)), sy = Math.max(1, Math.floor(h / 4));
       for (let y = y0; y <= y1; y += sy) for (let x = x0; x <= x1; x += sx) { const d = g.getImageData(x, y, 1, 1).data; const k = (d[0] >> 3) + "," + (d[1] >> 3) + "," + (d[2] >> 3); const e = cnt.get(k) ?? { n: 0, c: [d[0], d[1], d[2]] }; e.n++; cnt.set(k, e); }
-      const best = [...cnt.values()].sort((a, b) => b.n - a.n)[0]; return [best.c];
+      let best = [...cnt.values()].sort((a, b) => b.n - a.n)[0];
+      // Flake-Fix: bei großer/fetter Schrift stellen die Glyphen die Mehrheit der Stichproben (Textfarbe = „Hintergrund“) – dann den Rand rund um den Text nehmen
+      if (fg && Math.hypot(best.c[0] - fg[0], best.c[1] - fg[1], best.c[2] - fg[2]) < 40) {
+        const ring = new Map(); const add = (x, y) => { x = Math.max(0, Math.min(img.width - 1, x)); y = Math.max(0, Math.min(img.height - 1, y)); const d = g.getImageData(x, y, 1, 1).data; const k = (d[0] >> 3) + "," + (d[1] >> 3) + "," + (d[2] >> 3); const e = ring.get(k) ?? { n: 0, c: [d[0], d[1], d[2]] }; e.n++; ring.set(k, e); };
+        for (let x = X0 - 4; x <= X1 + 4; x += 6) { add(x, Y0 - 4); add(x, Y1 + 4); }
+        for (let y = Y0 - 4; y <= Y1 + 4; y += 4) { add(X0 - 4, y); add(X1 + 4, y); }
+        best = [...ring.values()].sort((a, b) => b.n - a.n)[0];
+      }
+      return [best.c];
     });
-  }, { b64, pts: items.map((i) => i.box) });
+  }, { b64, pts: items.map((i) => [...i.box, i.color.slice(0, 3)]) });
   const fails = []; let n = 0;
   items.forEach((it, i) => {
     for (const bg of px[i]) {

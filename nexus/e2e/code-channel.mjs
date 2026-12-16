@@ -17,6 +17,8 @@ const SHOTS = process.argv[3] ?? "./e2e-shots";
 const SCR = "/tmp/claude-0/s/273608703176/scratchpad";
 const REMOTES = process.env.W3A_REMOTES ?? `${SCR}/w3a/remotes`;
 const DATA = process.env.W3A_DATA ?? `${SCR}/data-nx_w3a`;
+const DBURL = process.env.W3A_DB ?? "postgres://nexus:nexus@localhost:5432/nx_w3a"; // Datenbank des Test-Servers
+const SRVLOG = process.env.W3A_LOG ?? `${SCR}/server-nx_w3a.log`; // Server-Protokoll (Token darf nie darin stehen)
 fs.mkdirSync(SHOTS, { recursive: true });
 const rnd = Math.random().toString(36).slice(2, 7);
 let failed = 0;
@@ -106,7 +108,7 @@ check(true, "Repository gespeichert");
 const st1 = (await j(a, "GET", `/api/channels/${CID}/code`)).text;
 check(!st1.includes(GH) && !st1.includes("github_pat") && /"hasToken":true/.test(st1), "Status liefert das Token nie im Klartext");
 check(!st1.includes("github_pat_11E2E"), "Status enthält keinen Token-Teil");
-const dbTok = execFileSync("psql", ["postgres://nexus:nexus@localhost:5432/nx_w3a", "-Atc", `select token_enc from code_channels where channel_id='${CID}'`], { encoding: "utf8" }).trim();
+const dbTok = execFileSync("psql", [DBURL, "-Atc", `select token_enc from code_channels where channel_id='${CID}'`], { encoding: "utf8" }).trim();
 check(dbTok.length > 20 && !dbTok.includes("github_pat"), "Token liegt verschlüsselt in der Datenbank");
 await a.getByRole("button", { name: "Verbindung testen" }).click();
 await a.getByText(/Verbindung steht/).waitFor({ timeout: 15000 });
@@ -262,7 +264,7 @@ const acts = JSON.parse(audit.text).map((x) => x.action);
 for (const act of ["code.enable", "code.config", "code.clone", "code.run", "code.tool.allowed", "code.tool.denied", "code.tool.blocked", "code.tool.use", "code.push", "code.changes"])
   check(acts.includes(act), `Audit-Log enthält ${act}`);
 check(!audit.text.includes("github_pat") && !audit.text.includes(GH.slice(15, 40)), "Audit-Log enthält kein Token");
-const srvLog = fs.existsSync(`${SCR}/server-nx_w3a.log`) ? fs.readFileSync(`${SCR}/server-nx_w3a.log`, "utf8") : "";
+const srvLog = fs.existsSync(SRVLOG) ? fs.readFileSync(SRVLOG, "utf8") : "";
 check(!srvLog.includes(GH.slice(15, 40)) && !srvLog.includes(ABO.slice(20, 40)), "Server-Log enthält weder GitHub-Token noch Abo-Token");
 
 // --- Person B (kein Besitzer)
