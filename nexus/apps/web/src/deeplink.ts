@@ -9,7 +9,7 @@ import { create } from "zustand";
 import { useStore } from "./store";
 import { useChat } from "./chat/chatState";
 
-export type DeepKind = "task" | "event" | "company" | "contact" | "deal" | "document" | "post" | "wiki" | "file" | "row" | "message";
+export type DeepKind = "task" | "event" | "company" | "contact" | "deal" | "document" | "post" | "wiki" | "file" | "row" | "message" | "meeting";
 export interface DeepTarget {
   guildId: string | null;
   /** Kanal-ID oder `hub:<modul>` */
@@ -94,7 +94,7 @@ export function useDeepLink(scope: { hub?: string; channelId?: string }, handler
 }
 
 // ---------------------------------------------------------------- Zuordnung
-const HUB_KIND: Record<string, DeepKind> = { task: "task", event: "event", company: "company", contact: "contact", deal: "deal", document: "document" };
+const HUB_KIND: Record<string, DeepKind> = { task: "task", event: "event", company: "company", contact: "contact", deal: "deal", document: "document", meeting: "meeting" };
 
 /** Treffer der globalen Suche → Ziel (null: Mitglied/Kanal/ohne Entität). */
 export function targetFromHit(hit: { type: string; id: string; nav: { channelId?: string | null; messageId?: string; module?: string; entityId?: string; docId?: string; tableId?: string; rowId?: string; folder?: string } }, guildId: string): DeepTarget | null {

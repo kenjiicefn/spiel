@@ -1,8 +1,8 @@
 import { t as tr } from "../i18n";
 // Reine Logik der Befehlspalette-Suche (ohne React, unit-getestet): Präfixe, Schnellaktionen, Termin-Zeitangaben.
-export type SearchType = "message" | "task" | "company" | "contact" | "deal" | "document" | "event" | "wiki" | "file" | "row" | "member" | "channel";
+export type SearchType = "message" | "task" | "company" | "contact" | "deal" | "document" | "event" | "wiki" | "file" | "row" | "member" | "channel" | "meeting";
 
-export const ALL_TYPES: SearchType[] = ["message", "task", "company", "contact", "deal", "document", "event", "wiki", "file", "row", "member", "channel"];
+export const ALL_TYPES: SearchType[] = ["message", "task", "company", "contact", "deal", "document", "event", "wiki", "file", "row", "member", "channel", "meeting"];
 
 /** Kurzpräfixe, die man in der Palette tippt (`t: angebot`, `#allgemein`, `@anna`, `>design`). */
 export const PREFIXES: { key: string; types: SearchType[]; label: string; hint: string }[] = [
@@ -14,6 +14,7 @@ export const PREFIXES: { key: string; types: SearchType[]; label: string; hint: 
   { key: "w", types: ["wiki"], label: "Wiki", hint: "w:" },
   { key: "f", types: ["file"], label: tr("chatCodeCards.dateien"), hint: "f:" },
   { key: "m", types: ["message"], label: tr("insights.nachrichten"), hint: "m:" },
+  { key: "b", types: ["meeting"], label: tr("meetings.title"), hint: "b:" },
   { key: "db", types: ["row"], label: tr("searchparse.datenbankzeilen"), hint: "db:" },
 ];
 
@@ -22,7 +23,7 @@ const LONG: Record<string, SearchType[]> = {
   aufgabe: ["task"], aufgaben: ["task"], kunde: ["company", "contact"], kunden: ["company", "contact"], firma: ["company"], firmen: ["company"], kontakt: ["contact"], kontakte: ["contact"],
   deal: ["deal"], deals: ["deal"], rechnung: ["document"], rechnungen: ["document"], angebot: ["document"], angebote: ["document"],
   termin: ["event"], termine: ["event"], wiki: ["wiki"], datei: ["file"], dateien: ["file"], nachricht: ["message"], nachrichten: ["message"],
-  datenbank: ["row"], zeilen: ["row"], kanal: ["channel"], kanäle: ["channel"], person: ["member"], personen: ["member"],
+  besprechung: ["meeting"], besprechungen: ["meeting"], protokoll: ["meeting"], datenbank: ["row"], zeilen: ["row"], kanal: ["channel"], kanäle: ["channel"], person: ["member"], personen: ["member"],
 };
 
 export interface ParsedQuery {

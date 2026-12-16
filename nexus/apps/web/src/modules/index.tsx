@@ -3,7 +3,7 @@
 // unter src/modules/<id>/View.tsx und bekommt { guild } als Props.
 import { t } from "../i18n";
 import { lazy, Suspense, type ComponentType } from "react";
-import { LayoutDashboard, CheckSquare, Users2, Receipt, CalendarDays, Plug, Megaphone, Users, FileInput, BarChart3, Zap, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, CheckSquare, Users2, Receipt, CalendarDays, Plug, Megaphone, Users, FileInput, BarChart3, Zap, NotebookPen, Mail, type LucideIcon } from "lucide-react";
 import { Spinner } from "../components/ui";
 
 export type HubModule = { id: string; label: string; icon: LucideIcon; color: string; view: ComponentType<{ guild: any }> };
@@ -12,6 +12,7 @@ const L = (f: () => Promise<{ default: ComponentType<{ guild: any }> }>) => lazy
 
 export const HUB_MODULES: HubModule[] = [
   { id: "today", label: t("designMobileNav.heute"), icon: LayoutDashboard, color: "#6865f5", view: L(() => import("./today/View")) },
+  { id: "mail", label: t("mail.title"), icon: Mail, color: "#0a84ff", view: L(() => import("./mail/View")) },
   { id: "tasks", label: t("crmDetail.aufgaben"), icon: CheckSquare, color: "#30d158", view: L(() => import("./tasks/View")) },
   { id: "crm", label: t("crmView.kunden_deals"), icon: Users2, color: "#0a84ff", view: L(() => import("./crm/View")) },
   { id: "invoices", label: t("crmDetail.angebote_rechnungen"), icon: Receipt, color: "#ff9f0a", view: L(() => import("./invoices/View")) },
@@ -21,6 +22,7 @@ export const HUB_MODULES: HubModule[] = [
   { id: "reports", label: t("reports.titel"), icon: BarChart3, color: "#0fb5ae", view: L(() => import("./reports/View")) },
   { id: "forms", label: t("forms.titel"), icon: FileInput, color: "#ac8e68", view: L(() => import("./forms/View")) },
   { id: "automations", label: t("automations.title"), icon: Zap, color: "#14c8a8", view: L(() => import("./automations/View")) },
+  { id: "meetings", label: t("meetings.title"), icon: NotebookPen, color: "#e0527a", view: L(() => import("./meetings/View")) },
   { id: "connectors", label: t("connectorsView.konnektoren"), icon: Plug, color: "#64d2ff", view: L(() => import("./connectors/View")) },
 ];
 

@@ -1,7 +1,11 @@
 // Automatisch erzeugt/gepflegt – de
 import { autoDe } from "../modules/automations/i18n";
+import { mailDe } from "../modules/mail/i18n";
+import { meetDe } from "../modules/meetings/i18n";
 export const de: Record<string, string> = {
   ...autoDe,
+  ...mailDe,
+  ...meetDe,
   "a11y.closeDialog": "Dialog schließen",
   "a11y.mainContent": "Hauptinhalt",
   "a11y.newMessageFrom": "Neue Nachricht von {name}",

@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { createPortal } from "react-dom";
 import {
   Search, Hash, Home, Plus, UserPlus, Settings, SunMoon, Volume2, VolumeX, Keyboard, LogOut, Sparkles, Users, Compass,
-  PanelRight, CornerDownLeft, MessageCircle, Server, TriangleAlert, RotateCw, SearchX, History, X, Zap, type LucideIcon, DatabaseBackup, ArchiveRestore,
+  PanelRight, CornerDownLeft, MessageCircle, Server, TriangleAlert, RotateCw, SearchX, History, X, Zap, NotebookPen, PenSquare, type LucideIcon, DatabaseBackup, ArchiveRestore,
 } from "lucide-react";
 import { useStore, can, P } from "../store";
 import { api, closeSocket } from "../api";
@@ -113,6 +113,16 @@ function useItems(): Item[] {
     if (hubGuild) items.push({
       id: `auto-new:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("automations.new"), subtitle: `${tr("automations.title")} · ${hubGuild.name}`, keywords: "automation automationen workflow neu erstellen trigger",
       icon: <Tile icon={Zap} color="#14c8a8" />, run: () => { try { sessionStorage.setItem("nexus.automations.new", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:automations"); }, rank: cur ? 40 : 205,
+    });
+
+    if (hubGuild) items.push({
+      id: `meeting-new:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("meetings.new"), subtitle: `${tr("meetings.title")} · ${hubGuild.name}`, keywords: "besprechung meeting protokoll neu transkript",
+      icon: <Tile icon={NotebookPen} color="#e0527a" />, run: () => { try { sessionStorage.setItem("nexus.meetings.new", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:meetings"); }, rank: cur ? 41 : 206,
+    });
+
+    if (hubGuild) items.push({
+      id: `mail-new:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("mail.compose.new"), subtitle: `${tr("mail.title")} · ${hubGuild.name}`, keywords: "mail email e-mail schreiben neue nachricht posteingang senden",
+      icon: <Tile icon={PenSquare} color="#0a84ff" />, run: () => { try { sessionStorage.setItem("nexus.mail.compose", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:mail"); window.dispatchEvent(new Event("nexus:mail-compose")); }, rank: cur ? 41 : 206,
     });
 
     for (const g of guilds) {

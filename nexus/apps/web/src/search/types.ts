@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { Building2, CalendarDays, CheckSquare, FileText, Handshake, Hash, MessageSquare, Paperclip, Receipt, Table2, UserRound, AtSign, type LucideIcon } from "lucide-react";
+import { Building2, CalendarDays, CheckSquare, FileText, Handshake, Hash, MessageSquare, Paperclip, Receipt, Table2, UserRound, AtSign, NotebookPen, type LucideIcon } from "lucide-react";
 import type { SearchType } from "./parse";
 
 export type { SearchType };
@@ -23,8 +23,9 @@ export const TYPE_META: Record<SearchType, { group: string; single: string; icon
   file: { group: t("chatCodeCards.dateien"), single: t("chatChatPanel.datei"), icon: Paperclip, color: "#64d2ff" },
   row: { group: t("searchparse.datenbankzeilen"), single: t("searchtypes.zeile"), icon: Table2, color: "#ffd60a" },
   member: { group: t("guildSettings.personen"), single: "Person", icon: AtSign, color: "#8e8cf8" },
+  meeting: { group: t("meetings.title"), single: t("meetings.single"), icon: NotebookPen, color: "#e0527a" },
   channel: { group: t("chatComposer.kanaele"), single: t("connectorsProviderSheet.kanal"), icon: Hash, color: "#7d8590" },
 };
 
 /** Reihenfolge der Filter-Chips (Tab) */
-export const FILTER_ORDER: SearchType[] = ["message", "task", "company", "contact", "deal", "document", "event", "wiki", "file", "row", "member", "channel"];
+export const FILTER_ORDER: SearchType[] = ["message", "task", "company", "contact", "deal", "document", "event", "wiki", "file", "row", "member", "channel", "meeting"];

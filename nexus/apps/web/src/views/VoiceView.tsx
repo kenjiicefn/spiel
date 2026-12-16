@@ -1,7 +1,7 @@
 import { t as tr } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { Track, type Participant } from "livekit-client";
-import { Volume2, Mic2, MessageSquare, Users, Phone, Link2, Hand, Headphones } from "lucide-react";
+import { Volume2, Mic2, MessageSquare, Users, Phone, Link2, Hand, Headphones, NotebookPen } from "lucide-react";
 import { useStore, type Channel } from "../store";
 import { useVoice, toggleMute, toggleVideo, toggleScreen } from "../voice";
 import { Avatar, Badge, toast, PageHeader, useIsMobile } from "../components/ui";
@@ -18,6 +18,8 @@ import { CallTimer } from "../call/Timer";
 import { useCallUi, setLayout, togglePanel, setPanel, setHelp, type Layout } from "../call/ui";
 import { useCallFx, handOf, handQueue, toggleHand, isRecording } from "../call/features";
 import { callLink } from "../call/link";
+import { MeetingBanner, MeetingPanel } from "../call/MeetingPanel";
+import { initMeetingLive, useMeeting } from "../call/meeting";
 
 export { CallTimer };
 
@@ -38,6 +40,8 @@ export default function VoiceView({ channel }: { channel: Channel }) {
   const root = useRef<HTMLDivElement>(null);
   const lastSpeaker = useRef<string | null>(null);
 
+  useEffect(() => { initMeetingLive(); }, []);
+  const meetingLive = useMeeting((s) => !!s.meeting && s.meeting.status === "live");
   // Panels beim Verlassen schließen
   useEffect(() => { if (!inThis) setPanel(""); }, [inThis]);
 
@@ -115,6 +119,7 @@ export default function VoiceView({ channel }: { channel: Channel }) {
               <Users size={15} /><span className="tabular-nums">{participants.length}</span>
               {hands.length > 0 && <span className="inline-flex items-center gap-0.5 text-warn" title={`${hands.length} Hand gehoben`}><Hand size={12} />{hands.length}</span>}
             </HeaderBtn>
+            {!isDm && <HeaderBtn label={tr("meetings.panel_title")} active={panel === "meeting"} onClick={() => togglePanel("meeting")} testid="btn-meeting"><NotebookPen size={15} /><span className="max-md:hidden">{tr("meetings.panel_short")}</span>{meetingLive && <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#e0527a" }} />}</HeaderBtn>}
             <HeaderBtn label="Chat" active={panel === "chat"} onClick={() => togglePanel("chat")} testid="btn-chat"><MessageSquare size={15} /><span>Chat</span></HeaderBtn>
           </>} />
 
@@ -125,6 +130,8 @@ export default function VoiceView({ channel }: { channel: Channel }) {
             {fx.recording ? tr("voiceView.du_nimmst_diesen_call_lokal") : tr("voiceView.v_v2_diesen_call_auf", { v: recorders.map(nameOf).join(", "), v2: recorders.length > 1 ? "nehmen" : "nimmt" })}
           </motion.div>
         )}
+
+        {!isDm && <MeetingBanner />}
 
         {isStage && !v.canSpeak && (
           <div className="mx-4 max-md:mx-3 mb-2 px-3.5 py-2.5 rounded-xl glass-subtle flex items-center gap-3 text-[13px]" data-testid="stage-listener-note">
@@ -173,7 +180,7 @@ export default function VoiceView({ channel }: { channel: Channel }) {
           <motion.div className="flex divider-y overflow-hidden max-md:flex-1 max-md:min-w-0" initial={mob ? { opacity: 0, y: 24 } : { width: 0, opacity: 0 }} animate={mob ? { opacity: 1, y: 0 } : { width: 384, opacity: 1 }} exit={mob ? { opacity: 0, y: 24 } : { width: 0, opacity: 0 }} transition={spring}>
             <div className="w-96 max-md:w-full flex shrink-0 max-md:flex-1 max-md:min-w-0 flex-col md:flex-row">
               {mob && <button onClick={() => setPanel("")} className="press h-14 pl-14 pr-4 flex items-center gap-2 text-[13.5px] font-medium text-fg-strong shrink-0" style={{ borderBottom: "1px solid var(--separator)" }}>{tr("voiceView.zurueck_zum_call")}</button>}
-              {panel === "chat" ? <ChatView channel={channel} compact /> : <div className="flex-1 flex flex-col min-w-0"><Roster channelId={channel.id} participants={participants} userOf={user} isStage={isStage} /></div>}
+              {panel === "chat" ? <ChatView channel={channel} compact /> : panel === "meeting" ? <MeetingPanel channelId={channel.id} guildId={guildId} /> : <div className="flex-1 flex flex-col min-w-0"><Roster channelId={channel.id} participants={participants} userOf={user} isStage={isStage} /></div>}
             </div>
           </motion.div>
         )}

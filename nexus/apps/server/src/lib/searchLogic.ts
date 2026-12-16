@@ -1,7 +1,7 @@
 /** Reine Logik der globalen Suche (ohne Datenbank): Typen, Suchbegriffe, Treffer-Ausschnitte, Punkte, Kanal-Sichtbarkeit. */
 import { computePermissions, has, P } from "./perms.js";
 
-export const SEARCH_TYPES = ["message", "task", "company", "contact", "deal", "document", "event", "wiki", "file", "row", "member", "channel"] as const;
+export const SEARCH_TYPES = ["message", "task", "company", "contact", "deal", "document", "event", "wiki", "file", "row", "member", "channel", "meeting"] as const;
 export type SearchType = (typeof SEARCH_TYPES)[number];
 
 /** Alternative Schreibweisen (Deutsch/Englisch, Plural) → Typen. Auch für die Präfixe der Oberfläche und für Claude. */
@@ -19,6 +19,7 @@ const ALIASES: Record<string, SearchType[]> = {
   row: ["row"], rows: ["row"], zeile: ["row"], zeilen: ["row"], datenbank: ["row"], datenbankzeilen: ["row"],
   member: ["member"], members: ["member"], mitglied: ["member"], mitglieder: ["member"], person: ["member"], personen: ["member"],
   channel: ["channel"], channels: ["channel"], kanal: ["channel"], kanäle: ["channel"], kanaele: ["channel"],
+  meeting: ["meeting"], meetings: ["meeting"], besprechung: ["meeting"], besprechungen: ["meeting"], protokoll: ["meeting"], protokolle: ["meeting"],
 };
 
 /** "task,kunden" → ["task","company","contact"]; unbekannte Werte werden ignoriert, leer = alle Typen. */

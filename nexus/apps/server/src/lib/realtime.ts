@@ -62,6 +62,9 @@ async function broadcastPresence(userId: string) {
 }
 export { broadcastPresence };
 
+/** Wer ist gerade im Call dieses Kanals (Socket-Presence)? Für Besprechungen (Protokoll endet, wenn der Call leer ist). */
+export const voiceUserIds = (channelId: string): string[] => [...(voice.get(channelId)?.keys() ?? [])];
+
 export function voiceStates() {
   const out: Record<string, VoiceState[]> = {};
   for (const [ch, m] of voice) out[ch] = [...m.values()];

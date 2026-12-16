@@ -6,6 +6,7 @@
  */
 import { sql } from "./db.js";
 import { guildCtx } from "./access.js";
+import { searchMeetings } from "../modules/meetings/service.js";
 import { computePermissions, has, P } from "./perms.js";
 import {
   highlight, likePattern, makeSnippet, plain, recencyBonus, scoreText, tokenize, visibleChannels, parseTypes,
@@ -265,6 +266,17 @@ const fetchers: Record<SearchType, Fetcher> = {
       snippet: r.custom_status ? makeSnippet(r.custom_status, c.tokens, 100) : [], at: null, nav: { userId: r.id },
       preview: { text: clip(r.bio ?? "", 500), fields: fieldList([["Benutzername", `@${r.username}`], ["Anzeigename", r.display_name], ["Spitzname", r.nick], ["Status", r.custom_status], ["Mitglied seit", fmtDate(r.joined_at)]]) },
     }, `${r.nick ?? ""} ${r.display_name}`, r.username, c));
+  },
+
+  async meeting(c) {
+    if (!c.a.businessOk) return [];
+    const rows = await searchMeetings(c.uid, c.gid, c.tokens.join(" "), fetchN(c.n));
+    return rows.map((r: any) => rank({
+      id: r.id, type: "meeting", title: highlight(r.title, c.tokens), subtitle: `Besprechung · ${fmtDateTime(r.started_at)}${r.status === "live" ? " · läuft" : ""}`,
+      snippet: makeSnippet(r.summary?.summary ?? r.hit_text ?? "", c.tokens, 170), at: iso(r.started_at),
+      nav: { module: "meetings", entityId: r.id },
+      preview: { text: clip(r.summary?.summary ?? r.hit_text ?? "", 700), fields: fieldList([["Datum", fmtDateTime(r.started_at)], ["Beschlüsse", (r.summary?.decisions ?? []).slice(0, 3).join(" · ")]]) },
+    }, r.title, `${r.search_text ?? ""} ${r.hit_text ?? ""}`, c));
   },
 
   async channel(c) {
