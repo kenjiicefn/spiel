@@ -8,3 +8,4 @@ __pycache__/
 songs/*/lyrics.txt
 songs/*/timing.json
 vorschau/
+fonts/
