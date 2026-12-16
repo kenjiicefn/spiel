@@ -111,6 +111,10 @@ try {
   await page.waitForFunction(() => location.hash.includes("hub:tasks"));
   await page.waitForFunction(() => document.querySelector('[data-testid="notification-badge"]')?.textContent?.trim() === "2");
   ok("Klick springt ins Aufgaben-Modul und markiert als gelesen");
+  await page.locator('[role="dialog"]').first().waitFor({ timeout: 8000 }); // Deep-Link: konkrete Aufgabe (TaskSheet) ist offen
+  await page.keyboard.press("Escape");
+  await page.locator('[role="dialog"]').first().waitFor({ state: "detached" });
+  ok("Klick öffnet direkt die zugewiesene Aufgabe");
   // Erwähnung -> Kanal
   await bell().click();
   await panel().getByText("Ben hat dich erwähnt", { exact: true }).click();

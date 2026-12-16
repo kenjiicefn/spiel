@@ -14,6 +14,7 @@ import { DunningTab } from "./Dunning";
 import { RecurringTab } from "./Recurring";
 import { CatalogTab } from "./Catalog";
 import { ReportsTab } from "./Reports";
+import { useDeepLink } from "../../deeplink";
 
 type Tab = "invoice" | "quote" | "dunning" | "recurring" | "catalog" | "reports" | "settings";
 const FILTERS: Record<string, { value: string; label: string }[]> = {
@@ -28,6 +29,7 @@ export default function View({ guild }: { guild: any }) {
   const [filter, setFilter] = useState("all");
   const [q, setQ] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
+  useDeepLink({ hub: "invoices" }, (d) => { if (d.kind === "document") setOpenId(d.id); });
   const docs = useHubData<any[]>(gid, ["invoices"], `/guilds/${gid}/documents`, []);
   const summary = useHubData<any>(gid, ["invoices"], `/guilds/${gid}/invoices/summary`, null);
   const profile = useHubData<any>(gid, ["invoices"], `/guilds/${gid}/invoices/profile`, null);

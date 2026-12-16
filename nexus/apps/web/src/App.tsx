@@ -2,6 +2,7 @@
 import { t, syncLangFromProfile } from "./i18n";
 import { LiveRegion } from "./a11y/announce";
 import "./design/sounds";
+import { parseDeepLink, openTarget, installDeepLinks } from "./deeplink";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useStore, connectRealtime } from "./store";
 import { api, closeSocket } from "./api";
@@ -55,8 +56,11 @@ export default function App() {
       import("./notifications/install").then((m) => m.installNotifications()).catch(() => {});
       const inv = location.pathname.match(/^\/invite\/([\w-]+)/)?.[1] ?? sessionStorage.getItem("nexus.invite");
       if (inv) { sessionStorage.removeItem("nexus.invite"); history.replaceState(null, "", "/"); useStore.getState().openModal("joinInvite", { code: inv }); }
-      const [, g, c] = location.hash.match(/^#\/([^/]+)\/?([^/]*)/) ?? [];
+      const [, g, c] = location.hash.match(/^#\/([^/?]+)\/?([^/?]*)/) ?? [];
+      const deep = parseDeepLink(location.hash); // Deep-Link aus Adresszeile/Push (Kaltstart), vor select(), das den Hash überschreibt
       if (g && g !== "@me") useStore.getState().select(g, c || null); else useStore.getState().select(null, c || null);
+      if (deep && deep.guildId && useStore.getState().guilds.some((x) => x.id === deep.guildId)) openTarget(deep);
+      installDeepLinks();
       if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
       setState("app");
     } catch {

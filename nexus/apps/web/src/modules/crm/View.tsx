@@ -11,6 +11,7 @@ import { CompanyImportModal, CompanyModal, ContactModal, DealModal, ImportModal,
 import { DuplicatesModal, ForecastCard, PipelineManager, TasksTab } from "./Plus";
 import { TemplatesTab } from "./Templates";
 import { InitialsAvatar, ModuleHeader, OwnerAvatar, TagChip, TagChips, contactName, downloadCsv, eur0, relTime, useHubData, usePipelines, type Stage } from "./shared";
+import { useDeepLink } from "../../deeplink";
 
 type Tab = "pipeline" | "contacts" | "companies" | "tasks" | "templates";
 
@@ -21,6 +22,7 @@ export default function View({ guild }: { guild: any }) {
   const [dq, setDq] = useState("");
   const [tag, setTag] = useState<string | null>(null);
   const [open, setOpen] = useState<RecordRef | null>(null);
+  useDeepLink({ hub: "crm" }, (d) => { if (d.kind === "contact" || d.kind === "company" || d.kind === "deal") setOpen({ kind: d.kind, id: d.id }); });
   const [modal, setModal] = useState<null | { kind: "contact" | "company" | "deal" | "import" | "company-import"; stage?: Stage }>(null);
   const [manage, setManage] = useState(false);
   const [dups, setDups] = useState<null | "companies" | "contacts">(null);

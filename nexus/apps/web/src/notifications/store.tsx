@@ -1,4 +1,5 @@
 // Zustand der Benachrichtigungszentrale (Posteingang, Zähler, Fokus) + Echtzeit-Anbindung.
+import { openTarget, targetFromLink } from "../deeplink";
 import { t, getLocale } from "../i18n";
 import { create } from "zustand";
 import { api, getSocket } from "../api";
@@ -107,9 +108,12 @@ export function openNotification(n: NItem) {
   const gid = l.guildId ?? n.guildId ?? null;
   const ch = l.channelId ?? (l.hub ? `hub:${l.hub}` : null);
   if (gid && !st.guilds.some((g) => g.id === gid)) { toast(t("notificationsstore.dieser_server_ist_fuer_dich"), { kind: "warn" }); return; }
-  if (gid) st.select(gid, ch);
+  // Deep-Link: Aufgabe/Termin/Beitrag/Beleg/Nachricht direkt öffnen, sonst nur Modul bzw. Kanal
+  const target = targetFromLink(l, gid);
+  if (target) openTarget(target);
+  else if (gid) st.select(gid, ch);
   else if (ch) st.select(null, ch);
-  // Module können auf dieses Ereignis hören, um z. B. die Aufgabe/den Termin direkt zu öffnen
+  // Weiterhin als Fenster-Ereignis für Zuhörer außerhalb der Deep-Link-Schicht
   setTimeout(() => window.dispatchEvent(new CustomEvent("nexus:open", { detail: { ...l, notificationId: n.id } })), 50);
 }
 

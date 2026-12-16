@@ -1,6 +1,7 @@
 import { t as tr } from "../i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, FileText, Plus, Trash2, Pencil, Bold, Italic, Heading2, List, ListChecks, Code, Link2, Quote, ChevronRight, Search, Check, Loader2, Columns2, Eye, PenLine, BookOpen, FilePlus2, History, MessageSquare, Download, Printer, LayoutTemplate, BookmarkPlus } from "lucide-react";
+import { useDeepLink } from "../deeplink";
 import { api, getSocket, fmtTime } from "../api";
 import { renderMarkdown } from "../markdown";
 import { useStore, can, P, type Channel } from "../store";
@@ -103,6 +104,8 @@ export default function DocsView({ channel }: { channel: Channel }) {
   useEffect(() => { setCommentCount(0); if (!cur?.id) return; api(`/docs/${cur.id}/comments`).then((l) => setCommentCount(l.filter((c: any) => !c.resolved).length)).catch(() => {}); }, [cur?.id]);
   useEffect(() => { curId.current = null; openSeq.current++; setDocs(null); setCur(null); setEdit(false); setMList(true); load(); }, [channel.id]);
   useEffect(() => { if (!curId.current && docs?.[0] && !busy.current) open(docs[0].id); }, [docs]);
+  // Treffer/Benachrichtigung → Wiki-Seite direkt öffnen (nach dem Zurücksetzen oben, damit die Auswahl nicht verloren geht)
+  useDeepLink({ channelId: channel.id }, (d) => { if (d.kind === "wiki") { setMList(false); open(d.id).catch(() => toast(tr("deeplink.seite_nicht_gefunden"), { kind: "warn" })); } });
   useEffect(() => {
     const s = getSocket();
     const h = (e: any) => { if (e.channelId === channel.id) { load(); if (e.docId === cur?.id && !edit) refresh(cur.id); if (e.comments && e.docId === cur?.id) api(`/docs/${cur.id}/comments`).then((l) => setCommentCount(l.filter((c: any) => !c.resolved).length)).catch(() => {}); } };

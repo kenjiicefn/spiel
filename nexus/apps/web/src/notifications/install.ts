@@ -20,9 +20,10 @@ export async function installNotifications() {
     if (e.data?.type === "open-notification") void store.openById(e.data.id);
     else if (e.data?.type === "push") void store.refreshCount();
   });
-  // Nexus wurde über eine Systemmeldung geöffnet: #nx-notification=<id>
-  const m = location.hash.match(/nx-notification=([\w-]+)/);
-  if (m) { history.replaceState(null, "", location.pathname + location.search); setTimeout(() => void store.openById(m[1]), 400); }
+  // Nexus wurde über eine Systemmeldung geöffnet: #nx-notification=<id> (beim Laden festgehalten, da select() den Hash überschreibt)
+  const { takeColdNotification } = await import("../deeplink");
+  const coldId = takeColdNotification();
+  if (coldId) { if (/nx-notification=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); setTimeout(() => void store.openById(coldId), 400); }
   // Besteht auf diesem Gerät ein Push-Abo, wird es mit dem Server abgeglichen (neuer Schlüssel, Konto-Wechsel)
   pwa.syncPush().catch(() => {});
 }

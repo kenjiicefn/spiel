@@ -21,6 +21,7 @@ import Timeline from "./Timeline";
 import BulkBar, { type BulkPatch } from "./BulkBar";
 import { LabelsModal, TemplatesModal, RulesModal, CsvModal } from "./Extras";
 import { MOBILE_HEADER } from "../crm/shared";
+import { useDeepLink } from "../../deeplink";
 
 type View = "list" | "board" | "timeline";
 const COLOR = "#30d158";
@@ -51,6 +52,7 @@ export default function TasksView({ guild }: { guild: any }) {
   const [blocked, setBlocked] = useState(false);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  useDeepLink({ hub: "tasks" }, (d) => { if (d.kind === "task") setOpen(d.id); }); // Treffer/Benachrichtigung → Aufgabe öffnen
   const [modal, setModal] = useState<null | "projects" | "newProject" | "labels" | "templates" | "rules" | "csv" | "saveView">(null);
   const [quick, setQuick] = useState("");
   const [quickStatus, setQuickStatus] = useState<Status>("todo");

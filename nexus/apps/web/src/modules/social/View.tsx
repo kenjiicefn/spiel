@@ -15,6 +15,7 @@ import MediaLibrary from "./MediaLibrary";
 import Insights from "./Insights";
 import { installSocialReminders } from "./reminders";
 import { MOBILE_HEADER } from "../crm/shared";
+import { useDeepLink } from "../../deeplink";
 
 const COLOR = "#bf5af2";
 type View = "calendar" | "board" | "list" | "campaigns" | "media" | "insights";
@@ -40,6 +41,7 @@ export default function SocialView({ guild }: { guild: any }) {
   const [platform, setPlatform] = useState<PlatformId | "all">("all");
   const [q, setQ] = useState("");
   const [editing, setEditing] = useState<{ id?: string; date?: Date } | null>(null);
+  useDeepLink({ hub: "social" }, (d) => { if (d.kind === "post") setEditing({ id: d.id }); });
 
   useEffect(() => { installSocialReminders(); }, []);
   useEffect(() => { localStorage.setItem(`nexus.social.${gid}.view`, view); }, [view, gid]);

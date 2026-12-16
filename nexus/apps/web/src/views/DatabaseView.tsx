@@ -1,6 +1,7 @@
 import { t as tr, getLocale } from "../i18n";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Database, Plus, Table2, Columns3, CalendarDays, History, Trash2, Settings2, Sparkles, Search, ArrowUpDown, ArrowUp, ArrowDown, Filter as FilterIcon, X, Download, Maximize2, LayoutGrid, ExternalLink, GripVertical, ClipboardList, Upload, Webhook, Layers, Pencil, ChevronRight } from "lucide-react";
+import { useDeepLink } from "../deeplink";
 import { api, getSocket, fmtTime } from "../api";
 import { useStore, can, P, type Channel } from "../store";
 import { Modal, Button, Input, Textarea, IconButton, EmptyState, Skeleton, Avatar, toast, confirmDialog } from "../components/ui";
@@ -46,6 +47,7 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
     setTable(r.table); setRows(r.rows);
   };
   useEffect(() => { setTable(null); setSelected(new Set()); setFilters([]); setSort(null); setOpenId(null); setActiveView(null); setSavedViews([]); setTableGroup(null); setAggs({}); }, [channel.id]);
+  useDeepLink({ channelId: channel.id }, (d) => { if (d.kind === "row") setOpenId(d.id); }); // Treffer → Zeile öffnen (Blatt erscheint, sobald die Zeilen geladen sind)
   const loadViews = () => tableId && api(`/tables/${tableId}/views`).then(setSavedViews).catch(() => {});
   useEffect(() => { loadViews(); }, [tableId]);
   useEffect(() => { const h = setTimeout(() => load().catch((e) => toast(e.message, { kind: "error" })), q ? 220 : 0); return () => clearTimeout(h); }, [channel.id, q]);

@@ -1258,6 +1258,8 @@ export const en: Record<string, string> = {
   "databaseView.wert_waehlen": "Choose value …",
   "databaseView.z_b_lege_5_beispielaufgaben": "e.g. \"Create 5 sample tasks for the launch\" or \"What's overdue?\"",
   "databaseView.zuweisen": "Assign …",
+  "deeplink.seite_nicht_gefunden": "This page no longer exists or isn't visible to you.",
+  "deeplink.termin_nicht_gefunden": "This event no longer exists or isn't visible to you.",
   "designMobileNav.anrufe": "Calls",
   "designMobileNav.hauptnavigation": "Main navigation",
   "designMobileNav.heute": "Today",

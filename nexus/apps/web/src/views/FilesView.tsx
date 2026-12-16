@@ -1,6 +1,7 @@
 import { t } from "../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HardDrive, Folder, Upload, FolderPlus, Download, Trash2, ChevronRight, Search, History, LayoutGrid, List, Pencil, X, FolderUp, ArrowUp, ArrowDown, Play, UploadCloud, Share2, FolderInput, HardDrive as Drive2 } from "lucide-react";
+import { useDeepLink } from "../deeplink";
 import { api, fmtBytes, fmtTime, fileUrl, getSocket } from "../api";
 import { uploadFile } from "../upload";
 import { useStore, can, P, type Channel } from "../store";
@@ -63,6 +64,18 @@ export default function FilesView({ guildId, channel }: { guildId: string; chann
     fs.sort((a, b) => (k === "name" ? a.name.localeCompare(b.name, "de", { numeric: true }) : k === "size" ? a.size - b.size : +new Date(a.created_at) - +new Date(b.created_at)) * sort.dir);
     return fs;
   }, [data, sort]);
+  // Treffer → Ordner öffnen und die Datei in der Vorschau zeigen
+  const wantFile = useRef<string | null>(null);
+  useDeepLink({ channelId: channel.id }, (d) => {
+    if (d.kind !== "file") return;
+    wantFile.current = d.id; setQ(""); setFolder(d.folder && d.folder !== "" ? d.folder : "/");
+    setTimeout(() => { wantFile.current = null; }, 8000);
+  });
+  useEffect(() => {
+    if (!wantFile.current || !data) return;
+    const i = files.findIndex((f) => f.id === wantFile.current);
+    if (i >= 0) { wantFile.current = null; setPreview(i); }
+  }, [data, files]);
   const usage = data?.usage;
   const selected = files.filter((f) => sel.has(f.id));
   const toggle = (id: string, v: boolean) => { const n = new Set(sel); if (v) n.add(id); else n.delete(id); setSel(n); };

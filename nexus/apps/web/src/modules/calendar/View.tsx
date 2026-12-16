@@ -18,6 +18,7 @@ import PlusDialog from "./PlusDialogs";
 import TimeView from "./TimeView";
 import { installCalendarReminders } from "./reminders";
 import { MOBILE_HEADER } from "../crm/shared";
+import { useDeepLink } from "../../deeplink";
 
 type Tab = "calendar" | "time";
 const LS = (k: string) => `nexus.cal.${k}`;
@@ -44,6 +45,14 @@ export default function View({ guild }: { guild: any }) {
   const [events, setEvents] = useState<CalEvent[] | null>(null);
   const [now, setNow] = useState(() => new Date());
   const [dialog, setDialog] = useState<DialogInit | null>(null);
+  // Treffer/Benachrichtigung → Termin laden, Kalender dorthin blättern und Dialog öffnen
+  useDeepLink({ hub: "calendar" }, (d) => {
+    if (d.kind !== "event") return;
+    setTab("calendar");
+    api(`/guilds/${guild.id}/events/${encodeURIComponent(d.id)}`)
+      .then((ev: CalEvent) => { setCursor(new Date(ev.start)); setDialog({ event: ev }); })
+      .catch(() => toast(tr("deeplink.termin_nicht_gefunden"), { kind: "warn" }));
+  });
   const [modal, setModal] = useState<"feed" | "import" | "plus" | null>(null);
   const [hidden, setHidden] = useState<Set<string>>(() => new Set(JSON.parse(localStorage.getItem(LS(`hidden.${guild.id}`)) ?? "[]")));
   const [timer, setTimer] = useState<{ start: string; description: string } | null>(null);
