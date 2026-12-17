@@ -16,6 +16,7 @@ import { NewChatButton, isClaudeChat } from "../chat/ClaudeAbo";
 import { ChatPanel, type PanelKind } from "../chat/ChatPanel";
 import { Floating } from "../chat/Floating";
 import { NotifyMenu } from "../chat/ChatDialogs";
+import { AssistMenu } from "../modules/assist/AssistMenu";
 import { useChat, bindChatSocket, levelFor } from "../chat/chatState";
 
 // Für Rückwärtskompatibilität (andere Ansichten importierten diese früher von hier)
@@ -293,6 +294,7 @@ export default function ChatView({ channel, parent, onBack, openThread, compact 
           <div className="flex items-center gap-0.5 shrink-0">
             {isClaudeChat(channel, parent, dm) && <NewChatButton channelId={channel.id} />}
             {isDm && <IconButton label={tr("chatView.anruf_starten")} onClick={() => startDmCall(channel.id)}><Phone size={18} /></IconButton>}
+            {!isDm && channel.guild_id && channel.type !== "voice" && <AssistMenu guildId={channel.guild_id} compact kind="ghost" size="md" testId="assist-chat" items={[{ action: "chat.thread_summary", ref: { channel_id: channel.id } }]} />}
             {!isDm && channel.type !== "thread" && <IconButton label="Threads" onClick={() => openModal("threads", { channel, openThread })}><MessagesSquare size={18} /></IconButton>}
             <IconButton label={tr("chatChatDialogs.benachrichtigungen")} active={!!notifyAnchor || lvl !== "all"} onClick={(e) => setNotifyAnchor(notifyAnchor ? null : (e.currentTarget as HTMLElement))}>
               {lvl === "none" ? <BellOff size={18} /> : lvl === "mentions" ? <AtSign size={18} /> : <Bell size={18} />}

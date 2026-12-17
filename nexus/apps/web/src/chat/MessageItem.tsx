@@ -137,7 +137,7 @@ export const MessageItem = memo(function MessageItem({ m, grouped, fresh, perms,
           {previews.map((u) => <LinkPreviewCard key={u} url={u} />)}
           {m.poll && <Poll m={m} canClose={mine || canManage} />}
           {m.kind === "approval" && <Approval m={m} />}
-          {isClaude && (m.data?.abo || m.data?.aboHint) && <><AboStatus m={m} me={me} canManage={canManage} /><AboHint m={m} me={me} /></>}
+          {(isClaude || (author.is_bot && m.data?.abo?.agentId) || (author.is_bot && m.data?.aboHint)) && (m.data?.abo || m.data?.aboHint) && <><AboStatus m={m} me={me} canManage={canManage} /><AboHint m={m} me={me} /></>}
           {m.data?.threadId && (
             <button onClick={() => openThread?.({ id: m.data.threadId, name: m.data.threadName, type: "thread", guild_id: channel.guild_id, parent_id: channel.id, data: {} })}
               className="press mt-1.5 inline-flex items-center gap-2 text-[13px] surface !rounded-xl px-3 py-1.5 hover:bg-bg-hover max-w-full">

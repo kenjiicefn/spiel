@@ -9,6 +9,7 @@ import { useStore } from "../../store";
 import { useHubUpdates } from "../tasks/shared";
 import { playUi } from "../../design/sounds";
 import { MailFrame } from "./MailFrame";
+import { AssistMenu } from "../assist/AssistMenu";
 import { mailFileUrl, senderOf, trustSender, trustedSenders, type ComposeInit, type Draft, type Msg, type ThreadDetail } from "./shared";
 
 const URL_RE = /(https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?])/g;
@@ -159,6 +160,11 @@ export function Reader({ guild, accountId, threadId, onBack, onCompose, onChange
           </div>
         </div>
         {d && <div className="flex items-center gap-0.5 shrink-0">
+          {lastIn && <AssistMenu guildId={guild.id} compact kind="ghost" size="md" testId="assist-mail" items={[
+            ...(d.account.can_send ? [{ action: "mail.reply", ref: { message_id: lastIn.id } }] : []),
+            { action: "mail.summary", ref: { account_id: accountId, thread_id: threadId } },
+            ...(canWrite ? [{ action: "mail.to_task", ref: { message_id: lastIn.id } }] : []),
+          ]} />}
           {canWrite && lastIn && <IconButton label={t("mail.toTask")} onClick={() => setTaskFor(lastIn)} data-action="to-task"><CheckSquare size={17} /></IconButton>}
           {canWrite && lastIn && !contact && lastIn.direction === "in" && <IconButton label={t("mail.createCustomer")} onClick={() => setCustFor(lastIn)} data-action="to-customer"><UserPlus size={17} /></IconButton>}
           <IconButton label={t("mail.markUnread")} onClick={toggleRead}><MailOpen size={17} /></IconButton>

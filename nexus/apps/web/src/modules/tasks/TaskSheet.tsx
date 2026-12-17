@@ -9,6 +9,7 @@ import { Sheet, Button, Skeleton, toast, confirmDialog, Avatar } from "../../com
 import { motion, AnimatePresence, spring } from "../../design/motion";
 import { playUi } from "../../design/sounds";
 import TaskWorkSection from "../team/TaskWork";
+import { AssistMenu } from "../assist/AssistMenu";
 import { SubTree, RecurrenceProp, DepsSection, TimeSection, LabelPicker, MentionBox } from "./SheetParts";
 import {
   type Task, type Project, type Status, type LabelInfo, fmtMinutes as fmtMin, STATUS_META, PRIORITY_LABEL, StatusIcon, PriorityIcon, CheckCircle, DueChip, LabelChip, MemberAvatar, Picker,
@@ -141,6 +142,8 @@ export default function TaskSheet({ guild, taskId, projects, allLabels = [], onC
                 className={cx("flex-1 resize-none bg-transparent outline-none text-[22px] font-semibold tracking-tight text-fg-strong leading-snug py-1 rounded-lg focus:bg-bg-hover px-1 -mx-1", t.status === "done" && "text-fg-muted")}
                 style={{ fontFamily: "var(--font-display)" }} />
             </div>
+
+            <div className="mt-1.5 ml-8"><AssistMenu guildId={guild.id} testId="assist-task" items={[{ action: "task.refine", ref: { task_id: t.id } }, { action: "task.subtasks", ref: { task_id: t.id } }]} /></div>
 
             {/* Beschreibung */}
             <div className="mt-3 ml-8">

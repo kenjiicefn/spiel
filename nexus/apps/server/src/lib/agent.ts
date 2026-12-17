@@ -15,7 +15,7 @@ import { anthropicSettings, connectorTools } from "./connectors.js";
 import { CLAUDE_ID } from "./claudeUser.js";
 import { config } from "./config.js";
 import { hasBridge, runViaBridge } from "./bridge.js";
-import { hasAbo, enqueueAbo } from "./claudeAbo.js";
+import { hasAbo, enqueueAbo, interceptMessage } from "./claudeAbo.js";
 
 const running = new Set<string>(); // one run per channel at a time
 const MAX_TURNS = 25;
@@ -175,6 +175,7 @@ export async function runAgent(opts: { channelId: string; userId: string; guildI
 export function registerAgentTrigger() {
   onMessage(async (msg, channel) => {
     if (msg.author?.is_bot || msg.kind !== "default") return;
+    if (await interceptMessage(msg, channel).catch(() => false)) return; // benannter Claude-Agent (modules/agents) übernimmt
     const mentioned = /(^|\s)@claude\b/i.test(msg.content) || msg.content.includes(`<@${CLAUDE_ID}>`);
     let trigger = mentioned || channel.type === "claude";
     if (!channel.guild_id) {

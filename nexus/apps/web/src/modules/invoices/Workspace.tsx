@@ -13,6 +13,7 @@ import { Paper, ScaledPaper, PrintStyles, KIND_TITLE, titleOf } from "./Paper";
 import { ProductPicker } from "./Catalog";
 import { DunningResult } from "./Dunning";
 import { SendTemplateModal } from "../crm/Templates";
+import { AssistMenu } from "../assist/AssistMenu";
 import { eur, fmtDate, todayIso, contactName, InitialsAvatar } from "../crm/shared";
 
 export const STATUS: Record<string, { label: string; tone: "neutral" | "info" | "ok" | "danger" | "warn" | "brand" }> = {
@@ -410,6 +411,7 @@ function Actions({ doc, guildId, profile, onPay, onChanged, onOpenDoc, act }: { 
           <Button kind="secondary" icon={<CreditCard size={15} />} onClick={onPay}>{tr("invoicesWorkspace.teilzahlung_erfassen")}</Button>
         </>}
         {doc.kind === "invoice" && doc.status === "overdue" && <Button kind="secondary" icon={<AlarmClock size={15} />} onClick={dunn}>{tr("invoicesWorkspace.mahnung_erstellen")}</Button>}
+        {open && <AssistMenu guildId={guildId} size="md" testId="assist-invoice" items={[{ action: "crm.dunning_text", ref: { document_id: doc.id } }]} />}
         {doc.kind === "quote" && doc.status !== "declined" && <>
           <Button kind="secondary" icon={<ClipboardCheck size={15} />} onClick={() => convert("order_confirmation")}>{tr("invoicesView.auftragsbestaetigung_erstellen")}</Button>
           <Button icon={<ArrowRightLeft size={15} />} onClick={() => convert("invoice")}>{tr("invoicesWorkspace.in_rechnung_umwandeln")}</Button>

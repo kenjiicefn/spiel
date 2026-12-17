@@ -2,6 +2,7 @@
 import type { ToolDef, ToolCtx } from "../../lib/tools.js";
 import { bad } from "../../lib/access.js";
 import * as svc from "./service.js";
+import * as drafts from "./drafts.js";
 import { executeAutomation } from "./engine.js";
 import { TEMPLATES, sampleEvent, type TriggerType } from "./logic.js";
 
@@ -46,7 +47,7 @@ export const tools: ToolDef[] = [
       name: str("Name"), template_id: str("Vorlage (optional)"), channel_id: str("Kanal für Nachrichts-/Claude-Aktionen der Vorlage"),
       trigger: { type: "object", description: "z. B. { type: \"invoice.paid\" } oder { type: \"schedule\", mode: \"weekly\", days: [1], time: \"09:00\" }" },
       conditions: { type: "object", description: "{ mode: \"all\"|\"any\", rules: [{ field, op, value }] }" },
-      actions: { type: "array", description: "Aktionen: message{channelId,text}, task{title,assigneeId,dueInDays}, notify{userIds,title,body}, connector{tool,input}, claude{channelId,prompt}, http{method,url,body}" },
+      actions: { type: "array", description: "Aktionen: message{channelId,text}, task{title,assigneeId,dueInDays}, notify{userIds,title,body}, connector{tool,input}, claude{channelId,prompt}, http{method,url,body}, claude_run{prompt,output}, claude_classify{prompt,output,labels:[{value,description}]}, claude_draft{prompt,output,title,recipient,target:{kind:\"channel\",channelId}|{kind:\"none\"}}. Jeder Schritt darf runIf:{field,op,value} haben (Verzweigung, z. B. claude.bewertung.label eq heiß). Claude-Schritte laufen erst, wenn die Besitzerin/der Besitzer im Editor zugestimmt hat." },
       guild_id: str("Server-ID (optional)"),
     }, required: ["name"] },
     needsApproval: true,
@@ -56,12 +57,33 @@ export const tools: ToolDef[] = [
       if (i.template_id) {
         const t = TEMPLATES.find((x) => x.id === i.template_id);
         if (!t) throw bad(`Unbekannte Vorlage. Erlaubt: ${TEMPLATES.map((x) => x.id).join(", ")}`);
-        const actions = JSON.parse(JSON.stringify(t.actions)).map((a: any) => ("channelId" in a ? { ...a, channelId: i.channel_id ?? ctx.channelId ?? "" } : a));
+        const ch = i.channel_id ?? ctx.channelId ?? "";
+        const actions = JSON.parse(JSON.stringify(t.actions)).map((a: any) => ("channelId" in a ? { ...a, channelId: ch } : a.toChannel && ch ? { ...a, target: { kind: "channel", channelId: ch } } : a));
         def = { name: i.name, trigger: t.trigger, conditions: t.conditions, actions, templateId: t.id };
       }
       const row = await svc.create(g, ctx.userId, { ...def, enabled: false });
       return { id: row.id, hinweis: "Angelegt, aber pausiert. Aktivieren in Automationen oder mit enable_automation." };
     },
+  },
+  {
+    name: "list_flow_drafts",
+    description: "Listet Entwürfe, die Claude in Automationen formuliert hat und die auf Freigabe warten (Titel, Text, Ziel). Es wird nichts gesendet.",
+    input_schema: { type: "object", properties: { guild_id: str("Server-ID (optional)") } },
+    run: async (ctx, i) => (await drafts.listDrafts(ctx.userId, gid(ctx, i), "pending")).map((d) => ({ id: d.id, automation: d.automationName, titel: d.title, text: d.body, empfaenger: d.recipient, ziel: d.targetName ? `#${d.targetName}` : "nur Entwurf", erstellt: d.createdAt })),
+  },
+  {
+    name: "approve_flow_draft",
+    description: "Gibt einen Entwurf frei: Bei Ziel „Kanal“ wird die Nachricht erst jetzt gesendet. Nur nach ausdrücklicher Freigabe durch einen Menschen.",
+    input_schema: { type: "object", properties: { draft_id: str("ID des Entwurfs") }, required: ["draft_id"] },
+    needsApproval: true,
+    run: async (ctx, i) => { const d = await drafts.approveDraft(ctx.userId, String(i.draft_id)); return { id: d.id, status: d.status }; },
+  },
+  {
+    name: "reject_flow_draft",
+    description: "Verwirft einen Entwurf von Claude (es wird nichts gesendet).",
+    input_schema: { type: "object", properties: { draft_id: str("ID des Entwurfs") }, required: ["draft_id"] },
+    needsApproval: true,
+    run: async (ctx, i) => { const d = await drafts.rejectDraft(ctx.userId, String(i.draft_id)); return { id: d.id, status: d.status }; },
   },
   {
     name: "enable_automation",

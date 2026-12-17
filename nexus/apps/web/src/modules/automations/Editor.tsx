@@ -1,19 +1,23 @@
 // Schritt-Editor: Auslöser → Bedingungen → Aktionen (+ Limits), Protokoll-Reiter, Testlauf.
 import { t } from "../../i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Copy, Filter, FlaskConical, Gauge, Lock, PauseCircle, Save, Trash2, UserCog, Zap, ShieldCheck, Play } from "lucide-react";
+import { ArrowLeft, Copy, Filter, FlaskConical, Gauge, Lock, PauseCircle, Save, Trash2, UserCog, Zap, ShieldCheck, Play, Sparkles, AlertTriangle, ShieldOff } from "lucide-react";
 import { api } from "../../api";
 import { useStore } from "../../store";
 import { Button, IconButton, Input, Switch, Tabs, Badge, PageBody, toast, confirmDialog } from "../../components/ui";
 import { playUi } from "../../design/sounds";
 import { MOBILE_HEADER } from "../crm/shared";
 import { PageHeader } from "../../components/ui";
-import { COLOR, defaultAction, type Action, type Conditions, type Flow, type Meta, type Trigger } from "./meta";
+import { COLOR, defaultAction, isClaudeStep, type Action, type Conditions, type Flow, type Meta, type Trigger } from "./meta";
 import { ActionsCard, ConditionsCard, TriggerCard, cx, type Ctx } from "./parts";
 import { RunLog, StatusBadge, TestModal } from "./RunLog";
 
-export interface Draft { name: string; description: string; trigger: Trigger; conditions: Conditions; actions: Action[]; maxPerHour: number; templateId: string | null; enabled?: boolean }
-export const draftOf = (f: Flow): Draft => ({ name: f.name, description: f.description, trigger: f.trigger, conditions: f.conditions, actions: f.actions, maxPerHour: f.maxPerHour, templateId: f.templateId });
+export interface Draft {
+  name: string; description: string; trigger: Trigger; conditions: Conditions; actions: Action[]; maxPerHour: number; maxPerDay: number; claudeMaxPerHour: number; claudeMaxPerDay: number;
+  claudeConsent: boolean; templateId: string | null; enabled?: boolean;
+}
+export const draftOf = (f: Flow): Draft => ({ name: f.name, description: f.description, trigger: f.trigger, conditions: f.conditions, actions: f.actions, maxPerHour: f.maxPerHour,
+  maxPerDay: f.maxPerDay, claudeMaxPerHour: f.claudeMaxPerHour, claudeMaxPerDay: f.claudeMaxPerDay, claudeConsent: f.claudeConsent, templateId: f.templateId });
 
 function Stage({ n, icon, title, hint, children, last, tone }: { n: number; icon: ReactNode; title: string; hint?: ReactNode; children: ReactNode; last?: boolean; tone?: string }) {
   return (
@@ -41,6 +45,7 @@ export default function Editor({ guild, meta, flow, draft0, onBack, onSaved, onD
   const [testing, setTesting] = useState(false);
   const [err, setErr] = useState("");
   const readOnly = !!flow && !flow.mine;
+  const hasAi = d.actions.some((a) => isClaudeStep(a.type));
   const dirty = JSON.stringify({ ...d, enabled: undefined }) !== JSON.stringify({ ...JSON.parse(initial.current), enabled: undefined });
   const patch = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }));
   useEffect(() => { initial.current = JSON.stringify(draft0); setD(draft0); setErr(""); }, [flow?.id, flow?.updatedAt]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -66,7 +71,8 @@ export default function Editor({ guild, meta, flow, draft0, onBack, onSaved, onD
     if (!d.name.trim()) { setErr(t("automations.err.name")); toast(t("automations.err.name"), { kind: "error" }); return false; }
     setSaving(true); setErr("");
     try {
-      const body = { name: d.name.trim(), description: d.description, trigger: d.trigger, conditions: d.conditions, actions: d.actions, maxPerHour: d.maxPerHour, templateId: d.templateId, ...(flow ? {} : { enabled: !!d.enabled }) };
+      const body = { name: d.name.trim(), description: d.description, trigger: d.trigger, conditions: d.conditions, actions: d.actions, maxPerHour: d.maxPerHour, maxPerDay: d.maxPerDay,
+        claudeMaxPerHour: d.claudeMaxPerHour, claudeMaxPerDay: d.claudeMaxPerDay, claudeConsent: hasAi ? d.claudeConsent : false, templateId: d.templateId, ...(flow ? {} : { enabled: !!d.enabled }) };
       const r = flow ? await api<Flow>(`/flows/${flow.id}`, { method: "PATCH", body }) : await api<Flow>(`/guilds/${gid}/flows`, { method: "POST", body });
       playUi("success"); toast(t("automations.saved"), { kind: "success" });
       onSaved(r);
@@ -94,6 +100,10 @@ export default function Editor({ guild, meta, flow, draft0, onBack, onSaved, onD
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, [readOnly]);
 
+  const revokeNow = async () => {
+    if (!flow || !(await confirmDialog({ title: t("automations.ai.revoke.title"), text: t("automations.ai.revoke.text"), confirm: t("automations.ai.revoke.confirm"), danger: true }))) return;
+    try { const r = await api<Flow>(`/flows/${flow.id}/claude-consent`, { method: "POST", body: { consent: false } }); patch({ claudeConsent: false }); onSaved(r); toast(t("automations.ai.revoke.done"), { kind: "success" }); } catch (e: any) { toast(e.message, { kind: "error" }); }
+  };
   const enabled = flow ? flow.enabled : !!d.enabled;
   return (
     <div className="flex flex-col flex-1 min-h-0 min-w-0">
@@ -139,19 +149,57 @@ export default function Editor({ guild, meta, flow, draft0, onBack, onSaved, onD
               <ActionsCard ctx={ctx} actions={d.actions} defaultChannel={defaultChannel} onChange={(a) => patch({ actions: a })} />
               {d.actions.length === 0 && <p className="text-[13px] text-fg-muted">{t("automations.act.empty")}</p>}
             </Stage>
-            <Stage n={4} icon={<ShieldCheck size={16} />} title={t("automations.stage.safety")} hint={t("automations.stage.safetyHint")} tone="#8e8ef5" last>
+            {hasAi && (
+              <Stage n={4} icon={<Sparkles size={16} />} title={t("automations.stage.claude")} hint={t("automations.stage.claudeHint")} tone="#d97757">
+                <ClaudeConsent meta={meta} flow={flow} d={d} patch={patch} readOnly={readOnly} onRevoke={revokeNow} />
+              </Stage>)}
+            <Stage n={hasAi ? 5 : 4} icon={<ShieldCheck size={16} />} title={t("automations.stage.safety")} hint={t("automations.stage.safetyHint")} tone="#8e8ef5" last>
               <div className="grid gap-x-3 sm:grid-cols-2 [&>*]:min-w-0">
                 <Input type="number" min={1} max={1000} label={t("automations.limit.perHour")} hint={t("automations.limit.perHourHint")} value={d.maxPerHour} disabled={readOnly}
                   onChange={(e) => patch({ maxPerHour: Math.max(1, Math.min(1000, Math.round(Number(e.target.value) || 1))) })} />
+                <Input type="number" min={1} max={20000} label={t("automations.limit.perDay")} hint={t("automations.limit.perDayHint")} value={d.maxPerDay} disabled={readOnly}
+                  onChange={(e) => patch({ maxPerDay: Math.max(1, Math.min(20000, Math.round(Number(e.target.value) || 1))) })} />
+                {hasAi && <>
+                  <Input type="number" min={1} max={200} label={t("automations.limit.claudePerHour")} hint={t("automations.limit.claudePerHourHint")} value={d.claudeMaxPerHour} disabled={readOnly}
+                    onChange={(e) => patch({ claudeMaxPerHour: Math.max(1, Math.min(200, Math.round(Number(e.target.value) || 1))) })} />
+                  <Input type="number" min={1} max={2000} label={t("automations.limit.claudePerDay")} hint={t("automations.limit.claudePerDayHint")} value={d.claudeMaxPerDay} disabled={readOnly}
+                    onChange={(e) => patch({ claudeMaxPerDay: Math.max(1, Math.min(2000, Math.round(Number(e.target.value) || 1))) })} />
+                </>}
               </div>
               <ul className="text-[12.5px] text-fg-muted space-y-1.5 leading-relaxed">
                 <li className="flex gap-2"><Gauge size={14} className="shrink-0 mt-0.5" />{t("automations.limit.loop", { n: meta.limits.maxDepth })}</li>
                 <li className="flex gap-2"><ShieldCheck size={14} className="shrink-0 mt-0.5" />{t("automations.limit.rights")}</li>
+                {hasAi && <li className="flex gap-2"><ShieldCheck size={14} className="shrink-0 mt-0.5" />{t("automations.limit.claudeSafety")}</li>}
               </ul>
             </Stage>
           </div>)}
       </PageBody>
       {testing && flow && <TestModal flow={flow} dirty={dirty} onSaveFirst={save} onClose={() => { setTesting(false); reloadFlow(); }} />}
+    </div>
+  );
+}
+function ClaudeConsent({ meta, flow, d, patch, readOnly, onRevoke }: { meta: Meta; flow: Flow | null; d: Draft; patch: (p: Partial<Draft>) => void; readOnly: boolean; onRevoke: () => void }) {
+  const me = useStore((s) => s.me);
+  const ownerName = flow ? (flow.mine ? t("automations.you") : flow.ownerName) : (me?.display_name ?? t("automations.you"));
+  const usage = flow?.claudeUsage;
+  return (
+    <div data-claude-consent>
+      <p className="text-[13.5px] text-fg leading-relaxed mb-3">{t("automations.ai.consent.intro", { name: ownerName })}</p>
+      {!meta.hasAbo && !readOnly && <div className="mb-3 rounded-xl p-3 text-[13px] flex gap-2 bg-[color-mix(in_oklab,var(--warn)_14%,transparent)] text-fg" role="status"><AlertTriangle size={16} className="shrink-0 mt-0.5 text-warn" />{t("automations.act.noAbo")}</div>}
+      <label className="flex items-start gap-3 rounded-xl glass-subtle p-3 cursor-pointer min-h-[44px]">
+        <input type="checkbox" className="mt-1 w-[18px] h-[18px] accent-[var(--brand)] shrink-0" checked={d.claudeConsent} disabled={readOnly} onChange={(e) => patch({ claudeConsent: e.target.checked })} data-consent-checkbox />
+        <span className="text-[13.5px] text-fg leading-relaxed">{t("automations.ai.consent.label", { name: ownerName })}</span>
+      </label>
+      <ul className="text-[12.5px] text-fg-muted space-y-1.5 leading-relaxed mt-3">
+        <li className="flex gap-2"><ShieldCheck size={14} className="shrink-0 mt-0.5 text-ok" />{t("automations.ai.consent.p1")}</li>
+        <li className="flex gap-2"><ShieldCheck size={14} className="shrink-0 mt-0.5 text-ok" />{t("automations.ai.consent.p2")}</li>
+        <li className="flex gap-2"><ShieldCheck size={14} className="shrink-0 mt-0.5 text-ok" />{t("automations.ai.consent.p3")}</li>
+      </ul>
+      <div className="mt-3 flex items-center gap-2 flex-wrap text-[12.5px] text-fg-muted">
+        {flow?.claudeConsent ? <Badge tone="ok"><ShieldCheck size={12} />{t("automations.ai.consent.given")}</Badge> : <Badge tone="warn">{t("automations.ai.consent.missing")}</Badge>}
+        {usage && <span className="tabular-nums">{t("automations.ai.usage", { hour: usage.hour, perHour: flow!.claudeMaxPerHour, day: usage.day, perDay: flow!.claudeMaxPerDay })}</span>}
+        {flow && flow.mine && flow.claudeConsent && <Button kind="ghost" size="sm" icon={<ShieldOff size={14} />} onClick={onRevoke}>{t("automations.ai.revoke.button")}</Button>}
+      </div>
     </div>
   );
 }

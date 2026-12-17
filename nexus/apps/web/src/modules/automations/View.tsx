@@ -1,35 +1,40 @@
 // Modul „Automationen“: Liste mit Aktivieren/Pausieren, Vorlagen, Schritt-Editor (Auslöser → Bedingungen → Aktionen), Protokoll, Testlauf.
 import { t, fmtRelative } from "../../i18n";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Zap, Plus, LayoutTemplate, Lock, ArrowRight, AlertTriangle, PauseCircle, Clock, Search } from "lucide-react";
+import { Zap, Plus, LayoutTemplate, Lock, ArrowRight, AlertTriangle, PauseCircle, Clock, Search, Sparkles, ShieldOff } from "lucide-react";
 import { api } from "../../api";
 import { useStore, can, P } from "../../store";
-import { Badge, Button, Chip, Modal, PageBody, PageHeader, ScrollRow, Skeleton, Switch, toast, Input } from "../../components/ui";
+import { Badge, Button, Chip, Modal, PageBody, PageHeader, ScrollRow, Skeleton, Switch, Tabs, toast, confirmDialog, Input } from "../../components/ui";
 import { MOBILE_HEADER } from "../crm/shared";
 import { HubEmpty, rise, SkelCards } from "../tasks/hubkit";
 import { useHubUpdates } from "../tasks/shared";
 import { playUi } from "../../design/sounds";
-import { COLOR, ACTIONS, actionMeta, defaultAction, defaultTrigger, triggerMeta, triggerSummary, uid, type Flow, type Meta, type TriggerType } from "./meta";
+import { COLOR, ACTIONS, actionMeta, defaultAction, defaultTrigger, isClaudeStep, triggerMeta, triggerSummary, uid, type Flow, type Meta, type TriggerType } from "./meta";
+import Drafts from "./Drafts";
 import Editor, { draftOf, type Draft } from "./Editor";
 import { StatusBadge } from "./RunLog";
 import { cx } from "./parts";
 
 type Mode = { kind: "list" } | { kind: "edit"; id: string } | { kind: "new"; draft: Draft };
 const NEW_KEY = "nexus.automations.new";
+const AI_KEY = "nexus.automations.templatesAi";
 
-function blankDraft(): Draft { return { name: "", description: "", trigger: defaultTrigger("invoice.paid"), conditions: { mode: "all", rules: [] }, actions: [], maxPerHour: 60, templateId: null }; }
+const LIMITS = { maxPerHour: 60, maxPerDay: 500, claudeMaxPerHour: 20, claudeMaxPerDay: 100, claudeConsent: false };
+function blankDraft(): Draft { return { name: "", description: "", trigger: defaultTrigger("invoice.paid"), conditions: { mode: "all", rules: [] }, actions: [], ...LIMITS, templateId: null }; }
 
 function fromTemplate(tpl: Meta["templates"][number], textChannels: { id: string; type: string }[]): Draft {
   const text = textChannels.find((c) => c.type === "text")?.id ?? "";
   const claude = textChannels.find((c) => c.type === "claude")?.id ?? text;
   const actions = tpl.actions.map((a: any, i: number) => {
     const o: any = { ...defaultAction(a.type), ...a, id: uid() };
-    for (const f of ["text", "title", "body", "description", "prompt"]) { const k = `automations.tpl.${tpl.id}.a${i}_${f}`; const v = t(k); if (v !== k) o[f] = v; }
+    for (const f of ["text", "title", "body", "description", "prompt", "recipient"]) { const k = `automations.tpl.${tpl.id}.a${i}_${f}`; const v = t(k); if (v !== k) o[f] = v; }
     if (a.type === "message") o.channelId = text;
     if (a.type === "claude") o.channelId = claude;
+    if (a.toChannel) o.target = { kind: "channel", channelId: text };      // Entwurf wird nach Freigabe in den Kanal gepostet
+    delete o.toChannel;
     return o;
   });
-  return { name: t(`automations.tpl.${tpl.id}.name`), description: t(`automations.tpl.${tpl.id}.desc`), trigger: { ...defaultTrigger(tpl.trigger.type), ...tpl.trigger }, conditions: { mode: "all", rules: [], ...(tpl.conditions ?? {}) }, actions, maxPerHour: 60, templateId: tpl.id };
+  return { name: t(`automations.tpl.${tpl.id}.name`), description: t(`automations.tpl.${tpl.id}.desc`), trigger: { ...defaultTrigger(tpl.trigger.type), ...tpl.trigger }, conditions: { mode: "all", rules: [], ...(tpl.conditions ?? {}) }, actions, ...LIMITS, templateId: tpl.id };
 }
 
 function Pipeline({ f }: { f: Pick<Flow, "trigger" | "actions"> }) {
@@ -72,15 +77,24 @@ function FlowCard({ f, i, onOpen, onToggle }: { f: Flow; i: number; onOpen: () =
 }
 
 function TemplatesModal({ meta, onPick, onClose }: { meta: Meta; onPick: (tpl: Meta["templates"][number]) => void; onClose: () => void }) {
+  const ai = meta.templates.filter((x) => x.actions.some((a: any) => isClaudeStep(a.type)));
+  const plain = meta.templates.filter((x) => !x.actions.some((a: any) => isClaudeStep(a.type)));
+  const grid = (list: typeof ai, offset = 0) => (
+    <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+      {list.map((tpl, i) => (
+        <button key={tpl.id} type="button" onClick={() => onPick(tpl)} data-template={tpl.id} {...rise(i + offset)} className={cx("surface p-4 text-left flex flex-col gap-3 lift min-h-[44px]", rise(i + offset).className)}>
+          <Pipeline f={{ trigger: tpl.trigger, actions: tpl.actions.map((a: any, k: number) => ({ ...a, id: String(k) })) }} />
+          <div><div className="font-semibold text-fg-strong flex items-center gap-1.5">{t(`automations.tpl.${tpl.id}.name`)}</div><div className="text-[12.5px] text-fg-muted mt-0.5 leading-relaxed">{t(`automations.tpl.${tpl.id}.desc`)}</div></div>
+        </button>))}
+    </div>
+  );
   return (
     <Modal title={t("automations.templates.title")} subtitle={t("automations.templates.subtitle")} icon={<LayoutTemplate size={18} />} size="xl" onClose={onClose}>
-      <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
-        {meta.templates.map((tpl, i) => (
-          <button key={tpl.id} type="button" onClick={() => onPick(tpl)} data-template={tpl.id} {...rise(i)} className={cx("surface p-4 text-left flex flex-col gap-3 lift min-h-[44px]", rise(i).className)}>
-            <Pipeline f={{ trigger: tpl.trigger, actions: tpl.actions.map((a: any, k: number) => ({ ...a, id: String(k) })) }} />
-            <div><div className="font-semibold text-fg-strong">{t(`automations.tpl.${tpl.id}.name`)}</div><div className="text-[12.5px] text-fg-muted mt-0.5 leading-relaxed">{t(`automations.tpl.${tpl.id}.desc`)}</div></div>
-          </button>))}
-      </div>
+      <h3 className="text-[13px] font-semibold text-fg-strong flex items-center gap-1.5 mb-1"><Sparkles size={14} style={{ color: "#d97757" }} />{t("automations.templates.ai")}</h3>
+      <p className="text-[12.5px] text-fg-muted mb-2.5">{t("automations.templates.aiHint")}</p>
+      {grid(ai)}
+      <h3 className="text-[13px] font-semibold text-fg-strong mt-5 mb-2.5">{t("automations.templates.classic")}</h3>
+      {grid(plain, ai.length)}
     </Modal>
   );
 }
@@ -95,14 +109,22 @@ export default function View({ guild }: { guild: any }) {
   const [filter, setFilter] = useState<"all" | "active" | "paused" | "error">("all");
   const [q, setQ] = useState("");
   const [tplOpen, setTplOpen] = useState(false);
+  const [listTab, setListTab] = useState<"flows" | "drafts">("flows");
+  const [draftCount, setDraftCount] = useState(0);
   const textChannels = useMemo(() => (guild.channels ?? []).filter((c: any) => c.type === "text" || c.type === "claude"), [guild.channels]);
 
   const load = useCallback(async () => {
     try { setData(await api(`/guilds/${gid}/flows`)); } catch (e: any) { setData({ canManage: false, items: [] }); toast(e.message, { kind: "error" }); }
   }, [gid]);
-  useEffect(() => { setData(null); setMode({ kind: "list" }); load(); }, [gid]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setData(null); setMode({ kind: "list" }); setListTab("flows"); load(); }, [gid]);   // eslint-disable-line react-hooks/exhaustive-deps
   useHubUpdates(gid, ["automations"], load);
-  useEffect(() => { if (data?.canManage && !meta) api<Meta>(`/guilds/${gid}/flows/meta`).then(setMeta).catch((e) => toast(e.message, { kind: "error" })); }, [data?.canManage, gid]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (data?.canManage && !meta) api<Meta>(`/guilds/${gid}/flows/meta`).then((m) => { setMeta(m); setDraftCount(m.pendingDrafts); }).catch((e) => toast(e.message, { kind: "error" })); }, [data?.canManage, gid]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // Aus der Befehlspalette: „Claude-Automation aus Vorlage“
+  useEffect(() => { if (meta && sessionStorage.getItem(AI_KEY)) { sessionStorage.removeItem(AI_KEY); setTplOpen(true); } }, [meta]);
+  const revokeAll = async () => {
+    if (!(await confirmDialog({ title: t("automations.ai.revokeAll.title"), text: t("automations.ai.revokeAll.text"), confirm: t("automations.ai.revoke.confirm"), danger: true }))) return;
+    try { const r = await api<{ revoked: number }>("/me/flows/claude-revoke", { method: "POST", body: {} }); toast(t("automations.ai.revokeAll.done", { count: r.revoked }), { kind: "success" }); setMeta((m) => m && { ...m, myClaudeConsents: 0 }); load(); } catch (e: any) { toast(e.message, { kind: "error" }); }
+  };
 
   const openEdit = useCallback(async (id: string) => {
     setDetail(null); setMode({ kind: "edit", id });
@@ -146,12 +168,14 @@ export default function View({ guild }: { guild: any }) {
   return (
     <div className="flex flex-col flex-1 min-h-0 min-w-0">
       <PageHeader className={MOBILE_HEADER} icon={Zap} color={COLOR} title={t("automations.title")} subtitle={t("automations.subtitle")}
+        tabs={data?.canManage ? <Tabs value={listTab} onChange={setListTab} tabs={[{ value: "flows", label: t("automations.tab.automations"), count: items.length || undefined }, { value: "drafts", label: t("automations.tab.drafts"), count: draftCount || undefined }]} /> : undefined}
         actions={data?.canManage ? <>
+          {meta && meta.myClaudeConsents > 0 && <Button kind="ghost" icon={<ShieldOff size={16} />} onClick={revokeAll}><span className="max-md:sr-only">{t("automations.ai.revokeAll.button")}</span></Button>}
           <Button kind="glass" icon={<LayoutTemplate size={16} />} onClick={() => setTplOpen(true)}>{t("automations.templates.button")}</Button>
           <Button icon={<Plus size={16} />} onClick={() => meta && setMode({ kind: "new", draft: blankDraft() })} disabled={!meta}>{t("automations.new")}</Button>
         </> : undefined} />
       <PageBody max={1180}>
-        {loading ? <SkelCards n={3} h="h-[170px]" min={320} /> : !data.canManage ? (
+        {listTab === "drafts" && data?.canManage ? <Drafts gid={gid} onCount={setDraftCount} /> : loading ? <SkelCards n={3} h="h-[170px]" min={320} /> : !data.canManage ? (
           <HubEmpty icon={<Lock size={30} />} color={COLOR} title={t("automations.noAccess.title")} text={myPerm ? t("automations.noAccess.error") : t("automations.noAccess.text")} />
         ) : items.length === 0 ? (
           <div>

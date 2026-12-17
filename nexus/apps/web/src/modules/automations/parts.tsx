@@ -1,12 +1,12 @@
 // Bausteine des Schritt-Editors: Variablenfelder, Auslöser-Einstellungen, Bedingungen, Aktions-Editoren.
 import { t } from "../../i18n";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { Braces, Plus, Trash2, ChevronUp, ChevronDown, Copy, Eye, EyeOff, RefreshCw, Info, AlertTriangle, X, Check } from "lucide-react";
+import { Braces, Plus, Trash2, ChevronUp, ChevronDown, Copy, Eye, EyeOff, RefreshCw, Info, AlertTriangle, X, Check, ShieldCheck, GitBranch } from "lucide-react";
 import { api } from "../../api";
 import { Button, IconButton, Input, Select, Textarea, Segmented, Badge, toast, confirmDialog } from "../../components/ui";
 import { Collapse } from "../../design/motion";
 import {
-  ACTIONS, TRIGGERS, COMMON_TZ, NO_VALUE_OPS, OPERATORS, MASK, actionLabel, actionMeta, defaultAction, defaultTrigger, fieldLabel, opLabel, triggerLabel, triggerMeta, uid,
+  ACTIONS, TRIGGERS, COMMON_TZ, NO_VALUE_OPS, OPERATORS, MASK, actionLabel, actionMeta, claudeFieldsOf, defaultAction, defaultTrigger, fieldLabel, isClaudeStep, opLabel, triggerLabel, triggerMeta, uid,
   type Action, type ActionType, type Conditions, type FieldDef, type Flow, type Meta, type Trigger, type TriggerType,
 } from "./meta";
 
@@ -124,6 +124,11 @@ export function TriggerCard({ ctx, flow, trigger, onChange }: { ctx: Ctx; flow: 
           </Select>)}
         {trigger.type === "customer.created" && (
           <div className="sm:col-span-2 mb-3"><Segmented value={trigger.kind} onChange={(v) => set({ kind: v })} options={[{ value: "any", label: t("automations.cfg.kindAny") }, { value: "contact", label: t("automations.cfg.kindContact") }, { value: "company", label: t("automations.cfg.kindCompany") }]} /></div>)}
+        {trigger.type === "form.submitted" && (
+          <Select label={t("automations.cfg.form")} value={trigger.formId ?? ""} disabled={ctx.readOnly} onChange={(e: any) => set({ formId: e.target.value || null })}>
+            <option value="">{t("automations.cfg.anyForm")}</option>
+            {(ctx.meta.forms ?? []).map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+          </Select>)}
         {trigger.type === "deal.stage" && (
           <Select label={t("automations.cfg.stage")} value={trigger.stage ?? ""} disabled={ctx.readOnly} onChange={(e: any) => set({ stage: e.target.value || null })}>
             <option value="">{t("automations.cfg.anyStage")}</option>
@@ -210,7 +215,8 @@ function WebhookBox({ flow, ctx }: { flow: Flow | null; ctx: Ctx }) {
 
 // ------------------------------------------------------------------ Bedingungen
 export function ConditionsCard({ ctx, value, onChange }: { ctx: Ctx; value: Conditions; onChange: (c: Conditions) => void }) {
-  const free = ctx.fields.some((f) => f.path === "webhook.body");
+  const free = ctx.fields.some((f) => f.path === "webhook.body" || f.path === "form.data");
+  const freeBase = ctx.fields.some((f) => f.path === "form.data") ? "form.data." : "webhook.body.";
   const set = (i: number, patch: Partial<Conditions["rules"][number]>) => onChange({ ...value, rules: value.rules.map((r, k) => (k === i ? { ...r, ...patch } : r)) });
   const first = ctx.fields[0]?.path ?? "";
   return (
@@ -227,7 +233,7 @@ export function ConditionsCard({ ctx, value, onChange }: { ctx: Ctx; value: Cond
           <ul className="space-y-2">
             {value.rules.map((r, i) => (
               <li key={i} className="flex flex-wrap items-start gap-2 rounded-xl glass-subtle p-2.5">
-                {free ? <Input aria-label={t("automations.cond.field")} wrapClassName="!mb-0 flex-1 min-w-[140px]" className="font-mono text-[12.5px]" value={r.field} disabled={ctx.readOnly} placeholder="webhook.body.status" onChange={(e) => set(i, { field: e.target.value.trim() })} />
+                {free ? <Input aria-label={t("automations.cond.field")} wrapClassName="!mb-0 flex-1 min-w-[140px]" className="font-mono text-[12.5px]" value={r.field} disabled={ctx.readOnly} placeholder={`${freeBase}status`} onChange={(e) => set(i, { field: e.target.value.trim() })} />
                   : <Select aria-label={t("automations.cond.field")} className="!mb-0" value={r.field} disabled={ctx.readOnly} onChange={(e: any) => set(i, { field: e.target.value })}>
                     {!ctx.fields.some((f) => f.path === r.field) && <option value={r.field}>{r.field}</option>}
                     {ctx.fields.map((f) => <option key={f.path} value={f.path}>{fieldLabel(f.path)}</option>)}
@@ -241,7 +247,7 @@ export function ConditionsCard({ ctx, value, onChange }: { ctx: Ctx; value: Cond
           </ul>
         </>)}
       {!ctx.readOnly && value.rules.length < ctx.meta.limits.maxRules && (
-        <Button kind="ghost" size="sm" className="mt-2" icon={<Plus size={15} />} onClick={() => onChange({ ...value, rules: [...value.rules, { field: free ? "webhook.body." : first, op: "eq", value: "" }] })}>{t("automations.cond.add")}</Button>)}
+        <Button kind="ghost" size="sm" className="mt-2" icon={<Plus size={15} />} onClick={() => onChange({ ...value, rules: [...value.rules, { field: free ? freeBase : first, op: "eq", value: "" }] })}>{t("automations.cond.add")}</Button>)}
     </div>
   );
 }
@@ -322,6 +328,49 @@ function ActionBody({ ctx, a, set }: { ctx: Ctx; a: Action; set: (p: Record<stri
       <TplField label={t("automations.act.prompt")} value={a.prompt} fields={F} multiline rows={4} disabled={ro} onChange={(v) => set({ prompt: v })} placeholder={t("automations.act.promptPh")} />
       <p className="text-[12px] text-fg-subtle -mt-1">{t("automations.act.claudeNote")}</p>
     </>;
+    case "claude_run": return <>
+      <ClaudeNotice ctx={ctx} />
+      <TplField label={t("automations.ai.prompt")} value={a.prompt} fields={F} multiline rows={5} disabled={ro} onChange={(v) => set({ prompt: v })} placeholder={t("automations.ai.promptRunPh")} hint={t("automations.ai.promptHint")} />
+      <OutputVar a={a} ro={ro} set={set} />
+    </>;
+    case "claude_classify": {
+      const labels: { value: string; description: string }[] = a.labels ?? [];
+      const setL = (i: number, p: Partial<{ value: string; description: string }>) => set({ labels: labels.map((l, k) => (k === i ? { ...l, ...p } : l)) });
+      return <>
+        <ClaudeNotice ctx={ctx} />
+        <TplField label={t("automations.ai.promptClassify")} value={a.prompt} fields={F} multiline rows={5} disabled={ro} onChange={(v) => set({ prompt: v })} placeholder={t("automations.ai.promptClassifyPh")} hint={t("automations.ai.promptHint")} />
+        <fieldset className="mb-3 min-w-0">
+          <legend className="text-[13px] font-medium text-fg mb-1.5">{t("automations.ai.labels")}</legend>
+          {labels.map((l, i) => (
+            <div key={i} className="flex gap-2 mb-1.5 items-start" data-label-row>
+              <Input aria-label={t("automations.ai.labelValue")} wrapClassName="!mb-0 w-[34%]" value={l.value} disabled={ro} maxLength={30} placeholder={t("automations.ai.labelValue")} onChange={(e) => setL(i, { value: e.target.value.trim() })} />
+              <Input aria-label={t("automations.ai.labelDesc")} wrapClassName="!mb-0 flex-1" value={l.description} disabled={ro} maxLength={200} placeholder={t("automations.ai.labelDescPh")} onChange={(e) => setL(i, { description: e.target.value })} />
+              {!ro && labels.length > 2 && <IconButton label={t("automations.cond.remove")} tone="danger" onClick={() => set({ labels: labels.filter((_, k) => k !== i) })}><X size={16} /></IconButton>}
+            </div>))}
+          {!ro && labels.length < 8 && <Button kind="ghost" size="sm" icon={<Plus size={14} />} onClick={() => set({ labels: [...labels, { value: "", description: "" }] })}>{t("automations.ai.addLabel")}</Button>}
+          <p className="text-[12px] text-fg-subtle mt-1">{t("automations.ai.labelsHint", { name: a.output })}</p>
+        </fieldset>
+        <OutputVar a={a} ro={ro} set={set} />
+      </>;
+    }
+    case "claude_draft": {
+      const target = a.target ?? { kind: "none" };
+      return <>
+        <ClaudeNotice ctx={ctx} />
+        <TplField label={t("automations.ai.prompt")} value={a.prompt} fields={F} multiline rows={5} disabled={ro} onChange={(v) => set({ prompt: v })} placeholder={t("automations.ai.promptDraftPh")} hint={t("automations.ai.promptHint")} />
+        <div className="grid gap-x-3 sm:grid-cols-2 [&>*]:min-w-0">
+          <TplField label={t("automations.ai.draftTitle")} value={a.title ?? ""} fields={F} disabled={ro} onChange={(v) => set({ title: v })} />
+          <TplField label={t("automations.ai.recipient")} value={a.recipient ?? ""} fields={F} disabled={ro} onChange={(v) => set({ recipient: v })} hint={t("automations.ai.recipientHint")} />
+        </div>
+        <Select label={t("automations.ai.target")} value={target.kind} disabled={ro} onChange={(e: any) => set({ target: e.target.value === "channel" ? { kind: "channel", channelId: ctx.textChannels.find((c) => c.type === "text")?.id ?? "" } : { kind: "none" } })}>
+          <option value="none">{t("automations.ai.targetNone")}</option>
+          <option value="channel">{t("automations.ai.targetChannel")}</option>
+        </Select>
+        {target.kind === "channel" && <ChannelSelect ctx={ctx} label={t("automations.ai.targetChannelPick")} value={target.channelId} onChange={(v) => set({ target: { kind: "channel", channelId: v } })} />}
+        <p className="text-[12.5px] flex gap-1.5 text-fg-muted"><ShieldCheck size={14} className="shrink-0 mt-0.5 text-ok" />{t("automations.ai.draftNote")}</p>
+        <OutputVar a={a} ro={ro} set={set} />
+      </>;
+    }
     case "http": {
       const headers: { name: string; value: string }[] = a.headers ?? [];
       const setH = (i: number, p: Partial<{ name: string; value: string }>) => set({ headers: headers.map((h, k) => (k === i ? { ...h, ...p } : h)) });
@@ -352,6 +401,58 @@ function ActionBody({ ctx, a, set }: { ctx: Ctx; a: Action; set: (p: Record<stri
   }
 }
 
+function ClaudeNotice({ ctx }: { ctx: Ctx }) {
+  return (
+    <>
+      {!ctx.meta.hasAbo && <div className="mb-3 rounded-xl p-3 text-[13px] flex gap-2 bg-[color-mix(in_oklab,var(--warn)_14%,transparent)] text-fg" role="status"><AlertTriangle size={16} className="shrink-0 mt-0.5 text-warn" />{t("automations.act.noAbo")}</div>}
+      <p className="mb-3 text-[12.5px] flex gap-1.5 text-fg-muted"><ShieldCheck size={14} className="shrink-0 mt-0.5 text-ok" />{t("automations.ai.safe")}</p>
+    </>
+  );
+}
+function OutputVar({ a, ro, set }: { a: Action; ro: boolean; set: (p: Record<string, unknown>) => void }) {
+  const hint = a.type === "claude_classify" ? `{{claude.${a.output}.label}} · {{claude.${a.output}.reason}}` : `{{claude.${a.output}}}`;
+  return <Input label={t("automations.ai.output")} hint={<>{t("automations.ai.outputHint")} <code className="font-mono">{hint}</code></>} value={a.output} disabled={ro} maxLength={30} className="font-mono"
+    onChange={(e) => set({ output: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "") })} />;
+}
+
+/** Verzweigung: Schritt nur ausführen, wenn eine Regel erfüllt ist (z. B. Ergebnis von Claude = „heiß“). */
+function RunIfEditor({ ctx, fields, a, set, actions }: { ctx: Ctx; fields: FieldDef[]; a: Action; set: (p: Record<string, unknown>) => void; actions: Action[] }) {
+  const rule = a.runIf ?? null;
+  const classify = rule ? actions.find((x) => x.type === "claude_classify" && rule.field === `claude.${x.output}.label`) : null;
+  const first = fields.find((f) => f.path.endsWith(".label"))?.path ?? fields[0]?.path ?? "";
+  const free = ctx.fields.some((f) => f.path === "webhook.body" || f.path === "form.data");
+  return (
+    <div className="mt-1 mb-3 rounded-xl glass-subtle p-2.5" data-runif>
+      <div className="flex items-center gap-2 flex-wrap">
+        <GitBranch size={14} className="text-fg-muted shrink-0" />
+        {!rule ? (
+          <>
+            <span className="text-[13px] text-fg-muted">{t("automations.runIf.always")}</span>
+            {!ctx.readOnly && <Button kind="ghost" size="sm" onClick={() => set({ runIf: { field: first, op: "eq", value: "" } })}>{t("automations.runIf.add")}</Button>}
+          </>
+        ) : (
+          <>
+            <span className="text-[13px] text-fg-muted">{t("automations.runIf.only")}</span>
+            {free && !fields.some((f) => f.path === rule.field) ? <Input aria-label={t("automations.cond.field")} wrapClassName="!mb-0 min-w-[140px]" className="font-mono text-[12.5px]" value={rule.field} disabled={ctx.readOnly} onChange={(e) => set({ runIf: { ...rule, field: e.target.value.trim() } })} />
+              : <Select aria-label={t("automations.cond.field")} className="!mb-0" value={rule.field} disabled={ctx.readOnly} onChange={(e: any) => set({ runIf: { ...rule, field: e.target.value } })}>
+                {!fields.some((f) => f.path === rule.field) && <option value={rule.field}>{rule.field}</option>}
+                {fields.map((f) => <option key={f.path} value={f.path}>{fieldLabel(f.path)}</option>)}
+              </Select>}
+            <Select aria-label={t("automations.cond.operator")} className="!mb-0" value={rule.op} disabled={ctx.readOnly} onChange={(e: any) => set({ runIf: { ...rule, op: e.target.value } })}>
+              {OPERATORS.map((o) => <option key={o} value={o}>{opLabel(o)}</option>)}
+            </Select>
+            {!NO_VALUE_OPS.has(rule.op) && (classify
+              ? <Select aria-label={t("automations.cond.value")} className="!mb-0" value={rule.value} disabled={ctx.readOnly} onChange={(e: any) => set({ runIf: { ...rule, value: e.target.value } })}>
+                <option value="">–</option>{(classify.labels ?? []).map((l: any) => <option key={l.value} value={l.value}>{l.value}</option>)}
+              </Select>
+              : <Input aria-label={t("automations.cond.value")} wrapClassName="!mb-0 flex-1 min-w-[100px]" value={rule.value} disabled={ctx.readOnly} maxLength={300} onChange={(e) => set({ runIf: { ...rule, value: e.target.value } })} />)}
+            {!ctx.readOnly && <IconButton label={t("automations.runIf.remove")} tone="danger" onClick={() => set({ runIf: null })}><X size={16} /></IconButton>}
+          </>)}
+      </div>
+    </div>
+  );
+}
+
 export function ActionsCard({ ctx, actions, onChange, defaultChannel }: { ctx: Ctx; actions: Action[]; onChange: (a: Action[]) => void; defaultChannel: string }) {
   const [adding, setAdding] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
@@ -379,7 +480,11 @@ export function ActionsCard({ ctx, actions, onChange, defaultChannel }: { ctx: C
               </div>
               <Collapse open={isOpen}>
                 <div className="px-3.5 pb-3.5 pt-1">
-                  <ActionBody ctx={ctx} a={a} set={(p) => onChange(actions.map((x, k) => (k === i ? { ...x, ...p } : x)))} />
+                  {(() => { const fields = [...ctx.fields, ...claudeFieldsOf(actions.slice(0, i))]; const set = (p: Record<string, unknown>) => onChange(actions.map((x, k) => (k === i ? { ...x, ...p } : x)));
+                    return <>
+                      <ActionBody ctx={{ ...ctx, fields }} a={a} set={set} />
+                      <RunIfEditor ctx={ctx} fields={fields} a={a} set={set} actions={actions} />
+                    </>; })()}
                   {actions.length > 1 && (
                     <Select label={t("automations.act.onError")} value={a.onError ?? "stop"} disabled={ctx.readOnly} onChange={(e: any) => onChange(actions.map((x, k) => (k === i ? { ...x, onError: e.target.value } : x)))}>
                       <option value="stop">{t("automations.act.onErrorStop")}</option><option value="continue">{t("automations.act.onErrorContinue")}</option>
@@ -407,7 +512,7 @@ export function ActionsCard({ ctx, actions, onChange, defaultChannel }: { ctx: C
 }
 
 export function actionPreview(a: Action): string {
-  const s = (a.type === "message" ? a.text : a.type === "task" ? a.title : a.type === "notify" ? a.title : a.type === "connector" ? a.tool : a.type === "claude" ? a.prompt : a.type === "http" ? `${a.method} ${a.url}` : "") as string;
+  const s = (a.type === "message" ? a.text : a.type === "task" ? a.title : a.type === "notify" ? a.title : a.type === "connector" ? a.tool : a.type === "claude" || isClaudeStep(a.type) ? a.prompt : a.type === "http" ? `${a.method} ${a.url}` : "") as string;
   return (s ?? "").replace(/\s+/g, " ").slice(0, 70);
 }
 export { uid, noop };

@@ -10,6 +10,8 @@ import {
   matchesTrigger, parseChain, scheduleDueNow, localDateTime, eur, WEEKDAYS_DE, clipEvent, type Trigger,
 } from "./logic.js";
 import { executeAutomation, flowCtx } from "./engine.js";
+import { isClaudeStep } from "./logic.js";
+import { expireOld } from "./drafts.js";
 import type { FlowRow } from "./service.js";
 
 export interface NewEvent { guildId: string; type: string; payload: Record<string, unknown>; depth?: number; chain?: string[]; targetId?: string | null }
@@ -55,6 +57,10 @@ async function enrich(type: string, payload: Record<string, any>, gid: string): 
 
 // ------------------------------------------------------------------ Warteschlange
 let draining = false;
+const inflight = new Set<Promise<unknown>>();
+const MAX_INFLIGHT = 6;
+/** Wartet, bis alle laufenden Claude-Läufe fertig sind (für Tests und sauberes Beenden). */
+export const waitForClaudeRuns = async () => { while (inflight.size) await Promise.allSettled([...inflight]); };
 export async function processQueue(max = 100): Promise<number> {
   if (draining) return 0;
   draining = true;
@@ -72,7 +78,12 @@ export async function processQueue(max = 100): Promise<number> {
         const payload = await enrich(e.type, e.payload, e.guild_id);
         for (const a of autos) {
           if (!matchesTrigger(a.trigger as Trigger, e.type, payload)) continue;
-          await executeAutomation(a, { type: e.type, payload, depth: e.depth, chain: parseChain(e.chain) }).catch((err) => console.error("[automations]", a.id, (err as Error).message));
+          const run = executeAutomation(a, { type: e.type, payload, depth: e.depth, chain: parseChain(e.chain) }).catch((err) => console.error("[automations]", a.id, (err as Error).message));
+          // Läufe mit Claude-Schritten dauern (Minuten) – sie blockieren nicht die Warteschlange der anderen Automationen
+          if ((a.actions as any[]).some((x) => isClaudeStep(x.type))) {
+            if (inflight.size >= MAX_INFLIGHT) await Promise.race(inflight);
+            const tracked = run.finally(() => inflight.delete(tracked)); inflight.add(tracked);
+          } else await run;
         }
       } catch (err) { console.error("[automations] Ereignis", e.id, (err as Error).message); }
     }
@@ -179,6 +190,8 @@ async function cleanup(now: Date) {
   lastCleanup = now.getTime();
   await sql`DELETE FROM flow_events WHERE processed_at IS NOT NULL AND processed_at < now() - interval '2 days'`;
   await sql`DELETE FROM flow_fired WHERE at < now() - interval '120 days'`;
+  await expireOld();
+  await sql`DELETE FROM flow_claude_calls WHERE at < now() - interval '3 days'`;
 }
 
 /** Einmal pro Tick: zeitbasierte Auslöser prüfen und die Warteschlange abarbeiten. Fehler brechen nie den Takt. */

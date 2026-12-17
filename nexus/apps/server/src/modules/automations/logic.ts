@@ -17,7 +17,7 @@ export const MAX_WEBHOOK_BYTES = 64 * 1024;
 // ------------------------------------------------------------------ Auslöser
 export const TRIGGER_TYPES = [
   "message", "task.created", "task.done", "task.due", "invoice.paid", "invoice.overdue", "event.start",
-  "customer.created", "deal.stage", "webhook", "schedule",
+  "customer.created", "deal.stage", "form.submitted", "webhook", "schedule",
 ] as const;
 export type TriggerType = (typeof TRIGGER_TYPES)[number];
 
@@ -35,6 +35,7 @@ export const triggerSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("event.start"), offsetMinutes: z.number().int().min(0).max(1440).default(15) }),
   z.object({ type: z.literal("customer.created"), kind: z.enum(["any", "contact", "company"]).default("any") }),
   z.object({ type: z.literal("deal.stage"), stage: z.enum(DEAL_STAGES).nullish().transform((v) => v || null) }),
+  z.object({ type: z.literal("form.submitted"), formId: z.string().max(40).nullish().transform((v) => v || null) }),
   z.object({ type: z.literal("webhook") }),
   z.object({
     type: z.literal("schedule"), mode: z.enum(["daily", "weekly", "interval", "cron"]).default("daily"),
@@ -60,26 +61,61 @@ export const conditionsSchema = z.object({
 export type Conditions = z.infer<typeof conditionsSchema>;
 
 // ------------------------------------------------------------------ Aktionen
-export const ACTION_TYPES = ["message", "task", "notify", "connector", "claude", "http"] as const;
+export const CLAUDE_ACTION_TYPES = ["claude_run", "claude_classify", "claude_draft"] as const;
+export const ACTION_TYPES = ["message", "task", "notify", "connector", "claude", "http", ...CLAUDE_ACTION_TYPES] as const;
 export type ActionType = (typeof ACTION_TYPES)[number];
+export const isClaudeStep = (type: string) => (CLAUDE_ACTION_TYPES as readonly string[]).includes(type);
+export const MAX_CLAUDE_STEPS = 4;     // Claude-Schritte je Automation (Kostenschutz)
+export const DEFAULT_MAX_PER_DAY = 500;
+export const DEFAULT_CLAUDE_PER_HOUR = 20;
+export const DEFAULT_CLAUDE_PER_DAY = 100;
 const aid = z.string().max(40).default(() => Math.random().toString(36).slice(2, 10));
 const onError = z.enum(["stop", "continue"]).default("stop");
+/** Verzweigung: Schritt nur ausführen, wenn die Regel erfüllt ist (Felder des Auslösers oder Ergebnisse früherer Claude-Schritte, z. B. claude.bewertung.label). */
+export const ruleSchema = z.object({
+  field: z.string().trim().min(1).max(120).regex(/^[a-zA-Z0-9_.\-[\]]+$/, "Ungültiges Feld"),
+  op: z.enum(OPERATORS), value: z.string().max(300).default(""),
+});
+export type Rule = z.infer<typeof ruleSchema>;
+const runIf = ruleSchema.nullish().transform((v) => v ?? null);
+const base = { id: aid, onError, runIf };
 export const headerSchema = z.object({ name: z.string().trim().min(1).max(60).regex(/^[A-Za-z0-9-]+$/, "Ungültiger Header-Name"), value: z.string().max(1000) });
 export const FORBIDDEN_HEADERS = new Set(["host", "content-length", "transfer-encoding", "connection", "upgrade", "te", "trailer", "proxy-authorization"]);
 
+/** Name der Ergebnis-Variable eines Claude-Schritts: {{claude.<name>}} (bzw. .label/.reason bei „bewertet“). */
+export const outputVar = (def: string) => z.string().trim().toLowerCase().regex(/^[a-z][a-z0-9_]{0,29}$/, "Variablenname: Kleinbuchstaben, Ziffern und _ (max. 30 Zeichen)").default(def);
+export const labelSchema = z.object({
+  value: z.string().trim().min(1).max(30).regex(/^[\p{L}\p{N}_-]+$/u, "Ergebnis-Werte: Buchstaben, Ziffern, - und _"),
+  description: z.string().trim().max(200).default(""),
+});
+
 export const actionSchema = z.discriminatedUnion("type", [
-  z.object({ id: aid, type: z.literal("message"), onError, channelId: z.string().min(1).max(40), text: z.string().trim().min(1).max(4000) }),
+  z.object({ ...base, type: z.literal("message"), channelId: z.string().min(1).max(40), text: z.string().trim().min(1).max(4000) }),
   z.object({
-    id: aid, type: z.literal("task"), onError, title: z.string().trim().min(1).max(300), description: z.string().max(4000).default(""),
+    ...base, type: z.literal("task"), title: z.string().trim().min(1).max(300), description: z.string().max(4000).default(""),
     assigneeId: z.string().max(80).default(""), dueInDays: z.number().int().min(0).max(3650).nullish().transform((v) => v ?? null),
     priority: z.number().int().min(0).max(4).default(0), projectId: z.string().max(40).nullish().transform((v) => v || null),
   }),
-  z.object({ id: aid, type: z.literal("notify"), onError, userIds: z.array(z.string().min(1).max(80)).min(1).max(20), title: z.string().trim().min(1).max(200), body: z.string().max(600).default("") }),
-  z.object({ id: aid, type: z.literal("connector"), onError, tool: z.string().trim().min(1).max(80), input: z.string().max(8000).default("{}") }),
-  z.object({ id: aid, type: z.literal("claude"), onError, channelId: z.string().min(1).max(40), prompt: z.string().trim().min(1).max(4000) }),
+  z.object({ ...base, type: z.literal("notify"), userIds: z.array(z.string().min(1).max(80)).min(1).max(20), title: z.string().trim().min(1).max(200), body: z.string().max(600).default("") }),
+  z.object({ ...base, type: z.literal("connector"), tool: z.string().trim().min(1).max(80), input: z.string().max(8000).default("{}") }),
+  z.object({ ...base, type: z.literal("claude"), channelId: z.string().min(1).max(40), prompt: z.string().trim().min(1).max(4000) }),
   z.object({
-    id: aid, type: z.literal("http"), onError, method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]).default("POST"), url: z.string().trim().min(1).max(1000),
+    ...base, type: z.literal("http"), method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]).default("POST"), url: z.string().trim().min(1).max(1000),
     headers: z.array(headerSchema).max(10).default([]), body: z.string().max(20_000).default(""), bodyMode: z.enum(["text", "json"]).default("json"),
+  }),
+  // --- Claude-Schritte (nur mit dem Abo der Besitzerin/des Besitzers und deren Einwilligung; keine Werkzeuge, nur Text)
+  z.object({ ...base, type: z.literal("claude_run"), prompt: z.string().trim().min(1).max(4000), output: outputVar("antwort") }),
+  z.object({
+    ...base, type: z.literal("claude_classify"), prompt: z.string().trim().min(1).max(4000), output: outputVar("bewertung"),
+    labels: z.array(labelSchema).min(2).max(8),
+  }).superRefine((v, c) => {
+    const seen = new Set<string>();
+    for (const l of v.labels) { const k = l.value.toLowerCase(); if (seen.has(k)) c.addIssue({ code: "custom", message: `Ergebnis „${l.value}“ kommt doppelt vor`, path: ["labels"] }); seen.add(k); }
+  }),
+  z.object({
+    ...base, type: z.literal("claude_draft"), prompt: z.string().trim().min(1).max(4000), output: outputVar("entwurf"),
+    title: z.string().trim().max(200).default(""), recipient: z.string().trim().max(200).default(""),
+    target: z.discriminatedUnion("kind", [z.object({ kind: z.literal("channel"), channelId: z.string().min(1).max(40) }), z.object({ kind: z.literal("none") })]).default({ kind: "none" }),
   }),
 ]);
 export type Action = z.infer<typeof actionSchema>;
@@ -89,8 +125,17 @@ export const automationInput = z.object({
   description: z.string().trim().max(400).default(""),
   trigger: triggerSchema,
   conditions: conditionsSchema.default({ mode: "all", rules: [] }),
-  actions: z.array(actionSchema).min(1, "Mindestens eine Aktion").max(MAX_ACTIONS),
+  actions: z.array(actionSchema).min(1, "Mindestens eine Aktion").max(MAX_ACTIONS).superRefine((a, c) => {
+    if (a.filter((x) => isClaudeStep(x.type)).length > MAX_CLAUDE_STEPS) c.addIssue({ code: "custom", message: `Höchstens ${MAX_CLAUDE_STEPS} Claude-Schritte pro Automation` });
+    const seen = new Set<string>();
+    for (const x of a) if (isClaudeStep(x.type)) { const o = (x as any).output as string; if (seen.has(o)) c.addIssue({ code: "custom", message: `Die Ergebnis-Variable „${o}“ wird von zwei Claude-Schritten verwendet` }); seen.add(o); }
+  }),
   maxPerHour: z.number().int().min(1).max(1000).default(DEFAULT_MAX_PER_HOUR),
+  maxPerDay: z.number().int().min(1).max(20000).default(DEFAULT_MAX_PER_DAY),
+  claudeMaxPerHour: z.number().int().min(1).max(200).default(DEFAULT_CLAUDE_PER_HOUR),
+  claudeMaxPerDay: z.number().int().min(1).max(2000).default(DEFAULT_CLAUDE_PER_DAY),
+  /** Ausdrückliche Zustimmung der Besitzerin/des Besitzers, dass Claude-Schritte ihr/sein Abo nutzen. undefined = unverändert. */
+  claudeConsent: z.boolean().optional(),
   enabled: z.boolean().optional(),
   templateId: z.string().max(40).nullish(),
 });
@@ -202,6 +247,7 @@ export function matchesTrigger(t: Trigger, eventType: string, payload: any): boo
     case "task.created": case "task.done": return !t.projectId || payload?.task?.project_id === t.projectId;
     case "customer.created": return t.kind === "any" || payload?.customer?.kind === t.kind;
     case "deal.stage": return !t.stage || payload?.deal?.stage === t.stage;
+    case "form.submitted": return !t.formId || payload?.form?.id === t.formId;
     default: return true;
   }
 }
@@ -303,6 +349,7 @@ export const TRIGGER_FIELDS: Record<TriggerType, FieldDef[]> = {
   "event.start": [f("event.title"), f("event.location"), f("event.start"), f("event.date", "date"), f("event.time"), f("event.all_day", "bool"), f("event.link")],
   "customer.created": [f("customer.name"), f("customer.kind"), f("customer.email"), f("customer.phone"), f("customer.city"), f("customer.source"), f("customer.link")],
   "deal.stage": [f("deal.title"), f("deal.stage"), f("deal.from_stage"), f("deal.value"), f("deal.value_cents", "number"), f("deal.probability", "number"), f("deal.link")],
+  "form.submitted": [f("form.name"), f("form.summary"), f("form.data"), f("form.submission_id", "id")],
   webhook: [f("webhook.body"), f("webhook.query")],
   schedule: [f("schedule.date", "date"), f("schedule.time"), f("schedule.weekday")],
 };
@@ -322,6 +369,8 @@ export function sampleEvent(t: TriggerType, now = new Date()): Record<string, an
     case "event.start": return { ...base, event: { title: "Kick-off mit Muster GmbH", location: "Büro Berlin", start: `${date} 10:00`, date, time: "10:00", all_day: false, link: "#/calendar" } };
     case "customer.created": return { ...base, customer: { id: "sample-cust", kind: "contact", name: "Erika Mustermann", email: "erika@muster.example", phone: "+49 30 123456", city: "Berlin", source: "Webseite", link: "#/crm" } };
     case "deal.stage": return { ...base, deal: { id: "sample-deal", title: "Relaunch Muster GmbH", stage: "gewonnen", from_stage: "verhandlung", value_cents: 1250000, value: "12.500,00 €", probability: 100, link: "#/crm" } };
+    case "form.submitted": return { ...base, form: { id: "sample-form", submission_id: "sample-sub", name: "Kontaktformular", data: { name: "Erika Mustermann", email: "erika@muster.example", nachricht: "Wir brauchen bis Ende des Monats ein Angebot für einen Relaunch (Budget ca. 15.000 €). Bitte meldet euch schnell." },
+      summary: "name: Erika Mustermann\nemail: erika@muster.example\nnachricht: Wir brauchen bis Ende des Monats ein Angebot für einen Relaunch (Budget ca. 15.000 €). Bitte meldet euch schnell." } };
     case "webhook": return { ...base, webhook: { body: { event: "order.created", customer: "Erika", total: 49.9, message: "Neue Bestellung #1001" }, query: {} } };
     case "schedule": return { ...base, schedule: { date, time, weekday: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][now.getUTCDay()] } };
   }
@@ -331,6 +380,7 @@ export const WEEKDAYS_DE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 export const eur = (cents: number, currency = "EUR") => { try { return new Intl.NumberFormat("de-DE", { style: "currency", currency }).format(cents / 100); } catch { return `${(cents / 100).toFixed(2)} ${currency}`; } };
 
 // ------------------------------------------------------------------ Serverseitige Vorlagen (für Claude-Werkzeug und Web)
+/** `toChannel` (nur in Vorlagen): Beim Anlegen wird der gewählte Kanal als Ziel des Entwurfs eingesetzt. */
 export interface Template { id: string; trigger: any; conditions?: any; actions: any[] }
 export const TEMPLATES: Template[] = [
   { id: "invoice_paid_thanks", trigger: { type: "invoice.paid" }, actions: [
@@ -365,5 +415,33 @@ export const TEMPLATES: Template[] = [
   ] },
   { id: "task_done_http", trigger: { type: "task.done" }, actions: [
     { type: "http", method: "POST", url: "https://example.com/hook", bodyMode: "json", body: "{\"task\":\"{{task.key}}\",\"title\":\"{{task.title}}\"}", headers: [] },
+  ] },
+  // ---- Mit Claude (Abo der Besitzerin/des Besitzers, Einwilligung nötig; Außenwirkung nur nach Freigabe)
+  { id: "ai_form_triage", trigger: { type: "form.submitted" }, actions: [
+    { type: "claude_classify", output: "bewertung", prompt: "Bewerte die folgende Anfrage aus unserem Kontaktformular für ein Agentur-/Dienstleistungsgeschäft nach Kaufabsicht und Dringlichkeit: heiß = konkreter Bedarf mit Budget oder Termin, warm = Interesse ohne klaren Zeitplan, kalt = vage, Spam oder kein Bezug.\n\nFormular: {{form.name}}\nAnfrage:\n{{form.summary}}",
+      labels: [{ value: "heiß", description: "konkreter Bedarf, Budget oder Termin genannt" }, { value: "warm", description: "echtes Interesse, aber kein klarer Zeitplan" }, { value: "kalt", description: "vage, Spam oder ohne Bezug zu unserem Angebot" }] },
+    { type: "task", title: "Anfrage ({{claude.bewertung.label}}): {{form.name}}", description: "Einschätzung von Claude: {{claude.bewertung.reason}}\n\n{{form.summary}}", assigneeId: "owner", dueInDays: 1, priority: 2 },
+    { type: "claude_draft", output: "entwurf", title: "Antwort auf Formularanfrage", recipient: "{{form.data.email}}", target: { kind: "none" },
+      prompt: "Schreibe einen kurzen, freundlichen und konkreten Antwortentwurf (Du/Sie passend zum Ton der Anfrage, höchstens 120 Wörter) auf die Anfrage {{form.summary}}. Stelle höchstens zwei Rückfragen und schlage einen Telefontermin vor. Sage keine Preise zu." },
+    { type: "notify", userIds: ["owner"], title: "Heiße Anfrage: {{form.name}}", body: "{{claude.bewertung.reason}}", runIf: { field: "claude.bewertung.label", op: "eq", value: "heiß" } },
+  ] },
+  { id: "ai_webhook_triage", trigger: { type: "webhook" }, actions: [
+    { type: "claude_classify", output: "dringlichkeit", prompt: "Ordne diese eingehende Support-Meldung eines externen Systems ein: dringend = Ausfall, Zahlungs- oder Datenproblem; normal = übliche Frage oder Wunsch; spam = Werbung oder Unsinn.\n\nMeldung: {{webhook.body.message}}",
+      labels: [{ value: "dringend", description: "Ausfall, Zahlungs- oder Datenproblem" }, { value: "normal", description: "übliche Frage oder Wunsch" }, { value: "spam", description: "Werbung oder Unsinn" }] },
+    { type: "message", channelId: "", text: "🚨 Dringende Meldung: {{webhook.body.message}}\nEinschätzung: {{claude.dringlichkeit.reason}}", runIf: { field: "claude.dringlichkeit.label", op: "eq", value: "dringend" } },
+    { type: "task", title: "Support: {{webhook.body.message}}", description: "Einschätzung von Claude ({{claude.dringlichkeit.label}}): {{claude.dringlichkeit.reason}}", assigneeId: "owner", dueInDays: 2, priority: 1, runIf: { field: "claude.dringlichkeit.label", op: "eq", value: "normal" } },
+  ] },
+  { id: "ai_overdue_dunning", trigger: { type: "invoice.overdue", daysAfter: 3, time: "08:00" }, actions: [
+    { type: "claude_draft", output: "erinnerung", title: "Zahlungserinnerung {{invoice.number}}", recipient: "{{invoice.email}}", target: { kind: "none" },
+      prompt: "Formuliere eine freundliche, sachliche Zahlungserinnerung (höchstens 90 Wörter, ohne Drohungen) zur Rechnung {{invoice.number}} über {{invoice.gross}} an {{invoice.customer}}. Sie war am {{invoice.due_date}} fällig. Bitte um Überweisung oder kurze Rückmeldung, falls sich die Zahlung gekreuzt hat." },
+    { type: "task", title: "Zahlungserinnerung freigeben: {{invoice.number}} ({{invoice.customer}})", description: "Claude hat einen Entwurf vorbereitet – bitte unter Automationen → Freigaben prüfen und senden.", assigneeId: "owner", dueInDays: 1, priority: 2 },
+  ] },
+  { id: "ai_new_customer_welcome", trigger: { type: "customer.created" }, actions: [
+    { type: "claude_draft", output: "begruessung", title: "Willkommen {{customer.name}}", recipient: "{{customer.email}}", target: { kind: "none" },
+      prompt: "Schreibe eine kurze, persönliche Willkommensnachricht (höchstens 80 Wörter) an {{customer.name}}, die gerade als neuer Kontakt angelegt wurde (Quelle: {{customer.source}}, Ort: {{customer.city}}). Biete ein kurzes Kennenlernen an. Erfinde keine Fakten über die Person." },
+  ] },
+  { id: "ai_message_reply", trigger: { type: "message", keywords: "anfrage, frage, problem, hilfe" }, actions: [
+    { type: "claude_draft", output: "antwort", title: "Antwortvorschlag für {{message.author_name}}", recipient: "{{message.author_name}}", target: { kind: "none" }, toChannel: true,
+      prompt: "Fasse die Nachricht in einem Satz zusammen und schlage dann eine hilfreiche, höfliche Antwort vor (höchstens 100 Wörter). Nachricht von {{message.author_name}} in #{{message.channel_name}}: {{message.content}}" },
   ] },
 ];

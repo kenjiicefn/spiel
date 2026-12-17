@@ -11,6 +11,7 @@ import { playUi } from "../design/sounds";
 import { ImportSessionButton } from "./ClaudeSessions";
 import { CodeCard } from "./CodeCards";
 import { CodeHeaderButton } from "./CodeHeaderButton";
+import { AgentPicker } from "../modules/agents/Picker";
 
 type Abo = { runId: string; state: "queued" | "running" | "done" | "cancelled" | "error" | "continued"; requester: string; requesterName?: string; activity?: string; ms?: number; tools?: number; trigger?: string };
 
@@ -116,6 +117,7 @@ export function NewChatButton({ channelId }: { channelId: string }) {
   };
   return (
     <>
+      <AgentPicker channelId={channelId} />
       <CodeHeaderButton channelId={channelId} />
       <ImportSessionButton channelId={channelId} />
       <IconButton label={t("chatClaudeAbo.neuer_chat_mit_claude")} onClick={go} disabled={busy}><SquarePen size={18} /></IconButton>

@@ -24,6 +24,7 @@ import { useVoice } from "./voice";
 import UploadTray from "./components/UploadTray";
 import VoiceBar from "./components/VoiceBar";
 import { Toaster, ConfirmHost } from "./components/ui";
+import AssistHost from "./modules/assist/host";
 import { Logo } from "./design/Logo";
 import { PageTransition, motion, AnimatePresence, spring, tween, DUR } from "./design/motion";
 import CommandPalette from "./components/CommandPalette";
@@ -84,6 +85,7 @@ export default function App() {
       {state === "auth" || !me ? <Auth onDone={boot} /> : <Shell />}
       <Toaster />
       <ConfirmHost />
+      <AssistHost />
     </>
   );
 }

@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { createPortal } from "react-dom";
 import {
   Search, Hash, Home, Plus, UserPlus, Settings, SunMoon, Volume2, VolumeX, Keyboard, LogOut, Sparkles, Users, Compass,
-  PanelRight, CornerDownLeft, MessageCircle, Server, TriangleAlert, RotateCw, SearchX, History, X, Zap, NotebookPen, PenSquare, type LucideIcon, DatabaseBackup, ArchiveRestore,
+  Bot, PanelRight, CornerDownLeft, MessageCircle, Server, TriangleAlert, RotateCw, SearchX, History, X, Zap, NotebookPen, PenSquare, type LucideIcon, DatabaseBackup, ArchiveRestore,
 } from "lucide-react";
 import { useStore, can, P } from "../store";
 import { api, closeSocket } from "../api";
@@ -25,6 +25,7 @@ import { PreviewPane } from "../search/Preview";
 import { openHit } from "../search/open";
 import { loadRecent, pushRecent, clearRecent, type RecentEntry } from "../search/recent";
 import { runQuick, QUICK_META } from "../search/quick";
+import { openAssist } from "../modules/assist/host";
 
 type Item = {
   id: string;
@@ -114,10 +115,19 @@ function useItems(): Item[] {
       id: `auto-new:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("automations.new"), subtitle: `${tr("automations.title")} · ${hubGuild.name}`, keywords: "automation automationen workflow neu erstellen trigger",
       icon: <Tile icon={Zap} color="#14c8a8" />, run: () => { try { sessionStorage.setItem("nexus.automations.new", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:automations"); }, rank: cur ? 40 : 205,
     });
+    if (hubGuild) items.push({
+      id: `auto-ai:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("automations.palette.ai"), subtitle: `${tr("automations.title")} · ${hubGuild.name}`, keywords: "automation claude ki ai vorlage vorlagen freigabe bewerten entwurf",
+      icon: <Tile icon={Zap} color="#d97757" />, run: () => { try { sessionStorage.setItem("nexus.automations.templatesAi", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:automations"); }, rank: cur ? 41 : 206,
+    });
 
     if (hubGuild) items.push({
       id: `meeting-new:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("meetings.new"), subtitle: `${tr("meetings.title")} · ${hubGuild.name}`, keywords: "besprechung meeting protokoll neu transkript",
       icon: <Tile icon={NotebookPen} color="#e0527a" />, run: () => { try { sessionStorage.setItem("nexus.meetings.new", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:meetings"); }, rank: cur ? 41 : 206,
+    });
+
+    if (hubGuild) items.push({
+      id: `agent-new:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("agents.cmd_new"), subtitle: `${tr("agents.title")} · ${hubGuild.name}`, keywords: "agent agenten claude vertrieb buchhaltung support rolle neu anlegen",
+      icon: <Tile icon={Bot} color="#d97757" />, run: () => { try { sessionStorage.setItem("nexus.agents.new", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:agents"); }, rank: cur ? 42 : 207,
     });
 
     if (hubGuild) items.push({
@@ -177,6 +187,12 @@ function useItems(): Item[] {
     if (cur) A("members", memberListOpen ? tr("commandPalette.mitgliederliste_ausblenden") : tr("commandPalette.mitgliederliste_einblenden"), <Tile icon={PanelRight} />, () => useStore.setState({ memberListOpen: !memberListOpen }), { keywords: "mitglieder leiste", rank: 150 });
     if (cur && can(cur.permissions, P.MANAGE_DATA)) {
       (["task", "company", "event", "deal", "contact"] as const).forEach((k, n) => A(`quick:${k}`, QUICK_META[k].title, <Tile icon={Zap} color="#ff9f0a" />, () => {}, { fill: `${QUICK_META[k].title}: `, subtitle: QUICK_META[k].placeholder, keywords: QUICK_META[k].keywords, rank: 110 + n }));
+    }
+    if (cur && can(cur.permissions, P.USE_CLAUDE)) {
+      const ch = cur.channels.find((c: any) => c.id === channelId);
+      if (ch && ch.type !== "category") A("assist-chat", tr("assist.cmd_chat"), <Tile icon={Sparkles} color="#d97757" />, () => openAssist(cur.id, { action: "chat.thread_summary", ref: { channel_id: ch.id } }), { subtitle: `#${ch.name}`, keywords: "claude zusammenfassen thread kanal unterhaltung assist", rank: 120 });
+      A("assist-plan", tr("assist.cmd_plan"), <Tile icon={Sparkles} color="#d97757" />, () => openAssist(cur.id, { action: "task.weekplan" }), { subtitle: cur.name, keywords: "claude wochenplan aufgaben planen assist", rank: 121 });
+      A("assist-report", tr("assist.cmd_report"), <Tile icon={Sparkles} color="#d97757" />, () => openAssist(cur.id, { action: "report.weekly", params: { preset: "last_week" } }), { subtitle: cur.name, keywords: "claude wochenbericht bericht kennzahlen assist", rank: 122 });
     }
     A("claude", "Mit Claude chatten", <Tile icon={Sparkles} color="#d97757" />, async () => {
       const r = await api("/dms", { body: { userIds: ["claude"] } }); await useStore.getState().loadDms(); select(null, r.id);

@@ -3,7 +3,7 @@
 // unter src/modules/<id>/View.tsx und bekommt { guild } als Props.
 import { t } from "../i18n";
 import { lazy, Suspense, type ComponentType } from "react";
-import { LayoutDashboard, CheckSquare, Users2, Receipt, CalendarDays, Plug, Megaphone, Users, FileInput, BarChart3, Zap, NotebookPen, Mail, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, CheckSquare, Users2, Receipt, CalendarDays, Plug, Megaphone, Users, FileInput, BarChart3, Zap, NotebookPen, Mail, Bot, type LucideIcon } from "lucide-react";
 import { Spinner } from "../components/ui";
 
 export type HubModule = { id: string; label: string; icon: LucideIcon; color: string; view: ComponentType<{ guild: any }> };
@@ -23,6 +23,7 @@ export const HUB_MODULES: HubModule[] = [
   { id: "forms", label: t("forms.titel"), icon: FileInput, color: "#ac8e68", view: L(() => import("./forms/View")) },
   { id: "automations", label: t("automations.title"), icon: Zap, color: "#14c8a8", view: L(() => import("./automations/View")) },
   { id: "meetings", label: t("meetings.title"), icon: NotebookPen, color: "#e0527a", view: L(() => import("./meetings/View")) },
+  { id: "agents", label: t("agents.title"), icon: Bot, color: "#d97757", view: L(() => import("./agents/View")) },
   { id: "connectors", label: t("connectorsView.konnektoren"), icon: Plug, color: "#64d2ff", view: L(() => import("./connectors/View")) },
 ];
 

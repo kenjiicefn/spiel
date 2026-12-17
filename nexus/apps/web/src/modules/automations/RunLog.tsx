@@ -37,6 +37,8 @@ export function StepList({ steps }: { steps: Step[] }) {
                 {bad ? <X size={14} className="text-danger" aria-label={t("automations.status.error")} /> : skip ? <MinusCircle size={14} className="text-fg-subtle" aria-label={t("automations.status.skipped")} /> : <Check size={14} className="text-ok" aria-label={t("automations.status.ok")} />}
                 {s.ms > 0 && <span className="text-[11.5px] text-fg-subtle tabular-nums">{s.ms} ms</span>}</div>
               <div className={cx("break-words", bad ? "text-danger" : "text-fg-muted")}>{s.message}</div>
+              {s.detail && <details className="mt-1 text-[12.5px]"><summary className="cursor-pointer text-fg-muted min-h-[28px] inline-flex items-center">{t("automations.log.detail")}</summary>
+                <pre className="mt-1 p-2.5 rounded-lg bg-bg-2 overflow-auto max-h-56 text-[12px] whitespace-pre-wrap break-words font-sans" data-step-detail>{s.detail}</pre></details>}
             </div>
           </li>);
       })}

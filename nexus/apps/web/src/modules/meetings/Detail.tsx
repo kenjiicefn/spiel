@@ -10,6 +10,7 @@ import { openTarget } from "../../deeplink";
 import { playUi } from "../../design/sounds";
 import { COLOR, consentLabel, fmtClock, fmtSpan, splitHits, type MeetingDetail, type MeetingSummary } from "./shared";
 import { PublishDialog, TasksDialog, TranscriptDialog } from "./Dialogs";
+import { AssistMenu } from "../assist/AssistMenu";
 
 const Section = ({ title, icon, children, testid }: { title: string; icon?: React.ReactNode; children: React.ReactNode; testid?: string }) => (
   <section className="surface p-4 rounded-2xl" data-testid={testid}>
@@ -101,6 +102,7 @@ export default function Detail({ gid, id, q, onGone, onChanged }: { gid: string;
               </Button>
               {s && s.tasks.length > 0 && <Button size="sm" kind="secondary" icon={<CheckSquare size={14} />} onClick={() => setDlg("tasks")} data-testid="btn-tasks">{t("meetings.tasks_btn", { count: openTasks })}</Button>}
               {s && <Button size="sm" kind="secondary" icon={<BookOpen size={14} />} onClick={() => setDlg("publish")} data-testid="btn-publish">{t("meetings.pub_btn")}</Button>}
+              {d.status === "ended" && d.segment_count > 0 && <AssistMenu guildId={gid} testId="assist-meeting" items={[{ action: "meeting.tasks", ref: { meeting_id: d.id } }]} />}
               {d.can_contribute && <Button size="sm" kind="secondary" icon={<FilePlus2 size={14} />} onClick={() => setDlg("paste")} data-testid="btn-paste">{t("meetings.tr_title")}</Button>}
               {d.is_creator && d.status === "live" && <Button size="sm" kind="secondary" icon={<Square size={13} />} onClick={() => act("end", () => api(`/meetings/${d.id}/end`, { body: {} }))}>{t("meetings.end")}</Button>}
               <div className="flex-1" />

@@ -10,6 +10,7 @@ import { useHubUpdates } from "../tasks/shared";
 import { MOBILE_HEADER } from "../crm/shared";
 import { playUi } from "../../design/sounds";
 import { VIZ_CSS } from "./charts";
+import { AssistMenu } from "../assist/AssistMenu";
 import { TileCard } from "./Tile";
 import { NewDashboardDialog, ScheduleDialog, ShareDialog, TileDialog } from "./Dialogs";
 import { PRESETS, exportCsv, fmtSpan, isResult, presetLabel, type Cell, type Dashboard, type MetricInfo, type Preset, type RangeInfo, type Template, type Tile } from "./shared";
@@ -133,6 +134,7 @@ export default function ReportsView({ guild }: { guild: any }) {
         subtitle={dash ? (editing ? t("reports.bearbeiten_sub") : range ? `${fmtSpan(range)} · ${t("reports.vergleich_mit", { span: fmtSpan(range.prev) })}` : dash.name) : t("reports.untertitel")}
         actions={
           <>
+            {!editing && <AssistMenu guildId={guild.id} kind="glass" testId="assist-reports" items={[{ action: "report.weekly" }]} />}
             {!editing && <Button kind="glass" size="sm" icon={<Plus size={15} />} onClick={() => setDialog("new")}>{t("reports.neues_dashboard")}</Button>}
             {dash && !editing && (
               <>

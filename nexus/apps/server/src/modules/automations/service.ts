@@ -6,16 +6,18 @@ import { guildPerms, forbid, notFound, bad, channelPerms } from "../../lib/acces
 import { P, has } from "../../lib/perms.js";
 import { emitToGuild } from "../../lib/realtime.js";
 import { audit } from "../../lib/access.js";
+import { hasAbo } from "../../lib/claudeAbo.js";
 import {
-  automationInput, nextSchedule, fieldsFor, type Action, type AutomationInput, type Trigger, type TriggerType,
+  automationInput, nextSchedule, fieldsFor, isClaudeStep, type Action, type AutomationInput, type Trigger, type TriggerType,
 } from "./logic.js";
+import { undefinedClaudeVars } from "./claudeSteps.js";
 
 export const MASK = "••••••";
 export const changed = (gid: string, extra: Record<string, unknown> = {}) => emitToGuild(gid, "hub:update", { guildId: gid, module: "automations", ...extra });
 
 export interface FlowRow {
   id: string; guild_id: string; owner_id: string; name: string; description: string; enabled: boolean; trigger: Trigger; conditions: any; actions: any[];
-  max_per_hour: number; webhook_token: string | null; template_id: string | null; paused_reason: string | null; armed_at: Date; last_scheduled_at: Date | null;
+  max_per_hour: number; max_per_day: number; claude_max_per_hour: number; claude_max_per_day: number; claude_consent_at: Date | null; claude_consent_by: string | null; webhook_token: string | null; template_id: string | null; paused_reason: string | null; armed_at: Date; last_scheduled_at: Date | null;
   run_count: number; error_count: number; last_run_at: Date | null; last_status: string | null; last_error: string | null; created_at: Date; updated_at: Date;
 }
 
@@ -80,6 +82,15 @@ export async function validateDefinition(gid: string, owner: string, def: Automa
   for (const r of def.conditions.rules) {
     if (!roots.has(r.field.split(".")[0])) throw bad(`Bedingung: Feld „${r.field}“ gibt es bei diesem Auslöser nicht`);
   }
+  if (def.trigger.type === "form.submitted" && def.trigger.formId) {
+    const [f] = await sql`SELECT 1 FROM forms WHERE id = ${def.trigger.formId} AND guild_id = ${gid}`;
+    if (!f) throw bad("Auslöser: Formular nicht gefunden");
+  }
+  const claudeRoots = new Set([...roots, "claude"]);
+  def.actions.forEach((a: any, k) => {
+    if (a.runIf && !claudeRoots.has(a.runIf.field.split(".")[0])) throw bad(`Aktion ${k + 1}: Die Bedingung des Schritts nutzt das Feld „${a.runIf.field}“, das es bei diesem Auslöser nicht gibt`);
+  });
+  for (const u of undefinedClaudeVars(def.actions)) throw bad(`Aktion ${u.step + 1}: Die Variable {{${u.path}}} wird erst von einem späteren Schritt (oder gar nicht) erzeugt – Claude-Schritte müssen davor stehen`);
   let i = 0;
   for (const a of def.actions) {
     i++;
@@ -89,6 +100,8 @@ export async function validateDefinition(gid: string, owner: string, def: Automa
       await checkChannel(owner, gid, a.channelId, P.SEND_MESSAGES, label);
       if (!has(perms, P.USE_CLAUDE)) throw forbid(`${label}: Du darfst Claude hier nicht nutzen`);
     }
+    if (isClaudeStep(a.type) && !has(perms, P.USE_CLAUDE)) throw forbid(`${label}: Du darfst Claude hier nicht nutzen`);
+    if (a.type === "claude_draft" && a.target.kind === "channel") await checkChannel(owner, gid, a.target.channelId, P.SEND_MESSAGES, `${label} (Ziel-Kanal)`);
     if (a.type === "task") {
       if (!has(perms, P.MANAGE_DATA)) throw forbid(`${label}: Du darfst keine Aufgaben anlegen`);
       if (a.projectId) { const [p] = await sql`SELECT 1 FROM projects WHERE id = ${a.projectId} AND guild_id = ${gid}`; if (!p) throw bad(`${label}: Projekt nicht gefunden`); }
@@ -114,18 +127,27 @@ export async function validateDefinition(gid: string, owner: string, def: Automa
 }
 
 // ------------------------------------------------------------------ Serialisierung
-export async function serialize(r: FlowRow, viewerId: string, o: { detail?: boolean; names?: Map<string, string> } = {}) {
+export async function serialize(r: FlowRow, viewerId: string, o: { detail?: boolean; names?: Map<string, string>; usage?: { hour: number; day: number } | null } = {}) {
+  if (o.detail && o.usage === undefined && r.actions.some((a: any) => isClaudeStep(a.type))) o = { ...o, usage: await claudeUsage(r.id) };
   const mine = r.owner_id === viewerId;
   const [owner] = o.names ? [{ display_name: o.names.get(r.owner_id) ?? "?" }] : await sql`SELECT display_name FROM users WHERE id = ${r.owner_id}`;
   const next = r.enabled && r.trigger.type === "schedule" ? nextSchedule(r.trigger, new Date(), r.last_scheduled_at) : null;
   return {
     id: r.id, guildId: r.guild_id, name: r.name, description: r.description, enabled: r.enabled, trigger: r.trigger, conditions: r.conditions,
     actions: o.detail ? publicActions(r.actions, mine) : r.actions.map((a: any) => ({ id: a.id, type: a.type })),
-    maxPerHour: r.max_per_hour, ownerId: r.owner_id, ownerName: owner?.display_name ?? "?", mine, templateId: r.template_id, pausedReason: r.paused_reason,
+    maxPerHour: r.max_per_hour, maxPerDay: r.max_per_day, claudeMaxPerHour: r.claude_max_per_hour, claudeMaxPerDay: r.claude_max_per_day,
+    claudeConsent: !!r.claude_consent_at, claudeConsentAt: r.claude_consent_at, hasClaudeSteps: r.actions.some((a: any) => isClaudeStep(a.type)),
+    claudeUsage: o.usage ?? null, ownerId: r.owner_id, ownerName: owner?.display_name ?? "?", mine, templateId: r.template_id, pausedReason: r.paused_reason,
     runCount: r.run_count, errorCount: r.error_count, lastRunAt: r.last_run_at, lastStatus: r.last_status, lastError: r.last_error,
     hasWebhook: !!r.webhook_token, nextRun: next, createdAt: r.created_at, updatedAt: r.updated_at,
   };
 }
+
+export async function claudeUsage(fid: string): Promise<{ hour: number; day: number }> {
+  const [u] = await sql`SELECT (count(*) FILTER (WHERE at > now() - interval '1 hour'))::int AS hour, count(*)::int AS day FROM flow_claude_calls WHERE automation_id = ${fid} AND at > now() - interval '1 day'`;
+  return { hour: u?.hour ?? 0, day: u?.day ?? 0 };
+}
+export const hasClaudeSteps = (actions: any[]) => actions.some((a) => isClaudeStep(a.type));
 
 // ------------------------------------------------------------------ CRUD
 export async function list(gid: string, viewerId: string) {
@@ -143,10 +165,14 @@ export async function create(gid: string, uid: string, raw: unknown) {
   await validateDefinition(gid, uid, def);
   const fid = id();
   const hookToken = def.trigger.type === "webhook" ? seal(token(24)) : null;
-  await sql`INSERT INTO flow_automations (id, guild_id, owner_id, name, description, enabled, trigger, conditions, actions, max_per_hour, webhook_token, template_id, armed_at, last_scheduled_at)
+  const consent = !!def.claudeConsent && hasClaudeSteps(def.actions);
+  if (def.enabled) await assertCanEnable(uid, def.actions, consent);
+  await sql`INSERT INTO flow_automations (id, guild_id, owner_id, name, description, enabled, trigger, conditions, actions, max_per_hour, max_per_day, claude_max_per_hour, claude_max_per_day,
+      claude_consent_at, claude_consent_by, webhook_token, template_id, armed_at, last_scheduled_at)
     VALUES (${fid}, ${gid}, ${uid}, ${def.name}, ${def.description}, ${!!def.enabled}, ${sql.json(def.trigger as any)}, ${sql.json(def.conditions as any)},
-      ${sql.json(sealActions(def.actions) as any)}, ${def.maxPerHour}, ${hookToken}, ${def.templateId ?? null}, now(), now())`;
-  await audit(gid, uid, "automation.create", fid, { name: def.name, trigger: def.trigger.type });
+      ${sql.json(sealActions(def.actions) as any)}, ${def.maxPerHour}, ${def.maxPerDay}, ${def.claudeMaxPerHour}, ${def.claudeMaxPerDay}, ${consent ? sql`now()` : null}, ${consent ? uid : null},
+      ${hookToken}, ${def.templateId ?? null}, now(), now())`;
+  await audit(gid, uid, "automation.create", fid, { name: def.name, trigger: def.trigger.type, claude: hasClaudeSteps(def.actions), consent });
   changed(gid, { id: fid });
   return getRow(fid);
 }
@@ -157,18 +183,34 @@ export async function update(fid: string, uid: string, raw: unknown) {
   await requireManage(uid, row.guild_id);
   const def = automationInput.parse(raw);
   await validateDefinition(row.guild_id, uid, def);
-  const enabled = def.enabled ?? row.enabled;
+  let enabled = def.enabled ?? row.enabled;
+  // Einwilligung: true erteilt, false widerruft (pausiert dann), nicht gesetzt lässt sie unverändert
+  const ai = hasClaudeSteps(def.actions);
+  const hadConsent = !!row.claude_consent_at && row.claude_consent_by === uid;
+  const consent = !ai ? false : def.claudeConsent === undefined ? hadConsent : def.claudeConsent;
+  let pausedReason = enabled ? null : row.paused_reason;
+  if (ai && hadConsent && !consent && enabled) { enabled = false; pausedReason = "Einwilligung zur Nutzung des Claude-Abos widerrufen – Claude-Schritte laufen nicht mehr."; }
+  if (enabled && !row.enabled) await assertCanEnable(uid, def.actions, consent);
   const hookToken = def.trigger.type === "webhook" ? (row.webhook_token ?? seal(token(24))) : null;
   await sql`UPDATE flow_automations SET name = ${def.name}, description = ${def.description}, trigger = ${sql.json(def.trigger as any)}, conditions = ${sql.json(def.conditions as any)},
-    actions = ${sql.json(sealActions(def.actions, unsealPrev(row.actions)) as any)}, max_per_hour = ${def.maxPerHour}, webhook_token = ${hookToken}, enabled = ${enabled},
-    paused_reason = ${enabled ? null : row.paused_reason}, armed_at = ${enabled && !row.enabled ? sql`now()` : sql`armed_at`}, last_scheduled_at = ${enabled && !row.enabled ? sql`now()` : sql`last_scheduled_at`},
+    actions = ${sql.json(sealActions(def.actions, unsealPrev(row.actions)) as any)}, max_per_hour = ${def.maxPerHour}, max_per_day = ${def.maxPerDay},
+    claude_max_per_hour = ${def.claudeMaxPerHour}, claude_max_per_day = ${def.claudeMaxPerDay},
+    claude_consent_at = ${consent ? (hadConsent ? sql`claude_consent_at` : sql`now()`) : null}, claude_consent_by = ${consent ? uid : null},
+    webhook_token = ${hookToken}, enabled = ${enabled}, paused_reason = ${pausedReason}, armed_at = ${enabled && !row.enabled ? sql`now()` : sql`armed_at`}, last_scheduled_at = ${enabled && !row.enabled ? sql`now()` : sql`last_scheduled_at`},
     updated_at = now() WHERE id = ${fid}`;
-  await audit(row.guild_id, uid, "automation.update", fid, { name: def.name });
+  await audit(row.guild_id, uid, "automation.update", fid, { name: def.name, ...(consent !== hadConsent ? { claudeConsent: consent } : {}) });
   changed(row.guild_id, { id: fid });
   return getRow(fid);
 }
 /** Die gespeicherten Aktionen sind bereits versiegelt; `sealActions` braucht sie nur, um MASK-Werte zu übernehmen. */
 const unsealPrev = (actions: any[]) => actions as Action[];
+
+/** Claude-Schritte dürfen nur laufen, wenn die Besitzerin/der Besitzer zugestimmt hat und ihr/sein Abo verbunden ist – sonst nicht aktivierbar (klare Meldung). */
+export async function assertCanEnable(uid: string, actions: any[], consent: boolean) {
+  if (!hasClaudeSteps(actions)) return;
+  if (!consent) throw bad("Diese Automation enthält Claude-Schritte. Aktiviere sie erst, nachdem du im Editor unter „Claude“ zugestimmt hast, dass dein Claude-Abo dafür genutzt wird.");
+  if (!(await hasAbo(uid))) throw bad("Für die Claude-Schritte ist dein Claude-Abo nötig – verbinde es unter Einstellungen → Claude über mein Abo.");
+}
 
 export async function setEnabled(fid: string, uid: string, enabled: boolean) {
   const row = await getRow(fid);
@@ -178,6 +220,7 @@ export async function setEnabled(fid: string, uid: string, enabled: boolean) {
   if (enabled) {
     if (!mine) throw forbid("Nur die Besitzerin oder der Besitzer darf aktivieren. Übernimm die Automation zuerst.");
     if (!has(perms, P.MANAGE_CONNECTORS)) throw forbid("Du brauchst das Recht „Konnektoren & Automationen verwalten“");
+    await assertCanEnable(uid, row.actions, !!row.claude_consent_at && row.claude_consent_by === uid);
   } else if (!mine && !has(perms, P.MANAGE_CONNECTORS) && !canModerate(perms)) throw forbid();
   await sql`UPDATE flow_automations SET enabled = ${enabled}, paused_reason = ${enabled ? null : mine ? null : "Von anderer Person pausiert"},
     armed_at = ${enabled && !row.enabled ? sql`now()` : sql`armed_at`}, last_scheduled_at = ${enabled && !row.enabled ? sql`now()` : sql`last_scheduled_at`}, updated_at = now() WHERE id = ${fid}`;
@@ -201,7 +244,7 @@ export async function takeOver(fid: string, uid: string) {
   const row = await getRow(fid);
   const perms = await guildPerms(uid, row.guild_id);
   if (!canModerate(perms) || !has(perms, P.MANAGE_CONNECTORS)) throw forbid("Dafür brauchst du „Server verwalten“ und „Konnektoren & Automationen verwalten“");
-  await sql`UPDATE flow_automations SET owner_id = ${uid}, enabled = false, paused_reason = 'Übernommen – bitte prüfen und aktivieren', updated_at = now() WHERE id = ${fid}`;
+  await sql`UPDATE flow_automations SET owner_id = ${uid}, enabled = false, paused_reason = 'Übernommen – bitte prüfen und aktivieren', claude_consent_at = NULL, claude_consent_by = NULL, updated_at = now() WHERE id = ${fid}`;
   await audit(row.guild_id, uid, "automation.takeover", fid, { from: row.owner_id });
   changed(row.guild_id, { id: fid });
   return getRow(fid);
@@ -212,7 +255,34 @@ export async function duplicate(fid: string, uid: string, name?: string) {
   await requireManage(uid, row.guild_id);
   const mine = row.owner_id === uid;
   const actions = unsealActions(row.actions).map((a: any) => a.type === "http" && !mine ? { ...a, url: "https://example.com/hook", headers: [] } : a);
-  return create(row.guild_id, uid, { name: (name ?? `${row.name} (Kopie)`).slice(0, 80), description: row.description, trigger: row.trigger, conditions: row.conditions, actions, maxPerHour: row.max_per_hour, enabled: false, templateId: row.template_id });
+  return create(row.guild_id, uid, { name: (name ?? `${row.name} (Kopie)`).slice(0, 80), description: row.description, trigger: row.trigger, conditions: row.conditions, actions, maxPerHour: row.max_per_hour, maxPerDay: row.max_per_day, claudeMaxPerHour: row.claude_max_per_hour, claudeMaxPerDay: row.claude_max_per_day, enabled: false, templateId: row.template_id });
+}
+
+/** Einwilligung erteilen/widerrufen (nur Besitzerin/Besitzer). Widerruf pausiert die Automation sofort. */
+export async function setClaudeConsent(fid: string, uid: string, consent: boolean) {
+  const row = await getRow(fid);
+  if (row.owner_id !== uid) throw forbid("Nur die Besitzerin oder der Besitzer entscheidet über die Nutzung des eigenen Claude-Abos");
+  await requireManage(uid, row.guild_id);
+  if (!hasClaudeSteps(row.actions)) throw bad("Diese Automation enthält keine Claude-Schritte");
+  if (consent) await sql`UPDATE flow_automations SET claude_consent_at = now(), claude_consent_by = ${uid}, updated_at = now() WHERE id = ${fid}`;
+  else await sql`UPDATE flow_automations SET claude_consent_at = NULL, claude_consent_by = NULL, enabled = false,
+    paused_reason = ${row.enabled ? "Einwilligung zur Nutzung des Claude-Abos widerrufen – Claude-Schritte laufen nicht mehr." : row.paused_reason}, updated_at = now() WHERE id = ${fid}`;
+  await audit(row.guild_id, uid, consent ? "automation.claude.consent" : "automation.claude.revoke", fid);
+  changed(row.guild_id, { id: fid });
+  return getRow(fid);
+}
+/** Widerruft alle Einwilligungen der Person (in allen Servern) und pausiert betroffene Automationen. */
+export async function revokeAllClaudeConsents(uid: string): Promise<number> {
+  const rows = await sql`UPDATE flow_automations SET claude_consent_at = NULL, claude_consent_by = NULL,
+    paused_reason = CASE WHEN enabled THEN 'Einwilligung zur Nutzung des Claude-Abos widerrufen – Claude-Schritte laufen nicht mehr.' ELSE paused_reason END,
+    enabled = false, updated_at = now()
+    WHERE owner_id = ${uid} AND claude_consent_at IS NOT NULL RETURNING id, guild_id`;
+  for (const r of rows as any[]) { await audit(r.guild_id, uid, "automation.claude.revoke", r.id); changed(r.guild_id, { id: r.id }); }
+  return rows.length;
+}
+export async function countClaudeConsents(uid: string): Promise<number> {
+  const [r] = await sql`SELECT count(*)::int AS n FROM flow_automations WHERE owner_id = ${uid} AND claude_consent_at IS NOT NULL`;
+  return r?.n ?? 0;
 }
 
 // ------------------------------------------------------------------ Webhook-Token

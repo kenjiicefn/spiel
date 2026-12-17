@@ -17,16 +17,18 @@ import { safeRequest, assertPublicUrl } from "../integrations/safeHttp.js";
 import { keyPrefix } from "../work/logic.js";
 import { emitToGuild } from "../../lib/realtime.js";
 import {
-  type Action, type Trigger, evalConditions, loopBlock, render, clipEvent, KEEP_RUNS, FORBIDDEN_HEADERS, addDays, localDateTime, stringify,
+  type Action, type Trigger, evalConditions, loopBlock, render, clipEvent, KEEP_RUNS, FORBIDDEN_HEADERS, addDays, localDateTime, stringify, isClaudeStep,
 } from "./logic.js";
 import { type FlowRow, unsealActions, changed } from "./service.js";
+import { PauseAutomation, evalRunIf } from "./claudeSteps.js";
+import { doClaudeRun, doClaudeClassify, doClaudeDraft, CLAUDE_STEP_TIMEOUT, type StepOut } from "./claudeRunner.js";
 
 /** Kontext der laufenden Kette: Nachrichten/Datenbank-Trigger, die eine Aktion auslöst, erben Tiefe und Kette (Schleifenschutz). */
 export const flowCtx = new AsyncLocalStorage<{ depth: number; chain: string[] }>();
 
 export interface FlowEvent { type: string; payload: Record<string, any>; depth: number; chain: string[] }
 export interface RunOpts { test?: boolean; dry?: boolean; now?: Date }
-export interface Step { i: number; id: string; type: string; status: "ok" | "error" | "skipped"; message: string; ms: number }
+export interface Step { i: number; id: string; type: string; status: "ok" | "error" | "skipped"; message: string; ms: number; detail?: string }
 export interface RunResult { runId: string; status: "ok" | "error" | "skipped" | "limited" | "blocked"; steps: Step[]; error: string | null; conditions?: ReturnType<typeof evalConditions>["results"] }
 
 const ACTION_TIMEOUT = 30_000;
@@ -38,7 +40,7 @@ const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e)).slic
 /** Fehlertexte dürfen keine URLs-mit-Geheimnissen enthalten. */
 const scrub = (s: string) => s.replace(/https?:\/\/[^\s"')]+/g, (u) => { try { const x = new URL(u); return `${x.protocol}//${x.host}/…`; } catch { return "…"; } });
 
-interface ActionCtx { a: FlowRow; owner: string; gid: string; data: Record<string, any>; dry: boolean; now: Date; depth: number; chain: string[] }
+export interface ActionCtx { a: FlowRow; owner: string; gid: string; data: Record<string, any>; dry: boolean; now: Date; depth: number; chain: string[]; runId?: string; claudeSteps?: number }
 
 // ------------------------------------------------------------------ Aktionen
 async function checkTextChannel(c: ActionCtx, channelId: string, bit: number) {
@@ -49,7 +51,7 @@ async function checkTextChannel(c: ActionCtx, channelId: string, bit: number) {
   return channel;
 }
 
-async function ensureBot(a: FlowRow) {
+export async function ensureBot(a: Pick<FlowRow, "id" | "name">) {
   const bid = `flow_${a.id}`;
   await sql`INSERT INTO users (id, username, display_name, is_bot) VALUES (${bid}, ${bid}, ${a.name.slice(0, 80)}, true)
     ON CONFLICT (id) DO UPDATE SET display_name = EXCLUDED.display_name`;
@@ -177,15 +179,15 @@ async function doHttp(c: ActionCtx, act: Extract<Action, { type: "http" }>): Pro
   return `${shown} → HTTP ${r.status}`;
 }
 
-const RUNNERS: { [K in Action["type"]]: (c: ActionCtx, a: Extract<Action, { type: K }>) => Promise<string> } = {
+const RUNNERS: { [K in Action["type"]]: (c: ActionCtx, a: Extract<Action, { type: K }>) => Promise<string | StepOut> } = {
   message: doMessage, task: doTask, notify: doNotify, connector: doConnector, claude: doClaude, http: doHttp,
+  claude_run: doClaudeRun, claude_classify: doClaudeClassify, claude_draft: doClaudeDraft,
 };
 
 // ------------------------------------------------------------------ Lauf
 const lastSkipLog = new Map<string, number>();
 
-async function record(a: FlowRow, ev: FlowEvent, opts: RunOpts, status: RunResult["status"], steps: Step[], error: string | null, started: Date): Promise<string> {
-  const rid = id();
+async function record(a: FlowRow, ev: FlowEvent, opts: RunOpts, status: RunResult["status"], steps: Step[], error: string | null, started: Date, rid: string): Promise<string> {
   await sql`INSERT INTO flow_runs (id, automation_id, guild_id, status, test, dry, trigger_type, depth, event, steps, error, started_at, finished_at)
     VALUES (${rid}, ${a.id}, ${a.guild_id}, ${status}, ${!!opts.test}, ${!!opts.dry}, ${ev.type}, ${ev.depth}, ${sql.json(clipEvent(ev.payload) as any)}, ${sql.json(steps as any)},
       ${error ? scrub(error).slice(0, 500) : null}, ${started}, now())`;
@@ -204,18 +206,20 @@ async function record(a: FlowRow, ev: FlowEvent, opts: RunOpts, status: RunResul
 export async function executeAutomation(a: FlowRow, ev: FlowEvent, opts: RunOpts = {}): Promise<RunResult> {
   const started = new Date();
   const now = opts.now ?? started;
+  const runId = id();
   const fin = async (status: RunResult["status"], steps: Step[], error: string | null, conditions?: RunResult["conditions"]): Promise<RunResult> =>
-    ({ runId: await record(a, ev, opts, status, steps, error, started), status, steps, error, conditions });
+    ({ runId: await record(a, ev, opts, status, steps, error, started, runId), status, steps, error, conditions });
 
   // 1. Schleifenschutz (Tests sind davon ausgenommen – sie starten immer eine neue Kette)
   if (!opts.test) {
     const block = loopBlock(a.id, ev);
     if (block) return fin("blocked", [], block);
     // 2. Rate-Limit pro Automation (ein Protokolleintrag je 10 Minuten, damit das Protokoll nicht vollläuft)
-    const [{ n }] = await sql`SELECT count(*)::int AS n FROM flow_runs WHERE automation_id = ${a.id} AND NOT test AND status IN ('ok', 'error') AND started_at > now() - interval '1 hour'`;
-    if (n >= a.max_per_hour) {
+    const [{ n, d }] = await sql`SELECT (count(*) FILTER (WHERE started_at > now() - interval '1 hour'))::int AS n, count(*)::int AS d FROM flow_runs
+      WHERE automation_id = ${a.id} AND NOT test AND status IN ('ok', 'error') AND started_at > now() - interval '1 day'`;
+    if (n >= a.max_per_hour || d >= (a.max_per_day ?? 500)) {
       const [last] = await sql`SELECT 1 FROM flow_runs WHERE automation_id = ${a.id} AND status = 'limited' AND started_at > now() - interval '10 minutes' LIMIT 1`;
-      const msg = `Rate-Limit: höchstens ${a.max_per_hour} Läufe pro Stunde – weitere Ereignisse werden übersprungen.`;
+      const msg = n >= a.max_per_hour ? `Rate-Limit: höchstens ${a.max_per_hour} Läufe pro Stunde – weitere Ereignisse werden übersprungen.` : `Rate-Limit: höchstens ${a.max_per_day} Läufe pro Tag – weitere Ereignisse werden übersprungen.`;
       if (last) return { runId: "", status: "limited", steps: [], error: msg };
       return fin("limited", [], msg);
     }
@@ -250,23 +254,31 @@ export async function executeAutomation(a: FlowRow, ev: FlowEvent, opts: RunOpts
   const actions = unsealActions(a.actions);
   const depth = ev.depth + 1, chain = [...ev.chain, a.id];
   const steps: Step[] = [];
-  let error: string | null = null, halted = false;
+  let error: string | null = null, halted = false, pause: string | null = null;
+  const stepCtx: ActionCtx = { a, owner: a.owner_id, gid: a.guild_id, data, dry: !!opts.dry, now, depth, chain, runId, claudeSteps: 0 };
   await flowCtx.run({ depth, chain }, async () => {
     for (let i = 0; i < actions.length; i++) {
       const act = actions[i];
       if (halted) { steps.push({ i, id: act.id, type: act.type, status: "skipped", message: "Übersprungen (vorheriger Schritt fehlgeschlagen)", ms: 0 }); continue; }
+      const branch = evalRunIf((act as any).runIf, data);   // Verzweigung: nur ausführen, wenn die Regel erfüllt ist
+      if (!branch.run) { steps.push({ i, id: act.id, type: act.type, status: "skipped", message: `Übersprungen (Bedingung des Schritts nicht erfüllt: ${branch.why})`, ms: 0 }); continue; }
       const t0 = Date.now();
+      const limitMs = isClaudeStep(act.type) ? CLAUDE_STEP_TIMEOUT : ACTION_TIMEOUT;
       try {
-        const msg: string = await withTimeout<string>((RUNNERS[act.type] as any)({ a, owner: a.owner_id, gid: a.guild_id, data, dry: !!opts.dry, now, depth, chain }, act), ACTION_TIMEOUT + 5000, "Aktion");
-        steps.push({ i, id: act.id, type: act.type, status: "ok", message: scrub(msg), ms: Date.now() - t0 });
+        const out = await withTimeout<string | StepOut>((RUNNERS[act.type] as any)(stepCtx, act), limitMs + 5000, "Aktion");
+        const msg = typeof out === "string" ? out : out.message;
+        steps.push({ i, id: act.id, type: act.type, status: "ok", message: scrub(msg), ms: Date.now() - t0, ...(typeof out === "object" && out.detail ? { detail: scrub(out.detail).slice(0, 1500) } : {}) });
       } catch (e) {
         const msg = scrub(errMsg(e));
         steps.push({ i, id: act.id, type: act.type, status: "error", message: msg, ms: Date.now() - t0 });
         error ??= `Aktion ${i + 1} (${act.type}): ${msg}`;
-        if (act.onError !== "continue") halted = true;
+        if (e instanceof PauseAutomation) { pause = msg; halted = true; }
+        else if (act.onError !== "continue") halted = true;
       }
     }
   });
+  // Fehlende Einwilligung/Abo: die Automation pausiert (mit klarem Grund), statt bei jedem Ereignis erneut zu scheitern
+  if (pause && !opts.test) await sql`UPDATE flow_automations SET enabled = false, paused_reason = ${String(pause).slice(0, 400)} WHERE id = ${a.id}`;
   return fin(error ? "error" : "ok", steps, error, cond.results);
 }
 

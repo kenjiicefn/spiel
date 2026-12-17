@@ -9,6 +9,7 @@ import { playUi } from "../../design/sounds";
 import { ContactModal, CompanyModal, DealModal } from "./Forms";
 import { InitialsAvatar, OwnerAvatar, TagChips, contactName, eur, fmtDate, openInvoicesWith, relTime, useHubData, useMembers, usePipelines } from "./shared";
 import { SendTemplateModal } from "./Templates";
+import { AssistMenu } from "../assist/AssistMenu";
 
 export type RecordRef = { kind: "contact" | "company" | "deal"; id: string };
 
@@ -72,6 +73,7 @@ export function RecordSheet({ guildId, record, onClose, onOpen }: { guildId: str
           <div className="flex flex-wrap gap-2 mt-4">
             <Button size="sm" icon={<FileText size={14} />} onClick={quote}>{tr("crmDetail.angebot_erstellen")}</Button>
             <Button size="sm" kind="secondary" icon={<Mail size={14} />} onClick={() => setMailing(true)}>{tr("crmDetail.mit_vorlage_mailen")}</Button>
+            <AssistMenu guildId={guildId} testId="assist-crm" items={[{ action: "crm.summary", ref: { [`${record.kind}_id`]: record.id } }, { action: "crm.invoice_draft", ref: { [`${record.kind}_id`]: record.id } }]} />
             {record.kind !== "deal" && <Button size="sm" kind="secondary" icon={<Plus size={14} />} onClick={() => setNewDeal(true)}>Deal</Button>}
             {record.kind === "company" && <Button size="sm" kind="secondary" icon={<Users size={14} />} onClick={() => setNewContact(true)}>{tr("calendarEventDialog.kontakt")}</Button>}
             <div className="flex-1" />

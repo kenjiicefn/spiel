@@ -16,6 +16,7 @@ import {
   ProjectBadge, Picker, today, addDays, statusItems, priorityItems, memberItems, memberName, cx, useTasksData, isOpen, fmtMinutes, describeRecurrence, useHubUpdates,
 } from "./shared";
 import TaskSheet from "./TaskSheet";
+import { AssistMenu } from "../assist/AssistMenu";
 import ProjectsModal, { ProgressBar } from "./Projects";
 import Timeline from "./Timeline";
 import BulkBar, { type BulkPatch } from "./BulkBar";
@@ -278,6 +279,7 @@ export default function TasksView({ guild }: { guild: any }) {
             { value: "board", label: <span className="inline-flex items-center gap-1.5" aria-label="Board"><Columns3 size={13} /><span className="max-sm:hidden">Board</span></span> },
             { value: "timeline", label: <span className="inline-flex items-center gap-1.5" aria-label={tr("tasksView.zeitplan")}><CalendarRange size={13} /><span className="max-sm:hidden">{tr("tasksView.zeitplan")}</span></span> },
           ]} />
+          <AssistMenu guildId={guild.id} compact={mobile} testId="assist-tasks" items={[{ action: "task.weekplan" }]} />
           {moreMenu}
           <Button size="sm" icon={<Plus size={14} />} onClick={() => startQuick(view === "board" ? "todo" : quickStatus)} sound={false}>{tr("calendarEventDialog.aufgabe")} <span className="opacity-70 ml-0.5 text-[11px] font-semibold max-md:hidden">C</span></Button>
         </>} />

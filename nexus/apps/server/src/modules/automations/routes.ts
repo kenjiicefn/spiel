@@ -11,9 +11,11 @@ import { connectorTools } from "../../lib/connectors.js";
 import { publicBase } from "../integrations/connections.js";
 import {
   OPERATORS, ACTION_TYPES, TRIGGER_TYPES, DEAL_STAGES, TEMPLATES, MAX_ACTIONS, MAX_RULES, MAX_DEPTH, DEFAULT_MAX_PER_HOUR, MAX_WEBHOOK_BYTES, KEEP_RUNS,
+  MAX_CLAUDE_STEPS, DEFAULT_MAX_PER_DAY, DEFAULT_CLAUDE_PER_HOUR, DEFAULT_CLAUDE_PER_DAY,
   fieldsFor, sampleEvent, evalConditions, parseCron, nextSchedule, type TriggerType, triggerSchema,
 } from "./logic.js";
 import * as svc from "./service.js";
+import * as drafts from "./drafts.js";
 import { executeAutomation } from "./engine.js";
 import { emitFlowEvent, startAutomations, tick, processQueue } from "./triggers.js";
 
@@ -38,10 +40,13 @@ export async function routes(app: FastifyInstance) {
     const perms = await svc.requireManage(uid, gid);
     const tools = await connectorTools(gid).catch(() => []);
     const projects = await sql`SELECT id, name FROM projects WHERE guild_id = ${gid} ORDER BY name LIMIT 200`;
+    const forms = await sql`SELECT id, name FROM forms WHERE guild_id = ${gid} ORDER BY name LIMIT 100`.catch(() => []);
     return {
       triggers: TRIGGER_TYPES.map((type) => ({ type, fields: fieldsFor(type as TriggerType) })),
-      operators: OPERATORS, actionTypes: ACTION_TYPES, dealStages: DEAL_STAGES, templates: TEMPLATES, projects,
-      limits: { maxActions: MAX_ACTIONS, maxRules: MAX_RULES, maxDepth: MAX_DEPTH, defaultPerHour: DEFAULT_MAX_PER_HOUR, keepRuns: KEEP_RUNS },
+      operators: OPERATORS, actionTypes: ACTION_TYPES, dealStages: DEAL_STAGES, templates: TEMPLATES, projects, forms,
+      limits: { maxActions: MAX_ACTIONS, maxRules: MAX_RULES, maxDepth: MAX_DEPTH, defaultPerHour: DEFAULT_MAX_PER_HOUR, keepRuns: KEEP_RUNS, maxClaudeSteps: MAX_CLAUDE_STEPS,
+        defaultPerDay: DEFAULT_MAX_PER_DAY, defaultClaudePerHour: DEFAULT_CLAUDE_PER_HOUR, defaultClaudePerDay: DEFAULT_CLAUDE_PER_DAY },
+      myClaudeConsents: await svc.countClaudeConsents(uid), pendingDrafts: await drafts.pendingCount(uid, gid),
       connectorTools: tools.map((t) => ({ name: t.name, description: t.description, needsApproval: !!t.needsApproval })),
       hasAbo: await hasAbo(uid).catch(() => false), canUseClaude: has(perms, P.USE_CLAUDE), canModerate: svc.canModerate(perms), me: uid,
     };
@@ -104,6 +109,29 @@ export async function routes(app: FastifyInstance) {
     return svc.serialize(row, uid, { detail: true });
   });
   app.post("/api/flows/:fid/takeover", async (req) => { const uid = await requireUser(req); return svc.serialize(await svc.takeOver((req.params as any).fid, uid), uid, { detail: true }); });
+
+  // ------------------------------------------------------------ Claude-Einwilligung (Abo der Besitzerin/des Besitzers)
+  app.post("/api/flows/:fid/claude-consent", async (req) => {
+    const uid = await requireUser(req);
+    const b = z.object({ consent: z.boolean() }).parse(req.body);
+    return svc.serialize(await svc.setClaudeConsent((req.params as any).fid, uid, b.consent), uid, { detail: true });
+  });
+  /** Alle eigenen Einwilligungen in allen Servern widerrufen (pausiert die betroffenen Automationen). */
+  app.post("/api/me/flows/claude-revoke", async (req) => { const uid = await requireUser(req); return { revoked: await svc.revokeAllClaudeConsents(uid) }; });
+
+  // ------------------------------------------------------------ Entwürfe von Claude (Freigabe)
+  app.get("/api/guilds/:gid/flow-drafts", async (req) => {
+    const uid = await requireUser(req);
+    const q = z.object({ status: z.enum(["pending", "done", "all"]).optional() }).parse(req.query);
+    return drafts.listDrafts(uid, (req.params as any).gid, q.status ?? "pending");
+  });
+  app.patch("/api/flow-drafts/:did", async (req) => {
+    const uid = await requireUser(req);
+    const b = z.object({ title: z.string().max(200).optional(), body: z.string().max(drafts.MAX_BODY).optional() }).parse(req.body ?? {});
+    return drafts.editDraft(uid, (req.params as any).did, b);
+  });
+  app.post("/api/flow-drafts/:did/approve", async (req) => { const uid = await requireUser(req); return drafts.approveDraft(uid, (req.params as any).did); });
+  app.post("/api/flow-drafts/:did/reject", async (req) => { const uid = await requireUser(req); return drafts.rejectDraft(uid, (req.params as any).did); });
 
   // ------------------------------------------------------------ Protokoll
   app.get("/api/flows/:fid/runs", async (req) => {
