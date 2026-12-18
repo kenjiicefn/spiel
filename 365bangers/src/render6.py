@@ -463,7 +463,7 @@ def inner_storm(ctx, t, k):
     if k <= 0:
         return
     r_ = rng(99)
-    for q in range(13):
+    for q in range(16):
         s_ = WORDS[q % len(WORDS)]
         spd = 900 + r_.random() * 900
         x = 120 + r_.random() * (W - 240)
@@ -473,7 +473,13 @@ def inner_storm(ctx, t, k):
         y = H + 200 - ((t - WAR) * spd + ph) % (H + 500)
         size = 56 + r_.random() * 40
         rot = (r_.random() - 0.5) * 0.4 + 0.15 * math.sin(t * 2 + q)
-        word(ctx, s_, x, y, size, k * (0.8 + 0.2 * r_.random()), rot)
+        al = k * (0.8 + 0.2 * r_.random())
+        if q % 4 == 1:
+            chat_item(ctx, BULLY[q % len(BULLY)], x, y, size * 0.7, al, rot)
+        elif q % 4 == 3:
+            sheet_item(ctx, x, y, al, rot * 2 + t)
+        else:
+            word(ctx, s_, x, y, size, al, rot)
 
 
 def blackout(ctx, t, A, i):
@@ -518,14 +524,393 @@ def alles_gut(ctx, x, y, t):
                 ctx.fill()
 
 
-# ------------------------------------------------------------------ Frame
-def make_frame(i, A):
-    t = i / FPS
-    p = A["pulse"][i]
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-    ctx = cairo.Context(s)
-    rgba(ctx, DARK)
+
+# ------------------------------------------------------------------ Innensicht / POV
+from render4 import bubble, setfont
+
+POV_WIN = [(c - 0.12, c + 0.55) for c in CUES]
+INNER0, INNER1 = MARCH, CRACK
+BULLY = ["hahaha", "guck mal wer da kommt", "opfer", "wie peinlich", "keiner will neben dir sitzen"]
+
+
+def pov_corridor(ctx, t, bob):
+    """Schulflur aus seinen Augen (Zentralperspektive)."""
+    vx, vy = W / 2, H * 0.44 + bob
+    fz = t * 2.2   # vorwaerts laufen
+
+    def P(X, Y, z):
+        return vx + X / z, vy + Y / z
+
+    vgrad(ctx, 0, 0, W, H, (0.1, 0.08, 0.2), (0.2, 0.15, 0.3))
+    # Boden
+    a, b = P(-560, 760, 0.6), P(560, 760, 0.6)
+    c, d = P(560, 760, 40), P(-560, 760, 40)
+    ctx.move_to(*a); ctx.line_to(*b); ctx.line_to(*c); ctx.line_to(*d); ctx.close_path()
+    g = cairo.LinearGradient(0, vy, 0, H)
+    g.add_color_stop_rgb(0, 0.2, 0.17, 0.27)
+    g.add_color_stop_rgb(1, 0.5, 0.45, 0.58)
+    ctx.set_source(g)
+    ctx.fill()
+    # Bodenfliesen-Linien
+    for q in range(1, 30):
+        z = q * 0.8 - (fz % 0.8)
+        if z < 0.6:
+            continue
+        x1, y1 = P(-560, 760, z)
+        x2, _ = P(560, 760, z)
+        ctx.move_to(x1, y1); ctx.line_to(x2, y1)
+        ctx.set_line_width(max(1, 4 / z))
+        rgba(ctx, (0.15, 0.12, 0.2), 0.7)
+        ctx.stroke()
+    # Waende mit Schliessfaechern
+    for side in (-1, 1):
+        for q in range(40):
+            z0 = 0.6 + q * 0.45 - (fz % 0.9)
+            z1 = z0 + 0.42
+            if z0 < 0.6:
+                continue
+            p1, p2 = P(side * 560, -260, z0), P(side * 560, 760, z0)
+            p3, p4 = P(side * 560, 760, z1), P(side * 560, -260, z1)
+            ctx.move_to(*p1); ctx.line_to(*p2); ctx.line_to(*p3); ctx.line_to(*p4); ctx.close_path()
+            k = (q + int(fz / 0.45)) % 2
+            sh = clamp(1.4 / z0)
+            col = ((0.18, 0.36, 0.7), (0.21, 0.42, 0.78))[k]
+            rgba(ctx, tuple(c_ * (0.35 + 0.65 * sh) for c_ in col))
+            ctx.fill()
+        # obere Wand
+        p1, p2 = P(side * 560, -760, 0.6), P(side * 560, -260, 0.6)
+        p3, p4 = P(side * 560, -260, 40), P(side * 560, -760, 40)
+        ctx.move_to(*p1); ctx.line_to(*p2); ctx.line_to(*p3); ctx.line_to(*p4); ctx.close_path()
+        rgba(ctx, (0.25, 0.19, 0.38))
+        ctx.fill()
+    # Deckenlampen
+    for q in range(12):
+        z = 0.8 + q * 1.6 - (fz % 1.6)
+        if z < 0.7:
+            continue
+        x1, y1 = P(-160, -740, z)
+        x2, y2 = P(160, -740, z + 0.15)
+        radial(ctx, (x1 + x2) / 2, y1 + 30 / z, 500 / z, (1, 0.95, 0.85), 0.25)
+        ctx.rectangle(x1, y1, x2 - x1, max(3, 40 / z))
+        rgba(ctx, (1, 0.97, 0.9))
+        ctx.fill()
+    return P
+
+
+def laugh(ctx, x, y, s, size, a=1.0, rot=0.0):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(rot)
+    setfont(ctx, "Inter", size, True)
+    e = ctx.text_extents(s)
+    rrect(ctx, -e.x_advance / 2 - 28, -size * 0.75, e.x_advance + 56, size * 1.5, size * 0.6)
+    rgba(ctx, WHITE, a)
+    ctx.fill()
+    text(ctx, s, 0, 0, size, DARK, a)
+    ctx.restore()
+
+
+def pov_bully(ctx, t, a, A, i):
+    """Mitschueler zeigen auf ihn, lachen, filmen."""
+    P = pov_corridor(ctx, t, 14 * math.sin(t * 13))
+    crowd = [(-330, 2.6, (0.85, 0.5, 1.0)), (300, 2.2, (1.0, 0.55, 0.45)), (-60, 3.6, (0.5, 1.0, 0.7)),
+             (120, 1.7, (1.0, 0.85, 0.4)), (-420, 1.5, (0.6, 0.7, 1.0))]
+    crowd.sort(key=lambda c: -c[1])
+    for k, (X, z, col) in enumerate(crowd):
+        z = z - a * 0.5
+        x, y = P(X, 760, z)
+        h = 1500 / z
+        person(ctx, x, y, h, col)
+        r = h * 0.105
+        hy = y - h + r
+        for ex in (-0.35, 0.35):   # Augen schauen ihn an (in die Kamera)
+            ctx.arc(x + ex * r, hy - r * 0.05, r * 0.2, 0, TAU)
+            rgba(ctx, WHITE)
+            ctx.fill()
+        # Mund lacht
+        ctx.arc(x, hy + r * 0.35, r * 0.32, 0.1, math.pi - 0.1)
+        rgba(ctx, WHITE)
+        ctx.fill()
+        sy = hy + r * 1.7
+        if k % 2 == 0:   # zeigt auf ihn
+            ex_, ey_ = x + (W / 2 - x) * 0.35, sy + h * 0.25
+            ctx.move_to(x + h * 0.15 * (1 if x < W / 2 else -1), sy)
+            ctx.line_to(ex_, ey_)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.set_line_width(h * 0.075)
+            rgba(ctx, DARK)
+            ctx.stroke_preserve()
+            glow_stroke(ctx, col, 4, 1, True)
+            ctx.arc(ex_, ey_, h * 0.06, 0, TAU)
+            rgba(ctx, col)
+            ctx.fill()
+        else:            # filmt mit dem Handy
+            px, py = x + h * 0.12 * (1 if x < W / 2 else -1), sy + h * 0.05
+            rrect(ctx, px - h * 0.06, py - h * 0.1, h * 0.12, h * 0.2, h * 0.02)
+            rgba(ctx, (0.08, 0.08, 0.1))
+            ctx.fill_preserve()
+            glow_stroke(ctx, col, 3, 1, False)
+            if int(t * 4) % 2 == 0:
+                ctx.arc(px + h * 0.03, py - h * 0.07, h * 0.015, 0, TAU)
+                rgba(ctx, RED)
+                ctx.fill()
+            radial(ctx, px, py, h * 0.3, WHITE, 0.35)
+    r_ = rng(12)
+    for q in range(5):
+        s_ = ["haha", "hahaha", "LOL", "haha", "wie peinlich"][q]
+        k2 = eob(clamp((a - q * 0.06) / 0.18))
+        x = 160 + r_.random() * (W - 320)
+        y = 500 + r_.random() * 700
+        laugh(ctx, x, y, s_, 46 + r_.random() * 20, k2, (r_.random() - 0.5) * 0.3)
+
+
+def pov_phone(ctx, t, a, A, i):
+    """Sein Handy: Klassenchat laestert ueber ihn."""
+    pov_corridor(ctx, t, 10 * math.sin(t * 13))
+    rgba(ctx, (0, 0, 0), 0.45)
     ctx.paint()
+    ctx.save()
+    ctx.translate(W / 2 + 10 * math.sin(t * 5), 560 + 30 * eio(1 - clamp(a / 0.2)) * 10)
+    ctx.rotate(-0.04)
+    pw, ph = 720, 1300
+    rrect(ctx, -pw / 2 - 18, -18, pw + 36, ph + 36, 90)
+    rgba(ctx, (0.06, 0.06, 0.08))
+    ctx.fill_preserve()
+    glow_stroke(ctx, CYAN, 4, 0.9)
+    rrect(ctx, -pw / 2, 0, pw, ph, 74)
+    rgba(ctx, (0.07, 0.07, 0.12))
+    ctx.fill()
+    radial(ctx, 0, ph * 0.4, 900, (0.25, 0.2, 0.45), 0.4)
+    # Kopfzeile
+    rrect(ctx, -pw / 2, 0, pw, 170, 74)
+    rgba(ctx, (0.14, 0.14, 0.22))
+    ctx.fill()
+    ctx.arc(-pw / 2 + 90, 100, 40, 0, TAU)
+    rgba(ctx, PINK)
+    ctx.fill()
+    text(ctx, "9b", -pw / 2 + 90, 100, 30, WHITE)
+    text(ctx, "Klasse 9b", -pw / 2 + 160, 82, 38, WHITE, 1, align="l")
+    text(ctx, "27 Mitglieder", -pw / 2 + 160, 126, 26, (0.65, 0.65, 0.75), 1, align="l")
+    y = 220
+    msgs = ["guck mal wer da kommt", "FOTO", "hahaha", "opfer", "keiner will neben dir sitzen"]
+    for k, m in enumerate(msgs):
+        sh = clamp((a + 0.05 - k * 0.09) / 0.12)
+        if sh <= 0:
+            break
+        if m == "FOTO":
+            k2 = eob(sh)
+            rrect(ctx, -pw / 2 + 40, y, 380 * k2, 300 * k2, 30)
+            rgba(ctx, (0.24, 0.25, 0.36))
+            ctx.fill()
+            if k2 > 0.8:   # heimliches Foto von ihm
+                student(ctx, -pw / 2 + 230, y + 250, 210, "march", 0.4)
+                text(ctx, "\u21bb 14", -pw / 2 + 360, y + 270, 26, (0.7, 0.7, 0.8))
+            y += 330
+        else:
+            hb = bubble(ctx, -pw / 2 + 40, y, m, False, 40, sh, 560)
+            y += hb + 26
+    ctx.restore()
+
+
+def pov_test(ctx, t, a, A, i):
+    """Klassenarbeit zurueck: rote 6."""
+    pov_corridor(ctx, t, 6 * math.sin(t * 13))
+    rgba(ctx, (0, 0, 0), 0.4)
+    ctx.paint()
+    ctx.save()
+    ctx.translate(W / 2, 1000 + 400 * (1 - eob(clamp(a / 0.22))))
+    ctx.rotate(0.05)
+    sw, sh = 820, 1100
+    rgba(ctx, (0, 0, 0), 0.35)
+    ctx.rectangle(-sw / 2 + 20, -sh / 2 + 24, sw, sh)
+    ctx.fill()
+    ctx.rectangle(-sw / 2, -sh / 2, sw, sh)
+    rgba(ctx, (0.97, 0.96, 0.92))
+    ctx.fill()
+    text(ctx, "Mathe \u2013 Klassenarbeit Nr. 3", -sw / 2 + 60, -sh / 2 + 90, 40, DARK, 1, align="l")
+    for q in range(12):
+        ctx.rectangle(-sw / 2 + 60, -sh / 2 + 180 + q * 62, sw - 120 - (q % 3) * 120, 6)
+        rgba(ctx, (0.55, 0.58, 0.7))
+        ctx.fill()
+        if q % 2 == 0:   # rote Haken/Kreuze
+            ctx.move_to(sw / 2 - 120, -sh / 2 + 165 + q * 62)
+            ctx.line_to(sw / 2 - 80, -sh / 2 + 205 + q * 62)
+            ctx.move_to(sw / 2 - 80, -sh / 2 + 165 + q * 62)
+            ctx.line_to(sw / 2 - 120, -sh / 2 + 205 + q * 62)
+            ctx.set_line_width(6)
+            rgba(ctx, RED)
+            ctx.stroke()
+    # Note kommt mit Wucht
+    k = eob(clamp((a - 0.1) / 0.15))
+    if k > 0:
+        ctx.save()
+        ctx.translate(sw / 2 - 210, sh / 2 - 260)
+        ctx.scale(2.4 - 1.4 * k, 2.4 - 1.4 * k)
+        ctx.arc(0, 0, 150, 0, TAU)
+        ctx.set_line_width(12)
+        rgba(ctx, RED, min(1, k * 1.5))
+        ctx.stroke()
+        text(ctx, "6", 0, 0, 230, RED, min(1, k * 1.5), "Anton", bold=False)
+        ctx.restore()
+        text(ctx, "Unterschrift der Eltern: __________", -sw / 2 + 60, sh / 2 - 70, 34, RED, min(1, k * 1.5), align="l")
+    ctx.restore()
+
+
+def headphones_hud(ctx, k, a):
+    """Er macht lauter = ignoriert es. Lautstaerke springt auf dem Stichwort hoch."""
+    lv0 = [0.45, 0.7, 0.88][k]
+    lv1 = [0.7, 0.88, 1.0][k]
+    lv = lv0 + (lv1 - lv0) * eob(clamp((a - 0.12) / 0.15))
+    x, y, w = W / 2 - 300, 230, 600
+    rrect(ctx, x - 110, y - 60, w + 150, 120, 60)
+    rgba(ctx, (0.05, 0.04, 0.1), 0.85)
+    ctx.fill_preserve()
+    glow_stroke(ctx, GOLD, 3, 0.9, False)
+    ctx.arc(x - 50, y + 6, 28, math.pi, TAU)
+    ctx.set_line_width(7)
+    rgba(ctx, GOLD)
+    ctx.stroke()
+    for sx in (-78, -22):
+        rrect(ctx, x - 50 + sx + 22 - 11, y, 20, 32, 6) if sx == -22 else rrect(ctx, x - 50 - 28 - 4, y, 20, 32, 6)
+        rgba(ctx, GOLD)
+        ctx.fill()
+    rrect(ctx, x, y - 10, w, 20, 10)
+    rgba(ctx, (0.3, 0.3, 0.4))
+    ctx.fill()
+    rrect(ctx, x, y - 10, w * lv, 20, 10)
+    rgba(ctx, GOLD if lv < 0.99 else RED)
+    ctx.fill()
+    if a > 0.12:   # Schallringe
+        b = (a - 0.12) / 0.4
+        for q in range(3):
+            bb = b - q * 0.15
+            if 0 < bb < 1:
+                ctx.arc(W / 2, H / 2, 200 + bb * 900, 0, TAU)
+                ctx.set_line_width(10 * (1 - bb))
+                rgba(ctx, GOLD, 0.6 * (1 - bb))
+                ctx.stroke()
+
+
+def pov_scene(ctx, t, k, A, i):
+    c = CUES[k]
+    a = t - (c - 0.12)
+    [pov_bully, pov_phone, pov_test][k](ctx, t, a, A, i)
+    # nach dem Stichwort: alles wird gedimmt, er dreht die Musik auf
+    d = clamp((t - c - 0.15) / 0.35)
+    rgba(ctx, (0.03, 0.02, 0.08), 0.7 * d)
+    ctx.paint()
+    headphones_hud(ctx, k, t - c + 0.12)
+    # Augenlid-Rand (POV)
+    g = cairo.RadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0.75)
+    ctx.set_source(g)
+    ctx.paint()
+
+
+def crouched(ctx, x, y, s, t):
+    """Kleine Version von ihm, zusammengekauert, Haende an den Kopfhoerern."""
+    hip = (x, y)
+    neck = (x + 40 * s, y - 120 * s)
+    knee = (x + 95 * s, y - 70 * s)
+    foot = (x + 80 * s, y + 10 * s)
+    limb(ctx, [hip, knee, foot], 30 * s, CYAN)
+    limb(ctx, [hip, neck], 56 * s, CYAN)
+    hc = (neck[0] + 30 * s, neck[1] - 30 * s)
+    ctx.arc(hc[0], hc[1], 46 * s, 0, TAU)
+    rgba(ctx, DARK)
+    ctx.fill_preserve()
+    glow_stroke(ctx, CYAN, 4, 1)
+    ctx.arc(hc[0], hc[1], 56 * s, math.pi * 1.05, math.pi * 1.95)
+    ctx.set_line_width(9 * s)
+    rgba(ctx, GOLD)
+    ctx.stroke()
+    limb(ctx, [(neck[0], neck[1] + 10 * s), (neck[0] + 60 * s, neck[1] + 10 * s), (hc[0] - 40 * s, hc[1])], 24 * s, CYAN)
+    ctx.move_to(hc[0] + 10 * s, hc[1] + 4 * s)
+    ctx.line_to(hc[0] + 28 * s, hc[1] + 4 * s)
+    glow_stroke(ctx, WHITE, 3, 1, False)
+
+
+def inner_scene(ctx, t, A, i):
+    """In seinem Kopf: alles kreist um ihn und kommt naeher."""
+    p = A["pulse"][i]
+    a = (t - INNER0) / (INNER1 - INNER0)
+    vgrad(ctx, 0, 0, W, H, (0.06, 0.02, 0.12), (0.02, 0.0, 0.05))
+    cx, cy = W / 2, H * 0.5
+    radial(ctx, cx, cy, 900, (0.5, 0.1, 0.4), 0.35 + 0.3 * p)
+    # riesiger Kopf-Umriss mit Kopfhoerern (wir sind drin)
+    R = 820 + 30 * p
+    ctx.arc(cx, cy - 60, R, 0, TAU)
+    glow_stroke(ctx, CYAN, 6, 0.8)
+    ctx.arc(cx, cy - 60, R + 70, math.pi * 1.08, math.pi * 1.92)
+    ctx.set_line_width(36)
+    rgba(ctx, GOLD, 0.9)
+    ctx.stroke()
+    for sx in (-1, 1):
+        rrect(ctx, cx + sx * (R + 40) - 60, cy - 200, 120, 260, 40)
+        rgba(ctx, GOLD, 0.9)
+        ctx.fill()
+    # Boden im Kopf
+    ctx.move_to(cx - 500, cy + 330)
+    ctx.line_to(cx + 500, cy + 330)
+    glow_stroke(ctx, (0.6, 0.5, 0.9), 4, 0.6)
+    crouched(ctx, cx - 40, cy + 320, 1.25, t)
+    # kreisende Probleme
+    items = ["6", "opfer", "hahaha", "zu dumm?", "allein", "wie peinlich", "6", "keiner versteht mich"]
+    rad = 650 - 330 * eio(a) - 40 * p
+    for q, s_ in enumerate(items):
+        ang = q / len(items) * TAU + t * (0.9 + 0.6 * a)
+        x = cx + math.cos(ang) * rad
+        y = cy + 60 + math.sin(ang) * rad * 0.8
+        if s_ == "6":
+            ctx.save()
+            ctx.translate(x, y)
+            ctx.rotate(ang * 0.3)
+            ctx.rectangle(-70, -90, 140, 180)
+            rgba(ctx, (0.97, 0.96, 0.92))
+            ctx.fill()
+            text(ctx, "6", 0, 10, 110, RED, 1, "Anton", bold=False)
+            ctx.restore()
+        elif q % 2 == 1:
+            laugh(ctx, x, y, s_, 44, 1, 0.1 * math.sin(ang))
+        else:
+            word(ctx, s_, x, y, 54, 1, 0.1 * math.sin(ang))
+    # am Ende reisst ein Riss durchs Bild (Uebergang zum Boden)
+    if a > 0.75:
+        b = clamp((a - 0.75) / 0.25)
+        r_ = rng(4)
+        ctx.move_to(0, H * 0.62)
+        x = 0
+        while x < W * b:
+            x += 60
+            ctx.line_to(x, H * 0.62 + (r_.random() - 0.5) * 90)
+        glow_stroke(ctx, WHITE, 8, 1)
+
+
+def chat_item(ctx, s_, x, y, size, a, rot):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(rot)
+    laugh(ctx, 0, 0, s_, size, a)
+    ctx.restore()
+
+
+def sheet_item(ctx, x, y, a, rot):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(rot)
+    ctx.rectangle(-75, -100, 150, 200)
+    rgba(ctx, (0.97, 0.96, 0.92), a)
+    ctx.fill()
+    for q in range(5):
+        ctx.rectangle(-55, -75 + q * 22, 110, 4)
+        rgba(ctx, (0.6, 0.65, 0.8), a)
+        ctx.fill()
+    text(ctx, "6", 30, 50, 80, RED, a, "Anton", bold=False)
+    ctx.restore()
+
+
+def world(ctx, t, A, i, p):
     rx = run_x(t)
     ry = FLOOR - 205 if t < OPEN else fall_y(t) - 205
     # Kamera
@@ -622,10 +1007,31 @@ def make_frame(i, A):
         rgba(ctx, (0, 0, 0), eio((t - END + 0.1) / 0.4))
         ctx.paint()
 
+
+
+# ------------------------------------------------------------------ Frame
+def make_frame(i, A):
+    t = i / FPS
+    p = A["pulse"][i]
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    ctx = cairo.Context(s)
+    rgba(ctx, DARK)
+    ctx.paint()
+    scene = None
+    for k, (w0, w1) in enumerate(POV_WIN):
+        if w0 <= t < w1:
+            scene = k
+    if scene is not None:
+        pov_scene(ctx, t, scene, A, i)
+    elif INNER0 <= t < INNER1:
+        inner_scene(ctx, t, A, i)
+    else:
+        world(ctx, t, A, i, p)
     img = surf_to_rgba(s)
     img = bloom(img, 0.3 + 0.4 * p + (0.3 if WAR < t < SINK else 0))
     fl = 0.0
-    for x, d in ((OPEN, 0.3), (WAR, 0.35), (SINK, 0.25)):
+    cuts = [(w0, 0.12) for w0, _ in POV_WIN] + [(w1, 0.12) for _, w1 in POV_WIN] + [(INNER0, 0.15), (INNER1, 0.2)]
+    for x, d in [(OPEN, 0.3), (WAR, 0.35), (SINK, 0.25)] + cuts:
         if 0 <= t - x < d:
             fl = max(fl, 1 - (t - x) / d)
     if fl:
