@@ -404,6 +404,120 @@ def papers(ctx, t, x, y):
         ctx.restore()
 
 
+WORDS = ["kein hunger", "schwindel", "overthinking", "kraftlosigkeit", "schwarz vor augen", "\u201ealles gut\u201c"]
+
+
+def word(ctx, s_, x, y, size, a=1.0, rot=0.0, sc=1.0):
+    """Rotes Wort mit dunkler Kontur und Gluehen."""
+    if a <= 0:
+        return
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(rot)
+    ctx.scale(sc, sc)
+    from render4 import setfont
+    setfont(ctx, "Inter", size, True)
+    e = ctx.text_extents(s_)
+    ctx.move_to(-e.x_advance / 2, size * 0.36)
+    ctx.text_path(s_)
+    for lw, aa in ((size * 0.5, 0.08), (size * 0.25, 0.18)):
+        ctx.set_line_width(lw)
+        rgba(ctx, RED, aa * a)
+        ctx.stroke_preserve()
+    ctx.set_line_width(size * 0.14)
+    rgba(ctx, (1, 1, 1), 0.9 * a)
+    ctx.stroke_preserve()
+    rgba(ctx, (0.92, 0.12, 0.16), a)
+    ctx.fill()
+    ctx.restore()
+
+
+def cue_words(ctx, t):
+    """Auf den 3 Ignorier-Stellen: Warnwort ploppt neben ihm auf, er laeuft einfach durch, es zerbricht."""
+    for k, c in enumerate(CUES):
+        a = t - c
+        if a < 0 or a > 1.6:
+            continue
+        x = run_x(c) + 260
+        y = FLOOR - 560 - 40 * k
+        sc = eob(clamp(a / 0.22))
+        if a < 0.9:
+            word(ctx, WORDS[k], x, y, 88, 1.0, -0.05 + 0.05 * k, sc)
+        else:   # zerbricht in Splitter
+            b = (a - 0.9) / 0.7
+            r_ = rng(50 + k)
+            for q in range(14):
+                ang = r_.random() * TAU
+                d = 40 + b * (200 + r_.random() * 260)
+                ctx.save()
+                ctx.translate(x + math.cos(ang) * d, y + math.sin(ang) * d + 300 * b * b)
+                ctx.rotate(b * (r_.random() * 8 - 4))
+                ctx.rectangle(-14, -9, 28, 18)
+                rgba(ctx, (0.92, 0.12, 0.16), 1 - b)
+                ctx.fill()
+                ctx.restore()
+
+
+def inner_storm(ctx, t, k):
+    """Kriegsgebiet = Kopf: Worte fliegen beim Fallen von unten an ihm vorbei."""
+    if k <= 0:
+        return
+    r_ = rng(99)
+    for q in range(13):
+        s_ = WORDS[q % len(WORDS)]
+        spd = 900 + r_.random() * 900
+        x = 120 + r_.random() * (W - 240)
+        if abs(x - W / 2) < 170:
+            x += 340 if x > W / 2 else -340
+        ph = r_.random() * 3000
+        y = H + 200 - ((t - WAR) * spd + ph) % (H + 500)
+        size = 56 + r_.random() * 40
+        rot = (r_.random() - 0.5) * 0.4 + 0.15 * math.sin(t * 2 + q)
+        word(ctx, s_, x, y, size, k * (0.8 + 0.2 * r_.random()), rot)
+
+
+def blackout(ctx, t, A, i):
+    """Schwarz vor Augen: Rand zieht sich pulsierend zu."""
+    if t < WAR:
+        return
+    p = A["pulse"][i]
+    k = clamp((t - WAR) / (SINK - WAR))
+    r0 = 900 - 450 * k - 140 * p
+    g = cairo.RadialGradient(W / 2, H / 2, max(60, r0 * 0.4), W / 2, H / 2, max(200, r0 + 500))
+    g.add_color_stop_rgba(0, 0, 0, 0, 0)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0.55 + 0.35 * k)
+    ctx.set_source(g)
+    ctx.paint()
+
+
+def alles_gut(ctx, x, y, t):
+    """Letzte Luftblase mit dem Satz, steigt auf und platzt."""
+    a = t - (SINK + 0.6)
+    if a < 0:
+        return
+    pop = END - 0.9 - SINK - 0.6
+    if a < pop:
+        by = y - 160 - a * 170
+        r = 120 * eob(clamp(a / 0.4))
+        ctx.arc(x + 20 * math.sin(a * 2), by, r, 0, TAU)
+        rgba(ctx, (0.6, 0.85, 1.0), 0.15)
+        ctx.fill_preserve()
+        ctx.set_line_width(4)
+        rgba(ctx, (0.75, 0.92, 1.0), 0.9)
+        ctx.stroke()
+        if r > 60:
+            text(ctx, WORDS[5], x + 20 * math.sin(a * 2), by, 34 * r / 120, WHITE, 0.95)
+    else:
+        b = (a - pop) / 0.4
+        if b < 1:
+            by = y - 160 - pop * 170
+            for q in range(12):
+                ang = q / 12 * TAU
+                ctx.arc(x + math.cos(ang) * (120 + 140 * b), by + math.sin(ang) * (120 + 140 * b), 8, 0, TAU)
+                rgba(ctx, (0.75, 0.92, 1.0), 1 - b)
+                ctx.fill()
+
+
 # ------------------------------------------------------------------ Frame
 def make_frame(i, A):
     t = i / FPS
@@ -436,7 +550,11 @@ def make_frame(i, A):
     if WAR < t < SINK:
         shake += 10
     shx, shy = (rg.random(2) - 0.5) * shake
-    rot = 0.0 if t < WAR else 0.03 * math.sin(t * 2.1) * (1 if t < SINK else 0.3)
+    rot = 0.0
+    for c in CUES:
+        if 0 <= t - c < 0.6:
+            rot += 0.035 * math.sin((t - c) * 18) * (1 - (t - c) / 0.6)
+    rot += 0.0 if t < WAR else 0.03 * math.sin(t * 2.1) * (1 if t < SINK else 0.3)
     ctx.save()
     ctx.translate(W / 2 + shx, H / 2 + shy)
     ctx.rotate(rot)
@@ -445,6 +563,7 @@ def make_frame(i, A):
     view_h = H / z
     if cy - view_h < FLOOR + 200:
         hallway(ctx, t, rx, cy)
+        cue_words(ctx, t)
     underground(ctx, t, cy, view_h)
     # Figur
     if t < MARCH:
@@ -453,9 +572,9 @@ def make_frame(i, A):
         student(ctx, rx, FLOOR - 190, 400, "march", t * 7.5)
     elif t < SINK:
         student(ctx, HX, ry + 0, 400, "fall", t * (2.5 if t < WAR else 7))
-        papers(ctx, t, HX, ry)
     else:
         student(ctx, HX + 30 * math.sin(t), ry, 400, "sink", t)
+        alles_gut(ctx, HX + 30 * math.sin(t) + 20, ry - 260, t)
         a = t - SINK
         for q in range(16):   # Blasen
             ph = (a * 0.7 + q / 16) % 1.0
@@ -476,7 +595,9 @@ def make_frame(i, A):
     ctx.restore()
     # Kriegs-Silhouetten + Speedlines im Bildraum
     wk = clamp((t - WAR) / 0.4) * (1 - clamp((t - SINK) / 0.3)) * clamp((fall_y(t) - Y_WAR + 1500) / 1500)
-    war_skyline(ctx, t, A, i, wk)
+    war_skyline(ctx, t, A, i, wk * 0.5)
+    inner_storm(ctx, t, clamp((t - WAR) / 0.3) * (1 - clamp((t - SINK) / 0.25)))
+    blackout(ctx, t, A, i)
     v = speed(t)
     if v > 600:
         r_ = rng(i)
