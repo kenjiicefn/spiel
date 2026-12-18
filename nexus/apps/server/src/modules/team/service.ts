@@ -8,6 +8,7 @@ import * as svc from "../work/service.js";
 import { notifyUser } from "../work/reminders.js";
 import { PRIORITY_LABEL } from "../work/logic.js";
 import { workspaceAccess, type Workspace } from "./access.js";
+import { prefsMap } from "./standService.js";
 import { readCloneState, resolveCommit } from "./gitState.js";
 import {
   type WorkState, isActive, canTransition, handoverCheck, ownTaskCheck, normalizeFiles, detectConflicts, conflictsFor, acceptanceCriteria, buildWorkOrder, shortSha, isSha,
@@ -101,13 +102,16 @@ export async function status(gid: string, uid: string) {
   const nm = new Map(members.map((m: any) => [m.id, m.display_name as string]));
   const confUsers = new Map<string, Set<string>>();
   for (const f of c.files) for (const u of f.userIds) { const s = confUsers.get(u) ?? new Set(); s.add(f.file); confUsers.set(u, s); }
+  const prefsOf = await prefsMap(gid);
   const people = members.map((m: any) => {
-    const mine = rows.filter((r) => r.user_id === m.id);
+    // Freigabe: Wer seinen Aufgabenstatus nicht teilt, erscheint für andere ohne Aufgaben/Dateien (nur der Name). Konflikt-Warnungen bleiben an (nur Dateinamen).
+    const hidden = m.id !== uid && !prefsOf(m.id).tasks;
+    const mine = hidden ? [] : rows.filter((r) => r.user_id === m.id);
     const active = mine.filter((r) => isActive(r.state)).map((r) => view(r, `${r.prefix}-${r.number}`, r.title));
     const fin = mine.filter((r) => r.state === "finished").map((r) => view(r, `${r.prefix}-${r.number}`, r.title))[0] ?? null;
     const files = [...new Set(active.flatMap((a) => a.files))].sort();
     return {
-      id: m.id, name: m.display_name, avatar_url: m.avatar_url, accent_color: m.accent_color, isMe: m.id === uid, openTasks: openBy.get(m.id) ?? 0,
+      id: m.id, name: m.display_name, avatar_url: m.avatar_url, accent_color: m.accent_color, isMe: m.id === uid, openTasks: hidden ? 0 : openBy.get(m.id) ?? 0, hidden,
       current: active[0] ?? null, others: active.slice(1), lastFinished: fin, files, claudeRunning: active.some((a) => a.claudeRunning),
       lastActivityAt: mine.reduce<Date | null>((x, r) => (!x || r.last_activity_at > x ? r.last_activity_at : x), null),
       conflictFiles: [...(confUsers.get(m.id) ?? [])].sort(),

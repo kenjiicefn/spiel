@@ -42,5 +42,5 @@ export const tools: ToolDef[] = [
   },
 ];
 
-/** Dieselben Werkzeuge im Code-Kanal (MCP `nexuscode`). */
+/** Dieselben Werkzeuge im Code-Kanal (MCP `nexuscode`). Die Stand-Werkzeuge (Feed, Rückblick, standTools.ts) gehören nicht dazu. */
 export const teamCodeTools = tools;

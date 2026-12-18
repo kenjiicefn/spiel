@@ -2,7 +2,12 @@ import { t as tr } from "../i18n";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, FileText, Plus, Trash2, Pencil, Bold, Italic, Heading2, List, ListChecks, Code, Link2, Quote, ChevronRight, Search, Check, Loader2, Columns2, Eye, PenLine, BookOpen, FilePlus2, History, MessageSquare, Download, Printer, LayoutTemplate, BookmarkPlus } from "lucide-react";
 import { useDeepLink } from "../deeplink";
-import { api, getSocket, fmtTime } from "../api";
+import { flushSync } from "react-dom";
+import { api, getSocket, fmtTime, ApiError } from "../api";
+import { useCollab, sectionAt, mapPos } from "../workspace/collab/useCollab";
+import { PresenceBar, EditingNotice } from "../workspace/collab/PresenceBar";
+import { RemoteCarets } from "../workspace/collab/RemoteCarets";
+import { DocConflictDialog, type DocConflict } from "../workspace/collab/ConflictDialogs";
 import { renderMarkdown } from "../markdown";
 import { useStore, can, P, type Channel } from "../store";
 import { toast, Button, IconButton, EmptyState, Skeleton, confirmDialog, Kbd } from "../components/ui";
@@ -83,6 +88,13 @@ export default function DocsView({ channel }: { channel: Channel }) {
   const titleRef = useRef<HTMLInputElement>(null);
   const saveTimer = useRef(0);
   const lastSaved = useRef({ content: "", title: "" });
+  // Live-Zusammenarbeit: Revision des Servers, auf der mein Entwurf aufbaut (-1 = unbekannt → Server führt zusammen)
+  const baseRev = useRef(-1);
+  const persistChain = useRef<Promise<unknown>>(Promise.resolve());
+  const [conflict, setConflict] = useState<(DocConflict & { rev: number; theirs: string; title: string; mergedMine: string; mergedTheirs: string }) | null>(null);
+  const conflictRef = useRef(false); conflictRef.current = !!conflict;
+  const collab = useCollab("doc", cur?.id);
+  const lastMergeToast = useRef(0);
 
   const load = async () => setDocs(await api(`/channels/${channel.id}/docs`));
   const open = async (id: string, startEdit = false) => {
@@ -91,8 +103,8 @@ export default function DocsView({ channel }: { channel: Channel }) {
     await flush();
     const d = await api(`/docs/${id}`).catch((e) => { if (seq === openSeq.current) curId.current = null; throw e; });
     if (seq !== openSeq.current) return; // inzwischen wurde eine andere Seite geöffnet (z. B. neue Seite angelegt)
-    setCur(d); setDraft(d.content); setTitle(d.title); setEdit(startEdit); setSave("saved");
-    lastSaved.current = { content: d.content, title: d.title };
+    setCur(d); setDraft(d.content); setTitle(d.title); setEdit(startEdit); setSave("saved"); setConflict(null);
+    lastSaved.current = { content: d.content, title: d.title }; baseRev.current = d.rev ?? -1;
   };
   const refresh = async (id: string) => { const d = await api(`/docs/${id}`); setCur(d); };
   useEffect(() => {
@@ -120,19 +132,70 @@ export default function DocsView({ channel }: { channel: Channel }) {
     const h = /^#\s+(.+)$/m.exec(content)?.[1]?.trim();
     return (h || tt || UNTITLED).slice(0, 200);
   };
-  const persist = async (): Promise<boolean> => {
+  /** Setzt Text von außen ein (Merge-Ergebnis, Änderung anderer) und hält dabei Cursor/Auswahl an derselben Stelle. */
+  const applyText = (next: string) => {
+    const ta = taRef.current, old = draftRef.current;
+    if (next === old) return;
+    const a = ta ? mapPos(old, next, ta.selectionStart) : 0, b = ta ? mapPos(old, next, ta.selectionEnd) : 0;
+    flushSync(() => setDraft(next));
+    if (ta && document.activeElement === ta) ta.setSelectionRange(a, b);
+  };
+  const doPersist = async (): Promise<boolean> => {
     if (!cur) return true;
     const content = draftRef.current, t = effectiveTitle(titleRef.current?.value ?? title, content);
     if (content === lastSaved.current.content && t === lastSaved.current.title) { setSave("saved"); return true; }
+    if (conflictRef.current) return false; // erst entscheiden, dann geht es weiter
     setSave("saving");
     try {
-      await api(`/docs/${cur.id}`, { method: "PATCH", body: { content, title: t } });
-      lastSaved.current = { content, title: t };
-      setSave("saved");
-      if (t !== cur.title) { setCur((c: any) => c && { ...c, title: t }); setTitle(t); load(); }
+      const r = await api(`/docs/${cur.id}/collab`, { method: "PUT", body: { baseRev: baseRev.current, base: lastSaved.current.content, content, title: t } });
+      baseRev.current = r.rev; lastSaved.current = { content: r.content, title: r.title };
+      if (r.content !== content) {
+        // Änderungen anderer wurden eingearbeitet
+        if (draftRef.current === content) { applyText(r.content); if (Date.now() - lastMergeToast.current > 8000) { lastMergeToast.current = Date.now(); toast(tr("collab.merged_toast_anon")); } }
+        else { lastSaved.current = { content, title: r.title }; baseRev.current = -1; } // inzwischen weitergetippt: nächster Speichervorgang führt wieder zusammen
+      }
+      setSave(draftRef.current === lastSaved.current.content ? "saved" : "dirty");
+      if (r.title !== cur.title) { setCur((c: any) => c && { ...c, title: r.title, rev: r.rev }); if ((titleRef.current?.value ?? "") === t) setTitle(r.title); load(); }
+      else setCur((c: any) => c && { ...c, rev: r.rev });
       return true;
-    } catch (e: any) { setSave("error"); toast(e.message, { kind: "error" }); return false; }
+    } catch (e: any) {
+      if (e instanceof ApiError && e.status === 409 && e.data?.code === "conflict") { setConflict(e.data); setSave("dirty"); return false; }
+      setSave("error"); toast(e.status === 429 ? tr("collab.too_fast") : e.message, { kind: "error" }); return false;
+    }
   };
+  // Speichern nie parallel: sonst überholt ein zweiter Vorgang die Revision des ersten
+  const persist = (): Promise<boolean> => { const run = persistChain.current.then(doPersist, doPersist); persistChain.current = run.catch(() => {}); return run; };
+  const resolveConflict = (kind: "mine" | "theirs") => {
+    const c = conflict; if (!c) return;
+    conflictRef.current = false; setConflict(null);
+    baseRev.current = c.rev; lastSaved.current = { content: c.theirs, title: c.title };
+    applyText(kind === "mine" ? c.mergedMine : c.mergedTheirs);
+    void persist();
+  };
+  // Andere speichern gerade: ohne eigene Änderungen übernehme ich sofort (Cursor bleibt), mit eigenen Änderungen führt der Server zusammen
+  useEffect(() => {
+    if (!cur?.id || !edit) return;
+    const s = getSocket(); const did = cur.id;
+    const h = async (e: any) => {
+      if (e.docId !== did || e.rev <= baseRev.current) return;
+      const clean = () => draftRef.current === lastSaved.current.content && (titleRef.current?.value ?? lastSaved.current.title) === lastSaved.current.title;
+      if (!clean()) { clearTimeout(saveTimer.current); saveTimer.current = 0; void persist(); return; }
+      const d = await api(`/docs/${did}`).catch(() => null);
+      if (!d || curId.current !== did) return;
+      if (!clean()) { void persist(); return; }
+      if (d.rev <= baseRev.current) return;
+      baseRev.current = d.rev; lastSaved.current = { content: d.content, title: d.title };
+      applyText(d.content); setTitle(d.title); setCur((c: any) => c && { ...c, ...d });
+    };
+    s.on("collab:doc", h);
+    const re = () => { if (draftRef.current !== lastSaved.current.content) void persist(); }; // Verbindung wieder da: Offline-Änderungen sichern
+    s.on("connect", re);
+    return () => { s.off("collab:doc", h); s.off("connect", re); };
+  }, [cur?.id, edit]);
+  // Eigener Zustand für die anderen: bearbeite ich gerade?
+  useEffect(() => { collab.send({ editing: edit, ...(edit ? {} : { section: null, cursor: null }) }); }, [edit, cur?.id]);
+  const reportCursor = (ta: HTMLTextAreaElement) => collab.send({ editing: true, cursor: { a: ta.selectionStart, b: ta.selectionEnd }, section: sectionAt(ta.value, ta.selectionStart) });
+  const enterEdit = () => { setDraft(cur.content); setTitle(cur.title); lastSaved.current = { content: cur.content, title: cur.title }; baseRev.current = cur.rev ?? -1; setEdit(true); };
   const draftRef = useRef(draft); draftRef.current = draft;
   const flush = async () => { if (saveTimer.current) { clearTimeout(saveTimer.current); saveTimer.current = 0; await persist(); } };
   const schedule = () => { setSave("dirty"); clearTimeout(saveTimer.current); saveTimer.current = window.setTimeout(() => { saveTimer.current = 0; persist(); }, 1200); };
@@ -265,6 +328,15 @@ export default function DocsView({ channel }: { channel: Channel }) {
   const heads = useMemo(() => headingsOf(content), [content]);
   const words = content.trim() ? content.trim().split(/\s+/).length : 0;
 
+  const notices = useMemo(() => {
+    const seen = new Set<string>();
+    return collab.peers.filter((p) => p.editing).sort((a, b) => a.name.localeCompare(b.name)).reduce<{ key: string; color: string; text: string }[]>((acc, p) => {
+      if (seen.has(p.userId)) return acc; seen.add(p.userId);
+      acc.push({ key: p.userId, color: p.color, text: p.section ? tr("collab.editing_section", { name: p.name, section: p.section }) : tr("collab.editing_page", { name: p.name }) });
+      return acc;
+    }, []);
+  }, [collab.peers]);
+
   return (
     <div className="flex-1 flex min-w-0">
       {/* ---------------- Seitenbaum */}
@@ -309,13 +381,14 @@ export default function DocsView({ channel }: { channel: Channel }) {
                   <span key={i} className="flex items-center gap-1 min-w-0">{i > 0 && <ChevronRight size={13} className="text-fg-subtle shrink-0" />}<span className={`truncate ${i === crumbs.length - 1 ? "text-fg-strong font-medium" : ""}`}>{c}</span></span>
                 ))}
               </div>
+              <PresenceBar peers={collab.peers} />
               {edit && <SaveBadge state={save} />}
               {edit && (
                 <ModeSwitch value={mode} onChange={setMode} />
               )}
               {canEdit && (edit
                 ? <Button size="sm" icon={<Check size={14} />} onClick={finish}>{tr("chatMessageItem.speichern")}</Button>
-                : <Button size="sm" kind="secondary" icon={<Pencil size={13} />} onClick={() => { setDraft(cur.content); setTitle(cur.title); lastSaved.current = { content: cur.content, title: cur.title }; setEdit(true); }}>{tr("chatMessageItem.bearbeiten")}</Button>)}
+                : <Button size="sm" kind="secondary" icon={<Pencil size={13} />} onClick={enterEdit}>{tr("chatMessageItem.bearbeiten")}</Button>)}
               <>
                 <span className="relative"><IconButton label={tr("docsView.kommentare")} size="sm" onClick={() => setCommentsOpen(true)}><MessageSquare size={15} /></IconButton>
                   {commentCount > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-brand text-brand-fg text-[10px] font-semibold flex items-center justify-center tabular-nums pointer-events-none">{commentCount}</span>}</span>
@@ -328,12 +401,15 @@ export default function DocsView({ channel }: { channel: Channel }) {
               </>}
               {canEdit && <IconButton label={tr("docsView.seite_loeschen")} tone="danger" size="sm" onClick={remove}><Trash2 size={15} /></IconButton>}
             </header>
+            <EditingNotice items={notices} />
+            {!collab.connected && edit && <div className="px-4 md:px-6 pb-1.5 text-[12px] text-warn shrink-0" role="status">{tr("collab.offline")}</div>}
 
             {edit ? (
               <div className="flex-1 flex flex-col min-h-0">
                 <div className="px-4 md:px-8 pt-2 pb-3 shrink-0">
                   <input ref={titleRef} value={title} onChange={(e) => { setTitle(e.target.value); schedule(); }} placeholder={UNTITLED} aria-label={tr("docsView.seitentitel")}
                     onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); taRef.current?.focus(); } }}
+                    onFocus={() => collab.send({ editing: true, section: tr("collab.section_title"), cursor: null })}
                     className="w-full bg-transparent outline-none text-[28px] font-semibold text-fg-strong tracking-tight placeholder:text-fg-subtle" style={{ fontFamily: "var(--font-display)" }} />
                   <div className="text-[11.5px] text-fg-subtle mt-0.5">{tr("docsView.mit_im_titel_legst_du")}</div>
                 </div>
@@ -341,9 +417,10 @@ export default function DocsView({ channel }: { channel: Channel }) {
                 <div className="flex-1 flex min-h-0 mx-3 md:mx-6 mb-5 rounded-2xl relative" style={{ border: "1px solid var(--separator)" }}>
                   {slash && mode !== "preview" && <SlashMenu query={slash.query} index={slash.index} onPick={pickSlash} onHover={(i) => setSlash({ ...slash, index: i })} style={{ left: 28, top: slash.top }} />}
                   {mode !== "preview" && (
-                    <textarea ref={taRef} value={draft} onChange={(e) => { setDraft(e.target.value); schedule(); detectSlash(e.target.value, e.target.selectionStart, e.target); }} onKeyDown={onKey} onBlur={() => { flush(); setTimeout(() => setSlash(null), 120); }} onClick={() => setSlash(null)} spellCheck
+                    <div className="relative flex-1 min-w-0 flex"><textarea ref={taRef} onSelect={(e) => reportCursor(e.currentTarget)} value={draft} onChange={(e) => { setDraft(e.target.value); schedule(); detectSlash(e.target.value, e.target.selectionStart, e.target); }} onKeyDown={onKey} onBlur={() => { flush(); setTimeout(() => setSlash(null), 120); }} onClick={() => setSlash(null)} spellCheck
                       placeholder={"Schreib los … Tippe „/“ für Blöcke, [[Seite]] für Verweise.\n\n# Überschrift\n- Liste\n- [ ] Aufgabe"}
                       className="flex-1 min-w-0 p-6 font-mono text-[13.5px] leading-relaxed outline-none resize-none bg-transparent text-fg placeholder:text-fg-subtle rounded-l-2xl" style={{ background: "var(--glass-subtle)" }} />
+                    <RemoteCarets taRef={taRef} text={draft} peers={collab.peers} /></div>
                   )}
                   {mode !== "write" && (
                     <div className={`flex-1 min-w-0 overflow-y-auto px-4 md:px-8 py-6 rounded-r-2xl ${mode === "split" ? "" : "max-w-3xl mx-auto"}`} style={mode === "split" ? { borderLeft: "1px solid var(--separator)" } : undefined}>
@@ -368,9 +445,10 @@ export default function DocsView({ channel }: { channel: Channel }) {
                           const next = cur.content.replace(/^(\s*[-*+]\s+)\[( |x|X)\]/gm, (m: string, p: string, x: string) => (++n === i ? `${p}[${x === " " ? "x" : " "}]` : m));
                           setCur({ ...cur, content: next });
                           if (next.split("[x]").length > cur.content.split("[x]").length) playUi("complete");
-                          await api(`/docs/${cur.id}`, { method: "PATCH", body: { content: next } }).catch((e) => toast(e.message, { kind: "error" }));
+                          try { const r = await api(`/docs/${cur.id}/collab`, { method: "PUT", body: { baseRev: cur.rev ?? -1, base: cur.content, content: next } }); setCur((c: any) => c && { ...c, content: r.content, rev: r.rev }); }
+                          catch (e: any) { toast(e instanceof ApiError && e.status === 409 ? tr("collab.save_failed_conflict") : e.message, { kind: "error" }); refresh(cur.id); }
                         } : undefined} />
-                      : <div className="text-fg-muted text-[14px]">Diese Seite ist noch leer. {canEdit && <button className="text-brand hover:underline" onClick={() => { setDraft(""); setTitle(cur.title); setEdit(true); }}>{tr("docsView.jetzt_schreiben")}</button>}</div>}
+                      : <div className="text-fg-muted text-[14px]">Diese Seite ist noch leer. {canEdit && <button className="text-brand hover:underline" onClick={enterEdit}>{tr("docsView.jetzt_schreiben")}</button>}</div>}
                     <Backlinks docId={cur.id} refreshKey={cur.updated_at} onOpen={(id) => open(id)} />
                   </motion.article>
                 </div>
@@ -380,6 +458,7 @@ export default function DocsView({ channel }: { channel: Channel }) {
           </>
         )}
       </div>
+      {conflict && <DocConflictDialog c={conflict} onMine={() => resolveConflict("mine")} onTheirs={() => resolveConflict("theirs")} onClose={() => setConflict(null)} />}
       {versionsOpen && cur && <VersionsModal doc={edit ? { ...cur, content: draft } : cur} canEdit={canEdit} onClose={() => setVersionsOpen(false)} onRestored={() => { refresh(cur.id); load(); }} />}
       {commentsOpen && cur && <CommentsSheet doc={cur} me={me} canComment={can(channel.permissions, P.SEND_MESSAGES)} onClose={() => setCommentsOpen(false)} onCount={setCommentCount} />}
       {tplOpen && guildId && <TemplateModal guildId={guildId} canManage={canEdit} onClose={() => setTplOpen(false)} onPick={(title, content) => { setTplOpen(false); create(undefined, { title, content }); }} />}

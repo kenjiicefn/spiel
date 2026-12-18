@@ -9,10 +9,12 @@ import { registerCodeExtension, channelCtx } from "../../lib/codeChannel.js";
 import { isActive, TEAM_PROMPT, WORK_STATES } from "./logic.js";
 import * as team from "./service.js";
 import { teamCodeTools } from "./tools.js";
+import { standRoutes } from "./standRoutes.js";
 
 let ticker: NodeJS.Timeout | null = null;
 
 export async function routes(app: FastifyInstance) {
+  await standRoutes(app);
   // Einhängepunkt im Code-Kanal: Werkzeuge, Prompt, Lauf-Hooks, Konfliktprüfung vor dem Pushen
   registerCodeExtension({
     tools: teamCodeTools,

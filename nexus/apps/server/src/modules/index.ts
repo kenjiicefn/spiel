@@ -12,6 +12,8 @@ import * as mail from "./mail.js";
 import * as meetings from "./meetings.js";
 import * as agents from "./agents.js";
 import * as assist from "./assist.js";
+import * as goals from "./goals.js";
+import * as collab from "./collab.js";
 import * as search from "../routes/search.js";
 
-export const MODULES = [work, crm, calendar, integrations, team, forms, reports, automations, backup, mail, meetings, agents, search, assist];
+export const MODULES = [work, crm, calendar, integrations, team, forms, reports, automations, backup, mail, meetings, agents, search, assist, goals, collab];

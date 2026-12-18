@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import { create } from "zustand";
 import { useStore } from "./store";
 import { useChat } from "./chat/chatState";
+import { trackOpen } from "./modules/team/presence";
 
 export type DeepKind = "task" | "event" | "company" | "contact" | "deal" | "document" | "post" | "wiki" | "file" | "row" | "message" | "meeting";
 export interface DeepTarget {
@@ -55,6 +56,7 @@ export function parseDeepLink(hash: string): DeepTarget | null {
 /** Navigiert zum Ziel und merkt es für die zuständige Ansicht vor. */
 export function openTarget(t: DeepTarget) {
   const st = useStore.getState();
+  trackOpen(t);   // Team-Stand „zuletzt geöffnet“ – nur bei Freigabe
   if (t.kind === "message" && t.channelId) {
     useChat.setState({ pendingJump: { channelId: t.channelId, messageId: t.id } });
     st.select(t.guildId, t.channelId);

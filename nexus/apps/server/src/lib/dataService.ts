@@ -11,7 +11,7 @@ import { emitToGuild, emitToChannel } from "./realtime.js";
 import { validateFields } from "../routes/workspaceFormula.js";
 
 /** Einhängepunkte für Workspace-Plus (Webhooks, Wiki-Versionen). Fehler in Hooks dürfen den Schreibvorgang nie stören. */
-export const rowHooks: ((e: { table: any; rowId: string; action: "create" | "update" | "delete"; data: any }) => void)[] = [];
+export const rowHooks: ((e: { table: any; rowId: string; action: "create" | "update" | "delete"; data: any; actor?: string }) => void)[] = [];
 export const docHooks: ((e: { doc: any; prev?: any; actor: string; kind: "create" | "update" }) => void)[] = [];
 const fire = <T,>(list: ((e: T) => void)[], e: T) => { for (const h of list) { try { h(e); } catch { /* ignorieren */ } } };
 
@@ -115,14 +115,14 @@ export async function queryRows(uid: string, tid: string, opts: { where?: Record
   return { table: t, rows };
 }
 
-export async function createRow(uid: string, tid: string, input: Record<string, unknown>) {
+export async function createRow(uid: string, tid: string, input: Record<string, unknown>, actor = uid) {
   const t = await tableAccess(uid, tid, true);
   const d = coerce(t.fields, input);
   const rid = id();
   await sql`INSERT INTO db_rows (id, table_id, data, created_by) VALUES (${rid}, ${tid}, ${sql.json(d as any)}, ${uid})`;
   await sql`INSERT INTO db_history (table_id, row_id, actor_id, action, data) VALUES (${tid}, ${rid}, ${uid}, 'create', ${sql.json(d as any)})`;
   notify(t);
-  fire(rowHooks, { table: t, rowId: rid, action: "create", data: d });
+  fire(rowHooks, { table: t, rowId: rid, action: "create", data: d, actor });
   return { id: rid, data: d };
 }
 
@@ -131,10 +131,10 @@ export async function updateRow(uid: string, rid: string, input: Record<string, 
   if (!r) throw notFound("Zeile nicht gefunden");
   const t = await tableAccess(uid, r.table_id, true);
   const d = coerce(t.fields, input);
-  await sql`UPDATE db_rows SET data = data || ${sql.json(d as any)}, updated_at = now() WHERE id = ${rid}`;
+  await sql`UPDATE db_rows SET data = data || ${sql.json(d as any)}, updated_at = now(), rev = rev + 1 WHERE id = ${rid}`;
   await sql`INSERT INTO db_history (table_id, row_id, actor_id, action, data) VALUES (${t.id}, ${rid}, ${actor}, 'update', ${sql.json(d as any)})`;
   notify(t);
-  fire(rowHooks, { table: t, rowId: rid, action: "update", data: { ...r.data, ...d } });
+  fire(rowHooks, { table: t, rowId: rid, action: "update", data: { ...r.data, ...d }, actor });
   return { id: rid, data: { ...r.data, ...d } };
 }
 
@@ -145,7 +145,7 @@ export async function deleteRow(uid: string, rid: string, actor = uid) {
   await sql`DELETE FROM db_rows WHERE id = ${rid}`;
   await sql`INSERT INTO db_history (table_id, row_id, actor_id, action, data) VALUES (${t.id}, ${rid}, ${actor}, 'delete', ${sql.json(r.data)})`;
   notify(t);
-  fire(rowHooks, { table: t, rowId: rid, action: "delete", data: r.data });
+  fire(rowHooks, { table: t, rowId: rid, action: "delete", data: r.data, actor });
   return { ok: true };
 }
 
@@ -181,7 +181,7 @@ export async function updateDoc(uid: string, did: string, b: { title?: string; c
   const [d] = await sql`SELECT * FROM docs WHERE id = ${did}`;
   if (!d) throw notFound();
   await docChannel(uid, d.channel_id, true);
-  await sql`UPDATE docs SET title = ${b.title ?? d.title}, content = ${b.content ?? d.content}, updated_by = ${actor}, updated_at = now() WHERE id = ${did}`;
+  await sql`UPDATE docs SET title = ${b.title ?? d.title}, content = ${b.content ?? d.content}, updated_by = ${actor}, updated_at = now(), rev = rev + 1 WHERE id = ${did}`;
   emitToChannel(d.channel_id, "docs:update", { channelId: d.channel_id, docId: did });
   fire(docHooks, { doc: { ...d, title: b.title ?? d.title, content: b.content ?? d.content }, prev: d, actor, kind: "update" });
   return { ok: true };

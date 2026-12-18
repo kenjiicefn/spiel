@@ -4,7 +4,7 @@ import { io, type Socket } from "socket.io-client";
 /** Base URL: empty in the browser (same origin); set by the desktop app via localStorage. */
 export const BASE = (window as any).nexusDesktop?.serverUrl ?? localStorage.getItem("nexus.server") ?? "";
 
-export class ApiError extends Error { constructor(public status: number, message: string) { super(message); } }
+export class ApiError extends Error { constructor(public status: number, message: string, public data?: any) { super(message); } }
 
 export async function api<T = any>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> {
   const res = await fetch(BASE + "/api" + path, {
@@ -14,7 +14,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
     body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(res.status, data.error ?? res.statusText);
+  if (!res.ok) throw new ApiError(res.status, data.error ?? res.statusText, data);
   return data as T;
 }
 

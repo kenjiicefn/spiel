@@ -3,6 +3,9 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import { Database, Plus, Table2, Columns3, CalendarDays, History, Trash2, Settings2, Sparkles, Search, ArrowUpDown, ArrowUp, ArrowDown, Filter as FilterIcon, X, Download, Maximize2, LayoutGrid, ExternalLink, GripVertical, ClipboardList, Upload, Webhook, Layers, Pencil, ChevronRight } from "lucide-react";
 import { useDeepLink } from "../deeplink";
 import { api, getSocket, fmtTime } from "../api";
+import { useTableCollab } from "../workspace/collab/useTableCollab";
+import { PresenceBar, EditingNotice } from "../workspace/collab/PresenceBar";
+import { CellMark } from "../workspace/collab/cellMarks";
 import { useStore, can, P, type Channel } from "../store";
 import { Modal, Button, Input, Textarea, IconButton, EmptyState, Skeleton, Avatar, toast, confirmDialog } from "../components/ui";
 import { motion, AnimatePresence, spring, springSnappy } from "../design/motion";
@@ -36,7 +39,8 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
   const [importing, setImporting] = useState(false);
   const [bulkEdit, setBulkEdit] = useState(false);
   const [integ, setInteg] = useState(false);
-  const { members, guildId } = useStore();
+  const { members, guildId, me } = useStore();
+  const collabRef = useRef<{ protect: (r: Row[]) => Row[] } | null>(null);
   const guildPerms = useStore((s) => s.guilds.find((g) => g.id === guildId)?.permissions);
   const canManage = can(channel.permissions ?? guildPerms, P.MANAGE_DATA);
   const people = members[guildId ?? ""] ?? [];
@@ -44,7 +48,7 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
   const load = async () => {
     const t = await api(`/channels/${channel.id}/table`);
     const r = await api(`/tables/${t.id}/rows${q ? `?q=${encodeURIComponent(q)}` : ""}`);
-    setTable(r.table); setRows(r.rows);
+    setTable(r.table); setRows(collabRef.current ? collabRef.current.protect(r.rows) : r.rows);
   };
   useEffect(() => { setTable(null); setSelected(new Set()); setFilters([]); setSort(null); setOpenId(null); setActiveView(null); setSavedViews([]); setTableGroup(null); setAggs({}); }, [channel.id]);
   useDeepLink({ channelId: channel.id }, (d) => { if (d.kind === "row") setOpenId(d.id); }); // Treffer → Zeile öffnen (Blatt erscheint, sobald die Zeilen geladen sind)
@@ -58,6 +62,9 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
   }, [tableId, q]);
   const fields: Field[] = table?.fields ?? [];
   const shown = useMemo(() => applyFilters(rows, fields, filters, sort, people), [rows, fields, filters, sort, people]);
+  // Live-Zusammenarbeit: Presence, markierte Zellen, Live-Änderungen, konfliktsichere Zell-Updates
+  const collab = useTableCollab({ tableId, rows, setRows, fields, people, meId: me?.id, reload: load });
+  collabRef.current = collab;
 
   const curCfg: ViewCfg = { view, filters, sort, groupBy: tableGroup, aggs, kanbanField: groupId };
   const active = savedViews.find((v) => v.id === activeView);
@@ -76,11 +83,7 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
     </div>
   );
 
-  const update = async (rid: string, fid: string, v: any) => {
-    setRows((rs) => rs.map((r) => (r.id === rid ? { ...r, data: { ...r.data, [fid]: v } } : r)));
-    try { await api(`/rows/${rid}`, { method: "PATCH", body: { [fid]: v } }); }
-    catch (e: any) { toast(e.message, { kind: "error" }); load(); }
-  };
+  const update = (rid: string, fid: string, v: any) => collab.saveCell(rid, fid, v);
   const addRow = async (init: Record<string, any> = {}) => {
     try {
       const r = await api(`/tables/${table.id}/rows`, { body: init });
@@ -114,6 +117,7 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
         </div>
         <ViewSwitch value={view} onChange={setView} />
         <div className="flex-1 max-md:hidden" />
+        <PresenceBar peers={collab.peers} />
         <div className="relative w-52 hidden lg:block">
           <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("chatChatPanel.suchen")} className="field !h-8 !pl-8 text-[13px]" aria-label={tr("databaseView.eintraege_durchsuchen")} />
@@ -141,7 +145,9 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
           </label>
         ) : null} />
 
-      <div className="flex-1 overflow-auto px-4 md:px-5 pb-5 relative">
+      <EditingNotice items={collab.notices} />
+      <collab.Provider value={{ marks: collab.marks }}>
+      <div className="flex-1 overflow-auto px-4 md:px-5 pb-5 relative" {...collab.handlers}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={view} className="min-h-full" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
             {view === "form" && <FormPanel table={table} people={people} guildId={guildId} canManage={canManage} onSubmitted={load} />}
@@ -156,6 +162,8 @@ export default function DatabaseView({ channel }: { channel: Channel }) {
           </motion.div>
         </AnimatePresence>
       </div>
+      </collab.Provider>
+      {collab.dialog}
 
       {/* Mehrfachauswahl-Leiste */}
       <AnimatePresence>
@@ -371,8 +379,9 @@ function TableGrid({ table, fields, rows, total, people, sort, setSort, selected
                   </div>
                 </td>
                 {fields.map((f, i) => (
-                  <td key={f.id} className="border-b border-[var(--separator)] p-0 h-10 relative">
+                  <td key={f.id} data-field={f.id} className="border-b border-[var(--separator)] p-0 h-10 relative">
                     <Cell r={r} f={f} people={people} onUpdate={onUpdate} tableId={table.id} />
+                    <CellMark rid={r.id} fid={f.id} />
                     {i === 0 && (
                       <button onClick={() => onOpen(r)} className="absolute right-1.5 top-1/2 -translate-y-1/2 h-6 px-1.5 rounded-md text-[11.5px] font-medium flex items-center gap-1 opacity-0 group-hover/row:opacity-100 glass-strong shadow-1 text-fg-muted hover:text-fg-strong">
                         <Maximize2 size={11} />{tr("chatchatState.oeffnen")}

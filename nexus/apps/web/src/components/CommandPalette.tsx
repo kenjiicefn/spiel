@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { createPortal } from "react-dom";
 import {
   Search, Hash, Home, Plus, UserPlus, Settings, SunMoon, Volume2, VolumeX, Keyboard, LogOut, Sparkles, Users, Compass,
-  Bot, PanelRight, CornerDownLeft, MessageCircle, Server, TriangleAlert, RotateCw, SearchX, History, X, Zap, NotebookPen, PenSquare, type LucideIcon, DatabaseBackup, ArchiveRestore,
+  Bot, PanelRight, CornerDownLeft, MessageCircle, Server, TriangleAlert, RotateCw, SearchX, History, X, Zap, NotebookPen, PenSquare, Target, ClipboardCheck, type LucideIcon, DatabaseBackup, ArchiveRestore,
 } from "lucide-react";
 import { useStore, can, P } from "../store";
 import { api, closeSocket } from "../api";
@@ -130,6 +130,14 @@ function useItems(): Item[] {
       icon: <Tile icon={Bot} color="#d97757" />, run: () => { try { sessionStorage.setItem("nexus.agents.new", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:agents"); }, rank: cur ? 42 : 207,
     });
 
+    if (hubGuild) items.push({
+      id: `goal-new:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("goals.cmd_new"), subtitle: `${tr("goals.title")} · ${hubGuild.name}`, keywords: "ziel ziele okr key result neu anlegen goal milestone",
+      icon: <Tile icon={Target} color="#f5a524" />, run: () => { try { sessionStorage.setItem("nexus.goals.new", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:goals"); }, rank: cur ? 43 : 208,
+    });
+    if (hubGuild) items.push({
+      id: `goal-checkin:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("goals.cmd_checkin"), subtitle: `${tr("goals.title")} · ${hubGuild.name}`, keywords: "check-in checkin woche wochenrückblick was lief was hakt team",
+      icon: <Tile icon={ClipboardCheck} color="#f5a524" />, run: () => { try { sessionStorage.setItem("nexus.goals.checkin", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:goals"); }, rank: cur ? 44 : 209,
+    });
     if (hubGuild) items.push({
       id: `mail-new:${hubGuild.id}`, group: tr("commandPalette.springen_zu"), title: tr("mail.compose.new"), subtitle: `${tr("mail.title")} · ${hubGuild.name}`, keywords: "mail email e-mail schreiben neue nachricht posteingang senden",
       icon: <Tile icon={PenSquare} color="#0a84ff" />, run: () => { try { sessionStorage.setItem("nexus.mail.compose", "1"); } catch { /* ignore */ } select(hubGuild.id, "hub:mail"); window.dispatchEvent(new Event("nexus:mail-compose")); }, rank: cur ? 41 : 206,

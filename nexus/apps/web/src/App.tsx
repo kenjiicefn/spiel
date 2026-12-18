@@ -25,6 +25,7 @@ import UploadTray from "./components/UploadTray";
 import VoiceBar from "./components/VoiceBar";
 import { Toaster, ConfirmHost } from "./components/ui";
 import AssistHost from "./modules/assist/host";
+import { useTeamPresence } from "./modules/team/presence";
 import { Logo } from "./design/Logo";
 import { PageTransition, motion, AnimatePresence, spring, tween, DUR } from "./design/motion";
 import CommandPalette from "./components/CommandPalette";
@@ -98,6 +99,7 @@ export async function logout() {
 
 function Shell() {
   const { guildId, channelId, guilds, dms, memberListOpen } = useStore();
+  useTeamPresence();   // Team-Stand: nur bei ausdrücklicher Freigabe der Person
   const guild = guilds.find((g) => g.id === guildId);
   const hub = isHub(channelId);
   const channel = hub ? undefined : guild ? guild.channels.find((c) => c.id === channelId) : dms.find((d) => d.id === channelId);

@@ -25,6 +25,11 @@ export const emitToUser = (userId: string, ev: string, data: unknown) => {
   void showToastOrArchive(userId, ev, data).then((ok) => { if (ok) io?.to(`u:${userId}`).emit(ev, data); });
 };
 export const emitToGuild = (guildId: string, ev: string, data: unknown) => io?.to(`g:${guildId}`).emit(ev, data);
+/** Beliebiger Raum (z. B. `collab:doc:<id>` der Live-Zusammenarbeit, dessen Beitritt das Modul selbst autorisiert). */
+export const emitToRoom = (room: string, ev: string, data: unknown) => io?.to(room).emit(ev, data);
+/** Module hängen hier ihre Socket-Handler ein (werden für jede normale Verbindung aufgerufen). */
+const socketHooks: ((socket: Socket) => void)[] = [];
+export const onSocket = (fn: (socket: Socket) => void) => { socketHooks.push(fn); };
 
 export function isOnline(userId: string) { return (online.get(userId) ?? 0) > 0; }
 
@@ -99,6 +104,7 @@ export function initRealtime(server: Server) {
     // Claude-Brücke (eigenes Abo): kein Online-Status, eigener Kanal für Aufträge
     if (socket.handshake.auth?.bridge) { attachBridge(socket, uid); return; }
     socket.join(`u:${uid}`);
+    for (const h of socketHooks) { try { h(socket); } catch { /* ein Modul darf die Verbindung nie stören */ } }
     online.set(uid, (online.get(uid) ?? 0) + 1);
     await refreshRooms(uid);
     socket.emit("voice:all", voiceStates());
