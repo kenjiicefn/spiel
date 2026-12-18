@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Nexus – offline</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #14151c; --fg: #eceef6; --muted: #9aa0b8; --brand: #6865f5; --card: rgb(255 255 255 / .06); --line: rgb(255 255 255 / .1); }
+  @media (prefers-color-scheme: light) { :root { --bg: #f2f3f8; --fg: #1a1c26; --muted: #5d6279; --card: rgb(255 255 255 / .85); --line: rgb(0 0 0 / .1); } }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(900px 500px at 20% 0%, color-mix(in oklab, var(--brand) 30%, transparent), transparent), var(--bg); color: var(--fg);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; }
+  main { max-width: 420px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 36px 28px; backdrop-filter: blur(18px); }
+  img { width: 64px; height: 64px; }
+  h1 { font-size: 22px; margin: 18px 0 8px; letter-spacing: -.01em; }
+  p { margin: 0 0 22px; color: var(--muted); }
+  button { font: inherit; font-weight: 600; color: #fff; background: var(--brand); border: 0; border-radius: 12px; height: 44px; padding: 0 22px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid color-mix(in oklab, var(--brand) 55%, white); outline-offset: 2px; }
+  small { display: block; margin-top: 16px; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main role="main">
+  <img src="/logo.svg" alt="" width="64" height="64">
+  <h1>Du bist offline</h1>
+  <p>Nexus braucht eine Verbindung zum Server. Sobald du wieder online bist, geht es dort weiter, wo du aufgehört hast. Nichts geht verloren.</p>
+  <button type="button" id="retry">Erneut versuchen</button>
+  <small id="state" role="status" aria-live="polite"></small>
+</main>
+<script>
+  var s = document.getElementById("state");
+  function go() { s.textContent = "Verbindung wird geprüft …"; fetch("/api/health", { cache: "no-store" }).then(function (r) { if (r.ok) location.replace("/"); else s.textContent = "Der Server antwortet noch nicht."; }).catch(function () { s.textContent = "Noch keine Verbindung."; }); }
+  document.getElementById("retry").addEventListener("click", go);
+  window.addEventListener("online", go);
+</script>
+</body>
+</html>

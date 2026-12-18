@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+.env
+*.log
+apps/desktop/release
+apps/web/public/mediapipe/wasm
+*.tsbuildinfo
+.env.local
+apps/desktop/local

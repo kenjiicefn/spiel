@@ -1,0 +1,99 @@
+# Nexus – alles auf einem Server: docker compose up -d
+# Vorher: cp .env.example .env und Werte eintragen (siehe deploy/README.md)
+services:
+  nexus:
+    build: .
+    image: nexus:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://nexus:${POSTGRES_PASSWORD}@postgres:5432/nexus
+      PUBLIC_URL: https://${DOMAIN}
+      LIVEKIT_URL: wss://${LIVEKIT_DOMAIN}
+    volumes:
+      - ${NEXUS_DATA:-./data}:/data
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: nexus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexus"]
+      interval: 5s
+      retries: 20
+
+  # Tägliches Datenbank-Backup nach ./backups (14 Tage aufbewahrt)
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ${NEXUS_BACKUPS:-./backups}:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          pg_dump -h postgres -U nexus nexus | gzip > /backups/nexus-$$(date +%F).sql.gz && echo "Backup ok"
+          find /backups -name 'nexus-*.sql.gz' -mtime +14 -delete
+          sleep 86400
+        done
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Claude-Brücke: @Claude läuft über DEIN Claude-Abo statt über einen API-Key.
+  # Start:  docker compose --profile bridge up -d   (Einrichtung: deploy/README.md, Abschnitt „Claude über dein Abo“)
+  # Ein Abo gehört einer Person: diese Brücke beantwortet nur Nachrichten des Nutzers, dem BRIDGE_NEXUS_TOKEN gehört.
+  claude-bridge:
+    profiles: ["bridge"]
+    build: ./apps/bridge
+    image: nexus-bridge:latest
+    restart: unless-stopped
+    environment:
+      NEXUS_URL: http://nexus:3000
+      NEXUS_TOKEN: ${BRIDGE_NEXUS_TOKEN}
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN}
+      CLAUDE_MODEL: ${BRIDGE_CLAUDE_MODEL:-}
+    depends_on: [nexus]
+
+  # Voice, Video, Screen-Share
+  livekit:
+    image: livekit/livekit-server:latest
+    restart: unless-stopped
+    command: --config /etc/livekit.yaml
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    volumes:
+      - ./deploy/livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "7881:7881/tcp"
+      - "50000-50100:50000-50100/udp"
+
+  # HTTPS automatisch (Let's Encrypt)
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+      LIVEKIT_DOMAIN: ${LIVEKIT_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [nexus, livekit]
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

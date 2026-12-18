@@ -1,0 +1,13 @@
+{
+  "name": "nexus",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm --filter @nexus/web build && pnpm --filter @nexus/server build",
+    "test": "pnpm --filter @nexus/server test",
+    "desktop": "pnpm --filter nexus-desktop start",
+    "e2e": "node e2e/e2e.mjs"
+  },
+  "packageManager": "pnpm@10.28.0"
+}

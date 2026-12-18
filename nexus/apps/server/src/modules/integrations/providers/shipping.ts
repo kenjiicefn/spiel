@@ -1,0 +1,77 @@
+import { category, apiKey, secret, plain, keySteps, headerKey, hmacHook, pathHook, ev, hookStepsPath } from "./kit.js";
+
+export default category("Versand & Logistik", [
+  {
+    id: "dhl", name: "DHL Paket", color: "#ffcc00", popular: true,
+    description: "Versandlabels (Parcel DE Shipping) und Sendungsverfolgung über das DHL-Entwicklerportal.",
+    capabilities: ["API-Key für Sendungsverfolgung", "Geschäftskunden-Zugang für Versandlabels (optional)"],
+    auth: apiKey([secret("apiKey", "API-Key (DHL Developer)"), plain("user", "Geschäftskundenportal-Benutzer", { optional: true }), secret("password", "Geschäftskundenportal-Passwort", { optional: true })]),
+    docsUrl: "https://developer.dhl.com/",
+    setup: keySteps("developer.dhl.com → Konto anlegen → App erstellen und die APIs „Parcel DE Shipping“ bzw. „Shipment Tracking – Unified“ hinzufügen.", "Für Labels zusätzlich Benutzer und Passwort deines DHL-Geschäftskundenportals eintragen."),
+    keywords: ["paket", "label", "tracking", "post"],
+  },
+  {
+    id: "sendcloud", name: "Sendcloud", color: "#1d97ff", popular: true,
+    description: "Versandplattform für Shops: Labels für viele Carrier, Statusänderungen im Chat.",
+    auth: apiKey([plain("publicKey", "Public Key"), secret("secretKey", "Secret Key")],
+      { url: "https://panel.sendcloud.sc/api/v2/user", auth: "basic", user: "{publicKey}", pass: "{secretKey}", name: ["user.username"] }),
+    webhook: hmacHook({ header: "Sendcloud-Signature", encoding: "hex" }, [
+      ev("parcel_status_changed", "Paketstatus geändert", "📦 **Sendcloud: {parcel.status.message}** · {parcel.tracking_number}", "Empfänger: {parcel.name} · {parcel.city}", "Bestellung: {parcel.order_number}", "{parcel.tracking_url|link:Sendung verfolgen}"),
+      ev("integration_updated", "Integration geändert", "🔧 **Sendcloud: Integration aktualisiert**"),
+    ], { secretHint: "Secret Key der API-Integration (signiert die Webhooks)", event: { template: "{action}" },
+      sample: { type: "parcel_status_changed", body: { action: "parcel_status_changed", parcel: { status: { message: "Zugestellt" }, tracking_number: "JVGL0123456789", name: "Mia Muster", city: "Berlin", order_number: "1001" } } } }),
+    docsUrl: "https://panel.sendcloud.sc/#/settings/integrations/manage",
+    setup: keySteps("Sendcloud → Einstellungen → Integrationen → Sendcloud API → verbinden, Public und Secret Key kopieren.", "In derselben Integration „Webhook-Feedback aktivieren“ und die Nexus-Webhook-URL eintragen; als Secret den Secret Key beim Webhook hinterlegen."),
+    keywords: ["versand", "label", "paket", "tracking"],
+  },
+  {
+    id: "shipcloud", name: "shipcloud", color: "#00a0e1",
+    description: "Versanddienstleister aus Hamburg: Labels für DHL, DPD, UPS & Co. und Tracking-Ereignisse.",
+    auth: apiKey([secret("apiKey", "API-Schlüssel")], { url: "https://api.shipcloud.io/v1/carriers", auth: "basic", user: "{apiKey}", pass: "" }),
+    webhook: pathHook([
+      ev("shipment.tracking.delivered", "Zugestellt", "✅ **Sendung zugestellt** · {data.id|code}"),
+      ev("shipment.tracking.picked_up", "Abgeholt", "🚚 **Sendung abgeholt** · {data.id|code}"),
+      ev("shipment.tracking.delayed", "Verspätet", "⏳ **Sendung verspätet** · {data.id|code}"),
+      ev("shipment.tracking.not_delivered", "Nicht zugestellt", "⚠️ **Sendung nicht zugestellt** · {data.id|code}"),
+    ], { sample: { type: "shipment.tracking.delivered", body: { id: "evt-1", type: "shipment.tracking.delivered", data: { id: "3a186c51d4281acbecf5ed38805b1db92a9d668b", object_type: "shipment" } } } }),
+    docsUrl: "https://developers.shipcloud.io/",
+    setup: [...keySteps("shipcloud → Einstellungen → API-Schlüssel kopieren (Live oder Sandbox)."), ...hookStepsPath("shipcloud → Einstellungen → Webhooks → Webhook anlegen")],
+    verified: false, keywords: ["versand", "label", "tracking"],
+  },
+  {
+    id: "dpd", name: "DPD", color: "#dc0032",
+    description: "DPD-Webservices für Versandlabels und Sendungsstatus (Zugangsdaten vom DPD-Vertrieb).",
+    auth: apiKey([plain("delisId", "DELIS-ID"), secret("password", "Passwort"), plain("depot", "Depot", { optional: true })]),
+    docsUrl: "https://esolutions.dpd.com/",
+    setup: keySteps("Bei DPD (Vertrieb/Kundenservice) den Zugang zu den DPD-Webservices beantragen.", "DELIS-ID und Passwort erhältst du von DPD."),
+    verified: false, keywords: ["paket", "versand"],
+  },
+  {
+    id: "ups", name: "UPS", color: "#351c15",
+    description: "UPS-APIs für Versand, Tarife und Tracking (OAuth Client-Credentials).",
+    auth: apiKey([plain("clientId", "Client-ID"), secret("clientSecret", "Client-Secret"), plain("accountNumber", "UPS-Kundennummer", { optional: true })]),
+    docsUrl: "https://developer.ups.com/",
+    setup: keySteps("developer.ups.com → Apps → App hinzufügen, Produkte (Shipping, Tracking) wählen und mit deinem UPS-Konto verknüpfen."),
+    keywords: ["paket", "versand", "tracking"],
+  },
+  {
+    id: "gls", name: "GLS", color: "#061ab1",
+    description: "GLS-ShipIT-APIs für Labels und Tracking (Zugangsdaten über GLS).",
+    auth: apiKey([plain("user", "Benutzer"), secret("password", "Passwort"), plain("contactId", "Contact-ID", { optional: true })]),
+    docsUrl: "https://dev-portal.gls-group.net/",
+    setup: keySteps("GLS-Entwicklerportal → Zugang beantragen bzw. Zugangsdaten bei deinem GLS-Ansprechpartner anfragen."),
+    verified: false, keywords: ["paket", "versand"],
+  },
+  {
+    id: "aftership", name: "AfterShip", color: "#ff6b2b",
+    description: "Sendungsverfolgung über 1000 Carrier – Statuswechsel jeder Sendung im Chat.",
+    auth: headerKey("API-Schlüssel", "as-api-key"),
+    webhook: hmacHook({ header: "aftership-hmac-sha256", encoding: "base64" }, [
+      ev("tracking_update", "Tracking-Update", "🚚 **Sendung {msg.tracking_number}: {msg.tag|de}**", "Kurier: {msg.slug}", "Bestellung: {msg.order_id}"),
+    ], { secretHint: "Webhook-Secret aus AfterShip → Einstellungen → Webhooks", event: { template: "{event}" },
+      sample: { type: "tracking_update", body: { event: "tracking_update", msg: { tracking_number: "00340434161234567890", tag: "Delivered", slug: "dhl-germany", order_id: "#1001" } } } }),
+    docsUrl: "https://admin.aftership.com/settings/api-keys",
+    setup: keySteps("AfterShip → Einstellungen → API-Schlüssel → Schlüssel erstellen.", "Einstellungen → Webhooks → Nexus-URL eintragen und das Webhook-Secret hier beim Webhook hinterlegen."),
+    keywords: ["tracking", "sendungsverfolgung"],
+  },
+]);

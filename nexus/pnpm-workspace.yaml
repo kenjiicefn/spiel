@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+onlyBuiltDependencies:
+  - "@node-rs/argon2"
+  - electron
+  - uiohook-napi
+  - esbuild
