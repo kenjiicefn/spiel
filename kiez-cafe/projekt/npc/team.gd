@@ -117,7 +117,10 @@ func update(s, b, dt, w):
 		var extra=parallel_heads[k]
 		extra.visible=s.batch[machine]>k%2+1
 		if extra.visible: extra.animate(s.jobs[machine],s.lengths[machine],s.time,false)
-	for i in 2: brew_heads[i].animate(s.jobs[i],s.lengths[i],s.time,s.stock[i]>0)
+	for i in 2:
+		var full=s.on_tray[i] if s.has("on_tray") else s.stock[i]>0
+		if !full and s.jobs[i]<=0: brew_heads[i].remaining=0.
+		brew_heads[i].animate(s.jobs[i],s.lengths[i],s.time,full)
 	var t = s.time - s.pickup if s.pickup >= 0 else -1.0
 	carry.visible = t >= b.TRIP
 	parcel.visible = s.shipment >= 0 and s.time >= s.arrival and !carry.visible and s.carrier == 0
