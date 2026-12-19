@@ -30,7 +30,7 @@
    "head_sha": "0e4a16bcd526fc6c896f39d7e5b8b8b16c34eec9",
    "display_title": "Über Möbel und Treppengeländer springen, Vitrine und Übergabe korrigieren",
    "created_at": "2026-12-19T22:50:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -100,12 +100,19 @@
    "head_sha": "35b02a02ac242967692081c76c0715088faf2a8b",
    "display_title": "Hinterküche mit sechs Stellplätzen kaufen und Kellerbad beidseitig sc…",
    "created_at": "2026-12-19T22:49:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17335051093,
+    "size_in_bytes": 45330123,
+    "expires_at": "2027-01-18T22:50:58Z",
+    "created_at": "2026-12-19T22:51:03Z"
+   }
   },
   {
    "id": 50549992365,
@@ -871,5 +878,5 @@
    "common": true
   }
  ],
- "at": 1797720656706
+ "at": 1797720678870
 }
