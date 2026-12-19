@@ -8,8 +8,8 @@ const FONT = preload("res://fonts/nunito.ttf")
 const RangeShop=preload("res://sortiment.gd")
 const FOOD = ["Espresso", "Latte", "Croissant", "Toast","Donut","Muffin","Beerentorte","Mokka-Tarte","Landbrot","Käsebrot","Butterwaffel","Mokkawaffel","Milcheis","Espresso-Eis","Baguette","Käsestange","Milchshake","Frappé","Panino","Doppelpanino"]
 const PRICE = [4, 6, 5, 8, 8, 10, 14, 17, 9, 13, 11, 14, 9, 12, 12, 16, 13, 16, 17, 21]
-const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -27.99), Vector2(14, 43.36), Vector2(24, 43.36), Vector2(34, 43.36), Vector2(-1.72, 6.68), Vector2(4.94, -9.13)]
-const NAMES = ["Espressomaschine", "Milchkaffee", "Backofen", "Kasse", "Verwaltung", "Kino Nova", "Blumen", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Paket aufnehmen", "Lagerregal"]
+const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -27.99), Vector2(14, 43.36), Vector2(24, 43.36), Vector2(34, 43.36), Vector2(-1.72, 6.68), Vector2(3.26, -8.85)]
+const NAMES = ["Espressomaschine", "Milchkaffee", "Backofen", "Kasse", "Verwaltung", "Kino Nova", "Blumen", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Paket aufnehmen", "Wareneingang"]
 var build=preload("res://bauen.gd").new()
 var city = City.new()
 var cam = Camera3D.new()
@@ -69,6 +69,10 @@ func _ready():
 	add_child(cam)
 	team.tools3d.make_dock(city,cam)
 	add_child(ui)
+	ui.add_child(grill_view)
+	grill_view.position=Vector2(1030,162)
+	grill_view.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	grill_view.hide()
 	add_child(sound)
 	sound.attach_cars(city.cars)
 	options.load("user://settings.cfg")
@@ -343,6 +347,25 @@ func _input(e):
 				elif target>=40: send(190+target-40)
 				elif target >= 14: send(30 + target - 14)
 				elif target >= 5: menu("market")
+var grill_view=SubViewportContainer.new()
+var grill_cam:Camera3D
+func update_grill_view():
+	var active=18 if state.jobs[18]>0 else 19
+	grill_view.visible=playing and page=="" and state.jobs[active]>0 and pos.distance_to(state.sites[5])<2.35
+	if !grill_view.visible: return
+	if grill_cam==null:
+		grill_cam=Camera3D.new()
+		var view=SubViewport.new()
+		view.size=Vector2i(362,202)
+		grill_view.add_child(view)
+		view.add_child(grill_cam)
+		grill_cam.near=.015
+		grill_cam.current=true
+	var origin=Ausbau.world(state.sites[5])
+	var side=-1. if active==18 else 1.
+	grill_cam.position=origin+Vector3(.32*side,1.49,.57)
+	grill_cam.look_at(origin+Vector3(.23*side,1.35,.03))
+
 func _process(dt):
 	sound.traffic(cam.position,playing)
 	tick += dt
@@ -359,6 +382,7 @@ func _process(dt):
 	hud.visible = playing and page == ""
 	hint.hide()
 	city.wing.refresh(state)
+	update_grill_view()
 	city.arrange(state,guests)
 	build.sync_extra(self)
 	Lounge.update(self)
@@ -619,16 +643,27 @@ func frame(label):
 	var dir = OS.get_environment("KIEZ_CAPTURE")
 	if dir != "": get_viewport().get_texture().get_image().save_png(dir + "/" + label + ".png")
 func preview():
-	start(false)
-	state.oven=true
-	state.jobs[3]=3.8
-	state.lengths[3]=4.
+	Service.admin(self)
+	timer=0
+	pos=Vector2(-1.94,3.54)
+	menu("terminal")
+	screens.dish=18
+	screens.category=4
+	screens.refresh()
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	timer=0
+	await frame("Terminal96")
+	resume()
 	playing=false
 	ui.hide()
-	team.update(state,biz,.01,0)
+	state.jobs[18]=3.
+	state.lengths[18]=6.
 	for view in [
-		[Vector3(3.56,1.57,-3.52),Vector3(3.87,1.29,-4.32),"Grill87"],
-		[Vector3(4.4,1.58,-6.56),Vector3(5.63,1.36,-6.8),"Scanner87"]]:
+		[Vector3(9.6,1.53,-.94),Vector3(9.74,1.34,-1.64),"Grill96"],
+		[Vector3(1,1.65,4.7),Vector3(8,2.7,2.4),"Licht96"],
+		[Vector3(-9,1.6,3.75),Vector3(-9,1.3,0),"Gaeste96"],
+		[Vector3(6.6,1.64,-5.7),Vector3(7.72,1.25,-8.9),"Team96"]]:
 		cam.position=view[0]
 		cam.look_at(view[1])
 		await frame(view[2])

@@ -143,6 +143,7 @@ func validate(g):
 	var type=g.state.extra[held-10][0] if held>=10 else mini(6,held)
 	var small=type not in [6,15,16,17]
 	var bounds=extent_for(type,turns)
+	if point.x-bounds.x< -4.7 and abs(point.y-2.85)<bounds.y+.2: return "Zugang zum Gäste-WC freihalten"
 	var front=Lounge.customer([type,point,turns])
 	if type==14:
 		if upstairs: return "Bestellterminals im Erdgeschoss platzieren"

@@ -1,8 +1,14 @@
-# Kiezkaffee Atelier 0.9.5 · Testversion
+# Kiezkaffee Atelier 0.9.6 · Testversion
 
-[Windows x64](downloads/0.9.5/Kiezkaffee-095-Windows.zip) · [Godot-Projekt](downloads/0.9.5/Kiezkaffee-095-Projekt.zip) · [Prüfsummen](downloads/0.9.5/SHA256SUMS) · [Übergabe](PLAN.md)
+[Windows x64](downloads/0.9.6/Kiezkaffee-096-Windows.zip) · [Godot-Projekt](downloads/0.9.6/Kiezkaffee-096-Projekt.zip) · [Prüfsummen](downloads/0.9.6/SHA256SUMS) · [Übergabe](PLAN.md)
 
-Vor dem Update die Spielstände in `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/` sichern. ZIP vollständig entpacken und **Atelier-0.9.5.exe** öffnen. Im LAN dieselbe Version verwenden.
+Vor dem Update die Spielstände in `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/` sichern. ZIP vollständig entpacken und **Atelier-0.9.6.exe** öffnen. Im LAN dieselbe Version verwenden.
+
+## Café-Ausbau 0.9.6
+
+[Terminal](downloads/0.9.6/Terminal96.png) · [Grill](downloads/0.9.6/Grill96.png) · [Lichterketten](downloads/0.9.6/Licht96.png) · [Gäste-WC](downloads/0.9.6/Gaeste96.png) · [Team-WC](downloads/0.9.6/Team96.png)
+
+Drei Lichtreihen reichen nach dem Ausbau bis zur Außenwand. Galerie und Regallager bleiben bis zum Kauf hinter durchgehenden Wänden. Die offenen WCs liegen links im Gastraum und rechts im Lager. Die Einrichtung ist dekorativ. Am Terminal gibt es fünf Kategorien mit 3D-Vorschau. Beim Grillen erscheint in der Nähe eine Live-Nahansicht.
 
 ## Vom Altbau zum Premiumbad
 

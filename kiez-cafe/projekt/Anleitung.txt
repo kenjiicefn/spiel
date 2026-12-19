@@ -1,7 +1,10 @@
-KIEZKAFFEE ATELIER  •  0.9.5 Testversion
+KIEZKAFFEE ATELIER  •  0.9.6 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-0.9.5.exe öffnen.
+ZIP vollständig entpacken und Atelier-0.9.6.exe öffnen.
+Neu in 0.9.6
+Am Terminal Kategorie und Produkt wählen. Beim Grillen zeigt die Nahansicht am Gerät den Fortschritt. Gäste-WC links im Gastraum, Team-WC rechts im Lager. Die Lichterketten verlängern sich beim Ausbau automatisch.
+
 Neu in 0.9.5
 Das Altbau-WC lässt sich ab Level 33 zum Wand-WC und ab Level 58 zum Premium-WC aufwerten. Waschplatz, Wand und Boden, Licht, Spiegel und Zugang bleiben separat kaufbar. Der Admin-Code zeigt die höchste Stufe.
 Die Vitrine wechselt bei großem Sortiment alle zwölf Spielsekunden vier Teller. Neue Details an den Terminals und am Menü-TV.

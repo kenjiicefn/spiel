@@ -8,8 +8,8 @@ var next = 0.0
 var destination = -1
 var metres = 0.0
 const FONT = preload("res://fonts/nunito.ttf")
-const GOALS = [Vector2(-2.7, -3.1), Vector2(0.15, -3.1), Vector2(2.72, -3.1), Vector2( - 0.63, -2.16), Vector2(2.74, -2.16), Vector2(0, 20.5), Vector2(-12, 20.5), Vector2(-24, 20.5), Vector2(24, -27.2), Vector2(14, 42.36), Vector2(24, 42.36), Vector2(34, 42.36), Vector2(-1.5, 7.5), Vector2(0, -2.5), Vector2(4.94, -8.05),Vector2(-36,20),Vector2(42,20)]
-const TITLES = ["Espresso", "Latte", "Ofen", "Kasse", "Büro", "Kino Nova", "Blumen Mira", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Warenannahme", "Dein Café", "Lagerregal","Westend","Osttor"]
+const GOALS = [Vector2(-2.7, -3.1), Vector2(0.15, -3.1), Vector2(2.72, -3.1), Vector2( - 0.63, -2.16), Vector2(2.74, -2.16), Vector2(0, 20.5), Vector2(-12, 20.5), Vector2(-24, 20.5), Vector2(24, -27.2), Vector2(14, 42.36), Vector2(24, 42.36), Vector2(34, 42.36), Vector2(-1.5, 7.5), Vector2(0, -2.5), Vector2(4.12, -8.85),Vector2(-36,20),Vector2(42,20)]
+const TITLES = ["Espresso", "Latte", "Ofen", "Kasse", "Büro", "Kino Nova", "Blumen Mira", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Warenannahme", "Dein Café", "Wareneingang","Westend","Osttor"]
 const GOLD = Color("f4bd6f")
 const MINT = Color("72ebc0")
 func setup(g):

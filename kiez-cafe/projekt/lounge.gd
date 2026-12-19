@@ -24,8 +24,19 @@ static func make(id):
 			var p=Vector3(-.119+.238*(i%2),1.537-.188*int(i/2),.092)
 			a.box(p,Vector3(.218,.17,.004),"28544f",Vector3.ZERO,true)
 			Desk.label(n,["Kaffee","Gebäck","Eis","Snacks"][i],p+Vector3(0,-.045,.009),.029)
-			a.shape("tube",p+Vector3(0,.026,.004),Vector3(.078,.005,.078),[GOLD,"e58164","9ae7ba","efb85a"][i],Vector3(PI/2,0,0),true)
-			Desk.label(n,["K","G","E","S"][i],p+Vector3(0,.026,.011),.043,DARK)
+			var icon=preload("res://teller.gd").make([1,4,12,18][i])
+			n.add_child(icon)
+			icon.position=p+Vector3(0,.036,.012)
+			icon.rotation=Vector3(1.02,-.35,0)
+			icon.scale=Vector3.ONE*.41
+			for mesh in icon.find_children("*","GeometryInstance3D",true,false):
+				mesh.visibility_range_end=4.
+				mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for side in [-1,1]:
+			m.casing(Vector3(.29*side,1.47,.066),Vector3(.012,.98,.014),.005,GOLD,.64)
+			for k in 6: a.ball(Vector3(side*(.153+.012*k),1.955,.072),Vector3(.006,.006,.003),DARK)
+		m.casing(Vector3(0,1.951,.072),Vector3(.098,.022,.012),.005,DARK,.42)
+		a.ball(Vector3(0,1.951,.082),Vector3.ONE*.013,"8ceacc",true)
 		a.box(Vector3(0,1.143,.092),Vector3(.456,.115,.008),"87ebbd",Vector3.ZERO,true)
 		Desk.label(n,"E    /    Bestellen",Vector3(0,1.143,.098),.039,DARK)
 		m.casing(Vector3(.144,.883,.096),Vector3(.164,.148,.085),.02,DARK,.33)
@@ -138,18 +149,66 @@ static func snack(g,id):
 	g.resume()
 	g.message(g.FOOD[id]+"   ·   90 Sekunden schneller unterwegs")
 
+const GROUPS=[
+	["Kaffee & Drinks",[0,1,16,17]],
+	["Süßes",[2,4,5,6,7]],
+	["Eis & Waffeln",[10,11,12,13]],
+	["Brot & Snacks",[3,8,9,14,15]],
+	["Panini",[18,19]]]
+
+static func choose(ui,category,id):
+	ui.category=category
+	ui.dish=id
+	ui.refresh()
+
 static func page(ui):
 	var g=ui.g
 	var s=g.state
-	ui.box(113,44,1214,716,ui.BG,25)
-	ui.txt("Kiez   /   Selbstbestellung",162,74,680,56,36)
-	ui.btn("Zurück",1080,78,192,50,g.resume,ui.INK)
-	ui.txt("Eigene Pause   ·   1 Portion aus dem Bestand, 90 s +20 %% Tempo   ·   %d € verfügbar"%s.money,162,140,1114,45,20)
 	var items=Catalog.available(s)
-	for k in items.size():
-		var id=items[k]
-		var price=g.biz.income(s,id)
-		var x=159+k%4*281
-		var y=207+int(k/4)*91
-		ui.btn("%s   ·   %d €\n%d fertig"%[g.FOOD[id],price,s.stock[id]],x,y,264,75,snack.bind(g,id),ui.GREEN,17,(!g.host and g.guest_bonus_until>s.time) or !s.open or s.stock[id]<=0 or s.money<price)
-	ui.txt("Gäste nutzen die Terminals automatisch. Zwei von drei Bestellungen werden per Karte bezahlt.",162,676,1114,53,18,ui.SOFT)
+	if ui.dish not in items:
+		ui.dish=items[0]
+		for item in items:
+			if s.stock[item]>0:
+				ui.dish=item
+				break
+		for i in GROUPS.size():
+			if ui.dish in GROUPS[i][1]: ui.category=i
+	var selected=ui.dish
+	var total=g.biz.income(s,selected)
+	ui.box(82,42,1276,715,ui.INK,28)
+	ui.txt("Kiezkaffee",129,62,455,71,41,ui.PAPER)
+	ui.txt("SELBSTBESTELLUNG",415,80,330,38,16,ui.GOLD)
+	ui.txt("Guthaben   %d €"%s.money,922,77,280,42,21,ui.MINT,2)
+	ui.btn("×",1256,70,58,51,g.resume,"285049",28)
+	for i in GROUPS.size():
+		var ids=GROUPS[i][1].filter(func(j): return j in items)
+		var first=-1 if ids.is_empty() else ids[0]
+		for item in ids:
+			if s.stock[item]>0:
+				first=item
+				break
+		ui.btn(GROUPS[i][0],124+i*241,151,228,52,choose.bind(ui,i,first),ui.GOLD if i==ui.category else "284c46",19,first<0)
+	ui.box(124,228,558,487,ui.BG,20)
+	ui.txt(GROUPS[ui.category][0],152,245,449,53,30)
+	var row=0
+	for id in GROUPS[ui.category][1]:
+		if id not in items: continue
+		var y=313+row*77
+		var current=id==selected
+		ui.btn("",147,y,511,68,choose.bind(ui,ui.category,id),ui.GREEN if current else ui.PAPER)
+		ui.txt(g.FOOD[id],166,y+2,350,37,21,ui.PAPER if current else ui.INK)
+		ui.txt("%d verfügbar"%s.stock[id] if s.stock[id] else "Ausverkauft",167,y+34,304,29,15,ui.MINT if current else ui.SOFT)
+		ui.txt("%d €"%g.biz.income(s,id),525,y+9,110,47,22,ui.GOLD if current else ui.GREEN,2)
+		row+=1
+	ui.box(705,228,610,487,ui.PAPER,20)
+	ui.box(722,243,576,237,"e6d9bf",15)
+	ui.showroom(selected,true)
+	ui.txt(g.FOOD[selected],738,486,416,58,32)
+	ui.txt("%d €"%total,1123,488,150,55,29,ui.GREEN,2)
+	ui.txt("1 Portion   ·   90 Sekunden lang 20 % schneller laufen",739,544,546,42,18,ui.SOFT)
+	var reason=""
+	if !s.open: reason="Café geschlossen"
+	elif !s.stock[selected]: reason="Ausverkauft"
+	elif s.money<total: reason="Guthaben zu niedrig"
+	elif !g.host and g.guest_bonus_until>s.time: reason="Laufbonus aktiv"
+	ui.btn("Jetzt bestellen    ·    %d €"%total if reason=="" else reason,738,613,544,70,snack.bind(g,selected),ui.GREEN,22,reason!="")

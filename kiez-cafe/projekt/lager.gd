@@ -80,20 +80,23 @@ static func crate(a,p,row):
 			a.shape("tube",p+Vector3(0,-.094+j*.092,0),Vector3(.467,.013,.467),"c56328")
 		a.shape("tube",p+Vector3.UP*.196,Vector3(.221,.005,.221),IVORY)
 
-static func dock(c):
-	var a=c.g
+static func portal(c,a,store):
 	for x in [3.69,5.27]:
 		a.box(Vector3(x,1.57,-9.84),Vector3(.112,3.14,.136),DARK)
 		for k in 5:
 			a.box(Vector3(x,.23+.181*k,-9.763),Vector3(.104,.061,.013),GOLD,Vector3(0,0,-.22))
 	a.box(Vector3(4.48,3.14,-9.84),Vector3(1.71,.365,.13),DARK)
 	a.box(Vector3(4.48,2.944,-9.799),Vector3(1.57,.026,.172),"ffecba",Vector3.ZERO,true)
-	c.signpost("WARENEINGANG",4.48,3.14,-9.758,.141)
+	c.signpost("REGALLAGER",4.48,3.14,-9.758,.141).reparent(store,false)
 	for x in [3.75,5.21]:
 		for i in 9: a.box(Vector3(x,.007,-9.62+i*.239),Vector3(.065,.011,.158),GOLD)
 	for i in 3:
 		for side in [-1,1]:
 			a.box(Vector3(4.48+side*.107,.009,-8.74+.32*i),Vector3(.288,.012,.054),IVORY,Vector3(0,-side*.64,0))
+static func dock(c):
+	var a=c.g
+	a.box(Vector3(3.164,1.68,-8.85),Vector3(.083,.32,1.2),DARK)
+	c.signpost("WARENEINGANG",3.215,1.68,-8.85,.107,PI/2)
 	for x in [1.11,2.31]:
 		a.box(Vector3(x,1.24,-9.49),Vector3(.058,2.48,.76),DARK)
 	for j in 6:

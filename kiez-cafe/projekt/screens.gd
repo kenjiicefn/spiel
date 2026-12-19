@@ -90,7 +90,10 @@ func clear():
 		root.remove_child(c)
 		c.queue_free()
 	status = null
+var category=0
+var dish=-1
 func open(name):
+	if name=="terminal": dish=-1
 	choice = -1
 	queue_redraw()
 	if name=="home": cart.fill(0)
@@ -463,7 +466,7 @@ func cook(i):
 func step(dt):
 	if g.page=="terminal" and signature!=key(): refresh()
 	if g.page=="pay" and (customer!=g.state.sold or !g.state.open or !g.state.stock[g.wanted()]): g.resume()
-	if g.page=="atelier" and is_instance_valid(display_model):
+	if g.page in ["atelier","terminal"] and is_instance_valid(display_model):
 		display_model.rotation.y=.35+.55*sin(g.tick*.62)
 	refresh_timer -= dt
 	if g.page == "":
@@ -689,19 +692,20 @@ func depot():
 		btn("Kaufen   ·   %d €"%Shop.COSTS[j],x+23,541,357,59,cook.bind(88+j),GREEN,19,g.state.money<Shop.COSTS[j])
 
 
-func showroom(id):
+func showroom(id,meal=false):
 	var holder=SubViewportContainer.new()
 	holder.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	place(holder,568,262,330,426)
+	if meal: place(holder,722,243,576,237)
+	else: place(holder,568,262,330,426)
 	var vp=SubViewport.new()
-	vp.size=Vector2i(330,426)
+	vp.size=Vector2i(576,237) if meal else Vector2i(330,426)
 	vp.transparent_bg=true
 	vp.own_world_3d=true
 	vp.msaa_3d=Viewport.MSAA_4X
 	holder.add_child(vp)
 	vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
-	var height=g.build.HEIGHT[id]
-	display_model=g.build.copy_model(g,id)
+	var height=.226 if meal else g.build.HEIGHT[id]
+	display_model=preload("res://teller.gd").make(id) if meal else g.build.copy_model(g,id)
 	vp.add_child(display_model)
 	var camera=Camera3D.new()
 	vp.add_child(camera)
@@ -710,6 +714,11 @@ func showroom(id):
 	camera.size=height*1.35
 	camera.position=Vector3(0,height*.93,3.8)
 	camera.look_at(Vector3.UP*height*.49)
+	if meal:
+		var tall=id in [0,1,12,13,16,17]
+		camera.size=.337 if tall else .244
+		camera.position=Vector3(0,.61 if tall else .93,1.)
+		camera.look_at(Vector3.UP*(.093 if tall else .036))
 	for i in 2:
 		var lamp=DirectionalLight3D.new()
 		lamp.rotation_degrees=Vector3(-39,-38 if i==0 else 126,0)
@@ -753,7 +762,7 @@ func landing():
 	btn("Beenden",335,599,172,53,g.quit,"193833",18)
 	tab("Admin",86,666,130,44,"admin",INK)
 	btn("Update-ZIP öffnen",230,666,277,44,preload("res://update.gd").select.bind(g),INK)
-	txt("K / K     •     0.9.5",87,723,300,32,16,"c0cfc4")
+	txt("K / K     •     0.9.6",87,723,300,32,16,"c0cfc4")
 	box(1039,705,345,55,"0b2521ed",16)
 	txt("NEU     /     Backstube & Galerie",1041,705,341,55,18,PAPER,1)
 

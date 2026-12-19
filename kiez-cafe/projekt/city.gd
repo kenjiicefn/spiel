@@ -21,6 +21,7 @@ var lights = []
 var last_look = []
 var last_guest = ""
 var entrance
+var extension_lights=Node3D.new()
 var bulbs = Node3D.new()
 var cars = []
 var wheels = []
@@ -111,10 +112,13 @@ func _ready():
 			var finish = minf(6.0, -3 + j * 2 - i % 2)
 			box(-5.9 + i * 0.2, - 0.019, (start + finish) * 0.5, 0.196, 0.037, finish - start - 0.006, Color("be8558").darkened(rng.randf_range(0, 0.24)))
 	box(3, 3.98, 0.5, 18, 0.16, 11, "3e3931")
-	box(-6, 2, 0.5, 0.18, 4, 11, "305449")
-	box(12,2,-4.325,.18,4,1.35,"315244")
-	box(12,2,1.955,.18,4,8.09,"315244")
-	box(12,3.35,-2.87,.18,1.3,1.56,"315244")
+	for segment in [[-5.,2.06],[3.64,6.]]:
+		var z=(segment[0]+segment[1])*.5
+		var width=segment[1]-segment[0]
+		box(-6,2,z,.18,4,width,"305449")
+		box(-5.82,.52,z,.16,1.04,width,"422b22")
+		box(-5.7,1.04,z,.23,.053,width,W)
+	box(-6,3.29,2.85,.18,1.42,1.58,"305449")
 	box(-.9,2,-5,10.2,4,.2,"9c8270")
 	box(8.9,2,-5,6.2,4,.2,"9c8270")
 	box(5,3.35,-5,1.6,1.3,.2,"9c8270")
@@ -126,9 +130,10 @@ func _ready():
 	for k in 6:
 		for l in 5: box(k+.5,-.025,-5.5-l,.99,.05,.99,"afa89a")
 	box(3,3.52,-7.55,6,.15,5.3,"efe5d2")
-	box(1.86,1.77,-10,3.72,3.55,.18,"747b70")
-	box(5.62,1.77,-10,.76,3.55,.18,"747b70")
-	for x in [0,6]: box(x,1.77,-7.5,.18,3.55,5,"c5beb0")
+	box(0,1.77,-7.5,.18,3.55,5,"c5beb0")
+	box(6,1.77,-8.1565,.18,3.55,3.687,"c5beb0")
+	box(6,2.98,-5.6565,.18,.98,1.313,"c5beb0")
+	for team_wc in [true,false]: preload("res://waschraum.gd").build(self,team_wc)
 	for z in [-6,-8.6]:
 		box(3,3.32,z,3.6,.083,.176,"fff3cc",true)
 		lamp(3,2.77,z,1.19,5.)
@@ -250,6 +255,13 @@ func _ready():
 	g = preload("res://crafts.gd").new(bulbs, true)
 	for j in 3:
 		g.fairy(Vector3(-5.78, 3.54, 0.59 + j * 2.35), Vector3(5.77, 3.54, 0.59 + j * 2.35), 19, 0.66)
+	g.finish()
+	bulbs.add_child(extension_lights)
+	g=preload("res://crafts.gd").new(extension_lights,true)
+	for j in 3:
+		var z=.59+j*2.35
+		g.rod(Vector3(5.77,3.54,z),Vector3(5.77,3.9,z),.022,K)
+		g.fairy(Vector3(5.77,3.54,z),Vector3(11.82,3.54,z),10,.43)
 	g.finish()
 	divider = Node3D.new()
 	add_child(divider)
@@ -481,7 +493,11 @@ func facade(x, z, s, title, index):
 	var h = 3 + posmod(index * 7, 5)
 	var color = ["c1b09c", "995c47", "c8b488", "886a57", "a09f92", "b4815c"][posmod(index, 6)]
 	var accent = ["863b30", "284b43", "a67139", "273744"][posmod(index, 4)]
-	box(x, h * 1.6, z + s * 6, 11.98, h * 3.2, 12, color)
+	if x==-12 and z==6:
+		box(x,h*1.6+1.59,0,11.98,h*3.2-3.18,12,color)
+		box(-15,1.59,0,5.98,3.18,12,color)
+		box(-9,1.59,5.82,6,3.18,.35,color)
+	else: box(x, h * 1.6, z + s * 6, 11.98, h * 3.2, 12, color)
 	box(x, h * 3.2, z + s * 5.82, 12.14, 0.31, 12.6, "cabeaa")
 	box(x + 2, h * 3.2 + 0.65, z + s * 4, 2.1, 1.3, 2, "767674")
 	var count = 3 + index % 3
@@ -625,7 +641,9 @@ func allowed(p):
 	var cafe = p.y > -4.7 and p.y <= 6 and p.x > -5.7 and p.x < (5.7 if divider.visible else 11.7)
 	var depot=p.y< -5.3 and p.y> -9.61 and p.x>.32 and p.x<5.68
 	var doorway=absf(p.x-5.)<.48 and absf(p.y+5.)<.54
-	if !(main or market or lane or cafe or depot or doorway): return false
+	var guest_wc=(p.x> -11.49 and p.x< -6.31 and p.y>-.49 and p.y<4.96) or (abs(p.x+6.)<.47 and abs(p.y-2.85)<.5)
+	var team_wc=(p.x>6.31 and p.x<9.08 and p.y> -9.43 and p.y< -5.34) or (abs(p.x-6.)<.49 and abs(p.y+5.73)<.32)
+	if !(guest_wc or team_wc or main or market or lane or cafe or depot or doorway): return false
 	if abs(p.y - 6) < 0.28 and abs(p.x) > 0.78 and (p.x < 16.33 or p.x > 31.67): return false
 	if terrace.visible and abs(p.y - 7.23) < 1.26:
 		for x in [3, 7, 10]:
@@ -656,7 +674,7 @@ func glass(x, y, z, w, h, d):
 	add_child(pane)
 
 func lounge():
-	for z in [-2.8, 0.4, 3.6]:
+	for z in [-2.8, .4, 4.65]:
 		box(-5.84, 2.1, z, 0.1, 1.9, 1.47, K)
 		box(-5.78, 2.1, z, 0.028, 1.82, 1.39, C)
 		if z < 0:
@@ -681,9 +699,9 @@ func lounge():
 			g.shape("ball",Vector3(-5.741,1.775+i*.076,z-.25+i*.23),Vector3(.096,d,.48),["173932","295548","496b51"][i],Vector3(-.25,0,0))
 		box(-5.67, 3.21, z, 0.28, 0.053, 0.85, "987546")
 		spot(-5.26, 3.18, z, -43, 90, 1.5)
-	box(-5.82, 0.52, 0.5, 0.16, 1.04, 11, "422b22")
-	for i in 106: box(-5.71, 0.53, -4.88 + i * 0.103, 0.065, 1.01, 0.082, "82573c")
-	box(-5.7, 1.04, 0.5, 0.23, 0.053, 11, W)
+	for i in 106:
+		var z=-4.88+i*.103
+		if abs(z-2.85)>.83: box(-5.71,.53,z,.065,1.01,.082,"82573c")
 	for spot_pos in [Vector2(-5.24,-.38),Vector2(5.48,-1.62)]:
 		plant(spot_pos.x,spot_pos.y,0,1.62)
 		block(spot_pos.x,spot_pos.y,.47,.47)
@@ -818,6 +836,7 @@ func street_details():
 			block(x, z, 2.55, 1.4)
 
 func business(s, b, w, food, order_name, total):
+	extension_lights.visible=bool(s.level)
 	for j in hands.size(): hands[j].rotation.z=-TAU*s.minute/[720.,60.][j]
 	var hour=clampf((s.minute-480.)/720.,0.,1.)
 	daylight.rotation_degrees=Vector3(-19.-sin(hour*PI)*32.,-44.+hour*96.,0)

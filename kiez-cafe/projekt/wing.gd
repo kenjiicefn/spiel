@@ -35,12 +35,19 @@ func build(c):
 	a.box(Vector3(9,.165,6.185),Vector3(6.14,.33,.06),"8f887b")
 	a.finish()
 	a=Craft.new(infill,true)
-	a.box(Vector3(12,1.35,-2.87),Vector3(.18,2.7,1.56),"315244")
+	a.box(Vector3(12,2,.5),Vector3(.18,4,11),"315244")
 	a.finish()
-	a=Craft.new(door)
-	a.box(Vector3(4.48,1.8,-10),Vector3(1.54,3.6,.18),DARK)
-	c.signpost("REGALLAGER",4.48,1.6,-9.89,.145).reparent(door,false)
+	a=Craft.new(stairs,true)
+	for seg in [[2.,-4.325,4.,1.35],[2.,1.955,4.,8.09],[3.35,-2.87,1.3,1.56]]:
+		a.box(Vector3(12,seg[0],seg[1]),Vector3(.18,seg[2],seg[3]),"315244")
+	a.finish()
+	a=Craft.new(door,true)
+	a.box(Vector3(3,1.77,-10),Vector3(6,3.55,.18),"747b70")
+	a.finish()
 	a=Craft.new(store,true)
+	a.box(Vector3(1.86,1.77,-10),Vector3(3.72,3.55,.18),"747b70")
+	a.box(Vector3(5.62,1.77,-10),Vector3(.76,3.55,.18),"747b70")
+	preload("res://lager.gd").portal(c,a,store)
 	for y in [-.09,3.56]: a.box(Vector3(3,y,-12.2),Vector3(6,.18,4.5),"827c71")
 	for x in [0,6]: a.box(Vector3(x,1.8,-12.2),Vector3(.18,3.6,4.5),"687574")
 	a.box(Vector3(3,1.8,-14.4),Vector3(6,3.6,.18),"687574")
@@ -175,6 +182,50 @@ func machine(c,i):
 
 	a.finish()
 
+var bread=[]
+var steam=[]
+func grill_setup(dish):
+	var material=ShaderMaterial.new()
+	material.shader=Shader.new()
+	material.shader.code="""
+shader_type spatial;
+render_mode cull_disabled;
+uniform float toast=1.;
+void fragment(){
+	ALBEDO=mix(vec3(.91,.67,.34),COLOR.rgb,toast);
+	ROUGHNESS=.78;
+}
+"""
+	for part in dish.get_children():
+		if part.name in ["Rosetta","Kruste"]: part.material_override=material
+	bread.append(material)
+	var vapor=CPUParticles3D.new()
+	vapor.amount=20
+	vapor.lifetime=.8
+	vapor.direction=Vector3.UP
+	vapor.gravity=Vector3(.06,.3,0)
+	vapor.initial_velocity_min=.1
+	vapor.initial_velocity_max=.23
+	vapor.spread=24
+	vapor.emission_shape=CPUParticles3D.EMISSION_SHAPE_BOX
+	vapor.emission_box_extents=Vector3(.14,.005,.015)
+	vapor.mesh=SphereMesh.new()
+	vapor.mesh.radial_segments=8
+	vapor.mesh.rings=4
+	vapor.mesh.height=.16
+	vapor.mesh.radius=.046
+	var mist=StandardMaterial3D.new()
+	mist.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	mist.vertex_color_use_as_albedo=true
+	mist.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	vapor.mesh.material=mist
+	vapor.color_ramp=Gradient.new()
+	vapor.color_ramp.colors=PackedColorArray([Color(1,.95,.9,.13),Color(1,1,1,0)])
+	vapor.emitting=false
+	dish.get_parent().add_child(vapor)
+	vapor.position=dish.position+Vector3(0,.06,.15)
+	steam.append(vapor)
+
 func recipe(n,p,i,alt):
 	var product=Node3D.new()
 	n.add_child(product)
@@ -190,7 +241,8 @@ func recipe(n,p,i,alt):
 		var offset=Vector3(.23*side,.284,.03)
 		if i==2: offset=Vector3(.27*side,.193,.238)
 		if i==4: offset=Vector3(.27*side,.208,.12)
-		preload("res://genuss.gd").make(product,id,p+offset,[0,2.25,1.9,0,2.15,2.1][i])
+		var dish=preload("res://genuss.gd").make(product,id,p+offset,[0,2.25,1.9,0,2.15,2.1][i])
+		if i==5: grill_setup(dish)
 
 var current_sites=Plan.SITES
 func refresh(s):
@@ -213,8 +265,18 @@ func refresh(s):
 		var count=s.stock[first]+s.stock[first+1]
 		var shown=active-first if busy else int(s.stock[first]==0)
 		for j in 2: output[i][j].visible=s.stock[first+j]>0 or (busy and shown==j)
+		if i==5:
+			for j in 2:
+				var cooking=busy and shown==j
+				if busy: output[i][j].visible=cooking
+				var t=clampf(1.-s.jobs[active]/maxf(.01,s.lengths[active]),0.,1.) if cooking else 1.
+				var press=smoothstep(0.,.18,minf(t,1.-t))
+				bread[j].set_shader_parameter("toast",smoothstep(.06,.91,t))
+				steam[j].emitting=cooking and t>.24
+				output[i][j].get_child(0).scale.y=2.1-(.66 if j==0 else 1.03)*press
+				output[i][j].position.z=.14*(1.-press)
 		var tray=output[i][shown]
-		tray.position.z=0
+		if i!=5: tray.position.z=0
 		if lids.has(i): lids[i].rotation.x=-1.27
 		var status="%d bereit"%count if count else "FREI"
 		if busy:
@@ -223,7 +285,7 @@ func refresh(s):
 			if i==3: tray.position.z=-.09*(1.-progress)
 			if lids.has(i):
 				var close_amount=smoothstep(.0,.18,minf(progress,1.-progress))
-				lids[i].rotation.x=lerpf(-1.27,-.28 if i==5 else -.08,close_amount)
+				lids[i].rotation.x=lerpf(-1.27,-.39 if i==5 else -.08,close_amount)
 		if indicators[i].text!=status: indicators[i].text=status
 	for i in boxes.size(): boxes[i].visible=s.pantry[int(i/3)]>32+i%3*8
 
