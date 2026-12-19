@@ -18,6 +18,7 @@ const DARK="193537"
 var room=Node3D.new()
 var portal=Node3D.new()
 var last=[]
+var control=preload("res://ausbau/bad_tuer.gd").new()
 
 static func level(i,t):
 	return [24,30,54][t]+i*(3 if t<2 else 4) if i<5 else [24,45,70][t]
@@ -61,6 +62,9 @@ static func page(u):
 		u.btn(caption,x+23,y+140,358,50,buy.bind(g,i),u.GREEN,19,!eligible(g,i) or (!t and i!=0))
 
 func build(c):
+	control.name="KellerTuer"
+	control.game=c.get_parent()
+	c.add_child(control)
 	c.add_child(room)
 	c.add_child(portal)
 	room.position=Vector3(0,-5,0)
@@ -70,6 +74,7 @@ func build(c):
 func refresh(b):
 	if b==last: return
 	last=b.duplicate()
+	control.leaves.clear()
 	for n in [room,portal]:
 		n.visible=b[0]>0
 		for child in n.get_children(): child.free()
@@ -164,13 +169,28 @@ func refresh(b):
 
 func door(n,t,title):
 	var a=Craft.new(n,true)
-	a.box(Vector3(0,1.16,0),Vector3(1.47,2.32,.08),DARK)
-	if t>1:
-		for i in 16: a.box(Vector3(-.615+i*.082,1.13,.061),Vector3(.077,2.24,.043),"956042")
-	for d in [-1,1]: a.box(Vector3(.707*d,1.16,.061),Vector3(.055,2.32,.105),BRASS if t==3 else DARK)
-	a.box(Vector3(0,1.65,.094),Vector3(1.17,.295,.055),DARK)
-	Labeler.label(n,title,Vector3(0,1.65,.127),.134)
-	a.rod(Vector3(.49,.81,.145),Vector3(.49,1.31,.145),.047,BRASS)
+	var rail=BRASS if t==3 else "666964"
+	a.box(Vector3(0,1.19,.062),Vector3(1.48,2.38,.043),"101819")
+	for j in 6:
+		a.box(Vector3(0,.045+j*.102,.091),Vector3(1.28-j*.119,.018,.012),"554d40" if j%2 else "75664e")
+	for d in [-1,1]:
+		a.box(Vector3(.707*d,1.16,.135),Vector3(.09,2.32,.138),rail)
+		var leaf=Node3D.new()
+		n.add_child(leaf)
+		leaf.set_meta("side",d)
+		leaf.position=Vector3(.99*d,0,.131)
+		control.leaves.append(leaf)
+		var slab=Craft.new(leaf,true)
+		slab.box(Vector3(0,1.15,0),Vector3(.646,2.28,.046),DARK)
+		if t>1:
+			for i in 8: slab.box(Vector3(-.278+i*.079,1.15,.027),Vector3(.074,2.23,.017),"956042")
+		slab.box(Vector3(-.311*d,1.15,.039),Vector3(.012,2.27,.012),rail)
+		for y in [.87,1.26]: slab.rod(Vector3(-.24*d,y,.032),Vector3(-.24*d,y,.09),.026,rail)
+		slab.rod(Vector3(-.24*d,.87,.09),Vector3(-.24*d,1.26,.09),.032,BRASS)
+		slab.finish()
+	a.box(Vector3(0,2.43,.134),Vector3(1.52,.265,.14),DARK)
+	a.box(Vector3(0,2.293,.17),Vector3(1.38,.016,.044),"ffe0a2",Vector3.ZERO,true)
+	Labeler.label(n,title,Vector3(0,2.43,.215),.119)
 	a.finish()
 
 # A small off-axis view through the mirror plane. The near plane excludes

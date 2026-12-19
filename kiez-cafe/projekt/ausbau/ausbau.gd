@@ -17,6 +17,29 @@ const PROJECTS=[
 	["Meisterbetrieb",40,2600,"Zwei weitere Portionen pro neuer Produktion"]]
 const RECIPES=["Teig","Teig + Käse","Teig + Milch","Teig + Bohnen","Milch","Milch + Bohnen","Teig","Teig + Käse","Milch","Milch + Bohnen","Teig + Käse","Teig + Milch + Käse"]
 const SITES=[Vector2(6.75,-3.96),Vector2(8.35,-3.96),Vector2(9.95,-3.96),Vector2(6.75,-1.7),Vector2(8.35,-1.7),Vector2(9.95,-1.7)]
+const MOVE=Vector2(3.6,-6.5)
+const COST=950
+const MIN_RANK=14
+
+static func offset(s):
+	return MOVE if s.get("rear_kitchen",false) else Vector2.ZERO
+
+static func can_move(s):
+	return s.level and !s.get("rear_kitchen",false) and P.rank(s)>=MIN_RANK and s.money>=COST and valid_sites(s.sites)
+
+static func move_kitchen(g):
+	var s=g.state
+	if !g.host or !can_move(s): return
+	var moved=s.sites.duplicate()
+	for i in moved.size(): moved[i]+=MOVE
+	g.biz.charge(s,COST)
+	s.sites=moved
+	s.rear_kitchen=true
+	g.city.wing.refresh(s)
+	g.save()
+	g.screens.refresh()
+	g.message("Hinterküche eröffnet · Durchgang rechts neben dem Lager")
+
 const Stairs=preload("res://ausbau/treppe.gd")
 const HEIGHT=4.6
 const OFFSET=Vector2(100,0)
@@ -30,7 +53,7 @@ static func world(p):
 	return Vector3(p.x,0,p.y)
 
 static func prepare(s):
-	s.merge({"sites":SITES.duplicate(),"machines":[false,false,false,false,false,false],"projects":[false,false,false,false,false,false],"mastery":0})
+	s.merge({"rear_kitchen":false,"sites":SITES.duplicate(),"machines":[false,false,false,false,false,false],"projects":[false,false,false,false,false,false],"mastery":0})
 	for field in ["stock","jobs","selects","lengths","precision","attempt"]:
 		while s[field].size()<20: s[field].append(false if field in ["precision","attempt"] else 0)
 	while s.special_sales.size()<16: s.special_sales.append(0)
@@ -77,6 +100,11 @@ static func page(ui,devices):
 	ui.tab("Maschinen",92,141,230,51,"machines",ui.GREEN if devices else ui.INK)
 	ui.tab("Gebäude",336,141,220,51,"estate",ui.INK if devices else ui.GREEN)
 	ui.btn("Meisterrang %d/25  ·  +1 € je 5 Ränge"%s.mastery,770,141,566,51,specialize.bind(g),ui.GOLD,18,!g.host or P.rank(s)<51+s.mastery or s.mastery>=25 or P.points(s)<1)
+	var caption="Hinterküche  ·  950 €"
+	if s.get("rear_kitchen",false): caption="Hinterküche aktiv"
+	elif !s.level: caption="Küche · Nebenraum nötig"
+	elif P.rank(s)<MIN_RANK: caption="Küche · ab Level 14"
+	ui.btn(caption,566,141,196,51,move_kitchen.bind(g),ui.GREEN,14,!g.host or !can_move(s))
 	for i in 6:
 		var data=MACHINES[i] if devices else PROJECTS[i]
 		var owned=s.machines[i] if devices else s.projects[i]
@@ -107,12 +135,12 @@ static func recipes(ui):
 	ui.btn("Zurück",419,560,600,56,g.resume)
 
 # Reserve the six connections even before purchase so a later unlock fits.
-static func valid_sites(sites):
+static func valid_sites(sites,shift=Vector2.ZERO):
 	for i in 6:
-		var p=sites[i]
+		var p=sites[i]-shift
 		if p.x<6.65 or p.x>10.0 or p.y< -4.08 or p.y> -1.6: return false
 		for j in i:
-			var d=(p-sites[j]).abs()
+			var d=(sites[i]-sites[j]).abs()
 			if d.x<1.46 and d.y<1.98: return false
 	return true
 
@@ -126,7 +154,7 @@ static func relocate(g,i,point):
 			point=s.sites[j]
 			break
 	proposed[i]=point
-	if !valid_sites(proposed): return false
+	if !valid_sites(proposed,offset(s)): return false
 	for j in 6:
 		if proposed[j]==s.sites[j] or !s.machines[j]: continue
 		if s.jobs[8+2*j]>0 or s.jobs[9+2*j]>0: return false
@@ -146,20 +174,20 @@ static func choose_site(g,i):
 static func on_map(event,ui):
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		var point=(event.position/142.+Vector2(5.85,-4.75)).snapped(Vector2.ONE*.05)
-		var ok=relocate(ui.g,ui.selected_machine,point)
+		var ok=relocate(ui.g,ui.selected_machine,point+offset(ui.g.state))
 		ui.site_message="Stellplatz gespeichert" if ok else "Platz blockiert oder Maschine läuft"
 		ui.refresh()
 
 static func positions(ui):
 	var s=ui.g.state
 	ui.box(56,42,1328,715,ui.BG,25)
-	ui.txt("Stellplan   /   Nebenraum",95,68,790,58,34)
+	ui.txt("Stellplan   /   Hinterküche" if s.get("rear_kitchen",false) else "Stellplan   /   Nebenraum",95,68,790,58,34)
 	ui.tab("Maschinenpark",1080,72,252,49,"machines",ui.INK)
 	var map=ui.box(94,159,716,552,"d6dfd6")
 	map.mouse_filter=Control.MOUSE_FILTER_STOP
 	map.gui_input.connect(on_map.bind(ui))
 	for j in 6:
-		var p=(s.sites[j]-Vector2(5.85,-4.75))*142.+map.position
+		var p=(s.sites[j]-offset(s)-Vector2(5.85,-4.75))*142.+map.position
 		var selected=j==ui.selected_machine
 		var tone=ui.GOLD if selected else (ui.GREEN if s.machines[j] else ui.PAPER)
 		ui.box(p.x-98,p.y-65,196,130,tone)
