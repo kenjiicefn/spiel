@@ -24,18 +24,53 @@
  ],
  "runs": [
   {
-   "id": 50549673064,
-   "run_number": 32,
-   "head_branch": "team/ausbau",
-   "head_sha": "0c3c757d6388ee1c55bd554701bc62815da0eeb3",
-   "display_title": "Merge pull request #11 from kenjiicefn/team/kern",
-   "created_at": "2026-12-19T22:45:55Z",
+   "id": 50549796742,
+   "run_number": 34,
+   "head_branch": "team/laden",
+   "head_sha": "a897a32a7945a08ff46394272bf66da73e057d37",
+   "display_title": "Laden · Hinterküche mit Zugang und versetzbarer Durchreiche",
+   "created_at": "2026-12-19T22:47:11Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 50549792716,
+   "run_number": 33,
+   "head_branch": "team/laden",
+   "head_sha": "a897a32a7945a08ff46394272bf66da73e057d37",
+   "display_title": "Anbau mit Küchendurchgang und versetzbarer Milchbar vorbereiten",
+   "created_at": "2026-12-19T22:47:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50549673064,
+   "run_number": 32,
+   "head_branch": "team/ausbau",
+   "head_sha": "0c3c757d6388ee1c55bd554701bc62815da0eeb3",
+   "display_title": "Merge pull request #11 from kenjiicefn/team/kern",
+   "created_at": "2026-12-19T22:45:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17333938497,
+    "size_in_bytes": 45323823,
+    "expires_at": "2027-01-18T22:47:01Z",
+    "created_at": "2026-12-19T22:47:05Z"
+   }
   },
   {
    "id": 50549418130,
@@ -675,5 +710,5 @@
    "common": true
   }
  ],
- "at": 1797720370056
+ "at": 1797720455507
 }
