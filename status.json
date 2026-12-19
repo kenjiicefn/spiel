@@ -30,12 +30,40 @@
    "head_sha": "8feaccf7162be9f8059ac9c5b5e20e3210e4a649",
    "display_title": "Merge pull request #18 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-19T22:51:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17334433011,
+    "size_in_bytes": 45331878,
+    "expires_at": "2027-01-18T22:53:12Z",
+    "created_at": "2026-12-19T22:53:16Z"
+   }
+  },
+  {
+   "id": 50550229286,
+   "run_number": 42,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8feaccf7162be9f8059ac9c5b5e20e3210e4a649",
+   "display_title": "Merge pull request #18 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-19T22:51:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17334543618,
+    "size_in_bytes": 45322668,
+    "expires_at": "2027-01-18T22:52:18Z",
+    "created_at": "2026-12-19T22:52:20Z"
+   }
   },
   {
    "id": 50550124214,
@@ -918,42 +946,7 @@
     "expires_at": "2027-01-18T22:04:01Z",
     "created_at": "2026-12-19T22:04:04Z"
    }
-  },
-  {
-   "id": 50544255892,
-   "run_number": 4,
-   "head_branch": "team/laden",
-   "head_sha": "ff7c046a1e2608d8a255fc2ff7156ce64cd9fbbe",
-   "display_title": "Laden – kompakte Abholfernseher und modernisierter Gastraum",
-   "created_at": "2026-12-19T21:51:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17332173214,
-    "size_in_bytes": 44626199,
-    "expires_at": "2027-01-18T21:52:23Z",
-    "created_at": "2026-12-19T21:52:27Z"
-   }
-  },
-  {
-   "id": 50544156767,
-   "run_number": 3,
-   "head_branch": "team/laden",
-   "head_sha": "25be399942934e2bafcecf8af3e4bf9674908667",
-   "display_title": "Laden – kompakte Abholfernseher und modernisierter Gastraum",
-   "created_at": "2026-12-19T21:50:38Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1797720761949
+ "at": 1797720812450
 }
