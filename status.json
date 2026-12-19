@@ -21,6 +21,34 @@
  ],
  "runs": [
   {
+   "id": 50553812423,
+   "run_number": 72,
+   "head_branch": "team/kern",
+   "head_sha": "3b601a84a085fa671c80ef93350b014e37900943",
+   "display_title": "Kern · Leiser Betrieb und Armbewegungen der Gäste",
+   "created_at": "2026-12-19T23:28:19Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50553806629,
+   "run_number": 71,
+   "head_branch": "team/kern",
+   "head_sha": "3b601a84a085fa671c80ef93350b014e37900943",
+   "display_title": "Kern · Leiser Betrieb und Armbewegungen der Gäste",
+   "created_at": "2026-12-19T23:28:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50553414931,
    "run_number": 70,
    "head_branch": "team/interface",
@@ -565,49 +593,7 @@
     "expires_at": "2027-01-18T23:07:16Z",
     "created_at": "2026-12-19T23:07:20Z"
    }
-  },
-  {
-   "id": 50551348925,
-   "run_number": 51,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f24bfd6db4ae8f71fc216b011eaa45a8978e4c56",
-   "display_title": "Merge pull request #22 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-19T23:03:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17334709051,
-    "size_in_bytes": 45341576,
-    "expires_at": "2027-01-18T23:05:00Z",
-    "created_at": "2026-12-19T23:05:04Z"
-   }
-  },
-  {
-   "id": 50551348925,
-   "run_number": 51,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f24bfd6db4ae8f71fc216b011eaa45a8978e4c56",
-   "display_title": "Merge pull request #22 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-19T23:03:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17335002680,
-    "size_in_bytes": 45329757,
-    "expires_at": "2027-01-18T23:03:43Z",
-    "created_at": "2026-12-19T23:03:46Z"
-   }
   }
  ],
- "at": 1797722731386
+ "at": 1797722906525
 }
