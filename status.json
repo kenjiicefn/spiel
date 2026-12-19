@@ -72,12 +72,19 @@
    "head_sha": "bc8e750b7979ba63b21739e22b01c0f842ae5ef4",
    "display_title": "Stadt · Boden am Treppenabgang aussparen",
    "created_at": "2026-12-19T23:32:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17335914070,
+    "size_in_bytes": 45350101,
+    "expires_at": "2027-01-18T23:33:27Z",
+    "created_at": "2026-12-19T23:33:30Z"
+   }
   },
   {
    "id": 50554212918,
@@ -598,5 +605,5 @@
    }
   }
  ],
- "at": 1797723210478
+ "at": 1797723225966
 }
