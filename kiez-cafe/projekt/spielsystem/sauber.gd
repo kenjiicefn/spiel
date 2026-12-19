@@ -1,0 +1,75 @@
+extends RefCounted
+
+const HOME=Vector2(1.48,.5)
+static func init(s):
+	s.merge({"care":0,"care_count":0,"care_pos":HOME,"care_job":[],"care_path":[],"care_until":0.,"stars":[1,1,1,1],"crumbs":[],"silent_jobs":{}})
+
+static func hire(s,actor):
+	if actor!=1: return "Nur im Hostbüro"
+	if s.care:
+		s.care=3-s.care
+		s.care_job=[]
+		return "Jule macht Pause" if s.care==2 else "Jule ist im Dienst"
+	var fee=50+20*s.stars[3]
+	if s.money<fee: return "Zu wenig Geld"
+	s.money-=fee
+	s.expenses+=fee
+	s.care=1
+	return "Jule übernimmt Boden und Tische"
+
+static func assign(g,s,target,table):
+	var paths=g.guests.paths
+	for j in 8:
+		var spot=target+Vector2.RIGHT.rotated(j*PI/4.)*(.46 if table<0 else 1.07)
+		if !g.city.allowed(spot): continue
+		var route=paths.solve([s.care_pos,spot],false)
+		var clear=true
+		for i in range(1,route.size()):
+			if !paths.clear_line(route[i-1],route[i]): clear=false
+		if !clear: continue
+		s.care_job=[table,target]
+		s.care_path=route
+		s.care_until=0.
+		return true
+	return false
+
+static func step(g,s,dt):
+	if s.care!=1 or !s.open: return
+	if !g.city.allowed(s.care_pos): s.care_pos=HOME
+	var wage=1+int(s.stars[3]>=4)
+	if s.money<wage:
+		s.care_job=[]
+		return
+	if s.care_job.is_empty():
+		if s.time<s.care_until: return
+		s.care_until=s.time+1.
+		for point in s.crumbs:
+			if s.get("cleaner",0)==3 and point==s.crumbs.front(): continue
+			if assign(g,s,point,-1): return
+		for j in s.tables.size():
+			var p=g.guests.TABLES[j]
+			if s.tables[j]<0 or s.time-s.tables[j]<23. or !p.is_finite() or p.x>90: continue
+			if assign(g,s,p,j): return
+		return
+	var index=s.care_job[0]
+	var point=s.care_job[1]
+	if (index<0 and !s.crumbs.has(point)) or (index>=0 and (s.tables[index]<0 or s.time-s.tables[index]<23.)):
+		s.care_job=[]
+		return
+	if !s.care_path.is_empty():
+		var p=s.care_pos.move_toward(s.care_path.front(),dt*(1.3+.23*s.stars[3]))
+		if !g.guests.paths.clear_line(s.care_pos,p):
+			s.care_job=[]
+			return
+		s.care_pos=p
+		if p.is_equal_approx(s.care_path.front()): s.care_path.pop_front()
+		return
+	if s.care_until==0.: s.care_until=s.time+3.-.32*s.stars[3]
+	if s.time<s.care_until: return
+	if index<0: s.crumbs.erase(point)
+	else: g.guests.clean(s,index)
+	s.money-=wage
+	s.payroll+=wage
+	s.care_count+=1
+	s.care_job=[]
+	s.care_until=s.time+1.

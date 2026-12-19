@@ -68,21 +68,21 @@ static func screen_face(n):
 		var p=Vector3(-.119+.238*(i%2),1.537-.188*int(i/2),.092)
 		a.box(p,Vector3(.218,.17,.004),"28544f",Vector3.ZERO,true)
 		Desk.label(n,["Kaffee","Gebäck","Eis","Snacks"][i],p+Vector3(0,-.045,.009),.029)
-		var icon=preload("res://produkte/teller.gd").make([1,4,12,18][i])
-		n.add_child(icon)
-		icon.position=p+Vector3(0,.036,.012)
-		icon.rotation=Vector3(1.02,-.35,0)
-		icon.scale=Vector3.ONE*.41
-		for mesh in icon.find_children("*","GeometryInstance3D",true,false):
-			mesh.visibility_range_end=4.
-			mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var art=p+Vector3(0,.034,.004)
+		var tint=[GOLD,"e58164","9ae7ba","efb85a"][i]
+		# Flat print on the panel, no plate mesh or depth protruding through the glass.
+		a.shape("tube",art,Vector3(.078,.001,.078),tint,Vector3(PI/2,0,0),true)
+		Desk.label(n,["K","G","E","S"][i],art+Vector3(0,0,.002),.041,DARK)
+	var cursor=Desk.label(n,"●",Vector3(0,1.14,.102),.033,"ffe8aa")
+	cursor.name="Touch"
+	cursor.hide()
 	for side in [-1,1]:
 		m.casing(Vector3(.29*side,1.47,.066),Vector3(.012,.98,.014),.005,GOLD,.64)
 		for k in 6: a.ball(Vector3(side*(.153+.012*k),1.955,.072),Vector3(.006,.006,.003),DARK)
 	m.casing(Vector3(0,1.951,.072),Vector3(.098,.022,.012),.005,DARK,.42)
 	a.ball(Vector3(0,1.951,.082),Vector3.ONE*.013,"8ceacc",true)
 	a.box(Vector3(0,1.143,.092),Vector3(.456,.115,.008),"87ebbd",Vector3.ZERO,true)
-	Desk.label(n,"E    /    Bestellen",Vector3(0,1.143,.098),.039,DARK)
+	Desk.label(n,"E    /    Bestellen",Vector3(0,1.143,.098),.033,DARK).name="Cart"
 	m.casing(Vector3(.144,.883,.096),Vector3(.164,.148,.085),.02,DARK,.33)
 	a.box(Vector3(.144,.908,.14),Vector3(.118,.054,.005),"89d9ba",Vector3.ZERO,true)
 	for j in 3: a.ball(Vector3(.104+.04*j,.854,.14),Vector3(.022,.02,.012),["ba513b",GOLD,"327159"][j])
@@ -154,7 +154,13 @@ static func update(g):
 			var ticket=number(s,j)
 			var text=g.order_name() if j==0 else g.FOOD[id]
 			var price=g.offer() if j==0 else g.biz.income(s,id)+(2 if s.projects[1] else 0)
-			labels[customer(station)]="#"+ticket+"   /   "+text+"\n%d €   /   Karte"%price
+			var elapsed=s.time-s.arrive-j
+			var group=0 if id in [0,1,16,17] else (2 if id in [12,13] else (3 if id in [3,18,19] else 1))
+			var phase=clampi(int(elapsed/.72),0,3)
+			var line=["Auswahl","Warenkorb","Kartenzahlung","In Zubereitung"][phase]
+			var action=["Auswählen","+  In den Korb","Bezahlen   ·   %d €"%price,"Bon   #"+ticket][phase]
+			var item_title=g.FOOD[id] if phase<1 else text
+			labels[customer(station)]=[line+"   /   #"+ticket+"\n"+item_title,action,group,elapsed]
 			waiting.append(ticket)
 	for k in s.extra.size():
 		var entry=s.extra[k]
@@ -165,8 +171,19 @@ static func update(g):
 			var label=art.get_node("Front/Order" if side==0 else "Back/Order")
 			var point=customer(entry) if side==0 else 2*entry[1]-customer(entry)
 			var title="Deine Bestellung" if s.open else "Geschlossen"
+			var cart=label.get_parent().get_node("Cart")
+			var touch=label.get_parent().get_node("Touch")
+			touch.hide()
+			var action="E    /    Bestellen" if s.open else "Pause"
 			for key in labels:
-				if key.is_equal_approx(point): title=labels[key]
+				if !key.is_equal_approx(point): continue
+				var info=labels[key]
+				title=info[0]
+				action=info[1]
+				var age=info[3]
+				touch.visible=age<2.16 and sin(PI*fmod(age,.72)/.72)>.66
+				touch.position=Vector3(-.2+.238*(info[2]%2),1.58-.188*int(info[2]/2),.102) if age<.72 else Vector3(-.195,1.143,.102)
+			if cart.text!=action: cart.text=action
 			if label.text!=title:
 				label.text=title
 				label.pixel_size=(minf(.023,.69/title.length()) if title.contains("\n") else .043)/64.
