@@ -29,7 +29,7 @@
    "head_sha": "730e2a15d89a65cea6d8c5594cbae70134b1a639",
    "display_title": "Arbeitsgang zwischen Maschinenreihen um 1,4 Meter erweitern und alte …",
    "created_at": "2026-12-19T23:56:31Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -92,12 +92,19 @@
    "head_sha": "6378c0158f061e7d03a2a83ad8beeb8494c03297",
    "display_title": "Merge pull request #33 from kenjiicefn/team/laden",
    "created_at": "2026-12-19T23:55:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337501955,
+    "size_in_bytes": 45348082,
+    "expires_at": "2027-01-18T23:56:48Z",
+    "created_at": "2026-12-19T23:56:52Z"
+   }
   },
   {
    "id": 50555270368,
@@ -448,49 +455,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50554410607,
-   "run_number": 83,
-   "head_branch": "team/kern",
-   "head_sha": "68fde9e0b875050a77da87cd49d9760eff624ff2",
-   "display_title": "Kern · Leiser Betrieb und Armbewegungen der Gäste",
-   "created_at": "2026-12-19T23:34:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17336222462,
-    "size_in_bytes": 45350371,
-    "expires_at": "2027-01-18T23:35:18Z",
-    "created_at": "2026-12-19T23:35:21Z"
-   }
-  },
-  {
-   "id": 50554410607,
-   "run_number": 83,
-   "head_branch": "team/kern",
-   "head_sha": "68fde9e0b875050a77da87cd49d9760eff624ff2",
-   "display_title": "Kern · Leiser Betrieb und Armbewegungen der Gäste",
-   "created_at": "2026-12-19T23:34:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17335853379,
-    "size_in_bytes": 45331122,
-    "expires_at": "2027-01-18T23:35:06Z",
-    "created_at": "2026-12-19T23:35:10Z"
-   }
   }
  ],
- "at": 1797724608607
+ "at": 1797724626667
 }
