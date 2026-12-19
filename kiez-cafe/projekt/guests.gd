@@ -1,6 +1,7 @@
 extends RefCounted
 
 var TABLES = [Vector2(-4, 1.32), Vector2(4, 1.32), Vector2(-4, 4.37), Vector2(4, 4.37), Vector2(8, 1.32), Vector2(10.6, 1.32), Vector2(8, 4.37), Vector2(10.6, 4.37), Vector2(3, 7.23), Vector2(7, 7.23), Vector2(10, 7.23)]
+var angles=[0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.]
 var dishes = []
 var stools = []
 func setup(city):
@@ -41,7 +42,7 @@ func update_dishes(s):
 	for j in dishes.size():
 		dishes[j].visible = s.tables[j] >= 0 and s.time - s.tables[j] >= 9.0
 func chair(j):
-	return TABLES[j] - Vector2(0, 0.81)
+	return TABLES[j] - Vector2(0, 0.81).rotated(-angles[j])
 func via(j):
 	var seat = chair(j)
 	if j >= 8: return [Vector2.ZERO, Vector2(1.34, 0.73), Vector2(0.59, 4.83), Vector2(0, 6.42), Vector2(0.38, 8.94), Vector2(seat.x - 1.18, 8.94), Vector2(seat.x - 1.18, seat.y), seat]
@@ -77,7 +78,7 @@ func pose(s, i, clock):
 				var entry = on_path(path, age / duration)
 				return [entry[0], entry[1], 1.0, 0.0]
 			if age < 21.0:
-				return [chair(j), 0.0, 0.0, clampf(minf(age - duration, 21.0 - age) * 2.8, 0.0, 1.0)]
+				return [chair(j), angles[j], 0.0, clampf(minf(age - duration, 21.0 - age) * 2.8, 0.0, 1.0)]
 			path.reverse()
 			if j < 8:
 				path.pop_back()

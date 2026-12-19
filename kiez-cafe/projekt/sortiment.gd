@@ -79,17 +79,16 @@ static func placement_error(game,j,p):
 	for i in 6:
 		if i!=j and s.furniture[i]>=0 and point(s,i).distance_to(p)<.82: return "Platz belegt"
 	for chair in game.guests.TABLES.slice(0,8 if s.level else 4):
-		if abs(p.x-chair.x)<.96 and abs(p.y-chair.y)<1.43: return "Tisch und Stühle brauchen Platz"
+		var index=game.guests.TABLES.find(chair)
+		var side=index<4 and s.table_rot[index]%2==1
+		if abs(p.x-chair.x)<(1.47 if side else .96) and abs(p.y-chair.y)<(.96 if side else 1.47): return "Tisch und Stühle brauchen Platz"
 	return ""
 
-static func custom(game,j,p):
+static func check(game,j,p):
 	var s=game.state
 	if !game.host or s.furniture[j]<-1: return "Nur gelieferte Möbel können aufgestellt werden"
 	if p.x< -5.5 or p.x>(11.5 if s.level else 5.5) or p.y<.75 or p.y>5.5: return "Außerhalb des Gastraums"
 	if abs(p.x)<1.45 or (p.x>5.45 and p.y<1.): return "Durchgang freihalten"
-	var error=placement_error(game,j,p)
-	if error!="": return error
-	s.furniture[j]=6
-	s.free_pos[j]=p
-	game.save()
-	return "Aufgestellt"
+	for plant in [Vector2(-5.47,5.33),Vector2(5.46,5.33),Vector2(11.38,5.33)]:
+		if p.distance_to(plant)<.77: return "Pflanze im Weg"
+	return placement_error(game,j,p)

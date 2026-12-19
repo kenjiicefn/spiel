@@ -7,6 +7,7 @@ const FOOD = ["Espresso", "Latte", "Croissant", "Toast","Donut","Muffin","Beeren
 const PRICE = [4, 6, 5, 8, 8, 10, 14, 17]
 const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -27.99), Vector2(14, 43.36), Vector2(24, 43.36), Vector2(34, 43.36), Vector2(-1.72, 6.68), Vector2(4.94, -9.13)]
 const NAMES = ["Espressomaschine", "Milchkaffee", "Backofen", "Kasse", "Verwaltung", "Kino Nova", "Blumen", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Paket aufnehmen", "Lagerregal"]
+var build=preload("res://bauen.gd").new()
 var city = City.new()
 var cam = Camera3D.new()
 var ui = CanvasLayer.new()
@@ -104,6 +105,7 @@ func _ready():
 func style(c):
 	return screens.style(c)
 func menu(name):
+	if build.active and name!="": build.finish(self)
 	previous = page
 	page = name
 	panel.visible = page != ""
@@ -261,6 +263,10 @@ func _input(e):
 	if !playing:
 		if e is InputEventKey and e.pressed and !e.echo and e.keycode == KEY_ESCAPE and page != "home": leave()
 		return
+	if build.active and build.handle(self,e): return
+	if page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_B:
+		build.begin(self)
+		return
 	if get_viewport().gui_get_focus_owner() is LineEdit:
 		if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE: get_viewport().gui_release_focus()
 		return
@@ -316,6 +322,7 @@ func _process(dt):
 	team.update(state, biz, dt, wanted())
 	team.goods_in_transit(state, cam, remote, carrying, dt)
 	guide.step(dt)
+	if build.active: guide.hide()
 	screens.step(dt)
 	if playing and state.shipment >= 0 and state.arrival <= state.time and state.arrival != last_arrival:
 		last_arrival = state.arrival
@@ -365,7 +372,11 @@ func _process(dt):
 		elif target >= 0:
 			hint.show()
 			hint.text = ("Paket einräumen" if target == 13 and carrying else NAMES[target]) + ("   ·   " + order_name() + " servieren" if target == 3 and state.open and state.time>=state.arrive else "")
-	if playing and host and (page not in ["pause", "options"] or online):
+	if build.active:
+		target=-1
+		hint.hide()
+		build.step(self)
+	if playing and host and (!build.active or online) and (page not in ["pause", "options"] or online):
 		state.time += dt
 		for i in FOOD.size():
 			if state.jobs[i] > 0:
@@ -495,6 +506,7 @@ func frame(label):
 	var dir = OS.get_environment("KIEZ_CAPTURE")
 	if dir != "": get_viewport().get_texture().get_image().save_png(dir + "/" + label + ".png")
 func preview():
+	await frame("Start85")
 	start(false)
 	state.sold=35
 	state.day=6
@@ -504,9 +516,17 @@ func preview():
 	menu("recipes")
 	await frame("Rezepte")
 	menu("atelier")
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
 	await frame("Wohnstudio")
-	menu("plan")
-	await frame("Grundriss")
+	pos=Vector2(.15,1.45)
+	yaw=-2.43
+	pitch=-.52
+	build.begin(self,0)
+	await frame("Bauen85")
+	build.finish(self)
+	menu("desk")
+	await frame("Buero85")
 	for j in 4:
 		state.licences[j]=true
 		state.stock[j+4]=1

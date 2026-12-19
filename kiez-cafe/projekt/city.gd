@@ -279,6 +279,7 @@ var water = []
 const District=preload("res://viertel.gd")
 const Catalog=preload("res://sortiment.gd")
 var objects=[]
+const Build=preload("res://bauen.gd")
 var hands=[]
 func city():
 	box(0, - 0.165, 14, 160, 0.2, 110, "484847")
@@ -609,10 +610,10 @@ func allowed(p):
 		for x in [3, 7, 10]:
 			if abs(p.x - x) < 0.8: return false
 	for obj in objects:
-		if obj.visible and p.distance_squared_to(Vector2(obj.position.x,obj.position.z))<.32: return false
+		if obj.get_meta("placed",false) and p.distance_squared_to(Vector2(obj.position.x,obj.position.z))<.32: return false
 	for node in furnishings:
 		var centre=node.get_meta("centre",Vector2(100,100))
-		if abs(p.x-centre.x)<.8 and abs(p.y-centre.y)<1.305: return false
+		if Build.inside(p-centre,node.get_meta("span",Vector2(.8,1.305))): return false
 	for r in walls:
 		if r.has_point(p): return false
 	return true
@@ -836,13 +837,14 @@ func business(s, b, w, food, order_name, total):
 
 func arrange(s,guests):
 	zones=[s.permits[0],s.permits[1]]
-	var key=str(s.layout)+str(zones)+str(s.furniture)+str(s.free_pos)+str(s.turns)
+	var key=str(s.layout)+str(zones)+str(s.furniture)+str(s.free_pos)+str(s.turns)+str(s.table_pos)+str(s.table_rot)
 	if key==layout_key: return
 	layout_key=key
 	for i in objects.size():
 		var loc=s.furniture[i]
 		var n=objects[i]
 		n.visible=loc>=0
+		n.set_meta("placed",n.visible)
 		if loc>=0:
 			var pt=Catalog.point(s,i)
 			n.position=Vector3(pt.x,0,pt.y)
@@ -851,10 +853,15 @@ func arrange(s,guests):
 		var index=[0,2,1,3][j]
 		var side=-1 if j<2 else 1
 		var point=Vector2(side*(4.+s.layout[index]*.25),1.32 if j%2==0 else 4.37)
-		furnishings[j].position.x=side*s.layout[index]*.25
+		if s.table_pos[index]!=null: point=s.table_pos[index]
+		var angle=s.table_rot[index]*PI/2
+		furnishings[j].rotation.y=angle
+		furnishings[j].position=Vector3(point.x,0,point.y)-Build.origin(index).rotated(Vector3.UP,angle)
+		furnishings[j].set_meta("span",Build.span(s.table_rot[index]))
+		guests.angles[index]=angle
 		furnishings[j].set_meta("centre",point)
 		guests.TABLES[index]=point
-		guests.dishes[index].position.x=point.x
+		guests.dishes[index].position=Vector3(point.x,.785,point.y)+Vector3(0,0,-.29).rotated(Vector3.UP,angle)
 
 func supermarket():
 	# Continue the side street straight into the central aisle.

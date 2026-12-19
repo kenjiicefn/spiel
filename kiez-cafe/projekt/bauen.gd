@@ -1,0 +1,202 @@
+extends RefCounted
+
+const Shop=preload("res://sortiment.gd")
+const HEIGHT=[1.65,1.58,.99,1.53,1.79,.98,1.,1.,1.,1.]
+var active=false
+var held=-1
+var focus=-1
+var turns=0
+var point=Vector2.ZERO
+var reason=""
+var ring
+var source
+var mini
+var grip
+var ghost
+var saved_transform
+var saved_visibility
+
+static func label(id):
+	return Shop.DECOR[id][0] if id<6 else "Tischgruppe %d"%(id-5)
+
+static func span(turn):
+	return Vector2(.8,1.305) if turn%2==0 else Vector2(1.305,.8)
+
+static func origin(i):
+	return Vector3(-4 if i%2==0 else 4,0,1.32 if i<2 else 4.37)
+
+static func inside(v,bounds):
+	return abs(v.x)<bounds.x and abs(v.y)<bounds.y
+
+static func model(g,id):
+	return g.city.objects[id] if id<6 else g.city.furnishings[[0,2,1,3][id-6]]
+
+static func copy_model(g,id):
+	var pivot=Node3D.new()
+	var copy=model(g,id).duplicate(0)
+	copy.transform=Transform3D.IDENTITY
+	if id>=6: copy.position=-origin(id-6)
+	copy.show()
+	pivot.add_child(copy)
+	for lamp in copy.find_children("*","Light3D",true,false): lamp.hide()
+	for mesh in copy.find_children("*","GeometryInstance3D",true,false):
+		mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return pivot
+
+func begin(g,id=-1):
+	if !g.host or g.state.carrier==1:
+		g.message("Nur der Host kann mit freien Händen bauen")
+		return
+	if id>=0 and id<6 and g.state.furniture[id]==-2: return
+	if id>=6 and g.state.tables[id-6]>=0:
+		g.message("Dieser Tisch ist noch nicht frei")
+		return
+	g.resume()
+	active=true
+	focus=-1
+	g.timer=0
+	if id<0: return
+	held=id
+	source=model(g,id)
+	saved_transform=source.transform
+	saved_visibility=source.visible
+	turns=posmod(roundi(source.rotation.y/(PI/2)),4) if source.visible else g.state.turns[id]
+	mini=copy_model(g,id)
+	grip=Node3D.new()
+	g.cam.add_child(grip)
+	grip.add_child(mini)
+	var hand=preload("res://crafts.gd").new(grip)
+	var glove="413931"
+	hand.shape("tube",Vector3(0,-.004,0),Vector3(.108,.007,.108),"875234")
+	hand.shape("tube",Vector3(0,-.002,0),Vector3(.109,.002,.109),"dea356")
+	hand.ball(Vector3(.008,-.022,.007),Vector3(.079,.033,.074),glove)
+	hand.rod(Vector3(.024,-.027,.007),Vector3(.085,-.106,.054),.064,"234f46")
+	hand.rod(Vector3(.032,-.037,.013),Vector3(.042,-.05,.021),.068,"163631")
+	for k in 4:
+		var z=.031-k*.017
+		var tip=Vector3(-.052+.005*abs(k-1),-.013,z)
+		hand.rod(Vector3(-.009,-.022,z),tip,.015,glove)
+		hand.ball(tip,Vector3.ONE*.015,glove)
+	hand.rod(Vector3(.034,-.02,.024),Vector3(.012,-.007,.056),.022,glove)
+	hand.ball(Vector3(.012,-.007,.056),Vector3(.026,.02,.021),glove)
+	for piece in grip.get_children():
+		if piece is GeometryInstance3D: piece.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mini.scale=Vector3.ONE*(.079/HEIGHT[id] if id<6 else .053)
+	grip.position=Vector3(.231,-.101,-.303)
+	ghost=copy_model(g,id)
+	g.city.add_child(ghost)
+	source.hide()
+	ring=MeshInstance3D.new()
+	var torus=TorusMesh.new()
+	torus.outer_radius=.417
+	torus.inner_radius=.385
+	torus.rings=64
+	ring.mesh=torus
+	var mat=StandardMaterial3D.new()
+	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	ring.material_override=mat
+	ring.position.y=.024
+	ring.scale.y=.25
+	if id>=6: ring.scale=Vector3(1.92,.25,3.04)
+	ghost.add_child(ring)
+	step(g)
+
+func finish(g):
+	if held>=0:
+		source.transform=saved_transform
+		source.visible=saved_visibility
+		ghost.hide()
+		grip.hide()
+		ghost.queue_free()
+		grip.queue_free()
+		g.city.layout_key=""
+		g.city.arrange(g.state,g.guests)
+	held=-1
+	active=false
+	focus=-1
+
+func validate(g):
+	if g.pos.y>6 or g.pos.y< -4.7 or g.pos.x< -6 or g.pos.x>(12 if g.state.level else 6):
+		return "Geh in den Gastraum"
+	if held<6: return Shop.check(g,held,point)
+	var s=g.state
+	var i=held-6
+	if s.tables[i]>=0: return "Tisch belegt"
+	var extent=span(turns)
+	if abs(point.x)<1.17+extent.x: return "Mittelgang freihalten"
+	if point.x-extent.x< -6 or point.x+extent.x>(12 if s.level else 6) or point.y<extent.y-.05 or point.y+extent.y>6:
+		return "Mehr Platz zur Wand lassen"
+	if inside(point-g.pos,extent): return "Einen Schritt zurück"
+	for pose in g.poses.values():
+		if inside(point-pose[0],extent): return "Jemand steht im Weg"
+	for j in (8 if s.level else 4):
+		if j!=i and inside(point-g.guests.TABLES[j],extent+span(s.table_rot[j] if j<4 else 0)-Vector2.ONE*.17):
+			return "Zu nah am anderen Tisch"
+	for j in 6:
+		if s.furniture[j]>=0 and inside(point-Shop.point(s,j),extent+Vector2.ONE*.16):
+			return "Erst die Deko umstellen"
+	for spot in [Vector2(-5.47,5.33),Vector2(5.46,5.33),Vector2(11.38,5.33),Vector2(-5.24,-.38),Vector2(5.08,-.38)]:
+		if inside(point-spot,extent+Vector2.ONE*.15): return "Pflanze im Weg"
+	return ""
+
+func step(g):
+	var dir=Vector2(-sin(g.yaw),-cos(g.yaw))
+	if held<0:
+		var best=3.65
+		focus=-1
+		for i in 10:
+			if i<6 and g.state.furniture[i]<0: continue
+			var offset=(Shop.point(g.state,i) if i<6 else g.guests.TABLES[i-6])-g.pos
+			var distance=offset.dot(dir)
+			var miss=abs(offset.cross(dir))
+			if distance>.08 and distance+miss<best and miss<(.46 if i<6 else .79):
+				best=distance+miss
+				focus=i
+		return
+	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.0,3.65)
+	point=(g.pos+dir*distance).snapped(Vector2.ONE*.25)
+	reason=validate(g)
+	ghost.position=Vector3(point.x,.015,point.y)
+	ghost.rotation.y=turns*PI/2
+	mini.rotation.y=ghost.rotation.y-g.yaw
+	var factor=tan(deg_to_rad(g.cam.fov)*.5)/tan(deg_to_rad(69.)*.5)
+	grip.scale=Vector3.ONE*factor
+	grip.position=Vector3(.231*factor,(-.101+.0014*sin(g.tick*2.7))*factor,-.303)
+	ring.material_override.albedo_color=Color("69efb2" if reason=="" else "ff624b")
+
+func place(g):
+	step(g)
+	if reason!="": return
+	if held<6:
+		g.state.furniture[held]=6
+		g.state.free_pos[held]=point
+		g.state.turns[held]=turns
+	else:
+		g.state.table_pos[held-6]=point
+		g.state.table_rot[held-6]=turns
+	g.save()
+	finish(g)
+	g.sound.play("click",.65)
+	g.message("Platziert")
+
+func handle(g,e):
+	if e is InputEventMouseMotion: return false
+	var key=e.keycode if e is InputEventKey and e.pressed and !e.echo else 0
+	var mouse=e.button_index if e is InputEventMouseButton and e.pressed else 0
+	if key in [KEY_ESCAPE,KEY_B] or mouse==MOUSE_BUTTON_RIGHT:
+		finish(g)
+	elif key==KEY_TAB:
+		finish(g)
+		g.menu("atelier")
+	elif key==KEY_E or mouse==MOUSE_BUTTON_LEFT:
+		if held>=0: place(g)
+		elif focus>=0: begin(g,focus)
+	elif held>=0:
+		if key==KEY_R or mouse in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+			turns=posmod(turns+(-1 if mouse==MOUSE_BUTTON_WHEEL_DOWN else 1),4)
+			step(g)
+		elif key==KEY_X and held<6:
+			var id=held
+			finish(g)
+			g.send(110+7*id)
+	return true

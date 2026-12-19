@@ -3,13 +3,14 @@ const P = preload("res://progress.gd")
 var choice = -1
 const B = preload("res://betrieb.gd")
 const F = preload("res://fonts/nunito.ttf")
-const INK = "142e29"
+const SERIF=preload("res://fonts/serif.ttf")
+const INK = "122c29"
 const SOFT = "576e65"
-const BG = "f4f1e8"
+const BG = "f3edde"
 const PAPER = "fffdf7"
-const GOLD = "ffbd72"
+const GOLD = "f6bc75"
 const GREEN = "206750"
-const MINT = "9ce4bd"
+const MINT = "b6dfc9"
 const TABS = ["desk", "buy", "team", "expand", "decor", "finance", "journal"]
 const LABELS = ["Übersicht", "Einkauf", "Personal", "Ausbau", "Ambiente", "Bilanz", "Stadtplan"]
 var g
@@ -51,7 +52,7 @@ func box(x, y, w, h, c, r = 14):
 func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 	var a = Label.new()
 	a.text = t
-	a.add_theme_font_override("font", F)
+	a.add_theme_font_override("font", SERIF if sz>=30 else F)
 	a.add_theme_font_size_override("font_size", sz)
 	a.add_theme_color_override("font_color", Color(c))
 	a.horizontal_alignment = align
@@ -62,13 +63,14 @@ func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 	var a = Button.new()
 	a.text = t
-	a.add_theme_font_override("font", F)
+	a.add_theme_font_override("font", SERIF if sz>=30 else F)
 	a.add_theme_font_size_override("font_size", sz)
 	var light = color in [GOLD, MINT, BG, PAPER, "e2ebe3", "ede6d7"]
 	for k in ["normal", "pressed", "hover", "disabled"]:
 		var tone = Color(color)
 		if k == "pressed": tone = tone.darkened(0.24)
-		if k == "hover": tone = tone.darkened(0.1) if light else tone.lightened(0.14)
+		if k == "hover": tone = tone.darkened(0.1) if light else tone.lightened(0.19)
+		if k == "hover" and color==PAPER: tone=Color("ffdfb4")
 		if k == "disabled": tone = Color("eae8df")
 		a.add_theme_stylebox_override(k, style(tone, 12))
 		a.add_theme_color_override("font_" + ("" if k == "normal" else k + "_") + "color", Color("737b74" if k == "disabled" else (INK if light else PAPER)))
@@ -102,14 +104,16 @@ func refresh():
 	clear()
 	var name = g.page
 	if name == "": return
+	if name=="home":
+		landing()
+		return
 	signature = key()
 	box(0, 0, 1440, 810, "0a1d1b73" if name != "home" else "051d1a23", 0)
-	if name in TABS or name in ["board","projects","layout","atelier","recipes","baking","depot","plan"]:
+	if name in TABS or name in ["board","projects","layout","atelier","recipes","baking","depot"]:
 		shell(name)
 		match name:
 			"desk": overview()
 			"atelier": design_shop()
-			"plan": design_plan()
 			"recipes","baking": recipes(name=="baking")
 			"depot": depot()
 			"board": board()
@@ -125,7 +129,8 @@ func refresh():
 	else: front(name)
 func front(name):
 	var dark = "20473e"
-	box(55, 58, 502, 690, "0c2723f4", 24)
+	backdrop()
+	box(55, 58, 502, 690, "0c2723e0", 26)
 	box(91, 100, 47, 45, GOLD, 14)
 	txt("K", 92, 98, 45, 47, 32, INK, 1)
 	txt("K I E Z    /    K A F F E E", 155, 101, 365, 40, 22, PAPER)
@@ -142,14 +147,6 @@ func front(name):
 				btn("%02d    /    %s" % [i + 1, desc], 92, 297 + i * 86, 428, 68, g.open_slot.bind(i), GOLD if i == 0 else dark, 18)
 			txt("In jedem Slot kannst du alleine oder gemeinsam im lokalen Netz weiterspielen.", 94, 568, 413, 76, 17, MINT, 0, true)
 			tab("Zurück", 92, 659, 428, 51, "home", dark)
-		"home":
-			txt("NEUSTADT     /     CAFÉ SIMULATOR", 94, 238, 440, 29, 17, MINT)
-			btn("Café öffnen   ·   Solo", 92, 302, 428, 60, g.choose_slot.bind(false), GOLD, 21)
-			btn("Koop starten   ·   1 bis 6", 92, 378, 428, 55, g.choose_slot.bind(true), dark)
-			tab("Im lokalen Netz beitreten", 92, 445, 428, 55, "join", dark)
-			tab("Einstellungen", 92, 512, 428, 55, "options", dark)
-			btn("Beenden", 92, 579, 428, 55, g.quit, dark)
-			txt("ATELIER     /     CAFÉ-TALENTE", 93, 674, 412, 30, 15, "a2b9ae")
 		"pause":
 			txt("Koop läuft weiter" if g.online else "Spiel pausiert", 94, 235, 425, 35, 20, MINT)
 			btn("Weiter", 92, 297, 428, 52, g.resume, GOLD)
@@ -187,13 +184,14 @@ func shell(name):
 	box(56, 42, 1328, 715, BG, 25)
 	box(56, 42, 1328, 84, INK, 22)
 	box(56, 90, 1328, 36, INK, 0)
-	txt("K / K", 87, 53, 92, 60, 28, GOLD)
+	txt("K / K", 84, 53, 92, 60, 28, GOLD)
+	box(83,122,1274,2,"c59762",0)
 	for i in TABS.size():
 		btn(LABELS[i], 177 + i * 127, 60, 124, 47, g.menu.bind(TABS[i]), GOLD if name == TABS[i] else INK, 18)
 	txt("%d €" % g.state.money, 1070, 58, 200, 47, 26, MINT, 2)
 	btn("×", 1302, 59, 50, 48, g.resume, "2a4e43", 29)
 func header(t, sub):
-	txt(t, 94, 144, 758, 52, 34)
+	txt(t, 94, 144, 824, 52, 35)
 	txt(sub, 96, 198, 1220, 33, 19, SOFT)
 func supply():
 	var s = g.state
@@ -438,10 +436,12 @@ func cook(i):
 	g.send(i)
 	g.resume()
 func step(dt):
+	if g.page=="atelier" and is_instance_valid(display_model):
+		display_model.rotation.y=.35+.55*sin(g.tick*.62)
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page in TABS or g.page in ["market", "oven", "board","projects","layout","atelier","recipes","baking","depot","plan"]:
+	elif g.page in TABS or g.page in ["market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -450,6 +450,9 @@ func tag(x, y, w, h, t, c, sz = 18):
 	draw_string(F, Vector2(x, y + h * 0.5 + sz * 0.34), t, HORIZONTAL_ALIGNMENT_LEFT, w, sz, Color(c))
 func _draw():
 	if !g.playing or g.page != "": return
+	if g.build.active:
+		build_hud()
+		return
 	var s = g.state
 	var w = g.wanted()
 	var wait = s.arrive-s.time
@@ -576,16 +579,16 @@ func projects():
 		var off=!g.host or s.permits[i] or s.day<plan[2] or s.money<plan[3] or P.points(s)<1
 		btn("Aktiv" if s.permits[i] else "Tag %d   ·   1 Punkt + %d €"%[plan[2],plan[3]],x+24,y+145,356,49,g.send.bind(72+i),GREEN,18,off)
 func layout():
-	header("Möbel stellen","Freie Tischgruppen im Hauptraum lassen sich in 25-cm-Schritten seitlich verschieben. Im Koop baut der Host um.")
-	tab("Zum Ausbau",1110,150,235,48,"expand",GOLD)
+	header("Möbel versetzen","Wähle einen freien Tisch oder drücke im Café B und nimm die Tischgruppe direkt auf.")
+	tab("Wohnstudio",1105,148,235,45,"atelier",GOLD)
 	for i in 4:
-		var x=100+i%2*635
+		var x=94+i%2*635
 		var y=249+floori(i/2.)*225
-		box(x,y,595,200,PAPER)
-		txt(["Links · Theke","Rechts · Theke","Links · Fenster","Rechts · Fenster"][i],x+25,y+21,400,41,23)
-		txt("Belegt" if g.state.tables[i]>=0 else "%+d cm zur Wand"%(25*g.state.layout[i]),x+25,y+68,414,32,18,SOFT)
-		for j in 2:
-			btn(["Zur Mitte","Zur Wand"][j],x+24+j*278,y+119,260,53,g.send.bind(64+i*2+j),GREEN,18,!g.host or g.state.tables[i]>=0 or g.state.layout[i]==[-3,2][j])
+		box(x,y,611,203,PAPER)
+		txt("Tischgruppe %02d"%(i+1),x+27,y+17,426,52,30)
+		var taken=g.state.tables[i]>=0
+		txt("Belegt oder noch nicht abgeräumt" if taken else "2 Sitzplätze   /   frei",x+28,y+70,529,35,18,SOFT)
+		btn("Im Café versetzen",x+27,y+126,554,52,g.build.begin.bind(g,i+6),GREEN,18,!g.host or taken)
 
 const Shop=preload("res://sortiment.gd")
 var selected_decor=0
@@ -593,30 +596,35 @@ func inspect_decor(i):
 	selected_decor=i
 	refresh()
 
+var display_model
 func design_shop():
 	var s=g.state
-	header("Wohnstudio","Bestellen, vor dem Café abholen und am Lagerregal einräumen. Danach wählt der Host den Standort.")
-	tab("Tische umstellen",1102,147,231,46,"layout",GOLD)
+	header("Wohnstudio","Bestellungen kommen vor die Tür. Räume das Paket im Lager ein und nimm das Möbelstück hier in die Hand.")
+	btn("Baumodus    B",1104,147,235,46,g.build.begin.bind(g),GOLD,19,!g.host)
 	for i in 6:
-		var y=247+i*76
+		var y=246+i*78
 		var loc=s.furniture[i]
-		var line="Frei platziert" if loc==6 else Shop.SITES[loc] if loc>=0 else ("Im Lager" if loc==-1 else ("Bestellt" if s.furnishing==i else "%d €"%Shop.DECOR[i][1]))
-		btn(Shop.DECOR[i][0]+"     ·     "+line,94,y,510,64,inspect_decor.bind(i),GREEN if i==selected_decor else PAPER,20)
+		var line="Im Café" if loc>=0 else ("Im Lager" if loc==-1 else ("Bestellt" if s.furnishing==i else "%d €"%Shop.DECOR[i][1]))
+		var chosen=i==selected_decor
+		btn("",94,y,438,68,inspect_decor.bind(i),INK if chosen else PAPER)
+		txt("%02d"%(i+1),109,y,46,68,16,GOLD if chosen else SOFT,1)
+		txt(Shop.DECOR[i][0],165,y,224,68,21,PAPER if chosen else INK)
+		txt(line,381,y,129,68,17,MINT if chosen else GREEN,2)
 	var id=selected_decor
 	var item=Shop.DECOR[id]
 	var owned=s.furniture[id]>=-1
-	box(628,247,716,452,INK)
-	txt(item[0],657,265,580,46,29,PAPER)
-	status=txt(supply() if s.shipment>=0 else "Kostenlose Lieferung bis zur Ladentür",657,321,652,40,18,GOLD)
-	for i in 6:
-		var used=i in s.furniture
-		var here=s.furniture[id]==i
-		btn(Shop.SITES[i]+("  •" if here else ""),656+330*(i%2),382+65*floori(i/2.),314,53,g.send.bind(111+id*7+i),MINT if here else GREEN,18,!g.host or !owned or used)
+	box(552,246,794,458,PAPER,21)
+	box(568,262,330,426,"ded6c0",16)
+	showroom(id)
+	txt("ATELIER     /     %02d  —  06"%(id+1),927,280,385,36,16,SOFT)
+	txt(item[0],925,320,399,60,35)
+	txt(["Gedrehtes Messing und ein warmer Lichtkegel für deine Leseecke.","Schmale Blätter in einem tiefgrünen Topf mit Goldrand.","Zwei Fächer voller Schallplatten und ein Plattenspieler.","Ein hoher Terrakotta-Sockel mit einem bunten Strauß.","Die Zeiger folgen der Uhrzeit in deinem Café.","Ein kleines Steinbecken mit einer goldenen Kugel."][id],927,391,374,102,20,SOFT,0,true)
+	status=txt(supply() if s.shipment>=0 else ("Im Café" if s.furniture[id]>=0 else "Im Lager" if owned else "Lieferung inklusive"),927,492,385,67,17,GREEN,0,true)
 	if owned:
-		tab("Grundriss öffnen",656,604,305,57,"plan",MINT)
-		btn("Zurück ins Lager",970,604,330,57,g.send.bind(110+7*id),GOLD,20,!g.host or s.furniture[id]<0)
+		btn("In die Hand nehmen",925,565,389,57,g.build.begin.bind(g,id),GREEN,20,!g.host)
+		btn("Einlagern",925,630,389,47,g.send.bind(110+7*id),BG,18,!g.host or s.furniture[id]<0)
 	else:
-		btn("Bestellt" if s.furnishing==id else "Bestellen    ·    %d €"%item[1],656,604,644,57,g.send.bind(100+id),GOLD,20,!g.host or s.shipment>=0 or s.money<item[1])
+		btn("Bestellt" if s.furnishing==id else "Bestellen    ·    %d €"%item[1],925,579,389,60,g.send.bind(100+id),GOLD,20,!g.host or s.shipment>=0 or s.money<item[1])
 
 func recipes(at_oven):
 	var s=g.state
@@ -648,43 +656,89 @@ func depot():
 			txt("%s   × %d"%[B.ING[k],Shop.BUNDLES[j][k]],x+24,340+k*43,355,38,19,SOFT)
 		btn("Kaufen   ·   %d €"%Shop.COSTS[j],x+23,541,357,59,cook.bind(88+j),GREEN,19,g.state.money<Shop.COSTS[j])
 
-func design_plan():
-	var s=g.state
-	var id=selected_decor
-	header("Einrichten   /   "+Shop.DECOR[id][0],"Klicke in die helle Fläche, um die Deko zu versetzen. Der Mittelgang bleibt frei. Raster 25 cm.")
-	tab("Wohnstudio",1105,148,235,45,"atelier",GOLD)
-	var scale_px=54 if s.level else 78
-	var width=18 if s.level else 12
-	var origin=Vector2(99+6*scale_px,248)
-	var plan=box(99,248,width*scale_px,6*scale_px,"e8d7b6",6)
-	plan.mouse_filter=Control.MOUSE_FILTER_STOP
-	plan.gui_input.connect(plan_click.bind(scale_px,id))
-	for k in range(1,width): box(99+k*scale_px,248,1,6*scale_px,"d3bf99",0)
-	for k in range(1,6): box(99,248+k*scale_px,width*scale_px,1,"d3bf99",0)
-	box(99,248,width*scale_px,.64*scale_px,"c3b497",0)
-	box(origin.x-1.42*scale_px,248,2.84*scale_px,6*scale_px,"d4c6a9",0)
-	txt("THEKE",origin.x-74,249,148,33,16,INK,1)
-	txt("EINGANG",origin.x-74,248+6*scale_px-34,148,32,15,INK,1)
-	for p in g.guests.TABLES.slice(0,8 if s.level else 4):
-		var mid=origin+p*scale_px
-		for side in [-1,1]:
-			box(mid.x-.31*scale_px,mid.y+(side*.81-.26)*scale_px,.62*scale_px,.52*scale_px,"987259",7)
-		box(mid.x-.54*scale_px,mid.y-.54*scale_px,1.08*scale_px,1.08*scale_px,"804f35",52)
-	for i in 6:
-		if s.furniture[i]<0: continue
-		var point=origin+Shop.point(s,i)*scale_px
-		box(point.x-16,point.y-16,32,32,GREEN if i==id else SOFT,15)
-		txt(str(i+1),point.x-16,point.y-16,32,32,17,PAPER,1)
-	for i in 6:
-		btn("%d   %s"%[i+1,Shop.DECOR[i][0]],1094,248+60*i,247,51,pick_plan.bind(i),GREEN if i==id else PAPER,17,s.furniture[i]<-1)
-	btn("90° drehen",1094,622,247,58,g.send.bind(152+id),GOLD,19,!g.host or s.furniture[id]<0)
 
-func pick_plan(id):
-	selected_decor=id
-	refresh()
+func showroom(id):
+	var holder=SubViewportContainer.new()
+	holder.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	place(holder,568,262,330,426)
+	var vp=SubViewport.new()
+	vp.size=Vector2i(330,426)
+	vp.transparent_bg=true
+	vp.own_world_3d=true
+	vp.msaa_3d=Viewport.MSAA_4X
+	holder.add_child(vp)
+	vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	var height=g.build.HEIGHT[id]
+	display_model=g.build.copy_model(g,id)
+	vp.add_child(display_model)
+	var camera=Camera3D.new()
+	vp.add_child(camera)
+	camera.make_current()
+	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	camera.size=height*1.35
+	camera.position=Vector3(0,height*.93,3.8)
+	camera.look_at(Vector3.UP*height*.49)
+	for i in 2:
+		var lamp=DirectionalLight3D.new()
+		lamp.rotation_degrees=Vector3(-39,-38 if i==0 else 126,0)
+		lamp.light_energy=1.35 if i==0 else .63
+		vp.add_child(lamp)
+	var env=Environment.new()
+	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color=Color("fff3dc")
+	env.ambient_light_energy=.55
+	camera.environment=env
+	var base=MeshInstance3D.new()
+	base.mesh=SphereMesh.new()
+	base.scale=Vector3(.68*height,.024,.37*height)
+	var mat=StandardMaterial3D.new()
+	mat.albedo_color=Color("b1a58d")
+	base.material_override=mat
+	vp.add_child(base)
 
-func plan_click(event,pixels,id):
-	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
-		var p=(event.position/pixels-Vector2(6,0)).snapped(Vector2(.25,.25))
-		g.message(Shop.custom(g,id,p))
-		refresh.call_deferred()
+func backdrop():
+	var grad=Gradient.new()
+	grad.offsets=PackedFloat32Array([0.,.32,.68,1.])
+	grad.colors=PackedColorArray([Color("071f1cff"),Color("0a211df2"),Color("15201631"),Color("2019080a")])
+	var texture=GradientTexture2D.new()
+	texture.gradient=grad
+	texture.width=1024
+	var rect=TextureRect.new()
+	rect.texture=texture
+	rect.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	place(rect,0,0,1440,810)
+
+func landing():
+	backdrop()
+	box(86,83,49,3,GOLD,0)
+	txt("N E U S T A D T     /     C A F É   S I M U L A T O R",86,98,550,36,16,GOLD)
+	txt("Kiezkaffee",80,144,607,109,91,PAPER)
+	txt("A  T  E  L  I  E  R",89,251,477,47,26,MINT)
+	btn("Einzelspieler",86,353,421,69,g.choose_slot.bind(false),GOLD,23)
+	btn("Koop starten",86,436,421,61,g.choose_slot.bind(true),"285049",21)
+	btn("Im Netzwerk beitreten",86,509,421,61,g.menu.bind("join"),"285049",20)
+	btn("Einstellungen",86,599,237,53,g.menu.bind("options"),"193833",18)
+	btn("Beenden",335,599,172,53,g.quit,"193833",18)
+	txt("K / K     •     0.8.5",87,723,300,32,16,"c0cfc4")
+	box(1039,705,345,55,"0b2521ed",16)
+	txt("NEU     /     Baumodus im Café",1041,705,341,55,18,PAPER,1)
+
+func build_hud():
+	var b=g.build
+	var id=b.held if b.held>=0 else b.focus
+	var heading=b.label(id) if id>=0 else "Möbel anvisieren"
+	var accent=GOLD if b.held<0 else (MINT if b.reason=="" else "ff947d")
+	draw_style_box(style("0e2623f4",17),Rect2(34,31,353,104))
+	tag(55,43,305,32,"B A U M O D U S",accent,15)
+	tag(55,73,314,47,heading,PAPER,25)
+	var msg=b.reason if b.reason!="" else "Platz frei"
+	if b.held<0: msg="Zum Aufnehmen auf ein Möbelstück schauen" if id<0 else "E    Aufnehmen"
+	draw_style_box(style("102c26ef",16),Rect2(475,596,490,49))
+	draw_string(F,Vector2(475,627),msg,HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
+	var controls="Tab   Wohnstudio      /      B   Beenden"
+	if b.held>=0:
+		controls="E   Platzieren      /      R oder Mausrad   Drehen      /      Esc   Abbrechen"
+		if id<6: controls+="      /      X   Einlagern"
+	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
+	draw_string(F,Vector2(314,696),controls,HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
+	draw_arc(size*.5,6,0,TAU,32,Color(accent),2,true)

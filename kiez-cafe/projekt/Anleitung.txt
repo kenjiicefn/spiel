@@ -1,9 +1,9 @@
-KIEZKAFFEE ATELIER  •  0.8.4 Testversion
+KIEZKAFFEE ATELIER  •  0.8.5 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-084.exe öffnen.
-Wähle einen freien Spielstand. Atelier speichert separat und übernimmt
-keine alten Spielstände. Diese Entwicklung baut auf 0.6 auf.
+ZIP vollständig entpacken und Atelier-085.exe öffnen.
+Wähle einen Atelier-Spielstand oder starte ein neues Café. Spielstände aus
+0.6 und 0.7 werden nicht übernommen.
 
 Deine erste Schicht
 Gäste treffen zu unterschiedlichen Zeiten ein. Folge dem Auftrag an der
@@ -27,7 +27,7 @@ Alle verwenden dieselbe Atelier-Version. Eine Person hostet, bis zu fünf
 weitere verbinden sich mit der lokalen IP des Hosts. UDP 27844 muss im
 privaten Netzwerk erreichbar sein. Der Host bleibt während der Partie im Spiel.
 
-Neu in 0.8.4
+Sortiment und Lieferungen
 M → Übersicht → Neue Rezepte. Nach 4, 18, 45 und 90 bedienten Gästen
 kann der Host Rezepte kaufen. Am Backofen über Donuts & Patisserie
 zubereiten und an der Kasse servieren. Jede Sorte bringt nach 10, 20
@@ -36,10 +36,18 @@ und 30 Verkäufen jeweils einen weiteren Euro pro Stück ein.
 M → Deko bestellen öffnet das Wohnstudio. Es ist immer ein Paket
 gleichzeitig möglich. Vor dem Eingang aufnehmen und hinter dem Ofen
 am Lagerregal einräumen. Auch Mika kann das übernehmen. Im Wohnstudio
-den Artikel wählen und einen Standort anklicken oder Grundriss öffnen.
-Im Grundriss auf eine freie Stelle klicken, bei Bedarf drehen.
-Der Mittelgang und die Tischbereiche bleiben frei. Jedes Deko-Modell
-kann einmal bestellt werden. Im Koop übernimmt der Host den Umbau.
+„In die Hand nehmen“ auswählen. Jedes Deko-Modell ist einmal erhältlich.
+
+Baumodus • 0.8.5
+B startet den Baumodus im Café. Schau auf eine Deko oder eine freie
+Tischgruppe im Hauptraum. E oder Linksklick nimmt sie auf. Mit WASD
+laufen und mit der Maus auf den Boden zielen. Der Ring ist grün,
+wenn der Platz frei ist. Näher an die Füße schauen holt das Objekt heran.
+R oder Mausrad dreht um 90 Grad. E oder Linksklick stellt das Möbel ab.
+Esc, B oder Rechtsklick bricht ab. X lagert Deko wieder ein.
+Tab öffnet im Baumodus das Wohnstudio. Der Mittelgang bleibt frei.
+Im Solo-Spiel pausiert die Schicht beim Bauen. Im Koop läuft sie weiter
+und der Host baut um. Alle Mitspieler benötigen dieselbe Spielversion.
 
 Tab → Supermarkt führt zur Kasse im Depot. Dort gibt es drei Pakete
 für die Backstube. Diese Einkäufe landen direkt im Lager.
