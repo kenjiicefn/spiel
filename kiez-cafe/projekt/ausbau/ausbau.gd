@@ -17,7 +17,8 @@ const PROJECTS=[
 	["Meisterbetrieb",40,2600,"Zwei weitere Portionen pro neuer Produktion"]]
 const RECIPES=["Teig","Teig + Käse","Teig + Milch","Teig + Bohnen","Milch","Milch + Bohnen","Teig","Teig + Käse","Milch","Milch + Bohnen","Teig + Käse","Teig + Milch + Käse"]
 const SITES=[Vector2(6.75,-3.96),Vector2(8.35,-3.96),Vector2(9.95,-3.96),Vector2(6.75,-1.7),Vector2(8.35,-1.7),Vector2(9.95,-1.7)]
-const MOVE=Vector2(3.6,-6.5)
+const OLD_MOVE=Vector2(3.6,-6.5)
+const MOVE=Vector2(-12,-6.5)
 const COST=950
 const MIN_RANK=14
 
@@ -35,7 +36,7 @@ static func move_kitchen(g):
 	g.city.wing.refresh(s)
 	g.save()
 	g.screens.refresh()
-	g.message("Hinterküche eröffnet · Durchgang rechts neben dem Lager")
+	g.message("Hinterküche eröffnet · Tür hinten links hinter der Theke")
 
 static func install_kitchen(s):
 	if s.get("rear_kitchen",false): return
@@ -59,6 +60,9 @@ static func world(p):
 
 static func prepare(s):
 	s.merge({"rear_kitchen":false,"sites":SITES.duplicate(),"machines":[false,false,false,false,false,false],"projects":[false,false,false,false,false,false],"mastery":0})
+	# Move saved connections as a group, including custom layouts and active jobs.
+	if s.rear_kitchen and valid_sites(s.sites,OLD_MOVE):
+		for i in s.sites.size(): s.sites[i]=(s.sites[i]-OLD_MOVE)+MOVE
 	for field in ["stock","jobs","selects","lengths","precision","attempt"]:
 		while s[field].size()<20: s[field].append(false if field in ["precision","attempt"] else 0)
 	while s.special_sales.size()<16: s.special_sales.append(0)
