@@ -35,8 +35,14 @@ func run():
 		g.yaw=0.
 		g._process(.01)
 		assert(g.city.allowed(g.pos) and g.target==50+i)
-	for route in [[Vector2(11.15,-4),Vector2(11.15,-5.85)],[Vector2(11.15,-5.85),Vector2(14.9,-5.85)],[Vector2(14.9,-5.85),Vector2(14.9,-9.6)]]:
-		for i in 51: assert(g.city.allowed(route[0].lerp(route[1],i/50.)))
+	assert(!g.city.allowed(Vector2(11.15,-5)))
+	var old=s.duplicate(true)
+	old.sites=g.Ausbau.SITES.map(func(p): return p+g.Ausbau.OLD_MOVE)
+	old.sites.reverse()
+	g.Ausbau.prepare(old)
+	g.Ausbau.prepare(old)
+	for i in 6: assert(old.sites[i].is_equal_approx(s.sites[5-i]))
+	assert(old.jobs==s.jobs and old.pantry==s.pantry and old.money==s.money)
 	assert(g.Ausbau.relocate(g,1,s.sites[2]))
 	assert(g.Profiles.store(99,s))
 	var saved=g.Profiles.load_slot(99)

@@ -16,8 +16,9 @@ func run():
 	for i in 4: assert(s.skills[12+i]==g.Progress.MASTER[i][2])
 	for i in 19: assert(g.build.count(s,i)==(2 if i==14 else 4))
 	g._process(.01)
-	assert(g.city.kitchen.annex.visible and !g.city.kitchen.seal.visible)
-	assert(g.city.allowed(Vector2(11.15,-5)))
+	assert(g.city.kitchen.annex.visible and g.city.passage.visible)
+	assert(!g.city.allowed(Vector2(11.15,-5)))
+	assert(g.city.allowed(Vector2(-5.15,-5.85)))
 	for i in 6:
 		assert(s.sites[i]==g.Ausbau.SITES[i]+g.Ausbau.MOVE)
 		assert(g.city.wing.units[i].is_visible_in_tree())
