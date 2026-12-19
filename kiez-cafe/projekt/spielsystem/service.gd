@@ -15,6 +15,8 @@ static func init(s):
 			if s.table_pos[i]==null and s.table_rot[i]==0: s.table_rot[i]=1
 	s.merge({"pickups":[],"snack_id":0,"kiosk_tail":[],"bath":[0,0,0,0,0,0],"menu_tv":false,"parallel_item":-1,"snack_until":0.,"kiosk_sales":0,"cups":[[],[]],"batch":[1,1],"waste":0,"empties":0,"trash_owner":0,
 		"extra":[],"ledger":[0,0,0,0],"receipt":[],"cash":0,"card":0})
+	if !s.has("on_tray"): s.on_tray=[s.stock[0]>0,s.stock[1]>0]
+	if !s.has("reviews"): s.reviews=[0,0,0,0,0]
 	while s.tables.size()<15: s.tables.append(-1.)
 	for i in 2:
 		while s.cups[i].size()<s.stock[i]:
@@ -26,6 +28,8 @@ static func consume(s,i,count):
 		if s.cups[i].is_empty(): break
 		if s.cups[i].pop_front()[1]: s.selects[i]=maxi(0,s.selects[i]-1)
 
+	if s.cups[i].is_empty(): s.on_tray[i]=false
+
 static func expire(s,overnight=false):
 	for i in 2:
 		while not s.cups[i].is_empty() and (overnight or s.cups[i][0][0]<=s.time):
@@ -36,6 +40,7 @@ static func expire(s,overnight=false):
 static func complete(s,i):
 	var amount=2 if s.bulk else 1
 	if i<2:
+		s.on_tray[i]=true
 		amount*=s.batch[i]
 		s.batch[i]=1
 		for j in amount: s.cups[i].append([s.time+LIFE,s.precision[i] and j==0])
@@ -52,7 +57,28 @@ static func batch(b,s,i,count):
 		s.batch[i]=count
 	return result
 
+# Record the room as it was when each guest was served.
+static func review(s,perfect):
+	var decor=0
+	var seats=0
+	for loc in s.furniture:
+		if loc>=0: decor+=1
+	for piece in s.extra:
+		if piece[1]==null: continue
+		if piece[0] in [6,7,15,16,18]: seats+=1
+		else: decor+=1
+	var scores=[min(5,2+decor),clampi(5-ceili(maxf(0,s.waiting-12)/12),1,5),
+		min(5,3+seats+int(perfect)),4]
+	# Different guests prefer different records, including a quiet café.
+	var preference=(s.reviews[0]+s.day)%4
+	var distance=posmod(s.get("record_id",0)-preference,4)
+	scores[3]=[5,4,3,4][distance]
+	s.reviews[0]+=1
+	for i in 4: s.reviews[i+1]+=scores[i]
+
 static func close(s):
+	s.last_reviews=s.reviews.duplicate()
+	s.reviews.fill(0)
 	s.parallel_item=-1
 	s.kiosk_tail.clear()
 	s.pickups.clear()
