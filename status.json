@@ -30,12 +30,40 @@
    "head_sha": "cd60307e95f8fe20072f10e2d6e329b8f110e486",
    "display_title": "Ausbau · Bodenreinigung vom Besen bis zum Saugroboter",
    "created_at": "2026-12-19T23:01:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17335530571,
+    "size_in_bytes": 45341574,
+    "expires_at": "2027-01-18T23:02:28Z",
+    "created_at": "2026-12-19T23:02:31Z"
+   }
+  },
+  {
+   "id": 50551179488,
+   "run_number": 50,
+   "head_branch": "team/ausbau",
+   "head_sha": "cd60307e95f8fe20072f10e2d6e329b8f110e486",
+   "display_title": "Ausbau · Bodenreinigung vom Besen bis zum Saugroboter",
+   "created_at": "2026-12-19T23:01:35Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17334289795,
+    "size_in_bytes": 45329757,
+    "expires_at": "2027-01-18T23:02:13Z",
+    "created_at": "2026-12-19T23:02:17Z"
+   }
   },
   {
    "id": 50551175256,
@@ -703,5 +731,5 @@
    }
   }
  ],
- "at": 1797721339142
+ "at": 1797721369896
 }
