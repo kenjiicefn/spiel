@@ -22,6 +22,18 @@ func inside(p):
 	return p.x>9.82 and p.x<15.26 and p.y> -11.18
 
 
+func direction(city,shell,p,width,title,angle):
+	var axis=Basis(Vector3.UP,angle)
+	var rot=Vector3(0,angle,0)
+	shell.box(p,Vector3(width,.42,.085),DARK,rot)
+	for side in [-1,1]:
+		shell.box(p+Vector3.UP*.194*side,Vector3(width,.012,.09),BRASS,rot)
+		var pin=p+axis*Vector3((width*.5-.064)*side,0,.048)
+		shell.ball(pin,Vector3.ONE*.031,BRASS)
+	var label=city.signpost(title,p.x,p.y,p.z,.154,angle)
+	label.reparent(annex,false)
+	label.position+=axis*Vector3(0,0,.052)
+
 func build(city):
 	city.wing.right.add_child(room)
 	city.add_child(seal)
@@ -40,8 +52,16 @@ func build(city):
 	for x in [10.4,11.9]:
 		shell.box(Vector3(x,1.37,-5),Vector3(.08,2.74,.29),DARK)
 	shell.box(Vector3(11.15,2.75,-5),Vector3(1.58,.09,.29),BRASS)
-	var nameplate=city.signpost("K Ü C H E",11.15,2.98,-4.88,.15)
-	nameplate.reparent(annex,false)
+	direction(city,shell,Vector3(11.15,3.04,-4.832),1.58,"HINTERKÜCHE",0.)
+	direction(city,shell,Vector3(6.99,2.92,-4.788),1.98,"KÜCHE    →",0.)
+	direction(city,shell,Vector3(11.15,3.04,-5.17),1.58,"GASTRAUM",PI)
+	for x in [10.47,11.83]:
+		shell.box(Vector3(x,1.38,-4.867),Vector3(.022,2.66,.018),"ffdf9a",Vector3.ZERO,true)
+	for j in 3:
+		var tip=Vector3(11.15,.016,-3.48-j*.37)
+		for side in [-1,1]:
+			shell.rod(tip,tip+Vector3(side*.22,0,.135),.029,BRASS)
+	direction(city,shell,Vector3(12.05,2.71,-6.575),2.52,"MASCHINEN    →",0.)
 	for z in [-6,-8.7,-10.5]:
 		shell.box(Vector3(12.6,3.81,z),Vector3(3.8,.07,.15),"ffefca",Vector3.ZERO,true)
 		city.wing.light(annex,Vector3(12.6,2.88,z))
