@@ -27,12 +27,40 @@
    "head_sha": "dfce3fd9b47a67f651ab73082a17021f9e8ab30d",
    "display_title": "Laden · Versteckte Küchentür hinten links und separater Gang",
    "created_at": "2026-12-19T23:21:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17336376033,
+    "size_in_bytes": 45335556,
+    "expires_at": "2027-01-18T23:22:15Z",
+    "created_at": "2026-12-19T23:22:19Z"
+   }
+  },
+  {
+   "id": 50553115222,
+   "run_number": 66,
+   "head_branch": "team/laden",
+   "head_sha": "dfce3fd9b47a67f651ab73082a17021f9e8ab30d",
+   "display_title": "Laden · Versteckte Küchentür hinten links und separater Gang",
+   "created_at": "2026-12-19T23:21:00Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17335408232,
+    "size_in_bytes": 45335285,
+    "expires_at": "2027-01-18T23:21:32Z",
+    "created_at": "2026-12-19T23:21:35Z"
+   }
   },
   {
    "id": 50553109332,
@@ -41,12 +69,19 @@
    "head_sha": "dfce3fd9b47a67f651ab73082a17021f9e8ab30d",
    "display_title": "Laden · Versteckte Küchentür hinten links und separater Gang",
    "created_at": "2026-12-19T23:20:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17335861707,
+    "size_in_bytes": 45335556,
+    "expires_at": "2027-01-18T23:22:05Z",
+    "created_at": "2026-12-19T23:22:09Z"
+   }
   },
   {
    "id": 50552896057,
@@ -553,5 +588,5 @@
    }
   }
  ],
- "at": 1797722483374
+ "at": 1797722558701
 }
