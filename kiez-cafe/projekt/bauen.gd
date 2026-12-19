@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Lounge=preload("res://lounge.gd")
 const Studio=preload("res://wohnstudio.gd")
 const Plan=preload("res://ausbau.gd")
 const Shop=preload("res://sortiment.gd")
@@ -104,7 +105,9 @@ func begin(g,id=-1):
 	ring.material_override=mat
 	ring.position.y=.024
 	ring.scale.y=.25
-	if id>=6: ring.scale=Vector3(1.92,.25,3.04)
+	if id>=6:
+		var half=extent_for(g.state.extra[id-10][0] if id>=10 else 6,0)
+		ring.scale=Vector3(half.x/.417,.25,half.y/.417)
 	ghost.add_child(ring)
 	step(g)
 
@@ -123,17 +126,33 @@ func finish(g):
 	active=false
 	focus=-1
 
+static func extent_for(type,turn):
+	var half=Vector2(.42,.42)
+	match type:
+		6: return span(turn)
+		15: half=Vector2(.88,.52)
+		16: half=Vector2(1.19,.9)
+		17: half=Vector2(.49,.49)
+	return Vector2(half.y,half.x) if turn%2 else half
+
 func validate(g):
 	var upstairs=g.pos.x>90
 	if upstairs and held<10: return "Oben nur Zusatzmöbel aus dem Wohnstudio"
 	if !upstairs and (g.pos.y>6 or g.pos.y< -4.7 or g.pos.x< -6 or g.pos.x>(12 if g.state.level else 6)):
 		return "Geh in den Gastraum"
-	var small=held<6 or (held>=10 and g.state.extra[held-10][0]!=6)
-	var bounds=Vector2(.42,.42) if small else span(turns)
+	var type=g.state.extra[held-10][0] if held>=10 else mini(6,held)
+	var small=type not in [6,15,16,17]
+	var bounds=extent_for(type,turns)
+	var front=Lounge.customer([type,point,turns])
+	if type==14:
+		if upstairs: return "Bestellterminals im Erdgeschoss platzieren"
+		if front.y<.52 or front.y>5.5 or abs(front.x)<1.17 or !g.city.allowed(front): return "Platz vor dem Display lassen"
 	for k in g.state.extra.size():
 		var piece=g.state.extra[k]
 		if held==10+k or piece[1]==null: continue
-		var other=span(piece[2]) if piece[0]==6 else Vector2(.42,.42)
+		var other=extent_for(piece[0],piece[2])
+		if piece[0]==14 and inside(point-Lounge.customer(piece),bounds+Vector2.ONE*.26): return "Terminalzugang freihalten"
+		if type==14 and inside(front-piece[1],other+Vector2.ONE*.26): return "Zu wenig Platz vor dem Terminal"
 		if inside(point-piece[1],bounds+other): return "Möbel im Weg"
 	if upstairs:
 		if !Plan.LOFT.has_point(point-bounds) or !Plan.LOFT.has_point(point+bounds): return "Zu nah an der Wand"
@@ -146,7 +165,7 @@ func validate(g):
 	var s=g.state
 	var i=held-6
 	if held<10 and s.tables[i]>=0: return "Tisch belegt"
-	var extent=span(turns)
+	var extent=bounds
 	if abs(point.x)<1.17+extent.x: return "Mittelgang freihalten"
 	if point.x-extent.x< -6 or point.x+extent.x>(12 if s.level else 6) or point.y<extent.y-.05 or point.y+extent.y>6:
 		return "Mehr Platz zur Wand lassen"
@@ -264,7 +283,7 @@ func sync_extra(g,force=false):
 		if !node.visible: continue
 		node.position=Plan.world(point2)
 		node.rotation.y=entry[2]*PI/2.
-		var bounds=Vector2(.42,.42)
+		var bounds=extent_for(type,entry[2])
 		if type==6:
 			bounds=span(entry[2])
 			var j=entry[3]
@@ -293,6 +312,7 @@ func count(s,type):
 func buy(g,type):
 	var s=g.state
 	var n=count(s,type)
+	if type==14 and preload("res://progress.gd").rank(s)<Lounge.LEVEL: return
 	if !g.host or n>=limit(s) or s.money<price(type): return
 	g.biz.charge(s,price(type))
 	s.extra.append([type,null,0,11+n if type==6 else -1])

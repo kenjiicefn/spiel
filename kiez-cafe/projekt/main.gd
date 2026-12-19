@@ -1,4 +1,5 @@
 extends Node3D
+const Lounge=preload("res://lounge.gd")
 const Ausbau=preload("res://ausbau.gd")
 const Service=preload("res://service.gd")
 const City = preload("res://city.gd")
@@ -324,7 +325,8 @@ func _input(e):
 				if carrying: send(46)
 				else: menu("buy")
 			_:
-				if target==56: Ausbau.lift(self)
+				if target==57: menu("terminal")
+				elif target==56: Ausbau.lift(self)
 				elif target>=50: menu("production")
 				elif target>=40: send(190+target-40)
 				elif target >= 14: send(30 + target - 14)
@@ -346,6 +348,7 @@ func _process(dt):
 	city.wing.refresh(state)
 	city.arrange(state,guests)
 	build.sync_extra(self)
+	Lounge.update(self)
 	city.divider.visible = !state.level
 	city.terrace.visible = state.terrace
 	city.business(state, biz, wanted(), FOOD, order_name(), offer())
@@ -369,6 +372,7 @@ func _process(dt):
 		cam.look_at(Vector3(-2, 1.4, -1.4))
 	elif page == "":
 		var d = Vector2(float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)), float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))).normalized().rotated( - yaw) * minf(dt, 0.06) * (5 if Input.is_key_pressed(KEY_SHIFT) else 3)
+		if state.snack_until>state.time: d*=1.2
 		if city.allowed(pos + Vector2(d.x, 0)): pos.x += d.x
 		if city.allowed(pos + Vector2(0, d.y)): pos.y += d.y
 		cam.position = Ausbau.world(pos)+Vector3.UP*1.64
@@ -423,7 +427,17 @@ func _process(dt):
 			if delta.length()<1.95 and score>best:
 				target=50+station
 				best=score
-		if target>=50:
+		for piece in state.extra:
+			if piece[0]!=Lounge.KIOSK or piece[1]==null: continue
+			var offset=piece[1]-pos
+			var score=offset.normalized().dot(aim)-.08*offset.length()
+			if offset.length()<1.95 and score>best:
+				best=score
+				target=57
+		if target==57:
+			hint.show()
+			hint.text="Touch-Terminal   ·   E zum Bestellen"
+		elif target>=50:
 			hint.show()
 			if target==56: hint.text="Aufzug ins Erdgeschoss" if pos.x>90 else "Aufzug zur Galerie"
 			else: hint.text=Ausbau.MACHINES[target-50][0]+"   ·   E für Rezepte"

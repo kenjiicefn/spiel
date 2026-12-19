@@ -1,3 +1,51 @@
+# Übergabe Kiezkaffee Atelier 0.9.1 · Testversion
+
+**Aktiver Branch** `cafe-weiterentwicklung` im Repository `kenjiicefn/spiel`. Basis der Änderungen ist `032261b` (0.9.0). Das Spiel liegt komplett unter `kiez-cafe`. Der Nutzer möchte alleine mit einem Assistenten weiterarbeiten, ohne zusätzliche Agenten.
+
+## Auf einem anderen Account starten
+
+Der Account braucht Zugriff auf das Repository. Für eine neue Arbeitskopie mit den Spieldateien genügen diese Befehle.
+
+```bash
+git clone --branch cafe-weiterentwicklung --single-branch --filter=blob:none --sparse https://github.com/kenjiicefn/spiel.git
+cd spiel
+git sparse-checkout set kiez-cafe
+git log -1 --oneline
+cd kiez-cafe
+godot --editor --path projekt
+```
+
+Godot 4.7.2 Standard verwenden. Alternativ `projekt/project.godot` im Projektmanager importieren, dann F5. Im Hauptmenü öffnet Admin mit `KIEZ-088` das ungespeicherte Testcafé. Zusatzmöbel und Terminals im Wohnstudio kaufen und selbst aufstellen. Die Screenshots zeigen eingerichtete Testszenen.
+
+**Spielstände sind lokal.** Unter Windows liegen sie normalerweise in `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/`. Bei einem Rechnerwechsel das Verzeichnis separat sichern. Der GitHub-Stand enthält Code und Downloads, keine privaten Spielstände.
+
+## Was 0.9.1 ergänzt
+
+- `arbeitsplatz.gd` baut Büro und Kasse. Monitor mit Guthaben, Schichtumsatz, Vorräten und Uhrzeit, QWERTZ-Tasten mit Beschriftung, Maus und Kabel. Die bisherigen Interaktionen bleiben erhalten.
+- `kanten.gd`, `crafts.gd`, `sight.gdshader` und `tailor.gdshader` übernehmen gemeinsam genutzte Geometrie, Materialklassen und Kleidung. Die Kantengeometrie greift bei kompakten Bauteilen. Die drei alten Themen sollen weiter funktionieren.
+- `manufaktur.gd` und `wing.gd` ergänzen Maschinen, Backwaren, animierte Pressen, Aufzug, Galerie und Lager. `city.gd` enthält auch die neue Supermarktkasse. `teller.gd` und `guests.gd` zeigen am Tisch das Hauptprodukt aus 20 Modellen. Nach dem Essen bleibt Geschirr.
+- `wohnstudio.gd`, `lounge.gd`, `bauen.gd` und `screens.gd` enthalten die zweite Designkollektion und die Lounge. Unter M → Wohnstudio → Möbel kaufen → Design → Lounge gibt es ID 14 Touch-Terminal, 15 Sofa, 16 Ecksofa, 17 Couchtisch und 18 Hocker. B aktiviert den Scanner, R dreht, E platziert, X lagert ein.
+- Terminals kosten 2.400 € ab Level 30. Im Erdgeschoss Platz vor dem Display lassen. Zwei von drei Bestellungen laufen nach mindestens 2,5 Sekunden automatisch über die Karte, sobald alle Bestandteile fertig sind. Mehrere Terminals wechseln sich ab. Es gibt weiterhin eine gemeinsame Bestellwarteschlange. Die Küche braucht Zutaten und aktive Produktion. Die automatische Zahlung läuft in `betrieb.gd` ohne Sam-Lohn und ohne manuellen Bonus.
+- E am Terminal öffnet eine eigene Bestellung für den Host. Sie verbraucht eine fertige Portion und den angezeigten Preis aus dem Cafébudget. Dafür gibt es 90 Sekunden lang 20 % mehr Lauftempo. `service.gd` ergänzt ältere Spielstände um `snack_until` und `kiosk_sales`.
+
+## Prüfung und Auslieferung
+
+Alle neun Linux-Headless-Tests bestanden. Wiederholen mit `bash tests/run.sh`. `modelle.gd` prüft die beiden Pressen, zwölf Maschinenrezepte, sieben Designmöbel und zwanzig Tischgerichte. `lounge.gd` prüft unter anderem die Levelsperre, Kauf, Platzierung, automatische Kartenzahlung, Eigenbestellung und Einlagerung. Sichtprüfung unter Linux mit Godot OpenGL-Kompatibilitätsrenderer. Die Windows-EXE wurde exportiert, das eingebettete PCK extrahiert und unter Linux gestartet. Archivintegrität und Projektdateien wurden geprüft. Windows und LAN stehen noch aus.
+
+Die aktuellen Pakete liegen in `downloads/0.9.1/`. Das frühere Verzeichnis `windows/` enthält 0.6. Unter 0.9.0 im Hauptmenü **Update-ZIP öffnen** und die neue Windows-ZIP auswählen. Der Import braucht Schreibrechte. Nur vertrauenswürdige Pakete verwenden.
+
+Für den nächsten Export passende Godot-Templates installieren. Versionsnummer in `project.godot`, `screens.gd`, `Anleitung.txt` und Versionsgrenze in `update.gd` gemeinsam anpassen. Aus `projekt` mit `godot --headless --export-release Windows /absoluter/Pfad/Atelier-0.9.2.exe` exportieren. Die ZIP enthält auf oberster Ebene die EXE mit eingebettetem PCK, `Version.txt` mit 0.9.2, `Atelier.sha256` mit dem SHA-256-Hexwert der EXE, Anleitung und beide Lizenztexte. Projektarchiv ohne .godot-Cache separat erstellen.
+
+## Nächste Aufgaben in Reihenfolge
+
+1. Windows x64 auf einem zweiten Rechner testen, inklusive Update 0.9.0 → 0.9.1, Sicherung und Laden eines echten Spielstands. LAN mit zwei gleichen Builds prüfen, besonders gleichzeitige Zahlung, Tageswechsel und Scanner.
+2. Wege zu frei platzierten Terminals, Sofas und Tischen dynamisch planen. Feste Wegpunkte können bei dichter Einrichtung durch Möbel laufen. Ecksofas reservieren momentan ein Rechteck. Die Sofas sind platzierbare Deko, Gäste setzen sich bisher nur an Tische.
+3. Terminal-Balance testen. Preis, Level 30, Quote und Laufbonus sind erste Designentscheidungen. Getrennte Warteschlangen, mehrere parallele Bestellungen und eigene Bestellung für LAN-Gäste sind offen.
+4. 3D-Arbeit fortsetzen. Noch nicht jedes Einzelobjekt ist separat neu modelliert. Ältere Fassaden, Fahrzeuge, Gesichter, Hände, Laufanimationen und Materialübergänge prüfen. Performance auf schwächeren Grafikkarten messen. Bisher keine native 4K- oder FPS-Abnahme.
+5. Maschinen frei verschiebbar machen und Zugang für Personal berücksichtigen. Langzeitbalance und eigenständige Lieferketten für die Bäckerei testen.
+
+---
+
 # Übergabe Kiezkaffee Atelier 0.9.0
 
 Branch cafe-weiterentwicklung, Godot 4.7.2, Einstieg in kiez-cafe/projekt. Auf Wunsch des Spielers allein arbeiten. Basis 34889af. Der alte Branch kiez-cafe ist überholt.

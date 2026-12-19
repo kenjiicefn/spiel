@@ -39,8 +39,14 @@ void fragment(){
   if(id==1&&local.z>.06&&abs(local.x)<.004)c*=.33;
  }
  ALBEDO=c*(.74+.26*smoothstep(.0,.44,local.y));
- ROUGHNESS=id==7?.28:(id==4?.54:.78);
+ ROUGHNESS=id==7?.21:(id==4?.46:(id==0?.58:.81));
  if(id==1 || id==2){
+  float seam=abs(abs(local.x)-.102);
+  if(id==2 && local.y<.81 && local.z>.02) ALBEDO*=1.-.23*(1.-smoothstep(.0,.004,seam));
+  if(id==1 && local.z>.075 && abs(local.x)<.009 && local.y>1.01 && local.y<1.4){
+   float d=length(vec2(local.x,mod(local.y,.081)-.0405));
+   ALBEDO=mix(vec3(.56,.39,.2),ALBEDO,smoothstep(.005,.008,d));
+  }
   float weave=sin(local.x*950.)*sin(local.y*1050.);
   ALBEDO*=1.+.055*weave*(1.-smoothstep(.001,.006,fwidth(local.y)));
  }

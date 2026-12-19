@@ -9,7 +9,7 @@ const LIFE = 180.0
 
 static func init(s):
 	preload("res://ausbau.gd").prepare(s)
-	s.merge({"cups":[[],[]],"batch":[1,1],"waste":0,"empties":0,"trash_owner":0,
+	s.merge({"snack_until":0.,"kiosk_sales":0,"cups":[[],[]],"batch":[1,1],"waste":0,"empties":0,"trash_owner":0,
 		"extra":[],"ledger":[0,0,0,0],"receipt":[],"cash":0,"card":0})
 	while s.tables.size()<15: s.tables.append(-1.)
 	for i in 2:

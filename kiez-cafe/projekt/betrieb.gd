@@ -133,7 +133,7 @@ func income(s, w):
 	return floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
-func sell(s, auto, card=false):
+func sell(s, auto, card=false, kiosk=false):
 	var g = game.get_ref()
 	if !s.open or s.time<s.arrive: return "Der nächste Gast kommt gleich"
 	var w = g.wanted()
@@ -151,13 +151,18 @@ func sell(s, auto, card=false):
 		if excellent:
 			s.quality += 1
 			amount += 2
+	var station=g.Lounge.active(s)
+	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	s.sold += 1
-	g.guests.record(s, w)
+	g.guests.record(s,w,origin)
 	s.daily += 1
 	s.last = s.time
 	s.requested=RangeShop.available(s).pick_random()
 	s.arrive=s.time+interval(s)+randf_range(3.,16.)
-	if !auto:
+	if kiosk:
+		s.kiosk_sales+=1
+		s.rush=0
+	elif !auto:
 		s.manual += 1
 		if s.waiting <= 18:
 			s.rush += 1
@@ -346,6 +351,11 @@ func advance(s, dt):
 		brew(s, pending)
 		if s.jobs[pending]>0: wage(s, 1, 1)
 		s.next_brew = s.time + 3.0
+	if !g.Lounge.active(s).is_empty():
+		if s.time>=s.arrive+2.5 and s.stock[w]:
+			var result=sell(s,true,true,true)
+			g.message("Terminal   ·   "+result)
+		return
 	if s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5 and s.time >= s.next_sale:
 		s.next_sale = s.time + 5.0
 		var result = sell(s, true)

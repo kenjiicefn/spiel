@@ -6,7 +6,15 @@ uniform int venue;
 uniform sampler2D surface:filter_linear_mipmap_anisotropic,repeat_enable;
 varying vec3 p;
 varying vec3 norm;
+varying flat float finish_id;
 void vertex(){
+ finish_id=round(INSTANCE_CUSTOM.r*4.);
+ if(UV2.x>1.5){
+  vec3 dims=max(vec3(.0001),vec3(length(MODEL_MATRIX[0].xyz),length(MODEL_MATRIX[1].xyz),length(MODEL_MATRIX[2].xyz)));
+  float r=min(.018,.19*min(dims.x,min(dims.y,dims.z)));
+  VERTEX=sign(VERTEX)*(.5-r/dims)+NORMAL*r/dims;
+  NORMAL=normalize(NORMAL*dims);
+ }
  p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  norm=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 }
@@ -14,10 +22,10 @@ void fragment(){
  vec3 c=COLOR.rgb;
  vec3 n=abs(norm);
  vec2 uv=n.y>.65?p.xz:(n.z>.65?p.xy:p.zy);
- bool brick=p.z<-4.81 && p.z>-5.2;
- bool floorboard=p.y<.01&&p.x<12.&&p.z<6.&&p.z> -5.;
- bool timber=!brick && (floorboard||(c.r>c.b*1.48&&c.r<.84));
- bool metal=!brick&&p.z< -3.85&&p.y>1.01&&p.y<1.88&&abs(c.r-c.b)<.08;
+ bool brick=p.y<4. && p.z<-4.81 && p.z>-5.2;
+ bool floorboard=(p.y<.01||abs(p.y-4.6)<.008)&&p.x> -6.&&p.x<12.&&p.z<6.&&p.z> -5.;
+ bool timber=finish_id==0. && !brick && (floorboard||(c.r>c.b*1.48&&c.r<.84));
+ bool metal=finish_id==1.;
  if(timber&&n.y<.65&&p.y>1.8)uv=uv.yx;
  vec3 tex=texture(surface,uv*(timber?.78:1.42)).rgb-.5;
  if(venue>0 && p.x>=-6.15 && p.x<12.15 && p.z<6.24 && p.z>-5.15 && p.y>0.02 && p.y<4.76){
@@ -49,5 +57,20 @@ void fragment(){
  if(depot && p.y<.03) ROUGHNESS=.29+.13*tex.g;
  if(timber) ROUGHNESS=.4+height*.19;
  if(brick||timber)NORMAL=normalize(NORMAL+vec3(dFdx(height),dFdy(height),0.)*(brick?.57:.18));
+ if(metal){
+  float brush=texture(surface,uv*vec2(.6,21.)).g-.5;
+  ROUGHNESS=.28+.17*brush;
+  METALLIC=.69;
+  ALBEDO*=1.+brush*.18;
+ }else if(finish_id==2.){
+  ROUGHNESS=.31+.08*tex.g;
+  METALLIC=.16;
+ }else if(finish_id==4.){
+  ROUGHNESS=.89;
+  ALBEDO*=1.+.15*(texture(surface,uv*vec2(12.,2.)).r-.5);
+ }else if(finish_id==3.){
+  ROUGHNESS=.93;
+  ALBEDO*=1.+.29*(texture(surface,uv*7.).r-.5);
+ }
  EMISSION=unlit?c:vec3(0.);
 }

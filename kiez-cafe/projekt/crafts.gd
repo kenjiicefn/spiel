@@ -12,11 +12,12 @@ func _init(parent: Node3D, merge: bool = false):
 	holder = parent
 	batch = merge
 	meshes.box = BoxMesh.new()
+	meshes.bevel = preload("res://kanten.gd").mesh()
 	var ball = SphereMesh.new()
 	ball.radius = 0.5
 	ball.height = 1.0
-	ball.radial_segments = 12
-	ball.rings = 7
+	ball.radial_segments = 18
+	ball.rings = 10
 	meshes.ball = ball
 	for i in 4:
 		var mesh = CylinderMesh.new()
@@ -43,7 +44,10 @@ func mat(color: Color, glow: bool, instance: bool) -> StandardMaterial3D:
 	if materials.has(key): return materials[key]
 	var m = StandardMaterial3D.new()
 	m.albedo_color = color
-	m.roughness = 0.86
+	m.roughness = .62
+	if color.to_html(false) in METALS:
+		m.metallic=.63
+		m.roughness=.29
 	m.vertex_color_use_as_albedo = instance
 	m.vertex_color_is_srgb = true
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -52,13 +56,20 @@ func mat(color: Color, glow: bool, instance: bool) -> StandardMaterial3D:
 	materials[key] = m
 	return m
 
+const METALS=["b4c1be","cb9351","dbab63","958e81","c8b596","efb661","6b7272","d6ae6e","ddb270","aab4b6"]
+const ENAMEL=["8d4030","336258","66848d","977044","963e4d","315265","242e31","28506a","cc6329"]
+const FABRIC=["588c7c","2c6862","22554f","94472f"]
 func shape(kind: String, p: Vector3, size: Vector3, paint, rot: Vector3 = Vector3.ZERO, glow: bool = false):
 	var color = Color(paint) if typeof(paint) == TYPE_STRING else paint
+	if kind=="box" and !glow and size[size.min_axis_index()]>=.025 and size[size.max_axis_index()]<=1.65:
+		kind="bevel"
 	var trans = Transform3D(Basis.from_euler(rot).scaled_local(size), p)
 	if batch:
 		var key = "%s|%d|%d|%d" % [kind, int(glow), floori(p.x / 32.0), floori(p.z / 32.0)]
 		if not batches.has(key): batches[key] = []
-		batches[key].append([trans, color])
+		var hex=color.to_html(false)
+		var finish_id=4 if hex in ["b38354","d9b685","d1b78c"] else 1 if hex in METALS else (2 if hex in ENAMEL else (3 if hex in FABRIC else 0))
+		batches[key].append([trans, color,finish_id])
 		return
 	var piece = MeshInstance3D.new()
 	piece.mesh = meshes[kind]
@@ -80,6 +91,7 @@ func finish():
 		var mm = MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
+		mm.use_custom_data = true
 		mm.mesh = meshes[parts[0]]
 		mm.instance_count = batches[k].size()
 		var instance = MultiMeshInstance3D.new()
@@ -96,6 +108,7 @@ func finish():
 		for i in mm.instance_count:
 			mm.set_instance_transform(i, batches[k][i][0])
 			mm.set_instance_color(i, batches[k][i][1])
+			mm.set_instance_custom_data(i,Color(batches[k][i][2]/4.,0,0,1))
 		holder.add_child(instance)
 	batches.clear()
 

@@ -32,7 +32,7 @@ static func install(path,g):
 	var valid=RegEx.new()
 	valid.compile("^0[.]([0-9]{1,3})[.]([0-9]{1,3})$")
 	var match_version=valid.search(version)
-	if not match_version or int(match_version.get_string(1))*1000+int(match_version.get_string(2))<=9000:
+	if not match_version or int(match_version.get_string(1))*1000+int(match_version.get_string(2))<=9001:
 		g.message("Bitte ein neueres Atelier-Update wählen")
 		return
 	var exe="Atelier-"+version+".exe"

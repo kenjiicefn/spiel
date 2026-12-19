@@ -117,6 +117,9 @@ func refresh():
 	if name in ["machines","estate"]:
 		g.Ausbau.page(self,name=="machines")
 		return
+	if name=="terminal":
+		g.Lounge.page(self)
+		return
 	if name=="production":
 		g.Ausbau.recipes(self)
 		return
@@ -447,6 +450,7 @@ func cook(i):
 	g.send(i)
 	g.resume()
 func step(dt):
+	if g.page=="terminal" and signature!=key(): refresh()
 	if g.page=="pay" and (customer!=g.state.sold or !g.state.open or !g.state.stock[g.wanted()]): g.resume()
 	if g.page=="atelier" and is_instance_valid(display_model):
 		display_model.rotation.y=.35+.55*sin(g.tick*.62)
@@ -738,7 +742,7 @@ func landing():
 	btn("Beenden",335,599,172,53,g.quit,"193833",18)
 	tab("Admin",86,666,130,44,"admin",INK)
 	btn("Update-ZIP öffnen",230,666,277,44,preload("res://update.gd").select.bind(g),INK)
-	txt("K / K     •     0.9.0",87,723,300,32,16,"c0cfc4")
+	txt("K / K     •     0.9.1",87,723,300,32,16,"c0cfc4")
 	box(1039,705,345,55,"0b2521ed",16)
 	txt("NEU     /     Backstube & Galerie",1041,705,341,55,18,PAPER,1)
 
@@ -864,7 +868,7 @@ func furniture_page(index):
 
 var collection=0
 func next_collection():
-	collection=1-collection
+	collection=(collection+1)%3
 	refresh()
 
 func furniture_store():
@@ -876,14 +880,18 @@ func furniture_store():
 	tab("Zurück",1100,87,220,49,"atelier",INK)
 	txt("Zusatzmöbel je Modell  ·  +1 alle vier Level, maximal vier",100,153,700,34,18,SOFT)
 	txt("Dein Inventar",837,153,440,34,20)
-	btn("Design  ›" if !collection else "‹  Klassik",555,88,201,49,next_collection,GREEN,19)
+	btn(["Design  ›","Lounge  ›","Klassik  ›"][collection],555,88,201,49,next_collection,GREEN,19)
+	if collection==2:
+		txt("Terminal ab Level 30   ·   Im Erdgeschoss aufstellen.\nGäste bestellen selbst und zahlen automatisch per Karte.",100,575,663,96,19,GREEN,0,true)
 	for row in 7:
 		var i=row+collection*7
+		if i>=19: break
+		var locked=i==14 and P.rank(s)<g.Lounge.LEVEL
 		var y=204+row*71
 		var amount=b.count(s,i)
 		txt(b.title(i),100,y,315,55,21)
 		txt("%d / %d"%[amount,b.limit(s)],417,y,81,55,20,SOFT)
-		btn("Kaufen   ·   %d €"%b.price(i),510,y,245,54,b.buy.bind(g,i),GREEN,18,!g.host or amount>=b.limit(s) or s.money<b.price(i))
+		btn("Ab Level 30" if locked else "Kaufen   ·   %d €"%b.price(i),510,y,245,54,b.buy.bind(g,i),GREEN,18,locked or !g.host or amount>=b.limit(s) or s.money<b.price(i))
 	var pages=maxi(1,ceili(s.extra.size()/6.))
 	inventory_page=clampi(inventory_page,0,pages-1)
 	for i in 6:

@@ -41,8 +41,6 @@ static func booth(g,x,z):
 static func checkout(g,x,z):
 	var m=MODELS.new(g.holder)
 	var p=Vector3(x,1.043,z)
-	m.casing(p+Vector3(0,.017,0),Vector3(.35,.034,.26),.016,IRON,.37)
-	m.casing(p+Vector3(0,.381,0),Vector3(.66,.407,.071),.032,IRON,.24)
 	var reader=p+Vector3(.402,.053,.106)
 	m.casing(reader,Vector3(.147,.098,.23),.022,IRON,.2)
 	m.casing(reader+Vector3(0,.05,.042),Vector3(.116,.007,.102),.003,"6bbab1",.18)

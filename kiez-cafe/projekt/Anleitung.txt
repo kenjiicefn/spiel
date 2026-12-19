@@ -1,7 +1,21 @@
-KIEZKAFFEE ATELIER  •  0.9.0 Testversion
+KIEZKAFFEE ATELIER  •  0.9.1 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-0.9.0.exe öffnen.
+ZIP vollständig entpacken und Atelier-0.9.1.exe öffnen.
+Neu in 0.9.1
+M → Wohnstudio → Möbel kaufen → Design → Lounge für Sofa, Ecksofa,
+Hocker, Couchtisch und Bestellterminal. Das Terminal kostet 2.400 € ab
+Level 30. Stelle es im Erdgeschoss mit Platz vor dem Display auf.
+Zwei von drei Gästen bestellen dort. Sind alle Produkte bereit, wird
+automatisch per Karte bezahlt. Die Küche musst du weiter versorgen.
+E am Terminal öffnet die eigene Bestellung für den Host. Sie kostet
+eine Portion und den angezeigten Preis aus der Café-Kasse. Dafür läufst
+du 90 Sekunden lang 20 % schneller. Der Bürobildschirm zeigt Live-Daten.
+Gäste bekommen ihr Hauptprodukt als 3D-Modell am Tisch.
+3D-Überarbeitung von Maschinen, Rezepten, Designmöbeln, Galerie, Lager
+und Supermarkt. Die Pressen schließen sich beim Zubereiten.
+Spielstände aus 0.9.0 werden weiterverwendet.
+
 Neu in 0.9.0
 Im Büro unter Ausbau den Nebenraum und dann Maschinen & Gebäude öffnen.
 Jedes Gerät bietet mit E zwei Rezepte. Du kannst verschiedene Geräte

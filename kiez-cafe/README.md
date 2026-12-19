@@ -1,3 +1,21 @@
+# Kiezkaffee Atelier 0.9.1 · Testversion
+
+[Übergabe, Einrichtung und offene Aufgaben](PLAN.md) · [Windows x64](downloads/0.9.1/Kiezkaffee-091-Windows.zip) · [Godot-Projekt](downloads/0.9.1/Kiezkaffee-091-Projekt.zip) · [Prüfsummen](downloads/0.9.1/SHA256SUMS) · [Anleitung](projekt/Anleitung.txt)
+
+Aktueller Branch `cafe-weiterentwicklung`. Für den Einstieg mit einem anderen Account zuerst [PLAN.md](PLAN.md) lesen. Das Godot-Projekt liegt unter `projekt/`.
+
+In Version 0.9.0 über **Update-ZIP öffnen** die neue Windows-ZIP auswählen. Für einen frischen Start ZIP entpacken und **Atelier-0.9.1.exe** öffnen. **Admin** mit **KIEZ-088** startet das Testcafé ohne Speicherung.
+
+Das 3D-Update ergänzt den Büroplatz mit Live-Daten, neue Geräteansichten, Speisen auf den Tischen und Lounge-Möbel. Unter **M → Wohnstudio → Möbel kaufen → Design → Lounge** lässt sich ab Level 30 ein Selbstbestellterminal für 2.400 € kaufen.
+
+![Büro mit Bildschirm und Tastatur](downloads/0.9.1/newmonitor.png)
+
+![Bestellterminal im Gastraum](downloads/0.9.1/91terminal3d.png)
+
+![Sofas und Couchtisch in der Galerie](downloads/0.9.1/91sofas.png)
+
+## Frühere Testversionen
+
 # Kiezkaffee Atelier 0.9.0 · Testversion
 
 [Windows x64](downloads/0.9.0/Kiezkaffee-090-Windows.zip) · [Godot-Projekt](downloads/0.9.0/Kiezkaffee-090-Projekt.zip) · [Anleitung](projekt/Anleitung.txt) · [Prüfsummen](downloads/0.9.0/SHA256SUMS) · [Übergabe und offene Punkte](PLAN.md)

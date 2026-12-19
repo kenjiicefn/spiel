@@ -11,6 +11,7 @@ var divider
 var exterior_title
 var interior_title
 var board
+var desk=preload("res://arbeitsplatz.gd").new()
 var register
 var tabs = []
 var shop_mats = []
@@ -246,13 +247,9 @@ func _ready():
 			box(3.274,h+n*.068+.02,-3.722,.006,.026,.004,K)
 	display.build(self)
 	signpost("BACKOFEN", 2.72, 1.97, -4.49, 0.085)
-	for x in [ - 0.63, 2.74]:
-		pole(x, 1.18, -1, 0.081, 0.29, K)
-		Interior.checkout(g,x,-1)
-		box(x, 1.424, -1.04, 0.59, 0.35, 0.017, B, true)
-		var display = signpost("KASSE" if x < 0 else "CAFÉBÜRO", x, 1.43, -1.058, 0.051, PI)
-		if x < 0: register = display
-		box(x, 1.065, -1.31, 0.473, 0.029, 0.143, K)
+	for x in [-.63,2.74]:
+		if x<0: Interior.checkout(g,x,-1)
+		desk.build(self,x)
 	for j in 3:
 		box(-2.39, 1.06 + j * 0.24, -1, 2.28, 0.032, 0.69, K)
 	for x in [-3.5, -1.28]:
@@ -573,6 +570,9 @@ func vehicle(i):
 	shell(car, [[rear - 0.36, 0.78, 0.94, 0.82], [rear, 0.78, roof - 0.09, 0.826], [rear + 0.28, 0.78, roof, 0.838], [0.19, 0.77, roof, 0.82], [1.04, 0.76, 0.9, 0.817], [1.1, 0.78, 0.8, 0.79]], "293b46", 0.53)
 	shell(car, [[rear - 0.04, roof - 0.107, roof - 0.08, 0.68], [rear + 0.27, roof - 0.066, roof + 0.016, 0.73], [0.22, roof - 0.065, roof + 0.008, 0.73], [0.31, roof - 0.085, roof - 0.065, 0.7]], paint, 0.34)
 	for s in [-1, 1]:
+		for handle in [-.92,-.12]:
+			box(handle,.816,s*.934,.186,.035,.038,"b4c1be")
+		box(-.42,.605,s*.935,.011,.46,.014,K)
 		g.rod(Vector3(0.21, roof - 0.06, s * 0.69), Vector3(1, 0.87, s * 0.79), 0.066, paint)
 		g.rod(Vector3(rear, roof - 0.09, s * 0.69), Vector3(rear - 0.32, 0.91, s * 0.79), 0.105, paint)
 		box( - 0.42, (roof + 0.88) * 0.5, 0.817 * s, 0.105, roof - 0.91, 0.04, K)
@@ -698,12 +698,6 @@ func lounge():
 	for x in [-3.4, 2.6]:
 		spot(x, 3.67, -3.93, -48, 0, 1.7)
 		pole(x, 3.72, -3.93, 0.16, 0.29, K)
-	for x in [ - 0.63, 2.74]:
-		box(x, 1.425, - 0.962, 0.584, 0.325, 0.01, "263f36")
-		tabs.append(signpost("K I E Z    /    K A F F E E", x, 1.435, - 0.953, 0.038))
-		for j in 4:
-			for k in 13: box(x - 0.204 + k * 0.034, 1.084, -1.36 + j * 0.032, 0.029, 0.012, 0.026, "565759")
-
 	glass(-2.39, 1.297, - 0.684, 2.19, 0.46, 0.012)
 	for x in [-3.5, -1.28]: glass(x, 1.297, -1, 0.012, 0.46, 0.61)
 	for j in 2:
@@ -842,6 +836,7 @@ func business(s, b, w, food, order_name, total):
 		interior_title.text = s.brand.to_upper()
 		interior_title.pixel_size = minf(0.25, 3.23 / maxi(8, s.brand.length())) / 84.0
 		tabs[1].text = s.brand.to_upper()
+	desk.refresh(s)
 	display.update(s,food)
 	var prices=[]
 	for id in Catalog.available(s):
@@ -907,6 +902,16 @@ func supermarket():
 		for j in 4: pole(24+side*(1.2+j*1.58),1.42,-20,.086,2.84,K)
 		for col in [2.05,4.9]:
 			var a=24+side*col
+			for face in [-1,1]:
+				for end in [-27.52,-22.]:
+					box(a+.391*face,.916,end,.049,1.815,.068,"b4c1be")
+				for level in 4:
+					var rail=.112+level*.449
+					box(a+.431*face,rail,-24.76,.019,.062,5.62,"242e31")
+					for section in 7:
+						var at=-27.067+section*.765
+						box(a+.445*face,rail,at,.019,.052,.164,"fff3d3")
+						box(a+.456*face,rail,at+.049,.005,.038,.051,"cc6329")
 			box(a,.88,-24.76,.59,1.76,5.58,B)
 			block(a,-24.76,.78,5.58)
 			for j in 4:
@@ -932,7 +937,21 @@ func supermarket():
 			box(a,.53,-29.25,1.16,1.05,.81,W)
 			block(a,-29.25,1.16,.81)
 			for k in 6:
-				for l in 4: g.ball(Vector3(a-.46+k*.185,1.06,-29.54+l*.186),Vector3.ONE*.185,["ad3023","e9982f","87973b"][j])
+				for l in 4:
+					var fruit=Vector3(a-.46+k*.185,1.102+.009*sin(k*5+l),-29.54+l*.186)
+					g.ball(fruit,Vector3(.17,.158,.17),Color(["ad3023","e9982f","87973b"][j]).lightened(.043*((l+k)%3)))
+					g.rod(fruit+Vector3.UP*.067,fruit+Vector3(.016,.099,0),.008,"604022")
+					if (l+k)%2==0: g.ball(fruit+Vector3(.034,.091,0),Vector3(.062,.014,.032),"52773c")
+			for y in [.15,.38,.61,.84,1.055]:
+				box(a,y,-28.826,1.14,.18,.033,"99603d")
+				for bolt in [-1,1]: g.ball(Vector3(a+.49*bolt,y,-28.805),Vector3(.025,.025,.013),"b4c1be")
+	box(23.08,1.081,-28.41,1.23,.04,.68,"242e31")
+	for k in 17: box(22.52+.07*k,1.104,-28.41,.006,.006,.66,"515856")
+	for edge in [-.36,.36]: box(23.08,1.118,-28.41,1.29,.072,.036,"b4c1be")
+	box(24.55,1.128,-28.205,.287,.118,.286,"242e31")
+	box(24.55,1.193,-28.267,.22,.011,.11,"59958a",true)
+	for k in 4:
+		for j in 3: box(24.474+k*.052,1.191,-28.195+j*.037,.041,.018,.028,"b4c1be" if k<3 else "cc6329")
 	box(24,.52,-28.41,3.18,1.04,.83,B)
 	box(24,1.04,-28.41,3.25,.061,.9,C)
 	block(24,-28.41,3.18,.83)

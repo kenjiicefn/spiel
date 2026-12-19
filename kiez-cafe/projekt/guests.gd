@@ -3,8 +3,17 @@ extends RefCounted
 var TABLES = [Vector2(-4, 1.32), Vector2(4, 1.32), Vector2(-4, 4.37), Vector2(4, 4.37), Vector2(8, 1.32), Vector2(10.6, 1.32), Vector2(8, 4.37), Vector2(10.6, 4.37), Vector2(3, 7.23), Vector2(7, 7.23), Vector2(10, 7.23)]
 var angles=[0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.]
 var dishes = []
+var meals=[]
+var designs=[]
 var stools = []
 func setup(city):
+	var library=Node3D.new()
+	library.hide()
+	city.add_child(library)
+	for id in 20:
+		var template=preload("res://teller.gd").make(id)
+		library.add_child(template)
+		designs.append(template)
 	for i in 4:
 		TABLES.append(Vector2.INF)
 		angles.append(0.)
@@ -12,6 +21,7 @@ func setup(city):
 		var n = Node3D.new()
 		city.add_child(n)
 		dishes.append(n)
+		meals.append(null)
 		var c = preload("res://crafts.gd").new(n, true)
 		if p.is_finite(): n.position = Vector3(p.x, 0.785, p.y - 0.29)
 		c.shape("tube", Vector3.ZERO, Vector3(0.228, 0.016, 0.228), "f8edd9")
@@ -22,7 +32,7 @@ func setup(city):
 			c.ball(Vector3(0.14 * cos(i * 2.35), 0.014, 0.125 * sin(i * 2.35)), Vector3(0.022, 0.016, 0.018), "965623")
 		c.finish()
 		n.visible = false
-func record(s, item):
+func record(s,item,origin=Vector2.ZERO):
 	var seat = -1
 	var index = (s.sold - 1) % 12
 	for k in TABLES.size():
@@ -37,6 +47,9 @@ func record(s, item):
 	s.visits[index] = [s.time, seat, item]
 	# Keep the departure route stable if the table is moved after cleaning.
 	if seat>=11: s.visits[index].append([chair(seat),angles[seat]])
+	if origin!=Vector2.ZERO:
+		if seat<11: s.visits[index].append([Vector2.ZERO,0.])
+		s.visits[index].append(origin)
 func clean(s, j):
 	if s.tables[j] < 0 or s.time - s.tables[j] < 23.0: return "Dieser Tisch ist noch nicht frei"
 	s.tables[j] = -1.0
@@ -46,7 +59,25 @@ func clean(s, j):
 	return "Tisch %d frei   ·   %d € Trinkgeld" % [j + 1, 3 + s.skills[15]]
 func update_dishes(s):
 	for j in dishes.size():
-		dishes[j].visible = s.tables[j] >= 0 and s.time - s.tables[j] >= 9.0
+		var age=s.time-s.tables[j]
+		var used=s.tables[j]>=0
+		dishes[j].visible=used and age>=21.
+		var item=-1
+		if used and age>=9. and age<21.:
+			for visit in s.visits:
+				if !visit.is_empty() and visit[1]==j and visit[0]==s.tables[j]:
+					item=visit[2]
+					break
+		if meals[j] and meals[j].get_meta("id")!=item:
+			meals[j].queue_free()
+			meals[j]=null
+		if item<0: continue
+		if !meals[j]:
+			meals[j]=designs[item].duplicate(0)
+			meals[j].set_meta("id",item)
+			dishes[j].get_parent().add_child(meals[j])
+		meals[j].position=dishes[j].position
+		meals[j].rotation.y=angles[j]
 func chair(j):
 	return TABLES[j] - Vector2(0, 0.766).rotated(-angles[j])
 func via(j):
@@ -65,8 +96,10 @@ func on_path(points, t):
 			return [points[i - 1] + side.normalized() * progress, atan2(side.x, side.y)]
 		progress -= side.length()
 	return [points.back(), 0.0]
-func upstairs_pose(age,seat,angle):
+func upstairs_pose(age,seat,angle,origin):
 	var approach=[Vector2.ZERO,Vector2(2,-.18),Vector2(4,-.53),Vector2(10.96,-.53),Vector2(10.96,-2.87)]
+	if age<9 and origin!=Vector2.ZERO:
+		approach=[origin,Vector2(0,origin.y)]+approach
 	var top=[Vector2(110.82,-2.87),Vector2(seat.x,-2.87),seat]
 	if age>=9 and age<21: return [seat,angle,0.,clampf(minf(age-9,21-age)*3,0.,1.)]
 	var t=age if age<9 else (29-age)*9./8.
@@ -77,22 +110,30 @@ func pose(s, i, clock):
 	var slot = posmod(i - s.sold, 12)
 	var z = s.time - s.last
 	if slot==0 and s.open and s.arrive-s.time<=5.:
+		var station=preload("res://lounge.gd").active(s)
+		if !station.is_empty():
+			var spot=preload("res://lounge.gd").customer(station)
+			if s.time>=s.arrive: return [spot,PI+station[2]*PI/2.,0.,0.]
+			var route=on_path([Vector2(0,6.65),Vector2(0,spot.y),spot],1.-(s.arrive-s.time)/5.)
+			return [route[0],route[1],1.,0.]
 		var distance=maxf(0.,s.arrive-s.time)*1.51
 		return [Vector2(0,.03+distance),PI,1 if distance>0 else 0,0.]
 	var visit = s.visits[i]
 	if !visit.is_empty():
 		var age = s.time - visit[0]
 		var j = visit[1]
+		var origin=visit[4] if visit.size()>4 else Vector2.ZERO
 		var path = []
 		var exit_path = [Vector2.ZERO, Vector2(-1.6, 0.81), Vector2( - 0.59, 5.53), Vector2( - 0.42, 6.66), Vector2(-2.2, 7.55)]
 		if j >= 0 and age < 29.0:
 			if visit.size()>3 and visit[3][0].x>90:
-				return upstairs_pose(age,visit[3][0],visit[3][1])
+				return upstairs_pose(age,visit[3][0],visit[3][1],origin)
 			if !TABLES[j].is_finite() or TABLES[j].x>90:
 				return [Vector2(-2.2,7.71),-PI/2,1.,0.]
 			path = via(j)
 			var duration = 8.5 if j >= 4 else 4.8
 			if age < duration:
+				if origin!=Vector2.ZERO: path=[origin,Vector2(0,origin.y)]+path
 				var entry = on_path(path, age / duration)
 				return [entry[0], entry[1], 1.0, 0.0]
 			if age < 21.0:
@@ -107,6 +148,7 @@ func pose(s, i, clock):
 			var leaving = on_path(path, (age - 21.0) / 8.0)
 			return [leaving[0], leaving[1], 1.0, 0.0]
 		if j < 0 and age < 6:
+			if origin!=Vector2.ZERO: exit_path=[origin,Vector2(0,origin.y),Vector2(0,6.65),Vector2(-2.2,7.71)]
 			var exit = on_path(exit_path, age / 6.0)
 			return [exit[0], exit[1], 1.0, 0.0]
 		var since = age - (29.0 if j >= 0 else 6.0)
