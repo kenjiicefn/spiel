@@ -57,12 +57,19 @@
    "head_sha": "5817a3abbb2e686765be4810f5c3337d72de19b0",
    "display_title": "Laden · Kurzer direkter Kücheneingang ohne schwebende Holzteile",
    "created_at": "2026-12-19T23:41:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337165295,
+    "size_in_bytes": 45348110,
+    "expires_at": "2027-01-18T23:43:08Z",
+    "created_at": "2026-12-19T23:43:12Z"
+   }
   },
   {
    "id": 50555039630,
@@ -506,5 +513,5 @@
    }
   }
  ],
- "at": 1797723783637
+ "at": 1797723809524
 }
