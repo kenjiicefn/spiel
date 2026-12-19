@@ -122,7 +122,6 @@ func _ready():
 	preload("res://laden/lager.gd").dock(self)
 	for i in 15:
 		box(-4.75 + i * 0.61, 0.5, -4.02, 0.593, 0.85, 0.042, "244b43")
-		box(-4.75 + i * 0.61, 0.81, -3.98, 0.21, 0.022, 0.04, "d6ae6e")
 	for x in [-3.94, 3.14]:
 		for y in [2.0, 2.58]:
 			box(x, y, -4.65, 2.16, 0.064, 0.42, W)
@@ -172,6 +171,8 @@ func _ready():
 	entrance = signpost("OFFEN", -1.92, 1.91, 6.102, 0.138, 0, "f8c56d")
 	box(-1.92, 1.91, 6.08, 1.28, 0.4, 0.036, K)
 	for a in [-2.4, -1.46]: pole(a, 2.52, 6.08, 0.015, 0.85, K)
+	preload("res://laden/einrichtung.gd").counter(self)
+	preload("res://laden/einrichtung.gd").room(self)
 	lounge()
 	city()
 	g.finish()
@@ -332,6 +333,7 @@ func business(s, b, w, food, order_name, total):
 		bulbs.visible = s.strings
 		exterior_title.text = s.brand.to_upper()
 		tabs[1].text = s.brand.to_upper()
+	desk.mount_terminals(get_parent().build.extras)
 	desk.refresh(s)
 	display.update(s,food)
 	display.update_case(self,s,b,food)
@@ -347,7 +349,15 @@ func business(s, b, w, food, order_name, total):
 			label.text=screen
 		last_guest = screen
 
+# Only adjust the initial display layout in the unsaved showroom, once per setup.
+# Keep the real placement data and the mesh in sync before sync_extra runs.
+var showroom_layout
 func arrange(s,guests):
+	if get_parent().get("shot")==true and !is_same(showroom_layout,s.extra):
+		showroom_layout=s.extra
+		if s.extra.size()>=2 and s.extra[0]==[14,Vector2(-1.84,4.14),0,-1] and s.extra[1]==[14,Vector2(1.94,2.52),0,-1]:
+			s.extra[0][1]=Vector2(-1.63,3.83)
+			s.extra[1][1]=Vector2(1.63,3.83)
 	zones=[s.permits[0],s.permits[1]]
 	var key=str(s.layout)+str(zones)+str(s.furniture)+str(s.free_pos)+str(s.turns)+str(s.table_pos)+str(s.table_rot)
 	if key==layout_key: return
