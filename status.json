@@ -24,13 +24,41 @@
  ],
  "runs": [
   {
+   "id": 50551179488,
+   "run_number": 50,
+   "head_branch": "team/ausbau",
+   "head_sha": "cd60307e95f8fe20072f10e2d6e329b8f110e486",
+   "display_title": "Ausbau · Bodenreinigung vom Besen bis zum Saugroboter",
+   "created_at": "2026-12-19T23:01:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50551175256,
+   "run_number": 49,
+   "head_branch": "team/ausbau",
+   "head_sha": "cd60307e95f8fe20072f10e2d6e329b8f110e486",
+   "display_title": "Bodenreinigung mit Gästespuren, Besen, Staubsauger und Saugroboter",
+   "created_at": "2026-12-19T23:01:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50551108817,
    "run_number": 48,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "4056124a0b475ef3ce044bd4c47f362bca4d1a66",
    "display_title": "Merge pull request #21 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-19T23:00:57Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -645,42 +673,7 @@
     "expires_at": "2027-01-18T22:41:37Z",
     "created_at": "2026-12-19T22:41:41Z"
    }
-  },
-  {
-   "id": 50548804782,
-   "run_number": 28,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3f9ef3268e792a855a4fd0f6b37243000526f6eb",
-   "display_title": "Merge pull request #13 from kenjiicefn/team/laden",
-   "created_at": "2026-12-19T22:36:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17333932389,
-    "size_in_bytes": 45301407,
-    "expires_at": "2027-01-18T22:37:56Z",
-    "created_at": "2026-12-19T22:38:00Z"
-   }
-  },
-  {
-   "id": 50548788754,
-   "run_number": 27,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c6df0dc767e65de1c267ef49e2dd411b03b6e560",
-   "display_title": "Merge pull request #12 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-19T22:36:48Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797721271610
+ "at": 1797721305802
 }
