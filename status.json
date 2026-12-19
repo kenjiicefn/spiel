@@ -30,12 +30,40 @@
    "head_sha": "d8748327089ef849557929da21576445dca5a049",
    "display_title": "Laden · Standort der Durchreiche im Admin-Test prüfen",
    "created_at": "2026-12-19T22:56:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17334049724,
+    "size_in_bytes": 45331877,
+    "expires_at": "2027-01-18T22:57:21Z",
+    "created_at": "2026-12-19T22:57:25Z"
+   }
+  },
+  {
+   "id": 50550652088,
+   "run_number": 44,
+   "head_branch": "team/laden",
+   "head_sha": "d8748327089ef849557929da21576445dca5a049",
+   "display_title": "Laden · Standort der Durchreiche im Admin-Test prüfen",
+   "created_at": "2026-12-19T22:56:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17334234036,
+    "size_in_bytes": 45322668,
+    "expires_at": "2027-01-18T22:56:57Z",
+    "created_at": "2026-12-19T22:57:01Z"
+   }
   },
   {
    "id": 50550647833,
@@ -44,12 +72,19 @@
    "head_sha": "d8748327089ef849557929da21576445dca5a049",
    "display_title": "Durchreiche am aktiven Standort prüfen",
    "created_at": "2026-12-19T22:56:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17334403678,
+    "size_in_bytes": 45331878,
+    "expires_at": "2027-01-18T22:57:18Z",
+    "created_at": "2026-12-19T22:57:22Z"
+   }
   },
   {
    "id": 50550229286,
@@ -792,49 +827,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50546293491,
-   "run_number": 14,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d16ca816f3c7029ff71724af25dd201628ab0d1e",
-   "display_title": "Merge pull request #6 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-19T22:12:02Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50546288214,
-   "run_number": 13,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "02f58cb9a16797c8f2aba28214c8e60ca5ddc71e",
-   "display_title": "Merge pull request #5 from kenjiicefn/team/npc",
-   "created_at": "2026-12-19T22:11:59Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50546283478,
-   "run_number": 12,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c164d699e956c009224e9488a063d4092f432540",
-   "display_title": "Merge pull request #4 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-19T22:11:56Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797720995827
+ "at": 1797721057781
 }
