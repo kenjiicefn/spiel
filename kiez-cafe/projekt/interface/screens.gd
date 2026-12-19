@@ -96,7 +96,7 @@ var dish=-1
 var ticket=[]
 var card_page=0
 func open(name):
-	if name=="terminal": dish=-1
+	if name in ["terminal","break"]: dish=-1
 	choice = -1
 	queue_redraw()
 	if name=="home": cart.fill(0)
@@ -110,7 +110,8 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
-	return str([s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	var rest=ceili(g.energy_level()) if g.page=="break" else 0
+	return str([rest,s.jobs[0]>0,s.jobs[1]>0,s.requested,s.time>=s.arrive,s.get("record_id",0),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var selected_machine=0
 var site_message=""
 func refresh():
@@ -124,6 +125,12 @@ func refresh():
 	box(0, 0, 1440, 810, "0a1d1b73" if name != "home" else "051d1a23", 0)
 	if name in ["intro","graduation"]:
 		g.lesson.dialog(self,name=="graduation")
+		return
+	if name=="records":
+		record_menu()
+		return
+	if name=="break":
+		break_menu()
 		return
 	if name in ["admin","coffee","oven","pay","abschluss"]:
 		counter_page(name)
@@ -480,7 +487,7 @@ func update_time():
 
 func step(dt):
 	if g.page=="desktop" and is_instance_valid(desk_time): update_time()
-	if g.page in ["terminal","coffee","pay"] and signature!=key(): refresh()
+	if g.page in ["terminal","coffee","pay","records","break"] and signature!=key(): refresh()
 	if g.page=="pay" and (customer!=g.state.sold or !g.state.open or !g.state.stock[g.wanted()]): g.resume()
 	if g.page in ["atelier","terminal"] and is_instance_valid(display_model):
 		display_model.rotation.y=.35+.55*sin(g.tick*.62)
@@ -524,6 +531,13 @@ func _draw():
 	tag(48, 31, 244, 41, text, PAPER, clampi(int(410.0/maxi(1,text.length())),13,25))
 	tag(48, 75, 324, 33, info, col, 17)
 	if s.open and wait<=0: tag(299, 35, 89, 34, "%d €" % g.offer(), GOLD, 21)
+	if g.has_method("energy_level") and !g.lesson.active:
+		var energy=g.call("energy_level")
+		var tint=GOLD if energy<25 else MINT
+		draw_style_box(style("233a31f5",6),Rect2(size.x-364,140,338,59))
+		tag(size.x-346,143,305,32,"Energie   %d %%        P   Essenspause"%ceili(energy),tint,16)
+		draw_style_box(style("526c62",3),Rect2(size.x-346,181,300,6))
+		if energy>0: draw_style_box(style(tint,3),Rect2(size.x-346,181,3*energy,6))
 	var x = size.x - 364
 	draw_style_box(style("233a31f5", 8), Rect2(x, 23, 338, 108))
 	tag(x + 18, 31, 140, 38, "%d €" % s.money, GOLD, 24)
@@ -961,7 +975,81 @@ func till():
 	btn("Bar kassieren",890,571,196,76,checkout_ticket.bind(4),GOLD,18,!ok)
 	btn("Karte",1100,571,199,76,checkout_ticket.bind(180),GREEN,18,!ok)
 
+func drink_menu():
+	var s=g.state
+	var order=g.basket() if s.open and s.time>=s.arrive else []
+	box(185,91,1070,628,"503627",14)
+	box(197,103,1046,604,BG,8)
+	txt("An der Kaffeemaschine",235,124,800,63,36).add_theme_font_override("font",SERIF)
+	btn("×",1148,127,54,49,g.resume,PAPER,25)
+	txt("Getränk",245,208,225,35,18,SOFT)
+	txt("Vorrat",483,208,102,35,18,SOFT)
+	txt("Noch nötig",606,208,141,35,18,SOFT)
+	txt("Zubereitung",794,208,390,35,18,SOFT)
+	for row in 4:
+		var id=[0,1,16,17][row]
+		var y=252+row*93
+		var pending=0
+		if id<2 and s.jobs[id]>0: pending=s.batch[id]*(2 if s.bulk else 1)
+		var need=maxi(0,order.count(id)-s.stock[id]-pending)
+		box(231,y,972,81,PAPER,6)
+		if need: box(231,y,6,81,GREEN,2)
+		txt(g.FOOD[id],247,y,220,81,23)
+		txt("× %d"%s.stock[id],484,y,102,81,21,SOFT)
+		box(605,y+17,128,47,GREEN if need else BG,5)
+		txt("× %d"%need,605,y+17,128,47,21,PAPER if need else SOFT,1)
+		if id>=16:
+			txt("Am Milchmixer" if s.machines[4] else "Milchmixer fehlt",794,y,380,81,19,SOFT)
+		elif s.jobs[id]>0:
+			txt("Brüht gerade",794,y,380,81,19,GREEN)
+		elif s.get("on_tray",[false,false])[id]:
+			btn("Tassen abstellen",789,y+13,385,55,cook.bind(id),GOLD)
+		else:
+			for n in 3:
+				var count=(n+1)*(2 if s.bulk else 1)
+				var locked=g.lesson.active and (id!=0 or n>0)
+				btn("%d ×"%count,789+n*132,y+13,121,55,cook.bind(181+id*3+n),GREEN,19,locked)
+	txt("Die Menge rechts startet den Brühvorgang. Kaffee bleibt drei Spielstunden heiß.",242,633,941,44,18,SOFT)
+
+func record_menu():
+	box(301,87,838,636,"502f23",12)
+	box(314,100,812,610,BG,6)
+	txt("Plattenkiste",355,126,595,64,39).add_theme_font_override("font",SERIF)
+	btn("×",1027,135,56,48,g.resume,PAPER,27)
+	txt("Musik für den ganzen Laden",357,193,652,42,19,SOFT)
+	for i in 4:
+		var y=250+i*103
+		var current=g.state.get("record_id",0)==i
+		btn("",353,y,732,90,g.choose_record.bind(i),INK if current else PAPER,19,!g.host)
+		var ink=PAPER if current and g.host else INK
+		box(372,y+13,64,64,["ac593e","648775","da9d46","988a78"][i],4)
+		if i<3:
+			box(379,y+20,50,50,"201f21",25)
+			box(395,y+36,18,18,GOLD,9)
+		txt(g.sound.RECORDS[i],460,y,352,90,23,ink)
+		txt("Ausgewählt" if current else ("Auflegen" if g.host else "Nur Host"),825,y,226,90,17,ink,2)
+
+func break_menu():
+	var s=g.state
+	box(190,72,1060,666,BG,15)
+	txt("Kleine Pause",228,100,655,60,37).add_theme_font_override("font",SERIF)
+	btn("×",1155,105,56,49,g.resume,PAPER,25)
+	txt("Eine Portion aus dem Vorrat   /   Energie %d %%"%ceili(g.energy_level()),230,165,904,46,19,SOFT)
+	var ids=Shop.available(s)
+	for n in ids.size():
+		var id=ids[n]
+		var x=228+(n%4)*249
+		var y=225+floori(n/4.)*94
+		var off=s.stock[id]<=0 or ceili(g.energy_level())>=100
+		btn("",x,y,236,82,g.eat_portion.bind(id),PAPER,19,off)
+		txt(g.FOOD[id],x+12,y+6,218,36,17,INK)
+		txt("%d da   /   +%d Energie"%[s.stock[id],g.energy_gain(id)],x+12,y+40,216,30,15,SOFT)
+	if ceili(g.energy_level())>=100: txt("Du bist ausgeruht.",231,684,764,36,18,GREEN)
+
 func counter_page(name):
+	if name=="coffee":
+		drink_menu()
+		return
 	if name=="pay":
 		till()
 		return
@@ -978,17 +1066,6 @@ func counter_page(name):
 			place(field,380,328,680,62)
 			btn("Testcafé öffnen",380,424,680,60,check_admin.bind(field))
 			field.grab_focus()
-		"coffee":
-			var id=g.target
-			if s.get("on_tray",[false,false])[id]:
-				txt("%s   ·   %d im Vorrat"%[g.FOOD[id],s.stock[id]],380,234,665,60,24)
-				txt("Stell die Tassen zur Seite, bevor du neu brühst.",380,302,665,55,20,SOFT)
-				btn("Tassen abstellen",380,405,680,72,cook.bind(id))
-				return
-			txt(g.FOOD[id]+"   /   Heiß für 3 Spielstunden",380,224,670,52,22)
-			for i in (1 if g.lesson.active else 3):
-				var count=(i+1)*(2 if s.bulk else 1)
-				btn("%d × %s"%[count,g.FOOD[id]],380,311+i*81,680,66,cook.bind(181+id*3+i))
 		"oven":
 			var k=0
 			for i in Shop.available(s):
