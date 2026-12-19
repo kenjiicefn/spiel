@@ -128,12 +128,19 @@
    "head_sha": "0e4a16bcd526fc6c896f39d7e5b8b8b16c34eec9",
    "display_title": "Hindernisse überspringen, Ausgabe und Vitrine trennen und Zahlung öffnen",
    "created_at": "2026-12-19T22:50:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17334363257,
+    "size_in_bytes": 45331875,
+    "expires_at": "2027-01-18T22:52:19Z",
+    "created_at": "2026-12-19T22:52:24Z"
+   }
   },
   {
    "id": 50550099466,
@@ -946,42 +953,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 50541305020,
-   "run_number": 2,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "47264829d137d1f6c37229d237f7de49d573f989",
-   "display_title": "Godot-Vorlagenverzeichnis auf leerem Actions-Runner vor dem Entpacken…",
-   "created_at": "2026-12-19T21:21:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17330669597,
-    "size_in_bytes": 44618432,
-    "expires_at": "2027-01-18T21:22:39Z",
-    "created_at": "2026-12-19T21:22:44Z"
-   }
-  },
-  {
-   "id": 50541208501,
-   "run_number": 1,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "96560ff1757213154408881466ab4b4fea275895",
-   "display_title": "Bereiche in Pull Requests prüfen und Windows-Spiel automatisch bauen",
-   "created_at": "2026-12-19T21:21:00Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797720745948
+ "at": 1797720761949
 }
