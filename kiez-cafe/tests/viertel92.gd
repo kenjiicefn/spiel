@@ -3,6 +3,12 @@ extends SceneTree
 func _initialize():
 	run.call_deferred()
 
+func stage_item(g):
+	var pos=Vector2(0,-2)
+	g.pass_desk.transfer(g,1,pos,2)
+	g.pass_desk.transfer(g,1,pos,-2)
+	assert(g.pass_desk.ready(g))
+
 func run():
 	var g=load("res://game.tscn").instantiate()
 	root.add_child(g)
@@ -54,15 +60,19 @@ func run():
 	s.time=s.arrive+1.1
 	var waiting=g.guests.pose(s,1,0.)[0]
 	assert(waiting.is_equal_approx(Vector2(2,3.84)))
+	stage_item(g)
 	g._process(1.5)
 	assert(s.kiosk_sales==1 and s.stock[2]==1)
 	assert(g.guests.pose(s,1,0.)[0].is_equal_approx(waiting))
+	stage_item(g)
 	g._process(1.1)
 	assert(s.kiosk_sales==2 and s.stock[2]==0 and s.parallel_item==2)
 	g.Lounge.update(g)
 	assert(g.city.pickup.previous==[["103","104"],["102","101","P01"]])
 	s.stock[2]=2
+	stage_item(g)
 	g._process(1.1)
+	stage_item(g)
 	g._process(1.1)
 	assert(s.kiosk_sales==4 and s.stock[2]==0 and s.parallel_item==-1)
 	g.Lounge.update(g)

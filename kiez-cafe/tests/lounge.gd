@@ -2,6 +2,12 @@ extends SceneTree
 func _initialize():
 	run.call_deferred()
 
+func stage_item(g):
+	var pos=Vector2(0,-2)
+	g.pass_desk.transfer(g,1,pos,2)
+	g.pass_desk.transfer(g,1,pos,-2)
+	assert(g.pass_desk.ready(g))
+
 func run():
 	var g=load("res://game.tscn").instantiate()
 	root.add_child(g)
@@ -35,6 +41,7 @@ func run():
 	s.stock[2]=3
 	var guest=g.guests.pose(s,0,0.)
 	assert(guest[0].is_equal_approx(Vector2(-2,3.84)))
+	stage_item(g)
 	g._process(2.6)
 	assert(s.kiosk_sales==1 and s.card>0 and s.payroll==0 and s.sold==1)
 	assert(s.stock[2]==2)

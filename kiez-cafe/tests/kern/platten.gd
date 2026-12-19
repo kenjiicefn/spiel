@@ -13,8 +13,12 @@ func run():
 	var key=InputEventKey.new()
 	key.keycode=KEY_E
 	key.pressed=true
-	for i in [1,2,3,0]:
+	if g.screens.has_method("record_menu"):
 		g._input(key)
+		assert(g.page=="records" and g.state.get("record_id",0)==0)
+	for i in [1,2,3,0]:
+		if g.page=="records": g.choose_record(i)
+		else: g._input(key)
 		assert(g.state.record_id==i)
 		if i<3: assert(g.sound.score.stream.get_length()>10.)
 	print("PLATTEN OK")
