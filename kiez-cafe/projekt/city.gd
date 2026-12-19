@@ -821,18 +821,20 @@ func business(s, b, w, food, order_name, total):
 		exterior_title.text = s.brand.to_upper()
 		interior_title.text = s.brand.to_upper()
 		interior_title.pixel_size = minf(0.25, 3.23 / maxi(8, s.brand.length())) / 84.0
-		for label in tabs: label.text = s.brand.to_upper()
+		tabs[1].text = s.brand.to_upper()
 	var prices = [b.income(s, 0), b.income(s, 1), b.income(s, 2), b.income(s, 3), s.oven]
 	if prices != last_price:
 		last_price = prices
 		board.text = "ESPRESSO    %d €      ·      LATTE    %d €\nCROISSANT    %d €" % [prices[0], prices[1], prices[2]]
 		if s.oven: board.text += "      ·      TOAST    %d €" % prices[3]
-	var screen = "PAUSE"
+	var screen = s.brand.to_upper() if s.open else "GESCHLOSSEN"
 	if s.open and s.time>=s.arrive:
-		screen = "%s\n%d €   /   %s" % [order_name.to_upper(), total, "BEREIT" if s.stock[w] else "BESTELLUNG"]
+		screen = "%s\n%d €   /   %s" % [order_name.to_upper().replace(" + ","\n+ "), total, "BEREIT" if s.stock[w] else "BESTELLUNG"]
 	if screen != last_guest:
-		register.pixel_size = (0.036 if order_name.length() > 11 else 0.051) / 84.0
-		register.text = screen
+		# Both sides of the till show the same current basket.
+		for label in [register,tabs[0]]:
+			label.pixel_size = (0.033 if screen.count("\n")>1 or screen.length()>18 else 0.043)/84.
+			label.text=screen
 		last_guest = screen
 
 func arrange(s,guests):

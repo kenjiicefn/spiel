@@ -109,6 +109,9 @@ func refresh():
 		return
 	signature = key()
 	box(0, 0, 1440, 810, "0a1d1b73" if name != "home" else "051d1a23", 0)
+	if name=="desktop":
+		desktop()
+		return
 	if name in TABS or name in ["board","projects","layout","atelier","recipes","baking","depot"]:
 		shell(name)
 		match name:
@@ -150,7 +153,7 @@ func front(name):
 		"pause":
 			txt("Koop läuft weiter" if g.online else "Spiel pausiert", 94, 235, 425, 35, 20, MINT)
 			btn("Weiter", 92, 297, 428, 52, g.resume, GOLD)
-			tab("Cafébüro", 92, 361, 428, 52, "desk", dark)
+			tab("Cafébüro", 92, 361, 428, 52, "desktop", dark)
 			tab("Stadtplan & Nebenaufträge", 92, 425, 428, 52, "journal", dark)
 			btn("Zurück hinter die Theke", 92, 489, 428, 52, g.reset_position, dark)
 			tab("Einstellungen", 92, 553, 428, 52, "options", dark)
@@ -184,7 +187,7 @@ func shell(name):
 	box(56, 42, 1328, 715, BG, 25)
 	box(56, 42, 1328, 84, INK, 22)
 	box(56, 90, 1328, 36, INK, 0)
-	txt("K / K", 84, 53, 92, 60, 28, GOLD)
+	btn("Apps",77,60,92,47,g.menu.bind("desktop"),GREEN,18)
 	box(83,122,1274,2,"c59762",0)
 	for i in TABS.size():
 		btn(LABELS[i], 177 + i * 127, 60, 124, 47, g.menu.bind(TABS[i]), GOLD if name == TABS[i] else INK, 18)
@@ -441,7 +444,7 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page in TABS or g.page in ["market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page=="desktop" or g.page in TABS or g.page in ["market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -719,7 +722,7 @@ func landing():
 	btn("Im Netzwerk beitreten",86,509,421,61,g.menu.bind("join"),"285049",20)
 	btn("Einstellungen",86,599,237,53,g.menu.bind("options"),"193833",18)
 	btn("Beenden",335,599,172,53,g.quit,"193833",18)
-	txt("K / K     •     0.8.5",87,723,300,32,16,"c0cfc4")
+	txt("K / K     •     0.8.6",87,723,300,32,16,"c0cfc4")
 	box(1039,705,345,55,"0b2521ed",16)
 	txt("NEU     /     Baumodus im Café",1041,705,341,55,18,PAPER,1)
 
@@ -742,3 +745,44 @@ func build_hud():
 	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
 	draw_string(F,Vector2(314,696),controls,HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
 	draw_arc(size*.5,6,0,TAU,32,Color(accent),2,true)
+
+const APPS=[
+	["desk","Schicht","Öffnen & Bestand","M5 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z M18 9h1a3 3 0 0 1 0 6h-1 M8 3v2m4-2v2m4-2v2"],
+	["buy","Einkauf","Waren bestellen","M2 4h3l3 12h11l3-9H6 M10 20h.1 M18 20h.1"],
+	["team","Personal","Team & Löhne","M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M2 21a7 7 0 0 1 14 0 M16 5q6 3 0 7 M18 15q4 1 4 6"],
+	["finance","Finanzen","Preise & Bilanz","M3 3v18h18 M8 17v-6m5 6V7m5 10V4"],
+	["recipes","Rezepte","Patisserie","M6 17v-5a4 4 0 0 1 1-8q5-5 10 0a4 4 0 0 1 1 8v9H6z M6 16h12"],
+	["expand","Ausbau","Geräte & Fläche","M2 11l10-8 10 8M5 9v12h14V9M12 11v7m-3-3.5h6"],
+	["board","Talente","Punkte verteilen","M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"],
+	["projects","Projekte","Neue Ziele","M5 22V3q4-2 8 0t8 0v10q-4 2-8 0t-8 0"],
+	["atelier","Wohnstudio","Deko bestellen","M7 3h10l4 11H3z M12 14v7m-5 0h10"],
+	["layout","Möbel","Direkt umbauen","M5 10V6q0-3 3-3h8q3 0 3 3v4 M5 10q-4-1-3 4l1 5h18l1-5q1-5-3-4l-1 4H6z M5 19v2m14-2v2"],
+	["decor","Ambiente","Name & Farben","M3 4h15v6H3z M18 7h3v7h-9v7"],
+	["journal","Stadtplan","Wege & Aufträge","M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17m6-14v17"]]
+var icons={}
+func desktop():
+	var s=g.state
+	box(56,42,1328,710,"0e2827f8",26)
+	txt("Cafébüro",99,76,435,66,44,PAPER)
+	txt(s.brand+"    /    Tag %d"%s.day,101,146,640,35,19,MINT)
+	txt("%d €"%s.money,927,89,320,49,32,GOLD,2)
+	btn("×",1291,90,52,48,g.resume,GREEN,29)
+	for i in APPS.size():
+		var app=APPS[i]
+		var x=99+i%4*315
+		var y=214+floori(i/4.)*161
+		btn("",x,y,295,142,g.menu.bind(app[0]),PAPER)
+		box(x+16,y+38,62,62,["246954","99532e","445a86","854456"][i%4],17)
+		if !icons.has(i):
+			var img=Image.new()
+			img.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24"><path fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="'+app[3]+'"/></svg>')
+			icons[i]=ImageTexture.create_from_image(img)
+		var icon=TextureRect.new()
+		icon.texture=icons[i]
+		icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		place(icon,x+29,y+51,36,36)
+		txt(app[1],x+94,y+33,199,42,23,INK)
+		txt(app[2],x+94,y+76,198,30,17,SOFT)
+	txt("Geöffnet" if s.open else "Geschlossen",101,694,350,34,18,MINT)
+	txt(P.status(s)+"     /     %d Punkte"%P.points(s),590,694,741,34,18,PAPER,2)

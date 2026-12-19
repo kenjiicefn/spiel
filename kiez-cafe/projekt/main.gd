@@ -273,7 +273,7 @@ func _input(e):
 	if e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode == KEY_ESCAPE: menu("pause" if page == "" else "");return
 		if e.keycode == KEY_L: menu("" if page == "board" else "board");return
-		if e.keycode == KEY_M: menu("" if page in ["desk", "buy", "team", "expand", "finance", "decor"] else "desk");return
+		if e.keycode == KEY_M: menu("" if page in ["desktop","desk", "buy", "team", "expand", "finance", "decor"] else "desktop");return
 		if e.keycode == KEY_TAB: menu("" if page == "journal" else "journal");return
 		if e.keycode == KEY_Q and carrying: send(47);return
 		if e.keycode == KEY_F11: fullscreen()
@@ -286,7 +286,7 @@ func _input(e):
 			0, 1: send(target)
 			2: menu("oven")
 			3: send(4)
-			4: menu("desk")
+			4: menu("desktop")
 			25: menu("board")
 			26,27: send(78+target-26)
 			12: send(17)
@@ -525,18 +525,21 @@ func preview():
 	build.begin(self,0)
 	await frame("Bauen85")
 	build.finish(self)
-	menu("desk")
-	await frame("Buero85")
+	menu("desktop")
+	await frame("Apps86")
 	for j in 4:
 		state.licences[j]=true
 		state.stock[j+4]=1
 	resume()
 	playing=false
 	ui.hide()
+	state.arrive=0.
+	state.requested=4
 	state.jobs[0]=.86
 	state.lengths[0]=2.
 	team.update(state,biz,.01,0)
 	for view in [
+		[Vector3(-.5,1.56,-.11),Vector3(-.63,1.39,-1),"Kunde86"],
 		[Vector3(.68,1.52,-1.89),Vector3(.72,1.09,-1.26),"Sortiment"],
 		[Vector3(19.8,1.73,26.3),Vector3(24,1.29,31),"Brunnen"],
 		[Vector3(24,1.66,-20.3),Vector3(24.4,1.33,-27),"Supermarkt"],

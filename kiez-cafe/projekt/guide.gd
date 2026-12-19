@@ -52,6 +52,12 @@ func calculate(index):
 func step(dt):
 	visible = game.playing and game.page == "" and game.destination >= 0
 	if !visible: return
+	if game.pos.distance_to(GOALS[game.destination])<1.6:
+		game.message(TITLES[game.destination]+"   ·   Ziel erreicht")
+		game.destination=-1
+		calculate(-1)
+		visible=false
+		return
 	next -= dt
 	if next < 0 or destination != game.destination:
 		calculate(game.destination)
@@ -69,11 +75,8 @@ func _draw():
 	var rect = Rect2(x - 162, 83, 324, 49)
 	draw_style_box(game.screens.style("102821ed", 22), rect)
 	var tip = Vector2(x - 134, 107)
-	if metres < 1.6:
-		draw_circle(tip, 7, MINT)
-	else:
-		arrow(self, tip, angle, GOLD, 11)
-	draw_string(FONT, Vector2(x - 113, 115), TITLES[destination] + "   ·   " + ("Ziel erreicht" if metres < 1.6 else "%d m" % ceili(metres)), HORIZONTAL_ALIGNMENT_CENTER, 253, 19, Color.WHITE)
+	arrow(self, tip, angle, GOLD, 11)
+	draw_string(FONT, Vector2(x - 113, 115), TITLES[destination] + "   ·   " + ("%d m" % maxi(1,ceili(metres)) if route.size() else "Kein Weg"), HORIZONTAL_ALIGNMENT_CENTER, 253, 19, Color.WHITE)
 	if metres > 1.6:
 		for j in range(2, mini(11, route.size()), 2):
 			var world = Vector3(route[j].x, 0.075, route[j].y)

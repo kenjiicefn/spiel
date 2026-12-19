@@ -1,7 +1,7 @@
-KIEZKAFFEE ATELIER  •  0.8.5 Testversion
+KIEZKAFFEE ATELIER  •  0.8.6 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-085.exe öffnen.
+ZIP vollständig entpacken und Atelier-086.exe öffnen.
 Wähle einen Atelier-Spielstand oder starte ein neues Café. Spielstände aus
 0.6 und 0.7 werden nicht übernommen.
 
@@ -28,12 +28,12 @@ weitere verbinden sich mit der lokalen IP des Hosts. UDP 27844 muss im
 privaten Netzwerk erreichbar sein. Der Host bleibt während der Partie im Spiel.
 
 Sortiment und Lieferungen
-M → Übersicht → Neue Rezepte. Nach 4, 18, 45 und 90 bedienten Gästen
+M → Schicht → Neue Rezepte. Nach 4, 18, 45 und 90 bedienten Gästen
 kann der Host Rezepte kaufen. Am Backofen über Donuts & Patisserie
 zubereiten und an der Kasse servieren. Jede Sorte bringt nach 10, 20
 und 30 Verkäufen jeweils einen weiteren Euro pro Stück ein.
 
-M → Deko bestellen öffnet das Wohnstudio. Es ist immer ein Paket
+M → Wohnstudio öffnet das Wohnstudio. Es ist immer ein Paket
 gleichzeitig möglich. Vor dem Eingang aufnehmen und hinter dem Ofen
 am Lagerregal einräumen. Auch Mika kann das übernehmen. Im Wohnstudio
 „In die Hand nehmen“ auswählen. Jedes Deko-Modell ist einmal erhältlich.
