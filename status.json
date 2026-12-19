@@ -64,8 +64,8 @@
    "head_sha": "4357475cbfe018af41cfcb028b54fd2fb55f1567",
    "display_title": "Merge pull request #27 from kenjiicefn/team/interface",
    "created_at": "2026-12-19T23:36:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -92,8 +92,8 @@
    "head_sha": "c310eaaaaf3c1bc191b1d71de19fc3230532524f",
    "display_title": "Merge pull request #25 from kenjiicefn/team/laden",
    "created_at": "2026-12-19T23:35:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -602,28 +602,7 @@
     "expires_at": "2027-01-18T23:23:55Z",
     "created_at": "2026-12-19T23:23:59Z"
    }
-  },
-  {
-   "id": 50553329573,
-   "run_number": 67,
-   "head_branch": "team/spielsystem",
-   "head_sha": "bbbdcb0b78a85b0e628bf9f80b828cbb94d8652e",
-   "display_title": "Spielsystem · Reinigungskraft, stille Automatik und flache Terminalsc…",
-   "created_at": "2026-12-19T23:23:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17335698384,
-    "size_in_bytes": 45342207,
-    "expires_at": "2027-01-18T23:24:16Z",
-    "created_at": "2026-12-19T23:24:20Z"
-   }
   }
  ],
- "at": 1797723424490
+ "at": 1797723441169
 }
