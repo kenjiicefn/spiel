@@ -30,12 +30,40 @@
    "head_sha": "b50c66096e84e480793f4de8f2b3c19fb0f6af6d",
    "display_title": "Ausbau · Vollständiger Admin-Start inklusive Hinterküche",
    "created_at": "2026-12-19T22:58:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17335027804,
+    "size_in_bytes": 45332643,
+    "expires_at": "2027-01-18T22:59:53Z",
+    "created_at": "2026-12-19T22:59:59Z"
+   }
+  },
+  {
+   "id": 50550836343,
+   "run_number": 47,
+   "head_branch": "team/ausbau",
+   "head_sha": "b50c66096e84e480793f4de8f2b3c19fb0f6af6d",
+   "display_title": "Ausbau · Vollständiger Admin-Start inklusive Hinterküche",
+   "created_at": "2026-12-19T22:58:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17334947982,
+    "size_in_bytes": 45323538,
+    "expires_at": "2027-01-18T22:59:09Z",
+    "created_at": "2026-12-19T22:59:14Z"
+   }
   },
   {
    "id": 50550832173,
@@ -640,5 +668,5 @@
    "common": true
   }
  ],
- "at": 1797721184175
+ "at": 1797721216639
 }
