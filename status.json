@@ -24,11 +24,25 @@
  ],
  "runs": [
   {
+   "id": 50550124214,
+   "run_number": 41,
+   "head_branch": "team/kern",
+   "head_sha": "0e4a16bcd526fc6c896f39d7e5b8b8b16c34eec9",
+   "display_title": "Über Möbel und Treppengeländer springen, Vitrine und Übergabe korrigieren",
+   "created_at": "2026-12-19T22:50:40Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50550102744,
    "run_number": 40,
    "head_branch": "team/interface",
    "head_sha": "f34a1129a4604aed0b95f64822b83663978a939d",
-   "display_title": "Kaffee pro Klick, Bedarf aller Bons, Platten- und Pausenmenü",
+   "display_title": "Direkt kassieren, offene Artikel und fehlende Zutaten anzeigen",
    "created_at": "2026-12-19T22:50:27Z",
    "status": "in_progress",
    "conclusion": null,
@@ -58,7 +72,7 @@
    "head_sha": "f34a1129a4604aed0b95f64822b83663978a939d",
    "display_title": "Übergebene Artikel auf dem Bon übernehmen und fehlende Zutaten anzeigen",
    "created_at": "2026-12-19T22:50:25Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -448,7 +462,7 @@
    "run_number": 22,
    "head_branch": "team/interface",
    "head_sha": "76ac69d157909586c9096bc85da2a6e334f360e5",
-   "display_title": "Kaffee pro Klick, Bedarf aller Bons, Platten- und Pausenmenü",
+   "display_title": "Direkt kassieren, offene Artikel und fehlende Zutaten anzeigen",
    "created_at": "2026-12-19T22:26:29Z",
    "status": "completed",
    "conclusion": "success",
@@ -553,7 +567,7 @@
    "run_number": 17,
    "head_branch": "team/interface",
    "head_sha": "f97d8115e4513892afd04ac66440754df6144eb4",
-   "display_title": "Kaffee pro Klick, Bedarf aller Bons, Platten- und Pausenmenü",
+   "display_title": "Direkt kassieren, offene Artikel und fehlende Zutaten anzeigen",
    "created_at": "2026-12-19T22:15:06Z",
    "status": "completed",
    "conclusion": "success",
@@ -857,5 +871,5 @@
    "common": true
   }
  ],
- "at": 1797720639848
+ "at": 1797720656706
 }
