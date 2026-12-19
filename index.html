@@ -39,17 +39,17 @@ function render(runs){
  }
  seen=ids;try{localStorage.setItem(key,JSON.stringify(ids))}catch{}
  const versions=$('#versions');versions.replaceChildren()
- for(const common of [true,false]){
-  const r=live.find(x=>x.common===common),card=el(versions,'div','','card')
-  el(card,'strong',common?'Gemeinsamer Stand':'Neuester Teststand')
-  const current=runs.find(x=>x.common)
-  if(common && current && current!==r){
+ for(const common of ["team",true,false]){
+  const r=live.find(x=>common==="team"?x.combined:!x.combined&&x.common===common),card=el(versions,'div','','card')
+  el(card,'strong',common==='team'?'Alle Team-Branches · Test':common?'Zusammengeführt':'Neuester Teststand')
+  const current=runs.find(x=>x.common&&!x.combined)
+  if(common===true && current && current!==r){
    el(card,'p','Build '+current.run_number+' · '+(current.status!=='completed'?'Wird gebaut …':current.conclusion==='success'?'ZIP noch nicht verfügbar':current.conclusion==='cancelled'?'Abgebrochen':'Fehlgeschlagen'))
    if(r)el(card,'small','Letzter verfügbarer Download')
   }
   if(!r){el(card,'p','Keine aktuelle ZIP verfügbar.');continue}
   const text=el(card,'div')
-  const h=el(text,'h3','Build '+r.run_number+' · '+r.head_branch.replace('team/',''))
+  const h=el(text,'h3','Build '+r.run_number+' · '+(r.combined?'Team-Mix':r.head_branch.replace('team/','')))
   if(fresh.includes(r))el(h,'mark','NEU')
   el(text,'div',r.display_title)
   el(text,'small',meta(r))
@@ -59,7 +59,7 @@ function render(runs){
  const list=$('#history');list.replaceChildren()
  for(const r of runs.slice(0,10)){
   const row=el(list,'div','','row'),d=el(row,'div')
-  link(d,'#'+r.run_number+' · '+r.head_branch+' · '+r.display_title,base+r.id)
+  link(d,'#'+r.run_number+' · '+(r.combined?'Team-Mix':r.head_branch)+' · '+r.display_title,base+r.id)
   el(d,'br');el(d,'small',meta(r))
   if(r.file)download(row,r)
   else el(row,'b',r.status!=='completed'?'Wird gebaut …':({success:'ZIP nicht verfügbar',cancelled:'Abgebrochen',failure:'Fehlgeschlagen'}[r.conclusion]||'Kein Download'))

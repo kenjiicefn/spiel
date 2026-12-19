@@ -1,5 +1,5 @@
 """Publish public Kiezkaffee dashboard data from a gh-pages checkout."""
-import datetime, json, pathlib, subprocess, time
+import json, pathlib, subprocess, time
 
 def command(*args):
     return subprocess.check_output(args, text=True)
@@ -16,12 +16,19 @@ def snapshot():
         d={k:r[k] for k in "id run_number head_branch head_sha display_title created_at status conclusion".split()}
         d["actor"]={"login":(r["actor"] or {}).get("login","Team")}
         d["common"]=r["event"]=="push" and r["head_branch"]=="cafe-weiterentwicklung"
+        variants={}
         for a in artifacts:
             w=a.get("workflow_run") or {}
-            if r["conclusion"]=="success" and not a["expired"] and w.get("id")==r["id"] and w.get("head_sha")==r["head_sha"] and a["name"]=="Kiezkaffee-Windows-"+str(r["run_number"]):
+            if r["conclusion"]=="success" and not a["expired"] and w.get("id")==r["id"] and w.get("head_sha")==r["head_sha"]:
+                variants.setdefault(a["name"],a)
+        for prefix in ("Kiezkaffee-GEMEINSAM-Windows-","Kiezkaffee-Windows-"):
+            a=variants.get(prefix+str(r["run_number"]))
+            if a:
+                d=d.copy()
+                d["combined"]="GEMEINSAM" in prefix
                 d["file"]={k:a[k] for k in ("id","size_in_bytes","expires_at","created_at")}
-                break
-        runs.append(d)
+                runs.append(d)
+        if "file" not in d: runs.append(d)
     refs=[{"ref":line.split()[1]} for line in command("git","ls-remote","--heads","origin","team/*").splitlines()]
     return dict(refs=refs,runs=runs,at=int(time.time()*1000))
 
