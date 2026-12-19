@@ -15,12 +15,40 @@
    "head_sha": "730e2a15d89a65cea6d8c5594cbae70134b1a639",
    "display_title": "Ausbau · Mehr Platz zwischen den Küchenmaschinen",
    "created_at": "2026-12-19T23:56:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337133173,
+    "size_in_bytes": 45348938,
+    "expires_at": "2027-01-18T23:58:00Z",
+    "created_at": "2026-12-19T23:58:05Z"
+   }
+  },
+  {
+   "id": 50556468204,
+   "run_number": 104,
+   "head_branch": "team/ausbau",
+   "head_sha": "730e2a15d89a65cea6d8c5594cbae70134b1a639",
+   "display_title": "Ausbau · Mehr Platz zwischen den Küchenmaschinen",
+   "created_at": "2026-12-19T23:56:34Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17337202798,
+    "size_in_bytes": 45348088,
+    "expires_at": "2027-01-18T23:57:12Z",
+    "created_at": "2026-12-19T23:57:16Z"
+   }
   },
   {
    "id": 50556463777,
@@ -29,12 +57,19 @@
    "head_sha": "730e2a15d89a65cea6d8c5594cbae70134b1a639",
    "display_title": "Arbeitsgang zwischen Maschinenreihen um 1,4 Meter erweitern und alte …",
    "created_at": "2026-12-19T23:56:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17336799417,
+    "size_in_bytes": 45348936,
+    "expires_at": "2027-01-18T23:58:02Z",
+    "created_at": "2026-12-19T23:58:06Z"
+   }
   },
   {
    "id": 50556461988,
@@ -492,5 +527,5 @@
    "common": true
   }
  ],
- "at": 1797724670566
+ "at": 1797724716286
 }
