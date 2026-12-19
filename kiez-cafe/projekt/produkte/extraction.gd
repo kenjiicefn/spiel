@@ -6,7 +6,7 @@ var steam=[]
 var drink
 var foam
 var rings=[]
-var nozzle
+var pattern
 var latte=false
 var remaining=0.
 func cylinder(r,h,color,gloss=.45):
@@ -30,13 +30,16 @@ func setup(milk):
 		var steel=cylinder(.006,.016,"99948c",.18)
 		steel.position=Vector3(x,.067,-.014)
 		steel.material_override.metallic=.81
-		for k in 9:
-			jets.append(cylinder(.0025,.009,"8a451b",.16))
+		var jet=cylinder(.0029,1.,"8a451b",.15)
+		jet.mesh.bottom_radius=.0016
+		jets.append(jet)
 		var drop=cylinder(.003,.007,"693012",.15)
-		drop.position.x=x
+		drop.position=Vector3(x,0,-.014)
+		drop.mesh.top_radius=.001
 		drops.append(drop)
 	drink=cylinder(.061,.003,"5e2c14",.21)
 	foam=cylinder(.059,.001,"d89248",.32)
+	pattern=preload("res://produkte/crema.gd").make(self,latte)
 	for k in 3:
 		var ring=MeshInstance3D.new()
 		ring.mesh=TorusMesh.new()
@@ -67,18 +70,21 @@ func animate(left,duration,t,ready):
 	foam.position.y=top+.002
 	foam.scale.x=smoothstep(.2,.94,f)
 	foam.scale.z=foam.scale.x
-	foam.material_override.albedo_color=Color("ad6028").lerp(Color("f4dcb3" if latte else "d79953"),f)
-	for i in jets.size():
+	foam.material_override.albedo_color=Color("ad6028").lerp(Color("c68a52" if latte else "85401b"),f)
+	pattern.visible=foam.visible and f>.74
+	pattern.position.y=top+.0027
+	pattern.scale=Vector3.ONE*maxf(.001,smoothstep(.74,.99,f))
+	for i in 2:
 		var jet=jets[i]
 		jet.visible=flowing
-		if !flowing: continue
-		var u=(i%9+.5)/9.
-		var r=1.2-.55*u+.08*sin(t*24.-u*6.)
-		jet.scale=Vector3(r,(.06-top)/.076,r)
-		jet.position=Vector3((-.016 if i<9 else .016)+.00065*sin(t*15.+u*4.),lerpf(.06,top,u),-.014+.008*u)
-		jet.material_override.albedo_color=Color("47200b").lerp(Color("c87c35"),f*.87+u*.1)
-	for i in 2:
-		drops[i].visible=!flowing and remaining>2.65
+		if flowing:
+			var start=Vector3((i-.5)*.032,.06,-.014)
+			var end=start+Vector3(.001*sin(t*16.+i),top-.06,.008)
+			var r=(1.+.065*sin(t*24.+i))*clampf((.89-f)*12.,.18,1.)
+			jet.position=(start+end)*.5
+			jet.basis=Basis(Quaternion(Vector3.UP,(start-end).normalized())).scaled_local(Vector3(r,start.distance_to(end),r))
+			jet.material_override.albedo_color=Color("421c09").lerp(Color("cb7832"),f)
+		drops[i].visible=f>=.89 and remaining>2.83
 		drops[i].position.y=.06-pow(fposmod(t*7.+i*.4,1.),2.)*(.06-top)
 	for i in 3:
 		var q=fposmod(t*3.+i/3.,1.)
