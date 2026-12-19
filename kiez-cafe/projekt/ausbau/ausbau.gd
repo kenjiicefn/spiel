@@ -30,15 +30,19 @@ static func can_move(s):
 static func move_kitchen(g):
 	var s=g.state
 	if !g.host or !can_move(s): return
-	var moved=s.sites.duplicate()
-	for i in moved.size(): moved[i]+=MOVE
 	g.biz.charge(s,COST)
-	s.sites=moved
-	s.rear_kitchen=true
+	install_kitchen(s)
 	g.city.wing.refresh(s)
 	g.save()
 	g.screens.refresh()
 	g.message("Hinterküche eröffnet · Durchgang rechts neben dem Lager")
+
+static func install_kitchen(s):
+	if s.get("rear_kitchen",false): return
+	var moved=s.sites.duplicate()
+	for i in moved.size(): moved[i]+=MOVE
+	s.sites=moved
+	s.rear_kitchen=true
 
 const Stairs=preload("res://ausbau/treppe.gd")
 const HEIGHT=4.6
