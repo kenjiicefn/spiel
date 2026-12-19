@@ -26,7 +26,7 @@ func run():
 		a.position=Vector3(-4,0,.554)
 		a.sit(1.)
 		a.interact(s,0,g.guests)
-		if item==0: assert(g.guests.meals[0].position.y>1.)
+		if item==0: assert(g.guests.meals[0].get_node("Vessel").global_position.y>1.)
 		else: assert(a.bite.visible)
 	s.care=1
 	s.care_job=[-1,Vector2(1,2)]

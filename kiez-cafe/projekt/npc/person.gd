@@ -108,8 +108,9 @@ func interact(s,i,guests):
 	if drink:
 		var tall=visit[2]>=16
 		end+=Vector3(0,-.19 if tall else -.11,.047)
-		meal.global_position=to_global(start.lerp(end,lift))
-		meal.rotation.x=-.44*lift
+		var vessel=meal.get_node("Vessel")
+		vessel.global_position=to_global(start.lerp(end,lift))
+		vessel.rotation.x=-.44*lift
 		start+=Vector3(.085,.083,0)
 		end+=Vector3(.085,.08,-.035)
 	else:

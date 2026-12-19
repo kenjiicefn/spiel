@@ -14,6 +14,13 @@ func setup(city):
 	city.add_child(library)
 	for id in 20:
 		var template=preload("res://produkte/teller.gd").make(id)
+		if id in [0,1,16,17]:
+			# Keep the porcelain saucer on the table.
+			var vessel=Node3D.new()
+			vessel.name="Vessel"
+			template.add_child(vessel)
+			for part in template.get_children().slice(1,-1):
+				part.reparent(vessel,false)
 		library.add_child(template)
 		designs.append(template)
 	for i in 4:
@@ -84,7 +91,7 @@ func update_dishes(s):
 			meals[j].set_meta("id",item)
 			dishes[j].get_parent().add_child(meals[j])
 		meals[j].position=dishes[j].position
-		meals[j].rotation.x=0.
+		if item in [0,1,16,17]: meals[j].get_node("Vessel").transform=Transform3D.IDENTITY
 		meals[j].rotation.y=angles[j]
 func chair(j):
 	return TABLES[j] - Vector2(0, 0.766).rotated(-angles[j])
