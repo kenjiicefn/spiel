@@ -1,8 +1,18 @@
-# Kiezkaffee Atelier 0.9.6 · Testversion
+# Kiezkaffee Atelier 0.9.7 · Testversion
 
-[Windows x64](downloads/0.9.6/Kiezkaffee-096-Windows.zip) · [Godot-Projekt](downloads/0.9.6/Kiezkaffee-096-Projekt.zip) · [Prüfsummen](downloads/0.9.6/SHA256SUMS) · [Übergabe](PLAN.md)
+[Windows x64](downloads/0.9.7/Kiezkaffee-097-Windows.zip) · [Godot-Projekt](downloads/0.9.7/Kiezkaffee-097-Projekt.zip) · [Prüfsummen](downloads/0.9.7/SHA256SUMS) · [Übergabe](PLAN.md)
 
-Vor dem Update die Spielstände in `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/` sichern. ZIP vollständig entpacken und **Atelier-0.9.6.exe** öffnen. Im LAN dieselbe Version verwenden.
+Vor dem Update die Spielstände in `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/` sichern. ZIP vollständig entpacken und **Atelier-0.9.7.exe** öffnen. Im LAN dieselbe Version verwenden.
+
+## Erste Schicht und Bestellanzeigen
+
+Ein neuer Solo-Spielstand beginnt mit einer Probeschicht. Du bereitest einen Espresso zu, kassierst, bestellst Bohnen und bringst das Paket ins Lager. Mit F1 kannst du die Übung überspringen. Über das Hauptmenü ist sie jederzeit wiederholbar. Geld und Waren aus der Übung bleiben getrennt.
+
+Im Cafébüro (M) findest du den Schichtbericht und zwölf Anwendungen. Ab Level 30 gibt es im Wohnstudio unter Lounge zwei doppelseitige Terminals. Lass vor und hinter jedem Gerät Platz. Die Monitore über der Theke erscheinen mit dem ersten aufgestellten Gerät. Auf der linken Seite stehen offene Bestellungen, rechts stehen die Nummern bis zur Abholung. Eigene Snacks aus dem Vorrat erscheinen mit P und einer Nummer direkt rechts.
+
+Das Gäste-WC liegt zwischen den beiden linken Tischgruppen. Mit E oder Linksklick öffnest und schließt du die Eingangstür und die drei Kabinentüren. Der Teamraum ist vom Lager aus offen zugänglich. Die Sanitärobjekte sind dekorativ.
+
+[Start](downloads/0.9.7/Start97.png) · [Probeschicht](downloads/0.9.7/Schicht97.png) · [Büro](downloads/0.9.7/Buero97.png) · [Abholanzeige im Testcafé](downloads/0.9.7/Abholung97.png) · [Durchgang](downloads/0.9.7/Weg97.png) · [Waschraum](downloads/0.9.7/Bad97.png) · [Team-WC](downloads/0.9.7/Team97.png)
 
 ## Café-Ausbau 0.9.6
 

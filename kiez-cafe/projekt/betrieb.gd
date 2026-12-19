@@ -154,7 +154,9 @@ func sell(s, auto, card=false, kiosk=false):
 	var station=g.Lounge.active(s)
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	var next_item=s.parallel_item if !g.Lounge.active(s,true).is_empty() else -1
-	s.parallel_item=-1
+	if !station.is_empty(): g.Lounge.ready(s,g.Lounge.number(s))
+	s.parallel_item=s.kiosk_tail.pop_front() if next_item>=0 and !s.kiosk_tail.is_empty() else -1
+	if next_item<0: s.kiosk_tail.clear()
 	s.sold += 1
 	g.guests.record(s,w,origin)
 	s.daily += 1
@@ -238,6 +240,7 @@ func action(s, i, actor = 1):
 		if s.tables[j]>=0: return "Erst den Tisch frei machen"
 		var value=clampi(s.layout[j]+(1 if i%2 else -1),-3,2)
 		var p=Vector2((-1 if j%2==0 else 1)*(4.+value*.25),1.32 if j<2 else 4.37)
+		if j%2==0: p.x+=.32
 		var game_node=game.get_ref()
 		for id in 6:
 			if s.furniture[id]>=0:
@@ -248,7 +251,7 @@ func action(s, i, actor = 1):
 		for pt in positions:
 			if abs(p.x-pt.x)<.81 and abs(p.y-pt.y)<1.32: return "Jemand steht im Weg"
 		s.table_pos[j]=null
-		s.table_rot[j]=0
+		s.table_rot[j]=1 if j%2==0 else 0
 		s.layout[j]=value
 		return "Tischgruppe versetzt"
 	if i >= 48 and i < 64:
@@ -325,8 +328,12 @@ func advance(s, dt):
 			g.save()
 	if !s.open or g.Lounge.active(s,true).is_empty():
 		s.parallel_item=-1
+		s.kiosk_tail.clear()
 	elif s.parallel_item<0 and s.arrive-s.time<=4.:
-		s.parallel_item=RangeShop.available(s).pick_random()
+		var choices=RangeShop.available(s)
+		s.parallel_item=choices.pick_random()
+		for slot in [2,3]:
+			if !g.Lounge.active(s,slot).is_empty(): s.kiosk_tail.append(choices.pick_random())
 	if s.open and s.time>=s.arrive: s.waiting+=dt
 	if s.crew[0] == 1 and !s.carrier:
 		if s.pickup >= 0:

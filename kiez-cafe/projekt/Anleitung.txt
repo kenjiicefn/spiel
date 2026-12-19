@@ -1,7 +1,13 @@
-KIEZKAFFEE ATELIER  •  0.9.6 Testversion
+KIEZKAFFEE ATELIER  •  0.9.7 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-0.9.6.exe öffnen.
+ZIP vollständig entpacken und Atelier-0.9.7.exe öffnen.
+Neu in 0.9.7
+Probeschicht im Hauptmenü oder automatisch beim ersten neuen Solo-Café. Mit F1 überspringen. Die Übung wird nicht gespeichert.
+M öffnet das Cafébüro. Zwei Terminals im Wohnstudio bieten ab Level 30 vier Bestellseiten. Die Anzeigen über der Theke zeigen offene und fertige Nummern.
+Gäste-WC links im Gastraum. Schiebetüren mit E oder Linksklick bedienen.
+Im lokalen Netzwerk müssen alle mit derselben Version spielen.
+
 Neu in 0.9.6
 Am Terminal Kategorie und Produkt wählen. Beim Grillen zeigt die Nahansicht am Gerät den Fortschritt. Gäste-WC links im Gastraum, Team-WC rechts im Lager. Die Lichterketten verlängern sich beim Ausbau automatisch.
 

@@ -16,47 +16,12 @@ static func make(id):
 		m.casing(Vector3(0,.026,0),Vector3(.61,.052,.5),.024,DARK,.58)
 		m.casing(Vector3(0,.61,-.073),Vector3(.243,1.15,.12),.046,"b4c1be",.65)
 		m.casing(Vector3(0,1.373,0),Vector3(.625,1.212,.139),.056,IVORY,.26)
-		m.casing(Vector3(0,1.47,.062),Vector3(.571,.937,.043),.02,DARK,.2)
-		a.box(Vector3(0,1.47,.086),Vector3(.53,.894,.004),"113534",Vector3.ZERO,true)
-		Desk.label(n,"K I E Z    /    CAFÉ",Vector3(0,1.836,.094),.038)
-		Desk.label(n,"Deine Bestellung",Vector3(0,1.715,.094),.043,"9ef2c9").name="Order"
-		for i in 4:
-			var p=Vector3(-.119+.238*(i%2),1.537-.188*int(i/2),.092)
-			a.box(p,Vector3(.218,.17,.004),"28544f",Vector3.ZERO,true)
-			Desk.label(n,["Kaffee","Gebäck","Eis","Snacks"][i],p+Vector3(0,-.045,.009),.029)
-			var icon=preload("res://teller.gd").make([1,4,12,18][i])
-			n.add_child(icon)
-			icon.position=p+Vector3(0,.036,.012)
-			icon.rotation=Vector3(1.02,-.35,0)
-			icon.scale=Vector3.ONE*.41
-			for mesh in icon.find_children("*","GeometryInstance3D",true,false):
-				mesh.visibility_range_end=4.
-				mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		for side in [-1,1]:
-			m.casing(Vector3(.29*side,1.47,.066),Vector3(.012,.98,.014),.005,GOLD,.64)
-			for k in 6: a.ball(Vector3(side*(.153+.012*k),1.955,.072),Vector3(.006,.006,.003),DARK)
-		m.casing(Vector3(0,1.951,.072),Vector3(.098,.022,.012),.005,DARK,.42)
-		a.ball(Vector3(0,1.951,.082),Vector3.ONE*.013,"8ceacc",true)
-		a.box(Vector3(0,1.143,.092),Vector3(.456,.115,.008),"87ebbd",Vector3.ZERO,true)
-		Desk.label(n,"E    /    Bestellen",Vector3(0,1.143,.098),.039,DARK)
-		m.casing(Vector3(.144,.883,.096),Vector3(.164,.148,.085),.02,DARK,.33)
-		a.box(Vector3(.144,.908,.14),Vector3(.118,.054,.005),"89d9ba",Vector3.ZERO,true)
-		for j in 3: a.ball(Vector3(.104+.04*j,.854,.14),Vector3(.022,.02,.012),["ba513b",GOLD,"327159"][j])
-		a.box(Vector3(-.118,.916,.072),Vector3(.218,.021,.012),DARK)
-		a.box(Vector3(-.118,.863,.095),Vector3(.162,.11,.004),IVORY,Vector3(-.37,0,0))
-		for i in 6:
-			var y=.896-.011*i
-			var z=.095-(y-.863)*.388+.003
-			a.box(Vector3(-.118,y,z),Vector3(.108-.019*(i%3),.002,.001),DARK)
-		for i in 19:
-			a.box(Vector3(-.173+.006*i,.825,.113),Vector3(.002+.001*(i%3),.014,.001),DARK,Vector3(-.37,0,0))
-		Desk.label(n,"KARTE",Vector3(.144,.908,.145),.022,DARK)
-		for side in [-1,1]:
-			a.box(Vector3(.303*side,1.4,.046),Vector3(.008,.796,.008),GOLD)
-			a.box(Vector3(.123*side,.384,-.071),Vector3(.006,.532,.045),DARK)
-			for k in 6:
-				a.box(Vector3(.313*side,1.08+.029*k,0),Vector3(.004,.012,.054),DARK)
-		a.box(Vector3(0,.069,.153),Vector3(.421,.012,.012),"9ef2c9",Vector3.ZERO,true)
+		for side in 2:
+			var screen=Node3D.new()
+			screen.name="Front" if side==0 else "Back"
+			n.add_child(screen)
+			screen.rotation.y=side*PI
+			screen_face(screen)
 		a.shade(0,0,.94,.8)
 	elif id in [15,16]:
 		var cloth="235b55" if id==15 else "a35037"
@@ -92,34 +57,120 @@ static func make(id):
 	a.finish()
 	return n
 
-static func active(s,second=false):
-	if s.sold%3==2 or (second and s.sold%3!=0): return []
-	var stations=[]
+static func screen_face(n):
+	var a=preload("res://crafts.gd").new(n,true)
+	var m=preload("res://barista.gd").new(n)
+	m.casing(Vector3(0,1.47,.062),Vector3(.571,.937,.043),.02,DARK,.2)
+	a.box(Vector3(0,1.47,.086),Vector3(.53,.894,.004),"113534",Vector3.ZERO,true)
+	Desk.label(n,"K I E Z    /    CAFÉ",Vector3(0,1.836,.094),.038)
+	Desk.label(n,"Deine Bestellung",Vector3(0,1.715,.094),.043,"9ef2c9").name="Order"
+	for i in 4:
+		var p=Vector3(-.119+.238*(i%2),1.537-.188*int(i/2),.092)
+		a.box(p,Vector3(.218,.17,.004),"28544f",Vector3.ZERO,true)
+		Desk.label(n,["Kaffee","Gebäck","Eis","Snacks"][i],p+Vector3(0,-.045,.009),.029)
+		var icon=preload("res://teller.gd").make([1,4,12,18][i])
+		n.add_child(icon)
+		icon.position=p+Vector3(0,.036,.012)
+		icon.rotation=Vector3(1.02,-.35,0)
+		icon.scale=Vector3.ONE*.41
+		for mesh in icon.find_children("*","GeometryInstance3D",true,false):
+			mesh.visibility_range_end=4.
+			mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for side in [-1,1]:
+		m.casing(Vector3(.29*side,1.47,.066),Vector3(.012,.98,.014),.005,GOLD,.64)
+		for k in 6: a.ball(Vector3(side*(.153+.012*k),1.955,.072),Vector3(.006,.006,.003),DARK)
+	m.casing(Vector3(0,1.951,.072),Vector3(.098,.022,.012),.005,DARK,.42)
+	a.ball(Vector3(0,1.951,.082),Vector3.ONE*.013,"8ceacc",true)
+	a.box(Vector3(0,1.143,.092),Vector3(.456,.115,.008),"87ebbd",Vector3.ZERO,true)
+	Desk.label(n,"E    /    Bestellen",Vector3(0,1.143,.098),.039,DARK)
+	m.casing(Vector3(.144,.883,.096),Vector3(.164,.148,.085),.02,DARK,.33)
+	a.box(Vector3(.144,.908,.14),Vector3(.118,.054,.005),"89d9ba",Vector3.ZERO,true)
+	for j in 3: a.ball(Vector3(.104+.04*j,.854,.14),Vector3(.022,.02,.012),["ba513b",GOLD,"327159"][j])
+	a.box(Vector3(-.118,.916,.072),Vector3(.218,.021,.012),DARK)
+	a.box(Vector3(-.118,.863,.095),Vector3(.162,.11,.004),IVORY,Vector3(-.37,0,0))
+	for i in 6:
+		var y=.896-.011*i
+		var z=.095-(y-.863)*.388+.003
+		a.box(Vector3(-.118,y,z),Vector3(.108-.019*(i%3),.002,.001),DARK)
+	for i in 19:
+		a.box(Vector3(-.173+.006*i,.825,.113),Vector3(.002+.001*(i%3),.014,.001),DARK,Vector3(-.37,0,0))
+	Desk.label(n,"KARTE",Vector3(.144,.908,.145),.022,DARK)
+	for side in [-1,1]:
+		a.box(Vector3(.303*side,1.4,.046),Vector3(.008,.796,.008),GOLD)
+		for k in 6:
+			a.box(Vector3(.313*side,1.08+.029*k,0),Vector3(.004,.012,.054),DARK)
+	a.box(Vector3(0,.069,.153),Vector3(.421,.012,.012),"9ef2c9",Vector3.ZERO,true)
+	a.finish()
+
+static func stations(s):
+	var list=[]
 	for entry in s.extra:
-		if entry[0]==KIOSK and entry[1]!=null: stations.append(entry)
-	if stations.is_empty() or (second and stations.size()<2): return []
-	return stations[(s.sold+int(second))%stations.size()]
+		if entry[0]==KIOSK and entry[1]!=null: list.append(entry)
+	return list
+
+# A wave uses the two front screens first, then the reverse sides.
+# One ordinary counter guest separates successive waves.
+static func active(s,second=false):
+	var list=stations(s)
+	if list.is_empty(): return []
+	var capacity=mini(4,list.size()*2)
+	var index=s.sold%(capacity+1)+int(second)
+	if index>=capacity: return []
+	var entry=list[(index+floori(s.sold/float(capacity+1))*2)%list.size()]
+	if index<list.size(): return entry
+	var reverse=entry.duplicate()
+	reverse[2]=(reverse[2]+2)%4
+	return reverse
 
 static func customer(entry):
 	return entry[1]+Vector2(0,.84).rotated(-entry[2]*PI/2.)
 
+static func item(s,slot):
+	if slot==0: return s.requested
+	if slot==1: return s.parallel_item
+	return s.kiosk_tail[slot-2] if s.kiosk_tail.size()>slot-2 else -1
+
+static func number(s,slot=0):
+	return "%03d"%(101+(s.sold+slot)%899)
+
+static func ready(s,ticket):
+	s.pickups.push_front([ticket,s.time+(7. if ticket.begins_with("P") else 3.8)])
+	s.pickups.resize(mini(4,s.pickups.size()))
+
 static func update(g):
 	var s=g.state
-	var current=active(s)
-	var other=active(s,true)
+	var waiting=[]
+	var done=[]
+	var labels={}
+	var enabled=false
+	if s.open:
+		for receipt in s.pickups:
+			if receipt[1]>s.time: done.append(receipt[0])
+		for j in 4:
+			var id=item(s,j)
+			if id<0 or s.time<s.arrive+j: break
+			var station=active(s,j)
+			if station.is_empty(): break
+			var ticket=number(s,j)
+			var text=g.order_name() if j==0 else g.FOOD[id]
+			var price=g.offer() if j==0 else g.biz.income(s,id)+(2 if s.projects[1] else 0)
+			labels[customer(station)]="#"+ticket+"   /   "+text+"\n%d €   /   Karte"%price
+			waiting.append(ticket)
 	for k in s.extra.size():
 		var entry=s.extra[k]
 		if entry[0]!=KIOSK or entry[1]==null: continue
-		var label=g.build.extras[k].get_child(0).get_node("Order")
-		var title="Deine Bestellung" if s.open else "Geschlossen"
-		if s.open and current==entry and s.time>=s.arrive:
-			title=g.order_name()+"\n%d €   /   Karte"%g.offer()
-		if s.open and other==entry and s.parallel_item>=0 and s.time>=s.arrive+1.:
-			var price=g.biz.income(s,s.parallel_item)+(2 if s.projects[1] else 0)
-			title=g.FOOD[s.parallel_item]+"\n%d €   /   Karte"%price
-		if label.text!=title:
-			label.text=title
-			label.pixel_size=(.023 if title.contains("\n") else .043)/64.
+		enabled=true
+		var art=g.build.extras[k].get_child(0)
+		for side in 2:
+			var label=art.get_node("Front/Order" if side==0 else "Back/Order")
+			var point=customer(entry) if side==0 else 2*entry[1]-customer(entry)
+			var title="Deine Bestellung" if s.open else "Geschlossen"
+			for key in labels:
+				if key.is_equal_approx(point): title=labels[key]
+			if label.text!=title:
+				label.text=title
+				label.pixel_size=(minf(.023,.69/title.length()) if title.contains("\n") else .043)/64.
+	g.city.pickup.show_numbers(enabled,waiting,done)
 
 static func purchase(g,id,peer,position):
 	var s=g.state
@@ -133,6 +184,8 @@ static func purchase(g,id,peer,position):
 	if !nearby: return false
 	var price=g.biz.income(s,id)
 	if s.stock[id]<=0 or s.money<price: return false
+	s.snack_id=1+s.snack_id%99
+	ready(s,"P%02d"%s.snack_id)
 	g.biz.charge(s,price)
 	s.stock[id]-=1
 	g.Service.consume(s,id,1)
@@ -147,7 +200,7 @@ static func snack(g,id):
 		return
 	if !purchase(g,id,1,g.pos): return
 	g.resume()
-	g.message(g.FOOD[id]+"   ·   90 Sekunden schneller unterwegs")
+	g.message("P%02d   ·   %s   ·   90 Sekunden schneller"%[g.state.snack_id,g.FOOD[id]])
 
 const GROUPS=[
 	["Kaffee & Drinks",[0,1,16,17]],

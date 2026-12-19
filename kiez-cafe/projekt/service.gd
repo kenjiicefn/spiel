@@ -9,7 +9,11 @@ const LIFE = 180.0
 
 static func init(s):
 	preload("res://ausbau.gd").prepare(s)
-	s.merge({"bath":[0,0,0,0,0,0],"menu_tv":false,"parallel_item":-1,"snack_until":0.,"kiosk_sales":0,"cups":[[],[]],"batch":[1,1],"waste":0,"empties":0,"trash_owner":0,
+	if !s.has("wc_open"):
+		s.wc_open=[true,true,true,true]
+		for i in [0,2]:
+			if s.table_pos[i]==null and s.table_rot[i]==0: s.table_rot[i]=1
+	s.merge({"pickups":[],"snack_id":0,"kiosk_tail":[],"bath":[0,0,0,0,0,0],"menu_tv":false,"parallel_item":-1,"snack_until":0.,"kiosk_sales":0,"cups":[[],[]],"batch":[1,1],"waste":0,"empties":0,"trash_owner":0,
 		"extra":[],"ledger":[0,0,0,0],"receipt":[],"cash":0,"card":0})
 	while s.tables.size()<15: s.tables.append(-1.)
 	for i in 2:
@@ -50,6 +54,8 @@ static func batch(b,s,i,count):
 
 static func close(s):
 	s.parallel_item=-1
+	s.kiosk_tail.clear()
+	s.pickups.clear()
 	var a=s.ledger
 	s.receipt=[s.day,a[0]+s.sales,a[1]+s.expenses,a[2]+s.payroll,a[3],s.waste,s.cash,s.card]
 	s.ledger=[-s.sales,-s.expenses,-s.payroll,0]
@@ -86,7 +92,7 @@ static func admin(g):
 	s.menu_tv=true
 	s.bath.fill(3)
 	s.extra=[
-		[14,Vector2(-1.94,2.52),0,-1],[14,Vector2(1.94,2.52),0,-1],
+		[14,Vector2(-1.84,4.14),0,-1],[14,Vector2(1.94,2.52),0,-1],
 		[6,Vector2(96.4,3.54),0,11],[6,Vector2(100.65,3.54),0,12],
 		[6,Vector2(105.25,3.54),0,13],[6,Vector2(109.35,3.54),0,14],
 		[16,Vector2(97.2,-2.95),0,-1],[17,Vector2(97.2,-1.23),0,-1],

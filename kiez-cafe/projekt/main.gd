@@ -38,6 +38,7 @@ var target = -1
 var guest_bonus_until = 0.0
 var terminal_orders = {}
 var shot = false
+var lesson=preload("res://einfuehrung.gd").new()
 var ai_time = 0.0
 var lastsave = 0.0
 const Biz = preload("res://betrieb.gd")
@@ -117,6 +118,12 @@ func _ready():
 func style(c):
 	return screens.style(c)
 func menu(name):
+	if lesson.active and name in ["desktop","buy"] and !state.sold:
+		message("Serviere zuerst den Espresso.")
+		return
+	if lesson.active and name not in ["","pause","intro","graduation","options","desktop","buy","coffee","pay"]:
+		message("Weitere Bereiche öffnen sich nach der Probeschicht.")
+		return
 	if build.active and name!="": build.finish(self)
 	previous = page
 	page = name
@@ -141,7 +148,7 @@ func reset_position():
 func fullscreen():
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if DisplayServer.window_get_mode() == 0 else DisplayServer.WINDOW_MODE_WINDOWED)
 func save():
-	if playing and host and !shot:
+	if playing and host and !shot and !lesson.active:
 		save_error = !Profiles.store(slot, state)
 		if save_error: message("Speichern fehlgeschlagen. Bitte Speicherplatz prüfen.")
 func choose_slot(net):
@@ -149,7 +156,8 @@ func choose_slot(net):
 	menu("slots")
 func open_slot(index):
 	slot = index
-	start(launch_online)
+	if !lesson.seen and !launch_online and Profiles.load_slot(slot).is_empty(): lesson.begin(self,true)
+	else: start(launch_online)
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST: save()
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and playing and page == "" and !shot: menu("pause")
@@ -162,6 +170,7 @@ func leave():
 	guest_bonus_until = 0.0
 	terminal_orders.clear()
 	save()
+	lesson.active=false
 	playing = false
 	shot=false
 	online = false
@@ -184,7 +193,8 @@ func start(net):
 		multiplayer.multiplayer_peer = peer
 	online = net
 	state = original.duplicate(true)
-	if !shot:
+	state.erase("wc_open")
+	if !shot and !lesson.active:
 		var old = Profiles.load_slot(slot)
 		if !old.is_empty():
 			state.merge(old, true)
@@ -233,6 +243,9 @@ func send(i):
 @rpc("any_peer", "reliable")
 func ask(i: int):
 	var id = multiplayer.get_remote_sender_id()
+	if host and poses.has(id) and i>=220 and i<224:
+		message.rpc_id(id,order(i,id))
+		return
 	if host and poses.has(id) and i>=200 and i<212:
 		if poses[id][0].distance_to(state.sites[int((i-200)/2)])<2.1: message.rpc_id(id,order(i,id))
 		return
@@ -289,6 +302,7 @@ func needs():
 		if !state.stock[item] and state.jobs[item] <= 0: return item
 	return -1
 func order(i, actor = 1):
+	if i>=220 and i<224: return city.doors.toggle(self,i-220,actor)
 	var r = biz.action(state, i, actor)
 	if (i>=30 and i<=40 or i>=190 and i<=193) and "Trinkgeld" in str(r): sound.play("geschirr",.33)
 	if i >= 4: save()
@@ -297,6 +311,12 @@ func _input(e):
 	if !playing:
 		if e is InputEventKey and e.pressed and !e.echo and e.keycode == KEY_ESCAPE and page != "home": leave()
 		return
+	if lesson.active:
+		if e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_F1:
+			lesson.finish(self)
+			return
+		if page in ["intro","graduation"]: return
+		if e is InputEventKey and e.keycode in [KEY_B,KEY_TAB,KEY_L]: return
 	if build.active and build.handle(self,e): return
 	if page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_B:
 		build.begin(self)
@@ -316,6 +336,9 @@ func _input(e):
 		yaw -= e.relative.x * sensitivity
 		pitch = clampf(pitch - e.relative.y * sensitivity, -1.35, 1.35)
 	if (e is InputEventKey and e.keycode == KEY_E and e.pressed and !e.echo) or (e is InputEventMouseButton and e.pressed and e.button_index == 1):
+		if lesson.active and target not in [0,3,4,12,13]:
+			message("Folge der Aufgabe links im Bild.")
+			return
 		match target:
 			58:
 				pos=Vector2(-100,1.31) if pos.x> -90 else Vector2(4.9,-11.65)
@@ -342,7 +365,8 @@ func _input(e):
 				if carrying: send(46)
 				else: menu("buy")
 			_:
-				if target==57: menu("terminal")
+				if target>=60: send(220+target-60)
+				elif target==57: menu("terminal")
 				elif target>=50: menu("production")
 				elif target>=40: send(190+target-40)
 				elif target >= 14: send(30 + target - 14)
@@ -381,6 +405,7 @@ func _process(dt):
 	note.text = msg
 	hud.visible = playing and page == ""
 	hint.hide()
+	city.doors.animate(state.wc_open,dt)
 	city.wing.refresh(state)
 	update_grill_view()
 	city.arrange(state,guests)
@@ -472,7 +497,12 @@ func _process(dt):
 				target=57
 		var door=city.wing.bath.EXIT if pos.x< -90 else city.wing.bath.ENTRY
 		if state.bath[0] and pos.distance_to(door)<1.76 and (door-pos).normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.54: target=58
-		if target==58:
+		var focus=city.doors.focus(pos,yaw)
+		if focus>=0 and !lesson.active: target=60+focus
+		if target>=60:
+			hint.show()
+			hint.text="E   ·   Tür "+("schließen" if state.wc_open[focus] else "öffnen")
+		elif target==58:
 			hint.show()
 			hint.text="E   ·   Zurück ins Lager" if pos.x< -90 else "E   ·   Kellerbad"
 		elif target==57:
@@ -511,7 +541,7 @@ func _process(dt):
 		hint.hide()
 		build.step(self)
 	team.tools3d.scan(build)
-	if playing and host and (!build.active or online) and (page not in ["pause", "options"] or online):
+	if playing and host and (!build.active or online) and (page not in ["pause", "options","intro","graduation"] or online):
 		state.time += dt
 		Service.expire(state)
 		for i in FOOD.size():
@@ -523,7 +553,8 @@ func _process(dt):
 						state.selects[i] += 1
 						state.precision[i] = false
 					sound.play("sale", 0.35)
-		biz.advance(state, dt)
+		if lesson.active: lesson.step(self)
+		else: biz.advance(state, dt)
 		lastsave += dt
 		if lastsave > 15: save();lastsave = 0
 	ai_time += dt
@@ -643,6 +674,42 @@ func frame(label):
 	var dir = OS.get_environment("KIEZ_CAPTURE")
 	if dir != "": get_viewport().get_texture().get_image().save_png(dir + "/" + label + ".png")
 func preview():
+	await frame("Start97")
+	lesson.begin(self)
+	await frame("Intro97")
+	resume()
+	await frame("Schicht97")
+	lesson.active=false
+	Service.admin(self)
+	timer=0
+	menu("desktop")
+	await frame("Buero97")
+	menu("buy")
+	timer=0
+	await frame("Einkauf97")
+	resume()
+	playing=false
+	ui.hide()
+	state.arrive=state.time-4.
+	state.sold=5
+	state.parallel_item=2
+	state.kiosk_tail=[3,1]
+	Lounge.ready(state,"105")
+	Lounge.ready(state,"104")
+	for view in [
+		[Vector3(0,1.68,4.23),Vector3(0,2.7,-.32),"Abholung97"],
+		[Vector3(-.57,1.6,2.85),Vector3(-6,1.41,2.85),"Weg97"],
+		[Vector3(-9,1.6,2.62),Vector3(-9,1.15,5.3),"Bad97"],
+		[Vector3(6.6,1.64,-5.7),Vector3(7.72,1.25,-8.9),"Team97"],
+		[Vector3(-9,1.6,4.2),Vector3(-9,1.3,0),"Kabinen97"]]:
+		state.wc_open[2]=false
+		city.doors.animate(state.wc_open,1.)
+		cam.position=view[0]
+		cam.look_at(view[1])
+		await frame(view[2])
+	quit()
+
+func preview96():
 	Service.admin(self)
 	timer=0
 	pos=Vector2(-1.94,3.54)
@@ -704,14 +771,14 @@ func terminal_request(item:int):
 	var peer = multiplayer.get_remote_sender_id()
 	if !poses.has(peer): return
 	var accepted = Lounge.purchase(self,item,peer,poses[peer][0])
-	terminal_result.rpc_id(peer,item,accepted)
+	terminal_result.rpc_id(peer,item,accepted,state.snack_id)
 
 @rpc("authority","reliable")
-func terminal_result(item:int,accepted:bool):
+func terminal_result(item:int,accepted:bool,ticket:int):
 	if host or !playing: return
 	if !accepted:
 		message("Bestellung nicht möglich. Prüfe Vorrat, Budget und Laufbonus.")
 		return
 	guest_bonus_until = state.time+90.
 	if page=="terminal": resume()
-	message(FOOD[item]+"   ·   90 Sekunden schneller unterwegs")
+	message("P%02d   ·   %s   ·   90 Sekunden schneller"%[ticket,FOOD[item]])

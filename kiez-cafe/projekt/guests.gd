@@ -35,6 +35,7 @@ func setup(city):
 		c.finish()
 		n.visible = false
 func record(s,item,origin=Vector2.ZERO):
+	var seated_at=s.time+(3.8 if origin!=Vector2.ZERO else 0.)
 	var seat = -1
 	var index = (s.sold - 1) % 12
 	for k in TABLES.size():
@@ -44,9 +45,9 @@ func record(s,item,origin=Vector2.ZERO):
 		if j in [8,9,10] and !s.terrace: continue
 		if s.tables[j] < 0:
 			seat = j
-			s.tables[j] = s.time
+			s.tables[j] = seated_at
 			break
-	s.visits[index] = [s.time, seat, item]
+	s.visits[index] = [seated_at, seat, item]
 	# Keep the departure route stable if the table is moved after cleaning.
 	if seat>=11: s.visits[index].append([chair(seat),angles[seat]])
 	if origin!=Vector2.ZERO:
@@ -122,10 +123,10 @@ func upstairs_pose(age,seat,angle,origin):
 func pose(s, i, clock):
 	var slot = posmod(i - s.sold, 12)
 	var z = s.time - s.last
-	var second=slot==1 and s.parallel_item>=0
-	var arrival=s.arrive+(1. if second else 0.)
-	if (slot==0 or second) and s.open and arrival-s.time<=5.:
-		var station=preload("res://lounge.gd").active(s,second)
+	var queued=slot<4 and preload("res://lounge.gd").item(s,slot)>=0
+	var arrival=s.arrive+slot
+	if queued and s.open and arrival-s.time<=5.:
+		var station=preload("res://lounge.gd").active(s,slot)
 		if !station.is_empty():
 			var spot=preload("res://lounge.gd").customer(station)
 			if s.time>=arrival: return [spot,PI+station[2]*PI/2.,0.,0.]
@@ -138,6 +139,11 @@ func pose(s, i, clock):
 		var age = s.time - visit[0]
 		var j = visit[1]
 		var origin=visit[4] if visit.size()>4 else Vector2.ZERO
+		if origin!=Vector2.ZERO:
+			if age<0.:
+				var pickup=on_path(paths.path([origin,Vector2(0,origin.y),Vector2.ZERO]),(age+3.8)/3.5)
+				return [pickup[0],pickup[1],1. if age<-.3 else 0.,0.]
+			origin=Vector2.ZERO
 		var path = []
 		var exit_path = [Vector2.ZERO, Vector2(-1.6, 0.81), Vector2( - 0.59, 5.53), Vector2( - 0.42, 6.66), Vector2(-2.2, 7.55)]
 		if j >= 0 and age < 29.0:

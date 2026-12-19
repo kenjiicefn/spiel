@@ -143,15 +143,18 @@ func validate(g):
 	var type=g.state.extra[held-10][0] if held>=10 else mini(6,held)
 	var small=type not in [6,15,16,17]
 	var bounds=extent_for(type,turns)
-	if point.x-bounds.x< -4.7 and abs(point.y-2.85)<bounds.y+.2: return "Zugang zum Gäste-WC freihalten"
+	if point.x-bounds.x< -2.45 and abs(point.y-2.85)<bounds.y+.64: return "Zugang zum Gäste-WC freihalten"
 	var front=Lounge.customer([type,point,turns])
 	if type==14:
 		if upstairs: return "Bestellterminals im Erdgeschoss platzieren"
+		var rear=2*point-front
+		if rear.y<.52 or rear.y>5.5 or abs(rear.x)<1.17 or !g.city.allowed(rear): return "Rückseite des Terminals freihalten"
 		if front.y<.52 or front.y>5.5 or abs(front.x)<1.17 or !g.city.allowed(front): return "Platz vor dem Display lassen"
 	for k in g.state.extra.size():
 		var piece=g.state.extra[k]
 		if held==10+k or piece[1]==null: continue
 		var other=extent_for(piece[0],piece[2])
+		if piece[0]==14 and inside(point-(2*piece[1]-Lounge.customer(piece)),bounds+Vector2.ONE*.26): return "Rückseite des Terminals freihalten"
 		if piece[0]==14 and inside(point-Lounge.customer(piece),bounds+Vector2.ONE*.26): return "Terminalzugang freihalten"
 		if type==14 and inside(front-piece[1],other+Vector2.ONE*.26): return "Zu wenig Platz vor dem Terminal"
 		if inside(point-piece[1],bounds+other): return "Möbel im Weg"
@@ -313,6 +316,7 @@ func count(s,type):
 func buy(g,type):
 	var s=g.state
 	var n=count(s,type)
+	if type==14 and n>=2: return
 	if type==14 and preload("res://progress.gd").rank(s)<Lounge.LEVEL: return
 	if !g.host or n>=limit(s) or s.money<price(type): return
 	g.biz.charge(s,price(type))

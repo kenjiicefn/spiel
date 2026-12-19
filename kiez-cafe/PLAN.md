@@ -1,6 +1,10 @@
-# Übergabe Kiezkaffee Atelier 0.9.6 · Testversion
+# Übergabe Kiezkaffee Atelier 0.9.7 · Testversion
 
-Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Allein weiterarbeiten. Downloads und Spielszenen unter `downloads/0.9.6/`.
+Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Allein weiterarbeiten. Downloads und Spielszenen unter `downloads/0.9.7/`.
+
+- 0.9.7 ergänzt die isolierte Probeschicht in einfuehrung.gd. Bei aktiver Übung alle Schreibzugriffe auf den Spielstand überspringen. Die Reihenfolge in leave() ist dafür wichtig.
+- wc_tueren.gd synchronisiert vier Schiebetüren über wc_open. lounge.gd verteilt maximal vier Gäste auf Vorder- und Rückseiten. abholung.gd zeigt die Aufträge und zeitlich begrenzten Abholnummern. Monitoraufnahme mit Beispielaufträgen aus --blick.
+- Kurztests solo, atelier97, viertel92, lounge und koop92. Für LAN alle Clients auf 0.9.7 aktualisieren.
 
 - 0.9.6 ergänzt waschraum.gd, Erweiterungsbeleuchtung, Terminalansicht und Grillkamera. Test mit godot --headless --script ../tests/atelier96.gd im Projektordner.
 - `sanitaer.gd` modelliert die drei WC-Stufen aus geschlossenen Querschnitten. `bad.gd` baut den Raum bei einer Änderung der sechs gespeicherten Werte neu auf. Wandrisse hängen von der Fliesenstufe ab. WC und Spültasten sind dekorativ.

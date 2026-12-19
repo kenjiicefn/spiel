@@ -45,7 +45,12 @@ func run():
 	s.stock[2]=2
 	g._process(.01)
 	assert(s.parallel_item>=0)
+	assert(s.kiosk_tail.size()==2)
 	s.parallel_item=2
+	s.kiosk_tail=[2,2]
+	for i in 4:
+		var station=g.Lounge.active(s,i)
+		assert(g.Lounge.customer(station).is_equal_approx([Vector2(-2,2.24),Vector2(2,3.84),Vector2(-2,.56),Vector2(2,2.16)][i]))
 	s.time=s.arrive+1.1
 	var waiting=g.guests.pose(s,1,0.)[0]
 	assert(waiting.is_equal_approx(Vector2(2,3.84)))
@@ -53,7 +58,18 @@ func run():
 	assert(s.kiosk_sales==1 and s.stock[2]==1)
 	assert(g.guests.pose(s,1,0.)[0].is_equal_approx(waiting))
 	g._process(1.1)
-	assert(s.kiosk_sales==2 and s.stock[2]==0 and s.parallel_item==-1)
+	assert(s.kiosk_sales==2 and s.stock[2]==0 and s.parallel_item==2)
+	g.Lounge.update(g)
+	assert(g.city.pickup.previous==[["103","104"],["102","101","P01"]])
+	s.stock[2]=2
+	g._process(1.1)
+	g._process(1.1)
+	assert(s.kiosk_sales==4 and s.stock[2]==0 and s.parallel_item==-1)
+	g.Lounge.update(g)
+	assert(g.city.pickup.previous==[[],["104","103","102","101"]])
+	s.time+=8.
+	g.Lounge.update(g)
+	assert(g.city.pickup.previous==[[],[]])
 	g.Ausbau.choose_site(g,0)
 	var old=s.sites[0]
 	assert(g.Ausbau.relocate(g,0,s.sites[1]))

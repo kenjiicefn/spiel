@@ -11,6 +11,7 @@ func run():
     await process_frame
     game.choose_slot(false)
     game.open_slot(0)
+    if game.lesson.active: game.lesson.finish(game)
     await process_frame
     if not game.playing or game.online or game.state.money != 60:
         quit(1)

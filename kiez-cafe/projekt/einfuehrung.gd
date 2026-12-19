@@ -1,0 +1,108 @@
+extends RefCounted
+
+var active=false
+var launch=false
+var seen=false
+var stage=-1
+
+func begin(g,new_slot=false):
+	active=true
+	launch=new_slot
+	stage=-1
+	g.screens.cart.fill(0)
+	g.screens.aisle=0
+	g.start(false)
+	g.state.arrive=5.
+	g.state.requested=0
+	g.timer=0
+	g.menu("intro")
+
+func finish(g):
+	seen=true
+	g.destination=-1
+	g.timer=0
+	g.screens.cart.fill(0)
+	g.screens.aisle=0
+	if launch:
+		active=false
+		g.start(false)
+		g.save()
+		g.message("Dein Café ist geöffnet. Viel Erfolg bei der ersten Schicht!")
+	else:
+		g.leave()
+		g.choose_slot(false)
+
+func step(g):
+	var s=g.state
+	var next=0
+	if s.delivery_count>0: next=5
+	elif s.carrier: next=4
+	elif s.shipment>=0: next=3
+	elif s.sold>0: next=2
+	elif s.stock[0]>0: next=1
+	if next==stage: return
+	stage=next
+	if stage==5:
+		g.timer=0
+		g.menu("graduation")
+	elif stage==3:
+		g.resume()
+		g.destination=12
+	elif stage==4: g.destination=14
+	elif stage==2:
+		g.destination=-1
+		s.arrive=s.time+86400.
+
+func dialog(ui,done):
+	var g=ui.g
+	ui.box(330,120,780,570,"fcf9f1",12)
+	ui.box(330,120,780,8,ui.GOLD,4)
+	ui.txt("KIEZKAFFEE    /    PROBESCHICHT",386,164,580,29,16,ui.GREEN)
+	ui.txt("Schicht geschafft!" if done else "Dein erster Espresso",384,205,690,72,48)
+	var rows=[
+		["Maschine bedienen","Mit WASD laufen und mit der Maus umsehen."],
+		["Einen Testgast bedienen","Mit E oder Linksklick Geräte und Kasse benutzen."],
+		["Nachschub holen","Im Büro bestellen und die Lieferung ins Lager bringen."]]
+	if done:
+		rows=[["Verkauf","Du hast %d € eingenommen."%g.state.sales],["Lager","Deine Bestellung ist eingeräumt. M öffnet das Büro."],["Dein nächstes Ziel","Sammle XP und verteile deine Punkte an der Tafel mit L."]]
+	for i in 3:
+		var y=298+i*73
+		ui.txt("0%d"%(i+1),388,y,55,33,19,ui.GREEN)
+		ui.txt(rows[i][0],445,y,610,31,21)
+		ui.txt(rows[i][1],445,y+29,625,30,17,ui.SOFT)
+	ui.txt("Die Übung hat keinen Einfluss auf dein Guthaben oder deine Spielstände.",386,524,680,39,17,ui.SOFT)
+	if done:
+		ui.btn("Café eröffnen" if launch else "Café auswählen",386,586,667,61,finish.bind(g))
+	else:
+		ui.btn("Probeschicht starten",386,586,393,61,g.resume)
+		ui.btn("Überspringen",793,586,260,61,finish.bind(g),"e2ebe3")
+
+func hud(ui):
+	var g=ui.g
+	var s=g.state
+	var steps=[
+		["Espresso zubereiten","Schau zur Maschine links hinten.","Drücke E und wähle 1 × Espresso."],
+		["An der Kasse servieren","Dreh dich zum Gast und drücke E","an der Kasse. Wähle Bar oder Karte."],
+		["Bohnen bestellen","Öffne mit M das Büro. Wähle Einkauf,","dann + bei Hausröstung und Bestellen."],
+		["Paket abholen","Folge dem Weg vor die Eingangstür.","Nimm das Paket mit E auf."],
+		["Lieferung einräumen","Geh rechts hinter der Theke ins Lager.","Drücke am Wareneingang E."]]
+	var row=steps[clampi(stage,0,4)]
+	if stage==0 and s.jobs[0]>0: row=["Espresso läuft","Tippe im grünen Bereich nochmals E","für einen Qualitätsbonus."]
+	if stage==1 and s.time<s.arrive: row=["Dein Testgast kommt","Warte kurz an der Kasse.","Der Espresso ist schon fertig."]
+	if stage==3 and s.time<s.arrival: row[2]="Lieferung in %d Sekunden."%ceili(s.arrival-s.time)
+	if stage in [0,1,3,4]:
+		var station=[0,3,-1,12,13][stage]
+		var point=g.POINTS[station]
+		var marker=Vector3(point.x,1.93 if station!=12 else 1.05,point.y)
+		if g.pos.distance_to(point)<3.3 and !g.cam.is_position_behind(marker):
+			var pixel=g.cam.unproject_position(marker)
+			if Rect2(24,128,1392,491).has_point(pixel):
+				ui.draw_circle(pixel,13,Color("152732df"))
+				ui.draw_arc(pixel,10,0,TAU,32,Color(ui.GOLD),2.5,true)
+				ui.draw_circle(pixel,4,Color(ui.GOLD))
+	ui.draw_style_box(ui.style("10202bf5",9),Rect2(25,198,394,183))
+	ui.tag(45,209,211,27,"PROBESCHICHT     %d / 5"%(stage+1),ui.GOLD,15)
+	ui.tag(266,209,150,27,"F1   Überspringen","cad4da",14)
+	ui.tag(45,242,364,35,row[0],ui.PAPER,23)
+	for i in 2: ui.tag(45,285+i*28,369,28,row[i+1],"e0e9ed",17)
+	for i in 5: ui.draw_rect(Rect2(45+i*72,360,65,4),Color(ui.GOLD if i<=stage else "445360"))

@@ -21,6 +21,8 @@ var lights = []
 var last_look = []
 var last_guest = ""
 var entrance
+var pickup=preload("res://abholung.gd").new()
+var doors=preload("res://wc_tueren.gd").new()
 var extension_lights=Node3D.new()
 var bulbs = Node3D.new()
 var cars = []
@@ -133,6 +135,8 @@ func _ready():
 	box(0,1.77,-7.5,.18,3.55,5,"c5beb0")
 	box(6,1.77,-8.1565,.18,3.55,3.687,"c5beb0")
 	box(6,2.98,-5.6565,.18,.98,1.313,"c5beb0")
+	pickup.build(self)
+	doors.build(self)
 	for team_wc in [true,false]: preload("res://waschraum.gd").build(self,team_wc)
 	for z in [-6,-8.6]:
 		box(3,3.32,z,3.6,.083,.176,"fff3cc",true)
@@ -632,7 +636,7 @@ func allowed(p):
 			if rect.has_point(p): return false
 		return true
 	if p.y<=-9.61 and p.x>0 and p.x<6: return wing.in_store(p)
-	if wing.blocked(p): return false
+	if doors.blocked(p) or wing.blocked(p): return false
 	if p.x< -29 and !zones[0]: return false
 	if p.x>36 and p.y<21.5 and !zones[1]: return false
 	var main = abs(p.x) < 49 and p.y >= 6 and p.y < 21.55
@@ -890,6 +894,7 @@ func arrange(s,guests):
 		var index=[0,2,1,3][j]
 		var side=-1 if j<2 else 1
 		var point=Vector2(side*(4.+s.layout[index]*.25),1.32 if j%2==0 else 4.37)
+		if index in [0,2]: point.x=-3.68-s.layout[index]*.25
 		if s.table_pos[index]!=null: point=s.table_pos[index]
 		var angle=s.table_rot[index]*PI/2
 		furnishings[j].rotation.y=angle
