@@ -1,11 +1,12 @@
 extends Node3D
+const Ausbau=preload("res://ausbau.gd")
 const Service=preload("res://service.gd")
 const City = preload("res://city.gd")
 const Human = preload("res://person.gd")
 const FONT = preload("res://fonts/nunito.ttf")
 const RangeShop=preload("res://sortiment.gd")
-const FOOD = ["Espresso", "Latte", "Croissant", "Toast","Donut","Muffin","Beerentorte","Mokka-Tarte"]
-const PRICE = [4, 6, 5, 8, 8, 10, 14, 17]
+const FOOD = ["Espresso", "Latte", "Croissant", "Toast","Donut","Muffin","Beerentorte","Mokka-Tarte","Landbrot","Käsebrot","Butterwaffel","Mokkawaffel","Milcheis","Espresso-Eis","Baguette","Käsestange","Milchshake","Frappé","Panino","Doppelpanino"]
+const PRICE = [4, 6, 5, 8, 8, 10, 14, 17, 9, 13, 11, 14, 9, 12, 12, 16, 13, 16, 17, 21]
 const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -27.99), Vector2(14, 43.36), Vector2(24, 43.36), Vector2(34, 43.36), Vector2(-1.72, 6.68), Vector2(4.94, -9.13)]
 const NAMES = ["Espressomaschine", "Milchkaffee", "Backofen", "Kasse", "Verwaltung", "Kino Nova", "Blumen", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Paket aufnehmen", "Lagerregal"]
 var build=preload("res://bauen.gd").new()
@@ -220,6 +221,9 @@ func send(i):
 @rpc("any_peer", "reliable")
 func ask(i: int):
 	var id = multiplayer.get_remote_sender_id()
+	if host and poses.has(id) and i>=200 and i<212:
+		if poses[id][0].distance_to(Ausbau.SITES[int((i-200)/2)])<2.1: message.rpc_id(id,order(i,id))
+		return
 	if host and poses.has(id) and i>=190 and i<=193:
 		if poses[id][0].distance_to(guests.TABLES[i-179])<2.6: message.rpc_id(id,order(i,id))
 		return
@@ -265,7 +269,7 @@ func order_name():
 	if items.size() > 1: text += " + " + FOOD[items[1]]
 	return text
 func offer():
-	var amount = 0
+	var amount = 2 if state.projects[1] else 0
 	for j in basket(): amount += biz.income(state, j)
 	return amount
 func needs():
@@ -320,7 +324,9 @@ func _input(e):
 				if carrying: send(46)
 				else: menu("buy")
 			_:
-				if target>=40: send(190+target-40)
+				if target==56: Ausbau.lift(self)
+				elif target>=50: menu("production")
+				elif target>=40: send(190+target-40)
 				elif target >= 14: send(30 + target - 14)
 				elif target >= 5: menu("market")
 func _process(dt):
@@ -337,6 +343,7 @@ func _process(dt):
 	note.text = msg
 	hud.visible = playing and page == ""
 	hint.hide()
+	city.wing.refresh(state)
 	city.arrange(state,guests)
 	build.sync_extra(self)
 	city.divider.visible = !state.level
@@ -364,7 +371,7 @@ func _process(dt):
 		var d = Vector2(float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)), float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))).normalized().rotated( - yaw) * minf(dt, 0.06) * (5 if Input.is_key_pressed(KEY_SHIFT) else 3)
 		if city.allowed(pos + Vector2(d.x, 0)): pos.x += d.x
 		if city.allowed(pos + Vector2(0, d.y)): pos.y += d.y
-		cam.position = Vector3(pos.x, 1.64, pos.y)
+		cam.position = Ausbau.world(pos)+Vector3.UP*1.64
 		cam.rotation = Vector3(pitch, yaw, 0)
 		target = -1
 		var best = 0.48
@@ -378,6 +385,7 @@ func _process(dt):
 				best = score
 		for j in guests.TABLES.size():
 			if state.tables[j] < 0 or state.time - state.tables[j] < 23.0: continue
+			if !guests.TABLES[j].is_finite(): continue
 			var diff = guests.TABLES[j] - pos
 			var score = diff.normalized().dot(Vector2( - sin(yaw), - cos(yaw))) - 0.084 * diff.length()
 			if diff.length() < 1.85 and score > best:
@@ -406,7 +414,20 @@ func _process(dt):
 			if offset.length()<2.12 and score>best:
 				best=score
 				target=id
-		if target>=40:
+		for station in 7:
+			if station==6 and !state.projects[1]: continue
+			if station<6 and !state.machines[station]: continue
+			var site=Ausbau.SITES[station] if station<6 else Ausbau.LIFT+(Ausbau.OFFSET if pos.x>90 else Vector2.ZERO)
+			var delta=site-pos
+			var score=delta.normalized().dot(aim)-.08*delta.length()
+			if delta.length()<1.95 and score>best:
+				target=50+station
+				best=score
+		if target>=50:
+			hint.show()
+			if target==56: hint.text="Aufzug ins Erdgeschoss" if pos.x>90 else "Aufzug zur Galerie"
+			else: hint.text=Ausbau.MACHINES[target-50][0]+"   ·   E für Rezepte"
+		elif target>=40:
 			hint.show()
 			hint.text="Tischgruppe abräumen"
 		elif target>=30:
@@ -468,7 +489,7 @@ func _process(dt):
 			remote[id] = avatar
 		var a = remote[id]
 		var p = poses[id][0]
-		var dest = Vector3(p.x, 0, p.y)
+		var dest = Ausbau.world(p)
 		a.walk(dt, dest.distance_to(a.position) * 5)
 		a.position = a.position.lerp(dest, minf(1, dt * 16))
 		a.rotation.y = poses[id][1] + PI
@@ -476,7 +497,7 @@ func _process(dt):
 	for i in people.size():
 		var a = people[i]
 		var pose = guests.pose(state, i, tick)
-		a.position = Vector3(pose[0].x, 0, pose[0].y)
+		a.position = Ausbau.world(pose[0])
 		a.rotation.y = pose[1]
 		a.sit(pose[3])
 		a.walk(dt, pose[2])

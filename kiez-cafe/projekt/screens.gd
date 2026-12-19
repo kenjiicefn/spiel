@@ -114,6 +114,12 @@ func refresh():
 	if name in ["admin","coffee","oven","pay","abschluss"]:
 		counter_page(name)
 		return
+	if name in ["machines","estate"]:
+		g.Ausbau.page(self,name=="machines")
+		return
+	if name=="production":
+		g.Ausbau.recipes(self)
+		return
 	if name=="moebel":
 		furniture_store()
 		return
@@ -345,6 +351,7 @@ func personnel():
 			continue
 		btn(["Einstellen   ·   %d €" % m[3], "Pause starten", "Weiterarbeiten"][hired], x + 25, 620, 354, 56, g.send.bind(18 + i), GREEN if hired != 1 else "e2ebe3", 19, !enabled or ( !hired and s.money < m[3]))
 func expansion():
+	tab("Maschinen & Gebäude",768,150,311,46,"machines",INK)
 	tab("Möbel stellen",1100,150,240,46,"layout",GOLD)
 	header("Café ausbauen", "Jede Anschaffung bleibt dauerhaft in deinem Café. Der Umbau ist sofort fertig.")
 	for i in 6:
@@ -473,7 +480,7 @@ func _draw():
 		elif miss >= 0:
 			info = B.ING[miss] + " fehlt   ·   Cafébüro"
 			col = GOLD
-		else: info = ["Espressomaschine", "Milchkaffeemaschine", "Backofen", "Kontaktgrill"][w] if w<4 else "Ofen   ·   Donuts & Patisserie"
+		else: info = ["Espressomaschine", "Milchkaffeemaschine", "Backofen", "Kontaktgrill"][w] if w<4 else ("Ofen   ·   Donuts & Patisserie" if w<8 else g.Ausbau.MACHINES[int((w-8)/2)][0]+" · Nebenraum")
 		if g.basket().size() > 1 and !s.stock[w] and wait <= 0: info = g.FOOD[w] + "   ·   " + info
 	draw_style_box(style("102c26ec", 17), Rect2(25, 23, 373, 99))
 	tag(48, 31, 244, 41, text, PAPER, 21 if text.length() > 14 else 26)
@@ -731,9 +738,9 @@ func landing():
 	btn("Beenden",335,599,172,53,g.quit,"193833",18)
 	tab("Admin",86,666,130,44,"admin",INK)
 	btn("Update-ZIP öffnen",230,666,277,44,preload("res://update.gd").select.bind(g),INK)
-	txt("K / K     •     0.8.8",87,723,300,32,16,"c0cfc4")
+	txt("K / K     •     0.9.0",87,723,300,32,16,"c0cfc4")
 	box(1039,705,345,55,"0b2521ed",16)
-	txt("NEU     /     Baumodus im Café",1041,705,341,55,18,PAPER,1)
+	txt("NEU     /     Backstube & Galerie",1041,705,341,55,18,PAPER,1)
 
 func build_hud():
 	var b=g.build
@@ -829,7 +836,7 @@ func counter_page(name):
 		"oven":
 			var k=0
 			for i in Shop.available(s):
-				if i<2: continue
+				if i<2 or i>=8: continue
 				var x=380+k%2*350
 				var y=224+floori(k/2.)*120
 				var recipe=Shop.TREATS[i-4][3] if i>=4 else ("Teig" if i==2 else "Teig + Käse")
@@ -855,6 +862,11 @@ func furniture_page(index):
 	inventory_page=index
 	refresh()
 
+var collection=0
+func next_collection():
+	collection=1-collection
+	refresh()
+
 func furniture_store():
 	var s=g.state
 	var b=g.build
@@ -864,8 +876,10 @@ func furniture_store():
 	tab("Zurück",1100,87,220,49,"atelier",INK)
 	txt("Zusatzmöbel je Modell  ·  +1 alle vier Level, maximal vier",100,153,700,34,18,SOFT)
 	txt("Dein Inventar",837,153,440,34,20)
-	for i in 7:
-		var y=204+i*71
+	btn("Design  ›" if !collection else "‹  Klassik",555,88,201,49,next_collection,GREEN,19)
+	for row in 7:
+		var i=row+collection*7
+		var y=204+row*71
 		var amount=b.count(s,i)
 		txt(b.title(i),100,y,315,55,21)
 		txt("%d / %d"%[amount,b.limit(s)],417,y,81,55,20,SOFT)

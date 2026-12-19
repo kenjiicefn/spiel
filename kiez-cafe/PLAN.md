@@ -1,14 +1,20 @@
 # Übergabe Kiezkaffee Atelier 0.9.0
 
-Basis ist Commit 34889af auf cafe-weiterentwicklung, Godot 4.7.2. Allein arbeiten. Projekt in kiez-cafe/projekt. Der alte Branch kiez-cafe ist überholt.
+Branch cafe-weiterentwicklung, Godot 4.7.2, Einstieg in kiez-cafe/projekt. Auf Wunsch des Spielers allein arbeiten. Basis 34889af. Der alte Branch kiez-cafe ist überholt.
 
-## Geplant
+## Umgesetzt
 
-- Fenster des gesperrten Nebenraums verdecken. Obergeschoss mit Aufzug und einrichtbarer Fläche.
-- Maschinenpark im Nebenraum, Brot und zusätzliche Rezepte. Verkauf und Lager an vorhandene Systeme anbinden.
-- Wohnstudio erweitern, Lager ausbauen, mehr Level und kaufbare Verbesserungen.
-- Alte Spielstände, Interaktionen und Windows-Paket prüfen. ZIP für den Update-Import von 0.8.8 und Projekt mit Prüfsummen ablegen.
+- Die geschlossene rechte Caféhälfte hat einen Rollladen. Tischgruppen und Produktionsgeräte werden erst nach dem Kauf sichtbar.
+- Büro → Ausbau → Maschinen & Gebäude bietet sechs Produktionsstationen mit je zwei Rezepten und sechs Investitionen. Die Maschinen brauchen den Nebenraum und feste Stellplätze. Die Galerie hat einen Aufzug, frei platzierbare Zusatzmöbel und bewirtete Tische.
+- Regallager mit bestandsabhängigen Kisten und Lieferbonus. Wohnstudio mit zweiter Kollektion, sieben neuen Modellen und Stücklimits.
+- Level 75, Meisterränge ab 51. 20 Produkte im Bestellpool bei Vollausbau. Rezepte, Zutaten und Standorte siehe ausbau.gd und betrieb.gd.
+- main.gd steuert Eingabe und Koop, city.gd und wing.gd die Geometrie, bauen.gd den Scanner, wohnstudio.gd die Modelle, screens.gd die Menüs, service.gd die Migration. Oben werden X-Koordinaten um 100 versetzt gespeichert. Ausbau.world liefert die Weltposition.
+- Regression aus projekt mit godot --headless --script ../tests/ausbau.gd. Weitere Tests solo, atelier, geraete, sortiment, buero, neu. Auch auf SCRIPT ERROR im Log achten.
 
-## Einstieg
+## Offene Punkte
 
-main.gd steuert Eingabe und Koop, betrieb.gd die Wirtschaft, city.gd die Geometrie, bauen.gd den Scanner, screens.gd die Menüs, service.gd die Migration. Tests unter tests mit godot --headless --script ../tests/neu.gd aus dem Projektordner. Die bisherige Windows-Version ist unter downloads/0.8.8 verfügbar.
+1. Windows-Start, Update aus 0.8.8 mit gesichertem echtem Spielstand und LAN mit zwei Rechnern testen. Bei Koop dieselbe Version nutzen.
+2. Wege von Gästen und Personal bei dichter Einrichtung prüfen. Aktuell feste Wegpunkte, noch keine dynamische Umgehung aller Möbel. Lift wechselt die Etage direkt.
+3. Maschinen frei umstellbar machen, mit Stellflächen und Anschlüssen. Derzeit sind zusätzliche Möbel frei platzierbar. Bestandsmöbel bleiben im Erdgeschoss.
+4. Langzeittest der Einnahmen und XP bis Level 75. Vier Grundzutaten werden für die neuen Rezepte wiederverwendet. Eigene Lieferketten für Mehl, Hefe und Obst prüfen.
+5. Modelle und Materialien weiter verfeinern, Beleuchtung bei Nacht und auf schwächeren GPUs prüfen. Noch kein fotorealistisches 4K-Artwork.

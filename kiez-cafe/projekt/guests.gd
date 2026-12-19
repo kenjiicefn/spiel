@@ -35,6 +35,8 @@ func record(s, item):
 			s.tables[j] = s.time
 			break
 	s.visits[index] = [s.time, seat, item]
+	# Keep the departure route stable if the table is moved after cleaning.
+	if seat>=11: s.visits[index].append([chair(seat),angles[seat]])
 func clean(s, j):
 	if s.tables[j] < 0 or s.time - s.tables[j] < 23.0: return "Dieser Tisch ist noch nicht frei"
 	s.tables[j] = -1.0
@@ -63,6 +65,14 @@ func on_path(points, t):
 			return [points[i - 1] + side.normalized() * progress, atan2(side.x, side.y)]
 		progress -= side.length()
 	return [points.back(), 0.0]
+func upstairs_pose(age,seat,angle):
+	var approach=[Vector2.ZERO,Vector2(2,.17),Vector2(5.96,.17),Vector2(6.35,-.53),Vector2(10.96,-.53),Vector2(10.96,-2.87)]
+	var top=[Vector2(110.82,-2.87),Vector2(seat.x,-2.87),seat]
+	if age>=9 and age<21: return [seat,angle,0.,clampf(minf(age-9,21-age)*3,0.,1.)]
+	var t=age if age<9 else (29-age)*9./8.
+	var step=on_path(approach,t/4.5) if t<4.5 else on_path(top,(t-4.5)/4.5)
+	return [step[0],step[1]+(PI if age>=21 else 0.),1.,0.]
+
 func pose(s, i, clock):
 	var slot = posmod(i - s.sold, 12)
 	var z = s.time - s.last
@@ -76,6 +86,10 @@ func pose(s, i, clock):
 		var path = []
 		var exit_path = [Vector2.ZERO, Vector2(-1.6, 0.81), Vector2( - 0.59, 5.53), Vector2( - 0.42, 6.66), Vector2(-2.2, 7.55)]
 		if j >= 0 and age < 29.0:
+			if visit.size()>3 and visit[3][0].x>90:
+				return upstairs_pose(age,visit[3][0],visit[3][1])
+			if !TABLES[j].is_finite() or TABLES[j].x>90:
+				return [Vector2(-2.2,7.71),-PI/2,1.,0.]
 			path = via(j)
 			var duration = 8.5 if j >= 4 else 4.8
 			if age < duration:

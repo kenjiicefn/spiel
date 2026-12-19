@@ -83,7 +83,7 @@ func update(s,food):
 	stock.text="BOHNEN %d    MILCH %d    TEIG %d    KÄSE %d"%s.pantry
 	empty.visible=s.empties>0 and !s.trash_owner
 	trash.text="Leerkartons × %d"%s.empties if empty.visible else ""
-	panel.text="K I E Z    /    TAG %02d\n\n%s\n%d Punkte   ·   %d Gäste\n%d von 4 Rezepten\n%d Lieferungen\n\nE   /   Talente"%[s.day,Progress.status(s),Progress.points(s),s.sold,s.licences.count(true),s.delivery_count]
+	panel.text="K I E Z    /    TAG %02d\n\n%s\n%d Punkte   ·   %d Gäste\n%d von 20 Produkten\n%d Lieferungen\n\nE   /   Talente"%[s.day,Progress.status(s),Progress.points(s),s.sold,preload("res://sortiment.gd").available(s).size(),s.delivery_count]
 	for l in heat: l.light_energy=.0
 	var text="BEREIT"
 	for id in pastries:

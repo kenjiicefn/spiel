@@ -67,6 +67,7 @@ func plant(x, z, y = 0.0, s = 1.0):
 var furnishings=[]
 var layout_key=""
 var extra_bounds=[]
+var wing=preload("res://wing.gd").new()
 var display=preload("res://display.gd").new()
 var zones=[false,false]
 func table(x, z):
@@ -122,7 +123,8 @@ func _ready():
 	for k in 6:
 		for l in 5: box(k+.5,-.025,-5.5-l,.99,.05,.99,"afa89a")
 	box(3,3.52,-7.55,6,.15,5.3,"efe5d2")
-	box(3,1.77,-10,6,3.55,.18,"747b70")
+	box(1.86,1.77,-10,3.72,3.55,.18,"747b70")
+	box(5.62,1.77,-10,.76,3.55,.18,"747b70")
 	for x in [0,6]: box(x,1.77,-7.5,.18,3.55,5,"c5beb0")
 	for z in [-6,-8.6]:
 		box(3,3.32,z,3.6,.083,.176,"fff3cc",true)
@@ -169,7 +171,11 @@ func _ready():
 				g=batch
 				furnishings.append(group)
 			else:
+				var batch=g
+				g=preload("res://crafts.gd").new(wing.right,true)
 				table(x,z)
+				g.finish()
+				g=batch
 				block(x,z,1.12,2.13)
 	for x in [-5.47, 5.46, 11.38]: plant(x, 5.33)
 	box( - 0.4, 0.51, -1, 7.6, 1, 0.86, "47312a")
@@ -186,15 +192,17 @@ func _ready():
 	box( - 0.4, 0.49, -4.43, 9.3, 0.96, 0.78, B)
 	box( - 0.4, 0.98, -4.43, 9.44, 0.064, 0.884, C)
 	block( - 0.4, -4.43, 9.3, 0.8)
-	block(4.94, -9.49, 1.22, 0.72)
-	for x in [4.34, 5.54]:
+	block(1.71, -9.49, 1.22, 0.72)
+	for x in [1.11, 2.31]:
 		box(x, 1.24, -9.49, 0.044, 2.48, 0.76, K)
 	for j in 6:
-		box(4.94, 0.131 + j * 0.46, -9.49, 1.24, 0.055, 0.78, W)
-	box(4.94, 2.27, -9.055, 1.24, 0.28, 0.05, B)
-	signpost("L A G E R", 4.94, 2.27, -9.02, 0.124)
+		box(1.71, 0.131 + j * 0.46, -9.49, 1.24, 0.055, 0.78, W)
+	box(1.71, 2.27, -9.055, 1.24, 0.28, 0.05, B)
+	signpost("L A G E R", 1.71, 2.27, -9.02, 0.124)
 	for i in 4:
-		signpost(["Bohnen", "Milch", "Teig", "Käse"][i], 4.94, 0.14 + i * 0.46, -9.09, 0.043)
+		signpost(["Bohnen", "Milch", "Teig", "Käse"][i], 1.71, 0.14 + i * 0.46, -9.09, 0.043)
+	for x in [4.24,5.46]: box(x,.008,-8.56,.045,.013,1.14,"efb740")
+	signpost("WARENEINGANG",4.48,2.95,-9.82,.129)
 	for i in 15:
 		box(-4.75 + i * 0.61, 0.5, -4.02, 0.593, 0.85, 0.042, "244b43")
 		box(-4.75 + i * 0.61, 0.81, -3.98, 0.21, 0.022, 0.04, "d6ae6e")
@@ -267,6 +275,7 @@ func _ready():
 	g = preload("res://crafts.gd").new(divider)
 	box(6, 2, 0.5, 0.22, 4, 11, B)
 	for i in 58: box(5.87, 2, -4.87 + i * 0.19, 0.06, 4, 0.068, "815338")
+	wing.build(self)
 	for x in [-12, 0, 12, 24, 36]:
 		var light = OmniLight3D.new()
 		light.light_color = Color("ffba78")
@@ -598,6 +607,13 @@ func _process(_dt):
 		cars[i].position = Vector3(wrapf(t * 6.2 + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, 14 + s * 1.97)
 
 func allowed(p):
+	if p.x>90:
+		if !wing.gallery.visible or !wing.Plan.allowed_up(p): return false
+		for rect in extra_bounds:
+			if rect.has_point(p): return false
+		return true
+	if p.y<=-9.61 and p.x>0 and p.x<6: return wing.in_store(p)
+	if wing.blocked(p): return false
 	if p.x< -29 and !zones[0]: return false
 	if p.x>36 and p.y<21.5 and !zones[1]: return false
 	var main = abs(p.x) < 49 and p.y >= 6 and p.y < 21.55
@@ -835,7 +851,7 @@ func business(s, b, w, food, order_name, total):
 		var lines=[]
 		for i in range(0,prices.size(),2): lines.append("    /    ".join(prices.slice(i,i+2)))
 		board.text="\n".join(lines)
-		board.pixel_size=.084/84.
+		board.pixel_size=minf(.084,.74/lines.size())/84.
 	var screen = s.brand.to_upper() if s.open else "GESCHLOSSEN"
 	if s.open and s.time>=s.arrive:
 		screen = "%s\n%d €   /   %s" % [order_name.to_upper().replace(" + ","\n+ "), total, "BEREIT" if s.stock[w] else "BESTELLUNG"]

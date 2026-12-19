@@ -21,6 +21,8 @@ static func available(s):
 	if s.oven: ids.append(3)
 	for j in 4:
 		if s.licences[j]: ids.append(4+j)
+	for k in 6:
+		if s.machines[k]: ids.append_array([8+2*k,9+2*k])
 	return ids
 
 static func action(b,s,i,actor):

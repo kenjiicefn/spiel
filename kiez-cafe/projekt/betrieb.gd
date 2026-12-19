@@ -1,4 +1,5 @@
 extends RefCounted
+const Ausbau=preload("res://ausbau.gd")
 const Service=preload("res://service.gd")
 
 const RangeShop=preload("res://sortiment.gd")
@@ -11,7 +12,7 @@ const PLANS=[
 	["Kühlhaus","Zwei Milch extra je Milcheinkauf",3,75],
 	["Hausmischung","Espresso und Latte bringen je 2 € mehr",8,220]]
 const ING = ["Bohnen", "Milch", "Teig", "Käse"]
-const RECIPE = [[0], [0, 1], [2], [2, 3],[2,1],[2,0],[2,1,3],[2,1,0]]
+const RECIPE = [[0], [0, 1], [2], [2, 3],[2,1],[2,0],[2,1,3],[2,1,0],[2],[2,3],[2,1],[2,0],[1],[1,0],[2],[2,3],[1],[1,0],[2,3],[2,1,3]]
 const PACKS = [
 	["Wochenkorb", 18, [12, 6, 8, 4]], 
 	["Hausröstung", 9, [16, 0, 0, 0]], 
@@ -79,7 +80,7 @@ func receive(s):
 	var pack=[s.package_name,0,s.cargo]
 	add_stock(s, pack[2])
 	for j in 4:
-		if pack[2][j]: s.pantry[j] += s.skills[14]
+		if pack[2][j]: s.pantry[j] += s.skills[14]+(2 if s.projects[0] else 0)+(6 if j==2 and s.projects[2] else 0)
 	if s.furnishing>=0:
 		s.furniture[s.furnishing]=-1
 		s.furnishing=-1
@@ -101,10 +102,13 @@ func hire(s, k):
 	s.crew[k] = 1
 	return member[0] + " gehört jetzt zum Team"
 func brew(s, i):
-	if i==2 or i>=4:
+	if i>=8:
+		if !Ausbau.station(s,i): return "Gerät zuerst kaufen"
+		if s.jobs[i^1]>0: return "Gerät belegt"
+	if i==2 or (i>=4 and i<8):
 		for baking in [2,4,5,6,7]:
 			if s.jobs[baking]>0 and ((baking<6)==(i<6)): return "Ofenfach belegt"
-	if i>=4 and !s.licences[i-4]: return "Rezept zuerst freischalten"
+	if i>=4 and i<8 and !s.licences[i-4]: return "Rezept zuerst freischalten"
 	if i == 3 and !s.oven: return "Kontaktgrill fehlt"
 	if s.jobs[i] > 0:
 		if i >= 2 or s.attempt[i]: return "Wird bereits zubereitet"
@@ -119,12 +123,14 @@ func brew(s, i):
 	for ing in RECIPE[i]: s.pantry[ing] -= 1
 	s.jobs[i] = (2.0 if i < 2 else 4.0) * (0.5 if s.fast else 1.0)
 	s.jobs[i] *= 1.0 - 0.03 * s.skills[13]
+	if i>=8:
+		s.jobs[i]=[9.,5.,6.,8.,4.,6.][int((i-8)/2)]*(.7 if s.projects[3] else 1.)
 	s.lengths[i] = s.jobs[i]
 	s.precision[i] = false
 	s.attempt[i] = false
 	return game.get_ref().FOOD[i] + " in Arbeit"
 func income(s, w):
-	return game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
+	return floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
 func sell(s, auto, card=false):
@@ -185,6 +191,7 @@ func sell(s, auto, card=false):
 		return "Schicht geschafft!   +%d € Bonus" % reward
 	return "Serviert   +%d €" % amount
 func action(s, i, actor = 1):
+	if i>=200 and i<212: return brew(s,i-192)
 	if i>=190 and i<=193: return game.get_ref().guests.clean(s,i-179)
 	if i==180: return sell(s,false,true)
 	if i>=181 and i<=186: return Service.batch(self,s,int((i-181)/3),1+(i-181)%3)

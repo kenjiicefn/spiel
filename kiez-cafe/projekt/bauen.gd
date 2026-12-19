@@ -1,5 +1,7 @@
 extends RefCounted
 
+const Studio=preload("res://wohnstudio.gd")
+const Plan=preload("res://ausbau.gd")
 const Shop=preload("res://sortiment.gd")
 const HEIGHT=[1.65,1.58,.99,1.53,1.79,.98,1.,1.,1.,1.]
 var active=false
@@ -122,15 +124,24 @@ func finish(g):
 	focus=-1
 
 func validate(g):
-	if g.pos.y>6 or g.pos.y< -4.7 or g.pos.x< -6 or g.pos.x>(12 if g.state.level else 6):
+	var upstairs=g.pos.x>90
+	if upstairs and held<10: return "Oben nur Zusatzmöbel aus dem Wohnstudio"
+	if !upstairs and (g.pos.y>6 or g.pos.y< -4.7 or g.pos.x< -6 or g.pos.x>(12 if g.state.level else 6)):
 		return "Geh in den Gastraum"
-	var small=held<6 or (held>=10 and g.state.extra[held-10][0]<6)
+	var small=held<6 or (held>=10 and g.state.extra[held-10][0]!=6)
 	var bounds=Vector2(.42,.42) if small else span(turns)
 	for k in g.state.extra.size():
 		var piece=g.state.extra[k]
 		if held==10+k or piece[1]==null: continue
 		var other=span(piece[2]) if piece[0]==6 else Vector2(.42,.42)
 		if inside(point-piece[1],bounds+other): return "Möbel im Weg"
+	if upstairs:
+		if !Plan.LOFT.has_point(point-bounds) or !Plan.LOFT.has_point(point+bounds): return "Zu nah an der Wand"
+		if point.x+bounds.x>109 and point.y-bounds.y< -1.5: return "Aufzug freihalten"
+		if inside(point-g.pos,bounds+Vector2.ONE*.16): return "Einen Schritt zurück"
+		for pose in g.poses.values():
+			if inside(point-pose[0],bounds): return "Jemand steht im Weg"
+		return ""
 	if small: return Shop.check(g,held,point)
 	var s=g.state
 	var i=held-6
@@ -174,7 +185,7 @@ func step(g):
 	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.0,3.65)
 	point=(g.pos+dir*distance).snapped(Vector2.ONE*.25)
 	reason=validate(g)
-	ghost.position=Vector3(point.x,.015,point.y)
+	ghost.position=Plan.world(point)+Vector3.UP*.015
 	ghost.rotation.y=turns*PI/2
 	mini.rotation.y=ghost.rotation.y-g.yaw
 	var factor=tan(deg_to_rad(g.cam.fov)*.5)/tan(deg_to_rad(69.)*.5)
@@ -244,14 +255,14 @@ func sync_extra(g,force=false):
 		var node=Node3D.new()
 		g.city.add_child(node)
 		extras.append(node)
-		var art=model(g,type).duplicate(0)
+		var art=Studio.make(type) if type>6 else model(g,type).duplicate(0)
 		art.transform=Transform3D.IDENTITY
 		if type==6: art.position=-origin(0)
 		node.add_child(art)
 		art.show()
 		node.visible=point2!=null
 		if !node.visible: continue
-		node.position=Vector3(point2.x,0,point2.y)
+		node.position=Plan.world(point2)
 		node.rotation.y=entry[2]*PI/2.
 		var bounds=Vector2(.42,.42)
 		if type==6:
@@ -263,9 +274,11 @@ func sync_extra(g,force=false):
 		g.city.extra_bounds.append(Rect2(point2-bounds,bounds*2))
 
 func title(type):
+	if type>6: return Studio.ITEMS[type-7][0]
 	return "Tisch mit zwei Stühlen" if type==6 else Shop.DECOR[type][0]
 
 func price(type):
+	if type>6: return Studio.ITEMS[type-7][1]
 	return 55 if type==6 else Shop.DECOR[type][1]
 
 func limit(s):

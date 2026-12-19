@@ -24,7 +24,7 @@ func setup(g):
 	grid.update()
 func rebuild():
 	var city = game.city
-	var current = str(city.divider.visible) + str(city.terrace.visible)+city.layout_key
+	var current = str(city.divider.visible) + str(city.terrace.visible)+city.layout_key+str(game.state.machines)+str(game.state.projects)+str(game.state.extra)
 	if layout == current: return
 	layout = current
 	for x in range(-98, 99):
@@ -47,10 +47,10 @@ func calculate(index):
 	metres = 0.0
 	if index < 0: return
 	rebuild()
-	route = grid.get_point_path(node_at(game.pos), node_at(GOALS[index]))
+	route = grid.get_point_path(node_at(Vector2(10.82,-2.84) if game.pos.x>90 else game.pos), node_at(GOALS[index]))
 	for j in range(1, route.size()): metres += route[j - 1].distance_to(route[j])
 func step(dt):
-	visible = game.playing and game.page == "" and game.destination >= 0
+	visible = game.pos.x<90 and game.playing and game.page == "" and game.destination >= 0
 	if !visible: return
 	if game.pos.distance_to(GOALS[game.destination])<1.6:
 		game.message(TITLES[game.destination]+"   ·   Ziel erreicht")
@@ -143,7 +143,7 @@ func map_draw(m):
 		var w = FONT.get_string_size(TITLES[j], 0, -1, 16).x + 18
 		m.draw_style_box(game.screens.style("112b27", 9), Rect2(place.x - w / 2, place.y - 14, w, 28))
 		m.draw_string(FONT, place + Vector2( - w / 2, 6), TITLES[j], HORIZONTAL_ALIGNMENT_CENTER, w, 16, col)
-	var here = xy(game.pos)
+	var here = xy(Vector2(10.82,-2.84) if game.pos.x>90 else game.pos)
 	m.draw_circle(here, 14, Color("0c332a"))
 	arrow(m, here, - game.yaw, MINT, 9.0)
 	m.draw_string(FONT, Vector2(32, 576), "Du", 0, -1, 17, MINT)

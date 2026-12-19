@@ -8,6 +8,7 @@ const BOX = Vector2(3.2,-6.0)
 const LIFE = 180.0
 
 static func init(s):
+	preload("res://ausbau.gd").prepare(s)
 	s.merge({"cups":[[],[]],"batch":[1,1],"waste":0,"empties":0,"trash_owner":0,
 		"extra":[],"ledger":[0,0,0,0],"receipt":[],"cash":0,"card":0})
 	while s.tables.size()<15: s.tables.append(-1.)
@@ -34,6 +35,7 @@ static func complete(s,i):
 		amount*=s.batch[i]
 		s.batch[i]=1
 		for j in amount: s.cups[i].append([s.time+LIFE,s.precision[i] and j==0])
+	if i>=8 and s.projects[5]: amount+=2
 	s.stock[i]+=amount
 
 static func batch(b,s,i,count):
@@ -60,15 +62,18 @@ static func admin(g):
 	var s=g.state
 	s.money=100000
 	s.day=100
-	s.xp_credit=Progress.threshold(50)
+	s.xp_credit=Progress.threshold(75)
 	s.skills.fill(1)
 	for i in 4: s.skills[12+i]=Progress.MASTER[i][2]
 	s.permits.fill(true)
+	s.machines.fill(true)
+	s.projects.fill(true)
+	s.mastery=25
 	s.licences.fill(true)
 	s.special_sales.fill(30)
 	s.furniture.fill(-1)
 	s.crew.fill(2)
 	s.pantry.fill(250)
 	for key in ["level","oven","fast","bulk","tips","terrace","strings"]: s[key]=true
-	g.last_rank=50
+	g.last_rank=75
 	g.message("Testcafé  ·  Alle Geräte aktiv, Personal pausiert  ·  Ohne Speichern")

@@ -83,7 +83,7 @@ func _ready():
 		for j in 5:
 			var pack = Node3D.new()
 			add_child(pack)
-			pack.position = Vector3(4.526 + j * 0.21, 0.165 + i * 0.46, -9.29)
+			pack.position = Vector3(1.296 + j * 0.21, 0.165 + i * 0.46, -9.29)
 			row.append(pack)
 			preload("res://interior.gd").stock(pack,i,j,bag)
 		packets.append(row)
@@ -142,6 +142,7 @@ func update(s, b, dt, w):
 				angle = atan2(dir.x, dir.z)
 		if i == 1:
 			goal = Vector3([-2.7, 0.15, 2.72, 3.65][2 if w>=4 else w], 0, -3.39)
+			if w>=8: goal=preload("res://ausbau.gd").world(preload("res://ausbau.gd").SITES[int((w-8)/2)])+Vector3.BACK*.9
 			angle = PI
 		var moving = a.position.distance_to(goal) > 0.084
 		if !a.visible or i == 0: a.position = goal
