@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+apps/desktop/release
+data
+backups
+.env
+*.log
+.git
+e2e
+.env.local

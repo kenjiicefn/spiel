@@ -1,0 +1,65 @@
+import { category, bearer, headerKey, keySteps, oauth, oauthSteps, google, googleSteps, hmacHook, pathHook, ev, hookStepsPath } from "./kit.js";
+
+export default category("Formulare & Umfragen", [
+  {
+    id: "typeform", name: "Typeform", color: "#262627", popular: true,
+    description: "Jede neue Formular-Antwort sofort im Kanal – signiert und mit allen Antworten.",
+    auth: bearer("Persönliches Zugriffstoken", "https://api.typeform.com/me", ["alias", "email"], { placeholder: "tfp_…" }),
+    webhook: { ...hmacHook({ header: "Typeform-Signature", encoding: "base64", prefix: "sha256=" }, [
+      ev("form_response", "Neue Antwort", "📝 **Neue Antwort: {form_response.definition.title}**", "{form_response.answers|fields}", "Eingegangen: {form_response.submitted_at|date}"),
+    ], { event: { template: "{event_type}" },
+      sample: { type: "form_response", body: { event_id: "test", event_type: "form_response", form_response: { submitted_at: "2026-12-12T10:00:00Z", definition: { title: "Kontaktformular" },
+        answers: [{ type: "text", text: "Mia Muster", field: { ref: "name" } }, { type: "email", email: "kunde@example.com", field: { ref: "email" } }, { type: "choice", choice: { label: "Angebot anfragen" }, field: { ref: "anliegen" } }] } } } }), secretFrom: "nexus" },
+    docsUrl: "https://admin.typeform.com/user/tokens",
+    setup: keySteps("Typeform → Konto → Persönliche Token → neues Token erstellen.", "Im Formular → Verbinden → Webhooks → Nexus-URL hinzufügen, unter „Edit“ als Secret das hier angezeigte Secret eintragen."),
+    keywords: ["formular", "umfrage", "lead"],
+  },
+  {
+    id: "tally", name: "Tally", color: "#000000",
+    description: "Kostenlose Formulare: Einsendungen signiert und übersichtlich im Kanal.",
+    auth: { type: "webhook" },
+    webhook: { ...hmacHook({ header: "Tally-Signature", encoding: "base64" }, [
+      ev("FORM_RESPONSE", "Neue Einsendung", "📝 **Neue Einsendung: {data.formName}**", "{data.fields|fields}"),
+    ], { event: { template: "{eventType}" },
+      sample: { type: "FORM_RESPONSE", body: { eventId: "test", eventType: "FORM_RESPONSE", data: { formName: "Rückruf-Bitte", fields: [{ label: "Name", type: "INPUT_TEXT", value: "Mia Muster" }, { label: "Telefon", type: "INPUT_PHONE_NUMBER", value: "+49 151 1234567" }] } } } }), secretFrom: "nexus" },
+    docsUrl: "https://tally.so/help/webhooks",
+    setup: ["Lege unten einen Webhook an und wähle den Kanal.", "Tally → Formular → Integrationen → Webhooks → Nexus-URL eintragen.", "„Signing secret“ aktivieren und das hier angezeigte Secret eintragen."],
+    keywords: ["formular", "umfrage"],
+  },
+  {
+    id: "jotform", name: "Jotform", color: "#ff6100",
+    description: "Formulare und Umfragen: Einsendungen im Chat, Formulare per API-Schlüssel.",
+    auth: headerKey("API-Schlüssel", "APIKEY", "https://api.jotform.com/user", ["content.name", "content.username"]),
+    webhook: pathHook([ev("submission", "Neue Einsendung", "📝 **Neue Einsendung: {formTitle}**", "{pretty|quote}")],
+      { event: { template: "submission" }, sample: { type: "submission", body: { formID: "1", formTitle: "Anmeldung Workshop", pretty: "Name:Mia Muster, E-Mail:kunde@example.com" } } }),
+    docsUrl: "https://www.jotform.com/myaccount/api",
+    setup: [...keySteps("Jotform → Einstellungen → API → neuen Schlüssel erstellen."), ...hookStepsPath("Formular → Einstellungen → Integrationen → WebHooks")],
+    verified: false, keywords: ["formular", "umfrage"],
+  },
+  {
+    id: "google-forms", name: "Google Formulare", color: "#7248b9", mono: "GF",
+    description: "Google Forms: Formulare und Antworten lesen.",
+    auth: google(["forms.body.readonly", "forms.responses.readonly"]),
+    docsUrl: "https://developers.google.com/forms/api",
+    setup: googleSteps("die „Google Forms API“"),
+    keywords: ["formular", "umfrage", "google"],
+  },
+  {
+    id: "fillout", name: "Fillout", color: "#ffc738",
+    description: "Formulare mit Logik und Zahlungen: Einsendungen per Webhook, Formulare per API.",
+    auth: bearer("API-Schlüssel", "https://api.fillout.com/v1/api/forms"),
+    webhook: pathHook([]),
+    docsUrl: "https://www.fillout.com/help/fillout-rest-api",
+    setup: [...keySteps("Fillout → Einstellungen → Entwickler → API-Schlüssel erstellen."), ...hookStepsPath("Formular → Integrieren → Webhook")],
+    keywords: ["formular"],
+  },
+  {
+    id: "surveymonkey", name: "SurveyMonkey", color: "#00bf6f",
+    description: "Umfragen und Antworten aus SurveyMonkey per OAuth.",
+    auth: oauth({ authorizeUrl: "https://api.surveymonkey.com/oauth/authorize", tokenUrl: "https://api.surveymonkey.com/oauth/token", scopes: [],
+      userInfo: { url: "https://api.surveymonkey.com/v3/users/me", name: ["username", "email"], id: ["id"] } }),
+    docsUrl: "https://developer.surveymonkey.com/apps/",
+    setup: oauthSteps("SurveyMonkey Developer → My Apps → App erstellen und Scopes festlegen.", "Für Konten im EU-Rechenzentrum nutze den eigenen OAuth2-Dienst mit api.eu.surveymonkey.com."),
+    verified: false, keywords: ["umfrage", "feedback"],
+  },
+]);

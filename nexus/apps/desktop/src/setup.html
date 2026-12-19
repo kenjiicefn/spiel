@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Nexus</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;height:100vh;display:grid;place-items:center;color:#e8e9ee;font:15px/1.45 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+    background:radial-gradient(1200px 700px at 15% 10%,#3b2a7a 0%,transparent 60%),radial-gradient(900px 600px at 90% 90%,#0b5a7a 0%,transparent 55%),#0d0e14;-webkit-user-select:none;user-select:none}
+  .card{width:460px;padding:34px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(30px) saturate(160%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:in .5s cubic-bezier(.2,.8,.2,1)}
+  @keyframes in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+  .logo{width:60px;height:60px;margin:0 auto 18px;border-radius:18px;display:grid;place-items:center;font:800 30px system-ui;color:#fff;
+    background:linear-gradient(135deg,#7c5cff,#00c2ff);box-shadow:0 10px 30px rgba(124,92,255,.45)}
+  h1{margin:0 0 6px;font-size:22px;text-align:center;font-weight:650;letter-spacing:-.01em} p.sub{margin:0 0 24px;text-align:center;color:#a6a9b6}
+  .opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:16px;margin-bottom:12px;border-radius:16px;cursor:pointer;color:inherit;font:inherit;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.18s}
+  .opt:hover{background:rgba(255,255,255,.09);border-color:rgba(124,92,255,.7);transform:translateY(-1px)}
+  .opt b{display:block;font-size:15px;margin-bottom:2px} .opt span{color:#a6a9b6;font-size:13px}
+  .ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:linear-gradient(135deg,#7c5cff55,#00c2ff44)}
+  .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:600;background:#7c5cff;color:#fff;vertical-align:1px}
+  label{display:block;font-size:12px;font-weight:600;color:#a6a9b6;margin:4px 0 6px}
+  input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;font:inherit;outline:none}
+  input:focus{border-color:#7c5cff;box-shadow:0 0 0 3px rgba(124,92,255,.25)}
+  .btn{width:100%;margin-top:14px;padding:11px;border:0;border-radius:12px;font:600 15px inherit;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,#7c5cff,#5b8cff)}
+  .btn:disabled{opacity:.6} .link{background:none;border:0;color:#a6a9b6;font:inherit;font-size:13px;cursor:pointer;margin-top:12px;width:100%}
+  .link:hover{color:#fff} .err{color:#ff8a8f;font-size:13px;min-height:18px;margin-top:10px;text-align:center;white-space:pre-wrap;max-height:260px;overflow:auto;-webkit-user-select:text;user-select:text}
+  .err:has(br),.err.long{text-align:left;font:12px/1.4 Consolas,monospace;background:rgba(0,0,0,.3);padding:10px;border-radius:10px}
+  .spin{width:34px;height:34px;margin:6px auto 16px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#7c5cff;animation:r .8s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}} .hide{display:none}
+  .err:empty,.small:empty{display:none}
+  .small{font-size:12px;color:#7d808d;text-align:center;margin-top:14px}
+</style></head>
+<body><div class="card">
+  <div class="logo">N</div>
+
+  <div id="choose">
+    <h1>Willkommen bei Nexus</h1>
+    <p class="sub">Wie möchtest du Nexus nutzen?</p>
+    <button class="opt" id="local"><div class="ico">💻</div><div><b>Lokal auf diesem PC <span class="tag">Empfohlen</span></b>
+      <span>Alles läuft auf deinem Rechner, ohne Docker, ohne Internet. Ideal zum Ausprobieren.</span></div></button>
+    <button class="opt" id="remote"><div class="ico">🌐</div><div><b>Mit einem Server verbinden</b>
+      <span>Für dein Team: Nexus läuft auf eurem eigenen Server.</span></div></button>
+  </div>
+
+  <form id="f" class="hide">
+    <h1>Mit Server verbinden</h1>
+    <p class="sub">Gib die Adresse deines Nexus-Servers ein.</p>
+    <label for="u">Server-Adresse</label>
+    <input id="u" placeholder="nexus.deine-firma.de" required>
+    <button class="btn" id="b">Verbinden</button>
+    <button type="button" class="link" id="back">← Zurück</button>
+  </form>
+
+  <div id="starting" class="hide">
+    <div class="spin"></div>
+    <h1>Nexus startet …</h1>
+    <p class="sub" id="stat">Einen Moment bitte</p>
+  </div>
+
+  <div class="err" id="e"></div>
+  <div class="small" id="hint"></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const D = window.nexusDesktop;
+  const show = (id) => { for (const x of ["choose", "f", "starting"]) document.getElementById(x).classList.toggle("hide", x !== id); };
+  if (q.get("url")) u.value = q.get("url");
+  if (q.get("error")) { e.textContent = q.get("error") === "1" ? "Der Server war nicht erreichbar. Prüfe die Adresse oder deine Verbindung." : q.get("error"); if (e.textContent.includes("\n")) e.classList.add("long"); }
+  if (q.get("view") === "remote") show("f");
+  if (q.get("view") === "starting") show("starting");
+  D.onStatus?.((s) => { stat.textContent = s; });
+  local.onclick = async () => {
+    e.textContent = ""; show("starting");
+    const r = await D.useLocal();
+    if (!r.ok) { show("choose"); e.textContent = r.error; e.classList.toggle("long", r.error.includes("\n")); hint.textContent = r.log ? "Protokoll: " + r.log : ""; }
+  };
+  remote.onclick = () => { e.textContent = ""; show("f"); u.focus(); };
+  back.onclick = () => { e.textContent = ""; show("choose"); };
+  f.onsubmit = async (ev) => {
+    ev.preventDefault(); b.disabled = true; e.textContent = "";
+    const r = await D.setServer(u.value);
+    if (!r.ok) { e.textContent = r.error; b.disabled = false; }
+  };
+</script></body></html>

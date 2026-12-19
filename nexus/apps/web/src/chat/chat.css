@@ -1,0 +1,50 @@
+/* Chat: Nachrichtenzeilen mit Hover-Licht, Claude-Karten, Composer-Lichtkante. */
+
+.nx-msg {
+  margin-inline: 8px; padding-inline: 12px; border-radius: 16px;
+  transition: background-color .35s var(--ease-smooth), box-shadow .35s var(--ease-smooth);
+}
+.nx-msg:hover, .nx-msg:focus-within {
+  background-color: color-mix(in oklab, var(--bg-hover) 70%, transparent);
+  background-image: radial-gradient(380px circle at var(--mx, 40%) var(--my, 50%), color-mix(in oklab, var(--glass-highlight) 70%, transparent), transparent 70%);
+  box-shadow: inset 0 0 0 .5px var(--separator);
+}
+.nx-msg[data-tone="mine"] { background-color: color-mix(in oklab, var(--brand) 3.5%, transparent); }
+.nx-msg[data-tone="mention"] { background-color: color-mix(in oklab, var(--warn) 8%, transparent); box-shadow: inset 2px 0 0 var(--warn), inset 0 0 0 .5px color-mix(in oklab, var(--warn) 22%, transparent); }
+.nx-msg[data-tone="hl"] { background-color: color-mix(in oklab, var(--brand) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand) 40%, transparent), 0 0 24px -6px color-mix(in oklab, var(--brand) 50%, transparent); }
+.nx-msg[data-tone="claude"] {
+  background-image: linear-gradient(100deg, rgb(217 119 87 / .11), rgb(217 119 87 / .025) 55%, transparent);
+  box-shadow: inset 2px 0 0 rgb(217 119 87 / .75), inset 0 0 0 .5px rgb(217 119 87 / .16), 0 6px 22px -14px rgb(217 119 87 / .55);
+}
+.nx-msg[data-tone="claude"]:hover { background-image: radial-gradient(420px circle at var(--mx, 40%) var(--my, 50%), rgb(217 119 87 / .14), transparent 70%), linear-gradient(100deg, rgb(217 119 87 / .11), rgb(217 119 87 / .03) 55%, transparent); }
+
+/* Reaktionen */
+.nx-react { box-shadow: inset 0 1px 0 var(--glass-highlight); }
+.nx-react:hover { transform: translateY(-1px); }
+
+/* Composer: Glas mit Lichtkante, beim Fokus leuchtet der Rand */
+.nx-composer {
+  position: relative; border-radius: 22px;
+  background: color-mix(in oklab, var(--field-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), 0 10px 30px -16px rgb(0 0 0 / .5);
+  transition: box-shadow .3s var(--ease-smooth), border-color .3s var(--ease-smooth), background-color .3s;
+}
+.nx-composer::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: .0;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 85%, white), transparent 40%, color-mix(in oklab, var(--brand) 60%, #38d0ff) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: opacity .35s var(--ease-smooth);
+}
+.nx-composer:focus-within { border-color: color-mix(in oklab, var(--brand) 40%, transparent); box-shadow: inset 0 1px 0 0 var(--glass-highlight), 0 0 0 4px color-mix(in oklab, var(--brand) 14%, transparent), 0 14px 34px -14px color-mix(in oklab, var(--brand) 55%, transparent); }
+.nx-composer:focus-within::before { opacity: .85; }
+.nx-composer[data-claude="1"]::before { background: linear-gradient(135deg, #f0a07f, transparent 40%, #c4623f); }
+.nx-composer[data-claude="1"]:focus-within { border-color: rgb(217 119 87 / .5); box-shadow: inset 0 1px 0 0 var(--glass-highlight), 0 0 0 4px rgb(217 119 87 / .14), 0 14px 34px -14px rgb(217 119 87 / .55); }
+
+/* Tageslabel */
+.nx-day { background: var(--glass-strong); }
+
+@media (max-width: 640px) {
+  .nx-msg { margin-inline: 4px; padding-inline: 10px; }
+}

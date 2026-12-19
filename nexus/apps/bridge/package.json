@@ -1,0 +1,10 @@
+{
+  "name": "@nexus/bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude-Brücke: beantwortet @Claude in Nexus über dein eigenes Claude-Abo (Claude Code)",
+  "main": "bridge.mjs",
+  "scripts": { "start": "node bridge.mjs" },
+  "dependencies": { "socket.io-client": "^4.8.4" }
+}
