@@ -84,12 +84,12 @@ func finish():
 		var instance = MultiMeshInstance3D.new()
 		instance.multimesh = mm
 		instance.material_override = sight[int(parts[1])]
-		if parts[0].begins_with("pack"):
+		if parts[0].begins_with("pack") or parts[0].begins_with("bag"):
 			var label=StandardMaterial3D.new()
-			label.albedo_texture=load("res://ware/"+parts[0]+".png")
+			label.albedo_texture=load("res://ware/"+parts[0].replace("bag","pack")+".png")
 			label.roughness=.54
 			instance.material_override=label
-			instance.visibility_range_end=14.
+			instance.visibility_range_end=22.
 			instance.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if parts[1] == "1": instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in mm.instance_count:

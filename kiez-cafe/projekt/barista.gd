@@ -135,3 +135,104 @@ func grinder(x,g):
 		g.rod(p+Vector3(.13*sin(a),-.04,.13*cos(a)),p+Vector3(.13*sin(a),-.008,.13*cos(a)),.007,"181818")
 	turn(p+Vector3(0,-.196,.177),[[37,0],[39,16],[28,20],[24,58],[27,61],[27,65],[21,65],[21,0]],steel,.74,Vector3(PI,0,0))
 	turn(p+Vector3(0,-.454,.155),[[0,0],[55,0],[64,9],[69,123],[64,125],[60,13],[0,13]],steel,.68)
+
+# Round all twelve edges by projecting each face onto a filleted solid.
+func casing(p,size,r,c,metal):
+	var key=str(size,r)
+	if !cache.has(key):
+		var st=SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var half=size*.5
+		var core=half-Vector3.ONE*r
+		for axis in 3:
+			for side in [-1,1]:
+				var start=(axis*2+int(side>0))*64
+				for y in 8:
+					for x in 8:
+						var q=Vector3.ZERO
+						q[axis]=half[axis]*side
+						for k in 2:
+							var a=(axis+k+1)%3
+							var t=[x,y][k]
+							q[a]=[-half[a],-core[a]-.55*r,-core[a]-.23*r,-core[a],core[a],core[a]+.23*r,core[a]+.55*r,half[a]][t]
+						var centre=q.clamp(-core,core)
+						var n=(q-centre).normalized()
+						st.set_normal(n)
+						st.add_vertex(centre+n*r)
+						if x and y:
+							var v=start+y*8+x
+							for offset in ([-9,-1,0,-9,0,-8] if side>0 else [-9,-8,0,-9,0,-1]):
+								st.add_index(v+offset)
+		cache[key]=st.commit()
+	return part(cache[key],p,c,metal)
+
+func machine(x,g):
+	casing(Vector3(x,1.589,-4.37),Vector3(1.29,.214,.62),.041,"1a2929",.39)
+	casing(Vector3(x,1.094,-4.4),Vector3(1.27,.116,.64),.027,"202426",.45)
+	casing(Vector3(x,1.144,-4.25),Vector3(1.18,.018,.34),.006,"090d10",.22)
+	for s in [-1,1]:
+		for z in [-4.6,-4.17]:
+			turn(Vector3(x+s*.53,1.012,z),[[0,0],[39,0],[43,6],[43,26],[0,26]],"191917")
+		casing(Vector3(x+s*.622,1.585,-4.36),Vector3(.069,.23,.64),.031,"803f21",.12)
+		casing(Vector3(x+s*.612,1.335,-4.37),Vector3(.052,.447,.603),.021,"bac2c4",.74)
+		var valve=Vector3(x+s*.559,1.59,-4.075)
+		turn(valve,[[31,0],[34,21],[25,29],[17,31],[17,48],[0,48]],"dadad5",.8,Vector3(PI/2,0,0))
+		turn(valve,[[25,42],[33,47],[37,76],[35,82],[26,86],[0,86]],"30201a",.09,Vector3(PI/2,0,0))
+		turn(valve,[[21,85],[21,87],[0,87]],"ce9750",.64,Vector3(PI/2,0,0))
+		var elbow=Vector3(x+s*.524,1.487,-4.141)
+		turn(elbow,[[0,-42],[14,-42],[23,-30],[23,1],[0,1]],"babbbf",.7)
+		var points=[elbow+Vector3(0,-.038,0),elbow+Vector3(s*.056,-.124,.088),elbow+Vector3(s*.056,-.23,.13),elbow+Vector3(s*.029,-.266,.138)]
+		for j in 3:
+			g.rod(points[j],points[j+1],.016,"d8dbdd")
+			g.ball(points[j+1],Vector3.ONE*.018,"dadcdd")
+		g.rod(points[1],points[1].lerp(points[2],.56),.031,"211e1a")
+		turn(points[3],[[0,-24],[9,-24],[12,-17],[11,4],[0,4]],"e3e1dd",.78)
+	for z in [-4.6,-4.41]:
+		for s in [-1,1]: g.rod(Vector3(x+.56*s,1.69,z),Vector3(x+.56*s,1.76,z),.012,"d2d3d4")
+		g.rod(Vector3(x-.56,1.76,z),Vector3(x+.56,1.76,z),.012,"d2d3d4")
+	for y in [1.507,1.677]:
+		casing(Vector3(x,y,-4.062),Vector3(1.19,.012,.021),.005,"d6b17b",.73)
+
+# A folded pouch with a broad foot, pinched gussets and crimped top.
+# UVs follow the curved front rather than a separate decal plane.
+func pouch():
+	var st=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rows=[[0,.81,.68],[.026,.96,.92],[.14,1.,1.],[.42,.97,1.04],[.62,.96,.94],[.76,.97,.72],[.87,1.,.33],[.92,1.,.047],[.97,1.,.046],[1.,1.,.038]]
+	for j in rows.size():
+		var row=rows[j]
+		for k in 25:
+			var a=k*TAU/24
+			var u=sin(a)
+			var v=cos(a)
+			var x=signf(u)*pow(absf(u),.52)
+			var fold=pow(absf(u),12.)*row[0]
+			var z=signf(v)*pow(absf(v),.56)
+			var crease=.035*sin(17*x+2*j)*sin(PI*row[0])
+			st.set_uv(Vector2(.5+.51*x,clampf(1.-row[0]*1.09,.01,.99)))
+			st.add_vertex(Vector3(.5*x*row[1]*(1.-.14*fold*sin(row[0]*PI)),row[0],.5*(z*row[2]+crease+.022*sin(4*x+j))))
+			if j and k:
+				var n=j*25+k
+				for offset in [-26,-1,0,-26,0,-25]: st.add_index(n+offset)
+	for k in range(1,23):
+		for index in [0,k,k+1,225,226+k,225+k]: st.add_index(index)
+	st.generate_normals()
+	return st.commit()
+
+func cake(p,g,i):
+	for j in 3:
+		var base=p+Vector3.UP*.034*j
+		turn(base,[[0,0],[84,0],[89,4],[90,23],[87,27],[0,27]],"57291d" if i%2 else "b8783b")
+		turn(base,[[0,24],[89,24],[92,28],[90,34],[0,35]],"ffe2b1")
+	turn(p,[[87,94],[91,95],[93,101],[90,107],[81,109],[0,109]],"482018" if i%2 else "a22036")
+	for k in 12:
+		var a=k*TAU/12+i
+		var edge=Vector3(sin(a),0,cos(a))
+		var point=p+edge*.066+Vector3.UP*.11
+		for layer in 4:
+			g.ball(point+Vector3.UP*.006*layer+edge*.0015*layer,Vector3(.035,.014,.035)*(1.-.16*layer),"ffebca")
+		if k%2==0:
+			g.ball(point+Vector3.UP*.033,Vector3(.026,.028,.026),"951228")
+			g.rod(point+Vector3.UP*.043,point+Vector3.UP*.061+edge*.011,.002,"65532c")
+		var drop=p+edge*.09+Vector3.UP*.094
+		g.ball(drop,Vector3(.009,.015+.024*absf(sin(a*7)),.009),"482018" if i%2 else "a22036")

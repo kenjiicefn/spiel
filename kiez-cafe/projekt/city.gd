@@ -207,17 +207,14 @@ func _ready():
 	interior_title = signpost("KIEZ   /   KAFFEE", - 0.4, 2.86, -4.74, 0.215)
 	board = signpost("ESPRESSO    4 €      ·      LATTE    6 €\nCROISSANT    5 €      ·      TOAST    8 €", - 0.4, 2.32, -4.73, 0.105)
 	for x in [-2.7, 0.15]:
-		box(x, 1.082, -4.4, 1.27, 0.14, 0.64, K)
+		detail.machine(x,g)
 		box(x, 1.42, -4.62, 1.27, 0.64, 0.24, "777974")
-		box(x, 1.589, -4.37, 1.29, 0.214, 0.62, K)
 		for a in [ - 0.39, 0, 0.39]:
 			detail.group(Vector3(x+a,1.384,-4.2))
 			detail.cup(Vector3(x+a,1.16,-4.186),a!=0,x>0)
 			detail.cup(Vector3(x+a,1.696,-4.31))
 		for s in [-1,1]:
-			box(x+s*.633,1.59,-4.36,.039,.22,.635,"713722")
 			for i in 7: box(x+s*.626,1.313+.022*i,-4.066,.028,.009,.011,K)
-		for y in [1.507,1.677]: box(x,y,-4.05,1.27,.016,.018,"b9bdbe")
 	signpost("ESPRESSO", -2.7, 1.94, -4.49, 0.085)
 	signpost("LATTE", 0.15, 1.94, -4.49, 0.085)
 	box(2.72, 1.445, -4.38, 1.52, 0.88, 0.71, "494d50")
@@ -342,6 +339,8 @@ func city():
 			streetlight(x, z + 1.68)
 	for x in [18, 30]:
 		for z in [-6, -17]: tree(x, z)
+	var pouch=detail.pouch()
+	for id in range(2,6): g.meshes["bag"+str(id)]=pouch
 	for id in 6: g.meshes["pack"+str(id)]=QuadMesh.new()
 	for x in [14, 24, 34]: stall(x, 41, ["OBSTHOF", "RÖSTEREI", "BACKSTUBE"][int((x - 14) / 10)])
 	for x in [13, 35]:
@@ -445,17 +444,16 @@ func stall(x, z, title):
 						var w=[.138,.138,.195,.195,.187,.187][id]
 						var color=["327786","40567b","85351b","183e36","b27224","744434"][id]
 						var base=y+.024
-						box(off,base+ht*.5,item,.16,ht,w,color)
-						g.shape("pack"+str(id),Vector3(off+.081*face,base+.5*ht,item),Vector3(w,ht,1),"ffffff",Vector3(0,face*PI/2,0))
 						if id<2:
+							box(off,base+ht*.5,item,.16,ht,w,color)
+							g.shape("pack"+str(id),Vector3(off+.081*face,base+.5*ht,item),Vector3(w,ht,1),"ffffff",Vector3(0,face*PI/2,0))
 							for s in [-1,1]:
 								g.box(Vector3(off+s*.04,base+ht+.024,item),Vector3(.095,.006,w),"f5ead6",Vector3(0,0,-s*.55))
 							box(off,base+ht+.052,item,.009,.014,w,color)
 							pole(off+.052*face,base+ht+.029,item,.045,.029,color)
 						else:
-							for s in [-1,1]:
-								g.box(Vector3(off+s*.04,base+ht+.019,item),Vector3(.091,.006,w),color,Vector3(0,0,-s*.46))
-							box(off,base+ht+.046,item,.01,.022,w,color)
+							var yaw=face*PI/2+.065*sin(item*8.+level)
+							g.shape("bag"+str(id),Vector3(off,base,item),Vector3(w,ht+.057,.154),"ffffff",Vector3(0,yaw,0))
 		box(x+side*2.85,3.73,z,.25,.065,7.83,"fff4d8",true)
 	lamp(x,3.05,z,2.5,6.6)
 	for j in 3:
@@ -672,14 +670,9 @@ func lounge():
 			if j:
 				detail.pastry(Vector3(x,y+.007,-1),PI+i*.27-.75)
 			else:
-				pole(x, y + 0.06, -1, 0.183, 0.114, "612c1e")
-				for a in [0, 0.038, 0.078]: pole(x, y + 0.041 + a, -1, 0.185, 0.012, "ebc89a")
-				for a in 5: g.ball(Vector3(x + 0.05 * cos(a * 1.257), y + 0.138, -1 + 0.05 * sin(a * 1.257)), Vector3.ONE * 0.047, "972b27")
+				detail.cake(Vector3(x,y+.007,-1),g,i)
 	for x in [-2.7, 0.15]:
 		for j in 39: box(x - 0.57 + j * 0.03, 1.156, -4.24, 0.014, 0.009, 0.29, "aaadaf")
-		for s in [-1, 1]:
-			box(x + 0.612 * s, 1.367, -4.37, 0.043, 0.514, 0.603, "aaa9a8")
-			g.rod(Vector3(x + 0.51 * s, 1.485, -4.13), Vector3(x + 0.58 * s, 1.208, -3.99), 0.022, "c4c6c7")
 	for x in [-3.72, -1.31, 1.28]:
 		pole(x, 1.039, -4.3, 0.378, 0.043, K)
 		pole(x, 1.284, -4.38, 0.232, 0.476, "353536")
