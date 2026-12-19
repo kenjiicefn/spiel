@@ -1,0 +1,509 @@
+extends "res://kern/weltbasis.gd"
+
+func city():
+	box(0, - 0.165, 14, 160, 0.2, 110, "484847")
+	for x in range(-60, 61):
+		if abs(x - 24) > 4:
+			for z in [8, 20]:
+				for j in 4: box(x, - 0.055, z + j - 1.5, 0.987, 0.1, 0.987, "b5afa4")
+				box(x, - 0.02, 14 + sign(z - 14) * 4, 0.98, 0.11, 0.21, "d0c9b8")
+		if x % 4 == 0 and abs(x - 24) > 6: box(x, - 0.058, 14, 2, 0.014, 0.1, C)
+	for z in range(-31, 6):
+		for x in [18, 30]: box(x, - 0.055, z, 4, 0.1, 0.99, "afa79a")
+		if z % 4 == 0: box(24, - 0.056, z, 0.12, 0.02, 2, C)
+	for x in [17, 31, -9]:
+		for i in 12: box(x, - 0.048, 10.43 + i * 0.65, 2.4, 0.022, 0.365, C)
+	for z in [8, 20]:
+		for i in 12: box(20.41 + i * 0.65, - 0.048, z, 0.373, 0.02, 2.35, C)
+	for x in [19.25, 28.75]:
+		for z in [9.44, 18.56]:
+			pole(x, 2.32, z, 0.118, 4.64, K)
+			pole(x, 0.5, z, 0.24, 1, "484c49")
+			box(x, 3.8, z, 0.41, 1.14, 0.36, K)
+			for j in 3:
+				g.ball(Vector3(x, 4.13 - j * 0.33, z + sign(14 - z) * 0.19), Vector3(0.228, 0.228, 0.05), ["712824", "775c28", "4bff91"][j], j == 2)
+			box(x, 2.73, z, 1.48, 0.327, 0.072, "214663")
+			for s in [-1, 1]: signpost("Lindenmarkt", x, 2.73, z + s * 0.044, 0.152, PI if s < 0 else 0.0)
+			block(x, z, 0.21, 0.21)
+	for side in [-1, 1]:
+		for i in range(-5, 6):
+			if (side < 0 and i in [0, 1, 2]) or (side > 0 and i in [1, 2, 3]): continue
+			var name = ["PAPIER & STIFT", "KINO NOVA", "STUDIO NORD", "MIRA  /  FLORISTIK", "WERKSTATT", "BUCHHAUS", "ATELIER", "HOTEL LUX", "HAUS 47", "POST", "VINYL"][i + 5]
+			if i == 0: name = "KINO NOVA"
+			if i == -1: name = "BLUMEN MIRA" if side == 1 else "RADWERK"
+			if i == -2: name = "BUCHHAUS"
+			facade(i * 12, 14 + side * 8, side, name, i + 6 + side)
+		for i in range(-6, 7):
+			var x = i * 8 + 4
+			if x in [20, 28]: continue
+			var z = 14 + side * 5
+			tree(x, z)
+			if i % 2 == 0 and x + 2 not in [-28, -6, 14, 34]:
+				streetlight(x + 2, z)
+			if i % 3 == 0 and abs(x) > 6: bench(x - 2, z, side)
+
+	for x in [12, 24, 36]: facade(x, 48, 1, ["GALERIE", "MARKTHALLE", "RATHAUS"][int(x / 12) - 1], int(x / 12) + 2)
+	for x in [10, 38]:
+		for z in [-1, -13, -25]:
+			var annex=x==10 and z==-1
+			box(15.6 if annex else x+sign(24-x)*4,6,z,.8 if annex else 4.,12,11.98,"a78266")
+			if annex:
+				box(13.6,6,4.18,3.2,12,1.62,"a78266")
+				box(13.6,6,-5.51,3.2,12,2.97,"a78266")
+				box(13.6,10.3,-.31,3.2,3.4,7.4,"a78266")
+			for j in 4:
+				box(15.7 if annex else x+sign(24-x)*4,2.91+j*3,z,1.01 if annex else 4.41,.2,12,C)
+				for k in 5: box(x + sign(24 - x) * 6, 1.46 + j * 3, z - 4.8 + k * 2.4, 0.12, 1.92, 1.46, "384953")
+	for x in [0, 48]:
+		box(x, 5, 40, 12, 10, 12, "9a7261")
+		for j in 3:
+			box(x, 3 + j * 3, 40, 12.35, 0.2, 12, C)
+			for k in 9: box(x + sign(24 - x) * 6, 1.55 + j * 3, 28 + k * 2, 0.18, 2, 1.37, "34454b")
+	facade(24, -32, -1, "DEPOT   /   RÖSTEREI", 4)
+	for x in range(7, 42, 2):
+		for z in range(23, 46, 2): box(x, - 0.059, z, 1.99, 0.11, 1.99, "c3b39c" if (x + z) % 4 else "afa592")
+	for x in [9, 39]:
+		for z in [25, 33, 41]:
+			tree(x, z)
+			bench(x + sign(24 - x) * 2.65, z, 1)
+			streetlight(x, z + 1.68)
+	for x in [18, 30]:
+		for z in [-6, -17]: tree(x, z)
+	var pouch=detail.pouch()
+	for id in range(2,6): g.meshes["bag"+str(id)]=pouch
+	for id in 6: g.meshes["pack"+str(id)]=QuadMesh.new()
+	for x in [14, 24, 34]: stall(x, 41, ["OBSTHOF", "RÖSTEREI", "BACKSTUBE"][int((x - 14) / 10)])
+	for x in [13, 35]:
+		for z in [27, 36]:
+			pole(x, 2.31, z, 0.108, 4.62, K)
+			plant(x, z, 0, 1.4)
+			block(x, z, 0.68, 0.68)
+	for z in [27, 36]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
+	District.fountain(self)
+	supermarket()
+	for i in 6: objects.append(District.furniture(self,i))
+	block(24, 31, 5.3, 5.3)
+	for x in [-36,42]:
+		box(x,1.,21.12,2.4,2.,.72,B)
+		box(x,1.51,20.72,2.21,.69,.11,K)
+		signpost("WESTEND   /   BOHNEN" if x<0 else "OSTTOR   /   MILCH",x,1.51,20.63,.148,PI)
+		block(x,21.12,2.4,.72)
+	for x in [-24, -12, 0]:
+		var z = -29.37 if x == 24 else 21.41
+		box(x, 0.84, z, 0.76, 1.7, 0.3, "244939")
+		signpost("LIEFERUNG", x, 1.28, z + (0.17 if x == 24 else - 0.17), 0.093, 0 if x == 24 else PI)
+		box(x, 0.86, z, 0.57, 0.09, 0.36, C)
+		block(x, z, 0.8, 0.36)
+	add_child(terrace)
+	var old = g
+	g = preload("res://kern/crafts.gd").new(terrace, true)
+	for x in [3, 7, 10]:
+		pole(x, 1.55, 7.23, 0.053, 3.1, K)
+		g.shape("fir", Vector3(x, 2.78, 7.23), Vector3(2.62, 0.49, 2.62), "ad5836")
+		table(x, 7.23)
+	g.finish()
+	g = old
+	street_details()
+	for i in 8: vehicle(i)
+
+func gift_drop(v):
+	var drop = MeshInstance3D.new()
+	drop.mesh = SphereMesh.new()
+	drop.scale = Vector3(0.097, 0.17, 0.097)
+	drop.position = Vector3(24, 0.62, 31) + v * 1.91
+	drop.material_override = g.mat(Color("b8e4ed"), false, false)
+	add_child(drop)
+	return drop
+
+func tree(x, z):
+	pole(x, 2, z, 0.24, 4, "5a4635")
+	canopy(x, z)
+	box(x, 0.017, z, 1.07, 0.041, 1.07, "473d31")
+	for j in 8: box(x - 0.49 + 0.14 * j, 0.043, z, 0.061, 0.033, 1.06, K)
+	block(x, z, 0.3, 0.3)
+func streetlight(x, z):
+	Interior.street(g,x,z)
+	pole(x, 2.3, z, 0.093, 4.6, K)
+	pole(x, 0.4, z, 0.237, 0.8, K)
+	box(x, 4.6, z, 0.43, 0.21, 0.76, K)
+	box(x, 4.48, z, 0.36, 0.04, 0.62, "fff1c9", true)
+	block(x, z, 0.18, 0.18)
+func bench(x, z, s):
+	for j in 5: box(x, 0.49, z - 0.24 + j * 0.12, 1.94, 0.075, 0.103, W)
+	for j in 3: box(x, 0.68 + j * 0.14, z - s * 0.26, 1.94, 0.112, 0.067, W)
+	for a in [ - 0.74, 0.74]:
+		for t in [-.2,.2]:
+			g.rod(Vector3(x+a,.49,z+t),Vector3(x+a,.686,z+t),.037,K)
+		g.rod(Vector3(x+a,.686,z-.2),Vector3(x+a,.686,z+.2),.044,K)
+		for b in [ - 0.21, 0.21]: pole(x + a, 0.23, z + b, 0.06, 0.47, K)
+		pole(x + a, 0.74, z - s * 0.26, 0.06, 0.61, K)
+	block(x, z, 1.94, 0.56)
+func stall(x, z, title):
+	var tone = {"OBSTHOF": "477253", "RÖSTEREI": "984535", "BACKSTUBE": "b5782e"}[title]
+	# Glazed neighbourhood stores, street-facing entrance and central aisle.
+	box(x,3.98,z,9.78,.22,9.55,tone)
+	box(x,3.45,z-4.69,9.76,1.02,.16,tone)
+	signpost(title,x,3.48,z-4.8,.475,PI)
+	for side in [-1,1]:
+		var edge=x+4.83*side
+		box(edge,1.95,z,.12,3.9,9.4,"dbcbb3")
+		block(edge,z,.12,9.4)
+		var pane=x+3.*side
+		glass(pane,1.52,z-4.65,3.62,2.96,.04)
+		block(pane,z-4.65,3.62,.08)
+		for j in [-1,0,1]: box(pane+1.79*j,1.5,z-4.65,.074,3,.103,K)
+		for y in [.12,2.91]: box(pane,y,z-4.65,3.67,.17,.13,K)
+		for col in [1.82,4.35]:
+			var a=x+side*col
+			box(a,.86,z-.12,.62,1.72,4.9,tone)
+			block(a,z-.12,.7,4.92)
+			for level in 4:
+				var y=.21+level*.453
+				box(a,y,z-.12,.85,.047,4.93,C)
+				for k in 19:
+					var item=z-2.42+k*.254
+					var id=["OBSTHOF","RÖSTEREI","BACKSTUBE"].find(title)*2+posmod(k/5+level,2)
+					for face in [-1,1]:
+						var off=a+.297*face
+						var ht=[.302,.316,.25,.25,.292,.292][id]
+						var w=[.138,.138,.195,.195,.187,.187][id]
+						var color=["327786","40567b","85351b","183e36","b27224","744434"][id]
+						var base=y+.024
+						if id<2:
+							box(off,base+ht*.5,item,.16,ht,w,color)
+							g.shape("pack"+str(id),Vector3(off+.081*face,base+.5*ht,item),Vector3(w,ht,1),"ffffff",Vector3(0,face*PI/2,0))
+							for s in [-1,1]:
+								g.box(Vector3(off+s*.04,base+ht+.024,item),Vector3(.095,.006,w),"f5ead6",Vector3(0,0,-s*.55))
+							box(off,base+ht+.052,item,.009,.014,w,color)
+							pole(off+.052*face,base+ht+.029,item,.045,.029,color)
+						else:
+							var yaw=face*PI/2+.065*sin(item*8.+level)
+							g.shape("bag"+str(id),Vector3(off,base,item),Vector3(w,ht+.057,.154),"ffffff",Vector3(0,yaw,0))
+		box(x+side*2.85,3.73,z,.25,.065,7.83,"fff4d8",true)
+	lamp(x,3.05,z,2.5,6.6)
+	for j in 3:
+		box(x,3.65,z-3+j*2.7,1.81,.064,.175,"fff8dd",true)
+	for k in range(-4,5):
+		box(x+k,0.008,z,.992,.016,9.24,"b7b2a5" if k%2 else "c3beb2")
+	for k in range(-4,5): box(x,.018,z+k,9.63,.002,.013,"867d71")
+	Interior.market(g,x,z,tone)
+	box(x,.49,z+2.86,3.95,.98,.89,tone)
+	box(x,1.,z+2.86,4.,.082,1.,C)
+	block(x,z+2.86,4.,1.)
+	box(x,1.36,z+2.84,.62,.4,.06,K)
+	signpost("KASSE",x,1.36,z+2.79,.084,PI)
+	box(x,1.78,z+4.68,9.65,3.56,.12,tone)
+	signpost(title,x,2.77,z+4.58,.255,PI)
+	for s in [-1,1]:
+		for j in 3:
+			var h=1.18+j*.46
+			box(x+2.55*s,h,z+4.39,2.16,.06,.42,W)
+			for k in 8:
+				var u=x+2.55*s+(k-3.5)*.25
+				pole(u,h+.194,z+4.39,.18,.324,["d3b17a","f6e5bb","633621"][(k/3+j)%3])
+				pole(u,h+.36,z+4.39,.191,.033,K)
+				g.shape("pack"+str((k/3+j)%6),Vector3(u,h+.19,z+4.296),Vector3(.107,.171,1),"ffffff",Vector3(0,PI,0))
+	block(x,z+4.68,9.65,.12)
+func facade(x, z, s, title, index):
+	var h = 3 + posmod(index * 7, 5)
+	var color = ["c1b09c", "995c47", "c8b488", "886a57", "a09f92", "b4815c"][posmod(index, 6)]
+	var accent = ["863b30", "284b43", "a67139", "273744"][posmod(index, 4)]
+	if x==-12 and z==6:
+		box(x,h*1.6+1.59,0,11.98,h*3.2-3.18,12,color)
+		box(-15,1.59,0,5.98,3.18,12,color)
+		box(-9,1.59,5.82,6,3.18,.35,color)
+	else: box(x, h * 1.6, z + s * 6, 11.98, h * 3.2, 12, color)
+	box(x, h * 3.2, z + s * 5.82, 12.14, 0.31, 12.6, "cabeaa")
+	box(x + 2, h * 3.2 + 0.65, z + s * 4, 2.1, 1.3, 2, "767674")
+	var count = 3 + index % 3
+	for j in h:
+		var y = j * 3.2
+		box(x, y + 3.1, z, 12, 0.19, 0.52, "dfd2b7")
+		var n = 5 if j == 0 else count
+		for k in n:
+			var a = x - 6 + (k + 0.5) * 12.0 / n
+			var w = 2.26 if j == 0 else 1.64
+			var height = 2.55 if j == 0 else 1.95
+			box(a, y + 1.47, z, w, height, 0.23, K)
+			box(a, y + 1.47, z - s * 0.13, w - 0.14, height - 0.14, 0.052, ["3c5564", "40515a", "536471", "947450"][rng.randi() % 4])
+			box(a, y + 1.47, z - s * 0.17, 0.054, height, 0.06, K)
+			box(a, y + 2.01, z - s * 0.17, w, 0.062, 0.06, K)
+			box(a, y + 1.44 - height * 0.5, z - s * 0.19, w + 0.15, 0.11, 0.39, "cdbfa9")
+			if j == 0 and k != 2:
+				for l in 3:
+					box(a, 0.62 + l * 0.48, z - s * 0.24, 2.13, 0.052, 0.23, "5a4332")
+					for m in 7: box(a - 0.88 + m * 0.29, 0.78 + l * 0.48, z - s * 0.23, 0.23, 0.26, 0.159, ["d4ac73", accent, "966543", "f0e2bf"][rng.randi() % 4])
+			elif j > 0 and k % 2 == 1 and index % 2:
+				box(a, y + 0.42, z - s * 0.5, 2.25, 0.17, 1.03, "ad9c84")
+				box(a, y + 1.35, z - s, 2.24, 0.05, 0.05, K)
+				for l in 13: pole(a - 1.08 + l * 0.18, y + 0.92, z - s, 0.034, 0.89, K)
+				if j % 2: plant(a + 0.55, z - s * 0.73, y + 0.51, 0.55)
+	Street.entrance(g,x,z,s,accent,index)
+	if index%3==1:
+		Street.bicycle(g,Vector3(x+3.6,.01,z-s*.72),accent)
+	for side in [-1,1]:
+		var drain = Vector3(x+side*5.61,0,z-s*.29)
+		g.rod(drain,drain+Vector3.UP*h*3.2,.102,"55615d")
+		for level in h:
+			g.shape("tube",drain+Vector3.UP*(.45+level*3.2),Vector3(.142,.095,.142),K)
+	for a in [-5.88, 5.88]: box(x + a, h * 1.6, z - s * 0.18, 0.22, h * 3.2, 0.25, "cebea9")
+	if index % 3:
+		for j in 36:
+			var c = accent if j % 2 else "eadaba"
+			g.box(Vector3(x - 5.6 + j * 0.32, 2.72, z - s * 0.81), Vector3(0.32, 0.08, 1.26), c, Vector3( - s * 0.23, 0, 0))
+			box(x - 5.6 + j * 0.32, 2.46, z - s * 1.41, 0.32, 0.26, 0.045, c)
+	box(x, 3.12, z - s * 0.35, 11.64, 0.63, 0.79, accent)
+	signpost(title, x, 3.13, z - s * 0.76, 0.37, PI if s > 0 else 0.0)
+	if title == "KINO NOVA":
+		for j in 39:
+			for y in [2.85, 3.39]: g.ball(Vector3(x - 5.6 + j * 0.295, y, z - 0.77), Vector3.ONE * 0.065, "ffe296", true)
+
+
+func shell(parent, sections, paint, metal):
+	var st = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var last = []
+	for row in sections:
+		var ring = []
+		for side in [-1, 1]:
+			var edge = []
+			for corner in [[0.87, 0.0], [1.0, 0.26], [0.98, 0.8], [0.83, 1.0]]:
+				edge.append(Vector3(row[0], lerpf(row[1], row[2], corner[1]), side * row[3] * corner[0]))
+			if side == 1: edge.reverse()
+			ring.append_array(edge)
+		if last.size():
+			for j in 8:
+				var k = (j + 1) % 8
+				for v in [last[j], ring[j], ring[k], last[j], ring[k], last[k]]: st.add_vertex(v)
+		last = ring
+	st.generate_normals()
+	var body = MeshInstance3D.new()
+	body.mesh = st.commit()
+	var material = g.mat(Color(paint), false, false).duplicate()
+	material.roughness = 0.22
+	material.metallic = metal
+	body.material_override = material
+	parent.add_child(body)
+
+func vehicle(i):
+	var car = Node3D.new()
+	add_child(car)
+	cars.append(car)
+	var old = g
+	g = preload("res://kern/crafts.gd").new(car, true)
+	var paint = ["842c2a", "264252", "b99058", "e7e4dc", "282a2d", "47766d", "9c9b9e", "4c5951"][i]
+	var roof = 1.44 if i % 3 else 1.63
+	var rear = -1.29 if i % 3 else -1.72
+	shell(car, [[-2.2, 0.53, 0.58, 0.67], [-2.11, 0.32, 0.88, 0.91], [-1.71, 0.29, 0.97, 0.94], [0.52, 0.29, 0.91, 0.93], [1.68, 0.3, 0.81, 0.94], [2.12, 0.34, 0.7, 0.87], [2.19, 0.47, 0.54, 0.73]], paint, 0.31)
+	shell(car, [[rear - 0.36, 0.78, 0.94, 0.82], [rear, 0.78, roof - 0.09, 0.826], [rear + 0.28, 0.78, roof, 0.838], [0.19, 0.77, roof, 0.82], [1.04, 0.76, 0.9, 0.817], [1.1, 0.78, 0.8, 0.79]], "293b46", 0.53)
+	shell(car, [[rear - 0.04, roof - 0.107, roof - 0.08, 0.68], [rear + 0.27, roof - 0.066, roof + 0.016, 0.73], [0.22, roof - 0.065, roof + 0.008, 0.73], [0.31, roof - 0.085, roof - 0.065, 0.7]], paint, 0.34)
+	for s in [-1, 1]:
+		for handle in [-.92,-.12]:
+			box(handle,.816,s*.934,.186,.035,.038,"b4c1be")
+		box(-.42,.605,s*.935,.011,.46,.014,K)
+		g.rod(Vector3(0.21, roof - 0.06, s * 0.69), Vector3(1, 0.87, s * 0.79), 0.066, paint)
+		g.rod(Vector3(rear, roof - 0.09, s * 0.69), Vector3(rear - 0.32, 0.91, s * 0.79), 0.105, paint)
+		box( - 0.42, (roof + 0.88) * 0.5, 0.817 * s, 0.105, roof - 0.91, 0.04, K)
+		box(0, 0.39, s * 0.922, 2.1, 0.059, 0.044, K)
+		g.ball(Vector3(0.76, 0.985, s * 0.98), Vector3(0.228, 0.117, 0.235), paint)
+		for k in [-1, 1]:
+			box(k * 2.15, 0.539, 0, 0.032, 0.12, 0.43, C)
+		box(2.135, 0.662, s * 0.58, 0.039, 0.088, 0.384, "fff1cb", true)
+		box(-2.154, 0.685, s * 0.57, 0.04, 0.133, 0.411, "e53724", true)
+		box(2.16,.625,s*.59,.043,.031,.31,"ffc267",true)
+		box(-2.174,.708,s*.57,.034,.027,.29,"ffd0aa",true)
+		g.rod(Vector3(-2.08,.295,s*.58),Vector3(-2.235,.295,s*.58),.095,"86898b")
+		if i%3==0:
+			g.rod(Vector3(-1.41,roof+.07,s*.55),Vector3(.13,roof+.07,s*.55),.048,K)
+			for xx in [-1.33,.07]: box(xx,roof+.022,s*.55,.116,.104,.057,K)
+	var axles=[]
+	for xx in [-1.39,1.39]: axles.append(Street.axle(car,xx,i))
+	wheels.append(axles)
+	for j in 4: box(2.163, 0.375 + j * 0.037, 0, 0.033, 0.021, 0.9, K)
+	g.shade(0, 0, 6.6, 3.8, - 0.055)
+	g.finish()
+	g = old
+	car.rotation.y = 0 if i % 2 else PI
+	car.scale = Vector3.ONE * (0.93 + 0.043 * (i % 4))
+
+func _process(_dt):
+	var t = Time.get_ticks_msec() * 0.001
+	for j in water.size():
+		var phase=fposmod(t*1.9+j*.373,1.)
+		var d=Vector3(sin(j*TAU/14),0,cos(j*TAU/14))
+		water[j].position=Vector3(24,1.567+.74*phase-1.79*phase*phase,31)+d*(1.11+.8*phase)
+		water[j].scale=Vector3(.052,.085,.052)
+	for i in cars.size():
+		var s = 1 if i % 2 else -1
+		for axle in wheels[i]: axle.rotation.z = -t*6.2/(.346*cars[i].scale.x)
+		cars[i].position = Vector3(wrapf(t * 6.2 + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, 14 + s * 1.97)
+
+func canopy(x, z):
+	var leaves = SurfaceTool.new()
+	leaves.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for branch in 16:
+		var theta = branch * 2.4
+		var middle = Vector3(x, 2.1 + branch * 0.119, z)
+		var end = middle + Vector3(sin(theta) * 1.32, 1.52, cos(theta) * 1.24)
+		g.rod(middle, end, 0.078, "544336")
+		for twig in 5:
+			var tip = end + Vector3(rng.randf_range( - 0.62, 0.62), rng.randf_range( - 0.32, 0.81), rng.randf_range( - 0.62, 0.62))
+			g.rod(end, tip, 0.032, "574732")
+			for j in 59:
+				var p = tip + Vector3(rng.randfn(0, 0.35), rng.randfn(0, 0.27), rng.randfn(0, 0.34))
+				var a = rng.randf_range(0, TAU)
+				var u = Vector3(cos(a), rng.randf_range(-1.0, 1.0), sin(a)) * 0.144
+				var v = Vector3( - sin(a), rng.randf_range( - 0.72, 0.72), cos(a)) * 0.102
+				var c = Color(["60792e", "94a341", "375828", "526829", "869644"][j % 5]).darkened(clampf((5.5 - p.y) * 0.17, 0, 0.52))
+				leaves.set_color(c)
+				leaves.set_normal(Vector3.UP)
+				for vert in [p - u, p + v, p + u, p - u, p + u, p - v]: leaves.add_vertex(vert)
+	var crown = MeshInstance3D.new()
+	crown.mesh = leaves.commit()
+	crown.material_override = g.mat(Color.WHITE, false, true)
+	add_child(crown)
+
+func street_details():
+
+	box(3, 10.77, 0.37, 18, 4.74, 11.21, "ab7457")
+	var street=g
+	g=preload("res://kern/crafts.gd").new(wing.infill,true)
+	box(3, 6.46, 0.37, 18, 3.88, 11.21, "ab7457")
+	for j in 3:
+		if j==1:
+			g.finish()
+			g=street
+		var y = [4.8,8.43,10.81][j]
+		box(3, y, 6, 18.1, 0.16, 0.48, "d4bf9e")
+		for i in 8:
+			var a = -4.89 + 2.25 * i
+			box(a, y + 1.4, 6, 1.58, 2, 0.19, K)
+			box(a, y + 1.4, 6.12, 1.44, 1.86, 0.064, "465b62")
+			box(a, y + 1.4, 6.17, 0.064, 1.86, 0.05, K)
+			box(a, y + 1.88, 6.17, 1.46, 0.06, 0.05, K)
+			box(a, y + 0.4, 6.21, 1.74, 0.116, 0.42, "cebea9")
+			if i % 2 == 1:
+				box(a, y + 0.54, 6.29, 1.32, 0.19, 0.28, "88513a")
+				for k in 10: g.ball(Vector3(a - 0.566 + 0.126 * k, y + 0.69, 6.33), Vector3(0.24, 0.24, 0.31), ["5b732f", "3b6132", "a84f4d"][k % 3])
+	box(3, 13.2, 0.43, 18.44, 0.32, 11.76, "d6cdb9")
+	for s in [-1, 1]:
+		for i in range(-2, 3):
+			var h = rng.randi_range(5, 11)
+			var x = s * (76 + rng.randf_range(0, 8))
+			box(x, h * 1.6, 14 + i * 11, 12, h * 3.2, 11, "897e71")
+			for j in h:
+				for k in 4: box(x - s * 6, j * 3.2 + 1.54, 10 + i * 11 + k * 2.65, 0.21, 1.94, 1.9, "394c57")
+		for i in range(-9, 10):
+			var x = i * 6
+			if abs(x - 24) < 7: continue
+			box(x, - 0.047, 14 + s * 3.63, 5.86, 0.01, 0.095, "ded6bb")
+			if i % 2:
+				for k in 7: box(x + 0.051 * k, - 0.045, 14 + s * 3.83, 0.026, 0.016, 0.24, K)
+		for x in [-28, -6, 14, 34]:
+			var z = 14 + s * 5.1
+			pole(x, 0.44, z, 0.51, 0.88, "324841")
+			for j in 14:
+				var a = j * 0.449
+				pole(x + 0.26 * cos(a), 0.44, z + 0.26 * sin(a), 0.031, 0.81, W)
+			pole(x, 0.88, z, 0.6, 0.078, K)
+			pole(x, 0.931, z, 0.434, 0.028, "121516")
+			block(x, z, 0.51, 0.51)
+	for x in [-16, 16, 37]:
+		var z = 19.32
+		for a in [ - 0.5, 0.5]: pole(x + a, 1.18, z, 0.067, 2.36, K)
+		box(x, 1.36, z, 1.17, 1.89, 0.144, K)
+		box(x, 1.36, z - 0.08, 1.08, 1.79, 0.02, "9b412d")
+		signpost("NOVA\n\nFILM\nFEST\n\n20 UHR", x, 1.34, z - 0.099, 0.177, PI)
+		block(x, z, 1.17, 0.17)
+	for x in [9, 39]:
+		for z in [29, 37]:
+			box(x, 0.29, z, 2.52, 0.62, 1.33, "8f7661")
+			box(x, 0.61, z, 2.62, 0.084, 1.4, "cfb996")
+			for i in 7: plant(x - 1 + i * 0.33, z, 0.62, 0.75)
+			block(x, z, 2.55, 1.4)
+
+func supermarket():
+	# Continue the side street straight into the central aisle.
+	for i in 12:
+		for j in 10: box(18.5+i,-.008,-20.5-j,.99,.027,.99,"bbb5a2" if (i+j)%2 else "c3c0ae")
+	box(24,4,-25,12.2,.22,10.18,K)
+	box(24,3.38,-20,12.1,1.08,.24,B)
+	signpost("D E P O T    /    SUPERMARKT",24,3.39,-19.855,.354)
+	box(24,1.96,-29.89,12,3.93,.19,B)
+	for side in [-1,1]:
+		var edge=24+side*5.96
+		box(edge,1.98,-25,.14,4,10,C)
+		block(edge,-25,.14,10)
+		glass(24+side*3.59,1.42,-20,4.76,2.84,.045)
+		block(24+side*3.59,-20,4.76,.08)
+		for j in 4: pole(24+side*(1.2+j*1.58),1.42,-20,.086,2.84,K)
+		for col in [2.05,4.9]:
+			var a=24+side*col
+			for face in [-1,1]:
+				for end in [-27.52,-22.]:
+					box(a+.391*face,.916,end,.049,1.815,.068,"b4c1be")
+				for level in 4:
+					var rail=.112+level*.449
+					box(a+.431*face,rail,-24.76,.019,.062,5.62,"242e31")
+					for section in 7:
+						var at=-27.067+section*.765
+						box(a+.445*face,rail,at,.019,.052,.164,"fff3d3")
+						box(a+.456*face,rail,at+.049,.005,.038,.051,"cc6329")
+			box(a,.88,-24.76,.59,1.76,5.58,B)
+			block(a,-24.76,.78,5.58)
+			for j in 4:
+				var y=.112+j*.449
+				box(a,y,-24.76,.86,.053,5.62,C)
+				for k in 21:
+					var z=-27.32+k*.255
+					var id=(floori(k/7.)*2+j%2)
+					for face in [-1,1]:
+						var u=a+face*.34
+						var rot=Vector3(0,face*PI/2,0)
+						if id>=2:
+							g.shape("bag"+str(id),Vector3(u,y+.028,z),Vector3(.207,.351,.156),"ffffff",rot)
+						else:
+							box(u,y+.188,z,.151,.32,.161,"e8e4d7")
+							g.shape("pack"+str(id),Vector3(u+.076*face,y+.188,z),Vector3(.161,.32,1),"ffffff",rot)
+							pole(u,y+.36,z,.059,.03,B)
+			box(a,3.76,-24.76,.198,.064,6.53,"fff2da",true)
+		lamp(24+side*2.7,3.35,-24.76,2.5,7)
+		signpost("FRISCHE" if side<0 else "BACKZUTATEN",24+side*3.47,2.52,-29.77,.249)
+		for j in 3:
+			var a=24+side*(2.33+j*1.21)
+			box(a,.53,-29.25,1.16,1.05,.81,W)
+			block(a,-29.25,1.16,.81)
+			for k in 6:
+				for l in 4:
+					var fruit=Vector3(a-.46+k*.185,1.102+.009*sin(k*5+l),-29.54+l*.186)
+					g.ball(fruit,Vector3(.17,.158,.17),Color(["ad3023","e9982f","87973b"][j]).lightened(.043*((l+k)%3)))
+					g.rod(fruit+Vector3.UP*.067,fruit+Vector3(.016,.099,0),.008,"604022")
+					if (l+k)%2==0: g.ball(fruit+Vector3(.034,.091,0),Vector3(.062,.014,.032),"52773c")
+			for y in [.15,.38,.61,.84,1.055]:
+				box(a,y,-28.826,1.14,.18,.033,"99603d")
+				for bolt in [-1,1]: g.ball(Vector3(a+.49*bolt,y,-28.805),Vector3(.025,.025,.013),"b4c1be")
+	box(23.08,1.081,-28.41,1.23,.04,.68,"242e31")
+	for k in 17: box(22.52+.07*k,1.104,-28.41,.006,.006,.66,"515856")
+	for edge in [-.36,.36]: box(23.08,1.118,-28.41,1.29,.072,.036,"b4c1be")
+	box(24.55,1.128,-28.205,.287,.118,.286,"242e31")
+	box(24.55,1.193,-28.267,.22,.011,.11,"59958a",true)
+	for k in 4:
+		for j in 3: box(24.474+k*.052,1.191,-28.195+j*.037,.041,.018,.028,"b4c1be" if k<3 else "cc6329")
+	box(24,.52,-28.41,3.18,1.04,.83,B)
+	box(24,1.04,-28.41,3.25,.061,.9,C)
+	block(24,-28.41,3.18,.83)
+	box(24,1.41,-28.39,.67,.4,.056,K)
+	pole(24,1.18,-28.39,.063,.27,K)
+	signpost("EINKAUF",24,1.41,-28.35,.088)
+	signpost("KASSE    /    ABHOLUNG",24,2.55,-29.77,.189)
+	lamp(24,3.11,-28.11,1.5,5)
+
+func street_lighting():
+	for x in [-12, 0, 12, 24, 36]:
+		var light = OmniLight3D.new()
+		light.light_color = Color("ffba78")
+		light.light_energy = 2.1
+		light.omni_range = 8.0
+		light.position = Vector3(x, 3.5, 19)
+		add_child(light)
+		lights.append(light)

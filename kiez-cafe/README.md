@@ -1,5 +1,7 @@
 # Kiezkaffee Atelier 0.9.7 · Testversion
 
+[Teamarbeit und automatische Windows-Builds](TEAM.md) · Gemeinsamer Branch `cafe-weiterentwicklung`
+
 [Windows x64](downloads/0.9.7/Kiezkaffee-097-Windows.zip) · [Godot-Projekt](downloads/0.9.7/Kiezkaffee-097-Projekt.zip) · [Prüfsummen](downloads/0.9.7/SHA256SUMS) · [Übergabe](PLAN.md)
 
 Vor dem Update die Spielstände in `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/` sichern. ZIP vollständig entpacken und **Atelier-0.9.7.exe** öffnen. Im LAN dieselbe Version verwenden.

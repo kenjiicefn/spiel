@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Menu=preload("res://speisekarte.gd")
+const Menu=preload("res://laden/speisekarte.gd")
 func _initialize():
 	run.call_deferred()
 
@@ -45,7 +45,7 @@ func run():
 	assert(g.city.display.counter[2][2].get_meta("food")==15)
 	assert(g.city.display.counter[1][2].get_meta("food")==9)
 	for id in [8,9,14,15]:
-		var mesh=preload("res://backkunst.gd").surface(id)
+		var mesh=preload("res://produkte/backkunst.gd").surface(id)
 		assert(mesh.surface_get_array_len(0)>1500)
 	var previous=Vector3.ZERO
 	for i in 901:

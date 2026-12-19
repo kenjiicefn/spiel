@@ -1,6 +1,6 @@
 # Übergabe Kiezkaffee Atelier 0.9.7 · Testversion
 
-Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Allein weiterarbeiten. Downloads und Spielszenen unter `downloads/0.9.7/`.
+Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Kategorien nach TEAM.md reservieren. Downloads und Spielszenen unter `downloads/0.9.7/`.
 
 - 0.9.7 ergänzt die isolierte Probeschicht in einfuehrung.gd. Bei aktiver Übung alle Schreibzugriffe auf den Spielstand überspringen. Die Reihenfolge in leave() ist dafür wichtig.
 - wc_tueren.gd synchronisiert vier Schiebetüren über wc_open. lounge.gd verteilt maximal vier Gäste auf Vorder- und Rückseiten. abholung.gd zeigt die Aufträge und zeitlich begrenzten Abholnummern. Monitoraufnahme mit Beispielaufträgen aus --blick.
@@ -13,7 +13,7 @@ Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/
 
 # Übergabe Kiezkaffee Atelier 0.9.4 · Testversion
 
-Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Allein weiterarbeiten. Downloads und Spielszenen unter `downloads/0.9.4/`.
+Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Kategorien nach TEAM.md reservieren. Downloads und Spielszenen unter `downloads/0.9.4/`.
 
 - `service.gd` ergänzt das Feld `bath` bei alten Spielständen. Der Admin-Code startet die eingerichtete Demo. Für isolierte Tests ohne Extras gibt es `admin_base`.
 - `bad.gd` verwaltet Grundpaket und zwölf Folgekäufe. Der Host kauft. Die niedrigste der sechs Stufen bestimmt das zusätzliche Tischtrinkgeld in `guests.gd`. Der Zugang im Regallager wechselt mit E in den Keller. Spielerpositionen verwenden dort x um −100, in `Ausbau.world` auf y = −5 abgebildet. Der Spiegel rendert nur im Keller. Die Ausstattung ist dekorativ.
@@ -23,7 +23,7 @@ Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/
 
 # Übergabe Kiezkaffee Atelier 0.9.3 · Testversion
 
-Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Allein weiterarbeiten. ZIPs, SHA256SUMS und gerenderte Beispiele liegen unter `downloads/0.9.3/`.
+Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Kategorien nach TEAM.md reservieren. ZIPs, SHA256SUMS und gerenderte Beispiele liegen unter `downloads/0.9.3/`.
 
 - `treppe.gd` steuert zwei Treppenläufe mit je 13 Stufen. Die physische Höhe variiert stufenlos. Die Etagenkoordinate wechselt am Podest. Beim Einrichten den Zugang freihalten. `wing.gd` blendet die geschlossene Außenwand beim Ausbau aus.
 - `speisekarte.gd` setzt begrenzte Textbreiten, Seiten und TV-Anzeige um. `menu_tv` wird beim Laden älterer Spielstände ergänzt. `display.gd` aktualisiert die Vitrine, `lager.gd` gestaltet Wareneingang und Regale, `backkunst.gd` erzeugt Backwaren für Maschine und Teller.

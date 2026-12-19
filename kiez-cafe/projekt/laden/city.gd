@@ -1,0 +1,377 @@
+extends "res://stadt/strassenraum.gd"
+
+func _ready():
+	rng.seed = 58
+	g = preload("res://kern/crafts.gd").new(self, true)
+	var env = Environment.new()
+	sky_env = env
+	env.background_mode = Environment.BG_SKY
+	env.sky = Sky.new()
+	env.sky.sky_material = ProceduralSkyMaterial.new()
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("f5e8da")
+	env.ambient_light_energy = 0.32
+	env.fog_enabled = true
+	env.fog_density = 0.004
+	env.fog_sky_affect = 0.26
+	env.sky.sky_material.sky_top_color = Color("3975ae")
+	env.sky.sky_material.sky_horizon_color = Color("bad8e9")
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var we = WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	var sun = DirectionalLight3D.new()
+	daylight = sun
+	sun.rotation_degrees = Vector3(-32, -32, 0)
+	sun.light_energy = 1.28
+	sun.light_color = Color("ffebc8")
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 44
+	add_child(sun)
+	box(3, - 0.085, 0.5, 18, 0.14, 11, "503323")
+	for i in 90:
+		for j in 6:
+			var start = maxf(-5.0, -5 + j * 2 - i % 2)
+			var finish = minf(6.0, -3 + j * 2 - i % 2)
+			box(-5.9 + i * 0.2, - 0.019, (start + finish) * 0.5, 0.196, 0.037, finish - start - 0.006, Color("be8558").darkened(rng.randf_range(0, 0.24)))
+	box(3, 3.98, 0.5, 18, 0.16, 11, "3e3931")
+	for segment in [[-5.,2.06],[3.64,6.]]:
+		var z=(segment[0]+segment[1])*.5
+		var width=segment[1]-segment[0]
+		box(-6,2,z,.18,4,width,"305449")
+		box(-5.82,.52,z,.16,1.04,width,"422b22")
+		box(-5.7,1.04,z,.23,.053,width,W)
+	box(-6,3.29,2.85,.18,1.42,1.58,"305449")
+	box(-.9,2,-5,10.2,4,.2,"9c8270")
+	box(8.9,2,-5,6.2,4,.2,"9c8270")
+	box(5,3.35,-5,1.6,1.3,.2,"9c8270")
+	for x in [4.25,5.75]: box(x,1.36,-5,.11,2.72,.34,K)
+	box(5,2.69,-5,1.61,.14,.34,K)
+	box(5,2.92,-4.7,1.49,.34,.08,B)
+	signpost("L A G E R",5,2.92,-4.642,.161)
+	box(3,-.075,-7.65,6,.14,5.4,"766d60")
+	for k in 6:
+		for l in 5: box(k+.5,-.025,-5.5-l,.99,.05,.99,"afa89a")
+	box(3,3.52,-7.55,6,.15,5.3,"efe5d2")
+	box(0,1.77,-7.5,.18,3.55,5,"c5beb0")
+	box(6,1.77,-8.1565,.18,3.55,3.687,"c5beb0")
+	box(6,2.98,-5.6565,.18,.98,1.313,"c5beb0")
+	pickup.build(self)
+	doors.build(self)
+	for team_wc in [true,false]: preload("res://laden/waschraum.gd").build(self,team_wc)
+	for z in [-6,-8.6]:
+		box(3,3.32,z,3.6,.083,.176,"fff3cc",true)
+		lamp(3,2.77,z,1.19,5.)
+	for x in [.65,2.77]:
+		block(x,-7.54,.75,3.4)
+		preload("res://laden/lager.gd").rack(self,x)
+	for i in 27:
+		for j in 43:
+			if i<19 and 23<=j and j<=28: continue
+			box(-5.85 + j * 0.42 + i % 2 * 0.21, 0.074 + i * 0.148, -4.88, 0.411, 0.138, 0.07, Color("ae593c").darkened(rng.randf_range(0, 0.44)))
+	for i in 16: box(-5.6 + i * 1.13, 3.845, 0.5, 0.103, 0.119, 11, W)
+	for i in [-4, -2, 0, 2, 4, 8, 10]:
+		for z in [-1.0, 2.8]:
+			pole(i, 3.37, z, 0.021, 1.04, K)
+			Interior.pendant(g,i,z)
+			box(i, 2.67, z, 0.29, 0.02, 0.29, "ffda91", true)
+	for x in [-3, 1, 5, 9]:
+		lamp(x, 2.56, -1.7, 0.77, 5)
+		lamp(x, 2.66, 3, 0.73, 4.6)
+	for i in range(-5, 12, 2): box(i, 2, 6, 0.086, 4, 0.115, K)
+	for x in [-3.5, 6.5]:
+		var w = 5 if x < 0 else 11
+		block(x, 6, w, 0.12)
+		for y in [0.18, 3.0, 3.86]: box(x, y, 6, w, 0.117, 0.127, K)
+	box(3, 4.3, 6, 18, 0.88, 0.36, B)
+	exterior_title = signpost("K I E Z    /    K A F F E E", 0, 4.33, 6.2, 0.47)
+	for x in [-4, 4, 8, 10.6]:
+		for z in [1.32, 4.37]:
+			if abs(x)==4:
+				var group=Node3D.new()
+				add_child(group)
+				var batch=g
+				g=preload("res://kern/crafts.gd").new(group,true)
+				table(x,z)
+				g.finish()
+				g=batch
+				furnishings.append(group)
+			else:
+				var batch=g
+				g=preload("res://kern/crafts.gd").new(wing.right,true)
+				table(x,z)
+				g.finish()
+				g=batch
+				block(x,z,1.12,2.13)
+	for x in [-5.47, 5.46, 11.38]: plant(x, 5.33)
+	box( - 0.4, 0.51, -1, 7.6, 1, 0.86, "47312a")
+	block( - 0.4, -1, 7.6, 0.86)
+	for i in 76: box(-4.14 + i * 0.1, 0.5, - 0.553, 0.074, 0.94, 0.06, W)
+	detail.casing(Vector3(-.4,1,-1),Vector3(7.81,.086,1.02),.026,C,.03)
+	for h in [.11,.89]:
+		box(-.4,h,-.51,7.68,.016,.018,"cfa36a")
+	for i in 15:
+		var foot=-4.06+i*.515
+		g.rod(Vector3(foot,.145,-.521),Vector3(foot,.145,-.375),.027,"b49465")
+	g.rod(Vector3(-4.09,.145,-.375),Vector3(3.21,.145,-.375),.041,"b49465")
+	box( - 0.4, 0.94, - 0.506, 7.73, 0.023, 0.02, "ffb65c", true)
+	box( - 0.4, 0.49, -4.43, 9.3, 0.96, 0.78, B)
+	box( - 0.4, 0.98, -4.43, 9.44, 0.064, 0.884, C)
+	block( - 0.4, -4.43, 9.3, 0.8)
+	block(1.71, -9.49, 1.22, 0.72)
+	preload("res://laden/lager.gd").dock(self)
+	for i in 15:
+		box(-4.75 + i * 0.61, 0.5, -4.02, 0.593, 0.85, 0.042, "244b43")
+		box(-4.75 + i * 0.61, 0.81, -3.98, 0.21, 0.022, 0.04, "d6ae6e")
+	for x in [-3.94, 3.14]:
+		for y in [2.0, 2.58]:
+			box(x, y, -4.65, 2.16, 0.064, 0.42, W)
+			box(x, y - 0.04, -4.52, 2.06, 0.013, 0.024, "ffd27e", true)
+			for i in 10:
+				var h = rng.randf_range(0.18, 0.365)
+				pole(x - .9045 + i * 0.201, y + h * 0.5 + 0.04, -4.61, 0.14, h, ["cdae82", "733f26", "f5e6ca", B][i % 4])
+				pole(x - .9045 + i * 0.201, y + h + 0.04, -4.61, 0.15, 0.035, K)
+	board.build(self)
+	for x in [-2.7, 0.15]:
+		detail.machine(x,g)
+		box(x, 1.42, -4.62, 1.27, 0.64, 0.24, "777974")
+		for a in [ - 0.39, 0, 0.39]:
+			detail.group(Vector3(x+a,1.384,-4.2))
+			detail.cup(Vector3(x+a,1.16,-4.186),a!=0,x>0)
+			detail.cup(Vector3(x+a,1.696,-4.31))
+		for s in [-1,1]:
+			for i in 7: box(x+s*.626,1.313+.022*i,-4.066,.028,.009,.011,K)
+	signpost("ESPRESSO", -2.7, 1.94, -4.49, 0.085)
+	signpost("LATTE", 0.15, 1.94, -4.49, 0.085)
+	box(2.72, 1.445, -4.38, 1.52, 0.88, 0.71, "494d50")
+	for j in 2:
+		box(2.72, 1.23 + j * 0.409, -4.0, 1.31, 0.32, 0.052, K)
+		if j==0: block(2.72,-3.85,1.39,.31)
+		var h=1.23+j*.409
+		display.oven(self,h,j)
+		box(2.62,h-.123,-3.864,1.09,.014,.249,"939697")
+		glass(2.62,h-.026,-3.738,1.105,.218,.008)
+		for side in [-1,1]:
+			box(2.62+side*.566,h,-3.86,.039,.315,.267,K)
+			box(2.62,h+side*.138,-3.86,1.12,.047,.269,K)
+		g.rod(Vector3(2.12,h+.106,-3.706),Vector3(3.12,h+.106,-3.706),.032,"bbbbbb")
+		for n in [-1,1]:
+			box(3.274,h+n*.068,-3.86,.119,.136,.213,K)
+			detail.turn(Vector3(3.274,h+n*.068,-3.756),[[42,0],[43,24],[38,32],[0,32]],"d1cbc6",.75,Vector3(PI/2,0,0))
+			box(3.274,h+n*.068+.02,-3.722,.006,.026,.004,K)
+	display.build(self)
+	signpost("BACKOFEN", 2.72, 1.97, -4.49, 0.085)
+	for x in [-.63,2.74]:
+		if x<0: Interior.checkout(g,x,-1)
+		desk.build(self,x)
+	for j in 3:
+		box(-2.39, 1.06 + j * 0.24, -1, 2.28, 0.032, 0.69, K)
+	for x in [-3.5, -1.28]:
+		for z in [ - 0.69, -1.31]: pole(x, 1.3, z, 0.034, 0.51, K)
+	plant(1.71, -1, 1.04, 0.48)
+	entrance = signpost("OFFEN", -1.92, 1.91, 6.102, 0.138, 0, "f8c56d")
+	box(-1.92, 1.91, 6.08, 1.28, 0.4, 0.036, K)
+	for a in [-2.4, -1.46]: pole(a, 2.52, 6.08, 0.015, 0.85, K)
+	lounge()
+	city()
+	g.finish()
+	shop_mats = g.sight
+	add_child(bulbs)
+	g = preload("res://kern/crafts.gd").new(bulbs, true)
+	for j in 3:
+		g.fairy(Vector3(-5.78, 3.54, 0.59 + j * 2.35), Vector3(5.77, 3.54, 0.59 + j * 2.35), 19, 0.66)
+	g.finish()
+	bulbs.add_child(extension_lights)
+	g=preload("res://kern/crafts.gd").new(extension_lights,true)
+	for j in 3:
+		var z=.59+j*2.35
+		g.rod(Vector3(5.77,3.54,z),Vector3(5.77,3.9,z),.022,K)
+		g.fairy(Vector3(5.77,3.54,z),Vector3(11.82,3.54,z),10,.43)
+	g.finish()
+	divider = Node3D.new()
+	add_child(divider)
+	g = preload("res://kern/crafts.gd").new(divider)
+	box(6, 2, 0.5, 0.22, 4, 11, B)
+	for i in 58: box(5.87, 2, -4.87 + i * 0.19, 0.06, 4, 0.068, "815338")
+	wing.build(self)
+	street_lighting()
+
+func allowed(p):
+	if p.x< -90: return wing.bath.room.visible and absf(p.x+100)<2.13 and p.y> -0.65 and p.y<1.53
+	if wing.stairs.visible and wing.Plan.Stairs.inside(p): return wing.Plan.Stairs.allowed(p)
+	if p.x>90:
+		if !wing.gallery.visible or !wing.Plan.allowed_up(p): return false
+		for rect in extra_bounds:
+			if rect.has_point(p): return false
+		return true
+	if p.y<=-9.61 and p.x>0 and p.x<6: return wing.in_store(p)
+	if doors.blocked(p) or wing.blocked(p): return false
+	if p.x< -29 and !zones[0]: return false
+	if p.x>36 and p.y<21.5 and !zones[1]: return false
+	var main = abs(p.x) < 49 and p.y >= 6 and p.y < 21.55
+	var market = p.x > 6.45 and p.x < 41.55 and p.y >= 21.5 and p.y < 45.55
+	var lane = p.x > 16.33 and p.x < 31.67 and p.y > -29.52 and p.y <= 6
+	var cafe = p.y > -4.7 and p.y <= 6 and p.x > -5.7 and p.x < (5.7 if divider.visible else 11.7)
+	var depot=p.y< -5.3 and p.y> -9.61 and p.x>.32 and p.x<5.68
+	var doorway=absf(p.x-5.)<.48 and absf(p.y+5.)<.54
+	var guest_wc=(p.x> -11.49 and p.x< -6.31 and p.y>-.49 and p.y<4.96) or (abs(p.x+6.)<.47 and abs(p.y-2.85)<.5)
+	var team_wc=(p.x>6.31 and p.x<9.08 and p.y> -9.43 and p.y< -5.34) or (abs(p.x-6.)<.49 and abs(p.y+5.73)<.32)
+	if !(guest_wc or team_wc or main or market or lane or cafe or depot or doorway): return false
+	if abs(p.y - 6) < 0.28 and abs(p.x) > 0.78 and (p.x < 16.33 or p.x > 31.67): return false
+	if terrace.visible and abs(p.y - 7.23) < 1.26:
+		for x in [3, 7, 10]:
+			if abs(p.x - x) < 0.8: return false
+	for obj in objects:
+		if obj.get_meta("placed",false) and p.distance_squared_to(Vector2(obj.position.x,obj.position.z))<.32: return false
+	for rect in extra_bounds:
+		if rect.has_point(p): return false
+	for node in furnishings:
+		var centre=node.get_meta("centre",Vector2(100,100))
+		if Build.inside(p-centre,node.get_meta("span",Vector2(.8,1.305))): return false
+	for r in walls:
+		if r.has_point(p): return false
+	return true
+
+func lounge():
+	for z in [-2.8, .4, 4.65]:
+		box(-5.84, 2.1, z, 0.1, 1.9, 1.47, K)
+		box(-5.78, 2.1, z, 0.028, 1.82, 1.39, C)
+		if z < 0:
+			board.talent_board(self)
+			continue
+		var art = MeshInstance3D.new()
+		art.mesh = QuadMesh.new()
+		art.mesh.size = Vector2(1.19, 1.46)
+		art.rotation.y = PI / 2
+		art.position = Vector3(-5.76, 2.15, z)
+		var ink = ShaderMaterial.new()
+		ink.shader = preload("res://print.gdshader")
+		ink.set_shader_parameter("offset", z)
+		art.material_override = ink
+		add_child(art)
+		for side in [-1,1]:
+			box(-5.742,2.15,z+.62*side,.091,1.56,.058,"945e34")
+			box(-5.742,2.15+.757*side,z,.091,.054,1.27,"945e34")
+			box(-5.692,2.15,z+.62*side,.014,1.55,.014,"d4ab65")
+		for i in 3:
+			var d=.18+i*.06
+			g.shape("ball",Vector3(-5.741,1.775+i*.076,z-.25+i*.23),Vector3(.096,d,.48),["173932","295548","496b51"][i],Vector3(-.25,0,0))
+		box(-5.67, 3.21, z, 0.28, 0.053, 0.85, "987546")
+		spot(-5.26, 3.18, z, -43, 90, 1.5)
+	for i in 106:
+		var z=-4.88+i*.103
+		if abs(z-2.85)>.83: box(-5.71,.53,z,.065,1.01,.082,"82573c")
+	for spot_pos in [Vector2(-5.24,-.38),Vector2(5.48,-1.62)]:
+		plant(spot_pos.x,spot_pos.y,0,1.62)
+		block(spot_pos.x,spot_pos.y,.47,.47)
+	for x in [-3.5, 6.5]: glass(x, 1.54, 6, 5 if x < 0 else 11, 2.84, 0.012)
+	for x in [-4, -2, 0, 2, 4]:
+		for z in [-1, 2.8]:
+			pole(x, 2.672, z, 0.44, 0.022, "bf8755")
+			g.ball(Vector3(x, 2.666, z), Vector3(0.34, 0.064, 0.34), "ffedc5", true)
+		spot(x, 2.64, -1, -89, 0, 1.65)
+	for x in [-3.4, 2.6]:
+		spot(x, 3.67, -3.93, -48, 0, 1.7)
+		pole(x, 3.72, -3.93, 0.16, 0.29, K)
+	glass(-2.39, 1.297, - 0.684, 2.19, 0.46, 0.012)
+	for x in [-3.5, -1.28]: glass(x, 1.297, -1, 0.012, 0.46, 0.61)
+	for j in 2:
+		var y = 1.083 + j * 0.24
+		box(-2.39, y + 0.197, - 0.72, 2.16, 0.009, 0.017, "ffdb99", true)
+		if j==1:
+			display.showcase(self)
+			continue
+		for i in 7:
+			var x=-3.29+i*.298
+			pole(x,y,-1,.265,.013,C)
+			detail.cake(Vector3(x,y+.007,-1),g,i)
+	for x in [-2.7, 0.15]:
+		for j in 39: box(x - 0.57 + j * 0.03, 1.156, -4.24, 0.014, 0.009, 0.29, "aaadaf")
+	for x in [-3.72, -1.31, 1.28]:
+		pole(x, 1.039, -4.3, 0.378, 0.043, K)
+		pole(x, 1.284, -4.38, 0.232, 0.476, "353536")
+		detail.grinder(x,g)
+		signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84")
+		box(x, 1.38, -4.22, 0.13, 0.109, 0.21, K)
+	for x in [-3.94, 3.14]:
+		for y in [2.0, 2.58]:
+			for i in 10:
+				var a = x - .9045 + i * 0.201
+				pole(a, y + 0.137, -4.61, 0.143, 0.098, "e9d8b8")
+				g.shape("pack"+str(i%6),Vector3(a,y+.14,-4.536),Vector3(.089,.12,1),"ffffff")
+func spot(x, y, z, vertical, angle, energy):
+	var l = SpotLight3D.new()
+	l.position = Vector3(x, y, z)
+	l.rotation_degrees = Vector3(vertical, angle, 0)
+	l.spot_range = 4
+	l.spot_angle = 38
+	l.spot_angle_attenuation = 1.28
+	l.light_color = Color("ffd19a")
+	l.light_energy = energy
+	add_child(l)
+
+func business(s, b, w, food, order_name, total):
+	extension_lights.visible=bool(s.level)
+	for j in hands.size(): hands[j].rotation.z=-TAU*s.minute/[720.,60.][j]
+	var hour=clampf((s.minute-480.)/720.,0.,1.)
+	daylight.rotation_degrees=Vector3(-19.-sin(hour*PI)*32.,-44.+hour*96.,0)
+	var look = [s.brand, s.theme, s.evening, s.strings, s.open]
+	if look != last_look:
+		last_look = look
+		for mat in shop_mats: mat.set_shader_parameter("venue", s.theme)
+		daylight.light_energy = 0.17 if s.evening else 1.28
+		daylight.light_color = Color("b1c9ff" if s.evening else "ffebc8")
+		sky_env.ambient_light_color = Color("b9bfd7" if s.evening else "f5e8da")
+		sky_env.ambient_light_energy = 0.24 if s.evening else 0.32
+		sky_env.sky.sky_material.sky_top_color = Color("14172d" if s.evening else "3975ae")
+		sky_env.sky.sky_material.sky_horizon_color = Color("b77562" if s.evening else "bad8e9")
+		sky_env.fog_light_color = Color("5d5364" if s.evening else "848484")
+		for light in lights: light.visible = s.evening
+		entrance.text = "OFFEN" if s.open else "GESCHLOSSEN"
+		entrance.pixel_size = (0.138 if s.open else 0.093) / 84.0
+		bulbs.visible = s.strings
+		exterior_title.text = s.brand.to_upper()
+		tabs[1].text = s.brand.to_upper()
+	desk.refresh(s)
+	display.update(s,food)
+	display.update_case(self,s,b,food)
+	board.update(s,b,food)
+	board.progress(s)
+	var screen = s.brand.to_upper() if s.open else "GESCHLOSSEN"
+	if s.open and s.time>=s.arrive:
+		screen = "%s\n%d €   /   %s" % [order_name.to_upper().replace(" + ","\n+ "), total, "BEREIT" if s.stock[w] else "BESTELLUNG"]
+	if screen != last_guest:
+		# Both sides of the till show the same current basket.
+		for label in [register,tabs[0]]:
+			label.pixel_size = (0.033 if screen.count("\n")>1 or screen.length()>18 else 0.043)/84.
+			label.text=screen
+		last_guest = screen
+
+func arrange(s,guests):
+	zones=[s.permits[0],s.permits[1]]
+	var key=str(s.layout)+str(zones)+str(s.furniture)+str(s.free_pos)+str(s.turns)+str(s.table_pos)+str(s.table_rot)
+	if key==layout_key: return
+	layout_key=key
+	for i in objects.size():
+		var loc=s.furniture[i]
+		var n=objects[i]
+		n.visible=loc>=0
+		n.set_meta("placed",n.visible)
+		if loc>=0:
+			var pt=Catalog.point(s,i)
+			n.position=Vector3(pt.x,0,pt.y)
+			n.rotation.y=[PI,PI,PI/2,-PI/2,PI/2,-PI/2,0.][loc]+s.turns[i]*PI/2
+	for j in 4:
+		var index=[0,2,1,3][j]
+		var side=-1 if j<2 else 1
+		var point=Vector2(side*(4.+s.layout[index]*.25),1.32 if j%2==0 else 4.37)
+		if index in [0,2]: point.x=-3.68-s.layout[index]*.25
+		if s.table_pos[index]!=null: point=s.table_pos[index]
+		var angle=s.table_rot[index]*PI/2
+		furnishings[j].rotation.y=angle
+		furnishings[j].position=Vector3(point.x,0,point.y)-Build.origin(index).rotated(Vector3.UP,angle)
+		furnishings[j].set_meta("span",Build.span(s.table_rot[index]))
+		guests.angles[index]=angle
+		furnishings[j].set_meta("centre",point)
+		guests.TABLES[index]=point
+		guests.dishes[index].position=Vector3(point.x,.785,point.y)+Vector3(0,0,-.29).rotated(Vector3.UP,angle)

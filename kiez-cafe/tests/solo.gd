@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Progress = preload("res://progress.gd")
+const Progress = preload("res://ausbau/progress.gd")
 
 func _initialize():
     run.call_deferred()

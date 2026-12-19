@@ -40,7 +40,7 @@ func run():
 	s.time+=10.
 	g.guests.update_dishes(s)
 	assert(!g.guests.meals[0] and g.guests.dishes[0].visible)
-	var mesh=preload("res://kanten.gd").mesh()
+	var mesh=preload("res://kern/kanten.gd").mesh()
 	assert(mesh.surface_get_array_len(0)==96)
 	assert(mesh.surface_get_array_index_len(0)==324)
 	print("MODELLE OK")

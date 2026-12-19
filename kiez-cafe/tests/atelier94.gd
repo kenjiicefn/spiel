@@ -1,5 +1,5 @@
 extends SceneTree
-const Bath=preload("res://bad.gd")
+const Bath=preload("res://ausbau/bad.gd")
 func _initialize(): run.call_deferred()
 func run():
 	var g=load("res://game.tscn").instantiate()

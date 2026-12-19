@@ -1,0 +1,384 @@
+extends RefCounted
+const Ausbau=preload("res://ausbau/ausbau.gd")
+const Service=preload("res://spielsystem/service.gd")
+
+const RangeShop=preload("res://spielsystem/sortiment.gd")
+const Progress = preload("res://ausbau/progress.gd")
+const PLANS=[
+	["Westend","Röstdepot bei −36 m · 40 Bohnen für 12 €",4,90],
+	["Osttor","Molkerei bei +42 m · 35 Milch für 10 €",6,140],
+	["Lea · Reinigung","Räumt alle 20 s einen Tisch ab · 1 €",5,130],
+	["Jan · Vertrieb","Versendet fertige Stadtaufträge · 5 €",9,260],
+	["Kühlhaus","Zwei Milch extra je Milcheinkauf",3,75],
+	["Hausmischung","Espresso und Latte bringen je 2 € mehr",8,220]]
+const ING = ["Bohnen", "Milch", "Teig", "Käse"]
+const RECIPE = [[0], [0, 1], [2], [2, 3],[2,1],[2,0],[2,1,3],[2,1,0],[2],[2,3],[2,1],[2,0],[1],[1,0],[2],[2,3],[1],[1,0],[2,3],[2,1,3]]
+const PACKS = [
+	["Wochenkorb", 18, [12, 6, 8, 4]], 
+	["Hausröstung", 9, [16, 0, 0, 0]], 
+	["Frische Milch", 6, [0, 12, 0, 0]], 
+	["Backstube", 9, [0, 0, 14, 6]], 
+	["Große Lieferung", 39, [30, 18, 24, 12]],["Teiglinge",5,[0,0,9,0]],["Bergkäse",5,[0,0,0,10]],["Latte-Set",14,[14,14,0,0]]]
+const TEAM = [
+	["Mika", "Einkauf", 3, 32, "Bestellt bei knappem Vorrat und räumt Pakete ein. 2 € je Lieferung."], 
+	["Noa", "Barista", 7, 65, "Bereitet die aktuelle Bestellung zu. 1 € pro Zubereitung."], 
+	["Sam", "Service", 12, 99, "Kassiert fertige Bestellungen. 1 € pro Verkauf."]]
+const EXPAND = [
+	[7, "Kontaktgrill", "Toast für 8 € freischalten", 35, "oven"], 
+	[8, "Profigeräte", "Zubereitungszeiten halbieren", 50, "fast"], 
+	[6, "Nebenraum", "66 m² mehr Platz · +2 € pro Gast", 85, "level"], 
+	[9, "Doppelportion", "Zwei Produkte je Rezept", 95, "bulk"], 
+	[10, "Premiumkarte", "Neue Preise · +2 € pro Gast", 70, "tips"], 
+	[13, "Sommerterrasse", "Drei Außentische · +3 € pro Gast", 110, "terrace"]]
+const ROUTE = [Vector3(4.94,0,-8.18),Vector3(5,0,-5),Vector3(4.78,0,-2.61), Vector3(4.55, 0, - 0.17), Vector3(2.1, 0, 0.68), Vector3(1.0, 0, 4.1), Vector3(0.32, 0, 5.55), Vector3(0.22, 0, 6.8), Vector3(-1.16, 0, 6.82)]
+const TRIP = 10.0
+var game
+func _init(parent):
+	game = weakref(parent)
+func defaults():
+	return {"table_rot":[0,0,0,0],"table_pos":[null,null,null,null],"free_pos":[Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO],"turns":[0,0,0,0,0,0],"licences":[false,false,false,false],"furnishing":-1,"furniture":[-2,-2,-2,-2,-2,-2],"special_sales":[0,0,0,0],"requested":0,"cargo":[0,0,0,0],"package_name":"","permits":[false,false,false,false,false,false],"sweep":0.,"dispatch":0.,"layout":[0,0,0,0],"day":1,"minute":480.0,"arrive":6.0,"skills": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "xp_credit": 0, "selects": [0, 0, 0, 0], "precision": [false, false, false, false], "lengths": [0.0, 0.0, 0.0, 0.0], "attempt": [false, false, false, false], "quality": 0, "carrier": 0, "courier_until": -100.0, "brand": "Kiez / Kaffee", "theme": 0, "evening": false, "strings": false, "tables": [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], "visits": [[], [], [], [], [], [], [], [], [], [], [], []], "cleared": 0, "pantry": [9, 5, 6, 3], "crew": [0, 0, 0], "shipment": -1, "arrival": 0.0, "pickup": -1.0, "delivery_count": 0, "payroll": 0, "expenses": 0, "sales": 0, "bonus": 0, "shift": 1, "daily": 0, "report": [], "next_brew": 0.0, "next_sale": 0.0, "manual": 0, "staff_tasks": [0, 0, 0], "waiting": 0.0, "rush": 0, "pricing": 1}
+func missing(s, i):
+	for j in RECIPE[i]:
+		if s.pantry[j] <= 0: return j
+	return -1
+func add_stock(s, units):
+	for j in 4: s.pantry[j] += units[j]
+	if s.permits[4] and units[1]>0: s.pantry[1]+=2
+func charge(s, amount):
+	s.money -= amount
+	s.expenses += amount
+func wage(s, i, cost):
+	s.money -= cost
+	s.payroll += cost
+	s.staff_tasks[i] += 1
+func quote(cart):
+	var pack=["Sammelbestellung",0,[0,0,0,0]]
+	for i in cart.size():
+		pack[1]+=PACKS[i][1]*cart[i]
+		for j in 4: pack[2][j]+=cart[i]*PACKS[i][2][j]
+	return pack
+func request(s,index,cart=[]):
+	if s.shipment != -1: return "Eine Lieferung ist schon unterwegs oder liegt bereit."
+	if cart.size():
+		if cart.size()!=PACKS.size(): return "Ungültige Artikel"
+		for n in cart:
+			if typeof(n)!=TYPE_INT or n<0 or n>9: return "Ungültige Menge"
+		if cart[4] and !s.skills[6]: return "Großhandel gesperrt"
+	var pack=quote(cart) if cart.size() else PACKS[index]
+	if pack[1]<=0: return "Warenkorb leer"
+	if s.money < pack[1]: return "Nicht genug Geld für diese Bestellung"
+	charge(s, pack[1])
+	s.shipment = index
+	s.cargo=pack[2].duplicate()
+	s.package_name=pack[0]
+	var seconds = 6 if s.skills[7] else 12
+	s.arrival = s.time + seconds
+	s.courier_until = s.arrival + 9.0
+	return pack[0] + " bestellt   ·   Ankunft in %d s" % seconds
+func receive(s):
+	if s.shipment < 0 or s.time < s.arrival: return "Noch keine Lieferung vor der Tür"
+	var pack=[s.package_name,0,s.cargo]
+	add_stock(s, pack[2])
+	for j in 4:
+		if pack[2][j]: s.pantry[j] += s.skills[14]+(2 if s.projects[0] else 0)+(6 if j==2 and s.projects[2] else 0)
+	if s.furnishing>=0:
+		s.furniture[s.furnishing]=-1
+		s.furnishing=-1
+	s.carrier = 0
+	s.shipment = -1
+	s.empties+=1
+	s.delivery_count += 1
+	return pack[0] + " eingeräumt"
+func hire(s, k):
+	var member = TEAM[k]
+	if s.crew[k] > 0:
+		if k == 0 and s.pickup >= 0: return "Mika ist noch unterwegs"
+		s.crew[k] = 3 - s.crew[k]
+		return member[0] + (" arbeitet wieder" if s.crew[k] == 1 else " macht Pause")
+	if !s.skills[k]: return "Zuerst auf der Tafel freischalten"
+	if s.day<[2,4,7][k]: return "Einstellung ab Tag %d"%[2,4,7][k]
+	if s.money < member[3]: return "Nicht genug Geld für die Einstellung"
+	charge(s, member[3])
+	s.crew[k] = 1
+	return member[0] + " gehört jetzt zum Team"
+func brew(s, i):
+	if i>=8:
+		if !Ausbau.station(s,i): return "Gerät zuerst kaufen"
+		if s.jobs[i^1]>0: return "Gerät belegt"
+	if i==2 or (i>=4 and i<8):
+		for baking in [2,4,5,6,7]:
+			if s.jobs[baking]>0 and ((baking<6)==(i<6)): return "Ofenfach belegt"
+	if i>=4 and i<8 and !s.licences[i-4]: return "Rezept zuerst freischalten"
+	if i == 3 and !s.oven: return "Kontaktgrill fehlt"
+	if s.jobs[i] > 0:
+		if i >= 2 or s.attempt[i]: return "Wird bereits zubereitet"
+		s.attempt[i] = true
+		var point = 1.0 - s.jobs[i] / maxf(0.01, s.lengths[i])
+		if point >= 0.5 and point <= 0.82:
+			s.precision[i] = true
+			return "Perfekte Extraktion   ·   +2 € beim Verkauf"
+		return "Standardextraktion   ·   Die Maschine läuft weiter"
+	var j = missing(s, i)
+	if j >= 0: return ING[j] + " fehlt   ·   Einkauf im Cafébüro"
+	for ing in RECIPE[i]: s.pantry[ing] -= 1
+	s.jobs[i] = (2.0 if i < 2 else 4.0) * (0.5 if s.fast else 1.0)
+	s.jobs[i] *= 1.0 - 0.03 * s.skills[13]
+	if i>=8:
+		s.jobs[i]=[9.,5.,6.,8.,4.,6.][int((i-8)/2)]*(.7 if s.projects[3] else 1.)
+	s.lengths[i] = s.jobs[i]
+	s.precision[i] = false
+	s.attempt[i] = false
+	return game.get_ref().FOOD[i] + " in Arbeit"
+func income(s, w):
+	return floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
+func interval(s):
+	return [2.4, 4.0, 7.0][s.pricing]
+func sell(s, auto, card=false, kiosk=false):
+	var g = game.get_ref()
+	if !s.open or s.time<s.arrive: return "Der nächste Gast kommt gleich"
+	var w = g.wanted()
+	var items = g.basket()
+	if !s.stock[w]: return g.FOOD[w] + " fehlt"
+	var amount = g.offer()
+	for item in items:
+		s.stock[item] -= 1
+		if item>=4: s.special_sales[item-4]+=1
+		var excellent=s.selects[item]>0
+		if item<2:
+			excellent=not s.cups[item].is_empty() and s.cups[item][0][1]
+			Service.consume(s,item,1)
+		elif excellent: s.selects[item]-=1
+		if excellent:
+			s.quality += 1
+			amount += 2
+	var station=g.Lounge.active(s)
+	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
+	var next_item=s.parallel_item if !g.Lounge.active(s,true).is_empty() else -1
+	if !station.is_empty(): g.Lounge.ready(s,g.Lounge.number(s))
+	s.parallel_item=s.kiosk_tail.pop_front() if next_item>=0 and !s.kiosk_tail.is_empty() else -1
+	if next_item<0: s.kiosk_tail.clear()
+	s.sold += 1
+	g.guests.record(s,w,origin)
+	s.daily += 1
+	s.last = s.time
+	if next_item>=0:
+		# The second guest has already been walking and waiting in parallel.
+		s.requested=next_item
+		s.arrive+=1.
+	else:
+		s.requested=RangeShop.available(s).pick_random()
+		s.arrive=s.time+interval(s)+randf_range(3.,16.)
+	if kiosk:
+		s.kiosk_sales+=1
+		s.rush=0
+	elif !auto:
+		s.manual += 1
+		if s.waiting <= 18:
+			s.rush += 1
+			amount += min(3, s.rush)
+		else: s.rush = 0
+	else:
+		wage(s, 2, 1)
+		s.rush = 0
+	s.waiting = 0.0
+	s.money += amount
+	s.sales += amount
+	if card or auto: s.card+=amount
+	else: s.cash+=amount
+	g.sound.play("sale", 0.54)
+	if s.daily == 10:
+		var reward = 10 + 2 * s.skills[12] + min(s.shift, 10) + s.manual * 2
+		s.money += reward
+		s.bonus += reward
+		s.report = [s.shift, s.sales, s.expenses, s.payroll, reward, s.manual]
+		s.ledger[0]+=s.sales
+		s.ledger[1]+=s.expenses
+		s.ledger[2]+=s.payroll
+		s.ledger[3]+=reward
+		s.daily = 0
+		s.shift += 1
+		s.manual = 0
+		s.sales = 0
+		s.expenses = 0
+		s.payroll = 0
+		g.save()
+		return "Schicht geschafft!   +%d € Bonus" % reward
+	return "Serviert   +%d €" % amount
+func action(s, i, actor = 1):
+	if i>=200 and i<212: return brew(s,i-192)
+	if i>=190 and i<=193: return game.get_ref().guests.clean(s,i-179)
+	if i==180: return sell(s,false,true)
+	if i>=181 and i<=186: return Service.batch(self,s,int((i-181)/3),1+(i-181)%3)
+	if i==187 and s.empties>0 and !s.trash_owner and !s.carrier:
+		s.trash_owner=actor
+		return "Leerkarton zum Container links vor dem Café bringen"
+	if i==188 and s.trash_owner==actor:
+		s.empties-=1
+		s.trash_owner=0
+		return "Karton entsorgt"
+	if i in [187,188]: return "Keine freie Hand oder kein Karton"
+	if i>=80: return RangeShop.action(self,s,i,actor)
+	if i>=72 and i<78:
+		var id=i-72
+		var project=PLANS[id]
+		if actor!=1 or s.permits[id]: return "Nicht verfügbar"
+		if s.day<project[2] or Progress.points(s)<1: return "Tag oder Punkt fehlt"
+		if s.money<project[3]: return "Guthaben zu niedrig"
+		charge(s,project[3])
+		s.permits[id]=true
+		return project[0]+" freigeschaltet"
+	if i in [78,79]:
+		var j=i-78
+		var cost=[12,10][j]
+		if !s.permits[j] or s.money<cost: return "Einkauf nicht möglich"
+		charge(s,cost)
+		add_stock(s,[40,0,0,0] if j==0 else [0,35,0,0])
+		return "Großeinkauf eingeräumt"
+	if i>=64 and i<72:
+		if actor!=1: return "Nur der Host kann umbauen"
+		var j=floori((i-64)/2.)
+		if s.tables[j]>=0: return "Erst den Tisch frei machen"
+		var value=clampi(s.layout[j]+(1 if i%2 else -1),-3,2)
+		var p=Vector2((-1 if j%2==0 else 1)*(4.+value*.25),1.32 if j<2 else 4.37)
+		if j%2==0: p.x+=.32
+		var game_node=game.get_ref()
+		for id in 6:
+			if s.furniture[id]>=0:
+				var pos=RangeShop.point(s,id)
+				if abs(p.x-pos.x)<.96 and abs(p.y-pos.y)<1.43: return "Erst die Deko umstellen"
+		var positions=[game_node.pos]
+		for pose in game_node.poses.values(): positions.append(pose[0])
+		for pt in positions:
+			if abs(p.x-pt.x)<.81 and abs(p.y-pt.y)<1.32: return "Jemand steht im Weg"
+		s.table_pos[j]=null
+		s.table_rot[j]=1 if j%2==0 else 0
+		s.layout[j]=value
+		return "Tischgruppe versetzt"
+	if i >= 48 and i < 64:
+		if actor != 1: return "Nur der Host verteilt Punkte"
+		return Progress.unlock(s, i - 48)
+	var node = Progress.node(i)
+	if node >= 0 and !s.skills[node]: return "Zuerst auf der Tafel freischalten"
+	if i == 46:
+		if s.carrier != actor: return "Kein Paket in der Hand"
+		return receive(s)
+	if i == 47:
+		if s.carrier != actor: return "Kein Paket in der Hand"
+		s.carrier = 0
+		return "Paket steht wieder vor dem Eingang"
+	if i >= 30 and i < 41: return game.get_ref().guests.clean(s, i - 30)
+	if i in [41, 42, 43]:
+		s.theme = i - 41
+		return "Einrichtung aktualisiert"
+	if i == 44:
+		s.evening = !s.evening
+		return "Abendlicht" if s.evening else "Tageslicht"
+	if i == 45:
+		if s.strings: return "Lichterketten sind montiert"
+		if s.money < 24: return "Für die Lichterketten fehlen noch %d €" % (24 - s.money)
+		charge(s, 24)
+		s.strings = true
+		return "Lichterketten montiert"
+	if i < 4: return brew(s, i)
+	if i == 4: return sell(s, false)
+	if i == 5: return request(s, 0)
+	if i == 11:
+		if s.minute>=1200.:
+			Service.expire(s,true)
+			s.day+=1
+			s.minute=480.
+			s.evening=false
+		s.open = !s.open
+		if s.open: s.arrive=s.time+randf_range(5.,11.)
+		return "Geöffnet" if s.open else "Bestellannahme pausiert"
+	if i == 12 or i in [14, 15, 16]: return game.get_ref().trade(i)
+	if i == 17:
+		if s.trash_owner==actor: return "Erst den Karton entsorgen"
+		if s.pickup >= 0: return "Mika übernimmt die Lieferung"
+		if s.carrier or s.shipment < 0 or s.time < s.arrival: return "Keine Lieferung bereit"
+		s.carrier = actor
+		return "Paket aufgenommen   ·   Bring es zum Lagerregal"
+	if i in [18, 19, 20]: return hire(s, i - 18)
+	if i >= 21 and i <= 25: return request(s, i - 21)
+	if i == 26:
+		if s.money >= 6 or s.shipment >= 0 or missing(s, game.get_ref().wanted()) < 0: return "Starthilfe aktuell nicht nötig"
+		add_stock(s, [3, 2, 3, 2])
+		return "Nachbarschaftshilfe   ·   Notvorrat erhalten"
+	if i >= 27 and i <= 29:
+		s.pricing = i - 27
+		return "Preise aktualisiert"
+	for upgrade in EXPAND:
+		if i != upgrade[0]: continue
+		if s[upgrade[4]]: return "Schon eingerichtet"
+		if s.money < upgrade[3]: return "Noch %d € nötig" % (upgrade[3] - s.money)
+		charge(s, upgrade[3])
+		s[upgrade[4]] = true
+		return upgrade[1] + " eingerichtet"
+	return "Unbekannte Aktion"
+func advance(s, dt):
+	var g = game.get_ref()
+	var w = g.wanted()
+	if s.minute<1200.:
+		s.minute=minf(1200.,s.minute+dt)
+		if s.minute>=1110. and s.minute-dt<1110.: s.evening=true
+		if s.minute>=1200.:
+			s.open=false
+			Service.close(s)
+			g.menu("abschluss")
+			g.save()
+	if !s.open or g.Lounge.active(s,true).is_empty():
+		s.parallel_item=-1
+		s.kiosk_tail.clear()
+	elif s.parallel_item<0 and s.arrive-s.time<=4.:
+		var choices=RangeShop.available(s)
+		s.parallel_item=choices.pick_random()
+		for slot in [2,3]:
+			if !g.Lounge.active(s,slot).is_empty(): s.kiosk_tail.append(choices.pick_random())
+	if s.open and s.time>=s.arrive: s.waiting+=dt
+	if s.crew[0] == 1 and !s.carrier:
+		if s.pickup >= 0:
+			if s.time - s.pickup >= TRIP * 2:
+				var result = receive(s)
+				s.staff_tasks[0] += 1
+				s.pickup = -1.0
+				g.message("Mika   ·   " + result)
+		elif s.shipment >= 0 and s.time >= s.arrival and s.money >= 2:
+			s.pickup = s.time
+			s.money -= 2
+			s.payroll += 2
+		elif s.shipment < 0 and s.open and s.money >= 20 and (s.pantry[0] <= 2 or s.pantry[1] <= 1 or s.pantry[2] <= 2 or (s.oven and s.pantry[3] <= 1)):
+			g.message("Mika   ·   " + request(s, 0))
+	if s.open and s.permits[2] and s.time>=s.sweep:
+		for j in s.tables.size():
+			if s.tables[j]>=0 and s.time-s.tables[j]>=23.:
+				g.guests.clean(s,j)
+				s.money-=1
+				s.payroll+=1
+				s.sweep=s.time+20.
+				break
+	if s.open and s.permits[3] and s.time>=s.dispatch:
+		var task=g.job()
+		if s.stock[task[1]]>=task[2]+1:
+			s.money-=5
+			s.payroll+=5
+			s.dispatch=s.time+60.
+			g.message(g.trade(12))
+	if !s.open or s.time<s.arrive: return
+	var pending = g.needs()
+	if s.crew[1] == 1 and s.time >= s.next_brew and pending >= 0 and missing(s, pending) < 0 and s.money >= 1:
+		brew(s, pending)
+		if s.jobs[pending]>0: wage(s, 1, 1)
+		s.next_brew = s.time + 3.0
+	if !g.Lounge.active(s).is_empty():
+		if s.time>=s.arrive+2.5 and s.stock[w]:
+			var result=sell(s,true,true,true)
+			g.message("Terminal   ·   "+result)
+		return
+	if s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5 and s.time >= s.next_sale:
+		s.next_sale = s.time + 5.0
+		var result = sell(s, true)
+		if !s.daily: g.message(result)
+func path_at(t):
+	var f = clampf(t / TRIP, 0.0, 1.0) * (ROUTE.size() - 1)
+	var j = mini(int(f), ROUTE.size() - 2)
+	return ROUTE[j].lerp(ROUTE[j + 1], f - j)
