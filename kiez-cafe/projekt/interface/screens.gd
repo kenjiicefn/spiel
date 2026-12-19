@@ -72,11 +72,11 @@ func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 		var tone = Color(color)
 		if k == "pressed": tone = tone.darkened(0.24)
 		if k == "hover": tone = tone.darkened(0.1) if light else tone.lightened(0.19)
-		if k == "hover" and color==PAPER: tone=Color("e1edf6")
+		if k == "hover" and color==PAPER: tone=Color("f1e4cb")
 		if k == "disabled": tone = Color("eae8df")
 		a.add_theme_stylebox_override(k, style(tone, 6))
 		a.add_theme_color_override("font_" + ("" if k == "normal" else k + "_") + "color", Color("737b74" if k == "disabled" else (INK if light else PAPER)))
-	a.focus_mode = Control.FOCUS_NONE
+	a.focus_mode = Control.FOCUS_ALL if !off else Control.FOCUS_NONE
 	a.disabled = off
 	a.mouse_default_cursor_shape = CURSOR_ARROW if off else CURSOR_POINTING_HAND
 	a.pressed.connect(cb)
@@ -93,6 +93,8 @@ func clear():
 	status = null
 var category=0
 var dish=-1
+var ticket=[]
+var card_page=0
 func open(name):
 	if name=="terminal": dish=-1
 	choice = -1
@@ -100,12 +102,15 @@ func open(name):
 	if name=="home": cart.fill(0)
 	if name == "journal":
 		selected = g.destination if g.destination >= 0 else (12 if g.state.shipment >= 0 else (13 if g.pos.y > 6 else g.job()[0]))
-	if name=="pay": customer=g.state.sold
+	if name=="pay":
+		customer=g.state.sold
+		ticket.clear()
+		card_page=0
 	if name == "market": selected_market = g.target
 	refresh()
 func key():
 	var s = g.state
-	return str([s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var selected_machine=0
 var site_message=""
 func refresh():
@@ -475,7 +480,7 @@ func update_time():
 
 func step(dt):
 	if g.page=="desktop" and is_instance_valid(desk_time): update_time()
-	if g.page=="terminal" and signature!=key(): refresh()
+	if g.page in ["terminal","coffee","pay"] and signature!=key(): refresh()
 	if g.page=="pay" and (customer!=g.state.sold or !g.state.open or !g.state.stock[g.wanted()]): g.resume()
 	if g.page in ["atelier","terminal"] and is_instance_valid(display_model):
 		display_model.rotation.y=.35+.55*sin(g.tick*.62)
@@ -514,13 +519,13 @@ func _draw():
 	if g.lesson.active and s.sold:
 		text="Testgast bedient"
 		info="Einnahmen    +%d €"%s.sales
-	draw_style_box(style("13222bec", 8), Rect2(25, 23, 373, 99))
+	draw_style_box(style("233a31f5", 8), Rect2(25, 23, 373, 99))
 	draw_rect(Rect2(25,31,4,83),Color(GOLD if wait<=0 and s.open else MINT))
-	tag(48, 31, 244, 41, text, PAPER, 21 if text.length() > 14 else 26)
+	tag(48, 31, 244, 41, text, PAPER, clampi(int(410.0/maxi(1,text.length())),13,25))
 	tag(48, 75, 324, 33, info, col, 17)
 	if s.open and wait<=0: tag(299, 35, 89, 34, "%d €" % g.offer(), GOLD, 21)
 	var x = size.x - 364
-	draw_style_box(style("13222bec", 8), Rect2(x, 23, 338, 108))
+	draw_style_box(style("233a31f5", 8), Rect2(x, 23, 338, 108))
 	tag(x + 18, 31, 140, 38, "%d €" % s.money, GOLD, 24)
 	tag(x + 143, 33, 196, 37, "Tag %d   ·   %02d:%02d" % [s.day,int(s.minute/60),int(s.minute)%60], PAPER, 17)
 	draw_style_box(style("3b5b51", 4), Rect2(x + 18, 110, 300, 6))
@@ -802,6 +807,8 @@ func build_hud():
 	draw_string(F,Vector2(475,627),msg,HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
 	var controls="Tab   Wohnstudio      /      B   Beenden"
 	if b.held>=0:
+		if id>=10 and b.has_method("finish_name"):
+			tag(482,547,530,38,"F   Oberfläche   /   "+b.finish_name(),GOLD,19)
 		controls="E   Platzieren      /      R oder Mausrad   Drehen      /      Esc   Abbrechen"
 		if id<6 or id>=10: controls+="      /      X   Einlagern"
 	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
@@ -885,10 +892,82 @@ func check_admin(field):
 	if field.text=="KIEZ-088": g.Service.admin(g)
 	else: g.message("Falscher Code")
 
+func ticket_pick(id):
+	if id<0:
+		ticket.pop_back()
+	else:
+		ticket.append(id)
+	refresh()
+
+func turn_card(delta):
+	card_page+=delta
+	refresh()
+
+func checkout_ticket(method):
+	if customer!=g.state.sold or !g.state.open or !g.state.stock[g.wanted()]:
+		g.resume()
+		return
+	var order=g.basket()
+	var chosen=ticket.duplicate()
+	order.sort()
+	chosen.sort()
+	if order!=chosen:
+		g.message("Der Bon stimmt nicht mit der Bestellung überein")
+		return
+	cook(method)
+
+func till():
+	var s=g.state
+	var ids=Shop.available(s)
+	var pages=ceili(ids.size()/12.)
+	card_page=clampi(card_page,0,pages-1)
+	box(65,62,1310,686,"503627",12)
+	box(76,73,1288,664,BG,8)
+	txt("An der Theke",112,94,550,58,36).add_theme_font_override("font",SERIF)
+	txt("Vorrat je Sorte",114,151,430,33,18,SOFT)
+	if pages>1:
+		btn("‹",622,109,55,48,turn_card.bind(-1),INK,24,card_page==0)
+		txt("%d / %d"%[card_page+1,pages],678,109,100,48,19,INK,1)
+		btn("›",780,109,55,48,turn_card.bind(1),INK,24,card_page+1>=pages)
+	for n in mini(12,ids.size()-12*card_page):
+		var id=ids[n+12*card_page]
+		var x=110+370*(n%2)
+		var y=200+80*floori(n/2.)
+		var left=s.stock[id]-ticket.count(id)
+		var off=left<=0 or ticket.size()>=g.basket().size()
+		btn("",x,y,354,68,ticket_pick.bind(id),PAPER,19,off)
+		txt(g.FOOD[id],x+15,y,276,68,18,SOFT if off else INK)
+		txt("× %d"%maxi(0,left),x+284,y,55,68,18,SOFT if off else GREEN,2)
+	box(862,101,469,603,PAPER,4)
+	for n in 28: box(869+n*16,699,8,9,BG,4)
+	txt("BON   /   %03d"%(customer+1),890,124,300,36,17,SOFT)
+	btn("×",1256,116,49,44,g.resume,BG,24)
+	txt(g.order_name(),890,166,408,82,23,INK,0,true)
+	box(890,256,410,2,"d6c6ab",0)
+	txt("Deine Auswahl",890,272,236,42,19,GREEN)
+	btn("Zurücknehmen",1135,272,164,42,ticket_pick.bind(-1),BG,16,ticket.is_empty())
+	if ticket.is_empty(): txt("Links die Artikel antippen",890,331,405,47,19,SOFT)
+	for i in ticket.size(): txt("1 × "+g.FOOD[ticket[i]],890,329+43*i,408,42,20)
+	var full=ticket.size()==g.basket().size()
+	var order=g.basket()
+	var chosen=ticket.duplicate()
+	chosen.sort()
+	order.sort()
+	var ok=chosen==order
+	if full and !ok: txt("Bitte Auswahl prüfen",890,421,407,38,19,"9d432b")
+	box(890,474,410,2,"d6c6ab",0)
+	txt("Gesamt",890,490,190,57,22)
+	txt("%d €"%g.offer(),1080,490,216,57,33,GREEN,2)
+	btn("Bar kassieren",890,571,196,76,checkout_ticket.bind(4),GOLD,18,!ok)
+	btn("Karte",1100,571,199,76,checkout_ticket.bind(180),GREEN,18,!ok)
+
 func counter_page(name):
+	if name=="pay":
+		till()
+		return
 	var s=g.state
 	box(336,114,768,582,BG,22)
-	txt({"coffee":"Menge wählen","pay":"Kasse","oven":"Backstube","admin":"Testcafé","abschluss":"Tagesabschluss"}[name],380,142,670,60,35)
+	txt({"coffee":"Kaffeestation","pay":"Kasse","oven":"Backstube","admin":"Testcafé","abschluss":"Tagesabschluss"}[name],380,142,670,60,35)
 	btn("Schließen",380,613,680,52,g.resume if g.playing else g.leave,"e2ebe3")
 	match name:
 		"admin":
@@ -901,15 +980,15 @@ func counter_page(name):
 			field.grab_focus()
 		"coffee":
 			var id=g.target
+			if s.get("on_tray",[false,false])[id]:
+				txt("%s   ·   %d im Vorrat"%[g.FOOD[id],s.stock[id]],380,234,665,60,24)
+				txt("Stell die Tassen zur Seite, bevor du neu brühst.",380,302,665,55,20,SOFT)
+				btn("Tassen abstellen",380,405,680,72,cook.bind(id))
+				return
 			txt(g.FOOD[id]+"   /   Heiß für 3 Spielstunden",380,224,670,52,22)
 			for i in (1 if g.lesson.active else 3):
 				var count=(i+1)*(2 if s.bulk else 1)
 				btn("%d × %s"%[count,g.FOOD[id]],380,311+i*81,680,66,cook.bind(181+id*3+i))
-		"pay":
-			txt(g.order_name(),380,227,675,60,26)
-			txt("%d €"%g.offer(),380,294,675,85,54,GREEN)
-			btn("Bar kassieren",380,435,327,76,cook.bind(4),GOLD)
-			btn("Karte akzeptieren",728,435,332,76,cook.bind(180))
 		"oven":
 			var k=0
 			for i in Shop.available(s):
@@ -932,7 +1011,17 @@ func counter_page(name):
 			if r.is_empty(): return
 			var result=r[1]+r[4]-r[2]-r[3]
 			var lines=["Tag %d   ·   %d kalte Getränke entsorgt"%[r[0],r[5]],"Bar %d €     Karte inkl. Service %d €"%[r[6],r[7]],"Einnahmen inkl. Aufträge und Trinkgeld    %d €"%r[1],"Schichtboni    +%d €"%r[4],"Einkauf und Ausbau    −%d €"%r[2],"Löhne    −%d €"%r[3],"Ergebnis    %+d €"%result]
-			for i in lines.size(): txt(lines[i],380,217+i*52,670,50,24 if i==6 else 20,GREEN if i==6 else INK)
+			for i in lines.size(): txt(lines[i],380,206+i*38,670,38,22 if i==6 else 18,GREEN if i==6 else INK)
+			var rater=s.get("last_reviews",[0])
+			box(378,481,680,113,INK,7)
+			if !rater[0]:
+				txt("Heute noch keine Gästebewertungen",395,514,645,43,20,PAPER,1)
+			else:
+				var avg=float(rater[1]+rater[2]+rater[3]+rater[4])/(4*rater[0])
+				txt("Gästestimmen   ·   %d Bons   ·   %.1f / 5"%[rater[0],avg],398,487,635,35,19,GOLD)
+				for i in 4:
+					var title=["Einrichtung","Wartezeit","Wohlbefinden","Musik"][i]
+					txt("%s   %.1f / 5"%[title,float(rater[i+1])/rater[0]],398+i%2*325,524+floori(i/2.)*31,318,30,17,PAPER)
 
 var inventory_page=0
 func furniture_page(index):
