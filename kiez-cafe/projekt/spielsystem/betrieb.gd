@@ -97,11 +97,12 @@ func hire(s, k):
 		return member[0] + (" arbeitet wieder" if s.crew[k] == 1 else " macht Pause")
 	if !s.skills[k]: return "Zuerst auf der Tafel freischalten"
 	if s.day<[2,4,7][k]: return "Einstellung ab Tag %d"%[2,4,7][k]
-	if s.money < member[3]: return "Nicht genug Geld für die Einstellung"
-	charge(s, member[3])
+	var fee=member[3]+(s.stars[k]-1)*20
+	if s.money < fee: return "Nicht genug Geld für die Einstellung"
+	charge(s,fee)
 	s.crew[k] = 1
 	return member[0] + " gehört jetzt zum Team"
-func brew(s, i):
+func brew(s, i, automatic=false):
 	if i>=8:
 		if !Ausbau.station(s,i): return "Gerät zuerst kaufen"
 		if s.jobs[i^1]>0: return "Gerät belegt"
@@ -126,6 +127,10 @@ func brew(s, i):
 	s.jobs[i] *= 1.0 - 0.03 * s.skills[13]
 	if i>=8:
 		s.jobs[i]=[9.,5.,6.,8.,4.,6.][int((i-8)/2)]*(.7 if s.projects[3] else 1.)
+	if automatic:
+		s.jobs[i]*=1.-.07*(s.stars[1]-1)
+		s.silent_jobs[i]=true
+	else: s.silent_jobs.erase(i)
 	s.lengths[i] = s.jobs[i]
 	s.precision[i] = false
 	s.attempt[i] = false
@@ -188,7 +193,7 @@ func sell(s, auto, card=false, kiosk=false):
 	s.sales += amount
 	if card or auto: s.card+=amount
 	else: s.cash+=amount
-	g.sound.play("sale", 0.54)
+	if !auto: g.sound.play("sale", 0.54)
 	if s.daily == 10:
 		var reward = 10 + 2 * s.skills[12] + min(s.shift, 10) + s.manual * 2
 		s.money += reward
@@ -208,6 +213,12 @@ func sell(s, auto, card=false, kiosk=false):
 		return "Schicht geschafft!   +%d € Bonus" % reward
 	return "Serviert   +%d €" % amount
 func action(s, i, actor = 1):
+	if i==230: return preload("res://spielsystem/sauber.gd").hire(s,actor)
+	if i>=231 and i<=234 and actor==1:
+		var role=i-231
+		if (role==3 and s.care) or (role<3 and s.crew[role]): return "Bereits eingestellt"
+		s.stars[role]=s.stars[role]%5+1
+		return "Qualifikation: %d / 5"%s.stars[role]
 	if i>=200 and i<212: return brew(s,i-192)
 	if i>=190 and i<=193: return game.get_ref().guests.clean(s,i-179)
 	if i==180: return sell(s,false,true)
@@ -343,7 +354,7 @@ func advance(s, dt):
 	if s.open and s.time>=s.arrive: s.waiting+=dt
 	if s.crew[0] == 1 and !s.carrier:
 		if s.pickup >= 0:
-			if s.time - s.pickup >= TRIP * 2:
+			if s.time - s.pickup >= TRIP * 2-.8*(s.stars[0]-1):
 				var result = receive(s)
 				s.staff_tasks[0] += 1
 				s.pickup = -1.0
@@ -354,8 +365,10 @@ func advance(s, dt):
 			s.payroll += 2
 		elif s.shipment < 0 and s.open and s.money >= 20 and (s.pantry[0] <= 2 or s.pantry[1] <= 1 or s.pantry[2] <= 2 or (s.oven and s.pantry[3] <= 1)):
 			g.message("Mika   ·   " + request(s, 0))
+	preload("res://spielsystem/sauber.gd").step(g,s,dt)
 	if s.open and s.permits[2] and s.time>=s.sweep:
 		for j in s.tables.size():
+			if !s.care_job.is_empty() and s.care_job[0]==j: continue
 			if s.tables[j]>=0 and s.time-s.tables[j]>=23.:
 				g.guests.clean(s,j)
 				s.money-=1
@@ -372,16 +385,16 @@ func advance(s, dt):
 	if !s.open or s.time<s.arrive: return
 	var pending = g.needs()
 	if s.crew[1] == 1 and s.time >= s.next_brew and pending >= 0 and missing(s, pending) < 0 and s.money >= 1:
-		brew(s, pending)
+		brew(s,pending,true)
 		if s.jobs[pending]>0: wage(s, 1, 1)
-		s.next_brew = s.time + 3.0
+		s.next_brew = s.time + 3.0-.35*(s.stars[1]-1)
 	if !g.Lounge.active(s).is_empty():
 		if s.time>=s.arrive+2.5 and s.stock[w]:
 			var result=sell(s,true,true,true)
 			g.message("Terminal   ·   "+result)
 		return
-	if s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5 and s.time >= s.next_sale:
-		s.next_sale = s.time + 5.0
+	if s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5-.25*(s.stars[2]-1) and s.time >= s.next_sale:
+		s.next_sale = s.time + 5.0-.65*(s.stars[2]-1)
 		var result = sell(s, true)
 		if !s.daily: g.message(result)
 func path_at(t):

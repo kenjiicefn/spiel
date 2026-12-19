@@ -8,6 +8,7 @@ const BOX = Vector2(3.2,-6.0)
 const LIFE = 180.0
 
 static func init(s):
+	preload("res://spielsystem/sauber.gd").init(s)
 	preload("res://ausbau/ausbau.gd").prepare(s)
 	if !s.has("wc_open"):
 		s.wc_open=[true,true,true,true]
@@ -115,6 +116,8 @@ static func admin_base(g):
 static func admin(g):
 	admin_base(g)
 	var s=g.state
+	s.care=1
+	s.stars.fill(5)
 	s.menu_tv=true
 	s.bath.fill(3)
 	s.extra=[
