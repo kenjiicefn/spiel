@@ -43,8 +43,11 @@ func build(city):
 	cover.box(Vector3(11.15,1.37,-5),Vector3(1.5,2.74,.2),"9c8270")
 	cover.finish()
 	var shell=preload("res://kern/crafts.gd").new(annex,true)
-	for x in [9.58,15.6]:
+	for x in [15.6]:
 		shell.box(Vector3(x,2,-8.25),Vector3(.14,4,6.5),"31594e")
+	for piece in [[-10.825,1.35],[-6.78,3.56]]:
+		shell.box(Vector3(9.58,2,piece[0]),Vector3(.14,4,piece[1]),"31594e")
+	shell.box(Vector3(9.58,3.35,-9.355),Vector3(.14,1.3,1.59),"31594e")
 	for y in [-.086,3.98]:
 		shell.box(Vector3(12.6,y,-8.25),Vector3(6,.16,6.5),"776e60")
 	shell.box(Vector3(12.6,2,-11.5),Vector3(6,4,.14),"38584e")
