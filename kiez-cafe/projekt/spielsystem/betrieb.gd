@@ -160,6 +160,7 @@ func sell(s, auto, card=false, kiosk=false):
 	if !station.is_empty(): g.Lounge.ready(s,g.Lounge.number(s))
 	s.parallel_item=s.kiosk_tail.pop_front() if next_item>=0 and !s.kiosk_tail.is_empty() else -1
 	if next_item<0: s.kiosk_tail.clear()
+	if s.has("counter_goods"): s.counter_goods.clear()
 	s.sold += 1
 	g.guests.record(s,w,origin)
 	s.daily += 1
@@ -376,6 +377,9 @@ func advance(s, dt):
 		if s.jobs[pending]>0: wage(s, 1, 1)
 		s.next_brew = s.time + 3.0
 	if !g.Lounge.active(s).is_empty():
+		if s.has("counter_goods") and !s.crew[2]:
+			for item in g.basket():
+				if !s.counter_goods.has(item): return
 		if s.time>=s.arrive+2.5 and s.stock[w]:
 			var result=sell(s,true,true,true)
 			g.message("Terminal   ·   "+result)

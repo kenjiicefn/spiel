@@ -41,6 +41,9 @@ static func complete(s,i):
 	var amount=2 if s.bulk else 1
 	if i<2:
 		s.on_tray[i]=true
+		if s.get("single_brew",[false,false])[i]:
+			amount=1
+			s.single_brew[i]=false
 		amount*=s.batch[i]
 		s.batch[i]=1
 		for j in amount: s.cups[i].append([s.time+LIFE,s.precision[i] and j==0])
@@ -48,13 +51,21 @@ static func complete(s,i):
 	s.stock[i]+=amount
 
 static func batch(b,s,i,count):
-	if s.jobs[i]>0: return "Maschine belegt"
+	if !s.has("single_brew"): s.single_brew=[false,false]
+	if s.jobs[i]>0:
+		if count!=1 or !s.single_brew[i]: return "Maschine belegt"
+		for ingredient in b.RECIPE[i]:
+			if s.pantry[ingredient]<1: return "Zu wenig "+b.ING[ingredient]
+		for ingredient in b.RECIPE[i]: s.pantry[ingredient]-=1
+		s.batch[i]+=1
+		return "%d Tassen in Arbeit"%s.batch[i]
 	for ingredient in b.RECIPE[i]:
 		if s.pantry[ingredient]<count: return "Zu wenig "+b.ING[ingredient]
 	var result=b.brew(s,i)
 	if s.jobs[i]>0:
 		for ingredient in b.RECIPE[i]: s.pantry[ingredient]-=count-1
 		s.batch[i]=count
+		s.single_brew[i]=count==1
 	return result
 
 # Record the room as it was when each guest was served.

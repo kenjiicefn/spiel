@@ -184,7 +184,8 @@ static func purchase(g,id,peer,position):
 			break
 	if !nearby: return false
 	var price=g.biz.income(s,id)
-	if s.stock[id]<=0 or s.money<price: return false
+	var reserved=s.get("hands",{}).values().count(id)+s.get("counter_goods",[]).count(id)
+	if s.stock[id]<=reserved or s.money<price: return false
 	s.snack_id=1+s.snack_id%99
 	ready(s,"P%02d"%s.snack_id)
 	g.biz.charge(s,price)
@@ -215,6 +216,9 @@ static func choose(ui,category,id):
 	ui.dish=id
 	ui.refresh()
 
+static func remaining(s,id):
+	return maxi(0,s.stock[id]-s.get("hands",{}).values().count(id)-s.get("counter_goods",[]).count(id))
+
 static func page(ui):
 	var g=ui.g
 	var s=g.state
@@ -222,51 +226,61 @@ static func page(ui):
 	if ui.dish not in items:
 		ui.dish=items[0]
 		for item in items:
-			if s.stock[item]>0:
+			if remaining(s,item)>0:
 				ui.dish=item
 				break
 		for i in GROUPS.size():
 			if ui.dish in GROUPS[i][1]: ui.category=i
 	var selected=ui.dish
 	var total=g.biz.income(s,selected)
-	ui.box(82,42,1276,715,"503427",12)
-	ui.box(92,52,1256,695,"213e35",8)
-	ui.box(124,133,1191,2,"c49862",0)
-	ui.txt("Kiezkaffee",129,62,455,71,41,ui.PAPER).add_theme_font_override("font",preload("res://fonts/serif.ttf"))
-	ui.txt("Die kleine Pause",415,80,330,38,16,ui.GOLD)
-	ui.txt("Guthaben   %d €"%s.money,922,77,280,42,21,ui.MINT,2)
-	ui.btn("×",1256,70,58,51,g.resume,"285049",28)
+	var ink="292521"
+	var paper="fff4da"
+	var red="993b29"
+	var serif=preload("res://fonts/serif.ttf")
+	ui.box(68,40,1304,730,"342c28",12)
+	ui.box(80,52,1280,706,paper,3)
+	ui.box(80,52,1280,105,red,2)
+	for j in 40:
+		ui.box(80+j*32,145,16,12,paper,0)
+		ui.box(96+j*32,157,16,12,red,0)
+	ui.txt("Kiezkaffee",114,56,480,84,48,paper).add_theme_font_override("font",serif)
+	ui.txt("Selbstbedienung",505,76,290,43,21,paper)
+	ui.txt("%d € Guthaben"%s.money,913,74,291,50,21,paper,2)
+	ui.btn("×",1259,72,61,52,g.resume,"742719",29)
 	for i in GROUPS.size():
 		var ids=GROUPS[i][1].filter(func(j): return j in items)
 		var first=-1 if ids.is_empty() else ids[0]
 		for item in ids:
-			if s.stock[item]>0:
+			if remaining(s,item)>0:
 				first=item
 				break
-		ui.btn(GROUPS[i][0],124+i*241,151,228,52,choose.bind(ui,i,first),ui.GOLD if i==ui.category else "284c46",19,first<0)
-	ui.box(124,228,558,487,ui.BG,20)
-	ui.txt(GROUPS[ui.category][0],152,245,449,53,30)
+		var x=107+i*246
+		ui.btn(GROUPS[i][0],x,184,235,48,choose.bind(ui,i,first),red if i==ui.category else ui.BG,18,first<0)
+	ui.box(108,252,569,2,ink,0)
+	ui.txt("Speisekarte",114,262,440,59,34,ink).add_theme_font_override("font",serif)
 	var row=0
 	for id in GROUPS[ui.category][1]:
 		if id not in items: continue
-		var y=313+row*77
+		var y=329+row*79
 		var current=id==selected
-		ui.btn("",147,y,511,68,choose.bind(ui,ui.category,id),ui.GREEN if current else ui.PAPER)
-		ui.txt(g.FOOD[id],166,y+2,350,37,21,ui.PAPER if current else ui.INK)
-		ui.txt("%d verfügbar"%s.stock[id] if s.stock[id] else "Ausverkauft",167,y+34,304,29,15,ui.MINT if current else ui.SOFT)
-		ui.txt("%d €"%g.biz.income(s,id),525,y+9,110,47,22,ui.GOLD if current else ui.GREEN,2)
+		ui.btn("",109,y,568,73,choose.bind(ui,ui.category,id),ui.PAPER if current else ui.BG)
+		if current: ui.box(109,y,6,73,red,0)
+		ui.txt(g.FOOD[id],128,y+2,351,41,22,red if current else ink)
+		ui.txt("%d übrig"%remaining(s,id) if remaining(s,id) else "Ausverkauft",129,y+38,333,28,16,ui.SOFT if remaining(s,id) else red)
+		for dot in 13: ui.box(467+dot*8,y+36,2,2,"aa967d",0)
+		ui.txt("%d €"%g.biz.income(s,id),575,y+8,80,54,22,ink,2)
 		row+=1
-	ui.box(705,228,610,487,ui.PAPER,5)
-	for notch in 38: ui.box(714+notch*16,710,8,9,"213e35",4)
-	ui.box(738,595,544,2,"dfcfb3",0)
-	ui.box(722,243,576,237,"e6d9bf",15)
+	ui.box(704,241,621,485,"e5cda9",4)
+	ui.box(722,243,576,237,"e5cda9",0)
 	ui.showroom(selected,true)
-	ui.txt(g.FOOD[selected],738,486,416,58,32)
-	ui.txt("%d €"%total,1123,488,150,55,29,ui.GREEN,2)
-	ui.txt("Eine Portion  /  90 Sekunden lang 20 % schneller",739,544,546,42,18,ui.SOFT)
+	ui.box(717,481,595,231,ui.PAPER,2)
+	ui.txt(g.FOOD[selected],740,491,410,58,32,ink).add_theme_font_override("font",serif)
+	ui.txt("%d €"%total,1147,491,141,57,29,red,2)
+	ui.txt("Eine Portion für dich. Du läufst 90 Sekunden schneller.",741,552,552,36,17,ui.SOFT)
+	ui.box(739,598,551,2,"d5bea1",0)
 	var reason=""
 	if !s.open: reason="Café geschlossen"
-	elif !s.stock[selected]: reason="Ausverkauft"
+	elif !remaining(s,selected): reason="Ausverkauft"
 	elif s.money<total: reason="Guthaben zu niedrig"
 	elif (s.snack_until if g.host else g.guest_bonus_until)>s.time: reason="Laufbonus aktiv"
-	ui.btn("Für %d € bestellen"%total if reason=="" else reason,738,613,544,70,snack.bind(g,selected),ui.GREEN,22,reason!="")
+	ui.btn("Für %d € bestellen"%total if reason=="" else reason,740,620,548,70,snack.bind(g,selected),red,22,reason!="")
