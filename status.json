@@ -24,13 +24,41 @@
  ],
  "runs": [
   {
+   "id": 50550036372,
+   "run_number": 37,
+   "head_branch": "team/ausbau",
+   "head_sha": "35b02a02ac242967692081c76c0715088faf2a8b",
+   "display_title": "Ausbau · Hinterküche und offene Kellerbad-Schiebetür",
+   "created_at": "2026-12-19T22:49:47Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50550033682,
+   "run_number": 36,
+   "head_branch": "team/ausbau",
+   "head_sha": "35b02a02ac242967692081c76c0715088faf2a8b",
+   "display_title": "Hinterküche mit sechs Stellplätzen kaufen und Kellerbad beidseitig sc…",
+   "created_at": "2026-12-19T22:49:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50549992365,
    "run_number": 35,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "a88a648332bc2e2fca387649b9630f15499bffd4",
    "display_title": "Merge pull request #17 from kenjiicefn/team/laden",
    "created_at": "2026-12-19T22:49:18Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -759,5 +787,5 @@
    "common": true
   }
  ],
- "at": 1797720567631
+ "at": 1797720597209
 }
