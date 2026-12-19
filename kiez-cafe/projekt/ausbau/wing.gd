@@ -28,6 +28,10 @@ func light(parent,p):
 
 var bath=preload("res://ausbau/bad.gd").new()
 func build(c):
+	var cleaner=preload("res://ausbau/reinigung.gd").new()
+	cleaner.name="Reinigung"
+	cleaner.game=c.get_parent()
+	c.add_child(cleaner)
 	bath.build(c)
 	for node in [gallery,right,shutter,door,store,stairs,infill]: c.add_child(node)
 	var a=Craft.new(shutter,true)

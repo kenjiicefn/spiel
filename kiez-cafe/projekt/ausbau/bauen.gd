@@ -294,6 +294,7 @@ func complete_showroom(s):
 	if s.get("showroom_complete",false): return
 	Plan.install_kitchen(s)
 	s.crew.fill(1)
+	s.cleaner=3
 	s.pricing=2
 	for type in range(7+Studio.ITEMS.size()):
 		var maximum=2 if type==Lounge.KIOSK else limit(s)
