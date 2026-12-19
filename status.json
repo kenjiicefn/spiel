@@ -30,7 +30,7 @@
    "head_sha": "bc8e750b7979ba63b21739e22b01c0f842ae5ef4",
    "display_title": "Stadt · Boden am Treppenabgang aussparen",
    "created_at": "2026-12-19T23:32:31Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
    "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
    "created_at": "2026-12-19T23:32:25Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -612,5 +612,5 @@
    }
   }
  ],
- "at": 1797723159372
+ "at": 1797723174412
 }
