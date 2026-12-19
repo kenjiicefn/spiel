@@ -1,0 +1,151 @@
+extends Node3D
+const Craft = preload("res://crafts.gd")
+const Human = preload("res://person.gd")
+var staff = []
+var parcel = Node3D.new()
+var carry = Node3D.new()
+var grill = Node3D.new()
+var stock = []
+var bars = []
+var served = []
+var vip = Node3D.new()
+var pro = Node3D.new()
+var held = Node3D.new()
+var driver = Human.new()
+var courier_box = Node3D.new()
+var packets = []
+
+func crate(node):
+	var c = Craft.new(node, true)
+	c.box(Vector3(0, 0.29, 0), Vector3(0.74, 0.58, 0.54), "b58452")
+	c.box(Vector3(0, 0.292, 0), Vector3(0.106, 0.589, 0.551), "d6b780")
+	for side in [-1, 1]:
+		c.box(Vector3( - 0.171, 0.33, 0.278 * side), Vector3(0.18, 0.141, 0.009), "eee3c5")
+		for i in 12:
+			c.box(Vector3( - 0.246 + i * 0.013, 0.34, 0.284 * side), Vector3(0.004 + (i % 3) * 0.002, 0.073, 0.004), "342e27")
+	for j in 3: c.box(Vector3(0.19 + j * 0.03, 0.25, 0.28), Vector3(0.018, 0.1, 0.011), "3e4835")
+	c.finish()
+	c.shade(0, 0, 1.67, 1.22)
+func _ready():
+	for n in [parcel, carry, grill, vip, pro]: add_child(n)
+	add_child(driver)
+	driver.build(18)
+	driver.fabric.set_shader_parameter("coat", Color("d8943b"))
+	add_child(held)
+	add_child(courier_box)
+	crate(held)
+	crate(courier_box)
+	courier_box.scale = Vector3.ONE * 0.66
+	crate(parcel)
+	parcel.position = Vector3(-1.72, 0.012, 6.68)
+	crate(carry)
+	carry.scale = Vector3.ONE * 0.66
+	for i in 3:
+		var actor = Human.new()
+		add_child(actor)
+		actor.build([8, 5, 10][i])
+		var c = Craft.new(actor)
+		var h = 1.0 if i != 1 else 0.92
+		c.shape("pot", Vector3(0, 1.04 * h, 0.021), Vector3(0.422, 0.59 * h, 0.37), "19433b")
+		c.box(Vector3(0, 1.21 * h, 0.181), Vector3(0.23, 0.268 * h, 0.037), "19433b")
+		c.box(Vector3(0, 1.24 * h, 0.205), Vector3(0.104, 0.04, 0.01), "edc580")
+		for side in [-1, 1]: c.rod(Vector3(side * 0.1, 1.32 * h, 0.18), Vector3(side * 0.096, 1.46 * h, 0.01), 0.025, "aa6f3a")
+		staff.append(actor)
+	var m = Craft.new(grill)
+	m.box(Vector3(3.88, 1.088, -4.32), Vector3(0.625, 0.13, 0.536), "292a2c")
+	m.box(Vector3(3.88, 1.195, -4.33), Vector3(0.61, 0.097, 0.511), "969c98")
+	m.rod(Vector3(3.61, 1.246, -4.048), Vector3(4.15, 1.246, -4.048), 0.044, "181c1b")
+	for x in [-2.7, 0.15]:
+		var kit = Craft.new(pro)
+		kit.box(Vector3(x, 1.6, -4.04), Vector3(1.22, 0.025, 0.02), "ddb270")
+	for i in 4:
+		var row = []
+		for j in 5:
+			var pack = Node3D.new()
+			add_child(pack)
+			pack.position = Vector3(4.526 + j * 0.21, 0.165 + i * 0.46, -4.29)
+			row.append(pack)
+			var c = Craft.new(pack)
+			c.box(Vector3(0, 0.153, 0), Vector3(0.188, 0.306, 0.193), ["965c37", "e8e4df", "ce9a5c", "d3a643"][i])
+			c.box(Vector3(0, 0.16, 0.098), Vector3(0.121, 0.112, 0.009), "faf4de")
+			c.box(Vector3(0, 0.16, 0.104), Vector3(0.083, 0.034, 0.005), "235446")
+			if i == 1: c.shape("tube", Vector3(0, 0.317, 0), Vector3(0.057, 0.03, 0.057), "4183af")
+		packets.append(row)
+	var plaque = Craft.new(vip)
+	plaque.box(Vector3( - 0.4, 3.187, -4.73), Vector3(2.84, 0.041, 0.082), "efb661", Vector3.ZERO, true)
+	for i in 4:
+		var n = Node3D.new()
+		add_child(n)
+		served.append(n)
+		n.position = Vector3(0.46 + i * 0.241, 1.056, - 0.92)
+		var c = Craft.new(n)
+		c.shape("tube", Vector3.ZERO, Vector3(0.21, 0.02, 0.21), "ffebca")
+		if i < 2:
+			c.shape("pot", Vector3(0, 0.083, 0), Vector3(0.138, 0.14, 0.138), "f5ead3", Vector3(PI, 0, 0))
+			c.shape("tube", Vector3(0, 0.156, 0), Vector3(0.121, 0.007, 0.121), "673b22" if i == 0 else "bc8753")
+		else:
+			c.ball(Vector3(0, 0.051, 0), Vector3(0.19, 0.084, 0.162), "cb782e")
+		var bar = Node3D.new()
+		add_child(bar)
+		bars.append(bar)
+		bar.position = Vector3([-2.7, 0.15, 2.43, 3.09][i], 1.46, -3.89)
+		Craft.new(bar).box(Vector3.ZERO, Vector3(0.49, 0.026, 0.018), "86ffd5", Vector3.ZERO, true)
+
+func update(s, b, dt, w):
+	var t = s.time - s.pickup if s.pickup >= 0 else -1.0
+	carry.visible = t >= b.TRIP
+	parcel.visible = s.shipment >= 0 and s.time >= s.arrival and !carry.visible and s.carrier == 0
+	grill.visible = s.oven
+	vip.visible = s.tips
+	pro.visible = s.fast
+	for j in 4:
+		for k in 5: packets[j][k].visible = s.pantry[j] > k * 2
+		served[j].visible = s.stock[j] > 0
+		bars[j].visible = s.jobs[j] > 0
+		bars[j].scale.x = maxf(0.01, s.jobs[j] / ((2.0 if j < 2 else 4.0) * (0.5 if s.fast else 1.0)))
+	for i in 3:
+		var a = staff[i]
+		var active = s.crew[i] == 1
+		var goal = Vector3( - 0.59, 0, -1.92)
+		var angle = 0.0
+		if i == 0:
+			goal = b.path_at(t if t < b.TRIP else b.TRIP * 2 - t)
+			if t >= 0:
+				var dir = b.path_at(t + 0.08 if t < b.TRIP else b.TRIP * 2 - t - 0.08) - goal
+				angle = atan2(dir.x, dir.z)
+		if i == 1:
+			goal = Vector3([-2.7, 0.15, 2.72, 3.65][w], 0, -3.39)
+			angle = PI
+		var moving = a.position.distance_to(goal) > 0.084
+		if !a.visible or i == 0: a.position = goal
+		else: a.position = a.position.move_toward(goal, dt * 1.9)
+		if moving and i == 1: angle = PI * 0.5 * sign(goal.x - a.position.x)
+		a.rotation.y = angle
+		a.visible = active
+		if active:
+			a.position.y = 0
+			a.walk(dt, 1 if moving or (i == 0 and t >= 0) else 0)
+		if i == 0 and carry.visible:
+			carry.position = goal + Vector3(0.363 * sin(angle), 0.84, 0.363 * cos(angle))
+			carry.rotation.y = angle
+
+func goods_in_transit(s, cam, players, local, dt):
+	var eta = s.courier_until - s.time - 9.0
+	driver.visible = eta < 12.0 and eta > -9.0
+	courier_box.visible = driver.visible and eta > 0.0
+	if driver.visible:
+		driver.position = Vector3(-1.79 - absf(eta) * 1.72, 0, 7.44)
+		driver.rotation.y = sign(eta) * PI * 0.5 if abs(eta) > 0.37 else PI
+		driver.walk(dt, 1.0)
+		courier_box.position = driver.position + Vector3(0.41, 0.89, 0)
+	held.visible = s.carrier > 0
+	if local:
+		held.scale = Vector3.ONE * 0.48
+		held.rotation = cam.rotation
+		held.position = cam.global_transform * Vector3(0.139, - 0.493, - 0.64)
+	elif players.has(s.carrier):
+		var player = players[s.carrier]
+		held.scale = Vector3.ONE * 0.66
+		held.rotation = player.rotation
+		held.position = player.global_transform * Vector3(0, 0.866, 0.388)
+	else: held.hide()

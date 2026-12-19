@@ -1,0 +1,56 @@
+KIEZ / KAFFEE  0.6   •   CAFÉ-TALENTE   •   WINDOWS x64
+
+ZIP vollständig entpacken und Kiezkaffee.exe starten. Solo oder Koop wählen.
+Drei Speicherplätze. Slot 1 übernimmt das Café aus 0.4. Neue Cafés starten
+mit 60 €. Automatische Speicherung beim Host und im Einzelspieler.
+
+Deine erste Schicht
+Oben links steht die Bestellung. Geh zur Espressomaschine links, schau
+darauf und drücke E oder klicke. Optional im grünen Bereich ein zweites
+Mal drücken für 2 € extra. Dreh dich nach der Zubereitung zur Kasse und
+serviere dort. Die Milchkaffeemaschine steht in der Mitte, der Ofen rechts.
+Bei Doppelbestellungen beide Produkte zubereiten und dann kassieren.
+Benutztes Geschirr an freien Tischen mit E abräumen. Das bringt 3 €.
+Zehn Verkäufe schließen eine Schicht ab. Die nächste beginnt automatisch.
+
+M öffnet das Cafébüro, auch erreichbar am PC rechts an der Theke.
+Im Einkauf bestellte Ware kommt nach 12 Sekunden (Express 6 Sekunden) vor die Glasfront.
+Vom Tresen aus rechts oder links herum in den Gastraum und durch den
+mittleren Ausgang gehen. Paket draußen mit E aufnehmen, dem Wegweiser
+zurück hinter die Theke folgen und rechts vom Ofen am Lagerregal E drücken.
+Q legt das Paket wieder vor den Eingang. Am Markt kannst du direkt einkaufen.
+Wenn das Geld knapp ist und Zutaten fehlen, bietet der Einkauf Starthilfe.
+
+Personal
+Mit dem Talent für Einkauf kannst du Mika einstellen (32 €). Mika holt Lieferungen und
+bestellt bei knappem Vorrat automatisch einen Wochenkorb, sofern mindestens
+20 € verfügbar sind. Der Transport kostet 2 €. Bei weniger als 2 € selbst
+abholen. Noa bereitet nach Freischaltung für 65 € Einstellkosten Bestellungen zu.
+Sam kassiert nach Freischaltung für 99 € Einstellkosten. Beide kosten je 1 € pro
+Aufgabe. Im Personalmenü kannst du die Mitarbeitenden pausieren.
+Unter Bilanz änderst du das Preisniveau. Unter Ausbau kaufst du Geräte,
+Nebenraum und Terrasse. Unter Ambiente änderst du Namen, Farben und Licht.
+
+Tab öffnet die Karte. Ziel anklicken und Route starten. Lieferaufträge sind
+optional und nehmen Produkte aus dem gemeinsamen Bestand. Über die Übersicht
+kannst du den Laden für Lieferungen schließen. Fahrzeuge sind Kulisse.
+WASD laufen, Shift sprinten, Maus schauen, E oder Linksklick benutzen.
+Esc für Pause, Einstellungen und Rückkehr hinter die Theke. F11 Vollbild.
+
+Koop im vertrauten lokalen Netz mit bis zu sechs Spielern. Alle benötigen
+Version 0.5. Eine Person hostet, die übrigen geben unter Beitreten die lokale
+IPv4-Adresse des Hosts ein (UDP 27844). Im Koop läuft die Zeit im Menü weiter.
+Spielstände unter %APPDATA%\Godot\app_userdata\Kiezkaffee
+
+FREISCHALTTAFEL
+L öffnet die Tafel. Alternativ im Cafébüro unter Übersicht auf Tafel klicken
+oder die Tafel links neben der Espressomaschine an der Seitenwand benutzen.
+Du erhältst 10 XP je Verkauf, 5 XP je abgeräumtem Tisch, 20 XP je
+abgeschlossener Schicht und 25 XP je erfülltem Stadtauftrag. Die ersten
+30 XP bringen Level 2. Pro Aufstieg gibt es einen Punkt, maximal 49.
+Wähle ein Talent und bestätige mit „1 Punkt einsetzen“. Die Auswahl ist
+dauerhaft. Im Koop verteilt der Host die gemeinsamen Punkte.
+Personal und Geräte nach der Freischaltung im Büro gegen Geld erwerben.
+Expresskurier und Marktvertrag wirken sofort. Der vierte Eintrag jeder
+Spalte wird verfügbar, wenn die drei Talente darüber freigeschaltet sind.
+Alte Spielstände behalten ihre Käufe. Bisherige Erfolge werden angerechnet.

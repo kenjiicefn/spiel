@@ -1,0 +1,566 @@
+extends Node3D
+const City = preload("res://city.gd")
+const Human = preload("res://person.gd")
+const FONT = preload("res://fonts/nunito.ttf")
+const FOOD = ["Espresso", "Latte", "Croissant", "Toast"]
+const PRICE = [4, 6, 5, 8]
+const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -29.37), Vector2(14, 40.2), Vector2(24, 40.2), Vector2(34, 40.2), Vector2(-1.72, 6.68), Vector2(4.94, -4.13)]
+const NAMES = ["Espressomaschine", "Milchkaffee", "Backofen", "Kasse", "Verwaltung", "Kino Nova", "Blumen", "Buchhaus", "Depot", "Obsthof", "Rösterei", "Backstube", "Paket aufnehmen", "Lagerregal"]
+var city = City.new()
+var cam = Camera3D.new()
+var ui = CanvasLayer.new()
+var panel = Control.new()
+var hud = Label.new()
+var hint = Label.new()
+var note = Label.new()
+var ip: LineEdit
+var sound = preload("res://sound.gd").new()
+var state = {"runs": 0, "terrace": false, "money": 60, "stock": [0, 0, 0, 0], "raw": 16, "sold": 0, "level": 0, "oven": false, "fast": false, "bulk": false, "tips": false, "jobs": [0.0, 0.0, 0.0, 0.0], "served": 0, "time": 0.0, "last": -30.0, "open": true}
+var playing = false
+var host = true
+var online = false
+var page = ""
+var pos = Vector2(0, -2.61)
+var yaw = 0.0
+var pitch = - 0.16
+var tick = 0.0
+var timer = 0.0
+var msg = ""
+var people = []
+var remote = {}
+var poses = {}
+var target = -1
+var shot = false
+var ai_time = 0.0
+var lastsave = 0.0
+const Biz = preload("res://betrieb.gd")
+var biz = Biz.new(self)
+var guests = preload("res://guests.gd").new()
+var team = preload("res://team.gd").new()
+var screens = preload("res://screens.gd").new()
+var guide = preload("res://guide.gd").new()
+var sensitivity = 0.0024
+var options = ConfigFile.new()
+var destination = -1
+var last_arrival = -1.0
+var carrying = false
+const Progress = preload("res://progress.gd")
+var last_rank = 1
+const Profiles = preload("res://profiles.gd")
+var slot = 0
+var save_error = false
+var launch_online = false
+var previous = ""
+func _ready():
+	state.merge(biz.defaults())
+	original = state.duplicate(true)
+	add_child(city)
+	city.add_child(team)
+	guests.setup(city)
+	add_child(cam)
+	add_child(ui)
+	add_child(sound)
+	options.load("user://settings.cfg")
+	apply_options()
+	cam.near = 0.04
+	for i in 12:
+		var n = Human.new()
+		city.add_child(n)
+		n.build(i)
+		people.append(n)
+	fill_market()
+	for l in [hud, hint, note, tracker]:
+		ui.add_child(l)
+		l.add_theme_font_override("font", FONT)
+		l.add_theme_font_size_override("font_size", 21)
+		l.add_theme_stylebox_override("normal", style("122721ed"))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.hide()
+	tracker.position = Vector2(26, 25)
+	tracker.size = Vector2(363, 79)
+	hud.position = Vector2(962, 25)
+	hud.size = Vector2(450, 52)
+	hint.position = Vector2(510, 648)
+	hint.size = Vector2(420, 48)
+	note.position = Vector2(465, 95)
+	note.size = Vector2(510, 48)
+	ui.add_child(guide)
+	guide.setup(self)
+	ui.add_child(screens)
+	screens.setup(self)
+	ui.add_child(panel)
+	ui.move_child(note, -1)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	multiplayer.connected_to_server.connect( func(): hello.rpc_id(1))
+	multiplayer.peer_disconnected.connect(disconnected)
+	multiplayer.connection_failed.connect( func(): leave();message("Verbindung fehlgeschlagen"))
+	multiplayer.server_disconnected.connect( func(): leave();message("Café geschlossen"))
+	menu("home")
+	shot = "--blick" in OS.get_cmdline_user_args()
+	if shot: preview()
+func style(c):
+	return screens.style(c)
+func menu(name):
+	previous = page
+	page = name
+	panel.visible = page != ""
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if panel.visible else Input.MOUSE_MODE_CAPTURED
+	screens.open(name)
+func apply_options():
+	sensitivity = options.get_value("game", "mouse", 0.0024)
+	sound.settings(options.get_value("game", "music", 0.16), options.get_value("game", "effects", 0.65))
+	cam.fov = options.get_value("game", "view", 69.0)
+func preference(value, key):
+	options.set_value("game", key, value)
+	options.save("user://settings.cfg")
+	apply_options()
+func resume(): menu("")
+func reset_position():
+	pos = Vector2(-1.35, -2.49)
+	yaw = 0.56 if !state.sold else 0.0
+	pitch = - 0.16
+	resume()
+func fullscreen():
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if DisplayServer.window_get_mode() == 0 else DisplayServer.WINDOW_MODE_WINDOWED)
+func save():
+	if playing and host and !shot:
+		save_error = !Profiles.store(slot, state)
+		if save_error: message("Speichern fehlgeschlagen. Bitte Speicherplatz prüfen.")
+func choose_slot(net):
+	launch_online = net
+	menu("slots")
+func open_slot(index):
+	slot = index
+	start(launch_online)
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST: save()
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and playing and page == "" and !shot: menu("pause")
+func quit():
+	save()
+	sound.stop_audio()
+	await get_tree().create_timer(0.15).timeout
+	get_tree().quit()
+func leave():
+	save()
+	playing = false
+	online = false
+	if multiplayer.multiplayer_peer is ENetMultiplayerPeer:
+		multiplayer.multiplayer_peer.close()
+		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	poses.clear()
+	host = true
+	menu("home")
+func disconnected(id):
+	poses.erase(id)
+	if host and state.carrier == id: state.carrier = 0
+func start(net):
+	host = true
+	if net:
+		var peer = ENetMultiplayerPeer.new()
+		if peer.create_server(27844, 5) != OK: message("Port 27844 belegt");return
+		multiplayer.multiplayer_peer = peer
+	online = net
+	state = original.duplicate(true)
+	if !shot:
+		var old = Profiles.load_slot(slot)
+		if !old.is_empty():
+			state.merge(old, true)
+			if !old.has("skills"): Progress.migrate(state)
+			if !old.has("pantry"):
+				var qty = maxi(0, old.get("raw", 16))
+				state.pantry = [qty, ceili(qty * 0.6), qty, ceili(qty * 0.4)]
+	destination = -1
+	state.carrier = 0
+	last_arrival = -1.0
+	last_rank = Progress.rank(state)
+	playing = true
+	reset_position()
+func join_game():
+	var peer = ENetMultiplayerPeer.new()
+	if ip.text.is_empty() or peer.create_client(ip.text, 27844) != OK: message("IP prüfen");return
+	host = false
+	online = true
+	multiplayer.multiplayer_peer = peer
+	menu("wait")
+@rpc("any_peer", "reliable")
+func hello():
+	if host: welcome.rpc_id(multiplayer.get_remote_sender_id(), state)
+@rpc("authority", "reliable")
+func welcome(data):
+	state = data
+	destination = -1
+	last_rank = Progress.rank(state)
+	playing = true
+	reset_position()
+@rpc("any_peer", "unreliable_ordered")
+func move_player(p: Vector2, a: float):
+	if host and p.is_finite() and is_finite(a): poses[multiplayer.get_remote_sender_id()] = [p, a]
+@rpc("authority", "unreliable_ordered")
+func sync(data, players):
+	state = data
+	poses = players
+func send(i):
+	if host:
+		message(order(i))
+		screens.refresh()
+	else: ask.rpc_id(1, i)
+@rpc("any_peer", "reliable")
+func ask(i: int):
+	var id = multiplayer.get_remote_sender_id()
+	if !host or !poses.has(id) or i < 0 or i > 47: return
+	var k = [0, 1, 2, 2, 3, -1, -1, -1, -1, -1, -1, -1, job()[0], -1, 9, 10, 11, 12][i] if i < 18 else -1
+	if i == 46: k = 13
+	if i >= 30 and i <= 40:
+		if poses[id][0].distance_to(guests.TABLES[i - 30]) < 2.6: message.rpc_id(id, order(i, id))
+		return
+	if k < 0 or poses[id][0].distance_to(POINTS[k]) < 2.6:
+		message.rpc_id(id, order(i, id))
+@rpc("authority", "reliable")
+func message(t):
+	msg = t
+	timer = 2.7
+	sound.play("click", 0.5)
+func basket():
+	var n = state.sold
+	var item = [0, 1, 2, 1, 0, 2, 2, 0, 1, 2, 1][n % 11] if !state.oven or n % 4 != 3 else 3
+	var combo = [item]
+	if n >= 5 and n % 3 == 2:
+		combo.append(n % 2 if item >= 2 else (3 if state.oven and n % 2 else 2))
+	return combo
+func wanted():
+	var items = basket()
+	for item in items:
+		if state.stock[item] == 0: return item
+	return items[0]
+func order_name():
+	var items = basket()
+	var text = FOOD[items[0]]
+	if items.size() > 1: text += " + " + FOOD[items[1]]
+	return text
+func offer():
+	var amount = 0
+	for j in basket(): amount += biz.income(state, j)
+	return amount
+func needs():
+	for item in basket():
+		if !state.stock[item] and state.jobs[item] <= 0: return item
+	return -1
+func order(i, actor = 1):
+	var r = biz.action(state, i, actor)
+	if i >= 5: save()
+	return r
+func _input(e):
+	if !playing:
+		if e is InputEventKey and e.pressed and !e.echo and e.keycode == KEY_ESCAPE and page != "home": leave()
+		return
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE: get_viewport().gui_release_focus()
+		return
+	if e is InputEventKey and e.pressed and !e.echo:
+		if e.keycode == KEY_ESCAPE: menu("pause" if page == "" else "");return
+		if e.keycode == KEY_L: menu("" if page == "board" else "board");return
+		if e.keycode == KEY_M: menu("" if page in ["desk", "buy", "team", "expand", "finance", "decor"] else "desk");return
+		if e.keycode == KEY_TAB: menu("" if page == "journal" else "journal");return
+		if e.keycode == KEY_Q and carrying: send(47);return
+		if e.keycode == KEY_F11: fullscreen()
+	if page != "": return
+	if e is InputEventMouseMotion:
+		yaw -= e.relative.x * sensitivity
+		pitch = clampf(pitch - e.relative.y * sensitivity, -1.35, 1.35)
+	if (e is InputEventKey and e.keycode == KEY_E and e.pressed and !e.echo) or (e is InputEventMouseButton and e.pressed and e.button_index == 1):
+		match target:
+			0, 1: send(target)
+			2: menu("oven")
+			3: send(4)
+			4: menu("desk")
+			25: menu("board")
+			12: send(17)
+			13:
+				if carrying: send(46)
+				else: menu("buy")
+			_:
+				if target >= 14: send(30 + target - 14)
+				elif target >= 5: menu("market")
+func _process(dt):
+	tick += dt
+	walk_market(dt)
+	if playing and Progress.rank(state) > last_rank:
+		var n = Progress.rank(state)
+		message("Level %d   ·   +%d auf der Freischalttafel" % [n, n - last_rank])
+		sound.play("finish", 0.5)
+		last_rank = n
+		save()
+	timer -= dt
+	note.visible = timer > 0
+	note.text = msg
+	hud.visible = playing and page == ""
+	hint.hide()
+	city.divider.visible = !state.level
+	city.terrace.visible = state.terrace
+	city.business(state, biz, wanted(), FOOD, order_name(), offer())
+	var holding = state.carrier == multiplayer.get_unique_id()
+	if holding != carrying:
+		carrying = holding
+		destination = 14 if carrying else -1
+	if destination == 12 and state.shipment < 0: destination = -1
+	team.update(state, biz, dt, wanted())
+	team.goods_in_transit(state, cam, remote, carrying, dt)
+	guide.step(dt)
+	screens.step(dt)
+	if playing and state.shipment >= 0 and state.arrival <= state.time and state.arrival != last_arrival:
+		last_arrival = state.arrival
+		message("Lieferung vor dem Café   ·   " + Biz.PACKS[state.shipment][0])
+		sound.play("letter", 0.7)
+	if !playing:
+		if shot and !panel.visible: return
+		cam.position = Vector3(4.96, 1.58, 4.76)
+		cam.look_at(Vector3(-2, 1.4, -1.4))
+	elif page == "":
+		var d = Vector2(float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)), float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))).normalized().rotated( - yaw) * minf(dt, 0.06) * (5 if Input.is_key_pressed(KEY_SHIFT) else 3)
+		if city.allowed(pos + Vector2(d.x, 0)): pos.x += d.x
+		if city.allowed(pos + Vector2(0, d.y)): pos.y += d.y
+		cam.position = Vector3(pos.x, 1.64, pos.y)
+		cam.rotation = Vector3(pitch, yaw, 0)
+		target = -1
+		var best = 0.48
+		for i in POINTS.size():
+			if i == 12 and ( !team.parcel.visible or pos.y < 6.12): continue
+			if i == 13 and pos.y > -1.6: continue
+			var diff = POINTS[i] - pos
+			var score = diff.normalized().dot(Vector2( - sin(yaw), - cos(yaw))) - 0.084 * diff.length()
+			if diff.length() < 2.12 and score > best and (i >= 5 or pos.y < -1.53):
+				target = i
+				best = score
+		for j in guests.TABLES.size():
+			if state.tables[j] < 0 or state.time - state.tables[j] < 23.0: continue
+			var diff = guests.TABLES[j] - pos
+			var score = diff.normalized().dot(Vector2( - sin(yaw), - cos(yaw))) - 0.084 * diff.length()
+			if diff.length() < 1.85 and score > best:
+				target = 14 + j
+				best = score
+		var board_delta = Vector2(-5.72, -2.8) - pos
+		if board_delta.length() < 2.12 and board_delta.normalized().dot(Vector2( - sin(yaw), - cos(yaw))) > best: target = 25
+		if target == 25:
+			hint.show()
+			hint.text = "Freischalttafel   ·   %d Punkte" % Progress.points(state)
+		elif target >= 14:
+			hint.show()
+			hint.text = "Tisch %d abräumen   ·   +%d €" % [target - 13, 3 + state.skills[15]]
+		elif target >= 0:
+			hint.show()
+			hint.text = ("Paket einräumen" if target == 13 and carrying else NAMES[target]) + ("   ·   " + order_name() + " servieren" if target == 3 else "")
+	if playing and host and (page not in ["pause", "options"] or online):
+		state.time += dt
+		for i in 4:
+			if state.jobs[i] > 0:
+				state.jobs[i] -= dt
+				if state.jobs[i] <= 0:
+					state.stock[i] += 2 if state.bulk else 1
+					if state.precision[i]:
+						state.selects[i] += 1
+						state.precision[i] = false
+					sound.play("sale", 0.35)
+		biz.advance(state, dt)
+		lastsave += dt
+		if lastsave > 15: save();lastsave = 0
+	ai_time += dt
+	if playing and online and ai_time > 0.067:
+		ai_time = 0
+		if host:
+			poses[1] = [pos, yaw]
+			sync.rpc(state, poses)
+		else: move_player.rpc_id(1, pos, yaw)
+	for id in remote.keys():
+		if !poses.has(id): remote[id].queue_free();remote.erase(id)
+	for id in poses:
+		if id == multiplayer.get_unique_id(): continue
+		if !remote.has(id):
+			var avatar = Human.new()
+			add_child(avatar)
+			avatar.build(id % 7)
+			remote[id] = avatar
+		var a = remote[id]
+		var p = poses[id][0]
+		var dest = Vector3(p.x, 0, p.y)
+		a.walk(dt, dest.distance_to(a.position) * 5)
+		a.position = a.position.lerp(dest, minf(1, dt * 16))
+		a.rotation.y = poses[id][1] + PI
+	guests.update_dishes(state)
+	for i in people.size():
+		var a = people[i]
+		var pose = guests.pose(state, i, tick)
+		a.position = Vector3(pose[0].x, 0, pose[0].y)
+		a.rotation.y = pose[1]
+		a.sit(pose[3])
+		a.walk(dt, pose[2])
+
+
+const RUNS = [
+	[5, 0, 2, 24, "Premiere im Nova", "Lina öffnet heute zum ersten Mal den alten Kinosaal. Zwei Espressi für die Projektion, bitte!"], 
+	[6, 1, 2, 28, "Frühschicht", "Mira bindet die Blumen für die Premiere. Sie und ihr Lehrling brauchen eine Pause."], 
+	[7, 2, 3, 36, "Die Lesung", "Im Buchhaus liest ein Regisseur aus seinem Tagebuch. Bring Croissants für die kleine Runde."], 
+	[10, 0, 3, 35, "Blindverkostung", "Am Markt wird die Hausmischung gekürt. Stell drei Tassen am mittleren Stand bereit."], 
+	[9, 1, 3, 39, "Die Ernte", "Die Familie vom Obsthof spendiert Äpfel fürs Straßenfest. Du übernimmst den Milchkaffee."], 
+	[11, 0, 4, 43, "Nachtschicht", "Die Bäckerin probiert ein neues Rezept. Ihre Crew hat bis zum Morgen durchgearbeitet."], 
+	[8, 2, 4, 56, "Am alten Depot", "Die Rösterei bekommt eine neue Trommel. Versorge das Montageteam an der Seitenstraße."], 
+	[5, 1, 5, 80, "Ausverkauft", "Die Premiere war ein Erfolg. Eine letzte Runde fürs Team, dann gehört der Platz dem Viertel!"]
+]
+const GOODS = ["Landmilch", "Hausröstung", "Mehl & Butter"]
+var tracker = Label.new()
+var original = {}
+func job():
+	var n = int(state.runs)
+	if n < RUNS.size(): return RUNS[n]
+	var next = RUNS[(n * 5 + 1) % RUNS.size()].duplicate()
+	next[1] = n % (4 if state.oven else 3)
+	next[2] = 3 + n % 5
+	next[3] = next[2] * (PRICE[next[1]] + 6) + 10
+	next[4] = "Stammkunde  ·  Auftrag %d" % (n + 1)
+	next[5] = "Die Nachbarschaft bestellt wieder bei dir. Bereite die Bestellung im Café vor und liefere sie persönlich aus."
+	return next
+func trade(i):
+	var task = job()
+	if i == 12:
+		var w = task[1]
+		if state.stock[w] < task[2]: return "Noch %d × %s nötig" % [task[2] - state.stock[w], FOOD[w]]
+		state.stock[w] -= task[2]
+		state.selects[w] = mini(state.selects[w], state.stock[w])
+		state.money += task[3]
+		state.sales += task[3]
+		state.runs += 1
+		save()
+		return "Geliefert   +%d €   ·   Neuer Auftrag im Stadtplan" % task[3]
+	var k = i - 14
+	var cost = [6, 8, 7][k] - 2 * state.skills[8]
+	if state.money < cost: return "Zu wenig Guthaben"
+	biz.charge(state, cost)
+	biz.add_stock(state, [[0, 14, 0, 0], [18, 0, 0, 0], [0, 0, 15, 8]][k])
+	return GOODS[k] + " gekauft"
+var neighbours = []
+func fill_market():
+	for i in 13:
+		var actor = Human.new()
+		city.add_child(actor)
+		actor.build(i + 13)
+		neighbours.append(actor)
+func walk_market(dt):
+	for i in neighbours.size():
+		var actor = neighbours[i]
+		var point = Vector3.ZERO
+		var angle = PI
+		if i < 3:
+			point = Vector3(14 + i * 10, 0, 41.97)
+		elif i < 6:
+			point = Vector3(15 + (i - 3) * 10, 0, 39.36)
+			angle = 0
+		else:
+			var a = tick * 0.115 + i * 0.894
+			var radius = 6.01 if i % 2 else 7.25
+			point = Vector3(24 + radius * sin(a), 0, 31 + radius * cos(a))
+			angle = a + PI * 0.5
+		actor.position = point
+		actor.rotation.y = angle
+		actor.walk(dt, 0.76 if i >= 6 else 0.0)
+
+func deliver(station):
+	if job()[0] == station: send(12)
+	else: message("Auftrag wurde bereits erledigt")
+	resume()
+
+
+func frame(label):
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var dir = OS.get_environment("KIEZ_CAPTURE")
+	if dir != "": get_viewport().get_texture().get_image().save_png(dir + "/" + label + ".png")
+func preview():
+	await frame("Start")
+	start(false)
+	order(0)
+	state.jobs[0] = 0.01
+	await get_tree().create_timer(0.25).timeout
+	assert (state.stock[0] >= 1)
+	print("BREW OK")
+	for i in 3:
+		var w = wanted()
+		state.stock[w] = 1
+		state.last = state.time - 25
+		print(order(4))
+	assert (state.sold == 3)
+	print(order(21))
+	menu("buy")
+	await frame("Einkauf")
+	state.time = state.arrival + 1
+	assert (state.shipment == 0)
+	menu("")
+	pos = Vector2( - 0.42, 8.35)
+	yaw = 0.63
+	pitch = - 0.51
+	await frame("Paket")
+	print(order(17))
+	assert (state.carrier == 1)
+	print(order(46))
+	assert (state.shipment < 0 and state.delivery_count == 1)
+	order(48)
+	print(order(18))
+	assert (state.crew[0] == 1)
+	state.pantry[0] = 0
+	biz.advance(state, 0.05)
+	assert (state.shipment == 0)
+	state.time = state.arrival + 1
+	biz.advance(state, 0.05)
+	assert (state.pickup >= 0)
+	state.time += 16
+	biz.advance(state, 0.05)
+	assert (state.pantry[0] > 0 and state.delivery_count == 2)
+	print("COURIER OK")
+	state.money = 260
+	state.sold = 12
+	order(49)
+	order(50)
+	print(order(19), order(20))
+	state.last = state.time - 12
+	var w = wanted()
+	biz.advance(state, 0.05)
+	assert (state.jobs[w] > 0)
+	state.jobs[w] = 0.01
+	await get_tree().create_timer(0.33).timeout
+	assert (state.sold >= 13)
+	print("SERVICE OK")
+	state.open = false
+	reset_position()
+	for k in [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]:
+		guide.calculate(k)
+		assert (guide.route.size() > 0)
+	print("MAP OK")
+	timer = 0.0
+	state.time += 10.0
+	guests.record(state, 2)
+	state.time += 11.0
+	order(43)
+	order(44)
+	order(45)
+	state.brand = "Kaffee am Markt"
+	for p in ["desk", "board", "team", "finance", "expand", "decor", "journal"]:
+		menu(p)
+		await frame(p)
+	menu("")
+	pos = Vector2(1.81, 2.1)
+	yaw = 0.6
+	pitch = - 0.135
+	state.open = true
+	await frame("Cafe")
+	print("FINISH OK")
+	quit()
+
+func rename_shop(text):
+	if !host: return
+	var clean = text.strip_edges().left(18)
+	if clean.is_empty():
+		message("Bitte gib einen Namen ein")
+		return
+	state.brand = clean
+	save()
+	message("Dein Café heißt jetzt " + clean)
+	screens.refresh()

@@ -1,0 +1,97 @@
+extends RefCounted
+
+const TABLES = [Vector2(-4, 1.32), Vector2(4, 1.32), Vector2(-4, 4.37), Vector2(4, 4.37), Vector2(8, 1.32), Vector2(10.6, 1.32), Vector2(8, 4.37), Vector2(10.6, 4.37), Vector2(3, 7.23), Vector2(7, 7.23), Vector2(10, 7.23)]
+var dishes = []
+var stools = []
+func setup(city):
+	for p in TABLES:
+		var n = Node3D.new()
+		city.add_child(n)
+		dishes.append(n)
+		var c = preload("res://crafts.gd").new(n, true)
+		n.position = Vector3(p.x, 0.785, p.y - 0.29)
+		c.shape("tube", Vector3.ZERO, Vector3(0.228, 0.016, 0.228), "f8edd9")
+		c.shape("pot", Vector3(0, 0.067, 0), Vector3(0.138, 0.124, 0.138), "f5ead3", Vector3(PI, 0, 0))
+		c.shape("tube", Vector3(0, 0.132, 0), Vector3(0.113, 0.007, 0.113), "834626")
+		c.box(Vector3(0.11, 0.017, 0.024), Vector3(0.014, 0.011, 0.16), "958e81")
+		for i in 6:
+			c.ball(Vector3(0.14 * cos(i * 2.35), 0.014, 0.125 * sin(i * 2.35)), Vector3(0.022, 0.016, 0.018), "965623")
+		c.finish()
+		n.visible = false
+func record(s, item):
+	var seat = -1
+	var index = (s.sold - 1) % 12
+	for k in TABLES.size():
+		var j = posmod(index * 3 + k, TABLES.size())
+		if j >= 4 and j < 8 and !s.level: continue
+		if j >= 8 and !s.terrace: continue
+		if s.tables[j] < 0:
+			seat = j
+			s.tables[j] = s.time
+			break
+	s.visits[index] = [s.time, seat, item]
+func clean(s, j):
+	if s.tables[j] < 0 or s.time - s.tables[j] < 23.0: return "Dieser Tisch ist noch nicht frei"
+	s.tables[j] = -1.0
+	s.sales += 3 + s.skills[15]
+	s.money += 3 + s.skills[15]
+	s.cleared += 1
+	return "Tisch %d frei   ·   %d € Trinkgeld" % [j + 1, 3 + s.skills[15]]
+func update_dishes(s):
+	for j in dishes.size():
+		dishes[j].visible = s.tables[j] >= 0 and s.time - s.tables[j] >= 9.0
+func chair(j):
+	return TABLES[j] - Vector2(0, 0.81)
+func via(j):
+	var seat = chair(j)
+	if j >= 8: return [Vector2.ZERO, Vector2(1.34, 0.73), Vector2(0.59, 4.83), Vector2(0, 6.42), Vector2(0.38, 8.94), Vector2(seat.x - 1.18, 8.94), Vector2(seat.x - 1.18, seat.y), seat]
+	var s = sign(seat.x)
+	if j in [5, 7]: return [Vector2.ZERO, Vector2(1.55, 0.18), Vector2(5.76, 0.05), Vector2(9.26, - 0.12), Vector2(9.26, seat.y), seat]
+	return [Vector2.ZERO, Vector2(1.5 * s, 0.22), Vector2((abs(seat.x) - 1.21) * s, 0.05), Vector2((abs(seat.x) - 1.21) * s, seat.y), seat]
+func on_path(points, t):
+	var length = 0.0
+	for i in range(1, points.size()): length += points[i - 1].distance_to(points[i])
+	var progress = clampf(t, 0.0, 1.0) * length
+	for i in range(1, points.size()):
+		var side = points[i] - points[i - 1]
+		if progress <= side.length() or i == points.size() - 1:
+			return [points[i - 1] + side.normalized() * progress, atan2(side.x, side.y)]
+		progress -= side.length()
+	return [points.back(), 0.0]
+func pose(s, i, clock):
+	var slot = posmod(i - s.sold, 12)
+	var z = s.time - s.last
+	if slot < 3 and s.open:
+		var walk = maxf(0, 1.19 - z * 1.6)
+		if slot == 2 and z < 4.0: walk = maxf(0, 5.1 - z * 1.8)
+		return [Vector2(0, 0.03 + slot * 1.19 + walk), PI, 1 if walk > 0 else 0, 0.0]
+	var visit = s.visits[i]
+	if !visit.is_empty():
+		var age = s.time - visit[0]
+		var j = visit[1]
+		var path = []
+		var exit_path = [Vector2.ZERO, Vector2(-1.6, 0.81), Vector2( - 0.59, 5.53), Vector2( - 0.42, 6.66), Vector2(-2.2, 7.55)]
+		if j >= 0 and age < 29.0:
+			path = via(j)
+			var duration = 8.5 if j >= 4 else 4.8
+			if age < duration:
+				var entry = on_path(path, age / duration)
+				return [entry[0], entry[1], 1.0, 0.0]
+			if age < 21.0:
+				return [chair(j), 0.0, 0.0, clampf(minf(age - duration, 21.0 - age) * 2.8, 0.0, 1.0)]
+			path.reverse()
+			if j < 8:
+				path.pop_back()
+				path.append(Vector2(1.58 * sign(TABLES[j].x), 3.2))
+				path.append(Vector2(0.0, 6.65))
+			else: path.resize(4)
+			path.append(Vector2(-2.2, 7.71))
+			var leaving = on_path(path, (age - 21.0) / 8.0)
+			return [leaving[0], leaving[1], 1.0, 0.0]
+		if j < 0 and age < 6:
+			var exit = on_path(exit_path, age / 6.0)
+			return [exit[0], exit[1], 1.0, 0.0]
+		var since = age - (29.0 if j >= 0 else 6.0)
+		if since < 26: return [Vector2(-2.2 - since * 1.23, 7.7), - PI * 0.5, 1.0, 0.0]
+	var direction = 1 if i % 2 else -1
+	return [Vector2(wrapf(clock * 1.17 + i * 8.15, -41, 41) * direction, 20.05 + i % 3 * 0.27 if i % 4 == 0 else (8.58 if s.terrace else 7.79) + i % 3 * 0.13), direction * PI * 0.5, 1.0, 0.0]

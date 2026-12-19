@@ -1,3 +1,22 @@
-# Kiez Café
+# Kiez Café · Kiezkaffee 0.6
 
-Projektordner für das Spiel Kiez Café. Der Import der Spieldateien steht noch aus.
+## Spielen
+
+Unter Windows x64 [das Originalarchiv](windows/Kiezkaffee-06-Windows.zip) vollständig entpacken und Kiezkaffee.exe starten. Siehe [Anleitung](windows/Anleitung.txt) und [Lizenzen](windows/Lizenzen.txt). Die Anleitung nennt im Koop-Abschnitt noch 0.5. Für LAN-Tests auf allen Geräten denselben Build verwenden (UDP 27844, bis zu sechs Personen).
+
+## Entwickeln
+
+Mit Godot 4.7.2 [projekt/project.godot](projekt/project.godot) importieren und F5 drücken. Vor dem Spielen vorhandene Spielstände sichern, da der Projektname und damit der Speicherordner dem Windows-Build entsprechen.
+
+- In game.tscn startet main.gd die Spielwelt, verarbeitet Eingaben und verwaltet Solo und Koop.
+- city.gd, guests.gd und person.gd betreffen Stadt und Figuren.
+- progress.gd berechnet Erfahrung und Talente. profiles.gd verwaltet Speicherplätze und Sicherungskopien.
+- screens.gd und guide.gd enthalten Oberfläche und Spielhilfen.
+
+Unter Linux im Ordner kiez-cafe mit Godot im PATH `sh tests/solo.sh` ausführen. Der Test verwendet temporäre Nutzerdaten. Er öffnet ein neues Café, prüft 60 € Startgeld, simuliert drei Verkäufe über den Zähler, schaltet ein Talent frei und lädt den Spielstand erneut.
+
+## Herkunft
+
+Das Projekt wurde mit GDRE Tools 2.7.4 aus dem eingebetteten Godot-Paket der EXE rekonstruiert. Alle 64 Paketeinträge wurden geprüft, zwölf Skripte und 27 Ressourcen wiederhergestellt. Eine Konvertierung war laut Bericht verlustbehaftet. Kommentare, Formatierung und Exportvorgaben des ursprünglichen Editorprojekts können fehlen. Grafik, LAN-Koop und Windows-Export sind noch ungeprüft.
+
+SHA-256 des unveränderten ZIP-Archivs `606248dfbf3a903bcaca80bcf11dfc4f28fcbd7639d13e06e57a7dd55ce06b58`
