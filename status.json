@@ -21,6 +21,34 @@
  ],
  "runs": [
   {
+   "id": 50548804782,
+   "run_number": 28,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3f9ef3268e792a855a4fd0f6b37243000526f6eb",
+   "display_title": "Merge pull request #13 from kenjiicefn/team/laden",
+   "created_at": "2026-12-19T22:36:57Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50548788754,
+   "run_number": 27,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c6df0dc767e65de1c267ef49e2dd411b03b6e560",
+   "display_title": "Merge pull request #12 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-19T22:36:48Z",
+   "status": "completed",
+   "conclusion": "cancelled",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50548239358,
    "run_number": 26,
    "head_branch": "team/kern",
@@ -539,5 +567,5 @@
    "common": true
   }
  ],
- "at": 1797719781077
+ "at": 1797719837646
 }
