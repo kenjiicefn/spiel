@@ -30,7 +30,7 @@
    "head_sha": "d8748327089ef849557929da21576445dca5a049",
    "display_title": "Laden · Standort der Durchreiche im Admin-Test prüfen",
    "created_at": "2026-12-19T22:56:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -834,21 +834,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50546279212,
-   "run_number": 11,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ae95f1ec10aaaa773adb0632021a6ad559ded507",
-   "display_title": "Merge pull request #3 from kenjiicefn/team/interface",
-   "created_at": "2026-12-19T22:11:54Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797720982414
+ "at": 1797720995827
 }
