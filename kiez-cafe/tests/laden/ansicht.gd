@@ -22,8 +22,18 @@ func run():
 	for j in 52:
 		assert(g.city.allowed(Vector2(0,.35+j*.1)))
 	assert(g.city.pickup.mount.visible)
+	for index in 2:
+		var model=g.build.extras[index].get_child(0)
+		var fitted=false
+		for mesh in model.get_children():
+			if mesh is MeshInstance3D and mesh.get_aabb().size.is_equal_approx(Vector3(.243,1.15,.12)):
+				var bounds=mesh.transform*mesh.get_aabb()
+				assert(bounds.end.y<.81 and absf(bounds.get_center().z)<.001)
+				fitted=true
+		assert(fitted)
 	if DisplayServer.get_name()!="headless":
 		for view in [
+			[Vector3(-1.43,1.31,2.77),Vector3(-1.63,1.15,3.83),"Rueckseite"],
 			[Vector3(0,1.66,3.54),Vector3(0,2.1,-.38),"Monitore"],
 			[Vector3(0,1.65,5.91),Vector3(0,1.63,1.5),"Terminals"],
 			[Vector3(2.15,1.58,1.01),Vector3(.4,1.22,-1.15),"Theke"],

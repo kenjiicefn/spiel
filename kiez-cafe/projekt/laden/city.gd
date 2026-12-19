@@ -333,6 +333,7 @@ func business(s, b, w, food, order_name, total):
 		bulbs.visible = s.strings
 		exterior_title.text = s.brand.to_upper()
 		tabs[1].text = s.brand.to_upper()
+	desk.mount_terminals(get_parent().build.extras)
 	desk.refresh(s)
 	display.update(s,food)
 	display.update_case(self,s,b,food)
