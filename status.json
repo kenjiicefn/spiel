@@ -1,6 +1,9 @@
 {
  "refs": [
   {
+   "ref": "refs/heads/team/ausbau"
+  },
+  {
    "ref": "refs/heads/team/interface"
   },
   {
@@ -17,6 +20,20 @@
   }
  ],
  "runs": [
+  {
+   "id": 50552896057,
+   "run_number": 64,
+   "head_branch": "team/ausbau",
+   "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
+   "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-19T23:18:47Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50552872098,
    "run_number": 63,
@@ -611,28 +628,7 @@
     "expires_at": "2027-01-18T22:56:57Z",
     "created_at": "2026-12-19T22:57:01Z"
    }
-  },
-  {
-   "id": 50550647833,
-   "run_number": 43,
-   "head_branch": "team/laden",
-   "head_sha": "d8748327089ef849557929da21576445dca5a049",
-   "display_title": "Durchreiche am aktiven Standort prüfen",
-   "created_at": "2026-12-19T22:56:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17334403678,
-    "size_in_bytes": 45331878,
-    "expires_at": "2027-01-18T22:57:18Z",
-    "created_at": "2026-12-19T22:57:22Z"
-   }
   }
  ],
- "at": 1797722322483
+ "at": 1797722336747
 }
