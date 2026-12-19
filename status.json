@@ -24,6 +24,34 @@
  ],
  "runs": [
   {
+   "id": 50550832173,
+   "run_number": 46,
+   "head_branch": "team/ausbau",
+   "head_sha": "b50c66096e84e480793f4de8f2b3c19fb0f6af6d",
+   "display_title": "Admin-Testcafé mit Hinterküche, aktivem Personal und maximaler Einric…",
+   "created_at": "2026-12-19T22:58:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50550814693,
+   "run_number": 45,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c1dcffd5a30873cfd33a6ee4598de72bad805990",
+   "display_title": "Merge pull request #20 from kenjiicefn/team/laden",
+   "created_at": "2026-12-19T22:58:00Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50550652088,
    "run_number": 44,
    "head_branch": "team/laden",
@@ -729,91 +757,7 @@
     "expires_at": "2027-01-18T22:24:05Z",
     "created_at": "2026-12-19T22:24:09Z"
    }
-  },
-  {
-   "id": 50546609713,
-   "run_number": 19,
-   "head_branch": "team/kern",
-   "head_sha": "e0746041a5a8f027ceefead76f93af656915ef20",
-   "display_title": "Gemeinsamer Windows-Build, Produktausgabe, Springen und Sitzplätze",
-   "created_at": "2026-12-19T22:15:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17333630306,
-    "size_in_bytes": 45299453,
-    "expires_at": "2027-01-18T22:15:51Z",
-    "created_at": "2026-12-19T22:15:55Z"
-   }
-  },
-  {
-   "id": 50546600916,
-   "run_number": 18,
-   "head_branch": "team/npc",
-   "head_sha": "2c0a447a12713d0be7f4c8df12e6cf987a686753",
-   "display_title": "Besetzte Stühle bei der Gästeplatzierung überspringen",
-   "created_at": "2026-12-19T22:15:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17333068461,
-    "size_in_bytes": 45294879,
-    "expires_at": "2027-01-18T22:15:46Z",
-    "created_at": "2026-12-19T22:15:49Z"
-   }
-  },
-  {
-   "id": 50546593226,
-   "run_number": 17,
-   "head_branch": "team/interface",
-   "head_sha": "f97d8115e4513892afd04ac66440754df6144eb4",
-   "display_title": "Direkt kassieren, offene Artikel und fehlende Zutaten anzeigen",
-   "created_at": "2026-12-19T22:15:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17333780234,
-    "size_in_bytes": 45297860,
-    "expires_at": "2027-01-18T22:15:51Z",
-    "created_at": "2026-12-19T22:15:56Z"
-   }
-  },
-  {
-   "id": 50546371734,
-   "run_number": 16,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e6ea9fea897c2b049a54659c022b3389dc1e1f3d",
-   "display_title": "Merge pull request #8 from kenjiicefn/team/laden",
-   "created_at": "2026-12-19T22:12:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17332754915,
-    "size_in_bytes": 45294905,
-    "expires_at": "2027-01-18T22:13:43Z",
-    "created_at": "2026-12-19T22:13:48Z"
-   }
   }
  ],
- "at": 1797721072913
+ "at": 1797721094195
 }
