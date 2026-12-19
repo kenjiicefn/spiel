@@ -1,0 +1,44 @@
+name: Kiezkaffee Windows
+on:
+  push:
+    branches: [cafe-weiterentwicklung]
+  pull_request:
+    branches: [cafe-weiterentwicklung]
+permissions:
+  contents: read
+concurrency:
+  group: kiezkaffee-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /kiez-cafe/projekt/
+            /kiez-cafe/tests/
+            /kiez-cafe/team/
+      - name: Zuständigkeit prüfen
+        if: github.event_name == 'pull_request'
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          git show HEAD^1:kiez-cafe/team/pruefen.py > "$RUNNER_TEMP/pruefen.py"
+          git diff --name-only --no-renames -z HEAD^1 HEAD | python3 "$RUNNER_TEMP/pruefen.py" "$BRANCH"
+      - name: Godot installieren
+        run: bash kiez-cafe/team/godot-ci.sh
+      - name: Spiel testen und exportieren
+        run: |
+          bash kiez-cafe/team/windows.sh
+          unzip -q kiez-cafe/build/Kiezkaffee-Windows.zip -d "$RUNNER_TEMP/windows"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kiezkaffee-Windows-${{ github.run_number }}
+          path: ${{ runner.temp }}/windows/
+          if-no-files-found: error
+          retention-days: 30
