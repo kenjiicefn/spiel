@@ -40,7 +40,7 @@ func run():
 	for step in 53: assert(g.city.allowed(Vector2(4.5,-7.5-step*.1)))
 	for step in 74: assert(g.city.allowed(Vector2(3.75+step*.1,-.54)))
 	for step in 24: assert(g.city.allowed(Vector2(10.96,-.54-step*.1)))
-	assert("LANDBROT" in g.city.board.text)
+	assert("Landbrot" in g.city.board.visible_names())
 	s.pantry.fill(99)
 	for k in 6:
 		g.pos=g.Ausbau.SITES[k]+Vector2(0,.96)
@@ -56,11 +56,8 @@ func run():
 			assert(s.jobs[id]>0 and g.order(192+(id^1))=="Gerät belegt")
 			g._process(10.)
 			assert(s.stock[id]==3)
-	g.pos=Vector2(10.82,-2.84)
-	g.yaw=-PI/2
-	g._process(.01)
-	assert(g.target==56)
-	g.Ausbau.lift(g)
+	var path=[Vector2(10.96,-2.87),Vector2(12.75,-2.87),Vector2(12.75,2.25),Vector2(14.25,2.25),Vector2(14.25,-2.87),Vector2(10.96,-2.87)]
+	walk_stairs(g,path,false)
 	assert(g.pos.x>90 and g.city.allowed(g.pos))
 	for i in range(6,14): g.build.buy(g,i)
 	assert(s.extra.size()==8)
@@ -82,9 +79,22 @@ func run():
 	g._process(11.)
 	g.order(190)
 	assert(s.tables[11]<0)
-	g.Ausbau.lift(g)
+	path.reverse()
+	walk_stairs(g,path,true)
 	assert(g.pos.x<90 and g.city.allowed(g.pos))
 	for page in ["machines","estate","moebel","expand"]: g.menu(page)
 	print("AUSBAU OK")
 	g.queue_free()
 	quit()
+
+func walk_stairs(g,path,down):
+	g.pos=path[0]+(Vector2(100,0) if down else Vector2.ZERO)
+	for i in range(1,path.size()):
+		var d=(path[i]-path[i-1])/64.
+		for step in 64:
+			var before=g.Ausbau.world(g.pos)
+			g.pos=g.Ausbau.Stairs.move_step(g.city,g.pos,d)
+			var after=g.Ausbau.world(g.pos)
+			assert(after.distance_to(before)<.12 and after.distance_to(before)>.01)
+			assert((after.y-before.y)*(-1 if down else 1)>=-.001)
+	assert(is_equal_approx(g.Ausbau.world(g.pos).y,0. if down else 4.6))

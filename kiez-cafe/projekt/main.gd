@@ -35,6 +35,8 @@ var people = []
 var remote = {}
 var poses = {}
 var target = -1
+var guest_bonus_until = 0.0
+var terminal_orders = {}
 var shot = false
 var ai_time = 0.0
 var lastsave = 0.0
@@ -68,6 +70,7 @@ func _ready():
 	team.tools3d.make_dock(city,cam)
 	add_child(ui)
 	add_child(sound)
+	sound.attach_cars(city.cars)
 	options.load("user://settings.cfg")
 	apply_options()
 	cam.near = 0.04
@@ -119,6 +122,7 @@ func menu(name):
 func apply_options():
 	sensitivity = options.get_value("game", "mouse", 0.0024)
 	sound.settings(options.get_value("game", "music", 0.16), options.get_value("game", "effects", 0.65))
+	sound.traffic_volume=options.get_value("game","traffic",.24)
 	cam.fov = options.get_value("game", "view", 69.0)
 func preference(value, key):
 	options.set_value("game", key, value)
@@ -151,6 +155,8 @@ func quit():
 	await get_tree().create_timer(0.15).timeout
 	get_tree().quit()
 func leave():
+	guest_bonus_until = 0.0
+	terminal_orders.clear()
 	save()
 	playing = false
 	shot=false
@@ -162,6 +168,7 @@ func leave():
 	host = true
 	menu("home")
 func disconnected(id):
+	terminal_orders.erase(id)
 	poses.erase(id)
 	if host and state.trash_owner==id: state.trash_owner=0
 	if host and state.carrier == id: state.carrier = 0
@@ -223,7 +230,7 @@ func send(i):
 func ask(i: int):
 	var id = multiplayer.get_remote_sender_id()
 	if host and poses.has(id) and i>=200 and i<212:
-		if poses[id][0].distance_to(Ausbau.SITES[int((i-200)/2)])<2.1: message.rpc_id(id,order(i,id))
+		if poses[id][0].distance_to(state.sites[int((i-200)/2)])<2.1: message.rpc_id(id,order(i,id))
 		return
 	if host and poses.has(id) and i>=190 and i<=193:
 		if poses[id][0].distance_to(guests.TABLES[i-179])<2.6: message.rpc_id(id,order(i,id))
@@ -279,6 +286,7 @@ func needs():
 	return -1
 func order(i, actor = 1):
 	var r = biz.action(state, i, actor)
+	if (i>=30 and i<=40 or i>=190 and i<=193) and "Trinkgeld" in str(r): sound.play("geschirr",.33)
 	if i >= 4: save()
 	return r
 func _input(e):
@@ -305,6 +313,11 @@ func _input(e):
 		pitch = clampf(pitch - e.relative.y * sensitivity, -1.35, 1.35)
 	if (e is InputEventKey and e.keycode == KEY_E and e.pressed and !e.echo) or (e is InputEventMouseButton and e.pressed and e.button_index == 1):
 		match target:
+			58:
+				pos=Vector2(-100,1.31) if pos.x> -90 else Vector2(4.9,-11.65)
+				yaw=0. if pos.x< -90 else PI/2
+				pitch=-.16
+				target=-1
 			0, 1:
 				if state.jobs[target]>0: send(target)
 				else: menu("coffee")
@@ -326,12 +339,12 @@ func _input(e):
 				else: menu("buy")
 			_:
 				if target==57: menu("terminal")
-				elif target==56: Ausbau.lift(self)
 				elif target>=50: menu("production")
 				elif target>=40: send(190+target-40)
 				elif target >= 14: send(30 + target - 14)
 				elif target >= 5: menu("market")
 func _process(dt):
+	sound.traffic(cam.position,playing)
 	tick += dt
 	walk_market(dt)
 	if playing and Progress.rank(state) > last_rank:
@@ -372,9 +385,9 @@ func _process(dt):
 		cam.look_at(Vector3(-2, 1.4, -1.4))
 	elif page == "":
 		var d = Vector2(float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)), float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))).normalized().rotated( - yaw) * minf(dt, 0.06) * (5 if Input.is_key_pressed(KEY_SHIFT) else 3)
-		if state.snack_until>state.time: d*=1.2
-		if city.allowed(pos + Vector2(d.x, 0)): pos.x += d.x
-		if city.allowed(pos + Vector2(0, d.y)): pos.y += d.y
+		if (state.snack_until if host else guest_bonus_until)>state.time: d*=1.2
+		pos=Ausbau.Stairs.move_step(city,pos,Vector2(d.x,0))
+		pos=Ausbau.Stairs.move_step(city,pos,Vector2(0,d.y))
 		cam.position = Ausbau.world(pos)+Vector3.UP*1.64
 		cam.rotation = Vector3(pitch, yaw, 0)
 		target = -1
@@ -418,10 +431,9 @@ func _process(dt):
 			if offset.length()<2.12 and score>best:
 				best=score
 				target=id
-		for station in 7:
-			if station==6 and !state.projects[1]: continue
-			if station<6 and !state.machines[station]: continue
-			var site=Ausbau.SITES[station] if station<6 else Ausbau.LIFT+(Ausbau.OFFSET if pos.x>90 else Vector2.ZERO)
+		for station in 6:
+			if !state.machines[station]: continue
+			var site=state.sites[station]
 			var delta=site-pos
 			var score=delta.normalized().dot(aim)-.08*delta.length()
 			if delta.length()<1.95 and score>best:
@@ -434,16 +446,20 @@ func _process(dt):
 			if offset.length()<1.95 and score>best:
 				best=score
 				target=57
-		if target==57:
+		var door=city.wing.bath.EXIT if pos.x< -90 else city.wing.bath.ENTRY
+		if state.bath[0] and pos.distance_to(door)<1.76 and (door-pos).normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.54: target=58
+		if target==58:
+			hint.show()
+			hint.text="E   ·   Zurück ins Lager" if pos.x< -90 else "E   ·   Kellerbad"
+		elif target==57:
 			hint.show()
 			hint.text="Touch-Terminal   ·   E zum Bestellen"
 		elif target>=50:
 			hint.show()
-			if target==56: hint.text="Aufzug ins Erdgeschoss" if pos.x>90 else "Aufzug zur Galerie"
-			else: hint.text=Ausbau.MACHINES[target-50][0]+"   ·   E für Rezepte"
+			hint.text=Ausbau.MACHINES[target-50][0]+"   ·   E für Rezepte"
 		elif target>=40:
 			hint.show()
-			hint.text="Tischgruppe abräumen"
+			hint.text="Tischgruppe abräumen   ·   +%d €"%guests.tip(state)
 		elif target>=30:
 			hint.show()
 			hint.text=["Fortschritt ansehen","Leerkarton aufnehmen · %d"%state.empties,"Karton entsorgen"][target-30]
@@ -461,10 +477,11 @@ func _process(dt):
 			hint.text = "Freischalttafel   ·   %d Punkte" % Progress.points(state)
 		elif target >= 14:
 			hint.show()
-			hint.text = "Tisch %d abräumen   ·   +%d €" % [target - 13, 3 + state.skills[15]]
+			hint.text = "Tisch %d abräumen   ·   +%d €" % [target - 13, guests.tip(state)]
 		elif target >= 0:
 			hint.show()
 			hint.text = ("Paket einräumen" if target == 13 and carrying else NAMES[target]) + ("   ·   " + order_name() + " servieren" if target == 3 and state.open and state.time>=state.arrive else "")
+	city.wing.bath.reflect_room(cam.position)
 	if build.active:
 		target=-1
 		hint.hide()
@@ -645,3 +662,21 @@ func cart_request(items:Array):
 func cart_answer(result,accepted):
 	message(result)
 	if accepted: screens.empty_cart()
+
+@rpc("any_peer","reliable")
+func terminal_request(item:int):
+	if !host or !playing or !online: return
+	var peer = multiplayer.get_remote_sender_id()
+	if !poses.has(peer): return
+	var accepted = Lounge.purchase(self,item,peer,poses[peer][0])
+	terminal_result.rpc_id(peer,item,accepted)
+
+@rpc("authority","reliable")
+func terminal_result(item:int,accepted:bool):
+	if host or !playing: return
+	if !accepted:
+		message("Bestellung nicht möglich. Prüfe Vorrat, Budget und Laufbonus.")
+		return
+	guest_bonus_until = state.time+90.
+	if page=="terminal": resume()
+	message(FOOD[item]+"   ·   90 Sekunden schneller unterwegs")

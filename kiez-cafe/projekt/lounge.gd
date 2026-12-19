@@ -33,6 +33,19 @@ static func make(id):
 		for j in 3: a.ball(Vector3(.104+.04*j,.854,.14),Vector3(.022,.02,.012),["ba513b",GOLD,"327159"][j])
 		a.box(Vector3(-.118,.916,.072),Vector3(.218,.021,.012),DARK)
 		a.box(Vector3(-.118,.863,.095),Vector3(.162,.11,.004),IVORY,Vector3(-.37,0,0))
+		for i in 6:
+			var y=.896-.011*i
+			var z=.095-(y-.863)*.388+.003
+			a.box(Vector3(-.118,y,z),Vector3(.108-.019*(i%3),.002,.001),DARK)
+		for i in 19:
+			a.box(Vector3(-.173+.006*i,.825,.113),Vector3(.002+.001*(i%3),.014,.001),DARK,Vector3(-.37,0,0))
+		Desk.label(n,"KARTE",Vector3(.144,.908,.145),.022,DARK)
+		for side in [-1,1]:
+			a.box(Vector3(.303*side,1.4,.046),Vector3(.008,.796,.008),GOLD)
+			a.box(Vector3(.123*side,.384,-.071),Vector3(.006,.532,.045),DARK)
+			for k in 6:
+				a.box(Vector3(.313*side,1.08+.029*k,0),Vector3(.004,.012,.054),DARK)
+		a.box(Vector3(0,.069,.153),Vector3(.421,.012,.012),"9ef2c9",Vector3.ZERO,true)
 		a.shade(0,0,.94,.8)
 	elif id in [15,16]:
 		var cloth="235b55" if id==15 else "a35037"
@@ -68,12 +81,13 @@ static func make(id):
 	a.finish()
 	return n
 
-static func active(s):
-	if s.sold%3==2: return []
+static func active(s,second=false):
+	if s.sold%3==2 or (second and s.sold%3!=0): return []
 	var stations=[]
 	for entry in s.extra:
 		if entry[0]==KIOSK and entry[1]!=null: stations.append(entry)
-	return [] if stations.is_empty() else stations[s.sold%stations.size()]
+	if stations.is_empty() or (second and stations.size()<2): return []
+	return stations[(s.sold+int(second))%stations.size()]
 
 static func customer(entry):
 	return entry[1]+Vector2(0,.84).rotated(-entry[2]*PI/2.)
@@ -81,6 +95,7 @@ static func customer(entry):
 static func update(g):
 	var s=g.state
 	var current=active(s)
+	var other=active(s,true)
 	for k in s.extra.size():
 		var entry=s.extra[k]
 		if entry[0]!=KIOSK or entry[1]==null: continue
@@ -88,20 +103,38 @@ static func update(g):
 		var title="Deine Bestellung" if s.open else "Geschlossen"
 		if s.open and current==entry and s.time>=s.arrive:
 			title=g.order_name()+"\n%d €   /   Karte"%g.offer()
+		if s.open and other==entry and s.parallel_item>=0 and s.time>=s.arrive+1.:
+			var price=g.biz.income(s,s.parallel_item)+(2 if s.projects[1] else 0)
+			title=g.FOOD[s.parallel_item]+"\n%d €   /   Karte"%price
 		if label.text!=title:
 			label.text=title
 			label.pixel_size=(.023 if title.contains("\n") else .043)/64.
 
-static func snack(g,id):
+static func purchase(g,id,peer,position):
 	var s=g.state
+	if !g.host or !s.open or !Catalog.available(s).has(id): return false
+	if peer!=1 and g.terminal_orders.get(peer,0.)>s.time: return false
+	var nearby=false
+	for entry in s.extra:
+		if entry[0]==KIOSK and entry[1]!=null and position.distance_to(entry[1])<2.1:
+			nearby=true
+			break
+	if !nearby: return false
 	var price=g.biz.income(s,id)
-	if !g.host or s.stock[id]<=0 or s.money<price or !s.open: return
-	if !Catalog.available(s).has(id): return
+	if s.stock[id]<=0 or s.money<price: return false
 	g.biz.charge(s,price)
 	s.stock[id]-=1
 	g.Service.consume(s,id,1)
 	if id>=2: s.selects[id]=maxi(0,s.selects[id]-1)
-	s.snack_until=s.time+90.
+	if peer==1: s.snack_until=s.time+90.
+	else: g.terminal_orders[peer]=s.time+90.
+	return true
+
+static func snack(g,id):
+	if !g.host:
+		g.terminal_request.rpc_id(1,id)
+		return
+	if !purchase(g,id,1,g.pos): return
 	g.resume()
 	g.message(g.FOOD[id]+"   ·   90 Sekunden schneller unterwegs")
 
@@ -118,5 +151,5 @@ static func page(ui):
 		var price=g.biz.income(s,id)
 		var x=159+k%4*281
 		var y=207+int(k/4)*91
-		ui.btn("%s   ·   %d €\n%d fertig"%[g.FOOD[id],price,s.stock[id]],x,y,264,75,snack.bind(g,id),ui.GREEN,17,!g.host or !s.open or s.stock[id]<=0 or s.money<price)
+		ui.btn("%s   ·   %d €\n%d fertig"%[g.FOOD[id],price,s.stock[id]],x,y,264,75,snack.bind(g,id),ui.GREEN,17,(!g.host and g.guest_bonus_until>s.time) or !s.open or s.stock[id]<=0 or s.money<price)
 	ui.txt("Gäste nutzen die Terminals automatisch. Zwei von drei Bestellungen werden per Karte bezahlt.",162,676,1114,53,18,ui.SOFT)

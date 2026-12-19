@@ -41,15 +41,34 @@ func build(i):
 		for side in [-1, 1]: g.rod(Vector3(side * 0.114, top - 0.295, 0.053), Vector3(side * 0.152, top - 0.367, - 0.197), 0.038, "4f3424")
 	if i % 4 == 3:
 		g.shape("tube", Vector3(0, top - 0.244, 0.038), Vector3(0.21, 0.089, 0.224), "ad5b37")
+	# Match the eye positions of the two imported meshes.
+	var face = preload("res://crafts.gd").new(self,true)
+	var eye = Vector3(0,1.498 if female else 1.64,.103 if female else .123)
+	for side in [-1,1]:
+		var center = eye+Vector3.RIGHT*side*.03
+		face.rod(center+Vector3(-side*.017,.019,-.002),center+Vector3(side*.018,.022,-.007),.005,hair)
+		face.ball(center+Vector3(.002,.003,0),Vector3.ONE*.0035,"fff5df")
+		if i%4==2:
+			var rim=center+Vector3(side*.004,0,.011)
+			for k in 12:
+				var a = TAU*k/12.
+				var b = TAU*(k+1)/12.
+				face.rod(rim+Vector3(cos(a)*.027,sin(a)*.022,0),rim+Vector3(cos(b)*.027,sin(b)*.022,0),.0037,"47352e")
+			face.rod(rim+Vector3(side*.027,0,0),Vector3(side*.093,eye.y,.021),.004,"47352e")
+		if i%5==3:
+			face.ball(Vector3(side*.098,eye.y-.034,.031),Vector3.ONE*.013,"dbad68")
+	if i%4==2: face.rod(eye+Vector3(-.009,.004,.011),eye+Vector3(.009,.004,.011),.004,"bd9556")
+	face.finish()
 	phase = i * 1.72
 	scale = Vector3(1.0 + 0.046 * (i % 4), 1.0 + 0.017 * (i % 5), 1.0)
 	g.shade(0, 0, 0.98, 0.69)
 func walk(dt, speed):
 	motion = move_toward(motion, minf(1, speed), dt * 6)
-	phase += dt * 6.1
+	phase += dt * lerpf(5.2,7.3,motion)
 	motion *= 1.0 - seated
 	fabric.set_shader_parameter("stride", Vector2(sin(phase), cos(phase)) * motion)
-	position.y += 0.008 + 0.015 * motion * abs(sin(phase))
+	position.y += 0.008 + 0.019 * motion * pow(cos(phase),2)
+	rotation.z = .018 * motion * sin(phase)
 
 func sit(amount):
 	if seated != amount:

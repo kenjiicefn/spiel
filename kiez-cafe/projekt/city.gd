@@ -9,8 +9,7 @@ var detail=preload("res://barista.gd").new(self)
 var walls = []
 var divider
 var exterior_title
-var interior_title
-var board
+var board=preload("res://speisekarte.gd").new()
 var desk=preload("res://arbeitsplatz.gd").new()
 var register
 var tabs = []
@@ -20,11 +19,12 @@ var sky_env
 var shine
 var lights = []
 var last_look = []
-var last_price = []
 var last_guest = ""
 var entrance
 var bulbs = Node3D.new()
 var cars = []
+var wheels = []
+const Street = preload("res://strasse.gd")
 var rng = RandomNumberGenerator.new()
 func box(x, y, z, w, h, d, c, lit = false):
 	g.box(Vector3(x, y, z), Vector3(w, h, d), c, Vector3.ZERO, lit)
@@ -112,7 +112,9 @@ func _ready():
 			box(-5.9 + i * 0.2, - 0.019, (start + finish) * 0.5, 0.196, 0.037, finish - start - 0.006, Color("be8558").darkened(rng.randf_range(0, 0.24)))
 	box(3, 3.98, 0.5, 18, 0.16, 11, "3e3931")
 	box(-6, 2, 0.5, 0.18, 4, 11, "305449")
-	box(12, 2, 0.5, 0.18, 4, 11, "315244")
+	box(12,2,-4.325,.18,4,1.35,"315244")
+	box(12,2,1.955,.18,4,8.09,"315244")
+	box(12,3.35,-2.87,.18,1.3,1.56,"315244")
 	box(-.9,2,-5,10.2,4,.2,"9c8270")
 	box(8.9,2,-5,6.2,4,.2,"9c8270")
 	box(5,3.35,-5,1.6,1.3,.2,"9c8270")
@@ -132,14 +134,7 @@ func _ready():
 		lamp(3,2.77,z,1.19,5.)
 	for x in [.65,2.77]:
 		block(x,-7.54,.75,3.4)
-		for y in [.14,.79,1.44,2.09]:
-			box(x,y,-7.54,.75,.059,3.4,"6b7272")
-			for j in 5:
-				if j==2 and y>1.: continue
-				var a=-8.79+j*.624
-				display.carton(self,Vector3(x,y+.275,a),int(round((y-.14)/.65)))
-		for k in [-1,1]:
-			for j in [-1,1]: pole(x+k*.344,1.37,-7.54+j*1.65,.066,2.74,K)
+		preload("res://lager.gd").rack(self,x)
 	for i in 27:
 		for j in 43:
 			if i<19 and 23<=j and j<=28: continue
@@ -194,30 +189,19 @@ func _ready():
 	box( - 0.4, 0.98, -4.43, 9.44, 0.064, 0.884, C)
 	block( - 0.4, -4.43, 9.3, 0.8)
 	block(1.71, -9.49, 1.22, 0.72)
-	for x in [1.11, 2.31]:
-		box(x, 1.24, -9.49, 0.044, 2.48, 0.76, K)
-	for j in 6:
-		box(1.71, 0.131 + j * 0.46, -9.49, 1.24, 0.055, 0.78, W)
-	box(1.71, 2.27, -9.055, 1.24, 0.28, 0.05, B)
-	signpost("L A G E R", 1.71, 2.27, -9.02, 0.124)
-	for i in 4:
-		signpost(["Bohnen", "Milch", "Teig", "Käse"][i], 1.71, 0.14 + i * 0.46, -9.09, 0.043)
-	for x in [4.24,5.46]: box(x,.008,-8.56,.045,.013,1.14,"efb740")
-	signpost("WARENEINGANG",4.48,2.95,-9.82,.129)
+	preload("res://lager.gd").dock(self)
 	for i in 15:
 		box(-4.75 + i * 0.61, 0.5, -4.02, 0.593, 0.85, 0.042, "244b43")
 		box(-4.75 + i * 0.61, 0.81, -3.98, 0.21, 0.022, 0.04, "d6ae6e")
-	for x in [-3.35, 2.5]:
+	for x in [-3.94, 3.14]:
 		for y in [2.0, 2.58]:
-			box(x, y, -4.65, 2.86, 0.064, 0.42, W)
-			box(x, y - 0.04, -4.52, 2.76, 0.013, 0.024, "ffd27e", true)
-			for i in 13:
+			box(x, y, -4.65, 2.16, 0.064, 0.42, W)
+			box(x, y - 0.04, -4.52, 2.06, 0.013, 0.024, "ffd27e", true)
+			for i in 10:
 				var h = rng.randf_range(0.18, 0.365)
-				pole(x - 1.23 + i * 0.201, y + h * 0.5 + 0.04, -4.61, 0.14, h, ["cdae82", "733f26", "f5e6ca", B][i % 4])
-				pole(x - 1.23 + i * 0.201, y + h + 0.04, -4.61, 0.15, 0.035, K)
-	box( - 0.4, 2.47, -4.8, 2.81, 1.43, 0.075, K)
-	interior_title = signpost("KIEZ   /   KAFFEE", - 0.4, 2.86, -4.74, 0.215)
-	board = signpost("ESPRESSO    4 €      ·      LATTE    6 €\nCROISSANT    5 €      ·      TOAST    8 €", - 0.4, 2.32, -4.73, 0.105)
+				pole(x - .9045 + i * 0.201, y + h * 0.5 + 0.04, -4.61, 0.14, h, ["cdae82", "733f26", "f5e6ca", B][i % 4])
+				pole(x - .9045 + i * 0.201, y + h + 0.04, -4.61, 0.15, 0.035, K)
+	board.build(self)
 	for x in [-2.7, 0.15]:
 		detail.machine(x,g)
 		box(x, 1.42, -4.62, 1.27, 0.64, 0.24, "777974")
@@ -334,9 +318,14 @@ func city():
 	for x in [12, 24, 36]: facade(x, 48, 1, ["GALERIE", "MARKTHALLE", "RATHAUS"][int(x / 12) - 1], int(x / 12) + 2)
 	for x in [10, 38]:
 		for z in [-1, -13, -25]:
-			box(x + sign(24 - x) * 4, 6, z, 4, 12, 11.98, "a78266")
+			var annex=x==10 and z==-1
+			box(15.6 if annex else x+sign(24-x)*4,6,z,.8 if annex else 4.,12,11.98,"a78266")
+			if annex:
+				box(13.6,6,4.18,3.2,12,1.62,"a78266")
+				box(13.6,6,-5.51,3.2,12,2.97,"a78266")
+				box(13.6,10.3,-.31,3.2,3.4,7.4,"a78266")
 			for j in 4:
-				box(x + sign(24 - x) * 4, 2.91 + j * 3, z, 4.41, 0.2, 12, C)
+				box(15.7 if annex else x+sign(24-x)*4,2.91+j*3,z,1.01 if annex else 4.41,.2,12,C)
 				for k in 5: box(x + sign(24 - x) * 6, 1.46 + j * 3, z - 4.8 + k * 2.4, 0.12, 1.92, 1.46, "384953")
 	for x in [0, 48]:
 		box(x, 5, 40, 12, 10, 12, "9a7261")
@@ -518,6 +507,14 @@ func facade(x, z, s, title, index):
 				box(a, y + 1.35, z - s, 2.24, 0.05, 0.05, K)
 				for l in 13: pole(a - 1.08 + l * 0.18, y + 0.92, z - s, 0.034, 0.89, K)
 				if j % 2: plant(a + 0.55, z - s * 0.73, y + 0.51, 0.55)
+	Street.entrance(g,x,z,s,accent,index)
+	if index%3==1:
+		Street.bicycle(g,Vector3(x+3.6,.01,z-s*.72),accent)
+	for side in [-1,1]:
+		var drain = Vector3(x+side*5.61,0,z-s*.29)
+		g.rod(drain,drain+Vector3.UP*h*3.2,.102,"55615d")
+		for level in h:
+			g.shape("tube",drain+Vector3.UP*(.45+level*3.2),Vector3(.142,.095,.142),K)
 	for a in [-5.88, 5.88]: box(x + a, h * 1.6, z - s * 0.18, 0.22, h * 3.2, 0.25, "cebea9")
 	if index % 3:
 		for j in 36:
@@ -579,15 +576,18 @@ func vehicle(i):
 		box(0, 0.39, s * 0.922, 2.1, 0.059, 0.044, K)
 		g.ball(Vector3(0.76, 0.985, s * 0.98), Vector3(0.228, 0.117, 0.235), paint)
 		for k in [-1, 1]:
-			box(k * 0.54 - 0.36, 0.811, s * 0.929, 0.165, 0.035, 0.028, "b7b9b8")
-			var x = k * 1.39
-			g.rod(Vector3(x, 0.33, s * 0.76), Vector3(x, 0.33, s * 0.985), 0.703, "1c1c20")
-			g.rod(Vector3(x, 0.33, s * 0.982), Vector3(x, 0.33, s * 0.995), 0.481, "505456")
-			for j in 6:
-				g.rod(Vector3(x, 0.33, s), Vector3(x + 0.221 * sin(j * 1.047), 0.33 + 0.221 * cos(j * 1.047), s), 0.048, "b5b6b5")
 			box(k * 2.15, 0.539, 0, 0.032, 0.12, 0.43, C)
 		box(2.135, 0.662, s * 0.58, 0.039, 0.088, 0.384, "fff1cb", true)
 		box(-2.154, 0.685, s * 0.57, 0.04, 0.133, 0.411, "e53724", true)
+		box(2.16,.625,s*.59,.043,.031,.31,"ffc267",true)
+		box(-2.174,.708,s*.57,.034,.027,.29,"ffd0aa",true)
+		g.rod(Vector3(-2.08,.295,s*.58),Vector3(-2.235,.295,s*.58),.095,"86898b")
+		if i%3==0:
+			g.rod(Vector3(-1.41,roof+.07,s*.55),Vector3(.13,roof+.07,s*.55),.048,K)
+			for xx in [-1.33,.07]: box(xx,roof+.022,s*.55,.116,.104,.057,K)
+	var axles=[]
+	for xx in [-1.39,1.39]: axles.append(Street.axle(car,xx,i))
+	wheels.append(axles)
 	for j in 4: box(2.163, 0.375 + j * 0.037, 0, 0.033, 0.021, 0.9, K)
 	g.shade(0, 0, 6.6, 3.8, - 0.055)
 	g.finish()
@@ -604,9 +604,12 @@ func _process(_dt):
 		water[j].scale=Vector3(.052,.085,.052)
 	for i in cars.size():
 		var s = 1 if i % 2 else -1
+		for axle in wheels[i]: axle.rotation.z = -t*6.2/(.346*cars[i].scale.x)
 		cars[i].position = Vector3(wrapf(t * 6.2 + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, 14 + s * 1.97)
 
 func allowed(p):
+	if p.x< -90: return wing.bath.room.visible and absf(p.x+100)<2.13 and p.y> -0.65 and p.y<1.53
+	if wing.stairs.visible and wing.Plan.Stairs.inside(p): return wing.Plan.Stairs.allowed(p)
 	if p.x>90:
 		if !wing.gallery.visible or !wing.Plan.allowed_up(p): return false
 		for rect in extra_bounds:
@@ -657,12 +660,7 @@ func lounge():
 		box(-5.84, 2.1, z, 0.1, 1.9, 1.47, K)
 		box(-5.78, 2.1, z, 0.028, 1.82, 1.39, C)
 		if z < 0:
-			box(-5.747, 2.1, z, 0.042, 1.72, 1.29, "163b31")
-			signpost("CAFÉ   /   TALENTE", -5.714, 2.7, z, 0.092, PI / 2)
-			for j in 4:
-				var y = 2.36 - j * 0.269
-				signpost(["Personal", "Küche", "Einkauf", "Gastraum"][j], -5.713, y, z + 0.25, 0.077, PI / 2)
-				for k in 3: g.ball(Vector3(-5.71, y, z - 0.12 - 0.145 * k), Vector3(0.034, 0.083, 0.083), "f2bb6f", true)
+			board.talent_board(self)
 			continue
 		var art = MeshInstance3D.new()
 		art.mesh = QuadMesh.new()
@@ -703,13 +701,13 @@ func lounge():
 	for j in 2:
 		var y = 1.083 + j * 0.24
 		box(-2.39, y + 0.197, - 0.72, 2.16, 0.009, 0.017, "ffdb99", true)
+		if j==1:
+			display.showcase(self)
+			continue
 		for i in 7:
-			var x = -3.29 + i * 0.298
-			pole(x, y, -1, 0.265, 0.013, C)
-			if j:
-				detail.pastry(Vector3(x,y+.007,-1),PI+i*.27-.75)
-			else:
-				detail.cake(Vector3(x,y+.007,-1),g,i)
+			var x=-3.29+i*.298
+			pole(x,y,-1,.265,.013,C)
+			detail.cake(Vector3(x,y+.007,-1),g,i)
 	for x in [-2.7, 0.15]:
 		for j in 39: box(x - 0.57 + j * 0.03, 1.156, -4.24, 0.014, 0.009, 0.29, "aaadaf")
 	for x in [-3.72, -1.31, 1.28]:
@@ -718,10 +716,10 @@ func lounge():
 		detail.grinder(x,g)
 		signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84")
 		box(x, 1.38, -4.22, 0.13, 0.109, 0.21, K)
-	for x in [-3.35, 2.5]:
+	for x in [-3.94, 3.14]:
 		for y in [2.0, 2.58]:
-			for i in 13:
-				var a = x - 1.23 + i * 0.201
+			for i in 10:
+				var a = x - .9045 + i * 0.201
 				pole(a, y + 0.137, -4.61, 0.143, 0.098, "e9d8b8")
 				g.shape("pack"+str(i%6),Vector3(a,y+.14,-4.536),Vector3(.089,.12,1),"ffffff")
 func spot(x, y, z, vertical, angle, energy):
@@ -762,9 +760,15 @@ func canopy(x, z):
 
 func street_details():
 
-	box(3, 8.94, 0.37, 18, 8.4, 11.21, "ab7457")
+	box(3, 10.77, 0.37, 18, 4.74, 11.21, "ab7457")
+	var street=g
+	g=preload("res://crafts.gd").new(wing.infill,true)
+	box(3, 6.46, 0.37, 18, 3.88, 11.21, "ab7457")
 	for j in 3:
-		var y = 4.8 + j * 2.81
+		if j==1:
+			g.finish()
+			g=street
+		var y = [4.8,8.43,10.81][j]
 		box(3, y, 6, 18.1, 0.16, 0.48, "d4bf9e")
 		for i in 8:
 			var a = -4.89 + 2.25 * i
@@ -833,20 +837,12 @@ func business(s, b, w, food, order_name, total):
 		entrance.pixel_size = (0.138 if s.open else 0.093) / 84.0
 		bulbs.visible = s.strings
 		exterior_title.text = s.brand.to_upper()
-		interior_title.text = s.brand.to_upper()
-		interior_title.pixel_size = minf(0.25, 3.23 / maxi(8, s.brand.length())) / 84.0
 		tabs[1].text = s.brand.to_upper()
 	desk.refresh(s)
 	display.update(s,food)
-	var prices=[]
-	for id in Catalog.available(s):
-		prices.append(food[id].to_upper()+"   %d €"%b.income(s,id))
-	if prices != last_price:
-		last_price = prices
-		var lines=[]
-		for i in range(0,prices.size(),2): lines.append("    /    ".join(prices.slice(i,i+2)))
-		board.text="\n".join(lines)
-		board.pixel_size=minf(.084,.74/lines.size())/84.
+	display.update_case(self,s,b,food)
+	board.update(s,b,food)
+	board.progress(s)
 	var screen = s.brand.to_upper() if s.open else "GESCHLOSSEN"
 	if s.open and s.time>=s.arrive:
 		screen = "%s\n%d €   /   %s" % [order_name.to_upper().replace(" + ","\n+ "), total, "BEREIT" if s.stock[w] else "BESTELLUNG"]

@@ -101,7 +101,9 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
-	return str([s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+var selected_machine=0
+var site_message=""
 func refresh():
 	clear()
 	var name = g.page
@@ -114,8 +116,14 @@ func refresh():
 	if name in ["admin","coffee","oven","pay","abschluss"]:
 		counter_page(name)
 		return
+	if name=="stellplan":
+		g.Ausbau.positions(self)
+		return
 	if name in ["machines","estate"]:
 		g.Ausbau.page(self,name=="machines")
+		return
+	if name=="bath":
+		preload("res://bad.gd").page(self)
 		return
 	if name=="terminal":
 		g.Lounge.page(self)
@@ -186,17 +194,17 @@ func front(name):
 			else: txt("Warte auf das Café …", 92, 289, 428, 60, 21, MINT)
 			btn("Zurück", 92, 454, 428, 52, g.leave, dark)
 		"options":
-			var settings = [["Maus", "mouse", 0.0005, 0.006, 0.0001, 0.0024], ["Sichtfeld", "view", 55.0, 91.0, 1.0, 69.0], ["Musik", "music", 0.0, 1.0, 0.01, 0.16], ["Effekte", "effects", 0.0, 1.0, 0.01, 0.65]]
-			for i in 4:
+			var settings = [["Maus", "mouse", 0.0005, 0.006, 0.0001, 0.0024], ["Sichtfeld", "view", 55.0, 91.0, 1.0, 69.0], ["Musik", "music", 0.0, 1.0, 0.01, 0.16], ["Effekte", "effects", 0.0, 1.0, 0.01, 0.65], ["Straßenverkehr","traffic",0.,1.,.01,.24]]
+			for i in settings.size():
 				var entry = settings[i]
-				txt(entry[0], 92, 261 + i * 53, 146, 40, 19, PAPER)
+				txt(entry[0], 92, 249 + i * 44, 146, 40, 19, PAPER)
 				var bar = HSlider.new()
 				bar.min_value = entry[2]
 				bar.max_value = entry[3]
 				bar.step = entry[4]
 				bar.value = g.options.get_value("game", entry[1], entry[5])
 				bar.value_changed.connect(g.preference.bind(entry[1]))
-				place(bar, 249, 270 + i * 53, 264, 31)
+				place(bar, 249, 257 + i * 44, 264, 31)
 			btn("Vollbild umschalten", 92, 480, 428, 50, g.fullscreen, dark)
 			txt("WASD laufen   ·   Shift sprinten   ·   E benutzen\nM Cafébüro   ·   Tab Stadtplan   ·   Esc Pause", 92, 549, 442, 61, 17, MINT)
 			tab("Zurück", 92, 634, 428, 52, "pause" if g.playing else "home", GOLD)
@@ -354,6 +362,9 @@ func personnel():
 			continue
 		btn(["Einstellen   ·   %d €" % m[3], "Pause starten", "Weiterarbeiten"][hired], x + 25, 620, 354, 56, g.send.bind(18 + i), GREEN if hired != 1 else "e2ebe3", 19, !enabled or ( !hired and s.money < m[3]))
 func expansion():
+	tab("Kellerbad",336,150,129,46,"bath",INK)
+	var tv=g.state.menu_tv
+	btn("Menü-TV aktiv" if tv else "Menü-TV  ·  320 €",476,150,268,46,preload("res://speisekarte.gd").buy.bind(g),GREEN,18,tv or !g.host or g.state.money<320)
 	tab("Maschinen & Gebäude",768,150,311,46,"machines",INK)
 	tab("Möbel stellen",1100,150,240,46,"layout",GOLD)
 	header("Café ausbauen", "Jede Anschaffung bleibt dauerhaft in deinem Café. Der Umbau ist sofort fertig.")
@@ -457,7 +468,7 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page=="desktop" or g.page in TABS or g.page in ["market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page=="desktop" or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -742,7 +753,7 @@ func landing():
 	btn("Beenden",335,599,172,53,g.quit,"193833",18)
 	tab("Admin",86,666,130,44,"admin",INK)
 	btn("Update-ZIP öffnen",230,666,277,44,preload("res://update.gd").select.bind(g),INK)
-	txt("K / K     •     0.9.1",87,723,300,32,16,"c0cfc4")
+	txt("K / K     •     0.9.5",87,723,300,32,16,"c0cfc4")
 	box(1039,705,345,55,"0b2521ed",16)
 	txt("NEU     /     Backstube & Galerie",1041,705,341,55,18,PAPER,1)
 

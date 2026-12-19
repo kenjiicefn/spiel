@@ -156,7 +156,7 @@ func validate(g):
 		if inside(point-piece[1],bounds+other): return "Möbel im Weg"
 	if upstairs:
 		if !Plan.LOFT.has_point(point-bounds) or !Plan.LOFT.has_point(point+bounds): return "Zu nah an der Wand"
-		if point.x+bounds.x>109 and point.y-bounds.y< -1.5: return "Aufzug freihalten"
+		if point.x+bounds.x>109 and point.y-bounds.y< -1.5: return "Treppenaufgang freihalten"
 		if inside(point-g.pos,bounds+Vector2.ONE*.16): return "Einen Schritt zurück"
 		for pose in g.poses.values():
 			if inside(point-pose[0],bounds): return "Jemand steht im Weg"

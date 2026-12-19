@@ -1,3 +1,52 @@
+# Übergabe Kiezkaffee Atelier 0.9.5 · Testversion
+
+Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Allein weiterarbeiten. Downloads und Spielszenen unter `downloads/0.9.5/`.
+
+- `sanitaer.gd` modelliert die drei WC-Stufen aus geschlossenen Querschnitten. `bad.gd` baut den Raum bei einer Änderung der sechs gespeicherten Werte neu auf. Wandrisse hängen von der Fliesenstufe ab. WC und Spültasten sind dekorativ.
+- `display.gd` behält die ersten drei Produkte und wechselt bei mehr als sieben Artikeln die restlichen vier Teller samt Preisetiketten. `lounge.gd` und `speisekarte.gd` enthalten Details für Kartenleser, Beleg und TV.
+- `bash tests/run.sh` enthält jetzt auch `atelier95.gd` für unabhängige WC-Käufe, Levelgrenzen, Modellwechsel und Auslagen. LAN über `bash tests/koop92.sh`. Ein nativer Test der Windows-EXE steht aus.
+
+# Übergabe Kiezkaffee Atelier 0.9.4 · Testversion
+
+Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Allein weiterarbeiten. Downloads und Spielszenen unter `downloads/0.9.4/`.
+
+- `service.gd` ergänzt das Feld `bath` bei alten Spielständen. Der Admin-Code startet die eingerichtete Demo. Für isolierte Tests ohne Extras gibt es `admin_base`.
+- `bad.gd` verwaltet Grundpaket und zwölf Folgekäufe. Der Host kauft. Die niedrigste der sechs Stufen bestimmt das zusätzliche Tischtrinkgeld in `guests.gd`. Der Zugang im Regallager wechselt mit E in den Keller. Spielerpositionen verwenden dort x um −100, in `Ausbau.world` auf y = −5 abgebildet. Der Spiegel rendert nur im Keller. Die Ausstattung ist dekorativ.
+- `galerie.gd` ergänzt Fenster, Türen und Einrichtung. Die alte Fassadenfüllung gehört zu `wing.infill` und muss nach Freischaltung verschwinden. `genuss.gd` erzeugt acht Spezialitäten für Maschinen und Teller, `lager.gd` die Lieferkisten.
+- `tests/klang.py` erzeugt nur Motoren. Keine Schritte. `tests/verkehr93.gd` benötigt grafischen Start. Unter Linux mit Dummy-Audio wurden draußen ein Spitzenwert von 0,065 und stumm 0 gemessen.
+- Für Regressionen `bash tests/run.sh` und `bash tests/koop92.sh` verwenden. Der Windows-Export wird per ZIP-Test, Prüfsummen und Start des eingebetteten Godot-Pakets unter Linux geprüft. Ein nativer Windows-Test steht aus.
+
+# Übergabe Kiezkaffee Atelier 0.9.3 · Testversion
+
+Branch `cafe-weiterentwicklung`, Godot 4.7.2, Einstieg über `kiez-cafe/projekt/project.godot`. Allein weiterarbeiten. ZIPs, SHA256SUMS und gerenderte Beispiele liegen unter `downloads/0.9.3/`.
+
+- `treppe.gd` steuert zwei Treppenläufe mit je 13 Stufen. Die physische Höhe variiert stufenlos. Die Etagenkoordinate wechselt am Podest. Beim Einrichten den Zugang freihalten. `wing.gd` blendet die geschlossene Außenwand beim Ausbau aus.
+- `speisekarte.gd` setzt begrenzte Textbreiten, Seiten und TV-Anzeige um. `menu_tv` wird beim Laden älterer Spielstände ergänzt. `display.gd` aktualisiert die Vitrine, `lager.gd` gestaltet Wareneingang und Regale, `backkunst.gd` erzeugt Backwaren für Maschine und Teller.
+- `sound.gd` platziert räumliche Motor- und Reifengeräusche an den Autos. Die WAV-Dateien sind im Projekt. Bei Bedarf mit Python und NumPy über `tests/klang.py` reproduzieren.
+- Unter Linux bestanden elf Tests mit `bash tests/run.sh` sowie Host und Client mit `bash tests/koop92.sh`. `tests/verkehr93.gd` erfordert einen grafischen Start und prüft das gemischte Audiosignal. `tests/migration93.gd` mit gemeinsamem temporärem XDG_DATA_HOME prüft MIGRATION_STEP=old in 0.9.2, dann update und reload in 0.9.3. Menü-TV und Guthaben wurden übernommen. Grafik unter Mesa mit OpenGL geprüft.
+- Native Windows-Abnahme, LAN auf zwei Geräten, hörbare Abstimmung auf Lautsprechern und Leistung auf echter Grafikhardware stehen aus. Der Windows-Export wurde über das extrahierte PCK unter Linux geprüft. Die 3D-Überarbeitung betrifft ausgewählte Bereiche. Personalwege, Sitzplätze auf Sofas und weitere Innenraumdetails bleiben offen.
+
+## Archiv
+
+# Übergabe Kiezkaffee Atelier 0.9.2 · Testversion
+
+Weiter auf `cafe-weiterentwicklung` unter `kiez-cafe` mit Godot 4.7.2. Keine weiteren Agenten einsetzen. Die Pakete und Beispielbilder liegen in `downloads/0.9.2/`. Beim nächsten Export auch die Grenze in update.gd erhöhen.
+
+- strasse.gd erzeugt Portale, Fahrräder und Radachsen. city.gd animiert sie. person.gd und tailor.gdshader ergänzen Gesichter, Accessoires und Gang. Die Straßenszene nutzt eine für die Aufnahme gesetzte Fahrzeugposition.
+- wege.gd verwendet city.allowed und ein Raster von 20 cm. Gäste suchen Wege zu Terminals, Stühlen und Ausgang. Bei unzugänglichen Zielen bleibt die alte Route als Rückfall. Personal nutzt weiterhin feste Wege.
+- ausbau.gd verwaltet sechs reservierte Stellflächen in s.sites. Stellplan, Maschinenmodelle, Interaktion, LAN und Arbeitsziele verwenden dieselben Positionen. Nur im Nebenraum verschiebbar.
+- Zwei Terminals nehmen zeitversetzt parallele Bestellungen an. Die zweite bleibt bis zur ersten Abrechnung in s.parallel_item. Host und Mitspieler haben getrennte Laufboni. Der Host prüft Budget, Vorrat und Nähe. Mitspieler können pro 90 Sekunden eine Portion kaufen.
+- Unter Linux zehn Tests mit `bash tests/run.sh` und ENet-Test mit `bash tests/koop92.sh` bestanden. Für migration92.gd ein gemeinsames temporäres XDG_DATA_HOME verwenden. MIGRATION_STEP=old im importierten 0.9.1-Projekt, dann update und reload in 0.9.2. Jeweils godot --headless --script mit absolutem Skriptpfad. Alle drei Schritte bestanden.
+- Windows-Archiv und Projekt-ZIP geprüft, eingebettetes PCK unter Linux gestartet, Screenshots mit OpenGL über Mesa llvmpipe gerendert.
+
+## Als Nächstes
+
+1. Windows x64 nativ, Update und LAN auf zwei Geräten mit Sicherung prüfen. Tageswechsel und Scanner mit mehreren Spielern testen.
+2. Personalwege, vollständig zugestellte Ziele und Sitzplätze auf Sofas ergänzen. Unabhängige Warteschlangen mit eigener Abrechnung und Langzeitbalance prüfen.
+3. Hände und ältere Innenräume weiter ausarbeiten, Nachtbeleuchtung und Bildrate auf echter Hardware prüfen. Lieferketten und Langzeittest bis Level 75 stehen aus.
+
+## Archiv
+
 # Übergabe Kiezkaffee Atelier 0.9.1 · Testversion
 
 **Aktiver Branch** `cafe-weiterentwicklung` im Repository `kenjiicefn/spiel`. Basis der Änderungen ist `032261b` (0.9.0). Das Spiel liegt komplett unter `kiez-cafe`. Der Nutzer möchte alleine mit einem Assistenten weiterarbeiten, ohne zusätzliche Agenten.

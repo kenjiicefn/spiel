@@ -7,7 +7,7 @@ func run():
 	var g=load("res://game.tscn").instantiate()
 	root.add_child(g)
 	g.set_process(false)
-	g.Service.admin(g)
+	g.Service.admin_base(g)
 	var s=g.state
 	var wing=g.city.wing
 	for id in range(7,14):

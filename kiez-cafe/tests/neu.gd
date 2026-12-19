@@ -7,11 +7,11 @@ func run():
 	root.add_child(g)
 	g.set_process(false)
 	g.menu("admin")
-	g.Service.admin(g)
+	g.Service.admin_base(g)
 	var s=g.state
 	assert(g.Progress.rank(s)==75 and s.licences.count(true)==4)
 	g._process(.01)
-	assert("MUFFIN" in g.city.board.text)
+	assert("Muffin" in g.city.board.visible_names())
 	for page in ["coffee","oven","pay","moebel"]:
 		g.target=0
 		g.menu(page)

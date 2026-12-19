@@ -18,33 +18,23 @@ static func make(id):
 	match id:
 		0,1: m.cup(p,true,alt)
 		2: m.pastry(p,.14)
-		3,18,19:
-			var layers=5 if id==19 else 3
+		3:
+			var layers=3
 			for j in layers:
 				m.casing(p+Vector3.UP*(.009+.017*j),Vector3(.142,.017,.106),.007,CHEESE if j%2 else "cd7f34",0.)
 			for k in range(-3,4):
 				a.box(p+Vector3(k*.017,layers*.017,.0),Vector3(.004,.002,.091),"764025",Vector3(0,.17,0))
-		8,9,14,15:
-			var long_loaf=id>=14
-			a.ball(p+Vector3.UP*.035,Vector3(.194,.07,.065 if long_loaf else .121),"ce8138")
-			for k in range(-2,3):
-				a.box(p+Vector3(.031*k,.068-.003*k*k,0),Vector3(.012,.006,.04),"f2d69a",Vector3(0,.41,0))
-			if alt: a.box(p+Vector3.UP*.071,Vector3(.127,.008,.057),CHEESE,Vector3(0,.15,0))
-		10,11:
-			m.casing(p+Vector3.UP*.011,Vector3(.132,.022,.132),.008,CHOC if alt else "c28133",0.)
-			for k in range(-3,4):
-				var color="996036" if alt else "f1b558"
-				a.box(p+Vector3(.018*k,.024,0),Vector3(.005,.007,.13),color)
-				a.box(p+Vector3(0,.024,.018*k),Vector3(.13,.007,.005),color)
-		12,13:
-			m.turn(p,[[0,0],[29,0],[59,61],[62,66],[55,69],[0,55]],"2c6862",.15)
+			for k in 6:
+				var x=(k-2.5)*.021
+				a.shape("ball",p+Vector3(x,.019,.053),Vector3(.031,.01,.024),"61833a",Vector3(.27,k,.11))
+				if k%2: a.shape("tube",p+Vector3(x,.026,.041),Vector3(.041,.006,.041),"c44322")
 			for k in 3:
-				var v=Vector3(.024*cos(k*TAU/3),.079,.024*sin(k*TAU/3))
-				a.ball(p+v,Vector3.ONE*.065,CHOC if alt else "ffe8b2")
-			a.box(p+Vector3(.021,.123,.01),Vector3(.025,.092,.008),"da9439",Vector3(0,.19,-.37))
-		16,17:
-			m.turn(p,[[0,0],[31,0],[34,19],[47,158],[49,161],[46,164],[0,164]],"986348" if alt else "eacbb3",.08)
-			for k in 4: a.ball(p+Vector3.UP*(.161+.012*k),Vector3(1,.54,1)*(.087-.015*k),PORCELAIN)
-			a.rod(p+Vector3(.024,.146,0),p+Vector3(.057,.262,0),.009,"b44732")
+				a.ball(p+Vector3(.081,.007,-.021+.019*k),Vector3(.016,.014,.017),"44562e")
+		8,9,14,15:
+			preload("res://backkunst.gd").serve(n,p,id,1.,.17)
+			for k in 6:
+				a.ball(p+Vector3(.051+.006*k,.002,.066-.003*(k%3)),Vector3(.004,.003,.004),"b97032")
+		10,11,12,13,16,17,18,19:
+			preload("res://genuss.gd").make(n,id,p)
 	a.finish()
 	return n

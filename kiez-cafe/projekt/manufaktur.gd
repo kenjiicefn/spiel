@@ -55,11 +55,8 @@ static func fittings(n,a,p,i):
 		for k in 13: a.rod(p+Vector3(-.39+.065*k,.705,-.28),p+Vector3(-.39+.065*k,.705,.07),.01,STEEL)
 	elif i==4:
 		for x in [-.27,.27]:
-			m.turn(p+Vector3(x,.17,.12),[[0,0],[97,0],[101,16],[127,457],[131,461],[129,469],[122,469],[117,450],[90,28],[0,28]],STEEL,.74)
+			a.shape("tube",p+Vector3(x,.195,.12),Vector3(.28,.026,.28),STEEL)
 			a.shape("tube",p+Vector3(x,.98,.306),Vector3(.045,.044,.045),GOLD,Vector3(PI/2,0,0))
-			a.rod(p+Vector3(x+.09,.55,.12),p+Vector3(x+.181,.55,.12),.028,STEEL)
-			a.rod(p+Vector3(x+.181,.55,.12),p+Vector3(x+.181,.32,.12),.028,STEEL)
-			a.rod(p+Vector3(x+.181,.32,.12),p+Vector3(x+.09,.32,.12),.028,STEEL)
 
 static func lid(n,p,i):
 	var hinge=Node3D.new()

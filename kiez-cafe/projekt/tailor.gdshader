@@ -12,10 +12,15 @@ void vertex(){
  float arm=1.-UV.y;
  float side=sign(VERTEX.x);
  float swing=side*stride.x*(1.-seated);
- float leg=1.-smoothstep(.68,.92,VERTEX.y);
+ float leg=(1.-arm)*(1.-smoothstep(.68,.92,VERTEX.y));
+ // Keep hands on the arm swing, including when a guest sits down.
+ float wrist=arm*(1.-smoothstep(.79,.96,local.y));
+ VERTEX.x+=side*wrist*.012*stride.y;
+ VERTEX.y+=wrist*.039*abs(swing);
+ VERTEX.z+=.021*side*stride.x*smoothstep(.95,1.22,local.y)*(1.-smoothstep(1.34,1.47,local.y));
  float bend=max(0.,stride.y*side)*max(0.,.46-VERTEX.y);
  VERTEX.z+=leg*(swing*.32*(.88-VERTEX.y)-bend*.43)-arm*swing*.31*(1.34-VERTEX.y);
- VERTEX.y+=bend*.18+leg*abs(swing)*.022;
+ VERTEX.y+=bend*.18*(1.-arm)+leg*abs(swing)*.022;
  float seat=seated*clamp((.88-local.y)/.415,0.,1.)*(1.-arm);
  VERTEX.y+=seat*.312;
  VERTEX.z+=seat*.365;

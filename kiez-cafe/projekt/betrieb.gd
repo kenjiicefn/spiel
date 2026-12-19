@@ -153,12 +153,19 @@ func sell(s, auto, card=false, kiosk=false):
 			amount += 2
 	var station=g.Lounge.active(s)
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
+	var next_item=s.parallel_item if !g.Lounge.active(s,true).is_empty() else -1
+	s.parallel_item=-1
 	s.sold += 1
 	g.guests.record(s,w,origin)
 	s.daily += 1
 	s.last = s.time
-	s.requested=RangeShop.available(s).pick_random()
-	s.arrive=s.time+interval(s)+randf_range(3.,16.)
+	if next_item>=0:
+		# The second guest has already been walking and waiting in parallel.
+		s.requested=next_item
+		s.arrive+=1.
+	else:
+		s.requested=RangeShop.available(s).pick_random()
+		s.arrive=s.time+interval(s)+randf_range(3.,16.)
 	if kiosk:
 		s.kiosk_sales+=1
 		s.rush=0
@@ -316,6 +323,10 @@ func advance(s, dt):
 			Service.close(s)
 			g.menu("abschluss")
 			g.save()
+	if !s.open or g.Lounge.active(s,true).is_empty():
+		s.parallel_item=-1
+	elif s.parallel_item<0 and s.arrive-s.time<=4.:
+		s.parallel_item=RangeShop.available(s).pick_random()
 	if s.open and s.time>=s.arrive: s.waiting+=dt
 	if s.crew[0] == 1 and !s.carrier:
 		if s.pickup >= 0:

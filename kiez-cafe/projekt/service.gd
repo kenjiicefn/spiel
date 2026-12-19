@@ -9,7 +9,7 @@ const LIFE = 180.0
 
 static func init(s):
 	preload("res://ausbau.gd").prepare(s)
-	s.merge({"snack_until":0.,"kiosk_sales":0,"cups":[[],[]],"batch":[1,1],"waste":0,"empties":0,"trash_owner":0,
+	s.merge({"bath":[0,0,0,0,0,0],"menu_tv":false,"parallel_item":-1,"snack_until":0.,"kiosk_sales":0,"cups":[[],[]],"batch":[1,1],"waste":0,"empties":0,"trash_owner":0,
 		"extra":[],"ledger":[0,0,0,0],"receipt":[],"cash":0,"card":0})
 	while s.tables.size()<15: s.tables.append(-1.)
 	for i in 2:
@@ -49,6 +49,7 @@ static func batch(b,s,i,count):
 	return result
 
 static func close(s):
+	s.parallel_item=-1
 	var a=s.ledger
 	s.receipt=[s.day,a[0]+s.sales,a[1]+s.expenses,a[2]+s.payroll,a[3],s.waste,s.cash,s.card]
 	s.ledger=[-s.sales,-s.expenses,-s.payroll,0]
@@ -56,7 +57,7 @@ static func close(s):
 	s.cash=0
 	s.card=0
 
-static func admin(g):
+static func admin_base(g):
 	g.shot=true
 	g.start(false)
 	var s=g.state
@@ -77,3 +78,29 @@ static func admin(g):
 	for key in ["level","oven","fast","bulk","tips","terrace","strings"]: s[key]=true
 	g.last_rank=75
 	g.message("Testcafé  ·  Alle Geräte aktiv, Personal pausiert  ·  Ohne Speichern")
+
+# The code opens a furnished, unsaved demonstration. Ordinary saves never call this.
+static func admin(g):
+	admin_base(g)
+	var s=g.state
+	s.menu_tv=true
+	s.bath.fill(3)
+	s.extra=[
+		[14,Vector2(-1.94,2.52),0,-1],[14,Vector2(1.94,2.52),0,-1],
+		[6,Vector2(96.4,3.54),0,11],[6,Vector2(100.65,3.54),0,12],
+		[6,Vector2(105.25,3.54),0,13],[6,Vector2(109.35,3.54),0,14],
+		[16,Vector2(97.2,-2.95),0,-1],[17,Vector2(97.2,-1.23),0,-1],
+		[7,Vector2(95.47,-1.24),1,-1],[18,Vector2(98.67,-1.14),0,-1],
+		[8,Vector2(95.18,-3.45),0,-1],[9,Vector2(99.18,-3.87),0,-1],
+		[15,Vector2(103,-3.66),0,-1],[17,Vector2(103,-2.36),0,-1],
+		[7,Vector2(101.65,-2.36),1,-1],[7,Vector2(104.35,-2.36),3,-1],
+		[11,Vector2(100.38,-3.81),0,-1],[8,Vector2(104.58,-3.81),0,-1],
+		[12,Vector2(106.33,-3.72),0,-1],[10,Vector2(108.12,-3.72),0,-1],
+		[13,Vector2(106.24,-1.75),0,-1],[11,Vector2(110.74,1.52),0,-1]]
+	s.stock.fill(3)
+	init(s)
+	g.build.sync_extra(g,true)
+	g.pos=Vector2(0,5.48)
+	g.yaw=0.
+	g.pitch=-.12
+	g.message("E am Terminal   ·   Galerie rechts hinten   ·   Ohne Speichern")

@@ -1,0 +1,72 @@
+extends RefCounted
+
+# Sample the same walkable floor as the player. Keep routes until a furnishing changes.
+const STEP = 0.2
+var city
+var layout = ""
+var routes = {}
+var floor_cells = {}
+
+func refresh(state, tables, angles):
+	var key = str(state.extra, state.furniture, state.free_pos, tables, angles, state.level, state.terrace, state.machines, state.projects, state.sites)
+	if key != layout:
+		layout = key
+		routes.clear()
+		floor_cells.clear()
+
+func open(cell: Vector2i):
+	if not floor_cells.has(cell):
+		var p = Vector2(cell) * STEP
+		var inside = (p.x > 90 or (p.x > -5.7 and p.x < 11.7 and p.y >= -3.4 and p.y <= 9.2))
+		floor_cells[cell] = inside and city.allowed(p)
+	return floor_cells[cell]
+
+func clear_line(a: Vector2, b: Vector2):
+	var steps = maxi(1, ceili(a.distance_to(b) / .09))
+	for i in range(steps + 1):
+		if not city.allowed(a.lerp(b, float(i) / steps)): return false
+	return true
+
+func path(points, seated_end=false):
+	if not is_instance_valid(city): return points
+	var key = str(points, seated_end)
+	if routes.has(key): return routes[key]
+	var result = solve(points, seated_end)
+	routes[key] = result
+	return result
+
+func solve(points, seated_end):
+	var start = points.front()
+	var end = points.back()
+	# The chair lies inside the table group's collision box. Enter from behind it.
+	var goal = points[-2] if seated_end else end
+	if clear_line(start,goal):
+		return [start,goal,end] if seated_end else [start,end]
+	var first = Vector2i((start / STEP).round())
+	var queue = [first]
+	var parents = {first:first}
+	var cursor = 0
+	while cursor < queue.size():
+		var cell = queue[cursor]
+		cursor += 1
+		var pos = Vector2(cell)*STEP
+		if pos.distance_to(goal) < .36 and clear_line(pos,goal):
+			var line = [goal]
+			while cell != first:
+				line.append(Vector2(cell)*STEP)
+				cell = parents[cell]
+			line.append(start)
+			line.reverse()
+			var smooth = [start]
+			for i in range(2,line.size()):
+				if not clear_line(smooth.back(),line[i]): smooth.append(line[i-1])
+			smooth.append(goal)
+			if seated_end: smooth.append(end)
+			return smooth
+		for delta in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+			var next = cell + delta
+			if not parents.has(next) and open(next):
+				parents[next] = cell
+				queue.append(next)
+	# Keep legacy routes for old saves with completely enclosed destinations.
+	return points

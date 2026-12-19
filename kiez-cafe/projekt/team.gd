@@ -88,7 +88,7 @@ func _ready():
 			preload("res://interior.gd").stock(pack,i,j,bag)
 		packets.append(row)
 	var plaque = Craft.new(vip)
-	plaque.box(Vector3( - 0.4, 3.187, -4.73), Vector3(2.84, 0.041, 0.082), "efb661", Vector3.ZERO, true)
+	plaque.box(Vector3( - 0.4, 3.709, -4.442), Vector3(2.84, 0.041, 0.082), "efb661", Vector3.ZERO, true)
 	for i in 4:
 		var n = Node3D.new()
 		add_child(n)
@@ -142,7 +142,7 @@ func update(s, b, dt, w):
 				angle = atan2(dir.x, dir.z)
 		if i == 1:
 			goal = Vector3([-2.7, 0.15, 2.72, 3.65][2 if w>=4 else w], 0, -3.39)
-			if w>=8: goal=preload("res://ausbau.gd").world(preload("res://ausbau.gd").SITES[int((w-8)/2)])+Vector3.BACK*.9
+			if w>=8: goal=preload("res://ausbau.gd").world(s.sites[int((w-8)/2)])+Vector3.BACK*.9
 			angle = PI
 		var moving = a.position.distance_to(goal) > 0.084
 		if !a.visible or i == 0: a.position = goal

@@ -8,7 +8,8 @@ var right=Node3D.new()
 var shutter=Node3D.new()
 var door=Node3D.new()
 var store=Node3D.new()
-var lift=Node3D.new()
+var stairs=Node3D.new()
+var infill=Node3D.new()
 var units=[]
 var lamps=[]
 var output=[]
@@ -25,13 +26,17 @@ func light(parent,p):
 	l.omni_range=7
 	l.light_energy=1.35
 
+var bath=preload("res://bad.gd").new()
 func build(c):
-	for node in [gallery,right,shutter,door,store,lift]: c.add_child(node)
+	bath.build(c)
+	for node in [gallery,right,shutter,door,store,stairs,infill]: c.add_child(node)
 	var a=Craft.new(shutter,true)
-	a.box(Vector3(9,2,6.08),Vector3(6.14,4.1,.08),DARK)
-	for i in 35: a.box(Vector3(9,.08+i*.115,6.13),Vector3(6.12,.025,.02),"465153")
+	a.box(Vector3(9,2,6.09),Vector3(6.14,4.08,.16),"d7c6a9")
+	a.box(Vector3(9,.165,6.185),Vector3(6.14,.33,.06),"8f887b")
 	a.finish()
-	c.signpost("K I E Z    /    ATELIER",9,2,6.16,.27).reparent(shutter,false)
+	a=Craft.new(infill,true)
+	a.box(Vector3(12,1.35,-2.87),Vector3(.18,2.7,1.56),"315244")
+	a.finish()
 	a=Craft.new(door)
 	a.box(Vector3(4.48,1.8,-10),Vector3(1.54,3.6,.18),DARK)
 	c.signpost("REGALLAGER",4.48,1.6,-9.89,.145).reparent(door,false)
@@ -41,23 +46,26 @@ func build(c):
 	a.box(Vector3(3,1.8,-14.4),Vector3(6,3.6,.18),"687574")
 	for i in 4:
 		var x=.96+i*1.35
-		for d in [-.64,.64]: a.box(Vector3(x+d,1.38,-13.7),Vector3(.07,2.76,.81),"28506a")
+		for d in [-.64,.64]:
+			for z in [-14.04,-13.31]:
+				a.box(Vector3(x+d,1.46,z),Vector3(.074,2.92,.074),DARK)
+				a.box(Vector3(x+d,.137,z),Vector3(.127,.274,.127),GOLD)
+				for k in 16: a.box(Vector3(x+d,.34+k*.154,z+.04),Vector3(.019,.052,.009),STEEL)
+			a.rod(Vector3(x+d,.33,-14.04),Vector3(x+d,1.69,-13.31),.033,STEEL)
+			a.rod(Vector3(x+d,1.69,-13.31),Vector3(x+d,2.73,-14.04),.033,STEEL)
+		a.box(Vector3(x,2.87,-13.71),Vector3(1.34,.31,.89),DARK)
+		a.box(Vector3(x,2.731,-13.25),Vector3(1.26,.025,.037),GOLD)
 		for j in 3:
 			var p=Vector3(x,.23+j*.82,-13.7)
-			a.box(p,Vector3(1.35,.09,.85),"cc6329")
+			a.box(p,Vector3(1.35,.09,.85),"99643a")
+			a.box(p+Vector3(0,0,.435),Vector3(1.27,.102,.049),DARK)
+			a.box(p+Vector3(0,-.041,.46),Vector3(1.21,.012,.009),"ffda92",Vector3.ZERO,true)
+			for side in [-1,1]: a.ball(p+Vector3(side*.55,0,.461),Vector3.ONE*.033,STEEL)
 			var crate=Node3D.new()
 			store.add_child(crate)
 			boxes.append(crate)
-			var b=Craft.new(crate,true)
-			b.box(p+Vector3.UP*.33,Vector3(1,.57,.66),"b38354")
-			b.box(p+Vector3(0,.33,.335),Vector3(.15,.57,.014),"d9b685")
-			b.box(p+Vector3(.23,.36,.34),Vector3(.23,.14,.02),"fff8db")
-			for k in 14:
-				b.box(p+Vector3(.137+k*.014,.351,.353),Vector3(.004+.003*(k%3),.084,.004),DARK)
-			for d in [-1,1]:
-				b.box(p+Vector3(.39*d,.328,.333),Vector3(.085,.565,.009),["55332b","dceae6","dbc170","dd8639"][i])
-			b.finish()
-		c.signpost(["Bohnen","Milch","Teig","Käse"][i],x,2.87,-13.3,.16).reparent(store,false)
+			preload("res://lager.gd").delivery(crate,p,i)
+		c.signpost(["Bohnen","Milch","Teig","Käse"][i],x,2.87,-13.235,.16).reparent(store,false)
 	a.finish()
 	light(store,Vector3(3,3,-12))
 	gallery.position.y=Plan.HEIGHT
@@ -67,10 +75,15 @@ func build(c):
 		a.box(Vector3(-5.85+i*.3,-.019,.5),Vector3(.295,.04,11),["916249","986a4e","885e45"][i%3])
 	a.box(Vector3(3,3.8,.5),Vector3(18,.24,11),"efe0c4")
 	a.box(Vector3(3,1.9,-5),Vector3(18,3.8,.2),"284941")
-	for x in [-6,12]: a.box(Vector3(x,1.9,.5),Vector3(.2,3.8,11),"d4b992")
+	a.box(Vector3(-6,1.9,.5),Vector3(.2,3.8,11),"d4b992")
+	a.box(Vector3(12,1.9,-4.325),Vector3(.2,3.8,1.35),"d4b992")
+	a.box(Vector3(12,1.9,1.955),Vector3(.2,3.8,8.09),"d4b992")
+	a.box(Vector3(12,3.25,-2.87),Vector3(.2,1.1,1.56),"d4b992")
 	for i in 10: a.box(Vector3(-6+i*2,1.9,5.94),Vector3(.1,3.8,.12),DARK)
-	for y in [.48,3.49]: a.box(Vector3(3,y,5.94),Vector3(18,.98,.15),"39564e")
-	for x in [-5.85,11.85]:
+	a.box(Vector3(3,.28,5.94),Vector3(18,.56,.15),"39564e")
+	a.box(Vector3(3,3.53,5.94),Vector3(18,.54,.15),"39564e")
+	preload("res://galerie.gd").decorate(gallery,a)
+	for x in [-5.85]:
 		for y in [.11,1.08,3.54]:
 			a.box(Vector3(x,y,.5),Vector3(.11,.087,10.94),GOLD)
 	for j in 90:
@@ -94,18 +107,9 @@ func build(c):
 			light(gallery,p-Vector3.UP*.3)
 	a.finish()
 	c.signpost("K I E Z    /    G A L E R I E",3,2.24,-4.88,.45).reparent(gallery,false)
-	for y in [0,Plan.HEIGHT]:
-		a=Craft.new(lift,true)
-		var p=Vector3(11.66,y,-2.87)
-		a.box(p+Vector3.UP*1.48,Vector3(.66,2.96,1.9),DARK)
-		for d in [-.36,.36]: a.box(p+Vector3(-.34,1.25,d),Vector3(.05,2.5,.7),STEEL)
-		for side in [-1,1]:
-			a.box(p+Vector3(-.393,1.25,.735*side),Vector3(.077,2.5,.04),GOLD)
-			a.box(p+Vector3(-.379,1.25,.055*side),Vector3(.02,2.48,.018),DARK)
-		a.box(p+Vector3(-.419,.023,0),Vector3(.22,.045,1.47),STEEL)
-		a.box(p+Vector3(-.35,1.25,.84),Vector3(.08,.15,.13),GOLD,Vector3.ZERO,true)
-		a.finish()
-		c.signpost("01   GALERIE" if y==0 else "00   CAFÉ",11.3,y+2.7,-2.87,.15,-PI/2).reparent(lift,false)
+	Plan.Stairs.build(c,stairs)
+	preload("res://galerie.gd").doorway(c,stairs)
+	for pos in [Vector3(12.65,3,-2.87),Vector3(13.5,5.25,2.43),Vector3(14.15,7.48,-2.87)]: light(stairs,pos)
 	light(right,Vector3(8.5,3,-2.6))
 	for i in 6: machine(c,i)
 
@@ -159,6 +163,7 @@ func machine(c,i):
 			a.shape("tube",p+Vector3(x,.65,.23),Vector3(.094,.16,.094),DARK)
 			a.ball(p+Vector3(x,.86,.35),Vector3(.11,.11,.11),"fff2d6")
 	elif i==3:
+		a.box(p+Vector3(0,.185,.21),Vector3(.854,.018,.39),"684129")
 		for x in [-.47,.47]: a.box(p+Vector3(x,.44,-.13),Vector3(.11,.54,.42),paint)
 		for y in [.34,.55]: a.shape("tube",p+Vector3(0,y,-.09),Vector3(.2,.87,.2),STEEL,Vector3(0,0,PI/2))
 
@@ -166,7 +171,7 @@ func machine(c,i):
 		for x in [-.27,.27]:
 			a.shape("tube",p+Vector3(x,.64,-.2),Vector3(.09,.95,.09),STEEL)
 			a.ball(p+Vector3(x,1,0),Vector3(.4,.26,.62),paint)
-			a.shape("tube",p+Vector3(x,.74,.12),Vector3(.03,.44,.03),STEEL)
+			a.shape("tube",p+Vector3(x,.813,.12),Vector3(.03,.305,.03),STEEL)
 
 	a.finish()
 
@@ -174,48 +179,32 @@ func recipe(n,p,i,alt):
 	var product=Node3D.new()
 	n.add_child(product)
 	output.back().append(product)
-	var b=Craft.new(product,true)
+	var side=1 if alt else -1
+	var id=8+2*i+int(alt)
 	if i==0:
-		for y in [.34,.58]:
-			for x in [-.3,0,.3]:
-				var loaf=p+Vector3(x,y+.075,.42)
-				b.ball(loaf,Vector3(.26,.14,.11),"d59b49" if !alt else "c47c31")
-				if alt:
-					b.ball(loaf+Vector3(0,.052,.022),Vector3(.228,.055,.094),"ffcb57")
-				for dx in [-.05,.05]: b.box(loaf+Vector3(dx,.022,.05),Vector3(.015,.068,.015),"ffe1a0",Vector3(0,0,-.32))
-	elif i==1:
-		for x in [-.235,.235]:
-			b.box(p+Vector3(x,.304,.07),Vector3(.41,.056,.4),"673322" if alt else "b26224")
-			for j in 7:
-				b.box(p+Vector3(x-.18+.06*j,.34,.07),Vector3(.017,.018,.4),"a76138" if alt else "ecac4e")
-				b.box(p+Vector3(x,.34,-.11+.06*j),Vector3(.4,.018,.017),"a76138" if alt else "ecac4e")
-	elif i==2:
-		for x in [-.27,0,.27]:
-			b.shape("pot",p+Vector3(x,.29,.23),Vector3(.214,.2,.214),"f6d5aa",Vector3(PI,0,0))
-			for j in 4: b.ball(p+Vector3(x,.394+.043*j,.23),Vector3(.18-j*.032,.082,.18-j*.032),"ab6944" if alt else "fff2d6")
+		for x in [-.3,0,.3]:
+			preload("res://backkunst.gd").serve(product,p+Vector3(x,.594 if alt else .354,.42),id,1.22)
 	elif i==3:
-		for x in [-.25,0,.25]:
-			b.ball(p+Vector3(x,.253,.205),Vector3(.165,.118,.355),"f1ba67" if alt else "edce96")
-			for z in [.12,.2,.28]:
-				b.box(p+Vector3(x,.31,z),Vector3(.092,.014,.026),"ffdb65" if alt else "fff2d6",Vector3(0,-.45,0))
-	elif i==4:
-		for x in [-.27,.27]:
-			b.ball(p+Vector3(x,.636,.12),Vector3(.21,.08,.21),"996647" if alt else "f6ddbc")
+		preload("res://backkunst.gd").serve(product,p+Vector3(.21*side,.197,.21),id,1.72,PI/2)
 	else:
-		for x in [-.23,.23]:
-			for j in (5 if alt else 3):
-				b.box(p+Vector3(x,.307+j*.038,.05),Vector3(.39,.038,.32),["dd994e","f6ca57","df9e59","f2be63","df9e59"][j])
-			for j in 5: b.box(p+Vector3(x-.14+j*.07,.48 if alt else .404,.05),Vector3(.02,.012,.29),"9b5022")
-	b.finish()
+		var offset=Vector3(.23*side,.284,.03)
+		if i==2: offset=Vector3(.27*side,.193,.238)
+		if i==4: offset=Vector3(.27*side,.208,.12)
+		preload("res://genuss.gd").make(product,id,p+offset,[0,2.25,1.9,0,2.15,2.1][i])
 
+var current_sites=Plan.SITES
 func refresh(s):
+	bath.refresh(s.bath)
+	current_sites=s.sites
 	right.visible=bool(s.level)
 	shutter.visible=!s.level
 	store.visible=s.projects[0]
 	door.visible=!store.visible
 	gallery.visible=s.projects[1]
-	lift.visible=gallery.visible
+	stairs.visible=gallery.visible
+	infill.visible=!gallery.visible
 	for i in units.size():
+		units[i].position=Plan.world(s.sites[i]-Plan.SITES[i])
 		units[i].visible=s.machines[i]
 		var first=8+2*i
 		var active=first if s.jobs[first]>0 else first+1
@@ -223,7 +212,7 @@ func refresh(s):
 		lamps[i].visible=busy
 		var count=s.stock[first]+s.stock[first+1]
 		var shown=active-first if busy else int(s.stock[first]==0)
-		for j in 2: output[i][j].visible=(busy or count>0) and shown==j
+		for j in 2: output[i][j].visible=s.stock[first+j]>0 or (busy and shown==j)
 		var tray=output[i][shown]
 		tray.position.z=0
 		if lids.has(i): lids[i].rotation.x=-1.27
@@ -239,9 +228,8 @@ func refresh(s):
 	for i in boxes.size(): boxes[i].visible=s.pantry[int(i/3)]>32+i%3*8
 
 func blocked(p):
-	if lift.visible and p.x>11 and p.x<12.2 and abs(p.y+2.87)<1.17: return true
 	for i in 6:
-		var d=(p-Plan.SITES[i]).abs()
+		var d=(p-current_sites[i]).abs()
 		if units[i].visible and d.x<.9 and d.y<.68: return true
 	return false
 

@@ -16,7 +16,8 @@ func carton(c,p,row):
 	c.add_child(node)
 	node.position=p
 	var batch=Craft.new(node,true)
-	preload("res://interior.gd").carton(batch,Vector3.ZERO)
+	if row==0: preload("res://interior.gd").carton(batch,Vector3.ZERO)
+	else: preload("res://lager.gd").crate(batch,Vector3.ZERO,row)
 	batch.finish()
 	crates[row].append(node)
 
@@ -56,11 +57,13 @@ func oven(c,h,j):
 func build(c):
 	readout=c.signpost("",2.62,1.914,-3.78,.061,0,"ffdb99")
 	c.box(2.62,1.912,-3.82,1.26,.137,.063,"142022")
-	c.box(5.85,1.85,-8.51,.086,1.65,2.38,"ac7a42")
+	Form.new(c).casing(Vector3(5.845,1.85,-8.51),Vector3(.104,1.79,2.46),.05,"172a2c",.3)
+	for y in [1.054,2.647]: c.box(5.77,y,-8.51,.025,.02,2.3,"e4ae66")
+	for z in [-9.646,-7.374]: c.box(5.77,1.85,z,.025,1.6,.02,"e4ae66")
 	c.box(5.79,1.85,-8.51,.05,1.55,2.28,"163e37")
 	panel=c.signpost("",5.75,1.86,-8.51,.093,-PI/2)
-	stock=c.signpost("",3.18,2.61,-7.55,.085,-PI/2)
-	c.box(3.155,2.61,-7.55,.042,.3,3.3,"213733")
+	stock=c.signpost("",3.213,2.53,-7.55,.085,PI/2)
+	c.box(3.186,2.53,-7.55,.042,.3,3.3,"213733")
 	empty=Node3D.new()
 	c.add_child(empty)
 	empty.position=Vector3(3.32,.27,-6)
@@ -95,3 +98,42 @@ func update(s,food):
 			heat[int(id>=6)].light_energy=.85+.12*sin(s.time*9.)
 			text="%s   ·   %d %%"%[food[id],int(100*ratio)]
 	readout.text=text
+
+var counter=[]
+var selection=[]
+
+func showcase(c):
+	for i in 7:
+		var x=-3.29+i*.298
+		var p=Vector3(x,1.323,-1.)
+		var frame=p+Vector3(0,-.038,.333)
+		c.g.box(frame,Vector3(.279,.089,.018),"173934",Vector3(-.2,0,0))
+		c.g.box(frame+Vector3(0,-.045,.014),Vector3(.288,.007,.055),"d9b685")
+		var tag=c.signpost("",x,1.289,-.65,.028)
+		tag.rotation.x=-.19
+		counter.append([p,tag,null])
+
+func update_case(c,s,b,food):
+	var menu=[2]
+	for id in [9,15,8,14,10,11,18,19]:
+		if s.machines[int((id-8)/2)]: menu.append(id)
+	for i in 4:
+		if s.licences[i]: menu.append(4+i)
+	# Keep the three signature pastries in place as the other trays rotate.
+	var offset=0
+	if menu.size()>counter.size(): offset=(floori(s.time/12.)*4)%(menu.size()-3)
+	var key=[menu,offset,s.pricing,s.mastery,s.projects[4],s.level,s.terrace,s.tips,s.special_sales.duplicate()]
+	if selection==key: return
+	selection=key
+	for i in counter.size():
+		var id=menu[3+(i-3+offset)%(menu.size()-3)] if offset and i>=3 else menu[i%menu.size()]
+		var cell=counter[i]
+		var line=food[id]+"   %d €"%b.income(s,id)
+		preload("res://speisekarte.gd").fit(cell[1],line,.25,.032)
+		if cell[2] and cell[2].get_meta("food")==id: continue
+		if cell[2]: cell[2].queue_free()
+		cell[2]=preload("res://teller.gd").make(id)
+		cell[2].set_meta("food",id)
+		c.add_child(cell[2])
+		cell[2].position=cell[0]
+		cell[2].rotation.y=.14*(i%3-1)

@@ -1,3 +1,87 @@
+# Kiezkaffee Atelier 0.9.5 · Testversion
+
+[Windows x64](downloads/0.9.5/Kiezkaffee-095-Windows.zip) · [Godot-Projekt](downloads/0.9.5/Kiezkaffee-095-Projekt.zip) · [Prüfsummen](downloads/0.9.5/SHA256SUMS) · [Übergabe](PLAN.md)
+
+Vor dem Update die Spielstände in `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/` sichern. ZIP vollständig entpacken und **Atelier-0.9.5.exe** öffnen. Im LAN dieselbe Version verwenden.
+
+## Vom Altbau zum Premiumbad
+
+Ab Level 24 mit Regallager unter **M → Ausbau → Kellerbad** das Grundpaket für 1.200 € kaufen. Im hinteren Lager rechts mit E in den Keller wechseln. Die Tür gegenüber dem Spiegel führt zurück.
+
+| Altbau-WC · Level 24 | Wand-WC · Level 33 · 950 € | Premium-WC · Level 58 · 2.280 € |
+|---|---|---|
+| ![Altbau-WC](downloads/0.9.5/wc1.png) | ![Wand-WC](downloads/0.9.5/wc2.png) | ![Premium-WC](downloads/0.9.5/wc3.png) |
+
+Zugang, WC, Spiegel, Waschplatz, Wand und Boden sowie Licht lassen sich unabhängig voneinander verbessern. Jede vollständige Stufe bringt einen Euro zusätzliches Trinkgeld pro abgeräumtem Tisch. Die letzte Lichtstufe wird mit Level 70 verfügbar.
+
+![Kellerbad im Vollausbau](downloads/0.9.5/bad3.png)
+
+## Café erkunden
+
+**Admin → KIEZ-088** zeigt das fertig eingerichtete Café ohne Speichern. Links und rechts am Eingang stehen die [Terminals](downloads/0.9.5/terminal.png). Im Nebenraum geht es rechts hinten über die Treppe und oben links durch die offene Glastür in die [Galerie](downloads/0.9.4/galerie.png). In der Vitrine wechseln bei großem Angebot vier Teller alle zwölf Spielsekunden. Die Straßenmotoren lassen sich separat regeln und sind nur draußen hörbar.
+
+![Vitrine mit Panini und Backwaren](downloads/0.9.5/vitrine.png)
+
+## Archiv
+
+# Kiezkaffee Atelier 0.9.4 · Testversion
+
+[Windows x64](downloads/0.9.4/Kiezkaffee-094-Windows.zip) · [Godot-Projekt](downloads/0.9.4/Kiezkaffee-094-Projekt.zip) · [Prüfsummen](downloads/0.9.4/SHA256SUMS) · [Übergabe](PLAN.md)
+
+Vor dem Update die Spielstände in `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/` sichern. ZIP entpacken und **Atelier-0.9.4.exe** starten. Im LAN dieselbe Version verwenden.
+
+## Kellerbad
+
+Mit Regallager ab Level 24 unter **M → Ausbau → Kellerbad** für 1.200 € freischalten. Hinten im Regallager rechts an der [Kellertür](downloads/0.9.4/keller.png) E drücken. Im Bad führt die Tür gegenüber dem Spiegel zurück.
+
+Das Grundpaket enthält alle sechs Bereiche. Für Zugang, WC, [Spiegel](downloads/0.9.4/spiegel.png), Waschplatz, Fliesen und Licht gibt es danach jeweils zwei einzeln kaufbare Verbesserungen. Jede vollständig erreichte Stufe bringt einen Euro zusätzliches Trinkgeld je abgeräumtem Tisch. Der letzte Kauf wird auf Level 70 möglich.
+
+| Grundausstattung | Zweite Stufe | Vollausbau |
+|---|---|---|
+| ![Grundausstattung](downloads/0.9.4/bad1.png) | ![Zweite Stufe](downloads/0.9.4/bad2.png) | ![Vollausbau](downloads/0.9.4/bad3.png) |
+
+## Testcafé
+
+**Admin → KIEZ-088** öffnet den Vollausbau ohne Speichern. Am Eingang stehen [zwei Terminals](downloads/0.9.4/admin.png). Oben an der Treppe geht es links durch die [offene Tür](downloads/0.9.4/tuer.png) in die Galerie. Der Verkehr ist nur draußen hörbar und separat regelbar. Schritte und Wind sind stumm.
+
+![Galerie mit Straßenblick](downloads/0.9.4/galerie.png)
+![Für das Bild zusammengestellte 3D-Gerichte](downloads/0.9.4/speisen.png)
+![Lieferkisten im Regallager](downloads/0.9.4/lager.png)
+
+## Archiv
+
+# Kiezkaffee Atelier 0.9.3 · Testversion
+
+[Windows x64](downloads/0.9.3/Kiezkaffee-093-Windows.zip) · [Godot-Projekt](downloads/0.9.3/Kiezkaffee-093-Projekt.zip) · [Prüfsummen](downloads/0.9.3/SHA256SUMS) · [Übergabe](PLAN.md)
+
+Vor dem Update `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/` sichern. ZIP vollständig entpacken und **Atelier-0.9.3.exe** starten. Im LAN dieselbe Version auf allen Rechnern verwenden.
+
+- Nach dem Kauf der Galerie rechts hinten im Nebenraum die Treppe hochgehen. Das Zwischenpodest verbindet die beiden Treppenläufe.
+- **M → Ausbau → Menü-TV** kostet 320 €. Grüne Punkte zeigen fertige Produkte. Die normale Karte wechselt bei mehr als zehn Angeboten automatisch alle acht Spielsekunden die Seite.
+- In den Einstellungen lässt sich der Straßenverkehr unabhängig von Musik und Effekten regeln.
+
+![Preistafel mit vollständigem Sortiment](downloads/0.9.3/tv.png)
+![Treppe zur Galerie](downloads/0.9.3/treppe.png)
+![Vitrine mit Backwaren](downloads/0.9.3/vitrine.png)
+![Käsestangen und Käsebrot](downloads/0.9.3/brot.png)
+![Wareneingang](downloads/0.9.3/lager.png)
+
+## Archiv
+
+# Kiezkaffee Atelier 0.9.2 · Testversion
+
+[Windows x64](downloads/0.9.2/Kiezkaffee-092-Windows.zip) · [Godot-Projekt](downloads/0.9.2/Kiezkaffee-092-Projekt.zip) · [Prüfsummen](downloads/0.9.2/SHA256SUMS) · [Übergabe](PLAN.md)
+
+Vor dem Update den Spielstand unter `%APPDATA%/Godot/app_userdata/Kiezkaffee Atelier/` sichern. ZIP vollständig entpacken und **Atelier-0.9.2.exe** öffnen. Für Koop auf allen Rechnern dieselbe Version verwenden.
+
+![Straßenszene aus der Testversion](downloads/0.9.2/kiez.png)
+
+Unter **Büro → Ausbau → Maschinen → Stellplatz ändern** kann der Host die Maschinen im Nebenraum verschieben. Ein Klick in die Mitte eines anderen Geräts tauscht die Plätze. Zwei Terminals können gleichzeitig Bestellungen aufnehmen. Mitspieler können auf Kosten des Cafés eine eigene Portion bestellen.
+
+![Stellplan](downloads/0.9.2/stellplan.png)
+
+## Frühere Versionen
+
 # Kiezkaffee Atelier 0.9.1 · Testversion
 
 [Übergabe, Einrichtung und offene Aufgaben](PLAN.md) · [Windows x64](downloads/0.9.1/Kiezkaffee-091-Windows.zip) · [Godot-Projekt](downloads/0.9.1/Kiezkaffee-091-Projekt.zip) · [Prüfsummen](downloads/0.9.1/SHA256SUMS) · [Anleitung](projekt/Anleitung.txt)

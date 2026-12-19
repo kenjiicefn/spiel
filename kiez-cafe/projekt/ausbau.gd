@@ -10,25 +10,27 @@ const MACHINES=[
 	["Paninipresse",22,990,"Panino","Doppelpanino"]]
 const PROJECTS=[
 	["Regallager",3,150,"Anbau hinter dem Wareneingang · +2 pro gelieferter Zutat"],
-	["Galerie",9,650,"Aufzug im Nebenraum · Obergeschoss und +2 € pro Gast"],
+	["Galerie",9,650,"Treppe im Nebenraum · Obergeschoss und +2 € pro Gast"],
 	["Mehlvorrat",11,350,"Jede Lieferung mit Teig bringt 6 Portionen mehr"],
 	["Schnellprogramme",19,890,"Neue Maschinen arbeiten 30 % schneller"],
 	["Feinkost",28,1500,"+3 € je Produkt aus dem Maschinenpark"],
 	["Meisterbetrieb",40,2600,"Zwei weitere Portionen pro neuer Produktion"]]
 const RECIPES=["Teig","Teig + Käse","Teig + Milch","Teig + Bohnen","Milch","Milch + Bohnen","Teig","Teig + Käse","Milch","Milch + Bohnen","Teig + Käse","Teig + Milch + Käse"]
 const SITES=[Vector2(6.75,-3.96),Vector2(8.35,-3.96),Vector2(9.95,-3.96),Vector2(6.75,-1.7),Vector2(8.35,-1.7),Vector2(9.95,-1.7)]
-const LIFT=Vector2(11.45,-2.87)
+const Stairs=preload("res://treppe.gd")
 const HEIGHT=4.6
 const OFFSET=Vector2(100,0)
 const LOFT=Rect2(94.45,-4.42,16.98,9.95)
 
 static func world(p):
+	if p.x< -90: return Vector3(p.x+100,-5,p.y)
 	# A second coordinate range keeps both floors distinct in saves and LAN poses.
+	if Stairs.inside(p): return Vector3(Stairs.local_x(p),Stairs.height(p),p.y)
 	if p.x>90: return Vector3(p.x-OFFSET.x,HEIGHT,p.y)
 	return Vector3(p.x,0,p.y)
 
 static func prepare(s):
-	s.merge({"machines":[false,false,false,false,false,false],"projects":[false,false,false,false,false,false],"mastery":0})
+	s.merge({"sites":SITES.duplicate(),"machines":[false,false,false,false,false,false],"projects":[false,false,false,false,false,false],"mastery":0})
 	for field in ["stock","jobs","selects","lengths","precision","attempt"]:
 		while s[field].size()<20: s[field].append(false if field in ["precision","attempt"] else 0)
 	while s.special_sales.size()<16: s.special_sales.append(0)
@@ -63,16 +65,7 @@ static func station(s,i):
 	return s.machines[int((i-8)/2)]
 
 static func allowed_up(p):
-	return LOFT.has_point(p) and not Rect2(110.95,-3.65,1.1,1.55).has_point(p)
-
-static func lift(g):
-	if !g.state.projects[1] or g.build.active: return
-	g.pos=Vector2(10.82,-2.84)+(OFFSET if g.pos.x<90 else Vector2.ZERO)
-	g.yaw=PI/2
-	g.pitch=-.1
-	g.destination=-1
-	g.target=-1
-	g.message("Galerie  ·  B zum Einrichten" if g.pos.x>90 else "Erdgeschoss")
+	return LOFT.has_point(p)
 
 static func page(ui,devices):
 	var g=ui.g
@@ -94,6 +87,9 @@ static func page(ui,devices):
 		ui.txt(data[3]+"   /   "+data[4] if devices else data[3],x+20,y+60,366,68,18,ui.SOFT,0,true)
 		var room=(devices or i==1) and !s.level
 		ui.txt("Nebenraum nötig" if room else "Ab Level %d"%data[1],x+20,y+128,360,33,17,ui.GREEN)
+		if owned and devices:
+			ui.btn("Stellplatz ändern",x+20,y+167,363,49,choose_site.bind(g,i),ui.GREEN,19,!g.host)
+			continue
 		ui.btn("In Betrieb" if owned else "Kaufen    ·    %d €"%data[2],x+20,y+167,363,49,purchase.bind(g,i if devices else 6+i),ui.GREEN,19,owned or room or !g.host or P.rank(s)<data[1] or s.money<data[2])
 
 static func recipes(ui):
@@ -109,3 +105,67 @@ static func recipes(ui):
 		ui.txt("%d €"%g.biz.income(g.state,id),831,y+12,154,48,24,ui.MINT,2)
 		ui.txt("%s   ·   %d fertig"%[RECIPES[id-8],g.state.stock[id]],444,y+59,555,39,19,ui.PAPER)
 	ui.btn("Zurück",419,560,600,56,g.resume)
+
+# Reserve the six connections even before purchase so a later unlock fits.
+static func valid_sites(sites):
+	for i in 6:
+		var p=sites[i]
+		if p.x<6.65 or p.x>10.0 or p.y< -4.08 or p.y> -1.6: return false
+		for j in i:
+			var d=(p-sites[j]).abs()
+			if d.x<1.46 and d.y<1.98: return false
+	return true
+
+static func relocate(g,i,point):
+	var s=g.state
+	if !g.host or !s.machines[i]: return false
+	var proposed=s.sites.duplicate()
+	for j in 6:
+		if i!=j and point.distance_to(s.sites[j])<.56:
+			proposed[j]=s.sites[i]
+			point=s.sites[j]
+			break
+	proposed[i]=point
+	if !valid_sites(proposed): return false
+	for j in 6:
+		if proposed[j]==s.sites[j] or !s.machines[j]: continue
+		if s.jobs[8+2*j]>0 or s.jobs[9+2*j]>0: return false
+		for player in g.poses.values()+[[g.pos]]:
+			var d=(player[0]-proposed[j]).abs()
+			if d.x<.9 and d.y<.68: return false
+	s.sites=proposed
+	g.city.wing.refresh(s)
+	g.save()
+	return true
+
+static func choose_site(g,i):
+	g.screens.selected_machine=i
+	g.screens.site_message=""
+	g.menu("stellplan")
+
+static func on_map(event,ui):
+	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+		var point=(event.position/142.+Vector2(5.85,-4.75)).snapped(Vector2.ONE*.05)
+		var ok=relocate(ui.g,ui.selected_machine,point)
+		ui.site_message="Stellplatz gespeichert" if ok else "Platz blockiert oder Maschine läuft"
+		ui.refresh()
+
+static func positions(ui):
+	var s=ui.g.state
+	ui.box(56,42,1328,715,ui.BG,25)
+	ui.txt("Stellplan   /   Nebenraum",95,68,790,58,34)
+	ui.tab("Maschinenpark",1080,72,252,49,"machines",ui.INK)
+	var map=ui.box(94,159,716,552,"d6dfd6")
+	map.mouse_filter=Control.MOUSE_FILTER_STOP
+	map.gui_input.connect(on_map.bind(ui))
+	for j in 6:
+		var p=(s.sites[j]-Vector2(5.85,-4.75))*142.+map.position
+		var selected=j==ui.selected_machine
+		var tone=ui.GOLD if selected else (ui.GREEN if s.machines[j] else ui.PAPER)
+		ui.box(p.x-98,p.y-65,196,130,tone)
+		ui.txt(MACHINES[j][0],p.x-98,p.y-38,196,43,17,ui.INK if selected or !s.machines[j] else ui.PAPER,1)
+		ui.txt("Reserviert" if !s.machines[j] else "▼ Bedienseite",p.x-98,p.y+9,196,35,15,ui.INK if selected or !s.machines[j] else ui.PAPER,1)
+	ui.txt(MACHINES[ui.selected_machine][0],858,176,466,62,31)
+	ui.txt("Klicke auf die neue Mitte der Maschine. Ein Klick in die Mitte eines anderen Geräts tauscht beide Plätze. Helle Felder bleiben für spätere Käufe reserviert.",858,254,453,198,21,ui.INK,0,true)
+	ui.txt("Laufende Geräte und belegte Flächen sind gesperrt. Halte die Bedienseite frei.",858,458,451,125,19,ui.SOFT,0,true)
+	ui.txt(ui.site_message,858,599,454,76,20,ui.GREEN,0,true)

@@ -1,7 +1,28 @@
-KIEZKAFFEE ATELIER  •  0.9.1 Testversion
+KIEZKAFFEE ATELIER  •  0.9.5 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-0.9.1.exe öffnen.
+ZIP vollständig entpacken und Atelier-0.9.5.exe öffnen.
+Neu in 0.9.5
+Das Altbau-WC lässt sich ab Level 33 zum Wand-WC und ab Level 58 zum Premium-WC aufwerten. Waschplatz, Wand und Boden, Licht, Spiegel und Zugang bleiben separat kaufbar. Der Admin-Code zeigt die höchste Stufe.
+Die Vitrine wechselt bei großem Sortiment alle zwölf Spielsekunden vier Teller. Neue Details an den Terminals und am Menü-TV.
+
+Neu in 0.9.4
+Kellerbad ab Level 24 mit Regallager unter M → Ausbau → Kellerbad für 1.200 € kaufen. Im hinteren Lager rechts die Tür mit E benutzen. Rückweg durch die Tür gegenüber dem Spiegel.
+Zugang, WC, Spiegel, Waschplatz, Fliesen und Licht bis Level 70 einzeln aufwerten. Jede vollständig gekaufte Stufe gibt 1 € mehr Trinkgeld pro abgeräumtem Tisch.
+Admin → KIEZ-088 zeigt den Vollausbau ohne Speichern. Die zwei Bestellterminals stehen links und rechts am Eingang. Oben am Treppenende links durch die offene Glastür gehen.
+Neue 3D-Gerichte, Lieferkisten und Galerie mit Aussicht. Keine Schritt- oder Windgeräusche.
+
+Neu in 0.9.3
+Galerie über die beleuchtete Treppe rechts hinter den Maschinen zu Fuß erreichen.
+Unter M → Ausbau den Menü-TV für 320 € kaufen. Grüne Punkte zeigen fertige Produkte. Die Grundtafel wechselt bei mehr als zehn Angeboten alle acht Spielsekunden die Seite.
+Straßenverkehr in den Einstellungen separat regeln. Motoren sind nur draußen hörbar.
+Neue Lagerregale, Vitrine, Talente und Backwaren. Spielstände vor dem Wechsel sichern.
+
+Neu in 0.9.2
+Im Büro unter Ausbau → Maschinen → Stellplatz ändern eine freie Position im Nebenraum anklicken oder zwei Geräte durch Klick auf die Mitte tauschen. Zwei Terminals nehmen Bestellungen parallel an. Die Ausgabe erfolgt der Reihe nach.
+Gäste suchen Wege um Möbel. Im LAN können Mitspieler am Terminal mit E eine Portion aus dem gemeinsamen Cafébudget kaufen. Der Laufbonus gilt nur für die bestellende Person. Für alle denselben Build verwenden.
+Neue Hauseingänge, Fahrräder, rollende Räder und Figurendetails.
+
 Neu in 0.9.1
 M → Wohnstudio → Möbel kaufen → Design → Lounge für Sofa, Ecksofa,
 Hocker, Couchtisch und Bestellterminal. Das Terminal kostet 2.400 € ab
@@ -14,14 +35,14 @@ du 90 Sekunden lang 20 % schneller. Der Bürobildschirm zeigt Live-Daten.
 Gäste bekommen ihr Hauptprodukt als 3D-Modell am Tisch.
 3D-Überarbeitung von Maschinen, Rezepten, Designmöbeln, Galerie, Lager
 und Supermarkt. Die Pressen schließen sich beim Zubereiten.
-Spielstände aus 0.9.0 werden weiterverwendet.
+Spielstände aus 0.9.0 und 0.9.1 werden weiterverwendet.
 
 Neu in 0.9.0
 Im Büro unter Ausbau den Nebenraum und dann Maschinen & Gebäude öffnen.
 Jedes Gerät bietet mit E zwei Rezepte. Du kannst verschiedene Geräte
 parallel betreiben. Ab Level 3 gibt es Landbrot und Käsebrot.
 Die Galerie liegt über dem Café. Nach dem Kauf rechts hinten im Nebenraum
-mit E den Aufzug benutzen. B beendet das Einrichten vor der Rückfahrt.
+durch den Durchgang gehen und der Treppe um das Podest folgen.
 Unter M → Wohnstudio → Möbel kaufen wechselt Design zur zweiten Kollektion.
 Zusätzliche Tische kannst du auch oben platzieren und dort abräumen.
 Im Regallager erscheinen Reservekartons ab 33 Portionen einer Zutat.

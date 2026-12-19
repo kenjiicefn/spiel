@@ -6,7 +6,9 @@ var dishes = []
 var meals=[]
 var designs=[]
 var stools = []
+var paths = preload("res://wege.gd").new()
 func setup(city):
+	paths.city = city
 	var library=Node3D.new()
 	library.hide()
 	city.add_child(library)
@@ -50,14 +52,18 @@ func record(s,item,origin=Vector2.ZERO):
 	if origin!=Vector2.ZERO:
 		if seat<11: s.visits[index].append([Vector2.ZERO,0.])
 		s.visits[index].append(origin)
+func tip(s):
+	return 3 + s.skills[15] + s.bath.min()
+
 func clean(s, j):
 	if s.tables[j] < 0 or s.time - s.tables[j] < 23.0: return "Dieser Tisch ist noch nicht frei"
 	s.tables[j] = -1.0
-	s.sales += 3 + s.skills[15]
-	s.money += 3 + s.skills[15]
+	s.sales += tip(s)
+	s.money += tip(s)
 	s.cleared += 1
-	return "Tisch %d frei   ·   %d € Trinkgeld" % [j + 1, 3 + s.skills[15]]
+	return "Tisch %d frei   ·   %d € Trinkgeld" % [j + 1, tip(s)]
 func update_dishes(s):
+	paths.refresh(s,TABLES,angles)
 	for j in dishes.size():
 		var age=s.time-s.tables[j]
 		var used=s.tables[j]>=0
@@ -100,21 +106,30 @@ func upstairs_pose(age,seat,angle,origin):
 	var approach=[Vector2.ZERO,Vector2(2,-.18),Vector2(4,-.53),Vector2(10.96,-.53),Vector2(10.96,-2.87)]
 	if age<9 and origin!=Vector2.ZERO:
 		approach=[origin,Vector2(0,origin.y)]+approach
-	var top=[Vector2(110.82,-2.87),Vector2(seat.x,-2.87),seat]
+	var top=[Vector2(110.82,-2.87),seat-Vector2(0,.68).rotated(-angle),seat]
 	if age>=9 and age<21: return [seat,angle,0.,clampf(minf(age-9,21-age)*3,0.,1.)]
 	var t=age if age<9 else (29-age)*9./8.
-	var step=on_path(approach,t/4.5) if t<4.5 else on_path(top,(t-4.5)/4.5)
+	var step
+	if t<3.:
+		step=on_path(paths.path(approach),t/3.)
+	elif t<6.:
+		step=on_path([Vector2(10.96,-2.87),Vector2(12.75,-2.87),Vector2(12.75,2.28),Vector2(14.25,2.28),Vector2(14.25,-2.87),Vector2(10.82,-2.87)],(t-3.)/3.)
+		if step[0].x>=13.5 or step[0].y< -2.8 and t>5.: step[0].x+=100.
+	else:
+		step=on_path(paths.path(top,true),(t-6.)/3.)
 	return [step[0],step[1]+(PI if age>=21 else 0.),1.,0.]
 
 func pose(s, i, clock):
 	var slot = posmod(i - s.sold, 12)
 	var z = s.time - s.last
-	if slot==0 and s.open and s.arrive-s.time<=5.:
-		var station=preload("res://lounge.gd").active(s)
+	var second=slot==1 and s.parallel_item>=0
+	var arrival=s.arrive+(1. if second else 0.)
+	if (slot==0 or second) and s.open and arrival-s.time<=5.:
+		var station=preload("res://lounge.gd").active(s,second)
 		if !station.is_empty():
 			var spot=preload("res://lounge.gd").customer(station)
-			if s.time>=s.arrive: return [spot,PI+station[2]*PI/2.,0.,0.]
-			var route=on_path([Vector2(0,6.65),Vector2(0,spot.y),spot],1.-(s.arrive-s.time)/5.)
+			if s.time>=arrival: return [spot,PI+station[2]*PI/2.,0.,0.]
+			var route=on_path(paths.path([Vector2(0,6.65),Vector2(0,spot.y),spot]),1.-(arrival-s.time)/5.)
 			return [route[0],route[1],1.,0.]
 		var distance=maxf(0.,s.arrive-s.time)*1.51
 		return [Vector2(0,.03+distance),PI,1 if distance>0 else 0,0.]
@@ -134,7 +149,8 @@ func pose(s, i, clock):
 			var duration = 8.5 if j >= 4 else 4.8
 			if age < duration:
 				if origin!=Vector2.ZERO: path=[origin,Vector2(0,origin.y)]+path
-				var entry = on_path(path, age / duration)
+				path.insert(path.size()-1,chair(j)-Vector2(0,.68).rotated(-angles[j]))
+				var entry = on_path(paths.path(path,true), age / duration)
 				return [entry[0], entry[1], 1.0, 0.0]
 			if age < 21.0:
 				return [chair(j), angles[j], 0.0, clampf(minf(age - duration, 21.0 - age) * 2.8, 0.0, 1.0)]
@@ -145,11 +161,15 @@ func pose(s, i, clock):
 				path.append(Vector2(0.0, 6.65))
 			else: path.resize(4)
 			path.append(Vector2(-2.2, 7.71))
+			path.reverse()
+			path.insert(path.size()-1,chair(j)-Vector2(0,.68).rotated(-angles[j]))
+			path = paths.path(path,true).duplicate()
+			path.reverse()
 			var leaving = on_path(path, (age - 21.0) / 8.0)
 			return [leaving[0], leaving[1], 1.0, 0.0]
 		if j < 0 and age < 6:
 			if origin!=Vector2.ZERO: exit_path=[origin,Vector2(0,origin.y),Vector2(0,6.65),Vector2(-2.2,7.71)]
-			var exit = on_path(exit_path, age / 6.0)
+			var exit = on_path(paths.path(exit_path), age / 6.0)
 			return [exit[0], exit[1], 1.0, 0.0]
 		var since = age - (29.0 if j >= 0 else 6.0)
 		if since < 26: return [Vector2(-2.2 - since * 1.23, 7.7), - PI * 0.5, 1.0, 0.0]
