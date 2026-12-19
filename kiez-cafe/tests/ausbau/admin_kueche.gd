@@ -20,7 +20,7 @@ func run():
 	assert(!g.city.allowed(Vector2(11.15,-5)))
 	assert(g.city.allowed(Vector2(-5.15,-5.85)))
 	for i in 6:
-		assert(s.sites[i]==g.Ausbau.SITES[i]+g.Ausbau.MOVE)
+		assert(s.sites[i]==g.Ausbau.rear_site(g.Ausbau.SITES[i]))
 		assert(g.city.wing.units[i].is_visible_in_tree())
 		assert(g.city.allowed(g.Ausbau.SITES[i]))
 		g.pos=s.sites[i]+Vector2(0,.84)
