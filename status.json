@@ -24,6 +24,34 @@
  ],
  "runs": [
   {
+   "id": 50550652088,
+   "run_number": 44,
+   "head_branch": "team/laden",
+   "head_sha": "d8748327089ef849557929da21576445dca5a049",
+   "display_title": "Laden · Standort der Durchreiche im Admin-Test prüfen",
+   "created_at": "2026-12-19T22:56:13Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50550647833,
+   "run_number": 43,
+   "head_branch": "team/laden",
+   "head_sha": "d8748327089ef849557929da21576445dca5a049",
+   "display_title": "Durchreiche am aktiven Standort prüfen",
+   "created_at": "2026-12-19T22:56:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50550229286,
    "run_number": 42,
    "head_branch": "cafe-weiterentwicklung",
@@ -820,112 +848,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50546275525,
-   "run_number": 10,
-   "head_branch": "team/laden",
-   "head_sha": "06916bf71dac6406f7a81ce712f985b39b2f074d",
-   "display_title": "Laden – gesicherten Ausbau mit korrigierten Terminals übernehmen",
-   "created_at": "2026-12-19T22:11:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17332744720,
-    "size_in_bytes": 44626200,
-    "expires_at": "2027-01-18T22:12:24Z",
-    "created_at": "2026-12-19T22:12:27Z"
-   }
-  },
-  {
-   "id": 50545438340,
-   "run_number": 9,
-   "head_branch": "team/kern",
-   "head_sha": "aa867baa226244b87da8c93e490865fcbf1dd0d8",
-   "display_title": "Plattenspieler mit zwei neuen Musikstücken und Ruhemodus",
-   "created_at": "2026-12-19T22:03:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17332363110,
-    "size_in_bytes": 45280012,
-    "expires_at": "2027-01-18T22:04:25Z",
-    "created_at": "2026-12-19T22:04:29Z"
-   }
-  },
-  {
-   "id": 50545430015,
-   "run_number": 8,
-   "head_branch": "team/ausbau",
-   "head_sha": "51f20eab6657117718410c93ecc8d8c33fe95afd",
-   "display_title": "Zusatzmöbel im Baumodus individuell einfärben",
-   "created_at": "2026-12-19T22:03:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17332807372,
-    "size_in_bytes": 44620115,
-    "expires_at": "2027-01-18T22:04:18Z",
-    "created_at": "2026-12-19T22:04:22Z"
-   }
-  },
-  {
-   "id": 50545422065,
-   "run_number": 7,
-   "head_branch": "team/npc",
-   "head_sha": "7f60080a72cc2cbb418cf693ff43d4e85b99c2ef",
-   "display_title": "Kaffee nach dem Abstellen aus der 3D-Tasse entfernen",
-   "created_at": "2026-12-19T22:03:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17333096838,
-    "size_in_bytes": 44618533,
-    "expires_at": "2027-01-18T22:04:18Z",
-    "created_at": "2026-12-19T22:04:22Z"
-   }
-  },
-  {
-   "id": 50545417189,
-   "run_number": 6,
-   "head_branch": "team/spielsystem",
-   "head_sha": "e56259473207dc18004e7268c2d06ec1c4a519d2",
-   "display_title": "Volle Tassen sperren, Gästebewertungen erfassen und Terminal überarbeiten",
-   "created_at": "2026-12-19T22:03:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17333275111,
-    "size_in_bytes": 44619962,
-    "expires_at": "2027-01-18T22:04:05Z",
-    "created_at": "2026-12-19T22:04:08Z"
-   }
   }
  ],
- "at": 1797720826537
+ "at": 1797720982414
 }
