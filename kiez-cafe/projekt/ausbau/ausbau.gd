@@ -99,7 +99,8 @@ static func page(ui,devices):
 	var s=g.state
 	ui.box(56,42,1328,715,ui.BG,25)
 	ui.txt("Maschinenpark" if devices else "Immobilien & Technik",92,68,580,59,34)
-	ui.txt("Level %d    /    %d €"%[P.rank(s),s.money],640,74,340,43,22,ui.GREEN,2)
+	ui.txt("Level %d    /    %d €"%[P.rank(s),s.money],640,74,308,43,22,ui.GREEN,2)
+	preload("res://ausbau/reinigung.gd").button(ui)
 	ui.tab("Ausbau",1170,70,166,49,"expand",ui.INK)
 	ui.tab("Maschinen",92,141,230,51,"machines",ui.GREEN if devices else ui.INK)
 	ui.tab("Gebäude",336,141,220,51,"estate",ui.INK if devices else ui.GREEN)
