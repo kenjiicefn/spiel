@@ -195,9 +195,11 @@ func _ready():
 	box(6, 2, 0.5, 0.22, 4, 11, B)
 	for i in 58: box(5.87, 2, -4.87 + i * 0.19, 0.06, 4, 0.068, "815338")
 	wing.build(self)
+	preload("res://laden/kueche.gd").build(self)
 	street_lighting()
 
 func allowed(p):
+	if wing.right.visible and preload("res://laden/kueche.gd").blocked(p): return false
 	if p.x< -90: return wing.bath.room.visible and absf(p.x+100)<2.13 and p.y> -0.65 and p.y<1.53
 	if wing.stairs.visible and wing.Plan.Stairs.inside(p): return wing.Plan.Stairs.allowed(p)
 	if p.x>90:
