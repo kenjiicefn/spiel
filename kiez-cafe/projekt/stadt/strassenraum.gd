@@ -1,8 +1,8 @@
 extends "res://kern/weltbasis.gd"
 
 func city():
-	# Leave the cellar stairwell open between x 6..8.2 and z -22..-13.6.
-	for rect in [Rect2(-80,-41,86,110),Rect2(8.2,-41,71.8,110),Rect2(6,-41,2.2,19),Rect2(6,-13.6,2.2,82.6)]:
+	# Leave the cellar stairwell open between x 6..8.2 and z -22..-6.55.
+	for rect in [Rect2(-80,-41,86,110),Rect2(8.2,-41,71.8,110),Rect2(6,-41,2.2,19),Rect2(6,-6.55,2.2,75.55)]:
 		var mid=rect.get_center()
 		box(mid.x,-.165,mid.y,rect.size.x,.2,rect.size.y,"484847")
 	for x in range(-60, 61):
