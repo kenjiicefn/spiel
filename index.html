@@ -1,0 +1,153 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kiezkaffee · Team</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ee;color:#153832;font:16px/1.5 system-ui;margin:5vh auto;padding:0 20px;max-width:980px}header,.row,article,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}small,p,time{color:#536862;font-size:14px}header b{letter-spacing:2px;color:#904625}h1{font: bold 38px Georgia;margin:17px 0 8px}h2{font-size:21px;margin:30px 0 12px}h3{margin:8px 0 2px;font-size:19px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}article,.card,.row{border:1px solid #deded5;background:white;border-radius:13px;padding:17px}article{font-weight:600}b.free{color:#147051}b.busy{color:#a44018}button,.download{color:white;background:#165847;border:0;border-radius:8px;padding:11px 15px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}a{color:inherit}button:disabled{opacity:.6}.card{padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:anywhere}.card:first-child{color:#fff;background:#123d35}.card:first-child small{color:#c6ddd4}.card:first-child .download{background:#ffcf94;color:#203f37}.card nav{margin-top:20px;font-size:14px}.row{margin-bottom:7px;overflow-wrap:anywhere}.row div{flex:1;min-width:180px}.row .download{font-size:14px}mark{background:#ffe5a7;color:#582f13;border-radius:6px;padding:3px 8px;margin-left:10px;font-size:13px}#notice:not(:empty){background:#ffe5a7;padding:15px;border-radius:10px;margin:12px 0}#warn{color:#ab391c}footer{margin:24px 0 48px;font-size:14px}
+body{margin-top:24px} .links{margin:18px 0;display:flex;gap:12px;flex-wrap:wrap}.links a{background:#e2ede6;border-radius:10px;padding:12px;font-weight:600;text-decoration:none}time{display:block}h1{font-size:30px}#areas{grid-template-columns:repeat(4,1fr)}article{text-transform:capitalize}article:has(.free){background:#e4f3e7;border-color:#97c6ab;order:-1}
+@media(max-width:680px){body{padding:0 14px;margin-top:16px}#areas{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}article{padding:10px;gap:4px;font-size:14px}article b{font-size:12px}header b{font-size:12px;letter-spacing:1px}button{font-size:14px}.card{padding:18px}h2{margin-top:17px}.links{font-size:14px;gap:6px}.row div{min-width:0;flex-basis:100%}#versions{grid-template-columns:1fr}}
+</style><meta name="theme-color" content="#123d35"><meta name="robots" content="noindex">
+<header><b>KIEZKAFFEE &nbsp; / &nbsp; TEAM</b><button>Jetzt prüfen</button></header>
+<div class="links"><a href="https://github.com/kenjiicefn/spiel/issues/14">Aufgaben & Ideen ↗</a><a href="https://github.com/kenjiicefn/spiel/pulls">Pull Requests ↗</a></div><time>GitHub wird abgefragt …</time>
+<div id="notice" role="status"></div><div id="warn" role="alert"></div>
+<h2 id="summary">Kategorien</h2><section id="areas"></section><h1>Windows-Versionen</h1><section id="versions"></section>
+<p>Für den ZIP-Download bei GitHub anmelden. Falls der Link nicht startet, „Build öffnen“ wählen und unter „Artifacts“ die Windows-ZIP anklicken. Vollständig entpacken und die EXE starten.</p>
+
+<h2>Letzte Änderungen</h2><div id="history"></div>
+<footer>Prüfung alle 5 Minuten bei geöffneter Seite. Angezeigt werden die GitHub-Reservierungen und Builds des Teams. <a href="https://github.com/kenjiicefn/spiel/actions">GitHub Actions</a></footer>
+<script>
+const $=q=>document.querySelector(q),repo='kenjiicefn/spiel',base='https://github.com/'+repo+'/actions/runs/',key='kk-builds-v2'
+let seen=null,artifacts=[],lastFetch=0,signature=''
+try{seen=JSON.parse(localStorage.getItem(key))}catch{}
+function el(parent,tag,text='',cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e
+}
+function link(p,t,url,cls=''){const a=el(p,'a',t,cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+async function api(path){
+ const r=await fetch('https://api.github.com/repos/'+repo+'/'+path,{cache:'no-store',signal:AbortSignal.timeout(15000)})
+ if(!r.ok){
+  if(r.status===429||r.status===403&&r.headers.get('x-ratelimit-remaining')==='0'){
+   pause=Number(r.headers.get('x-ratelimit-reset'))*1000||Date.now()+300000
+   throw Error('GitHub-Limit erreicht. Nächster Versuch ab '+new Date(pause).toLocaleTimeString('de-DE'))
+  }
+  throw Error('GitHub HTTP '+r.status)
+ }
+ return r.json()
+}
+function areas(refs){
+ if(!Array.isArray(refs)) throw Error("Ungültige Branchliste")
+ const box=$('#areas');box.replaceChildren();let free=0
+ for(const name of ['laden','stadt','interface','produkte','ausbau','npc','spielsystem','kern']){
+  const busy=refs.some(r=>r.ref==='refs/heads/team/'+name)
+  if(!busy)free++
+  el(el(box,'article',name),'b',busy?'● Belegt':'● Frei',busy?'busy':'free')
+ }
+ $('#summary').textContent=free+' von 8 Kategorien frei'
+}
+function render(runs){
+ const live=runs.filter(r=>r.file),ids=live.map(r=>r.file.id)
+ const fresh=seen===null?[]:live.filter(r=>!seen.includes(r.file.id))
+ if(fresh.length){
+  $('#notice').textContent='Neu verfügbar · '+fresh.map(r=>'Build '+r.run_number+' von '+r.actor.login+' ('+r.head_branch+')').join(' · ')
+  document.title='Neue Windows-Version · Kiezkaffee'
+ }
+ seen=ids;try{localStorage.setItem(key,JSON.stringify(ids))}catch{}
+ const versions=$('#versions');versions.replaceChildren()
+ for(const common of [true,false]){
+  const r=live.find(x=>x.common===common),card=el(versions,'div','','card')
+  el(card,'strong',common?'Gemeinsamer Stand':'Neuester Teststand')
+  const current=runs.find(x=>x.common)
+  if(common && current && current!==r){
+   el(card,'p','Build '+current.run_number+' · '+(current.status!=='completed'?'Wird gebaut …':current.conclusion==='success'?'ZIP noch nicht verfügbar':current.conclusion==='cancelled'?'Abgebrochen':'Fehlgeschlagen'))
+   if(r)el(card,'small','Letzter verfügbarer Download')
+  }
+  if(!r){el(card,'p','Keine aktuelle ZIP verfügbar.');continue}
+  const text=el(card,'div')
+  const h=el(text,'h3','Build '+r.run_number+' · '+r.head_branch.replace('team/',''))
+  if(fresh.includes(r))el(h,'mark','NEU')
+  el(text,'div',r.display_title)
+  el(text,'small',meta(r))
+  const nav=el(card,'nav')
+  download(nav,r);link(nav,'Build öffnen',base+r.id)
+ }
+ const list=$('#history');list.replaceChildren()
+ for(const r of runs.slice(0,10)){
+  const row=el(list,'div','','row'),d=el(row,'div')
+  link(d,'#'+r.run_number+' · '+r.head_branch+' · '+r.display_title,base+r.id)
+  el(d,'br');el(d,'small',meta(r))
+  if(r.file)download(row,r)
+  else el(row,'b',r.status!=='completed'?'Wird gebaut …':({success:'ZIP nicht verfügbar',cancelled:'Abgebrochen',failure:'Fehlgeschlagen'}[r.conclusion]||'Kein Download'))
+ }
+}
+function meta(r){return r.actor.login+' · '+new Date(r.file?.created_at||r.created_at).toLocaleString('de-DE')+' · '+r.head_sha.slice(0,8)}
+function download(p,r){link(p,'↓ Windows-ZIP · '+Math.round(r.file.size_in_bytes/1048576)+' MB',base+r.id+'/artifacts/'+r.file.id,'download')}
+async function builds(){
+ const data=await api('actions/runs?per_page=100')
+ const runs=data.workflow_runs.filter(r=>r.path==='.github/workflows/kiezkaffee.yml'&&r.head_repository?.full_name===repo)
+ const sig=runs.filter(r=>r.conclusion==='success').map(r=>r.id+'-'+r.run_attempt).join()
+ if(sig!==signature||Date.now()-lastFetch>900000){
+  artifacts=(await api('actions/artifacts?per_page=100')).artifacts
+  lastFetch=Date.now();signature=sig
+ }
+ for(const r of runs){
+  r.common=r.event==='push'&&r.head_branch==='cafe-weiterentwicklung'
+  if(r.conclusion==='success')r.file=artifacts.find(a=>!a.expired&&Date.parse(a.expires_at)>Date.now()&&a.workflow_run?.id===r.id&&a.workflow_run.head_sha===r.head_sha&&a.name==='Kiezkaffee-Windows-'+r.run_number)
+ }
+ if(runs.find(r=>r.conclusion==='success'&&Date.now()-Date.parse(r.updated_at)<300000&&!r.file))lastFetch=0
+ const latest=runs.find(r=>r.common)
+ if(latest && (latest.status!=='completed'||(latest.conclusion==='success'&&!latest.file)) && Date.now()-Date.parse(latest.updated_at)<300000){
+  clearTimeout(retry)
+  retry=setTimeout(()=>{if(!document.hidden)load()},120000)
+ }
+ render(runs)
+ save('runs',runs.map(({id,run_number,head_branch,head_sha,display_title,created_at,status,conclusion,actor,common,file})=>({id,run_number,head_branch,head_sha,display_title,created_at,status,conclusion,actor:{login:actor.login},common,file})))
+}
+const seed={"runs": [{"id": 50547772651, "run_number": 24, "head_branch": "team/spielsystem", "head_sha": "8d3dfea71a9c4a2226fab45a7e0be8e3d93f08e0", "display_title": "Kaffee einzeln br\u00fchen und Terminal als Speisekarte gestalten", "created_at": "2026-12-19T22:26:42Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17333283894, "size_in_bytes": 45295673, "created_at": "2026-12-19T22:27:29Z", "expires_at": "2027-01-18T22:27:25Z"}}, {"id": 50547752656, "run_number": 23, "head_branch": "team/kern", "head_sha": "53b276c081588adecbf4e836729919fd91abebe6", "display_title": "Springen, manuelle Produktausgabe, Sitzpl\u00e4tze und Energie", "created_at": "2026-12-19T22:26:30Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17333592611, "size_in_bytes": 45308408, "created_at": "2026-12-19T22:27:16Z", "expires_at": "2027-01-18T22:27:12Z"}}, {"id": 50547750658, "run_number": 22, "head_branch": "team/interface", "head_sha": "76ac69d157909586c9096bc85da2a6e334f360e5", "display_title": "Kaffee pro Klick, Bedarf aller Bons, Platten- und Pausenmen\u00fc", "created_at": "2026-12-19T22:26:29Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17334055733, "size_in_bytes": 45299508, "created_at": "2026-12-19T22:27:17Z", "expires_at": "2027-01-18T22:27:13Z"}}, {"id": 50547450659, "run_number": 21, "head_branch": "team/laden", "head_sha": "fb2ab5775c0d4969cc9d9c2b79a7e1eac71ed865", "display_title": "laden \u00b7 K\u00fcche und Milchbar im Nebenraum", "created_at": "2026-12-19T22:23:27Z", "status": "completed", "conclusion": "success", "actor": {"login": "kenjiicefn"}, "common": false, "file": {"id": 17333681765, "size_in_bytes": 45297033, "created_at": "2026-12-19T22:24:01Z", "expires_at": "2027-01-18T22:23:57Z"}}, {"id": 50547447414, "run_number": 20, "head_branch": "team/produkte", "head_sha": "f9b0902dd03aefd21679ae443dc3814be34aeef7", "display_title": "produkte \u00b7 K\u00fcche und Milchbar im Nebenraum", "created_at": "2026-12-19T22:23:25Z", "status": "completed", "conclusion": "success", "actor": {"login": "kenjiicefn"}, "common": false, "file": {"id": 17333726913, "size_in_bytes": 45297887, "created_at": "2026-12-19T22:24:09Z", "expires_at": "2027-01-18T22:24:05Z"}}, {"id": 50546609713, "run_number": 19, "head_branch": "team/kern", "head_sha": "e0746041a5a8f027ceefead76f93af656915ef20", "display_title": "Springen, manuelle Produktausgabe, Sitzpl\u00e4tze und Energie", "created_at": "2026-12-19T22:15:15Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17333630306, "size_in_bytes": 45299453, "created_at": "2026-12-19T22:15:55Z", "expires_at": "2027-01-18T22:15:51Z"}}, {"id": 50546600916, "run_number": 18, "head_branch": "team/npc", "head_sha": "2c0a447a12713d0be7f4c8df12e6cf987a686753", "display_title": "Besetzte St\u00fchle bei der G\u00e4steplatzierung \u00fcberspringen", "created_at": "2026-12-19T22:15:10Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17333068461, "size_in_bytes": 45294879, "created_at": "2026-12-19T22:15:49Z", "expires_at": "2027-01-18T22:15:46Z"}}, {"id": 50546593226, "run_number": 17, "head_branch": "team/interface", "head_sha": "f97d8115e4513892afd04ac66440754df6144eb4", "display_title": "Kaffee pro Klick, Bedarf aller Bons, Platten- und Pausenmen\u00fc", "created_at": "2026-12-19T22:15:06Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17333780234, "size_in_bytes": 45297860, "created_at": "2026-12-19T22:15:56Z", "expires_at": "2027-01-18T22:15:51Z"}}, {"id": 50546371734, "run_number": 16, "head_branch": "cafe-weiterentwicklung", "head_sha": "e6ea9fea897c2b049a54659c022b3389dc1e1f3d", "display_title": "Merge pull request #8 from kenjiicefn/team/laden", "created_at": "2026-12-19T22:12:49Z", "status": "completed", "conclusion": "success", "actor": {"login": "kenjiicefn"}, "common": true, "file": {"id": 17332754915, "size_in_bytes": 45294905, "created_at": "2026-12-19T22:13:48Z", "expires_at": "2027-01-18T22:13:43Z"}}, {"id": 50546298361, "run_number": 15, "head_branch": "cafe-weiterentwicklung", "head_sha": "a425e1b1ad88899d86a9b86c3c12f5c63d5b80fb", "display_title": "Merge pull request #7 from kenjiicefn/team/kern", "created_at": "2026-12-19T22:12:05Z", "status": "completed", "conclusion": "cancelled", "actor": {"login": "kenjiicefn"}, "common": true}, {"id": 50546293491, "run_number": 14, "head_branch": "cafe-weiterentwicklung", "head_sha": "d16ca816f3c7029ff71724af25dd201628ab0d1e", "display_title": "Merge pull request #6 from kenjiicefn/team/ausbau", "created_at": "2026-12-19T22:12:02Z", "status": "completed", "conclusion": "cancelled", "actor": {"login": "kenjiicefn"}, "common": true}, {"id": 50546288214, "run_number": 13, "head_branch": "cafe-weiterentwicklung", "head_sha": "02f58cb9a16797c8f2aba28214c8e60ca5ddc71e", "display_title": "Merge pull request #5 from kenjiicefn/team/npc", "created_at": "2026-12-19T22:11:59Z", "status": "completed", "conclusion": "cancelled", "actor": {"login": "kenjiicefn"}, "common": true}, {"id": 50546283478, "run_number": 12, "head_branch": "cafe-weiterentwicklung", "head_sha": "c164d699e956c009224e9488a063d4092f432540", "display_title": "Merge pull request #4 from kenjiicefn/team/spielsystem", "created_at": "2026-12-19T22:11:56Z", "status": "completed", "conclusion": "cancelled", "actor": {"login": "kenjiicefn"}, "common": true}, {"id": 50546279212, "run_number": 11, "head_branch": "cafe-weiterentwicklung", "head_sha": "ae95f1ec10aaaa773adb0632021a6ad559ded507", "display_title": "Merge pull request #3 from kenjiicefn/team/interface", "created_at": "2026-12-19T22:11:54Z", "status": "completed", "conclusion": "cancelled", "actor": {"login": "kenjiicefn"}, "common": true}, {"id": 50546275525, "run_number": 10, "head_branch": "team/laden", "head_sha": "06916bf71dac6406f7a81ce712f985b39b2f074d", "display_title": "Laden \u2013 gesicherten Ausbau mit korrigierten Terminals \u00fcbernehmen", "created_at": "2026-12-19T22:11:52Z", "status": "completed", "conclusion": "success", "actor": {"login": "kenjiicefn"}, "common": false, "file": {"id": 17332744720, "size_in_bytes": 44626200, "created_at": "2026-12-19T22:12:27Z", "expires_at": "2027-01-18T22:12:24Z"}}, {"id": 50545438340, "run_number": 9, "head_branch": "team/kern", "head_sha": "aa867baa226244b87da8c93e490865fcbf1dd0d8", "display_title": "Plattenspieler mit zwei neuen Musikst\u00fccken und Ruhemodus", "created_at": "2026-12-19T22:03:45Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17332363110, "size_in_bytes": 45280012, "created_at": "2026-12-19T22:04:29Z", "expires_at": "2027-01-18T22:04:25Z"}}, {"id": 50545430015, "run_number": 8, "head_branch": "team/ausbau", "head_sha": "51f20eab6657117718410c93ecc8d8c33fe95afd", "display_title": "Zusatzm\u00f6bel im Baumodus individuell einf\u00e4rben", "created_at": "2026-12-19T22:03:40Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17332807372, "size_in_bytes": 44620115, "created_at": "2026-12-19T22:04:22Z", "expires_at": "2027-01-18T22:04:18Z"}}, {"id": 50545422065, "run_number": 7, "head_branch": "team/npc", "head_sha": "7f60080a72cc2cbb418cf693ff43d4e85b99c2ef", "display_title": "Kaffee nach dem Abstellen aus der 3D-Tasse entfernen", "created_at": "2026-12-19T22:03:36Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17333096838, "size_in_bytes": 44618533, "created_at": "2026-12-19T22:04:22Z", "expires_at": "2027-01-18T22:04:18Z"}}, {"id": 50545417189, "run_number": 6, "head_branch": "team/spielsystem", "head_sha": "e56259473207dc18004e7268c2d06ec1c4a519d2", "display_title": "Volle Tassen sperren, G\u00e4stebewertungen erfassen und Terminal \u00fcberarbeiten", "created_at": "2026-12-19T22:03:33Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17333275111, "size_in_bytes": 44619962, "created_at": "2026-12-19T22:04:08Z", "expires_at": "2027-01-18T22:04:05Z"}}, {"id": 50545409858, "run_number": 5, "head_branch": "team/interface", "head_sha": "851bb178b0fa33f6000bc06780e85a18e2e10df4", "display_title": "Manuelle Kasse mit Sortiment, Bon und G\u00e4stestimmen", "created_at": "2026-12-19T22:03:28Z", "status": "completed", "conclusion": "success", "actor": {"login": "lukaswensauer-alt"}, "common": false, "file": {"id": 17332528492, "size_in_bytes": 44621692, "created_at": "2026-12-19T22:04:04Z", "expires_at": "2027-01-18T22:04:01Z"}}], "refs": [{"ref": "refs/heads/team/ausbau"}, {"ref": "refs/heads/team/interface"}, {"ref": "refs/heads/team/kern"}, {"ref": "refs/heads/team/laden"}, {"ref": "refs/heads/team/npc"}, {"ref": "refs/heads/team/produkte"}, {"ref": "refs/heads/team/spielsystem"}], "at": 1797719327619}
+let wake,pause=0,retry,last=0
+const stamps={}
+function save(k,data){
+ stamps[k]=Date.now()
+ try{localStorage.setItem('kk3-'+k,JSON.stringify({data,at:stamps[k]}))}catch{}
+}
+for(const k of ['refs','runs']){
+ let data=seed[k]
+ stamps[k]=seed.at
+ try{
+  const c=JSON.parse(localStorage.getItem('kk3-'+k))
+  if(c?.at>seed.at){data=c.data;stamps[k]=c.at}
+ }catch{}
+ if(k==='refs')areas(data)
+ else{
+  for(const r of data)if(r.file&&Date.parse(r.file.expires_at)<=Date.now())delete r.file
+  render(data)
+ }
+}
+function dates(){
+ const fmt=k=>new Date(stamps[k]).toLocaleString('de-DE')
+ $('time').textContent='Datenstand · Kategorien '+fmt('refs')+' · Windows '+fmt('runs')
+}
+async function load(manual=false){
+ const b=$('button')
+ if(b.disabled||Date.now()<pause||(!manual&&Date.now()-last<60000))return
+ last=Date.now();b.disabled=true
+ clearTimeout(wake)
+ clearTimeout(retry)
+ const results=await Promise.allSettled([api('git/matching-refs/heads/team/').then(data=>{areas(data);save('refs',data)}),builds()])
+ const errors=results.map((r,i)=>r.status==='rejected'?(i?'Windows':'Kategorien')+' · '+(r.reason.name==='TypeError'?'GitHub nicht erreichbar':r.reason.message):'').filter(Boolean)
+ $('#warn').textContent=errors.length?errors.join(' / ')+'. Gespeicherte Angaben können veraltet sein. Vor Arbeitsbeginn Reservierungen prüfen.':''
+ dates()
+ if(pause>Date.now()){
+  const when=new Date(pause).toLocaleTimeString('de-DE')
+  $('#warn').style.color='#875310'
+  $('#warn').textContent='Gespeicherter Stand · GitHub erlaubt die nächste Prüfung ab '+when+' Uhr. Die Seite versucht es automatisch erneut.'
+  b.textContent='Pause bis '+when
+  wake=setTimeout(()=>{b.disabled=false;b.textContent='Jetzt prüfen';load(true)},pause-Date.now()+1500)
+ }else{b.disabled=false}
+}
+window.addEventListener("pageshow",()=>refresh())
+function refresh(){if(!document.hidden&&Date.now()-last>=120000)load()}
+$('button').onclick=()=>{load(true)}
+document.addEventListener('visibilitychange',refresh)
+window.addEventListener('focus',refresh)
+dates()
+$('#warn').textContent='Gespeicherter Stand · GitHub wird geprüft …'
+load()
+setInterval(()=>{if(!document.hidden)load()},300000)
+</script></html>
