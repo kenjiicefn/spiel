@@ -10,10 +10,41 @@
    "ref": "refs/heads/team/laden"
   },
   {
+   "ref": "refs/heads/team/npc"
+  },
+  {
    "ref": "refs/heads/team/spielsystem"
   }
  ],
  "runs": [
+  {
+   "id": 50552872098,
+   "run_number": 63,
+   "head_branch": "team/npc",
+   "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
+   "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-19T23:18:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50552865862,
+   "run_number": 62,
+   "head_branch": "team/interface",
+   "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
+   "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-19T23:18:28Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50552859271,
    "run_number": 61,
@@ -21,7 +52,7 @@
    "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
    "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
    "created_at": "2026-12-19T23:18:24Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -603,5 +634,5 @@
    }
   }
  ],
- "at": 1797722308796
+ "at": 1797722322483
 }
