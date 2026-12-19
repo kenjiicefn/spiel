@@ -9,13 +9,41 @@
  ],
  "runs": [
   {
+   "id": 50555102598,
+   "run_number": 96,
+   "head_branch": "team/laden",
+   "head_sha": "5817a3abbb2e686765be4810f5c3337d72de19b0",
+   "display_title": "Laden · Kurzer direkter Kücheneingang ohne schwebende Holzteile",
+   "created_at": "2026-12-19T23:41:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50555096838,
+   "run_number": 95,
+   "head_branch": "team/laden",
+   "head_sha": "5817a3abbb2e686765be4810f5c3337d72de19b0",
+   "display_title": "Laden · Kurzer direkter Kücheneingang ohne schwebende Holzteile",
+   "created_at": "2026-12-19T23:41:48Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50555039630,
    "run_number": 94,
    "head_branch": "team/ausbau",
    "head_sha": "67a150a342a4a11d40a6709e7d81667c4adeaa6d",
    "display_title": "Ausbau · Hinterküche direkt hinter der linken Tür",
    "created_at": "2026-12-19T23:41:12Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -476,49 +504,7 @@
     "expires_at": "2027-01-18T23:31:04Z",
     "created_at": "2026-12-19T23:31:08Z"
    }
-  },
-  {
-   "id": 50553909642,
-   "run_number": 74,
-   "head_branch": "team/ausbau",
-   "head_sha": "d6b69904f38dde6c783d27f631c00018f480afa8",
-   "display_title": "Ausbau · Kellertreppe, Möbelscanner und weniger Bodenmüll",
-   "created_at": "2026-12-19T23:29:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17335744804,
-    "size_in_bytes": 45347569,
-    "expires_at": "2027-01-18T23:30:24Z",
-    "created_at": "2026-12-19T23:30:27Z"
-   }
-  },
-  {
-   "id": 50553909642,
-   "run_number": 74,
-   "head_branch": "team/ausbau",
-   "head_sha": "d6b69904f38dde6c783d27f631c00018f480afa8",
-   "display_title": "Ausbau · Kellertreppe, Möbelscanner und weniger Bodenmüll",
-   "created_at": "2026-12-19T23:29:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17335844285,
-    "size_in_bytes": 45336164,
-    "expires_at": "2027-01-18T23:30:09Z",
-    "created_at": "2026-12-19T23:30:13Z"
-   }
   }
  ],
- "at": 1797723689921
+ "at": 1797723714507
 }
