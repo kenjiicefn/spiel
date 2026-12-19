@@ -8,7 +8,6 @@ const BAR="res://produkte/milchbar.gd"
 var counter=Node3D.new()
 var room=Node3D.new()
 var annex=Node3D.new()
-var seal=Node3D.new()
 
 func refresh(s):
 	annex.visible=s.level and s.get("rear_kitchen",false)
@@ -23,12 +22,8 @@ func inside(p):
 
 func build(city):
 	city.wing.right.add_child(room)
-	city.add_child(seal)
 	city.add_child(annex)
 	annex.visible=false
-	var cover=preload("res://kern/crafts.gd").new(seal,true)
-	cover.box(Vector3(11.15,1.37,-5),Vector3(1.5,2.74,.2),"9c8270")
-	cover.finish()
 	var shell=preload("res://kern/crafts.gd").new(annex,true)
 	for x in [-5.99,-.01]:
 		shell.box(Vector3(x,2,-8.25),Vector3(.12,4,6.5),"31594e")
