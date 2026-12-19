@@ -341,6 +341,14 @@ func _input(e):
 			message("Folge der Aufgabe links im Bild.")
 			return
 		match target:
+			59:
+				if !host:
+					message("Die Musik wählt der Host")
+					return
+				state.record_id=(state.get("record_id",0)+1)%sound.RECORDS.size()
+				sound.change_record(state.record_id)
+				message("Plattenspieler   ·   "+sound.RECORDS[state.record_id])
+				save()
 			58:
 				pos=Vector2(-100,1.31) if pos.x> -90 else Vector2(4.9,-11.65)
 				yaw=0. if pos.x< -90 else PI/2
@@ -392,6 +400,7 @@ func update_grill_view():
 	grill_cam.look_at(origin+Vector3(.23*side,1.35,.03))
 
 func _process(dt):
+	sound.change_record(state.get("record_id",0) if playing else 0)
 	sound.traffic(cam.position,playing)
 	tick += dt
 	walk_market(dt)
@@ -490,12 +499,15 @@ func _process(dt):
 				target=50+station
 				best=score
 		for piece in state.extra:
-			if piece[0]!=Lounge.KIOSK or piece[1]==null: continue
+			if piece[0] not in [2,12,Lounge.KIOSK] or piece[1]==null: continue
 			var offset=piece[1]-pos
 			var score=offset.normalized().dot(aim)-.08*offset.length()
 			if offset.length()<1.95 and score>best:
 				best=score
-				target=57
+				target=57 if piece[0]==Lounge.KIOSK else 59
+		if state.furniture[2]>=0:
+			var vinyl=RangeShop.point(state,2)-pos
+			if vinyl.length()<1.95 and vinyl.normalized().dot(aim)-.08*vinyl.length()>best: target=59
 		var door=city.wing.bath.EXIT if pos.x< -90 else city.wing.bath.ENTRY
 		if state.bath[0] and pos.distance_to(door)<1.76 and (door-pos).normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.54: target=58
 		var focus=city.doors.focus(pos,yaw)
@@ -503,6 +515,9 @@ func _process(dt):
 		if target>=60:
 			hint.show()
 			hint.text="E   ·   Tür "+("schließen" if state.wc_open[focus] else "öffnen")
+		elif target==59:
+			hint.show()
+			hint.text=sound.RECORDS[state.get("record_id",0)]+("   ·   E nächste Platte" if host else "   ·   Musikwahl beim Host")
 		elif target==58:
 			hint.show()
 			hint.text="E   ·   Zurück ins Lager" if pos.x< -90 else "E   ·   Kellerbad"

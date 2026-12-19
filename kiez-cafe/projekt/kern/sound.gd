@@ -1,4 +1,7 @@
 extends Node
+const RECORDS=["Sternentanz","Fensterplatz","Am Wochenmarkt","Stille"]
+const TRACKS=["res://audio/sternentanz.ogg","res://audio/fensterplatz.wav","res://audio/markt.wav"]
+var playing_record=-1
 var score = AudioStreamPlayer.new()
 var channels = []
 var index = 0
@@ -15,10 +18,21 @@ func _ready():
 		var s = AudioStreamPlayer.new()
 		add_child(s)
 		channels.append(s)
-	score.stream = load("res://audio/sternentanz.ogg")
-	score.stream.loop = true
 	score.volume_db = -14
-	score.play()
+	change_record(0)
+
+func change_record(id):
+	if playing_record==id: return
+	playing_record=id
+	score.stop()
+	if id==3: return
+	var stream=load(TRACKS[id])
+	if stream is AudioStreamWAV:
+		stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
+		stream.loop_end=stream.get_length()*stream.mix_rate
+	else: stream.loop=true
+	score.stream=stream
+	if DisplayServer.get_name()!="headless": score.play()
 
 func settings(song: float, sfx: float):
 	score.volume_db = linear_to_db(song * 0.52)
