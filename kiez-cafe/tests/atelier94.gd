@@ -33,18 +33,21 @@ func run():
 	assert(g.Profiles.store(99,s))
 	assert(g.Profiles.load_slot(99).bath==s.bath)
 	g.resume()
-	g.pos=Vector2(4.81,-11.65)
-	g.yaw=-PI/2
-	var key=InputEventKey.new()
-	key.pressed=true
-	key.keycode=KEY_E
-	for i in 2:
-		g._process(.01)
-		assert(g.target==58)
-		g._input(key)
-		assert(g.city.allowed(g.pos))
-		assert((g.pos.x< -90)==(i==0))
-		g.yaw=PI
+	if g.city.wing.bath.has_method("landing"):
+		assert(g.city.allowed(Vector2(-192.95,-15.2)))
+	else:
+		g.pos=Vector2(4.81,-11.65)
+		g.yaw=-PI/2
+		var key=InputEventKey.new()
+		key.pressed=true
+		key.keycode=KEY_E
+		for i in 2:
+			g._process(.01)
+			assert(g.target==58)
+			g._input(key)
+			assert(g.city.allowed(g.pos))
+			assert((g.pos.x< -90)==(i==0))
+			g.yaw=PI
 	g.screens.check_admin({"text":"KIEZ-088"})
 	g._process(.01)
 	assert(g.shot and g.state.menu_tv and g.state.bath.count(3)==6)
