@@ -1,6 +1,6 @@
 extends Node3D
 const X=-5.15
-const WOOD="855338"
+const FRAME="243e3c"
 const GOLD="dcb473"
 var leaf=Node3D.new()
 var game
@@ -16,30 +16,20 @@ func build(c):
 	Craft.new(seal).box(Vector3(X,1.36,-5),Vector3(1.7,2.72,.18),"9c8270")
 	add_child(leaf)
 	var a=Craft.new(leaf,true)
-	a.box(Vector3(0,1.29,0),Vector3(1.48,2.58,.075),"493126")
-	for j in 17:
-		a.box(Vector3((j-8)*.086,1.29,.045),Vector3(.079,2.57,.022),WOOD if j%3 else "976243")
+	var metal=preload("res://produkte/barista.gd").new(leaf)
+	metal.casing(Vector3(0,1.29,0),Vector3(1.53,2.58,.075),.024,FRAME,.23)
 	for d in [-1,1]:
+		a.box(Vector3(0,1.29,d*.039),Vector3(1.43,2.48,.008),"40635b")
+		a.box(Vector3(0,.15,d*.046),Vector3(1.43,.2,.012),"9ba8a6")
 		a.box(Vector3(-.54,1.13,d*.061),Vector3(.06,.32,.022),"322a24")
 		a.rod(Vector3(-.54,.99,d*.079),Vector3(-.54,1.27,d*.079),.017,GOLD)
 	a.finish()
 	a=Craft.new(self,true)
 	for d in [-1,1]:
-		a.box(Vector3(X+d*.753,1.3,-4.95),Vector3(.069,2.6,.24),WOOD)
-	a.box(Vector3(X,2.62,-4.94),Vector3(1.56,.116,.22),WOOD)
-	# Service corridor turns behind the stockroom and joins the aisle between the machines.
-	for y in [-.081,2.91]:
-		a.box(Vector3(X,y,-9.86),Vector3(1.7,.16,9.73),"796d5d")
-		a.box(Vector3(1.8,y,-15.58),Vector3(15.6,.16,1.73),"796d5d")
-		a.box(Vector3(8.86,y,-11.65),Vector3(1.48,.16,6.14),"796d5d")
-	for rect in [[-6,-10.7,.12,11.44],[-4.3,-9.87,.12,9.74],[1.8,-16.43,15.6,.12],[1.92,-14.71,12.46,.12],[8.13,-11.64,.12,6.2],[8.86,-8.56,1.54,.12],[9.58,-13.93,.12,5.08]]:
-		var p=Vector3(rect[0],1.43,rect[1])
-		a.box(p,Vector3(rect[2],2.86,rect[3]),"34584e")
-		for h in [.14,1.03]:
-			a.box(Vector3(p.x,h,p.z),Vector3(rect[2]+.025,.042,rect[3]+.025),GOLD)
-	for spot in [Vector2(X,-7),Vector2(X,-11),Vector2(X,-15.5),Vector2(-1,-15.5),Vector2(3.5,-15.5),Vector2(8.8,-15.5),Vector2(8.8,-11)]:
-		a.box(Vector3(spot.x,2.799,spot.y),Vector3(.67,.04,.14),"ffe6ae",Vector3.ZERO,true)
-		c.wing.light(self,Vector3(spot.x,2.44,spot.y))
+		a.box(Vector3(X+d*.753,1.3,-4.95),Vector3(.069,2.6,.24),FRAME)
+	a.box(Vector3(X,2.62,-4.94),Vector3(1.56,.116,.22),FRAME)
+	a.box(Vector3(X,2.56,-4.94),Vector3(1.41,.016,.046),"ffedc5",Vector3.ZERO,true)
+	a.box(Vector3(X,.004,-5.04),Vector3(1.45,.012,.26),"a7aaa2")
 	a.finish()
 	refresh(game.state)
 
@@ -86,6 +76,4 @@ func toggle(p):
 
 func contains(p):
 	if !visible: return false
-	if abs(p.x-X)<.49 and p.y<=-4.7 and p.y>=-16.04:
-		return abs(p.y+5.17)>.32 or (slide>.93 and game.state.get("kitchen_open",false))
-	return (p.x>=X and p.x<9.23 and abs(p.y+15.58)<.45) or (abs(p.x-8.86)<.37 and p.y>=-15.58 and p.y< -8.97) or (p.x>=8.86 and p.x<9.97 and abs(p.y+9.34)<.35)
+	return abs(p.x-X)<.49 and p.y<=-4.7 and p.y>=-5.50 and slide>.93 and game.state.get("kitchen_open",false)
