@@ -10,6 +10,24 @@ var extras=[]
 var held=-1
 var focus=-1
 var turns=0
+var finish_id=0
+const FINISHES=["Original","Salbei","Kirschholz","Mitternachtsblau","Honig"]
+const PAINT=["ffffff","81a389","ab5342","345172","d79a45"]
+
+func finish_name():
+	return FINISHES[finish_id]
+
+func stain(node,id):
+	for part in node.find_children("*","GeometryInstance3D",true,false):
+		var mat=part.material_override
+		if !(mat is StandardMaterial3D) or mat.emission_enabled or mat.metallic>.4: continue
+		var base=mat.get_meta("base_paint",mat.albedo_color)
+		if base.v<.16 or base.v>.92 or base.a<1.: continue
+		var paint=mat.duplicate()
+		paint.set_meta("base_paint",base)
+		paint.albedo_color=base if id==0 else base.lerp(Color(PAINT[id])*(.55+.45*base.v),.72)
+		paint.albedo_color.a=1.
+		part.material_override=paint
 var point=Vector2.ZERO
 var reason=""
 var ring
@@ -65,6 +83,7 @@ func begin(g,id=-1):
 	g.timer=0
 	if id<0: return
 	held=id
+	finish_id=g.state.get("finishes",{}).get(str(id-10),0) if id>=10 else 0
 	source=model(g,id)
 	saved_transform=source.transform
 	saved_visibility=source.visible
@@ -220,6 +239,8 @@ func place(g):
 	step(g)
 	if reason!="": return
 	if held>=10:
+		if !g.state.has("finishes"): g.state.finishes={}
+		g.state.finishes[str(held-10)]=finish_id
 		g.state.extra[held-10][1]=point
 		g.state.extra[held-10][2]=turns
 	elif held<6:
@@ -251,6 +272,11 @@ func handle(g,e):
 		if key==KEY_R or mouse in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 			turns=posmod(turns+(-1 if mouse==MOUSE_BUTTON_WHEEL_DOWN else 1),4)
 			step(g)
+		elif key==KEY_F and held>=10:
+			finish_id=(finish_id+1)%FINISHES.size()
+			stain(ghost,finish_id)
+			stain(mini,finish_id)
+			g.message("Oberfläche: "+finish_name())
 		elif key==KEY_X and held>=10:
 			g.state.extra[held-10][1]=null
 			finish(g)
@@ -265,7 +291,7 @@ func handle(g,e):
 
 var last_extra=""
 func sync_extra(g,force=false):
-	var key=str(g.state.extra)
+	var key=str(g.state.extra,g.state.get("finishes",{}))
 	if key==last_extra and !force: return
 	last_extra=key
 	for old in extras: old.queue_free()
@@ -282,6 +308,8 @@ func sync_extra(g,force=false):
 		art.transform=Transform3D.IDENTITY
 		if type==6: art.position=-origin(0)
 		node.add_child(art)
+		var paint_id=g.state.get("finishes",{}).get(str(extras.size()-1),0)
+		if paint_id>0: stain(art,paint_id)
 		art.show()
 		node.visible=point2!=null
 		if !node.visible: continue
