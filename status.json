@@ -36,8 +36,8 @@
    "head_sha": "ff8f114f44eb8c39e9b0747c53f25e4be8c044c1",
    "display_title": "Merge pull request #31 from kenjiicefn/team/stadt",
    "created_at": "2026-12-19T23:36:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -50,8 +50,8 @@
    "head_sha": "c6461cf5af2847d5ddc229ede036fe0315231f2c",
    "display_title": "Merge pull request #28 from kenjiicefn/team/kern",
    "created_at": "2026-12-19T23:36:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -560,49 +560,7 @@
     "expires_at": "2027-01-18T23:25:10Z",
     "created_at": "2026-12-19T23:25:14Z"
    }
-  },
-  {
-   "id": 50553335855,
-   "run_number": 68,
-   "head_branch": "team/spielsystem",
-   "head_sha": "bbbdcb0b78a85b0e628bf9f80b828cbb94d8652e",
-   "display_title": "Spielsystem · Reinigungskraft, stille Automatik und flache Terminalschritte",
-   "created_at": "2026-12-19T23:23:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17336296360,
-    "size_in_bytes": 45342207,
-    "expires_at": "2027-01-18T23:24:08Z",
-    "created_at": "2026-12-19T23:24:11Z"
-   }
-  },
-  {
-   "id": 50553335855,
-   "run_number": 68,
-   "head_branch": "team/spielsystem",
-   "head_sha": "bbbdcb0b78a85b0e628bf9f80b828cbb94d8652e",
-   "display_title": "Spielsystem · Reinigungskraft, stille Automatik und flache Terminalschritte",
-   "created_at": "2026-12-19T23:23:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17335229229,
-    "size_in_bytes": 45335078,
-    "expires_at": "2027-01-18T23:23:55Z",
-    "created_at": "2026-12-19T23:23:59Z"
-   }
   }
  ],
- "at": 1797723441169
+ "at": 1797723454730
 }
