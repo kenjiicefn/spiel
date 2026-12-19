@@ -47,6 +47,13 @@ func run():
 	for node in ui.root.get_children():
 		if node is Label and node.position==Vector2(605,269): missing=node.text=="× 1"
 	assert(missing)
+	s.pantry[0]=0
+	ui.refresh()
+	var blocked=false
+	for node in ui.root.get_children():
+		if node is Button and node.position==Vector2(789,265):
+			blocked=node.disabled and "fehlt" in node.text
+	assert(blocked)
 	print("GETRAENKE OK")
 	g.queue_free()
 	quit()

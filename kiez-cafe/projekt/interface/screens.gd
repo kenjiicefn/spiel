@@ -111,7 +111,7 @@ func open(name):
 func key():
 	var s = g.state
 	var coffee=[]
-	if g.page in ["terminal","break"]: coffee=[s.get("hands",{}),s.get("counter_goods",[])]
+	if g.page in ["terminal","break","pay"]: coffee=[s.get("hands",{}),s.get("counter_goods",[])]
 	if g.page=="coffee":
 		coffee=[open_drinks(),s.batch,s.get("hands",{}),s.get("counter_goods",[]),s.jobs[16]>0,s.jobs[17]>0]
 	var rest=ceili(g.energy_level()) if g.page=="break" else 0
@@ -533,6 +533,15 @@ func _draw():
 			col = GOLD
 		else: info = ["Espressomaschine", "Milchkaffeemaschine", "Backofen", "Kontaktgrill"][w] if w<4 else ("Ofen   ·   Donuts & Patisserie" if w<8 else g.Ausbau.MACHINES[int((w-8)/2)][0]+" · Nebenraum")
 		if g.basket().size() > 1 and !s.stock[w] and wait <= 0: info = g.FOOD[w] + "   ·   " + info
+	if s.open and wait<=0 and !s.get("counter_goods",[]).is_empty():
+		var remaining=g.basket()
+		for item in s.counter_goods: remaining.erase(item)
+		if remaining.is_empty():
+			text="Vollständig"
+			info="Bereit zum Kassieren"
+		else:
+			text=g.FOOD[remaining[0]]
+			info="Noch %d offen   ·   %d übergeben"%[remaining.size(),s.counter_goods.size()]
 	if g.lesson.active and s.sold:
 		text="Testgast bedient"
 		info="Einnahmen    +%d €"%s.sales
@@ -936,7 +945,7 @@ func checkout_ticket(method):
 		g.resume()
 		return
 	var order=g.basket()
-	var chosen=ticket.duplicate()
+	var chosen=g.state.counter_goods.duplicate() if !g.state.get("counter_goods",[]).is_empty() else ticket.duplicate()
 	order.sort()
 	chosen.sort()
 	if order!=chosen:
@@ -944,8 +953,29 @@ func checkout_ticket(method):
 		return
 	cook(method)
 
+func receipt(s):
+	box(401,96,638,618,"573726",13)
+	box(414,109,612,592,PAPER,4)
+	txt("Kiezkaffee",458,135,380,67,39,INK).add_theme_font_override("font",SERIF)
+	btn("×",931,144,54,49,g.resume,BG,25)
+	txt("Bon %03d    /    Bestellung übergeben"%(s.sold+1),459,207,530,43,20,SOFT)
+	box(459,263,522,2,"d6c6ab",0)
+	for i in s.counter_goods.size():
+		var id=s.counter_goods[i]
+		txt("1 × "+g.FOOD[id],461,285+i*60,384,52,22)
+		txt("%d €"%g.biz.income(s,id),847,285+i*60,128,52,22,GREEN,2)
+	if s.projects[1]: txt("Zuschlag   +2 €",461,406,470,37,18,SOFT)
+	box(459,455,522,2,"d6c6ab",0)
+	txt("Gesamt",461,470,242,65,24)
+	txt("%d €"%g.offer(),739,470,237,65,35,GREEN,2)
+	btn("Bar kassieren",459,567,250,77,checkout_ticket.bind(4),GOLD,20)
+	btn("Karte",727,567,250,77,checkout_ticket.bind(180),GREEN,20)
+
 func till():
 	var s=g.state
+	if !s.get("counter_goods",[]).is_empty():
+		receipt(s)
+		return
 	var ids=Shop.available(s)
 	var pages=ceili(ids.size()/12.)
 	card_page=clampi(card_page,0,pages-1)
@@ -1037,8 +1067,10 @@ func drink_menu():
 			txt("Am Milchmixer" if s.machines[4] else "Milchmixer fehlt",794,y,380,81,19,SOFT)
 		else:
 			var full=s.get("on_tray",[false,false])[id]
-			var locked=full or (g.lesson.active and (id!=0 or pending>0))
-			btn("Brühen +1" if !full else "Tasse voll",789,y+13,185,55,one_coffee.bind(id),GREEN,18,locked)
+			var missing=g.biz.missing(s,id)
+			var locked=full or missing>=0 or (g.lesson.active and (id!=0 or pending>0))
+			var label="Tasse voll" if full else (B.ING[missing]+" fehlt" if missing>=0 else "Brühen +1")
+			btn(label,789,y+13,185,55,one_coffee.bind(id),GREEN,16 if missing>=0 else 18,locked)
 			if g.has_method("pickup_menu"):
 				var free=s.stock[id]-s.get("hands",{}).values().count(id)-s.get("counter_goods",[]).count(id)
 				btn("Nehmen",984,y+13,190,55,g.pickup_menu.bind(id),GOLD,18,free<=0 or s.get("hands",{}).has(g.multiplayer.get_unique_id()))

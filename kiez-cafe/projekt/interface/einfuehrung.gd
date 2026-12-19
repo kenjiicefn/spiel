@@ -82,7 +82,7 @@ func hud(ui):
 	var s=g.state
 	var steps=[
 		["Espresso zubereiten","Schau zur Maschine links hinten.","Drücke E und wähle Brühen +1."],
-		["An der Kasse servieren","Klicke die Tasse an. E an der Kasse","stellt sie ab. Nochmals E zum Kassieren."],
+		["An der Kasse servieren","Klicke die Tasse an. Gib sie mit E","dem Gast und wähle Bar oder Karte."],
 		["Bohnen bestellen","Öffne mit M das Büro. Wähle Einkauf,","dann + bei Hausröstung und Bestellen."],
 		["Paket abholen","Folge dem Weg vor die Eingangstür.","Nimm das Paket mit E auf."],
 		["Lieferung einräumen","Geh rechts hinter der Theke ins Lager.","Drücke am Wareneingang E."]]
