@@ -15,12 +15,12 @@ const NODES = [
 	["Sommerterrasse", "Drei Außentische · 110 €", 13], 
 	["Premiumkarte", "Je Produkt +2 € · 70 €", 10]]
 const MASTER = [
-	["Teamgeist", "+2 € Schichtbonus je Rang", 10], 
-	["Feinschliff", "3 % schneller je Rang", 9], 
-	["Zugabe", "+1 je bestellter Zutat pro Rang", 9], 
-	["Gastlichkeit", "+1 € je Tisch und Rang", 9]]
+	["Teamgeist", "+2 € Schichtbonus je Rang", 8], 
+	["Feinschliff", "3 % schneller je Rang", 8], 
+	["Zugabe", "+1 je bestellter Zutat pro Rang", 7], 
+	["Gastlichkeit", "+1 € je Tisch und Rang", 8]]
 static func threshold(rank):
-	return (rank - 1) * (30 + 4 * (rank - 2))
+	return (rank - 1) * (30 + 14 * (rank - 2))
 static func earned(s):
 	return 10 * s.sold + 20 * (s.shift - 1) + 5 * s.cleared + 25 * s.runs
 static func xp(s):
@@ -33,7 +33,7 @@ static func rank(s):
 static func points(s):
 	var count = rank(s) - 1
 	for value in s.skills: count -= value
-	return count
+	return count-s.permits.count(true)
 static func status(s):
 	var n = rank(s)
 	return "Level 50   ·   Maximum" if n == 50 else "Level %d   ·   %d / %d XP" % [n, xp(s) - threshold(n), threshold(n + 1) - threshold(n)]

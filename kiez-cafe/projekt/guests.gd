@@ -1,6 +1,6 @@
 extends RefCounted
 
-const TABLES = [Vector2(-4, 1.32), Vector2(4, 1.32), Vector2(-4, 4.37), Vector2(4, 4.37), Vector2(8, 1.32), Vector2(10.6, 1.32), Vector2(8, 4.37), Vector2(10.6, 4.37), Vector2(3, 7.23), Vector2(7, 7.23), Vector2(10, 7.23)]
+var TABLES = [Vector2(-4, 1.32), Vector2(4, 1.32), Vector2(-4, 4.37), Vector2(4, 4.37), Vector2(8, 1.32), Vector2(10.6, 1.32), Vector2(8, 4.37), Vector2(10.6, 4.37), Vector2(3, 7.23), Vector2(7, 7.23), Vector2(10, 7.23)]
 var dishes = []
 var stools = []
 func setup(city):
@@ -61,10 +61,9 @@ func on_path(points, t):
 func pose(s, i, clock):
 	var slot = posmod(i - s.sold, 12)
 	var z = s.time - s.last
-	if slot < 3 and s.open:
-		var walk = maxf(0, 1.19 - z * 1.6)
-		if slot == 2 and z < 4.0: walk = maxf(0, 5.1 - z * 1.8)
-		return [Vector2(0, 0.03 + slot * 1.19 + walk), PI, 1 if walk > 0 else 0, 0.0]
+	if slot==0 and s.open and s.arrive-s.time<=5.:
+		var distance=maxf(0.,s.arrive-s.time)*1.51
+		return [Vector2(0,.03+distance),PI,1 if distance>0 else 0,0.]
 	var visit = s.visits[i]
 	if !visit.is_empty():
 		var age = s.time - visit[0]

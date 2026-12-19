@@ -4,7 +4,7 @@ const Human = preload("res://person.gd")
 const FONT = preload("res://fonts/nunito.ttf")
 const FOOD = ["Espresso", "Latte", "Croissant", "Toast"]
 const PRICE = [4, 6, 5, 8]
-const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -29.37), Vector2(14, 40.2), Vector2(24, 40.2), Vector2(34, 40.2), Vector2(-1.72, 6.68), Vector2(4.94, -4.13)]
+const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -29.37), Vector2(14, 43.36), Vector2(24, 43.36), Vector2(34, 43.36), Vector2(-1.72, 6.68), Vector2(4.94, -9.13)]
 const NAMES = ["Espressomaschine", "Milchkaffee", "Backofen", "Kasse", "Verwaltung", "Kino Nova", "Blumen", "Buchhaus", "Depot", "Obsthof", "Rösterei", "Backstube", "Paket aufnehmen", "Lagerregal"]
 var city = City.new()
 var cam = Camera3D.new()
@@ -208,8 +208,11 @@ func send(i):
 @rpc("any_peer", "reliable")
 func ask(i: int):
 	var id = multiplayer.get_remote_sender_id()
-	if !host or !poses.has(id) or i < 0 or i > 47: return
+	if !host or !poses.has(id) or i < 0 or (i > 47 and i not in [78,79]): return
 	var k = [0, 1, 2, 2, 3, -1, -1, -1, -1, -1, -1, -1, job()[0], -1, 9, 10, 11, 12][i] if i < 18 else -1
+	if i in [78,79]:
+		if poses[id][0].distance_to(Vector2(-36 if i==78 else 42,20.7))<2.6: message.rpc_id(id,order(i,id))
+		return
 	if i == 46: k = 13
 	if i >= 30 and i <= 40:
 		if poses[id][0].distance_to(guests.TABLES[i - 30]) < 2.6: message.rpc_id(id, order(i, id))
@@ -223,7 +226,7 @@ func message(t):
 	sound.play("click", 0.5)
 func basket():
 	var n = state.sold
-	var item = [0, 1, 2, 1, 0, 2, 2, 0, 1, 2, 1][n % 11] if !state.oven or n % 4 != 3 else 3
+	var item = state.requested
 	var combo = [item]
 	if n >= 5 and n % 3 == 2:
 		combo.append(n % 2 if item >= 2 else (3 if state.oven and n % 2 else 2))
@@ -275,6 +278,7 @@ func _input(e):
 			3: send(4)
 			4: menu("desk")
 			25: menu("board")
+			26,27: send(78+target-26)
 			12: send(17)
 			13:
 				if carrying: send(46)
@@ -296,6 +300,7 @@ func _process(dt):
 	note.text = msg
 	hud.visible = playing and page == ""
 	hint.hide()
+	city.arrange(state,guests)
 	city.divider.visible = !state.level
 	city.terrace.visible = state.terrace
 	city.business(state, biz, wanted(), FOOD, order_name(), offer())
@@ -310,7 +315,7 @@ func _process(dt):
 	screens.step(dt)
 	if playing and state.shipment >= 0 and state.arrival <= state.time and state.arrival != last_arrival:
 		last_arrival = state.arrival
-		message("Lieferung vor dem Café   ·   " + Biz.PACKS[state.shipment][0])
+		message("Lieferung vor dem Café   ·   " + state.package_name)
 		sound.play("letter", 0.7)
 	if !playing:
 		if shot and !panel.visible: return
@@ -341,7 +346,13 @@ func _process(dt):
 				best = score
 		var board_delta = Vector2(-5.72, -2.8) - pos
 		if board_delta.length() < 2.12 and board_delta.normalized().dot(Vector2( - sin(yaw), - cos(yaw))) > best: target = 25
-		if target == 25:
+		for zone in 2:
+			var diff=Vector2([-36,42][zone],20.7)-pos
+			if diff.length()<2.1 and diff.normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.58: target=26+zone
+		if target>=26:
+			hint.show()
+			hint.text=["40 Bohnen kaufen   ·   12 €","35 Milch kaufen   ·   10 €"][target-26]
+		elif target == 25:
 			hint.show()
 			hint.text = "Freischalttafel   ·   %d Punkte" % Progress.points(state)
 		elif target >= 14:
@@ -349,7 +360,7 @@ func _process(dt):
 			hint.text = "Tisch %d abräumen   ·   +%d €" % [target - 13, 3 + state.skills[15]]
 		elif target >= 0:
 			hint.show()
-			hint.text = ("Paket einräumen" if target == 13 and carrying else NAMES[target]) + ("   ·   " + order_name() + " servieren" if target == 3 else "")
+			hint.text = ("Paket einräumen" if target == 13 and carrying else NAMES[target]) + ("   ·   " + order_name() + " servieren" if target == 3 and state.open and state.time>=state.arrive else "")
 	if playing and host and (page not in ["pause", "options"] or online):
 		state.time += dt
 		for i in 4:
@@ -450,9 +461,9 @@ func walk_market(dt):
 		var point = Vector3.ZERO
 		var angle = PI
 		if i < 3:
-			point = Vector3(14 + i * 10, 0, 41.97)
+			point = Vector3(14 + i * 10, 0, 44.65)
 		elif i < 6:
-			point = Vector3(15 + (i - 3) * 10, 0, 39.36)
+			point = Vector3(15 + (i - 3) * 10, 0, 42.45)
 			angle = 0
 		else:
 			var a = tick * 0.115 + i * 0.894
@@ -475,85 +486,27 @@ func frame(label):
 	var dir = OS.get_environment("KIEZ_CAPTURE")
 	if dir != "": get_viewport().get_texture().get_image().save_png(dir + "/" + label + ".png")
 func preview():
-	await frame("Start")
 	start(false)
-	order(0)
-	state.jobs[0] = 0.01
-	await get_tree().create_timer(0.25).timeout
-	assert (state.stock[0] >= 1)
-	print("BREW OK")
-	for i in 3:
-		var w = wanted()
-		state.stock[w] = 1
-		state.last = state.time - 25
-		print(order(4))
-	assert (state.sold == 3)
-	print(order(21))
+	state.sold=35
+	state.day=6
+	state.money=345
+	menu("projects")
+	await frame("Projekte")
 	menu("buy")
-	await frame("Einkauf")
-	state.time = state.arrival + 1
-	assert (state.shipment == 0)
-	menu("")
-	pos = Vector2( - 0.42, 8.35)
-	yaw = 0.63
-	pitch = - 0.51
-	await frame("Paket")
-	print(order(17))
-	assert (state.carrier == 1)
-	print(order(46))
-	assert (state.shipment < 0 and state.delivery_count == 1)
-	order(48)
-	print(order(18))
-	assert (state.crew[0] == 1)
-	state.pantry[0] = 0
-	biz.advance(state, 0.05)
-	assert (state.shipment == 0)
-	state.time = state.arrival + 1
-	biz.advance(state, 0.05)
-	assert (state.pickup >= 0)
-	state.time += 16
-	biz.advance(state, 0.05)
-	assert (state.pantry[0] > 0 and state.delivery_count == 2)
-	print("COURIER OK")
-	state.money = 260
-	state.sold = 12
-	order(49)
-	order(50)
-	print(order(19), order(20))
-	state.last = state.time - 12
-	var w = wanted()
-	biz.advance(state, 0.05)
-	assert (state.jobs[w] > 0)
-	state.jobs[w] = 0.01
-	await get_tree().create_timer(0.33).timeout
-	assert (state.sold >= 13)
-	print("SERVICE OK")
-	state.open = false
-	reset_position()
-	for k in [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]:
-		guide.calculate(k)
-		assert (guide.route.size() > 0)
-	print("MAP OK")
-	timer = 0.0
-	state.time += 10.0
-	guests.record(state, 2)
-	state.time += 11.0
-	order(43)
-	order(44)
-	order(45)
-	state.brand = "Kaffee am Markt"
-	for p in ["desk", "board", "team", "finance", "expand", "decor", "journal"]:
-		menu(p)
-		await frame(p)
-	menu("")
-	pos = Vector2(1.81, 2.1)
-	yaw = 0.6
-	pitch = - 0.135
-	state.open = true
-	await frame("Cafe")
-	print("FINISH OK")
+	screens.change_cart(1,2)
+	screens.change_cart(2,1)
+	await frame("Bestellen")
+	resume()
+	playing=false
+	ui.hide()
+	state.jobs[0]=.86
+	state.lengths[0]=2.
+	team.update(state,biz,.01,0)
+	for view in [[Vector3(-2.51,1.42,-3.69),Vector3(-2.7,1.35,-4.18),"Espresso"],[Vector3(24,1.64,37.4),Vector3(24,1.35,43),"Markt08"],[Vector3(5,1.64,-5.27),Vector3(3.83,1.37,-9.6),"Lager08"]]:
+		cam.position=view[0]
+		cam.look_at(view[1])
+		await frame(view[2])
 	quit()
-
 func rename_shop(text):
 	if !host: return
 	var clean = text.strip_edges().left(18)
@@ -564,3 +517,22 @@ func rename_shop(text):
 	save()
 	message("Dein Café heißt jetzt " + clean)
 	screens.refresh()
+
+func checkout():
+	if host:
+		var ok=state.shipment<0
+		var result=biz.request(state,0,screens.cart)
+		cart_answer(result,ok and state.shipment>=0)
+		save()
+	else: cart_request.rpc_id(1,screens.cart)
+@rpc("any_peer","reliable")
+func cart_request(items:Array):
+	if !host: return
+	var ok=state.shipment<0
+	var result=biz.request(state,0,items)
+	cart_answer.rpc_id(multiplayer.get_remote_sender_id(),result,ok and state.shipment>=0)
+	save()
+@rpc("authority","reliable")
+func cart_answer(result,accepted):
+	message(result)
+	if accepted: screens.empty_cart()

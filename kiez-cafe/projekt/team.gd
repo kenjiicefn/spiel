@@ -26,7 +26,14 @@ func crate(node):
 	for j in 3: c.box(Vector3(0.19 + j * 0.03, 0.25, 0.28), Vector3(0.018, 0.1, 0.011), "3e4835")
 	c.finish()
 	c.shade(0, 0, 1.67, 1.22)
+var brew_heads=[]
 func _ready():
+	for i in 2:
+		var head=preload("res://extraction.gd").new()
+		add_child(head)
+		head.position=Vector3([-2.7,.15][i],1.309,-4.186)
+		head.setup(i==1)
+		brew_heads.append(head)
 	for n in [parcel, carry, grill, vip, pro]: add_child(n)
 	add_child(driver)
 	driver.build(18)
@@ -63,7 +70,7 @@ func _ready():
 		for j in 5:
 			var pack = Node3D.new()
 			add_child(pack)
-			pack.position = Vector3(4.526 + j * 0.21, 0.165 + i * 0.46, -4.29)
+			pack.position = Vector3(4.526 + j * 0.21, 0.165 + i * 0.46, -9.29)
 			row.append(pack)
 			var c = Craft.new(pack)
 			c.box(Vector3(0, 0.153, 0), Vector3(0.188, 0.306, 0.193), ["965c37", "e8e4df", "ce9a5c", "d3a643"][i])
@@ -92,6 +99,7 @@ func _ready():
 		Craft.new(bar).box(Vector3.ZERO, Vector3(0.49, 0.026, 0.018), "86ffd5", Vector3.ZERO, true)
 
 func update(s, b, dt, w):
+	for i in 2: brew_heads[i].animate(s.jobs[i],s.lengths[i],s.time,s.stock[i]>0)
 	var t = s.time - s.pickup if s.pickup >= 0 else -1.0
 	carry.visible = t >= b.TRIP
 	parcel.visible = s.shipment >= 0 and s.time >= s.arrival and !carry.visible and s.carrier == 0

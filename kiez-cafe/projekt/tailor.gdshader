@@ -29,6 +29,7 @@ void fragment(){
  if(id==2)c=jeans;
  if(id==3)c=vec3(.115,.092,.084);
  if(id==4)c=hair;
+ if(abs(local.x)>.072 && local.z<.056 && local.z>-.008 && (abs(local.y-1.625)<.033 || abs(local.y-1.486)<.03) && id==4)c=skin;
  if(id==5)c=skin*vec3(.86,.61,.65);
  if(id==6)c=vec3(.74,.67,.59);
  if(id==7)c=vec3(.095,.064,.045);

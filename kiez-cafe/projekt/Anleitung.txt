@@ -1,0 +1,28 @@
+KIEZKAFFEE ATELIER  •  0.8 Testversion
+Windows x64
+
+ZIP vollständig entpacken und Kiezkaffee-Atelier.exe öffnen.
+Wähle einen freien Spielstand. Atelier speichert separat und übernimmt
+keine alten Spielstände. Diese Entwicklung baut auf 0.6 auf.
+
+Deine erste Schicht
+Gäste treffen zu unterschiedlichen Zeiten ein. Folge dem Auftrag an der
+Theke. Richte den Blick auf eine Station und benutze E oder Linksklick.
+Unter M im Einkauf kannst du mehrere Pakete zusammenstellen. Prüfe den
+Gesamtpreis und bestelle. Hol die Lieferung vor dem Café ab. Das Lager
+findest du hinter dem Ofen. Q bringt ein getragenes Paket zurück zur Tür.
+Nach Ladenschluss um 20 Uhr beginnt der nächste Tag über M um 8 Uhr.
+
+Ausbau
+Pro Stufe erhältst du einen Punkt. Öffne mit L die Tafel und prüfe vor
+dem Ausgeben auch die Projekte. Für einige brauchst du zusätzlich Geld
+und Betriebstage. Westend und Osttor eröffnen neue Einkaufswege.
+Unter M im Ausbau kannst du Tischgruppen in 25-cm-Schritten verschieben.
+
+WASD gehen • Umschalt schneller gehen • Maus umsehen
+Tab Karte und Ziele • Esc Menü schließen oder Pause • F11 Vollbild
+
+Koop im lokalen Netzwerk
+Alle verwenden dieselbe Atelier-Version. Eine Person hostet, bis zu fünf
+weitere verbinden sich mit der lokalen IP des Hosts. UDP 27844 muss im
+privaten Netzwerk erreichbar sein. Der Host bleibt während der Partie im Spiel.

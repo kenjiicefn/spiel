@@ -1,3 +1,9 @@
+# Kiezkaffee Atelier 0.8 · Testversion
+
+Der Ordner [projekt](projekt/) enthält die separate Weiterentwicklung von 0.6 mit eigenem Speicherordner. Siehe [Spielanleitung](projekt/Anleitung.txt). Für den Windows-Export mit Godot 4.7.2 das Profil Windows verwenden. Unter windows/ liegt weiterhin die alte Ausgabe.
+
+---
+
 # Kiez Café · Kiezkaffee 0.6
 
 ## Spielen
@@ -6,7 +12,7 @@ Unter Windows x64 [das Originalarchiv](windows/Kiezkaffee-06-Windows.zip) vollst
 
 ## Entwickeln
 
-Mit Godot 4.7.2 [projekt/project.godot](projekt/project.godot) importieren und F5 drücken. Vor dem Spielen vorhandene Spielstände sichern, da der Projektname und damit der Speicherordner dem Windows-Build entsprechen.
+Mit Godot 4.7.2 [projekt/project.godot](projekt/project.godot) importieren und F5 drücken.
 
 - In game.tscn startet main.gd die Spielwelt, verarbeitet Eingaben und verwaltet Solo und Koop.
 - city.gd, guests.gd und person.gd betreffen Stadt und Figuren.

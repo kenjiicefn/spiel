@@ -8,8 +8,8 @@ var next = 0.0
 var destination = -1
 var metres = 0.0
 const FONT = preload("res://fonts/nunito.ttf")
-const GOALS = [Vector2(-2.7, -3.1), Vector2(0.15, -3.1), Vector2(2.72, -3.1), Vector2( - 0.63, -2.16), Vector2(2.74, -2.16), Vector2(0, 20.5), Vector2(-12, 20.5), Vector2(-24, 20.5), Vector2(24, -28.5), Vector2(14, 39.5), Vector2(24, 39.5), Vector2(34, 39.5), Vector2(-1.5, 7.5), Vector2(0, -2.5), Vector2(4.94, -3.05)]
-const TITLES = ["Espresso", "Latte", "Ofen", "Kasse", "Büro", "Kino Nova", "Blumen Mira", "Buchhaus", "Depot", "Obsthof", "Rösterei", "Backstube", "Warenannahme", "Dein Café", "Lagerregal"]
+const GOALS = [Vector2(-2.7, -3.1), Vector2(0.15, -3.1), Vector2(2.72, -3.1), Vector2( - 0.63, -2.16), Vector2(2.74, -2.16), Vector2(0, 20.5), Vector2(-12, 20.5), Vector2(-24, 20.5), Vector2(24, -28.5), Vector2(14, 42.36), Vector2(24, 42.36), Vector2(34, 42.36), Vector2(-1.5, 7.5), Vector2(0, -2.5), Vector2(4.94, -8.05),Vector2(-36,20),Vector2(42,20)]
+const TITLES = ["Espresso", "Latte", "Ofen", "Kasse", "Büro", "Kino Nova", "Blumen Mira", "Buchhaus", "Depot", "Obsthof", "Rösterei", "Backstube", "Warenannahme", "Dein Café", "Lagerregal","Westend","Osttor"]
 const GOLD = Color("f4bd6f")
 const MINT = Color("72ebc0")
 func setup(g):
@@ -24,7 +24,7 @@ func setup(g):
 	grid.update()
 func rebuild():
 	var city = game.city
-	var current = str(city.divider.visible) + str(city.terrace.visible)
+	var current = str(city.divider.visible) + str(city.terrace.visible)+city.layout_key
 	if layout == current: return
 	layout = current
 	for x in range(-98, 99):
@@ -127,7 +127,8 @@ func map_draw(m):
 		for p in route: line.append(xy(p))
 		m.draw_polyline(line, Color("19322d"), 8, true)
 		m.draw_polyline(line, GOLD, 4.4, true)
-	for j in [5, 6, 7, 8, 9, 10, 11, 13]:
+	for j in [5, 6, 7, 8, 9, 10, 11, 13,15,16]:
+		if j>=15 and !game.state.permits[j-15]: continue
 		var p = xy(GOALS[j])
 		var active = j == destination or (j == 13 and destination in [0, 1, 2, 3, 4, 12, 14])
 		var col = GOLD if active else Color("f6f1dc")

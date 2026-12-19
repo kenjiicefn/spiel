@@ -1,6 +1,13 @@
 extends RefCounted
 
 const Progress = preload("res://progress.gd")
+const PLANS=[
+	["Westend","Röstdepot bei −36 m · 40 Bohnen für 12 €",4,90],
+	["Osttor","Molkerei bei +42 m · 35 Milch für 10 €",6,140],
+	["Lea · Reinigung","Räumt alle 20 s einen Tisch ab · 1 €",5,130],
+	["Jan · Vertrieb","Versendet fertige Stadtaufträge · 5 €",9,260],
+	["Kühlhaus","Zwei Milch extra je Milcheinkauf",3,75],
+	["Hausmischung","Espresso und Latte bringen je 2 € mehr",8,220]]
 const ING = ["Bohnen", "Milch", "Teig", "Käse"]
 const RECIPE = [[0], [0, 1], [2], [2, 3]]
 const PACKS = [
@@ -8,7 +15,7 @@ const PACKS = [
 	["Hausröstung", 9, [16, 0, 0, 0]], 
 	["Frische Milch", 6, [0, 12, 0, 0]], 
 	["Backstube", 9, [0, 0, 14, 6]], 
-	["Große Lieferung", 39, [30, 18, 24, 12]]]
+	["Große Lieferung", 39, [30, 18, 24, 12]],["Teiglinge",5,[0,0,9,0]],["Bergkäse",5,[0,0,0,10]],["Latte-Set",14,[14,14,0,0]]]
 const TEAM = [
 	["Mika", "Einkauf", 3, 32, "Bestellt bei knappem Vorrat und räumt Pakete ein. 2 € je Lieferung."], 
 	["Noa", "Barista", 7, 65, "Bereitet die aktuelle Bestellung zu. 1 € pro Zubereitung."], 
@@ -20,19 +27,20 @@ const EXPAND = [
 	[9, "Doppelportion", "Zwei Produkte je Rezept", 95, "bulk"], 
 	[10, "Premiumkarte", "Neue Preise · +2 € pro Gast", 70, "tips"], 
 	[13, "Sommerterrasse", "Drei Außentische · +3 € pro Gast", 110, "terrace"]]
-const ROUTE = [Vector3(4.94, 0, -3.18), Vector3(4.55, 0, - 0.17), Vector3(2.1, 0, 0.68), Vector3(1.0, 0, 4.1), Vector3(0.32, 0, 5.55), Vector3(0.22, 0, 6.8), Vector3(-1.16, 0, 6.82)]
-const TRIP = 7.0
+const ROUTE = [Vector3(4.94,0,-8.18),Vector3(5,0,-5),Vector3(4.78,0,-2.61), Vector3(4.55, 0, - 0.17), Vector3(2.1, 0, 0.68), Vector3(1.0, 0, 4.1), Vector3(0.32, 0, 5.55), Vector3(0.22, 0, 6.8), Vector3(-1.16, 0, 6.82)]
+const TRIP = 10.0
 var game
 func _init(parent):
 	game = weakref(parent)
 func defaults():
-	return {"skills": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "xp_credit": 0, "selects": [0, 0, 0, 0], "precision": [false, false, false, false], "lengths": [0.0, 0.0, 0.0, 0.0], "attempt": [false, false, false, false], "quality": 0, "carrier": 0, "courier_until": -100.0, "brand": "Kiez / Kaffee", "theme": 0, "evening": false, "strings": false, "tables": [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], "visits": [[], [], [], [], [], [], [], [], [], [], [], []], "cleared": 0, "pantry": [9, 5, 6, 3], "crew": [0, 0, 0], "shipment": -1, "arrival": 0.0, "pickup": -1.0, "delivery_count": 0, "payroll": 0, "expenses": 0, "sales": 0, "bonus": 0, "shift": 1, "daily": 0, "report": [], "next_brew": 0.0, "next_sale": 0.0, "manual": 0, "staff_tasks": [0, 0, 0], "waiting": 0.0, "rush": 0, "pricing": 1}
+	return {"requested":0,"cargo":[0,0,0,0],"package_name":"","permits":[false,false,false,false,false,false],"sweep":0.,"dispatch":0.,"layout":[0,0,0,0],"day":1,"minute":480.0,"arrive":6.0,"skills": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "xp_credit": 0, "selects": [0, 0, 0, 0], "precision": [false, false, false, false], "lengths": [0.0, 0.0, 0.0, 0.0], "attempt": [false, false, false, false], "quality": 0, "carrier": 0, "courier_until": -100.0, "brand": "Kiez / Kaffee", "theme": 0, "evening": false, "strings": false, "tables": [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], "visits": [[], [], [], [], [], [], [], [], [], [], [], []], "cleared": 0, "pantry": [9, 5, 6, 3], "crew": [0, 0, 0], "shipment": -1, "arrival": 0.0, "pickup": -1.0, "delivery_count": 0, "payroll": 0, "expenses": 0, "sales": 0, "bonus": 0, "shift": 1, "daily": 0, "report": [], "next_brew": 0.0, "next_sale": 0.0, "manual": 0, "staff_tasks": [0, 0, 0], "waiting": 0.0, "rush": 0, "pricing": 1}
 func missing(s, i):
 	for j in RECIPE[i]:
 		if s.pantry[j] <= 0: return j
 	return -1
 func add_stock(s, units):
 	for j in 4: s.pantry[j] += units[j]
+	if s.permits[4] and units[1]>0: s.pantry[1]+=2
 func charge(s, amount):
 	s.money -= amount
 	s.expenses += amount
@@ -40,19 +48,33 @@ func wage(s, i, cost):
 	s.money -= cost
 	s.payroll += cost
 	s.staff_tasks[i] += 1
-func request(s, index):
+func quote(cart):
+	var pack=["Sammelbestellung",0,[0,0,0,0]]
+	for i in cart.size():
+		pack[1]+=PACKS[i][1]*cart[i]
+		for j in 4: pack[2][j]+=cart[i]*PACKS[i][2][j]
+	return pack
+func request(s,index,cart=[]):
 	if s.shipment != -1: return "Eine Lieferung ist schon unterwegs oder liegt bereit."
-	var pack = PACKS[index]
+	if cart.size():
+		if cart.size()!=PACKS.size(): return "Ungültige Artikel"
+		for n in cart:
+			if typeof(n)!=TYPE_INT or n<0 or n>9: return "Ungültige Menge"
+		if cart[4] and !s.skills[6]: return "Großhandel gesperrt"
+	var pack=quote(cart) if cart.size() else PACKS[index]
+	if pack[1]<=0: return "Warenkorb leer"
 	if s.money < pack[1]: return "Nicht genug Geld für diese Bestellung"
 	charge(s, pack[1])
 	s.shipment = index
+	s.cargo=pack[2].duplicate()
+	s.package_name=pack[0]
 	var seconds = 6 if s.skills[7] else 12
 	s.arrival = s.time + seconds
 	s.courier_until = s.arrival + 9.0
 	return pack[0] + " bestellt   ·   Ankunft in %d s" % seconds
 func receive(s):
 	if s.shipment < 0 or s.time < s.arrival: return "Noch keine Lieferung vor der Tür"
-	var pack = PACKS[s.shipment]
+	var pack=[s.package_name,0,s.cargo]
 	add_stock(s, pack[2])
 	for j in 4:
 		if pack[2][j]: s.pantry[j] += s.skills[14]
@@ -67,6 +89,7 @@ func hire(s, k):
 		s.crew[k] = 3 - s.crew[k]
 		return member[0] + (" arbeitet wieder" if s.crew[k] == 1 else " macht Pause")
 	if !s.skills[k]: return "Zuerst auf der Tafel freischalten"
+	if s.day<[2,4,7][k]: return "Einstellung ab Tag %d"%[2,4,7][k]
 	if s.money < member[3]: return "Nicht genug Geld für die Einstellung"
 	charge(s, member[3])
 	s.crew[k] = 1
@@ -91,12 +114,12 @@ func brew(s, i):
 	s.attempt[i] = false
 	return game.get_ref().FOOD[i] + " in Arbeit"
 func income(s, w):
-	return game.get_ref().PRICE[w] + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
+	return game.get_ref().PRICE[w] + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
 func sell(s, auto):
 	var g = game.get_ref()
-	if !s.open or s.time - s.last < interval(s): return "Der nächste Gast kommt gleich"
+	if !s.open or s.time<s.arrive: return "Der nächste Gast kommt gleich"
 	var w = g.wanted()
 	var items = g.basket()
 	if !s.stock[w]: return g.FOOD[w] + " fehlt"
@@ -111,6 +134,8 @@ func sell(s, auto):
 	g.guests.record(s, w)
 	s.daily += 1
 	s.last = s.time
+	s.requested=randi_range(0,3 if s.oven else 2)
+	s.arrive=s.time+interval(s)+randf_range(3.,16.)
 	if !auto:
 		s.manual += 1
 		if s.waiting <= 18:
@@ -139,6 +164,35 @@ func sell(s, auto):
 		return "Schicht geschafft!   +%d € Bonus" % reward
 	return "Serviert   +%d €" % amount
 func action(s, i, actor = 1):
+	if i>=72 and i<78:
+		var id=i-72
+		var project=PLANS[id]
+		if actor!=1 or s.permits[id]: return "Nicht verfügbar"
+		if s.day<project[2] or Progress.points(s)<1: return "Tag oder Punkt fehlt"
+		if s.money<project[3]: return "Guthaben zu niedrig"
+		charge(s,project[3])
+		s.permits[id]=true
+		return project[0]+" freigeschaltet"
+	if i in [78,79]:
+		var j=i-78
+		var cost=[12,10][j]
+		if !s.permits[j] or s.money<cost: return "Einkauf nicht möglich"
+		charge(s,cost)
+		add_stock(s,[40,0,0,0] if j==0 else [0,35,0,0])
+		return "Großeinkauf eingeräumt"
+	if i>=64 and i<72:
+		if actor!=1: return "Nur der Host kann umbauen"
+		var j=floori((i-64)/2.)
+		if s.tables[j]>=0: return "Erst den Tisch frei machen"
+		var value=clampi(s.layout[j]+(1 if i%2 else -1),-3,2)
+		var p=Vector2((-1 if j%2==0 else 1)*(4.+value*.25),1.32 if j<2 else 4.37)
+		var game_node=game.get_ref()
+		var positions=[game_node.pos]
+		for pose in game_node.poses.values(): positions.append(pose[0])
+		for pt in positions:
+			if abs(p.x-pt.x)<.81 and abs(p.y-pt.y)<1.32: return "Jemand steht im Weg"
+		s.layout[j]=value
+		return "Tischgruppe versetzt"
 	if i >= 48 and i < 64:
 		if actor != 1: return "Nur der Host verteilt Punkte"
 		return Progress.unlock(s, i - 48)
@@ -168,7 +222,12 @@ func action(s, i, actor = 1):
 	if i == 4: return sell(s, false)
 	if i == 5: return request(s, 0)
 	if i == 11:
+		if s.minute>=1200.:
+			s.day+=1
+			s.minute=480.
+			s.evening=false
 		s.open = !s.open
+		if s.open: s.arrive=s.time+randf_range(5.,11.)
 		return "Geöffnet" if s.open else "Bestellannahme pausiert"
 	if i == 12 or i in [14, 15, 16]: return game.get_ref().trade(i)
 	if i == 17:
@@ -196,7 +255,14 @@ func action(s, i, actor = 1):
 func advance(s, dt):
 	var g = game.get_ref()
 	var w = g.wanted()
-	if s.open and s.time - s.last >= interval(s): s.waiting += dt
+	if s.minute<1200.:
+		s.minute=minf(1200.,s.minute+dt)
+		if s.minute>=1110. and s.minute-dt<1110.: s.evening=true
+		if s.minute>=1200.:
+			s.open=false
+			g.message("Feierabend   ·   Nächsten Tag im Büro starten")
+			g.save()
+	if s.open and s.time>=s.arrive: s.waiting+=dt
 	if s.crew[0] == 1 and !s.carrier:
 		if s.pickup >= 0:
 			if s.time - s.pickup >= TRIP * 2:
@@ -210,7 +276,22 @@ func advance(s, dt):
 			s.payroll += 2
 		elif s.shipment < 0 and s.open and s.money >= 20 and (s.pantry[0] <= 2 or s.pantry[1] <= 1 or s.pantry[2] <= 2 or (s.oven and s.pantry[3] <= 1)):
 			g.message("Mika   ·   " + request(s, 0))
-	if !s.open: return
+	if s.open and s.permits[2] and s.time>=s.sweep:
+		for j in s.tables.size():
+			if s.tables[j]>=0 and s.time-s.tables[j]>=23.:
+				g.guests.clean(s,j)
+				s.money-=1
+				s.payroll+=1
+				s.sweep=s.time+20.
+				break
+	if s.open and s.permits[3] and s.time>=s.dispatch:
+		var task=g.job()
+		if s.stock[task[1]]>=task[2]+1:
+			s.money-=5
+			s.payroll+=5
+			s.dispatch=s.time+60.
+			g.message(g.trade(12))
+	if !s.open or s.time<s.arrive: return
 	var pending = g.needs()
 	if s.crew[1] == 1 and s.time >= s.next_brew and pending >= 0 and missing(s, pending) < 0 and s.money >= 1:
 		brew(s, pending)

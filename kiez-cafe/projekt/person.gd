@@ -16,6 +16,9 @@ func build(i):
 	body.material_override = fabric
 	add_child(body)
 	var g = preload("res://crafts.gd").new(self)
+	for side in [-1,1]:
+		var ear=Vector3(side*.091,1.486 if female else 1.625,.023)
+		g.ball(ear,Vector3(.027,.059,.038),fabric.get_shader_parameter("skin"))
 	if female:
 		g.ball(Vector3(0, 1.55, 0.029), Vector3(0.191, 0.155, 0.204), hair)
 		g.ball(Vector3(0, 1.493, - 0.026), Vector3(0.17, 0.18, 0.116), hair)

@@ -59,6 +59,9 @@ func plant(x, z, y = 0.0, s = 1.0):
 		var q = p + Vector3(sin(a) * m, rng.randf_range(0.26, 0.87), cos(a) * m) * s
 		g.rod(p, q, 0.012 * s, "385632")
 		g.shape("ball", q, Vector3(0.13, 0.5, 0.046) * s, ["29472a", "45733a", "638043"][j % 3], Vector3(0.83, a, 0))
+var furnishings=[]
+var layout_key=""
+var zones=[false,false]
 func table(x, z):
 	g.shade(x, z, 2.7, 3.8)
 	pole(x, 0.74, z, 1.06, 0.071, W)
@@ -108,9 +111,38 @@ func _ready():
 	box(3, 3.98, 0.5, 18, 0.16, 11, "3e3931")
 	box(-6, 2, 0.5, 0.18, 4, 11, "305449")
 	box(12, 2, 0.5, 0.18, 4, 11, "315244")
-	box(3, 2, -5, 18, 4, 0.2, "9c8270")
+	box(-.9,2,-5,10.2,4,.2,"9c8270")
+	box(8.9,2,-5,6.2,4,.2,"9c8270")
+	box(5,3.35,-5,1.6,1.3,.2,"9c8270")
+	for x in [4.25,5.75]: box(x,1.36,-5,.11,2.72,.34,K)
+	box(5,2.69,-5,1.61,.14,.34,K)
+	box(5,2.92,-4.7,1.49,.34,.08,B)
+	signpost("L A G E R",5,2.92,-4.642,.161)
+	box(3,-.075,-7.65,6,.14,5.4,"766d60")
+	for k in 6:
+		for l in 5: box(k+.5,-.025,-5.5-l,.99,.05,.99,"afa89a")
+	box(3,3.52,-7.55,6,.15,5.3,"efe5d2")
+	box(3,1.77,-10,6,3.55,.18,"747b70")
+	for x in [0,6]: box(x,1.77,-7.5,.18,3.55,5,"c5beb0")
+	for z in [-6,-8.6]:
+		box(3,3.32,z,3.6,.083,.176,"fff3cc",true)
+		lamp(3,2.77,z,1.19,5.)
+	for x in [.65,2.77]:
+		block(x,-7.54,.75,3.4)
+		for y in [.14,.79,1.44,2.09]:
+			box(x,y,-7.54,.75,.059,3.4,"6b7272")
+			for j in 5:
+				if j==2 and y>1.: continue
+				var a=-8.79+j*.624
+				box(x,y+.28,a,.57,.49,.56,"b18150")
+				box(x,y+.28,a,.581,.495,.095,"d1b78c")
+				box(x+.29,y+.30,a-.128,.009,.106,.157,C)
+		for k in [-1,1]:
+			for j in [-1,1]: pole(x+k*.344,1.37,-7.54+j*1.65,.066,2.74,K)
 	for i in 27:
-		for j in 43: box(-5.85 + j * 0.42 + i % 2 * 0.21, 0.074 + i * 0.148, -4.88, 0.411, 0.138, 0.07, Color("ae593c").darkened(rng.randf_range(0, 0.44)))
+		for j in 43:
+			if i<19 and 23<=j and j<=28: continue
+			box(-5.85 + j * 0.42 + i % 2 * 0.21, 0.074 + i * 0.148, -4.88, 0.411, 0.138, 0.07, Color("ae593c").darkened(rng.randf_range(0, 0.44)))
 	for i in 16: box(-5.6 + i * 1.13, 3.845, 0.5, 0.103, 0.119, 11, W)
 	for i in [-4, -2, 0, 2, 4, 8, 10]:
 		for z in [-1.0, 2.8]:
@@ -129,8 +161,18 @@ func _ready():
 	exterior_title = signpost("K I E Z    /    K A F F E E", 0, 4.33, 6.2, 0.47)
 	for x in [-4, 4, 8, 10.6]:
 		for z in [1.32, 4.37]:
-			table(x, z)
-			block(x, z, 1.12, 2.13)
+			if abs(x)==4:
+				var group=Node3D.new()
+				add_child(group)
+				var batch=g
+				g=preload("res://crafts.gd").new(group,true)
+				table(x,z)
+				g.finish()
+				g=batch
+				furnishings.append(group)
+			else:
+				table(x,z)
+				block(x,z,1.12,2.13)
 	for x in [-5.47, 5.46, 11.38]: plant(x, 5.33)
 	box( - 0.4, 0.51, -1, 7.6, 1, 0.86, "47312a")
 	block( - 0.4, -1, 7.6, 0.86)
@@ -140,15 +182,15 @@ func _ready():
 	box( - 0.4, 0.49, -4.43, 9.3, 0.96, 0.78, B)
 	box( - 0.4, 0.98, -4.43, 9.44, 0.064, 0.884, C)
 	block( - 0.4, -4.43, 9.3, 0.8)
-	block(4.94, -4.49, 1.22, 0.72)
+	block(4.94, -9.49, 1.22, 0.72)
 	for x in [4.34, 5.54]:
-		box(x, 1.24, -4.49, 0.044, 2.48, 0.76, K)
+		box(x, 1.24, -9.49, 0.044, 2.48, 0.76, K)
 	for j in 6:
-		box(4.94, 0.131 + j * 0.46, -4.49, 1.24, 0.055, 0.78, W)
-	box(4.94, 2.27, -4.055, 1.24, 0.28, 0.05, B)
-	signpost("L A G E R", 4.94, 2.27, -4.02, 0.124)
+		box(4.94, 0.131 + j * 0.46, -9.49, 1.24, 0.055, 0.78, W)
+	box(4.94, 2.27, -9.055, 1.24, 0.28, 0.05, B)
+	signpost("L A G E R", 4.94, 2.27, -9.02, 0.124)
 	for i in 4:
-		signpost(["Bohnen", "Milch", "Teig", "Käse"][i], 4.94, 0.14 + i * 0.46, -4.09, 0.043)
+		signpost(["Bohnen", "Milch", "Teig", "Käse"][i], 4.94, 0.14 + i * 0.46, -9.09, 0.043)
 	for i in 15:
 		box(-4.75 + i * 0.61, 0.5, -4.02, 0.593, 0.85, 0.042, "244b43")
 		box(-4.75 + i * 0.61, 0.81, -3.98, 0.21, 0.022, 0.04, "d6ae6e")
@@ -170,7 +212,12 @@ func _ready():
 		for a in [ - 0.39, 0, 0.39]:
 			pole(x + a, 1.444, -4.25, 0.134, 0.127, "99978e")
 			g.rod(Vector3(x + a, 1.407, -4.2), Vector3(x + a + 0.084, 1.407, -4), 0.046, K)
-			pole(x + a, 1.232, -4.186, 0.145, 0.154, C)
+			if a==0:
+				pole(x,1.161,-4.186,.145,.012,C)
+				for k in 48:
+					var theta=k*TAU/48
+					g.box(Vector3(x+.068*sin(theta),1.235,-4.186+.068*cos(theta)),Vector3(.0093,.148,.008),C,Vector3(0,theta,0))
+			else: pole(x + a, 1.232, -4.186, 0.145, 0.154, C)
 			pole(x + a, 1.793, -4.226, 0.145, 0.175, C)
 			g.ball(Vector3(x + a, 1.587, -4.05), Vector3(0.066, 0.066, 0.023), "ffcb75", true)
 	signpost("ESPRESSO", -2.7, 1.94, -4.49, 0.085)
@@ -305,6 +352,11 @@ func city():
 			g.rod(p, Vector3(24, 1.65, 31) + v * (1.0 + (k + 1) * 0.129) - Vector3.UP * 0.022 * (k + 1) * (k + 1), 0.04, "afe0e6")
 		water.append(gift_drop(v))
 	block(24, 31, 5.3, 5.3)
+	for x in [-36,42]:
+		box(x,1.,21.12,2.4,2.,.72,B)
+		box(x,1.51,20.72,2.21,.69,.11,K)
+		signpost("WESTEND   /   BOHNEN" if x<0 else "OSTTOR   /   MILCH",x,1.51,20.63,.148,PI)
+		block(x,21.12,2.4,.72)
 	for x in [-24, -12, 0, 24]:
 		var z = -29.37 if x == 24 else 21.41
 		box(x, 0.84, z, 0.76, 1.7, 0.3, "244939")
@@ -353,24 +405,48 @@ func bench(x, z, s):
 	block(x, z, 1.94, 0.56)
 func stall(x, z, title):
 	var tone = {"OBSTHOF": "477253", "RÖSTEREI": "984535", "BACKSTUBE": "b5782e"}[title]
-	box(x, 0.48, z, 4.6, 0.96, 1.55, W)
-	box(x, 0.98, z, 4.74, 0.07, 1.64, C)
-	for s in [-1, 1]:
-		for b in [-1, 1]: pole(x + s * 2.21, 1.39, z + b * 0.66, 0.09, 2.78, K)
-	for j in 18:
-		var c = tone if j % 2 else C
-		g.box(Vector3(x - 2.38 + j * 0.28, 2.82, z), Vector3(0.28, 0.11, 2.52), c, Vector3( - 0.2, 0, 0))
-		box(x - 2.38 + j * 0.28, 2.41, z - 1.22, 0.28, 0.33, 0.079, c)
-	box(x, 2.26, z - 1.29, 2.53, 0.42, 0.08, K)
-	signpost(title, x, 2.26, z - 1.34, 0.24, PI)
-	for j in 5:
-		var a = x - 1.72 + j * 0.86
-		box(a, 1.12, z, 0.81, 0.21, 1.2, "724731")
-		for k in 12:
-			var p = Vector3(a - 0.25 + k % 3 * 0.25, 1.28, z - 0.39 + floor(k / 3.0) * 0.25)
-			if title == "RÖSTEREI": g.box(p, Vector3(0.2, 0.35, 0.17), ["ccac7b", B, "bd764d"][k % 3])
-			else: g.ball(p, Vector3(0.215, 0.19, 0.228), ["b53223", "e19b29", "7e9439", "a73525", "d99a19"][j] if title == "OBSTHOF" else "df9e4a")
-	block(x, z, 4.6, 1.6)
+	# Glazed neighbourhood stores, street-facing entrance and central aisle.
+	box(x,3.98,z,9.78,.22,9.55,tone)
+	box(x,3.45,z-4.69,9.76,1.02,.16,tone)
+	signpost(title,x,3.48,z-4.8,.475,PI)
+	for side in [-1,1]:
+		var edge=x+4.83*side
+		box(edge,1.95,z,.12,3.9,9.4,"dbcbb3")
+		block(edge,z,.12,9.4)
+		var pane=x+3.*side
+		glass(pane,1.52,z-4.65,3.62,2.96,.04)
+		block(pane,z-4.65,3.62,.08)
+		for j in [-1,0,1]: box(pane+1.79*j,1.5,z-4.65,.074,3,.103,K)
+		for y in [.12,2.91]: box(pane,y,z-4.65,3.67,.17,.13,K)
+		for col in [1.82,4.35]:
+			var a=x+side*col
+			box(a,.86,z-.12,.62,1.72,4.9,tone)
+			block(a,z-.12,.7,4.92)
+			for level in 4:
+				var y=.21+level*.453
+				box(a,y,z-.12,.85,.047,4.93,C)
+				for k in 19:
+					var item=z-2.42+k*.254
+					var paint=[tone,"bb562f","ddd4b7","df9e42","4e7761"][posmod(k/4+level,5)]
+					for face in [-1,1]:
+						var off=a+.297*face
+						box(off,y+.19,item,.18,.32,.217,paint)
+						box(off+.094*face,y+.19,item,.007,.123,.14,"f9e9c9")
+						box(off+.1*face,y+.19,item,.006,.034,.079,K)
+		box(x+side*2.85,3.73,z,.25,.065,7.83,"fff4d8",true)
+	lamp(x,3.05,z,2.5,6.6)
+	for j in 3:
+		box(x,3.65,z-3+j*2.7,1.81,.064,.175,"fff8dd",true)
+	for k in range(-4,5):
+		box(x+k,0.008,z,.992,.016,9.24,"b7b2a5" if k%2 else "c3beb2")
+	for k in range(-4,5): box(x,.018,z+k,9.63,.002,.013,"867d71")
+	box(x,.49,z+2.86,3.95,.98,.89,tone)
+	box(x,1.,z+2.86,4.,.082,1.,C)
+	block(x,z+2.86,4.,1.)
+	box(x,1.36,z+2.84,.62,.4,.06,K)
+	signpost("KASSE",x,1.36,z+2.79,.084,PI)
+	box(x,1.78,z+4.68,9.65,3.56,.12,tone)
+	block(x,z+4.68,9.65,.12)
 func facade(x, z, s, title, index):
 	var h = 3 + posmod(index * 7, 5)
 	var color = ["c1b09c", "995c47", "c8b488", "886a57", "a09f92", "b4815c"][posmod(index, 6)]
@@ -483,15 +559,22 @@ func _process(_dt):
 		cars[i].position = Vector3(wrapf(t * 6.2 + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, 14 + s * 1.97)
 
 func allowed(p):
+	if p.x< -29 and !zones[0]: return false
+	if p.x>36 and p.y<21.5 and !zones[1]: return false
 	var main = abs(p.x) < 49 and p.y >= 6 and p.y < 21.55
 	var market = p.x > 6.45 and p.x < 41.55 and p.y >= 21.5 and p.y < 45.55
 	var lane = p.x > 16.33 and p.x < 31.67 and p.y > -29.52 and p.y <= 6
 	var cafe = p.y > -4.7 and p.y <= 6 and p.x > -5.7 and p.x < (5.7 if divider.visible else 11.7)
-	if !(main or market or lane or cafe): return false
+	var depot=p.y< -5.3 and p.y> -9.61 and p.x>.32 and p.x<5.68
+	var doorway=absf(p.x-5.)<.48 and absf(p.y+5.)<.54
+	if !(main or market or lane or cafe or depot or doorway): return false
 	if abs(p.y - 6) < 0.28 and abs(p.x) > 0.78 and (p.x < 16.33 or p.x > 31.67): return false
 	if terrace.visible and abs(p.y - 7.23) < 1.26:
 		for x in [3, 7, 10]:
 			if abs(p.x - x) < 0.8: return false
+	for node in furnishings:
+		var centre=node.get_meta("centre",Vector2(100,100))
+		if abs(p.x-centre.x)<.8 and abs(p.y-centre.y)<1.305: return false
 	for r in walls:
 		if r.has_point(p): return false
 	return true
@@ -578,7 +661,7 @@ func lounge():
 			g.rod(Vector3(x + 0.51 * s, 1.485, -4.13), Vector3(x + 0.58 * s, 1.208, -3.99), 0.022, "c4c6c7")
 		for a in [ - 0.39, 0, 0.39]:
 			pole(x + a, 1.392, -4.204, 0.081, 0.038, "c7c8c9")
-			pole(x + a, 1.314, -4.186, 0.125, 0.006, "603724")
+			if a!=0: pole(x + a, 1.31, -4.186, 0.122, 0.002, "603724")
 			for k in 12:
 				var t = k * PI / 6
 				g.rod(Vector3(x + a + 0.078 + 0.037 * cos(t), 1.236 + 0.048 * sin(t), -4.186), Vector3(x + a + 0.078 + 0.037 * cos(t + PI / 6), 1.236 + 0.048 * sin(t + PI / 6), -4.186), 0.015, C)
@@ -688,6 +771,8 @@ func street_details():
 			block(x, z, 2.55, 1.4)
 
 func business(s, b, w, food, order_name, total):
+	var hour=clampf((s.minute-480.)/720.,0.,1.)
+	daylight.rotation_degrees=Vector3(-19.-sin(hour*PI)*32.,-44.+hour*96.,0)
 	var look = [s.brand, s.theme, s.evening, s.strings, s.open]
 	if look != last_look:
 		last_look = look
@@ -713,9 +798,23 @@ func business(s, b, w, food, order_name, total):
 		board.text = "ESPRESSO    %d €      ·      LATTE    %d €\nCROISSANT    %d €" % [prices[0], prices[1], prices[2]]
 		if s.oven: board.text += "      ·      TOAST    %d €" % prices[3]
 	var screen = "PAUSE"
-	if s.open:
+	if s.open and s.time>=s.arrive:
 		screen = "%s\n%d €   /   %s" % [order_name.to_upper(), total, "BEREIT" if s.stock[w] else "BESTELLUNG"]
 	if screen != last_guest:
 		register.pixel_size = (0.036 if order_name.length() > 11 else 0.051) / 84.0
 		register.text = screen
 		last_guest = screen
+
+func arrange(s,guests):
+	zones=[s.permits[0],s.permits[1]]
+	var key=str(s.layout)+str(zones)
+	if key==layout_key: return
+	layout_key=key
+	for j in 4:
+		var index=[0,2,1,3][j]
+		var side=-1 if j<2 else 1
+		var point=Vector2(side*(4.+s.layout[index]*.25),1.32 if j%2==0 else 4.37)
+		furnishings[j].position.x=side*s.layout[index]*.25
+		furnishings[j].set_meta("centre",point)
+		guests.TABLES[index]=point
+		guests.dishes[index].position.x=point.x
