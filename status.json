@@ -30,7 +30,7 @@
    "head_sha": "68fde9e0b875050a77da87cd49d9760eff624ff2",
    "display_title": "Kern · Leiser Betrieb und Armbewegungen der Gäste",
    "created_at": "2026-12-19T23:34:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +44,7 @@
    "head_sha": "68fde9e0b875050a77da87cd49d9760eff624ff2",
    "display_title": "LAN-Türtest festhalten und Testweg hinter den Küchenpass legen",
    "created_at": "2026-12-19T23:34:22Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,12 +58,40 @@
    "head_sha": "05bd881d9e63d1d8bab57b4aaaac04cee378e706",
    "display_title": "NPC · Gäste tippen, essen und trinken, Jule wischt",
    "created_at": "2026-12-19T23:33:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17336322100,
+    "size_in_bytes": 45350375,
+    "expires_at": "2027-01-18T23:34:27Z",
+    "created_at": "2026-12-19T23:34:31Z"
+   }
+  },
+  {
+   "id": 50554277028,
+   "run_number": 81,
+   "head_branch": "team/npc",
+   "head_sha": "05bd881d9e63d1d8bab57b4aaaac04cee378e706",
+   "display_title": "NPC · Gäste tippen, essen und trinken, Jule wischt",
+   "created_at": "2026-12-19T23:33:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17336576314,
+    "size_in_bytes": 45333760,
+    "expires_at": "2027-01-18T23:33:50Z",
+    "created_at": "2026-12-19T23:33:54Z"
+   }
   },
   {
    "id": 50554271848,
@@ -652,28 +680,7 @@
     "expires_at": "2027-01-18T23:19:26Z",
     "created_at": "2026-12-19T23:19:30Z"
    }
-  },
-  {
-   "id": 50552846083,
-   "run_number": 59,
-   "head_branch": "team/laden",
-   "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
-   "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-19T23:18:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17335677547,
-    "size_in_bytes": 45330728,
-    "expires_at": "2027-01-18T23:19:11Z",
-    "created_at": "2026-12-19T23:19:15Z"
-   }
   }
  ],
- "at": 1797723269130
+ "at": 1797723295818
 }
