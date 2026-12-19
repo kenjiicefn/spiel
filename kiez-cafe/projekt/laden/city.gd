@@ -1,5 +1,6 @@
 extends "res://stadt/strassenraum.gd"
 
+var passage=preload("res://laden/geheimgang.gd").new()
 var kitchen=preload("res://laden/kueche.gd").new()
 
 func _ready():
@@ -44,7 +45,8 @@ func _ready():
 		box(-5.82,.52,z,.16,1.04,width,"422b22")
 		box(-5.7,1.04,z,.23,.053,width,W)
 	box(-6,3.29,2.85,.18,1.42,1.58,"305449")
-	box(-.9,2,-5,10.2,4,.2,"9c8270")
+	box(-.05,2,-5,8.5,4,.2,"9c8270")
+	box(-5.15,3.3,-5,1.7,1.4,.2,"9c8270")
 	box(8.1,2,-5,4.6,4,.2,"9c8270")
 	box(11.95,2,-5,.1,4,.2,"9c8270")
 	box(11.15,3.37,-5,1.5,1.26,.2,"9c8270")
@@ -62,7 +64,8 @@ func _ready():
 	box(6,2.98,-5.6565,.18,.98,1.313,"c5beb0")
 	pickup.build(self)
 	doors.build(self)
-	for team_wc in [true,false]: preload("res://laden/waschraum.gd").build(self,team_wc)
+	preload("res://laden/waschraum.gd").build(self,false)
+	if !wing.bath.has_method("landing"): preload("res://laden/waschraum.gd").build(self,true)
 	for z in [-6,-8.6]:
 		box(3,3.32,z,3.6,.083,.176,"fff3cc",true)
 		lamp(3,2.77,z,1.19,5.)
@@ -71,7 +74,7 @@ func _ready():
 		preload("res://laden/lager.gd").rack(self,x)
 	for i in 27:
 		for j in 43:
-			if i<19 and 23<=j and j<=28: continue
+			if i<19 and (j<4 or 23<=j and j<=28): continue
 			box(-5.85 + j * 0.42 + i % 2 * 0.21, 0.074 + i * 0.148, -4.88, 0.411, 0.138, 0.07, Color("ae593c").darkened(rng.randf_range(0, 0.44)))
 	for i in 16: box(-5.6 + i * 1.13, 3.845, 0.5, 0.103, 0.119, 11, W)
 	for i in [-4, -2, 0, 2, 4, 8, 10]:
@@ -119,14 +122,14 @@ func _ready():
 		g.rod(Vector3(foot,.145,-.521),Vector3(foot,.145,-.375),.027,"b49465")
 	g.rod(Vector3(-4.09,.145,-.375),Vector3(3.21,.145,-.375),.041,"b49465")
 	box( - 0.4, 0.94, - 0.506, 7.73, 0.023, 0.02, "ffb65c", true)
-	box( - 0.4, 0.49, -4.43, 9.3, 0.96, 0.78, B)
-	box( - 0.4, 0.98, -4.43, 9.44, 0.064, 0.884, C)
-	block( - 0.4, -4.43, 9.3, 0.8)
+	box( .005, 0.49, -4.43, 8.49, 0.96, 0.78, B)
+	box( .005, 0.98, -4.43, 8.55, 0.064, 0.884, C)
+	block(.005, -4.43, 8.49, 0.8)
 	block(1.71, -9.49, 1.22, 0.72)
 	preload("res://laden/lager.gd").dock(self)
-	for i in 15:
+	for i in range(2,15):
 		box(-4.75 + i * 0.61, 0.5, -4.02, 0.593, 0.85, 0.042, "244b43")
-	for x in [-3.94, 3.14]:
+	for x in [-3.12, 3.14]:
 		for y in [2.0, 2.58]:
 			box(x, y, -4.65, 2.16, 0.064, 0.42, W)
 			box(x, y - 0.04, -4.52, 2.06, 0.013, 0.024, "ffd27e", true)
@@ -200,9 +203,14 @@ func _ready():
 	for i in 58: box(5.87, 2, -4.87 + i * 0.19, 0.06, 4, 0.068, "815338")
 	wing.build(self)
 	kitchen.build(self)
+	passage.build(self)
 	street_lighting()
 
 func allowed(p):
+	if wing.bath.has_method("landing"):
+		if p.x< -180: return wing.bath.landing(p)
+		if p.x>=6 and p.x<9.5 and p.y< -5 and p.y> -8.55: return false
+	if passage.contains(p): return !wing.blocked(p)
 	if wing.right.visible:
 		if kitchen.blocked(p): return false
 		if kitchen.annex.visible and p.y<=-4.7 and p.x>9.5:
@@ -303,7 +311,7 @@ func lounge():
 		detail.grinder(x,g)
 		signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84")
 		box(x, 1.38, -4.22, 0.13, 0.109, 0.21, K)
-	for x in [-3.94, 3.14]:
+	for x in [-3.12, 3.14]:
 		for y in [2.0, 2.58]:
 			for i in 10:
 				var a = x - .9045 + i * 0.201
@@ -363,6 +371,7 @@ func business(s, b, w, food, order_name, total):
 var showroom_layout
 func arrange(s,guests):
 	kitchen.refresh(s)
+	passage.refresh(s)
 	if get_parent().get("shot")==true and !is_same(showroom_layout,s.extra):
 		showroom_layout=s.extra
 		if s.extra.size()>=2 and s.extra[0]==[14,Vector2(-1.84,4.14),0,-1] and s.extra[1]==[14,Vector2(1.94,2.52),0,-1]:
