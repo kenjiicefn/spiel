@@ -38,7 +38,8 @@ func run():
 	assert(!wing.shutter.visible and wing.right.visible and wing.gallery.visible)
 	assert(g.city.allowed(Vector2(4.5,-11)))
 	for step in 53: assert(g.city.allowed(Vector2(4.5,-7.5-step*.1)))
-	for step in 74: assert(g.city.allowed(Vector2(3.75+step*.1,-.54)))
+	assert(!g.city.allowed(Vector2(8.45,-.54))) # Durchreiche der erweiterten Küche
+	for step in 74: assert(g.city.allowed(Vector2(3.75+step*.1,-.86)))
 	for step in 24: assert(g.city.allowed(Vector2(10.96,-.54-step*.1)))
 	assert("Landbrot" in g.city.board.visible_names())
 	s.pantry.fill(99)

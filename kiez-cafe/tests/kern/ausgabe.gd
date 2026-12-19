@@ -38,7 +38,7 @@ func run():
 	g._process(.01)
 	g._input(click)
 	assert(g.page=="pay")
-	g.screens.ticket_pick(0)
+	if !g.screens.has_method("receipt"): g.screens.ticket_pick(0)
 	g.screens.checkout_ticket(4)
 	g._process(.01)
 	assert(s.sold==1 and s.counter_goods.is_empty())
@@ -48,6 +48,22 @@ func run():
 		g.pass_desk.transfer(g,1,Vector2(point.x,point.z),i)
 		assert(s.hands[1]==i)
 		g.pass_desk.transfer(g,1,g.pos,-1)
+	s.sold=5
+	s.arrive=0
+	s.requested=0
+	g.pos=Vector2(0,-2.)
+	for item in g.basket():
+		g.transfer_food(item)
+		g.transfer_food(-2)
+		if item==0: assert(s.counter_goods==[0] and g.page=="")
+	assert(g.page=="pay" and g.pass_desk.ready(g))
+	if g.screens.has_method("receipt"):
+		assert(g.screens.ticket.is_empty())
+		g.screens.checkout_ticket(180)
+		assert(s.sold==6 and s.stock[0]==0 and s.stock[3]==0)
+	for id in range(8,20):
+		var place=g.pass_desk.shelf(id)
+		assert(place.y>=1.556 and place.x> -3.4 and place.x< -1.4)
 	print("AUSGABE OK")
 	g.queue_free()
 	quit()

@@ -33,7 +33,9 @@ static func reconcile(g):
 static func shelf(id):
 	if id<4: return Vector3(.46+id*.241,1.056,-.92)
 	if id<8: return Vector3(.34+(id-4)*.265,1.05,-1.269)
-	return Vector3(-3.85+((id-8)%6)*.32,1.056,-1.24+floori((id-8)/6.)*.345)
+	# The two interior shelves already contain the rotating shop display.
+	# Keep stock on the solid lid, clear of the glass, corner posts and labels.
+	return Vector3(-3.24+((id-8)%6)*.34,1.557,-1.16+floori((id-8)/6.)*.32)
 
 static func source_near(g,id,p):
 	var point=shelf(id)
@@ -55,7 +57,8 @@ static func transfer(g,peer,p,id):
 		if s.counter_goods.count(held)>=g.basket().count(held): return "Nicht bestellt   ·   Q zurücklegen"
 		s.hands.erase(peer)
 		s.counter_goods.append(held)
-		return g.FOOD[held]+" abgestellt"
+		var left=g.basket().size()-s.counter_goods.size()
+		return g.FOOD[held]+" übergeben   ·   "+("Noch %d offen"%left if left else "Bestellung vollständig")
 	if id<0 or id>=g.FOOD.size() or !source_near(g,id,p): return "Zu weit weg"
 	if s.hands.has(peer) or s.carrier==peer or s.trash_owner==peer: return "Hände belegt"
 	if available(s,id)<=0: return "Kein Vorrat"
@@ -94,7 +97,7 @@ func render(g):
 		var dish=Plate.make(id)
 		dish.set_meta("dish",id)
 		g.add_child(dish)
-		dish.position=Vector3(-1.65+.32*k,1.056,-1.20)
+		dish.position=Vector3(-.84+.33*k,1.045,-.66)
 		if k<places.size():
 			places[k].queue_free()
 			places[k]=dish
