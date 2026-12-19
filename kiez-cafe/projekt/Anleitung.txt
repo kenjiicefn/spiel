@@ -1,7 +1,7 @@
-KIEZKAFFEE ATELIER  •  0.8.6 Testversion
+KIEZKAFFEE ATELIER  •  0.8.7 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-086.exe öffnen.
+ZIP vollständig entpacken und Atelier-087.exe öffnen.
 Wähle einen Atelier-Spielstand oder starte ein neues Café. Spielstände aus
 0.6 und 0.7 werden nicht übernommen.
 
@@ -51,3 +51,13 @@ und der Host baut um. Alle Mitspieler benötigen dieselbe Spielversion.
 
 Tab → Supermarkt führt zur Kasse im Depot. Dort gibt es drei Pakete
 für die Backstube. Diese Einkäufe landen direkt im Lager.
+
+0.8.7 • Kontaktgrill und Möbelscanner
+Nach Freischaltung und Kauf steht der Grill rechts neben dem Ofen.
+E oder Linksklick startet einen Toast aus einem Teig und einem Käse.
+Rot bedeutet in Arbeit, Grün bedeutet bereit für den nächsten Toast.
+
+Im Lager rechts an der Wand den Möbelscanner mit E aufnehmen.
+Auf ein Möbelstück schauen und mit E oder Linksklick auswählen.
+R dreht, E stellt ab. Beim Verlassen des Baumodus kehrt der Scanner
+automatisch zur Station zurück. B bleibt als Schnellzugriff verfügbar.

@@ -471,7 +471,7 @@ func _draw():
 		elif miss >= 0:
 			info = B.ING[miss] + " fehlt   ·   Cafébüro"
 			col = GOLD
-		else: info = ["Espressomaschine", "Milchkaffeemaschine", "Backofen", "Backofen"][w] if w<4 else "Ofen   ·   Donuts & Patisserie"
+		else: info = ["Espressomaschine", "Milchkaffeemaschine", "Backofen", "Kontaktgrill"][w] if w<4 else "Ofen   ·   Donuts & Patisserie"
 		if g.basket().size() > 1 and !s.stock[w] and wait <= 0: info = g.FOOD[w] + "   ·   " + info
 	draw_style_box(style("102c26ec", 17), Rect2(25, 23, 373, 99))
 	tag(48, 31, 244, 41, text, PAPER, 21 if text.length() > 14 else 26)
@@ -722,7 +722,7 @@ func landing():
 	btn("Im Netzwerk beitreten",86,509,421,61,g.menu.bind("join"),"285049",20)
 	btn("Einstellungen",86,599,237,53,g.menu.bind("options"),"193833",18)
 	btn("Beenden",335,599,172,53,g.quit,"193833",18)
-	txt("K / K     •     0.8.6",87,723,300,32,16,"c0cfc4")
+	txt("K / K     •     0.8.7",87,723,300,32,16,"c0cfc4")
 	box(1039,705,345,55,"0b2521ed",16)
 	txt("NEU     /     Baumodus im Café",1041,705,341,55,18,PAPER,1)
 

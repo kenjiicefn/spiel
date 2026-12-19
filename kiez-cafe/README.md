@@ -1,12 +1,14 @@
-# Kiezkaffee Atelier 0.8.6 · Testversion
+# Kiezkaffee Atelier 0.8.7 · Testversion
 
-[Windows x64 herunterladen](downloads/0.8.6/Kiezkaffee-086-Windows.zip) · [Godot-Projekt als ZIP](downloads/0.8.6/Kiezkaffee-086-Projekt.zip) · [Anleitung](projekt/Anleitung.txt) · [Prüfsummen](downloads/0.8.6/)
+[Windows x64 herunterladen](downloads/0.8.7/Kiezkaffee-087-Windows.zip) · [Godot-Projekt als ZIP](downloads/0.8.7/Kiezkaffee-087-Projekt.zip) · [Anleitung](projekt/Anleitung.txt) · [Prüfsummen](downloads/0.8.7/)
 
-Auf der GitHub-Dateiseite **Download raw file** wählen. Das Windows-Archiv vollständig entpacken und **Atelier-086.exe** starten. Mit **B** öffnest du den Baumodus. Im LAN benötigen alle dieselbe Version.
+Auf der GitHub-Dateiseite **Download raw file** wählen. Das Windows-Archiv vollständig entpacken und **Atelier-087.exe** starten. Mit **B** öffnest du den Baumodus. Im LAN benötigen alle dieselbe Version.
 
 Neue Funktionen in 0.8.6 • M öffnet zwölf Apps. Das Kundendisplay zeigt die Bestellung. Erreichte Wegziele werden gelöscht.
 
-Offen für die nächste Version • Kontaktgrill in 3D, Möbelscanner im Lager, Bar- und Kartenzahlung, große Fortschrittstafel an der rechten Lagerwand.
+Neu in 0.8.7 • [Kontaktgrill](downloads/0.8.7/Grill87.png) neben dem Ofen und [Möbelscanner](downloads/0.8.7/Scanner87.png) an der rechten Lagerwand. Beide mit E bedienen.
+
+Offen für die nächste Version • Bar- und Kartenzahlung, große Fortschrittstafel an der rechten Lagerwand.
 Zur Weiterentwicklung [projekt/project.godot](projekt/project.godot) mit Godot 4.7.2 öffnen. Der Ordner windows/ enthält noch die ältere Ausgabe 0.6.
 
 ![Baumodus im Café](downloads/0.8.5/085-Bauen85.png)

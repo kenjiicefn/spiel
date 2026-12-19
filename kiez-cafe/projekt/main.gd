@@ -61,6 +61,7 @@ func _ready():
 	city.add_child(team)
 	guests.setup(city)
 	add_child(cam)
+	team.tools3d.make_dock(city,cam)
 	add_child(ui)
 	add_child(sound)
 	options.load("user://settings.cfg")
@@ -219,6 +220,9 @@ func ask(i: int):
 		if poses[id][0].distance_to(Vector2(-36 if i==78 else 42,20.7))<2.6: message.rpc_id(id,order(i,id))
 		return
 	if i>=84 and i<=90: k=2 if i<88 else 8
+	if i==3 and poses[id][0].distance_to(team.tools3d.GRILL)<2.6:
+		message.rpc_id(id,order(3,id))
+		return
 	if i == 46: k = 13
 	if i >= 30 and i <= 40:
 		if poses[id][0].distance_to(guests.TABLES[i - 30]) < 2.6: message.rpc_id(id, order(i, id))
@@ -288,6 +292,8 @@ func _input(e):
 			3: send(4)
 			4: menu("desktop")
 			25: menu("board")
+			28: send(3)
+			29: build.begin(self)
 			26,27: send(78+target-26)
 			12: send(17)
 			13:
@@ -360,7 +366,20 @@ func _process(dt):
 		for zone in 2:
 			var diff=Vector2([-36,42][zone],20.7)-pos
 			if diff.length()<2.1 and diff.normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.58: target=26+zone
-		if target>=26:
+		var aim=Vector2(-sin(yaw),-cos(yaw))
+		for id in [28,29]:
+			if id==28 and (!state.oven or pos.y< -4.7 or pos.y> -1.53): continue
+			if id==29 and pos.y> -5.3: continue
+			var delta=(team.tools3d.GRILL if id==28 else team.tools3d.DOCK)-pos
+			var score=delta.normalized().dot(aim)-.084*delta.length()
+			if delta.length()<2.12 and score>best: target=id
+		if target==29:
+			hint.show()
+			hint.text="Möbelscanner nehmen" if host else "Baumodus für den Host"
+		elif target==28:
+			hint.show()
+			hint.text="Grill läuft   ·   %.1f s"%state.jobs[3] if state.jobs[3]>0 else "Toast grillen   ·   1 Teig + 1 Käse"
+		elif target>=26:
 			hint.show()
 			hint.text=["40 Bohnen kaufen   ·   12 €","35 Milch kaufen   ·   10 €"][target-26]
 		elif target == 25:
@@ -376,6 +395,7 @@ func _process(dt):
 		target=-1
 		hint.hide()
 		build.step(self)
+	team.tools3d.scan(build)
 	if playing and host and (!build.active or online) and (page not in ["pause", "options"] or online):
 		state.time += dt
 		for i in FOOD.size():
@@ -506,45 +526,16 @@ func frame(label):
 	var dir = OS.get_environment("KIEZ_CAPTURE")
 	if dir != "": get_viewport().get_texture().get_image().save_png(dir + "/" + label + ".png")
 func preview():
-	await frame("Start85")
 	start(false)
-	state.sold=35
-	state.day=6
-	state.money=345
-	state.licences=[true,true,false,false]
-	state.furniture=[0,1,2,-2,3,-2]
-	menu("recipes")
-	await frame("Rezepte")
-	menu("atelier")
-	await RenderingServer.frame_post_draw
-	await RenderingServer.frame_post_draw
-	await frame("Wohnstudio")
-	pos=Vector2(.15,1.45)
-	yaw=-2.43
-	pitch=-.52
-	build.begin(self,0)
-	await frame("Bauen85")
-	build.finish(self)
-	menu("desktop")
-	await frame("Apps86")
-	for j in 4:
-		state.licences[j]=true
-		state.stock[j+4]=1
-	resume()
+	state.oven=true
+	state.jobs[3]=3.8
+	state.lengths[3]=4.
 	playing=false
 	ui.hide()
-	state.arrive=0.
-	state.requested=4
-	state.jobs[0]=.86
-	state.lengths[0]=2.
 	team.update(state,biz,.01,0)
 	for view in [
-		[Vector3(-.5,1.56,-.11),Vector3(-.63,1.39,-1),"Kunde86"],
-		[Vector3(.68,1.52,-1.89),Vector3(.72,1.09,-1.26),"Sortiment"],
-		[Vector3(19.8,1.73,26.3),Vector3(24,1.29,31),"Brunnen"],
-		[Vector3(24,1.66,-20.3),Vector3(24.4,1.33,-27),"Supermarkt"],
-		[Vector3(1.87,1.6,.68),Vector3(-1.85,1.27,4.62),"Deko"],
-		[Vector3(22.13,1.71,-14.5),Vector3(24,1.61,-20.2),"Depot"]]:
+		[Vector3(3.56,1.57,-3.52),Vector3(3.87,1.29,-4.32),"Grill87"],
+		[Vector3(4.4,1.58,-6.56),Vector3(5.63,1.36,-6.8),"Scanner87"]]:
 		cam.position=view[0]
 		cam.look_at(view[1])
 		await frame(view[2])

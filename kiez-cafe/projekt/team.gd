@@ -4,6 +4,7 @@ const Human = preload("res://person.gd")
 var staff = []
 var parcel = Node3D.new()
 var carry = Node3D.new()
+var tools3d=preload("res://geraete.gd").new()
 var grill = Node3D.new()
 var stock = []
 var bars = []
@@ -65,10 +66,7 @@ func _ready():
 		c.box(Vector3(0, 1.24 * h, 0.205), Vector3(0.104, 0.04, 0.01), "edc580")
 		for side in [-1, 1]: c.rod(Vector3(side * 0.1, 1.32 * h, 0.18), Vector3(side * 0.096, 1.46 * h, 0.01), 0.025, "aa6f3a")
 		staff.append(actor)
-	var m = Craft.new(grill)
-	m.box(Vector3(3.88, 1.088, -4.32), Vector3(0.625, 0.13, 0.536), "292a2c")
-	m.box(Vector3(3.88, 1.195, -4.33), Vector3(0.61, 0.097, 0.511), "969c98")
-	m.rod(Vector3(3.61, 1.246, -4.048), Vector3(4.15, 1.246, -4.048), 0.044, "181c1b")
+	tools3d.make_grill(grill)
 	for x in [-2.7, 0.15]:
 		var kit = Craft.new(pro)
 		kit.box(Vector3(x, 1.6, -4.04), Vector3(1.22, 0.025, 0.02), "ddb270")
@@ -112,12 +110,13 @@ func update(s, b, dt, w):
 	carry.visible = t >= b.TRIP
 	parcel.visible = s.shipment >= 0 and s.time >= s.arrival and !carry.visible and s.carrier == 0
 	grill.visible = s.oven
+	tools3d.heat(s)
 	vip.visible = s.tips
 	pro.visible = s.fast
 	for j in 4:
 		for k in 5: packets[j][k].visible = s.pantry[j] > k * 2
 		served[j].visible = s.stock[j] > 0
-		bars[j].visible = s.jobs[j] > 0
+		bars[j].visible = j!=3 and s.jobs[j] > 0
 		bars[j].scale.x = maxf(0.01, s.jobs[j] / ((2.0 if j < 2 else 4.0) * (0.5 if s.fast else 1.0)))
 	for i in 3:
 		var a = staff[i]
