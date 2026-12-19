@@ -1,4 +1,5 @@
 extends Node3D
+const Interior=preload("res://interior.gd")
 const K = "222729"
 const W = "ac7046"
 const C = "eee4d0"
@@ -52,6 +53,9 @@ func lamp(x, y, z, e, r):
 	a.omni_attenuation = 1.3
 	add_child(a)
 func plant(x, z, y = 0.0, s = 1.0):
+	if !g.meshes.has("leaf"): g.meshes.leaf=Interior.foliage()
+	g.shape("tube",Vector3(x,y+.399*s,z),Vector3(.451,.061,.451)*s,"a65432")
+	g.shape("tube",Vector3(x,y+.43*s,z),Vector3(.386,.009,.386)*s,"31271a")
 	g.shape("pot", Vector3(x, y + 0.21 * s, z), Vector3(0.42, 0.42, 0.42) * s, "a65332", Vector3(PI, 0, 0))
 	for j in 24:
 		var a = j * 2.4
@@ -59,22 +63,15 @@ func plant(x, z, y = 0.0, s = 1.0):
 		var p = Vector3(x, y + 0.4 * s, z)
 		var q = p + Vector3(sin(a) * m, rng.randf_range(0.26, 0.87), cos(a) * m) * s
 		g.rod(p, q, 0.012 * s, "385632")
-		g.shape("ball", q, Vector3(0.13, 0.5, 0.046) * s, ["29472a", "45733a", "638043"][j % 3], Vector3(0.83, a, 0))
+		g.shape("leaf", q, Vector3(0.16, 0.56, 0.21) * s, ["29472a", "45733a", "638043"][j % 3], Vector3(0.83, a, 0))
 var furnishings=[]
 var layout_key=""
 var zones=[false,false]
 func table(x, z):
 	g.shade(x, z, 2.7, 3.8)
 	pole(x, 0.74, z, 1.06, 0.071, W)
-	pole(x, 0.37, z, 0.091, 0.73, K)
-	pole(x, 0.036, z, 0.57, 0.055, K)
-	plant(x, z, 0.78, 0.23)
-	for s in [-1, 1]:
-		var a = z + s * 0.81
-		box(x, 0.467, a, 0.5, 0.088, 0.48, "724634")
-		box(x, 0.735, a + s * 0.226, 0.5, 0.467, 0.057, W)
-		for k in [-1, 1]:
-			for l in [-1, 1]: pole(x + k * 0.19, 0.23, a + l * 0.18, 0.032, 0.46, K)
+	Interior.booth(g,x,z)
+	plant(x,z,.78,.23)
 func _ready():
 	rng.seed = 58
 	g = preload("res://crafts.gd").new(self, true)
@@ -135,9 +132,7 @@ func _ready():
 			for j in 5:
 				if j==2 and y>1.: continue
 				var a=-8.79+j*.624
-				box(x,y+.28,a,.57,.49,.56,"b18150")
-				box(x,y+.28,a,.581,.495,.095,"d1b78c")
-				box(x+.29,y+.30,a-.128,.009,.106,.157,C)
+				Interior.carton(g,Vector3(x,y+.275,a))
 		for k in [-1,1]:
 			for j in [-1,1]: pole(x+k*.344,1.37,-7.54+j*1.65,.066,2.74,K)
 	for i in 27:
@@ -148,7 +143,7 @@ func _ready():
 	for i in [-4, -2, 0, 2, 4, 8, 10]:
 		for z in [-1.0, 2.8]:
 			pole(i, 3.37, z, 0.021, 1.04, K)
-			g.shape("pot", Vector3(i, 2.841, z), Vector3(0.47, 0.33, 0.47), K)
+			Interior.pendant(g,i,z)
 			box(i, 2.67, z, 0.29, 0.02, 0.29, "ffda91", true)
 	for x in [-3, 1, 5, 9]:
 		lamp(x, 2.56, -1.7, 0.77, 5)
@@ -178,7 +173,13 @@ func _ready():
 	box( - 0.4, 0.51, -1, 7.6, 1, 0.86, "47312a")
 	block( - 0.4, -1, 7.6, 0.86)
 	for i in 76: box(-4.14 + i * 0.1, 0.5, - 0.553, 0.074, 0.94, 0.06, W)
-	box( - 0.4, 1, -1, 7.81, 0.086, 1.02, C)
+	detail.casing(Vector3(-.4,1,-1),Vector3(7.81,.086,1.02),.026,C,.03)
+	for h in [.11,.89]:
+		box(-.4,h,-.51,7.68,.016,.018,"cfa36a")
+	for i in 15:
+		var foot=-4.06+i*.515
+		g.rod(Vector3(foot,.145,-.521),Vector3(foot,.145,-.375),.027,"b49465")
+	g.rod(Vector3(-4.09,.145,-.375),Vector3(3.21,.145,-.375),.041,"b49465")
 	box( - 0.4, 0.94, - 0.506, 7.73, 0.023, 0.02, "ffb65c", true)
 	box( - 0.4, 0.49, -4.43, 9.3, 0.96, 0.78, B)
 	box( - 0.4, 0.98, -4.43, 9.44, 0.064, 0.884, C)
@@ -237,7 +238,7 @@ func _ready():
 	signpost("BACKOFEN", 2.72, 1.97, -4.49, 0.085)
 	for x in [ - 0.63, 2.74]:
 		pole(x, 1.18, -1, 0.081, 0.29, K)
-		box(x, 1.424, -1, 0.652, 0.398, 0.069, K)
+		Interior.checkout(g,x,-1)
 		box(x, 1.424, -1.04, 0.59, 0.35, 0.017, B, true)
 		var display = signpost("KASSE" if x < 0 else "CAFÉBÜRO", x, 1.43, -1.058, 0.051, PI)
 		if x < 0: register = display
@@ -317,7 +318,7 @@ func city():
 				streetlight(x + 2, z)
 			if i % 3 == 0 and abs(x) > 6: bench(x - 2, z, side)
 
-	for x in [12, 24, 36]: facade(x, 46, 1, ["GALERIE", "MARKTHALLE", "RATHAUS"][int(x / 12) - 1], int(x / 12) + 2)
+	for x in [12, 24, 36]: facade(x, 48, 1, ["GALERIE", "MARKTHALLE", "RATHAUS"][int(x / 12) - 1], int(x / 12) + 2)
 	for x in [10, 38]:
 		for z in [-1, -13, -25]:
 			box(x + sign(24 - x) * 4, 6, z, 4, 12, 11.98, "a78266")
@@ -401,6 +402,7 @@ func tree(x, z):
 	for j in 8: box(x - 0.49 + 0.14 * j, 0.043, z, 0.061, 0.033, 1.06, K)
 	block(x, z, 0.3, 0.3)
 func streetlight(x, z):
+	Interior.street(g,x,z)
 	pole(x, 2.3, z, 0.093, 4.6, K)
 	pole(x, 0.4, z, 0.237, 0.8, K)
 	box(x, 4.6, z, 0.43, 0.21, 0.76, K)
@@ -410,6 +412,9 @@ func bench(x, z, s):
 	for j in 5: box(x, 0.49, z - 0.24 + j * 0.12, 1.94, 0.075, 0.103, W)
 	for j in 3: box(x, 0.68 + j * 0.14, z - s * 0.26, 1.94, 0.112, 0.067, W)
 	for a in [ - 0.74, 0.74]:
+		for t in [-.2,.2]:
+			g.rod(Vector3(x+a,.49,z+t),Vector3(x+a,.686,z+t),.037,K)
+		g.rod(Vector3(x+a,.686,z-.2),Vector3(x+a,.686,z+.2),.044,K)
 		for b in [ - 0.21, 0.21]: pole(x + a, 0.23, z + b, 0.06, 0.47, K)
 		pole(x + a, 0.74, z - s * 0.26, 0.06, 0.61, K)
 	block(x, z, 1.94, 0.56)
@@ -461,12 +466,23 @@ func stall(x, z, title):
 	for k in range(-4,5):
 		box(x+k,0.008,z,.992,.016,9.24,"b7b2a5" if k%2 else "c3beb2")
 	for k in range(-4,5): box(x,.018,z+k,9.63,.002,.013,"867d71")
+	Interior.market(g,x,z,tone)
 	box(x,.49,z+2.86,3.95,.98,.89,tone)
 	box(x,1.,z+2.86,4.,.082,1.,C)
 	block(x,z+2.86,4.,1.)
 	box(x,1.36,z+2.84,.62,.4,.06,K)
 	signpost("KASSE",x,1.36,z+2.79,.084,PI)
 	box(x,1.78,z+4.68,9.65,3.56,.12,tone)
+	signpost(title,x,2.77,z+4.58,.255,PI)
+	for s in [-1,1]:
+		for j in 3:
+			var h=1.18+j*.46
+			box(x+2.55*s,h,z+4.39,2.16,.06,.42,W)
+			for k in 8:
+				var u=x+2.55*s+(k-3.5)*.25
+				pole(u,h+.194,z+4.39,.18,.324,["d3b17a","f6e5bb","633621"][(k/3+j)%3])
+				pole(u,h+.36,z+4.39,.191,.033,K)
+				g.shape("pack"+str((k/3+j)%6),Vector3(u,h+.19,z+4.296),Vector3(.107,.171,1),"ffffff",Vector3(0,PI,0))
 	block(x,z+4.68,9.65,.12)
 func facade(x, z, s, title, index):
 	var h = 3 + posmod(index * 7, 5)

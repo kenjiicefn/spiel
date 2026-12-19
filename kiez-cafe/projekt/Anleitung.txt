@@ -1,7 +1,7 @@
-KIEZKAFFEE ATELIER  •  0.8.2 Testversion
+KIEZKAFFEE ATELIER  •  0.8.3 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-082.exe öffnen.
+ZIP vollständig entpacken und Atelier-083.exe öffnen.
 Wähle einen freien Spielstand. Atelier speichert separat und übernimmt
 keine alten Spielstände. Diese Entwicklung baut auf 0.6 auf.
 

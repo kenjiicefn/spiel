@@ -17,7 +17,7 @@ var packets = []
 
 func crate(node):
 	var c = Craft.new(node, true)
-	c.box(Vector3(0, 0.29, 0), Vector3(0.74, 0.58, 0.54), "b58452")
+	preload("res://barista.gd").new(node).casing(Vector3(0,.29,0),Vector3(.74,.58,.54),.014,"b58452",0.)
 	c.box(Vector3(0, 0.292, 0), Vector3(0.106, 0.589, 0.551), "d6b780")
 	for side in [-1, 1]:
 		c.box(Vector3( - 0.171, 0.33, 0.278 * side), Vector3(0.18, 0.141, 0.009), "eee3c5")
@@ -65,6 +65,7 @@ func _ready():
 	for x in [-2.7, 0.15]:
 		var kit = Craft.new(pro)
 		kit.box(Vector3(x, 1.6, -4.04), Vector3(1.22, 0.025, 0.02), "ddb270")
+	var bag=preload("res://barista.gd").new(self).pouch()
 	for i in 4:
 		var row = []
 		for j in 5:
@@ -72,11 +73,7 @@ func _ready():
 			add_child(pack)
 			pack.position = Vector3(4.526 + j * 0.21, 0.165 + i * 0.46, -9.29)
 			row.append(pack)
-			var c = Craft.new(pack)
-			c.box(Vector3(0, 0.153, 0), Vector3(0.188, 0.306, 0.193), ["965c37", "e8e4df", "ce9a5c", "d3a643"][i])
-			c.box(Vector3(0, 0.16, 0.098), Vector3(0.121, 0.112, 0.009), "faf4de")
-			c.box(Vector3(0, 0.16, 0.104), Vector3(0.083, 0.034, 0.005), "235446")
-			if i == 1: c.shape("tube", Vector3(0, 0.317, 0), Vector3(0.057, 0.03, 0.057), "4183af")
+			preload("res://interior.gd").stock(pack,i,j,bag)
 		packets.append(row)
 	var plaque = Craft.new(vip)
 	plaque.box(Vector3( - 0.4, 3.187, -4.73), Vector3(2.84, 0.041, 0.082), "efb661", Vector3.ZERO, true)
@@ -92,7 +89,7 @@ func _ready():
 		elif i==2: props.pastry(Vector3(0,.01,0),.15)
 		else:
 			for y in [.023,.061]:
-				c.box(Vector3(0,y,0),Vector3(.148,.025,.134),"bc6324")
+				props.casing(Vector3(0,y,0),Vector3(.148,.025,.134),.012,"bc6324",0.)
 				c.box(Vector3(0,y+.013,0),Vector3(.137,.003,.121),"efb866")
 			c.box(Vector3(0,.042,0),Vector3(.149,.012,.144),"ffbb38",Vector3(0,.16,0))
 		var bar = Node3D.new()
