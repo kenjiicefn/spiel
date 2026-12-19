@@ -24,6 +24,34 @@
  ],
  "runs": [
   {
+   "id": 50551645323,
+   "run_number": 53,
+   "head_branch": "team/laden",
+   "head_sha": "3a45974f2e8e820a5bcbddf1fedf7117a53ed9db",
+   "display_title": "Laden · Hinterküche im Admin- und Ausbau-Spiel finden",
+   "created_at": "2026-12-19T23:06:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50551642238,
+   "run_number": 52,
+   "head_branch": "team/laden",
+   "head_sha": "3a45974f2e8e820a5bcbddf1fedf7117a53ed9db",
+   "display_title": "Hinterküche am Lager ausschildern und offenen Durchgang beleuchten",
+   "created_at": "2026-12-19T23:06:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50551348925,
    "run_number": 51,
    "head_branch": "cafe-weiterentwicklung",
@@ -694,49 +722,7 @@
     "expires_at": "2027-01-18T22:47:01Z",
     "created_at": "2026-12-19T22:47:05Z"
    }
-  },
-  {
-   "id": 50549418130,
-   "run_number": 31,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0c3c757d6388ee1c55bd554701bc62815da0eeb3",
-   "display_title": "Merge pull request #11 from kenjiicefn/team/kern",
-   "created_at": "2026-12-19T22:43:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17333454787,
-    "size_in_bytes": 45323814,
-    "expires_at": "2027-01-18T22:44:14Z",
-    "created_at": "2026-12-19T22:44:17Z"
-   }
-  },
-  {
-   "id": 50549418130,
-   "run_number": 31,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0c3c757d6388ee1c55bd554701bc62815da0eeb3",
-   "display_title": "Merge pull request #11 from kenjiicefn/team/kern",
-   "created_at": "2026-12-19T22:43:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17333914924,
-    "size_in_bytes": 45315758,
-    "expires_at": "2027-01-18T22:44:09Z",
-    "created_at": "2026-12-19T22:44:13Z"
-   }
   }
  ],
- "at": 1797721522688
+ "at": 1797721578704
 }
