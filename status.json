@@ -24,13 +24,27 @@
  ],
  "runs": [
   {
+   "id": 50550836343,
+   "run_number": 47,
+   "head_branch": "team/ausbau",
+   "head_sha": "b50c66096e84e480793f4de8f2b3c19fb0f6af6d",
+   "display_title": "Ausbau · Vollständiger Admin-Start inklusive Hinterküche",
+   "created_at": "2026-12-19T22:58:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50550832173,
    "run_number": 46,
    "head_branch": "team/ausbau",
    "head_sha": "b50c66096e84e480793f4de8f2b3c19fb0f6af6d",
    "display_title": "Admin-Testcafé mit Hinterküche, aktivem Personal und maximaler Einric…",
    "created_at": "2026-12-19T22:58:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +58,7 @@
    "head_sha": "c1dcffd5a30873cfd33a6ee4598de72bad805990",
    "display_title": "Merge pull request #20 from kenjiicefn/team/laden",
    "created_at": "2026-12-19T22:58:00Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -673,91 +687,7 @@
     "expires_at": "2027-01-18T22:27:25Z",
     "created_at": "2026-12-19T22:27:29Z"
    }
-  },
-  {
-   "id": 50547752656,
-   "run_number": 23,
-   "head_branch": "team/kern",
-   "head_sha": "53b276c081588adecbf4e836729919fd91abebe6",
-   "display_title": "Gemeinsamer Windows-Build, Produktausgabe, Springen und Sitzplätze",
-   "created_at": "2026-12-19T22:26:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17333592611,
-    "size_in_bytes": 45308408,
-    "expires_at": "2027-01-18T22:27:12Z",
-    "created_at": "2026-12-19T22:27:16Z"
-   }
-  },
-  {
-   "id": 50547750658,
-   "run_number": 22,
-   "head_branch": "team/interface",
-   "head_sha": "76ac69d157909586c9096bc85da2a6e334f360e5",
-   "display_title": "Direkt kassieren, offene Artikel und fehlende Zutaten anzeigen",
-   "created_at": "2026-12-19T22:26:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17334055733,
-    "size_in_bytes": 45299508,
-    "expires_at": "2027-01-18T22:27:13Z",
-    "created_at": "2026-12-19T22:27:17Z"
-   }
-  },
-  {
-   "id": 50547450659,
-   "run_number": 21,
-   "head_branch": "team/laden",
-   "head_sha": "fb2ab5775c0d4969cc9d9c2b79a7e1eac71ed865",
-   "display_title": "laden · Küche und Milchbar im Nebenraum",
-   "created_at": "2026-12-19T22:23:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17333681765,
-    "size_in_bytes": 45297033,
-    "expires_at": "2027-01-18T22:23:57Z",
-    "created_at": "2026-12-19T22:24:01Z"
-   }
-  },
-  {
-   "id": 50547447414,
-   "run_number": 20,
-   "head_branch": "team/produkte",
-   "head_sha": "f9b0902dd03aefd21679ae443dc3814be34aeef7",
-   "display_title": "produkte · Küche und Milchbar im Nebenraum",
-   "created_at": "2026-12-19T22:23:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17333726913,
-    "size_in_bytes": 45297887,
-    "expires_at": "2027-01-18T22:24:05Z",
-    "created_at": "2026-12-19T22:24:09Z"
-   }
   }
  ],
- "at": 1797721094195
+ "at": 1797721106131
 }
