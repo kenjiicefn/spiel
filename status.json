@@ -24,6 +24,48 @@
  ],
  "runs": [
   {
+   "id": 50550102744,
+   "run_number": 40,
+   "head_branch": "team/interface",
+   "head_sha": "f34a1129a4604aed0b95f64822b83663978a939d",
+   "display_title": "Kaffee pro Klick, Bedarf aller Bons, Platten- und Pausenmenü",
+   "created_at": "2026-12-19T22:50:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50550099476,
+   "run_number": 39,
+   "head_branch": "team/kern",
+   "head_sha": "0e4a16bcd526fc6c896f39d7e5b8b8b16c34eec9",
+   "display_title": "Hindernisse überspringen, Ausgabe und Vitrine trennen und Zahlung öffnen",
+   "created_at": "2026-12-19T22:50:25Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50550099466,
+   "run_number": 38,
+   "head_branch": "team/interface",
+   "head_sha": "f34a1129a4604aed0b95f64822b83663978a939d",
+   "display_title": "Übergebene Artikel auf dem Bon übernehmen und fehlende Zutaten anzeigen",
+   "created_at": "2026-12-19T22:50:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50550036372,
    "run_number": 37,
    "head_branch": "team/ausbau",
@@ -58,12 +100,40 @@
    "head_sha": "a88a648332bc2e2fca387649b9630f15499bffd4",
    "display_title": "Merge pull request #17 from kenjiicefn/team/laden",
    "created_at": "2026-12-19T22:49:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17334727498,
+    "size_in_bytes": 45325551,
+    "expires_at": "2027-01-18T22:50:22Z",
+    "created_at": "2026-12-19T22:50:25Z"
+   }
+  },
+  {
+   "id": 50549992365,
+   "run_number": 35,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a88a648332bc2e2fca387649b9630f15499bffd4",
+   "display_title": "Merge pull request #17 from kenjiicefn/team/laden",
+   "created_at": "2026-12-19T22:49:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17334472528,
+    "size_in_bytes": 45317268,
+    "expires_at": "2027-01-18T22:49:58Z",
+    "created_at": "2026-12-19T22:50:02Z"
+   }
   },
   {
    "id": 50549796742,
@@ -787,5 +857,5 @@
    "common": true
   }
  ],
- "at": 1797720610497
+ "at": 1797720639848
 }
