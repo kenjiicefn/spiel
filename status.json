@@ -27,12 +27,19 @@
    "head_sha": "52b797f397820d5a7c49862d6638c14e52ccce56",
    "display_title": "Merge pull request #16 from kenjiicefn/team/produkte",
    "created_at": "2026-12-19T22:41:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17334133910,
+    "size_in_bytes": 45306673,
+    "expires_at": "2027-01-18T22:42:36Z",
+    "created_at": "2026-12-19T22:42:39Z"
+   }
   },
   {
    "id": 50549190649,
@@ -609,5 +616,5 @@
    "common": true
   }
  ],
- "at": 1797720140190
+ "at": 1797720174602
 }
