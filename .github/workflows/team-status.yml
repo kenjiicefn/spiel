@@ -1,0 +1,30 @@
+name: Teamstand
+on:
+  create:
+  delete:
+  workflow_run:
+    workflows: ["Kiezkaffee Windows"]
+    types: [requested, completed]
+  workflow_dispatch:
+  schedule:
+    - cron: '33 * * * *'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: dashboard-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name == 'workflow_run' || github.event_name == 'schedule' || startsWith(github.event.ref, 'team/') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          python3 publish.py
+        env:
+          GH_TOKEN: ${{ github.token }}
