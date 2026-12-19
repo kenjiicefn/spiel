@@ -27,6 +27,12 @@ Die Kategorie wird aus dem Branchnamen gelesen. Das ist eine Teamabsprache mit a
 
 ## Windows herunterladen
 
+Für den gemeinsamen Teststand im aktuellen [Windows-Lauf](https://github.com/kenjiicefn/spiel/actions/workflows/kiezkaffee.yml) das Artefakt **Kiezkaffee-GEMEINSAM-Windows-…** wählen, komplett entpacken und die EXE starten. Der Download ist auch in der Zusammenfassung des Laufs verlinkt. In `Teamstand.txt` stehen die verwendeten Commits aller Team-Branches. Der gemeinsame Teststand enthält auch noch ungeprüfte Änderungen vor dem Merge.
+
+Der Job kombiniert `cafe-weiterentwicklung` und alle vorhandenen `team/*`-Branches in einer temporären Kopie. Kein Branch wird dabei verändert. Bei Konflikten, falscher Zuständigkeit oder fehlgeschlagenen Tests gibt es keinen neuen gemeinsamen Download. Der letzte erfolgreiche Stand bleibt 30 Tage verfügbar.
+
+Der Workflow läuft bei Pushes auf den gemeinsamen Branch, bei Pushes auf Team-Branches mit dieser Workflow-Version und bei neuen oder aktualisierten Pull Requests gegen den gemeinsamen Branch. Ältere Team-Branches nach der Integration aktualisieren. Die bisherigen Einzelstände bleiben separat verfügbar.
+
 [GitHub Actions](https://github.com/kenjiicefn/spiel/actions?query=workflow%3A%22Kiezkaffee+Windows%22) → erfolgreicher Lauf → **Artifacts** → **Kiezkaffee-Windows-…**. Entpacken und die EXE öffnen. Pull Requests liefern einen Teststand, Pushes nach dem Merge die gemeinsame Version. Der Commit steht in Commit.txt. Artefakte bleiben 30 Tage verfügbar. Zum Download bei GitHub anmelden. Bei unveränderter Versionsnummer die neue ZIP separat entpacken.
 
 Lokal mit Bash, Python 3, ZIP, Godot 4.7.2 und passenden Windows-Exportvorlagen genügt `bash kiez-cafe/team/windows.sh`. Das Ergebnis liegt unter `kiez-cafe/build/Kiezkaffee-Windows.zip`.

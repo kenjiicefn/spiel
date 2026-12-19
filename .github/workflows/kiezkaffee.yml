@@ -1,16 +1,17 @@
 name: Kiezkaffee Windows
 on:
   push:
-    branches: [cafe-weiterentwicklung]
+    branches: [cafe-weiterentwicklung, 'team/*']
   pull_request:
     branches: [cafe-weiterentwicklung]
 permissions:
   contents: read
-concurrency:
-  group: kiezkaffee-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   windows:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/cafe-weiterentwicklung'
+    concurrency:
+      group: kiezkaffee-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -44,3 +45,33 @@ jobs:
           path: ${{ runner.temp }}/windows/
           if-no-files-found: error
           retention-days: 30
+  gemeinsam:
+    name: Gemeinsames Windows-Spiel
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Alle Teamstände lokal kombinieren
+        run: |
+          tip=$(bash kiez-cafe/team/gemeinsam.sh "$RUNNER_TEMP/Teamstand.txt")
+          git switch --detach "$tip"
+          cat "$RUNNER_TEMP/Teamstand.txt"
+      - name: Godot installieren
+        run: bash kiez-cafe/team/godot-ci.sh
+      - name: Gemeinsames Spiel testen und exportieren
+        run: |
+          bash kiez-cafe/team/windows.sh
+          unzip -q kiez-cafe/build/Kiezkaffee-Windows.zip -d "$RUNNER_TEMP/gemeinsam"
+          cp "$RUNNER_TEMP/Teamstand.txt" "$RUNNER_TEMP/gemeinsam/"
+      - uses: actions/upload-artifact@v7
+        id: download
+        with:
+          name: Kiezkaffee-GEMEINSAM-Windows-${{ github.run_number }}
+          path: ${{ runner.temp }}/gemeinsam/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Download verlinken
+        run: echo '### [Gemeinsames Spiel herunterladen](${{ steps.download.outputs.artifact-url }})' >> "$GITHUB_STEP_SUMMARY"
