@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Kiezkaffee Atelier"
-config/version="0.8.3-test"
+config/version="0.8.4-test"
 run/main_scene="res://game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.04, 0.09, 0.18, 1)

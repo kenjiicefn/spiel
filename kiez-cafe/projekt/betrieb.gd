@@ -1,5 +1,6 @@
 extends RefCounted
 
+const RangeShop=preload("res://sortiment.gd")
 const Progress = preload("res://progress.gd")
 const PLANS=[
 	["Westend","Röstdepot bei −36 m · 40 Bohnen für 12 €",4,90],
@@ -9,7 +10,7 @@ const PLANS=[
 	["Kühlhaus","Zwei Milch extra je Milcheinkauf",3,75],
 	["Hausmischung","Espresso und Latte bringen je 2 € mehr",8,220]]
 const ING = ["Bohnen", "Milch", "Teig", "Käse"]
-const RECIPE = [[0], [0, 1], [2], [2, 3]]
+const RECIPE = [[0], [0, 1], [2], [2, 3],[2,1],[2,0],[2,1,3],[2,1,0]]
 const PACKS = [
 	["Wochenkorb", 18, [12, 6, 8, 4]], 
 	["Hausröstung", 9, [16, 0, 0, 0]], 
@@ -33,7 +34,7 @@ var game
 func _init(parent):
 	game = weakref(parent)
 func defaults():
-	return {"requested":0,"cargo":[0,0,0,0],"package_name":"","permits":[false,false,false,false,false,false],"sweep":0.,"dispatch":0.,"layout":[0,0,0,0],"day":1,"minute":480.0,"arrive":6.0,"skills": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "xp_credit": 0, "selects": [0, 0, 0, 0], "precision": [false, false, false, false], "lengths": [0.0, 0.0, 0.0, 0.0], "attempt": [false, false, false, false], "quality": 0, "carrier": 0, "courier_until": -100.0, "brand": "Kiez / Kaffee", "theme": 0, "evening": false, "strings": false, "tables": [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], "visits": [[], [], [], [], [], [], [], [], [], [], [], []], "cleared": 0, "pantry": [9, 5, 6, 3], "crew": [0, 0, 0], "shipment": -1, "arrival": 0.0, "pickup": -1.0, "delivery_count": 0, "payroll": 0, "expenses": 0, "sales": 0, "bonus": 0, "shift": 1, "daily": 0, "report": [], "next_brew": 0.0, "next_sale": 0.0, "manual": 0, "staff_tasks": [0, 0, 0], "waiting": 0.0, "rush": 0, "pricing": 1}
+	return {"free_pos":[Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO],"turns":[0,0,0,0,0,0],"licences":[false,false,false,false],"furnishing":-1,"furniture":[-2,-2,-2,-2,-2,-2],"special_sales":[0,0,0,0],"requested":0,"cargo":[0,0,0,0],"package_name":"","permits":[false,false,false,false,false,false],"sweep":0.,"dispatch":0.,"layout":[0,0,0,0],"day":1,"minute":480.0,"arrive":6.0,"skills": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "xp_credit": 0, "selects": [0, 0, 0, 0], "precision": [false, false, false, false], "lengths": [0.0, 0.0, 0.0, 0.0], "attempt": [false, false, false, false], "quality": 0, "carrier": 0, "courier_until": -100.0, "brand": "Kiez / Kaffee", "theme": 0, "evening": false, "strings": false, "tables": [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], "visits": [[], [], [], [], [], [], [], [], [], [], [], []], "cleared": 0, "pantry": [9, 5, 6, 3], "crew": [0, 0, 0], "shipment": -1, "arrival": 0.0, "pickup": -1.0, "delivery_count": 0, "payroll": 0, "expenses": 0, "sales": 0, "bonus": 0, "shift": 1, "daily": 0, "report": [], "next_brew": 0.0, "next_sale": 0.0, "manual": 0, "staff_tasks": [0, 0, 0], "waiting": 0.0, "rush": 0, "pricing": 1}
 func missing(s, i):
 	for j in RECIPE[i]:
 		if s.pantry[j] <= 0: return j
@@ -78,6 +79,9 @@ func receive(s):
 	add_stock(s, pack[2])
 	for j in 4:
 		if pack[2][j]: s.pantry[j] += s.skills[14]
+	if s.furnishing>=0:
+		s.furniture[s.furnishing]=-1
+		s.furnishing=-1
 	s.carrier = 0
 	s.shipment = -1
 	s.delivery_count += 1
@@ -95,6 +99,7 @@ func hire(s, k):
 	s.crew[k] = 1
 	return member[0] + " gehört jetzt zum Team"
 func brew(s, i):
+	if i>=4 and !s.licences[i-4]: return "Rezept zuerst freischalten"
 	if i == 3 and !s.oven: return "Kontaktgrill fehlt"
 	if s.jobs[i] > 0:
 		if i >= 2 or s.attempt[i]: return "Wird bereits zubereitet"
@@ -114,7 +119,7 @@ func brew(s, i):
 	s.attempt[i] = false
 	return game.get_ref().FOOD[i] + " in Arbeit"
 func income(s, w):
-	return game.get_ref().PRICE[w] + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
+	return game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
 func sell(s, auto):
@@ -126,6 +131,7 @@ func sell(s, auto):
 	var amount = g.offer()
 	for item in items:
 		s.stock[item] -= 1
+		if item>=4: s.special_sales[item-4]+=1
 		if s.selects[item] > 0:
 			s.selects[item] -= 1
 			s.quality += 1
@@ -134,7 +140,7 @@ func sell(s, auto):
 	g.guests.record(s, w)
 	s.daily += 1
 	s.last = s.time
-	s.requested=randi_range(0,3 if s.oven else 2)
+	s.requested=RangeShop.available(s).pick_random()
 	s.arrive=s.time+interval(s)+randf_range(3.,16.)
 	if !auto:
 		s.manual += 1
@@ -164,6 +170,7 @@ func sell(s, auto):
 		return "Schicht geschafft!   +%d € Bonus" % reward
 	return "Serviert   +%d €" % amount
 func action(s, i, actor = 1):
+	if i>=80: return RangeShop.action(self,s,i,actor)
 	if i>=72 and i<78:
 		var id=i-72
 		var project=PLANS[id]
@@ -187,6 +194,10 @@ func action(s, i, actor = 1):
 		var value=clampi(s.layout[j]+(1 if i%2 else -1),-3,2)
 		var p=Vector2((-1 if j%2==0 else 1)*(4.+value*.25),1.32 if j<2 else 4.37)
 		var game_node=game.get_ref()
+		for id in 6:
+			if s.furniture[id]>=0:
+				var pos=RangeShop.point(s,id)
+				if abs(p.x-pos.x)<.96 and abs(p.y-pos.y)<1.43: return "Erst die Deko umstellen"
 		var positions=[game_node.pos]
 		for pose in game_node.poses.values(): positions.append(pose[0])
 		for pt in positions:

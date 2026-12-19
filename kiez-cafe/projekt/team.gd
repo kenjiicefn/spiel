@@ -26,8 +26,15 @@ func crate(node):
 	for j in 3: c.box(Vector3(0.19 + j * 0.03, 0.25, 0.28), Vector3(0.018, 0.1, 0.011), "3e4835")
 	c.finish()
 	c.shade(0, 0, 1.67, 1.22)
+var specials=[]
 var brew_heads=[]
 func _ready():
+	for j in 4:
+		var plate=Node3D.new()
+		add_child(plate)
+		plate.position=Vector3(.34+j*.265,1.05,-1.269)
+		preload("res://viertel.gd").pastry(plate,j)
+		specials.append(plate)
 	for i in 2:
 		var head=preload("res://extraction.gd").new()
 		add_child(head)
@@ -99,6 +106,7 @@ func _ready():
 		Craft.new(bar).box(Vector3.ZERO, Vector3(0.27, 0.006, 0.018), "ffbc5a", Vector3.ZERO, true)
 
 func update(s, b, dt, w):
+	for j in 4: specials[j].visible=s.stock[j+4]>0
 	for i in 2: brew_heads[i].animate(s.jobs[i],s.lengths[i],s.time,s.stock[i]>0)
 	var t = s.time - s.pickup if s.pickup >= 0 else -1.0
 	carry.visible = t >= b.TRIP
@@ -122,7 +130,7 @@ func update(s, b, dt, w):
 				var dir = b.path_at(t + 0.08 if t < b.TRIP else b.TRIP * 2 - t - 0.08) - goal
 				angle = atan2(dir.x, dir.z)
 		if i == 1:
-			goal = Vector3([-2.7, 0.15, 2.72, 3.65][w], 0, -3.39)
+			goal = Vector3([-2.7, 0.15, 2.72, 3.65][2 if w>=4 else w], 0, -3.39)
 			angle = PI
 		var moving = a.position.distance_to(goal) > 0.084
 		if !a.visible or i == 0: a.position = goal

@@ -276,6 +276,10 @@ func _ready():
 
 var terrace = Node3D.new()
 var water = []
+const District=preload("res://viertel.gd")
+const Catalog=preload("res://sortiment.gd")
+var objects=[]
+var hands=[]
 func city():
 	box(0, - 0.165, 14, 160, 0.2, 110, "484847")
 	for x in range(-60, 61):
@@ -330,7 +334,7 @@ func city():
 		for j in 3:
 			box(x, 3 + j * 3, 40, 12.35, 0.2, 12, C)
 			for k in 9: box(x + sign(24 - x) * 6, 1.55 + j * 3, 28 + k * 2, 0.18, 2, 1.37, "34454b")
-	facade(24, -30, -1, "DEPOT   /   RÖSTEREI", 4)
+	facade(24, -32, -1, "DEPOT   /   RÖSTEREI", 4)
 	for x in range(7, 42, 2):
 		for z in range(23, 46, 2): box(x, - 0.059, z, 1.99, 0.11, 1.99, "c3b39c" if (x + z) % 4 else "afa592")
 	for x in [9, 39]:
@@ -350,25 +354,16 @@ func city():
 			plant(x, z, 0, 1.4)
 			block(x, z, 0.68, 0.68)
 	for z in [27, 36]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
-	pole(24, 0.23, 31, 5.6, 0.47, "8a8176")
-	pole(24, 0.47, 31, 5.76, 0.13, "d6bf97")
-	pole(24, 0.54, 31, 5.27, 0.045, "468d99")
-	pole(24, 1.03, 31, 0.67, 1.1, "b89168")
-	pole(24, 1.54, 31, 2.3, 0.19, "c7b18b")
-	pole(24, 1.65, 31, 2.12, 0.04, "5495a0")
-	for j in 14:
-		var v = Vector3(sin(j * 0.449), 0, cos(j * 0.449))
-		for k in 7:
-			var p = Vector3(24, 1.65, 31) + v * (1.0 + k * 0.129) - Vector3.UP * 0.022 * k * k
-			g.rod(p, Vector3(24, 1.65, 31) + v * (1.0 + (k + 1) * 0.129) - Vector3.UP * 0.022 * (k + 1) * (k + 1), 0.04, "afe0e6")
-		water.append(gift_drop(v))
+	District.fountain(self)
+	supermarket()
+	for i in 6: objects.append(District.furniture(self,i))
 	block(24, 31, 5.3, 5.3)
 	for x in [-36,42]:
 		box(x,1.,21.12,2.4,2.,.72,B)
 		box(x,1.51,20.72,2.21,.69,.11,K)
 		signpost("WESTEND   /   BOHNEN" if x<0 else "OSTTOR   /   MILCH",x,1.51,20.63,.148,PI)
 		block(x,21.12,2.4,.72)
-	for x in [-24, -12, 0, 24]:
+	for x in [-24, -12, 0]:
 		var z = -29.37 if x == 24 else 21.41
 		box(x, 0.84, z, 0.76, 1.7, 0.3, "244939")
 		signpost("LIEFERUNG", x, 1.28, z + (0.17 if x == 24 else - 0.17), 0.093, 0 if x == 24 else PI)
@@ -590,7 +585,11 @@ func vehicle(i):
 
 func _process(_dt):
 	var t = Time.get_ticks_msec() * 0.001
-	for j in water.size(): water[j].scale.y = 0.14 + 0.095 * sin(t * 9 + j)
+	for j in water.size():
+		var phase=fposmod(t*1.9+j*.373,1.)
+		var d=Vector3(sin(j*TAU/14),0,cos(j*TAU/14))
+		water[j].position=Vector3(24,1.567+.74*phase-1.79*phase*phase,31)+d*(1.11+.8*phase)
+		water[j].scale=Vector3(.052,.085,.052)
 	for i in cars.size():
 		var s = 1 if i % 2 else -1
 		cars[i].position = Vector3(wrapf(t * 6.2 + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, 14 + s * 1.97)
@@ -609,6 +608,8 @@ func allowed(p):
 	if terrace.visible and abs(p.y - 7.23) < 1.26:
 		for x in [3, 7, 10]:
 			if abs(p.x - x) < 0.8: return false
+	for obj in objects:
+		if obj.visible and p.distance_squared_to(Vector2(obj.position.x,obj.position.z))<.32: return false
 	for node in furnishings:
 		var centre=node.get_meta("centre",Vector2(100,100))
 		if abs(p.x-centre.x)<.8 and abs(p.y-centre.y)<1.305: return false
@@ -652,6 +653,13 @@ func lounge():
 		ink.set_shader_parameter("offset", z)
 		art.material_override = ink
 		add_child(art)
+		for side in [-1,1]:
+			box(-5.742,2.15,z+.62*side,.091,1.56,.058,"945e34")
+			box(-5.742,2.15+.757*side,z,.091,.054,1.27,"945e34")
+			box(-5.692,2.15,z+.62*side,.014,1.55,.014,"d4ab65")
+		for i in 3:
+			var d=.18+i*.06
+			g.shape("ball",Vector3(-5.741,1.775+i*.076,z-.25+i*.23),Vector3(.096,d,.48),["173932","295548","496b51"][i],Vector3(-.25,0,0))
 		box(-5.67, 3.21, z, 0.28, 0.053, 0.85, "987546")
 		spot(-5.26, 3.18, z, -43, 90, 1.5)
 	box(-5.82, 0.52, 0.5, 0.16, 1.04, 11, "422b22")
@@ -791,6 +799,7 @@ func street_details():
 			block(x, z, 2.55, 1.4)
 
 func business(s, b, w, food, order_name, total):
+	for j in hands.size(): hands[j].rotation.z=-TAU*s.minute/[720.,60.][j]
 	var hour=clampf((s.minute-480.)/720.,0.,1.)
 	daylight.rotation_degrees=Vector3(-19.-sin(hour*PI)*32.,-44.+hour*96.,0)
 	var look = [s.brand, s.theme, s.evening, s.strings, s.open]
@@ -827,9 +836,17 @@ func business(s, b, w, food, order_name, total):
 
 func arrange(s,guests):
 	zones=[s.permits[0],s.permits[1]]
-	var key=str(s.layout)+str(zones)
+	var key=str(s.layout)+str(zones)+str(s.furniture)+str(s.free_pos)+str(s.turns)
 	if key==layout_key: return
 	layout_key=key
+	for i in objects.size():
+		var loc=s.furniture[i]
+		var n=objects[i]
+		n.visible=loc>=0
+		if loc>=0:
+			var pt=Catalog.point(s,i)
+			n.position=Vector3(pt.x,0,pt.y)
+			n.rotation.y=[PI,PI,PI/2,-PI/2,PI/2,-PI/2,0.][loc]+s.turns[i]*PI/2
 	for j in 4:
 		var index=[0,2,1,3][j]
 		var side=-1 if j<2 else 1
@@ -838,3 +855,55 @@ func arrange(s,guests):
 		furnishings[j].set_meta("centre",point)
 		guests.TABLES[index]=point
 		guests.dishes[index].position.x=point.x
+
+func supermarket():
+	# Continue the side street straight into the central aisle.
+	for i in 12:
+		for j in 10: box(18.5+i,-.008,-20.5-j,.99,.027,.99,"bbb5a2" if (i+j)%2 else "c3c0ae")
+	box(24,4,-25,12.2,.22,10.18,K)
+	box(24,3.38,-20,12.1,1.08,.24,B)
+	signpost("D E P O T    /    SUPERMARKT",24,3.39,-19.855,.354)
+	box(24,1.96,-29.89,12,3.93,.19,B)
+	for side in [-1,1]:
+		var edge=24+side*5.96
+		box(edge,1.98,-25,.14,4,10,C)
+		block(edge,-25,.14,10)
+		glass(24+side*3.59,1.42,-20,4.76,2.84,.045)
+		block(24+side*3.59,-20,4.76,.08)
+		for j in 4: pole(24+side*(1.2+j*1.58),1.42,-20,.086,2.84,K)
+		for col in [2.05,4.9]:
+			var a=24+side*col
+			box(a,.88,-24.76,.59,1.76,5.58,B)
+			block(a,-24.76,.78,5.58)
+			for j in 4:
+				var y=.112+j*.449
+				box(a,y,-24.76,.86,.053,5.62,C)
+				for k in 21:
+					var z=-27.32+k*.255
+					var id=(floori(k/7.)*2+j%2)
+					for face in [-1,1]:
+						var u=a+face*.34
+						var rot=Vector3(0,face*PI/2,0)
+						if id>=2:
+							g.shape("bag"+str(id),Vector3(u,y+.028,z),Vector3(.207,.351,.156),"ffffff",rot)
+						else:
+							box(u,y+.188,z,.151,.32,.161,"e8e4d7")
+							g.shape("pack"+str(id),Vector3(u+.076*face,y+.188,z),Vector3(.161,.32,1),"ffffff",rot)
+							pole(u,y+.36,z,.059,.03,B)
+			box(a,3.76,-24.76,.198,.064,6.53,"fff2da",true)
+		lamp(24+side*2.7,3.35,-24.76,2.5,7)
+		signpost("FRISCHE" if side<0 else "BACKZUTATEN",24+side*3.47,2.52,-29.77,.249)
+		for j in 3:
+			var a=24+side*(2.33+j*1.21)
+			box(a,.53,-29.25,1.16,1.05,.81,W)
+			block(a,-29.25,1.16,.81)
+			for k in 6:
+				for l in 4: g.ball(Vector3(a-.46+k*.185,1.06,-29.54+l*.186),Vector3.ONE*.185,["ad3023","e9982f","87973b"][j])
+	box(24,.52,-28.41,3.18,1.04,.83,B)
+	box(24,1.04,-28.41,3.25,.061,.9,C)
+	block(24,-28.41,3.18,.83)
+	box(24,1.41,-28.39,.67,.4,.056,K)
+	pole(24,1.18,-28.39,.063,.27,K)
+	signpost("EINKAUF",24,1.41,-28.35,.088)
+	signpost("KASSE    /    ABHOLUNG",24,2.55,-29.77,.189)
+	lamp(24,3.11,-28.11,1.5,5)

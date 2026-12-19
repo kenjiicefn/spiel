@@ -2,10 +2,11 @@ extends Node3D
 const City = preload("res://city.gd")
 const Human = preload("res://person.gd")
 const FONT = preload("res://fonts/nunito.ttf")
-const FOOD = ["Espresso", "Latte", "Croissant", "Toast"]
-const PRICE = [4, 6, 5, 8]
-const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -29.37), Vector2(14, 43.36), Vector2(24, 43.36), Vector2(34, 43.36), Vector2(-1.72, 6.68), Vector2(4.94, -9.13)]
-const NAMES = ["Espressomaschine", "Milchkaffee", "Backofen", "Kasse", "Verwaltung", "Kino Nova", "Blumen", "Buchhaus", "Depot", "Obsthof", "Rösterei", "Backstube", "Paket aufnehmen", "Lagerregal"]
+const RangeShop=preload("res://sortiment.gd")
+const FOOD = ["Espresso", "Latte", "Croissant", "Toast","Donut","Muffin","Beerentorte","Mokka-Tarte"]
+const PRICE = [4, 6, 5, 8, 8, 10, 14, 17]
+const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -27.99), Vector2(14, 43.36), Vector2(24, 43.36), Vector2(34, 43.36), Vector2(-1.72, 6.68), Vector2(4.94, -9.13)]
+const NAMES = ["Espressomaschine", "Milchkaffee", "Backofen", "Kasse", "Verwaltung", "Kino Nova", "Blumen", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Paket aufnehmen", "Lagerregal"]
 var city = City.new()
 var cam = Camera3D.new()
 var ui = CanvasLayer.new()
@@ -53,6 +54,7 @@ var launch_online = false
 var previous = ""
 func _ready():
 	state.merge(biz.defaults())
+	RangeShop.migrate(state)
 	original = state.duplicate(true)
 	add_child(city)
 	city.add_child(team)
@@ -166,6 +168,7 @@ func start(net):
 		var old = Profiles.load_slot(slot)
 		if !old.is_empty():
 			state.merge(old, true)
+			RangeShop.migrate(state)
 			if !old.has("skills"): Progress.migrate(state)
 			if !old.has("pantry"):
 				var qty = maxi(0, old.get("raw", 16))
@@ -208,11 +211,12 @@ func send(i):
 @rpc("any_peer", "reliable")
 func ask(i: int):
 	var id = multiplayer.get_remote_sender_id()
-	if !host or !poses.has(id) or i < 0 or (i > 47 and i not in [78,79]): return
+	if !host or !poses.has(id) or i < 0 or (i > 47 and i not in [78,79,84,85,86,87,88,89,90]): return
 	var k = [0, 1, 2, 2, 3, -1, -1, -1, -1, -1, -1, -1, job()[0], -1, 9, 10, 11, 12][i] if i < 18 else -1
 	if i in [78,79]:
 		if poses[id][0].distance_to(Vector2(-36 if i==78 else 42,20.7))<2.6: message.rpc_id(id,order(i,id))
 		return
+	if i>=84 and i<=90: k=2 if i<88 else 8
 	if i == 46: k = 13
 	if i >= 30 and i <= 40:
 		if poses[id][0].distance_to(guests.TABLES[i - 30]) < 2.6: message.rpc_id(id, order(i, id))
@@ -363,7 +367,7 @@ func _process(dt):
 			hint.text = ("Paket einräumen" if target == 13 and carrying else NAMES[target]) + ("   ·   " + order_name() + " servieren" if target == 3 and state.open and state.time>=state.arrive else "")
 	if playing and host and (page not in ["pause", "options"] or online):
 		state.time += dt
-		for i in 4:
+		for i in FOOD.size():
 			if state.jobs[i] > 0:
 				state.jobs[i] -= dt
 				if state.jobs[i] <= 0:
@@ -424,7 +428,7 @@ func job():
 	var n = int(state.runs)
 	if n < RUNS.size(): return RUNS[n]
 	var next = RUNS[(n * 5 + 1) % RUNS.size()].duplicate()
-	next[1] = n % (4 if state.oven else 3)
+	next[1] = state.get("next_product",n % 3)
 	next[2] = 3 + n % 5
 	next[3] = next[2] * (PRICE[next[1]] + 6) + 10
 	next[4] = "Stammkunde  ·  Auftrag %d" % (n + 1)
@@ -440,6 +444,8 @@ func trade(i):
 		state.money += task[3]
 		state.sales += task[3]
 		state.runs += 1
+		var products=RangeShop.available(state)
+		state.next_product=products[state.runs%products.size()]
 		save()
 		return "Geliefert   +%d €   ·   Neuer Auftrag im Stadtplan" % task[3]
 	var k = i - 14
@@ -450,7 +456,7 @@ func trade(i):
 	return GOODS[k] + " gekauft"
 var neighbours = []
 func fill_market():
-	for i in 13:
+	for i in 14:
 		var actor = Human.new()
 		city.add_child(actor)
 		actor.build(i + 13)
@@ -460,7 +466,10 @@ func walk_market(dt):
 		var actor = neighbours[i]
 		var point = Vector3.ZERO
 		var angle = PI
-		if i < 3:
+		if i == 13:
+			point=Vector3(24.47,0,-29.28)
+			angle=0
+		elif i < 3:
 			point = Vector3(14 + i * 10, 0, 44.65)
 		elif i < 6:
 			point = Vector3(15 + (i - 3) * 10, 0, 42.45)
@@ -472,7 +481,7 @@ func walk_market(dt):
 			angle = a + PI * 0.5
 		actor.position = point
 		actor.rotation.y = angle
-		actor.walk(dt, 0.76 if i >= 6 else 0.0)
+		actor.walk(dt, 0.76 if i >= 6 and i<13 else 0.0)
 
 func deliver(station):
 	if job()[0] == station: send(12)
@@ -490,12 +499,17 @@ func preview():
 	state.sold=35
 	state.day=6
 	state.money=345
-	menu("projects")
-	await frame("Projekte")
-	menu("buy")
-	screens.change_cart(1,2)
-	screens.change_cart(2,1)
-	await frame("Bestellen")
+	state.licences=[true,true,false,false]
+	state.furniture=[0,1,2,-2,3,-2]
+	menu("recipes")
+	await frame("Rezepte")
+	menu("atelier")
+	await frame("Wohnstudio")
+	menu("plan")
+	await frame("Grundriss")
+	for j in 4:
+		state.licences[j]=true
+		state.stock[j+4]=1
 	resume()
 	playing=false
 	ui.hide()
@@ -503,13 +517,11 @@ func preview():
 	state.lengths[0]=2.
 	team.update(state,biz,.01,0)
 	for view in [
-		[Vector3(1.38,1.57,3.8),Vector3(-1.55,1.43,-2.36),"Gastraum"],
-		[Vector3(-2.39,1.37,2.38),Vector3(-4,.68,1.32),"Sitzplatz"],
-		[Vector3(-.12,1.59,-2.01),Vector3(-.64,1.33,-1),"Kasse"],
-		[Vector3(4.5,1.55,-7.42),Vector3(4.8,1.13,-9.6),"Vorrat"],
-		[Vector3(24.6,1.66,41.4),Vector3(24,1.08,43.9),"Laden"],
-		[Vector3(19,1.64,30),Vector3(24,1.8,37),"Markt"],
-		[Vector3(-2.46,1.57,-3.28),Vector3(-2.7,1.42,-4.18),"Barista"]]:
+		[Vector3(.68,1.52,-1.89),Vector3(.72,1.09,-1.26),"Sortiment"],
+		[Vector3(19.8,1.73,26.3),Vector3(24,1.29,31),"Brunnen"],
+		[Vector3(24,1.66,-20.3),Vector3(24.4,1.33,-27),"Supermarkt"],
+		[Vector3(1.87,1.6,.68),Vector3(-1.85,1.27,4.62),"Deko"],
+		[Vector3(22.13,1.71,-14.5),Vector3(24,1.61,-20.2),"Depot"]]:
 		cam.position=view[0]
 		cam.look_at(view[1])
 		await frame(view[2])
