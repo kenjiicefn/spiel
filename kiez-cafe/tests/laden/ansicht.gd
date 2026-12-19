@@ -45,7 +45,7 @@ func run():
 	g._process(.01)
 	assert(s.extra[1][1]==Vector2(2,2))
 	assert(g.city.allowed(Vector2(8.45,-.22))==s.rear_kitchen)
-	if s.rear_kitchen: assert(!g.city.allowed(Vector2(8.45,-.22)+g.Ausbau.MOVE))
+	if s.rear_kitchen: assert(!g.city.allowed(Vector2(-2.35,-7.12)))
 	for j in 16: assert(g.city.allowed(Vector2(5.78,.5-j*.1)))
 	for j in 30: assert(g.city.allowed(Vector2(11.25,-.1-j*.1)))
 	for site in s.sites: assert(g.city.allowed(site+Vector2(0,.86)))

@@ -211,7 +211,7 @@ func allowed(p):
 	if passage.contains(p): return !wing.blocked(p)
 	if wing.right.visible:
 		if kitchen.blocked(p): return false
-		if kitchen.annex.visible and p.y< -5.49 and p.x<0 and p.x> -6:
+		if kitchen.annex.visible and p.y< -5.49 and p.x<0 and p.x> -9:
 			return kitchen.inside(p) and !wing.blocked(p)
 	if p.x< -90: return wing.bath.room.visible and absf(p.x+100)<2.13 and p.y> -0.65 and p.y<1.53
 	if wing.stairs.visible and wing.Plan.Stairs.inside(p): return wing.Plan.Stairs.allowed(p)

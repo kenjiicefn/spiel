@@ -12,7 +12,7 @@ func run():
 	assert(!c.allowed(Vector2(-5.15,-5)))
 	g.state.level=true
 	g.state.rear_kitchen=true
-	g.state.sites=g.Ausbau.SITES.map(func(p): return p+g.Ausbau.MOVE)
+	g.state.sites=g.Ausbau.SITES.map(func(p): return g.Ausbau.rear_site(p))
 	g.state.machines.fill(true)
 	g._process(.01)
 	assert(!c.allowed(Vector2(-5.15,-5.17)))
@@ -22,7 +22,7 @@ func run():
 	var p=Vector2(-5.15,-2.5)
 	assert(!c.allowed(Vector2(-5.15,-15.58)))
 	assert(!c.allowed(Vector2(11.15,-5)))
-	for q in [Vector2(-5.15,-7.3),Vector2(-.65,-7.3),Vector2(-.65,-9.34),Vector2(-5.15,-9.34)]:
+	for q in [Vector2(-5.15,-8.6),Vector2(-8.25,-8.6),Vector2(-8.25,-14.4),Vector2(-8.25,-12.1),Vector2(-.65,-12.1)]:
 		for i in 151:
 			var v=p.lerp(q,i/150.)
 			assert(c.allowed(v),str(v))
