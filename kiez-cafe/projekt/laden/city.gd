@@ -1,5 +1,7 @@
 extends "res://stadt/strassenraum.gd"
 
+var kitchen=preload("res://laden/kueche.gd").new()
+
 func _ready():
 	rng.seed = 58
 	g = preload("res://kern/crafts.gd").new(self, true)
@@ -43,7 +45,9 @@ func _ready():
 		box(-5.7,1.04,z,.23,.053,width,W)
 	box(-6,3.29,2.85,.18,1.42,1.58,"305449")
 	box(-.9,2,-5,10.2,4,.2,"9c8270")
-	box(8.9,2,-5,6.2,4,.2,"9c8270")
+	box(8.1,2,-5,4.6,4,.2,"9c8270")
+	box(11.95,2,-5,.1,4,.2,"9c8270")
+	box(11.15,3.37,-5,1.5,1.26,.2,"9c8270")
 	box(5,3.35,-5,1.6,1.3,.2,"9c8270")
 	for x in [4.25,5.75]: box(x,1.36,-5,.11,2.72,.34,K)
 	box(5,2.69,-5,1.61,.14,.34,K)
@@ -195,11 +199,14 @@ func _ready():
 	box(6, 2, 0.5, 0.22, 4, 11, B)
 	for i in 58: box(5.87, 2, -4.87 + i * 0.19, 0.06, 4, 0.068, "815338")
 	wing.build(self)
-	preload("res://laden/kueche.gd").build(self)
+	kitchen.build(self)
 	street_lighting()
 
 func allowed(p):
-	if wing.right.visible and preload("res://laden/kueche.gd").blocked(p): return false
+	if wing.right.visible:
+		if kitchen.blocked(p): return false
+		if kitchen.annex.visible and p.y<=-4.7 and p.x>9.5:
+			return kitchen.inside(p) and !wing.blocked(p)
 	if p.x< -90: return wing.bath.room.visible and absf(p.x+100)<2.13 and p.y> -0.65 and p.y<1.53
 	if wing.stairs.visible and wing.Plan.Stairs.inside(p): return wing.Plan.Stairs.allowed(p)
 	if p.x>90:
@@ -355,6 +362,7 @@ func business(s, b, w, food, order_name, total):
 # Keep the real placement data and the mesh in sync before sync_extra runs.
 var showroom_layout
 func arrange(s,guests):
+	kitchen.refresh(s)
 	if get_parent().get("shot")==true and !is_same(showroom_layout,s.extra):
 		showroom_layout=s.extra
 		if s.extra.size()>=2 and s.extra[0]==[14,Vector2(-1.84,4.14),0,-1] and s.extra[1]==[14,Vector2(1.94,2.52),0,-1]:
