@@ -33,12 +33,40 @@
    "head_sha": "aa0d9db9d749f5b70b6f756de5b7b5fc7e48f9da",
    "display_title": "Stadt · Treppenausschnitt unter dem Lager",
    "created_at": "2026-12-19T23:09:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17334799606,
+    "size_in_bytes": 45343326,
+    "expires_at": "2027-01-18T23:10:09Z",
+    "created_at": "2026-12-19T23:10:12Z"
+   }
+  },
+  {
+   "id": 50551949709,
+   "run_number": 57,
+   "head_branch": "team/stadt",
+   "head_sha": "aa0d9db9d749f5b70b6f756de5b7b5fc7e48f9da",
+   "display_title": "Stadt · Treppenausschnitt unter dem Lager",
+   "created_at": "2026-12-19T23:09:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17334454965,
+    "size_in_bytes": 45330500,
+    "expires_at": "2027-01-18T23:09:49Z",
+    "created_at": "2026-12-19T23:09:53Z"
+   }
   },
   {
    "id": 50551944060,
@@ -47,12 +75,19 @@
    "head_sha": "aa0d9db9d749f5b70b6f756de5b7b5fc7e48f9da",
    "display_title": "Bodenplatte am Kellertreppenlauf aussparen",
    "created_at": "2026-12-19T23:09:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17334874518,
+    "size_in_bytes": 45343325,
+    "expires_at": "2027-01-18T23:10:08Z",
+    "created_at": "2026-12-19T23:10:11Z"
+   }
   },
   {
    "id": 50551917888,
@@ -655,70 +690,7 @@
     "expires_at": "2027-01-18T22:51:46Z",
     "created_at": "2026-12-19T22:51:50Z"
    }
-  },
-  {
-   "id": 50550036372,
-   "run_number": 37,
-   "head_branch": "team/ausbau",
-   "head_sha": "35b02a02ac242967692081c76c0715088faf2a8b",
-   "display_title": "Ausbau · Hinterküche und offene Kellerbad-Schiebetür",
-   "created_at": "2026-12-19T22:49:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17335190437,
-    "size_in_bytes": 45330123,
-    "expires_at": "2027-01-18T22:51:14Z",
-    "created_at": "2026-12-19T22:51:18Z"
-   }
-  },
-  {
-   "id": 50550036372,
-   "run_number": 37,
-   "head_branch": "team/ausbau",
-   "head_sha": "35b02a02ac242967692081c76c0715088faf2a8b",
-   "display_title": "Ausbau · Hinterküche und offene Kellerbad-Schiebetür",
-   "created_at": "2026-12-19T22:49:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17333938917,
-    "size_in_bytes": 45322668,
-    "expires_at": "2027-01-18T22:50:29Z",
-    "created_at": "2026-12-19T22:50:33Z"
-   }
-  },
-  {
-   "id": 50550033682,
-   "run_number": 36,
-   "head_branch": "team/ausbau",
-   "head_sha": "35b02a02ac242967692081c76c0715088faf2a8b",
-   "display_title": "Hinterküche mit sechs Stellplätzen kaufen und Kellerbad beidseitig sc…",
-   "created_at": "2026-12-19T22:49:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17335051093,
-    "size_in_bytes": 45330123,
-    "expires_at": "2027-01-18T22:50:58Z",
-    "created_at": "2026-12-19T22:51:03Z"
-   }
   }
  ],
- "at": 1797721787995
+ "at": 1797721827521
 }
