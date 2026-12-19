@@ -43,6 +43,7 @@ func record(s,item,origin=Vector2.ZERO):
 		if j >= 4 and j < 8 and !s.level: continue
 		if not TABLES[j].is_finite(): continue
 		if j in [8,9,10] and !s.terrace: continue
+		if "table%d"%j in s.get("sitting",{}).values(): continue
 		if s.tables[j] < 0:
 			seat = j
 			s.tables[j] = seated_at
