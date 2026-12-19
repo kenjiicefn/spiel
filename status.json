@@ -27,12 +27,40 @@
    "head_sha": "f2abf02b3ea8b618394e039bd411ddf0ec7b9e42",
    "display_title": "NPC · Gäste tippen, essen und trinken, Jule wischt",
    "created_at": "2026-12-19T23:30:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17335837981,
+    "size_in_bytes": 45350079,
+    "expires_at": "2027-01-18T23:31:07Z",
+    "created_at": "2026-12-19T23:31:11Z"
+   }
+  },
+  {
+   "id": 50553963687,
+   "run_number": 76,
+   "head_branch": "team/npc",
+   "head_sha": "f2abf02b3ea8b618394e039bd411ddf0ec7b9e42",
+   "display_title": "NPC · Gäste tippen, essen und trinken, Jule wischt",
+   "created_at": "2026-12-19T23:30:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17335789777,
+    "size_in_bytes": 45333255,
+    "expires_at": "2027-01-18T23:30:42Z",
+    "created_at": "2026-12-19T23:30:45Z"
+   }
   },
   {
    "id": 50553955434,
@@ -41,12 +69,19 @@
    "head_sha": "f2abf02b3ea8b618394e039bd411ddf0ec7b9e42",
    "display_title": "NPC · Gäste tippen, essen und trinken, Jule wischt",
    "created_at": "2026-12-19T23:29:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17336387593,
+    "size_in_bytes": 45350079,
+    "expires_at": "2027-01-18T23:31:04Z",
+    "created_at": "2026-12-19T23:31:08Z"
+   }
   },
   {
    "id": 50553909642,
@@ -97,12 +132,19 @@
    "head_sha": "d6b69904f38dde6c783d27f631c00018f480afa8",
    "display_title": "Ausbau · Kellertreppe, Möbelscanner und weniger Bodenmüll",
    "created_at": "2026-12-19T23:29:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17335329608,
+    "size_in_bytes": 45347569,
+    "expires_at": "2027-01-18T23:30:47Z",
+    "created_at": "2026-12-19T23:30:51Z"
+   }
   },
   {
    "id": 50553812423,
@@ -523,70 +565,7 @@
     "expires_at": "2027-01-18T23:11:27Z",
     "created_at": "2026-12-19T23:11:31Z"
    }
-  },
-  {
-   "id": 50551949709,
-   "run_number": 57,
-   "head_branch": "team/stadt",
-   "head_sha": "aa0d9db9d749f5b70b6f756de5b7b5fc7e48f9da",
-   "display_title": "Stadt · Treppenausschnitt unter dem Lager",
-   "created_at": "2026-12-19T23:09:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17334799606,
-    "size_in_bytes": 45343326,
-    "expires_at": "2027-01-18T23:10:09Z",
-    "created_at": "2026-12-19T23:10:12Z"
-   }
-  },
-  {
-   "id": 50551949709,
-   "run_number": 57,
-   "head_branch": "team/stadt",
-   "head_sha": "aa0d9db9d749f5b70b6f756de5b7b5fc7e48f9da",
-   "display_title": "Stadt · Treppenausschnitt unter dem Lager",
-   "created_at": "2026-12-19T23:09:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17334454965,
-    "size_in_bytes": 45330500,
-    "expires_at": "2027-01-18T23:09:49Z",
-    "created_at": "2026-12-19T23:09:53Z"
-   }
-  },
-  {
-   "id": 50551944060,
-   "run_number": 56,
-   "head_branch": "team/stadt",
-   "head_sha": "aa0d9db9d749f5b70b6f756de5b7b5fc7e48f9da",
-   "display_title": "Bodenplatte am Kellertreppenlauf aussparen",
-   "created_at": "2026-12-19T23:09:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17334874518,
-    "size_in_bytes": 45343325,
-    "expires_at": "2027-01-18T23:10:08Z",
-    "created_at": "2026-12-19T23:10:11Z"
-   }
   }
  ],
- "at": 1797723043203
+ "at": 1797723083661
 }
