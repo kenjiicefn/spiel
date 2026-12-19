@@ -1,12 +1,5 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
-   "ref": "refs/heads/team/laden"
-  }
- ],
+ "refs": [],
  "runs": [
   {
    "id": 50555270368,
@@ -15,7 +8,7 @@
    "head_sha": "6378c0158f061e7d03a2a83ad8beeb8494c03297",
    "display_title": "Merge pull request #33 from kenjiicefn/team/laden",
    "created_at": "2026-12-19T23:43:39Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -497,49 +490,7 @@
     "expires_at": "2027-01-18T23:33:29Z",
     "created_at": "2026-12-19T23:33:33Z"
    }
-  },
-  {
-   "id": 50554215381,
-   "run_number": 78,
-   "head_branch": "team/stadt",
-   "head_sha": "bc8e750b7979ba63b21739e22b01c0f842ae5ef4",
-   "display_title": "Stadt · Boden am Treppenabgang aussparen",
-   "created_at": "2026-12-19T23:32:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17335914070,
-    "size_in_bytes": 45350101,
-    "expires_at": "2027-01-18T23:33:27Z",
-    "created_at": "2026-12-19T23:33:30Z"
-   }
-  },
-  {
-   "id": 50554212918,
-   "run_number": 77,
-   "head_branch": "team/stadt",
-   "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
-   "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-19T23:32:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17335903150,
-    "size_in_bytes": 45350105,
-    "expires_at": "2027-01-18T23:33:50Z",
-    "created_at": "2026-12-19T23:33:54Z"
-   }
   }
  ],
- "at": 1797723823266
+ "at": 1797723836149
 }
