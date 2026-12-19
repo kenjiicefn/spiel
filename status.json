@@ -1,6 +1,41 @@
 {
- "refs": [],
+ "refs": [
+  {
+   "ref": "refs/heads/team/ausbau"
+  },
+  {
+   "ref": "refs/heads/team/laden"
+  }
+ ],
  "runs": [
+  {
+   "id": 50556363680,
+   "run_number": 100,
+   "head_branch": "team/ausbau",
+   "head_sha": "6378c0158f061e7d03a2a83ad8beeb8494c03297",
+   "display_title": "Merge pull request #33 from kenjiicefn/team/laden",
+   "created_at": "2026-12-19T23:55:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50556359218,
+   "run_number": 99,
+   "head_branch": "team/laden",
+   "head_sha": "6378c0158f061e7d03a2a83ad8beeb8494c03297",
+   "display_title": "Merge pull request #33 from kenjiicefn/team/laden",
+   "created_at": "2026-12-19T23:55:20Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50555270368,
    "run_number": 98,
@@ -413,70 +448,7 @@
     "expires_at": "2027-01-18T23:35:31Z",
     "created_at": "2026-12-19T23:35:35Z"
    }
-  },
-  {
-   "id": 50554277028,
-   "run_number": 81,
-   "head_branch": "team/npc",
-   "head_sha": "05bd881d9e63d1d8bab57b4aaaac04cee378e706",
-   "display_title": "NPC · Gäste tippen, essen und trinken, Jule wischt",
-   "created_at": "2026-12-19T23:33:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17336322100,
-    "size_in_bytes": 45350375,
-    "expires_at": "2027-01-18T23:34:27Z",
-    "created_at": "2026-12-19T23:34:31Z"
-   }
-  },
-  {
-   "id": 50554277028,
-   "run_number": 81,
-   "head_branch": "team/npc",
-   "head_sha": "05bd881d9e63d1d8bab57b4aaaac04cee378e706",
-   "display_title": "NPC · Gäste tippen, essen und trinken, Jule wischt",
-   "created_at": "2026-12-19T23:33:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17336576314,
-    "size_in_bytes": 45333760,
-    "expires_at": "2027-01-18T23:33:50Z",
-    "created_at": "2026-12-19T23:33:54Z"
-   }
-  },
-  {
-   "id": 50554271848,
-   "run_number": 80,
-   "head_branch": "team/npc",
-   "head_sha": "05bd881d9e63d1d8bab57b4aaaac04cee378e706",
-   "display_title": "Untertasse beim Trinken auf dem Tisch lassen",
-   "created_at": "2026-12-19T23:33:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17336008696,
-    "size_in_bytes": 45350374,
-    "expires_at": "2027-01-18T23:34:11Z",
-    "created_at": "2026-12-19T23:34:14Z"
-   }
   }
  ],
- "at": 1797723903724
+ "at": 1797724533023
 }
