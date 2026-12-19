@@ -118,3 +118,23 @@ func refresh(s):
 		var width=clampf(s.pantry[j]/20.,.01,1.)*.144
 		bars[j].scale.x=width
 		bars[j].position.x=-.326+.17*j+width*.5
+
+# Fit the freestanding units once after placement or a furniture rebuild.
+# The shared model has a rear-offset pedestal intended for a single display.
+static func mount_terminals(extras):
+	for holder in extras:
+		if !holder.visible or holder.has_meta("stand_fitted") or !holder.get_child_count(): continue
+		var art=holder.get_child(0)
+		holder.set_meta("stand_fitted",true)
+		if !art.has_node("Back/Order") or !art.has_node("Front/Order"): continue
+		for part in art.get_children():
+			if !(part is MeshInstance3D): continue
+			var size=part.get_aabb().size
+			if !size.is_equal_approx(Vector3(.243,1.15,.12)): continue
+			# Keep the foot seated on the base, terminate inside the bottom bezel.
+			part.position=Vector3(0,.419,0)
+			part.scale.y=.756/size.y
+			var model=preload("res://produkte/barista.gd").new(art)
+			model.casing(Vector3(0,.756,0),Vector3(.302,.046,.128),.012,INK,.36)
+			model.casing(Vector3(0,.067,0),Vector3(.315,.036,.184),.012,INK,.36)
+			break
