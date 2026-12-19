@@ -47,9 +47,7 @@ func _ready():
 	box(-6,3.29,2.85,.18,1.42,1.58,"305449")
 	box(-.05,2,-5,8.5,4,.2,"9c8270")
 	box(-5.15,3.3,-5,1.7,1.4,.2,"9c8270")
-	box(8.1,2,-5,4.6,4,.2,"9c8270")
-	box(11.95,2,-5,.1,4,.2,"9c8270")
-	box(11.15,3.37,-5,1.5,1.26,.2,"9c8270")
+	box(8.9,2,-5,6.2,4,.2,"9c8270")
 	box(5,3.35,-5,1.6,1.3,.2,"9c8270")
 	for x in [4.25,5.75]: box(x,1.36,-5,.11,2.72,.34,K)
 	box(5,2.69,-5,1.61,.14,.34,K)
@@ -213,7 +211,7 @@ func allowed(p):
 	if passage.contains(p): return !wing.blocked(p)
 	if wing.right.visible:
 		if kitchen.blocked(p): return false
-		if kitchen.annex.visible and p.y<=-4.7 and p.x>9.5:
+		if kitchen.annex.visible and p.y< -5.49 and p.x<0 and p.x> -6:
 			return kitchen.inside(p) and !wing.blocked(p)
 	if p.x< -90: return wing.bath.room.visible and absf(p.x+100)<2.13 and p.y> -0.65 and p.y<1.53
 	if wing.stairs.visible and wing.Plan.Stairs.inside(p): return wing.Plan.Stairs.allowed(p)

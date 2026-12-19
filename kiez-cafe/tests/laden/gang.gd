@@ -20,7 +20,9 @@ func run():
 	gate.toggle(g.pos)
 	gate._process(1.)
 	var p=Vector2(-5.15,-2.5)
-	for q in [Vector2(-5.15,-15.58),Vector2(8.86,-15.58),Vector2(8.86,-9.34),Vector2(11.13,-9.34)]:
+	assert(!c.allowed(Vector2(-5.15,-15.58)))
+	assert(!c.allowed(Vector2(11.15,-5)))
+	for q in [Vector2(-5.15,-7.3),Vector2(-.65,-7.3),Vector2(-.65,-9.34),Vector2(-5.15,-9.34)]:
 		for i in 151:
 			var v=p.lerp(q,i/150.)
 			assert(c.allowed(v),str(v))
