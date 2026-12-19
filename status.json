@@ -9,6 +9,34 @@
  ],
  "runs": [
   {
+   "id": 50555270368,
+   "run_number": 98,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "6378c0158f061e7d03a2a83ad8beeb8494c03297",
+   "display_title": "Merge pull request #33 from kenjiicefn/team/laden",
+   "created_at": "2026-12-19T23:43:39Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50555257245,
+   "run_number": 97,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7421b6033232ed058728032b56d9bf8b67395f85",
+   "display_title": "Merge pull request #32 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-19T23:43:30Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50555102598,
    "run_number": 96,
    "head_branch": "team/laden",
@@ -513,5 +541,5 @@
    }
   }
  ],
- "at": 1797723809524
+ "at": 1797723823266
 }
