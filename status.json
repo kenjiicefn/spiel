@@ -1,28 +1,48 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
-   "ref": "refs/heads/team/interface"
-  },
-  {
-   "ref": "refs/heads/team/kern"
-  },
-  {
-   "ref": "refs/heads/team/laden"
-  },
-  {
-   "ref": "refs/heads/team/npc"
-  },
-  {
-   "ref": "refs/heads/team/spielsystem"
-  },
-  {
-   "ref": "refs/heads/team/stadt"
-  }
- ],
+ "refs": [],
  "runs": [
+  {
+   "id": 50554620039,
+   "run_number": 90,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8b42f073eeeef21a15475cf88e5890754418d65b",
+   "display_title": "Merge pull request #30 from kenjiicefn/team/npc",
+   "created_at": "2026-12-19T23:36:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50554609603,
+   "run_number": 89,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "9c7477c6e2d189025cec9bd03a811e3755efe4d5",
+   "display_title": "Merge pull request #29 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-19T23:36:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50554597848,
+   "run_number": 88,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ff8f114f44eb8c39e9b0747c53f25e4be8c044c1",
+   "display_title": "Merge pull request #31 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-19T23:36:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50554587614,
    "run_number": 87,
@@ -30,7 +50,7 @@
    "head_sha": "c6461cf5af2847d5ddc229ede036fe0315231f2c",
    "display_title": "Merge pull request #28 from kenjiicefn/team/kern",
    "created_at": "2026-12-19T23:36:15Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -603,70 +623,7 @@
     "expires_at": "2027-01-18T23:24:16Z",
     "created_at": "2026-12-19T23:24:20Z"
    }
-  },
-  {
-   "id": 50553115222,
-   "run_number": 66,
-   "head_branch": "team/laden",
-   "head_sha": "dfce3fd9b47a67f651ab73082a17021f9e8ab30d",
-   "display_title": "Laden · Versteckte Küchentür hinten links und separater Gang",
-   "created_at": "2026-12-19T23:21:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17336376033,
-    "size_in_bytes": 45335556,
-    "expires_at": "2027-01-18T23:22:15Z",
-    "created_at": "2026-12-19T23:22:19Z"
-   }
-  },
-  {
-   "id": 50553115222,
-   "run_number": 66,
-   "head_branch": "team/laden",
-   "head_sha": "dfce3fd9b47a67f651ab73082a17021f9e8ab30d",
-   "display_title": "Laden · Versteckte Küchentür hinten links und separater Gang",
-   "created_at": "2026-12-19T23:21:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17335408232,
-    "size_in_bytes": 45335285,
-    "expires_at": "2027-01-18T23:21:32Z",
-    "created_at": "2026-12-19T23:21:35Z"
-   }
-  },
-  {
-   "id": 50553109332,
-   "run_number": 65,
-   "head_branch": "team/laden",
-   "head_sha": "dfce3fd9b47a67f651ab73082a17021f9e8ab30d",
-   "display_title": "Laden · Versteckte Küchentür hinten links und separater Gang",
-   "created_at": "2026-12-19T23:20:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17335861707,
-    "size_in_bytes": 45335556,
-    "expires_at": "2027-01-18T23:22:05Z",
-    "created_at": "2026-12-19T23:22:09Z"
-   }
   }
  ],
- "at": 1797723383520
+ "at": 1797723409559
 }
