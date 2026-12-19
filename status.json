@@ -925,28 +925,7 @@
     "expires_at": "2027-01-18T22:04:05Z",
     "created_at": "2026-12-19T22:04:08Z"
    }
-  },
-  {
-   "id": 50545409858,
-   "run_number": 5,
-   "head_branch": "team/interface",
-   "head_sha": "851bb178b0fa33f6000bc06780e85a18e2e10df4",
-   "display_title": "Manuelle Kasse mit Sortiment, Bon und Gästestimmen",
-   "created_at": "2026-12-19T22:03:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17332528492,
-    "size_in_bytes": 44621692,
-    "expires_at": "2027-01-18T22:04:01Z",
-    "created_at": "2026-12-19T22:04:04Z"
-   }
   }
  ],
- "at": 1797720812450
+ "at": 1797720826537
 }
