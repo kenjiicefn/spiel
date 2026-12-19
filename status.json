@@ -33,12 +33,40 @@
    "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
    "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
    "created_at": "2026-12-19T23:10:41Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17336100108,
+    "size_in_bytes": 45343329,
+    "expires_at": "2027-01-18T23:12:02Z",
+    "created_at": "2026-12-19T23:12:06Z"
+   }
+  },
+  {
+   "id": 50552107573,
+   "run_number": 58,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
+   "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-19T23:10:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17335696256,
+    "size_in_bytes": 45330500,
+    "expires_at": "2027-01-18T23:11:27Z",
+    "created_at": "2026-12-19T23:11:31Z"
+   }
   },
   {
    "id": 50551949709,
@@ -669,28 +697,7 @@
     "expires_at": "2027-01-18T22:51:06Z",
     "created_at": "2026-12-19T22:51:10Z"
    }
-  },
-  {
-   "id": 50550099476,
-   "run_number": 39,
-   "head_branch": "team/kern",
-   "head_sha": "0e4a16bcd526fc6c896f39d7e5b8b8b16c34eec9",
-   "display_title": "Hindernisse überspringen, Ausgabe und Vitrine trennen und Zahlung öffnen",
-   "created_at": "2026-12-19T22:50:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17334363257,
-    "size_in_bytes": 45331875,
-    "expires_at": "2027-01-18T22:52:19Z",
-    "created_at": "2026-12-19T22:52:24Z"
-   }
   }
  ],
- "at": 1797721858928
+ "at": 1797721943427
 }
