@@ -27,7 +27,7 @@
    "head_sha": "d6b69904f38dde6c783d27f631c00018f480afa8",
    "display_title": "Ausbau · Kellertreppe, Möbelscanner und weniger Bodenmüll",
    "created_at": "2026-12-19T23:29:25Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -560,5 +560,5 @@
    }
   }
  ],
- "at": 1797722974882
+ "at": 1797722989768
 }
