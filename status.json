@@ -24,6 +24,34 @@
  ],
  "runs": [
   {
+   "id": 50554410607,
+   "run_number": 83,
+   "head_branch": "team/kern",
+   "head_sha": "68fde9e0b875050a77da87cd49d9760eff624ff2",
+   "display_title": "Kern · Leiser Betrieb und Armbewegungen der Gäste",
+   "created_at": "2026-12-19T23:34:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50554405535,
+   "run_number": 82,
+   "head_branch": "team/kern",
+   "head_sha": "68fde9e0b875050a77da87cd49d9760eff624ff2",
+   "display_title": "LAN-Türtest festhalten und Testweg hinter den Küchenpass legen",
+   "created_at": "2026-12-19T23:34:22Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50554277028,
    "run_number": 81,
    "head_branch": "team/npc",
@@ -44,12 +72,19 @@
    "head_sha": "05bd881d9e63d1d8bab57b4aaaac04cee378e706",
    "display_title": "Untertasse beim Trinken auf dem Tisch lassen",
    "created_at": "2026-12-19T23:33:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17336008696,
+    "size_in_bytes": 45350374,
+    "expires_at": "2027-01-18T23:34:11Z",
+    "created_at": "2026-12-19T23:34:14Z"
+   }
   },
   {
    "id": 50554222420,
@@ -640,5 +675,5 @@
    }
   }
  ],
- "at": 1797723254011
+ "at": 1797723269130
 }
