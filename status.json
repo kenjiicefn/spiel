@@ -24,6 +24,20 @@
  ],
  "runs": [
   {
+   "id": 50550229286,
+   "run_number": 42,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8feaccf7162be9f8059ac9c5b5e20e3210e4a649",
+   "display_title": "Merge pull request #18 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-19T22:51:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50550124214,
    "run_number": 41,
    "head_branch": "team/kern",
@@ -44,12 +58,40 @@
    "head_sha": "f34a1129a4604aed0b95f64822b83663978a939d",
    "display_title": "Direkt kassieren, offene Artikel und fehlende Zutaten anzeigen",
    "created_at": "2026-12-19T22:50:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17334269971,
+    "size_in_bytes": 45331876,
+    "expires_at": "2027-01-18T22:51:35Z",
+    "created_at": "2026-12-19T22:51:39Z"
+   }
+  },
+  {
+   "id": 50550102744,
+   "run_number": 40,
+   "head_branch": "team/interface",
+   "head_sha": "f34a1129a4604aed0b95f64822b83663978a939d",
+   "display_title": "Direkt kassieren, offene Artikel und fehlende Zutaten anzeigen",
+   "created_at": "2026-12-19T22:50:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17334278151,
+    "size_in_bytes": 45325124,
+    "expires_at": "2027-01-18T22:51:06Z",
+    "created_at": "2026-12-19T22:51:10Z"
+   }
   },
   {
    "id": 50550099476,
@@ -906,5 +948,5 @@
    "common": true
   }
  ],
- "at": 1797720696151
+ "at": 1797720715981
 }
