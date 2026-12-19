@@ -110,8 +110,12 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
+	var coffee=[]
+	if g.page in ["terminal","break"]: coffee=[s.get("hands",{}),s.get("counter_goods",[])]
+	if g.page=="coffee":
+		coffee=[open_drinks(),s.batch,s.get("hands",{}),s.get("counter_goods",[]),s.jobs[16]>0,s.jobs[17]>0]
 	var rest=ceili(g.energy_level()) if g.page=="break" else 0
-	return str([rest,s.jobs[0]>0,s.jobs[1]>0,s.requested,s.time>=s.arrive,s.get("record_id",0),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([coffee,rest,s.jobs[0]>0,s.jobs[1]>0,s.requested,s.time>=s.arrive,s.get("record_id",0),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var selected_machine=0
 var site_message=""
 func refresh():
@@ -516,7 +520,13 @@ func _draw():
 		text = ("Testgast   ·   " if g.lesson.active else "")+g.order_name()
 		var miss = g.biz.missing(s, w)
 		if wait > 0: text="Geöffnet"; info="Zeit für Vorbereitungen"
-		elif s.stock[w] > 0: info = "Bereit   ·   An der Kasse servieren"
+		elif s.stock[w] > 0:
+			info="Bereit   ·   An der Kasse servieren"
+			if s.has("counter_goods"):
+				for item in g.basket():
+					if item not in s.counter_goods:
+						info=g.FOOD[item]+" aufnehmen"
+						break
 		elif s.jobs[w] > 0: info = "Zubereitung   ·   %.1f s" % s.jobs[w]
 		elif miss >= 0:
 			info = B.ING[miss] + " fehlt   ·   Cafébüro"
@@ -531,6 +541,10 @@ func _draw():
 	tag(48, 31, 244, 41, text, PAPER, clampi(int(410.0/maxi(1,text.length())),13,25))
 	tag(48, 75, 324, 33, info, col, 17)
 	if s.open and wait<=0: tag(299, 35, 89, 34, "%d €" % g.offer(), GOLD, 21)
+	var hand=s.get("hands",{}).get(g.multiplayer.get_unique_id(),-1)
+	if hand>=0:
+		draw_style_box(style(INK,6),Rect2(475,646,490,48))
+		tag(489,650,470,40,g.FOOD[hand]+"   ·   An die Theke   /   Q zurück",PAPER,17)
 	if g.has_method("energy_level") and !g.lesson.active:
 		var energy=g.call("energy_level")
 		var tint=GOLD if energy<25 else MINT
@@ -975,41 +989,61 @@ func till():
 	btn("Bar kassieren",890,571,196,76,checkout_ticket.bind(4),GOLD,18,!ok)
 	btn("Karte",1100,571,199,76,checkout_ticket.bind(180),GREEN,18,!ok)
 
+func open_drinks():
+	var s=g.state
+	var items=[]
+	if !s.open or s.time<s.arrive: return items
+	for slot in 4:
+		if slot>0 and (s.time<s.arrive+slot or g.Lounge.active(s,slot).is_empty()): break
+		var id=g.Lounge.item(s,slot)
+		if id<0: break
+		items.append(id)
+		var n=s.sold+slot
+		if n>=5 and n%3==2:
+			items.append(n%2 if id>=2 else (3 if s.oven and n%2 else 2))
+	return items
+
+func one_coffee(id):
+	g.send(181+id*3)
+	if g.lesson.active: g.resume()
+
 func drink_menu():
 	var s=g.state
-	var order=g.basket() if s.open and s.time>=s.arrive else []
+	var order=open_drinks()
 	box(185,91,1070,628,"503627",14)
 	box(197,103,1046,604,BG,8)
 	txt("An der Kaffeemaschine",235,124,800,63,36).add_theme_font_override("font",SERIF)
 	btn("×",1148,127,54,49,g.resume,PAPER,25)
 	txt("Getränk",245,208,225,35,18,SOFT)
-	txt("Vorrat",483,208,102,35,18,SOFT)
-	txt("Noch nötig",606,208,141,35,18,SOFT)
+	txt("Fertig",483,208,102,35,18,SOFT)
+	txt("Noch brühen",606,208,141,35,18,SOFT)
 	txt("Zubereitung",794,208,390,35,18,SOFT)
 	for row in 4:
 		var id=[0,1,16,17][row]
 		var y=252+row*93
 		var pending=0
-		if id<2 and s.jobs[id]>0: pending=s.batch[id]*(2 if s.bulk else 1)
+		if s.jobs[id]>0:
+			if id<2: pending=s.batch[id]*(1 if s.get("single_brew",[false,false])[id] else (2 if s.bulk else 1))
+			else: pending=(2 if s.bulk else 1)+(2 if s.projects[5] else 0)
 		var need=maxi(0,order.count(id)-s.stock[id]-pending)
 		box(231,y,972,81,PAPER,6)
 		if need: box(231,y,6,81,GREEN,2)
-		txt(g.FOOD[id],247,y,220,81,23)
+		txt(g.FOOD[id],247,y,220,48,23)
+		txt("%d bestellt   /   %d laufen"%[order.count(id),pending],247,y+41,226,32,15,SOFT)
 		txt("× %d"%s.stock[id],484,y,102,81,21,SOFT)
 		box(605,y+17,128,47,GREEN if need else BG,5)
 		txt("× %d"%need,605,y+17,128,47,21,PAPER if need else SOFT,1)
 		if id>=16:
 			txt("Am Milchmixer" if s.machines[4] else "Milchmixer fehlt",794,y,380,81,19,SOFT)
-		elif s.jobs[id]>0:
-			txt("Brüht gerade",794,y,380,81,19,GREEN)
-		elif s.get("on_tray",[false,false])[id]:
-			btn("Tassen abstellen",789,y+13,385,55,cook.bind(id),GOLD)
 		else:
-			for n in 3:
-				var count=(n+1)*(2 if s.bulk else 1)
-				var locked=g.lesson.active and (id!=0 or n>0)
-				btn("%d ×"%count,789+n*132,y+13,121,55,cook.bind(181+id*3+n),GREEN,19,locked)
-	txt("Die Menge rechts startet den Brühvorgang. Kaffee bleibt drei Spielstunden heiß.",242,633,941,44,18,SOFT)
+			var full=s.get("on_tray",[false,false])[id]
+			var locked=full or (g.lesson.active and (id!=0 or pending>0))
+			btn("Brühen +1" if !full else "Tasse voll",789,y+13,185,55,one_coffee.bind(id),GREEN,18,locked)
+			if g.has_method("pickup_menu"):
+				var free=s.stock[id]-s.get("hands",{}).values().count(id)-s.get("counter_goods",[]).count(id)
+				btn("Nehmen",984,y+13,190,55,g.pickup_menu.bind(id),GOLD,18,free<=0 or s.get("hands",{}).has(g.multiplayer.get_unique_id()))
+			elif full: btn("Abstellen",984,y+13,190,55,cook.bind(id),GOLD)
+	txt("Ein Klick pro Tasse. Fertige Getränke nehmen und an der Kasse abstellen.",242,633,941,44,18,SOFT)
 
 func record_menu():
 	box(301,87,838,636,"502f23",12)
@@ -1040,10 +1074,11 @@ func break_menu():
 		var id=ids[n]
 		var x=228+(n%4)*249
 		var y=225+floori(n/4.)*94
-		var off=s.stock[id]<=0 or ceili(g.energy_level())>=100
+		var free=s.stock[id]-s.get("hands",{}).values().count(id)-s.get("counter_goods",[]).count(id)
+		var off=free<=0 or ceili(g.energy_level())>=100
 		btn("",x,y,236,82,g.eat_portion.bind(id),PAPER,19,off)
 		txt(g.FOOD[id],x+12,y+6,218,36,17,INK)
-		txt("%d da   /   +%d Energie"%[s.stock[id],g.energy_gain(id)],x+12,y+40,216,30,15,SOFT)
+		txt("%d da   /   +%d Energie"%[maxi(0,free),g.energy_gain(id)],x+12,y+40,216,30,15,SOFT)
 	if ceili(g.energy_level())>=100: txt("Du bist ausgeruht.",231,684,764,36,18,GREEN)
 
 func counter_page(name):

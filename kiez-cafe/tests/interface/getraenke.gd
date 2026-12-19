@@ -4,7 +4,7 @@ func _initialize(): run.call_deferred()
 func rows(ui):
 	var result=[]
 	for node in ui.root.get_children():
-		if node is Label and node.position.x==247: result.append(node.text)
+		if node is Label and node.position.x==247 and node.size.y==48: result.append(node.text)
 	return result
 
 func run():
@@ -33,6 +33,20 @@ func run():
 			node.pressed.emit()
 			break
 	assert(s.jobs[1]>0 and s.jobs[0]<=0)
+	s.extra=[[14,Vector2(-2,3),0,-1],[14,Vector2(2,3),0,-1]]
+	s.requested=0
+	s.parallel_item=0
+	s.kiosk_tail=[1,0]
+	s.time=3.
+	assert(ui.open_drinks()==[0,0,1,0])
+	s.time=1.
+	assert(ui.open_drinks()==[0,0])
+	s.stock[0]=1
+	ui.refresh()
+	var missing=false
+	for node in ui.root.get_children():
+		if node is Label and node.position==Vector2(605,269): missing=node.text=="× 1"
+	assert(missing)
 	print("GETRAENKE OK")
 	g.queue_free()
 	quit()
