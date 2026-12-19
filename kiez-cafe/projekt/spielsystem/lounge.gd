@@ -175,6 +175,7 @@ static func update(g):
 static func purchase(g,id,peer,position):
 	var s=g.state
 	if !g.host or !s.open or !Catalog.available(s).has(id): return false
+	if peer==1 and s.snack_until>s.time: return false
 	if peer!=1 and g.terminal_orders.get(peer,0.)>s.time: return false
 	var nearby=false
 	for entry in s.extra:
@@ -228,9 +229,11 @@ static func page(ui):
 			if ui.dish in GROUPS[i][1]: ui.category=i
 	var selected=ui.dish
 	var total=g.biz.income(s,selected)
-	ui.box(82,42,1276,715,ui.INK,28)
-	ui.txt("Kiezkaffee",129,62,455,71,41,ui.PAPER)
-	ui.txt("SELBSTBESTELLUNG",415,80,330,38,16,ui.GOLD)
+	ui.box(82,42,1276,715,"503427",12)
+	ui.box(92,52,1256,695,"213e35",8)
+	ui.box(124,133,1191,2,"c49862",0)
+	ui.txt("Kiezkaffee",129,62,455,71,41,ui.PAPER).add_theme_font_override("font",preload("res://fonts/serif.ttf"))
+	ui.txt("Die kleine Pause",415,80,330,38,16,ui.GOLD)
 	ui.txt("Guthaben   %d €"%s.money,922,77,280,42,21,ui.MINT,2)
 	ui.btn("×",1256,70,58,51,g.resume,"285049",28)
 	for i in GROUPS.size():
@@ -253,15 +256,17 @@ static func page(ui):
 		ui.txt("%d verfügbar"%s.stock[id] if s.stock[id] else "Ausverkauft",167,y+34,304,29,15,ui.MINT if current else ui.SOFT)
 		ui.txt("%d €"%g.biz.income(s,id),525,y+9,110,47,22,ui.GOLD if current else ui.GREEN,2)
 		row+=1
-	ui.box(705,228,610,487,ui.PAPER,20)
+	ui.box(705,228,610,487,ui.PAPER,5)
+	for notch in 38: ui.box(714+notch*16,710,8,9,"213e35",4)
+	ui.box(738,595,544,2,"dfcfb3",0)
 	ui.box(722,243,576,237,"e6d9bf",15)
 	ui.showroom(selected,true)
 	ui.txt(g.FOOD[selected],738,486,416,58,32)
 	ui.txt("%d €"%total,1123,488,150,55,29,ui.GREEN,2)
-	ui.txt("1 Portion   ·   90 Sekunden lang 20 % schneller laufen",739,544,546,42,18,ui.SOFT)
+	ui.txt("Eine Portion  /  90 Sekunden lang 20 % schneller",739,544,546,42,18,ui.SOFT)
 	var reason=""
 	if !s.open: reason="Café geschlossen"
 	elif !s.stock[selected]: reason="Ausverkauft"
 	elif s.money<total: reason="Guthaben zu niedrig"
-	elif !g.host and g.guest_bonus_until>s.time: reason="Laufbonus aktiv"
-	ui.btn("Jetzt bestellen    ·    %d €"%total if reason=="" else reason,738,613,544,70,snack.bind(g,selected),ui.GREEN,22,reason!="")
+	elif (s.snack_until if g.host else g.guest_bonus_until)>s.time: reason="Laufbonus aktiv"
+	ui.btn("Für %d € bestellen"%total if reason=="" else reason,738,613,544,70,snack.bind(g,selected),ui.GREEN,22,reason!="")

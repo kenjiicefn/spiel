@@ -118,6 +118,7 @@ func brew(s, i):
 			s.precision[i] = true
 			return "Perfekte Extraktion   ·   +2 € beim Verkauf"
 		return "Standardextraktion   ·   Die Maschine läuft weiter"
+	if i<2 and s.on_tray[i]: return "Erst die fertigen Tassen abstellen"
 	var j = missing(s, i)
 	if j >= 0: return ING[j] + " fehlt   ·   Einkauf im Cafébüro"
 	for ing in RECIPE[i]: s.pantry[ing] -= 1
@@ -139,6 +140,7 @@ func sell(s, auto, card=false, kiosk=false):
 	var w = g.wanted()
 	var items = g.basket()
 	if !s.stock[w]: return g.FOOD[w] + " fehlt"
+	var previous_quality=s.quality
 	var amount = g.offer()
 	for item in items:
 		s.stock[item] -= 1
@@ -151,6 +153,7 @@ func sell(s, auto, card=false, kiosk=false):
 		if excellent:
 			s.quality += 1
 			amount += 2
+	Service.review(s,s.quality>previous_quality)
 	var station=g.Lounge.active(s)
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	var next_item=s.parallel_item if !g.Lounge.active(s,true).is_empty() else -1
@@ -279,6 +282,9 @@ func action(s, i, actor = 1):
 		charge(s, 24)
 		s.strings = true
 		return "Lichterketten montiert"
+	if i in [0,1] and s.jobs[i]<=0 and s.on_tray[i]:
+		s.on_tray[i]=false
+		return "Tassen abgestellt · Vorrat bleibt heiß"
 	if i < 4: return brew(s, i)
 	if i == 4: return sell(s, false)
 	if i == 5: return request(s, 0)
