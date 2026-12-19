@@ -49,15 +49,10 @@ func cup(p,full=false,milk=false):
 	handle.outer_radius=.043
 	handle.rings=48
 	part(handle,p+Vector3(.075,.079,0),white,0.,Vector3(PI/2,0,0)).scale=Vector3(1,1,1.24)
-	if full:
-		turn(p,[[0,141],[60,141],[64,143],[64,139],[0,139]],"dca66c" if milk else "8f461b")
-		if milk:
-			for i in 6:
-				for side in [-1,1]:
-					var leaf=SphereMesh.new()
-					part(leaf,p+Vector3(side*.013,.142,.03-.011*i),"fff0d4",0.,Vector3(0,side*.46,0)).scale=Vector3(.044-.004*i,.001,.012)
-		else:
-			turn(p,[[0,142],[49,142],[56,141]],"522512")
+	# The six machine cups are filled by extraction.gd, including batch orders.
+	if full and !is_equal_approx(p.y,1.16):
+		turn(p,[[0,141],[60,141],[64,143],[64,139],[0,139]],"c68a52" if milk else "8f461b")
+		preload("res://produkte/crema.gd").make(root,milk).position=p+Vector3.UP*.1412
 
 func group(p):
 	var steel="dadcdb"
@@ -167,6 +162,20 @@ func casing(p,size,r,c,metal):
 	return part(cache[key],p,c,metal)
 
 func machine(x,g):
+	# Removable drain grate, brass trim, group lights and fasteners.
+	for y in [1.068,1.112]:
+		g.box(Vector3(x,y,-4.077),Vector3(1.19,.004,.008),"cfa771")
+	for j in 3:
+		var centre=x+(j-1)*.39
+		g.box(Vector3(centre,1.479,-4.24),Vector3(.28,.006,.02),"ffe3b4",Vector3.ZERO,true)
+		for side in [-1,1]:
+			var screw=Vector3(centre+side*.167,1.59,-4.059)
+			turn(screw,[[0,0],[6,0],[7,2],[5,4],[0,4]],"b9c3c0",.76,Vector3(PI/2,0,0))
+			g.box(screw+Vector3(0,0,.004),Vector3(.008,.0015,.001),"303633",Vector3(0,0,.68))
+		for k in 4:
+			g.rod(Vector3(centre-.136,1.158,-4.139+k*.014),Vector3(centre+.136,1.158,-4.139+k*.014),.003,"d5dad7")
+	for j in 19:
+		g.box(Vector3(x+(j-9)*.055,1.696,-4.505),Vector3(.028,.004,.143),"101615")
 	casing(Vector3(x,1.589,-4.37),Vector3(1.29,.214,.62),.041,"1a2929",.39)
 	casing(Vector3(x,1.094,-4.4),Vector3(1.27,.116,.64),.027,"202426",.45)
 	casing(Vector3(x,1.144,-4.25),Vector3(1.18,.018,.34),.006,"090d10",.22)
