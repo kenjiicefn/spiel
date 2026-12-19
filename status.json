@@ -659,28 +659,7 @@
     "expires_at": "2027-01-18T23:19:28Z",
     "created_at": "2026-12-19T23:19:31Z"
    }
-  },
-  {
-   "id": 50552852535,
-   "run_number": 60,
-   "head_branch": "team/kern",
-   "head_sha": "297a5526f747f91c6fc799a65e05e438ee61e392",
-   "display_title": "Merge pull request #24 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-19T23:18:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17334849764,
-    "size_in_bytes": 45330734,
-    "expires_at": "2027-01-18T23:19:26Z",
-    "created_at": "2026-12-19T23:19:30Z"
-   }
   }
  ],
- "at": 1797723295818
+ "at": 1797723309220
 }
