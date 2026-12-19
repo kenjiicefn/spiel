@@ -78,8 +78,8 @@
    "head_sha": "a34cb4984320d844e84a735b97753f5b62a15971",
    "display_title": "Merge pull request #26 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-19T23:35:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -539,28 +539,7 @@
     "expires_at": "2027-01-18T23:24:44Z",
     "created_at": "2026-12-19T23:24:48Z"
    }
-  },
-  {
-   "id": 50553408811,
-   "run_number": 69,
-   "head_branch": "team/interface",
-   "head_sha": "da4f40df7f0d2b08147d1ccb088cab87807cdac5",
-   "display_title": "Personalbüro · Reinigung, Sterne und Lohn anzeigen",
-   "created_at": "2026-12-19T23:23:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17336266554,
-    "size_in_bytes": 45342430,
-    "expires_at": "2027-01-18T23:25:10Z",
-    "created_at": "2026-12-19T23:25:14Z"
-   }
   }
  ],
- "at": 1797723454730
+ "at": 1797723469719
 }
