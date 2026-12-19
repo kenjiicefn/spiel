@@ -355,6 +355,7 @@ func sync(data, players):
 	state = data
 	poses = players
 func send(i):
+	sound.play("click", .35)
 	if host:
 		message(order(i))
 		screens.refresh()
@@ -398,7 +399,6 @@ func ask(i: int):
 func message(t):
 	msg = t
 	timer = 2.7
-	sound.play("click", 0.5)
 func basket():
 	var n = state.sold
 	var item = state.requested
@@ -448,7 +448,6 @@ func _input(e):
 		if e.keycode==KEY_SPACE and seat_camera==null:
 			if jump_height==0 and jump_speed==0:
 				jump_speed=5.1
-				sound.play("jump",.45)
 			return
 	if page=="" and !lesson.active and e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode==KEY_P and screens.has_method("break_menu"):
@@ -497,6 +496,7 @@ func _input(e):
 				message("Plattenspieler   ·   "+sound.RECORDS[state.record_id])
 				save()
 			58:
+				if city.wing.bath.has_method("landing"): return
 				pos=Vector2(-100,1.31) if pos.x> -90 else Vector2(4.9,-11.65)
 				yaw=0. if pos.x< -90 else PI/2
 				pitch=-.16
@@ -590,7 +590,7 @@ func _process(dt):
 	if playing and state.shipment >= 0 and state.arrival <= state.time and state.arrival != last_arrival:
 		last_arrival = state.arrival
 		message("Lieferung vor dem Café   ·   " + state.package_name)
-		sound.play("letter", 0.7)
+		if state.crew[0]!=1: sound.play("letter", 0.7)
 	if !playing:
 		if shot and !panel.visible: return
 		cam.position = Vector3(4.96, 1.58, 4.76)
@@ -686,6 +686,7 @@ func _process(dt):
 		elif target==58:
 			hint.show()
 			hint.text="E   ·   Zurück ins Lager" if pos.x< -90 else "E   ·   Kellerbad"
+			if city.wing.bath.has_method("landing"): hint.text="E / F · Badtür"
 		elif target==57:
 			hint.show()
 			hint.text="Touch-Terminal   ·   E zum Bestellen"
@@ -745,7 +746,7 @@ func _process(dt):
 					if state.precision[i]:
 						state.selects[i] += 1
 						state.precision[i] = false
-					sound.play("sale", 0.35)
+					if !state.get("silent_jobs",{}).erase(i): sound.play("sale", 0.35)
 		if lesson.active: lesson.step(self)
 		else: biz.advance(state, dt)
 		lastsave += dt
@@ -787,6 +788,7 @@ func _process(dt):
 		a.rotation.y = pose[1]
 		a.sit(pose[3])
 		a.walk(dt, pose[2])
+		if a.has_method("interact"): a.interact(state,i,guests)
 
 
 const RUNS = [

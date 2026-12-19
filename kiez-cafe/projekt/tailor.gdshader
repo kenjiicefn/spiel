@@ -6,6 +6,8 @@ uniform vec3 jeans:source_color;
 uniform vec3 hair:source_color;
 uniform vec2 stride;
 uniform float seated;
+uniform vec4 reach;
+uniform float shoulder_height = 1.33;
 varying vec3 local;
 void vertex(){
  local=VERTEX;
@@ -26,6 +28,19 @@ void vertex(){
  VERTEX.z+=seat*.365;
  VERTEX.z+=arm*seated*max(0.,1.26-local.y)*.86;
  VERTEX.y+=arm*seated*max(0.,1.26-local.y)*.53;
+ // Bend the two arm segments around the elbow, preserving sleeve thickness.
+ if (reach.w>0. && arm>.5 && side>0.) {
+  float h=shoulder_height;
+  float t=clamp((h-local.y)/(.45*h),0.,1.);
+  vec3 shoulder=vec3(.18*h,h,0.);
+  vec3 axis=reach.xyz-shoulder;
+  vec3 bend_dir=normalize(cross(axis,vec3(-1.,-.35,0.)));
+  vec3 elbow=shoulder+.5*axis+bend_dir*sqrt(max(.001,.065*h*h-.25*dot(axis,axis)));
+  float fore=max(0.,2.*t-1.);
+  vec3 center=mix(mix(shoulder,elbow,min(1.,2.*t)),reach.xyz,fore);
+  vec3 rest=shoulder+vec3(.014*sin(3.14*t)-.037*fore,-.45*h*t,.025*t+.09*fore);
+  VERTEX=mix(VERTEX,center+local-rest,reach.w*smoothstep(0.,.16,t));
+ }
 }
 void fragment(){
  int id=int(round(UV.x*12.));
