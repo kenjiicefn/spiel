@@ -84,6 +84,7 @@ func update_dishes(s):
 			meals[j].set_meta("id",item)
 			dishes[j].get_parent().add_child(meals[j])
 		meals[j].position=dishes[j].position
+		meals[j].rotation.x=0.
 		meals[j].rotation.y=angles[j]
 func chair(j):
 	return TABLES[j] - Vector2(0, 0.766).rotated(-angles[j])

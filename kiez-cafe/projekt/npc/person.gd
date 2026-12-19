@@ -8,6 +8,7 @@ func build(i):
 	var body = MeshInstance3D.new()
 	body.mesh = preload("res://female.obj") if female else preload("res://male.obj")
 	fabric.shader = preload("res://tailor.gdshader")
+	fabric.set_shader_parameter("shoulder_height",1.22 if female else 1.33)
 	var hair = ["392922", "302120", "a86a38", "69382b", "211c1a", "4b382d"][i % 6]
 	fabric.set_shader_parameter("hair", Color(hair))
 	fabric.set_shader_parameter("skin", Color(["bb805d", "dd9f7f", "88523d", "ce9171", "eabc94"][i % 5]))
@@ -76,3 +77,51 @@ func sit(amount):
 		fabric.set_shader_parameter("seated", seated)
 		get_child(-1).visible = seated < 0.1
 	position.y -= seated * (0.855 * scale.y - 0.562)
+
+const Lounge=preload("res://spielsystem/lounge.gd")
+var bite
+func interact(s,i,guests):
+	if bite: bite.hide()
+	fabric.set_shader_parameter("reach",Vector4.ZERO)
+	var slot=posmod(i-s.sold,12)
+	var age=s.time-s.arrive-slot
+	if s.open and slot<4 and age>=0. and age<2.16:
+		var id=Lounge.item(s,slot)
+		if id>=0 and !Lounge.active(s,slot).is_empty():
+			var group=0 if id in [0,1,16,17] else (2 if id in [12,13] else (3 if id in [3,18,19] else 1))
+			var xy=Vector2(.2-.238*(group%2),1.58-.188*int(group/2)) if age<.72 else Vector2(.195,1.143)
+			var tap=sin(PI*fmod(age,.72)/.72)
+			fabric.set_shader_parameter("reach",Vector4(xy.x/scale.x,xy.y/scale.y,.72,smoothstep(0.,.75,tap)))
+			return
+	var visit=s.visits[i]
+	if seated<.99 or visit.is_empty() or visit[1]<0: return
+	age=s.time-visit[0]-9.
+	if age<0. or age>=11.5: return
+	var meal=guests.meals[visit[1]]
+	if !meal or meal.get_meta("id")!=visit[2] or s.tables[visit[1]]!=visit[0]: return
+	var t=fmod(age,3.8)
+	var lift=smoothstep(.6,1.48,t)*(1.-smoothstep(2.,2.94,t))
+	var drink=visit[2] in [0,1,16,17]
+	var mouth=1.44 if i%2 else 1.58
+	var start=to_local(meal.global_position)
+	var end=Vector3(.012,mouth,.16)
+	if drink:
+		var tall=visit[2]>=16
+		end+=Vector3(0,-.19 if tall else -.11,.047)
+		meal.global_position=to_global(start.lerp(end,lift))
+		meal.rotation.x=-.44*lift
+		start+=Vector3(.085,.083,0)
+		end+=Vector3(.085,.08,-.035)
+	else:
+		start+=Vector3(.03,.065,0)
+		if !bite:
+			bite=Node3D.new()
+			get_child(0).add_child(bite)
+			var c=preload("res://kern/crafts.gd").new(bite)
+			c.ball(Vector3.ZERO,Vector3(.055,.042,.044),"be702e")
+			c.ball(Vector3(-.011,.008,0),Vector3(.04,.033,.04),"f5d399")
+		bite.visible=t>.58 and t<1.78
+		bite.position=start.lerp(end,lift)
+		bite.scale=Vector3.ONE*(1.-.94*smoothstep(1.48,1.78,t))
+	var hand=start.lerp(end,lift)
+	fabric.set_shader_parameter("reach",Vector4(hand.x,hand.y,hand.z,smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))))

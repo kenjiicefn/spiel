@@ -31,6 +31,7 @@ var specials=[]
 var brew_heads=[]
 var parallel_heads=[]
 func _ready():
+	setup_care()
 	for j in 4:
 		var plate=Node3D.new()
 		add_child(plate)
@@ -111,6 +112,7 @@ func _ready():
 		Craft.new(bar).box(Vector3.ZERO, Vector3(0.27, 0.006, 0.018), "ffbc5a", Vector3.ZERO, true)
 
 func update(s, b, dt, w):
+	update_care(s,dt)
 	for j in 4: specials[j].visible=s.stock[j+4]>0
 	for k in parallel_heads.size():
 		var machine=int(k/2)
@@ -182,3 +184,36 @@ func goods_in_transit(s, cam, players, local, dt):
 		held.rotation = player.rotation
 		held.position = player.global_transform * Vector3(0, 0.866, 0.388)
 	else: held.hide()
+
+var jule=Human.new()
+var mop=Node3D.new()
+func setup_care():
+	add_child(jule)
+	jule.build(21)
+	jule.hide()
+	jule.fabric.set_shader_parameter("coat",Color("247b79"))
+	jule.add_child(mop)
+	var c=Craft.new(mop,true)
+	c.rod(Vector3.ZERO,Vector3(0,1.22,-.27),.022,"c0c9ca")
+	c.rod(Vector3(0,1.06,-.236),Vector3(0,1.25,-.28),.032,"236663")
+	c.box(Vector3.ZERO,Vector3(.32,.046,.128),"357471")
+	for k in 18:
+		c.ball(Vector3(.018*k-.153,-.026,0),Vector3(.03,.038,.153),"e2eee8")
+	c.finish()
+
+func update_care(s,dt):
+	jule.visible=s.get("care",0)==1
+	if !jule.visible: return
+	var p=s.care_pos
+	jule.position=Vector3(p.x,0,p.y)
+	var working=!s.care_job.is_empty()
+	var walking=working and !s.care_path.is_empty()
+	var table=working and !walking and s.care_job[0]>=0
+	if working:
+		var dir=(s.care_path.front() if walking else s.care_job[1])-p
+		if dir.length()>.01: jule.rotation.y=atan2(dir.x,dir.y)
+	jule.walk(dt,float(walking))
+	var wave=sin(s.time*6.) if working and !walking else 0.
+	mop.visible=!table
+	mop.position=Vector3(.19+wave*.15,.045,.36+wave*.12)
+	jule.fabric.set_shader_parameter("reach",Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(mop.position.x,.86,mop.position.z-.18,1.))
