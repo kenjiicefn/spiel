@@ -24,18 +24,60 @@
  ],
  "runs": [
   {
+   "id": 50551840184,
+   "run_number": 54,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a7ca6be3137839706b7b3aa02b55f306573cf26e",
+   "display_title": "Merge pull request #23 from kenjiicefn/team/laden",
+   "created_at": "2026-12-19T23:08:00Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50551645323,
    "run_number": 53,
    "head_branch": "team/laden",
    "head_sha": "3a45974f2e8e820a5bcbddf1fedf7117a53ed9db",
    "display_title": "Laden · Hinterküche im Admin- und Ausbau-Spiel finden",
    "created_at": "2026-12-19T23:06:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17335034224,
+    "size_in_bytes": 45343142,
+    "expires_at": "2027-01-18T23:07:43Z",
+    "created_at": "2026-12-19T23:07:47Z"
+   }
+  },
+  {
+   "id": 50551645323,
+   "run_number": 53,
+   "head_branch": "team/laden",
+   "head_sha": "3a45974f2e8e820a5bcbddf1fedf7117a53ed9db",
+   "display_title": "Laden · Hinterküche im Admin- und Ausbau-Spiel finden",
+   "created_at": "2026-12-19T23:06:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17335710672,
+    "size_in_bytes": 45330456,
+    "expires_at": "2027-01-18T23:06:55Z",
+    "created_at": "2026-12-19T23:06:58Z"
+   }
   },
   {
    "id": 50551642238,
@@ -708,28 +750,7 @@
     "expires_at": "2027-01-18T22:48:29Z",
     "created_at": "2026-12-19T22:48:33Z"
    }
-  },
-  {
-   "id": 50549673064,
-   "run_number": 32,
-   "head_branch": "team/ausbau",
-   "head_sha": "0c3c757d6388ee1c55bd554701bc62815da0eeb3",
-   "display_title": "Merge pull request #11 from kenjiicefn/team/kern",
-   "created_at": "2026-12-19T22:45:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17333938497,
-    "size_in_bytes": 45323823,
-    "expires_at": "2027-01-18T22:47:01Z",
-    "created_at": "2026-12-19T22:47:05Z"
-   }
   }
  ],
- "at": 1797721655194
+ "at": 1797721695795
 }
