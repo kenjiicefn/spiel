@@ -42,9 +42,10 @@ function render(runs){
  for(const common of ["team",true,false]){
   const r=live.find(x=>common==="team"?x.combined:!x.combined&&x.common===common),card=el(versions,'div','','card')
   el(card,'strong',common==='team'?'Alle Team-Branches · Test':common?'Zusammengeführt':'Neuester Teststand')
-  const current=runs.find(x=>x.common&&!x.combined)
-  if(common===true && current && current!==r){
+  const current=common==='team'?runs[0]:runs.find(x=>x.common&&!x.combined)
+  if(common && current && current.id!==r?.id){
    el(card,'p','Build '+current.run_number+' · '+(current.status!=='completed'?'Wird gebaut …':current.conclusion==='success'?'ZIP noch nicht verfügbar':current.conclusion==='cancelled'?'Abgebrochen':'Fehlgeschlagen'))
+   link(card,'Lauf prüfen ↗',base+current.id)
    if(r)el(card,'small','Letzter verfügbarer Download')
   }
   if(!r){el(card,'p','Keine aktuelle ZIP verfügbar.');continue}
