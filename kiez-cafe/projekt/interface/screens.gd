@@ -110,7 +110,7 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
-	return str([s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var selected_machine=0
 var site_message=""
 func refresh():
@@ -351,30 +351,28 @@ func purchase():
 	btn("Warenkorb leeren",942,617,378,44,empty_cart,"285449",17)
 func personnel():
 	var s = g.state
-	header("Dein Team", "%d Gäste insgesamt   ·   Einmalig einstellen und nach Bedarf pausieren. Lohn fällt nur für erledigte Aufgaben an." % s.sold)
-	for i in 3:
-		var x = 94 + i * 424
-		var m = B.TEAM[i]
-		var hired = s.crew[i]
-		box(x, 251, 404, 454, PAPER)
-		box(x + 24, 280, 63, 63, [GOLD, MINT, "d7cedf"][i], 32)
-		txt(m[0][0], x + 24, 279, 63, 63, 29, INK, 1)
-		txt(m[0], x + 105, 275, 236, 39, 27)
-		txt(m[1], x + 106, 313, 232, 33, 18, SOFT)
-		txt(m[4], x + 25, 364, 348, 107, 20, INK, 0, true)
-		var enabled = s.skills[i] > 0
-		var first=[2,4,7][i]
-		var state = ["Verfügbar" if enabled else "Noch gesperrt", "Im Dienst", "In Pause"][hired]
-		txt(state, x + 25, 488, 349, 38, 21, GREEN)
-		meter(x + 25, 543, 354, GREEN, 1.0 if enabled else 0.0)
-		txt("%d Aufgaben erledigt" % s.staff_tasks[i] if hired else "Einstellung   ·   %d €" % m[3], x + 25, 555, 345, 34, 17, SOFT)
+	header("Dein Team","Vor der Einstellung die Sterne anklicken. Jede Stufe erhöht das Tempo und kostet einmalig 20 € mehr.")
+	for i in 4:
+		var x=94+i*318
+		var m=B.TEAM[i] if i<3 else ["Jule","Reinigung",0,70,"Räumt Tische ab und reinigt den Boden. 1 € pro Einsatz, ab vier Sternen 2 €."]
+		var hired=s.crew[i] if i<3 else s.get("care",0)
+		var count=s.staff_tasks[i] if i<3 else s.get("care_count",0)
+		var stars=s.get("stars",[1,1,1,1])[i]
+		var price=m[3]+20*(stars-1)
+		var enabled=i==3 or s.skills[i]>0
+		var day=[2,4,7,1][i]
+		box(x,251,301,454,PAPER)
+		txt(m[0]+"   /   "+m[1],x+18,271,270,45,21)
+		btn("%d / 5   ·   Sterne"%stars,x+18,334,265,42,g.send.bind(231+i),GOLD,17,!g.host or hired>0 or !s.has("stars"))
+		txt(m[4],x+18,387,268,114,18,INK,0,true)
+		txt(["Verfügbar" if enabled else "Noch gesperrt","Im Dienst","In Pause"][hired],x+18,509,265,38,20,GREEN)
+		txt("%d Einsätze"%count if hired else "%d € einmalig"%price,x+18,554,265,37,17,SOFT)
 		if !enabled:
-			tab("Zur Tafel", x + 25, 620, 354, 56, "board", GOLD)
+			tab("Zur Tafel",x+18,615,265,57,"board",GOLD)
 			continue
-		if !hired and s.day<first:
-			btn("Ab Tag %d"%first,x+25,620,354,56,g.resume,GREEN,19,true)
-			continue
-		btn(["Einstellen   ·   %d €" % m[3], "Pause starten", "Weiterarbeiten"][hired], x + 25, 620, 354, 56, g.send.bind(18 + i), GREEN if hired != 1 else "e2ebe3", 19, !enabled or ( !hired and s.money < m[3]))
+		var caption=["Einstellen","Pause starten","Weiterarbeiten"][hired]
+		if !hired and s.day<day: caption="Ab Tag %d"%day
+		btn(caption,x+18,615,265,57,g.send.bind(18+i if i<3 else 230),GREEN,18,!g.host or (i==3 and !s.has("care")) or (!hired and (s.money<price or s.day<day)))
 func expansion():
 	tab("Kellerbad",336,150,129,46,"bath",INK)
 	var tv=g.state.menu_tv

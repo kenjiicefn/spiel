@@ -70,7 +70,7 @@ func dialog(ui,done):
 		ui.txt("0%d"%(i+1),388,y,55,33,19,ui.GREEN)
 		ui.txt(rows[i][0],445,y,610,31,21)
 		ui.txt(rows[i][1],445,y+29,625,30,17,ui.SOFT)
-	ui.txt("Die Übung hat keinen Einfluss auf dein Guthaben oder deine Spielstände.",386,524,680,39,17,ui.SOFT)
+	ui.txt("Mit G fegen oder saugen. Im Personalbüro hilft Jule bei Boden und Tischen." if done else "Die Übung hat keinen Einfluss auf dein Guthaben oder deine Spielstände.",386,524,680,39,17,ui.SOFT)
 	if done:
 		ui.btn("Café eröffnen" if launch else "Café auswählen",386,586,667,61,finish.bind(g))
 	else:
