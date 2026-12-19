@@ -1,8 +1,15 @@
-# Kiezkaffee Atelier 0.8 · Testversion
+# Kiezkaffee Atelier 0.8.5 · Testversion
 
-Der Ordner [projekt](projekt/) enthält die separate Weiterentwicklung von 0.6 mit eigenem Speicherordner. Siehe [Spielanleitung](projekt/Anleitung.txt). Für den Windows-Export mit Godot 4.7.2 das Profil Windows verwenden. Unter windows/ liegt weiterhin die alte Ausgabe.
+[Windows x64 herunterladen](downloads/0.8.5/Kiezkaffee-085-Windows.zip) · [Godot-Projekt als ZIP](downloads/0.8.5/Kiezkaffee-085-Projekt.zip) · [Anleitung](projekt/Anleitung.txt) · [Spielbilder und Prüfsummen](downloads/0.8.5/)
+
+Auf der GitHub-Dateiseite **Download raw file** wählen. Das Windows-Archiv vollständig entpacken und **Atelier-085.exe** starten. Mit **B** öffnest du den Baumodus. Im LAN benötigen alle dieselbe Version.
+
+Zur Weiterentwicklung [projekt/project.godot](projekt/project.godot) mit Godot 4.7.2 öffnen. Der Ordner windows/ enthält noch die ältere Ausgabe 0.6.
+
+![Baumodus im Café](downloads/0.8.5/085-Bauen85.png)
 
 ---
+
 
 # Kiez Café · Kiezkaffee 0.6
 
