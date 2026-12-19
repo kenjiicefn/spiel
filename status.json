@@ -1,18 +1,5 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/interface"
-  },
-  {
-   "ref": "refs/heads/team/kern"
-  },
-  {
-   "ref": "refs/heads/team/npc"
-  },
-  {
-   "ref": "refs/heads/team/spielsystem"
-  }
- ],
+ "refs": [],
  "runs": [
   {
    "id": 50552107573,
@@ -603,5 +590,5 @@
    }
   }
  ],
- "at": 1797722024168
+ "at": 1797722066999
 }
