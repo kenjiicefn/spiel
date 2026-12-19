@@ -87,6 +87,14 @@ static func build(c,team):
 	m.casing(Vector3(mid,.865,front-.39),Vector3(length+.04,.066,.671),.026,CREAM,.08)
 	for i in sinks:
 		var u=mid+(i-(sinks-1)*.5)*1.13
+		# Two inset vanity drawers, brushed pulls and under-cabinet strip.
+		for j in 2:
+			var y=.47+.238*j
+			m.casing(Vector3(u,y,front-.712),Vector3(1.098,.224,.036),.014,"97603e",.07)
+			for hand in [-1,1]:
+				c.g.rod(Vector3(u+hand*.102,y+.032,front-.731),Vector3(u+hand*.102,y+.032,front-.77),.014,BRASS)
+			c.g.rod(Vector3(u-.125,y+.032,front-.77),Vector3(u+.125,y+.032,front-.77),.016,BRASS)
+		c.box(u,.323,front-.66,1.04,.012,.022,"ffdf98",true)
 		var p=Vector3(u,.898,front-.445)
 		m.turn(p,[[0,0],[150,0],[209,48],[240,132],[234,141],[220,141],[191,62],[116,24],[0,24]],"fffdf1")
 		m.turn(p,[[0,24],[26,24],[26,28],[0,28]],BRASS,.71)

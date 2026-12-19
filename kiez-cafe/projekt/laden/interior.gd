@@ -25,11 +25,17 @@ static func booth(g,x,z):
 		var cloth="94472f" if x<0 else "22554f"
 		m.casing(seat,Vector3(.535,.097,.482),.045,cloth,0.)
 		m.casing(seat-Vector3.UP*.057,Vector3(.502,.036,.462),.016,"724123",.1)
+		for edge in [-1,1]:
+			var seam=seat+Vector3(.261*edge,.012,0)
+			g.rod(seam+Vector3(0,0,-.214),seam+Vector3(0,0,.214),.009,"d2a175")
+			g.rod(seat+Vector3(-.234,.012,.236*edge),seat+Vector3(.234,.012,.236*edge),.009,"d2a175")
 		var back=seat+Vector3(0,.31,.215*side)
 		m.casing(back,Vector3(.515,.326,.089),.043,cloth,0.).rotation.x=.13*side
 		for i in range(-3,4):
 			m.casing(back+Vector3(i*.063,0,-.041*side),Vector3(.06,.274,.028),.013,cloth,0.).rotation.x=.13*side
 		for d in [-1,1]:
+			for y in [-.092,.092]:
+				g.ball(back+Vector3(.192*d,y,(.045+.13*y)*side),Vector3.ONE*.014,BRASS)
 			for q in [-1,1]:
 				var foot=p+Vector3(d*.236,.012,.81*side+q*.219)
 				var top=seat+Vector3(d*.186,-.058,q*.165)
