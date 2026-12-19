@@ -66,7 +66,7 @@ func on_path(points, t):
 		progress -= side.length()
 	return [points.back(), 0.0]
 func upstairs_pose(age,seat,angle):
-	var approach=[Vector2.ZERO,Vector2(2,.17),Vector2(5.96,.17),Vector2(6.35,-.53),Vector2(10.96,-.53),Vector2(10.96,-2.87)]
+	var approach=[Vector2.ZERO,Vector2(2,-.18),Vector2(4,-.53),Vector2(10.96,-.53),Vector2(10.96,-2.87)]
 	var top=[Vector2(110.82,-2.87),Vector2(seat.x,-2.87),seat]
 	if age>=9 and age<21: return [seat,angle,0.,clampf(minf(age-9,21-age)*3,0.,1.)]
 	var t=age if age<9 else (29-age)*9./8.

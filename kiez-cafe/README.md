@@ -1,3 +1,17 @@
+# Kiezkaffee Atelier 0.9.0 · Testversion
+
+[Windows x64](downloads/0.9.0/Kiezkaffee-090-Windows.zip) · [Godot-Projekt](downloads/0.9.0/Kiezkaffee-090-Projekt.zip) · [Anleitung](projekt/Anleitung.txt) · [Prüfsummen](downloads/0.9.0/SHA256SUMS) · [Übergabe und offene Punkte](PLAN.md)
+
+Aus 0.8.8 im Hauptmenü **Update-ZIP öffnen** wählen und die Windows-ZIP auswählen. Für den ersten Start ohne Vorgängerversion die ZIP entpacken und **Atelier-0.9.0.exe** öffnen. Über **Admin** und **KIEZ-088** kannst du den Vollausbau ohne Speichern ausprobieren.
+
+Im Büro unter **Ausbau → Maschinen & Gebäude** gibt es sechs Geräte, zwölf Rezepte, die Galerie und das Regallager. Der Zugang zur Galerie liegt rechts hinten im Nebenraum. Im Wohnstudio unter **Möbel kaufen → Design** stehen sieben weitere Modelle zur Auswahl. Die Level reichen bis 75.
+
+![Produktion im Nebenraum](downloads/0.9.0/90atelier90.png)
+
+![Galerie mit Designmöbeln](downloads/0.9.0/90loft.png)
+
+## Archiv
+
 # Kiezkaffee Atelier 0.8.8 · Testversion
 
 [Windows x64](downloads/0.8.8/Kiezkaffee-088-Windows.zip) · [Godot-Projekt](downloads/0.8.8/Kiezkaffee-088-Projekt.zip) · [Anleitung](projekt/Anleitung.txt) · [Prüfsummen](downloads/0.8.8/SHA256SUMS)

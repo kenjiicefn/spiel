@@ -1,7 +1,18 @@
-KIEZKAFFEE ATELIER  •  0.8.8 Testversion
+KIEZKAFFEE ATELIER  •  0.9.0 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-0.8.8.exe öffnen.
+ZIP vollständig entpacken und Atelier-0.9.0.exe öffnen.
+Neu in 0.9.0
+Im Büro unter Ausbau den Nebenraum und dann Maschinen & Gebäude öffnen.
+Jedes Gerät bietet mit E zwei Rezepte. Du kannst verschiedene Geräte
+parallel betreiben. Ab Level 3 gibt es Landbrot und Käsebrot.
+Die Galerie liegt über dem Café. Nach dem Kauf rechts hinten im Nebenraum
+mit E den Aufzug benutzen. B beendet das Einrichten vor der Rückfahrt.
+Unter M → Wohnstudio → Möbel kaufen wechselt Design zur zweiten Kollektion.
+Zusätzliche Tische kannst du auch oben platzieren und dort abräumen.
+Im Regallager erscheinen Reservekartons ab 33 Portionen einer Zutat.
+Ab Level 51 kaufst du mit Punkten Meisterränge bis Level 75.
+
 Neu in 0.8.8
 E an der Kaffeemaschine öffnet die Mengenwahl für ein bis drei Bezüge.
 Nach drei Spielstunden werden kalte Tassen entfernt. Der nächste Morgen

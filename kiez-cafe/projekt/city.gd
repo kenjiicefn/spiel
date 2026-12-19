@@ -686,9 +686,9 @@ func lounge():
 	box(-5.82, 0.52, 0.5, 0.16, 1.04, 11, "422b22")
 	for i in 106: box(-5.71, 0.53, -4.88 + i * 0.103, 0.065, 1.01, 0.082, "82573c")
 	box(-5.7, 1.04, 0.5, 0.23, 0.053, 11, W)
-	for x in [-5.24, 5.08]:
-		plant(x, - 0.38, 0, 1.62)
-		block(x, - 0.38, 0.47, 0.47)
+	for spot_pos in [Vector2(-5.24,-.38),Vector2(5.48,-1.62)]:
+		plant(spot_pos.x,spot_pos.y,0,1.62)
+		block(spot_pos.x,spot_pos.y,.47,.47)
 	for x in [-3.5, 6.5]: glass(x, 1.54, 6, 5 if x < 0 else 11, 2.84, 0.012)
 	for x in [-4, -2, 0, 2, 4]:
 		for z in [-1, 2.8]:

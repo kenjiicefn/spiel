@@ -159,7 +159,7 @@ func validate(g):
 	for j in 6:
 		if s.furniture[j]>=0 and inside(point-Shop.point(s,j),extent+Vector2.ONE*.16):
 			return "Erst die Deko umstellen"
-	for spot in [Vector2(-5.47,5.33),Vector2(5.46,5.33),Vector2(11.38,5.33),Vector2(-5.24,-.38),Vector2(5.08,-.38)]:
+	for spot in [Vector2(-5.47,5.33),Vector2(5.46,5.33),Vector2(11.38,5.33),Vector2(-5.24,-.38),Vector2(5.48,-1.62)]:
 		if inside(point-spot,extent+Vector2.ONE*.15): return "Pflanze im Weg"
 	return ""
 

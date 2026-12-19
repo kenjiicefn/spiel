@@ -18,3 +18,11 @@ Branch cafe-weiterentwicklung, Godot 4.7.2, Einstieg in kiez-cafe/projekt. Auf W
 3. Maschinen frei umstellbar machen, mit Stellflächen und Anschlüssen. Derzeit sind zusätzliche Möbel frei platzierbar. Bestandsmöbel bleiben im Erdgeschoss.
 4. Langzeittest der Einnahmen und XP bis Level 75. Vier Grundzutaten werden für die neuen Rezepte wiederverwendet. Eigene Lieferketten für Mehl, Hefe und Obst prüfen.
 5. Modelle und Materialien weiter verfeinern, Beleuchtung bei Nacht und auf schwächeren GPUs prüfen. Noch kein fotorealistisches 4K-Artwork.
+
+## Prüfergebnisse der Testversion
+
+Alle sieben Testskripte bestanden mit Godot 4.7.2 unter Linux. Der Ausbau-Test fährt beide Etagen an, prüft Laufwege und alle zwölf neuen Rezepte, bedient einen Gast oben und prüft das Abräumen. Die Außenansicht vor und nach Kauf wurde gerendert und verglichen. Die Screenshots unter downloads/0.9.0 zeigen eine eingerichtete Testszene.
+
+Der Migrationstest hat in einem isolierten Datenordner mit dem archivierten 0.8.8-Projekt gespeichert und mit 0.9.0 geladen. Geld, Freischaltungen, Bestand und Tisch blieben erhalten. Zur Wiederholung unbedingt temporäres XDG_DATA_HOME verwenden, zuerst tests/migration90.gd mit LEGACY=yes unter 0.8.8, dann ohne LEGACY unter 0.9.0 im gleichen Datenordner.
+
+Beide ZIP-Archive geprüft. Windows-Export mit eingebettetem PCK erstellt, PCK extrahiert und unter Linux headless gestartet. Nativer Windows-Test und LAN bleiben offen. Ein externes Screenshot-Skript meldete beim Beenden noch belegte Ressourcen. Der Paketstart und die sieben Spieltests liefen ohne diese Meldung.

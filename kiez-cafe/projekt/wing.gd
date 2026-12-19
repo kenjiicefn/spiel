@@ -9,6 +9,8 @@ var store=Node3D.new()
 var lift=Node3D.new()
 var units=[]
 var lamps=[]
+var output=[]
+var indicators=[]
 var boxes=[]
 const STEEL="b4c1be"
 const DARK="242e31"
@@ -96,6 +98,39 @@ func machine(c,i):
 	a.box(p+Vector3.UP*.94,Vector3(1.38,.085,.94),STEEL)
 	p.y=1
 	a.box(p+Vector3.UP*.09,Vector3(1.12,.19,.76),paint)
+	var indicator=c.signpost("",p.x,p.y+.09,p.z+.391,.063)
+	indicator.reparent(n,false)
+	indicators.append(indicator)
+	var product=Node3D.new()
+	n.add_child(product)
+	output.append(product)
+	var b=Craft.new(product,true)
+	if i==0:
+		for y in [.34,.58]:
+			for x in [-.3,0,.3]:
+				var loaf=p+Vector3(x,y+.075,.42)
+				b.ball(loaf,Vector3(.26,.14,.11),"da9040")
+				for dx in [-.05,.05]: b.box(loaf+Vector3(dx,.022,.05),Vector3(.015,.068,.015),"ffe1a0",Vector3(0,0,-.32))
+	elif i==1:
+		for x in [-.235,.235]:
+			b.box(p+Vector3(x,.304,.07),Vector3(.41,.056,.4),"b26224")
+			for j in 7:
+				b.box(p+Vector3(x-.18+.06*j,.34,.07),Vector3(.017,.018,.4),"ecac4e")
+				b.box(p+Vector3(x,.34,-.11+.06*j),Vector3(.4,.018,.017),"ecac4e")
+	elif i==2:
+		for x in [-.27,0,.27]:
+			b.shape("pot",p+Vector3(x,.29,.23),Vector3(.214,.2,.214),"f6d5aa",Vector3(PI,0,0))
+			for j in 4: b.ball(p+Vector3(x,.394+.043*j,.23),Vector3(.18-j*.032,.082,.18-j*.032),"fff2d6")
+	elif i==3:
+		b.box(p+Vector3(0,.21,.17),Vector3(.63,.04,.42),"f6d79d")
+	elif i==4:
+		for x in [-.27,.27]:
+			b.ball(p+Vector3(x,.636,.12),Vector3(.21,.08,.21),"f6ddbc")
+	else:
+		for x in [-.23,.23]:
+			for j in 3: b.box(p+Vector3(x,.316+j*.053,.05),Vector3(.39,.052,.32),["dd994e","f6ca57","df9e59"][j])
+			for j in 5: b.box(p+Vector3(x-.14+j*.07,.45,.05),Vector3(.02,.012,.29),"9b5022")
+	b.finish()
 	for x in [-.43,-.29]:
 		a.shape("tube",p+Vector3(x,.09,.4),Vector3(.09,.07,.09),DARK,Vector3(PI/2,0,0))
 	var lamp=Node3D.new()
@@ -108,7 +143,7 @@ func machine(c,i):
 		a.box(p+Vector3(0,.57,.39),Vector3(1.08,.56,.03),DARK)
 		for y in [.34,.58]:
 			a.box(p+Vector3(0,y,.43),Vector3(.98,.022,.12),STEEL)
-			for x in [-.3,0,.3]: a.ball(p+Vector3(x,y+.075,.42),Vector3(.26,.14,.11),"da9040")
+
 		a.box(p+Vector3(0,.89,.45),Vector3(1,.04,.06),GOLD)
 	elif i in [1,5]:
 		for rot in [0,1.27]:
@@ -127,7 +162,7 @@ func machine(c,i):
 	elif i==3:
 		for x in [-.47,.47]: a.box(p+Vector3(x,.44,-.13),Vector3(.11,.54,.42),paint)
 		for y in [.34,.55]: a.shape("tube",p+Vector3(0,y,-.09),Vector3(.2,.87,.2),STEEL,Vector3(0,0,PI/2))
-		a.box(p+Vector3(0,.21,.17),Vector3(.63,.04,.42),"f6d79d")
+
 	else:
 		for x in [-.27,.27]:
 			a.shape("tube",p+Vector3(x,.64,-.2),Vector3(.09,.95,.09),STEEL)
@@ -145,8 +180,20 @@ func refresh(s):
 	lift.visible=gallery.visible
 	for i in units.size():
 		units[i].visible=s.machines[i]
-		lamps[i].visible=s.jobs[8+2*i]>0 or s.jobs[9+2*i]>0
-	for i in boxes.size(): boxes[i].visible=s.pantry[int(i/3)]>i%3*5
+		var first=8+2*i
+		var active=first if s.jobs[first]>0 else first+1
+		var busy=s.jobs[active]>0
+		lamps[i].visible=busy
+		var count=s.stock[first]+s.stock[first+1]
+		output[i].visible=busy or count>0
+		var status="%d bereit"%count if count else "FREI"
+		if busy:
+			var progress=1.-s.jobs[active]/maxf(.01,s.lengths[active])
+			status="%d %%   ·   %d s"%[int(progress*100),ceili(s.jobs[active])]
+			if i==3: output[i].position.z=.09*sin(progress*PI)
+		else: output[i].position.z=0
+		if indicators[i].text!=status: indicators[i].text=status
+	for i in boxes.size(): boxes[i].visible=s.pantry[int(i/3)]>32+i%3*8
 
 func blocked(p):
 	if lift.visible and p.x>11 and p.x<12.2 and abs(p.y+2.87)<1.17: return true
