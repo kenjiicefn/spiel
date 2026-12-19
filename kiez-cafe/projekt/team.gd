@@ -87,16 +87,19 @@ func _ready():
 		n.position = Vector3(0.46 + i * 0.241, 1.056, - 0.92)
 		var c = Craft.new(n)
 		c.shape("tube", Vector3.ZERO, Vector3(0.21, 0.02, 0.21), "ffebca")
-		if i < 2:
-			c.shape("pot", Vector3(0, 0.083, 0), Vector3(0.138, 0.14, 0.138), "f5ead3", Vector3(PI, 0, 0))
-			c.shape("tube", Vector3(0, 0.156, 0), Vector3(0.121, 0.007, 0.121), "673b22" if i == 0 else "bc8753")
+		var props=preload("res://barista.gd").new(n)
+		if i<2: props.cup(Vector3(0,.01,0),true,i==1)
+		elif i==2: props.pastry(Vector3(0,.01,0),.15)
 		else:
-			c.ball(Vector3(0, 0.051, 0), Vector3(0.19, 0.084, 0.162), "cb782e")
+			for y in [.023,.061]:
+				c.box(Vector3(0,y,0),Vector3(.148,.025,.134),"bc6324")
+				c.box(Vector3(0,y+.013,0),Vector3(.137,.003,.121),"efb866")
+			c.box(Vector3(0,.042,0),Vector3(.149,.012,.144),"ffbb38",Vector3(0,.16,0))
 		var bar = Node3D.new()
 		add_child(bar)
 		bars.append(bar)
-		bar.position = Vector3([-2.7, 0.15, 2.43, 3.09][i], 1.46, -3.89)
-		Craft.new(bar).box(Vector3.ZERO, Vector3(0.49, 0.026, 0.018), "86ffd5", Vector3.ZERO, true)
+		bar.position = Vector3([-2.7, 0.15, 2.43, 3.09][i], 1.525, -4.033)
+		Craft.new(bar).box(Vector3.ZERO, Vector3(0.27, 0.006, 0.018), "ffbc5a", Vector3.ZERO, true)
 
 func update(s, b, dt, w):
 	for i in 2: brew_heads[i].animate(s.jobs[i],s.lengths[i],s.time,s.stock[i]>0)

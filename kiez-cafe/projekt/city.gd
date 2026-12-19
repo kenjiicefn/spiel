@@ -4,6 +4,7 @@ const W = "ac7046"
 const C = "eee4d0"
 const B = "12483e"
 var g
+var detail=preload("res://barista.gd").new(self)
 var walls = []
 var divider
 var exterior_title
@@ -210,23 +211,32 @@ func _ready():
 		box(x, 1.42, -4.62, 1.27, 0.64, 0.24, "777974")
 		box(x, 1.589, -4.37, 1.29, 0.214, 0.62, K)
 		for a in [ - 0.39, 0, 0.39]:
-			pole(x + a, 1.444, -4.25, 0.134, 0.127, "99978e")
-			g.rod(Vector3(x + a, 1.407, -4.2), Vector3(x + a + 0.084, 1.407, -4), 0.046, K)
-			if a==0:
-				pole(x,1.161,-4.186,.145,.012,C)
-				for k in 48:
-					var theta=k*TAU/48
-					g.box(Vector3(x+.068*sin(theta),1.235,-4.186+.068*cos(theta)),Vector3(.0093,.148,.008),C,Vector3(0,theta,0))
-			else: pole(x + a, 1.232, -4.186, 0.145, 0.154, C)
-			pole(x + a, 1.793, -4.226, 0.145, 0.175, C)
-			g.ball(Vector3(x + a, 1.587, -4.05), Vector3(0.066, 0.066, 0.023), "ffcb75", true)
+			detail.group(Vector3(x+a,1.384,-4.2))
+			detail.cup(Vector3(x+a,1.16,-4.186),a!=0,x>0)
+			detail.cup(Vector3(x+a,1.696,-4.31))
+		for s in [-1,1]:
+			box(x+s*.633,1.59,-4.36,.039,.22,.635,"713722")
+			for i in 7: box(x+s*.626,1.313+.022*i,-4.066,.028,.009,.011,K)
+		for y in [1.507,1.677]: box(x,y,-4.05,1.27,.016,.018,"b9bdbe")
 	signpost("ESPRESSO", -2.7, 1.94, -4.49, 0.085)
 	signpost("LATTE", 0.15, 1.94, -4.49, 0.085)
 	box(2.72, 1.445, -4.38, 1.52, 0.88, 0.71, "494d50")
 	for j in 2:
 		box(2.72, 1.23 + j * 0.409, -4.0, 1.31, 0.32, 0.052, K)
-		box(2.72, 1.32 + j * 0.409, -3.96, 1.14, 0.033, 0.052, C)
-		for i in 6: box(2.25 + i * 0.18, 1.175 + j * 0.409, -3.964, 0.145, 0.08, 0.019, "e89d45", true)
+		if j==0: block(2.72,-3.85,1.39,.31)
+		var h=1.23+j*.409
+		for i in 4:
+			detail.pastry(Vector3(2.24+i*.254,h-.115,-3.872),.13*i)
+		box(2.62,h-.123,-3.864,1.09,.014,.249,"939697")
+		glass(2.62,h-.026,-3.738,1.105,.218,.008)
+		for side in [-1,1]:
+			box(2.62+side*.566,h,-3.86,.039,.315,.267,K)
+			box(2.62,h+side*.138,-3.86,1.12,.047,.269,K)
+		g.rod(Vector3(2.12,h+.106,-3.706),Vector3(3.12,h+.106,-3.706),.032,"bbbbbb")
+		for n in [-1,1]:
+			box(3.274,h+n*.068,-3.86,.119,.136,.213,K)
+			detail.turn(Vector3(3.274,h+n*.068,-3.756),[[42,0],[43,24],[38,32],[0,32]],"d1cbc6",.75,Vector3(PI/2,0,0))
+			box(3.274,h+n*.068+.02,-3.722,.006,.026,.004,K)
 	signpost("BACKOFEN", 2.72, 1.97, -4.49, 0.085)
 	for x in [ - 0.63, 2.74]:
 		pole(x, 1.18, -1, 0.081, 0.29, K)
@@ -332,6 +342,7 @@ func city():
 			streetlight(x, z + 1.68)
 	for x in [18, 30]:
 		for z in [-6, -17]: tree(x, z)
+	for id in 6: g.meshes["pack"+str(id)]=QuadMesh.new()
 	for x in [14, 24, 34]: stall(x, 41, ["OBSTHOF", "RÖSTEREI", "BACKSTUBE"][int((x - 14) / 10)])
 	for x in [13, 35]:
 		for z in [27, 36]:
@@ -427,12 +438,24 @@ func stall(x, z, title):
 				box(a,y,z-.12,.85,.047,4.93,C)
 				for k in 19:
 					var item=z-2.42+k*.254
-					var paint=[tone,"bb562f","ddd4b7","df9e42","4e7761"][posmod(k/4+level,5)]
+					var id=["OBSTHOF","RÖSTEREI","BACKSTUBE"].find(title)*2+posmod(k/5+level,2)
 					for face in [-1,1]:
 						var off=a+.297*face
-						box(off,y+.19,item,.18,.32,.217,paint)
-						box(off+.094*face,y+.19,item,.007,.123,.14,"f9e9c9")
-						box(off+.1*face,y+.19,item,.006,.034,.079,K)
+						var ht=[.302,.316,.25,.25,.292,.292][id]
+						var w=[.138,.138,.195,.195,.187,.187][id]
+						var color=["327786","40567b","85351b","183e36","b27224","744434"][id]
+						var base=y+.024
+						box(off,base+ht*.5,item,.16,ht,w,color)
+						g.shape("pack"+str(id),Vector3(off+.081*face,base+.5*ht,item),Vector3(w,ht,1),"ffffff",Vector3(0,face*PI/2,0))
+						if id<2:
+							for s in [-1,1]:
+								g.box(Vector3(off+s*.04,base+ht+.024,item),Vector3(.095,.006,w),"f5ead6",Vector3(0,0,-s*.55))
+							box(off,base+ht+.052,item,.009,.014,w,color)
+							pole(off+.052*face,base+ht+.029,item,.045,.029,color)
+						else:
+							for s in [-1,1]:
+								g.box(Vector3(off+s*.04,base+ht+.019,item),Vector3(.091,.006,w),color,Vector3(0,0,-s*.46))
+							box(off,base+ht+.046,item,.01,.022,w,color)
 		box(x+side*2.85,3.73,z,.25,.065,7.83,"fff4d8",true)
 	lamp(x,3.05,z,2.5,6.6)
 	for j in 3:
@@ -647,9 +670,7 @@ func lounge():
 			var x = -3.29 + i * 0.298
 			pole(x, y, -1, 0.265, 0.013, C)
 			if j:
-				for k in range(-4, 5):
-					var size = 1.0 - abs(k) * 0.148
-					g.shape("ball", Vector3(x + 0.026 * k, y + 0.062 * size, -1 + 0.006 * k * k), Vector3(0.082, 0.116, 0.173) * size, ["cd7224", "efaa4e"][abs(k) % 2], Vector3(0, - k * 0.32, 0))
+				detail.pastry(Vector3(x,y+.007,-1),PI+i*.27-.75)
 			else:
 				pole(x, y + 0.06, -1, 0.183, 0.114, "612c1e")
 				for a in [0, 0.038, 0.078]: pole(x, y + 0.041 + a, -1, 0.185, 0.012, "ebc89a")
@@ -659,28 +680,18 @@ func lounge():
 		for s in [-1, 1]:
 			box(x + 0.612 * s, 1.367, -4.37, 0.043, 0.514, 0.603, "aaa9a8")
 			g.rod(Vector3(x + 0.51 * s, 1.485, -4.13), Vector3(x + 0.58 * s, 1.208, -3.99), 0.022, "c4c6c7")
-		for a in [ - 0.39, 0, 0.39]:
-			pole(x + a, 1.392, -4.204, 0.081, 0.038, "c7c8c9")
-			if a!=0: pole(x + a, 1.31, -4.186, 0.122, 0.002, "603724")
-			for k in 12:
-				var t = k * PI / 6
-				g.rod(Vector3(x + a + 0.078 + 0.037 * cos(t), 1.236 + 0.048 * sin(t), -4.186), Vector3(x + a + 0.078 + 0.037 * cos(t + PI / 6), 1.236 + 0.048 * sin(t + PI / 6), -4.186), 0.015, C)
-			for k in [-1, 1]:
-				g.rod(Vector3(x + a + 0.081 * k, 1.59, -4.061), Vector3(x + a + 0.081 * k, 1.59, -4.029), 0.043, "a1a1a1")
-		for y in [1.507, 1.677]: box(x, y, -4.05, 1.27, 0.016, 0.018, "b9bdbe")
 	for x in [-3.72, -1.31, 1.28]:
 		pole(x, 1.039, -4.3, 0.378, 0.043, K)
 		pole(x, 1.284, -4.38, 0.232, 0.476, "353536")
-		pole(x, 1.483, -4.35, 0.265, 0.083, "aaa8a7")
-		g.shape("pot", Vector3(x, 1.68, -4.35), Vector3(0.31, 0.304, 0.31), "492d20", Vector3(PI, 0, 0))
-		pole(x, 1.844, -4.35, 0.337, 0.036, K)
+		detail.grinder(x,g)
+		signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84")
 		box(x, 1.38, -4.22, 0.13, 0.109, 0.21, K)
 	for x in [-3.35, 2.5]:
 		for y in [2.0, 2.58]:
 			for i in 13:
 				var a = x - 1.23 + i * 0.201
 				pole(a, y + 0.137, -4.61, 0.143, 0.098, "e9d8b8")
-				box(a, y + 0.138, -4.537, 0.064, 0.04, 0.004, B)
+				g.shape("pack"+str(i%6),Vector3(a,y+.14,-4.536),Vector3(.089,.12,1),"ffffff")
 func spot(x, y, z, vertical, angle, energy):
 	var l = SpotLight3D.new()
 	l.position = Vector3(x, y, z)

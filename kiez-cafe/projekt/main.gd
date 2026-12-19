@@ -502,7 +502,7 @@ func preview():
 	state.jobs[0]=.86
 	state.lengths[0]=2.
 	team.update(state,biz,.01,0)
-	for view in [[Vector3(-2.51,1.42,-3.69),Vector3(-2.7,1.35,-4.18),"Espresso"],[Vector3(24,1.64,37.4),Vector3(24,1.35,43),"Markt08"],[Vector3(5,1.64,-5.27),Vector3(3.83,1.37,-9.6),"Lager08"]]:
+	for view in [[Vector3(-3.52,1.6,-3.54),Vector3(-3.72,1.46,-4.3),"Muehle"],[Vector3(2.57,1.49,-2.83),Vector3(2.72,1.43,-4),"Ofen"],[Vector3(24,1.46,40),Vector3(25.82,1.1,41),"Packung"],[Vector3(-2.43,1.49,-1.73),Vector3(-2.43,1.37,-1),"Gebaeck"],[Vector3(-2.46,1.57,-3.28),Vector3(-2.7,1.42,-4.18),"Barista"],[Vector3(-2.51,1.42,-3.69),Vector3(-2.7,1.35,-4.18),"Espresso"],[Vector3(24,1.64,37.4),Vector3(24,1.35,43),"Markt08"],[Vector3(5,1.64,-5.27),Vector3(3.83,1.37,-9.6),"Lager08"]]:
 		cam.position=view[0]
 		cam.look_at(view[1])
 		await frame(view[2])

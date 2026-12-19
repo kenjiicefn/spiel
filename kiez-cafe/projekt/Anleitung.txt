@@ -1,4 +1,4 @@
-KIEZKAFFEE ATELIER  •  0.8 Testversion
+KIEZKAFFEE ATELIER  •  0.8.1 Testversion
 Windows x64
 
 ZIP vollständig entpacken und Kiezkaffee-Atelier.exe öffnen.
