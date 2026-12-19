@@ -36,6 +36,31 @@ var people = []
 var remote = {}
 var poses = {}
 var target = -1
+var pass_desk=preload("res://kern/ausgabe.gd").new()
+var jump_height=0.
+var jump_speed=0.
+
+func pickup_menu(id):
+	resume()
+	transfer_food(id)
+
+func transfer_food(id):
+	if host: message(pass_desk.transfer(self,1,pos,id))
+	else: request_food.rpc_id(1,id)
+
+@rpc("any_peer","reliable")
+func request_food(id:int):
+	var peer=multiplayer.get_remote_sender_id()
+	if host and playing and online and poses.has(peer):
+		message.rpc_id(peer,pass_desk.transfer(self,peer,poses[peer][0],id))
+
+func jump_step(dt):
+	if jump_height<=0 and jump_speed<=0: return
+	jump_height+=jump_speed*dt-9.*dt*dt
+	jump_speed-=18.*dt
+	if jump_height<=0:
+		jump_height=0.
+		jump_speed=0.
 var guest_bonus_until = 0.0
 var terminal_orders = {}
 var shot = false
@@ -142,6 +167,11 @@ func preference(value, key):
 	apply_options()
 func resume(): menu("")
 func reset_position():
+	jump_speed=0.
+	jump_height=0.
+	current_seat=""
+	seat_camera=null
+	if host: state.get("sitting",{}).erase(1)
 	pos = Vector2(-1.35, -2.49)
 	yaw = 0.56 if !state.sold else 0.0
 	pitch = - 0.16
@@ -181,7 +211,89 @@ func leave():
 	poses.clear()
 	host = true
 	menu("home")
+const Seating=preload("res://kern/sitzplaetze.gd")
+var seat_focus=""
+var current_seat=""
+var seat_camera=null
+
+func energy_level():
+	return state.get("stamina",{}).get(multiplayer.get_unique_id(),100.)
+
+func energy_gain(item):
+	return 35 if item in [0,1,16,17] else 45
+
+func choose_record(id):
+	if !host or id<0 or id>=sound.RECORDS.size(): return
+	state.record_id=id
+	sound.change_record(id)
+	screens.refresh()
+	save()
+
+func eat_portion(item):
+	if host: take_portion(1,item)
+	else: request_portion.rpc_id(1,item)
+	resume()
+
+@rpc("any_peer","reliable")
+func request_portion(item:int):
+	var peer=multiplayer.get_remote_sender_id()
+	if host and online and playing and poses.has(peer): take_portion(peer,item)
+
+func take_portion(peer,item):
+	if lesson.active or item not in RangeShop.available(state) or pass_desk.available(state,item)<=0: return
+	var energy=state.stamina.get(peer,100.)
+	if energy>=100.: return
+	state.stock[item]-=1
+	if item<2: Service.consume(state,item,1)
+	else: state.selects[item]=maxi(0,state.selects[item]-1)
+	state.stamina[peer]=minf(100.,energy+energy_gain(item))
+	if peer==1: message(FOOD[item]+"   ·   Energie %d %%"%ceili(state.stamina[peer]))
+	save()
+
+func toggle_seat(key):
+	if host: assign_seat(1,key,pos)
+	else: request_seat.rpc_id(1,key)
+
+@rpc("any_peer","reliable")
+func request_seat(key:String):
+	var peer=multiplayer.get_remote_sender_id()
+	if host and online and playing and poses.has(peer): assign_seat(peer,key,poses[peer][0])
+
+func assign_seat(peer,key,origin):
+	if key=="":
+		state.sitting.erase(peer)
+		return
+	var seats=Seating.seats(self)
+	if !seats.has(key) or key in state.sitting.values(): return
+	if origin.distance_to(seats[key][0])<=2.: state.sitting[peer]=key
+
+func update_rest(dt):
+	if !playing or lesson.active: return
+	var seats=Seating.seats(self) if !state.get("sitting",{}).is_empty() else {}
+	if host:
+		for peer in state.sitting.keys():
+			if !seats.has(state.sitting[peer]): state.sitting.erase(peer)
+		if page not in ["pause","options","abschluss"] or online:
+			var peers=poses.keys()
+			if !peers.has(1): peers.append(1)
+			for peer in peers:
+				var energy=state.stamina.get(peer,100.)
+				var bonus=state.snack_until if peer==1 else terminal_orders.get(peer,0.)
+				if bonus>state.time: energy=100.
+				elif state.sitting.has(peer): energy=minf(100.,energy+dt*1.5)
+				elif state.open: energy=maxf(0.,energy-dt*.24)
+				state.stamina[peer]=energy
+	var key=state.get("sitting",{}).get(multiplayer.get_unique_id(),"")
+	seat_camera=seats.get(key)
+	if current_seat!=key and seat_camera!=null:
+		yaw=seat_camera[1]
+		pitch=-.12
+	current_seat=key
+
 func disconnected(id):
+	state.get("hands",{}).erase(id)
+	state.get("stamina",{}).erase(id)
+	state.get("sitting",{}).erase(id)
 	terminal_orders.erase(id)
 	poses.erase(id)
 	if host and state.trash_owner==id: state.trash_owner=0
@@ -207,6 +319,11 @@ func start(net):
 	destination = -1
 	state.carrier = 0
 	state.trash_owner=0
+	state.sitting={}
+	state.hands={}
+	state.counter_goods=[]
+	state.counter_ticket=state.sold
+	state.stamina={1:state.get("stamina",{}).get(1,100.)}
 	Service.init(state)
 	last_arrival = -1.0
 	last_rank = Progress.rank(state)
@@ -230,8 +347,9 @@ func welcome(data):
 	playing = true
 	reset_position()
 @rpc("any_peer", "unreliable_ordered")
-func move_player(p: Vector2, a: float):
-	if host and p.is_finite() and is_finite(a): poses[multiplayer.get_remote_sender_id()] = [p, a]
+func move_player(p: Vector2, a: float, height:float=0.):
+	if host and p.is_finite() and is_finite(a) and is_finite(height):
+		poses[multiplayer.get_remote_sender_id()] = [p, a,clampf(height,0.,.73)]
 @rpc("authority", "unreliable_ordered")
 func sync(data, players):
 	state = data
@@ -244,6 +362,7 @@ func send(i):
 @rpc("any_peer", "reliable")
 func ask(i: int):
 	var id = multiplayer.get_remote_sender_id()
+	if i in [4,180] and (!host or !playing or !pass_desk.ready(self)): return
 	if host and poses.has(id) and i>=220 and i<224:
 		message.rpc_id(id,order(i,id))
 		return
@@ -255,7 +374,10 @@ func ask(i: int):
 		return
 	if host and poses.has(id) and i>=180 and i<=188:
 		var where=[POINTS[3],POINTS[0],POINTS[0],POINTS[0],POINTS[1],POINTS[1],POINTS[1],Service.BOX,Service.BIN][i-180]
-		if poses[id][0].distance_to(where)<2.6: message.rpc_id(id,order(i,id))
+		var close=poses[id][0].distance_to(where)<2.6
+		if i>=181 and i<=186:
+			close=poses[id][0].distance_to(POINTS[0])<2.6 or poses[id][0].distance_to(POINTS[1])<2.6
+		if close: message.rpc_id(id,order(i,id))
 		return
 	if !host or !poses.has(id) or i < 0 or (i > 47 and i not in [78,79,84,85,86,87,88,89,90]): return
 	var k = [0, 1, 2, 2, 3, -1, -1, -1, -1, -1, -1, -1, job()[0], -1, 9, 10, 11, 12][i] if i < 18 else -1
@@ -319,6 +441,22 @@ func _input(e):
 		if page in ["intro","graduation"]: return
 		if e is InputEventKey and e.keycode in [KEY_B,KEY_TAB,KEY_L]: return
 	if build.active and build.handle(self,e): return
+	if page=="" and e is InputEventKey and e.pressed and !e.echo:
+		if e.keycode==KEY_Q and state.hands.has(multiplayer.get_unique_id()):
+			transfer_food(-1)
+			return
+		if e.keycode==KEY_SPACE and seat_camera==null:
+			if jump_height==0 and jump_speed==0:
+				jump_speed=5.1
+				sound.play("jump",.45)
+			return
+	if page=="" and !lesson.active and e is InputEventKey and e.pressed and !e.echo:
+		if e.keycode==KEY_P and screens.has_method("break_menu"):
+			menu("break")
+			return
+		if seat_camera!=null and e.keycode in [KEY_E,KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_B]:
+			toggle_seat("")
+			return
 	if page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_B:
 		build.begin(self)
 		return
@@ -337,11 +475,20 @@ func _input(e):
 		yaw -= e.relative.x * sensitivity
 		pitch = clampf(pitch - e.relative.y * sensitivity, -1.35, 1.35)
 	if (e is InputEventKey and e.keycode == KEY_E and e.pressed and !e.echo) or (e is InputEventMouseButton and e.pressed and e.button_index == 1):
-		if lesson.active and target not in [0,3,4,12,13]:
+		if lesson.active and target not in [-4,0,3,4,12,13]:
 			message("Folge der Aufgabe links im Bild.")
 			return
 		match target:
+			-4:
+				transfer_food(pass_desk.aim_id)
+			-2:
+				if jump_height==0: toggle_seat(seat_focus)
+			-3:
+				toggle_seat("")
 			59:
+				if screens.has_method("record_menu"):
+					menu("records")
+					return
 				if !host:
 					message("Die Musik wählt der Host")
 					return
@@ -359,7 +506,9 @@ func _input(e):
 				else: menu("coffee")
 			2: menu("oven")
 			3:
-				if state.open and state.time>=state.arrive and state.stock[wanted()]: menu("pay")
+				if state.hands.has(multiplayer.get_unique_id()): transfer_food(-2)
+				elif state.open and state.time>=state.arrive and pass_desk.ready(self): menu("pay")
+				elif state.stock[wanted()]>0: message("Produkt anklicken und an der Kasse abstellen")
 				else: message("Bestellung noch nicht bereit")
 			30: menu("board")
 			31: send(187)
@@ -402,6 +551,7 @@ func update_grill_view():
 func _process(dt):
 	sound.change_record(state.get("record_id",0) if playing else 0)
 	sound.traffic(cam.position,playing)
+	update_rest(dt)
 	tick += dt
 	walk_market(dt)
 	if playing and Progress.rank(state) > last_rank:
@@ -430,6 +580,9 @@ func _process(dt):
 		destination = 14 if carrying else -1
 	if destination == 12 and state.shipment < 0: destination = -1
 	team.update(state, biz, dt, wanted())
+	if playing:
+		if host: pass_desk.reconcile(self)
+		pass_desk.render(self)
 	team.goods_in_transit(state, cam, remote, carrying, dt)
 	guide.step(dt)
 	if build.active: guide.hide()
@@ -445,9 +598,14 @@ func _process(dt):
 	elif page == "":
 		var d = Vector2(float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)), float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))).normalized().rotated( - yaw) * minf(dt, 0.06) * (5 if Input.is_key_pressed(KEY_SHIFT) else 3)
 		if (state.snack_until if host else guest_bonus_until)>state.time: d*=1.2
+		if energy_level()<20: d*=.8
+		if seat_camera!=null: d=Vector2.ZERO
 		pos=Ausbau.Stairs.move_step(city,pos,Vector2(d.x,0))
 		pos=Ausbau.Stairs.move_step(city,pos,Vector2(0,d.y))
 		cam.position = Ausbau.world(pos)+Vector3.UP*1.64
+		if seat_camera!=null: cam.position=Ausbau.world(seat_camera[0])+Vector3.UP*1.19
+		jump_step(dt)
+		cam.position.y+=jump_height
 		cam.rotation = Vector3(pitch, yaw, 0)
 		target = -1
 		var best = 0.48
@@ -512,7 +670,14 @@ func _process(dt):
 		if state.bath[0] and pos.distance_to(door)<1.76 and (door-pos).normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.54: target=58
 		var focus=city.doors.focus(pos,yaw)
 		if focus>=0 and !lesson.active: target=60+focus
-		if target>=60:
+		if !lesson.active and !build.active and target==-1:
+			seat_focus=Seating.focus(self,aim,.39)
+			if seat_focus!="": target=-2
+		if seat_camera!=null: target=-3
+		if target in [-2,-3]:
+			hint.show()
+			hint.text="E   ·   Aufstehen" if target==-3 else "E   ·   Hinsetzen"
+		elif target>=60:
 			hint.show()
 			hint.text="E   ·   Tür "+("schließen" if state.wc_open[focus] else "öffnen")
 		elif target==59:
@@ -551,6 +716,18 @@ func _process(dt):
 		elif target >= 0:
 			hint.show()
 			hint.text = ("Paket einräumen" if target == 13 and carrying else NAMES[target]) + ("   ·   " + order_name() + " servieren" if target == 3 and state.open and state.time>=state.arrive else "")
+	if playing and page=="" and !build.active and seat_camera==null:
+		if state.hands.has(multiplayer.get_unique_id()):
+			if pos.distance_to(POINTS[3])<2.55 and (POINTS[3]-pos).normalized().dot(-Vector2(sin(yaw),cos(yaw)))>.25:
+				target=3
+				hint.show()
+				hint.text="E   ·   Auf der Theke abstellen"
+		elif pass_desk.focus(self)>=0:
+			target=-4
+			hint.show()
+			hint.text="E   ·   "+FOOD[pass_desk.aim_id]+" nehmen"
+		elif target==3 and !pass_desk.ready(self):
+			hint.text="Fertige Produkte anklicken und hier abstellen"
 	city.wing.bath.reflect_room(cam.position)
 	if build.active:
 		target=-1
@@ -577,9 +754,9 @@ func _process(dt):
 	if playing and online and ai_time > 0.067:
 		ai_time = 0
 		if host:
-			poses[1] = [pos, yaw]
+			poses[1] = [pos, yaw,jump_height]
 			sync.rpc(state, poses)
-		else: move_player.rpc_id(1, pos, yaw)
+		else: move_player.rpc_id(1, pos, yaw,jump_height)
 	for id in remote.keys():
 		if !poses.has(id): remote[id].queue_free();remote.erase(id)
 	for id in poses:
@@ -591,10 +768,17 @@ func _process(dt):
 			remote[id] = avatar
 		var a = remote[id]
 		var p = poses[id][0]
+		var seated=state.get("sitting",{}).has(id)
+		if seated:
+			var seat=Seating.seats(self).get(state.sitting[id])
+			if seat!=null: p=seat[0]
 		var dest = Ausbau.world(p)
+		if !seated and poses[id].size()>2: dest.y+=poses[id][2]
 		a.walk(dt, dest.distance_to(a.position) * 5)
 		a.position = a.position.lerp(dest, minf(1, dt * 16))
 		a.rotation.y = poses[id][1] + PI
+		if seated: a.position.y=dest.y
+		a.sit(1. if seated else 0.)
 	guests.update_dishes(state)
 	for i in people.size():
 		var a = people[i]
@@ -632,7 +816,7 @@ func trade(i):
 	var task = job()
 	if i == 12:
 		var w = task[1]
-		if state.stock[w] < task[2]: return "Noch %d × %s nötig" % [task[2] - state.stock[w], FOOD[w]]
+		if pass_desk.available(state,w) < task[2]: return "Noch %d × %s nötig" % [task[2] - state.stock[w], FOOD[w]]
 		state.stock[w] -= task[2]
 		Service.consume(state,w,task[2])
 		state.selects[w] = mini(state.selects[w], state.stock[w])
