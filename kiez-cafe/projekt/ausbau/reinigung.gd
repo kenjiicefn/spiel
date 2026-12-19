@@ -152,7 +152,7 @@ func _process(dt):
 	var grade=s.get("cleaner",0)
 	if game.host:
 		s.merge({"crumbs":[],"last_dirty_sale":s.sold})
-		if s.sold>s.last_dirty_sale and s.crumbs.size()<16: scatter(s)
+		if s.sold>s.last_dirty_sale and s.sold%4==1 and s.crumbs.size()<5: scatter(s)
 		s.last_dirty_sale=s.sold
 		if grade==3 and game.page=="": drive(s,dt)
 	var spots=s.get("crumbs",[])

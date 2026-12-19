@@ -10,8 +10,10 @@ const STYLES=[
 	["Handbecken","Eichenkommode","Naturstein"],
 	["Feinkeramik","Salbeifliesen","Schachbrett & Gold"],
 	["Deckenlicht","Wandleuchten","Indirektes Licht"]]
-const ENTRY=Vector2(5.83,-11.65)
-const EXIT=Vector2(-100,1.93)
+const ENTRY=Vector2(-192.95,-16.03)
+const EXIT=ENTRY
+var stairs=preload("res://ausbau/keller.gd").new()
+func landing(p): return stairs.allowed(p,self)
 const WHITE="f8f2e7"
 const BRASS="dbab63"
 const DARK="193537"
@@ -44,7 +46,7 @@ static func page(u):
 	var g=u.g
 	var s=g.state
 	u.shell("expand")
-	u.header("Kellerbad","Regallager rechts · E zum Eintreten. Jede vollständige Stufe bringt +1 € Trinkgeld je abgeräumtem Tisch.")
+	u.header("Kellerbad","Teamtreppe im Lager · F öffnet die Tür. Jede vollständige Stufe bringt +1 € Trinkgeld je abgeräumtem Tisch.")
 	u.tab("Zurück zum Ausbau",1040,146,295,49,"expand",u.INK)
 	for i in 6:
 		var t=s.bath[i]
@@ -62,14 +64,15 @@ static func page(u):
 		u.btn(caption,x+23,y+140,358,50,buy.bind(g,i),u.GREEN,19,!eligible(g,i) or (!t and i!=0))
 
 func build(c):
+	stairs.build(c)
 	control.name="KellerTuer"
 	control.game=c.get_parent()
 	c.add_child(control)
 	c.add_child(room)
 	c.add_child(portal)
-	room.position=Vector3(0,-5,0)
-	portal.position=Vector3(5.86,0,ENTRY.y)
-	portal.rotation.y=-PI/2
+	room.position=Vector3(7.05,-5,-18.04)
+	portal.position=Vector3(7.05,-5,-15.99)
+	portal.rotation.y=0
 
 func refresh(b):
 	if b==last: return
@@ -78,13 +81,14 @@ func refresh(b):
 	for n in [room,portal]:
 		n.visible=b[0]>0
 		for child in n.get_children(): child.free()
+	stairs.closed.visible=!room.visible
 	if !room.visible: return
-	door(portal,b[0],"WC   ↓   KELLER")
+	door(portal,b[0],"KELLERBAD")
 	var exit=Node3D.new()
 	room.add_child(exit)
 	exit.position=Vector3(0,0,1.95)
 	exit.rotation.y=PI
-	door(exit,b[0],"↑   LAGER")
+	Labeler.label(exit,"ZUR TREPPE",Vector3(0,2.44,.14),.12)
 	var a=Craft.new(room,true)
 	var m=preload("res://produkte/barista.gd").new(room)
 	var tile=["b8bbb4","739887","215755"][b[4]-1]
@@ -92,7 +96,9 @@ func refresh(b):
 	a.box(Vector3(0,2.88,0),Vector3(5,.16,4),WHITE)
 	for d in [-1,1]:
 		a.box(Vector3(2.5*d,1.4,0),Vector3(.1,2.8,4),tile)
-		a.box(Vector3(0,1.4,2.04*d),Vector3(5,2.8,.08),"e4d7bf")
+		a.box(Vector3(1.6*d,1.4,2.04),Vector3(1.8,2.8,.08),"e4d7bf")
+	a.box(Vector3(0,1.4,-2.04),Vector3(5,2.8,.08),"e4d7bf")
+	a.box(Vector3(0,2.6,2.04),Vector3(1.4,.4,.08),"e4d7bf")
 	for i in 10:
 		for j in 8:
 			a.box(Vector3(-2.25+i*.5,-.011,-1.75+j*.5),Vector3(.494,.022,.494),["b7ab96","cbbda9"][(i+j)%2] if b[4]<3 else ["344747","d4c8ad"][(i+j)%2])
@@ -170,7 +176,7 @@ func refresh(b):
 func door(n,t,title):
 	var a=Craft.new(n,true)
 	var rail=BRASS if t==3 else "666964"
-	a.box(Vector3(0,1.19,.062),Vector3(1.48,2.38,.043),"101819")
+
 	for j in 6:
 		a.box(Vector3(0,.045+j*.102,.091),Vector3(1.28-j*.119,.018,.012),"554d40" if j%2 else "75664e")
 	for d in [-1,1]:
@@ -222,7 +228,7 @@ func mirror(t):
 
 func reflect_room(p):
 	if !room.visible or !is_instance_valid(view): return
-	if p.y> -2 or p.z< -1.7:
+	if p.y> -2 or p.z<room.position.z-1.7 or p.z>room.position.z+2.6:
 		view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 		return
 	var diff=p-glass.global_position

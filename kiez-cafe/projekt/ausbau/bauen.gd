@@ -28,6 +28,7 @@ func stain(node,id):
 		paint.albedo_color=base if id==0 else base.lerp(Color(PAINT[id])*(.55+.45*base.v),.72)
 		paint.albedo_color.a=1.
 		part.material_override=paint
+var reach=0.
 var point=Vector2.ZERO
 var reason=""
 var ring
@@ -82,6 +83,7 @@ func begin(g,id=-1):
 	focus=-1
 	g.timer=0
 	if id<0: return
+	reach=0.
 	held=id
 	finish_id=g.state.get("finishes",{}).get(str(id-10),0) if id>=10 else 0
 	source=model(g,id)
@@ -154,6 +156,19 @@ static func extent_for(type,turn):
 		17: half=Vector2(.49,.49)
 	return Vector2(half.y,half.x) if turn%2 else half
 
+func access_free(g,spot):
+	# A terminal may move across its previous footprint.
+	var previous=g.state.extra[held-10][1]
+	if previous!=null:
+		var boxes=g.city.extra_bounds
+		for i in boxes.size():
+			if boxes[i].get_center().is_equal_approx(previous):
+				var old=boxes.pop_at(i)
+				var free=g.city.allowed(spot)
+				boxes.insert(i,old)
+				return free
+	return g.city.allowed(spot)
+
 func validate(g):
 	var upstairs=g.pos.x>90
 	if upstairs and held<10: return "Oben nur Zusatzmöbel aus dem Wohnstudio"
@@ -167,8 +182,8 @@ func validate(g):
 	if type==14:
 		if upstairs: return "Bestellterminals im Erdgeschoss platzieren"
 		var rear=2*point-front
-		if rear.y<.52 or rear.y>5.5 or abs(rear.x)<1.17 or !g.city.allowed(rear): return "Rückseite des Terminals freihalten"
-		if front.y<.52 or front.y>5.5 or abs(front.x)<1.17 or !g.city.allowed(front): return "Platz vor dem Display lassen"
+		if rear.y<.52 or rear.y>5.5 or abs(rear.x)<1.17 or !access_free(g,rear): return "Rückseite des Terminals freihalten"
+		if front.y<.52 or front.y>5.5 or abs(front.x)<1.17 or !access_free(g,front): return "Platz vor dem Display lassen"
 	for k in g.state.extra.size():
 		var piece=g.state.extra[k]
 		if held==10+k or piece[1]==null: continue
@@ -220,11 +235,17 @@ func step(g):
 			var offset=loc-g.pos
 			var distance=offset.dot(dir)
 			var miss=abs(offset.cross(dir))
-			if distance>.08 and distance+miss<best and miss<(.46 if i<6 else .79):
-				best=distance+miss
+			var kind=g.state.extra[i-10][0] if i>=10 else mini(i,6)
+			var angle=g.state.extra[i-10][2] if i>=10 else (g.state.table_rot[i-6] if i>=6 else 0)
+			var half=extent_for(kind,angle)
+			var width=abs(dir.y)*half.x+abs(dir.x)*half.y
+			var score=distance+miss*.9
+			if distance>.08 and score<best and miss<width+.05:
+				best=score
 				focus=i
 		return
 	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.0,3.65)
+	if reach!=0.: distance=reach
 	point=(g.pos+dir*distance).snapped(Vector2.ONE*.25)
 	reason=validate(g)
 	ghost.position=Plan.world(point)+Vector3.UP*.015
@@ -237,7 +258,9 @@ func step(g):
 
 func place(g):
 	step(g)
-	if reason!="": return
+	if reason!="":
+		g.message(reason)
+		return
 	if held>=10:
 		if !g.state.has("finishes"): g.state.finishes={}
 		g.state.finishes[str(held-10)]=finish_id
@@ -269,7 +292,11 @@ func handle(g,e):
 		if held>=0: place(g)
 		elif focus>=0: begin(g,focus)
 	elif held>=0:
-		if key==KEY_R or mouse in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+		if key in [KEY_Q,KEY_T]:
+			if reach==0.: reach=g.pos.distance_to(point)
+			reach=clampf(reach+(.25 if key==KEY_T else -.25),.75,4.25)
+			step(g)
+		elif key==KEY_R or mouse in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 			turns=posmod(turns+(-1 if mouse==MOUSE_BUTTON_WHEEL_DOWN else 1),4)
 			step(g)
 		elif key==KEY_F and held>=10:
@@ -307,6 +334,7 @@ func sync_extra(g,force=false):
 	if force and g.shot and g.state.mastery==25 and g.state.machines.all(func(v): return v) and g.state.projects.all(func(v): return v):
 		complete_showroom(g.state)
 	var key=str(g.state.extra,g.state.get("finishes",{}))
+	if held>=10 and !force: return
 	if key==last_extra and !force: return
 	last_extra=key
 	for old in extras: old.queue_free()

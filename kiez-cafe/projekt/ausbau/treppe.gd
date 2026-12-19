@@ -28,6 +28,14 @@ static func allowed(p):
 
 static func move_step(city,p,d):
 	var q=p+d
+	if p.x< -180:
+		if q.x< -194 and abs(q.y+5.73)<.32:
+			q.x+=200.
+			return q if city.allowed(q) else p
+		return q if city.wing.bath.landing(q) else p
+	if p.x<6 and q.x>=6 and abs(q.y+5.73)<.32:
+		q.x-=200.
+		return q if city.wing.bath.landing(q) else p
 	if city.wing.stairs.visible and inside(q) and q.y>END+.18:
 		if p.x<90 and q.x>=MID: q.x+=100.
 		elif p.x>90 and q.x<100.+MID: q.x-=100.

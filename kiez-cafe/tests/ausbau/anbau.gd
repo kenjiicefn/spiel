@@ -43,8 +43,16 @@ func run():
 	assert(saved.rear_kitchen and saved.sites==s.sites)
 	var door=g.city.wing.bath.control
 	assert(s.get("cellar_open",true))
-	g.pos=Vector2(4.9,-11.65)
-	g.yaw=-PI/2
+	var steps=preload("res://ausbau/treppe.gd")
+	var p=Vector2(5.5,-5.73)
+	for i in 31: p=steps.move_step(g.city,p,Vector2(.05,0))
+	assert(abs(p.x+192.95)<.01)
+	for i in 188: p=steps.move_step(g.city,p,Vector2(0,-.05))
+	assert(abs(p.y+15.13)<.01)
+	g.pos=p
+	for i in 71: p=steps.move_step(g.city,p,Vector2(.05,0))
+	assert(p.x> -190)
+	g.yaw=0.
 	g._process(.01)
 	assert(g.target==58)
 	var key=InputEventKey.new()
@@ -53,10 +61,7 @@ func run():
 	root.push_input(key)
 	door._process(1.)
 	assert(!s.cellar_open and door.opening==0.)
-	key.keycode=KEY_E
-	root.push_input(key)
-	assert(g.pos.x>0)
-	g.pos=Vector2(-100,1.31)
+	g.pos=Vector2(-192.95,-16.85)
 	g.yaw=PI
 	g._process(.01)
 	key.keycode=KEY_F
