@@ -1,0 +1,30 @@
+extends SceneTree
+
+func _initialize(): run.call_deferred()
+
+func run():
+	var g=load("res://game.tscn").instantiate()
+	root.add_child(g)
+	g.set_process(false)
+	g.screens.check_admin({"text":"KIEZ-088"})
+	var s=g.state
+	g.build.sync_extra(g,true)
+	assert(g.shot and s.rear_kitchen and s.money==100000)
+	assert(g.Progress.rank(s)==75 and s.mastery==25 and s.crew.count(1)==3)
+	assert(s.bath.count(3)==6 and s.pricing==2 and s.menu_tv)
+	for a in [s.projects,s.machines,s.licences,s.permits]: assert(!a.has(false))
+	for i in 4: assert(s.skills[12+i]==g.Progress.MASTER[i][2])
+	for i in 19: assert(g.build.count(s,i)==(2 if i==14 else 4))
+	g._process(.01)
+	assert(g.city.kitchen.annex.visible and !g.city.kitchen.seal.visible)
+	assert(g.city.allowed(Vector2(11.15,-5)))
+	for i in 6:
+		assert(s.sites[i]==g.Ausbau.SITES[i]+g.Ausbau.MOVE)
+		assert(g.city.wing.units[i].is_visible_in_tree())
+		assert(g.city.allowed(g.Ausbau.SITES[i]))
+		g.pos=s.sites[i]+Vector2(0,.84)
+		g.yaw=0.
+		g._process(.01)
+		assert(g.city.allowed(g.pos) and g.target==50+i)
+	print("ADMIN KÜCHE OK")
+	quit()

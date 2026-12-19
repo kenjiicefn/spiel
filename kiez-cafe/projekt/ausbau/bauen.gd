@@ -290,7 +290,21 @@ func handle(g,e):
 	return true
 
 var last_extra=""
+func complete_showroom(s):
+	if s.get("showroom_complete",false): return
+	Plan.install_kitchen(s)
+	s.crew.fill(1)
+	s.pricing=2
+	for type in range(7+Studio.ITEMS.size()):
+		var maximum=2 if type==Lounge.KIOSK else limit(s)
+		for index in range(count(s,type),maximum):
+			s.extra.append([type,null,0,11+index if type==6 else -1])
+	s.showroom_complete=true
+
 func sync_extra(g,force=false):
+	# The furnished admin demo requests a forced sync after granting all projects.
+	if force and g.shot and g.state.mastery==25 and g.state.machines.all(func(v): return v) and g.state.projects.all(func(v): return v):
+		complete_showroom(g.state)
 	var key=str(g.state.extra,g.state.get("finishes",{}))
 	if key==last_extra and !force: return
 	last_extra=key
