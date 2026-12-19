@@ -86,7 +86,7 @@ static func placement_error(game,j,p):
 
 static func check(game,j,p):
 	var s=game.state
-	if !game.host or s.furniture[j]<-1: return "Nur gelieferte Möbel können aufgestellt werden"
+	if !game.host or (j<6 and s.furniture[j]<-1): return "Nur gelieferte Möbel können aufgestellt werden"
 	if p.x< -5.5 or p.x>(11.5 if s.level else 5.5) or p.y<.75 or p.y>5.5: return "Außerhalb des Gastraums"
 	if abs(p.x)<1.45 or (p.x>5.45 and p.y<1.): return "Durchgang freihalten"
 	for plant in [Vector2(-5.47,5.33),Vector2(5.46,5.33),Vector2(11.38,5.33)]:

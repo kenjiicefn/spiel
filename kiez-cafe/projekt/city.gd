@@ -66,6 +66,8 @@ func plant(x, z, y = 0.0, s = 1.0):
 		g.shape("leaf", q, Vector3(0.16, 0.56, 0.21) * s, ["29472a", "45733a", "638043"][j % 3], Vector3(0.83, a, 0))
 var furnishings=[]
 var layout_key=""
+var extra_bounds=[]
+var display=preload("res://display.gd").new()
 var zones=[false,false]
 func table(x, z):
 	g.shade(x, z, 2.7, 3.8)
@@ -132,7 +134,7 @@ func _ready():
 			for j in 5:
 				if j==2 and y>1.: continue
 				var a=-8.79+j*.624
-				Interior.carton(g,Vector3(x,y+.275,a))
+				display.carton(self,Vector3(x,y+.275,a),int(round((y-.14)/.65)))
 		for k in [-1,1]:
 			for j in [-1,1]: pole(x+k*.344,1.37,-7.54+j*1.65,.066,2.74,K)
 	for i in 27:
@@ -223,8 +225,7 @@ func _ready():
 		box(2.72, 1.23 + j * 0.409, -4.0, 1.31, 0.32, 0.052, K)
 		if j==0: block(2.72,-3.85,1.39,.31)
 		var h=1.23+j*.409
-		for i in 4:
-			detail.pastry(Vector3(2.24+i*.254,h-.115,-3.872),.13*i)
+		display.oven(self,h,j)
 		box(2.62,h-.123,-3.864,1.09,.014,.249,"939697")
 		glass(2.62,h-.026,-3.738,1.105,.218,.008)
 		for side in [-1,1]:
@@ -235,6 +236,7 @@ func _ready():
 			box(3.274,h+n*.068,-3.86,.119,.136,.213,K)
 			detail.turn(Vector3(3.274,h+n*.068,-3.756),[[42,0],[43,24],[38,32],[0,32]],"d1cbc6",.75,Vector3(PI/2,0,0))
 			box(3.274,h+n*.068+.02,-3.722,.006,.026,.004,K)
+	display.build(self)
 	signpost("BACKOFEN", 2.72, 1.97, -4.49, 0.085)
 	for x in [ - 0.63, 2.74]:
 		pole(x, 1.18, -1, 0.081, 0.29, K)
@@ -611,6 +613,8 @@ func allowed(p):
 			if abs(p.x - x) < 0.8: return false
 	for obj in objects:
 		if obj.get_meta("placed",false) and p.distance_squared_to(Vector2(obj.position.x,obj.position.z))<.32: return false
+	for rect in extra_bounds:
+		if rect.has_point(p): return false
 	for node in furnishings:
 		var centre=node.get_meta("centre",Vector2(100,100))
 		if Build.inside(p-centre,node.get_meta("span",Vector2(.8,1.305))): return false
@@ -822,11 +826,16 @@ func business(s, b, w, food, order_name, total):
 		interior_title.text = s.brand.to_upper()
 		interior_title.pixel_size = minf(0.25, 3.23 / maxi(8, s.brand.length())) / 84.0
 		tabs[1].text = s.brand.to_upper()
-	var prices = [b.income(s, 0), b.income(s, 1), b.income(s, 2), b.income(s, 3), s.oven]
+	display.update(s,food)
+	var prices=[]
+	for id in Catalog.available(s):
+		prices.append(food[id].to_upper()+"   %d €"%b.income(s,id))
 	if prices != last_price:
 		last_price = prices
-		board.text = "ESPRESSO    %d €      ·      LATTE    %d €\nCROISSANT    %d €" % [prices[0], prices[1], prices[2]]
-		if s.oven: board.text += "      ·      TOAST    %d €" % prices[3]
+		var lines=[]
+		for i in range(0,prices.size(),2): lines.append("    /    ".join(prices.slice(i,i+2)))
+		board.text="\n".join(lines)
+		board.pixel_size=.084/84.
 	var screen = s.brand.to_upper() if s.open else "GESCHLOSSEN"
 	if s.open and s.time>=s.arrive:
 		screen = "%s\n%d €   /   %s" % [order_name.to_upper().replace(" + ","\n+ "), total, "BEREIT" if s.stock[w] else "BESTELLUNG"]

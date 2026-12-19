@@ -73,6 +73,7 @@ func finish():
 		m.shader = preload("res://sight.gdshader")
 		m.set_shader_parameter("unlit", unlit)
 		m.set_shader_parameter("surface", preload("res://surface.png"))
+		m.set_shader_parameter("oak", preload("res://ware/oak.png"))
 		sight.append(m)
 	for k in batches:
 		var parts = k.split("|")

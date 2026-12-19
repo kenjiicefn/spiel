@@ -1,4 +1,5 @@
 extends RefCounted
+const Service=preload("res://service.gd")
 
 const RangeShop=preload("res://sortiment.gd")
 const Progress = preload("res://progress.gd")
@@ -84,6 +85,7 @@ func receive(s):
 		s.furnishing=-1
 	s.carrier = 0
 	s.shipment = -1
+	s.empties+=1
 	s.delivery_count += 1
 	return pack[0] + " eingeräumt"
 func hire(s, k):
@@ -99,6 +101,9 @@ func hire(s, k):
 	s.crew[k] = 1
 	return member[0] + " gehört jetzt zum Team"
 func brew(s, i):
+	if i==2 or i>=4:
+		for baking in [2,4,5,6,7]:
+			if s.jobs[baking]>0 and ((baking<6)==(i<6)): return "Ofenfach belegt"
 	if i>=4 and !s.licences[i-4]: return "Rezept zuerst freischalten"
 	if i == 3 and !s.oven: return "Kontaktgrill fehlt"
 	if s.jobs[i] > 0:
@@ -122,7 +127,7 @@ func income(s, w):
 	return game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
-func sell(s, auto):
+func sell(s, auto, card=false):
 	var g = game.get_ref()
 	if !s.open or s.time<s.arrive: return "Der nächste Gast kommt gleich"
 	var w = g.wanted()
@@ -132,8 +137,12 @@ func sell(s, auto):
 	for item in items:
 		s.stock[item] -= 1
 		if item>=4: s.special_sales[item-4]+=1
-		if s.selects[item] > 0:
-			s.selects[item] -= 1
+		var excellent=s.selects[item]>0
+		if item<2:
+			excellent=not s.cups[item].is_empty() and s.cups[item][0][1]
+			Service.consume(s,item,1)
+		elif excellent: s.selects[item]-=1
+		if excellent:
 			s.quality += 1
 			amount += 2
 	s.sold += 1
@@ -154,12 +163,18 @@ func sell(s, auto):
 	s.waiting = 0.0
 	s.money += amount
 	s.sales += amount
+	if card or auto: s.card+=amount
+	else: s.cash+=amount
 	g.sound.play("sale", 0.54)
 	if s.daily == 10:
 		var reward = 10 + 2 * s.skills[12] + min(s.shift, 10) + s.manual * 2
 		s.money += reward
 		s.bonus += reward
 		s.report = [s.shift, s.sales, s.expenses, s.payroll, reward, s.manual]
+		s.ledger[0]+=s.sales
+		s.ledger[1]+=s.expenses
+		s.ledger[2]+=s.payroll
+		s.ledger[3]+=reward
 		s.daily = 0
 		s.shift += 1
 		s.manual = 0
@@ -170,6 +185,17 @@ func sell(s, auto):
 		return "Schicht geschafft!   +%d € Bonus" % reward
 	return "Serviert   +%d €" % amount
 func action(s, i, actor = 1):
+	if i>=190 and i<=193: return game.get_ref().guests.clean(s,i-179)
+	if i==180: return sell(s,false,true)
+	if i>=181 and i<=186: return Service.batch(self,s,int((i-181)/3),1+(i-181)%3)
+	if i==187 and s.empties>0 and !s.trash_owner and !s.carrier:
+		s.trash_owner=actor
+		return "Leerkarton zum Container links vor dem Café bringen"
+	if i==188 and s.trash_owner==actor:
+		s.empties-=1
+		s.trash_owner=0
+		return "Karton entsorgt"
+	if i in [187,188]: return "Keine freie Hand oder kein Karton"
 	if i>=80: return RangeShop.action(self,s,i,actor)
 	if i>=72 and i<78:
 		var id=i-72
@@ -236,6 +262,7 @@ func action(s, i, actor = 1):
 	if i == 5: return request(s, 0)
 	if i == 11:
 		if s.minute>=1200.:
+			Service.expire(s,true)
 			s.day+=1
 			s.minute=480.
 			s.evening=false
@@ -244,6 +271,7 @@ func action(s, i, actor = 1):
 		return "Geöffnet" if s.open else "Bestellannahme pausiert"
 	if i == 12 or i in [14, 15, 16]: return game.get_ref().trade(i)
 	if i == 17:
+		if s.trash_owner==actor: return "Erst den Karton entsorgen"
 		if s.pickup >= 0: return "Mika übernimmt die Lieferung"
 		if s.carrier or s.shipment < 0 or s.time < s.arrival: return "Keine Lieferung bereit"
 		s.carrier = actor
@@ -273,7 +301,8 @@ func advance(s, dt):
 		if s.minute>=1110. and s.minute-dt<1110.: s.evening=true
 		if s.minute>=1200.:
 			s.open=false
-			g.message("Feierabend   ·   Nächsten Tag im Büro starten")
+			Service.close(s)
+			g.menu("abschluss")
 			g.save()
 	if s.open and s.time>=s.arrive: s.waiting+=dt
 	if s.crew[0] == 1 and !s.carrier:
@@ -308,7 +337,7 @@ func advance(s, dt):
 	var pending = g.needs()
 	if s.crew[1] == 1 and s.time >= s.next_brew and pending >= 0 and missing(s, pending) < 0 and s.money >= 1:
 		brew(s, pending)
-		wage(s, 1, 1)
+		if s.jobs[pending]>0: wage(s, 1, 1)
 		s.next_brew = s.time + 3.0
 	if s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5 and s.time >= s.next_sale:
 		s.next_sale = s.time + 5.0

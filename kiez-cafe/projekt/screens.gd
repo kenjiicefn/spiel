@@ -21,6 +21,7 @@ var selected = -1
 var status
 var paused = false
 var selected_market = -1
+var customer=-1
 func setup(parent):
 	g = parent
 	root = g.panel
@@ -95,6 +96,7 @@ func open(name):
 	if name=="home": cart.fill(0)
 	if name == "journal":
 		selected = g.destination if g.destination >= 0 else (12 if g.state.shipment >= 0 else (13 if g.pos.y > 6 else g.job()[0]))
+	if name=="pay": customer=g.state.sold
 	if name == "market": selected_market = g.target
 	refresh()
 func key():
@@ -109,6 +111,12 @@ func refresh():
 		return
 	signature = key()
 	box(0, 0, 1440, 810, "0a1d1b73" if name != "home" else "051d1a23", 0)
+	if name in ["admin","coffee","oven","pay","abschluss"]:
+		counter_page(name)
+		return
+	if name=="moebel":
+		furniture_store()
+		return
 	if name=="desktop":
 		desktop()
 		return
@@ -128,7 +136,7 @@ func refresh():
 			"decor": decor()
 			"finance": finance()
 			"journal": atlas()
-	elif name in ["oven", "market"]: station(name)
+	elif name=="market": station()
 	else: front(name)
 func front(name):
 	var dark = "20473e"
@@ -353,6 +361,7 @@ func expansion():
 		btn("Eingerichtet" if owned else "Kaufen   ·   %d €" % upgrade[3], x + 23, y + 139, 356, 51, g.send.bind(upgrade[0]), GREEN, 19, owned or g.state.money < upgrade[3])
 func finance():
 	var s = g.state
+	if !s.receipt.is_empty(): tab("Tagesabschluss",1087,143,245,48,"abschluss",GOLD)
 	header("Kassenbuch", "Der Preis bestimmt, wie lange es bis zum nächsten Gast dauert. Schneller persönlicher Service bringt bis zu 3 € Trinkgeld.")
 	for i in 3:
 		var x = 94 + 424 * i
@@ -413,32 +422,25 @@ func atlas():
 	txt(task[5], 955, 514, 378, 88, 17, PAPER, 0, true)
 	txt("%d / %d × %s   ·   %s" % [s.stock[task[1]], task[2], g.FOOD[task[1]], g.NAMES[task[0]]], 955, 605, 393, 42, 18, MINT)
 	btn("Auftragsziel zeigen", 954, 657, 382, 47, choose.bind(task[0]), GOLD)
-func station(name):
-	var oven = name == "oven"
-	var s = g.state
-	var i = selected_market
-	box(447, 171, 546, 469, BG, 22)
-	txt("Backstube" if oven else g.NAMES[i], 480, 200, 401, 59, 32)
-	txt("%d €" % s.money, 825, 201, 133, 56, 22, GREEN, 2)
-	if oven:
-		tab("Donuts & Patisserie",481,485,476,47,"baking",GOLD)
-		txt("Teig   %d       Käse   %d" % [s.pantry[2], s.pantry[3]], 481, 272, 477, 37, 20, SOFT)
-		btn("Croissant backen   ·   1 Teig", 481, 334, 476, 62, cook.bind(2))
-		if !s.skills[3]: tab("Kontaktgrill   ·   Zur Tafel", 481, 412, 476, 62, "board", GOLD)
-		else: btn("Toast   ·   1 Teig + 1 Käse" if s.oven else "Kontaktgrill kaufen   ·   35 €", 481, 412, 476, 62, cook.bind(3 if s.oven else 7))
-	else:
-		var task = g.job()
-		var active = task[0] == i
-		txt("Lieferung   ·   %d × %s" % [task[2], g.FOOD[task[1]]] if active else "Kein Auftrag an diesem Ort", 481, 272, 477, 37, 20, SOFT)
-		if active: btn("Ausliefern   +%d €" % task[3], 481, 334, 476, 62, g.deliver.bind(i))
-		else: tab("Zum Stadtplan", 481, 334, 476, 62, "journal")
-		if i == 8: tab("Markteinkauf",481,412,476,62,"depot",GOLD)
-		if i >= 9: btn(["14 Milch", "18 Bohnen", "15 Teig + 8 Käse"][i - 9] + "   ·   %d €" % ([6, 8, 7][i - 9] - 2 * s.skills[8]), 481, 412, 476, 62, cook.bind(14 + i - 9))
+func station():
+	var i=selected_market
+	var s=g.state
+	box(447,171,546,469,BG,22)
+	txt(g.NAMES[i],480,200,401,59,32)
+	txt("%d €"%s.money,825,201,133,56,22,GREEN,2)
+	var task = g.job()
+	var active = task[0] == i
+	txt("Lieferung   ·   %d × %s" % [task[2], g.FOOD[task[1]]] if active else "Kein Auftrag an diesem Ort", 481, 272, 477, 37, 20, SOFT)
+	if active: btn("Ausliefern   +%d €" % task[3], 481, 334, 476, 62, g.deliver.bind(i))
+	else: tab("Zum Stadtplan", 481, 334, 476, 62, "journal")
+	if i == 8: tab("Markteinkauf",481,412,476,62,"depot",GOLD)
+	if i >= 9: btn(["14 Milch", "18 Bohnen", "15 Teig + 8 Käse"][i - 9] + "   ·   %d €" % ([6, 8, 7][i - 9] - 2 * s.skills[8]), 481, 412, 476, 62, cook.bind(14 + i - 9))
 	btn("Zurück", 481, 543, 476, 56, g.resume, "e2ebe3")
 func cook(i):
 	g.send(i)
 	g.resume()
 func step(dt):
+	if g.page=="pay" and (customer!=g.state.sold or !g.state.open or !g.state.stock[g.wanted()]): g.resume()
 	if g.page=="atelier" and is_instance_valid(display_model):
 		display_model.rotation.y=.35+.55*sin(g.tick*.62)
 	refresh_timer -= dt
@@ -488,6 +490,10 @@ func _draw():
 		draw_style_box(style("102c26ed", 12), Rect2(25, 130, 373, 49))
 		tag(44, 134, 335, 40, supply(), GOLD, 17)
 	var i = g.target
+	if s.trash_owner==g.multiplayer.get_unique_id():
+		tag(470,507,500,40,"Leerkarton   ·   zum Container vor dem Café",GOLD,20)
+	if i in [0,1] and not s.cups[i].is_empty() and s.jobs[i]<=0:
+		tag(470,553,500,40,"Vorrat %d   ·   Erste Tasse noch %d Spielminuten heiß"%[s.stock[i],ceili(s.cups[i][0][0]-s.time)],PAPER,19)
 	if i in [0, 1] and s.jobs[i] > 0:
 		var ratio = 1.0 - s.jobs[i] / maxf(0.01, s.lengths[i])
 		draw_style_box(style(INK, 15), Rect2(500, 544, 440, 92))
@@ -603,6 +609,7 @@ var display_model
 func design_shop():
 	var s=g.state
 	header("Wohnstudio","Bestellungen kommen vor die Tür. Räume das Paket im Lager ein und nimm das Möbelstück hier in die Hand.")
+	tab("Möbel kaufen",855,147,230,46,"moebel",INK)
 	btn("Baumodus    B",1104,147,235,46,g.build.begin.bind(g),GOLD,19,!g.host)
 	for i in 6:
 		var y=246+i*78
@@ -722,7 +729,9 @@ func landing():
 	btn("Im Netzwerk beitreten",86,509,421,61,g.menu.bind("join"),"285049",20)
 	btn("Einstellungen",86,599,237,53,g.menu.bind("options"),"193833",18)
 	btn("Beenden",335,599,172,53,g.quit,"193833",18)
-	txt("K / K     •     0.8.7",87,723,300,32,16,"c0cfc4")
+	tab("Admin",86,666,130,44,"admin",INK)
+	btn("Update-ZIP öffnen",230,666,277,44,preload("res://update.gd").select.bind(g),INK)
+	txt("K / K     •     0.8.8",87,723,300,32,16,"c0cfc4")
 	box(1039,705,345,55,"0b2521ed",16)
 	txt("NEU     /     Baumodus im Café",1041,705,341,55,18,PAPER,1)
 
@@ -730,6 +739,7 @@ func build_hud():
 	var b=g.build
 	var id=b.held if b.held>=0 else b.focus
 	var heading=b.label(id) if id>=0 else "Möbel anvisieren"
+	if id>=10: heading=b.title(g.state.extra[id-10][0])
 	var accent=GOLD if b.held<0 else (MINT if b.reason=="" else "ff947d")
 	draw_style_box(style("0e2623f4",17),Rect2(34,31,353,104))
 	tag(55,43,305,32,"B A U M O D U S",accent,15)
@@ -741,7 +751,7 @@ func build_hud():
 	var controls="Tab   Wohnstudio      /      B   Beenden"
 	if b.held>=0:
 		controls="E   Platzieren      /      R oder Mausrad   Drehen      /      Esc   Abbrechen"
-		if id<6: controls+="      /      X   Einlagern"
+		if id<6 or id>=10: controls+="      /      X   Einlagern"
 	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
 	draw_string(F,Vector2(314,696),controls,HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
 	draw_arc(size*.5,6,0,TAU,32,Color(accent),2,true)
@@ -786,3 +796,87 @@ func desktop():
 		txt(app[2],x+94,y+76,198,30,17,SOFT)
 	txt("Geöffnet" if s.open else "Geschlossen",101,694,350,34,18,MINT)
 	txt(P.status(s)+"     /     %d Punkte"%P.points(s),590,694,741,34,18,PAPER,2)
+
+func check_admin(field):
+	if field.text=="KIEZ-088": g.Service.admin(g)
+	else: g.message("Falscher Code")
+
+func counter_page(name):
+	var s=g.state
+	box(336,114,768,582,BG,22)
+	txt({"coffee":"Menge wählen","pay":"Kasse","oven":"Backstube","admin":"Testcafé","abschluss":"Tagesabschluss"}[name],380,142,670,60,35)
+	btn("Schließen",380,613,680,52,g.resume if g.playing else g.leave,"e2ebe3")
+	match name:
+		"admin":
+			txt("Alle Geräte und Rezepte testen · Ohne Speichern",380,234,670,54,22)
+			var field=LineEdit.new()
+			field.placeholder_text="Admin-Code"
+			field.add_theme_font_size_override("font_size",24)
+			place(field,380,328,680,62)
+			btn("Testcafé öffnen",380,424,680,60,check_admin.bind(field))
+			field.grab_focus()
+		"coffee":
+			var id=g.target
+			txt(g.FOOD[id]+"   /   Heiß für 3 Spielstunden",380,224,670,52,22)
+			for i in 3:
+				var count=(i+1)*(2 if s.bulk else 1)
+				btn("%d × %s"%[count,g.FOOD[id]],380,311+i*81,680,66,cook.bind(181+id*3+i))
+		"pay":
+			txt(g.order_name(),380,227,675,60,26)
+			txt("%d €"%g.offer(),380,294,675,85,54,GREEN)
+			btn("Bar kassieren",380,435,327,76,cook.bind(4),GOLD)
+			btn("Karte akzeptieren",728,435,332,76,cook.bind(180))
+		"oven":
+			var k=0
+			for i in Shop.available(s):
+				if i<2: continue
+				var x=380+k%2*350
+				var y=224+floori(k/2.)*120
+				var recipe=Shop.TREATS[i-4][3] if i>=4 else ("Teig" if i==2 else "Teig + Käse")
+				btn("",x,y,330,106,cook.bind(i if i<4 else 80+i),INK)
+				var photo=TextureRect.new()
+				photo.texture=load("res://ware/menu/%d.png"%i)
+				photo.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+				photo.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				photo.mouse_filter=Control.MOUSE_FILTER_IGNORE
+				place(photo,x+2,y+5,96,96)
+				txt(g.FOOD[i],x+101,y+12,217,42,21,GOLD)
+				txt(recipe,x+101,y+55,220,32,15,PAPER)
+				k+=1
+		"abschluss":
+			var r=s.receipt
+			if r.is_empty(): return
+			var result=r[1]+r[4]-r[2]-r[3]
+			var lines=["Tag %d   ·   %d kalte Getränke entsorgt"%[r[0],r[5]],"Bar %d €     Karte inkl. Service %d €"%[r[6],r[7]],"Einnahmen inkl. Aufträge und Trinkgeld    %d €"%r[1],"Schichtboni    +%d €"%r[4],"Einkauf und Ausbau    −%d €"%r[2],"Löhne    −%d €"%r[3],"Ergebnis    %+d €"%result]
+			for i in lines.size(): txt(lines[i],380,217+i*52,670,50,24 if i==6 else 20,GREEN if i==6 else INK)
+
+var inventory_page=0
+func furniture_page(index):
+	inventory_page=index
+	refresh()
+
+func furniture_store():
+	var s=g.state
+	var b=g.build
+	box(65,60,1310,690,BG,22)
+	txt("Wohnstudio    /    Möbel",100,88,660,52,32)
+	txt("%d €"%s.money,825,85,220,55,28,GREEN,2)
+	tab("Zurück",1100,87,220,49,"atelier",INK)
+	txt("Zusatzmöbel je Modell  ·  +1 alle vier Level, maximal vier",100,153,700,34,18,SOFT)
+	txt("Dein Inventar",837,153,440,34,20)
+	for i in 7:
+		var y=204+i*71
+		var amount=b.count(s,i)
+		txt(b.title(i),100,y,315,55,21)
+		txt("%d / %d"%[amount,b.limit(s)],417,y,81,55,20,SOFT)
+		btn("Kaufen   ·   %d €"%b.price(i),510,y,245,54,b.buy.bind(g,i),GREEN,18,!g.host or amount>=b.limit(s) or s.money<b.price(i))
+	var pages=maxi(1,ceili(s.extra.size()/6.))
+	inventory_page=clampi(inventory_page,0,pages-1)
+	for i in 6:
+		var k=i+6*inventory_page
+		if k>=s.extra.size(): break
+		var item=s.extra[k]
+		btn(b.title(item[0])+("   /   Aufstellen" if item[1]==null else "   /   Versetzen"),837,204+i*71,482,54,b.begin.bind(g,k+10),INK,18,!g.host)
+	btn("‹",837,631,110,52,furniture_page.bind(inventory_page-1),GREEN,22,inventory_page==0)
+	txt("%d / %d"%[inventory_page+1,pages],960,631,220,52,19,INK,1)
+	btn("›",1209,631,110,52,furniture_page.bind(inventory_page+1),GREEN,22,inventory_page+1>=pages)

@@ -11,14 +11,14 @@ void vertex(){
  local=VERTEX;
  float arm=1.-UV.y;
  float side=sign(VERTEX.x);
- float swing=side*stride.x;
+ float swing=side*stride.x*(1.-seated);
  float leg=1.-smoothstep(.68,.92,VERTEX.y);
  float bend=max(0.,stride.y*side)*max(0.,.46-VERTEX.y);
  VERTEX.z+=leg*(swing*.32*(.88-VERTEX.y)-bend*.43)-arm*swing*.31*(1.34-VERTEX.y);
  VERTEX.y+=bend*.18+leg*abs(swing)*.022;
  float seat=seated*clamp((.88-local.y)/.415,0.,1.)*(1.-arm);
- VERTEX.y+=seat*.397;
- VERTEX.z+=seat*.408;
+ VERTEX.y+=seat*.312;
+ VERTEX.z+=seat*.365;
  VERTEX.z+=arm*seated*max(0.,1.26-local.y)*.86;
  VERTEX.y+=arm*seated*max(0.,1.26-local.y)*.53;
 }
@@ -39,5 +39,9 @@ void fragment(){
   if(id==1&&local.z>.06&&abs(local.x)<.004)c*=.33;
  }
  ALBEDO=c*(.74+.26*smoothstep(.0,.44,local.y));
- ROUGHNESS=.78;
+ ROUGHNESS=id==7?.28:(id==4?.54:.78);
+ if(id==1 || id==2){
+  float weave=sin(local.x*950.)*sin(local.y*1050.);
+  ALBEDO*=1.+.055*weave*(1.-smoothstep(.001,.006,fwidth(local.y)));
+ }
 }

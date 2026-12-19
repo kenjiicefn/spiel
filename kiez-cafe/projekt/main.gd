@@ -1,4 +1,5 @@
 extends Node3D
+const Service=preload("res://service.gd")
 const City = preload("res://city.gd")
 const Human = preload("res://person.gd")
 const FONT = preload("res://fonts/nunito.ttf")
@@ -56,6 +57,7 @@ var previous = ""
 func _ready():
 	state.merge(biz.defaults())
 	RangeShop.migrate(state)
+	Service.init(state)
 	original = state.duplicate(true)
 	add_child(city)
 	city.add_child(team)
@@ -149,6 +151,7 @@ func quit():
 func leave():
 	save()
 	playing = false
+	shot=false
 	online = false
 	if multiplayer.multiplayer_peer is ENetMultiplayerPeer:
 		multiplayer.multiplayer_peer.close()
@@ -158,6 +161,7 @@ func leave():
 	menu("home")
 func disconnected(id):
 	poses.erase(id)
+	if host and state.trash_owner==id: state.trash_owner=0
 	if host and state.carrier == id: state.carrier = 0
 func start(net):
 	host = true
@@ -178,6 +182,8 @@ func start(net):
 				state.pantry = [qty, ceili(qty * 0.6), qty, ceili(qty * 0.4)]
 	destination = -1
 	state.carrier = 0
+	state.trash_owner=0
+	Service.init(state)
 	last_arrival = -1.0
 	last_rank = Progress.rank(state)
 	playing = true
@@ -214,6 +220,13 @@ func send(i):
 @rpc("any_peer", "reliable")
 func ask(i: int):
 	var id = multiplayer.get_remote_sender_id()
+	if host and poses.has(id) and i>=190 and i<=193:
+		if poses[id][0].distance_to(guests.TABLES[i-179])<2.6: message.rpc_id(id,order(i,id))
+		return
+	if host and poses.has(id) and i>=180 and i<=188:
+		var where=[POINTS[3],POINTS[0],POINTS[0],POINTS[0],POINTS[1],POINTS[1],POINTS[1],Service.BOX,Service.BIN][i-180]
+		if poses[id][0].distance_to(where)<2.6: message.rpc_id(id,order(i,id))
+		return
 	if !host or !poses.has(id) or i < 0 or (i > 47 and i not in [78,79,84,85,86,87,88,89,90]): return
 	var k = [0, 1, 2, 2, 3, -1, -1, -1, -1, -1, -1, -1, job()[0], -1, 9, 10, 11, 12][i] if i < 18 else -1
 	if i in [78,79]:
@@ -261,7 +274,7 @@ func needs():
 	return -1
 func order(i, actor = 1):
 	var r = biz.action(state, i, actor)
-	if i >= 5: save()
+	if i >= 4: save()
 	return r
 func _input(e):
 	if !playing:
@@ -287,9 +300,16 @@ func _input(e):
 		pitch = clampf(pitch - e.relative.y * sensitivity, -1.35, 1.35)
 	if (e is InputEventKey and e.keycode == KEY_E and e.pressed and !e.echo) or (e is InputEventMouseButton and e.pressed and e.button_index == 1):
 		match target:
-			0, 1: send(target)
+			0, 1:
+				if state.jobs[target]>0: send(target)
+				else: menu("coffee")
 			2: menu("oven")
-			3: send(4)
+			3:
+				if state.open and state.time>=state.arrive and state.stock[wanted()]: menu("pay")
+				else: message("Bestellung noch nicht bereit")
+			30: menu("board")
+			31: send(187)
+			32: send(188)
 			4: menu("desktop")
 			25: menu("board")
 			28: send(3)
@@ -300,7 +320,8 @@ func _input(e):
 				if carrying: send(46)
 				else: menu("buy")
 			_:
-				if target >= 14: send(30 + target - 14)
+				if target>=40: send(190+target-40)
+				elif target >= 14: send(30 + target - 14)
 				elif target >= 5: menu("market")
 func _process(dt):
 	tick += dt
@@ -317,6 +338,7 @@ func _process(dt):
 	hud.visible = playing and page == ""
 	hint.hide()
 	city.arrange(state,guests)
+	build.sync_extra(self)
 	city.divider.visible = !state.level
 	city.terrace.visible = state.terrace
 	city.business(state, biz, wanted(), FOOD, order_name(), offer())
@@ -359,7 +381,7 @@ func _process(dt):
 			var diff = guests.TABLES[j] - pos
 			var score = diff.normalized().dot(Vector2( - sin(yaw), - cos(yaw))) - 0.084 * diff.length()
 			if diff.length() < 1.85 and score > best:
-				target = 14 + j
+				target = 14 + j if j<11 else 40+j-11
 				best = score
 		var board_delta = Vector2(-5.72, -2.8) - pos
 		if board_delta.length() < 2.12 and board_delta.normalized().dot(Vector2( - sin(yaw), - cos(yaw))) > best: target = 25
@@ -372,8 +394,25 @@ func _process(dt):
 			if id==29 and pos.y> -5.3: continue
 			var delta=(team.tools3d.GRILL if id==28 else team.tools3d.DOCK)-pos
 			var score=delta.normalized().dot(aim)-.084*delta.length()
-			if delta.length()<2.12 and score>best: target=id
-		if target==29:
+			if delta.length()<2.12 and score>best:
+				target=id
+				best=score
+		for id in [30,31,32]:
+			if id==31 and (!state.empties or state.trash_owner): continue
+			if id==32 and state.trash_owner!=multiplayer.get_unique_id(): continue
+			if id!=32 and pos.y> -5.2: continue
+			var offset=[Service.WALL,Service.BOX,Service.BIN][id-30]-pos
+			var score=offset.normalized().dot(aim)-.084*offset.length()
+			if offset.length()<2.12 and score>best:
+				best=score
+				target=id
+		if target>=40:
+			hint.show()
+			hint.text="Tischgruppe abräumen"
+		elif target>=30:
+			hint.show()
+			hint.text=["Fortschritt ansehen","Leerkarton aufnehmen · %d"%state.empties,"Karton entsorgen"][target-30]
+		elif target==29:
 			hint.show()
 			hint.text="Möbelscanner nehmen" if host else "Baumodus für den Host"
 		elif target==28:
@@ -398,11 +437,12 @@ func _process(dt):
 	team.tools3d.scan(build)
 	if playing and host and (!build.active or online) and (page not in ["pause", "options"] or online):
 		state.time += dt
+		Service.expire(state)
 		for i in FOOD.size():
 			if state.jobs[i] > 0:
 				state.jobs[i] -= dt
 				if state.jobs[i] <= 0:
-					state.stock[i] += 2 if state.bulk else 1
+					Service.complete(state,i)
 					if state.precision[i]:
 						state.selects[i] += 1
 						state.precision[i] = false
@@ -471,6 +511,7 @@ func trade(i):
 		var w = task[1]
 		if state.stock[w] < task[2]: return "Noch %d × %s nötig" % [task[2] - state.stock[w], FOOD[w]]
 		state.stock[w] -= task[2]
+		Service.consume(state,w,task[2])
 		state.selects[w] = mini(state.selects[w], state.stock[w])
 		state.money += task[3]
 		state.sales += task[3]

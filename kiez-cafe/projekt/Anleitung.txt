@@ -1,7 +1,26 @@
-KIEZKAFFEE ATELIER  •  0.8.7 Testversion
+KIEZKAFFEE ATELIER  •  0.8.8 Testversion
 Windows x64
 
-ZIP vollständig entpacken und Atelier-087.exe öffnen.
+ZIP vollständig entpacken und Atelier-0.8.8.exe öffnen.
+Neu in 0.8.8
+E an der Kaffeemaschine öffnet die Mengenwahl für ein bis drei Bezüge.
+Nach drei Spielstunden werden kalte Tassen entfernt. Der nächste Morgen
+beginnt ohne Restkaffee. E an der Kasse öffnet Bar- und Kartenzahlung.
+Am Ofen erscheinen Rezepte mit Produktbild. Die Tafel zeigt aktuelle Preise.
+Um 20 Uhr erscheint die Abrechnung. Die letzte findest du unter Bilanz.
+
+Leerkarton am mittleren Lagerregal mit E nehmen, draußen links vor dem
+Café am grünen Container mit E entsorgen. An der rechten Lagerwand
+zeigt die große Tafel deine Fortschritte. E öffnet die Talente.
+Unter M → Wohnstudio → Möbel kaufen gibt es Zusatzmodelle und Tischgruppen.
+Eine Kopie je Modell ab Level 1, weitere auf Level 4, 8 und 12.
+B, Esc oder Rechtsklick legt den Scanner ab. X lagert Zusatzmöbel ein.
+Admin → KIEZ-088 öffnet ein ungespeichertes Testcafé mit allen Geräten.
+Personal ist eingestellt und kann im Personalmenü aktiviert werden.
+Update-ZIP öffnen startet neuere, kompatibel verpackte Windows-Ausgaben
+im selben Ordner. Dafür eine vertrauenswürdige Windows-ZIP auswählen.
+Die alte EXE bleibt verfügbar. Künftig die neueste EXE starten.
+
 Wähle einen Atelier-Spielstand oder starte ein neues Café. Spielstände aus
 0.6 und 0.7 werden nicht übernommen.
 

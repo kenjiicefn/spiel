@@ -5,12 +5,15 @@ var angles=[0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.]
 var dishes = []
 var stools = []
 func setup(city):
+	for i in 4:
+		TABLES.append(Vector2.INF)
+		angles.append(0.)
 	for p in TABLES:
 		var n = Node3D.new()
 		city.add_child(n)
 		dishes.append(n)
 		var c = preload("res://crafts.gd").new(n, true)
-		n.position = Vector3(p.x, 0.785, p.y - 0.29)
+		if p.is_finite(): n.position = Vector3(p.x, 0.785, p.y - 0.29)
 		c.shape("tube", Vector3.ZERO, Vector3(0.228, 0.016, 0.228), "f8edd9")
 		c.shape("pot", Vector3(0, 0.067, 0), Vector3(0.138, 0.124, 0.138), "f5ead3", Vector3(PI, 0, 0))
 		c.shape("tube", Vector3(0, 0.132, 0), Vector3(0.113, 0.007, 0.113), "834626")
@@ -25,7 +28,8 @@ func record(s, item):
 	for k in TABLES.size():
 		var j = posmod(index * 3 + k, TABLES.size())
 		if j >= 4 and j < 8 and !s.level: continue
-		if j >= 8 and !s.terrace: continue
+		if not TABLES[j].is_finite(): continue
+		if j in [8,9,10] and !s.terrace: continue
 		if s.tables[j] < 0:
 			seat = j
 			s.tables[j] = s.time
@@ -42,10 +46,10 @@ func update_dishes(s):
 	for j in dishes.size():
 		dishes[j].visible = s.tables[j] >= 0 and s.time - s.tables[j] >= 9.0
 func chair(j):
-	return TABLES[j] - Vector2(0, 0.81).rotated(-angles[j])
+	return TABLES[j] - Vector2(0, 0.766).rotated(-angles[j])
 func via(j):
 	var seat = chair(j)
-	if j >= 8: return [Vector2.ZERO, Vector2(1.34, 0.73), Vector2(0.59, 4.83), Vector2(0, 6.42), Vector2(0.38, 8.94), Vector2(seat.x - 1.18, 8.94), Vector2(seat.x - 1.18, seat.y), seat]
+	if j in [8,9,10]: return [Vector2.ZERO, Vector2(1.34, 0.73), Vector2(0.59, 4.83), Vector2(0, 6.42), Vector2(0.38, 8.94), Vector2(seat.x - 1.18, 8.94), Vector2(seat.x - 1.18, seat.y), seat]
 	var s = sign(seat.x)
 	if j in [5, 7]: return [Vector2.ZERO, Vector2(1.55, 0.18), Vector2(5.76, 0.05), Vector2(9.26, - 0.12), Vector2(9.26, seat.y), seat]
 	return [Vector2.ZERO, Vector2(1.5 * s, 0.22), Vector2((abs(seat.x) - 1.21) * s, 0.05), Vector2((abs(seat.x) - 1.21) * s, seat.y), seat]
@@ -80,7 +84,7 @@ func pose(s, i, clock):
 			if age < 21.0:
 				return [chair(j), angles[j], 0.0, clampf(minf(age - duration, 21.0 - age) * 2.8, 0.0, 1.0)]
 			path.reverse()
-			if j < 8:
+			if j < 8 or j>=11:
 				path.pop_back()
 				path.append(Vector2(1.58 * sign(TABLES[j].x), 3.2))
 				path.append(Vector2(0.0, 6.65))

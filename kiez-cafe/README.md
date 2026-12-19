@@ -1,3 +1,23 @@
+# Kiezkaffee Atelier 0.8.8 · Testversion
+
+[Windows x64](downloads/0.8.8/Kiezkaffee-088-Windows.zip) · [Godot-Projekt](downloads/0.8.8/Kiezkaffee-088-Projekt.zip) · [Anleitung](projekt/Anleitung.txt) · [Prüfsummen](downloads/0.8.8/SHA256SUMS)
+
+ZIP entpacken und **Atelier-0.8.8.exe** öffnen. Im Hauptmenü öffnet **Admin** mit **KIEZ-088** ein separates Testcafé ohne Speicherung. In einer LAN-Runde benötigen alle dieselbe Version.
+
+Die Kasse bietet Bar- und Kartenzahlung. Kaffee wird nach drei Spielstunden kalt. Der Ofen zeigt die Zubereitung, die Karte folgt den Lizenzen und um 20 Uhr erscheint die Tagesabrechnung. Das Wohnstudio verkauft zusätzliche Tischgruppen und Deko. B beendet das Umstellen. Leerkartons vom mittleren Regal gehören in den grünen Container vor dem Café.
+
+![Backstube](downloads/0.8.8/88oven.png)
+
+[Ofen](downloads/0.8.8/88ofen.png) · [Karte](downloads/0.8.8/88karte.png) · [Lager](downloads/0.8.8/88lager.png)
+
+## Updates ab 0.8.8
+
+Über **Update-ZIP öffnen** ein neueres, vertrauenswürdiges Windows-Paket auswählen. Der Import prüft die mitgelieferte SHA-256-Summe und startet die neue EXE im gleichen Ordner. Der Download erfolgt manuell. Die Prüfsumme dient der Integritätsprüfung und bestätigt keine Herkunft.
+
+Für Folgeversionen die Dateien Version.txt (Versionsnummer 0.x.y), Atelier-0.x.y.exe und Atelier.sha256 (Hex-Prüfsumme der EXE) im ZIP-Stamm ablegen. Die Versionsgrenze in update.gd entsprechend anheben.
+
+## Archiv
+
 # Kiezkaffee Atelier 0.8.7 · Testversion
 
 [Windows x64 herunterladen](downloads/0.8.7/Kiezkaffee-087-Windows.zip) · [Godot-Projekt als ZIP](downloads/0.8.7/Kiezkaffee-087-Projekt.zip) · [Anleitung](projekt/Anleitung.txt) · [Prüfsummen](downloads/0.8.7/)
@@ -8,7 +28,7 @@ Neue Funktionen in 0.8.6 • M öffnet zwölf Apps. Das Kundendisplay zeigt die 
 
 Neu in 0.8.7 • [Kontaktgrill](downloads/0.8.7/Grill87.png) neben dem Ofen und [Möbelscanner](downloads/0.8.7/Scanner87.png) an der rechten Lagerwand. Beide mit E bedienen.
 
-Offen für die nächste Version • Bar- und Kartenzahlung, große Fortschrittstafel an der rechten Lagerwand.
+In 0.8.8 ergänzt • Bar- und Kartenzahlung, große Fortschrittstafel an der rechten Lagerwand.
 Zur Weiterentwicklung [projekt/project.godot](projekt/project.godot) mit Godot 4.7.2 öffnen. Der Ordner windows/ enthält noch die ältere Ausgabe 0.6.
 
 ![Baumodus im Café](downloads/0.8.5/085-Bauen85.png)

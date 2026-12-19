@@ -47,6 +47,7 @@ func build(i):
 func walk(dt, speed):
 	motion = move_toward(motion, minf(1, speed), dt * 6)
 	phase += dt * 6.1
+	motion *= 1.0 - seated
 	fabric.set_shader_parameter("stride", Vector2(sin(phase), cos(phase)) * motion)
 	position.y += 0.008 + 0.015 * motion * abs(sin(phase))
 
@@ -55,4 +56,4 @@ func sit(amount):
 		seated = amount
 		fabric.set_shader_parameter("seated", seated)
 		get_child(-1).visible = seated < 0.1
-	position.y -= seated * (0.863 * scale.y - 0.475)
+	position.y -= seated * (0.855 * scale.y - 0.562)

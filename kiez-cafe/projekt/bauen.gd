@@ -3,6 +3,7 @@ extends RefCounted
 const Shop=preload("res://sortiment.gd")
 const HEIGHT=[1.65,1.58,.99,1.53,1.79,.98,1.,1.,1.,1.]
 var active=false
+var extras=[]
 var held=-1
 var focus=-1
 var turns=0
@@ -29,13 +30,14 @@ static func inside(v,bounds):
 	return abs(v.x)<bounds.x and abs(v.y)<bounds.y
 
 static func model(g,id):
+	if id>=10: return g.build.extras[id-10]
 	return g.city.objects[id] if id<6 else g.city.furnishings[[0,2,1,3][id-6]]
 
 static func copy_model(g,id):
 	var pivot=Node3D.new()
 	var copy=model(g,id).duplicate(0)
 	copy.transform=Transform3D.IDENTITY
-	if id>=6: copy.position=-origin(id-6)
+	if id>=6 and id<10: copy.position=-origin(id-6)
 	copy.show()
 	pivot.add_child(copy)
 	for lamp in copy.find_children("*","Light3D",true,false): lamp.hide()
@@ -44,11 +46,14 @@ static func copy_model(g,id):
 	return pivot
 
 func begin(g,id=-1):
-	if !g.host or g.state.carrier==1:
+	if !g.host or g.state.carrier==1 or g.state.trash_owner==1:
 		g.message("Nur der Host kann mit freien Händen bauen")
 		return
 	if id>=0 and id<6 and g.state.furniture[id]==-2: return
-	if id>=6 and g.state.tables[id-6]>=0:
+	if id>=10 and g.state.extra[id-10][0]==6 and g.state.tables[g.state.extra[id-10][3]]>=0:
+		g.message("Dieser Tisch ist noch nicht frei")
+		return
+	if id>=6 and id<10 and g.state.tables[id-6]>=0:
 		g.message("Dieser Tisch ist noch nicht frei")
 		return
 	g.resume()
@@ -60,7 +65,7 @@ func begin(g,id=-1):
 	source=model(g,id)
 	saved_transform=source.transform
 	saved_visibility=source.visible
-	turns=posmod(roundi(source.rotation.y/(PI/2)),4) if source.visible else g.state.turns[id]
+	turns=posmod(roundi(source.rotation.y/(PI/2)),4) if source.visible else (g.state.extra[id-10][2] if id>=10 else g.state.turns[id])
 	mini=copy_model(g,id)
 	grip=Node3D.new()
 	g.cam.add_child(grip)
@@ -111,6 +116,7 @@ func finish(g):
 		grip.queue_free()
 		g.city.layout_key=""
 		g.city.arrange(g.state,g.guests)
+		sync_extra(g,true)
 	held=-1
 	active=false
 	focus=-1
@@ -118,10 +124,17 @@ func finish(g):
 func validate(g):
 	if g.pos.y>6 or g.pos.y< -4.7 or g.pos.x< -6 or g.pos.x>(12 if g.state.level else 6):
 		return "Geh in den Gastraum"
-	if held<6: return Shop.check(g,held,point)
+	var small=held<6 or (held>=10 and g.state.extra[held-10][0]<6)
+	var bounds=Vector2(.42,.42) if small else span(turns)
+	for k in g.state.extra.size():
+		var piece=g.state.extra[k]
+		if held==10+k or piece[1]==null: continue
+		var other=span(piece[2]) if piece[0]==6 else Vector2(.42,.42)
+		if inside(point-piece[1],bounds+other): return "Möbel im Weg"
+	if small: return Shop.check(g,held,point)
 	var s=g.state
 	var i=held-6
-	if s.tables[i]>=0: return "Tisch belegt"
+	if held<10 and s.tables[i]>=0: return "Tisch belegt"
 	var extent=span(turns)
 	if abs(point.x)<1.17+extent.x: return "Mittelgang freihalten"
 	if point.x-extent.x< -6 or point.x+extent.x>(12 if s.level else 6) or point.y<extent.y-.05 or point.y+extent.y>6:
@@ -130,7 +143,7 @@ func validate(g):
 	for pose in g.poses.values():
 		if inside(point-pose[0],extent): return "Jemand steht im Weg"
 	for j in (8 if s.level else 4):
-		if j!=i and inside(point-g.guests.TABLES[j],extent+span(s.table_rot[j] if j<4 else 0)-Vector2.ONE*.17):
+		if (held>=10 or j!=i) and inside(point-g.guests.TABLES[j],extent+span(s.table_rot[j] if j<4 else 0)-Vector2.ONE*.17):
 			return "Zu nah am anderen Tisch"
 	for j in 6:
 		if s.furniture[j]>=0 and inside(point-Shop.point(s,j),extent+Vector2.ONE*.16):
@@ -144,9 +157,14 @@ func step(g):
 	if held<0:
 		var best=3.65
 		focus=-1
-		for i in 10:
+		for i in 10+g.state.extra.size():
 			if i<6 and g.state.furniture[i]<0: continue
-			var offset=(Shop.point(g.state,i) if i<6 else g.guests.TABLES[i-6])-g.pos
+			var loc
+			if i>=10:
+				loc=g.state.extra[i-10][1]
+				if loc==null: continue
+			else: loc=Shop.point(g.state,i) if i<6 else g.guests.TABLES[i-6]
+			var offset=loc-g.pos
 			var distance=offset.dot(dir)
 			var miss=abs(offset.cross(dir))
 			if distance>.08 and distance+miss<best and miss<(.46 if i<6 else .79):
@@ -167,7 +185,10 @@ func step(g):
 func place(g):
 	step(g)
 	if reason!="": return
-	if held<6:
+	if held>=10:
+		g.state.extra[held-10][1]=point
+		g.state.extra[held-10][2]=turns
+	elif held<6:
 		g.state.furniture[held]=6
 		g.state.free_pos[held]=point
 		g.state.turns[held]=turns
@@ -176,6 +197,7 @@ func place(g):
 		g.state.table_rot[held-6]=turns
 	g.save()
 	finish(g)
+	active=true
 	g.sound.play("click",.65)
 	g.message("Platziert")
 
@@ -195,8 +217,72 @@ func handle(g,e):
 		if key==KEY_R or mouse in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 			turns=posmod(turns+(-1 if mouse==MOUSE_BUTTON_WHEEL_DOWN else 1),4)
 			step(g)
+		elif key==KEY_X and held>=10:
+			g.state.extra[held-10][1]=null
+			finish(g)
+			active=true
+			g.save()
 		elif key==KEY_X and held<6:
 			var id=held
 			finish(g)
 			g.send(110+7*id)
+			active=true
 	return true
+
+var last_extra=""
+func sync_extra(g,force=false):
+	var key=str(g.state.extra)
+	if key==last_extra and !force: return
+	last_extra=key
+	for old in extras: old.queue_free()
+	extras.clear()
+	g.city.extra_bounds.clear()
+	for i in range(11,15): g.guests.TABLES[i]=Vector2.INF
+	for entry in g.state.extra:
+		var type=entry[0]
+		var point2=entry[1]
+		var node=Node3D.new()
+		g.city.add_child(node)
+		extras.append(node)
+		var art=model(g,type).duplicate(0)
+		art.transform=Transform3D.IDENTITY
+		if type==6: art.position=-origin(0)
+		node.add_child(art)
+		art.show()
+		node.visible=point2!=null
+		if !node.visible: continue
+		node.position=Vector3(point2.x,0,point2.y)
+		node.rotation.y=entry[2]*PI/2.
+		var bounds=Vector2(.42,.42)
+		if type==6:
+			bounds=span(entry[2])
+			var j=entry[3]
+			g.guests.TABLES[j]=point2
+			g.guests.angles[j]=node.rotation.y
+			g.guests.dishes[j].position=node.position+Vector3(0,.785,-.29).rotated(Vector3.UP,node.rotation.y)
+		g.city.extra_bounds.append(Rect2(point2-bounds,bounds*2))
+
+func title(type):
+	return "Tisch mit zwei Stühlen" if type==6 else Shop.DECOR[type][0]
+
+func price(type):
+	return 55 if type==6 else Shop.DECOR[type][1]
+
+func limit(s):
+	return mini(4,1+floori(preload("res://progress.gd").rank(s)/4.))
+
+func count(s,type):
+	var n=0
+	for entry in s.extra:
+		if entry[0]==type: n+=1
+	return n
+
+func buy(g,type):
+	var s=g.state
+	var n=count(s,type)
+	if !g.host or n>=limit(s) or s.money<price(type): return
+	g.biz.charge(s,price(type))
+	s.extra.append([type,null,0,11+n if type==6 else -1])
+	sync_extra(g)
+	g.save()
+	g.screens.refresh()

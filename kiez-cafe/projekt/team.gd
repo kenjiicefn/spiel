@@ -29,6 +29,7 @@ func crate(node):
 	c.shade(0, 0, 1.67, 1.22)
 var specials=[]
 var brew_heads=[]
+var parallel_heads=[]
 func _ready():
 	for j in 4:
 		var plate=Node3D.new()
@@ -42,6 +43,12 @@ func _ready():
 		head.position=Vector3([-2.7,.15][i],1.309,-4.186)
 		head.setup(i==1)
 		brew_heads.append(head)
+		for side in [-1,1]:
+			var extra=preload("res://extraction.gd").new()
+			add_child(extra)
+			extra.position=head.position+Vector3(.39*side,0,0)
+			extra.setup(i==1)
+			parallel_heads.append(extra)
 	for n in [parcel, carry, grill, vip, pro]: add_child(n)
 	add_child(driver)
 	driver.build(18)
@@ -105,6 +112,11 @@ func _ready():
 
 func update(s, b, dt, w):
 	for j in 4: specials[j].visible=s.stock[j+4]>0
+	for k in parallel_heads.size():
+		var machine=int(k/2)
+		var extra=parallel_heads[k]
+		extra.visible=s.batch[machine]>k%2+1
+		if extra.visible: extra.animate(s.jobs[machine],s.lengths[machine],s.time,false)
 	for i in 2: brew_heads[i].animate(s.jobs[i],s.lengths[i],s.time,s.stock[i]>0)
 	var t = s.time - s.pickup if s.pickup >= 0 else -1.0
 	carry.visible = t >= b.TRIP
@@ -153,13 +165,15 @@ func goods_in_transit(s, cam, players, local, dt):
 		driver.rotation.y = sign(eta) * PI * 0.5 if abs(eta) > 0.37 else PI
 		driver.walk(dt, 1.0)
 		courier_box.position = driver.position + Vector3(0.41, 0.89, 0)
-	held.visible = s.carrier > 0
+	var owner_id=s.carrier if s.carrier else s.trash_owner
+	local=owner_id==multiplayer.get_unique_id()
+	held.visible = owner_id > 0
 	if local:
 		held.scale = Vector3.ONE * 0.48
 		held.rotation = cam.rotation
 		held.position = cam.global_transform * Vector3(0.139, - 0.493, - 0.64)
-	elif players.has(s.carrier):
-		var player = players[s.carrier]
+	elif players.has(owner_id):
+		var player = players[owner_id]
 		held.scale = Vector3.ONE * 0.66
 		held.rotation = player.rotation
 		held.position = player.global_transform * Vector3(0, 0.866, 0.388)
