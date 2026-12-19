@@ -5,11 +5,47 @@ const BRASS="d2a569"
 const PASS=Rect2(6.32,-.69,4.27,.94)
 const BAR="res://produkte/milchbar.gd"
 
-static func blocked(p):
-	return PASS.has_point(p)
+var room=Node3D.new()
+var annex=Node3D.new()
+var seal=Node3D.new()
 
-static func build(city):
-	var room=city.wing.right
+func refresh(s):
+	annex.visible=s.level and s.get("rear_kitchen",false)
+	seal.visible=!annex.visible
+	room.position=Vector3(3.6,0,-6.5) if annex.visible else Vector3.ZERO
+
+func blocked(p):
+	return PASS.has_point(p-Vector2(room.position.x,room.position.z))
+
+func inside(p):
+	if p.y> -5.34: return absf(p.x-11.15)<.47
+	return p.x>9.82 and p.x<15.26 and p.y> -11.18
+
+
+func build(city):
+	city.wing.right.add_child(room)
+	city.add_child(seal)
+	city.add_child(annex)
+	annex.visible=false
+	var cover=preload("res://kern/crafts.gd").new(seal,true)
+	cover.box(Vector3(11.15,1.37,-5),Vector3(1.5,2.74,.2),"9c8270")
+	cover.finish()
+	var shell=preload("res://kern/crafts.gd").new(annex,true)
+	for x in [9.58,15.6]:
+		shell.box(Vector3(x,2,-8.25),Vector3(.14,4,6.5),"31594e")
+	for y in [-.086,3.98]:
+		shell.box(Vector3(12.6,y,-8.25),Vector3(6,.16,6.5),"776e60")
+	shell.box(Vector3(12.6,2,-11.5),Vector3(6,4,.14),"38584e")
+	shell.box(Vector3(13.8,2,-5),Vector3(3.6,4,.18),"31594e")
+	for x in [10.4,11.9]:
+		shell.box(Vector3(x,1.37,-5),Vector3(.08,2.74,.29),DARK)
+	shell.box(Vector3(11.15,2.75,-5),Vector3(1.58,.09,.29),BRASS)
+	var nameplate=city.signpost("K Ü C H E",11.15,2.98,-4.88,.15)
+	nameplate.reparent(annex,false)
+	for z in [-6,-8.7,-10.5]:
+		shell.box(Vector3(12.6,3.81,z),Vector3(3.8,.07,.15),"ffefca",Vector3.ZERO,true)
+		city.wing.light(annex,Vector3(12.6,2.88,z))
+	shell.finish()
 	var a=preload("res://kern/crafts.gd").new(room,true)
 	var m=preload("res://produkte/barista.gd").new(room)
 	# Keep both approaches and the aisle to the gallery stairs clear.
