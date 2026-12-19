@@ -30,7 +30,7 @@
    "head_sha": "05bd881d9e63d1d8bab57b4aaaac04cee378e706",
    "display_title": "NPC · Gäste tippen, essen und trinken, Jule wischt",
    "created_at": "2026-12-19T23:33:04Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -598,5 +598,5 @@
    }
   }
  ],
- "at": 1797723195887
+ "at": 1797723210478
 }
