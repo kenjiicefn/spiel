@@ -506,6 +506,8 @@ func _input(e):
 			message("Folge der Aufgabe links im Bild.")
 			return
 		match target:
+			-5: screens.winter_select(4,-1)
+			-6: screens.winter_select(3,-1)
 			-4:
 				transfer_food(pass_desk.aim_id)
 			-2:
@@ -707,8 +709,17 @@ func _process(dt):
 		if !lesson.active and !build.active and target==-1:
 			seat_focus=Seating.focus(self,aim,.39)
 			if seat_focus!="": target=-2
+		if !lesson.active and !build.active and state.has("winter"):
+			var fit=state.winter.fit
+			if fit&1 and pos.x>1. and pos.x<2.31 and pos.y< -5.84 and pos.y> -9.24 and aim.x< -.67: target=-6
+			for i in 2:
+				var till_delta=Vector2(95.69+i*2.7,-6.8)-pos
+				if fit&(64<<i) and till_delta.length()<2. and aim.dot(till_delta.normalized())>.6: target=-5
 		if seat_camera!=null: target=-3
-		if target in [-2,-3]:
+		if target in [-5,-6]:
+			hint.show()
+			hint.text="E   ·   Spezialitätenkassen" if target==-5 else "E   ·   Kühlung und Vorräte"
+		elif target in [-2,-3]:
 			hint.show()
 			hint.text="E   ·   Aufstehen" if target==-3 else "E   ·   Hinsetzen"
 		elif target>=60:
