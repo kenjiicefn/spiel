@@ -5,6 +5,8 @@ const BRASS="d2a569"
 const PASS=Rect2(6.32,-.69,4.27,.94)
 const BAR="res://produkte/milchbar.gd"
 
+var ducts=[]
+var backsplash=Node3D.new()
 var tiles=Node3D.new()
 var counter=Node3D.new()
 var room=Node3D.new()
@@ -13,6 +15,15 @@ var annex=Node3D.new()
 func refresh(s):
 	annex.visible=s.level and s.get("rear_kitchen",false)
 	tiles.visible=!annex.visible
+	backsplash.visible=s.machines.has(true)
+	for hood in ducts:
+		var used=false
+		for i in s.machines.size():
+			var site=s.sites[i]-Vector2(room.position.x,room.position.z)
+			if s.machines[i] and site.y< -2.8 and absf(site.x-hood.position.x)<=.8:
+				used=true
+				break
+		hood.visible=used
 	counter.rotation.y=PI if annex.visible else 0.
 	counter.position=Vector3(19.52,0,4.14) if annex.visible else Vector3.ZERO
 	room.position=Vector3(-13.6,0,-10) if annex.visible else Vector3.ZERO
@@ -78,8 +89,9 @@ func build(city):
 	for y in [.18,3.25]:
 		shell.box(Vector3(-7.46,y,-5.25),Vector3(2.81,.049,.107),BRASS)
 	shell.finish()
-	var a=preload("res://kern/crafts.gd").new(room,true)
-	var m=preload("res://produkte/barista.gd").new(room)
+	room.add_child(backsplash)
+	var a=preload("res://kern/crafts.gd").new(backsplash,true)
+	var m
 	# Keep both approaches and the aisle to the gallery stairs clear.
 
 	room.add_child(tiles)
@@ -91,13 +103,20 @@ func build(city):
 	for i in 24:
 		for j in 12:
 			a.box(Vector3(6.125+.25*i,1.04+j*.124,-4.826),Vector3(.246,.12,.042),["47756c","39665f","416c64"][(i*7+j*j)%3])
-	for x in [6.75,8.35,9.95]:
-		m.casing(Vector3(x,2.61,-4.46),Vector3(1.59,.31,.8),.035,"adb6b4",.65)
-		for j in 13:
-			a.box(Vector3(x+(j-6)*.108,2.453,-4.52),Vector3(.078,.012,.44),"364240")
-		a.box(Vector3(x,2.45,-4.15),Vector3(1.36,.018,.048),"ffedc5",Vector3.ZERO,true)
-		a.box(Vector3(x,3.33,-4.56),Vector3(.62,1.16,.41),"778282")
 	a.finish()
+	for x in [6.75,8.35,9.95]:
+		var hood=Node3D.new()
+		room.add_child(hood)
+		ducts.append(hood)
+		hood.position.x=x
+		a=preload("res://kern/crafts.gd").new(hood,true)
+		m=preload("res://produkte/barista.gd").new(hood)
+		m.casing(Vector3(0,2.61,-4.46),Vector3(1.59,.31,.8),.035,"adb6b4",.65)
+		for j in 13:
+			a.box(Vector3((j-6)*.108,2.453,-4.52),Vector3(.078,.012,.44),"364240")
+		a.box(Vector3(0,2.45,-4.15),Vector3(1.36,.018,.048),"ffedc5",Vector3.ZERO,true)
+		a.box(Vector3(0,3.33,-4.56),Vector3(.62,1.16,.41),"778282")
+		a.finish()
 	room.add_child(counter)
 	a=preload("res://kern/crafts.gd").new(counter,true)
 	m=preload("res://produkte/barista.gd").new(counter)

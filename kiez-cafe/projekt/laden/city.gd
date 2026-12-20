@@ -587,7 +587,10 @@ func sync_fixed(s,guests):
 			if !outdoor: continue
 			fixed_nodes[id]=outdoor
 		var node=fixed_nodes[id]
-		var loc=plan.get(id,[origin,0])
+		# Seat guests parallel to the bar, leaving a continuous service aisle.
+		var standard=[origin,0]
+		if id in [4,5]: standard=[Vector2(7.27 if id==4 else 10.32,1.71),1]
+		var loc=plan.get(id,standard)
 		var target=loc[0]
 		var angle=loc[1]*PI/2.
 		node.set_meta("original",origin)
