@@ -133,6 +133,10 @@ func _ready():
 
 func update(s, b, dt, w):
 	security(s,dt)
+	var offset=s.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]-Vector2(-.4,-1)
+	for i in 4:
+		specials[i].position=Vector3(.34+i*.265+offset.x,1.05,-1.269+offset.y)
+		served[i].position=Vector3(.46+i*.241+offset.x,1.056,-.92+offset.y)
 	var city=get_parent()
 	if city.has_method("station_point"): line.transform=city.appliances.transform
 	routes.refresh(s,[],[])
