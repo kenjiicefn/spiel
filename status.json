@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50655112495,
+   "run_number": 516,
+   "head_branch": "team/laden",
+   "head_sha": "b9fa832b4b74682795e1308a8e65f1945aade2b8",
+   "display_title": "Zweite Kasse, bewegliche Pflanzen, Dusch-WCs und Bestandsvitrine",
+   "created_at": "2026-12-20T17:12:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50655012271,
    "run_number": 515,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,8 +61,8 @@
    "head_sha": "5de7e934d7d00eaf44b2b8b2eec577fdfc7fa190",
    "display_title": "Merge pull request #140 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T17:11:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -653,5 +667,5 @@
    }
   }
  ],
- "at": 1797786730854
+ "at": 1797786763555
 }
