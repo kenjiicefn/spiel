@@ -58,6 +58,7 @@ static func batch(b,s,i,count):
 	var result=b.brew(s,i)
 	if s.jobs[i]>0:
 		for ingredient in b.RECIPE[i]: s.pantry[ingredient]-=count-1
+		Management.balance_stock(s)
 		s.batch[i]=count
 	return result
 

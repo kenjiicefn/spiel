@@ -38,7 +38,9 @@ static func wage(tier):
 static func count(s,k):
 	return s.pantry[k] if k<4 else s.winter.stock[k-4]
 static func add(s,k,n):
-	if k<4: s.pantry[k]+=n
+	if k<4:
+		s.pantry[k]+=n
+		if s.has("lots"): preload("res://spielsystem/management.gd").balance_stock(s)
 	else: s.winter.stock[k-4]+=n
 static func available(s,id):
 	return id>=0 and id<MENU.size() and s.has("winter") and (s.winter.recipes&(1<<id))!=0 and has(s.winter,MENU[id][1])
