@@ -335,11 +335,15 @@ func update_care(s,dt):
 	jule.walk(dt,float(walking))
 	var wave=sin(s.time*6.) if working and !walking else 0.
 	vacuum.visible=!table and s.get("cleaner",0)>=2
-	vacuum.position=Vector3(.19+wave*.044,.045,.51+wave*.21)
+	vacuum.position=Vector3(.19+wave*.044,.045,.745+wave*.135)
 	vacuum.rotation.y=wave*.19
 	mop.visible=!table and !vacuum.visible
-	mop.position=Vector3(.19+wave*.15,.045,.36+wave*.12)
+	mop.position=Vector3(.19+wave*.15,.045,.51+wave*.105)
+	jule.fabric.set_shader_parameter("grip_tool",!table)
 	if vacuum.visible:
-		jule.pose_hand(Vector4(vacuum.position.x,.94,vacuum.position.z-.28,1.))
+		# Follow the narrow handle, including rotation, instead of the motor.
+		var grip=vacuum.transform*Vector3(0,.99,-.347)
+		jule.pose_hand(Vector4(grip.x+.035,grip.y,grip.z,1.))
 		return
-	jule.pose_hand(Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(mop.position.x,.86,mop.position.z-.18,1.))
+	var handle=mop.transform*Vector3(.032,.815,-.18)
+	jule.pose_hand(Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(handle.x,handle.y,handle.z,1.))

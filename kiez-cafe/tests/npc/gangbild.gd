@@ -33,6 +33,14 @@ func run():
 			assert(a.phase==last and a.motion==0.)
 			assert(absf(a.rotation.y-PI/2.)<.001)
 	var s=g.state
+	var care={"care":1,"cleaner":2,"care_pos":Vector2.ZERO,"care_path":[],"care_job":[-1,Vector2.UP],"time":0.}
+	for i in 32:
+		care.time=i*TAU/192.
+		g.team.update_care(care,.016)
+		var reach=g.team.jule.fabric.get_shader_parameter("reach")
+		var grip=g.team.vacuum.transform*Vector3(0,.99,-.347)
+		assert(g.team.vacuum.visible and !g.team.mop.visible)
+		assert(Vector3(reach.x,reach.y,reach.z).distance_to(grip)<.04)
 	s.open=false
 	s.visits[0]=[0.,11,0,[Vector2(107,1),0.]]
 	var prev=Vector2.ZERO
