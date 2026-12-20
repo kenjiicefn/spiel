@@ -107,8 +107,8 @@ func occupied(s,id):
 
 func begin(g,id=-1):
 	var peer=g.multiplayer.get_unique_id()
-	if !g.can_manage(4) or g.state.carrier==peer or g.state.trash_owner==peer:
-		g.message("Baurecht und freie Hände erforderlich")
+	if !(g.scanner_allowed() if g.has_method("scanner_allowed") else g.can_manage(4)) or g.state.carrier==peer or g.state.trash_owner==peer:
+		g.message("Scannerfreigabe und freie Hände erforderlich")
 		return
 	if id>=0 and id<6 and g.state.furniture[id]==-2: return
 	if occupied(g.state,id):
@@ -313,7 +313,9 @@ func validate(g):
 	for j in 6:
 		if s.furniture[j]>=0 and inside(point-Shop.point(s,j),extent+Vector2.ONE*.16):
 			return "Erst die Deko umstellen"
-	for spot in [Vector2(-5.47,5.33),Vector2(5.46,5.33),Vector2(11.38,5.33),Vector2(-5.24,-.38),Vector2(5.48,-1.62)]:
+	for pot in g.city.pots:
+		if !pot.visible: continue
+		var spot=Vector2(pot.position.x,pot.position.z)
 		if inside(point-spot,extent+Vector2.ONE*.15): return "Pflanze im Weg"
 	return ""
 
@@ -562,6 +564,11 @@ func handle(g,e):
 var last_extra=""
 func complete_showroom(s):
 	if s.get("showroom_complete",false): return
+	# Two short workshop islands keep the gallery landing and centre aisle free.
+	for kind in range(26,32):
+		if count(s,kind)>0: continue
+		var point2=Vector2([95.5,97.3,99.1,103.3,105.1,106.9][kind-26],.42)
+		s.extra.append([kind,point2,0,-1])
 	Plan.install_kitchen(s)
 	s.crew.fill(1)
 	s.cleaner=3
