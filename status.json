@@ -33,7 +33,7 @@
    "head_sha": "6dbb60169a8869ac326f0d92ffd5f4ed28a67a42",
    "display_title": "Baumodus für Mitspieler mit Baurecht und Gerätewechsel",
    "created_at": "2026-12-20T17:51:44Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -597,51 +597,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 50658439671,
-   "run_number": 531,
-   "head_branch": "team/produkte",
-   "head_sha": "bfc6e075524657a25ef186ccf660c2edf43706ea",
-   "display_title": "Tiefkühlauszug am Grill mit eigener Front und Lüftung",
-   "created_at": "2026-12-20T17:43:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.126",
-   "combined": true,
-   "file": {
-    "id": 17379570117,
-    "size_in_bytes": 45597512,
-    "expires_at": "2027-01-19T17:44:53Z",
-    "created_at": "2026-12-20T17:44:57Z"
-   }
-  },
-  {
-   "id": 50658439671,
-   "run_number": 531,
-   "head_branch": "team/produkte",
-   "head_sha": "bfc6e075524657a25ef186ccf660c2edf43706ea",
-   "display_title": "Tiefkühlauszug am Grill mit eigener Front und Lüftung",
-   "created_at": "2026-12-20T17:43:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.126",
-   "combined": false,
-   "file": {
-    "id": 17379950142,
-    "size_in_bytes": 45596005,
-    "expires_at": "2027-01-19T17:44:19Z",
-    "created_at": "2026-12-20T17:44:22Z"
-   }
   }
  ],
- "at": 1797789111283
+ "at": 1797789125801
 }
