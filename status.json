@@ -27,18 +27,130 @@
  ],
  "runs": [
   {
+   "id": 50613230425,
+   "run_number": 191,
+   "head_branch": "team/spielsystem",
+   "head_sha": "9103872aaeace31dfe8c122c0ecec852b9ee963a",
+   "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
+   "created_at": "2026-12-20T10:26:11Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50613225824,
+   "run_number": 190,
+   "head_branch": "team/spielsystem",
+   "head_sha": "9103872aaeace31dfe8c122c0ecec852b9ee963a",
+   "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
+   "created_at": "2026-12-20T10:26:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50613223750,
+   "run_number": 189,
+   "head_branch": "team/interface",
+   "head_sha": "ec31599748f6a7cf2acf91bb7433a53b8a1546f7",
+   "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
+   "created_at": "2026-12-20T10:26:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50613218942,
+   "run_number": 188,
+   "head_branch": "team/interface",
+   "head_sha": "ec31599748f6a7cf2acf91bb7433a53b8a1546f7",
+   "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
+   "created_at": "2026-12-20T10:26:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50613218095,
+   "run_number": 187,
+   "head_branch": "team/kern",
+   "head_sha": "46365ab29c59533774fcf347b2a654e7fa1ce3ab",
+   "display_title": "Spezialitäten im LAN-Abholhinweis korrekt benennen",
+   "created_at": "2026-12-20T10:26:03Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50613212789,
+   "run_number": 186,
+   "head_branch": "team/kern",
+   "head_sha": "46365ab29c59533774fcf347b2a654e7fa1ce3ab",
+   "display_title": "Spezialitäten im LAN-Abholhinweis korrekt benennen",
+   "created_at": "2026-12-20T10:26:00Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50613116210,
    "run_number": 185,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "b2acdc12b48fd31778dba92e64f2aedbcbdfe3cd",
    "display_title": "Merge pull request #56 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T10:25:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17360867300,
+    "size_in_bytes": 45406720,
+    "expires_at": "2027-01-19T10:26:07Z",
+    "created_at": "2026-12-20T10:26:11Z"
+   }
+  },
+  {
+   "id": 50613116210,
+   "run_number": 185,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b2acdc12b48fd31778dba92e64f2aedbcbdfe3cd",
+   "display_title": "Merge pull request #56 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T10:25:01Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17361086292,
+    "size_in_bytes": 45406278,
+    "expires_at": "2027-01-19T10:25:59Z",
+    "created_at": "2026-12-20T10:26:03Z"
+   }
   },
   {
    "id": 50613053676,
@@ -634,196 +746,7 @@
     "expires_at": "2027-01-19T10:17:32Z",
     "created_at": "2026-12-20T10:17:36Z"
    }
-  },
-  {
-   "id": 50612315679,
-   "run_number": 166,
-   "head_branch": "team/interface",
-   "head_sha": "c230166b59965ce6a0850175bdbb1ef895d37718",
-   "display_title": "Schichtplanung, Bewerber und Winterkarte im Cafébüro",
-   "created_at": "2026-12-20T10:16:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360676998,
-    "size_in_bytes": 45389326,
-    "expires_at": "2027-01-19T10:17:59Z",
-    "created_at": "2026-12-20T10:18:03Z"
-   }
-  },
-  {
-   "id": 50612303880,
-   "run_number": 165,
-   "head_branch": "team/npc",
-   "head_sha": "b36c503e57ad71f546aea330a1a044b11b219922",
-   "display_title": "Tischkarten, mobile Arbeitsplätze und Lesepausen für Gäste",
-   "created_at": "2026-12-20T10:16:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360189131,
-    "size_in_bytes": 45389328,
-    "expires_at": "2027-01-19T10:18:17Z",
-    "created_at": "2026-12-20T10:18:22Z"
-   }
-  },
-  {
-   "id": 50612303880,
-   "run_number": 165,
-   "head_branch": "team/npc",
-   "head_sha": "b36c503e57ad71f546aea330a1a044b11b219922",
-   "display_title": "Tischkarten, mobile Arbeitsplätze und Lesepausen für Gäste",
-   "created_at": "2026-12-20T10:16:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17359499772,
-    "size_in_bytes": 45381725,
-    "expires_at": "2027-01-19T10:17:27Z",
-    "created_at": "2026-12-20T10:17:31Z"
-   }
-  },
-  {
-   "id": 50612298507,
-   "run_number": 164,
-   "head_branch": "team/npc",
-   "head_sha": "b36c503e57ad71f546aea330a1a044b11b219922",
-   "display_title": "Tischkarten, mobile Arbeitsplätze und Lesepausen für Gäste",
-   "created_at": "2026-12-20T10:16:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360980026,
-    "size_in_bytes": 45383357,
-    "expires_at": "2027-01-19T10:17:46Z",
-    "created_at": "2026-12-20T10:17:50Z"
-   }
-  },
-  {
-   "id": 50612225743,
-   "run_number": 163,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2e31f2a7d0372868b8c0255af336213b56bfec30",
-   "display_title": "Merge pull request #48 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T10:15:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17360158905,
-    "size_in_bytes": 45381356,
-    "expires_at": "2027-01-19T10:17:04Z",
-    "created_at": "2026-12-20T10:17:08Z"
-   }
-  },
-  {
-   "id": 50612225743,
-   "run_number": 163,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2e31f2a7d0372868b8c0255af336213b56bfec30",
-   "display_title": "Merge pull request #48 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T10:15:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17360606639,
-    "size_in_bytes": 45378723,
-    "expires_at": "2027-01-19T10:16:43Z",
-    "created_at": "2026-12-20T10:16:46Z"
-   }
-  },
-  {
-   "id": 50612212537,
-   "run_number": 162,
-   "head_branch": "team/stadt",
-   "head_sha": "a8f21249312a23aa22c1a8d1456517969360ea60",
-   "display_title": "Advent am Marktplatz und freischaltbare Cafébeleuchtung",
-   "created_at": "2026-12-20T10:15:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360800950,
-    "size_in_bytes": 45381355,
-    "expires_at": "2027-01-19T10:16:51Z",
-    "created_at": "2026-12-20T10:16:55Z"
-   }
-  },
-  {
-   "id": 50612212537,
-   "run_number": 162,
-   "head_branch": "team/stadt",
-   "head_sha": "a8f21249312a23aa22c1a8d1456517969360ea60",
-   "display_title": "Advent am Marktplatz und freischaltbare Cafébeleuchtung",
-   "created_at": "2026-12-20T10:15:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17359988041,
-    "size_in_bytes": 45374118,
-    "expires_at": "2027-01-19T10:16:30Z",
-    "created_at": "2026-12-20T10:16:35Z"
-   }
-  },
-  {
-   "id": 50612209192,
-   "run_number": 161,
-   "head_branch": "team/stadt",
-   "head_sha": "a8f21249312a23aa22c1a8d1456517969360ea60",
-   "display_title": "Advent am Marktplatz und freischaltbare Cafébeleuchtung",
-   "created_at": "2026-12-20T10:15:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360467232,
-    "size_in_bytes": 45381355,
-    "expires_at": "2027-01-19T10:16:51Z",
-    "created_at": "2026-12-20T10:16:55Z"
-   }
   }
  ],
- "at": 1797762334682
+ "at": 1797762383668
 }
