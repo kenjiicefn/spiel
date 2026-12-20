@@ -47,8 +47,8 @@
    "head_sha": "f6609616f9e58b21c6697eee1e3d40c3d82615d6",
    "display_title": "Merge pull request #179 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T22:39:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -761,29 +761,7 @@
     "expires_at": "2027-01-19T22:02:00Z",
     "created_at": "2026-12-20T22:02:05Z"
    }
-  },
-  {
-   "id": 50685726841,
-   "run_number": 681,
-   "head_branch": "team/interface",
-   "head_sha": "da9238b1ba50b2b8a4470769fbf7f6ed9226e040",
-   "display_title": "Marktnavigation und einzelne Scannerfreigabe im Pausenmenü",
-   "created_at": "2026-12-20T22:01:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.276",
-   "combined": true,
-   "file": {
-    "id": 17390053245,
-    "size_in_bytes": 65636000,
-    "expires_at": "2027-01-19T22:02:14Z",
-    "created_at": "2026-12-20T22:02:17Z"
-   }
   }
  ],
- "at": 1797806455449
+ "at": 1797806468929
 }
