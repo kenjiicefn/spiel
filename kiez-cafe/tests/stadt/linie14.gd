@@ -14,5 +14,12 @@ func run():
 	for child in transit.bus.get_children():
 		if child.has_method("sit") and child.seated==1.: seated+=1
 	assert(seated==5)
+	s.time=9.
+	transit.step(g,.016)
+	assert(transit.step_board.position.z< -1.2)
+	assert(transit.riders[0].visible and transit.riders[0].position.y>.23)
+	s.time=17.
+	transit.step(g,.016)
+	assert(transit.step_board.position.z> -1.)
 	print("LINIE 14 OK")
 	quit()

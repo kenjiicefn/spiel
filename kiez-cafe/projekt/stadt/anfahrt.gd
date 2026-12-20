@@ -11,6 +11,7 @@ var indicators=[]
 var bus=Node3D.new()
 var vacancy=[]
 var panels=[]
+var step_board=Node3D.new()
 var wheels=[]
 var blink=Node3D.new()
 var riders=[]
@@ -214,7 +215,13 @@ func build_bus():
 		wheel.scale=Vector3(1.23,1.23,1.14)
 		wheel.position.y=.396
 		wheels.append(wheel)
-	a.box(Vector3(-2.32,.363,-1.06),Vector3(1.19,.079,.388),"9ea5a6")
+	bus.add_child(step_board)
+	var step_mesh=Craft.new(step_board,true)
+	step_mesh.box(Vector3.ZERO,Vector3(1.14,.074,.46),"869496")
+	for k in 6:
+		step_mesh.box(Vector3(0,.039,-.165+k*.062),Vector3(1.09,.009,.02),"273336")
+	step_mesh.box(Vector3(0,.027,-.224),Vector3(1.14,.039,.022),GOLD)
+	step_mesh.finish()
 	# Front mask, laminated glass seals, wipers and a recessed service grille.
 	for end in [-1,1]:
 		var nose=4.208*end
@@ -318,6 +325,7 @@ func step(game,dt):
 	var dx=maxf(0.,-phase)-maxf(0.,phase-8.)
 	var x=10.72+dx*absf(dx)*.98
 	var door_open=smoothstep(0.,.75,phase)*(1.-smoothstep(6.6,7.5,phase))
+	step_board.position=Vector3(-2.32,.23,-.81-.44*door_open)
 	bus.position=Vector3(x,0,11.28+1.8*smoothstep(0.,4.,absf(dx)))
 	for j in 2:
 		panels[j].position.x=-2.32+(-1 if j==0 else 1)*(.29+.61*door_open)
@@ -326,13 +334,15 @@ func step(game,dt):
 	for j in 3:
 		var rider=riders[j]
 		var age=t-9.-j*1.18
-		rider.visible=age>=0. and age<24.
+		rider.visible=age>=-.41 and age<24.
 		if j==2:
 			for trip in s.get("travel",{}).values():
 				if trip[0].y>10. and absf(trip[1]-(s.time-t+11.35))<.05: rider.hide()
 		if !rider.visible: continue
 		var walk=maxf(age-1.1,0.)
-		rider.position=Vector3(8.4+walk*(1.24 if j!=1 else -1.35),.36*(1.-smoothstep(0.,.4,age)),10.22-1.83*minf(1.1,age))
+		var step_y=.27*(1.-smoothstep(.06,.32,age))+.14*(1.-smoothstep(-.28,-.04,age))
+		var z=10.22-1.83*minf(1.1,age)
+		rider.position=Vector3(8.4+walk*(1.24 if j!=1 else -1.35),step_y,z)
 		rider.rotation.y=PI if walk==0. else (PI/2 if j!=1 else -PI/2)
 		rider.walk(dt,1.)
 	var outside=game.pos.y>6. and game.pos.y<21.5 and absf(game.pos.x)<49.
