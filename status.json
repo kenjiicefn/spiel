@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50625480969,
+   "run_number": 330,
+   "head_branch": "team/kern",
+   "head_sha": "4570df2dc1195f9e666f74388a52a4d7fb4b32d4",
+   "display_title": "Armvolumen bewahren und Treppensprung mit weicher Landung",
+   "created_at": "2026-12-20T12:31:29Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50625476968,
    "run_number": 329,
    "head_branch": "team/kern",
    "head_sha": "4570df2dc1195f9e666f74388a52a4d7fb4b32d4",
    "display_title": "Unterarme beim Greifen räumlich drehen und über das innere Geländer s…",
    "created_at": "2026-12-20T12:31:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,12 +89,19 @@
    "head_sha": "27116406dcccc15c50978ce4f72e3290d757dccd",
    "display_title": "Schürzen körpernah schneiden, Bart vom Mund trennen und Griffe begrenzen",
    "created_at": "2026-12-20T12:30:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365593450,
+    "size_in_bytes": 45482142,
+    "expires_at": "2027-01-19T12:31:32Z",
+    "created_at": "2026-12-20T12:31:36Z"
+   }
   },
   {
    "id": 50625207386,
@@ -662,49 +683,7 @@
     "expires_at": "2027-01-19T12:23:44Z",
     "created_at": "2026-12-20T12:23:48Z"
    }
-  },
-  {
-   "id": 50624547785,
-   "run_number": 304,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
-   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T12:22:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17365532081,
-    "size_in_bytes": 45478354,
-    "expires_at": "2027-01-19T12:23:37Z",
-    "created_at": "2026-12-20T12:23:41Z"
-   }
-  },
-  {
-   "id": 50624547785,
-   "run_number": 304,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
-   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T12:22:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17365183379,
-    "size_in_bytes": 45478082,
-    "expires_at": "2027-01-19T12:22:58Z",
-    "created_at": "2026-12-20T12:23:02Z"
-   }
   }
  ],
- "at": 1797769890748
+ "at": 1797769906472
 }
