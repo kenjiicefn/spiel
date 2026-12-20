@@ -58,6 +58,8 @@ func refresh_stations():
 
 var vault_remaining=0.
 func stride(d):
+	if shops and (pos.x>300 or pos.y>21.3):
+		return shops.walk(pos,d)
 	if vault_remaining>0.: return pos
 	# Commit to the short crossing only after clearing the inner handrail.
 	var stairs=Ausbau.Stairs
@@ -157,6 +159,7 @@ func _ready():
 		city.add_child(n)
 		n.build(i)
 		people.append(n)
+	shops=city.get("retail")
 	fill_market()
 	for l in [hud, hint, note, tracker]:
 		ui.add_child(l)
@@ -254,6 +257,7 @@ func quit():
 	await get_tree().create_timer(0.15).timeout
 	get_tree().quit()
 func leave():
+	if shops: shops.reset()
 	if relay: drop_room()
 	guest_bonus_until = 0.0
 	terminal_orders.clear()
@@ -607,6 +611,7 @@ func _input(e):
 		if e.keycode == KEY_Q and carrying: send(47);return
 		if e.keycode == KEY_F11: fullscreen()
 	if page != "": return
+	if shops and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_G: shops.remove_last()
 	if e is InputEventMouseMotion:
 		yaw -= e.relative.x * sensitivity
 		pitch = clampf(pitch - e.relative.y * sensitivity, -1.35, 1.35)
@@ -615,6 +620,7 @@ func _input(e):
 			message("Folge der Aufgabe links im Bild.")
 			return
 		match target:
+			-11: shops.take()
 			-9: office_action(0)
 			-10:
 				if host or allowed_role(multiplayer.get_unique_id(),4): menu("teamroom")
@@ -720,6 +726,9 @@ func _process(dt):
 	city.arrange(state,guests)
 	refresh_stations()
 	build.sync_extra(self)
+	if build.active and !can_manage(4):
+		build.finish(self)
+		message("Der Host hat das Baurecht entzogen")
 	Lounge.update(self)
 	city.divider.visible = !state.level
 	city.terrace.visible = state.terrace
@@ -886,7 +895,7 @@ func _process(dt):
 			hint.text=["Fortschritt ansehen","Leerkarton aufnehmen · %d"%state.empties,"Karton entsorgen"][target-30]
 		elif target==29:
 			hint.show()
-			hint.text="Möbelscanner nehmen · V" if host else "Baumodus für den Host"
+			hint.text="Möbelscanner nehmen · V" if can_manage(4) else "Scanner vom Host gesperrt"
 		elif target==28:
 			hint.show()
 			hint.text="Grill läuft   ·   %.1f s"%state.jobs[3] if state.jobs[3]>0 else "Toast grillen   ·   1 Teig + 1 Käse"
@@ -921,6 +930,7 @@ func _process(dt):
 		hint.hide()
 		build.step(self)
 	team.tools3d.scan(build)
+	if shops: shops.update(dt)
 	if playing and host and (!build.active or online) and (page not in ["pause", "options","figur","intro","graduation"] or online):
 		state.time += dt
 		Service.expire(state)
@@ -1069,7 +1079,7 @@ func walk_market(dt):
 			angle = 0
 		else:
 			var a = tick * 0.115 + i * 0.894
-			var radius = 6.01 if i % 2 else 7.25
+			var radius = 5.55 if i % 2 else 6.72
 			point = Vector3(24 + radius * sin(a), 0, 31 + (3.85 if i % 2 else 4.42) * cos(a))
 			angle = atan2(radius*cos(a),-(3.85 if i % 2 else 4.42)*sin(a))
 		actor.position = point
@@ -1412,13 +1422,14 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 	if item<0: return
 	if item<6 and state.furniture[item]<-1: return
 	if item>=build.FIX:
-		if item<build.COUNTER and (!city.fixed_nodes.has(item-build.FIX) or !city.fixed_nodes[item-build.FIX].visible): return
+		if item<build.COUNTER and (!city.fixed_nodes.has(item-build.FIX) or !(state.level if item<10008 else state.terrace)): return
 		if item==10019:
 			if city.get("express_bar")==null or build.get("EXPRESS")==null: return
-		elif item>=10014 and (item-10014>=city.pots.size() or !city.pots[item-10014].visible): return
+		elif item>=10014 and (item-10014>=city.pots.size()): return
 	elif item>=10:
 		if item-10>=state.extra.size() or state.extra[item-10][0]!=kind: return
 	var check=preload("res://ausbau/bauen.gd").new()
+	if "online_origin" in check: check.online_origin=poses[id][0]
 	check.held=item
 	check.point=point
 	check.turns=turn
@@ -1432,7 +1443,15 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 		if error!="":
 			message.rpc_id(id,error)
 			return
-	elif action!="store" or item<10 or (item>=build.FIX and item!=build.RACK): return
+	elif action!="store": return
+	elif check.has_method("packable") and check.packable(item):
+		if !state.has("fixtures"): state.fixtures={}
+		state.fixtures[20000+item]=true
+		save()
+		message.rpc_id(id,"Eingelagert")
+		return
+	elif item<10 or (item>=build.FIX and item!=build.RACK): return
+	state.get("fixtures",{}).erase(20000+item)
 	var target_point=null if action=="store" else point
 	if item>=build.FIX:
 		if !state.has("fixtures"): state.fixtures={}
@@ -1452,3 +1471,18 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 		state.table_rot[item-6]=turn
 	save()
 	message.rpc_id(id,"Eingelagert" if action=="store" else "Platziert")
+
+var shops
+func shop_pay(items:Array):
+	if host: shops.answer(shops.checkout(1,pos,items))
+	else: retail_order.rpc_id(1,items)
+
+@rpc("any_peer","reliable")
+func retail_order(items:Array):
+	var peer=multiplayer.get_remote_sender_id()
+	if !host or !online or !playing or !poses.has(peer) or !shops: return
+	retail_result.rpc_id(peer,shops.checkout(peer,poses[peer][0],items))
+
+@rpc("authority","reliable")
+func retail_result(reason:String):
+	if !host and shops and shops.pending: shops.answer(reason)
