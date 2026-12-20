@@ -298,9 +298,14 @@ func refresh(s):
 		var active=first if s.jobs[first]>0 else first+1
 		var busy=s.jobs[active]>0
 		lamps[i].visible=busy
-		var count=s.stock[first]+s.stock[first+1]
-		var shown=active-first if busy else int(s.stock[first]==0)
-		for j in 2: output[i][j].visible=s.stock[first+j]>0 or (busy and shown==j)
+		var ready=[s.stock[first],s.stock[first+1]]
+		if s.rear_kitchen:
+			ready=[0,0]
+			for batch in s.get("outbox",[]):
+				if batch[2]==0 and batch[0] in [first,first+1]: ready[batch[0]-first]+=batch[1]
+		var count=ready[0]+ready[1]
+		var shown=active-first if busy else int(ready[0]==0)
+		for j in 2: output[i][j].visible=ready[j]>0 or (busy and shown==j)
 		if i==5:
 			for j in 2:
 				var cooking=busy and shown==j
