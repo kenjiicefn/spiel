@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50660037928,
+   "run_number": 561,
+   "head_branch": "team/kern",
+   "head_sha": "cb45bdbfecf70abe942b349ceac272a5da0e4d4c",
+   "display_title": "Koop-Bewegung an Wänden absichern und Hilfe über F2 ermöglichen",
+   "created_at": "2026-12-20T17:58:59Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50660033475,
+   "run_number": 560,
+   "head_branch": "team/kern",
+   "head_sha": "cb45bdbfecf70abe942b349ceac272a5da0e4d4c",
+   "display_title": "Koop-Bewegung an Wänden absichern und Hilfe über F2 ermöglichen",
+   "created_at": "2026-12-20T17:58:57Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50659527372,
    "run_number": 559,
    "head_branch": "cafe-weiterentwicklung",
@@ -653,73 +681,7 @@
     "expires_at": "2027-01-19T17:48:18Z",
     "created_at": "2026-12-20T17:48:22Z"
    }
-  },
-  {
-   "id": 50658724112,
-   "run_number": 539,
-   "head_branch": "team/stadt",
-   "head_sha": "85319103459cbb9823ec9f28b7be9c5cf28a45b0",
-   "display_title": "Depot mit Vorplatz und Wohnstudio, Marktkassen und freie Eingänge",
-   "created_at": "2026-12-20T17:46:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.134",
-   "combined": true,
-   "file": {
-    "id": 17379715575,
-    "size_in_bytes": 45600725,
-    "expires_at": "2027-01-19T17:47:30Z",
-    "created_at": "2026-12-20T17:47:34Z"
-   }
-  },
-  {
-   "id": 50658724112,
-   "run_number": 539,
-   "head_branch": "team/stadt",
-   "head_sha": "85319103459cbb9823ec9f28b7be9c5cf28a45b0",
-   "display_title": "Depot mit Vorplatz und Wohnstudio, Marktkassen und freie Eingänge",
-   "created_at": "2026-12-20T17:46:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.134",
-   "combined": false,
-   "file": {
-    "id": 17379650867,
-    "size_in_bytes": 45599423,
-    "expires_at": "2027-01-19T17:46:54Z",
-    "created_at": "2026-12-20T17:46:58Z"
-   }
-  },
-  {
-   "id": 50658719600,
-   "run_number": 538,
-   "head_branch": "team/stadt",
-   "head_sha": "85319103459cbb9823ec9f28b7be9c5cf28a45b0",
-   "display_title": "Namenskonflikt mit Kassenobjekt beheben",
-   "created_at": "2026-12-20T17:46:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.133",
-   "combined": true,
-   "file": {
-    "id": 17378928738,
-    "size_in_bytes": 45600724,
-    "expires_at": "2027-01-19T17:47:22Z",
-    "created_at": "2026-12-20T17:47:26Z"
-   }
   }
  ],
- "at": 1797789336193
+ "at": 1797789548677
 }
