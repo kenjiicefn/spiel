@@ -61,12 +61,42 @@
    "head_sha": "b33890f645b66a222bff543975d570de42d99764",
    "display_title": "Geschlossene Treppenverkleidung, Teleskoptüren und Team-Ausbau",
    "created_at": "2026-12-20T17:48:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.139",
+   "combined": true,
+   "file": {
+    "id": 17379421057,
+    "size_in_bytes": 45602850,
+    "expires_at": "2027-01-19T17:49:22Z",
+    "created_at": "2026-12-20T17:49:25Z"
+   }
+  },
+  {
+   "id": 50658936819,
+   "run_number": 544,
+   "head_branch": "team/ausbau",
+   "head_sha": "b33890f645b66a222bff543975d570de42d99764",
+   "display_title": "Geschlossene Treppenverkleidung, Teleskoptüren und Team-Ausbau",
+   "created_at": "2026-12-20T17:48:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.139",
+   "combined": false,
+   "file": {
+    "id": 17379472051,
+    "size_in_bytes": 45600139,
+    "expires_at": "2027-01-19T17:49:03Z",
+    "created_at": "2026-12-20T17:49:07Z"
+   }
   },
   {
    "id": 50658932018,
@@ -89,8 +119,8 @@
    "head_sha": "c218a92e5364266ce88a6fe87de2266544feaf50",
    "display_title": "Merge pull request #148 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T17:47:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -635,21 +665,7 @@
     "expires_at": "2027-01-19T17:15:47Z",
     "created_at": "2026-12-20T17:15:51Z"
    }
-  },
-  {
-   "id": 50655310516,
-   "run_number": 523,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "37e0bb5072ec026a00a6693b4734c9adc503cfde",
-   "display_title": "Merge pull request #143 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T17:14:39Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797788956287
+ "at": 1797788971993
 }
