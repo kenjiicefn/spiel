@@ -117,3 +117,34 @@ static func close(s):
 		s.campaign[2]-=1
 		if s.campaign[2]<=0: s.campaign=[]
 		else: s.ad_repeats=mini(4,s.ad_repeats+1)
+
+# Reserve the physical bay while the visitor is inside. Indices are the same
+# twelve rotating guest IDs used by the checkout, including lost visits.
+static func route(s):
+	var serial=s.sold+s.lost
+	var key=serial%12
+	var t=s.time
+	var origin=Vector2(-2.2 if serial%2 else 1.65,8.35)
+	var bay=-1
+	var start=t
+	var period=60. if owns(s,6) else 90.
+	var phase=fposmod(t,period)
+	if owns(s,4) and phase<11. and phase>=3.:
+		start+=11.35-phase
+		origin=Vector2(8.4,10.22)
+	elif owns(s,0) and serial%3==1:
+		for i in (4 if owns(s,3) else 2):
+			if s.parking_until[i]>t: continue
+			bay=i
+			origin=Vector2([-3.1,3.1,-13.6,-19.][i],9.88)
+			start=t+7.
+			s.parking_until[i]=t+71.
+			break
+	s.travel[key]=[origin,start,bay]
+	if bay>=0 or origin.y>10.:
+		s.arrive=maxf(s.arrive,start+5.+(absf(origin.x)+origin.y-6.65)/1.7)
+
+static func leave(s):
+	var trip=s.get("travel",{}).get((s.sold+s.lost)%12,[])
+	if !trip.is_empty() and trip[2]>=0:
+		s.parking_until[trip[2]]=s.time+42.+absf(trip[0].x)/1.4

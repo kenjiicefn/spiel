@@ -212,6 +212,7 @@ func sell(s, auto, card=false, kiosk=false):
 	var promoted=s.ad_visit
 	District.seen(s)
 	s.ad_visit=false
+	District.leave(s)
 	s.sold += 1
 	if items.size()==2 and g.guests.get("companions")!=null:
 		g.guests.record(s,w,origin,items[1])
@@ -270,6 +271,7 @@ func next_guest(s):
 	s.requested=favourite if favourite in choices and M.Regulars.favourite_today(s,M.customer(s)) else choices.pick_random()
 	s.arrive=s.time+(interval(s)+randf_range(3.,16.))*M.demand(s)*District.demand(s)
 	District.schedule(s)
+	District.route(s)
 
 # One opportunity per visit. Never deduct missing revenue from the till.
 func security_event(s,kind,items):
@@ -303,6 +305,7 @@ func abandon(g,s,incident=false):
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	s.visits[M.customer(s)]=[s.time,-1,s.requested,[Vector2.ZERO,0.],origin]
 	s.ad_visit=false
+	District.leave(s)
 	s.lost+=1
 	s.lost_today+=1
 	if !incident:
