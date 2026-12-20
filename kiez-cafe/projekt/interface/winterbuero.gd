@@ -28,7 +28,7 @@ static func page(u):
 				u.txt(perk,x+17,503,205,29,16,u.SOFT)
 				u.txt("%d € pro Einsatz"%W.wage(k+1),x+17,533,205,29,17,u.SOFT)
 				u.txt(("Im Dienst" if active else "Pausiert") if hired else "%d € einmalig"%W.price(k+1),x+17,568,205,34,18)
-				u.btn(("Pausieren" if active else "Einsetzen") if hired else "Einstellen",x+16,619,207,49,u.g.send.bind(300+r*5+k),u.GREEN,18,!u.g.host or (!hired and s.money<W.price(k+1)))
+				u.btn(("Pausieren" if active else "Einsetzen") if hired else "Einstellen",x+16,619,207,49,u.g.send.bind(300+r*5+k),u.GREEN,18,!u.personnel_access() or (!hired and s.money<W.price(k+1)))
 		1:
 			for i in W.MENU.size():
 				var x=94+636*(i%2)

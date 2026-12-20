@@ -103,14 +103,14 @@ func open(name):
 	if name == "journal":
 		selected = g.destination if g.destination >= 0 else (12 if g.state.shipment >= 0 else (13 if g.pos.y > 6 else g.job()[0]))
 	if name=="pay":
-		customer=g.state.sold
+		customer=g.state.sold+g.state.get("lost",0)
 		ticket.clear()
 		card_page=0
 	if name == "market": selected_market = g.target
 	refresh()
 func key():
 	var s = g.state
-	return str([s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var winter_tab=0
 var winter_role=0
 func winter_select(i,r):
@@ -121,6 +121,7 @@ func winter_select(i,r):
 
 var selected_machine=0
 var site_message=""
+func s_management(): return g.state.has("network")
 func refresh():
 	clear()
 	var name = g.page
@@ -139,6 +140,14 @@ func refresh():
 	if name=="winter":
 		shell("team")
 		preload("res://interface/winterbuero.gd").page(self)
+		return
+	if name=="rechte" and g.has_method("toggle_role"):
+		shell("finance")
+		permissions()
+		return
+	if name=="leitung" and s_management():
+		shell("finance")
+		preload("res://interface/betriebsbuch.gd").page(self)
 		return
 	if name=="stellplan":
 		g.Ausbau.positions(self)
@@ -329,7 +338,8 @@ func purchase():
 		if !ids.size(): txt("Noch keine Artikel ausgewählt",118,334,648,43,22,SOFT)
 	for k in ids.size():
 		var i=ids[k]
-		var item=B.PACKS[i]
+		var item=B.PACKS[i].duplicate()
+		if s_management(): item[1]=g.biz.unit_price(i)
 		var x=94+k%2*405
 		var y=249+floori(k/2.)*(113 if aisle==2 else 225)
 		var short=aisle==2
@@ -356,7 +366,10 @@ func purchase():
 	for j in 4:
 		txt(B.ING[j],942,330+j*34,195,31,18,MINT)
 		txt("+%d"%total[2][j],1168,330+j*34,147,31,18,PAPER,2)
-	status=txt(supply() if s.shipment>=0 else "Lieferung in %d s   ·   frei Haus"%(6 if s.skills[7] else 12),942,471,390,58,18,GOLD,0,true)
+	if s_management() and !g.lesson.active:
+		btn(g.biz.M.SUPPLIERS[s.supplier]+" wechseln",1032,151,313,46,g.send.bind(400),GREEN,17,!g.host)
+	var eta=g.biz.M.seconds(s) if s_management() else (6 if s.skills[7] else 12)
+	status=txt(supply() if s.shipment>=0 else "Lieferung in %d s   ·   frei Haus"%eta,942,471,390,58,18,GOLD,0,true)
 	if s.shipment>=0:
 		btn("Route zum Lager" if g.carrying else "Zur Haustür",942,546,378,54,route.bind(14 if g.carrying else 12),GOLD)
 	elif s.money<6 and g.biz.missing(s,g.wanted())>=0:
@@ -379,7 +392,7 @@ func personnel():
 		var day=[2,4,7,1][i]
 		box(x,251,301,454,PAPER)
 		txt(m[0]+"   /   "+m[1],x+18,271,270,45,21)
-		btn("%d / 5   ·   Sterne"%stars,x+18,334,265,42,g.send.bind(231+i),GOLD,17,!g.host or hired>0 or !s.has("stars"))
+		btn("%d / 5   ·   Sterne"%stars,x+18,334,265,42,g.send.bind(231+i),GOLD,17,!personnel_access() or hired>0 or !s.has("stars"))
 		txt(m[4],x+18,387,268,114,18,INK,0,true)
 		txt(["Verfügbar" if enabled else "Noch gesperrt","Im Dienst","In Pause"][hired],x+18,509,265,38,20,GREEN)
 		txt("%d Einsätze"%count if hired else "%d € einmalig"%price,x+18,554,265,37,17,SOFT)
@@ -388,7 +401,7 @@ func personnel():
 			continue
 		var caption=["Einstellen","Pause starten","Weiterarbeiten"][hired]
 		if !hired and s.day<day: caption="Ab Tag %d"%day
-		btn(caption,x+18,615,265,57,g.send.bind(18+i if i<3 else 230),GREEN,18,!g.host or (i==3 and !s.has("care")) or (!hired and (s.money<price or s.day<day)))
+		btn(caption,x+18,615,265,57,g.send.bind(18+i if i<3 else 230),GREEN,18,!personnel_access() or (i==3 and !s.has("care")) or (!hired and (s.money<price or s.day<day)))
 func expansion():
 	btn("Neue Räume & Geräte",1013,201,326,40,winter_select.bind(2,-1),GREEN,16)
 	tab("Kellerbad",336,150,129,46,"bath",INK)
@@ -411,6 +424,8 @@ func expansion():
 		btn("Eingerichtet" if owned else "Kaufen   ·   %d €" % upgrade[3], x + 23, y + 139, 356, 51, g.send.bind(upgrade[0]), GREEN, 19, owned or g.state.money < upgrade[3])
 func finance():
 	var s = g.state
+	if g.online and g.has_method("toggle_role"): tab("Rechte",639,143,156,48,"rechte",INK)
+	if s_management(): tab("Betriebsleitung",814,143,249,48,"leitung",GREEN)
 	if !s.receipt.is_empty(): tab("Tagesabschluss",1087,143,245,48,"abschluss",GOLD)
 	header("Kassenbuch", "Der Preis bestimmt, wie lange es bis zum nächsten Gast dauert. Schneller persönlicher Service bringt bis zu 3 € Trinkgeld.")
 	for i in 3:
@@ -496,13 +511,13 @@ func update_time():
 func step(dt):
 	if g.page=="desktop" and is_instance_valid(desk_time): update_time()
 	if g.page in ["terminal","coffee","pay"] and signature!=key(): refresh()
-	if g.page=="pay" and (customer!=g.state.sold or !g.state.open or !g.state.stock[g.wanted()]): g.resume()
+	if g.page=="pay" and (customer!=g.state.sold+g.state.get("lost",0) or !g.state.open or !g.state.stock[g.wanted()]): g.resume()
 	if g.page in ["atelier","terminal"] and is_instance_valid(display_model):
 		display_model.rotation.y=.35+.55*sin(g.tick*.62)
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["desktop","winter"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["desktop","winter","leitung","rechte"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -531,6 +546,13 @@ func _draw():
 			col = GOLD
 		else: info = ["Espressomaschine", "Milchkaffeemaschine", "Backofen", "Kontaktgrill"][w] if w<4 else ("Ofen   ·   Donuts & Patisserie" if w<8 else g.Ausbau.MACHINES[int((w-8)/2)][0]+" · Nebenraum")
 		if g.basket().size() > 1 and !s.stock[w] and wait <= 0: info = g.FOOD[w] + "   ·   " + info
+	if s_management() and !g.lesson.active and s.open and wait<=0:
+		var seconds=maxf(0,g.biz.M.limit(s)-s.waiting)
+		var bar="d95440" if seconds<=10 else MINT
+		draw_rect(Rect2(25,123,373,6),Color(INK))
+		draw_rect(Rect2(25,123,373*seconds/g.biz.M.limit(s),6),Color(bar))
+		if seconds<=10: info="Noch %d s · Gast geht gleich"%ceili(seconds)
+		if s.wear>=100: info="Wartung im Kassenbuch nötig"
 	if g.lesson.active and s.sold:
 		text="Testgast bedient"
 		info="Einnahmen    +%d €"%s.sales
@@ -828,7 +850,7 @@ func build_hud():
 	if b.held<0: msg="Zum Aufnehmen auf ein Möbelstück schauen" if id<0 else "E    Aufnehmen"
 	draw_style_box(style("102c26ef",16),Rect2(475,596,490,49))
 	draw_string(F,Vector2(475,627),msg,HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
-	var controls="Tab   Wohnstudio      /      B   Beenden"
+	var controls="Z   Zusatzmöbel zurück      /      Tab   Wohnstudio      /      B   Ende"
 	if b.held>=0:
 		if id>=10 and b.has_method("finish_name"):
 			tag(482,547,530,38,"F   Oberfläche   /   "+b.finish_name(),GOLD,19)
@@ -927,7 +949,7 @@ func turn_card(delta):
 	refresh()
 
 func checkout_ticket(method):
-	if customer!=g.state.sold or !g.state.open or !g.state.stock[g.wanted()]:
+	if customer!=g.state.sold+g.state.get("lost",0) or !g.state.open or !g.state.stock[g.wanted()]:
 		g.resume()
 		return
 	var order=g.basket()
@@ -1040,7 +1062,12 @@ func counter_page(name):
 			if r.is_empty(): return
 			var result=r[1]+r[4]-r[2]-r[3]
 			var lines=["Tag %d   ·   %d kalte Getränke entsorgt"%[r[0],r[5]],"Bar %d €     Karte inkl. Service %d €"%[r[6],r[7]],"Einnahmen inkl. Aufträge und Trinkgeld    %d €"%r[1],"Schichtboni    +%d €"%r[4],"Einkauf und Ausbau    −%d €"%r[2],"Löhne    −%d €"%r[3],"Ergebnis    %+d €"%result]
-			for i in lines.size(): txt(lines[i],380,206+i*38,670,38,22 if i==6 else 18,GREEN if i==6 else INK)
+			var detail=s.get("statement",[])
+			if detail.size()==10:
+				lines[4]="Ausgaben inkl. Betrieb    −%d €"%r[2]
+				lines.append("Gegangen %d · Beschwerden %d · Kulanz %d € · Verderb %d"%[detail[0],detail[1],detail[2],detail[7]])
+				lines.append("Miete %d · Strom %d · Wasser %d · Zins %d · Projekte +%d €"%[detail[3],detail[4],detail[5],detail[6],detail[8]])
+			for i in lines.size(): txt(lines[i],380,202+i*30,670,30,21 if i==6 else 17,GREEN if i==6 else INK)
 			var rater=s.get("last_reviews",[0])
 			box(378,481,680,113,INK,7)
 			if !rater[0]:
@@ -1059,7 +1086,7 @@ func furniture_page(index):
 
 var collection=0
 func next_collection():
-	collection=(collection+1)%3
+	collection=(collection+1)%4
 	refresh()
 
 func furniture_store():
@@ -1071,12 +1098,12 @@ func furniture_store():
 	tab("Zurück",1100,87,220,49,"atelier",INK)
 	txt("Zusatzmöbel je Modell  ·  +1 alle vier Level, maximal vier",100,153,700,34,18,SOFT)
 	txt("Dein Inventar",837,153,440,34,20)
-	btn(["Design  ›","Lounge  ›","Klassik  ›"][collection],555,88,201,49,next_collection,GREEN,19)
+	btn(["Design  ›","Lounge  ›","Raumbau  ›","Klassik  ›"][collection],555,88,201,49,next_collection,GREEN,19)
 	if collection==2:
 		txt("Ab Level 30   ·   Zwei Bestellseiten je Gerät im Erdgeschoss.\nZwei Monitore zeigen die Nummern bis zur Abholung.",100,575,663,96,19,GREEN,0,true)
 	for row in 7:
-		var i=row+collection*7
-		if i>=19: break
+		var i=row+(19 if collection==3 else collection*7)
+		if i>=7+b.Studio.ITEMS.size() or (collection==2 and i>=19): break
 		var locked=i==14 and P.rank(s)<g.Lounge.LEVEL
 		var y=204+row*71
 		var amount=b.count(s,i)
@@ -1090,7 +1117,12 @@ func furniture_store():
 		var k=i+6*inventory_page
 		if k>=s.extra.size(): break
 		var item=s.extra[k]
-		btn(b.title(item[0])+("   /   Aufstellen" if item[1]==null else "   /   Versetzen"),837,204+i*71,482,54,b.begin.bind(g,k+10),INK,18,!g.host)
+		if !g.host and g.has_method("place_inventory") and g.allowed_role(g.multiplayer.get_unique_id(),4) and item[1]==null:
+			btn(b.title(item[0])+"   /   1,75 m vor mir",837,204+i*71,482,54,g.place_inventory.bind(k),GREEN,17)
+			continue
+		var sale=g.host and item[1]==null and b.has_method("sell_stored")
+		if sale: btn("Verkauf %d €"%floori(b.price(item[0])*.55),1160,204+i*71,160,54,b.sell_stored.bind(g,k),GOLD,16,!g.host)
+		btn(b.title(item[0])+("   /   Aufstellen" if item[1]==null else "   /   Versetzen"),837,204+i*71,315 if sale else 482,54,b.begin.bind(g,k+10),INK,15 if sale else 18,!g.host)
 	btn("‹",837,631,110,52,furniture_page.bind(inventory_page-1),GREEN,22,inventory_page==0)
 	txt("%d / %d"%[inventory_page+1,pages],960,631,220,52,19,INK,1)
 	btn("›",1209,631,110,52,furniture_page.bind(inventory_page+1),GREEN,22,inventory_page+1>=pages)
@@ -1122,3 +1154,22 @@ func online_panel():
 		else: status.text=g.open_room(url.text,code.text.strip_edges(),passphrase.text)
 	,"286250")
 	tab("Zurück",92,630,428,50,"home","20473e")
+
+func permissions():
+	header("Teamrechte","Gültig bis zur Trennung. Bauen erlaubt das Aufstellen eingelagerter Zusatzmöbel im Erdgeschoss.")
+	var row=0
+	for peer in g.poses:
+		if peer==1: continue
+		var y=251+row*79
+		box(94,y,1244,68,PAPER)
+		txt("Gast %d"%peer,110,y+10,310,48,20)
+		for j in 3:
+			var flag=1<<j
+			var allowed=g.allowed_role(peer,flag)
+			var title=["Einkauf","Personal","Bauen"][j]
+			btn(title+(" · an" if allowed else " · aus"),440+j*290,y+10,269,48,g.toggle_role.bind(peer,flag),GREEN if allowed else INK,18,!g.host)
+		row+=1
+	if row==0: txt("Noch keine Mitspieler verbunden.",100,270,920,56,23)
+
+func personnel_access():
+	return g.host or (g.has_method("allowed_role") and g.allowed_role(g.multiplayer.get_unique_id(),2))
