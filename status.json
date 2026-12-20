@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50625476968,
+   "run_number": 329,
+   "head_branch": "team/kern",
+   "head_sha": "4570df2dc1195f9e666f74388a52a4d7fb4b32d4",
+   "display_title": "Unterarme beim Greifen räumlich drehen und über das innere Geländer s…",
+   "created_at": "2026-12-20T12:31:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50625458135,
+   "run_number": 328,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1cfcd79484489aafb849fa4979d9f0b65ba640c4",
+   "display_title": "Merge pull request #95 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T12:31:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50625363424,
    "run_number": 327,
    "head_branch": "team/npc",
@@ -678,5 +706,5 @@
    }
   }
  ],
- "at": 1797769850943
+ "at": 1797769890748
 }
