@@ -681,51 +681,7 @@
     "expires_at": "2027-01-19T22:06:44Z",
     "created_at": "2026-12-20T22:06:47Z"
    }
-  },
-  {
-   "id": 50685738204,
-   "run_number": 684,
-   "head_branch": "team/kern",
-   "head_sha": "ef84e00b3c2b5eb178db4d6c06045d4bb3fa93e9",
-   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
-   "created_at": "2026-12-20T22:01:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.279",
-   "combined": true,
-   "file": {
-    "id": 17390331389,
-    "size_in_bytes": 65636001,
-    "expires_at": "2027-01-19T22:02:28Z",
-    "created_at": "2026-12-20T22:02:32Z"
-   }
-  },
-  {
-   "id": 50685738204,
-   "run_number": 684,
-   "head_branch": "team/kern",
-   "head_sha": "ef84e00b3c2b5eb178db4d6c06045d4bb3fa93e9",
-   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
-   "created_at": "2026-12-20T22:01:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.279",
-   "combined": false,
-   "file": {
-    "id": 17389829663,
-    "size_in_bytes": 63871094,
-    "expires_at": "2027-01-19T22:02:13Z",
-    "created_at": "2026-12-20T22:02:19Z"
-   }
   }
  ],
- "at": 1797806532536
+ "at": 1797806635759
 }
