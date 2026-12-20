@@ -58,7 +58,7 @@ func refresh_stations():
 
 var vault_remaining=0.
 func stride(d):
-	if shops and (pos.x>300 or pos.y>21.3):
+	if shops and (pos.x>300 or pos.y>21.3 or (pos.x>16 and pos.x<18.3 and pos.y< -19.)):
 		return shops.walk(pos,d)
 	if vault_remaining>0.: return pos
 	# Commit to the short crossing only after clearing the inner handrail.

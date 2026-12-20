@@ -9,6 +9,7 @@ uniform float seated;
 uniform float impatience;
 uniform vec4 reach;
 uniform bool grip_tool=false;
+uniform bool two_hands=false;
 uniform float shoulder_height = 1.33;
 varying vec3 local;
 void vertex(){
@@ -57,24 +58,27 @@ void vertex(){
  VERTEX.z+=arm*seated*max(0.,1.26-local.y)*.86;
  VERTEX.y+=arm*seated*max(0.,1.26-local.y)*.53;
  // Bend the two arm segments around the elbow, preserving sleeve thickness.
- if (reach.w>0. && arm>.5 && side>0.) {
+ if (reach.w>0. && arm>.5 && (side>0. || two_hands)) {
   float h=shoulder_height;
+  vec3 grip=vec3(reach.x*side,reach.yz);
   // Stop bending at the palm so fingers rotate as one piece.
   vec3 palm=h<1.28?vec3(.195,.784,.061):vec3(.224,.846,.106);
   float t=clamp((h-local.y)/(h-palm.y),0.,1.);
   vec3 shoulder=vec3(.18*h,h,0.);
-  vec3 axis=reach.xyz-shoulder;
+  palm.x*=side;
+  shoulder.x*=side;
+  vec3 axis=grip-shoulder;
   // Keep the elbow below the grip. Rotate each cross section instead of
   // shearing the forearm flat when it reaches forward.
   vec3 normal_axis=axis/max(.0001,length(axis));
-  vec3 pole=vec3(.35,-1.,-.63);
+  vec3 pole=vec3(.35*side,-1.,-.63);
   vec3 bend_dir=normalize(pole-normal_axis*dot(pole,normal_axis)+vec3(.0001,0.,0.));
   vec3 elbow=shoulder+.5*axis+bend_dir*sqrt(max(.001,.071*h*h-.25*dot(axis,axis)));
   float fore=max(0.,2.*t-1.);
-  vec3 center=mix(mix(shoulder,elbow,min(1.,2.*t)),reach.xyz,fore);
+  vec3 center=mix(mix(shoulder,elbow,min(1.,2.*t)),grip,fore);
   vec3 rest=mix(shoulder,palm,t);
-  rest.x+=.028*sin(3.14159*t);
-  vec3 along=normalize(mix(elbow-shoulder,reach.xyz-elbow,smoothstep(.39,.61,t)));
+  rest.x+=side*.028*sin(3.14159*t);
+  vec3 along=normalize(mix(elbow-shoulder,grip-elbow,smoothstep(.39,.61,t)));
   // Project the lateral axis instead of rolling over at horizontal reaches.
   vec3 lateral=vec3(1.,0.,0.);
   if(abs(along.x)>.995) lateral=vec3(0.,0.,1.);

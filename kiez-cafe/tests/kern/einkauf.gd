@@ -9,7 +9,22 @@ func run():
 	g._process(.01)
 	var s=g.state
 	var shop=g.shops
-	assert(shop.displays.size()==32)
+	assert(shop.displays.size()==36)
+	g.pos=Vector2(17.1,-19.75)
+	for i in 177: g.pos=g.stride(Vector2(0,-.05))
+	print("Feinkost ",g.pos)
+	assert(g.pos.x>316 and g.pos.y< -28.46)
+	for i in 64: g.pos=g.stride(Vector2(.05,0))
+	assert(g.pos.x>320)
+	for i in 64: g.pos=g.stride(Vector2(-.05,0))
+	for i in 177: g.pos=g.stride(Vector2(0,.05))
+	assert(g.pos.x<18 and g.pos.y> -19.8)
+	s.money=5000
+	var old_matcha=s.winter.stock[2]
+	assert(shop.checkout(1,shop.Deli.TILL+Vector2(0,1.3),[106])=="")
+	assert(s.winter.stock[2]==old_matcha+10 and s.money==4976)
+	assert(shop.checkout(1,shop.Deli.TILL,[106,106,106,106,106,106,100])!="")
+	assert(s.money==4976)
 	g.pos=Vector2(0,7.6)
 	for target in [17,18]:
 		g.guide.calculate(target)
