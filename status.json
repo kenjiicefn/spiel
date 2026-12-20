@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50684694220,
+   "run_number": 660,
+   "head_branch": "team/stadt",
+   "head_sha": "b4437e8a02600f451ade5ccd2fa3eebd5676bad7",
+   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
+   "created_at": "2026-12-20T21:51:07Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50684685006,
+   "run_number": 659,
+   "head_branch": "team/stadt",
+   "head_sha": "b4437e8a02600f451ade5ccd2fa3eebd5676bad7",
+   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
+   "created_at": "2026-12-20T21:51:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50677540934,
    "run_number": 658,
    "head_branch": "cafe-weiterentwicklung",
@@ -639,5 +667,5 @@
    }
   }
  ],
- "at": 1797799503181
+ "at": 1797803473694
 }
