@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50677252087,
+   "run_number": 649,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a9e6762c4d728ad93aa376b0b87a9a75e7bd4ff1",
+   "display_title": "Merge pull request #173 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-20T20:40:48Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50677073012,
    "run_number": 648,
    "head_branch": "team/stadt",
@@ -155,12 +169,42 @@
    "head_sha": "c7a3d890108362b662894bcceb5a89f993544e4b",
    "display_title": "Alle 35 Blender-Gerichte mit getrennten Portionen und Untertassen",
    "created_at": "2026-12-20T20:33:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.237",
+   "combined": true,
+   "file": {
+    "id": 17385828780,
+    "size_in_bytes": 61065899,
+    "expires_at": "2027-01-19T20:40:31Z",
+    "created_at": "2026-12-20T20:40:36Z"
+   }
+  },
+  {
+   "id": 50676471042,
+   "run_number": 642,
+   "head_branch": "team/produkte",
+   "head_sha": "c7a3d890108362b662894bcceb5a89f993544e4b",
+   "display_title": "Alle 35 Blender-Gerichte mit getrennten Portionen und Untertassen",
+   "created_at": "2026-12-20T20:33:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.237",
+   "combined": false,
+   "file": {
+    "id": 17386875750,
+    "size_in_bytes": 50895954,
+    "expires_at": "2027-01-19T20:39:56Z",
+    "created_at": "2026-12-20T20:40:00Z"
+   }
   },
   {
    "id": 50676464567,
@@ -191,12 +235,42 @@
    "head_sha": "edf76d0ad065cdf885fe71508df02d46db82e56c",
    "display_title": "19 Blender-Figuren mit Hand-, Gesichts- und Ganganimationen",
    "created_at": "2026-12-20T20:33:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.235",
+   "combined": true,
+   "file": {
+    "id": 17386447418,
+    "size_in_bytes": 61065899,
+    "expires_at": "2027-01-19T20:40:36Z",
+    "created_at": "2026-12-20T20:40:41Z"
+   }
+  },
+  {
+   "id": 50676461163,
+   "run_number": 640,
+   "head_branch": "team/npc",
+   "head_sha": "edf76d0ad065cdf885fe71508df02d46db82e56c",
+   "display_title": "19 Blender-Figuren mit Hand-, Gesichts- und Ganganimationen",
+   "created_at": "2026-12-20T20:33:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.235",
+   "combined": false,
+   "file": {
+    "id": 17385544828,
+    "size_in_bytes": 52438775,
+    "expires_at": "2027-01-19T20:40:13Z",
+    "created_at": "2026-12-20T20:40:17Z"
+   }
   },
   {
    "id": 50676454657,
@@ -551,5 +625,5 @@
    }
   }
  ],
- "at": 1797799239678
+ "at": 1797799254087
 }
