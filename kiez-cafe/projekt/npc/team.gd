@@ -145,8 +145,10 @@ func update(s, b, dt, w):
 	for k in parallel_heads.size():
 		var machine=int(k/2)
 		var extra=parallel_heads[k]
-		extra.visible=s.batch[machine]>k%2+1
-		if extra.visible: extra.animate(s.jobs[machine],s.lengths[machine],s.time,false)
+		var ready=s.on_tray[machine]
+		var count=s.get("tray_count",[1,1])[machine] if ready else s.batch[machine]
+		extra.visible=count>k%2+1
+		if extra.visible: extra.animate(s.jobs[machine],s.lengths[machine],s.time,ready)
 	for i in 2:
 		var full=s.on_tray[i] if s.has("on_tray") else s.stock[i]>0
 		if !full and s.jobs[i]<=0: brew_heads[i].remaining=0.
