@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50626145213,
+   "run_number": 344,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8a3adb4dee038b303ad2d59c2c4c19e6eff63f01",
+   "display_title": "Merge pull request #101 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T12:37:59Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50626116048,
    "run_number": 343,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "5f1fe94d0ef775a9b02f8559460d15ab4ef631f8",
    "display_title": "Merge pull request #100 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T12:37:42Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "023c44f651e388fa036a18bf5c94cf3155a36962",
    "display_title": "Merge pull request #99 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T12:37:38Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +75,40 @@
    "head_sha": "777e61d5b57c1d6aa8b8232f4e4a6a24ff57f7ed",
    "display_title": "Gemeinsame Tische und sichere Abrechnung für Zweierbestellungen",
    "created_at": "2026-12-20T12:36:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365668034,
+    "size_in_bytes": 45485111,
+    "expires_at": "2027-01-19T12:37:40Z",
+    "created_at": "2026-12-20T12:37:43Z"
+   }
+  },
+  {
+   "id": 50626007054,
+   "run_number": 341,
+   "head_branch": "team/spielsystem",
+   "head_sha": "777e61d5b57c1d6aa8b8232f4e4a6a24ff57f7ed",
+   "display_title": "Gemeinsame Tische und sichere Abrechnung für Zweierbestellungen",
+   "created_at": "2026-12-20T12:36:36Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17365937002,
+    "size_in_bytes": 45482951,
+    "expires_at": "2027-01-19T12:37:16Z",
+    "created_at": "2026-12-20T12:37:19Z"
+   }
   },
   {
    "id": 50626002656,
@@ -75,12 +117,19 @@
    "head_sha": "777e61d5b57c1d6aa8b8232f4e4a6a24ff57f7ed",
    "display_title": "Zweierbestellungen gemeinsam platzieren und Produkte in Spielerhänden…",
    "created_at": "2026-12-20T12:36:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17366201644,
+    "size_in_bytes": 45485110,
+    "expires_at": "2027-01-19T12:37:45Z",
+    "created_at": "2026-12-20T12:37:49Z"
+   }
   },
   {
    "id": 50625920237,
@@ -746,21 +795,7 @@
     "expires_at": "2027-01-19T12:27:49Z",
     "created_at": "2026-12-20T12:27:52Z"
    }
-  },
-  {
-   "id": 50624956120,
-   "run_number": 319,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "109cd13aecd2881e73ba006962954534fd8998a2",
-   "display_title": "Merge pull request #93 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T12:26:26Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797770265517
+ "at": 1797770293991
 }
