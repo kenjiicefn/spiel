@@ -375,12 +375,42 @@
    "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T21:52:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.259",
+   "combined": true,
+   "file": {
+    "id": 17388999741,
+    "size_in_bytes": 65468911,
+    "expires_at": "2027-01-19T21:57:10Z",
+    "created_at": "2026-12-20T21:57:13Z"
+   }
+  },
+  {
+   "id": 50684856306,
+   "run_number": 664,
+   "head_branch": "team/ausbau",
+   "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
+   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
+   "created_at": "2026-12-20T21:52:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.259",
+   "combined": false,
+   "file": {
+    "id": 17388879180,
+    "size_in_bytes": 64886924,
+    "expires_at": "2027-01-19T21:53:19Z",
+    "created_at": "2026-12-20T21:53:22Z"
+   }
   },
   {
    "id": 50684841314,
@@ -619,51 +649,7 @@
     "expires_at": "2027-01-19T20:42:35Z",
     "created_at": "2026-12-20T20:42:40Z"
    }
-  },
-  {
-   "id": 50677327013,
-   "run_number": 653,
-   "head_branch": "team/interface",
-   "head_sha": "3c946f517094cdfa0097d546fca67536048e7b97",
-   "display_title": "Figureneditor mit Blender-Avataren, Team-Porträts und acht 3D-Zutaten im Einkauf",
-   "created_at": "2026-12-20T20:41:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.248",
-   "combined": true,
-   "file": {
-    "id": 17386549190,
-    "size_in_bytes": 63870314,
-    "expires_at": "2027-01-19T20:43:12Z",
-    "created_at": "2026-12-20T20:43:17Z"
-   }
-  },
-  {
-   "id": 50677327013,
-   "run_number": 653,
-   "head_branch": "team/interface",
-   "head_sha": "3c946f517094cdfa0097d546fca67536048e7b97",
-   "display_title": "Figureneditor mit Blender-Avataren, Team-Porträts und acht 3D-Zutaten im Einkauf",
-   "created_at": "2026-12-20T20:41:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.248",
-   "combined": false,
-   "file": {
-    "id": 17386048700,
-    "size_in_bytes": 59939328,
-    "expires_at": "2027-01-19T20:42:23Z",
-    "created_at": "2026-12-20T20:42:27Z"
-   }
   }
  ],
- "at": 1797803825177
+ "at": 1797803839953
 }
