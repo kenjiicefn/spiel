@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50661059756,
+   "run_number": 573,
+   "head_branch": "team/laden",
+   "head_sha": "81a5d83a70544d4a0fbe7eedad4c3f9a5f500c4c",
+   "display_title": "Laufweg vor der Milchbar freihalten und Abzüge mit Geräten einblenden",
+   "created_at": "2026-12-20T18:08:12Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50661051078,
+   "run_number": 572,
+   "head_branch": "team/laden",
+   "head_sha": "81a5d83a70544d4a0fbe7eedad4c3f9a5f500c4c",
+   "display_title": "Laufweg vor der Milchbar freihalten und Abzüge mit Geräten einblenden",
+   "created_at": "2026-12-20T18:08:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50660977718,
    "run_number": 571,
    "head_branch": "cafe-weiterentwicklung",
@@ -727,73 +755,7 @@
     "expires_at": "2027-01-19T17:51:48Z",
     "created_at": "2026-12-20T17:51:51Z"
    }
-  },
-  {
-   "id": 50659227201,
-   "run_number": 550,
-   "head_branch": "team/kern",
-   "head_sha": "97e79a1b148b2d4a955c314ecf9583628cf4655f",
-   "display_title": "Sitzrichtung und Gäste-Bauaufträge mit Hostprüfung",
-   "created_at": "2026-12-20T17:51:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.145",
-   "combined": true,
-   "file": {
-    "id": 17379069883,
-    "size_in_bytes": 45605343,
-    "expires_at": "2027-01-19T17:52:46Z",
-    "created_at": "2026-12-20T17:52:50Z"
-   }
-  },
-  {
-   "id": 50659143566,
-   "run_number": 549,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "984c9814bef2f2ca9279178d01fe96d4dd195ecf",
-   "display_title": "Merge pull request #151 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T17:50:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.144",
-   "combined": true,
-   "file": {
-    "id": 17379930235,
-    "size_in_bytes": 45603017,
-    "expires_at": "2027-01-19T17:51:28Z",
-    "created_at": "2026-12-20T17:51:32Z"
-   }
-  },
-  {
-   "id": 50659143566,
-   "run_number": 549,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "984c9814bef2f2ca9279178d01fe96d4dd195ecf",
-   "display_title": "Merge pull request #151 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T17:50:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.144",
-   "combined": false,
-   "file": {
-    "id": 17379746273,
-    "size_in_bytes": 45602402,
-    "expires_at": "2027-01-19T17:51:00Z",
-    "created_at": "2026-12-20T17:51:03Z"
-   }
   }
  ],
- "at": 1797790066646
+ "at": 1797790101996
 }
