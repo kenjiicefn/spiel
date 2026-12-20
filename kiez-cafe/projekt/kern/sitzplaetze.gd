@@ -5,6 +5,8 @@ extends RefCounted
 static func seats(g):
 	var s=g.state
 	var result={}
+	if s.get("winter",{}).get("fit",0)&32 and s.projects[1]:
+		for side in [-1,1]: result["salon%d"%side]=[Vector2(100.+side*2.07,-11.19),0.]
 	for j in g.guests.TABLES.size():
 		var p=g.guests.TABLES[j]
 		if !p.is_finite(): continue
