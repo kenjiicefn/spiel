@@ -6,6 +6,10 @@ const DARK="202728"
 const STEEL="c1c5c6"
 const GRILL=Vector2(3.88,-4.06)
 const DOCK=Vector2(5.61,-6.8)
+const Frost=preload("res://produkte/frost.gd")
+var cooler=Frost.new()
+var stripes=Node3D.new()
+var crust=[]
 var lid=Node3D.new()
 var bread=Node3D.new()
 var red
@@ -16,6 +20,7 @@ var diode
 
 func make_grill(base):
 	base.position=Vector3(GRILL.x,1.012,-4.34)
+	cooler.setup(base,Vector3(0,-1.012,.302))
 	base.add_child(lid)
 	base.add_child(bread)
 	lid.position=Vector3(0,.202,-.224)
@@ -52,17 +57,28 @@ func make_grill(base):
 	green=lights.ball(Vector3(.021,.08,.28),Vector3.ONE*.021,"76ffa9",true)
 	var food=Form.new(bread)
 	for h in [.168,.189]:
-		food.casing(Vector3(0,h,.024),Vector3(.168,.019,.153),.009,"db923f",0.)
+		var slice=food.casing(Vector3(0,h,.024),Vector3(.168,.019,.153),.009,"db923f",0.)
+		slice.material_override=slice.material_override.duplicate()
+		crust.append(slice.material_override)
 	food.casing(Vector3(0,.179,.024),Vector3(.174,.006,.159),.002,"ffbd39",0.).rotation.y=.12
-	for k in range(-4,5): Craft.new(bread).box(Vector3(k*.016,.199,.024),Vector3(.005,.001,.137),"81451e")
+	bread.add_child(stripes)
+	for k in range(-4,5): Craft.new(stripes).box(Vector3(k*.016,.199,.024),Vector3(.005,.001,.137),"81451e")
 	lid.rotation.x=-1.24
 
 func heat(s):
 	var running=s.jobs[3]>0
 	var progress=1.-s.jobs[3]/maxf(.001,s.lengths[3])
-	var pressed=smoothstep(0.,.18,progress)*(1.-smoothstep(.78,1.,progress)) if running else 0.
+	var t=clampf(progress,0.,1.) if running else 0.
+	var loading=minf(1.,t*1.85)
+	cooler.animate(loading)
+	bread.position=Frost.offset(loading,Vector3(0,1.18,.024))
+	var brown=smoothstep(.39,.89,t)
+	for mat in crust: mat.albedo_color=Color("ffe7b0").lerp(Color("bd692c"),brown)
+	stripes.visible=brown>.32
+	stripes.scale.x=.98+.02*brown
+	var pressed=smoothstep(.33,.44,loading)*(1.-smoothstep(.8,.98,t))
 	lid.rotation.x=lerpf(-1.24,-.1,pressed)
-	bread.visible=running
+	bread.visible=running and loading>=.09
 	green.visible=!running
 	red.visible=running
 
