@@ -33,7 +33,7 @@
    "head_sha": "4898487a2302457bb1890953c8cfabc4f0de78fc",
    "display_title": "Sichtbare 3D-Reaktion bei gestörten Gästen",
    "created_at": "2026-12-20T15:17:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,12 +75,42 @@
    "head_sha": "c2a388e38cb0d36832c79ae57bb70f3b4800b419",
    "display_title": "Merge pull request #113 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T15:16:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.11",
+   "combined": true,
+   "file": {
+    "id": 17372274870,
+    "size_in_bytes": 45522767,
+    "expires_at": "2027-01-19T15:17:59Z",
+    "created_at": "2026-12-20T15:18:03Z"
+   }
+  },
+  {
+   "id": 50642681626,
+   "run_number": 416,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c2a388e38cb0d36832c79ae57bb70f3b4800b419",
+   "display_title": "Merge pull request #113 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T15:16:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.11",
+   "combined": false,
+   "file": {
+    "id": 17373100531,
+    "size_in_bytes": 45521739,
+    "expires_at": "2027-01-19T15:17:29Z",
+    "created_at": "2026-12-20T15:17:33Z"
+   }
   },
   {
    "id": 50642678008,
@@ -679,29 +709,7 @@
     "expires_at": "2027-01-19T14:37:30Z",
     "created_at": "2026-12-20T14:37:33Z"
    }
-  },
-  {
-   "id": 50638409796,
-   "run_number": 395,
-   "head_branch": "team/spielsystem",
-   "head_sha": "dc6f3b6f97a050f38d8d99155a3fb1ea991b1c22",
-   "display_title": "Stammgäste mit persönlichen Vorlieben und drei Treueprämien je Gast",
-   "created_at": "2026-12-20T14:36:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17371266246,
-    "size_in_bytes": 45516172,
-    "expires_at": "2027-01-19T14:37:51Z",
-    "created_at": "2026-12-20T14:37:54Z"
-   }
   }
  ],
- "at": 1797779884733
+ "at": 1797779897915
 }
