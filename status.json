@@ -89,12 +89,40 @@
    "head_sha": "6cd2ae00fe82078ae92a1dbf2d203fa5242c5226",
    "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
    "created_at": "2026-12-20T14:15:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17369833784,
+    "size_in_bytes": 45489830,
+    "expires_at": "2027-01-19T14:16:39Z",
+    "created_at": "2026-12-20T14:16:43Z"
+   }
+  },
+  {
+   "id": 50636082924,
+   "run_number": 372,
+   "head_branch": "team/laden",
+   "head_sha": "6cd2ae00fe82078ae92a1dbf2d203fa5242c5226",
+   "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
+   "created_at": "2026-12-20T14:15:06Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17369792528,
+    "size_in_bytes": 45488887,
+    "expires_at": "2027-01-19T14:15:57Z",
+    "created_at": "2026-12-20T14:16:01Z"
+   }
   },
   {
    "id": 50636067820,
@@ -557,70 +585,7 @@
     "expires_at": "2027-01-19T13:34:28Z",
     "created_at": "2026-12-20T13:34:31Z"
    }
-  },
-  {
-   "id": 50631831258,
-   "run_number": 354,
-   "head_branch": "team/laden",
-   "head_sha": "8a3adb4dee038b303ad2d59c2c4c19e6eff63f01",
-   "display_title": "Merge pull request #101 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T13:33:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17368556450,
-    "size_in_bytes": 45487816,
-    "expires_at": "2027-01-19T13:34:55Z",
-    "created_at": "2026-12-20T13:35:00Z"
-   }
-  },
-  {
-   "id": 50631829424,
-   "run_number": 353,
-   "head_branch": "team/spielsystem",
-   "head_sha": "b782abe83b4fd25b80572d4c16bc09516d104d3b",
-   "display_title": "Reinigung kehrt nach dem Einsatz ins Lager oder in die Teampause zurück",
-   "created_at": "2026-12-20T13:33:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17369045541,
-    "size_in_bytes": 45487816,
-    "expires_at": "2027-01-19T13:34:39Z",
-    "created_at": "2026-12-20T13:34:42Z"
-   }
-  },
-  {
-   "id": 50631829424,
-   "run_number": 353,
-   "head_branch": "team/spielsystem",
-   "head_sha": "b782abe83b4fd25b80572d4c16bc09516d104d3b",
-   "display_title": "Reinigung kehrt nach dem Einsatz ins Lager oder in die Teampause zurück",
-   "created_at": "2026-12-20T13:33:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17368406883,
-    "size_in_bytes": 45484921,
-    "expires_at": "2027-01-19T13:34:18Z",
-    "created_at": "2026-12-20T13:34:22Z"
-   }
   }
  ],
- "at": 1797776206513
+ "at": 1797776218524
 }
