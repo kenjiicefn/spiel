@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50616065058,
+   "run_number": 216,
+   "head_branch": "team/kern",
+   "head_sha": "8c9c363abaa4504f5dcabb9afb93caca99077b65",
+   "display_title": "Während der Wiederverbindung keine Pakete an geschlossenen Socket senden",
+   "created_at": "2026-12-20T10:55:56Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50616054741,
+   "run_number": 215,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4f6aba94e00e76a884d0d2f1865e847361d7b902",
+   "display_title": "Merge pull request #64 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T10:55:49Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50615974507,
    "run_number": 214,
    "head_branch": "team/interface",
@@ -676,70 +704,7 @@
     "expires_at": "2027-01-19T10:28:11Z",
     "created_at": "2026-12-20T10:28:15Z"
    }
-  },
-  {
-   "id": 50613346529,
-   "run_number": 194,
-   "head_branch": "team/spielsystem",
-   "head_sha": "6ff002e2e12246036ea19530ccfff9425fa7a39c",
-   "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
-   "created_at": "2026-12-20T10:27:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360149150,
-    "size_in_bytes": 45411025,
-    "expires_at": "2027-01-19T10:28:39Z",
-    "created_at": "2026-12-20T10:28:43Z"
-   }
-  },
-  {
-   "id": 50613346529,
-   "run_number": 194,
-   "head_branch": "team/spielsystem",
-   "head_sha": "6ff002e2e12246036ea19530ccfff9425fa7a39c",
-   "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
-   "created_at": "2026-12-20T10:27:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17360308513,
-    "size_in_bytes": 45409037,
-    "expires_at": "2027-01-19T10:28:03Z",
-    "created_at": "2026-12-20T10:28:07Z"
-   }
-  },
-  {
-   "id": 50613345273,
-   "run_number": 193,
-   "head_branch": "team/interface",
-   "head_sha": "36ef67c3f914282ef031c0fc4a225dec75820ba7",
-   "display_title": "Individuelle Stärken und Zuverlässigkeit bei der Bewerbung vergleichen",
-   "created_at": "2026-12-20T10:27:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360867755,
-    "size_in_bytes": 45411023,
-    "expires_at": "2027-01-19T10:28:29Z",
-    "created_at": "2026-12-20T10:28:33Z"
-   }
   }
  ],
- "at": 1797764149875
+ "at": 1797764163930
 }
