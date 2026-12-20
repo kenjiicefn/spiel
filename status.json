@@ -15,12 +15,40 @@
    "head_sha": "32e9107df9e9c67ea170fc9285e2d2c1b4d41bbd",
    "display_title": "A5/A6 · Wartung für zehn Stationen und Urlaub im Schichtplan",
    "created_at": "2026-12-20T12:20:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365591608,
+    "size_in_bytes": 45478350,
+    "expires_at": "2027-01-19T12:21:52Z",
+    "created_at": "2026-12-20T12:21:55Z"
+   }
+  },
+  {
+   "id": 50624372097,
+   "run_number": 303,
+   "head_branch": "team/interface",
+   "head_sha": "32e9107df9e9c67ea170fc9285e2d2c1b4d41bbd",
+   "display_title": "A5/A6 · Wartung für zehn Stationen und Urlaub im Schichtplan",
+   "created_at": "2026-12-20T12:20:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364599363,
+    "size_in_bytes": 45478082,
+    "expires_at": "2027-01-19T12:21:29Z",
+    "created_at": "2026-12-20T12:21:33Z"
+   }
   },
   {
    "id": 50624370316,
@@ -567,21 +595,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50622032401,
-   "run_number": 282,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2c755a542e7d28cb4f6a7b757accb8914ac2e98f",
-   "display_title": "Merge pull request #83 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T11:57:55Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797769311410
+ "at": 1797769325262
 }
