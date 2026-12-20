@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50613465694,
+   "run_number": 197,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a043627c33541d1b8014f54537c98ed829e6c9a0",
+   "display_title": "Merge pull request #58 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T10:28:45Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50613365412,
    "run_number": 196,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,12 +61,40 @@
    "head_sha": "36ef67c3f914282ef031c0fc4a225dec75820ba7",
    "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
    "created_at": "2026-12-20T10:27:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17361266095,
+    "size_in_bytes": 45411023,
+    "expires_at": "2027-01-19T10:28:33Z",
+    "created_at": "2026-12-20T10:28:37Z"
+   }
+  },
+  {
+   "id": 50613349450,
+   "run_number": 195,
+   "head_branch": "team/interface",
+   "head_sha": "36ef67c3f914282ef031c0fc4a225dec75820ba7",
+   "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
+   "created_at": "2026-12-20T10:27:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17361051826,
+    "size_in_bytes": 45407190,
+    "expires_at": "2027-01-19T10:28:11Z",
+    "created_at": "2026-12-20T10:28:15Z"
+   }
   },
   {
    "id": 50613346529,
@@ -61,12 +103,40 @@
    "head_sha": "6ff002e2e12246036ea19530ccfff9425fa7a39c",
    "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
    "created_at": "2026-12-20T10:27:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360149150,
+    "size_in_bytes": 45411025,
+    "expires_at": "2027-01-19T10:28:39Z",
+    "created_at": "2026-12-20T10:28:43Z"
+   }
+  },
+  {
+   "id": 50613346529,
+   "run_number": 194,
+   "head_branch": "team/spielsystem",
+   "head_sha": "6ff002e2e12246036ea19530ccfff9425fa7a39c",
+   "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
+   "created_at": "2026-12-20T10:27:26Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17360308513,
+    "size_in_bytes": 45409037,
+    "expires_at": "2027-01-19T10:28:03Z",
+    "created_at": "2026-12-20T10:28:07Z"
+   }
   },
   {
    "id": 50613345273,
@@ -75,12 +145,19 @@
    "head_sha": "36ef67c3f914282ef031c0fc4a225dec75820ba7",
    "display_title": "Individuelle Stärken und Zuverlässigkeit bei der Bewerbung vergleichen",
    "created_at": "2026-12-20T10:27:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360867755,
+    "size_in_bytes": 45411023,
+    "expires_at": "2027-01-19T10:28:29Z",
+    "created_at": "2026-12-20T10:28:33Z"
+   }
   },
   {
    "id": 50613342461,
@@ -89,12 +166,19 @@
    "head_sha": "6ff002e2e12246036ea19530ccfff9425fa7a39c",
    "display_title": "Zuverlässigkeit, Einkaufsbonus und Trinkgeld nach Qualifikation staffeln",
    "created_at": "2026-12-20T10:27:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360957344,
+    "size_in_bytes": 45411023,
+    "expires_at": "2027-01-19T10:28:26Z",
+    "created_at": "2026-12-20T10:28:29Z"
+   }
   },
   {
    "id": 50613230425,
@@ -760,28 +844,7 @@
     "expires_at": "2027-01-19T10:19:39Z",
     "created_at": "2026-12-20T10:19:43Z"
    }
-  },
-  {
-   "id": 50612513251,
-   "run_number": 171,
-   "head_branch": "team/ausbau",
-   "head_sha": "b295863152eff7322f7510246b59436a81e8a631",
-   "display_title": "Regallager nach hinten erweitern und Lesesalon über der Küche bauen",
-   "created_at": "2026-12-20T10:18:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360646946,
-    "size_in_bytes": 45397999,
-    "expires_at": "2027-01-19T10:19:57Z",
-    "created_at": "2026-12-20T10:20:01Z"
-   }
   }
  ],
- "at": 1797762499735
+ "at": 1797762526975
 }
