@@ -61,8 +61,8 @@
    "head_sha": "b4a994bcff3a3d121215d7a06f49776768daa95d",
    "display_title": "Merge pull request #120 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T15:29:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -735,5 +735,5 @@
    "common": true
   }
  ],
- "at": 1797780660452
+ "at": 1797780675559
 }
