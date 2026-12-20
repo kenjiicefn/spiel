@@ -36,6 +36,7 @@ var people = []
 var remote = {}
 var poses = {}
 var target = -1
+var dispatch=preload("res://kern/kuechenpass.gd").new()
 var pass_desk=preload("res://kern/ausgabe.gd").new()
 var POINTS=FRONT.duplicate()
 var grill_point=Vector2(3.88,-4.06)
@@ -319,6 +320,8 @@ func update_rest(dt):
 	current_seat=key
 
 func disconnected(id):
+	for batch in state.get("outbox",[]):
+		if batch[2]==id: batch[2]=0
 	state.get("roles",{}).erase(id)
 	state.get("hands",{}).erase(id)
 	state.get("stamina",{}).erase(id)
@@ -354,6 +357,7 @@ func start(net):
 	state.sitting={}
 	state.roles={}
 	state.hands={}
+	for batch in state.get("outbox",[]): batch[2]=0
 	state.counter_goods=[]
 	state.counter_ticket=state.sold
 	state.stamina={1:state.get("stamina",{}).get(1,100.)}
@@ -474,7 +478,7 @@ func offer():
 	return amount
 func needs():
 	for item in basket():
-		if !state.stock[item] and state.jobs[item] <= 0: return item
+		if !state.stock[item] and state.jobs[item] <= 0 and !dispatch.pending(state,item): return item
 	return -1
 func order(i, actor = 1):
 	if i>=220 and i<224: return city.doors.toggle(self,i-220,actor)
@@ -494,7 +498,7 @@ func _input(e):
 			lesson.finish(self)
 			return
 		if page in ["intro","graduation"]: return
-		if e is InputEventKey and e.keycode in [KEY_B,KEY_TAB,KEY_L]: return
+		if e is InputEventKey and e.keycode in [KEY_V,KEY_B,KEY_TAB,KEY_L]: return
 	if build.active and build.handle(self,e): return
 	if page=="" and e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode==KEY_Q and state.hands.has(multiplayer.get_unique_id()):
@@ -508,10 +512,10 @@ func _input(e):
 		if e.keycode==KEY_P and screens.has_method("break_menu"):
 			menu("break")
 			return
-		if seat_camera!=null and e.keycode in [KEY_E,KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_B]:
+		if seat_camera!=null and e.keycode in [KEY_E,KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_B,KEY_V]:
 			toggle_seat("")
 			return
-	if page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_B:
+	if page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode in [KEY_B,KEY_V]:
 		build.begin(self)
 		return
 	if get_viewport().gui_get_focus_owner() is LineEdit:
@@ -642,6 +646,7 @@ func _process(dt):
 	if playing:
 		if host: pass_desk.reconcile(self)
 		pass_desk.render(self)
+		dispatch.update(self)
 	team.goods_in_transit(state, cam, remote, carrying, dt)
 	guide.step(dt)
 	if build.active: guide.hide()
@@ -774,7 +779,7 @@ func _process(dt):
 			hint.text=["Fortschritt ansehen","Leerkarton aufnehmen · %d"%state.empties,"Karton entsorgen"][target-30]
 		elif target==29:
 			hint.show()
-			hint.text="Möbelscanner nehmen" if host else "Baumodus für den Host"
+			hint.text="Möbelscanner nehmen · V" if host else "Baumodus für den Host"
 		elif target==28:
 			hint.show()
 			hint.text="Grill läuft   ·   %.1f s"%state.jobs[3] if state.jobs[3]>0 else "Toast grillen   ·   1 Teig + 1 Käse"
@@ -815,7 +820,7 @@ func _process(dt):
 			if state.jobs[i] > 0:
 				state.jobs[i] -= dt
 				if state.jobs[i] <= 0:
-					Service.complete(state,i)
+					dispatch.complete(self,i)
 					if state.precision[i]:
 						state.selects[i] += 1
 						state.precision[i] = false
