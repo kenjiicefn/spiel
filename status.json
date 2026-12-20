@@ -61,12 +61,19 @@
    "head_sha": "8c9c363abaa4504f5dcabb9afb93caca99077b65",
    "display_title": "Während der Wiederverbindung keine Pakete an geschlossenen Socket senden",
    "created_at": "2026-12-20T10:55:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17361129538,
+    "size_in_bytes": 45424554,
+    "expires_at": "2027-01-19T10:56:50Z",
+    "created_at": "2026-12-20T10:56:53Z"
+   }
   },
   {
    "id": 50616054741,
@@ -683,49 +690,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50613365412,
-   "run_number": 196,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8109b37f615984b7c7c7cd4c30e503c5dd976626",
-   "display_title": "Merge pull request #57 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T10:27:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17360912702,
-    "size_in_bytes": 45411023,
-    "expires_at": "2027-01-19T10:28:59Z",
-    "created_at": "2026-12-20T10:29:04Z"
-   }
-  },
-  {
-   "id": 50613365412,
-   "run_number": 196,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8109b37f615984b7c7c7cd4c30e503c5dd976626",
-   "display_title": "Merge pull request #57 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T10:27:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17360444176,
-    "size_in_bytes": 45406336,
-    "expires_at": "2027-01-19T10:28:13Z",
-    "created_at": "2026-12-20T10:28:16Z"
-   }
   }
  ],
- "at": 1797764202165
+ "at": 1797764228147
 }
