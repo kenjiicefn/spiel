@@ -25,6 +25,11 @@ func run():
 		g.yaw=-PI/2
 		g._process(.01)
 		assert(c.allowed(g.pos) and g.target==i,str([g.pos,g.target,i]))
+	g.pos=Vector2(.59,-12.66)
+	g.yaw=PI/2
+	g._process(.01)
+	assert(c.allowed(g.pos) and g.target not in [0,1,2,28])
+	assert(!g.pass_desk.source_near(g,0,g.pos))
 	g.pos=Vector2(-5.15,-4.62)
 	g.state.kitchen_open=false
 	g.jump_height=.98
