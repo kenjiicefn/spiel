@@ -1,5 +1,7 @@
 extends "res://kern/weltbasis.gd"
 
+const Advent=preload("res://stadt/advent.gd")
+var festive=Node3D.new()
 func city():
 	# Leave the cellar stairwell open between x 6..8.2 and z -22..-6.55.
 	for rect in [Rect2(-80,-41,86,110),Rect2(8.2,-41,71.8,110),Rect2(6,-41,2.2,19),Rect2(6,-6.55,2.2,75.55)]:
@@ -84,6 +86,14 @@ func city():
 	for z in [27, 36]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
 	District.fountain(self)
 	supermarket()
+	for x in [14,24,34]: Advent.garland(g,x,3.04,36.02,9.42)
+	Advent.garland(g,24,2.93,-19.49,11.86)
+	add_child(festive)
+	var lights=preload("res://kern/crafts.gd").new(festive,true)
+	for x in [-3,3]: Advent.garland(lights,x,3.58,6.56,5.86)
+	for x in [-4,0,4]: Advent.garland(lights,x,3.53,-1.8,3.92)
+	lights.finish()
+	festive.hide()
 	for i in 6: objects.append(District.furniture(self,i))
 	block(24, 31, 5.3, 5.3)
 	for x in [-36,42]:
@@ -125,6 +135,10 @@ func gift_drop(v):
 	return drop
 
 func tree(x, z):
+	if z==33 and x in [9,39]:
+		Advent.tree(g,x,z)
+		block(x,z,1.58,1.58)
+		return
 	pole(x, 2, z, 0.24, 4, "5a4635")
 	canopy(x, z)
 	box(x, 0.017, z, 1.07, 0.041, 1.07, "473d31")
@@ -357,6 +371,7 @@ func vehicle(i):
 	car.scale = Vector3.ONE * (0.93 + 0.043 * (i % 4))
 
 func _process(_dt):
+	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
 	var t = Time.get_ticks_msec() * 0.001
 	for j in water.size():
 		var phase=fposmod(t*1.9+j*.373,1.)
