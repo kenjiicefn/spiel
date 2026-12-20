@@ -9,6 +9,34 @@
  ],
  "runs": [
   {
+   "id": 50673522920,
+   "run_number": 623,
+   "head_branch": "team/spielsystem",
+   "head_sha": "8b74e77bde01c0a5ee1afb4310444bb6eaa33090",
+   "display_title": "Ausgangsscanner mit Alarmprotokoll, Wachschutz und Admin-Ausstattung",
+   "created_at": "2026-12-20T20:05:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50673516378,
+   "run_number": 622,
+   "head_branch": "team/spielsystem",
+   "head_sha": "8b74e77bde01c0a5ee1afb4310444bb6eaa33090",
+   "display_title": "Ausgangsscanner mit Alarmprotokoll, Wachschutz und Admin-Ausstattung",
+   "created_at": "2026-12-20T20:05:20Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50673424865,
    "run_number": 621,
    "head_branch": "team/spielsystem",
@@ -595,29 +623,7 @@
     "expires_at": "2027-01-19T19:47:04Z",
     "created_at": "2026-12-20T19:47:07Z"
    }
-  },
-  {
-   "id": 50671496137,
-   "run_number": 598,
-   "head_branch": "team/interface",
-   "head_sha": "5ac420a7efe002c893aa8b085437ce1918fd3a9e",
-   "display_title": "F2-Hilfe für Expresskasse, Lift, Dienstplan und Hochregale",
-   "created_at": "2026-12-20T19:46:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.193",
-   "combined": true,
-   "file": {
-    "id": 17383884747,
-    "size_in_bytes": 45631891,
-    "expires_at": "2027-01-19T19:47:18Z",
-    "created_at": "2026-12-20T19:47:22Z"
-   }
   }
  ],
- "at": 1797797083385
+ "at": 1797797134444
 }
