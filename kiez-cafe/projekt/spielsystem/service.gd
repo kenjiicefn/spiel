@@ -109,6 +109,7 @@ static func admin_base(g):
 	s.machines.fill(true)
 	s.projects.fill(true)
 	s.mastery=25
+	s.break_room=3
 	s.licences.fill(true)
 	s.special_sales.fill(30)
 	s.furniture.fill(-1)
