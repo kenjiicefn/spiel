@@ -551,51 +551,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50645618790,
-   "run_number": 465,
-   "head_branch": "team/kern",
-   "head_sha": "05dc6d221f2c29578d6fc598d9b914b23a4a4f55",
-   "display_title": "Großmarktpreise im Interaktionshinweis aktualisieren",
-   "created_at": "2026-12-20T15:44:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.60",
-   "combined": true,
-   "file": {
-    "id": 17374106301,
-    "size_in_bytes": 45552253,
-    "expires_at": "2027-01-19T15:45:14Z",
-    "created_at": "2026-12-20T15:45:20Z"
-   }
-  },
-  {
-   "id": 50645618790,
-   "run_number": 465,
-   "head_branch": "team/kern",
-   "head_sha": "05dc6d221f2c29578d6fc598d9b914b23a4a4f55",
-   "display_title": "Großmarktpreise im Interaktionshinweis aktualisieren",
-   "created_at": "2026-12-20T15:44:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.60",
-   "combined": false,
-   "file": {
-    "id": 17374490352,
-    "size_in_bytes": 45550549,
-    "expires_at": "2027-01-19T15:44:49Z",
-    "created_at": "2026-12-20T15:44:53Z"
-   }
   }
  ],
- "at": 1797784586177
+ "at": 1797784602009
 }
