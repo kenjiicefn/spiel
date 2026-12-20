@@ -186,7 +186,7 @@ func front(name):
 	box(91, 100, 47, 45, GOLD, 14)
 	txt("K", 92, 98, 45, 47, 32, INK, 1)
 	txt("K I E Z    /    K A F F E E", 155, 101, 365, 40, 22, PAPER)
-	var title = {"slots": "Café auswählen", "home": "Dein Café", "join": "Koop beitreten", "wait": "Verbindung", "pause": "Deine Schicht", "options": "Einstellungen"}[name]
+	var title = {"lobby":"Online spielen", "slots": "Café auswählen", "home": "Dein Café", "join": "Koop beitreten", "wait": "Verbindung", "pause": "Deine Schicht", "options": "Einstellungen"}[name]
 	txt(title, 92, 170, 452, 65, 41, PAPER)
 	match name:
 		"slots":
@@ -200,7 +200,7 @@ func front(name):
 			txt("In jedem Slot kannst du alleine oder gemeinsam im lokalen Netz weiterspielen.", 94, 568, 413, 76, 17, MINT, 0, true)
 			tab("Zurück", 92, 659, 428, 51, "home", dark)
 		"pause":
-			txt("Koop läuft weiter" if g.online else "Spiel pausiert", 94, 235, 425, 35, 20, MINT)
+			txt(("Code   ·   "+g.room_code if g.get("room_code") else "Koop läuft weiter") if g.online else "Spiel pausiert", 94, 235, 425, 35, 20, MINT)
 			btn("Weiter", 92, 297, 428, 52, g.resume, GOLD)
 			tab("Cafébüro", 92, 361, 428, 52, "desktop", dark)
 			if g.lesson.active: btn("Übung überspringen",92,425,428,52,g.lesson.finish.bind(g),dark)
@@ -208,6 +208,8 @@ func front(name):
 			btn("Zurück hinter die Theke", 92, 489, 428, 52, g.reset_position, dark)
 			tab("Einstellungen", 92, 553, 428, 52, "options", dark)
 			btn("Übung verlassen" if g.lesson.active else ("Speichern & Hauptmenü" if g.host else "Verlassen"), 92, 617, 428, 52, g.leave, dark)
+		"lobby":
+			online_panel()
 		"join", "wait":
 			if name == "join":
 				g.ip = LineEdit.new()
@@ -216,7 +218,7 @@ func front(name):
 				place(g.ip, 92, 289, 428, 57)
 				g.ip.grab_focus()
 				btn("Verbinden", 92, 368, 428, 57, g.join_game, GOLD)
-			else: txt("Warte auf das Café …", 92, 289, 428, 60, 21, MINT)
+			else: txt("Verbinde erneut …" if g.get("retries") else "Warte auf das Café …", 92, 289, 428, 60, 21, MINT)
 			btn("Zurück", 92, 454, 428, 52, g.leave, dark)
 		"options":
 			var settings = [["Maus", "mouse", 0.0005, 0.006, 0.0001, 0.0024], ["Sichtfeld", "view", 55.0, 91.0, 1.0, 69.0], ["Musik", "music", 0.0, 1.0, 0.01, 0.16], ["Effekte", "effects", 0.0, 1.0, 0.01, 0.65], ["Straßenverkehr","traffic",0.,1.,.01,.24]]
@@ -803,9 +805,9 @@ func landing():
 	box(66,308,397,1,"d9cdb9",0)
 	btn("Einzelspieler",65,344,403,62,g.choose_slot.bind(false),"a74227",22)
 	btn("Probeschicht spielen",65,417,403,56,g.lesson.begin.bind(g),"302d29",20)
-	txt("LOKALES NETZWERK",66,505,398,32,14,"846d5c")
-	btn("Koop starten",65,546,196,51,g.choose_slot.bind(true),"50473e",18)
-	btn("Beitreten",272,546,196,51,g.menu.bind("join"),"50473e",18)
+	btn("Online  ·  Privates Café",65,484,403,50,g.menu.bind("lobby"),"20473e",19,!g.has_method("open_room"))
+	btn("LAN starten",65,546,196,51,g.choose_slot.bind(true),"50473e",18)
+	btn("LAN beitreten",272,546,196,51,g.menu.bind("join"),"50473e",18)
 	btn("Einstellungen",65,621,226,48,g.menu.bind("options"),"e2ebe3",18)
 	btn("Beenden",301,621,167,48,g.quit,"e2ebe3",18)
 	box(66,703,397,1,"d9cdb9",0)
@@ -1092,3 +1094,31 @@ func furniture_store():
 	btn("‹",837,631,110,52,furniture_page.bind(inventory_page-1),GREEN,22,inventory_page==0)
 	txt("%d / %d"%[inventory_page+1,pages],960,631,220,52,19,INK,1)
 	btn("›",1209,631,110,52,furniture_page.bind(inventory_page+1),GREEN,22,inventory_page+1>=pages)
+
+func room_field(label,hint,y):
+	txt(label,92,y,428,30,17,MINT)
+	var field=LineEdit.new()
+	field.placeholder_text=hint
+	field.add_theme_font_size_override("font_size",19)
+	field.max_length=200
+	place(field,92,y+32,428,47)
+	return field
+
+func online_panel():
+	var url=room_field("Gemeinsamer Server","https://…onrender.com",241)
+	url.text=g.options.get_value("network","relay","")
+	var passphrase=room_field("Spielpasswort","Mindestens 8 Zeichen",329)
+	passphrase.max_length=64
+	passphrase.secret=true
+	var code=room_field("Einladungscode für Gäste","Als Host leer lassen",417)
+	code.max_length=6
+	var status=txt("Der Host speichert das gemeinsame Café.",92,503,428,43,16,PAPER)
+	btn("Café eröffnen",92,556,206,54,func():
+		if code.text!="": status.text="Als Host bitte das Codefeld leeren."
+		else: status.text=g.open_room(url.text,"",passphrase.text)
+	,GOLD)
+	btn("Beitreten",308,556,212,54,func():
+		if code.text.strip_edges()=="": status.text="Bitte den Einladungscode eingeben."
+		else: status.text=g.open_room(url.text,code.text.strip_edges(),passphrase.text)
+	,"286250")
+	tab("Zurück",92,630,428,50,"home","20473e")
