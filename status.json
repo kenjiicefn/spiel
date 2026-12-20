@@ -47,8 +47,8 @@
    "head_sha": "4c4ee396cabfced3fa78049cc47e0cc3b474b372",
    "display_title": "Großlieferungen vom Wagen zur Tür tragen",
    "created_at": "2026-12-20T21:51:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -75,8 +75,8 @@
    "head_sha": "b4437e8a02600f451ade5ccd2fa3eebd5676bad7",
    "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
    "created_at": "2026-12-20T21:51:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -651,5 +651,5 @@
    }
   }
  ],
- "at": 1797803532321
+ "at": 1797803548300
 }
