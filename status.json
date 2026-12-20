@@ -33,7 +33,7 @@
    "head_sha": "de7abe88f076999fee2ddc7ae2994dd84e6a9690",
    "display_title": "Merge pull request #116 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T15:20:44Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -741,5 +741,5 @@
    "common": true
   }
  ],
- "at": 1797780047350
+ "at": 1797780063668
 }
