@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50620848024,
+   "run_number": 261,
+   "head_branch": "team/kern",
+   "head_sha": "956865743276c8292e3759fc71d108e21ae1953e",
+   "display_title": "Bedienpunkte und Tassenabholung an der vorderen Kaffeebar",
+   "created_at": "2026-12-20T11:45:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50620839639,
+   "run_number": 260,
+   "head_branch": "team/kern",
+   "head_sha": "956865743276c8292e3759fc71d108e21ae1953e",
+   "display_title": "Bedienpunkte und Tassenabholung an der vorderen Kaffeebar",
+   "created_at": "2026-12-20T11:45:20Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50620836666,
+   "run_number": 259,
+   "head_branch": "team/laden",
+   "head_sha": "91dbfa388b402129c24cf41dd768a06381bf1039",
+   "display_title": "Kaffeebar vorn, eigener Ofenschrank in der Hinterküche",
+   "created_at": "2026-12-20T11:45:19Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50620824721,
+   "run_number": 258,
+   "head_branch": "team/laden",
+   "head_sha": "91dbfa388b402129c24cf41dd768a06381bf1039",
+   "display_title": "Kaffeebar vorn, eigener Ofenschrank in der Hinterküche",
+   "created_at": "2026-12-20T11:45:13Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50620257639,
    "run_number": 257,
    "head_branch": "cafe-weiterentwicklung",
@@ -571,91 +627,7 @@
     "expires_at": "2027-01-19T11:31:03Z",
     "created_at": "2026-12-20T11:31:07Z"
    }
-  },
-  {
-   "id": 50619385387,
-   "run_number": 236,
-   "head_branch": "team/interface",
-   "head_sha": "9c3ab5410c79fa9bc9ba09893572ac090a1049c3",
-   "display_title": "Büro · Betriebsleitung, Rechte, Tagesbilanz und Geduld",
-   "created_at": "2026-12-20T11:30:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17362539320,
-    "size_in_bytes": 45447418,
-    "expires_at": "2027-01-19T11:31:38Z",
-    "created_at": "2026-12-20T11:31:43Z"
-   }
-  },
-  {
-   "id": 50619382661,
-   "run_number": 235,
-   "head_branch": "team/kern",
-   "head_sha": "71d5d1ee0946b6352ceb0ed7a12bdbd34e7d81cc",
-   "display_title": "Kern · Koop-Rechte, Inventarplatzierung und Mimik",
-   "created_at": "2026-12-20T11:30:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363058429,
-    "size_in_bytes": 45447418,
-    "expires_at": "2027-01-19T11:31:28Z",
-    "created_at": "2026-12-20T11:31:32Z"
-   }
-  },
-  {
-   "id": 50619382661,
-   "run_number": 235,
-   "head_branch": "team/kern",
-   "head_sha": "71d5d1ee0946b6352ceb0ed7a12bdbd34e7d81cc",
-   "display_title": "Kern · Koop-Rechte, Inventarplatzierung und Mimik",
-   "created_at": "2026-12-20T11:30:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17363512384,
-    "size_in_bytes": 45421605,
-    "expires_at": "2027-01-19T11:30:58Z",
-    "created_at": "2026-12-20T11:31:02Z"
-   }
-  },
-  {
-   "id": 50619375261,
-   "run_number": 234,
-   "head_branch": "team/kern",
-   "head_sha": "71d5d1ee0946b6352ceb0ed7a12bdbd34e7d81cc",
-   "display_title": "Kern · Koop-Rechte, Inventarplatzierung und Mimik",
-   "created_at": "2026-12-20T11:30:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363187305,
-    "size_in_bytes": 45447419,
-    "expires_at": "2027-01-19T11:31:32Z",
-    "created_at": "2026-12-20T11:31:36Z"
-   }
   }
  ],
- "at": 1797766841434
+ "at": 1797767127632
 }
