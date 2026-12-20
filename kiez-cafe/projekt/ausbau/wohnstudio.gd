@@ -1,15 +1,19 @@
 extends RefCounted
-const ITEMS=[["Lesesessel · Petrol",68],["Messinglampe",39],["Kiez-Bibliothek",86],["Kuchenvitrine",112],["Olivenbaum",58],["Schallplattenbar",95],["Mosaikpodest",32],["Touch-Bestellterminal",2400],["Samtsofa · Petrol",185],["Ecksofa · Terrakotta",365],["Lounge-Couchtisch",89],["Polsterhocker",59]]
+const ITEMS=[["Lesesessel · Petrol",68],["Messinglampe",39],["Kiez-Bibliothek",86],["Kuchenvitrine",112],["Olivenbaum",58],["Schallplattenbar",95],["Mosaikpodest",32],["Touch-Bestellterminal",2400],["Samtsofa · Petrol",185],["Ecksofa · Terrakotta",365],["Lounge-Couchtisch",89],["Polsterhocker",59],["Vertäfelte Trennwand",95],["Sprossenfenster",115],["Offener Durchgang",85],["Thekenmodul",145],["Schirmlampe",65]]
 const WOOD="885132"
 const BRASS="dbab63"
 const TEAL="2c6862"
 const INK="262629"
 const BOOKS=["ab4936","dabd83","426560","bb753b","3a4659"]
 static func make(id):
-	if id>=14: return preload("res://spielsystem/lounge.gd").make(id)
+	if id>=14 and id<19: return preload("res://spielsystem/lounge.gd").make(id)
 	var n=Node3D.new()
 	var a=preload("res://kern/crafts.gd").new(n,true)
 	var m=preload("res://produkte/barista.gd").new(n)
+	if id>=19:
+		preload("res://ausbau/module.gd").build(n,a,m,id)
+		a.finish()
+		return n
 	a.shade(0,0,.98,.89,.006)
 	match id:
 		7:

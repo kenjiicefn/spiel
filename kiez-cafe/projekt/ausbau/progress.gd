@@ -24,11 +24,11 @@ static func threshold(rank):
 static func earned(s):
 	return 10 * s.sold + 20 * (s.shift - 1) + 5 * s.cleared + 25 * s.runs
 static func xp(s):
-	return mini(threshold(75), earned(s) + s.xp_credit)
+	return mini(threshold(100), earned(s) + s.xp_credit)
 static func rank(s):
 	var n = 1
 	var total = xp(s)
-	while n < 75 and total >= threshold(n + 1): n += 1
+	while n < 100 and total >= threshold(n + 1): n += 1
 	return n
 static func points(s):
 	var count = rank(s) - 1
@@ -36,10 +36,10 @@ static func points(s):
 	return count-s.permits.count(true)-s.get("mastery",0)
 static func status(s):
 	var n = rank(s)
-	return "Level 75   ·   Maximum" if n == 75 else "Level %d   ·   %d / %d XP" % [n, xp(s) - threshold(n), threshold(n + 1) - threshold(n)]
+	return "Level 100   ·   Maximum" if n == 100 else "Level %d   ·   %d / %d XP" % [n, xp(s) - threshold(n), threshold(n + 1) - threshold(n)]
 static func fraction(s):
 	var n = rank(s)
-	return 1.0 if n == 75 else float(xp(s) - threshold(n)) / (threshold(n + 1) - threshold(n))
+	return 1.0 if n == 100 else float(xp(s) - threshold(n)) / (threshold(n + 1) - threshold(n))
 static func node(action):
 	for j in NODES.size():
 		if NODES[j][2] == action: return j
