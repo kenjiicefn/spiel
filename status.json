@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50645618790,
+   "run_number": 465,
+   "head_branch": "team/kern",
+   "head_sha": "05dc6d221f2c29578d6fc598d9b914b23a4a4f55",
+   "display_title": "Großmarktpreise im Interaktionshinweis aktualisieren",
+   "created_at": "2026-12-20T15:44:03Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50645614503,
+   "run_number": 464,
+   "head_branch": "team/kern",
+   "head_sha": "05dc6d221f2c29578d6fc598d9b914b23a4a4f55",
+   "display_title": "Warenkorbtest auf aktualisierten Käsepreis abstimmen",
+   "created_at": "2026-12-20T15:44:01Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50645524935,
    "run_number": 463,
    "head_branch": "team/stadt",
@@ -61,7 +89,7 @@
    "head_sha": "a98bf3fffb3d9bf51a6050a65e06017e1bdf9915",
    "display_title": "Großmarktpreise im Interaktionshinweis aktualisieren",
    "created_at": "2026-12-20T15:43:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -643,5 +671,5 @@
    "common": true
   }
  ],
- "at": 1797781405669
+ "at": 1797781454634
 }
