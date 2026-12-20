@@ -33,7 +33,7 @@
    "head_sha": "c07b89488f255144f475477c286bb5ffa7f07bc2",
    "display_title": "Depot mit 3D-Möbelausstellung und Abholschildern",
    "created_at": "2026-12-20T14:16:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,12 +75,19 @@
    "head_sha": "d39e8e340367f3888fca615bfd6e28b588d289aa",
    "display_title": "Fünf 3D-Spezialitäten und Beschläge für die Paninipresse",
    "created_at": "2026-12-20T14:15:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17370530286,
+    "size_in_bytes": 45493141,
+    "expires_at": "2027-01-19T14:16:54Z",
+    "created_at": "2026-12-20T14:16:57Z"
+   }
   },
   {
    "id": 50636082924,
@@ -587,5 +594,5 @@
    }
   }
  ],
- "at": 1797776218524
+ "at": 1797776233020
 }
