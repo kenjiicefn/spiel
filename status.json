@@ -33,12 +33,42 @@
    "head_sha": "16d4c64cbbc40361da38f488abff2027129b514f",
    "display_title": "Marktpass, Werkzeugwand, Rösterei und schlankerer Einkaufskorb",
    "created_at": "2026-12-20T22:46:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.304",
+   "combined": true,
+   "file": {
+    "id": 17392700204,
+    "size_in_bytes": 68322098,
+    "expires_at": "2027-01-19T22:48:11Z",
+    "created_at": "2026-12-20T22:48:15Z"
+   }
+  },
+  {
+   "id": 50690562226,
+   "run_number": 709,
+   "head_branch": "team/stadt",
+   "head_sha": "16d4c64cbbc40361da38f488abff2027129b514f",
+   "display_title": "Marktpass, Werkzeugwand, Rösterei und schlankerer Einkaufskorb",
+   "created_at": "2026-12-20T22:46:56Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.304",
+   "combined": false,
+   "file": {
+    "id": 17392176083,
+    "size_in_bytes": 68321654,
+    "expires_at": "2027-01-19T22:47:43Z",
+    "created_at": "2026-12-20T22:47:47Z"
+   }
   },
   {
    "id": 50690556781,
@@ -719,5 +749,5 @@
    }
   }
  ],
- "at": 1797806888645
+ "at": 1797806911424
 }
