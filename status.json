@@ -33,12 +33,42 @@
    "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
    "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
    "created_at": "2026-12-20T22:10:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.295",
+   "combined": true,
+   "file": {
+    "id": 17390333227,
+    "size_in_bytes": 67538276,
+    "expires_at": "2027-01-19T22:11:36Z",
+    "created_at": "2026-12-20T22:11:40Z"
+   }
+  },
+  {
+   "id": 50686725591,
+   "run_number": 700,
+   "head_branch": "team/kern",
+   "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
+   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
+   "created_at": "2026-12-20T22:10:28Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.295",
+   "combined": false,
+   "file": {
+    "id": 17389644762,
+    "size_in_bytes": 63871186,
+    "expires_at": "2027-01-19T22:11:24Z",
+    "created_at": "2026-12-20T22:11:29Z"
+   }
   },
   {
    "id": 50686721152,
@@ -47,12 +77,20 @@
    "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
    "display_title": "Korbkorrektur, Kanten und Oberflächen prüfen",
    "created_at": "2026-12-20T22:10:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.294",
+   "combined": true,
+   "file": {
+    "id": 17390302278,
+    "size_in_bytes": 67538274,
+    "expires_at": "2027-01-19T22:11:38Z",
+    "created_at": "2026-12-20T22:11:44Z"
+   }
   },
   {
    "id": 50686720197,
@@ -61,12 +99,42 @@
    "head_sha": "e290706ab5b10b4c71a82176726e36ea7ed70aa8",
    "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
    "created_at": "2026-12-20T22:10:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.293",
+   "combined": true,
+   "file": {
+    "id": 17390467801,
+    "size_in_bytes": 67538276,
+    "expires_at": "2027-01-19T22:11:42Z",
+    "created_at": "2026-12-20T22:11:46Z"
+   }
+  },
+  {
+   "id": 50686720197,
+   "run_number": 698,
+   "head_branch": "team/interface",
+   "head_sha": "e290706ab5b10b4c71a82176726e36ea7ed70aa8",
+   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
+   "created_at": "2026-12-20T22:10:25Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.293",
+   "combined": false,
+   "file": {
+    "id": 17390402917,
+    "size_in_bytes": 63876379,
+    "expires_at": "2027-01-19T22:11:27Z",
+    "created_at": "2026-12-20T22:11:31Z"
+   }
   },
   {
    "id": 50686713219,
@@ -75,12 +143,20 @@
    "head_sha": "e290706ab5b10b4c71a82176726e36ea7ed70aa8",
    "display_title": "Korb als bearbeitbaren Kassenbon anzeigen und Modulserie anbieten",
    "created_at": "2026-12-20T22:10:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.292",
+   "combined": true,
+   "file": {
+    "id": 17390333244,
+    "size_in_bytes": 67538276,
+    "expires_at": "2027-01-19T22:11:40Z",
+    "created_at": "2026-12-20T22:11:45Z"
+   }
   },
   {
    "id": 50686707080,
@@ -133,12 +209,20 @@
    "head_sha": "f30fda4ea272165569269929d745c44129b60f71",
    "display_title": "Bauhof-Modulserie, Paketetiketten und Feinkostholz mit geraden Regalen",
    "created_at": "2026-12-20T22:10:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.290",
+   "combined": true,
+   "file": {
+    "id": 17390224012,
+    "size_in_bytes": 67538277,
+    "expires_at": "2027-01-19T22:11:38Z",
+    "created_at": "2026-12-20T22:11:43Z"
+   }
   },
   {
    "id": 50686694421,
@@ -727,5 +811,5 @@
    }
   }
  ],
- "at": 1797804701769
+ "at": 1797804716033
 }
