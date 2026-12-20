@@ -24,7 +24,7 @@ func city():
 				for j in 4: box(x, - 0.055, z + j - 1.5, 0.987, 0.1, 0.987, "b5afa4")
 				box(x, - 0.02, 14 + sign(z - 14) * 4, 0.98, 0.11, 0.21, "d0c9b8")
 		if x % 4 == 0 and abs(x - 24) > 6: box(x, - 0.058, 14, 2, 0.014, 0.1, C)
-	for z in range(-31, 6):
+	for z in range(-15, 6):
 		for x in [18, 30]: box(x, - 0.055, z, 4, 0.1, 0.99, "afa79a")
 		if z % 4 == 0: box(24, - 0.056, z, 0.12, 0.02, 2, C)
 	for x in [17, 31, -9]:
@@ -79,7 +79,7 @@ func city():
 	for x in range(7, 42, 2):
 		for z in range(23, 46, 2): box(x, - 0.059, z, 1.99, 0.11, 1.99, "c3b39c" if (x + z) % 4 else "afa592")
 	for x in [9, 39]:
-		for z in [25, 33, 41]:
+		for z in [25, 32]:
 			tree(x, z)
 			bench(x + sign(24 - x) * 2.65, z, 1)
 			streetlight(x, z + 1.68)
@@ -90,11 +90,11 @@ func city():
 	for id in 6: g.meshes["pack"+str(id)]=QuadMesh.new()
 	for x in [14, 24, 34]: stall(x, 41, ["OBSTHOF", "RÖSTEREI", "BACKSTUBE"][int((x - 14) / 10)])
 	for x in [13, 35]:
-		for z in [27, 36]:
+		for z in [27, 34]:
 			pole(x, 2.31, z, 0.108, 4.62, K)
 			plant(x, z, 0, 1.4)
 			block(x, z, 0.68, 0.68)
-	for z in [27, 36]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
+	for z in [27, 34]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
 	District.fountain(self)
 	supermarket()
 	for x in [14,24,34]: Advent.garland(g,x,3.04,36.02,9.42)
@@ -241,13 +241,20 @@ func stall(x, z, title):
 	for k in range(-4,5):
 		box(x+k,0.008,z,.992,.016,9.24,"b7b2a5" if k%2 else "c3beb2")
 	for k in range(-4,5): box(x,.018,z+k,9.63,.002,.013,"867d71")
+	box(x,-.032,z,9.64,.073,9.36,"c9b9a2")
+	for k in range(-4,5):
+		box(x+k,.006,z,.009,.002,9.33,"a49178")
+		box(x,.006,z+k,9.6,.002,.009,"a49178")
 	Interior.market(g,x,z,tone)
+	register(x,1.042,z+2.86,-1)
+	for i in 3: Street.goods(g,Vector3(x+.61+i*.38,1.085,z+2.86),i)
+
 	box(x,.49,z+2.86,3.95,.98,.89,tone)
 	box(x,1.,z+2.86,4.,.082,1.,C)
 	block(x,z+2.86,4.,1.)
 	box(x,1.36,z+2.84,.62,.4,.06,K)
 	signpost("KASSE",x,1.36,z+2.79,.084,PI)
-	box(x,1.78,z+4.68,9.65,3.56,.12,tone)
+	box(x,1.95,z+4.68,9.65,3.9,.12,tone)
 	signpost(title,x,2.77,z+4.58,.255,PI)
 	for s in [-1,1]:
 		for j in 3:
@@ -511,7 +518,16 @@ func street_details():
 			block(x, z, 2.55, 1.4)
 
 func supermarket():
-	# Continue the side street straight into the central aisle.
+	# Raised pedestrian forecourt ends the street before the entrance.
+	for i in 16:
+		for j in 5: box(16.5+i,-.036,-15.95-j*.9,.993,.067,.893,"ada99c")
+	for i in 8:
+		var post=17+i*2
+		pole(post,.42,-15.58,.13,.84,K)
+		pole(post,.738,-15.58,.137,.077,"e9b55f")
+		block(post,-15.58,.14,.14)
+	block(24,-29.89,12,.19)
+	box(24,-.042,-25,12,.064,10,"8c897e")
 	for i in 12:
 		for j in 10: box(18.5+i,-.008,-20.5-j,.99,.027,.99,"bbb5a2" if (i+j)%2 else "c3c0ae")
 	box(24,4,-25,12.2,.22,10.18,K)
@@ -622,15 +638,21 @@ func supermarket():
 	pole(24,1.18,-28.39,.063,.27,K)
 	signpost("EINKAUF",24,1.41,-28.35,.088)
 	signpost("KASSE    /    ABHOLUNG",24,2.55,-29.77,.189)
-	# Scale models reuse the catalogue geometry and leave the main aisle clear.
-	box(22.98,1.108,-28.34,1.05,.074,.59,"875234")
-	box(22.98,1.151,-28.34,1.06,.012,.6,"dbab63")
-	for i in 3:
-		var model=preload("res://ausbau/wohnstudio.gd").make([7,9,8][i])
+	register(24,1.071,-28.41,1)
+	var studio=preload("res://ausbau/wohnstudio.gd")
+	for i in 4:
+		var id=[7,8,11,9][i]
+		var u=[19.35,20.72,27.28,28.65][i]
+		var model=studio.make(id)
 		add_child(model)
-		model.position=Vector3(22.64+i*.34,1.158,-28.34)
-		model.rotation.y=.27*(1-i)
-		model.scale=Vector3.ONE*.225
+		model.position=Vector3(u,.088,-20.71)
+		model.rotation.y=PI
+		box(u,.047,-20.71,1.33,.082,1.08,W)
+		block(u,-20.71,1.33,1.08)
+		box(u,1.98,-20.46,1.32,.257,.056,K)
+		for d in [-.48,.48]: pole(u+d,2.966,-20.46,.014,1.73,"b89557")
+		signpost("%s · %d €"%studio.ITEMS[id-7],u,1.98,-20.495,.07,PI)
+	signpost("MÖBEL AN DER KASSE",24,2.07,-29.77,.135)
 	box(23.99,.637,-27.934,2.38,.38,.064,"183631")
 	signpost("WOHNSTUDIO   /   MÖBEL",23.99,.637,-27.895,.147)
 	for dx in [-1.04,1.04]:
@@ -659,3 +681,21 @@ func street_lighting():
 		light.position = Vector3(x, 3.5, 19)
 		add_child(light)
 		lights.append(light)
+
+func register(x,y,z,face):
+	# Batch the scanner, receipt printer and payment pad into the static shop mesh.
+	var u=x+face*.925
+	var m=preload("res://produkte/barista.gd").new(g.holder)
+	m.casing(Vector3(u,y+.098,z),Vector3(.326,.196,.275),.027,"252d32",.35)
+	box(u,y+.156,z+.139*face,.241,.021,.011,K)
+	box(u,y+.157,z+.182*face,.193,.006,.087,"fff6d8")
+	for j in 5: box(u,y+.161,z+(.15+j*.014)*face,.142,.002,.004,K)
+	var v=x-.48*face
+	box(v,y+.074,z,.17,.148,.176,K)
+	box(v,y+.214,z,.254,.166,.076,"324349")
+	box(v,y+.213,z+.04*face,.216,.127,.009,"101a1f")
+	box(v,y+.212,z+.046*face,.195,.006,.004,"ff4537",true)
+	box(x,y+.326,z+.012*face,.566,.322,.009,"1a4941")
+	pole(u-.26*face,y+.208,z,.043,.416,K)
+	box(u-.26*face,y+.484,z,.38,.16,.058,K)
+	signpost("KARTE  /  BAR",u-.26*face,y+.484,z+.033*face,.044,0 if face>0 else PI)
