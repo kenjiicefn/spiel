@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 50623896976,
+   "run_number": 295,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4ddb6e7bf9e931143cd74d55777955f79bcec78f",
+   "display_title": "Merge pull request #88 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T12:16:12Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50623889080,
+   "run_number": 294,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4cf24e97a370fe41c7031e0f89b7227aae25c9a7",
+   "display_title": "Merge pull request #87 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T12:16:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50623883460,
+   "run_number": 293,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c0a909582802e1ee3297cfcec7395d4f762a0a06",
+   "display_title": "Merge pull request #86 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T12:16:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50622279356,
    "run_number": 292,
    "head_branch": "team/interface",
@@ -564,70 +606,7 @@
     "expires_at": "2027-01-19T11:56:26Z",
     "created_at": "2026-12-20T11:56:30Z"
    }
-  },
-  {
-   "id": 50621698025,
-   "run_number": 271,
-   "head_branch": "team/spielsystem",
-   "head_sha": "bd70e79f48adb55225fcde0edafb651bbae0c5dd",
-   "display_title": "Freischaltung für Kartenbestellungen und Arbeitsweg zur Küche",
-   "created_at": "2026-12-20T11:54:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364097794,
-    "size_in_bytes": 45466390,
-    "expires_at": "2027-01-19T11:55:18Z",
-    "created_at": "2026-12-20T11:55:21Z"
-   }
-  },
-  {
-   "id": 50621698025,
-   "run_number": 271,
-   "head_branch": "team/spielsystem",
-   "head_sha": "bd70e79f48adb55225fcde0edafb651bbae0c5dd",
-   "display_title": "Freischaltung für Kartenbestellungen und Arbeitsweg zur Küche",
-   "created_at": "2026-12-20T11:54:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364760207,
-    "size_in_bytes": 45449384,
-    "expires_at": "2027-01-19T11:54:48Z",
-    "created_at": "2026-12-20T11:54:51Z"
-   }
-  },
-  {
-   "id": 50621689652,
-   "run_number": 270,
-   "head_branch": "team/spielsystem",
-   "head_sha": "bd70e79f48adb55225fcde0edafb651bbae0c5dd",
-   "display_title": "Freischaltung für Kartenbestellungen und Arbeitsweg zur Küche",
-   "created_at": "2026-12-20T11:54:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364138314,
-    "size_in_bytes": 45466391,
-    "expires_at": "2027-01-19T11:56:01Z",
-    "created_at": "2026-12-20T11:56:05Z"
-   }
   }
  ],
- "at": 1797768160467
+ "at": 1797768977419
 }
