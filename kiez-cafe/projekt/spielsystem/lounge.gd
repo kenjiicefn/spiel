@@ -115,9 +115,9 @@ static func active(s,second=false):
 	var list=stations(s)
 	if list.is_empty(): return []
 	var capacity=mini(4,list.size()*2)
-	var index=s.sold%(capacity+1)+int(second)
+	var index=(s.sold+s.get("lost",0))%(capacity+1)+int(second)
 	if index>=capacity: return []
-	var entry=list[(index+floori(s.sold/float(capacity+1))*2)%list.size()]
+	var entry=list[(index+floori((s.sold+s.get("lost",0))/float(capacity+1))*2)%list.size()]
 	if index<list.size(): return entry
 	var reverse=entry.duplicate()
 	reverse[2]=(reverse[2]+2)%4
@@ -132,7 +132,7 @@ static func item(s,slot):
 	return s.kiosk_tail[slot-2] if s.kiosk_tail.size()>slot-2 else -1
 
 static func number(s,slot=0):
-	return "%03d"%(101+(s.sold+slot)%899)
+	return "%03d"%(101+((s.sold+s.get("lost",0))+slot)%899)
 
 static func ready(s,ticket):
 	s.pickups.push_front([ticket,s.time+(7. if ticket.begins_with("P") else 3.8)])

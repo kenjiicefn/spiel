@@ -7,7 +7,9 @@ const WALL = Vector2(5.83,-8.5)
 const BOX = Vector2(3.2,-6.0)
 const LIFE = 180.0
 
+const Management=preload("res://spielsystem/management.gd")
 static func init(s):
+	Management.init(s)
 	preload("res://spielsystem/winter.gd").init(s)
 	preload("res://spielsystem/sauber.gd").init(s)
 	preload("res://ausbau/ausbau.gd").prepare(s)
@@ -79,6 +81,8 @@ static func review(s,perfect):
 	for i in 4: s.reviews[i+1]+=scores[i]
 
 static func close(s):
+	if s.get("settled",0)>=s.day: return
+	Management.close(s)
 	s.last_reviews=s.reviews.duplicate()
 	s.reviews.fill(0)
 	s.parallel_item=-1
@@ -97,7 +101,7 @@ static func admin_base(g):
 	var s=g.state
 	s.money=100000
 	s.day=100
-	s.xp_credit=Progress.threshold(75)
+	s.xp_credit=Progress.threshold(100)
 	s.skills.fill(1)
 	for i in 4: s.skills[12+i]=Progress.MASTER[i][2]
 	s.permits.fill(true)
@@ -110,7 +114,7 @@ static func admin_base(g):
 	s.crew.fill(2)
 	s.pantry.fill(250)
 	for key in ["level","oven","fast","bulk","tips","terrace","strings"]: s[key]=true
-	g.last_rank=75
+	g.last_rank=100
 	g.message("Testcafé  ·  Alle Geräte aktiv, Personal pausiert  ·  Ohne Speichern")
 
 # The code opens a furnished, unsaved demonstration. Ordinary saves never call this.
@@ -118,6 +122,9 @@ static func admin(g):
 	# All new counters, devices and applicants start at the highest level.
 	admin_base(g)
 	var s=g.state
+	s.network=255
+	s.training=5
+	s.manager=true
 	s.care=1
 	s.stars.fill(5)
 	preload("res://spielsystem/winter.gd").admin(s)
