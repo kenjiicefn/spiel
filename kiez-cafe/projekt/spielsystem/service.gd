@@ -8,6 +8,7 @@ const BOX = Vector2(3.2,-6.0)
 const LIFE = 180.0
 
 static func init(s):
+	preload("res://spielsystem/winter.gd").init(s)
 	preload("res://spielsystem/sauber.gd").init(s)
 	preload("res://ausbau/ausbau.gd").prepare(s)
 	if !s.has("wc_open"):
@@ -114,10 +115,12 @@ static func admin_base(g):
 
 # The code opens a furnished, unsaved demonstration. Ordinary saves never call this.
 static func admin(g):
+	# All new counters, devices and applicants start at the highest level.
 	admin_base(g)
 	var s=g.state
 	s.care=1
 	s.stars.fill(5)
+	preload("res://spielsystem/winter.gd").admin(s)
 	s.menu_tv=true
 	s.bath.fill(3)
 	s.extra=[
