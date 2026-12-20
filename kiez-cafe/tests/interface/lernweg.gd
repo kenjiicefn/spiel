@@ -1,0 +1,30 @@
+extends SceneTree
+func _initialize(): run.call_deferred()
+func run():
+	var g=load("res://game.tscn").instantiate()
+	root.add_child(g)
+	g.set_process(false)
+	g.start(false)
+	var h=g.screens.hints
+	var s=g.state
+	s.xp_credit=g.Progress.threshold(2)
+	h.step(g,.1)
+	assert("erstes Upgrade" in h.text[0])
+	g.menu("board")
+	g.screens.spend(3)
+	assert(g.page=="expand" and s.skills[3])
+	h.step(g,.1)
+	assert("Kontaktgrill" in h.text[0])
+	s.money=50
+	g.send(7)
+	g.resume()
+	h.step(g,.1)
+	assert(s.oven and s.guide_seen.first)
+	g.save()
+	g.start(false)
+	assert(g.state.guide_seen.first)
+	g.Service.admin(g)
+	h.step(g,.1)
+	assert(h.text.is_empty())
+	print("LERNWEG OK")
+	quit()
