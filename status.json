@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50671240556,
+   "run_number": 594,
+   "head_branch": "team/npc",
+   "head_sha": "1df3a321847c7a8358d3938e59e6ad2b251ce362",
+   "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
+   "created_at": "2026-12-20T19:43:04Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50671234667,
+   "run_number": 593,
+   "head_branch": "team/kern",
+   "head_sha": "fe3c0c93c8a19ebe8933212e674f6f98d3a2cf69",
+   "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
+   "created_at": "2026-12-20T19:43:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50671223955,
    "run_number": 592,
    "head_branch": "team/spielsystem",
    "head_sha": "459204a04b40f34fcc5d828d6b9ef122a98b4bb1",
    "display_title": "Kasse B mit eigenen Bons, Küchenaufträge für den Lift und Sicherheitsdienst",
    "created_at": "2026-12-20T19:42:55Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -621,51 +649,7 @@
     "expires_at": "2027-01-19T18:07:07Z",
     "created_at": "2026-12-20T18:07:11Z"
    }
-  },
-  {
-   "id": 50660527323,
-   "run_number": 568,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8ee7d1505c9d88c19cc7d4ddb4ed0bf0926c3af5",
-   "display_title": "Merge pull request #158 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T18:03:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.163",
-   "combined": true,
-   "file": {
-    "id": 17379867387,
-    "size_in_bytes": 45613496,
-    "expires_at": "2027-01-19T18:04:19Z",
-    "created_at": "2026-12-20T18:04:22Z"
-   }
-  },
-  {
-   "id": 50660527323,
-   "run_number": 568,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8ee7d1505c9d88c19cc7d4ddb4ed0bf0926c3af5",
-   "display_title": "Merge pull request #158 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T18:03:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.163",
-   "combined": false,
-   "file": {
-    "id": 17380455401,
-    "size_in_bytes": 45613051,
-    "expires_at": "2027-01-19T18:04:23Z",
-    "created_at": "2026-12-20T18:04:27Z"
-   }
   }
  ],
- "at": 1797795781734
+ "at": 1797795794191
 }
