@@ -100,6 +100,9 @@ var dish=-1
 var ticket=[]
 var card_page=0
 func open(name):
+	g.note.position=Vector2(350,764 if name=="desktop" else 716)
+	g.note.size=Vector2(740,40 if name=="desktop" else 58)
+	g.note.add_theme_font_size_override("font_size",17 if name=="desktop" else 20)
 	if name=="home": recipe_page=0
 	if name=="figur":
 		figur=preload("res://interface/figur.gd").new()
@@ -287,13 +290,13 @@ func front(name):
 			txt("WASD laufen   ·   Shift sprinten   ·   E benutzen\nM Cafébüro   ·   Tab Stadtplan   ·   Esc Pause", 92, 549, 442, 61, 17, MINT)
 			tab("Zurück", 92, 634, 428, 52, "pause" if g.playing else "home", GOLD)
 func shell(name):
-	box(56, 42, 1328, 715, "edf1f5", 10)
-	box(56, 42, 1328, 84, "142333", 9)
-	box(56, 90, 1328, 36, "142333", 0)
-	btn("Büro",77,60,92,47,g.menu.bind("desktop"),"205883",18)
-	box(83,122,1274,2,"649ece",0)
+	box(56, 42, 1328, 715, "f4f4ec", 10)
+	box(56, 42, 1328, 84, "133c35", 9)
+	box(56, 90, 1328, 36, "133c35", 0)
+	btn("Büro",77,60,92,47,g.menu.bind("desktop"),"286554",18)
+	box(83,122,1274,2,"93c7aa",0)
 	for i in TABS.size():
-		btn(LABELS[i], 177 + i * 127, 60, 124, 47, g.menu.bind(TABS[i]), "255e92" if name == TABS[i] else "142333", 18)
+		btn(LABELS[i], 177 + i * 127, 60, 124, 47, g.menu.bind(TABS[i]), "327365" if name == TABS[i] else "133c35", 18)
 	txt("%d €" % g.state.money, 1070, 58, 200, 47, 26, MINT, 2)
 	btn("×", 1302, 59, 50, 48, g.resume, "2a4e43", 29)
 func header(t, sub):
@@ -939,7 +942,7 @@ func landing():
 	btn("Einstellungen",65,621,226,48,g.menu.bind("options"),"e2ebe3",18)
 	btn("Beenden",301,621,167,48,g.quit,"e2ebe3",18)
 	box(66,703,397,1,"d9cdb9",0)
-	txt("0.9.7",66,724,92,42,16,"756455")
+	txt(str(ProjectSettings.get_setting("application/config/version")).trim_suffix("-test"),66,724,92,42,16,"756455")
 	tab("Admin",163,724,97,42,"admin","50473e")
 	btn("Update-ZIP öffnen",270,724,198,42,preload("res://kern/update.gd").select.bind(g),"50473e",16)
 
@@ -1082,70 +1085,80 @@ func career():
 
 func desktop():
 	var s=g.state
-	box(50,38,1340,732,"edf1f5",10)
-	box(50,38,1340,75,"142333",8)
-	box(50,94,1340,19,"142333",0)
-	app_icon(0,79,56,36)
-	txt("Cafébüro",130,50,175,48,25,PAPER)
-	txt(s.brand,305,53,491,44,19,"bfccdb")
-	desk_time=txt("",830,54,300,42,18,PAPER,2)
+	var pine="133c35"
+	var fog="f4f4ec"
+	box(37,30,1366,750,fog,24)
+	box(37,30,332,750,pine,24)
+	box(339,30,30,750,pine,0)
+	box(68,66,44,44,GOLD,14)
+	txt("K",68,65,44,44,27,INK,1)
+	txt("K I E Z   /   B Ü R O",125,65,215,44,17,PAPER)
+	var brand=txt(s.brand,68,124,269,51,29,PAPER)
+	brand.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	brand.clip_text=true
+	desk_time=txt("",69,175,264,30,18,MINT)
 	update_time()
-	btn("Zurück ins Café",1153,53,204,45,g.resume,"304559",17)
-	txt("Schicht %02d   /   Level %d"%[s.shift,P.rank(s)],86,136,347,54,28,INK)
-	if g.lesson.active:
-		txt("Probeschicht",704,143,212,37,18,GREEN,2)
-	else:
-		tab("Meine Karriere",467,140,225,45,"karriere",INK)
-		btn("Laden schließen" if s.open else ("Nächster Tag" if s.minute>=1200 else "Laden öffnen"),718,140,202,45,g.send.bind(11),"e2ebe3" if s.open else GREEN,17)
-	var sections=["BETRIEB","ENTWICKLUNG","EINRICHTUNG & STADT"]
-	for group in 3:
-		var y=205+group*176
-		txt(sections[group],88,y,548,30,15,"576879")
-		for col in 4:
-			var i=group*4+col
-			var x=87+col*212
-			var app=APPS[i]
-			var focus=g.lesson.active and i==1
-			box(x,y+39,201,125,"198465" if focus else "d6dfe7",8)
-			btn("",x+2,y+41,197,120,g.menu.bind(app[0]),PAPER)
-			box(x+15,y+53,33,33,["265680","23665c","805030"][group],7)
-			app_icon(i,x+20,y+58,23)
-			txt(app[1],x+15,y+88,181,35,20,"172c40")
-			txt(app[2],x+15,y+122,181,28,16,"586a7c")
-	box(959,143,395,581,INK,16)
-	txt("SCHICHT    /    KASSENBESTAND",986,165,338,30,16,MINT)
-	txt("%d €"%s.money,984,198,353,56,39,PAPER)
-	for j in 2:
-		var x=986+j*175
-		txt(["Umsatz","Ausgaben"][j],x,266,155,29,16,MINT)
-		txt("%d €"%[s.sales,s.expenses][j],x,294,158,39,22,PAPER)
-	txt("Schicht    ·    %d / 10 Gäste"%s.daily,986,350,345,33,18,PAPER)
-	meter(986,393,338,GOLD,s.daily/10.)
-	txt(P.status(s),986,417,346,32,18,PAPER)
-	meter(986,458,338,MINT,P.fraction(s))
+	box(68,226,266,1,"477268",0)
+	txt("SCHICHT    %02d"%s.shift,68,246,254,26,15,MINT)
+	txt("%d von 10 Gästen"%s.daily,68,278,266,40,23,PAPER)
+	meter(68,330,264,GOLD,s.daily/10.)
+	txt(P.status(s),68,360,269,37,17,PAPER)
+	meter(68,407,264,MINT,P.fraction(s))
 	if !g.lesson.active:
-		tab("Talente   ·   %d P."%P.points(s),985,491,160,47,"board",GOLD)
-		btn("Hauskarte",1157,491,167,47,house_menu,GREEN,18)
-	if !g.lesson.active and g.biz.has_method("shift_goal"):
-		var goal=g.biz.shift_goal(s)
-		txt("%s   %d / %d"%[goal[0],goal[1],goal[2]],500,202,421,36,17,GREEN,2)
-		txt("%d Ziele geschafft   ·   %s%d XP"%[goal[5],"+" if goal[3] else "Prämie +",goal[4]],500,378,421,36,17,GREEN,2)
-	var low=s.pantry.find(s.pantry.min())
-	status=txt(supply() if s.shipment>=0 else ("Wähle Einkauf und füge eine Hausröstung mit + hinzu." if g.lesson.active else "Kleinster Vorrat   ·   %s × %d"%[B.ING[low],s.pantry[low]]),988,562,331,70,17,MINT,0,true)
-	var missing=g.biz.missing(s,g.wanted())
-	if !g.lesson.active and s.shipment<0 and missing>=0 and s.stock[g.wanted()]==0:
-		if g.biz.has_method("needs_help") and g.biz.needs_help(s):
-			status.text=B.ING[missing]+" fehlt. Die Nachbarschaft hilft kostenlos."
-			btn("Notvorrat holen",988,651,336,49,g.send.bind(26),GOLD,18)
-		else:
-			status.text="%s fehlt   ·   Im Depot ab %d € ohne Versand."%[B.ING[missing],Shop.COSTS[3+missing]]
-			btn("Zum Depot",988,651,157,49,route.bind(8),GOLD,17)
-			tab("Bestellen",1155,651,169,49,"buy",GREEN)
-	elif s.shipment>=0 and !g.lesson.active:
-		btn("Route zum Lager" if g.carrying else "Zur Haustür",988,651,336,49,route.bind(14 if g.carrying else 12),GOLD,18)
+		tab("Meine Karriere",68,453,264,48,"karriere","27594e")
+		btn("Hauskarte",68,513,264,48,house_menu,"27594e",18)
+		tab("Talente   ·   %d P."%P.points(s),68,573,264,48,"board","27594e")
+		btn("Schicht beenden" if s.open else ("Nächster Tag" if s.minute>=1200 else "Laden öffnen"),68,692,264,54,g.send.bind(11),GOLD,18)
 	else:
-		btn("Einkauf öffnen",988,651,336,49,g.menu.bind("buy"),GREEN,18)
-
+		txt("Probeschicht",68,449,260,40,21,PAPER)
+		txt("Öffne den Einkauf und lege eine Hausröstung mit + in den Warenkorb.",68,500,254,130,18,MINT,0,true)
+	txt("Tagesübersicht",405,53,452,61,36,INK)
+	box(890,64,178,38,"dcebe1" if s.open else "f1dec8",19)
+	box(907,79,9,9,GREEN if s.open else "af552d",5)
+	txt("Geöffnet" if s.open else "Geschlossen",928,64,137,38,17,INK)
+	btn("Zurück ins Café",1153,56,211,52,g.resume,pine,18)
+	for i in 3:
+		var x=405+i*325
+		box(x,132,309,99,PAPER,14)
+		txt(["Kassenbestand","Umsatz heute","Ausgaben heute"][i],x+21,144,266,27,16,SOFT)
+		txt("%d €"%[s.money,s.sales,s.expenses][i],x+21,170,269,48,29,[INK,GREEN,"a14e2a"][i])
+	var goal=g.biz.shift_goal(s)
+	box(405,248,959,68,"e4ebe2",12)
+	txt("Schichtziel",424,257,142,24,15,GREEN)
+	txt(goal[0],424,279,310,30,19,INK)
+	meter(731,279,291,GREEN,float(goal[1])/maxi(1,goal[2]))
+	txt("%d / %d"%[goal[1],goal[2]],1034,259,92,46,19,INK,1)
+	txt("Erreicht" if goal[3] else "+%d XP"%goal[4],1140,259,199,46,19,GREEN,2)
+	for col in 3:
+		var x=405+col*325
+		txt(["BETRIEB","ENTWICKLUNG","EINRICHTUNG & STADT"][col],x+2,330,306,32,15,SOFT)
+		for row in 4:
+			var i=4*col+row
+			var y=371+row*73
+			var app=APPS[i]
+			btn("",x,y,309,64,g.menu.bind(app[0]),GOLD if g.lesson.active and i==1 else PAPER)
+			box(x+13,y+11,42,42,["236555","355775","9c5434"][col],12)
+			app_icon(i,x+22,y+20,24)
+			txt(app[1],x+69,y+5,200,30,19,INK)
+			txt(app[2],x+69,y+31,224,25,15,SOFT)
+			txt("›",x+275,y+9,22,44,24,SOFT,1)
+	box(405,674,959,76,"e3e8da",12)
+	var low=s.pantry.find(s.pantry.min())
+	var missing=g.biz.missing(s,g.wanted())
+	var urgent=s.shipment<0 and missing>=0 and s.stock[g.wanted()]==0 and !g.lesson.active
+	txt("Lieferung" if s.shipment>=0 else "Lagerbestand",426,679,465,26,15,GREEN)
+	status=txt(supply() if s.shipment>=0 else "Kleinster Vorrat   ·   %s × %d"%[B.ING[low],s.pantry[low]],426,706,534,35,17,INK)
+	if urgent and g.biz.needs_help(s):
+		status.text=B.ING[missing]+" fehlt. Die Nachbarschaft hilft kostenlos."
+		btn("Notvorrat holen",1090,689,253,47,g.send.bind(26),GREEN,18)
+	elif urgent:
+		status.text="%s fehlt   ·   Im Depot ab %d € ohne Versand."%[B.ING[missing],Shop.COSTS[3+missing]]
+		btn("Zum Depot",975,689,175,47,route.bind(8),GOLD,17)
+		tab("Bestellen",1161,689,182,47,"buy",GREEN)
+	elif s.shipment>=0 and !g.lesson.active:
+		btn("Route zum Lager" if g.carrying else "Zur Haustür",1090,689,253,47,route.bind(14 if g.carrying else 12),GREEN,18)
+	else:
+		tab("Einkauf öffnen",1090,689,253,47,"buy",GREEN)
 
 func check_admin(field):
 	if field.text=="KIEZ-088": g.Service.admin(g)
