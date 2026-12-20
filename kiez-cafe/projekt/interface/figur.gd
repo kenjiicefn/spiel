@@ -2,8 +2,9 @@ extends RefCounted
 
 # A profile belongs to this player, independent of the host's café save.
 const PATH="user://figur.cfg"
-const MODELS=[9,3,2,4,1,6,0,13]
-const CUTS=["Dutt","Lang & Schal","Kurz & Brille","Kurz & Bart","Dutt & Cap","Mütze & Brille","Mütze & Bart","Dutt & Ohrstecker"]
+const PROFILE_IDS=[9,3,2,4,1,6,0,13] # Keep saved proportions and the same stride across peers.
+const MODELS=[17,3,0,6,7,4,18,11]
+const CUTS=["Dutt","Locken","Bart & Brille","Kurz & Bart","Dutt & Cap","Mütze & Brille","Kurz","Ohrstecker"]
 const PALETTES=[
 	["542f24","744331","915637","b57352","cd906b","dda079","efbf99","f5d2ba"],
 	["201918","4a2d24","824632","be6e36","d5a467","e7cd99","a4a2a3","633457"],
@@ -46,7 +47,8 @@ func choose(ui,i,k):
 
 func make_model():
 	var avatar=preload("res://npc/person.gd").new()
-	avatar.build(MODELS[values[0]])
+	var shape=MODELS[values[0]]
+	avatar.build(PROFILE_IDS[values[0]],shape)
 	var cloth=avatar.fabric
 	var old_skin=cloth.get_shader_parameter("skin")
 	var old_hair=cloth.get_shader_parameter("hair")
@@ -56,9 +58,9 @@ func make_model():
 	for part in avatar.get_children():
 		if part is MeshInstance3D and part.material_override is StandardMaterial3D:
 			var paint=part.material_override.albedo_color
-			if paint.is_equal_approx(old_skin) or paint.is_equal_approx(old_hair):
+			if part.name=="Cloth" or paint.is_equal_approx(old_skin) or paint.is_equal_approx(old_hair):
 				part.material_override=part.material_override.duplicate()
-				part.material_override.albedo_color=skin if paint.is_equal_approx(old_skin) else hair
+				part.material_override.albedo_color=cloth.get_shader_parameter("coat") if part.name=="Cloth" else (skin if paint.is_equal_approx(old_skin) else hair)
 		if part is MultiMeshInstance3D:
 			var mesh=part.multimesh
 			for i in mesh.instance_count:
@@ -82,7 +84,7 @@ func accessories(avatar,shape_id):
 	var eye_height=1.498 if small else 1.64
 	var front=.119 if small else .139
 	for side in [-1,1]:
-		if values[6]>0 and shape_id%4!=2:
+		if values[6]>0 and shape_id%4!=0:
 			var metal=["","d9b685","283332","87452f"][values[6]]
 			var center=Vector3(side*.034,eye_height,front)
 			for j in 28:
@@ -114,7 +116,7 @@ func rotate(event):
 		model.get_viewport().render_target_update_mode=SubViewport.UPDATE_ONCE
 
 func details_page(ui):
-	var fixed=MODELS[values[0]]%4==2
+	var fixed=MODELS[values[0]] in [0,4]
 	ui.txt("Brille",659,319,165,44,19)
 	for j in 4:
 		ui.btn(["Ohne","Gold","Schwarz","Kupfer"][j],816+j*132,319,125,44,choose.bind(ui,6,j),ui.GREEN if values[6]==j else ui.PAPER,17,fixed)
