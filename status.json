@@ -33,7 +33,7 @@
    "head_sha": "306034782b77515c05a80b5672ce2c08c4b5bbdd",
    "display_title": "Merge pull request #155 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T17:53:59Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -691,5 +691,5 @@
    }
   }
  ],
- "at": 1797789257746
+ "at": 1797789273430
 }
