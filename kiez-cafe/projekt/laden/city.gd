@@ -266,6 +266,9 @@ func support(p):
 	return INF
 
 func allowed(p,clearance=0.):
+	if get("retail")!=null and get("retail").is_inside_tree():
+		if !get("retail").clear(p): return false
+		if p.x>300: return true
 	if wing.bath.has_method("landing"):
 		if p.x< -180: return wing.bath.landing(p)
 		if p.x>=6 and p.x<9.5 and p.y< -5 and p.y> -8.55: return false
@@ -311,13 +314,14 @@ func allowed(p,clearance=0.):
 	for id in fixed_nodes:
 		if clearance>=(.86 if id>=8 else .88): continue
 		var node=fixed_nodes[id]
-		if !node.has_meta("centre") or !(terrace.visible if id>=8 else wing.right.visible): continue
+		if !node.visible or !node.has_meta("centre") or !(terrace.visible if id>=8 else wing.right.visible): continue
 		if Build.inside(p-node.get_meta("centre"),node.get_meta("span")): return false
 	for obj in objects:
 		if obj.get_meta("placed",false) and p.distance_squared_to(Vector2(obj.position.x,obj.position.z))<.32: return false
 	for rect in extra_bounds:
 		if rect.has_point(p) and clearance<portable.get(rect,INF): return false
 	for node in furnishings:
+		if !node.visible: continue
 		var centre=node.get_meta("centre",Vector2(100,100))
 		if clearance<.88 and Build.inside(p-centre,node.get_meta("span",Vector2(.8,1.305))): return false
 	for r in walls:
@@ -474,7 +478,8 @@ func arrange(s,guests):
 		furnishings[j].set_meta("span",Build.span(s.table_rot[index]))
 		guests.angles[index]=angle
 		furnishings[j].set_meta("centre",point)
-		guests.TABLES[index]=point
+		furnishings[j].visible=!s.get("fixtures",{}).has(20006+index)
+		guests.TABLES[index]=point if furnishings[j].visible else Vector2.INF
 		guests.dishes[index].position=Vector3(point.x,.785,point.y)+Vector3(0,0,-.29).rotated(Vector3.UP,angle)
 
 var dry_rack=Node3D.new()
@@ -581,6 +586,7 @@ func sync_fixed(s,guests):
 	var plan=s.get("fixtures",{})
 	for i in pots.size():
 		var pot=pots[i]
+		pot.visible=!plan.has(30014+i)
 		var setting=plan.get(14+i,[pot.get_meta("home"),0])
 		pot.position=Vector3(setting[0].x,0,setting[0].y)
 		pot.rotation.y=setting[1]*PI/2.
@@ -595,6 +601,7 @@ func sync_fixed(s,guests):
 	b_center=plan.get(19,[bar_center+Vector2(2.8,0)])[0]
 	express_bar.position=Vector3(b_center.x-2.4,0,b_center.y+1)
 	var menu=plan.get(12,[Vector2(-.4,-4.47),0])
+	board_mount.visible=!plan.has(30012)
 	board_mount.position=Vector3(menu[0].x,2.88,menu[0].y)
 	board_mount.rotation.y=menu[1]*PI/2
 	for id in range(4,11):
@@ -618,5 +625,6 @@ func sync_fixed(s,guests):
 		node.rotation.y=angle
 		node.position=Vector3(target.x,0,target.y)-Vector3(origin.x,0,origin.y).rotated(Vector3.UP,angle)
 		guests.angles[id]=angle
-		guests.TABLES[id]=target
+		node.visible=!plan.has(30000+id)
+		guests.TABLES[id]=target if node.visible else Vector2.INF
 		guests.dishes[id].position=Vector3(target.x,.785,target.y)+Vector3(0,0,-.29).rotated(Vector3.UP,angle)
