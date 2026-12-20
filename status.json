@@ -627,49 +627,7 @@
     "expires_at": "2027-01-19T11:56:01Z",
     "created_at": "2026-12-20T11:56:05Z"
    }
-  },
-  {
-   "id": 50621686335,
-   "run_number": 269,
-   "head_branch": "team/ausbau",
-   "head_sha": "090fbdc303d8f5acb9ea9cb80f9cf262b1556297",
-   "display_title": "Leseküche, Lagerhalle, Team-WC, Robert-Dock und Scanner",
-   "created_at": "2026-12-20T11:54:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364172910,
-    "size_in_bytes": 45466390,
-    "expires_at": "2027-01-19T11:55:23Z",
-    "created_at": "2026-12-20T11:55:27Z"
-   }
-  },
-  {
-   "id": 50621686335,
-   "run_number": 269,
-   "head_branch": "team/ausbau",
-   "head_sha": "090fbdc303d8f5acb9ea9cb80f9cf262b1556297",
-   "display_title": "Leseküche, Lagerhalle, Team-WC, Robert-Dock und Scanner",
-   "created_at": "2026-12-20T11:54:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364282570,
-    "size_in_bytes": 45455399,
-    "expires_at": "2027-01-19T11:55:00Z",
-    "created_at": "2026-12-20T11:55:04Z"
-   }
   }
  ],
- "at": 1797768145119
+ "at": 1797768160467
 }
