@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50644020861,
+   "run_number": 440,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b4a994bcff3a3d121215d7a06f49776768daa95d",
+   "display_title": "Merge pull request #120 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T15:29:20Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50643896528,
    "run_number": 439,
    "head_branch": "team/npc",
@@ -61,12 +75,42 @@
    "head_sha": "14a4477359da985b469f3bd4eac6d3ab3f29b65e",
    "display_title": "Bedienpunkte und Warenübergabe mit der Theke versetzen",
    "created_at": "2026-12-20T15:28:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.32",
+   "combined": true,
+   "file": {
+    "id": 17373028829,
+    "size_in_bytes": 45536317,
+    "expires_at": "2027-01-19T15:29:13Z",
+    "created_at": "2026-12-20T15:29:17Z"
+   }
+  },
+  {
+   "id": 50643890994,
+   "run_number": 437,
+   "head_branch": "team/kern",
+   "head_sha": "14a4477359da985b469f3bd4eac6d3ab3f29b65e",
+   "display_title": "Bedienpunkte und Warenübergabe mit der Theke versetzen",
+   "created_at": "2026-12-20T15:28:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.32",
+   "combined": false,
+   "file": {
+    "id": 17373670430,
+    "size_in_bytes": 45535684,
+    "expires_at": "2027-01-19T15:28:40Z",
+    "created_at": "2026-12-20T15:28:44Z"
+   }
   },
   {
    "id": 50643886633,
@@ -75,12 +119,20 @@
    "head_sha": "14a4477359da985b469f3bd4eac6d3ab3f29b65e",
    "display_title": "Bedienpunkte und Warenübergabe mit der Theke versetzen",
    "created_at": "2026-12-20T15:27:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.31",
+   "combined": true,
+   "file": {
+    "id": 17373700453,
+    "size_in_bytes": 45536316,
+    "expires_at": "2027-01-19T15:29:06Z",
+    "created_at": "2026-12-20T15:29:10Z"
+   }
   },
   {
    "id": 50643885546,
@@ -89,12 +141,42 @@
    "head_sha": "f6bc8b4818ab2561478e098ac10e0c654f857e05",
    "display_title": "Terrassenschirme mit Lichterkranz und einzeln beweglichen Tischgruppen",
    "created_at": "2026-12-20T15:27:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.30",
+   "combined": true,
+   "file": {
+    "id": 17373347544,
+    "size_in_bytes": 45536316,
+    "expires_at": "2027-01-19T15:29:06Z",
+    "created_at": "2026-12-20T15:29:10Z"
+   }
+  },
+  {
+   "id": 50643885546,
+   "run_number": 435,
+   "head_branch": "team/stadt",
+   "head_sha": "f6bc8b4818ab2561478e098ac10e0c654f857e05",
+   "display_title": "Terrassenschirme mit Lichterkranz und einzeln beweglichen Tischgruppen",
+   "created_at": "2026-12-20T15:27:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.30",
+   "combined": false,
+   "file": {
+    "id": 17372722952,
+    "size_in_bytes": 45535622,
+    "expires_at": "2027-01-19T15:28:43Z",
+    "created_at": "2026-12-20T15:28:47Z"
+   }
   },
   {
    "id": 50643879944,
@@ -103,12 +185,20 @@
    "head_sha": "f6bc8b4818ab2561478e098ac10e0c654f857e05",
    "display_title": "Terrassenschirme mit Lichterkranz und einzeln beweglichen Tischgruppen",
    "created_at": "2026-12-20T15:27:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.29",
+   "combined": true,
+   "file": {
+    "id": 17373073601,
+    "size_in_bytes": 45536315,
+    "expires_at": "2027-01-19T15:29:03Z",
+    "created_at": "2026-12-20T15:29:08Z"
+   }
   },
   {
    "id": 50643751664,
@@ -731,29 +821,7 @@
     "expires_at": "2027-01-19T15:17:29Z",
     "created_at": "2026-12-20T15:17:33Z"
    }
-  },
-  {
-   "id": 50642678008,
-   "run_number": 415,
-   "head_branch": "team/interface",
-   "head_sha": "908c6541ad85b819529b6a66923eb2f038272c58",
-   "display_title": "Büro mit übersichtlicher Schichtzentrale und klar getrennten Arbeitsb…",
-   "created_at": "2026-12-20T15:16:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17373046525,
-    "size_in_bytes": 45522764,
-    "expires_at": "2027-01-19T15:17:56Z",
-    "created_at": "2026-12-20T15:17:59Z"
-   }
   }
  ],
- "at": 1797780512641
+ "at": 1797780565052
 }
