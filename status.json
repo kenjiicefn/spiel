@@ -15,12 +15,42 @@
    "head_sha": "eeea0107700eb8da8db85526657e76289bf8ecbe",
    "display_title": "Café-PC neu aufgebaut mit Aufgabennavigation, Suche und 3D-Detailansichten",
    "created_at": "2026-12-20T20:15:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.224",
+   "combined": true,
+   "file": {
+    "id": 17385217702,
+    "size_in_bytes": 45667145,
+    "expires_at": "2027-01-19T20:16:38Z",
+    "created_at": "2026-12-20T20:16:41Z"
+   }
+  },
+  {
+   "id": 50674614458,
+   "run_number": 629,
+   "head_branch": "team/interface",
+   "head_sha": "eeea0107700eb8da8db85526657e76289bf8ecbe",
+   "display_title": "Café-PC neu aufgebaut mit Aufgabennavigation, Suche und 3D-Detailansichten",
+   "created_at": "2026-12-20T20:15:38Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.224",
+   "combined": false,
+   "file": {
+    "id": 17385806762,
+    "size_in_bytes": 45666880,
+    "expires_at": "2027-01-19T20:16:16Z",
+    "created_at": "2026-12-20T20:16:19Z"
+   }
   },
   {
    "id": 50674608421,
@@ -397,51 +427,7 @@
     "login": "lukaswensauer-alt"
    },
    "common": true
-  },
-  {
-   "id": 50672362743,
-   "run_number": 612,
-   "head_branch": "team/stadt",
-   "head_sha": "9d802f079d2a1d2f96314386784bc093dd161768",
-   "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
-   "created_at": "2026-12-20T19:54:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.207",
-   "combined": true,
-   "file": {
-    "id": 17385045582,
-    "size_in_bytes": 45645303,
-    "expires_at": "2027-01-19T19:55:52Z",
-    "created_at": "2026-12-20T19:55:55Z"
-   }
-  },
-  {
-   "id": 50672362743,
-   "run_number": 612,
-   "head_branch": "team/stadt",
-   "head_sha": "9d802f079d2a1d2f96314386784bc093dd161768",
-   "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
-   "created_at": "2026-12-20T19:54:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.207",
-   "combined": false,
-   "file": {
-    "id": 17385140202,
-    "size_in_bytes": 45616969,
-    "expires_at": "2027-01-19T19:55:05Z",
-    "created_at": "2026-12-20T19:55:09Z"
-   }
   }
  ],
- "at": 1797797761357
+ "at": 1797797817309
 }
