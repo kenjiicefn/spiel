@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50612340439,
+   "run_number": 168,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b1ca4429f6c715806f0cfc928c3354fc184599b3",
+   "display_title": "Merge pull request #49 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T10:17:07Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50612320834,
+   "run_number": 167,
+   "head_branch": "team/interface",
+   "head_sha": "c230166b59965ce6a0850175bdbb1ef895d37718",
+   "display_title": "Schichtplanung, Bewerber und Winterkarte im Cafébüro",
+   "created_at": "2026-12-20T10:16:56Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50612315679,
    "run_number": 166,
    "head_branch": "team/interface",
    "head_sha": "c230166b59965ce6a0850175bdbb1ef895d37718",
    "display_title": "Schichtplanung, Bewerber und Winterkarte im Cafébüro",
    "created_at": "2026-12-20T10:16:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "b36c503e57ad71f546aea330a1a044b11b219922",
    "display_title": "Tischkarten, mobile Arbeitsplätze und Lesepausen für Gäste",
    "created_at": "2026-12-20T10:16:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -89,12 +117,40 @@
    "head_sha": "a8f21249312a23aa22c1a8d1456517969360ea60",
    "display_title": "Advent am Marktplatz und freischaltbare Cafébeleuchtung",
    "created_at": "2026-12-20T10:15:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360800950,
+    "size_in_bytes": 45381355,
+    "expires_at": "2027-01-19T10:16:51Z",
+    "created_at": "2026-12-20T10:16:55Z"
+   }
+  },
+  {
+   "id": 50612212537,
+   "run_number": 162,
+   "head_branch": "team/stadt",
+   "head_sha": "a8f21249312a23aa22c1a8d1456517969360ea60",
+   "display_title": "Advent am Marktplatz und freischaltbare Cafébeleuchtung",
+   "created_at": "2026-12-20T10:15:48Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17359988041,
+    "size_in_bytes": 45374118,
+    "expires_at": "2027-01-19T10:16:30Z",
+    "created_at": "2026-12-20T10:16:35Z"
+   }
   },
   {
    "id": 50612209192,
@@ -103,12 +159,19 @@
    "head_sha": "a8f21249312a23aa22c1a8d1456517969360ea60",
    "display_title": "Advent am Marktplatz und freischaltbare Cafébeleuchtung",
    "created_at": "2026-12-20T10:15:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360467232,
+    "size_in_bytes": 45381355,
+    "expires_at": "2027-01-19T10:16:51Z",
+    "created_at": "2026-12-20T10:16:55Z"
+   }
   },
   {
    "id": 50612020396,
@@ -641,49 +704,7 @@
     "expires_at": "2027-01-19T00:35:47Z",
     "created_at": "2026-12-20T00:35:51Z"
    }
-  },
-  {
-   "id": 50559677164,
-   "run_number": 142,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f0615af021c5647f39ff407f7d97938932b0557f",
-   "display_title": "Merge pull request #43 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T00:30:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17339145222,
-    "size_in_bytes": 45363539,
-    "expires_at": "2027-01-19T00:31:45Z",
-    "created_at": "2026-12-20T00:31:49Z"
-   }
-  },
-  {
-   "id": 50559677164,
-   "run_number": 142,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f0615af021c5647f39ff407f7d97938932b0557f",
-   "display_title": "Merge pull request #43 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T00:30:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17338950532,
-    "size_in_bytes": 45363155,
-    "expires_at": "2027-01-19T00:31:38Z",
-    "created_at": "2026-12-20T00:31:42Z"
-   }
   }
  ],
- "at": 1797761816683
+ "at": 1797761830818
 }
