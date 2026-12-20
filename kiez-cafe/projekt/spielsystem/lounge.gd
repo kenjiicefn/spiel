@@ -1,5 +1,6 @@
 extends RefCounted
 
+const W=preload("res://spielsystem/winter.gd")
 const Desk=preload("res://laden/arbeitsplatz.gd")
 const Catalog=preload("res://spielsystem/sortiment.gd")
 const GOLD="dbab63"
@@ -191,7 +192,10 @@ static func update(g):
 
 static func purchase(g,id,peer,position):
 	var s=g.state
-	if !g.host or !s.open or !Catalog.available(s).has(id): return false
+	if !g.host or !s.open: return false
+	if id>=20:
+		if !W.available(s,id-20) or W.missing(s,id-20)>=0: return false
+	elif !Catalog.available(s).has(id): return false
 	if peer==1 and s.snack_until>s.time: return false
 	if peer!=1 and g.terminal_orders.get(peer,0.)>s.time: return false
 	var nearby=false
@@ -200,14 +204,19 @@ static func purchase(g,id,peer,position):
 			nearby=true
 			break
 	if !nearby: return false
-	var price=g.biz.income(s,id)
-	if s.stock[id]<=0 or s.money<price: return false
+	var price=W.MENU[id-20][3] if id>=20 else g.biz.income(s,id)
+	if (id<20 and s.stock[id]<=0) or s.money<price: return false
 	s.snack_id=1+s.snack_id%99
 	ready(s,"P%02d"%s.snack_id)
 	g.biz.charge(s,price)
-	s.stock[id]-=1
-	g.Service.consume(s,id,1)
-	if id>=2: s.selects[id]=maxi(0,s.selects[id]-1)
+	if id>=20:
+		W.use(s,id-20)
+		var dish=W.MENU[id-20]
+		s.winter.receipt=dish[0]+"  ·  "+W.ING[dish[2][-1]]+"  ·  %d €"%price
+	else:
+		s.stock[id]-=1
+		g.Service.consume(s,id,1)
+		if id>=2: s.selects[id]=maxi(0,s.selects[id]-1)
 	if peer==1: s.snack_until=s.time+90.
 	else: g.terminal_orders[peer]=s.time+90.
 	return true
@@ -218,14 +227,24 @@ static func snack(g,id):
 		return
 	if !purchase(g,id,1,g.pos): return
 	g.resume()
-	g.message("P%02d   ·   %s   ·   90 Sekunden schneller"%[g.state.snack_id,g.FOOD[id]])
+	g.message("P%02d   ·   %s   ·   90 Sekunden schneller"%[g.state.snack_id,title(g,id)])
+
+static func title(g,id):
+	return W.MENU[id-20][0] if id>=20 else g.FOOD[id]
+
+static func portion(s,id):
+	if id<20: return s.stock[id]
+	return int(W.missing(s,id-20)<0)
+
+static func cost(g,id):
+	return W.MENU[id-20][3] if id>=20 else g.biz.income(g.state,id)
 
 const GROUPS=[
 	["Kaffee & Drinks",[0,1,16,17]],
 	["Süßes",[2,4,5,6,7]],
 	["Eis & Waffeln",[10,11,12,13]],
 	["Brot & Snacks",[3,8,9,14,15]],
-	["Panini",[18,19]]]
+	["Panini",[18,19]],["Winterbar",[20,21,25,26,27]],["Dessert & Eis",[22,23,24,28,29]]]
 
 static func choose(ui,category,id):
 	ui.category=category
@@ -236,16 +255,18 @@ static func page(ui):
 	var g=ui.g
 	var s=g.state
 	var items=Catalog.available(s)
+	for k in W.MENU.size():
+		if W.available(s,k): items.append(20+k)
 	if ui.dish not in items:
 		ui.dish=items[0]
 		for item in items:
-			if s.stock[item]>0:
+			if portion(s,item)>0:
 				ui.dish=item
 				break
 		for i in GROUPS.size():
 			if ui.dish in GROUPS[i][1]: ui.category=i
 	var selected=ui.dish
-	var total=g.biz.income(s,selected)
+	var total=cost(g,selected)
 	ui.box(82,42,1276,715,"503427",12)
 	ui.box(92,52,1256,695,"213e35",8)
 	ui.box(124,133,1191,2,"c49862",0)
@@ -257,10 +278,10 @@ static func page(ui):
 		var ids=GROUPS[i][1].filter(func(j): return j in items)
 		var first=-1 if ids.is_empty() else ids[0]
 		for item in ids:
-			if s.stock[item]>0:
+			if portion(s,item)>0:
 				first=item
 				break
-		ui.btn(GROUPS[i][0],124+i*241,151,228,52,choose.bind(ui,i,first),ui.GOLD if i==ui.category else "284c46",19,first<0)
+		ui.btn(GROUPS[i][0],124+i*171,151,164,52,choose.bind(ui,i,first),ui.GOLD if i==ui.category else "284c46",16,first<0)
 	ui.box(124,228,558,487,ui.BG,20)
 	ui.txt(GROUPS[ui.category][0],152,245,449,53,30)
 	var row=0
@@ -269,21 +290,26 @@ static func page(ui):
 		var y=313+row*77
 		var current=id==selected
 		ui.btn("",147,y,511,68,choose.bind(ui,ui.category,id),ui.GREEN if current else ui.PAPER)
-		ui.txt(g.FOOD[id],166,y+2,350,37,21,ui.PAPER if current else ui.INK)
-		ui.txt("%d verfügbar"%s.stock[id] if s.stock[id] else "Ausverkauft",167,y+34,304,29,15,ui.MINT if current else ui.SOFT)
-		ui.txt("%d €"%g.biz.income(s,id),525,y+9,110,47,22,ui.GOLD if current else ui.GREEN,2)
+		ui.txt(title(g,id),166,y+2,350,37,21,ui.PAPER if current else ui.INK)
+		ui.txt("%d verfügbar"%portion(s,id) if portion(s,id) else "Ausverkauft",167,y+34,304,29,15,ui.MINT if current else ui.SOFT)
+		ui.txt("%d €"%cost(g,id),525,y+9,110,47,22,ui.GOLD if current else ui.GREEN,2)
 		row+=1
 	ui.box(705,228,610,487,ui.PAPER,5)
 	for notch in 38: ui.box(714+notch*16,710,8,9,"213e35",4)
 	ui.box(738,595,544,2,"dfcfb3",0)
 	ui.box(722,243,576,237,"e6d9bf",15)
 	ui.showroom(selected,true)
-	ui.txt(g.FOOD[selected],738,486,416,58,32)
+	ui.txt(title(g,selected),738,486,416,58,32)
 	ui.txt("%d €"%total,1123,488,150,55,29,ui.GREEN,2)
-	ui.txt("Eine Portion  /  90 Sekunden lang 20 % schneller",739,544,546,42,18,ui.SOFT)
+	var caption="Eine Portion  /  90 Sekunden lang 20 % schneller"
+	if selected>=20:
+		var ingredients=[]
+		for k in W.MENU[selected-20][2]: ingredients.append(W.ING[k])
+		caption=" + ".join(ingredients)+"   ·   90 s Laufbonus"
+	ui.txt(caption,739,544,546,42,17,ui.SOFT)
 	var reason=""
 	if !s.open: reason="Café geschlossen"
-	elif !s.stock[selected]: reason="Ausverkauft"
+	elif !portion(s,selected): reason=W.ING[W.missing(s,selected-20)]+" fehlt" if selected>=20 else "Ausverkauft"
 	elif s.money<total: reason="Guthaben zu niedrig"
 	elif (s.snack_until if g.host else g.guest_bonus_until)>s.time: reason="Laufbonus aktiv"
 	ui.btn("Für %d € bestellen"%total if reason=="" else reason,738,613,544,70,snack.bind(g,selected),ui.GREEN,22,reason!="")
