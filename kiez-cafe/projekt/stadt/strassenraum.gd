@@ -366,7 +366,16 @@ func vehicle(i):
 	var car=load("res://stadt/atelier/%d.scn"%(i%8)).instantiate()
 	add_child(car)
 	cars.append(car)
-	wheels.append([car.get_node("Axle0"),car.get_node("Axle1")])
+	var pair=[]
+	for axis in ["Axle0","Axle1"]:
+		var rims=car.get_node(axis)
+		var pivot=Node3D.new()
+		pivot.transform=rims.transform
+		car.add_child(pivot)
+		rims.reparent(pivot,false)
+		rims.transform=Transform3D.IDENTITY
+		pair.append(pivot)
+	wheels.append(pair)
 	preload("res://kern/crafts.gd").new(car).shade(0,0,6.6,3.8,-.055)
 	car.rotation.y = 0 if i % 2 else PI
 	car.scale = Vector3.ONE * (0.93 + 0.043 * (i % 4))
