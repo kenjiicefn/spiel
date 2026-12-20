@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50642847518,
+   "run_number": 420,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5533f7f8e0efa401f376c7427cc95b5d48656316",
+   "display_title": "Merge pull request #114 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T15:18:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50642791826,
    "run_number": 419,
    "head_branch": "team/npc",
@@ -61,12 +75,42 @@
    "head_sha": "908c6541ad85b819529b6a66923eb2f038272c58",
    "display_title": "Cafébüro mit Tagesübersicht und dynamischer Version",
    "created_at": "2026-12-20T15:16:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.12",
+   "combined": true,
+   "file": {
+    "id": 17372338056,
+    "size_in_bytes": 45522768,
+    "expires_at": "2027-01-19T15:18:13Z",
+    "created_at": "2026-12-20T15:18:17Z"
+   }
+  },
+  {
+   "id": 50642683087,
+   "run_number": 417,
+   "head_branch": "team/interface",
+   "head_sha": "908c6541ad85b819529b6a66923eb2f038272c58",
+   "display_title": "Cafébüro mit Tagesübersicht und dynamischer Version",
+   "created_at": "2026-12-20T15:16:52Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.12",
+   "combined": false,
+   "file": {
+    "id": 17373195282,
+    "size_in_bytes": 45522323,
+    "expires_at": "2027-01-19T15:17:36Z",
+    "created_at": "2026-12-20T15:17:41Z"
+   }
   },
   {
    "id": 50642681626,
@@ -665,51 +709,7 @@
     "expires_at": "2027-01-19T14:39:26Z",
     "created_at": "2026-12-20T14:39:30Z"
    }
-  },
-  {
-   "id": 50638413627,
-   "run_number": 396,
-   "head_branch": "team/spielsystem",
-   "head_sha": "dc6f3b6f97a050f38d8d99155a3fb1ea991b1c22",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:36:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17371575137,
-    "size_in_bytes": 45516171,
-    "expires_at": "2027-01-19T14:38:06Z",
-    "created_at": "2026-12-20T14:38:10Z"
-   }
-  },
-  {
-   "id": 50638413627,
-   "run_number": 396,
-   "head_branch": "team/spielsystem",
-   "head_sha": "dc6f3b6f97a050f38d8d99155a3fb1ea991b1c22",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:36:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": false,
-   "file": {
-    "id": 17371361235,
-    "size_in_bytes": 45494809,
-    "expires_at": "2027-01-19T14:37:30Z",
-    "created_at": "2026-12-20T14:37:33Z"
-   }
   }
  ],
- "at": 1797779897915
+ "at": 1797779913858
 }
