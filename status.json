@@ -33,7 +33,7 @@
    "head_sha": "0b54c00ed037ab1dde81769a8c8c642c1379859d",
    "display_title": "Kuchenvitrine anhand der freigeschalteten Rezepte bestücken",
    "created_at": "2026-12-20T10:40:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,40 @@
    "head_sha": "0652dee0dc2e121994b224b9e2b7a1aebc16f524",
    "display_title": "Augen, Atmung und Oberflächen in der 3D-Ansicht verfeinern",
    "created_at": "2026-12-20T10:39:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17361596364,
+    "size_in_bytes": 45417220,
+    "expires_at": "2027-01-19T10:40:22Z",
+    "created_at": "2026-12-20T10:40:26Z"
+   }
+  },
+  {
+   "id": 50614483271,
+   "run_number": 206,
+   "head_branch": "team/kern",
+   "head_sha": "0652dee0dc2e121994b224b9e2b7a1aebc16f524",
+   "display_title": "Augen, Atmung und Oberflächen in der 3D-Ansicht verfeinern",
+   "created_at": "2026-12-20T10:39:20Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17361721052,
+    "size_in_bytes": 45416775,
+    "expires_at": "2027-01-19T10:39:51Z",
+    "created_at": "2026-12-20T10:39:54Z"
+   }
   },
   {
    "id": 50614479099,
@@ -741,5 +769,5 @@
    "common": true
   }
  ],
- "at": 1797763219103
+ "at": 1797763234919
 }
