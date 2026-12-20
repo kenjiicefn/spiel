@@ -316,7 +316,12 @@ func security_event(s,kind,items):
 	if !s.has("safety_stats"): s.safety_stats=[0,0,0]
 	s.safety_visit=visit
 	s.safety_until=s.time+4.
-	if s.get("security",0)>=kind and s.get("guard_active",true):
+	var scanned=s.get("exit_scan",false)
+	if scanned:
+		s.scan_until=s.time+4.
+		s.scan_count=s.get("scan_count",0)+1
+		log_guard(s,"Ausgang · Ware ohne Bon" if kind==1 else "Ausgang · Zahlung offen")
+	if s.get("security",0)>=(1 if scanned else kind) and s.get("guard_active",true):
 		s.safety_stats[0]+=1
 		log_guard(s,"Ausgabe · Abholung in Ruhe geklärt" if kind==1 else "Kasse · Zahlung nach Rückfrage bestätigt")
 		g.message(s.safety_news)

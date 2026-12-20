@@ -158,6 +158,13 @@ static func admin(g):
 	s.district=127
 	s.interior=31
 	s.security=2
+	s.exit_scan=true
+	# Ceiling anchors, yaw and tilt in radians.
+	s.cctv=[
+		[Vector2(0,4.9),0.,-.48],[Vector2(3,-10.4),0.,-.54],
+		[Vector2(-4.9,-3.9),-2.4,-.54],[Vector2(4.9,-3.6),2.45,-.58],
+		[Vector2(10.9,4.8),.67,-.56],[Vector2(7,-3.8),-2.6,-.54],
+		[Vector2(1,-6.1),-.6,-.75],[Vector2(4.9,-20.3),2.86,-.52]]
 	s.reviews=[1,5,5,5,5]
 	s.stars_total=5
 	s.ratings=1
