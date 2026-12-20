@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50644041061,
+   "run_number": 441,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "6b74efb505c94a674f1d10f39a207b3483983caf",
+   "display_title": "Merge pull request #121 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T15:29:31Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50644020861,
    "run_number": 440,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "b4a994bcff3a3d121215d7a06f49776768daa95d",
    "display_title": "Merge pull request #120 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T15:29:20Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +61,42 @@
    "head_sha": "9876dbeb666fee134cc6f2d6164e0aadacfc5f9e",
    "display_title": "Auslage der fertigen 3D-Portionen folgt der Theke",
    "created_at": "2026-12-20T15:28:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.34",
+   "combined": true,
+   "file": {
+    "id": 17373575911,
+    "size_in_bytes": 45536316,
+    "expires_at": "2027-01-19T15:29:18Z",
+    "created_at": "2026-12-20T15:29:22Z"
+   }
+  },
+  {
+   "id": 50643896528,
+   "run_number": 439,
+   "head_branch": "team/npc",
+   "head_sha": "9876dbeb666fee134cc6f2d6164e0aadacfc5f9e",
+   "display_title": "Auslage der fertigen 3D-Portionen folgt der Theke",
+   "created_at": "2026-12-20T15:28:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.34",
+   "combined": false,
+   "file": {
+    "id": 17373496672,
+    "size_in_bytes": 45535591,
+    "expires_at": "2027-01-19T15:28:40Z",
+    "created_at": "2026-12-20T15:28:43Z"
+   }
   },
   {
    "id": 50643892747,
@@ -61,12 +105,20 @@
    "head_sha": "9876dbeb666fee134cc6f2d6164e0aadacfc5f9e",
    "display_title": "Auslage der fertigen 3D-Portionen folgt der Theke",
    "created_at": "2026-12-20T15:28:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.33",
+   "combined": true,
+   "file": {
+    "id": 17373680323,
+    "size_in_bytes": 45536315,
+    "expires_at": "2027-01-19T15:29:27Z",
+    "created_at": "2026-12-20T15:29:31Z"
+   }
   },
   {
    "id": 50643890994,
@@ -733,95 +785,7 @@
     "expires_at": "2027-01-19T15:18:57Z",
     "created_at": "2026-12-20T15:19:01Z"
    }
-  },
-  {
-   "id": 50642683087,
-   "run_number": 417,
-   "head_branch": "team/interface",
-   "head_sha": "908c6541ad85b819529b6a66923eb2f038272c58",
-   "display_title": "Cafébüro mit Tagesübersicht und dynamischer Version",
-   "created_at": "2026-12-20T15:16:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.12",
-   "combined": true,
-   "file": {
-    "id": 17372338056,
-    "size_in_bytes": 45522768,
-    "expires_at": "2027-01-19T15:18:13Z",
-    "created_at": "2026-12-20T15:18:17Z"
-   }
-  },
-  {
-   "id": 50642683087,
-   "run_number": 417,
-   "head_branch": "team/interface",
-   "head_sha": "908c6541ad85b819529b6a66923eb2f038272c58",
-   "display_title": "Cafébüro mit Tagesübersicht und dynamischer Version",
-   "created_at": "2026-12-20T15:16:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.12",
-   "combined": false,
-   "file": {
-    "id": 17373195282,
-    "size_in_bytes": 45522323,
-    "expires_at": "2027-01-19T15:17:36Z",
-    "created_at": "2026-12-20T15:17:41Z"
-   }
-  },
-  {
-   "id": 50642681626,
-   "run_number": 416,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c2a388e38cb0d36832c79ae57bb70f3b4800b419",
-   "display_title": "Merge pull request #113 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T15:16:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.11",
-   "combined": true,
-   "file": {
-    "id": 17372274870,
-    "size_in_bytes": 45522767,
-    "expires_at": "2027-01-19T15:17:59Z",
-    "created_at": "2026-12-20T15:18:03Z"
-   }
-  },
-  {
-   "id": 50642681626,
-   "run_number": 416,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c2a388e38cb0d36832c79ae57bb70f3b4800b419",
-   "display_title": "Merge pull request #113 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T15:16:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.11",
-   "combined": false,
-   "file": {
-    "id": 17373100531,
-    "size_in_bytes": 45521739,
-    "expires_at": "2027-01-19T15:17:29Z",
-    "created_at": "2026-12-20T15:17:33Z"
-   }
   }
  ],
- "at": 1797780565052
+ "at": 1797780581361
 }
