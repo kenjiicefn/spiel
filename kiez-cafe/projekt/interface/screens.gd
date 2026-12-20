@@ -151,9 +151,16 @@ func winter_select(i,r):
 var selected_machine=0
 var site_message=""
 func s_management(): return g.state.has("network")
+var handbook=preload("res://interface/handbuch.gd").new()
+func help_back():
+	g.menu(g.previous if g.playing else "home")
+
 func refresh():
 	clear()
 	var name = g.page
+	if name=="handbook":
+		handbook.show(self)
+		return
 	if name == "": return
 	signature=key()
 	if name=="viertel" and g.state.has("district"):
@@ -932,6 +939,7 @@ func backdrop():
 
 func landing():
 	backdrop()
+	tab("Anleitung & Suche   ·   F2",842,52,284,54,"handbook","20473e")
 	tab("Meine Figur",1145,52,232,54,"figur",INK)
 	box(0,0,532,810,"fcf7ed",0)
 	box(0,0,10,810,"b14b2d",0)
@@ -1117,6 +1125,7 @@ func desktop():
 	txt(P.status(s),68,360,269,37,17,PAPER)
 	meter(68,407,264,MINT,P.fraction(s))
 	if !g.lesson.active:
+		tab("Hilfe & Suche   ·   F2",68,633,264,48,"handbook","27594e")
 		tab("Meine Karriere",68,453,264,48,"karriere","27594e")
 		btn("Hauskarte",68,513,264,48,house_menu,"27594e",18)
 		tab("Talente   ·   %d P."%P.points(s),68,573,264,48,"board","27594e")
