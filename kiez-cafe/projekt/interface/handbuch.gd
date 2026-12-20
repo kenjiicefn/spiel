@@ -19,6 +19,10 @@ const TOPICS=[
 	["Teamrechte","M  /  Personal  /  Teamrechte","Der Host vergibt Einkauf, Personal und Bauen einzeln. Nur der Host speichert das gemeinsame Café und entfernt Gäste.","rechte","koop online multiplayer freunde berechtigungen"],
 	["Spielstand löschen","Hauptmenü  /  Einzelspieler","Blättere mit Weitere durch zwölf Plätze. Wähle beim richtigen Café Löschen und bestätige erst nach Prüfung der Nummer.","","speichern slots save"],
 	["Online spielen","Hauptmenü  /  Online","Alle brauchen dieselbe Version und Serveradresse. Der Host eröffnet das Café und teilt den Code aus dem Pausenmenü sowie das Spielpasswort.","","koop freunde multiplayer server lan"],
+	["Kasse B","Theke  /  Express","Lies den Artikel am zweiten Display ab. Nimm das fertige Produkt und drücke hinter Kasse B auf E. Die Kartenzahlung ist in der Übergabe enthalten.","","bon mitnehmen express zweite kasse"],
+	["Speisenlift","Galerie  /  Lesesalon","Die Küche bereitet Spezialitäten unten vor. Am Monitor steht zuerst Küche, dann Unterwegs. Wenn der Lift ankommt, kann der Service oben kassieren.","","lift küche galerie lieferung"],
+	["Sicherheitsdienst","M  /  Team  /  Sicherheit","Lege die Schicht für Alex fest. Der Lohn beträgt 1 € pro Spielstunde im Dienst. Im Protokoll stehen die letzten Kontrollen und offenen Zahlungen.","security","alex dienstplan schutz fehlalarm"],
+	["Hochregale","Lagerhalle  /  Gang A und B","Am Regal steht der aktuelle Bestand je Sorte. Zusätzliche Kartons erscheinen oben, sobald die Menge die vorherige Ausbaustufe übersteigt.","","lagerhalle regal vorrat kapazität"],
 	["Preise und Einnahmen","M  /  Finanzen","Öffne die Bilanz, um die Entwicklung deines Cafés zu prüfen und die Preise anzupassen.","finance","geld umsatz gewinn bilanz"]
 ]
 const ROWS=5
