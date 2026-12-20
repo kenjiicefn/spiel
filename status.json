@@ -33,7 +33,7 @@
    "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
    "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
    "created_at": "2026-12-20T22:10:28Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
    "display_title": "Korbkorrektur, Kanten und Oberflächen prüfen",
    "created_at": "2026-12-20T22:10:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "e290706ab5b10b4c71a82176726e36ea7ed70aa8",
    "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
    "created_at": "2026-12-20T22:10:25Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -89,7 +89,7 @@
    "head_sha": "f30fda4ea272165569269929d745c44129b60f71",
    "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
    "created_at": "2026-12-20T22:10:18Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -711,5 +711,5 @@
    }
   }
  ],
- "at": 1797804633961
+ "at": 1797804649818
 }
