@@ -6,6 +6,20 @@
  ],
  "runs": [
   {
+   "id": 50645922317,
+   "run_number": 471,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e07340c177a3491e06c88a64a56001fe24558bfa",
+   "display_title": "Merge pull request #131 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T15:46:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50645802140,
    "run_number": 470,
    "head_branch": "cafe-weiterentwicklung",
@@ -84,12 +98,20 @@
    "head_sha": "bcb793acebd12b2816ee50da772651e259ca853b",
    "display_title": "Lagerbelegung, Restmengen und echte Kaufpreise im Büro und Supermarkt",
    "created_at": "2026-12-20T15:44:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.62",
+   "combined": true,
+   "file": {
+    "id": 17374286169,
+    "size_in_bytes": 45552525,
+    "expires_at": "2027-01-19T15:46:34Z",
+    "created_at": "2026-12-20T15:46:38Z"
+   }
   },
   {
    "id": 50645688215,
@@ -652,21 +674,7 @@
     "expires_at": "2027-01-19T15:34:42Z",
     "created_at": "2026-12-20T15:34:45Z"
    }
-  },
-  {
-   "id": 50644481195,
-   "run_number": 447,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1a73cb2f87483f634f41fd055306c37a7cf76ff0",
-   "display_title": "Merge pull request #123 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T15:33:23Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797781570433
+ "at": 1797781615388
 }
