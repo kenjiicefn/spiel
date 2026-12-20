@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50636171345,
+   "run_number": 374,
+   "head_branch": "team/produkte",
+   "head_sha": "d39e8e340367f3888fca615bfd6e28b588d289aa",
+   "display_title": "Fünf neue Spezialitäten in 3D und Details an der Paninipresse",
+   "created_at": "2026-12-20T14:15:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50636161457,
+   "run_number": 373,
+   "head_branch": "team/produkte",
+   "head_sha": "d39e8e340367f3888fca615bfd6e28b588d289aa",
+   "display_title": "Fünf 3D-Spezialitäten und Beschläge für die Paninipresse",
+   "created_at": "2026-12-20T14:15:48Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50636082924,
    "run_number": 372,
    "head_branch": "team/laden",
    "head_sha": "6cd2ae00fe82078ae92a1dbf2d203fa5242c5226",
    "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
    "created_at": "2026-12-20T14:15:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -578,91 +606,7 @@
     "expires_at": "2027-01-19T13:34:43Z",
     "created_at": "2026-12-20T13:34:47Z"
    }
-  },
-  {
-   "id": 50631698541,
-   "run_number": 351,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8a3adb4dee038b303ad2d59c2c4c19e6eff63f01",
-   "display_title": "Merge pull request #101 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T13:32:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17368084097,
-    "size_in_bytes": 45487105,
-    "expires_at": "2027-01-19T13:33:38Z",
-    "created_at": "2026-12-20T13:33:42Z"
-   }
-  },
-  {
-   "id": 50631696372,
-   "run_number": 350,
-   "head_branch": "team/produkte",
-   "head_sha": "9a23f02f1e2eccf7c9fc766ce45a34cad42d37d5",
-   "display_title": "Toast aus gekühltem Auszug einlegen und Eis vom Becher trennen",
-   "created_at": "2026-12-20T13:32:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17368700206,
-    "size_in_bytes": 45487105,
-    "expires_at": "2027-01-19T13:33:33Z",
-    "created_at": "2026-12-20T13:33:38Z"
-   }
-  },
-  {
-   "id": 50631696372,
-   "run_number": 350,
-   "head_branch": "team/produkte",
-   "head_sha": "9a23f02f1e2eccf7c9fc766ce45a34cad42d37d5",
-   "display_title": "Toast aus gekühltem Auszug einlegen und Eis vom Becher trennen",
-   "created_at": "2026-12-20T13:32:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17368550996,
-    "size_in_bytes": 45486837,
-    "expires_at": "2027-01-19T13:32:50Z",
-    "created_at": "2026-12-20T13:32:53Z"
-   }
-  },
-  {
-   "id": 50631690109,
-   "run_number": 349,
-   "head_branch": "team/produkte",
-   "head_sha": "9a23f02f1e2eccf7c9fc766ce45a34cad42d37d5",
-   "display_title": "Toast aus gekühltem Auszug einlegen und Eis vom Becher trennen",
-   "created_at": "2026-12-20T13:32:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17368506359,
-    "size_in_bytes": 45487104,
-    "expires_at": "2027-01-19T13:33:15Z",
-    "created_at": "2026-12-20T13:33:18Z"
-   }
   }
  ],
- "at": 1797776111100
+ "at": 1797776162586
 }
