@@ -61,12 +61,42 @@
    "head_sha": "701a352974b168dd196cd01e8a59a72b9d13c690",
    "display_title": "Zwölf Spielstände, Löschen und Teamrechte",
    "created_at": "2026-12-20T17:43:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.124",
+   "combined": true,
+   "file": {
+    "id": 17379007760,
+    "size_in_bytes": 45597067,
+    "expires_at": "2027-01-19T17:44:09Z",
+    "created_at": "2026-12-20T17:44:12Z"
+   }
+  },
+  {
+   "id": 50658381521,
+   "run_number": 529,
+   "head_branch": "team/interface",
+   "head_sha": "701a352974b168dd196cd01e8a59a72b9d13c690",
+   "display_title": "Zwölf Spielstände, Löschen und Teamrechte",
+   "created_at": "2026-12-20T17:43:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.124",
+   "combined": false,
+   "file": {
+    "id": 17378244063,
+    "size_in_bytes": 45596622,
+    "expires_at": "2027-01-19T17:43:55Z",
+    "created_at": "2026-12-20T17:44:00Z"
+   }
   },
   {
    "id": 50658377299,
@@ -747,5 +777,5 @@
    }
   }
  ],
- "at": 1797788644420
+ "at": 1797788657762
 }
