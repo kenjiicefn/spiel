@@ -7,7 +7,7 @@ const NODES = [
 	["Sam", "Service einstellen · 99 €", 20], 
 	["Kontaktgrill", "Toast anbieten · 35 €", 7], 
 	["Profigeräte", "Doppeltes Tempo · 50 €", 8], 
-	["Doppelportion", "Doppelte Ausbeute · 95 €", 9], 
+	["Doppelportion", "Speisen doppelt · 95 €", 9],
 	["Großhandel", "Große Lieferung · 39 €", 25], 
 	["Expresskurier", "Lieferzeit 6 statt 12 s", -1], 
 	["Marktvertrag", "2 € Rabatt pro Markteinkauf", -1], 

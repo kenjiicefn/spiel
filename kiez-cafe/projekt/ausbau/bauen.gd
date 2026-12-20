@@ -52,7 +52,16 @@ static func origin(i):
 static func inside(v,bounds):
 	return abs(v.x)<bounds.x and abs(v.y)<bounds.y
 
+const FIX=10000
+const COUNTER=10011
+const BOARD=10012
+const RACK=10013
+
 static func model(g,id):
+	if id==RACK: return g.city.dry_rack
+	if id==BOARD: return g.city.board_mount
+	if id==COUNTER: return g.city.service_bar
+	if id>=FIX: return g.city.fixed_nodes[id-FIX]
 	if id>=10: return g.build.extras[id-10]
 	return g.city.objects[id] if id<6 else g.city.furnishings[[0,2,1,3][id-6]]
 
@@ -61,6 +70,11 @@ static func copy_model(g,id):
 	var copy=model(g,id).duplicate(0)
 	copy.transform=Transform3D.IDENTITY
 	if id>=6 and id<10: copy.position=-origin(id-6)
+	if id==RACK: copy.position=Vector3(-2.77,0,7.54)
+	elif id==COUNTER: copy.position=Vector3(.4,0,1.)
+	elif id>=FIX and id!=BOARD:
+		var pivot_at=copy.get_meta("original")
+		copy.position=Vector3(-pivot_at.x,0,-pivot_at.y)
 	copy.show()
 	pivot.add_child(copy)
 	for lamp in copy.find_children("*","Light3D",true,false): lamp.hide()
@@ -71,7 +85,9 @@ static func copy_model(g,id):
 func occupied(s,id):
 	if id<6: return false
 	var table=id-6
-	if id>=10:
+	if id>=COUNTER: return false
+	if id>=FIX: table=id-FIX
+	elif id>=10:
 		var piece=s.extra[id-10]
 		if piece[0]!=6:
 			for key in s.get("sitting",{}).values():
@@ -100,7 +116,7 @@ func begin(g,id=-1):
 	source=model(g,id)
 	saved_transform=source.transform
 	saved_visibility=source.visible
-	turns=posmod(roundi(source.rotation.y/(PI/2)),4) if source.visible else (g.state.extra[id-10][2] if id>=10 else g.state.turns[id])
+	turns=posmod(roundi(source.rotation.y/(PI/2)),4) if source.visible or id>=FIX else (g.state.extra[id-10][2] if id>=10 else g.state.turns[id])
 	mini=copy_model(g,id)
 	grip=Node3D.new()
 	g.cam.add_child(grip)
@@ -128,7 +144,7 @@ func begin(g,id=-1):
 	source.hide()
 	ring=MeshInstance3D.new()
 	# Draw the validation footprint in local space so it rotates with the ghost.
-	var half=extent_for(g.state.extra[id-10][0] if id>=10 else mini(id,6),0)
+	var half=fixed_span(id,0) if id>=FIX else extent_for(g.state.extra[id-10][0] if id>=10 else mini(id,6),0)
 	var mat=StandardMaterial3D.new()
 	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	ring.material_override=mat
@@ -194,11 +210,36 @@ func access_free(g,spot):
 
 func validate(g):
 	if occupied(g.state,held): return "Platz belegt"
+	if held==RACK:
+		if turns!=0: return "Beschriftung zur Lagertür ausrichten"
+		if point.x<2.35 or point.x>3.5 or point.y< -7.76 or point.y> -7.24: return "Im Lager zwischen den Gängen platzieren"
+		if inside(point-g.pos,Vector2(.62,1.94)): return "Einen Schritt zurück"
+		for pose in g.poses.values():
+			if inside(point-pose[0],Vector2(.62,1.94)): return "Lagergang belegt"
+		return ""
+	if held==BOARD:
+		var radius=fixed_span(held,turns)
+		if point.x-radius.x< -5.58 or point.x+radius.x>5.58 or point.y-radius.y< -4.7 or point.y+radius.y>5.64: return "Mehr Abstand zur Wand lassen"
+		return ""
+	if held==COUNTER:
+		if turns!=0: return "Die Bedienseite muss zum Gastraum zeigen"
+		if point.x<-.75 or point.x>1. or point.y< -1.5 or point.y> -1.: return "Theke zwischen Küche und Gastraum halten"
+		for who in [g.pos]+g.poses.values().map(func(p):return p[0]):
+			if inside(point-who,Vector2(4.04,.67)): return "Jemand steht im Weg"
+		return ""
+	if held>=FIX+8:
+		var patio=fixed_span(held,turns)
+		if point.x<2.4 or point.x>10.9 or point.y<6.+patio.y or point.y>9.-patio.y: return "Auf der Terrasse bleiben"
+		for j in range(8,11):
+			if held!=FIX+j and point.distance_to(g.guests.TABLES[j])<2.66: return "Abstand zum Schirm lassen"
+		for who in [g.pos]+g.poses.values().map(func(p):return p[0]):
+			if inside(point-who,patio): return "Jemand steht im Weg"
+		return ""
 	var upstairs=g.pos.x>90
-	if upstairs and held<10: return "Oben nur Zusatzmöbel aus dem Wohnstudio"
+	if upstairs and (held<10 or held>=FIX): return "Oben nur Zusatzmöbel aus dem Wohnstudio"
 	if !upstairs and (g.pos.y>6 or g.pos.y< -4.7 or g.pos.x< -6 or g.pos.x>(12 if g.state.level else 6)):
 		return "Geh in den Gastraum"
-	var type=g.state.extra[held-10][0] if held>=10 else mini(6,held)
+	var type=g.state.extra[held-10][0] if held>=10 and held<FIX else mini(6,held)
 	var small=type not in [6,15,16,17,19,20,21,22]
 	var bounds=extent_for(type,turns)
 	if point.x-bounds.x< -2.45 and abs(point.y-2.85)<bounds.y+.64: return "Zugang zum Gäste-WC freihalten"
@@ -235,7 +276,7 @@ func validate(g):
 	for pose in g.poses.values():
 		if inside(point-pose[0],extent): return "Jemand steht im Weg"
 	for j in (8 if s.level else 4):
-		if (held>=10 or j!=i) and inside(point-g.guests.TABLES[j],extent+span(s.table_rot[j] if j<4 else 0)-Vector2.ONE*.17):
+		if held!=FIX+j and (held>=10 or j!=i) and inside(point-g.guests.TABLES[j],extent+span(roundi(g.guests.angles[j]*2./PI))-Vector2.ONE*.17):
 			return "Zu nah am anderen Tisch"
 	for j in 6:
 		if s.furniture[j]>=0 and inside(point-Shop.point(s,j),extent+Vector2.ONE*.16):
@@ -272,12 +313,39 @@ func step(g):
 			if score<best and distance>0.:
 				best=score
 				focus=i
+		if g.city.has_method("sync_fixed") and g.pos.y< -5. and g.city.dry_rack.visible:
+			var diff=g.city.rack_center-g.pos
+			var rect=Rect2(diff-Vector2(.49,1.74),Vector2(.98,3.48))
+			for j in 35:
+				if rect.has_point(dir*j*.1):
+					focus=RACK
+					break
+		if g.city.has_method("sync_fixed") and g.pos.x<12.5 and g.pos.y> -5.:
+			for j in range(4,13):
+				if j<8 and !g.state.level: continue
+				if j>=8 and j<11 and !g.state.terrace: continue
+				if j<11 and !g.city.fixed_nodes.has(j): continue
+				if j==12 and g.pitch<.15: continue
+				var anchor=g.city.bar_center if j==11 else (Vector2(g.city.board_mount.position.x,g.city.board_mount.position.z) if j==12 else g.guests.TABLES[j])
+				var offset=anchor-g.pos
+				var angle=roundi(model(g,FIX+j).rotation.y*2./PI)
+				var half=fixed_span(FIX+j,angle)
+				var bounds=AABB(Vector3(-half.x,-1,-half.y),Vector3(2*half.x,2.,2*half.y))
+				var hit=bounds.intersects_ray(Vector3(-offset.x,0,-offset.y),Vector3(dir.x,0,dir.y))
+				if hit==null or offset.dot(dir)<0: continue
+				var depth=(Vector2(hit.x,hit.z)+offset).length()
+				if j==12 and depth<5.4:
+					focus=BOARD
+					return
+				if depth<best:
+					best=depth
+					focus=FIX+j
 		return
 	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.0,3.65)
 	if reach!=0.: distance=reach
 	point=(g.pos+dir*distance).snapped(Vector2.ONE*.25)
 	reason=validate(g)
-	ghost.position=Plan.world(point)
+	ghost.position=Plan.world(point)+Vector3.UP*(2.88 if held==BOARD else 0.)
 	ghost.rotation.y=turns*PI/2
 	mini.rotation.y=ghost.rotation.y-g.yaw
 	var factor=tan(deg_to_rad(g.cam.fov)*.5)/tan(deg_to_rad(69.)*.5)
@@ -290,7 +358,10 @@ func place(g):
 	if reason!="":
 		g.message(reason)
 		return
-	if held>=10:
+	if held>=FIX:
+		if !g.state.has("fixtures"): g.state.fixtures={}
+		g.state.fixtures[held-FIX]=[point,turns]
+	elif held>=10:
 		remember(g)
 		if !g.state.has("finishes"): g.state.finishes={}
 		g.state.finishes[str(held-10)]=finish_id
@@ -333,12 +404,19 @@ func handle(g,e):
 		elif key==KEY_R or mouse in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 			turns=posmod(turns+(-1 if mouse==MOUSE_BUTTON_WHEEL_DOWN else 1),4)
 			step(g)
-		elif key==KEY_F and held>=10:
+		elif key==KEY_F and held>=10 and held<FIX:
 			finish_id=(finish_id+1)%FINISHES.size()
 			stain(ghost,finish_id)
 			stain(mini,finish_id)
 			g.message("Oberfläche: "+finish_name())
-		elif key==KEY_X and held>=10:
+		elif key==KEY_X and held==RACK:
+			if !g.state.has("fixtures"): g.state.fixtures={}
+			g.state.fixtures[13]=[null,0]
+			finish(g)
+			active=true
+			g.save()
+			g.message("Regal eingelagert   ·   M → Möbel")
+		elif key==KEY_X and held>=10 and held<FIX:
 			if occupied(g.state,held):
 				g.message("Platz belegt")
 				return true
@@ -498,3 +576,9 @@ func sell_stored(g,k):
 	sync_extra(g,true)
 	g.save()
 	g.screens.refresh()
+
+static func fixed_span(id,angle):
+	if id==RACK: return Vector2(.62,1.94)
+	if id==BOARD: return Vector2(.16,2.32) if angle%2 else Vector2(2.32,.16)
+	if id==COUNTER: return Vector2(4.04,.67)
+	return span(angle)
