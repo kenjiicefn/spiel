@@ -49,7 +49,7 @@ static func page(u):
 				var ready=W.has(w,d[1])
 				var known=w.recipes&(1<<i)
 				var left=maxi(0,d[5]-w.sold) if d.size()>5 else 0
-				u.btn("Aktiv" if known else "Noch %d Verkäufe"%left if left else ("Lizenz   %d €"%d[4] if ready else W.FIT[d[1]]),x+400,y+13,205,48,u.g.send.bind(350+i),u.GREEN,16,known or left>0 or !ready or !u.g.host or s.money<d[4])
+				u.btn("Aktiv" if known else "Noch %d Verkäufe"%left if left else ("Lizenz   %d €"%d[4] if ready else W.FIT[d[1]]),x+400,y+13,205,48,u.g.send.bind(350+i),u.GREEN,16,known or left>0 or !ready or !u.g.can_manage(1) or s.money<d[4])
 			if u.recipe_page:
 				u.box(94,575,1254,116,u.INK)
 				u.txt("Hauskarte    /    3 XP pro Verkauf",118,588,1170,45,24,u.GOLD)
@@ -70,7 +70,7 @@ static func page(u):
 				if i==4 and !s.projects[0]: req="Regallager"
 				if i==5 and !s.projects[1]: req="Galerie"
 				var owned=W.has(w,i)
-				u.btn("Eingerichtet" if owned else ("Benötigt "+req if req else "Kaufen   ·   %d €"%W.COST[i]),x+117,y+60,277,47,u.g.send.bind(330+i),u.GREEN,17,owned or req!="" or !u.g.host or s.money<W.COST[i])
+				u.btn("Eingerichtet" if owned else ("Benötigt "+req if req else "Kaufen   ·   %d €"%W.COST[i]),x+117,y+60,277,47,u.g.send.bind(330+i),u.GREEN,17,owned or req!="" or !u.g.can_manage(1) or s.money<W.COST[i])
 		3: u.Office.supplies(u)
 		4:
 			for i in 3:
@@ -85,5 +85,5 @@ static func page(u):
 				var k=W.missing(s,id)
 				u.txt(W.MENU[id][0],x+21,394,360,36,23,u.GREEN)
 				u.txt(W.ING[k]+" fehlt" if stage==0 and k>=0 else ["Bestellt","In Arbeit","Abholbereit","Verkauft"][stage],x+21,440,360,37,18,u.SOFT)
-				u.btn(["Zubereiten","In Arbeit","Kassieren","Reinigen"][stage],x+21,510,364,55,u.g.send.bind(380+i),u.GREEN,18,!s.open or !u.g.host or stage==1)
+				u.btn(["Zubereiten","In Arbeit","Kassieren","Reinigen"][stage],x+21,510,364,55,u.g.send.bind(380+i),u.GREEN,18,!s.open or !u.g.can_manage(1) or stage==1)
 			u.txt("%d Verkäufe    /    Letzter Bon    %s"%[w.sold,w.receipt],97,623,1200,49,21)

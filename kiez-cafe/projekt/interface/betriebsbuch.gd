@@ -4,7 +4,7 @@ static func page(ui):
 	var g=ui.g
 	var s=g.state
 	var m=g.biz.M
-	var blocked=!g.host or s.minute>=1200.
+	var blocked=!g.can_manage(2) or s.minute>=1200.
 	ui.header("Betriebsleitung","Tag %d   /   %s   ·   %s   ·   %s"%[s.day,m.SEASON[m.season(s)],["Sonne","Wolken","Niederschlag"][s.weather],"Feiertag" if s.day%7==0 else ("Preiskampf" if s.day%5==0 else "Normalbetrieb")])
 	if s.has("leave_until"): ui.tab("Wartung",650,145,176,46,"wartung")
 	if s.has("roster"): ui.tab("Schichten",842,145,236,46,"schichten")
@@ -48,7 +48,7 @@ static func shifts(ui):
 		var hired=s.care if i==3 else s.crew[i]
 		var status="Unbesetzt" if !hired else ("Pause" if hired==2 else ("Im Dienst" if s.duty[i] else "Dienstfrei"))
 		ui.box(94,y,1250,92,ui.PAPER)
-		var blocked=!hired or !g.host or s.minute>=1200.
+		var blocked=!hired or !g.can_manage(2) or s.minute>=1200.
 		var holiday=hired and s.get("leave_until",[0,0,0,0])[i]>=s.day
 		if holiday: status="Urlaub bis Tag %d"%s.leave_until[i]
 		elif s.get("sick",-1)==i: status="Krank"
@@ -88,4 +88,4 @@ static func maintenance(ui):
 		ui.txt("%d %%"%wear,x+241,y+8,114,30,17,tone)
 		ui.box(x+241,y+48,145,8,"d4ded7",4)
 		if wear: ui.box(x+241,y+48,1.45*wear,8,tone,4)
-		ui.btn("Warten · %d €"%cost if wear else "Wie neu",x+405,y+16,192,50,g.send.bind(442+i),ui.GREEN,17,!g.host or busy or !wear or s.money<cost or s.minute>=1200.)
+		ui.btn("Warten · %d €"%cost if wear else "Wie neu",x+405,y+16,192,50,g.send.bind(442+i),ui.GREEN,17,!g.can_manage(1) or busy or !wear or s.money<cost or s.minute>=1200.)
