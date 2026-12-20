@@ -16,9 +16,6 @@
    "ref": "refs/heads/team/npc"
   },
   {
-   "ref": "refs/heads/team/produkte"
-  },
-  {
    "ref": "refs/heads/team/spielsystem"
   },
   {
@@ -839,51 +836,7 @@
     "expires_at": "2027-01-19T19:44:14Z",
     "created_at": "2026-12-20T19:44:19Z"
    }
-  },
-  {
-   "id": 50671183918,
-   "run_number": 588,
-   "head_branch": "team/ausbau",
-   "head_sha": "6e687c443d28a86c7cb5923ee230365b7ecc6c2f",
-   "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
-   "created_at": "2026-12-20T19:42:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.183",
-   "combined": true,
-   "file": {
-    "id": 17383369859,
-    "size_in_bytes": 45630247,
-    "expires_at": "2027-01-19T19:43:44Z",
-    "created_at": "2026-12-20T19:43:48Z"
-   }
-  },
-  {
-   "id": 50671180924,
-   "run_number": 587,
-   "head_branch": "team/npc",
-   "head_sha": "1df3a321847c7a8358d3938e59e6ad2b251ce362",
-   "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
-   "created_at": "2026-12-20T19:42:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.182",
-   "combined": true,
-   "file": {
-    "id": 17383434307,
-    "size_in_bytes": 45630247,
-    "expires_at": "2027-01-19T19:43:46Z",
-    "created_at": "2026-12-20T19:43:51Z"
-   }
   }
  ],
- "at": 1797796572167
+ "at": 1797796839999
 }
