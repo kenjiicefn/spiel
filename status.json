@@ -169,12 +169,20 @@
    "head_sha": "c7a3d890108362b662894bcceb5a89f993544e4b",
    "display_title": "Alle 35 Blender-Gerichte mit getrennten Portionen und Untertassen",
    "created_at": "2026-12-20T20:33:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.236",
+   "combined": true,
+   "file": {
+    "id": 17386637902,
+    "size_in_bytes": 61065899,
+    "expires_at": "2027-01-19T20:40:21Z",
+    "created_at": "2026-12-20T20:40:25Z"
+   }
   },
   {
    "id": 50676461163,
@@ -541,51 +549,7 @@
     "expires_at": "2027-01-19T20:10:36Z",
     "created_at": "2026-12-20T20:10:40Z"
    }
-  },
-  {
-   "id": 50673828340,
-   "run_number": 626,
-   "head_branch": "team/interface",
-   "head_sha": "9b783cdf20e2feddca56b3dda990cba1ffca53ac",
-   "display_title": "Team-PC mit acht Livekameras, freier Deckenmontage, Technikschrank und Scannertor",
-   "created_at": "2026-12-20T20:08:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.221",
-   "combined": true,
-   "file": {
-    "id": 17385352393,
-    "size_in_bytes": 45652253,
-    "expires_at": "2027-01-19T20:09:33Z",
-    "created_at": "2026-12-20T20:09:37Z"
-   }
-  },
-  {
-   "id": 50673828340,
-   "run_number": 626,
-   "head_branch": "team/interface",
-   "head_sha": "9b783cdf20e2feddca56b3dda990cba1ffca53ac",
-   "display_title": "Team-PC mit acht Livekameras, freier Deckenmontage, Technikschrank und Scannertor",
-   "created_at": "2026-12-20T20:08:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.221",
-   "combined": false,
-   "file": {
-    "id": 17385083686,
-    "size_in_bytes": 45651984,
-    "expires_at": "2027-01-19T20:08:54Z",
-    "created_at": "2026-12-20T20:08:58Z"
-   }
   }
  ],
- "at": 1797799225560
+ "at": 1797799239678
 }
