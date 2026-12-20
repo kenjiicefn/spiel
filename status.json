@@ -47,12 +47,20 @@
    "head_sha": "40ff8b77479bf8f015a11b9602518b8f619b47ff",
    "display_title": "Blender-Waren im Regal und im Einkaufskorb, Auswahl nach Blickrichtung",
    "created_at": "2026-12-20T21:57:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.272",
+   "combined": true,
+   "file": {
+    "id": 17389797786,
+    "size_in_bytes": 65634474,
+    "expires_at": "2027-01-19T21:58:19Z",
+    "created_at": "2026-12-20T21:58:23Z"
+   }
   },
   {
    "id": 50685159172,
@@ -631,5 +639,5 @@
    "common": true
   }
  ],
- "at": 1797803869822
+ "at": 1797803919636
 }
