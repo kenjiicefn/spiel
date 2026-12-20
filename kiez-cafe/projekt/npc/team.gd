@@ -181,7 +181,7 @@ func update(s, b, dt, w):
 		var a = staff[i]
 		var active = s.crew[i] == 1 and (!s.has("duty") or s.duty[i])
 		var goal = Vector3( - 0.59+offset.x, 0, -1.92+offset.y)
-		if i==2 and s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s): goal.x=1.65+offset.x
+		if i==2 and s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s): goal=Vector3(city.b_center.x-.75,0,city.b_center.y-.92) if city.get("b_center")!=null else Vector3(1.65+offset.x,0,-1.92+offset.y)
 		var angle = 0.0
 		if i==0:
 			goal=b.ROUTE.back() if t>=0 and t<b.TRIP-.4*(s.stars[0]-1) else b.ROUTE.front()
@@ -360,6 +360,7 @@ func update_care(s,dt):
 
 var express_people=[]
 func express_line(s,offset,dt):
+	offset=s.get("fixtures",{}).get(19,[offset+Vector2(2.4,-1)])[0]-Vector2(2.4,-1)
 	var queue=s.get("express",[])
 	if express_people.is_empty() and queue.is_empty(): return
 	if express_people.is_empty():

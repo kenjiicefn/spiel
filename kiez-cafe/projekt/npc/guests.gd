@@ -195,7 +195,8 @@ func pose(s, i, clock):
 			return [route[0],route[1],1.,0.]
 		var counter=s.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]
 		var second=s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s)
-		var approach=paths.path([Vector2(0,6.65),counter+Vector2(2.05 if second else .4,1.03)])
+		var point=s.get("fixtures",{}).get(19,[counter+Vector2(2.8,0)])[0]-Vector2(.75,-1.03) if second else counter+Vector2(.4,1.03)
+		var approach=paths.path([Vector2(0,6.65),point])
 		var step=on_path(approach,1.-(arrival-s.time)/5.)
 		return [step[0],step[1],1. if s.time<arrival else 0.,0.]
 	var visit = s.visits[i]
