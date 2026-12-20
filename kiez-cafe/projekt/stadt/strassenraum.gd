@@ -382,16 +382,19 @@ func vehicle(i):
 	car.rotation.y = 0 if i % 2 else PI
 	car.scale = Vector3.ONE * (0.93 + 0.043 * (i % 4))
 
+var jet_directions=[]
 func _process(_dt):
 	if transit.is_inside_tree() and get_parent().get("state")!=null: transit.step(get_parent(),_dt)
 	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state)
 	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
 	var t = Time.get_ticks_msec() * 0.001
 	for j in water.size():
+		if j>=jet_directions.size():
+			jet_directions.append(Vector3(sin(j*TAU/14),0,cos(j*TAU/14)))
+			water[j].scale=Vector3(.052,.085,.052)
 		var phase=fposmod(t*1.9+j*.373,1.)
-		var d=Vector3(sin(j*TAU/14),0,cos(j*TAU/14))
+		var d=jet_directions[j]
 		water[j].position=Vector3(24,1.567+.74*phase-1.79*phase*phase,31)+d*(1.11+.8*phase)
-		water[j].scale=Vector3(.052,.085,.052)
 	for i in cars.size():
 		var s = 1 if i % 2 else -1
 		var distance=t*6.2
