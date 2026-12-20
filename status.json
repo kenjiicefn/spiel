@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50658824855,
+   "run_number": 541,
+   "head_branch": "team/kern",
+   "head_sha": "5e4c6ae548ce2a20c1186321cd676c126498cdc5",
+   "display_title": "Marktwege, eigene Spiegelfigur, Erde und gemeinsame Ausbauaktionen",
+   "created_at": "2026-12-20T17:47:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50658819936,
+   "run_number": 540,
+   "head_branch": "team/kern",
+   "head_sha": "5e4c6ae548ce2a20c1186321cd676c126498cdc5",
+   "display_title": "Marktwege, eigene Spiegelfigur, Erde und gemeinsame Ausbauaktionen",
+   "created_at": "2026-12-20T17:47:13Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50658724112,
    "run_number": 539,
    "head_branch": "team/stadt",
@@ -47,12 +75,20 @@
    "head_sha": "85319103459cbb9823ec9f28b7be9c5cf28a45b0",
    "display_title": "Namenskonflikt mit Kassenobjekt beheben",
    "created_at": "2026-12-20T17:46:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.133",
+   "combined": true,
+   "file": {
+    "id": 17378928738,
+    "size_in_bytes": 45600724,
+    "expires_at": "2027-01-19T17:47:22Z",
+    "created_at": "2026-12-20T17:47:26Z"
+   }
   },
   {
    "id": 50658651324,
@@ -61,8 +97,8 @@
    "head_sha": "1bc687e61177d83c9fccf01dcbbe694d6fe95133",
    "display_title": "Papiercontainer mit Doppelklappe, Kartons und Rollen",
    "created_at": "2026-12-20T17:45:38Z",
-   "status": "completed",
-   "conclusion": "failure",
+   "status": "in_progress",
+   "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
@@ -75,8 +111,8 @@
    "head_sha": "1bc687e61177d83c9fccf01dcbbe694d6fe95133",
    "display_title": "Papiercontainer mit Doppelklappe, Kartons und Rollen",
    "created_at": "2026-12-20T17:45:35Z",
-   "status": "completed",
-   "conclusion": "failure",
+   "status": "in_progress",
+   "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
@@ -627,29 +663,7 @@
     "expires_at": "2027-01-19T17:13:25Z",
     "created_at": "2026-12-20T17:13:29Z"
    }
-  },
-  {
-   "id": 50655112495,
-   "run_number": 516,
-   "head_branch": "team/laden",
-   "head_sha": "b9fa832b4b74682795e1308a8e65f1945aade2b8",
-   "display_title": "Zweite Kasse, bewegliche Pflanzen, Dusch-WCs und Bestandsvitrine",
-   "created_at": "2026-12-20T17:12:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.111",
-   "combined": true,
-   "file": {
-    "id": 17377763060,
-    "size_in_bytes": 45593908,
-    "expires_at": "2027-01-19T17:13:50Z",
-    "created_at": "2026-12-20T17:13:55Z"
-   }
   }
  ],
- "at": 1797788829887
+ "at": 1797788854300
 }
