@@ -334,5 +334,7 @@ func blocked(p):
 func in_store(p):
 	if !store.visible: return false
 	if p.y> -10.4: return abs(p.x-4.48)<.49
-	if salon.store_extension.visible and p.y< -12.1: return p.x>1.41 and p.x<4.59 and p.y> -18.98
+	if salon.store_extension.visible:
+		if p.y< -13.79: return p.x>1.41 and p.x<4.59 and p.y> -18.98
+		return p.x>.36 and p.x<5.64
 	return p.x>.36 and p.x<5.64 and p.y> -12.98

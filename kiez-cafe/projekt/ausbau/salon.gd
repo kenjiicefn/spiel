@@ -12,7 +12,7 @@ var tills=[]
 var staff=[]
 var guests=[]
 var panels=[]
-var lamps=[]
+var trays=[]
 var actors=[]
 var store_extension=Node3D.new()
 var racks=Node3D.new()
@@ -36,8 +36,8 @@ func build(wing,city):
 	for side in [-1,1]:
 		var x=3+3*side
 		a.box(Vector3(x,1.8,-17.4),Vector3(.18,3.6,6.1),"687574")
-		for col in 4:
-			var p=Vector3(x-.62*side,0,-13.6-col*1.41)
+		for col in 3:
+			var p=Vector3(x-.62*side,0,-14.9-col*1.41)
 			for k in [-1,1]:
 				a.box(p+Vector3(0,1.43,k*.675),Vector3(.81,2.86,.059),INK)
 			for level in 4:
@@ -85,6 +85,19 @@ func build(wing,city):
 		for i in 36:
 			a.box(Vector3(side*(.21+.155*i),1.76,-13.86),Vector3(.102,3.48,.085),WOOD)
 		a.box(Vector3(x,.744,-12),Vector3(3.78,.086,.91),"d1b78c")
+		# Brass reading lamp and walnut shelves against the acoustic slats.
+		var foot=Vector3(x,.79,-12.23)
+		a.shape("tube",foot+Vector3.UP*.025,Vector3(.22,.047,.22),GOLD)
+		a.rod(foot,foot+Vector3.UP*.51,.026,GOLD)
+		a.shape("pot",foot+Vector3.UP*.55,Vector3(.394,.178,.234),INK)
+		a.ball(foot+Vector3.UP*.466,Vector3(.316,.041,.312),"ffdfa1",true)
+		for y in [1.32,1.83,2.34]:
+			a.box(Vector3(x,y,-13.6),Vector3(3.64,.077,.467),WOOD)
+			for k in 21:
+				var h=.23+.019*((k*7+int(y*20))%9)
+				var book=Vector3(x+side*(k*.113-1.6),y+.041+h*.5,-13.565)
+				a.box(book,Vector3(.102,h,.286),["8d4030","284a45","b38354","315265"][(k+int(10*y))%4])
+				a.box(book+Vector3(0,h*.24,.145),Vector3(.082,.011,.007),GOLD)
 		for dx in [-1.7,1.7]:
 			a.box(Vector3(x+dx,.37,-12),Vector3(.082,.74,.78),INK)
 		for j in [-1,1]:
@@ -122,6 +135,10 @@ func build(wing,city):
 		var label=city.signpost("",x,1.48,-6.984,.076,PI)
 		label.reparent(desk,false)
 		panels.append(label)
+		var tray=Node3D.new()
+		desk.add_child(tray)
+		tray.position=Vector3(x+.65,1.086,-6.98)
+		trays.append(tray)
 		staff.append(actor(x,-5.95,6+i,PI))
 		guests.append(actor(x,-7.87,10+i,0.))
 
@@ -140,6 +157,14 @@ func refresh(s):
 		servers=servers&(servers-1)
 		var dish=w.orders[i+1]
 		guests[i].visible=tills[i].visible and dish>=0 and w.stage[i+1]<3
+		var tray=trays[i]
+		var item=dish if w.stage[i+1]==2 else -1
+		if tray.get_meta("dish",-1)!=item:
+			tray.set_meta("dish",item)
+			for obj in tray.get_children(): obj.queue_free()
+			if item>=0: tray.add_child(preload("res://produkte/spezial.gd").make(item))
+		if staff[i].visible:
+			staff[i].fabric.set_shader_parameter("reach",Vector4(.28,1.15+.04*sin(s.time*3.),.53,1.) if dish>=0 else Vector4.ZERO)
 		var name="KASSE "+("II" if i==0 else "III")
 		if dish>=0: name+="\n"+preload("res://spielsystem/winter.gd").MENU[dish][0]
 		if panels[i].text!=name: panels[i].text=name
