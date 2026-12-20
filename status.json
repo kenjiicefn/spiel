@@ -33,7 +33,7 @@
    "head_sha": "023d1d52a07055abeb3b034f9e4bbc5b11f97319",
    "display_title": "Robert ins Regallager versetzen",
    "created_at": "2026-12-20T12:24:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -89,12 +89,19 @@
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:23:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365079399,
+    "size_in_bytes": 45478433,
+    "expires_at": "2027-01-19T12:24:54Z",
+    "created_at": "2026-12-20T12:24:58Z"
+   }
   },
   {
    "id": 50624690081,
@@ -103,12 +110,19 @@
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:23:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365079379,
+    "size_in_bytes": 45478432,
+    "expires_at": "2027-01-19T12:24:49Z",
+    "created_at": "2026-12-20T12:24:53Z"
+   }
   },
   {
    "id": 50624687802,
@@ -166,12 +180,40 @@
    "head_sha": "80bfbf9b327f35c8d34942a2f035b9ca0f0aed3d",
    "display_title": "Tischkarten und Geschirr auf den sieben festen Tischen platzieren",
    "created_at": "2026-12-20T12:23:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364963531,
+    "size_in_bytes": 45478433,
+    "expires_at": "2027-01-19T12:24:53Z",
+    "created_at": "2026-12-20T12:24:57Z"
+   }
+  },
+  {
+   "id": 50624680929,
+   "run_number": 307,
+   "head_branch": "team/npc",
+   "head_sha": "80bfbf9b327f35c8d34942a2f035b9ca0f0aed3d",
+   "display_title": "Tischkarten und Geschirr auf den sieben festen Tischen platzieren",
+   "created_at": "2026-12-20T12:23:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17365581315,
+    "size_in_bytes": 45478147,
+    "expires_at": "2027-01-19T12:24:30Z",
+    "created_at": "2026-12-20T12:24:35Z"
+   }
   },
   {
    "id": 50624676401,
@@ -180,12 +222,19 @@
    "head_sha": "80bfbf9b327f35c8d34942a2f035b9ca0f0aed3d",
    "display_title": "Tischauflagen für Anbau und Terrasse auf Tischhöhe verankern",
    "created_at": "2026-12-20T12:23:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365387959,
+    "size_in_bytes": 45478418,
+    "expires_at": "2027-01-19T12:24:42Z",
+    "created_at": "2026-12-20T12:24:46Z"
+   }
   },
   {
    "id": 50624572403,
@@ -566,5 +615,5 @@
    "common": true
   }
  ],
- "at": 1797769488317
+ "at": 1797769503262
 }
