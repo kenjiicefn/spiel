@@ -119,12 +119,42 @@
    "head_sha": "3d110e0d27d1f05aebf7ab293646da446858144f",
    "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
    "created_at": "2026-12-20T19:53:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.203",
+   "combined": true,
+   "file": {
+    "id": 17384353279,
+    "size_in_bytes": 45644819,
+    "expires_at": "2027-01-19T19:55:00Z",
+    "created_at": "2026-12-20T19:55:04Z"
+   }
+  },
+  {
+   "id": 50672252187,
+   "run_number": 608,
+   "head_branch": "team/npc",
+   "head_sha": "3d110e0d27d1f05aebf7ab293646da446858144f",
+   "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
+   "created_at": "2026-12-20T19:53:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.203",
+   "combined": false,
+   "file": {
+    "id": 17385011187,
+    "size_in_bytes": 45617711,
+    "expires_at": "2027-01-19T19:54:04Z",
+    "created_at": "2026-12-20T19:54:08Z"
+   }
   },
   {
    "id": 50672251478,
@@ -155,12 +185,42 @@
    "head_sha": "766760ea5857d3fe00b7c14effac2a0723b0802e",
    "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
    "created_at": "2026-12-20T19:53:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.201",
+   "combined": true,
+   "file": {
+    "id": 17384299586,
+    "size_in_bytes": 45644821,
+    "expires_at": "2027-01-19T19:55:08Z",
+    "created_at": "2026-12-20T19:55:12Z"
+   }
+  },
+  {
+   "id": 50672248340,
+   "run_number": 606,
+   "head_branch": "team/laden",
+   "head_sha": "766760ea5857d3fe00b7c14effac2a0723b0802e",
+   "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
+   "created_at": "2026-12-20T19:53:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.201",
+   "combined": false,
+   "file": {
+    "id": 17384124910,
+    "size_in_bytes": 45615879,
+    "expires_at": "2027-01-19T19:54:10Z",
+    "created_at": "2026-12-20T19:54:14Z"
+   }
   },
   {
    "id": 50672247905,
@@ -169,12 +229,20 @@
    "head_sha": "3d110e0d27d1f05aebf7ab293646da446858144f",
    "display_title": "Personal und Gäste zur versetzten Expresskasse führen",
    "created_at": "2026-12-20T19:53:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.200",
+   "combined": true,
+   "file": {
+    "id": 17384593601,
+    "size_in_bytes": 45644820,
+    "expires_at": "2027-01-19T19:54:59Z",
+    "created_at": "2026-12-20T19:55:03Z"
+   }
   },
   {
    "id": 50672246570,
@@ -793,5 +861,5 @@
    }
   }
  ],
- "at": 1797796504911
+ "at": 1797796520092
 }
