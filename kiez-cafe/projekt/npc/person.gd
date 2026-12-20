@@ -48,7 +48,7 @@ func build(i):
 	for side in [-1,1]:
 		var center = eye+Vector3.RIGHT*side*.03
 		face.rod(center+Vector3(-side*.017,.019,-.002),center+Vector3(side*.018,.022,-.007),.005,hair)
-		face.ball(center+Vector3(.002,.003,0),Vector3.ONE*.0035,"fff5df")
+
 		if i%4==2:
 			var rim=center+Vector3(side*.004,0,.011)
 			for k in 12:
@@ -67,6 +67,22 @@ func build(i):
 		face.box(pocket,Vector3(.23,.145,.045),"925738")
 		face.box(pocket+Vector3(0,.04,-.026),Vector3(.225,.012,.008),"cb9351")
 		face.box(pocket+Vector3(.081,.022,-.033),Vector3(.012,.036,.009),"b4c1be")
+	# Rib-knit hats and individual locks follow the same head as the face.
+	if i%6==0:
+		var wool=["86383b","234a42","33435d"][int(i/6)%3]
+		face.ball(Vector3(0,top-.004,.005),Vector3(.228,.173,.241),wool)
+		face.shape("tube",Vector3(0,top-.037,.004),Vector3(.223,.051,.23),wool)
+		for j in 34:
+			var a=j*TAU/34
+			var edge=Vector3(sin(a)*.11,top-.038,.004+cos(a)*.114)
+			face.rod(edge-Vector3.UP*.021,edge+Vector3.UP*.021,.008,wool)
+		face.box(Vector3(.015,top-.038,.124),Vector3(.048,.029,.006),"cb9351")
+		face.ball(Vector3(0,top+.084,0),Vector3.ONE*.064,wool)
+	elif i%5!=1:
+		for j in 11:
+			var a=(j-5)*.167
+			var loc=Vector3(sin(a)*.095,top-.031+.009*sin(j*2.7),.018+cos(a)*.081)
+			face.shape("ball",loc,Vector3(.041,.074,.044),Color(hair).lightened(.025*(j%3)),Vector3(-.25,a,-.34))
 	face.finish()
 	phase = i * 1.72
 	scale = Vector3(1.0 + 0.046 * (i % 4), 1.0 + 0.017 * (i % 5), 1.0)
@@ -131,6 +147,17 @@ func interact(s,i,guests):
 	if age<0. or age>=11.5: return
 	var meal=guests.meals[visit[1]]
 	if !meal or meal.get_meta("id")!=visit[2] or s.tables[visit[1]]!=visit[0]: return
+	# Pause between bites to type or trace a line in the open book.
+	if age>=3.8 and age<7.6 and visit[1]<guests.cards.size():
+		var prop=guests.cards[visit[1]][1]
+		if prop.visible:
+			var phase_time=age-3.8
+			var keys=visit[1]%2==0
+			var dx=.063*sin(phase_time*3.) if keys else .12*pingpong(phase_time*.87,1.)-.06
+			var hand_pos=to_local(prop.to_global(Vector3(dx,.055+.017*sin(phase_time*23.) if keys else .084,-.062)))
+			var blend=smoothstep(.0,.54,phase_time)*(1.-smoothstep(3.21,3.8,phase_time))
+			fabric.set_shader_parameter("reach",Vector4(hand_pos.x,hand_pos.y,hand_pos.z,blend))
+			return
 	var t=fmod(age,3.8)
 	var lift=smoothstep(.6,1.48,t)*(1.-smoothstep(2.,2.94,t))
 	var drink=visit[2] in [0,1,16,17]

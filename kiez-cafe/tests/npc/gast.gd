@@ -28,6 +28,10 @@ func run():
 		a.interact(s,0,g.guests)
 		if item==0: assert(g.guests.meals[0].get_node("Vessel").global_position.y>1.)
 		else: assert(a.bite.visible)
+	s.time=16.
+	g.guests.update_dishes(s)
+	a.interact(s,0,g.guests)
+	assert(a.fabric.get_shader_parameter("reach").w>.95 and !a.bite.visible)
 	s.care=1
 	s.care_job=[-1,Vector2(1,2)]
 	s.care_path=[]
