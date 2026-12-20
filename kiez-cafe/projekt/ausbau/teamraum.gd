@@ -9,6 +9,12 @@ var room=Node3D.new()
 var status
 var game
 var unlocked=false
+const LCD=preload("res://laden/anzeige.gd")
+var sales=LCD.new()
+var inventory=LCD.new()
+var hinge
+var last_vault=-1
+var opened_until=0.
 
 func build(wing,city):
 	game=weakref(city.get_parent())
@@ -41,19 +47,15 @@ func build(wing,city):
 	m.casing(Vector3(8.05,.81,-13.63),Vector3(2.62,.107,.99),.034,"ce9d71",.35)
 	for x in [6.92,9.18]:
 		a.box(Vector3(x,.41,-13.63),Vector3(.105,.82,.86),DARK)
-	for x in [7.56,8.52]:
-		m.casing(Vector3(x,1.39,-13.86),Vector3(.897,.561,.074),.036,"202a31",.25)
-		a.box(Vector3(x,1.39,-13.82),Vector3(.84,.5,.015),"194541",Vector3.ZERO,true)
-		a.rod(Vector3(x,.86,-13.9),Vector3(x,1.25,-13.9),.041,DARK)
-		city.signpost("VERKAUF" if x<8 else "LAGER",x,1.41,-13.797,.071).reparent(room,false)
+	sales.mount(room,3,Vector3(7.62,.87,-13.86))
+	inventory.mount(room,4,Vector3(8.48,.87,-13.86))
 	for row in 4:
 		for col in 13:
 			a.box(Vector3(7.74+col*.048,.89,-13.48+row*.046),Vector3(.043,.027,.039),DARK)
-	m.casing(Vector3(10.21,.68,-13.66),Vector3(1.05,1.35,1.07),.07,"28383e",.38)
-	m.casing(Vector3(10.21,.68,-13.102),Vector3(.9,1.19,.084),.044,"586468",.33)
-	a.rod(Vector3(10.16,.71,-13.08),Vector3(10.16,.71,-12.95),.145,GOLD)
-	for i in 3:
-		a.rod(Vector3(10.16,.71,-12.94),Vector3(10.16+.25*cos(i*TAU/3.),.71+.25*sin(i*TAU/3.),-12.94),.038,GOLD)
+	var safe=preload("res://laden/atelier/0.scn").instantiate()
+	room.add_child(safe)
+	safe.position=Vector3(10.21,0,-13.66)
+	hinge=safe.get_node("Hinge")
 	a.box(Vector3(8.55,3.41,-12.16),Vector3(2.28,.09,.28),"ffefc2",Vector3.ZERO,true)
 	a.finish()
 	wing.light(room,Vector3(8.5,2.84,-12.1))
@@ -66,6 +68,15 @@ func refresh(s):
 	var inside=g.pos.x>5.64 and absf(g.pos.y+12.2)<2.21 and g.pos.x<11.1
 	unlocked=inside or (allowed and !s.get("office_locked",true))
 	door.visible=!unlocked
+	var amount=s.get("vault",0)
+	if amount!=last_vault:
+		if last_vault>=0 and inside and allowed: opened_until=s.time+2.6
+		last_vault=amount
+	var angle=-1.42 if inside and allowed and s.time<opened_until else 0.
+	hinge.rotation.y=move_toward(hinge.rotation.y,angle,2.4*g.get_process_delta_time())
+	if room.is_visible_in_tree():
+		sales.show_data("VERKAUF","Umsatz   %d €\nGäste   %d"%[s.sales,s.daily],"TAG %d     /     %02d:%02d"%[s.day,int(s.minute/60),int(s.minute)%60])
+		inventory.show_data("LAGER","Bohnen %d    Milch %d\nTeig %d    Käse %d"%s.pantry,"LIEFERUNG OFFEN" if s.shipment>=0 else "WARENEINGANG")
 	var title="TEAM   /   "+("OFFEN" if unlocked else "GESCHLOSSEN")
 	if status.text!=title: status.text=title
 
