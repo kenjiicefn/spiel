@@ -9,13 +9,27 @@
  ],
  "runs": [
   {
+   "id": 50624306263,
+   "run_number": 301,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "9afa3b65efcbed7dbb60d060d42adfe32ead39dc",
+   "display_title": "Merge pull request #90 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T12:20:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50624277549,
    "run_number": 300,
    "head_branch": "team/interface",
    "head_sha": "8cb229d43419e60cc0064e705b2b6b70bb807c0f",
    "display_title": "A5/A6 · Wartung für zehn Stationen und Urlaub im Schichtplan",
    "created_at": "2026-12-20T12:19:54Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -29,7 +43,7 @@
    "head_sha": "8cb229d43419e60cc0064e705b2b6b70bb807c0f",
    "display_title": "Betriebsleitung mit Wartungsübersicht und Urlaub im Schichtplan",
    "created_at": "2026-12-20T12:19:51Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -546,21 +560,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50621967054,
-   "run_number": 278,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "887619526f0918a92350a9a34cfabb4f8b3f726b",
-   "display_title": "Merge pull request #79 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T11:57:11Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797769200982
+ "at": 1797769230133
 }
