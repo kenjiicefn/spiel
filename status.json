@@ -47,12 +47,20 @@
    "head_sha": "5a23834aa67cc473ec018b518388ecdf19a5e288",
    "display_title": "Beidhändiger Transport, Weg zur Feinkost und Mischkorbtest",
    "created_at": "2026-12-20T22:06:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.286",
+   "combined": true,
+   "file": {
+    "id": 17389918369,
+    "size_in_bytes": 65842690,
+    "expires_at": "2027-01-19T22:07:17Z",
+    "created_at": "2026-12-20T22:07:21Z"
+   }
   },
   {
    "id": 50686242472,
@@ -155,12 +163,42 @@
    "head_sha": "a79df06a9c05db288d4b426092e9b89e8e24e4ce",
    "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
    "created_at": "2026-12-20T22:05:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.281",
+   "combined": true,
+   "file": {
+    "id": 17389848793,
+    "size_in_bytes": 65842523,
+    "expires_at": "2027-01-19T22:07:08Z",
+    "created_at": "2026-12-20T22:07:13Z"
+   }
+  },
+  {
+   "id": 50686214872,
+   "run_number": 686,
+   "head_branch": "team/stadt",
+   "head_sha": "a79df06a9c05db288d4b426092e9b89e8e24e4ce",
+   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
+   "created_at": "2026-12-20T22:05:48Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.281",
+   "combined": false,
+   "file": {
+    "id": 17390367172,
+    "size_in_bytes": 64817889,
+    "expires_at": "2027-01-19T22:06:35Z",
+    "created_at": "2026-12-20T22:06:39Z"
+   }
   },
   {
    "id": 50686209940,
@@ -647,5 +685,5 @@
    }
   }
  ],
- "at": 1797804436369
+ "at": 1797804448043
 }
