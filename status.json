@@ -117,12 +117,40 @@
    "head_sha": "b2b61a7cad646ef56d8f51b581ff3dff51f1c452",
    "display_title": "Merge pull request #74 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T11:32:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17363027952,
+    "size_in_bytes": 45447439,
+    "expires_at": "2027-01-19T11:33:26Z",
+    "created_at": "2026-12-20T11:33:30Z"
+   }
+  },
+  {
+   "id": 50619569806,
+   "run_number": 245,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b2b61a7cad646ef56d8f51b581ff3dff51f1c452",
+   "display_title": "Merge pull request #74 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T11:32:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17363805676,
+    "size_in_bytes": 45446996,
+    "expires_at": "2027-01-19T11:32:54Z",
+    "created_at": "2026-12-20T11:32:58Z"
+   }
   },
   {
    "id": 50619555732,
@@ -662,49 +690,7 @@
     "expires_at": "2027-01-19T11:28:58Z",
     "created_at": "2026-12-20T11:29:02Z"
    }
-  },
-  {
-   "id": 50619019304,
-   "run_number": 223,
-   "head_branch": "team/ausbau",
-   "head_sha": "c6ab03462c6e94e96f3a35cb1a90eab74231e92c",
-   "display_title": "Ausbau · 100 Level, modulare Einrichtung, Rücknahme und Verkauf",
-   "created_at": "2026-12-20T11:26:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363655336,
-    "size_in_bytes": 45438617,
-    "expires_at": "2027-01-19T11:27:30Z",
-    "created_at": "2026-12-20T11:27:33Z"
-   }
-  },
-  {
-   "id": 50619019304,
-   "run_number": 223,
-   "head_branch": "team/ausbau",
-   "head_sha": "c6ab03462c6e94e96f3a35cb1a90eab74231e92c",
-   "display_title": "Ausbau · 100 Level, modulare Einrichtung, Rücknahme und Verkauf",
-   "created_at": "2026-12-20T11:26:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17362858319,
-    "size_in_bytes": 45430297,
-    "expires_at": "2027-01-19T11:27:03Z",
-    "created_at": "2026-12-20T11:27:08Z"
-   }
   }
  ],
- "at": 1797766410534
+ "at": 1797766424211
 }
