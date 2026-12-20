@@ -686,8 +686,10 @@ func _process(dt):
 		if energy_level()<20: d*=.8
 		if seat_camera!=null: d=Vector2.ZERO
 		jump_step(dt)
-		pos=stride(Vector2(d.x,0))
-		pos=stride(Vector2(0,d.y))
+		var steps=maxi(1,ceili(d.length()/.075))
+		for step in steps:
+			pos=stride(Vector2(d.x/steps,0))
+			pos=stride(Vector2(0,d.y/steps))
 		if jump_height>0 or support_height>0:
 			var floor_y=city.support(pos)
 			support_height=floor_y if is_finite(floor_y) else 0.
