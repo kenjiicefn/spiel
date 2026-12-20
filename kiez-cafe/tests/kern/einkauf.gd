@@ -38,6 +38,12 @@ func run():
 		shop.take()
 	shop.update(.01)
 	assert(shop.cart.size()==4 and shop.goods[2][3].visible)
+	g.menu("marktkorb")
+	g.screens.Shopping.adjust(g.screens,101,1)
+	assert(shop.cart.count(101)==2)
+	g.screens.Shopping.adjust(g.screens,101,-1)
+	assert(shop.cart.count(101)==1)
+	g.resume()
 	shop.reset()
 	for x in shop.CENTRES:
 		g.pos=Vector2(x,22.)
@@ -84,5 +90,21 @@ func run():
 	s.courier_until=s.time+10
 	g._process(.01)
 	assert(shop.van.visible and g.team.courier_box.visible)
+	var b=g.build
+	b.buy(g,32)
+	b.buy(g,33)
+	var k=s.extra.size()-1
+	assert(s.extra[k][0]==33)
+	s.extra[k-1][1]=Vector2(3.,1.)
+	b.held=k+10
+	assert(b.snap_module(s,Vector2(4.,1.))==Vector2(4.125,1.))
+	b.held=-1
+	var sample=b.extras[k]
+	b.stain(sample,2)
+	var mesh=sample.find_children("*","MeshInstance3D",true,false)[0]
+	var paints=0
+	for i in mesh.mesh.get_surface_count():
+		if mesh.get_surface_override_material(i): paints+=1
+	assert(paints>0)
 	print("EINKAUF OK")
 	quit()
