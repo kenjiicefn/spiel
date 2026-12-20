@@ -33,7 +33,7 @@
    "head_sha": "ae7b241f377b4e99b6b319f91028b6d40c8bbe5f",
    "display_title": "Merge pull request #96 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T12:32:18Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,12 +75,40 @@
    "head_sha": "4570df2dc1195f9e666f74388a52a4d7fb4b32d4",
    "display_title": "Armvolumen bewahren und Treppensprung mit weicher Landung",
    "created_at": "2026-12-20T12:31:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365284809,
+    "size_in_bytes": 45482831,
+    "expires_at": "2027-01-19T12:32:38Z",
+    "created_at": "2026-12-20T12:32:42Z"
+   }
+  },
+  {
+   "id": 50625480969,
+   "run_number": 330,
+   "head_branch": "team/kern",
+   "head_sha": "4570df2dc1195f9e666f74388a52a4d7fb4b32d4",
+   "display_title": "Armvolumen bewahren und Treppensprung mit weicher Landung",
+   "created_at": "2026-12-20T12:31:29Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17365936334,
+    "size_in_bytes": 45480186,
+    "expires_at": "2027-01-19T12:32:16Z",
+    "created_at": "2026-12-20T12:32:21Z"
+   }
   },
   {
    "id": 50625476968,
@@ -676,70 +704,7 @@
     "expires_at": "2027-01-19T12:24:56Z",
     "created_at": "2026-12-20T12:25:00Z"
    }
-  },
-  {
-   "id": 50624682095,
-   "run_number": 308,
-   "head_branch": "team/ausbau",
-   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
-   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T12:23:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17366015136,
-    "size_in_bytes": 45478429,
-    "expires_at": "2027-01-19T12:24:36Z",
-    "created_at": "2026-12-20T12:24:39Z"
-   }
-  },
-  {
-   "id": 50624680929,
-   "run_number": 307,
-   "head_branch": "team/npc",
-   "head_sha": "80bfbf9b327f35c8d34942a2f035b9ca0f0aed3d",
-   "display_title": "Tischkarten und Geschirr auf den sieben festen Tischen platzieren",
-   "created_at": "2026-12-20T12:23:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364963531,
-    "size_in_bytes": 45478433,
-    "expires_at": "2027-01-19T12:24:53Z",
-    "created_at": "2026-12-20T12:24:57Z"
-   }
-  },
-  {
-   "id": 50624680929,
-   "run_number": 307,
-   "head_branch": "team/npc",
-   "head_sha": "80bfbf9b327f35c8d34942a2f035b9ca0f0aed3d",
-   "display_title": "Tischkarten und Geschirr auf den sieben festen Tischen platzieren",
-   "created_at": "2026-12-20T12:23:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17365581315,
-    "size_in_bytes": 45478147,
-    "expires_at": "2027-01-19T12:24:30Z",
-    "created_at": "2026-12-20T12:24:35Z"
-   }
   }
  ],
- "at": 1797769957488
+ "at": 1797769988400
 }
