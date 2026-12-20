@@ -27,6 +27,90 @@
  ],
  "runs": [
   {
+   "id": 50644791013,
+   "run_number": 454,
+   "head_branch": "team/ausbau",
+   "head_sha": "08a93a00a31fe6fb8a9ef1dc4d3564f72e3ab6b3",
+   "display_title": "Möbelscanner für Anbau, Terrasse, Theke, Lager und TV mit neuen Dekorationen",
+   "created_at": "2026-12-20T15:36:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50644785902,
+   "run_number": 453,
+   "head_branch": "team/ausbau",
+   "head_sha": "08a93a00a31fe6fb8a9ef1dc4d3564f72e3ab6b3",
+   "display_title": "Möbelscanner für Anbau, Terrasse, Theke, Lager und TV mit neuen Dekor…",
+   "created_at": "2026-12-20T15:36:09Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50644784353,
+   "run_number": 452,
+   "head_branch": "team/interface",
+   "head_sha": "be2b0cfd411b7125b46a3cb196321d40c632e1a5",
+   "display_title": "Erster Upgrade-Auftrag, Freischalthilfen, Möbelplan und maximal drei Tassen",
+   "created_at": "2026-12-20T15:36:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50644779528,
+   "run_number": 451,
+   "head_branch": "team/interface",
+   "head_sha": "be2b0cfd411b7125b46a3cb196321d40c632e1a5",
+   "display_title": "Erster Upgrade-Auftrag, Freischalthilfen, Möbelplan und maximal drei …",
+   "created_at": "2026-12-20T15:36:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50644778530,
+   "run_number": 450,
+   "head_branch": "team/laden",
+   "head_sha": "29fa598f074ef9315e0750e4017c5e2ac7ea6320",
+   "display_title": "Versetzbare Theke, Menü-TV, Regallager und Tischgruppen mit 3D-Auslage",
+   "created_at": "2026-12-20T15:36:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50644772078,
+   "run_number": 449,
+   "head_branch": "team/laden",
+   "head_sha": "29fa598f074ef9315e0750e4017c5e2ac7ea6320",
+   "display_title": "Versetzbare Theke, Menü-TV, Regallager und Tischgruppen mit 3D-Auslage",
+   "created_at": "2026-12-20T15:36:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50644543883,
    "run_number": 448,
    "head_branch": "cafe-weiterentwicklung",
@@ -653,139 +737,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50643475224,
-   "run_number": 428,
-   "head_branch": "team/spielsystem",
-   "head_sha": "03d27b81a3ec86c92678f344c04517b33a926dd7",
-   "display_title": "Ladenschutz und Kassenschutz mit nachvollziehbaren Vorfällen",
-   "created_at": "2026-12-20T15:24:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.23",
-   "combined": true,
-   "file": {
-    "id": 17372494721,
-    "size_in_bytes": 45535172,
-    "expires_at": "2027-01-19T15:25:17Z",
-    "created_at": "2026-12-20T15:25:22Z"
-   }
-  },
-  {
-   "id": 50643475224,
-   "run_number": 428,
-   "head_branch": "team/spielsystem",
-   "head_sha": "03d27b81a3ec86c92678f344c04517b33a926dd7",
-   "display_title": "Ladenschutz und Kassenschutz mit nachvollziehbaren Vorfällen",
-   "created_at": "2026-12-20T15:24:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.23",
-   "combined": false,
-   "file": {
-    "id": 17373316641,
-    "size_in_bytes": 45525032,
-    "expires_at": "2027-01-19T15:24:53Z",
-    "created_at": "2026-12-20T15:24:57Z"
-   }
-  },
-  {
-   "id": 50643470084,
-   "run_number": 427,
-   "head_branch": "team/spielsystem",
-   "head_sha": "03d27b81a3ec86c92678f344c04517b33a926dd7",
-   "display_title": "Ladenschutz und Kassenschutz mit nachvollziehbaren Vorfällen",
-   "created_at": "2026-12-20T15:24:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.22",
-   "combined": true,
-   "file": {
-    "id": 17372529203,
-    "size_in_bytes": 45535170,
-    "expires_at": "2027-01-19T15:25:19Z",
-    "created_at": "2026-12-20T15:25:23Z"
-   }
-  },
-  {
-   "id": 50643372433,
-   "run_number": 426,
-   "head_branch": "team/interface",
-   "head_sha": "daddd9faeb0fd44338932ef7ecabf08c17795240",
-   "display_title": "3D-Porträts, Karten für Speisen und Waren, Sicherheitsbüro und Scanner-Anzeigen",
-   "created_at": "2026-12-20T15:23:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.21",
-   "combined": true,
-   "file": {
-    "id": 17373495842,
-    "size_in_bytes": 45533453,
-    "expires_at": "2027-01-19T15:24:27Z",
-    "created_at": "2026-12-20T15:24:31Z"
-   }
-  },
-  {
-   "id": 50643372433,
-   "run_number": 426,
-   "head_branch": "team/interface",
-   "head_sha": "daddd9faeb0fd44338932ef7ecabf08c17795240",
-   "display_title": "3D-Porträts, Karten für Speisen und Waren, Sicherheitsbüro und Scanner-Anzeigen",
-   "created_at": "2026-12-20T15:23:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.21",
-   "combined": false,
-   "file": {
-    "id": 17373187287,
-    "size_in_bytes": 45533003,
-    "expires_at": "2027-01-19T15:24:11Z",
-    "created_at": "2026-12-20T15:24:15Z"
-   }
-  },
-  {
-   "id": 50643365782,
-   "run_number": 425,
-   "head_branch": "team/interface",
-   "head_sha": "daddd9faeb0fd44338932ef7ecabf08c17795240",
-   "display_title": "3D-Porträts, Karten für Speisen und Waren, Sicherheitsbüro und Scanne…",
-   "created_at": "2026-12-20T15:23:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.20",
-   "combined": true,
-   "file": {
-    "id": 17372683665,
-    "size_in_bytes": 45533454,
-    "expires_at": "2027-01-19T15:24:16Z",
-    "created_at": "2026-12-20T15:24:20Z"
-   }
   }
  ],
- "at": 1797780955974
+ "at": 1797780974477
 }
