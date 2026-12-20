@@ -8,7 +8,7 @@
    "head_sha": "e07340c177a3491e06c88a64a56001fe24558bfa",
    "display_title": "Merge pull request #131 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T15:46:52Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -22,8 +22,8 @@
    "head_sha": "c2324b444344e15d9a63c83268127d14203bf310",
    "display_title": "Merge pull request #130 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T15:45:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -626,51 +626,7 @@
     "expires_at": "2027-01-19T15:37:26Z",
     "created_at": "2026-12-20T15:37:31Z"
    }
-  },
-  {
-   "id": 50644543883,
-   "run_number": 448,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7121c5b279e346ea929e7712b3c1a2c74e219cab",
-   "display_title": "Merge pull request #124 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T15:33:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.43",
-   "combined": true,
-   "file": {
-    "id": 17373781004,
-    "size_in_bytes": 45536564,
-    "expires_at": "2027-01-19T15:35:33Z",
-    "created_at": "2026-12-20T15:35:37Z"
-   }
-  },
-  {
-   "id": 50644543883,
-   "run_number": 448,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7121c5b279e346ea929e7712b3c1a2c74e219cab",
-   "display_title": "Merge pull request #124 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T15:33:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.43",
-   "combined": false,
-   "file": {
-    "id": 17374040154,
-    "size_in_bytes": 45536122,
-    "expires_at": "2027-01-19T15:34:42Z",
-    "created_at": "2026-12-20T15:34:45Z"
-   }
   }
  ],
- "at": 1797781628784
+ "at": 1797781650557
 }
