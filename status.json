@@ -30,12 +30,19 @@
    "head_sha": "f0615af021c5647f39ff407f7d97938932b0557f",
    "display_title": "Merge pull request #43 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T00:34:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338801761,
+    "size_in_bytes": 45363549,
+    "expires_at": "2027-01-19T00:35:47Z",
+    "created_at": "2026-12-20T00:35:51Z"
+   }
   },
   {
    "id": 50559677164,
@@ -668,5 +675,5 @@
    }
   }
  ],
- "at": 1797726912620
+ "at": 1797726966933
 }
