@@ -704,28 +704,7 @@
     "expires_at": "2027-01-19T10:41:02Z",
     "created_at": "2026-12-20T10:41:06Z"
    }
-  },
-  {
-   "id": 50614556215,
-   "run_number": 207,
-   "head_branch": "team/laden",
-   "head_sha": "0b54c00ed037ab1dde81769a8c8c642c1379859d",
-   "display_title": "Kuchenvitrine anhand der freigeschalteten Rezepte bestücken",
-   "created_at": "2026-12-20T10:40:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17361477127,
-    "size_in_bytes": 45417389,
-    "expires_at": "2027-01-19T10:41:12Z",
-    "created_at": "2026-12-20T10:41:16Z"
-   }
   }
  ],
- "at": 1797766086778
+ "at": 1797766098954
 }
