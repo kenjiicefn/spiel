@@ -13,7 +13,7 @@ func run():
 	for id in range(7,14):
 		g.build.buy(g,id)
 		s.extra.back()[1]=Vector2(98+id-7,1)
-	g.build.sync_extra(g,true)
+	g.build.sync_extra(g)
 	for node in g.build.extras:
 		assert(node.visible and is_equal_approx(node.position.y,wing.Plan.HEIGHT))
 		assert(node.find_children("*","GeometryInstance3D",true,false).size()>0)
@@ -24,7 +24,7 @@ func run():
 		wing.refresh(s)
 		assert(wing.output[k][id%2].visible and !wing.output[k][1-id%2].visible)
 		assert(wing.lamps[k].visible)
-		if k in [1,5]: assert(wing.lids[k].rotation.x>-.35)
+		if k in [1,5]: assert(is_equal_approx(wing.lids[k].rotation.x,-.39 if k==5 else -.08))
 		g._process(10.)
 		wing.refresh(s)
 		assert(s.stock[id]>0 and !wing.lamps[k].visible)

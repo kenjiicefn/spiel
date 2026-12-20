@@ -54,9 +54,13 @@ func run():
 	g.build.begin(g,6)
 	key(g,KEY_R)
 	key(g,KEY_E)
-	assert(g.build.active and s.table_rot[0]==1)
+	assert(g.build.active and g.build.held==6 and "Gäste-WC" in g.build.reason)
+	for step in 3: key(g,KEY_R)
+	g.pos.y=1.25
+	key(g,KEY_E)
+	assert(g.build.held==-1 and s.table_rot[0]==1)
 	key(g,KEY_B)
-	assert(g.guests.chair(0).distance_to(Vector2(-4.766,1.5))<.01)
+	assert(g.guests.chair(0).distance_to(Vector2(-4.766,1.25))<.01)
 	g.order(90)
 	assert(s.pantry==[18,17,22,9])
 	s.sold=90

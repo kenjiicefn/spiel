@@ -51,7 +51,7 @@ func stride(d):
 	var next=Ausbau.Stairs.move_step(city,pos,d)
 	if next!=pos or jump_height<=0 or !city.has_method("support"): return next
 	# Only low furnishings can be cleared. Doors, stairs and walls stay solid.
-	if city.allowed(pos+d,jump_height): return pos+d
+	if city.call("support",pos+d)<=jump_height: return pos+d
 	return pos
 
 var jump_speed=0.
