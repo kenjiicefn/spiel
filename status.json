@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 50671223955,
+   "run_number": 592,
+   "head_branch": "team/spielsystem",
+   "head_sha": "459204a04b40f34fcc5d828d6b9ef122a98b4bb1",
+   "display_title": "Kasse B mit eigenen Bons, Küchenaufträge für den Lift und Sicherheitsdienst",
+   "created_at": "2026-12-20T19:42:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50671195004,
+   "run_number": 591,
+   "head_branch": "team/stadt",
+   "head_sha": "46af8eaaa855c501d0da223a11312d45ebb69b5d",
+   "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
+   "created_at": "2026-12-20T19:42:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50671193894,
+   "run_number": 590,
+   "head_branch": "team/interface",
+   "head_sha": "536d4b433db53339a3a9acce568dbdfc2b00340d",
+   "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
+   "created_at": "2026-12-20T19:42:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50671187260,
    "run_number": 589,
    "head_branch": "team/laden",
    "head_sha": "4021b60632fda42d61f85780c2d9d06a974d0def",
    "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
    "created_at": "2026-12-20T19:42:32Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -47,7 +89,7 @@
    "head_sha": "6e687c443d28a86c7cb5923ee230365b7ecc6c2f",
    "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
    "created_at": "2026-12-20T19:42:31Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -61,7 +103,7 @@
    "head_sha": "1df3a321847c7a8358d3938e59e6ad2b251ce362",
    "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
    "created_at": "2026-12-20T19:42:28Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -75,7 +117,7 @@
    "head_sha": "fe3c0c93c8a19ebe8933212e674f6f98d3a2cf69",
    "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
    "created_at": "2026-12-20T19:42:25Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -89,7 +131,7 @@
    "head_sha": "459204a04b40f34fcc5d828d6b9ef122a98b4bb1",
    "display_title": "Kasse B mit eigenen Bons, Küchenaufträge für den Lift und Sicherheits…",
    "created_at": "2026-12-20T19:42:23Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -623,95 +665,7 @@
     "expires_at": "2027-01-19T18:04:23Z",
     "created_at": "2026-12-20T18:04:27Z"
    }
-  },
-  {
-   "id": 50660373147,
-   "run_number": 567,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2feac4db2343fff8f13e4209a524adc5e2f5966b",
-   "display_title": "Merge pull request #157 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T18:01:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.162",
-   "combined": true,
-   "file": {
-    "id": 17379519654,
-    "size_in_bytes": 45613497,
-    "expires_at": "2027-01-19T18:03:08Z",
-    "created_at": "2026-12-20T18:03:12Z"
-   }
-  },
-  {
-   "id": 50660373147,
-   "run_number": 567,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2feac4db2343fff8f13e4209a524adc5e2f5966b",
-   "display_title": "Merge pull request #157 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T18:01:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.162",
-   "combined": false,
-   "file": {
-    "id": 17380655161,
-    "size_in_bytes": 45612956,
-    "expires_at": "2027-01-19T18:02:46Z",
-    "created_at": "2026-12-20T18:02:50Z"
-   }
-  },
-  {
-   "id": 50660360010,
-   "run_number": 566,
-   "head_branch": "team/npc",
-   "head_sha": "36df6f8079522fd6421d13f384eb14aee5649bd9",
-   "display_title": "Freie Gehwege und ruhigere Sitz- und Arbeitsanimationen",
-   "created_at": "2026-12-20T18:01:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.161",
-   "combined": true,
-   "file": {
-    "id": 17379034075,
-    "size_in_bytes": 45613497,
-    "expires_at": "2027-01-19T18:03:03Z",
-    "created_at": "2026-12-20T18:03:07Z"
-   }
-  },
-  {
-   "id": 50660360010,
-   "run_number": 566,
-   "head_branch": "team/npc",
-   "head_sha": "36df6f8079522fd6421d13f384eb14aee5649bd9",
-   "display_title": "Freie Gehwege und ruhigere Sitz- und Arbeitsanimationen",
-   "created_at": "2026-12-20T18:01:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.161",
-   "combined": false,
-   "file": {
-    "id": 17379138877,
-    "size_in_bytes": 45606407,
-    "expires_at": "2027-01-19T18:02:39Z",
-    "created_at": "2026-12-20T18:02:43Z"
-   }
   }
  ],
- "at": 1797795754735
+ "at": 1797795781734
 }
