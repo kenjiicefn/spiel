@@ -21,6 +21,20 @@
  ],
  "runs": [
   {
+   "id": 50559280745,
+   "run_number": 138,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "917f7abdc1ff7c35c4a4895aa5e7242529ddd094",
+   "display_title": "Merge pull request #41 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T00:26:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50559194690,
    "run_number": 137,
    "head_branch": "team/kern",
@@ -55,8 +69,8 @@
    "head_sha": "ce1166a46a350d7fa43907f3fd44779e9751e7fe",
    "display_title": "3D-Gang mit Standbein und Kniehub, flüssigere LAN-Avatare",
    "created_at": "2026-12-20T00:25:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -651,5 +665,5 @@
    }
   }
  ],
- "at": 1797726398325
+ "at": 1797726413109
 }
