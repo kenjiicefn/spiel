@@ -58,6 +58,7 @@ const BOARD=10012
 const RACK=10013
 
 static func model(g,id):
+	if id>=10014: return g.city.pots[id-10014]
 	if id==RACK: return g.city.dry_rack
 	if id==BOARD: return g.city.board_mount
 	if id==COUNTER: return g.city.service_bar
@@ -232,6 +233,14 @@ func validate(g):
 		for who in [g.pos]+g.poses.values().map(func(p):return p[0]):
 			if inside(point-who,Vector2(4.04,.67)): return "Jemand steht im Weg"
 		return ""
+	if held>=10014:
+		if point.x< -5.46 or point.x>(11.46 if g.state.level else 5.46) or point.y<.14 or point.y>5.47: return "Im Gastraum platzieren"
+		if absf(point.x)<1.17 or (point.x< -4.55 and absf(point.y-2.85)<1.): return "Durchgang frei halten"
+		for who in [g.pos]+g.poses.values().map(func(p):return p[0]):
+			if who.distance_to(point)<.64: return "Jemand steht im Weg"
+		for axis in [Vector2.ZERO,Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+			if !g.city.allowed(point+axis*.19): return "Mehr Abstand lassen"
+		return ""
 	if held>=FIX+8:
 		var patio=fixed_span(held,turns)
 		if point.x<2.4 or point.x>10.9 or point.y<6.+patio.y or point.y>9.-patio.y: return "Auf der Terrasse bleiben"
@@ -399,6 +408,14 @@ func step(g):
 				if depth<best:
 					best=depth
 					focus=FIX+j
+		if g.city.get("pots")!=null:
+			for k in g.city.pots.size():
+				var p=g.city.pots[k].position
+				var offset=Vector2(p.x,p.z)-g.pos
+				var depth=offset.dot(dir)
+				if depth>0 and depth<best and absf(offset.cross(dir))<.39:
+					best=depth
+					focus=10014+k
 		socket_focus(g,dir,best)
 		return
 	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.0,3.65)
@@ -502,7 +519,7 @@ func complete_showroom(s):
 	s.cleaner=3
 	s.pricing=2
 	for type in range(7+Studio.ITEMS.size()):
-		var maximum=2 if type==Lounge.KIOSK else limit(s)
+		var maximum=limit(s)
 		for index in range(count(s,type),maximum):
 			s.extra.append([type,null,0,11+index if type==6 else -1])
 	s.showroom_complete=true
@@ -573,7 +590,6 @@ func count(s,type):
 func buy(g,type):
 	var s=g.state
 	var n=count(s,type)
-	if type==14 and n>=2: return
 	if type==14 and preload("res://ausbau/progress.gd").rank(s)<Lounge.LEVEL: return
 	if !g.host or n>=limit(s) or s.money<price(type): return
 	g.biz.charge(s,price(type))
@@ -640,6 +656,7 @@ func sell_stored(g,k):
 	g.screens.refresh()
 
 static func fixed_span(id,angle):
+	if id>=10014: return Vector2.ONE*.39
 	if id==RACK: return Vector2(.62,1.94)
 	if id==BOARD: return Vector2(.16,2.32) if angle%2 else Vector2(2.32,.16)
 	if id==COUNTER: return Vector2(4.04,.67)
