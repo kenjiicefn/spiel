@@ -33,7 +33,7 @@
    "head_sha": "8aa9da3c611f49e29753b38fbe944009cef1fdac",
    "display_title": "Merge pull request #178 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T22:39:41Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,8 +61,8 @@
    "head_sha": "4d0674ad04499683b8405315b868ddc12c6f0de0",
    "display_title": "Merge pull request #180 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T22:39:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -75,8 +75,8 @@
    "head_sha": "0aad5ce6ebd29526af76d0d061af253e7c0f2f84",
    "display_title": "Merge pull request #181 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T22:39:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -89,8 +89,8 @@
    "head_sha": "4b28f23403ff6bd765e346f0c6c2b80ea0d38037",
    "display_title": "Merge pull request #182 from kenjiicefn/team/laden",
    "created_at": "2026-12-20T22:39:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -103,8 +103,8 @@
    "head_sha": "1eefa50d1108aa8638aeca1f87b6c2c17503b283",
    "display_title": "Merge pull request #183 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T22:39:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -117,8 +117,8 @@
    "head_sha": "d83739e400b2dc67a8e031e0f03a9e379c684865",
    "display_title": "Merge pull request #184 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T22:39:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -783,73 +783,7 @@
     "expires_at": "2027-01-19T22:02:14Z",
     "created_at": "2026-12-20T22:02:17Z"
    }
-  },
-  {
-   "id": 50685721193,
-   "run_number": 680,
-   "head_branch": "team/ausbau",
-   "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
-   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
-   "created_at": "2026-12-20T22:01:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.275",
-   "combined": true,
-   "file": {
-    "id": 17390231163,
-    "size_in_bytes": 65636000,
-    "expires_at": "2027-01-19T22:02:28Z",
-    "created_at": "2026-12-20T22:02:33Z"
-   }
-  },
-  {
-   "id": 50685721193,
-   "run_number": 680,
-   "head_branch": "team/ausbau",
-   "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
-   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
-   "created_at": "2026-12-20T22:01:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.275",
-   "combined": false,
-   "file": {
-    "id": 17390037397,
-    "size_in_bytes": 64887320,
-    "expires_at": "2027-01-19T22:01:59Z",
-    "created_at": "2026-12-20T22:02:04Z"
-   }
-  },
-  {
-   "id": 50685715597,
-   "run_number": 679,
-   "head_branch": "team/ausbau",
-   "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
-   "display_title": "Scannerzugriff, versetzte Pflanzen und eingerichtete Admin-Galerie",
-   "created_at": "2026-12-20T22:01:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.274",
-   "combined": true,
-   "file": {
-    "id": 17389703508,
-    "size_in_bytes": 65635999,
-    "expires_at": "2027-01-19T22:03:02Z",
-    "created_at": "2026-12-20T22:03:06Z"
-   }
   }
  ],
- "at": 1797806401559
+ "at": 1797806455449
 }
