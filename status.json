@@ -103,12 +103,19 @@
    "head_sha": "023d1d52a07055abeb3b034f9e4bbc5b11f97319",
    "display_title": "Robert rechts im Regallager parken und beide Lagerwege testen",
    "created_at": "2026-12-20T12:24:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365362742,
+    "size_in_bytes": 45478662,
+    "expires_at": "2027-01-19T12:25:58Z",
+    "created_at": "2026-12-20T12:26:02Z"
+   }
   },
   {
    "id": 50624698163,
@@ -613,63 +620,7 @@
     "expires_at": "2027-01-19T12:19:42Z",
     "created_at": "2026-12-20T12:19:45Z"
    }
-  },
-  {
-   "id": 50623902818,
-   "run_number": 296,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5f153c03382ccf682750dbd4190321e35c6453dd",
-   "display_title": "Merge pull request #89 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T12:16:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17365660160,
-    "size_in_bytes": 45474174,
-    "expires_at": "2027-01-19T12:17:31Z",
-    "created_at": "2026-12-20T12:17:35Z"
-   }
-  },
-  {
-   "id": 50623902818,
-   "run_number": 296,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5f153c03382ccf682750dbd4190321e35c6453dd",
-   "display_title": "Merge pull request #89 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T12:16:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17365331238,
-    "size_in_bytes": 45473728,
-    "expires_at": "2027-01-19T12:16:52Z",
-    "created_at": "2026-12-20T12:16:55Z"
-   }
-  },
-  {
-   "id": 50623896976,
-   "run_number": 295,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4ddb6e7bf9e931143cd74d55777955f79bcec78f",
-   "display_title": "Merge pull request #88 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T12:16:12Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797769545403
+ "at": 1797769575200
 }
