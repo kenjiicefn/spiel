@@ -33,7 +33,7 @@
    "head_sha": "e4fbe906f8f4a45346e71563d0477ee9911884e0",
    "display_title": "Merge pull request #138 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T17:10:37Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -127,12 +127,42 @@
    "head_sha": "74695af29c803d20bf0fa73e21aef113c4b83ce3",
    "display_title": "Pflanzenscanner, vier Terminals, Hochregale und Galerieküche",
    "created_at": "2026-12-20T17:09:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.104",
+   "combined": true,
+   "file": {
+    "id": 17378045550,
+    "size_in_bytes": 45590110,
+    "expires_at": "2027-01-19T17:10:35Z",
+    "created_at": "2026-12-20T17:10:39Z"
+   }
+  },
+  {
+   "id": 50654727275,
+   "run_number": 509,
+   "head_branch": "team/ausbau",
+   "head_sha": "74695af29c803d20bf0fa73e21aef113c4b83ce3",
+   "display_title": "Pflanzenscanner, vier Terminals, Hochregale und Galerieküche",
+   "created_at": "2026-12-20T17:09:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.104",
+   "combined": false,
+   "file": {
+    "id": 17378085180,
+    "size_in_bytes": 45585434,
+    "expires_at": "2027-01-19T17:09:46Z",
+    "created_at": "2026-12-20T17:09:50Z"
+   }
   },
   {
    "id": 50654717463,
@@ -703,29 +733,7 @@
     "expires_at": "2027-01-19T16:39:15Z",
     "created_at": "2026-12-20T16:39:18Z"
    }
-  },
-  {
-   "id": 50651477397,
-   "run_number": 490,
-   "head_branch": "team/kern",
-   "head_sha": "78e79409aa0cca42379580a543f5e11b7db8409a",
-   "display_title": "Kurze Bewegungsschritte an Wänden und Durchgängen",
-   "created_at": "2026-12-20T16:38:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.85",
-   "combined": true,
-   "file": {
-    "id": 17376476826,
-    "size_in_bytes": 45579148,
-    "expires_at": "2027-01-19T16:39:39Z",
-    "created_at": "2026-12-20T16:39:42Z"
-   }
   }
  ],
- "at": 1797786640924
+ "at": 1797786654440
 }
