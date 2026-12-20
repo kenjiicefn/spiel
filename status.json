@@ -33,7 +33,7 @@
    "head_sha": "5a23834aa67cc473ec018b518388ecdf19a5e288",
    "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
    "created_at": "2026-12-20T22:06:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "5a23834aa67cc473ec018b518388ecdf19a5e288",
    "display_title": "Beidhändiger Transport, Weg zur Feinkost und Mischkorbtest",
    "created_at": "2026-12-20T22:06:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -711,5 +711,5 @@
    }
   }
  ],
- "at": 1797804380159
+ "at": 1797804396843
 }
