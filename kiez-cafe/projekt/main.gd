@@ -52,7 +52,14 @@ func refresh_stations():
 	POINTS[2]=city.station_point(FRONT[2])
 	grill_point=city.station_point(team.tools3d.GRILL)
 
+var vault_remaining=0.
 func stride(d):
+	if vault_remaining>0.: return pos
+	# Commit to the short crossing only after clearing the inner handrail.
+	var stairs=Ausbau.Stairs
+	if city.wing.stairs.visible and pos.x>113.7 and pos.x<114.1 and d.x<0. and pos.x+d.x<=113.72 and pos.y>stairs.START+.12 and pos.y<stairs.END and jump_height>=.92:
+		vault_remaining=pos.x-113.22
+		return pos
 	var next=Ausbau.Stairs.move_step(city,pos,d)
 	if next!=pos or jump_height<=0: return next
 	# Only low furnishings can be cleared. Doors, stairs and walls stay solid.
@@ -76,6 +83,14 @@ func request_food(id:int):
 		message.rpc_id(peer,pass_desk.transfer(self,peer,poses[peer][0],id))
 
 func jump_step(dt):
+	if vault_remaining>0.:
+		var step=minf(vault_remaining,dt*4.)
+		pos.x-=step
+		vault_remaining-=step
+		if vault_remaining<=0.:
+			var upper=Ausbau.Stairs.height(pos)
+			pos.x-=100.
+			jump_height+=upper-Ausbau.Stairs.height(pos)
 	if jump_height<=support_height and jump_speed<=0: return
 	jump_height+=jump_speed*dt-10.*dt*dt
 	jump_speed-=20.*dt
@@ -194,6 +209,7 @@ func preference(value, key):
 	apply_options()
 func resume(): menu("")
 func reset_position():
+	vault_remaining=0.
 	support_height=0.
 	jump_speed=0.
 	jump_height=0.
@@ -388,7 +404,7 @@ func welcome(data):
 @rpc("any_peer", "unreliable_ordered")
 func move_player(p: Vector2, a: float, height:float=0.):
 	if host and p.is_finite() and is_finite(a) and is_finite(height):
-		poses[multiplayer.get_remote_sender_id()] = [p, a,clampf(height,0.,1.1)]
+		poses[multiplayer.get_remote_sender_id()] = [p, a,clampf(height,0.,5.6 if Ausbau.Stairs.inside(p) else 1.1)]
 # Reliable ENet channel for compressed state, independent of movement.
 @rpc("authority","call_remote","reliable",1)
 func snapshot(packet:PackedByteArray,size:int):

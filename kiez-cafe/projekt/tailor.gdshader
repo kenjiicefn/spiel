@@ -61,12 +61,22 @@ void vertex(){
   float t=clamp((h-local.y)/(.45*h),0.,1.);
   vec3 shoulder=vec3(.18*h,h,0.);
   vec3 axis=reach.xyz-shoulder;
-  vec3 bend_dir=normalize(cross(axis,vec3(-1.,-.35,0.)));
-  vec3 elbow=shoulder+.5*axis+bend_dir*sqrt(max(.001,.065*h*h-.25*dot(axis,axis)));
+  // Keep the elbow below the grip. Rotate each cross section instead of
+  // shearing the forearm flat when it reaches forward.
+  vec3 normal_axis=axis/max(.0001,length(axis));
+  vec3 pole=vec3(.55,-1.,-.24);
+  vec3 bend_dir=normalize(pole-normal_axis*dot(pole,normal_axis)+vec3(.0001,0.,0.));
+  vec3 elbow=shoulder+.5*axis+bend_dir*sqrt(max(.001,.071*h*h-.25*dot(axis,axis)));
   float fore=max(0.,2.*t-1.);
   vec3 center=mix(mix(shoulder,elbow,min(1.,2.*t)),reach.xyz,fore);
   vec3 rest=shoulder+vec3(.014*sin(3.14*t)-.037*fore,-.45*h*t,.025*t+.09*fore);
-  VERTEX=mix(VERTEX,center+local-rest,reach.w*smoothstep(0.,.16,t));
+  if(h<1.28) rest-=vec3(.024*t,0.,.062*t);
+  vec3 along=normalize(mix(elbow-shoulder,reach.xyz-elbow,smoothstep(.39,.61,t)));
+  vec3 right=normalize(cross(vec3(0.,0.,1.),along)+vec3(.0001,0.,0.));
+  mat3 frame=mat3(right,-along,cross(right,-along));
+  float weight=reach.w*smoothstep(0.,.16,t);
+  VERTEX=mix(VERTEX,center+frame*(local-rest),weight);
+  NORMAL=normalize(mix(NORMAL,frame*NORMAL,weight));
  }
 }
 void fragment(){
