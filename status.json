@@ -15,7 +15,7 @@
    "head_sha": "a029ed22b8b35d4e3723adf126a05035b1407783",
    "display_title": "Merge pull request #169 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T20:06:59Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -139,8 +139,8 @@
    "head_sha": "681110fc3eacbb811a58477d9348e482ecab183f",
    "display_title": "Merge pull request #168 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T20:01:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "lukaswensauer-alt"
    },
@@ -559,29 +559,7 @@
     "expires_at": "2027-01-19T19:54:13Z",
     "created_at": "2026-12-20T19:54:18Z"
    }
-  },
-  {
-   "id": 50672244781,
-   "run_number": 603,
-   "head_branch": "team/laden",
-   "head_sha": "766760ea5857d3fe00b7c14effac2a0723b0802e",
-   "display_title": "Rechten Thekenteil mit Geräten trennen und Bürodurchgang prüfen",
-   "created_at": "2026-12-20T19:53:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.198",
-   "combined": true,
-   "file": {
-    "id": 17384399045,
-    "size_in_bytes": 45644821,
-    "expires_at": "2027-01-19T19:54:33Z",
-    "created_at": "2026-12-20T19:54:36Z"
-   }
   }
  ],
- "at": 1797797231364
+ "at": 1797797245577
 }
