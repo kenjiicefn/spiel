@@ -33,12 +33,42 @@
    "head_sha": "132af9855d7fdf3466f9b58ef976dba9916525e0",
    "display_title": "Küchengeräte per Scanner zwischen Anschlüssen tauschen",
    "created_at": "2026-12-20T16:43:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.97",
+   "combined": true,
+   "file": {
+    "id": 17375987887,
+    "size_in_bytes": 45582311,
+    "expires_at": "2027-01-19T16:44:16Z",
+    "created_at": "2026-12-20T16:44:19Z"
+   }
+  },
+  {
+   "id": 50651987399,
+   "run_number": 502,
+   "head_branch": "team/ausbau",
+   "head_sha": "132af9855d7fdf3466f9b58ef976dba9916525e0",
+   "display_title": "Küchengeräte per Scanner zwischen Anschlüssen tauschen",
+   "created_at": "2026-12-20T16:43:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.97",
+   "combined": false,
+   "file": {
+    "id": 17376263818,
+    "size_in_bytes": 45581887,
+    "expires_at": "2027-01-19T16:43:54Z",
+    "created_at": "2026-12-20T16:43:58Z"
+   }
   },
   {
    "id": 50651975010,
@@ -47,12 +77,20 @@
    "head_sha": "132af9855d7fdf3466f9b58ef976dba9916525e0",
    "display_title": "Küchengeräte per Scanner zwischen Anschlüssen tauschen",
    "created_at": "2026-12-20T16:43:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.96",
+   "combined": true,
+   "file": {
+    "id": 17376966137,
+    "size_in_bytes": 45582311,
+    "expires_at": "2027-01-19T16:44:16Z",
+    "created_at": "2026-12-20T16:44:21Z"
+   }
   },
   {
    "id": 50651900573,
@@ -713,5 +751,5 @@
    }
   }
  ],
- "at": 1797785044904
+ "at": 1797785074527
 }
