@@ -141,6 +141,12 @@ static func process_order(s,lane,tier):
 			w.due[lane]=s.time+maxf(2.,7.-tier)
 	return "Station bereit"
 
+# Per-role strengths scale with the applicant. Inexperienced staff occasionally
+# need another moment, but never waste ingredients or lose an order.
+static func delay(w,lane,role,tier):
+	var cycle=(w.sold*3+lane*7+role*13)%20
+	return 2. if cycle<5-tier else 0.
+
 static func advance(s):
 	if !s.open or !s.has("winter"): return
 	var w=s.winter
@@ -168,13 +174,21 @@ static func advance(s):
 			var bit=1<<(t-1)
 			if !(w.staff[role]&bit) or (w.rest[role]|busy[role])&bit: continue
 			busy[role]|=bit
-			if s.time<w.due[lane]-.65*t: break
+			if s.time<w.due[lane]-.65*t+delay(w,lane,role,t): break
 			var cost=wage(t)
 			if s.money<cost+(SUPPLY[k] if role==0 else 0): break
 			if role==0:
 				action(s,370+k,1)
+				if t>=3: add(s,k,t-2)
 				w.due[lane]=s.time+5.
-			else: process_order(s,lane,t)
+			else:
+				process_order(s,lane,t)
+				if role==2 and t>=3:
+					var tip=t-2
+					s.money+=tip
+					s.sales+=tip
+					s.card+=tip
+					w.receipt+="  ·  +%d € Trinkgeld"%tip
 			buy(s,cost)
 			s.payroll+=cost
 			break
