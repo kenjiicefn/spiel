@@ -170,6 +170,11 @@ func begin(g,id=-1):
 	step(g)
 
 func finish(g):
+	appliance=-1
+	target_site=-1
+	if is_instance_valid(beacon):
+		beacon.queue_free()
+		beacon=null
 	if held>=0:
 		source.transform=saved_transform
 		source.visible=saved_visibility
@@ -285,9 +290,63 @@ func validate(g):
 		if inside(point-spot,extent+Vector2.ONE*.15): return "Pflanze im Weg"
 	return ""
 
+var appliance=-1
+var target_site=-1
+var beacon
+func socket_focus(g,dir,depth):
+	target_site=-1
+	if !g.state.level: return
+	for i in 6:
+		if appliance<0 and !g.state.machines[i]: continue
+		var delta=g.state.sites[i]-g.pos
+		var d=delta.dot(dir)
+		if d<.2 or d>depth or absf(delta.cross(dir))>.68: continue
+		var height=1.64+d*tan(g.pitch)
+		if height<-.35 or height>2.05: continue
+		var valid=true
+		for k in range(1,ceili((delta.length()-.98)/.09)):
+			if !g.city.allowed(g.pos+.09*k*delta.normalized()):
+				valid=false
+				break
+		if valid:
+			target_site=i
+			depth=d
+			focus=-1
+	if target_site<0:
+		if is_instance_valid(beacon): beacon.hide()
+		return
+	if !is_instance_valid(beacon):
+		beacon=Label3D.new()
+		beacon.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		beacon.pixel_size=.0017
+		beacon.font_size=42
+		beacon.outline_size=14
+		beacon.outline_modulate=Color("102c26")
+		g.city.add_child(beacon)
+	beacon.show()
+	beacon.position=Plan.world(g.state.sites[target_site])+Vector3.UP*1.95
+	var name=Plan.MACHINES[target_site][0] if g.state.machines[target_site] else "Freier Anschluss"
+	beacon.modulate=Color("ffd785" if appliance<0 else "87ffc7")
+	beacon.text=name+"\nE · "+("Versetzen" if appliance<0 else ("Abbrechen" if target_site==appliance else "Hier anschließen"))
+
+func move_appliance(g):
+	if appliance<0:
+		appliance=target_site
+		g.message("Anderen Anschluss anvisieren und E drücken")
+	elif target_site==appliance:
+		appliance=-1
+	elif Plan.relocate(g,appliance,g.state.sites[target_site]):
+		appliance=-1
+		g.sound.play("click",.65)
+		g.message("Gerät angeschlossen")
+	else:
+		g.message("Gerät arbeitet oder Platz ist belegt")
+
 func step(g):
 	var dir=Vector2(-sin(g.yaw),-cos(g.yaw))
 	if held<0:
+		target_site=-1
+		if is_instance_valid(beacon): beacon.hide()
 		var best=4.26
 		focus=-1
 		for i in 10+g.state.extra.size():
@@ -340,6 +399,7 @@ func step(g):
 				if depth<best:
 					best=depth
 					focus=FIX+j
+		socket_focus(g,dir,best)
 		return
 	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.0,3.65)
 	if reach!=0.: distance=reach
@@ -394,7 +454,9 @@ func handle(g,e):
 		if held>=0: place(g)
 		else:
 			step(g)
-			if focus>=0: begin(g,focus)
+			if target_site>=0: move_appliance(g)
+			elif appliance>=0: g.message("Zielanschluss anvisieren")
+			elif focus>=0: begin(g,focus)
 			else: g.message("Bewegliches Möbel anvisieren · höchstens 4 m")
 	elif held>=0:
 		if key in [KEY_Q,KEY_T]:
