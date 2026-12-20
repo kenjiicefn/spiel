@@ -33,7 +33,7 @@
    "head_sha": "f8191bb6071e1de6340042e7a231ab1c37dd88de",
    "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
    "created_at": "2026-12-20T16:39:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,42 @@
    "head_sha": "69d89612b8399c034c1049864f3a086cd5aec081",
    "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
    "created_at": "2026-12-20T16:38:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.88",
+   "combined": true,
+   "file": {
+    "id": 17376775911,
+    "size_in_bytes": 45579153,
+    "expires_at": "2027-01-19T16:39:50Z",
+    "created_at": "2026-12-20T16:39:53Z"
+   }
+  },
+  {
+   "id": 50651497723,
+   "run_number": 493,
+   "head_branch": "team/spielsystem",
+   "head_sha": "69d89612b8399c034c1049864f3a086cd5aec081",
+   "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
+   "created_at": "2026-12-20T16:38:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.88",
+   "combined": false,
+   "file": {
+    "id": 17376202480,
+    "size_in_bytes": 45557667,
+    "expires_at": "2027-01-19T16:39:27Z",
+    "created_at": "2026-12-20T16:39:31Z"
+   }
   },
   {
    "id": 50651492980,
@@ -75,12 +105,20 @@
    "head_sha": "69d89612b8399c034c1049864f3a086cd5aec081",
    "display_title": "Anreisen und Parkplätze an Besuche binden",
    "created_at": "2026-12-20T16:38:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.87",
+   "combined": true,
+   "file": {
+    "id": 17376287480,
+    "size_in_bytes": 45579150,
+    "expires_at": "2027-01-19T16:40:13Z",
+    "created_at": "2026-12-20T16:40:17Z"
+   }
   },
   {
    "id": 50651485201,
@@ -699,5 +737,5 @@
    }
   }
  ],
- "at": 1797784796182
+ "at": 1797784824419
 }
