@@ -27,18 +27,102 @@
  ],
  "runs": [
   {
-   "id": 50613230425,
-   "run_number": 191,
+   "id": 50613349450,
+   "run_number": 195,
+   "head_branch": "team/interface",
+   "head_sha": "36ef67c3f914282ef031c0fc4a225dec75820ba7",
+   "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
+   "created_at": "2026-12-20T10:27:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50613346529,
+   "run_number": 194,
    "head_branch": "team/spielsystem",
-   "head_sha": "9103872aaeace31dfe8c122c0ecec852b9ee963a",
+   "head_sha": "6ff002e2e12246036ea19530ccfff9425fa7a39c",
    "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
-   "created_at": "2026-12-20T10:26:11Z",
+   "created_at": "2026-12-20T10:27:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50613345273,
+   "run_number": 193,
+   "head_branch": "team/interface",
+   "head_sha": "36ef67c3f914282ef031c0fc4a225dec75820ba7",
+   "display_title": "Individuelle Stärken und Zuverlässigkeit bei der Bewerbung vergleichen",
+   "created_at": "2026-12-20T10:27:25Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 50613342461,
+   "run_number": 192,
+   "head_branch": "team/spielsystem",
+   "head_sha": "6ff002e2e12246036ea19530ccfff9425fa7a39c",
+   "display_title": "Zuverlässigkeit, Einkaufsbonus und Trinkgeld nach Qualifikation staffeln",
+   "created_at": "2026-12-20T10:27:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50613230425,
+   "run_number": 191,
+   "head_branch": "team/spielsystem",
+   "head_sha": "9103872aaeace31dfe8c122c0ecec852b9ee963a",
+   "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
+   "created_at": "2026-12-20T10:26:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360996600,
+    "size_in_bytes": 45409990,
+    "expires_at": "2027-01-19T10:27:21Z",
+    "created_at": "2026-12-20T10:27:25Z"
+   }
+  },
+  {
+   "id": 50613230425,
+   "run_number": 191,
+   "head_branch": "team/spielsystem",
+   "head_sha": "9103872aaeace31dfe8c122c0ecec852b9ee963a",
+   "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
+   "created_at": "2026-12-20T10:26:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17360263668,
+    "size_in_bytes": 45408500,
+    "expires_at": "2027-01-19T10:26:49Z",
+    "created_at": "2026-12-20T10:26:53Z"
+   }
   },
   {
    "id": 50613225824,
@@ -47,12 +131,19 @@
    "head_sha": "9103872aaeace31dfe8c122c0ecec852b9ee963a",
    "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
    "created_at": "2026-12-20T10:26:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360683122,
+    "size_in_bytes": 45409991,
+    "expires_at": "2027-01-19T10:27:24Z",
+    "created_at": "2026-12-20T10:27:28Z"
+   }
   },
   {
    "id": 50613223750,
@@ -61,12 +152,40 @@
    "head_sha": "ec31599748f6a7cf2acf91bb7433a53b8a1546f7",
    "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
    "created_at": "2026-12-20T10:26:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360439754,
+    "size_in_bytes": 45409990,
+    "expires_at": "2027-01-19T10:27:15Z",
+    "created_at": "2026-12-20T10:27:19Z"
+   }
+  },
+  {
+   "id": 50613223750,
+   "run_number": 189,
+   "head_branch": "team/interface",
+   "head_sha": "ec31599748f6a7cf2acf91bb7433a53b8a1546f7",
+   "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
+   "created_at": "2026-12-20T10:26:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17360752583,
+    "size_in_bytes": 45406776,
+    "expires_at": "2027-01-19T10:26:47Z",
+    "created_at": "2026-12-20T10:26:51Z"
+   }
   },
   {
    "id": 50613218942,
@@ -89,12 +208,40 @@
    "head_sha": "46365ab29c59533774fcf347b2a654e7fa1ce3ab",
    "display_title": "Spezialitäten im LAN-Abholhinweis korrekt benennen",
    "created_at": "2026-12-20T10:26:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17361215608,
+    "size_in_bytes": 45409990,
+    "expires_at": "2027-01-19T10:27:19Z",
+    "created_at": "2026-12-20T10:27:23Z"
+   }
+  },
+  {
+   "id": 50613218095,
+   "run_number": 187,
+   "head_branch": "team/kern",
+   "head_sha": "46365ab29c59533774fcf347b2a654e7fa1ce3ab",
+   "display_title": "Spezialitäten im LAN-Abholhinweis korrekt benennen",
+   "created_at": "2026-12-20T10:26:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17361130667,
+    "size_in_bytes": 45406337,
+    "expires_at": "2027-01-19T10:26:44Z",
+    "created_at": "2026-12-20T10:26:48Z"
+   }
   },
   {
    "id": 50613212789,
@@ -103,12 +250,19 @@
    "head_sha": "46365ab29c59533774fcf347b2a654e7fa1ce3ab",
    "display_title": "Spezialitäten im LAN-Abholhinweis korrekt benennen",
    "created_at": "2026-12-20T10:26:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360489716,
+    "size_in_bytes": 45409990,
+    "expires_at": "2027-01-19T10:27:21Z",
+    "created_at": "2026-12-20T10:27:25Z"
+   }
   },
   {
    "id": 50613116210,
@@ -662,49 +816,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50612340439,
-   "run_number": 168,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b1ca4429f6c715806f0cfc928c3354fc184599b3",
-   "display_title": "Merge pull request #49 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-20T10:17:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17360382849,
-    "size_in_bytes": 45389328,
-    "expires_at": "2027-01-19T10:18:46Z",
-    "created_at": "2026-12-20T10:18:51Z"
-   }
-  },
-  {
-   "id": 50612340439,
-   "run_number": 168,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b1ca4429f6c715806f0cfc928c3354fc184599b3",
-   "display_title": "Merge pull request #49 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-20T10:17:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17360173442,
-    "size_in_bytes": 45380913,
-    "expires_at": "2027-01-19T10:17:49Z",
-    "created_at": "2026-12-20T10:17:53Z"
-   }
   }
  ],
- "at": 1797762397790
+ "at": 1797762454599
 }
