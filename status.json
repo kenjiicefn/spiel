@@ -33,12 +33,42 @@
    "head_sha": "ef84e00b3c2b5eb178db4d6c06045d4bb3fa93e9",
    "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
    "created_at": "2026-12-20T22:01:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.279",
+   "combined": true,
+   "file": {
+    "id": 17390331389,
+    "size_in_bytes": 65636001,
+    "expires_at": "2027-01-19T22:02:28Z",
+    "created_at": "2026-12-20T22:02:32Z"
+   }
+  },
+  {
+   "id": 50685738204,
+   "run_number": 684,
+   "head_branch": "team/kern",
+   "head_sha": "ef84e00b3c2b5eb178db4d6c06045d4bb3fa93e9",
+   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
+   "created_at": "2026-12-20T22:01:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.279",
+   "combined": false,
+   "file": {
+    "id": 17389829663,
+    "size_in_bytes": 63871094,
+    "expires_at": "2027-01-19T22:02:13Z",
+    "created_at": "2026-12-20T22:02:19Z"
+   }
   },
   {
    "id": 50685733922,
@@ -47,12 +77,20 @@
    "head_sha": "ef84e00b3c2b5eb178db4d6c06045d4bb3fa93e9",
    "display_title": "Scanner separat freigeben, Büro und Kameras im Koop bedienen",
    "created_at": "2026-12-20T22:01:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.278",
+   "combined": true,
+   "file": {
+    "id": 17390002680,
+    "size_in_bytes": 65635999,
+    "expires_at": "2027-01-19T22:02:33Z",
+    "created_at": "2026-12-20T22:02:37Z"
+   }
   },
   {
    "id": 50685731838,
@@ -75,12 +113,20 @@
    "head_sha": "da9238b1ba50b2b8a4470769fbf7f6ed9226e040",
    "display_title": "Marktnavigation und einzelne Scannerfreigabe im Pausenmenü",
    "created_at": "2026-12-20T22:01:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.276",
+   "combined": true,
+   "file": {
+    "id": 17390053245,
+    "size_in_bytes": 65636000,
+    "expires_at": "2027-01-19T22:02:14Z",
+    "created_at": "2026-12-20T22:02:17Z"
+   }
   },
   {
    "id": 50685721193,
@@ -89,12 +135,42 @@
    "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T22:01:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.275",
+   "combined": true,
+   "file": {
+    "id": 17390231163,
+    "size_in_bytes": 65636000,
+    "expires_at": "2027-01-19T22:02:28Z",
+    "created_at": "2026-12-20T22:02:33Z"
+   }
+  },
+  {
+   "id": 50685721193,
+   "run_number": 680,
+   "head_branch": "team/ausbau",
+   "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
+   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
+   "created_at": "2026-12-20T22:01:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.275",
+   "combined": false,
+   "file": {
+    "id": 17390037397,
+    "size_in_bytes": 64887320,
+    "expires_at": "2027-01-19T22:01:59Z",
+    "created_at": "2026-12-20T22:02:04Z"
+   }
   },
   {
    "id": 50685715597,
@@ -643,57 +719,7 @@
     "expires_at": "2027-01-19T21:52:07Z",
     "created_at": "2026-12-20T21:52:11Z"
    }
-  },
-  {
-   "id": 50684700515,
-   "run_number": 661,
-   "head_branch": "team/npc",
-   "head_sha": "4c4ee396cabfced3fa78049cc47e0cc3b474b372",
-   "display_title": "Großlieferungen vom Wagen zur Tür tragen",
-   "created_at": "2026-12-20T21:51:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.256",
-   "combined": true,
-   "file": {
-    "id": 17390042186,
-    "size_in_bytes": 65468911,
-    "expires_at": "2027-01-19T21:57:17Z",
-    "created_at": "2026-12-20T21:57:21Z"
-   }
-  },
-  {
-   "id": 50684694220,
-   "run_number": 660,
-   "head_branch": "team/stadt",
-   "head_sha": "b4437e8a02600f451ade5ccd2fa3eebd5676bad7",
-   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
-   "created_at": "2026-12-20T21:51:07Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 50684685006,
-   "run_number": 659,
-   "head_branch": "team/stadt",
-   "head_sha": "b4437e8a02600f451ade5ccd2fa3eebd5676bad7",
-   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
-   "created_at": "2026-12-20T21:51:01Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1797804093431
+ "at": 1797804171766
 }
