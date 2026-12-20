@@ -33,12 +33,40 @@
    "head_sha": "d91215810de5d7517ba8da85abae3962763a0acd",
    "display_title": "Merge pull request #85 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T11:58:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17363974243,
+    "size_in_bytes": 45470192,
+    "expires_at": "2027-01-19T11:59:24Z",
+    "created_at": "2026-12-20T11:59:27Z"
+   }
+  },
+  {
+   "id": 50622084037,
+   "run_number": 284,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d91215810de5d7517ba8da85abae3962763a0acd",
+   "display_title": "Merge pull request #85 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T11:58:29Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17364806239,
+    "size_in_bytes": 45469748,
+    "expires_at": "2027-01-19T11:59:17Z",
+    "created_at": "2026-12-20T11:59:22Z"
+   }
   },
   {
    "id": 50622069470,
@@ -47,8 +75,8 @@
    "head_sha": "92b5afd72ff5911fb1f90c1903061f003847ce77",
    "display_title": "Merge pull request #84 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T11:58:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -704,28 +732,7 @@
     "expires_at": "2027-01-19T11:46:00Z",
     "created_at": "2026-12-20T11:46:04Z"
    }
-  },
-  {
-   "id": 50620824721,
-   "run_number": 258,
-   "head_branch": "team/laden",
-   "head_sha": "91dbfa388b402129c24cf41dd768a06381bf1039",
-   "display_title": "Kaffeebar vorn, eigener Ofenschrank in der Hinterküche",
-   "created_at": "2026-12-20T11:45:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364175862,
-    "size_in_bytes": 45449679,
-    "expires_at": "2027-01-19T11:46:54Z",
-    "created_at": "2026-12-20T11:46:58Z"
-   }
   }
  ],
- "at": 1797767964104
+ "at": 1797767982618
 }
