@@ -15,6 +15,11 @@ var obstacles=[]
 var tills=[]
 var basket
 var goods=[]
+var previous_cart=[]
+var models={}
+var boards=[]
+var board_status=[]
+var showrooms=[]
 var van
 var shutters=[]
 var hazard=[]
@@ -43,6 +48,17 @@ func build(c):
 	c.add_child(self)
 	for shop in 2: hall(shop)
 	Deli.build(self)
+	var roast=preload("res://stadt/markt/roesterei.scn").instantiate()
+	add_child(roast)
+	roast.position=Vector3(21.09,5.51,-29.62)
+	obstacles.append(Rect2(318.99,-29.89,4.2,.84))
+	label("R Ö S T E R E I",Vector3(21.09,6.65,-29.49),.17,0.)
+	var signs=Craft.new(self,true)
+	for spot in [Vector3(28.35,5.88,-29.57),Vector3(26.65,1.91,-29.48)]:
+		signs.box(spot,Vector3(2.21,1.32,.08),DARK)
+		signs.box(spot+Vector3(0,.64,.04),Vector3(2.21,.04,.04),GOLD)
+		boards.append(label("",spot+Vector3(0,0,.065),.103,0.))
+	signs.finish()
 	van=preload("res://stadt/markt/lieferwagen.scn").instantiate()
 	add_child(van)
 	van.rotation.y=PI
@@ -91,14 +107,8 @@ func build(c):
 		a.box(Vector3(0,.098,0),Vector3(.118,.192,.118),"efe2ca")
 		a.box(Vector3(0,.137,0),Vector3(.121,.068,.121),["ab5231","284b43","c59542"][i%3])
 		a.finish()
-		var variants=[packet]
-		for k in 8:
-			var pack=load("res://stadt/markt/ware%d.scn"%k).instantiate()
-			basket.add_child(pack)
-			pack.position=packet.position
-			pack.scale=Vector3.ONE*.61
-			variants.append(pack)
-		goods.append(variants)
+		packet.hide()
+		goods.append([packet,null,null,null,null,null,null,null,null])
 	for x in [22.42,25.58]:
 		for i in 3:
 			var n=preload("res://stadt/markt/korb.scn").instantiate()
@@ -112,6 +122,19 @@ func hall(shop):
 	var tone=["194844","934329"][shop]
 	var a=Craft.new(self,true)
 	var base=Vector3(x,0,23)
+	var room=Node3D.new()
+	add_child(room)
+	showrooms.append(room)
+	if shop==1:
+		var tools=preload("res://stadt/markt/werkzeug.scn").instantiate()
+		room.add_child(tools)
+		tools.position=base+Vector3(-.84,2.09,10.86)
+		tools.rotation.y=PI
+		obstacles.append(Rect2(x-2.94,33.34,4.2,.66))
+		label("WERKZEUG   /   FARBEN",base+Vector3(-.84,3.09,10.77),.154)
+	a.box(base+Vector3(2.84,2.43,10.87),Vector3(2.44,1.18,.08),DARK)
+	a.box(base+Vector3(2.84,3.,10.82),Vector3(2.44,.04,.05),GOLD)
+	boards.append(label("",base+Vector3(2.84,2.43,10.79),.117))
 	var shell=Node3D.new()
 	add_child(shell)
 	shell.position=base
@@ -169,7 +192,7 @@ func hall(shop):
 				holder.add_child(art)
 				art.position=-game.build.origin(0)
 				art=holder
-			add_child(art)
+			room.add_child(art)
 			art.position=p+Vector3.UP*.097
 			art.rotation.y=PI
 			var half=game.build.extent_for(kind,0)
@@ -209,6 +232,7 @@ func hall(shop):
 	a.finish()
 
 func clear(p):
+	if p.x<300 and p.y> -20. and p.y<22.7: return true
 	var up=p.x>300
 	var x=p.x-(300 if up else 0)
 	if up and p.y<0:
@@ -307,6 +331,7 @@ func checkout(peer,pos,items):
 	elif b.has_method("buy_cart"): b.buy_cart(game,items)
 	else:
 		for key in items: b.buy(game,key)
+	stamp(s,items,2 if food else shop)
 	game.save()
 	return ""
 
@@ -321,6 +346,9 @@ func answer(result):
 
 func take():
 	if pending: return
+	if selected==-2:
+		game.menu("machines")
+		return
 	if counter>=0:
 		if cart.is_empty(): return
 		pending=true
@@ -339,6 +367,59 @@ func take():
 func remove_last():
 	if !pending and !cart.is_empty(): game.message(title(cart.pop_back())+" zurückgelegt")
 
+# One team stamp per store and day. Food pairs can span two receipts.
+func stamp(s,items,store):
+	var passbook=s.get("marktpass",{})
+
+	if passbook.get("day",0)!=s.day:
+		passbook={"day":s.day,"bits":0,"pair":0,"count":passbook.get("count",0)}
+	s.marktpass=passbook
+	var flag=1<<store
+	if passbook.bits & flag: return
+	if store==2:
+		if 100+(s.day-1)%4 in items: passbook.pair|=1
+		if 104+int((s.day-1)/2)%4 in items: passbook.pair|=2
+		if passbook.pair!=3: return
+	passbook.bits|=flag
+	passbook.count+=1
+	s.xp_credit+=12 if passbook.count%5==0 else 3
+
+func refresh_boards(s):
+	var book=s.get("marktpass",{})
+	var bits=book.get("bits",0) if book.get("day",0)==s.day else 0
+	var pair=book.get("pair",0) if book.get("day",0)==s.day else 0
+	var count=book.get("count",0)
+	if board_status==[s.day,bits,pair,count]: return
+	board_status=[s.day,bits,pair,count]
+	for j in 3:
+		var task="1 Artikel kaufen"
+		if j==2:
+			task=("✓ " if pair&1 else "")+title(100+(s.day-1)%4)+"\n"+("✓ " if pair&2 else "")+title(104+int((s.day-1)/2)%4)
+		boards[j].text="MARKTPASS  ·  %d/5\n"%[count%5]+("Heute erledigt" if bits&(1<<j) else task+"\n+%d XP"%(12 if count%5==4 else 3))
+
+	boards[3].text=boards[2].text
+
+func sync_basket():
+	if previous_cart==cart: return
+	for i in goods.size():
+		var key=cart[i] if i<cart.size() else -1
+		if i<previous_cart.size() and key==previous_cart[i]: continue
+		var slot=goods[i]
+		slot[0].visible=key>=0 and key<100
+		if i<previous_cart.size() and previous_cart[i]>=100:
+			var old=previous_cart[i]-99
+			slot[old].hide()
+			slot[old].queue_free()
+			slot[old]=null
+		if key>=100:
+			if !models.has(key): models[key]=load("res://stadt/markt/ware%d.scn"%(key-100))
+			var pack=models[key].instantiate()
+			basket.add_child(pack)
+			pack.position=slot[0].position
+			pack.scale=Vector3.ONE*.61
+			slot[key-99]=pack
+	previous_cart=cart.duplicate()
+
 func update(dt):
 	var s=game.state
 	var eta=s.get("courier_until",-100.)-s.time-9.
@@ -349,33 +430,48 @@ func update(dt):
 		var away=maxf(0.,-eta-5.2)
 		van.position=Vector3(-8.66+off*off*1.41-away*away*3.65,0,11.06+2.28*smoothstep(0.,2.8,off+away))
 		for j in 2: shutters[j].rotation.y=(-1 if j==0 else 1)*1.76*(1.-smoothstep(4.32,5.25,absf(eta)))
+	refresh_boards(s)
+	for j in showrooms.size():
+		var near=game.cam.global_position.distance_squared_to(Vector3(CENTRES[j],2,28))<900.
+		if showrooms[j].visible!=near: showrooms[j].visible=near
 	for clerk in cashiers:
+		if clerk.global_position.distance_squared_to(game.cam.global_position)>256.: continue
 		clerk.fabric.set_shader_parameter("reach",Vector4(.12*sin(s.time*2),1.1+.05*sin(s.time*5.),.48,.78))
 	basket.visible=game.playing and game.page=="" and !cart.is_empty() and !game.build.active
 	if basket.visible:
 		basket.rotation.z=sin(game.tick*3.)*.017
-		for i in goods.size():
-			var index=-1
-			if i<cart.size(): index=cart[i]-99 if cart[i]>=100 else 0
-			for k in goods[i].size(): goods[i][k].visible=k==index
+		sync_basket()
 	if !game.playing or game.page!="" or game.build.active or game.lesson.active: return
 	selected=-1
 	counter=-1
 	var p=game.pos
+	if cart.is_empty() and p.y<20 and p.y> -18: return
 	var dir=Vector2(-sin(game.yaw),-cos(game.yaw))
+	var tools=Vector2(CENTRES[1],33.86)-p
+	if tools.length_squared()<4.84 and dir.dot(tools.normalized())>.76:
+		selected=-2
+		game.target=-11
+		game.hint.show()
+		game.hint.text="E · Maschinenpark   /   Besen, Sauger & Geräte"
+		return
+	var beans=Vector2(321.09,-29.62)-p
+	if beans.length_squared()<4.84 and dir.dot(beans.normalized())>.72 and (cart.is_empty() or active_store==2):
+		selected=100
+		grocery=2
 	var best=.72
 	for j in 4:
 		var spot=tills[j] if j<2 else (Deli.TILL if j==3 else Vector2(24,-28.41))
 		var d=spot-p
-		if d.length()<2.14 and d.normalized().dot(dir)>.66 and !cart.is_empty(): counter=j
+		if !cart.is_empty() and mini(j,2)==active_store and d.length_squared()<4.5796 and d.normalized().dot(dir)>.66: counter=j
 	for item in displays:
 		var delta=item[0]-p
+		if delta.length_squared()>=5.76: continue
 		var score=dir.dot(delta.normalized())-.072*delta.length()
 		if score>best and delta.length()<2.4 and (cart.is_empty() or active_store==item[2]):
 			best=score
 			selected=item[1]
 			grocery=item[2]
-	if p.y< -20 and p.y> -28.35 and p.x>18 and p.x<30:
+	if (cart.is_empty() or active_store==2) and p.y< -20 and p.y> -28.35 and p.x>18 and p.x<30:
 		var ray=Vector3(dir.x*cos(game.pitch),sin(game.pitch),dir.y*cos(game.pitch))
 		var eye=Vector3(p.x,1.64,p.y)
 		var nearest=2.15
