@@ -1,28 +1,10 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
    "ref": "refs/heads/team/interface"
   },
   {
-   "ref": "refs/heads/team/kern"
-  },
-  {
-   "ref": "refs/heads/team/laden"
-  },
-  {
-   "ref": "refs/heads/team/npc"
-  },
-  {
-   "ref": "refs/heads/team/produkte"
-  },
-  {
    "ref": "refs/heads/team/spielsystem"
-  },
-  {
-   "ref": "refs/heads/team/stadt"
   }
  ],
  "runs": [
@@ -33,7 +15,7 @@
    "head_sha": "873b2892a1b661761f263648b4f9cb39e366f41c",
    "display_title": "A5/A6 · Einzelwartung und bezahlter Urlaub mit automatischer Rückkehr",
    "created_at": "2026-12-20T12:18:37Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -620,28 +602,7 @@
     "expires_at": "2027-01-19T11:57:46Z",
     "created_at": "2026-12-20T11:57:50Z"
    }
-  },
-  {
-   "id": 50621914543,
-   "run_number": 274,
-   "head_branch": "team/spielsystem",
-   "head_sha": "290823b8cc041db37d0ecc1c6c15f0443e82a5f7",
-   "display_title": "Chargenabgleich, Mindestmengen und Sanierungsplan bei Minus",
-   "created_at": "2026-12-20T11:56:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364009099,
-    "size_in_bytes": 45470186,
-    "expires_at": "2027-01-19T11:57:44Z",
-    "created_at": "2026-12-20T11:57:48Z"
-   }
   }
  ],
- "at": 1797769129055
+ "at": 1797769142962
 }
