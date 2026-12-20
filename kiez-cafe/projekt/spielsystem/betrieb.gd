@@ -31,6 +31,7 @@ const EXPAND = [
 	[10, "Premiumkarte", "Neue Preise · +2 € pro Gast", 70, "tips"], 
 	[13, "Sommerterrasse", "Drei Außentische · +3 € pro Gast", 110, "terrace"]]
 const ROUTE = [Vector3(4.94,0,-8.18),Vector3(5,0,-5),Vector3(4.78,0,-2.61), Vector3(4.55, 0, - 0.17), Vector3(2.1, 0, 0.68), Vector3(1.0, 0, 4.1), Vector3(0.32, 0, 5.55), Vector3(0.22, 0, 6.8), Vector3(-1.16, 0, 6.82)]
+const M=preload("res://spielsystem/management.gd")
 const TRIP = 10.0
 var game
 func _init(parent):
@@ -50,11 +51,14 @@ func charge(s, amount):
 func wage(s, i, cost):
 	s.money -= cost
 	s.payroll += cost
+	s.team_energy=maxi(0,s.team_energy-(1 if s.manager else 2))
 	s.staff_tasks[i] += 1
+func unit_price(i):
+	return M.unit(game.get_ref().state,i,PACKS[i][1])
 func quote(cart):
 	var pack=["Sammelbestellung",0,[0,0,0,0]]
 	for i in cart.size():
-		pack[1]+=PACKS[i][1]*cart[i]
+		pack[1]+=unit_price(i)*cart[i]
 		for j in 4: pack[2][j]+=cart[i]*PACKS[i][2][j]
 	return pack
 func request(s,index,cart=[]):
@@ -64,14 +68,14 @@ func request(s,index,cart=[]):
 		for n in cart:
 			if typeof(n)!=TYPE_INT or n<0 or n>9: return "Ungültige Menge"
 		if cart[4] and !s.skills[6]: return "Großhandel gesperrt"
-	var pack=quote(cart) if cart.size() else PACKS[index]
+	var pack=quote(cart) if cart.size() else [PACKS[index][0],unit_price(index),PACKS[index][2]]
 	if pack[1]<=0: return "Warenkorb leer"
 	if s.money < pack[1]: return "Nicht genug Geld für diese Bestellung"
 	charge(s, pack[1])
 	s.shipment = index
 	s.cargo=pack[2].duplicate()
 	s.package_name=pack[0]
-	var seconds = 6 if s.skills[7] else 12
+	var seconds=M.seconds(s)
 	s.arrival = s.time + seconds
 	s.courier_until = s.arrival + 9.0
 	return pack[0] + " bestellt   ·   Ankunft in %d s" % seconds
@@ -122,13 +126,17 @@ func brew(s, i, automatic=false):
 	if i<2 and s.on_tray[i]: return "Erst die fertigen Tassen abstellen"
 	var j = missing(s, i)
 	if j >= 0: return ING[j] + " fehlt   ·   Einkauf im Cafébüro"
+	if s.wear>=100: return "Wartung im Kassenbuch erforderlich"
+	s.uses+=1
+	if s.uses%3==0: s.wear=mini(100,s.wear+1)
 	for ing in RECIPE[i]: s.pantry[ing] -= 1
+	M.balance_stock(s)
 	s.jobs[i] = (2.0 if i < 2 else 4.0) * (0.5 if s.fast else 1.0)
 	s.jobs[i] *= 1.0 - 0.03 * s.skills[13]
 	if i>=8:
 		s.jobs[i]=[9.,5.,6.,8.,4.,6.][int((i-8)/2)]*(.7 if s.projects[3] else 1.)
 	if automatic:
-		s.jobs[i]*=1.-.07*(s.stars[1]-1)
+		s.jobs[i]*=(1.-.07*(s.stars[1]-1))*(1.-s.training*.03)*(1.+(100-s.team_energy)*.004)
 		s.silent_jobs[i]=true
 	else: s.silent_jobs.erase(i)
 	s.lengths[i] = s.jobs[i]
@@ -136,7 +144,7 @@ func brew(s, i, automatic=false):
 	s.attempt[i] = false
 	return game.get_ref().FOOD[i] + " in Arbeit"
 func income(s, w):
-	return floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
+	return int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+2*int(M.has_site(s,5))+floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
 func sell(s, auto, card=false, kiosk=false):
@@ -159,6 +167,7 @@ func sell(s, auto, card=false, kiosk=false):
 			s.quality += 1
 			amount += 2
 	Service.review(s,s.quality>previous_quality)
+	amount-=M.sale(s,items[0],amount)
 	var station=g.Lounge.active(s)
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	var next_item=s.parallel_item if !g.Lounge.active(s,true).is_empty() else -1
@@ -174,8 +183,7 @@ func sell(s, auto, card=false, kiosk=false):
 		s.requested=next_item
 		s.arrive+=1.
 	else:
-		s.requested=RangeShop.available(s).pick_random()
-		s.arrive=s.time+interval(s)+randf_range(3.,16.)
+		next_guest(s)
 	if kiosk:
 		s.kiosk_sales+=1
 		s.rush=0
@@ -212,7 +220,35 @@ func sell(s, auto, card=false, kiosk=false):
 		g.save()
 		return "Schicht geschafft!   +%d € Bonus" % reward
 	return "Serviert   +%d €" % amount
+func next_guest(s):
+	var choices=RangeShop.available(s)
+	var favourite=s.regulars.get(M.customer(s),-1)
+	s.requested=favourite if favourite in choices and (s.day+s.sold+s.lost)%3==0 else choices.pick_random()
+	s.arrive=s.time+(interval(s)+randf_range(3.,16.))*M.demand(s)
+
+func abandon(g,s):
+	var station=g.Lounge.active(s)
+	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
+	s.visits[M.customer(s)]=[s.time,-1,s.requested,[Vector2.ZERO,0.],origin]
+	s.lost+=1
+	s.lost_today+=1
+	s.ratings+=1
+	s.stars_total+=1
+	s.rush=0
+	s.waiting=0.
+	s.counter_goods.clear()
+	if s.parallel_item>=0 and !station.is_empty():
+		s.requested=s.parallel_item
+		s.parallel_item=s.kiosk_tail.pop_front() if !s.kiosk_tail.is_empty() else -1
+		s.arrive+=1.
+	else:
+		s.kiosk_tail.clear()
+		s.parallel_item=-1
+		next_guest(s)
+	g.message("Zu lange gewartet · Gast gegangen")
+
 func action(s, i, actor = 1):
+	if i>=400 and i<420: return M.action(game.get_ref(),s,i,actor)
 	if i>=300 and i<393: return preload("res://spielsystem/winter.gd").action(s,i,actor)
 	if i==230: return preload("res://spielsystem/sauber.gd").hire(s,actor)
 	if i>=231 and i<=234 and actor==1:
@@ -304,8 +340,12 @@ func action(s, i, actor = 1):
 		if s.minute>=1200.:
 			Service.expire(s,true)
 			s.day+=1
+			s.weather=posmod(s.day*7+M.season(s),3)
+			s.team_energy=100
+			if M.has_site(s,4): s.pantry[2]+=4
 			s.minute=480.
 			s.evening=false
+		s.waiting=0.
 		s.open = !s.open
 		if s.open: s.arrive=s.time+randf_range(5.,11.)
 		return "Geöffnet" if s.open else "Bestellannahme pausiert"
@@ -353,7 +393,12 @@ func advance(s, dt):
 		s.parallel_item=choices.pick_random()
 		for slot in [2,3]:
 			if !g.Lounge.active(s,slot).is_empty(): s.kiosk_tail.append(choices.pick_random())
-	if s.open and s.time>=s.arrive: s.waiting+=dt
+	if s.open and s.time>=s.arrive:
+		s.waiting+=minf(dt,s.time-s.arrive)
+		if s.waiting>=M.limit(s):
+			abandon(g,s)
+			return
+	if s.manager and s.wear>=85 and s.money>=25: M.action(g,s,403,1)
 	if s.crew[0] == 1 and !s.carrier:
 		if s.pickup >= 0:
 			if s.time - s.pickup >= TRIP * 2-.8*(s.stars[0]-1):
