@@ -110,6 +110,10 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
+	if g.page=="wartung":
+		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
+	if g.page=="schichten" and s.has("leave_until"):
+		return str([s.day,s.minute>=1200,s.money,s.roster,s.duty,s.crew,s.care,s.sick,s.leave_until,s.contracts,s.strain,s.stars,s.morale])
 	return str([s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var winter_tab=0
 var winter_role=0
@@ -144,6 +148,10 @@ func refresh():
 	if name=="rechte" and g.has_method("toggle_role"):
 		shell("finance")
 		permissions()
+		return
+	if name=="wartung" and g.state.has("leave_until"):
+		shell("finance")
+		preload("res://interface/betriebsbuch.gd").maintenance(self)
 		return
 	if name=="schichten" and g.state.has("roster"):
 		shell("finance")
@@ -536,7 +544,7 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["desktop","winter","leitung","rechte","schichten"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["desktop","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
