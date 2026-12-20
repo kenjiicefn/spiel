@@ -27,6 +27,14 @@ var desk_time
 var paused = false
 var selected_market = -1
 var customer=-1
+var tech=preload("res://interface/technik.gd").new()
+
+func _input(event):
+	if event is InputEventKey and event.pressed and !event.echo and event.keycode==KEY_T:
+		if g.playing and g.page=="" and !g.lesson.active and !g.build.active and g.host:
+			g.menu("technik")
+			get_viewport().set_input_as_handled()
+
 func setup(parent):
 	koopfigur.name="Koopfigur"
 	parent.add_child(koopfigur)
@@ -166,6 +174,9 @@ func refresh():
 	if name=="viertel" and g.state.has("district"):
 		shell("expand")
 		district.page(self)
+		return
+	if name=="technik":
+		tech.page(self)
 		return
 	if name=="teamroom":
 		teamroom()
@@ -426,28 +437,12 @@ func teamroom():
 	box(80,60,1280,686,BG,16)
 	txt("Team-PC",118,83,540,58,33)
 	btn("Schließen",1128,91,191,48,g.resume,INK,18)
+	tab("Technik   ·   Kameras",656,91,247,48,"technik")
+	var cameras=tech.cameras(s)
 	for i in 2:
 		var x=118+405*i
-		txt(["Verkaufsfläche","Regallager"][i],x,155,360,38,21)
-		var frame=SubViewportContainer.new()
-		g.panel.add_child(frame)
-		frame.position=Vector2(x,200)
-		frame.size=Vector2(385,221)
-		frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		frame.stretch=true
-		var feed=SubViewport.new()
-		frame.add_child(feed)
-		feed.world_3d=g.get_viewport().world_3d
-		feed.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
-		var camera=Camera3D.new()
-		feed.add_child(camera)
-		camera.projection=Camera3D.PROJECTION_ORTHOGONAL
-		camera.size=3.1
-		camera.near=.08
-		camera.far=3.34
-		camera.position=Vector3(0,3.3,-.56) if i==0 else Vector3(3,3.3,-16.3 if s.winter.fit&16 else -12.95)
-		camera.rotation.x=-PI/2
-		camera.current=true
+		txt("Kamera %02d"%[i+1],x,155,360,38,21)
+		tech.display(self,cameras[i],x,200,385,221)
 	box(939,161,380,531,PAPER,10)
 	txt("Tresor",963,180,320,46,24)
 	txt("%d €"%s.get("vault",0),963,235,320,66,34,GREEN)
@@ -469,6 +464,7 @@ func security():
 	var s=g.state
 	var level=s.get("security",0)
 	header("Sicherheitsdienst","Alex prüft Abweichungen an Ausgabe, Kasse und Lager. Dienstzeit kostet 1 € pro Spielstunde.")
+	tab("Technik   ·   T",1110,145,212,48,"technik")
 	box(94,254,424,454,PAPER)
 	Preview.face(self,18,204,266,206,false)
 	txt("Alex   ·   Sicherheit",114,485,384,44,25,INK,1)
@@ -645,6 +641,9 @@ func placement_preview():
 
 var hints=preload("res://interface/lernweg.gd").new()
 func step(dt):
+	if g.playing:
+		tech.sync(g)
+		if g.page in ["technik","teamroom"] and !tech.permitted(g): g.resume()
 	hints.step(g,dt)
 	koopfigur.update_players(g)
 	placement_preview()
