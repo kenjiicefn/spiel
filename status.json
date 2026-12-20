@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 50622032401,
+   "run_number": 282,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2c755a542e7d28cb4f6a7b757accb8914ac2e98f",
+   "display_title": "Merge pull request #83 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T11:57:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50622016554,
+   "run_number": 281,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d242aaec31a9474942bc88c852ca3f72226a9328",
+   "display_title": "Merge pull request #82 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-20T11:57:44Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50622000580,
+   "run_number": 280,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "cf213f11c703bf65dab4e61b7b2dbaf3dca594ea",
+   "display_title": "Merge pull request #81 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T11:57:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50621985633,
    "run_number": 279,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "9bfae0cb248a3df5977dd7064fa1a81fe7ce4e5c",
    "display_title": "Merge pull request #80 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T11:57:23Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +103,40 @@
    "head_sha": "e4e98730713c6288b28f46fb2c40377045ac5da6",
    "display_title": "3D-Stadtplan mit Cafélogo, Einkauf und Scannerhilfe",
    "created_at": "2026-12-20T11:56:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364218245,
+    "size_in_bytes": 45470186,
+    "expires_at": "2027-01-19T11:57:33Z",
+    "created_at": "2026-12-20T11:57:36Z"
+   }
+  },
+  {
+   "id": 50621923122,
+   "run_number": 277,
+   "head_branch": "team/interface",
+   "head_sha": "e4e98730713c6288b28f46fb2c40377045ac5da6",
+   "display_title": "3D-Stadtplan mit Cafélogo, Einkauf und Scannerhilfe",
+   "created_at": "2026-12-20T11:56:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17363933582,
+    "size_in_bytes": 45451911,
+    "expires_at": "2027-01-19T11:57:26Z",
+    "created_at": "2026-12-20T11:57:30Z"
+   }
   },
   {
    "id": 50621920578,
@@ -89,12 +159,19 @@
    "head_sha": "e4e98730713c6288b28f46fb2c40377045ac5da6",
    "display_title": "Verderb, Sanierungsrate und Nachfrage vor dem Einkauf anzeigen",
    "created_at": "2026-12-20T11:56:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364800523,
+    "size_in_bytes": 45470187,
+    "expires_at": "2027-01-19T11:57:46Z",
+    "created_at": "2026-12-20T11:57:50Z"
+   }
   },
   {
    "id": 50621914543,
@@ -103,12 +180,19 @@
    "head_sha": "290823b8cc041db37d0ecc1c6c15f0443e82a5f7",
    "display_title": "Chargenabgleich, Mindestmengen und Sanierungsplan bei Minus",
    "created_at": "2026-12-20T11:56:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364009099,
+    "size_in_bytes": 45470186,
+    "expires_at": "2027-01-19T11:57:44Z",
+    "created_at": "2026-12-20T11:57:48Z"
+   }
   },
   {
    "id": 50621784671,
@@ -690,49 +774,7 @@
     "expires_at": "2027-01-19T11:38:58Z",
     "created_at": "2026-12-20T11:39:02Z"
    }
-  },
-  {
-   "id": 50619873454,
-   "run_number": 254,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "bb65f6eb1a84e1e6497d45684ed3f64c5f1f0f2e",
-   "display_title": "Merge pull request #77 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T11:35:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17363158045,
-    "size_in_bytes": 45448511,
-    "expires_at": "2027-01-19T11:36:34Z",
-    "created_at": "2026-12-20T11:36:38Z"
-   }
-  },
-  {
-   "id": 50619873454,
-   "run_number": 254,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "bb65f6eb1a84e1e6497d45684ed3f64c5f1f0f2e",
-   "display_title": "Merge pull request #77 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T11:35:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17363716991,
-    "size_in_bytes": 45448067,
-    "expires_at": "2027-01-19T11:35:53Z",
-    "created_at": "2026-12-20T11:35:56Z"
-   }
   }
  ],
- "at": 1797767851397
+ "at": 1797767879625
 }
