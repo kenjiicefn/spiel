@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50654744158,
+   "run_number": 511,
+   "head_branch": "team/interface",
+   "head_sha": "3eb4b54ff2fc014fc42f796c905ca42d766b33c8",
+   "display_title": "Figur in der Pause ändern und Innenausbau im Projektmenü kaufen",
+   "created_at": "2026-12-20T17:09:13Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50654734305,
    "run_number": 510,
    "head_branch": "team/interface",
    "head_sha": "3eb4b54ff2fc014fc42f796c905ca42d766b33c8",
    "display_title": "Figur in der Pause ändern und Innenausbau im Projektmenü kaufen",
    "created_at": "2026-12-20T17:09:07Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "74695af29c803d20bf0fa73e21aef113c4b83ce3",
    "display_title": "Pflanzenscanner, vier Terminals, Hochregale und Galerieküche",
    "created_at": "2026-12-20T17:09:03Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -731,51 +745,7 @@
     "expires_at": "2027-01-19T16:39:15Z",
     "created_at": "2026-12-20T16:39:18Z"
    }
-  },
-  {
-   "id": 50651093810,
-   "run_number": 485,
-   "head_branch": "team/interface",
-   "head_sha": "b1889917987cd106f4a84dfa62e14b01399eedc5",
-   "display_title": "Café-PC mit Vorratstabelle, Teamprofilen, Kampagnen und Stadtprojekten",
-   "created_at": "2026-12-20T16:34:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.80",
-   "combined": true,
-   "file": {
-    "id": 17376710600,
-    "size_in_bytes": 45566856,
-    "expires_at": "2027-01-19T16:36:15Z",
-    "created_at": "2026-12-20T16:36:19Z"
-   }
-  },
-  {
-   "id": 50651093810,
-   "run_number": 485,
-   "head_branch": "team/interface",
-   "head_sha": "b1889917987cd106f4a84dfa62e14b01399eedc5",
-   "display_title": "Café-PC mit Vorratstabelle, Teamprofilen, Kampagnen und Stadtprojekten",
-   "created_at": "2026-12-20T16:34:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.80",
-   "combined": false,
-   "file": {
-    "id": 17375923455,
-    "size_in_bytes": 45561106,
-    "expires_at": "2027-01-19T16:35:47Z",
-    "created_at": "2026-12-20T16:35:51Z"
-   }
   }
  ],
- "at": 1797786550466
+ "at": 1797786564934
 }
