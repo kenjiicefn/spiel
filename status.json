@@ -61,12 +61,42 @@
    "head_sha": "3bbb8eac0d1b50d552ee5a5166abd4acb5cc7768",
    "display_title": "Merge pull request #159 from kenjiicefn/team/laden",
    "created_at": "2026-12-20T18:07:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.166",
+   "combined": true,
+   "file": {
+    "id": 17379419766,
+    "size_in_bytes": 45613510,
+    "expires_at": "2027-01-19T18:08:43Z",
+    "created_at": "2026-12-20T18:08:46Z"
+   }
+  },
+  {
+   "id": 50660977718,
+   "run_number": 571,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3bbb8eac0d1b50d552ee5a5166abd4acb5cc7768",
+   "display_title": "Merge pull request #159 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T18:07:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.166",
+   "combined": false,
+   "file": {
+    "id": 17380555736,
+    "size_in_bytes": 45613074,
+    "expires_at": "2027-01-19T18:08:17Z",
+    "created_at": "2026-12-20T18:08:21Z"
+   }
   },
   {
    "id": 50660799994,
@@ -711,51 +741,7 @@
     "expires_at": "2027-01-19T17:51:55Z",
     "created_at": "2026-12-20T17:51:58Z"
    }
-  },
-  {
-   "id": 50659231245,
-   "run_number": 551,
-   "head_branch": "team/kern",
-   "head_sha": "97e79a1b148b2d4a955c314ecf9583628cf4655f",
-   "display_title": "Sitzrichtung und Gäste-Bauaufträge mit Hostprüfung",
-   "created_at": "2026-12-20T17:51:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.146",
-   "combined": true,
-   "file": {
-    "id": 17378969484,
-    "size_in_bytes": 45605342,
-    "expires_at": "2027-01-19T17:52:14Z",
-    "created_at": "2026-12-20T17:52:18Z"
-   }
-  },
-  {
-   "id": 50659231245,
-   "run_number": 551,
-   "head_branch": "team/kern",
-   "head_sha": "97e79a1b148b2d4a955c314ecf9583628cf4655f",
-   "display_title": "Sitzrichtung und Gäste-Bauaufträge mit Hostprüfung",
-   "created_at": "2026-12-20T17:51:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.146",
-   "combined": false,
-   "file": {
-    "id": 17379750560,
-    "size_in_bytes": 45604737,
-    "expires_at": "2027-01-19T17:51:48Z",
-    "created_at": "2026-12-20T17:51:51Z"
-   }
   }
  ],
- "at": 1797790115405
+ "at": 1797790149625
 }
