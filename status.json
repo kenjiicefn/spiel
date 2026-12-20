@@ -89,12 +89,19 @@
    "head_sha": "c230166b59965ce6a0850175bdbb1ef895d37718",
    "display_title": "Schichtplanung, Bewerber und Winterkarte im Cafébüro",
    "created_at": "2026-12-20T10:16:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360676998,
+    "size_in_bytes": 45389326,
+    "expires_at": "2027-01-19T10:17:59Z",
+    "created_at": "2026-12-20T10:18:03Z"
+   }
   },
   {
    "id": 50612303880,
@@ -725,28 +732,7 @@
     "expires_at": "2027-01-19T00:38:26Z",
     "created_at": "2026-12-20T00:38:30Z"
    }
-  },
-  {
-   "id": 50560341281,
-   "run_number": 144,
-   "head_branch": "team/stadt",
-   "head_sha": "0585d5d549791e6121c80dbdbd6a0854673fdecc",
-   "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
-   "created_at": "2026-12-20T00:37:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17338339788,
-    "size_in_bytes": 45368036,
-    "expires_at": "2027-01-19T00:38:44Z",
-    "created_at": "2026-12-20T00:38:47Z"
-   }
   }
  ],
- "at": 1797761885214
+ "at": 1797761899148
 }
