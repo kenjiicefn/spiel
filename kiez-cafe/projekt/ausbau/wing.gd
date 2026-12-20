@@ -3,6 +3,7 @@ const Detail=preload("res://produkte/manufaktur.gd")
 var lids={}
 const Plan=preload("res://ausbau/ausbau.gd")
 const Craft=preload("res://kern/crafts.gd")
+var salon=preload("res://ausbau/salon.gd").new()
 var gallery=Node3D.new()
 var right=Node3D.new()
 var shutter=Node3D.new()
@@ -55,6 +56,8 @@ func build(c):
 	preload("res://laden/lager.gd").portal(c,a,store)
 	for y in [-.09,3.56]: a.box(Vector3(3,y,-12.2),Vector3(6,.18,4.5),"827c71")
 	for x in [0,6]: a.box(Vector3(x,1.8,-12.2),Vector3(.18,3.6,4.5),"687574")
+	a.finish()
+	a=Craft.new(salon.racks,true)
 	a.box(Vector3(3,1.8,-14.4),Vector3(6,3.6,.18),"687574")
 	for i in 4:
 		var x=.96+i*1.35
@@ -74,19 +77,21 @@ func build(c):
 			a.box(p+Vector3(0,-.041,.46),Vector3(1.21,.012,.009),"ffda92",Vector3.ZERO,true)
 			for side in [-1,1]: a.ball(p+Vector3(side*.55,0,.461),Vector3.ONE*.033,STEEL)
 			var crate=Node3D.new()
-			store.add_child(crate)
+			salon.racks.add_child(crate)
 			boxes.append(crate)
 			preload("res://laden/lager.gd").delivery(crate,p,i)
-		c.signpost(["Bohnen","Milch","Teig","Käse"][i],x,2.87,-13.235,.16).reparent(store,false)
+		c.signpost(["Bohnen","Milch","Teig","Käse"][i],x,2.87,-13.235,.16).reparent(salon.racks,false)
 	a.finish()
 	light(store,Vector3(3,3,-12))
 	gallery.position.y=Plan.HEIGHT
+	salon.build(self,c)
 	a=Craft.new(gallery,true)
 	a.box(Vector3(3,-.17,.5),Vector3(18,.34,11),DARK)
 	for i in 60:
 		a.box(Vector3(-5.85+i*.3,-.019,.5),Vector3(.295,.04,11),["916249","986a4e","885e45"][i%3])
 	a.box(Vector3(3,3.8,.5),Vector3(18,.24,11),"efe0c4")
-	a.box(Vector3(3,1.9,-5),Vector3(18,3.8,.2),"284941")
+	a.box(Vector3(-2.7,1.9,-5),Vector3(6.6,3.8,.2),"284941")
+	a.box(Vector3(7.3,1.9,-5),Vector3(9.4,3.8,.2),"284941")
 	a.box(Vector3(-6,1.9,.5),Vector3(.2,3.8,11),"d4b992")
 	a.box(Vector3(12,1.9,-4.325),Vector3(.2,3.8,1.35),"d4b992")
 	a.box(Vector3(12,1.9,1.955),Vector3(.2,3.8,8.09),"d4b992")
@@ -99,8 +104,10 @@ func build(c):
 		for y in [.11,1.08,3.54]:
 			a.box(Vector3(x,y,.5),Vector3(.11,.087,10.94),GOLD)
 	for j in 90:
+		if j>=33 and j<43: continue
 		a.box(Vector3(-5.9+j*.2,.535,-4.844),Vector3(.154,1.07,.083),"714835")
-	a.box(Vector3(3,1.095,-4.823),Vector3(17.88,.048,.12),GOLD)
+	a.box(Vector3(-2.7,1.095,-4.823),Vector3(6.6,.048,.12),GOLD)
+	a.box(Vector3(7.3,1.095,-4.823),Vector3(9.4,.048,.12),GOLD)
 	for x in [-4.6,-2.5,8.5,10.6]:
 		a.box(Vector3(x,2.29,-4.82),Vector3(1.33,1.79,.084),GOLD)
 		a.box(Vector3(x,2.29,-4.77),Vector3(1.24,1.7,.024),"f4d8b2")
@@ -118,7 +125,7 @@ func build(c):
 				a.rod(p+radial*.381-Vector3.UP*.165,p+radial*.244+Vector3.UP*.165,.014,DARK)
 			light(gallery,p-Vector3.UP*.3)
 	a.finish()
-	c.signpost("K I E Z    /    G A L E R I E",3,2.24,-4.88,.45).reparent(gallery,false)
+	c.signpost("GALERIE",5.55,2.24,-4.88,.32).reparent(gallery,false)
 	Plan.Stairs.build(c,stairs)
 	preload("res://ausbau/galerie.gd").doorway(c,stairs)
 	for pos in [Vector3(12.65,3,-2.87),Vector3(13.5,5.25,2.43),Vector3(14.15,7.48,-2.87)]: light(stairs,pos)
@@ -269,6 +276,7 @@ func recipe(n,p,i,alt):
 
 var current_sites=Plan.SITES
 func refresh(s):
+	salon.refresh(s)
 	bath.refresh(s.bath)
 	current_sites=s.sites
 	for pair in links:
@@ -326,4 +334,5 @@ func blocked(p):
 func in_store(p):
 	if !store.visible: return false
 	if p.y> -10.4: return abs(p.x-4.48)<.49
+	if salon.store_extension.visible and p.y< -12.1: return p.x>1.41 and p.x<4.59 and p.y> -18.98
 	return p.x>.36 and p.x<5.64 and p.y> -12.98
