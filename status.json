@@ -55,12 +55,20 @@
    "head_sha": "5ac420a7efe002c893aa8b085437ce1918fd3a9e",
    "display_title": "F2-Hilfe für Expresskasse, Lift, Dienstplan und Hochregale",
    "created_at": "2026-12-20T19:46:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.193",
+   "combined": true,
+   "file": {
+    "id": 17383884747,
+    "size_in_bytes": 45631891,
+    "expires_at": "2027-01-19T19:47:18Z",
+    "created_at": "2026-12-20T19:47:22Z"
+   }
   },
   {
    "id": 50671402258,
@@ -677,73 +685,7 @@
     "expires_at": "2027-01-19T18:12:02Z",
     "created_at": "2026-12-20T18:12:05Z"
    }
-  },
-  {
-   "id": 50661249944,
-   "run_number": 576,
-   "head_branch": "team/npc",
-   "head_sha": "5c8a08a6092e607d222f92fc316c313c222cc5ee",
-   "display_title": "Tellerposition auch bei gedrehten Tischen zur Sitzseite prüfen",
-   "created_at": "2026-12-20T18:10:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.171",
-   "combined": true,
-   "file": {
-    "id": 17380237277,
-    "size_in_bytes": 45614070,
-    "expires_at": "2027-01-19T18:11:08Z",
-    "created_at": "2026-12-20T18:11:12Z"
-   }
-  },
-  {
-   "id": 50661249944,
-   "run_number": 576,
-   "head_branch": "team/npc",
-   "head_sha": "5c8a08a6092e607d222f92fc316c313c222cc5ee",
-   "display_title": "Tellerposition auch bei gedrehten Tischen zur Sitzseite prüfen",
-   "created_at": "2026-12-20T18:10:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.171",
-   "combined": false,
-   "file": {
-    "id": 17380600629,
-    "size_in_bytes": 45613623,
-    "expires_at": "2027-01-19T18:10:51Z",
-    "created_at": "2026-12-20T18:10:55Z"
-   }
-  },
-  {
-   "id": 50661247014,
-   "run_number": 575,
-   "head_branch": "team/npc",
-   "head_sha": "5c8a08a6092e607d222f92fc316c313c222cc5ee",
-   "display_title": "Tellerposition auch bei gedrehten Tischen zur Sitzseite prüfen",
-   "created_at": "2026-12-20T18:09:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.170",
-   "combined": true,
-   "file": {
-    "id": 17380252126,
-    "size_in_bytes": 45614067,
-    "expires_at": "2027-01-19T18:11:06Z",
-    "created_at": "2026-12-20T18:11:09Z"
-   }
   }
  ],
- "at": 1797796042783
+ "at": 1797796056607
 }
