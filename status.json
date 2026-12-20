@@ -33,12 +33,40 @@
    "head_sha": "37805ed1fc15252e6c288e86cf23fbd59af732d9",
    "display_title": "Merge pull request #44 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T00:42:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17339271213,
+    "size_in_bytes": 45370867,
+    "expires_at": "2027-01-19T00:43:24Z",
+    "created_at": "2026-12-20T00:43:28Z"
+   }
+  },
+  {
+   "id": 50560757355,
+   "run_number": 158,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "37805ed1fc15252e6c288e86cf23fbd59af732d9",
+   "display_title": "Merge pull request #44 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T00:42:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17338842444,
+    "size_in_bytes": 45370425,
+    "expires_at": "2027-01-19T00:42:51Z",
+    "created_at": "2026-12-20T00:42:55Z"
+   }
   },
   {
    "id": 50560659715,
@@ -47,12 +75,40 @@
    "head_sha": "0f688ae30c9d685a31adb5e5a0e2bad59cd2350d",
    "display_title": "Merge pull request #47 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T00:41:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17338932173,
+    "size_in_bytes": 45370865,
+    "expires_at": "2027-01-19T00:43:05Z",
+    "created_at": "2026-12-20T00:43:08Z"
+   }
+  },
+  {
+   "id": 50560659715,
+   "run_number": 157,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0f688ae30c9d685a31adb5e5a0e2bad59cd2350d",
+   "display_title": "Merge pull request #47 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T00:41:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17338693499,
+    "size_in_bytes": 45363443,
+    "expires_at": "2027-01-19T00:41:51Z",
+    "created_at": "2026-12-20T00:41:55Z"
+   }
   },
   {
    "id": 50560616446,
@@ -669,28 +725,7 @@
     "expires_at": "2027-01-19T00:26:51Z",
     "created_at": "2026-12-20T00:26:55Z"
    }
-  },
-  {
-   "id": 50559190648,
-   "run_number": 136,
-   "head_branch": "team/kern",
-   "head_sha": "f88eb218ba8e9bc2d30f4da783d161d4e862fcbc",
-   "display_title": "Erstes LAN-Update unabhängig vom NPC-Branch erkennen",
-   "created_at": "2026-12-20T00:25:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17338173163,
-    "size_in_bytes": 45363094,
-    "expires_at": "2027-01-19T00:26:59Z",
-    "created_at": "2026-12-20T00:27:03Z"
-   }
   }
  ],
- "at": 1797727344365
+ "at": 1797727417394
 }
