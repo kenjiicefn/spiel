@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50651987399,
+   "run_number": 502,
+   "head_branch": "team/ausbau",
+   "head_sha": "132af9855d7fdf3466f9b58ef976dba9916525e0",
+   "display_title": "Küchengeräte per Scanner zwischen Anschlüssen tauschen",
+   "created_at": "2026-12-20T16:43:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50651975010,
+   "run_number": 501,
+   "head_branch": "team/ausbau",
+   "head_sha": "132af9855d7fdf3466f9b58ef976dba9916525e0",
+   "display_title": "Küchengeräte per Scanner zwischen Anschlüssen tauschen",
+   "created_at": "2026-12-20T16:43:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50651900573,
    "run_number": 500,
    "head_branch": "cafe-weiterentwicklung",
@@ -675,51 +703,7 @@
     "expires_at": "2027-01-19T16:27:07Z",
     "created_at": "2026-12-20T16:27:11Z"
    }
-  },
-  {
-   "id": 50650127993,
-   "run_number": 478,
-   "head_branch": "team/laden",
-   "head_sha": "e07340c177a3491e06c88a64a56001fe24558bfa",
-   "display_title": "Merge pull request #131 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T16:26:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.73",
-   "combined": true,
-   "file": {
-    "id": 17375880990,
-    "size_in_bytes": 45552341,
-    "expires_at": "2027-01-19T16:27:18Z",
-    "created_at": "2026-12-20T16:27:27Z"
-   }
-  },
-  {
-   "id": 50650118277,
-   "run_number": 477,
-   "head_branch": "team/ausbau",
-   "head_sha": "e07340c177a3491e06c88a64a56001fe24558bfa",
-   "display_title": "Merge pull request #131 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T16:25:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.72",
-   "combined": true,
-   "file": {
-    "id": 17375796886,
-    "size_in_bytes": 45552340,
-    "expires_at": "2027-01-19T16:27:31Z",
-    "created_at": "2026-12-20T16:27:36Z"
-   }
   }
  ],
- "at": 1797784985447
+ "at": 1797785000948
 }
