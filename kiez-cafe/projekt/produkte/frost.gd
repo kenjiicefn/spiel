@@ -6,7 +6,14 @@ var sample=Node3D.new()
 
 func setup(parent,origin):
 	parent.add_child(self)
-	position=origin
+	position=origin+Vector3(0,0,.096)
+	# Clear both cabinet pulls, including the movable kitchen island.
+	var surround=Form.new(self)
+	surround.casing(Vector3(0,.494,-.066),Vector3(.66,.895,.114),.009,"293538",.46)
+	surround.casing(Vector3(0,.61,-.006),Vector3(.625,.371,.015),.007,"121c20",.31)
+	surround.casing(Vector3(0,.277,.001),Vector3(.594,.239,.023),.011,"899799",.58)
+	for j in 6:
+		surround.casing(Vector3(0,.202+.029*j,.014),Vector3(.484,.012,.008),.003,"263336",.24)
 	name="Tiefkuehlung"
 	add_child(drawer)
 	var m=Form.new(drawer)
@@ -40,7 +47,7 @@ func animate(t):
 
 # Travel over the worktop lip before moving towards the hinge.
 static func offset(t,rest):
-	var cold=Vector3(0,.615,.69)
-	var edge=Vector3(0,rest.y+.14,.71)
+	var cold=Vector3(0,.615,.786)
+	var edge=Vector3(0,rest.y+.14,.806)
 	var lift=cold.lerp(edge,smoothstep(.09,.21,t))
 	return lift.lerp(rest,smoothstep(.21,.33,t))-rest
