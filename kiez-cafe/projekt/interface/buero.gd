@@ -1,31 +1,7 @@
 extends RefCounted
 const W=preload("res://spielsystem/winter.gd")
-const NAV=["desk","buy","team","expand","decor","finance","journal"]
-const ICON=[0,1,2,5,10,3,11]
-const TITLES=["Betrieb","Einkauf","Team","Ausbau","Design","Finanzen","Karte"]
-const GROUP={"security":"team","schichten":"team","leitung":"finance","rechte":"team","wartung":"finance","karriere":"desk","stamm":"desk","baking":"expand","recipes":"expand","atelier":"decor","layout":"decor","depot":"decor","board":"expand","projects":"expand"}
 const LINE="dce5e1"
 const PALE="e4f0e9"
-
-static func shell(u,page):
-	var focus=GROUP.get(u.g.page,page)
-	if u.g.page=="winter": focus=["team","expand","expand","buy","desk"][u.winter_tab]
-	u.box(52,36,1336,728,"eff3f1",18)
-	u.box(52,36,1336,88,"ffffff",16)
-	u.box(52,93,1336,31,"ffffff",0)
-	u.box(52,123,1336,1,LINE,0)
-	u.btn("‹  Büro",74,56,102,47,u.g.menu.bind("desktop"),u.INK,18)
-	for i in NAV.size():
-		var x=190+i*129
-		var active=focus==NAV[i]
-		var action=u.btn("     "+TITLES[i],x,56,125,47,u.g.menu.bind(NAV[i]),PALE if active else "ffffff",17)
-		action.alignment=HORIZONTAL_ALIGNMENT_CENTER
-		var icon=u.app_icon(ICON[i],x+9,69,20)
-		icon.modulate=Color(u.GREEN if active else u.SOFT)
-		if active: u.box(x+13,119,99,4,u.GREEN,2)
-	u.txt("KASSENSTAND",1093,49,185,21,13,u.SOFT,2)
-	u.txt("%d €"%u.g.state.money,1093,69,185,38,23,u.INK,2)
-	u.btn("×",1302,57,51,46,u.g.resume,"edf1ef",28)
 
 static func supplies(u):
 	var s=u.g.state
@@ -58,8 +34,8 @@ static func supplies(u):
 static func staff(u):
 	var s=u.g.state
 	u.header("Stammteam","Qualifikation vor der Einstellung wählen. Jede zusätzliche Stufe kostet 20 €.")
-	u.tab("Dienstplan",702,146,180,46,"schichten",u.PAPER)
-	u.tab("Sicherheit",892,146,178,46,"security",u.PAPER)
+
+
 	u.btn("Bewerbungen",1080,146,258,46,u.winter_select.bind(0,-1),u.INK,18)
 	for i in 4:
 		var y=246+i*122
@@ -103,7 +79,7 @@ static func purchase(u):
 	for j in 3:
 		u.btn(["Sortiment","Pakete","Warenkorb"][j],331+j*151,150,144,43,u.select_aisle.bind(j),u.INK if u.aisle==j else u.PAPER,17)
 	if !g.lesson.active:
-		u.btn("Vorräte",799,150,147,43,u.winter_select.bind(3,-1),u.PAPER,17)
+		u.txt("%d Pakete"%u.cart.reduce(func(a,b): return a+b,0),786,148,160,47,17,u.SOFT,1)
 		u.btn(g.biz.M.SUPPLIERS[s.supplier]+"   ›",972,150,371,43,g.send.bind(400),PALE,17,!g.can_manage(1))
 	var event="Feiertag" if s.day%7==0 else ("Preiskampf" if s.day%5==0 else "Normalbetrieb")
 	u.txt("Übung · Eine Hausröstung hinzufügen und bestellen." if g.lesson.active else "%s   /   %s   ·   %d s Lieferzeit   ·   %s"%[g.biz.M.SEASON[g.biz.M.season(s)],event,g.biz.M.seconds(s),"Mindestens 20 Einheiten" if s.supplier==1 else "Versandfrei ab 20 €"],94,201,1222,36,17,u.SOFT)

@@ -1,4 +1,5 @@
 extends RefCounted
+const Plan=preload("res://ausbau/ausbau.gd")
 const Craft=preload("res://kern/crafts.gd")
 const MAX_CAM=8
 const CAMERA=125
@@ -17,7 +18,7 @@ func permitted(g):
 
 func site(g):
 	var p=g.pos
-	if !g.city.allowed(p): return false
+	if Plan.Stairs.inside(p) or !g.city.allowed(p): return false
 	# Ceiling areas only. Exclude toilets, streets and the private team room.
 	return (p.x> -5.55 and p.x<11.55 and p.y> -4.55 and p.y<5.68) or (p.x>.4 and p.x<5.55 and p.y< -5.4 and p.y> -21.7) or (p.x> -8.7 and p.x<-.42 and p.y< -5.6 and p.y> -14.) or (p.x>90 and p.x<112 and p.y> -4.4 and p.y<5.8)
 
@@ -82,7 +83,7 @@ func display(u,item,x,y,w,h):
 	cam.fov=67
 	cam.far=28.
 	cam.rotation=Vector3(item[2],item[1],0)
-	cam.position=Vector3(item[0].x,3.04,item[0].y)-cam.basis.z*.24
+	cam.position=Plan.world(item[0])+Vector3.UP*3.04-cam.basis.z*.24
 	cam.current=true
 
 func page(u):
@@ -95,10 +96,7 @@ func page(u):
 	selected=clampi(selected,0,list.size()-1)
 	var item=list[selected]
 	var locked=!g.host
-	u.box(70,50,1300,702,u.BG,16)
-	u.txt("Sicherheit   /   Technik",106,72,660,54,30)
-	u.txt("%d €"%s.money,891,72,226,54,24,u.GREEN,2)
-	u.btn("Schließen",1140,76,191,46,g.resume,u.INK,18)
+	u.work.shell(u,"technik")
 	for i in list.size():
 		u.btn("CAM %02d"%[i+1],106+i*100,145,92,42,choose.bind(u,i),u.GREEN if i==selected else u.PAPER,16)
 	display(u,item,106,202,786,394)
@@ -143,9 +141,9 @@ func sync(g):
 func mount(item):
 	var base=Node3D.new()
 	models.add_child(base)
-	base.position=Vector3(item[0].x,3.04,item[0].y)
+	base.position=Plan.world(item[0])+Vector3.UP*3.04
 	var a=Craft.new(base,true)
-	var top=.88 if item[0].y> -5. and item[0].x<90 else .47
+	var top=.67 if item[0].x>90 else (.88 if item[0].y> -5. else .47)
 	a.rod(Vector3(0,top-.07,0),Vector3(0,top,0),.12,"263639")
 	a.rod(Vector3(0,.015,0),Vector3(0,top,0),.042,"b7bebe")
 	a.ball(Vector3.ZERO,Vector3.ONE*.15,"343e43")
