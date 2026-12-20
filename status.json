@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50625207386,
+   "run_number": 325,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0ffc8e830b7cd70696f03d856737bfb6a5c218cb",
+   "display_title": "Merge pull request #94 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T12:29:00Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50625186462,
    "run_number": 324,
    "head_branch": "team/ausbau",
@@ -47,7 +61,7 @@
    "head_sha": "9d5d172ba74301e5648d68f5f513e3217765b4fa",
    "display_title": "Besetzte Stühle, Sofas und Tischgruppen vor Umstellen und Einlagern s…",
    "created_at": "2026-12-20T12:28:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -676,49 +690,7 @@
     "expires_at": "2027-01-19T12:20:45Z",
     "created_at": "2026-12-20T12:20:49Z"
    }
-  },
-  {
-   "id": 50624277549,
-   "run_number": 300,
-   "head_branch": "team/interface",
-   "head_sha": "8cb229d43419e60cc0064e705b2b6b70bb807c0f",
-   "display_title": "A5/A6 · Wartung für zehn Stationen und Urlaub im Schichtplan",
-   "created_at": "2026-12-20T12:19:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364699037,
-    "size_in_bytes": 45478025,
-    "expires_at": "2027-01-19T12:22:00Z",
-    "created_at": "2026-12-20T12:22:04Z"
-   }
-  },
-  {
-   "id": 50624277549,
-   "run_number": 300,
-   "head_branch": "team/interface",
-   "head_sha": "8cb229d43419e60cc0064e705b2b6b70bb807c0f",
-   "display_title": "A5/A6 · Wartung für zehn Stationen und Urlaub im Schichtplan",
-   "created_at": "2026-12-20T12:19:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364604177,
-    "size_in_bytes": 45476009,
-    "expires_at": "2027-01-19T12:20:35Z",
-    "created_at": "2026-12-20T12:20:38Z"
-   }
   }
  ],
- "at": 1797769741388
+ "at": 1797769757122
 }
