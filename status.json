@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50636082924,
+   "run_number": 372,
+   "head_branch": "team/laden",
+   "head_sha": "6cd2ae00fe82078ae92a1dbf2d203fa5242c5226",
+   "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
+   "created_at": "2026-12-20T14:15:06Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50636067820,
+   "run_number": 371,
+   "head_branch": "team/laden",
+   "head_sha": "6cd2ae00fe82078ae92a1dbf2d203fa5242c5226",
+   "display_title": "Talenttafel mit Messingrahmen, XP-Leiste und allen Meisterrängen",
+   "created_at": "2026-12-20T14:14:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50635742979,
    "run_number": 370,
    "head_branch": "team/laden",
@@ -636,5 +664,5 @@
    }
   }
  ],
- "at": 1797776016529
+ "at": 1797776111100
 }
