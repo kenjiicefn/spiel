@@ -1,0 +1,66 @@
+extends RefCounted
+
+const STORES=["Wohnwerk","Bauhof","Depot"]
+static func lines(shop):
+	var units={}
+	for id in shop.cart: units[id]=units.get(id,0)+1
+	return units
+
+static func hud(u,shop,x):
+	var amount=shop.total(shop.cart)
+	var over=amount>u.g.state.money
+	var units=lines(shop)
+	var count=mini(3,units.size())
+	var keys=units.keys()
+	keys.reverse()
+	var y=141.
+	u.draw_style_box(u.style("153931f5",12),Rect2(x,y,338,107+count*29))
+	u.tag(x+16,y+7,191,30,STORES[shop.active_store].to_upper(),u.MINT,16)
+	u.draw_string(u.F,Vector2(x+196,y+30),"Korb  %d / 12"%shop.cart.size(),HORIZONTAL_ALIGNMENT_RIGHT,125,16,Color(u.PAPER))
+	for k in count:
+		var id=keys[k]
+		var row=y+38+29*k
+		u.tag(x+16,row,237,29,"%d × %s"%[units[id],shop.title(id)],u.PAPER,15)
+		u.draw_string(u.F,Vector2(x+252,row+20),"%d €"%(units[id]*shop.cost(id)),HORIZONTAL_ALIGNMENT_RIGHT,69,16,Color(u.PAPER))
+	var edge=y+42+count*29
+	u.draw_line(Vector2(x+16,edge),Vector2(x+321,edge),Color("588074"))
+	u.tag(x+16,edge+3,224,29,"Gesamt"+("   ·   Geld fehlt" if over else ""),u.GOLD,17)
+	u.draw_string(u.F,Vector2(x+236,edge+24),"%d €"%amount,HORIZONTAL_ALIGNMENT_RIGHT,85,18,Color("ff9073" if over else u.GOLD))
+	u.tag(x+16,edge+28,310,28,"C   Alle Positionen     /     G   Letzte zurück",u.MINT,14)
+
+static func adjust(u,id,delta):
+	var shop=u.g.shops
+	if shop.pending or !shop.cart.has(id): return
+	if delta<0:
+		shop.cart.remove_at(shop.cart.rfind(id))
+	elif shop.cart.size()<12 and u.g.can_manage(1):
+		if id<100 and u.g.build.count(u.g.state,id)+shop.cart.count(id)>=u.g.build.limit(u.g.state): return
+		shop.cart.append(id)
+	if shop.cart.is_empty(): u.g.resume()
+	else: u.refresh()
+
+static func page(u):
+	var game=u.g
+	var shop=game.shops
+	var units=lines(shop)
+	var total=shop.total(shop.cart)
+	u.box(145,48,1150,713,u.BG,22)
+	u.txt(STORES[shop.active_store]+"    /    Einkaufskorb",186,78,770,58,32)
+	u.btn("Weiter einkaufen",1003,82,250,51,game.resume,u.INK,18)
+	u.txt("Mengen ändern und an der Ladenkasse mit E bezahlen. Bis dahin wird nichts abgebucht.",186,147,1056,38,19,u.SOFT)
+	var k=0
+	for id in units:
+		var x=185+545*int(k/6)
+		var y=205+68*(k%6)
+		u.box(x,y,526,59,u.PAPER,9)
+		u.txt(shop.title(id),x+12,y+5,226,49,17)
+		u.btn("−",x+245,y+8,43,43,adjust.bind(u,id,-1),u.INK,21)
+		u.txt(str(units[id]),x+288,y+7,49,45,19,u.INK,1)
+		var full=shop.cart.size()>=12 or (id<100 and game.build.count(game.state,id)+units[id]>=game.build.limit(game.state))
+		u.btn("+",x+337,y+8,43,43,adjust.bind(u,id,1),u.GREEN,21,full or !game.can_manage(1))
+		u.txt("%d €"%(units[id]*shop.cost(id)),x+388,y+7,122,44,19,u.GREEN,2)
+		k+=1
+	u.box(185,631,1070,91,u.INK,12)
+	u.txt("%d / 12   ·   %d €"%[shop.cart.size(),total],207,647,405,54,24,u.GOLD)
+	var balance=game.state.money-total
+	u.txt(("Verbleiben   %d €"%balance) if balance>=0 else ("Es fehlen   %d €"%-balance),627,647,597,54,21,u.MINT if balance>=0 else "ff9478",2)
