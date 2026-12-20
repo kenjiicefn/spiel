@@ -54,7 +54,11 @@ func run():
 	assert(g.state.extra.filter(func(e): return e[0]==14).size()==2)
 	assert(g.state.extra.filter(func(e): return e[3]>=11).size()==4)
 	assert(w.stairs.has_node("OffeneGlastuer1") and !w.infill.visible)
-	for pair in w.output: assert(pair[0].visible and pair[1].visible)
+	assert(g.state.rear_kitchen)
+	for pair in w.output: assert(!pair[0].visible and !pair[1].visible)
+	g.state.outbox=[[8,1,0]]
+	g._process(.01)
+	assert(w.output[0][0].visible and !w.output[0][1].visible)
 	g.sound.stop_audio()
 	g.queue_free()
 	await process_frame

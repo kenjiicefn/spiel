@@ -45,9 +45,10 @@ func run():
 	assert(s.trash_owner==1)
 	g.order(188)
 	assert(s.empties==0)
+	var before_fees=s.ledger[1]+s.expenses
 	s.minute=1199.9
 	g._process(.25)
-	assert(g.page=="abschluss" and s.receipt[2]==97)
+	assert(g.page=="abschluss" and s.receipt[2]==before_fees+s.statement[9] and before_fees==97)
 	print("SERVICE OK")
 	g.queue_free()
 	quit()

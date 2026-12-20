@@ -27,6 +27,15 @@ static func seats(g):
 			result["seat%d-%d"%[k,i]]=[piece[1]+local.rotated(-angle),angle+PI]
 	return result
 
+# Ignore the chair itself, but never reach through a wall or shop window.
+static func reachable(g,origin,seat):
+	var distance=origin.distance_to(seat)
+	if distance>2.: return false
+	var steps=maxi(1,ceili(distance/.08))
+	for i in range(1,steps):
+		if !g.city.allowed(origin.lerp(seat,float(i)/steps),.99): return false
+	return true
+
 static func focus(g,aim,best):
 	var result=""
 	var options=seats(g)
@@ -36,7 +45,7 @@ static func focus(g,aim,best):
 		var distance=offset.length()
 		if distance>1.85: continue
 		var score=offset.normalized().dot(aim)-.14*distance
-		if score>best:
+		if score>best and reachable(g,g.pos,options[key][0]):
 			result=key
 			best=score
 	return result

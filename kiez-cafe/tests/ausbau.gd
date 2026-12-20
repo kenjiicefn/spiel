@@ -76,7 +76,7 @@ func run():
 	g.order(180)
 	assert(s.sold==1 and s.special_sales[4]==1 and s.tables[11]>=0)
 	g._process(13.)
-	assert(g.people[0].position.y>4)
+	assert(g.people[(s.sold+s.lost-1)%12].position.y>4)
 	g._process(11.)
 	g.order(190)
 	assert(s.tables[11]<0)
