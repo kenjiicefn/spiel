@@ -61,12 +61,20 @@
    "head_sha": "1603acc3663273eec81823d1169879226a6498bd",
    "display_title": "Admin mit vollständigem Personalpool und maximalen Erfolgen",
    "created_at": "2026-12-20T15:19:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.16",
+   "combined": true,
+   "file": {
+    "id": 17372733197,
+    "size_in_bytes": 45523502,
+    "expires_at": "2027-01-19T15:20:07Z",
+    "created_at": "2026-12-20T15:20:10Z"
+   }
   },
   {
    "id": 50642847518,
@@ -657,51 +665,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50638907632,
-   "run_number": 400,
-   "head_branch": "team/interface",
-   "head_sha": "8bce2cd672092a4680acb1fff92d4eba46b97d2d",
-   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
-   "created_at": "2026-12-20T14:41:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17371610385,
-    "size_in_bytes": 45519769,
-    "expires_at": "2027-01-19T14:42:47Z",
-    "created_at": "2026-12-20T14:42:51Z"
-   }
-  },
-  {
-   "id": 50638907632,
-   "run_number": 400,
-   "head_branch": "team/interface",
-   "head_sha": "8bce2cd672092a4680acb1fff92d4eba46b97d2d",
-   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
-   "created_at": "2026-12-20T14:41:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": false,
-   "file": {
-    "id": 17371700007,
-    "size_in_bytes": 45505384,
-    "expires_at": "2027-01-19T14:42:24Z",
-    "created_at": "2026-12-20T14:42:29Z"
-   }
   }
  ],
- "at": 1797779997690
+ "at": 1797780027072
 }
