@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 50621678013,
+   "run_number": 268,
+   "head_branch": "team/ausbau",
+   "head_sha": "090fbdc303d8f5acb9ea9cb80f9cf262b1556297",
+   "display_title": "Leseküche, Lagerhalle, Team-WC, Robert-Dock und Scanner",
+   "created_at": "2026-12-20T11:54:06Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50621675129,
+   "run_number": 267,
+   "head_branch": "team/produkte",
+   "head_sha": "033af0ddcf5d766b68a2abd6d7055676576362d0",
+   "display_title": "Möbelscanner mit Griffprofil, Optik und Statuslicht",
+   "created_at": "2026-12-20T11:54:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50621666607,
+   "run_number": 266,
+   "head_branch": "team/produkte",
+   "head_sha": "033af0ddcf5d766b68a2abd6d7055676576362d0",
+   "display_title": "Möbelscanner mit Griffprofil, Optik und Statuslicht",
+   "created_at": "2026-12-20T11:53:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50621664409,
    "run_number": 265,
    "head_branch": "team/npc",
    "head_sha": "d8fc5d943965d04f8e3384d8541f6d38851ff3ef",
    "display_title": "Tragen, Essen, Geschirr und animierte Mitarbeiterhände",
    "created_at": "2026-12-20T11:53:58Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +89,7 @@
    "head_sha": "d8fc5d943965d04f8e3384d8541f6d38851ff3ef",
    "display_title": "Tragen, Essen, Geschirr und animierte Mitarbeiterhände",
    "created_at": "2026-12-20T11:53:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +103,7 @@
    "head_sha": "ad1d5152fbab2e66111cc11f5b2ae40a54de81a7",
    "display_title": "Bedienpunkte und Tassenabholung an der vorderen Kaffeebar",
    "created_at": "2026-12-20T11:53:52Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -627,21 +669,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50619492613,
-   "run_number": 243,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b37d10526ba2815bc7f6e4752a400ba3edbe0614",
-   "display_title": "Merge pull request #72 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T11:31:26Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797767640752
+ "at": 1797767653026
 }
