@@ -595,29 +595,7 @@
     "expires_at": "2027-01-19T15:43:45Z",
     "created_at": "2026-12-20T15:43:48Z"
    }
-  },
-  {
-   "id": 50645520308,
-   "run_number": 462,
-   "head_branch": "team/stadt",
-   "head_sha": "974291ed4e506089262aa18a59bb5361e794332d",
-   "display_title": "3D-Preisschilder mit echten Marktpreisen und Packungsgrößen",
-   "created_at": "2026-12-20T15:43:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.57",
-   "combined": true,
-   "file": {
-    "id": 17373343741,
-    "size_in_bytes": 45552251,
-    "expires_at": "2027-01-19T15:44:18Z",
-    "created_at": "2026-12-20T15:44:22Z"
-   }
   }
  ],
- "at": 1797784465432
+ "at": 1797784480080
 }
