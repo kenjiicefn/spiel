@@ -33,12 +33,42 @@
    "head_sha": "09c71b9e5b648938d20e658af839ff9995bd157c",
    "display_title": "18 Wohnstudio-Modelle, Büro-Doppelmonitor und beweglicher Tresor aus Blender",
    "created_at": "2026-12-20T20:41:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.251",
+   "combined": true,
+   "file": {
+    "id": 17386722486,
+    "size_in_bytes": 63870325,
+    "expires_at": "2027-01-19T20:43:03Z",
+    "created_at": "2026-12-20T20:43:09Z"
+   }
+  },
+  {
+   "id": 50677355905,
+   "run_number": 656,
+   "head_branch": "team/ausbau",
+   "head_sha": "09c71b9e5b648938d20e658af839ff9995bd157c",
+   "display_title": "18 Wohnstudio-Modelle, Büro-Doppelmonitor und beweglicher Tresor aus Blender",
+   "created_at": "2026-12-20T20:41:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.251",
+   "combined": false,
+   "file": {
+    "id": 17387076319,
+    "size_in_bytes": 62936473,
+    "expires_at": "2027-01-19T20:42:45Z",
+    "created_at": "2026-12-20T20:42:50Z"
+   }
   },
   {
    "id": 50677352311,
@@ -47,12 +77,20 @@
    "head_sha": "09c71b9e5b648938d20e658af839ff9995bd157c",
    "display_title": "18 Wohnstudio-Modelle, Büro-Doppelmonitor und beweglicher Tresor aus …",
    "created_at": "2026-12-20T20:41:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.250",
+   "combined": true,
+   "file": {
+    "id": 17385993947,
+    "size_in_bytes": 63870322,
+    "expires_at": "2027-01-19T20:42:56Z",
+    "created_at": "2026-12-20T20:43:00Z"
+   }
   },
   {
    "id": 50677339910,
@@ -119,12 +157,20 @@
    "head_sha": "3c946f517094cdfa0097d546fca67536048e7b97",
    "display_title": "Figureneditor mit Blender-Avataren, Team-Porträts und acht 3D-Zutaten…",
    "created_at": "2026-12-20T20:41:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.247",
+   "combined": true,
+   "file": {
+    "id": 17386198368,
+    "size_in_bytes": 63870316,
+    "expires_at": "2027-01-19T20:42:57Z",
+    "created_at": "2026-12-20T20:43:02Z"
+   }
   },
   {
    "id": 50677305218,
@@ -133,8 +179,8 @@
    "head_sha": "54e5f9c6596d7130e951e481eb6a81c940efdd73",
    "display_title": "Merge pull request #172 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T20:41:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -547,51 +593,7 @@
     "expires_at": "2027-01-19T20:20:47Z",
     "created_at": "2026-12-20T20:20:51Z"
    }
-  },
-  {
-   "id": 50675028816,
-   "run_number": 634,
-   "head_branch": "team/npc",
-   "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
-   "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T20:19:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.229",
-   "combined": true,
-   "file": {
-    "id": 17385906900,
-    "size_in_bytes": 45667115,
-    "expires_at": "2027-01-19T20:20:49Z",
-    "created_at": "2026-12-20T20:20:53Z"
-   }
-  },
-  {
-   "id": 50675024838,
-   "run_number": 633,
-   "head_branch": "team/ausbau",
-   "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
-   "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T20:19:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.228",
-   "combined": true,
-   "file": {
-    "id": 17385358009,
-    "size_in_bytes": 45667182,
-    "expires_at": "2027-01-19T20:20:48Z",
-    "created_at": "2026-12-20T20:20:52Z"
-   }
   }
  ],
- "at": 1797799368183
+ "at": 1797799399079
 }
