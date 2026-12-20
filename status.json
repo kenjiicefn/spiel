@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50622069470,
+   "run_number": 283,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "92b5afd72ff5911fb1f90c1903061f003847ce77",
+   "display_title": "Merge pull request #84 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T11:58:19Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50622032401,
    "run_number": 282,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "2c755a542e7d28cb4f6a7b757accb8914ac2e98f",
    "display_title": "Merge pull request #83 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T11:57:55Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -145,12 +159,40 @@
    "head_sha": "290823b8cc041db37d0ecc1c6c15f0443e82a5f7",
    "display_title": "Freischaltung für Kartenbestellungen und Arbeitsweg zur Küche",
    "created_at": "2026-12-20T11:56:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364567153,
+    "size_in_bytes": 45470187,
+    "expires_at": "2027-01-19T11:57:52Z",
+    "created_at": "2026-12-20T11:57:56Z"
+   }
+  },
+  {
+   "id": 50621920578,
+   "run_number": 276,
+   "head_branch": "team/spielsystem",
+   "head_sha": "290823b8cc041db37d0ecc1c6c15f0443e82a5f7",
+   "display_title": "Freischaltung für Kartenbestellungen und Arbeitsweg zur Küche",
+   "created_at": "2026-12-20T11:56:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364397751,
+    "size_in_bytes": 45449764,
+    "expires_at": "2027-01-19T11:57:19Z",
+    "created_at": "2026-12-20T11:57:23Z"
+   }
   },
   {
    "id": 50621919421,
@@ -753,28 +795,7 @@
     "expires_at": "2027-01-19T11:38:03Z",
     "created_at": "2026-12-20T11:38:06Z"
    }
-  },
-  {
-   "id": 50620081536,
-   "run_number": 255,
-   "head_branch": "team/laden",
-   "head_sha": "a61d0715e4c5cbb9b73f881efd275ebb6e0f887a",
-   "display_title": "Hinterküche · Türöffnung freihalten und Schiebetür vollständig versenken",
-   "created_at": "2026-12-20T11:37:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363254539,
-    "size_in_bytes": 45449000,
-    "expires_at": "2027-01-19T11:38:58Z",
-    "created_at": "2026-12-20T11:39:02Z"
-   }
   }
  ],
- "at": 1797767879625
+ "at": 1797767903845
 }
