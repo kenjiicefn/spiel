@@ -33,12 +33,40 @@
    "head_sha": "e83cdd37e9800ba605c67008b6a93fdcc1da1b3b",
    "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
    "created_at": "2026-12-20T14:30:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17370194908,
+    "size_in_bytes": 45508842,
+    "expires_at": "2027-01-19T14:31:30Z",
+    "created_at": "2026-12-20T14:31:33Z"
+   }
+  },
+  {
+   "id": 50637729139,
+   "run_number": 388,
+   "head_branch": "team/laden",
+   "head_sha": "e83cdd37e9800ba605c67008b6a93fdcc1da1b3b",
+   "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
+   "created_at": "2026-12-20T14:30:30Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17370757717,
+    "size_in_bytes": 45490693,
+    "expires_at": "2027-01-19T14:31:08Z",
+    "created_at": "2026-12-20T14:31:12Z"
+   }
   },
   {
    "id": 50637721644,
@@ -47,12 +75,19 @@
    "head_sha": "e83cdd37e9800ba605c67008b6a93fdcc1da1b3b",
    "display_title": "Bronze-, Silber- und Goldpokal für Schichtziele am Büro-PC",
    "created_at": "2026-12-20T14:30:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17371155856,
+    "size_in_bytes": 45508842,
+    "expires_at": "2027-01-19T14:31:37Z",
+    "created_at": "2026-12-20T14:31:41Z"
+   }
   },
   {
    "id": 50637419145,
@@ -664,5 +699,5 @@
    }
   }
  ],
- "at": 1797777053655
+ "at": 1797777108207
 }
