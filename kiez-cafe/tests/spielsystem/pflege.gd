@@ -12,8 +12,10 @@ func run():
 	g.order(230)
 	assert(s.care==1 and s.money==430)
 	s.crumbs=[Vector2(1.3,1.8)]
-	for i in 100: g._process(.1)
+	for i in 135: g._process(.1)
 	assert(s.crumbs.is_empty() and s.care_count==1 and s.payroll==1)
+	for i in 110: g._process(.1)
+	assert(s.care_pos.is_equal_approx(preload("res://spielsystem/sauber.gd").HOME) and s.care_count==1)
 	g.order(230)
 	assert(s.care==2)
 	s.crew[1]=1

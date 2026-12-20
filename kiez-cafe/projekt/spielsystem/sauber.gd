@@ -1,6 +1,6 @@
 extends RefCounted
 
-const HOME=Vector2(1.48,.5)
+const HOME=Vector2(4.12,-7.72)
 static func init(s):
 	s.merge({"care":0,"care_count":0,"care_pos":HOME,"care_job":[],"care_path":[],"care_until":0.,"stars":[1,1,1,1],"crumbs":[],"silent_jobs":{}})
 
@@ -18,12 +18,12 @@ static func hire(s,actor):
 	return "Jule übernimmt Boden und Tische"
 
 static func assign(g,s,target,table):
-	var paths=g.guests.paths
+	var paths=g.team.routes
 	for j in 8:
 		var spot=target+Vector2.RIGHT.rotated(j*PI/4.)*(.46 if table<0 else 1.07)
 		if !g.city.allowed(spot): continue
 		var route=paths.solve([s.care_pos,spot],false)
-		var clear=true
+		var clear=!route.is_empty()
 		for i in range(1,route.size()):
 			if !paths.clear_line(route[i-1],route[i]): clear=false
 		if !clear: continue
@@ -34,14 +34,17 @@ static func assign(g,s,target,table):
 	return false
 
 static func step(g,s,dt):
-	if s.care!=1 or !s.open: return
+	if s.care!=1: return
 	if !g.city.allowed(s.care_pos): s.care_pos=HOME
 	var wage=1+int(s.stars[3]>=4)
-	if s.money<wage:
+	if !s.open or s.money<wage:
 		s.care_job=[]
+		idle(g,s,dt)
 		return
 	if s.care_job.is_empty():
-		if s.time<s.care_until: return
+		if s.time<s.care_until:
+			idle(g,s,dt)
+			return
 		s.care_until=s.time+1.
 		for point in s.crumbs:
 			if s.get("cleaner",0)==3 and point==s.crumbs.front(): continue
@@ -50,6 +53,7 @@ static func step(g,s,dt):
 			var p=g.guests.TABLES[j]
 			if s.tables[j]<0 or s.time-s.tables[j]<23. or !p.is_finite() or p.x>90: continue
 			if assign(g,s,p,j): return
+		idle(g,s,dt)
 		return
 	var index=s.care_job[0]
 	var point=s.care_job[1]
@@ -74,3 +78,20 @@ static func step(g,s,dt):
 	s.strain[3]+=1
 	s.care_job=[]
 	s.care_until=s.time+1.
+
+static func idle(g,s,dt):
+	var target=Vector2(9.5,-11.45) if s.get("break_room",0)>0 else HOME
+	if s.care_pos.is_equal_approx(target):
+		s.care_path=[]
+		return
+	var nav=g.team.routes
+	if s.care_path.is_empty() or s.care_path.back()!=target or s.get("care_layout",0)!=nav.layout.hash():
+		s.care_path=nav.solve([s.care_pos,target],false)
+		s.care_layout=nav.layout.hash()
+	if s.care_path.is_empty(): return
+	var next=s.care_pos.move_toward(s.care_path.front(),dt*1.72)
+	if !nav.clear_line(s.care_pos,next):
+		s.care_path=[]
+		return
+	s.care_pos=next
+	if next.is_equal_approx(s.care_path.front()): s.care_path.pop_front()
