@@ -75,12 +75,20 @@
    "head_sha": "74695af29c803d20bf0fa73e21aef113c4b83ce3",
    "display_title": "Pflanzenscanner, vier Terminals, Hochregale und Galerieküche",
    "created_at": "2026-12-20T17:08:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.103",
+   "combined": true,
+   "file": {
+    "id": 17377741839,
+    "size_in_bytes": 45589207,
+    "expires_at": "2027-01-19T17:09:55Z",
+    "created_at": "2026-12-20T17:09:58Z"
+   }
   },
   {
    "id": 50654709875,
@@ -89,12 +97,42 @@
    "head_sha": "8094a5d53f60c5fe772f8ebb5eee49fc2c64e326",
    "display_title": "Kassengäste, Terminalwahl, Speisenlift und fünf neue Ausbauten",
    "created_at": "2026-12-20T17:08:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.102",
+   "combined": true,
+   "file": {
+    "id": 17376958522,
+    "size_in_bytes": 45589206,
+    "expires_at": "2027-01-19T17:09:49Z",
+    "created_at": "2026-12-20T17:09:52Z"
+   }
+  },
+  {
+   "id": 50654709875,
+   "run_number": 507,
+   "head_branch": "team/spielsystem",
+   "head_sha": "8094a5d53f60c5fe772f8ebb5eee49fc2c64e326",
+   "display_title": "Kassengäste, Terminalwahl, Speisenlift und fünf neue Ausbauten",
+   "created_at": "2026-12-20T17:08:53Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.102",
+   "combined": false,
+   "file": {
+    "id": 17378225118,
+    "size_in_bytes": 45583139,
+    "expires_at": "2027-01-19T17:09:44Z",
+    "created_at": "2026-12-20T17:09:48Z"
+   }
   },
   {
    "id": 50654690869,
@@ -747,5 +785,5 @@
    }
   }
  ],
- "at": 1797786564934
+ "at": 1797786608074
 }
