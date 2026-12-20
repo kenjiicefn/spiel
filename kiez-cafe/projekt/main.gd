@@ -319,6 +319,7 @@ func update_rest(dt):
 	current_seat=key
 
 func disconnected(id):
+	state.get("roles",{}).erase(id)
 	state.get("hands",{}).erase(id)
 	state.get("stamina",{}).erase(id)
 	state.get("sitting",{}).erase(id)
@@ -351,6 +352,7 @@ func start(net):
 	state.carrier = 0
 	state.trash_owner=0
 	state.sitting={}
+	state.roles={}
 	state.hands={}
 	state.counter_goods=[]
 	state.counter_ticket=state.sold
@@ -402,6 +404,16 @@ func send(i):
 @rpc("any_peer", "reliable")
 func ask(i: int):
 	var id = multiplayer.get_remote_sender_id()
+	if !host or !playing or !poses.has(id): return
+	if i in [5,21,22,23,24,25,78,79,91,92,93,94] and !allowed_role(id,1):
+		message.rpc_id(id,"Einkaufsrecht fehlt")
+		return
+	if i in [18,19,20,230,231,232,233,234] or (i>=300 and i<320):
+		if !allowed_role(id,2):
+			message.rpc_id(id,"Personalrecht fehlt")
+			return
+		message.rpc_id(id,order(i,1))
+		return
 	if i in [0,1,2,3,84,85,86,87,181,182,183,184,185,186] and (!poses.has(id) or !on_work_side(poses[id][0])): return
 	if i in [4,180] and (!host or !playing or !pass_desk.ready(self)): return
 	if host and poses.has(id) and i>=220 and i<224:
@@ -1028,7 +1040,11 @@ func checkout():
 	else: cart_request.rpc_id(1,screens.cart)
 @rpc("any_peer","reliable")
 func cart_request(items:Array):
-	if !host: return
+	var peer=multiplayer.get_remote_sender_id()
+	if !host or !playing or !poses.has(peer): return
+	if !allowed_role(peer,1):
+		cart_answer.rpc_id(peer,"Einkaufsrecht fehlt",false)
+		return
 	var ok=state.shipment<0
 	var result=biz.request(state,0,items)
 	cart_answer.rpc_id(multiplayer.get_remote_sender_id(),result,ok and state.shipment>=0)
@@ -1135,3 +1151,46 @@ func poll_room():
 	else:
 		awaiting_welcome=Time.get_ticks_msec()+15000
 		relay.peer_connected.emit(1)
+
+# Session-scoped grants. Persistent saves never confer control to a new peer.
+func allowed_role(peer,bit):
+	return peer==1 or (state.get("roles",{}).get(peer,0)&bit)!=0
+
+func toggle_role(peer,bit):
+	if !host or !online or peer==1 or !poses.has(peer) or bit not in [1,2,4]: return
+	state.roles[peer]=state.roles.get(peer,0)^bit
+	screens.refresh()
+
+func place_inventory(k):
+	if host or !online or !allowed_role(multiplayer.get_unique_id(),4): return
+	if k<0 or k>=state.extra.size() or state.extra[k][1]!=null: return
+	var target_point=(pos+Vector2(-sin(yaw),-cos(yaw))*1.75).snapped(Vector2.ONE*.25)
+	request_placement.rpc_id(1,k,state.extra[k][0],target_point,posmod(roundi(yaw/(PI*.5)),4))
+
+@rpc("any_peer","reliable")
+func request_placement(k:int,kind:int,p:Vector2,turn:int):
+	var id=multiplayer.get_remote_sender_id()
+	if !host or !playing or !poses.has(id) or !allowed_role(id,4): return
+	var result=place_for_peer(id,k,kind,p,turn)
+	message.rpc_id(id,result)
+
+func place_for_peer(id,k,kind,p,turn):
+	if !host or !allowed_role(id,4) or !poses.has(id) or build.active: return "Bauplatz gesperrt"
+	if !p.is_finite() or turn<0 or turn>3 or k<0 or k>=state.extra.size(): return "Ungültige Platzierung"
+	var item=state.extra[k]
+	if item[0]!=kind or item[1]!=null: return "Schon vergeben"
+	var origin=poses[id][0]
+	if origin.distance_to(p)>2.1 or origin.y<0 or origin.y>6 or origin.x< -6 or origin.x>12 or pos.x>90: return "Nur im Gastraum"
+	if state.carrier==id or state.trash_owner==id or state.sitting.has(id): return "Hände freimachen und aufstehen"
+	if kind==6 and state.tables[item[3]]>=0: return "Tisch belegt"
+	var check=preload("res://ausbau/bauen.gd").new()
+	check.held=k+10
+	check.point=p
+	check.turns=turn
+	var reason=check.validate(self)
+	if reason!="": return reason
+	item[1]=p
+	item[2]=turn
+	build.sync_extra(self)
+	save()
+	return "Möbel platziert"

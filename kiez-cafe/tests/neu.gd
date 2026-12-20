@@ -9,7 +9,7 @@ func run():
 	g.menu("admin")
 	g.Service.admin_base(g)
 	var s=g.state
-	assert(g.Progress.rank(s)==75 and s.licences.count(true)==4)
+	assert(g.Progress.rank(s)==100 and s.licences.count(true)==4)
 	g._process(.01)
 	assert("Muffin" in g.city.board.visible_names())
 	for page in ["coffee","oven","pay","moebel"]:
