@@ -746,28 +746,7 @@
     "expires_at": "2027-01-19T00:26:19Z",
     "created_at": "2026-12-20T00:26:23Z"
    }
-  },
-  {
-   "id": 50559157832,
-   "run_number": 132,
-   "head_branch": "team/npc",
-   "head_sha": "35e7ace3751693a874f821e1e5e9ceda1585809e",
-   "display_title": "Schritte an Gehstrecke koppeln, Kurven glätten und Treppengäste zum A…",
-   "created_at": "2026-12-20T00:25:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17337854373,
-    "size_in_bytes": 45363144,
-    "expires_at": "2027-01-19T00:26:19Z",
-    "created_at": "2026-12-20T00:26:23Z"
-   }
   }
  ],
- "at": 1797727285204
+ "at": 1797727308166
 }
