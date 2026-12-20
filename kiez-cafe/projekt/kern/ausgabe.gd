@@ -38,7 +38,7 @@ static func shelf(id):
 static func source_near(g,id,p):
 	var point=shelf(id)
 	if p.distance_to(Vector2(point.x,point.z))<2.6: return true
-	if id<2: return p.distance_to(g.POINTS[0])<2.6 or p.distance_to(g.POINTS[1])<2.6
+	if id<2 and g.on_work_side(p): return p.distance_to(g.POINTS[0])<2.6 or p.distance_to(g.POINTS[1])<2.6
 	return false
 
 static func transfer(g,peer,p,id):
@@ -107,9 +107,9 @@ func focus(g):
 	for id in g.FOOD.size():
 		if available(g.state,id)<=0: continue
 		var points=[shelf(id)+Vector3.UP*.075]
-		if id<2 and g.state.on_tray[id]:
+		if id<2 and g.state.on_tray[id] and g.on_work_side(g.pos):
 			var cup=Vector3(g.FRONT[id].x,1.26,-4.186)
-			points.append(g.city.appliances.transform*cup if g.city.has_method("station_point") else cup)
+			points.append(g.city.appliances.transform*cup)
 		for p in points:
 			var delta=p-g.cam.global_position
 			var depth=delta.dot(dir)
