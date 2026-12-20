@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50643627402,
+   "run_number": 432,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "19c5cb5e6443f81d38bf54f5ab93886f2f0032c0",
+   "display_title": "Merge pull request #118 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T15:25:31Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50643565535,
    "run_number": 431,
    "head_branch": "team/npc",
@@ -75,12 +89,42 @@
    "head_sha": "03d27b81a3ec86c92678f344c04517b33a926dd7",
    "display_title": "Ladenschutz und Kassenschutz mit nachvollziehbaren Vorfällen",
    "created_at": "2026-12-20T15:24:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.23",
+   "combined": true,
+   "file": {
+    "id": 17372494721,
+    "size_in_bytes": 45535172,
+    "expires_at": "2027-01-19T15:25:17Z",
+    "created_at": "2026-12-20T15:25:22Z"
+   }
+  },
+  {
+   "id": 50643475224,
+   "run_number": 428,
+   "head_branch": "team/spielsystem",
+   "head_sha": "03d27b81a3ec86c92678f344c04517b33a926dd7",
+   "display_title": "Ladenschutz und Kassenschutz mit nachvollziehbaren Vorfällen",
+   "created_at": "2026-12-20T15:24:10Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.23",
+   "combined": false,
+   "file": {
+    "id": 17373316641,
+    "size_in_bytes": 45525032,
+    "expires_at": "2027-01-19T15:24:53Z",
+    "created_at": "2026-12-20T15:24:57Z"
+   }
   },
   {
    "id": 50643470084,
@@ -89,12 +133,20 @@
    "head_sha": "03d27b81a3ec86c92678f344c04517b33a926dd7",
    "display_title": "Ladenschutz und Kassenschutz mit nachvollziehbaren Vorfällen",
    "created_at": "2026-12-20T15:24:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.22",
+   "combined": true,
+   "file": {
+    "id": 17372529203,
+    "size_in_bytes": 45535170,
+    "expires_at": "2027-01-19T15:25:19Z",
+    "created_at": "2026-12-20T15:25:23Z"
+   }
   },
   {
    "id": 50643372433,
@@ -643,51 +695,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50641521302,
-   "run_number": 409,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ec10469d93b067dc26fe3e95de09f84fb7ebae8d",
-   "display_title": "Merge pull request #111 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T15:06:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17371984222,
-    "size_in_bytes": 45522088,
-    "expires_at": "2027-01-19T15:07:26Z",
-    "created_at": "2026-12-20T15:07:29Z"
-   }
-  },
-  {
-   "id": 50641521302,
-   "run_number": 409,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ec10469d93b067dc26fe3e95de09f84fb7ebae8d",
-   "display_title": "Merge pull request #111 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T15:06:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": null,
-   "combined": false,
-   "file": {
-    "id": 17372102063,
-    "size_in_bytes": 45520721,
-    "expires_at": "2027-01-19T15:07:14Z",
-    "created_at": "2026-12-20T15:07:19Z"
-   }
   }
  ],
- "at": 1797780325269
+ "at": 1797780337751
 }
