@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50658890977,
+   "run_number": 542,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c218a92e5364266ce88a6fe87de2266544feaf50",
+   "display_title": "Merge pull request #148 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T17:47:54Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50658824855,
    "run_number": 541,
    "head_branch": "team/kern",
@@ -627,29 +641,7 @@
     "expires_at": "2027-01-19T17:13:37Z",
     "created_at": "2026-12-20T17:13:41Z"
    }
-  },
-  {
-   "id": 50655135449,
-   "run_number": 518,
-   "head_branch": "team/npc",
-   "head_sha": "f43390e03b24ec2a400e2e74773b0b2e8933af9d",
-   "display_title": "Gäste und Service an Kasse B führen und Produkttasten treffen",
-   "created_at": "2026-12-20T17:12:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.113",
-   "combined": true,
-   "file": {
-    "id": 17378275691,
-    "size_in_bytes": 45594873,
-    "expires_at": "2027-01-19T17:13:52Z",
-    "created_at": "2026-12-20T17:13:55Z"
-   }
   }
  ],
- "at": 1797788868322
+ "at": 1797788880685
 }
