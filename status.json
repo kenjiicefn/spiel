@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50684894745,
+   "run_number": 669,
+   "head_branch": "team/kern",
+   "head_sha": "cf2e58e6a0e04c1bc7979096e3023aa36a4861ac",
+   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
+   "created_at": "2026-12-20T21:53:06Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50684887229,
+   "run_number": 668,
+   "head_branch": "team/laden",
+   "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
+   "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
+   "created_at": "2026-12-20T21:53:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50684877063,
    "run_number": 667,
    "head_branch": "team/laden",
    "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
    "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
    "created_at": "2026-12-20T21:52:56Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "d8e54aa77c689002deefd8b2899677bba1b20a86",
    "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
    "created_at": "2026-12-20T21:52:52Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -493,73 +521,7 @@
     "expires_at": "2027-01-19T20:40:06Z",
     "created_at": "2026-12-20T20:40:10Z"
    }
-  },
-  {
-   "id": 50676886001,
-   "run_number": 646,
-   "head_branch": "team/laden",
-   "head_sha": "4cc3393679730b57c1708112a7cf8ba8c9faf370",
-   "display_title": "Blender-Kassen und Computer mit Live-Anzeigen für Bestellungen und Umsätze",
-   "created_at": "2026-12-20T20:37:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.241",
-   "combined": true,
-   "file": {
-    "id": 17387175073,
-    "size_in_bytes": 61065897,
-    "expires_at": "2027-01-19T20:40:57Z",
-    "created_at": "2026-12-20T20:41:01Z"
-   }
-  },
-  {
-   "id": 50676886001,
-   "run_number": 646,
-   "head_branch": "team/laden",
-   "head_sha": "4cc3393679730b57c1708112a7cf8ba8c9faf370",
-   "display_title": "Blender-Kassen und Computer mit Live-Anzeigen für Bestellungen und Umsätze",
-   "created_at": "2026-12-20T20:37:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.241",
-   "combined": false,
-   "file": {
-    "id": 17385948592,
-    "size_in_bytes": 47730398,
-    "expires_at": "2027-01-19T20:40:18Z",
-    "created_at": "2026-12-20T20:40:22Z"
-   }
-  },
-  {
-   "id": 50676880348,
-   "run_number": 645,
-   "head_branch": "team/laden",
-   "head_sha": "4cc3393679730b57c1708112a7cf8ba8c9faf370",
-   "display_title": "Blender-Kassen und Computer mit Live-Anzeigen für Bestellungen und Um…",
-   "created_at": "2026-12-20T20:37:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.240",
-   "combined": true,
-   "file": {
-    "id": 17386896842,
-    "size_in_bytes": 61065896,
-    "expires_at": "2027-01-19T20:41:11Z",
-    "created_at": "2026-12-20T20:41:15Z"
-   }
   }
  ],
- "at": 1797803577961
+ "at": 1797803593774
 }
