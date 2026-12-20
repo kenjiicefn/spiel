@@ -4,19 +4,61 @@
    "ref": "refs/heads/team/ausbau"
   },
   {
-   "ref": "refs/heads/team/interface"
+   "ref": "refs/heads/team/kern"
   },
   {
    "ref": "refs/heads/team/laden"
   },
   {
-   "ref": "refs/heads/team/produkte"
+   "ref": "refs/heads/team/npc"
   },
   {
-   "ref": "refs/heads/team/spielsystem"
+   "ref": "refs/heads/team/produkte"
   }
  ],
  "runs": [
+  {
+   "id": 50675032518,
+   "run_number": 635,
+   "head_branch": "team/kern",
+   "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
+   "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T20:19:32Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50675028816,
+   "run_number": 634,
+   "head_branch": "team/npc",
+   "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
+   "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T20:19:29Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50675024838,
+   "run_number": 633,
+   "head_branch": "team/ausbau",
+   "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
+   "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T20:19:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50674997956,
    "run_number": 632,
@@ -518,5 +560,5 @@
    "common": true
   }
  ],
- "at": 1797797965713
+ "at": 1797797979460
 }
