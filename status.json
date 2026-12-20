@@ -7,6 +7,9 @@
    "ref": "refs/heads/team/kern"
   },
   {
+   "ref": "refs/heads/team/laden"
+  },
+  {
    "ref": "refs/heads/team/npc"
   },
   {
@@ -17,6 +20,34 @@
   }
  ],
  "runs": [
+  {
+   "id": 50631829424,
+   "run_number": 353,
+   "head_branch": "team/spielsystem",
+   "head_sha": "b782abe83b4fd25b80572d4c16bc09516d104d3b",
+   "display_title": "Reinigung kehrt nach dem Einsatz ins Lager oder in die Teampause zurück",
+   "created_at": "2026-12-20T13:33:32Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50631824544,
+   "run_number": 352,
+   "head_branch": "team/spielsystem",
+   "head_sha": "b782abe83b4fd25b80572d4c16bc09516d104d3b",
+   "display_title": "Reinigung kehrt nach dem Einsatz ins Lager oder in die Teampause zurück",
+   "created_at": "2026-12-20T13:33:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50631698541,
    "run_number": 351,
@@ -52,12 +83,19 @@
    "head_sha": "9a23f02f1e2eccf7c9fc766ce45a34cad42d37d5",
    "display_title": "Toast aus gekühltem Auszug einlegen und Eis vom Becher trennen",
    "created_at": "2026-12-20T13:32:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17368506359,
+    "size_in_bytes": 45487104,
+    "expires_at": "2027-01-19T13:33:15Z",
+    "created_at": "2026-12-20T13:33:18Z"
+   }
   },
   {
    "id": 50631465101,
@@ -522,27 +560,6 @@
    }
   },
   {
-   "id": 50625562120,
-   "run_number": 332,
-   "head_branch": "team/ausbau",
-   "head_sha": "c559e53af81b8796e1167d1e63d9346cb78f648d",
-   "display_title": "Regale und Möbel passgenau drehen und platzieren",
-   "created_at": "2026-12-20T12:32:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364939671,
-    "size_in_bytes": 45479931,
-    "expires_at": "2027-01-19T12:32:56Z",
-    "created_at": "2026-12-20T12:33:00Z"
-   }
-  },
-  {
    "id": 50625559135,
    "run_number": 331,
    "head_branch": "team/ausbau",
@@ -562,49 +579,7 @@
     "expires_at": "2027-01-19T12:33:22Z",
     "created_at": "2026-12-20T12:33:26Z"
    }
-  },
-  {
-   "id": 50625480969,
-   "run_number": 330,
-   "head_branch": "team/kern",
-   "head_sha": "4570df2dc1195f9e666f74388a52a4d7fb4b32d4",
-   "display_title": "Armvolumen bewahren und Treppensprung mit weicher Landung",
-   "created_at": "2026-12-20T12:31:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365284809,
-    "size_in_bytes": 45482831,
-    "expires_at": "2027-01-19T12:32:38Z",
-    "created_at": "2026-12-20T12:32:42Z"
-   }
-  },
-  {
-   "id": 50625480969,
-   "run_number": 330,
-   "head_branch": "team/kern",
-   "head_sha": "4570df2dc1195f9e666f74388a52a4d7fb4b32d4",
-   "display_title": "Armvolumen bewahren und Treppensprung mit weicher Landung",
-   "created_at": "2026-12-20T12:31:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17365936334,
-    "size_in_bytes": 45480186,
-    "expires_at": "2027-01-19T12:32:16Z",
-    "created_at": "2026-12-20T12:32:21Z"
-   }
   }
  ],
- "at": 1797773575517
+ "at": 1797773614739
 }
