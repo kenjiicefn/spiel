@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50658439671,
+   "run_number": 531,
+   "head_branch": "team/produkte",
+   "head_sha": "bfc6e075524657a25ef186ccf660c2edf43706ea",
+   "display_title": "Tiefkühlauszug am Grill mit eigener Front und Lüftung",
+   "created_at": "2026-12-20T17:43:41Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50658435285,
+   "run_number": 530,
+   "head_branch": "team/produkte",
+   "head_sha": "bfc6e075524657a25ef186ccf660c2edf43706ea",
+   "display_title": "Tiefkühlauszug am Grill mit eigener Front und Lüftung",
+   "created_at": "2026-12-20T17:43:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50658381521,
    "run_number": 529,
    "head_branch": "team/interface",
@@ -687,51 +715,7 @@
     "expires_at": "2027-01-19T17:10:00Z",
     "created_at": "2026-12-20T17:10:04Z"
    }
-  },
-  {
-   "id": 50654166234,
-   "run_number": 505,
-   "head_branch": "team/stadt",
-   "head_sha": "1a7a4144b08bfa9e770fc4b40937214b2f1672c2",
-   "display_title": "Linie 14 mit neuer Front, LED-Leuchten, Spiegeln und ausgebauten Parkbuchten",
-   "created_at": "2026-12-20T17:03:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.100",
-   "combined": true,
-   "file": {
-    "id": 17376879865,
-    "size_in_bytes": 45585232,
-    "expires_at": "2027-01-19T17:06:09Z",
-    "created_at": "2026-12-20T17:06:14Z"
-   }
-  },
-  {
-   "id": 50654166234,
-   "run_number": 505,
-   "head_branch": "team/stadt",
-   "head_sha": "1a7a4144b08bfa9e770fc4b40937214b2f1672c2",
-   "display_title": "Linie 14 mit neuer Front, LED-Leuchten, Spiegeln und ausgebauten Parkbuchten",
-   "created_at": "2026-12-20T17:03:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.100",
-   "combined": false,
-   "file": {
-    "id": 17377122115,
-    "size_in_bytes": 45584808,
-    "expires_at": "2027-01-19T17:04:38Z",
-    "created_at": "2026-12-20T17:04:43Z"
-   }
   }
  ],
- "at": 1797788616093
+ "at": 1797788630258
 }
