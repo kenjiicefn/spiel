@@ -18,17 +18,27 @@ const PAINT=["ffffff","81a389","ab5342","345172","d79a45"]
 func finish_name():
 	return FINISHES[finish_id]
 
+func tinted(mat,id):
+	if !(mat is StandardMaterial3D) or mat.emission_enabled or mat.metallic>.4: return null
+	var base=mat.get_meta("base_paint",mat.albedo_color)
+	if base.v<.16 or base.v>.92 or base.a<1.: return null
+	var paint=mat.duplicate()
+	paint.set_meta("base_paint",base)
+	paint.albedo_color=base if id==0 else base.lerp(Color(PAINT[id])*(.55+.45*base.v),.72)
+	paint.albedo_color.a=1.
+	return paint
+
 func stain(node,id):
 	for part in node.find_children("*","GeometryInstance3D",true,false):
-		var mat=part.material_override
-		if !(mat is StandardMaterial3D) or mat.emission_enabled or mat.metallic>.4: continue
-		var base=mat.get_meta("base_paint",mat.albedo_color)
-		if base.v<.16 or base.v>.92 or base.a<1.: continue
-		var paint=mat.duplicate()
-		paint.set_meta("base_paint",base)
-		paint.albedo_color=base if id==0 else base.lerp(Color(PAINT[id])*(.55+.45*base.v),.72)
-		paint.albedo_color.a=1.
-		part.material_override=paint
+		if part.material_override:
+			var paint=tinted(part.material_override,id)
+			if paint: part.material_override=paint
+		elif part is MeshInstance3D and part.mesh:
+			# Imported Blender models share a mesh. Override only this instance.
+			for surface in part.mesh.get_surface_count():
+				var paint=tinted(part.mesh.surface_get_material(surface),id)
+				if paint: part.set_surface_override_material(surface,paint if id!=0 else null)
+
 var reach=0.
 var point=Vector2.ZERO
 var reason=""
@@ -207,6 +217,8 @@ static func extent_for(type,turn):
 		17: half=Vector2(.49,.49)
 		19,20,21: half=Vector2(.91,.26)
 		22,26,27,28,29,30,31: half=Vector2(.83,.46)
+		32,34,35,36,37: half=Vector2(.75,.375)
+		33: half=Vector2(.375,.375)
 	return Vector2(half.y,half.x) if turn%2 else half
 
 func access_free(g,spot):
@@ -270,7 +282,7 @@ func validate(g):
 	if !upstairs and (planner.y>6 or planner.y< -4.7 or planner.x< -6 or planner.x>(12 if g.state.level else 6)):
 		return "Geh in den Gastraum"
 	var type=g.state.extra[held-10][0] if held>=10 and held<FIX else mini(6,held)
-	var small=type not in [6,15,16,17,19,20,21,22,26,27,28,29,30,31]
+	var small=type<32 and type not in [6,15,16,17,19,20,21,22,26,27,28,29,30,31]
 	var bounds=extent_for(type,turns)
 	if point.x-bounds.x< -2.45 and abs(point.y-2.85)<bounds.y+.64: return "Zugang zum Gäste-WC freihalten"
 	var front=Lounge.customer([type,point,turns])
@@ -371,6 +383,24 @@ func move_appliance(g):
 	else:
 		g.message("Gerät arbeitet oder Platz ist belegt")
 
+func snap_module(s,raw):
+	var kind=s.extra[held-10][0]
+	if kind<32: return raw
+	var half=extent_for(kind,turns)
+	var best=raw
+	var distance=.24
+	for k in s.extra.size():
+		var neighbour=s.extra[k]
+		if k==held-10 or neighbour[0]<32 or neighbour[1]==null: continue
+		var span2=half+extent_for(neighbour[0],neighbour[2])
+		for axis in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+			var edge=neighbour[1]+axis*span2
+			var miss=edge.distance_to(raw)
+			if miss<distance:
+				distance=miss
+				best=edge
+	return best
+
 func step(g):
 	var dir=Vector2(-sin(g.yaw),-cos(g.yaw))
 	if held<0:
@@ -445,6 +475,7 @@ func step(g):
 	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.0,3.65)
 	if reach!=0.: distance=reach
 	point=(g.pos+dir*distance).snapped(Vector2.ONE*.25)
+	if held>=10 and held<FIX: point=snap_module(g.state,point)
 	reason=validate(g)
 	ghost.position=Plan.world(point)+Vector3.UP*(2.88 if held==BOARD else 0.)
 	ghost.rotation.y=turns*PI/2
@@ -642,7 +673,12 @@ func count(s,type):
 		if entry[0]==type: n+=1
 	return n
 
-func buy(g,type):
+func buy_cart(g,items):
+	# Retail has already validated each model, limit and the full price.
+	for kind in items: buy(g,kind,true)
+	sync_extra(g)
+
+func buy(g,type,defer_sync=false):
 	var s=g.state
 	var n=count(s,type)
 	if type==14 and preload("res://ausbau/progress.gd").rank(s)<Lounge.LEVEL: return
@@ -656,6 +692,7 @@ func buy(g,type):
 				seat=j
 				break
 	s.extra.append([type,null,0,seat])
+	if defer_sync: return
 	sync_extra(g)
 	g.save()
 	g.screens.refresh()
