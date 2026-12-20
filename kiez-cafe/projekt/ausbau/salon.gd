@@ -274,13 +274,22 @@ func refresh(s):
 		if panels[i].text!=name: panels[i].text=name
 
 func allowed(p):
+	return seat_path(p,Vector2.INF)
+
+# Only the selected armchair may be crossed while sitting down.
+func seat_path(p,seat):
 	if !room.visible: return false
 	var x=p.x-100.
 	if p.y> -5.43: return absf(x-1.6)<.66
 	if absf(x)>5.58 or p.y< -13.49: return false
 	if absf(p.y+9.5)<.33 and absf(x)>1.47: return false
 	if p.y< -9.19 and absf(x)<.36: return false
-	if p.y< -10.56 and p.y> -12.78 and absf(absf(x)-3.)<2.26: return false
+	var row=absf(x)-3.
+	if absf(p.y+12.)<.63 and absf(row)<2.06: return false
+	if absf(p.y+11.16)<.56:
+		for offset in [-.93,.93]:
+			var center=Vector2(100.+signf(x)*(3.+offset),-11.19)
+			if absf(row-offset)<.59 and !center.is_equal_approx(seat): return false
 	for i in 2:
 		if tills[i].visible and absf(x+4.31-i*2.7)<1.36 and p.y> -7.52: return false
 	return true
