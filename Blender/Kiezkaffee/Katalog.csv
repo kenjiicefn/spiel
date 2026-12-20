@@ -1,0 +1,188 @@
+﻿Modell;Blender;GLB;Mesh-Instanzen;X (m);Y (m);Z (m)
+Anbau;Anbau.blend;GLB/Anbau.glb;3478;12.171;3.912;11.268
+Hinterküche;Anbau.blend;GLB/Hinterküche.glb;1126;9.140;4.226;10.369
+Küchenraum;Anbau.blend;GLB/Küchenraum.glb;1196;6.043;3.912;5.048
+Dielenbrett;Bauteile.blend;GLB/Dielenbrett.glb;43;1.200;0.023;0.190
+Eichenboden;Bauteile.blend;GLB/Eichenboden.glb;1075;1.998;0.023;1.999
+Mosaikboden;Bauteile.blend;GLB/Mosaikboden.glb;601;2.640;0.024;2.640
+Pendelleuchte;Bauteile.blend;GLB/Pendelleuchte.glb;6;0.446;1.025;0.446
+Sprossenfenster;Bauteile.blend;GLB/Sprossenfenster.glb;28;1.940;2.199;0.356
+Wandpaneel;Bauteile.blend;GLB/Wandpaneel.glb;14;2.000;3.000;0.220
+Kiezbus14;Bus.blend;GLB/Kiezbus14.glb;390;8.707;3.182;2.874
+Blumensäule;Einrichtung.blend;GLB/Blumensäule.glb;107;0.747;1.474;0.759
+Digitaltafel;Einrichtung.blend;GLB/Digitaltafel.glb;46;4.620;1.610;0.193
+Eismaschine;Einrichtung.blend;GLB/Eismaschine.glb;276;1.380;2.112;0.947
+Espressomaschine;Einrichtung.blend;GLB/Espressomaschine.glb;215;1.313;0.833;0.752
+Fliesen;Einrichtung.blend;GLB/Fliesen.glb;120;5.996;0.014;4.996
+Grill;Einrichtung.blend;GLB/Grill.glb;195;0.660;1.718;0.801
+Heißgetränke-Bar;Einrichtung.blend;GLB/Heißgetränke-Bar.glb;64;1.000;1.401;1.000
+Kartenterminal;Einrichtung.blend;GLB/Kartenterminal.glb;129;0.726;0.590;0.496
+Kreidetafel;Einrichtung.blend;GLB/Kreidetafel.glb;16;4.620;1.610;0.193
+Kuchenvitrine;Einrichtung.blend;GLB/Kuchenvitrine.glb;18;0.620;0.718;0.746
+Küchenblock;Einrichtung.blend;GLB/Küchenblock.glb;740;3.810;3.890;0.540
+Kühlschrank;Einrichtung.blend;GLB/Kühlschrank.glb;104;0.724;3.162;0.910
+Matcha-Station;Einrichtung.blend;GLB/Matcha-Station.glb;64;1.000;1.401;1.000
+Messingleuchte;Einrichtung.blend;GLB/Messingleuchte.glb;3;0.576;1.644;0.576
+Milchbar;Einrichtung.blend;GLB/Milchbar.glb;679;2.491;0.605;0.480
+Milchmixer;Einrichtung.blend;GLB/Milchmixer.glb;259;1.380;2.130;0.947
+Mini-Brunnen;Einrichtung.blend;GLB/Mini-Brunnen.glb;15;0.602;0.976;0.602
+Mühle;Einrichtung.blend;GLB/Mühle.glb;410;0.330;0.772;0.389
+Ofenzeile;Einrichtung.blend;GLB/Ofenzeile.glb;714;2.460;1.950;1.182
+Olivenbaum;Einrichtung.blend;GLB/Olivenbaum.glb;72;0.747;1.487;0.759
+Paninipresse;Einrichtung.blend;GLB/Paninipresse.glb;224;1.380;1.481;0.947
+Sitzgruppe;Einrichtung.blend;GLB/Sitzgruppe.glb;173;2.700;1.112;3.800
+Standuhr;Einrichtung.blend;GLB/Standuhr.glb;17;0.586;1.783;0.452
+Steinbackofen;Einrichtung.blend;GLB/Steinbackofen.glb;283;1.380;2.005;1.054
+Stuhl;Einrichtung.blend;GLB/Stuhl.glb;30;0.535;0.935;0.521
+Teigwalze;Einrichtung.blend;GLB/Teigwalze.glb;161;1.380;1.710;0.947
+Tisch;Einrichtung.blend;GLB/Tisch.glb;112;1.068;1.110;1.068
+Treppe;Einrichtung.blend;GLB/Treppe.glb;319;3.275;8.655;11.000
+Vinylregal;Einrichtung.blend;GLB/Vinylregal.glb;53;0.590;0.968;0.370
+Waffeleisen;Einrichtung.blend;GLB/Waffeleisen.glb;347;1.380;1.475;0.947
+Wand;Einrichtung.blend;GLB/Wand.glb;288;5.996;1.484;0.042
+Aue-1;Fahrzeuge.blend;GLB/Aue-1.glb;195;4.558;1.492;2.282
+Aue-4;Fahrzeuge.blend;GLB/Aue-4.glb;195;4.558;1.492;2.282
+Aue-7;Fahrzeuge.blend;GLB/Aue-7.glb;195;4.558;1.492;2.282
+Hafen-2;Fahrzeuge.blend;GLB/Hafen-2.glb;201;4.678;1.703;2.282
+Hafen-5;Fahrzeuge.blend;GLB/Hafen-5.glb;201;4.678;1.703;2.282
+Hafen-8;Fahrzeuge.blend;GLB/Hafen-8.glb;201;4.678;1.703;2.282
+Komet-3;Fahrzeuge.blend;GLB/Komet-3.glb;203;4.318;1.542;2.282
+Komet-6;Fahrzeuge.blend;GLB/Komet-6.glb;203;4.318;1.542;2.282
+Anton;Figuren.blend;GLB/Anton.glb;17;0.598;1.777;0.350
+Benno;Figuren.blend;GLB/Benno.glb;60;0.598;1.777;0.350
+Cem;Figuren.blend;GLB/Cem.glb;17;0.598;1.811;0.350
+Esra;Figuren.blend;GLB/Esra.glb;21;0.524;1.669;0.325
+Fahrer;Figuren.blend;GLB/Fahrer.glb;92;0.598;1.811;0.350
+Frida;Figuren.blend;GLB/Frida.glb;18;0.524;1.646;0.336
+Hannes;Figuren.blend;GLB/Hannes.glb;60;0.598;1.811;0.350
+Ida;Figuren.blend;GLB/Ida.glb;20;0.524;1.669;0.336
+Jule;Figuren.blend;GLB/Jule.glb;49;0.524;1.635;0.338
+Malin;Figuren.blend;GLB/Malin.glb;18;0.524;1.646;0.336
+Mika;Figuren.blend;GLB/Mika.glb;88;0.598;1.777;0.350
+Noa;Figuren.blend;GLB/Noa.glb;91;0.524;1.646;0.348
+Ravi;Figuren.blend;GLB/Ravi.glb;17;0.598;1.777;0.350
+Sam;Figuren.blend;GLB/Sam.glb;45;0.598;1.777;0.350
+Spieler;Figuren.blend;GLB/Spieler.glb;15;0.598;1.777;0.350
+Spielerin;Figuren.blend;GLB/Spielerin.glb;18;0.524;1.646;0.336
+Theo;Figuren.blend;GLB/Theo.glb;58;0.598;1.777;0.350
+Vera;Figuren.blend;GLB/Vera.glb;18;0.524;1.646;0.336
+Yara;Figuren.blend;GLB/Yara.glb;19;0.524;1.635;0.325
+Backstube;Geschäfte.blend;GLB/Backstube.glb;1292;9.780;4.159;10.201
+Markthalle;Geschäfte.blend;GLB/Markthalle.glb;841;12.140;22.816;13.643
+Rathaus;Geschäfte.blend;GLB/Rathaus.glb;826;12.140;13.216;13.643
+Rösterei;Geschäfte.blend;GLB/Rösterei.glb;1256;9.780;4.159;10.201
+Stadtgalerie;Geschäfte.blend;GLB/Stadtgalerie.glb;551;12.140;19.616;12.985
+Galerie;Lager.blend;GLB/Galerie.glb;1836;18.200;4.277;20.105
+Regallager;Lager.blend;GLB/Regallager.glb;3735;11.180;3.850;16.821
+Leitungsbüro;Leitungsbüro.blend;GLB/Leitungsbüro.glb;674;5.237;3.850;4.580
+Computer;Monitore.blend;GLB/Computer.glb;276;0.726;0.541;0.482
+Kasse;Monitore.blend;GLB/Kasse.glb;276;0.726;0.541;0.482
+Monitor Kasse;Monitore.blend;GLB/Monitor Kasse.glb;79;0.726;0.541;0.272
+Monitor Lager;Monitore.blend;GLB/Monitor Lager.glb;79;0.726;0.541;0.272
+Monitor Verkauf;Monitore.blend;GLB/Monitor Verkauf.glb;79;0.726;0.541;0.272
+Abholmonitor;Nebenräume.blend;GLB/Abholmonitor.glb;194;3.040;1.804;0.220
+Besen;Nebenräume.blend;GLB/Besen.glb;26;0.446;1.183;0.421
+Geheimtür;Nebenräume.blend;GLB/Geheimtür.glb;9;1.530;2.580;0.175
+Kellerbad 1;Nebenräume.blend;GLB/Kellerbad 1.glb;342;5.100;3.100;4.160
+Kellerbad 2;Nebenräume.blend;GLB/Kellerbad 2.glb;292;5.100;3.100;4.160
+Kellerbad 3;Nebenräume.blend;GLB/Kellerbad 3.glb;486;5.100;3.100;4.160
+Kellertreppe;Nebenräume.blend;GLB/Kellertreppe.glb;2;3.615;2.700;0.080
+Kellertür 1;Nebenräume.blend;GLB/Kellertür 1.glb;24;1.961;2.562;0.290
+Kellertür 2;Nebenräume.blend;GLB/Kellertür 2.glb;40;1.961;2.562;0.290
+Kellertür 3;Nebenräume.blend;GLB/Kellertür 3.glb;40;1.961;2.562;0.290
+Ladestation;Nebenräume.blend;GLB/Ladestation.glb;25;0.576;0.515;0.456
+Mauerwerk;Nebenräume.blend;GLB/Mauerwerk.glb;77;1.881;2.807;0.245
+Saugroboter;Nebenräume.blend;GLB/Saugroboter.glb;15;0.443;0.138;0.365
+Staubsauger;Nebenräume.blend;GLB/Staubsauger.glb;4;0.465;1.181;0.466
+Terrasse;Nebenräume.blend;GLB/Terrasse.glb;597;9.700;3.100;3.800
+Trockengestell;Nebenräume.blend;GLB/Trockengestell.glb;1996;0.849;2.720;3.486
+Winterbar;Nebenräume.blend;GLB/Winterbar.glb;258;1.000;3.162;3.425
+Obsthof;Obsthof.blend;GLB/Obsthof.glb;4100;9.780;4.159;10.201
+00-Espresso;Speisekarte.blend;GLB/00-Espresso.glb;95;0.233;0.160;0.230
+01-Latte;Speisekarte.blend;GLB/01-Latte.glb;180;0.233;0.160;0.230
+02-Croissant;Speisekarte.blend;GLB/02-Croissant.glb;2;0.235;0.099;0.230
+03-Toast;Speisekarte.blend;GLB/03-Toast.glb;23;0.230;0.063;0.230
+04-Donut;Speisekarte.blend;GLB/04-Donut.glb;51;0.224;0.079;0.224
+05-Muffin;Speisekarte.blend;GLB/05-Muffin.glb;58;0.224;0.148;0.224
+06-Beerentorte;Speisekarte.blend;GLB/06-Beerentorte.glb;80;0.224;0.181;0.224
+07-Mokka-Tarte;Speisekarte.blend;GLB/07-Mokka-Tarte.glb;23;0.224;0.073;0.224
+08-Landbrot;Speisekarte.blend;GLB/08-Landbrot.glb;20;0.230;0.079;0.230
+09-Käsebrot;Speisekarte.blend;GLB/09-Käsebrot.glb;51;0.230;0.084;0.230
+10-Butterwaffel;Speisekarte.blend;GLB/10-Butterwaffel.glb;85;0.230;0.054;0.230
+11-Mokkawaffel;Speisekarte.blend;GLB/11-Mokkawaffel.glb;120;0.230;0.093;0.230
+12-Milcheis;Speisekarte.blend;GLB/12-Milcheis.glb;86;0.230;0.176;0.230
+13-Espresso-Eis;Speisekarte.blend;GLB/13-Espresso-Eis.glb;86;0.230;0.176;0.230
+14-Baguette;Speisekarte.blend;GLB/14-Baguette.glb;20;0.230;0.059;0.230
+15-Käsestange;Speisekarte.blend;GLB/15-Käsestange.glb;45;0.230;0.048;0.230
+16-Milchshake;Speisekarte.blend;GLB/16-Milchshake.glb;83;0.230;0.273;0.230
+17-Frappé;Speisekarte.blend;GLB/17-Frappé.glb;79;0.230;0.273;0.230
+18-Panino;Speisekarte.blend;GLB/18-Panino.glb;40;0.230;0.073;0.230
+19-Doppelpanino;Speisekarte.blend;GLB/19-Doppelpanino.glb;62;0.230;0.105;0.230
+20-Matcha Latte;Spezialitäten.blend;GLB/20-Matcha Latte.glb;26;0.244;0.109;0.244
+21-Iced Matcha;Spezialitäten.blend;GLB/21-Iced Matcha.glb;11;0.244;0.231;0.244
+22-Himbeertorte;Spezialitäten.blend;GLB/22-Himbeertorte.glb;70;0.244;0.108;0.244
+23-Käsekuchen;Spezialitäten.blend;GLB/23-Käsekuchen.glb;28;0.244;0.099;0.244
+24-Mokkakuchen;Spezialitäten.blend;GLB/24-Mokkakuchen.glb;25;0.244;0.105;0.244
+25-Cortado;Spezialitäten.blend;GLB/25-Cortado.glb;26;0.244;0.077;0.244
+26-Haferlatte;Spezialitäten.blend;GLB/26-Haferlatte.glb;26;0.244;0.109;0.244
+27-Mandelmokka;Spezialitäten.blend;GLB/27-Mandelmokka.glb;26;0.244;0.109;0.244
+28-Cold Brew;Spezialitäten.blend;GLB/28-Cold Brew.glb;11;0.244;0.231;0.244
+29-Beerenfrappé;Spezialitäten.blend;GLB/29-Beerenfrappé.glb;11;0.244;0.231;0.244
+30-Beerenlatte;Spezialitäten.blend;GLB/30-Beerenlatte.glb;30;0.244;0.143;0.244
+31-Mokka-Beerentorte;Spezialitäten.blend;GLB/31-Mokka-Beerentorte.glb;93;0.244;0.095;0.244
+32-Eis-Matcha Mandel;Spezialitäten.blend;GLB/32-Eis-Matcha Mandel.glb;31;0.244;0.213;0.244
+33-Matcha-Mandeltorte;Spezialitäten.blend;GLB/33-Matcha-Mandeltorte.glb;33;0.244;0.088;0.244
+34-Doppelter Mandelmokka;Spezialitäten.blend;GLB/34-Doppelter Mandelmokka.glb;46;0.244;0.105;0.244
+Fahrrad;Straßenmöbel.blend;GLB/Fahrrad.glb;90;1.770;1.085;0.561
+Girlande;Straßenmöbel.blend;GLB/Girlande.glb;102;3.120;0.710;0.247
+Gäste-WC;Straßenmöbel.blend;GLB/Gäste-WC.glb;508;6.071;3.255;6.286
+Hängeleuchte;Straßenmöbel.blend;GLB/Hängeleuchte.glb;4;0.486;1.225;0.486
+Karton;Straßenmöbel.blend;GLB/Karton.glb;51;0.584;0.496;0.560
+Kassentresen;Straßenmöbel.blend;GLB/Kassentresen.glb;27;1.014;0.290;0.313
+Lagerregal;Straßenmöbel.blend;GLB/Lagerregal.glb;1996;0.849;2.720;3.486
+Parkbank;Straßenmöbel.blend;GLB/Parkbank.glb;20;1.940;1.050;0.585
+Pflanzkübel;Straßenmöbel.blend;GLB/Pflanzkübel.glb;92;1.356;1.418;1.332
+Straßenbaum;Straßenmöbel.blend;GLB/Straßenbaum.glb;107;5.542;6.885;5.209
+Straßenlaterne;Straßenmöbel.blend;GLB/Straßenlaterne.glb;12;0.460;4.711;0.760
+Team-WC;Straßenmöbel.blend;GLB/Team-WC.glb;208;3.651;3.255;4.885
+Warenannahme;Straßenmöbel.blend;GLB/Warenannahme.glb;25;2.124;2.482;1.630
+Weihnachtsbaum;Straßenmöbel.blend;GLB/Weihnachtsbaum.glb;576;3.558;5.945;3.543
+Supermarkt;Supermarkt.blend;GLB/Supermarkt.glb;4502;15.993;4.184;14.586
+Bürotür;Teamräume.blend;GLB/Bürotür.glb;27;0.293;2.640;1.700
+Einstieg;Teamräume.blend;GLB/Einstieg.glb;8;1.140;0.084;0.465
+Expresstheke;Teamräume.blend;GLB/Expresstheke.glb;438;2.213;1.656;1.155
+Hochregale;Teamräume.blend;GLB/Hochregale.glb;1009;6.000;3.600;1.267
+Lagererweiterung;Teamräume.blend;GLB/Lagererweiterung.glb;2546;6.180;3.830;11.250
+Lesesalon;Teamräume.blend;GLB/Lesesalon.glb;1121;12.170;4.277;14.285
+Linienbus-Innenausbau;Teamräume.blend;GLB/Linienbus-Innenausbau.glb;616;8.741;3.212;2.881
+Servicetheke;Teamräume.blend;GLB/Servicetheke.glb;437;5.600;1.627;1.155
+Speiseaufzug;Teamräume.blend;GLB/Speiseaufzug.glb;5;0.850;3.220;0.640
+Teambüro;Teamräume.blend;GLB/Teambüro.glb;137;5.237;3.850;4.580
+Tresor;Tresor.blend;GLB/Tresor.glb;199;1.050;1.350;1.283
+Studio Bogenleuchte;Wohnstudio.blend;GLB/Studio Bogenleuchte.glb;28;0.723;1.742;0.450
+Studio Ecksofa · Terrakotta;Wohnstudio.blend;GLB/Studio Ecksofa · Terrakotta.glb;29;2.440;0.987;1.769
+Studio Farn im Terrakottatopf;Wohnstudio.blend;GLB/Studio Farn im Terrakottatopf.glb;290;0.715;1.013;0.714
+Studio Kiez-Bibliothek;Wohnstudio.blend;GLB/Studio Kiez-Bibliothek.glb;189;0.980;1.880;0.890
+Studio Kuchenvitrine;Wohnstudio.blend;GLB/Studio Kuchenvitrine.glb;43;0.980;1.426;0.890
+Studio Lesesessel · Petrol;Wohnstudio.blend;GLB/Studio Lesesessel · Petrol.glb;29;0.980;1.090;0.890
+Studio Lounge-Couchtisch;Wohnstudio.blend;GLB/Studio Lounge-Couchtisch.glb;5;0.738;0.510;0.738
+Studio Messinglampe;Wohnstudio.blend;GLB/Studio Messinglampe.glb;36;0.980;1.972;0.890
+Studio Mosaikpodest;Wohnstudio.blend;GLB/Studio Mosaikpodest.glb;78;0.980;0.680;0.890
+Studio Offener Durchgang;Wohnstudio.blend;GLB/Studio Offener Durchgang.glb;18;1.582;2.500;0.142
+Studio Olivenbaum;Wohnstudio.blend;GLB/Studio Olivenbaum.glb;239;0.980;1.824;0.890
+Studio Polsterhocker;Wohnstudio.blend;GLB/Studio Polsterhocker.glb;3;0.520;0.414;0.528
+Studio Samtsofa · Petrol;Wohnstudio.blend;GLB/Studio Samtsofa · Petrol.glb;19;1.790;0.987;1.180
+Studio Schallplattenbar;Wohnstudio.blend;GLB/Studio Schallplattenbar.glb;27;0.980;1.069;0.890
+Studio Schirmlampe;Wohnstudio.blend;GLB/Studio Schirmlampe.glb;3;0.500;1.951;0.500
+Studio Sprossenfenster;Wohnstudio.blend;GLB/Studio Sprossenfenster.glb;44;1.582;2.500;0.158
+Studio Thekenmodul;Wohnstudio.blend;GLB/Studio Thekenmodul.glb;22;1.440;1.067;0.713
+Studio Touch-Bestellterminal;Wohnstudio.blend;GLB/Studio Touch-Bestellterminal.glb;152;0.940;1.979;0.800
+Studio Vertäfelte Trennwand;Wohnstudio.blend;GLB/Studio Vertäfelte Trennwand.glb;40;1.582;2.500;0.158
+Zutat Beeren;Zutaten.blend;GLB/Zutat Beeren.glb;150;0.175;0.080;0.124
+Zutat Bohnen;Zutaten.blend;GLB/Zutat Bohnen.glb;127;0.126;0.152;0.127
+Zutat Haferdrink;Zutaten.blend;GLB/Zutat Haferdrink.glb;15;0.079;0.240;0.079
+Zutat Käse;Zutaten.blend;GLB/Zutat Käse.glb;21;0.250;0.058;0.177
+Zutat Mandeldrink;Zutaten.blend;GLB/Zutat Mandeldrink.glb;15;0.079;0.240;0.079
+Zutat Matcha;Zutaten.blend;GLB/Zutat Matcha.glb;67;0.130;0.152;0.127
+Zutat Teig;Zutaten.blend;GLB/Zutat Teig.glb;70;0.250;0.088;0.177
+Zutat Vollmilch;Zutaten.blend;GLB/Zutat Vollmilch.glb;15;0.079;0.240;0.079

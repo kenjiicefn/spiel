@@ -1,15 +1,39 @@
-# Kiezkaffee · Blender-Übergabe
+# Kiezkaffee · Modellbibliothek
 
-![Linie 14](Vorschau/Bus.png)
+[Alle Modelle mit Maßen](Katalog.md) · [CSV](Katalog.csv) · [Vorschau](Vorschau) · [Hinweise zu Figuren und Fahrzeugen](Hinweise.md)
 
-28 statische Modelle für die Weiterarbeit mit Blender 4.3.2 und Godot. Die Dateien in GLB sind einzeln importierbar. Der Branch dient dem Austausch. Bitte nur die benötigten Modelle in die jeweiligen Arbeitsbranches übernehmen.
+![Arbeitsplatz](Vorschau/Monitore.png)
 
-1. Auf dem aktuellen gemeinsamen Stand AGENTS.md, kiez-cafe/TEAM.md, Issue #14 und Reservierungen prüfen. Nur im eigenen reservierten Bereich arbeiten.
-2. Für **npc** die 19 Figuren aus Figuren.blend zuordnen. [Namen, Vorschauen und Hinweise zur Animation](Hinweise.md). Die Körper stammen aus dem Projekt. Keine bestehenden Animationen oder Spieleranpassungen überschreiben.
-3. Für **stadt** die acht Autos aus Fahrzeuge.blend und den Bus aus Bus.blend prüfen. Für die Linie 14 GLB/Kiezbus14.glb mit stadt/anfahrt.gd abgleichen. Front in Richtung −X, Einstieg auf −Z. Die Vorderachse liegt bei −3,49 m, damit der Einstieg frei bleibt. Hinterachse bei +2,86 m. Vier Radgruppen und zwei Türflügel separat ansteuern. Türmitten bei −2,32 ± 0,29 m, Öffnung jeweils 0,61 m nach außen entlang X. Geschlossene Außenhülle mit getönten Scheiben, kein begehbarer Innenraum. Für einen sichtbaren Durchgang die Karosserie hinter den Türen öffnen. Die Türbewegung und das Einsteigen im Spiel testen.
-4. GLB-Import, Leistung, Kollisionen, alte Spielstände, Admin, Einzel- und Mehrspieler prüfen. Nur eigene Änderungen je Kategorie per PR einreichen. Nach Freigabe und Merge den gemeinsamen Windows-Build auf dem Dashboard kontrollieren.
+## Übergabe an die Entwicklung
 
-Bus neu erzeugen mit `blender -b -t 2 -P bus.py` aus diesem Ordner in einer Arbeitskopie. Der Befehl überschreibt Bus.blend, GLB/Kiezbus14.glb und Vorschau/Bus.png.
+Der Branch `uebergabe/blender-kiezkaffee` ist ein Austauschordner. Auf dem aktuellen Stand von `cafe-weiterentwicklung` AGENTS.md, kiez-cafe/TEAM.md, Issue #14 und Reservierungen prüfen. Nur die benötigten Dateien aus `Blender/Kiezkaffee/GLB` auf dem eigenen reservierten Branch übernehmen. Keine Komplettübernahme des Übergabe-Branches ins Spiel. Quelldateien und Render bleiben außerhalb des Godot-Projekts.
 
-![Team](Vorschau/Team.png)
-![Autos](Vorschau/Autos0.png)
+Die 3D-Modelle sind bearbeitbare Entwürfe. Der Katalog enthält auch Baugruppen, Einzelteile und Alternativen. Die Maße stehen in Metern. Mehrere zusammengehörige Referenzen können dieselben Teile enthalten. Bei der Übernahme lokale Drehpunkte, Kollisionen, Licht, Kamerasicht, Materialkosten und Skalierung prüfen.
+
+### Büro und Technik
+
+- **Leitungsbüro.blend** und **GLB/Leitungsbüro.glb** enthalten das eingerichtete Büro mit neuen Displays und Tresor. **Teambüro** ist die ursprüngliche Raumreferenz aus dem Spiel. Beide belegen denselben Bereich.
+- **Monitore.blend** enthält die drei Anzeigen und zwei vollständige Arbeitsplätze samt Eingabegeräten. Für PC und Kasse die Exporte Computer.glb und Kasse.glb aus dieser Datei verwenden. Die Geräte in Einrichtung.blend und den aus dem Spiel extrahierten Theken sind ältere Referenzen.
+- Die 16:9-Anzeigen verwenden eingebettete 1920 × 1080 Texturen. Alle Umsätze, Uhrzeiten und Bestände sind Beispieldaten. In Godot das Material des Meshs namens LCD Verkauf, LCD Lager oder LCD Kasse mit dem jeweiligen SubViewport verbinden. Die Spielwerte aus dem bestehenden System beziehen. Niemals aus den Bildschirmgrafiken auslesen.
+- **Tresor.blend** enthält Fächer, Geldbündel, Mappen, Riegel, eine Tür mit Scharnier und das Drehrad. Der Türanschlag ist bei geschlossener Tür auf 0, zum Öffnen in Blender um etwa −106° um die lokale Z-Achse drehen. Die Zugriffskontrolle, Geldverwaltung und Synchronisation bleiben beim Spiel. Die Bauteile sind separat beweglich, ohne fertige Spielanimation.
+
+![Tresor](Vorschau/Kassenfach.png)
+
+### Küche, Ausstattung und Stadt
+
+- Speisekarte enthält die IDs 00–19, Spezialitäten die IDs 20–34. Zutaten enthält acht neue Einzelmodelle.
+- Einrichtung enthält u. a. Maschinen, Möbel, Tafeln und Küchenmodule. Wohnstudio enthält die 19 Kaufobjekte. Bauteile ergänzt Holz, Eichenboden, Fliesen, Sprossenfenster, Wand und Licht.
+- Teamräume enthält Büro, Lagererweiterung, Lesesalon, Kassen, Speiseaufzug und Busreferenz. Lager, Anbau, Nebenräume und Straßenmöbel enthalten weitere Räume, WC-Varianten und Außenobjekte. Geschäfte, Supermarkt und Obsthof sind separate Gebäudedateien.
+- Viertel.blend ist eine große Referenz der ursprünglichen Szene aus aec51058. Die Felder im Outliner sind nach X und Z des Spiels in 10-Meter-Schritten sortiert. Einige Gruppen sind absichtlich unsichtbar wie beim Start im Spiel. Wiederholte Objekte verwenden gemeinsame Meshes. Vor einer einzelnen Geometrieänderung bei Bedarf eine Einzelbenutzerkopie erstellen.
+- Die aktuelleren Raum- und Geräteauszüge wurden u. a. mit dem Projektstand 681110fc abgeglichen. In der Gesamtansicht sind spätere Ergänzungen aus separaten Dateien noch nicht montiert. Skriptgenerierte Texte, Effekte, wechselnde Spielzustände und nicht erzeugte Varianten sind nicht vollständig in der statischen Geometrie abgebildet.
+
+![Speisen](Vorschau/Speisekarte.png)
+![Spezialitäten](Vorschau/Spezialitäten.png)
+
+### Materialien und Technik
+
+Die Bibliothek kombiniert vorhandene Projektgeometrie mit neuen Modellen. Ein Teil der Formen wurde direkt aus der laufenden Godot-Szene rekonstruiert. Die Oberflächen wurden nach Materialfarben gruppiert. Die Zuordnung ist eine Näherung. Die Holztextur stammt aus ware/oak.png des Projekts. Blender verwendet zusätzliche prozedurale Strukturen für Holz, Stoff, Metall, Gehäuse und Putz. GLB enthält vereinfachte PBR-Materialien und eingebettete Holztexturen. Frühere Übersichtsrender können den Stand vor der Materialbearbeitung zeigen.
+
+Die Skripte für einzelne Neubauten setzen Blender 4.3.2 und das Arbeitsverzeichnis dieser README voraus. Anzeigen lassen sich mit Displays/anzeigen.py und Inkscape erstellen. GLB_Finish.py ergänzt die Materialwerte der Exporte. In einer Kopie arbeiten, da die Skripte Dateien überschreiben. Die vollständige Szenenextraktion ist in den Blender-Dateien gespeichert. Sie lässt sich nicht allein mit den beigefügten Python-Skripten reproduzieren.
+
+Vor dem Einbau insbesondere große Raumgruppen vereinfachen und statische Meshes sinnvoll zusammenfassen. Die Bibliothek ersetzt keine Lasttests auf Zielgeräten. Vor dem Merge alte Spielstände, Admin, Einzel- und Mehrspieler prüfen. Nur eigene Änderungen je Kategorie per PR einreichen. Nach Freigabe und Merge den gemeinsamen Windows-Build auf dem Dashboard kontrollieren.

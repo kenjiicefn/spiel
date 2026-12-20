@@ -1,4 +1,4 @@
-# Kiezkaffee · Lokale Modellstudie
+# Kiezkaffee · Modellstudie
 
 Figuren.blend und Fahrzeuge.blend sind eigenständige Blender-Szenen für Blender 4.3.2. Im Outliner ist jedes Modell eine eigene Sammlung. Für Einzelansichten die Sammlung auswählen und die anderen ausblenden. Die Studio-Sammlung enthält Kamera, Licht und Boden. Die Vorschaubilder zeigen die Modelle mit Studiolicht.
 
@@ -23,6 +23,6 @@ Im entpackten Verzeichnis in einer Kopie ausführen. Die Befehle überschreiben 
     blender -b -t 2 -P atelier.py -- menschen
     blender -b -t 2 -P atelier.py -- autos
 
-Die GLB-Dateien enthalten je ein Modell ohne Studio. Kein Spieleinbau, keine Änderung an Spielständen, keine Veröffentlichung.
+Die hier beschriebenen GLB-Dateien enthalten je ein Modell ohne Studio. Kein Spieleinbau, keine Änderung an Spielständen oder im gemeinsamen Build.
 
 Die vier Gruppenübersichten zeigen den Stand vor der Kragenkorrektur. Team und Portrait zeigen die aktuelle Fassung.
