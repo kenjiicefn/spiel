@@ -407,8 +407,21 @@ func _process(_dt):
 		water[j].scale=Vector3(.052,.085,.052)
 	for i in cars.size():
 		var s = 1 if i % 2 else -1
-		for axle in wheels[i]: axle.rotation.z = -t*6.2/(.346*cars[i].scale.x)
-		cars[i].position = Vector3(wrapf(t * 6.2 + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, 14 + s * (1.97 if s>0 or !get_parent().state.get("district",0) else .91))
+		var distance=t*6.2
+		var lane=14+s*1.97
+		if s<0 and transit.is_visible_in_tree() and transit.bus.visible:
+			# Reserve a gap in westbound traffic for the entire stop, including
+			# departure. Complete whole 124 m loops before the next cycle.
+			var state=get_parent().state
+			var period=60. if state.district&64 else 90.
+			var clock=fposmod(state.time,period)
+			var progress=clampf((clock-24.)/(period-24.),0.,1.)
+			var extra=roundf(((period-24.)*6.2+125.44)/124.)*124.-125.44
+			distance=-transit.bus.position.x+15.5-s*7+extra*progress
+			lane=13.45
+		elif s<0 and transit.is_visible_in_tree(): lane=13.45
+		for axle in wheels[i]: axle.rotation.z = -distance/(.346*cars[i].scale.x)
+		cars[i].position = Vector3(wrapf(distance + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, lane)
 
 func canopy(x, z):
 	var leaves = SurfaceTool.new()
