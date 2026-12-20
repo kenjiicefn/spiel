@@ -236,6 +236,7 @@ func choose_slot(net):
 	launch_online = net
 	menu("slots")
 func open_slot(index):
+	if index<0 or index>=Profiles.SLOT_COUNT: return
 	slot = index
 	if !lesson.seen and !launch_online and Profiles.load_slot(slot).is_empty(): lesson.begin(self,true)
 	else: start(launch_online)
@@ -431,13 +432,11 @@ func send(i):
 func ask(i: int):
 	var id = multiplayer.get_remote_sender_id()
 	if !host or !playing or !poses.has(id): return
-	if i in [5,21,22,23,24,25,78,79,91,92,93,94] and !allowed_role(id,1):
-		message.rpc_id(id,"Einkaufsrecht fehlt")
+	var required=role_for_order(i)
+	if required and !allowed_role(id,required):
+		message.rpc_id(id,"Diese Teamfreigabe fehlt")
 		return
-	if i in [18,19,20,230,231,232,233,234] or (i>=300 and i<320):
-		if !allowed_role(id,2):
-			message.rpc_id(id,"Personalrecht fehlt")
-			return
+	if required and i not in [14,15,16,78,79,88,89,90,91,92,93,94]:
 		message.rpc_id(id,order(i,1))
 		return
 	if i in [0,1,2,3,84,85,86,87,181,182,183,184,185,186] and (!poses.has(id) or !on_work_side(poses[id][0],i in [2,3,84,85,86,87])): return
@@ -1183,11 +1182,11 @@ func poll_room():
 
 # Session-scoped grants. Persistent saves never confer control to a new peer.
 func allowed_role(peer,bit):
-	return peer==1 or (state.get("roles",{}).get(peer,0)&bit)!=0
+	return peer==1 or (state.get("roles",{}).get(peer,7)&bit)!=0
 
 func toggle_role(peer,bit):
 	if !host or !online or peer==1 or !poses.has(peer) or bit not in [1,2,4]: return
-	state.roles[peer]=state.roles.get(peer,0)^bit
+	state.roles[peer]=state.roles.get(peer,7)^bit
 	screens.refresh()
 
 func place_inventory(k):
@@ -1223,3 +1222,30 @@ func place_for_peer(id,k,kind,p,turn):
 	build.sync_extra(self)
 	save()
 	return "Möbel platziert"
+
+func role_for_order(i):
+	if i in [18,19,20,230,231,232,233,234,404,405] or (i>=300 and i<320) or (i>=420 and i<424) or (i>=430 and i<442) or (i>=452 and i<456): return 2
+	if i in [6,7,8,9,10,460,461] or (i>=41 and i<=45) or (i>=48 and i<=77) or (i>=470 and i<482): return 4
+	if i in [5,11,14,15,16,21,22,23,24,25,26,27,28,29] or (i>=78 and i<=83) or (i>=88 and i<=94) or (i>=100 and i<106) or (i>=320 and i<393) or (i>=400 and i<456) or (i>=500 and i<860): return 1
+	return 0
+
+func can_manage(bit):
+	return host or (online and allowed_role(multiplayer.get_unique_id(),bit))
+
+func kick_guest(peer):
+	if !host or !online or peer<=1 or !poses.has(peer): return
+	if relay: relay.socket.send_text("kick "+str(peer))
+	else: multiplayer.multiplayer_peer.disconnect_peer(peer)
+
+func team_buy(kind:int):
+	if host: build.buy(self,kind)
+	elif can_manage(1): request_buy.rpc_id(1,kind)
+
+@rpc("any_peer","reliable")
+func request_buy(kind:int):
+	var id=multiplayer.get_remote_sender_id()
+	if !host or !playing or !online or !poses.has(id) or !allowed_role(id,1): return
+	if kind<0 or kind>=7+build.Studio.ITEMS.size() or build.active: return
+	var old=state.extra.size()
+	build.buy(self,kind)
+	message.rpc_id(id,"Im Inventar" if state.extra.size()>old else "Kauf derzeit nicht möglich")

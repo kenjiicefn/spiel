@@ -87,6 +87,13 @@ async def handle(ws):
         if uid != 1 and 1 in peers:
             await deliver(peers[1], f"+{uid}")
         async for packet in ws:
+            if uid == 1 and isinstance(packet, str) and packet.startswith("kick "):
+                key = packet[5:]
+                if key.isascii() and key.isdigit() and len(key) <= 10:
+                    target = peers.get(int(key))
+                    if target is not None and target is not ws:
+                        await target.close(4004)
+                continue
             if not isinstance(packet,bytes) or not 4<len(packet)<=MAX_PACKET+4:
                 break
             dest = struct.unpack_from("<i", packet)[0]

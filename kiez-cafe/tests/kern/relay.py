@@ -25,6 +25,10 @@ async def test():
     assert "voll" in (await login("join",code))[1]
     await clients[0].send(struct.pack("<i",1)+b"hello")
     assert await host.recv() == struct.pack("<i",2)+b"hello"
+    await host.send("kick 6")
+    await clients[-1].wait_closed()
+    assert clients[-1].close_code == 4004
+    assert await host.recv() == "-6"
     await host.close(4003)
     await clients[0].wait_closed()
     assert "ungültig" in (await login("resume",code,token="bad"))[1]
