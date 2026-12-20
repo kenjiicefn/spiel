@@ -33,7 +33,7 @@
    "head_sha": "109cd13aecd2881e73ba006962954534fd8998a2",
    "display_title": "Merge pull request #93 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T12:26:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -636,5 +636,5 @@
    }
   }
  ],
- "at": 1797769591294
+ "at": 1797769606501
 }
