@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 50560480607,
+   "run_number": 151,
+   "head_branch": "team/interface",
+   "head_sha": "3c9ad07c98dad1d81ade672443c31e9c1fd0f21f",
+   "display_title": "Einzelwaren mit Bestand und Preisen an der Marktkasse anzeigen",
+   "created_at": "2026-12-20T00:39:15Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50560472323,
+   "run_number": 150,
+   "head_branch": "team/kern",
+   "head_sha": "5a9ebd92a3e1370274c6966ee25660797fd1e9b3",
+   "display_title": "LAN-Einkauf für die vier Einzelwaren mit Kassenabstand prüfen",
+   "created_at": "2026-12-20T00:39:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50560466536,
+   "run_number": 149,
+   "head_branch": "team/kern",
+   "head_sha": "5a9ebd92a3e1370274c6966ee25660797fd1e9b3",
+   "display_title": "LAN-Einkauf für die vier Einzelwaren mit Kassenabstand prüfen",
+   "created_at": "2026-12-20T00:39:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50560457678,
    "run_number": 148,
    "head_branch": "team/spielsystem",
    "head_sha": "25fd0cc3890a2e791d73dad1a748368be981de39",
    "display_title": "Vier Einzelwaren im Depot mit Lagerbuchung und Speichertest",
    "created_at": "2026-12-20T00:39:01Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +89,7 @@
    "head_sha": "25fd0cc3890a2e791d73dad1a748368be981de39",
    "display_title": "Vier Einzelwaren im Depot mit Lagerbuchung und Speichertest",
    "created_at": "2026-12-20T00:38:57Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +103,19 @@
    "head_sha": "f0615af021c5647f39ff407f7d97938932b0557f",
    "display_title": "Merge pull request #43 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T00:37:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338653855,
+    "size_in_bytes": 45368035,
+    "expires_at": "2027-01-19T00:39:04Z",
+    "created_at": "2026-12-20T00:39:08Z"
+   }
   },
   {
    "id": 50560349010,
@@ -620,35 +669,7 @@
     "expires_at": "2027-01-19T00:19:47Z",
     "created_at": "2026-12-20T00:19:50Z"
    }
-  },
-  {
-   "id": 50558570227,
-   "run_number": 127,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "dfcb8e8f28353a6e95a3f101486834c998b7a568",
-   "display_title": "Merge pull request #38 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T00:18:55Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50558529769,
-   "run_number": 126,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3a1f478a6aea245ae310ee6a8dc390d0153e481b",
-   "display_title": "Merge pull request #39 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T00:18:27Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797727144138
+ "at": 1797727159124
 }
