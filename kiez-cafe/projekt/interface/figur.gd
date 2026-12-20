@@ -67,7 +67,11 @@ func make_model():
 					if tint.to_html(false)==old_hair.lightened(.025*k).to_html(false):
 						mesh.set_instance_color(i,hair.lightened(.025*k))
 						break
-	if values[6] or values[7]: accessories(avatar,MODELS[values[0]])
+	if values[6] or values[7]:
+		# Person.sit toggles the last child. Keep glasses and earrings visible.
+		var standing=avatar.get_child(-1)
+		accessories(avatar,MODELS[values[0]])
+		avatar.move_child(standing,-1)
 	avatar.scale.x*=[.91,1.,1.09][values[5]]
 	avatar.rotation.y=angle
 	return avatar

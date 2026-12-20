@@ -15,6 +15,7 @@ const TABS = ["desk", "buy", "team", "expand", "decor", "finance", "journal"]
 const LABELS = ["Übersicht", "Einkauf", "Personal", "Ausbau", "Ambiente", "Bilanz", "Stadtplan"]
 var g
 var figur=preload("res://interface/figur.gd").new()
+var koopfigur=preload("res://interface/koopfigur.gd").new()
 var root
 var signature = ""
 var refresh_timer = 0.0
@@ -25,6 +26,8 @@ var paused = false
 var selected_market = -1
 var customer=-1
 func setup(parent):
+	koopfigur.name="Koopfigur"
+	parent.add_child(koopfigur)
 	g = parent
 	root = g.panel
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -588,6 +591,7 @@ func placement_preview():
 	tint.albedo_color=Color("4ce89599" if b.reason=="" else "ff624b99")
 
 func step(dt):
+	koopfigur.update_players(g)
 	placement_preview()
 	if g.page=="desktop" and is_instance_valid(desk_time): update_time()
 	if g.page in ["terminal","coffee","pay"] and signature!=key(): refresh()
