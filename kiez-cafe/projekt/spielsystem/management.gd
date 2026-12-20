@@ -10,7 +10,7 @@ const SEASON=["Frühling","Sommer","Herbst","Winter"]
 const Progress=preload("res://ausbau/progress.gd")
 
 static func init(s):
-	s.merge({"roster":[0,0,0,0],"duty":[true,true,true,true],"lost":0,"lost_today":0,"complaints":0,"supplier":0,"debt":0,"wear":0,"uses":0,
+	s.merge({"relief":0,"sanitation_day":-10,"map_orders":false,"roster":[0,0,0,0],"duty":[true,true,true,true],"lost":0,"lost_today":0,"complaints":0,"supplier":0,"debt":0,"wear":0,"uses":0,
 		"lots":[[],[],[],[]],"network":0,"settled":0,"statement":[],"regulars":{},"refund":0,
 		"weather":0,"team_energy":100,"training":0,"manager":false,"policy":0,"patience":0,"stars_total":0,"ratings":0})
 	balance_stock(s)
@@ -91,6 +91,10 @@ static func close(s):
 	s.sales+=turnover
 	s.card+=turnover
 	var fees=rent+power+water+interest+int(s.manager)*6
+	var due=ceili(maxi(s.ledger[0]+s.sales,0)*.12)
+	var instalment=mini(s.relief,mini(maxi(s.money+turnover-fees-25,0),due))
+	fees+=instalment
+	s.relief-=instalment
 	s.money+=turnover-fees
 	s.expenses+=fees
 	var spoiled=0
@@ -100,6 +104,7 @@ static func close(s):
 			var qty=lots.pop_front()[1]
 			s.pantry[i]-=qty
 			spoiled+=qty
+	s.last_instalment=instalment
 	s.statement=[s.lost_today,s.complaints,s.refund,rent,power,water,interest,spoiled,turnover,fees]
 	s.lost_today=0
 	s.complaints=0
@@ -109,6 +114,22 @@ static func close(s):
 static func action(g,s,i,actor):
 	if actor!=1: return "Nur die Caféleitung"
 	if s.minute>=1200.: return "Erst den nächsten Tag starten"
+	if i==429:
+		if s.money>=0 or s.day-s.sanitation_day<7: return "Sanierung derzeit nicht möglich"
+		s.relief+=50-s.money
+		s.money=50
+		s.sanitation_day=s.day
+		s.wear=0
+		return "Sanierung · 12 % vom Tagesumsatz bis zur Rückzahlung"
+	if i==424:
+		if s.map_orders: return "Online-Einkauf bereits aktiv"
+		if Progress.rank(s)<12 or s.money<240: return "Level 12 und 240 € benötigt"
+		g.biz.charge(s,240)
+		s.map_orders=true
+		return "Online-Einkauf im Stadtplan aktiviert"
+	if i>=425 and i<=428:
+		if !s.map_orders: return "Online-Einkauf gesperrt"
+		return g.biz.request(s,i-425)
 	if i>=420 and i<424:
 		var k=i-420
 		if !(s.care if k==3 else s.crew[k]): return "Erst einstellen"

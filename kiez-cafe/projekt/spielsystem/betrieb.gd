@@ -45,6 +45,7 @@ func missing(s, i):
 func add_stock(s, units):
 	for j in 4: s.pantry[j] += units[j]
 	if s.permits[4] and units[1]>0: s.pantry[1]+=2
+	M.balance_stock(s)
 func charge(s, amount):
 	s.money -= amount
 	s.expenses += amount
@@ -69,6 +70,7 @@ func request(s,index,cart=[]):
 			if typeof(n)!=TYPE_INT or n<0 or n>9: return "Ungültige Menge"
 		if cart[4] and !s.skills[6]: return "Großhandel gesperrt"
 	var pack=quote(cart) if cart.size() else [PACKS[index][0],unit_price(index),PACKS[index][2]]
+	if s.supplier==1 and pack[2].reduce(func(n,v): return n+v,0)<20: return "Großlager · mindestens 20 Einheiten"
 	if pack[1]<=0: return "Warenkorb leer"
 	if s.money < pack[1]: return "Nicht genug Geld für diese Bestellung"
 	charge(s, pack[1])
@@ -85,6 +87,7 @@ func receive(s):
 	add_stock(s, pack[2])
 	for j in 4:
 		if pack[2][j]: s.pantry[j] += s.skills[14]+(2 if s.projects[0] else 0)+(6 if j==2 and s.projects[2] else 0)
+	M.balance_stock(s)
 	if s.furnishing>=0:
 		s.furniture[s.furnishing]=-1
 		s.furnishing=-1
@@ -248,7 +251,7 @@ func abandon(g,s):
 	g.message("Zu lange gewartet · Gast gegangen")
 
 func action(s, i, actor = 1):
-	if i>=400 and i<424: return M.action(game.get_ref(),s,i,actor)
+	if i>=400 and i<430: return M.action(game.get_ref(),s,i,actor)
 	if i>=300 and i<393: return preload("res://spielsystem/winter.gd").action(s,i,actor)
 	if i==230: return preload("res://spielsystem/sauber.gd").hire(s,actor)
 	if i>=231 and i<=234 and actor==1:
@@ -345,6 +348,7 @@ func action(s, i, actor = 1):
 			for k in 4:
 				if s.roster[k]==3: s.roster[k]=0
 			if M.has_site(s,4): s.pantry[2]+=4
+			M.balance_stock(s)
 			s.minute=480.
 			s.evening=false
 		s.waiting=0.
@@ -435,6 +439,10 @@ func advance(s, dt):
 	if !s.open or s.time<s.arrive: return
 	var pending = g.needs()
 	if s.duty[1] and s.crew[1] == 1 and s.time >= s.next_brew and pending >= 0 and missing(s, pending) < 0 and s.money >= 1:
+		if pending>=2 and s.get("rear_kitchen",false) and g.get("dispatch")!=null:
+			var goal=g.dispatch.source(g,pending)
+			var worker=g.team.staff[1].position
+			if Vector2(worker.x,worker.z).distance_to(goal)>1.3: return
 		brew(s,pending,true)
 		if s.jobs[pending]>0: wage(s, 1, 1)
 		s.next_brew = s.time + 3.0-.35*(s.stars[1]-1)
