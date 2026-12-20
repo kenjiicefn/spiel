@@ -162,7 +162,11 @@ func update(s, b, dt, w):
 				a.position=b.ROUTE.front() if i==0 else Vector3(-.59+i*.84,0,-2.14)
 				a.set_meta("started",true)
 				plans[i]={}
-			follow(a,i,Vector2(goal.x,goal.z),dt,1.47+.112*s.stars[i])
+			var due=-1.
+			if i==0 and t>=0:
+				var duration=b.TRIP-.4*(s.stars[0]-1)
+				due=maxf(0.,duration*(2. if carry.visible else 1.)-t)
+			follow(a,i,Vector2(goal.x,goal.z),dt,1.47+.112*s.stars[i],due)
 		var moving=Vector2(a.position.x-before.x,a.position.z-before.z).length()>.0001
 		if moving: angle=atan2(a.position.x-before.x,a.position.z-before.z)
 		a.rotation.y = angle
@@ -170,12 +174,14 @@ func update(s, b, dt, w):
 		if active:
 			a.position.y = 0
 			a.walk(dt, 1 if moving else 0)
+		if i==0:
+			a.fabric.set_shader_parameter("reach",Vector4(.25,.96,.34,1.) if carry.visible else Vector4.ZERO)
 		if i == 0 and carry.visible:
 			angle=a.rotation.y
 			carry.position = a.position + Vector3(0.363 * sin(angle), 0.84, 0.363 * cos(angle))
 			carry.rotation.y = angle
 
-func follow(actor,i,goal,dt,limit):
+func follow(actor,i,goal,dt,limit,due=-1.):
 	var pos=Vector2(actor.position.x,actor.position.z)
 	var plan=plans[i]
 	if plan.get("goal")!=goal or plan.get("layout")!=routes.layout:
@@ -188,6 +194,14 @@ func follow(actor,i,goal,dt,limit):
 		pace[i]=0.
 		return
 	var remaining=pos.distance_to(goal)
+	# Match the scheduled handoff to the actual detour around furniture.
+	if due>=0.:
+		var length=0.
+		var last=pos
+		for point in plan.path:
+			length+=last.distance_to(point)
+			last=point
+		limit=clampf(length/maxf(.1,due-.56),1.2,2.85)
 	var desired=minf(limit,sqrt(7.5*remaining))
 	pace[i]=move_toward(pace[i],desired,dt*4.6)
 	var step=dt*pace[i]

@@ -25,10 +25,17 @@ func open(cell: Vector2i):
 	return floor_cells[cell]
 
 func clear_line(a: Vector2, b: Vector2):
-	var steps = maxi(1, ceili(a.distance_to(b) / .09))
+	var steps = maxi(1, ceili(a.distance_to(b) / (.055 if service else .09)))
 	for i in range(steps + 1):
 		if not city.allowed(a.lerp(b, float(i) / steps)): return false
 	return true
+
+# Leave space beside shortcuts so a different frame rate cannot clip a corner.
+func shortcut(a,b):
+	if !clear_line(a,b): return false
+	if !service: return true
+	var margin=(b-a).normalized().orthogonal()*.055
+	return clear_line(a+margin,b+margin) and clear_line(a-margin,b-margin)
 
 func path(points, seated_end=false):
 	if not is_instance_valid(city): return points
@@ -43,7 +50,7 @@ func solve(points, seated_end):
 	var end = points.back()
 	# The chair lies inside the table group's collision box. Enter from behind it.
 	var goal = points[-2] if seated_end else end
-	if clear_line(start,goal):
+	if shortcut(start,goal):
 		return [start,goal,end] if seated_end else [start,end]
 	var first = Vector2i((start / STEP).round())
 	var queue = [first]
@@ -62,7 +69,7 @@ func solve(points, seated_end):
 			line.reverse()
 			var smooth = [start]
 			for i in range(2,line.size()):
-				if not clear_line(smooth.back(),line[i]): smooth.append(line[i-1])
+				if not shortcut(smooth.back(),line[i]): smooth.append(line[i-1])
 			smooth.append(goal)
 			if seated_end: smooth.append(end)
 			return fillets(smooth,seated_end)
@@ -92,7 +99,7 @@ func fillets(line,seated_end):
 		for k in range(1,6):
 			var t=k*.2
 			var q=a.lerp(pivot,t).lerp(pivot.lerp(b,t),t)
-			if !clear_line(curve.back(),q):
+			if !shortcut(curve.back(),q):
 				curve.clear()
 				break
 			curve.append(q)
