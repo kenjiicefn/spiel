@@ -9,6 +9,20 @@
  ],
  "runs": [
   {
+   "id": 50673691598,
+   "run_number": 624,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a029ed22b8b35d4e3723adf126a05035b1407783",
+   "display_title": "Merge pull request #169 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T20:06:59Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50673522920,
    "run_number": 623,
    "head_branch": "team/spielsystem",
@@ -567,73 +581,7 @@
     "expires_at": "2027-01-19T19:54:33Z",
     "created_at": "2026-12-20T19:54:36Z"
    }
-  },
-  {
-   "id": 50672242170,
-   "run_number": 602,
-   "head_branch": "team/ausbau",
-   "head_sha": "1025f3a7c1cc79a6b428310b36dffbff621272d5",
-   "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
-   "created_at": "2026-12-20T19:53:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.197",
-   "combined": true,
-   "file": {
-    "id": 17384229641,
-    "size_in_bytes": 45644821,
-    "expires_at": "2027-01-19T19:54:31Z",
-    "created_at": "2026-12-20T19:54:35Z"
-   }
-  },
-  {
-   "id": 50672242170,
-   "run_number": 602,
-   "head_branch": "team/ausbau",
-   "head_sha": "1025f3a7c1cc79a6b428310b36dffbff621272d5",
-   "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
-   "created_at": "2026-12-20T19:53:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.197",
-   "combined": false,
-   "file": {
-    "id": 17383569834,
-    "size_in_bytes": 45622591,
-    "expires_at": "2027-01-19T19:54:06Z",
-    "created_at": "2026-12-20T19:54:10Z"
-   }
-  },
-  {
-   "id": 50672240751,
-   "run_number": 601,
-   "head_branch": "team/kern",
-   "head_sha": "36ed8e65ba0a51ed8a00ef0e33cb94fe5c4bde5c",
-   "display_title": "Büroschlüssel, Tresor, Warenannahme und Bedienpunkte der Thekenmodule",
-   "created_at": "2026-12-20T19:53:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.196",
-   "combined": true,
-   "file": {
-    "id": 17384452782,
-    "size_in_bytes": 45644820,
-    "expires_at": "2027-01-19T19:54:24Z",
-    "created_at": "2026-12-20T19:54:28Z"
-   }
   }
  ],
- "at": 1797797217388
+ "at": 1797797231364
 }
