@@ -82,9 +82,14 @@ func build(city):
 			for row in 5:
 				var y=.236-row*.198
 				var dot=label(node,Vector3(x+.043,y,.107),.075,accent)
-				var product=label(node,Vector3(x+.119,y,.107),.1,CREAM)
+				var product=label(node,Vector3(x+.229,y,.107),.1,CREAM)
 				var price=label(node,Vector3(x+cell-.058,y,.107),.1,accent,HORIZONTAL_ALIGNMENT_RIGHT)
-				fields.append([dot,product,price])
+				var icon=Node3D.new()
+				node.add_child(icon)
+				icon.position=Vector3(x+.141,y-.016,.164)
+				icon.scale=Vector3.ONE*.44
+				icon.rotation.x=.83
+				fields.append([dot,product,price,icon])
 		rows.append(fields)
 		a.finish()
 
@@ -112,9 +117,16 @@ func update(s,b,food):
 		for l in trio: l.visible=show_row
 		if !show_row: continue
 		var id=ids[item+page*10]
+		var icon=trio[3]
+		if icon.get_meta("dish",-1)!=id:
+			for previous in icon.get_children():
+				previous.hide()
+				previous.queue_free()
+			icon.set_meta("dish",id)
+			icon.add_child(preload("res://produkte/teller.gd").make(id))
 		trio[0].text="●"
 		trio[0].modulate=Color(("6dffb0" if s.stock[id] else "53697a") if current else GOLD)
-		fit(trio[1],food[id],.602 if current else 1.53,.1 if current else .126)
+		fit(trio[1],food[id],.509 if current else 1.43,.1 if current else .126)
 		fit(trio[2],"%d €"%b.income(s,id),.247 if current else .38,.097 if current else .123)
 
 var mastery_labels=[]

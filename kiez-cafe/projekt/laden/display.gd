@@ -136,6 +136,6 @@ func update_case(c,s,b,food):
 		if cell[2]: cell[2].queue_free()
 		cell[2]=preload("res://produkte/teller.gd").make(id)
 		cell[2].set_meta("food",id)
-		c.add_child(cell[2])
+		c.service_bar.add_child(cell[2])
 		cell[2].position=cell[0]
 		cell[2].rotation.y=.14*(i%3-1)
