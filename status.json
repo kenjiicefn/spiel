@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50642362678,
+   "run_number": 411,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "adaf6abc7f9e6dc79cb50e9ff861b927fa6e159f",
+   "display_title": "Merge pull request #105 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T15:13:56Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50642343437,
+   "run_number": 410,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e5c0fdd5695cd9d72b013258b67884582034f624",
+   "display_title": "Merge pull request #104 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T15:13:45Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50641521302,
    "run_number": 409,
    "head_branch": "cafe-weiterentwicklung",
@@ -697,28 +725,7 @@
     "expires_at": "2027-01-19T14:31:08Z",
     "created_at": "2026-12-20T14:31:12Z"
    }
-  },
-  {
-   "id": 50637721644,
-   "run_number": 387,
-   "head_branch": "team/laden",
-   "head_sha": "e83cdd37e9800ba605c67008b6a93fdcc1da1b3b",
-   "display_title": "Bronze-, Silber- und Goldpokal für Schichtziele am Büro-PC",
-   "created_at": "2026-12-20T14:30:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17371155856,
-    "size_in_bytes": 45508842,
-    "expires_at": "2027-01-19T14:31:37Z",
-    "created_at": "2026-12-20T14:31:41Z"
-   }
   }
  ],
- "at": 1797779276552
+ "at": 1797779639794
 }
