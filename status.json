@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 50619464460,
+   "run_number": 241,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "feea3488d7b95756fe59e0f16c681176e96bf44f",
+   "display_title": "Merge pull request #70 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-20T11:31:10Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50619449110,
+   "run_number": 240,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "cb1840f1e2c24fcd713296fc712264f4a0f94c6a",
+   "display_title": "Merge pull request #69 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T11:31:02Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50619433903,
+   "run_number": 239,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c44518b09e5b6975385a7576b3b3ad4d69313007",
+   "display_title": "Merge pull request #67 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T11:30:53Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50619419207,
    "run_number": 238,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "52d73cc35f745cf5612101a7466c7af95f339f5a",
    "display_title": "Merge pull request #68 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T11:30:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -697,112 +739,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50615974507,
-   "run_number": 214,
-   "head_branch": "team/interface",
-   "head_sha": "4c3758b5ef9565d1389410fb298a26bca309146d",
-   "display_title": "Online-Lobby im Startmenü und Einladungscode im Pausenmenü",
-   "created_at": "2026-12-20T10:54:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17361589502,
-    "size_in_bytes": 45424561,
-    "expires_at": "2027-01-19T10:55:57Z",
-    "created_at": "2026-12-20T10:56:00Z"
-   }
-  },
-  {
-   "id": 50615974507,
-   "run_number": 214,
-   "head_branch": "team/interface",
-   "head_sha": "4c3758b5ef9565d1389410fb298a26bca309146d",
-   "display_title": "Online-Lobby im Startmenü und Einladungscode im Pausenmenü",
-   "created_at": "2026-12-20T10:54:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17361887787,
-    "size_in_bytes": 45417645,
-    "expires_at": "2027-01-19T10:55:39Z",
-    "created_at": "2026-12-20T10:55:43Z"
-   }
-  },
-  {
-   "id": 50615969788,
-   "run_number": 213,
-   "head_branch": "team/interface",
-   "head_sha": "4c3758b5ef9565d1389410fb298a26bca309146d",
-   "display_title": "Online-Menü mit Serveradresse, geheimem Passwort und Einladungscode n…",
-   "created_at": "2026-12-20T10:54:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17362072176,
-    "size_in_bytes": 45424561,
-    "expires_at": "2027-01-19T10:56:01Z",
-    "created_at": "2026-12-20T10:56:05Z"
-   }
-  },
-  {
-   "id": 50615916475,
-   "run_number": 212,
-   "head_branch": "team/kern",
-   "head_sha": "1d3238d3d7d0eaf408c6b22fd309523a0bee854c",
-   "display_title": "Online-Koop mit Code, Passwort und privatem Relay",
-   "created_at": "2026-12-20T10:54:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17361832866,
-    "size_in_bytes": 45423691,
-    "expires_at": "2027-01-19T10:55:28Z",
-    "created_at": "2026-12-20T10:55:32Z"
-   }
-  },
-  {
-   "id": 50615916475,
-   "run_number": 212,
-   "head_branch": "team/kern",
-   "head_sha": "1d3238d3d7d0eaf408c6b22fd309523a0bee854c",
-   "display_title": "Online-Koop mit Code, Passwort und privatem Relay",
-   "created_at": "2026-12-20T10:54:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17361947892,
-    "size_in_bytes": 45423249,
-    "expires_at": "2027-01-19T10:55:03Z",
-    "created_at": "2026-12-20T10:55:08Z"
-   }
   }
  ],
- "at": 1797766248710
+ "at": 1797766273105
 }
