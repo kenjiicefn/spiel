@@ -18,6 +18,11 @@ var lifts=[]
 var high_racks=[]
 var trays=[]
 var cartons=[]
+var labels=[]
+var top_stock=[]
+var pallet_stock=[]
+var previous_time=-1.
+const Supply=preload("res://spielsystem/winter.gd")
 var jets=[]
 var actors=[]
 var store_extension=Node3D.new()
@@ -38,10 +43,23 @@ func build(wing,city):
 	wing.store.add_child(store_extension)
 	wing.store.add_child(racks)
 	var a=Craft.new(store_extension,true)
-	for y in [-.09,3.56]: a.box(Vector3(3,y,-17.4),Vector3(6,.18,6),"827c71")
+	for y in [-.09,3.56]: a.box(Vector3(3,y,-19.4),Vector3(6,.18,10),"827c71")
 	for side in [-1,1]:
 		var x=3+3*side
-		a.box(Vector3(x,1.8,-17.4),Vector3(.18,3.6,6.1),"687574")
+		a.box(Vector3(x,1.8,-19.4),Vector3(.18,3.6,10.1),"687574")
+		for row in 2:
+			var pad=Vector3(3+side*2.,0,-19.37-row*1.72)
+			var kind=row+(2 if side>0 else 0)
+			for k in [-1,0,1]:
+				a.box(pad+Vector3(k*.43,.065,0),Vector3(.124,.12,1.29),WOOD)
+			for k in 7: a.box(pad+Vector3(0,.14,(k-3)*.188),Vector3(1.19,.05,.151),"bd976a")
+			var stack=Node3D.new()
+			store_extension.add_child(stack)
+			pallet_stock.append([stack,kind])
+			preload("res://laden/lager.gd").delivery(stack,pad+Vector3.UP*.15,kind)
+			for d in [-1,1]:
+				a.box(pad+Vector3(0,.014,d*.72),Vector3(1.52,.012,.06),GOLD)
+			a.box(pad+Vector3(-side*.76,.014,0),Vector3(.06,.012,1.48),GOLD)
 		for col in 3:
 			var p=Vector3(x-.62*side,0,-14.9-col*1.41)
 			for k in [-1,1]:
@@ -61,14 +79,15 @@ func build(wing,city):
 					a.ball(origin+Vector3(-side*.457,.006,k*.57),Vector3.ONE*.036,"a3afae")
 				var tag=city.signpost(("A" if side<0 else "B")+str(col+1)+" · 0"+str(level+1),origin.x-side*.46,origin.y+.011,origin.z,.048,-side*PI/2)
 				tag.reparent(store_extension,false)
+				labels.append([tag,level+(4 if side>0 else 0)])
 				for i in 2:
 					var v=origin+Vector3(0,.29,.315-i*.63)
 					var box=Node3D.new()
 					store_extension.add_child(box)
 					box.position=v
 					box.rotation.y=-side*PI/2
-					var kind=level
-					cartons.append([box,kind,1+col*2+i+(6 if side>0 else 0)])
+					var kind=level+(4 if side>0 else 0)
+					cartons.append([box,kind,col*2+i])
 					var parcel=Craft.new(box,true)
 					var m=preload("res://produkte/barista.gd").new(box)
 					m.casing(Vector3.ZERO,Vector3(.56,.48,.67),.008,["b87a46","c09362","c69963","ad794d"][level],0.)
@@ -80,7 +99,7 @@ func build(wing,city):
 					parcel.box(Vector3(.106,-.054,.34),Vector3(.216,.154,.006),CREAM)
 					for j in 17:
 						parcel.box(Vector3(.019+j*.011,-.078,.345),Vector3(.003+.002*(j%3),.062,.003),INK)
-					parcel.box(Vector3(-.135,.038,.34),Vector3(.153,.15,.007),["563121","367c86","ae6e25","e3a442"][kind])
+					parcel.box(Vector3(-.135,.038,.34),Vector3(.153,.15,.007),["563121","367c86","ae6e25","e3a442","d9bf74","c69872","66833d","ad3759"][kind])
 					for u in [-1,1]:
 						var stem=Vector3(-.135+u*.032,.035,.347)
 						parcel.box(stem,Vector3(.009,.081,.005),CREAM)
@@ -88,6 +107,14 @@ func build(wing,city):
 					parcel.finish()
 	a.box(Vector3(3,3.32,-16),Vector3(.4,.09,5.6),"fff4d8",Vector3.ZERO,true)
 	wing.light(store_extension,Vector3(3,2.8,-16.5))
+	wing.light(store_extension,Vector3(3,2.93,-20.4))
+	# Flush loading ramp with a steel lip and non-slip strips.
+	a.box(Vector3(3,.014,-21.45),Vector3(2.18,.025,1.48),"535e61")
+	for row in 12:
+		a.box(Vector3(3,.032,-20.8-.115*row),Vector3(2.1,.009,.023),"b4b1a8")
+	for side in [-1,1]:
+		a.box(Vector3(3+side*1.1,.049,-21.45),Vector3(.087,.077,1.48),GOLD)
+	city.signpost("WARENANNAHME",3,3.16,-23.28,.165).reparent(store_extension,false)
 	for level in 3:
 		var frame=Node3D.new()
 		store_extension.add_child(frame)
@@ -103,6 +130,15 @@ func build(wing,city):
 				braces.box(Vector3(x-side*.42,y,z),Vector3(.035,.044,1.32),GOLD)
 			var tag=city.signpost("XL  /  "+str([450,650,900][level]),x-side*.46,3.1,z,.063,-side*PI/2)
 			tag.reparent(frame,false)
+			for k in 4:
+				var case_node=Node3D.new()
+				frame.add_child(case_node)
+				case_node.position=Vector3(x,3.088,z+(k-1.5)*.303)
+				var crate=Craft.new(case_node,true)
+				crate.box(Vector3.ZERO,Vector3(.68,.33,.278),"b68852")
+				crate.box(Vector3.ZERO,Vector3(.69,.34,.039),"dfc38d")
+				crate.finish()
+				top_stock.append([case_node,k+(4 if side>0 else 0),[300,450,650][level]])
 		braces.finish()
 	a.finish()
 	a=Craft.new(seal,true)
@@ -269,14 +305,41 @@ func refresh(s):
 	for level in 3: high_racks[level].visible=bool(s.get("interior",0)&(4<<level))
 	if store_extension.visible:
 		for entry in cartons:
-			entry[0].visible=s.pantry[entry[1]]>=56+entry[2]*4
-	racks.position.z=-6. if store_extension.visible else 0.
+			entry[0].visible=Supply.count(s,entry[1])>50*entry[2]
+		for entry in pallet_stock:
+			entry[0].visible=Supply.count(s,entry[1])>=120
+		for entry in top_stock:
+			entry[0].visible=Supply.count(s,entry[1])>entry[2]
+		for entry in labels:
+			var id=entry[1]
+			var title="%s  %d / %d"%[Supply.ING[id],Supply.count(s,id),Supply.capacity(s)]
+			if entry[0].text!=title: entry[0].text=title
+	racks.position.z=-10. if store_extension.visible else 0.
 	room.visible=bool(fit&32)
 	seal.visible=!room.visible
 	if !room.visible: return
+	var dt=clampf(s.time-previous_time,0.,.1)
+	previous_time=s.time
 	for j in readers.size():
-		var occupied=s.open and fposmod(s.time+j*23.,57.)<36.
-		for obj in readers[j]: obj.visible=occupied
+		var reader=readers[j][0]
+		var side=-1. if j==0 else 1.
+		var age=fposmod(s.time+j*23.,57.)
+		var travel=minf(age,48.-age)
+		reader.visible=s.open and travel>=0.
+		readers[j][1].visible=reader.visible and travel>=9.
+		if !reader.visible: continue
+		var path=[Vector2(1.6,-4.58),Vector2(1.6,-8.51),Vector2(side*.88,-8.51),Vector2(side*.88,-10.07),Vector2(side*3.93,-10.07),Vector2(side*3.93,-11.19)]
+		var distance=travel*1.48
+		var p=path.front()
+		for target in path.slice(1):
+			var length=p.distance_to(target)
+			p=p.move_toward(target,distance)
+			distance=maxf(0.,distance-length)
+		var heading=Vector2(p.x-reader.position.x,p.y-reader.position.z)
+		reader.position=Vector3(p.x,0,p.y)
+		reader.rotation.y=atan2(heading.x,heading.y) if heading.length()>.001 else PI
+		reader.walk(dt,float(heading.length()>.001))
+		reader.sit(smoothstep(8.35,9.,travel))
 	var servers=w.staff[2]&~w.rest[2]
 	for i in 2:
 		var x=-4.31+i*2.7
@@ -336,7 +399,10 @@ func refresh(s):
 		var name="KASSE "+("II" if i==0 else "III")
 		if dish>=0: name+="\n"+preload("res://spielsystem/winter.gd").MENU[dish][0]
 		var status=["EINGABE","ZUBEREITUNG","ABHOLEN","BEZAHLT"][stage] if dish>=0 else "BEREIT"
-		if remote_order and prep: status="LIFT · %d s"%ceili(maxf(0.,left))
+		if remote_order and prep:
+			status="LIFT · %d s"%ceili(maxf(0.,left))
+			for job in w.get("lift",[]):
+				if job[0]==i+1: status="UNTERWEGS" if job[3] else "KÜCHE"
 		var ticket=name+"\n"+status
 		if dish>=0: ticket+="   %d €"%preload("res://spielsystem/winter.gd").MENU[dish][3]
 		if screens[i].text!=ticket: screens[i].text=ticket

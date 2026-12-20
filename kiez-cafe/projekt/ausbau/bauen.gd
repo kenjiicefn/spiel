@@ -54,10 +54,12 @@ static func inside(v,bounds):
 
 const FIX=10000
 const COUNTER=10011
+const EXPRESS=10019
 const BOARD=10012
 const RACK=10013
 
 static func model(g,id):
+	if id==EXPRESS: return g.city.express_bar
 	if id>=10014: return g.city.pots[id-10014]
 	if id==RACK: return g.city.dry_rack
 	if id==BOARD: return g.city.board_mount
@@ -72,6 +74,7 @@ static func copy_model(g,id):
 	copy.transform=Transform3D.IDENTITY
 	if id>=6 and id<10: copy.position=-origin(id-6)
 	if id==RACK: copy.position=Vector3(-2.77,0,7.54)
+	elif id==EXPRESS: copy.position=Vector3(-2.4,0,1.)
 	elif id==COUNTER: copy.position=Vector3(.4,0,1.)
 	elif id>=FIX and id!=BOARD:
 		var pivot_at=copy.get_meta("original")
@@ -228,7 +231,14 @@ func validate(g):
 		var radius=fixed_span(held,turns)
 		if point.x-radius.x< -5.58 or point.x+radius.x>5.58 or point.y-radius.y< -4.7 or point.y+radius.y>5.64: return "Mehr Abstand zur Wand lassen"
 		return ""
+	if held==EXPRESS:
+		if turns!=0: return "Bedienseite zum Gastraum ausrichten"
+		if point.x<g.city.bar_center.x+2.795 or point.x>4.22 or point.y< -1.5 or point.y> -1.: return "Rechts neben Kasse A platzieren"
+		for who in [g.pos]+g.poses.values().map(func(p):return p[0]):
+			if inside(point-who,Vector2(1.28,.67)): return "Jemand steht im Weg"
+		return ""
 	if held==COUNTER:
+		if g.city.get("express_bar")!=null and point.x+2.795>g.city.b_center.x: return "Zuerst Kasse B nach rechts schieben"
 		if turns!=0: return "Die Bedienseite muss zum Gastraum zeigen"
 		if point.x<-.75 or point.x>1. or point.y< -1.5 or point.y> -1.: return "Theke zwischen Küche und Gastraum halten"
 		for who in [g.pos]+g.poses.values().map(func(p):return p[0]):
@@ -392,15 +402,17 @@ func step(g):
 					focus=RACK
 					break
 		if g.city.has_method("sync_fixed") and g.pos.x<12.5 and g.pos.y> -5.:
-			for j in range(4,13):
+			for j in range(4,13)+([19] if g.city.get("express_bar")!=null else []):
 				if j<8 and !g.state.level: continue
 				if j>=8 and j<11 and !g.state.terrace: continue
 				if j<11 and !g.city.fixed_nodes.has(j): continue
 				if j==12 and g.pitch<.15: continue
-				var anchor=g.city.bar_center if j==11 else (Vector2(g.city.board_mount.position.x,g.city.board_mount.position.z) if j==12 else g.guests.TABLES[j])
+				var anchor=g.city.b_center if j==19 else g.city.bar_center if j==11 else (Vector2(g.city.board_mount.position.x,g.city.board_mount.position.z) if j==12 else g.guests.TABLES[j])
 				var offset=anchor-g.pos
+				if j==11 and g.city.get("express_bar")!=null: offset.x-=1.1
 				var angle=roundi(model(g,FIX+j).rotation.y*2./PI)
 				var half=fixed_span(FIX+j,angle)
+				if j==11 and g.city.get("express_bar")!=null: half.x=2.8
 				var bounds=AABB(Vector3(-half.x,-1,-half.y),Vector3(2*half.x,2.,2*half.y))
 				var hit=bounds.intersects_ray(Vector3(-offset.x,0,-offset.y),Vector3(dir.x,0,dir.y))
 				if hit==null or offset.dot(dir)<0: continue
@@ -449,6 +461,7 @@ func place(g):
 		return
 	if held>=FIX:
 		if !g.state.has("fixtures"): g.state.fixtures={}
+		if held==COUNTER and g.city.get("express_bar")!=null: g.state.fixtures[19]=[g.city.b_center,0]
 		g.state.fixtures[held-FIX]=[point,turns]
 	elif held>=10:
 		remember(g)
@@ -673,6 +686,7 @@ func sell_stored(g,k):
 	g.screens.refresh()
 
 static func fixed_span(id,angle):
+	if id==EXPRESS: return Vector2(1.28,.67)
 	if id>=10014: return Vector2.ONE*.39
 	if id==RACK: return Vector2(.62,1.94)
 	if id==BOARD: return Vector2(.16,2.32) if angle%2 else Vector2(2.32,.16)
