@@ -9,7 +9,7 @@ const RangeShop=preload("res://spielsystem/sortiment.gd")
 const Karte=preload("res://produkte/karte.gd")
 const FOOD=Karte.FOOD
 const PRICE=Karte.PRICE
-const POINTS = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -27.99), Vector2(14, 43.36), Vector2(24, 43.36), Vector2(34, 43.36), Vector2(-1.72, 6.68), Vector2(3.26, -8.85)]
+const FRONT = [Vector2(-2.7, -4), Vector2(0.15, -4), Vector2(2.72, -4), Vector2( - 0.63, -1.34), Vector2(2.74, -1.34), Vector2(0, 21.4), Vector2(-12, 21.4), Vector2(-24, 21.4), Vector2(24, -27.99), Vector2(14, 43.36), Vector2(24, 43.36), Vector2(34, 43.36), Vector2(-1.72, 6.68), Vector2(3.26, -8.85)]
 const NAMES = ["Espressomaschine", "Milchkaffee", "Backofen", "Kasse", "Verwaltung", "Kino Nova", "Blumen", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Paket aufnehmen", "Wareneingang"]
 var build=preload("res://ausbau/bauen.gd").new()
 var city = City.new()
@@ -37,7 +37,23 @@ var remote = {}
 var poses = {}
 var target = -1
 var pass_desk=preload("res://kern/ausgabe.gd").new()
+var POINTS=FRONT.duplicate()
+var grill_point=Vector2(3.88,-4.06)
 var jump_height=0.
+var support_height=0.
+
+func refresh_stations():
+	if !city.has_method("station_point"): return
+	for i in 3: POINTS[i]=city.station_point(FRONT[i])
+	grill_point=city.station_point(team.tools3d.GRILL)
+
+func stride(d):
+	var next=Ausbau.Stairs.move_step(city,pos,d)
+	if next!=pos or jump_height<=0 or !city.has_method("support"): return next
+	# Only low furnishings can be cleared. Doors, stairs and walls stay solid.
+	if city.allowed(pos+d,jump_height): return pos+d
+	return pos
+
 var jump_speed=0.
 
 func pickup_menu(id):
@@ -55,11 +71,11 @@ func request_food(id:int):
 		message.rpc_id(peer,pass_desk.transfer(self,peer,poses[peer][0],id))
 
 func jump_step(dt):
-	if jump_height<=0 and jump_speed<=0: return
-	jump_height+=jump_speed*dt-9.*dt*dt
-	jump_speed-=18.*dt
-	if jump_height<=0:
-		jump_height=0.
+	if jump_height<=support_height and jump_speed<=0: return
+	jump_height+=jump_speed*dt-10.*dt*dt
+	jump_speed-=20.*dt
+	if jump_height<=support_height:
+		jump_height=support_height
 		jump_speed=0.
 var guest_bonus_until = 0.0
 var terminal_orders = {}
@@ -167,6 +183,7 @@ func preference(value, key):
 	apply_options()
 func resume(): menu("")
 func reset_position():
+	support_height=0.
 	jump_speed=0.
 	jump_height=0.
 	current_seat=""
@@ -349,11 +366,17 @@ func welcome(data):
 @rpc("any_peer", "unreliable_ordered")
 func move_player(p: Vector2, a: float, height:float=0.):
 	if host and p.is_finite() and is_finite(a) and is_finite(height):
-		poses[multiplayer.get_remote_sender_id()] = [p, a,clampf(height,0.,.73)]
-@rpc("authority", "unreliable_ordered")
-func sync(data, players):
-	state = data
-	poses = players
+		poses[multiplayer.get_remote_sender_id()] = [p, a,clampf(height,0.,1.1)]
+# Reliable ENet channel for compressed state, independent of movement.
+@rpc("authority","call_remote","reliable",1)
+func snapshot(packet:PackedByteArray,size:int):
+	if size<=0 or size>8388608: return
+	var data=bytes_to_var(packet.decompress(size,FileAccess.COMPRESSION_ZSTD))
+	if data is Dictionary: state=data
+
+@rpc("authority","unreliable_ordered")
+func sync(players):
+	poses=players
 func send(i):
 	sound.play("click", .35)
 	if host:
@@ -386,7 +409,7 @@ func ask(i: int):
 		if poses[id][0].distance_to(Vector2(-36 if i==78 else 42,20.7))<2.6: message.rpc_id(id,order(i,id))
 		return
 	if i>=84 and i<=90: k=2 if i<88 else 8
-	if i==3 and poses[id][0].distance_to(team.tools3d.GRILL)<2.6:
+	if i==3 and poses[id][0].distance_to(grill_point)<2.6:
 		message.rpc_id(id,order(3,id))
 		return
 	if i == 46: k = 13
@@ -446,8 +469,8 @@ func _input(e):
 			transfer_food(-1)
 			return
 		if e.keycode==KEY_SPACE and seat_camera==null:
-			if jump_height==0 and jump_speed==0:
-				jump_speed=5.1
+			if jump_height==support_height and jump_speed==0:
+				jump_speed=sqrt(40.*(.99-support_height))
 			return
 	if page=="" and !lesson.active and e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode==KEY_P and screens.has_method("break_menu"):
@@ -569,6 +592,7 @@ func _process(dt):
 	city.wing.refresh(state)
 	update_grill_view()
 	city.arrange(state,guests)
+	refresh_stations()
 	build.sync_extra(self)
 	Lounge.update(self)
 	city.divider.visible = !state.level
@@ -600,16 +624,20 @@ func _process(dt):
 		if (state.snack_until if host else guest_bonus_until)>state.time: d*=1.2
 		if energy_level()<20: d*=.8
 		if seat_camera!=null: d=Vector2.ZERO
-		pos=Ausbau.Stairs.move_step(city,pos,Vector2(d.x,0))
-		pos=Ausbau.Stairs.move_step(city,pos,Vector2(0,d.y))
+		jump_step(dt)
+		pos=stride(Vector2(d.x,0))
+		pos=stride(Vector2(0,d.y))
+		if city.has_method("support") and (jump_height>0 or support_height>0):
+			var floor_y=city.support(pos)
+			support_height=floor_y if is_finite(floor_y) else 0.
 		cam.position = Ausbau.world(pos)+Vector3.UP*1.64
 		if seat_camera!=null: cam.position=Ausbau.world(seat_camera[0])+Vector3.UP*1.19
-		jump_step(dt)
 		cam.position.y+=jump_height
 		cam.rotation = Vector3(pitch, yaw, 0)
 		target = -1
 		var best = 0.48
 		for i in POINTS.size():
+			if i<3 and (pos.y< -5.49)!=(POINTS[i].y< -5.49): continue
 			if i == 12 and ( !team.parcel.visible or pos.y < 6.12): continue
 			if i == 13 and pos.y > -1.6: continue
 			var diff = POINTS[i] - pos
@@ -632,9 +660,10 @@ func _process(dt):
 			if diff.length()<2.1 and diff.normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.58: target=26+zone
 		var aim=Vector2(-sin(yaw),-cos(yaw))
 		for id in [28,29]:
-			if id==28 and (!state.oven or pos.y< -4.7 or pos.y> -1.53): continue
+			if id==28 and (pos.y< -5.49)!=(grill_point.y< -5.49): continue
+			if id==28 and (!state.oven or pos.y> -1.53): continue
 			if id==29 and pos.y> -5.3: continue
-			var delta=(team.tools3d.GRILL if id==28 else team.tools3d.DOCK)-pos
+			var delta=(grill_point if id==28 else team.tools3d.DOCK)-pos
 			var score=delta.normalized().dot(aim)-.084*delta.length()
 			if delta.length()<2.12 and score>best:
 				target=id
@@ -756,7 +785,10 @@ func _process(dt):
 		ai_time = 0
 		if host:
 			poses[1] = [pos, yaw,jump_height]
-			sync.rpc(state, poses)
+			sync.rpc(poses)
+			if poses.size()>1:
+				var raw=var_to_bytes(state)
+				snapshot.rpc(raw.compress(FileAccess.COMPRESSION_ZSTD),raw.size())
 		else: move_player.rpc_id(1, pos, yaw,jump_height)
 	for id in remote.keys():
 		if !poses.has(id): remote[id].queue_free();remote.erase(id)

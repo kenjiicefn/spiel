@@ -9,6 +9,7 @@ func run():
 	if id=="host":
 		g.start(true)
 		g.Service.admin(g)
+		g.state.kitchen_open=false
 		g.online=true
 	else:
 		g.ip=LineEdit.new()
