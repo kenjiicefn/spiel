@@ -33,7 +33,7 @@
    "head_sha": "e83cdd37e9800ba605c67008b6a93fdcc1da1b3b",
    "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
    "created_at": "2026-12-20T14:30:30Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -664,5 +664,5 @@
    }
   }
  ],
- "at": 1797777038523
+ "at": 1797777053655
 }
