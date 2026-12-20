@@ -7,6 +7,8 @@ const MILK="fff0ce"
 var old=Node3D.new()
 var bar=Node3D.new()
 var units=[]
+var pastry=[]
+var recipe_mask=-1
 
 func build(city):
 	city.add_child(old)
@@ -70,13 +72,18 @@ func build(city):
 					g.box(Vector3(0,y-.029,.28),Vector3(.694,.017,.024),"ffe8c8",Vector3.ZERO,true)
 				for side in [-1,1]: g.box(Vector3(.35*side,.35,.27),Vector3(.031,.677,.032),GOLD)
 				Glass.glass(n,Vector3(0,.352,.297),Vector3(.707,.65,.012))
-				for j in 2:
-					for k in 2:
-						var p=Vector3(k*.324-.162,.076+.33*j,.05)
-						g.shape("tube",p+Vector3.UP*.078,Vector3(.28,.155,.28),"9a5131")
-						g.shape("tube",p+Vector3.UP*.153,Vector3(.284,.041,.284),MILK)
-						for l in 8:
-							g.ball(p+Vector3(.09*sin(l*PI/4),.192,.09*cos(l*PI/4)),Vector3.ONE*.041,"aa2941" if j else "58311f")
+				for side in [-1,1]:
+					Glass.glass(n,Vector3(side*.363,.35,0),Vector3(.012,.65,.574))
+					g.box(Vector3(.35*side,.35,-.273),Vector3(.032,.677,.032),DARK)
+				g.box(Vector3(0,.35,-.288),Vector3(.707,.665,.023),"234339")
+				for k in 4:
+					var plate=Node3D.new()
+					n.add_child(plate)
+					plate.position=Vector3((k%2)*.324-.162,.068+.33*int(k/2),.023)
+					var label=city.signpost("",plate.position.x,plate.position.y-.029,.313,.021)
+					label.reparent(n,false)
+					g.box(Vector3(plate.position.x,plate.position.y-.029,.308),Vector3(.299,.05,.007),DARK)
+					pastry.append([plate,label])
 		g.finish()
 
 func refresh(s):
@@ -84,7 +91,28 @@ func refresh(s):
 	old.visible=!(fit&1)
 	bar.visible=!old.visible
 	for j in units.size(): units[j].visible=bool(fit&(1<<j))
+	var recipes=s.get("winter",{}).get("recipes",0)&28
+	if recipe_mask!=recipes:
+		recipe_mask=recipes
+		stock_case()
 	animate(s)
+
+func stock_case():
+	var unlocked=[]
+	for id in [2,3,4]:
+		if recipe_mask&(1<<id): unlocked.append(id)
+	for k in pastry.size():
+		var plate=pastry[k][0]
+		var label=pastry[k][1]
+		for child in plate.get_children(): child.queue_free()
+		label.text="Rezept fehlt"
+		if unlocked.is_empty(): continue
+		var id=unlocked[k%unlocked.size()]
+		var dish=preload("res://spielsystem/winter.gd").MENU[id]
+		label.text="%s  %d €"%[dish[0],dish[3]]
+		var cake=preload("res://produkte/spezial.gd").make(id)
+		cake.scale=Vector3.ONE*1.24
+		plate.add_child(cake)
 
 # Sliding panes stay inside the rack footprint even in the narrow service aisle.
 var doors=[]
