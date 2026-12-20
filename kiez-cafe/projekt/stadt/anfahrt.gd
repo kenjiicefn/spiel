@@ -93,15 +93,36 @@ static func furniture(k):
 	a.finish()
 	return n
 
+func accessible_bay(n):
+	var a=Craft.new(n,true)
+	# Flush boarding area on the pavement side of the western parking bay.
+	a.box(Vector3(.15,.044,-1.49),Vector3(4.46,.012,.78),"305d90")
+	for i in 10:
+		a.box(Vector3(-1.83+i*.44,.054,-1.49),Vector3(.076,.01,.75),WHITE,Vector3(0,.35,0))
+	var sign_base=Vector3(-2.31,2.016,-1.38)
+	a.box(sign_base,Vector3(.51,.62,.045),"295b9b")
+	var center=sign_base+Vector3(.035,-.086,-.034)
+	for i in 18:
+		var t=TAU*i/18.
+		var u=TAU*(i+1)/18.
+		a.rod(center+Vector3(cos(t),sin(t),0)*.115,center+Vector3(cos(u),sin(u),0)*.115,.022,WHITE)
+	a.ball(center+Vector3(.028,.271,0),Vector3.ONE*.083,WHITE)
+	a.rod(center+Vector3(.028,.21,0),center+Vector3(0,.049,0),.032,WHITE)
+	a.rod(center+Vector3(0,.05,0),center+Vector3(-.14,.05,0),.032,WHITE)
+	a.rod(center+Vector3(-.14,.05,0),center+Vector3(-.215,-.078,0),.032,WHITE)
+	a.finish()
+
 func build(city):
 	city.add_child(self)
 	for i in 4:
 		var n=furniture(0)
+		if i==3: accessible_bay(n)
 		add_child(n)
 		n.position=Vector3(SPOTS[i],-.052,11.02)
 		parts.append(n)
 		var board=label(n,"FREI",Vector3(-2.31,1.54,-1.31),.094)
 		board.rotation.y=PI
+		board.position.z=-1.42
 		vacancy.append(board)
 		var car=city.cars[i].duplicate(0)
 		add_child(car)
