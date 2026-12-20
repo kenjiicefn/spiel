@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50643090962,
+   "run_number": 424,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "de7abe88f076999fee2ddc7ae2994dd84e6a9690",
+   "display_title": "Merge pull request #116 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T15:20:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50642921197,
    "run_number": 423,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "354fb8bb2ec318eda7fe44f36308d86cbb84e133",
    "display_title": "Merge pull request #115 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T15:19:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.18",
+   "combined": true,
+   "file": {
+    "id": 17373440327,
+    "size_in_bytes": 45523501,
+    "expires_at": "2027-01-19T15:20:23Z",
+    "created_at": "2026-12-20T15:20:26Z"
+   }
+  },
+  {
+   "id": 50642921197,
+   "run_number": 423,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "354fb8bb2ec318eda7fe44f36308d86cbb84e133",
+   "display_title": "Merge pull request #115 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T15:19:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.18",
+   "combined": false,
+   "file": {
+    "id": 17372917459,
+    "size_in_bytes": 45522817,
+    "expires_at": "2027-01-19T15:19:59Z",
+    "created_at": "2026-12-20T15:20:02Z"
+   }
   },
   {
    "id": 50642918844,
@@ -47,12 +91,42 @@
    "head_sha": "1603acc3663273eec81823d1169879226a6498bd",
    "display_title": "Admin mit vollständigem Personalpool und maximalen Erfolgen",
    "created_at": "2026-12-20T15:19:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.17",
+   "combined": true,
+   "file": {
+    "id": 17372613827,
+    "size_in_bytes": 45523502,
+    "expires_at": "2027-01-19T15:20:29Z",
+    "created_at": "2026-12-20T15:20:33Z"
+   }
+  },
+  {
+   "id": 50642918844,
+   "run_number": 422,
+   "head_branch": "team/spielsystem",
+   "head_sha": "1603acc3663273eec81823d1169879226a6498bd",
+   "display_title": "Admin mit vollständigem Personalpool und maximalen Erfolgen",
+   "created_at": "2026-12-20T15:19:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.17",
+   "combined": false,
+   "file": {
+    "id": 17372109088,
+    "size_in_bytes": 45522507,
+    "expires_at": "2027-01-19T15:19:54Z",
+    "created_at": "2026-12-20T15:19:58Z"
+   }
   },
   {
    "id": 50642913955,
@@ -667,5 +741,5 @@
    "common": true
   }
  ],
- "at": 1797780027072
+ "at": 1797780047350
 }
