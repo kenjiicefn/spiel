@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 50621698025,
+   "run_number": 271,
+   "head_branch": "team/spielsystem",
+   "head_sha": "bd70e79f48adb55225fcde0edafb651bbae0c5dd",
+   "display_title": "Freischaltung für Kartenbestellungen und Arbeitsweg zur Küche",
+   "created_at": "2026-12-20T11:54:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50621689652,
+   "run_number": 270,
+   "head_branch": "team/spielsystem",
+   "head_sha": "bd70e79f48adb55225fcde0edafb651bbae0c5dd",
+   "display_title": "Freischaltung für Kartenbestellungen und Arbeitsweg zur Küche",
+   "created_at": "2026-12-20T11:54:13Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50621686335,
+   "run_number": 269,
+   "head_branch": "team/ausbau",
+   "head_sha": "090fbdc303d8f5acb9ea9cb80f9cf262b1556297",
+   "display_title": "Leseküche, Lagerhalle, Team-WC, Robert-Dock und Scanner",
+   "created_at": "2026-12-20T11:54:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50621678013,
    "run_number": 268,
    "head_branch": "team/ausbau",
    "head_sha": "090fbdc303d8f5acb9ea9cb80f9cf262b1556297",
    "display_title": "Leseküche, Lagerhalle, Team-WC, Robert-Dock und Scanner",
    "created_at": "2026-12-20T11:54:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +89,7 @@
    "head_sha": "033af0ddcf5d766b68a2abd6d7055676576362d0",
    "display_title": "Möbelscanner mit Griffprofil, Optik und Statuslicht",
    "created_at": "2026-12-20T11:54:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -613,63 +655,7 @@
     "expires_at": "2027-01-19T11:33:39Z",
     "created_at": "2026-12-20T11:33:42Z"
    }
-  },
-  {
-   "id": 50619569806,
-   "run_number": 245,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b2b61a7cad646ef56d8f51b581ff3dff51f1c452",
-   "display_title": "Merge pull request #74 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T11:32:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17363027952,
-    "size_in_bytes": 45447439,
-    "expires_at": "2027-01-19T11:33:26Z",
-    "created_at": "2026-12-20T11:33:30Z"
-   }
-  },
-  {
-   "id": 50619569806,
-   "run_number": 245,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b2b61a7cad646ef56d8f51b581ff3dff51f1c452",
-   "display_title": "Merge pull request #74 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T11:32:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17363805676,
-    "size_in_bytes": 45446996,
-    "expires_at": "2027-01-19T11:32:54Z",
-    "created_at": "2026-12-20T11:32:58Z"
-   }
-  },
-  {
-   "id": 50619555732,
-   "run_number": 244,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f5f7c6240d7562b88cf171ea88f36dc5cc924514",
-   "display_title": "Merge pull request #73 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T11:32:03Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797767653026
+ "at": 1797767666426
 }
