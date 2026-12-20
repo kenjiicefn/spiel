@@ -62,12 +62,14 @@ func setup(city):
 func record(s,item,origin=Vector2.ZERO):
 	var seated_at=s.time+(3.8 if origin!=Vector2.ZERO else 0.)
 	var seat = -1
+	var occupied=s.get("sitting",{}).values()
 	var index = ((s.sold+s.get("lost",0)) - 1) % 12
 	for k in TABLES.size():
 		var j = posmod(index * 3 + k, TABLES.size())
 		if j >= 4 and j < 8 and !s.level: continue
 		if not TABLES[j].is_finite(): continue
 		if j in [8,9,10] and !s.terrace: continue
+		if ("table%d"%j) in occupied: continue
 		if s.tables[j] < 0:
 			seat = j
 			s.tables[j] = seated_at

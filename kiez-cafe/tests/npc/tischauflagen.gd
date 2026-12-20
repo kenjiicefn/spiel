@@ -10,6 +10,10 @@ func run():
 	var guests=g.guests
 	s.time=100.
 	s.table_orders={}
+	s.sold=1
+	s.sitting={1:"table0"}
+	guests.record(s,2)
+	assert(s.tables[0]<0 and s.tables[1]>=0)
 	for j in range(4,11):
 		s.tables[j]=90.
 		s.table_orders[j]=[90.,2]
