@@ -8,6 +8,10 @@ func run():
 	g.resume()
 	var s=g.state
 	s.stamina[1]=30.
+	assert(!g.Seating.reachable(g,Vector2(4,6.45),Vector2(4,5.14)))
+	assert(g.Seating.reachable(g,Vector2(3,5.14),Vector2(4,5.14)))
+	g.assign_seat(1,"other3",Vector2(4,6.45))
+	assert(!s.sitting.has(1))
 	g.pos=Vector2(103.32,-2.62)
 	g.yaw=0.
 	g._process(.01)

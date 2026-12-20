@@ -294,7 +294,7 @@ func assign_seat(peer,key,origin):
 		return
 	var seats=Seating.seats(self)
 	if !seats.has(key) or key in state.sitting.values(): return
-	if origin.distance_to(seats[key][0])<=2.: state.sitting[peer]=key
+	if !build.active and Seating.reachable(self,origin,seats[key][0]): state.sitting[peer]=key
 
 func update_rest(dt):
 	if !playing or lesson.active: return
@@ -739,7 +739,7 @@ func _process(dt):
 		if state.bath[0] and pos.distance_to(door)<1.76 and (door-pos).normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.54: target=58
 		var focus=city.doors.focus(pos,yaw)
 		if focus>=0 and !lesson.active: target=60+focus
-		if !lesson.active and !build.active and target==-1:
+		if !lesson.active and !build.active and target==-1 and jump_height==0:
 			seat_focus=Seating.focus(self,aim,.39)
 			if seat_focus!="": target=-2
 		if !lesson.active and !build.active and state.has("winter"):
