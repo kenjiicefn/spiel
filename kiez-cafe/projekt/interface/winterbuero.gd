@@ -15,7 +15,7 @@ static func page(u):
 			var r=u.winter_role
 			for i in 4:
 				u.btn(W.ROLES[i],94+i*317,312,302,43,u.winter_select.bind(0,i),u.GOLD if r==i else u.PAPER,18)
-			u.txt(W.WORK[r]+"   ·   Mehr Sterne verkürzen die Wartezeit.",96,363,1230,42,19)
+			u.txt(W.WORK[r]+"   ·   Prozentwert = Zuverlässigkeit ohne Verzögerung.",96,363,1230,42,19)
 			for k in 5:
 				var x=94+k*253
 				var bit=1<<k
@@ -23,9 +23,11 @@ static func page(u):
 				var active=hired and !(w.rest[r]&bit)
 				u.box(x,416,239,274,u.PAPER)
 				u.txt(W.NAMES[r][k],x+17,430,208,42,25)
-				u.txt("%d / 5 Sterne"%(k+1),x+17,479,205,32,19,u.GREEN)
-				u.txt("%d € pro Einsatz"%W.wage(k+1),x+17,519,205,29,17,u.SOFT)
-				u.txt(("Im Dienst" if active else "Pausiert") if hired else "%d € einmalig"%W.price(k+1),x+17,556,205,34,18)
+				u.txt("%d / 5 Sterne   ·   %d %%"%[k+1,80+5*k],x+17,470,205,31,17,u.GREEN)
+				var perk=["+%d je Nachkauf"%maxi(0,k-1),"%.2f s Zubereitung"%(5.-(k+1)*.55),"+%d € Trinkgeld"%maxi(0,k-1),"%d s bis Folgeauftrag"%(6-k)][r]
+				u.txt(perk,x+17,503,205,29,16,u.SOFT)
+				u.txt("%d € pro Einsatz"%W.wage(k+1),x+17,533,205,29,17,u.SOFT)
+				u.txt(("Im Dienst" if active else "Pausiert") if hired else "%d € einmalig"%W.price(k+1),x+17,568,205,34,18)
 				u.btn(("Pausieren" if active else "Einsetzen") if hired else "Einstellen",x+16,619,207,49,u.g.send.bind(300+r*5+k),u.GREEN,18,!u.g.host or (!hired and s.money<W.price(k+1)))
 		1:
 			for i in W.MENU.size():
