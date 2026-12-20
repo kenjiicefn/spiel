@@ -154,6 +154,7 @@ func on_path(points, t):
 	var progress = clampf(t, 0.0, 1.0) * length
 	for i in range(1, points.size()):
 		var side = points[i] - points[i - 1]
+		if side.length_squared()<.000001: continue
 		if progress <= side.length() or i == points.size() - 1:
 			return [points[i - 1] + side.normalized() * progress, atan2(side.x, side.y)]
 		progress -= side.length()
@@ -254,6 +255,12 @@ func pose(s, i, clock):
 			if since<duration:
 				var step=on_path(back,since/duration)
 				return [step[0],step[1],1.,0.]
-		if since < 26: return [Vector2(-2.2 - since * 1.23, 7.7), - PI * 0.5, 1.0, 0.0]
+		if since < 26:
+			# Stay on the inside of the bus shelter and clear the recycling bin.
+			return [Vector2(-2.2 - since * 1.23, 7.71), - PI * 0.5, 1.0, 0.0]
 	var direction = 1 if i % 2 else -1
-	return [Vector2(wrapf(clock * 1.17 + i * 8.15, -41, 41) * direction, 20.05 + i % 3 * 0.27 if i % 4 == 0 else (8.58 if s.terrace else 7.79) + i % 3 * 0.13), direction * PI * 0.5, 1.0, 0.0]
+	# Keep opposing pedestrian traffic on separate pavements, outside the
+	# terrace, tree pits and transit shelters (including the upgraded district).
+	var x=wrapf(clock*1.17+floori(i/2.)*(82./6.),-41.,41.)*direction
+	var lane=20.19 if direction>0 else 9.82
+	return [Vector2(x,lane),direction*PI*.5,1.,0.]

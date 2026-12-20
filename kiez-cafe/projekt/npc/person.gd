@@ -134,6 +134,8 @@ func walk(dt, speed):
 	rotation.x=-.018*motion
 
 func sit(amount):
+	# Ease hips, arms and knees together at both ends of a seating transition.
+	amount=smoothstep(0.,1.,amount)
 	if seated != amount:
 		seated = amount
 		fabric.set_shader_parameter("seated", seated)

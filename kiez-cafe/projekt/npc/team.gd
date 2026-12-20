@@ -221,7 +221,7 @@ func update(s, b, dt, w):
 			a.position.y = 0
 			a.walk(dt, 1 if moving else 0)
 		if i>0:
-			var work=s.open and !moving and (s.waiting>0 or s.jobs.any(func(t): return t>0))
+			var work=active and s.open and !moving and !transporting and a.position.distance_to(goal)<.32 and (s.waiting>0 or s.jobs.any(func(t): return t>0))
 			var cycle=s.time*(3.7 if i==1 else 2.8)
 			var grip=Vector3(.16+.12*cos(cycle),1.17+.083*sin(cycle*2.),.48+.071*sin(cycle))
 			a.pose_hand(Vector4(grip.x,grip.y,grip.z,.94) if work else Vector4.ZERO)
