@@ -2,9 +2,6 @@
  "refs": [
   {
    "ref": "refs/heads/team/interface"
-  },
-  {
-   "ref": "refs/heads/team/stadt"
   }
  ],
  "runs": [
@@ -15,7 +12,7 @@
    "head_sha": "c2324b444344e15d9a63c83268127d14203bf310",
    "display_title": "Merge pull request #130 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T15:45:44Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -43,12 +40,42 @@
    "head_sha": "bcb793acebd12b2816ee50da772651e259ca853b",
    "display_title": "Lagerbelegung, Restmengen und echte Kaufpreise im Büro und Supermarkt",
    "created_at": "2026-12-20T15:44:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.63",
+   "combined": true,
+   "file": {
+    "id": 17373488414,
+    "size_in_bytes": 45552524,
+    "expires_at": "2027-01-19T15:45:45Z",
+    "created_at": "2026-12-20T15:45:49Z"
+   }
+  },
+  {
+   "id": 50645696474,
+   "run_number": 468,
+   "head_branch": "team/interface",
+   "head_sha": "bcb793acebd12b2816ee50da772651e259ca853b",
+   "display_title": "Lagerbelegung, Restmengen und echte Kaufpreise im Büro und Supermarkt",
+   "created_at": "2026-12-20T15:44:48Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.63",
+   "combined": false,
+   "file": {
+    "id": 17373169461,
+    "size_in_bytes": 45551975,
+    "expires_at": "2027-01-19T15:45:50Z",
+    "created_at": "2026-12-20T15:45:53Z"
+   }
   },
   {
    "id": 50645692316,
@@ -71,8 +98,8 @@
    "head_sha": "6e32e7298dc148b88ea70a2ceacef9d8d093a19f",
    "display_title": "Merge pull request #128 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T15:44:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -641,5 +668,5 @@
    "common": true
   }
  ],
- "at": 1797781555736
+ "at": 1797781570433
 }
