@@ -633,7 +633,9 @@ func placement_preview():
 			part.material_overlay=null
 	tint.albedo_color=Color("4ce89599" if b.reason=="" else "ff624b99")
 
+var hints=preload("res://interface/lernweg.gd").new()
 func step(dt):
+	hints.step(g,dt)
 	koopfigur.update_players(g)
 	placement_preview()
 	if g.page=="desktop" and is_instance_valid(desk_time): update_time()
@@ -711,6 +713,7 @@ func _draw():
 			var line=("%s   ·   Treuebonus +%d XP"%[g.biz.guest_card(s,news[0]).name,news[1]]) if reward else "%s   ·   Lieblingsprodukt   %d / 12"%[card.name,card.stamps]
 			draw_style_box(style(INK,8),Rect2(x,205,338,42))
 			tag(x+18,209,309,32,line,GOLD,16)
+	hints.draw(self,x)
 	if g.lesson.active: g.lesson.hud(self)
 	var i = g.target
 	if s.trash_owner==g.multiplayer.get_unique_id():
@@ -762,6 +765,9 @@ func choose_skill(id):
 func spend(id):
 	choice = -1
 	g.send(48 + id)
+	if g.host and !g.shot and g.state.skills[id] and !g.state.get("guide_seen",{}).has("first"):
+		if id in [3,4,5,9,10,11]: g.menu("expand")
+		elif id<3: g.menu("team")
 func board():
 	tab("Projekte",898,151,145,49,"projects",GOLD)
 	var s = g.state
@@ -771,7 +777,7 @@ func board():
 	meter(514, 198, 376, GREEN, P.fraction(s))
 	box(1057, 149, 287, 56, INK)
 	txt("%d Punkte verfügbar" % free, 1057, 149, 287, 56, 21, GOLD, 1)
-	txt("Gast +10 XP    /    Tisch +5    /    Schicht +20    /    Auftrag +25      ·      Pro Aufstieg ein Punkt. Käufe kosten zusätzlich Geld.", 93, 218, 1260, 34, 17, SOFT)
+	txt("Erstes Upgrade   ·   Wähle Kontaktgrill und setze einen Punkt ein. Im Ausbau kostet der Grill 35 €." if P.rank(s)==2 and free else "Gast +10 XP    /    Tisch +5    /    Schicht +20    /    Auftrag +25      ·      Pro Aufstieg ein Punkt. Käufe kosten zusätzlich Geld.", 93, 218, 1260, 34, 17, SOFT)
 	for col in 4:
 		var x = 92 + col * 317
 		box(x, 266, 302, 395, INK, 17)
@@ -785,7 +791,7 @@ func board():
 			var full = bought >= (data[2] if master else 1)
 			var available = P.ready(s, id)
 			var title = data[0] + ("   %d/%d" % [bought, data[2]] if master else ("   ✓" if full else ""))
-			var tile = btn("", x + 12, y, 278, 74, choose_skill.bind(id), GOLD if choice == id else (MINT if full else (PAPER if available and free>0 else "e2ebe3")))
+			var tile = btn("", x + 12, y, 278, 74, choose_skill.bind(id), GOLD if choice == id or (id==3 and choice<0 and free==1 and P.rank(s)==2) else (MINT if full else (PAPER if available and free>0 else "e2ebe3")))
 			tile.tooltip_text = data[1]
 			txt(title, x + 19, y + 6, 264, 31, 19, INK, 1)
 			txt(data[1] if available or full else "Erst alle drei oben freischalten", x + 16, y + 35, 270, 31, 15, SOFT, 1)
@@ -821,16 +827,25 @@ func projects():
 		var off=!g.host or s.permits[i] or s.day<plan[2] or s.money<plan[3] or P.points(s)<1
 		btn("Aktiv" if s.permits[i] else "Tag %d   ·   1 Punkt + %d €"%[plan[2],plan[3]],x+24,y+145,356,49,g.send.bind(72+i),GREEN,18,off)
 func layout():
-	header("Möbel versetzen","Wähle einen freien Tisch oder drücke im Café B und nimm die Tischgruppe direkt auf.")
+	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert Zusatzmöbel und das Lagerregal ein.")
 	tab("Wohnstudio",1105,148,235,45,"atelier",GOLD)
-	for i in 4:
-		var x=94+i%2*635
-		var y=249+floori(i/2.)*225
-		box(x,y,611,203,PAPER)
-		txt("Tischgruppe %02d"%(i+1),x+27,y+17,426,52,30)
-		var taken=g.state.tables[i]>=0
-		txt("Belegt oder noch nicht abgeräumt" if taken else "2 Sitzplätze   /   frei",x+28,y+70,529,35,18,SOFT)
-		btn("Im Café versetzen",x+27,y+126,554,52,g.build.begin.bind(g,i+6),GREEN,18,!g.host or taken)
+	var extended=g.city.has_method("sync_fixed") and g.build.has_method("fixed_span")
+	for j in (11 if extended else 4):
+		var x=94+j%4*315
+		var y=247+int(j/4)*112
+		var id=6+j if j<4 else 10000+j
+		var open=j<4 or (g.state.level if j<8 else g.state.terrace)
+		var taken=open and g.build.occupied(g.state,id)
+		box(x,y,300,101,PAPER)
+		txt(["Gastraum","Anbau","Terrasse"][int(j/4)]+"   ·   Tisch %02d"%(j+1),x+14,y+3,270,38,19)
+		btn("Gesperrt" if !open else ("Belegt" if taken else "Versetzen"),x+14,y+44,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.host)
+	if !extended: return
+	var stored=g.state.get("fixtures",{}).get(13,[true])[0]==null
+	for i in 3:
+		var x=94+420*i
+		box(x,596,403,116,PAPER)
+		txt(["Theke   ·   Servicezone","Tafel / TV   ·   Decke","Regal   ·   Lager"][i],x+16,605,371,36,19)
+		btn("Aus Inventar nehmen" if stored and i==2 else "Versetzen",x+16,650,371,46,g.build.begin.bind(g,10011+i),GREEN,17,!g.host)
 
 const Shop=preload("res://spielsystem/sortiment.gd")
 var selected_decor=0
@@ -995,7 +1010,10 @@ func build_hud():
 	var b=g.build
 	var id=b.held if b.held>=0 else b.focus
 	var heading=b.label(id) if id>=0 else "Möbel anvisieren"
-	if id>=10000: heading="Tischgruppe %d"%(id-9999)
+	if id==10013: heading="Lagerregal"
+	elif id==10011: heading="Verkaufstheke"
+	elif id==10012: heading="Speisekarte / TV"
+	elif id>=10000: heading="Tischgruppe %d"%(id-9999)
 	elif id>=10: heading=b.title(g.state.extra[id-10][0])
 	var accent=GOLD if b.held<0 else (MINT if b.reason=="" else "ff947d")
 	draw_style_box(style("0e2623f4",17),Rect2(34,31,353,104))
@@ -1014,7 +1032,7 @@ func build_hud():
 		if id>=10 and id<10000 and b.has_method("finish_name"):
 			tag(482,547,530,38,"F   Oberfläche   /   "+b.finish_name(),GOLD,19)
 		controls="Klick   Platzieren      /      R oder Mausrad   Drehen      /      Esc   Abbrechen"
-		if id<6 or (id>=10 and id<10000): controls+="      /      X   Einlagern"
+		if id==10013 or id<6 or (id>=10 and id<10000): controls+="      /      X   Einlagern"
 	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
 	draw_string(F,Vector2(314,696),controls,HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
 	draw_arc(size*.5,6,0,TAU,32,Color(accent),2,true)
@@ -1305,13 +1323,13 @@ func counter_page(name):
 					var drink=["Cortado","Haferlatte","Mandelmokka"][k]
 					btn(title+"  ·  "+drink+"  "+str(s.winter.get("ready",[0,0,0])[k]),380+229*k,554,222,48,g.send.bind(390+k),GREEN,14,!known or !g.host)
 			if s.get("on_tray",[false,false])[id]:
-				txt("%s   ·   %d im Vorrat"%[g.FOOD[id],s.stock[id]],380,234,665,60,24)
+				txt("%s   ·   %d auf der Maschine   ·   %d gesamt"%[g.FOOD[id],s.get("tray_count",[1,1])[id],s.stock[id]],380,234,665,60,24)
 				txt("Stell die Tassen zur Seite, bevor du neu brühst.",380,302,665,55,20,SOFT)
 				btn("Tassen abstellen",380,405,680,72,cook.bind(id))
 				return
 			txt(g.FOOD[id]+"   /   Heiß für 3 Spielstunden",380,224,670,52,22)
 			for i in (1 if g.lesson.active else 3):
-				var count=(i+1)*(2 if s.bulk else 1)
+				var count=i+1
 				btn("%d × %s"%[count,g.FOOD[id]],380,311+i*81,680,66,cook.bind(181+id*3+i))
 		"oven":
 			var k=0
