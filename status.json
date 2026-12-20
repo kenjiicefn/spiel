@@ -33,7 +33,7 @@
    "head_sha": "d52d347acb42821e4af722035dbad8424e2b9e79",
    "display_title": "Kühlung, Matchabar, Kuchenvitrine und Zugang zum Lesesalon",
    "created_at": "2026-12-20T10:20:42Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,40 @@
    "head_sha": "a691b978d37a9bcc811fdbe197f7e6a9053192fb",
    "display_title": "Merge pull request #52 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T10:20:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17361000100,
+    "size_in_bytes": 45397999,
+    "expires_at": "2027-01-19T10:21:01Z",
+    "created_at": "2026-12-20T10:21:04Z"
+   }
+  },
+  {
+   "id": 50612637987,
+   "run_number": 173,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a691b978d37a9bcc811fdbe197f7e6a9053192fb",
+   "display_title": "Merge pull request #52 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T10:20:10Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17360687405,
+    "size_in_bytes": 45397556,
+    "expires_at": "2027-01-19T10:20:55Z",
+    "created_at": "2026-12-20T10:20:58Z"
+   }
   },
   {
    "id": 50612515880,
@@ -683,21 +711,7 @@
     "expires_at": "2027-01-19T00:41:48Z",
     "created_at": "2026-12-20T00:41:52Z"
    }
-  },
-  {
-   "id": 50560570101,
-   "run_number": 153,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8ff1a2025acf23367e963b426bde629412a34cf6",
-   "display_title": "Merge pull request #45 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T00:40:11Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797762063235
+ "at": 1797762079422
 }
