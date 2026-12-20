@@ -1,28 +1,34 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
-   "ref": "refs/heads/team/interface"
-  },
-  {
-   "ref": "refs/heads/team/kern"
-  },
-  {
-   "ref": "refs/heads/team/laden"
-  },
-  {
-   "ref": "refs/heads/team/npc"
-  },
-  {
-   "ref": "refs/heads/team/spielsystem"
-  },
-  {
-   "ref": "refs/heads/team/stadt"
-  }
- ],
+ "refs": [],
  "runs": [
+  {
+   "id": 50673096950,
+   "run_number": 619,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "681110fc3eacbb811a58477d9348e482ecab183f",
+   "display_title": "Merge pull request #168 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T20:01:31Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": true
+  },
+  {
+   "id": 50673088360,
+   "run_number": 618,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "53759cfd0e0ad8d5ddafce5970c2d097b5973440",
+   "display_title": "Merge pull request #167 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T20:01:26Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": true
+  },
   {
    "id": 50673079723,
    "run_number": 617,
@@ -30,7 +36,7 @@
    "head_sha": "4b47ee53e567aa24b66c2fc11a5727100c2e7262",
    "display_title": "Merge pull request #163 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T20:01:22Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -620,139 +626,7 @@
     "expires_at": "2027-01-19T19:45:42Z",
     "created_at": "2026-12-20T19:45:45Z"
    }
-  },
-  {
-   "id": 50671261671,
-   "run_number": 596,
-   "head_branch": "team/laden",
-   "head_sha": "4021b60632fda42d61f85780c2d9d06a974d0def",
-   "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
-   "created_at": "2026-12-20T19:43:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.191",
-   "combined": true,
-   "file": {
-    "id": 17384336629,
-    "size_in_bytes": 45630249,
-    "expires_at": "2027-01-19T19:44:21Z",
-    "created_at": "2026-12-20T19:44:25Z"
-   }
-  },
-  {
-   "id": 50671261671,
-   "run_number": 596,
-   "head_branch": "team/laden",
-   "head_sha": "4021b60632fda42d61f85780c2d9d06a974d0def",
-   "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
-   "created_at": "2026-12-20T19:43:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.191",
-   "combined": false,
-   "file": {
-    "id": 17383963756,
-    "size_in_bytes": 45614966,
-    "expires_at": "2027-01-19T19:43:52Z",
-    "created_at": "2026-12-20T19:43:55Z"
-   }
-  },
-  {
-   "id": 50671254414,
-   "run_number": 595,
-   "head_branch": "team/ausbau",
-   "head_sha": "6e687c443d28a86c7cb5923ee230365b7ecc6c2f",
-   "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
-   "created_at": "2026-12-20T19:43:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.190",
-   "combined": true,
-   "file": {
-    "id": 17384491335,
-    "size_in_bytes": 45630246,
-    "expires_at": "2027-01-19T19:44:15Z",
-    "created_at": "2026-12-20T19:44:19Z"
-   }
-  },
-  {
-   "id": 50671254414,
-   "run_number": 595,
-   "head_branch": "team/ausbau",
-   "head_sha": "6e687c443d28a86c7cb5923ee230365b7ecc6c2f",
-   "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
-   "created_at": "2026-12-20T19:43:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.190",
-   "combined": false,
-   "file": {
-    "id": 17384351693,
-    "size_in_bytes": 45615662,
-    "expires_at": "2027-01-19T19:43:59Z",
-    "created_at": "2026-12-20T19:44:04Z"
-   }
-  },
-  {
-   "id": 50671240556,
-   "run_number": 594,
-   "head_branch": "team/npc",
-   "head_sha": "1df3a321847c7a8358d3938e59e6ad2b251ce362",
-   "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
-   "created_at": "2026-12-20T19:43:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.189",
-   "combined": true,
-   "file": {
-    "id": 17384820576,
-    "size_in_bytes": 45630248,
-    "expires_at": "2027-01-19T19:44:29Z",
-    "created_at": "2026-12-20T19:44:34Z"
-   }
-  },
-  {
-   "id": 50671240556,
-   "run_number": 594,
-   "head_branch": "team/npc",
-   "head_sha": "1df3a321847c7a8358d3938e59e6ad2b251ce362",
-   "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
-   "created_at": "2026-12-20T19:43:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.189",
-   "combined": false,
-   "file": {
-    "id": 17383744893,
-    "size_in_bytes": 45617347,
-    "expires_at": "2027-01-19T19:43:44Z",
-    "created_at": "2026-12-20T19:43:48Z"
-   }
   }
  ],
- "at": 1797796886686
+ "at": 1797796919628
 }
