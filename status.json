@@ -711,21 +711,7 @@
     "expires_at": "2027-01-19T00:41:51Z",
     "created_at": "2026-12-20T00:41:55Z"
    }
-  },
-  {
-   "id": 50560616446,
-   "run_number": 156,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e73f64fc1ea31a63c66150b75904ef72674e3ad6",
-   "display_title": "Merge pull request #46 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T00:40:39Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797762130200
+ "at": 1797762146187
 }
