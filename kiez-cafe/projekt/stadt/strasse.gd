@@ -83,3 +83,102 @@ static func axle(parent,x,index):
 		g.rod(hub,hub*1.034,.092,BRASS if index%2 else INK)
 	g.finish()
 	return pivot
+
+# Projecting masonry and folded sheet metal. All pieces share the city batches.
+static func roof(g,x,z,s,height,index):
+	var ridge=Vector3(x,height,z+s*6.)
+	var slate=["384953","465357","684338","425652"][index%4]
+	for side in [-1,1]:
+		var tilt=Vector3(-side*.355,0,0)
+		var center=ridge+Vector3(0,1.26,side*3.06)
+		g.box(center,Vector3(11.98,.16,6.66),slate,tilt)
+		for j in 17:
+			g.box(center+Vector3((j-8)*.72,.092,0),Vector3(.034,.051,6.65),"6b7272",tilt)
+		for dx in [-5.95,5.95]:
+			for row in 9:
+				g.box(ridge+Vector3(dx,.26+row*.236,side*(2.85-row*.315)),Vector3(.07,.24,5.72-row*.63),"826756")
+	g.box(ridge+Vector3.UP*2.44,Vector3(12,.21,.23),slate)
+	for dx in [-3.6,2.4]:
+		var stack=ridge+Vector3(dx,1.48,s*1.1)
+		g.box(stack,Vector3(.84,3.16,.65),"885844")
+		g.box(stack+Vector3.UP*1.57,Vector3(1,.17,.81),STONE)
+		for d in [-.19,.19]:
+			g.shape("tube",stack+Vector3(d,1.82,0),Vector3(.27,.38,.27),"ae6546")
+			g.shape("tube",stack+Vector3(d,2.015,0),Vector3(.19,.012,.19),INK)
+
+static func surround(g,x,y,z,s,index):
+	var c=Vector3(x,y,z)
+	var out=Vector3(0,0,-s)
+	for side in [-1,1]:
+		g.box(c+Vector3(.875*side,0,0)+out*.11,Vector3(.115,2.06,.27),STONE)
+		var fold=c+Vector3(.57*side,-.21,0)+out*.162
+		for i in 3:
+			g.box(fold+Vector3(side*.068*i,0,0),Vector3(.061,1.38,.022),"c4b799" if index%3 else "887766")
+	g.box(c+Vector3.UP*1.03+out*.14,Vector3(1.97,.14,.34),STONE)
+	g.box(c+Vector3.UP*1.13+out*.17,Vector3(2.07,.059,.43),"f1e4ce")
+	g.box(c+Vector3.UP*.98+out*.27,Vector3(.21,.26,.18),"c1a684")
+
+static func side_window(g,p,face):
+	var out=Vector3.RIGHT*face
+	g.box(p,Vector3(.14,1.98,1.47),"354854")
+	for side in [-1,1]:
+		g.box(p+out*.08+Vector3(0,0,side*.742),Vector3(.19,2.12,.096),STONE)
+		g.box(p+out*.12+Vector3.UP*side,Vector3(.28,.11,1.74),STONE)
+	g.box(p+out*.105,Vector3(.061,1.94,.05),INK)
+	g.box(p+out*.105+Vector3.UP*.44,Vector3(.06,.054,1.42),INK)
+
+static func goods(g,p,id):
+	match id:
+		0: # Vacuum tin with rolled rims
+			g.shape("tube",p+Vector3.UP*.129,Vector3(.18,.258,.18),"81372b")
+			for h in [.009,.252]:
+				g.shape("tube",p+Vector3.UP*h,Vector3(.185,.017,.185),"dbab63")
+			g.shape("tube",p+Vector3.UP*.13,Vector3(.182,.094,.182),"f0d7ab")
+			for side in [-1,1]:
+				g.shape("ball",p+Vector3(side*.091,.129,0),Vector3(.012,.061,.038),"472c22",Vector3(.45,0,0))
+		1: # Returnable milk bottle
+			g.shape("tube",p+Vector3.UP*.119,Vector3(.145,.238,.145),"fff4d8")
+			g.shape("pot",p+Vector3.UP*.261,Vector3(.145,.064,.145),"fff4d8")
+			g.shape("tube",p+Vector3.UP*.307,Vector3(.092,.044,.092),"fff4d8")
+			for h in [.133,.335]:
+				g.shape("tube",p+Vector3.UP*h,Vector3(.148,.095,.148) if h<.2 else Vector3(.105,.029,.105),"315265")
+		2: # Wrapped puff pastry rolls
+			for i in 3:
+				var at=p+Vector3(0,.054+.092*i,0)
+				g.shape("tube",at,Vector3(.1,.197,.1),"edcf91",Vector3(PI/2,0,0))
+				g.shape("tube",at,Vector3(.104,.125,.104),"336258",Vector3(PI/2,0,0))
+		3:
+			for i in 2:
+				var at=p+Vector3(0,.061+.124*i,0)
+				g.shape("tube",at,Vector3(.184,.118,.184),"e6aa43")
+				g.shape("tube",at,Vector3(.187,.046,.187),"963e4d")
+				g.shape("tube",at+Vector3.UP*.06,Vector3(.139,.005,.139),"ffe9c9")
+
+static func display(g,p,title,tone):
+	# A shallow display cabinet fits inside the existing gondola footprint.
+	g.box(p+Vector3.UP*.87,Vector3(.704,1.73,.19),"b38354")
+	for side in [-1,1]:
+		g.box(p+Vector3(side*.342,.89,-.067),Vector3(.036,1.73,.11),INK)
+	for level in 3:
+		var shelf=p+Vector3(0,.27+.47*level,-.136)
+		g.box(shelf,Vector3(.71,.053,.31),"d1b78c")
+		g.box(shelf+Vector3(0,.067,-.147),Vector3(.708,.081,.017),tone)
+		for j in 3:
+			var at=shelf+Vector3((j-1)*.208,.028,0)
+			match title:
+				"OBSTHOF":
+					for row in 2:
+						var center=at+Vector3(.023*row,.094+row*.152,0)
+						g.ball(center,Vector3(.181,.166,.183),["b63727","ed982c","8ca846"][level])
+						g.rod(center,center+Vector3(.019,.12,0),.012,"513729")
+						g.shape("ball",center+Vector3(.044,.094,0),Vector3(.083,.029,.035),"426735",Vector3(0,0,.39))
+				"RÖSTEREI":
+					goods(g,at,0)
+					g.shape("ball",at+Vector3(0,.13,-.09),Vector3(.045,.071,.015),"582e25",Vector3(0,0,.44))
+				"BACKSTUBE":
+					for layer in 2:
+						var loaf=at+Vector3(0,.074+.13*layer,0)
+						g.ball(loaf,Vector3(.183,.146,.251),"c4742d" if level%2 else "ac592a")
+						for z in [-.06,0,.06]:
+							g.shape("ball",loaf+Vector3(0,.063,z),Vector3(.092,.014,.028),"f1ba6d",Vector3(0,.35,0))
+	g.box(p+Vector3.UP*1.785,Vector3(.77,.082,.5),INK)

@@ -56,12 +56,12 @@ func city():
 				box(13.6,10.3,-.31,3.2,3.4,7.4,"a78266")
 			for j in 4:
 				box(15.7 if annex else x+sign(24-x)*4,2.91+j*3,z,1.01 if annex else 4.41,.2,12,C)
-				for k in 5: box(x + sign(24 - x) * 6, 1.46 + j * 3, z - 4.8 + k * 2.4, 0.12, 1.92, 1.46, "384953")
+				for k in 5: Street.side_window(g,Vector3(x+sign(24-x)*6,1.46+j*3,z-4.8+k*2.4),sign(24-x))
 	for x in [0, 48]:
 		box(x, 5, 40, 12, 10, 12, "9a7261")
 		for j in 3:
 			box(x, 3 + j * 3, 40, 12.35, 0.2, 12, C)
-			for k in 9: box(x + sign(24 - x) * 6, 1.55 + j * 3, 28 + k * 2, 0.18, 2, 1.37, "34454b")
+			for k in 6: Street.side_window(g,Vector3(x+sign(24-x)*6,1.55+j*3,35+k*2),sign(24-x))
 	facade(24, -32, -1, "DEPOT   /   RÖSTEREI", 4)
 	for x in range(7, 42, 2):
 		for z in range(23, 46, 2): box(x, - 0.059, z, 1.99, 0.11, 1.99, "c3b39c" if (x + z) % 4 else "afa592")
@@ -88,6 +88,12 @@ func city():
 	block(24, 31, 5.3, 5.3)
 	for x in [-36,42]:
 		box(x,1.,21.12,2.4,2.,.72,B)
+		for col in 8:
+			Street.goods(g,Vector3(x+(col-3.5)*.274,.41,20.68),0 if x<0 else 1)
+			box(x+(col-3.5)*.274,.186,20.71,.205,.35,.155,"b38354")
+		box(x,.382,20.68,2.4,.062,.295,K)
+		box(x,.855,20.68,2.4,.048,.295,K)
+		box(x,.821,20.66,2.22,.021,.043,"fff4d8",true)
 		box(x,1.51,20.72,2.21,.69,.11,K)
 		signpost("WESTEND   /   BOHNEN" if x<0 else "OSTTOR   /   MILCH",x,1.51,20.63,.148,PI)
 		block(x,21.12,2.4,.72)
@@ -146,7 +152,13 @@ func stall(x, z, title):
 	# Glazed neighbourhood stores, street-facing entrance and central aisle.
 	box(x,3.98,z,9.78,.22,9.55,tone)
 	box(x,3.45,z-4.69,9.76,1.02,.16,tone)
-	signpost(title,x,3.48,z-4.8,.475,PI)
+	box(x,3.48,z-4.79,4.62,.73,.11,"203633")
+	signpost(title,x,3.48,z-4.864,.427,PI)
+	for side in [-1,1]:
+		for i in 12:
+			box(x+side*(2.45+i*.208),3.48,z-4.8,.106,.875,.124,"b38354")
+		box(x+side*2.99,2.965,z-4.86,3.6,.044,.151,"fff3cc",true)
+		box(x+side*3.,.217,z-4.65,3.58,.398,.184,tone)
 	for side in [-1,1]:
 		var edge=x+4.83*side
 		box(edge,1.95,z,.12,3.9,9.4,"dbcbb3")
@@ -158,12 +170,13 @@ func stall(x, z, title):
 		for y in [.12,2.91]: box(pane,y,z-4.65,3.67,.17,.13,K)
 		for col in [1.82,4.35]:
 			var a=x+side*col
-			box(a,.86,z-.12,.62,1.72,4.9,tone)
-			block(a,z-.12,.7,4.92)
+			Street.display(g,Vector3(a,0,z-2.53),title,tone)
+			box(a,.86,z+.025,.62,1.72,4.61,tone)
+			block(a,z-.24,.77,5.17)
 			for level in 4:
 				var y=.21+level*.453
-				box(a,y,z-.12,.85,.047,4.93,C)
-				for k in 19:
+				box(a,y,z+.025,.85,.047,4.64,C)
+				for k in range(1,19):
 					var item=z-2.42+k*.254
 					var id=["OBSTHOF","RÖSTEREI","BACKSTUBE"].find(title)*2+posmod(k/5+level,2)
 					for face in [-1,1]:
@@ -217,7 +230,7 @@ func facade(x, z, s, title, index):
 		box(-9,1.59,5.82,6,3.18,.35,color)
 	else: box(x, h * 1.6, z + s * 6, 11.98, h * 3.2, 12, color)
 	box(x, h * 3.2, z + s * 5.82, 12.14, 0.31, 12.6, "cabeaa")
-	box(x + 2, h * 3.2 + 0.65, z + s * 4, 2.1, 1.3, 2, "767674")
+	Street.roof(g,x,z,s,h*3.2,index)
 	var count = 3 + index % 3
 	for j in h:
 		var y = j * 3.2
@@ -232,10 +245,24 @@ func facade(x, z, s, title, index):
 			box(a, y + 1.47, z - s * 0.17, 0.054, height, 0.06, K)
 			box(a, y + 2.01, z - s * 0.17, w, 0.062, 0.06, K)
 			box(a, y + 1.44 - height * 0.5, z - s * 0.19, w + 0.15, 0.11, 0.39, "cdbfa9")
+			if j>0: Street.surround(g,a,y+1.47,z,s,index+k)
 			if j == 0 and k != 2:
 				for l in 3:
 					box(a, 0.62 + l * 0.48, z - s * 0.24, 2.13, 0.052, 0.23, "5a4332")
-					for m in 7: box(a - 0.88 + m * 0.29, 0.78 + l * 0.48, z - s * 0.23, 0.23, 0.26, 0.159, ["d4ac73", accent, "966543", "f0e2bf"][rng.randi() % 4])
+					for m in 7:
+						var p=Vector3(a-.88+m*.29,.646+l*.48,z-s*.23)
+						var paint=["d4ac73",accent,"966543","f0e2bf"][rng.randi()%4]
+						if "BLUMEN" in title or "FLORISTIK" in title:
+							g.shape("pot",p+Vector3.UP*.086,Vector3(.171,.17,.171),"a85838",Vector3(PI,0,0))
+							g.rod(p+Vector3.UP*.16,p+Vector3.UP*.327,.015,"386448")
+							g.ball(p+Vector3.UP*.32,Vector3(.151,.113,.153),["efb661","c15a67","ffe9c9"][(l+m)%3])
+						elif "KINO" in title or "VINYL" in title:
+							for r in [1.,.4,.09]:
+								g.shape("tube",p+Vector3(0,.141,-s*(1.-r)*.035),Vector3(.269*r,.043,.269*r),K if r==1. else paint if r>.1 else "ffe9c9",Vector3(PI/2,0,0))
+						else:
+							var book_height=.19+.026*posmod(m*7+l,7)
+							g.box(p+Vector3.UP*book_height*.5,Vector3(.214,book_height,.16),paint)
+							g.box(p+Vector3(0,book_height*.72,-s*.081),Vector3(.172,.017,.007),"ffe9c9")
 			elif j > 0 and k % 2 == 1 and index % 2:
 				box(a, y + 0.42, z - s * 0.5, 2.25, 0.17, 1.03, "ad9c84")
 				box(a, y + 1.35, z - s, 2.24, 0.05, 0.05, K)
@@ -380,6 +407,7 @@ func street_details():
 		box(3, y, 6, 18.1, 0.16, 0.48, "d4bf9e")
 		for i in 8:
 			var a = -4.89 + 2.25 * i
+			Street.surround(g,a,y+1.4,6,-1,i)
 			box(a, y + 1.4, 6, 1.58, 2, 0.19, K)
 			box(a, y + 1.4, 6.12, 1.44, 1.86, 0.064, "465b62")
 			box(a, y + 1.4, 6.17, 0.064, 1.86, 0.05, K)
@@ -394,8 +422,10 @@ func street_details():
 			var h = rng.randi_range(5, 11)
 			var x = s * (76 + rng.randf_range(0, 8))
 			box(x, h * 1.6, 14 + i * 11, 12, h * 3.2, 11, "897e71")
+			box(x,h*3.2,14+i*11,12.37,.32,11.02,"cabeaa")
+			box(x+1,h*3.2+.65,14+i*11,3.37,1.3,3.02,"706e69")
 			for j in h:
-				for k in 4: box(x - s * 6, j * 3.2 + 1.54, 10 + i * 11 + k * 2.65, 0.21, 1.94, 1.9, "394c57")
+				for k in 4: Street.side_window(g,Vector3(x-s*6,j*3.2+1.54,10+i*11+k*2.65),-s)
 		for i in range(-9, 10):
 			var x = i * 6
 			if abs(x - 24) < 7: continue
@@ -431,17 +461,50 @@ func supermarket():
 		for j in 10: box(18.5+i,-.008,-20.5-j,.99,.027,.99,"bbb5a2" if (i+j)%2 else "c3c0ae")
 	box(24,4,-25,12.2,.22,10.18,K)
 	box(24,3.38,-20,12.1,1.08,.24,B)
-	signpost("D E P O T    /    SUPERMARKT",24,3.39,-19.855,.354)
+	box(24,3.38,-19.69,8.95,.73,.19,"234c43")
+	signpost("D E P O T    /    SUPERMARKT",24,3.39,-19.58,.354)
 	box(24,1.96,-29.89,12,3.93,.19,B)
 	for side in [-1,1]:
 		var edge=24+side*5.96
 		box(edge,1.98,-25,.14,4,10,C)
 		block(edge,-25,.14,10)
+		for y in [.16,2.28,3.48]:
+			box(edge-side*.092,y,-25,.085,.24,9.95,"234c43")
+		for i in 12:
+			box(edge-side*.103,1.2,-20.47-i*.81,.095,2.12,.059,"b38354")
+		for i in 3:
+			var z=-21.85-i*3.1
+			box(edge-side*.118,2.88,z,.09,.91,2.63,"234c43")
+			signpost(["FRISCHE","AUS DER REGION","FEINKOST"][i],edge-side*.177,2.87,z,.211,-side*PI/2)
+		for i in 20:
+			box(24+side*(1.79+i*.2),1.09,-29.754,.125,2.15,.087,"b38354")
 		glass(24+side*3.59,1.42,-20,4.76,2.84,.045)
 		block(24+side*3.59,-20,4.76,.08)
 		for j in 4: pole(24+side*(1.2+j*1.58),1.42,-20,.086,2.84,K)
+		# Slatted soffit and illuminated shopfront
+		for i in 16:
+			box(24+side*(1.34+.29*i),3.37,-19.85,.108,.97,.14,"b38354")
+		box(24+side*3.55,2.89,-19.8,4.85,.048,.12,"ffe6b4",true)
+		box(24+side*3.58,.22,-20,4.73,.44,.17,K)
+		for y in [.49,2.71]: box(24+side*3.58,y,-20,4.75,.058,.103,"cb9351")
 		for col in [2.05,4.9]:
 			var a=24+side*col
+			var section_name=("MOLKEREI" if side<0 else "BACKSTUBE") if col<3 else ("KAFFEE" if side<0 else "FEINKOST")
+			box(a,2.32,-22,.99,.32,.076,"234c43")
+			signpost(section_name,a,2.32,-21.95,.104)
+			for offset in [-.32,.32]: pole(a+offset,3.18,-22,.019,1.43,"b4c1be")
+			# End display with real shelves, edging and stock
+			box(a,.91,-21.96,.79,1.79,.075,"b38354")
+			for level in 4:
+				var sy=.112+level*.449
+				box(a,sy,-21.81,.82,.055,.325,K)
+				box(a,sy+.067,-21.65,.82,.04,.019,"cb9351")
+				box(a,sy+.41,-21.8,.74,.018,.033,"ffe7bf",true)
+				box(a,sy,-21.638,.51,.077,.022,"fff3d3")
+				signpost(["Espresso   4 €","Milch   3 €","Teig   4 €","Käse   5 €"][level],a,sy,-21.624,.055,0,"233238")
+				for n in 3: Street.goods(g,Vector3(a+(n-1)*.243,sy+.029,-21.81),level)
+			box(a,1.875,-21.81,.84,.09,.38,"234c43")
+			block(a,-21.82,.82,.36)
 			for face in [-1,1]:
 				for end in [-27.52,-22.]:
 					box(a+.391*face,.916,end,.049,1.815,.068,"b4c1be")
@@ -463,7 +526,9 @@ func supermarket():
 					for face in [-1,1]:
 						var u=a+face*.34
 						var rot=Vector3(0,face*PI/2,0)
-						if id>=2:
+						if k>=14:
+							Street.goods(g,Vector3(u,y+.028,z),j)
+						elif id>=2:
 							g.shape("bag"+str(id),Vector3(u,y+.028,z),Vector3(.207,.351,.156),"ffffff",rot)
 						else:
 							box(u,y+.188,z,.151,.32,.161,"e8e4d7")
@@ -499,6 +564,17 @@ func supermarket():
 	pole(24,1.18,-28.39,.063,.27,K)
 	signpost("EINKAUF",24,1.41,-28.35,.088)
 	signpost("KASSE    /    ABHOLUNG",24,2.55,-29.77,.189)
+	for i in 17:
+		box(22.5+i*.185,.536,-27.984,.127,.94,.06,"b38354")
+	box(24,.96,-27.94,3.16,.038,.052,"ffe6b4",true)
+	for i in 5:
+		var x=19.6+i*2.2
+		box(x,3.79,-24.94,.37,.11,8.69,"6b7272")
+		box(x,3.727,-24.94,.31,.026,8.61,"fff3d3",true)
+	for x in [22.48,25.52]:
+		pole(x,3.07,-28.36,.026,1.73,K)
+		g.shape("pot",Vector3(x,2.15,-28.36),Vector3(.51,.29,.51),"336258")
+		g.ball(Vector3(x,2.,-28.36),Vector3(.36,.086,.36),"ffe6b4",true)
 	lamp(24,3.11,-28.11,1.5,5)
 
 func street_lighting():
