@@ -62,6 +62,8 @@ static func build(shop):
 			for i in 8:
 				var pos=p+Vector3((i-3.5)*.258,y+.035,-.146+.027*sin(j+i))
 				display.multimesh.set_instance_transform(j*8+i,Transform3D(Basis(Vector3.UP,PI+.05*sin(i)),pos)*pivot)
+		display.visibility_range_end=23.
+		display.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		shop.add_child(display)
 		a.box(p+Vector3(0,2.193,0),Vector3(2.29,.49,.79),tone)
 		shop.label(shop.title(104+k)+"\n%d €"%shop.cost(104+k),p+Vector3(0,2.193,-.408),.119)
