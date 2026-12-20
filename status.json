@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50659143566,
+   "run_number": 549,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "984c9814bef2f2ca9279178d01fe96d4dd195ecf",
+   "display_title": "Merge pull request #151 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T17:50:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50659094213,
    "run_number": 548,
    "head_branch": "team/interface",
@@ -61,12 +75,42 @@
    "head_sha": "bd1382f3639aad701f9c468381d775f54c436b48",
    "display_title": "Merge pull request #149 from kenjiicefn/team/laden",
    "created_at": "2026-12-20T17:48:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.141",
+   "combined": true,
+   "file": {
+    "id": 17379955006,
+    "size_in_bytes": 45602847,
+    "expires_at": "2027-01-19T17:50:09Z",
+    "created_at": "2026-12-20T17:50:14Z"
+   }
+  },
+  {
+   "id": 50658989777,
+   "run_number": 546,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bd1382f3639aad701f9c468381d775f54c436b48",
+   "display_title": "Merge pull request #149 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T17:48:50Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.141",
+   "combined": false,
+   "file": {
+    "id": 17379630598,
+    "size_in_bytes": 45601506,
+    "expires_at": "2027-01-19T17:49:41Z",
+    "created_at": "2026-12-20T17:49:45Z"
+   }
   },
   {
    "id": 50658969177,
@@ -635,29 +679,7 @@
     "expires_at": "2027-01-19T17:41:33Z",
     "created_at": "2026-12-20T17:41:37Z"
    }
-  },
-  {
-   "id": 50658122243,
-   "run_number": 525,
-   "head_branch": "team/kern",
-   "head_sha": "0fe9db9fe26b194c3400501e03a44d5d66480555",
-   "display_title": "Standardrechte, Gastentfernung und zwölf löschbare Speicherplätze",
-   "created_at": "2026-12-20T17:40:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.120",
-   "combined": true,
-   "file": {
-    "id": 17378723425,
-    "size_in_bytes": 45595956,
-    "expires_at": "2027-01-19T17:41:46Z",
-    "created_at": "2026-12-20T17:41:49Z"
-   }
   }
  ],
- "at": 1797789012716
+ "at": 1797789034532
 }
