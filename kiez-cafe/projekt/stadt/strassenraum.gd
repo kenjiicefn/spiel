@@ -246,7 +246,7 @@ func stall(x, z, title):
 		box(x+k,.006,z,.009,.002,9.33,"a49178")
 		box(x,.006,z+k,9.6,.002,.009,"a49178")
 	Interior.market(g,x,z,tone)
-	register(x,1.042,z+2.86,-1)
+	market_register(x,1.042,z+2.86,-1)
 	for i in 3: Street.goods(g,Vector3(x+.61+i*.38,1.085,z+2.86),i)
 
 	box(x,.49,z+2.86,3.95,.98,.89,tone)
@@ -638,7 +638,7 @@ func supermarket():
 	pole(24,1.18,-28.39,.063,.27,K)
 	signpost("EINKAUF",24,1.41,-28.35,.088)
 	signpost("KASSE    /    ABHOLUNG",24,2.55,-29.77,.189)
-	register(24,1.071,-28.41,1)
+	market_register(24,1.071,-28.41,1)
 	var studio=preload("res://ausbau/wohnstudio.gd")
 	for i in 4:
 		var id=[7,8,11,9][i]
@@ -682,7 +682,7 @@ func street_lighting():
 		add_child(light)
 		lights.append(light)
 
-func register(x,y,z,face):
+func market_register(x,y,z,face):
 	# Batch the scanner, receipt printer and payment pad into the static shop mesh.
 	var u=x+face*.925
 	var m=preload("res://produkte/barista.gd").new(g.holder)
