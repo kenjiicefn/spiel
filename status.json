@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 50645696474,
+   "run_number": 468,
+   "head_branch": "team/interface",
+   "head_sha": "bcb793acebd12b2816ee50da772651e259ca853b",
+   "display_title": "Lagerbelegung, Restmengen und echte Kaufpreise im Büro und Supermarkt",
+   "created_at": "2026-12-20T15:44:48Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50645692316,
+   "run_number": 467,
+   "head_branch": "team/interface",
+   "head_sha": "bcb793acebd12b2816ee50da772651e259ca853b",
+   "display_title": "Lagerbelegung, Restmengen und echte Kaufpreise im Büro und Supermarkt",
+   "created_at": "2026-12-20T15:44:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50645688215,
+   "run_number": 466,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "6e32e7298dc148b88ea70a2ceacef9d8d093a19f",
+   "display_title": "Merge pull request #128 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T15:44:43Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50645618790,
    "run_number": 465,
    "head_branch": "team/kern",
@@ -47,12 +89,20 @@
    "head_sha": "05dc6d221f2c29578d6fc598d9b914b23a4a4f55",
    "display_title": "Warenkorbtest auf aktualisierten Käsepreis abstimmen",
    "created_at": "2026-12-20T15:44:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.59",
+   "combined": true,
+   "file": {
+    "id": 17373677479,
+    "size_in_bytes": 45552253,
+    "expires_at": "2027-01-19T15:44:57Z",
+    "created_at": "2026-12-20T15:45:00Z"
+   }
   },
   {
    "id": 50645524935,
@@ -673,65 +723,7 @@
     "expires_at": "2027-01-19T15:32:53Z",
     "created_at": "2026-12-20T15:32:57Z"
    }
-  },
-  {
-   "id": 50644072097,
-   "run_number": 442,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "55e314c7eb02162aadac2e22a95de5b9ec61ee1f",
-   "display_title": "Merge pull request #122 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T15:29:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.37",
-   "combined": true,
-   "file": {
-    "id": 17372882810,
-    "size_in_bytes": 45536319,
-    "expires_at": "2027-01-19T15:31:31Z",
-    "created_at": "2026-12-20T15:31:36Z"
-   }
-  },
-  {
-   "id": 50644072097,
-   "run_number": 442,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "55e314c7eb02162aadac2e22a95de5b9ec61ee1f",
-   "display_title": "Merge pull request #122 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T15:29:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.37",
-   "combined": false,
-   "file": {
-    "id": 17372463838,
-    "size_in_bytes": 45535876,
-    "expires_at": "2027-01-19T15:30:32Z",
-    "created_at": "2026-12-20T15:30:35Z"
-   }
-  },
-  {
-   "id": 50644041061,
-   "run_number": 441,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6b74efb505c94a674f1d10f39a207b3483983caf",
-   "display_title": "Merge pull request #121 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T15:29:31Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797781479289
+ "at": 1797781512275
 }
