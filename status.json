@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 50619618827,
+   "run_number": 248,
+   "head_branch": "team/npc",
+   "head_sha": "1f835173078a772dea8a38a66ffac735938e482b",
+   "display_title": "3D-Team nach Dienstplan ein- und ausblenden",
+   "created_at": "2026-12-20T11:32:41Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619616214,
+   "run_number": 247,
+   "head_branch": "team/spielsystem",
+   "head_sha": "d68bf79766ef760f69660a43b9f5372bb1323b36",
+   "display_title": "Dienstzeiten und Lieferabschluss bei Schichtwechsel",
+   "created_at": "2026-12-20T11:32:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619610102,
+   "run_number": 246,
+   "head_branch": "team/spielsystem",
+   "head_sha": "d68bf79766ef760f69660a43b9f5372bb1323b36",
+   "display_title": "Dienstzeiten und Lieferabschluss bei Schichtwechsel",
+   "created_at": "2026-12-20T11:32:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50619569806,
    "run_number": 245,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "b2b61a7cad646ef56d8f51b581ff3dff51f1c452",
    "display_title": "Merge pull request #74 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T11:32:12Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,8 +117,8 @@
    "head_sha": "756035ba08ed81829aa848db6b1f976379375196",
    "display_title": "Merge pull request #71 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T11:31:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -89,8 +131,8 @@
    "head_sha": "feea3488d7b95756fe59e0f16c681176e96bf44f",
    "display_title": "Merge pull request #70 from kenjiicefn/team/produkte",
    "created_at": "2026-12-20T11:31:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -131,8 +173,8 @@
    "head_sha": "52d73cc35f745cf5612101a7466c7af95f339f5a",
    "display_title": "Merge pull request #68 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T11:30:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -704,49 +746,7 @@
     "expires_at": "2027-01-19T11:25:38Z",
     "created_at": "2026-12-20T11:25:42Z"
    }
-  },
-  {
-   "id": 50616190688,
-   "run_number": 219,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e7e66e01727e9b65fffbaf0c89764093f1c16d7f",
-   "display_title": "Merge pull request #66 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T10:57:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17361299351,
-    "size_in_bytes": 45424554,
-    "expires_at": "2027-01-19T10:58:17Z",
-    "created_at": "2026-12-20T10:58:21Z"
-   }
-  },
-  {
-   "id": 50616190688,
-   "run_number": 219,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e7e66e01727e9b65fffbaf0c89764093f1c16d7f",
-   "display_title": "Merge pull request #66 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T10:57:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17362227051,
-    "size_in_bytes": 45424112,
-    "expires_at": "2027-01-19T10:58:17Z",
-    "created_at": "2026-12-20T10:58:21Z"
-   }
   }
  ],
- "at": 1797766335388
+ "at": 1797766365898
 }
