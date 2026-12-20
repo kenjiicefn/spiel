@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 50669938115,
+   "run_number": 584,
+   "head_branch": "team/laden",
+   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
+   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T19:30:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50669932843,
+   "run_number": 583,
+   "head_branch": "team/kern",
+   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
+   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T19:30:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50669927697,
+   "run_number": 582,
+   "head_branch": "team/ausbau",
+   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
+   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T19:30:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50669709328,
    "run_number": 581,
    "head_branch": "team/stadt",
@@ -77,12 +119,20 @@
    "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
    "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T19:28:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.174",
+   "combined": true,
+   "file": {
+    "id": 17383432578,
+    "size_in_bytes": 45613981,
+    "expires_at": "2027-01-19T19:30:39Z",
+    "created_at": "2026-12-20T19:30:43Z"
+   }
   },
   {
    "id": 50669698087,
@@ -699,73 +749,7 @@
     "expires_at": "2027-01-19T18:01:10Z",
     "created_at": "2026-12-20T18:01:14Z"
    }
-  },
-  {
-   "id": 50660037928,
-   "run_number": 561,
-   "head_branch": "team/kern",
-   "head_sha": "cb45bdbfecf70abe942b349ceac272a5da0e4d4c",
-   "display_title": "Koop-Bewegung an Wänden absichern und Hilfe über F2 ermöglichen",
-   "created_at": "2026-12-20T17:58:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.156",
-   "combined": true,
-   "file": {
-    "id": 17379751580,
-    "size_in_bytes": 45606628,
-    "expires_at": "2027-01-19T18:00:10Z",
-    "created_at": "2026-12-20T18:00:15Z"
-   }
-  },
-  {
-   "id": 50660037928,
-   "run_number": 561,
-   "head_branch": "team/kern",
-   "head_sha": "cb45bdbfecf70abe942b349ceac272a5da0e4d4c",
-   "display_title": "Koop-Bewegung an Wänden absichern und Hilfe über F2 ermöglichen",
-   "created_at": "2026-12-20T17:58:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.156",
-   "combined": false,
-   "file": {
-    "id": 17379618066,
-    "size_in_bytes": 45606184,
-    "expires_at": "2027-01-19T17:59:40Z",
-    "created_at": "2026-12-20T17:59:44Z"
-   }
-  },
-  {
-   "id": 50660033475,
-   "run_number": 560,
-   "head_branch": "team/kern",
-   "head_sha": "cb45bdbfecf70abe942b349ceac272a5da0e4d4c",
-   "display_title": "Koop-Bewegung an Wänden absichern und Hilfe über F2 ermöglichen",
-   "created_at": "2026-12-20T17:58:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.155",
-   "combined": true,
-   "file": {
-    "id": 17379527034,
-    "size_in_bytes": 45606627,
-    "expires_at": "2027-01-19T18:00:00Z",
-    "created_at": "2026-12-20T18:00:04Z"
-   }
   }
  ],
- "at": 1797795040079
+ "at": 1797795060468
 }
