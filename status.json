@@ -75,12 +75,20 @@
    "head_sha": "e6c5edfcbd60787feae4a6581452928c83f038d3",
    "display_title": "Baumenüs, Lieferanten und Viertel für das Team öffnen",
    "created_at": "2026-12-20T17:52:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.150",
+   "combined": true,
+   "file": {
+    "id": 17379396639,
+    "size_in_bytes": 45606092,
+    "expires_at": "2027-01-19T17:53:29Z",
+    "created_at": "2026-12-20T17:53:32Z"
+   }
   },
   {
    "id": 50659294738,
@@ -719,5 +727,5 @@
    "common": true
   }
  ],
- "at": 1797789204330
+ "at": 1797789216900
 }
