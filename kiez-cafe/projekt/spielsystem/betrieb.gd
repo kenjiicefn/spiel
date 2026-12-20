@@ -408,6 +408,7 @@ func action(s, i, actor = 1):
 		return upgrade[1] + " eingerichtet"
 	return "Unbekannte Aktion"
 func advance(s, dt):
+	preload("res://spielsystem/tischruhe.gd").check(game.get_ref(),s)
 	preload("res://spielsystem/winter.gd").advance(s)
 	var g = game.get_ref()
 	var w = g.wanted()
