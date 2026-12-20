@@ -5,6 +5,7 @@ const Studio=preload("res://ausbau/wohnstudio.gd")
 const Plan=preload("res://ausbau/ausbau.gd")
 const Shop=preload("res://spielsystem/sortiment.gd")
 const HEIGHT=[1.65,1.58,.99,1.53,1.79,.98,1.,1.,1.,1.]
+var history=[]
 var active=false
 var extras=[]
 var held=-1
@@ -154,6 +155,8 @@ static func extent_for(type,turn):
 		15: half=Vector2(.88,.52)
 		16: half=Vector2(1.19,.9)
 		17: half=Vector2(.49,.49)
+		19,20,21: half=Vector2(.91,.26)
+		22: half=Vector2(.83,.46)
 	return Vector2(half.y,half.x) if turn%2 else half
 
 func access_free(g,spot):
@@ -175,7 +178,7 @@ func validate(g):
 	if !upstairs and (g.pos.y>6 or g.pos.y< -4.7 or g.pos.x< -6 or g.pos.x>(12 if g.state.level else 6)):
 		return "Geh in den Gastraum"
 	var type=g.state.extra[held-10][0] if held>=10 else mini(6,held)
-	var small=type not in [6,15,16,17]
+	var small=type not in [6,15,16,17,19,20,21,22]
 	var bounds=extent_for(type,turns)
 	if point.x-bounds.x< -2.45 and abs(point.y-2.85)<bounds.y+.64: return "Zugang zum Gäste-WC freihalten"
 	var front=Lounge.customer([type,point,turns])
@@ -262,6 +265,7 @@ func place(g):
 		g.message(reason)
 		return
 	if held>=10:
+		remember(g)
 		if !g.state.has("finishes"): g.state.finishes={}
 		g.state.finishes[str(held-10)]=finish_id
 		g.state.extra[held-10][1]=point
@@ -283,7 +287,8 @@ func handle(g,e):
 	if e is InputEventMouseMotion: return false
 	var key=e.keycode if e is InputEventKey and e.pressed and !e.echo else 0
 	var mouse=e.button_index if e is InputEventMouseButton and e.pressed else 0
-	if key in [KEY_ESCAPE,KEY_B] or mouse==MOUSE_BUTTON_RIGHT:
+	if key==KEY_Z and held<0: undo(g)
+	elif key in [KEY_ESCAPE,KEY_B] or mouse==MOUSE_BUTTON_RIGHT:
 		finish(g)
 	elif key==KEY_TAB:
 		finish(g)
@@ -305,6 +310,7 @@ func handle(g,e):
 			stain(mini,finish_id)
 			g.message("Oberfläche: "+finish_name())
 		elif key==KEY_X and held>=10:
+			remember(g)
 			g.state.extra[held-10][1]=null
 			finish(g)
 			active=true
@@ -367,7 +373,11 @@ func sync_extra(g,force=false):
 			g.guests.angles[j]=node.rotation.y
 			g.guests.dishes[j].position=node.position+Vector3(0,.785,-.29).rotated(Vector3.UP,node.rotation.y)
 		var rect=Rect2(point2-bounds,bounds*2)
-		g.city.extra_bounds.append(rect)
+		if type==21:
+			for side in [-1,1]:
+				var post=point2+Vector2(.75*side,0).rotated(-entry[2]*PI/2.)
+				g.city.extra_bounds.append(Rect2(post-Vector2.ONE*.22,Vector2.ONE*.44))
+		else: g.city.extra_bounds.append(rect)
 		if g.city.has_method("station_point") and type in [6,7,13,15,16,17,18]:
 			g.city.portable[rect]=.56 if type in [13,17,18] else .92
 
@@ -395,7 +405,64 @@ func buy(g,type):
 	if type==14 and preload("res://ausbau/progress.gd").rank(s)<Lounge.LEVEL: return
 	if !g.host or n>=limit(s) or s.money<price(type): return
 	g.biz.charge(s,price(type))
-	s.extra.append([type,null,0,11+n if type==6 else -1])
+	var seat=-1
+	if type==6:
+		seat=11
+		for j in range(11,15):
+			if !s.extra.any(func(item): return item[0]==6 and item[3]==j):
+				seat=j
+				break
+	s.extra.append([type,null,0,seat])
 	sync_extra(g)
+	g.save()
+	g.screens.refresh()
+
+func remember(g):
+	history.push_back([g.state.extra,held-10,g.state.extra[held-10].duplicate(),g.state.get("finishes",{}).get(str(held-10),0)])
+	if history.size()>12: history.pop_front()
+
+func undo(g):
+	if !g.host or history.is_empty(): return
+	var op=history.back()
+	if !is_same(op[0],g.state.extra):
+		history.clear()
+		return
+	var entry=op[2]
+	var id=op[1]
+	if entry[0]==6 and g.state.tables[entry[3]]>=0:
+		g.message("Tisch noch belegt")
+		return
+	if entry[1]!=null:
+		held=id+10
+		turns=entry[2]
+		point=entry[1]
+		var error=validate(g)
+		held=-1
+		if error!="":
+			g.message(error)
+			return
+	history.pop_back()
+	g.state.extra[id]=entry
+	if !g.state.has("finishes"): g.state.finishes={}
+	g.state.finishes[str(id)]=op[3]
+	sync_extra(g,true)
+	g.save()
+	g.message("Letzte Änderung zurückgenommen")
+
+func sell_stored(g,k):
+	var s=g.state
+	if !g.host or active or k<0 or k>=s.extra.size(): return
+	var item=s.extra[k]
+	if item[1]!=null or (item[0]==6 and s.tables[item[3]]>=0): return
+	var value=floori(price(item[0])*.55)
+	s.money+=value
+	s.sales+=value
+	s.cash+=value
+	s.extra.remove_at(k)
+	if s.has("finishes"):
+		for j in range(k,s.extra.size()): s.finishes[str(j)]=s.finishes.get(str(j+1),0)
+		s.finishes.erase(str(s.extra.size()))
+	history.clear()
+	sync_extra(g,true)
 	g.save()
 	g.screens.refresh()

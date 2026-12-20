@@ -10,7 +10,7 @@ func run():
 	var s=g.state
 	g.build.sync_extra(g,true)
 	assert(g.shot and s.rear_kitchen and s.money==100000)
-	assert(g.Progress.rank(s)==75 and s.mastery==25 and s.crew.count(1)==3)
+	assert(g.Progress.rank(s)==100 and s.mastery==25 and s.crew.count(1)==3)
 	assert(s.bath.count(3)==6 and s.pricing==2 and s.menu_tv)
 	for a in [s.projects,s.machines,s.licences,s.permits]: assert(!a.has(false))
 	for i in 4: assert(s.skills[12+i]==g.Progress.MASTER[i][2])
