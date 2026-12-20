@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50644481195,
+   "run_number": 447,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1a73cb2f87483f634f41fd055306c37a7cf76ff0",
+   "display_title": "Merge pull request #123 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T15:33:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50644317316,
    "run_number": 446,
    "head_branch": "team/npc",
    "head_sha": "4ebbc0339888f4655535fac50b00fa8ef98d5561",
    "display_title": "Nach dem Brühen die richtige Anzahl gefüllter Tassen zeigen",
    "created_at": "2026-12-20T15:31:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.41",
+   "combined": true,
+   "file": {
+    "id": 17373507487,
+    "size_in_bytes": 45536567,
+    "expires_at": "2027-01-19T15:33:08Z",
+    "created_at": "2026-12-20T15:33:12Z"
+   }
+  },
+  {
+   "id": 50644317316,
+   "run_number": 446,
+   "head_branch": "team/npc",
+   "head_sha": "4ebbc0339888f4655535fac50b00fa8ef98d5561",
+   "display_title": "Nach dem Brühen die richtige Anzahl gefüllter Tassen zeigen",
+   "created_at": "2026-12-20T15:31:54Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.41",
+   "combined": false,
+   "file": {
+    "id": 17373117745,
+    "size_in_bytes": 45535937,
+    "expires_at": "2027-01-19T15:32:51Z",
+    "created_at": "2026-12-20T15:32:54Z"
+   }
   },
   {
    "id": 50644311745,
@@ -735,5 +779,5 @@
    }
   }
  ],
- "at": 1797780793468
+ "at": 1797780807733
 }
