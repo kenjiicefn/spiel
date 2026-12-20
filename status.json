@@ -5,9 +5,26 @@
   },
   {
    "ref": "refs/heads/team/laden"
+  },
+  {
+   "ref": "refs/heads/team/npc"
   }
  ],
  "runs": [
+  {
+   "id": 50557095045,
+   "run_number": 105,
+   "head_branch": "team/npc",
+   "head_sha": "6378c0158f061e7d03a2a83ad8beeb8494c03297",
+   "display_title": "Merge pull request #33 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T00:03:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50556468204,
    "run_number": 104,
@@ -511,21 +528,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50554548433,
-   "run_number": 84,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c310eaaaaf3c1bc191b1d71de19fc3230532524f",
-   "display_title": "Merge pull request #25 from kenjiicefn/team/laden",
-   "created_at": "2026-12-19T23:35:50Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797724716286
+ "at": 1797725001358
 }
