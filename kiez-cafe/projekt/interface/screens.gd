@@ -824,7 +824,7 @@ func projects():
 		var off=!g.can_manage(4) or s.permits[i] or s.day<plan[2] or s.money<plan[3] or P.points(s)<1
 		btn("Aktiv" if s.permits[i] else "Tag %d   ·   1 Punkt + %d €"%[plan[2],plan[3]],x+24,y+145,356,49,g.send.bind(72+i),GREEN,18,off)
 func layout():
-	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert Zusatzmöbel und das Lagerregal ein.")
+	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert Tische, Pflanzen, Tafel, Regal und Zusatzmöbel ein.")
 	tab("Wohnstudio",1105,148,235,45,"atelier",GOLD)
 	var extended=g.city.has_method("sync_fixed") and g.build.has_method("fixed_span")
 	for j in (11 if extended else 4):
@@ -835,14 +835,18 @@ func layout():
 		var taken=open and g.build.occupied(g.state,id)
 		box(x,y,300,101,PAPER)
 		txt(["Gastraum","Anbau","Terrasse"][int(j/4)]+"   ·   Tisch %02d"%(j+1),x+14,y+3,270,38,19)
-		btn("Gesperrt" if !open else ("Belegt" if taken else "Versetzen"),x+14,y+44,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.can_manage(4))
+		btn("Gesperrt" if !open else ("Belegt" if taken else ("Aus Inventar nehmen" if g.state.get("fixtures",{}).has(20000+id) else "Versetzen")),x+14,y+44,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.can_manage(4))
 	if !extended: return
 	var stored=g.state.get("fixtures",{}).get(13,[true])[0]==null
 	for i in 3:
 		var x=94+420*i
 		box(x,596,403,116,PAPER)
 		txt(["Theke   ·   Servicezone","Tafel / TV   ·   Decke","Regal   ·   Lager"][i],x+16,605,371,36,19)
-		btn("Aus Inventar nehmen" if stored and i==2 else "Versetzen",x+16,650,371,46,g.build.begin.bind(g,10011+i),GREEN,17,!g.can_manage(4))
+		btn("Aus Inventar nehmen" if (stored and i==2) or (i==1 and g.state.get("fixtures",{}).has(30012)) else "Versetzen",x+16,650,371,46,g.build.begin.bind(g,10011+i),GREEN,17,!g.can_manage(4))
+
+	for k in g.city.pots.size():
+		var label="Holen" if g.state.get("fixtures",{}).has(30014+k) else "Versetzen"
+		btn("Pflanze %d · %s"%[k+1,label],94+252*k,722,241,42,g.build.begin.bind(g,10014+k),GREEN,16,!g.can_manage(4))
 
 const Shop=preload("res://spielsystem/sortiment.gd")
 var selected_decor=0
@@ -1313,7 +1317,7 @@ func furniture_page(index):
 
 var collection=0
 func next_collection():
-	collection=(collection+1)%4
+	collection=(collection+1)%(5 if g.build.Studio.ITEMS.size()>19 else 4)
 	refresh()
 
 func open_showroom():
@@ -1329,11 +1333,11 @@ func furniture_store():
 	tab("Zurück",1100,87,220,49,"atelier",INK)
 	txt("Zusatzmöbel je Modell  ·  +1 alle vier Level, maximal vier",100,153,700,34,18,SOFT)
 	txt("Dein Inventar",837,153,440,34,20)
-	btn(["Design  ›","Lounge  ›","Raumbau  ›","Klassik  ›"][collection],555,88,201,49,next_collection,GREEN,19)
+	btn(["Design  ›","Lounge  ›","Raumbau  ›","Werkstatt  ›","Klassik  ›"][collection],555,88,201,49,next_collection,GREEN,19)
 	if collection==2:
 		txt("Ab Level 30   ·   Zwei Bestellseiten je Gerät im Erdgeschoss.\nZwei Monitore zeigen die Nummern bis zur Abholung.",100,575,663,96,19,GREEN,0,true)
 	for row in 7:
-		var i=row+(19 if collection==3 else collection*7)
+		var i=row+(26 if collection==4 else (19 if collection==3 else collection*7))
 		if i>=7+b.Studio.ITEMS.size() or (collection==2 and i>=19): break
 		var locked=i==14 and P.rank(s)<g.Lounge.LEVEL
 		var y=204+row*71
@@ -1394,7 +1398,7 @@ func permissions():
 		for j in 3:
 			var flag=1<<j
 			var allowed=g.allowed_role(peer,flag)
-			var title=["Einkauf","Personal","Bauen"][j]
+			var title=["Einkauf","Personal","Bauen & Scanner"][j]
 			btn(title+(" · an" if allowed else " · aus"),409+j*221,y+10,213,48,g.toggle_role.bind(peer,flag),GREEN if allowed else INK,18,!g.host)
 		if g.host: btn("Bestätigen?" if removing==peer else "Entfernen",1080,y+10,236,48,remove_peer.bind(peer),GOLD,17)
 		row+=1
