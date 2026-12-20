@@ -9,6 +9,20 @@
  ],
  "runs": [
   {
+   "id": 50674000599,
+   "run_number": 627,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d1f03fe4d0e6f3004a02ceec36a9c5b3026e940b",
+   "display_title": "Merge pull request #170 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T20:09:57Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50673828340,
    "run_number": 626,
    "head_branch": "team/interface",
@@ -435,51 +449,7 @@
     "expires_at": "2027-01-19T19:54:12Z",
     "created_at": "2026-12-20T19:54:16Z"
    }
-  },
-  {
-   "id": 50672257206,
-   "run_number": 609,
-   "head_branch": "team/interface",
-   "head_sha": "aee5f1eaea43fbe6f34257a39d42a8186b642257",
-   "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
-   "created_at": "2026-12-20T19:53:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.204",
-   "combined": true,
-   "file": {
-    "id": 17384703005,
-    "size_in_bytes": 45644822,
-    "expires_at": "2027-01-19T19:54:48Z",
-    "created_at": "2026-12-20T19:54:52Z"
-   }
-  },
-  {
-   "id": 50672257206,
-   "run_number": 609,
-   "head_branch": "team/interface",
-   "head_sha": "aee5f1eaea43fbe6f34257a39d42a8186b642257",
-   "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
-   "created_at": "2026-12-20T19:53:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.204",
-   "combined": false,
-   "file": {
-    "id": 17384941029,
-    "size_in_bytes": 45616979,
-    "expires_at": "2027-01-19T19:54:25Z",
-    "created_at": "2026-12-20T19:54:36Z"
-   }
   }
  ],
- "at": 1797797393770
+ "at": 1797797423275
 }
