@@ -80,7 +80,8 @@ static func step(g,s,dt):
 	s.care_until=s.time+1.
 
 static func idle(g,s,dt):
-	var target=Vector2(9.5,-11.45) if s.get("break_room",0)>0 else HOME
+	var lounge=Vector2(9.5,-11.45)
+	var target=lounge if s.get("break_room",0)>0 and g.city.get("lounge_room")!=null and g.city.allowed(lounge) else HOME
 	if s.care_pos.is_equal_approx(target):
 		s.care_path=[]
 		return

@@ -30,7 +30,7 @@ func run():
 	g.start(false)
 	assert(g.state.winter.sold==total)
 	g.Service.admin(g)
-	assert(g.state.winter.recipes==1023 and g.state.winter.fit==511)
+	assert(g.state.winter.recipes==(1<<W.MENU.size())-1 and g.state.winter.fit==511)
 	print("WINTER OK ",total)
 	g.sound.stop_audio()
 	g.queue_free()

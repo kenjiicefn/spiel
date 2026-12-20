@@ -1,5 +1,6 @@
 extends RefCounted
 const Ausbau=preload("res://ausbau/ausbau.gd")
+const Goal=preload("res://spielsystem/schichtziel.gd")
 const Service=preload("res://spielsystem/service.gd")
 
 const RangeShop=preload("res://spielsystem/sortiment.gd")
@@ -57,6 +58,9 @@ func wage(s, i, cost):
 	s.strain[i]+=1
 func unit_price(i):
 	return M.unit(game.get_ref().state,i,PACKS[i][1])
+func delivery_fee(subtotal):
+	return 2 if subtotal>0 and subtotal<20 else 0
+
 func quote(cart):
 	var pack=["Sammelbestellung",0,[0,0,0,0]]
 	for i in cart.size():
@@ -73,6 +77,7 @@ func request(s,index,cart=[]):
 	var pack=quote(cart) if cart.size() else [PACKS[index][0],unit_price(index),PACKS[index][2]]
 	if s.supplier==1 and pack[2].reduce(func(n,v): return n+v,0)<20: return "Großlager · mindestens 20 Einheiten"
 	if pack[1]<=0: return "Warenkorb leer"
+	pack[1]+=delivery_fee(pack[1])
 	if s.money < pack[1]: return "Nicht genug Geld für diese Bestellung"
 	charge(s, pack[1])
 	s.shipment = index
@@ -153,6 +158,13 @@ func income(s, w):
 	return int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+2*int(M.has_site(s,5))+floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
+func guest_card(s,index):
+	var record=M.Regulars.card(s,index)
+	return {"name":M.Regulars.NAMES[index],"visits":record[0],"stamps":record[1],"item":s.regulars.get(index,-1)}
+
+func shift_goal(s):
+	return Goal.summary(s)
+
 func sell(s, auto, card=false, kiosk=false):
 	var g = game.get_ref()
 	if !s.open or s.time<s.arrive: return "Der nächste Gast kommt gleich"
@@ -175,6 +187,8 @@ func sell(s, auto, card=false, kiosk=false):
 		if excellent:
 			s.quality += 1
 			amount += 2
+	var xp_bonus=Goal.record(s,items,!auto and !kiosk,s.quality-previous_quality)
+	var result="   ·   Ziel erreicht +%d XP"%xp_bonus if xp_bonus else ""
 	Service.review(s,s.quality>previous_quality)
 	amount-=M.sale(s,items[0],amount)
 	var station=g.Lounge.active(s)
@@ -230,12 +244,12 @@ func sell(s, auto, card=false, kiosk=false):
 		s.expenses = 0
 		s.payroll = 0
 		g.save()
-		return "Schicht geschafft!   +%d € Bonus" % reward
-	return "Serviert   +%d €" % amount
+		return "Schicht geschafft!   +%d € Bonus" % reward + result
+	return "Serviert   +%d €" % amount + result
 func next_guest(s):
 	var choices=RangeShop.available(s)
 	var favourite=s.regulars.get(M.customer(s),-1)
-	s.requested=favourite if favourite in choices and (s.day+s.sold+s.lost)%3==0 else choices.pick_random()
+	s.requested=favourite if favourite in choices and M.Regulars.favourite_today(s,M.customer(s)) else choices.pick_random()
 	s.arrive=s.time+(interval(s)+randf_range(3.,16.))*M.demand(s)
 
 func abandon(g,s):
@@ -258,6 +272,14 @@ func abandon(g,s):
 		s.parallel_item=-1
 		next_guest(s)
 	g.message("Zu lange gewartet · Gast gegangen")
+
+func needs_help(s):
+	if s.shipment>=0: return false
+	var item=game.get_ref().wanted()
+	if s.stock[item]>0 or s.jobs[item]>0: return false
+	var ingredient=missing(s,item)
+	if ingredient<0: return false
+	return s.money<6
 
 func action(s, i, actor = 1):
 	if i>=400 and i<456: return M.action(game.get_ref(),s,i,actor)
@@ -375,7 +397,7 @@ func action(s, i, actor = 1):
 	if i in [18, 19, 20]: return hire(s, i - 18)
 	if i >= 21 and i <= 25: return request(s, i - 21)
 	if i == 26:
-		if s.money >= 6 or s.shipment >= 0 or missing(s, game.get_ref().wanted()) < 0: return "Starthilfe aktuell nicht nötig"
+		if !needs_help(s): return "Starthilfe aktuell nicht nötig"
 		add_stock(s, [3, 2, 3, 2])
 		return "Nachbarschaftshilfe   ·   Notvorrat erhalten"
 	if i >= 27 and i <= 29:
@@ -390,6 +412,7 @@ func action(s, i, actor = 1):
 		return upgrade[1] + " eingerichtet"
 	return "Unbekannte Aktion"
 func advance(s, dt):
+	preload("res://spielsystem/tischruhe.gd").check(game.get_ref(),s)
 	preload("res://spielsystem/winter.gd").advance(s)
 	var g = game.get_ref()
 	var w = g.wanted()

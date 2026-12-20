@@ -15,7 +15,16 @@ const MENU=[
 	["Himbeertorte",2,[2,7,1],19,95],["Käsekuchen",2,[2,3],16,75],
 	["Mokkakuchen",2,[2,0,1],18,110],["Cortado",3,[0,1],12,60],
 	["Haferlatte",3,[0,4],15,85],["Mandelmokka",3,[0,5],17,120],
-	["Cold Brew",0,[0,0],12,40],["Beerenfrappé",0,[7,1],14,65]]
+	["Cold Brew",0,[0,0],12,40],["Beerenfrappé",0,[7,1],14,65],
+	["Beerenlatte",3,[0,4,7],20,110,5],
+	["Mokka-Beerentorte",2,[2,0,1,7],25,185,15],
+	["Eis-Matcha Mandel",1,[6,5,6],26,290,30],
+	["Matcha-Mandeltorte",2,[2,6,5,3],32,460,60],
+	["Doppelter Mandelmokka",3,[0,0,5,1],36,720,100]]
+
+static func remaining(w,id):
+	return maxi(0,MENU[id][5]-w.sold) if MENU[id].size()>5 else 0
+
 static func init(s):
 	if s.has("winter"):
 		if !s.winter.has("ready"): s.winter.ready=[0,0,0]
@@ -91,6 +100,7 @@ static func action(s,i,actor):
 	if i>=350 and i<350+MENU.size():
 		var j=i-350
 		if w.recipes&(1<<j): return "Bereits aktiv"
+		if remaining(w,j)>0: return "Noch %d Spezialitäten verkaufen"%remaining(w,j)
 		if !has(w,MENU[j][1]): return FIT[MENU[j][1]]+" fehlt"
 		if !buy(s,MENU[j][4]): return "Zu wenig Geld"
 		w.recipes|=1<<j
@@ -131,9 +141,13 @@ static func process_order(s,lane,tier):
 			s.money+=dish[3]
 			s.sales+=dish[3]
 			s.card+=dish[3]
-			s.xp_credit+=1
+			# Only completed sales count. The same receipt cannot trigger a second award.
+			s.xp_credit+=3 if dish.size()>5 else 1
 			w.sold+=1
 			w.receipt=dish[0]+"  ·  "+ING[dish[2][-1]]+"  ·  %d €"%dish[3]
+			if w.sold%10==0:
+				s.xp_credit+=20
+				w.receipt+="  ·  10er-Serie +20 XP"
 			w.stage[lane]=3
 			w.due[lane]=s.time+8.
 			return w.receipt
@@ -191,6 +205,7 @@ static func advance(s):
 					s.sales+=tip
 					s.card+=tip
 					w.receipt+="  ·  +%d € Trinkgeld"%tip
-			buy(s,cost)
+			# Payroll is separate from supplies in both shift and day reports.
+			s.money-=cost
 			s.payroll+=cost
 			break
