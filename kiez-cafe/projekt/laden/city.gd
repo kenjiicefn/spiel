@@ -72,7 +72,11 @@ func _ready():
 		preload("res://laden/lager.gd").rack(self,x)
 	for i in 27:
 		for j in 43:
-			if i<19 and (j<4 or 23<=j and j<=28): continue
+			if i<19 and j<4:
+				var pos=Vector3(-5.85+j*.42+i%2*.21,.074+i*.148,-4.88)
+				passage.bricks.box(pos,Vector3(.411,.138,.07),Color("ae593c").darkened(rng.randf_range(0,.44)))
+				continue
+			if i<19 and 23<=j and j<=28: continue
 			box(-5.85 + j * 0.42 + i % 2 * 0.21, 0.074 + i * 0.148, -4.88, 0.411, 0.138, 0.07, Color("ae593c").darkened(rng.randf_range(0, 0.44)))
 	for i in 16: box(-5.6 + i * 1.13, 3.845, 0.5, 0.103, 0.119, 11, W)
 	for i in [-4, -2, 0, 2, 4, 8, 10]:
@@ -108,6 +112,7 @@ func _ready():
 				g.finish()
 				g=batch
 				block(x,z,1.12,2.13)
+				jumpable[walls.back()]=.88
 	for x in [-5.47, 5.46, 11.38]: plant(x, 5.33)
 	box( - 0.4, 0.51, -1, 7.6, 1, 0.86, "47312a")
 	block( - 0.4, -1, 7.6, 0.86)
@@ -120,51 +125,11 @@ func _ready():
 		g.rod(Vector3(foot,.145,-.521),Vector3(foot,.145,-.375),.027,"b49465")
 	g.rod(Vector3(-4.09,.145,-.375),Vector3(3.21,.145,-.375),.041,"b49465")
 	box( - 0.4, 0.94, - 0.506, 7.73, 0.023, 0.02, "ffb65c", true)
-	box( .005, 0.49, -4.43, 8.49, 0.96, 0.78, B)
-	box( .005, 0.98, -4.43, 8.55, 0.064, 0.884, C)
-	block(.005, -4.43, 8.49, 0.8)
 	block(1.71, -9.49, 1.22, 0.72)
 	preload("res://laden/lager.gd").dock(self)
-	for i in range(2,15):
-		box(-4.75 + i * 0.61, 0.5, -4.02, 0.593, 0.85, 0.042, "244b43")
-	for x in [-3.12, 3.14]:
-		for y in [2.0, 2.58]:
-			box(x, y, -4.65, 2.16, 0.064, 0.42, W)
-			box(x, y - 0.04, -4.52, 2.06, 0.013, 0.024, "ffd27e", true)
-			for i in 10:
-				var h = rng.randf_range(0.18, 0.365)
-				pole(x - .9045 + i * 0.201, y + h * 0.5 + 0.04, -4.61, 0.14, h, ["cdae82", "733f26", "f5e6ca", B][i % 4])
-				pole(x - .9045 + i * 0.201, y + h + 0.04, -4.61, 0.15, 0.035, K)
 	board.build(self)
-	for x in [-2.7, 0.15]:
-		detail.machine(x,g)
-		box(x, 1.42, -4.62, 1.27, 0.64, 0.24, "777974")
-		for a in [ - 0.39, 0, 0.39]:
-			detail.group(Vector3(x+a,1.384,-4.2))
-			detail.cup(Vector3(x+a,1.16,-4.186),a!=0,x>0)
-			detail.cup(Vector3(x+a,1.696,-4.31))
-		for s in [-1,1]:
-			for i in 7: box(x+s*.626,1.313+.022*i,-4.066,.028,.009,.011,K)
-	signpost("ESPRESSO", -2.7, 1.94, -4.49, 0.085)
-	signpost("LATTE", 0.15, 1.94, -4.49, 0.085)
-	box(2.72, 1.445, -4.38, 1.52, 0.88, 0.71, "494d50")
-	for j in 2:
-		box(2.72, 1.23 + j * 0.409, -4.0, 1.31, 0.32, 0.052, K)
-		if j==0: block(2.72,-3.85,1.39,.31)
-		var h=1.23+j*.409
-		display.oven(self,h,j)
-		box(2.62,h-.123,-3.864,1.09,.014,.249,"939697")
-		glass(2.62,h-.026,-3.738,1.105,.218,.008)
-		for side in [-1,1]:
-			box(2.62+side*.566,h,-3.86,.039,.315,.267,K)
-			box(2.62,h+side*.138,-3.86,1.12,.047,.269,K)
-		g.rod(Vector3(2.12,h+.106,-3.706),Vector3(3.12,h+.106,-3.706),.032,"bbbbbb")
-		for n in [-1,1]:
-			box(3.274,h+n*.068,-3.86,.119,.136,.213,K)
-			detail.turn(Vector3(3.274,h+n*.068,-3.756),[[42,0],[43,24],[38,32],[0,32]],"d1cbc6",.75,Vector3(PI/2,0,0))
-			box(3.274,h+n*.068+.02,-3.722,.006,.026,.004,K)
+	build_line()
 	display.build(self)
-	signpost("BACKOFEN", 2.72, 1.97, -4.49, 0.085)
 	for x in [-.63,2.74]:
 		if x<0: Interior.checkout(g,x,-1)
 		desk.build(self,x)
@@ -204,21 +169,107 @@ func _ready():
 	passage.build(self)
 	street_lighting()
 
-func allowed(p):
+var jumpable={}
+var portable={}
+var appliances=Node3D.new()
+
+func build_line():
+	add_child(appliances)
+	var start=get_child_count()
+	var cafe=g
+	var model=detail
+	g=preload("res://kern/crafts.gd").new(appliances,true)
+	for id in 6: g.meshes["pack"+str(id)]=QuadMesh.new()
+	detail=preload("res://produkte/barista.gd").new(appliances)
+	box( .005, 0.49, -4.43, 8.49, 0.96, 0.78, B)
+	box( .005, 0.98, -4.43, 8.55, 0.064, 0.884, C)
+	for i in range(2,15):
+		box(-4.75 + i * 0.61, 0.5, -4.02, 0.593, 0.85, 0.042, "244b43")
+	for x in [-3.12, 3.14]:
+		for y in [2.0, 2.58]:
+			box(x, y, -4.65, 2.16, 0.064, 0.42, W)
+			box(x, y - 0.04, -4.52, 2.06, 0.013, 0.024, "ffd27e", true)
+			for i in 10:
+				var h = rng.randf_range(0.18, 0.365)
+				pole(x - .9045 + i * 0.201, y + h * 0.5 + 0.04, -4.61, 0.14, h, ["cdae82", "733f26", "f5e6ca", B][i % 4])
+				pole(x - .9045 + i * 0.201, y + h + 0.04, -4.61, 0.15, 0.035, K)
+	for x in [-2.7, 0.15]:
+		detail.machine(x,g)
+		box(x, 1.42, -4.62, 1.27, 0.64, 0.24, "777974")
+		for a in [ - 0.39, 0, 0.39]:
+			detail.group(Vector3(x+a,1.384,-4.2))
+			detail.cup(Vector3(x+a,1.16,-4.186),a!=0,x>0)
+			detail.cup(Vector3(x+a,1.696,-4.31))
+		for s in [-1,1]:
+			for i in 7: box(x+s*.626,1.313+.022*i,-4.066,.028,.009,.011,K)
+	signpost("ESPRESSO", -2.7, 1.94, -4.49, 0.085)
+	signpost("LATTE", 0.15, 1.94, -4.49, 0.085)
+	box(2.72, 1.445, -4.38, 1.52, 0.88, 0.71, "494d50")
+	for j in 2:
+		box(2.72, 1.23 + j * 0.409, -4.0, 1.31, 0.32, 0.052, K)
+		var h=1.23+j*.409
+		display.oven(self,h,j)
+		box(2.62,h-.123,-3.864,1.09,.014,.249,"939697")
+		glass(2.62,h-.026,-3.738,1.105,.218,.008)
+		for side in [-1,1]:
+			box(2.62+side*.566,h,-3.86,.039,.315,.267,K)
+			box(2.62,h+side*.138,-3.86,1.12,.047,.269,K)
+		g.rod(Vector3(2.12,h+.106,-3.706),Vector3(3.12,h+.106,-3.706),.032,"bbbbbb")
+		for n in [-1,1]:
+			box(3.274,h+n*.068,-3.86,.119,.136,.213,K)
+			detail.turn(Vector3(3.274,h+n*.068,-3.756),[[42,0],[43,24],[38,32],[0,32]],"d1cbc6",.75,Vector3(PI/2,0,0))
+			box(3.274,h+n*.068+.02,-3.722,.006,.026,.004,K)
+	for x in [-2.7, 0.15]:
+		for j in 39: box(x - 0.57 + j * 0.03, 1.156, -4.24, 0.014, 0.009, 0.29, "aaadaf")
+	for x in [-3.72, -1.31, 1.28]:
+		pole(x, 1.039, -4.3, 0.378, 0.043, K)
+		pole(x, 1.284, -4.38, 0.232, 0.476, "353536")
+		detail.grinder(x,g)
+		signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84")
+		box(x, 1.38, -4.22, 0.13, 0.109, 0.21, K)
+	for x in [-3.12, 3.14]:
+		for y in [2.0, 2.58]:
+			for i in 10:
+				var a = x - .9045 + i * 0.201
+				pole(a, y + 0.137, -4.61, 0.143, 0.098, "e9d8b8")
+				g.shape("pack"+str(i%6),Vector3(a,y+.14,-4.536),Vector3(.089,.12,1),"ffffff")
+	display.oven_panel(self)
+	signpost("BACKOFEN",2.72,1.97,-4.49,.085)
+	preload("res://laden/einrichtung.gd").line(self)
+	g.finish()
+	g=cafe
+	detail=model
+	# Labels, glass and oven trays created by city helpers share the same transform.
+	while get_child_count()>start: get_child(start).reparent(appliances,false)
+
+func station_point(p):
+	var v=appliances.transform*Vector3(p.x,0,p.y)
+	return Vector2(v.x,v.z)
+
+func support(p):
+	if allowed(p): return 0.
+	for h in [.56,.86,.88,.92]:
+		if allowed(p,h): return h
+	return INF
+
+func allowed(p,clearance=0.):
 	if wing.bath.has_method("landing"):
 		if p.x< -180: return wing.bath.landing(p)
 		if p.x>=6 and p.x<9.5 and p.y< -5 and p.y> -8.55: return false
+	var local=appliances.transform.affine_inverse()*Vector3(p.x,0,p.y)
+	if absf(local.x)<4.49 and absf(local.z+4.43)<.644: return false
+	if absf(local.x-2.72)<.935 and absf(local.z+3.85)<.395: return false
 	if passage.contains(p): return !wing.blocked(p)
 	if wing.right.visible:
 		if kitchen.blocked(p): return false
-		if kitchen.annex.visible and p.y< -5.49 and p.x<0 and p.x> -6:
+		if kitchen.annex.visible and p.y< -5.49 and p.x<0 and p.x> -9:
 			return kitchen.inside(p) and !wing.blocked(p)
 	if p.x< -90: return wing.bath.room.visible and absf(p.x+100)<2.13 and p.y> -0.65 and p.y<1.53
 	if wing.stairs.visible and wing.Plan.Stairs.inside(p): return wing.Plan.Stairs.allowed(p)
 	if p.x>90:
 		if !wing.gallery.visible or !wing.Plan.allowed_up(p): return false
 		for rect in extra_bounds:
-			if rect.has_point(p): return false
+			if rect.has_point(p) and clearance<portable.get(rect,INF): return false
 		return true
 	if p.y<=-9.61 and p.x>0 and p.x<6: return wing.in_store(p)
 	if doors.blocked(p) or wing.blocked(p): return false
@@ -234,18 +285,18 @@ func allowed(p):
 	var team_wc=(p.x>6.31 and p.x<9.08 and p.y> -9.43 and p.y< -5.34) or (abs(p.x-6.)<.49 and abs(p.y+5.73)<.32)
 	if !(guest_wc or team_wc or main or market or lane or cafe or depot or doorway): return false
 	if abs(p.y - 6) < 0.28 and abs(p.x) > 0.78 and (p.x < 16.33 or p.x > 31.67): return false
-	if terrace.visible and abs(p.y - 7.23) < 1.26:
+	if clearance<.86 and terrace.visible and abs(p.y - 7.23) < 1.26:
 		for x in [3, 7, 10]:
 			if abs(p.x - x) < 0.8: return false
 	for obj in objects:
 		if obj.get_meta("placed",false) and p.distance_squared_to(Vector2(obj.position.x,obj.position.z))<.32: return false
 	for rect in extra_bounds:
-		if rect.has_point(p): return false
+		if rect.has_point(p) and clearance<portable.get(rect,INF): return false
 	for node in furnishings:
 		var centre=node.get_meta("centre",Vector2(100,100))
-		if Build.inside(p-centre,node.get_meta("span",Vector2(.8,1.305))): return false
+		if clearance<.88 and Build.inside(p-centre,node.get_meta("span",Vector2(.8,1.305))): return false
 	for r in walls:
-		if r.has_point(p): return false
+		if r.has_point(p) and clearance<jumpable.get(r,INF): return false
 	return true
 
 func lounge():
@@ -301,20 +352,6 @@ func lounge():
 			var x=-3.29+i*.298
 			pole(x,y,-1,.265,.013,C)
 			detail.cake(Vector3(x,y+.007,-1),g,i)
-	for x in [-2.7, 0.15]:
-		for j in 39: box(x - 0.57 + j * 0.03, 1.156, -4.24, 0.014, 0.009, 0.29, "aaadaf")
-	for x in [-3.72, -1.31, 1.28]:
-		pole(x, 1.039, -4.3, 0.378, 0.043, K)
-		pole(x, 1.284, -4.38, 0.232, 0.476, "353536")
-		detail.grinder(x,g)
-		signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84")
-		box(x, 1.38, -4.22, 0.13, 0.109, 0.21, K)
-	for x in [-3.12, 3.14]:
-		for y in [2.0, 2.58]:
-			for i in 10:
-				var a = x - .9045 + i * 0.201
-				pole(a, y + 0.137, -4.61, 0.143, 0.098, "e9d8b8")
-				g.shape("pack"+str(i%6),Vector3(a,y+.14,-4.536),Vector3(.089,.12,1),"ffffff")
 func spot(x, y, z, vertical, angle, energy):
 	var l = SpotLight3D.new()
 	l.position = Vector3(x, y, z)
@@ -369,6 +406,7 @@ func business(s, b, w, food, order_name, total):
 var showroom_layout
 func arrange(s,guests):
 	kitchen.refresh(s)
+	appliances.transform=Transform3D(Basis(Vector3.UP,-PI/2),Vector3(-5.06,0,-10.51)) if kitchen.annex.visible else Transform3D.IDENTITY
 	passage.refresh(s)
 	if get_parent().get("shot")==true and !is_same(showroom_layout,s.extra):
 		showroom_layout=s.extra
