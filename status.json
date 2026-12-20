@@ -27,12 +27,40 @@
    "head_sha": "54241ed914086ccdb3d80e432aacc031a7da4c9d",
    "display_title": "NPC · Personal über freie Wege führen, Saugen animieren und störende Profilleiste entfernen",
    "created_at": "2026-12-20T00:15:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338220525,
+    "size_in_bytes": 45359779,
+    "expires_at": "2027-01-19T00:16:36Z",
+    "created_at": "2026-12-20T00:16:40Z"
+   }
+  },
+  {
+   "id": 50558240118,
+   "run_number": 120,
+   "head_branch": "team/npc",
+   "head_sha": "54241ed914086ccdb3d80e432aacc031a7da4c9d",
+   "display_title": "NPC · Personal über freie Wege führen, Saugen animieren und störende Profilleiste entfernen",
+   "created_at": "2026-12-20T00:15:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17338051297,
+    "size_in_bytes": 45349774,
+    "expires_at": "2027-01-19T00:16:00Z",
+    "created_at": "2026-12-20T00:16:03Z"
+   }
   },
   {
    "id": 50558236521,
@@ -623,5 +651,5 @@
    "common": true
   }
  ],
- "at": 1797725799261
+ "at": 1797725814480
 }
