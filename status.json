@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50655310516,
+   "run_number": 523,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "37e0bb5072ec026a00a6693b4734c9adc503cfde",
+   "display_title": "Merge pull request #143 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T17:14:39Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50655263605,
    "run_number": 522,
    "head_branch": "cafe-weiterentwicklung",
@@ -743,5 +757,5 @@
    }
   }
  ],
- "at": 1797786880339
+ "at": 1797786896100
 }
