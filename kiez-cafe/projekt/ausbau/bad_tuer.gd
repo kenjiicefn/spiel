@@ -14,7 +14,7 @@ func _process(dt):
 	var opened=game.state.get(field,true)
 	opening=move_toward(opening,float(opened),dt*2.35)
 	for leaf in leaves:
-		leaf.position.x=leaf.get_meta("side")*(.323+.667*smoothstep(0.,1.,opening))
+		leaf.position.x=leaf.get_meta("side")*lerpf(leaf.get_meta("closed"),.819,smoothstep(0.,1.,opening))
 	if focused() and game.page=="":
 		game.hint.show()
 		game.hint.text="F · Tür schließen" if opened else "F · Tür öffnen"

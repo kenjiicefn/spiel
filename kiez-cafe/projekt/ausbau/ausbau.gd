@@ -36,6 +36,9 @@ static func can_move(s):
 	return s.level and !s.get("rear_kitchen",false) and P.rank(s)>=MIN_RANK and s.money>=COST and valid_sites(s.sites)
 
 static func move_kitchen(g):
+	if !g.host:
+		g.team_upgrade("kitchen")
+		return
 	var s=g.state
 	if !g.host or !can_move(s): return
 	g.biz.charge(s,COST)
@@ -78,6 +81,9 @@ static func prepare(s):
 	while s.special_sales.size()<16: s.special_sales.append(0)
 
 static func purchase(g,id):
+	if !g.host:
+		g.team_upgrade("project",id)
+		return
 	var s=g.state
 	var machine=id<6
 	var index=id%6
@@ -97,6 +103,9 @@ static func purchase(g,id):
 	g.message(data[0]+" eingerichtet")
 
 static func specialize(g):
+	if !g.host:
+		g.team_upgrade("master")
+		return
 	var s=g.state
 	if !g.host or s.mastery>=25 or P.rank(s)<51+s.mastery or P.points(s)<1: return
 	s.mastery+=1
@@ -119,12 +128,12 @@ static func page(ui,devices):
 	ui.tab("Ausbau",1170,70,166,49,"expand",ui.INK)
 	ui.tab("Maschinen",92,141,230,51,"machines",ui.GREEN if devices else ui.INK)
 	ui.tab("Gebäude",336,141,220,51,"estate",ui.INK if devices else ui.GREEN)
-	ui.btn("Meisterrang %d/25  ·  +1 € je 5 Ränge"%s.mastery,770,141,566,51,specialize.bind(g),ui.GOLD,18,!g.host or P.rank(s)<51+s.mastery or s.mastery>=25 or P.points(s)<1)
+	ui.btn("Meisterrang %d/25  ·  +1 € je 5 Ränge"%s.mastery,770,141,566,51,specialize.bind(g),ui.GOLD,18,!g.can_manage(4) or P.rank(s)<51+s.mastery or s.mastery>=25 or P.points(s)<1)
 	var caption="Hinterküche  ·  950 €"
 	if s.get("rear_kitchen",false): caption="Hinterküche aktiv"
 	elif !s.level: caption="Küche · Nebenraum nötig"
 	elif P.rank(s)<MIN_RANK: caption="Küche · ab Level 14"
-	ui.btn(caption,566,141,196,51,move_kitchen.bind(g),ui.GREEN,14,!g.host or !can_move(s))
+	ui.btn(caption,566,141,196,51,move_kitchen.bind(g),ui.GREEN,14,!g.can_manage(4) or !can_move(s))
 	for i in 6:
 		var data=MACHINES[i] if devices else PROJECTS[i]
 		var owned=s.machines[i] if devices else s.projects[i]
@@ -138,7 +147,7 @@ static func page(ui,devices):
 		if owned and devices:
 			ui.btn("Stellplatz ändern",x+20,y+167,363,49,choose_site.bind(g,i),ui.GREEN,19,!g.host)
 			continue
-		ui.btn("In Betrieb" if owned else "Kaufen    ·    %d €"%data[2],x+20,y+167,363,49,purchase.bind(g,i if devices else 6+i),ui.GREEN,19,owned or room or !g.host or P.rank(s)<data[1] or s.money<data[2])
+		ui.btn("In Betrieb" if owned else "Kaufen    ·    %d €"%data[2],x+20,y+167,363,49,purchase.bind(g,i if devices else 6+i),ui.GREEN,19,owned or room or !g.can_manage(4) or P.rank(s)<data[1] or s.money<data[2])
 
 static func recipes(ui):
 	var g=ui.g

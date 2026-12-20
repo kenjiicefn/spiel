@@ -22,6 +22,9 @@ var prompt=Label3D.new()
 var layout=""
 
 static func buy(g):
+	if !g.host:
+		g.team_upgrade("clean")
+		return
 	var s=g.state
 	var i=s.get("cleaner",0)
 	if !g.host or i>=3 or s.money<COST[i] or Progress.rank(s)<LEVEL[i]: return
@@ -38,7 +41,7 @@ static func button(ui):
 	var text="Roboter aktiv · G saugen"
 	var locked=true
 	if i<3:
-		locked=!g.host or s.money<COST[i] or Progress.rank(s)<LEVEL[i]
+		locked=!g.can_manage(4) or s.money<COST[i] or Progress.rank(s)<LEVEL[i]
 		text=NAMES[i]+(" · Lv. %d"%LEVEL[i] if Progress.rank(s)<LEVEL[i] else " · %d €"%COST[i])
 	ui.btn(text,960,70,200,49,buy.bind(g),ui.GREEN,15,locked)
 

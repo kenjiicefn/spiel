@@ -32,10 +32,13 @@ static func price(i,t):
 static func eligible(g,i):
 	var s=g.state
 	var t=s.bath[i]
-	return g.host and (t>0 or i==0) and t<3 and s.projects[0] and preload("res://ausbau/progress.gd").rank(s)>=level(i,t) and s.money>=price(i,t)
+	return g.can_manage(4) and (t>0 or i==0) and t<3 and s.projects[0] and preload("res://ausbau/progress.gd").rank(s)>=level(i,t) and s.money>=price(i,t)
 
 static func buy(g,i):
 	if !eligible(g,i): return
+	if !g.host:
+		g.team_upgrade("bath",i)
+		return
 	var b=g.state.bath
 	g.state.money-=price(i,b[i])
 	if b[0]==0: b.fill(1)
@@ -193,20 +196,24 @@ func door(n,t,title,controller):
 	for j in 6:
 		a.box(Vector3(0,.045+j*.102,.091),Vector3(1.28-j*.119,.018,.012),"554d40" if j%2 else "75664e")
 	for d in [-1,1]:
-		a.box(Vector3(.707*d,1.16,.135),Vector3(.09,2.32,.138),rail)
-		var leaf=Node3D.new()
-		n.add_child(leaf)
-		leaf.set_meta("side",d)
-		leaf.position=Vector3(.99*d,0,.131)
-		controller.leaves.append(leaf)
-		var slab=Craft.new(leaf,true)
-		slab.box(Vector3(0,1.15,0),Vector3(.646,2.28,.046),DARK)
-		if t>1:
-			for i in 8: slab.box(Vector3(-.278+i*.079,1.15,.027),Vector3(.074,2.23,.017),"956042")
-		slab.box(Vector3(-.311*d,1.15,.039),Vector3(.012,2.27,.012),rail)
-		for y in [.87,1.26]: slab.rod(Vector3(-.24*d,y,.032),Vector3(-.24*d,y,.09),.026,rail)
-		slab.rod(Vector3(-.24*d,.87,.09),Vector3(-.24*d,1.26,.09),.032,BRASS)
-		slab.finish()
+		a.box(Vector3(.707*d,1.16,.086),Vector3(.09,2.32,.058),rail)
+		# Two independent tracks keep the opened leaves within the jamb recess.
+		for track in 2:
+			var leaf=Node3D.new()
+			n.add_child(leaf)
+			leaf.set_meta("side",d)
+			leaf.set_meta("closed",.1615+track*.323)
+			leaf.position=Vector3(.819*d,0,.241-track*.086)
+			controller.leaves.append(leaf)
+			var slab=Craft.new(leaf,true)
+			slab.box(Vector3(0,1.15,0),Vector3(.323,2.28,.046),DARK)
+			if t>1:
+				for i in 4: slab.box(Vector3(-.119+i*.079,1.15,.027),Vector3(.074,2.23,.017),"956042")
+			slab.box(Vector3(-.154*d,1.15,.039),Vector3(.012,2.27,.012),rail)
+			if !track:
+				for y in [.87,1.26]: slab.rod(Vector3(-.085*d,y,.032),Vector3(-.085*d,y,.09),.026,rail)
+				slab.rod(Vector3(-.085*d,.87,.09),Vector3(-.085*d,1.26,.09),.032,BRASS)
+			slab.finish()
 	a.box(Vector3(0,2.43,.134),Vector3(1.52,.265,.14),DARK)
 	a.box(Vector3(0,2.293,.17),Vector3(1.38,.016,.044),"ffe0a2",Vector3.ZERO,true)
 	Labeler.label(n,title,Vector3(0,2.43,.215),.119)
