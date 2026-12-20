@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50636801696,
+   "run_number": 379,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0c770b8c93a8455b52206f124db6ffbd71a757b4",
+   "display_title": "Hauskarte mit Verkaufszielen, XP-Serien und Lieferkosten",
+   "created_at": "2026-12-20T14:21:44Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50636799780,
+   "run_number": 378,
+   "head_branch": "team/interface",
+   "head_sha": "a2d46ec4a5801172151fceee8de93c42f91aaab7",
+   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
+   "created_at": "2026-12-20T14:21:43Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50636770272,
    "run_number": 377,
    "head_branch": "team/interface",
@@ -585,49 +613,7 @@
     "expires_at": "2027-01-19T13:50:23Z",
     "created_at": "2026-12-20T13:50:26Z"
    }
-  },
-  {
-   "id": 50631968003,
-   "run_number": 356,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
-   "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T13:34:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17368323074,
-    "size_in_bytes": 45487839,
-    "expires_at": "2027-01-19T13:36:14Z",
-    "created_at": "2026-12-20T13:36:19Z"
-   }
-  },
-  {
-   "id": 50631968003,
-   "run_number": 356,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
-   "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T13:34:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17368970119,
-    "size_in_bytes": 45487522,
-    "expires_at": "2027-01-19T13:35:33Z",
-    "created_at": "2026-12-20T13:35:37Z"
-   }
   }
  ],
- "at": 1797776501315
+ "at": 1797776515420
 }
