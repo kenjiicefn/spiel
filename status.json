@@ -33,12 +33,40 @@
    "head_sha": "242d28209688f0bff70c9939d2d76c9714fa935f",
    "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
    "created_at": "2026-12-20T14:38:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17370709168,
+    "size_in_bytes": 45518175,
+    "expires_at": "2027-01-19T14:39:32Z",
+    "created_at": "2026-12-20T14:39:36Z"
+   }
+  },
+  {
+   "id": 50638544259,
+   "run_number": 398,
+   "head_branch": "team/interface",
+   "head_sha": "242d28209688f0bff70c9939d2d76c9714fa935f",
+   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
+   "created_at": "2026-12-20T14:38:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17370199544,
+    "size_in_bytes": 45502510,
+    "expires_at": "2027-01-19T14:38:42Z",
+    "created_at": "2026-12-20T14:38:45Z"
+   }
   },
   {
    "id": 50638539616,
@@ -47,12 +75,19 @@
    "head_sha": "242d28209688f0bff70c9939d2d76c9714fa935f",
    "display_title": "Stammgastkarten mit 3D-Porträts, Lieblingsprodukten und Treuestempeln",
    "created_at": "2026-12-20T14:38:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17371580245,
+    "size_in_bytes": 45518175,
+    "expires_at": "2027-01-19T14:39:26Z",
+    "created_at": "2026-12-20T14:39:30Z"
+   }
   },
   {
    "id": 50638413627,
@@ -685,5 +720,5 @@
    }
   }
  ],
- "at": 1797777510768
+ "at": 1797777588043
 }
