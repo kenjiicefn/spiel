@@ -1,31 +1,41 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
    "ref": "refs/heads/team/interface"
-  },
-  {
-   "ref": "refs/heads/team/kern"
-  },
-  {
-   "ref": "refs/heads/team/laden"
-  },
-  {
-   "ref": "refs/heads/team/npc"
-  },
-  {
-   "ref": "refs/heads/team/produkte"
-  },
-  {
-   "ref": "refs/heads/team/spielsystem"
   },
   {
    "ref": "refs/heads/team/stadt"
   }
  ],
  "runs": [
+  {
+   "id": 50645802140,
+   "run_number": 470,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c2324b444344e15d9a63c83268127d14203bf310",
+   "display_title": "Merge pull request #130 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T15:45:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50645780710,
+   "run_number": 469,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7a65e71adbe0c5b7d049f2b6c05238a07c4d8195",
+   "display_title": "Merge pull request #129 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T15:45:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50645696474,
    "run_number": 468,
@@ -629,139 +639,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50644317316,
-   "run_number": 446,
-   "head_branch": "team/npc",
-   "head_sha": "4ebbc0339888f4655535fac50b00fa8ef98d5561",
-   "display_title": "Nach dem Brühen die richtige Anzahl gefüllter Tassen zeigen",
-   "created_at": "2026-12-20T15:31:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.41",
-   "combined": true,
-   "file": {
-    "id": 17373507487,
-    "size_in_bytes": 45536567,
-    "expires_at": "2027-01-19T15:33:08Z",
-    "created_at": "2026-12-20T15:33:12Z"
-   }
-  },
-  {
-   "id": 50644317316,
-   "run_number": 446,
-   "head_branch": "team/npc",
-   "head_sha": "4ebbc0339888f4655535fac50b00fa8ef98d5561",
-   "display_title": "Nach dem Brühen die richtige Anzahl gefüllter Tassen zeigen",
-   "created_at": "2026-12-20T15:31:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.41",
-   "combined": false,
-   "file": {
-    "id": 17373117745,
-    "size_in_bytes": 45535937,
-    "expires_at": "2027-01-19T15:32:51Z",
-    "created_at": "2026-12-20T15:32:54Z"
-   }
-  },
-  {
-   "id": 50644311745,
-   "run_number": 445,
-   "head_branch": "team/npc",
-   "head_sha": "4ebbc0339888f4655535fac50b00fa8ef98d5561",
-   "display_title": "Nach dem Brühen die richtige Anzahl gefüllter Tassen zeigen",
-   "created_at": "2026-12-20T15:31:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.40",
-   "combined": true,
-   "file": {
-    "id": 17373815676,
-    "size_in_bytes": 45536568,
-    "expires_at": "2027-01-19T15:33:37Z",
-    "created_at": "2026-12-20T15:33:42Z"
-   }
-  },
-  {
-   "id": 50644311437,
-   "run_number": 444,
-   "head_branch": "team/spielsystem",
-   "head_sha": "fcf7773033d0a6e542935bf40fe4b3a02c827a13",
-   "display_title": "Espresso und Latte auf drei Tassen je Brühvorgang begrenzen",
-   "created_at": "2026-12-20T15:31:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.39",
-   "combined": true,
-   "file": {
-    "id": 17373585802,
-    "size_in_bytes": 45536567,
-    "expires_at": "2027-01-19T15:33:04Z",
-    "created_at": "2026-12-20T15:33:08Z"
-   }
-  },
-  {
-   "id": 50644311437,
-   "run_number": 444,
-   "head_branch": "team/spielsystem",
-   "head_sha": "fcf7773033d0a6e542935bf40fe4b3a02c827a13",
-   "display_title": "Espresso und Latte auf drei Tassen je Brühvorgang begrenzen",
-   "created_at": "2026-12-20T15:31:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.39",
-   "combined": false,
-   "file": {
-    "id": 17372488996,
-    "size_in_bytes": 45536092,
-    "expires_at": "2027-01-19T15:32:29Z",
-    "created_at": "2026-12-20T15:32:32Z"
-   }
-  },
-  {
-   "id": 50644304576,
-   "run_number": 443,
-   "head_branch": "team/spielsystem",
-   "head_sha": "fcf7773033d0a6e542935bf40fe4b3a02c827a13",
-   "display_title": "Espresso und Latte auf drei Tassen je Brühvorgang begrenzen",
-   "created_at": "2026-12-20T15:31:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.38",
-   "combined": true,
-   "file": {
-    "id": 17373915355,
-    "size_in_bytes": 45536564,
-    "expires_at": "2027-01-19T15:32:53Z",
-    "created_at": "2026-12-20T15:32:57Z"
-   }
   }
  ],
- "at": 1797781526394
+ "at": 1797781555736
 }
