@@ -33,7 +33,7 @@
    "head_sha": "2069881b53a59688a6413db18856e36f98fd7e78",
    "display_title": "Tischkarten und Geschirr auf den sieben festen Tischen platzieren",
    "created_at": "2026-12-20T12:25:16Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "2069881b53a59688a6413db18856e36f98fd7e78",
    "display_title": "Besetzte Spielerstühle bei der Gästeverteilung überspringen",
    "created_at": "2026-12-20T12:25:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,40 @@
    "head_sha": "023d1d52a07055abeb3b034f9e4bbc5b11f97319",
    "display_title": "Robert ins Regallager versetzen",
    "created_at": "2026-12-20T12:24:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364898858,
+    "size_in_bytes": 45478664,
+    "expires_at": "2027-01-19T12:25:37Z",
+    "created_at": "2026-12-20T12:25:40Z"
+   }
+  },
+  {
+   "id": 50624774901,
+   "run_number": 316,
+   "head_branch": "team/ausbau",
+   "head_sha": "023d1d52a07055abeb3b034f9e4bbc5b11f97319",
+   "display_title": "Robert ins Regallager versetzen",
+   "created_at": "2026-12-20T12:24:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17365277818,
+    "size_in_bytes": 45478273,
+    "expires_at": "2027-01-19T12:25:23Z",
+    "created_at": "2026-12-20T12:25:27Z"
+   }
   },
   {
    "id": 50624770020,
@@ -643,5 +671,5 @@
    "common": true
   }
  ],
- "at": 1797769533842
+ "at": 1797769545403
 }
