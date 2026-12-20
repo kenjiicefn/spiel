@@ -27,13 +27,111 @@
  ],
  "runs": [
   {
+   "id": 50619165069,
+   "run_number": 233,
+   "head_branch": "team/ausbau",
+   "head_sha": "0d202d584190086031c5ee830fe2395ddfa4f81f",
+   "display_title": "Ausbau · 100 Level, modulare Einrichtung, Rücknahme und Verkauf",
+   "created_at": "2026-12-20T11:27:55Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619160483,
+   "run_number": 232,
+   "head_branch": "team/ausbau",
+   "head_sha": "0d202d584190086031c5ee830fe2395ddfa4f81f",
+   "display_title": "Bei belegten Sitzen keine Inventarplätze umnummerieren",
+   "created_at": "2026-12-20T11:27:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619158437,
+   "run_number": 231,
+   "head_branch": "team/laden",
+   "head_sha": "760b636d950795fcb1d34f31cb5ad7c98a3dafff",
+   "display_title": "Café · Wetterabhängiges Licht und weichere Schatten",
+   "created_at": "2026-12-20T11:27:51Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619152875,
+   "run_number": 230,
+   "head_branch": "team/laden",
+   "head_sha": "760b636d950795fcb1d34f31cb5ad7c98a3dafff",
+   "display_title": "Café · Wetterabhängiges Licht und weichere Schatten",
+   "created_at": "2026-12-20T11:27:47Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619150741,
+   "run_number": 229,
+   "head_branch": "team/stadt",
+   "head_sha": "2ff784bf828ddfebf227627bdc2523553e26521d",
+   "display_title": "Stadt · Regenschauer, Schnee und nasse Fahrbahn",
+   "created_at": "2026-12-20T11:27:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619144804,
+   "run_number": 228,
+   "head_branch": "team/stadt",
+   "head_sha": "2ff784bf828ddfebf227627bdc2523553e26521d",
+   "display_title": "Stadt · Regenschauer, Schnee und nasse Fahrbahn",
+   "created_at": "2026-12-20T11:27:42Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619142939,
+   "run_number": 227,
+   "head_branch": "team/produkte",
+   "head_sha": "ad764f35a7034a8fa13b8395d0e218c7a45f148e",
+   "display_title": "Kaffee · Aufsteigende Bläschen während der Extraktion",
+   "created_at": "2026-12-20T11:27:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50619136688,
    "run_number": 226,
    "head_branch": "team/produkte",
    "head_sha": "ad764f35a7034a8fa13b8395d0e218c7a45f148e",
    "display_title": "Kaffee · Aufsteigende Bläschen während der Extraktion",
    "created_at": "2026-12-20T11:27:36Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +145,7 @@
    "head_sha": "4d052e0333ff23f635319fb9aad903d7eddf2cf6",
    "display_title": "Gäste · Unterschiedliche Sitzzeiten, Wartesignale und Abgänge",
    "created_at": "2026-12-20T11:27:35Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +159,7 @@
    "head_sha": "4d052e0333ff23f635319fb9aad903d7eddf2cf6",
    "display_title": "Gäste · Unterschiedliche Sitzzeiten, Wartesignale und Abgänge",
    "created_at": "2026-12-20T11:27:30Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -627,147 +725,7 @@
     "expires_at": "2027-01-19T10:41:12Z",
     "created_at": "2026-12-20T10:41:16Z"
    }
-  },
-  {
-   "id": 50614483271,
-   "run_number": 206,
-   "head_branch": "team/kern",
-   "head_sha": "0652dee0dc2e121994b224b9e2b7a1aebc16f524",
-   "display_title": "Augen, Atmung und Oberflächen in der 3D-Ansicht verfeinern",
-   "created_at": "2026-12-20T10:39:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17361596364,
-    "size_in_bytes": 45417220,
-    "expires_at": "2027-01-19T10:40:22Z",
-    "created_at": "2026-12-20T10:40:26Z"
-   }
-  },
-  {
-   "id": 50614483271,
-   "run_number": 206,
-   "head_branch": "team/kern",
-   "head_sha": "0652dee0dc2e121994b224b9e2b7a1aebc16f524",
-   "display_title": "Augen, Atmung und Oberflächen in der 3D-Ansicht verfeinern",
-   "created_at": "2026-12-20T10:39:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17361721052,
-    "size_in_bytes": 45416775,
-    "expires_at": "2027-01-19T10:39:51Z",
-    "created_at": "2026-12-20T10:39:54Z"
-   }
-  },
-  {
-   "id": 50614479099,
-   "run_number": 205,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8924493b8a68b941f8161127e471cd3c35c1d9a7",
-   "display_title": "Merge pull request #61 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T10:39:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17361925151,
-    "size_in_bytes": 45417219,
-    "expires_at": "2027-01-19T10:40:39Z",
-    "created_at": "2026-12-20T10:40:43Z"
-   }
-  },
-  {
-   "id": 50614479099,
-   "run_number": 205,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8924493b8a68b941f8161127e471cd3c35c1d9a7",
-   "display_title": "Merge pull request #61 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T10:39:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17361148629,
-    "size_in_bytes": 45415949,
-    "expires_at": "2027-01-19T10:40:02Z",
-    "created_at": "2026-12-20T10:40:07Z"
-   }
-  },
-  {
-   "id": 50614478979,
-   "run_number": 204,
-   "head_branch": "team/kern",
-   "head_sha": "0652dee0dc2e121994b224b9e2b7a1aebc16f524",
-   "display_title": "Augen, Atmung und Oberflächen in der 3D-Ansicht verfeinern",
-   "created_at": "2026-12-20T10:39:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 50614388496,
-   "run_number": 203,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "35ac7b6fb0fb67ca0e189f5e0c7fb5bcc224ac21",
-   "display_title": "Merge pull request #60 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T10:38:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17360918959,
-    "size_in_bytes": 45416392,
-    "expires_at": "2027-01-19T10:39:30Z",
-    "created_at": "2026-12-20T10:39:35Z"
-   }
-  },
-  {
-   "id": 50614388496,
-   "run_number": 203,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "35ac7b6fb0fb67ca0e189f5e0c7fb5bcc224ac21",
-   "display_title": "Merge pull request #60 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T10:38:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17361685774,
-    "size_in_bytes": 45413692,
-    "expires_at": "2027-01-19T10:38:55Z",
-    "created_at": "2026-12-20T10:39:00Z"
-   }
   }
  ],
- "at": 1797766063232
+ "at": 1797766086778
 }
