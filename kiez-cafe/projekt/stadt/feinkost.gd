@@ -49,7 +49,9 @@ static func build(shop):
 		var display=MultiMeshInstance3D.new()
 		display.multimesh=MultiMesh.new()
 		display.multimesh.transform_format=MultiMesh.TRANSFORM_3D
-		display.multimesh.mesh=scene.find_children("*","MeshInstance3D",true,false)[0].mesh
+		var model=scene.find_children("*","MeshInstance3D",true,false)[0]
+		display.multimesh.mesh=model.mesh
+		var pivot=scene.transform*model.transform
 		scene.free()
 		display.multimesh.instance_count=32
 		for j in 4:
@@ -59,12 +61,27 @@ static func build(shop):
 			a.box(p+Vector3(0,y+.397,-.282),Vector3(2.13,.027,.039),"ffefd5",Vector3.ZERO,true)
 			for i in 8:
 				var pos=p+Vector3((i-3.5)*.258,y+.035,-.146+.027*sin(j+i))
-				display.multimesh.set_instance_transform(j*8+i,Transform3D(Basis(Vector3.UP,PI+.05*sin(i)),pos))
+				display.multimesh.set_instance_transform(j*8+i,Transform3D(Basis(Vector3.UP,PI+.05*sin(i)),pos)*pivot)
 		shop.add_child(display)
 		a.box(p+Vector3(0,2.193,0),Vector3(2.29,.49,.79),tone)
 		shop.label(shop.title(104+k)+"\n%d €"%shop.cost(104+k),p+Vector3(0,2.193,-.408),.119)
 		shop.obstacles.append(Rect2(x+300-1.355,-21.84,2.71,1.78))
 		shop.displays.append([Vector2(x+300,-21.22),104+k,2])
+	# Contrasting beech planks and a brass border separate the floor from the stair.
+	for j in 40:
+		a.box(Vector3(18.14+j*.296,4.114,-25.),Vector3(.293,.012,9.78),["956a48","916348","916444","a87953"][j%4])
+	for z in [-22.12,-27.14]:
+		a.box(Vector3(24.,4.123,z),Vector3(10.72,.006,.029),BRASS)
+	for x in [18.64,29.36]:
+		a.box(Vector3(x,4.123,-24.63),Vector3(.029,.006,5.02),BRASS)
+	for edge in [-1,1]:
+		var x=24.+edge*5.835
+		for j in 24:
+			a.box(Vector3(x,5.68,-22.33-j*.267),Vector3(.064,3.12,.149),OAK)
+		for y in [4.23,5.33,7.19]:
+			a.box(Vector3(x-.054*edge,y,-25.39),Vector3(.048,.046,6.35),BRASS)
+		a.box(Vector3(x-.064*edge,6.12,-25.35),Vector3(.073,.86,3.53),GREEN)
+		shop.label("KIEZ    /    FEINKOST",Vector3(x-.11*edge,6.12,-25.35),.215,-edge*PI/2)
 	for z in [-22.4,-25.,-27.7]:
 		for x in [20.,24.,28.]:
 			a.box(Vector3(x,7.52,z),Vector3(3.21,.097,.18),GREEN)

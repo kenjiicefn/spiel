@@ -5,7 +5,7 @@ const Deli=preload("res://stadt/feinkost.gd")
 const Stock=preload("res://spielsystem/sortiment.gd")
 const Studio=preload("res://ausbau/wohnstudio.gd")
 const Tag=preload("res://laden/arbeitsplatz.gd")
-const SHOP=[[7,15,16,17,18,6,11,8,9,10,12,13,14,23,24,25],[19,20,21,22,26,27,28,31,29,30,7,17,11,23,8,25]]
+const SHOP=[[7,15,16,17,18,6,11,8,9,10,12,13,14,23,24,25],[19,20,21,22,26,27,28,31,29,30,32,33,34,35,36,37]]
 const CENTRES=[11.6,36.4]
 const WOOD="9b623e"
 const GOLD="dcb674"
@@ -47,6 +47,17 @@ func build(c):
 	add_child(van)
 	van.rotation.y=PI
 	van.hide()
+	var cargo=Craft.new(van,true)
+	for j in [-1,0,1]:
+		for y in [1.01,1.6]:
+			var p=Vector3(-2.772,y,j*.54+.134)
+			cargo.box(p,Vector3(.013,.154,.18),"eee9dc")
+			for line in 10:
+				cargo.box(p+Vector3(-.008,.02,(line-4.5)*.013),Vector3(.005,.073,.003 if line%3 else .009),DARK)
+			cargo.box(p+Vector3(-.008,-.047,0),Vector3(.005,.014,.12),DARK)
+	for side in [-1,1]:
+		cargo.rod(Vector3(-2.739,.78,side*.859),Vector3(-2.739,2.46,side*.859),.036,"a1aaa8")
+	cargo.finish()
 	for side in [-1,1]:
 		var hinge=Node3D.new()
 		van.add_child(hinge)
@@ -55,6 +66,9 @@ func build(c):
 		d.box(Vector3(0,0,-side*.445),Vector3(.06,1.77,.886),"e6e3d6")
 		d.box(Vector3(-.034,0,-side*.445),Vector3(.016,.86,.886),"20504a")
 		d.rod(Vector3(-.071,-.26,-side*.78),Vector3(-.071,.26,-side*.78),.037,GOLD)
+		for h in [-.63,.63]:
+			d.box(Vector3(.036,h,-side*.445),Vector3(.016,.047,.816),"8c9596")
+		d.box(Vector3(.035,0,-side*.443),Vector3(.013,1.21,.045),"8c9596")
 		d.finish()
 		shutters.append(hinge)
 		var flash=Node3D.new()
@@ -290,6 +304,7 @@ func checkout(peer,pos,items):
 		game.biz.add_stock(s,units)
 		for j in 4:
 			if special[j]>0: Special.add(s,j+4,special[j])
+	elif b.has_method("buy_cart"): b.buy_cart(game,items)
 	else:
 		for key in items: b.buy(game,key)
 	game.save()
@@ -333,7 +348,7 @@ func update(dt):
 		var off=maxf(0.,eta-5.4)
 		var away=maxf(0.,-eta-5.2)
 		van.position=Vector3(-8.66+off*off*1.41-away*away*3.65,0,11.06+2.28*smoothstep(0.,2.8,off+away))
-		for j in 2: shutters[j].rotation.y=(1 if j==0 else -1)*1.66*(1.-smoothstep(4.32,5.25,absf(eta)))
+		for j in 2: shutters[j].rotation.y=(-1 if j==0 else 1)*1.76*(1.-smoothstep(4.32,5.25,absf(eta)))
 	for clerk in cashiers:
 		clerk.fabric.set_shader_parameter("reach",Vector4(.12*sin(s.time*2),1.1+.05*sin(s.time*5.),.48,.78))
 	basket.visible=game.playing and game.page=="" and !cart.is_empty() and !game.build.active
@@ -374,15 +389,9 @@ func update(dt):
 	if counter>=0 or selected>=0:
 		game.target=-11
 		game.hint.show()
-		game.hint.text=("E · Bezahlen" if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])+"   /   Korb %d · %d €   G −1"%[cart.size(),total(cart)]
+		game.hint.text=("E · Bezahlen    %d €"%total(cart) if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])
 		if counter<0 and selected>=26 and selected<26+benefits.size():
-			game.hint.text+="\n"+benefits[selected-26]+" · einmalig nach Aufstellen"
-		elif counter>=0:
-			var lines=[]
-			for key in cart:
-				if cart.find(key)==cart.rfind(key) or !lines.has("%d× %s"%[cart.count(key),title(key)]):
-					lines.append("%d× %s"%[cart.count(key),title(key)])
-			game.hint.text+="\n"+"  /  ".join(lines.slice(0,3))+("  …" if lines.size()>3 else "")
+			game.hint.text+="\n"+benefits[selected-26]+" · einmalig"
 	elif !cart.is_empty() and game.target==-1:
 		game.hint.show()
-		game.hint.text="Korb %d · %d €   /   G zurücklegen   /   Kasse %s"%[cart.size(),total(cart),["Wohnwerk","Bauhof","Supermarkt"][active_store]]
+		game.hint.text="Zur Kasse   ·   "+["Wohnwerk","Bauhof","Supermarkt"][active_store]

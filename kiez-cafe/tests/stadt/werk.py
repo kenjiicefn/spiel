@@ -196,3 +196,70 @@ for j in range(3):
   skin(b.context.object,['8B1639','AA2847','CC393C'][(k+j)%3])
   box(.05*(k-1.5),.153+.005*((j+k)%3),.05*(j-1),.024,.005,.013,green)
 save('ware7')
+# 75 cm grid. Identical top and plinth heights make continuous counter runs.
+for i in range(6):
+ w=.75 if i==1 else 1.5
+ paint=['236258','236258','7A3F2B','304651','913E2C','297065'][i]
+ box(0,.067,0,w-.103,.134,.628,dark,.008)
+ box(0,.51,0,w-.052,.776,.659,paint,.011)
+ box(0,.899,0,w-.028,.026,.713,gold,.004)
+ box(0,.945,0,w-.002,.072,.748,'EDDBBD',.013)
+ for k in range(10 if i==1 else 21):
+  x=(k-4.5 if i==1 else k-10)*.067
+  box(x,.504,-.338,.047,.704,.019,'825332' if i==2 else paint)
+  if i==1:
+   for s in [-1,1]:box(s*.357,.504,x,.018,.704,.047,paint)
+ for x in ([0] if i==1 else [-.356,.356]):
+  for j in range(3):
+   y=.242+.246*j
+   box(x,y,.338,.668,.232,.021,paint)
+   for xx in [-.103,.103]:
+    rod((x+xx,y+.045,.336),(x+xx,y+.045,.364),.008,gold)
+   rod((x-.11,y+.045,.363),(x+.11,y+.045,.363),.009,gold)
+ if i==2:
+  for s in [-1,1]:
+   for z in [-.294,.294]:
+    rod((s*.688,.984,z),(s*.688,1.56,z),.023,gold)
+  for y in [1.01,1.29,1.57]:
+   box(0,y,0,1.46,.036,.676,'724133')
+   box(0,y+.016,0,1.41,.016,.613,white)
+   if y>1.5:continue
+   for j in range(4):
+    x=(j-1.5)*.331
+    rod((x,y+.027,0),(x,y+.047,0),.139,white)
+    for k in range(3):
+     rod((x,y+.048+.052*k,0),(x,y+.1+.052*k,0),.085,'DA9B60' if k!=1 else '673C29')
+    rod((x,y+.204,0),(x,y+.222,0),.041,red)
+ if i==3:
+  for x in [-.41,0,.41]:
+   rod((x,.982,0),(x,1.036,0),.172,steel)
+   rod((x,1.03,0),(x,1.452,0),.153,'6C4329')
+   rod((x,1.153,0),(x,1.326,0),.154,white)
+   rod((x,1.45,0),(x,1.488,0),.164,gold)
+   rod((x,1.485,0),(x,1.529,0),.041,dark)
+   rod((x,1.238,.154),(x,1.238,.16),.046,paint)
+ if i==4:
+  for x in [-.66,.66]:
+   box(x,1.57,-.27,.066,1.19,.069,oak)
+   box(x,1.9,-.08,.034,.026,.396,gold)
+  box(0,2.161,-.1,1.49,.088,.53,oak)
+  box(0,1.873,-.1,1.42,.041,.44,oak)
+  for k in range(9):
+   x=(k-4)*.142
+   rod((x,1.9,-.091),(x,2.05,-.091),.059,white if k%2 else red)
+   rod((x,2.04,-.091),(x,2.052,-.091),.05,dark)
+  for k in range(4):
+   x=(k-1.5)*.285
+   for j in range(6):
+    rod((x,.98+j*.028,0),(x,1.004+j*.028,0),.118,white)
+ if i==5:
+  for j in range(6):
+   x=(j-2.5)*.219
+   rod((x,.98,0),(x,1.118,0),.092,'B35C41')
+   rod((x,1.11,0),(x,1.136,0),.099,'CB8053')
+   for k in range(6):
+    phi=k*m.pi/3+j
+    b.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1,location=v(x+.046*m.cos(phi),1.204+.025*(k%3),.065*m.sin(phi)))
+    o=b.context.object;o.scale=(.026,.061,.126);o.rotation_euler=(.39,.42,phi)
+    skin(o,['458342','245843','6D9544'][k%3])
+ save(str(25+i))
