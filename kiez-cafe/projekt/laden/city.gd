@@ -414,7 +414,7 @@ func business(s, b, w, food, order_name, total):
 		exterior_title.text = s.brand.to_upper()
 		tabs[1].text = s.brand.to_upper()
 	desk.mount_terminals(get_parent().build.extras)
-	desk.refresh(s)
+	desk.refresh(s,get_parent().shot)
 	display.update(s,food)
 	display.update_case(self,s,b,food)
 	board.update(s,b,food)

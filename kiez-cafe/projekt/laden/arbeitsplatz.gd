@@ -9,6 +9,47 @@ var clock
 var status
 var bars=[]
 var last=[]
+var award
+var plaque
+var cup_finish
+const METALS=["bb7144","bbc7cd","f2be58"]
+
+func trophy(parent):
+	award=Node3D.new()
+	parent.add_child(award)
+	award.position=Vector3(-.54,0,.06)
+	award.rotation.y=.27
+	var m=preload("res://produkte/barista.gd").new(award)
+	var a=preload("res://kern/crafts.gd").new(award,true)
+	m.casing(Vector3(0,.026,0),Vector3(.191,.052,.171),.01,"1c272a",.14)
+	m.casing(Vector3(0,.053,0),Vector3(.176,.007,.155),.003,"b38354",.61)
+	m.casing(Vector3(0,.026,.086),Vector3(.158,.033,.004),.001,"865331",.47)
+	plaque=label(award,"",Vector3(0,.026,.089),.016)
+	var cup=m.turn(Vector3.ZERO,[[0,57],[68,57],[71,61],[68,66],[30,71],[16,85],[11,115],[21,129],[44,136],[60,155],[74,201],[76,219],[73,224],[68,221],[65,200],[52,162],[32,148],[0,143]],METALS[0],.73)
+	cup_finish=cup.material_override
+	m.turn(Vector3.ZERO,[[0,207],[68,207],[68,211],[0,211]],"6b3724")
+	for j in 17:
+		var angle=j*TAU/17
+		a.shape("ball",Vector3(.034*sin(angle),.212,.034*cos(angle)),Vector3(.023,.002,.009),"fff0c8",Vector3(0,angle+.6,0))
+	for side in [-1,1]:
+		var last_point=Vector3(.071*side,.211,0)
+		for j in 14:
+			var t=(j+1)*PI/14.
+			var tip=Vector3(side*(.061+.01*cos(t)+.038*sin(t)),.18+.031*cos(t),0)
+			a.rod(last_point,tip,.01,"daa756")
+			last_point=tip
+	a.finish()
+	award.hide()
+
+func refresh_award(s,demo):
+	var wins=s.get("goal_wins",0)
+	var tier=3 if wins>=15 else (2 if wins>=5 else int(wins>0))
+	if demo and s.get("mastery",0)==25: tier=3
+	award.visible=tier>0
+	if tier:
+		cup_finish.albedo_color=Color(METALS[tier-1])
+		plaque.text=["BRONZE","SILBER","GOLD"][tier-1]+"   /   KIEZ"
+
 
 static func label(n,text,p,size,color=MILK):
 	var l=Label3D.new()
@@ -45,6 +86,7 @@ func build(c,x):
 	panel(a,0,.533,.733,.09,"19373b",.032)
 	label(n,"K I E Z    /    "+("STUDIO" if office else "KASSE"),Vector3(-.217,.533,.04),.024)
 	if office:
+		trophy(n)
 		clock=label(n,"",Vector3(.231,.533,.04),.023,MINT)
 		for j in 2:
 			var u=-.171+j*.342
@@ -106,10 +148,11 @@ func keyboard(n,m,a):
 				l.visibility_range_end=2.3
 			left+=width
 
-func refresh(s):
-	var values=[s.money,s.sales,int(s.minute),s.day,s.open,s.pantry.duplicate()]
+func refresh(s,demo=false):
+	var values=[s.money,s.sales,int(s.minute),s.day,s.open,s.pantry.duplicate(),s.get("goal_wins",0),s.get("mastery",0),demo]
 	if values==last: return
 	last=values
+	refresh_award(s,demo)
 	clock.text="Tag %d   /   %02d:%02d"%[s.day,int(s.minute/60),int(s.minute)%60]
 	balance.text="%d €"%s.money
 	sales.text="%d €"%s.sales
