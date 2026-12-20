@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50625920237,
+   "run_number": 339,
+   "head_branch": "team/kern",
+   "head_sha": "befd5224ee79fb8e61089b99ff5b6d0a672d8f19",
+   "display_title": "Handflächen an Greifpunkt ausrichten und Begleitplätze freihalten",
+   "created_at": "2026-12-20T12:35:45Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50625915808,
+   "run_number": 338,
+   "head_branch": "team/kern",
+   "head_sha": "befd5224ee79fb8e61089b99ff5b6d0a672d8f19",
+   "display_title": "Greifpunkt auf die Handfläche legen und den zweiten Gastplatz sichern",
+   "created_at": "2026-12-20T12:35:42Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50625886037,
+   "run_number": 337,
+   "head_branch": "team/npc",
+   "head_sha": "2414876ca177a729f98a99c1a72f98f10c5532f9",
+   "display_title": "Nur eine Hand pro Griff und gemeinsame Plätze für Zweierbestellungen",
+   "created_at": "2026-12-20T12:35:25Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50625880372,
+   "run_number": 336,
+   "head_branch": "team/npc",
+   "head_sha": "2414876ca177a729f98a99c1a72f98f10c5532f9",
+   "display_title": "Doppelte Hände entfernen, Ohren anlegen und zweite Gäste am Tisch ani…",
+   "created_at": "2026-12-20T12:35:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50625762206,
    "run_number": 335,
    "head_branch": "cafe-weiterentwicklung",
@@ -641,70 +697,7 @@
     "expires_at": "2027-01-19T12:26:50Z",
     "created_at": "2026-12-20T12:26:54Z"
    }
-  },
-  {
-   "id": 50624774901,
-   "run_number": 316,
-   "head_branch": "team/ausbau",
-   "head_sha": "023d1d52a07055abeb3b034f9e4bbc5b11f97319",
-   "display_title": "Robert ins Regallager versetzen",
-   "created_at": "2026-12-20T12:24:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364898858,
-    "size_in_bytes": 45478664,
-    "expires_at": "2027-01-19T12:25:37Z",
-    "created_at": "2026-12-20T12:25:40Z"
-   }
-  },
-  {
-   "id": 50624774901,
-   "run_number": 316,
-   "head_branch": "team/ausbau",
-   "head_sha": "023d1d52a07055abeb3b034f9e4bbc5b11f97319",
-   "display_title": "Robert ins Regallager versetzen",
-   "created_at": "2026-12-20T12:24:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17365277818,
-    "size_in_bytes": 45478273,
-    "expires_at": "2027-01-19T12:25:23Z",
-    "created_at": "2026-12-20T12:25:27Z"
-   }
-  },
-  {
-   "id": 50624770020,
-   "run_number": 315,
-   "head_branch": "team/ausbau",
-   "head_sha": "023d1d52a07055abeb3b034f9e4bbc5b11f97319",
-   "display_title": "Robert rechts im Regallager parken und beide Lagerwege testen",
-   "created_at": "2026-12-20T12:24:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365362742,
-    "size_in_bytes": 45478662,
-    "expires_at": "2027-01-19T12:25:58Z",
-    "created_at": "2026-12-20T12:26:02Z"
-   }
   }
  ],
- "at": 1797770124310
+ "at": 1797770151138
 }
