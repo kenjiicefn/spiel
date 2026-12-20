@@ -41,8 +41,8 @@
    "head_sha": "854b23c315d3603afd065c5b6a1b7a05bd9a283f",
    "display_title": "Kern · Sprunglandungen, dynamische Bedienpunkte und getrennte LAN-Snapshots",
    "created_at": "2026-12-20T00:15:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -69,12 +69,40 @@
    "head_sha": "b5dc41c0b7c6aa8957a2b3a8fb1d9ba02e315fa3",
    "display_title": "Produkte · Feine Zeiger und Naben für die Brühdruckanzeigen",
    "created_at": "2026-12-20T00:15:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337917903,
+    "size_in_bytes": 45359779,
+    "expires_at": "2027-01-19T00:16:18Z",
+    "created_at": "2026-12-20T00:16:22Z"
+   }
+  },
+  {
+   "id": 50558225780,
+   "run_number": 117,
+   "head_branch": "team/produkte",
+   "head_sha": "b5dc41c0b7c6aa8957a2b3a8fb1d9ba02e315fa3",
+   "display_title": "Produkte · Feine Zeiger und Naben für die Brühdruckanzeigen",
+   "created_at": "2026-12-20T00:15:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17337713825,
+    "size_in_bytes": 45348191,
+    "expires_at": "2027-01-19T00:15:47Z",
+    "created_at": "2026-12-20T00:15:51Z"
+   }
   },
   {
    "id": 50558212329,
@@ -83,12 +111,40 @@
    "head_sha": "33c775854bf2fd50cfc6c1b0322078c7f7736ac3",
    "display_title": "Ausbau · Mehr Platz zwischen den Küchenmaschinen",
    "created_at": "2026-12-20T00:15:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337842940,
+    "size_in_bytes": 45359776,
+    "expires_at": "2027-01-19T00:16:18Z",
+    "created_at": "2026-12-20T00:16:22Z"
+   }
+  },
+  {
+   "id": 50558212329,
+   "run_number": 116,
+   "head_branch": "team/ausbau",
+   "head_sha": "33c775854bf2fd50cfc6c1b0322078c7f7736ac3",
+   "display_title": "Ausbau · Mehr Platz zwischen den Küchenmaschinen",
+   "created_at": "2026-12-20T00:15:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17337693094,
+    "size_in_bytes": 45349451,
+    "expires_at": "2027-01-19T00:15:47Z",
+    "created_at": "2026-12-20T00:15:51Z"
+   }
   },
   {
    "id": 50558208432,
@@ -244,12 +300,19 @@
    "head_sha": "c39f5848fa3ad8427d2506f8a19d8237f9ecaf1c",
    "display_title": "Spielsystem · Admin mit Spitzenpersonal, Qualitätsvorrat und offenen …",
    "created_at": "2026-12-20T00:14:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337488630,
+    "size_in_bytes": 45359778,
+    "expires_at": "2027-01-19T00:16:11Z",
+    "created_at": "2026-12-20T00:16:15Z"
+   }
   },
   {
    "id": 50557587858,
@@ -558,70 +621,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50555102598,
-   "run_number": 96,
-   "head_branch": "team/laden",
-   "head_sha": "5817a3abbb2e686765be4810f5c3337d72de19b0",
-   "display_title": "Laden · Kurzer direkter Kücheneingang ohne schwebende Holzteile",
-   "created_at": "2026-12-19T23:41:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17336473975,
-    "size_in_bytes": 45348111,
-    "expires_at": "2027-01-18T23:42:44Z",
-    "created_at": "2026-12-19T23:42:47Z"
-   }
-  },
-  {
-   "id": 50555102598,
-   "run_number": 96,
-   "head_branch": "team/laden",
-   "head_sha": "5817a3abbb2e686765be4810f5c3337d72de19b0",
-   "display_title": "Laden · Kurzer direkter Kücheneingang ohne schwebende Holzteile",
-   "created_at": "2026-12-19T23:41:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17336666518,
-    "size_in_bytes": 45347871,
-    "expires_at": "2027-01-18T23:42:39Z",
-    "created_at": "2026-12-19T23:42:43Z"
-   }
-  },
-  {
-   "id": 50555096838,
-   "run_number": 95,
-   "head_branch": "team/laden",
-   "head_sha": "5817a3abbb2e686765be4810f5c3337d72de19b0",
-   "display_title": "Laden · Kurzer direkter Kücheneingang ohne schwebende Holzteile",
-   "created_at": "2026-12-19T23:41:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17337165295,
-    "size_in_bytes": 45348110,
-    "expires_at": "2027-01-18T23:43:08Z",
-    "created_at": "2026-12-19T23:43:12Z"
-   }
   }
  ],
- "at": 1797725779525
+ "at": 1797725799261
 }
