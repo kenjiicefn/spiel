@@ -21,13 +21,27 @@
  ],
  "runs": [
   {
+   "id": 50558655687,
+   "run_number": 130,
+   "head_branch": "team/kern",
+   "head_sha": "cd53c984699adfa18e01ef7c673ef33c2a00c122",
+   "display_title": "Kern · Lagerwand auch bei Bedienung und Abholung berücksichtigen",
+   "created_at": "2026-12-20T00:19:53Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50558649601,
    "run_number": 129,
    "head_branch": "team/kern",
    "head_sha": "cd53c984699adfa18e01ef7c673ef33c2a00c122",
    "display_title": "Kern · Bedienung und Tassenabholung durch die Lagerwand sperren",
    "created_at": "2026-12-20T00:19:48Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -41,12 +55,40 @@
    "head_sha": "0bbdce205122bdae0d3130ce999d5b70f0c458ac",
    "display_title": "Merge pull request #34 from kenjiicefn/team/laden",
    "created_at": "2026-12-20T00:18:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17337839099,
+    "size_in_bytes": 45359895,
+    "expires_at": "2027-01-19T00:20:12Z",
+    "created_at": "2026-12-20T00:20:16Z"
+   }
+  },
+  {
+   "id": 50558577116,
+   "run_number": 128,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0bbdce205122bdae0d3130ce999d5b70f0c458ac",
+   "display_title": "Merge pull request #34 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T00:18:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17338325648,
+    "size_in_bytes": 45359513,
+    "expires_at": "2027-01-19T00:19:47Z",
+    "created_at": "2026-12-20T00:19:50Z"
+   }
   },
   {
    "id": 50558570227,
@@ -616,5 +658,5 @@
    }
   }
  ],
- "at": 1797725992443
+ "at": 1797726026541
 }
