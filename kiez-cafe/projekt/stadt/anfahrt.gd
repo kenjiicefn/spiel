@@ -1,0 +1,220 @@
+extends Node3D
+const Craft=preload("res://kern/crafts.gd")
+const Detail=preload("res://produkte/barista.gd")
+const GREEN="154740"
+const GOLD="f2b64d"
+const WHITE="f8edd6"
+const SPOTS=[-3.1,3.1,-13.6,-19.]
+var parts=[]
+var vehicles=[]
+var indicators=[]
+var bus=Node3D.new()
+var panels=[]
+var wheels=[]
+var blink=Node3D.new()
+var riders=[]
+var travel=0.
+var previous=-1.
+var sound=AudioStreamPlayer3D.new()
+
+static func label(n,text,p,size):
+	var l=Label3D.new()
+	n.add_child(l)
+	l.font=preload("res://fonts/nunito.ttf")
+	l.font_size=64
+	l.pixel_size=size/64.
+	l.text=text
+	l.position=p
+	l.outline_size=0
+	l.modulate=Color(WHITE)
+	return l
+
+static func furniture(k):
+	var n=Node3D.new()
+	var a=Craft.new(n,true)
+	var m=Detail.new(n)
+	if k in [0,3]:
+		for side in [-1,1]:
+			a.box(Vector3(side*2.52,.012,0),Vector3(.082,.017,2.14),WHITE)
+			a.box(Vector3(0,.012,side*1.07),Vector3(5.1,.017,.068),WHITE)
+		a.rod(Vector3(-2.31,0,-1.34),Vector3(-2.31,2.28,-1.34),.067,"939d9a")
+		m.casing(Vector3(-2.31,2.02,-1.335),Vector3(.58,.68,.069),.042,"295b9b",.25)
+		label(n,"P",Vector3(-2.31,2.04,-1.291),.38)
+		label(n,"KIEZ",Vector3(-2.31,1.79,-1.29),.076)
+	elif k==1:
+		for j in 4:
+			var x=(j-1.5)*.81
+			for side in [-1,1]:
+				var foot=Vector3(x,.035,.43*side)
+				a.box(foot,Vector3(.142,.063,.17),GREEN)
+				a.rod(foot,foot+Vector3.UP*.86,.062,"a7b3b4")
+			a.rod(Vector3(x,.895,-.43),Vector3(x,.895,.43),.069,GREEN)
+			a.box(Vector3(x,.48,0),Vector3(.046,.131,.83),GOLD)
+	elif k==2:
+		for side in [-1,1]:
+			var p=Vector3(side*1.57,0,0)
+			m.casing(p+Vector3.UP*.27,Vector3(1.11,.54,.69),.033,GREEN,.19)
+			for i in 12:
+				a.box(p+Vector3((i-5.5)*.088,.276,.346),Vector3(.071,.451,.026),"965d34")
+				a.ball(p+Vector3(.394*cos(i*3.),.62+i%4*.084,.159*sin(i)),Vector3(.38,.41,.32),["35633c","739047","486f42"][i%3])
+		a.rod(Vector3.ZERO,Vector3.UP*2.65,.094,GREEN)
+		a.shape("pot",Vector3.UP*2.56,Vector3(.54,.32,.49),GREEN)
+		a.ball(Vector3.UP*2.44,Vector3(.42,.12,.42),"ffdc98",true)
+	else:
+		for x in [-1.,1.]:
+			a.box(Vector3(x,.23,0),Vector3(.133,.46,.54),GREEN)
+		for j in 5:
+			a.box(Vector3(0,.48,j*.108-.216),Vector3(2.49,.067,.1),"9f6844")
+			a.box(Vector3(0,.606+j*.103,-.241),Vector3(2.49,.09,.062),"a17553")
+		a.rod(Vector3(-1.7,0,0),Vector3(-1.7,2.49,0),.067,GREEN)
+		a.shape("tube",Vector3(-1.7,2.37,0),Vector3(.74,.08,.74),GOLD,Vector3(PI/2,0,0))
+		label(n,"H",Vector3(-1.7,2.37,.05),.47).modulate=Color(GREEN)
+		m.casing(Vector3(-1.69,1.36,0),Vector3(.67,.91,.086),.027,GREEN,.2)
+		label(n,"14  KIEZ CAFÉ\n06 – 22 Uhr\n"+("jede Minute" if k==6 else "alle 90 Sek."),Vector3(-1.69,1.53,.056),.078)
+		for j in 7: a.box(Vector3(-1.7,1.329-j*.047,.048),Vector3(.49-j%3*.065,.012,.007),WHITE)
+		if k>=5:
+			for x in [-1.34,1.35]:
+				a.box(Vector3(x,1.24,-.35),Vector3(.081,2.48,.082),GREEN)
+			m.casing(Vector3(0,2.5,0),Vector3(3.12,.126,1.36),.047,GREEN,.3)
+			a.box(Vector3(0,2.43,.327),Vector3(2.55,.018,.091),"fff1c8",Vector3.ZERO,true)
+			preload("res://produkte/manufaktur.gd").glass(n,Vector3(0,1.32,-.37),Vector3(2.65,2.17,.029))
+	a.finish()
+	return n
+
+func build(city):
+	city.add_child(self)
+	for i in 4:
+		var n=furniture(0)
+		add_child(n)
+		n.position=Vector3(SPOTS[i],-.052,11.02)
+		parts.append(n)
+		var car=city.cars[i].duplicate(0)
+		add_child(car)
+		car.scale=Vector3.ONE*.92
+		vehicles.append(car)
+		var turn=Node3D.new()
+		car.add_child(turn)
+		for side in [-1,1]:
+			Craft.new(turn).box(Vector3(side*2.18,.71,.68),Vector3(.056,.118,.24),"ff9d19",Vector3.ZERO,true)
+		indicators.append(turn)
+	for i in range(1,7):
+		if i==3: continue
+		var n=furniture(i)
+		add_child(n)
+		n.position=Vector3(-15.9 if i==1 else (-23. if i==2 else 8.44),0,9.12)
+		parts.append(n)
+	build_bus()
+
+func build_bus():
+	add_child(bus)
+	var m=Detail.new(bus)
+	var a=Craft.new(bus,true)
+	m.casing(Vector3(0,.84,0),Vector3(8.42,.97,2.12),.122,GREEN,.34)
+	m.casing(Vector3(0,2.88,0),Vector3(8.36,.186,2.14),.074,WHITE,.26)
+	m.casing(Vector3(.5,3.05,0),Vector3(3.7,.224,1.53),.063,"667474",.48)
+	for k in 18: a.box(Vector3(.1+k*.11,3.168,0),Vector3(.043,.014,1.18),GREEN)
+	for side in [-1,1]:
+		a.box(Vector3(4.09*side,2.,0),Vector3(.14,1.52,2.07),"1e3540")
+		for i in 7:
+			if side<0 and i==1: continue
+			var x=-3.48+1.16*i
+			a.box(Vector3(x,2.02,1.01*side),Vector3(1.15,1.55,.09),"24404a")
+			a.box(Vector3(x-.54,2.02,1.067*side),Vector3(.076,1.57,.087),GREEN)
+			a.box(Vector3(x,2.35,1.068*side),Vector3(1.12,.031,.011),"839891")
+			a.box(Vector3(x,1.14,1.07*side),Vector3(1.16,.144,.034),GOLD)
+		a.box(Vector3(-4.218,.732,.76*side),Vector3(.062,.194,.36),"fff4c2",Vector3.ZERO,true)
+		a.box(Vector3(4.219,.731,.76*side),Vector3(.049,.22,.21),"f13a24",Vector3.ZERO,true)
+		var door=Node3D.new()
+		bus.add_child(door)
+		panels.append(door)
+		var d=Craft.new(door,true)
+		d.box(Vector3(0,1.588,-1.115),Vector3(.579,2.39,.06),GREEN)
+		d.box(Vector3(0,1.749,-1.151),Vector3(.502,1.97,.026),"1b3338")
+		d.rod(Vector3(0,.864,-1.19),Vector3(0,1.99,-1.19),.022,GOLD)
+		d.finish()
+		var wheel=preload("res://stadt/strasse.gd").axle(bus,side*2.86,1)
+		wheel.scale=Vector3(1.23,1.23,1.14)
+		wheel.position.y=.396
+		wheels.append(wheel)
+	a.box(Vector3(-2.32,.363,-1.06),Vector3(1.19,.079,.388),"9ea5a6")
+	var signboard=label(bus,"14   LINDENVIERTEL",Vector3(-4.175,2.57,0),.145)
+	signboard.rotation.y=-PI/2
+	signboard.modulate=Color(GOLD)
+	a.finish()
+	bus.add_child(blink)
+	for side in [-1,1]: Craft.new(blink).box(Vector3(4.231*side,1.03,-.935),Vector3(.082,.124,.23),"ffab1b",Vector3.ZERO,true)
+	for j in 3:
+		var person=preload("res://npc/person.gd").new()
+		add_child(person)
+		person.build(14+j)
+		riders.append(person)
+	var audio=AudioStreamWAV.new()
+	var samples=PackedByteArray()
+	for i in 11025:
+		var v=TAU*i/11025.
+		samples.append(clampi(roundi(128+19*sin(v*54.)+7*sin(v*108.+sin(v*3.))+4*sin(v*213.)),0,255))
+	audio.mix_rate=11025
+	audio.data=samples
+	audio.loop_mode=AudioStreamWAV.LOOP_FORWARD
+	audio.loop_end=samples.size()
+	sound.stream=audio
+	sound.unit_size=4.
+	sound.max_distance=28.
+	sound.volume_db=-24.
+	bus.add_child(sound)
+
+func step(game,dt):
+	var s=game.state
+	var flags=s.get("district",0)
+	visible=flags!=0 and game.playing
+	if !visible:
+		sound.stop()
+		return
+	for i in 4:
+		parts[i].visible=bool(flags&(1 if i<2 else 8))
+		var car=vehicles[i]
+		var until=s.get("parking_until",[0.,0.,0.,0.])[i]
+		var left=until-s.time
+		car.visible=parts[i].visible and left>0
+		if car.visible:
+			var offset=maxf(0.,left-64.)
+			var leave=maxf(0.,5.-left)
+			var ramp=smoothstep(.0,3.,offset+leave)
+			car.position=Vector3(SPOTS[i]+.93*(offset*offset-leave*leave),0,11.02+1.85*ramp)
+			car.rotation.y=PI+.28*sin(ramp*PI)*(1 if leave>0 else -1)
+			indicators[i].visible=ramp>0 and fmod(s.time,.72)<.36
+	parts[4].visible=bool(flags&2)
+	parts[5].visible=bool(flags&4)
+	bus.visible=bool(flags&16)
+	for j in 3: parts[6+j].visible=bus.visible and j==(2 if flags&64 else (1 if flags&32 else 0))
+	if !bus.visible:
+		sound.stop()
+		for r in riders: r.hide()
+		return
+	var t=fposmod(s.time,60. if flags&64 else 90.)
+	var phase=clampf(t-8.,-8.,16.)
+	var dx=maxf(0.,-phase)-maxf(0.,phase-8.)
+	var x=10.72+dx*absf(dx)*.98
+	var door_open=smoothstep(0.,.75,phase)*(1.-smoothstep(6.6,7.5,phase))
+	bus.position=Vector3(x,0,11.28+1.8*smoothstep(0.,4.,absf(dx)))
+	for j in 2:
+		panels[j].position.x=-2.32+(-1 if j==0 else 1)*(.29+.61*door_open)
+		wheels[j].rotation.z=-x/.42
+	blink.visible=absf(dx)<3.3 and fmod(t,.76)<.38
+	for j in 3:
+		var rider=riders[j]
+		var age=t-9.-j*1.18
+		rider.visible=age>=0. and age<24.
+		if j==2:
+			for trip in s.get("travel",{}).values():
+				if trip[0].y>10. and absf(trip[1]-(s.time-t+11.35))<.05: rider.hide()
+		if !rider.visible: continue
+		var walk=maxf(age-1.1,0.)
+		rider.position=Vector3(8.4+walk*(1.24 if j!=1 else -1.35),.36*(1.-smoothstep(0.,.4,age)),10.22-1.83*minf(1.1,age))
+		rider.rotation.y=PI if walk==0. else (PI/2 if j!=1 else -PI/2)
+		rider.walk(dt,1.)
+	var outside=game.pos.y>6. and game.pos.y<21.5 and absf(game.pos.x)<49.
+	if outside and absf(dx)<6. and game.sound.traffic_volume>0:
+		sound.volume_db=-21.+linear_to_db(game.sound.traffic_volume)
+		if !sound.playing: sound.play()
+	elif sound.playing: sound.stop()

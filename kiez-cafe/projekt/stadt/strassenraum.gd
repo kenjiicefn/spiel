@@ -3,6 +3,15 @@ extends "res://kern/weltbasis.gd"
 const Advent=preload("res://stadt/advent.gd")
 var festive=Node3D.new()
 var sky_effects=preload("res://stadt/witterung.gd").new()
+var transit=preload("res://stadt/anfahrt.gd").new()
+func street_preview(k):
+	var model=transit.furniture(k)
+	if k in [0,3]:
+		var car=cars[0].duplicate(0)
+		car.scale=Vector3.ONE*.88
+		car.position=Vector3.ZERO
+		model.add_child(car)
+	return model
 func city():
 	add_child(sky_effects)
 	# Leave the cellar stairwell open between x 6..8.2 and z -22..-6.55.
@@ -133,6 +142,7 @@ func city():
 	g = old
 	street_details()
 	for i in 8: vehicle(i)
+	transit.build(self)
 
 func gift_drop(v):
 	var drop = MeshInstance3D.new()
@@ -386,6 +396,7 @@ func vehicle(i):
 	car.scale = Vector3.ONE * (0.93 + 0.043 * (i % 4))
 
 func _process(_dt):
+	if transit.is_inside_tree() and get_parent().get("state")!=null: transit.step(get_parent(),_dt)
 	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state)
 	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
 	var t = Time.get_ticks_msec() * 0.001
@@ -396,8 +407,21 @@ func _process(_dt):
 		water[j].scale=Vector3(.052,.085,.052)
 	for i in cars.size():
 		var s = 1 if i % 2 else -1
-		for axle in wheels[i]: axle.rotation.z = -t*6.2/(.346*cars[i].scale.x)
-		cars[i].position = Vector3(wrapf(t * 6.2 + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, 14 + s * 1.97)
+		var distance=t*6.2
+		var lane=14+s*1.97
+		if s<0 and transit.is_visible_in_tree() and transit.bus.visible:
+			# Reserve a gap in westbound traffic for the entire stop, including
+			# departure. Complete whole 124 m loops before the next cycle.
+			var state=get_parent().state
+			var period=60. if state.district&64 else 90.
+			var clock=fposmod(state.time,period)
+			var progress=clampf((clock-24.)/(period-24.),0.,1.)
+			var extra=roundf(((period-24.)*6.2+125.44)/124.)*124.-125.44
+			distance=-transit.bus.position.x+15.5-s*7+extra*progress
+			lane=13.45
+		elif s<0 and transit.is_visible_in_tree(): lane=13.45
+		for axle in wheels[i]: axle.rotation.z = -distance/(.346*cars[i].scale.x)
+		cars[i].position = Vector3(wrapf(distance + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, lane)
 
 func canopy(x, z):
 	var leaves = SurfaceTool.new()
