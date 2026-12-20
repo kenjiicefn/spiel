@@ -15,7 +15,7 @@
    "head_sha": "32e9107df9e9c67ea170fc9285e2d2c1b4d41bbd",
    "display_title": "A5/A6 · Wartung für zehn Stationen und Urlaub im Schichtplan",
    "created_at": "2026-12-20T12:20:44Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -29,7 +29,7 @@
    "head_sha": "32e9107df9e9c67ea170fc9285e2d2c1b4d41bbd",
    "display_title": "Schichtwechsel und freie Geräte in geöffneten Menüs aktualisieren",
    "created_at": "2026-12-20T12:20:43Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -562,5 +562,5 @@
    "common": true
   }
  ],
- "at": 1797769249125
+ "at": 1797769261049
 }
