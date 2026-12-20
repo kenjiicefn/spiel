@@ -19,7 +19,11 @@ static func page(ui):
 	ui.btn("Warten   ·   %d €"%(5+floori(s.wear/5.)),114,469,354,42,g.send.bind(403),ui.GOLD,17,blocked or s.wear==0)
 	ui.btn("Schulung %d / 5   ·   60 €"%s.training,114,520,354,42,g.send.bind(404),ui.GREEN,17,blocked or s.training>=5)
 	ui.btn("Leitung entlassen" if s.manager else "Leitung   ·   150 € + 6 € täglich",114,571,354,42,g.send.bind(405),ui.GREEN,17,blocked)
-	ui.txt("Leitung spart Energie und wartet automatisch ab 85 %. Schulung verkürzt die Zubereitung.",114,621,353,72,16,ui.MINT,0,true)
+	if s.has("relief") and s.money<0:
+		ui.btn("Sanieren · auf 50 € · 12 % vom Umsatz",114,630,354,51,g.send.bind(429),ui.GOLD,15,blocked or s.day-s.sanitation_day<7)
+	elif s.get("relief",0)>0:
+		ui.txt("Sanierung · %d € offen · 12 %% vom Umsatz, mindestens 25 € bleiben."%s.relief,114,621,353,72,16,ui.MINT,0,true)
+	else: ui.txt("Leitung spart Energie und wartet automatisch ab 85 %. Schulung verkürzt die Zubereitung.",114,621,353,72,16,ui.MINT,0,true)
 	for j in 8:
 		var x=511+j%2*425
 		var y=247+floori(j/2.)*117

@@ -368,10 +368,15 @@ func purchase():
 	txt("Warenkorb",942,268,292,44,26,PAPER)
 	txt("%d €"%total[1],1190,268,129,44,26,GOLD,2)
 	for j in 4:
-		txt(B.ING[j],942,330+j*34,195,31,18,MINT)
+		var expiry=0
+		for lot in s.get("lots",[[],[],[],[]])[j]:
+			if lot[0]<=s.day+1: expiry+=lot[1]
+		txt(B.ING[j]+(" · %d heute fällig"%expiry if expiry else ""),942,330+j*34,289,31,16,GOLD if expiry else MINT)
 		txt("+%d"%total[2][j],1168,330+j*34,147,31,18,PAPER,2)
 	if s_management() and !g.lesson.active:
 		btn(g.biz.M.SUPPLIERS[s.supplier]+" wechseln",1032,151,313,46,g.send.bind(400),GREEN,17,!g.host)
+		var event="Feiertag" if s.day%7==0 else ("Preiskampf" if s.day%5==0 else "Normalbetrieb")
+		txt(g.biz.M.SEASON[g.biz.M.season(s)]+" · "+event+(" · Min. 20 Stück" if s.supplier==1 else ""),909,206,437,32,15,SOFT,2)
 	var eta=g.biz.M.seconds(s) if s_management() else (6 if s.skills[7] else 12)
 	status=txt(supply() if s.shipment>=0 else "Lieferung in %d s   ·   frei Haus"%eta,942,471,390,58,18,GOLD,0,true)
 	if s.shipment>=0:
@@ -1080,7 +1085,7 @@ func counter_page(name):
 			if detail.size()==10:
 				lines[4]="Ausgaben inkl. Betrieb    −%d €"%r[2]
 				lines.append("Gegangen %d · Beschwerden %d · Kulanz %d € · Verderb %d"%[detail[0],detail[1],detail[2],detail[7]])
-				lines.append("Miete %d · Strom %d · Wasser %d · Zins %d · Projekte +%d €"%[detail[3],detail[4],detail[5],detail[6],detail[8]])
+				lines.append("Miete %d · Strom %d · Wasser %d · Zins %d · Tilgung %d · Projekte +%d €"%[detail[3],detail[4],detail[5],detail[6],s.get("last_instalment",0),detail[8]])
 			for i in lines.size(): txt(lines[i],380,202+i*30,670,30,21 if i==6 else 17,GREEN if i==6 else INK)
 			var rater=s.get("last_reviews",[0])
 			box(378,481,680,113,INK,7)
