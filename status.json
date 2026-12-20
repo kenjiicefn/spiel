@@ -47,12 +47,20 @@
    "head_sha": "9aebb06650808f6b4b601ded3d868b3d8f75640d",
    "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
    "created_at": "2026-12-20T22:49:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.308",
+   "combined": true,
+   "file": {
+    "id": 17392316135,
+    "size_in_bytes": 68322367,
+    "expires_at": "2027-01-19T22:50:16Z",
+    "created_at": "2026-12-20T22:50:20Z"
+   }
   },
   {
    "id": 50690751164,
@@ -97,12 +105,42 @@
    "head_sha": "62bfd7229bf8457454e49bba87886d9f8a7f21c9",
    "display_title": "Merge pull request #185 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T22:48:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.305",
+   "combined": true,
+   "file": {
+    "id": 17392196980,
+    "size_in_bytes": 68322359,
+    "expires_at": "2027-01-19T22:50:12Z",
+    "created_at": "2026-12-20T22:50:18Z"
+   }
+  },
+  {
+   "id": 50690727163,
+   "run_number": 710,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "62bfd7229bf8457454e49bba87886d9f8a7f21c9",
+   "display_title": "Merge pull request #185 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T22:48:33Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.305",
+   "combined": false,
+   "file": {
+    "id": 17391539981,
+    "size_in_bytes": 68321656,
+    "expires_at": "2027-01-19T22:49:25Z",
+    "created_at": "2026-12-20T22:49:30Z"
+   }
   },
   {
    "id": 50690562226,
@@ -561,73 +599,7 @@
     "expires_at": "2027-01-19T22:12:03Z",
     "created_at": "2026-12-20T22:12:09Z"
    }
-  },
-  {
-   "id": 50686264024,
-   "run_number": 692,
-   "head_branch": "team/kern",
-   "head_sha": "5a23834aa67cc473ec018b518388ecdf19a5e288",
-   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
-   "created_at": "2026-12-20T22:06:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.287",
-   "combined": true,
-   "file": {
-    "id": 17390531796,
-    "size_in_bytes": 65842691,
-    "expires_at": "2027-01-19T22:07:33Z",
-    "created_at": "2026-12-20T22:07:38Z"
-   }
-  },
-  {
-   "id": 50686264024,
-   "run_number": 692,
-   "head_branch": "team/kern",
-   "head_sha": "5a23834aa67cc473ec018b518388ecdf19a5e288",
-   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
-   "created_at": "2026-12-20T22:06:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.287",
-   "combined": false,
-   "file": {
-    "id": 17390362317,
-    "size_in_bytes": 63871186,
-    "expires_at": "2027-01-19T22:07:12Z",
-    "created_at": "2026-12-20T22:07:16Z"
-   }
-  },
-  {
-   "id": 50686259282,
-   "run_number": 691,
-   "head_branch": "team/kern",
-   "head_sha": "5a23834aa67cc473ec018b518388ecdf19a5e288",
-   "display_title": "Beidhändiger Transport, Weg zur Feinkost und Mischkorbtest",
-   "created_at": "2026-12-20T22:06:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.286",
-   "combined": true,
-   "file": {
-    "id": 17389918369,
-    "size_in_bytes": 65842690,
-    "expires_at": "2027-01-19T22:07:17Z",
-    "created_at": "2026-12-20T22:07:21Z"
-   }
   }
  ],
- "at": 1797807005722
+ "at": 1797807036503
 }
