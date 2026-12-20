@@ -33,12 +33,42 @@
    "head_sha": "9d802f079d2a1d2f96314386784bc093dd161768",
    "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
    "created_at": "2026-12-20T19:54:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.207",
+   "combined": true,
+   "file": {
+    "id": 17385045582,
+    "size_in_bytes": 45645303,
+    "expires_at": "2027-01-19T19:55:52Z",
+    "created_at": "2026-12-20T19:55:55Z"
+   }
+  },
+  {
+   "id": 50672362743,
+   "run_number": 612,
+   "head_branch": "team/stadt",
+   "head_sha": "9d802f079d2a1d2f96314386784bc093dd161768",
+   "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
+   "created_at": "2026-12-20T19:54:28Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.207",
+   "combined": false,
+   "file": {
+    "id": 17385140202,
+    "size_in_bytes": 45616969,
+    "expires_at": "2027-01-19T19:55:05Z",
+    "created_at": "2026-12-20T19:55:09Z"
+   }
   },
   {
    "id": 50672358981,
@@ -853,29 +883,7 @@
     "expires_at": "2027-01-19T19:43:46Z",
     "created_at": "2026-12-20T19:43:51Z"
    }
-  },
-  {
-   "id": 50671176324,
-   "run_number": 586,
-   "head_branch": "team/kern",
-   "head_sha": "fe3c0c93c8a19ebe8933212e674f6f98d3a2cf69",
-   "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
-   "created_at": "2026-12-20T19:42:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.181",
-   "combined": true,
-   "file": {
-    "id": 17384680488,
-    "size_in_bytes": 45630248,
-    "expires_at": "2027-01-19T19:44:34Z",
-    "created_at": "2026-12-20T19:44:38Z"
-   }
   }
  ],
- "at": 1797796558158
+ "at": 1797796572167
 }
