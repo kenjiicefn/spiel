@@ -4,6 +4,9 @@
    "ref": "refs/heads/team/ausbau"
   },
   {
+   "ref": "refs/heads/team/interface"
+  },
+  {
    "ref": "refs/heads/team/kern"
   },
   {
@@ -23,6 +26,48 @@
   }
  ],
  "runs": [
+  {
+   "id": 50560352550,
+   "run_number": 146,
+   "head_branch": "team/interface",
+   "head_sha": "f0615af021c5647f39ff407f7d97938932b0557f",
+   "display_title": "Merge pull request #43 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T00:37:53Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50560349010,
+   "run_number": 145,
+   "head_branch": "team/stadt",
+   "head_sha": "0585d5d549791e6121c80dbdbd6a0854673fdecc",
+   "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
+   "created_at": "2026-12-20T00:37:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50560341281,
+   "run_number": 144,
+   "head_branch": "team/stadt",
+   "head_sha": "0585d5d549791e6121c80dbdbd6a0854673fdecc",
+   "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
+   "created_at": "2026-12-20T00:37:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50560061765,
    "run_number": 143,
@@ -610,70 +655,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50558442510,
-   "run_number": 122,
-   "head_branch": "team/kern",
-   "head_sha": "ae692632df4c9176d820a1fde42da6f18d32e7c3",
-   "display_title": "Kern · Sprunglandungen, dynamische Bedienpunkte und getrennte LAN-Snapshots",
-   "created_at": "2026-12-20T00:17:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17337618560,
-    "size_in_bytes": 45359879,
-    "expires_at": "2027-01-19T00:18:35Z",
-    "created_at": "2026-12-20T00:18:39Z"
-   }
-  },
-  {
-   "id": 50558442510,
-   "run_number": 122,
-   "head_branch": "team/kern",
-   "head_sha": "ae692632df4c9176d820a1fde42da6f18d32e7c3",
-   "display_title": "Kern · Sprunglandungen, dynamische Bedienpunkte und getrennte LAN-Snapshots",
-   "created_at": "2026-12-20T00:17:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17338415536,
-    "size_in_bytes": 45348934,
-    "expires_at": "2027-01-19T00:18:15Z",
-    "created_at": "2026-12-20T00:18:19Z"
-   }
-  },
-  {
-   "id": 50558438514,
-   "run_number": 121,
-   "head_branch": "team/kern",
-   "head_sha": "ae692632df4c9176d820a1fde42da6f18d32e7c3",
-   "display_title": "Kern separat startbar halten und Regressionstests an WC-Zugang, Tisch…",
-   "created_at": "2026-12-20T00:17:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17337548777,
-    "size_in_bytes": 45359879,
-    "expires_at": "2027-01-19T00:18:34Z",
-    "created_at": "2026-12-20T00:18:38Z"
-   }
   }
  ],
- "at": 1797726966933
+ "at": 1797727080663
 }
