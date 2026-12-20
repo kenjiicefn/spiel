@@ -33,7 +33,7 @@
    "head_sha": "b37d10526ba2815bc7f6e4752a400ba3edbe0614",
    "display_title": "Merge pull request #72 from kenjiicefn/team/laden",
    "created_at": "2026-12-20T11:31:26Z",
-   "status": "pending",
+   "status": "queued",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -117,12 +117,40 @@
    "head_sha": "9c3ab5410c79fa9bc9ba09893572ac090a1049c3",
    "display_title": "Büro · Betriebsleitung, Rechte, Tagesbilanz und Geduld",
    "created_at": "2026-12-20T11:30:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17363531392,
+    "size_in_bytes": 45447418,
+    "expires_at": "2027-01-19T11:31:32Z",
+    "created_at": "2026-12-20T11:31:35Z"
+   }
+  },
+  {
+   "id": 50619391504,
+   "run_number": 237,
+   "head_branch": "team/interface",
+   "head_sha": "9c3ab5410c79fa9bc9ba09893572ac090a1049c3",
+   "display_title": "Büro · Betriebsleitung, Rechte, Tagesbilanz und Geduld",
+   "created_at": "2026-12-20T11:30:28Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17363706192,
+    "size_in_bytes": 45430280,
+    "expires_at": "2027-01-19T11:31:03Z",
+    "created_at": "2026-12-20T11:31:07Z"
+   }
   },
   {
    "id": 50619385387,
@@ -145,12 +173,40 @@
    "head_sha": "71d5d1ee0946b6352ceb0ed7a12bdbd34e7d81cc",
    "display_title": "Kern · Koop-Rechte, Inventarplatzierung und Mimik",
    "created_at": "2026-12-20T11:30:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17363058429,
+    "size_in_bytes": 45447418,
+    "expires_at": "2027-01-19T11:31:28Z",
+    "created_at": "2026-12-20T11:31:32Z"
+   }
+  },
+  {
+   "id": 50619382661,
+   "run_number": 235,
+   "head_branch": "team/kern",
+   "head_sha": "71d5d1ee0946b6352ceb0ed7a12bdbd34e7d81cc",
+   "display_title": "Kern · Koop-Rechte, Inventarplatzierung und Mimik",
+   "created_at": "2026-12-20T11:30:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17363512384,
+    "size_in_bytes": 45421605,
+    "expires_at": "2027-01-19T11:30:58Z",
+    "created_at": "2026-12-20T11:31:02Z"
+   }
   },
   {
    "id": 50619375261,
@@ -159,12 +215,19 @@
    "head_sha": "71d5d1ee0946b6352ceb0ed7a12bdbd34e7d81cc",
    "display_title": "Kern · Koop-Rechte, Inventarplatzierung und Mimik",
    "created_at": "2026-12-20T11:30:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17363187305,
+    "size_in_bytes": 45447419,
+    "expires_at": "2027-01-19T11:31:32Z",
+    "created_at": "2026-12-20T11:31:36Z"
+   }
   },
   {
    "id": 50619165069,
@@ -732,28 +795,7 @@
     "expires_at": "2027-01-19T10:56:43Z",
     "created_at": "2026-12-20T10:56:47Z"
    }
-  },
-  {
-   "id": 50616065058,
-   "run_number": 216,
-   "head_branch": "team/kern",
-   "head_sha": "8c9c363abaa4504f5dcabb9afb93caca99077b65",
-   "display_title": "Während der Wiederverbindung keine Pakete an geschlossenen Socket senden",
-   "created_at": "2026-12-20T10:55:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17361129538,
-    "size_in_bytes": 45424554,
-    "expires_at": "2027-01-19T10:56:50Z",
-    "created_at": "2026-12-20T10:56:53Z"
-   }
   }
  ],
- "at": 1797766290513
+ "at": 1797766305036
 }
