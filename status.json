@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50624148741,
+   "run_number": 298,
+   "head_branch": "team/spielsystem",
+   "head_sha": "873b2892a1b661761f263648b4f9cb39e366f41c",
+   "display_title": "A5/A6 · Einzelwartung und bezahlter Urlaub mit automatischer Rückkehr",
+   "created_at": "2026-12-20T12:18:37Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624144809,
+   "run_number": 297,
+   "head_branch": "team/spielsystem",
+   "head_sha": "873b2892a1b661761f263648b4f9cb39e366f41c",
+   "display_title": "A5/A6 · Einzelwartung und bezahlter Urlaub mit automatischer Rückkehr",
+   "created_at": "2026-12-20T12:18:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50623902818,
    "run_number": 296,
    "head_branch": "cafe-weiterentwicklung",
@@ -615,5 +643,5 @@
    }
   }
  ],
- "at": 1797769081089
+ "at": 1797769129055
 }
