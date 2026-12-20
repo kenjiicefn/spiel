@@ -33,7 +33,7 @@
    "head_sha": "ec10469d93b067dc26fe3e95de09f84fb7ebae8d",
    "display_title": "Merge pull request #111 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T15:06:18Z",
-   "status": "pending",
+   "status": "queued",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -690,49 +690,7 @@
     "expires_at": "2027-01-19T14:31:37Z",
     "created_at": "2026-12-20T14:31:41Z"
    }
-  },
-  {
-   "id": 50637419145,
-   "run_number": 386,
-   "head_branch": "team/spielsystem",
-   "head_sha": "01a8fa394e545b5046b213a1896899013791cbf3",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:27:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370363740,
-    "size_in_bytes": 45506726,
-    "expires_at": "2027-01-19T14:28:43Z",
-    "created_at": "2026-12-20T14:28:47Z"
-   }
-  },
-  {
-   "id": 50637419145,
-   "run_number": 386,
-   "head_branch": "team/spielsystem",
-   "head_sha": "01a8fa394e545b5046b213a1896899013791cbf3",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:27:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17369594579,
-    "size_in_bytes": 45490740,
-    "expires_at": "2027-01-19T14:28:20Z",
-    "created_at": "2026-12-20T14:28:24Z"
-   }
   }
  ],
- "at": 1797779182782
+ "at": 1797779195361
 }
