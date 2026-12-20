@@ -89,12 +89,42 @@
    "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
    "display_title": "Großlieferungen vom Wagen zur Tür tragen",
    "created_at": "2026-12-20T22:05:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.283",
+   "combined": true,
+   "file": {
+    "id": 17390571417,
+    "size_in_bytes": 65842526,
+    "expires_at": "2027-01-19T22:06:58Z",
+    "created_at": "2026-12-20T22:07:01Z"
+   }
+  },
+  {
+   "id": 50686228161,
+   "run_number": 688,
+   "head_branch": "team/npc",
+   "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
+   "display_title": "Großlieferungen vom Wagen zur Tür tragen",
+   "created_at": "2026-12-20T22:05:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.283",
+   "combined": false,
+   "file": {
+    "id": 17390143703,
+    "size_in_bytes": 63871163,
+    "expires_at": "2027-01-19T22:06:44Z",
+    "created_at": "2026-12-20T22:06:48Z"
+   }
   },
   {
    "id": 50686223228,
@@ -103,12 +133,20 @@
    "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
    "display_title": "Fahrer und Lagerkraft heben und tragen Pakete mit beiden Händen",
    "created_at": "2026-12-20T22:05:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.282",
+   "combined": true,
+   "file": {
+    "id": 17390148243,
+    "size_in_bytes": 65842524,
+    "expires_at": "2027-01-19T22:06:57Z",
+    "created_at": "2026-12-20T22:07:01Z"
+   }
   },
   {
    "id": 50686214872,
@@ -607,73 +645,7 @@
     "expires_at": "2027-01-19T21:56:21Z",
     "created_at": "2026-12-20T21:56:25Z"
    }
-  },
-  {
-   "id": 50684909937,
-   "run_number": 670,
-   "head_branch": "team/kern",
-   "head_sha": "cf2e58e6a0e04c1bc7979096e3023aa36a4861ac",
-   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
-   "created_at": "2026-12-20T21:53:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.265",
-   "combined": true,
-   "file": {
-    "id": 17389263395,
-    "size_in_bytes": 65467396,
-    "expires_at": "2027-01-19T21:54:29Z",
-    "created_at": "2026-12-20T21:54:34Z"
-   }
-  },
-  {
-   "id": 50684909937,
-   "run_number": 670,
-   "head_branch": "team/kern",
-   "head_sha": "cf2e58e6a0e04c1bc7979096e3023aa36a4861ac",
-   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
-   "created_at": "2026-12-20T21:53:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.265",
-   "combined": false,
-   "file": {
-    "id": 17389023973,
-    "size_in_bytes": 63870766,
-    "expires_at": "2027-01-19T21:53:56Z",
-    "created_at": "2026-12-20T21:54:00Z"
-   }
-  },
-  {
-   "id": 50684894745,
-   "run_number": 669,
-   "head_branch": "team/kern",
-   "head_sha": "cf2e58e6a0e04c1bc7979096e3023aa36a4861ac",
-   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
-   "created_at": "2026-12-20T21:53:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.264",
-   "combined": true,
-   "file": {
-    "id": 17389477920,
-    "size_in_bytes": 65467396,
-    "expires_at": "2027-01-19T21:54:19Z",
-    "created_at": "2026-12-20T21:54:24Z"
-   }
   }
  ],
- "at": 1797804421862
+ "at": 1797804436369
 }
