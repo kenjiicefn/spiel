@@ -87,6 +87,16 @@ func make_dock(city,cam):
 	var detail=Craft.new(scanner)
 	detail.box(Vector3(0,.317,-.138),Vector3(.126,.012,.003),"e94228",Vector3.ZERO,true)
 	for j in 11: detail.box(Vector3((j-5)*.011,.324,.138),Vector3(.003+j%3*.002,.059,.002),"b5e5c4")
+	for side in [-1,1]:
+		for j in 6:
+			detail.box(Vector3(side*.095,.30+j*.009,-.052),Vector3(.004,.004,.087),"283431")
+		for y in [.27,.363]:
+			detail.rod(Vector3(side*.068,y,.135),Vector3(side*.068,y,.142),.009,STEEL)
+		device.casing(Vector3(side*.06,.301,-.14),Vector3(.019,.046,.008),.003,STEEL,.73)
+	for k in 7:
+		detail.box(Vector3(0,.099+k*.014,.032),Vector3(.076,.007,.024),"465351")
+	device.casing(Vector3(0,.317,.137),Vector3(.149,.095,.002),.0008,"0d3432",.2)
+	detail.box(Vector3(0,.368,.14),Vector3(.101,.004,.004),"ffa348",Vector3.ZERO,true)
 	handheld=scanner.duplicate(0)
 	cam.add_child(handheld)
 	handheld.position=Vector3(.194,-.319,-.429)
@@ -96,6 +106,7 @@ func make_dock(city,cam):
 	handheld.hide()
 
 func scan(build):
-	handheld.visible=build.active and build.held<0
+	handheld.visible=build.active
 	scanner.visible=!build.active
-	diode.visible=build.focus>=0
+	handheld.position.x=.279 if build.held>=0 else .194
+	diode.visible=build.focus>=0 or (build.held>=0 and build.reason=="")
