@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50659437626,
+   "run_number": 557,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ee564c46fa39ecaf77c37501bbae3675eb29f678",
+   "display_title": "Merge pull request #153 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T17:53:06Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50659347129,
    "run_number": 556,
    "head_branch": "team/interface",
@@ -75,12 +89,20 @@
    "head_sha": "6dbb60169a8869ac326f0d92ffd5f4ed28a67a42",
    "display_title": "Baumodus für Mitspieler mit Baurecht und Gerätewechsel",
    "created_at": "2026-12-20T17:51:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.148",
+   "combined": true,
+   "file": {
+    "id": 17379512460,
+    "size_in_bytes": 45606277,
+    "expires_at": "2027-01-19T17:52:55Z",
+    "created_at": "2026-12-20T17:52:59Z"
+   }
   },
   {
    "id": 50659255910,
@@ -177,12 +199,20 @@
    "head_sha": "97e79a1b148b2d4a955c314ecf9583628cf4655f",
    "display_title": "Sitzrichtung und Gäste-Bauaufträge mit Hostprüfung",
    "created_at": "2026-12-20T17:51:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.145",
+   "combined": true,
+   "file": {
+    "id": 17379069883,
+    "size_in_bytes": 45605343,
+    "expires_at": "2027-01-19T17:52:46Z",
+    "created_at": "2026-12-20T17:52:50Z"
+   }
   },
   {
    "id": 50659143566,
@@ -657,21 +687,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 50658534153,
-   "run_number": 533,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c8ce99269c01a931e525e8b9b32a8ec7276130c3",
-   "display_title": "Merge pull request #146 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T17:44:35Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797789175292
+ "at": 1797789190008
 }
