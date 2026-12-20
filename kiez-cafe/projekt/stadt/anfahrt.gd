@@ -9,7 +9,9 @@ var parts=[]
 var vehicles=[]
 var indicators=[]
 var bus=Node3D.new()
+var vacancy=[]
 var panels=[]
+var step_board=Node3D.new()
 var wheels=[]
 var blink=Node3D.new()
 var riders=[]
@@ -92,13 +94,37 @@ static func furniture(k):
 	a.finish()
 	return n
 
+func accessible_bay(n):
+	var a=Craft.new(n,true)
+	# Flush boarding area on the pavement side of the western parking bay.
+	a.box(Vector3(.15,.044,-1.49),Vector3(4.46,.012,.78),"305d90")
+	for i in 10:
+		a.box(Vector3(-1.83+i*.44,.054,-1.49),Vector3(.076,.01,.75),WHITE,Vector3(0,.35,0))
+	var sign_base=Vector3(-2.31,2.016,-1.38)
+	a.box(sign_base,Vector3(.51,.62,.045),"295b9b")
+	var center=sign_base+Vector3(.035,-.086,-.034)
+	for i in 18:
+		var t=TAU*i/18.
+		var u=TAU*(i+1)/18.
+		a.rod(center+Vector3(cos(t),sin(t),0)*.115,center+Vector3(cos(u),sin(u),0)*.115,.022,WHITE)
+	a.ball(center+Vector3(.028,.271,0),Vector3.ONE*.083,WHITE)
+	a.rod(center+Vector3(.028,.21,0),center+Vector3(0,.049,0),.032,WHITE)
+	a.rod(center+Vector3(0,.05,0),center+Vector3(-.14,.05,0),.032,WHITE)
+	a.rod(center+Vector3(-.14,.05,0),center+Vector3(-.215,-.078,0),.032,WHITE)
+	a.finish()
+
 func build(city):
 	city.add_child(self)
 	for i in 4:
 		var n=furniture(0)
+		if i==3: accessible_bay(n)
 		add_child(n)
 		n.position=Vector3(SPOTS[i],-.052,11.02)
 		parts.append(n)
+		var board=label(n,"FREI",Vector3(-2.31,1.54,-1.31),.094)
+		board.rotation.y=PI
+		board.position.z=-1.42
+		vacancy.append(board)
 		var car=city.cars[i].duplicate(0)
 		add_child(car)
 		car.scale=Vector3.ONE*.92
@@ -116,20 +142,62 @@ func build(city):
 		parts.append(n)
 	build_bus()
 
+func pane(p,size,glass):
+	var window=MeshInstance3D.new()
+	window.mesh=BoxMesh.new()
+	window.mesh.size=size
+	window.position=p
+	window.material_override=glass
+	window.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bus.add_child(window)
+
+func cabin(a,m):
+	# A raised floor hides the wheel arches. Leave the front door and aisle clear.
+	a.box(Vector3(0,1.18,0),Vector3(8.06,.08,1.97),"555f62")
+	for side in [-1,1]:
+		a.rod(Vector3(-3.63,2.669,side*.37),Vector3(3.76,2.669,side*.37),.031,GOLD)
+		for row in 7:
+			if side<0 and row==1: continue
+			var x=-3.37+row*1.12
+			var base=Vector3(x,1.23,side*.637)
+			a.rod(base,base+Vector3.UP*.38,.065,"748580")
+			m.casing(base+Vector3.UP*.39,Vector3(.51,.123,.552),.047,"226365",.38)
+			m.casing(base+Vector3(.236,.688,0),Vector3(.115,.62,.55),.042,"265254",.38)
+			a.rod(base+Vector3(.24,.98,-.21),base+Vector3(.24,.98,.21),.029,GOLD)
+			if row%2==0:
+				a.rod(Vector3(x+.26,1.22,side*.37),Vector3(x+.26,2.67,side*.37),.03,GOLD)
+			if (side==1 and row in [0,3,5]) or (side==-1 and row in [2,6]):
+				var rider=preload("res://npc/person.gd").new()
+				bus.add_child(rider)
+				rider.build(18 if row==0 else row+3)
+				rider.scale=Vector3.ONE*.85
+				rider.rotation.y=-PI/2
+				rider.position=base
+				rider.sit(1.)
+				if row==0:
+					rider.pose_hand(Vector4(.21,1.17,.47,1.))
+					a.box(Vector3(-3.89,1.68,.56),Vector3(.25,.39,.66),"223438")
+					a.rod(Vector3(-3.76,1.97,.41),Vector3(-3.76,1.97,.78),.046,"12282e")
+
 func build_bus():
 	add_child(bus)
 	var m=Detail.new(bus)
 	var a=Craft.new(bus,true)
+	var glass=StandardMaterial3D.new()
+	glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.albedo_color=Color(.13,.31,.37,.24)
+	glass.roughness=.17
+	cabin(a,m)
 	m.casing(Vector3(0,.84,0),Vector3(8.42,.97,2.12),.122,GREEN,.34)
 	m.casing(Vector3(0,2.88,0),Vector3(8.36,.186,2.14),.074,WHITE,.26)
 	m.casing(Vector3(.5,3.05,0),Vector3(3.7,.224,1.53),.063,"667474",.48)
 	for k in 18: a.box(Vector3(.1+k*.11,3.168,0),Vector3(.043,.014,1.18),GREEN)
 	for side in [-1,1]:
-		a.box(Vector3(4.09*side,2.,0),Vector3(.14,1.52,2.07),"1e3540")
+		pane(Vector3(4.09*side,2.,0),Vector3(.02,1.52,2.07),glass)
 		for i in 7:
 			if side<0 and i==1: continue
 			var x=-3.48+1.16*i
-			a.box(Vector3(x,2.02,1.01*side),Vector3(1.15,1.55,.09),"24404a")
+			pane(Vector3(x,2.02,1.01*side),Vector3(1.15,1.55,.01),glass)
 			a.box(Vector3(x-.54,2.02,1.067*side),Vector3(.076,1.57,.087),GREEN)
 			a.box(Vector3(x,2.35,1.068*side),Vector3(1.12,.031,.011),"839891")
 			a.box(Vector3(x,1.14,1.07*side),Vector3(1.16,.144,.034),GOLD)
@@ -147,7 +215,13 @@ func build_bus():
 		wheel.scale=Vector3(1.23,1.23,1.14)
 		wheel.position.y=.396
 		wheels.append(wheel)
-	a.box(Vector3(-2.32,.363,-1.06),Vector3(1.19,.079,.388),"9ea5a6")
+	bus.add_child(step_board)
+	var step_mesh=Craft.new(step_board,true)
+	step_mesh.box(Vector3.ZERO,Vector3(1.14,.074,.46),"869496")
+	for k in 6:
+		step_mesh.box(Vector3(0,.039,-.165+k*.062),Vector3(1.09,.009,.02),"273336")
+	step_mesh.box(Vector3(0,.027,-.224),Vector3(1.14,.039,.022),GOLD)
+	step_mesh.finish()
 	# Front mask, laminated glass seals, wipers and a recessed service grille.
 	for end in [-1,1]:
 		var nose=4.208*end
@@ -229,6 +303,8 @@ func step(game,dt):
 		var until=s.get("parking_until",[0.,0.,0.,0.])[i]
 		var left=until-s.time
 		car.visible=parts[i].visible and left>0
+		vacancy[i].text="BELEGT" if left>0 else "FREI"
+		vacancy[i].modulate=Color("f7b466" if left>0 else "95ffd2")
 		if car.visible:
 			var offset=maxf(0.,left-64.)
 			var leave=maxf(0.,5.-left)
@@ -249,6 +325,7 @@ func step(game,dt):
 	var dx=maxf(0.,-phase)-maxf(0.,phase-8.)
 	var x=10.72+dx*absf(dx)*.98
 	var door_open=smoothstep(0.,.75,phase)*(1.-smoothstep(6.6,7.5,phase))
+	step_board.position=Vector3(-2.32,.23,-.81-.44*door_open)
 	bus.position=Vector3(x,0,11.28+1.8*smoothstep(0.,4.,absf(dx)))
 	for j in 2:
 		panels[j].position.x=-2.32+(-1 if j==0 else 1)*(.29+.61*door_open)
@@ -257,13 +334,15 @@ func step(game,dt):
 	for j in 3:
 		var rider=riders[j]
 		var age=t-9.-j*1.18
-		rider.visible=age>=0. and age<24.
+		rider.visible=age>=-.41 and age<24.
 		if j==2:
 			for trip in s.get("travel",{}).values():
 				if trip[0].y>10. and absf(trip[1]-(s.time-t+11.35))<.05: rider.hide()
 		if !rider.visible: continue
 		var walk=maxf(age-1.1,0.)
-		rider.position=Vector3(8.4+walk*(1.24 if j!=1 else -1.35),.36*(1.-smoothstep(0.,.4,age)),10.22-1.83*minf(1.1,age))
+		var step_y=.27*(1.-smoothstep(.06,.32,age))+.14*(1.-smoothstep(-.28,-.04,age))
+		var z=10.22-1.83*minf(1.1,age)
+		rider.position=Vector3(8.4+walk*(1.24 if j!=1 else -1.35),step_y,z)
 		rider.rotation.y=PI if walk==0. else (PI/2 if j!=1 else -PI/2)
 		rider.walk(dt,1.)
 	var outside=game.pos.y>6. and game.pos.y<21.5 and absf(game.pos.x)<49.
