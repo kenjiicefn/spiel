@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50690562226,
+   "run_number": 709,
+   "head_branch": "team/stadt",
+   "head_sha": "16d4c64cbbc40361da38f488abff2027129b514f",
+   "display_title": "Marktpass, Werkzeugwand, Rösterei und schlankerer Einkaufskorb",
+   "created_at": "2026-12-20T22:46:56Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50690556781,
+   "run_number": 708,
+   "head_branch": "team/stadt",
+   "head_sha": "16d4c64cbbc40361da38f488abff2027129b514f",
+   "display_title": "Marktpass, Werkzeugwand, Rösterei und schlankerer Einkaufskorb",
+   "created_at": "2026-12-20T22:46:53Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50689812210,
    "run_number": 707,
    "head_branch": "cafe-weiterentwicklung",
@@ -683,5 +711,5 @@
    }
   }
  ],
- "at": 1797806635759
+ "at": 1797806825600
 }
