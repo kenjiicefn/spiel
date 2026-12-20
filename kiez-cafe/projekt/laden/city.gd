@@ -4,6 +4,7 @@ var passage=preload("res://laden/geheimgang.gd").new()
 var kitchen=preload("res://laden/kueche.gd").new()
 var winterbar=preload("res://laden/winterbar.gd").new()
 
+var lounge_room=preload("res://laden/feierabend.gd").new()
 func _ready():
 	rng.seed = 58
 	g = preload("res://kern/crafts.gd").new(self, true)
@@ -170,6 +171,7 @@ func _ready():
 	box(6, 2, 0.5, 0.22, 4, 11, B)
 	for i in 58: box(5.87, 2, -4.87 + i * 0.19, 0.06, 4, 0.068, "815338")
 	wing.build(self)
+	lounge_room.setup(self)
 	kitchen.build(self)
 	passage.build(self)
 	street_lighting()
@@ -273,6 +275,7 @@ func support(p):
 	return INF
 
 func allowed(p,clearance=0.):
+	if p.x>=5.64 and p.x<12. and p.y< -10. and p.y> -14.4: return lounge_room.inside(p)
 	if wing.bath.has_method("landing"):
 		if p.x< -180: return wing.bath.landing(p)
 		if p.x>=6 and p.x<9.5 and p.y< -5 and p.y> -8.55: return false
@@ -433,6 +436,7 @@ func business(s, b, w, food, order_name, total):
 # Keep the real placement data and the mesh in sync before sync_extra runs.
 var showroom_layout
 func arrange(s,guests):
+	lounge_room.sync(s)
 	winterbar.refresh(s)
 	kitchen.refresh(s)
 	oven_base.visible=kitchen.annex.visible
