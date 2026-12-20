@@ -61,6 +61,12 @@ func plant(x, z, y = 0.0, s = 1.0):
 	g.shape("tube",Vector3(x,y+.399*s,z),Vector3(.451,.061,.451)*s,"a65432")
 	g.shape("tube",Vector3(x,y+.43*s,z),Vector3(.386,.009,.386)*s,"31271a")
 	g.shape("pot", Vector3(x, y + 0.21 * s, z), Vector3(0.42, 0.42, 0.42) * s, "a65332", Vector3(PI, 0, 0))
+	# Deterministic substrate, no effect on the city's decoration RNG.
+	for i in 41:
+		var r=.173*sqrt(i/41.)
+		var d=.023+.009*(i%3)
+		var offset=Vector3(r*cos(i*2.4),.435+.003*(i%4),r*sin(i*2.4))
+		g.ball(Vector3(x,y,z)+offset*s,Vector3(d,.018,d*.84)*s,["241e1b","43332b","302520","594136","35261e","211b19","978671"][i%7])
 	for j in 24:
 		var a = j * 2.4
 		var m = rng.randf_range(0.15, 0.43)
