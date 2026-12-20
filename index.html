@@ -8,10 +8,10 @@ body{margin-top:24px} .links{margin:18px 0;display:flex;gap:12px;flex-wrap:wrap}
 <div class="links"><a href="https://github.com/kenjiicefn/spiel/issues/14">Aufgaben & Ideen ↗</a><a href="https://github.com/kenjiicefn/spiel/pulls">Pull Requests ↗</a></div><time>Teamstand wird geladen …</time>
 <div id="notice" role="status"></div><div id="warn" role="alert"></div>
 <h2 id="summary">Kategorien</h2><section id="areas"></section><h1>Windows-Versionen</h1><section id="versions"></section>
-<p>Für den ZIP-Download bei GitHub anmelden. Falls der Link nicht startet, „Build öffnen“ wählen und unter „Artifacts“ die Windows-ZIP anklicken. Vollständig entpacken und die EXE starten.</p>
+<p>Für den ZIP-Download bei GitHub anmelden. Falls der Link nicht startet, „Version öffnen“ wählen und unter „Artifacts“ die Windows-ZIP anklicken. Vollständig entpacken und die EXE starten.</p>
 
 <h2>Letzte Änderungen</h2><div id="history"></div>
-<footer>Prüfung jede Minute bei geöffneter Seite. Angezeigt werden die GitHub-Reservierungen und Builds des Teams. <a href="https://github.com/kenjiicefn/spiel/actions">GitHub Actions</a></footer>
+<footer>Prüfung jede Minute bei geöffneter Seite. Angezeigt werden die GitHub-Reservierungen und Versionen des Teams. <a href="https://github.com/kenjiicefn/spiel/actions">GitHub Actions</a></footer>
 <script>
 const $=q=>document.querySelector(q),repo='kenjiicefn/spiel',base='https://github.com/'+repo+'/actions/runs/',key='kk-builds-v2'
 let seen=null,artifacts=[],lastFetch=0,signature=''
@@ -30,11 +30,14 @@ function areas(refs){
  }
  $('#summary').textContent=free+' von 8 Kategorien frei'
 }
+function edition(r){
+ return r.version ? 'Version '+r.version : (r.file ? 'Ältere Ausgabe · '+r.head_sha.slice(0,7) : 'Windows-Version')
+}
 function render(runs){
  const live=runs.filter(r=>r.file),ids=live.map(r=>r.file.id)
  const fresh=seen===null?[]:live.filter(r=>!seen.includes(r.file.id))
  if(fresh.length){
-  $('#notice').textContent='Neu verfügbar · '+fresh.map(r=>'Build '+r.run_number+' von '+r.actor.login+' ('+r.head_branch+')').join(' · ')
+  $('#notice').textContent='Neu verfügbar · '+fresh.map(r=>edition(r)+' von '+r.actor.login+' ('+r.head_branch+')').join(' · ')
   document.title='Neue Windows-Version · Kiezkaffee'
  }
  seen=ids;try{localStorage.setItem(key,JSON.stringify(ids))}catch{}
@@ -44,23 +47,23 @@ function render(runs){
   el(card,'strong',common==='team'?'Alle Team-Branches · Test':common?'Zusammengeführt':'Neuester Teststand')
   const current=common==='team'?runs[0]:runs.find(x=>x.common&&!x.combined)
   if(common && current && current.id!==r?.id){
-   el(card,'p','Build '+current.run_number+' · '+(current.status!=='completed'?'Wird gebaut …':current.conclusion==='success'?'ZIP noch nicht verfügbar':current.conclusion==='cancelled'?'Abgebrochen':'Fehlgeschlagen'))
+   el(card,'p',edition(current)+' · '+(current.status!=='completed'?'Wird gebaut …':current.conclusion==='success'?'ZIP noch nicht verfügbar':current.conclusion==='cancelled'?'Abgebrochen':'Fehlgeschlagen'))
    link(card,'Lauf prüfen ↗',base+current.id)
    if(r)el(card,'small','Letzter verfügbarer Download')
   }
   if(!r){el(card,'p','Keine aktuelle ZIP verfügbar.');continue}
   const text=el(card,'div')
-  const h=el(text,'h3','Build '+r.run_number+' · '+(r.combined?'Team-Mix':r.head_branch.replace('team/','')))
+  const h=el(text,'h3',edition(r)+' · '+(r.combined?'Team-Mix':r.head_branch.replace('team/','')))
   if(fresh.includes(r))el(h,'mark','NEU')
   el(text,'div',r.display_title)
   el(text,'small',meta(r))
   const nav=el(card,'nav')
-  download(nav,r);link(nav,'Build öffnen',base+r.id)
+  download(nav,r);link(nav,'Version öffnen',base+r.id)
  }
  const list=$('#history');list.replaceChildren()
  for(const r of runs.slice(0,10)){
   const row=el(list,'div','','row'),d=el(row,'div')
-  link(d,'#'+r.run_number+' · '+(r.combined?'Team-Mix':r.head_branch)+' · '+r.display_title,base+r.id)
+  link(d,edition(r)+' · '+(r.combined?'Team-Mix':r.head_branch)+' · '+r.display_title,base+r.id)
   el(d,'br');el(d,'small',meta(r))
   if(r.file)download(row,r)
   else el(row,'b',r.status!=='completed'?'Wird gebaut …':({success:'ZIP nicht verfügbar',cancelled:'Abgebrochen',failure:'Fehlgeschlagen'}[r.conclusion]||'Kein Download'))
