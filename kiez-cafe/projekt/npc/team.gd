@@ -10,7 +10,9 @@ var stock = []
 var bars = []
 var served = []
 var vip = Node3D.new()
-var pro = Node3D.new()
+var line=Node3D.new()
+var routes=preload("res://npc/wege.gd").new()
+var plans=[{}, {}, {}]
 var held = Node3D.new()
 var driver = Human.new()
 var courier_box = Node3D.new()
@@ -32,6 +34,9 @@ var brew_heads=[]
 var parallel_heads=[]
 func _ready():
 	setup_care()
+	add_child(line)
+	routes.city=get_parent()
+	routes.service=true
 	for j in 4:
 		var plate=Node3D.new()
 		add_child(plate)
@@ -40,17 +45,18 @@ func _ready():
 		specials.append(plate)
 	for i in 2:
 		var head=preload("res://produkte/extraction.gd").new()
-		add_child(head)
+		line.add_child(head)
 		head.position=Vector3([-2.7,.15][i],1.309,-4.186)
 		head.setup(i==1)
 		brew_heads.append(head)
 		for side in [-1,1]:
 			var extra=preload("res://produkte/extraction.gd").new()
-			add_child(extra)
+			line.add_child(extra)
 			extra.position=head.position+Vector3(.39*side,0,0)
 			extra.setup(i==1)
 			parallel_heads.append(extra)
-	for n in [parcel, carry, grill, vip, pro]: add_child(n)
+	line.add_child(grill)
+	for n in [parcel, carry, vip]: add_child(n)
 	add_child(driver)
 	driver.build(18)
 	driver.fabric.set_shader_parameter("coat", Color("d8943b"))
@@ -75,9 +81,6 @@ func _ready():
 		for side in [-1, 1]: c.rod(Vector3(side * 0.1, 1.32 * h, 0.18), Vector3(side * 0.096, 1.46 * h, 0.01), 0.025, "aa6f3a")
 		staff.append(actor)
 	tools3d.make_grill(grill)
-	for x in [-2.7, 0.15]:
-		var kit = Craft.new(pro)
-		kit.box(Vector3(x, 1.6, -4.04), Vector3(1.22, 0.025, 0.02), "ddb270")
 	var bag=preload("res://produkte/barista.gd").new(self).pouch()
 	for i in 4:
 		var row = []
@@ -106,12 +109,15 @@ func _ready():
 				c.box(Vector3(0,y+.013,0),Vector3(.137,.003,.121),"efb866")
 			c.box(Vector3(0,.042,0),Vector3(.149,.012,.144),"ffbb38",Vector3(0,.16,0))
 		var bar = Node3D.new()
-		add_child(bar)
+		line.add_child(bar)
 		bars.append(bar)
 		bar.position = Vector3([-2.7, 0.15, 2.43, 3.09][i], 1.525, -4.033)
 		Craft.new(bar).box(Vector3.ZERO, Vector3(0.27, 0.006, 0.018), "ffbc5a", Vector3.ZERO, true)
 
 func update(s, b, dt, w):
+	var city=get_parent()
+	if city.has_method("station_point"): line.transform=city.appliances.transform
+	routes.refresh(s,[],[])
 	update_care(s,dt)
 	for j in 4: specials[j].visible=s.stock[j+4]>0
 	for k in parallel_heads.size():
@@ -124,12 +130,12 @@ func update(s, b, dt, w):
 		if !full and s.jobs[i]<=0: brew_heads[i].remaining=0.
 		brew_heads[i].animate(s.jobs[i],s.lengths[i],s.time,full)
 	var t = s.time - s.pickup if s.pickup >= 0 else -1.0
-	carry.visible = t >= b.TRIP
+	carry.visible = t >= b.TRIP-.4*(s.stars[0]-1)
 	parcel.visible = s.shipment >= 0 and s.time >= s.arrival and !carry.visible and s.carrier == 0
 	grill.visible = s.oven
 	tools3d.heat(s)
 	vip.visible = s.tips
-	pro.visible = s.fast
+
 	for j in 4:
 		for k in 5: packets[j][k].visible = s.pantry[j] > k * 2
 		served[j].visible = s.stock[j] > 0
@@ -140,27 +146,50 @@ func update(s, b, dt, w):
 		var active = s.crew[i] == 1
 		var goal = Vector3( - 0.59, 0, -1.92)
 		var angle = 0.0
-		if i == 0:
-			goal = b.path_at(t if t < b.TRIP else b.TRIP * 2 - t)
-			if t >= 0:
-				var dir = b.path_at(t + 0.08 if t < b.TRIP else b.TRIP * 2 - t - 0.08) - goal
-				angle = atan2(dir.x, dir.z)
-		if i == 1:
-			goal = Vector3([-2.7, 0.15, 2.72, 3.65][2 if w>=4 else w], 0, -3.39)
-			if w>=8: goal=preload("res://ausbau/ausbau.gd").world(s.sites[int((w-8)/2)])+Vector3.BACK*.9
-			angle = PI
-		var moving = a.position.distance_to(goal) > 0.084
-		if !a.visible or i == 0: a.position = goal
-		else: a.position = a.position.move_toward(goal, dt * 1.9)
-		if moving and i == 1: angle = PI * 0.5 * sign(goal.x - a.position.x)
+		if i==0:
+			goal=b.ROUTE.back() if t>=0 and t<b.TRIP-.4*(s.stars[0]-1) else b.ROUTE.front()
+		elif i==1:
+			var slot=2 if w>=4 else w
+			goal=line.transform*Vector3([-2.7,.15,2.72,3.8][slot],0,-3.18)
+			angle=PI+line.rotation.y
+			if w>=8:
+				goal=preload("res://ausbau/ausbau.gd").world(s.sites[int((w-8)/2)])+Vector3.BACK*.9
+				angle=PI
+		var before=a.position
+		if active:
+			if !a.visible or !a.has_meta("started"):
+				a.position=b.ROUTE.front() if i==0 else Vector3(-.59+i*.84,0,-2.14)
+				a.set_meta("started",true)
+				plans[i]={}
+			follow(a,i,Vector2(goal.x,goal.z),dt*(2.45+.16*s.stars[i]))
+		var moving=a.position.distance_to(before)>.001
+		if moving: angle=atan2(a.position.x-before.x,a.position.z-before.z)
 		a.rotation.y = angle
 		a.visible = active
 		if active:
 			a.position.y = 0
 			a.walk(dt, 1 if moving or (i == 0 and t >= 0) else 0)
 		if i == 0 and carry.visible:
-			carry.position = goal + Vector3(0.363 * sin(angle), 0.84, 0.363 * cos(angle))
+			carry.position = a.position + Vector3(0.363 * sin(angle), 0.84, 0.363 * cos(angle))
 			carry.rotation.y = angle
+
+func follow(actor,i,goal,step):
+	var pos=Vector2(actor.position.x,actor.position.z)
+	var plan=plans[i]
+	if plan.get("goal")!=goal or plan.get("layout")!=routes.layout:
+		var path=routes.solve([pos,goal],false)
+		# A failed search must never fall back to walking through a partition.
+		if path.size()>1: path.pop_front()
+		plan={"goal":goal,"layout":routes.layout,"path":path}
+		plans[i]=plan
+	if plan.path.is_empty(): return
+	var target=plan.path.front()
+	var next=pos.move_toward(target,step)
+	if !routes.clear_line(pos,next):
+		plan.path.clear()
+		return
+	actor.position=Vector3(next.x,0,next.y)
+	if next.is_equal_approx(target): plan.path.pop_front()
 
 func goods_in_transit(s, cam, players, local, dt):
 	var eta = s.courier_until - s.time - 9.0
@@ -187,11 +216,23 @@ func goods_in_transit(s, cam, players, local, dt):
 
 var jule=Human.new()
 var mop=Node3D.new()
+var vacuum=Node3D.new()
 func setup_care():
 	add_child(jule)
 	jule.build(21)
 	jule.hide()
 	jule.fabric.set_shader_parameter("coat",Color("247b79"))
+	jule.add_child(vacuum)
+	var v=Craft.new(vacuum,true)
+	v.box(Vector3.ZERO,Vector3(.326,.068,.181),"123639")
+	v.box(Vector3(0,.01,.091),Vector3(.279,.015,.008),"8cdffe",Vector3.ZERO,true)
+	v.rod(Vector3.ZERO,Vector3(0,.95,-.29),.032,"adc0c1")
+	v.rod(Vector3(0,.74,-.226),Vector3(0,.951,-.29),.113,"185551")
+	v.rod(Vector3(0,.773,-.236),Vector3(0,.8,-.244),.117,"d5a25c")
+	v.rod(Vector3(0,.95,-.29),Vector3(0,1.02,-.39),.035,"162526")
+	for d in [-1,1]:
+		v.shape("tube",Vector3(.138*d,0,-.066),Vector3(.082,.036,.082),"1c2526",Vector3(0,0,PI/2))
+	v.finish()
 	jule.add_child(mop)
 	var c=Craft.new(mop,true)
 	c.rod(Vector3.ZERO,Vector3(0,1.22,-.27),.022,"c0c9ca")
@@ -214,6 +255,12 @@ func update_care(s,dt):
 		if dir.length()>.01: jule.rotation.y=atan2(dir.x,dir.y)
 	jule.walk(dt,float(walking))
 	var wave=sin(s.time*6.) if working and !walking else 0.
-	mop.visible=!table
+	vacuum.visible=!table and s.get("cleaner",0)>=2
+	vacuum.position=Vector3(.19+wave*.044,.045,.51+wave*.21)
+	vacuum.rotation.y=wave*.19
+	mop.visible=!table and !vacuum.visible
 	mop.position=Vector3(.19+wave*.15,.045,.36+wave*.12)
+	if vacuum.visible:
+		jule.fabric.set_shader_parameter("reach",Vector4(vacuum.position.x,.94,vacuum.position.z-.28,1.))
+		return
 	jule.fabric.set_shader_parameter("reach",Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(mop.position.x,.86,mop.position.z-.18,1.))
