@@ -9,6 +9,7 @@ var rings=[]
 var pattern
 var latte=false
 var remaining=0.
+var bubbles=[]
 func cylinder(r,h,color,gloss=.45):
 	var m=MeshInstance3D.new()
 	var shape=CylinderMesh.new()
@@ -37,6 +38,10 @@ func setup(milk):
 		drop.position=Vector3(x,0,-.014)
 		drop.mesh.top_radius=.001
 		drops.append(drop)
+	for k in 9:
+		var bead=cylinder(.0012+.00035*(k%3),.001,"f3ddae" if milk else "cc9653",.16)
+		bead.hide()
+		bubbles.append(bead)
 	drink=cylinder(.061,.003,"5e2c14",.21)
 	foam=cylinder(.059,.001,"d89248",.32)
 	pattern=preload("res://produkte/crema.gd").make(self,latte)
@@ -91,6 +96,14 @@ func animate(left,duration,t,ready):
 		rings[i].visible=flowing
 		rings[i].position=Vector3(0,top+.003,-.006)
 		rings[i].scale=Vector3(1.+q*1.9,1.-q,1.+q*1.9)
+	for i in bubbles.size():
+		var life=fposmod(t*1.1+i*.37,1.)
+		var bead=bubbles[i]
+		bead.visible=flowing and life<.96
+		var theta=i*2.4+life*.35
+		var radius=.012+.031*life
+		bead.position=Vector3(cos(theta)*radius,top+.0025,sin(theta)*radius)
+		bead.scale=Vector3.ONE*maxf(.01,sin(PI*life))
 	for i in steam.size():
 		var q=fposmod(t*.82+i/7.,1.)
 		var p=steam[i]
