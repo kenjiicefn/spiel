@@ -64,7 +64,7 @@ func stride(d):
 		vault_remaining=pos.x-113.22
 		return pos
 	var next=Ausbau.Stairs.move_step(city,pos,d)
-	if next!=pos or jump_height<=0: return next
+	if next!=pos or jump_height<=0 or pos.x< -180: return next
 	# Only low furnishings can be cleared. Doors, stairs and walls stay solid.
 	if city.support(pos+d)<=jump_height: return pos+d
 	return pos
@@ -86,6 +86,10 @@ func request_food(id:int):
 		message.rpc_id(peer,pass_desk.transfer(self,peer,poses[peer][0],id))
 
 func jump_step(dt):
+	if pos.x< -180:
+		jump_speed=0.
+		jump_height=0.
+		return
 	if vault_remaining>0.:
 		var step=minf(vault_remaining,dt*4.)
 		pos.x-=step
@@ -831,6 +835,7 @@ func _process(dt):
 		elif target==3 and !pass_desk.ready(self):
 			hint.text="Fertige Produkte anklicken und hier abstellen"
 	city.wing.bath.reflect_room(cam.position)
+	update_reflection()
 	if build.active:
 		target=-1
 		hint.hide()
@@ -969,8 +974,8 @@ func walk_market(dt):
 		else:
 			var a = tick * 0.115 + i * 0.894
 			var radius = 6.01 if i % 2 else 7.25
-			point = Vector3(24 + radius * sin(a), 0, 31 + radius * cos(a))
-			angle = a + PI * 0.5
+			point = Vector3(24 + radius * sin(a), 0, 31 + (3.85 if i % 2 else 4.42) * cos(a))
+			angle = atan2(radius*cos(a),-(3.85 if i % 2 else 4.42)*sin(a))
 		actor.position = point
 		actor.rotation.y = angle
 		actor.walk(dt, 0.76 if i >= 6 and i<13 else 0.0)
@@ -1049,7 +1054,9 @@ func preview96():
 		await frame(view[2])
 	quit()
 func rename_shop(text):
-	if !host: return
+	if !host:
+		if can_manage(4): request_upgrade.rpc_id(1,"name",0,text.left(18))
+		return
 	var clean = text.strip_edges().left(18)
 	if clean.is_empty():
 		message("Bitte gib einen Namen ein")
@@ -1249,3 +1256,46 @@ func request_buy(kind:int):
 	var old=state.extra.size()
 	build.buy(self,kind)
 	message.rpc_id(id,"Im Inventar" if state.extra.size()>old else "Kauf derzeit nicht möglich")
+
+var reflected_player
+func update_reflection():
+	var bath=city.wing.bath
+	var active=is_instance_valid(bath.view) and bath.room.visible and bath.view.render_target_update_mode!=SubViewport.UPDATE_DISABLED
+	if !active:
+		if is_instance_valid(reflected_player):
+			reflected_player.queue_free()
+			reflected_player=null
+		return
+	if !is_instance_valid(reflected_player):
+		var profile=preload("res://interface/figur.gd").new()
+		profile.load_profile()
+		reflected_player=profile.make_model()
+		add_child(reflected_player)
+		cam.set_cull_mask_value(19,false)
+		for mesh in reflected_player.find_children("*","GeometryInstance3D",true,false):
+			mesh.layers=1<<18
+			mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	reflected_player.position=Ausbau.world(pos)
+	reflected_player.rotation.y=yaw+PI
+
+func team_upgrade(action:String,index:int=0):
+	if host: apply_upgrade(action,index,"")
+	elif can_manage(4): request_upgrade.rpc_id(1,action,index,"")
+
+@rpc("any_peer","call_remote","reliable")
+func request_upgrade(action:String,index:int,title:String):
+	var peer=multiplayer.get_remote_sender_id()
+	if host and playing and online and poses.has(peer) and allowed_role(peer,4):
+		apply_upgrade(action,index,title)
+
+func apply_upgrade(action,index,title):
+	match action:
+		"project":
+			if index>=0 and index<12: Ausbau.purchase(self,index)
+		"bath":
+			if index>=0 and index<6: preload("res://ausbau/bad.gd").buy(self,index)
+		"master": Ausbau.specialize(self)
+		"kitchen": Ausbau.move_kitchen(self)
+		"clean": preload("res://ausbau/reinigung.gd").buy(self)
+		"tv": preload("res://laden/speisekarte.gd").buy(self)
+		"name": rename_shop(title)
