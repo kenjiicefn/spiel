@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50651093810,
+   "run_number": 485,
+   "head_branch": "team/interface",
+   "head_sha": "b1889917987cd106f4a84dfa62e14b01399eedc5",
+   "display_title": "Café-PC mit Vorratstabelle, Teamprofilen, Kampagnen und Stadtprojekten",
+   "created_at": "2026-12-20T16:34:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50651088653,
+   "run_number": 484,
+   "head_branch": "team/interface",
+   "head_sha": "b1889917987cd106f4a84dfa62e14b01399eedc5",
+   "display_title": "Vorher und nachher · 18 Büroansichten bei 720p und 1080p",
+   "created_at": "2026-12-20T16:34:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50650866892,
    "run_number": 483,
    "head_branch": "team/interface",
@@ -551,51 +579,7 @@
     "expires_at": "2027-01-19T15:44:57Z",
     "created_at": "2026-12-20T15:45:00Z"
    }
-  },
-  {
-   "id": 50645524935,
-   "run_number": 463,
-   "head_branch": "team/stadt",
-   "head_sha": "974291ed4e506089262aa18a59bb5361e794332d",
-   "display_title": "3D-Preisschilder mit echten Marktpreisen und Packungsgrößen",
-   "created_at": "2026-12-20T15:43:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.58",
-   "combined": true,
-   "file": {
-    "id": 17374470227,
-    "size_in_bytes": 45552250,
-    "expires_at": "2027-01-19T15:44:28Z",
-    "created_at": "2026-12-20T15:44:33Z"
-   }
-  },
-  {
-   "id": 50645524935,
-   "run_number": 463,
-   "head_branch": "team/stadt",
-   "head_sha": "974291ed4e506089262aa18a59bb5361e794332d",
-   "display_title": "3D-Preisschilder mit echten Marktpreisen und Packungsgrößen",
-   "created_at": "2026-12-20T15:43:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.58",
-   "combined": false,
-   "file": {
-    "id": 17374131246,
-    "size_in_bytes": 45550777,
-    "expires_at": "2027-01-19T15:43:45Z",
-    "created_at": "2026-12-20T15:43:48Z"
-   }
   }
  ],
- "at": 1797784480080
+ "at": 1797784522044
 }
