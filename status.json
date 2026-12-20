@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50637300672,
+   "run_number": 384,
+   "head_branch": "team/interface",
+   "head_sha": "17337d042c37b6a2fe447174aa0d1a3e99926577",
+   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
+   "created_at": "2026-12-20T14:26:31Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50637297272,
+   "run_number": 383,
+   "head_branch": "team/interface",
+   "head_sha": "17337d042c37b6a2fe447174aa0d1a3e99926577",
+   "display_title": "Schichtziele im HUD, konkrete Einkaufshilfe und Startregal für weiter…",
+   "created_at": "2026-12-20T14:26:29Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50637042155,
    "run_number": 382,
    "head_branch": "team/spielsystem",
@@ -699,5 +727,5 @@
    }
   }
  ],
- "at": 1797776720779
+ "at": 1797776802674
 }
