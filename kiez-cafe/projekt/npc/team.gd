@@ -281,6 +281,15 @@ func goods_in_transit(s, cam, players, local, dt):
 		driver.walk(dt, 1.0)
 		courier_box.position=driver.position+Vector3(0,.89,.41).rotated(Vector3.UP,driver.rotation.y)
 		courier_box.rotation.y=driver.rotation.y
+	if s.get("cargo",[]).reduce(func(n,v): return n+v,0)>=20 and get_parent().get("retail")!=null:
+		driver.visible=eta<=5.2 and eta>=-5.2
+		courier_box.visible=driver.visible and eta>0 and eta<4.4
+		var distance=clampf(absf(eta)/4.3,0.,1.)
+		driver.position=Vector3(-1.79,0,7.44).lerp(Vector3(-5.45,0,9.3),minf(distance*1.3,1.)).lerp(Vector3(-5.46,0,10.96),smoothstep(.77,1.,distance))
+		driver.rotation.y=(2.04 if eta>0 else -1.1) if distance<.77 else (PI if eta>0 else 0.)
+		var lift=sin(PI*smoothstep(3.98,4.52,eta))
+		courier_box.position=driver.position+Vector3(0,.94+.15*lift,.398).rotated(Vector3.UP,driver.rotation.y)
+		driver.fabric.set_shader_parameter("reach",Vector4(.17,1.04,.39,1. if courier_box.visible else 0.))
 	var owner_id=s.carrier if s.carrier else s.trash_owner
 	local=owner_id==multiplayer.get_unique_id()
 	held.visible = owner_id > 0
