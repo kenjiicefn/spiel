@@ -158,7 +158,10 @@ func sell(s, auto, card=false, kiosk=false):
 	if !s.open or s.time<s.arrive: return "Der nächste Gast kommt gleich"
 	var w = g.wanted()
 	var items = g.basket()
-	if !s.stock[w]: return g.FOOD[w] + " fehlt"
+	# Validate the complete order before charging, including portions in other hands.
+	for id in items:
+		var usable=g.pass_desk.available(s,id)+s.counter_goods.count(id)
+		if usable<items.count(id): return g.FOOD[id]+" fehlt"
 	var previous_quality=s.quality
 	var amount = g.offer()
 	for item in items:
@@ -181,7 +184,10 @@ func sell(s, auto, card=false, kiosk=false):
 	s.parallel_item=s.kiosk_tail.pop_front() if next_item>=0 and !s.kiosk_tail.is_empty() else -1
 	if next_item<0: s.kiosk_tail.clear()
 	s.sold += 1
-	g.guests.record(s,w,origin)
+	if items.size()==2 and g.guests.get("companions")!=null:
+		g.guests.record(s,w,origin,items[1])
+	else:
+		g.guests.record(s,w,origin)
 	s.daily += 1
 	s.last = s.time
 	if next_item>=0:
