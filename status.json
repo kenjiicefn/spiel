@@ -47,12 +47,20 @@
    "head_sha": "9d802f079d2a1d2f96314386784bc093dd161768",
    "display_title": "Ausfahrbare Busstufe mit Tür und Ausstieg synchronisieren",
    "created_at": "2026-12-20T19:54:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.206",
+   "combined": true,
+   "file": {
+    "id": 17384408144,
+    "size_in_bytes": 45645305,
+    "expires_at": "2027-01-19T19:55:44Z",
+    "created_at": "2026-12-20T19:55:48Z"
+   }
   },
   {
    "id": 50672265652,
@@ -61,12 +69,42 @@
    "head_sha": "2d185c59d6a72db692e0a76f12399cbd2017d6ad",
    "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
    "created_at": "2026-12-20T19:53:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.205",
+   "combined": true,
+   "file": {
+    "id": 17384428087,
+    "size_in_bytes": 45644820,
+    "expires_at": "2027-01-19T19:55:26Z",
+    "created_at": "2026-12-20T19:55:30Z"
+   }
+  },
+  {
+   "id": 50672265652,
+   "run_number": 610,
+   "head_branch": "team/stadt",
+   "head_sha": "2d185c59d6a72db692e0a76f12399cbd2017d6ad",
+   "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
+   "created_at": "2026-12-20T19:53:31Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.205",
+   "combined": false,
+   "file": {
+    "id": 17384527062,
+    "size_in_bytes": 45616605,
+    "expires_at": "2027-01-19T19:54:12Z",
+    "created_at": "2026-12-20T19:54:16Z"
+   }
   },
   {
    "id": 50672257206,
@@ -837,29 +875,7 @@
     "expires_at": "2027-01-19T19:44:34Z",
     "created_at": "2026-12-20T19:44:38Z"
    }
-  },
-  {
-   "id": 50671172285,
-   "run_number": 585,
-   "head_branch": "team/spielsystem",
-   "head_sha": "459204a04b40f34fcc5d828d6b9ef122a98b4bb1",
-   "display_title": "Kasse B mit eigenen Bons, Küchenaufträge für den Lift und Sicherheits…",
-   "created_at": "2026-12-20T19:42:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.180",
-   "combined": true,
-   "file": {
-    "id": 17383914025,
-    "size_in_bytes": 45630247,
-    "expires_at": "2027-01-19T19:43:59Z",
-    "created_at": "2026-12-20T19:44:03Z"
-   }
   }
  ],
- "at": 1797796520092
+ "at": 1797796558158
 }
