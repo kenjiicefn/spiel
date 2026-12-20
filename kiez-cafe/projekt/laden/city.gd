@@ -30,6 +30,9 @@ func _ready():
 	sun.light_energy = 1.28
 	sun.light_color = Color("ffebc8")
 	sun.shadow_enabled = true
+	sun.shadow_bias=.045
+	sun.shadow_normal_bias=.85
+	sun.shadow_blur=1.24
 	sun.directional_shadow_max_distance = 44
 	add_child(sun)
 	box(3, - 0.085, 0.5, 18, 0.14, 11, "503323")
@@ -371,16 +374,22 @@ func business(s, b, w, food, order_name, total):
 	for j in hands.size(): hands[j].rotation.z=-TAU*s.minute/[720.,60.][j]
 	var hour=clampf((s.minute-480.)/720.,0.,1.)
 	daylight.rotation_degrees=Vector3(-19.-sin(hour*PI)*32.,-44.+hour*96.,0)
-	var look = [s.brand, s.theme, s.evening, s.strings, s.open]
+	var cover=s.get("weather",0)
+	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open]
 	if look != last_look:
 		last_look = look
 		for mat in shop_mats: mat.set_shader_parameter("venue", s.theme)
-		daylight.light_energy = 0.17 if s.evening else 1.28
+		daylight.light_energy = 0.17 if s.evening else [1.28,.88,.57][cover]
 		daylight.light_color = Color("b1c9ff" if s.evening else "ffebc8")
 		sky_env.ambient_light_color = Color("b9bfd7" if s.evening else "f5e8da")
 		sky_env.ambient_light_energy = 0.24 if s.evening else 0.32
 		sky_env.sky.sky_material.sky_top_color = Color("14172d" if s.evening else "3975ae")
 		sky_env.sky.sky_material.sky_horizon_color = Color("b77562" if s.evening else "bad8e9")
+		if cover>0 and !s.evening:
+			sky_env.sky.sky_material.sky_top_color=Color("718aa3" if cover==1 else "495e73")
+			sky_env.sky.sky_material.sky_horizon_color=Color("cfdae0" if cover==1 else "90a3b2")
+			daylight.light_color=Color("d4e4ff")
+		sky_env.fog_density=[.004,.006,.011][cover]
 		sky_env.fog_light_color = Color("5d5364" if s.evening else "848484")
 		for light in lights: light.visible = s.evening
 		entrance.text = "OFFEN" if s.open else "GESCHLOSSEN"
