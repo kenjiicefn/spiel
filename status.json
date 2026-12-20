@@ -27,7 +27,7 @@
    "head_sha": "f88eb218ba8e9bc2d30f4da783d161d4e862fcbc",
    "display_title": "3D-Gang mit Standbein und Kniehub, flüssigere LAN-Avatare",
    "created_at": "2026-12-20T00:25:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -69,12 +69,19 @@
    "head_sha": "ce1166a46a350d7fa43907f3fd44779e9751e7fe",
    "display_title": "Standbein und Knie im 3D-Gang animieren, LAN-Bewegung zeitbasiert glä…",
    "created_at": "2026-12-20T00:25:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338486552,
+    "size_in_bytes": 45363144,
+    "expires_at": "2027-01-19T00:26:18Z",
+    "created_at": "2026-12-20T00:26:21Z"
+   }
   },
   {
    "id": 50559166106,
@@ -83,12 +90,40 @@
    "head_sha": "35e7ace3751693a874f821e1e5e9ceda1585809e",
    "display_title": "Natürlichere Schritte und durchgehende Wege für Gäste und Personal",
    "created_at": "2026-12-20T00:25:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338143262,
+    "size_in_bytes": 45363144,
+    "expires_at": "2027-01-19T00:26:23Z",
+    "created_at": "2026-12-20T00:26:27Z"
+   }
+  },
+  {
+   "id": 50559166106,
+   "run_number": 133,
+   "head_branch": "team/npc",
+   "head_sha": "35e7ace3751693a874f821e1e5e9ceda1585809e",
+   "display_title": "Natürlichere Schritte und durchgehende Wege für Gäste und Personal",
+   "created_at": "2026-12-20T00:25:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17338810798,
+    "size_in_bytes": 45362542,
+    "expires_at": "2027-01-19T00:26:19Z",
+    "created_at": "2026-12-20T00:26:23Z"
+   }
   },
   {
    "id": 50559157832,
@@ -97,12 +132,19 @@
    "head_sha": "35e7ace3751693a874f821e1e5e9ceda1585809e",
    "display_title": "Schritte an Gehstrecke koppeln, Kurven glätten und Treppengäste zum A…",
    "created_at": "2026-12-20T00:25:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337854373,
+    "size_in_bytes": 45363144,
+    "expires_at": "2027-01-19T00:26:19Z",
+    "created_at": "2026-12-20T00:26:23Z"
+   }
   },
   {
    "id": 50558866467,
@@ -607,70 +649,7 @@
     "expires_at": "2027-01-19T00:15:44Z",
     "created_at": "2026-12-20T00:15:47Z"
    }
-  },
-  {
-   "id": 50558204573,
-   "run_number": 114,
-   "head_branch": "team/ausbau",
-   "head_sha": "33c775854bf2fd50cfc6c1b0322078c7f7736ac3",
-   "display_title": "Ausbau · Geräteinsel, durchgehende Kellerwand und begehbare niedrige …",
-   "created_at": "2026-12-20T00:14:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17337872586,
-    "size_in_bytes": 45359778,
-    "expires_at": "2027-01-19T00:16:02Z",
-    "created_at": "2026-12-20T00:16:06Z"
-   }
-  },
-  {
-   "id": 50558204483,
-   "run_number": 113,
-   "head_branch": "team/npc",
-   "head_sha": "54241ed914086ccdb3d80e432aacc031a7da4c9d",
-   "display_title": "NPC · Personal über freie Wege führen, Saugen animieren und störende …",
-   "created_at": "2026-12-20T00:14:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17338305536,
-    "size_in_bytes": 45359779,
-    "expires_at": "2027-01-19T00:16:03Z",
-    "created_at": "2026-12-20T00:16:06Z"
-   }
-  },
-  {
-   "id": 50558204445,
-   "run_number": 112,
-   "head_branch": "team/kern",
-   "head_sha": "854b23c315d3603afd065c5b6a1b7a05bd9a283f",
-   "display_title": "Kern · Sprunglandungen, dynamische Bedienpunkte und getrennte LAN-Sna…",
-   "created_at": "2026-12-20T00:14:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17337314932,
-    "size_in_bytes": 45359778,
-    "expires_at": "2027-01-19T00:16:06Z",
-    "created_at": "2026-12-20T00:16:10Z"
-   }
   }
  ],
- "at": 1797726359755
+ "at": 1797726398325
 }
