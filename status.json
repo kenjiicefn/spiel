@@ -47,12 +47,42 @@
    "head_sha": "20d7c29708075708b42963e02d49626dd4c17dc4",
    "display_title": "Sicherheitsdienst mit Funkgerät, Abzeichen und Reaktion bei Vorfällen",
    "created_at": "2026-12-20T15:25:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.26",
+   "combined": true,
+   "file": {
+    "id": 17372873290,
+    "size_in_bytes": 45535852,
+    "expires_at": "2027-01-19T15:26:25Z",
+    "created_at": "2026-12-20T15:26:29Z"
+   }
+  },
+  {
+   "id": 50643565535,
+   "run_number": 431,
+   "head_branch": "team/npc",
+   "head_sha": "20d7c29708075708b42963e02d49626dd4c17dc4",
+   "display_title": "Sicherheitsdienst mit Funkgerät, Abzeichen und Reaktion bei Vorfällen",
+   "created_at": "2026-12-20T15:25:00Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.26",
+   "combined": false,
+   "file": {
+    "id": 17373211911,
+    "size_in_bytes": 45534332,
+    "expires_at": "2027-01-19T15:25:50Z",
+    "created_at": "2026-12-20T15:25:54Z"
+   }
   },
   {
    "id": 50643559242,
@@ -705,5 +735,5 @@
    "common": true
   }
  ],
- "at": 1797780387522
+ "at": 1797780402167
 }
