@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 50612924821,
+   "run_number": 181,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "9e55d7e38526aa5baa5d116173517c7424915e49",
+   "display_title": "Merge pull request #54 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-20T10:22:59Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50612916556,
+   "run_number": 180,
+   "head_branch": "team/kern",
+   "head_sha": "7570ba67c14a6f1f1110308909edae92482ddd75",
+   "display_title": "Sitzplätze, Kühlung und Kassen im Lesesalon bedienbar machen",
+   "created_at": "2026-12-20T10:22:54Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50612912465,
+   "run_number": 179,
+   "head_branch": "team/kern",
+   "head_sha": "7570ba67c14a6f1f1110308909edae92482ddd75",
+   "display_title": "Sitzplätze, Kühlung und Kassen im Lesesalon bedienbar machen",
+   "created_at": "2026-12-20T10:22:51Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50612823735,
    "run_number": 178,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,12 +89,40 @@
    "head_sha": "9069ff8ec91f7459beef054d33f52310c4dcf0a1",
    "display_title": "Zehn 3D-Spezialitäten mit Schichtkuchen, Matcha und kalten Getränken",
    "created_at": "2026-12-20T10:21:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360975553,
+    "size_in_bytes": 45403785,
+    "expires_at": "2027-01-19T10:22:40Z",
+    "created_at": "2026-12-20T10:22:44Z"
+   }
+  },
+  {
+   "id": 50612793043,
+   "run_number": 177,
+   "head_branch": "team/produkte",
+   "head_sha": "9069ff8ec91f7459beef054d33f52310c4dcf0a1",
+   "display_title": "Zehn 3D-Spezialitäten mit Schichtkuchen, Matcha und kalten Getränken",
+   "created_at": "2026-12-20T10:21:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17360148272,
+    "size_in_bytes": 45399010,
+    "expires_at": "2027-01-19T10:22:23Z",
+    "created_at": "2026-12-20T10:22:27Z"
+   }
   },
   {
    "id": 50612787585,
@@ -61,12 +131,19 @@
    "head_sha": "9069ff8ec91f7459beef054d33f52310c4dcf0a1",
    "display_title": "Zehn 3D-Spezialitäten mit Schichtkuchen, Matcha und kalten Getränken",
    "created_at": "2026-12-20T10:21:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360901179,
+    "size_in_bytes": 45403786,
+    "expires_at": "2027-01-19T10:22:41Z",
+    "created_at": "2026-12-20T10:22:45Z"
+   }
   },
   {
    "id": 50612695529,
@@ -669,49 +746,7 @@
     "expires_at": "2027-01-19T00:42:51Z",
     "created_at": "2026-12-20T00:42:55Z"
    }
-  },
-  {
-   "id": 50560659715,
-   "run_number": 157,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0f688ae30c9d685a31adb5e5a0e2bad59cd2350d",
-   "display_title": "Merge pull request #47 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T00:41:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17338932173,
-    "size_in_bytes": 45370865,
-    "expires_at": "2027-01-19T00:43:05Z",
-    "created_at": "2026-12-20T00:43:08Z"
-   }
-  },
-  {
-   "id": 50560659715,
-   "run_number": 157,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0f688ae30c9d685a31adb5e5a0e2bad59cd2350d",
-   "display_title": "Merge pull request #47 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T00:41:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17338693499,
-    "size_in_bytes": 45363443,
-    "expires_at": "2027-01-19T00:41:51Z",
-    "created_at": "2026-12-20T00:41:55Z"
-   }
   }
  ],
- "at": 1797762146187
+ "at": 1797762181353
 }
