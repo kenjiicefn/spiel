@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50685330844,
+   "run_number": 678,
+   "head_branch": "team/stadt",
+   "head_sha": "40ff8b77479bf8f015a11b9602518b8f619b47ff",
+   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
+   "created_at": "2026-12-20T21:57:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50685326673,
+   "run_number": 677,
+   "head_branch": "team/stadt",
+   "head_sha": "40ff8b77479bf8f015a11b9602518b8f619b47ff",
+   "display_title": "Blender-Waren im Regal und im Einkaufskorb, Auswahl nach Blickrichtung",
+   "created_at": "2026-12-20T21:57:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50685159172,
    "run_number": 676,
    "head_branch": "team/interface",
@@ -143,12 +171,20 @@
    "head_sha": "aa40612fbd845cb4c713ed272e05ebdb6f6be10d",
    "display_title": "Schaufenster verglasen und Fachmärkte nur mit aktivem Einkauf laden",
    "created_at": "2026-12-20T21:55:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.268",
+   "combined": true,
+   "file": {
+    "id": 17390305711,
+    "size_in_bytes": 65468902,
+    "expires_at": "2027-01-19T21:57:13Z",
+    "created_at": "2026-12-20T21:57:18Z"
+   }
   },
   {
    "id": 50685100337,
@@ -333,12 +369,20 @@
    "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
    "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
    "created_at": "2026-12-20T21:52:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.262",
+   "combined": true,
+   "file": {
+    "id": 17390042180,
+    "size_in_bytes": 65468913,
+    "expires_at": "2027-01-19T21:57:13Z",
+    "created_at": "2026-12-20T21:57:18Z"
+   }
   },
   {
    "id": 50684871750,
@@ -419,12 +463,20 @@
    "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T21:52:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.258",
+   "combined": true,
+   "file": {
+    "id": 17389144239,
+    "size_in_bytes": 65468911,
+    "expires_at": "2027-01-19T21:57:24Z",
+    "created_at": "2026-12-20T21:57:28Z"
+   }
   },
   {
    "id": 50684707936,
@@ -447,12 +499,20 @@
    "head_sha": "4c4ee396cabfced3fa78049cc47e0cc3b474b372",
    "display_title": "Großlieferungen vom Wagen zur Tür tragen",
    "created_at": "2026-12-20T21:51:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.256",
+   "combined": true,
+   "file": {
+    "id": 17390042186,
+    "size_in_bytes": 65468911,
+    "expires_at": "2027-01-19T21:57:17Z",
+    "created_at": "2026-12-20T21:57:21Z"
+   }
   },
   {
    "id": 50684694220,
@@ -539,117 +599,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50677355905,
-   "run_number": 656,
-   "head_branch": "team/ausbau",
-   "head_sha": "09c71b9e5b648938d20e658af839ff9995bd157c",
-   "display_title": "18 Wohnstudio-Modelle, Büro-Doppelmonitor und beweglicher Tresor aus Blender",
-   "created_at": "2026-12-20T20:41:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.251",
-   "combined": true,
-   "file": {
-    "id": 17386722486,
-    "size_in_bytes": 63870325,
-    "expires_at": "2027-01-19T20:43:03Z",
-    "created_at": "2026-12-20T20:43:09Z"
-   }
-  },
-  {
-   "id": 50677355905,
-   "run_number": 656,
-   "head_branch": "team/ausbau",
-   "head_sha": "09c71b9e5b648938d20e658af839ff9995bd157c",
-   "display_title": "18 Wohnstudio-Modelle, Büro-Doppelmonitor und beweglicher Tresor aus Blender",
-   "created_at": "2026-12-20T20:41:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.251",
-   "combined": false,
-   "file": {
-    "id": 17387076319,
-    "size_in_bytes": 62936473,
-    "expires_at": "2027-01-19T20:42:45Z",
-    "created_at": "2026-12-20T20:42:50Z"
-   }
-  },
-  {
-   "id": 50677352311,
-   "run_number": 655,
-   "head_branch": "team/ausbau",
-   "head_sha": "09c71b9e5b648938d20e658af839ff9995bd157c",
-   "display_title": "18 Wohnstudio-Modelle, Büro-Doppelmonitor und beweglicher Tresor aus …",
-   "created_at": "2026-12-20T20:41:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.250",
-   "combined": true,
-   "file": {
-    "id": 17385993947,
-    "size_in_bytes": 63870322,
-    "expires_at": "2027-01-19T20:42:56Z",
-    "created_at": "2026-12-20T20:43:00Z"
-   }
-  },
-  {
-   "id": 50677339910,
-   "run_number": 654,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b061799b1202bfbbd44f07a68fe486e5ef520c35",
-   "display_title": "Merge pull request #175 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T20:41:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.249",
-   "combined": true,
-   "file": {
-    "id": 17386368796,
-    "size_in_bytes": 63870322,
-    "expires_at": "2027-01-19T20:42:38Z",
-    "created_at": "2026-12-20T20:42:41Z"
-   }
-  },
-  {
-   "id": 50677339910,
-   "run_number": 654,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b061799b1202bfbbd44f07a68fe486e5ef520c35",
-   "display_title": "Merge pull request #175 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T20:41:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.249",
-   "combined": false,
-   "file": {
-    "id": 17387275397,
-    "size_in_bytes": 61065544,
-    "expires_at": "2027-01-19T20:42:35Z",
-    "created_at": "2026-12-20T20:42:40Z"
-   }
   }
  ],
- "at": 1797803839953
+ "at": 1797803854426
 }
