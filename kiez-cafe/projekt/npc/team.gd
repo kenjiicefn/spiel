@@ -178,7 +178,8 @@ func update(s, b, dt, w):
 	for i in 3:
 		var a = staff[i]
 		var active = s.crew[i] == 1 and (!s.has("duty") or s.duty[i])
-		var goal = Vector3( - 0.59, 0, -1.92)
+		var goal = Vector3( - 0.59+offset.x, 0, -1.92+offset.y)
+		if i==2 and s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s): goal.x=1.65+offset.x
 		var angle = 0.0
 		if i==0:
 			goal=b.ROUTE.back() if t>=0 and t<b.TRIP-.4*(s.stars[0]-1) else b.ROUTE.front()

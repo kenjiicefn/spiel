@@ -192,7 +192,9 @@ func pose(s, i, clock):
 			if s.time>=arrival: return [spot,PI+station[2]*PI/2.,0.,0.]
 			var route=on_path(paths.path([Vector2(0,6.65),Vector2(0,spot.y),spot]),1.-(arrival-s.time)/5.)
 			return [route[0],route[1],1.,0.]
-		var approach=paths.path([Vector2(0,6.65),Vector2(0,.03)])
+		var counter=s.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]
+		var second=s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s)
+		var approach=paths.path([Vector2(0,6.65),counter+Vector2(2.05 if second else .4,1.03)])
 		var step=on_path(approach,1.-(arrival-s.time)/5.)
 		return [step[0],step[1],1. if s.time<arrival else 0.,0.]
 	var visit = s.visits[i]
