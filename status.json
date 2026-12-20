@@ -33,12 +33,40 @@
    "head_sha": "e7e66e01727e9b65fffbaf0c89764093f1c16d7f",
    "display_title": "Merge pull request #66 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T10:57:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17361299351,
+    "size_in_bytes": 45424554,
+    "expires_at": "2027-01-19T10:58:17Z",
+    "created_at": "2026-12-20T10:58:21Z"
+   }
+  },
+  {
+   "id": 50616190688,
+   "run_number": 219,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e7e66e01727e9b65fffbaf0c89764093f1c16d7f",
+   "display_title": "Merge pull request #66 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T10:57:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17362227051,
+    "size_in_bytes": 45424112,
+    "expires_at": "2027-01-19T10:58:17Z",
+    "created_at": "2026-12-20T10:58:21Z"
+   }
   },
   {
    "id": 50616096452,
@@ -746,21 +774,7 @@
     "expires_at": "2027-01-19T10:29:58Z",
     "created_at": "2026-12-20T10:30:02Z"
    }
-  },
-  {
-   "id": 50613465694,
-   "run_number": 197,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a043627c33541d1b8014f54537c98ed829e6c9a0",
-   "display_title": "Merge pull request #58 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T10:28:45Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797764263945
+ "at": 1797764318914
 }
