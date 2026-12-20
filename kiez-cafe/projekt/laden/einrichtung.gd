@@ -20,8 +20,12 @@ static func counter(c):
 	m.casing(Vector3(.48,1.055,-1.06),Vector3(.85,.024,.469),.011,BLACK,.08)
 	for i in 43:
 		c.box(.08+i*.019,1.071,-1.06,.009,.009,.416,"384541")
+	# Keep the entire pickup area clear. The holder fits between reader and tray.
+	var holder=Vector3(-.05,1.043,-1.12)
+	m.casing(holder+Vector3.UP*.009,Vector3(.158,.018,.466),.008,BLACK,.18)
 	for j in 3:
-		var p=Vector3(1.05+.153*j,1.044,-1.04)
+		var p=holder+Vector3(0,.018,.15*(j-1))
+		m.turn(p,[[53,0],[59,0],[59,12],[53,12],[53,0]],GOLD,.58)
 		var count=[8,5,7][j]
 		m.turn(p,[[0,0],[39,0],[48,121],[48,123+count*9],[44,123+count*9],[39,15],[0,15]],WHITE)
 		var rim=[]
