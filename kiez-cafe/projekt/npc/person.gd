@@ -3,6 +3,7 @@ var phase = 0.0
 var fabric = ShaderMaterial.new()
 var motion = 0.0
 var seated = 0.0
+var eyebrows=[]
 func build(i):
 	var female = i % 2 == 1
 	var body = MeshInstance3D.new()
@@ -51,7 +52,13 @@ func build(i):
 	var eye = Vector3(0,1.498 if female else 1.64,.103 if female else .123)
 	for side in [-1,1]:
 		var center = eye+Vector3.RIGHT*side*.03
-		face.rod(center+Vector3(-side*.017,.019,-.002),center+Vector3(side*.018,.022,-.007),.005,hair)
+		var brow=Node3D.new()
+		add_child(brow)
+		brow.position=center+Vector3(0,.02,-.004)
+		var detail=preload("res://kern/crafts.gd").new(brow)
+		detail.rod(Vector3(-side*.018,-.002,.003),Vector3(side*.007,.003,0),.0055,hair)
+		detail.rod(Vector3(side*.007,.003,0),Vector3(side*.021,0,-.005),.0037,hair)
+		eyebrows.append(brow)
 
 		if i%4==2:
 			var rim=center+Vector3(side*.004,0,.011)
@@ -140,6 +147,21 @@ func interact(s,i,guests):
 	if bite: bite.hide()
 	if takeaway: takeaway.hide()
 	pose_hand(Vector4.ZERO)
+	var incident=s.get("table_incident",[])
+	var guest=s.visits[i]
+	var reaction=0.
+	if incident.size()==2 and !guest.is_empty() and guest[1]==incident[0] and s.get("disturbed",{}).get(incident[0],-1.)==guest[0]:
+		var remaining=incident[1]-s.time
+		reaction=smoothstep(0.,.35,remaining)*smoothstep(0.,.23,3.5-remaining)
+	for brow in eyebrows:
+		brow.rotation.z=signf(brow.position.x)*reaction*.39
+	if reaction>0:
+		# Pause the meal, lean back and raise a palm towards the table.
+		var beat=sin((incident[1]-s.time)*6.)
+		fabric.set_shader_parameter("impatience",reaction)
+		rotation.x=-reaction*(.092+.021*beat)
+		pose_hand(Vector4(.15,1.31+.045*beat,.34,reaction))
+		return
 	var slot=posmod(i-(s.sold+s.get("lost",0)),12)
 	var age=s.time-s.arrive-slot
 	var restless=s.open and slot==0 and age>3 and s.waiting>24.
