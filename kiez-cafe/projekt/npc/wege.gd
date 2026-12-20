@@ -3,12 +3,14 @@ extends RefCounted
 # Sample the same walkable floor as the player. Keep routes until a furnishing changes.
 const STEP = 0.2
 var city
+var service=false
 var layout = ""
 var routes = {}
 var floor_cells = {}
 
 func refresh(state, tables, angles):
 	var key = str(state.extra, state.furniture, state.free_pos, tables, angles, state.level, state.terrace, state.machines, state.projects, state.sites)
+	if service: key+=str(state.get("kitchen_open",false),city.passage.contains(Vector2(-5.15,-5)),state.wc_open)
 	if key != layout:
 		layout = key
 		routes.clear()
@@ -18,6 +20,7 @@ func open(cell: Vector2i):
 	if not floor_cells.has(cell):
 		var p = Vector2(cell) * STEP
 		var inside = (p.x > 90 or (p.x > -5.7 and p.x < 11.7 and p.y >= -3.4 and p.y <= 9.2))
+		if service: inside=p.x> -9. and p.x<12. and p.y> -15. and p.y<9.
 		floor_cells[cell] = inside and city.allowed(p)
 	return floor_cells[cell]
 
@@ -69,4 +72,4 @@ func solve(points, seated_end):
 				parents[next] = cell
 				queue.append(next)
 	# Keep legacy routes for old saves with completely enclosed destinations.
-	return points
+	return [] if service else points
