@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50685731838,
+   "run_number": 682,
+   "head_branch": "team/interface",
+   "head_sha": "da9238b1ba50b2b8a4470769fbf7f6ed9226e040",
+   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
+   "created_at": "2026-12-20T22:01:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50685726841,
+   "run_number": 681,
+   "head_branch": "team/interface",
+   "head_sha": "da9238b1ba50b2b8a4470769fbf7f6ed9226e040",
+   "display_title": "Marktnavigation und einzelne Scannerfreigabe im Pausenmenü",
+   "created_at": "2026-12-20T22:01:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50685721193,
+   "run_number": 680,
+   "head_branch": "team/ausbau",
+   "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
+   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
+   "created_at": "2026-12-20T22:01:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50685715597,
+   "run_number": 679,
+   "head_branch": "team/ausbau",
+   "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
+   "display_title": "Scannerzugriff, versetzte Pflanzen und eingerichtete Admin-Galerie",
+   "created_at": "2026-12-20T22:01:06Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50685330844,
    "run_number": 678,
    "head_branch": "team/stadt",
@@ -609,65 +665,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 50677540934,
-   "run_number": 658,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "97e4deb50e4f355d387308e499416c5e35dcd62e",
-   "display_title": "Merge pull request #177 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T20:43:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.253",
-   "combined": true,
-   "file": {
-    "id": 17386981663,
-    "size_in_bytes": 63870322,
-    "expires_at": "2027-01-19T20:44:44Z",
-    "created_at": "2026-12-20T20:44:49Z"
-   }
-  },
-  {
-   "id": 50677540934,
-   "run_number": 658,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "97e4deb50e4f355d387308e499416c5e35dcd62e",
-   "display_title": "Merge pull request #177 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T20:43:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.253",
-   "combined": false,
-   "file": {
-    "id": 17386553630,
-    "size_in_bytes": 63869899,
-    "expires_at": "2027-01-19T20:44:23Z",
-    "created_at": "2026-12-20T20:44:28Z"
-   }
-  },
-  {
-   "id": 50677534961,
-   "run_number": 657,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "fe5e9380cb606efd3559fdd27bc3d04537287bf6",
-   "display_title": "Merge pull request #176 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T20:43:29Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797803945374
+ "at": 1797804077886
 }
