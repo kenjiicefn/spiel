@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50643372433,
+   "run_number": 426,
+   "head_branch": "team/interface",
+   "head_sha": "daddd9faeb0fd44338932ef7ecabf08c17795240",
+   "display_title": "3D-Porträts, Karten für Speisen und Waren, Sicherheitsbüro und Scanner-Anzeigen",
+   "created_at": "2026-12-20T15:23:15Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50643365782,
+   "run_number": 425,
+   "head_branch": "team/interface",
+   "head_sha": "daddd9faeb0fd44338932ef7ecabf08c17795240",
+   "display_title": "3D-Porträts, Karten für Speisen und Waren, Sicherheitsbüro und Scanne…",
+   "created_at": "2026-12-20T15:23:11Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50643090962,
    "run_number": 424,
    "head_branch": "cafe-weiterentwicklung",
@@ -675,87 +703,7 @@
     "expires_at": "2027-01-19T15:04:37Z",
     "created_at": "2026-12-20T15:04:41Z"
    }
-  },
-  {
-   "id": 50641242332,
-   "run_number": 404,
-   "head_branch": "team/interface",
-   "head_sha": "b4e198fce2c923feef574e0191e7ddee265af61a",
-   "display_title": "Editorfigur im Koop nach Beitritt und Wiederverbindung in 3D anzeigen",
-   "created_at": "2026-12-20T15:03:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17372113124,
-    "size_in_bytes": 45522084,
-    "expires_at": "2027-01-19T15:04:41Z",
-    "created_at": "2026-12-20T15:04:44Z"
-   }
-  },
-  {
-   "id": 50641239973,
-   "run_number": 403,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c2f83761e4fafe9e1a63372a9f26b6d0e60eb16e",
-   "display_title": "Merge pull request #109 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-20T15:03:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17372396232,
-    "size_in_bytes": 45522082,
-    "expires_at": "2027-01-19T15:04:56Z",
-    "created_at": "2026-12-20T15:04:59Z"
-   }
-  },
-  {
-   "id": 50641239973,
-   "run_number": 403,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c2f83761e4fafe9e1a63372a9f26b6d0e60eb16e",
-   "display_title": "Merge pull request #109 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-20T15:03:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": null,
-   "combined": false,
-   "file": {
-    "id": 17371968255,
-    "size_in_bytes": 45495387,
-    "expires_at": "2027-01-19T15:04:48Z",
-    "created_at": "2026-12-20T15:04:52Z"
-   }
-  },
-  {
-   "id": 50641218187,
-   "run_number": 402,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "35222552708ac76a23e6c4c55fe5ff56b265528c",
-   "display_title": "Merge pull request #108 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-20T15:03:33Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797780134979
+ "at": 1797780205632
 }
