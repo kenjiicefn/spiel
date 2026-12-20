@@ -340,6 +340,7 @@ func sync_extra(g,force=false):
 	for old in extras: old.queue_free()
 	extras.clear()
 	g.city.extra_bounds.clear()
+	if g.city.has_method("station_point"): g.city.portable.clear()
 	for i in range(11,15): g.guests.TABLES[i]=Vector2.INF
 	for entry in g.state.extra:
 		var type=entry[0]
@@ -365,7 +366,10 @@ func sync_extra(g,force=false):
 			g.guests.TABLES[j]=point2
 			g.guests.angles[j]=node.rotation.y
 			g.guests.dishes[j].position=node.position+Vector3(0,.785,-.29).rotated(Vector3.UP,node.rotation.y)
-		g.city.extra_bounds.append(Rect2(point2-bounds,bounds*2))
+		var rect=Rect2(point2-bounds,bounds*2)
+		g.city.extra_bounds.append(rect)
+		if g.city.has_method("station_point") and type in [6,7,13,15,16,17,18]:
+			g.city.portable[rect]=.56 if type in [13,17,18] else .92
 
 func title(type):
 	if type>6: return Studio.ITEMS[type-7][0]

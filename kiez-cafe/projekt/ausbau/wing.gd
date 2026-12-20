@@ -10,6 +10,7 @@ var door=Node3D.new()
 var store=Node3D.new()
 var stairs=Node3D.new()
 var infill=Node3D.new()
+var links=[]
 var units=[]
 var lamps=[]
 var output=[]
@@ -46,11 +47,11 @@ func build(c):
 		a.box(Vector3(12,seg[0],seg[1]),Vector3(.18,seg[2],seg[3]),"315244")
 	a.finish()
 	a=Craft.new(door,true)
-	a.box(Vector3(3,1.77,-10),Vector3(6,3.55,.18),"747b70")
+	a.box(Vector3(3,1.77,-10),Vector3(6,3.55,.18),"c5beb0")
 	a.finish()
 	a=Craft.new(store,true)
-	a.box(Vector3(1.86,1.77,-10),Vector3(3.72,3.55,.18),"747b70")
-	a.box(Vector3(5.62,1.77,-10),Vector3(.76,3.55,.18),"747b70")
+	a.box(Vector3(1.86,1.77,-10),Vector3(3.72,3.55,.18),"c5beb0")
+	a.box(Vector3(5.62,1.77,-10),Vector3(.76,3.55,.18),"c5beb0")
 	preload("res://laden/lager.gd").portal(c,a,store)
 	for y in [-.09,3.56]: a.box(Vector3(3,y,-12.2),Vector3(6,.18,4.5),"827c71")
 	for x in [0,6]: a.box(Vector3(x,1.8,-12.2),Vector3(.18,3.6,4.5),"687574")
@@ -122,7 +123,17 @@ func build(c):
 	preload("res://ausbau/galerie.gd").doorway(c,stairs)
 	for pos in [Vector3(12.65,3,-2.87),Vector3(13.5,5.25,2.43),Vector3(14.15,7.48,-2.87)]: light(stairs,pos)
 	light(right,Vector3(8.5,3,-2.6))
-	for i in 6: machine(c,i)
+	for i in 6:
+		machine(c,i)
+		if i%3==2: continue
+		var link=Node3D.new()
+		right.add_child(link)
+		links.append([i,link])
+		var panel=Craft.new(link,true)
+		panel.box(Vector3(0,.47,0),Vector3(.345,.91,.816),DARK)
+		panel.box(Vector3(0,.94,0),Vector3(.224,.085,.94),STEEL)
+		for j in 8: panel.box(Vector3(0,.235+.063*j,.416),Vector3(.202,.012,.014),STEEL)
+		panel.finish()
 
 func machine(c,i):
 	var n=Node3D.new()
@@ -132,6 +143,14 @@ func machine(c,i):
 	var a=Craft.new(n,true)
 	var paint=["8d4030","336258","66848d","977044","963e4d","315265"][i]
 	a.box(p+Vector3.UP*.46,Vector3(1.26,.9,.82),DARK)
+	# Finished rear faces for free-standing prep islands.
+	for j in 17:
+		a.box(p+Vector3((j-8)*.07,.48,-.424),Vector3(.055,.764,.031),"945636")
+	for h in [.092,.865]:
+		a.box(p+Vector3(0,h,-.434),Vector3(1.25,.019,.027),GOLD)
+	for d in [-1,1]:
+		a.box(p+Vector3(d*.635,.48,0),Vector3(.018,.83,.816),paint)
+		for j in 7: a.box(p+Vector3(d*.647,.28+j*.039,0),Vector3(.009,.013,.48),DARK)
 	for d in [-.305,.305]:
 		a.box(p+Vector3(d,.48,.42),Vector3(.59,.78,.04),paint)
 		a.box(p+Vector3(d,.79,.457),Vector3(.33,.032,.04),STEEL)
@@ -252,6 +271,11 @@ var current_sites=Plan.SITES
 func refresh(s):
 	bath.refresh(s.bath)
 	current_sites=s.sites
+	for pair in links:
+		var i=pair[0]
+		var link=pair[1]
+		link.visible=s.rear_kitchen and s.machines[i] and s.machines[i+1] and (s.sites[i+1]-s.sites[i]).is_equal_approx(Vector2(1.6,0))
+		if link.visible: link.position=Plan.world(s.sites[i].lerp(s.sites[i+1],.5))
 	right.visible=bool(s.level)
 	shutter.visible=!s.level
 	store.visible=s.projects[0]
