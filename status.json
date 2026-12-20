@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 50622245567,
+   "run_number": 287,
+   "head_branch": "team/kern",
+   "head_sha": "f2e02895015e5a63a39eae944416efc7f263bdcd",
+   "display_title": "3D-Ablagen am Küchenpass und keine doppelten Teller",
+   "created_at": "2026-12-20T12:00:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50622241631,
+   "run_number": 286,
+   "head_branch": "team/ausbau",
+   "head_sha": "bbb6f33b718c6eacf317041e557342dfc6eec54e",
+   "display_title": "Maschinen zeigen nur noch abholbereite Ware in der Küche",
+   "created_at": "2026-12-20T12:00:09Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50622229997,
+   "run_number": 285,
+   "head_branch": "team/ausbau",
+   "head_sha": "bbb6f33b718c6eacf317041e557342dfc6eec54e",
+   "display_title": "Maschinen zeigen nur noch abholbereite Ware in der Küche",
+   "created_at": "2026-12-20T12:00:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50622084037,
    "run_number": 284,
    "head_branch": "cafe-weiterentwicklung",
@@ -627,112 +669,7 @@
     "expires_at": "2027-01-19T11:54:58Z",
     "created_at": "2026-12-20T11:55:02Z"
    }
-  },
-  {
-   "id": 50620848024,
-   "run_number": 261,
-   "head_branch": "team/kern",
-   "head_sha": "956865743276c8292e3759fc71d108e21ae1953e",
-   "display_title": "Bedienpunkte und Tassenabholung an der vorderen Kaffeebar",
-   "created_at": "2026-12-20T11:45:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363927051,
-    "size_in_bytes": 45449679,
-    "expires_at": "2027-01-19T11:46:28Z",
-    "created_at": "2026-12-20T11:46:32Z"
-   }
-  },
-  {
-   "id": 50620848024,
-   "run_number": 261,
-   "head_branch": "team/kern",
-   "head_sha": "956865743276c8292e3759fc71d108e21ae1953e",
-   "display_title": "Bedienpunkte und Tassenabholung an der vorderen Kaffeebar",
-   "created_at": "2026-12-20T11:45:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17362939834,
-    "size_in_bytes": 45448456,
-    "expires_at": "2027-01-19T11:45:56Z",
-    "created_at": "2026-12-20T11:46:00Z"
-   }
-  },
-  {
-   "id": 50620839639,
-   "run_number": 260,
-   "head_branch": "team/kern",
-   "head_sha": "956865743276c8292e3759fc71d108e21ae1953e",
-   "display_title": "Bedienpunkte und Tassenabholung an der vorderen Kaffeebar",
-   "created_at": "2026-12-20T11:45:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364530239,
-    "size_in_bytes": 45449679,
-    "expires_at": "2027-01-19T11:46:24Z",
-    "created_at": "2026-12-20T11:46:28Z"
-   }
-  },
-  {
-   "id": 50620836666,
-   "run_number": 259,
-   "head_branch": "team/laden",
-   "head_sha": "91dbfa388b402129c24cf41dd768a06381bf1039",
-   "display_title": "Kaffeebar vorn, eigener Ofenschrank in der Hinterküche",
-   "created_at": "2026-12-20T11:45:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363139237,
-    "size_in_bytes": 45449679,
-    "expires_at": "2027-01-19T11:46:39Z",
-    "created_at": "2026-12-20T11:46:43Z"
-   }
-  },
-  {
-   "id": 50620836666,
-   "run_number": 259,
-   "head_branch": "team/laden",
-   "head_sha": "91dbfa388b402129c24cf41dd768a06381bf1039",
-   "display_title": "Kaffeebar vorn, eigener Ofenschrank in der Hinterküche",
-   "created_at": "2026-12-20T11:45:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17363857047,
-    "size_in_bytes": 45449292,
-    "expires_at": "2027-01-19T11:46:00Z",
-    "created_at": "2026-12-20T11:46:04Z"
-   }
   }
  ],
- "at": 1797767982618
+ "at": 1797768015450
 }
