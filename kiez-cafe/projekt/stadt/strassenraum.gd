@@ -3,7 +3,7 @@ extends "res://kern/weltbasis.gd"
 const Advent=preload("res://stadt/advent.gd")
 var festive=Node3D.new()
 var sky_effects=preload("res://stadt/witterung.gd").new()
-var retail=preload("res://stadt/kaufhaus.gd").new()
+var retail
 var transit=preload("res://stadt/anfahrt.gd").new()
 func street_preview(k):
 	var model=transit.furniture(k)
@@ -54,6 +54,7 @@ func city():
 			var x = i * 8 + 4
 			if x in [20, 28]: continue
 			var z = 14 + side * 5
+			if side>0 and x in [12,36]: x-=3
 			tree(x, z)
 			if i % 2 == 0 and x + 2 not in [-28, -6, 14, 34]:
 				streetlight(x + 2, z)
@@ -94,7 +95,9 @@ func city():
 	for z in [35]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
 	District.fountain(self)
 	supermarket()
-	if get_parent().has_method("shop_pay"): retail.build(self)
+	if get_parent().has_method("shop_pay"):
+		retail=preload("res://stadt/kaufhaus.gd").new()
+		retail.build(self)
 	for x in [14,24,34]: Advent.garland(g,x,3.04,36.02,9.42)
 	Advent.garland(g,24,2.93,-19.49,11.86)
 	add_child(festive)

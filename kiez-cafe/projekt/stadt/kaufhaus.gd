@@ -23,7 +23,7 @@ var pending=false
 var selected=-1
 var counter=-1
 var grocery=-1
-var shelf_name=""
+var benefits=[]
 var active_store=-1
 
 func label(text,p,size,angle=PI):
@@ -34,6 +34,8 @@ func label(text,p,size,angle=PI):
 
 func build(c):
 	city=c
+	if ResourceLoader.exists("res://spielsystem/werkstatt.gd"):
+		benefits=load("res://spielsystem/werkstatt.gd").EFFECTS
 	game=c.get_parent()
 	c.add_child(self)
 	for shop in 2: hall(shop)
@@ -91,6 +93,7 @@ func hall(shop):
 			b.box(Vector3(side*(2.61+.118*j),3.64,-.145),Vector3(.066,7.3,.275),WOOD)
 		for level in 2:
 			var h=3.65*level
+			city.glass(x+side*1.86,h+1.53,23.,1.43,3.06,.023)
 			for i in 19: b.box(Vector3(side*4.45,h+1.55,.47+i*.55),Vector3(.07,3.13,.061),WOOD)
 			b.box(Vector3(side*2.85,h+1.48,0),Vector3(3.43,.31,.16),tone)
 			for i in 3:
@@ -209,7 +212,7 @@ func reset():
 	basket.hide()
 
 func title(key):
-	return ["Espressodose","Vollmilch","Blätterteig","Käserad"][key-100] if key>=100 else game.build.title(key)
+	return ["8 × Bohnen","6 × Milch","10 × Teig","8 × Käse"][key-100] if key>=100 else game.build.title(key)
 
 func cost(key):
 	return Stock.COSTS[key-97] if key>=100 else game.build.price(key)
@@ -308,7 +311,7 @@ func update(dt):
 	for item in displays:
 		var delta=item[0]-p
 		var score=dir.dot(delta.normalized())-.072*delta.length()
-		if score>best and delta.length()<2.4:
+		if score>best and delta.length()<2.4 and (cart.is_empty() or active_store==item[2]):
 			best=score
 			selected=item[1]
 			grocery=item[2]
@@ -325,6 +328,8 @@ func update(dt):
 		game.target=-11
 		game.hint.show()
 		game.hint.text=("E · Bezahlen" if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])+"   /   Korb %d · %d €   G −1"%[cart.size(),total(cart)]
+		if counter<0 and selected>=26 and selected<26+benefits.size():
+			game.hint.text+="\n"+benefits[selected-26]+" · einmalig nach Aufstellen"
 	elif !cart.is_empty() and game.target==-1:
 		game.hint.show()
 		game.hint.text="Korb %d · %d €   /   G zurücklegen   /   Kasse %s"%[cart.size(),total(cart),["Wohnwerk","Bauhof","Supermarkt"][active_store]]
