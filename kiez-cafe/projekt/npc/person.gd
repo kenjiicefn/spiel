@@ -83,6 +83,9 @@ func build(i):
 			var a=(j-5)*.167
 			var loc=Vector3(sin(a)*.095,top-.031+.009*sin(j*2.7),.018+cos(a)*.081)
 			face.shape("ball",loc,Vector3(.041,.074,.044),Color(hair).lightened(.025*(j%3)),Vector3(-.25,a,-.34))
+	if i%3==1:
+		# A folded pocket square on the jacket, above the elbow.
+		face.box(Vector3(.089,top-.48,.147),Vector3(.066,.022,.021),"e6d3ac",Vector3(0,0,.14))
 	face.finish()
 	phase = i * 1.72
 	scale = Vector3(1.0 + 0.046 * (i % 4), 1.0 + 0.017 * (i % 5), 1.0)
@@ -131,8 +134,13 @@ var bite
 func interact(s,i,guests):
 	if bite: bite.hide()
 	fabric.set_shader_parameter("reach",Vector4.ZERO)
-	var slot=posmod(i-s.sold,12)
+	var slot=posmod(i-(s.sold+s.get("lost",0)),12)
 	var age=s.time-s.arrive-slot
+	var restless=s.open and slot==0 and age>3 and s.waiting>24.
+	fabric.set_shader_parameter("impatience",clampf((s.waiting-24.)/24.,0.,1.) if restless else 0.)
+	if restless:
+		var check_watch=smoothstep(.35,.8,sin(age*1.64))
+		fabric.set_shader_parameter("reach",Vector4(.04,1.15,.29,check_watch))
 	if s.open and slot<4 and age>=0. and age<2.16:
 		var id=Lounge.item(s,slot)
 		if id>=0 and !Lounge.active(s,slot).is_empty():
@@ -143,7 +151,7 @@ func interact(s,i,guests):
 			return
 	var visit=s.visits[i]
 	if seated<.99 or visit.is_empty() or visit[1]<0: return
-	age=s.time-visit[0]-9.
+	age=guests.visit_clock(s.time-visit[0],visit[1])-9.
 	if age<0. or age>=11.5: return
 	var meal=guests.meals[visit[1]]
 	if !meal or meal.get_meta("id")!=visit[2] or s.tables[visit[1]]!=visit[0]: return

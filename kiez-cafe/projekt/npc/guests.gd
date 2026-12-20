@@ -47,7 +47,7 @@ func setup(city):
 func record(s,item,origin=Vector2.ZERO):
 	var seated_at=s.time+(3.8 if origin!=Vector2.ZERO else 0.)
 	var seat = -1
-	var index = (s.sold - 1) % 12
+	var index = ((s.sold+s.get("lost",0)) - 1) % 12
 	for k in TABLES.size():
 		var j = posmod(index * 3 + k, TABLES.size())
 		if j >= 4 and j < 8 and !s.level: continue
@@ -73,10 +73,16 @@ func clean(s, j):
 	s.money += tip(s)
 	s.cleared += 1
 	return "Tisch %d frei   ·   %d € Trinkgeld" % [j + 1, tip(s)]
+# Compress only the seated portion. Walking paths keep their original speed.
+func visit_clock(age,j):
+	if age<=9. or j<0: return age
+	var length=9.+posmod(j*7,4)
+	return 9.+(age-9.)*12./length if age<9.+length else age+12.-length
+
 func update_dishes(s):
 	paths.refresh(s,TABLES,angles)
 	for j in dishes.size():
-		var age=s.time-s.tables[j]
+		var age=visit_clock(s.time-s.tables[j],j)
 		var used=s.tables[j]>=0
 		dishes[j].visible=used and age>=21.
 		var item=-1
@@ -133,7 +139,7 @@ func upstairs_pose(age,seat,angle,origin):
 	return [step[0],step[1]+(PI if age>=21 else 0.),1.,0.]
 
 func pose(s, i, clock):
-	var slot = posmod(i - s.sold, 12)
+	var slot = posmod(i - (s.sold+s.get("lost",0)), 12)
 	var z = s.time - s.last
 	var queued=slot<4 and preload("res://spielsystem/lounge.gd").item(s,slot)>=0
 	var arrival=s.arrive+slot
@@ -150,6 +156,7 @@ func pose(s, i, clock):
 	if !visit.is_empty():
 		var age = s.time - visit[0]
 		var j = visit[1]
+		age=visit_clock(age,j)
 		var origin=visit[4] if visit.size()>4 else Vector2.ZERO
 		if origin!=Vector2.ZERO:
 			if age<0.:
