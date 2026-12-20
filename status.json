@@ -33,7 +33,7 @@
    "head_sha": "8defc4f5083d5aab1fa56254bbceb37a7e706701",
    "display_title": "Merge pull request #154 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T17:53:22Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,42 @@
    "head_sha": "e6c5edfcbd60787feae4a6581452928c83f038d3",
    "display_title": "Baumenüs, Lieferanten und Viertel für das Team öffnen",
    "created_at": "2026-12-20T17:52:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.151",
+   "combined": true,
+   "file": {
+    "id": 17378389728,
+    "size_in_bytes": 45606094,
+    "expires_at": "2027-01-19T17:53:36Z",
+    "created_at": "2026-12-20T17:53:40Z"
+   }
+  },
+  {
+   "id": 50659347129,
+   "run_number": 556,
+   "head_branch": "team/interface",
+   "head_sha": "e6c5edfcbd60787feae4a6581452928c83f038d3",
+   "display_title": "Baumenüs, Lieferanten und Viertel für das Team öffnen",
+   "created_at": "2026-12-20T17:52:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.151",
+   "combined": false,
+   "file": {
+    "id": 17378839952,
+    "size_in_bytes": 45602268,
+    "expires_at": "2027-01-19T17:53:14Z",
+    "created_at": "2026-12-20T17:53:18Z"
+   }
   },
   {
    "id": 50659343007,
@@ -711,21 +741,7 @@
     "expires_at": "2027-01-19T17:48:24Z",
     "created_at": "2026-12-20T17:48:28Z"
    }
-  },
-  {
-   "id": 50658598587,
-   "run_number": 535,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "68a4cee419f75c0d682d852f2ed793ad01e99060",
-   "display_title": "Merge pull request #147 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-20T17:45:10Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797789216900
+ "at": 1797789229090
 }
