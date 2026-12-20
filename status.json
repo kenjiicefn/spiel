@@ -33,12 +33,20 @@
    "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
    "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T19:28:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.176",
+   "combined": true,
+   "file": {
+    "id": 17383961024,
+    "size_in_bytes": 45613982,
+    "expires_at": "2027-01-19T19:29:48Z",
+    "created_at": "2026-12-20T19:29:52Z"
+   }
   },
   {
    "id": 50669705745,
@@ -47,12 +55,20 @@
    "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
    "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T19:28:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.175",
+   "combined": true,
+   "file": {
+    "id": 17382963780,
+    "size_in_bytes": 45613984,
+    "expires_at": "2027-01-19T19:29:54Z",
+    "created_at": "2026-12-20T19:29:59Z"
+   }
   },
   {
    "id": 50669701141,
@@ -741,51 +757,7 @@
     "expires_at": "2027-01-19T18:00:00Z",
     "created_at": "2026-12-20T18:00:04Z"
    }
-  },
-  {
-   "id": 50659527372,
-   "run_number": 559,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "306034782b77515c05a80b5672ce2c08c4b5bbdd",
-   "display_title": "Merge pull request #155 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T17:53:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.154",
-   "combined": true,
-   "file": {
-    "id": 17380001150,
-    "size_in_bytes": 45606096,
-    "expires_at": "2027-01-19T17:55:15Z",
-    "created_at": "2026-12-20T17:55:19Z"
-   }
-  },
-  {
-   "id": 50659527372,
-   "run_number": 559,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "306034782b77515c05a80b5672ce2c08c4b5bbdd",
-   "display_title": "Merge pull request #155 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T17:53:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.154",
-   "combined": false,
-   "file": {
-    "id": 17378753779,
-    "size_in_bytes": 45605653,
-    "expires_at": "2027-01-19T17:54:58Z",
-    "created_at": "2026-12-20T17:55:02Z"
-   }
   }
  ],
- "at": 1797794942615
+ "at": 1797795008383
 }
