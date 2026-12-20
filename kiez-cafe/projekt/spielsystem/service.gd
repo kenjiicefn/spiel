@@ -123,6 +123,7 @@ static func admin(g):
 	admin_base(g)
 	var s=g.state
 	s.network=255
+	s.map_orders=true
 	s.training=5
 	s.manager=true
 	s.roster.fill(0)

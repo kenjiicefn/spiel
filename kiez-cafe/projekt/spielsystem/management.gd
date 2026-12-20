@@ -10,7 +10,7 @@ const SEASON=["Frühling","Sommer","Herbst","Winter"]
 const Progress=preload("res://ausbau/progress.gd")
 
 static func init(s):
-	s.merge({"roster":[0,0,0,0],"duty":[true,true,true,true],"lost":0,"lost_today":0,"complaints":0,"supplier":0,"debt":0,"wear":0,"uses":0,
+	s.merge({"map_orders":false,"roster":[0,0,0,0],"duty":[true,true,true,true],"lost":0,"lost_today":0,"complaints":0,"supplier":0,"debt":0,"wear":0,"uses":0,
 		"lots":[[],[],[],[]],"network":0,"settled":0,"statement":[],"regulars":{},"refund":0,
 		"weather":0,"team_energy":100,"training":0,"manager":false,"policy":0,"patience":0,"stars_total":0,"ratings":0})
 	balance_stock(s)
@@ -109,6 +109,15 @@ static func close(s):
 static func action(g,s,i,actor):
 	if actor!=1: return "Nur die Caféleitung"
 	if s.minute>=1200.: return "Erst den nächsten Tag starten"
+	if i==424:
+		if s.map_orders: return "Online-Einkauf bereits aktiv"
+		if Progress.rank(s)<12 or s.money<240: return "Level 12 und 240 € benötigt"
+		g.biz.charge(s,240)
+		s.map_orders=true
+		return "Online-Einkauf im Stadtplan aktiviert"
+	if i>=425 and i<=428:
+		if !s.map_orders: return "Online-Einkauf gesperrt"
+		return g.biz.request(s,i-425)
 	if i>=420 and i<424:
 		var k=i-420
 		if !(s.care if k==3 else s.crew[k]): return "Erst einstellen"

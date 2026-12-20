@@ -248,7 +248,7 @@ func abandon(g,s):
 	g.message("Zu lange gewartet · Gast gegangen")
 
 func action(s, i, actor = 1):
-	if i>=400 and i<424: return M.action(game.get_ref(),s,i,actor)
+	if i>=400 and i<429: return M.action(game.get_ref(),s,i,actor)
 	if i>=300 and i<393: return preload("res://spielsystem/winter.gd").action(s,i,actor)
 	if i==230: return preload("res://spielsystem/sauber.gd").hire(s,actor)
 	if i>=231 and i<=234 and actor==1:
@@ -435,6 +435,10 @@ func advance(s, dt):
 	if !s.open or s.time<s.arrive: return
 	var pending = g.needs()
 	if s.duty[1] and s.crew[1] == 1 and s.time >= s.next_brew and pending >= 0 and missing(s, pending) < 0 and s.money >= 1:
+		if pending>=2 and s.get("rear_kitchen",false) and g.get("dispatch")!=null:
+			var goal=g.dispatch.source(g,pending)
+			var worker=g.team.staff[1].position
+			if Vector2(worker.x,worker.z).distance_to(goal)>1.3: return
 		brew(s,pending,true)
 		if s.jobs[pending]>0: wage(s, 1, 1)
 		s.next_brew = s.time + 3.0-.35*(s.stars[1]-1)
