@@ -27,13 +27,69 @@
  ],
  "runs": [
   {
+   "id": 50684877063,
+   "run_number": 667,
+   "head_branch": "team/laden",
+   "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
+   "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
+   "created_at": "2026-12-20T21:52:56Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50684871750,
+   "run_number": 666,
+   "head_branch": "team/interface",
+   "head_sha": "d8e54aa77c689002deefd8b2899677bba1b20a86",
+   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
+   "created_at": "2026-12-20T21:52:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50684860271,
+   "run_number": 665,
+   "head_branch": "team/interface",
+   "head_sha": "d8e54aa77c689002deefd8b2899677bba1b20a86",
+   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
+   "created_at": "2026-12-20T21:52:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50684856306,
+   "run_number": 664,
+   "head_branch": "team/ausbau",
+   "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
+   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
+   "created_at": "2026-12-20T21:52:43Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50684841314,
    "run_number": 663,
    "head_branch": "team/ausbau",
    "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T21:52:35Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,8 +103,8 @@
    "head_sha": "4c4ee396cabfced3fa78049cc47e0cc3b474b372",
    "display_title": "Großlieferungen vom Wagen zur Tür tragen",
    "created_at": "2026-12-20T21:51:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -503,101 +559,7 @@
     "expires_at": "2027-01-19T20:41:11Z",
     "created_at": "2026-12-20T20:41:15Z"
    }
-  },
-  {
-   "id": 50676476856,
-   "run_number": 644,
-   "head_branch": "team/stadt",
-   "head_sha": "8d6da260f4e07b3b3e7e9bd19842717dd6b4d62e",
-   "display_title": "Acht Blender-Fahrzeuge mit beweglichen Radachsen im Verkehr",
-   "created_at": "2026-12-20T20:33:12Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 50676472131,
-   "run_number": 643,
-   "head_branch": "team/stadt",
-   "head_sha": "8d6da260f4e07b3b3e7e9bd19842717dd6b4d62e",
-   "display_title": "Acht Blender-Fahrzeuge mit beweglichen Radachsen im Verkehr",
-   "created_at": "2026-12-20T20:33:09Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 50676471042,
-   "run_number": 642,
-   "head_branch": "team/produkte",
-   "head_sha": "c7a3d890108362b662894bcceb5a89f993544e4b",
-   "display_title": "Alle 35 Blender-Gerichte mit getrennten Portionen und Untertassen",
-   "created_at": "2026-12-20T20:33:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.237",
-   "combined": true,
-   "file": {
-    "id": 17385828780,
-    "size_in_bytes": 61065899,
-    "expires_at": "2027-01-19T20:40:31Z",
-    "created_at": "2026-12-20T20:40:36Z"
-   }
-  },
-  {
-   "id": 50676471042,
-   "run_number": 642,
-   "head_branch": "team/produkte",
-   "head_sha": "c7a3d890108362b662894bcceb5a89f993544e4b",
-   "display_title": "Alle 35 Blender-Gerichte mit getrennten Portionen und Untertassen",
-   "created_at": "2026-12-20T20:33:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.237",
-   "combined": false,
-   "file": {
-    "id": 17386875750,
-    "size_in_bytes": 50895954,
-    "expires_at": "2027-01-19T20:39:56Z",
-    "created_at": "2026-12-20T20:40:00Z"
-   }
-  },
-  {
-   "id": 50676464567,
-   "run_number": 641,
-   "head_branch": "team/produkte",
-   "head_sha": "c7a3d890108362b662894bcceb5a89f993544e4b",
-   "display_title": "Alle 35 Blender-Gerichte mit getrennten Portionen und Untertassen",
-   "created_at": "2026-12-20T20:33:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.236",
-   "combined": true,
-   "file": {
-    "id": 17386637902,
-    "size_in_bytes": 61065899,
-    "expires_at": "2027-01-19T20:40:21Z",
-    "created_at": "2026-12-20T20:40:25Z"
-   }
   }
  ],
- "at": 1797803562162
+ "at": 1797803577961
 }
