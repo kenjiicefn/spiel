@@ -8,6 +8,20 @@ func run():
 	g._process(.01)
 	for fps in [30,60,120]:
 		g.reset_position()
+		var key=InputEventKey.new()
+		key.keycode=KEY_SPACE
+		key.pressed=true
+		for surface in [.56,.86,.88,.92]:
+			g.support_height=surface
+			g.jump_height=surface
+			for repeat in 2:
+				g._input(key)
+				var peak=surface
+				for frame in fps:
+					g.jump_step(1./fps)
+					peak=maxf(peak,g.jump_height)
+				assert(peak>surface+.98 and g.jump_height==surface and g.jump_speed==0.)
+		g.reset_position()
 		g.pos=Vector2(113.73,-.6)
 		assert(g.stride(Vector2(-.08,0))==g.pos and g.vault_remaining==0.)
 		g.jump_height=.98
