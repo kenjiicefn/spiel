@@ -533,21 +533,7 @@
     "login": "lukaswensauer-alt"
    },
    "common": true
-  },
-  {
-   "id": 50673059176,
-   "run_number": 615,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "370de016a682795ac8616163b6498f4afc868778",
-   "display_title": "Merge pull request #165 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T20:01:10Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": true
   }
  ],
- "at": 1797797995109
+ "at": 1797798010549
 }
