@@ -9,18 +9,76 @@
  ],
  "runs": [
   {
+   "id": 50673828340,
+   "run_number": 626,
+   "head_branch": "team/interface",
+   "head_sha": "9b783cdf20e2feddca56b3dda990cba1ffca53ac",
+   "display_title": "Team-PC mit acht Livekameras, freier Deckenmontage, Technikschrank und Scannertor",
+   "created_at": "2026-12-20T20:08:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50673823992,
+   "run_number": 625,
+   "head_branch": "team/interface",
+   "head_sha": "9b783cdf20e2feddca56b3dda990cba1ffca53ac",
+   "display_title": "Team-PC mit acht Livekameras, freier Deckenmontage, Technikschrank un…",
+   "created_at": "2026-12-20T20:08:12Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50673691598,
    "run_number": 624,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "a029ed22b8b35d4e3723adf126a05035b1407783",
    "display_title": "Merge pull request #169 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T20:06:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.219",
+   "combined": true,
+   "file": {
+    "id": 17384623728,
+    "size_in_bytes": 45645635,
+    "expires_at": "2027-01-19T20:08:12Z",
+    "created_at": "2026-12-20T20:08:17Z"
+   }
+  },
+  {
+   "id": 50673691598,
+   "run_number": 624,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a029ed22b8b35d4e3723adf126a05035b1407783",
+   "display_title": "Merge pull request #169 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T20:06:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.219",
+   "combined": false,
+   "file": {
+    "id": 17384683443,
+    "size_in_bytes": 45645364,
+    "expires_at": "2027-01-19T20:07:59Z",
+    "created_at": "2026-12-20T20:08:03Z"
+   }
   },
   {
    "id": 50673522920,
@@ -449,117 +507,7 @@
     "expires_at": "2027-01-19T19:54:29Z",
     "created_at": "2026-12-20T19:54:33Z"
    }
-  },
-  {
-   "id": 50672248340,
-   "run_number": 606,
-   "head_branch": "team/laden",
-   "head_sha": "766760ea5857d3fe00b7c14effac2a0723b0802e",
-   "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
-   "created_at": "2026-12-20T19:53:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.201",
-   "combined": true,
-   "file": {
-    "id": 17384299586,
-    "size_in_bytes": 45644821,
-    "expires_at": "2027-01-19T19:55:08Z",
-    "created_at": "2026-12-20T19:55:12Z"
-   }
-  },
-  {
-   "id": 50672248340,
-   "run_number": 606,
-   "head_branch": "team/laden",
-   "head_sha": "766760ea5857d3fe00b7c14effac2a0723b0802e",
-   "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
-   "created_at": "2026-12-20T19:53:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.201",
-   "combined": false,
-   "file": {
-    "id": 17384124910,
-    "size_in_bytes": 45615879,
-    "expires_at": "2027-01-19T19:54:10Z",
-    "created_at": "2026-12-20T19:54:14Z"
-   }
-  },
-  {
-   "id": 50672247905,
-   "run_number": 605,
-   "head_branch": "team/npc",
-   "head_sha": "3d110e0d27d1f05aebf7ab293646da446858144f",
-   "display_title": "Personal und Gäste zur versetzten Expresskasse führen",
-   "created_at": "2026-12-20T19:53:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.200",
-   "combined": true,
-   "file": {
-    "id": 17384593601,
-    "size_in_bytes": 45644820,
-    "expires_at": "2027-01-19T19:54:59Z",
-    "created_at": "2026-12-20T19:55:03Z"
-   }
-  },
-  {
-   "id": 50672246570,
-   "run_number": 604,
-   "head_branch": "team/kern",
-   "head_sha": "36ed8e65ba0a51ed8a00ef0e33cb94fe5c4bde5c",
-   "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
-   "created_at": "2026-12-20T19:53:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.199",
-   "combined": true,
-   "file": {
-    "id": 17384861204,
-    "size_in_bytes": 45644821,
-    "expires_at": "2027-01-19T19:54:31Z",
-    "created_at": "2026-12-20T19:54:35Z"
-   }
-  },
-  {
-   "id": 50672246570,
-   "run_number": 604,
-   "head_branch": "team/kern",
-   "head_sha": "36ed8e65ba0a51ed8a00ef0e33cb94fe5c4bde5c",
-   "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
-   "created_at": "2026-12-20T19:53:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.199",
-   "combined": false,
-   "file": {
-    "id": 17384846237,
-    "size_in_bytes": 45616118,
-    "expires_at": "2027-01-19T19:54:13Z",
-    "created_at": "2026-12-20T19:54:18Z"
-   }
   }
  ],
- "at": 1797797245577
+ "at": 1797797303656
 }
