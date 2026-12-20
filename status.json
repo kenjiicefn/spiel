@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50654734305,
+   "run_number": 510,
+   "head_branch": "team/interface",
+   "head_sha": "3eb4b54ff2fc014fc42f796c905ca42d766b33c8",
+   "display_title": "Figur in der Pause ändern und Innenausbau im Projektmenü kaufen",
+   "created_at": "2026-12-20T17:09:07Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50654727275,
+   "run_number": 509,
+   "head_branch": "team/ausbau",
+   "head_sha": "74695af29c803d20bf0fa73e21aef113c4b83ce3",
+   "display_title": "Pflanzenscanner, vier Terminals, Hochregale und Galerieküche",
+   "created_at": "2026-12-20T17:09:03Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50654717463,
+   "run_number": 508,
+   "head_branch": "team/ausbau",
+   "head_sha": "74695af29c803d20bf0fa73e21aef113c4b83ce3",
+   "display_title": "Pflanzenscanner, vier Terminals, Hochregale und Galerieküche",
+   "created_at": "2026-12-20T17:08:57Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50654709875,
+   "run_number": 507,
+   "head_branch": "team/spielsystem",
+   "head_sha": "8094a5d53f60c5fe772f8ebb5eee49fc2c64e326",
+   "display_title": "Kassengäste, Terminalwahl, Speisenlift und fünf neue Ausbauten",
+   "created_at": "2026-12-20T17:08:53Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50654690869,
    "run_number": 506,
    "head_branch": "team/spielsystem",
@@ -719,29 +775,7 @@
     "expires_at": "2027-01-19T16:35:47Z",
     "created_at": "2026-12-20T16:35:51Z"
    }
-  },
-  {
-   "id": 50651088653,
-   "run_number": 484,
-   "head_branch": "team/interface",
-   "head_sha": "b1889917987cd106f4a84dfa62e14b01399eedc5",
-   "display_title": "Vorher und nachher · 18 Büroansichten bei 720p und 1080p",
-   "created_at": "2026-12-20T16:34:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.79",
-   "combined": true,
-   "file": {
-    "id": 17376690275,
-    "size_in_bytes": 45566856,
-    "expires_at": "2027-01-19T16:36:05Z",
-    "created_at": "2026-12-20T16:36:09Z"
-   }
   }
  ],
- "at": 1797786534820
+ "at": 1797786550466
 }
