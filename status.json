@@ -9,6 +9,34 @@
  ],
  "runs": [
   {
+   "id": 50624372097,
+   "run_number": 303,
+   "head_branch": "team/interface",
+   "head_sha": "32e9107df9e9c67ea170fc9285e2d2c1b4d41bbd",
+   "display_title": "A5/A6 · Wartung für zehn Stationen und Urlaub im Schichtplan",
+   "created_at": "2026-12-20T12:20:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624370316,
+   "run_number": 302,
+   "head_branch": "team/interface",
+   "head_sha": "32e9107df9e9c67ea170fc9285e2d2c1b4d41bbd",
+   "display_title": "Schichtwechsel und freie Geräte in geöffneten Menüs aktualisieren",
+   "created_at": "2026-12-20T12:20:43Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50624306263,
    "run_number": 301,
    "head_branch": "cafe-weiterentwicklung",
@@ -532,35 +560,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50622000580,
-   "run_number": 280,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "cf213f11c703bf65dab4e61b7b2dbaf3dca594ea",
-   "display_title": "Merge pull request #81 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T11:57:33Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50621985633,
-   "run_number": 279,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "9bfae0cb248a3df5977dd7064fa1a81fe7ce4e5c",
-   "display_title": "Merge pull request #80 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T11:57:23Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797769230133
+ "at": 1797769249125
 }
