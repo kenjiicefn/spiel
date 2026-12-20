@@ -27,18 +27,132 @@
  ],
  "runs": [
   {
+   "id": 50643896528,
+   "run_number": 439,
+   "head_branch": "team/npc",
+   "head_sha": "9876dbeb666fee134cc6f2d6164e0aadacfc5f9e",
+   "display_title": "Auslage der fertigen 3D-Portionen folgt der Theke",
+   "created_at": "2026-12-20T15:28:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50643892747,
+   "run_number": 438,
+   "head_branch": "team/npc",
+   "head_sha": "9876dbeb666fee134cc6f2d6164e0aadacfc5f9e",
+   "display_title": "Auslage der fertigen 3D-Portionen folgt der Theke",
+   "created_at": "2026-12-20T15:28:03Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50643890994,
+   "run_number": 437,
+   "head_branch": "team/kern",
+   "head_sha": "14a4477359da985b469f3bd4eac6d3ab3f29b65e",
+   "display_title": "Bedienpunkte und Warenübergabe mit der Theke versetzen",
+   "created_at": "2026-12-20T15:28:02Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50643886633,
+   "run_number": 436,
+   "head_branch": "team/kern",
+   "head_sha": "14a4477359da985b469f3bd4eac6d3ab3f29b65e",
+   "display_title": "Bedienpunkte und Warenübergabe mit der Theke versetzen",
+   "created_at": "2026-12-20T15:27:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50643885546,
+   "run_number": 435,
+   "head_branch": "team/stadt",
+   "head_sha": "f6bc8b4818ab2561478e098ac10e0c654f857e05",
+   "display_title": "Terrassenschirme mit Lichterkranz und einzeln beweglichen Tischgruppen",
+   "created_at": "2026-12-20T15:27:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50643879944,
+   "run_number": 434,
+   "head_branch": "team/stadt",
+   "head_sha": "f6bc8b4818ab2561478e098ac10e0c654f857e05",
+   "display_title": "Terrassenschirme mit Lichterkranz und einzeln beweglichen Tischgruppen",
+   "created_at": "2026-12-20T15:27:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50643751664,
    "run_number": 433,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "78a5058a3dea4e89d3deefcd6cb4e58e45ace2a1",
    "display_title": "Merge pull request #119 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T15:26:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.28",
+   "combined": true,
+   "file": {
+    "id": 17373297511,
+    "size_in_bytes": 45535851,
+    "expires_at": "2027-01-19T15:27:58Z",
+    "created_at": "2026-12-20T15:28:03Z"
+   }
+  },
+  {
+   "id": 50643751664,
+   "run_number": 433,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "78a5058a3dea4e89d3deefcd6cb4e58e45ace2a1",
+   "display_title": "Merge pull request #119 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T15:26:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.28",
+   "combined": false,
+   "file": {
+    "id": 17372224092,
+    "size_in_bytes": 45535407,
+    "expires_at": "2027-01-19T15:27:29Z",
+    "created_at": "2026-12-20T15:27:33Z"
+   }
   },
   {
    "id": 50643627402,
@@ -639,117 +753,7 @@
     "expires_at": "2027-01-19T15:17:56Z",
     "created_at": "2026-12-20T15:17:59Z"
    }
-  },
-  {
-   "id": 50642467913,
-   "run_number": 414,
-   "head_branch": "team/kern",
-   "head_sha": "cdd4998e838a746a713c193408d69b120c065f9d",
-   "display_title": "Fortlaufende Windows-Spielversion für EXE, ZIP und Updater",
-   "created_at": "2026-12-20T15:14:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.9",
-   "combined": true,
-   "file": {
-    "id": 17372563230,
-    "size_in_bytes": 45522178,
-    "expires_at": "2027-01-19T15:16:17Z",
-    "created_at": "2026-12-20T15:16:21Z"
-   }
-  },
-  {
-   "id": 50642467913,
-   "run_number": 414,
-   "head_branch": "team/kern",
-   "head_sha": "cdd4998e838a746a713c193408d69b120c065f9d",
-   "display_title": "Fortlaufende Windows-Spielversion für EXE, ZIP und Updater",
-   "created_at": "2026-12-20T15:14:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.9",
-   "combined": false,
-   "file": {
-    "id": 17373150431,
-    "size_in_bytes": 45521737,
-    "expires_at": "2027-01-19T15:15:35Z",
-    "created_at": "2026-12-20T15:15:38Z"
-   }
-  },
-  {
-   "id": 50642463980,
-   "run_number": 413,
-   "head_branch": "team/kern",
-   "head_sha": "cdd4998e838a746a713c193408d69b120c065f9d",
-   "display_title": "Windows-Pakete und Updateprüfung an fortlaufende Spielversion koppeln",
-   "created_at": "2026-12-20T15:14:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.8",
-   "combined": true,
-   "file": {
-    "id": 17373030955,
-    "size_in_bytes": 45522178,
-    "expires_at": "2027-01-19T15:16:33Z",
-    "created_at": "2026-12-20T15:16:37Z"
-   }
-  },
-  {
-   "id": 50642397766,
-   "run_number": 412,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f8ebb1e1bc9aa8467258bec0c132eeb0513e33b2",
-   "display_title": "Merge pull request #106 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T15:14:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17372846087,
-    "size_in_bytes": 45522087,
-    "expires_at": "2027-01-19T15:15:27Z",
-    "created_at": "2026-12-20T15:15:31Z"
-   }
-  },
-  {
-   "id": 50642397766,
-   "run_number": 412,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f8ebb1e1bc9aa8467258bec0c132eeb0513e33b2",
-   "display_title": "Merge pull request #106 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T15:14:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": null,
-   "combined": false,
-   "file": {
-    "id": 17373045961,
-    "size_in_bytes": 45521644,
-    "expires_at": "2027-01-19T15:15:08Z",
-    "created_at": "2026-12-20T15:15:12Z"
-   }
   }
  ],
- "at": 1797780418465
+ "at": 1797780490750
 }
