@@ -1,5 +1,5 @@
 """Publish public Kiezkaffee dashboard data from a gh-pages checkout."""
-import json, pathlib, subprocess, time
+import re, json, pathlib, subprocess, time
 
 def command(*args):
     return subprocess.check_output(args, text=True)
@@ -23,8 +23,12 @@ def snapshot():
                 variants.setdefault(a["name"],a)
         for prefix in ("Kiezkaffee-GEMEINSAM-Windows-","Kiezkaffee-Windows-"):
             a=variants.get(prefix+str(r["run_number"]))
+            version=next((n[len(prefix):] for n in variants if n.startswith(prefix) and re.fullmatch(r"0[.]\d+[.]\d+",n[len(prefix):])),None)
+            if version:
+                a=variants[prefix+version]
             if a:
                 d=d.copy()
+                d["version"]=version
                 d["combined"]="GEMEINSAM" in prefix
                 d["file"]={k:a[k] for k in ("id","size_in_bytes","expires_at","created_at")}
                 runs.append(d)
