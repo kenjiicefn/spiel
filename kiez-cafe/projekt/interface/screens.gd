@@ -127,7 +127,7 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
-	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.campaign,s.ad_today])
+	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today])
 	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[])])
 	if g.page=="wartung":
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
@@ -277,7 +277,8 @@ func front(name):
 			if g.lesson.active: btn("Übung überspringen",92,425,428,52,g.lesson.finish.bind(g),dark)
 			else: tab("Stadtplan & Nebenaufträge", 92, 425, 428, 52, "journal", dark)
 			btn("Zurück hinter die Theke", 92, 489, 428, 52, g.reset_position, dark)
-			tab("Einstellungen", 92, 553, 428, 52, "options", dark)
+			tab("Einstellungen", 92, 553, 206, 52, "options", dark)
+			tab("Meine Figur", 308, 553, 212, 52, "figur", dark)
 			btn("Übung verlassen" if g.lesson.active else ("Speichern & Hauptmenü" if g.host else "Verlassen"), 92, 617, 428, 52, g.leave, dark)
 		"lobby":
 			online_panel()
@@ -928,7 +929,8 @@ func build_hud():
 	var b=g.build
 	var id=b.held if b.held>=0 else b.focus
 	var heading=b.label(id) if id>=0 else "Möbel anvisieren"
-	if id==10013: heading="Lagerregal"
+	if id>=10014: heading="Pflanze"
+	elif id==10013: heading="Lagerregal"
 	elif id==10011: heading="Verkaufstheke"
 	elif id==10012: heading="Speisekarte / TV"
 	elif id>=10000: heading="Tischgruppe %d"%(id-9999)
@@ -1320,7 +1322,7 @@ func furniture_store():
 		var y=204+row*71
 		var amount=b.count(s,i)
 		txt(b.title(i),100,y,315,55,21)
-		var limit=2 if i==14 else b.limit(s)
+		var limit=b.limit(s)
 		txt("%d / %d"%[amount,limit],417,y,81,55,20,SOFT)
 		btn("Ab Level 30" if locked else "Kaufen   ·   %d €"%b.price(i),510,y,245,54,b.buy.bind(g,i),GREEN,18,locked or !g.host or amount>=limit or s.money<b.price(i))
 	var pages=maxi(1,ceili(s.extra.size()/6.))
