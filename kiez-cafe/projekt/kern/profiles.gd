@@ -29,3 +29,11 @@ static func store(i, state):
 		if dir.file_exists(path + ".bak") and dir.remove(path + ".bak") != OK: return false
 		if dir.rename(path, path + ".bak") != OK: return false
 	return dir.rename(path + ".tmp", path) == OK
+
+const SLOT_COUNT=12
+static func erase_slot(i:int):
+	if i<0 or i>=SLOT_COUNT: return false
+	var path=filename(i)
+	for suffix in [".tmp",".bak",""]:
+		if FileAccess.file_exists(path+suffix) and DirAccess.remove_absolute(path+suffix)!=OK: return false
+	return true

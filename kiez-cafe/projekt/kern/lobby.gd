@@ -30,7 +30,7 @@ func begin(url,op,room,password,key):
 func _poll():
 	socket.poll()
 	if socket.get_ready_state()==WebSocketPeer.STATE_CLOSED:
-		error="Café geschlossen" if socket.get_close_code()==4001 else "Warten"
+		error="Café geschlossen" if socket.get_close_code()==4001 else ("Vom Host entfernt" if socket.get_close_code()==4004 else "Warten")
 		return
 	if !active and Time.get_ticks_msec()>deadline:
 		error="Warten"

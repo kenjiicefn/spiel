@@ -1,0 +1,20 @@
+extends SceneTree
+func _initialize(): run.call_deferred()
+func run():
+	var g=load("res://game.tscn").instantiate()
+	root.add_child(g)
+	g.set_process(false)
+	g.shot=true
+	g.start(false)
+	assert(g.Profiles.store(11,g.state))
+	assert(g.Profiles.store(11,g.state))
+	assert(g.Profiles.erase_slot(11) and g.Profiles.load_slot(11).is_empty())
+	assert(!g.Profiles.erase_slot(-1))
+	g.poses[2]=[Vector2.ZERO,0.]
+	g.online=true
+	for bit in [1,2,4]:
+		assert(g.allowed_role(2,bit))
+		g.toggle_role(2,bit)
+		assert(!g.allowed_role(2,bit) and g.allowed_role(1,bit))
+	print("SLOTS OK")
+	quit()
