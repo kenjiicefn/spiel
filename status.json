@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 50619635330,
+   "run_number": 251,
+   "head_branch": "team/interface",
+   "head_sha": "431b7eb69ff848de5dbdf2ce1a273dd6d7648ac7",
+   "display_title": "Schichtplan im Betriebsbuch für vier Rollen",
+   "created_at": "2026-12-20T11:32:51Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619627890,
+   "run_number": 250,
+   "head_branch": "team/interface",
+   "head_sha": "431b7eb69ff848de5dbdf2ce1a273dd6d7648ac7",
+   "display_title": "Schichtplan im Betriebsbuch für vier Rollen",
+   "created_at": "2026-12-20T11:32:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50619626504,
+   "run_number": 249,
+   "head_branch": "team/npc",
+   "head_sha": "1f835173078a772dea8a38a66ffac735938e482b",
+   "display_title": "3D-Team nach Dienstplan ein- und ausblenden",
+   "created_at": "2026-12-20T11:32:45Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50619618827,
    "run_number": 248,
    "head_branch": "team/npc",
    "head_sha": "1f835173078a772dea8a38a66ffac735938e482b",
    "display_title": "3D-Team nach Dienstplan ein- und ausblenden",
    "created_at": "2026-12-20T11:32:41Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +89,7 @@
    "head_sha": "d68bf79766ef760f69660a43b9f5372bb1323b36",
    "display_title": "Dienstzeiten und Lieferabschluss bei Schichtwechsel",
    "created_at": "2026-12-20T11:32:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -145,8 +187,8 @@
    "head_sha": "cb1840f1e2c24fcd713296fc712264f4a0f94c6a",
    "display_title": "Merge pull request #69 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T11:31:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -159,8 +201,8 @@
    "head_sha": "c44518b09e5b6975385a7576b3b3ad4d69313007",
    "display_title": "Merge pull request #67 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T11:30:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -683,70 +725,7 @@
     "expires_at": "2027-01-19T11:27:22Z",
     "created_at": "2026-12-20T11:27:26Z"
    }
-  },
-  {
-   "id": 50618848362,
-   "run_number": 221,
-   "head_branch": "team/spielsystem",
-   "head_sha": "01e0a03bae6c7aeda2029e43441cbf8ef288418d",
-   "display_title": "Betrieb · Geduld, Lieferanten, Frische, Tageskosten und Investitionen",
-   "created_at": "2026-12-20T11:24:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363406719,
-    "size_in_bytes": 45433744,
-    "expires_at": "2027-01-19T11:25:50Z",
-    "created_at": "2026-12-20T11:25:54Z"
-   }
-  },
-  {
-   "id": 50618848362,
-   "run_number": 221,
-   "head_branch": "team/spielsystem",
-   "head_sha": "01e0a03bae6c7aeda2029e43441cbf8ef288418d",
-   "display_title": "Betrieb · Geduld, Lieferanten, Frische, Tageskosten und Investitionen",
-   "created_at": "2026-12-20T11:24:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17362609836,
-    "size_in_bytes": 45433300,
-    "expires_at": "2027-01-19T11:25:17Z",
-    "created_at": "2026-12-20T11:25:21Z"
-   }
-  },
-  {
-   "id": 50618840739,
-   "run_number": 220,
-   "head_branch": "team/spielsystem",
-   "head_sha": "01e0a03bae6c7aeda2029e43441cbf8ef288418d",
-   "display_title": "Betrieb · Geduld, Lieferanten, Frische, Tageskosten und Investitionen",
-   "created_at": "2026-12-20T11:24:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17362688123,
-    "size_in_bytes": 45433744,
-    "expires_at": "2027-01-19T11:25:38Z",
-    "created_at": "2026-12-20T11:25:42Z"
-   }
   }
  ],
- "at": 1797766365898
+ "at": 1797766382009
 }
