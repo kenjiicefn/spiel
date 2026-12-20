@@ -27,6 +27,132 @@
  ],
  "runs": [
   {
+   "id": 50672252187,
+   "run_number": 608,
+   "head_branch": "team/npc",
+   "head_sha": "3d110e0d27d1f05aebf7ab293646da446858144f",
+   "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
+   "created_at": "2026-12-20T19:53:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672251478,
+   "run_number": 607,
+   "head_branch": "team/interface",
+   "head_sha": "aee5f1eaea43fbe6f34257a39d42a8186b642257",
+   "display_title": "Team-PC mit Kameras für Verkauf und Lager, Tresor und Dienstplan",
+   "created_at": "2026-12-20T19:53:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672248340,
+   "run_number": 606,
+   "head_branch": "team/laden",
+   "head_sha": "766760ea5857d3fe00b7c14effac2a0723b0802e",
+   "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
+   "created_at": "2026-12-20T19:53:21Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672247905,
+   "run_number": 605,
+   "head_branch": "team/npc",
+   "head_sha": "3d110e0d27d1f05aebf7ab293646da446858144f",
+   "display_title": "Personal und Gäste zur versetzten Expresskasse führen",
+   "created_at": "2026-12-20T19:53:21Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672246570,
+   "run_number": 604,
+   "head_branch": "team/kern",
+   "head_sha": "36ed8e65ba0a51ed8a00ef0e33cb94fe5c4bde5c",
+   "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
+   "created_at": "2026-12-20T19:53:20Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672244781,
+   "run_number": 603,
+   "head_branch": "team/laden",
+   "head_sha": "766760ea5857d3fe00b7c14effac2a0723b0802e",
+   "display_title": "Rechten Thekenteil mit Geräten trennen und Bürodurchgang prüfen",
+   "created_at": "2026-12-20T19:53:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672242170,
+   "run_number": 602,
+   "head_branch": "team/ausbau",
+   "head_sha": "1025f3a7c1cc79a6b428310b36dffbff621272d5",
+   "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
+   "created_at": "2026-12-20T19:53:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672240751,
+   "run_number": 601,
+   "head_branch": "team/kern",
+   "head_sha": "36ed8e65ba0a51ed8a00ef0e33cb94fe5c4bde5c",
+   "display_title": "Büroschlüssel, Tresor, Warenannahme und Bedienpunkte der Thekenmodule",
+   "created_at": "2026-12-20T19:53:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672237690,
+   "run_number": 600,
+   "head_branch": "team/ausbau",
+   "head_sha": "1025f3a7c1cc79a6b428310b36dffbff621272d5",
+   "display_title": "Teamraum, Warenannahme und getrennte Thekenmodule",
+   "created_at": "2026-12-20T19:53:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50671499202,
    "run_number": 599,
    "head_branch": "team/stadt",
@@ -575,117 +701,7 @@
     "expires_at": "2027-01-19T19:29:48Z",
     "created_at": "2026-12-20T19:29:52Z"
    }
-  },
-  {
-   "id": 50669705745,
-   "run_number": 580,
-   "head_branch": "team/npc",
-   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
-   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T19:28:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.175",
-   "combined": true,
-   "file": {
-    "id": 17382963780,
-    "size_in_bytes": 45613984,
-    "expires_at": "2027-01-19T19:29:54Z",
-    "created_at": "2026-12-20T19:29:59Z"
-   }
-  },
-  {
-   "id": 50669701141,
-   "run_number": 579,
-   "head_branch": "team/interface",
-   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
-   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T19:28:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.174",
-   "combined": true,
-   "file": {
-    "id": 17383432578,
-    "size_in_bytes": 45613981,
-    "expires_at": "2027-01-19T19:30:39Z",
-    "created_at": "2026-12-20T19:30:43Z"
-   }
-  },
-  {
-   "id": 50669698087,
-   "run_number": 578,
-   "head_branch": "team/spielsystem",
-   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
-   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T19:28:34Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.173",
-   "combined": true,
-   "file": {
-    "id": 17383538428,
-    "size_in_bytes": 45613982,
-    "expires_at": "2027-01-19T19:29:59Z",
-    "created_at": "2026-12-20T19:30:03Z"
-   }
-  },
-  {
-   "id": 50661412476,
-   "run_number": 577,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
-   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T18:11:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.172",
-   "combined": true,
-   "file": {
-    "id": 17380352138,
-    "size_in_bytes": 45614066,
-    "expires_at": "2027-01-19T18:12:45Z",
-    "created_at": "2026-12-20T18:12:49Z"
-   }
-  },
-  {
-   "id": 50661412476,
-   "run_number": 577,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
-   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T18:11:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.172",
-   "combined": false,
-   "file": {
-    "id": 17379633563,
-    "size_in_bytes": 45613627,
-    "expires_at": "2027-01-19T18:12:02Z",
-    "created_at": "2026-12-20T18:12:05Z"
-   }
   }
  ],
- "at": 1797796056607
+ "at": 1797796408634
 }
