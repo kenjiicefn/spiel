@@ -68,13 +68,13 @@ static func screen_face(n):
 	for i in 4:
 		var p=Vector3(-.119+.238*(i%2),1.537-.188*int(i/2),.092)
 		a.box(p,Vector3(.218,.17,.004),"28544f",Vector3.ZERO,true)
-		Desk.label(n,["Kaffee","Gebäck","Eis","Snacks"][i],p+Vector3(0,-.045,.009),.029)
+		Desk.label(n,["Kaffee","Gebäck","Eis","Snacks"][i],p+Vector3(0,-.045,.009),.029).name="Tile"+str(i)
 		var art=p+Vector3(0,.034,.004)
 		var tint=[GOLD,"e58164","9ae7ba","efb85a"][i]
 		# Flat print on the panel, no plate mesh or depth protruding through the glass.
 		a.shape("tube",art,Vector3(.078,.001,.078),tint,Vector3(PI/2,0,0),true)
 		Desk.label(n,["K","G","E","S"][i],art+Vector3(0,0,.002),.041,DARK)
-	var cursor=Desk.label(n,"●",Vector3(0,1.14,.102),.033,"ffe8aa")
+	var cursor=Desk.label(n,"◎",Vector3(0,1.14,.102),.094,"ffce54")
 	cursor.name="Touch"
 	cursor.hide()
 	for side in [-1,1]:
@@ -110,18 +110,21 @@ static func stations(s):
 	return list
 
 # A wave uses the two front screens first, then the reverse sides.
-# One ordinary counter guest separates successive waves.
+# Reserve equal blocks for the staffed counter, preserving pending tickets.
 static func active(s,second=false):
 	var list=stations(s)
 	if list.is_empty(): return []
 	var capacity=mini(4,list.size()*2)
-	var index=(s.sold+s.get("lost",0))%(capacity+1)+int(second)
+	var index=(s.sold+s.get("lost",0))%(capacity*2)+int(second)
 	if index>=capacity: return []
-	var entry=list[(index+floori((s.sold+s.get("lost",0))/float(capacity+1))*2)%list.size()]
+	var entry=list[(index+floori((s.sold+s.get("lost",0))/float(capacity*2)))%list.size()]
 	if index<list.size(): return entry
 	var reverse=entry.duplicate()
 	reverse[2]=(reverse[2]+2)%4
 	return reverse
+
+static func second_till(s):
+	return bool(s.get("interior",0)&1) and (s.sold+s.get("lost",0))%2==1 and active(s).is_empty()
 
 static func customer(entry):
 	return entry[1]+Vector2(0,.84).rotated(-entry[2]*PI/2.)
@@ -161,7 +164,7 @@ static func update(g):
 			var line=["Auswahl","Warenkorb","Kartenzahlung","In Zubereitung"][phase]
 			var action=["Auswählen","+  In den Korb","Bezahlen   ·   %d €"%price,"Bon   #"+ticket][phase]
 			var item_title=g.FOOD[id] if phase<1 else text
-			labels[customer(station)]=[line+"   /   #"+ticket+"\n"+item_title,action,group,elapsed]
+			labels[customer(station)]=[line+"   /   #"+ticket+"\n"+item_title,action,group,elapsed,g.FOOD[id]]
 			waiting.append(ticket)
 	for k in s.extra.size():
 		var entry=s.extra[k]
@@ -175,6 +178,8 @@ static func update(g):
 			var cart=label.get_parent().get_node("Cart")
 			var touch=label.get_parent().get_node("Touch")
 			touch.hide()
+			var selected=-1
+			var product=""
 			var action="E    /    Bestellen" if s.open else "Pause"
 			for key in labels:
 				if !key.is_equal_approx(point): continue
@@ -182,8 +187,17 @@ static func update(g):
 				title=info[0]
 				action=info[1]
 				var age=info[3]
+				selected=info[2]
+				product=info[4]
 				touch.visible=age<2.16 and sin(PI*fmod(age,.72)/.72)>.66
-				touch.position=Vector3(-.2+.238*(info[2]%2),1.58-.188*int(info[2]/2),.102) if age<.72 else Vector3(-.195,1.143,.102)
+				touch.position=Vector3(-.119+.238*(info[2]%2),1.571-.188*int(info[2]/2),.102) if age<.72 else Vector3(-.179,1.143,.106)
+			for tile in 4:
+				var caption=label.get_parent().get_node("Tile"+str(tile))
+				var text=product if tile==selected else ["Kaffee","Gebäck","Eis","Snacks"][tile]
+				if caption.text!=text:
+					caption.text=text
+					caption.modulate=Color("ffdb83" if tile==selected else IVORY)
+					caption.pixel_size=minf(.029,.33/maxi(1,text.length()))/64.
 			if cart.text!=action: cart.text=action
 			if label.text!=title:
 				label.text=title
