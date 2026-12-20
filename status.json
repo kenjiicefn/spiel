@@ -1,13 +1,24 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/interface"
-  },
-  {
-   "ref": "refs/heads/team/spielsystem"
+   "ref": "refs/heads/team/npc"
   }
  ],
  "runs": [
+  {
+   "id": 50624572403,
+   "run_number": 305,
+   "head_branch": "team/npc",
+   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
+   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T12:22:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50624547785,
    "run_number": 304,
@@ -15,7 +26,7 @@
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:22:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -588,49 +599,7 @@
     "expires_at": "2027-01-19T12:01:12Z",
     "created_at": "2026-12-20T12:01:16Z"
    }
-  },
-  {
-   "id": 50622084037,
-   "run_number": 284,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d91215810de5d7517ba8da85abae3962763a0acd",
-   "display_title": "Merge pull request #85 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T11:58:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17363974243,
-    "size_in_bytes": 45470192,
-    "expires_at": "2027-01-19T11:59:24Z",
-    "created_at": "2026-12-20T11:59:27Z"
-   }
-  },
-  {
-   "id": 50622084037,
-   "run_number": 284,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d91215810de5d7517ba8da85abae3962763a0acd",
-   "display_title": "Merge pull request #85 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T11:58:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17364806239,
-    "size_in_bytes": 45469748,
-    "expires_at": "2027-01-19T11:59:17Z",
-    "created_at": "2026-12-20T11:59:22Z"
-   }
   }
  ],
- "at": 1797769355960
+ "at": 1797769388511
 }
