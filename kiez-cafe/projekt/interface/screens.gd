@@ -464,6 +464,7 @@ func atlas():
 	nav.calculate(selected)
 	var map = place(Control.new(), 78, 143, 830, 606)
 	map.draw.connect(nav.map_draw.bind(map))
+	preload("res://interface/stadtmodell.gd").attach(map,nav)
 	for j in [5, 6, 7, 8, 9, 10, 11, 13,15,16]:
 		if j>=15 and !s.permits[j-15]: continue
 		var p = nav.xy(nav.GOALS[j])
@@ -477,7 +478,16 @@ func atlas():
 		hit.size = Vector2(77, 60)
 		map.add_child(hit)
 	txt("Weg planen", 937, 147, 400, 47, 30)
-	txt("Wähle ein Ziel auf der Karte.", 938, 196, 401, 32, 18, SOFT)
+	if s.get("map_orders",false):
+		var pack={8:0,9:2,10:1,11:3}.get(selected,-1)
+		if pack>=0:
+			var price=g.biz.unit_price(pack)
+			var line="Online · "+B.PACKS[pack][0]+"   %d €"%price
+			if s.shipment>=0: line="Lieferung bereits bestellt"
+			btn(line,938,194,408,44,g.send.bind(425+pack),GREEN,18,!g.host or s.shipment>=0 or s.money<price)
+		else: txt("Online kaufen · Markt, Hof, Rösterei, Backstube",938,194,414,44,16,SOFT)
+	elif s.has("map_orders"):
+		btn("Online-Einkauf · Level 12 · 240 €",938,194,408,44,g.send.bind(424),GOLD,18,!g.host or g.Progress.rank(s)<12 or s.money<240)
 	box(936, 248, 420, 163, PAPER)
 	txt(nav.TITLES[selected], 954, 262, 282, 37, 23)
 	txt("%d m" % ceili(nav.metres), 1224, 262, 113, 37, 19, GREEN, 2)
@@ -548,7 +558,7 @@ func _draw():
 		elif miss >= 0:
 			info = B.ING[miss] + " fehlt   ·   Cafébüro"
 			col = GOLD
-		else: info = ["Espressomaschine", "Milchkaffeemaschine", "Backofen", "Kontaktgrill"][w] if w<4 else ("Ofen   ·   Donuts & Patisserie" if w<8 else g.Ausbau.MACHINES[int((w-8)/2)][0]+" · Nebenraum")
+		else: info = ["Espressomaschine", "Milchkaffeemaschine", "Backofen", "Kontaktgrill"][w] if w<4 else ("Ofen   ·   Donuts & Patisserie" if w<8 else g.Ausbau.MACHINES[int((w-8)/2)][0]+(" · Hinterküche" if s.get("rear_kitchen",false) else " · Nebenraum"))
 		if g.basket().size() > 1 and !s.stock[w] and wait <= 0: info = g.FOOD[w] + "   ·   " + info
 	if s_management() and !g.lesson.active and s.open and wait<=0:
 		var seconds=maxf(0,g.biz.M.limit(s)-s.waiting)
@@ -851,14 +861,14 @@ func build_hud():
 	tag(55,43,305,32,"B A U M O D U S",accent,15)
 	tag(55,73,314,47,heading,PAPER,25)
 	var msg=b.reason if b.reason!="" else "Platz frei"
-	if b.held<0: msg="Zum Aufnehmen auf ein Möbelstück schauen" if id<0 else "E    Aufnehmen"
+	if b.held<0: msg="Zum Aufnehmen auf ein Möbelstück schauen" if id<0 else "Linksklick oder E   ·   Aufnehmen"
 	draw_style_box(style("102c26ef",16),Rect2(475,596,490,49))
 	draw_string(F,Vector2(475,627),msg,HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
-	var controls="Z   Zusatzmöbel zurück      /      Tab   Wohnstudio      /      B   Ende"
+	var controls="Z   Zusatzmöbel zurück      /      Tab   Wohnstudio      /      V / B   Ende"
 	if b.held>=0:
 		if id>=10 and b.has_method("finish_name"):
 			tag(482,547,530,38,"F   Oberfläche   /   "+b.finish_name(),GOLD,19)
-		controls="E   Platzieren      /      R oder Mausrad   Drehen      /      Esc   Abbrechen"
+		controls="Klick   Platzieren      /      R oder Mausrad   Drehen      /      Esc   Abbrechen"
 		if id<6 or id>=10: controls+="      /      X   Einlagern"
 	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
 	draw_string(F,Vector2(314,696),controls,HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
