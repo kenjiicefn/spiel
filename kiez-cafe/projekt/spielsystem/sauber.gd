@@ -71,5 +71,6 @@ static func step(g,s,dt):
 	s.money-=wage
 	s.payroll+=wage
 	s.care_count+=1
+	s.strain[3]+=1
 	s.care_job=[]
 	s.care_until=s.time+1.

@@ -127,6 +127,12 @@ static func admin(g):
 	s.map_orders=true
 	s.training=5
 	s.manager=true
+	s.contracts.fill(1)
+	s.morale.fill(100)
+	s.strain.fill(0)
+	s.device_wear.fill(0)
+	s.wear=0
+	s.sick=-1
 	s.roster.fill(0)
 	s.duty.fill(true)
 	s.care=1
