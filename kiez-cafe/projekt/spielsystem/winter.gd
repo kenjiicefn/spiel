@@ -12,7 +12,9 @@ const ING=["Bohnen","Vollmilch","Teig","Käse","Haferdrink","Mandeldrink","Match
 const SUPPLY=[12,14,10,16,18,20,24,17]
 
 static func capacity(s):
-	if s.has("winter") and has(s.winter,4): return 300
+	if s.has("winter") and has(s.winter,4):
+		var fit=s.get("interior",0)
+		return 900 if fit&16 else (650 if fit&8 else (450 if fit&4 else 300))
 	return 120 if s.projects[0] else 60
 
 static func space(s,k):
@@ -153,6 +155,8 @@ static func process_order(s,lane,tier):
 			use(s,w.orders[lane])
 			w.stage[lane]=1
 			w.due[lane]=s.time+5.-tier*.55
+			if lane>0 and w.orders[lane] not in [5,6,7,14]:
+				w.due[lane]+=10.
 			return "In Arbeit"
 		1: return "Noch in Arbeit"
 		2:

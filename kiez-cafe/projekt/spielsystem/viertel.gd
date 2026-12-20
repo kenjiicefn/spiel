@@ -12,8 +12,10 @@ const PROJECTS=[
 	["Dichterer Takt",25,890,6,6,4,"Ein Bus alle 60 Sekunden"]]
 const GROUPS=["Nachbarschaft","Berufstätige","Wochenendgäste"]
 
+const INTERIOR=[["Zweite Thekenkasse",12,680],["Dusch-WCs für Gäste",20,1400],["Hochregale · 450 je Sorte",28,1950],["Hochregale · 650 je Sorte",42,3800],["Hochregale · 900 je Sorte",58,6900]]
+
 static func init(s):
-	s.merge({"district":0,"campaign":[],"ad_today":[0,0,0,0],"ad_result":[],"ad_visit":false,"ad_seen":false,"ad_repeats":0,"ad_previous":-1,"ad_last_day":-10,"travel":{},"parking_until":[0.,0.,0.,0.]})
+	s.merge({"interior":0,"district":0,"campaign":[],"ad_today":[0,0,0,0],"ad_result":[],"ad_visit":false,"ad_seen":false,"ad_repeats":0,"ad_previous":-1,"ad_last_day":-10,"travel":{},"parking_until":[0.,0.,0.,0.]})
 
 static func owns(s,i):
 	return bool(s.get("district",0)&(1<<i))
@@ -25,7 +27,7 @@ static func upkeep(s):
 	return cost
 
 static func appeal(s):
-	var points=0
+	var points=5 if s.get("interior",0)&2 else 0
 	for i in PROJECTS.size():
 		if owns(s,i): points+=PROJECTS[i][4]
 	var deco=0
@@ -45,6 +47,7 @@ static func demand(s):
 	var support=int(s.crew[1]==1 and s.duty[1])+int(s.crew[2]==1 and s.duty[2])
 	for unit in s.extra:
 		if unit[0]==14 and unit[1]!=null: support+=1
+	if s.get("interior",0)&1: support+=1
 	var boost=minf(.12+.065*support,appeal(s)*.009)
 	if busy>=capacity: return 1.35
 	if busy>=capacity-1: boost=minf(0.,boost)
@@ -53,6 +56,16 @@ static func demand(s):
 static func action(g,s,i,actor):
 	if actor!=1: return "Nur die Caféleitung"
 	if s.minute>=1200: return "Erst den neuen Tag starten"
+	if i>=477 and i<482:
+		var k=i-477
+		var project=INTERIOR[k]
+		if s.interior&(1<<k): return "Bereits eingerichtet"
+		if Progress.rank(s)<project[1] or s.money<project[2]: return "Stufe oder Guthaben fehlt"
+		if k>=2 and !(s.winter.fit&16): return "Erst Lagerhalle kaufen"
+		if k>=3 and !(s.interior&(1<<(k-1))): return "Erst vorherige Regalstufe kaufen"
+		g.biz.charge(s,project[2])
+		s.interior|=1<<k
+		return project[0]+" eingerichtet"
 	if i>=470 and i<470+PROJECTS.size():
 		var j=i-470
 		var p=PROJECTS[j]

@@ -152,6 +152,7 @@ static func admin(g):
 	s.winter.sold=100
 	s.goal_wins=15
 	s.district=127
+	s.interior=31
 	s.security=2
 	s.reviews=[1,5,5,5,5]
 	s.stars_total=5

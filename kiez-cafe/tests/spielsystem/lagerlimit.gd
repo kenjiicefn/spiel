@@ -13,6 +13,8 @@ func run():
 	assert(W.capacity(s)==120)
 	g.Service.admin(g)
 	s=g.state
+	assert(W.capacity(s)==900)
+	s.interior=0
 	assert(W.capacity(s)==300)
 	s.pantry[1]=1038
 	var funds=s.money

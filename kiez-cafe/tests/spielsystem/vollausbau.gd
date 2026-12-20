@@ -16,7 +16,7 @@ func run():
 	for i in 12: assert(s.loyalty[i][1]==12)
 	assert(s.showroom_complete and s.kitchen_open and s.menu_tv)
 	for i in range(7+g.build.Studio.ITEMS.size()):
-		assert(g.build.count(s,i)==(2 if i==14 else g.build.limit(s)))
+		assert(g.build.count(s,i)==g.build.limit(s))
 	assert(g.Profiles.load_slot(g.slot).is_empty())
 	print("VOLLAUSBAU OK")
 	quit()
