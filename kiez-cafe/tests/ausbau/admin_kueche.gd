@@ -14,7 +14,7 @@ func run():
 	assert(s.bath.count(3)==6 and s.pricing==2 and s.menu_tv)
 	for a in [s.projects,s.machines,s.licences,s.permits]: assert(!a.has(false))
 	for i in 4: assert(s.skills[12+i]==g.Progress.MASTER[i][2])
-	for i in 19: assert(g.build.count(s,i)==(2 if i==14 else 4))
+	for i in 19: assert(g.build.count(s,i)==4)
 	g._process(.01)
 	assert(g.city.kitchen.annex.visible and g.city.passage.visible)
 	assert(!g.city.allowed(Vector2(11.15,-5)))
