@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50686228161,
+   "run_number": 688,
+   "head_branch": "team/npc",
+   "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
+   "display_title": "Großlieferungen vom Wagen zur Tür tragen",
+   "created_at": "2026-12-20T22:05:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686223228,
+   "run_number": 687,
+   "head_branch": "team/npc",
+   "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
+   "display_title": "Fahrer und Lagerkraft heben und tragen Pakete mit beiden Händen",
+   "created_at": "2026-12-20T22:05:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686214872,
+   "run_number": 686,
+   "head_branch": "team/stadt",
+   "head_sha": "a79df06a9c05db288d4b426092e9b89e8e24e4ce",
+   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
+   "created_at": "2026-12-20T22:05:48Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686209940,
+   "run_number": 685,
+   "head_branch": "team/stadt",
+   "head_sha": "a79df06a9c05db288d4b426092e9b89e8e24e4ce",
+   "display_title": "Depot mit zweitem Geschoss, Feinkost, Blender-Waren und Etagenkasse",
+   "created_at": "2026-12-20T22:05:45Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50685738204,
    "run_number": 684,
    "head_branch": "team/kern",
@@ -647,73 +703,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 50684856306,
-   "run_number": 664,
-   "head_branch": "team/ausbau",
-   "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
-   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
-   "created_at": "2026-12-20T21:52:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.259",
-   "combined": true,
-   "file": {
-    "id": 17388999741,
-    "size_in_bytes": 65468911,
-    "expires_at": "2027-01-19T21:57:10Z",
-    "created_at": "2026-12-20T21:57:13Z"
-   }
-  },
-  {
-   "id": 50684856306,
-   "run_number": 664,
-   "head_branch": "team/ausbau",
-   "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
-   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
-   "created_at": "2026-12-20T21:52:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.259",
-   "combined": false,
-   "file": {
-    "id": 17388879180,
-    "size_in_bytes": 64886924,
-    "expires_at": "2027-01-19T21:53:19Z",
-    "created_at": "2026-12-20T21:53:22Z"
-   }
-  },
-  {
-   "id": 50684841314,
-   "run_number": 663,
-   "head_branch": "team/ausbau",
-   "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
-   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
-   "created_at": "2026-12-20T21:52:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.258",
-   "combined": true,
-   "file": {
-    "id": 17389144239,
-    "size_in_bytes": 65468911,
-    "expires_at": "2027-01-19T21:57:24Z",
-    "created_at": "2026-12-20T21:57:28Z"
-   }
   }
  ],
- "at": 1797804204043
+ "at": 1797804359237
 }
