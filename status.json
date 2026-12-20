@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50560590467,
+   "run_number": 155,
+   "head_branch": "team/stadt",
+   "head_sha": "9c483c085b7a6fb14190055c282bcf36f2d4372e",
+   "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
+   "created_at": "2026-12-20T00:40:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50560585184,
    "run_number": 154,
    "head_branch": "team/stadt",
@@ -47,7 +61,7 @@
    "head_sha": "8ff1a2025acf23367e963b426bde629412a34cf6",
    "display_title": "Merge pull request #45 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T00:40:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,12 +89,19 @@
    "head_sha": "3c9ad07c98dad1d81ade672443c31e9c1fd0f21f",
    "display_title": "Einzelwaren mit Bestand und Preisen an der Marktkasse anzeigen",
    "created_at": "2026-12-20T00:39:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17339370034,
+    "size_in_bytes": 45368642,
+    "expires_at": "2027-01-19T00:40:29Z",
+    "created_at": "2026-12-20T00:40:34Z"
+   }
   },
   {
    "id": 50560472323,
@@ -131,12 +152,19 @@
    "head_sha": "5a9ebd92a3e1370274c6966ee25660797fd1e9b3",
    "display_title": "LAN-Einkauf für die vier Einzelwaren mit Kassenabstand prüfen",
    "created_at": "2026-12-20T00:39:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338947441,
+    "size_in_bytes": 45368642,
+    "expires_at": "2027-01-19T00:40:21Z",
+    "created_at": "2026-12-20T00:40:26Z"
+   }
   },
   {
    "id": 50560457678,
@@ -699,5 +727,5 @@
    }
   }
  ],
- "at": 1797727224631
+ "at": 1797727238885
 }
