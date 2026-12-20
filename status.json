@@ -1,6 +1,9 @@
 {
  "refs": [
   {
+   "ref": "refs/heads/team/ausbau"
+  },
+  {
    "ref": "refs/heads/team/interface"
   },
   {
@@ -21,7 +24,7 @@
    "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
    "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T20:19:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -515,5 +518,5 @@
    "common": true
   }
  ],
- "at": 1797797952556
+ "at": 1797797965713
 }
