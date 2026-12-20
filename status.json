@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50613365412,
+   "run_number": 196,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8109b37f615984b7c7c7cd4c30e503c5dd976626",
+   "display_title": "Merge pull request #57 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T10:27:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50613349450,
    "run_number": 195,
    "head_branch": "team/interface",
    "head_sha": "36ef67c3f914282ef031c0fc4a225dec75820ba7",
    "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
    "created_at": "2026-12-20T10:27:27Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "6ff002e2e12246036ea19530ccfff9425fa7a39c",
    "display_title": "Winterkarte an Terminals bestellen und Milchvorräte getrennt abrechnen",
    "created_at": "2026-12-20T10:27:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -818,5 +832,5 @@
    "common": true
   }
  ],
- "at": 1797762454599
+ "at": 1797762472306
 }
