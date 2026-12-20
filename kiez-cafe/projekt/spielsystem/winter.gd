@@ -205,6 +205,7 @@ static func advance(s):
 					s.sales+=tip
 					s.card+=tip
 					w.receipt+="  ·  +%d € Trinkgeld"%tip
-			buy(s,cost)
+			# Payroll is separate from supplies in both shift and day reports.
+			s.money-=cost
 			s.payroll+=cost
 			break
