@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50637729139,
+   "run_number": 388,
+   "head_branch": "team/laden",
+   "head_sha": "e83cdd37e9800ba605c67008b6a93fdcc1da1b3b",
+   "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
+   "created_at": "2026-12-20T14:30:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50637721644,
+   "run_number": 387,
+   "head_branch": "team/laden",
+   "head_sha": "e83cdd37e9800ba605c67008b6a93fdcc1da1b3b",
+   "display_title": "Bronze-, Silber- und Goldpokal für Schichtziele am Büro-PC",
+   "created_at": "2026-12-20T14:30:26Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50637419145,
    "run_number": 386,
    "head_branch": "team/spielsystem",
@@ -634,91 +662,7 @@
     "expires_at": "2027-01-19T14:12:53Z",
     "created_at": "2026-12-20T14:12:57Z"
    }
-  },
-  {
-   "id": 50633918557,
-   "run_number": 365,
-   "head_branch": "team/npc",
-   "head_sha": "30bb40edc024547ea74b0f9080d0d7b1f7c527eb",
-   "display_title": "Staubsauger und Wischer an Jules Griff ausrichten",
-   "created_at": "2026-12-20T13:54:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17369286674,
-    "size_in_bytes": 45488662,
-    "expires_at": "2027-01-19T13:55:20Z",
-    "created_at": "2026-12-20T13:55:24Z"
-   }
-  },
-  {
-   "id": 50633918557,
-   "run_number": 365,
-   "head_branch": "team/npc",
-   "head_sha": "30bb40edc024547ea74b0f9080d0d7b1f7c527eb",
-   "display_title": "Staubsauger und Wischer an Jules Griff ausrichten",
-   "created_at": "2026-12-20T13:54:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17368784395,
-    "size_in_bytes": 45487776,
-    "expires_at": "2027-01-19T13:54:44Z",
-    "created_at": "2026-12-20T13:54:48Z"
-   }
-  },
-  {
-   "id": 50633910874,
-   "run_number": 364,
-   "head_branch": "team/ausbau",
-   "head_sha": "f36f410df2987f52eb3609fce5bff47d7d648094",
-   "display_title": "Lesesalon mit getrennten Kollisionen für Tische und Sessel",
-   "created_at": "2026-12-20T13:54:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17368518641,
-    "size_in_bytes": 45488662,
-    "expires_at": "2027-01-19T13:55:27Z",
-    "created_at": "2026-12-20T13:55:31Z"
-   }
-  },
-  {
-   "id": 50633910874,
-   "run_number": 364,
-   "head_branch": "team/ausbau",
-   "head_sha": "f36f410df2987f52eb3609fce5bff47d7d648094",
-   "display_title": "Lesesalon mit getrennten Kollisionen für Tische und Sessel",
-   "created_at": "2026-12-20T13:54:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17369316431,
-    "size_in_bytes": 45487838,
-    "expires_at": "2027-01-19T13:54:43Z",
-    "created_at": "2026-12-20T13:54:47Z"
-   }
   }
  ],
- "at": 1797776942117
+ "at": 1797777038523
 }
