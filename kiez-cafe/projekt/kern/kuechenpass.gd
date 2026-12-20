@@ -55,7 +55,7 @@ func update(g):
 	for batch in s.get("outbox",[]):
 		var id=batch[0]
 		var owner=batch[2]
-		if owner>0: continue
+		if owner>0 or (owner==0 and id>=8): continue
 		var key=Vector2i(id,owner)
 		if keep.has(key): continue
 		keep[key]=true
@@ -70,8 +70,13 @@ func update(g):
 			dish.rotation.y=actor.rotation.y
 		else:
 			var pt=source(g,id)
-			var offset=Vector2((id%2-.5)*.32,-.44) if id>=8 else Vector2(.35,(id-4.5)*.245)
+			var offset=Vector2(.35,(id-4.5)*.245)
 			dish.position=g.Ausbau.world(pt+offset)+Vector3.UP*1.06
+			if !dish.has_meta("support"):
+				var metal=preload("res://produkte/barista.gd").new(dish)
+				metal.casing(Vector3(-.26,-.026,0),Vector3(.82,.049,.242),.011,"95a29f",.59)
+				metal.casing(Vector3(.144,-.018,0),Vector3(.012,.036,.238),.004,"d2a569",.52)
+				dish.set_meta("support",true)
 	for key in dishes.keys():
 		if !keep.has(key):
 			dishes[key].queue_free()
