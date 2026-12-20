@@ -33,12 +33,40 @@
    "head_sha": "4cdb453947492cb0d5000829a90cd5fabc2b161f",
    "display_title": "Merge pull request #59 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T10:29:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17360997129,
+    "size_in_bytes": 45411024,
+    "expires_at": "2027-01-19T10:30:28Z",
+    "created_at": "2026-12-20T10:30:32Z"
+   }
+  },
+  {
+   "id": 50613495195,
+   "run_number": 198,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4cdb453947492cb0d5000829a90cd5fabc2b161f",
+   "display_title": "Merge pull request #59 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T10:29:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17360753087,
+    "size_in_bytes": 45410582,
+    "expires_at": "2027-01-19T10:29:58Z",
+    "created_at": "2026-12-20T10:30:02Z"
+   }
   },
   {
    "id": 50613465694,
@@ -781,28 +809,7 @@
     "expires_at": "2027-01-19T10:21:38Z",
     "created_at": "2026-12-20T10:21:42Z"
    }
-  },
-  {
-   "id": 50612691439,
-   "run_number": 174,
-   "head_branch": "team/laden",
-   "head_sha": "d52d347acb42821e4af722035dbad8424e2b9e79",
-   "display_title": "Kühlung, Matchabar, Kuchenvitrine und Zugang zum Lesesalon",
-   "created_at": "2026-12-20T10:20:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360860855,
-    "size_in_bytes": 45400844,
-    "expires_at": "2027-01-19T10:21:44Z",
-    "created_at": "2026-12-20T10:21:48Z"
-   }
   }
  ],
- "at": 1797762611044
+ "at": 1797762650212
 }
