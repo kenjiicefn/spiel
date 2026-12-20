@@ -33,7 +33,7 @@
    "head_sha": "08a93a00a31fe6fb8a9ef1dc4d3564f72e3ab6b3",
    "display_title": "Möbelscanner für Anbau, Terrasse, Theke, Lager und TV mit neuen Dekorationen",
    "created_at": "2026-12-20T15:36:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +75,7 @@
    "head_sha": "be2b0cfd411b7125b46a3cb196321d40c632e1a5",
    "display_title": "Erster Upgrade-Auftrag, Freischalthilfen, Möbelplan und maximal drei …",
    "created_at": "2026-12-20T15:36:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -103,7 +103,7 @@
    "head_sha": "29fa598f074ef9315e0750e4017c5e2ac7ea6320",
    "display_title": "Versetzbare Theke, Menü-TV, Regallager und Tischgruppen mit 3D-Auslage",
    "created_at": "2026-12-20T15:36:01Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -739,5 +739,5 @@
    "common": true
   }
  ],
- "at": 1797780974477
+ "at": 1797780988094
 }
