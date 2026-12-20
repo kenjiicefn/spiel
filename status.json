@@ -209,12 +209,20 @@
    "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
    "display_title": "Scannerzugriff, versetzte Pflanzen und eingerichtete Admin-Galerie",
    "created_at": "2026-12-20T22:01:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.274",
+   "combined": true,
+   "file": {
+    "id": 17389703508,
+    "size_in_bytes": 65635999,
+    "expires_at": "2027-01-19T22:03:02Z",
+    "created_at": "2026-12-20T22:03:06Z"
+   }
   },
   {
    "id": 50685330844,
@@ -705,51 +713,7 @@
     "expires_at": "2027-01-19T21:57:24Z",
     "created_at": "2026-12-20T21:57:28Z"
    }
-  },
-  {
-   "id": 50684707936,
-   "run_number": 662,
-   "head_branch": "team/npc",
-   "head_sha": "4c4ee396cabfced3fa78049cc47e0cc3b474b372",
-   "display_title": "Großlieferungen vom Wagen zur Tür tragen",
-   "created_at": "2026-12-20T21:51:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.257",
-   "combined": true,
-   "file": {
-    "id": 17389489431,
-    "size_in_bytes": 65468915,
-    "expires_at": "2027-01-19T21:57:33Z",
-    "created_at": "2026-12-20T21:57:37Z"
-   }
-  },
-  {
-   "id": 50684707936,
-   "run_number": 662,
-   "head_branch": "team/npc",
-   "head_sha": "4c4ee396cabfced3fa78049cc47e0cc3b474b372",
-   "display_title": "Großlieferungen vom Wagen zur Tür tragen",
-   "created_at": "2026-12-20T21:51:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.257",
-   "combined": false,
-   "file": {
-    "id": 17389353798,
-    "size_in_bytes": 63870510,
-    "expires_at": "2027-01-19T21:52:07Z",
-    "created_at": "2026-12-20T21:52:11Z"
-   }
   }
  ],
- "at": 1797804188355
+ "at": 1797804204043
 }
