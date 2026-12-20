@@ -49,6 +49,14 @@ func make_grill(base):
 			c.box(p+Vector3(sin(a),cos(a),0)*.038,Vector3(.002,.006,.003),"fbeccc",Vector3(0,0,-a))
 	c.rod(Vector3(-.304,.202,-.224),Vector3(.304,.202,-.224),.053,STEEL)
 	t.rod(Vector3(-.275,.127,.506),Vector3(.275,.127,.506),.043,DARK)
+	# Paired hinge collars, slotted caps and insulated handle sleeves.
+	for side in [-1,1]:
+		for x in [.235,.303]:
+			c.rod(Vector3(side*x,.202,-.224),Vector3(side*(x+.011),.202,-.224),.062,STEEL)
+		t.rod(Vector3(side*.195,.127,.506),Vector3(side*.238,.127,.506),.048,"bf9162")
+		t.box(Vector3(side*.315,0.,0.),Vector3(.003,.005,.033),DARK,Vector3(.65,0,0))
+		for k in 6:
+			c.box(Vector3(.317*side,.083,-.112+k*.033),Vector3(.003,.038,.009),DARK)
 	for i in 12: t.box(Vector3((i-5.5)*.032,.08,.105),Vector3(.014,.002,.091),DARK)
 	c.finish()
 	t.finish()
