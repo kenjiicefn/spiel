@@ -145,7 +145,7 @@ static func page(ui,devices):
 		var room=(devices or i==1) and !s.level
 		ui.txt("Nebenraum nötig" if room else "Ab Level %d"%data[1],x+20,y+128,360,33,17,ui.GREEN)
 		if owned and devices:
-			ui.btn("Stellplatz ändern",x+20,y+167,363,49,choose_site.bind(g,i),ui.GREEN,19,!g.host)
+			ui.btn("Stellplatz ändern",x+20,y+167,363,49,choose_site.bind(g,i),ui.GREEN,19,!g.can_manage(4))
 			continue
 		ui.btn("In Betrieb" if owned else "Kaufen    ·    %d €"%data[2],x+20,y+167,363,49,purchase.bind(g,i if devices else 6+i),ui.GREEN,19,owned or room or !g.can_manage(4) or P.rank(s)<data[1] or s.money<data[2])
 
@@ -174,6 +174,9 @@ static func valid_sites(sites,shift=Vector2.ZERO):
 	return true
 
 static func relocate(g,i,point):
+	if !g.host:
+		if g.can_manage(4): g.request_build.rpc_id(1,"machine",i,point,0,0,-1)
+		return false
 	var s=g.state
 	if !g.host or !s.machines[i]: return false
 	var proposed=s.sites.duplicate()
@@ -204,7 +207,7 @@ static func on_map(event,ui):
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		var point=(event.position/142.+Vector2(5.85,-4.75)).snapped(Vector2.ONE*.05)
 		var ok=relocate(ui.g,ui.selected_machine,rear_site(point) if ui.g.state.rear_kitchen else point)
-		ui.site_message="Stellplatz gespeichert" if ok else "Platz blockiert oder Maschine läuft"
+		ui.site_message="Prüfung beim Host" if !ui.g.host else "Stellplatz gespeichert" if ok else "Platz blockiert oder Maschine läuft"
 		ui.refresh()
 
 static func positions(ui):
