@@ -9,6 +9,7 @@ var parts=[]
 var vehicles=[]
 var indicators=[]
 var bus=Node3D.new()
+var vacancy=[]
 var panels=[]
 var wheels=[]
 var blink=Node3D.new()
@@ -99,6 +100,9 @@ func build(city):
 		add_child(n)
 		n.position=Vector3(SPOTS[i],-.052,11.02)
 		parts.append(n)
+		var board=label(n,"FREI",Vector3(-2.31,1.54,-1.31),.094)
+		board.rotation.y=PI
+		vacancy.append(board)
 		var car=city.cars[i].duplicate(0)
 		add_child(car)
 		car.scale=Vector3.ONE*.92
@@ -116,20 +120,62 @@ func build(city):
 		parts.append(n)
 	build_bus()
 
+func pane(p,size,glass):
+	var window=MeshInstance3D.new()
+	window.mesh=BoxMesh.new()
+	window.mesh.size=size
+	window.position=p
+	window.material_override=glass
+	window.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bus.add_child(window)
+
+func cabin(a,m):
+	# A raised floor hides the wheel arches. Leave the front door and aisle clear.
+	a.box(Vector3(0,1.18,0),Vector3(8.06,.08,1.97),"555f62")
+	for side in [-1,1]:
+		a.rod(Vector3(-3.63,2.669,side*.37),Vector3(3.76,2.669,side*.37),.031,GOLD)
+		for row in 7:
+			if side<0 and row==1: continue
+			var x=-3.37+row*1.12
+			var base=Vector3(x,1.23,side*.637)
+			a.rod(base,base+Vector3.UP*.38,.065,"748580")
+			m.casing(base+Vector3.UP*.39,Vector3(.51,.123,.552),.047,"226365",.38)
+			m.casing(base+Vector3(.236,.688,0),Vector3(.115,.62,.55),.042,"265254",.38)
+			a.rod(base+Vector3(.24,.98,-.21),base+Vector3(.24,.98,.21),.029,GOLD)
+			if row%2==0:
+				a.rod(Vector3(x+.26,1.22,side*.37),Vector3(x+.26,2.67,side*.37),.03,GOLD)
+			if (side==1 and row in [0,3,5]) or (side==-1 and row in [2,6]):
+				var rider=preload("res://npc/person.gd").new()
+				bus.add_child(rider)
+				rider.build(18 if row==0 else row+3)
+				rider.scale=Vector3.ONE*.85
+				rider.rotation.y=-PI/2
+				rider.position=base
+				rider.sit(1.)
+				if row==0:
+					rider.pose_hand(Vector4(.21,1.17,.47,1.))
+					a.box(Vector3(-3.89,1.68,.56),Vector3(.25,.39,.66),"223438")
+					a.rod(Vector3(-3.76,1.97,.41),Vector3(-3.76,1.97,.78),.046,"12282e")
+
 func build_bus():
 	add_child(bus)
 	var m=Detail.new(bus)
 	var a=Craft.new(bus,true)
+	var glass=StandardMaterial3D.new()
+	glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.albedo_color=Color(.13,.31,.37,.24)
+	glass.roughness=.17
+	cabin(a,m)
 	m.casing(Vector3(0,.84,0),Vector3(8.42,.97,2.12),.122,GREEN,.34)
 	m.casing(Vector3(0,2.88,0),Vector3(8.36,.186,2.14),.074,WHITE,.26)
 	m.casing(Vector3(.5,3.05,0),Vector3(3.7,.224,1.53),.063,"667474",.48)
 	for k in 18: a.box(Vector3(.1+k*.11,3.168,0),Vector3(.043,.014,1.18),GREEN)
 	for side in [-1,1]:
-		a.box(Vector3(4.09*side,2.,0),Vector3(.14,1.52,2.07),"1e3540")
+		pane(Vector3(4.09*side,2.,0),Vector3(.02,1.52,2.07),glass)
 		for i in 7:
 			if side<0 and i==1: continue
 			var x=-3.48+1.16*i
-			a.box(Vector3(x,2.02,1.01*side),Vector3(1.15,1.55,.09),"24404a")
+			pane(Vector3(x,2.02,1.01*side),Vector3(1.15,1.55,.01),glass)
 			a.box(Vector3(x-.54,2.02,1.067*side),Vector3(.076,1.57,.087),GREEN)
 			a.box(Vector3(x,2.35,1.068*side),Vector3(1.12,.031,.011),"839891")
 			a.box(Vector3(x,1.14,1.07*side),Vector3(1.16,.144,.034),GOLD)
@@ -229,6 +275,8 @@ func step(game,dt):
 		var until=s.get("parking_until",[0.,0.,0.,0.])[i]
 		var left=until-s.time
 		car.visible=parts[i].visible and left>0
+		vacancy[i].text="BELEGT" if left>0 else "FREI"
+		vacancy[i].modulate=Color("f7b466" if left>0 else "95ffd2")
 		if car.visible:
 			var offset=maxf(0.,left-64.)
 			var leave=maxf(0.,5.-left)
