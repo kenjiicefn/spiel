@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50659347129,
+   "run_number": 556,
+   "head_branch": "team/interface",
+   "head_sha": "e6c5edfcbd60787feae4a6581452928c83f038d3",
+   "display_title": "Baumenüs, Lieferanten und Viertel für das Team öffnen",
+   "created_at": "2026-12-20T17:52:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50659343007,
+   "run_number": 555,
+   "head_branch": "team/interface",
+   "head_sha": "e6c5edfcbd60787feae4a6581452928c83f038d3",
+   "display_title": "Baumenüs, Lieferanten und Viertel für das Team öffnen",
+   "created_at": "2026-12-20T17:52:12Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50659294738,
    "run_number": 554,
    "head_branch": "team/ausbau",
@@ -61,12 +89,42 @@
    "head_sha": "4694548cb24606293c02d54819fa0fc371907b15",
    "display_title": "Merge pull request #152 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T17:51:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.147",
+   "combined": true,
+   "file": {
+    "id": 17379915801,
+    "size_in_bytes": 45605345,
+    "expires_at": "2027-01-19T17:52:30Z",
+    "created_at": "2026-12-20T17:52:34Z"
+   }
+  },
+  {
+   "id": 50659255910,
+   "run_number": 552,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4694548cb24606293c02d54819fa0fc371907b15",
+   "display_title": "Merge pull request #152 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T17:51:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.147",
+   "combined": false,
+   "file": {
+    "id": 17379172326,
+    "size_in_bytes": 45602576,
+    "expires_at": "2027-01-19T17:51:55Z",
+    "created_at": "2026-12-20T17:51:58Z"
+   }
   },
   {
    "id": 50659231245,
@@ -75,12 +133,42 @@
    "head_sha": "97e79a1b148b2d4a955c314ecf9583628cf4655f",
    "display_title": "Sitzrichtung und Gäste-Bauaufträge mit Hostprüfung",
    "created_at": "2026-12-20T17:51:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.146",
+   "combined": true,
+   "file": {
+    "id": 17378969484,
+    "size_in_bytes": 45605342,
+    "expires_at": "2027-01-19T17:52:14Z",
+    "created_at": "2026-12-20T17:52:18Z"
+   }
+  },
+  {
+   "id": 50659231245,
+   "run_number": 551,
+   "head_branch": "team/kern",
+   "head_sha": "97e79a1b148b2d4a955c314ecf9583628cf4655f",
+   "display_title": "Sitzrichtung und Gäste-Bauaufträge mit Hostprüfung",
+   "created_at": "2026-12-20T17:51:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.146",
+   "combined": false,
+   "file": {
+    "id": 17379750560,
+    "size_in_bytes": 45604737,
+    "expires_at": "2027-01-19T17:51:48Z",
+    "created_at": "2026-12-20T17:51:51Z"
+   }
   },
   {
    "id": 50659227201,
@@ -599,5 +687,5 @@
    "common": false
   }
  ],
- "at": 1797789125801
+ "at": 1797789162178
 }
