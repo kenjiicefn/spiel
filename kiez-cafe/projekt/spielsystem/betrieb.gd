@@ -6,8 +6,8 @@ const Service=preload("res://spielsystem/service.gd")
 const RangeShop=preload("res://spielsystem/sortiment.gd")
 const Progress = preload("res://ausbau/progress.gd")
 const PLANS=[
-	["Westend","Röstdepot bei −36 m · 40 Bohnen für 12 €",4,90],
-	["Osttor","Molkerei bei +42 m · 35 Milch für 10 €",6,140],
+	["Westend","Röstdepot bei −36 m · 40 Bohnen für 20 €",4,90],
+	["Osttor","Molkerei bei +42 m · 35 Milch für 32 €",6,140],
 	["Lea · Reinigung","Räumt alle 20 s einen Tisch ab · 1 €",5,130],
 	["Jan · Vertrieb","Versendet fertige Stadtaufträge · 5 €",9,260],
 	["Kühlhaus","Zwei Milch extra je Milcheinkauf",3,75],
@@ -15,11 +15,11 @@ const PLANS=[
 const ING = ["Bohnen", "Milch", "Teig", "Käse"]
 const RECIPE = [[0], [0, 1], [2], [2, 3],[2,1],[2,0],[2,1,3],[2,1,0],[2],[2,3],[2,1],[2,0],[1],[1,0],[2],[2,3],[1],[1,0],[2,3],[2,1,3]]
 const PACKS = [
-	["Wochenkorb", 18, [12, 6, 8, 4]], 
+	["Wochenkorb", 22, [12, 6, 8, 4]],
 	["Hausröstung", 9, [16, 0, 0, 0]], 
-	["Frische Milch", 6, [0, 12, 0, 0]], 
-	["Backstube", 9, [0, 0, 14, 6]], 
-	["Große Lieferung", 39, [30, 18, 24, 12]],["Teiglinge",5,[0,0,9,0]],["Bergkäse",5,[0,0,0,10]],["Latte-Set",14,[14,14,0,0]]]
+	["Frische Milch", 14, [0, 12, 0, 0]],
+	["Backstube", 16, [0, 0, 14, 6]],
+	["Große Lieferung", 59, [30, 18, 24, 12]],["Teiglinge",5,[0,0,9,0]],["Bergkäse",11,[0,0,0,10]],["Latte-Set",24,[14,14,0,0]]]
 const TEAM = [
 	["Mika", "Einkauf", 3, 32, "Bestellt bei knappem Vorrat und räumt Pakete ein. 2 € je Lieferung."], 
 	["Noa", "Barista", 7, 65, "Bereitet die aktuelle Bestellung zu. 1 € pro Zubereitung."], 
@@ -43,9 +43,15 @@ func missing(s, i):
 	for j in RECIPE[i]:
 		if s.pantry[j] <= 0: return j
 	return -1
+const Supplies=preload("res://spielsystem/winter.gd")
+func fits(s,units):
+	for j in 4:
+		if units[j]>Supplies.space(s,j): return false
+	return true
+
 func add_stock(s, units):
-	for j in 4: s.pantry[j] += units[j]
-	if s.permits[4] and units[1]>0: s.pantry[1]+=2
+	for j in 4: s.pantry[j] += mini(units[j],Supplies.space(s,j))
+	if s.permits[4] and units[1]>0: s.pantry[1]+=mini(2,Supplies.space(s,1))
 	M.balance_stock(s)
 func charge(s, amount):
 	s.money -= amount
@@ -76,6 +82,7 @@ func request(s,index,cart=[]):
 		if cart[4] and !s.skills[6]: return "Großhandel gesperrt"
 	var pack=quote(cart) if cart.size() else [PACKS[index][0],unit_price(index),PACKS[index][2]]
 	if s.supplier==1 and pack[2].reduce(func(n,v): return n+v,0)<20: return "Großlager · mindestens 20 Einheiten"
+	if !fits(s,pack[2]): return "Nicht genug Lagerplatz für diese Bestellung"
 	if pack[1]<=0: return "Warenkorb leer"
 	pack[1]+=delivery_fee(pack[1])
 	if s.money < pack[1]: return "Nicht genug Geld für diese Bestellung"
@@ -90,9 +97,12 @@ func request(s,index,cart=[]):
 func receive(s):
 	if s.shipment < 0 or s.time < s.arrival: return "Noch keine Lieferung vor der Tür"
 	var pack=[s.package_name,0,s.cargo]
-	add_stock(s, pack[2])
+	# Honour orders paid for in older saves, even above the new limit.
+	s.shipment=-1
+	for j in 4: s.pantry[j]+=pack[2][j]
+	if s.permits[4] and pack[2][1]>0: s.pantry[1]+=mini(2,Supplies.space(s,1))
 	for j in 4:
-		if pack[2][j]: s.pantry[j] += s.skills[14]+(2 if s.projects[0] else 0)+(6 if j==2 and s.projects[2] else 0)
+		if pack[2][j]: s.pantry[j] += mini(Supplies.space(s,j),s.skills[14]+(2 if s.projects[0] else 0)+(6 if j==2 and s.projects[2] else 0))
 	M.balance_stock(s)
 	if s.furnishing>=0:
 		s.furniture[s.furnishing]=-1
@@ -352,7 +362,8 @@ func action(s, i, actor = 1):
 		return project[0]+" freigeschaltet"
 	if i in [78,79]:
 		var j=i-78
-		var cost=[12,10][j]
+		var cost=[20,32][j]
+		if Supplies.space(s,j)<[40,35][j]: return "Zu wenig Lagerplatz"
 		if !s.permits[j] or s.money<cost: return "Einkauf nicht möglich"
 		charge(s,cost)
 		add_stock(s,[40,0,0,0] if j==0 else [0,35,0,0])
@@ -418,7 +429,7 @@ func action(s, i, actor = 1):
 			s.team_energy=100
 			for k in 4:
 				if s.roster[k]==3: s.roster[k]=0
-			if M.has_site(s,4): s.pantry[2]+=4
+			if M.has_site(s,4): s.pantry[2]+=mini(4,Supplies.space(s,2))
 			M.balance_stock(s)
 			s.minute=480.
 			s.evening=false
@@ -490,8 +501,14 @@ func advance(s, dt):
 			s.pickup = s.time
 			s.money -= 2
 			s.payroll += 2
-		elif s.shipment < 0 and s.open and s.money >= 20 and (s.pantry[0] <= 2 or s.pantry[1] <= 1 or s.pantry[2] <= 2 or (s.oven and s.pantry[3] <= 1)):
-			g.message("Mika   ·   " + request(s, 0))
+		elif s.shipment < 0 and s.open and s.money >= unit_price(0)+delivery_fee(unit_price(0)) and (s.pantry[0] <= 2 or s.pantry[1] <= 1 or s.pantry[2] <= 2 or (s.oven and s.pantry[3] <= 1)):
+			if fits(s,PACKS[0][2]):
+				g.message("Mika   ·   " + request(s, 0))
+			else:
+				for k in 4:
+					if s.pantry[k]<=2 and Supplies.space(s,k)>0:
+						Supplies.action(s,370+k,1)
+						break
 	if s.duty[3]: preload("res://spielsystem/sauber.gd").step(g,s,dt)
 	if s.open and s.permits[2] and s.time>=s.sweep:
 		for j in s.tables.size():

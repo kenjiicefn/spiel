@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Item name, required sales, licence cost, ingredients shown on the oven.
-const COSTS=[8,13,22,4,3,4,5]
+const COSTS=[12,19,38,7,8,8,11]
 const BUNDLES=[[0,6,6,0],[6,6,8,2],[9,12,16,6],[8,0,0,0],[0,6,0,0],[0,0,10,0],[0,0,0,8]]
 const TREATS=[
 	["Donut",4,24,"Teig + Milch"],
@@ -28,6 +28,7 @@ static func available(s):
 static func action(b,s,i,actor):
 	if i>=84 and i<88: return b.brew(s,i-80)
 	if i>=88 and i<88+BUNDLES.size():
+		if !b.fits(s,BUNDLES[i-88]): return "Zu wenig Lagerplatz"
 		var price=COSTS[i-88]
 		if s.money<price: return "Zu wenig Guthaben"
 		b.charge(s,price)
