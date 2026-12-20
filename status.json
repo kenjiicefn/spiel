@@ -33,7 +33,7 @@
    "head_sha": "3c9ad07c98dad1d81ade672443c31e9c1fd0f21f",
    "display_title": "Einzelwaren mit Bestand und Preisen an der Marktkasse anzeigen",
    "created_at": "2026-12-20T00:39:18Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -138,12 +138,40 @@
    "head_sha": "0585d5d549791e6121c80dbdbd6a0854673fdecc",
    "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
    "created_at": "2026-12-20T00:37:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338369100,
+    "size_in_bytes": 45368036,
+    "expires_at": "2027-01-19T00:39:25Z",
+    "created_at": "2026-12-20T00:39:29Z"
+   }
+  },
+  {
+   "id": 50560349010,
+   "run_number": 145,
+   "head_branch": "team/stadt",
+   "head_sha": "0585d5d549791e6121c80dbdbd6a0854673fdecc",
+   "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
+   "created_at": "2026-12-20T00:37:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17338464232,
+    "size_in_bytes": 45367613,
+    "expires_at": "2027-01-19T00:38:26Z",
+    "created_at": "2026-12-20T00:38:30Z"
+   }
   },
   {
    "id": 50560341281,
@@ -643,5 +671,5 @@
    }
   }
  ],
- "at": 1797727174780
+ "at": 1797727189849
 }
