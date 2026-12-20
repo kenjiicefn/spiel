@@ -12,13 +12,41 @@
  ],
  "runs": [
   {
+   "id": 50633910874,
+   "run_number": 364,
+   "head_branch": "team/ausbau",
+   "head_sha": "f36f410df2987f52eb3609fce5bff47d7d648094",
+   "display_title": "Lesesalon mit getrennten Kollisionen für Tische und Sessel",
+   "created_at": "2026-12-20T13:54:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50633904569,
+   "run_number": 363,
+   "head_branch": "team/kern",
+   "head_sha": "90fa3d95a24d9268e1a7a36d2877c1dc0f93eaa4",
+   "display_title": "Sprünge von Möbeln, Sitzwege und Handbewegungen",
+   "created_at": "2026-12-20T13:54:04Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50633884129,
    "run_number": 362,
    "head_branch": "team/npc",
    "head_sha": "30bb40edc024547ea74b0f9080d0d7b1f7c527eb",
    "display_title": "Jules Hand an Staubsauger und Wischer führen",
    "created_at": "2026-12-20T13:53:49Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -493,35 +521,7 @@
     "expires_at": "2027-01-19T12:38:58Z",
     "created_at": "2026-12-20T12:39:02Z"
    }
-  },
-  {
-   "id": 50626116048,
-   "run_number": 343,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5f1fe94d0ef775a9b02f8559460d15ab4ef631f8",
-   "display_title": "Merge pull request #100 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T12:37:42Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50626109906,
-   "run_number": 342,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "023c44f651e388fa036a18bf5c94cf3155a36962",
-   "display_title": "Merge pull request #99 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T12:37:38Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797774838197
+ "at": 1797774853636
 }
