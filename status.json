@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50644317316,
+   "run_number": 446,
+   "head_branch": "team/npc",
+   "head_sha": "4ebbc0339888f4655535fac50b00fa8ef98d5561",
+   "display_title": "Nach dem Brühen die richtige Anzahl gefüllter Tassen zeigen",
+   "created_at": "2026-12-20T15:31:54Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50644311745,
    "run_number": 445,
    "head_branch": "team/npc",
    "head_sha": "4ebbc0339888f4655535fac50b00fa8ef98d5561",
    "display_title": "Nach dem Brühen die richtige Anzahl gefüllter Tassen zeigen",
    "created_at": "2026-12-20T15:31:51Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "fcf7773033d0a6e542935bf40fe4b3a02c827a13",
    "display_title": "Espresso und Latte auf drei Tassen je Brühvorgang begrenzen",
    "created_at": "2026-12-20T15:31:51Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +75,7 @@
    "head_sha": "fcf7773033d0a6e542935bf40fe4b3a02c827a13",
    "display_title": "Espresso und Latte auf drei Tassen je Brühvorgang begrenzen",
    "created_at": "2026-12-20T15:31:47Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -725,73 +739,7 @@
     "expires_at": "2027-01-19T15:19:59Z",
     "created_at": "2026-12-20T15:20:02Z"
    }
-  },
-  {
-   "id": 50642918844,
-   "run_number": 422,
-   "head_branch": "team/spielsystem",
-   "head_sha": "1603acc3663273eec81823d1169879226a6498bd",
-   "display_title": "Admin mit vollständigem Personalpool und maximalen Erfolgen",
-   "created_at": "2026-12-20T15:19:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.17",
-   "combined": true,
-   "file": {
-    "id": 17372613827,
-    "size_in_bytes": 45523502,
-    "expires_at": "2027-01-19T15:20:29Z",
-    "created_at": "2026-12-20T15:20:33Z"
-   }
-  },
-  {
-   "id": 50642918844,
-   "run_number": 422,
-   "head_branch": "team/spielsystem",
-   "head_sha": "1603acc3663273eec81823d1169879226a6498bd",
-   "display_title": "Admin mit vollständigem Personalpool und maximalen Erfolgen",
-   "created_at": "2026-12-20T15:19:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.17",
-   "combined": false,
-   "file": {
-    "id": 17372109088,
-    "size_in_bytes": 45522507,
-    "expires_at": "2027-01-19T15:19:54Z",
-    "created_at": "2026-12-20T15:19:58Z"
-   }
-  },
-  {
-   "id": 50642913955,
-   "run_number": 421,
-   "head_branch": "team/spielsystem",
-   "head_sha": "1603acc3663273eec81823d1169879226a6498bd",
-   "display_title": "Admin mit vollständigem Personalpool und maximalen Erfolgen",
-   "created_at": "2026-12-20T15:19:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.16",
-   "combined": true,
-   "file": {
-    "id": 17372733197,
-    "size_in_bytes": 45523502,
-    "expires_at": "2027-01-19T15:20:07Z",
-    "created_at": "2026-12-20T15:20:10Z"
-   }
   }
  ],
- "at": 1797780714455
+ "at": 1797780728777
 }
