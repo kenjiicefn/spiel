@@ -2,7 +2,9 @@ extends "res://kern/weltbasis.gd"
 
 const Advent=preload("res://stadt/advent.gd")
 var festive=Node3D.new()
+var sky_effects=preload("res://stadt/witterung.gd").new()
 func city():
+	add_child(sky_effects)
 	# Leave the cellar stairwell open between x 6..8.2 and z -22..-6.55.
 	for rect in [Rect2(-80,-41,86,110),Rect2(8.2,-41,71.8,110),Rect2(6,-41,2.2,19),Rect2(6,-6.55,2.2,75.55)]:
 		var mid=rect.get_center()
@@ -371,6 +373,7 @@ func vehicle(i):
 	car.scale = Vector3.ONE * (0.93 + 0.043 * (i % 4))
 
 func _process(_dt):
+	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state)
 	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
 	var t = Time.get_ticks_msec() * 0.001
 	for j in water.size():
