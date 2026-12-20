@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50660355842,
+   "run_number": 565,
+   "head_branch": "team/npc",
+   "head_sha": "36df6f8079522fd6421d13f384eb14aee5649bd9",
+   "display_title": "Freie Gehwege und ruhigere Sitz- und Arbeitsanimationen",
+   "created_at": "2026-12-20T18:01:49Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50660198444,
    "run_number": 564,
    "head_branch": "team/interface",
    "head_sha": "f68e0e8fb312805a9c00453636acfdab6e585e68",
    "display_title": "Café-Handbuch mit Suche und Direktlinks ab dem Startmenü",
    "created_at": "2026-12-20T18:00:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.159",
+   "combined": true,
+   "file": {
+    "id": 17379597975,
+    "size_in_bytes": 45613399,
+    "expires_at": "2027-01-19T18:01:37Z",
+    "created_at": "2026-12-20T18:01:40Z"
+   }
+  },
+  {
+   "id": 50660198444,
+   "run_number": 564,
+   "head_branch": "team/interface",
+   "head_sha": "f68e0e8fb312805a9c00453636acfdab6e585e68",
+   "display_title": "Café-Handbuch mit Suche und Direktlinks ab dem Startmenü",
+   "created_at": "2026-12-20T18:00:28Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.159",
+   "combined": false,
+   "file": {
+    "id": 17379327813,
+    "size_in_bytes": 45612954,
+    "expires_at": "2027-01-19T18:01:15Z",
+    "created_at": "2026-12-20T18:01:19Z"
+   }
   },
   {
    "id": 50660194000,
@@ -47,12 +91,20 @@
    "head_sha": "f68e0e8fb312805a9c00453636acfdab6e585e68",
    "display_title": "Café-Handbuch mit Suche und Direktlinks ab dem Startmenü",
    "created_at": "2026-12-20T18:00:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.158",
+   "combined": true,
+   "file": {
+    "id": 17379662019,
+    "size_in_bytes": 45613397,
+    "expires_at": "2027-01-19T18:01:31Z",
+    "created_at": "2026-12-20T18:01:35Z"
+   }
   },
   {
    "id": 50660190296,
@@ -61,12 +113,42 @@
    "head_sha": "20decfcbb7f2bde2abe7aed199cdae3766c381fe",
    "display_title": "Merge pull request #156 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T18:00:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.157",
+   "combined": true,
+   "file": {
+    "id": 17379327872,
+    "size_in_bytes": 45613399,
+    "expires_at": "2027-01-19T18:01:38Z",
+    "created_at": "2026-12-20T18:01:42Z"
+   }
+  },
+  {
+   "id": 50660190296,
+   "run_number": 562,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "20decfcbb7f2bde2abe7aed199cdae3766c381fe",
+   "display_title": "Merge pull request #156 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T18:00:24Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.157",
+   "combined": false,
+   "file": {
+    "id": 17379474336,
+    "size_in_bytes": 45606182,
+    "expires_at": "2027-01-19T18:01:10Z",
+    "created_at": "2026-12-20T18:01:14Z"
+   }
   },
   {
    "id": 50660037928,
@@ -681,21 +763,7 @@
     "expires_at": "2027-01-19T17:49:54Z",
     "created_at": "2026-12-20T17:49:58Z"
    }
-  },
-  {
-   "id": 50658890977,
-   "run_number": 542,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c218a92e5364266ce88a6fe87de2266544feaf50",
-   "display_title": "Merge pull request #148 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-20T17:47:54Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797789643331
+ "at": 1797789711954
 }
