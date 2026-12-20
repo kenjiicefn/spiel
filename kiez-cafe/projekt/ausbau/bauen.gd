@@ -99,8 +99,9 @@ func occupied(s,id):
 	return s.tables[table]>=0 or ("table%d"%table) in seats or ("other%d"%table) in seats
 
 func begin(g,id=-1):
-	if !g.host or g.state.carrier==1 or g.state.trash_owner==1:
-		g.message("Nur der Host kann mit freien Händen bauen")
+	var peer=g.multiplayer.get_unique_id()
+	if !g.can_manage(4) or g.state.carrier==peer or g.state.trash_owner==peer:
+		g.message("Baurecht und freie Hände erforderlich")
 		return
 	if id>=0 and id<6 and g.state.furniture[id]==-2: return
 	if occupied(g.state,id):
@@ -278,7 +279,9 @@ func validate(g):
 		for pose in g.poses.values():
 			if inside(point-pose[0],bounds): return "Jemand steht im Weg"
 		return ""
-	if small: return Shop.check(g,held,point)
+	if small:
+		if !g.host: return Shop.placement_error(g,held,point)
+		return Shop.check(g,held,point)
 	var s=g.state
 	var i=held-6
 	if held<10 and s.tables[i]>=0: return "Tisch belegt"
@@ -430,10 +433,19 @@ func step(g):
 	grip.position=Vector3(.231*factor,(-.101+.0014*sin(g.tick*2.7))*factor,-.303)
 	ring.material_override.albedo_color=Color("69efb2" if reason=="" else "ff624b")
 
+func submit(g,action):
+	var kind=g.state.extra[held-10][0] if held>=10 and held<FIX else -1
+	g.request_build.rpc_id(1,action,held,point,turns,finish_id,kind)
+	finish(g)
+	active=true
+
 func place(g):
 	step(g)
 	if reason!="":
 		g.message(reason)
+		return
+	if !g.host:
+		submit(g,"place")
 		return
 	if held>=FIX:
 		if !g.state.has("fixtures"): g.state.fixtures={}
@@ -488,6 +500,8 @@ func handle(g,e):
 			stain(ghost,finish_id)
 			stain(mini,finish_id)
 			g.message("Oberfläche: "+finish_name())
+		elif key==KEY_X and !g.host and (held==RACK or (held>=10 and held<FIX)):
+			submit(g,"store")
 		elif key==KEY_X and held==RACK:
 			if !g.state.has("fixtures"): g.state.fixtures={}
 			g.state.fixtures[13]=[null,0]
@@ -638,6 +652,9 @@ func undo(g):
 	g.message("Letzte Änderung zurückgenommen")
 
 func sell_stored(g,k):
+	if !g.host:
+		g.request_build.rpc_id(1,"sell",k+10,Vector2.ZERO,0,0,g.state.extra[k][0])
+		return
 	var s=g.state
 	if !g.host or active or !s.get("sitting",{}).is_empty() or k<0 or k>=s.extra.size(): return
 	var item=s.extra[k]
