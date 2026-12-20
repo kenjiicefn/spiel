@@ -20,6 +20,7 @@ static func init(s):
 	s.merge({"pickups":[],"snack_id":0,"kiosk_tail":[],"bath":[0,0,0,0,0,0],"menu_tv":false,"parallel_item":-1,"snack_until":0.,"kiosk_sales":0,"cups":[[],[]],"batch":[1,1],"waste":0,"empties":0,"trash_owner":0,
 		"extra":[],"ledger":[0,0,0,0],"receipt":[],"cash":0,"card":0})
 	if !s.has("on_tray"): s.on_tray=[s.stock[0]>0,s.stock[1]>0]
+	if !s.has("tray_count"): s.tray_count=[mini(s.stock[0],3),mini(s.stock[1],3)]
 	if !s.has("reviews"): s.reviews=[0,0,0,0,0]
 	while s.tables.size()<15: s.tables.append(-1.)
 	for i in 2:
@@ -32,6 +33,7 @@ static func consume(s,i,count):
 		if s.cups[i].is_empty(): break
 		if s.cups[i].pop_front()[1]: s.selects[i]=maxi(0,s.selects[i]-1)
 
+	s.tray_count[i]=mini(s.tray_count[i],s.cups[i].size())
 	if s.cups[i].is_empty(): s.on_tray[i]=false
 
 static func expire(s,overnight=false):
@@ -45,13 +47,15 @@ static func complete(s,i):
 	var amount=2 if s.bulk else 1
 	if i<2:
 		s.on_tray[i]=true
-		amount*=s.batch[i]
+		amount=clampi(s.batch[i],1,3)
+		s.tray_count[i]=amount
 		s.batch[i]=1
 		for j in amount: s.cups[i].append([s.time+LIFE,s.precision[i] and j==0])
 	if i>=8 and s.projects[5]: amount+=2
 	s.stock[i]+=amount
 
 static func batch(b,s,i,count):
+	if i not in [0,1] or count<1 or count>3: return "Ein bis drei Tassen je Brühvorgang"
 	if s.jobs[i]>0: return "Maschine belegt"
 	for ingredient in b.RECIPE[i]:
 		if s.pantry[ingredient]<count: return "Zu wenig "+b.ING[ingredient]
@@ -165,6 +169,7 @@ static func admin(g):
 		[13,Vector2(106.24,-1.75),0,-1],[11,Vector2(110.74,1.52),0,-1]]
 	s.stock.fill(3)
 	s.on_tray.fill(true)
+	s.tray_count.fill(3)
 	s.selects.fill(3)
 	s.crew.fill(1)
 	s.cleaner=3

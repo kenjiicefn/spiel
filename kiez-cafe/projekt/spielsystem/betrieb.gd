@@ -28,7 +28,7 @@ const EXPAND = [
 	[7, "Kontaktgrill", "Toast für 8 € freischalten", 35, "oven"], 
 	[8, "Profigeräte", "Zubereitungszeiten halbieren", 50, "fast"], 
 	[6, "Nebenraum", "66 m² mehr Platz · +2 € pro Gast", 85, "level"], 
-	[9, "Doppelportion", "Zwei Produkte je Rezept", 95, "bulk"], 
+	[9, "Doppelportion", "Doppelte Portionen bei Speisen", 95, "bulk"],
 	[10, "Premiumkarte", "Neue Preise · +2 € pro Gast", 70, "tips"], 
 	[13, "Sommerterrasse", "Drei Außentische · +3 € pro Gast", 110, "terrace"]]
 const ROUTE = [Vector3(4.94,0,-8.18),Vector3(5,0,-5),Vector3(4.78,0,-2.61), Vector3(4.55, 0, - 0.17), Vector3(2.1, 0, 0.68), Vector3(1.0, 0, 4.1), Vector3(0.32, 0, 5.55), Vector3(0.22, 0, 6.8), Vector3(-1.16, 0, 6.82)]
@@ -404,6 +404,7 @@ func action(s, i, actor = 1):
 		return "Lichterketten montiert"
 	if i in [0,1] and s.jobs[i]<=0 and s.on_tray[i]:
 		s.on_tray[i]=false
+		s.tray_count[i]=0
 		return "Tassen abgestellt · Vorrat bleibt heiß"
 	if i < 4: return brew(s, i)
 	if i == 4: return sell(s, false)
