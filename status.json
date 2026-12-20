@@ -1,6 +1,41 @@
 {
- "refs": [],
+ "refs": [
+  {
+   "ref": "refs/heads/team/interface"
+  },
+  {
+   "ref": "refs/heads/team/spielsystem"
+  }
+ ],
  "runs": [
+  {
+   "id": 50673424865,
+   "run_number": 621,
+   "head_branch": "team/spielsystem",
+   "head_sha": "681110fc3eacbb811a58477d9348e482ecab183f",
+   "display_title": "Merge pull request #168 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T20:04:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50673420591,
+   "run_number": 620,
+   "head_branch": "team/interface",
+   "head_sha": "681110fc3eacbb811a58477d9348e482ecab183f",
+   "display_title": "Merge pull request #168 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T20:04:31Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50673096950,
    "run_number": 619,
@@ -582,51 +617,7 @@
     "expires_at": "2027-01-19T19:47:18Z",
     "created_at": "2026-12-20T19:47:22Z"
    }
-  },
-  {
-   "id": 50671402258,
-   "run_number": 597,
-   "head_branch": "team/interface",
-   "head_sha": "536d4b433db53339a3a9acce568dbdfc2b00340d",
-   "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
-   "created_at": "2026-12-20T19:45:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.192",
-   "combined": true,
-   "file": {
-    "id": 17384770544,
-    "size_in_bytes": 45630247,
-    "expires_at": "2027-01-19T19:47:11Z",
-    "created_at": "2026-12-20T19:47:15Z"
-   }
-  },
-  {
-   "id": 50671402258,
-   "run_number": 597,
-   "head_branch": "team/interface",
-   "head_sha": "536d4b433db53339a3a9acce568dbdfc2b00340d",
-   "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
-   "created_at": "2026-12-20T19:45:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.192",
-   "combined": false,
-   "file": {
-    "id": 17383514261,
-    "size_in_bytes": 45614113,
-    "expires_at": "2027-01-19T19:45:42Z",
-    "created_at": "2026-12-20T19:45:45Z"
-   }
   }
  ],
- "at": 1797797017796
+ "at": 1797797083385
 }
