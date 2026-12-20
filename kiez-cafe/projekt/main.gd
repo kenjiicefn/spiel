@@ -49,6 +49,8 @@ func on_work_side(p,hot=false):
 	return p.y>=-4.7 and p.y< -1.53
 
 func refresh_stations():
+	var delta=state.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]-Vector2(-.4,-1)
+	for i in [3,4]: POINTS[i]=FRONT[i]+delta
 	POINTS[2]=city.station_point(FRONT[2])
 	grill_point=city.station_point(team.tools3d.GRILL)
 
