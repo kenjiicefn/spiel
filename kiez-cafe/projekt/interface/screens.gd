@@ -1342,7 +1342,10 @@ func furniture_store():
 		var locked=i==14 and P.rank(s)<g.Lounge.LEVEL
 		var y=204+row*71
 		var amount=b.count(s,i)
-		txt(b.title(i),100,y,315,55,21)
+		if i>=26 and ResourceLoader.exists("res://spielsystem/werkstatt.gd"):
+			txt(b.title(i),100,y,315,31,20)
+			txt(load("res://spielsystem/werkstatt.gd").EFFECTS[i-26],100,y+30,315,24,16,GREEN)
+		else: txt(b.title(i),100,y,315,55,21)
 		var limit=b.limit(s)
 		txt("%d / %d"%[amount,limit],417,y,81,55,20,SOFT)
 		btn("Ab Level 30" if locked else "Kaufen   ·   %d €"%b.price(i),510,y,245,54,g.team_buy.bind(i),GREEN,18,locked or !g.can_manage(1) or amount>=limit or s.money<b.price(i))
