@@ -33,12 +33,42 @@
    "head_sha": "8aa9da3c611f49e29753b38fbe944009cef1fdac",
    "display_title": "Merge pull request #178 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T22:39:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.302",
+   "combined": true,
+   "file": {
+    "id": 17391688088,
+    "size_in_bytes": 67538278,
+    "expires_at": "2027-01-19T22:41:47Z",
+    "created_at": "2026-12-20T22:41:52Z"
+   }
+  },
+  {
+   "id": 50689812210,
+   "run_number": 707,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8aa9da3c611f49e29753b38fbe944009cef1fdac",
+   "display_title": "Merge pull request #178 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T22:39:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.302",
+   "combined": false,
+   "file": {
+    "id": 17391562802,
+    "size_in_bytes": 67537834,
+    "expires_at": "2027-01-19T22:40:46Z",
+    "created_at": "2026-12-20T22:40:51Z"
+   }
   },
   {
    "id": 50689806372,
@@ -695,29 +725,7 @@
     "expires_at": "2027-01-19T22:02:13Z",
     "created_at": "2026-12-20T22:02:19Z"
    }
-  },
-  {
-   "id": 50685733922,
-   "run_number": 683,
-   "head_branch": "team/kern",
-   "head_sha": "ef84e00b3c2b5eb178db4d6c06045d4bb3fa93e9",
-   "display_title": "Scanner separat freigeben, Büro und Kameras im Koop bedienen",
-   "created_at": "2026-12-20T22:01:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.278",
-   "combined": true,
-   "file": {
-    "id": 17390002680,
-    "size_in_bytes": 65635999,
-    "expires_at": "2027-01-19T22:02:33Z",
-    "created_at": "2026-12-20T22:02:37Z"
-   }
   }
  ],
- "at": 1797806484223
+ "at": 1797806532536
 }
