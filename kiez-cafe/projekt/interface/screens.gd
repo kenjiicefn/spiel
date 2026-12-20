@@ -110,7 +110,15 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
-	return str([s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+var winter_tab=0
+var winter_role=0
+func winter_select(i,r):
+	winter_tab=i
+	if r>=0: winter_role=r
+	if g.page=="winter": refresh()
+	else: g.menu("winter")
+
 var selected_machine=0
 var site_message=""
 func refresh():
@@ -127,6 +135,10 @@ func refresh():
 		return
 	if name in ["admin","coffee","oven","pay","abschluss"]:
 		counter_page(name)
+		return
+	if name=="winter":
+		shell("team")
+		preload("res://interface/winterbuero.gd").page(self)
 		return
 	if name=="stellplan":
 		g.Ausbau.positions(self)
@@ -244,6 +256,7 @@ func supply():
 	if s.time >= s.arrival: return name + " liegt vor der Tür"
 	return name + " in %d s" % ceili(s.arrival - s.time)
 func overview():
+	btn("Winterkarte & Kassen",793,148,308,46,winter_select.bind(4,-1),GOLD,18)
 	var s = g.state
 	header("Schicht %02d   /   %d von 10 Gästen" % [s.shift, s.daily], "Nach zehn Verkäufen erhältst du einen Bonus. Persönlicher Service bringt zusätzliches Trinkgeld.")
 	btn("Laden schließen" if s.open else ("Nächster Tag" if s.minute>=1200 else "Laden öffnen"), 1126, 151, 224, 45, g.send.bind(11), GREEN if !s.open else "e2ebe3")
@@ -350,6 +363,7 @@ func purchase():
 		btn("Bestellen   ·   %d €"%total[1],942,546,378,54,g.checkout,GOLD,19,total[1]<=0 or s.money<total[1])
 	btn("Warenkorb leeren",942,617,378,44,empty_cart,"285449",17)
 func personnel():
+	btn("Bewerber & Schichten",1034,146,304,47,winter_select.bind(0,-1),GOLD,18)
 	var s = g.state
 	header("Dein Team","Vor der Einstellung die Sterne anklicken. Jede Stufe erhöht das Tempo und kostet einmalig 20 € mehr.")
 	for i in 4:
@@ -374,6 +388,7 @@ func personnel():
 		if !hired and s.day<day: caption="Ab Tag %d"%day
 		btn(caption,x+18,615,265,57,g.send.bind(18+i if i<3 else 230),GREEN,18,!g.host or (i==3 and !s.has("care")) or (!hired and (s.money<price or s.day<day)))
 func expansion():
+	btn("Neue Räume & Geräte",1013,201,326,40,winter_select.bind(2,-1),GREEN,16)
 	tab("Kellerbad",336,150,129,46,"bath",INK)
 	var tv=g.state.menu_tv
 	btn("Menü-TV aktiv" if tv else "Menü-TV  ·  320 €",476,150,268,46,preload("res://laden/speisekarte.gd").buy.bind(g),GREEN,18,tv or !g.host or g.state.money<320)
@@ -485,7 +500,7 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page=="desktop" or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["desktop","winter"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
