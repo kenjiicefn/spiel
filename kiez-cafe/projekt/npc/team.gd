@@ -59,7 +59,7 @@ func _ready():
 	line.add_child(grill)
 	for n in [parcel, carry, vip]: add_child(n)
 	add_child(driver)
-	driver.build(18)
+	driver.build(18,16)
 	driver.fabric.set_shader_parameter("coat", Color("d8943b"))
 	add_child(held)
 	add_child(courier_box)
@@ -73,26 +73,18 @@ func _ready():
 	for i in 3:
 		var actor = Human.new()
 		add_child(actor)
-		actor.build([8, 5, 10][i])
+		actor.build([8, 5, 10][i],12+i)
 		var h = 1.0 if i != 1 else 0.92
-		preload("res://npc/schuerze.gd").fit(actor,h)
+		# Apron, straps and rivets are part of the imported uniform.
 		var apron=Craft.new(actor,true)
-		var pocket=Vector3(0,1.005*h,.173)
-		apron.box(pocket,Vector3(.251,.133*h,.02),"21594e")
-		apron.box(pocket+Vector3.UP*.059*h,Vector3(.258,.015,.029),"aa6f3a")
-		for side in [-1,1]:
-			apron.ball(pocket+Vector3(side*.111,.057*h,.017),Vector3.ONE*.012,"dbab63")
-			for k in 8:
-				apron.box(pocket+Vector3(side*.117,h*(-.053+k*.013),.011),Vector3(.003,.007,.002),"d9b685")
-		apron.rod(pocket+Vector3(.061,.01,0),pocket+Vector3(.067,.126,.002),.014,"242e31")
-		apron.rod(pocket+Vector3(.067,.105,.009),pocket+Vector3(.068,.135,.009),.007,"dbab63")
+		apron.box(Vector3(0,1.24*h,.19),Vector3(.144,.049,.008),"f8edd6")
 		apron.finish()
 		var tag=Label3D.new()
 		tag.text=["MIKA","NOA","SAM"][i]
 		tag.font=preload("res://fonts/nunito.ttf")
 		tag.font_size=64
 		tag.pixel_size=.00039
-		tag.position=Vector3(0,1.24*h,.192)
+		tag.position=Vector3(0,1.24*h,.196)
 		tag.outline_size=0
 		tag.modulate=Color("19322e")
 		actor.add_child(tag)
@@ -308,7 +300,7 @@ var mop=Node3D.new()
 var vacuum=Node3D.new()
 func setup_care():
 	add_child(jule)
-	jule.build(21)
+	jule.build(21,15)
 	jule.hide()
 	jule.fabric.set_shader_parameter("coat",Color("247b79"))
 	jule.add_child(vacuum)
