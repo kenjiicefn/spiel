@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50621664409,
+   "run_number": 265,
+   "head_branch": "team/npc",
+   "head_sha": "d8fc5d943965d04f8e3384d8541f6d38851ff3ef",
+   "display_title": "Tragen, Essen, Geschirr und animierte Mitarbeiterhände",
+   "created_at": "2026-12-20T11:53:58Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50621656126,
+   "run_number": 264,
+   "head_branch": "team/npc",
+   "head_sha": "d8fc5d943965d04f8e3384d8541f6d38851ff3ef",
+   "display_title": "Tragen, Essen, Geschirr und animierte Mitarbeiterhände",
+   "created_at": "2026-12-20T11:53:53Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50621654524,
+   "run_number": 263,
+   "head_branch": "team/kern",
+   "head_sha": "ad1d5152fbab2e66111cc11f5b2ae40a54de81a7",
+   "display_title": "Bedienpunkte und Tassenabholung an der vorderen Kaffeebar",
+   "created_at": "2026-12-20T11:53:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50621650675,
+   "run_number": 262,
+   "head_branch": "team/kern",
+   "head_sha": "ad1d5152fbab2e66111cc11f5b2ae40a54de81a7",
+   "display_title": "Küchenpass mit echter Übergabe und V für Scanner",
+   "created_at": "2026-12-20T11:53:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50620848024,
    "run_number": 261,
    "head_branch": "team/kern",
@@ -585,49 +641,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50619478340,
-   "run_number": 242,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "756035ba08ed81829aa848db6b1f976379375196",
-   "display_title": "Merge pull request #71 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-20T11:31:18Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50619464460,
-   "run_number": 241,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "feea3488d7b95756fe59e0f16c681176e96bf44f",
-   "display_title": "Merge pull request #70 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-20T11:31:10Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50619449110,
-   "run_number": 240,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "cb1840f1e2c24fcd713296fc712264f4a0f94c6a",
-   "display_title": "Merge pull request #69 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T11:31:02Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797767256201
+ "at": 1797767640752
 }
