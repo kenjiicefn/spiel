@@ -1,7 +1,7 @@
 extends RefCounted
 const W=preload("res://spielsystem/winter.gd")
 const SECTIONS=["Schichtplan","Spezialitäten","Technik & Räume","Vorräte","Kassen"]
-const INFO=["Zwei zusätzliche Plätze je Bereich. Der Einsatzlohn steigt mit der Qualifikation.","Rezept freischalten und an den Spezialitätenkassen anbieten.","Das Lager wächst nach hinten. Der Lesesalon liegt über der Küche.","Plätze pro Zutat · 60 im Café, 120 mit Regallager, 300 mit Lagerhalle. Lieferungen reservieren Platz.","Hier kannst du selbst bedienen oder die Schichtteams arbeiten lassen."]
+const INFO=["Zwei zusätzliche Plätze je Bereich. Der Einsatzlohn steigt mit der Qualifikation.","Rezept freischalten und an den Spezialitätenkassen anbieten.","Das Lager wächst nach hinten. Der Lesesalon liegt über der Küche.","Expresskauf · Reservierte Plätze sind für Lieferungen vorgemerkt. Gesamtpreis auf volle Euro aufgerundet.","Hier kannst du selbst bedienen oder die Schichtteams arbeiten lassen."]
 
 static func page(u):
 	var s=u.g.state
@@ -9,7 +9,7 @@ static func page(u):
 	var section=u.winter_tab
 	u.header(SECTIONS[section],INFO[section])
 	for i in SECTIONS.size():
-		u.btn(SECTIONS[i],94+i*253,247,241,46,u.winter_select.bind(i,-1),u.GREEN if i==section else u.PAPER,18)
+		u.btn(SECTIONS[i],94+i*253,247,241,46,u.winter_select.bind(i,-1),u.INK if i==section else u.PAPER,18)
 	match section:
 		0:
 			var r=u.winter_role
@@ -71,20 +71,7 @@ static func page(u):
 				if i==5 and !s.projects[1]: req="Galerie"
 				var owned=W.has(w,i)
 				u.btn("Eingerichtet" if owned else ("Benötigt "+req if req else "Kaufen   ·   %d €"%W.COST[i]),x+117,y+60,277,47,u.g.send.bind(330+i),u.GREEN,17,owned or req!="" or !u.g.host or s.money<W.COST[i])
-		3:
-			for i in 8:
-				var x=94+316*(i%4)
-				var y=313+196*int(i/4)
-				u.box(x,y,302,181,u.PAPER)
-				u.Preview.stock(u,i,x+10,y+8,92)
-				u.txt(W.ING[i],x+108,y+12,184,39,20)
-				var amount=W.quantity(s,i)
-				var cost=W.supply_price(s,i)
-				var reserved= s.cargo[i] if i<4 and s.shipment>=0 else 0
-				u.txt("%d / %d"%[W.count(s,i),W.capacity(s)]+("  ·  +%d"%reserved if reserved else ""),x+108,y+49,189,30,17,u.SOFT)
-				u.meter(x+108,y+85,174,u.GREEN,clampf(float(W.count(s,i)+reserved)/W.capacity(s),0.,1.))
-				var label="+%d   ·   %d €"%[amount,cost] if amount else ("Platz reserviert" if reserved else "Lager voll")
-				u.btn(label,x+17,y+111,268,49,u.g.send.bind(370+i),u.GREEN,18,!amount or !u.g.host or s.money<cost)
+		3: u.Office.supplies(u)
 		4:
 			for i in 3:
 				var x=94+422*i

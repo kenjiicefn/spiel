@@ -1,4 +1,5 @@
 extends Control
+const Office=preload("res://interface/buero.gd")
 const Preview=preload("res://interface/vorschau.gd")
 const P = preload("res://ausbau/progress.gd")
 var choice = -1
@@ -6,9 +7,9 @@ const B = preload("res://spielsystem/betrieb.gd")
 const F = preload("res://fonts/nunito.ttf")
 const SERIF=preload("res://fonts/serif.ttf")
 const INK = "122c29"
-const SOFT = "576e65"
+const SOFT = "52655f"
 const BG = "f3edde"
-const PAPER = "fffdf7"
+const PAPER = "ffffff"
 const GOLD = "f6bc75"
 const GREEN = "206750"
 const MINT = "b6dfc9"
@@ -72,7 +73,7 @@ func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 	a.text = t
 	a.add_theme_font_override("font", SERIF if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
 	a.add_theme_font_size_override("font_size", sz)
-	var light = color in [GOLD, MINT, BG, PAPER, "e2ebe3", "ede6d7"]
+	var light = color in ["ffffff","e4f0e9","edf1ef",GOLD, MINT, BG, PAPER, "e2ebe3", "ede6d7"]
 	for k in ["normal", "pressed", "hover", "disabled"]:
 		var tone = Color(color)
 		if k == "pressed": tone = tone.darkened(0.24)
@@ -81,6 +82,10 @@ func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 		if k == "disabled": tone = Color("eae8df")
 		a.add_theme_stylebox_override(k, style(tone, 6))
 		a.add_theme_color_override("font_" + ("" if k == "normal" else k + "_") + "color", Color("737b74" if k == "disabled" else (INK if light else PAPER)))
+	var focus_ring=style("00000000",7)
+	focus_ring.set_border_width_all(3)
+	focus_ring.border_color=Color("da812a")
+	a.add_theme_stylebox_override("focus",focus_ring)
 	a.focus_mode = Control.FOCUS_ALL if !off else Control.FOCUS_NONE
 	a.disabled = off
 	a.mouse_default_cursor_shape = CURSOR_ARROW if off else CURSOR_POINTING_HAND
@@ -122,12 +127,14 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
+	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.campaign,s.ad_today])
 	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[])])
 	if g.page=="wartung":
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
 		return str([s.day,s.minute>=1200,s.money,s.roster,s.duty,s.crew,s.care,s.sick,s.leave_until,s.contracts,s.strain,s.stars,s.morale])
 	return str([s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+var district=preload("res://interface/kiez.gd").new()
 var recipe_page=0
 func turn_recipes():
 	recipe_page=1-recipe_page
@@ -148,6 +155,11 @@ func refresh():
 	clear()
 	var name = g.page
 	if name == "": return
+	signature=key()
+	if name=="viertel" and g.state.has("district"):
+		shell("expand")
+		district.page(self)
+		return
 	if name=="security":
 		shell(name)
 		security()
@@ -158,7 +170,6 @@ func refresh():
 	if name=="home":
 		landing()
 		return
-	signature = key()
 	box(0, 0, 1440, 810, "0a1d1b73" if name != "home" else "051d1a23", 0)
 	if name in ["intro","graduation"]:
 		g.lesson.dialog(self,name=="graduation")
@@ -296,15 +307,7 @@ func front(name):
 			txt("WASD laufen   ·   Shift sprinten   ·   E benutzen\nM Cafébüro   ·   Tab Stadtplan   ·   Esc Pause", 92, 549, 442, 61, 17, MINT)
 			tab("Zurück", 92, 634, 428, 52, "pause" if g.playing else "home", GOLD)
 func shell(name):
-	box(56, 42, 1328, 715, "f4f4ec", 10)
-	box(56, 42, 1328, 84, "133c35", 9)
-	box(56, 90, 1328, 36, "133c35", 0)
-	btn("Büro",77,60,92,47,g.menu.bind("desktop"),"286554",18)
-	box(83,122,1274,2,"93c7aa",0)
-	for i in TABS.size():
-		btn(LABELS[i], 177 + i * 127, 60, 124, 47, g.menu.bind(TABS[i]), "327365" if name == TABS[i] else "133c35", 18)
-	txt("%d €" % g.state.money, 1070, 58, 200, 47, 26, MINT, 2)
-	btn("×", 1302, 59, 50, 48, g.resume, "2a4e43", 29)
+	Office.shell(self,name)
 func header(t, sub):
 	txt(t, 94, 144, 824, 52, 35)
 	txt(sub, 96, 198, 1220, 33, 19, SOFT)
@@ -375,68 +378,7 @@ func empty_cart():
 	cart.fill(0)
 	refresh()
 func purchase():
-	var s=g.state
-	var total=g.biz.quote(cart)
-	var fee=g.biz.delivery_fee(total[1]) if g.biz.has_method("delivery_fee") else 0
-	total[1]+=fee
-	txt("Einkauf",94,143,315,57,35)
-	for j in 3:
-		btn(["Sortiment","Vorratspakete","Warenkorb"][j],429+j*190,151,179,46,select_aisle.bind(j),INK if aisle==j else "e2ebe3",17)
-	if g.lesson.active: txt("Übung    /    Hausröstung mit + hinzufügen, dann rechts bestellen.",95,205,1080,35,18,GREEN)
-	else: txt("Bestand     ·     %d Bohnen      /      %d Milch      /      %d Teig      /      %d Käse"%s.pantry,95,205,1080,35,18,SOFT)
-	var ids=[[1,2,5,6],[0,3,4,7],[]][aisle]
-	if aisle==2:
-		for j in cart.size():
-			if cart[j]>0: ids.append(j)
-		if !ids.size(): txt("Noch keine Artikel ausgewählt",118,334,648,43,22,SOFT)
-	for k in ids.size():
-		var i=ids[k]
-		var item=B.PACKS[i].duplicate()
-		if s_management(): item[1]=g.biz.unit_price(i)
-		var x=94+k%2*405
-		var y=249+floori(k/2.)*(113 if aisle==2 else 225)
-		var short=aisle==2
-		box(x,y,391,104 if short else 210,PAPER)
-		box(x+15,y+16,8,27,["bd7547","774436","72a9b5","c89c53","306552","cca468","e9b23e","934535"][i],4)
-		txt(item[0],x+34,y+10,258,37,20)
-		txt("%d €"%item[1],x+277,y+10,97,37,21,GREEN,2)
-		if !short:
-			var parts=[]
-			for j in 4:
-				if item[2][j]: parts.append("%d %s"%[item[2][j],B.ING[j]])
-			Preview.stock(self,[0,0,1,2,3,2,3,1][i],x+14,y+48,89)
-			txt("  ·  ".join(parts),x+113,y+46,262,95,16,SOFT,0,true)
-		var by=y+(50 if short else 146)
-		if i==4 and !s.skills[6]:
-			tab("Großhandel freischalten",x+22,by,345,44,"board",GOLD)
-		else:
-			btn("−",x+21,by,53,43,change_cart.bind(i,-1),"e2ebe3",24,cart[i]==0)
-			txt(str(cart[i]),x+75,by,59,43,20,INK,1)
-			btn("+",x+136,by,54,43,change_cart.bind(i,1),GREEN,23,cart[i]>=9 or (g.lesson.active and (i!=1 or cart[i]>0)))
-			txt("%d €"%[item[1]*cart[i]],x+208,by,158,43,19,SOFT,2)
-	box(915,249,433,436,INK)
-	txt("Warenkorb",942,268,292,44,26,PAPER)
-	txt("%d €"%total[1],1190,268,129,44,26,GOLD,2)
-	for j in 4:
-		var expiry=0
-		for lot in s.get("lots",[[],[],[],[]])[j]:
-			if lot[0]<=s.day+1: expiry+=lot[1]
-		txt(B.ING[j]+(" · %d heute fällig"%expiry if expiry else ""),942,330+j*34,289,31,16,GOLD if expiry else MINT)
-		txt("+%d"%total[2][j],1168,330+j*34,147,31,18,PAPER,2)
-	if s_management() and !g.lesson.active:
-		btn(g.biz.M.SUPPLIERS[s.supplier]+" wechseln",1032,151,313,46,g.send.bind(400),GREEN,17,!g.host)
-		var event="Feiertag" if s.day%7==0 else ("Preiskampf" if s.day%5==0 else "Normalbetrieb")
-		txt(g.biz.M.SEASON[g.biz.M.season(s)]+" · "+event+(" · Min. 20 Stück" if s.supplier==1 else ""),909,206,437,32,15,SOFT,2)
-	var eta=g.biz.M.seconds(s) if s_management() else (6 if s.skills[7] else 12)
-	status=txt(supply() if s.shipment>=0 else ("In %d s   ·   %d € Lieferung inklusive"%[eta,fee] if fee else ("Frei ab 20 €   ·   sonst 2 €" if total[1]==0 and g.biz.has_method("delivery_fee") else "Lieferung in %d s   ·   frei Haus"%eta)),942,471,390,58,18,GOLD,0,true)
-	if s.shipment>=0:
-		btn("Route zum Lager" if g.carrying else "Zur Haustür",942,546,378,54,route.bind(14 if g.carrying else 12),GOLD)
-	elif g.biz.needs_help(s) if g.biz.has_method("needs_help") else (s.money<6 and g.biz.missing(s,g.wanted())>=0):
-		btn("Starthilfe",942,546,378,54,g.send.bind(26),GOLD)
-	else:
-		var fits=g.biz.fits(s,total[2])
-		btn("Bestellen   ·   %d €"%total[1] if fits else "Zu wenig Lagerplatz",942,546,378,54,g.checkout,GOLD,19,!fits or total[1]<=0 or s.money<total[1])
-	btn("Warenkorb leeren",942,617,378,44,empty_cart,"285449",17)
+	Office.purchase(self)
 func security():
 	var s=g.state
 	var level=s.get("security",0)
@@ -465,35 +407,7 @@ func security():
 	tab("Zum Team",1100,150,240,46,"team",INK)
 
 func personnel():
-	if g.biz.has_method("security_event"): tab("Sicherheit",783,146,238,47,"security",INK)
-	btn("Bewerber & Schichten",1034,146,304,47,winter_select.bind(0,-1),GOLD,18)
-	var s = g.state
-	header("Dein Team","Vor der Einstellung die Sterne anklicken. Jede Stufe erhöht das Tempo und kostet einmalig 20 € mehr.")
-	for i in 4:
-		var x=94+i*318
-		var m=B.TEAM[i] if i<3 else ["Jule","Reinigung",0,70,"Räumt Tische ab und reinigt den Boden. 1 € pro Einsatz, ab vier Sternen 2 €."]
-		var hired=s.crew[i] if i<3 else s.get("care",0)
-		var count=s.staff_tasks[i] if i<3 else s.get("care_count",0)
-		var stars=s.get("stars",[1,1,1,1])[i]
-		var price=m[3]+20*(stars-1)
-		var enabled=i==3 or s.skills[i]>0
-		var day=[2,4,7,1][i]
-		box(x,251,301,454,PAPER)
-		box(x+14,266,96,96,"e4eadf",16)
-		Preview.face(self,[8,5,10,21][i],x+14,266,96,i!=3)
-		txt(m[0],x+125,269,152,34,23)
-		txt(m[1],x+125,304,154,29,17,SOFT)
-		for j in 5: box(x+126+j*28,343,23,7,"c17d24" if j<stars else "d3d8d1",3)
-		btn("%d / 5   ·   Sterne"%stars,x+18,376,265,40,g.send.bind(231+i),GOLD,17,!personnel_access() or hired>0 or !s.has("stars"))
-		txt(m[4],x+18,419,268,90,16,INK,0,true)
-		txt(["Verfügbar" if enabled else "Noch gesperrt","Im Dienst","In Pause"][hired],x+18,509,265,38,20,GREEN)
-		txt("%d Einsätze"%count if hired else "%d € einmalig"%price,x+18,554,265,37,17,SOFT)
-		if !enabled:
-			tab("Zur Tafel",x+18,615,265,57,"board",GOLD)
-			continue
-		var caption=["Einstellen","Pause starten","Weiterarbeiten"][hired]
-		if !hired and s.day<day: caption="Ab Tag %d"%day
-		btn(caption,x+18,615,265,57,g.send.bind(18+i if i<3 else 230),GREEN,18,!personnel_access() or (i==3 and !s.has("care")) or (!hired and (s.money<price or s.day<day)))
+	Office.staff(self)
 func expansion():
 	btn("Neue Räume & Geräte",1013,201,326,40,winter_select.bind(2,-1),GREEN,16)
 	tab("Kellerbad",336,150,129,46,"bath",INK)
@@ -647,7 +561,7 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["desktop","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["desktop","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -816,6 +730,7 @@ func board():
 
 func projects():
 	var s=g.state
+	if s.has("district"): tab("Anfahrt & Werbung",800,150,285,46,"viertel",GREEN)
 	header("Projekte   /   %d Punkte"%P.points(s),"Jedes Projekt kostet einen Talentpunkt und den angegebenen Betrag. Jan lässt eine Portion für den Laden übrig.")
 	tab("Zur Tafel",1110,150,235,48,"board",GOLD)
 	for i in 6:
@@ -1063,7 +978,7 @@ func app_icon(i,x,y,d):
 	icon.texture=icons[i]
 	icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	place(icon,x,y,d,d)
+	return place(icon,x,y,d,d)
 
 func house_menu():
 	recipe_page=int(preload("res://spielsystem/winter.gd").MENU.size()>10)
@@ -1152,8 +1067,8 @@ func career():
 
 func desktop():
 	var s=g.state
-	var pine="133c35"
-	var fog="f4f4ec"
+	var pine="193932"
+	var fog="eff3f1"
 	box(37,30,1366,750,fog,24)
 	box(37,30,332,750,pine,24)
 	box(339,30,30,750,pine,0)
@@ -1361,7 +1276,10 @@ func counter_page(name):
 				lines[4]="Ausgaben inkl. Betrieb    −%d €"%r[2]
 				lines.append("Gegangen %d · Beschwerden %d · Kulanz %d € · Verderb %d"%[detail[0],detail[1],detail[2],detail[7]])
 				lines.append("Miete %d · Strom %d · Wasser %d · Zins %d · Tilgung %d · Projekte +%d €"%[detail[3],detail[4],detail[5],detail[6],s.get("last_instalment",0),detail[8]])
-			for i in lines.size(): txt(lines[i],380,202+i*30,670,30,21 if i==6 else 17,GREEN if i==6 else INK)
+			var ad=s.get("ad_result",[])
+			if ad.size()==5 and (ad[2] or ad[4]):
+				lines.append("Werbung · %d Gäste · %d Käufe · Kosten %d € · Netto %+d € · Anfahrt %d €"%[ad[0],ad[1],ad[2],ad[3]-ad[2],ad[4]])
+			for i in lines.size(): txt(lines[i],380,202+i*27,680,27,21 if i==6 else 16,GREEN if i==6 else INK)
 			var rater=s.get("last_reviews",[0])
 			box(378,481,680,113,INK,7)
 			if !rater[0]:
