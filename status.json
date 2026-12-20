@@ -33,12 +33,42 @@
    "head_sha": "cf2e58e6a0e04c1bc7979096e3023aa36a4861ac",
    "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
    "created_at": "2026-12-20T21:53:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.265",
+   "combined": true,
+   "file": {
+    "id": 17389263395,
+    "size_in_bytes": 65467396,
+    "expires_at": "2027-01-19T21:54:29Z",
+    "created_at": "2026-12-20T21:54:34Z"
+   }
+  },
+  {
+   "id": 50684909937,
+   "run_number": 670,
+   "head_branch": "team/kern",
+   "head_sha": "cf2e58e6a0e04c1bc7979096e3023aa36a4861ac",
+   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
+   "created_at": "2026-12-20T21:53:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.265",
+   "combined": false,
+   "file": {
+    "id": 17389023973,
+    "size_in_bytes": 63870766,
+    "expires_at": "2027-01-19T21:53:56Z",
+    "created_at": "2026-12-20T21:54:00Z"
+   }
   },
   {
    "id": 50684894745,
@@ -47,12 +77,20 @@
    "head_sha": "cf2e58e6a0e04c1bc7979096e3023aa36a4861ac",
    "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
    "created_at": "2026-12-20T21:53:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.264",
+   "combined": true,
+   "file": {
+    "id": 17389477920,
+    "size_in_bytes": 65467396,
+    "expires_at": "2027-01-19T21:54:19Z",
+    "created_at": "2026-12-20T21:54:24Z"
+   }
   },
   {
    "id": 50684887229,
@@ -61,12 +99,42 @@
    "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
    "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
    "created_at": "2026-12-20T21:53:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.263",
+   "combined": true,
+   "file": {
+    "id": 17389194566,
+    "size_in_bytes": 65467397,
+    "expires_at": "2027-01-19T21:54:25Z",
+    "created_at": "2026-12-20T21:54:30Z"
+   }
+  },
+  {
+   "id": 50684887229,
+   "run_number": 668,
+   "head_branch": "team/laden",
+   "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
+   "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
+   "created_at": "2026-12-20T21:53:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.263",
+   "combined": false,
+   "file": {
+    "id": 17390106388,
+    "size_in_bytes": 63870211,
+    "expires_at": "2027-01-19T21:53:41Z",
+    "created_at": "2026-12-20T21:53:46Z"
+   }
   },
   {
    "id": 50684877063,
@@ -471,5 +539,5 @@
    "common": true
   }
  ],
- "at": 1797803649389
+ "at": 1797803690745
 }
