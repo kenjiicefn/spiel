@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50659255910,
+   "run_number": 552,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4694548cb24606293c02d54819fa0fc371907b15",
+   "display_title": "Merge pull request #152 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T17:51:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50659231245,
    "run_number": 551,
    "head_branch": "team/kern",
@@ -47,7 +61,7 @@
    "head_sha": "97e79a1b148b2d4a955c314ecf9583628cf4655f",
    "display_title": "Sitzrichtung und Gäste-Bauaufträge mit Hostprüfung",
    "created_at": "2026-12-20T17:51:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -635,29 +649,7 @@
     "expires_at": "2027-01-19T17:43:55Z",
     "created_at": "2026-12-20T17:44:00Z"
    }
-  },
-  {
-   "id": 50658377299,
-   "run_number": 528,
-   "head_branch": "team/interface",
-   "head_sha": "701a352974b168dd196cd01e8a59a72b9d13c690",
-   "display_title": "Zwölf Spielstände, Löschen und Teamrechte",
-   "created_at": "2026-12-20T17:43:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.123",
-   "combined": true,
-   "file": {
-    "id": 17378723879,
-    "size_in_bytes": 45597068,
-    "expires_at": "2027-01-19T17:44:18Z",
-    "created_at": "2026-12-20T17:44:22Z"
-   }
   }
  ],
- "at": 1797789078964
+ "at": 1797789095192
 }
