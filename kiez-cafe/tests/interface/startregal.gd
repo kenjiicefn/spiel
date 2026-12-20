@@ -34,6 +34,7 @@ func run():
 	assert(g.state.extra.is_empty())
 	g.Service.admin(g)
 	g.menu("desktop")
+	g.menu("karriere")
 	g.screens.winter_select(1,-1)
 	if preload("res://spielsystem/winter.gd").MENU.size()>10:
 		g.screens.turn_recipes()

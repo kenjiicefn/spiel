@@ -154,6 +154,10 @@ func refresh():
 	if name in ["admin","coffee","oven","pay","abschluss"]:
 		counter_page(name)
 		return
+	if name=="karriere":
+		shell("desk")
+		career()
+		return
 	if name=="winter":
 		shell("team")
 		preload("res://interface/winterbuero.gd").page(self)
@@ -661,6 +665,7 @@ func _draw():
 		draw_style_box(style("55655f", 7), Rect2(522, 605, 396, 10))
 		draw_style_box(style(MINT, 5), Rect2(720, 605, 127, 10))
 		draw_circle(Vector2(522 + clampf(ratio, 0.0, 1.0) * 396, 610), 9, Color(GOLD))
+	complaint(s)
 	var mid = size * 0.5
 	draw_circle(mid, 3.8, Color("132d28aa"))
 	draw_circle(mid, 2.1, Color(PAPER))
@@ -978,6 +983,48 @@ func house_menu():
 	recipe_page=int(preload("res://spielsystem/winter.gd").MENU.size()>10)
 	winter_select(1,-1)
 
+func career():
+	var s=g.state
+	header("Meine Karriere","Deine Figur ist lokal gespeichert. Das Team sammelt Ziele und Pokale gemeinsam pro Café.")
+	var portrait=preload("res://interface/figur.gd").new()
+	portrait.load_profile()
+	portrait.close_up=true
+	portrait.angle=-.24
+	box(94,247,367,459,INK,16)
+	portrait.preview(self,105,260,345,306)
+	txt("LEVEL %d   /   100"%P.rank(s),116,576,315,33,18,GOLD,1)
+	txt(P.status(s),109,615,335,33,17,PAPER,1)
+	meter(121,663,312,MINT,P.fraction(s))
+	box(482,247,861,185,PAPER)
+	var wins=s.get("goal_wins",0)
+	txt("Schichtziele    /    Admin-Vorschau" if g.shot and s.get("mastery",0)==25 else "Schichtziele    /    %d geschafft"%wins,505,263,782,38,23)
+	var demo=g.shot and s.get("mastery",0)==25
+	for i in 3:
+		var limit=[1,5,15][i]
+		var x=506+i*272
+		var reached=demo or wins>=limit
+		box(x,316,252,66,INK if reached else BG,9)
+		txt(["Bronze","Silber","Gold"][i],x+16,321,125,52,19,GOLD if reached else INK)
+		txt("✓" if reached else "%d / %d"%[wins,limit],x+146,321,86,52,18,MINT if reached else GREEN,2)
+	txt("Der höchste Pokal steht neben dem Bürocomputer. Jedes fünfte Ziel bringt 50 XP.",507,389,807,30,16,SOFT)
+	box(482,449,861,257,PAPER)
+	var next="Nächstes Ziel    /    10 Gäste bedienen"
+	var hint="Die letzten Verkäufe der Schicht findest du unter Finanzen."
+	if g.biz.has_method("shift_goal"):
+		var goal=g.biz.shift_goal(s)
+		next=goal[0]+"   ·   %d / %d"%[goal[1],goal[2]]
+		hint="Geschafft! Das nächste Ziel beginnt mit der neuen Schicht." if goal[3] else [
+			"Bediene die Gäste selbst an der Kasse. Automatische Verkäufe zählen hier nicht.",
+			"Halte Kaffee und Gebäck bereit. Jede Bestellung innerhalb von 18 Sekunden zählt.",
+			"Verkaufe drei verschiedene Produkte. Doppelte Portionen zählen als eine Sorte.",
+			"Drücke beim Brühen im grünen Bereich nochmals E und verkaufe die Tasse."
+		][posmod(s.shift-1,4)]
+	txt(next,507,468,806,43,23,INK)
+	txt(hint,507,514,796,67,18,SOFT,0,true)
+	tab("Talente",507,619,249,58,"board",GREEN)
+	btn("Hauskarte",773,619,253,58,house_menu,INK,18)
+	tab("Projekte",1043,619,263,58,"projects",GOLD)
+
 func desktop():
 	var s=g.state
 	box(50,38,1340,732,"edf1f5",10)
@@ -989,11 +1036,11 @@ func desktop():
 	desk_time=txt("",830,54,300,42,18,PAPER,2)
 	update_time()
 	btn("Zurück ins Café",1153,53,204,45,g.resume,"304559",17)
-	txt("Schicht %02d   /   Level %d"%[s.shift,P.rank(s)],86,136,422,54,30,INK)
+	txt("Schicht %02d   /   Level %d"%[s.shift,P.rank(s)],86,136,347,54,28,INK)
 	if g.lesson.active:
 		txt("Probeschicht",704,143,212,37,18,GREEN,2)
 	else:
-		txt("Geöffnet" if s.open else "Geschlossen",517,144,177,37,18,GREEN if s.open else "9b441c",2)
+		tab("Meine Karriere",467,140,225,45,"karriere",INK)
 		btn("Laden schließen" if s.open else ("Nächster Tag" if s.minute>=1200 else "Laden öffnen"),718,140,202,45,g.send.bind(11),"e2ebe3" if s.open else GREEN,17)
 	var sections=["BETRIEB","ENTWICKLUNG","EINRICHTUNG & STADT"]
 	for group in 3:
@@ -1285,3 +1332,19 @@ func permissions():
 
 func personnel_access():
 	return g.host or (g.has_method("allowed_role") and g.allowed_role(g.multiplayer.get_unique_id(),2))
+
+func complaint(s):
+	var incident=s.get("table_incident",[])
+	if incident.size()!=2 or s.time>=incident[1]: return
+	var index=incident[0]
+	if index<0 or index>=g.guests.TABLES.size() or !g.guests.TABLES[index].is_finite(): return
+	var chair=g.guests.chair(index)
+	var point=g.Ausbau.world(chair)+Vector3.UP*1.72
+	var spot=Vector2(720,184)
+	if !g.cam.is_position_behind(point):
+		var screen=g.cam.unproject_position(point)
+		spot=Vector2(clampf(screen.x,253,1187),clampf(screen.y-60,196,576))
+	var panel=Rect2(spot-Vector2(222,39),Vector2(444,78))
+	draw_style_box(style("772f26f5",16),panel)
+	tag(panel.position.x+20,panel.position.y+7,410,31,"Hey! Runter von meinem Tisch!",PAPER,21)
+	tag(panel.position.x+20,panel.position.y+40,410,29,"Tisch %d   ·   Beschwerde   ·   1 von 5 Sternen"%(index+1),GOLD,16)

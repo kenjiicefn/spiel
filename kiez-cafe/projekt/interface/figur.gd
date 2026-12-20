@@ -71,29 +71,7 @@ func page(ui):
 	ui.box(56,42,1328,726,ui.BG,22)
 	ui.box(77,63,536,684,"173a39",18)
 	ui.txt("DEIN PROFIL     /     3D",108,83,400,40,17,ui.MINT)
-	var pane=SubViewportContainer.new()
-	ui.place(pane,88,128,514,528)
-	var view=SubViewport.new()
-	view.size=Vector2i(514,528)
-	view.transparent_bg=true
-	view.own_world_3d=true
-	view.msaa_3d=Viewport.MSAA_4X
-	pane.add_child(view)
-	model=make_model()
-	view.add_child(model)
-	var cam=Camera3D.new()
-	view.add_child(cam)
-	cam.projection=Camera3D.PROJECTION_ORTHOGONAL
-	cam.size=.77 if close_up else 2.16
-	var eye_height=(1.46 if MODELS[values[0]]%2 else 1.59)*model.scale.y
-	cam.position=Vector3(0,eye_height if close_up else .95,3)
-	cam.current=true
-	for i in 3:
-		var light=DirectionalLight3D.new()
-		light.rotation_degrees=Vector3(-32,[-37,58,158][i],0)
-		light.light_energy=[1.28,.65,.95][i]
-		light.light_color=Color(["fff0db","d6ecff","ffc987"][i])
-		view.add_child(light)
+	preview(ui,88,128,514,528)
 	ui.btn("↶",109,672,77,50,choose.bind(ui,-1,-1),ui.GREEN,25)
 	ui.btn("Ganzkörper" if close_up else "Nahansicht",201,672,286,50,choose.bind(ui,-2,0),ui.MINT)
 	ui.btn("↷",502,672,77,50,choose.bind(ui,-1,1),ui.GREEN,25)
@@ -114,3 +92,29 @@ func page(ui):
 	ui.txt(error if error else "Lokales Profil · Im Koop sehen andere noch die Standardfigur.",659,627,695,36,17,ui.SOFT)
 	ui.tab("Verwerfen",659,681,244,54,"home","e2ebe3")
 	ui.btn("Profil speichern",919,681,415,54,confirm.bind(ui),ui.GREEN,20)
+
+func preview(ui,x,y,width,height):
+	var pane=SubViewportContainer.new()
+	ui.place(pane,x,y,width,height)
+	var view=SubViewport.new()
+	view.size=Vector2i(width,height)
+	view.transparent_bg=true
+	view.own_world_3d=true
+	view.render_target_update_mode=SubViewport.UPDATE_ONCE
+	view.msaa_3d=Viewport.MSAA_4X
+	pane.add_child(view)
+	model=make_model()
+	view.add_child(model)
+	var cam=Camera3D.new()
+	view.add_child(cam)
+	cam.projection=Camera3D.PROJECTION_ORTHOGONAL
+	cam.size=.77 if close_up else 2.16
+	var eye_height=(1.46 if MODELS[values[0]]%2 else 1.59)*model.scale.y
+	cam.position=Vector3(0,eye_height if close_up else .95,3)
+	cam.current=true
+	for i in 3:
+		var light=DirectionalLight3D.new()
+		light.rotation_degrees=Vector3(-32,[-37,58,158][i],0)
+		light.light_energy=[1.28,.65,.95][i]
+		light.light_color=Color(["fff0db","d6ecff","ffc987"][i])
+		view.add_child(light)
