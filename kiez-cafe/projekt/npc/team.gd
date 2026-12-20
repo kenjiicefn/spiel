@@ -165,7 +165,7 @@ func update(s, b, dt, w):
 		bars[j].scale.x = maxf(0.01, s.jobs[j] / ((2.0 if j < 2 else 4.0) * (0.5 if s.fast else 1.0)))
 	for i in 3:
 		var a = staff[i]
-		var active = s.crew[i] == 1
+		var active = s.crew[i] == 1 and (!s.has("duty") or s.duty[i])
 		var goal = Vector3( - 0.59, 0, -1.92)
 		var angle = 0.0
 		if i==0:
@@ -294,7 +294,7 @@ func setup_care():
 	c.finish()
 
 func update_care(s,dt):
-	jule.visible=s.get("care",0)==1
+	jule.visible=s.get("care",0)==1 and (!s.has("duty") or s.duty[3])
 	if !jule.visible: return
 	var p=s.care_pos
 	jule.position=Vector3(p.x,0,p.y)
