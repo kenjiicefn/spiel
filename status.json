@@ -29,7 +29,7 @@
    "head_sha": "8b74e77bde01c0a5ee1afb4310444bb6eaa33090",
    "display_title": "Ausgangsscanner mit Alarmprotokoll, Wachschutz und Admin-Ausstattung",
    "created_at": "2026-12-20T20:05:20Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -625,5 +625,5 @@
    }
   }
  ],
- "at": 1797797134444
+ "at": 1797797148004
 }
