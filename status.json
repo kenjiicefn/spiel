@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50624774901,
+   "run_number": 316,
+   "head_branch": "team/ausbau",
+   "head_sha": "023d1d52a07055abeb3b034f9e4bbc5b11f97319",
+   "display_title": "Robert ins Regallager versetzen",
+   "created_at": "2026-12-20T12:24:40Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624770020,
+   "run_number": 315,
+   "head_branch": "team/ausbau",
+   "head_sha": "023d1d52a07055abeb3b034f9e4bbc5b11f97319",
+   "display_title": "Robert rechts im Regallager parken und beide Lagerwege testen",
+   "created_at": "2026-12-20T12:24:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50624698163,
    "run_number": 314,
    "head_branch": "team/kern",
@@ -47,7 +75,7 @@
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:23:52Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -117,12 +145,19 @@
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:23:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17366015136,
+    "size_in_bytes": 45478429,
+    "expires_at": "2027-01-19T12:24:36Z",
+    "created_at": "2026-12-20T12:24:39Z"
+   }
   },
   {
    "id": 50624680929,
@@ -529,49 +564,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50622279356,
-   "run_number": 292,
-   "head_branch": "team/interface",
-   "head_sha": "0776d481286681401033d5a258149b4ce3bb0f1e",
-   "display_title": "Beförderung und Vertragsverwaltung im Schichtplan",
-   "created_at": "2026-12-20T12:00:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364696276,
-    "size_in_bytes": 45474173,
-    "expires_at": "2027-01-19T12:02:12Z",
-    "created_at": "2026-12-20T12:02:15Z"
-   }
-  },
-  {
-   "id": 50622279356,
-   "run_number": 292,
-   "head_branch": "team/interface",
-   "head_sha": "0776d481286681401033d5a258149b4ce3bb0f1e",
-   "display_title": "Beförderung und Vertragsverwaltung im Schichtplan",
-   "created_at": "2026-12-20T12:00:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364990546,
-    "size_in_bytes": 45470835,
-    "expires_at": "2027-01-19T12:01:19Z",
-    "created_at": "2026-12-20T12:01:23Z"
-   }
   }
  ],
- "at": 1797769448439
+ "at": 1797769488317
 }
