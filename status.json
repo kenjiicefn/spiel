@@ -27,18 +27,88 @@
  ],
  "runs": [
   {
-   "id": 50614388496,
-   "run_number": 203,
+   "id": 50614483271,
+   "run_number": 206,
+   "head_branch": "team/kern",
+   "head_sha": "0652dee0dc2e121994b224b9e2b7a1aebc16f524",
+   "display_title": "Augen, Atmung und Oberflächen in der 3D-Ansicht verfeinern",
+   "created_at": "2026-12-20T10:39:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50614479099,
+   "run_number": 205,
    "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "35ac7b6fb0fb67ca0e189f5e0c7fb5bcc224ac21",
-   "display_title": "Merge pull request #60 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T10:38:17Z",
+   "head_sha": "8924493b8a68b941f8161127e471cd3c35c1d9a7",
+   "display_title": "Merge pull request #61 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T10:39:17Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": true
+  },
+  {
+   "id": 50614478979,
+   "run_number": 204,
+   "head_branch": "team/kern",
+   "head_sha": "0652dee0dc2e121994b224b9e2b7a1aebc16f524",
+   "display_title": "Augen, Atmung und Oberflächen in der 3D-Ansicht verfeinern",
+   "created_at": "2026-12-20T10:39:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50614388496,
+   "run_number": 203,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "35ac7b6fb0fb67ca0e189f5e0c7fb5bcc224ac21",
+   "display_title": "Merge pull request #60 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T10:38:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17360918959,
+    "size_in_bytes": 45416392,
+    "expires_at": "2027-01-19T10:39:30Z",
+    "created_at": "2026-12-20T10:39:35Z"
+   }
+  },
+  {
+   "id": 50614388496,
+   "run_number": 203,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "35ac7b6fb0fb67ca0e189f5e0c7fb5bcc224ac21",
+   "display_title": "Merge pull request #60 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T10:38:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17361685774,
+    "size_in_bytes": 45413692,
+    "expires_at": "2027-01-19T10:38:55Z",
+    "created_at": "2026-12-20T10:39:00Z"
+   }
   },
   {
    "id": 50614357904,
@@ -676,133 +746,7 @@
     "expires_at": "2027-01-19T10:24:05Z",
     "created_at": "2026-12-20T10:24:09Z"
    }
-  },
-  {
-   "id": 50612959756,
-   "run_number": 182,
-   "head_branch": "team/ausbau",
-   "head_sha": "cceb3b5652fcf08b81509fecad97191ee0301e46",
-   "display_title": "Gang vor der Lagerhalle freihalten und Spezialitäten an den neuen Kas…",
-   "created_at": "2026-12-20T10:23:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360304917,
-    "size_in_bytes": 45406720,
-    "expires_at": "2027-01-19T10:24:25Z",
-    "created_at": "2026-12-20T10:24:29Z"
-   }
-  },
-  {
-   "id": 50612924821,
-   "run_number": 181,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "9e55d7e38526aa5baa5d116173517c7424915e49",
-   "display_title": "Merge pull request #54 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-20T10:22:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17361190580,
-    "size_in_bytes": 45404747,
-    "expires_at": "2027-01-19T10:24:04Z",
-    "created_at": "2026-12-20T10:24:08Z"
-   }
-  },
-  {
-   "id": 50612924821,
-   "run_number": 181,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "9e55d7e38526aa5baa5d116173517c7424915e49",
-   "display_title": "Merge pull request #54 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-20T10:22:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17361215080,
-    "size_in_bytes": 45403340,
-    "expires_at": "2027-01-19T10:23:33Z",
-    "created_at": "2026-12-20T10:23:36Z"
-   }
-  },
-  {
-   "id": 50612916556,
-   "run_number": 180,
-   "head_branch": "team/kern",
-   "head_sha": "7570ba67c14a6f1f1110308909edae92482ddd75",
-   "display_title": "Sitzplätze, Kühlung und Kassen im Lesesalon bedienbar machen",
-   "created_at": "2026-12-20T10:22:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17361325012,
-    "size_in_bytes": 45404747,
-    "expires_at": "2027-01-19T10:23:59Z",
-    "created_at": "2026-12-20T10:24:03Z"
-   }
-  },
-  {
-   "id": 50612916556,
-   "run_number": 180,
-   "head_branch": "team/kern",
-   "head_sha": "7570ba67c14a6f1f1110308909edae92482ddd75",
-   "display_title": "Sitzplätze, Kühlung und Kassen im Lesesalon bedienbar machen",
-   "created_at": "2026-12-20T10:22:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17361225291,
-    "size_in_bytes": 45401365,
-    "expires_at": "2027-01-19T10:23:57Z",
-    "created_at": "2026-12-20T10:24:01Z"
-   }
-  },
-  {
-   "id": 50612912465,
-   "run_number": 179,
-   "head_branch": "team/kern",
-   "head_sha": "7570ba67c14a6f1f1110308909edae92482ddd75",
-   "display_title": "Sitzplätze, Kühlung und Kassen im Lesesalon bedienbar machen",
-   "created_at": "2026-12-20T10:22:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17361046011,
-    "size_in_bytes": 45404747,
-    "expires_at": "2027-01-19T10:24:03Z",
-    "created_at": "2026-12-20T10:24:07Z"
-   }
   }
  ],
- "at": 1797763157961
+ "at": 1797763183486
 }
