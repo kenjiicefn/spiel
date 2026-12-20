@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50624836620,
+   "run_number": 317,
+   "head_branch": "team/npc",
+   "head_sha": "2069881b53a59688a6413db18856e36f98fd7e78",
+   "display_title": "Besetzte Spielerstühle bei der Gästeverteilung überspringen",
+   "created_at": "2026-12-20T12:25:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50624774901,
    "run_number": 316,
    "head_branch": "team/ausbau",
@@ -61,12 +75,19 @@
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:23:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365691594,
+    "size_in_bytes": 45478434,
+    "expires_at": "2027-01-19T12:24:55Z",
+    "created_at": "2026-12-20T12:24:59Z"
+   }
   },
   {
    "id": 50624695257,
@@ -75,12 +96,19 @@
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:23:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365612225,
+    "size_in_bytes": 45478433,
+    "expires_at": "2027-01-19T12:25:04Z",
+    "created_at": "2026-12-20T12:25:07Z"
+   }
   },
   {
    "id": 50624692801,
@@ -145,12 +173,19 @@
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:23:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365074262,
+    "size_in_bytes": 45478432,
+    "expires_at": "2027-01-19T12:24:56Z",
+    "created_at": "2026-12-20T12:25:00Z"
+   }
   },
   {
    "id": 50624682095,
@@ -615,5 +650,5 @@
    "common": true
   }
  ],
- "at": 1797769503262
+ "at": 1797769518615
 }
