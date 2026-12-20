@@ -41,6 +41,8 @@ static func appeal(s):
 
 static func demand(s):
 	var capacity=4+4*int(s.level)+3*int(s.terrace)
+	for unit in s.extra:
+		if unit[1]!=null and unit[0] in [7,15,16,18]: capacity+=1
 	var busy=0
 	for t in s.tables:
 		if t>=0: busy+=1
@@ -48,7 +50,9 @@ static func demand(s):
 	for unit in s.extra:
 		if unit[0]==14 and unit[1]!=null: support+=1
 	if s.get("interior",0)&1: support+=1
-	var boost=minf(.12+.065*support,appeal(s)*.009)
+	var queue=int(s.get("parallel_item",-1)>=0)+s.get("kiosk_tail",[]).size()
+	var load=maxi(0,queue-support)
+	var boost=minf(.12+.065*support,appeal(s)*.009)-.085*load
 	if busy>=capacity: return 1.35
 	if busy>=capacity-1: boost=minf(0.,boost)
 	return clampf(1.-boost,.57,1.3)
@@ -108,7 +112,7 @@ static func schedule(s):
 	var group=s.campaign[1]
 	var peak=group==0 or (group==1 and s.minute<690) or (group==2 and s.day%7 in [0,6])
 	var chance=(.49 if s.campaign[3]==90 else .26)* (1. if peak else .61)/(1.+.4*s.ad_repeats)
-	if randf()<chance and demand(s)<=1. and s.campaign[0] in Shop.available(s):
+	if s.get("parallel_item",-1)<0 and randf()<chance and demand(s)<=1. and s.campaign[0] in Shop.available(s):
 		s.requested=s.campaign[0]
 		s.arrive=s.time+maxf(5.,(s.arrive-s.time)*.55)
 		s.ad_visit=true
@@ -138,6 +142,8 @@ static func route(s):
 	var key=serial%12
 	var t=s.time
 	var origin=Vector2(-2.2 if serial%2 else 1.65,8.35)
+	if serial%4==2: origin=Vector2(-8.6,9.82)
+	if serial%4==3: origin=Vector2(12.6,9.82)
 	var bay=-1
 	var start=t
 	var period=60. if owns(s,6) else 90.
@@ -154,7 +160,7 @@ static func route(s):
 			s.parking_until[i]=t+71.
 			break
 	s.travel[key]=[origin,start,bay]
-	if bay>=0 or origin.y>10.:
+	if bay>=0 or origin.y>9.:
 		s.arrive=maxf(s.arrive,start+5.+(absf(origin.x)+origin.y-6.65)/1.7)
 
 static func leave(s):

@@ -90,6 +90,10 @@ static func close(s):
 	if s.get("settled",0)>=s.day: return
 	preload("res://spielsystem/viertel.gd").close(s)
 	Management.close(s)
+	s.guard_summary=[s.get("guard_wages",0),s.get("guard_reports",0)]
+	s.guard_active=false
+	s.guard_reports=0
+	s.guard_wages=0
 	s.last_reviews=s.reviews.duplicate()
 	s.reviews.fill(0)
 	s.parallel_item=-1

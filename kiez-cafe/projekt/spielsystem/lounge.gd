@@ -124,7 +124,7 @@ static func active(s,second=false):
 	return reverse
 
 static func second_till(s):
-	return bool(s.get("interior",0)&1) and (s.sold+s.get("lost",0))%2==1 and active(s).is_empty()
+	return s.get("express",[]).is_empty() and bool(s.get("interior",0)&1) and (s.sold+s.get("lost",0))%2==1 and active(s).is_empty()
 
 static func customer(entry):
 	return entry[1]+Vector2(0,.84).rotated(-entry[2]*PI/2.)
