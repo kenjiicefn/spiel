@@ -33,12 +33,42 @@
    "head_sha": "07b16add0ea16dc2068186b1bf5dff62d07add36",
    "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
    "created_at": "2026-12-20T21:55:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.271",
+   "combined": true,
+   "file": {
+    "id": 17389129063,
+    "size_in_bytes": 65468905,
+    "expires_at": "2027-01-19T21:56:46Z",
+    "created_at": "2026-12-20T21:56:50Z"
+   }
+  },
+  {
+   "id": 50685159172,
+   "run_number": 676,
+   "head_branch": "team/interface",
+   "head_sha": "07b16add0ea16dc2068186b1bf5dff62d07add36",
+   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
+   "created_at": "2026-12-20T21:55:38Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.271",
+   "combined": false,
+   "file": {
+    "id": 17389579337,
+    "size_in_bytes": 63870208,
+    "expires_at": "2027-01-19T21:56:21Z",
+    "created_at": "2026-12-20T21:56:25Z"
+   }
   },
   {
    "id": 50685155124,
@@ -47,12 +77,20 @@
    "head_sha": "07b16add0ea16dc2068186b1bf5dff62d07add36",
    "display_title": "Wirkung der Arbeitsplätze im Möbelhaus anzeigen",
    "created_at": "2026-12-20T21:55:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.270",
+   "combined": true,
+   "file": {
+    "id": 17389877212,
+    "size_in_bytes": 65468909,
+    "expires_at": "2027-01-19T21:56:50Z",
+    "created_at": "2026-12-20T21:56:54Z"
+   }
   },
   {
    "id": 50685138202,
@@ -61,12 +99,42 @@
    "head_sha": "aa40612fbd845cb4c713ed272e05ebdb6f6be10d",
    "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
    "created_at": "2026-12-20T21:55:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.269",
+   "combined": true,
+   "file": {
+    "id": 17390175814,
+    "size_in_bytes": 65468911,
+    "expires_at": "2027-01-19T21:56:44Z",
+    "created_at": "2026-12-20T21:56:49Z"
+   }
+  },
+  {
+   "id": 50685138202,
+   "run_number": 674,
+   "head_branch": "team/stadt",
+   "head_sha": "aa40612fbd845cb4c713ed272e05ebdb6f6be10d",
+   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
+   "created_at": "2026-12-20T21:55:26Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.269",
+   "combined": false,
+   "file": {
+    "id": 17390245351,
+    "size_in_bytes": 64448849,
+    "expires_at": "2027-01-19T21:56:03Z",
+    "created_at": "2026-12-20T21:56:06Z"
+   }
   },
   {
    "id": 50685132713,
@@ -595,29 +663,7 @@
     "expires_at": "2027-01-19T20:42:23Z",
     "created_at": "2026-12-20T20:42:27Z"
    }
-  },
-  {
-   "id": 50677321320,
-   "run_number": 652,
-   "head_branch": "team/interface",
-   "head_sha": "3c946f517094cdfa0097d546fca67536048e7b97",
-   "display_title": "Figureneditor mit Blender-Avataren, Team-Porträts und acht 3D-Zutaten…",
-   "created_at": "2026-12-20T20:41:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.247",
-   "combined": true,
-   "file": {
-    "id": 17386198368,
-    "size_in_bytes": 63870316,
-    "expires_at": "2027-01-19T20:42:57Z",
-    "created_at": "2026-12-20T20:43:02Z"
-   }
   }
  ],
- "at": 1797803807907
+ "at": 1797803825177
 }
