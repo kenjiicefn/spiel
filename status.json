@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50651699826,
+   "run_number": 496,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ac70d89eecc63b4922667ed4f0e19e8b377acc10",
+   "display_title": "Merge pull request #132 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T16:40:39Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50651603455,
    "run_number": 495,
    "head_branch": "team/stadt",
    "head_sha": "f8191bb6071e1de6340042e7a231ab1c37dd88de",
    "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
    "created_at": "2026-12-20T16:39:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.90",
+   "combined": true,
+   "file": {
+    "id": 17376601084,
+    "size_in_bytes": 45579623,
+    "expires_at": "2027-01-19T16:40:59Z",
+    "created_at": "2026-12-20T16:41:02Z"
+   }
+  },
+  {
+   "id": 50651603455,
+   "run_number": 495,
+   "head_branch": "team/stadt",
+   "head_sha": "f8191bb6071e1de6340042e7a231ab1c37dd88de",
+   "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
+   "created_at": "2026-12-20T16:39:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.90",
+   "combined": false,
+   "file": {
+    "id": 17376880851,
+    "size_in_bytes": 45563463,
+    "expires_at": "2027-01-19T16:40:25Z",
+    "created_at": "2026-12-20T16:40:29Z"
+   }
   },
   {
    "id": 50651599962,
@@ -47,12 +91,20 @@
    "head_sha": "f8191bb6071e1de6340042e7a231ab1c37dd88de",
    "display_title": "Verkehrslücke für die Abfahrt der Linie 14 reservieren",
    "created_at": "2026-12-20T16:39:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.89",
+   "combined": true,
+   "file": {
+    "id": 17376780532,
+    "size_in_bytes": 45579628,
+    "expires_at": "2027-01-19T16:40:37Z",
+    "created_at": "2026-12-20T16:40:40Z"
+   }
   },
   {
    "id": 50651497723,
@@ -691,51 +743,7 @@
     "expires_at": "2027-01-19T16:26:41Z",
     "created_at": "2026-12-20T16:26:46Z"
    }
-  },
-  {
-   "id": 50645922317,
-   "run_number": 471,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e07340c177a3491e06c88a64a56001fe24558bfa",
-   "display_title": "Merge pull request #131 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T15:46:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.66",
-   "combined": true,
-   "file": {
-    "id": 17373708843,
-    "size_in_bytes": 45552265,
-    "expires_at": "2027-01-19T15:48:23Z",
-    "created_at": "2026-12-20T15:48:27Z"
-   }
-  },
-  {
-   "id": 50645922317,
-   "run_number": 471,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e07340c177a3491e06c88a64a56001fe24558bfa",
-   "display_title": "Merge pull request #131 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T15:46:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.66",
-   "combined": false,
-   "file": {
-    "id": 17374097271,
-    "size_in_bytes": 45552081,
-    "expires_at": "2027-01-19T15:47:33Z",
-    "created_at": "2026-12-20T15:47:36Z"
-   }
   }
  ],
- "at": 1797784824419
+ "at": 1797784867493
 }
