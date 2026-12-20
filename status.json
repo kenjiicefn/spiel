@@ -33,7 +33,7 @@
    "head_sha": "adaf6abc7f9e6dc79cb50e9ff861b927fa6e159f",
    "display_title": "Merge pull request #105 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T15:13:56Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -683,49 +683,7 @@
     "expires_at": "2027-01-19T14:34:10Z",
     "created_at": "2026-12-20T14:34:14Z"
    }
-  },
-  {
-   "id": 50637729139,
-   "run_number": 388,
-   "head_branch": "team/laden",
-   "head_sha": "e83cdd37e9800ba605c67008b6a93fdcc1da1b3b",
-   "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
-   "created_at": "2026-12-20T14:30:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370194908,
-    "size_in_bytes": 45508842,
-    "expires_at": "2027-01-19T14:31:30Z",
-    "created_at": "2026-12-20T14:31:33Z"
-   }
-  },
-  {
-   "id": 50637729139,
-   "run_number": 388,
-   "head_branch": "team/laden",
-   "head_sha": "e83cdd37e9800ba605c67008b6a93fdcc1da1b3b",
-   "display_title": "3D-Talenttafel mit Fortschritt und Meisterrängen",
-   "created_at": "2026-12-20T14:30:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17370757717,
-    "size_in_bytes": 45490693,
-    "expires_at": "2027-01-19T14:31:08Z",
-    "created_at": "2026-12-20T14:31:12Z"
-   }
   }
  ],
- "at": 1797779639794
+ "at": 1797779653656
 }
