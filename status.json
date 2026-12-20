@@ -33,7 +33,7 @@
    "head_sha": "908c6541ad85b819529b6a66923eb2f038272c58",
    "display_title": "Cafébüro mit Tagesübersicht und dynamischer Version",
    "created_at": "2026-12-20T15:16:52Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "c2a388e38cb0d36832c79ae57bb70f3b4800b419",
    "display_title": "Merge pull request #113 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T15:16:51Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "908c6541ad85b819529b6a66923eb2f038272c58",
    "display_title": "Büro mit übersichtlicher Schichtzentrale und klar getrennten Arbeitsb…",
    "created_at": "2026-12-20T15:16:49Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -665,51 +665,7 @@
     "expires_at": "2027-01-19T14:37:51Z",
     "created_at": "2026-12-20T14:37:54Z"
    }
-  },
-  {
-   "id": 50638224428,
-   "run_number": 394,
-   "head_branch": "team/spielsystem",
-   "head_sha": "65ffd59eb766b496ecb1ce8b329b5b3243149ad3",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:35:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17370249084,
-    "size_in_bytes": 45514632,
-    "expires_at": "2027-01-19T14:36:21Z",
-    "created_at": "2026-12-20T14:36:25Z"
-   }
-  },
-  {
-   "id": 50638224428,
-   "run_number": 394,
-   "head_branch": "team/spielsystem",
-   "head_sha": "65ffd59eb766b496ecb1ce8b329b5b3243149ad3",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:35:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": false,
-   "file": {
-    "id": 17371032318,
-    "size_in_bytes": 45492873,
-    "expires_at": "2027-01-19T14:36:01Z",
-    "created_at": "2026-12-20T14:36:05Z"
-   }
   }
  ],
- "at": 1797779815477
+ "at": 1797779831169
 }
