@@ -24,13 +24,55 @@
  ],
  "runs": [
   {
+   "id": 50673079723,
+   "run_number": 617,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4b47ee53e567aa24b66c2fc11a5727100c2e7262",
+   "display_title": "Merge pull request #163 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T20:01:22Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": true
+  },
+  {
+   "id": 50673068688,
+   "run_number": 616,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "905f3d929ab4eb8b4895f1e962d7a0fc00f9b143",
+   "display_title": "Merge pull request #166 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T20:01:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": true
+  },
+  {
+   "id": 50673059176,
+   "run_number": 615,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "370de016a682795ac8616163b6498f4afc868778",
+   "display_title": "Merge pull request #165 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T20:01:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": true
+  },
+  {
    "id": 50673049068,
    "run_number": 614,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "975041cb5673357a58a131d9a549ecb40e4b384c",
    "display_title": "Merge pull request #164 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T20:01:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -710,139 +752,7 @@
     "expires_at": "2027-01-19T19:43:44Z",
     "created_at": "2026-12-20T19:43:48Z"
    }
-  },
-  {
-   "id": 50671234667,
-   "run_number": 593,
-   "head_branch": "team/kern",
-   "head_sha": "fe3c0c93c8a19ebe8933212e674f6f98d3a2cf69",
-   "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
-   "created_at": "2026-12-20T19:43:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.188",
-   "combined": true,
-   "file": {
-    "id": 17383904235,
-    "size_in_bytes": 45630247,
-    "expires_at": "2027-01-19T19:45:07Z",
-    "created_at": "2026-12-20T19:45:11Z"
-   }
-  },
-  {
-   "id": 50671234667,
-   "run_number": 593,
-   "head_branch": "team/kern",
-   "head_sha": "fe3c0c93c8a19ebe8933212e674f6f98d3a2cf69",
-   "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
-   "created_at": "2026-12-20T19:43:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.188",
-   "combined": false,
-   "file": {
-    "id": 17383519763,
-    "size_in_bytes": 45615044,
-    "expires_at": "2027-01-19T19:43:37Z",
-    "created_at": "2026-12-20T19:43:40Z"
-   }
-  },
-  {
-   "id": 50671223955,
-   "run_number": 592,
-   "head_branch": "team/spielsystem",
-   "head_sha": "459204a04b40f34fcc5d828d6b9ef122a98b4bb1",
-   "display_title": "Kasse B mit eigenen Bons, Küchenaufträge für den Lift und Sicherheitsdienst",
-   "created_at": "2026-12-20T19:42:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.187",
-   "combined": true,
-   "file": {
-    "id": 17383842570,
-    "size_in_bytes": 45630247,
-    "expires_at": "2027-01-19T19:44:19Z",
-    "created_at": "2026-12-20T19:44:23Z"
-   }
-  },
-  {
-   "id": 50671223955,
-   "run_number": 592,
-   "head_branch": "team/spielsystem",
-   "head_sha": "459204a04b40f34fcc5d828d6b9ef122a98b4bb1",
-   "display_title": "Kasse B mit eigenen Bons, Küchenaufträge für den Lift und Sicherheitsdienst",
-   "created_at": "2026-12-20T19:42:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.187",
-   "combined": false,
-   "file": {
-    "id": 17383793400,
-    "size_in_bytes": 45619830,
-    "expires_at": "2027-01-19T19:43:44Z",
-    "created_at": "2026-12-20T19:43:48Z"
-   }
-  },
-  {
-   "id": 50671195004,
-   "run_number": 591,
-   "head_branch": "team/stadt",
-   "head_sha": "46af8eaaa855c501d0da223a11312d45ebb69b5d",
-   "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
-   "created_at": "2026-12-20T19:42:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.186",
-   "combined": true,
-   "file": {
-    "id": 17384023469,
-    "size_in_bytes": 45630248,
-    "expires_at": "2027-01-19T19:43:45Z",
-    "created_at": "2026-12-20T19:43:48Z"
-   }
-  },
-  {
-   "id": 50671193894,
-   "run_number": 590,
-   "head_branch": "team/interface",
-   "head_sha": "536d4b433db53339a3a9acce568dbdfc2b00340d",
-   "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
-   "created_at": "2026-12-20T19:42:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.185",
-   "combined": true,
-   "file": {
-    "id": 17384027641,
-    "size_in_bytes": 45630246,
-    "expires_at": "2027-01-19T19:43:43Z",
-    "created_at": "2026-12-20T19:43:46Z"
-   }
   }
  ],
- "at": 1797796871006
+ "at": 1797796886686
 }
