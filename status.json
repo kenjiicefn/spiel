@@ -47,12 +47,40 @@
    "head_sha": "cceb3b5652fcf08b81509fecad97191ee0301e46",
    "display_title": "Gang vor der Lagerhalle freihalten und Spezialitäten an den neuen Kassen servieren",
    "created_at": "2026-12-20T10:23:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360956647,
+    "size_in_bytes": 45406720,
+    "expires_at": "2027-01-19T10:24:41Z",
+    "created_at": "2026-12-20T10:24:46Z"
+   }
+  },
+  {
+   "id": 50612963154,
+   "run_number": 183,
+   "head_branch": "team/ausbau",
+   "head_sha": "cceb3b5652fcf08b81509fecad97191ee0301e46",
+   "display_title": "Gang vor der Lagerhalle freihalten und Spezialitäten an den neuen Kassen servieren",
+   "created_at": "2026-12-20T10:23:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17360691921,
+    "size_in_bytes": 45405075,
+    "expires_at": "2027-01-19T10:24:05Z",
+    "created_at": "2026-12-20T10:24:09Z"
+   }
   },
   {
    "id": 50612959756,
@@ -781,49 +809,7 @@
     "expires_at": "2027-01-19T10:16:51Z",
     "created_at": "2026-12-20T10:16:55Z"
    }
-  },
-  {
-   "id": 50612020396,
-   "run_number": 160,
-   "head_branch": "team/spielsystem",
-   "head_sha": "ec8afae2a129c10cb6faa43675fd0345de17d106",
-   "display_title": "Winterkarte, parallele Kassen und Bewerber für vier Schichtteams",
-   "created_at": "2026-12-20T10:13:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360451381,
-    "size_in_bytes": 45379165,
-    "expires_at": "2027-01-19T10:14:56Z",
-    "created_at": "2026-12-20T10:14:59Z"
-   }
-  },
-  {
-   "id": 50612020396,
-   "run_number": 160,
-   "head_branch": "team/spielsystem",
-   "head_sha": "ec8afae2a129c10cb6faa43675fd0345de17d106",
-   "display_title": "Winterkarte, parallele Kassen und Bewerber für vier Schichtteams",
-   "created_at": "2026-12-20T10:13:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17360830296,
-    "size_in_bytes": 45378723,
-    "expires_at": "2027-01-19T10:14:26Z",
-    "created_at": "2026-12-20T10:14:30Z"
-   }
   }
  ],
- "at": 1797762290148
+ "at": 1797762302204
 }
