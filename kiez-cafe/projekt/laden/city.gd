@@ -286,6 +286,8 @@ func allowed(p,clearance=0.):
 		for rect in extra_bounds:
 			if rect.has_point(p) and clearance<portable.get(rect,INF): return false
 		return true
+	if p.x>5.64 and p.x<11.1 and p.y< -9.95 and p.y> -14.45 and wing.get("office")!=null:
+		return wing.store.visible and wing.office.allowed(p)
 	if p.y<=-9.61 and p.x>0 and p.x<6: return wing.in_store(p)
 	if doors.blocked(p) or wing.blocked(p): return false
 	if p.x< -29 and !zones[0]: return false
@@ -300,8 +302,10 @@ func allowed(p,clearance=0.):
 	var team_wc=(p.x>6.31 and p.x<9.08 and p.y> -9.43 and p.y< -5.34) or (abs(p.x-6.)<.49 and abs(p.y+5.73)<.32)
 	if !(guest_wc or team_wc or main or market or lane or cafe or depot or doorway): return false
 	if abs(p.y - 6) < 0.28 and abs(p.x) > 0.78 and (p.x < 16.33 or p.x > 31.67): return false
+	if winterbar.lift.visible and absf(p.x-.68)<.57 and absf(p.y+5.65)<.52: return false
 	if dry_rack.visible and Build.inside(p-rack_center,Vector2(.615,1.94)): return false
-	if Build.inside(p-bar_center,Vector2(4.04,.67)): return false
+	if Build.inside(p-bar_center+Vector2(1.1,0),Vector2(2.94,.67)): return false
+	if Build.inside(p-b_center,Vector2(1.28,.67)): return false
 	for pot in pots:
 		if pot.visible and clearance<1.36 and p.distance_squared_to(Vector2(pot.position.x,pot.position.z))<.21: return false
 	for id in fixed_nodes:
@@ -411,7 +415,12 @@ func business(s, b, w, food, order_name, total):
 	till_two.visible=bool(s.get("interior",0)&1)
 	if till_two.visible:
 		var use_two=preload("res://spielsystem/lounge.gd").second_till(s)
-		for label in second_labels: label.text="KASSE B\n"+(screen if use_two else "FREI")
+		var b_screen=screen if use_two else "FREI"
+		var queue=s.get("express",[])
+		if !queue.is_empty():
+			var order=queue[0]
+			b_screen="B%03d · Schlange %d"%[order[0],queue.size()]+"\n"+food[order[1]]+" · %d €"%b.income(s,order[1])
+		for label in second_labels: label.text="KASSE B\n"+b_screen
 		if use_two: screen="KASSE A\nFREI"
 	if screen != last_guest:
 		# Both sides of the till show the same current basket.
@@ -489,34 +498,50 @@ func planter(point,factor):
 	pots.append(node)
 
 var service_bar=Node3D.new()
+var express_bar=Node3D.new()
+var b_center=Vector2(2.4,-1)
 var bar_center=Vector2(-.4,-1)
 var board_mount=Node3D.new()
 
 func assemble_counter():
 	add_child(service_bar)
+	add_child(express_bar)
 	var first=get_child_count()
 	var batch=g
 	var form=detail
 	g=preload("res://kern/crafts.gd").new(service_bar,true)
 	detail=preload("res://produkte/barista.gd").new(service_bar)
-	box( - 0.4, 0.51, -1, 7.6, 1, 0.86, "47312a")
-	for i in 76: box(-4.14 + i * 0.1, 0.5, - 0.553, 0.074, 0.94, 0.06, W)
-	detail.casing(Vector3(-.4,1,-1),Vector3(7.81,.086,1.02),.026,C,.03)
-	for h in [.11,.89]:
-		box(-.4,h,-.51,7.68,.016,.018,"cfa36a")
-	for i in 15:
-		var foot=-4.06+i*.515
-		g.rod(Vector3(foot,.145,-.521),Vector3(foot,.145,-.375),.027,"b49465")
-	g.rod(Vector3(-4.09,.145,-.375),Vector3(3.21,.145,-.375),.041,"b49465")
-	box( - 0.4, 0.94, - 0.506, 7.73, 0.023, 0.02, "ffb65c", true)
-	for x in [-.63,2.74]:
-		if x<0: Interior.checkout(g,x,-1)
-		desk.build(self,x)
+	for half in 2:
+		var x=-1.5 if half==0 else 2.4
+		var width=5.6 if half==0 else 2.2
+		var wood=g if half==0 else preload("res://kern/crafts.gd").new(express_bar,true)
+		var top=detail if half==0 else preload("res://produkte/barista.gd").new(express_bar)
+		wood.box(Vector3(x,.51,-1),Vector3(width-.08,1,.86),"47312a")
+		for i in int(width*10):
+			wood.box(Vector3(x-width*.5+.05+i*.1,.5,-.553),Vector3(.074,.94,.06),W)
+		top.casing(Vector3(x,1,-1),Vector3(width,.086,1.02),.026,C,.03)
+		for h in [.11,.89]: wood.box(Vector3(x,h,-.51),Vector3(width-.04,.016,.018),"cfa36a")
+		wood.box(Vector3(x,.064,-.55),Vector3(width-.04,.085,.065),"202a2a")
+		wood.box(Vector3(x,.94,-.506),Vector3(width-.04,.023,.02),"ffb65c",Vector3.ZERO,true)
+		var count=11 if half==0 else 4
+		for i in count:
+			var foot=x+width*((i+.5)/count-.5)
+			wood.rod(Vector3(foot,.145,-.521),Vector3(foot,.145,-.375),.027,"b49465")
+		wood.rod(Vector3(x-width*.5+.12,.145,-.375),Vector3(x+width*.5-.12,.145,-.375),.041,"b49465")
+		for side in [-1,1]:
+			for i in 9:
+				wood.box(Vector3(x+side*(width*.5-.03),.49,-1.4+i*.1),Vector3(.055,.9,.072),"93603c")
+		if half: wood.finish()
+	Interior.checkout(g,-.63,-1)
+	desk.build(self,-.63)
+	var start_b=get_child_count()
+	desk.build(self,2.74)
+	for child in get_children().slice(start_b): child.reparent(express_bar,false)
 	for j in 3:
 		box(-2.39, 1.06 + j * 0.24, -1, 2.28, 0.032, 0.69, K)
 	for x in [-3.5, -1.28]:
 		for z in [ - 0.69, -1.31]: pole(x, 1.3, z, 0.034, 0.51, K)
-	add_child(till_two)
+	express_bar.add_child(till_two)
 	till_two.position=Vector3(1.65,1.044,-1)
 	till_two.rotation.y=PI
 	var kiosk=preload("res://produkte/barista.gd").new(till_two)
@@ -575,6 +600,8 @@ func sync_fixed(s,guests):
 	var pos=plan.get(11,[Vector2(-.4,-1),0])
 	bar_center=pos[0]
 	service_bar.position=Vector3(bar_center.x+.4,0,bar_center.y+1)
+	b_center=plan.get(19,[bar_center+Vector2(2.8,0)])[0]
+	express_bar.position=Vector3(b_center.x-2.4,0,b_center.y+1)
 	var menu=plan.get(12,[Vector2(-.4,-4.47),0])
 	board_mount.position=Vector3(menu[0].x,2.88,menu[0].y)
 	board_mount.rotation.y=menu[1]*PI/2

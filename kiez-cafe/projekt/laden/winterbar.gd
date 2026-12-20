@@ -4,6 +4,8 @@ const Glass=preload("res://produkte/manufaktur.gd")
 const DARK="183333"
 const GOLD="dbab63"
 const MILK="fff0ce"
+var lift=Node3D.new()
+var ticket
 var old=Node3D.new()
 var bar=Node3D.new()
 var units=[]
@@ -11,6 +13,17 @@ var pastry=[]
 var recipe_mask=-1
 
 func build(city):
+	city.add_child(lift)
+	lift.position=Vector3(.68,0,-5.65)
+	var frame=Craft.new(lift,true)
+	frame.box(Vector3(0,1.61,0),Vector3(.7,3.22,.64),DARK)
+	frame.box(Vector3(.356,1.49,0),Vector3(.025,.85,.56),"101b21")
+	frame.box(Vector3(.405,1.067,0),Vector3(.19,.048,.64),"c6c6b7")
+	for edge in [-1,1]:
+		frame.box(Vector3(.39,1.51,.3*edge),Vector3(.044,.89,.032),GOLD)
+	frame.finish()
+	ticket=city.signpost("LIFT",1.07,2.1,-5.65,.075,PI/2)
+	ticket.reparent(lift,true)
 	city.add_child(old)
 	city.add_child(bar)
 	var first=city.get_child_count()
@@ -88,6 +101,12 @@ func build(city):
 
 func refresh(s):
 	var fit=s.get("winter",{}).get("fit",0)
+	lift.visible=bool(fit&32)
+	var queue=s.get("winter",{}).get("lift",[])
+	var title="LIFT"
+	if !queue.is_empty():
+		title="KASSE %d\n%s"%[queue[0][0]+1,"Transport" if queue[0][3] else "Küche"]
+	if ticket.text!=title: ticket.text=title
 	old.visible=!(fit&1)
 	bar.visible=!old.visible
 	for j in units.size(): units[j].visible=bool(fit&(1<<j))

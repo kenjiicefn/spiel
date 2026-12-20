@@ -8,14 +8,6 @@ const WHITE="fff5de"
 static func counter(c):
 	var a=c.g
 	var m=c.detail
-	# Recessed plinth, returns and delineated service zone.
-	for side in [-1,1]:
-		var x=-.4+3.81*side
-		for i in 9:
-			c.box(x,.49,-1.4+i*.1,.055,.9,.072,"93603c")
-		c.box(x,.93,-1,.064,.023,.93,GOLD)
-		c.box(x,.065,-1,.063,.078,.93,BLACK)
-	c.box(-.4,.064,-.55,7.63,.085,.065,BLACK)
 	# Serving trays and nested paper cups at the pickup point.
 	m.casing(Vector3(.48,1.055,-1.06),Vector3(.85,.024,.469),.011,BLACK,.08)
 	for i in 43:
