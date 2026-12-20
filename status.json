@@ -33,12 +33,40 @@
    "head_sha": "5f153c03382ccf682750dbd4190321e35c6453dd",
    "display_title": "Merge pull request #89 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:16:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17365660160,
+    "size_in_bytes": 45474174,
+    "expires_at": "2027-01-19T12:17:31Z",
+    "created_at": "2026-12-20T12:17:35Z"
+   }
+  },
+  {
+   "id": 50623902818,
+   "run_number": 296,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5f153c03382ccf682750dbd4190321e35c6453dd",
+   "display_title": "Merge pull request #89 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T12:16:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17365331238,
+    "size_in_bytes": 45473728,
+    "expires_at": "2027-01-19T12:16:52Z",
+    "created_at": "2026-12-20T12:16:55Z"
+   }
   },
   {
    "id": 50623896976,
@@ -47,8 +75,8 @@
    "head_sha": "4ddb6e7bf9e931143cd74d55777955f79bcec78f",
    "display_title": "Merge pull request #88 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T12:16:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -75,8 +103,8 @@
    "head_sha": "c0a909582802e1ee3297cfcec7395d4f762a0a06",
    "display_title": "Merge pull request #86 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T12:16:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -585,21 +613,7 @@
     "expires_at": "2027-01-19T11:57:44Z",
     "created_at": "2026-12-20T11:57:48Z"
    }
-  },
-  {
-   "id": 50621784671,
-   "run_number": 273,
-   "head_branch": "team/interface",
-   "head_sha": "9134ece6a17c831d760277d0d3a82e931922687a",
-   "display_title": "3D-Stadtplan mit Cafélogo, Einkauf und Scannerhilfe",
-   "created_at": "2026-12-20T11:55:13Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1797769041354
+ "at": 1797769081089
 }
