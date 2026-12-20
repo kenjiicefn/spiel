@@ -43,12 +43,40 @@
    "head_sha": "9afa3b65efcbed7dbb60d060d42adfe32ead39dc",
    "display_title": "Merge pull request #90 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T12:20:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17365636100,
+    "size_in_bytes": 45478025,
+    "expires_at": "2027-01-19T12:21:21Z",
+    "created_at": "2026-12-20T12:21:26Z"
+   }
+  },
+  {
+   "id": 50624306263,
+   "run_number": 301,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "9afa3b65efcbed7dbb60d060d42adfe32ead39dc",
+   "display_title": "Merge pull request #90 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T12:20:09Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17365321391,
+    "size_in_bytes": 45474978,
+    "expires_at": "2027-01-19T12:20:45Z",
+    "created_at": "2026-12-20T12:20:49Z"
+   }
   },
   {
    "id": 50624277549,
@@ -71,12 +99,19 @@
    "head_sha": "8cb229d43419e60cc0064e705b2b6b70bb807c0f",
    "display_title": "Betriebsleitung mit Wartungsübersicht und Urlaub im Schichtplan",
    "created_at": "2026-12-20T12:19:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365193048,
+    "size_in_bytes": 45478010,
+    "expires_at": "2027-01-19T12:21:36Z",
+    "created_at": "2026-12-20T12:21:40Z"
+   }
   },
   {
    "id": 50624148741,
@@ -546,21 +581,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50622016554,
-   "run_number": 281,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d242aaec31a9474942bc88c852ca3f72226a9328",
-   "display_title": "Merge pull request #82 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-20T11:57:44Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797769261049
+ "at": 1797769311410
 }
