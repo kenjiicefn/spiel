@@ -34,12 +34,12 @@ static func attach(map,nav):
 	var city=Node3D.new()
 	view.add_child(city)
 	var a=preload("res://kern/crafts.gd").new(city,true)
-	for j in [5,6,7,8,9,10,11,13,15,16]:
-		if j>=15 and !nav.game.state.permits[j-15]: continue
+	for j in [5,6,7,8,9,10,11,13,15,16,17,18]:
+		if j in [15,16] and !nav.game.state.permits[j-15]: continue
 		var point=nav.xy(nav.GOALS[j])
 		var p=Vector3(point.x-415,0,(point.y-303)/.8)
-		var h=15.+(j%3)*6.
-		var base="ba7740" if j==13 else "3e7572"
+		var h=32. if j>16 else 15.+(j%3)*6.
+		var base="ba7740" if j==13 else ("994933" if j==18 else "3e7572")
 		var w=69. if j==13 else 49.
 		a.box(p+Vector3(4,.3,5),Vector3(w+6,1,39),"1d3636")
 		a.box(p+Vector3.UP*h*.5,Vector3(w,h,33),base)
@@ -48,6 +48,9 @@ static func attach(map,nav):
 		for side in [-1,1]:
 			for k in 3:
 				a.box(p+Vector3(side*(7+6*k),h*.51,16.7),Vector3(4,8,1),"ffda92",Vector3.ZERO,true)
+		if j>16:
+			a.box(p+Vector3(0,h*.53,17),Vector3(w,2,2),"ce9e63")
+			for k in 7: a.box(p+Vector3((k-3)*6,h*.76,16.9),Vector3(4,8,1),"ffda92",Vector3.ZERO,true)
 		for k in 9:
 			a.box(p+Vector3((k-4)*5,h*.77,19),Vector3(5,1.3,7),"a94e37" if k%2 else "ead9b4",Vector3(.28,0,0))
 	for x in range(-44,49,8):

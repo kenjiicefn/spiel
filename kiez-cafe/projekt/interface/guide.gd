@@ -8,8 +8,8 @@ var next = 0.0
 var destination = -1
 var metres = 0.0
 const FONT = preload("res://fonts/nunito.ttf")
-const GOALS = [Vector2(-2.7, -3.1), Vector2(0.15, -3.1), Vector2(2.72, -3.1), Vector2( - 0.63, -2.16), Vector2(2.74, -2.16), Vector2(0, 20.5), Vector2(-12, 20.5), Vector2(-24, 20.5), Vector2(24, -27.2), Vector2(14, 42.36), Vector2(24, 42.36), Vector2(34, 42.36), Vector2(-1.5, 7.5), Vector2(0, -2.5), Vector2(4.12, -8.85),Vector2(-36,20),Vector2(42,20)]
-const TITLES = ["Espresso", "Latte", "Ofen", "Kasse", "Büro", "Kino Nova", "Blumen Mira", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Warenannahme", "Dein Café", "Wareneingang","Westend","Osttor"]
+const GOALS = [Vector2(-2.7, -3.1), Vector2(0.15, -3.1), Vector2(2.72, -3.1), Vector2( - 0.63, -2.16), Vector2(2.74, -2.16), Vector2(0, 20.5), Vector2(-12, 20.5), Vector2(-24, 20.5), Vector2(24, -27.2), Vector2(14, 42.36), Vector2(24, 42.36), Vector2(34, 42.36), Vector2(-1.5, 7.5), Vector2(0, -2.5), Vector2(4.12, -8.85),Vector2(-36,20),Vector2(42,20),Vector2(11.6,23.71),Vector2(36.4,23.71)]
+const TITLES = ["Espresso", "Latte", "Ofen", "Kasse", "Büro", "Kino Nova", "Blumen Mira", "Buchhaus", "Supermarkt", "Obsthof", "Rösterei", "Backstube", "Warenannahme", "Dein Café", "Wareneingang","Westend","Osttor","Wohnwerk","Bauhof"]
 const GOLD = Color("f4bd6f")
 const MINT = Color("72ebc0")
 func setup(g):
@@ -41,13 +41,19 @@ func node_at(p):
 				var v = origin + Vector2i(x, y)
 				if grid.is_in_boundsv(v) and !grid.is_point_solid(v): return v
 	return origin
+func ground_position():
+	if game.pos.x>300: return Vector2(game.pos.x-300,game.pos.y)
+	if game.pos.x>90: return Vector2(10.82,-2.84)
+	if game.pos.x< -90: return Vector2(-4.3,2.85)
+	return game.pos
+
 func calculate(index):
 	destination = index
 	route.clear()
 	metres = 0.0
 	if index < 0: return
 	rebuild()
-	route = grid.get_point_path(node_at(Vector2(10.82,-2.84) if game.pos.x>90 else game.pos), node_at(GOALS[index]))
+	route = grid.get_point_path(node_at(ground_position()), node_at(GOALS[index]))
 	for j in range(1, route.size()): metres += route[j - 1].distance_to(route[j])
 func step(dt):
 	visible = game.pos.x<90 and game.playing and game.page == "" and game.destination >= 0
@@ -132,14 +138,14 @@ func markers(m):
 		for p in route: line.append(xy(p))
 		m.draw_polyline(line, Color("19322d"), 8, true)
 		m.draw_polyline(line, GOLD, 4.4, true)
-	for j in [5, 6, 7, 8, 9, 10, 11, 13,15,16]:
-		if j>=15 and !game.state.permits[j-15]: continue
+	for j in [5, 6, 7, 8, 9, 10, 11, 13,15,16,17,18]:
+		if j in [15,16] and !game.state.permits[j-15]: continue
 		var p = xy(GOALS[j])
 		var active = j == destination or (j == 13 and destination in [0, 1, 2, 3, 4, 12, 14])
 		var col = GOLD if active else Color("f6f1dc")
 		m.draw_circle(p, 9, Color("112b27"))
 		m.draw_circle(p, 5, col)
-		var offset = -30 if j in [13, 10] else 30
+		var offset = -30 if j in [13,10,16] else 30
 		var place = p + Vector2(0, offset)
 		if j == 13: place.x -= 18
 		var w = FONT.get_string_size(TITLES[j], 0, -1, 16).x + 18
@@ -150,7 +156,7 @@ func markers(m):
 	m.draw_rect(Rect2(350,34,18,12),Color("173933"))
 	m.draw_arc(logo+Vector2(7,-1),5,-PI*.5,PI*.5,14,Color("173933"),2.,true)
 	m.draw_line(logo+Vector2(-12,8),logo+Vector2(11,8),Color("173933"),2.)
-	var here = xy(Vector2(10.82,-2.84) if game.pos.x>90 else game.pos)
+	var here = xy(ground_position())
 	m.draw_circle(here, 14, Color("0c332a"))
 	arrow(m, here, - game.yaw, MINT, 9.0)
 	m.draw_string(FONT, Vector2(32, 576), "Du", 0, -1, 17, MINT)
