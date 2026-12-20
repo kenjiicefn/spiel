@@ -89,12 +89,20 @@
    "head_sha": "bfc6e075524657a25ef186ccf660c2edf43706ea",
    "display_title": "Tiefkühlauszug am Grill mit eigener Front und Lüftung",
    "created_at": "2026-12-20T17:43:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.125",
+   "combined": true,
+   "file": {
+    "id": 17379950202,
+    "size_in_bytes": 45597510,
+    "expires_at": "2027-01-19T17:44:44Z",
+    "created_at": "2026-12-20T17:44:47Z"
+   }
   },
   {
    "id": 50658381521,
@@ -671,29 +679,7 @@
     "expires_at": "2027-01-19T17:10:01Z",
     "created_at": "2026-12-20T17:10:05Z"
    }
-  },
-  {
-   "id": 50654734305,
-   "run_number": 510,
-   "head_branch": "team/interface",
-   "head_sha": "3eb4b54ff2fc014fc42f796c905ca42d766b33c8",
-   "display_title": "Figur in der Pause ändern und Innenausbau im Projektmenü kaufen",
-   "created_at": "2026-12-20T17:09:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.105",
-   "combined": true,
-   "file": {
-    "id": 17377712040,
-    "size_in_bytes": 45590110,
-    "expires_at": "2027-01-19T17:10:13Z",
-    "created_at": "2026-12-20T17:10:17Z"
-   }
   }
  ],
- "at": 1797788688296
+ "at": 1797788702528
 }
