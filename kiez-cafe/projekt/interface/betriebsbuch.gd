@@ -6,6 +6,7 @@ static func page(ui):
 	var m=g.biz.M
 	var blocked=!g.host or s.minute>=1200.
 	ui.header("Betriebsleitung","Tag %d   /   %s   ·   %s   ·   %s"%[s.day,m.SEASON[m.season(s)],["Sonne","Wolken","Niederschlag"][s.weather],"Feiertag" if s.day%7==0 else ("Preiskampf" if s.day%5==0 else "Normalbetrieb")])
+	if s.has("roster"): ui.tab("Schichten",842,145,236,46,"schichten")
 	ui.tab("Kassenbuch",1100,145,242,46,"finance")
 	ui.box(94,247,397,460,ui.INK)
 	var avg="–" if !s.ratings else "%.1f"%(float(s.stars_total)/s.ratings)
@@ -27,3 +28,18 @@ static func page(ui):
 		ui.txt(m.PROJECTS[j],x+16,y+11,228,34,21)
 		ui.txt("Stufe %d   ·   %s"%[m.LEVELS[j],m.BENEFIT[j]],x+16,y+54,386,40,16,ui.SOFT)
 		ui.btn("Aktiv" if owned else "%d €"%m.COST[j],x+265,y+11,128,40,g.send.bind(410+j),ui.GOLD,17,blocked or owned or s.money<m.COST[j] or g.Progress.rank(s)<m.LEVELS[j] or (j>0 and !m.has_site(s,j-1)))
+
+static func shifts(ui):
+	var g=ui.g
+	var s=g.state
+	ui.header("Schichtplan","Früh und Spät wiederholen sich täglich. Ein freier Tag endet am nächsten Morgen.")
+	ui.tab("Betriebsleitung",1090,145,257,46,"leitung")
+	for i in 4:
+		var y=247+i*106
+		var hired=s.care if i==3 else s.crew[i]
+		var status="Unbesetzt" if !hired else ("Pause" if hired==2 else ("Im Dienst" if s.duty[i] else "Dienstfrei"))
+		ui.box(94,y,1250,92,ui.PAPER)
+		ui.txt(["Mika · Einkauf","Noa · Barista","Sam · Service","Jule · Reinigung"][i],122,y+18,335,54,23)
+		ui.txt(status,485,y+18,288,54,20,ui.SOFT)
+		ui.btn(g.biz.M.SHIFTS[s.roster[i]]+"   ›",915,y+17,400,58,g.send.bind(420+i),ui.GREEN,20,!hired or !g.host or s.minute>=1200.)
+	ui.txt("Pro Klick wechselt der Plan. Laufende Lieferungen werden noch abgeschlossen.",100,682,1210,38,18,ui.SOFT)
