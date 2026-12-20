@@ -1,9 +1,5 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/interface"
-  }
- ],
+ "refs": [],
  "runs": [
   {
    "id": 50645922317,
@@ -40,8 +36,8 @@
    "head_sha": "7a65e71adbe0c5b7d049f2b6c05238a07c4d8195",
    "display_title": "Merge pull request #129 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T15:45:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -676,5 +672,5 @@
    }
   }
  ],
- "at": 1797781615388
+ "at": 1797781628784
 }
