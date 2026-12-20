@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50626116048,
+   "run_number": 343,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5f1fe94d0ef775a9b02f8559460d15ab4ef631f8",
+   "display_title": "Merge pull request #100 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T12:37:42Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50626109906,
+   "run_number": 342,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "023c44f651e388fa036a18bf5c94cf3155a36962",
+   "display_title": "Merge pull request #99 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T12:37:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50626007054,
    "run_number": 341,
    "head_branch": "team/spielsystem",
@@ -166,12 +194,19 @@
    "head_sha": "2414876ca177a729f98a99c1a72f98f10c5532f9",
    "display_title": "Doppelte Hände entfernen, Ohren anlegen und zweite Gäste am Tisch ani…",
    "created_at": "2026-12-20T12:35:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17366540110,
+    "size_in_bytes": 45484778,
+    "expires_at": "2027-01-19T12:37:25Z",
+    "created_at": "2026-12-20T12:37:29Z"
+   }
   },
   {
    "id": 50625762206,
@@ -725,49 +760,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50624841409,
-   "run_number": 318,
-   "head_branch": "team/npc",
-   "head_sha": "2069881b53a59688a6413db18856e36f98fd7e78",
-   "display_title": "Tischkarten und Geschirr auf den sieben festen Tischen platzieren",
-   "created_at": "2026-12-20T12:25:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365672318,
-    "size_in_bytes": 45478806,
-    "expires_at": "2027-01-19T12:26:37Z",
-    "created_at": "2026-12-20T12:26:41Z"
-   }
-  },
-  {
-   "id": 50624841409,
-   "run_number": 318,
-   "head_branch": "team/npc",
-   "head_sha": "2069881b53a59688a6413db18856e36f98fd7e78",
-   "display_title": "Tischkarten und Geschirr auf den sieben festen Tischen platzieren",
-   "created_at": "2026-12-20T12:25:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17365716924,
-    "size_in_bytes": 45478294,
-    "expires_at": "2027-01-19T12:25:51Z",
-    "created_at": "2026-12-20T12:25:55Z"
-   }
   }
  ],
- "at": 1797770249912
+ "at": 1797770265517
 }
