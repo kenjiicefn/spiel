@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50660373147,
+   "run_number": 567,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2feac4db2343fff8f13e4209a524adc5e2f5966b",
+   "display_title": "Merge pull request #157 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T18:01:59Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50660360010,
+   "run_number": 566,
+   "head_branch": "team/npc",
+   "head_sha": "36df6f8079522fd6421d13f384eb14aee5649bd9",
+   "display_title": "Freie Gehwege und ruhigere Sitz- und Arbeitsanimationen",
+   "created_at": "2026-12-20T18:01:51Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50660355842,
    "run_number": 565,
    "head_branch": "team/npc",
    "head_sha": "36df6f8079522fd6421d13f384eb14aee5649bd9",
    "display_title": "Freie Gehwege und ruhigere Sitz- und Arbeitsanimationen",
    "created_at": "2026-12-20T18:01:49Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -697,73 +725,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50658936819,
-   "run_number": 544,
-   "head_branch": "team/ausbau",
-   "head_sha": "b33890f645b66a222bff543975d570de42d99764",
-   "display_title": "Geschlossene Treppenverkleidung, Teleskoptüren und Team-Ausbau",
-   "created_at": "2026-12-20T17:48:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.139",
-   "combined": true,
-   "file": {
-    "id": 17379421057,
-    "size_in_bytes": 45602850,
-    "expires_at": "2027-01-19T17:49:22Z",
-    "created_at": "2026-12-20T17:49:25Z"
-   }
-  },
-  {
-   "id": 50658936819,
-   "run_number": 544,
-   "head_branch": "team/ausbau",
-   "head_sha": "b33890f645b66a222bff543975d570de42d99764",
-   "display_title": "Geschlossene Treppenverkleidung, Teleskoptüren und Team-Ausbau",
-   "created_at": "2026-12-20T17:48:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.139",
-   "combined": false,
-   "file": {
-    "id": 17379472051,
-    "size_in_bytes": 45600139,
-    "expires_at": "2027-01-19T17:49:03Z",
-    "created_at": "2026-12-20T17:49:07Z"
-   }
-  },
-  {
-   "id": 50658932018,
-   "run_number": 543,
-   "head_branch": "team/ausbau",
-   "head_sha": "b33890f645b66a222bff543975d570de42d99764",
-   "display_title": "Geschlossene Treppenverkleidung, Teleskoptüren und Team-Ausbau",
-   "created_at": "2026-12-20T17:48:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.138",
-   "combined": true,
-   "file": {
-    "id": 17379326319,
-    "size_in_bytes": 45602848,
-    "expires_at": "2027-01-19T17:49:54Z",
-    "created_at": "2026-12-20T17:49:58Z"
-   }
   }
  ],
- "at": 1797789711954
+ "at": 1797789726970
 }
