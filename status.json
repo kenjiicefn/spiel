@@ -33,12 +33,42 @@
    "head_sha": "40ff8b77479bf8f015a11b9602518b8f619b47ff",
    "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
    "created_at": "2026-12-20T21:57:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.273",
+   "combined": true,
+   "file": {
+    "id": 17389239284,
+    "size_in_bytes": 65634475,
+    "expires_at": "2027-01-19T21:58:42Z",
+    "created_at": "2026-12-20T21:58:47Z"
+   }
+  },
+  {
+   "id": 50685330844,
+   "run_number": 678,
+   "head_branch": "team/stadt",
+   "head_sha": "40ff8b77479bf8f015a11b9602518b8f619b47ff",
+   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
+   "created_at": "2026-12-20T21:57:24Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.273",
+   "combined": false,
+   "file": {
+    "id": 17389712815,
+    "size_in_bytes": 64614379,
+    "expires_at": "2027-01-19T21:58:09Z",
+    "created_at": "2026-12-20T21:58:14Z"
+   }
   },
   {
    "id": 50685326673,
@@ -639,5 +669,5 @@
    "common": true
   }
  ],
- "at": 1797803919636
+ "at": 1797803945374
 }
