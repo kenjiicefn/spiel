@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50642913955,
+   "run_number": 421,
+   "head_branch": "team/spielsystem",
+   "head_sha": "1603acc3663273eec81823d1169879226a6498bd",
+   "display_title": "Admin mit vollständigem Personalpool und maximalen Erfolgen",
+   "created_at": "2026-12-20T15:19:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50642847518,
    "run_number": 420,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,12 +61,42 @@
    "head_sha": "4898487a2302457bb1890953c8cfabc4f0de78fc",
    "display_title": "Sichtbare 3D-Reaktion bei gestörten Gästen",
    "created_at": "2026-12-20T15:17:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.14",
+   "combined": true,
+   "file": {
+    "id": 17372334795,
+    "size_in_bytes": 45523265,
+    "expires_at": "2027-01-19T15:19:00Z",
+    "created_at": "2026-12-20T15:19:04Z"
+   }
+  },
+  {
+   "id": 50642791826,
+   "run_number": 419,
+   "head_branch": "team/npc",
+   "head_sha": "4898487a2302457bb1890953c8cfabc4f0de78fc",
+   "display_title": "Sichtbare 3D-Reaktion bei gestörten Gästen",
+   "created_at": "2026-12-20T15:17:53Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.14",
+   "combined": false,
+   "file": {
+    "id": 17372392426,
+    "size_in_bytes": 45522533,
+    "expires_at": "2027-01-19T15:18:52Z",
+    "created_at": "2026-12-20T15:18:57Z"
+   }
   },
   {
    "id": 50642788443,
@@ -61,12 +105,20 @@
    "head_sha": "4898487a2302457bb1890953c8cfabc4f0de78fc",
    "display_title": "Gäste unterbrechen Essen und protestieren mit Hand und Augenbrauen",
    "created_at": "2026-12-20T15:17:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.13",
+   "combined": true,
+   "file": {
+    "id": 17372387490,
+    "size_in_bytes": 45523262,
+    "expires_at": "2027-01-19T15:18:57Z",
+    "created_at": "2026-12-20T15:19:01Z"
+   }
   },
   {
    "id": 50642683087,
@@ -643,73 +695,7 @@
     "expires_at": "2027-01-19T14:42:49Z",
     "created_at": "2026-12-20T14:42:53Z"
    }
-  },
-  {
-   "id": 50638544259,
-   "run_number": 398,
-   "head_branch": "team/interface",
-   "head_sha": "242d28209688f0bff70c9939d2d76c9714fa935f",
-   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
-   "created_at": "2026-12-20T14:38:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17370709168,
-    "size_in_bytes": 45518175,
-    "expires_at": "2027-01-19T14:39:32Z",
-    "created_at": "2026-12-20T14:39:36Z"
-   }
-  },
-  {
-   "id": 50638544259,
-   "run_number": 398,
-   "head_branch": "team/interface",
-   "head_sha": "242d28209688f0bff70c9939d2d76c9714fa935f",
-   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
-   "created_at": "2026-12-20T14:38:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": false,
-   "file": {
-    "id": 17370199544,
-    "size_in_bytes": 45502510,
-    "expires_at": "2027-01-19T14:38:42Z",
-    "created_at": "2026-12-20T14:38:45Z"
-   }
-  },
-  {
-   "id": 50638539616,
-   "run_number": 397,
-   "head_branch": "team/interface",
-   "head_sha": "242d28209688f0bff70c9939d2d76c9714fa935f",
-   "display_title": "Stammgastkarten mit 3D-Porträts, Lieblingsprodukten und Treuestempeln",
-   "created_at": "2026-12-20T14:38:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17371580245,
-    "size_in_bytes": 45518175,
-    "expires_at": "2027-01-19T14:39:26Z",
-    "created_at": "2026-12-20T14:39:30Z"
-   }
   }
  ],
- "at": 1797779929068
+ "at": 1797779955758
 }
