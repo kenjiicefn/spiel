@@ -13,6 +13,7 @@ var vip = Node3D.new()
 var line=Node3D.new()
 var routes=preload("res://npc/wege.gd").new()
 var plans=[{}, {}, {}]
+var pace=[0.,0.,0.]
 var held = Node3D.new()
 var driver = Human.new()
 var courier_box = Node3D.new()
@@ -161,19 +162,20 @@ func update(s, b, dt, w):
 				a.position=b.ROUTE.front() if i==0 else Vector3(-.59+i*.84,0,-2.14)
 				a.set_meta("started",true)
 				plans[i]={}
-			follow(a,i,Vector2(goal.x,goal.z),dt*(2.45+.16*s.stars[i]))
-		var moving=a.position.distance_to(before)>.001
+			follow(a,i,Vector2(goal.x,goal.z),dt,1.47+.112*s.stars[i])
+		var moving=Vector2(a.position.x-before.x,a.position.z-before.z).length()>.0001
 		if moving: angle=atan2(a.position.x-before.x,a.position.z-before.z)
 		a.rotation.y = angle
 		a.visible = active
 		if active:
 			a.position.y = 0
-			a.walk(dt, 1 if moving or (i == 0 and t >= 0) else 0)
+			a.walk(dt, 1 if moving else 0)
 		if i == 0 and carry.visible:
+			angle=a.rotation.y
 			carry.position = a.position + Vector3(0.363 * sin(angle), 0.84, 0.363 * cos(angle))
 			carry.rotation.y = angle
 
-func follow(actor,i,goal,step):
+func follow(actor,i,goal,dt,limit):
 	var pos=Vector2(actor.position.x,actor.position.z)
 	var plan=plans[i]
 	if plan.get("goal")!=goal or plan.get("layout")!=routes.layout:
@@ -182,24 +184,38 @@ func follow(actor,i,goal,step):
 		if path.size()>1: path.pop_front()
 		plan={"goal":goal,"layout":routes.layout,"path":path}
 		plans[i]=plan
-	if plan.path.is_empty(): return
-	var target=plan.path.front()
-	var next=pos.move_toward(target,step)
-	if !routes.clear_line(pos,next):
-		plan.path.clear()
+	if plan.path.is_empty():
+		pace[i]=0.
 		return
-	actor.position=Vector3(next.x,0,next.y)
-	if next.is_equal_approx(target): plan.path.pop_front()
+	var remaining=pos.distance_to(goal)
+	var desired=minf(limit,sqrt(7.5*remaining))
+	pace[i]=move_toward(pace[i],desired,dt*4.6)
+	var step=dt*pace[i]
+	while step>0. and !plan.path.is_empty():
+		var target=plan.path.front()
+		var next=pos.move_toward(target,step)
+		if !routes.clear_line(pos,next):
+			plan.path.clear()
+			pace[i]=0.
+			return
+		step-=pos.distance_to(next)
+		pos=next
+		actor.position=Vector3(next.x,0,next.y)
+		if next.is_equal_approx(target): plan.path.pop_front()
+		else: break
 
 func goods_in_transit(s, cam, players, local, dt):
 	var eta = s.courier_until - s.time - 9.0
 	driver.visible = eta < 12.0 and eta > -9.0
 	courier_box.visible = driver.visible and eta > 0.0
 	if driver.visible:
-		driver.position = Vector3(-1.79 - absf(eta) * 1.72, 0, 7.44)
+		var distance=absf(eta)
+		var approach=distance*distance if distance<.5 else distance-.25
+		driver.position = Vector3(-1.79-approach*1.72,0,7.44)
 		driver.rotation.y = sign(eta) * PI * 0.5 if abs(eta) > 0.37 else PI
 		driver.walk(dt, 1.0)
-		courier_box.position = driver.position + Vector3(0.41, 0.89, 0)
+		courier_box.position=driver.position+Vector3(0,.89,.41).rotated(Vector3.UP,driver.rotation.y)
+		courier_box.rotation.y=driver.rotation.y
 	var owner_id=s.carrier if s.carrier else s.trash_owner
 	local=owner_id==multiplayer.get_unique_id()
 	held.visible = owner_id > 0

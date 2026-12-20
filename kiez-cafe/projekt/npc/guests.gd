@@ -185,7 +185,13 @@ func pose(s, i, clock):
 			if origin!=Vector2.ZERO: exit_path=[origin,Vector2(0,origin.y),Vector2(0,6.65),Vector2(-2.2,7.71)]
 			var exit = on_path(paths.path(exit_path), age / 6.0)
 			return [exit[0], exit[1], 1.0, 0.0]
-		var since = age - (29.0 if j >= 0 else 6.0)
+		# The stair return ends at the counter. Walk to the pavement before
+		# switching to the street loop, just like guests on the ground floor.
+		var loft=visit.size()>3 and visit[3][0].x>90
+		if loft and age<35.:
+			var exit=on_path(paths.path(exit_path),(age-29.)/6.)
+			return [exit[0],exit[1],1.,0.]
+		var since = age - (35. if loft else (29.0 if j >= 0 else 6.0))
 		if since < 26: return [Vector2(-2.2 - since * 1.23, 7.7), - PI * 0.5, 1.0, 0.0]
 	var direction = 1 if i % 2 else -1
 	return [Vector2(wrapf(clock * 1.17 + i * 8.15, -41, 41) * direction, 20.05 + i % 3 * 0.27 if i % 4 == 0 else (8.58 if s.terrace else 7.79) + i % 3 * 0.13), direction * PI * 0.5, 1.0, 0.0]
