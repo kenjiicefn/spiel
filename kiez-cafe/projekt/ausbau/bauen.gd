@@ -68,16 +68,26 @@ static func copy_model(g,id):
 		mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return pivot
 
+func occupied(s,id):
+	if id<6: return false
+	var table=id-6
+	if id>=10:
+		var piece=s.extra[id-10]
+		if piece[0]!=6:
+			for key in s.get("sitting",{}).values():
+				if key.begins_with("seat%d-"%(id-10)): return true
+			return false
+		table=piece[3]
+	var seats=s.get("sitting",{}).values()
+	return s.tables[table]>=0 or ("table%d"%table) in seats or ("other%d"%table) in seats
+
 func begin(g,id=-1):
 	if !g.host or g.state.carrier==1 or g.state.trash_owner==1:
 		g.message("Nur der Host kann mit freien Händen bauen")
 		return
 	if id>=0 and id<6 and g.state.furniture[id]==-2: return
-	if id>=10 and g.state.extra[id-10][0]==6 and g.state.tables[g.state.extra[id-10][3]]>=0:
-		g.message("Dieser Tisch ist noch nicht frei")
-		return
-	if id>=6 and id<10 and g.state.tables[id-6]>=0:
-		g.message("Dieser Tisch ist noch nicht frei")
+	if occupied(g.state,id):
+		g.message("Dieser Platz ist noch belegt")
 		return
 	g.resume()
 	active=true
@@ -173,6 +183,7 @@ func access_free(g,spot):
 	return g.city.allowed(spot)
 
 func validate(g):
+	if occupied(g.state,held): return "Platz belegt"
 	var upstairs=g.pos.x>90
 	if upstairs and held<10: return "Oben nur Zusatzmöbel aus dem Wohnstudio"
 	if !upstairs and (g.pos.y>6 or g.pos.y< -4.7 or g.pos.x< -6 or g.pos.x>(12 if g.state.level else 6)):
@@ -318,6 +329,9 @@ func handle(g,e):
 			stain(mini,finish_id)
 			g.message("Oberfläche: "+finish_name())
 		elif key==KEY_X and held>=10:
+			if occupied(g.state,held):
+				g.message("Platz belegt")
+				return true
 			remember(g)
 			g.state.extra[held-10][1]=null
 			finish(g)
@@ -437,7 +451,7 @@ func undo(g):
 		return
 	var entry=op[2]
 	var id=op[1]
-	if entry[0]==6 and g.state.tables[entry[3]]>=0:
+	if occupied(g.state,id+10):
 		g.message("Tisch noch belegt")
 		return
 	if entry[1]!=null:
