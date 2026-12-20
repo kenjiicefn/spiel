@@ -32,6 +32,8 @@ func setup(city):
 	for p in TABLES:
 		var n = Node3D.new()
 		city.add_child(n)
+		# Fixed expansion and patio tables never pass through the furniture editor.
+		if p.is_finite(): n.position=Vector3(p.x,.785,p.y-.29)
 		cards.append(Leisure.make(city,cards.size()))
 		dishes.append(n)
 		meals.append(null)
