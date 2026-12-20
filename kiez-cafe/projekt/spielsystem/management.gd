@@ -13,6 +13,11 @@ static func init(s):
 	s.merge({"relief":0,"sanitation_day":-10,"map_orders":false,"roster":[0,0,0,0],"duty":[true,true,true,true],"lost":0,"lost_today":0,"complaints":0,"supplier":0,"debt":0,"wear":0,"uses":0,
 		"lots":[[],[],[],[]],"network":0,"settled":0,"statement":[],"regulars":{},"refund":0,
 		"weather":0,"team_energy":100,"training":0,"manager":false,"policy":0,"patience":0,"stars_total":0,"ratings":0})
+	if !s.has("device_wear"):
+		s.device_wear=[]
+		s.device_wear.resize(10)
+		s.device_wear.fill(s.wear)
+	s.merge({"morale":[85,85,85,85],"strain":[0,0,0,0],"sick":-1,"contracts":[0,0,0,0]})
 	balance_stock(s)
 
 static func has_site(s,i):
@@ -90,6 +95,9 @@ static func close(s):
 			turnover+=contract[3]
 	s.sales+=turnover
 	s.card+=turnover
+	var retainers=s.contracts.count(1)*4
+	s.payroll+=retainers
+	s.money-=retainers
 	var fees=rent+power+water+interest+int(s.manager)*6
 	var due=ceili(maxi(s.ledger[0]+s.sales,0)*.12)
 	var instalment=mini(s.relief,mini(maxi(s.money+turnover-fees-25,0),due))
@@ -114,11 +122,38 @@ static func close(s):
 static func action(g,s,i,actor):
 	if actor!=1: return "Nur die Caféleitung"
 	if s.minute>=1200.: return "Erst den nächsten Tag starten"
+	if i>=430 and i<442:
+		var k=(i-430)%4
+		var hired=s.care if k==3 else s.crew[k]
+		if !hired: return "Erst einstellen"
+		if i<434:
+			if s.stars[k]>=5: return "Höchste Qualifikation"
+			var cost=s.stars[k]*35
+			if s.money<cost: return "Zu wenig Geld"
+			g.biz.charge(s,cost)
+			s.stars[k]+=1
+			s.morale[k]=mini(100,s.morale[k]+12)
+			return "Befördert · Stufe %d"%s.stars[k]
+		if i<438:
+			if hired!=2: return "Vor der Kündigung pausieren"
+			if s.get("outbox",[]).any(func(batch): return batch[2]==-k-1): return "Übergabe noch unterwegs"
+			if k==3: s.care=0
+			else: s.crew[k]=0
+			s.contracts[k]=0
+			s.roster[k]=0
+			s.stars[k]=1
+			s.morale[k]=85
+			s.strain[k]=0
+			return "Vertrag beendet"
+		if s.contracts[k]>0: return "Festvertrag bereits aktiv"
+		s.contracts[k]=1
+		return "Festvertrag · 4 € pro Tag und bessere Erholung"
 	if i==429:
 		if s.money>=0 or s.day-s.sanitation_day<7: return "Sanierung derzeit nicht möglich"
 		s.relief+=50-s.money
 		s.money=50
 		s.sanitation_day=s.day
+		s.device_wear.fill(0)
 		s.wear=0
 		return "Sanierung · 12 % vom Tagesumsatz bis zur Rückzahlung"
 	if i==424:
@@ -155,6 +190,7 @@ static func action(g,s,i,actor):
 		var cost=5+floori(s.wear/5.)
 		if s.money<cost: return "Guthaben zu niedrig"
 		g.biz.charge(s,cost)
+		s.device_wear.fill(0)
 		s.wear=0
 		return "Maschinen gewartet"
 	if i==404:
@@ -181,8 +217,24 @@ const SHIFTS=["Ganztags","Früh · 8–14","Spät · 14–20","Heute frei"]
 static func schedule(s):
 	for k in 4:
 		var plan=s.roster[k]
-		s.duty[k]=plan==0 or (plan==1 and s.minute<840.) or (plan==2 and s.minute>=840.) or (k==0 and s.pickup>=0)
+		var scheduled=plan==0 or (plan==1 and s.minute<840.) or (plan==2 and s.minute>=840.)
+		s.duty[k]=(scheduled and s.sick!=k) or (k==0 and s.pickup>=0)
 	if !s.duty[3] and !s.care_job.is_empty():
 		s.care_job=[]
 		s.care_path=[]
 		s.care_until=0.
+
+static func device(item):
+	if item>=8: return 4+int((item-8)/2)
+	return item if item<4 else 2
+
+static func rest(s):
+	s.sick=-1
+	for k in 4:
+		if !(s.care if k==3 else s.crew[k]): continue
+		var recovery=[5,12,12,30][s.roster[k]]+s.contracts[k]*8
+		s.morale[k]=clampi(s.morale[k]+recovery-int(s.strain[k]/2),10,100)
+		if s.morale[k]<40 and s.sick<0 and (s.day+k)%3==0:
+			s.sick=k
+			s.morale[k]+=24
+		s.strain[k]=0

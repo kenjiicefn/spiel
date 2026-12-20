@@ -54,6 +54,7 @@ func wage(s, i, cost):
 	s.payroll += cost
 	s.team_energy=maxi(0,s.team_energy-(1 if s.manager else 2))
 	s.staff_tasks[i] += 1
+	s.strain[i]+=1
 func unit_price(i):
 	return M.unit(game.get_ref().state,i,PACKS[i][1])
 func quote(cart):
@@ -129,9 +130,11 @@ func brew(s, i, automatic=false):
 	if i<2 and s.on_tray[i]: return "Erst die fertigen Tassen abstellen"
 	var j = missing(s, i)
 	if j >= 0: return ING[j] + " fehlt   ·   Einkauf im Cafébüro"
-	if s.wear>=100: return "Wartung im Kassenbuch erforderlich"
+	var unit=M.device(i)
+	if s.device_wear[unit]>=100: return "Wartung im Kassenbuch erforderlich"
 	s.uses+=1
-	if s.uses%3==0: s.wear=mini(100,s.wear+1)
+	s.device_wear[unit]=mini(100,s.device_wear[unit]+1)
+	s.wear=s.device_wear.max()
 	for ing in RECIPE[i]: s.pantry[ing] -= 1
 	M.balance_stock(s)
 	s.jobs[i] = (2.0 if i < 2 else 4.0) * (0.5 if s.fast else 1.0)
@@ -139,7 +142,7 @@ func brew(s, i, automatic=false):
 	if i>=8:
 		s.jobs[i]=[9.,5.,6.,8.,4.,6.][int((i-8)/2)]*(.7 if s.projects[3] else 1.)
 	if automatic:
-		s.jobs[i]*=(1.-.07*(s.stars[1]-1))*(1.-s.training*.03)*(1.+(100-s.team_energy)*.004)
+		s.jobs[i]*=(1.-.07*(s.stars[1]-1))*(1.-s.training*.03)*(1.+(100-s.team_energy)*.004+(100-s.morale[1])*.002)
 		s.silent_jobs[i]=true
 	else: s.silent_jobs.erase(i)
 	s.lengths[i] = s.jobs[i]
@@ -251,7 +254,7 @@ func abandon(g,s):
 	g.message("Zu lange gewartet · Gast gegangen")
 
 func action(s, i, actor = 1):
-	if i>=400 and i<430: return M.action(game.get_ref(),s,i,actor)
+	if i>=400 and i<442: return M.action(game.get_ref(),s,i,actor)
 	if i>=300 and i<393: return preload("res://spielsystem/winter.gd").action(s,i,actor)
 	if i==230: return preload("res://spielsystem/sauber.gd").hire(s,actor)
 	if i>=231 and i<=234 and actor==1:
@@ -344,6 +347,7 @@ func action(s, i, actor = 1):
 			Service.expire(s,true)
 			s.day+=1
 			s.weather=posmod(s.day*7+M.season(s),3)
+			M.rest(s)
 			s.team_energy=100
 			for k in 4:
 				if s.roster[k]==3: s.roster[k]=0
@@ -452,7 +456,7 @@ func advance(s, dt):
 			g.message("Terminal   ·   "+result)
 		return
 	if s.duty[2] and s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5-.25*(s.stars[2]-1) and s.time >= s.next_sale:
-		s.next_sale = s.time + 5.0-.65*(s.stars[2]-1)
+		s.next_sale = s.time + (100-s.morale[2])*.015 + 5.0-.65*(s.stars[2]-1)
 		var result = sell(s, true)
 		if !s.daily: g.message(result)
 func path_at(t):
