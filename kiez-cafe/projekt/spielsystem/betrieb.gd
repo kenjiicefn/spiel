@@ -158,6 +158,10 @@ func income(s, w):
 	return int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+2*int(M.has_site(s,5))+floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
+func guest_card(s,index):
+	var record=M.Regulars.card(s,index)
+	return {"name":M.Regulars.NAMES[index],"visits":record[0],"stamps":record[1],"item":s.regulars.get(index,-1)}
+
 func shift_goal(s):
 	return Goal.summary(s)
 
@@ -245,7 +249,7 @@ func sell(s, auto, card=false, kiosk=false):
 func next_guest(s):
 	var choices=RangeShop.available(s)
 	var favourite=s.regulars.get(M.customer(s),-1)
-	s.requested=favourite if favourite in choices and (s.day+s.sold+s.lost)%3==0 else choices.pick_random()
+	s.requested=favourite if favourite in choices and M.Regulars.favourite_today(s,M.customer(s)) else choices.pick_random()
 	s.arrive=s.time+(interval(s)+randf_range(3.,16.))*M.demand(s)
 
 func abandon(g,s):

@@ -124,6 +124,7 @@ static func admin(g):
 	# All new counters, devices and applicants start at the highest level.
 	admin_base(g)
 	var s=g.state
+	Management.Regulars.showcase(s)
 	s.network=255
 	s.map_orders=true
 	s.training=5

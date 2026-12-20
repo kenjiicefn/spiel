@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Regulars=preload("res://spielsystem/stammgaeste.gd")
 const SUPPLIERS=["Kiezmarkt","Großlager","Express"]
 const PROJECTS=["Bäckerei","Lieferdienst","Catering","Zweite Filiale","Großbäckerei","Franchise","Gewerbeimmobilie","Café-Kette"]
 const LEVELS=[26,32,38,41,56,66,76,90]
@@ -59,6 +60,7 @@ static func sale(s,item,amount):
 	var score=clampi(5-floori(5.*s.waiting/limit(s)),1,5)
 	s.ratings+=1
 	s.stars_total+=score
+	Regulars.record(s,customer(s),item,score)
 	if !s.regulars.has(customer(s)): s.regulars[customer(s)]=item
 	if score<3:
 		s.complaints+=1
