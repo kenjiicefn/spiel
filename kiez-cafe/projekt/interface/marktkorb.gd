@@ -6,6 +6,13 @@ static func lines(shop):
 	for id in shop.cart: units[id]=units.get(id,0)+1
 	return units
 
+static func pass_info(shop):
+	if !shop.has_method("refresh_boards") or shop.active_store<0: return []
+	if shop.boards.size()<=shop.active_store: return []
+	var info=shop.boards[shop.active_store].text.split("\n")
+	if info.size()<2: return []
+	return [info[0],"  ·  ".join(info.slice(1))]
+
 static func hud(u,shop,x):
 	var amount=shop.total(shop.cart)
 	var over=amount>u.g.state.money
@@ -27,6 +34,12 @@ static func hud(u,shop,x):
 	u.tag(x+16,edge+3,224,29,"Gesamt"+("   ·   Geld fehlt" if over else ""),u.GOLD,17)
 	u.draw_string(u.F,Vector2(x+236,edge+24),"%d €"%amount,HORIZONTAL_ALIGNMENT_RIGHT,85,18,Color("ff9073" if over else u.GOLD))
 	u.tag(x+16,edge+28,310,28,"C   Alle Positionen     /     G   Letzte zurück",u.MINT,14)
+
+	var info=pass_info(shop)
+	if !info.is_empty():
+		u.draw_style_box(u.style("153931f5",10),Rect2(x,edge+73,338,64))
+		u.tag(x+16,edge+77,307,26,info[0],u.GOLD,15)
+		u.tag(x+16,edge+102,307,26,info[1],u.PAPER,13)
 
 static func adjust(u,id,delta):
 	var shop=u.g.shops
@@ -60,6 +73,10 @@ static func page(u):
 		u.btn("+",x+337,y+8,43,43,adjust.bind(u,id,1),u.GREEN,21,full or !game.can_manage(1))
 		u.txt("%d €"%(units[id]*shop.cost(id)),x+388,y+7,122,44,19,u.GREEN,2)
 		k+=1
+	var info=pass_info(shop)
+	if !info.is_empty():
+		u.txt(info[0]+"     "+info[1],188,607,701,22,15,u.GREEN)
+		u.txt("Jeder 5. Stempel bringt 12 XP",895,607,351,22,15,u.SOFT,2)
 	u.box(185,631,1070,91,u.INK,12)
 	u.txt("%d / 12   ·   %d €"%[shop.cart.size(),total],207,647,405,54,24,u.GOLD)
 	var balance=game.state.money-total
