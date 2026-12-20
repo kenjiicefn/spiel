@@ -255,6 +255,16 @@ func pose(s, i, clock):
 			if since<duration:
 				var step=on_path(back,since/duration)
 				return [step[0],step[1],1.,0.]
+		# Continue from the destination, never jump back to the café door.
+			if since<26.:
+				var wait=since-duration
+				if trip[2]>=0 or trip[0].y>10.:
+					var period=60. if s.get("district",0)&64 else 90.
+					var phase=fposmod(s.time-wait,period)
+					var boarding=trip[2]>=0 or phase<11. or phase+wait>=period
+					return [trip[0],0.,0.,0.,boarding and wait>=.5]
+				var direction=signf(trip[0].x)
+				return [trip[0]+Vector2(direction*wait*1.23,0),direction*PI*.5,1.,0.]
 		if since < 26:
 			# Stay on the inside of the bus shelter and clear the recycling bin.
 			return [Vector2(-2.2 - since * 1.23, 7.71), - PI * 0.5, 1.0, 0.0]
