@@ -33,12 +33,42 @@
    "head_sha": "b3015d75cd00bbb148e40d5999cf09c6aab31e40",
    "display_title": "Merge pull request #144 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T17:14:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.119",
+   "combined": true,
+   "file": {
+    "id": 17377414739,
+    "size_in_bytes": 45594868,
+    "expires_at": "2027-01-19T17:16:09Z",
+    "created_at": "2026-12-20T17:16:13Z"
+   }
+  },
+  {
+   "id": 50655344986,
+   "run_number": 524,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b3015d75cd00bbb148e40d5999cf09c6aab31e40",
+   "display_title": "Merge pull request #144 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T17:14:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.119",
+   "combined": false,
+   "file": {
+    "id": 17377404626,
+    "size_in_bytes": 45594426,
+    "expires_at": "2027-01-19T17:15:47Z",
+    "created_at": "2026-12-20T17:15:51Z"
+   }
   },
   {
    "id": 50655310516,
@@ -47,8 +77,8 @@
    "head_sha": "37e0bb5072ec026a00a6693b4734c9adc503cfde",
    "display_title": "Merge pull request #143 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T17:14:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -703,29 +733,7 @@
     "expires_at": "2027-01-19T16:43:54Z",
     "created_at": "2026-12-20T16:43:58Z"
    }
-  },
-  {
-   "id": 50651975010,
-   "run_number": 501,
-   "head_branch": "team/ausbau",
-   "head_sha": "132af9855d7fdf3466f9b58ef976dba9916525e0",
-   "display_title": "Küchengeräte per Scanner zwischen Anschlüssen tauschen",
-   "created_at": "2026-12-20T16:43:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.96",
-   "combined": true,
-   "file": {
-    "id": 17376966137,
-    "size_in_bytes": 45582311,
-    "expires_at": "2027-01-19T16:44:16Z",
-    "created_at": "2026-12-20T16:44:21Z"
-   }
   }
  ],
- "at": 1797786939389
+ "at": 1797786983427
 }
