@@ -33,12 +33,40 @@
    "head_sha": "ae7b241f377b4e99b6b319f91028b6d40c8bbe5f",
    "display_title": "Merge pull request #96 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T12:32:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17366320290,
+    "size_in_bytes": 45483049,
+    "expires_at": "2027-01-19T12:33:23Z",
+    "created_at": "2026-12-20T12:33:26Z"
+   }
+  },
+  {
+   "id": 50625563522,
+   "run_number": 333,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ae7b241f377b4e99b6b319f91028b6d40c8bbe5f",
+   "display_title": "Merge pull request #96 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T12:32:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17365742135,
+    "size_in_bytes": 45481788,
+    "expires_at": "2027-01-19T12:33:12Z",
+    "created_at": "2026-12-20T12:33:16Z"
+   }
   },
   {
    "id": 50625562120,
@@ -47,12 +75,40 @@
    "head_sha": "c559e53af81b8796e1167d1e63d9346cb78f648d",
    "display_title": "Regale und Möbel passgenau drehen und platzieren",
    "created_at": "2026-12-20T12:32:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365469297,
+    "size_in_bytes": 45483048,
+    "expires_at": "2027-01-19T12:33:25Z",
+    "created_at": "2026-12-20T12:33:29Z"
+   }
+  },
+  {
+   "id": 50625562120,
+   "run_number": 332,
+   "head_branch": "team/ausbau",
+   "head_sha": "c559e53af81b8796e1167d1e63d9346cb78f648d",
+   "display_title": "Regale und Möbel passgenau drehen und platzieren",
+   "created_at": "2026-12-20T12:32:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364939671,
+    "size_in_bytes": 45479931,
+    "expires_at": "2027-01-19T12:32:56Z",
+    "created_at": "2026-12-20T12:33:00Z"
+   }
   },
   {
    "id": 50625559135,
@@ -61,12 +117,19 @@
    "head_sha": "c559e53af81b8796e1167d1e63d9346cb78f648d",
    "display_title": "Platzierungsfläche exakt markieren und blockierendes Möbel benennen",
    "created_at": "2026-12-20T12:32:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365587532,
+    "size_in_bytes": 45483049,
+    "expires_at": "2027-01-19T12:33:22Z",
+    "created_at": "2026-12-20T12:33:26Z"
+   }
   },
   {
    "id": 50625480969,
@@ -683,28 +746,7 @@
     "expires_at": "2027-01-19T12:25:12Z",
     "created_at": "2026-12-20T12:25:17Z"
    }
-  },
-  {
-   "id": 50624685117,
-   "run_number": 309,
-   "head_branch": "team/laden",
-   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
-   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T12:23:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365074262,
-    "size_in_bytes": 45478432,
-    "expires_at": "2027-01-19T12:24:56Z",
-    "created_at": "2026-12-20T12:25:00Z"
-   }
   }
  ],
- "at": 1797769988400
+ "at": 1797770024999
 }
