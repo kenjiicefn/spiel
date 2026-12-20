@@ -47,12 +47,19 @@
    "head_sha": "916bc9ad89c0d3b136e8aa4f7fdf5a673a81134c",
    "display_title": "Sitzplätze hinter Wänden sperren und Regressionstests für Küche, Kass…",
    "created_at": "2026-12-20T12:27:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365383712,
+    "size_in_bytes": 45479217,
+    "expires_at": "2027-01-19T12:28:25Z",
+    "created_at": "2026-12-20T12:28:29Z"
+   }
   },
   {
    "id": 50625015871,
@@ -61,12 +68,40 @@
    "head_sha": "0660cedb6d37e206de3812cb6278bcad6211da01",
    "display_title": "Merge pull request #92 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T12:27:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17365571861,
+    "size_in_bytes": 45479216,
+    "expires_at": "2027-01-19T12:28:27Z",
+    "created_at": "2026-12-20T12:28:31Z"
+   }
+  },
+  {
+   "id": 50625015871,
+   "run_number": 320,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0660cedb6d37e206de3812cb6278bcad6211da01",
+   "display_title": "Merge pull request #92 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T12:27:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17365522970,
+    "size_in_bytes": 45478493,
+    "expires_at": "2027-01-19T12:27:49Z",
+    "created_at": "2026-12-20T12:27:52Z"
+   }
   },
   {
    "id": 50624956120,
@@ -650,5 +685,5 @@
    }
   }
  ],
- "at": 1797769664481
+ "at": 1797769727030
 }
