@@ -21,13 +21,41 @@
  ],
  "runs": [
   {
+   "id": 50559194690,
+   "run_number": 137,
+   "head_branch": "team/kern",
+   "head_sha": "f88eb218ba8e9bc2d30f4da783d161d4e862fcbc",
+   "display_title": "3D-Gang mit Standbein und Kniehub, flüssigere LAN-Avatare",
+   "created_at": "2026-12-20T00:25:39Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50559190648,
+   "run_number": 136,
+   "head_branch": "team/kern",
+   "head_sha": "f88eb218ba8e9bc2d30f4da783d161d4e862fcbc",
+   "display_title": "Erstes LAN-Update unabhängig vom NPC-Branch erkennen",
+   "created_at": "2026-12-20T00:25:37Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50559173969,
    "run_number": 135,
    "head_branch": "team/kern",
    "head_sha": "ce1166a46a350d7fa43907f3fd44779e9751e7fe",
    "display_title": "3D-Gang mit Standbein und Kniehub, flüssigere LAN-Avatare",
    "created_at": "2026-12-20T00:25:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -41,7 +69,7 @@
    "head_sha": "ce1166a46a350d7fa43907f3fd44779e9751e7fe",
    "display_title": "Standbein und Knie im 3D-Gang animieren, LAN-Bewegung zeitbasiert glä…",
    "created_at": "2026-12-20T00:25:22Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -55,7 +83,7 @@
    "head_sha": "35e7ace3751693a874f821e1e5e9ceda1585809e",
    "display_title": "Natürlichere Schritte und durchgehende Wege für Gäste und Personal",
    "created_at": "2026-12-20T00:25:21Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -684,28 +712,7 @@
     "expires_at": "2027-01-19T00:16:06Z",
     "created_at": "2026-12-20T00:16:10Z"
    }
-  },
-  {
-   "id": 50558204144,
-   "run_number": 109,
-   "head_branch": "team/spielsystem",
-   "head_sha": "c39f5848fa3ad8427d2506f8a19d8237f9ecaf1c",
-   "display_title": "Spielsystem · Admin mit Spitzenpersonal, Qualitätsvorrat und offenen …",
-   "created_at": "2026-12-20T00:14:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17337488630,
-    "size_in_bytes": 45359778,
-    "expires_at": "2027-01-19T00:16:11Z",
-    "created_at": "2026-12-20T00:16:15Z"
-   }
   }
  ],
- "at": 1797726328972
+ "at": 1797726342605
 }
