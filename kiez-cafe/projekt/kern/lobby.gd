@@ -68,6 +68,7 @@ func _poll():
 			packets.append(packet)
 
 func _put_packet_script(data):
+	if socket.get_ready_state()!=WebSocketPeer.STATE_OPEN: return OK
 	var frame=PackedByteArray()
 	frame.resize(4)
 	frame.encode_s32(0,1 if uid!=1 else target)
