@@ -9,6 +9,7 @@ var right=Node3D.new()
 var shutter=Node3D.new()
 var door=Node3D.new()
 var store=Node3D.new()
+var office=preload("res://ausbau/teamraum.gd").new()
 var stairs=Node3D.new()
 var infill=Node3D.new()
 var links=[]
@@ -55,7 +56,8 @@ func build(c):
 	a.box(Vector3(5.62,1.77,-10),Vector3(.76,3.55,.18),"c5beb0")
 	preload("res://laden/lager.gd").portal(c,a,store)
 	for y in [-.09,3.56]: a.box(Vector3(3,y,-12.2),Vector3(6,.18,4.5),"827c71")
-	for x in [0,6]: a.box(Vector3(x,1.8,-12.2),Vector3(.18,3.6,4.5),"687574")
+	a.box(Vector3(0,1.8,-12.2),Vector3(.18,3.6,4.5),"687574")
+	office.build(self,c)
 	a.finish()
 	a=Craft.new(salon.racks,true)
 	a.box(Vector3(3,1.8,-14.4),Vector3(6,3.6,.18),"687574")
@@ -277,6 +279,7 @@ func recipe(n,p,i,alt):
 var current_sites=Plan.SITES
 func refresh(s):
 	salon.refresh(s)
+	office.refresh(s)
 	bath.refresh(s.bath)
 	current_sites=s.sites
 	for pair in links:
@@ -340,6 +343,7 @@ func in_store(p):
 	if !store.visible: return false
 	if p.y> -10.4: return abs(p.x-4.48)<.49
 	if salon.store_extension.visible:
-		if p.y< -13.79: return p.x>1.41 and p.x<4.59 and p.y> -18.98
+		if p.y< -18.49: return p.x>1.88 and p.x<4.12 and p.y> -22.98
+		if p.y< -13.79: return p.x>1.41 and p.x<4.59
 		return p.x>.36 and p.x<5.64
 	return p.x>.36 and p.x<5.64 and p.y> -12.98

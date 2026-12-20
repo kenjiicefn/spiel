@@ -20,6 +20,7 @@ var trays=[]
 var cartons=[]
 var labels=[]
 var top_stock=[]
+var pallet_stock=[]
 var previous_time=-1.
 const Supply=preload("res://spielsystem/winter.gd")
 var jets=[]
@@ -42,10 +43,23 @@ func build(wing,city):
 	wing.store.add_child(store_extension)
 	wing.store.add_child(racks)
 	var a=Craft.new(store_extension,true)
-	for y in [-.09,3.56]: a.box(Vector3(3,y,-17.4),Vector3(6,.18,6),"827c71")
+	for y in [-.09,3.56]: a.box(Vector3(3,y,-19.4),Vector3(6,.18,10),"827c71")
 	for side in [-1,1]:
 		var x=3+3*side
-		a.box(Vector3(x,1.8,-17.4),Vector3(.18,3.6,6.1),"687574")
+		a.box(Vector3(x,1.8,-19.4),Vector3(.18,3.6,10.1),"687574")
+		for row in 2:
+			var pad=Vector3(3+side*2.,0,-19.37-row*1.72)
+			var kind=row+(2 if side>0 else 0)
+			for k in [-1,0,1]:
+				a.box(pad+Vector3(k*.43,.065,0),Vector3(.124,.12,1.29),WOOD)
+			for k in 7: a.box(pad+Vector3(0,.14,(k-3)*.188),Vector3(1.19,.05,.151),"bd976a")
+			var stack=Node3D.new()
+			store_extension.add_child(stack)
+			pallet_stock.append([stack,kind])
+			preload("res://laden/lager.gd").delivery(stack,pad+Vector3.UP*.15,kind)
+			for d in [-1,1]:
+				a.box(pad+Vector3(0,.014,d*.72),Vector3(1.52,.012,.06),GOLD)
+			a.box(pad+Vector3(-side*.76,.014,0),Vector3(.06,.012,1.48),GOLD)
 		for col in 3:
 			var p=Vector3(x-.62*side,0,-14.9-col*1.41)
 			for k in [-1,1]:
@@ -93,6 +107,14 @@ func build(wing,city):
 					parcel.finish()
 	a.box(Vector3(3,3.32,-16),Vector3(.4,.09,5.6),"fff4d8",Vector3.ZERO,true)
 	wing.light(store_extension,Vector3(3,2.8,-16.5))
+	wing.light(store_extension,Vector3(3,2.93,-20.4))
+	# Flush loading ramp with a steel lip and non-slip strips.
+	a.box(Vector3(3,.014,-21.45),Vector3(2.18,.025,1.48),"535e61")
+	for row in 12:
+		a.box(Vector3(3,.032,-20.8-.115*row),Vector3(2.1,.009,.023),"b4b1a8")
+	for side in [-1,1]:
+		a.box(Vector3(3+side*1.1,.049,-21.45),Vector3(.087,.077,1.48),GOLD)
+	city.signpost("WARENANNAHME",3,3.16,-23.28,.165).reparent(store_extension,false)
 	for level in 3:
 		var frame=Node3D.new()
 		store_extension.add_child(frame)
@@ -284,13 +306,15 @@ func refresh(s):
 	if store_extension.visible:
 		for entry in cartons:
 			entry[0].visible=Supply.count(s,entry[1])>50*entry[2]
+		for entry in pallet_stock:
+			entry[0].visible=Supply.count(s,entry[1])>=120
 		for entry in top_stock:
 			entry[0].visible=Supply.count(s,entry[1])>entry[2]
 		for entry in labels:
 			var id=entry[1]
 			var title="%s  %d / %d"%[Supply.ING[id],Supply.count(s,id),Supply.capacity(s)]
 			if entry[0].text!=title: entry[0].text=title
-	racks.position.z=-6. if store_extension.visible else 0.
+	racks.position.z=-10. if store_extension.visible else 0.
 	room.visible=bool(fit&32)
 	seal.visible=!room.visible
 	if !room.visible: return

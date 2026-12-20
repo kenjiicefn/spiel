@@ -21,5 +21,12 @@ func run():
 	s.time=12.
 	room.refresh(s)
 	assert(reader.seated==1.)
+	g.city.wing.refresh(s)
+	assert(g.city.allowed(Vector2(3,-21.45)))
+	assert(!g.city.allowed(Vector2(1,-19.37)))
+	assert(!room.pallet_stock[0][0].visible)
+	s.pantry[0]=120
+	room.refresh(s)
+	assert(room.pallet_stock[0][0].visible)
 	print("LAGER UND LESESAAL OK")
 	quit()
