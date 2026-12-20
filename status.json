@@ -61,8 +61,8 @@
    "head_sha": "4cf24e97a370fe41c7031e0f89b7227aae25c9a7",
    "display_title": "Merge pull request #87 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T12:16:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -599,28 +599,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 50621776960,
-   "run_number": 272,
-   "head_branch": "team/interface",
-   "head_sha": "9134ece6a17c831d760277d0d3a82e931922687a",
-   "display_title": "3D-Stadtplan mit Cafélogo, Einkauf und Scannerhilfe",
-   "created_at": "2026-12-20T11:55:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363867807,
-    "size_in_bytes": 45468992,
-    "expires_at": "2027-01-19T11:56:26Z",
-    "created_at": "2026-12-20T11:56:30Z"
-   }
   }
  ],
- "at": 1797768990308
+ "at": 1797769041354
 }
