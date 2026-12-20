@@ -29,7 +29,7 @@
    "head_sha": "eeea0107700eb8da8db85526657e76289bf8ecbe",
    "display_title": "Café-PC neu aufgebaut mit Aufgabennavigation, Suche und 3D-Detailansi…",
    "created_at": "2026-12-20T20:15:34Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -443,5 +443,5 @@
    }
   }
  ],
- "at": 1797797747798
+ "at": 1797797761357
 }
