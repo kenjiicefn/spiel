@@ -27,18 +27,60 @@
  ],
  "runs": [
   {
+   "id": 50612637987,
+   "run_number": 173,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a691b978d37a9bcc811fdbe197f7e6a9053192fb",
+   "display_title": "Merge pull request #52 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T10:20:10Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50612515880,
    "run_number": 172,
    "head_branch": "team/ausbau",
    "head_sha": "b295863152eff7322f7510246b59436a81e8a631",
    "display_title": "Regallager nach hinten erweitern und Lesesalon über der Küche bauen",
    "created_at": "2026-12-20T10:18:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360618598,
+    "size_in_bytes": 45397999,
+    "expires_at": "2027-01-19T10:19:56Z",
+    "created_at": "2026-12-20T10:20:00Z"
+   }
+  },
+  {
+   "id": 50612515880,
+   "run_number": 172,
+   "head_branch": "team/ausbau",
+   "head_sha": "b295863152eff7322f7510246b59436a81e8a631",
+   "display_title": "Regallager nach hinten erweitern und Lesesalon über der Küche bauen",
+   "created_at": "2026-12-20T10:18:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17360348176,
+    "size_in_bytes": 45397558,
+    "expires_at": "2027-01-19T10:19:39Z",
+    "created_at": "2026-12-20T10:19:43Z"
+   }
   },
   {
    "id": 50612513251,
@@ -47,12 +89,19 @@
    "head_sha": "b295863152eff7322f7510246b59436a81e8a631",
    "display_title": "Regallager nach hinten erweitern und Lesesalon über der Küche bauen",
    "created_at": "2026-12-20T10:18:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360646946,
+    "size_in_bytes": 45397999,
+    "expires_at": "2027-01-19T10:19:57Z",
+    "created_at": "2026-12-20T10:20:01Z"
+   }
   },
   {
    "id": 50612489282,
@@ -61,12 +110,40 @@
    "head_sha": "a2c38b7181e3542951582e8d05ec9c67b6c2aba5",
    "display_title": "Merge pull request #51 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T10:18:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17360726549,
+    "size_in_bytes": 45397997,
+    "expires_at": "2027-01-19T10:19:54Z",
+    "created_at": "2026-12-20T10:19:59Z"
+   }
+  },
+  {
+   "id": 50612489282,
+   "run_number": 170,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a2c38b7181e3542951582e8d05ec9c67b6c2aba5",
+   "display_title": "Merge pull request #51 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T10:18:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17360039883,
+    "size_in_bytes": 45388887,
+    "expires_at": "2027-01-19T10:19:20Z",
+    "created_at": "2026-12-20T10:19:24Z"
+   }
   },
   {
    "id": 50612483803,
@@ -592,112 +669,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50560484997,
-   "run_number": 152,
-   "head_branch": "team/interface",
-   "head_sha": "3c9ad07c98dad1d81ade672443c31e9c1fd0f21f",
-   "display_title": "Einzelwaren mit Bestand und Preisen an der Marktkasse anzeigen",
-   "created_at": "2026-12-20T00:39:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17339101341,
-    "size_in_bytes": 45368641,
-    "expires_at": "2027-01-19T00:40:48Z",
-    "created_at": "2026-12-20T00:40:52Z"
-   }
-  },
-  {
-   "id": 50560484997,
-   "run_number": 152,
-   "head_branch": "team/interface",
-   "head_sha": "3c9ad07c98dad1d81ade672443c31e9c1fd0f21f",
-   "display_title": "Einzelwaren mit Bestand und Preisen an der Marktkasse anzeigen",
-   "created_at": "2026-12-20T00:39:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17338503636,
-    "size_in_bytes": 45363466,
-    "expires_at": "2027-01-19T00:40:02Z",
-    "created_at": "2026-12-20T00:40:06Z"
-   }
-  },
-  {
-   "id": 50560480607,
-   "run_number": 151,
-   "head_branch": "team/interface",
-   "head_sha": "3c9ad07c98dad1d81ade672443c31e9c1fd0f21f",
-   "display_title": "Einzelwaren mit Bestand und Preisen an der Marktkasse anzeigen",
-   "created_at": "2026-12-20T00:39:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17339370034,
-    "size_in_bytes": 45368642,
-    "expires_at": "2027-01-19T00:40:29Z",
-    "created_at": "2026-12-20T00:40:34Z"
-   }
-  },
-  {
-   "id": 50560472323,
-   "run_number": 150,
-   "head_branch": "team/kern",
-   "head_sha": "5a9ebd92a3e1370274c6966ee25660797fd1e9b3",
-   "display_title": "LAN-Einkauf für die vier Einzelwaren mit Kassenabstand prüfen",
-   "created_at": "2026-12-20T00:39:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17339225716,
-    "size_in_bytes": 45368643,
-    "expires_at": "2027-01-19T00:40:16Z",
-    "created_at": "2026-12-20T00:40:19Z"
-   }
-  },
-  {
-   "id": 50560472323,
-   "run_number": 150,
-   "head_branch": "team/kern",
-   "head_sha": "5a9ebd92a3e1370274c6966ee25660797fd1e9b3",
-   "display_title": "LAN-Einkauf für die vier Einzelwaren mit Kassenabstand prüfen",
-   "created_at": "2026-12-20T00:39:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17338793438,
-    "size_in_bytes": 45363153,
-    "expires_at": "2027-01-19T00:39:49Z",
-    "created_at": "2026-12-20T00:39:53Z"
-   }
   }
  ],
- "at": 1797761958722
+ "at": 1797762015802
 }
