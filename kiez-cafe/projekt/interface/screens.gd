@@ -154,6 +154,10 @@ func refresh():
 	if name in ["admin","coffee","oven","pay","abschluss"]:
 		counter_page(name)
 		return
+	if name=="stamm" and g.biz.has_method("guest_card"):
+		shell("desk")
+		regulars()
+		return
 	if name=="karriere":
 		shell("desk")
 		career()
@@ -652,6 +656,14 @@ func _draw():
 		draw_style_box(style(INK,8),Rect2(x,139,338,59))
 		tag(x+18,143,302,26,goal[0]+"   %d/%d"%[goal[1],goal[2]],PAPER,16)
 		tag(x+18,169,304,25,("Geschafft   +%d XP" if goal[3] else "Schichtziel   ·   +%d XP")%goal[4],GOLD,15)
+	if !g.lesson.active and g.biz.has_method("guest_card") and s.open:
+		var card=g.biz.guest_card(s,g.biz.M.customer(s))
+		var news=s.get("loyalty_news",[])
+		var reward=news.size()==3 and news[2]>s.time
+		if reward or (wait<=0 and card.item==s.requested):
+			var line=("%s   ·   Treuebonus +%d XP"%[g.biz.guest_card(s,news[0]).name,news[1]]) if reward else "%s   ·   Lieblingsprodukt   %d / 12"%[card.name,card.stamps]
+			draw_style_box(style(INK,8),Rect2(x,205,338,42))
+			tag(x+18,209,309,32,line,GOLD,16)
 	if g.lesson.active: g.lesson.hud(self)
 	var i = g.target
 	if s.trash_owner==g.multiplayer.get_unique_id():
@@ -983,9 +995,48 @@ func house_menu():
 	recipe_page=int(preload("res://spielsystem/winter.gd").MENU.size()>10)
 	winter_select(1,-1)
 
+var guest_focus=0
+func inspect_guest(id):
+	guest_focus=id
+	if g.page=="stamm": refresh()
+	else: g.menu("stamm")
+
+func regulars():
+	var s=g.state
+	header("Stammgäste","Ab dem zweiten Besuch zählt das Lieblingsprodukt. Für einen Stempel muss der Service mindestens vier Sterne erreichen.")
+	tab("Meine Karriere",1082,148,260,46,"karriere",INK)
+	for i in 12:
+		var record=g.biz.guest_card(s,i)
+		var x=94+int(i/6)*271
+		var y=255+i%6*76
+		var selected=guest_focus==i
+		btn("",x,y,257,65,inspect_guest.bind(i),INK if selected else PAPER)
+		txt(record.name,x+15,y+4,145,32,20,GOLD if selected else INK)
+		txt("%d / 12"%record.stamps,x+151,y+6,91,31,16,MINT if selected else GREEN,2)
+		txt(g.FOOD[record.item] if record.item>=0 else "Noch kein Besuch",x+15,y+34,230,25,15,PAPER if selected else SOFT)
+	var card=g.biz.guest_card(s,guest_focus)
+	box(641,255,704,445,INK)
+	box(655,269,270,417,"27524d")
+	var portrait=preload("res://interface/figur.gd").new()
+	portrait.angle=.23
+	portrait.preview(self,655,286,270,376,guest_focus)
+	txt(card.name,951,275,349,56,35,PAPER)
+	txt("Bedient   ·   %d Mal"%card.visits,953,332,349,34,18,MINT)
+	txt("LIEBLINGSPRODUKT",953,392,344,30,15,GOLD)
+	txt(g.FOOD[card.item] if card.item>=0 else "Noch unbekannt",951,425,379,46,24,PAPER)
+	for k in 12:
+		var x=953+k%6*58
+		var y=498+int(k/6)*54
+		var done=k<card.stamps
+		box(x,y,45,45,GOLD if done else "3a6057",22)
+		txt("✓" if done else str(k+1),x,y,45,45,18,INK if done else MINT,1)
+	txt("3   /   +25 XP      7   /   +50 XP      12   /   +100 XP",951,624,384,39,16,GOLD)
+
 func career():
 	var s=g.state
 	header("Meine Karriere","Deine Figur ist lokal gespeichert. Das Team sammelt Ziele und Pokale gemeinsam pro Café.")
+	if g.biz.has_method("guest_card"):
+		btn("Stammgäste",1082,148,260,46,inspect_guest.bind(g.biz.M.customer(s)),GREEN,18)
 	var portrait=preload("res://interface/figur.gd").new()
 	portrait.load_profile()
 	portrait.close_up=true

@@ -93,7 +93,7 @@ func page(ui):
 	ui.tab("Verwerfen",659,681,244,54,"home","e2ebe3")
 	ui.btn("Profil speichern",919,681,415,54,confirm.bind(ui),ui.GREEN,20)
 
-func preview(ui,x,y,width,height):
+func preview(ui,x,y,width,height,guest=-1):
 	var pane=SubViewportContainer.new()
 	ui.place(pane,x,y,width,height)
 	var view=SubViewport.new()
@@ -103,13 +103,19 @@ func preview(ui,x,y,width,height):
 	view.render_target_update_mode=SubViewport.UPDATE_ONCE
 	view.msaa_3d=Viewport.MSAA_4X
 	pane.add_child(view)
-	model=make_model()
+	if guest>=0:
+		model=preload("res://npc/person.gd").new()
+		model.build(guest)
+		model.rotation.y=angle
+	else:
+		model=make_model()
 	view.add_child(model)
 	var cam=Camera3D.new()
 	view.add_child(cam)
 	cam.projection=Camera3D.PROJECTION_ORTHOGONAL
 	cam.size=.77 if close_up else 2.16
-	var eye_height=(1.46 if MODELS[values[0]]%2 else 1.59)*model.scale.y
+	var shape_id=guest if guest>=0 else MODELS[values[0]]
+	var eye_height=(1.46 if shape_id%2 else 1.59)*model.scale.y
 	cam.position=Vector3(0,eye_height if close_up else .95,3)
 	cam.current=true
 	for i in 3:
