@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50676886001,
+   "run_number": 646,
+   "head_branch": "team/laden",
+   "head_sha": "4cc3393679730b57c1708112a7cf8ba8c9faf370",
+   "display_title": "Blender-Kassen und Computer mit Live-Anzeigen für Bestellungen und Umsätze",
+   "created_at": "2026-12-20T20:37:12Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50676880348,
+   "run_number": 645,
+   "head_branch": "team/laden",
+   "head_sha": "4cc3393679730b57c1708112a7cf8ba8c9faf370",
+   "display_title": "Blender-Kassen und Computer mit Live-Anzeigen für Bestellungen und Um…",
+   "created_at": "2026-12-20T20:37:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50676476856,
    "run_number": 644,
    "head_branch": "team/stadt",
@@ -549,73 +577,7 @@
     "expires_at": "2027-01-19T20:07:59Z",
     "created_at": "2026-12-20T20:08:03Z"
    }
-  },
-  {
-   "id": 50673522920,
-   "run_number": 623,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8b74e77bde01c0a5ee1afb4310444bb6eaa33090",
-   "display_title": "Ausgangsscanner mit Alarmprotokoll, Wachschutz und Admin-Ausstattung",
-   "created_at": "2026-12-20T20:05:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.218",
-   "combined": true,
-   "file": {
-    "id": 17385103075,
-    "size_in_bytes": 45645611,
-    "expires_at": "2027-01-19T20:06:40Z",
-    "created_at": "2026-12-20T20:06:44Z"
-   }
-  },
-  {
-   "id": 50673522920,
-   "run_number": 623,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8b74e77bde01c0a5ee1afb4310444bb6eaa33090",
-   "display_title": "Ausgangsscanner mit Alarmprotokoll, Wachschutz und Admin-Ausstattung",
-   "created_at": "2026-12-20T20:05:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.218",
-   "combined": false,
-   "file": {
-    "id": 17384094530,
-    "size_in_bytes": 45645363,
-    "expires_at": "2027-01-19T20:06:13Z",
-    "created_at": "2026-12-20T20:06:17Z"
-   }
-  },
-  {
-   "id": 50673516378,
-   "run_number": 622,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8b74e77bde01c0a5ee1afb4310444bb6eaa33090",
-   "display_title": "Ausgangsscanner mit Alarmprotokoll, Wachschutz und Admin-Ausstattung",
-   "created_at": "2026-12-20T20:05:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.217",
-   "combined": true,
-   "file": {
-    "id": 17384423846,
-    "size_in_bytes": 45645607,
-    "expires_at": "2027-01-19T20:06:39Z",
-    "created_at": "2026-12-20T20:06:42Z"
-   }
   }
  ],
- "at": 1797798811947
+ "at": 1797799044705
 }
