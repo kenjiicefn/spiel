@@ -362,43 +362,21 @@ func shell(parent, sections, paint, metal):
 	parent.add_child(body)
 
 func vehicle(i):
-	var car = Node3D.new()
+	# Aue, Hafen and Komet face +X. Each wheel pair shares a local axle.
+	var car=load("res://stadt/atelier/%d.scn"%(i%8)).instantiate()
 	add_child(car)
 	cars.append(car)
-	var old = g
-	g = preload("res://kern/crafts.gd").new(car, true)
-	var paint = ["842c2a", "264252", "b99058", "e7e4dc", "282a2d", "47766d", "9c9b9e", "4c5951"][i]
-	var roof = 1.44 if i % 3 else 1.63
-	var rear = -1.29 if i % 3 else -1.72
-	shell(car, [[-2.2, 0.53, 0.58, 0.67], [-2.11, 0.32, 0.88, 0.91], [-1.71, 0.29, 0.97, 0.94], [0.52, 0.29, 0.91, 0.93], [1.68, 0.3, 0.81, 0.94], [2.12, 0.34, 0.7, 0.87], [2.19, 0.47, 0.54, 0.73]], paint, 0.31)
-	shell(car, [[rear - 0.36, 0.78, 0.94, 0.82], [rear, 0.78, roof - 0.09, 0.826], [rear + 0.28, 0.78, roof, 0.838], [0.19, 0.77, roof, 0.82], [1.04, 0.76, 0.9, 0.817], [1.1, 0.78, 0.8, 0.79]], "293b46", 0.53)
-	shell(car, [[rear - 0.04, roof - 0.107, roof - 0.08, 0.68], [rear + 0.27, roof - 0.066, roof + 0.016, 0.73], [0.22, roof - 0.065, roof + 0.008, 0.73], [0.31, roof - 0.085, roof - 0.065, 0.7]], paint, 0.34)
-	for s in [-1, 1]:
-		for handle in [-.92,-.12]:
-			box(handle,.816,s*.934,.186,.035,.038,"b4c1be")
-		box(-.42,.605,s*.935,.011,.46,.014,K)
-		g.rod(Vector3(0.21, roof - 0.06, s * 0.69), Vector3(1, 0.87, s * 0.79), 0.066, paint)
-		g.rod(Vector3(rear, roof - 0.09, s * 0.69), Vector3(rear - 0.32, 0.91, s * 0.79), 0.105, paint)
-		box( - 0.42, (roof + 0.88) * 0.5, 0.817 * s, 0.105, roof - 0.91, 0.04, K)
-		box(0, 0.39, s * 0.922, 2.1, 0.059, 0.044, K)
-		g.ball(Vector3(0.76, 0.985, s * 0.98), Vector3(0.228, 0.117, 0.235), paint)
-		for k in [-1, 1]:
-			box(k * 2.15, 0.539, 0, 0.032, 0.12, 0.43, C)
-		box(2.135, 0.662, s * 0.58, 0.039, 0.088, 0.384, "fff1cb", true)
-		box(-2.154, 0.685, s * 0.57, 0.04, 0.133, 0.411, "e53724", true)
-		box(2.16,.625,s*.59,.043,.031,.31,"ffc267",true)
-		box(-2.174,.708,s*.57,.034,.027,.29,"ffd0aa",true)
-		g.rod(Vector3(-2.08,.295,s*.58),Vector3(-2.235,.295,s*.58),.095,"86898b")
-		if i%3==0:
-			g.rod(Vector3(-1.41,roof+.07,s*.55),Vector3(.13,roof+.07,s*.55),.048,K)
-			for xx in [-1.33,.07]: box(xx,roof+.022,s*.55,.116,.104,.057,K)
-	var axles=[]
-	for xx in [-1.39,1.39]: axles.append(Street.axle(car,xx,i))
-	wheels.append(axles)
-	for j in 4: box(2.163, 0.375 + j * 0.037, 0, 0.033, 0.021, 0.9, K)
-	g.shade(0, 0, 6.6, 3.8, - 0.055)
-	g.finish()
-	g = old
+	var pair=[]
+	for axis in ["Axle0","Axle1"]:
+		var rims=car.get_node(axis)
+		var pivot=Node3D.new()
+		pivot.transform=rims.transform
+		car.add_child(pivot)
+		rims.reparent(pivot,false)
+		rims.transform=Transform3D.IDENTITY
+		pair.append(pivot)
+	wheels.append(pair)
+	preload("res://kern/crafts.gd").new(car).shade(0,0,6.6,3.8,-.055)
 	car.rotation.y = 0 if i % 2 else PI
 	car.scale = Vector3.ONE * (0.93 + 0.043 * (i % 4))
 
@@ -427,7 +405,7 @@ func _process(_dt):
 			distance=-transit.bus.position.x+15.5-s*7+extra*progress
 			lane=13.45
 		elif s<0 and transit.is_visible_in_tree(): lane=13.45
-		for axle in wheels[i]: axle.rotation.z = -distance/(.346*cars[i].scale.x)
+		for axle in wheels[i]: axle.rotation.z = -distance/(.35*cars[i].scale.x)
 		cars[i].position = Vector3(wrapf(distance + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, lane)
 
 func canopy(x, z):
