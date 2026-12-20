@@ -89,12 +89,42 @@
    "head_sha": "54da96ab9397954f1449538c8f1096985ea7b178",
    "display_title": "Werkstattvorteile und Nachfrage nach verfügbaren Tischen",
    "created_at": "2026-12-20T21:55:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.267",
+   "combined": true,
+   "file": {
+    "id": 17389957417,
+    "size_in_bytes": 65468737,
+    "expires_at": "2027-01-19T21:56:12Z",
+    "created_at": "2026-12-20T21:56:15Z"
+   }
+  },
+  {
+   "id": 50685100337,
+   "run_number": 672,
+   "head_branch": "team/spielsystem",
+   "head_sha": "54da96ab9397954f1449538c8f1096985ea7b178",
+   "display_title": "Werkstattvorteile und Nachfrage nach verfügbaren Tischen",
+   "created_at": "2026-12-20T21:55:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.267",
+   "combined": false,
+   "file": {
+    "id": 17389692564,
+    "size_in_bytes": 63871120,
+    "expires_at": "2027-01-19T21:55:44Z",
+    "created_at": "2026-12-20T21:55:47Z"
+   }
   },
   {
    "id": 50685076923,
@@ -103,12 +133,20 @@
    "head_sha": "54da96ab9397954f1449538c8f1096985ea7b178",
    "display_title": "Werkstattvorteile und Nachfrage nach verfügbaren Tischen",
    "created_at": "2026-12-20T21:54:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.266",
+   "combined": true,
+   "file": {
+    "id": 17389249883,
+    "size_in_bytes": 65468739,
+    "expires_at": "2027-01-19T21:56:21Z",
+    "created_at": "2026-12-20T21:56:25Z"
+   }
   },
   {
    "id": 50684909937,
@@ -227,7 +265,7 @@
    "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
    "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
    "created_at": "2026-12-20T21:52:56Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -269,8 +307,8 @@
    "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T21:52:43Z",
-   "status": "completed",
-   "conclusion": "failure",
+   "status": "in_progress",
+   "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
@@ -283,8 +321,8 @@
    "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T21:52:35Z",
-   "status": "completed",
-   "conclusion": "failure",
+   "status": "in_progress",
+   "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
@@ -297,8 +335,8 @@
    "head_sha": "4c4ee396cabfced3fa78049cc47e0cc3b474b372",
    "display_title": "Großlieferungen vom Wagen zur Tür tragen",
    "created_at": "2026-12-20T21:51:17Z",
-   "status": "completed",
-   "conclusion": "failure",
+   "status": "in_progress",
+   "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
@@ -311,8 +349,8 @@
    "head_sha": "4c4ee396cabfced3fa78049cc47e0cc3b474b372",
    "display_title": "Großlieferungen vom Wagen zur Tür tragen",
    "created_at": "2026-12-20T21:51:11Z",
-   "status": "completed",
-   "conclusion": "failure",
+   "status": "in_progress",
+   "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
@@ -595,5 +633,5 @@
    "common": true
   }
  ],
- "at": 1797803765515
+ "at": 1797803792476
 }
