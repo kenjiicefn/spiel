@@ -27,13 +27,69 @@
  ],
  "runs": [
   {
+   "id": 50686264024,
+   "run_number": 692,
+   "head_branch": "team/kern",
+   "head_sha": "5a23834aa67cc473ec018b518388ecdf19a5e288",
+   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
+   "created_at": "2026-12-20T22:06:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686259282,
+   "run_number": 691,
+   "head_branch": "team/kern",
+   "head_sha": "5a23834aa67cc473ec018b518388ecdf19a5e288",
+   "display_title": "Beidhändiger Transport, Weg zur Feinkost und Mischkorbtest",
+   "created_at": "2026-12-20T22:06:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686242472,
+   "run_number": 690,
+   "head_branch": "team/ausbau",
+   "head_sha": "db5188543ffda39e5a5b5c02fbbe3d231e3b5e01",
+   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
+   "created_at": "2026-12-20T22:06:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686237253,
+   "run_number": 689,
+   "head_branch": "team/ausbau",
+   "head_sha": "db5188543ffda39e5a5b5c02fbbe3d231e3b5e01",
+   "display_title": "Treppenhöhe und Obergeschoss im Depot synchronisieren",
+   "created_at": "2026-12-20T22:05:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50686228161,
    "run_number": 688,
    "head_branch": "team/npc",
    "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
    "display_title": "Großlieferungen vom Wagen zur Tür tragen",
    "created_at": "2026-12-20T22:05:55Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +103,7 @@
    "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
    "display_title": "Fahrer und Lagerkraft heben und tragen Pakete mit beiden Händen",
    "created_at": "2026-12-20T22:05:52Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +117,7 @@
    "head_sha": "a79df06a9c05db288d4b426092e9b89e8e24e4ce",
    "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
    "created_at": "2026-12-20T22:05:48Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -653,57 +709,7 @@
     "expires_at": "2027-01-19T21:53:41Z",
     "created_at": "2026-12-20T21:53:46Z"
    }
-  },
-  {
-   "id": 50684877063,
-   "run_number": 667,
-   "head_branch": "team/laden",
-   "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
-   "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
-   "created_at": "2026-12-20T21:52:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.262",
-   "combined": true,
-   "file": {
-    "id": 17390042180,
-    "size_in_bytes": 65468913,
-    "expires_at": "2027-01-19T21:57:13Z",
-    "created_at": "2026-12-20T21:57:18Z"
-   }
-  },
-  {
-   "id": 50684871750,
-   "run_number": 666,
-   "head_branch": "team/interface",
-   "head_sha": "d8e54aa77c689002deefd8b2899677bba1b20a86",
-   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
-   "created_at": "2026-12-20T21:52:52Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 50684860271,
-   "run_number": 665,
-   "head_branch": "team/interface",
-   "head_sha": "d8e54aa77c689002deefd8b2899677bba1b20a86",
-   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
-   "created_at": "2026-12-20T21:52:46Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1797804359237
+ "at": 1797804380159
 }
