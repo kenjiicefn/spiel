@@ -879,19 +879,24 @@ func _process(dt):
 			remote[id] = avatar
 		var a = remote[id]
 		var p = poses[id][0]
-		var seated=state.get("sitting",{}).has(id)
-		if seated:
-			var seat=Seating.seats(self).get(state.sitting[id])
-			if seat!=null: p=seat[0]
+		var seat=Seating.seats(self).get(state.sitting[id]) if state.get("sitting",{}).has(id) else null
+		var seated=seat!=null
+		if seated: p=seat[0]
 		var dest = Ausbau.world(p)
 		if !seated and poses[id].size()>2: dest.y+=poses[id][2]
-		var snap=seated or fresh_avatar or a.position.distance_to(dest)>3.
+		var snap=seated or a.seated>0 or fresh_avatar or a.position.distance_to(dest)>3.
 		a.position = dest if snap else a.position.lerp(dest,1.-exp(-16.*dt))
-		a.rotation.y = poses[id][1] + PI
+		a.rotation.y = (seat[1] if seated else poses[id][1]) + PI
+		if seated: a.heading=a.rotation.y
 		# Keep remote jumps continuous between network samples. Keep feet
 		# planted on landings and avoid easing through floors on teleports.
 		var height=poses[id][2] if poses[id].size()>2 else 0.
 		if snap or height<=0.: a.position.y=dest.y
+		if !snap and height<.03 and city.allowed(p):
+			var visual=Vector2(a.position.x,a.position.z)
+			if p.x>90: visual.x+=100
+			elif p.x< -180: visual.x-=200
+			if !city.allowed(visual): a.position=dest
 		a.sit(1. if seated else 0.)
 		a.walk(dt,0. if snap or height>.03 else 1.)
 		if !seated and height>.03:
@@ -1231,6 +1236,7 @@ func place_for_peer(id,k,kind,p,turn):
 	return "Möbel platziert"
 
 func role_for_order(i):
+	if i in [110,117,124,131,138,145]: return 4
 	if i in [18,19,20,230,231,232,233,234,404,405] or (i>=300 and i<320) or (i>=420 and i<424) or (i>=430 and i<442) or (i>=452 and i<456): return 2
 	if i in [6,7,8,9,10,460,461] or (i>=41 and i<=45) or (i>=48 and i<=77) or (i>=470 and i<482): return 4
 	if i in [5,11,14,15,16,21,22,23,24,25,26,27,28,29] or (i>=78 and i<=83) or (i>=88 and i<=94) or (i>=100 and i<106) or (i>=320 and i<393) or (i>=400 and i<456) or (i>=500 and i<860): return 1
@@ -1299,3 +1305,56 @@ func apply_upgrade(action,index,title):
 		"clean": preload("res://ausbau/reinigung.gd").buy(self)
 		"tv": preload("res://laden/speisekarte.gd").buy(self)
 		"name": rename_shop(title)
+
+@rpc("any_peer","call_remote","reliable")
+func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind:int):
+	var id=multiplayer.get_remote_sender_id()
+	if !host or !playing or !online or !poses.has(id) or !allowed_role(id,4): return
+	if build.active or state.carrier==id or state.trash_owner==id or state.sitting.has(id):
+		message.rpc_id(id,"Bauplatz belegt oder Hände voll")
+		return
+	if !point.is_finite() or turn<0 or turn>3 or finish<0 or finish>=build.FINISHES.size(): return
+	if action=="machine":
+		if item>=0 and item<6 and Ausbau.relocate(self,item,point): message.rpc_id(id,"Gerät angeschlossen")
+		else: message.rpc_id(id,"Anschluss nicht verfügbar")
+		return
+	if item<0: return
+	if item<6 and state.furniture[item]<-1: return
+	if item>=build.FIX:
+		if item<build.COUNTER and (!city.fixed_nodes.has(item-build.FIX) or !city.fixed_nodes[item-build.FIX].visible): return
+		if item>=10014 and (item-10014>=city.pots.size() or !city.pots[item-10014].visible): return
+	elif item>=10:
+		if item-10>=state.extra.size() or state.extra[item-10][0]!=kind: return
+	var check=preload("res://ausbau/bauen.gd").new()
+	check.held=item
+	check.point=point
+	check.turns=turn
+	if check.occupied(state,item): return
+	if action=="sell" and item>=10 and item<build.FIX:
+		build.sell_stored(self,item-10)
+		return
+	if action=="place":
+		if poses[id][0].distance_to(point)>5.: return
+		var error=check.validate(self)
+		if error!="":
+			message.rpc_id(id,error)
+			return
+	elif action!="store" or item<10 or (item>=build.FIX and item!=build.RACK): return
+	var target_point=null if action=="store" else point
+	if item>=build.FIX:
+		if !state.has("fixtures"): state.fixtures={}
+		state.fixtures[item-build.FIX]=[target_point,turn]
+	elif item>=10:
+		if !state.has("finishes"): state.finishes={}
+		state.finishes[str(item-10)]=finish
+		state.extra[item-10][1]=target_point
+		state.extra[item-10][2]=turn
+	elif item<6:
+		state.furniture[item]=6
+		state.free_pos[item]=point
+		state.turns[item]=turn
+	else:
+		state.table_pos[item-6]=point
+		state.table_rot[item-6]=turn
+	save()
+	message.rpc_id(id,"Eingelagert" if action=="store" else "Platziert")
