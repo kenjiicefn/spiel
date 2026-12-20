@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50638907632,
+   "run_number": 400,
+   "head_branch": "team/interface",
+   "head_sha": "8bce2cd672092a4680acb1fff92d4eba46b97d2d",
+   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
+   "created_at": "2026-12-20T14:41:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50638902082,
+   "run_number": 399,
+   "head_branch": "team/interface",
+   "head_sha": "8bce2cd672092a4680acb1fff92d4eba46b97d2d",
+   "display_title": "Drehbare Figur mit anpassbaren Brillen und Ohrschmuck",
+   "created_at": "2026-12-20T14:41:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50638544259,
    "run_number": 398,
    "head_branch": "team/interface",
@@ -720,5 +748,5 @@
    }
   }
  ],
- "at": 1797777588043
+ "at": 1797777707767
 }
