@@ -55,7 +55,7 @@
    "head_sha": "c39f5848fa3ad8427d2506f8a19d8237f9ecaf1c",
    "display_title": "Spielsystem · Admin mit Spitzenpersonal, Qualitätsvorrat und offenen Zugängen",
    "created_at": "2026-12-20T00:15:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -623,5 +623,5 @@
    }
   }
  ],
- "at": 1797725731706
+ "at": 1797725752906
 }
