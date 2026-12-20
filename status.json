@@ -18,12 +18,19 @@
    "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
    "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T13:49:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17368618732,
+    "size_in_bytes": 45487744,
+    "expires_at": "2027-01-19T13:50:44Z",
+    "created_at": "2026-12-20T13:50:48Z"
+   }
   },
   {
    "id": 50633462018,
@@ -32,12 +39,19 @@
    "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
    "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T13:49:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17368159752,
+    "size_in_bytes": 45487741,
+    "expires_at": "2027-01-19T13:50:51Z",
+    "created_at": "2026-12-20T13:50:55Z"
+   }
   },
   {
    "id": 50633457623,
@@ -507,28 +521,7 @@
     "expires_at": "2027-01-19T12:37:16Z",
     "created_at": "2026-12-20T12:37:19Z"
    }
-  },
-  {
-   "id": 50626002656,
-   "run_number": 340,
-   "head_branch": "team/spielsystem",
-   "head_sha": "777e61d5b57c1d6aa8b8232f4e4a6a24ff57f7ed",
-   "display_title": "Zweierbestellungen gemeinsam platzieren und Produkte in Spielerhänden…",
-   "created_at": "2026-12-20T12:36:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17366201644,
-    "size_in_bytes": 45485110,
-    "expires_at": "2027-01-19T12:37:45Z",
-    "created_at": "2026-12-20T12:37:49Z"
-   }
   }
  ],
- "at": 1797774642070
+ "at": 1797774664170
 }
