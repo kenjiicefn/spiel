@@ -103,12 +103,19 @@
    "head_sha": "f2e02895015e5a63a39eae944416efc7f263bdcd",
    "display_title": "3D-Ablagen am Küchenpass und keine doppelten Teller",
    "created_at": "2026-12-20T12:00:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364252526,
+    "size_in_bytes": 45473136,
+    "expires_at": "2027-01-19T12:01:21Z",
+    "created_at": "2026-12-20T12:01:25Z"
+   }
   },
   {
    "id": 50622241631,
@@ -117,12 +124,40 @@
    "head_sha": "bbb6f33b718c6eacf317041e557342dfc6eec54e",
    "display_title": "Maschinen zeigen nur noch abholbereite Ware in der Küche",
    "created_at": "2026-12-20T12:00:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365000444,
+    "size_in_bytes": 45473137,
+    "expires_at": "2027-01-19T12:01:21Z",
+    "created_at": "2026-12-20T12:01:26Z"
+   }
+  },
+  {
+   "id": 50622241631,
+   "run_number": 286,
+   "head_branch": "team/ausbau",
+   "head_sha": "bbb6f33b718c6eacf317041e557342dfc6eec54e",
+   "display_title": "Maschinen zeigen nur noch abholbereite Ware in der Küche",
+   "created_at": "2026-12-20T12:00:09Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364322267,
+    "size_in_bytes": 45470300,
+    "expires_at": "2027-01-19T12:00:48Z",
+    "created_at": "2026-12-20T12:00:52Z"
+   }
   },
   {
    "id": 50622229997,
@@ -131,12 +166,19 @@
    "head_sha": "bbb6f33b718c6eacf317041e557342dfc6eec54e",
    "display_title": "Maschinen zeigen nur noch abholbereite Ware in der Küche",
    "created_at": "2026-12-20T12:00:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364232527,
+    "size_in_bytes": 45471079,
+    "expires_at": "2027-01-19T12:01:12Z",
+    "created_at": "2026-12-20T12:01:16Z"
+   }
   },
   {
    "id": 50622084037,
@@ -613,49 +655,7 @@
     "expires_at": "2027-01-19T11:55:07Z",
     "created_at": "2026-12-20T11:55:12Z"
    }
-  },
-  {
-   "id": 50621664409,
-   "run_number": 265,
-   "head_branch": "team/npc",
-   "head_sha": "d8fc5d943965d04f8e3384d8541f6d38851ff3ef",
-   "display_title": "Tragen, Essen, Geschirr und animierte Mitarbeiterhände",
-   "created_at": "2026-12-20T11:53:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364656057,
-    "size_in_bytes": 45465535,
-    "expires_at": "2027-01-19T11:55:13Z",
-    "created_at": "2026-12-20T11:55:17Z"
-   }
-  },
-  {
-   "id": 50621664409,
-   "run_number": 265,
-   "head_branch": "team/npc",
-   "head_sha": "d8fc5d943965d04f8e3384d8541f6d38851ff3ef",
-   "display_title": "Tragen, Essen, Geschirr und animierte Mitarbeiterhände",
-   "created_at": "2026-12-20T11:53:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364202366,
-    "size_in_bytes": 45450985,
-    "expires_at": "2027-01-19T11:54:37Z",
-    "created_at": "2026-12-20T11:54:40Z"
-   }
   }
  ],
- "at": 1797768061592
+ "at": 1797768092595
 }
