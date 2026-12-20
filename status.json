@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50622279356,
+   "run_number": 292,
+   "head_branch": "team/interface",
+   "head_sha": "0776d481286681401033d5a258149b4ce3bb0f1e",
+   "display_title": "Beförderung und Vertragsverwaltung im Schichtplan",
+   "created_at": "2026-12-20T12:00:29Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50622269262,
    "run_number": 291,
    "head_branch": "team/interface",
    "head_sha": "0776d481286681401033d5a258149b4ce3bb0f1e",
    "display_title": "Beförderung und Vertragsverwaltung im Schichtplan",
    "created_at": "2026-12-20T12:00:23Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "902d8fc9ff3781eab7c7732b8c3250e7061a1b19",
    "display_title": "Geräteverschleiß je Station, Verträge, Motivation und Erholung",
    "created_at": "2026-12-20T12:00:22Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +89,7 @@
    "head_sha": "f2e02895015e5a63a39eae944416efc7f263bdcd",
    "display_title": "3D-Ablagen am Küchenpass und keine doppelten Teller",
    "created_at": "2026-12-20T12:00:16Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -641,70 +655,7 @@
     "expires_at": "2027-01-19T11:54:37Z",
     "created_at": "2026-12-20T11:54:40Z"
    }
-  },
-  {
-   "id": 50621656126,
-   "run_number": 264,
-   "head_branch": "team/npc",
-   "head_sha": "d8fc5d943965d04f8e3384d8541f6d38851ff3ef",
-   "display_title": "Tragen, Essen, Geschirr und animierte Mitarbeiterhände",
-   "created_at": "2026-12-20T11:53:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363374967,
-    "size_in_bytes": 45455869,
-    "expires_at": "2027-01-19T11:55:00Z",
-    "created_at": "2026-12-20T11:55:04Z"
-   }
-  },
-  {
-   "id": 50621654524,
-   "run_number": 263,
-   "head_branch": "team/kern",
-   "head_sha": "ad1d5152fbab2e66111cc11f5b2ae40a54de81a7",
-   "display_title": "Bedienpunkte und Tassenabholung an der vorderen Kaffeebar",
-   "created_at": "2026-12-20T11:53:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364432145,
-    "size_in_bytes": 45455868,
-    "expires_at": "2027-01-19T11:54:58Z",
-    "created_at": "2026-12-20T11:55:01Z"
-   }
-  },
-  {
-   "id": 50621654524,
-   "run_number": 263,
-   "head_branch": "team/kern",
-   "head_sha": "ad1d5152fbab2e66111cc11f5b2ae40a54de81a7",
-   "display_title": "Bedienpunkte und Tassenabholung an der vorderen Kaffeebar",
-   "created_at": "2026-12-20T11:53:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364456545,
-    "size_in_bytes": 45451116,
-    "expires_at": "2027-01-19T11:54:21Z",
-    "created_at": "2026-12-20T11:54:24Z"
-   }
   }
  ],
- "at": 1797768030086
+ "at": 1797768061592
 }
