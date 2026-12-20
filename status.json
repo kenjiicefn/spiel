@@ -33,7 +33,7 @@
    "head_sha": "07b16add0ea16dc2068186b1bf5dff62d07add36",
    "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
    "created_at": "2026-12-20T21:55:38Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "07b16add0ea16dc2068186b1bf5dff62d07add36",
    "display_title": "Wirkung der Arbeitsplätze im Möbelhaus anzeigen",
    "created_at": "2026-12-20T21:55:35Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -227,8 +227,8 @@
    "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
    "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
    "created_at": "2026-12-20T21:52:56Z",
-   "status": "completed",
-   "conclusion": "failure",
+   "status": "queued",
+   "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
@@ -593,21 +593,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50677275855,
-   "run_number": 650,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b6e3778308894afde5a913899fd5bdec62457336",
-   "display_title": "Merge pull request #174 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-20T20:41:00Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797803740944
+ "at": 1797803765515
 }
