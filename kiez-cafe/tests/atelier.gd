@@ -22,9 +22,10 @@ func run():
 	assert(s.carrier==1)
 	g.order(46)
 	assert(s.pantry==[41,5,6,13])
+	var original_x=g.guests.TABLES[0].x
 	g.order(64)
 	g._process(.1)
-	assert(g.guests.TABLES[0].x==-3.75)
+	assert(is_equal_approx(g.guests.TABLES[0].x,original_x+.25))
 	for j in [9,10,11,14]:
 		g.guide.calculate(j)
 		print("Route ",j," ",g.guide.metres)

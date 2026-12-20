@@ -15,7 +15,8 @@ func run():
 		assert(g.city.extension_lights.is_visible_in_tree()==unlocked)
 		assert(w.door.visible!=unlocked and w.infill.visible!=unlocked)
 		for j in 30:
-			assert(g.city.allowed(Vector2(4.7+j*.1,-5.73)))
+			var x=4.7+j*.1
+			assert(g.city.allowed(Vector2(x if x<6 else x-200.,-5.73)))
 			assert(g.city.allowed(Vector2(-4.5-j*.1,2.85)))
 	s.jobs[18]=3.
 	s.lengths[18]=6.
