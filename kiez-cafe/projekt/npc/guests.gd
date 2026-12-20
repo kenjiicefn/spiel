@@ -8,7 +8,7 @@ var dishes = []
 var remains=[]
 var meals=[]
 var designs=[]
-var stools = []
+var companions=preload("res://npc/begleitung.gd").new()
 var paths = preload("res://npc/wege.gd").new()
 func setup(city):
 	paths.city = city
@@ -59,7 +59,7 @@ func setup(city):
 			variants.append(used)
 		remains.append(variants)
 		n.visible = false
-func record(s,item,origin=Vector2.ZERO):
+func record(s,item,origin=Vector2.ZERO,second=-1):
 	var seated_at=s.time+(3.8 if origin!=Vector2.ZERO else 0.)
 	var seat = -1
 	var occupied=s.get("sitting",{}).values()
@@ -75,6 +75,7 @@ func record(s,item,origin=Vector2.ZERO):
 			s.tables[j] = seated_at
 			if !s.has("table_orders"): s.table_orders={}
 			s.table_orders[j]=[seated_at,item]
+			if second>=0: companions.reserve(s,j,self,seated_at,second)
 			break
 	s.visits[index] = [seated_at, seat, item]
 	# Keep the departure route stable if the table is moved after cleaning.
@@ -101,6 +102,7 @@ func visit_clock(age,j):
 
 func update_dishes(s):
 	paths.refresh(s,TABLES,angles)
+	companions.sync(s,self)
 	for j in dishes.size():
 		var age=visit_clock(s.time-s.tables[j],j)
 		var used=s.tables[j]>=0
