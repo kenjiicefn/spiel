@@ -21,14 +21,14 @@ func run():
 	s.tables[0]=1.
 	for item in [0,2]:
 		s.visits[0]=[1.,0,item]
-		s.time=11.6
+		s.time=11.05
 		g.guests.update_dishes(s)
 		a.position=Vector3(-4,0,.554)
 		a.sit(1.)
 		a.interact(s,0,g.guests)
 		if item==0: assert(g.guests.meals[0].get_node("Vessel").global_position.y>1.)
 		else: assert(a.bite.visible)
-	s.time=16.
+	s.time=14.2
 	g.guests.update_dishes(s)
 	a.interact(s,0,g.guests)
 	assert(a.fabric.get_shader_parameter("reach").w>.95 and !a.bite.visible)

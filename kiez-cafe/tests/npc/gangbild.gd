@@ -36,7 +36,7 @@ func run():
 	s.open=false
 	s.visits[0]=[0.,11,0,[Vector2(107,1),0.]]
 	var prev=Vector2.ZERO
-	for frame in range(2899,3502):
+	for frame in range(2699,3302):
 		s.time=frame*.01
 		var point=g.guests.pose(s,0,0.)[0]
 		assert(prev.distance_to(point)<.2)
