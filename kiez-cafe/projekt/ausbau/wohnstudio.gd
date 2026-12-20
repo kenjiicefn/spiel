@@ -1,5 +1,5 @@
 extends RefCounted
-const ITEMS=[["Lesesessel · Petrol",68],["Messinglampe",39],["Kiez-Bibliothek",86],["Kuchenvitrine",112],["Olivenbaum",58],["Schallplattenbar",95],["Mosaikpodest",32],["Touch-Bestellterminal",2400],["Samtsofa · Petrol",185],["Ecksofa · Terrakotta",365],["Lounge-Couchtisch",89],["Polsterhocker",59],["Vertäfelte Trennwand",95],["Sprossenfenster",115],["Offener Durchgang",85],["Thekenmodul",145],["Schirmlampe",65]]
+const ITEMS=[["Lesesessel · Petrol",68],["Messinglampe",39],["Kiez-Bibliothek",86],["Kuchenvitrine",112],["Olivenbaum",58],["Schallplattenbar",95],["Mosaikpodest",32],["Touch-Bestellterminal",2400],["Samtsofa · Petrol",185],["Ecksofa · Terrakotta",365],["Lounge-Couchtisch",89],["Polsterhocker",59],["Vertäfelte Trennwand",95],["Sprossenfenster",115],["Offener Durchgang",85],["Thekenmodul",145],["Schirmlampe",65],["Farn im Terrakottatopf",48],["Bogenleuchte",89]]
 const WOOD="885132"
 const BRASS="dbab63"
 const TEAL="2c6862"
