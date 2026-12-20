@@ -55,12 +55,40 @@
    "head_sha": "b782abe83b4fd25b80572d4c16bc09516d104d3b",
    "display_title": "Reinigung kehrt nach dem Einsatz ins Lager oder in die Teampause zurück",
    "created_at": "2026-12-20T13:33:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17369045541,
+    "size_in_bytes": 45487816,
+    "expires_at": "2027-01-19T13:34:39Z",
+    "created_at": "2026-12-20T13:34:42Z"
+   }
+  },
+  {
+   "id": 50631829424,
+   "run_number": 353,
+   "head_branch": "team/spielsystem",
+   "head_sha": "b782abe83b4fd25b80572d4c16bc09516d104d3b",
+   "display_title": "Reinigung kehrt nach dem Einsatz ins Lager oder in die Teampause zurück",
+   "created_at": "2026-12-20T13:33:32Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17368406883,
+    "size_in_bytes": 45484921,
+    "expires_at": "2027-01-19T13:34:18Z",
+    "created_at": "2026-12-20T13:34:22Z"
+   }
   },
   {
    "id": 50631824544,
@@ -69,12 +97,19 @@
    "head_sha": "b782abe83b4fd25b80572d4c16bc09516d104d3b",
    "display_title": "Reinigung kehrt nach dem Einsatz ins Lager oder in die Teampause zurück",
    "created_at": "2026-12-20T13:33:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17368054317,
+    "size_in_bytes": 45487835,
+    "expires_at": "2027-01-19T13:34:43Z",
+    "created_at": "2026-12-20T13:34:47Z"
+   }
   },
   {
    "id": 50631698541,
@@ -560,5 +595,5 @@
    "common": true
   }
  ],
- "at": 1797773643445
+ "at": 1797773698365
 }
