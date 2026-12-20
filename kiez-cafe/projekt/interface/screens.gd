@@ -701,15 +701,22 @@ func recipes(at_oven):
 			else: txt("Freigeschaltet   ·   Am Ofen zubereiten",x+24,y+138,552,53,19,GREEN)
 
 func depot():
-	header("Depot   /   Supermarkt","Direktkauf an der Kasse. Die Zutaten kommen sofort ins Café.")
+	header("Depot   /   Supermarkt","Einzelwaren und Vorratspakete kommen direkt ins Café.")
+	var names=["Espressodose","Vollmilch","Blätterteig","Käserad"]
+	for i in range(3,Shop.BUNDLES.size()):
+		var k=i-3
+		var x=94+317*k
+		box(x,247,299,168,PAPER)
+		txt(names[k],x+18,259,267,36,23)
+		txt("%d × %s   ·   Lager %d"%[Shop.BUNDLES[i][k],B.ING[k],g.state.pantry[k]],x+18,299,271,30,17,SOFT)
+		btn("Kaufen   ·   %d €"%Shop.COSTS[i],x+17,343,265,50,cook.bind(88+i),GREEN,18,g.state.money<Shop.COSTS[i])
 	for j in 3:
 		var x=94+423*j
-		box(x,253,404,379,PAPER)
-		txt(["Donut-Set","Backtag","Großküche"][j],x+23,278,355,50,27)
+		box(x,435,404,264,PAPER)
+		txt(["Donut-Set","Backtag","Großküche"][j],x+22,449,355,40,25)
 		for k in 4:
-			txt("%s   × %d"%[B.ING[k],Shop.BUNDLES[j][k]],x+24,340+k*43,355,38,19,SOFT)
-		btn("Kaufen   ·   %d €"%Shop.COSTS[j],x+23,541,357,59,cook.bind(88+j),GREEN,19,g.state.money<Shop.COSTS[j])
-
+			txt("%s   × %d"%[B.ING[k],Shop.BUNDLES[j][k]],x+24,495+k*31,355,31,18,SOFT)
+		btn("Kaufen   ·   %d €"%Shop.COSTS[j],x+23,631,357,50,cook.bind(88+j),GREEN,18,g.state.money<Shop.COSTS[j])
 
 func showroom(id,meal=false):
 	var holder=SubViewportContainer.new()
