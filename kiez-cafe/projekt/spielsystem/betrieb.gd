@@ -57,6 +57,9 @@ func wage(s, i, cost):
 	s.strain[i]+=1
 func unit_price(i):
 	return M.unit(game.get_ref().state,i,PACKS[i][1])
+func delivery_fee(subtotal):
+	return 2 if subtotal>0 and subtotal<20 else 0
+
 func quote(cart):
 	var pack=["Sammelbestellung",0,[0,0,0,0]]
 	for i in cart.size():
@@ -73,6 +76,7 @@ func request(s,index,cart=[]):
 	var pack=quote(cart) if cart.size() else [PACKS[index][0],unit_price(index),PACKS[index][2]]
 	if s.supplier==1 and pack[2].reduce(func(n,v): return n+v,0)<20: return "Großlager · mindestens 20 Einheiten"
 	if pack[1]<=0: return "Warenkorb leer"
+	pack[1]+=delivery_fee(pack[1])
 	if s.money < pack[1]: return "Nicht genug Geld für diese Bestellung"
 	charge(s, pack[1])
 	s.shipment = index

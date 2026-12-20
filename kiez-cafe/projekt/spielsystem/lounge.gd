@@ -192,7 +192,7 @@ static func update(g):
 
 static func purchase(g,id,peer,position):
 	var s=g.state
-	if !g.host or !s.open: return false
+	if !g.host or !s.open or id<0 or id>=20+W.MENU.size(): return false
 	if id>=20:
 		if !W.available(s,id-20) or W.missing(s,id-20)>=0: return false
 	elif !Catalog.available(s).has(id): return false
@@ -244,7 +244,8 @@ const GROUPS=[
 	["Süßes",[2,4,5,6,7]],
 	["Eis & Waffeln",[10,11,12,13]],
 	["Brot & Snacks",[3,8,9,14,15]],
-	["Panini",[18,19]],["Winterbar",[20,21,25,26,27]],["Dessert & Eis",[22,23,24,28,29]]]
+	["Panini",[18,19]],["Winterbar",[20,21,25,26,27]],["Dessert & Eis",[22,23,24,28,29]],
+	["Hauskarte",[30,31,32,33,34]]]
 
 static func choose(ui,category,id):
 	ui.category=category
@@ -281,7 +282,7 @@ static func page(ui):
 			if portion(s,item)>0:
 				first=item
 				break
-		ui.btn(GROUPS[i][0],124+i*171,151,164,52,choose.bind(ui,i,first),ui.GOLD if i==ui.category else "284c46",16,first<0)
+		ui.btn(GROUPS[i][0],124+i*149,151,144,52,choose.bind(ui,i,first),ui.GOLD if i==ui.category else "284c46",16,first<0)
 	ui.box(124,228,558,487,ui.BG,20)
 	ui.txt(GROUPS[ui.category][0],152,245,449,53,30)
 	var row=0
