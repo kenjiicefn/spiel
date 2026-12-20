@@ -32,7 +32,7 @@
    "head_sha": "f36f410df2987f52eb3609fce5bff47d7d648094",
    "display_title": "Lesesalon mit getrennten Kollisionen für Tische und Sessel",
    "created_at": "2026-12-20T13:54:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -74,12 +74,19 @@
    "head_sha": "f36f410df2987f52eb3609fce5bff47d7d648094",
    "display_title": "Lesesalon: Tisch und Sessel einzeln begrenzen",
    "created_at": "2026-12-20T13:53:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17368878497,
+    "size_in_bytes": 45488662,
+    "expires_at": "2027-01-19T13:54:51Z",
+    "created_at": "2026-12-20T13:54:54Z"
+   }
   },
   {
    "id": 50633878935,
@@ -88,12 +95,19 @@
    "head_sha": "90fa3d95a24d9268e1a7a36d2877c1dc0f93eaa4",
    "display_title": "Sprunghöhe ab Standfläche, Sitzwege und stabile Handgelenke",
    "created_at": "2026-12-20T13:53:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17368943381,
+    "size_in_bytes": 45488662,
+    "expires_at": "2027-01-19T13:54:51Z",
+    "created_at": "2026-12-20T13:54:55Z"
+   }
   },
   {
    "id": 50633466610,
@@ -495,5 +509,5 @@
    }
   }
  ],
- "at": 1797774867842
+ "at": 1797774910557
 }
