@@ -10,7 +10,7 @@ const SEASON=["Frühling","Sommer","Herbst","Winter"]
 const Progress=preload("res://ausbau/progress.gd")
 
 static func init(s):
-	s.merge({"lost":0,"lost_today":0,"complaints":0,"supplier":0,"debt":0,"wear":0,"uses":0,
+	s.merge({"roster":[0,0,0,0],"duty":[true,true,true,true],"lost":0,"lost_today":0,"complaints":0,"supplier":0,"debt":0,"wear":0,"uses":0,
 		"lots":[[],[],[],[]],"network":0,"settled":0,"statement":[],"regulars":{},"refund":0,
 		"weather":0,"team_energy":100,"training":0,"manager":false,"policy":0,"patience":0,"stars_total":0,"ratings":0})
 	balance_stock(s)
@@ -80,7 +80,7 @@ static func close(s):
 	var water=ceili(s.uses/10.)
 	var interest=ceili(s.debt*.03)
 	var turnover=0
-	if has_site(s,3) and (s.crew[2]==1 or s.manager): turnover+=80 if has_site(s,7) else 40
+	if has_site(s,3) and ((s.crew[2]==1 and s.roster[2]!=3) or s.manager): turnover+=80 if has_site(s,7) else 40
 	for contract in [[1,8,2,34],[2,2,3,45]]:
 		var id=contract[1]
 		var reserved=s.counter_goods.count(id)+s.hands.values().count(id)
@@ -109,6 +109,12 @@ static func close(s):
 static func action(g,s,i,actor):
 	if actor!=1: return "Nur die Caféleitung"
 	if s.minute>=1200.: return "Erst den nächsten Tag starten"
+	if i>=420 and i<424:
+		var k=i-420
+		if !(s.care if k==3 else s.crew[k]): return "Erst einstellen"
+		s.roster[k]=(s.roster[k]+1)%4
+		schedule(s)
+		return SHIFTS[s.roster[k]]
 	if i==400:
 		s.supplier=(s.supplier+1)%3
 		return SUPPLIERS[s.supplier]
@@ -148,3 +154,14 @@ static func action(g,s,i,actor):
 		s.network|=1<<j
 		return PROJECTS[j]+" eröffnet"
 	return "Nicht verfügbar"
+
+const SHIFTS=["Ganztags","Früh · 8–14","Spät · 14–20","Heute frei"]
+
+static func schedule(s):
+	for k in 4:
+		var plan=s.roster[k]
+		s.duty[k]=plan==0 or (plan==1 and s.minute<840.) or (plan==2 and s.minute>=840.) or (k==0 and s.pickup>=0)
+	if !s.duty[3] and !s.care_job.is_empty():
+		s.care_job=[]
+		s.care_path=[]
+		s.care_until=0.

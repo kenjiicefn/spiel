@@ -125,6 +125,8 @@ static func admin(g):
 	s.network=255
 	s.training=5
 	s.manager=true
+	s.roster.fill(0)
+	s.duty.fill(true)
 	s.care=1
 	s.stars.fill(5)
 	preload("res://spielsystem/winter.gd").admin(s)

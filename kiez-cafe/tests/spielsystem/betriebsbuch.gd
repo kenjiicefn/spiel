@@ -14,6 +14,17 @@ func run():
 	g._process(.01)
 	assert(s.lost==1 and before==[s.money,s.stock,s.sold])
 	for page in ["buy","finance","leitung"]: g.menu(page)
+	s.crew[0]=1
+	g.order(420)
+	assert(s.duty[0])
+	g.order(420)
+	assert(!s.duty[0])
+	s.pickup=0.
+	g.biz.M.schedule(s)
+	assert(s.duty[0])
+	s.pickup=-1.
+	s.crew[0]=0
+	g.menu("schichten")
 	g.order(401)
 	assert(s.debt==100 and s.money==160)
 	g.Service.close(s)
