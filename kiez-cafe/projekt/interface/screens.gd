@@ -746,7 +746,8 @@ func showroom(id,meal=false):
 	holder.add_child(vp)
 	vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	var height=.226 if meal else g.build.HEIGHT[id]
-	display_model=preload("res://produkte/teller.gd").make(id) if meal else g.build.copy_model(g,id)
+	if meal and id>=20: display_model=preload("res://produkte/spezial.gd").make(id-20)
+	else: display_model=preload("res://produkte/teller.gd").make(id) if meal else g.build.copy_model(g,id)
 	vp.add_child(display_model)
 	var camera=Camera3D.new()
 	vp.add_child(camera)
@@ -756,7 +757,7 @@ func showroom(id,meal=false):
 	camera.position=Vector3(0,height*.93,3.8)
 	camera.look_at(Vector3.UP*height*.49)
 	if meal:
-		var tall=id in [0,1,12,13,16,17]
+		var tall=id in [0,1,12,13,16,17,20,21,25,26,27,28,29]
 		camera.size=.337 if tall else .244
 		camera.position=Vector3(0,.61 if tall else .93,1.)
 		camera.look_at(Vector3.UP*(.093 if tall else .036))
@@ -1000,6 +1001,12 @@ func counter_page(name):
 			field.grab_focus()
 		"coffee":
 			var id=g.target
+			if !g.lesson.active and s.has("winter") and s.winter.fit&8:
+				for k in 3:
+					var known=s.winter.recipes&(1<<(5+k))
+					var title=["Vollmilch","Haferdrink","Mandeldrink"][k]
+					var drink=["Cortado","Haferlatte","Mandelmokka"][k]
+					btn(title+"  ·  "+drink+"  "+str(s.winter.get("ready",[0,0,0])[k]),380+229*k,554,222,48,g.send.bind(390+k),GREEN,14,!known or !g.host)
 			if s.get("on_tray",[false,false])[id]:
 				txt("%s   ·   %d im Vorrat"%[g.FOOD[id],s.stock[id]],380,234,665,60,24)
 				txt("Stell die Tassen zur Seite, bevor du neu brühst.",380,302,665,55,20,SOFT)
