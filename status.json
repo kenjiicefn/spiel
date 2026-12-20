@@ -27,13 +27,83 @@
  ],
  "runs": [
   {
+   "id": 50651497723,
+   "run_number": 493,
+   "head_branch": "team/spielsystem",
+   "head_sha": "69d89612b8399c034c1049864f3a086cd5aec081",
+   "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
+   "created_at": "2026-12-20T16:38:41Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50651492980,
+   "run_number": 492,
+   "head_branch": "team/spielsystem",
+   "head_sha": "69d89612b8399c034c1049864f3a086cd5aec081",
+   "display_title": "Anreisen und Parkplätze an Besuche binden",
+   "created_at": "2026-12-20T16:38:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50651485201,
+   "run_number": 491,
+   "head_branch": "team/kern",
+   "head_sha": "78e79409aa0cca42379580a543f5e11b7db8409a",
+   "display_title": "Kurze Bewegungsschritte an Wänden und Durchgängen",
+   "created_at": "2026-12-20T16:38:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50651477397,
+   "run_number": 490,
+   "head_branch": "team/kern",
+   "head_sha": "78e79409aa0cca42379580a543f5e11b7db8409a",
+   "display_title": "Kurze Bewegungsschritte an Wänden und Durchgängen",
+   "created_at": "2026-12-20T16:38:29Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50651474746,
+   "run_number": 489,
+   "head_branch": "team/npc",
+   "head_sha": "2bfac2e002a15d1fec01680a2b642080ee35d1ff",
+   "display_title": "Anreisen, Rückwege und geprüfte Laufwege",
+   "created_at": "2026-12-20T16:38:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50651464517,
    "run_number": 488,
    "head_branch": "team/npc",
    "head_sha": "2bfac2e002a15d1fec01680a2b642080ee35d1ff",
    "display_title": "Anreisen, Rückwege und geprüfte Laufwege",
    "created_at": "2026-12-20T16:38:22Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +117,7 @@
    "head_sha": "bb32db9301ed39fe8cc6929426244fe25c7e3504",
    "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
    "created_at": "2026-12-20T16:38:18Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -513,87 +583,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50645696474,
-   "run_number": 468,
-   "head_branch": "team/interface",
-   "head_sha": "bcb793acebd12b2816ee50da772651e259ca853b",
-   "display_title": "Lagerbelegung, Restmengen und echte Kaufpreise im Büro und Supermarkt",
-   "created_at": "2026-12-20T15:44:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.63",
-   "combined": true,
-   "file": {
-    "id": 17373488414,
-    "size_in_bytes": 45552524,
-    "expires_at": "2027-01-19T15:45:45Z",
-    "created_at": "2026-12-20T15:45:49Z"
-   }
-  },
-  {
-   "id": 50645696474,
-   "run_number": 468,
-   "head_branch": "team/interface",
-   "head_sha": "bcb793acebd12b2816ee50da772651e259ca853b",
-   "display_title": "Lagerbelegung, Restmengen und echte Kaufpreise im Büro und Supermarkt",
-   "created_at": "2026-12-20T15:44:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.63",
-   "combined": false,
-   "file": {
-    "id": 17373169461,
-    "size_in_bytes": 45551975,
-    "expires_at": "2027-01-19T15:45:50Z",
-    "created_at": "2026-12-20T15:45:53Z"
-   }
-  },
-  {
-   "id": 50645692316,
-   "run_number": 467,
-   "head_branch": "team/interface",
-   "head_sha": "bcb793acebd12b2816ee50da772651e259ca853b",
-   "display_title": "Lagerbelegung, Restmengen und echte Kaufpreise im Büro und Supermarkt",
-   "created_at": "2026-12-20T15:44:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.62",
-   "combined": true,
-   "file": {
-    "id": 17374286169,
-    "size_in_bytes": 45552525,
-    "expires_at": "2027-01-19T15:46:34Z",
-    "created_at": "2026-12-20T15:46:38Z"
-   }
-  },
-  {
-   "id": 50645688215,
-   "run_number": 466,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6e32e7298dc148b88ea70a2ceacef9d8d093a19f",
-   "display_title": "Merge pull request #128 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T15:44:43Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797784708909
+ "at": 1797784742380
 }
