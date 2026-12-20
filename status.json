@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 50625039785,
+   "run_number": 322,
+   "head_branch": "team/kern",
+   "head_sha": "916bc9ad89c0d3b136e8aa4f7fdf5a673a81134c",
+   "display_title": "Sitzprüfung für Host und Gäste und aktualisierte Spieltests",
+   "created_at": "2026-12-20T12:27:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50625034685,
+   "run_number": 321,
+   "head_branch": "team/kern",
+   "head_sha": "916bc9ad89c0d3b136e8aa4f7fdf5a673a81134c",
+   "display_title": "Sitzplätze hinter Wänden sperren und Regressionstests für Küche, Kass…",
+   "created_at": "2026-12-20T12:27:14Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50625015871,
+   "run_number": 320,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0660cedb6d37e206de3812cb6278bcad6211da01",
+   "display_title": "Merge pull request #92 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T12:27:03Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50624956120,
    "run_number": 319,
    "head_branch": "cafe-weiterentwicklung",
@@ -606,70 +648,7 @@
     "expires_at": "2027-01-19T12:21:36Z",
     "created_at": "2026-12-20T12:21:40Z"
    }
-  },
-  {
-   "id": 50624148741,
-   "run_number": 298,
-   "head_branch": "team/spielsystem",
-   "head_sha": "873b2892a1b661761f263648b4f9cb39e366f41c",
-   "display_title": "A5/A6 · Einzelwartung und bezahlter Urlaub mit automatischer Rückkehr",
-   "created_at": "2026-12-20T12:18:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364853156,
-    "size_in_bytes": 45475421,
-    "expires_at": "2027-01-19T12:19:43Z",
-    "created_at": "2026-12-20T12:19:47Z"
-   }
-  },
-  {
-   "id": 50624148741,
-   "run_number": 298,
-   "head_branch": "team/spielsystem",
-   "head_sha": "873b2892a1b661761f263648b4f9cb39e366f41c",
-   "display_title": "A5/A6 · Einzelwartung und bezahlter Urlaub mit automatischer Rückkehr",
-   "created_at": "2026-12-20T12:18:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17365078361,
-    "size_in_bytes": 45474976,
-    "expires_at": "2027-01-19T12:19:31Z",
-    "created_at": "2026-12-20T12:19:35Z"
-   }
-  },
-  {
-   "id": 50624144809,
-   "run_number": 297,
-   "head_branch": "team/spielsystem",
-   "head_sha": "873b2892a1b661761f263648b4f9cb39e366f41c",
-   "display_title": "A5/A6 · Einzelwartung und bezahlter Urlaub mit automatischer Rückkehr",
-   "created_at": "2026-12-20T12:18:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364889445,
-    "size_in_bytes": 45475420,
-    "expires_at": "2027-01-19T12:19:42Z",
-    "created_at": "2026-12-20T12:19:45Z"
-   }
   }
  ],
- "at": 1797769621155
+ "at": 1797769650765
 }
