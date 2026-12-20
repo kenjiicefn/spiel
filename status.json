@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50672362743,
+   "run_number": 612,
+   "head_branch": "team/stadt",
+   "head_sha": "9d802f079d2a1d2f96314386784bc093dd161768",
+   "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
+   "created_at": "2026-12-20T19:54:28Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672358981,
+   "run_number": 611,
+   "head_branch": "team/stadt",
+   "head_sha": "9d802f079d2a1d2f96314386784bc093dd161768",
+   "display_title": "Ausfahrbare Busstufe mit Tür und Ausstieg synchronisieren",
+   "created_at": "2026-12-20T19:54:26Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50672265652,
    "run_number": 610,
    "head_branch": "team/stadt",
@@ -159,12 +187,20 @@
    "head_sha": "36ed8e65ba0a51ed8a00ef0e33cb94fe5c4bde5c",
    "display_title": "Büroschlüssel, Tresor, Warenannahme und Bedienpunkte der Thekenmodule",
    "created_at": "2026-12-20T19:53:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.196",
+   "combined": true,
+   "file": {
+    "id": 17384452782,
+    "size_in_bytes": 45644820,
+    "expires_at": "2027-01-19T19:54:24Z",
+    "created_at": "2026-12-20T19:54:28Z"
+   }
   },
   {
    "id": 50672237690,
@@ -685,29 +721,7 @@
     "expires_at": "2027-01-19T19:31:54Z",
     "created_at": "2026-12-20T19:31:57Z"
    }
-  },
-  {
-   "id": 50669927697,
-   "run_number": 582,
-   "head_branch": "team/ausbau",
-   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
-   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T19:30:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.177",
-   "combined": true,
-   "file": {
-    "id": 17383776164,
-    "size_in_bytes": 45613910,
-    "expires_at": "2027-01-19T19:32:02Z",
-    "created_at": "2026-12-20T19:32:06Z"
-   }
   }
  ],
- "at": 1797796435251
+ "at": 1797796477748
 }
