@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50614561734,
+   "run_number": 208,
+   "head_branch": "team/laden",
+   "head_sha": "0b54c00ed037ab1dde81769a8c8c642c1379859d",
+   "display_title": "Kuchenvitrine anhand der freigeschalteten Rezepte bestücken",
+   "created_at": "2026-12-20T10:40:10Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50614556215,
+   "run_number": 207,
+   "head_branch": "team/laden",
+   "head_sha": "0b54c00ed037ab1dde81769a8c8c642c1379859d",
+   "display_title": "Kuchenvitrine anhand der freigeschalteten Rezepte bestücken",
+   "created_at": "2026-12-20T10:40:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50614483271,
    "run_number": 206,
    "head_branch": "team/kern",
@@ -61,12 +89,19 @@
    "head_sha": "0652dee0dc2e121994b224b9e2b7a1aebc16f524",
    "display_title": "Augen, Atmung und Oberflächen in der 3D-Ansicht verfeinern",
    "created_at": "2026-12-20T10:39:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360454688,
+    "size_in_bytes": 45417219,
+    "expires_at": "2027-01-19T10:40:11Z",
+    "created_at": "2026-12-20T10:40:14Z"
+   }
   },
   {
    "id": 50614388496,
@@ -704,49 +739,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50612963154,
-   "run_number": 183,
-   "head_branch": "team/ausbau",
-   "head_sha": "cceb3b5652fcf08b81509fecad97191ee0301e46",
-   "display_title": "Gang vor der Lagerhalle freihalten und Spezialitäten an den neuen Kassen servieren",
-   "created_at": "2026-12-20T10:23:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360956647,
-    "size_in_bytes": 45406720,
-    "expires_at": "2027-01-19T10:24:41Z",
-    "created_at": "2026-12-20T10:24:46Z"
-   }
-  },
-  {
-   "id": 50612963154,
-   "run_number": 183,
-   "head_branch": "team/ausbau",
-   "head_sha": "cceb3b5652fcf08b81509fecad97191ee0301e46",
-   "display_title": "Gang vor der Lagerhalle freihalten und Spezialitäten an den neuen Kassen servieren",
-   "created_at": "2026-12-20T10:23:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17360691921,
-    "size_in_bytes": 45405075,
-    "expires_at": "2027-01-19T10:24:05Z",
-    "created_at": "2026-12-20T10:24:09Z"
-   }
   }
  ],
- "at": 1797763183486
+ "at": 1797763219103
 }
