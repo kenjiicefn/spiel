@@ -592,28 +592,7 @@
     "expires_at": "2027-01-19T11:28:41Z",
     "created_at": "2026-12-20T11:28:46Z"
    }
-  },
-  {
-   "id": 50619160483,
-   "run_number": 232,
-   "head_branch": "team/ausbau",
-   "head_sha": "0d202d584190086031c5ee830fe2395ddfa4f81f",
-   "display_title": "Bei belegten Sitzen keine Inventarplätze umnummerieren",
-   "created_at": "2026-12-20T11:27:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363431431,
-    "size_in_bytes": 45443710,
-    "expires_at": "2027-01-19T11:28:56Z",
-    "created_at": "2026-12-20T11:28:59Z"
-   }
   }
  ],
- "at": 1797766605371
+ "at": 1797766619378
 }
