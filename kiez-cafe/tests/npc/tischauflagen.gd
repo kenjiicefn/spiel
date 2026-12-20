@@ -23,7 +23,7 @@ func run():
 		var top=Vector3(p.x,.785,p.y)
 		assert(guests.cards[j][0].visible and guests.cards[j][0].position.is_equal_approx(top))
 		assert(guests.cards[j][1].visible)
-		assert(guests.meals[j].position.is_equal_approx(top+Vector3(0,0,-.29)))
+		assert(guests.meals[j].position.is_equal_approx(top+Vector3(0,0,-.29).rotated(Vector3.UP,guests.angles[j])))
 	s.time+=20.
 	guests.update_dishes(s)
 	for j in range(4,11):
