@@ -61,12 +61,40 @@
    "head_sha": "1d3238d3d7d0eaf408c6b22fd309523a0bee854c",
    "display_title": "Online-Koop mit Code, Passwort und privatem Relay",
    "created_at": "2026-12-20T10:54:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17361832866,
+    "size_in_bytes": 45423691,
+    "expires_at": "2027-01-19T10:55:28Z",
+    "created_at": "2026-12-20T10:55:32Z"
+   }
+  },
+  {
+   "id": 50615916475,
+   "run_number": 212,
+   "head_branch": "team/kern",
+   "head_sha": "1d3238d3d7d0eaf408c6b22fd309523a0bee854c",
+   "display_title": "Online-Koop mit Code, Passwort und privatem Relay",
+   "created_at": "2026-12-20T10:54:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17361947892,
+    "size_in_bytes": 45423249,
+    "expires_at": "2027-01-19T10:55:03Z",
+    "created_at": "2026-12-20T10:55:08Z"
+   }
   },
   {
    "id": 50615912413,
@@ -75,12 +103,19 @@
    "head_sha": "1d3238d3d7d0eaf408c6b22fd309523a0bee854c",
    "display_title": "Online-Koop über private WebSocket-Räume mit Wiederverbindung und Hos…",
    "created_at": "2026-12-20T10:54:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17361992222,
+    "size_in_bytes": 45423692,
+    "expires_at": "2027-01-19T10:55:31Z",
+    "created_at": "2026-12-20T10:55:35Z"
+   }
   },
   {
    "id": 50614697407,
@@ -704,28 +739,7 @@
     "expires_at": "2027-01-19T10:28:29Z",
     "created_at": "2026-12-20T10:28:33Z"
    }
-  },
-  {
-   "id": 50613342461,
-   "run_number": 192,
-   "head_branch": "team/spielsystem",
-   "head_sha": "6ff002e2e12246036ea19530ccfff9425fa7a39c",
-   "display_title": "Zuverlässigkeit, Einkaufsbonus und Trinkgeld nach Qualifikation staffeln",
-   "created_at": "2026-12-20T10:27:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17360957344,
-    "size_in_bytes": 45411023,
-    "expires_at": "2027-01-19T10:28:26Z",
-    "created_at": "2026-12-20T10:28:29Z"
-   }
   }
  ],
- "at": 1797764119553
+ "at": 1797764149875
 }
