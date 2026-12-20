@@ -58,6 +58,8 @@ func refresh_stations():
 
 var vault_remaining=0.
 func stride(d):
+	if shops and (pos.x>300 or pos.y>21.3 or (pos.x>16 and pos.x<18.3 and pos.y< -19.)):
+		return shops.walk(pos,d)
 	if vault_remaining>0.: return pos
 	# Commit to the short crossing only after clearing the inner handrail.
 	var stairs=Ausbau.Stairs
@@ -157,6 +159,7 @@ func _ready():
 		city.add_child(n)
 		n.build(i)
 		people.append(n)
+	shops=city.get("retail")
 	fill_market()
 	for l in [hud, hint, note, tracker]:
 		ui.add_child(l)
@@ -254,6 +257,7 @@ func quit():
 	await get_tree().create_timer(0.15).timeout
 	get_tree().quit()
 func leave():
+	if shops: shops.reset()
 	if relay: drop_room()
 	guest_bonus_until = 0.0
 	terminal_orders.clear()
@@ -427,9 +431,23 @@ func snapshot(packet:PackedByteArray,size:int):
 @rpc("authority","unreliable_ordered")
 func sync(players):
 	poses=players
+@rpc("any_peer","reliable")
+func request_office(action:int):
+	var peer=multiplayer.get_remote_sender_id()
+	if !host or !online or !playing or !poses.has(peer) or !allowed_role(peer,4): return
+	if !city.wing.store.visible: return
+	var where=poses[peer][0]
+	if action==0:
+		if where.distance_to(Vector2(6,-12.2))>=1.53 or where.x>5.64: return
+	elif action in [1,2]:
+		if !allowed_role(peer,1) or !Rect2(6.36,-13.6,4.34,2.45).has_point(where): return
+	else: return
+	office_action(action)
+
 func office_action(action):
 	if !host:
-		message("Nur die Caféleitung hat den Schlüssel.")
+		if can_manage(4): request_office.rpc_id(1,action)
+		else: message("Teamfreigabe fehlt")
 		return
 	if action==0:
 		state.office_locked=!state.get("office_locked",true)
@@ -607,6 +625,7 @@ func _input(e):
 		if e.keycode == KEY_Q and carrying: send(47);return
 		if e.keycode == KEY_F11: fullscreen()
 	if page != "": return
+	if shops and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_G: shops.remove_last()
 	if e is InputEventMouseMotion:
 		yaw -= e.relative.x * sensitivity
 		pitch = clampf(pitch - e.relative.y * sensitivity, -1.35, 1.35)
@@ -615,6 +634,7 @@ func _input(e):
 			message("Folge der Aufgabe links im Bild.")
 			return
 		match target:
+			-11: shops.take()
 			-9: office_action(0)
 			-10:
 				if host or allowed_role(multiplayer.get_unique_id(),4): menu("teamroom")
@@ -720,6 +740,9 @@ func _process(dt):
 	city.arrange(state,guests)
 	refresh_stations()
 	build.sync_extra(self)
+	if build.active and !can_manage(8):
+		build.finish(self)
+		message("Der Host hat den Scanner gesperrt")
 	Lounge.update(self)
 	city.divider.visible = !state.level
 	city.terrace.visible = state.terrace
@@ -886,7 +909,7 @@ func _process(dt):
 			hint.text=["Fortschritt ansehen","Leerkarton aufnehmen · %d"%state.empties,"Karton entsorgen"][target-30]
 		elif target==29:
 			hint.show()
-			hint.text="Möbelscanner nehmen · V" if host else "Baumodus für den Host"
+			hint.text="Möbelscanner nehmen · V" if can_manage(8) else "Scanner vom Host gesperrt"
 		elif target==28:
 			hint.show()
 			hint.text="Grill läuft   ·   %.1f s"%state.jobs[3] if state.jobs[3]>0 else "Toast grillen   ·   1 Teig + 1 Käse"
@@ -921,6 +944,7 @@ func _process(dt):
 		hint.hide()
 		build.step(self)
 	team.tools3d.scan(build)
+	if shops: shops.update(dt)
 	if playing and host and (!build.active or online) and (page not in ["pause", "options","figur","intro","graduation"] or online):
 		state.time += dt
 		Service.expire(state)
@@ -1069,7 +1093,7 @@ func walk_market(dt):
 			angle = 0
 		else:
 			var a = tick * 0.115 + i * 0.894
-			var radius = 6.01 if i % 2 else 7.25
+			var radius = 5.55 if i % 2 else 6.72
 			point = Vector3(24 + radius * sin(a), 0, 31 + (3.85 if i % 2 else 4.42) * cos(a))
 			angle = atan2(radius*cos(a),-(3.85 if i % 2 else 4.42)*sin(a))
 		actor.position = point
@@ -1285,15 +1309,15 @@ func poll_room():
 
 # Session-scoped grants. Persistent saves never confer control to a new peer.
 func allowed_role(peer,bit):
-	return peer==1 or (state.get("roles",{}).get(peer,7)&bit)!=0
+	return peer==1 or (state.get("roles",{}).get(peer,15)&bit)!=0
 
 func toggle_role(peer,bit):
-	if !host or !online or peer==1 or !poses.has(peer) or bit not in [1,2,4]: return
-	state.roles[peer]=state.roles.get(peer,7)^bit
+	if !host or !online or peer==1 or !poses.has(peer) or bit not in [1,2,4,8]: return
+	state.roles[peer]=state.roles.get(peer,15)^bit
 	screens.refresh()
 
 func place_inventory(k):
-	if host or !online or !allowed_role(multiplayer.get_unique_id(),4): return
+	if host or !online or !allowed_role(multiplayer.get_unique_id(),8): return
 	if k<0 or k>=state.extra.size() or state.extra[k][1]!=null: return
 	var target_point=(pos+Vector2(-sin(yaw),-cos(yaw))*1.75).snapped(Vector2.ONE*.25)
 	request_placement.rpc_id(1,k,state.extra[k][0],target_point,posmod(roundi(yaw/(PI*.5)),4))
@@ -1301,20 +1325,21 @@ func place_inventory(k):
 @rpc("any_peer","reliable")
 func request_placement(k:int,kind:int,p:Vector2,turn:int):
 	var id=multiplayer.get_remote_sender_id()
-	if !host or !playing or !poses.has(id) or !allowed_role(id,4): return
+	if !host or !playing or !poses.has(id) or !allowed_role(id,8): return
 	var result=place_for_peer(id,k,kind,p,turn)
 	message.rpc_id(id,result)
 
 func place_for_peer(id,k,kind,p,turn):
-	if !host or !allowed_role(id,4) or !poses.has(id) or build.active: return "Bauplatz gesperrt"
+	if !host or !allowed_role(id,8) or !poses.has(id) or build.active: return "Bauplatz gesperrt"
 	if !p.is_finite() or turn<0 or turn>3 or k<0 or k>=state.extra.size(): return "Ungültige Platzierung"
 	var item=state.extra[k]
 	if item[0]!=kind or item[1]!=null: return "Schon vergeben"
 	var origin=poses[id][0]
-	if origin.distance_to(p)>2.1 or origin.y<0 or origin.y>6 or origin.x< -6 or origin.x>12 or pos.x>90: return "Nur im Gastraum"
+	if origin.distance_to(p)>2.1 or origin.y<0 or origin.y>6 or origin.x< -6 or origin.x>12: return "Nur im Gastraum"
 	if state.carrier==id or state.trash_owner==id or state.sitting.has(id): return "Hände freimachen und aufstehen"
 	if kind==6 and state.tables[item[3]]>=0: return "Tisch belegt"
 	var check=preload("res://ausbau/bauen.gd").new()
+	if "online_origin" in check: check.online_origin=origin
 	check.held=k+10
 	check.point=p
 	check.turns=turn
@@ -1327,14 +1352,24 @@ func place_for_peer(id,k,kind,p,turn):
 	return "Möbel platziert"
 
 func role_for_order(i):
-	if i in [110,117,124,131,138,145]: return 4
+	if i>=110 and i<158: return 8
 	if i in [18,19,20,230,231,232,233,234,404,405] or (i>=300 and i<320) or (i>=420 and i<424) or (i>=430 and i<442) or (i>=452 and i<456): return 2
 	if i in [6,7,8,9,10,460,461,462,463,464,465] or (i>=41 and i<=45) or (i>=48 and i<=77) or (i>=470 and i<482): return 4
 	if i in [5,11,14,15,16,21,22,23,24,25,26,27,28,29] or (i>=78 and i<=83) or (i>=88 and i<=94) or (i>=100 and i<106) or (i>=320 and i<393) or (i>=400 and i<456) or (i>=500 and i<860): return 1
 	return 0
 
+func scanner_allowed(): return can_manage(8)
+
 func can_manage(bit):
 	return host or (online and allowed_role(multiplayer.get_unique_id(),bit))
+
+@rpc("any_peer","reliable")
+func request_camera(op:String,index:int,tilt:float):
+	var peer=multiplayer.get_remote_sender_id()
+	if !host or !playing or !online or !poses.has(peer) or !allowed_role(peer,4): return
+	if !is_finite(tilt) or (op in ["gate","buy"] and !allowed_role(peer,1)): return
+	if screens.tech.has_method("apply_change"):
+		screens.tech.apply_change(self,op,index,poses[peer][0],poses[peer][1],tilt)
 
 func kick_guest(peer):
 	if !host or !online or peer<=1 or !poses.has(peer): return
@@ -1400,7 +1435,7 @@ func apply_upgrade(action,index,title):
 @rpc("any_peer","call_remote","reliable")
 func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind:int):
 	var id=multiplayer.get_remote_sender_id()
-	if !host or !playing or !online or !poses.has(id) or !allowed_role(id,4): return
+	if !host or !playing or !online or !poses.has(id) or !allowed_role(id,8): return
 	if build.active or state.carrier==id or state.trash_owner==id or state.sitting.has(id):
 		message.rpc_id(id,"Bauplatz belegt oder Hände voll")
 		return
@@ -1412,13 +1447,14 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 	if item<0: return
 	if item<6 and state.furniture[item]<-1: return
 	if item>=build.FIX:
-		if item<build.COUNTER and (!city.fixed_nodes.has(item-build.FIX) or !city.fixed_nodes[item-build.FIX].visible): return
+		if item<build.COUNTER and (!city.fixed_nodes.has(item-build.FIX) or !(state.level if item<10008 else state.terrace)): return
 		if item==10019:
 			if city.get("express_bar")==null or build.get("EXPRESS")==null: return
-		elif item>=10014 and (item-10014>=city.pots.size() or !city.pots[item-10014].visible): return
+		elif item>=10014 and (item-10014>=city.pots.size()): return
 	elif item>=10:
 		if item-10>=state.extra.size() or state.extra[item-10][0]!=kind: return
 	var check=preload("res://ausbau/bauen.gd").new()
+	if "online_origin" in check: check.online_origin=poses[id][0]
 	check.held=item
 	check.point=point
 	check.turns=turn
@@ -1432,7 +1468,15 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 		if error!="":
 			message.rpc_id(id,error)
 			return
-	elif action!="store" or item<10 or (item>=build.FIX and item!=build.RACK): return
+	elif action!="store": return
+	elif check.has_method("packable") and check.packable(item):
+		if !state.has("fixtures"): state.fixtures={}
+		state.fixtures[20000+item]=true
+		save()
+		message.rpc_id(id,"Eingelagert")
+		return
+	elif item<10 or (item>=build.FIX and item!=build.RACK): return
+	state.get("fixtures",{}).erase(20000+item)
 	var target_point=null if action=="store" else point
 	if item>=build.FIX:
 		if !state.has("fixtures"): state.fixtures={}
@@ -1452,3 +1496,18 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 		state.table_rot[item-6]=turn
 	save()
 	message.rpc_id(id,"Eingelagert" if action=="store" else "Platziert")
+
+var shops
+func shop_pay(items:Array):
+	if host: shops.answer(shops.checkout(1,pos,items))
+	else: retail_order.rpc_id(1,items)
+
+@rpc("any_peer","reliable")
+func retail_order(items:Array):
+	var peer=multiplayer.get_remote_sender_id()
+	if !host or !online or !playing or !poses.has(peer) or !shops: return
+	retail_result.rpc_id(peer,shops.checkout(peer,poses[peer][0],items))
+
+@rpc("authority","reliable")
+func retail_result(reason:String):
+	if !host and shops and shops.pending: shops.answer(reason)
