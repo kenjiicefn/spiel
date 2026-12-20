@@ -18,8 +18,8 @@ func build(i):
 	add_child(body)
 	var g = preload("res://kern/crafts.gd").new(self)
 	for side in [-1,1]:
-		var ear=Vector3(side*.091,1.486 if female else 1.625,.023)
-		g.ball(ear,Vector3(.027,.059,.038),fabric.get_shader_parameter("skin"))
+		var ear=Vector3(side*.079,1.486 if female else 1.625,.023)
+		g.ball(ear,Vector3(.023,.049,.034),fabric.get_shader_parameter("skin"))
 	if female:
 		g.ball(Vector3(0, 1.55, 0.029), Vector3(0.191, 0.155, 0.204), hair)
 		g.ball(Vector3(0, 1.493, - 0.026), Vector3(0.17, 0.18, 0.116), hair)
@@ -35,8 +35,8 @@ func build(i):
 			# The scanned lip mesh extends from 1.584 to 1.601 m.
 			for side in [-1,1]:
 				g.shape("ball",Vector3(.019*side,1.61,.14),Vector3(.042,.009,.014),hair,Vector3(0,side*.44,-side*.11))
-				g.shape("ball",Vector3(.041*side,1.557,.101),Vector3(.039,.042,.034),hair,Vector3(0,side*.42,0))
-			g.ball(Vector3(0,1.549,.114),Vector3(.082,.038,.033),hair)
+				g.shape("ball",Vector3(.034*side,1.557,.098),Vector3(.038,.036,.023),hair,Vector3(0,side*.42,0))
+			g.ball(Vector3(0,1.549,.107),Vector3(.082,.038,.033),hair)
 	var top = 1.6 if female else 1.744
 	if i % 5 == 1:
 		g.ball(Vector3(0, top - 0.036, 0.028), Vector3(0.203, 0.149, 0.22), "324353")
@@ -61,7 +61,7 @@ func build(i):
 				face.rod(rim+Vector3(cos(a)*.027,sin(a)*.022,0),rim+Vector3(cos(b)*.027,sin(b)*.022,0),.0037,"47352e")
 			face.rod(rim+Vector3(side*.027,0,0),Vector3(side*.093,eye.y,.021),.004,"47352e")
 		if i%5==3:
-			face.ball(Vector3(side*.098,eye.y-.034,.031),Vector3.ONE*.013,"dbad68")
+			face.ball(Vector3(side*.081,eye.y-.026,.031),Vector3.ONE*.013,"dbad68")
 	if i%4==2: face.rod(eye+Vector3(-.009,.004,.011),eye+Vector3(.009,.004,.011),.004,"bd9556")
 	if i%4==3:
 		for row in 4:
@@ -215,8 +215,7 @@ func interact(s,i,guests):
 	var hand=start.lerp(end,lift)
 	pose_hand(Vector4(hand.x,hand.y,hand.z,smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))))
 
-# A curved palm, thumb and individually bent fingertips follow the IK grip.
-var grip_mesh
+# The imported mesh already includes fingers. Drive that hand directly.
 func pose_hand(target):
 	var h=fabric.get_shader_parameter("shoulder_height")
 	var shoulder=Vector3(.18*h,h,0.)
@@ -224,24 +223,3 @@ func pose_hand(target):
 	var palm=shoulder+delta.limit_length(.53*h)
 	target=Vector4(palm.x,palm.y,palm.z,clampf(target.w,0.,1.))
 	fabric.set_shader_parameter("reach",target)
-	if target.w<.76:
-		if grip_mesh: grip_mesh.hide()
-		return
-	if !grip_mesh:
-		grip_mesh=Node3D.new()
-		get_child(0).add_child(grip_mesh)
-		var a=preload("res://kern/crafts.gd").new(grip_mesh,true)
-		var color=fabric.get_shader_parameter("skin")
-		a.ball(Vector3.ZERO,Vector3(.092,.061,.101),color)
-		a.ball(Vector3(-.044,.015,.017),Vector3(.034,.036,.076),color)
-		for j in 4:
-			var start=Vector3((j-1.5)*.019,0,.026)
-			var knuckle=start+Vector3(.001,.006,[.04,.046,.042,.032][j])
-			a.rod(start,knuckle,.019,color)
-			a.ball(knuckle,Vector3.ONE*.02,color)
-			a.rod(knuckle,knuckle+Vector3(0,.022,.012),.016,color)
-		a.finish()
-	grip_mesh.show()
-	grip_mesh.position=palm
-	grip_mesh.scale=Vector3.ONE*smoothstep(.76,.97,target.w)
-	grip_mesh.rotation.x=clampf(-atan2(delta.y,delta.z)*.45,-.65,.65)
