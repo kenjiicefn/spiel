@@ -1,4 +1,5 @@
 extends RefCounted
+const District=preload("res://spielsystem/viertel.gd")
 const Ausbau=preload("res://ausbau/ausbau.gd")
 const Goal=preload("res://spielsystem/schichtziel.gd")
 const Service=preload("res://spielsystem/service.gd")
@@ -208,6 +209,10 @@ func sell(s, auto, card=false, kiosk=false):
 	if !station.is_empty(): g.Lounge.ready(s,g.Lounge.number(s))
 	s.parallel_item=s.kiosk_tail.pop_front() if next_item>=0 and !s.kiosk_tail.is_empty() else -1
 	if next_item<0: s.kiosk_tail.clear()
+	var promoted=s.ad_visit
+	District.seen(s)
+	s.ad_visit=false
+	District.leave(s)
 	s.sold += 1
 	if items.size()==2 and g.guests.get("companions")!=null:
 		g.guests.record(s,w,origin,items[1])
@@ -236,6 +241,9 @@ func sell(s, auto, card=false, kiosk=false):
 	s.waiting = 0.0
 	s.money += amount
 	s.sales += amount
+	if promoted:
+		s.ad_today[1]+=1
+		s.ad_today[3]+=amount
 	if card or auto: s.card+=amount
 	else: s.cash+=amount
 	if !auto: g.sound.play("sale", 0.54)
@@ -261,7 +269,9 @@ func next_guest(s):
 	var choices=RangeShop.available(s)
 	var favourite=s.regulars.get(M.customer(s),-1)
 	s.requested=favourite if favourite in choices and M.Regulars.favourite_today(s,M.customer(s)) else choices.pick_random()
-	s.arrive=s.time+(interval(s)+randf_range(3.,16.))*M.demand(s)
+	s.arrive=s.time+(interval(s)+randf_range(3.,16.))*M.demand(s)*District.demand(s)
+	District.schedule(s)
+	District.route(s)
 
 # One opportunity per visit. Never deduct missing revenue from the till.
 func security_event(s,kind,items):
@@ -294,6 +304,8 @@ func abandon(g,s,incident=false):
 	var station=g.Lounge.active(s)
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	s.visits[M.customer(s)]=[s.time,-1,s.requested,[Vector2.ZERO,0.],origin]
+	s.ad_visit=false
+	District.leave(s)
 	s.lost+=1
 	s.lost_today+=1
 	if !incident:
@@ -321,6 +333,7 @@ func needs_help(s):
 	return s.money<6
 
 func action(s, i, actor = 1):
+	if i>=470: return District.action(game.get_ref(),s,i,actor)
 	if i in [460,461]:
 		var tier=i-460
 		if actor!=1 or s.get("security",0)!=tier: return "Nur im Hostbüro verfügbar"
@@ -424,6 +437,7 @@ func action(s, i, actor = 1):
 		if s.minute>=1200.:
 			Service.expire(s,true)
 			s.day+=1
+			District.activate(game.get_ref(),s)
 			s.weather=posmod(s.day*7+M.season(s),3)
 			M.rest(s)
 			s.team_energy=100
@@ -483,6 +497,7 @@ func advance(s, dt):
 		for slot in [2,3]:
 			if !g.Lounge.active(s,slot).is_empty(): s.kiosk_tail.append(choices.pick_random())
 	if s.open and s.time>=s.arrive:
+		District.seen(s)
 		s.waiting+=minf(dt,s.time-s.arrive)
 		if s.waiting>=5. and g.pass_desk.available(s,w)>0 and security_event(s,1,[w]): return
 		if s.waiting>=M.limit(s):
