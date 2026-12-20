@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50642467913,
+   "run_number": 414,
+   "head_branch": "team/kern",
+   "head_sha": "cdd4998e838a746a713c193408d69b120c065f9d",
+   "display_title": "Fortlaufende Windows-Spielversion für EXE, ZIP und Updater",
+   "created_at": "2026-12-20T15:14:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50642463980,
+   "run_number": 413,
+   "head_branch": "team/kern",
+   "head_sha": "cdd4998e838a746a713c193408d69b120c065f9d",
+   "display_title": "Windows-Pakete und Updateprüfung an fortlaufende Spielversion koppeln",
+   "created_at": "2026-12-20T15:14:54Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50642397766,
    "run_number": 412,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,8 +75,8 @@
    "head_sha": "adaf6abc7f9e6dc79cb50e9ff861b927fa6e159f",
    "display_title": "Merge pull request #105 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T15:13:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -61,8 +89,8 @@
    "head_sha": "e5c0fdd5695cd9d72b013258b67884582034f624",
    "display_title": "Merge pull request #104 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T15:13:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -81,6 +109,7 @@
     "login": "kenjiicefn"
    },
    "common": true,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371984222,
@@ -102,6 +131,7 @@
     "login": "kenjiicefn"
    },
    "common": true,
+   "version": null,
    "combined": false,
    "file": {
     "id": 17372102063,
@@ -137,6 +167,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17372730423,
@@ -158,6 +189,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": false,
    "file": {
     "id": 17372660456,
@@ -179,6 +211,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371949176,
@@ -200,6 +233,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371923751,
@@ -221,6 +255,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": false,
    "file": {
     "id": 17371688343,
@@ -242,6 +277,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17372113124,
@@ -263,6 +299,7 @@
     "login": "kenjiicefn"
    },
    "common": true,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17372396232,
@@ -284,6 +321,7 @@
     "login": "kenjiicefn"
    },
    "common": true,
+   "version": null,
    "combined": false,
    "file": {
     "id": 17371968255,
@@ -333,6 +371,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371610385,
@@ -354,6 +393,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": false,
    "file": {
     "id": 17371700007,
@@ -375,6 +415,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371456282,
@@ -396,6 +437,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17370709168,
@@ -417,6 +459,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": false,
    "file": {
     "id": 17370199544,
@@ -438,6 +481,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371580245,
@@ -459,6 +503,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371575137,
@@ -480,6 +525,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": false,
    "file": {
     "id": 17371361235,
@@ -501,6 +547,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371266246,
@@ -522,6 +569,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17370249084,
@@ -543,6 +591,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": false,
    "file": {
     "id": 17371032318,
@@ -564,6 +613,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371365393,
@@ -585,6 +635,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17371370571,
@@ -606,6 +657,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": false,
    "file": {
     "id": 17371036599,
@@ -627,6 +679,7 @@
     "login": "kenjiicefn"
    },
    "common": false,
+   "version": null,
    "combined": true,
    "file": {
     "id": 17370567430,
@@ -634,70 +687,7 @@
     "expires_at": "2027-01-19T14:35:00Z",
     "created_at": "2026-12-20T14:35:05Z"
    }
-  },
-  {
-   "id": 50638005562,
-   "run_number": 390,
-   "head_branch": "team/interface",
-   "head_sha": "1edd66d5d2f054062dcb7f4c2d76b66975bcaf58",
-   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
-   "created_at": "2026-12-20T14:32:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370154029,
-    "size_in_bytes": 45513109,
-    "expires_at": "2027-01-19T14:34:07Z",
-    "created_at": "2026-12-20T14:34:11Z"
-   }
-  },
-  {
-   "id": 50638005562,
-   "run_number": 390,
-   "head_branch": "team/interface",
-   "head_sha": "1edd66d5d2f054062dcb7f4c2d76b66975bcaf58",
-   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
-   "created_at": "2026-12-20T14:32:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17371230338,
-    "size_in_bytes": 45501469,
-    "expires_at": "2027-01-19T14:33:51Z",
-    "created_at": "2026-12-20T14:34:05Z"
-   }
-  },
-  {
-   "id": 50638001168,
-   "run_number": 389,
-   "head_branch": "team/interface",
-   "head_sha": "1edd66d5d2f054062dcb7f4c2d76b66975bcaf58",
-   "display_title": "Karriereseite mit 3D-Porträt, Pokalzielen und Gastbeschwerden",
-   "created_at": "2026-12-20T14:32:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370144807,
-    "size_in_bytes": 45513109,
-    "expires_at": "2027-01-19T14:34:10Z",
-    "created_at": "2026-12-20T14:34:14Z"
-   }
   }
  ],
- "at": 1797779669636
+ "at": 1797779720217
 }
