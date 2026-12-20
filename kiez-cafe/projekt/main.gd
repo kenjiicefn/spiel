@@ -50,8 +50,9 @@ func on_work_side(p,hot=false):
 
 func refresh_stations():
 	var delta=state.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]-Vector2(-.4,-1)
-	for i in [3,4]: POINTS[i]=FRONT[i]+delta
-	if state.get("interior",0)&1 and Lounge.second_till(state): POINTS[3].x=1.65+delta.x
+	POINTS[3]=FRONT[3]+delta
+	POINTS[4]=express_point()+Vector2(1.09,0)
+	if state.get("interior",0)&1 and Lounge.second_till(state): POINTS[3]=express_point()
 	POINTS[2]=city.station_point(FRONT[2])
 	grill_point=city.station_point(team.tools3d.GRILL)
 
@@ -426,8 +427,30 @@ func snapshot(packet:PackedByteArray,size:int):
 @rpc("authority","unreliable_ordered")
 func sync(players):
 	poses=players
+func office_action(action):
+	if !host:
+		message("Nur die Caféleitung hat den Schlüssel.")
+		return
+	if action==0:
+		state.office_locked=!state.get("office_locked",true)
+		message("Büro abgeschlossen" if state.office_locked else "Büro aufgeschlossen")
+	else:
+		var cash=state.get("vault",0)
+		var amount=mini(50,maxi(0,state.money)) if action==1 else -mini(50,cash)
+		if !amount:
+			message("Kein Geld zum Umbuchen")
+			return
+		state.money-=amount
+		state.vault=cash+amount
+		var ledger=state.get("vault_log",[])
+		ledger.push_front("Tag %d   %02d:%02d     Tresor %+d €"%[state.day,int(state.minute)/60,int(state.minute)%60,amount])
+		state.vault_log=ledger.slice(0,5)
+		screens.refresh()
+	save()
+
 func express_point():
-	return state.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]+Vector2(2.05,-.34)
+	var plan=state.get("fixtures",{})
+	return plan.get(19,[plan.get(11,[Vector2(-.4,-1)])[0]+Vector2(2.8,0)])[0]-Vector2(.75,.34)
 
 func handover_b(peer,p,number):
 	if p.distance_to(express_point())>2.2 or p.y>=express_point().y: return "Näher an Kasse B gehen"
@@ -487,6 +510,9 @@ func ask(i:int,receipt:int=-1):
 	if i>=84 and i<=94: k=2 if i<88 else 8
 	if i==3 and poses[id][0].distance_to(grill_point)<2.6:
 		message.rpc_id(id,order(3,id))
+		return
+	if i==46 and state.get("winter",{}).get("fit",0)&16 and poses[id][0].distance_to(Vector2(3,-21.45))<1.6:
+		message.rpc_id(id,order(i,id))
 		return
 	if i == 46: k = 13
 	if i >= 30 and i <= 40:
@@ -589,6 +615,10 @@ func _input(e):
 			message("Folge der Aufgabe links im Bild.")
 			return
 		match target:
+			-9: office_action(0)
+			-10:
+				if host or allowed_role(multiplayer.get_unique_id(),4): menu("teamroom")
+				else: message("Teamfreigabe fehlt")
 			-8:
 				if state.get("express",[]).is_empty(): return
 				var number=state.express[0][0]
@@ -812,7 +842,18 @@ func _process(dt):
 			var diff_b=express_point()-pos
 			if diff_b.y>0. and diff_b.length()<2.12 and aim.dot(diff_b.normalized())-.084*diff_b.length()>best:
 				target=-8
-		if target==-8:
+		if !lesson.active and !build.active and city.wing.store.visible and city.wing.get("office")!=null:
+			if pos.distance_to(Vector2(6,-12.2))<1.53 and pos.x<=5.64 and aim.x>.6: target=-9
+			if pos.x>6.36 and pos.x<10.7 and pos.y< -11.15 and pos.y> -13.6 and aim.y<-.42 and screens.has_method("teamroom"): target=-10
+		if !lesson.active and !build.active and state.get("winter",{}).get("fit",0)&16 and pos.distance_to(Vector2(3,-21.45))<1.6:
+			target=13
+		if target==-9:
+			hint.show()
+			hint.text="E   ·   Büro "+("aufschließen" if state.get("office_locked",true) else "abschließen")
+		elif target==-10:
+			hint.show()
+			hint.text="E   ·   Team-PC und Tresor"
+		elif target==-8:
 			hint.show()
 			hint.text="Kasse B  ·  E  ·  "+FOOD[state.express[0][1]]+" abgeben"
 		elif target in [-5,-6]:
@@ -1372,7 +1413,9 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 	if item<6 and state.furniture[item]<-1: return
 	if item>=build.FIX:
 		if item<build.COUNTER and (!city.fixed_nodes.has(item-build.FIX) or !city.fixed_nodes[item-build.FIX].visible): return
-		if item>=10014 and (item-10014>=city.pots.size() or !city.pots[item-10014].visible): return
+		if item==10019:
+			if city.get("express_bar")==null or build.get("EXPRESS")==null: return
+		elif item>=10014 and (item-10014>=city.pots.size() or !city.pots[item-10014].visible): return
 	elif item>=10:
 		if item-10>=state.extra.size() or state.extra[item-10][0]!=kind: return
 	var check=preload("res://ausbau/bauen.gd").new()
@@ -1393,6 +1436,7 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 	var target_point=null if action=="store" else point
 	if item>=build.FIX:
 		if !state.has("fixtures"): state.fixtures={}
+		if item==build.COUNTER and city.get("express_bar")!=null: state.fixtures[19]=[city.b_center,0]
 		state.fixtures[item-build.FIX]=[target_point,turn]
 	elif item>=10:
 		if !state.has("finishes"): state.finishes={}
