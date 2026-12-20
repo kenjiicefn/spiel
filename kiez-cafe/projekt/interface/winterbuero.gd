@@ -30,18 +30,28 @@ static func page(u):
 				u.txt(("Im Dienst" if active else "Pausiert") if hired else "%d € einmalig"%W.price(k+1),x+17,568,205,34,18)
 				u.btn(("Pausieren" if active else "Einsetzen") if hired else "Einstellen",x+16,619,207,49,u.g.send.bind(300+r*5+k),u.GREEN,18,!u.personnel_access() or (!hired and s.money<W.price(k+1)))
 		1:
-			for i in W.MENU.size():
+			if W.MENU.size()>10:
+				u.btn("Klassiker" if u.recipe_page else "Hauskarte ›",1085,149,251,48,u.turn_recipes,u.GOLD,18)
+				u.txt("%d verkauft  ·  10er-Bonus in %d"%[w.sold,10-w.sold%10],716,151,350,46,18,u.GREEN)
+			for i in range(u.recipe_page*10,mini(W.MENU.size(),u.recipe_page*10+10)):
 				var x=94+636*(i%2)
-				var y=310+81*int(i/2)
+				var y=310+81*int((i%10)/2)
 				var d=W.MENU[i]
 				var ingredients=[]
-				for k in d[2]: ingredients.append(W.ING[k])
+				for k in W.ING.size():
+					var n=d[2].count(k)
+					if n>0: ingredients.append(("%d × "%n if n>1 else "")+W.ING[k])
 				u.box(x,y,620,74,u.PAPER)
 				u.txt(d[0]+"   ·   %d €"%d[3],x+14,y+3,381,36,19)
 				u.txt(" + ".join(ingredients),x+14,y+37,383,30,16,u.SOFT)
 				var ready=W.has(w,d[1])
 				var known=w.recipes&(1<<i)
-				u.btn("Aktiv" if known else ("Lizenz   %d €"%d[4] if ready else W.FIT[d[1]]),x+400,y+13,205,48,u.g.send.bind(350+i),u.GREEN,16,known or !ready or !u.g.host or s.money<d[4])
+				var left=maxi(0,d[5]-w.sold) if d.size()>5 else 0
+				u.btn("Aktiv" if known else "Noch %d Verkäufe"%left if left else ("Lizenz   %d €"%d[4] if ready else W.FIT[d[1]]),x+400,y+13,205,48,u.g.send.bind(350+i),u.GREEN,16,known or left>0 or !ready or !u.g.host or s.money<d[4])
+			if u.recipe_page:
+				u.box(94,575,1254,116,u.INK)
+				u.txt("Hauskarte    /    3 XP pro Verkauf",118,588,1170,45,24,u.GOLD)
+				u.txt("Alle zehn Spezialitäten gibt es zusätzlich 20 XP. Verkäufe an allen drei Spezialitätenkassen zählen zusammen.",118,637,1185,37,18,u.PAPER)
 		2:
 			for i in W.FIT.size():
 				var x=94+422*(i%3)

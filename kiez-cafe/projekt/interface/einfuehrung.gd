@@ -26,11 +26,17 @@ func finish(g):
 	if launch:
 		active=false
 		g.start(false)
-		g.save()
-		g.message("Dein Café ist geöffnet. Viel Erfolg bei der ersten Schicht!")
+		starter(g)
 	else:
 		g.leave()
 		g.choose_slot(false)
+
+func starter(g):
+	if !g.host or !g.playing or !g.state.extra.is_empty(): return
+	g.state.extra.append([9,null,0,-1])
+	g.build.sync_extra(g,true)
+	g.save()
+	g.message("B → Tab → Startregal aufstellen · Mit R drehen.")
 
 func step(g):
 	var s=g.state
@@ -64,7 +70,7 @@ func dialog(ui,done):
 		["Einen Testgast bedienen","Mit E oder Linksklick Geräte und Kasse benutzen."],
 		["Nachschub holen","Im Büro bestellen und die Lieferung ins Lager bringen."]]
 	if done:
-		rows=[["Verkauf","Du hast %d € eingenommen."%g.state.sales],["Lager","Deine Bestellung ist eingeräumt. M öffnet das Büro."],["Dein nächstes Ziel","Sammle XP und verteile deine Punkte an der Tafel mit L."]]
+		rows=[["Verkauf","Du hast %d € eingenommen."%g.state.sales],["Lager","Deine Bestellung ist eingeräumt. M öffnet das Büro."],["Dein Startregal","B → Tab → Startregal aufstellen. R dreht, E stellt es ab."] if launch else ["Dein nächstes Ziel","Sammle XP und öffne die Tafel mit L."]]
 	for i in 3:
 		var y=298+i*73
 		ui.txt("0%d"%(i+1),388,y,55,33,19,ui.GREEN)
