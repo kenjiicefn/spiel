@@ -87,6 +87,18 @@ func build(c,x):
 	label(n,"K I E Z    /    "+("STUDIO" if office else "KASSE"),Vector3(-.217,.533,.04),.024)
 	if office:
 		trophy(n)
+		# Ribbed bias light on the display, with end caps and a brass swivel.
+		m.casing(Vector3(0,.605,.024),Vector3(.456,.031,.048),.011,INK,.38)
+		for side in [-1,1]:
+			a.rod(Vector3(side*.23,.604,.024),Vector3(side*.197,.604,.024),.036,"cbad7d")
+		a.rod(Vector3(0,.562,-.035),Vector3(0,.612,.018),.022,SILVER)
+		a.box(Vector3(0,.59,.041),Vector3(.393,.006,.011),"fff2d6",Vector3.ZERO,true)
+		var beam=OmniLight3D.new()
+		beam.position=Vector3(0,.54,.2)
+		beam.omni_range=.64
+		beam.light_energy=.24
+		beam.light_color=Color("ffedcc")
+		n.add_child(beam)
 		clock=label(n,"",Vector3(.231,.533,.04),.023,MINT)
 		for j in 2:
 			var u=-.171+j*.342

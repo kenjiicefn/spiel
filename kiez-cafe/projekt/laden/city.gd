@@ -72,9 +72,18 @@ func _ready():
 		box(3,3.32,z,3.6,.083,.176,"fff3cc",true)
 		lamp(3,2.77,z,1.19,5.)
 	for x in [.65,2.77]:
-		block(x,-7.54,.75,3.4)
-		if x<1: winterbar.build(self)
-		else: preload("res://laden/lager.gd").rack(self,x)
+		if x<1:
+			block(x,-7.54,.75,3.4)
+			winterbar.build(self)
+		else:
+			add_child(dry_rack)
+			var first=get_child_count()
+			var old=g
+			g=preload("res://kern/crafts.gd").new(dry_rack,true)
+			preload("res://laden/lager.gd").rack(self,x)
+			g.finish()
+			g=old
+			for piece in get_children().slice(first): piece.reparent(dry_rack,false)
 	for i in 27:
 		for j in 43:
 			if i<19 and j<4:
@@ -112,41 +121,25 @@ func _ready():
 				furnishings.append(group)
 			else:
 				var batch=g
-				g=preload("res://kern/crafts.gd").new(wing.right,true)
+				var table_group=Node3D.new()
+				wing.right.add_child(table_group)
+				var number=4+int(x>9)+2*int(z>3)
+				fixed_nodes[number]=table_group
+				g=preload("res://kern/crafts.gd").new(table_group,true)
 				table(x,z)
 				g.finish()
 				g=batch
-				block(x,z,1.12,2.13)
-				jumpable[walls.back()]=.88
+
 	for x in [-5.47, 5.46, 11.38]: plant(x, 5.33)
-	box( - 0.4, 0.51, -1, 7.6, 1, 0.86, "47312a")
-	block( - 0.4, -1, 7.6, 0.86)
-	for i in 76: box(-4.14 + i * 0.1, 0.5, - 0.553, 0.074, 0.94, 0.06, W)
-	detail.casing(Vector3(-.4,1,-1),Vector3(7.81,.086,1.02),.026,C,.03)
-	for h in [.11,.89]:
-		box(-.4,h,-.51,7.68,.016,.018,"cfa36a")
-	for i in 15:
-		var foot=-4.06+i*.515
-		g.rod(Vector3(foot,.145,-.521),Vector3(foot,.145,-.375),.027,"b49465")
-	g.rod(Vector3(-4.09,.145,-.375),Vector3(3.21,.145,-.375),.041,"b49465")
-	box( - 0.4, 0.94, - 0.506, 7.73, 0.023, 0.02, "ffb65c", true)
 	block(1.71, -9.49, 1.22, 0.72)
 	preload("res://laden/lager.gd").dock(self)
 	board.build(self)
 	build_line()
 	display.build(self)
-	for x in [-.63,2.74]:
-		if x<0: Interior.checkout(g,x,-1)
-		desk.build(self,x)
-	for j in 3:
-		box(-2.39, 1.06 + j * 0.24, -1, 2.28, 0.032, 0.69, K)
-	for x in [-3.5, -1.28]:
-		for z in [ - 0.69, -1.31]: pole(x, 1.3, z, 0.034, 0.51, K)
-	plant(1.71, -1, 1.04, 0.48)
+	assemble_counter()
 	entrance = signpost("OFFEN", -1.92, 1.91, 6.102, 0.138, 0, "f8c56d")
 	box(-1.92, 1.91, 6.08, 1.28, 0.4, 0.036, K)
 	for a in [-2.4, -1.46]: pole(a, 2.52, 6.08, 0.015, 0.85, K)
-	preload("res://laden/einrichtung.gd").counter(self)
 	preload("res://laden/einrichtung.gd").room(self)
 	lounge()
 	city()
@@ -307,9 +300,13 @@ func allowed(p,clearance=0.):
 	var team_wc=(p.x>6.31 and p.x<9.08 and p.y> -9.43 and p.y< -5.34) or (abs(p.x-6.)<.49 and abs(p.y+5.73)<.32)
 	if !(guest_wc or team_wc or main or market or lane or cafe or depot or doorway): return false
 	if abs(p.y - 6) < 0.28 and abs(p.x) > 0.78 and (p.x < 16.33 or p.x > 31.67): return false
-	if clearance<.86 and terrace.visible and abs(p.y - 7.23) < 1.26:
-		for x in [3, 7, 10]:
-			if abs(p.x - x) < 0.8: return false
+	if dry_rack.visible and Build.inside(p-rack_center,Vector2(.615,1.94)): return false
+	if Build.inside(p-bar_center,Vector2(4.04,.67)): return false
+	for id in fixed_nodes:
+		if clearance>=(.86 if id>=8 else .88): continue
+		var node=fixed_nodes[id]
+		if !node.has_meta("centre") or !(terrace.visible if id>=8 else wing.right.visible): continue
+		if Build.inside(p-node.get_meta("centre"),node.get_meta("span")): return false
 	for obj in objects:
 		if obj.get_meta("placed",false) and p.distance_squared_to(Vector2(obj.position.x,obj.position.z))<.32: return false
 	for rect in extra_bounds:
@@ -362,18 +359,6 @@ func lounge():
 	for x in [-3.4, 2.6]:
 		spot(x, 3.67, -3.93, -48, 0, 1.7)
 		pole(x, 3.72, -3.93, 0.16, 0.29, K)
-	glass(-2.39, 1.297, - 0.684, 2.19, 0.46, 0.012)
-	for x in [-3.5, -1.28]: glass(x, 1.297, -1, 0.012, 0.46, 0.61)
-	for j in 2:
-		var y = 1.083 + j * 0.24
-		box(-2.39, y + 0.197, - 0.72, 2.16, 0.009, 0.017, "ffdb99", true)
-		if j==1:
-			display.showcase(self)
-			continue
-		for i in 7:
-			var x=-3.29+i*.298
-			pole(x,y,-1,.265,.013,C)
-			detail.cake(Vector3(x,y+.007,-1),g,i)
 func spot(x, y, z, vertical, angle, energy):
 	var l = SpotLight3D.new()
 	l.position = Vector3(x, y, z)
@@ -444,9 +429,10 @@ func arrange(s,guests):
 			s.extra[0][1]=Vector2(-1.63,3.83)
 			s.extra[1][1]=Vector2(1.63,3.83)
 	zones=[s.permits[0],s.permits[1]]
-	var key=str(s.layout)+str(zones)+str(s.furniture)+str(s.free_pos)+str(s.turns)+str(s.table_pos)+str(s.table_rot)
+	var key=str(s.get("fixtures",{}))+str(s.layout)+str(zones)+str(s.furniture)+str(s.free_pos)+str(s.turns)+str(s.table_pos)+str(s.table_rot)
 	if key==layout_key: return
 	layout_key=key
+	sync_fixed(s,guests)
 	for i in objects.size():
 		var loc=s.furniture[i]
 		var n=objects[i]
@@ -470,3 +456,97 @@ func arrange(s,guests):
 		furnishings[j].set_meta("centre",point)
 		guests.TABLES[index]=point
 		guests.dishes[index].position=Vector3(point.x,.785,point.y)+Vector3(0,0,-.29).rotated(Vector3.UP,angle)
+
+var dry_rack=Node3D.new()
+var rack_center=Vector2(2.77,-7.54)
+var fixed_nodes={}
+var service_bar=Node3D.new()
+var bar_center=Vector2(-.4,-1)
+var board_mount=Node3D.new()
+
+func assemble_counter():
+	add_child(service_bar)
+	var first=get_child_count()
+	var batch=g
+	var form=detail
+	g=preload("res://kern/crafts.gd").new(service_bar,true)
+	detail=preload("res://produkte/barista.gd").new(service_bar)
+	box( - 0.4, 0.51, -1, 7.6, 1, 0.86, "47312a")
+	for i in 76: box(-4.14 + i * 0.1, 0.5, - 0.553, 0.074, 0.94, 0.06, W)
+	detail.casing(Vector3(-.4,1,-1),Vector3(7.81,.086,1.02),.026,C,.03)
+	for h in [.11,.89]:
+		box(-.4,h,-.51,7.68,.016,.018,"cfa36a")
+	for i in 15:
+		var foot=-4.06+i*.515
+		g.rod(Vector3(foot,.145,-.521),Vector3(foot,.145,-.375),.027,"b49465")
+	g.rod(Vector3(-4.09,.145,-.375),Vector3(3.21,.145,-.375),.041,"b49465")
+	box( - 0.4, 0.94, - 0.506, 7.73, 0.023, 0.02, "ffb65c", true)
+	for x in [-.63,2.74]:
+		if x<0: Interior.checkout(g,x,-1)
+		desk.build(self,x)
+	for j in 3:
+		box(-2.39, 1.06 + j * 0.24, -1, 2.28, 0.032, 0.69, K)
+	for x in [-3.5, -1.28]:
+		for z in [ - 0.69, -1.31]: pole(x, 1.3, z, 0.034, 0.51, K)
+	plant(1.71, -1, 1.04, 0.48)
+	preload("res://laden/einrichtung.gd").counter(self)
+	glass(-2.39, 1.297, - 0.684, 2.19, 0.46, 0.012)
+	for x in [-3.5, -1.28]: glass(x, 1.297, -1, 0.012, 0.46, 0.61)
+	for j in 2:
+		var y = 1.083 + j * 0.24
+		box(-2.39, y + 0.197, - 0.72, 2.16, 0.009, 0.017, "ffdb99", true)
+		if j==1:
+			display.showcase(self)
+			continue
+		for i in 7:
+			var x=-3.29+i*.298
+			pole(x,y,-1,.265,.013,C)
+			detail.cake(Vector3(x,y+.007,-1),g,i)
+
+	g.finish()
+	g=batch
+	detail=form
+	for part in get_children().slice(first): part.reparent(service_bar,false)
+	add_child(board_mount)
+	for panel in board.panels:
+		panel.reparent(board_mount,false)
+		panel.position=Vector3.ZERO
+	var rods=preload("res://kern/crafts.gd").new(board_mount,true)
+	for x in [-1.76,1.76]:
+		rods.rod(Vector3(x,.79,0),Vector3(x,1.2,0),.026,"bca374")
+	rods.finish()
+	board_mount.position=Vector3(-.4,2.88,-4.47)
+
+func sync_fixed(s,guests):
+	var plan=s.get("fixtures",{})
+	var shelf=plan.get(13,[Vector2(2.77,-7.54),0])
+	dry_rack.visible=shelf[0]!=null
+	if dry_rack.visible:
+		rack_center=shelf[0]
+		dry_rack.position=Vector3(rack_center.x-2.77,0,rack_center.y+7.54)
+	var pos=plan.get(11,[Vector2(-.4,-1),0])
+	bar_center=pos[0]
+	service_bar.position=Vector3(bar_center.x+.4,0,bar_center.y+1)
+	var menu=plan.get(12,[Vector2(-.4,-4.47),0])
+	board_mount.position=Vector3(menu[0].x,2.88,menu[0].y)
+	board_mount.rotation.y=menu[1]*PI/2
+	for id in range(4,11):
+		var origin=Vector2(8 if id%2==0 else 10.6,1.32 if id<6 else 4.37)
+		if id>=8:
+			var x=[3,7,10][id-8]
+			origin=Vector2(x,7.23)
+			var outdoor=terrace.get_node_or_null("Patio"+str(x))
+			if !outdoor: continue
+			fixed_nodes[id]=outdoor
+		var node=fixed_nodes[id]
+		var loc=plan.get(id,[origin,0])
+		var target=loc[0]
+		var angle=loc[1]*PI/2.
+		node.set_meta("original",origin)
+		node.set_meta("span",Build.span(loc[1]))
+		node.set_meta("centre",target)
+		node.rotation.y=angle
+		node.position=Vector3(target.x,0,target.y)-Vector3(origin.x,0,origin.y).rotated(Vector3.UP,angle)
+		guests.angles[id]=angle
+		guests.TABLES[id]=target
+		guests.dishes[id].position=Vector3(target.x,.785,target.y)+Vector3(0,0,-.29).rotated(Vector3.UP,angle)
