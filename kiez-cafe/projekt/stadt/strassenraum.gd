@@ -117,12 +117,19 @@ func city():
 		block(x, z, 0.8, 0.36)
 	add_child(terrace)
 	var old = g
-	g = preload("res://kern/crafts.gd").new(terrace, true)
 	for x in [3, 7, 10]:
+		var outdoor=Node3D.new()
+		terrace.add_child(outdoor)
+		outdoor.name="Patio"+str(x)
+		g=preload("res://kern/crafts.gd").new(outdoor,true)
 		pole(x, 1.55, 7.23, 0.053, 3.1, K)
 		g.shape("fir", Vector3(x, 2.78, 7.23), Vector3(2.62, 0.49, 2.62), "ad5836")
 		table(x, 7.23)
-	g.finish()
+		for j in 12:
+			var p=Vector3(x+1.23*sin(j*TAU/12),2.59,7.23+1.23*cos(j*TAU/12))
+			g.rod(p,p+Vector3.DOWN*.068,.014,K)
+			g.ball(p+Vector3.DOWN*.08,Vector3(.048,.064,.048),"ffd595",true)
+		g.finish()
 	g = old
 	street_details()
 	for i in 8: vehicle(i)
