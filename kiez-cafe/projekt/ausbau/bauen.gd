@@ -127,19 +127,29 @@ func begin(g,id=-1):
 	g.city.add_child(ghost)
 	source.hide()
 	ring=MeshInstance3D.new()
-	var torus=TorusMesh.new()
-	torus.outer_radius=.417
-	torus.inner_radius=.385
-	torus.rings=64
-	ring.mesh=torus
+	# Draw the validation footprint in local space so it rotates with the ghost.
+	var half=extent_for(g.state.extra[id-10][0] if id>=10 else mini(id,6),0)
 	var mat=StandardMaterial3D.new()
 	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	ring.material_override=mat
 	ring.position.y=.024
-	ring.scale.y=.25
-	if id>=6:
-		var half=extent_for(g.state.extra[id-10][0] if id>=10 else 6,0)
-		ring.scale=Vector3(half.x/.417,.25,half.y/.417)
+	var outline=BoxMesh.new()
+	outline.size=Vector3(half.x*2,.008,.021)
+	ring.mesh=outline
+	ring.position.z=half.y
+	for i in 3:
+		var edge=MeshInstance3D.new()
+		edge.material_override=mat
+		edge.mesh=BoxMesh.new()
+		edge.mesh.size=outline.size if i==0 else Vector3(.021,.008,half.y*2)
+		edge.position=Vector3(0,0,-2*half.y) if i==0 else Vector3(half.x*(1 if i==1 else -1),0,-half.y)
+		ring.add_child(edge)
+	var front=MeshInstance3D.new()
+	front.mesh=BoxMesh.new()
+	front.mesh.size=Vector3(.07,.012,.12)
+	front.position.z=-.06
+	front.material_override=mat
+	ring.add_child(front)
 	ghost.add_child(ring)
 	step(g)
 
@@ -205,7 +215,7 @@ func validate(g):
 		if piece[0]==14 and inside(point-(2*piece[1]-Lounge.customer(piece)),bounds+Vector2.ONE*.26): return "Rückseite des Terminals freihalten"
 		if piece[0]==14 and inside(point-Lounge.customer(piece),bounds+Vector2.ONE*.26): return "Terminalzugang freihalten"
 		if type==14 and inside(front-piece[1],other+Vector2.ONE*.26): return "Zu wenig Platz vor dem Terminal"
-		if inside(point-piece[1],bounds+other): return "Möbel im Weg"
+		if inside(point-piece[1],bounds+other): return title(piece[0])+" im Weg"
 	if upstairs:
 		if !Plan.LOFT.has_point(point-bounds) or !Plan.LOFT.has_point(point+bounds): return "Zu nah an der Wand"
 		if point.x+bounds.x>109 and point.y-bounds.y< -1.5: return "Treppenaufgang freihalten"
@@ -267,7 +277,7 @@ func step(g):
 	if reach!=0.: distance=reach
 	point=(g.pos+dir*distance).snapped(Vector2.ONE*.25)
 	reason=validate(g)
-	ghost.position=Plan.world(point)+Vector3.UP*.015
+	ghost.position=Plan.world(point)
 	ghost.rotation.y=turns*PI/2
 	mini.rotation.y=ghost.rotation.y-g.yaw
 	var factor=tan(deg_to_rad(g.cam.fov)*.5)/tan(deg_to_rad(69.)*.5)
