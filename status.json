@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50643529850,
+   "run_number": 429,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b58aea6094a6bd3ae112ddd5b2c6cb21933c75aa",
+   "display_title": "Merge pull request #117 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T15:24:41Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50643475224,
    "run_number": 428,
    "head_branch": "team/spielsystem",
@@ -61,12 +75,42 @@
    "head_sha": "daddd9faeb0fd44338932ef7ecabf08c17795240",
    "display_title": "3D-Porträts, Karten für Speisen und Waren, Sicherheitsbüro und Scanner-Anzeigen",
    "created_at": "2026-12-20T15:23:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.21",
+   "combined": true,
+   "file": {
+    "id": 17373495842,
+    "size_in_bytes": 45533453,
+    "expires_at": "2027-01-19T15:24:27Z",
+    "created_at": "2026-12-20T15:24:31Z"
+   }
+  },
+  {
+   "id": 50643372433,
+   "run_number": 426,
+   "head_branch": "team/interface",
+   "head_sha": "daddd9faeb0fd44338932ef7ecabf08c17795240",
+   "display_title": "3D-Porträts, Karten für Speisen und Waren, Sicherheitsbüro und Scanner-Anzeigen",
+   "created_at": "2026-12-20T15:23:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.21",
+   "combined": false,
+   "file": {
+    "id": 17373187287,
+    "size_in_bytes": 45533003,
+    "expires_at": "2027-01-19T15:24:11Z",
+    "created_at": "2026-12-20T15:24:15Z"
+   }
   },
   {
    "id": 50643365782,
@@ -75,12 +119,20 @@
    "head_sha": "daddd9faeb0fd44338932ef7ecabf08c17795240",
    "display_title": "3D-Porträts, Karten für Speisen und Waren, Sicherheitsbüro und Scanne…",
    "created_at": "2026-12-20T15:23:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.20",
+   "combined": true,
+   "file": {
+    "id": 17372683665,
+    "size_in_bytes": 45533454,
+    "expires_at": "2027-01-19T15:24:16Z",
+    "created_at": "2026-12-20T15:24:20Z"
+   }
   },
   {
    "id": 50643090962,
@@ -621,51 +673,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50641352541,
-   "run_number": 407,
-   "head_branch": "team/spielsystem",
-   "head_sha": "52a355a6d934050749943fe340e73b2548fc7bae",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T15:04:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17372730423,
-    "size_in_bytes": 45522085,
-    "expires_at": "2027-01-19T15:06:06Z",
-    "created_at": "2026-12-20T15:06:09Z"
-   }
-  },
-  {
-   "id": 50641352541,
-   "run_number": 407,
-   "head_branch": "team/spielsystem",
-   "head_sha": "52a355a6d934050749943fe340e73b2548fc7bae",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T15:04:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": false,
-   "file": {
-    "id": 17372660456,
-    "size_in_bytes": 45501686,
-    "expires_at": "2027-01-19T15:05:27Z",
-    "created_at": "2026-12-20T15:05:31Z"
-   }
   }
  ],
- "at": 1797780261964
+ "at": 1797780295950
 }
