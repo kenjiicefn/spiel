@@ -104,11 +104,12 @@ func map_draw(m):
 	block(m, -6, -5, 18, 11, "967248")
 	block(m, -5, -4, 16, 9, "b59161")
 	block(m, -49, 10, 98, 8, "233b39")
-	block(m, 20, -30, 8, 40, "233b39")
+	block(m, 20, -15.5, 8, 25.5, "233b39")
+	block(m, 18, -30, 12, 10, "967248")
 	for i in [-9, 17, 31]:
 		for j in 8: block(m, i - 1, 10.3 + j, 2.1, 0.55, "8fa29a")
 	for i in range(-46, 49, 4): block(m, i, 14, 1.8, 0.14, "82988c")
-	for i in range(-28, 6, 4): block(m, 24, i, 0.14, 1.8, "82988c")
+	for i in range(-12, 6, 4): block(m, 24, i, 0.14, 1.8, "82988c")
 	for i in range(-44, 49, 8):
 		if i in [20, 28]: continue
 		for z in [8.8, 19.2]: m.draw_circle(xy(Vector2(i, z)), 4.8, Color("7fa37a"))
