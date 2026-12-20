@@ -153,3 +153,32 @@ static func goods(g,p,id):
 				g.shape("tube",at,Vector3(.184,.118,.184),"e6aa43")
 				g.shape("tube",at,Vector3(.187,.046,.187),"963e4d")
 				g.shape("tube",at+Vector3.UP*.06,Vector3(.139,.005,.139),"ffe9c9")
+
+static func display(g,p,title,tone):
+	# A shallow display cabinet fits inside the existing gondola footprint.
+	g.box(p+Vector3.UP*.87,Vector3(.704,1.73,.19),"b38354")
+	for side in [-1,1]:
+		g.box(p+Vector3(side*.342,.89,-.067),Vector3(.036,1.73,.11),INK)
+	for level in 3:
+		var shelf=p+Vector3(0,.27+.47*level,-.136)
+		g.box(shelf,Vector3(.71,.053,.31),"d1b78c")
+		g.box(shelf+Vector3(0,.067,-.147),Vector3(.708,.081,.017),tone)
+		for j in 3:
+			var at=shelf+Vector3((j-1)*.208,.028,0)
+			match title:
+				"OBSTHOF":
+					for row in 2:
+						var center=at+Vector3(.023*row,.094+row*.152,0)
+						g.ball(center,Vector3(.181,.166,.183),["b63727","ed982c","8ca846"][level])
+						g.rod(center,center+Vector3(.019,.12,0),.012,"513729")
+						g.shape("ball",center+Vector3(.044,.094,0),Vector3(.083,.029,.035),"426735",Vector3(0,0,.39))
+				"RÖSTEREI":
+					goods(g,at,0)
+					g.shape("ball",at+Vector3(0,.13,-.09),Vector3(.045,.071,.015),"582e25",Vector3(0,0,.44))
+				"BACKSTUBE":
+					for layer in 2:
+						var loaf=at+Vector3(0,.074+.13*layer,0)
+						g.ball(loaf,Vector3(.183,.146,.251),"c4742d" if level%2 else "ac592a")
+						for z in [-.06,0,.06]:
+							g.shape("ball",loaf+Vector3(0,.063,z),Vector3(.092,.014,.028),"f1ba6d",Vector3(0,.35,0))
+	g.box(p+Vector3.UP*1.785,Vector3(.77,.082,.5),INK)

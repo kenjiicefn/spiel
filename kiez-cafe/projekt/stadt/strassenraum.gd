@@ -88,6 +88,12 @@ func city():
 	block(24, 31, 5.3, 5.3)
 	for x in [-36,42]:
 		box(x,1.,21.12,2.4,2.,.72,B)
+		for col in 8:
+			Street.goods(g,Vector3(x+(col-3.5)*.274,.41,20.68),0 if x<0 else 1)
+			box(x+(col-3.5)*.274,.186,20.71,.205,.35,.155,"b38354")
+		box(x,.382,20.68,2.4,.062,.295,K)
+		box(x,.855,20.68,2.4,.048,.295,K)
+		box(x,.821,20.66,2.22,.021,.043,"fff4d8",true)
 		box(x,1.51,20.72,2.21,.69,.11,K)
 		signpost("WESTEND   /   BOHNEN" if x<0 else "OSTTOR   /   MILCH",x,1.51,20.63,.148,PI)
 		block(x,21.12,2.4,.72)
@@ -146,7 +152,13 @@ func stall(x, z, title):
 	# Glazed neighbourhood stores, street-facing entrance and central aisle.
 	box(x,3.98,z,9.78,.22,9.55,tone)
 	box(x,3.45,z-4.69,9.76,1.02,.16,tone)
-	signpost(title,x,3.48,z-4.8,.475,PI)
+	box(x,3.48,z-4.79,4.62,.73,.11,"203633")
+	signpost(title,x,3.48,z-4.864,.427,PI)
+	for side in [-1,1]:
+		for i in 12:
+			box(x+side*(2.45+i*.208),3.48,z-4.8,.106,.875,.124,"b38354")
+		box(x+side*2.99,2.965,z-4.86,3.6,.044,.151,"fff3cc",true)
+		box(x+side*3.,.217,z-4.65,3.58,.398,.184,tone)
 	for side in [-1,1]:
 		var edge=x+4.83*side
 		box(edge,1.95,z,.12,3.9,9.4,"dbcbb3")
@@ -158,12 +170,13 @@ func stall(x, z, title):
 		for y in [.12,2.91]: box(pane,y,z-4.65,3.67,.17,.13,K)
 		for col in [1.82,4.35]:
 			var a=x+side*col
-			box(a,.86,z-.12,.62,1.72,4.9,tone)
-			block(a,z-.12,.7,4.92)
+			Street.display(g,Vector3(a,0,z-2.53),title,tone)
+			box(a,.86,z+.025,.62,1.72,4.61,tone)
+			block(a,z-.24,.77,5.17)
 			for level in 4:
 				var y=.21+level*.453
-				box(a,y,z-.12,.85,.047,4.93,C)
-				for k in 19:
+				box(a,y,z+.025,.85,.047,4.64,C)
+				for k in range(1,19):
 					var item=z-2.42+k*.254
 					var id=["OBSTHOF","RÖSTEREI","BACKSTUBE"].find(title)*2+posmod(k/5+level,2)
 					for face in [-1,1]:
@@ -394,6 +407,7 @@ func street_details():
 		box(3, y, 6, 18.1, 0.16, 0.48, "d4bf9e")
 		for i in 8:
 			var a = -4.89 + 2.25 * i
+			Street.surround(g,a,y+1.4,6,-1,i)
 			box(a, y + 1.4, 6, 1.58, 2, 0.19, K)
 			box(a, y + 1.4, 6.12, 1.44, 1.86, 0.064, "465b62")
 			box(a, y + 1.4, 6.17, 0.064, 1.86, 0.05, K)
@@ -408,8 +422,10 @@ func street_details():
 			var h = rng.randi_range(5, 11)
 			var x = s * (76 + rng.randf_range(0, 8))
 			box(x, h * 1.6, 14 + i * 11, 12, h * 3.2, 11, "897e71")
+			box(x,h*3.2,14+i*11,12.37,.32,11.02,"cabeaa")
+			box(x+1,h*3.2+.65,14+i*11,3.37,1.3,3.02,"706e69")
 			for j in h:
-				for k in 4: box(x - s * 6, j * 3.2 + 1.54, 10 + i * 11 + k * 2.65, 0.21, 1.94, 1.9, "394c57")
+				for k in 4: Street.side_window(g,Vector3(x-s*6,j*3.2+1.54,10+i*11+k*2.65),-s)
 		for i in range(-9, 10):
 			var x = i * 6
 			if abs(x - 24) < 7: continue
