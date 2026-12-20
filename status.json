@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50650866892,
+   "run_number": 483,
+   "head_branch": "team/interface",
+   "head_sha": "7e2e73b5fd4e304a5c9a318c08bf7440829b2050",
+   "display_title": "Café-PC mit Vorratstabelle, Teamprofilen, Kampagnen und Stadtprojekten",
+   "created_at": "2026-12-20T16:32:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50650858787,
+   "run_number": 482,
+   "head_branch": "team/interface",
+   "head_sha": "7e2e73b5fd4e304a5c9a318c08bf7440829b2050",
+   "display_title": "Café-PC mit Vorratstabelle, Teamprofilen, Kampagnen und Stadtprojekten",
+   "created_at": "2026-12-20T16:32:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50650854499,
+   "run_number": 481,
+   "head_branch": "team/spielsystem",
+   "head_sha": "bec8477e321394732810341c5c0ef5c75a6e3d54",
+   "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
+   "created_at": "2026-12-20T16:32:43Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50650842028,
+   "run_number": 480,
+   "head_branch": "team/spielsystem",
+   "head_sha": "bec8477e321394732810341c5c0ef5c75a6e3d54",
+   "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
+   "created_at": "2026-12-20T16:32:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50650136777,
    "run_number": 479,
    "head_branch": "team/produkte",
@@ -587,51 +643,7 @@
     "expires_at": "2027-01-19T15:44:06Z",
     "created_at": "2026-12-20T15:44:10Z"
    }
-  },
-  {
-   "id": 50644997290,
-   "run_number": 457,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "27205892d8390951e8cf65074d371787e740e105",
-   "display_title": "Merge pull request #127 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T15:38:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.52",
-   "combined": true,
-   "file": {
-    "id": 17373562876,
-    "size_in_bytes": 45550991,
-    "expires_at": "2027-01-19T15:39:19Z",
-    "created_at": "2026-12-20T15:39:23Z"
-   }
-  },
-  {
-   "id": 50644997290,
-   "run_number": 457,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "27205892d8390951e8cf65074d371787e740e105",
-   "display_title": "Merge pull request #127 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T15:38:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.52",
-   "combined": false,
-   "file": {
-    "id": 17373259922,
-    "size_in_bytes": 45550548,
-    "expires_at": "2027-01-19T15:39:01Z",
-    "created_at": "2026-12-20T15:39:05Z"
-   }
   }
  ],
- "at": 1797784063405
+ "at": 1797784379107
 }
