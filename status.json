@@ -27,13 +27,69 @@
  ],
  "runs": [
   {
+   "id": 50690779167,
+   "run_number": 714,
+   "head_branch": "team/interface",
+   "head_sha": "9aebb06650808f6b4b601ded3d868b3d8f75640d",
+   "display_title": "Marktpass im Einkaufskorb mit Tagesziel und XP-Bonus",
+   "created_at": "2026-12-20T22:49:06Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50690775229,
+   "run_number": 713,
+   "head_branch": "team/interface",
+   "head_sha": "9aebb06650808f6b4b601ded3d868b3d8f75640d",
+   "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
+   "created_at": "2026-12-20T22:49:03Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50690751164,
+   "run_number": 712,
+   "head_branch": "team/interface",
+   "head_sha": "1a20aba7681cabe56b15a6dbfb38e93c868099bf",
+   "display_title": "Marktpass im Einkaufskorb mit Tagesziel und XP-Bonus",
+   "created_at": "2026-12-20T22:48:48Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50690748288,
+   "run_number": 711,
+   "head_branch": "team/interface",
+   "head_sha": "1a20aba7681cabe56b15a6dbfb38e93c868099bf",
+   "display_title": "Marktpass im Einkaufskorb mit Tagesziel und XP-Bonus",
+   "created_at": "2026-12-20T22:48:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50690727163,
    "run_number": 710,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "62bfd7229bf8457454e49bba87886d9f8a7f21c9",
    "display_title": "Merge pull request #185 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T22:48:33Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -607,139 +663,7 @@
     "expires_at": "2027-01-19T22:06:49Z",
     "created_at": "2026-12-20T22:06:54Z"
    }
-  },
-  {
-   "id": 50686237253,
-   "run_number": 689,
-   "head_branch": "team/ausbau",
-   "head_sha": "db5188543ffda39e5a5b5c02fbbe3d231e3b5e01",
-   "display_title": "Treppenhöhe und Obergeschoss im Depot synchronisieren",
-   "created_at": "2026-12-20T22:05:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.284",
-   "combined": true,
-   "file": {
-    "id": 17390695980,
-    "size_in_bytes": 65842524,
-    "expires_at": "2027-01-19T22:07:23Z",
-    "created_at": "2026-12-20T22:07:28Z"
-   }
-  },
-  {
-   "id": 50686228161,
-   "run_number": 688,
-   "head_branch": "team/npc",
-   "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
-   "display_title": "Großlieferungen vom Wagen zur Tür tragen",
-   "created_at": "2026-12-20T22:05:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.283",
-   "combined": true,
-   "file": {
-    "id": 17390571417,
-    "size_in_bytes": 65842526,
-    "expires_at": "2027-01-19T22:06:58Z",
-    "created_at": "2026-12-20T22:07:01Z"
-   }
-  },
-  {
-   "id": 50686228161,
-   "run_number": 688,
-   "head_branch": "team/npc",
-   "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
-   "display_title": "Großlieferungen vom Wagen zur Tür tragen",
-   "created_at": "2026-12-20T22:05:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.283",
-   "combined": false,
-   "file": {
-    "id": 17390143703,
-    "size_in_bytes": 63871163,
-    "expires_at": "2027-01-19T22:06:44Z",
-    "created_at": "2026-12-20T22:06:48Z"
-   }
-  },
-  {
-   "id": 50686223228,
-   "run_number": 687,
-   "head_branch": "team/npc",
-   "head_sha": "9d8c815797aed9fd843eccae7ed203418680c4af",
-   "display_title": "Fahrer und Lagerkraft heben und tragen Pakete mit beiden Händen",
-   "created_at": "2026-12-20T22:05:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.282",
-   "combined": true,
-   "file": {
-    "id": 17390148243,
-    "size_in_bytes": 65842524,
-    "expires_at": "2027-01-19T22:06:57Z",
-    "created_at": "2026-12-20T22:07:01Z"
-   }
-  },
-  {
-   "id": 50686214872,
-   "run_number": 686,
-   "head_branch": "team/stadt",
-   "head_sha": "a79df06a9c05db288d4b426092e9b89e8e24e4ce",
-   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
-   "created_at": "2026-12-20T22:05:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.281",
-   "combined": true,
-   "file": {
-    "id": 17389848793,
-    "size_in_bytes": 65842523,
-    "expires_at": "2027-01-19T22:07:08Z",
-    "created_at": "2026-12-20T22:07:13Z"
-   }
-  },
-  {
-   "id": 50686214872,
-   "run_number": 686,
-   "head_branch": "team/stadt",
-   "head_sha": "a79df06a9c05db288d4b426092e9b89e8e24e4ce",
-   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
-   "created_at": "2026-12-20T22:05:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.281",
-   "combined": false,
-   "file": {
-    "id": 17390367172,
-    "size_in_bytes": 64817889,
-    "expires_at": "2027-01-19T22:06:35Z",
-    "created_at": "2026-12-20T22:06:39Z"
-   }
   }
  ],
- "at": 1797806924848
+ "at": 1797806950512
 }
