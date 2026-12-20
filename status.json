@@ -21,6 +21,20 @@
  ],
  "runs": [
   {
+   "id": 50558494964,
+   "run_number": 124,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "675bcee84b6e4bc516cdb7d2dfe452e9a3cbe350",
+   "display_title": "Merge pull request #37 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T00:18:03Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50558476397,
    "run_number": 123,
    "head_branch": "cafe-weiterentwicklung",
@@ -663,49 +677,7 @@
     "expires_at": "2027-01-18T23:56:48Z",
     "created_at": "2026-12-19T23:56:52Z"
    }
-  },
-  {
-   "id": 50555270368,
-   "run_number": 98,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6378c0158f061e7d03a2a83ad8beeb8494c03297",
-   "display_title": "Merge pull request #33 from kenjiicefn/team/laden",
-   "created_at": "2026-12-19T23:43:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17336518607,
-    "size_in_bytes": 45348050,
-    "expires_at": "2027-01-18T23:44:49Z",
-    "created_at": "2026-12-19T23:44:53Z"
-   }
-  },
-  {
-   "id": 50555270368,
-   "run_number": 98,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6378c0158f061e7d03a2a83ad8beeb8494c03297",
-   "display_title": "Merge pull request #33 from kenjiicefn/team/laden",
-   "created_at": "2026-12-19T23:43:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17336682387,
-    "size_in_bytes": 45347866,
-    "expires_at": "2027-01-18T23:44:15Z",
-    "created_at": "2026-12-19T23:44:18Z"
-   }
   }
  ],
- "at": 1797725880784
+ "at": 1797725896023
 }
