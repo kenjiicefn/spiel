@@ -2,6 +2,7 @@ extends "res://stadt/strassenraum.gd"
 
 var passage=preload("res://laden/geheimgang.gd").new()
 var kitchen=preload("res://laden/kueche.gd").new()
+var winterbar=preload("res://laden/winterbar.gd").new()
 
 func _ready():
 	rng.seed = 58
@@ -69,7 +70,8 @@ func _ready():
 		lamp(3,2.77,z,1.19,5.)
 	for x in [.65,2.77]:
 		block(x,-7.54,.75,3.4)
-		preload("res://laden/lager.gd").rack(self,x)
+		if x<1: winterbar.build(self)
+		else: preload("res://laden/lager.gd").rack(self,x)
 	for i in 27:
 		for j in 43:
 			if i<19 and j<4:
@@ -267,6 +269,7 @@ func allowed(p,clearance=0.):
 	if p.x< -90: return wing.bath.room.visible and absf(p.x+100)<2.13 and p.y> -0.65 and p.y<1.53
 	if wing.stairs.visible and wing.Plan.Stairs.inside(p): return wing.Plan.Stairs.allowed(p)
 	if p.x>90:
+		if p.y< -4.42: return wing.gallery.visible and wing.salon.allowed(p)
 		if !wing.gallery.visible or !wing.Plan.allowed_up(p): return false
 		for rect in extra_bounds:
 			if rect.has_point(p) and clearance<portable.get(rect,INF): return false
@@ -405,6 +408,7 @@ func business(s, b, w, food, order_name, total):
 # Keep the real placement data and the mesh in sync before sync_extra runs.
 var showroom_layout
 func arrange(s,guests):
+	winterbar.refresh(s)
 	kitchen.refresh(s)
 	appliances.transform=Transform3D(Basis(Vector3.UP,-PI/2),Vector3(-5.06,0,-10.51)) if kitchen.annex.visible else Transform3D.IDENTITY
 	passage.refresh(s)
