@@ -248,7 +248,7 @@ func abandon(g,s):
 	g.message("Zu lange gewartet · Gast gegangen")
 
 func action(s, i, actor = 1):
-	if i>=400 and i<420: return M.action(game.get_ref(),s,i,actor)
+	if i>=400 and i<424: return M.action(game.get_ref(),s,i,actor)
 	if i>=300 and i<393: return preload("res://spielsystem/winter.gd").action(s,i,actor)
 	if i==230: return preload("res://spielsystem/sauber.gd").hire(s,actor)
 	if i>=231 and i<=234 and actor==1:
@@ -342,6 +342,8 @@ func action(s, i, actor = 1):
 			s.day+=1
 			s.weather=posmod(s.day*7+M.season(s),3)
 			s.team_energy=100
+			for k in 4:
+				if s.roster[k]==3: s.roster[k]=0
 			if M.has_site(s,4): s.pantry[2]+=4
 			s.minute=480.
 			s.evening=false
@@ -398,8 +400,9 @@ func advance(s, dt):
 		if s.waiting>=M.limit(s):
 			abandon(g,s)
 			return
+	M.schedule(s)
 	if s.manager and s.wear>=85 and s.money>=25: M.action(g,s,403,1)
-	if s.crew[0] == 1 and !s.carrier:
+	if s.duty[0] and s.crew[0] == 1 and !s.carrier:
 		if s.pickup >= 0:
 			if s.time - s.pickup >= TRIP * 2-.8*(s.stars[0]-1):
 				var result = receive(s)
@@ -412,7 +415,7 @@ func advance(s, dt):
 			s.payroll += 2
 		elif s.shipment < 0 and s.open and s.money >= 20 and (s.pantry[0] <= 2 or s.pantry[1] <= 1 or s.pantry[2] <= 2 or (s.oven and s.pantry[3] <= 1)):
 			g.message("Mika   ·   " + request(s, 0))
-	preload("res://spielsystem/sauber.gd").step(g,s,dt)
+	if s.duty[3]: preload("res://spielsystem/sauber.gd").step(g,s,dt)
 	if s.open and s.permits[2] and s.time>=s.sweep:
 		for j in s.tables.size():
 			if !s.care_job.is_empty() and s.care_job[0]==j: continue
@@ -431,7 +434,7 @@ func advance(s, dt):
 			g.message(g.trade(12))
 	if !s.open or s.time<s.arrive: return
 	var pending = g.needs()
-	if s.crew[1] == 1 and s.time >= s.next_brew and pending >= 0 and missing(s, pending) < 0 and s.money >= 1:
+	if s.duty[1] and s.crew[1] == 1 and s.time >= s.next_brew and pending >= 0 and missing(s, pending) < 0 and s.money >= 1:
 		brew(s,pending,true)
 		if s.jobs[pending]>0: wage(s, 1, 1)
 		s.next_brew = s.time + 3.0-.35*(s.stars[1]-1)
@@ -440,7 +443,7 @@ func advance(s, dt):
 			var result=sell(s,true,true,true)
 			g.message("Terminal   ·   "+result)
 		return
-	if s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5-.25*(s.stars[2]-1) and s.time >= s.next_sale:
+	if s.duty[2] and s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5-.25*(s.stars[2]-1) and s.time >= s.next_sale:
 		s.next_sale = s.time + 5.0-.65*(s.stars[2]-1)
 		var result = sell(s, true)
 		if !s.daily: g.message(result)
