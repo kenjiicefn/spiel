@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50672265652,
+   "run_number": 610,
+   "head_branch": "team/stadt",
+   "head_sha": "2d185c59d6a72db692e0a76f12399cbd2017d6ad",
+   "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
+   "created_at": "2026-12-20T19:53:31Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50672257206,
+   "run_number": 609,
+   "head_branch": "team/interface",
+   "head_sha": "aee5f1eaea43fbe6f34257a39d42a8186b642257",
+   "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
+   "created_at": "2026-12-20T19:53:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50672252187,
    "run_number": 608,
    "head_branch": "team/npc",
    "head_sha": "3d110e0d27d1f05aebf7ab293646da446858144f",
    "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
    "created_at": "2026-12-20T19:53:23Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -47,7 +75,7 @@
    "head_sha": "aee5f1eaea43fbe6f34257a39d42a8186b642257",
    "display_title": "Team-PC mit Kameras für Verkauf und Lager, Tresor und Dienstplan",
    "created_at": "2026-12-20T19:53:23Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -61,7 +89,7 @@
    "head_sha": "766760ea5857d3fe00b7c14effac2a0723b0802e",
    "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
    "created_at": "2026-12-20T19:53:21Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -75,7 +103,7 @@
    "head_sha": "3d110e0d27d1f05aebf7ab293646da446858144f",
    "display_title": "Personal und Gäste zur versetzten Expresskasse führen",
    "created_at": "2026-12-20T19:53:21Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -89,7 +117,7 @@
    "head_sha": "36ed8e65ba0a51ed8a00ef0e33cb94fe5c4bde5c",
    "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
    "created_at": "2026-12-20T19:53:20Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -679,29 +707,7 @@
     "expires_at": "2027-01-19T19:32:02Z",
     "created_at": "2026-12-20T19:32:06Z"
    }
-  },
-  {
-   "id": 50669709328,
-   "run_number": 581,
-   "head_branch": "team/stadt",
-   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
-   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T19:28:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.176",
-   "combined": true,
-   "file": {
-    "id": 17383961024,
-    "size_in_bytes": 45613982,
-    "expires_at": "2027-01-19T19:29:48Z",
-    "created_at": "2026-12-20T19:29:52Z"
-   }
   }
  ],
- "at": 1797796408634
+ "at": 1797796421908
 }
