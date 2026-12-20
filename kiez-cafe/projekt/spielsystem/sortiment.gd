@@ -82,7 +82,7 @@ static func placement_error(game,j,p):
 		if i!=j and s.furniture[i]>=0 and point(s,i).distance_to(p)<.82: return "Platz belegt"
 	for chair in game.guests.TABLES.slice(0,8 if s.level else 4):
 		var index=game.guests.TABLES.find(chair)
-		var side=index<4 and s.table_rot[index]%2==1
+		var side=absf(sin(game.guests.angles[index]))>.5
 		if abs(p.x-chair.x)<(1.47 if side else .96) and abs(p.y-chair.y)<(.96 if side else 1.47): return "Tisch und Stühle brauchen Platz"
 	return ""
 
