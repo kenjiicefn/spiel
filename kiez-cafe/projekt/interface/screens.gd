@@ -14,6 +14,7 @@ const MINT = "b6dfc9"
 const TABS = ["desk", "buy", "team", "expand", "decor", "finance", "journal"]
 const LABELS = ["Übersicht", "Einkauf", "Personal", "Ausbau", "Ambiente", "Bilanz", "Stadtplan"]
 var g
+var figur=preload("res://interface/figur.gd").new()
 var root
 var signature = ""
 var refresh_timer = 0.0
@@ -96,6 +97,9 @@ var dish=-1
 var ticket=[]
 var card_page=0
 func open(name):
+	if name=="figur":
+		figur=preload("res://interface/figur.gd").new()
+		figur.load_profile()
 	if name=="terminal": dish=-1
 	choice = -1
 	queue_redraw()
@@ -115,6 +119,11 @@ func key():
 	if g.page=="schichten" and s.has("leave_until"):
 		return str([s.day,s.minute>=1200,s.money,s.roster,s.duty,s.crew,s.care,s.sick,s.leave_until,s.contracts,s.strain,s.stars,s.morale])
 	return str([s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+var recipe_page=0
+func turn_recipes():
+	recipe_page=1-recipe_page
+	refresh()
+
 var winter_tab=0
 var winter_role=0
 func winter_select(i,r):
@@ -130,6 +139,9 @@ func refresh():
 	clear()
 	var name = g.page
 	if name == "": return
+	if name=="figur":
+		figur.page(self)
+		return
 	if name=="home":
 		landing()
 		return
@@ -338,6 +350,8 @@ func empty_cart():
 func purchase():
 	var s=g.state
 	var total=g.biz.quote(cart)
+	var fee=g.biz.delivery_fee(total[1]) if g.biz.has_method("delivery_fee") else 0
+	total[1]+=fee
 	txt("Einkauf",94,143,315,57,35)
 	for j in 3:
 		btn(["Sortiment","Vorratspakete","Warenkorb"][j],429+j*190,151,179,46,select_aisle.bind(j),INK if aisle==j else "e2ebe3",17)
@@ -386,7 +400,7 @@ func purchase():
 		var event="Feiertag" if s.day%7==0 else ("Preiskampf" if s.day%5==0 else "Normalbetrieb")
 		txt(g.biz.M.SEASON[g.biz.M.season(s)]+" · "+event+(" · Min. 20 Stück" if s.supplier==1 else ""),909,206,437,32,15,SOFT,2)
 	var eta=g.biz.M.seconds(s) if s_management() else (6 if s.skills[7] else 12)
-	status=txt(supply() if s.shipment>=0 else "Lieferung in %d s   ·   frei Haus"%eta,942,471,390,58,18,GOLD,0,true)
+	status=txt(supply() if s.shipment>=0 else ("In %d s   ·   %d € Lieferung inklusive"%[eta,fee] if fee else ("Frei ab 20 €   ·   sonst 2 €" if total[1]==0 and g.biz.has_method("delivery_fee") else "Lieferung in %d s   ·   frei Haus"%eta)),942,471,390,58,18,GOLD,0,true)
 	if s.shipment>=0:
 		btn("Route zum Lager" if g.carrying else "Zur Haustür",942,546,378,54,route.bind(14 if g.carrying else 12),GOLD)
 	elif s.money<6 and g.biz.missing(s,g.wanted())>=0:
@@ -495,7 +509,9 @@ func atlas():
 		var pack={8:0,9:2,10:1,11:3}.get(selected,-1)
 		if pack>=0:
 			var price=g.biz.unit_price(pack)
-			var line="Online · "+B.PACKS[pack][0]+"   %d €"%price
+			var fee=g.biz.delivery_fee(price) if g.biz.has_method("delivery_fee") else 0
+			price+=fee
+			var line=B.PACKS[pack][0]+"   %d € inkl. %d € Versand"%[price,fee]
 			if s.shipment>=0: line="Lieferung bereits bestellt"
 			btn(line,938,194,408,44,g.send.bind(425+pack),GREEN,18,!g.host or s.shipment>=0 or s.money<price)
 		else: txt("Online kaufen · Markt, Hof, Rösterei, Backstube",938,194,414,44,16,SOFT)
@@ -525,7 +541,10 @@ func station():
 	txt("Lieferung   ·   %d × %s" % [task[2], g.FOOD[task[1]]] if active else "Kein Auftrag an diesem Ort", 481, 272, 477, 37, 20, SOFT)
 	if active: btn("Ausliefern   +%d €" % task[3], 481, 334, 476, 62, g.deliver.bind(i))
 	else: tab("Zum Stadtplan", 481, 334, 476, 62, "journal")
-	if i == 8: tab("Markteinkauf",481,412,476,62,"depot",GOLD)
+	if i==8:
+		tab("Lebensmittel",481,412,230,62,"depot",GOLD)
+		tab("Möbel kaufen",724,412,233,62,"moebel",GREEN)
+	if i>=8: txt("Abholung ohne Gebühr   ·   Direkt im Inventar",481,482,476,40,17,GREEN,1)
 	if i >= 9: btn(["14 Milch", "18 Bohnen", "15 Teig + 8 Käse"][i - 9] + "   ·   %d €" % ([6, 8, 7][i - 9] - 2 * s.skills[8]), 481, 412, 476, 62, cook.bind(14 + i - 9))
 	btn("Zurück", 481, 543, 476, 56, g.resume, "e2ebe3")
 func cook(i):
@@ -535,7 +554,26 @@ func update_time():
 	var s=g.state
 	desk_time.text="Tag %d     /     %02d:%02d"%[s.day,int(s.minute/60),int(s.minute)%60]
 
+var last_preview=0
+var preview_finish=-1
+var tint=StandardMaterial3D.new()
+
+func placement_preview():
+	var b=g.build
+	if !b.active or b.held<0 or !is_instance_valid(b.ghost): return
+	# Only the disposable full-size copy receives a tint. Leave the footprint and miniature intact.
+	if last_preview!=b.ghost.get_instance_id() or preview_finish!=b.finish_id:
+		last_preview=b.ghost.get_instance_id()
+		preview_finish=b.finish_id
+		tint.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+		tint.roughness=.45
+		for part in b.ghost.get_child(0).find_children("*","GeometryInstance3D",true,false):
+			part.material_override=tint
+			part.material_overlay=null
+	tint.albedo_color=Color("4ce89599" if b.reason=="" else "ff624b99")
+
 func step(dt):
+	placement_preview()
 	if g.page=="desktop" and is_instance_valid(desk_time): update_time()
 	if g.page in ["terminal","coffee","pay"] and signature!=key(): refresh()
 	if g.page=="pay" and (customer!=g.state.sold+g.state.get("lost",0) or !g.state.open or !g.state.stock[g.wanted()]): g.resume()
@@ -652,7 +690,7 @@ func board():
 	tab("Projekte",898,151,145,49,"projects",GOLD)
 	var s = g.state
 	var free = P.points(s)
-	txt("Freischalttafel", 92, 144, 394, 54, 34)
+	txt("Talente & Ziele", 92, 144, 394, 54, 34)
 	txt(P.status(s), 513, 147, 455, 49, 22, GREEN)
 	meter(514, 198, 376, GREEN, P.fraction(s))
 	box(1057, 149, 287, 56, INK)
@@ -671,11 +709,16 @@ func board():
 			var full = bought >= (data[2] if master else 1)
 			var available = P.ready(s, id)
 			var title = data[0] + ("   %d/%d" % [bought, data[2]] if master else ("   ✓" if full else ""))
-			var tile = btn("", x + 12, y, 278, 74, choose_skill.bind(id), GOLD if choice == id else (MINT if full else (PAPER if available else "e2ebe3")))
+			var tile = btn("", x + 12, y, 278, 74, choose_skill.bind(id), GOLD if choice == id else (MINT if full else (PAPER if available and free>0 else "e2ebe3")))
 			tile.tooltip_text = data[1]
 			txt(title, x + 19, y + 6, 264, 31, 19, INK, 1)
 			txt(data[1] if available or full else "Erst alle drei oben freischalten", x + 16, y + 35, 270, 31, 15, SOFT, 1)
-	var desc = "Wähle ein Talent. Die ersten drei jeder Spalte sind frei wählbar."
+	var desc="Alle Talente gemeistert. Weitere Ziele findest du unter Projekte."
+	for id in 16:
+		if P.ready(s,id):
+			var next=P.NODES[id] if id<12 else P.MASTER[id-12]
+			desc=("Jetzt möglich   ·   " if free>0 else "Nächster Punkt   ·   ")+next[0]+"   /   "+next[1]
+			break
 	if !g.host: desc = "Nur der Host kann gemeinsame Punkte ausgeben."
 	elif choice >= 0:
 		var data = P.NODES[choice] if choice < 12 else P.MASTER[choice - 12]
@@ -808,7 +851,7 @@ func showroom(id,meal=false):
 	camera.position=Vector3(0,height*.93,3.8)
 	camera.look_at(Vector3.UP*height*.49)
 	if meal:
-		var tall=id in [0,1,12,13,16,17,20,21,25,26,27,28,29]
+		var tall=id in [30,32,34] or id in [0,1,12,13,16,17,20,21,25,26,27,28,29]
 		camera.size=.337 if tall else .244
 		camera.position=Vector3(0,.61 if tall else .93,1.)
 		camera.look_at(Vector3.UP*(.093 if tall else .036))
@@ -844,6 +887,7 @@ func backdrop():
 
 func landing():
 	backdrop()
+	tab("Meine Figur",1145,52,232,54,"figur",INK)
 	box(0,0,532,810,"fcf7ed",0)
 	box(0,0,10,810,"b14b2d",0)
 	box(63,57,51,51,"ab4227",25)
@@ -872,6 +916,10 @@ func build_hud():
 	var accent=GOLD if b.held<0 else (MINT if b.reason=="" else "ff947d")
 	draw_style_box(style("0e2623f4",17),Rect2(34,31,353,104))
 	tag(55,43,305,32,"B A U M O D U S",accent,15)
+	if b.held>=10 and g.state.extra[b.held-10][0]==9:
+		draw_style_box(style("102c26ef",12),Rect2(34,144,395,91))
+		tag(53,155,359,32,"Regal   ·   R dreht, Q / T ändern den Abstand",GOLD,16)
+		tag(53,191,359,31,"Grün   ·   Mit E oder Klick abstellen" if !b.reason else "Rot   ·   Andere Stelle anvisieren",accent,16)
 	tag(55,73,314,47,heading,PAPER,25)
 	var msg=b.reason if b.reason!="" else "Platz frei"
 	if b.held<0: msg="Zum Aufnehmen auf ein Möbelstück schauen" if id<0 else "Linksklick oder E   ·   Aufnehmen"
@@ -923,7 +971,7 @@ func desktop():
 	desk_time=txt("",830,54,300,42,18,PAPER,2)
 	update_time()
 	btn("Zurück ins Café",1153,53,204,45,g.resume,"304559",17)
-	txt("Arbeitsplatz",86,136,481,54,32,"172c40")
+	txt("Schicht %02d   /   Level %d"%[s.shift,P.rank(s)],86,136,422,54,30,INK)
 	if g.lesson.active:
 		txt("Probeschicht",704,143,212,37,18,GREEN,2)
 	else:
@@ -944,20 +992,23 @@ func desktop():
 			app_icon(i,x+20,y+58,23)
 			txt(app[1],x+15,y+88,181,35,20,"172c40")
 			txt(app[2],x+15,y+122,181,28,16,"586a7c")
-	box(959,143,395,581,"ffffff",8)
-	txt("Schichtbericht",988,161,330,42,23)
-	txt("Kassenbestand",988,225,323,29,17,SOFT)
-	txt("%d €"%s.money,986,250,337,62,38,"193957")
-	var stats=[["Umsatz",str(s.sales)+" €"],["Ausgaben",str(s.expenses)+" €"],["Gäste bedient",str(s.daily)],["Freie Punkte",str(P.points(s))]]
-	for j in 4:
-		var y=332+47*j
-		box(988,y,334,1,"e0e6ea",0)
-		txt(stats[j][0],988,y,200,45,17,"50647a")
-		txt(stats[j][1],1178,y,144,45,18,INK,2)
+	box(959,143,395,581,INK,16)
+	txt("HEUTE    /    KASSENBESTAND",986,165,338,30,16,MINT)
+	txt("%d €"%s.money,984,198,353,56,39,PAPER)
+	for j in 2:
+		var x=986+j*175
+		txt(["Umsatz","Ausgaben"][j],x,266,155,29,16,MINT)
+		txt("%d €"%[s.sales,s.expenses][j],x,294,158,39,22,PAPER)
+	txt("Tagesziel    ·    %d / 10 Gäste"%s.daily,986,350,345,33,18,PAPER)
+	meter(986,393,338,GOLD,s.daily/10.)
+	txt(P.status(s),986,417,346,32,18,PAPER)
+	meter(986,458,338,MINT,P.fraction(s))
+	if !g.lesson.active:
+		tab("Talente   ·   %d P."%P.points(s),985,491,160,47,"board",GOLD)
+		btn("Hauskarte",1157,491,167,47,winter_select.bind(1,-1),GREEN,18)
 	var low=s.pantry.find(s.pantry.min())
-	txt("Nachschub",988,533,325,41,20)
-	status=txt(supply() if s.shipment>=0 else ("Wähle Einkauf und füge eine Hausröstung mit + hinzu." if g.lesson.active else "Kleinster Vorrat   ·   %s × %d"%[B.ING[low],s.pantry[low]]),988,575,331,62,17,SOFT,0,true)
-	btn("Einkauf öffnen",988,651,336,49,g.menu.bind("buy"),"205883",18)
+	status=txt(supply() if s.shipment>=0 else ("Wähle Einkauf und füge eine Hausröstung mit + hinzu." if g.lesson.active else "Kleinster Vorrat   ·   %s × %d"%[B.ING[low],s.pantry[low]]),988,562,331,70,17,MINT,0,true)
+	btn("Einkauf öffnen",988,651,336,49,g.menu.bind("buy"),GREEN,18)
 
 
 func check_admin(field):
