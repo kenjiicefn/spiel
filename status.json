@@ -33,7 +33,7 @@
    "head_sha": "974291ed4e506089262aa18a59bb5361e794332d",
    "display_title": "3D-Preisschilder mit echten Marktpreisen und Packungsgrößen",
    "created_at": "2026-12-20T15:43:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "974291ed4e506089262aa18a59bb5361e794332d",
    "display_title": "3D-Preisschilder mit echten Marktpreisen und Packungsgrößen",
    "created_at": "2026-12-20T15:43:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +75,7 @@
    "head_sha": "7da44bb217ceda24f08dd0669e619b90ed6674c1",
    "display_title": "Einkauf begrenzen, laufende Lieferungen reservieren und Einkaufspreise angleichen",
    "created_at": "2026-12-20T15:43:04Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -89,7 +89,7 @@
    "head_sha": "a98bf3fffb3d9bf51a6050a65e06017e1bdf9915",
    "display_title": "Großmarktpreise im Interaktionshinweis aktualisieren",
    "created_at": "2026-12-20T15:43:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -641,51 +641,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50643896528,
-   "run_number": 439,
-   "head_branch": "team/npc",
-   "head_sha": "9876dbeb666fee134cc6f2d6164e0aadacfc5f9e",
-   "display_title": "Auslage der fertigen 3D-Portionen folgt der Theke",
-   "created_at": "2026-12-20T15:28:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.34",
-   "combined": true,
-   "file": {
-    "id": 17373575911,
-    "size_in_bytes": 45536316,
-    "expires_at": "2027-01-19T15:29:18Z",
-    "created_at": "2026-12-20T15:29:22Z"
-   }
-  },
-  {
-   "id": 50643896528,
-   "run_number": 439,
-   "head_branch": "team/npc",
-   "head_sha": "9876dbeb666fee134cc6f2d6164e0aadacfc5f9e",
-   "display_title": "Auslage der fertigen 3D-Portionen folgt der Theke",
-   "created_at": "2026-12-20T15:28:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.34",
-   "combined": false,
-   "file": {
-    "id": 17373496672,
-    "size_in_bytes": 45535591,
-    "expires_at": "2027-01-19T15:28:40Z",
-    "created_at": "2026-12-20T15:28:43Z"
-   }
   }
  ],
- "at": 1797781391935
+ "at": 1797781405669
 }
