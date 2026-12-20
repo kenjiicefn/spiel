@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50659231245,
+   "run_number": 551,
+   "head_branch": "team/kern",
+   "head_sha": "97e79a1b148b2d4a955c314ecf9583628cf4655f",
+   "display_title": "Sitzrichtung und Gäste-Bauaufträge mit Hostprüfung",
+   "created_at": "2026-12-20T17:51:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50659227201,
+   "run_number": 550,
+   "head_branch": "team/kern",
+   "head_sha": "97e79a1b148b2d4a955c314ecf9583628cf4655f",
+   "display_title": "Sitzrichtung und Gäste-Bauaufträge mit Hostprüfung",
+   "created_at": "2026-12-20T17:51:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50659143566,
    "run_number": 549,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,12 +75,42 @@
    "head_sha": "2f2b027e97203c29fe97db81c87ee95cabda82ad",
    "display_title": "Depot auf Karte, Ausstellungsstücke an der Kasse und gemeinsamer Caféname",
    "created_at": "2026-12-20T17:49:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.143",
+   "combined": true,
+   "file": {
+    "id": 17379028928,
+    "size_in_bytes": 45603017,
+    "expires_at": "2027-01-19T17:51:04Z",
+    "created_at": "2026-12-20T17:51:08Z"
+   }
+  },
+  {
+   "id": 50659094213,
+   "run_number": 548,
+   "head_branch": "team/interface",
+   "head_sha": "2f2b027e97203c29fe97db81c87ee95cabda82ad",
+   "display_title": "Depot auf Karte, Ausstellungsstücke an der Kasse und gemeinsamer Caféname",
+   "created_at": "2026-12-20T17:49:53Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.143",
+   "combined": false,
+   "file": {
+    "id": 17379656561,
+    "size_in_bytes": 45601566,
+    "expires_at": "2027-01-19T17:50:27Z",
+    "created_at": "2026-12-20T17:50:31Z"
+   }
   },
   {
    "id": 50659089500,
@@ -61,12 +119,20 @@
    "head_sha": "2f2b027e97203c29fe97db81c87ee95cabda82ad",
    "display_title": "Depot auf Karte, Ausstellungsstücke an der Kasse und gemeinsamer Café…",
    "created_at": "2026-12-20T17:49:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.142",
+   "combined": true,
+   "file": {
+    "id": 17379286743,
+    "size_in_bytes": 45603019,
+    "expires_at": "2027-01-19T17:51:01Z",
+    "created_at": "2026-12-20T17:51:05Z"
+   }
   },
   {
    "id": 50658989777,
@@ -591,51 +657,7 @@
     "expires_at": "2027-01-19T17:44:18Z",
     "created_at": "2026-12-20T17:44:22Z"
    }
-  },
-  {
-   "id": 50658303341,
-   "run_number": 527,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c487dd5786a98cda65be2ff0c83261aab5b3eb3d",
-   "display_title": "Merge pull request #145 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T17:42:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.122",
-   "combined": true,
-   "file": {
-    "id": 17378599145,
-    "size_in_bytes": 45595959,
-    "expires_at": "2027-01-19T17:43:47Z",
-    "created_at": "2026-12-20T17:43:52Z"
-   }
-  },
-  {
-   "id": 50658303341,
-   "run_number": 527,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c487dd5786a98cda65be2ff0c83261aab5b3eb3d",
-   "display_title": "Merge pull request #145 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T17:42:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.122",
-   "combined": false,
-   "file": {
-    "id": 17378967843,
-    "size_in_bytes": 45595516,
-    "expires_at": "2027-01-19T17:43:11Z",
-    "created_at": "2026-12-20T17:43:15Z"
-   }
   }
  ],
- "at": 1797789061417
+ "at": 1797789078964
 }
