@@ -55,12 +55,19 @@
    "head_sha": "f88eb218ba8e9bc2d30f4da783d161d4e862fcbc",
    "display_title": "Erstes LAN-Update unabhängig vom NPC-Branch erkennen",
    "created_at": "2026-12-20T00:25:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338173163,
+    "size_in_bytes": 45363094,
+    "expires_at": "2027-01-19T00:26:59Z",
+    "created_at": "2026-12-20T00:27:03Z"
+   }
   },
   {
    "id": 50559173969,
@@ -621,49 +628,7 @@
     "expires_at": "2027-01-19T00:15:47Z",
     "created_at": "2026-12-20T00:15:51Z"
    }
-  },
-  {
-   "id": 50558208432,
-   "run_number": 115,
-   "head_branch": "team/laden",
-   "head_sha": "bbf56ec84dac938613528ba2b57506331ae61203",
-   "display_title": "Laden · Hinterküche auf 90 m² erweitern und Eingang beschildern",
-   "created_at": "2026-12-20T00:15:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17337399875,
-    "size_in_bytes": 45359778,
-    "expires_at": "2027-01-19T00:16:08Z",
-    "created_at": "2026-12-20T00:16:12Z"
-   }
-  },
-  {
-   "id": 50558208432,
-   "run_number": 115,
-   "head_branch": "team/laden",
-   "head_sha": "bbf56ec84dac938613528ba2b57506331ae61203",
-   "display_title": "Laden · Hinterküche auf 90 m² erweitern und Eingang beschildern",
-   "created_at": "2026-12-20T00:15:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17338310199,
-    "size_in_bytes": 45351533,
-    "expires_at": "2027-01-19T00:15:44Z",
-    "created_at": "2026-12-20T00:15:47Z"
-   }
   }
  ],
- "at": 1797726413109
+ "at": 1797726438948
 }
