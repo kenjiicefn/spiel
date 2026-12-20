@@ -82,6 +82,7 @@ func refresh(b):
 		n.visible=b[0]>0
 		for child in n.get_children(): child.free()
 	stairs.closed.visible=!room.visible
+	stairs.opened.visible=room.visible
 	if !room.visible: return
 	door(portal,b[0],"KELLERBAD")
 	var exit=Node3D.new()

@@ -9,6 +9,7 @@ const GREEN="214a42"
 var g
 var walls=[]
 var closed=Node3D.new()
+var opened=Node3D.new()
 
 static func world(p):
 	return Vector3(p.x+SHIFT,-5.*clampf((TOP-p.y)/(TOP-BOTTOM),0.,1.),p.y)
@@ -62,10 +63,12 @@ func build(city):
 	a.box(Vector3(7.825,-2.36,-15.08),Vector3(3.65,.12,1.94),GREEN)
 	a.box(Vector3(6.04,-3.65,-15.08),Vector3(.09,2.7,1.94),GREEN)
 	a.box(Vector3(8.86,-3.65,-14.11),Vector3(1.59,2.7,.09),GREEN)
-	for x in [6.23,8.72]: a.box(Vector3(x,-3.65,-16.03),Vector3(.39 if x<7 else 1.86,2.7,.08),GREEN)
+	city.add_child(opened)
+	var surround=preload("res://kern/crafts.gd").new(opened)
+	for x in [6.23,8.72]: surround.box(Vector3(x,-3.65,-16.03),Vector3(.39 if x<7 else 1.86,2.7,.08),GREEN)
 	a.finish()
 	city.add_child(closed)
-	preload("res://kern/crafts.gd").new(closed).box(Vector3(7.05,-3.65,-16.02),Vector3(1.57,2.7,.1),GREEN)
+	preload("res://kern/crafts.gd").new(closed).box(Vector3(7.825,-3.65,-16.03),Vector3(3.65,2.7,.08),GREEN)
 
 func allowed(p,bath):
 	var q=p+Vector2(SHIFT,0)

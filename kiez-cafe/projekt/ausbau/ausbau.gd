@@ -18,12 +18,19 @@ const PROJECTS=[
 const RECIPES=["Teig","Teig + Käse","Teig + Milch","Teig + Bohnen","Milch","Milch + Bohnen","Teig","Teig + Käse","Milch","Milch + Bohnen","Teig + Käse","Teig + Milch + Käse"]
 const SITES=[Vector2(6.75,-3.96),Vector2(8.35,-3.96),Vector2(9.95,-3.96),Vector2(6.75,-1.7),Vector2(8.35,-1.7),Vector2(9.95,-1.7)]
 const OLD_MOVE=Vector2(3.6,-6.5)
-const MOVE=Vector2(-12,-6.5)
+const COMPACT=Vector2(-12,-6.5)
+const MOVE=Vector2(-13.6,-10)
 const COST=950
 const MIN_RANK=14
 
-static func offset(s):
-	return MOVE if s.get("rear_kitchen",false) else Vector2.ZERO
+# Keep the six sockets in the original plan, with more room between rows.
+static func rear_site(p):
+	return p+MOVE+Vector2(0,1.4 if p.y> -2.8 else 0.)
+
+static func plan_site(p):
+	var local=p-MOVE
+	if local.y> -2.8: local.y-=1.4
+	return local
 
 static func can_move(s):
 	return s.level and !s.get("rear_kitchen",false) and P.rank(s)>=MIN_RANK and s.money>=COST and valid_sites(s.sites)
@@ -41,7 +48,7 @@ static func move_kitchen(g):
 static func install_kitchen(s):
 	if s.get("rear_kitchen",false): return
 	var moved=s.sites.duplicate()
-	for i in moved.size(): moved[i]+=MOVE
+	for i in moved.size(): moved[i]=rear_site(moved[i])
 	s.sites=moved
 	s.rear_kitchen=true
 
@@ -61,8 +68,11 @@ static func world(p):
 static func prepare(s):
 	s.merge({"rear_kitchen":false,"sites":SITES.duplicate(),"machines":[false,false,false,false,false,false],"projects":[false,false,false,false,false,false],"mastery":0})
 	# Move saved connections as a group, including custom layouts and active jobs.
-	if s.rear_kitchen and valid_sites(s.sites,OLD_MOVE):
-		for i in s.sites.size(): s.sites[i]=(s.sites[i]-OLD_MOVE)+MOVE
+	if s.rear_kitchen:
+		for shift in [OLD_MOVE,COMPACT]:
+			if valid_sites(s.sites,shift):
+				for i in s.sites.size(): s.sites[i]=rear_site(s.sites[i]-shift)
+				break
 	for field in ["stock","jobs","selects","lengths","precision","attempt"]:
 		while s[field].size()<20: s[field].append(false if field in ["precision","attempt"] else 0)
 	while s.special_sales.size()<16: s.special_sales.append(0)
@@ -164,7 +174,7 @@ static func relocate(g,i,point):
 			point=s.sites[j]
 			break
 	proposed[i]=point
-	if !valid_sites(proposed,offset(s)): return false
+	if !valid_sites(proposed.map(plan_site) if s.rear_kitchen else proposed): return false
 	for j in 6:
 		if proposed[j]==s.sites[j] or !s.machines[j]: continue
 		if s.jobs[8+2*j]>0 or s.jobs[9+2*j]>0: return false
@@ -184,7 +194,7 @@ static func choose_site(g,i):
 static func on_map(event,ui):
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		var point=(event.position/142.+Vector2(5.85,-4.75)).snapped(Vector2.ONE*.05)
-		var ok=relocate(ui.g,ui.selected_machine,point+offset(ui.g.state))
+		var ok=relocate(ui.g,ui.selected_machine,rear_site(point) if ui.g.state.rear_kitchen else point)
 		ui.site_message="Stellplatz gespeichert" if ok else "Platz blockiert oder Maschine läuft"
 		ui.refresh()
 
@@ -197,7 +207,7 @@ static func positions(ui):
 	map.mouse_filter=Control.MOUSE_FILTER_STOP
 	map.gui_input.connect(on_map.bind(ui))
 	for j in 6:
-		var p=(s.sites[j]-offset(s)-Vector2(5.85,-4.75))*142.+map.position
+		var p=((plan_site(s.sites[j]) if s.rear_kitchen else s.sites[j])-Vector2(5.85,-4.75))*142.+map.position
 		var selected=j==ui.selected_machine
 		var tone=ui.GOLD if selected else (ui.GREEN if s.machines[j] else ui.PAPER)
 		ui.box(p.x-98,p.y-65,196,130,tone)
