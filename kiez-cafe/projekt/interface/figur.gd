@@ -30,7 +30,7 @@ func save_profile():
 
 func confirm(ui):
 	if save_profile()==OK:
-		ui.g.menu("home")
+		ui.g.menu("pause" if ui.g.playing else "home")
 	else:
 		error="Profil konnte nicht gespeichert werden."
 		ui.refresh()
@@ -149,8 +149,8 @@ func page(ui):
 		ui.txt("Statur",659,568,166,46,19)
 		for i in 3:
 			ui.btn(["Schmal","Normal","Breit"][i],836+i*169,568,160,46,choose.bind(ui,5,i),ui.GREEN if values[5]==i else ui.PAPER,18)
-	ui.txt(error if error else "Lokales Profil · Im Koop sehen andere noch die Standardfigur.",659,627,695,36,17,ui.SOFT)
-	ui.tab("Verwerfen",659,681,244,54,"home","e2ebe3")
+	ui.txt(error if error else "Lokales Profil · Änderungen gelten im Koop ab dem nächsten Beitritt.",659,627,695,36,17,ui.SOFT)
+	ui.tab("Verwerfen",659,681,244,54,"pause" if ui.g.playing else "home","e2ebe3")
 	ui.btn("Profil speichern",919,681,415,54,confirm.bind(ui),ui.GREEN,20)
 
 func preview(ui,x,y,width,height,guest=-1):

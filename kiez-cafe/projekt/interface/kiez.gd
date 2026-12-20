@@ -25,13 +25,26 @@ func page(u):
 	u.header("Im Viertel","Anfahrt ausbauen oder im Spiel für ein freigeschaltetes Produkt werben.")
 	u.tab("Alle Projekte",1110,150,235,46,"projects",u.PAPER)
 	var owned=data.owns(s,selected) if selected<7 else false
-	for k in 8:
-		var y=240+61*k
-		var text=data.PROJECTS[k][0] if k<7 else "Werbung"
+	for k in (9 if s.has("interior") else 8):
+		var y=240+53*k
+		var text=data.PROJECTS[k][0] if k<7 else ("Werbung" if k==7 else "Einrichtung")
 		var done=k<7 and data.owns(s,k)
-		u.btn(text,94,y,318,54,pick.bind(u,k),u.INK if selected==k else u.PAPER,17)
+		u.btn(text,94,y,318,48,pick.bind(u,k),u.INK if selected==k else u.PAPER,17)
 		if done: u.box(107,y+21,10,10,u.GOLD,5)
 	u.box(430,240,914,481,u.PAPER,16)
+	if selected==8:
+		u.txt("Theke, Gästebad und Lager",460,251,820,49,26,u.INK)
+		for k in 5:
+			var item=data.INTERIOR[k]
+			var y=313+k*78
+			var done=bool(s.interior&(1<<k))
+			var why="Eingerichtet" if done else ("Ab Stufe %d"%item[1] if u.P.rank(s)<item[1] else "")
+			if !why and k>=2 and !(s.winter.fit&16): why="Lagerhalle fehlt"
+			if !why and k>=3 and !(s.interior&(1<<(k-1))): why="Vorstufe fehlt"
+			u.txt(item[0],462,y,492,34,21,u.INK)
+			u.txt(["Kassengäste wechseln zwischen beiden Plätzen","Mehr Komfort und Attraktivität","Je Zutat · benötigt die Lagerhalle","Je Zutat · benötigt Stufe I","Je Zutat · benötigt Stufe II"][k],462,y+32,535,28,16,u.SOFT)
+			u.btn(why if why else "Kaufen · %d €"%item[2],1002,y,300,53,g.send.bind(477+k),u.GREEN,17,why!="" or !g.host or s.money<item[2])
+		return
 	if selected==7:
 		var choices=data.Shop.available(s)
 		var item=choices[product%choices.size()]
