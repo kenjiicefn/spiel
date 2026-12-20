@@ -300,6 +300,7 @@ func allowed(p,clearance=0.):
 	var team_wc=(p.x>6.31 and p.x<9.08 and p.y> -9.43 and p.y< -5.34) or (abs(p.x-6.)<.49 and abs(p.y+5.73)<.32)
 	if !(guest_wc or team_wc or main or market or lane or cafe or depot or doorway): return false
 	if abs(p.y - 6) < 0.28 and abs(p.x) > 0.78 and (p.x < 16.33 or p.x > 31.67): return false
+	if winterbar.lift.visible and absf(p.x-.68)<.57 and absf(p.y+5.65)<.52: return false
 	if dry_rack.visible and Build.inside(p-rack_center,Vector2(.615,1.94)): return false
 	if Build.inside(p-bar_center,Vector2(4.04,.67)): return false
 	for pot in pots:
@@ -411,7 +412,12 @@ func business(s, b, w, food, order_name, total):
 	till_two.visible=bool(s.get("interior",0)&1)
 	if till_two.visible:
 		var use_two=preload("res://spielsystem/lounge.gd").second_till(s)
-		for label in second_labels: label.text="KASSE B\n"+(screen if use_two else "FREI")
+		var b_screen=screen if use_two else "FREI"
+		var queue=s.get("express",[])
+		if !queue.is_empty():
+			var order=queue[0]
+			b_screen="B%03d · Schlange %d"%[order[0],queue.size()]+"\n"+food[order[1]]+" · %d €"%b.income(s,order[1])
+		for label in second_labels: label.text="KASSE B\n"+b_screen
 		if use_two: screen="KASSE A\nFREI"
 	if screen != last_guest:
 		# Both sides of the till show the same current basket.
@@ -575,6 +581,7 @@ func sync_fixed(s,guests):
 	var pos=plan.get(11,[Vector2(-.4,-1),0])
 	bar_center=pos[0]
 	service_bar.position=Vector3(bar_center.x+.4,0,bar_center.y+1)
+	till_two.position=Vector3(1.65,1.044,-1)+service_bar.position
 	var menu=plan.get(12,[Vector2(-.4,-4.47),0])
 	board_mount.position=Vector3(menu[0].x,2.88,menu[0].y)
 	board_mount.rotation.y=menu[1]*PI/2
