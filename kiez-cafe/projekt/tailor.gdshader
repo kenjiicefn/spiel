@@ -58,7 +58,7 @@ void vertex(){
  // Bend the two arm segments around the elbow, preserving sleeve thickness.
  if (reach.w>0. && arm>.5 && side>0.) {
   float h=shoulder_height;
-  float t=clamp((h-local.y)/(.45*h),0.,1.);
+  float t=clamp((h-local.y)/(.36*h),0.,1.);
   vec3 shoulder=vec3(.18*h,h,0.);
   vec3 axis=reach.xyz-shoulder;
   // Keep the elbow below the grip. Rotate each cross section instead of
@@ -69,7 +69,7 @@ void vertex(){
   vec3 elbow=shoulder+.5*axis+bend_dir*sqrt(max(.001,.071*h*h-.25*dot(axis,axis)));
   float fore=max(0.,2.*t-1.);
   vec3 center=mix(mix(shoulder,elbow,min(1.,2.*t)),reach.xyz,fore);
-  vec3 rest=shoulder+vec3(.014*sin(3.14*t)-.037*fore,-.45*h*t,.025*t+.09*fore);
+  vec3 rest=shoulder+vec3(.014*sin(3.14*t)-.023*fore,-.36*h*t,.025*t+.078*fore);
   if(h<1.28) rest-=vec3(.024*t,0.,.062*t);
   vec3 along=normalize(mix(elbow-shoulder,reach.xyz-elbow,smoothstep(.39,.61,t)));
   vec3 right=normalize(cross(vec3(0.,0.,1.),along)+vec3(.0001,0.,0.));

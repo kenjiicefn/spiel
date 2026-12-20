@@ -12,11 +12,12 @@ static func seats(g):
 		if !p.is_finite(): continue
 		if j>=4 and j<8 and !s.level: continue
 		if j>=8 and j<11 and !s.terrace: continue
+		var party=s.get("parties",{}).get(j,[])
 		var angle=g.guests.angles[j]
 		var offset=g.guests.chair(j)-p
 		if s.tables[j]<0:
 			result["table%d"%j]=[p+offset,angle+PI]
-		result["other%d"%j]=[p-offset,angle]
+		if party.is_empty() or s.time-party[0]>=22.: result["other%d"%j]=[p-offset,angle]
 	for k in s.extra.size():
 		var piece=s.extra[k]
 		if piece[1]==null or piece[0] not in [7,15,16,18]: continue

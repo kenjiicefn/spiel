@@ -8,6 +8,10 @@ func run():
 	g.resume()
 	var s=g.state
 	s.stamina[1]=30.
+	s.parties={0:[s.time,2,[]]}
+	assert(!g.Seating.seats(g).has("other0"))
+	s.parties.clear()
+	assert(g.Seating.seats(g).has("other0"))
 	assert(!g.Seating.reachable(g,Vector2(4,6.45),Vector2(4,5.14)))
 	assert(g.Seating.reachable(g,Vector2(3,5.14),Vector2(4,5.14)))
 	g.assign_seat(1,"other3",Vector2(4,6.45))
