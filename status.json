@@ -47,12 +47,19 @@
    "head_sha": "0776d481286681401033d5a258149b4ce3bb0f1e",
    "display_title": "Beförderung und Vertragsverwaltung im Schichtplan",
    "created_at": "2026-12-20T12:00:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17363903262,
+    "size_in_bytes": 45474172,
+    "expires_at": "2027-01-19T12:01:35Z",
+    "created_at": "2026-12-20T12:01:39Z"
+   }
   },
   {
    "id": 50622266914,
@@ -61,12 +68,40 @@
    "head_sha": "902d8fc9ff3781eab7c7732b8c3250e7061a1b19",
    "display_title": "Geräteverschleiß je Station, Verträge, Motivation und Erholung",
    "created_at": "2026-12-20T12:00:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364287527,
+    "size_in_bytes": 45474172,
+    "expires_at": "2027-01-19T12:01:38Z",
+    "created_at": "2026-12-20T12:01:42Z"
+   }
+  },
+  {
+   "id": 50622266914,
+   "run_number": 290,
+   "head_branch": "team/spielsystem",
+   "head_sha": "902d8fc9ff3781eab7c7732b8c3250e7061a1b19",
+   "display_title": "Geräteverschleiß je Station, Verträge, Motivation und Erholung",
+   "created_at": "2026-12-20T12:00:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364656942,
+    "size_in_bytes": 45471957,
+    "expires_at": "2027-01-19T12:00:59Z",
+    "created_at": "2026-12-20T12:01:02Z"
+   }
   },
   {
    "id": 50622257624,
@@ -75,12 +110,19 @@
    "head_sha": "902d8fc9ff3781eab7c7732b8c3250e7061a1b19",
    "display_title": "Geräteverschleiß je Station, Verträge, Motivation und Erholung",
    "created_at": "2026-12-20T12:00:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364881330,
+    "size_in_bytes": 45474173,
+    "expires_at": "2027-01-19T12:01:27Z",
+    "created_at": "2026-12-20T12:01:31Z"
+   }
   },
   {
    "id": 50622255591,
@@ -592,70 +634,7 @@
     "expires_at": "2027-01-19T11:55:08Z",
     "created_at": "2026-12-20T11:55:12Z"
    }
-  },
-  {
-   "id": 50621675129,
-   "run_number": 267,
-   "head_branch": "team/produkte",
-   "head_sha": "033af0ddcf5d766b68a2abd6d7055676576362d0",
-   "display_title": "Möbelscanner mit Griffprofil, Optik und Statuslicht",
-   "created_at": "2026-12-20T11:54:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364760270,
-    "size_in_bytes": 45466390,
-    "expires_at": "2027-01-19T11:55:20Z",
-    "created_at": "2026-12-20T11:55:25Z"
-   }
-  },
-  {
-   "id": 50621675129,
-   "run_number": 267,
-   "head_branch": "team/produkte",
-   "head_sha": "033af0ddcf5d766b68a2abd6d7055676576362d0",
-   "display_title": "Möbelscanner mit Griffprofil, Optik und Statuslicht",
-   "created_at": "2026-12-20T11:54:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364008594,
-    "size_in_bytes": 45449373,
-    "expires_at": "2027-01-19T11:54:42Z",
-    "created_at": "2026-12-20T11:54:46Z"
-   }
-  },
-  {
-   "id": 50621666607,
-   "run_number": 266,
-   "head_branch": "team/produkte",
-   "head_sha": "033af0ddcf5d766b68a2abd6d7055676576362d0",
-   "display_title": "Möbelscanner mit Griffprofil, Optik und Statuslicht",
-   "created_at": "2026-12-20T11:53:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364347427,
-    "size_in_bytes": 45465534,
-    "expires_at": "2027-01-19T11:55:07Z",
-    "created_at": "2026-12-20T11:55:12Z"
-   }
   }
  ],
- "at": 1797768092595
+ "at": 1797768110655
 }
