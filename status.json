@@ -27,18 +27,60 @@
  ],
  "runs": [
   {
+   "id": 50616190688,
+   "run_number": 219,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e7e66e01727e9b65fffbaf0c89764093f1c16d7f",
+   "display_title": "Merge pull request #66 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T10:57:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50616096452,
    "run_number": 218,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "bb28ea72dd086712c2f3a8f9ce94f634106b8acd",
    "display_title": "Merge pull request #65 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T10:56:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17361294229,
+    "size_in_bytes": 45424556,
+    "expires_at": "2027-01-19T10:57:11Z",
+    "created_at": "2026-12-20T10:57:14Z"
+   }
+  },
+  {
+   "id": 50616096452,
+   "run_number": 218,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bb28ea72dd086712c2f3a8f9ce94f634106b8acd",
+   "display_title": "Merge pull request #65 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T10:56:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17362381040,
+    "size_in_bytes": 45424117,
+    "expires_at": "2027-01-19T10:57:04Z",
+    "created_at": "2026-12-20T10:57:08Z"
+   }
   },
   {
    "id": 50616077853,
@@ -47,12 +89,40 @@
    "head_sha": "8c9c363abaa4504f5dcabb9afb93caca99077b65",
    "display_title": "Sendeversuch beim Schließen der Online-Verbindung vermeiden",
    "created_at": "2026-12-20T10:56:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17362390901,
+    "size_in_bytes": 45424554,
+    "expires_at": "2027-01-19T10:57:04Z",
+    "created_at": "2026-12-20T10:57:08Z"
+   }
+  },
+  {
+   "id": 50616077853,
+   "run_number": 217,
+   "head_branch": "team/kern",
+   "head_sha": "8c9c363abaa4504f5dcabb9afb93caca99077b65",
+   "display_title": "Sendeversuch beim Schließen der Online-Verbindung vermeiden",
+   "created_at": "2026-12-20T10:56:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17361433526,
+    "size_in_bytes": 45423287,
+    "expires_at": "2027-01-19T10:56:43Z",
+    "created_at": "2026-12-20T10:56:47Z"
+   }
   },
   {
    "id": 50616065058,
@@ -82,8 +152,8 @@
    "head_sha": "4f6aba94e00e76a884d0d2f1865e847361d7b902",
    "display_title": "Merge pull request #64 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T10:55:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -692,5 +762,5 @@
    "common": true
   }
  ],
- "at": 1797764228147
+ "at": 1797764244480
 }
