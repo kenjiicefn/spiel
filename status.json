@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50644072097,
+   "run_number": 442,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "55e314c7eb02162aadac2e22a95de5b9ec61ee1f",
+   "display_title": "Merge pull request #122 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T15:29:50Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50644041061,
    "run_number": 441,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "6b74efb505c94a674f1d10f39a207b3483983caf",
    "display_title": "Merge pull request #121 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T15:29:31Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -763,29 +777,7 @@
     "expires_at": "2027-01-19T15:18:52Z",
     "created_at": "2026-12-20T15:18:57Z"
    }
-  },
-  {
-   "id": 50642788443,
-   "run_number": 418,
-   "head_branch": "team/npc",
-   "head_sha": "4898487a2302457bb1890953c8cfabc4f0de78fc",
-   "display_title": "Gäste unterbrechen Essen und protestieren mit Hand und Augenbrauen",
-   "created_at": "2026-12-20T15:17:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.13",
-   "combined": true,
-   "file": {
-    "id": 17372387490,
-    "size_in_bytes": 45523262,
-    "expires_at": "2027-01-19T15:18:57Z",
-    "created_at": "2026-12-20T15:19:01Z"
-   }
   }
  ],
- "at": 1797780581361
+ "at": 1797780597032
 }
