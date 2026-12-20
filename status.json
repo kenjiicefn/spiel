@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50641352541,
+   "run_number": 407,
+   "head_branch": "team/spielsystem",
+   "head_sha": "52a355a6d934050749943fe340e73b2548fc7bae",
+   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
+   "created_at": "2026-12-20T15:04:47Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50641347966,
+   "run_number": 406,
+   "head_branch": "team/spielsystem",
+   "head_sha": "52a355a6d934050749943fe340e73b2548fc7bae",
+   "display_title": "Hauskarten- und Bilanztest mit getrennten temporären Spielständen aus…",
+   "created_at": "2026-12-20T15:04:45Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50641246251,
    "run_number": 405,
    "head_branch": "team/interface",
    "head_sha": "b4e198fce2c923feef574e0191e7ddee265af61a",
    "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
    "created_at": "2026-12-20T15:03:49Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +75,19 @@
    "head_sha": "b4e198fce2c923feef574e0191e7ddee265af61a",
    "display_title": "Editorfigur im Koop nach Beitritt und Wiederverbindung in 3D anzeigen",
    "created_at": "2026-12-20T15:03:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17372113124,
+    "size_in_bytes": 45522084,
+    "expires_at": "2027-01-19T15:04:41Z",
+    "created_at": "2026-12-20T15:04:44Z"
+   }
   },
   {
    "id": 50641239973,
@@ -61,12 +96,40 @@
    "head_sha": "c2f83761e4fafe9e1a63372a9f26b6d0e60eb16e",
    "display_title": "Merge pull request #109 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T15:03:45Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17372396232,
+    "size_in_bytes": 45522082,
+    "expires_at": "2027-01-19T15:04:56Z",
+    "created_at": "2026-12-20T15:04:59Z"
+   }
+  },
+  {
+   "id": 50641239973,
+   "run_number": 403,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c2f83761e4fafe9e1a63372a9f26b6d0e60eb16e",
+   "display_title": "Merge pull request #109 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T15:03:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17371968255,
+    "size_in_bytes": 45495387,
+    "expires_at": "2027-01-19T15:04:48Z",
+    "created_at": "2026-12-20T15:04:52Z"
+   }
   },
   {
    "id": 50641218187,
@@ -89,8 +152,8 @@
    "head_sha": "56b915d1971ded47bd804b3ca621a58e4caf3b57",
    "display_title": "Merge pull request #107 from kenjiicefn/team/laden",
    "created_at": "2026-12-20T15:03:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -662,70 +725,7 @@
     "expires_at": "2027-01-19T14:27:34Z",
     "created_at": "2026-12-20T14:27:38Z"
    }
-  },
-  {
-   "id": 50637042155,
-   "run_number": 382,
-   "head_branch": "team/spielsystem",
-   "head_sha": "e3d784f8632f0a4b8d96d8d5d8a4401147391642",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:23:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17369634085,
-    "size_in_bytes": 45504934,
-    "expires_at": "2027-01-19T14:25:00Z",
-    "created_at": "2026-12-20T14:25:04Z"
-   }
-  },
-  {
-   "id": 50637042155,
-   "run_number": 382,
-   "head_branch": "team/spielsystem",
-   "head_sha": "e3d784f8632f0a4b8d96d8d5d8a4401147391642",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:23:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17371030076,
-    "size_in_bytes": 45490098,
-    "expires_at": "2027-01-19T14:24:39Z",
-    "created_at": "2026-12-20T14:24:43Z"
-   }
-  },
-  {
-   "id": 50637037103,
-   "run_number": 381,
-   "head_branch": "team/spielsystem",
-   "head_sha": "e3d784f8632f0a4b8d96d8d5d8a4401147391642",
-   "display_title": "Abwechslungsreiche Schichtziele mit einmaliger XP-Prämie und gespeich…",
-   "created_at": "2026-12-20T14:23:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17371020225,
-    "size_in_bytes": 45504933,
-    "expires_at": "2027-01-19T14:25:02Z",
-    "created_at": "2026-12-20T14:25:06Z"
-   }
   }
  ],
- "at": 1797779045702
+ "at": 1797779111349
 }
