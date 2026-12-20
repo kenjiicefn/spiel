@@ -33,12 +33,42 @@
    "head_sha": "5c8a08a6092e607d222f92fc316c313c222cc5ee",
    "display_title": "Tellerposition auch bei gedrehten Tischen zur Sitzseite prüfen",
    "created_at": "2026-12-20T18:10:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.171",
+   "combined": true,
+   "file": {
+    "id": 17380237277,
+    "size_in_bytes": 45614070,
+    "expires_at": "2027-01-19T18:11:08Z",
+    "created_at": "2026-12-20T18:11:12Z"
+   }
+  },
+  {
+   "id": 50661249944,
+   "run_number": 576,
+   "head_branch": "team/npc",
+   "head_sha": "5c8a08a6092e607d222f92fc316c313c222cc5ee",
+   "display_title": "Tellerposition auch bei gedrehten Tischen zur Sitzseite prüfen",
+   "created_at": "2026-12-20T18:10:00Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.171",
+   "combined": false,
+   "file": {
+    "id": 17380600629,
+    "size_in_bytes": 45613623,
+    "expires_at": "2027-01-19T18:10:51Z",
+    "created_at": "2026-12-20T18:10:55Z"
+   }
   },
   {
    "id": 50661247014,
@@ -47,12 +77,20 @@
    "head_sha": "5c8a08a6092e607d222f92fc316c313c222cc5ee",
    "display_title": "Tellerposition auch bei gedrehten Tischen zur Sitzseite prüfen",
    "created_at": "2026-12-20T18:09:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.170",
+   "combined": true,
+   "file": {
+    "id": 17380252126,
+    "size_in_bytes": 45614067,
+    "expires_at": "2027-01-19T18:11:06Z",
+    "created_at": "2026-12-20T18:11:09Z"
+   }
   },
   {
    "id": 50661218227,
@@ -61,12 +99,42 @@
    "head_sha": "27bdb3f693c19b3cc00a4172a8a4c93acad3cfff",
    "display_title": "Merge pull request #160 from kenjiicefn/team/laden",
    "created_at": "2026-12-20T18:09:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.169",
+   "combined": true,
+   "file": {
+    "id": 17380780140,
+    "size_in_bytes": 45614068,
+    "expires_at": "2027-01-19T18:11:00Z",
+    "created_at": "2026-12-20T18:11:03Z"
+   }
+  },
+  {
+   "id": 50661218227,
+   "run_number": 574,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "27bdb3f693c19b3cc00a4172a8a4c93acad3cfff",
+   "display_title": "Merge pull request #160 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T18:09:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.169",
+   "combined": false,
+   "file": {
+    "id": 17380725459,
+    "size_in_bytes": 45613627,
+    "expires_at": "2027-01-19T18:10:15Z",
+    "created_at": "2026-12-20T18:10:18Z"
+   }
   },
   {
    "id": 50661059756,
@@ -645,73 +713,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50659347129,
-   "run_number": 556,
-   "head_branch": "team/interface",
-   "head_sha": "e6c5edfcbd60787feae4a6581452928c83f038d3",
-   "display_title": "Baumenüs, Lieferanten und Viertel für das Team öffnen",
-   "created_at": "2026-12-20T17:52:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.151",
-   "combined": true,
-   "file": {
-    "id": 17378389728,
-    "size_in_bytes": 45606094,
-    "expires_at": "2027-01-19T17:53:36Z",
-    "created_at": "2026-12-20T17:53:40Z"
-   }
-  },
-  {
-   "id": 50659347129,
-   "run_number": 556,
-   "head_branch": "team/interface",
-   "head_sha": "e6c5edfcbd60787feae4a6581452928c83f038d3",
-   "display_title": "Baumenüs, Lieferanten und Viertel für das Team öffnen",
-   "created_at": "2026-12-20T17:52:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.151",
-   "combined": false,
-   "file": {
-    "id": 17378839952,
-    "size_in_bytes": 45602268,
-    "expires_at": "2027-01-19T17:53:14Z",
-    "created_at": "2026-12-20T17:53:18Z"
-   }
-  },
-  {
-   "id": 50659343007,
-   "run_number": 555,
-   "head_branch": "team/interface",
-   "head_sha": "e6c5edfcbd60787feae4a6581452928c83f038d3",
-   "display_title": "Baumenüs, Lieferanten und Viertel für das Team öffnen",
-   "created_at": "2026-12-20T17:52:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.150",
-   "combined": true,
-   "file": {
-    "id": 17379396639,
-    "size_in_bytes": 45606092,
-    "expires_at": "2027-01-19T17:53:29Z",
-    "created_at": "2026-12-20T17:53:32Z"
-   }
   }
  ],
- "at": 1797790216503
+ "at": 1797790279606
 }
