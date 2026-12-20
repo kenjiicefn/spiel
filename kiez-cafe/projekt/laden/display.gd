@@ -124,7 +124,7 @@ func update_case(c,s,b,food):
 	# Keep the three signature pastries in place as the other trays rotate.
 	var offset=0
 	if menu.size()>counter.size(): offset=(floori(s.time/12.)*4)%(menu.size()-3)
-	var key=[menu,offset,s.pricing,s.mastery,s.projects[4],s.level,s.terrace,s.tips,s.special_sales.duplicate()]
+	var key=[menu,offset,s.stock.duplicate(),s.get("hands",{}).duplicate(),s.get("counter_goods",[]).duplicate(),s.get("outbox",[]).duplicate(true),s.pricing,s.mastery,s.projects[4],s.level,s.terrace,s.tips,s.special_sales.duplicate()]
 	if selection==key: return
 	selection=key
 	for i in counter.size():
@@ -132,7 +132,13 @@ func update_case(c,s,b,food):
 		var cell=counter[i]
 		var line=food[id]+"   %d €"%b.income(s,id)
 		preload("res://laden/speisekarte.gd").fit(cell[1],line,.25,.032)
-		if cell[2] and cell[2].get_meta("food")==id: continue
+		var available=preload("res://kern/ausgabe.gd").available(s,id) if s.has("hands") and s.has("counter_goods") else 0
+		if available<=int(i/menu.size()):
+			if cell[2]: cell[2].hide()
+			continue
+		if cell[2] and cell[2].get_meta("food")==id:
+			cell[2].show()
+			continue
 		if cell[2]: cell[2].queue_free()
 		cell[2]=preload("res://produkte/teller.gd").make(id)
 		cell[2].set_meta("food",id)
