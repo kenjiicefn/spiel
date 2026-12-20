@@ -10,6 +10,20 @@ func run():
 	var s=g.state
 	var shop=g.shops
 	assert(shop.displays.size()==32)
+	g.pos=Vector2(0,7.6)
+	for target in [17,18]:
+		g.guide.calculate(target)
+		assert(g.guide.route.size()>4)
+	g.pos=Vector2(21.95,-20.71)
+	g.yaw=0.
+	for level in 4:
+		g.pitch=atan2(.28+.449*level-1.64,.91)
+		shop.update(.01)
+		assert(shop.selected==100+level)
+		shop.take()
+	shop.update(.01)
+	assert(shop.cart.size()==4 and shop.goods[2][3].visible)
+	shop.reset()
 	for x in shop.CENTRES:
 		g.pos=Vector2(x,22.)
 		for i in 48: g.pos=g.stride(Vector2(0,.05))

@@ -431,9 +431,23 @@ func snapshot(packet:PackedByteArray,size:int):
 @rpc("authority","unreliable_ordered")
 func sync(players):
 	poses=players
+@rpc("any_peer","reliable")
+func request_office(action:int):
+	var peer=multiplayer.get_remote_sender_id()
+	if !host or !online or !playing or !poses.has(peer) or !allowed_role(peer,4): return
+	if !city.wing.store.visible: return
+	var where=poses[peer][0]
+	if action==0:
+		if where.distance_to(Vector2(6,-12.2))>=1.53 or where.x>5.64: return
+	elif action in [1,2]:
+		if !allowed_role(peer,1) or !Rect2(6.36,-13.6,4.34,2.45).has_point(where): return
+	else: return
+	office_action(action)
+
 func office_action(action):
 	if !host:
-		message("Nur die Caféleitung hat den Schlüssel.")
+		if can_manage(4): request_office.rpc_id(1,action)
+		else: message("Teamfreigabe fehlt")
 		return
 	if action==0:
 		state.office_locked=!state.get("office_locked",true)
@@ -726,9 +740,9 @@ func _process(dt):
 	city.arrange(state,guests)
 	refresh_stations()
 	build.sync_extra(self)
-	if build.active and !can_manage(4):
+	if build.active and !can_manage(8):
 		build.finish(self)
-		message("Der Host hat das Baurecht entzogen")
+		message("Der Host hat den Scanner gesperrt")
 	Lounge.update(self)
 	city.divider.visible = !state.level
 	city.terrace.visible = state.terrace
@@ -895,7 +909,7 @@ func _process(dt):
 			hint.text=["Fortschritt ansehen","Leerkarton aufnehmen · %d"%state.empties,"Karton entsorgen"][target-30]
 		elif target==29:
 			hint.show()
-			hint.text="Möbelscanner nehmen · V" if can_manage(4) else "Scanner vom Host gesperrt"
+			hint.text="Möbelscanner nehmen · V" if can_manage(8) else "Scanner vom Host gesperrt"
 		elif target==28:
 			hint.show()
 			hint.text="Grill läuft   ·   %.1f s"%state.jobs[3] if state.jobs[3]>0 else "Toast grillen   ·   1 Teig + 1 Käse"
@@ -1295,15 +1309,15 @@ func poll_room():
 
 # Session-scoped grants. Persistent saves never confer control to a new peer.
 func allowed_role(peer,bit):
-	return peer==1 or (state.get("roles",{}).get(peer,7)&bit)!=0
+	return peer==1 or (state.get("roles",{}).get(peer,15)&bit)!=0
 
 func toggle_role(peer,bit):
-	if !host or !online or peer==1 or !poses.has(peer) or bit not in [1,2,4]: return
-	state.roles[peer]=state.roles.get(peer,7)^bit
+	if !host or !online or peer==1 or !poses.has(peer) or bit not in [1,2,4,8]: return
+	state.roles[peer]=state.roles.get(peer,15)^bit
 	screens.refresh()
 
 func place_inventory(k):
-	if host or !online or !allowed_role(multiplayer.get_unique_id(),4): return
+	if host or !online or !allowed_role(multiplayer.get_unique_id(),8): return
 	if k<0 or k>=state.extra.size() or state.extra[k][1]!=null: return
 	var target_point=(pos+Vector2(-sin(yaw),-cos(yaw))*1.75).snapped(Vector2.ONE*.25)
 	request_placement.rpc_id(1,k,state.extra[k][0],target_point,posmod(roundi(yaw/(PI*.5)),4))
@@ -1311,20 +1325,21 @@ func place_inventory(k):
 @rpc("any_peer","reliable")
 func request_placement(k:int,kind:int,p:Vector2,turn:int):
 	var id=multiplayer.get_remote_sender_id()
-	if !host or !playing or !poses.has(id) or !allowed_role(id,4): return
+	if !host or !playing or !poses.has(id) or !allowed_role(id,8): return
 	var result=place_for_peer(id,k,kind,p,turn)
 	message.rpc_id(id,result)
 
 func place_for_peer(id,k,kind,p,turn):
-	if !host or !allowed_role(id,4) or !poses.has(id) or build.active: return "Bauplatz gesperrt"
+	if !host or !allowed_role(id,8) or !poses.has(id) or build.active: return "Bauplatz gesperrt"
 	if !p.is_finite() or turn<0 or turn>3 or k<0 or k>=state.extra.size(): return "Ungültige Platzierung"
 	var item=state.extra[k]
 	if item[0]!=kind or item[1]!=null: return "Schon vergeben"
 	var origin=poses[id][0]
-	if origin.distance_to(p)>2.1 or origin.y<0 or origin.y>6 or origin.x< -6 or origin.x>12 or pos.x>90: return "Nur im Gastraum"
+	if origin.distance_to(p)>2.1 or origin.y<0 or origin.y>6 or origin.x< -6 or origin.x>12: return "Nur im Gastraum"
 	if state.carrier==id or state.trash_owner==id or state.sitting.has(id): return "Hände freimachen und aufstehen"
 	if kind==6 and state.tables[item[3]]>=0: return "Tisch belegt"
 	var check=preload("res://ausbau/bauen.gd").new()
+	if "online_origin" in check: check.online_origin=origin
 	check.held=k+10
 	check.point=p
 	check.turns=turn
@@ -1337,14 +1352,24 @@ func place_for_peer(id,k,kind,p,turn):
 	return "Möbel platziert"
 
 func role_for_order(i):
-	if i in [110,117,124,131,138,145]: return 4
+	if i>=110 and i<158: return 8
 	if i in [18,19,20,230,231,232,233,234,404,405] or (i>=300 and i<320) or (i>=420 and i<424) or (i>=430 and i<442) or (i>=452 and i<456): return 2
 	if i in [6,7,8,9,10,460,461,462,463,464,465] or (i>=41 and i<=45) or (i>=48 and i<=77) or (i>=470 and i<482): return 4
 	if i in [5,11,14,15,16,21,22,23,24,25,26,27,28,29] or (i>=78 and i<=83) or (i>=88 and i<=94) or (i>=100 and i<106) or (i>=320 and i<393) or (i>=400 and i<456) or (i>=500 and i<860): return 1
 	return 0
 
+func scanner_allowed(): return can_manage(8)
+
 func can_manage(bit):
 	return host or (online and allowed_role(multiplayer.get_unique_id(),bit))
+
+@rpc("any_peer","reliable")
+func request_camera(op:String,index:int,tilt:float):
+	var peer=multiplayer.get_remote_sender_id()
+	if !host or !playing or !online or !poses.has(peer) or !allowed_role(peer,4): return
+	if !is_finite(tilt) or (op in ["gate","buy"] and !allowed_role(peer,1)): return
+	if screens.tech.has_method("apply_change"):
+		screens.tech.apply_change(self,op,index,poses[peer][0],poses[peer][1],tilt)
 
 func kick_guest(peer):
 	if !host or !online or peer<=1 or !poses.has(peer): return
@@ -1410,7 +1435,7 @@ func apply_upgrade(action,index,title):
 @rpc("any_peer","call_remote","reliable")
 func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind:int):
 	var id=multiplayer.get_remote_sender_id()
-	if !host or !playing or !online or !poses.has(id) or !allowed_role(id,4): return
+	if !host or !playing or !online or !poses.has(id) or !allowed_role(id,8): return
 	if build.active or state.carrier==id or state.trash_owner==id or state.sitting.has(id):
 		message.rpc_id(id,"Bauplatz belegt oder Hände voll")
 		return

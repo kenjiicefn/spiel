@@ -12,7 +12,10 @@ func run():
 	assert(!g.Profiles.erase_slot(-1))
 	g.poses[2]=[Vector2.ZERO,0.]
 	g.online=true
-	for bit in [1,2,4]:
+	g.toggle_role(2,8)
+	assert(!g.allowed_role(2,8) and g.allowed_role(2,4))
+	g.toggle_role(2,8)
+	for bit in [1,2,4,8]:
 		assert(g.allowed_role(2,bit))
 		g.toggle_role(2,bit)
 		assert(!g.allowed_role(2,bit) and g.allowed_role(1,bit))
