@@ -66,7 +66,14 @@ func build(c):
 		a.box(Vector3(0,.098,0),Vector3(.118,.192,.118),"efe2ca")
 		a.box(Vector3(0,.137,0),Vector3(.121,.068,.121),["ab5231","284b43","c59542"][i%3])
 		a.finish()
-		goods.append(packet)
+		var variants=[packet]
+		for k in 4:
+			var pack=load("res://stadt/markt/ware%d.scn"%k).instantiate()
+			basket.add_child(pack)
+			pack.position=packet.position
+			pack.scale=Vector3.ONE*.61
+			variants.append(pack)
+		goods.append(variants)
 	for x in [22.42,25.58]:
 		for i in 3:
 			var n=preload("res://stadt/markt/korb.scn").instantiate()
@@ -297,7 +304,10 @@ func update(dt):
 	basket.visible=game.playing and game.page=="" and !cart.is_empty() and !game.build.active
 	if basket.visible:
 		basket.rotation.z=sin(game.tick*3.)*.017
-		for i in goods.size(): goods[i].visible=i<cart.size()
+		for i in goods.size():
+			var index=-1
+			if i<cart.size(): index=cart[i]-99 if cart[i]>=100 else 0
+			for k in goods[i].size(): goods[i][k].visible=k==index
 	if !game.playing or game.page!="" or game.build.active or game.lesson.active: return
 	selected=-1
 	counter=-1
@@ -316,20 +326,28 @@ func update(dt):
 			selected=item[1]
 			grocery=item[2]
 	if p.y< -20 and p.y> -28.35 and p.x>18 and p.x<30:
+		var ray=Vector3(dir.x*cos(game.pitch),sin(game.pitch),dir.y*cos(game.pitch))
+		var eye=Vector3(p.x,1.64,p.y)
+		var nearest=2.15
 		for x in [19.1,21.95,26.05,28.9]:
-			var d=Vector2(x,clampf(p.y+dir.y*.9,-27.45,-21.81))-p
-			var score=dir.dot(d.normalized())-.075*d.length()
-			if d.length()<1.97 and score>best:
-				best=score
-				var height=1.64+maxf(.23,d.length()-.37)*tan(game.pitch)
-				selected=100+clampi(floori(height/.449),0,3)
-				grocery=2
+			var face=AABB(Vector3(x-.44,.065,-27.56),Vector3(.88,1.79,5.94))
+			var hit=face.intersects_ray(eye,ray)
+			if hit==null or eye.distance_to(hit)>nearest: continue
+			nearest=eye.distance_to(hit)
+			selected=100+clampi(floori((hit.y-.074)/.449),0,3)
+			grocery=2
 	if counter>=0 or selected>=0:
 		game.target=-11
 		game.hint.show()
 		game.hint.text=("E · Bezahlen" if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])+"   /   Korb %d · %d €   G −1"%[cart.size(),total(cart)]
 		if counter<0 and selected>=26 and selected<26+benefits.size():
 			game.hint.text+="\n"+benefits[selected-26]+" · einmalig nach Aufstellen"
+		elif counter>=0:
+			var lines=[]
+			for key in cart:
+				if cart.find(key)==cart.rfind(key) or !lines.has("%d× %s"%[cart.count(key),title(key)]):
+					lines.append("%d× %s"%[cart.count(key),title(key)])
+			game.hint.text+="\n"+"  /  ".join(lines.slice(0,3))+("  …" if lines.size()>3 else "")
 	elif !cart.is_empty() and game.target==-1:
 		game.hint.show()
 		game.hint.text="Korb %d · %d €   /   G zurücklegen   /   Kasse %s"%[cart.size(),total(cart),["Wohnwerk","Bauhof","Supermarkt"][active_store]]

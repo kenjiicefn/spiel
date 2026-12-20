@@ -129,3 +129,36 @@ for k in range(6):
     rod((x,y+.12,-.16),(x,y+.203,-.16),.088,[red,green,gold][j])
     rod((x,y+.255,-.16),(x,y+.278,-.16),.09,dark)
  save(str(19+k))
+# Grocery line. Shared geometry on the island shelves and in the hand basket.
+for i in range(4):
+ c=['823625','237284','BE642B','CCA33A'][i]
+ if i==0:
+  for lo,hi,r,paint in [(0,.275,.093,c),(.004,.012,.095,steel),(.266,.287,.096,gold),(.054,.224,.094,white),(.206,.221,.095,green)]:
+   rod((0,lo,0),(0,hi,0),r,paint)
+  for s in [-1,1]:
+   rod((s*.014,.131,.091),(s*.014,.131,.099),.024,c)
+   box(0,.132,.102,.008,.047,.004,white)
+ if i==1:
+  box(0,.14,0,.158,.28,.16,white,.008)
+  box(0,.08,0,.159,.098,.161,c)
+  for s in [-1,1]:
+   box(s*.039,.309,0,.105,.009,.16,c)
+   b.context.object.rotation_euler.y=s*.679
+  box(0,.351,0,.012,.031,.16,white)
+  rod((.051,.304,0),(.066,.326,0),.028,white)
+  rod((0,.192,.078),(0,.192,.085),.049,c)
+ if i==2:
+  box(0,.137,0,.19,.274,.14,'E5BD8D',.027)
+  box(0,.274,0,.17,.028,.114,'C99967')
+  box(0,.296,0,.172,.037,.036,'E5BD8D')
+  box(0,.31,0,.185,.021,.023,c)
+  box(0,.151,.069,.151,.166,.008,green)
+  for k in range(3):box(.021*(k-1),.16,.077,.011,.078-.015*abs(k-1),.006,gold)
+ if i==3:
+  for k in range(2):
+   for lo,hi,r,paint in [(0,.116,.107,c),(.009,.027,.108,red),(.086,.103,.108,red),(.114,.12,.089,white)]:
+    rod((0,lo+k*.121,0),(0,hi+k*.121,0),r,paint)
+   box(0,.057+k*.121,.106,.102,.057,.006,white)
+ for j in range(3):
+  box(0,[.074,.08,.102,.07][i]-.012*j,[.096,.082,.075,.111][i],.066-.013*j,.005,.003,[c,white,white,red][i],0)
+ save('ware'+str(i))

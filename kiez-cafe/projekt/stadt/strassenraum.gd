@@ -497,6 +497,7 @@ func street_details():
 			block(x, z, 2.55, 1.4)
 
 func supermarket():
+	var batches=[[],[],[],[]]
 	# Raised pedestrian forecourt ends the street before the entrance.
 	for i in 16:
 		for j in 5: box(16.5+i,-.036,-15.95-j*.9,.993,.067,.893,"ada99c")
@@ -555,7 +556,7 @@ func supermarket():
 					box(a+.257*tag_side,sy,-21.631,.012,.086,.029,"a97942")
 				var costs=preload("res://spielsystem/sortiment.gd").COSTS
 				signpost("%s · %d €"%[["8 Bohnen","6 Milch","10 Teig","8 Käse"][level],costs[level+3]],a,sy,-21.624,.046,0,"233238")
-				for n in 3: Street.goods(g,Vector3(a+(n-1)*.243,sy+.029,-21.81),level)
+				for n in 3: batches[level].append(Transform3D(Basis.IDENTITY,Vector3(a+(n-1)*.243,sy+.029,-21.81)))
 			box(a,1.875,-21.81,.84,.09,.38,"234c43")
 			block(a,-21.82,.82,.36)
 			for face in [-1,1]:
@@ -575,18 +576,13 @@ func supermarket():
 				box(a,y,-24.76,.86,.053,5.62,C)
 				for k in 21:
 					var z=-27.32+k*.255
-					var id=(floori(k/7.)*2+j%2)
 					for face in [-1,1]:
-						var u=a+face*.34
-						var rot=Vector3(0,face*PI/2,0)
-						if k>=14:
-							Street.goods(g,Vector3(u,y+.028,z),j)
-						elif id>=2:
-							g.shape("bag"+str(id),Vector3(u,y+.028,z),Vector3(.207,.351,.156),"ffffff",rot)
-						else:
-							box(u,y+.188,z,.151,.32,.161,"e8e4d7")
-							g.shape("pack"+str(id),Vector3(u+.076*face,y+.188,z),Vector3(.161,.32,1),"ffffff",rot)
-							pole(u,y+.36,z,.059,.03,B)
+						var rot=Basis(Vector3.UP,face*PI/2+.033*sin(k*2.7+j))
+						batches[j].append(Transform3D(rot,Vector3(a+face*.34,y+.028,z)))
+					if k in [3,10,17]:
+						for face in [-1,1]:
+							box(a+.451*face,y,z,.021,.082,.39,"faf0d7")
+							signpost("%s · %d €"%[["8 Kaffee","6 Milch","10 Teig","8 Käse"][j],preload("res://spielsystem/sortiment.gd").COSTS[j+3]],a+.465*face,y,z,.039,face*PI/2,"1e3936")
 			box(a,3.76,-24.76,.198,.064,6.53,"fff2da",true)
 		lamp(24+side*2.7,3.35,-24.76,2.5,7)
 		signpost("FRISCHE" if side<0 else "BACKZUTATEN",24+side*3.47,2.52,-29.77,.249)
@@ -603,6 +599,19 @@ func supermarket():
 			for y in [.15,.38,.61,.84,1.055]:
 				box(a,y,-28.826,1.14,.18,.033,"99603d")
 				for bolt in [-1,1]: g.ball(Vector3(a+.49*bolt,y,-28.805),Vector3(.025,.025,.013),"b4c1be")
+	# One instanced draw group per product instead of hundreds of separate scenes.
+	for j in 4:
+		var scene=load("res://stadt/markt/ware%d.scn"%j).instantiate()
+		var rows=MultiMeshInstance3D.new()
+		rows.multimesh=MultiMesh.new()
+		rows.multimesh.transform_format=MultiMesh.TRANSFORM_3D
+		rows.multimesh.mesh=scene.find_children("*","MeshInstance3D",true,false)[0].mesh
+		scene.free()
+		rows.multimesh.instance_count=batches[j].size()
+		for i in batches[j].size(): rows.multimesh.set_instance_transform(i,batches[j][i])
+		rows.visibility_range_end=23.
+		rows.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(rows)
 	box(23.08,1.081,-28.41,1.23,.04,.68,"242e31")
 	for k in 17: box(22.52+.07*k,1.104,-28.41,.006,.006,.66,"515856")
 	for edge in [-.36,.36]: box(23.08,1.118,-28.41,1.29,.072,.036,"b4c1be")
