@@ -1,0 +1,42 @@
+extends SceneTree
+func _initialize(): run.call_deferred()
+func run():
+	var g=load("res://game.tscn").instantiate()
+	root.add_child(g)
+	g.set_process(false)
+	preload("../spielsystem/testprofil.gd").attach(g)
+	g.start(false)
+	var s=g.state
+	var u=g.screens
+	var t=u.tech
+	s.money=1000
+	g.pos=Vector2(0,2)
+	g.menu("technik")
+	t.change(u,"buy")
+	assert(s.money==875 and s.cctv.size()==3 and s.cctv[2]==null)
+	t.change(u,"mount")
+	assert(s.cctv[2][0]==g.pos)
+	t.change(u,"left")
+	t.change(u,"down")
+	var saved=s.cctv[2].duplicate()
+	assert(saved[1]!=g.yaw and saved[2]<g.pitch)
+	g.pos=Vector2(-9,2)
+	t.change(u,"mount")
+	assert(saved==s.cctv[2])
+	t.change(u,"gate")
+	t.change(u,"gate")
+	assert(s.money==555 and s.exit_scan)
+	t.sync(g)
+	assert(t.leds.size()==4 and t.leds[0].visible)
+	s.scan_until=s.time+4.
+	t.sync(g)
+	assert(t.leds[1].visible and !t.leds[0].visible)
+	g.save()
+	g.start(false)
+	assert(g.state.cctv[2]==saved and g.state.exit_scan)
+	g.menu("teamroom")
+	g.menu("technik")
+	t.change(u,"remove")
+	assert(g.state.cctv[2]==null)
+	print("TECHNIK OK")
+	quit()
