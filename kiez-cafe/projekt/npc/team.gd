@@ -12,8 +12,8 @@ var served = []
 var vip = Node3D.new()
 var line=Node3D.new()
 var routes=preload("res://npc/wege.gd").new()
-var plans=[{}, {}, {}]
-var pace=[0.,0.,0.]
+var plans=[{}, {}, {}, {}, {}, {}]
+var pace=[0.,0.,0.,0.,0.,0.]
 var held = Node3D.new()
 var driver = Human.new()
 var courier_box = Node3D.new()
@@ -132,7 +132,6 @@ func _ready():
 		Craft.new(bar).box(Vector3.ZERO, Vector3(0.27, 0.006, 0.018), "ffbc5a", Vector3.ZERO, true)
 
 func update(s, b, dt, w):
-	security(s,dt)
 	var offset=s.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]-Vector2(-.4,-1)
 	for i in 4:
 		specials[i].position=Vector3(.34+i*.265+offset.x,1.05,-1.269+offset.y)
@@ -140,7 +139,10 @@ func update(s, b, dt, w):
 	var city=get_parent()
 	if city.has_method("station_point"): line.transform=city.appliances.transform
 	routes.refresh(s,[],[])
+	security(s,dt)
 	update_care(s,dt)
+	update_lift(s,dt)
+	express_line(s,offset,dt)
 	for j in 4: specials[j].visible=s.stock[j+4]>0
 	for k in parallel_heads.size():
 		var machine=int(k/2)
@@ -179,7 +181,7 @@ func update(s, b, dt, w):
 		var a = staff[i]
 		var active = s.crew[i] == 1 and (!s.has("duty") or s.duty[i])
 		var goal = Vector3( - 0.59+offset.x, 0, -1.92+offset.y)
-		if i==2 and s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s): goal.x=1.65+offset.x
+		if i==2 and s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s): goal=Vector3(city.b_center.x-.75,0,city.b_center.y-.92) if city.get("b_center")!=null else Vector3(1.65+offset.x,0,-1.92+offset.y)
 		var angle = 0.0
 		if i==0:
 			goal=b.ROUTE.back() if t>=0 and t<b.TRIP-.4*(s.stars[0]-1) else b.ROUTE.front()
@@ -356,9 +358,76 @@ func update_care(s,dt):
 	var handle=mop.transform*Vector3(.032,.815,-.18)
 	jule.pose_hand(Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(handle.x,handle.y,handle.z,1.))
 
+var express_people=[]
+func express_line(s,offset,dt):
+	offset=s.get("fixtures",{}).get(19,[offset+Vector2(2.4,-1)])[0]-Vector2(2.4,-1)
+	var queue=s.get("express",[])
+	if express_people.is_empty() and queue.is_empty(): return
+	if express_people.is_empty():
+		for i in 3:
+			var person=Human.new()
+			add_child(person)
+			person.build([6,9,16][i])
+			person.hide()
+			express_people.append(person)
+	var clerk=express_people[2]
+	clerk.visible=s.open and !queue.is_empty() and s.get("express_staff",false)
+	if clerk.visible:
+		clerk.position=Vector3(1.65+offset.x,0,-1.92+offset.y)
+		clerk.pose_hand(Vector4(.18,1.18,.44,1.) if s.time>=queue[0][2] else Vector4.ZERO)
+	for i in 2:
+		var actor=express_people[i]
+		var slot=-1
+		for j in queue.size():
+			if queue[j][0]%2==i: slot=j
+		actor.visible=slot>=0 and s.open
+		if !actor.visible: continue
+		var goal=Vector2(1.65,.03+slot*.73)+offset
+		if actor.get_meta("receipt",-1)!=queue[slot][0]:
+			actor.set_meta("receipt",queue[slot][0])
+			actor.position=Vector3(0,0,6.65)
+			plans[4+i]={}
+			pace[4+i]=0.
+		var old=actor.position
+		follow(actor,4+i,goal,dt,1.58)
+		var d=actor.position-old
+		var moving=Vector2(d.x,d.z).length()>.001
+		actor.rotation.y=atan2(d.x,d.z) if moving else PI
+		actor.position.y=0.
+		actor.walk(dt,float(moving))
+
+var runner
+var delivery
+func update_lift(s,dt):
+	var w=s.get("winter",{})
+	if !s.open or w.get("lift",[]).is_empty():
+		if runner: runner.hide()
+		return
+	if !runner:
+		runner=Human.new()
+		add_child(runner)
+		runner.build(12)
+		delivery=Node3D.new()
+		runner.add_child(delivery)
+		delivery.position=Vector3(.09,1.02,.37)
+	var job=w.lift.front()
+	var p=w.get("porter",Vector2(1.71,-7.93))
+	var carry=job[3]==1
+	var before=runner.position
+	runner.show()
+	runner.position=Vector3(p.x,0,p.y)
+	runner.rotation.y=0. if carry else (-PI/2 if p.y< -7.91 else PI)
+	runner.walk(dt,float(Vector2(before.x,before.z).distance_to(p)>.001))
+	if delivery.get_meta("dish",-1)!=job[1]:
+		for child in delivery.get_children(): child.queue_free()
+		delivery.set_meta("dish",job[1])
+		delivery.add_child(preload("res://produkte/spezial.gd").make(job[1]))
+	delivery.visible=carry
+	runner.pose_hand(Vector4(.18,1.,.36,1.) if carry else Vector4(.24,1.09,.39,1.))
+
 var guard
 func security(s,dt):
-	if !s.get("security",0):
+	if !s.get("security",0) or !s.get("guard_active",true):
 		if guard: guard.hide()
 		return
 	if !guard:
@@ -374,14 +443,29 @@ func security(s,dt):
 		kit.rod(Vector3(-.126,1.35,.17),Vector3(-.126,1.45,.17),.01,"232324")
 		kit.ball(Vector3(-.084,1.351,.192),Vector3.ONE*.009,"91edaf",true)
 		kit.finish()
+	var entering=!guard.visible or !guard.has_meta("patrol")
 	guard.show()
 	var alert=s.time<s.get("safety_until",-1.)
-	var at=Vector2(1.46,5.47)
-	for spot in [at,Vector2(-1.43,5.42),Vector2(.94,4.87)]:
-		if get_parent().allowed(spot):
-			at=spot
-			break
-	guard.position=Vector3(at.x,0,at.y)
-	guard.rotation.y=PI+.43*sin(s.time*.65) if !alert else PI+.27
-	guard.walk(dt,0.)
+	var stops=[Vector2(1.46,5.47),Vector2(1.2,.35),Vector2(-1.43,5.42),Vector2(-1.5,.4)]
+	var index=int(s.time/12.)%stops.size()
+	if alert: index=1
+	var spot=stops[index]
+	for j in stops.size():
+		spot=stops[(index+j)%stops.size()]
+		if routes.city.allowed(spot): break
+	if !routes.city.allowed(spot):
+		guard.hide()
+		return
+	if entering:
+		guard.position=Vector3(spot.x,0,spot.y)
+		guard.set_meta("patrol",true)
+		plans[3]={}
+		pace[3]=0.
+	var before=guard.position
+	follow(guard,3,spot,dt,1.12)
+	var delta=guard.position-before
+	var moving=delta.length_squared()>.000001
+	guard.rotation.y=atan2(delta.x,delta.z) if moving else PI+.39*sin(s.time*.65)
+	guard.position.y=0.
+	guard.walk(dt,float(moving))
 	guard.pose_hand(Vector4(-.1,1.33,.225,1.) if alert else Vector4.ZERO)
