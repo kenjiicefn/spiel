@@ -27,18 +27,90 @@
  ],
  "runs": [
   {
-   "id": 50660037928,
-   "run_number": 561,
-   "head_branch": "team/kern",
-   "head_sha": "cb45bdbfecf70abe942b349ceac272a5da0e4d4c",
-   "display_title": "Koop-Bewegung an Wänden absichern und Hilfe über F2 ermöglichen",
-   "created_at": "2026-12-20T17:58:59Z",
+   "id": 50660198444,
+   "run_number": 564,
+   "head_branch": "team/interface",
+   "head_sha": "f68e0e8fb312805a9c00453636acfdab6e585e68",
+   "display_title": "Café-Handbuch mit Suche und Direktlinks ab dem Startmenü",
+   "created_at": "2026-12-20T18:00:28Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 50660194000,
+   "run_number": 563,
+   "head_branch": "team/interface",
+   "head_sha": "f68e0e8fb312805a9c00453636acfdab6e585e68",
+   "display_title": "Café-Handbuch mit Suche und Direktlinks ab dem Startmenü",
+   "created_at": "2026-12-20T18:00:26Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50660190296,
+   "run_number": 562,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "20decfcbb7f2bde2abe7aed199cdae3766c381fe",
+   "display_title": "Merge pull request #156 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T18:00:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50660037928,
+   "run_number": 561,
+   "head_branch": "team/kern",
+   "head_sha": "cb45bdbfecf70abe942b349ceac272a5da0e4d4c",
+   "display_title": "Koop-Bewegung an Wänden absichern und Hilfe über F2 ermöglichen",
+   "created_at": "2026-12-20T17:58:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.156",
+   "combined": true,
+   "file": {
+    "id": 17379751580,
+    "size_in_bytes": 45606628,
+    "expires_at": "2027-01-19T18:00:10Z",
+    "created_at": "2026-12-20T18:00:15Z"
+   }
+  },
+  {
+   "id": 50660037928,
+   "run_number": 561,
+   "head_branch": "team/kern",
+   "head_sha": "cb45bdbfecf70abe942b349ceac272a5da0e4d4c",
+   "display_title": "Koop-Bewegung an Wänden absichern und Hilfe über F2 ermöglichen",
+   "created_at": "2026-12-20T17:58:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.156",
+   "combined": false,
+   "file": {
+    "id": 17379618066,
+    "size_in_bytes": 45606184,
+    "expires_at": "2027-01-19T17:59:40Z",
+    "created_at": "2026-12-20T17:59:44Z"
+   }
   },
   {
    "id": 50660033475,
@@ -623,73 +695,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50658824855,
-   "run_number": 541,
-   "head_branch": "team/kern",
-   "head_sha": "5e4c6ae548ce2a20c1186321cd676c126498cdc5",
-   "display_title": "Marktwege, eigene Spiegelfigur, Erde und gemeinsame Ausbauaktionen",
-   "created_at": "2026-12-20T17:47:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.136",
-   "combined": true,
-   "file": {
-    "id": 17379236688,
-    "size_in_bytes": 45601952,
-    "expires_at": "2027-01-19T17:48:27Z",
-    "created_at": "2026-12-20T17:48:31Z"
-   }
-  },
-  {
-   "id": 50658824855,
-   "run_number": 541,
-   "head_branch": "team/kern",
-   "head_sha": "5e4c6ae548ce2a20c1186321cd676c126498cdc5",
-   "display_title": "Marktwege, eigene Spiegelfigur, Erde und gemeinsame Ausbauaktionen",
-   "created_at": "2026-12-20T17:47:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.136",
-   "combined": false,
-   "file": {
-    "id": 17379222673,
-    "size_in_bytes": 45599178,
-    "expires_at": "2027-01-19T17:48:01Z",
-    "created_at": "2026-12-20T17:48:06Z"
-   }
-  },
-  {
-   "id": 50658819936,
-   "run_number": 540,
-   "head_branch": "team/kern",
-   "head_sha": "5e4c6ae548ce2a20c1186321cd676c126498cdc5",
-   "display_title": "Marktwege, eigene Spiegelfigur, Erde und gemeinsame Ausbauaktionen",
-   "created_at": "2026-12-20T17:47:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.135",
-   "combined": true,
-   "file": {
-    "id": 17379093822,
-    "size_in_bytes": 45601951,
-    "expires_at": "2027-01-19T17:48:18Z",
-    "created_at": "2026-12-20T17:48:22Z"
-   }
   }
  ],
- "at": 1797789620333
+ "at": 1797789643331
 }
