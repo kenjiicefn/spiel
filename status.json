@@ -75,8 +75,8 @@
    "head_sha": "950b0776fb256fa51c52af4c6f3b14978000aedd",
    "display_title": "Geschosse und verstaute Möbel bei Kollisionen berücksichtigen",
    "created_at": "2026-12-20T21:52:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -103,8 +103,8 @@
    "head_sha": "d8e54aa77c689002deefd8b2899677bba1b20a86",
    "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
    "created_at": "2026-12-20T21:52:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -117,8 +117,8 @@
    "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T21:52:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -131,8 +131,8 @@
    "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T21:52:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -469,51 +469,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50677073012,
-   "run_number": 648,
-   "head_branch": "team/stadt",
-   "head_sha": "168f2f2994a08b918c8bcd176f939889c19f4790",
-   "display_title": "Acht Blender-Fahrzeuge mit beweglichen Radachsen im Verkehr",
-   "created_at": "2026-12-20T20:39:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.243",
-   "combined": true,
-   "file": {
-    "id": 17387111199,
-    "size_in_bytes": 61065899,
-    "expires_at": "2027-01-19T20:40:15Z",
-    "created_at": "2026-12-20T20:40:19Z"
-   }
-  },
-  {
-   "id": 50677073012,
-   "run_number": 648,
-   "head_branch": "team/stadt",
-   "head_sha": "168f2f2994a08b918c8bcd176f939889c19f4790",
-   "display_title": "Acht Blender-Fahrzeuge mit beweglichen Radachsen im Verkehr",
-   "created_at": "2026-12-20T20:39:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.243",
-   "combined": false,
-   "file": {
-    "id": 17386637808,
-    "size_in_bytes": 47005318,
-    "expires_at": "2027-01-19T20:39:47Z",
-    "created_at": "2026-12-20T20:39:51Z"
-   }
   }
  ],
- "at": 1797803608975
+ "at": 1797803649389
 }
