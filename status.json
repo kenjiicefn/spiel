@@ -103,12 +103,20 @@
    "head_sha": "46af8eaaa855c501d0da223a11312d45ebb69b5d",
    "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
    "created_at": "2026-12-20T19:42:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.186",
+   "combined": true,
+   "file": {
+    "id": 17384023469,
+    "size_in_bytes": 45630248,
+    "expires_at": "2027-01-19T19:43:45Z",
+    "created_at": "2026-12-20T19:43:48Z"
+   }
   },
   {
    "id": 50671193894,
@@ -117,12 +125,20 @@
    "head_sha": "536d4b433db53339a3a9acce568dbdfc2b00340d",
    "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
    "created_at": "2026-12-20T19:42:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.185",
+   "combined": true,
+   "file": {
+    "id": 17384027641,
+    "size_in_bytes": 45630246,
+    "expires_at": "2027-01-19T19:43:43Z",
+    "created_at": "2026-12-20T19:43:46Z"
+   }
   },
   {
    "id": 50671187260,
@@ -145,12 +161,20 @@
    "head_sha": "6e687c443d28a86c7cb5923ee230365b7ecc6c2f",
    "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
    "created_at": "2026-12-20T19:42:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.183",
+   "combined": true,
+   "file": {
+    "id": 17383369859,
+    "size_in_bytes": 45630247,
+    "expires_at": "2027-01-19T19:43:44Z",
+    "created_at": "2026-12-20T19:43:48Z"
+   }
   },
   {
    "id": 50671180924,
@@ -159,12 +183,20 @@
    "head_sha": "1df3a321847c7a8358d3938e59e6ad2b251ce362",
    "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
    "created_at": "2026-12-20T19:42:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.182",
+   "combined": true,
+   "file": {
+    "id": 17383434307,
+    "size_in_bytes": 45630247,
+    "expires_at": "2027-01-19T19:43:46Z",
+    "created_at": "2026-12-20T19:43:51Z"
+   }
   },
   {
    "id": 50671176324,
@@ -611,51 +643,7 @@
     "expires_at": "2027-01-19T18:08:17Z",
     "created_at": "2026-12-20T18:08:21Z"
    }
-  },
-  {
-   "id": 50660799994,
-   "run_number": 570,
-   "head_branch": "team/laden",
-   "head_sha": "08167de9f31d0bf664a03a0b67097b0a0c320a2b",
-   "display_title": "Becherhalter neben das Kartenlesegerät setzen und Ausgabe freihalten",
-   "created_at": "2026-12-20T18:05:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.165",
-   "combined": true,
-   "file": {
-    "id": 17379614887,
-    "size_in_bytes": 45613520,
-    "expires_at": "2027-01-19T18:06:59Z",
-    "created_at": "2026-12-20T18:07:03Z"
-   }
-  },
-  {
-   "id": 50660799994,
-   "run_number": 570,
-   "head_branch": "team/laden",
-   "head_sha": "08167de9f31d0bf664a03a0b67097b0a0c320a2b",
-   "display_title": "Becherhalter neben das Kartenlesegerät setzen und Ausgabe freihalten",
-   "created_at": "2026-12-20T18:05:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.165",
-   "combined": false,
-   "file": {
-    "id": 17380316827,
-    "size_in_bytes": 45613076,
-    "expires_at": "2027-01-19T18:06:43Z",
-    "created_at": "2026-12-20T18:06:48Z"
-   }
   }
  ],
- "at": 1797795806123
+ "at": 1797795842749
 }
