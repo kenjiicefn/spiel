@@ -1,4 +1,5 @@
 extends RefCounted
+const Workshop=preload("res://spielsystem/werkstatt.gd")
 
 const Regulars=preload("res://spielsystem/stammgaeste.gd")
 const SUPPLIERS=["Kiezmarkt","Großlager","Express"]
@@ -39,7 +40,7 @@ static func balance_stock(s):
 			missing+=used
 			if lots[0][1]==0: lots.pop_front()
 		if missing>0:
-			var expiry=s.day+LIFE[i]+int(i==1 and s.permits[4])
+			var expiry=s.day+LIFE[i]+int(i==1 and s.permits[4])+int(Workshop.installed(s,31))
 			if !lots.is_empty() and lots.back()[0]==expiry: lots.back()[1]+=missing
 			else: lots.append([expiry,missing])
 

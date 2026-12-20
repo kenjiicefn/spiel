@@ -1,4 +1,5 @@
 extends RefCounted
+const Workshop=preload("res://spielsystem/werkstatt.gd")
 
 const HOME=Vector2(4.12,-7.72)
 static func init(s):
@@ -68,7 +69,7 @@ static func step(g,s,dt):
 		s.care_pos=p
 		if p.is_equal_approx(s.care_path.front()): s.care_path.pop_front()
 		return
-	if s.care_until==0.: s.care_until=s.time+3.-.32*s.stars[3]
+	if s.care_until==0.: s.care_until=s.time+(3.-.32*s.stars[3])*(.8 if Workshop.installed(s,27) else 1.)
 	if s.time<s.care_until: return
 	if index<0: s.crumbs.erase(point)
 	else: g.guests.clean(s,index)

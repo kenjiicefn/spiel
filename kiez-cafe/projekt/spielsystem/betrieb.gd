@@ -1,4 +1,5 @@
 extends RefCounted
+const Workshop=preload("res://spielsystem/werkstatt.gd")
 const District=preload("res://spielsystem/viertel.gd")
 const Ausbau=preload("res://ausbau/ausbau.gd")
 const Goal=preload("res://spielsystem/schichtziel.gd")
@@ -161,6 +162,7 @@ func brew(s, i, automatic=false):
 		s.jobs[i]*=(1.-.07*(s.stars[1]-1))*(1.-s.training*.03)*(1.+(100-s.team_energy)*.004+(100-s.morale[1])*.002)
 		s.silent_jobs[i]=true
 	else: s.silent_jobs.erase(i)
+	s.jobs[i]*=Workshop.prep(s,i)
 	s.lengths[i] = s.jobs[i]
 	s.precision[i] = false
 	s.attempt[i] = false
@@ -650,7 +652,7 @@ func advance(s, dt):
 			g.message("Terminal   ·   "+result)
 		return
 	if s.duty[2] and s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5-.25*(s.stars[2]-1) and s.time >= s.next_sale:
-		s.next_sale = s.time + (100-s.morale[2])*.015 + 5.0-.65*(s.stars[2]-1)
+		s.next_sale = s.time + (100-s.morale[2])*.015 + (5.0-.65*(s.stars[2]-1))*(.9 if Workshop.installed(s,29) else 1.)
 		var result = sell(s, true)
 		if !s.daily: g.message(result)
 func path_at(t):

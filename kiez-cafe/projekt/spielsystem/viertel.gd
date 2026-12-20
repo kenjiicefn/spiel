@@ -1,4 +1,5 @@
 extends RefCounted
+const Workshop=preload("res://spielsystem/werkstatt.gd")
 const Progress=preload("res://ausbau/progress.gd")
 const Shop=preload("res://spielsystem/sortiment.gd")
 # Title, unlock, investment, daily upkeep, appeal, prerequisite, preview.
@@ -40,9 +41,7 @@ static func appeal(s):
 	return points
 
 static func demand(s):
-	var capacity=4+4*int(s.level)+3*int(s.terrace)
-	for unit in s.extra:
-		if unit[1]!=null and unit[0] in [7,15,16,18]: capacity+=1
+	var capacity=Workshop.capacity(s)
 	var busy=0
 	for t in s.tables:
 		if t>=0: busy+=1

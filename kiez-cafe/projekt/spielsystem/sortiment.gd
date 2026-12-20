@@ -92,6 +92,8 @@ static func check(game,j,p):
 	if !game.host or (j<6 and s.furniture[j]<-1): return "Nur gelieferte Möbel können aufgestellt werden"
 	if p.x< -5.5 or p.x>(11.5 if s.level else 5.5) or p.y<.75 or p.y>5.5: return "Außerhalb des Gastraums"
 	if abs(p.x)<1.45 or (p.x>5.45 and p.y<1.): return "Durchgang freihalten"
-	for plant in [Vector2(-5.47,5.33),Vector2(5.46,5.33),Vector2(11.38,5.33)]:
+	for pot in game.city.pots:
+		if !pot.visible: continue
+		var plant=Vector2(pot.position.x,pot.position.z)
 		if p.distance_to(plant)<.77: return "Pflanze im Weg"
 	return placement_error(game,j,p)
