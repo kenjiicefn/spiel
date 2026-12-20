@@ -109,7 +109,7 @@ func focus(g):
 		var points=[shelf(id)+Vector3.UP*.075]
 		if id<2 and g.state.on_tray[id] and g.on_work_side(g.pos):
 			var cup=Vector3(g.FRONT[id].x,1.26,-4.186)
-			points.append(g.city.appliances.transform*cup)
+			points.append(cup)
 		for p in points:
 			var delta=p-g.cam.global_position
 			var depth=delta.dot(dir)

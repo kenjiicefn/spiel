@@ -42,13 +42,13 @@ var grill_point=Vector2(3.88,-4.06)
 var jump_height=0.
 var support_height=0.
 
-func on_work_side(p):
+func on_work_side(p,hot=false):
 	# A short distance across the shared storeroom wall is not access.
-	if POINTS[0].y< -5.49: return p.x<0 and p.x> -9 and p.y< -5.49
+	if hot and POINTS[2].y< -5.49: return p.x<0 and p.x> -9 and p.y< -5.49
 	return p.y>=-4.7 and p.y< -1.53
 
 func refresh_stations():
-	for i in 3: POINTS[i]=city.station_point(FRONT[i])
+	POINTS[2]=city.station_point(FRONT[2])
 	grill_point=city.station_point(team.tools3d.GRILL)
 
 func stride(d):
@@ -414,7 +414,7 @@ func ask(i: int):
 			return
 		message.rpc_id(id,order(i,1))
 		return
-	if i in [0,1,2,3,84,85,86,87,181,182,183,184,185,186] and (!poses.has(id) or !on_work_side(poses[id][0])): return
+	if i in [0,1,2,3,84,85,86,87,181,182,183,184,185,186] and (!poses.has(id) or !on_work_side(poses[id][0],i in [2,3,84,85,86,87])): return
 	if i in [4,180] and (!host or !playing or !pass_desk.ready(self)): return
 	if host and poses.has(id) and i>=220 and i<224:
 		message.rpc_id(id,order(i,id))
@@ -672,7 +672,7 @@ func _process(dt):
 		target = -1
 		var best = 0.48
 		for i in POINTS.size():
-			if i<3 and !on_work_side(pos): continue
+			if i<3 and !on_work_side(pos,i==2): continue
 			if i == 12 and ( !team.parcel.visible or pos.y < 6.12): continue
 			if i == 13 and pos.y > -1.6: continue
 			var diff = POINTS[i] - pos
@@ -695,7 +695,7 @@ func _process(dt):
 			if diff.length()<2.1 and diff.normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.58: target=26+zone
 		var aim=Vector2(-sin(yaw),-cos(yaw))
 		for id in [28,29]:
-			if id==28 and !on_work_side(pos): continue
+			if id==28 and !on_work_side(pos,true): continue
 			if id==28 and (!state.oven or pos.y> -1.53): continue
 			if id==29 and pos.y> -5.3: continue
 			var delta=(grill_point if id==28 else team.tools3d.DOCK)-pos
