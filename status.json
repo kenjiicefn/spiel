@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50685100337,
+   "run_number": 672,
+   "head_branch": "team/spielsystem",
+   "head_sha": "54da96ab9397954f1449538c8f1096985ea7b178",
+   "display_title": "Werkstattvorteile und Nachfrage nach verfügbaren Tischen",
+   "created_at": "2026-12-20T21:55:05Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50685076923,
    "run_number": 671,
    "head_branch": "team/spielsystem",
@@ -553,5 +567,5 @@
    "common": true
   }
  ],
- "at": 1797803706164
+ "at": 1797803721060
 }
