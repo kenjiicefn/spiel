@@ -21,13 +21,27 @@
  ],
  "runs": [
   {
+   "id": 50631831258,
+   "run_number": 354,
+   "head_branch": "team/laden",
+   "head_sha": "8a3adb4dee038b303ad2d59c2c4c19e6eff63f01",
+   "display_title": "Merge pull request #101 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T13:33:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50631829424,
    "run_number": 353,
    "head_branch": "team/spielsystem",
    "head_sha": "b782abe83b4fd25b80572d4c16bc09516d104d3b",
    "display_title": "Reinigung kehrt nach dem Einsatz ins Lager oder in die Teampause zurück",
    "created_at": "2026-12-20T13:33:32Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -69,12 +83,40 @@
    "head_sha": "9a23f02f1e2eccf7c9fc766ce45a34cad42d37d5",
    "display_title": "Toast aus gekühltem Auszug einlegen und Eis vom Becher trennen",
    "created_at": "2026-12-20T13:32:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17368700206,
+    "size_in_bytes": 45487105,
+    "expires_at": "2027-01-19T13:33:33Z",
+    "created_at": "2026-12-20T13:33:38Z"
+   }
+  },
+  {
+   "id": 50631696372,
+   "run_number": 350,
+   "head_branch": "team/produkte",
+   "head_sha": "9a23f02f1e2eccf7c9fc766ce45a34cad42d37d5",
+   "display_title": "Toast aus gekühltem Auszug einlegen und Eis vom Becher trennen",
+   "created_at": "2026-12-20T13:32:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17368550996,
+    "size_in_bytes": 45486837,
+    "expires_at": "2027-01-19T13:32:50Z",
+    "created_at": "2026-12-20T13:32:53Z"
+   }
   },
   {
    "id": 50631690109,
@@ -537,49 +579,7 @@
     "expires_at": "2027-01-19T12:33:12Z",
     "created_at": "2026-12-20T12:33:16Z"
    }
-  },
-  {
-   "id": 50625562120,
-   "run_number": 332,
-   "head_branch": "team/ausbau",
-   "head_sha": "c559e53af81b8796e1167d1e63d9346cb78f648d",
-   "display_title": "Regale und Möbel passgenau drehen und platzieren",
-   "created_at": "2026-12-20T12:32:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365469297,
-    "size_in_bytes": 45483048,
-    "expires_at": "2027-01-19T12:33:25Z",
-    "created_at": "2026-12-20T12:33:29Z"
-   }
-  },
-  {
-   "id": 50625559135,
-   "run_number": 331,
-   "head_branch": "team/ausbau",
-   "head_sha": "c559e53af81b8796e1167d1e63d9346cb78f648d",
-   "display_title": "Platzierungsfläche exakt markieren und blockierendes Möbel benennen",
-   "created_at": "2026-12-20T12:32:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365587532,
-    "size_in_bytes": 45483049,
-    "expires_at": "2027-01-19T12:33:22Z",
-    "created_at": "2026-12-20T12:33:26Z"
-   }
   }
  ],
- "at": 1797773614739
+ "at": 1797773627471
 }
