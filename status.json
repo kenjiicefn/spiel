@@ -89,12 +89,42 @@
    "head_sha": "f30fda4ea272165569269929d745c44129b60f71",
    "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
    "created_at": "2026-12-20T22:10:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.291",
+   "combined": true,
+   "file": {
+    "id": 17390690889,
+    "size_in_bytes": 67538275,
+    "expires_at": "2027-01-19T22:11:20Z",
+    "created_at": "2026-12-20T22:11:25Z"
+   }
+  },
+  {
+   "id": 50686707080,
+   "run_number": 696,
+   "head_branch": "team/stadt",
+   "head_sha": "f30fda4ea272165569269929d745c44129b60f71",
+   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
+   "created_at": "2026-12-20T22:10:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.291",
+   "combined": false,
+   "file": {
+    "id": 17390063584,
+    "size_in_bytes": 64818504,
+    "expires_at": "2027-01-19T22:11:22Z",
+    "created_at": "2026-12-20T22:11:26Z"
+   }
   },
   {
    "id": 50686701403,
@@ -117,12 +147,42 @@
    "head_sha": "6ee4652a130022d16aba19a584ef423329788362",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T22:10:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.289",
+   "combined": true,
+   "file": {
+    "id": 17390860600,
+    "size_in_bytes": 67538276,
+    "expires_at": "2027-01-19T22:11:29Z",
+    "created_at": "2026-12-20T22:11:35Z"
+   }
+  },
+  {
+   "id": 50686694421,
+   "run_number": 694,
+   "head_branch": "team/ausbau",
+   "head_sha": "6ee4652a130022d16aba19a584ef423329788362",
+   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
+   "created_at": "2026-12-20T22:10:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.289",
+   "combined": false,
+   "file": {
+    "id": 17390392424,
+    "size_in_bytes": 66578605,
+    "expires_at": "2027-01-19T22:10:53Z",
+    "created_at": "2026-12-20T22:10:57Z"
+   }
   },
   {
    "id": 50686688533,
@@ -665,51 +725,7 @@
     "expires_at": "2027-01-19T21:58:19Z",
     "created_at": "2026-12-20T21:58:23Z"
    }
-  },
-  {
-   "id": 50685159172,
-   "run_number": 676,
-   "head_branch": "team/interface",
-   "head_sha": "07b16add0ea16dc2068186b1bf5dff62d07add36",
-   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
-   "created_at": "2026-12-20T21:55:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.271",
-   "combined": true,
-   "file": {
-    "id": 17389129063,
-    "size_in_bytes": 65468905,
-    "expires_at": "2027-01-19T21:56:46Z",
-    "created_at": "2026-12-20T21:56:50Z"
-   }
-  },
-  {
-   "id": 50685159172,
-   "run_number": 676,
-   "head_branch": "team/interface",
-   "head_sha": "07b16add0ea16dc2068186b1bf5dff62d07add36",
-   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
-   "created_at": "2026-12-20T21:55:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.271",
-   "combined": false,
-   "file": {
-    "id": 17389579337,
-    "size_in_bytes": 63870208,
-    "expires_at": "2027-01-19T21:56:21Z",
-    "created_at": "2026-12-20T21:56:25Z"
-   }
   }
  ],
- "at": 1797804649818
+ "at": 1797804701769
 }
