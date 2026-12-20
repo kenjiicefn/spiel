@@ -2,6 +2,8 @@ extends RefCounted
 
 var TABLES = [Vector2(-4, 1.32), Vector2(4, 1.32), Vector2(-4, 4.37), Vector2(4, 4.37), Vector2(8, 1.32), Vector2(10.6, 1.32), Vector2(8, 4.37), Vector2(10.6, 4.37), Vector2(3, 7.23), Vector2(7, 7.23), Vector2(10, 7.23)]
 var angles=[0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.]
+const Leisure=preload("res://npc/tischzeit.gd")
+var cards=[]
 var dishes = []
 var meals=[]
 var designs=[]
@@ -29,6 +31,7 @@ func setup(city):
 	for p in TABLES:
 		var n = Node3D.new()
 		city.add_child(n)
+		cards.append(Leisure.make(city,cards.size()))
 		dishes.append(n)
 		meals.append(null)
 		var c = preload("res://kern/crafts.gd").new(n, true)
@@ -82,6 +85,7 @@ func update_dishes(s):
 				if !visit.is_empty() and visit[1]==j and visit[0]==s.tables[j]:
 					item=visit[2]
 					break
+		Leisure.sync(cards[j],self,j,s,item>=0)
 		if meals[j] and meals[j].get_meta("id")!=item:
 			meals[j].queue_free()
 			meals[j]=null
