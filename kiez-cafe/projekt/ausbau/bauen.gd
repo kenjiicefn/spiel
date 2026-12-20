@@ -451,7 +451,7 @@ func undo(g):
 
 func sell_stored(g,k):
 	var s=g.state
-	if !g.host or active or k<0 or k>=s.extra.size(): return
+	if !g.host or active or !s.get("sitting",{}).is_empty() or k<0 or k>=s.extra.size(): return
 	var item=s.extra[k]
 	if item[1]!=null or (item[0]==6 and s.tables[item[3]]>=0): return
 	var value=floori(price(item[0])*.55)
