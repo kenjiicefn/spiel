@@ -3,6 +3,7 @@ extends "res://kern/weltbasis.gd"
 const Advent=preload("res://stadt/advent.gd")
 var festive=Node3D.new()
 var sky_effects=preload("res://stadt/witterung.gd").new()
+var retail=preload("res://stadt/kaufhaus.gd").new()
 var transit=preload("res://stadt/anfahrt.gd").new()
 func street_preview(k):
 	var model=transit.furniture(k)
@@ -78,11 +79,7 @@ func city():
 	facade(24, -32, -1, "DEPOT   /   RÖSTEREI", 4)
 	for x in range(7, 42, 2):
 		for z in range(23, 46, 2): box(x, - 0.059, z, 1.99, 0.11, 1.99, "c3b39c" if (x + z) % 4 else "afa592")
-	for x in [9, 39]:
-		for z in [25, 32]:
-			tree(x, z)
-			bench(x + sign(24 - x) * 2.65, z, 1)
-			streetlight(x, z + 1.68)
+	for x in [16.9,31.1]: streetlight(x,23.5)
 	for x in [18, 30]:
 		for z in [-6, -17]: tree(x, z)
 	var pouch=detail.pouch()
@@ -90,13 +87,14 @@ func city():
 	for id in 6: g.meshes["pack"+str(id)]=QuadMesh.new()
 	for x in [14, 24, 34]: stall(x, 41, ["OBSTHOF", "RÖSTEREI", "BACKSTUBE"][int((x - 14) / 10)])
 	for x in [13, 35]:
-		for z in [27, 34]:
+		for z in [35]:
 			pole(x, 2.31, z, 0.108, 4.62, K)
 			plant(x, z, 0, 1.4)
 			block(x, z, 0.68, 0.68)
-	for z in [27, 34]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
+	for z in [35]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
 	District.fountain(self)
 	supermarket()
+	if get_parent().has_method("shop_pay"): retail.build(self)
 	for x in [14,24,34]: Advent.garland(g,x,3.04,36.02,9.42)
 	Advent.garland(g,24,2.93,-19.49,11.86)
 	add_child(festive)
@@ -489,7 +487,7 @@ func street_details():
 		signpost("NOVA\n\nFILM\nFEST\n\n20 UHR", x, 1.34, z - 0.099, 0.177, PI)
 		block(x, z, 1.17, 0.17)
 	for x in [9, 39]:
-		for z in [29, 37]:
+		for z in [37]:
 			box(x, 0.29, z, 2.52, 0.62, 1.33, "8f7661")
 			box(x, 0.61, z, 2.62, 0.084, 1.4, "cfb996")
 			for i in 7: plant(x - 1 + i * 0.33, z, 0.62, 0.75)
