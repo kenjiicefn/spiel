@@ -6,6 +6,7 @@ uniform vec3 jeans:source_color;
 uniform vec3 hair:source_color;
 uniform vec2 stride;
 uniform float seated;
+uniform float impatience;
 uniform vec4 reach;
 uniform float shoulder_height = 1.33;
 varying vec3 local;
@@ -20,7 +21,10 @@ void vertex(){
   float blink=smoothstep(.0,.069,t)*(1.-smoothstep(.102,.216,t));
   VERTEX.y=mix(VERTEX.y,eye_y-.002,.97*blink);
   VERTEX.z-=.006*blink;
-  if(part==7)VERTEX.x+=.0018*sin(1.09*TIME+seed*9.);
+  if(part==7)VERTEX.x+=(.0018+.0025*impatience)*sin((1.09+impatience)*TIME+seed*9.);
+ }
+ if(part==5){
+  VERTEX.y-=impatience*.009*smoothstep(.006,.035,abs(local.x));
  }
  if(part==1 && arm<.01){
   float chest=1.-smoothstep(.0,.235,abs(local.y-shoulder_height+.086));
