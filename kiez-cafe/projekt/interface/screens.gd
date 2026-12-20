@@ -1,4 +1,5 @@
 extends Control
+const Preview=preload("res://interface/vorschau.gd")
 const P = preload("res://ausbau/progress.gd")
 var choice = -1
 const B = preload("res://spielsystem/betrieb.gd")
@@ -100,9 +101,9 @@ var dish=-1
 var ticket=[]
 var card_page=0
 func open(name):
-	g.note.position=Vector2(350,764 if name=="desktop" else 716)
-	g.note.size=Vector2(740,40 if name=="desktop" else 58)
-	g.note.add_theme_font_size_override("font_size",17 if name=="desktop" else 20)
+	g.note.position=Vector2(350,764 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 716)
+	g.note.size=Vector2(740,40 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 58)
+	g.note.add_theme_font_size_override("font_size",17 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 20)
 	if name=="home": recipe_page=0
 	if name=="figur":
 		figur=preload("res://interface/figur.gd").new()
@@ -121,6 +122,7 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
+	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[])])
 	if g.page=="wartung":
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
@@ -146,6 +148,10 @@ func refresh():
 	clear()
 	var name = g.page
 	if name == "": return
+	if name=="security":
+		shell(name)
+		security()
+		return
 	if name=="figur":
 		figur.page(self)
 		return
@@ -398,7 +404,8 @@ func purchase():
 			var parts=[]
 			for j in 4:
 				if item[2][j]: parts.append("%d %s"%[item[2][j],B.ING[j]])
-			txt("  ·  ".join(parts),x+22,y+54,350,68,17,SOFT,0,true)
+			Preview.stock(self,[0,0,1,2,3,2,3,1][i],x+14,y+48,89)
+			txt("  ·  ".join(parts),x+113,y+46,262,95,16,SOFT,0,true)
 		var by=y+(50 if short else 146)
 		if i==4 and !s.skills[6]:
 			tab("Großhandel freischalten",x+22,by,345,44,"board",GOLD)
@@ -429,7 +436,35 @@ func purchase():
 	else:
 		btn("Bestellen   ·   %d €"%total[1],942,546,378,54,g.checkout,GOLD,19,total[1]<=0 or s.money<total[1])
 	btn("Warenkorb leeren",942,617,378,44,empty_cart,"285449",17)
+func security():
+	var s=g.state
+	var level=s.get("security",0)
+	header("Sicherheitsdienst","Ab Level 12 können Gäste Waren stehlen oder ohne Bezahlung gehen. Hier siehst du die bisherigen Vorfälle.")
+	box(94,254,424,454,PAPER)
+	Preview.face(self,18,204,266,206,false)
+	txt("Alex   ·   Sicherheit",114,485,384,44,25,INK,1)
+	txt(["Noch nicht im Dienst","Ladenschutz","Laden und Kasse"][level],110,535,390,34,19,GREEN,1)
+	var ready=P.rank(s)>=(12 if level==0 else 20)
+	var price=180 if level==0 else 360
+	var caption="Voll ausgebaut" if level==2 else ("Ab Level %d"%[12,20][level] if !ready else ["Einstellen","Kassenschutz"][level]+"   ·   %d €"%price)
+	btn(caption,119,615,374,60,g.send.bind(460+level),GREEN,18,!ready or !g.host or level==2 or s.money<price)
+	box(538,254,802,454,PAPER)
+	txt("Schutz im Café",568,278,700,44,26)
+	for i in 2:
+		var y=348+i*81
+		txt(["Level 12    ·    Ladenschutz","Level 20    ·    Kassenschutz"][i],568,y,540,32,20)
+		txt(["Alex verhindert den Diebstahl fertiger Waren.","Alex stoppt Gäste, bevor sie ohne Zahlung gehen."][i],568,y+33,593,30,17,SOFT)
+		txt("Aktiv" if level>i else "Inaktiv",1140,y+6,161,46,19,GREEN if level>i else SOFT,2)
+	for i in 3:
+		var x=566+i*248
+		box(x,530,229,89,BG)
+		txt(["Verhindert","Warendiebstahl","Unbezahlt"][i],x+13,539,210,29,16,SOFT)
+		txt(str(s.get("safety_stats",[0,0,0])[i])+(" €" if i==2 else ""),x+13,570,209,38,23)
+	txt(s.get("safety_news","Noch keine Vorfälle."),568,635,740,50,17,GREEN,0,true)
+	tab("Zum Team",1100,150,240,46,"team",INK)
+
 func personnel():
+	if g.biz.has_method("security_event"): tab("Sicherheit",783,146,238,47,"security",INK)
 	btn("Bewerber & Schichten",1034,146,304,47,winter_select.bind(0,-1),GOLD,18)
 	var s = g.state
 	header("Dein Team","Vor der Einstellung die Sterne anklicken. Jede Stufe erhöht das Tempo und kostet einmalig 20 € mehr.")
@@ -443,9 +478,13 @@ func personnel():
 		var enabled=i==3 or s.skills[i]>0
 		var day=[2,4,7,1][i]
 		box(x,251,301,454,PAPER)
-		txt(m[0]+"   /   "+m[1],x+18,271,270,45,21)
-		btn("%d / 5   ·   Sterne"%stars,x+18,334,265,42,g.send.bind(231+i),GOLD,17,!personnel_access() or hired>0 or !s.has("stars"))
-		txt(m[4],x+18,387,268,114,18,INK,0,true)
+		box(x+14,266,96,96,"e4eadf",16)
+		Preview.face(self,[8,5,10,21][i],x+14,266,96,i!=3)
+		txt(m[0],x+125,269,152,34,23)
+		txt(m[1],x+125,304,154,29,17,SOFT)
+		for j in 5: box(x+126+j*28,343,23,7,"c17d24" if j<stars else "d3d8d1",3)
+		btn("%d / 5   ·   Sterne"%stars,x+18,376,265,40,g.send.bind(231+i),GOLD,17,!personnel_access() or hired>0 or !s.has("stars"))
+		txt(m[4],x+18,419,268,90,16,INK,0,true)
 		txt(["Verfügbar" if enabled else "Noch gesperrt","Im Dienst","In Pause"][hired],x+18,509,265,38,20,GREEN)
 		txt("%d Einsätze"%count if hired else "%d € einmalig"%price,x+18,554,265,37,17,SOFT)
 		if !enabled:
@@ -461,15 +500,16 @@ func expansion():
 	btn("Menü-TV aktiv" if tv else "Menü-TV  ·  320 €",476,150,268,46,preload("res://laden/speisekarte.gd").buy.bind(g),GREEN,18,tv or !g.host or g.state.money<320)
 	tab("Maschinen & Gebäude",768,150,311,46,"machines",INK)
 	tab("Möbel stellen",1100,150,240,46,"layout",GOLD)
-	header("Café ausbauen", "Jede Anschaffung bleibt dauerhaft in deinem Café. Der Umbau ist sofort fertig.")
+	header("Ausbau", "Jede Anschaffung bleibt dauerhaft in deinem Café. Der Umbau ist sofort fertig.")
 	for i in 6:
 		var upgrade = B.EXPAND[i]
 		var owned = g.state[upgrade[4]]
 		var x = 94 + (i % 3) * 424
 		var y = 251 + floori(i / 3.0) * 235
 		box(x, y, 404, 214, PAPER)
-		txt(upgrade[1], x + 24, y + 18, 350, 48, 25)
-		txt(upgrade[2], x + 24, y + 67, 360, 46, 18, SOFT, 0, true)
+		Preview.upgrade(self,i,x+12,y+15,110)
+		txt(upgrade[1], x+132,y+14,261,40,22)
+		txt(upgrade[2], x+132,y+57,255,66,17, SOFT, 0, true)
 		if !g.state.skills[P.node(upgrade[0])]:
 			tab("Zur Tafel   ·   1 Punkt", x + 23, y + 139, 356, 51, "board", GOLD)
 			continue
@@ -604,7 +644,7 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["desktop","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["desktop","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -760,7 +800,11 @@ func board():
 		var data = P.NODES[choice] if choice < 12 else P.MASTER[choice - 12]
 		desc = data[0] + "   ·   " + data[1]
 		if !P.ready(s, choice): desc += "   ·   " + ("Bereits freigeschaltet" if s.skills[choice] else "Gesperrt")
-	txt(desc, 95, 674, 899, 51, 17, INK)
+	if choice in [0,1,2]: Preview.face(self,[8,5,10][choice],94,665,76,true)
+	elif choice in [3,4,5,9,10,11]: Preview.upgrade(self,{3:0,4:1,5:3,9:2,10:5,11:4}[choice],94,665,76)
+	elif choice in [6,7,8]: Preview.stock(self,choice-6,94,665,76)
+	else: Preview.dish(self,1,94,665,76)
+	txt(desc,182,674,848,51,17,INK)
 	btn("1 Punkt einsetzen", 1044, 675, 299, 48, spend.bind(choice), GREEN, 18, !g.host or choice < 0 or free < 1 or !P.ready(s, choice))
 
 func projects():
@@ -836,9 +880,10 @@ func recipes(at_oven):
 		var x=94+635*(j%2)
 		var y=248+231*floori(j/2.)
 		box(x,y,615,213,PAPER)
-		txt(t[0],x+22,y+12,345,42,26)
+		Preview.dish(self,j+4,x+13,y+3,95)
+		txt(t[0],x+115,y+12,259,42,24)
 		txt("%d € / Stück"%g.biz.income(s,j+4),x+376,y+12,214,42,20,GREEN,2)
-		txt(t[3],x+23,y+54,545,33,18,SOFT)
+		txt(t[3],x+115,y+54,485,33,17,SOFT)
 		if !s.licences[j]:
 			meter(x+24,y+105,559,GREEN,float(s.sold)/t[1])
 			btn("Ab %d Gästen   ·   Rezept für %d €"%(t.slice(1,3)),x+24,y+138,563,53,g.send.bind(80+j),GOLD,19,!g.host or s.sold<t[1] or s.money<t[2])
@@ -950,11 +995,12 @@ func build_hud():
 	var b=g.build
 	var id=b.held if b.held>=0 else b.focus
 	var heading=b.label(id) if id>=0 else "Möbel anvisieren"
-	if id>=10: heading=b.title(g.state.extra[id-10][0])
+	if id>=10000: heading="Tischgruppe %d"%(id-9999)
+	elif id>=10: heading=b.title(g.state.extra[id-10][0])
 	var accent=GOLD if b.held<0 else (MINT if b.reason=="" else "ff947d")
 	draw_style_box(style("0e2623f4",17),Rect2(34,31,353,104))
 	tag(55,43,305,32,"B A U M O D U S",accent,15)
-	if b.held>=10 and g.state.extra[b.held-10][0]==9:
+	if b.held>=10 and b.held<10000 and g.state.extra[b.held-10][0]==9:
 		draw_style_box(style("102c26ef",12),Rect2(34,144,395,91))
 		tag(53,155,359,32,"Regal   ·   R dreht, Q / T ändern den Abstand",GOLD,16)
 		tag(53,191,359,31,"Grün   ·   Mit E oder Klick abstellen" if !b.reason else "Rot   ·   Andere Stelle anvisieren",accent,16)
@@ -965,10 +1011,10 @@ func build_hud():
 	draw_string(F,Vector2(475,627),msg,HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
 	var controls="Z   Zusatzmöbel zurück      /      Tab   Wohnstudio      /      V / B   Ende"
 	if b.held>=0:
-		if id>=10 and b.has_method("finish_name"):
+		if id>=10 and id<10000 and b.has_method("finish_name"):
 			tag(482,547,530,38,"F   Oberfläche   /   "+b.finish_name(),GOLD,19)
 		controls="Klick   Platzieren      /      R oder Mausrad   Drehen      /      Esc   Abbrechen"
-		if id<6 or id>=10: controls+="      /      X   Einlagern"
+		if id<6 or (id>=10 and id<10000): controls+="      /      X   Einlagern"
 	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
 	draw_string(F,Vector2(314,696),controls,HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
 	draw_arc(size*.5,6,0,TAU,32,Color(accent),2,true)
