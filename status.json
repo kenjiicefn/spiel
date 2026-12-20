@@ -12,6 +12,20 @@
  ],
  "runs": [
   {
+   "id": 50633918557,
+   "run_number": 365,
+   "head_branch": "team/npc",
+   "head_sha": "30bb40edc024547ea74b0f9080d0d7b1f7c527eb",
+   "display_title": "Staubsauger und Wischer an Jules Griff ausrichten",
+   "created_at": "2026-12-20T13:54:12Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50633910874,
    "run_number": 364,
    "head_branch": "team/ausbau",
@@ -32,7 +46,7 @@
    "head_sha": "90fa3d95a24d9268e1a7a36d2877c1dc0f93eaa4",
    "display_title": "Sprünge von Möbeln, Sitzwege und Handbewegungen",
    "created_at": "2026-12-20T13:54:04Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -479,49 +493,7 @@
     "expires_at": "2027-01-19T13:30:47Z",
     "created_at": "2026-12-20T13:30:50Z"
    }
-  },
-  {
-   "id": 50626145213,
-   "run_number": 344,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8a3adb4dee038b303ad2d59c2c4c19e6eff63f01",
-   "display_title": "Merge pull request #101 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T12:37:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17365733003,
-    "size_in_bytes": 45485110,
-    "expires_at": "2027-01-19T12:39:23Z",
-    "created_at": "2026-12-20T12:39:27Z"
-   }
-  },
-  {
-   "id": 50626145213,
-   "run_number": 344,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8a3adb4dee038b303ad2d59c2c4c19e6eff63f01",
-   "display_title": "Merge pull request #101 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T12:37:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17366341161,
-    "size_in_bytes": 45484733,
-    "expires_at": "2027-01-19T12:38:58Z",
-    "created_at": "2026-12-20T12:39:02Z"
-   }
   }
  ],
- "at": 1797774853636
+ "at": 1797774867842
 }
