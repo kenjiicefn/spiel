@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50690727163,
+   "run_number": 710,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "62bfd7229bf8457454e49bba87886d9f8a7f21c9",
+   "display_title": "Merge pull request #185 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T22:48:33Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50690562226,
    "run_number": 709,
    "head_branch": "team/stadt",
@@ -725,29 +739,7 @@
     "expires_at": "2027-01-19T22:06:35Z",
     "created_at": "2026-12-20T22:06:39Z"
    }
-  },
-  {
-   "id": 50686209940,
-   "run_number": 685,
-   "head_branch": "team/stadt",
-   "head_sha": "a79df06a9c05db288d4b426092e9b89e8e24e4ce",
-   "display_title": "Depot mit zweitem Geschoss, Feinkost, Blender-Waren und Etagenkasse",
-   "created_at": "2026-12-20T22:05:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.280",
-   "combined": true,
-   "file": {
-    "id": 17390540930,
-    "size_in_bytes": 65842442,
-    "expires_at": "2027-01-19T22:06:44Z",
-    "created_at": "2026-12-20T22:06:47Z"
-   }
   }
  ],
- "at": 1797806911424
+ "at": 1797806924848
 }
