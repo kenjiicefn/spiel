@@ -33,7 +33,7 @@
    "head_sha": "9134ece6a17c831d760277d0d3a82e931922687a",
    "display_title": "3D-Stadtplan mit Cafélogo, Einkauf und Scannerhilfe",
    "created_at": "2026-12-20T11:55:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "9134ece6a17c831d760277d0d3a82e931922687a",
    "display_title": "3D-Stadtplan mit Cafélogo, Einkauf und Scannerhilfe",
    "created_at": "2026-12-20T11:55:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,40 @@
    "head_sha": "bd70e79f48adb55225fcde0edafb651bbae0c5dd",
    "display_title": "Freischaltung für Kartenbestellungen und Arbeitsweg zur Küche",
    "created_at": "2026-12-20T11:54:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364097794,
+    "size_in_bytes": 45466390,
+    "expires_at": "2027-01-19T11:55:18Z",
+    "created_at": "2026-12-20T11:55:21Z"
+   }
+  },
+  {
+   "id": 50621698025,
+   "run_number": 271,
+   "head_branch": "team/spielsystem",
+   "head_sha": "bd70e79f48adb55225fcde0edafb651bbae0c5dd",
+   "display_title": "Freischaltung für Kartenbestellungen und Arbeitsweg zur Küche",
+   "created_at": "2026-12-20T11:54:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364760207,
+    "size_in_bytes": 45449384,
+    "expires_at": "2027-01-19T11:54:48Z",
+    "created_at": "2026-12-20T11:54:51Z"
+   }
   },
   {
    "id": 50621689652,
@@ -89,12 +117,40 @@
    "head_sha": "090fbdc303d8f5acb9ea9cb80f9cf262b1556297",
    "display_title": "Leseküche, Lagerhalle, Team-WC, Robert-Dock und Scanner",
    "created_at": "2026-12-20T11:54:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364172910,
+    "size_in_bytes": 45466390,
+    "expires_at": "2027-01-19T11:55:23Z",
+    "created_at": "2026-12-20T11:55:27Z"
+   }
+  },
+  {
+   "id": 50621686335,
+   "run_number": 269,
+   "head_branch": "team/ausbau",
+   "head_sha": "090fbdc303d8f5acb9ea9cb80f9cf262b1556297",
+   "display_title": "Leseküche, Lagerhalle, Team-WC, Robert-Dock und Scanner",
+   "created_at": "2026-12-20T11:54:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364282570,
+    "size_in_bytes": 45455399,
+    "expires_at": "2027-01-19T11:55:00Z",
+    "created_at": "2026-12-20T11:55:04Z"
+   }
   },
   {
    "id": 50621678013,
@@ -124,12 +180,40 @@
    "head_sha": "033af0ddcf5d766b68a2abd6d7055676576362d0",
    "display_title": "Möbelscanner mit Griffprofil, Optik und Statuslicht",
    "created_at": "2026-12-20T11:54:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364760270,
+    "size_in_bytes": 45466390,
+    "expires_at": "2027-01-19T11:55:20Z",
+    "created_at": "2026-12-20T11:55:25Z"
+   }
+  },
+  {
+   "id": 50621675129,
+   "run_number": 267,
+   "head_branch": "team/produkte",
+   "head_sha": "033af0ddcf5d766b68a2abd6d7055676576362d0",
+   "display_title": "Möbelscanner mit Griffprofil, Optik und Statuslicht",
+   "created_at": "2026-12-20T11:54:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364008594,
+    "size_in_bytes": 45449373,
+    "expires_at": "2027-01-19T11:54:42Z",
+    "created_at": "2026-12-20T11:54:46Z"
+   }
   },
   {
    "id": 50621666607,
@@ -159,12 +243,40 @@
    "head_sha": "d8fc5d943965d04f8e3384d8541f6d38851ff3ef",
    "display_title": "Tragen, Essen, Geschirr und animierte Mitarbeiterhände",
    "created_at": "2026-12-20T11:53:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364656057,
+    "size_in_bytes": 45465535,
+    "expires_at": "2027-01-19T11:55:13Z",
+    "created_at": "2026-12-20T11:55:17Z"
+   }
+  },
+  {
+   "id": 50621664409,
+   "run_number": 265,
+   "head_branch": "team/npc",
+   "head_sha": "d8fc5d943965d04f8e3384d8541f6d38851ff3ef",
+   "display_title": "Tragen, Essen, Geschirr und animierte Mitarbeiterhände",
+   "created_at": "2026-12-20T11:53:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364202366,
+    "size_in_bytes": 45450985,
+    "expires_at": "2027-01-19T11:54:37Z",
+    "created_at": "2026-12-20T11:54:40Z"
+   }
   },
   {
    "id": 50621656126,
@@ -550,70 +662,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50619635330,
-   "run_number": 251,
-   "head_branch": "team/interface",
-   "head_sha": "431b7eb69ff848de5dbdf2ce1a273dd6d7648ac7",
-   "display_title": "Schichtplan im Betriebsbuch für vier Rollen",
-   "created_at": "2026-12-20T11:32:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363328567,
-    "size_in_bytes": 45448512,
-    "expires_at": "2027-01-19T11:33:51Z",
-    "created_at": "2026-12-20T11:33:55Z"
-   }
-  },
-  {
-   "id": 50619635330,
-   "run_number": 251,
-   "head_branch": "team/interface",
-   "head_sha": "431b7eb69ff848de5dbdf2ce1a273dd6d7648ac7",
-   "display_title": "Schichtplan im Betriebsbuch für vier Rollen",
-   "created_at": "2026-12-20T11:32:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17362903339,
-    "size_in_bytes": 45447563,
-    "expires_at": "2027-01-19T11:33:28Z",
-    "created_at": "2026-12-20T11:33:31Z"
-   }
-  },
-  {
-   "id": 50619627890,
-   "run_number": 250,
-   "head_branch": "team/interface",
-   "head_sha": "431b7eb69ff848de5dbdf2ce1a273dd6d7648ac7",
-   "display_title": "Schichtplan im Betriebsbuch für vier Rollen",
-   "created_at": "2026-12-20T11:32:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363577442,
-    "size_in_bytes": 45448511,
-    "expires_at": "2027-01-19T11:33:51Z",
-    "created_at": "2026-12-20T11:33:55Z"
-   }
   }
  ],
- "at": 1797767718687
+ "at": 1797767734771
 }
