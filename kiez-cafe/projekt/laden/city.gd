@@ -130,7 +130,7 @@ func _ready():
 				g.finish()
 				g=batch
 
-	for x in [-5.47, 5.46, 11.38]: plant(x, 5.33)
+	for x in [-5.47, 5.46, 11.38]: planter(Vector2(x,5.33),1.)
 	block(1.71, -9.49, 1.22, 0.72)
 	preload("res://laden/lager.gd").dock(self)
 	board.build(self)
@@ -302,6 +302,8 @@ func allowed(p,clearance=0.):
 	if abs(p.y - 6) < 0.28 and abs(p.x) > 0.78 and (p.x < 16.33 or p.x > 31.67): return false
 	if dry_rack.visible and Build.inside(p-rack_center,Vector2(.615,1.94)): return false
 	if Build.inside(p-bar_center,Vector2(4.04,.67)): return false
+	for pot in pots:
+		if pot.visible and clearance<1.36 and p.distance_squared_to(Vector2(pot.position.x,pot.position.z))<.21: return false
 	for id in fixed_nodes:
 		if clearance>=(.86 if id>=8 else .88): continue
 		var node=fixed_nodes[id]
@@ -348,8 +350,7 @@ func lounge():
 		var z=-4.88+i*.103
 		if abs(z-2.85)>.83: box(-5.71,.53,z,.065,1.01,.082,"82573c")
 	for spot_pos in [Vector2(-5.24,-.38),Vector2(5.48,-1.62)]:
-		plant(spot_pos.x,spot_pos.y,0,1.62)
-		block(spot_pos.x,spot_pos.y,.47,.47)
+		planter(spot_pos,1.62)
 	for x in [-3.5, 6.5]: glass(x, 1.54, 6, 5 if x < 0 else 11, 2.84, 0.012)
 	for x in [-4, -2, 0, 2, 4]:
 		for z in [-1, 2.8]:
@@ -407,6 +408,11 @@ func business(s, b, w, food, order_name, total):
 	var screen = s.brand.to_upper() if s.open else "GESCHLOSSEN"
 	if s.open and s.time>=s.arrive:
 		screen = "%s\n%d €   /   %s" % [order_name.to_upper().replace(" + ","\n+ "), total, "BEREIT" if s.stock[w] else "BESTELLUNG"]
+	till_two.visible=bool(s.get("interior",0)&1)
+	if till_two.visible:
+		var use_two=preload("res://spielsystem/lounge.gd").second_till(s)
+		for label in second_labels: label.text="KASSE B\n"+(screen if use_two else "FREI")
+		if use_two: screen="KASSE A\nFREI"
 	if screen != last_guest:
 		# Both sides of the till show the same current basket.
 		for label in [register,tabs[0]]:
@@ -418,6 +424,9 @@ func business(s, b, w, food, order_name, total):
 # Keep the real placement data and the mesh in sync before sync_extra runs.
 var showroom_layout
 func arrange(s,guests):
+	for group in washlets:
+		group[0].visible=!(s.get("interior",0)&2)
+		group[1].visible=!group[0].visible
 	winterbar.refresh(s)
 	kitchen.refresh(s)
 	oven_base.visible=kitchen.annex.visible
@@ -459,7 +468,26 @@ func arrange(s,guests):
 
 var dry_rack=Node3D.new()
 var rack_center=Vector2(2.77,-7.54)
+var washlets=[]
+var till_two=Node3D.new()
+var second_labels=[]
 var fixed_nodes={}
+var pots=[]
+func planter(point,factor):
+	var node=Node3D.new()
+	add_child(node)
+	var batch=g
+	g=preload("res://kern/crafts.gd").new(node,true)
+	plant(0,0,0,factor)
+	for k in 2:
+		g.shape("tube",Vector3.UP*(.33+.025*k)*factor,Vector3(.442,.012,.442)*factor,"cdab6b")
+	g.finish()
+	g=batch
+	node.position=Vector3(point.x,0,point.y)
+	node.set_meta("original",Vector2.ZERO)
+	node.set_meta("home",point)
+	pots.append(node)
+
 var service_bar=Node3D.new()
 var bar_center=Vector2(-.4,-1)
 var board_mount=Node3D.new()
@@ -488,7 +516,22 @@ func assemble_counter():
 		box(-2.39, 1.06 + j * 0.24, -1, 2.28, 0.032, 0.69, K)
 	for x in [-3.5, -1.28]:
 		for z in [ - 0.69, -1.31]: pole(x, 1.3, z, 0.034, 0.51, K)
-	plant(1.71, -1, 1.04, 0.48)
+	add_child(till_two)
+	till_two.position=Vector3(1.65,1.044,-1)
+	till_two.rotation.y=PI
+	var kiosk=preload("res://produkte/barista.gd").new(till_two)
+	var keys=preload("res://kern/crafts.gd").new(till_two,true)
+	kiosk.casing(Vector3(0,.022,0),Vector3(.32,.041,.19),.018,"bbbeba",.55)
+	kiosk.casing(Vector3(0,.188,0),Vector3(.086,.346,.064),.016,"34393d",.57)
+	kiosk.casing(Vector3(0,.375,0),Vector3(.726,.432,.083),.029,"162f32",.35)
+	for d in [-1,1]:
+		keys.box(Vector3(0,.375,.044*d),Vector3(.674,.386,.011),"153f3d",Vector3.ZERO,true)
+		var monitor=desk.label(till_two,"",Vector3(0,.37,.056*d),.026)
+		monitor.rotation.y=PI if d<0 else 0.
+		second_labels.append(monitor)
+	desk.keyboard(till_two,kiosk,keys)
+	keys.finish()
+	till_two.hide()
 	preload("res://laden/einrichtung.gd").counter(self)
 	glass(-2.39, 1.297, - 0.684, 2.19, 0.46, 0.012)
 	for x in [-3.5, -1.28]: glass(x, 1.297, -1, 0.012, 0.46, 0.61)
@@ -501,7 +544,7 @@ func assemble_counter():
 		for i in 7:
 			var x=-3.29+i*.298
 			pole(x,y,-1,.265,.013,C)
-			detail.cake(Vector3(x,y+.007,-1),g,i)
+			# Empty plates stay in the lower shelf until service.
 
 	g.finish()
 	g=batch
@@ -519,6 +562,11 @@ func assemble_counter():
 
 func sync_fixed(s,guests):
 	var plan=s.get("fixtures",{})
+	for i in pots.size():
+		var pot=pots[i]
+		var setting=plan.get(14+i,[pot.get_meta("home"),0])
+		pot.position=Vector3(setting[0].x,0,setting[0].y)
+		pot.rotation.y=setting[1]*PI/2.
 	var shelf=plan.get(13,[Vector2(2.77,-7.54),0])
 	dry_rack.visible=shelf[0]!=null
 	if dry_rack.visible:

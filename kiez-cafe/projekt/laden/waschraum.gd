@@ -67,6 +67,21 @@ static func build(c,team):
 		cell.name="TeamWC" if team else "GaesteWC"+str(j+1)
 		cell.position=Vector3(u-1.33,0,back+2.06)
 		WC.build(cell,2)
+		if !team:
+			WC.build(cell,3)
+			var smart=cell.get_node("WC3")
+			smart.hide()
+			c.washlets.append([cell.get_node("WC2"),smart])
+			var shell=Form.new(smart)
+			var panel=preload("res://kern/crafts.gd").new(smart,true)
+			shell.casing(Vector3(.295,.49,-.072),Vector3(.126,.079,.39),.034,CREAM,.14)
+			shell.casing(Vector3(.295,.531,-.072),Vector3(.102,.014,.344),.006,GREEN,.27)
+			for k in 5:
+				panel.ball(Vector3(.295,.541,.058-.065*k),Vector3(.043,.008,.036),["ff967b","8acde8","76e6c6","f8ce81","dce4ef"][k],true)
+			panel.rod(Vector3(0,.416,-.227),Vector3(0,.397,-.149),.027,"cddbdc")
+			var screen=preload("res://laden/arbeitsplatz.gd").label(smart,"ECO   /   37 °C",Vector3(0,1.359,-.521),.034,"87ffcf")
+			panel.box(Vector3(0,1.36,-.538),Vector3(.32,.083,.024),GREEN)
+			panel.finish()
 		c.block(u,back+.63,.57,1.04)
 		c.box(u,2.951,back+1.26,.91,.048,.14,"fff5df",true)
 		if team: continue
