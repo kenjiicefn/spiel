@@ -512,6 +512,15 @@ func order(i, actor = 1):
 	if i >= 4: save()
 	return r
 func _input(e):
+	if e is InputEventKey and e.pressed and !e.echo and screens.has_method("help_back"):
+		if page=="handbook" and e.keycode in [KEY_ESCAPE,KEY_F2]:
+			get_viewport().set_input_as_handled()
+			screens.help_back()
+			return
+		if e.keycode==KEY_F2 and page in ["","home","desktop","pause"] and !lesson.active and !build.active:
+			get_viewport().set_input_as_handled()
+			menu("handbook")
+			return
 	if page=="wait" and room_password:
 		if e is InputEventKey and e.pressed and e.keycode==KEY_ESCAPE: leave()
 		return
@@ -867,6 +876,7 @@ func _process(dt):
 				var raw=var_to_bytes(state)
 				snapshot.rpc(raw.compress(FileAccess.COMPRESSION_ZSTD),raw.size())
 		else: move_player.rpc_id(1, pos, yaw,jump_height)
+	var current_seats=Seating.seats(self) if poses.size()>0 and !state.get("sitting",{}).is_empty() else {}
 	for id in remote.keys():
 		if !poses.has(id): remote[id].queue_free();remote.erase(id)
 	for id in poses:
@@ -879,12 +889,13 @@ func _process(dt):
 			remote[id] = avatar
 		var a = remote[id]
 		var p = poses[id][0]
-		var seat=Seating.seats(self).get(state.sitting[id]) if state.get("sitting",{}).has(id) else null
+		var seat=current_seats.get(state.sitting[id]) if state.get("sitting",{}).has(id) else null
 		var seated=seat!=null
 		if seated: p=seat[0]
 		var dest = Ausbau.world(p)
 		if !seated and poses[id].size()>2: dest.y+=poses[id][2]
 		var snap=seated or a.seated>0 or fresh_avatar or a.position.distance_to(dest)>3.
+		var old_position=a.position
 		a.position = dest if snap else a.position.lerp(dest,1.-exp(-16.*dt))
 		a.rotation.y = (seat[1] if seated else poses[id][1]) + PI
 		if seated: a.heading=a.rotation.y
@@ -892,11 +903,18 @@ func _process(dt):
 		# planted on landings and avoid easing through floors on teleports.
 		var height=poses[id][2] if poses[id].size()>2 else 0.
 		if snap or height<=0.: a.position.y=dest.y
-		if !snap and height<.03 and city.allowed(p):
+		if !snap and height<.03 and old_position.distance_squared_to(dest)>.000001 and city.allowed(p):
 			var visual=Vector2(a.position.x,a.position.z)
 			if p.x>90: visual.x+=100
 			elif p.x< -180: visual.x-=200
-			if !city.allowed(visual): a.position=dest
+			# Network updates may straddle a corner. Never animate through the intervening wall.
+			var start=visual+Vector2(old_position.x-a.position.x,old_position.z-a.position.z)
+			var samples=maxi(1,ceili(start.distance_to(visual)/.075))
+			for step in range(1,samples+1):
+				if !city.allowed(start.lerp(visual,float(step)/samples)):
+					a.position=dest
+					snap=true
+					break
 		a.sit(1. if seated else 0.)
 		a.walk(dt,0. if snap or height>.03 else 1.)
 		if !seated and height>.03:

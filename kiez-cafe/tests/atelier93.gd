@@ -21,6 +21,9 @@ func run():
 	g.Service.admin_base(g)
 	var s=g.state
 	s.time=0.
+	# The pastry case only shows actual unreserved stock.
+	s.stock[9]=3
+	s.stock[15]=3
 	s.brand="WUNDERBARE KAFFEEWELT"
 	g._process(.01)
 	assert(!w.shutter.visible and !w.infill.visible and w.stairs.visible)

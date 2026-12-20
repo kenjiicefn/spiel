@@ -51,7 +51,7 @@ func run():
 	g.screens.check_admin({"text":"KIEZ-088"})
 	g._process(.01)
 	assert(g.shot and g.state.menu_tv and g.state.bath.count(3)==6)
-	assert(g.state.extra.filter(func(e): return e[0]==14).size()==2)
+	assert(g.state.extra.filter(func(e): return e[0]==14 and e[1]!=null).size()==2)
 	assert(g.state.extra.filter(func(e): return e[3]>=11).size()==4)
 	assert(w.stairs.has_node("OffeneGlastuer1") and !w.infill.visible)
 	assert(g.state.rear_kitchen)
