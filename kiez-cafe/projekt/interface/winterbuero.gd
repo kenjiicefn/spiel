@@ -1,35 +1,23 @@
 extends RefCounted
 const W=preload("res://spielsystem/winter.gd")
-const SECTIONS=["Schichtplan","Spezialitäten","Technik & Räume","Vorräte","Kassen"]
+const SECTIONS=["Bewerbungen","Spezialitäten","Geräte & Räume","Vorräte","Kassen"]
 const INFO=["Zwei zusätzliche Plätze je Bereich. Der Einsatzlohn steigt mit der Qualifikation.","Rezept freischalten und an den Spezialitätenkassen anbieten.","Das Lager wächst nach hinten. Der Lesesalon liegt über der Küche.","Expresskauf · Reservierte Plätze sind für Lieferungen vorgemerkt. Gesamtpreis auf volle Euro aufgerundet.","Hier kannst du selbst bedienen oder die Schichtteams arbeiten lassen."]
 
 static func page(u):
 	var s=u.g.state
 	var w=s.winter
 	var section=u.winter_tab
+	if section==0:
+		u.work.applicants(u)
+		return
+	if section==3:
+		u.work.stock(u)
+		return
 	u.header(SECTIONS[section],INFO[section])
-	for i in SECTIONS.size():
-		u.btn(SECTIONS[i],94+i*253,247,241,46,u.winter_select.bind(i,-1),u.INK if i==section else u.PAPER,18)
+	var notes={1:"Aktivierte Rezepte erscheinen an den Spezialitätenkassen.",2:"Neue Stationen eröffnen weitere Rezepte und Arbeitsplätze.",4:"Aktive Kassen und laufende Aufträge"}
+	u.box(94,247,1252,46,"e1efea",9)
+	u.txt(notes[section],114,247,1190,46,17,u.GREEN)
 	match section:
-		0:
-			var r=u.winter_role
-			for i in 4:
-				u.btn(W.ROLES[i],94+i*317,312,302,43,u.winter_select.bind(0,i),u.GOLD if r==i else u.PAPER,18)
-			u.txt(W.WORK[r]+"   ·   Prozentwert = Zuverlässigkeit ohne Verzögerung.",96,363,1230,42,19)
-			for k in 5:
-				var x=94+k*253
-				var bit=1<<k
-				var hired=w.staff[r]&bit
-				var active=hired and !(w.rest[r]&bit)
-				u.box(x,416,239,274,u.PAPER)
-				u.Preview.face(u,5*r+k,x+9,424,79,true)
-				u.txt(W.NAMES[r][k],x+94,426,132,34,21)
-				u.txt("%d / 5 Sterne   ·   %d %%"%[k+1,80+5*k],x+91,465,145,27,15,u.GREEN)
-				var perk=["+%d je Nachkauf"%maxi(0,k-1),"%.2f s Zubereitung"%(5.-(k+1)*.55),"+%d € Trinkgeld"%maxi(0,k-1),"%d s bis Folgeauftrag"%(6-k)][r]
-				u.txt(perk,x+17,503,205,29,16,u.SOFT)
-				u.txt("%d € pro Einsatz"%W.wage(k+1),x+17,533,205,29,17,u.SOFT)
-				u.txt(("Im Dienst" if active else "Pausiert") if hired else "%d € einmalig"%W.price(k+1),x+17,568,205,34,18)
-				u.btn(("Pausieren" if active else "Einsetzen") if hired else "Einstellen",x+16,619,207,49,u.g.send.bind(300+r*5+k),u.GREEN,18,!u.personnel_access() or (!hired and s.money<W.price(k+1)))
 		1:
 			if W.MENU.size()>10:
 				u.btn("Klassiker" if u.recipe_page else "Hauskarte ›",1085,149,251,48,u.turn_recipes,u.GOLD,18)
@@ -71,7 +59,6 @@ static func page(u):
 				if i==5 and !s.projects[1]: req="Galerie"
 				var owned=W.has(w,i)
 				u.btn("Eingerichtet" if owned else ("Benötigt "+req if req else "Kaufen   ·   %d €"%W.COST[i]),x+117,y+60,277,47,u.g.send.bind(330+i),u.GREEN,17,owned or req!="" or !u.g.can_manage(1) or s.money<W.COST[i])
-		3: u.Office.supplies(u)
 		4:
 			for i in 3:
 				var x=94+422*i
