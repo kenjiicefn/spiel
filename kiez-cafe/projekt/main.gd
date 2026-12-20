@@ -408,12 +408,12 @@ func ask(i: int):
 			close=poses[id][0].distance_to(POINTS[0])<2.6 or poses[id][0].distance_to(POINTS[1])<2.6
 		if close: message.rpc_id(id,order(i,id))
 		return
-	if !host or !poses.has(id) or i < 0 or (i > 47 and i not in [78,79,84,85,86,87,88,89,90]): return
+	if !host or !poses.has(id) or i < 0 or (i > 47 and i not in [78,79,84,85,86,87,88,89,90,91,92,93,94]): return
 	var k = [0, 1, 2, 2, 3, -1, -1, -1, -1, -1, -1, -1, job()[0], -1, 9, 10, 11, 12][i] if i < 18 else -1
 	if i in [78,79]:
 		if poses[id][0].distance_to(Vector2(-36 if i==78 else 42,20.7))<2.6: message.rpc_id(id,order(i,id))
 		return
-	if i>=84 and i<=90: k=2 if i<88 else 8
+	if i>=84 and i<=94: k=2 if i<88 else 8
 	if i==3 and poses[id][0].distance_to(grill_point)<2.6:
 		message.rpc_id(id,order(3,id))
 		return
