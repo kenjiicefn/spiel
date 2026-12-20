@@ -20,6 +20,7 @@ const DARK="193537"
 var room=Node3D.new()
 var portal=Node3D.new()
 var last=[]
+var second=preload("res://ausbau/bad_tuer.gd").new()
 var control=preload("res://ausbau/bad_tuer.gd").new()
 
 static func level(i,t):
@@ -65,6 +66,17 @@ static func page(u):
 
 func build(c):
 	stairs.build(c)
+	second.name="TeamBadtuer"
+	second.game=c.get_parent()
+	second.field="team_bath_open"
+	second.gate=Vector2(-190.35,-15.10)
+	c.add_child(second)
+	var frame=Node3D.new()
+	c.add_child(frame)
+	frame.position=Vector3(9.63,-5,-15.10)
+	frame.rotation.y=-PI/2
+	frame.scale=Vector3(.84,1.,1.)
+	door(frame,3,"TEAM · WC",second)
 	control.name="KellerTuer"
 	control.game=c.get_parent()
 	c.add_child(control)
@@ -84,7 +96,7 @@ func refresh(b):
 	stairs.closed.visible=!room.visible
 	stairs.opened.visible=room.visible
 	if !room.visible: return
-	door(portal,b[0],"KELLERBAD")
+	door(portal,b[0],"KELLERBAD",control)
 	var exit=Node3D.new()
 	room.add_child(exit)
 	exit.position=Vector3(0,0,1.95)
@@ -174,7 +186,7 @@ func refresh(b):
 	light.omni_range=6
 	light.light_energy=1.35+.32*b[5]
 
-func door(n,t,title):
+func door(n,t,title,controller):
 	var a=Craft.new(n,true)
 	var rail=BRASS if t==3 else "666964"
 
@@ -186,7 +198,7 @@ func door(n,t,title):
 		n.add_child(leaf)
 		leaf.set_meta("side",d)
 		leaf.position=Vector3(.99*d,0,.131)
-		control.leaves.append(leaf)
+		controller.leaves.append(leaf)
 		var slab=Craft.new(leaf,true)
 		slab.box(Vector3(0,1.15,0),Vector3(.646,2.28,.046),DARK)
 		if t>1:

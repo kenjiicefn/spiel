@@ -1,23 +1,26 @@
 extends Node
 
+var gate=Vector2(-192.95,-16.03)
+var field="cellar_open"
 var game
 var leaves=[]
 var opening=1.
 
 func near_gate(pos):
-	return pos.distance_to(Vector2(-192.95,-16.03))<1.8
+	return pos.distance_to(gate)<1.8
 
 func _process(dt):
-	if !game.playing or !game.state.has("bath") or !game.state.bath[0]: return
-	var opened=game.state.get("cellar_open",true)
+	if !game.playing or !game.state.has("bath") or (field=="cellar_open" and !game.state.bath[0]): return
+	var opened=game.state.get(field,true)
 	opening=move_toward(opening,float(opened),dt*2.35)
 	for leaf in leaves:
 		leaf.position.x=leaf.get_meta("side")*(.323+.667*smoothstep(0.,1.,opening))
-	if game.target==58 and game.page=="":
+	if focused() and game.page=="":
+		game.hint.show()
 		game.hint.text="F · Tür schließen" if opened else "F · Tür öffnen"
 
 func _input(e):
-	if !game.playing or game.page!="" or game.target!=58 or game.build.active: return
+	if !game.playing or game.page!="" or !focused() or game.build.active: return
 	if !near_gate(game.pos): return
 	var key=e is InputEventKey and e.pressed and !e.echo
 	var click=e is InputEventMouseButton and e.pressed and e.button_index==1
@@ -31,9 +34,14 @@ func request_toggle():
 	if game.host and game.poses.has(id): toggle(game.poses[id][0])
 
 func toggle(pos):
-	if !near_gate(pos) or !game.state.bath[0]: return
-	if game.state.get("cellar_open",true):
+	if !near_gate(pos) or (field=="cellar_open" and !game.state.bath[0]): return
+	if game.state.get(field,true):
 		for pose in game.poses.values()+[[game.pos]]:
-			if pose[0].distance_to(Vector2(-192.95,-16.03))<.66: return
-	game.state.cellar_open=!game.state.get("cellar_open",true)
+			if pose[0].distance_to(gate)<.66: return
+	game.state[field]=!game.state.get(field,true)
 	game.save()
+
+func focused():
+	if !near_gate(game.pos): return false
+	var delta=gate-game.pos
+	return delta.length()<.23 or delta.normalized().dot(Vector2(-sin(game.yaw),-cos(game.yaw)))>.62
