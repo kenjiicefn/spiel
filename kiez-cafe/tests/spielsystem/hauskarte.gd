@@ -5,6 +5,7 @@ func run():
 	var g=load("res://game.tscn").instantiate()
 	root.add_child(g)
 	g.set_process(false)
+	preload("testprofil.gd").attach(g)
 	g.start(false)
 	var s=g.state
 	s.open=true
