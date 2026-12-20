@@ -31,6 +31,13 @@ func build(c):
 		a.box(Vector3(X+d*.753,1.3,-4.95),Vector3(.069,2.6,.24),FRAME)
 	a.box(Vector3(X,2.62,-4.94),Vector3(1.56,.116,.22),FRAME)
 	a.box(Vector3(X,2.56,-4.94),Vector3(1.41,.016,.046),"ffedc5",Vector3.ZERO,true)
+	# Kitchen-side casing surrounds the pocket without intersecting the sliding leaf.
+	for side in [-1,1]:
+		a.box(Vector3(X+side*.764,1.31,-5.345),Vector3(.09,2.62,.105),FRAME)
+		a.box(Vector3(X+side*.764,1.31,-5.401),Vector3(.012,2.61,.009),GOLD)
+	a.box(Vector3(X,3.3,-5.32),Vector3(1.69,1.4,.075),FRAME)
+	a.box(Vector3(X,2.625,-5.36),Vector3(1.68,.105,.1),FRAME)
+	a.box(Vector3(X,2.592,-5.414),Vector3(1.49,.018,.012),GOLD)
 	a.box(Vector3(X,.004,-5.04),Vector3(1.45,.012,.26),"a7aaa2")
 	a.finish()
 	refresh(game.state)
@@ -38,7 +45,7 @@ func build(c):
 func refresh(s):
 	visible=s.get("rear_kitchen",false) and s.level
 	seal.visible=!visible
-	leaf.position=Vector3(X+1.57*smoothstep(0.,1.,slide),0,-5.17)
+	leaf.position=Vector3(X+1.64*smoothstep(0.,1.,slide),0,-5.17)
 
 func near(p):
 	return p.distance_to(Vector2(X,-5.17))<1.53

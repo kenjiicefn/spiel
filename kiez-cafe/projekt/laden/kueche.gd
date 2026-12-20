@@ -70,12 +70,13 @@ func build(city):
 	for i in 16:
 		for j in 10:
 			shell.box(Vector3(-4.2+i*.253,.131+j*.256,-5.39),Vector3(.248,.249,.048),"38685f" if (i+j)%3 else "41736a")
-	for x in [-7.72,-6.79,-5.86]:
+	# Keep the entire lining outside the jamb, including the end strips.
+	for x in [-8.39,-7.46,-6.53]:
 		shell.box(Vector3(x,1.68,-5.128),Vector3(.87,2.95,.104),DARK)
 		for j in 9:
 			shell.box(Vector3(x-.36+.09*j,1.68,-5.201),Vector3(.057,2.91,.068),"996043")
 	for y in [.18,3.25]:
-		shell.box(Vector3(-7.23,y,-5.25),Vector3(2.81,.049,.107),BRASS)
+		shell.box(Vector3(-7.46,y,-5.25),Vector3(2.81,.049,.107),BRASS)
 	shell.finish()
 	var a=preload("res://kern/crafts.gd").new(room,true)
 	var m=preload("res://produkte/barista.gd").new(room)
