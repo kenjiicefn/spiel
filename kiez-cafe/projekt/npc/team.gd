@@ -132,6 +132,7 @@ func _ready():
 		Craft.new(bar).box(Vector3.ZERO, Vector3(0.27, 0.006, 0.018), "ffbc5a", Vector3.ZERO, true)
 
 func update(s, b, dt, w):
+	security(s,dt)
 	var city=get_parent()
 	if city.has_method("station_point"): line.transform=city.appliances.transform
 	routes.refresh(s,[],[])
@@ -347,3 +348,33 @@ func update_care(s,dt):
 		return
 	var handle=mop.transform*Vector3(.032,.815,-.18)
 	jule.pose_hand(Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(handle.x,handle.y,handle.z,1.))
+
+var guard
+func security(s,dt):
+	if !s.get("security",0):
+		if guard: guard.hide()
+		return
+	if !guard:
+		guard=Human.new()
+		add_child(guard)
+		guard.build(18)
+		guard.fabric.set_shader_parameter("coat",Color("273b52"))
+		var kit=Craft.new(guard,true)
+		kit.box(Vector3(.113,1.327,.166),Vector3(.073,.092,.014),"bf995d")
+		kit.box(Vector3(.113,1.33,.176),Vector3(.052,.064,.008),"19344a")
+		kit.box(Vector3(-.104,1.307,.17),Vector3(.076,.124,.036),"20252b")
+		for i in 5: kit.box(Vector3(-.104,1.28+.012*i,.19),Vector3(.055,.005,.006),"5c6062")
+		kit.rod(Vector3(-.126,1.35,.17),Vector3(-.126,1.45,.17),.01,"232324")
+		kit.ball(Vector3(-.084,1.351,.192),Vector3.ONE*.009,"91edaf",true)
+		kit.finish()
+	guard.show()
+	var alert=s.time<s.get("safety_until",-1.)
+	var at=Vector2(1.46,5.47)
+	for spot in [at,Vector2(-1.43,5.42),Vector2(.94,4.87)]:
+		if get_parent().allowed(spot):
+			at=spot
+			break
+	guard.position=Vector3(at.x,0,at.y)
+	guard.rotation.y=PI+.43*sin(s.time*.65) if !alert else PI+.27
+	guard.walk(dt,0.)
+	guard.pose_hand(Vector4(-.1,1.33,.225,1.) if alert else Vector4.ZERO)
