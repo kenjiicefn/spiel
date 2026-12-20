@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 50625563522,
+   "run_number": 333,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ae7b241f377b4e99b6b319f91028b6d40c8bbe5f",
+   "display_title": "Merge pull request #96 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T12:32:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50625562120,
+   "run_number": 332,
+   "head_branch": "team/ausbau",
+   "head_sha": "c559e53af81b8796e1167d1e63d9346cb78f648d",
+   "display_title": "Regale und Möbel passgenau drehen und platzieren",
+   "created_at": "2026-12-20T12:32:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50625559135,
+   "run_number": 331,
+   "head_branch": "team/ausbau",
+   "head_sha": "c559e53af81b8796e1167d1e63d9346cb78f648d",
+   "display_title": "Platzierungsfläche exakt markieren und blockierendes Möbel benennen",
+   "created_at": "2026-12-20T12:32:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50625480969,
    "run_number": 330,
    "head_branch": "team/kern",
@@ -61,12 +103,40 @@
    "head_sha": "1cfcd79484489aafb849fa4979d9f0b65ba640c4",
    "display_title": "Merge pull request #95 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T12:31:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17365602422,
+    "size_in_bytes": 45482831,
+    "expires_at": "2027-01-19T12:32:24Z",
+    "created_at": "2026-12-20T12:32:28Z"
+   }
+  },
+  {
+   "id": 50625458135,
+   "run_number": 328,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1cfcd79484489aafb849fa4979d9f0b65ba640c4",
+   "display_title": "Merge pull request #95 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T12:31:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17366280105,
+    "size_in_bytes": 45479587,
+    "expires_at": "2027-01-19T12:31:52Z",
+    "created_at": "2026-12-20T12:31:56Z"
+   }
   },
   {
    "id": 50625363424,
@@ -75,12 +145,40 @@
    "head_sha": "27116406dcccc15c50978ce4f72e3290d757dccd",
    "display_title": "Figuren mit körpernahen Schürzen, freier Mundpartie und begrenzter Reichweite",
    "created_at": "2026-12-20T12:30:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365234159,
+    "size_in_bytes": 45482142,
+    "expires_at": "2027-01-19T12:31:58Z",
+    "created_at": "2026-12-20T12:32:02Z"
+   }
+  },
+  {
+   "id": 50625363424,
+   "run_number": 327,
+   "head_branch": "team/npc",
+   "head_sha": "27116406dcccc15c50978ce4f72e3290d757dccd",
+   "display_title": "Figuren mit körpernahen Schürzen, freier Mundpartie und begrenzter Reichweite",
+   "created_at": "2026-12-20T12:30:26Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17366170576,
+    "size_in_bytes": 45481432,
+    "expires_at": "2027-01-19T12:31:11Z",
+    "created_at": "2026-12-20T12:31:14Z"
+   }
   },
   {
    "id": 50625357870,
@@ -641,49 +739,7 @@
     "expires_at": "2027-01-19T12:24:30Z",
     "created_at": "2026-12-20T12:24:35Z"
    }
-  },
-  {
-   "id": 50624676401,
-   "run_number": 306,
-   "head_branch": "team/npc",
-   "head_sha": "80bfbf9b327f35c8d34942a2f035b9ca0f0aed3d",
-   "display_title": "Tischauflagen für Anbau und Terrasse auf Tischhöhe verankern",
-   "created_at": "2026-12-20T12:23:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365387959,
-    "size_in_bytes": 45478418,
-    "expires_at": "2027-01-19T12:24:42Z",
-    "created_at": "2026-12-20T12:24:46Z"
-   }
-  },
-  {
-   "id": 50624572403,
-   "run_number": 305,
-   "head_branch": "team/npc",
-   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
-   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T12:22:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365332424,
-    "size_in_bytes": 45478291,
-    "expires_at": "2027-01-19T12:23:44Z",
-    "created_at": "2026-12-20T12:23:48Z"
-   }
   }
  ],
- "at": 1797769906472
+ "at": 1797769957488
 }
