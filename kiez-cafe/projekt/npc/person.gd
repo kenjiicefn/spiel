@@ -63,13 +63,37 @@ func build(i):
 	phase = i * 1.72
 	scale = Vector3(1.0 + 0.046 * (i % 4), 1.0 + 0.017 * (i % 5), 1.0)
 	g.shade(0, 0, 0.98, 0.69)
+# Track actual displacement instead of advancing the feet from a walking flag.
+var previous_ground=Vector2.INF
+var heading=0.
+var cadence=0.
 func walk(dt, speed):
-	motion = move_toward(motion, minf(1, speed), dt * 6)
-	phase += dt * lerpf(5.2,7.3,motion)
-	motion *= 1.0 - seated
-	fabric.set_shader_parameter("stride", Vector2(sin(phase), cos(phase)) * motion)
-	position.y += 0.008 + 0.019 * motion * pow(cos(phase),2)
-	rotation.z = .018 * motion * sin(phase)
+	var ground=Vector2(position.x,position.z)
+	var distance=ground.distance_to(previous_ground)
+	var reset=!previous_ground.is_finite() or distance>maxf(.95,dt*9.)
+	previous_ground=ground
+	var target=rotation.y
+	if reset:
+		heading=target
+		cadence=0.
+		motion=0.
+	else:
+		var delta=angle_difference(heading,target)
+		var turn=clampf(delta*(1.-exp(-14.*dt)),-6.8*dt,6.8*dt)
+		heading=wrapf(heading+turn,-PI,PI)
+	rotation.y=heading
+	var travel=0. if reset or dt<=0 or speed<=0 else distance
+	var rate=travel/maxf(.0001,dt)
+	cadence=lerpf(cadence,rate,1.-exp(-15.*dt))
+	var strength=clampf(.36+.38*cadence,.45,1.14) if rate>.018 else 0.
+	motion=move_toward(motion,strength,dt*5.5)*(1.-seated)
+	# One cycle is two steps. The planted foot moves opposite to travel.
+	var length=1.28*scale.y*clampf(.36+.38*rate,.45,1.14)
+	phase=fposmod(phase+TAU*minf(travel/length,dt*1.72),TAU)
+	fabric.set_shader_parameter("stride", Vector2(sin(phase), cos(phase))*motion)
+	position.y+=.004+.014*motion*pow(sin(phase),2)
+	rotation.z=.013*motion*cos(phase)
+	rotation.x=-.018*motion
 
 func sit(amount):
 	if seated != amount:

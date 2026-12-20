@@ -65,7 +65,7 @@ func solve(points, seated_end):
 				if not clear_line(smooth.back(),line[i]): smooth.append(line[i-1])
 			smooth.append(goal)
 			if seated_end: smooth.append(end)
-			return smooth
+			return fillets(smooth,seated_end)
 		for delta in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 			var next = cell + delta
 			if not parents.has(next) and open(next):
@@ -73,3 +73,30 @@ func solve(points, seated_end):
 				queue.append(next)
 	# Keep legacy routes for old saves with completely enclosed destinations.
 	return [] if service else points
+
+# Only round a bend if the entire curve stays inside the same walkable floor.
+func fillets(line,seated_end):
+	if line.size()<3: return line
+	var result=[line.front()]
+	for i in range(1,line.size()-1):
+		var pivot=line[i]
+		var incoming=pivot-line[i-1]
+		var outgoing=line[i+1]-pivot
+		var r=minf(.37,.32*minf(incoming.length(),outgoing.length()))
+		if r<.05 or (seated_end and i==line.size()-2):
+			result.append(pivot)
+			continue
+		var a=pivot-incoming.normalized()*r
+		var b=pivot+outgoing.normalized()*r
+		var curve=[a]
+		for k in range(1,6):
+			var t=k*.2
+			var q=a.lerp(pivot,t).lerp(pivot.lerp(b,t),t)
+			if !clear_line(curve.back(),q):
+				curve.clear()
+				break
+			curve.append(q)
+		if curve.is_empty(): result.append(pivot)
+		else: result.append_array(curve)
+	result.append(line.back())
+	return result
