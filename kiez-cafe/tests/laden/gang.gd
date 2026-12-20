@@ -22,7 +22,7 @@ func run():
 	var p=Vector2(-5.15,-2.5)
 	assert(!c.allowed(Vector2(-5.15,-15.58)))
 	assert(!c.allowed(Vector2(11.15,-5)))
-	for q in [Vector2(-5.15,-8.6),Vector2(-8.25,-8.6),Vector2(-8.25,-14.4),Vector2(-8.25,-12.1),Vector2(-.65,-12.1)]:
+	for q in [Vector2(-5.15,-8.6),Vector2(-8.25,-8.6),Vector2(-8.25,-14.4),Vector2(-8.25,-12.1),Vector2(-1.65,-12.1)]:
 		for i in 151:
 			var v=p.lerp(q,i/150.)
 			assert(c.allowed(v),str(v))

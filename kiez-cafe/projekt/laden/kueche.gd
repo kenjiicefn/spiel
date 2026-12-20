@@ -13,11 +13,13 @@ var annex=Node3D.new()
 func refresh(s):
 	annex.visible=s.level and s.get("rear_kitchen",false)
 	tiles.visible=!annex.visible
-	counter.position=Vector3(2.8,0,3.1) if annex.visible else Vector3.ZERO
+	counter.rotation.y=PI if annex.visible else 0.
+	counter.position=Vector3(19.52,0,4.14) if annex.visible else Vector3.ZERO
 	room.position=Vector3(-13.6,0,-10) if annex.visible else Vector3.ZERO
 
 func blocked(p):
-	return PASS.has_point(p-Vector2(room.position.x+counter.position.x,room.position.z+counter.position.z))
+	var local=(room.transform*counter.transform).affine_inverse()*Vector3(p.x,0,p.y)
+	return PASS.has_point(Vector2(local.x,local.z))
 
 func inside(p):
 	return annex.visible and p.x> -8.67 and p.x< -.34 and p.y< -5.49 and p.y> -14.67
@@ -49,6 +51,31 @@ func build(city):
 	var sign_text=city.signpost("HINTERKÜCHE",-5.15,3.02,-4.707,.178)
 	sign_text.reparent(annex,false)
 	shell.box(Vector3(-5.15,3.21,-4.708),Vector3(1.39,.012,.014),"ffebbb",Vector3.ZERO,true)
+	# Washable splashbacks, stainless skirting and a continuous service rail.
+	for side in [-1,1]:
+		var x=-4.5+side*4.38
+		shell.box(Vector3(x-side*.032,3.,-10),Vector3(.034,1.76,9.91),DARK)
+		for i in 20:
+			for j in 9:
+				shell.box(Vector3(x,.23+.22*j,-14.75+i*.5),Vector3(.055,.212,.492),["2e5a56","366661","40736a"][(i+j*2)%3])
+		for y in [.083,2.14,3.79]:
+			shell.box(Vector3(x-side*.057,y,-10),Vector3(.083,.066,9.96),BRASS if y>2 else "abb5b3")
+	for i in 18:
+		for j in 10:
+			shell.box(Vector3(-8.75+i*.5,.135+.255*j,-14.906),Vector3(.493,.247,.043),"39655e" if (i+j)%2 else "42736a")
+	for z in [-6.4,-9.6,-12.9]:
+		city.wing.light(annex,Vector3(-1.88,2.81,z))
+	# Inside lining hides the sliding door pocket and the old cafe plaster.
+	shell.box(Vector3(-2.2,2,-5.34),Vector3(4.32,3.98,.061),DARK)
+	for i in 16:
+		for j in 10:
+			shell.box(Vector3(-4.2+i*.253,.131+j*.256,-5.39),Vector3(.248,.249,.048),"38685f" if (i+j)%3 else "41736a")
+	for x in [-7.72,-6.79,-5.86]:
+		shell.box(Vector3(x,1.68,-5.128),Vector3(.87,2.95,.104),DARK)
+		for j in 9:
+			shell.box(Vector3(x-.36+.09*j,1.68,-5.201),Vector3(.057,2.91,.068),"996043")
+	for y in [.18,3.25]:
+		shell.box(Vector3(-7.23,y,-5.25),Vector3(2.81,.049,.107),BRASS)
 	shell.finish()
 	var a=preload("res://kern/crafts.gd").new(room,true)
 	var m=preload("res://produkte/barista.gd").new(room)
@@ -80,10 +107,10 @@ func build(city):
 	for x in [6.62,10.28]:
 		a.box(Vector3(x,2.46,-.22),Vector3(.1,2.9,.13),DARK)
 		for y in [1.14,2.29]: a.box(Vector3(x,y,-.22),Vector3(.115,.05,.15),BRASS)
-	a.box(Vector3(8.45,3.14,-.22),Vector3(3.76,1.54,.18),DARK)
+	a.box(Vector3(8.45,2.635,-.22),Vector3(3.76,.53,.18),DARK)
 	a.box(Vector3(8.45,2.36,-.22),Vector3(3.78,.045,.22),BRASS)
 	a.box(Vector3(8.45,2.33,-.22),Vector3(3.55,.018,.067),"ffdeb1",Vector3.ZERO,true)
-	var title=city.signpost("K Ü C H E    /    02",8.45,2.71,-.12,.19)
+	var title=city.signpost("M I L C H B A R",8.45,2.71,-.12,.19)
 	title.reparent(counter,false)
 	a.finish()
 	if ResourceLoader.exists(BAR):

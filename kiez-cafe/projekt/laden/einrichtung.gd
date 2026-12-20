@@ -16,20 +16,6 @@ static func counter(c):
 		c.box(x,.93,-1,.064,.023,.93,GOLD)
 		c.box(x,.065,-1,.063,.078,.93,BLACK)
 	c.box(-.4,.064,-.55,7.63,.085,.065,BLACK)
-	for j in range(2,15):
-		var x=-4.75+.61*j
-		for side in [-1,1]:
-			c.box(x+.262*side,.49,-3.993,.035,.782,.019,"30564c")
-			c.box(x,.49+side*.37,-3.993,.491,.039,.019,"30564c")
-			a.rod(Vector3(x+side*.082,.81,-4.01),Vector3(x+side*.082,.81,-3.96),.014,GOLD)
-		a.rod(Vector3(x-.103,.81,-3.958),Vector3(x+.103,.81,-3.958),.018,GOLD)
-	for x in [-3.12,3.14]:
-		for y in [2.,2.58]:
-			for side in [-1,1]:
-				var p=Vector3(x+side*.91,y-.043,-4.82)
-				a.box(p+Vector3(0,-.106,0),Vector3(.048,.236,.047),BLACK)
-				a.rod(p+Vector3(0,-.202,0),p+Vector3(0,0,.318),.024,GOLD)
-			c.box(x,y,-4.437,2.16,.014,.011,GOLD)
 	# Serving trays and nested paper cups at the pickup point.
 	m.casing(Vector3(.48,1.055,-1.06),Vector3(.85,.024,.469),.011,BLACK,.08)
 	for i in 43:
@@ -62,6 +48,24 @@ static func counter(c):
 		c.box(-2.39,y,-.654,2.246,.017,.024,GOLD)
 		for x in [-3.49,-1.29]:
 			c.box(x,y,-1,.036,.034,.661,GOLD)
+
+static func line(c):
+	var a=c.g
+	var m=c.detail
+	for j in range(2,15):
+		var x=-4.75+.61*j
+		for side in [-1,1]:
+			c.box(x+.262*side,.49,-3.993,.035,.782,.019,"30564c")
+			c.box(x,.49+side*.37,-3.993,.491,.039,.019,"30564c")
+			a.rod(Vector3(x+side*.082,.81,-4.01),Vector3(x+side*.082,.81,-3.96),.014,GOLD)
+		a.rod(Vector3(x-.103,.81,-3.958),Vector3(x+.103,.81,-3.958),.018,GOLD)
+	for x in [-3.12,3.14]:
+		for y in [2.,2.58]:
+			for side in [-1,1]:
+				var p=Vector3(x+side*.91,y-.043,-4.82)
+				a.box(p+Vector3(0,-.106,0),Vector3(.048,.236,.047),BLACK)
+				a.rod(p+Vector3(0,-.202,0),p+Vector3(0,0,.318),.024,GOLD)
+			c.box(x,y,-4.437,2.16,.014,.011,GOLD)
 	# Knock box, tamper and folded towels on the espresso worktop.
 	var base=Vector3(-3.84,1.016,-4.32)
 	m.casing(base+Vector3.UP*.009,Vector3(.674,.018,.438),.008,"283438",.04)

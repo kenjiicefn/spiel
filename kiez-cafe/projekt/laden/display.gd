@@ -54,9 +54,11 @@ func oven(c,h,j):
 				_: m.cake(p,g,id)
 		g.finish()
 
-func build(c):
+func oven_panel(c):
 	readout=c.signpost("",2.62,1.914,-3.78,.061,0,"ffdb99")
 	c.box(2.62,1.912,-3.82,1.26,.137,.063,"142022")
+
+func build(c):
 	Form.new(c).casing(Vector3(5.845,1.85,-8.51),Vector3(.104,1.79,2.46),.05,"172a2c",.3)
 	for y in [1.054,2.647]: c.box(5.77,y,-8.51,.025,.02,2.3,"e4ae66")
 	for z in [-9.646,-7.374]: c.box(5.77,1.85,z,.025,1.6,.02,"e4ae66")

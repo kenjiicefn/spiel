@@ -6,6 +6,7 @@ var leaf=Node3D.new()
 var game
 var slide=0.
 var seal=Node3D.new()
+var bricks=preload("res://kern/crafts.gd").new(seal,true)
 
 func build(c):
 	game=c.get_parent()
@@ -13,6 +14,7 @@ func build(c):
 	name="Kuechenpassage"
 	c.add_child(seal)
 	var Craft=preload("res://kern/crafts.gd")
+	bricks.finish()
 	Craft.new(seal).box(Vector3(X,1.36,-5),Vector3(1.7,2.72,.18),"9c8270")
 	add_child(leaf)
 	var a=Craft.new(leaf,true)
@@ -69,6 +71,8 @@ func toggle(p):
 	if !visible or !near(p): return
 	var opened=game.state.get("kitchen_open",false)
 	if opened:
+		for worker in game.team.staff:
+			if worker.visible and absf(worker.position.x-X)<.93 and absf(worker.position.z+5.17)<.52: return
 		for pose in game.poses.values()+[[game.pos]]:
 			if abs(pose[0].x-X)<.93 and abs(pose[0].y+5.17)<.42: return
 	game.state.kitchen_open=!opened
