@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50659294738,
+   "run_number": 554,
+   "head_branch": "team/ausbau",
+   "head_sha": "6dbb60169a8869ac326f0d92ffd5f4ed28a67a42",
+   "display_title": "Baumodus für Mitspieler mit Baurecht und Gerätewechsel",
+   "created_at": "2026-12-20T17:51:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50659289167,
+   "run_number": 553,
+   "head_branch": "team/ausbau",
+   "head_sha": "6dbb60169a8869ac326f0d92ffd5f4ed28a67a42",
+   "display_title": "Baumodus für Mitspieler mit Baurecht und Gerätewechsel",
+   "created_at": "2026-12-20T17:51:41Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50659255910,
    "run_number": 552,
    "head_branch": "cafe-weiterentwicklung",
@@ -75,12 +103,42 @@
    "head_sha": "984c9814bef2f2ca9279178d01fe96d4dd195ecf",
    "display_title": "Merge pull request #151 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T17:50:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.144",
+   "combined": true,
+   "file": {
+    "id": 17379930235,
+    "size_in_bytes": 45603017,
+    "expires_at": "2027-01-19T17:51:28Z",
+    "created_at": "2026-12-20T17:51:32Z"
+   }
+  },
+  {
+   "id": 50659143566,
+   "run_number": 549,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "984c9814bef2f2ca9279178d01fe96d4dd195ecf",
+   "display_title": "Merge pull request #151 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T17:50:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.144",
+   "combined": false,
+   "file": {
+    "id": 17379746273,
+    "size_in_bytes": 45602402,
+    "expires_at": "2027-01-19T17:51:00Z",
+    "created_at": "2026-12-20T17:51:03Z"
+   }
   },
   {
    "id": 50659094213,
@@ -583,73 +641,7 @@
     "expires_at": "2027-01-19T17:44:19Z",
     "created_at": "2026-12-20T17:44:22Z"
    }
-  },
-  {
-   "id": 50658435285,
-   "run_number": 530,
-   "head_branch": "team/produkte",
-   "head_sha": "bfc6e075524657a25ef186ccf660c2edf43706ea",
-   "display_title": "Tiefkühlauszug am Grill mit eigener Front und Lüftung",
-   "created_at": "2026-12-20T17:43:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.125",
-   "combined": true,
-   "file": {
-    "id": 17379950202,
-    "size_in_bytes": 45597510,
-    "expires_at": "2027-01-19T17:44:44Z",
-    "created_at": "2026-12-20T17:44:47Z"
-   }
-  },
-  {
-   "id": 50658381521,
-   "run_number": 529,
-   "head_branch": "team/interface",
-   "head_sha": "701a352974b168dd196cd01e8a59a72b9d13c690",
-   "display_title": "Zwölf Spielstände, Löschen und Teamrechte",
-   "created_at": "2026-12-20T17:43:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.124",
-   "combined": true,
-   "file": {
-    "id": 17379007760,
-    "size_in_bytes": 45597067,
-    "expires_at": "2027-01-19T17:44:09Z",
-    "created_at": "2026-12-20T17:44:12Z"
-   }
-  },
-  {
-   "id": 50658381521,
-   "run_number": 529,
-   "head_branch": "team/interface",
-   "head_sha": "701a352974b168dd196cd01e8a59a72b9d13c690",
-   "display_title": "Zwölf Spielstände, Löschen und Teamrechte",
-   "created_at": "2026-12-20T17:43:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.124",
-   "combined": false,
-   "file": {
-    "id": 17378244063,
-    "size_in_bytes": 45596622,
-    "expires_at": "2027-01-19T17:43:55Z",
-    "created_at": "2026-12-20T17:44:00Z"
-   }
   }
  ],
- "at": 1797789095192
+ "at": 1797789111283
 }
