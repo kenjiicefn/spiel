@@ -33,12 +33,40 @@
    "head_sha": "0776d481286681401033d5a258149b4ce3bb0f1e",
    "display_title": "Beförderung und Vertragsverwaltung im Schichtplan",
    "created_at": "2026-12-20T12:00:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364696276,
+    "size_in_bytes": 45474173,
+    "expires_at": "2027-01-19T12:02:12Z",
+    "created_at": "2026-12-20T12:02:15Z"
+   }
+  },
+  {
+   "id": 50622279356,
+   "run_number": 292,
+   "head_branch": "team/interface",
+   "head_sha": "0776d481286681401033d5a258149b4ce3bb0f1e",
+   "display_title": "Beförderung und Vertragsverwaltung im Schichtplan",
+   "created_at": "2026-12-20T12:00:29Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364990546,
+    "size_in_bytes": 45470835,
+    "expires_at": "2027-01-19T12:01:19Z",
+    "created_at": "2026-12-20T12:01:23Z"
+   }
   },
   {
    "id": 50622269262,
@@ -131,12 +159,40 @@
    "head_sha": "f2e02895015e5a63a39eae944416efc7f263bdcd",
    "display_title": "3D-Ablagen am Küchenpass und keine doppelten Teller",
    "created_at": "2026-12-20T12:00:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364427300,
+    "size_in_bytes": 45474168,
+    "expires_at": "2027-01-19T12:02:05Z",
+    "created_at": "2026-12-20T12:02:09Z"
+   }
+  },
+  {
+   "id": 50622255591,
+   "run_number": 288,
+   "head_branch": "team/kern",
+   "head_sha": "f2e02895015e5a63a39eae944416efc7f263bdcd",
+   "display_title": "3D-Ablagen am Küchenpass und keine doppelten Teller",
+   "created_at": "2026-12-20T12:00:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364746841,
+    "size_in_bytes": 45470441,
+    "expires_at": "2027-01-19T12:00:55Z",
+    "created_at": "2026-12-20T12:00:59Z"
+   }
   },
   {
    "id": 50622245567,
@@ -613,28 +669,7 @@
     "expires_at": "2027-01-19T11:55:00Z",
     "created_at": "2026-12-20T11:55:04Z"
    }
-  },
-  {
-   "id": 50621678013,
-   "run_number": 268,
-   "head_branch": "team/ausbau",
-   "head_sha": "090fbdc303d8f5acb9ea9cb80f9cf262b1556297",
-   "display_title": "Leseküche, Lagerhalle, Team-WC, Robert-Dock und Scanner",
-   "created_at": "2026-12-20T11:54:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364770740,
-    "size_in_bytes": 45466391,
-    "expires_at": "2027-01-19T11:55:08Z",
-    "created_at": "2026-12-20T11:55:12Z"
-   }
   }
  ],
- "at": 1797768110655
+ "at": 1797768145119
 }
