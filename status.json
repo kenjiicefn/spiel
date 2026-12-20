@@ -27,12 +27,12 @@
  ],
  "runs": [
   {
-   "id": 50638413627,
-   "run_number": 396,
-   "head_branch": "team/spielsystem",
-   "head_sha": "dc6f3b6f97a050f38d8d99155a3fb1ea991b1c22",
-   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:36:52Z",
+   "id": 50638544259,
+   "run_number": 398,
+   "head_branch": "team/interface",
+   "head_sha": "242d28209688f0bff70c9939d2d76c9714fa935f",
+   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
+   "created_at": "2026-12-20T14:38:05Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
@@ -41,18 +41,81 @@
    "common": false
   },
   {
-   "id": 50638409796,
-   "run_number": 395,
-   "head_branch": "team/spielsystem",
-   "head_sha": "dc6f3b6f97a050f38d8d99155a3fb1ea991b1c22",
-   "display_title": "Stammgäste mit persönlichen Vorlieben und drei Treueprämien je Gast",
-   "created_at": "2026-12-20T14:36:50Z",
+   "id": 50638539616,
+   "run_number": 397,
+   "head_branch": "team/interface",
+   "head_sha": "242d28209688f0bff70c9939d2d76c9714fa935f",
+   "display_title": "Stammgastkarten mit 3D-Porträts, Lieblingsprodukten und Treuestempeln",
+   "created_at": "2026-12-20T14:38:02Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 50638413627,
+   "run_number": 396,
+   "head_branch": "team/spielsystem",
+   "head_sha": "dc6f3b6f97a050f38d8d99155a3fb1ea991b1c22",
+   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
+   "created_at": "2026-12-20T14:36:52Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17371575137,
+    "size_in_bytes": 45516171,
+    "expires_at": "2027-01-19T14:38:06Z",
+    "created_at": "2026-12-20T14:38:10Z"
+   }
+  },
+  {
+   "id": 50638413627,
+   "run_number": 396,
+   "head_branch": "team/spielsystem",
+   "head_sha": "dc6f3b6f97a050f38d8d99155a3fb1ea991b1c22",
+   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
+   "created_at": "2026-12-20T14:36:52Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17371361235,
+    "size_in_bytes": 45494809,
+    "expires_at": "2027-01-19T14:37:30Z",
+    "created_at": "2026-12-20T14:37:33Z"
+   }
+  },
+  {
+   "id": 50638409796,
+   "run_number": 395,
+   "head_branch": "team/spielsystem",
+   "head_sha": "dc6f3b6f97a050f38d8d99155a3fb1ea991b1c22",
+   "display_title": "Stammgäste mit persönlichen Vorlieben und drei Treueprämien je Gast",
+   "created_at": "2026-12-20T14:36:50Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17371266246,
+    "size_in_bytes": 45516172,
+    "expires_at": "2027-01-19T14:37:51Z",
+    "created_at": "2026-12-20T14:37:54Z"
+   }
   },
   {
    "id": 50638224428,
@@ -662,28 +725,7 @@
     "expires_at": "2027-01-19T14:17:42Z",
     "created_at": "2026-12-20T14:17:46Z"
    }
-  },
-  {
-   "id": 50636223684,
-   "run_number": 375,
-   "head_branch": "team/stadt",
-   "head_sha": "c07b89488f255144f475477c286bb5ffa7f07bc2",
-   "display_title": "Wohnstudio im Depot und beleuchtete Abholschilder in den Fachgeschäften",
-   "created_at": "2026-12-20T14:16:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370705226,
-    "size_in_bytes": 45494834,
-    "expires_at": "2027-01-19T14:17:22Z",
-    "created_at": "2026-12-20T14:17:25Z"
-   }
   }
  ],
- "at": 1797777434519
+ "at": 1797777496416
 }
