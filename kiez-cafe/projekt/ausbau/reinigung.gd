@@ -5,7 +5,8 @@ const Progress=preload("res://ausbau/progress.gd")
 const NAMES=["Besen","Staubsauger","Saugroboter"]
 const COST=[15,145,780]
 const LEVEL=[1,6,16]
-const HOME=Vector2(3.13,-1.96)
+const HOME=Vector2(5.53,-10.65)
+const SMALL_DEPOT=Vector2(4.48,-9.48)
 var station=Node3D.new()
 var charging=Node3D.new()
 var navigation=preload("res://npc/wege.gd").new()
@@ -62,7 +63,7 @@ func _ready():
 		c.finish()
 	add_child(station)
 	station.position=Vector3(HOME.x,0,HOME.y)
-	station.rotation.y=PI
+	station.rotation.y=-PI/2
 	station.hide()
 	var frame=preload("res://produkte/barista.gd").new(station)
 	frame.casing(Vector3(0,.009,.012),Vector3(.456,.018,.55),.008,"273033",.23)
@@ -145,19 +146,19 @@ func scatter(s):
 		s.crumbs.append(p)
 		break
 
-func drive(s,dt):
-	var p=s.get("bot_pos",HOME)
-	var goal=HOME if s.crumbs.is_empty() else s.crumbs[0]
+func drive(s,dt,home):
+	var p=s.get("bot_pos",home)
+	var goal=home if s.crumbs.is_empty() else s.crumbs[0]
 	var paths=navigation
 	paths.refresh(s,game.guests.TABLES,game.guests.angles)
-	if !s.has("bot_pos"): s.bot_pos=HOME
-	if p.is_equal_approx(HOME) and goal==HOME:
-		destination=HOME
+	if !s.has("bot_pos"): s.bot_pos=home
+	if p.is_equal_approx(home) and goal==home:
+		destination=home
 		route=[]
 		return
 	if destination!=goal or layout!=paths.layout or !game.city.allowed(p):
 		if !game.city.allowed(p):
-			p=HOME
+			p=home
 			s.bot_pos=p
 		destination=goal
 		layout=paths.layout
@@ -166,7 +167,7 @@ func drive(s,dt):
 		s.crumbs.erase(goal)
 		return
 	if route.is_empty():
-		if goal!=HOME:
+		if goal!=home:
 			s.crumbs.erase(goal)
 			destination=Vector2.INF
 		return
@@ -186,11 +187,14 @@ func _process(dt):
 	show()
 	var s=game.state
 	var grade=s.get("cleaner",0)
+	var home=HOME if s.projects[0] else SMALL_DEPOT
+	station.position=Vector3(home.x,0,home.y)
+	station.rotation.y=-PI/2 if s.projects[0] else 0.
 	if game.host:
 		s.merge({"crumbs":[],"last_dirty_sale":s.sold})
 		if s.sold>s.last_dirty_sale and s.sold%4==1 and s.crumbs.size()<5: scatter(s)
 		s.last_dirty_sale=s.sold
-		if grade==3 and game.page=="": drive(s,dt)
+		if grade==3 and game.page=="": drive(s,dt,home)
 	var spots=s.get("crumbs",[])
 	prompt.hide()
 	if game.page=="" and !game.build.active and !game.lesson.active:
@@ -205,14 +209,14 @@ func _process(dt):
 	for i in piles.size():
 		piles[i].visible=i<spots.size()
 		if piles[i].visible: piles[i].position=Vector3(spots[i].x,0,spots[i].y)
-	var p=s.get("bot_pos",HOME)
+	var p=s.get("bot_pos",home)
 	bot.visible=grade==3
 	station.visible=grade==3
-	charging.visible=p.distance_to(HOME)<.028
+	charging.visible=p.distance_to(home)<.028
 	var movement=p-Vector2(bot.position.x,bot.position.z)
-	if charging.visible: bot.rotation.y=PI
+	if charging.visible: bot.rotation.y=station.rotation.y
 	elif movement.length()>.001: bot.rotation.y=atan2(movement.x,movement.y)
-	bot.position=Vector3(p.x,.018*(1.-smoothstep(.15,.43,p.distance_to(HOME))),p.y)
+	bot.position=Vector3(p.x,.018*(1.-smoothstep(.15,.43,p.distance_to(home))),p.y)
 	stroke=maxf(0.,stroke-dt)
 	tool.visible=stroke>0
 	tool.rotation.y=sin(stroke*12.)*.65
