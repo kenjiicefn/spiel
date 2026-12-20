@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50618848362,
+   "run_number": 221,
+   "head_branch": "team/spielsystem",
+   "head_sha": "01e0a03bae6c7aeda2029e43441cbf8ef288418d",
+   "display_title": "Betrieb · Geduld, Lieferanten, Frische, Tageskosten und Investitionen",
+   "created_at": "2026-12-20T11:24:37Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50618840739,
+   "run_number": 220,
+   "head_branch": "team/spielsystem",
+   "head_sha": "01e0a03bae6c7aeda2029e43441cbf8ef288418d",
+   "display_title": "Betrieb · Geduld, Lieferanten, Frische, Tageskosten und Investitionen",
+   "created_at": "2026-12-20T11:24:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50616190688,
    "run_number": 219,
    "head_branch": "cafe-weiterentwicklung",
@@ -732,49 +760,7 @@
     "expires_at": "2027-01-19T10:37:59Z",
     "created_at": "2026-12-20T10:38:02Z"
    }
-  },
-  {
-   "id": 50613495195,
-   "run_number": 198,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4cdb453947492cb0d5000829a90cd5fabc2b161f",
-   "display_title": "Merge pull request #59 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T10:29:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17360997129,
-    "size_in_bytes": 45411024,
-    "expires_at": "2027-01-19T10:30:28Z",
-    "created_at": "2026-12-20T10:30:32Z"
-   }
-  },
-  {
-   "id": 50613495195,
-   "run_number": 198,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4cdb453947492cb0d5000829a90cd5fabc2b161f",
-   "display_title": "Merge pull request #59 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T10:29:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17360753087,
-    "size_in_bytes": 45410582,
-    "expires_at": "2027-01-19T10:29:58Z",
-    "created_at": "2026-12-20T10:30:02Z"
-   }
   }
  ],
- "at": 1797764318914
+ "at": 1797765886520
 }
