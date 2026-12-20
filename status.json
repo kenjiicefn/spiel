@@ -33,12 +33,42 @@
    "head_sha": "b1889917987cd106f4a84dfa62e14b01399eedc5",
    "display_title": "Café-PC mit Vorratstabelle, Teamprofilen, Kampagnen und Stadtprojekten",
    "created_at": "2026-12-20T16:34:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.80",
+   "combined": true,
+   "file": {
+    "id": 17376710600,
+    "size_in_bytes": 45566856,
+    "expires_at": "2027-01-19T16:36:15Z",
+    "created_at": "2026-12-20T16:36:19Z"
+   }
+  },
+  {
+   "id": 50651093810,
+   "run_number": 485,
+   "head_branch": "team/interface",
+   "head_sha": "b1889917987cd106f4a84dfa62e14b01399eedc5",
+   "display_title": "Café-PC mit Vorratstabelle, Teamprofilen, Kampagnen und Stadtprojekten",
+   "created_at": "2026-12-20T16:34:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.80",
+   "combined": false,
+   "file": {
+    "id": 17375923455,
+    "size_in_bytes": 45561106,
+    "expires_at": "2027-01-19T16:35:47Z",
+    "created_at": "2026-12-20T16:35:51Z"
+   }
   },
   {
    "id": 50651088653,
@@ -47,12 +77,20 @@
    "head_sha": "b1889917987cd106f4a84dfa62e14b01399eedc5",
    "display_title": "Vorher und nachher · 18 Büroansichten bei 720p und 1080p",
    "created_at": "2026-12-20T16:34:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.79",
+   "combined": true,
+   "file": {
+    "id": 17376690275,
+    "size_in_bytes": 45566856,
+    "expires_at": "2027-01-19T16:36:05Z",
+    "created_at": "2026-12-20T16:36:09Z"
+   }
   },
   {
    "id": 50650866892,
@@ -557,29 +595,7 @@
     "expires_at": "2027-01-19T15:44:49Z",
     "created_at": "2026-12-20T15:44:53Z"
    }
-  },
-  {
-   "id": 50645614503,
-   "run_number": 464,
-   "head_branch": "team/kern",
-   "head_sha": "05dc6d221f2c29578d6fc598d9b914b23a4a4f55",
-   "display_title": "Warenkorbtest auf aktualisierten Käsepreis abstimmen",
-   "created_at": "2026-12-20T15:44:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.59",
-   "combined": true,
-   "file": {
-    "id": 17373677479,
-    "size_in_bytes": 45552253,
-    "expires_at": "2027-01-19T15:44:57Z",
-    "created_at": "2026-12-20T15:45:00Z"
-   }
   }
  ],
- "at": 1797784522044
+ "at": 1797784586177
 }
