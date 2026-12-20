@@ -33,12 +33,40 @@
    "head_sha": "0c770b8c93a8455b52206f124db6ffbd71a757b4",
    "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
    "created_at": "2026-12-20T14:21:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17369924541,
+    "size_in_bytes": 45502764,
+    "expires_at": "2027-01-19T14:23:15Z",
+    "created_at": "2026-12-20T14:23:19Z"
+   }
+  },
+  {
+   "id": 50636821490,
+   "run_number": 380,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0c770b8c93a8455b52206f124db6ffbd71a757b4",
+   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
+   "created_at": "2026-12-20T14:21:56Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17370935125,
+    "size_in_bytes": 45488202,
+    "expires_at": "2027-01-19T14:22:31Z",
+    "created_at": "2026-12-20T14:22:34Z"
+   }
   },
   {
    "id": 50636801696,
@@ -671,5 +699,5 @@
    }
   }
  ],
- "at": 1797776592180
+ "at": 1797776606198
 }
