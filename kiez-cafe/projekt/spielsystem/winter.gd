@@ -156,6 +156,10 @@ static func process_order(s,lane,tier):
 			w.stage[lane]=1
 			w.due[lane]=s.time+5.-tier*.55
 			if lane>0 and w.orders[lane] not in [5,6,7,14]:
+				# One kitchen pass serves both upstairs tills. Store tickets in the save.
+				if !w.has("lift"): w.lift=[]
+				if w.lift.is_empty(): w.lift_tick=s.time
+				w.lift.append([lane,w.orders[lane],w.due[lane],0])
 				w.due[lane]+=10.
 			return "In Arbeit"
 		1: return "Noch in Arbeit"
@@ -185,10 +189,41 @@ static func delay(w,lane,role,tier):
 	var cycle=(w.sold*3+lane*7+role*13)%20
 	return 2. if cycle<5-tier else 0.
 
-static func advance(s):
+static func lift_step(g,s,dt):
+	var w=s.get("winter",{})
+	if !s.open or w.get("lift",[]).is_empty(): return
+	var ticket=w.lift.front()
+	var lane=ticket[0]
+	if w.orders[lane]!=ticket[1] or w.stage[lane]!=1:
+		w.lift.pop_front()
+		return
+	var pickup=Vector2(1.71,-7.93)
+	var drop=Vector2(1.71,-5.98)
+	var pos=w.get("porter",pickup)
+	var target=drop if ticket[3]==1 else pickup
+	var step=pos.move_toward(target,dt*1.14)
+	if !g or g.team.routes.clear_line(pos,step):
+		w.porter=step
+	elif !pos.is_equal_approx(target):
+		var path=g.team.routes.path([pos,target])
+		if path.size()>1:
+			var next=pos.move_toward(path[1],dt*1.14)
+			if g.team.routes.clear_line(pos,next): w.porter=next
+	if !w.get("porter",pos).is_equal_approx(target): return
+	if ticket[3]==0 and s.time>=ticket[2]:
+		ticket[3]=1
+	elif ticket[3]==1:
+		w.due[lane]=s.time+3.
+		w.lift.pop_front()
+
+static func advance(s,g=null):
 	if !s.open or !s.has("winter"): return
 	var w=s.winter
 	if w.recipes==0: return
+	if !w.get("lift",[]).is_empty():
+		var elapsed=maxf(0.,s.time-w.get("lift_tick",s.time))
+		w.lift_tick=s.time
+		lift_step(g,s,elapsed)
 	var busy=[0,0,0,0]
 	for lane in 3:
 		if lane>0 and !has(w,5+lane): continue
@@ -201,6 +236,9 @@ static func advance(s):
 					w.orders[lane]=j
 					w.due[lane]=s.time+5.
 					break
+			continue
+		if w.stage[lane]==1 and w.get("lift",[]).any(func(job): return job[0]==lane):
+			w.due[lane]=maxf(w.due[lane],s.time+3.1)
 			continue
 		if w.stage[lane]==1 and s.time>=w.due[lane]:
 			w.stage[lane]=2

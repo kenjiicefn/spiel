@@ -39,5 +39,21 @@ func run():
 	assert(!g.biz.security_event(s,2,[2]))
 	assert(!g.biz.security_event(s,2,[2]))
 	assert(s.safety_stats[0]==1 and s.stock[2]==4)
+	s.minute=810
+	s.open=true
+	g.order(463)
+	var wage=s.payroll
+	g.biz.guard_step(s,60.)
+	assert(s.guard_active and s.payroll==wage+1)
+	s.minute=900
+	g.biz.guard_step(s,60.)
+	assert(!s.guard_active and s.payroll==wage+1)
+	g.order(464)
+	assert(s.guard_active and s.guard_check==s.day)
+	var count=s.guard_log.size()
+	g.biz.guard_step(s,.1)
+	assert(s.guard_log.size()==count)
+	g.order(465)
+	assert(!s.guard_active)
 	print("SICHERHEIT OK")
 	quit()

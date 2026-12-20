@@ -274,6 +274,38 @@ func next_guest(s):
 	District.route(s)
 
 # One opportunity per visit. Never deduct missing revenue from the till.
+func log_guard(s,report):
+	var log=s.get("guard_log",[])
+	log.push_front("Tag %d  ·  %02d:%02d   %s"%[s.day,int(s.minute)/60,int(s.minute)%60,report])
+	s.guard_log=log.slice(0,8)
+	s.guard_reports=s.get("guard_reports",0)+1
+	s.safety_news=report
+
+func guard_step(s,dt):
+	var shift=s.get("guard_shift",0)
+	var scheduled=shift==0 or (shift==1 and s.minute<840) or (shift==2 and s.minute>=840)
+	s.guard_active=s.get("security",0)>0 and s.open and scheduled and s.minute<1200
+	if !s.guard_active: return
+	var worked=s.get("guard_work",0.)+dt
+	var due=int(worked/60.)
+	if due>0:
+		if s.money<due:
+			s.guard_active=false
+			if !s.get("guard_unpaid",false): log_guard(s,"Dienst pausiert · Guthaben fehlt")
+			s.guard_unpaid=true
+			return
+		s.guard_unpaid=false
+		s.money-=due
+		s.payroll+=due
+		s.guard_wages=s.get("guard_wages",0)+due
+		worked-=60.*due
+	s.guard_work=worked
+	# One stockroom check per afternoon. Never attribute a discrepancy to a person.
+	if s.minute>=900 and s.get("guard_check",-1)!=s.day:
+		s.guard_check=s.day
+		s.safety_until=s.time+4.
+		log_guard(s,"Lager · Türsignal geprüft, Fehlalarm" if s.day%3==0 else "Lager · Kontrollgang abgeschlossen")
+
 func security_event(s,kind,items):
 	var g=game.get_ref()
 	if !g.host or g.lesson.active or !s.open or Progress.rank(s)<12: return false
@@ -284,9 +316,9 @@ func security_event(s,kind,items):
 	if !s.has("safety_stats"): s.safety_stats=[0,0,0]
 	s.safety_visit=visit
 	s.safety_until=s.time+4.
-	if s.get("security",0)>=kind:
+	if s.get("security",0)>=kind and s.get("guard_active",true):
 		s.safety_stats[0]+=1
-		s.safety_news="Alex hat "+("einen Diebstahl" if kind==1 else "eine unbezahlte Bestellung")+" verhindert."
+		log_guard(s,"Ausgabe · Abholung in Ruhe geklärt" if kind==1 else "Kasse · Zahlung nach Rückfrage bestätigt")
 		g.message(s.safety_news)
 		return false
 	var value=g.offer()
@@ -295,7 +327,7 @@ func security_event(s,kind,items):
 		if id<2: Service.consume(s,id,1)
 		else: s.selects[id]=maxi(0,s.selects[id]-1)
 	s.safety_stats[kind]+=1 if kind==1 else value
-	s.safety_news=("Gestohlen   ·   "+g.FOOD[items[0]]) if kind==1 else ("Gast ohne Zahlung gegangen   ·   %d € entgangen"%value)
+	log_guard(s,("Ausgabe · Bestand fehlt: "+g.FOOD[items[0]]) if kind==1 else ("Kasse · %d € offen"%value))
 	abandon(g,s,true)
 	g.message(s.safety_news)
 	return true
@@ -334,6 +366,11 @@ func needs_help(s):
 
 func action(s, i, actor = 1):
 	if i>=470: return District.action(game.get_ref(),s,i,actor)
+	if i in [462,463,464,465]:
+		if actor!=1 or !s.get("security",0): return "Nur mit Sicherheitsdienst im Hostbüro"
+		s.guard_shift=i-462
+		guard_step(s,0.)
+		return "Dienstplan gespeichert"
 	if i in [460,461]:
 		var tier=i-460
 		if actor!=1 or s.get("security",0)!=tier: return "Nur im Hostbüro verfügbar"
@@ -342,6 +379,7 @@ func action(s, i, actor = 1):
 		if s.money<price: return "Guthaben zu niedrig"
 		charge(s,price)
 		s.security=tier+1
+		guard_step(s,0.)
 		return ["Ladenschutz aktiv","Kassenschutz aktiv"][tier]
 	if i>=400 and i<456: return M.action(game.get_ref(),s,i,actor)
 	if i>=300 and i<393: return preload("res://spielsystem/winter.gd").action(s,i,actor)
@@ -475,9 +513,59 @@ func action(s, i, actor = 1):
 		s[upgrade[4]] = true
 		return upgrade[1] + " eingerichtet"
 	return "Unbekannte Aktion"
+# Separate take-away receipts never advance the main queue's rotating guest ID.
+func express_sale(s,number,peer):
+	var g=game.get_ref()
+	var queue=s.get("express",[])
+	if !g.host or !s.open or !(s.get("interior",0)&1) or queue.is_empty() or queue[0][0]!=number:
+		return "Bon B bereits abgeschlossen"
+	var id=queue[0][1]
+	if s.time<queue[0][2]: return "Gast noch unterwegs"
+	if peer==0:
+		if !s.get("express_staff",false) or g.pass_desk.available(s,id)<=g.basket().count(id): return ""
+	elif s.hands.get(peer,-1)!=id: return "Bitte "+g.FOOD[id]+" an Kasse B abgeben"
+	if s.stock[id]<1: return "Kein Bestand"
+	queue.pop_front()
+	if !queue.is_empty(): queue[0][2]=maxf(queue[0][2],s.time+1.)
+	if peer: s.hands.erase(peer)
+	else: wage(s,2,1)
+	var amount=income(s,id)
+	s.stock[id]-=1
+	if id<2: Service.consume(s,id,1)
+	else: s.selects[id]=maxi(0,s.selects[id]-1)
+	if id>=4: s.special_sales[id-4]+=1
+	s.money+=amount
+	s.sales+=amount
+	s.card+=amount
+	s.express_sold=s.get("express_sold",0)+1
+	s.xp_credit+=1
+	return "Kasse B · %s · +%d €"%[g.FOOD[id],amount]
+
+func express_step(s):
+	var g=game.get_ref()
+	if !s.open or !(s.get("interior",0)&1):
+		if s.has("express"): s.express.clear()
+		return
+	if !s.has("express"): s.express=[]
+	var queue=s.express
+	if queue.is_empty() and g.Lounge.second_till(s): return
+	s.express_staff=s.crew[2]==1 and s.duty[2] and (s.winter.staff[2]&~s.winter.rest[2])!=0
+	if queue.size()<2 and s.time>=s.get("express_next",0.):
+		s.express_serial=s.get("express_serial",0)+1
+		var choices=RangeShop.available(s)
+		queue.append([s.express_serial,choices.pick_random(),s.time+6.])
+		s.express_next=s.time+maxf(8.,14.*District.demand(s))
+	if queue.is_empty(): return
+	var age=s.time-queue[0][2]
+	if age>45.:
+		queue.pop_front()
+	elif age>=3. and s.express_staff: express_sale(s,queue[0][0],0)
+
 func advance(s, dt):
+	express_step(s)
+	guard_step(s,dt)
 	preload("res://spielsystem/tischruhe.gd").check(game.get_ref(),s)
-	preload("res://spielsystem/winter.gd").advance(s)
+	preload("res://spielsystem/winter.gd").advance(s,game.get_ref())
 	var g = game.get_ref()
 	var w = g.wanted()
 	if s.minute<1200.:
