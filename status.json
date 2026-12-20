@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50685738204,
+   "run_number": 684,
+   "head_branch": "team/kern",
+   "head_sha": "ef84e00b3c2b5eb178db4d6c06045d4bb3fa93e9",
+   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
+   "created_at": "2026-12-20T22:01:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50685733922,
+   "run_number": 683,
+   "head_branch": "team/kern",
+   "head_sha": "ef84e00b3c2b5eb178db4d6c06045d4bb3fa93e9",
+   "display_title": "Scanner separat freigeben, Büro und Kameras im Koop bedienen",
+   "created_at": "2026-12-20T22:01:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50685731838,
    "run_number": 682,
    "head_branch": "team/interface",
    "head_sha": "da9238b1ba50b2b8a4470769fbf7f6ed9226e040",
    "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
    "created_at": "2026-12-20T22:01:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "da9238b1ba50b2b8a4470769fbf7f6ed9226e040",
    "display_title": "Marktnavigation und einzelne Scannerfreigabe im Pausenmenü",
    "created_at": "2026-12-20T22:01:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +89,7 @@
    "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
    "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
    "created_at": "2026-12-20T22:01:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +103,7 @@
    "head_sha": "ddaa644263e32ccb60a759b97f6137a1f8d1d0ab",
    "display_title": "Scannerzugriff, versetzte Pflanzen und eingerichtete Admin-Galerie",
    "created_at": "2026-12-20T22:01:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -667,5 +695,5 @@
    "common": false
   }
  ],
- "at": 1797804077886
+ "at": 1797804093431
 }
