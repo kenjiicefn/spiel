@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50636821490,
+   "run_number": 380,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0c770b8c93a8455b52206f124db6ffbd71a757b4",
+   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
+   "created_at": "2026-12-20T14:21:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50636801696,
    "run_number": 379,
    "head_branch": "team/spielsystem",
@@ -47,7 +61,7 @@
    "head_sha": "a2d46ec4a5801172151fceee8de93c42f91aaab7",
    "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
    "created_at": "2026-12-20T14:21:43Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -615,5 +629,5 @@
    }
   }
  ],
- "at": 1797776515420
+ "at": 1797776530017
 }
