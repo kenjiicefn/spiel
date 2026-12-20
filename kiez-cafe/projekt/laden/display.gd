@@ -71,11 +71,28 @@ func build(c):
 	empty.position=Vector3(3.32,.27,-6)
 	preload("res://laden/interior.gd").carton(Craft.new(empty),Vector3.ZERO)
 	trash=c.signpost("",3.32,.69,-6,.069,-PI/2)
-	c.box(-4.65,.55,6.85,1.36,.98,.79,"204b44")
-	c.box(-4.65,1.07,6.85,1.44,.095,.85,"246e66")
-	for i in 9: c.box(-5.23+i*.145,.57,7.26,.022,.78,.026,"35625b")
-	for x in [-5.16,-4.14]: c.g.ball(Vector3(x,.107,7.08),Vector3(.19,.21,.12),"212423")
-	c.signpost("PAPIER  /  KARTON",-4.65,.83,7.3,.102)
+	# Static container fittings share the street batch.
+	var bin_model=Form.new(c)
+	bin_model.casing(Vector3(-4.65,.586,6.85),Vector3(1.34,.86,.776),.055,"204b44",.12)
+	bin_model.casing(Vector3(-4.65,1.034,6.85),Vector3(1.41,.091,.824),.033,"172d30",.25)
+	for side in [-1,1]:
+		var x=-4.65+side*.344
+		bin_model.casing(Vector3(x,1.107,6.85),Vector3(.677,.068,.813),.024,"347f79",.13)
+		c.box(x,1.144,6.96,.525,.009,.132,"142223")
+		for off in [-.071,.071]: c.box(x,1.15,6.96+off,.546,.018,.018,"1e4344")
+		c.g.rod(Vector3(x-.235,1.086,6.452),Vector3(x+.235,1.086,6.452),.051,"a2aead")
+		for dz in [-.27,.27]:
+			var hub=Vector3(-4.65+side*.521,.108,6.85+dz)
+			c.g.rod(hub-Vector3.RIGHT*.051,hub+Vector3.RIGHT*.051,.213,"20272a")
+			c.g.rod(hub-Vector3.RIGHT*.058,hub+Vector3.RIGHT*.058,.105,"97a2a7")
+		for j in 4: c.box(x+(j-1.5)*.136,.473,7.248,.032,.458,.028,"30655c")
+		var grip=Vector3(-4.65+side*.715,.88,6.85)
+		c.g.rod(grip-Vector3.BACK*.21,grip+Vector3.BACK*.21,.034,"bec6be")
+		for dz in [-.21,.21]: c.box(grip.x-side*.03,.88,6.85+dz,.088,.051,.041,"315d58")
+	c.box(-4.65,.834,7.25,1.083,.185,.032,"143437")
+	c.signpost("PAPIER  /  KARTON",-4.65,.834,7.27,.094)
+	for j in 3:
+		c.g.box(Vector3(-4.995+j*.021,1.225+j*.034,6.96),Vector3(.387-j*.044,.24+j*.052,.013),"c89563" if j!=1 else "ede4cf",Vector3(.11*j,0,0))
 	c.block(-4.65,6.85,1.36,.79)
 	for x in [20,24,28]:
 		for z in [-22,-26,-29]:
