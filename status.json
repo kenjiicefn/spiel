@@ -75,8 +75,8 @@
    "head_sha": "1bc687e61177d83c9fccf01dcbbe694d6fe95133",
    "display_title": "Papiercontainer mit Doppelklappe, Kartons und Rollen",
    "created_at": "2026-12-20T17:45:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -651,5 +651,5 @@
    }
   }
  ],
- "at": 1797788798116
+ "at": 1797788829887
 }
