@@ -33,12 +33,42 @@
    "head_sha": "08167de9f31d0bf664a03a0b67097b0a0c320a2b",
    "display_title": "Becherhalter neben das Kartenlesegerät setzen und Ausgabe freihalten",
    "created_at": "2026-12-20T18:05:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.165",
+   "combined": true,
+   "file": {
+    "id": 17379614887,
+    "size_in_bytes": 45613520,
+    "expires_at": "2027-01-19T18:06:59Z",
+    "created_at": "2026-12-20T18:07:03Z"
+   }
+  },
+  {
+   "id": 50660799994,
+   "run_number": 570,
+   "head_branch": "team/laden",
+   "head_sha": "08167de9f31d0bf664a03a0b67097b0a0c320a2b",
+   "display_title": "Becherhalter neben das Kartenlesegerät setzen und Ausgabe freihalten",
+   "created_at": "2026-12-20T18:05:50Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.165",
+   "combined": false,
+   "file": {
+    "id": 17380316827,
+    "size_in_bytes": 45613076,
+    "expires_at": "2027-01-19T18:06:43Z",
+    "created_at": "2026-12-20T18:06:48Z"
+   }
   },
   {
    "id": 50660794337,
@@ -47,12 +77,20 @@
    "head_sha": "08167de9f31d0bf664a03a0b67097b0a0c320a2b",
    "display_title": "Becherhalter neben das Kartenlesegerät setzen und Ausgabe freihalten",
    "created_at": "2026-12-20T18:05:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.164",
+   "combined": true,
+   "file": {
+    "id": 17380103072,
+    "size_in_bytes": 45613516,
+    "expires_at": "2027-01-19T18:07:07Z",
+    "created_at": "2026-12-20T18:07:11Z"
+   }
   },
   {
    "id": 50660527323,
@@ -741,51 +779,7 @@
     "expires_at": "2027-01-19T17:51:00Z",
     "created_at": "2026-12-20T17:51:03Z"
    }
-  },
-  {
-   "id": 50659094213,
-   "run_number": 548,
-   "head_branch": "team/interface",
-   "head_sha": "2f2b027e97203c29fe97db81c87ee95cabda82ad",
-   "display_title": "Depot auf Karte, Ausstellungsstücke an der Kasse und gemeinsamer Caféname",
-   "created_at": "2026-12-20T17:49:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.143",
-   "combined": true,
-   "file": {
-    "id": 17379028928,
-    "size_in_bytes": 45603017,
-    "expires_at": "2027-01-19T17:51:04Z",
-    "created_at": "2026-12-20T17:51:08Z"
-   }
-  },
-  {
-   "id": 50659094213,
-   "run_number": 548,
-   "head_branch": "team/interface",
-   "head_sha": "2f2b027e97203c29fe97db81c87ee95cabda82ad",
-   "display_title": "Depot auf Karte, Ausstellungsstücke an der Kasse und gemeinsamer Caféname",
-   "created_at": "2026-12-20T17:49:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.143",
-   "combined": false,
-   "file": {
-    "id": 17379656561,
-    "size_in_bytes": 45601566,
-    "expires_at": "2027-01-19T17:50:27Z",
-    "created_at": "2026-12-20T17:50:31Z"
-   }
   }
  ],
- "at": 1797789976644
+ "at": 1797790038591
 }
