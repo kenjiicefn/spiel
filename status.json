@@ -1,17 +1,108 @@
 {
  "refs": [
   {
+   "ref": "refs/heads/team/ausbau"
+  },
+  {
+   "ref": "refs/heads/team/interface"
+  },
+  {
+   "ref": "refs/heads/team/kern"
+  },
+  {
+   "ref": "refs/heads/team/laden"
+  },
+  {
    "ref": "refs/heads/team/npc"
+  },
+  {
+   "ref": "refs/heads/team/produkte"
+  },
+  {
+   "ref": "refs/heads/team/spielsystem"
+  },
+  {
+   "ref": "refs/heads/team/stadt"
   }
  ],
  "runs": [
   {
-   "id": 50624572403,
-   "run_number": 305,
-   "head_branch": "team/npc",
+   "id": 50624695257,
+   "run_number": 313,
+   "head_branch": "team/spielsystem",
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T12:22:40Z",
+   "created_at": "2026-12-20T12:23:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624692801,
+   "run_number": 312,
+   "head_branch": "team/interface",
+   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
+   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T12:23:50Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624690081,
+   "run_number": 311,
+   "head_branch": "team/produkte",
+   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
+   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T12:23:49Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624687802,
+   "run_number": 310,
+   "head_branch": "team/stadt",
+   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
+   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T12:23:47Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624685117,
+   "run_number": 309,
+   "head_branch": "team/laden",
+   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
+   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T12:23:46Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624682095,
+   "run_number": 308,
+   "head_branch": "team/ausbau",
+   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
+   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T12:23:44Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
@@ -20,18 +111,95 @@
    "common": false
   },
   {
+   "id": 50624680929,
+   "run_number": 307,
+   "head_branch": "team/npc",
+   "head_sha": "80bfbf9b327f35c8d34942a2f035b9ca0f0aed3d",
+   "display_title": "Tischkarten und Geschirr auf den sieben festen Tischen platzieren",
+   "created_at": "2026-12-20T12:23:43Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624676401,
+   "run_number": 306,
+   "head_branch": "team/npc",
+   "head_sha": "80bfbf9b327f35c8d34942a2f035b9ca0f0aed3d",
+   "display_title": "Tischauflagen für Anbau und Terrasse auf Tischhöhe verankern",
+   "created_at": "2026-12-20T12:23:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50624572403,
+   "run_number": 305,
+   "head_branch": "team/npc",
+   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
+   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T12:22:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365332424,
+    "size_in_bytes": 45478291,
+    "expires_at": "2027-01-19T12:23:44Z",
+    "created_at": "2026-12-20T12:23:48Z"
+   }
+  },
+  {
    "id": 50624547785,
    "run_number": 304,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
    "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T12:22:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "combined": true,
+   "file": {
+    "id": 17365532081,
+    "size_in_bytes": 45478354,
+    "expires_at": "2027-01-19T12:23:37Z",
+    "created_at": "2026-12-20T12:23:41Z"
+   }
+  },
+  {
+   "id": 50624547785,
+   "run_number": 304,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0e28179577bec7fd3b4764f1bd923ab4f648c97d",
+   "display_title": "Merge pull request #91 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T12:22:26Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "combined": false,
+   "file": {
+    "id": 17365183379,
+    "size_in_bytes": 45478082,
+    "expires_at": "2027-01-19T12:22:58Z",
+    "created_at": "2026-12-20T12:23:02Z"
+   }
   },
   {
    "id": 50624372097,
@@ -473,133 +641,7 @@
     "expires_at": "2027-01-19T12:01:27Z",
     "created_at": "2026-12-20T12:01:31Z"
    }
-  },
-  {
-   "id": 50622255591,
-   "run_number": 288,
-   "head_branch": "team/kern",
-   "head_sha": "f2e02895015e5a63a39eae944416efc7f263bdcd",
-   "display_title": "3D-Ablagen am Küchenpass und keine doppelten Teller",
-   "created_at": "2026-12-20T12:00:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364427300,
-    "size_in_bytes": 45474168,
-    "expires_at": "2027-01-19T12:02:05Z",
-    "created_at": "2026-12-20T12:02:09Z"
-   }
-  },
-  {
-   "id": 50622255591,
-   "run_number": 288,
-   "head_branch": "team/kern",
-   "head_sha": "f2e02895015e5a63a39eae944416efc7f263bdcd",
-   "display_title": "3D-Ablagen am Küchenpass und keine doppelten Teller",
-   "created_at": "2026-12-20T12:00:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364746841,
-    "size_in_bytes": 45470441,
-    "expires_at": "2027-01-19T12:00:55Z",
-    "created_at": "2026-12-20T12:00:59Z"
-   }
-  },
-  {
-   "id": 50622245567,
-   "run_number": 287,
-   "head_branch": "team/kern",
-   "head_sha": "f2e02895015e5a63a39eae944416efc7f263bdcd",
-   "display_title": "3D-Ablagen am Küchenpass und keine doppelten Teller",
-   "created_at": "2026-12-20T12:00:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364252526,
-    "size_in_bytes": 45473136,
-    "expires_at": "2027-01-19T12:01:21Z",
-    "created_at": "2026-12-20T12:01:25Z"
-   }
-  },
-  {
-   "id": 50622241631,
-   "run_number": 286,
-   "head_branch": "team/ausbau",
-   "head_sha": "bbb6f33b718c6eacf317041e557342dfc6eec54e",
-   "display_title": "Maschinen zeigen nur noch abholbereite Ware in der Küche",
-   "created_at": "2026-12-20T12:00:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365000444,
-    "size_in_bytes": 45473137,
-    "expires_at": "2027-01-19T12:01:21Z",
-    "created_at": "2026-12-20T12:01:26Z"
-   }
-  },
-  {
-   "id": 50622241631,
-   "run_number": 286,
-   "head_branch": "team/ausbau",
-   "head_sha": "bbb6f33b718c6eacf317041e557342dfc6eec54e",
-   "display_title": "Maschinen zeigen nur noch abholbereite Ware in der Küche",
-   "created_at": "2026-12-20T12:00:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17364322267,
-    "size_in_bytes": 45470300,
-    "expires_at": "2027-01-19T12:00:48Z",
-    "created_at": "2026-12-20T12:00:52Z"
-   }
-  },
-  {
-   "id": 50622229997,
-   "run_number": 285,
-   "head_branch": "team/ausbau",
-   "head_sha": "bbb6f33b718c6eacf317041e557342dfc6eec54e",
-   "display_title": "Maschinen zeigen nur noch abholbereite Ware in der Küche",
-   "created_at": "2026-12-20T12:00:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364232527,
-    "size_in_bytes": 45471079,
-    "expires_at": "2027-01-19T12:01:12Z",
-    "created_at": "2026-12-20T12:01:16Z"
-   }
   }
  ],
- "at": 1797769388511
+ "at": 1797769435042
 }
