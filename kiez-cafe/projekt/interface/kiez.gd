@@ -43,7 +43,7 @@ func page(u):
 			if !why and k>=3 and !(s.interior&(1<<(k-1))): why="Vorstufe fehlt"
 			u.txt(item[0],462,y,492,34,21,u.INK)
 			u.txt(["Kassengäste wechseln zwischen beiden Plätzen","Mehr Komfort und Attraktivität","Je Zutat · benötigt die Lagerhalle","Je Zutat · benötigt Stufe I","Je Zutat · benötigt Stufe II"][k],462,y+32,535,28,16,u.SOFT)
-			u.btn(why if why else "Kaufen · %d €"%item[2],1002,y,300,53,g.send.bind(477+k),u.GREEN,17,why!="" or !g.host or s.money<item[2])
+			u.btn(why if why else "Kaufen · %d €"%item[2],1002,y,300,53,g.send.bind(477+k),u.GREEN,17,why!="" or !g.can_manage(4) or s.money<item[2])
 		return
 	if selected==7:
 		var choices=data.Shop.available(s)
@@ -61,7 +61,7 @@ func page(u):
 		var msg="Nur im Spiel · %d € insgesamt. Wiederholungen wirken schwächer."%(price*days)
 		if !s.campaign.is_empty(): msg="%s · noch %d Tage · %d €/Tag"%[g.FOOD[s.campaign[0]],s.campaign[2],s.campaign[3]]
 		u.txt(msg,848,524,462,64,17,u.SOFT,0,true)
-		var locked=!g.host or u.P.rank(s)<8 or s.money<price or !s.campaign.is_empty() or s.minute>=1200
+		var locked=!g.can_manage(1) or u.P.rank(s)<8 or s.money<price or !s.campaign.is_empty() or s.minute>=1200
 		var title="Kampagne starten" if !locked else ("Bereits aktiv" if !s.campaign.is_empty() else ("Ab Stufe 8" if u.P.rank(s)<8 else "Budget oder Freigabe fehlt"))
 		u.btn(title,846,597,469,49,g.send.bind(500+item+group*20+(days-1)*60+int(!local)*180),u.GREEN,18,locked)
 		u.txt("Heute · %d Besucher · %d Verkäufe · %+d €"%[s.ad_today[0],s.ad_today[1],s.ad_today[3]-s.ad_today[2]],846,658,470,38,17,u.GREEN)
@@ -78,7 +78,7 @@ func page(u):
 		u.txt(["+%d"%project[4],"%d €"%project[3],"%d €"%project[2]][j],1160,414+j*46,147,36,19,u.INK,2)
 	var why=""
 	if owned: why="Gebaut"
-	elif !g.host: why="Nur die Leitung"
+	elif !g.can_manage(4): why="Baurecht fehlt"
 	elif s.minute>=1200: why="Nächster Tag"
 	elif project[5]>=0 and !data.owns(s,project[5]): why="Zuerst "+data.PROJECTS[project[5]][0]
 	elif u.P.rank(s)<project[1]: why="Ab Stufe %d"%project[1]
