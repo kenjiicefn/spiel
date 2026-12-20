@@ -61,6 +61,9 @@ const OFFSET=Vector2(100,0)
 const LOFT=Rect2(94.45,-4.42,16.98,9.95)
 
 static func world(p):
+	if p.x>300: return Vector3(p.x-300,3.65,p.y)
+	if p.y>=25 and p.y<=32 and (absf(p.x-8.1)<.985 or absf(p.x-32.9)<.985):
+		return Vector3(p.x,3.65*(p.y-25.)/7.,p.y)
 	if p.x< -180: return preload("res://ausbau/keller.gd").world(p)
 	if p.x< -90: return Vector3(p.x+100,-5,p.y)
 	# A second coordinate range keeps both floors distinct in saves and LAN poses.

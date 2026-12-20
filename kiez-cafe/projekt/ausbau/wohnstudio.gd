@@ -1,7 +1,7 @@
 extends RefCounted
-const ITEMS=[["Lesesessel · Petrol",68],["Messinglampe",39],["Kiez-Bibliothek",86],["Kuchenvitrine",112],["Olivenbaum",58],["Schallplattenbar",95],["Mosaikpodest",32],["Touch-Bestellterminal",2400],["Samtsofa · Petrol",185],["Ecksofa · Terrakotta",365],["Lounge-Couchtisch",89],["Polsterhocker",59],["Vertäfelte Trennwand",95],["Sprossenfenster",115],["Offener Durchgang",85],["Thekenmodul",145],["Schirmlampe",65],["Farn im Terrakottatopf",48],["Bogenleuchte",89]]
+const ITEMS=[["Lesesessel · Petrol",68],["Messinglampe",39],["Kiez-Bibliothek",86],["Kuchenvitrine",112],["Olivenbaum",58],["Schallplattenbar",95],["Mosaikpodest",32],["Touch-Bestellterminal",2400],["Samtsofa · Petrol",185],["Ecksofa · Terrakotta",365],["Lounge-Couchtisch",89],["Polsterhocker",59],["Vertäfelte Trennwand",95],["Sprossenfenster",115],["Offener Durchgang",85],["Thekenmodul",145],["Schirmlampe",65],["Farn im Terrakottatopf",48],["Bogenleuchte",89],["Bar · Messing",215],["Spülstation · Stahl",310],["Backtisch · Eiche",175],["Kassenmöbel · Graphit",460],["Kassenmöbel · Kirschrot",520],["Vorratswand · Emaille",235]]
 
-# Entries 7–25 are saved by catalogue index. Keep the active terminal script.
+# Entries 7–31 are saved by catalogue index. Keep the active terminal script.
 static var models={}
 static func make(id):
 	if id==14: return preload("res://spielsystem/lounge.gd").make(id)
