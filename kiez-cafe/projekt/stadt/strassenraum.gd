@@ -3,6 +3,7 @@ extends "res://kern/weltbasis.gd"
 const Advent=preload("res://stadt/advent.gd")
 var festive=Node3D.new()
 var sky_effects=preload("res://stadt/witterung.gd").new()
+var retail
 var transit=preload("res://stadt/anfahrt.gd").new()
 func street_preview(k):
 	var model=transit.furniture(k)
@@ -53,6 +54,8 @@ func city():
 			var x = i * 8 + 4
 			if x in [20, 28]: continue
 			var z = 14 + side * 5
+			if side>0 and x in [12,36]: x-=3
+			if side<0 and x==-4: x=-7
 			tree(x, z)
 			if i % 2 == 0 and x + 2 not in [-28, -6, 14, 34]:
 				streetlight(x + 2, z)
@@ -78,11 +81,7 @@ func city():
 	facade(24, -32, -1, "DEPOT   /   RÖSTEREI", 4)
 	for x in range(7, 42, 2):
 		for z in range(23, 46, 2): box(x, - 0.059, z, 1.99, 0.11, 1.99, "c3b39c" if (x + z) % 4 else "afa592")
-	for x in [9, 39]:
-		for z in [25, 32]:
-			tree(x, z)
-			bench(x + sign(24 - x) * 2.65, z, 1)
-			streetlight(x, z + 1.68)
+	for x in [16.9,31.1]: streetlight(x,23.5)
 	for x in [18, 30]:
 		for z in [-6, -17]: tree(x, z)
 	var pouch=detail.pouch()
@@ -90,13 +89,16 @@ func city():
 	for id in 6: g.meshes["pack"+str(id)]=QuadMesh.new()
 	for x in [14, 24, 34]: stall(x, 41, ["OBSTHOF", "RÖSTEREI", "BACKSTUBE"][int((x - 14) / 10)])
 	for x in [13, 35]:
-		for z in [27, 34]:
+		for z in [35]:
 			pole(x, 2.31, z, 0.108, 4.62, K)
 			plant(x, z, 0, 1.4)
 			block(x, z, 0.68, 0.68)
-	for z in [27, 34]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
+	for z in [35]: g.fairy(Vector3(13, 4.54, z), Vector3(35, 4.54, z), 32, 1.15)
 	District.fountain(self)
 	supermarket()
+	if get_parent().has_method("shop_pay"):
+		retail=preload("res://stadt/kaufhaus.gd").new()
+		retail.build(self)
 	for x in [14,24,34]: Advent.garland(g,x,3.04,36.02,9.42)
 	Advent.garland(g,24,2.93,-19.49,11.86)
 	add_child(festive)
@@ -404,7 +406,7 @@ func _process(_dt):
 			var extra=roundf(((period-24.)*6.2+125.44)/124.)*124.-125.44
 			distance=-transit.bus.position.x+15.5-s*7+extra*progress
 			lane=13.45
-		elif s<0 and transit.is_visible_in_tree(): lane=13.45
+		elif s<0 and (transit.is_visible_in_tree() or (retail!=null and retail.van.visible)): lane=13.45
 		for axle in wheels[i]: axle.rotation.z = -distance/(.35*cars[i].scale.x)
 		cars[i].position = Vector3(wrapf(distance + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, lane)
 
@@ -489,13 +491,14 @@ func street_details():
 		signpost("NOVA\n\nFILM\nFEST\n\n20 UHR", x, 1.34, z - 0.099, 0.177, PI)
 		block(x, z, 1.17, 0.17)
 	for x in [9, 39]:
-		for z in [29, 37]:
+		for z in [37]:
 			box(x, 0.29, z, 2.52, 0.62, 1.33, "8f7661")
 			box(x, 0.61, z, 2.62, 0.084, 1.4, "cfb996")
 			for i in 7: plant(x - 1 + i * 0.33, z, 0.62, 0.75)
 			block(x, z, 2.55, 1.4)
 
 func supermarket():
+	var batches=[[],[],[],[]]
 	# Raised pedestrian forecourt ends the street before the entrance.
 	for i in 16:
 		for j in 5: box(16.5+i,-.036,-15.95-j*.9,.993,.067,.893,"ada99c")
@@ -554,7 +557,7 @@ func supermarket():
 					box(a+.257*tag_side,sy,-21.631,.012,.086,.029,"a97942")
 				var costs=preload("res://spielsystem/sortiment.gd").COSTS
 				signpost("%s · %d €"%[["8 Bohnen","6 Milch","10 Teig","8 Käse"][level],costs[level+3]],a,sy,-21.624,.046,0,"233238")
-				for n in 3: Street.goods(g,Vector3(a+(n-1)*.243,sy+.029,-21.81),level)
+				for n in 3: batches[level].append(Transform3D(Basis.IDENTITY,Vector3(a+(n-1)*.243,sy+.029,-21.81)))
 			box(a,1.875,-21.81,.84,.09,.38,"234c43")
 			block(a,-21.82,.82,.36)
 			for face in [-1,1]:
@@ -574,18 +577,13 @@ func supermarket():
 				box(a,y,-24.76,.86,.053,5.62,C)
 				for k in 21:
 					var z=-27.32+k*.255
-					var id=(floori(k/7.)*2+j%2)
 					for face in [-1,1]:
-						var u=a+face*.34
-						var rot=Vector3(0,face*PI/2,0)
-						if k>=14:
-							Street.goods(g,Vector3(u,y+.028,z),j)
-						elif id>=2:
-							g.shape("bag"+str(id),Vector3(u,y+.028,z),Vector3(.207,.351,.156),"ffffff",rot)
-						else:
-							box(u,y+.188,z,.151,.32,.161,"e8e4d7")
-							g.shape("pack"+str(id),Vector3(u+.076*face,y+.188,z),Vector3(.161,.32,1),"ffffff",rot)
-							pole(u,y+.36,z,.059,.03,B)
+						var rot=Basis(Vector3.UP,face*PI/2+.033*sin(k*2.7+j))
+						batches[j].append(Transform3D(rot,Vector3(a+face*.34,y+.028,z)))
+					if k in [3,10,17]:
+						for face in [-1,1]:
+							box(a+.451*face,y,z,.021,.082,.39,"faf0d7")
+							signpost("%s · %d €"%[["8 Kaffee","6 Milch","10 Teig","8 Käse"][j],preload("res://spielsystem/sortiment.gd").COSTS[j+3]],a+.465*face,y,z,.039,face*PI/2,"1e3936")
 			box(a,3.76,-24.76,.198,.064,6.53,"fff2da",true)
 		lamp(24+side*2.7,3.35,-24.76,2.5,7)
 		signpost("FRISCHE" if side<0 else "BACKZUTATEN",24+side*3.47,2.52,-29.77,.249)
@@ -602,6 +600,19 @@ func supermarket():
 			for y in [.15,.38,.61,.84,1.055]:
 				box(a,y,-28.826,1.14,.18,.033,"99603d")
 				for bolt in [-1,1]: g.ball(Vector3(a+.49*bolt,y,-28.805),Vector3(.025,.025,.013),"b4c1be")
+	# One instanced draw group per product instead of hundreds of separate scenes.
+	for j in 4:
+		var scene=load("res://stadt/markt/ware%d.scn"%j).instantiate()
+		var rows=MultiMeshInstance3D.new()
+		rows.multimesh=MultiMesh.new()
+		rows.multimesh.transform_format=MultiMesh.TRANSFORM_3D
+		rows.multimesh.mesh=scene.find_children("*","MeshInstance3D",true,false)[0].mesh
+		scene.free()
+		rows.multimesh.instance_count=batches[j].size()
+		for i in batches[j].size(): rows.multimesh.set_instance_transform(i,batches[j][i])
+		rows.visibility_range_end=23.
+		rows.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(rows)
 	box(23.08,1.081,-28.41,1.23,.04,.68,"242e31")
 	for k in 17: box(22.52+.07*k,1.104,-28.41,.006,.006,.66,"515856")
 	for edge in [-.36,.36]: box(23.08,1.118,-28.41,1.29,.072,.036,"b4c1be")
