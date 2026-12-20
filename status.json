@@ -47,12 +47,40 @@
    "head_sha": "9d5d172ba74301e5648d68f5f513e3217765b4fa",
    "display_title": "Belegte Sitzmöbel im Baumodus schützen",
    "created_at": "2026-12-20T12:28:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364784741,
+    "size_in_bytes": 45479942,
+    "expires_at": "2027-01-19T12:29:40Z",
+    "created_at": "2026-12-20T12:29:43Z"
+   }
+  },
+  {
+   "id": 50625186462,
+   "run_number": 324,
+   "head_branch": "team/ausbau",
+   "head_sha": "9d5d172ba74301e5648d68f5f513e3217765b4fa",
+   "display_title": "Belegte Sitzmöbel im Baumodus schützen",
+   "created_at": "2026-12-20T12:28:48Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17365358957,
+    "size_in_bytes": 45479038,
+    "expires_at": "2027-01-19T12:29:28Z",
+    "created_at": "2026-12-20T12:29:32Z"
+   }
   },
   {
    "id": 50625182408,
@@ -648,49 +676,7 @@
     "expires_at": "2027-01-19T12:21:59Z",
     "created_at": "2026-12-20T12:22:04Z"
    }
-  },
-  {
-   "id": 50624306263,
-   "run_number": 301,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "9afa3b65efcbed7dbb60d060d42adfe32ead39dc",
-   "display_title": "Merge pull request #90 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T12:20:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17365636100,
-    "size_in_bytes": 45478025,
-    "expires_at": "2027-01-19T12:21:21Z",
-    "created_at": "2026-12-20T12:21:26Z"
-   }
-  },
-  {
-   "id": 50624306263,
-   "run_number": 301,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "9afa3b65efcbed7dbb60d060d42adfe32ead39dc",
-   "display_title": "Merge pull request #90 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T12:20:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17365321391,
-    "size_in_bytes": 45474978,
-    "expires_at": "2027-01-19T12:20:45Z",
-    "created_at": "2026-12-20T12:20:49Z"
-   }
   }
  ],
- "at": 1797769757122
+ "at": 1797769797271
 }
