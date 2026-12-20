@@ -164,6 +164,12 @@ func _ready():
 func style(c):
 	return screens.style(c)
 func menu(name):
+	if name=="home":
+		room_password=""
+		room_code=""
+		room_key=""
+		retries=0
+		retry_at=0
 	if lesson.active and name in ["desktop","buy"] and !state.sold:
 		message("Serviere zuerst den Espresso.")
 		return
@@ -219,6 +225,7 @@ func quit():
 	await get_tree().create_timer(0.15).timeout
 	get_tree().quit()
 func leave():
+	if relay: drop_room()
 	guest_bonus_until = 0.0
 	terminal_orders.clear()
 	save()
@@ -321,7 +328,10 @@ func disconnected(id):
 	if host and state.carrier == id: state.carrier = 0
 func start(net):
 	host = true
-	if net:
+	if net and room_password and !relay:
+		connect_room()
+		return
+	if net and !relay:
 		var peer = ENetMultiplayerPeer.new()
 		if peer.create_server(27844, 5) != OK: message("Port 27844 belegt");return
 		multiplayer.multiplayer_peer = peer
@@ -362,6 +372,8 @@ func hello():
 	if host: welcome.rpc_id(multiplayer.get_remote_sender_id(), state)
 @rpc("authority", "reliable")
 func welcome(data):
+	awaiting_welcome=0
+	retries=0
 	state = data
 	destination = -1
 	last_rank = Progress.rank(state)
@@ -459,6 +471,9 @@ func order(i, actor = 1):
 	if i >= 4: save()
 	return r
 func _input(e):
+	if page=="wait" and room_password:
+		if e is InputEventKey and e.pressed and e.keycode==KEY_ESCAPE: leave()
+		return
 	if !playing:
 		if e is InputEventKey and e.pressed and !e.echo and e.keycode == KEY_ESCAPE and page != "home": leave()
 		return
@@ -579,6 +594,7 @@ func update_grill_view():
 	grill_cam.look_at(origin+Vector3(.23*side,1.35,.03))
 
 func _process(dt):
+	poll_room()
 	sound.change_record(state.get("record_id",0) if playing else 0)
 	sound.traffic(cam.position,playing)
 	update_rest(dt)
@@ -827,9 +843,14 @@ func _process(dt):
 		var snap=seated or fresh_avatar or a.position.distance_to(dest)>3.
 		a.position = dest if snap else a.position.lerp(dest,1.-exp(-16.*dt))
 		a.rotation.y = poses[id][1] + PI
-		a.position.y=dest.y
+		# Keep remote jumps continuous between network samples. Keep feet
+		# planted on landings and avoid easing through floors on teleports.
+		var height=poses[id][2] if poses[id].size()>2 else 0.
+		if snap or height<=0.: a.position.y=dest.y
 		a.sit(1. if seated else 0.)
-		a.walk(dt,0. if snap else 1.)
+		a.walk(dt,0. if snap or height>.03 else 1.)
+		if !seated and height>.03:
+			a.rotation.x-=.09*sin(minf(1.,height)*PI*.7)
 	guests.update_dishes(state)
 	for i in people.size():
 		var a = people[i]
@@ -1034,3 +1055,83 @@ func terminal_result(item:int,accepted:bool,ticket:int):
 	guest_bonus_until = state.time+90.
 	if page=="terminal": resume()
 	message("P%02d   ·   %s   ·   90 Sekunden schneller"%[ticket,preload("res://spielsystem/winter.gd").MENU[item-20][0] if item>=20 else FOOD[item]])
+
+const Lobby=preload("res://kern/lobby.gd")
+var relay=null
+var relay_url=""
+var room_code=""
+var room_password=""
+var room_key=""
+var retries=0
+var retry_at=0
+var awaiting_welcome=0
+
+func open_room(url,code,password):
+	url=url.strip_edges().trim_suffix("/").replace("https://","wss://")
+	if !url.contains("://") and url.contains("."): url="wss://"+url
+	if !url.begins_with("wss://") and url!="ws://127.0.0.1:8787":
+		return "Serveradresse fehlt oder ungültig"
+	if password.length()<8 or password.length()>64: return "Passwort mit 8 bis 64 Zeichen wählen"
+	if code!="" and (code.length()!=6 or !code.is_valid_int() or str(int(code))!=code):
+		return "Sechsstelligen Code prüfen"
+	relay_url=url
+	options.set_value("network","relay",url)
+	options.save("user://settings.cfg")
+	room_password=password
+	room_code=code
+	if code=="": choose_slot(true)
+	else:
+		host=false
+		connect_room()
+	return ""
+
+func connect_room():
+	menu("wait")
+	relay=Lobby.new()
+	relay.begin(relay_url,("resume" if room_key else "open") if host else "join",room_code,room_password,room_key)
+
+func drop_room():
+	if relay:
+		for id in relay.members.keys(): disconnected(id)
+		if multiplayer.multiplayer_peer==relay:
+			multiplayer.multiplayer_peer=OfflineMultiplayerPeer.new()
+		relay.close()
+	relay=null
+	online=false
+	poses.clear()
+	awaiting_welcome=0
+
+func poll_room():
+	if retry_at:
+		if Time.get_ticks_msec()>=retry_at:
+			retry_at=0
+			connect_room()
+		return
+	if !relay: return
+	if !relay.active and !relay.error: relay.poll()
+	if awaiting_welcome and Time.get_ticks_msec()>awaiting_welcome: relay.error="Warten"
+	if relay.error:
+		var reason=relay.error
+		drop_room()
+		if reason=="Warten" and retries<5:
+			retries+=1
+			retry_at=Time.get_ticks_msec()+2000*retries
+			if !host: playing=false
+			menu("wait")
+			return
+		leave()
+		message("Server nicht erreichbar" if reason=="Warten" else reason)
+		return
+	if !relay.active or online: return
+	room_code=relay.code
+	room_key=relay.token
+	multiplayer.multiplayer_peer=relay
+	online=true
+	if host:
+		retries=0
+		if playing: resume()
+		else: start(true)
+		message("Einladungscode   ·   "+room_code+"   ·   Esc zum Anzeigen")
+	else:
+		awaiting_welcome=Time.get_ticks_msec()+15000
+		relay.peer_connected.emit(1)

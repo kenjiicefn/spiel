@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: kiezkaffee-lobby
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: cafe-weiterentwicklung
+    rootDir: kiez-cafe/relay
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    numInstances: 1
+    autoDeployTrigger: off
