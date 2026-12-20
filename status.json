@@ -665,29 +665,7 @@
     "expires_at": "2027-01-19T14:34:36Z",
     "created_at": "2026-12-20T14:34:40Z"
    }
-  },
-  {
-   "id": 50638085158,
-   "run_number": 391,
-   "head_branch": "team/spielsystem",
-   "head_sha": "e372a8a1d728943de24c0aa6bf91abc81f4493f6",
-   "display_title": "Besetzte Tische erkennen und pro Besuch höchstens eine Beschwerde werten",
-   "created_at": "2026-12-20T14:33:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17370567430,
-    "size_in_bytes": 45514651,
-    "expires_at": "2027-01-19T14:35:00Z",
-    "created_at": "2026-12-20T14:35:05Z"
-   }
   }
  ],
- "at": 1797779720217
+ "at": 1797779735885
 }
