@@ -75,12 +75,19 @@
    "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
    "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T14:11:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17369199101,
+    "size_in_bytes": 45488721,
+    "expires_at": "2027-01-19T14:13:04Z",
+    "created_at": "2026-12-20T14:13:08Z"
+   }
   },
   {
    "id": 50635733330,
@@ -627,28 +634,7 @@
     "expires_at": "2027-01-19T13:33:15Z",
     "created_at": "2026-12-20T13:33:18Z"
    }
-  },
-  {
-   "id": 50631465101,
-   "run_number": 348,
-   "head_branch": "team/produkte",
-   "head_sha": "8a3adb4dee038b303ad2d59c2c4c19e6eff63f01",
-   "display_title": "Merge pull request #101 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T13:30:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17367818886,
-    "size_in_bytes": 45484964,
-    "expires_at": "2027-01-19T13:31:13Z",
-    "created_at": "2026-12-20T13:31:17Z"
-   }
   }
  ],
- "at": 1797775991504
+ "at": 1797776016529
 }
