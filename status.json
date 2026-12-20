@@ -18,12 +18,40 @@
    "head_sha": "30bb40edc024547ea74b0f9080d0d7b1f7c527eb",
    "display_title": "Staubsauger und Wischer an Jules Griff ausrichten",
    "created_at": "2026-12-20T13:54:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17369286674,
+    "size_in_bytes": 45488662,
+    "expires_at": "2027-01-19T13:55:20Z",
+    "created_at": "2026-12-20T13:55:24Z"
+   }
+  },
+  {
+   "id": 50633918557,
+   "run_number": 365,
+   "head_branch": "team/npc",
+   "head_sha": "30bb40edc024547ea74b0f9080d0d7b1f7c527eb",
+   "display_title": "Staubsauger und Wischer an Jules Griff ausrichten",
+   "created_at": "2026-12-20T13:54:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17368784395,
+    "size_in_bytes": 45487776,
+    "expires_at": "2027-01-19T13:54:44Z",
+    "created_at": "2026-12-20T13:54:48Z"
+   }
   },
   {
    "id": 50633910874,
@@ -32,12 +60,40 @@
    "head_sha": "f36f410df2987f52eb3609fce5bff47d7d648094",
    "display_title": "Lesesalon mit getrennten Kollisionen für Tische und Sessel",
    "created_at": "2026-12-20T13:54:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17368518641,
+    "size_in_bytes": 45488662,
+    "expires_at": "2027-01-19T13:55:27Z",
+    "created_at": "2026-12-20T13:55:31Z"
+   }
+  },
+  {
+   "id": 50633910874,
+   "run_number": 364,
+   "head_branch": "team/ausbau",
+   "head_sha": "f36f410df2987f52eb3609fce5bff47d7d648094",
+   "display_title": "Lesesalon mit getrennten Kollisionen für Tische und Sessel",
+   "created_at": "2026-12-20T13:54:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17369316431,
+    "size_in_bytes": 45487838,
+    "expires_at": "2027-01-19T13:54:43Z",
+    "created_at": "2026-12-20T13:54:47Z"
+   }
   },
   {
    "id": 50633904569,
@@ -46,12 +102,40 @@
    "head_sha": "90fa3d95a24d9268e1a7a36d2877c1dc0f93eaa4",
    "display_title": "Sprünge von Möbeln, Sitzwege und Handbewegungen",
    "created_at": "2026-12-20T13:54:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17368669316,
+    "size_in_bytes": 45488662,
+    "expires_at": "2027-01-19T13:55:39Z",
+    "created_at": "2026-12-20T13:55:43Z"
+   }
+  },
+  {
+   "id": 50633904569,
+   "run_number": 363,
+   "head_branch": "team/kern",
+   "head_sha": "90fa3d95a24d9268e1a7a36d2877c1dc0f93eaa4",
+   "display_title": "Sprünge von Möbeln, Sitzwege und Handbewegungen",
+   "created_at": "2026-12-20T13:54:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17368448647,
+    "size_in_bytes": 45487936,
+    "expires_at": "2027-01-19T13:54:35Z",
+    "created_at": "2026-12-20T13:54:38Z"
+   }
   },
   {
    "id": 50633884129,
@@ -60,12 +144,19 @@
    "head_sha": "30bb40edc024547ea74b0f9080d0d7b1f7c527eb",
    "display_title": "Jules Hand an Staubsauger und Wischer führen",
    "created_at": "2026-12-20T13:53:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17369471766,
+    "size_in_bytes": 45488662,
+    "expires_at": "2027-01-19T13:55:35Z",
+    "created_at": "2026-12-20T13:55:39Z"
+   }
   },
   {
    "id": 50633881013,
@@ -509,5 +600,5 @@
    }
   }
  ],
- "at": 1797774910557
+ "at": 1797774954011
 }
