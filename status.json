@@ -27,6 +27,118 @@
  ],
  "runs": [
   {
+   "id": 50686725591,
+   "run_number": 700,
+   "head_branch": "team/kern",
+   "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
+   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
+   "created_at": "2026-12-20T22:10:28Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686721152,
+   "run_number": 699,
+   "head_branch": "team/kern",
+   "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
+   "display_title": "Korbkorrektur, Kanten und Oberflächen prüfen",
+   "created_at": "2026-12-20T22:10:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686720197,
+   "run_number": 698,
+   "head_branch": "team/interface",
+   "head_sha": "e290706ab5b10b4c71a82176726e36ea7ed70aa8",
+   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
+   "created_at": "2026-12-20T22:10:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686713219,
+   "run_number": 697,
+   "head_branch": "team/interface",
+   "head_sha": "e290706ab5b10b4c71a82176726e36ea7ed70aa8",
+   "display_title": "Korb als bearbeitbaren Kassenbon anzeigen und Modulserie anbieten",
+   "created_at": "2026-12-20T22:10:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686707080,
+   "run_number": 696,
+   "head_branch": "team/stadt",
+   "head_sha": "f30fda4ea272165569269929d745c44129b60f71",
+   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
+   "created_at": "2026-12-20T22:10:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686701403,
+   "run_number": 695,
+   "head_branch": "team/stadt",
+   "head_sha": "f30fda4ea272165569269929d745c44129b60f71",
+   "display_title": "Bauhof-Modulserie, Paketetiketten und Feinkostholz mit geraden Regalen",
+   "created_at": "2026-12-20T22:10:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686694421,
+   "run_number": 694,
+   "head_branch": "team/ausbau",
+   "head_sha": "6ee4652a130022d16aba19a584ef423329788362",
+   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
+   "created_at": "2026-12-20T22:10:12Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50686688533,
+   "run_number": 693,
+   "head_branch": "team/ausbau",
+   "head_sha": "6ee4652a130022d16aba19a584ef423329788362",
+   "display_title": "Sechs kombinierbare Tresenelemente, Einrasten und Einzelfarben an Ble…",
+   "created_at": "2026-12-20T22:10:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50686264024,
    "run_number": 692,
    "head_branch": "team/kern",
@@ -597,161 +709,7 @@
     "expires_at": "2027-01-19T21:56:21Z",
     "created_at": "2026-12-20T21:56:25Z"
    }
-  },
-  {
-   "id": 50685155124,
-   "run_number": 675,
-   "head_branch": "team/interface",
-   "head_sha": "07b16add0ea16dc2068186b1bf5dff62d07add36",
-   "display_title": "Wirkung der Arbeitsplätze im Möbelhaus anzeigen",
-   "created_at": "2026-12-20T21:55:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.270",
-   "combined": true,
-   "file": {
-    "id": 17389877212,
-    "size_in_bytes": 65468909,
-    "expires_at": "2027-01-19T21:56:50Z",
-    "created_at": "2026-12-20T21:56:54Z"
-   }
-  },
-  {
-   "id": 50685138202,
-   "run_number": 674,
-   "head_branch": "team/stadt",
-   "head_sha": "aa40612fbd845cb4c713ed272e05ebdb6f6be10d",
-   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
-   "created_at": "2026-12-20T21:55:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.269",
-   "combined": true,
-   "file": {
-    "id": 17390175814,
-    "size_in_bytes": 65468911,
-    "expires_at": "2027-01-19T21:56:44Z",
-    "created_at": "2026-12-20T21:56:49Z"
-   }
-  },
-  {
-   "id": 50685138202,
-   "run_number": 674,
-   "head_branch": "team/stadt",
-   "head_sha": "aa40612fbd845cb4c713ed272e05ebdb6f6be10d",
-   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
-   "created_at": "2026-12-20T21:55:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.269",
-   "combined": false,
-   "file": {
-    "id": 17390245351,
-    "size_in_bytes": 64448849,
-    "expires_at": "2027-01-19T21:56:03Z",
-    "created_at": "2026-12-20T21:56:06Z"
-   }
-  },
-  {
-   "id": 50685132713,
-   "run_number": 673,
-   "head_branch": "team/stadt",
-   "head_sha": "aa40612fbd845cb4c713ed272e05ebdb6f6be10d",
-   "display_title": "Schaufenster verglasen und Fachmärkte nur mit aktivem Einkauf laden",
-   "created_at": "2026-12-20T21:55:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.268",
-   "combined": true,
-   "file": {
-    "id": 17390305711,
-    "size_in_bytes": 65468902,
-    "expires_at": "2027-01-19T21:57:13Z",
-    "created_at": "2026-12-20T21:57:18Z"
-   }
-  },
-  {
-   "id": 50685100337,
-   "run_number": 672,
-   "head_branch": "team/spielsystem",
-   "head_sha": "54da96ab9397954f1449538c8f1096985ea7b178",
-   "display_title": "Werkstattvorteile und Nachfrage nach verfügbaren Tischen",
-   "created_at": "2026-12-20T21:55:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.267",
-   "combined": true,
-   "file": {
-    "id": 17389957417,
-    "size_in_bytes": 65468737,
-    "expires_at": "2027-01-19T21:56:12Z",
-    "created_at": "2026-12-20T21:56:15Z"
-   }
-  },
-  {
-   "id": 50685100337,
-   "run_number": 672,
-   "head_branch": "team/spielsystem",
-   "head_sha": "54da96ab9397954f1449538c8f1096985ea7b178",
-   "display_title": "Werkstattvorteile und Nachfrage nach verfügbaren Tischen",
-   "created_at": "2026-12-20T21:55:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.267",
-   "combined": false,
-   "file": {
-    "id": 17389692564,
-    "size_in_bytes": 63871120,
-    "expires_at": "2027-01-19T21:55:44Z",
-    "created_at": "2026-12-20T21:55:47Z"
-   }
-  },
-  {
-   "id": 50685076923,
-   "run_number": 671,
-   "head_branch": "team/spielsystem",
-   "head_sha": "54da96ab9397954f1449538c8f1096985ea7b178",
-   "display_title": "Werkstattvorteile und Nachfrage nach verfügbaren Tischen",
-   "created_at": "2026-12-20T21:54:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.266",
-   "combined": true,
-   "file": {
-    "id": 17389249883,
-    "size_in_bytes": 65468739,
-    "expires_at": "2027-01-19T21:56:21Z",
-    "created_at": "2026-12-20T21:56:25Z"
-   }
   }
  ],
- "at": 1797804476919
+ "at": 1797804633961
 }
