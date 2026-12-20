@@ -33,7 +33,7 @@
    "head_sha": "7e2e73b5fd4e304a5c9a318c08bf7440829b2050",
    "display_title": "Café-PC mit Vorratstabelle, Teamprofilen, Kampagnen und Stadtprojekten",
    "created_at": "2026-12-20T16:32:51Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -621,29 +621,7 @@
     "expires_at": "2027-01-19T15:45:02Z",
     "created_at": "2026-12-20T15:45:07Z"
    }
-  },
-  {
-   "id": 50645507936,
-   "run_number": 458,
-   "head_branch": "team/spielsystem",
-   "head_sha": "7da44bb217ceda24f08dd0669e619b90ed6674c1",
-   "display_title": "Einkauf begrenzen, laufende Lieferungen reservieren und Einkaufspreis…",
-   "created_at": "2026-12-20T15:42:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.53",
-   "combined": true,
-   "file": {
-    "id": 17374400587,
-    "size_in_bytes": 45552253,
-    "expires_at": "2027-01-19T15:44:06Z",
-    "created_at": "2026-12-20T15:44:10Z"
-   }
   }
  ],
- "at": 1797784379107
+ "at": 1797784394594
 }
