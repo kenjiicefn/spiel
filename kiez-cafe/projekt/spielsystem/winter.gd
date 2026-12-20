@@ -8,7 +8,23 @@ const FIT=["Kühlschrank","Matcha-Station","Kuchenvitrine","Heißgetränke-Bar",
 const COST=[180,240,290,330,480,750,390,540,95]
 const REQUIRE=[-1,0,0,0,-1,-1,5,6,-1]
 const ING=["Bohnen","Vollmilch","Teig","Käse","Haferdrink","Mandeldrink","Matcha","Beeren"]
-const SUPPLY=[4,3,4,5,5,6,7,5]
+# Express prices per ten portions, rounded once for the whole purchase.
+const SUPPLY=[12,14,10,16,18,20,24,17]
+
+static func capacity(s):
+	if s.has("winter") and has(s.winter,4): return 300
+	return 120 if s.projects[0] else 60
+
+static func space(s,k):
+	var reserved=s.cargo[k] if k<4 and s.shipment>=0 else 0
+	return maxi(0,capacity(s)-count(s,k)-reserved)
+
+static func quantity(s,k):
+	return mini(space(s,k),10 if has(s.winter,4) else 6)
+
+static func supply_price(s,k):
+	return ceili(quantity(s,k)*SUPPLY[k]/10.)
+
 # Name, device, recipe, sale, unlock
 const MENU=[
 	["Matcha Latte",1,[6,1],14,45],["Iced Matcha",1,[6,4],16,80],
@@ -107,8 +123,10 @@ static func action(s,i,actor):
 		return MENU[j][0]+" freigeschaltet"
 	if i>=370 and i<378:
 		var k=i-370
-		if !buy(s,SUPPLY[k]): return "Zu wenig Geld"
-		add(s,k,10 if has(w,4) else 6)
+		var amount=quantity(s,k)
+		if !amount: return ING[k]+" · Lager voll oder reserviert"
+		if !buy(s,supply_price(s,k)): return "Zu wenig Geld"
+		add(s,k,amount)
 		return ING[k]+" eingelagert"
 	if i>=390 and i<393:
 		var j=i-390
@@ -192,10 +210,11 @@ static func advance(s):
 			busy[role]|=bit
 			if s.time<w.due[lane]-.65*t+delay(w,lane,role,t): break
 			var cost=wage(t)
-			if s.money<cost+(SUPPLY[k] if role==0 else 0): break
+			if role==0 and !quantity(s,k): break
+			if s.money<cost+(supply_price(s,k) if role==0 else 0): break
 			if role==0:
 				action(s,370+k,1)
-				if t>=3: add(s,k,t-2)
+				if t>=3: add(s,k,mini(space(s,k),t-2))
 				w.due[lane]=s.time+5.
 			else:
 				process_order(s,lane,t)
