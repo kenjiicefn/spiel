@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50644958021,
+   "run_number": 455,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c9c05cf5d58187d61aab52a46bd4fb3591a8592b",
+   "display_title": "Merge pull request #125 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T15:37:48Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50644791013,
    "run_number": 454,
    "head_branch": "team/ausbau",
@@ -77,12 +91,20 @@
    "head_sha": "08a93a00a31fe6fb8a9ef1dc4d3564f72e3ab6b3",
    "display_title": "Möbelscanner für Anbau, Terrasse, Theke, Lager und TV mit neuen Dekor…",
    "created_at": "2026-12-20T15:36:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.48",
+   "combined": true,
+   "file": {
+    "id": 17373542585,
+    "size_in_bytes": 45550991,
+    "expires_at": "2027-01-19T15:37:38Z",
+    "created_at": "2026-12-20T15:37:42Z"
+   }
   },
   {
    "id": 50644784353,
@@ -91,12 +113,42 @@
    "head_sha": "be2b0cfd411b7125b46a3cb196321d40c632e1a5",
    "display_title": "Erster Upgrade-Auftrag, Freischalthilfen, Möbelplan und maximal drei Tassen",
    "created_at": "2026-12-20T15:36:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.47",
+   "combined": true,
+   "file": {
+    "id": 17373148362,
+    "size_in_bytes": 45550990,
+    "expires_at": "2027-01-19T15:37:48Z",
+    "created_at": "2026-12-20T15:37:52Z"
+   }
+  },
+  {
+   "id": 50644784353,
+   "run_number": 452,
+   "head_branch": "team/interface",
+   "head_sha": "be2b0cfd411b7125b46a3cb196321d40c632e1a5",
+   "display_title": "Erster Upgrade-Auftrag, Freischalthilfen, Möbelplan und maximal drei Tassen",
+   "created_at": "2026-12-20T15:36:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.47",
+   "combined": false,
+   "file": {
+    "id": 17373881053,
+    "size_in_bytes": 45539969,
+    "expires_at": "2027-01-19T15:36:47Z",
+    "created_at": "2026-12-20T15:36:50Z"
+   }
   },
   {
    "id": 50644779528,
@@ -735,5 +787,5 @@
    }
   }
  ],
- "at": 1797781067130
+ "at": 1797781082657
 }
