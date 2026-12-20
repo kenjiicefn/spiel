@@ -785,29 +785,7 @@
     "expires_at": "2027-01-19T17:50:27Z",
     "created_at": "2026-12-20T17:50:31Z"
    }
-  },
-  {
-   "id": 50659089500,
-   "run_number": 547,
-   "head_branch": "team/interface",
-   "head_sha": "2f2b027e97203c29fe97db81c87ee95cabda82ad",
-   "display_title": "Depot auf Karte, Ausstellungsstücke an der Kasse und gemeinsamer Café…",
-   "created_at": "2026-12-20T17:49:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.142",
-   "combined": true,
-   "file": {
-    "id": 17379286743,
-    "size_in_bytes": 45603019,
-    "expires_at": "2027-01-19T17:51:01Z",
-    "created_at": "2026-12-20T17:51:05Z"
-   }
   }
  ],
- "at": 1797789960778
+ "at": 1797789976644
 }
