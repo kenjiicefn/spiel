@@ -39,6 +39,17 @@ static func furniture(k):
 			a.box(Vector3(0,.012,side*1.07),Vector3(5.1,.017,.068),WHITE)
 		a.rod(Vector3(-2.31,0,-1.34),Vector3(-2.31,2.28,-1.34),.067,"939d9a")
 		m.casing(Vector3(-2.31,2.02,-1.335),Vector3(.58,.68,.069),.042,"295b9b",.25)
+		m.casing(Vector3(0,.026,-.998),Vector3(4.92,.109,.138),.033,"858983",.12)
+		for x in [-1.62,1.62]:
+			m.casing(Vector3(x,.082,-.958),Vector3(.67,.112,.187),.039,"303d40",.16)
+			for dx in [-.19,.19]:
+				a.box(Vector3(x+dx,.11,-.86),Vector3(.158,.048,.009),GOLD)
+			a.box(Vector3(x,.016,.952),Vector3(.64,.02,.174),"263436")
+			for i in 10: a.box(Vector3(x-.279+i*.062,.031,.952),Vector3(.021,.013,.162),"929f9f")
+		for side in [-1,1]:
+			for j in range(5): a.box(Vector3(2.42*side,.026,-.74+.37*j),Vector3(.067,.016,.169),GOLD,Vector3(0,side*.37,0))
+		a.box(Vector3(-2.31,2.388,-1.331),Vector3(.61,.061,.17),GREEN)
+		a.box(Vector3(-2.31,2.35,-1.262),Vector3(.52,.018,.041),"ffefb3",Vector3.ZERO,true)
 		label(n,"P",Vector3(-2.31,2.04,-1.291),.38)
 		label(n,"KIEZ",Vector3(-2.31,1.79,-1.29),.076)
 	elif k==1:
@@ -137,7 +148,49 @@ func build_bus():
 		wheel.position.y=.396
 		wheels.append(wheel)
 	a.box(Vector3(-2.32,.363,-1.06),Vector3(1.19,.079,.388),"9ea5a6")
-	var signboard=label(bus,"14   LINDENVIERTEL",Vector3(-4.175,2.57,0),.145)
+	# Front mask, laminated glass seals, wipers and a recessed service grille.
+	for end in [-1,1]:
+		var nose=4.208*end
+		m.casing(Vector3(nose,.51,0),Vector3(.19,.235,2.1),.072,"192b30",.45)
+		m.casing(Vector3(nose*1.019,.72,0),Vector3(.036,.16,.59),.014,WHITE,.15)
+		var plate=label(bus,"B • KC 1414",Vector3(4.32*end,.72,0),.076)
+		plate.rotation.y=end*PI/2
+		for j in 6:
+			a.box(Vector3(nose,.87+.048*j,0),Vector3(.055,.027,1.34),"18282f")
+		for side in [-1,1]:
+			var z=side*.87
+			a.rod(Vector3(nose,1.27,z),Vector3(nose,2.76,z),.055,"101e23")
+			if end<0:
+				a.rod(Vector3(-4.22,1.32,z*.32),Vector3(-4.22,1.63,z*.78),.019,"0c1419")
+				a.rod(Vector3(-4.23,1.54,z*.14),Vector3(-4.23,1.68,z*.92),.024,"101919")
+				a.rod(Vector3(-3.94,2.68,side),Vector3(-4.37,2.58,side*1.33),.035,"1c2a2a")
+				m.casing(Vector3(-4.37,2.36,side*1.33),Vector3(.13,.5,.221),.053,GREEN,.37)
+				m.casing(Vector3(-4.3,2.36,side*1.33),Vector3(.022,.418,.186),.009,"9cbdc3",.76)
+			for j in 3:
+				a.ball(Vector3(4.26*end,.749,side*(.705+.093*j)),Vector3(.068,.086,.076),"fff4d4" if end<0 else "ff4535",true)
+	for side in [-1,1]:
+		for axle in [-2.86,2.86]:
+			for j in 14:
+				var p=Vector3(axle,.397,side*1.102)
+				var angle=PI*j/14.
+				a.rod(p+.535*Vector3(cos(angle),sin(angle),0),p+.535*Vector3(cos(angle+PI/14.),sin(angle+PI/14.),0),.046,"222e32")
+		for i in 7:
+			if side<0 and i==1: continue
+			var x=-3.48+i*1.16
+			a.box(Vector3(x,2.719,side*1.101),Vector3(1.13,.052,.026),"82999d")
+			a.box(Vector3(x+.26,2.03,side*1.087),Vector3(.044,1.17,.012),"486572",Vector3(0,0,-.32))
+			if i in [2,3,4]:
+				a.box(Vector3(x,.506,side*1.071),Vector3(1.144,.041,.013),GOLD)
+				a.box(Vector3(x+.561,.833,side*1.071),Vector3(.012,.563,.015),"0f302d")
+				a.box(Vector3(x+.39,.988,side*1.084),Vector3(.162,.031,.026),"afb9b5")
+		var logo=label(bus,"14    /    KIEZ MOBIL",Vector3(.02,.81,side*1.09),.195)
+		logo.rotation.y=PI if side<0 else 0.
+		var destination=label(bus,"14   LINDENVIERTEL",Vector3(-.08,2.53,side*1.118),.132)
+		destination.rotation.y=logo.rotation.y
+		destination.modulate=Color(GOLD)
+		for j in 8:
+			a.box(Vector3(3.834,.587+.06*j,side*1.074),Vector3(.446,.029,.018),"132c30")
+	var signboard=label(bus,"14   LINDENVIERTEL",Vector3(-4.243,2.57,0),.145)
 	signboard.rotation.y=-PI/2
 	signboard.modulate=Color(GOLD)
 	a.finish()
