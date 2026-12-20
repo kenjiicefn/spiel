@@ -361,7 +361,7 @@ func overview():
 		var x = 122 + i * 307
 		txt(B.ING[i], x, 566, 182, 32, 20, SOFT)
 		txt(str(s.pantry[i]), x + 170, 566, 90, 32, 21, INK, 2)
-		meter(x, 609, 260, "c2663f" if s.pantry[i] < 3 else GREEN, s.pantry[i] / 16.0)
+		meter(x, 609, 260, "c2663f" if s.pantry[i] < 3 else GREEN, minf(1.,float(s.pantry[i])/B.Supplies.capacity(s)))
 		txt("%d × %s fertig" % [s.stock[i], g.FOOD[i]], x, 638, 289, 35, 17, SOFT)
 var cart=[0,0,0,0,0,0,0,0]
 var aisle=0
@@ -434,7 +434,8 @@ func purchase():
 	elif g.biz.needs_help(s) if g.biz.has_method("needs_help") else (s.money<6 and g.biz.missing(s,g.wanted())>=0):
 		btn("Starthilfe",942,546,378,54,g.send.bind(26),GOLD)
 	else:
-		btn("Bestellen   ·   %d €"%total[1],942,546,378,54,g.checkout,GOLD,19,total[1]<=0 or s.money<total[1])
+		var fits=g.biz.fits(s,total[2])
+		btn("Bestellen   ·   %d €"%total[1] if fits else "Zu wenig Lagerplatz",942,546,378,54,g.checkout,GOLD,19,!fits or total[1]<=0 or s.money<total[1])
 	btn("Warenkorb leeren",942,617,378,44,empty_cart,"285449",17)
 func security():
 	var s=g.state
@@ -916,14 +917,16 @@ func depot():
 		box(x,247,299,168,PAPER)
 		txt(names[k],x+18,259,267,36,23)
 		txt("%d × %s   ·   Lager %d"%[Shop.BUNDLES[i][k],B.ING[k],g.state.pantry[k]],x+18,299,271,30,17,SOFT)
-		btn("Kaufen   ·   %d €"%Shop.COSTS[i],x+17,343,265,50,cook.bind(88+i),GREEN,18,g.state.money<Shop.COSTS[i])
+		var fits=g.biz.fits(g.state,Shop.BUNDLES[i])
+		btn("Kaufen   ·   %d €"%Shop.COSTS[i] if fits else "Zu wenig Lagerplatz",x+17,343,265,50,cook.bind(88+i),GREEN,18,!fits or g.state.money<Shop.COSTS[i])
 	for j in 3:
 		var x=94+423*j
 		box(x,435,404,264,PAPER)
 		txt(["Donut-Set","Backtag","Großküche"][j],x+22,449,355,40,25)
 		for k in 4:
 			txt("%s   × %d"%[B.ING[k],Shop.BUNDLES[j][k]],x+24,495+k*31,355,31,18,SOFT)
-		btn("Kaufen   ·   %d €"%Shop.COSTS[j],x+23,631,357,50,cook.bind(88+j),GREEN,18,g.state.money<Shop.COSTS[j])
+		var fits=g.biz.fits(g.state,Shop.BUNDLES[j])
+		btn("Kaufen   ·   %d €"%Shop.COSTS[j] if fits else "Zu wenig Lagerplatz",x+23,631,357,50,cook.bind(88+j),GREEN,18,!fits or g.state.money<Shop.COSTS[j])
 
 func showroom(id,meal=false):
 	var holder=SubViewportContainer.new()
