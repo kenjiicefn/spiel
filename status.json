@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50641521302,
+   "run_number": 409,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ec10469d93b067dc26fe3e95de09f84fb7ebae8d",
+   "display_title": "Merge pull request #111 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T15:06:18Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50641448750,
    "run_number": 408,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,12 +61,40 @@
    "head_sha": "52a355a6d934050749943fe340e73b2548fc7bae",
    "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
    "created_at": "2026-12-20T15:04:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17372730423,
+    "size_in_bytes": 45522085,
+    "expires_at": "2027-01-19T15:06:06Z",
+    "created_at": "2026-12-20T15:06:09Z"
+   }
+  },
+  {
+   "id": 50641352541,
+   "run_number": 407,
+   "head_branch": "team/spielsystem",
+   "head_sha": "52a355a6d934050749943fe340e73b2548fc7bae",
+   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
+   "created_at": "2026-12-20T15:04:47Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17372660456,
+    "size_in_bytes": 45501686,
+    "expires_at": "2027-01-19T15:05:27Z",
+    "created_at": "2026-12-20T15:05:31Z"
+   }
   },
   {
    "id": 50641347966,
@@ -61,12 +103,19 @@
    "head_sha": "52a355a6d934050749943fe340e73b2548fc7bae",
    "display_title": "Hauskarten- und Bilanztest mit getrennten temporären Spielständen aus…",
    "created_at": "2026-12-20T15:04:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17371949176,
+    "size_in_bytes": 45522089,
+    "expires_at": "2027-01-19T15:06:04Z",
+    "created_at": "2026-12-20T15:06:08Z"
+   }
   },
   {
    "id": 50641246251,
@@ -683,28 +732,7 @@
     "expires_at": "2027-01-19T14:28:20Z",
     "created_at": "2026-12-20T14:28:24Z"
    }
-  },
-  {
-   "id": 50637413535,
-   "run_number": 385,
-   "head_branch": "team/spielsystem",
-   "head_sha": "01a8fa394e545b5046b213a1896899013791cbf3",
-   "display_title": "Reale Portionszahlen, Notvorrat-Test und erreichbarer Ruheplatz für Jule",
-   "created_at": "2026-12-20T14:27:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370278990,
-    "size_in_bytes": 45506726,
-    "expires_at": "2027-01-19T14:28:42Z",
-    "created_at": "2026-12-20T14:28:46Z"
-   }
   }
  ],
- "at": 1797779161626
+ "at": 1797779182782
 }
