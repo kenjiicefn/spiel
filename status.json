@@ -33,7 +33,7 @@
    "head_sha": "2f2b027e97203c29fe97db81c87ee95cabda82ad",
    "display_title": "Depot auf Karte, Ausstellungsstücke an der Kasse und gemeinsamer Caféname",
    "created_at": "2026-12-20T17:49:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "2f2b027e97203c29fe97db81c87ee95cabda82ad",
    "display_title": "Depot auf Karte, Ausstellungsstücke an der Kasse und gemeinsamer Café…",
    "created_at": "2026-12-20T17:49:50Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -133,12 +133,20 @@
    "head_sha": "b33890f645b66a222bff543975d570de42d99764",
    "display_title": "Geschlossene Treppenverkleidung, Teleskoptüren und Team-Ausbau",
    "created_at": "2026-12-20T17:48:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.138",
+   "combined": true,
+   "file": {
+    "id": 17379326319,
+    "size_in_bytes": 45602848,
+    "expires_at": "2027-01-19T17:49:54Z",
+    "created_at": "2026-12-20T17:49:58Z"
+   }
   },
   {
    "id": 50658890977,
@@ -651,5 +659,5 @@
    }
   }
  ],
- "at": 1797788998572
+ "at": 1797789012716
 }
