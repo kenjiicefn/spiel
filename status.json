@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50655012271,
+   "run_number": 515,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5963a9476081c20418d93b798f1d81829e4f00d9",
+   "display_title": "Merge pull request #141 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T17:11:43Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50654972612,
+   "run_number": 514,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5de7e934d7d00eaf44b2b8b2eec577fdfc7fa190",
+   "display_title": "Merge pull request #140 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-20T17:11:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50654895799,
    "run_number": 513,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,8 +75,8 @@
    "head_sha": "0d349f13ff98e0da03d4892fb75e46a020131469",
    "display_title": "Merge pull request #139 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T17:10:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -667,73 +695,7 @@
     "expires_at": "2027-01-19T16:39:27Z",
     "created_at": "2026-12-20T16:39:31Z"
    }
-  },
-  {
-   "id": 50651492980,
-   "run_number": 492,
-   "head_branch": "team/spielsystem",
-   "head_sha": "69d89612b8399c034c1049864f3a086cd5aec081",
-   "display_title": "Anreisen und Parkplätze an Besuche binden",
-   "created_at": "2026-12-20T16:38:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.87",
-   "combined": true,
-   "file": {
-    "id": 17376287480,
-    "size_in_bytes": 45579150,
-    "expires_at": "2027-01-19T16:40:13Z",
-    "created_at": "2026-12-20T16:40:17Z"
-   }
-  },
-  {
-   "id": 50651485201,
-   "run_number": 491,
-   "head_branch": "team/kern",
-   "head_sha": "78e79409aa0cca42379580a543f5e11b7db8409a",
-   "display_title": "Kurze Bewegungsschritte an Wänden und Durchgängen",
-   "created_at": "2026-12-20T16:38:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.86",
-   "combined": true,
-   "file": {
-    "id": 17376875466,
-    "size_in_bytes": 45579155,
-    "expires_at": "2027-01-19T16:39:42Z",
-    "created_at": "2026-12-20T16:39:46Z"
-   }
-  },
-  {
-   "id": 50651485201,
-   "run_number": 491,
-   "head_branch": "team/kern",
-   "head_sha": "78e79409aa0cca42379580a543f5e11b7db8409a",
-   "display_title": "Kurze Bewegungsschritte an Wänden und Durchgängen",
-   "created_at": "2026-12-20T16:38:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.86",
-   "combined": false,
-   "file": {
-    "id": 17375858579,
-    "size_in_bytes": 45552068,
-    "expires_at": "2027-01-19T16:39:15Z",
-    "created_at": "2026-12-20T16:39:18Z"
-   }
   }
  ],
- "at": 1797786654440
+ "at": 1797786707850
 }
