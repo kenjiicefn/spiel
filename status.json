@@ -57,12 +57,19 @@
    "head_sha": "32e9107df9e9c67ea170fc9285e2d2c1b4d41bbd",
    "display_title": "Schichtwechsel und freie Geräte in geöffneten Menüs aktualisieren",
    "created_at": "2026-12-20T12:20:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365686067,
+    "size_in_bytes": 45478351,
+    "expires_at": "2027-01-19T12:21:59Z",
+    "created_at": "2026-12-20T12:22:04Z"
+   }
   },
   {
    "id": 50624306263,
@@ -113,12 +120,40 @@
    "head_sha": "8cb229d43419e60cc0064e705b2b6b70bb807c0f",
    "display_title": "A5/A6 · Wartung für zehn Stationen und Urlaub im Schichtplan",
    "created_at": "2026-12-20T12:19:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17364699037,
+    "size_in_bytes": 45478025,
+    "expires_at": "2027-01-19T12:22:00Z",
+    "created_at": "2026-12-20T12:22:04Z"
+   }
+  },
+  {
+   "id": 50624277549,
+   "run_number": 300,
+   "head_branch": "team/interface",
+   "head_sha": "8cb229d43419e60cc0064e705b2b6b70bb807c0f",
+   "display_title": "A5/A6 · Wartung für zehn Stationen und Urlaub im Schichtplan",
+   "created_at": "2026-12-20T12:19:54Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17364604177,
+    "size_in_bytes": 45476009,
+    "expires_at": "2027-01-19T12:20:35Z",
+    "created_at": "2026-12-20T12:20:38Z"
+   }
   },
   {
    "id": 50624273477,
@@ -597,5 +632,5 @@
    "common": true
   }
  ],
- "at": 1797769325262
+ "at": 1797769340724
 }
