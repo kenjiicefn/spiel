@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50642791826,
+   "run_number": 419,
+   "head_branch": "team/npc",
+   "head_sha": "4898487a2302457bb1890953c8cfabc4f0de78fc",
+   "display_title": "Sichtbare 3D-Reaktion bei gestörten Gästen",
+   "created_at": "2026-12-20T15:17:53Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50642788443,
+   "run_number": 418,
+   "head_branch": "team/npc",
+   "head_sha": "4898487a2302457bb1890953c8cfabc4f0de78fc",
+   "display_title": "Gäste unterbrechen Essen und protestieren mit Hand und Augenbrauen",
+   "created_at": "2026-12-20T15:17:51Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50642683087,
    "run_number": 417,
    "head_branch": "team/interface",
@@ -61,12 +89,20 @@
    "head_sha": "908c6541ad85b819529b6a66923eb2f038272c58",
    "display_title": "Büro mit übersichtlicher Schichtzentrale und klar getrennten Arbeitsb…",
    "created_at": "2026-12-20T15:16:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": null,
+   "combined": true,
+   "file": {
+    "id": 17373046525,
+    "size_in_bytes": 45522764,
+    "expires_at": "2027-01-19T15:17:56Z",
+    "created_at": "2026-12-20T15:17:59Z"
+   }
   },
   {
    "id": 50642467913,
@@ -667,5 +703,5 @@
    }
   }
  ],
- "at": 1797779831169
+ "at": 1797779884733
 }
