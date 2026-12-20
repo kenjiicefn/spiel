@@ -1,30 +1,5 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
-   "ref": "refs/heads/team/interface"
-  },
-  {
-   "ref": "refs/heads/team/kern"
-  },
-  {
-   "ref": "refs/heads/team/laden"
-  },
-  {
-   "ref": "refs/heads/team/npc"
-  },
-  {
-   "ref": "refs/heads/team/produkte"
-  },
-  {
-   "ref": "refs/heads/team/spielsystem"
-  },
-  {
-   "ref": "refs/heads/team/stadt"
-  }
- ],
+ "refs": [],
  "runs": [
   {
    "id": 50626145213,
@@ -61,8 +36,8 @@
    "head_sha": "023c44f651e388fa036a18bf5c94cf3155a36962",
    "display_title": "Merge pull request #99 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T12:37:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -690,112 +665,7 @@
     "expires_at": "2027-01-19T12:30:37Z",
     "created_at": "2026-12-20T12:30:42Z"
    }
-  },
-  {
-   "id": 50625039785,
-   "run_number": 322,
-   "head_branch": "team/kern",
-   "head_sha": "916bc9ad89c0d3b136e8aa4f7fdf5a673a81134c",
-   "display_title": "Sitzprüfung für Host und Gäste und aktualisierte Spieltests",
-   "created_at": "2026-12-20T12:27:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365926586,
-    "size_in_bytes": 45479215,
-    "expires_at": "2027-01-19T12:28:43Z",
-    "created_at": "2026-12-20T12:28:47Z"
-   }
-  },
-  {
-   "id": 50625039785,
-   "run_number": 322,
-   "head_branch": "team/kern",
-   "head_sha": "916bc9ad89c0d3b136e8aa4f7fdf5a673a81134c",
-   "display_title": "Sitzprüfung für Host und Gäste und aktualisierte Spieltests",
-   "created_at": "2026-12-20T12:27:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17365617754,
-    "size_in_bytes": 45478861,
-    "expires_at": "2027-01-19T12:27:53Z",
-    "created_at": "2026-12-20T12:27:56Z"
-   }
-  },
-  {
-   "id": 50625034685,
-   "run_number": 321,
-   "head_branch": "team/kern",
-   "head_sha": "916bc9ad89c0d3b136e8aa4f7fdf5a673a81134c",
-   "display_title": "Sitzplätze hinter Wänden sperren und Regressionstests für Küche, Kass…",
-   "created_at": "2026-12-20T12:27:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365383712,
-    "size_in_bytes": 45479217,
-    "expires_at": "2027-01-19T12:28:25Z",
-    "created_at": "2026-12-20T12:28:29Z"
-   }
-  },
-  {
-   "id": 50625015871,
-   "run_number": 320,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0660cedb6d37e206de3812cb6278bcad6211da01",
-   "display_title": "Merge pull request #92 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T12:27:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17365571861,
-    "size_in_bytes": 45479216,
-    "expires_at": "2027-01-19T12:28:27Z",
-    "created_at": "2026-12-20T12:28:31Z"
-   }
-  },
-  {
-   "id": 50625015871,
-   "run_number": 320,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0660cedb6d37e206de3812cb6278bcad6211da01",
-   "display_title": "Merge pull request #92 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T12:27:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": false,
-   "file": {
-    "id": 17365522970,
-    "size_in_bytes": 45478493,
-    "expires_at": "2027-01-19T12:27:49Z",
-    "created_at": "2026-12-20T12:27:52Z"
-   }
   }
  ],
- "at": 1797770343522
+ "at": 1797770363079
 }
