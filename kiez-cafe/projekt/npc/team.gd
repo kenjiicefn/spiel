@@ -60,6 +60,7 @@ func _ready():
 	for n in [parcel, carry, vip]: add_child(n)
 	add_child(driver)
 	driver.build(18,16)
+	driver.fabric.set_shader_parameter("two_hands",true)
 	driver.fabric.set_shader_parameter("coat", Color("d8943b"))
 	add_child(held)
 	add_child(courier_box)
@@ -226,7 +227,8 @@ func update(s, b, dt, w):
 				if task[2]==0: task[2]=-i-1
 				else: game.dispatch.deliver(s,task)
 		if i==0:
-			a.pose_hand(Vector4(.25,.96,.34,1.) if carry.visible else Vector4.ZERO)
+			a.fabric.set_shader_parameter("two_hands",true)
+			a.pose_hand(Vector4(.245,.96,.34,1.) if carry.visible else Vector4.ZERO)
 		if i == 0 and carry.visible:
 			angle=a.rotation.y
 			carry.position = a.position + Vector3(0.363 * sin(angle), 0.84, 0.363 * cos(angle))
@@ -271,16 +273,31 @@ func follow(actor,i,goal,dt,limit,due=-1.):
 
 func goods_in_transit(s, cam, players, local, dt):
 	var eta = s.courier_until - s.time - 9.0
-	driver.visible = eta < 12.0 and eta > -9.0
-	courier_box.visible = driver.visible and eta > 0.0
+	var bulk=s.get("cargo",[]).reduce(func(n,v): return n+v,0)>=20 and get_parent().get("retail")!=null
+	driver.visible=absf(eta)<5.2 if bulk else eta<12. and eta> -9.
+	courier_box.visible=driver.visible and eta>0 and (!bulk or eta<4.4)
 	if driver.visible:
 		var distance=absf(eta)
-		var approach=distance*distance if distance<.5 else distance-.25
-		driver.position = Vector3(-1.79-approach*1.72,0,7.44)
-		driver.rotation.y = sign(eta) * PI * 0.5 if abs(eta) > 0.37 else PI
-		driver.walk(dt, 1.0)
-		courier_box.position=driver.position+Vector3(0,.89,.41).rotated(Vector3.UP,driver.rotation.y)
+		if bulk:
+			var progress=clampf(distance/4.3,0.,1.)
+			var corner=Vector3(-5.45,0,9.3)
+			driver.position=Vector3(-1.79,0,7.44).lerp(corner,minf(progress*1.3,1.)).lerp(Vector3(-5.46,0,10.96),smoothstep(.77,1.,progress))
+			var heading=lerp_angle(2.04,PI,smoothstep(.71,.84,progress))
+			driver.rotation.y=lerp_angle(PI,heading if eta>0 else heading-PI,smoothstep(0.,.39,distance))
+		else:
+			var approach=distance*distance if distance<.5 else distance-.25
+			driver.position=Vector3(-1.79-approach*1.72,0,7.44)
+			driver.rotation.y=sign(eta)*PI*.5 if distance>.37 else PI
+		driver.walk(dt,1.)
+		var lowering=1.-smoothstep(0.,.48,eta)
+		var lifting=1.-smoothstep(3.96,4.4,eta) if bulk else 1.
+		var base=.76+.13*lifting
+		driver.rotation.x-=.4*lowering*smoothstep(-.43,0.,eta)
+		courier_box.position=driver.position+Vector3(0,base,.398).rotated(Vector3.UP,driver.rotation.y)
+		courier_box.position=courier_box.position.lerp(parcel.position,lowering)
 		courier_box.rotation.y=driver.rotation.y
+		var grasp=smoothstep(-.32,.08,eta)*(1.-smoothstep(4.4,4.86,eta) if bulk else 1.)
+		driver.pose_hand(Vector4(.239,base+.102-.41*lowering,.386,grasp))
 	var owner_id=s.carrier if s.carrier else s.trash_owner
 	local=owner_id==multiplayer.get_unique_id()
 	held.visible = owner_id > 0
