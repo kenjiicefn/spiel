@@ -33,12 +33,42 @@
    "head_sha": "f704d2f194ec43bc3d346144f0f15987e7992cd3",
    "display_title": "Merge pull request #186 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T22:51:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.310",
+   "combined": true,
+   "file": {
+    "id": 17392840576,
+    "size_in_bytes": 68322364,
+    "expires_at": "2027-01-19T22:52:30Z",
+    "created_at": "2026-12-20T22:52:34Z"
+   }
+  },
+  {
+   "id": 50691004481,
+   "run_number": 715,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f704d2f194ec43bc3d346144f0f15987e7992cd3",
+   "display_title": "Merge pull request #186 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T22:51:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.310",
+   "combined": false,
+   "file": {
+    "id": 17392655439,
+    "size_in_bytes": 68321919,
+    "expires_at": "2027-01-19T22:51:52Z",
+    "created_at": "2026-12-20T22:51:55Z"
+   }
   },
   {
    "id": 50690779167,
@@ -113,8 +143,8 @@
    "head_sha": "1a20aba7681cabe56b15a6dbfb38e93c868099bf",
    "display_title": "Marktpass im Einkaufskorb mit Tagesziel und XP-Bonus",
    "created_at": "2026-12-20T22:48:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -645,5 +675,5 @@
    }
   }
  ],
- "at": 1797807086964
+ "at": 1797807163777
 }
