@@ -47,12 +47,19 @@
    "head_sha": "0c770b8c93a8455b52206f124db6ffbd71a757b4",
    "display_title": "Hauskarte mit Verkaufszielen, XP-Serien und Lieferkosten",
    "created_at": "2026-12-20T14:21:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17370582000,
+    "size_in_bytes": 45502763,
+    "expires_at": "2027-01-19T14:22:55Z",
+    "created_at": "2026-12-20T14:22:59Z"
+   }
   },
   {
    "id": 50636799780,
@@ -61,12 +68,40 @@
    "head_sha": "a2d46ec4a5801172151fceee8de93c42f91aaab7",
    "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
    "created_at": "2026-12-20T14:21:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17370302009,
+    "size_in_bytes": 45502763,
+    "expires_at": "2027-01-19T14:22:51Z",
+    "created_at": "2026-12-20T14:22:55Z"
+   }
+  },
+  {
+   "id": 50636799780,
+   "run_number": 378,
+   "head_branch": "team/interface",
+   "head_sha": "a2d46ec4a5801172151fceee8de93c42f91aaab7",
+   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
+   "created_at": "2026-12-20T14:21:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17370900283,
+    "size_in_bytes": 45497195,
+    "expires_at": "2027-01-19T14:22:29Z",
+    "created_at": "2026-12-20T14:22:34Z"
+   }
   },
   {
    "id": 50636770272,
@@ -75,12 +110,19 @@
    "head_sha": "a2d46ec4a5801172151fceee8de93c42f91aaab7",
    "display_title": "Figureneditor, Büroübersicht, Startregal und farbige 3D-Platzierung",
    "created_at": "2026-12-20T14:21:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17369753545,
+    "size_in_bytes": 45502470,
+    "expires_at": "2027-01-19T14:22:43Z",
+    "created_at": "2026-12-20T14:22:47Z"
+   }
   },
   {
    "id": 50636238718,
@@ -629,5 +671,5 @@
    }
   }
  ],
- "at": 1797776530017
+ "at": 1797776592180
 }
