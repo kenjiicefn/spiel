@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 50658538125,
+   "run_number": 534,
+   "head_branch": "team/stadt",
+   "head_sha": "29f377c2fadbe3c7a72b7c57c4274fb1b734222a",
+   "display_title": "Depot mit Vorplatz und Wohnstudio, Marktkassen und freie Eingänge",
+   "created_at": "2026-12-20T17:44:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50658534153,
+   "run_number": 533,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c8ce99269c01a931e525e8b9b32a8ec7276130c3",
+   "display_title": "Merge pull request #146 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T17:44:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50658533932,
+   "run_number": 532,
+   "head_branch": "team/stadt",
+   "head_sha": "29f377c2fadbe3c7a72b7c57c4274fb1b734222a",
+   "display_title": "Depot mit Vorplatz und Wohnstudio, Marktkassen und freie Eingänge",
+   "created_at": "2026-12-20T17:44:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50658439671,
    "run_number": 531,
    "head_branch": "team/produkte",
@@ -651,117 +693,7 @@
     "expires_at": "2027-01-19T17:10:13Z",
     "created_at": "2026-12-20T17:10:17Z"
    }
-  },
-  {
-   "id": 50654727275,
-   "run_number": 509,
-   "head_branch": "team/ausbau",
-   "head_sha": "74695af29c803d20bf0fa73e21aef113c4b83ce3",
-   "display_title": "Pflanzenscanner, vier Terminals, Hochregale und Galerieküche",
-   "created_at": "2026-12-20T17:09:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.104",
-   "combined": true,
-   "file": {
-    "id": 17378045550,
-    "size_in_bytes": 45590110,
-    "expires_at": "2027-01-19T17:10:35Z",
-    "created_at": "2026-12-20T17:10:39Z"
-   }
-  },
-  {
-   "id": 50654727275,
-   "run_number": 509,
-   "head_branch": "team/ausbau",
-   "head_sha": "74695af29c803d20bf0fa73e21aef113c4b83ce3",
-   "display_title": "Pflanzenscanner, vier Terminals, Hochregale und Galerieküche",
-   "created_at": "2026-12-20T17:09:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.104",
-   "combined": false,
-   "file": {
-    "id": 17378085180,
-    "size_in_bytes": 45585434,
-    "expires_at": "2027-01-19T17:09:46Z",
-    "created_at": "2026-12-20T17:09:50Z"
-   }
-  },
-  {
-   "id": 50654717463,
-   "run_number": 508,
-   "head_branch": "team/ausbau",
-   "head_sha": "74695af29c803d20bf0fa73e21aef113c4b83ce3",
-   "display_title": "Pflanzenscanner, vier Terminals, Hochregale und Galerieküche",
-   "created_at": "2026-12-20T17:08:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.103",
-   "combined": true,
-   "file": {
-    "id": 17377741839,
-    "size_in_bytes": 45589207,
-    "expires_at": "2027-01-19T17:09:55Z",
-    "created_at": "2026-12-20T17:09:58Z"
-   }
-  },
-  {
-   "id": 50654709875,
-   "run_number": 507,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8094a5d53f60c5fe772f8ebb5eee49fc2c64e326",
-   "display_title": "Kassengäste, Terminalwahl, Speisenlift und fünf neue Ausbauten",
-   "created_at": "2026-12-20T17:08:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.102",
-   "combined": true,
-   "file": {
-    "id": 17376958522,
-    "size_in_bytes": 45589206,
-    "expires_at": "2027-01-19T17:09:49Z",
-    "created_at": "2026-12-20T17:09:52Z"
-   }
-  },
-  {
-   "id": 50654709875,
-   "run_number": 507,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8094a5d53f60c5fe772f8ebb5eee49fc2c64e326",
-   "display_title": "Kassengäste, Terminalwahl, Speisenlift und fünf neue Ausbauten",
-   "created_at": "2026-12-20T17:08:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.102",
-   "combined": false,
-   "file": {
-    "id": 17378225118,
-    "size_in_bytes": 45583139,
-    "expires_at": "2027-01-19T17:09:44Z",
-    "created_at": "2026-12-20T17:09:48Z"
-   }
   }
  ],
- "at": 1797788674023
+ "at": 1797788688296
 }
