@@ -635,51 +635,7 @@
     "expires_at": "2027-01-19T17:43:11Z",
     "created_at": "2026-12-20T17:43:15Z"
    }
-  },
-  {
-   "id": 50658126158,
-   "run_number": 526,
-   "head_branch": "team/kern",
-   "head_sha": "0fe9db9fe26b194c3400501e03a44d5d66480555",
-   "display_title": "Standardrechte, Gastentfernung und zwölf löschbare Speicherplätze",
-   "created_at": "2026-12-20T17:40:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.121",
-   "combined": true,
-   "file": {
-    "id": 17378369897,
-    "size_in_bytes": 45595956,
-    "expires_at": "2027-01-19T17:42:11Z",
-    "created_at": "2026-12-20T17:42:15Z"
-   }
-  },
-  {
-   "id": 50658126158,
-   "run_number": 526,
-   "head_branch": "team/kern",
-   "head_sha": "0fe9db9fe26b194c3400501e03a44d5d66480555",
-   "display_title": "Standardrechte, Gastentfernung und zwölf löschbare Speicherplätze",
-   "created_at": "2026-12-20T17:40:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.121",
-   "combined": false,
-   "file": {
-    "id": 17378614460,
-    "size_in_bytes": 45595516,
-    "expires_at": "2027-01-19T17:41:33Z",
-    "created_at": "2026-12-20T17:41:37Z"
-   }
   }
  ],
- "at": 1797789034532
+ "at": 1797789061417
 }
