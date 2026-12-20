@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50626007054,
+   "run_number": 341,
+   "head_branch": "team/spielsystem",
+   "head_sha": "777e61d5b57c1d6aa8b8232f4e4a6a24ff57f7ed",
+   "display_title": "Gemeinsame Tische und sichere Abrechnung für Zweierbestellungen",
+   "created_at": "2026-12-20T12:36:36Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50626002656,
+   "run_number": 340,
+   "head_branch": "team/spielsystem",
+   "head_sha": "777e61d5b57c1d6aa8b8232f4e4a6a24ff57f7ed",
+   "display_title": "Zweierbestellungen gemeinsam platzieren und Produkte in Spielerhänden…",
+   "created_at": "2026-12-20T12:36:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50625920237,
    "run_number": 339,
    "head_branch": "team/kern",
@@ -47,12 +75,19 @@
    "head_sha": "befd5224ee79fb8e61089b99ff5b6d0a672d8f19",
    "display_title": "Greifpunkt auf die Handfläche legen und den zweiten Gastplatz sichern",
    "created_at": "2026-12-20T12:35:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365553249,
+    "size_in_bytes": 45484813,
+    "expires_at": "2027-01-19T12:36:46Z",
+    "created_at": "2026-12-20T12:36:50Z"
+   }
   },
   {
    "id": 50625886037,
@@ -699,5 +734,5 @@
    }
   }
  ],
- "at": 1797770163802
+ "at": 1797770219531
 }
