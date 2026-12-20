@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50636770272,
+   "run_number": 377,
+   "head_branch": "team/interface",
+   "head_sha": "a2d46ec4a5801172151fceee8de93c42f91aaab7",
+   "display_title": "Figureneditor, Büroübersicht, Startregal und farbige 3D-Platzierung",
+   "created_at": "2026-12-20T14:21:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50636238718,
    "run_number": 376,
    "head_branch": "team/stadt",
@@ -615,5 +629,5 @@
    }
   }
  ],
- "at": 1797776309368
+ "at": 1797776501315
 }
