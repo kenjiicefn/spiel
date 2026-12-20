@@ -799,7 +799,8 @@ func _process(dt):
 		if !poses.has(id): remote[id].queue_free();remote.erase(id)
 	for id in poses:
 		if id == multiplayer.get_unique_id(): continue
-		if !remote.has(id):
+		var fresh_avatar=!remote.has(id)
+		if fresh_avatar:
 			var avatar = Human.new()
 			add_child(avatar)
 			avatar.build(id % 7)
@@ -812,7 +813,7 @@ func _process(dt):
 			if seat!=null: p=seat[0]
 		var dest = Ausbau.world(p)
 		if !seated and poses[id].size()>2: dest.y+=poses[id][2]
-		var snap=seated or !a.previous_ground.is_finite() or a.position.distance_to(dest)>3.
+		var snap=seated or fresh_avatar or a.position.distance_to(dest)>3.
 		a.position = dest if snap else a.position.lerp(dest,1.-exp(-16.*dt))
 		a.rotation.y = poses[id][1] + PI
 		a.position.y=dest.y
