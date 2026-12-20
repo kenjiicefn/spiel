@@ -59,6 +59,14 @@ func build(i):
 		if i%5==3:
 			face.ball(Vector3(side*.098,eye.y-.034,.031),Vector3.ONE*.013,"dbad68")
 	if i%4==2: face.rod(eye+Vector3(-.009,.004,.011),eye+Vector3(.009,.004,.011),.004,"bd9556")
+	if i%4==3:
+		for row in 4:
+			face.shape("tube",Vector3(0,top-.268+.019*row,.038),Vector3(.222,.014,.235),"dc975a" if row%2 else "8d4030")
+	if i%3==2 and i not in [5,8]:
+		var pocket=Vector3(0,top-.535,-.26)
+		face.box(pocket,Vector3(.23,.145,.045),"925738")
+		face.box(pocket+Vector3(0,.04,-.026),Vector3(.225,.012,.008),"cb9351")
+		face.box(pocket+Vector3(.081,.022,-.033),Vector3(.012,.036,.009),"b4c1be")
 	face.finish()
 	phase = i * 1.72
 	scale = Vector3(1.0 + 0.046 * (i % 4), 1.0 + 0.017 * (i % 5), 1.0)
