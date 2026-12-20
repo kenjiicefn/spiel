@@ -47,7 +47,7 @@
    "head_sha": "f6609616f9e58b21c6697eee1e3d40c3d82615d6",
    "display_title": "Merge pull request #179 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T22:39:38Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -851,5 +851,5 @@
    }
   }
  ],
- "at": 1797806385446
+ "at": 1797806401559
 }
