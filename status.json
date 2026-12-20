@@ -75,8 +75,8 @@
    "head_sha": "5533f7f8e0efa401f376c7427cc95b5d48656316",
    "display_title": "Merge pull request #114 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T15:18:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -701,29 +701,7 @@
     "expires_at": "2027-01-19T14:42:24Z",
     "created_at": "2026-12-20T14:42:29Z"
    }
-  },
-  {
-   "id": 50638902082,
-   "run_number": 399,
-   "head_branch": "team/interface",
-   "head_sha": "8bce2cd672092a4680acb1fff92d4eba46b97d2d",
-   "display_title": "Drehbare Figur mit anpassbaren Brillen und Ohrschmuck",
-   "created_at": "2026-12-20T14:41:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": null,
-   "combined": true,
-   "file": {
-    "id": 17371456282,
-    "size_in_bytes": 45519767,
-    "expires_at": "2027-01-19T14:42:49Z",
-    "created_at": "2026-12-20T14:42:53Z"
-   }
   }
  ],
- "at": 1797779970541
+ "at": 1797779997690
 }
