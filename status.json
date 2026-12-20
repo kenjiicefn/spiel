@@ -89,12 +89,40 @@
    "head_sha": "25fd0cc3890a2e791d73dad1a748368be981de39",
    "display_title": "Vier Einzelwaren im Depot mit Lagerbuchung und Speichertest",
    "created_at": "2026-12-20T00:39:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17339335723,
+    "size_in_bytes": 45368162,
+    "expires_at": "2027-01-19T00:39:58Z",
+    "created_at": "2026-12-20T00:40:01Z"
+   }
+  },
+  {
+   "id": 50560457678,
+   "run_number": 148,
+   "head_branch": "team/spielsystem",
+   "head_sha": "25fd0cc3890a2e791d73dad1a748368be981de39",
+   "display_title": "Vier Einzelwaren im Depot mit Lagerbuchung und Speichertest",
+   "created_at": "2026-12-20T00:39:01Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17339266066,
+    "size_in_bytes": 45363203,
+    "expires_at": "2027-01-19T00:39:41Z",
+    "created_at": "2026-12-20T00:39:45Z"
+   }
   },
   {
    "id": 50560452498,
@@ -103,12 +131,19 @@
    "head_sha": "25fd0cc3890a2e791d73dad1a748368be981de39",
    "display_title": "Vier Einzelwaren im Depot mit Lagerbuchung und Speichertest",
    "created_at": "2026-12-20T00:38:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338986677,
+    "size_in_bytes": 45368163,
+    "expires_at": "2027-01-19T00:39:51Z",
+    "created_at": "2026-12-20T00:39:54Z"
+   }
   },
   {
    "id": 50560352550,
@@ -671,5 +706,5 @@
    }
   }
  ],
- "at": 1797727189849
+ "at": 1797727210852
 }
