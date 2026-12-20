@@ -97,6 +97,7 @@ var dish=-1
 var ticket=[]
 var card_page=0
 func open(name):
+	if name=="home": recipe_page=0
 	if name=="figur":
 		figur=preload("res://interface/figur.gd").new()
 		figur.load_profile()
@@ -118,7 +119,7 @@ func key():
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
 		return str([s.day,s.minute>=1200,s.money,s.roster,s.duty,s.crew,s.care,s.sick,s.leave_until,s.contracts,s.strain,s.stars,s.morale])
-	return str([s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills, s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var recipe_page=0
 func turn_recipes():
 	recipe_page=1-recipe_page
@@ -212,6 +213,12 @@ func refresh():
 			"journal": atlas()
 	elif name=="market": station()
 	else: front(name)
+func open_cafe(index):
+	var fresh=g.Profiles.load_slot(index).is_empty()
+	g.open_slot(index)
+	if fresh and !g.lesson.active and g.playing and g.slot==index:
+		g.lesson.starter(g)
+
 func front(name):
 	var dark = "20473e"
 	backdrop()
@@ -229,7 +236,7 @@ func front(name):
 				var desc = "Neues Café eröffnen"
 				if !slot.is_empty():
 					desc = slot.get("brand", "Kiez / Kaffee") + "    ·    %d €" % slot.money
-				btn("%02d    /    %s" % [i + 1, desc], 92, 297 + i * 86, 428, 68, g.open_slot.bind(i), GOLD if i == 0 else dark, 18)
+				btn("%02d    /    %s" % [i + 1, desc], 92, 297 + i * 86, 428, 68, open_cafe.bind(i), GOLD if i == 0 else dark, 18)
 			txt("In jedem Slot kannst du alleine oder gemeinsam im lokalen Netz weiterspielen.", 94, 568, 413, 76, 17, MINT, 0, true)
 			tab("Zurück", 92, 659, 428, 51, "home", dark)
 		"pause":
@@ -403,7 +410,7 @@ func purchase():
 	status=txt(supply() if s.shipment>=0 else ("In %d s   ·   %d € Lieferung inklusive"%[eta,fee] if fee else ("Frei ab 20 €   ·   sonst 2 €" if total[1]==0 and g.biz.has_method("delivery_fee") else "Lieferung in %d s   ·   frei Haus"%eta)),942,471,390,58,18,GOLD,0,true)
 	if s.shipment>=0:
 		btn("Route zum Lager" if g.carrying else "Zur Haustür",942,546,378,54,route.bind(14 if g.carrying else 12),GOLD)
-	elif s.money<6 and g.biz.missing(s,g.wanted())>=0:
+	elif g.biz.needs_help(s) if g.biz.has_method("needs_help") else (s.money<6 and g.biz.missing(s,g.wanted())>=0):
 		btn("Starthilfe",942,546,378,54,g.send.bind(26),GOLD)
 	else:
 		btn("Bestellen   ·   %d €"%total[1],942,546,378,54,g.checkout,GOLD,19,total[1]<=0 or s.money<total[1])
@@ -617,7 +624,7 @@ func _draw():
 		draw_rect(Rect2(25,123,373,6),Color(INK))
 		draw_rect(Rect2(25,123,373*seconds/g.biz.M.limit(s),6),Color(bar))
 		if seconds<=10: info="Noch %d s · Gast geht gleich"%ceili(seconds)
-		if s.wear>=100: info="Wartung im Kassenbuch nötig"
+		if s.device_wear[g.biz.M.device(w)]>=100 and s.stock[w]==0 and s.jobs[w]<=0: info="Wartung im Kassenbuch nötig"
 	if g.lesson.active and s.sold:
 		text="Testgast bedient"
 		info="Einnahmen    +%d €"%s.sales
@@ -636,6 +643,11 @@ func _draw():
 	if s.shipment >= 0:
 		draw_style_box(style("13222bed", 8), Rect2(25, 130, 373, 49))
 		tag(44, 134, 335, 40, supply(), GOLD, 17)
+	if !g.lesson.active and g.biz.has_method("shift_goal"):
+		var goal=g.biz.shift_goal(s)
+		draw_style_box(style(INK,8),Rect2(x,139,338,59))
+		tag(x+18,143,302,26,goal[0]+"   %d/%d"%[goal[1],goal[2]],PAPER,16)
+		tag(x+18,169,304,25,("Geschafft   +%d XP" if goal[3] else "Schichtziel   ·   +%d XP")%goal[4],GOLD,15)
 	if g.lesson.active: g.lesson.hud(self)
 	var i = g.target
 	if s.trash_owner==g.multiplayer.get_unique_id():
@@ -762,6 +774,8 @@ var display_model
 func design_shop():
 	var s=g.state
 	header("Wohnstudio","Bestellungen kommen vor die Tür. Räume das Paket im Lager ein und nimm das Möbelstück hier in die Hand.")
+	if g.host and !s.extra.is_empty() and s.extra[0][0]==9 and s.extra[0][1]==null:
+		btn("Startregal aufstellen",589,147,254,46,g.build.begin.bind(g,10),GREEN,18)
 	tab("Möbel kaufen",855,147,230,46,"moebel",INK)
 	btn("Baumodus    B",1104,147,235,46,g.build.begin.bind(g),GOLD,19,!g.host)
 	for i in 6:
@@ -960,6 +974,10 @@ func app_icon(i,x,y,d):
 	icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	place(icon,x,y,d,d)
 
+func house_menu():
+	recipe_page=int(preload("res://spielsystem/winter.gd").MENU.size()>10)
+	winter_select(1,-1)
+
 func desktop():
 	var s=g.state
 	box(50,38,1340,732,"edf1f5",10)
@@ -993,22 +1011,38 @@ func desktop():
 			txt(app[1],x+15,y+88,181,35,20,"172c40")
 			txt(app[2],x+15,y+122,181,28,16,"586a7c")
 	box(959,143,395,581,INK,16)
-	txt("HEUTE    /    KASSENBESTAND",986,165,338,30,16,MINT)
+	txt("SCHICHT    /    KASSENBESTAND",986,165,338,30,16,MINT)
 	txt("%d €"%s.money,984,198,353,56,39,PAPER)
 	for j in 2:
 		var x=986+j*175
 		txt(["Umsatz","Ausgaben"][j],x,266,155,29,16,MINT)
 		txt("%d €"%[s.sales,s.expenses][j],x,294,158,39,22,PAPER)
-	txt("Tagesziel    ·    %d / 10 Gäste"%s.daily,986,350,345,33,18,PAPER)
+	txt("Schicht    ·    %d / 10 Gäste"%s.daily,986,350,345,33,18,PAPER)
 	meter(986,393,338,GOLD,s.daily/10.)
 	txt(P.status(s),986,417,346,32,18,PAPER)
 	meter(986,458,338,MINT,P.fraction(s))
 	if !g.lesson.active:
 		tab("Talente   ·   %d P."%P.points(s),985,491,160,47,"board",GOLD)
-		btn("Hauskarte",1157,491,167,47,winter_select.bind(1,-1),GREEN,18)
+		btn("Hauskarte",1157,491,167,47,house_menu,GREEN,18)
+	if !g.lesson.active and g.biz.has_method("shift_goal"):
+		var goal=g.biz.shift_goal(s)
+		txt("%s   %d / %d"%[goal[0],goal[1],goal[2]],500,202,421,36,17,GREEN,2)
+		txt("%d Ziele geschafft   ·   %s%d XP"%[goal[5],"+" if goal[3] else "Prämie +",goal[4]],500,378,421,36,17,GREEN,2)
 	var low=s.pantry.find(s.pantry.min())
 	status=txt(supply() if s.shipment>=0 else ("Wähle Einkauf und füge eine Hausröstung mit + hinzu." if g.lesson.active else "Kleinster Vorrat   ·   %s × %d"%[B.ING[low],s.pantry[low]]),988,562,331,70,17,MINT,0,true)
-	btn("Einkauf öffnen",988,651,336,49,g.menu.bind("buy"),GREEN,18)
+	var missing=g.biz.missing(s,g.wanted())
+	if !g.lesson.active and s.shipment<0 and missing>=0 and s.stock[g.wanted()]==0:
+		if g.biz.has_method("needs_help") and g.biz.needs_help(s):
+			status.text=B.ING[missing]+" fehlt. Die Nachbarschaft hilft kostenlos."
+			btn("Notvorrat holen",988,651,336,49,g.send.bind(26),GOLD,18)
+		else:
+			status.text="%s fehlt   ·   Im Depot ab %d € ohne Versand."%[B.ING[missing],Shop.COSTS[3+missing]]
+			btn("Zum Depot",988,651,157,49,route.bind(8),GOLD,17)
+			tab("Bestellen",1155,651,169,49,"buy",GREEN)
+	elif s.shipment>=0 and !g.lesson.active:
+		btn("Route zum Lager" if g.carrying else "Zur Haustür",988,651,336,49,route.bind(14 if g.carrying else 12),GOLD,18)
+	else:
+		btn("Einkauf öffnen",988,651,336,49,g.menu.bind("buy"),GREEN,18)
 
 
 func check_admin(field):

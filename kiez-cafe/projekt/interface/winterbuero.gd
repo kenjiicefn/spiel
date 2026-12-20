@@ -32,13 +32,15 @@ static func page(u):
 		1:
 			if W.MENU.size()>10:
 				u.btn("Klassiker" if u.recipe_page else "Hauskarte ›",1085,149,251,48,u.turn_recipes,u.GOLD,18)
-				u.txt("%d verkauft  ·  10er-Bonus in %d"%( [w.sold,10-w.sold%10] ),716,151,350,46,18,u.GREEN)
+				u.txt("%d verkauft  ·  10er-Bonus in %d"%[w.sold,10-w.sold%10],716,151,350,46,18,u.GREEN)
 			for i in range(u.recipe_page*10,mini(W.MENU.size(),u.recipe_page*10+10)):
 				var x=94+636*(i%2)
 				var y=310+81*int((i%10)/2)
 				var d=W.MENU[i]
 				var ingredients=[]
-				for k in d[2]: ingredients.append(W.ING[k])
+				for k in W.ING.size():
+					var n=d[2].count(k)
+					if n>0: ingredients.append(("%d × "%n if n>1 else "")+W.ING[k])
 				u.box(x,y,620,74,u.PAPER)
 				u.txt(d[0]+"   ·   %d €"%d[3],x+14,y+3,381,36,19)
 				u.txt(" + ".join(ingredients),x+14,y+37,383,30,16,u.SOFT)
