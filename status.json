@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50659527372,
+   "run_number": 559,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "306034782b77515c05a80b5672ce2c08c4b5bbdd",
+   "display_title": "Merge pull request #155 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T17:53:59Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50659464987,
    "run_number": 558,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,8 +61,8 @@
    "head_sha": "ee564c46fa39ecaf77c37501bbae3675eb29f678",
    "display_title": "Merge pull request #153 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T17:53:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -675,73 +689,7 @@
     "expires_at": "2027-01-19T17:47:22Z",
     "created_at": "2026-12-20T17:47:26Z"
    }
-  },
-  {
-   "id": 50658651324,
-   "run_number": 537,
-   "head_branch": "team/laden",
-   "head_sha": "1bc687e61177d83c9fccf01dcbbe694d6fe95133",
-   "display_title": "Papiercontainer mit Doppelklappe, Kartons und Rollen",
-   "created_at": "2026-12-20T17:45:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.132",
-   "combined": true,
-   "file": {
-    "id": 17378989399,
-    "size_in_bytes": 45601952,
-    "expires_at": "2027-01-19T17:48:29Z",
-    "created_at": "2026-12-20T17:48:33Z"
-   }
-  },
-  {
-   "id": 50658651324,
-   "run_number": 537,
-   "head_branch": "team/laden",
-   "head_sha": "1bc687e61177d83c9fccf01dcbbe694d6fe95133",
-   "display_title": "Papiercontainer mit Doppelklappe, Kartons und Rollen",
-   "created_at": "2026-12-20T17:45:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.132",
-   "combined": false,
-   "file": {
-    "id": 17379745345,
-    "size_in_bytes": 45598133,
-    "expires_at": "2027-01-19T17:46:27Z",
-    "created_at": "2026-12-20T17:46:31Z"
-   }
-  },
-  {
-   "id": 50658646797,
-   "run_number": 536,
-   "head_branch": "team/laden",
-   "head_sha": "1bc687e61177d83c9fccf01dcbbe694d6fe95133",
-   "display_title": "Papiercontainer mit Doppelklappe, Kartons und Rollen",
-   "created_at": "2026-12-20T17:45:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.131",
-   "combined": true,
-   "file": {
-    "id": 17379705242,
-    "size_in_bytes": 45601950,
-    "expires_at": "2027-01-19T17:48:24Z",
-    "created_at": "2026-12-20T17:48:28Z"
-   }
   }
  ],
- "at": 1797789229090
+ "at": 1797789257746
 }
