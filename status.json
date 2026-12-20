@@ -15,12 +15,42 @@
    "head_sha": "8b74e77bde01c0a5ee1afb4310444bb6eaa33090",
    "display_title": "Ausgangsscanner mit Alarmprotokoll, Wachschutz und Admin-Ausstattung",
    "created_at": "2026-12-20T20:05:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.218",
+   "combined": true,
+   "file": {
+    "id": 17385103075,
+    "size_in_bytes": 45645611,
+    "expires_at": "2027-01-19T20:06:40Z",
+    "created_at": "2026-12-20T20:06:44Z"
+   }
+  },
+  {
+   "id": 50673522920,
+   "run_number": 623,
+   "head_branch": "team/spielsystem",
+   "head_sha": "8b74e77bde01c0a5ee1afb4310444bb6eaa33090",
+   "display_title": "Ausgangsscanner mit Alarmprotokoll, Wachschutz und Admin-Ausstattung",
+   "created_at": "2026-12-20T20:05:24Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.218",
+   "combined": false,
+   "file": {
+    "id": 17384094530,
+    "size_in_bytes": 45645363,
+    "expires_at": "2027-01-19T20:06:13Z",
+    "created_at": "2026-12-20T20:06:17Z"
+   }
   },
   {
    "id": 50673516378,
@@ -29,12 +59,20 @@
    "head_sha": "8b74e77bde01c0a5ee1afb4310444bb6eaa33090",
    "display_title": "Ausgangsscanner mit Alarmprotokoll, Wachschutz und Admin-Ausstattung",
    "created_at": "2026-12-20T20:05:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.217",
+   "combined": true,
+   "file": {
+    "id": 17384423846,
+    "size_in_bytes": 45645607,
+    "expires_at": "2027-01-19T20:06:39Z",
+    "created_at": "2026-12-20T20:06:42Z"
+   }
   },
   {
    "id": 50673424865,
@@ -595,29 +633,7 @@
     "expires_at": "2027-01-19T19:54:24Z",
     "created_at": "2026-12-20T19:54:28Z"
    }
-  },
-  {
-   "id": 50672237690,
-   "run_number": 600,
-   "head_branch": "team/ausbau",
-   "head_sha": "1025f3a7c1cc79a6b428310b36dffbff621272d5",
-   "display_title": "Teamraum, Warenannahme und getrennte Thekenmodule",
-   "created_at": "2026-12-20T19:53:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.195",
-   "combined": true,
-   "file": {
-    "id": 17385011261,
-    "size_in_bytes": 45644823,
-    "expires_at": "2027-01-19T19:54:30Z",
-    "created_at": "2026-12-20T19:54:35Z"
-   }
   }
  ],
- "at": 1797797199023
+ "at": 1797797217388
 }
