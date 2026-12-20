@@ -176,16 +176,24 @@ func _ready():
 
 var jumpable={}
 var portable={}
+var oven_base=Node3D.new()
 var appliances=Node3D.new()
 
 func build_line():
 	add_child(appliances)
-	var start=get_child_count()
+	appliances.add_child(oven_base)
+	var steel=preload("res://produkte/barista.gd").new(oven_base)
+	steel.casing(Vector3(3.045,.98,-4.43),Vector3(2.46,.064,.884),.018,"c4cac8",.65)
+	for j in 4:
+		var x=2.13+j*.61
+		steel.casing(Vector3(x,.505,-4.43),Vector3(.605,.95,.78),.012,B,0.)
+		steel.casing(Vector3(x,.51,-4.03),Vector3(.57,.84,.04),.009,"244b43",0.)
+		steel.casing(Vector3(x,.81,-3.99),Vector3(.21,.02,.04),.008,"d2a569",.64)
 	var cafe=g
 	var model=detail
-	g=preload("res://kern/crafts.gd").new(appliances,true)
+	g=preload("res://kern/crafts.gd").new(self,true)
 	for id in 6: g.meshes["pack"+str(id)]=QuadMesh.new()
-	detail=preload("res://produkte/barista.gd").new(appliances)
+	detail=preload("res://produkte/barista.gd").new(self)
 	box( .005, 0.49, -4.43, 8.49, 0.96, 0.78, B)
 	box( .005, 0.98, -4.43, 8.55, 0.064, 0.884, C)
 	for i in range(2,15):
@@ -209,6 +217,25 @@ func build_line():
 			for i in 7: box(x+s*.626,1.313+.022*i,-4.066,.028,.009,.011,K)
 	signpost("ESPRESSO", -2.7, 1.94, -4.49, 0.085)
 	signpost("LATTE", 0.15, 1.94, -4.49, 0.085)
+	for x in [-2.7, 0.15]:
+		for j in 39: box(x - 0.57 + j * 0.03, 1.156, -4.24, 0.014, 0.009, 0.29, "aaadaf")
+	for x in [-3.72, -1.31, 1.28]:
+		pole(x, 1.039, -4.3, 0.378, 0.043, K)
+		pole(x, 1.284, -4.38, 0.232, 0.476, "353536")
+		detail.grinder(x,g)
+		signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84")
+		box(x, 1.38, -4.22, 0.13, 0.109, 0.21, K)
+	for x in [-3.12, 3.14]:
+		for y in [2.0, 2.58]:
+			for i in 10:
+				var a = x - .9045 + i * 0.201
+				pole(a, y + 0.137, -4.61, 0.143, 0.098, "e9d8b8")
+				g.shape("pack"+str(i%6),Vector3(a,y+.14,-4.536),Vector3(.089,.12,1),"ffffff")
+	preload("res://laden/einrichtung.gd").line(self)
+	g.finish()
+	g=preload("res://kern/crafts.gd").new(appliances,true)
+	detail=preload("res://produkte/barista.gd").new(appliances)
+	var start=get_child_count()
 	box(2.72, 1.445, -4.38, 1.52, 0.88, 0.71, "494d50")
 	for j in 2:
 		box(2.72, 1.23 + j * 0.409, -4.0, 1.31, 0.32, 0.052, K)
@@ -224,23 +251,11 @@ func build_line():
 			box(3.274,h+n*.068,-3.86,.119,.136,.213,K)
 			detail.turn(Vector3(3.274,h+n*.068,-3.756),[[42,0],[43,24],[38,32],[0,32]],"d1cbc6",.75,Vector3(PI/2,0,0))
 			box(3.274,h+n*.068+.02,-3.722,.006,.026,.004,K)
-	for x in [-2.7, 0.15]:
-		for j in 39: box(x - 0.57 + j * 0.03, 1.156, -4.24, 0.014, 0.009, 0.29, "aaadaf")
-	for x in [-3.72, -1.31, 1.28]:
-		pole(x, 1.039, -4.3, 0.378, 0.043, K)
-		pole(x, 1.284, -4.38, 0.232, 0.476, "353536")
-		detail.grinder(x,g)
-		signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84")
-		box(x, 1.38, -4.22, 0.13, 0.109, 0.21, K)
-	for x in [-3.12, 3.14]:
-		for y in [2.0, 2.58]:
-			for i in 10:
-				var a = x - .9045 + i * 0.201
-				pole(a, y + 0.137, -4.61, 0.143, 0.098, "e9d8b8")
-				g.shape("pack"+str(i%6),Vector3(a,y+.14,-4.536),Vector3(.089,.12,1),"ffffff")
 	display.oven_panel(self)
 	signpost("BACKOFEN",2.72,1.97,-4.49,.085)
-	preload("res://laden/einrichtung.gd").line(self)
+	for j in 2:
+		for i in 16:
+			box(2.16+i*.06,1.044+j*.41,-4.004,.039,.018,.052,K)
 	g.finish()
 	g=cafe
 	detail=model
@@ -262,7 +277,8 @@ func allowed(p,clearance=0.):
 		if p.x< -180: return wing.bath.landing(p)
 		if p.x>=6 and p.x<9.5 and p.y< -5 and p.y> -8.55: return false
 	var local=appliances.transform.affine_inverse()*Vector3(p.x,0,p.y)
-	if absf(local.x)<4.49 and absf(local.z+4.43)<.644: return false
+	if absf(p.x)<4.49 and absf(p.y+4.43)<.644: return false
+	if local.x>1.57 and local.x<4.49 and absf(local.z+4.43)<.644: return false
 	if absf(local.x-2.72)<.935 and absf(local.z+3.85)<.395: return false
 	if passage.contains(p): return !wing.blocked(p)
 	if wing.right.visible:
@@ -419,6 +435,7 @@ var showroom_layout
 func arrange(s,guests):
 	winterbar.refresh(s)
 	kitchen.refresh(s)
+	oven_base.visible=kitchen.annex.visible
 	appliances.transform=Transform3D(Basis(Vector3.UP,-PI/2),Vector3(-5.06,0,-10.51)) if kitchen.annex.visible else Transform3D.IDENTITY
 	passage.refresh(s)
 	if get_parent().get("shot")==true and !is_same(showroom_layout,s.extra):

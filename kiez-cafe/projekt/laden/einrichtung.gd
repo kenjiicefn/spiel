@@ -77,9 +77,6 @@ static func line(c):
 	m.turn(base+Vector3(.12,.039,.086),[[0,0],[21,0],[16,23],[29,65],[27,78],[17,85],[0,85]],"834928")
 	for i in 3:
 		m.casing(base+Vector3(.157,.031+i*.026,-.099),Vector3(.263,.028,.147),.013,"67827a" if i%2 else "e5dfc7",0.)
-	for j in 2:
-		for i in 16:
-			c.box(2.16+i*.06,1.044+j*.41,-4.004,.039,.018,.052,BLACK)
 
 static func room(c):
 	# A ribbed entrance mat with flush metal edging.
