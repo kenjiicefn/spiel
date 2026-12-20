@@ -117,12 +117,42 @@
    "head_sha": "bb32db9301ed39fe8cc6929426244fe25c7e3504",
    "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
    "created_at": "2026-12-20T16:38:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.82",
+   "combined": true,
+   "file": {
+    "id": 17376756219,
+    "size_in_bytes": 45577743,
+    "expires_at": "2027-01-19T16:39:15Z",
+    "created_at": "2026-12-20T16:39:18Z"
+   }
+  },
+  {
+   "id": 50651458582,
+   "run_number": 487,
+   "head_branch": "team/stadt",
+   "head_sha": "bb32db9301ed39fe8cc6929426244fe25c7e3504",
+   "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
+   "created_at": "2026-12-20T16:38:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.82",
+   "combined": false,
+   "file": {
+    "id": 17375974019,
+    "size_in_bytes": 45563016,
+    "expires_at": "2027-01-19T16:39:10Z",
+    "created_at": "2026-12-20T16:39:14Z"
+   }
   },
   {
    "id": 50651448503,
@@ -131,12 +161,20 @@
    "head_sha": "bb32db9301ed39fe8cc6929426244fe25c7e3504",
    "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
    "created_at": "2026-12-20T16:38:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.81",
+   "combined": true,
+   "file": {
+    "id": 17376093550,
+    "size_in_bytes": 45577744,
+    "expires_at": "2027-01-19T16:39:15Z",
+    "created_at": "2026-12-20T16:39:18Z"
+   }
   },
   {
    "id": 50651093810,
@@ -569,21 +607,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50645780710,
-   "run_number": 469,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7a65e71adbe0c5b7d049f2b6c05238a07c4d8195",
-   "display_title": "Merge pull request #129 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T15:45:32Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797784742380
+ "at": 1797784774251
 }
