@@ -4,6 +4,9 @@
    "ref": "refs/heads/team/ausbau"
   },
   {
+   "ref": "refs/heads/team/interface"
+  },
+  {
    "ref": "refs/heads/team/kern"
   },
   {
@@ -16,10 +19,41 @@
    "ref": "refs/heads/team/produkte"
   },
   {
+   "ref": "refs/heads/team/spielsystem"
+  },
+  {
    "ref": "refs/heads/team/stadt"
   }
  ],
  "runs": [
+  {
+   "id": 50675210109,
+   "run_number": 638,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
+   "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T20:21:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50675205280,
+   "run_number": 637,
+   "head_branch": "team/interface",
+   "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
+   "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T20:21:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50675051747,
    "run_number": 636,
@@ -27,12 +61,20 @@
    "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
    "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T20:19:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.231",
+   "combined": true,
+   "file": {
+    "id": 17385683161,
+    "size_in_bytes": 45667120,
+    "expires_at": "2027-01-19T20:21:00Z",
+    "created_at": "2026-12-20T20:21:04Z"
+   }
   },
   {
    "id": 50675032518,
@@ -41,12 +83,20 @@
    "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
    "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T20:19:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.230",
+   "combined": true,
+   "file": {
+    "id": 17385498906,
+    "size_in_bytes": 45667115,
+    "expires_at": "2027-01-19T20:20:47Z",
+    "created_at": "2026-12-20T20:20:51Z"
+   }
   },
   {
    "id": 50675028816,
@@ -55,12 +105,20 @@
    "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
    "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T20:19:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.229",
+   "combined": true,
+   "file": {
+    "id": 17385906900,
+    "size_in_bytes": 45667115,
+    "expires_at": "2027-01-19T20:20:49Z",
+    "created_at": "2026-12-20T20:20:53Z"
+   }
   },
   {
    "id": 50675024838,
@@ -69,12 +127,20 @@
    "head_sha": "0b45d545d393befc96000b718b0f2e91c4ebb9f6",
    "display_title": "Merge pull request #171 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T20:19:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.228",
+   "combined": true,
+   "file": {
+    "id": 17385358009,
+    "size_in_bytes": 45667182,
+    "expires_at": "2027-01-19T20:20:48Z",
+    "created_at": "2026-12-20T20:20:52Z"
+   }
   },
   {
    "id": 50674997956,
@@ -493,49 +559,7 @@
     "expires_at": "2027-01-19T20:05:43Z",
     "created_at": "2026-12-20T20:05:47Z"
    }
-  },
-  {
-   "id": 50673096950,
-   "run_number": 619,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "681110fc3eacbb811a58477d9348e482ecab183f",
-   "display_title": "Merge pull request #168 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-20T20:01:31Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": true
-  },
-  {
-   "id": 50673088360,
-   "run_number": 618,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "53759cfd0e0ad8d5ddafce5970c2d097b5973440",
-   "display_title": "Merge pull request #167 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T20:01:26Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": true
-  },
-  {
-   "id": 50673079723,
-   "run_number": 617,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4b47ee53e567aa24b66c2fc11a5727100c2e7262",
-   "display_title": "Merge pull request #163 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T20:01:22Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": true
   }
  ],
- "at": 1797798034937
+ "at": 1797798086019
 }
