@@ -1,6 +1,58 @@
 {
- "refs": [],
+ "refs": [
+  {
+   "ref": "refs/heads/team/ausbau"
+  },
+  {
+   "ref": "refs/heads/team/kern"
+  },
+  {
+   "ref": "refs/heads/team/npc"
+  }
+ ],
  "runs": [
+  {
+   "id": 50633466610,
+   "run_number": 359,
+   "head_branch": "team/kern",
+   "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
+   "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T13:49:36Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50633462018,
+   "run_number": 358,
+   "head_branch": "team/ausbau",
+   "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
+   "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T13:49:34Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50633457623,
+   "run_number": 357,
+   "head_branch": "team/npc",
+   "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
+   "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T13:49:31Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
   {
    "id": 50631968003,
    "run_number": 356,
@@ -469,112 +521,7 @@
     "expires_at": "2027-01-19T12:37:45Z",
     "created_at": "2026-12-20T12:37:49Z"
    }
-  },
-  {
-   "id": 50625920237,
-   "run_number": 339,
-   "head_branch": "team/kern",
-   "head_sha": "befd5224ee79fb8e61089b99ff5b6d0a672d8f19",
-   "display_title": "Handflächen an Greifpunkt ausrichten und Begleitplätze freihalten",
-   "created_at": "2026-12-20T12:35:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17366565083,
-    "size_in_bytes": 45484812,
-    "expires_at": "2027-01-19T12:37:14Z",
-    "created_at": "2026-12-20T12:37:18Z"
-   }
-  },
-  {
-   "id": 50625920237,
-   "run_number": 339,
-   "head_branch": "team/kern",
-   "head_sha": "befd5224ee79fb8e61089b99ff5b6d0a672d8f19",
-   "display_title": "Handflächen an Greifpunkt ausrichten und Begleitplätze freihalten",
-   "created_at": "2026-12-20T12:35:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17365674146,
-    "size_in_bytes": 45482796,
-    "expires_at": "2027-01-19T12:36:29Z",
-    "created_at": "2026-12-20T12:36:33Z"
-   }
-  },
-  {
-   "id": 50625915808,
-   "run_number": 338,
-   "head_branch": "team/kern",
-   "head_sha": "befd5224ee79fb8e61089b99ff5b6d0a672d8f19",
-   "display_title": "Greifpunkt auf die Handfläche legen und den zweiten Gastplatz sichern",
-   "created_at": "2026-12-20T12:35:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365553249,
-    "size_in_bytes": 45484813,
-    "expires_at": "2027-01-19T12:36:46Z",
-    "created_at": "2026-12-20T12:36:50Z"
-   }
-  },
-  {
-   "id": 50625886037,
-   "run_number": 337,
-   "head_branch": "team/npc",
-   "head_sha": "2414876ca177a729f98a99c1a72f98f10c5532f9",
-   "display_title": "Nur eine Hand pro Griff und gemeinsame Plätze für Zweierbestellungen",
-   "created_at": "2026-12-20T12:35:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17366126158,
-    "size_in_bytes": 45484812,
-    "expires_at": "2027-01-19T12:37:10Z",
-    "created_at": "2026-12-20T12:37:14Z"
-   }
-  },
-  {
-   "id": 50625886037,
-   "run_number": 337,
-   "head_branch": "team/npc",
-   "head_sha": "2414876ca177a729f98a99c1a72f98f10c5532f9",
-   "display_title": "Nur eine Hand pro Griff und gemeinsame Plätze für Zweierbestellungen",
-   "created_at": "2026-12-20T12:35:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17365931824,
-    "size_in_bytes": 45484424,
-    "expires_at": "2027-01-19T12:36:08Z",
-    "created_at": "2026-12-20T12:36:13Z"
-   }
   }
  ],
- "at": 1797773820665
+ "at": 1797774596624
 }
