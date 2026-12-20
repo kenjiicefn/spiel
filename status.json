@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50638089399,
+   "run_number": 392,
+   "head_branch": "team/spielsystem",
+   "head_sha": "e372a8a1d728943de24c0aa6bf91abc81f4493f6",
+   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
+   "created_at": "2026-12-20T14:33:53Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50638085158,
+   "run_number": 391,
+   "head_branch": "team/spielsystem",
+   "head_sha": "e372a8a1d728943de24c0aa6bf91abc81f4493f6",
+   "display_title": "Besetzte Tische erkennen und pro Besuch höchstens eine Beschwerde werten",
+   "created_at": "2026-12-20T14:33:51Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50638005562,
    "run_number": 390,
    "head_branch": "team/interface",
@@ -662,70 +690,7 @@
     "expires_at": "2027-01-19T14:12:51Z",
     "created_at": "2026-12-20T14:12:55Z"
    }
-  },
-  {
-   "id": 50635736411,
-   "run_number": 368,
-   "head_branch": "team/interface",
-   "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
-   "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T14:11:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17369199101,
-    "size_in_bytes": 45488721,
-    "expires_at": "2027-01-19T14:13:04Z",
-    "created_at": "2026-12-20T14:13:08Z"
-   }
-  },
-  {
-   "id": 50635733330,
-   "run_number": 367,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
-   "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T14:11:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370336314,
-    "size_in_bytes": 45488721,
-    "expires_at": "2027-01-19T14:12:56Z",
-    "created_at": "2026-12-20T14:13:00Z"
-   }
-  },
-  {
-   "id": 50635729756,
-   "run_number": 366,
-   "head_branch": "team/stadt",
-   "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
-   "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T14:11:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17369169594,
-    "size_in_bytes": 45488720,
-    "expires_at": "2027-01-19T14:12:53Z",
-    "created_at": "2026-12-20T14:12:57Z"
-   }
   }
  ],
- "at": 1797777214713
+ "at": 1797777249246
 }
