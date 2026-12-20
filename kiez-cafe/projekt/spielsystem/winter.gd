@@ -17,8 +17,10 @@ const MENU=[
 	["Haferlatte",3,[0,4],15,85],["Mandelmokka",3,[0,5],17,120],
 	["Cold Brew",0,[0,0],12,40],["Beerenfrappé",0,[7,1],14,65]]
 static func init(s):
-	if s.has("winter"): return
-	s.winter={"fit":0,"recipes":0,"stock":[0,0,0,0],"staff":[0,0,0,0],"rest":[0,0,0,0],"orders":[-1,-1,-1],"stage":[0,0,0],"due":[0.,0.,0.],"sold":0,"receipt":"","cursor":0}
+	if s.has("winter"):
+		if !s.winter.has("ready"): s.winter.ready=[0,0,0]
+		return
+	s.winter={"ready":[0,0,0],"fit":0,"recipes":0,"stock":[0,0,0,0],"staff":[0,0,0,0],"rest":[0,0,0,0],"orders":[-1,-1,-1],"stage":[0,0,0],"due":[0.,0.,0.],"sold":0,"receipt":"","cursor":0}
 static func admin(s):
 	init(s)
 	var w=s.winter
@@ -38,7 +40,19 @@ static func count(s,k):
 static func add(s,k,n):
 	if k<4: s.pantry[k]+=n
 	else: s.winter.stock[k-4]+=n
+static func available(s,id):
+	return id>=0 and id<MENU.size() and s.has("winter") and (s.winter.recipes&(1<<id))!=0 and has(s.winter,MENU[id][1])
+
+static func prepared(s,id):
+	return id>=5 and id<=7 and s.winter.get("ready",[0,0,0])[id-5]>0
+
+static func use(s,id):
+	if prepared(s,id): s.winter.ready[id-5]-=1
+	else:
+		for k in MENU[id][2]: add(s,k,-1)
+
 static func missing(s,id):
+	if prepared(s,id): return -1
 	for k in MENU[id][2]:
 		if count(s,k)<MENU[id][2].count(k): return k
 	return -1
@@ -84,6 +98,15 @@ static func action(s,i,actor):
 		if !buy(s,SUPPLY[k]): return "Zu wenig Geld"
 		add(s,k,10 if has(w,4) else 6)
 		return ING[k]+" eingelagert"
+	if i>=390 and i<393:
+		var j=i-390
+		if !available(s,5+j): return "Zuerst Rezept freischalten"
+		if w.ready[j]>=8: return "Ablage voll"
+		for k in MENU[5+j][2]:
+			if count(s,k)<1: return ING[k]+" fehlt"
+		for k in MENU[5+j][2]: add(s,k,-1)
+		w.ready[j]+=1
+		return MENU[5+j][0]+" vorbereitet"
 	if i>=380 and i<383:
 		var lane=i-380
 		if !s.open or w.orders[lane]<0: return "Keine offene Bestellung"
@@ -97,7 +120,7 @@ static func process_order(s,lane,tier):
 	var dish=MENU[w.orders[lane]]
 	match w.stage[lane]:
 		0:
-			for k in dish[2]: add(s,k,-1)
+			use(s,w.orders[lane])
 			w.stage[lane]=1
 			w.due[lane]=s.time+5.-tier*.55
 			return "In Arbeit"

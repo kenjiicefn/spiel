@@ -213,7 +213,7 @@ func sell(s, auto, card=false, kiosk=false):
 		return "Schicht geschafft!   +%d € Bonus" % reward
 	return "Serviert   +%d €" % amount
 func action(s, i, actor = 1):
-	if i>=300 and i<383: return preload("res://spielsystem/winter.gd").action(s,i,actor)
+	if i>=300 and i<393: return preload("res://spielsystem/winter.gd").action(s,i,actor)
 	if i==230: return preload("res://spielsystem/sauber.gd").hire(s,actor)
 	if i>=231 and i<=234 and actor==1:
 		var role=i-231
