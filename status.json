@@ -78,8 +78,8 @@
    "head_sha": "975041cb5673357a58a131d9a549ecb40e4b384c",
    "display_title": "Merge pull request #164 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T20:01:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "lukaswensauer-alt"
    },
@@ -628,5 +628,5 @@
    }
   }
  ],
- "at": 1797796984487
+ "at": 1797797017796
 }
