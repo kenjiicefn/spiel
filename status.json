@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50641448750,
+   "run_number": 408,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f8d47872bed4b41f39679eb9f0b73dd083687e1a",
+   "display_title": "Merge pull request #110 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T15:05:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50641352541,
    "run_number": 407,
    "head_branch": "team/spielsystem",
@@ -61,12 +75,40 @@
    "head_sha": "b4e198fce2c923feef574e0191e7ddee265af61a",
    "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
    "created_at": "2026-12-20T15:03:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17371923751,
+    "size_in_bytes": 45522082,
+    "expires_at": "2027-01-19T15:05:23Z",
+    "created_at": "2026-12-20T15:05:27Z"
+   }
+  },
+  {
+   "id": 50641246251,
+   "run_number": 405,
+   "head_branch": "team/interface",
+   "head_sha": "b4e198fce2c923feef574e0191e7ddee265af61a",
+   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
+   "created_at": "2026-12-20T15:03:49Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17371688343,
+    "size_in_bytes": 45515676,
+    "expires_at": "2027-01-19T15:04:37Z",
+    "created_at": "2026-12-20T15:04:41Z"
+   }
   },
   {
    "id": 50641242332,
@@ -138,8 +180,8 @@
    "head_sha": "35222552708ac76a23e6c4c55fe5ff56b265528c",
    "display_title": "Merge pull request #108 from kenjiicefn/team/produkte",
    "created_at": "2026-12-20T15:03:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -704,28 +746,7 @@
     "expires_at": "2027-01-19T14:27:13Z",
     "created_at": "2026-12-20T14:27:17Z"
    }
-  },
-  {
-   "id": 50637297272,
-   "run_number": 383,
-   "head_branch": "team/interface",
-   "head_sha": "17337d042c37b6a2fe447174aa0d1a3e99926577",
-   "display_title": "Schichtziele im HUD, konkrete Einkaufshilfe und Startregal für weiter…",
-   "created_at": "2026-12-20T14:26:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370139224,
-    "size_in_bytes": 45506219,
-    "expires_at": "2027-01-19T14:27:34Z",
-    "created_at": "2026-12-20T14:27:38Z"
-   }
   }
  ],
- "at": 1797779111349
+ "at": 1797779144287
 }
