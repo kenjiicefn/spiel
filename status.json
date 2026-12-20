@@ -27,18 +27,76 @@
  ],
  "runs": [
   {
+   "id": 50654895799,
+   "run_number": 513,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e4fbe906f8f4a45346e71563d0477ee9911884e0",
+   "display_title": "Merge pull request #138 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T17:10:37Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50654866630,
+   "run_number": 512,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0d349f13ff98e0da03d4892fb75e46a020131469",
+   "display_title": "Merge pull request #139 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-20T17:10:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50654744158,
    "run_number": 511,
    "head_branch": "team/interface",
    "head_sha": "3eb4b54ff2fc014fc42f796c905ca42d766b33c8",
    "display_title": "Figur in der Pause ändern und Innenausbau im Projektmenü kaufen",
    "created_at": "2026-12-20T17:09:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.106",
+   "combined": true,
+   "file": {
+    "id": 17376983447,
+    "size_in_bytes": 45590108,
+    "expires_at": "2027-01-19T17:10:19Z",
+    "created_at": "2026-12-20T17:10:23Z"
+   }
+  },
+  {
+   "id": 50654744158,
+   "run_number": 511,
+   "head_branch": "team/interface",
+   "head_sha": "3eb4b54ff2fc014fc42f796c905ca42d766b33c8",
+   "display_title": "Figur in der Pause ändern und Innenausbau im Projektmenü kaufen",
+   "created_at": "2026-12-20T17:09:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.106",
+   "combined": false,
+   "file": {
+    "id": 17377154858,
+    "size_in_bytes": 45583110,
+    "expires_at": "2027-01-19T17:10:01Z",
+    "created_at": "2026-12-20T17:10:05Z"
+   }
   },
   {
    "id": 50654734305,
@@ -47,12 +105,20 @@
    "head_sha": "3eb4b54ff2fc014fc42f796c905ca42d766b33c8",
    "display_title": "Figur in der Pause ändern und Innenausbau im Projektmenü kaufen",
    "created_at": "2026-12-20T17:09:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.105",
+   "combined": true,
+   "file": {
+    "id": 17377712040,
+    "size_in_bytes": 45590110,
+    "expires_at": "2027-01-19T17:10:13Z",
+    "created_at": "2026-12-20T17:10:17Z"
+   }
   },
   {
    "id": 50654727275,
@@ -141,12 +207,20 @@
    "head_sha": "8094a5d53f60c5fe772f8ebb5eee49fc2c64e326",
    "display_title": "Kassengäste, Terminalwahl, Speisenlift und fünf neue Ausbauten",
    "created_at": "2026-12-20T17:08:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.101",
+   "combined": true,
+   "file": {
+    "id": 17377212365,
+    "size_in_bytes": 45586019,
+    "expires_at": "2027-01-19T17:10:00Z",
+    "created_at": "2026-12-20T17:10:04Z"
+   }
   },
   {
    "id": 50654166234,
@@ -651,139 +725,7 @@
     "expires_at": "2027-01-19T16:39:39Z",
     "created_at": "2026-12-20T16:39:42Z"
    }
-  },
-  {
-   "id": 50651474746,
-   "run_number": 489,
-   "head_branch": "team/npc",
-   "head_sha": "2bfac2e002a15d1fec01680a2b642080ee35d1ff",
-   "display_title": "Anreisen, Rückwege und geprüfte Laufwege",
-   "created_at": "2026-12-20T16:38:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.84",
-   "combined": true,
-   "file": {
-    "id": 17376307857,
-    "size_in_bytes": 45577765,
-    "expires_at": "2027-01-19T16:39:45Z",
-    "created_at": "2026-12-20T16:39:49Z"
-   }
-  },
-  {
-   "id": 50651474746,
-   "run_number": 489,
-   "head_branch": "team/npc",
-   "head_sha": "2bfac2e002a15d1fec01680a2b642080ee35d1ff",
-   "display_title": "Anreisen, Rückwege und geprüfte Laufwege",
-   "created_at": "2026-12-20T16:38:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.84",
-   "combined": false,
-   "file": {
-    "id": 17376176682,
-    "size_in_bytes": 45552336,
-    "expires_at": "2027-01-19T16:39:14Z",
-    "created_at": "2026-12-20T16:39:19Z"
-   }
-  },
-  {
-   "id": 50651464517,
-   "run_number": 488,
-   "head_branch": "team/npc",
-   "head_sha": "2bfac2e002a15d1fec01680a2b642080ee35d1ff",
-   "display_title": "Anreisen, Rückwege und geprüfte Laufwege",
-   "created_at": "2026-12-20T16:38:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.83",
-   "combined": true,
-   "file": {
-    "id": 17376181660,
-    "size_in_bytes": 45577763,
-    "expires_at": "2027-01-19T16:39:41Z",
-    "created_at": "2026-12-20T16:39:45Z"
-   }
-  },
-  {
-   "id": 50651458582,
-   "run_number": 487,
-   "head_branch": "team/stadt",
-   "head_sha": "bb32db9301ed39fe8cc6929426244fe25c7e3504",
-   "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
-   "created_at": "2026-12-20T16:38:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.82",
-   "combined": true,
-   "file": {
-    "id": 17376756219,
-    "size_in_bytes": 45577743,
-    "expires_at": "2027-01-19T16:39:15Z",
-    "created_at": "2026-12-20T16:39:18Z"
-   }
-  },
-  {
-   "id": 50651458582,
-   "run_number": 487,
-   "head_branch": "team/stadt",
-   "head_sha": "bb32db9301ed39fe8cc6929426244fe25c7e3504",
-   "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
-   "created_at": "2026-12-20T16:38:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.82",
-   "combined": false,
-   "file": {
-    "id": 17375974019,
-    "size_in_bytes": 45563016,
-    "expires_at": "2027-01-19T16:39:10Z",
-    "created_at": "2026-12-20T16:39:14Z"
-   }
-  },
-  {
-   "id": 50651448503,
-   "run_number": 486,
-   "head_branch": "team/stadt",
-   "head_sha": "bb32db9301ed39fe8cc6929426244fe25c7e3504",
-   "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
-   "created_at": "2026-12-20T16:38:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.81",
-   "combined": true,
-   "file": {
-    "id": 17376093550,
-    "size_in_bytes": 45577744,
-    "expires_at": "2027-01-19T16:39:15Z",
-    "created_at": "2026-12-20T16:39:18Z"
-   }
   }
  ],
- "at": 1797786608074
+ "at": 1797786640924
 }
