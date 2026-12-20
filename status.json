@@ -47,12 +47,20 @@
    "head_sha": "7e2e73b5fd4e304a5c9a318c08bf7440829b2050",
    "display_title": "Café-PC mit Vorratstabelle, Teamprofilen, Kampagnen und Stadtprojekten",
    "created_at": "2026-12-20T16:32:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.77",
+   "combined": true,
+   "file": {
+    "id": 17376730196,
+    "size_in_bytes": 45566858,
+    "expires_at": "2027-01-19T16:33:58Z",
+    "created_at": "2026-12-20T16:34:02Z"
+   }
   },
   {
    "id": 50650854499,
@@ -61,12 +69,42 @@
    "head_sha": "bec8477e321394732810341c5c0ef5c75a6e3d54",
    "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
    "created_at": "2026-12-20T16:32:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.76",
+   "combined": true,
+   "file": {
+    "id": 17375992251,
+    "size_in_bytes": 45566857,
+    "expires_at": "2027-01-19T16:33:53Z",
+    "created_at": "2026-12-20T16:33:57Z"
+   }
+  },
+  {
+   "id": 50650854499,
+   "run_number": 481,
+   "head_branch": "team/spielsystem",
+   "head_sha": "bec8477e321394732810341c5c0ef5c75a6e3d54",
+   "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
+   "created_at": "2026-12-20T16:32:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.76",
+   "combined": false,
+   "file": {
+    "id": 17376081139,
+    "size_in_bytes": 45556371,
+    "expires_at": "2027-01-19T16:33:23Z",
+    "created_at": "2026-12-20T16:33:26Z"
+   }
   },
   {
    "id": 50650842028,
@@ -75,12 +113,20 @@
    "head_sha": "bec8477e321394732810341c5c0ef5c75a6e3d54",
    "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
    "created_at": "2026-12-20T16:32:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.75",
+   "combined": true,
+   "file": {
+    "id": 17375783024,
+    "size_in_bytes": 45556655,
+    "expires_at": "2027-01-19T16:33:47Z",
+    "created_at": "2026-12-20T16:33:51Z"
+   }
   },
   {
    "id": 50650136777,
@@ -555,73 +601,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 50645517492,
-   "run_number": 460,
-   "head_branch": "team/spielsystem",
-   "head_sha": "7da44bb217ceda24f08dd0669e619b90ed6674c1",
-   "display_title": "Einkauf begrenzen, laufende Lieferungen reservieren und Einkaufspreise angleichen",
-   "created_at": "2026-12-20T15:43:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.55",
-   "combined": true,
-   "file": {
-    "id": 17374231497,
-    "size_in_bytes": 45552253,
-    "expires_at": "2027-01-19T15:44:24Z",
-    "created_at": "2026-12-20T15:44:29Z"
-   }
-  },
-  {
-   "id": 50645517492,
-   "run_number": 460,
-   "head_branch": "team/spielsystem",
-   "head_sha": "7da44bb217ceda24f08dd0669e619b90ed6674c1",
-   "display_title": "Einkauf begrenzen, laufende Lieferungen reservieren und Einkaufspreise angleichen",
-   "created_at": "2026-12-20T15:43:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.55",
-   "combined": false,
-   "file": {
-    "id": 17373488130,
-    "size_in_bytes": 45551784,
-    "expires_at": "2027-01-19T15:43:48Z",
-    "created_at": "2026-12-20T15:43:52Z"
-   }
-  },
-  {
-   "id": 50645514484,
-   "run_number": 459,
-   "head_branch": "team/kern",
-   "head_sha": "a98bf3fffb3d9bf51a6050a65e06017e1bdf9915",
-   "display_title": "Großmarktpreise im Interaktionshinweis aktualisieren",
-   "created_at": "2026-12-20T15:43:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.54",
-   "combined": true,
-   "file": {
-    "id": 17374016214,
-    "size_in_bytes": 45552250,
-    "expires_at": "2027-01-19T15:45:02Z",
-    "created_at": "2026-12-20T15:45:07Z"
-   }
   }
  ],
- "at": 1797784394594
+ "at": 1797784451093
 }
