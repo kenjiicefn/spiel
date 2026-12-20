@@ -33,12 +33,40 @@
    "head_sha": "431b7eb69ff848de5dbdf2ce1a273dd6d7648ac7",
    "display_title": "Schichtplan im Betriebsbuch für vier Rollen",
    "created_at": "2026-12-20T11:32:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17363328567,
+    "size_in_bytes": 45448512,
+    "expires_at": "2027-01-19T11:33:51Z",
+    "created_at": "2026-12-20T11:33:55Z"
+   }
+  },
+  {
+   "id": 50619635330,
+   "run_number": 251,
+   "head_branch": "team/interface",
+   "head_sha": "431b7eb69ff848de5dbdf2ce1a273dd6d7648ac7",
+   "display_title": "Schichtplan im Betriebsbuch für vier Rollen",
+   "created_at": "2026-12-20T11:32:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17362903339,
+    "size_in_bytes": 45447563,
+    "expires_at": "2027-01-19T11:33:28Z",
+    "created_at": "2026-12-20T11:33:31Z"
+   }
   },
   {
    "id": 50619627890,
@@ -47,12 +75,19 @@
    "head_sha": "431b7eb69ff848de5dbdf2ce1a273dd6d7648ac7",
    "display_title": "Schichtplan im Betriebsbuch für vier Rollen",
    "created_at": "2026-12-20T11:32:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17363577442,
+    "size_in_bytes": 45448511,
+    "expires_at": "2027-01-19T11:33:51Z",
+    "created_at": "2026-12-20T11:33:55Z"
+   }
   },
   {
    "id": 50619626504,
@@ -61,12 +96,40 @@
    "head_sha": "1f835173078a772dea8a38a66ffac735938e482b",
    "display_title": "3D-Team nach Dienstplan ein- und ausblenden",
    "created_at": "2026-12-20T11:32:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17363825649,
+    "size_in_bytes": 45448511,
+    "expires_at": "2027-01-19T11:33:52Z",
+    "created_at": "2026-12-20T11:33:56Z"
+   }
+  },
+  {
+   "id": 50619626504,
+   "run_number": 249,
+   "head_branch": "team/npc",
+   "head_sha": "1f835173078a772dea8a38a66ffac735938e482b",
+   "display_title": "3D-Team nach Dienstplan ein- und ausblenden",
+   "created_at": "2026-12-20T11:32:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17363109304,
+    "size_in_bytes": 45446994,
+    "expires_at": "2027-01-19T11:33:21Z",
+    "created_at": "2026-12-20T11:33:24Z"
+   }
   },
   {
    "id": 50619618827,
@@ -75,12 +138,19 @@
    "head_sha": "1f835173078a772dea8a38a66ffac735938e482b",
    "display_title": "3D-Team nach Dienstplan ein- und ausblenden",
    "created_at": "2026-12-20T11:32:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17363810837,
+    "size_in_bytes": 45448510,
+    "expires_at": "2027-01-19T11:33:56Z",
+    "created_at": "2026-12-20T11:34:00Z"
+   }
   },
   {
    "id": 50619616214,
@@ -103,12 +173,19 @@
    "head_sha": "d68bf79766ef760f69660a43b9f5372bb1323b36",
    "display_title": "Dienstzeiten und Lieferabschluss bei Schichtwechsel",
    "created_at": "2026-12-20T11:32:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17362974771,
+    "size_in_bytes": 45447786,
+    "expires_at": "2027-01-19T11:33:39Z",
+    "created_at": "2026-12-20T11:33:42Z"
+   }
   },
   {
    "id": 50619569806,
@@ -669,28 +746,7 @@
     "expires_at": "2027-01-19T11:28:18Z",
     "created_at": "2026-12-20T11:28:22Z"
    }
-  },
-  {
-   "id": 50619128207,
-   "run_number": 224,
-   "head_branch": "team/npc",
-   "head_sha": "4d052e0333ff23f635319fb9aad903d7eddf2cf6",
-   "display_title": "Gäste · Unterschiedliche Sitzzeiten, Wartesignale und Abgänge",
-   "created_at": "2026-12-20T11:27:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17363337642,
-    "size_in_bytes": 45443678,
-    "expires_at": "2027-01-19T11:28:58Z",
-    "created_at": "2026-12-20T11:29:02Z"
-   }
   }
  ],
- "at": 1797766424211
+ "at": 1797766450454
 }
