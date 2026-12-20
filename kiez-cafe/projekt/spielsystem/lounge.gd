@@ -234,7 +234,14 @@ static func title(g,id):
 
 static func portion(s,id):
 	if id<20: return s.stock[id]
-	return int(W.missing(s,id-20)<0)
+	var index=id-20
+	if !W.available(s,index): return 0
+	var ingredients=W.MENU[index][2]
+	var possible=2147483647
+	for k in ingredients:
+		possible=mini(possible,floori(float(W.count(s,k))/ingredients.count(k)))
+	var prepared=s.winter.ready[index-5] if W.prepared(s,index) else 0
+	return prepared+maxi(0,possible)
 
 static func cost(g,id):
 	return W.MENU[id-20][3] if id>=20 else g.biz.income(g.state,id)
@@ -300,12 +307,14 @@ static func page(ui):
 	ui.box(738,595,544,2,"dfcfb3",0)
 	ui.box(722,243,576,237,"e6d9bf",15)
 	ui.showroom(selected,true)
-	ui.txt(title(g,selected),738,486,416,58,32)
+	ui.txt(title(g,selected),738,486,389,58,26 if title(g,selected).length()>18 else 32)
 	ui.txt("%d €"%total,1123,488,150,55,29,ui.GREEN,2)
 	var caption="Eine Portion  /  90 Sekunden lang 20 % schneller"
 	if selected>=20:
 		var ingredients=[]
-		for k in W.MENU[selected-20][2]: ingredients.append(W.ING[k])
+		for k in W.ING.size():
+			var n=W.MENU[selected-20][2].count(k)
+			if n: ingredients.append(("%d × "%n if n>1 else "")+W.ING[k])
 		caption=" + ".join(ingredients)+"   ·   90 s Laufbonus"
 	ui.txt(caption,739,544,546,42,17,ui.SOFT)
 	var reason=""
