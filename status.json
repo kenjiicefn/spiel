@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50619492613,
+   "run_number": 243,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b37d10526ba2815bc7f6e4752a400ba3edbe0614",
+   "display_title": "Merge pull request #72 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T11:31:26Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50619478340,
+   "run_number": 242,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "756035ba08ed81829aa848db6b1f976379375196",
+   "display_title": "Merge pull request #71 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T11:31:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50619464460,
    "run_number": 241,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "feea3488d7b95756fe59e0f16c681176e96bf44f",
    "display_title": "Merge pull request #70 from kenjiicefn/team/produkte",
    "created_at": "2026-12-20T11:31:10Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "cb1840f1e2c24fcd713296fc712264f4a0f94c6a",
    "display_title": "Merge pull request #69 from kenjiicefn/team/npc",
    "created_at": "2026-12-20T11:31:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -725,21 +753,7 @@
     "expires_at": "2027-01-19T10:56:50Z",
     "created_at": "2026-12-20T10:56:53Z"
    }
-  },
-  {
-   "id": 50616054741,
-   "run_number": 215,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4f6aba94e00e76a884d0d2f1865e847361d7b902",
-   "display_title": "Merge pull request #64 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T10:55:49Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797766273105
+ "at": 1797766290513
 }
