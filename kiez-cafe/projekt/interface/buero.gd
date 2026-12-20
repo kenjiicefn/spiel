@@ -49,7 +49,7 @@ static func supplies(u):
 		u.txt("+%d"%amount,895,y,82,47,17,u.INK,2)
 		u.txt("%d €"%cost,996,y,101,47,18,u.INK,2)
 		var text="Einlagern"
-		if !u.g.host: text="Nur Leitung"
+		if !u.g.can_manage(1): text="Einkaufsrecht fehlt"
 		elif !amount: text="Reserviert" if reserved else "Lager voll"
 		elif s.money<cost: text="%d € fehlen"%(cost-s.money)
 		var b=u.btn(text,1130,y+6,195,36,u.g.send.bind(370+i),PALE,16,text!="Einlagern")
@@ -104,7 +104,7 @@ static func purchase(u):
 		u.btn(["Sortiment","Pakete","Warenkorb"][j],331+j*151,150,144,43,u.select_aisle.bind(j),u.INK if u.aisle==j else u.PAPER,17)
 	if !g.lesson.active:
 		u.btn("Vorräte",799,150,147,43,u.winter_select.bind(3,-1),u.PAPER,17)
-		u.btn(g.biz.M.SUPPLIERS[s.supplier]+"   ›",972,150,371,43,g.send.bind(400),PALE,17,!g.host)
+		u.btn(g.biz.M.SUPPLIERS[s.supplier]+"   ›",972,150,371,43,g.send.bind(400),PALE,17,!g.can_manage(1))
 	var event="Feiertag" if s.day%7==0 else ("Preiskampf" if s.day%5==0 else "Normalbetrieb")
 	u.txt("Übung · Eine Hausröstung hinzufügen und bestellen." if g.lesson.active else "%s   /   %s   ·   %d s Lieferzeit   ·   %s"%[g.biz.M.SEASON[g.biz.M.season(s)],event,g.biz.M.seconds(s),"Mindestens 20 Einheiten" if s.supplier==1 else "Versandfrei ab 20 €"],94,201,1222,36,17,u.SOFT)
 	var ids=[[1,2,5,6],[0,3,4,7],[]][u.aisle]

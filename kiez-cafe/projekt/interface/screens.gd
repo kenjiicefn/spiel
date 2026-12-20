@@ -783,14 +783,14 @@ func layout():
 		var taken=open and g.build.occupied(g.state,id)
 		box(x,y,300,101,PAPER)
 		txt(["Gastraum","Anbau","Terrasse"][int(j/4)]+"   ·   Tisch %02d"%(j+1),x+14,y+3,270,38,19)
-		btn("Gesperrt" if !open else ("Belegt" if taken else "Versetzen"),x+14,y+44,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.host)
+		btn("Gesperrt" if !open else ("Belegt" if taken else "Versetzen"),x+14,y+44,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.can_manage(4))
 	if !extended: return
 	var stored=g.state.get("fixtures",{}).get(13,[true])[0]==null
 	for i in 3:
 		var x=94+420*i
 		box(x,596,403,116,PAPER)
 		txt(["Theke   ·   Servicezone","Tafel / TV   ·   Decke","Regal   ·   Lager"][i],x+16,605,371,36,19)
-		btn("Aus Inventar nehmen" if stored and i==2 else "Versetzen",x+16,650,371,46,g.build.begin.bind(g,10011+i),GREEN,17,!g.host)
+		btn("Aus Inventar nehmen" if stored and i==2 else "Versetzen",x+16,650,371,46,g.build.begin.bind(g,10011+i),GREEN,17,!g.can_manage(4))
 
 const Shop=preload("res://spielsystem/sortiment.gd")
 var selected_decor=0
@@ -805,7 +805,7 @@ func design_shop():
 	if g.host and !s.extra.is_empty() and s.extra[0][0]==9 and s.extra[0][1]==null:
 		btn("Startregal aufstellen",589,147,254,46,g.build.begin.bind(g,10),GREEN,18)
 	tab("Möbel kaufen",855,147,230,46,"moebel",INK)
-	btn("Baumodus    B",1104,147,235,46,g.build.begin.bind(g),GOLD,19,!g.host)
+	btn("Baumodus    B",1104,147,235,46,g.build.begin.bind(g),GOLD,19,!g.can_manage(4))
 	for i in 6:
 		var y=246+i*78
 		var loc=s.furniture[i]
@@ -826,7 +826,7 @@ func design_shop():
 	txt(["Gedrehtes Messing und ein warmer Lichtkegel für deine Leseecke.","Schmale Blätter in einem tiefgrünen Topf mit Goldrand.","Zwei Fächer voller Schallplatten und ein Plattenspieler.","Ein hoher Terrakotta-Sockel mit einem bunten Strauß.","Die Zeiger folgen der Uhrzeit in deinem Café.","Ein kleines Steinbecken mit einer goldenen Kugel."][id],927,391,374,102,20,SOFT,0,true)
 	status=txt(supply() if s.shipment>=0 else ("Im Café" if s.furniture[id]>=0 else "Im Lager" if owned else "Lieferung inklusive"),927,492,385,67,17,GREEN,0,true)
 	if owned:
-		btn("In die Hand nehmen",925,565,389,57,g.build.begin.bind(g,id),GREEN,20,!g.host)
+		btn("In die Hand nehmen",925,565,389,57,g.build.begin.bind(g,id),GREEN,20,!g.can_manage(4))
 		btn("Einlagern",925,630,389,47,g.send.bind(110+7*id),BG,18,!g.can_manage(1) or s.furniture[id]<0)
 	else:
 		btn("Bestellt" if s.furnishing==id else "Bestellen    ·    %d €"%item[1],925,579,389,60,g.send.bind(100+id),GOLD,20,!g.can_manage(1) or s.shipment>=0 or s.money<item[1])
@@ -1363,12 +1363,9 @@ func furniture_store():
 		var k=i+6*inventory_page
 		if k>=s.extra.size(): break
 		var item=s.extra[k]
-		if !g.host and g.has_method("place_inventory") and g.allowed_role(g.multiplayer.get_unique_id(),4) and item[1]==null:
-			btn(b.title(item[0])+"   /   1,75 m vor mir",837,204+i*71,482,54,g.place_inventory.bind(k),GREEN,17)
-			continue
-		var sale=g.host and item[1]==null and b.has_method("sell_stored")
-		if sale: btn("Verkauf %d €"%floori(b.price(item[0])*.55),1160,204+i*71,160,54,b.sell_stored.bind(g,k),GOLD,16,!g.host)
-		btn(b.title(item[0])+("   /   Aufstellen" if item[1]==null else "   /   Versetzen"),837,204+i*71,315 if sale else 482,54,b.begin.bind(g,k+10),INK,15 if sale else 18,!g.host)
+		var sale=g.can_manage(4) and item[1]==null and b.has_method("sell_stored")
+		if sale: btn("Verkauf %d €"%floori(b.price(item[0])*.55),1160,204+i*71,160,54,b.sell_stored.bind(g,k),GOLD,16,!g.can_manage(4))
+		btn(b.title(item[0])+("   /   Aufstellen" if item[1]==null else "   /   Versetzen"),837,204+i*71,315 if sale else 482,54,b.begin.bind(g,k+10),INK,15 if sale else 18,!g.can_manage(4))
 	btn("‹",837,631,110,52,furniture_page.bind(inventory_page-1),GREEN,22,inventory_page==0)
 	txt("%d / %d"%[inventory_page+1,pages],960,631,220,52,19,INK,1)
 	btn("›",1209,631,110,52,furniture_page.bind(inventory_page+1),GREEN,22,inventory_page+1>=pages)
