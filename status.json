@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50677275855,
+   "run_number": 650,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b6e3778308894afde5a913899fd5bdec62457336",
+   "display_title": "Merge pull request #174 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-20T20:41:00Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50677252087,
    "run_number": 649,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "a9e6762c4d728ad93aa376b0b87a9a75e7bd4ff1",
    "display_title": "Merge pull request #173 from kenjiicefn/team/produkte",
    "created_at": "2026-12-20T20:40:48Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -113,12 +127,42 @@
    "head_sha": "4cc3393679730b57c1708112a7cf8ba8c9faf370",
    "display_title": "Blender-Kassen und Computer mit Live-Anzeigen für Bestellungen und Umsätze",
    "created_at": "2026-12-20T20:37:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.241",
+   "combined": true,
+   "file": {
+    "id": 17387175073,
+    "size_in_bytes": 61065897,
+    "expires_at": "2027-01-19T20:40:57Z",
+    "created_at": "2026-12-20T20:41:01Z"
+   }
+  },
+  {
+   "id": 50676886001,
+   "run_number": 646,
+   "head_branch": "team/laden",
+   "head_sha": "4cc3393679730b57c1708112a7cf8ba8c9faf370",
+   "display_title": "Blender-Kassen und Computer mit Live-Anzeigen für Bestellungen und Umsätze",
+   "created_at": "2026-12-20T20:37:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.241",
+   "combined": false,
+   "file": {
+    "id": 17385948592,
+    "size_in_bytes": 47730398,
+    "expires_at": "2027-01-19T20:40:18Z",
+    "created_at": "2026-12-20T20:40:22Z"
+   }
   },
   {
    "id": 50676880348,
@@ -579,51 +623,7 @@
     "expires_at": "2027-01-19T20:17:19Z",
     "created_at": "2026-12-20T20:17:24Z"
    }
-  },
-  {
-   "id": 50674000599,
-   "run_number": 627,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d1f03fe4d0e6f3004a02ceec36a9c5b3026e940b",
-   "display_title": "Merge pull request #170 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T20:09:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.222",
-   "combined": true,
-   "file": {
-    "id": 17384748685,
-    "size_in_bytes": 45652255,
-    "expires_at": "2027-01-19T20:10:51Z",
-    "created_at": "2026-12-20T20:10:54Z"
-   }
-  },
-  {
-   "id": 50674000599,
-   "run_number": 627,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d1f03fe4d0e6f3004a02ceec36a9c5b3026e940b",
-   "display_title": "Merge pull request #170 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T20:09:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.222",
-   "combined": false,
-   "file": {
-    "id": 17384394511,
-    "size_in_bytes": 45651985,
-    "expires_at": "2027-01-19T20:10:36Z",
-    "created_at": "2026-12-20T20:10:40Z"
-   }
   }
  ],
- "at": 1797799254087
+ "at": 1797799269049
 }
