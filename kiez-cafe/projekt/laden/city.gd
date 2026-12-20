@@ -420,11 +420,13 @@ func business(s, b, w, food, order_name, total):
 		if !queue.is_empty():
 			var order=queue[0]
 			b_screen="B%03d · Schlange %d"%[order[0],queue.size()]+"\n"+food[order[1]]+" · %d €"%b.income(s,order[1])
+		desk.other.show_data("KASSE B",b_screen,"EXPRESS")
 		for label in second_labels: label.text="KASSE B\n"+b_screen
 		if use_two: screen="KASSE A\nFREI"
 	if screen != last_guest:
 		# Both sides of the till show the same current basket.
-		for label in [register,tabs[0]]:
+		desk.till.show_data("KASSE A",screen,"BESTELLUNG" if s.open else "GESCHLOSSEN")
+		for label in [tabs[0]]:
 			label.pixel_size = (0.033 if screen.count("\n")>1 or screen.length()>18 else 0.043)/84.
 			label.text=screen
 		last_guest = screen
@@ -544,18 +546,8 @@ func assemble_counter():
 	express_bar.add_child(till_two)
 	till_two.position=Vector3(1.65,1.044,-1)
 	till_two.rotation.y=PI
-	var kiosk=preload("res://produkte/barista.gd").new(till_two)
-	var keys=preload("res://kern/crafts.gd").new(till_two,true)
-	kiosk.casing(Vector3(0,.022,0),Vector3(.32,.041,.19),.018,"bbbeba",.55)
-	kiosk.casing(Vector3(0,.188,0),Vector3(.086,.346,.064),.016,"34393d",.57)
-	kiosk.casing(Vector3(0,.375,0),Vector3(.726,.432,.083),.029,"162f32",.35)
-	for d in [-1,1]:
-		keys.box(Vector3(0,.375,.044*d),Vector3(.674,.386,.011),"153f3d",Vector3.ZERO,true)
-		var monitor=desk.label(till_two,"",Vector3(0,.37,.056*d),.026)
-		monitor.rotation.y=PI if d<0 else 0.
-		second_labels.append(monitor)
-	desk.keyboard(till_two,kiosk,keys)
-	keys.finish()
+	desk.other.mount(till_two,5,Vector3.ZERO)
+	second_labels.append(desk.rear(till_two))
 	till_two.hide()
 	preload("res://laden/einrichtung.gd").counter(self)
 	glass(-2.39, 1.297, - 0.684, 2.19, 0.46, 0.012)
