@@ -46,13 +46,13 @@ func _ready():
 		specials.append(plate)
 	for i in 2:
 		var head=preload("res://produkte/extraction.gd").new()
-		line.add_child(head)
+		add_child(head)
 		head.position=Vector3([-2.7,.15][i],1.309,-4.186)
 		head.setup(i==1)
 		brew_heads.append(head)
 		for side in [-1,1]:
 			var extra=preload("res://produkte/extraction.gd").new()
-			line.add_child(extra)
+			add_child(extra)
 			extra.position=head.position+Vector3(.39*side,0,0)
 			extra.setup(i==1)
 			parallel_heads.append(extra)
@@ -131,7 +131,7 @@ func _ready():
 				c.box(Vector3(0,y+.013,0),Vector3(.137,.003,.121),"efb866")
 			c.box(Vector3(0,.042,0),Vector3(.149,.012,.144),"ffbb38",Vector3(0,.16,0))
 		var bar = Node3D.new()
-		line.add_child(bar)
+		(self if i<2 else line).add_child(bar)
 		bars.append(bar)
 		bar.position = Vector3([-2.7, 0.15, 2.43, 3.09][i], 1.525, -4.033)
 		Craft.new(bar).box(Vector3.ZERO, Vector3(0.27, 0.006, 0.018), "ffbc5a", Vector3.ZERO, true)
@@ -163,6 +163,16 @@ func update(s, b, dt, w):
 		served[j].visible = s.stock[j] > 0
 		bars[j].visible = j!=3 and s.jobs[j] > 0
 		bars[j].scale.x = maxf(0.01, s.jobs[j] / ((2.0 if j < 2 else 4.0) * (0.5 if s.fast else 1.0)))
+	var game=city.get_parent()
+	var orders=s.get("outbox",[])
+	var courier=1 if s.crew[1]==1 and s.get("duty",[true,true,true])[1] else 2
+	var task=[]
+	if game.get("dispatch")!=null:
+		for batch in orders:
+			if batch[2]<=0:
+				task=batch
+				if batch[2]<0: courier=-batch[2]-1
+				break
 	for i in 3:
 		var a = staff[i]
 		var active = s.crew[i] == 1 and (!s.has("duty") or s.duty[i])
@@ -171,12 +181,24 @@ func update(s, b, dt, w):
 		if i==0:
 			goal=b.ROUTE.back() if t>=0 and t<b.TRIP-.4*(s.stars[0]-1) else b.ROUTE.front()
 		elif i==1:
+			var pending=game.needs()
+			if pending>=0: w=pending
+			if game.host and active and s.get("rear_kitchen",false) and (w>=2 or a.position.z< -5.49) and s.open and s.time>=s.arrive:
+				s.kitchen_open=true
 			var slot=2 if w>=4 else w
-			goal=line.transform*Vector3([-2.7,.15,2.72,3.8][slot],0,-3.18)
-			angle=PI+line.rotation.y
+			goal=(Transform3D.IDENTITY if slot<2 else line.transform)*Vector3([-2.7,.15,2.72,3.8][slot],0,-3.18)
+			angle=PI if slot<2 else PI+line.rotation.y
 			if w>=8:
 				goal=preload("res://ausbau/ausbau.gd").world(s.sites[int((w-8)/2)])+Vector3.BACK*.9
 				angle=PI
+		var transporting=i==courier and !task.is_empty()
+		if transporting:
+			var carrying=task[2]<0
+			active=active or carrying
+			var station=game.dispatch.DROP if carrying else game.dispatch.source(game,task[0])
+			goal=game.Ausbau.world(station)
+			if game.host and active and !s.get("kitchen_open",false) and (a.position.z< -5. or !carrying):
+				s.kitchen_open=true
 		var before=a.position
 		if active:
 			if !a.visible or !a.has_meta("started"):
@@ -195,8 +217,19 @@ func update(s, b, dt, w):
 		if active:
 			a.position.y = 0
 			a.walk(dt, 1 if moving else 0)
+		if i>0:
+			var work=s.open and !moving and (s.waiting>0 or s.jobs.any(func(t): return t>0))
+			var cycle=s.time*(3.7 if i==1 else 2.8)
+			var grip=Vector3(.16+.12*cos(cycle),1.17+.083*sin(cycle*2.),.48+.071*sin(cycle))
+			a.pose_hand(Vector4(grip.x,grip.y,grip.z,.94) if work else Vector4.ZERO)
+			if work: a.rotation.y+=.088*sin(cycle)
+		if transporting and active:
+			if task[2]<0: a.pose_hand(Vector4(.18,1.05,.37,1.))
+			if game.host and a.position.distance_to(goal)<.28:
+				if task[2]==0: task[2]=-i-1
+				else: game.dispatch.deliver(s,task)
 		if i==0:
-			a.fabric.set_shader_parameter("reach",Vector4(.25,.96,.34,1.) if carry.visible else Vector4.ZERO)
+			a.pose_hand(Vector4(.25,.96,.34,1.) if carry.visible else Vector4.ZERO)
 		if i == 0 and carry.visible:
 			angle=a.rotation.y
 			carry.position = a.position + Vector3(0.363 * sin(angle), 0.84, 0.363 * cos(angle))
@@ -312,6 +345,6 @@ func update_care(s,dt):
 	mop.visible=!table and !vacuum.visible
 	mop.position=Vector3(.19+wave*.15,.045,.36+wave*.12)
 	if vacuum.visible:
-		jule.fabric.set_shader_parameter("reach",Vector4(vacuum.position.x,.94,vacuum.position.z-.28,1.))
+		jule.pose_hand(Vector4(vacuum.position.x,.94,vacuum.position.z-.28,1.))
 		return
-	jule.fabric.set_shader_parameter("reach",Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(mop.position.x,.86,mop.position.z-.18,1.))
+	jule.pose_hand(Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(mop.position.x,.86,mop.position.z-.18,1.))
