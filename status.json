@@ -33,7 +33,7 @@
    "head_sha": "d39e8e340367f3888fca615bfd6e28b588d289aa",
    "display_title": "Fünf neue Spezialitäten in 3D und Details an der Paninipresse",
    "created_at": "2026-12-20T14:15:55Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,12 +75,19 @@
    "head_sha": "6cd2ae00fe82078ae92a1dbf2d203fa5242c5226",
    "display_title": "Talenttafel mit Messingrahmen, XP-Leiste und allen Meisterrängen",
    "created_at": "2026-12-20T14:14:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17370351609,
+    "size_in_bytes": 45489830,
+    "expires_at": "2027-01-19T14:16:04Z",
+    "created_at": "2026-12-20T14:16:08Z"
+   }
   },
   {
    "id": 50635742979,
@@ -608,5 +615,5 @@
    }
   }
  ],
- "at": 1797776162586
+ "at": 1797776178227
 }
