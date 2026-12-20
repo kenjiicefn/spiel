@@ -33,12 +33,42 @@
    "head_sha": "4021b60632fda42d61f85780c2d9d06a974d0def",
    "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
    "created_at": "2026-12-20T19:43:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.191",
+   "combined": true,
+   "file": {
+    "id": 17384336629,
+    "size_in_bytes": 45630249,
+    "expires_at": "2027-01-19T19:44:21Z",
+    "created_at": "2026-12-20T19:44:25Z"
+   }
+  },
+  {
+   "id": 50671261671,
+   "run_number": 596,
+   "head_branch": "team/laden",
+   "head_sha": "4021b60632fda42d61f85780c2d9d06a974d0def",
+   "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
+   "created_at": "2026-12-20T19:43:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.191",
+   "combined": false,
+   "file": {
+    "id": 17383963756,
+    "size_in_bytes": 45614966,
+    "expires_at": "2027-01-19T19:43:52Z",
+    "created_at": "2026-12-20T19:43:55Z"
+   }
   },
   {
    "id": 50671254414,
@@ -47,12 +77,42 @@
    "head_sha": "6e687c443d28a86c7cb5923ee230365b7ecc6c2f",
    "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
    "created_at": "2026-12-20T19:43:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.190",
+   "combined": true,
+   "file": {
+    "id": 17384491335,
+    "size_in_bytes": 45630246,
+    "expires_at": "2027-01-19T19:44:15Z",
+    "created_at": "2026-12-20T19:44:19Z"
+   }
+  },
+  {
+   "id": 50671254414,
+   "run_number": 595,
+   "head_branch": "team/ausbau",
+   "head_sha": "6e687c443d28a86c7cb5923ee230365b7ecc6c2f",
+   "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
+   "created_at": "2026-12-20T19:43:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.190",
+   "combined": false,
+   "file": {
+    "id": 17384351693,
+    "size_in_bytes": 45615662,
+    "expires_at": "2027-01-19T19:43:59Z",
+    "created_at": "2026-12-20T19:44:04Z"
+   }
   },
   {
    "id": 50671240556,
@@ -61,12 +121,42 @@
    "head_sha": "1df3a321847c7a8358d3938e59e6ad2b251ce362",
    "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
    "created_at": "2026-12-20T19:43:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.189",
+   "combined": true,
+   "file": {
+    "id": 17384820576,
+    "size_in_bytes": 45630248,
+    "expires_at": "2027-01-19T19:44:29Z",
+    "created_at": "2026-12-20T19:44:34Z"
+   }
+  },
+  {
+   "id": 50671240556,
+   "run_number": 594,
+   "head_branch": "team/npc",
+   "head_sha": "1df3a321847c7a8358d3938e59e6ad2b251ce362",
+   "display_title": "Kontrollgänge, Küchenboten, Expressgäste und Rückwege",
+   "created_at": "2026-12-20T19:43:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.189",
+   "combined": false,
+   "file": {
+    "id": 17383744893,
+    "size_in_bytes": 45617347,
+    "expires_at": "2027-01-19T19:43:44Z",
+    "created_at": "2026-12-20T19:43:48Z"
+   }
   },
   {
    "id": 50671234667,
@@ -89,12 +179,42 @@
    "head_sha": "459204a04b40f34fcc5d828d6b9ef122a98b4bb1",
    "display_title": "Kasse B mit eigenen Bons, Küchenaufträge für den Lift und Sicherheitsdienst",
    "created_at": "2026-12-20T19:42:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.187",
+   "combined": true,
+   "file": {
+    "id": 17383842570,
+    "size_in_bytes": 45630247,
+    "expires_at": "2027-01-19T19:44:19Z",
+    "created_at": "2026-12-20T19:44:23Z"
+   }
+  },
+  {
+   "id": 50671223955,
+   "run_number": 592,
+   "head_branch": "team/spielsystem",
+   "head_sha": "459204a04b40f34fcc5d828d6b9ef122a98b4bb1",
+   "display_title": "Kasse B mit eigenen Bons, Küchenaufträge für den Lift und Sicherheitsdienst",
+   "created_at": "2026-12-20T19:42:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.187",
+   "combined": false,
+   "file": {
+    "id": 17383793400,
+    "size_in_bytes": 45619830,
+    "expires_at": "2027-01-19T19:43:44Z",
+    "created_at": "2026-12-20T19:43:48Z"
+   }
   },
   {
    "id": 50671195004,
@@ -147,12 +267,20 @@
    "head_sha": "4021b60632fda42d61f85780c2d9d06a974d0def",
    "display_title": "Speisenlift im Erdgeschoss und Anzeige an Kasse B",
    "created_at": "2026-12-20T19:42:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.184",
+   "combined": true,
+   "file": {
+    "id": 17384371255,
+    "size_in_bytes": 45630248,
+    "expires_at": "2027-01-19T19:44:14Z",
+    "created_at": "2026-12-20T19:44:19Z"
+   }
   },
   {
    "id": 50671183918,
@@ -205,12 +333,20 @@
    "head_sha": "fe3c0c93c8a19ebe8933212e674f6f98d3a2cf69",
    "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
    "created_at": "2026-12-20T19:42:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.181",
+   "combined": true,
+   "file": {
+    "id": 17384680488,
+    "size_in_bytes": 45630248,
+    "expires_at": "2027-01-19T19:44:34Z",
+    "created_at": "2026-12-20T19:44:38Z"
+   }
   },
   {
    "id": 50671172285,
@@ -585,73 +721,7 @@
     "expires_at": "2027-01-19T18:09:03Z",
     "created_at": "2026-12-20T18:09:07Z"
    }
-  },
-  {
-   "id": 50661051078,
-   "run_number": 572,
-   "head_branch": "team/laden",
-   "head_sha": "81a5d83a70544d4a0fbe7eedad4c3f9a5f500c4c",
-   "display_title": "Laufweg vor der Milchbar freihalten und Abzüge mit Geräten einblenden",
-   "created_at": "2026-12-20T18:08:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.167",
-   "combined": true,
-   "file": {
-    "id": 17379644178,
-    "size_in_bytes": 45614068,
-    "expires_at": "2027-01-19T18:09:13Z",
-    "created_at": "2026-12-20T18:09:17Z"
-   }
-  },
-  {
-   "id": 50660977718,
-   "run_number": 571,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3bbb8eac0d1b50d552ee5a5166abd4acb5cc7768",
-   "display_title": "Merge pull request #159 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T18:07:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.166",
-   "combined": true,
-   "file": {
-    "id": 17379419766,
-    "size_in_bytes": 45613510,
-    "expires_at": "2027-01-19T18:08:43Z",
-    "created_at": "2026-12-20T18:08:46Z"
-   }
-  },
-  {
-   "id": 50660977718,
-   "run_number": 571,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3bbb8eac0d1b50d552ee5a5166abd4acb5cc7768",
-   "display_title": "Merge pull request #159 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T18:07:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.166",
-   "combined": false,
-   "file": {
-    "id": 17380555736,
-    "size_in_bytes": 45613074,
-    "expires_at": "2027-01-19T18:08:17Z",
-    "created_at": "2026-12-20T18:08:21Z"
-   }
   }
  ],
- "at": 1797795859262
+ "at": 1797795888938
 }
