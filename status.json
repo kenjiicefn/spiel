@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50658651324,
+   "run_number": 537,
+   "head_branch": "team/laden",
+   "head_sha": "1bc687e61177d83c9fccf01dcbbe694d6fe95133",
+   "display_title": "Papiercontainer mit Doppelklappe, Kartons und Rollen",
+   "created_at": "2026-12-20T17:45:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50658646797,
+   "run_number": 536,
+   "head_branch": "team/laden",
+   "head_sha": "1bc687e61177d83c9fccf01dcbbe694d6fe95133",
+   "display_title": "Papiercontainer mit Doppelklappe, Kartons und Rollen",
+   "created_at": "2026-12-20T17:45:35Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50658598587,
    "run_number": 535,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "68a4cee419f75c0d682d852f2ed793ad01e99060",
    "display_title": "Merge pull request #147 from kenjiicefn/team/produkte",
    "created_at": "2026-12-20T17:45:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,8 +75,8 @@
    "head_sha": "29f377c2fadbe3c7a72b7c57c4274fb1b734222a",
    "display_title": "Depot mit Vorplatz und Wohnstudio, Marktkassen und freie Eingänge",
    "created_at": "2026-12-20T17:44:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -665,21 +693,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50654866630,
-   "run_number": 512,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0d349f13ff98e0da03d4892fb75e46a020131469",
-   "display_title": "Merge pull request #139 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T17:10:21Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797788718809
+ "at": 1797788748914
 }
