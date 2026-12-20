@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50560659715,
+   "run_number": 157,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0f688ae30c9d685a31adb5e5a0e2bad59cd2350d",
+   "display_title": "Merge pull request #47 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T00:41:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50560616446,
    "run_number": 156,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,12 +61,40 @@
    "head_sha": "9c483c085b7a6fb14190055c282bcf36f2d4372e",
    "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
    "created_at": "2026-12-20T00:40:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338208765,
+    "size_in_bytes": 45370866,
+    "expires_at": "2027-01-19T00:41:15Z",
+    "created_at": "2026-12-20T00:41:19Z"
+   }
+  },
+  {
+   "id": 50560590467,
+   "run_number": 155,
+   "head_branch": "team/stadt",
+   "head_sha": "9c483c085b7a6fb14190055c282bcf36f2d4372e",
+   "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
+   "created_at": "2026-12-20T00:40:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17338986823,
+    "size_in_bytes": 45370025,
+    "expires_at": "2027-01-19T00:41:07Z",
+    "created_at": "2026-12-20T00:41:11Z"
+   }
   },
   {
    "id": 50560585184,
@@ -75,8 +117,8 @@
    "head_sha": "8ff1a2025acf23367e963b426bde629412a34cf6",
    "display_title": "Merge pull request #45 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T00:40:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -727,5 +769,5 @@
    }
   }
  ],
- "at": 1797727268848
+ "at": 1797727285204
 }
