@@ -74,19 +74,14 @@ func _ready():
 		var actor = Human.new()
 		add_child(actor)
 		actor.build([8, 5, 10][i])
-		var c = Craft.new(actor)
 		var h = 1.0 if i != 1 else 0.92
-		c.shape("pot", Vector3(0, 1.04 * h, 0.021), Vector3(0.422, 0.59 * h, 0.37), "19433b")
-		c.box(Vector3(0, 1.21 * h, 0.181), Vector3(0.23, 0.268 * h, 0.037), "19433b")
-		c.box(Vector3(0, 1.24 * h, 0.205), Vector3(0.104, 0.04, 0.01), "edc580")
-		for side in [-1, 1]: c.rod(Vector3(side * 0.1, 1.32 * h, 0.18), Vector3(side * 0.096, 1.46 * h, 0.01), 0.025, "aa6f3a")
+		preload("res://npc/schuerze.gd").fit(actor,h)
 		var apron=Craft.new(actor,true)
-		var pocket=Vector3(0,1.005*h,.208)
+		var pocket=Vector3(0,1.005*h,.173)
 		apron.box(pocket,Vector3(.251,.133*h,.02),"21594e")
 		apron.box(pocket+Vector3.UP*.059*h,Vector3(.258,.015,.029),"aa6f3a")
 		for side in [-1,1]:
 			apron.ball(pocket+Vector3(side*.111,.057*h,.017),Vector3.ONE*.012,"dbab63")
-			apron.ball(Vector3(side*.096,1.314*h,.205),Vector3.ONE*.018,"dbab63")
 			for k in 8:
 				apron.box(pocket+Vector3(side*.117,h*(-.053+k*.013),.011),Vector3(.003,.007,.002),"d9b685")
 		apron.rod(pocket+Vector3(.061,.01,0),pocket+Vector3(.067,.126,.002),.014,"242e31")
@@ -97,7 +92,7 @@ func _ready():
 		tag.font=preload("res://fonts/nunito.ttf")
 		tag.font_size=64
 		tag.pixel_size=.00039
-		tag.position=Vector3(0,1.24*h,.211)
+		tag.position=Vector3(0,1.24*h,.192)
 		tag.outline_size=0
 		tag.modulate=Color("19322e")
 		actor.add_child(tag)

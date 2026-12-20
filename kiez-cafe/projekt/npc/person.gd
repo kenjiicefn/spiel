@@ -32,7 +32,11 @@ func build(i):
 		g.ball(Vector3(0, 1.699, 0.032), Vector3(0.19, 0.132, 0.209), hair)
 		g.ball(Vector3(0, 1.64, - 0.023), Vector3(0.171, 0.158, 0.121), hair)
 		if i % 4 == 0:
-			g.ball(Vector3(0, 1.575, 0.088), Vector3(0.13, 0.065, 0.09), hair)
+			# The scanned lip mesh extends from 1.584 to 1.601 m.
+			for side in [-1,1]:
+				g.shape("ball",Vector3(.019*side,1.61,.14),Vector3(.042,.009,.014),hair,Vector3(0,side*.44,-side*.11))
+				g.shape("ball",Vector3(.041*side,1.557,.101),Vector3(.039,.042,.034),hair,Vector3(0,side*.42,0))
+			g.ball(Vector3(0,1.549,.114),Vector3(.082,.038,.033),hair)
 	var top = 1.6 if female else 1.744
 	if i % 5 == 1:
 		g.ball(Vector3(0, top - 0.036, 0.028), Vector3(0.203, 0.149, 0.22), "324353")
@@ -214,6 +218,11 @@ func interact(s,i,guests):
 # A curved palm, thumb and individually bent fingertips follow the IK grip.
 var grip_mesh
 func pose_hand(target):
+	var h=fabric.get_shader_parameter("shoulder_height")
+	var shoulder=Vector3(.18*h,h,0.)
+	var delta=Vector3(target.x,target.y,target.z)-shoulder
+	var palm=shoulder+delta.limit_length(.53*h)
+	target=Vector4(palm.x,palm.y,palm.z,clampf(target.w,0.,1.))
 	fabric.set_shader_parameter("reach",target)
 	if target.w<.76:
 		if grip_mesh: grip_mesh.hide()
@@ -223,8 +232,8 @@ func pose_hand(target):
 		get_child(0).add_child(grip_mesh)
 		var a=preload("res://kern/crafts.gd").new(grip_mesh,true)
 		var color=fabric.get_shader_parameter("skin")
-		a.ball(Vector3.ZERO,Vector3(.087,.054,.096),color)
-		a.ball(Vector3(-.044,.015,.017),Vector3(.029,.031,.072),color)
+		a.ball(Vector3.ZERO,Vector3(.092,.061,.101),color)
+		a.ball(Vector3(-.044,.015,.017),Vector3(.034,.036,.076),color)
 		for j in 4:
 			var start=Vector3((j-1.5)*.019,0,.026)
 			var knuckle=start+Vector3(.001,.006,[.04,.046,.042,.032][j])
@@ -233,4 +242,6 @@ func pose_hand(target):
 			a.rod(knuckle,knuckle+Vector3(0,.022,.012),.016,color)
 		a.finish()
 	grip_mesh.show()
-	grip_mesh.position=Vector3(target.x,target.y,target.z)
+	grip_mesh.position=palm
+	grip_mesh.scale=Vector3.ONE*smoothstep(.76,.97,target.w)
+	grip_mesh.rotation.x=clampf(-atan2(delta.y,delta.z)*.45,-.65,.65)
