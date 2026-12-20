@@ -671,21 +671,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50658533932,
-   "run_number": 532,
-   "head_branch": "team/stadt",
-   "head_sha": "29f377c2fadbe3c7a72b7c57c4274fb1b734222a",
-   "display_title": "Depot mit Vorplatz und Wohnstudio, Marktkassen und freie Eingänge",
-   "created_at": "2026-12-20T17:44:35Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1797789162178
+ "at": 1797789175292
 }
