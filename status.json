@@ -27,12 +27,26 @@
  ],
  "runs": [
   {
-   "id": 50638089399,
-   "run_number": 392,
+   "id": 50638224428,
+   "run_number": 394,
    "head_branch": "team/spielsystem",
-   "head_sha": "e372a8a1d728943de24c0aa6bf91abc81f4493f6",
+   "head_sha": "65ffd59eb766b496ecb1ce8b329b5b3243149ad3",
    "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
-   "created_at": "2026-12-20T14:33:53Z",
+   "created_at": "2026-12-20T14:35:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50638219869,
+   "run_number": 393,
+   "head_branch": "team/spielsystem",
+   "head_sha": "65ffd59eb766b496ecb1ce8b329b5b3243149ad3",
+   "display_title": "Löhne im Tagesergebnis nur einmal berücksichtigen und 30 Spieltage ab…",
+   "created_at": "2026-12-20T14:35:06Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
@@ -41,18 +55,67 @@
    "common": false
   },
   {
+   "id": 50638089399,
+   "run_number": 392,
+   "head_branch": "team/spielsystem",
+   "head_sha": "e372a8a1d728943de24c0aa6bf91abc81f4493f6",
+   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
+   "created_at": "2026-12-20T14:33:53Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17371370571,
+    "size_in_bytes": 45514651,
+    "expires_at": "2027-01-19T14:34:58Z",
+    "created_at": "2026-12-20T14:35:02Z"
+   }
+  },
+  {
+   "id": 50638089399,
+   "run_number": 392,
+   "head_branch": "team/spielsystem",
+   "head_sha": "e372a8a1d728943de24c0aa6bf91abc81f4493f6",
+   "display_title": "Fünf Hausrezepte, Verkaufsziele und Liefergebühren",
+   "created_at": "2026-12-20T14:33:53Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17371036599,
+    "size_in_bytes": 45492899,
+    "expires_at": "2027-01-19T14:34:36Z",
+    "created_at": "2026-12-20T14:34:40Z"
+   }
+  },
+  {
    "id": 50638085158,
    "run_number": 391,
    "head_branch": "team/spielsystem",
    "head_sha": "e372a8a1d728943de24c0aa6bf91abc81f4493f6",
    "display_title": "Besetzte Tische erkennen und pro Besuch höchstens eine Beschwerde werten",
    "created_at": "2026-12-20T14:33:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17370567430,
+    "size_in_bytes": 45514651,
+    "expires_at": "2027-01-19T14:35:00Z",
+    "created_at": "2026-12-20T14:35:05Z"
+   }
   },
   {
    "id": 50638005562,
@@ -685,5 +748,5 @@
    }
   }
  ],
- "at": 1797777276480
+ "at": 1797777319750
 }
