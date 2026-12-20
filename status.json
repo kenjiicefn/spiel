@@ -21,12 +21,19 @@
    "head_sha": "8a3adb4dee038b303ad2d59c2c4c19e6eff63f01",
    "display_title": "Merge pull request #101 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-20T13:30:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17367818886,
+    "size_in_bytes": 45484964,
+    "expires_at": "2027-01-19T13:31:13Z",
+    "created_at": "2026-12-20T13:31:17Z"
+   }
   },
   {
    "id": 50631425471,
@@ -659,5 +666,5 @@
    }
   }
  ],
- "at": 1797773480679
+ "at": 1797773496636
 }
