@@ -22,8 +22,8 @@
    "head_sha": "53759cfd0e0ad8d5ddafce5970c2d097b5973440",
    "display_title": "Merge pull request #167 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T20:01:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "lukaswensauer-alt"
    },
@@ -36,8 +36,8 @@
    "head_sha": "4b47ee53e567aa24b66c2fc11a5727100c2e7262",
    "display_title": "Merge pull request #163 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T20:01:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "lukaswensauer-alt"
    },
@@ -64,8 +64,8 @@
    "head_sha": "370de016a682795ac8616163b6498f4afc868778",
    "display_title": "Merge pull request #165 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-20T20:01:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "lukaswensauer-alt"
    },
@@ -628,5 +628,5 @@
    }
   }
  ],
- "at": 1797796946321
+ "at": 1797796984487
 }
