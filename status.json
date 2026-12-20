@@ -41,12 +41,19 @@
    "head_sha": "cd53c984699adfa18e01ef7c673ef33c2a00c122",
    "display_title": "Kern · Bedienung und Tassenabholung durch die Lagerwand sperren",
    "created_at": "2026-12-20T00:19:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338121296,
+    "size_in_bytes": 45360163,
+    "expires_at": "2027-01-19T00:20:53Z",
+    "created_at": "2026-12-20T00:20:56Z"
+   }
   },
   {
    "id": 50558577116,
@@ -97,8 +104,8 @@
    "head_sha": "dfcb8e8f28353a6e95a3f101486834c998b7a568",
    "display_title": "Merge pull request #38 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T00:18:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -658,5 +665,5 @@
    }
   }
  ],
- "at": 1797726026541
+ "at": 1797726086149
 }
