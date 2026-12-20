@@ -581,28 +581,7 @@
     "expires_at": "2027-01-19T11:57:19Z",
     "created_at": "2026-12-20T11:57:23Z"
    }
-  },
-  {
-   "id": 50621919421,
-   "run_number": 275,
-   "head_branch": "team/interface",
-   "head_sha": "e4e98730713c6288b28f46fb2c40377045ac5da6",
-   "display_title": "Verderb, Sanierungsrate und Nachfrage vor dem Einkauf anzeigen",
-   "created_at": "2026-12-20T11:56:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17364800523,
-    "size_in_bytes": 45470187,
-    "expires_at": "2027-01-19T11:57:46Z",
-    "created_at": "2026-12-20T11:57:50Z"
-   }
   }
  ],
- "at": 1797769142962
+ "at": 1797769156529
 }
