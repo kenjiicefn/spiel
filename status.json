@@ -33,7 +33,7 @@
    "head_sha": "1a7a4144b08bfa9e770fc4b40937214b2f1672c2",
    "display_title": "Linie 14 mit neuer Front, LED-Leuchten, Spiegeln und ausgebauten Parkbuchten",
    "created_at": "2026-12-20T17:03:47Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -755,51 +755,7 @@
     "expires_at": "2027-01-19T16:33:58Z",
     "created_at": "2026-12-20T16:34:02Z"
    }
-  },
-  {
-   "id": 50650854499,
-   "run_number": 481,
-   "head_branch": "team/spielsystem",
-   "head_sha": "bec8477e321394732810341c5c0ef5c75a6e3d54",
-   "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
-   "created_at": "2026-12-20T16:32:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.76",
-   "combined": true,
-   "file": {
-    "id": 17375992251,
-    "size_in_bytes": 45566857,
-    "expires_at": "2027-01-19T16:33:53Z",
-    "created_at": "2026-12-20T16:33:57Z"
-   }
-  },
-  {
-   "id": 50650854499,
-   "run_number": 481,
-   "head_branch": "team/spielsystem",
-   "head_sha": "bec8477e321394732810341c5c0ef5c75a6e3d54",
-   "display_title": "Viertelprojekte, Kampagnen und Nachfrage nach Kapazität",
-   "created_at": "2026-12-20T16:32:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.76",
-   "combined": false,
-   "file": {
-    "id": 17376081139,
-    "size_in_bytes": 45556371,
-    "expires_at": "2027-01-19T16:33:23Z",
-    "created_at": "2026-12-20T16:33:26Z"
-   }
   }
  ],
- "at": 1797786235205
+ "at": 1797786249268
 }
