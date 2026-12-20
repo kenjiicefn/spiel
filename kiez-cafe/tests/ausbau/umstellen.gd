@@ -19,7 +19,7 @@ func run():
 	b.begin(g,10004)
 	assert(!b.active)
 	s.tables[4]=-1.
-	for data in [[10004,Vector2(7.5,1.5),1],[10008,Vector2(3.75,7.5),0],[10011,Vector2(.25,-1.25),0],[10012,Vector2(1.,-3.5),0]]:
+	for data in [[10004,Vector2(7.5,1.5),1],[10008,Vector2(3.75,7.5),0],[10019,Vector2(3.5,-1.25),0],[10011,Vector2(.25,-1.25),0],[10012,Vector2(1.,-3.5),0]]:
 		g.pos=data[1]+Vector2(0,2.)
 		g.yaw=0.
 		b.begin(g,data[0])
@@ -48,6 +48,6 @@ func run():
 	assert(g.city.dry_rack.visible and g.city.rack_center==Vector2(2.5,-7.5))
 	g.save()
 	g.start(false)
-	assert(g.state.fixtures.size()==5)
+	assert(g.state.fixtures.size()==6 and g.state.fixtures[19][0]==Vector2(3.5,-1.25))
 	print("UMSTELLEN OK")
 	quit()
