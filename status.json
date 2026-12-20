@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50641218187,
+   "run_number": 402,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "35222552708ac76a23e6c4c55fe5ff56b265528c",
+   "display_title": "Merge pull request #108 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-20T15:03:33Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50641196810,
+   "run_number": 401,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "56b915d1971ded47bd804b3ca621a58e4caf3b57",
+   "display_title": "Merge pull request #107 from kenjiicefn/team/laden",
+   "created_at": "2026-12-20T15:03:22Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50638907632,
    "run_number": 400,
    "head_branch": "team/interface",
@@ -697,70 +725,7 @@
     "expires_at": "2027-01-19T14:22:31Z",
     "created_at": "2026-12-20T14:22:34Z"
    }
-  },
-  {
-   "id": 50636801696,
-   "run_number": 379,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0c770b8c93a8455b52206f124db6ffbd71a757b4",
-   "display_title": "Hauskarte mit Verkaufszielen, XP-Serien und Lieferkosten",
-   "created_at": "2026-12-20T14:21:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370582000,
-    "size_in_bytes": 45502763,
-    "expires_at": "2027-01-19T14:22:55Z",
-    "created_at": "2026-12-20T14:22:59Z"
-   }
-  },
-  {
-   "id": 50636799780,
-   "run_number": 378,
-   "head_branch": "team/interface",
-   "head_sha": "a2d46ec4a5801172151fceee8de93c42f91aaab7",
-   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
-   "created_at": "2026-12-20T14:21:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17370302009,
-    "size_in_bytes": 45502763,
-    "expires_at": "2027-01-19T14:22:51Z",
-    "created_at": "2026-12-20T14:22:55Z"
-   }
-  },
-  {
-   "id": 50636799780,
-   "run_number": 378,
-   "head_branch": "team/interface",
-   "head_sha": "a2d46ec4a5801172151fceee8de93c42f91aaab7",
-   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
-   "created_at": "2026-12-20T14:21:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17370900283,
-    "size_in_bytes": 45497195,
-    "expires_at": "2027-01-19T14:22:29Z",
-    "created_at": "2026-12-20T14:22:34Z"
-   }
   }
  ],
- "at": 1797777788454
+ "at": 1797779016734
 }
