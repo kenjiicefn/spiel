@@ -1,24 +1,5 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
-   "ref": "refs/heads/team/kern"
-  },
-  {
-   "ref": "refs/heads/team/laden"
-  },
-  {
-   "ref": "refs/heads/team/npc"
-  },
-  {
-   "ref": "refs/heads/team/produkte"
-  },
-  {
-   "ref": "refs/heads/team/spielsystem"
-  }
- ],
+ "refs": [],
  "runs": [
   {
    "id": 50631968003,
@@ -593,49 +574,7 @@
     "expires_at": "2027-01-19T12:36:08Z",
     "created_at": "2026-12-20T12:36:13Z"
    }
-  },
-  {
-   "id": 50625880372,
-   "run_number": 336,
-   "head_branch": "team/npc",
-   "head_sha": "2414876ca177a729f98a99c1a72f98f10c5532f9",
-   "display_title": "Doppelte Hände entfernen, Ohren anlegen und zweite Gäste am Tisch ani…",
-   "created_at": "2026-12-20T12:35:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17366540110,
-    "size_in_bytes": 45484778,
-    "expires_at": "2027-01-19T12:37:25Z",
-    "created_at": "2026-12-20T12:37:29Z"
-   }
-  },
-  {
-   "id": 50625762206,
-   "run_number": 335,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e863db145304f8d5af95320f7ecf0f4c987f63aa",
-   "display_title": "Merge pull request #98 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T12:34:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "combined": true,
-   "file": {
-    "id": 17366255774,
-    "size_in_bytes": 45483048,
-    "expires_at": "2027-01-19T12:35:08Z",
-    "created_at": "2026-12-20T12:35:11Z"
-   }
   }
  ],
- "at": 1797773794492
+ "at": 1797773820665
 }
