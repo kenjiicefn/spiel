@@ -532,7 +532,10 @@ func supermarket():
 				box(a,sy+.067,-21.65,.82,.04,.019,"cb9351")
 				box(a,sy+.41,-21.8,.74,.018,.033,"ffe7bf",true)
 				box(a,sy,-21.638,.51,.077,.022,"fff3d3")
-				signpost(["Espresso   4 €","Milch   3 €","Teig   4 €","Käse   5 €"][level],a,sy,-21.624,.055,0,"233238")
+				for tag_side in [-1,1]:
+					box(a+.257*tag_side,sy,-21.631,.012,.086,.029,"a97942")
+				var costs=preload("res://spielsystem/sortiment.gd").COSTS
+				signpost("%s · %d €"%[["8 Bohnen","6 Milch","10 Teig","8 Käse"][level],costs[level+3]],a,sy,-21.624,.046,0,"233238")
 				for n in 3: Street.goods(g,Vector3(a+(n-1)*.243,sy+.029,-21.81),level)
 			box(a,1.875,-21.81,.84,.09,.38,"234c43")
 			block(a,-21.82,.82,.36)
