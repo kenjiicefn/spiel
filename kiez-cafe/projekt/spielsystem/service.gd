@@ -10,6 +10,7 @@ const LIFE = 180.0
 const Management=preload("res://spielsystem/management.gd")
 static func init(s):
 	Management.init(s)
+	preload("res://spielsystem/viertel.gd").init(s)
 	preload("res://spielsystem/winter.gd").init(s)
 	preload("res://spielsystem/sauber.gd").init(s)
 	preload("res://ausbau/ausbau.gd").prepare(s)
@@ -87,6 +88,7 @@ static func review(s,perfect):
 
 static func close(s):
 	if s.get("settled",0)>=s.day: return
+	preload("res://spielsystem/viertel.gd").close(s)
 	Management.close(s)
 	s.last_reviews=s.reviews.duplicate()
 	s.reviews.fill(0)
@@ -149,6 +151,7 @@ static func admin(g):
 	s.winter.rest.fill(7)
 	s.winter.sold=100
 	s.goal_wins=15
+	s.district=127
 	s.security=2
 	s.reviews=[1,5,5,5,5]
 	s.stars_total=5

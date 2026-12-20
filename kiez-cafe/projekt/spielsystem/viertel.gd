@@ -1,0 +1,119 @@
+extends RefCounted
+const Progress=preload("res://ausbau/progress.gd")
+const Shop=preload("res://spielsystem/sortiment.gd")
+# Title, unlock, investment, daily upkeep, appeal, prerequisite, preview.
+const PROJECTS=[
+	["Zwei Stellplätze",6,240,2,4,-1,"Anfahrt mit dem Auto"],
+	["Fahrradbügel",8,165,1,3,0,"Vier Plätze für Fahrräder"],
+	["Licht & Grün",11,310,2,4,0,"Leuchten und Pflanzkübel"],
+	["Zweite Parkzone",15,540,4,5,0,"Zwei weitere Stellplätze"],
+	["Bushaltestelle",18,1200,7,9,-1,"Linie 14 im 90-Sekunden-Takt"],
+	["Wartehäuschen",21,540,3,5,4,"Glasdach und Leselicht"],
+	["Dichterer Takt",25,890,6,6,4,"Ein Bus alle 60 Sekunden"]]
+const GROUPS=["Nachbarschaft","Berufstätige","Wochenendgäste"]
+
+static func init(s):
+	s.merge({"district":0,"campaign":[],"ad_today":[0,0,0,0],"ad_result":[],"ad_visit":false,"ad_seen":false,"ad_repeats":0,"ad_previous":-1,"ad_last_day":-10,"travel":{},"parking_until":[0.,0.,0.,0.]})
+
+static func owns(s,i):
+	return bool(s.get("district",0)&(1<<i))
+
+static func upkeep(s):
+	var cost=0
+	for i in PROJECTS.size():
+		if owns(s,i): cost+=PROJECTS[i][3]
+	return cost
+
+static func appeal(s):
+	var points=0
+	for i in PROJECTS.size():
+		if owns(s,i): points+=PROJECTS[i][4]
+	var deco=0
+	for f in s.furniture:
+		if f>=0: deco+=1
+	for f in s.extra:
+		if f[1]!=null: deco+=2 if f[0] in [15,16,17] else 1
+	points+=mini(14,deco)+int(s.terrace)*4
+	points-=mini(22,s.crumbs.size()*3+s.tables.filter(func(t): return t>=0 and s.time-t>=23.).size()*2)
+	return points
+
+static func demand(s):
+	var capacity=4+4*int(s.level)+3*int(s.terrace)
+	var busy=0
+	for t in s.tables:
+		if t>=0: busy+=1
+	var support=int(s.crew[1]==1 and s.duty[1])+int(s.crew[2]==1 and s.duty[2])
+	for unit in s.extra:
+		if unit[0]==14 and unit[1]!=null: support+=1
+	var boost=minf(.12+.065*support,appeal(s)*.009)
+	if busy>=capacity: return 1.35
+	if busy>=capacity-1: boost=minf(0.,boost)
+	return clampf(1.-boost,.57,1.3)
+
+static func action(g,s,i,actor):
+	if actor!=1: return "Nur die Caféleitung"
+	if s.minute>=1200: return "Erst den neuen Tag starten"
+	if i>=470 and i<470+PROJECTS.size():
+		var j=i-470
+		var p=PROJECTS[j]
+		if owns(s,j): return "Bereits gebaut"
+		if Progress.rank(s)<p[1] or s.money<p[2]: return "Stufe oder Guthaben fehlt"
+		if p[5]>=0 and !owns(s,p[5]): return "Zuerst "+PROJECTS[p[5]][0]
+		g.biz.charge(s,p[2])
+		s.district|=1<<j
+		return p[0]+" eröffnet"
+	if i<500 or i>=860: return "Ungültiger Auftrag"
+	if !s.campaign.is_empty() or s.ad_today[2]>0: return "Heute läuft schon eine Aktion"
+	if Progress.rank(s)<8: return "Ab Level 8"
+	var code=i-500
+	var item=code%20
+	if item not in Shop.available(s): return "Produkt nicht freigeschaltet"
+	var group=int(code/20)%3
+	var days=1+int(code/60)%3
+	var budget=30 if code<180 else 90
+	if s.money<budget: return "Nicht genug Geld für den ersten Tag"
+	s.ad_repeats=mini(4,s.ad_repeats+1) if s.ad_previous==item and s.day-s.ad_last_day<=2 else 0
+	s.ad_previous=item
+	s.campaign=[item,group,days,budget]
+	return activate(g,s)
+
+static func activate(g,s):
+	if s.campaign.is_empty(): return ""
+	var price=s.campaign[3]
+	if s.money<price:
+		s.campaign=[]
+		return "Aktion beendet · Tagesbudget fehlt"
+	g.biz.charge(s,price)
+	s.ad_today[2]=price
+	s.ad_last_day=s.day
+	return "Kampagne läuft · %d € Tagesbudget"%price
+
+static func schedule(s):
+	s.ad_visit=false
+	s.ad_seen=false
+	if !s.open or s.campaign.is_empty() or !s.ad_today[2]: return
+	var group=s.campaign[1]
+	var peak=group==0 or (group==1 and s.minute<690) or (group==2 and s.day%7 in [0,6])
+	var chance=(.49 if s.campaign[3]==90 else .26)* (1. if peak else .61)/(1.+.4*s.ad_repeats)
+	if randf()<chance and demand(s)<=1. and s.campaign[0] in Shop.available(s):
+		s.requested=s.campaign[0]
+		s.arrive=s.time+maxf(5.,(s.arrive-s.time)*.55)
+		s.ad_visit=true
+
+static func seen(s):
+	if s.ad_visit and !s.ad_seen:
+		s.ad_seen=true
+		s.ad_today[0]+=1
+
+static func close(s):
+	var price=upkeep(s)
+	s.expenses+=price
+	s.money-=price
+	s.ad_result=s.ad_today.duplicate()
+	s.ad_result.append(price)
+	s.ad_today=[0,0,0,0]
+	s.ad_visit=false
+	if !s.campaign.is_empty():
+		s.campaign[2]-=1
+		if s.campaign[2]<=0: s.campaign=[]
+		else: s.ad_repeats=mini(4,s.ad_repeats+1)
