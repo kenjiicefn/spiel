@@ -33,12 +33,20 @@
    "head_sha": "2d185c59d6a72db692e0a76f12399cbd2017d6ad",
    "display_title": "Westliche Parkbucht mit markierter Ausstiegsfläche",
    "created_at": "2026-12-20T19:46:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.194",
+   "combined": true,
+   "file": {
+    "id": 17384162599,
+    "size_in_bytes": 45631892,
+    "expires_at": "2027-01-19T19:47:04Z",
+    "created_at": "2026-12-20T19:47:07Z"
+   }
   },
   {
    "id": 50671496137,
@@ -61,12 +69,42 @@
    "head_sha": "536d4b433db53339a3a9acce568dbdfc2b00340d",
    "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
    "created_at": "2026-12-20T19:45:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.192",
+   "combined": true,
+   "file": {
+    "id": 17384770544,
+    "size_in_bytes": 45630247,
+    "expires_at": "2027-01-19T19:47:11Z",
+    "created_at": "2026-12-20T19:47:15Z"
+   }
+  },
+  {
+   "id": 50671402258,
+   "run_number": 597,
+   "head_branch": "team/interface",
+   "head_sha": "536d4b433db53339a3a9acce568dbdfc2b00340d",
+   "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
+   "created_at": "2026-12-20T19:45:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.192",
+   "combined": false,
+   "file": {
+    "id": 17383514261,
+    "size_in_bytes": 45614113,
+    "expires_at": "2027-01-19T19:45:42Z",
+    "created_at": "2026-12-20T19:45:45Z"
+   }
   },
   {
    "id": 50671261671,
@@ -707,5 +745,5 @@
    }
   }
  ],
- "at": 1797795974861
+ "at": 1797796042783
 }
