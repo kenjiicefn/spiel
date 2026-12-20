@@ -19,10 +19,10 @@ func run():
 	assert(g.state.stars.count(5)==4 and g.state.cleaner==3 and g.state.on_tray.count(true)==2)
 	assert(g.team.line.transform==c.appliances.transform)
 	for i in 3:
-		assert(c.allowed(g.FRONT[i]))
+		assert((g.POINTS[i]==g.FRONT[i])==(i<2))
 		assert(!c.allowed(g.POINTS[i]))
-		g.pos=g.POINTS[i]-Vector2(.94,0)
-		g.yaw=-PI/2
+		g.pos=g.POINTS[i]+(Vector2(0,.94) if i<2 else Vector2(-.94,0))
+		g.yaw=0. if i<2 else -PI/2
 		g._process(.01)
 		assert(c.allowed(g.pos) and g.target==i,str([g.pos,g.target,i]))
 	g.pos=Vector2(.59,-12.66)

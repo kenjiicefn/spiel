@@ -36,19 +36,20 @@ var people = []
 var remote = {}
 var poses = {}
 var target = -1
+var dispatch=preload("res://kern/kuechenpass.gd").new()
 var pass_desk=preload("res://kern/ausgabe.gd").new()
 var POINTS=FRONT.duplicate()
 var grill_point=Vector2(3.88,-4.06)
 var jump_height=0.
 var support_height=0.
 
-func on_work_side(p):
+func on_work_side(p,hot=false):
 	# A short distance across the shared storeroom wall is not access.
-	if POINTS[0].y< -5.49: return p.x<0 and p.x> -9 and p.y< -5.49
+	if hot and POINTS[2].y< -5.49: return p.x<0 and p.x> -9 and p.y< -5.49
 	return p.y>=-4.7 and p.y< -1.53
 
 func refresh_stations():
-	for i in 3: POINTS[i]=city.station_point(FRONT[i])
+	POINTS[2]=city.station_point(FRONT[2])
 	grill_point=city.station_point(team.tools3d.GRILL)
 
 func stride(d):
@@ -319,6 +320,8 @@ func update_rest(dt):
 	current_seat=key
 
 func disconnected(id):
+	for batch in state.get("outbox",[]):
+		if batch[2]==id: batch[2]=0
 	state.get("roles",{}).erase(id)
 	state.get("hands",{}).erase(id)
 	state.get("stamina",{}).erase(id)
@@ -354,6 +357,7 @@ func start(net):
 	state.sitting={}
 	state.roles={}
 	state.hands={}
+	for batch in state.get("outbox",[]): batch[2]=0
 	state.counter_goods=[]
 	state.counter_ticket=state.sold
 	state.stamina={1:state.get("stamina",{}).get(1,100.)}
@@ -414,7 +418,7 @@ func ask(i: int):
 			return
 		message.rpc_id(id,order(i,1))
 		return
-	if i in [0,1,2,3,84,85,86,87,181,182,183,184,185,186] and (!poses.has(id) or !on_work_side(poses[id][0])): return
+	if i in [0,1,2,3,84,85,86,87,181,182,183,184,185,186] and (!poses.has(id) or !on_work_side(poses[id][0],i in [2,3,84,85,86,87])): return
 	if i in [4,180] and (!host or !playing or !pass_desk.ready(self)): return
 	if host and poses.has(id) and i>=220 and i<224:
 		message.rpc_id(id,order(i,id))
@@ -474,7 +478,7 @@ func offer():
 	return amount
 func needs():
 	for item in basket():
-		if !state.stock[item] and state.jobs[item] <= 0: return item
+		if !state.stock[item] and state.jobs[item] <= 0 and !dispatch.pending(state,item): return item
 	return -1
 func order(i, actor = 1):
 	if i>=220 and i<224: return city.doors.toggle(self,i-220,actor)
@@ -494,7 +498,7 @@ func _input(e):
 			lesson.finish(self)
 			return
 		if page in ["intro","graduation"]: return
-		if e is InputEventKey and e.keycode in [KEY_B,KEY_TAB,KEY_L]: return
+		if e is InputEventKey and e.keycode in [KEY_V,KEY_B,KEY_TAB,KEY_L]: return
 	if build.active and build.handle(self,e): return
 	if page=="" and e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode==KEY_Q and state.hands.has(multiplayer.get_unique_id()):
@@ -508,10 +512,10 @@ func _input(e):
 		if e.keycode==KEY_P and screens.has_method("break_menu"):
 			menu("break")
 			return
-		if seat_camera!=null and e.keycode in [KEY_E,KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_B]:
+		if seat_camera!=null and e.keycode in [KEY_E,KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_B,KEY_V]:
 			toggle_seat("")
 			return
-	if page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_B:
+	if page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode in [KEY_B,KEY_V]:
 		build.begin(self)
 		return
 	if get_viewport().gui_get_focus_owner() is LineEdit:
@@ -642,6 +646,7 @@ func _process(dt):
 	if playing:
 		if host: pass_desk.reconcile(self)
 		pass_desk.render(self)
+		dispatch.update(self)
 	team.goods_in_transit(state, cam, remote, carrying, dt)
 	guide.step(dt)
 	if build.active: guide.hide()
@@ -672,7 +677,7 @@ func _process(dt):
 		target = -1
 		var best = 0.48
 		for i in POINTS.size():
-			if i<3 and !on_work_side(pos): continue
+			if i<3 and !on_work_side(pos,i==2): continue
 			if i == 12 and ( !team.parcel.visible or pos.y < 6.12): continue
 			if i == 13 and pos.y > -1.6: continue
 			var diff = POINTS[i] - pos
@@ -695,7 +700,7 @@ func _process(dt):
 			if diff.length()<2.1 and diff.normalized().dot(Vector2(-sin(yaw),-cos(yaw)))>.58: target=26+zone
 		var aim=Vector2(-sin(yaw),-cos(yaw))
 		for id in [28,29]:
-			if id==28 and !on_work_side(pos): continue
+			if id==28 and !on_work_side(pos,true): continue
 			if id==28 and (!state.oven or pos.y> -1.53): continue
 			if id==29 and pos.y> -5.3: continue
 			var delta=(grill_point if id==28 else team.tools3d.DOCK)-pos
@@ -774,7 +779,7 @@ func _process(dt):
 			hint.text=["Fortschritt ansehen","Leerkarton aufnehmen · %d"%state.empties,"Karton entsorgen"][target-30]
 		elif target==29:
 			hint.show()
-			hint.text="Möbelscanner nehmen" if host else "Baumodus für den Host"
+			hint.text="Möbelscanner nehmen · V" if host else "Baumodus für den Host"
 		elif target==28:
 			hint.show()
 			hint.text="Grill läuft   ·   %.1f s"%state.jobs[3] if state.jobs[3]>0 else "Toast grillen   ·   1 Teig + 1 Käse"
@@ -815,7 +820,7 @@ func _process(dt):
 			if state.jobs[i] > 0:
 				state.jobs[i] -= dt
 				if state.jobs[i] <= 0:
-					Service.complete(state,i)
+					dispatch.complete(self,i)
 					if state.precision[i]:
 						state.selects[i] += 1
 						state.precision[i] = false

@@ -8,7 +8,10 @@ var places=[]
 var aim_id=-1
 
 static func reserved(s,id):
-	return s.hands.values().count(id)+s.counter_goods.count(id)
+	var n=s.hands.values().count(id)+s.counter_goods.count(id)
+	for batch in s.get("outbox",[]):
+		if batch[0]==id and batch[2]>0 and s.hands.get(batch[2])==id: n-=1
+	return n
 
 static func available(s,id):
 	return s.stock[id]-reserved(s,id)
@@ -44,6 +47,8 @@ static func source_near(g,id,p):
 static func transfer(g,peer,p,id):
 	var s=g.state
 	reconcile(g)
+	var result=g.dispatch.interact(g,peer,p,id)
+	if result!="": return result
 	if id==-1:
 		s.hands.erase(peer)
 		return "Zurückgelegt"
@@ -103,13 +108,20 @@ func render(g):
 func focus(g):
 	aim_id=-1
 	var dir=-g.cam.global_basis.z
+	for batch in g.state.get("outbox",[]):
+		if batch[2]!=0: continue
+		var pt=g.dispatch.source(g,batch[0])
+		var delta=pt-g.pos
+		if g.pos.y< -5.49 and g.pos.x<0 and delta.length()<1.9 and (delta.length()<.58 or delta.normalized().dot(Vector2(dir.x,dir.z))>.24):
+			aim_id=batch[0]
+			return aim_id
 	var best=.13
 	for id in g.FOOD.size():
 		if available(g.state,id)<=0: continue
 		var points=[shelf(id)+Vector3.UP*.075]
 		if id<2 and g.state.on_tray[id] and g.on_work_side(g.pos):
 			var cup=Vector3(g.FRONT[id].x,1.26,-4.186)
-			points.append(g.city.appliances.transform*cup)
+			points.append(cup)
 		for p in points:
 			var delta=p-g.cam.global_position
 			var depth=delta.dot(dir)
