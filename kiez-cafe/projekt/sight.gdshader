@@ -24,7 +24,7 @@ void fragment(){
  vec2 uv=n.y>.65?p.xz:(n.z>.65?p.xy:p.zy);
  bool brick=p.y<4. && p.z<-4.81 && p.z>-5.2;
  bool floorboard=(p.y<.01||abs(p.y-4.6)<.008)&&p.x> -6.&&p.x<12.&&p.z<6.&&p.z> -5.;
- bool timber=finish_id==0. && !brick && (floorboard||(c.r>c.b*1.48&&c.r<.84));
+ bool timber=(finish_id==0.||finish_id==4.) && !brick && (finish_id==4.||floorboard||(c.r>c.b*1.48&&c.r<.84));
  bool metal=finish_id==1.;
  if(timber&&n.y<.65&&p.y>1.8)uv=uv.yx;
  vec3 tex=texture(surface,uv*(timber?.78:1.42)).rgb-.5;
@@ -59,18 +59,29 @@ void fragment(){
  if(brick||timber)NORMAL=normalize(NORMAL+vec3(dFdx(height),dFdy(height),0.)*(brick?.57:.18));
  if(metal){
   float brush=texture(surface,uv*vec2(.6,21.)).g-.5;
-  ROUGHNESS=.28+.17*brush;
+  float detail=1.-smoothstep(.002,.012,fwidth(uv.y));
+  float machining=sin(uv.y*1360.+tex.g*4.)*detail;
+  ROUGHNESS=.275+.17*brush+.034*machining;
+  SPECULAR=.63;
   METALLIC=.69;
   ALBEDO*=1.+brush*.18;
  }else if(finish_id==2.){
-  ROUGHNESS=.31+.08*tex.g;
+  float edge=1.-clamp(dot(NORMAL,VIEW),0.,1.);
+  ALBEDO+=vec3(.024,.029,.032)*edge*edge;
+  ROUGHNESS=.24+.075*tex.g;
+  SPECULAR=.61;
   METALLIC=.16;
- }else if(finish_id==4.){
-  ROUGHNESS=.89;
-  ALBEDO*=1.+.15*(texture(surface,uv*vec2(12.,2.)).r-.5);
  }else if(finish_id==3.){
-  ROUGHNESS=.93;
-  ALBEDO*=1.+.29*(texture(surface,uv*7.).r-.5);
+  float thread=sin(uv.x*803.)*sin(uv.y*836.);
+  float fade=1.-smoothstep(.001,.006,max(fwidth(uv.x),fwidth(uv.y)));
+  ALBEDO*=1.+.085*fade*thread;
+  ROUGHNESS=.86+.047*tex.r;
+  SPECULAR=.22;
+  ALBEDO*=1.+.15*(texture(surface,uv*vec2(12.,2.)).r-.5);
+ }else if(finish_id==4.){
+  ROUGHNESS=.415+.145*height;
+  SPECULAR=.41;
+  ALBEDO*=1.+.085*(texture(surface,uv*7.).r-.5);
  }
  EMISSION=unlit?c:vec3(0.);
 }

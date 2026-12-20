@@ -12,6 +12,20 @@ varying vec3 local;
 void vertex(){
  local=VERTEX;
  float arm=1.-UV.y;
+ float seed=fract(dot(coat,vec3(3.21,7.19,1.43))+dot(hair,vec3(1.6,2.4,6.1)));
+ float eye_y=shoulder_height<1.28?1.498:1.64;
+ int part=int(round(UV.x*12.));
+ if(part==6 || part==7){
+  float t=mod(TIME+seed*3.3,3.35+seed*1.78);
+  float blink=smoothstep(.0,.069,t)*(1.-smoothstep(.102,.216,t));
+  VERTEX.y=mix(VERTEX.y,eye_y-.002,.97*blink);
+  VERTEX.z-=.006*blink;
+  if(part==7)VERTEX.x+=.0018*sin(1.09*TIME+seed*9.);
+ }
+ if(part==1 && arm<.01){
+  float chest=1.-smoothstep(.0,.235,abs(local.y-shoulder_height+.086));
+  VERTEX.z+=.0045*chest*sin(TIME*(1.59+.47*seed)+seed*6.)*smoothstep(.02,.13,local.z);
+ }
  float side=sign(VERTEX.x);
  float swing=side*stride.x*(1.-seated);
  float leg=(1.-arm)*(1.-smoothstep(.68,.92,VERTEX.y));
@@ -61,7 +75,15 @@ void fragment(){
  if(abs(local.x)>.072 && local.z<.056 && local.z>-.008 && (abs(local.y-1.625)<.033 || abs(local.y-1.486)<.03) && id==4)c=skin;
  if(id==5)c=skin*vec3(.86,.61,.65);
  if(id==6)c=vec3(.74,.67,.59);
- if(id==7)c=vec3(.095,.064,.045);
+ if(id==7){
+  vec2 eye=vec2(abs(local.x)-.03,local.y-(shoulder_height<1.28?1.498:1.64));
+  c=mix(vec3(.015,.009,.006),vec3(.134,.075,.038),smoothstep(.003,.005,length(eye)));
+  c+=vec3(.77,.85,.87)*(1.-smoothstep(.0008,.0022,length(eye-vec2(.002,.003))));
+ }
+ if(id==0){
+  float cheek=length(vec2((abs(local.x)-.052)*1.3,local.y-(shoulder_height<1.28?1.466:1.605)));
+  c*=mix(vec3(1.),vec3(1.06,.85,.82),smoothstep(.05,.1,local.z)*(1.-smoothstep(.008,.045,cheek)));
+ }
  if(id==8)c=coat*.56;
  if(id==1||id==2){
   c*=.93+.031*sin(local.y*128.+sin(local.x*32.+local.z*15.)*2.)+.028*sin(local.x*78.);
@@ -76,7 +98,10 @@ void fragment(){
    float d=length(vec2(local.x,mod(local.y,.081)-.0405));
    ALBEDO=mix(vec3(.56,.39,.2),ALBEDO,smoothstep(.005,.008,d));
   }
-  float weave=sin(local.x*950.)*sin(local.y*1050.);
+  float weave=sin(local.x*950.+local.y*220.)*sin(local.y*1050.-local.x*220.);
+  float rim=1.-max(dot(NORMAL,VIEW),0.);
+  ALBEDO+=coat*.125*rim*rim;
+  SPECULAR=.24;
   ALBEDO*=1.+.055*weave*(1.-smoothstep(.001,.006,fwidth(local.y)));
  }
 }
