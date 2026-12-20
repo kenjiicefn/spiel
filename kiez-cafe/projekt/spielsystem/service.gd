@@ -133,6 +133,14 @@ static func admin(g):
 		[12,Vector2(106.33,-3.72),0,-1],[10,Vector2(108.12,-3.72),0,-1],
 		[13,Vector2(106.24,-1.75),0,-1],[11,Vector2(110.74,1.52),0,-1]]
 	s.stock.fill(3)
+	s.on_tray.fill(true)
+	s.selects.fill(3)
+	s.crew.fill(1)
+	s.cleaner=3
+	s.pricing=2
+	s.wc_open.fill(true)
+	s.cellar_open=true
+	s.kitchen_open=true
 	init(s)
 	g.build.sync_extra(g,true)
 	g.pos=Vector2(0,5.48)
