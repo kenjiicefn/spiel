@@ -170,6 +170,12 @@ func stall(x, z, title):
 	box(x,3.45,z-4.69,9.76,1.02,.16,tone)
 	box(x,3.48,z-4.79,4.62,.73,.11,"203633")
 	signpost(title,x,3.48,z-4.864,.427,PI)
+	# Suspension cables keep the pickup panel clear of the doorway.
+	for dx in [-.99,.99]:
+		pole(x+dx,2.939,z-4.87,.018,.22,"cea063")
+	box(x,2.695,z-4.87,2.33,.293,.074,"183631")
+	box(x,2.55,z-4.87,2.33,.012,.084,"ffdda3",true)
+	signpost("ABHOLUNG   /   OHNE GEBÜHR",x,2.7,z-4.916,.129,PI)
 	for side in [-1,1]:
 		for i in 12:
 			box(x+side*(2.45+i*.208),3.48,z-4.8,.106,.875,.124,"b38354")
@@ -480,7 +486,7 @@ func supermarket():
 	box(24,4,-25,12.2,.22,10.18,K)
 	box(24,3.38,-20,12.1,1.08,.24,B)
 	box(24,3.38,-19.69,8.95,.73,.19,"234c43")
-	signpost("D E P O T    /    SUPERMARKT",24,3.39,-19.58,.354)
+	signpost("D E P O T    /    MARKT + MÖBEL",24,3.39,-19.58,.354)
 	box(24,1.96,-29.89,12,3.93,.19,B)
 	for side in [-1,1]:
 		var edge=24+side*5.96
@@ -582,6 +588,21 @@ func supermarket():
 	pole(24,1.18,-28.39,.063,.27,K)
 	signpost("EINKAUF",24,1.41,-28.35,.088)
 	signpost("KASSE    /    ABHOLUNG",24,2.55,-29.77,.189)
+	# Scale models reuse the catalogue geometry and leave the main aisle clear.
+	box(22.98,1.108,-28.34,1.05,.074,.59,"875234")
+	box(22.98,1.151,-28.34,1.06,.012,.6,"dbab63")
+	for i in 3:
+		var model=preload("res://ausbau/wohnstudio.gd").make([7,9,8][i])
+		add_child(model)
+		model.position=Vector3(22.64+i*.34,1.158,-28.34)
+		model.rotation.y=.27*(1-i)
+		model.scale=Vector3.ONE*.225
+	box(23.99,.637,-27.934,2.38,.38,.064,"183631")
+	signpost("WOHNSTUDIO   /   MÖBEL",23.99,.637,-27.895,.147)
+	for dx in [-1.04,1.04]:
+		pole(24+dx,3.14,-28.46,.017,1.58,"dbab63")
+	box(24,2.316,-28.46,2.39,.074,.155,K)
+	box(24,2.27,-28.46,2.25,.017,.106,"ffdda3",true)
 	for i in 17:
 		box(22.5+i*.185,.536,-27.984,.127,.94,.06,"b38354")
 	box(24,.96,-27.94,3.16,.038,.052,"ffe6b4",true)
