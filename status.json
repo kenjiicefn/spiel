@@ -57,12 +57,20 @@
    "head_sha": "681110fc3eacbb811a58477d9348e482ecab183f",
    "display_title": "Merge pull request #168 from kenjiicefn/team/stadt",
    "created_at": "2026-12-20T20:04:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.215",
+   "combined": true,
+   "file": {
+    "id": 17384649180,
+    "size_in_bytes": 45645089,
+    "expires_at": "2027-01-19T20:05:43Z",
+    "created_at": "2026-12-20T20:05:47Z"
+   }
   },
   {
    "id": 50673096950,
@@ -601,29 +609,7 @@
     "expires_at": "2027-01-19T19:54:30Z",
     "created_at": "2026-12-20T19:54:35Z"
    }
-  },
-  {
-   "id": 50671499202,
-   "run_number": 599,
-   "head_branch": "team/stadt",
-   "head_sha": "2d185c59d6a72db692e0a76f12399cbd2017d6ad",
-   "display_title": "Westliche Parkbucht mit markierter Ausstiegsfläche",
-   "created_at": "2026-12-20T19:46:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.194",
-   "combined": true,
-   "file": {
-    "id": 17384162599,
-    "size_in_bytes": 45631892,
-    "expires_at": "2027-01-19T19:47:04Z",
-    "created_at": "2026-12-20T19:47:07Z"
-   }
   }
  ],
- "at": 1797797148004
+ "at": 1797797164117
 }
