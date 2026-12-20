@@ -12,6 +12,7 @@ func reserve(s,j,guests,at,item):
 	if !guests.paths.city.allowed(stop): return
 	var entrance=Vector2(0,6.65)
 	var line=guests.paths.path([entrance,stop])
+	if line.size()<2: return
 	for i in range(1,line.size()):
 		if !guests.paths.clear_line(line[i-1],line[i]): return
 	if !s.has("parties"): s.parties={}
