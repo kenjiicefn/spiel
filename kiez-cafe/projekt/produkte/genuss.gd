@@ -91,10 +91,14 @@ static func gelato(n,a,m,espresso):
 		var radial=Vector3(cos(k*TAU/20),0,sin(k*TAU/20))
 		a.rod(radial*.025+Vector3.UP*.016,radial*.054+Vector3.UP*.058,.0028,"dbad74")
 	m.turn(Vector3.ZERO,[[53,62],[58,63],[58,67],[54,69]],"ecb769",.62)
+	var topping=Node3D.new()
+	topping.name="Eis"
+	n.add_child(topping)
+	var details=Craft.new(topping,true)
 	for i in 3:
 		var center=[Vector3(-.024,.082,.009),Vector3(.021,.083,.012),Vector3(0,.104,-.018)][i]
 		var col=(["704032","ac7150","784429"] if espresso else ["fff0c8","ffdab0","ffefd5"])[i]
-		grid(n,"Kugel"+col,center,26,38,func(u,v):
+		grid(topping,"Kugel"+col,center,26,38,func(u,v):
 			var lat=PI*u
 			var lon=TAU*v
 			var dir=Vector3(cos(lon)*sin(lat),cos(lat),sin(lon)*sin(lat))
@@ -104,12 +108,12 @@ static func gelato(n,a,m,espresso):
 		)
 		for j in 8:
 			var angle=j*TAU/8
-			a.ball(center+Vector3(.025*cos(angle),-.013,.025*sin(angle)),Vector3(.012,.009,.011),col)
+			details.ball(center+Vector3(.025*cos(angle),-.013,.025*sin(angle)),Vector3(.012,.009,.011),col)
 		for j in 6:
 			var p=center+Vector3(sin(j*2.7)*.016,.027,cos(j*2.7)*.016)
-			a.box(p,Vector3(.006,.002,.004),COCOA if espresso else "c49a59",Vector3(.21,j,.23))
+			details.box(p,Vector3(.006,.002,.004),COCOA if espresso else "c49a59",Vector3(.21,j,.23))
 	var wafer=Node3D.new()
-	n.add_child(wafer)
+	topping.add_child(wafer)
 	wafer.position=Vector3(.031,.118,-.023)
 	wafer.rotation=Vector3(-.19,.18,-.34)
 	var w=Craft.new(wafer,true)
@@ -117,7 +121,8 @@ static func gelato(n,a,m,espresso):
 	for j in 9: w.box(Vector3(0,(j-4)*.009,.004),Vector3(.036,.0018,.001),"955727")
 	for j in 4: w.box(Vector3((j-1.5)*.009,0,.004),Vector3(.0018,.086,.001),"955727")
 	w.finish()
-	cherry(a,Vector3(-.017,.13,-.002))
+	cherry(details,Vector3(-.017,.13,-.002))
+	details.finish()
 
 static func drink(n,a,m,coffee):
 	var color="976047" if coffee else "ffe1c1"
