@@ -15,7 +15,8 @@ func run():
 	g.screens.change_cart(1,2)
 	g.screens.change_cart(6,1)
 	g.checkout()
-	assert(s.money==37 and s.cargo==[32,0,0,10])
+	# 60 € Startgeld abzüglich zweimal 9 € Hausröstung und 11 € Bergkäse.
+	assert(s.money==31 and s.cargo==[32,0,0,10])
 	g.resume()
 	s.time+=13
 	g.order(17)

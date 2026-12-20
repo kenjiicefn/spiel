@@ -806,7 +806,7 @@ func _process(dt):
 			hint.text="Grill läuft   ·   %.1f s"%state.jobs[3] if state.jobs[3]>0 else "Toast grillen   ·   1 Teig + 1 Käse"
 		elif target>=26:
 			hint.show()
-			hint.text=["40 Bohnen kaufen   ·   12 €","35 Milch kaufen   ·   10 €"][target-26]
+			hint.text=["40 Bohnen kaufen   ·   20 €","35 Milch kaufen   ·   32 €"][target-26]
 		elif target == 25:
 			hint.show()
 			hint.text = "Freischalttafel   ·   %d Punkte" % Progress.points(state)
