@@ -47,12 +47,40 @@
    "head_sha": "c230166b59965ce6a0850175bdbb1ef895d37718",
    "display_title": "Schichtplanung, Bewerber und Winterkarte im Cafébüro",
    "created_at": "2026-12-20T10:16:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17359998059,
+    "size_in_bytes": 45389326,
+    "expires_at": "2027-01-19T10:17:54Z",
+    "created_at": "2026-12-20T10:17:57Z"
+   }
+  },
+  {
+   "id": 50612320834,
+   "run_number": 167,
+   "head_branch": "team/interface",
+   "head_sha": "c230166b59965ce6a0850175bdbb1ef895d37718",
+   "display_title": "Schichtplanung, Bewerber und Winterkarte im Cafébüro",
+   "created_at": "2026-12-20T10:16:56Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17360690981,
+    "size_in_bytes": 45382043,
+    "expires_at": "2027-01-19T10:17:32Z",
+    "created_at": "2026-12-20T10:17:36Z"
+   }
   },
   {
    "id": 50612315679,
@@ -89,12 +117,19 @@
    "head_sha": "b36c503e57ad71f546aea330a1a044b11b219922",
    "display_title": "Tischkarten, mobile Arbeitsplätze und Lesepausen für Gäste",
    "created_at": "2026-12-20T10:16:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360980026,
+    "size_in_bytes": 45383357,
+    "expires_at": "2027-01-19T10:17:46Z",
+    "created_at": "2026-12-20T10:17:50Z"
+   }
   },
   {
    "id": 50612225743,
@@ -713,5 +748,5 @@
    }
   }
  ],
- "at": 1797761860358
+ "at": 1797761885214
 }
