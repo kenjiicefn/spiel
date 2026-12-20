@@ -33,7 +33,7 @@
    "head_sha": "05dc6d221f2c29578d6fc598d9b914b23a4a4f55",
    "display_title": "Großmarktpreise im Interaktionshinweis aktualisieren",
    "created_at": "2026-12-20T15:44:03Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,42 @@
    "head_sha": "974291ed4e506089262aa18a59bb5361e794332d",
    "display_title": "3D-Preisschilder mit echten Marktpreisen und Packungsgrößen",
    "created_at": "2026-12-20T15:43:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.58",
+   "combined": true,
+   "file": {
+    "id": 17374470227,
+    "size_in_bytes": 45552250,
+    "expires_at": "2027-01-19T15:44:28Z",
+    "created_at": "2026-12-20T15:44:33Z"
+   }
+  },
+  {
+   "id": 50645524935,
+   "run_number": 463,
+   "head_branch": "team/stadt",
+   "head_sha": "974291ed4e506089262aa18a59bb5361e794332d",
+   "display_title": "3D-Preisschilder mit echten Marktpreisen und Packungsgrößen",
+   "created_at": "2026-12-20T15:43:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.58",
+   "combined": false,
+   "file": {
+    "id": 17374131246,
+    "size_in_bytes": 45550777,
+    "expires_at": "2027-01-19T15:43:45Z",
+    "created_at": "2026-12-20T15:43:48Z"
+   }
   },
   {
    "id": 50645520308,
@@ -75,12 +105,20 @@
    "head_sha": "974291ed4e506089262aa18a59bb5361e794332d",
    "display_title": "3D-Preisschilder mit echten Marktpreisen und Packungsgrößen",
    "created_at": "2026-12-20T15:43:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.57",
+   "combined": true,
+   "file": {
+    "id": 17373343741,
+    "size_in_bytes": 45552251,
+    "expires_at": "2027-01-19T15:44:18Z",
+    "created_at": "2026-12-20T15:44:22Z"
+   }
   },
   {
    "id": 50645519111,
@@ -89,8 +127,8 @@
    "head_sha": "a98bf3fffb3d9bf51a6050a65e06017e1bdf9915",
    "display_title": "Großmarktpreise im Interaktionshinweis aktualisieren",
    "created_at": "2026-12-20T15:43:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -103,12 +141,42 @@
    "head_sha": "7da44bb217ceda24f08dd0669e619b90ed6674c1",
    "display_title": "Einkauf begrenzen, laufende Lieferungen reservieren und Einkaufspreise angleichen",
    "created_at": "2026-12-20T15:43:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.55",
+   "combined": true,
+   "file": {
+    "id": 17374231497,
+    "size_in_bytes": 45552253,
+    "expires_at": "2027-01-19T15:44:24Z",
+    "created_at": "2026-12-20T15:44:29Z"
+   }
+  },
+  {
+   "id": 50645517492,
+   "run_number": 460,
+   "head_branch": "team/spielsystem",
+   "head_sha": "7da44bb217ceda24f08dd0669e619b90ed6674c1",
+   "display_title": "Einkauf begrenzen, laufende Lieferungen reservieren und Einkaufspreise angleichen",
+   "created_at": "2026-12-20T15:43:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.55",
+   "combined": false,
+   "file": {
+    "id": 17373488130,
+    "size_in_bytes": 45551784,
+    "expires_at": "2027-01-19T15:43:48Z",
+    "created_at": "2026-12-20T15:43:52Z"
+   }
   },
   {
    "id": 50645514484,
@@ -131,12 +199,20 @@
    "head_sha": "7da44bb217ceda24f08dd0669e619b90ed6674c1",
    "display_title": "Einkauf begrenzen, laufende Lieferungen reservieren und Einkaufspreis…",
    "created_at": "2026-12-20T15:42:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.53",
+   "combined": true,
+   "file": {
+    "id": 17374400587,
+    "size_in_bytes": 45552253,
+    "expires_at": "2027-01-19T15:44:06Z",
+    "created_at": "2026-12-20T15:44:10Z"
+   }
   },
   {
    "id": 50644997290,
@@ -655,21 +731,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50644020861,
-   "run_number": 440,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b4a994bcff3a3d121215d7a06f49776768daa95d",
-   "display_title": "Merge pull request #120 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-20T15:29:20Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797781454634
+ "at": 1797781479289
 }
