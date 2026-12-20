@@ -85,7 +85,7 @@ func render(g):
 			hand_model.scale=Vector3.ONE*.72
 	if is_instance_valid(hand_model): hand_model.visible=g.playing and g.page==""
 	for id in g.FOOD.size():
-		var visible=available(s,id)>0
+		var visible=s.open and s.time>=s.arrive and id in g.basket() and available(s,id)>0
 		if id<4: g.team.served[id].visible=visible
 		elif id<8: g.team.specials[id-4].visible=visible
 		else:
@@ -97,17 +97,18 @@ func render(g):
 			if models.has(id):
 				models[id].position=shelf(id)+offset(g)
 				models[id].visible=visible
+	var drop_x=1.05 if g.POINTS[3].x>0.8 else -1.65
 	while places.size()>s.counter_goods.size():
 		places.pop_back().queue_free()
 	for k in s.counter_goods.size():
 		var id=s.counter_goods[k]
 		if k<places.size() and places[k].get_meta("dish")==id:
-			places[k].position=Vector3(-1.65+.32*k,1.056,-1.20)+offset(g)
+			places[k].position=Vector3(drop_x+.32*k,1.056,-1.20)+offset(g)
 			continue
 		var dish=Plate.make(id)
 		dish.set_meta("dish",id)
 		g.add_child(dish)
-		dish.position=Vector3(-1.65+.32*k,1.056,-1.20)+offset(g)
+		dish.position=Vector3(drop_x+.32*k,1.056,-1.20)+offset(g)
 		if k<places.size():
 			places[k].queue_free()
 			places[k]=dish
@@ -125,7 +126,7 @@ func focus(g):
 			return aim_id
 	var best=.13
 	for id in g.FOOD.size():
-		if available(g.state,id)<=0: continue
+		if available(g.state,id)<=0 or !g.state.open or g.state.time<g.state.arrive or id not in g.basket(): continue
 		var points=[shelf(id)+offset(g)+Vector3.UP*.075]
 		if id<2 and g.state.on_tray[id] and g.on_work_side(g.pos):
 			var cup=Vector3(g.FRONT[id].x,1.26,-4.186)

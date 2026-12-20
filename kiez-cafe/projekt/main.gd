@@ -51,6 +51,7 @@ func on_work_side(p,hot=false):
 func refresh_stations():
 	var delta=state.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]-Vector2(-.4,-1)
 	for i in [3,4]: POINTS[i]=FRONT[i]+delta
+	if state.get("interior",0)&1 and Lounge.second_till(state): POINTS[3].x=1.65+delta.x
 	POINTS[2]=city.station_point(FRONT[2])
 	grill_point=city.station_point(team.tools3d.GRILL)
 
@@ -194,7 +195,7 @@ func menu(name):
 	if lesson.active and name in ["desktop","buy"] and !state.sold:
 		message("Serviere zuerst den Espresso.")
 		return
-	if lesson.active and name not in ["","pause","intro","graduation","options","desktop","buy","coffee","pay"]:
+	if lesson.active and name not in ["","pause","intro","graduation","options","figur","desktop","buy","coffee","pay"]:
 		message("Weitere Bereiche öffnen sich nach der Probeschicht.")
 		return
 	if build.active and name!="": build.finish(self)
@@ -836,7 +837,7 @@ func _process(dt):
 		hint.hide()
 		build.step(self)
 	team.tools3d.scan(build)
-	if playing and host and (!build.active or online) and (page not in ["pause", "options","intro","graduation"] or online):
+	if playing and host and (!build.active or online) and (page not in ["pause", "options","figur","intro","graduation"] or online):
 		state.time += dt
 		Service.expire(state)
 		for i in FOOD.size():
