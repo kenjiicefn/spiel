@@ -48,7 +48,7 @@ static func staff(u):
 		var day=[2,4,7,1][i]
 		u.box(94,y,1252,111,u.PAPER,12)
 		u.box(104,y+8,95,95,PALE,10)
-		u.Preview.face(u,[8,5,10,21][i],104,y+8,95,i!=3)
+		u.Preview.face(u,[8,5,10,21][i],104,y+8,95,i!=3,12+i)
 		u.txt(member[0],221,y+13,180,39,23)
 		u.txt(member[1],221,y+54,179,34,17,u.SOFT)
 		u.txt(member[4],399,y+15,323,81,16,u.SOFT,0,true)
