@@ -120,11 +120,12 @@ func map_draw(m):
 		block(m, 6, i, 9, 5, "294b43")
 	m.draw_circle(xy(Vector2(24, 31)), 21, Color("8da8a0"))
 	m.draw_circle(xy(Vector2(24, 31)), 17, Color("498c92"))
-	m.draw_string(FONT, Vector2(26, 41), "NEUSTADT", 0, -1, 22, Color("e5e3c9"))
-	m.draw_string(FONT, Vector2(25, 65), "LINDENVIERTEL", 0, -1, 13, Color("8eb9a6"))
+	m.draw_string(FONT, Vector2(26, 41), game.state.brand.left(24).to_upper(), 0, -1, 22, Color("e5e3c9"))
+	m.draw_string(FONT, Vector2(25, 65), "NEUSTADT   /   LINDENVIERTEL", 0, -1, 13, Color("8eb9a6"))
 	arrow(m, Vector2(790, 46), 0, Color.WHITE, 9)
 	m.draw_string(FONT, Vector2(784, 29), "N", 0, -1, 14, Color.WHITE)
 	m.draw_string(FONT, Vector2(38, 352), "L I N D E N S T R A S S E", 0, -1, 13, Color("9fb4a6"))
+func markers(m):
 	if destination >= 0 and route.size() > 1:
 		var line = PackedVector2Array()
 		for p in route: line.append(xy(p))
@@ -143,6 +144,11 @@ func map_draw(m):
 		var w = FONT.get_string_size(TITLES[j], 0, -1, 16).x + 18
 		m.draw_style_box(game.screens.style("112b27", 9), Rect2(place.x - w / 2, place.y - 14, w, 28))
 		m.draw_string(FONT, place + Vector2( - w / 2, 6), TITLES[j], HORIZONTAL_ALIGNMENT_CENTER, w, 16, col)
+	var logo=Vector2(361,41)
+	m.draw_circle(logo,20,Color("d4ae6e"))
+	m.draw_rect(Rect2(350,34,18,12),Color("173933"))
+	m.draw_arc(logo+Vector2(7,-1),5,-PI*.5,PI*.5,14,Color("173933"),2.,true)
+	m.draw_line(logo+Vector2(-12,8),logo+Vector2(11,8),Color("173933"),2.)
 	var here = xy(Vector2(10.82,-2.84) if game.pos.x>90 else game.pos)
 	m.draw_circle(here, 14, Color("0c332a"))
 	arrow(m, here, - game.yaw, MINT, 9.0)
