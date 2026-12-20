@@ -22,8 +22,9 @@ static func page(u):
 				var hired=w.staff[r]&bit
 				var active=hired and !(w.rest[r]&bit)
 				u.box(x,416,239,274,u.PAPER)
-				u.txt(W.NAMES[r][k],x+17,430,208,42,25)
-				u.txt("%d / 5 Sterne   ·   %d %%"%[k+1,80+5*k],x+17,470,205,31,17,u.GREEN)
+				u.Preview.face(u,5*r+k,x+9,424,79,true)
+				u.txt(W.NAMES[r][k],x+94,426,132,34,21)
+				u.txt("%d / 5 Sterne   ·   %d %%"%[k+1,80+5*k],x+91,465,145,27,15,u.GREEN)
 				var perk=["+%d je Nachkauf"%maxi(0,k-1),"%.2f s Zubereitung"%(5.-(k+1)*.55),"+%d € Trinkgeld"%maxi(0,k-1),"%d s bis Folgeauftrag"%(6-k)][r]
 				u.txt(perk,x+17,503,205,29,16,u.SOFT)
 				u.txt("%d € pro Einsatz"%W.wage(k+1),x+17,533,205,29,17,u.SOFT)
@@ -42,8 +43,9 @@ static func page(u):
 					var n=d[2].count(k)
 					if n>0: ingredients.append(("%d × "%n if n>1 else "")+W.ING[k])
 				u.box(x,y,620,74,u.PAPER)
-				u.txt(d[0]+"   ·   %d €"%d[3],x+14,y+3,381,36,19)
-				u.txt(" + ".join(ingredients),x+14,y+37,383,30,16,u.SOFT)
+				u.Preview.dish(u,20+i,x+6,y+1,72)
+				u.txt(d[0]+"   ·   %d €"%d[3],x+84,y+2,315,34,18)
+				u.txt(" + ".join(ingredients),x+84,y+33,311,39,14,u.SOFT,0,true)
 				var ready=W.has(w,d[1])
 				var known=w.recipes&(1<<i)
 				var left=maxi(0,d[5]-w.sold) if d.size()>5 else 0
@@ -57,20 +59,26 @@ static func page(u):
 				var x=94+422*(i%3)
 				var y=310+135*int(i/3)
 				u.box(x,y,408,125,u.PAPER)
-				u.txt(W.FIT[i],x+17,y+9,372,38,21)
+				if i<4:
+					var item=u.g.city.winterbar.units[i].duplicate(0)
+					u.Preview.draw(u,item,x+8,y+7,103,103,1.12 if i==0 else .36,2.6 if i==0 else 1.15,-.31,.23)
+				else:
+					u.Preview.fitting(u,[9,7,14,14,8][i-4],x+8,y+8,102)
+				u.txt(W.FIT[i],x+117,y+9,280,38,20)
 				var need=W.REQUIRE[i]
 				var req="" if W.has(w,need) else W.FIT[need]
 				if i==4 and !s.projects[0]: req="Regallager"
 				if i==5 and !s.projects[1]: req="Galerie"
 				var owned=W.has(w,i)
-				u.btn("Eingerichtet" if owned else ("Benötigt "+req if req else "Kaufen   ·   %d €"%W.COST[i]),x+16,y+60,375,47,u.g.send.bind(330+i),u.GREEN,17,owned or req!="" or !u.g.host or s.money<W.COST[i])
+				u.btn("Eingerichtet" if owned else ("Benötigt "+req if req else "Kaufen   ·   %d €"%W.COST[i]),x+117,y+60,277,47,u.g.send.bind(330+i),u.GREEN,17,owned or req!="" or !u.g.host or s.money<W.COST[i])
 		3:
 			for i in 8:
 				var x=94+316*(i%4)
 				var y=313+196*int(i/4)
 				u.box(x,y,302,181,u.PAPER)
-				u.txt(W.ING[i],x+18,y+12,267,39,22)
-				u.txt("Vorrat   %d"%W.count(s,i),x+18,y+57,267,34,18,u.SOFT)
+				u.Preview.stock(u,i,x+10,y+8,92)
+				u.txt(W.ING[i],x+108,y+12,184,39,20)
+				u.txt("Vorrat   %d"%W.count(s,i),x+108,y+57,183,34,18,u.SOFT)
 				u.btn("+%d   ·   %d €"%[10 if W.has(w,4) else 6,W.SUPPLY[i]],x+17,y+111,268,49,u.g.send.bind(370+i),u.GREEN,18,!u.g.host or s.money<W.SUPPLY[i])
 		4:
 			for i in 3:
