@@ -799,7 +799,8 @@ func _process(dt):
 		if !poses.has(id): remote[id].queue_free();remote.erase(id)
 	for id in poses:
 		if id == multiplayer.get_unique_id(): continue
-		if !remote.has(id):
+		var fresh_avatar=!remote.has(id)
+		if fresh_avatar:
 			var avatar = Human.new()
 			add_child(avatar)
 			avatar.build(id % 7)
@@ -812,11 +813,12 @@ func _process(dt):
 			if seat!=null: p=seat[0]
 		var dest = Ausbau.world(p)
 		if !seated and poses[id].size()>2: dest.y+=poses[id][2]
-		a.walk(dt, dest.distance_to(a.position) * 5)
-		a.position = a.position.lerp(dest, minf(1, dt * 16))
+		var snap=seated or fresh_avatar or a.position.distance_to(dest)>3.
+		a.position = dest if snap else a.position.lerp(dest,1.-exp(-16.*dt))
 		a.rotation.y = poses[id][1] + PI
-		if seated: a.position.y=dest.y
+		a.position.y=dest.y
 		a.sit(1. if seated else 0.)
+		a.walk(dt,0. if snap else 1.)
 	guests.update_dishes(state)
 	for i in people.size():
 		var a = people[i]
