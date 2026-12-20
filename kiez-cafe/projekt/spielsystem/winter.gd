@@ -1,0 +1,157 @@
+extends RefCounted
+
+# Specialty orders have their own tills. Never change the legacy guest index s.sold.
+const ROLES=["Einkauf","Küche","Service","Reinigung"]
+const NAMES=[["Toni","Kim","Omar","Lou","Alva"],["Finn","Ari","Emil","Ada","Nuri"],["Bo","Jasmin","Eli","Liv","Ben"],["Lina","Tom","Ava","Rami","Sina"]]
+const WORK=["Füllt fehlende Zutaten nach","Bereitet Bestellungen zu","Kassiert fertige Bestellungen","Reinigt die Stationen"]
+const FIT=["Kühlschrank","Matcha-Station","Kuchenvitrine","Heißgetränke-Bar","Lagerhalle","Lesesalon","Kasse II","Kasse III","Winterbeleuchtung"]
+const COST=[180,240,290,330,480,750,390,540,95]
+const REQUIRE=[-1,0,0,0,-1,-1,5,6,-1]
+const ING=["Bohnen","Vollmilch","Teig","Käse","Haferdrink","Mandeldrink","Matcha","Beeren"]
+const SUPPLY=[4,3,4,5,5,6,7,5]
+# Name, device, recipe, sale, unlock
+const MENU=[
+	["Matcha Latte",1,[6,1],14,45],["Iced Matcha",1,[6,4],16,80],
+	["Himbeertorte",2,[2,7,1],19,95],["Käsekuchen",2,[2,3],16,75],
+	["Mokkakuchen",2,[2,0,1],18,110],["Cortado",3,[0,1],12,60],
+	["Haferlatte",3,[0,4],15,85],["Mandelmokka",3,[0,5],17,120],
+	["Cold Brew",0,[0,0],12,40],["Beerenfrappé",0,[7,1],14,65]]
+static func init(s):
+	if s.has("winter"): return
+	s.winter={"fit":0,"recipes":0,"stock":[0,0,0,0],"staff":[0,0,0,0],"rest":[0,0,0,0],"orders":[-1,-1,-1],"stage":[0,0,0],"due":[0.,0.,0.],"sold":0,"receipt":"","cursor":0}
+static func admin(s):
+	init(s)
+	var w=s.winter
+	w.fit=(1<<FIT.size())-1
+	w.recipes=(1<<MENU.size())-1
+	w.stock.fill(50)
+	w.staff.fill(24)
+	w.rest.fill(0)
+static func has(w,id):
+	return id<0 or (w.fit & (1<<id))!=0
+static func price(tier):
+	return 45+15*tier*tier
+static func wage(tier):
+	return 1+int(tier/2)
+static func count(s,k):
+	return s.pantry[k] if k<4 else s.winter.stock[k-4]
+static func add(s,k,n):
+	if k<4: s.pantry[k]+=n
+	else: s.winter.stock[k-4]+=n
+static func missing(s,id):
+	for k in MENU[id][2]:
+		if count(s,k)<MENU[id][2].count(k): return k
+	return -1
+static func buy(s,price_eur):
+	if s.money<price_eur: return false
+	s.money-=price_eur
+	s.expenses+=price_eur
+	return true
+static func action(s,i,actor):
+	if actor!=1: return "Nur im Hostbüro"
+	init(s)
+	var w=s.winter
+	if i>=300 and i<320:
+		var r=int((i-300)/5)
+		var k=(i-300)%5
+		var bit=1<<k
+		var active=w.staff[r] & ~w.rest[r]
+		if !(active&bit) and active and (active&(active-1)): return "Erst eine der beiden Schichten pausieren"
+		if w.staff[r]&bit:
+			w.rest[r]^=bit
+			return "Dienstplan aktualisiert"
+		if !buy(s,price(k+1)): return "Zu wenig Geld"
+		w.staff[r]|=bit
+		return NAMES[r][k]+" eingestellt"
+	if i>=330 and i<330+FIT.size():
+		var j=i-330
+		if has(w,j): return "Bereits vorhanden"
+		if j==4 and !s.projects[0]: return "Zuerst Regallager bauen"
+		if j==5 and !s.projects[1]: return "Zuerst Galerie bauen"
+		if !has(w,REQUIRE[j]): return FIT[REQUIRE[j]]+" fehlt"
+		if !buy(s,COST[j]): return "Zu wenig Geld"
+		w.fit|=1<<j
+		return FIT[j]+" eingerichtet"
+	if i>=350 and i<350+MENU.size():
+		var j=i-350
+		if w.recipes&(1<<j): return "Bereits aktiv"
+		if !has(w,MENU[j][1]): return FIT[MENU[j][1]]+" fehlt"
+		if !buy(s,MENU[j][4]): return "Zu wenig Geld"
+		w.recipes|=1<<j
+		return MENU[j][0]+" freigeschaltet"
+	if i>=370 and i<378:
+		var k=i-370
+		if !buy(s,SUPPLY[k]): return "Zu wenig Geld"
+		add(s,k,10 if has(w,4) else 6)
+		return ING[k]+" eingelagert"
+	if i>=380 and i<383:
+		var lane=i-380
+		if !s.open or w.orders[lane]<0: return "Keine offene Bestellung"
+		var k=missing(s,w.orders[lane])
+		if w.stage[lane]==0 and k>=0: return ING[k]+" fehlt"
+		return process_order(s,lane,0)
+	return "Nicht verfügbar"
+
+static func process_order(s,lane,tier):
+	var w=s.winter
+	var dish=MENU[w.orders[lane]]
+	match w.stage[lane]:
+		0:
+			for k in dish[2]: add(s,k,-1)
+			w.stage[lane]=1
+			w.due[lane]=s.time+5.-tier*.55
+			return "In Arbeit"
+		1: return "Noch in Arbeit"
+		2:
+			s.money+=dish[3]
+			s.sales+=dish[3]
+			s.card+=dish[3]
+			s.xp_credit+=1
+			w.sold+=1
+			w.receipt=dish[0]+"  ·  "+ING[dish[2][-1]]+"  ·  %d €"%dish[3]
+			w.stage[lane]=3
+			w.due[lane]=s.time+8.
+			return w.receipt
+		3:
+			w.orders[lane]=-1
+			w.stage[lane]=0
+			w.due[lane]=s.time+maxf(2.,7.-tier)
+	return "Station bereit"
+
+static func advance(s):
+	if !s.open or !s.has("winter"): return
+	var w=s.winter
+	if w.recipes==0: return
+	var busy=[0,0,0,0]
+	for lane in 3:
+		if lane>0 and !has(w,5+lane): continue
+		if w.orders[lane]<0:
+			if s.time<w.due[lane]: continue
+			for n in MENU.size():
+				var j=w.cursor
+				w.cursor=(j+1)%MENU.size()
+				if w.recipes&(1<<j):
+					w.orders[lane]=j
+					w.due[lane]=s.time+5.
+					break
+			continue
+		if w.stage[lane]==1 and s.time>=w.due[lane]:
+			w.stage[lane]=2
+			w.due[lane]=s.time+4.
+		var k=missing(s,w.orders[lane])
+		var role=[0 if k>=0 else 1,-1,2,3][w.stage[lane]]
+		if role<0: continue
+		for t in range(5,0,-1):
+			var bit=1<<(t-1)
+			if !(w.staff[role]&bit) or (w.rest[role]|busy[role])&bit: continue
+			busy[role]|=bit
+			if s.time<w.due[lane]-.65*t: break
+			var cost=wage(t)
+			if s.money<cost+(SUPPLY[k] if role==0 else 0): break
+			if role==0:
+				action(s,370+k,1)
+				w.due[lane]=s.time+5.
+			else: process_order(s,lane,t)
+			buy(s,cost)
+			s.payroll+=cost
+			break
