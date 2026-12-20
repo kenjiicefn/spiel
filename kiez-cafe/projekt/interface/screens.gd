@@ -441,7 +441,7 @@ func expansion():
 	btn("Neue Räume & Geräte",1013,201,326,40,winter_select.bind(2,-1),GREEN,16)
 	tab("Kellerbad",336,150,129,46,"bath",INK)
 	var tv=g.state.menu_tv
-	btn("Menü-TV aktiv" if tv else "Menü-TV  ·  320 €",476,150,268,46,preload("res://laden/speisekarte.gd").buy.bind(g),GREEN,18,tv or !g.host or g.state.money<320)
+	btn("Menü-TV aktiv" if tv else "Menü-TV  ·  320 €",476,150,268,46,g.team_upgrade.bind("tv"),GREEN,18,tv or !g.can_manage(4) or g.state.money<320)
 	tab("Maschinen & Gebäude",768,150,311,46,"machines",INK)
 	tab("Möbel stellen",1100,150,240,46,"layout",GOLD)
 	header("Ausbau", "Jede Anschaffung bleibt dauerhaft in deinem Café. Der Umbau ist sofort fertig.")
@@ -548,7 +548,7 @@ func station():
 	else: tab("Zum Stadtplan", 481, 334, 476, 62, "journal")
 	if i==8:
 		tab("Lebensmittel",481,412,230,62,"depot",GOLD)
-		tab("Möbel kaufen",724,412,233,62,"moebel",GREEN)
+		btn("Möbel kaufen",724,412,233,62,open_showroom,GREEN)
 	if i>=8: txt("Abholung ohne Gebühr   ·   Direkt im Inventar",481,482,476,40,17,GREEN,1)
 	if i >= 9: btn(["14 Milch", "18 Bohnen", "15 Teig + 8 Käse"][i - 9] + "   ·   %d €" % ([6, 8, 7][i - 9] - 2 * s.skills[8]), 481, 412, 476, 62, cook.bind(14 + i - 9))
 	btn("Zurück", 481, 543, 476, 56, g.resume, "e2ebe3")
@@ -683,7 +683,7 @@ func decor():
 	var entry = LineEdit.new()
 	entry.text = s.brand
 	entry.max_length = 18
-	entry.editable = g.host
+	entry.editable = g.can_manage(4)
 	entry.add_theme_font_override("font", F)
 	entry.add_theme_font_size_override("font_size", 22)
 	entry.add_theme_stylebox_override("normal", style("e2ebe3"))
@@ -692,7 +692,7 @@ func decor():
 	entry.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	entry.text_submitted.connect(g.rename_shop)
 	place(entry, 118, 271, 506, 55)
-	btn("Name ändern" if g.host else "Nur Host", 647, 271, 216, 55, func(): g.rename_shop(entry.text), GREEN, 18, !g.host)
+	btn("Name ändern" if g.can_manage(4) else "Baurecht fehlt", 647, 271, 216, 55, func(): g.rename_shop(entry.text), GREEN, 18, !g.can_manage(4))
 	btn("Tageslicht" if s.evening else "Abendlicht", 893, 271, 194, 55, g.send.bind(44), INK)
 	btn("Lichter montiert" if s.strings else "Lichter  ·  24 €", 1106, 271, 215, 55, g.send.bind(45), GOLD, 18, s.strings or s.money < 24)
 	var palette = [["244b43", "a46c41", "ac5c38"], ["6c312b", "bd744e", "e3c9a8"], ["1c354e", "81644d", "627386"]]
@@ -1330,6 +1330,10 @@ var collection=0
 func next_collection():
 	collection=(collection+1)%4
 	refresh()
+
+func open_showroom():
+	collection=1
+	g.menu("moebel")
 
 func furniture_store():
 	var s=g.state
