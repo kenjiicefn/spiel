@@ -180,6 +180,11 @@ func pose(s, i, clock):
 	var z = s.time - s.last
 	var queued=slot<4 and preload("res://spielsystem/lounge.gd").item(s,slot)>=0
 	var arrival=s.arrive+slot
+	var trip=s.get("travel",{}).get(i,[])
+	if slot==0 and s.open and !trip.is_empty() and s.time>=trip[1] and arrival-s.time>5.:
+		var route=paths.path([trip[0],Vector2(0,6.65)])
+		var step=on_path(route,(s.time-trip[1])/maxf(.1,arrival-5.-trip[1]))
+		return [step[0],step[1],1.,0.]
 	if queued and s.open and arrival-s.time<=5.:
 		var station=preload("res://spielsystem/lounge.gd").active(s,slot)
 		if !station.is_empty():
@@ -187,8 +192,9 @@ func pose(s, i, clock):
 			if s.time>=arrival: return [spot,PI+station[2]*PI/2.,0.,0.]
 			var route=on_path(paths.path([Vector2(0,6.65),Vector2(0,spot.y),spot]),1.-(arrival-s.time)/5.)
 			return [route[0],route[1],1.,0.]
-		var distance=maxf(0.,s.arrive-s.time)*1.51
-		return [Vector2(0,.03+distance),PI,1 if distance>0 else 0,0.]
+		var approach=paths.path([Vector2(0,6.65),Vector2(0,.03)])
+		var step=on_path(approach,1.-(arrival-s.time)/5.)
+		return [step[0],step[1],1. if s.time<arrival else 0.,0.]
 	var visit = s.visits[i]
 	if !visit.is_empty():
 		var age = s.time - visit[0]
@@ -240,6 +246,12 @@ func pose(s, i, clock):
 			var exit=on_path(paths.path(exit_path),(age-29.)/6.)
 			return [exit[0],exit[1],1.,0.]
 		var since = age - (35. if loft else (29.0 if j >= 0 else 6.0))
+		if !trip.is_empty() and trip[0].y>9.:
+			var back=paths.path([Vector2(-2.2,7.71),trip[0]])
+			var duration=maxf(2.,(absf(trip[0].x+2.2)+2.)/1.35)
+			if since<duration:
+				var step=on_path(back,since/duration)
+				return [step[0],step[1],1.,0.]
 		if since < 26: return [Vector2(-2.2 - since * 1.23, 7.7), - PI * 0.5, 1.0, 0.0]
 	var direction = 1 if i % 2 else -1
 	return [Vector2(wrapf(clock * 1.17 + i * 8.15, -41, 41) * direction, 20.05 + i % 3 * 0.27 if i % 4 == 0 else (8.58 if s.terrace else 7.79) + i % 3 * 0.13), direction * PI * 0.5, 1.0, 0.0]

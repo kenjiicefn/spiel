@@ -10,7 +10,8 @@ var floor_cells = {}
 
 func refresh(state, tables, angles):
 	var key = str(state.extra, state.furniture, state.free_pos, tables, angles, state.level, state.terrace, state.machines, state.projects, state.sites)
-	if service: key+=str(state.get("kitchen_open",false),city.passage.contains(Vector2(-5.15,-5)),state.wc_open)
+	key+=str(state.get("fixtures",{}),state.get("district",0),state.get("turns",[]))
+	if is_instance_valid(city) and city.get("passage")!=null: key+=str(state.get("kitchen_open",false),city.passage.contains(Vector2(-5.15,-5)),state.wc_open)
 	if key != layout:
 		layout = key
 		routes.clear()
@@ -19,7 +20,7 @@ func refresh(state, tables, angles):
 func open(cell: Vector2i):
 	if not floor_cells.has(cell):
 		var p = Vector2(cell) * STEP
-		var inside = (p.x > 90 or (p.x > -5.7 and p.x < 11.7 and p.y >= -3.4 and p.y <= 9.2))
+		var inside = (p.x > 90 or (p.x > -5.7 and p.x < 11.7 and p.y >= -3.4 and p.y <= 9.2 or (p.y>=6.35 and p.y<=10.35 and p.x>=-20 and p.x<=14)))
 		if service: inside=p.x> -9. and p.x<12. and p.y> -15. and p.y<9.
 		floor_cells[cell] = inside and city.allowed(p)
 	return floor_cells[cell]
@@ -33,7 +34,6 @@ func clear_line(a: Vector2, b: Vector2):
 # Leave space beside shortcuts so a different frame rate cannot clip a corner.
 func shortcut(a,b):
 	if !clear_line(a,b): return false
-	if !service: return true
 	var margin=(b-a).normalized().orthogonal()*.055
 	return clear_line(a+margin,b+margin) and clear_line(a-margin,b-margin)
 
@@ -60,7 +60,7 @@ func solve(points, seated_end):
 		var cell = queue[cursor]
 		cursor += 1
 		var pos = Vector2(cell)*STEP
-		if pos.distance_to(goal) < .36 and clear_line(pos,goal):
+		if pos.distance_to(goal) < .36 and shortcut(pos,goal):
 			var line = [goal]
 			while cell != first:
 				line.append(Vector2(cell)*STEP)
@@ -71,6 +71,8 @@ func solve(points, seated_end):
 			for i in range(2,line.size()):
 				if not shortcut(smooth.back(),line[i]): smooth.append(line[i-1])
 			smooth.append(goal)
+			for k in range(1,smooth.size()):
+				if !clear_line(smooth[k-1],smooth[k]): return [] if service else [start]
 			if seated_end: smooth.append(end)
 			return fillets(smooth,seated_end)
 		for delta in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
@@ -78,8 +80,8 @@ func solve(points, seated_end):
 			if not parents.has(next) and open(next):
 				parents[next] = cell
 				queue.append(next)
-	# Keep legacy routes for old saves with completely enclosed destinations.
-	return [] if service else points
+	# No shortcut through walls when all other exits are blocked.
+	return [] if service else [start]
 
 # Only round a bend if the entire curve stays inside the same walkable floor.
 func fillets(line,seated_end):
