@@ -27,18 +27,74 @@
  ],
  "runs": [
   {
-   "id": 50625039785,
-   "run_number": 322,
-   "head_branch": "team/kern",
-   "head_sha": "916bc9ad89c0d3b136e8aa4f7fdf5a673a81134c",
-   "display_title": "Sitzprüfung für Host und Gäste und aktualisierte Spieltests",
-   "created_at": "2026-12-20T12:27:17Z",
+   "id": 50625186462,
+   "run_number": 324,
+   "head_branch": "team/ausbau",
+   "head_sha": "9d5d172ba74301e5648d68f5f513e3217765b4fa",
+   "display_title": "Belegte Sitzmöbel im Baumodus schützen",
+   "created_at": "2026-12-20T12:28:48Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 50625182408,
+   "run_number": 323,
+   "head_branch": "team/ausbau",
+   "head_sha": "9d5d172ba74301e5648d68f5f513e3217765b4fa",
+   "display_title": "Besetzte Stühle, Sofas und Tischgruppen vor Umstellen und Einlagern s…",
+   "created_at": "2026-12-20T12:28:45Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50625039785,
+   "run_number": 322,
+   "head_branch": "team/kern",
+   "head_sha": "916bc9ad89c0d3b136e8aa4f7fdf5a673a81134c",
+   "display_title": "Sitzprüfung für Host und Gäste und aktualisierte Spieltests",
+   "created_at": "2026-12-20T12:27:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365926586,
+    "size_in_bytes": 45479215,
+    "expires_at": "2027-01-19T12:28:43Z",
+    "created_at": "2026-12-20T12:28:47Z"
+   }
+  },
+  {
+   "id": 50625039785,
+   "run_number": 322,
+   "head_branch": "team/kern",
+   "head_sha": "916bc9ad89c0d3b136e8aa4f7fdf5a673a81134c",
+   "display_title": "Sitzprüfung für Host und Gäste und aktualisierte Spieltests",
+   "created_at": "2026-12-20T12:27:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17365617754,
+    "size_in_bytes": 45478861,
+    "expires_at": "2027-01-19T12:27:53Z",
+    "created_at": "2026-12-20T12:27:56Z"
+   }
   },
   {
    "id": 50625034685,
@@ -662,28 +718,7 @@
     "expires_at": "2027-01-19T12:20:35Z",
     "created_at": "2026-12-20T12:20:38Z"
    }
-  },
-  {
-   "id": 50624273477,
-   "run_number": 299,
-   "head_branch": "team/interface",
-   "head_sha": "8cb229d43419e60cc0064e705b2b6b70bb807c0f",
-   "display_title": "Betriebsleitung mit Wartungsübersicht und Urlaub im Schichtplan",
-   "created_at": "2026-12-20T12:19:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17365193048,
-    "size_in_bytes": 45478010,
-    "expires_at": "2027-01-19T12:21:36Z",
-    "created_at": "2026-12-20T12:21:40Z"
-   }
   }
  ],
- "at": 1797769727030
+ "at": 1797769741388
 }
