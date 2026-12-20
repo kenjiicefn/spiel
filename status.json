@@ -33,12 +33,42 @@
    "head_sha": "08a93a00a31fe6fb8a9ef1dc4d3564f72e3ab6b3",
    "display_title": "Möbelscanner für Anbau, Terrasse, Theke, Lager und TV mit neuen Dekorationen",
    "created_at": "2026-12-20T15:36:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.49",
+   "combined": true,
+   "file": {
+    "id": 17373538194,
+    "size_in_bytes": 45550994,
+    "expires_at": "2027-01-19T15:37:23Z",
+    "created_at": "2026-12-20T15:37:28Z"
+   }
+  },
+  {
+   "id": 50644791013,
+   "run_number": 454,
+   "head_branch": "team/ausbau",
+   "head_sha": "08a93a00a31fe6fb8a9ef1dc4d3564f72e3ab6b3",
+   "display_title": "Möbelscanner für Anbau, Terrasse, Theke, Lager und TV mit neuen Dekorationen",
+   "created_at": "2026-12-20T15:36:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.49",
+   "combined": false,
+   "file": {
+    "id": 17373393277,
+    "size_in_bytes": 45540812,
+    "expires_at": "2027-01-19T15:36:56Z",
+    "created_at": "2026-12-20T15:37:01Z"
+   }
   },
   {
    "id": 50644785902,
@@ -141,12 +171,20 @@
    "head_sha": "29fa598f074ef9315e0750e4017c5e2ac7ea6320",
    "display_title": "Versetzbare Theke, Menü-TV, Regallager und Tischgruppen mit 3D-Auslage",
    "created_at": "2026-12-20T15:36:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.44",
+   "combined": true,
+   "file": {
+    "id": 17373198189,
+    "size_in_bytes": 45550990,
+    "expires_at": "2027-01-19T15:37:26Z",
+    "created_at": "2026-12-20T15:37:31Z"
+   }
   },
   {
    "id": 50644543883,
@@ -695,51 +733,7 @@
     "expires_at": "2027-01-19T15:26:11Z",
     "created_at": "2026-12-20T15:26:14Z"
    }
-  },
-  {
-   "id": 50643565535,
-   "run_number": 431,
-   "head_branch": "team/npc",
-   "head_sha": "20d7c29708075708b42963e02d49626dd4c17dc4",
-   "display_title": "Sicherheitsdienst mit Funkgerät, Abzeichen und Reaktion bei Vorfällen",
-   "created_at": "2026-12-20T15:25:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.26",
-   "combined": true,
-   "file": {
-    "id": 17372873290,
-    "size_in_bytes": 45535852,
-    "expires_at": "2027-01-19T15:26:25Z",
-    "created_at": "2026-12-20T15:26:29Z"
-   }
-  },
-  {
-   "id": 50643565535,
-   "run_number": 431,
-   "head_branch": "team/npc",
-   "head_sha": "20d7c29708075708b42963e02d49626dd4c17dc4",
-   "display_title": "Sicherheitsdienst mit Funkgerät, Abzeichen und Reaktion bei Vorfällen",
-   "created_at": "2026-12-20T15:25:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.26",
-   "combined": false,
-   "file": {
-    "id": 17373211911,
-    "size_in_bytes": 45534332,
-    "expires_at": "2027-01-19T15:25:50Z",
-    "created_at": "2026-12-20T15:25:54Z"
-   }
   }
  ],
- "at": 1797781047674
+ "at": 1797781067130
 }
