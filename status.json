@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50616096452,
+   "run_number": 218,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bb28ea72dd086712c2f3a8f9ce94f634106b8acd",
+   "display_title": "Merge pull request #65 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T10:56:16Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50616077853,
+   "run_number": 217,
+   "head_branch": "team/kern",
+   "head_sha": "8c9c363abaa4504f5dcabb9afb93caca99077b65",
+   "display_title": "Sendeversuch beim Schließen der Online-Verbindung vermeiden",
+   "created_at": "2026-12-20T10:56:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50616065058,
    "run_number": 216,
    "head_branch": "team/kern",
    "head_sha": "8c9c363abaa4504f5dcabb9afb93caca99077b65",
    "display_title": "Während der Wiederverbindung keine Pakete an geschlossenen Socket senden",
    "created_at": "2026-12-20T10:55:56Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "4f6aba94e00e76a884d0d2f1865e847361d7b902",
    "display_title": "Merge pull request #64 from kenjiicefn/team/kern",
    "created_at": "2026-12-20T10:55:49Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +89,40 @@
    "head_sha": "4c3758b5ef9565d1389410fb298a26bca309146d",
    "display_title": "Online-Lobby im Startmenü und Einladungscode im Pausenmenü",
    "created_at": "2026-12-20T10:54:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17361589502,
+    "size_in_bytes": 45424561,
+    "expires_at": "2027-01-19T10:55:57Z",
+    "created_at": "2026-12-20T10:56:00Z"
+   }
+  },
+  {
+   "id": 50615974507,
+   "run_number": 214,
+   "head_branch": "team/interface",
+   "head_sha": "4c3758b5ef9565d1389410fb298a26bca309146d",
+   "display_title": "Online-Lobby im Startmenü und Einladungscode im Pausenmenü",
+   "created_at": "2026-12-20T10:54:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17361887787,
+    "size_in_bytes": 45417645,
+    "expires_at": "2027-01-19T10:55:39Z",
+    "created_at": "2026-12-20T10:55:43Z"
+   }
   },
   {
    "id": 50615969788,
@@ -75,12 +131,19 @@
    "head_sha": "4c3758b5ef9565d1389410fb298a26bca309146d",
    "display_title": "Online-Menü mit Serveradresse, geheimem Passwort und Einladungscode n…",
    "created_at": "2026-12-20T10:54:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17362072176,
+    "size_in_bytes": 45424561,
+    "expires_at": "2027-01-19T10:56:01Z",
+    "created_at": "2026-12-20T10:56:05Z"
+   }
   },
   {
    "id": 50615916475,
@@ -662,49 +725,7 @@
     "expires_at": "2027-01-19T10:28:13Z",
     "created_at": "2026-12-20T10:28:16Z"
    }
-  },
-  {
-   "id": 50613349450,
-   "run_number": 195,
-   "head_branch": "team/interface",
-   "head_sha": "36ef67c3f914282ef031c0fc4a225dec75820ba7",
-   "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
-   "created_at": "2026-12-20T10:27:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17361266095,
-    "size_in_bytes": 45411023,
-    "expires_at": "2027-01-19T10:28:33Z",
-    "created_at": "2026-12-20T10:28:37Z"
-   }
-  },
-  {
-   "id": 50613349450,
-   "run_number": 195,
-   "head_branch": "team/interface",
-   "head_sha": "36ef67c3f914282ef031c0fc4a225dec75820ba7",
-   "display_title": "Milchsorten am Gerät auswählen und 3D-Spezialitäten am Terminal anzeigen",
-   "created_at": "2026-12-20T10:27:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17361051826,
-    "size_in_bytes": 45407190,
-    "expires_at": "2027-01-19T10:28:11Z",
-    "created_at": "2026-12-20T10:28:15Z"
-   }
   }
  ],
- "at": 1797764163930
+ "at": 1797764188099
 }
