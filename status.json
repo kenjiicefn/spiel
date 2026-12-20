@@ -47,12 +47,42 @@
    "head_sha": "36df6f8079522fd6421d13f384eb14aee5649bd9",
    "display_title": "Freie Gehwege und ruhigere Sitz- und Arbeitsanimationen",
    "created_at": "2026-12-20T18:01:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.161",
+   "combined": true,
+   "file": {
+    "id": 17379034075,
+    "size_in_bytes": 45613497,
+    "expires_at": "2027-01-19T18:03:03Z",
+    "created_at": "2026-12-20T18:03:07Z"
+   }
+  },
+  {
+   "id": 50660360010,
+   "run_number": 566,
+   "head_branch": "team/npc",
+   "head_sha": "36df6f8079522fd6421d13f384eb14aee5649bd9",
+   "display_title": "Freie Gehwege und ruhigere Sitz- und Arbeitsanimationen",
+   "created_at": "2026-12-20T18:01:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.161",
+   "combined": false,
+   "file": {
+    "id": 17379138877,
+    "size_in_bytes": 45606407,
+    "expires_at": "2027-01-19T18:02:39Z",
+    "created_at": "2026-12-20T18:02:43Z"
+   }
   },
   {
    "id": 50660355842,
@@ -61,12 +91,20 @@
    "head_sha": "36df6f8079522fd6421d13f384eb14aee5649bd9",
    "display_title": "Freie Gehwege und ruhigere Sitz- und Arbeitsanimationen",
    "created_at": "2026-12-20T18:01:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.160",
+   "combined": true,
+   "file": {
+    "id": 17379948041,
+    "size_in_bytes": 45613497,
+    "expires_at": "2027-01-19T18:02:57Z",
+    "created_at": "2026-12-20T18:03:00Z"
+   }
   },
   {
    "id": 50660198444,
@@ -711,21 +749,7 @@
     "expires_at": "2027-01-19T17:49:41Z",
     "created_at": "2026-12-20T17:49:45Z"
    }
-  },
-  {
-   "id": 50658969177,
-   "run_number": 545,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "fa9ef5a8c99816f332b32df4703ef790aa80e516",
-   "display_title": "Merge pull request #150 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T17:48:39Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797789743538
+ "at": 1797789796100
 }
