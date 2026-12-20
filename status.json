@@ -97,12 +97,40 @@
    "head_sha": "bbf56ec84dac938613528ba2b57506331ae61203",
    "display_title": "Laden · Hinterküche auf 90 m² erweitern und Eingang beschildern",
    "created_at": "2026-12-20T00:15:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337399875,
+    "size_in_bytes": 45359778,
+    "expires_at": "2027-01-19T00:16:08Z",
+    "created_at": "2026-12-20T00:16:12Z"
+   }
+  },
+  {
+   "id": 50558208432,
+   "run_number": 115,
+   "head_branch": "team/laden",
+   "head_sha": "bbf56ec84dac938613528ba2b57506331ae61203",
+   "display_title": "Laden · Hinterküche auf 90 m² erweitern und Eingang beschildern",
+   "created_at": "2026-12-20T00:15:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17338310199,
+    "size_in_bytes": 45351533,
+    "expires_at": "2027-01-19T00:15:44Z",
+    "created_at": "2026-12-20T00:15:47Z"
+   }
   },
   {
    "id": 50558204573,
@@ -111,12 +139,19 @@
    "head_sha": "33c775854bf2fd50cfc6c1b0322078c7f7736ac3",
    "display_title": "Ausbau · Geräteinsel, durchgehende Kellerwand und begehbare niedrige …",
    "created_at": "2026-12-20T00:14:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337872586,
+    "size_in_bytes": 45359778,
+    "expires_at": "2027-01-19T00:16:02Z",
+    "created_at": "2026-12-20T00:16:06Z"
+   }
   },
   {
    "id": 50558204483,
@@ -125,12 +160,19 @@
    "head_sha": "54241ed914086ccdb3d80e432aacc031a7da4c9d",
    "display_title": "NPC · Personal über freie Wege führen, Saugen animieren und störende …",
    "created_at": "2026-12-20T00:14:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338305536,
+    "size_in_bytes": 45359779,
+    "expires_at": "2027-01-19T00:16:03Z",
+    "created_at": "2026-12-20T00:16:06Z"
+   }
   },
   {
    "id": 50558204445,
@@ -139,12 +181,19 @@
    "head_sha": "854b23c315d3603afd065c5b6a1b7a05bd9a283f",
    "display_title": "Kern · Sprunglandungen, dynamische Bedienpunkte und getrennte LAN-Sna…",
    "created_at": "2026-12-20T00:14:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337314932,
+    "size_in_bytes": 45359778,
+    "expires_at": "2027-01-19T00:16:06Z",
+    "created_at": "2026-12-20T00:16:10Z"
+   }
   },
   {
    "id": 50558204333,
@@ -153,12 +202,19 @@
    "head_sha": "b5dc41c0b7c6aa8957a2b3a8fb1d9ba02e315fa3",
    "display_title": "Produkte · Feine Zeiger und Naben für die Brühdruckanzeigen",
    "created_at": "2026-12-20T00:14:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337544333,
+    "size_in_bytes": 45359779,
+    "expires_at": "2027-01-19T00:16:01Z",
+    "created_at": "2026-12-20T00:16:04Z"
+   }
   },
   {
    "id": 50558204222,
@@ -167,12 +223,19 @@
    "head_sha": "bbf56ec84dac938613528ba2b57506331ae61203",
    "display_title": "Laden · Durchgehende Wände, Gerätezeile und Milchbar mit freiem Mitte…",
    "created_at": "2026-12-20T00:14:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17337987325,
+    "size_in_bytes": 45359779,
+    "expires_at": "2027-01-19T00:16:06Z",
+    "created_at": "2026-12-20T00:16:10Z"
+   }
   },
   {
    "id": 50558204144,
@@ -558,70 +621,7 @@
     "expires_at": "2027-01-18T23:43:08Z",
     "created_at": "2026-12-19T23:43:12Z"
    }
-  },
-  {
-   "id": 50555039630,
-   "run_number": 94,
-   "head_branch": "team/ausbau",
-   "head_sha": "67a150a342a4a11d40a6709e7d81667c4adeaa6d",
-   "display_title": "Ausbau · Hinterküche direkt hinter der linken Tür",
-   "created_at": "2026-12-19T23:41:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17335669846,
-    "size_in_bytes": 45350166,
-    "expires_at": "2027-01-18T23:42:14Z",
-    "created_at": "2026-12-19T23:42:18Z"
-   }
-  },
-  {
-   "id": 50555039630,
-   "run_number": 94,
-   "head_branch": "team/ausbau",
-   "head_sha": "67a150a342a4a11d40a6709e7d81667c4adeaa6d",
-   "display_title": "Ausbau · Hinterküche direkt hinter der linken Tür",
-   "created_at": "2026-12-19T23:41:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17337145213,
-    "size_in_bytes": 45349923,
-    "expires_at": "2027-01-18T23:42:11Z",
-    "created_at": "2026-12-19T23:42:15Z"
-   }
-  },
-  {
-   "id": 50555032354,
-   "run_number": 93,
-   "head_branch": "team/ausbau",
-   "head_sha": "67a150a342a4a11d40a6709e7d81667c4adeaa6d",
-   "display_title": "Ausbau · Hinterküche direkt hinter der linken Tür",
-   "created_at": "2026-12-19T23:41:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17336244282,
-    "size_in_bytes": 45350165,
-    "expires_at": "2027-01-18T23:42:07Z",
-    "created_at": "2026-12-19T23:42:11Z"
-   }
   }
  ],
- "at": 1797725752906
+ "at": 1797725779525
 }
