@@ -61,12 +61,40 @@
    "head_sha": "1edd66d5d2f054062dcb7f4c2d76b66975bcaf58",
    "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
    "created_at": "2026-12-20T14:32:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17370154029,
+    "size_in_bytes": 45513109,
+    "expires_at": "2027-01-19T14:34:07Z",
+    "created_at": "2026-12-20T14:34:11Z"
+   }
+  },
+  {
+   "id": 50638005562,
+   "run_number": 390,
+   "head_branch": "team/interface",
+   "head_sha": "1edd66d5d2f054062dcb7f4c2d76b66975bcaf58",
+   "display_title": "Charaktereditor, Büro, Einstieg und 3D-Möbelvorschau",
+   "created_at": "2026-12-20T14:32:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17371230338,
+    "size_in_bytes": 45501469,
+    "expires_at": "2027-01-19T14:33:51Z",
+    "created_at": "2026-12-20T14:34:05Z"
+   }
   },
   {
    "id": 50638001168,
@@ -75,12 +103,19 @@
    "head_sha": "1edd66d5d2f054062dcb7f4c2d76b66975bcaf58",
    "display_title": "Karriereseite mit 3D-Porträt, Pokalzielen und Gastbeschwerden",
    "created_at": "2026-12-20T14:32:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17370144807,
+    "size_in_bytes": 45513109,
+    "expires_at": "2027-01-19T14:34:10Z",
+    "created_at": "2026-12-20T14:34:14Z"
+   }
   },
   {
    "id": 50637729139,
@@ -669,28 +704,7 @@
     "expires_at": "2027-01-19T14:13:02Z",
     "created_at": "2026-12-20T14:13:06Z"
    }
-  },
-  {
-   "id": 50635739834,
-   "run_number": 369,
-   "head_branch": "team/produkte",
-   "head_sha": "8116a8ac2a9c8aa3268388eea64e5e2108cd955a",
-   "display_title": "Merge pull request #103 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T14:11:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17369264015,
-    "size_in_bytes": 45488721,
-    "expires_at": "2027-01-19T14:12:51Z",
-    "created_at": "2026-12-20T14:12:55Z"
-   }
   }
  ],
- "at": 1797777249246
+ "at": 1797777264224
 }
