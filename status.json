@@ -33,7 +33,7 @@
    "head_sha": "27116406dcccc15c50978ce4f72e3290d757dccd",
    "display_title": "Figuren mit körpernahen Schürzen, freier Mundpartie und begrenzter Reichweite",
    "created_at": "2026-12-20T12:30:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -145,12 +145,19 @@
    "head_sha": "9d5d172ba74301e5648d68f5f513e3217765b4fa",
    "display_title": "Besetzte Stühle, Sofas und Tischgruppen vor Umstellen und Einlagern s…",
    "created_at": "2026-12-20T12:28:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17365777197,
+    "size_in_bytes": 45479944,
+    "expires_at": "2027-01-19T12:30:37Z",
+    "created_at": "2026-12-20T12:30:42Z"
+   }
   },
   {
    "id": 50625039785,
@@ -671,5 +678,5 @@
    }
   }
  ],
- "at": 1797769836858
+ "at": 1797769850943
 }
