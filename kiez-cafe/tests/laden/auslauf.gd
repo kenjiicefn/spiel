@@ -29,6 +29,13 @@ func run():
 	s.time+=.5
 	bar.refresh(s)
 	assert(bar.heads[3].jet.visible)
+	assert("Himbeer" in bar.pastry[0][1].text)
+	s.winter.recipes=0
+	bar.refresh(s)
+	assert(bar.pastry[0][1].text=="Rezept fehlt")
+	s.winter.recipes=8
+	bar.refresh(s)
+	for pair in bar.pastry: assert("Käsekuchen" in pair[1].text)
 	print("AUSLAUF OK")
 	g.sound.stop_audio()
 	g.queue_free()
