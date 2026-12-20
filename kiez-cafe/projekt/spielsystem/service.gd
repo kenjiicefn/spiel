@@ -140,6 +140,14 @@ static func admin(g):
 	s.care=1
 	s.stars.fill(5)
 	preload("res://spielsystem/winter.gd").admin(s)
+	# All recruits are available. The two highest tiers work each counter.
+	s.winter.staff.fill(31)
+	s.winter.rest.fill(7)
+	s.winter.sold=100
+	s.goal_wins=15
+	s.reviews=[1,5,5,5,5]
+	s.stars_total=5
+	s.ratings=1
 	s.menu_tv=true
 	s.bath.fill(3)
 	s.extra=[
