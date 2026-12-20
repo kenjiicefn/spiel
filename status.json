@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50669709328,
+   "run_number": 581,
+   "head_branch": "team/stadt",
+   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
+   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T19:28:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50669705745,
+   "run_number": 580,
+   "head_branch": "team/npc",
+   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
+   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T19:28:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50669701141,
+   "run_number": 579,
+   "head_branch": "team/interface",
+   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
+   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T19:28:35Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
+   "id": 50669698087,
+   "run_number": 578,
+   "head_branch": "team/spielsystem",
+   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
+   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
+   "created_at": "2026-12-20T19:28:34Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false
+  },
+  {
    "id": 50661412476,
    "run_number": 577,
    "head_branch": "cafe-weiterentwicklung",
@@ -729,35 +785,7 @@
     "expires_at": "2027-01-19T17:54:58Z",
     "created_at": "2026-12-20T17:55:02Z"
    }
-  },
-  {
-   "id": 50659464987,
-   "run_number": 558,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8defc4f5083d5aab1fa56254bbceb37a7e706701",
-   "display_title": "Merge pull request #154 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T17:53:22Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50659437626,
-   "run_number": 557,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ee564c46fa39ecaf77c37501bbae3675eb29f678",
-   "display_title": "Merge pull request #153 from kenjiicefn/team/kern",
-   "created_at": "2026-12-20T17:53:06Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797790386932
+ "at": 1797794930577
 }
