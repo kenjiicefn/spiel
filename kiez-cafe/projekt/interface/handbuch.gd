@@ -23,6 +23,7 @@ const TOPICS=[
 	["Speisenlift","Galerie  /  Lesesalon","Die Küche bereitet Spezialitäten unten vor. Am Monitor steht zuerst Küche, dann Unterwegs. Wenn der Lift ankommt, kann der Service oben kassieren.","","lift küche galerie lieferung"],
 	["Sicherheitsdienst","M  /  Team  /  Sicherheit","Lege die Schicht für Alex fest. Der Lohn beträgt 1 € pro Spielstunde im Dienst. Im Protokoll stehen die letzten Kontrollen und offenen Zahlungen.","security","alex dienstplan schutz fehlalarm"],
 	["Hochregale","Lagerhalle  /  Gang A und B","Am Regal steht der aktuelle Bestand je Sorte. Zusätzliche Kartons erscheinen oben, sobald die Menge die vorherige Ausbaustufe übersteigt.","","lagerhalle regal vorrat kapazität"],
+	["Hinteres Büro","Regallager  /  rechts","Die Caféleitung öffnet die Tür mit E. Am Team-PC siehst du Verkauf und Lager. Der Tresor verwahrt Geld getrennt von der Kasse.","","tresor kamera team pc büro"],
 	["Preise und Einnahmen","M  /  Finanzen","Öffne die Bilanz, um die Entwicklung deines Cafés zu prüfen und die Preise anzupassen.","finance","geld umsatz gewinn bilanz"]
 ]
 const ROWS=5

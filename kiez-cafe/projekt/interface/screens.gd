@@ -167,6 +167,9 @@ func refresh():
 		shell("expand")
 		district.page(self)
 		return
+	if name=="teamroom":
+		teamroom()
+		return
 	if name=="security":
 		shell(name)
 		security()
@@ -415,6 +418,53 @@ func empty_cart():
 	refresh()
 func purchase():
 	Office.purchase(self)
+func teamroom():
+	if !g.host and !g.allowed_role(g.multiplayer.get_unique_id(),4):
+		g.resume()
+		return
+	var s=g.state
+	box(80,60,1280,686,BG,16)
+	txt("Team-PC",118,83,540,58,33)
+	btn("Schließen",1128,91,191,48,g.resume,INK,18)
+	for i in 2:
+		var x=118+405*i
+		txt(["Verkaufsfläche","Regallager"][i],x,155,360,38,21)
+		var frame=SubViewportContainer.new()
+		g.panel.add_child(frame)
+		frame.position=Vector2(x,200)
+		frame.size=Vector2(385,221)
+		frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		frame.stretch=true
+		var feed=SubViewport.new()
+		frame.add_child(feed)
+		feed.world_3d=g.get_viewport().world_3d
+		feed.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+		var camera=Camera3D.new()
+		feed.add_child(camera)
+		camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+		camera.size=3.1
+		camera.near=.08
+		camera.far=3.34
+		camera.position=Vector3(0,3.3,-.56) if i==0 else Vector3(3,3.3,-16.3 if s.winter.fit&16 else -12.95)
+		camera.rotation.x=-PI/2
+		camera.current=true
+	box(939,161,380,531,PAPER,10)
+	txt("Tresor",963,180,320,46,24)
+	txt("%d €"%s.get("vault",0),963,235,320,66,34,GREEN)
+	btn("+ 50 €",963,316,152,52,g.office_action.bind(1),GREEN,18,!g.host or s.money<=0)
+	btn("− 50 €",1133,316,161,52,g.office_action.bind(2),INK,18,!g.host or !s.get("vault",0))
+	txt("Letzte Umbuchungen",963,399,340,36,19)
+	var log=s.get("vault_log",[])
+	for j in log.size():
+		txt(log[j],963,444+j*40,345,37,17)
+	txt("Dienst und Kasse",118,451,760,39,23)
+	tab("Schichtplan",118,507,242,51,"schichten",GREEN)
+	tab("Sicherheit",384,507,242,51,"security",INK)
+	tab("Teamrechte",650,507,242,51,"rechte",INK)
+	var reports=s.get("guard_log",["Keine Meldungen"])
+	for i in mini(3,reports.size()):
+		txt(reports[i],118,582+i*34,790,34,17,SOFT)
+
 func security():
 	var s=g.state
 	var level=s.get("security",0)
@@ -569,6 +619,9 @@ func cook(i):
 	g.send(i)
 	g.resume()
 func update_time():
+	if g.page=="teamroom" and !g.host and !g.allowed_role(g.multiplayer.get_unique_id(),4):
+		g.resume()
+		return
 	var s=g.state
 	desk_time.text="Tag %d     /     %02d:%02d"%[s.day,int(s.minute/60),int(s.minute)%60]
 
@@ -971,7 +1024,8 @@ func build_hud():
 	var b=g.build
 	var id=b.held if b.held>=0 else b.focus
 	var heading=b.label(id) if id>=0 else "Möbel anvisieren"
-	if id>=10014: heading="Pflanze"
+	if id==10019: heading="Kasse B und PC"
+	elif id>=10014: heading="Pflanze"
 	elif id==10013: heading="Lagerregal"
 	elif id==10011: heading="Verkaufstheke"
 	elif id==10012: heading="Speisekarte / TV"
