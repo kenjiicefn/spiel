@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50613053676,
+   "run_number": 184,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c650fcdd55ee5f525070ca55c4122a86c9eea084",
+   "display_title": "Merge pull request #55 from kenjiicefn/team/kern",
+   "created_at": "2026-12-20T10:24:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50612963154,
    "run_number": 183,
    "head_branch": "team/ausbau",
@@ -47,12 +61,19 @@
    "head_sha": "cceb3b5652fcf08b81509fecad97191ee0301e46",
    "display_title": "Gang vor der Lagerhalle freihalten und Spezialitäten an den neuen Kas…",
    "created_at": "2026-12-20T10:23:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360304917,
+    "size_in_bytes": 45406720,
+    "expires_at": "2027-01-19T10:24:25Z",
+    "created_at": "2026-12-20T10:24:29Z"
+   }
   },
   {
    "id": 50612924821,
@@ -825,5 +846,5 @@
    }
   }
  ],
- "at": 1797762260181
+ "at": 1797762277279
 }
