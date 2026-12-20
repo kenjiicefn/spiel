@@ -75,12 +75,20 @@
    "head_sha": "1a20aba7681cabe56b15a6dbfb38e93c868099bf",
    "display_title": "Marktpass im Einkaufskorb mit Tagesziel und XP-Bonus",
    "created_at": "2026-12-20T22:48:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.306",
+   "combined": true,
+   "file": {
+    "id": 17391789398,
+    "size_in_bytes": 68322366,
+    "expires_at": "2027-01-19T22:49:46Z",
+    "created_at": "2026-12-20T22:49:49Z"
+   }
   },
   {
    "id": 50690727163,
@@ -619,51 +627,7 @@
     "expires_at": "2027-01-19T22:07:17Z",
     "created_at": "2026-12-20T22:07:21Z"
    }
-  },
-  {
-   "id": 50686242472,
-   "run_number": 690,
-   "head_branch": "team/ausbau",
-   "head_sha": "db5188543ffda39e5a5b5c02fbbe3d231e3b5e01",
-   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
-   "created_at": "2026-12-20T22:06:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.285",
-   "combined": true,
-   "file": {
-    "id": 17390581631,
-    "size_in_bytes": 65842691,
-    "expires_at": "2027-01-19T22:07:40Z",
-    "created_at": "2026-12-20T22:07:45Z"
-   }
-  },
-  {
-   "id": 50686242472,
-   "run_number": 690,
-   "head_branch": "team/ausbau",
-   "head_sha": "db5188543ffda39e5a5b5c02fbbe3d231e3b5e01",
-   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
-   "created_at": "2026-12-20T22:06:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.285",
-   "combined": false,
-   "file": {
-    "id": 17390352260,
-    "size_in_bytes": 64887394,
-    "expires_at": "2027-01-19T22:06:49Z",
-    "created_at": "2026-12-20T22:06:54Z"
-   }
   }
  ],
- "at": 1797806967726
+ "at": 1797807005722
 }
