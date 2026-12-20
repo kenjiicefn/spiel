@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50684841314,
+   "run_number": 663,
+   "head_branch": "team/ausbau",
+   "head_sha": "afa94cc1a5dbdd850fde036eb255b7e9ded73b9d",
+   "display_title": "Sechs Blender-Module und Grundausstattung im Inventar",
+   "created_at": "2026-12-20T21:52:35Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50684707936,
    "run_number": 662,
    "head_branch": "team/npc",
@@ -583,73 +597,7 @@
     "expires_at": "2027-01-19T20:40:21Z",
     "created_at": "2026-12-20T20:40:25Z"
    }
-  },
-  {
-   "id": 50676461163,
-   "run_number": 640,
-   "head_branch": "team/npc",
-   "head_sha": "edf76d0ad065cdf885fe71508df02d46db82e56c",
-   "display_title": "19 Blender-Figuren mit Hand-, Gesichts- und Ganganimationen",
-   "created_at": "2026-12-20T20:33:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.235",
-   "combined": true,
-   "file": {
-    "id": 17386447418,
-    "size_in_bytes": 61065899,
-    "expires_at": "2027-01-19T20:40:36Z",
-    "created_at": "2026-12-20T20:40:41Z"
-   }
-  },
-  {
-   "id": 50676461163,
-   "run_number": 640,
-   "head_branch": "team/npc",
-   "head_sha": "edf76d0ad065cdf885fe71508df02d46db82e56c",
-   "display_title": "19 Blender-Figuren mit Hand-, Gesichts- und Ganganimationen",
-   "created_at": "2026-12-20T20:33:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.235",
-   "combined": false,
-   "file": {
-    "id": 17385544828,
-    "size_in_bytes": 52438775,
-    "expires_at": "2027-01-19T20:40:13Z",
-    "created_at": "2026-12-20T20:40:17Z"
-   }
-  },
-  {
-   "id": 50676454657,
-   "run_number": 639,
-   "head_branch": "team/npc",
-   "head_sha": "edf76d0ad065cdf885fe71508df02d46db82e56c",
-   "display_title": "19 Blender-Figuren mit Hand-, Gesichts- und Ganganimationen",
-   "created_at": "2026-12-20T20:32:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.234",
-   "combined": true,
-   "file": {
-    "id": 17386955738,
-    "size_in_bytes": 61065898,
-    "expires_at": "2027-01-19T20:40:15Z",
-    "created_at": "2026-12-20T20:40:19Z"
-   }
   }
  ],
- "at": 1797803548300
+ "at": 1797803562162
 }
