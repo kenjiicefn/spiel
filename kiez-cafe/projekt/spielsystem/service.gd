@@ -145,6 +145,7 @@ static func admin(g):
 	s.winter.rest.fill(7)
 	s.winter.sold=100
 	s.goal_wins=15
+	s.security=2
 	s.reviews=[1,5,5,5,5]
 	s.stars_total=5
 	s.ratings=1

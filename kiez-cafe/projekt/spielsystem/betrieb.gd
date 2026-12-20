@@ -174,6 +174,7 @@ func sell(s, auto, card=false, kiosk=false):
 	for id in items:
 		var usable=g.pass_desk.available(s,id)+s.counter_goods.count(id)
 		if usable<items.count(id): return g.FOOD[id]+" fehlt"
+	if security_event(s,2,items): return s.safety_news
 	var previous_quality=s.quality
 	var amount = g.offer()
 	for item in items:
@@ -252,14 +253,42 @@ func next_guest(s):
 	s.requested=favourite if favourite in choices and M.Regulars.favourite_today(s,M.customer(s)) else choices.pick_random()
 	s.arrive=s.time+(interval(s)+randf_range(3.,16.))*M.demand(s)
 
-func abandon(g,s):
+# One opportunity per visit. Never deduct missing revenue from the till.
+func security_event(s,kind,items):
+	var g=game.get_ref()
+	if !g.host or g.lesson.active or !s.open or Progress.rank(s)<12: return false
+	var visit=s.sold+s.lost
+	if visit<10 or s.get("safety_visit",-1)==visit: return false
+	var draw=posmod(visit*7+s.day*3,29)
+	if draw!=(1 if kind==1 else 17): return false
+	if !s.has("safety_stats"): s.safety_stats=[0,0,0]
+	s.safety_visit=visit
+	s.safety_until=s.time+4.
+	if s.get("security",0)>=kind:
+		s.safety_stats[0]+=1
+		s.safety_news="Alex hat "+("einen Diebstahl" if kind==1 else "eine unbezahlte Bestellung")+" verhindert."
+		g.message(s.safety_news)
+		return false
+	var value=g.offer()
+	for id in items:
+		s.stock[id]-=1
+		if id<2: Service.consume(s,id,1)
+		else: s.selects[id]=maxi(0,s.selects[id]-1)
+	s.safety_stats[kind]+=1 if kind==1 else value
+	s.safety_news=("Gestohlen   ·   "+g.FOOD[items[0]]) if kind==1 else ("Gast ohne Zahlung gegangen   ·   %d € entgangen"%value)
+	abandon(g,s,true)
+	g.message(s.safety_news)
+	return true
+
+func abandon(g,s,incident=false):
 	var station=g.Lounge.active(s)
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	s.visits[M.customer(s)]=[s.time,-1,s.requested,[Vector2.ZERO,0.],origin]
 	s.lost+=1
 	s.lost_today+=1
-	s.ratings+=1
-	s.stars_total+=1
+	if !incident:
+		s.ratings+=1
+		s.stars_total+=1
 	s.rush=0
 	s.waiting=0.
 	s.counter_goods.clear()
@@ -271,7 +300,7 @@ func abandon(g,s):
 		s.kiosk_tail.clear()
 		s.parallel_item=-1
 		next_guest(s)
-	g.message("Zu lange gewartet · Gast gegangen")
+	if !incident: g.message("Zu lange gewartet · Gast gegangen")
 
 func needs_help(s):
 	if s.shipment>=0: return false
@@ -282,6 +311,15 @@ func needs_help(s):
 	return s.money<6
 
 func action(s, i, actor = 1):
+	if i in [460,461]:
+		var tier=i-460
+		if actor!=1 or s.get("security",0)!=tier: return "Nur im Hostbüro verfügbar"
+		if Progress.rank(s)<[12,20][tier]: return "Level noch nicht erreicht"
+		var price=[180,360][tier]
+		if s.money<price: return "Guthaben zu niedrig"
+		charge(s,price)
+		s.security=tier+1
+		return ["Ladenschutz aktiv","Kassenschutz aktiv"][tier]
 	if i>=400 and i<456: return M.action(game.get_ref(),s,i,actor)
 	if i>=300 and i<393: return preload("res://spielsystem/winter.gd").action(s,i,actor)
 	if i==230: return preload("res://spielsystem/sauber.gd").hire(s,actor)
@@ -434,6 +472,7 @@ func advance(s, dt):
 			if !g.Lounge.active(s,slot).is_empty(): s.kiosk_tail.append(choices.pick_random())
 	if s.open and s.time>=s.arrive:
 		s.waiting+=minf(dt,s.time-s.arrive)
+		if s.waiting>=5. and g.pass_desk.available(s,w)>0 and security_event(s,1,[w]): return
 		if s.waiting>=M.limit(s):
 			abandon(g,s)
 			return
