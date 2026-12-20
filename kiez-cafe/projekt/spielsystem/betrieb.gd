@@ -254,7 +254,7 @@ func abandon(g,s):
 	g.message("Zu lange gewartet · Gast gegangen")
 
 func action(s, i, actor = 1):
-	if i>=400 and i<442: return M.action(game.get_ref(),s,i,actor)
+	if i>=400 and i<456: return M.action(game.get_ref(),s,i,actor)
 	if i>=300 and i<393: return preload("res://spielsystem/winter.gd").action(s,i,actor)
 	if i==230: return preload("res://spielsystem/sauber.gd").hire(s,actor)
 	if i>=231 and i<=234 and actor==1:

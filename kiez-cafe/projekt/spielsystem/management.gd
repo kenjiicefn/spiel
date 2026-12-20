@@ -17,7 +17,7 @@ static func init(s):
 		s.device_wear=[]
 		s.device_wear.resize(10)
 		s.device_wear.fill(s.wear)
-	s.merge({"morale":[85,85,85,85],"strain":[0,0,0,0],"sick":-1,"contracts":[0,0,0,0]})
+	s.merge({"leave_until":[0,0,0,0],"morale":[85,85,85,85],"strain":[0,0,0,0],"sick":-1,"contracts":[0,0,0,0]})
 	balance_stock(s)
 
 static func has_site(s,i):
@@ -85,7 +85,7 @@ static func close(s):
 	var water=ceili(s.uses/10.)
 	var interest=ceili(s.debt*.03)
 	var turnover=0
-	if has_site(s,3) and ((s.crew[2]==1 and s.roster[2]!=3) or s.manager): turnover+=80 if has_site(s,7) else 40
+	if has_site(s,3) and ((s.crew[2]==1 and s.roster[2]!=3 and s.leave_until[2]<s.day and s.sick!=2) or s.manager): turnover+=80 if has_site(s,7) else 40
 	for contract in [[1,8,2,34],[2,2,3,45]]:
 		var id=contract[1]
 		var reserved=s.counter_goods.count(id)+s.hands.values().count(id)
@@ -122,6 +122,30 @@ static func close(s):
 static func action(g,s,i,actor):
 	if actor!=1: return "Nur die Caféleitung"
 	if s.minute>=1200.: return "Erst den nächsten Tag starten"
+	if i>=442 and i<452:
+		var unit=i-442
+		var wear=s.device_wear[unit]
+		if !wear: return "Gerät bereits gewartet"
+		if unit==3 and !s.oven or unit>=4 and !s.machines[unit-4]: return "Gerät fehlt"
+		for item in s.jobs.size():
+			if device(item)==unit and s.jobs[item]>0: return "Zubereitung abwarten"
+		var cost=2+ceili(wear*.12)
+		if s.money<cost: return "Guthaben zu niedrig"
+		g.biz.charge(s,cost)
+		s.device_wear[unit]=0
+		s.wear=s.device_wear.max()
+		return "Einzelwartung · %d €"%cost
+	if i>=452 and i<456:
+		var k=i-452
+		if !(s.care if k==3 else s.crew[k]): return "Erst einstellen"
+		if s.leave_until[k]>=s.day: return "Bereits im Urlaub"
+		if k==0 and s.pickup>=0: return "Lieferung abwarten"
+		if s.money<12: return "12 € Urlaubsgeld nötig"
+		s.money-=12
+		s.payroll+=12
+		s.leave_until[k]=s.day+1
+		schedule(s)
+		return "Urlaub bis einschließlich Tag %d"%s.leave_until[k]
 	if i>=430 and i<442:
 		var k=(i-430)%4
 		var hired=s.care if k==3 else s.crew[k]
@@ -139,6 +163,8 @@ static func action(g,s,i,actor):
 			if s.get("outbox",[]).any(func(batch): return batch[2]==-k-1): return "Übergabe noch unterwegs"
 			if k==3: s.care=0
 			else: s.crew[k]=0
+			s.leave_until[k]=0
+			if s.sick==k: s.sick=-1
 			s.contracts[k]=0
 			s.roster[k]=0
 			s.stars[k]=1
@@ -218,7 +244,7 @@ static func schedule(s):
 	for k in 4:
 		var plan=s.roster[k]
 		var scheduled=plan==0 or (plan==1 and s.minute<840.) or (plan==2 and s.minute>=840.)
-		s.duty[k]=(scheduled and s.sick!=k) or (k==0 and s.pickup>=0)
+		s.duty[k]=(scheduled and s.sick!=k and s.leave_until[k]<s.day) or (k==0 and s.pickup>=0)
 	if !s.duty[3] and !s.care_job.is_empty():
 		s.care_job=[]
 		s.care_path=[]
@@ -232,6 +258,10 @@ static func rest(s):
 	s.sick=-1
 	for k in 4:
 		if !(s.care if k==3 else s.crew[k]): continue
+		if s.leave_until[k]>0 and s.leave_until[k]>=s.day-1:
+			s.morale[k]=mini(100,s.morale[k]+35)
+			s.strain[k]=0
+			continue
 		var recovery=[5,12,12,30][s.roster[k]]+s.contracts[k]*8
 		s.morale[k]=clampi(s.morale[k]+recovery-int(s.strain[k]/2),10,100)
 		if s.morale[k]<40 and s.sick<0 and (s.day+k)%3==0:
