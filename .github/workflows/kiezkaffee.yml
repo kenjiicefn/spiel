@@ -37,11 +37,14 @@ jobs:
         run: bash kiez-cafe/team/godot-ci.sh
       - name: Spiel testen und exportieren
         run: |
+          version=$(bash kiez-cafe/team/version.sh "$GITHUB_RUN_NUMBER")
+          sed -i "s/^config\/version=.*/config\/version=\"$version\"/" kiez-cafe/projekt/project.godot
+          echo "EDITION=$version" >> "$GITHUB_ENV"
           bash kiez-cafe/team/windows.sh
           unzip -q kiez-cafe/build/Kiezkaffee-Windows.zip -d "$RUNNER_TEMP/windows"
       - uses: actions/upload-artifact@v7
         with:
-          name: Kiezkaffee-Windows-${{ github.run_number }}
+          name: Kiezkaffee-Windows-${{ env.EDITION }}
           path: ${{ runner.temp }}/windows/
           if-no-files-found: error
           retention-days: 30
@@ -63,13 +66,16 @@ jobs:
         run: bash kiez-cafe/team/godot-ci.sh
       - name: Gemeinsames Spiel testen und exportieren
         run: |
+          version=$(bash kiez-cafe/team/version.sh "$GITHUB_RUN_NUMBER")
+          sed -i "s/^config\/version=.*/config\/version=\"$version\"/" kiez-cafe/projekt/project.godot
+          echo "EDITION=$version" >> "$GITHUB_ENV"
           bash kiez-cafe/team/windows.sh
           unzip -q kiez-cafe/build/Kiezkaffee-Windows.zip -d "$RUNNER_TEMP/gemeinsam"
           cp "$RUNNER_TEMP/Teamstand.txt" "$RUNNER_TEMP/gemeinsam/"
       - uses: actions/upload-artifact@v7
         id: download
         with:
-          name: Kiezkaffee-GEMEINSAM-Windows-${{ github.run_number }}
+          name: Kiezkaffee-GEMEINSAM-Windows-${{ env.EDITION }}
           path: ${{ runner.temp }}/gemeinsam/
           if-no-files-found: error
           retention-days: 30
