@@ -27,13 +27,83 @@
  ],
  "runs": [
   {
+   "id": 50655163831,
+   "run_number": 521,
+   "head_branch": "team/kern",
+   "head_sha": "1fc0717b75aeb99f7431f25152d7f368ea87ed5d",
+   "display_title": "Kassenwechsel, bestellte Ware und Charakter im Pausenmenü",
+   "created_at": "2026-12-20T17:13:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50655152754,
+   "run_number": 520,
+   "head_branch": "team/kern",
+   "head_sha": "1fc0717b75aeb99f7431f25152d7f368ea87ed5d",
+   "display_title": "Kassenwechsel, bestellte Ware und Charakter im Pausenmenü",
+   "created_at": "2026-12-20T17:13:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50655146398,
+   "run_number": 519,
+   "head_branch": "team/npc",
+   "head_sha": "f43390e03b24ec2a400e2e74773b0b2e8933af9d",
+   "display_title": "Gäste und Service an Kasse B führen und Produkttasten treffen",
+   "created_at": "2026-12-20T17:12:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50655135449,
+   "run_number": 518,
+   "head_branch": "team/npc",
+   "head_sha": "f43390e03b24ec2a400e2e74773b0b2e8933af9d",
+   "display_title": "Gäste und Service an Kasse B führen und Produkttasten treffen",
+   "created_at": "2026-12-20T17:12:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50655125134,
+   "run_number": 517,
+   "head_branch": "team/laden",
+   "head_sha": "b9fa832b4b74682795e1308a8e65f1945aade2b8",
+   "display_title": "Zweite Kasse, bewegliche Pflanzen, Dusch-WCs und Bestandsvitrine",
+   "created_at": "2026-12-20T17:12:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50655112495,
    "run_number": 516,
    "head_branch": "team/laden",
    "head_sha": "b9fa832b4b74682795e1308a8e65f1945aade2b8",
    "display_title": "Zweite Kasse, bewegliche Pflanzen, Dusch-WCs und Bestandsvitrine",
    "created_at": "2026-12-20T17:12:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +117,42 @@
    "head_sha": "5963a9476081c20418d93b798f1d81829e4f00d9",
    "display_title": "Merge pull request #141 from kenjiicefn/team/interface",
    "created_at": "2026-12-20T17:11:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.110",
+   "combined": true,
+   "file": {
+    "id": 17377722652,
+    "size_in_bytes": 45590112,
+    "expires_at": "2027-01-19T17:13:01Z",
+    "created_at": "2026-12-20T17:13:06Z"
+   }
+  },
+  {
+   "id": 50655012271,
+   "run_number": 515,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5963a9476081c20418d93b798f1d81829e4f00d9",
+   "display_title": "Merge pull request #141 from kenjiicefn/team/interface",
+   "created_at": "2026-12-20T17:11:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.110",
+   "combined": false,
+   "file": {
+    "id": 17378295357,
+    "size_in_bytes": 45589688,
+    "expires_at": "2027-01-19T17:12:33Z",
+    "created_at": "2026-12-20T17:12:36Z"
+   }
   },
   {
    "id": 50654972612,
@@ -599,73 +699,7 @@
     "expires_at": "2027-01-19T16:41:22Z",
     "created_at": "2026-12-20T16:41:26Z"
    }
-  },
-  {
-   "id": 50651603455,
-   "run_number": 495,
-   "head_branch": "team/stadt",
-   "head_sha": "f8191bb6071e1de6340042e7a231ab1c37dd88de",
-   "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
-   "created_at": "2026-12-20T16:39:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.90",
-   "combined": true,
-   "file": {
-    "id": 17376601084,
-    "size_in_bytes": 45579623,
-    "expires_at": "2027-01-19T16:40:59Z",
-    "created_at": "2026-12-20T16:41:02Z"
-   }
-  },
-  {
-   "id": 50651603455,
-   "run_number": 495,
-   "head_branch": "team/stadt",
-   "head_sha": "f8191bb6071e1de6340042e7a231ab1c37dd88de",
-   "display_title": "Linie 14, Haltestelle, Parkbuchten und Straßenmodelle",
-   "created_at": "2026-12-20T16:39:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.90",
-   "combined": false,
-   "file": {
-    "id": 17376880851,
-    "size_in_bytes": 45563463,
-    "expires_at": "2027-01-19T16:40:25Z",
-    "created_at": "2026-12-20T16:40:29Z"
-   }
-  },
-  {
-   "id": 50651599962,
-   "run_number": 494,
-   "head_branch": "team/stadt",
-   "head_sha": "f8191bb6071e1de6340042e7a231ab1c37dd88de",
-   "display_title": "Verkehrslücke für die Abfahrt der Linie 14 reservieren",
-   "created_at": "2026-12-20T16:39:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.89",
-   "combined": true,
-   "file": {
-    "id": 17376780532,
-    "size_in_bytes": 45579628,
-    "expires_at": "2027-01-19T16:40:37Z",
-    "created_at": "2026-12-20T16:40:40Z"
-   }
   }
  ],
- "at": 1797786763555
+ "at": 1797786797651
 }
