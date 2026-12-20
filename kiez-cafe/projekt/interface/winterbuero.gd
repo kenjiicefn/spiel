@@ -1,0 +1,77 @@
+extends RefCounted
+const W=preload("res://spielsystem/winter.gd")
+const SECTIONS=["Schichtplan","Spezialitäten","Technik & Räume","Vorräte","Kassen"]
+const INFO=["Zwei zusätzliche Plätze je Bereich. Der Einsatzlohn steigt mit der Qualifikation.","Rezept freischalten und an den Spezialitätenkassen anbieten.","Das Lager wächst nach hinten. Der Lesesalon liegt über der Küche.","Vollmilch nutzt deinen bisherigen Milchvorrat. Pflanzendrinks werden getrennt geführt.","Hier kannst du selbst bedienen oder die Schichtteams arbeiten lassen."]
+
+static func page(u):
+	var s=u.g.state
+	var w=s.winter
+	var section=u.winter_tab
+	u.header(SECTIONS[section],INFO[section])
+	for i in SECTIONS.size():
+		u.btn(SECTIONS[i],94+i*253,247,241,46,u.winter_select.bind(i,-1),u.GREEN if i==section else u.PAPER,18)
+	match section:
+		0:
+			var r=u.winter_role
+			for i in 4:
+				u.btn(W.ROLES[i],94+i*317,312,302,43,u.winter_select.bind(0,i),u.GOLD if r==i else u.PAPER,18)
+			u.txt(W.WORK[r]+"   ·   Mehr Sterne verkürzen die Wartezeit.",96,363,1230,42,19)
+			for k in 5:
+				var x=94+k*253
+				var bit=1<<k
+				var hired=w.staff[r]&bit
+				var active=hired and !(w.rest[r]&bit)
+				u.box(x,416,239,274,u.PAPER)
+				u.txt(W.NAMES[r][k],x+17,430,208,42,25)
+				u.txt("%d / 5 Sterne"%(k+1),x+17,479,205,32,19,u.GREEN)
+				u.txt("%d € pro Einsatz"%W.wage(k+1),x+17,519,205,29,17,u.SOFT)
+				u.txt(("Im Dienst" if active else "Pausiert") if hired else "%d € einmalig"%W.price(k+1),x+17,556,205,34,18)
+				u.btn(("Pausieren" if active else "Einsetzen") if hired else "Einstellen",x+16,619,207,49,u.g.send.bind(300+r*5+k),u.GREEN,18,!u.g.host or (!hired and s.money<W.price(k+1)))
+		1:
+			for i in W.MENU.size():
+				var x=94+636*(i%2)
+				var y=310+81*int(i/2)
+				var d=W.MENU[i]
+				var ingredients=[]
+				for k in d[2]: ingredients.append(W.ING[k])
+				u.box(x,y,620,74,u.PAPER)
+				u.txt(d[0]+"   ·   %d €"%d[3],x+14,y+3,381,36,19)
+				u.txt(" + ".join(ingredients),x+14,y+37,383,30,16,u.SOFT)
+				var ready=W.has(w,d[1])
+				var known=w.recipes&(1<<i)
+				u.btn("Aktiv" if known else ("Lizenz   %d €"%d[4] if ready else W.FIT[d[1]]),x+400,y+13,205,48,u.g.send.bind(350+i),u.GREEN,16,known or !ready or !u.g.host or s.money<d[4])
+		2:
+			for i in W.FIT.size():
+				var x=94+422*(i%3)
+				var y=310+135*int(i/3)
+				u.box(x,y,408,125,u.PAPER)
+				u.txt(W.FIT[i],x+17,y+9,372,38,21)
+				var need=W.REQUIRE[i]
+				var req="" if W.has(w,need) else W.FIT[need]
+				if i==4 and !s.projects[0]: req="Regallager"
+				if i==5 and !s.projects[1]: req="Galerie"
+				var owned=W.has(w,i)
+				u.btn("Eingerichtet" if owned else ("Benötigt "+req if req else "Kaufen   ·   %d €"%W.COST[i]),x+16,y+60,375,47,u.g.send.bind(330+i),u.GREEN,17,owned or req!="" or !u.g.host or s.money<W.COST[i])
+		3:
+			for i in 8:
+				var x=94+316*(i%4)
+				var y=313+196*int(i/4)
+				u.box(x,y,302,181,u.PAPER)
+				u.txt(W.ING[i],x+18,y+12,267,39,22)
+				u.txt("Vorrat   %d"%W.count(s,i),x+18,y+57,267,34,18,u.SOFT)
+				u.btn("+%d   ·   %d €"%[10 if W.has(w,4) else 6,W.SUPPLY[i]],x+17,y+111,268,49,u.g.send.bind(370+i),u.GREEN,18,!u.g.host or s.money<W.SUPPLY[i])
+		4:
+			for i in 3:
+				var x=94+422*i
+				u.box(x,317,407,276,u.PAPER)
+				u.txt("Kasse "+["I","II","III"][i],x+21,335,360,45,24)
+				var id=w.orders[i]
+				if id<0:
+					u.txt("Noch gesperrt" if i>0 and !W.has(w,5+i) else "Wartet auf Bestellungen",x+21,403,360,54,19,u.SOFT)
+					continue
+				var stage=w.stage[i]
+				var k=W.missing(s,id)
+				u.txt(W.MENU[id][0],x+21,394,360,36,23,u.GREEN)
+				u.txt(W.ING[k]+" fehlt" if stage==0 and k>=0 else ["Bestellt","In Arbeit","Abholbereit","Verkauft"][stage],x+21,440,360,37,18,u.SOFT)
+				u.btn(["Zubereiten","In Arbeit","Kassieren","Reinigen"][stage],x+21,510,364,55,u.g.send.bind(380+i),u.GREEN,18,!s.open or !u.g.host or stage==1)
+			u.txt("%d Verkäufe    /    Letzter Bon    %s"%[w.sold,w.receipt],97,623,1200,49,21)
