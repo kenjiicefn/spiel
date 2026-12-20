@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50658381521,
+   "run_number": 529,
+   "head_branch": "team/interface",
+   "head_sha": "701a352974b168dd196cd01e8a59a72b9d13c690",
+   "display_title": "Zwölf Spielstände, Löschen und Teamrechte",
+   "created_at": "2026-12-20T17:43:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50658377299,
+   "run_number": 528,
+   "head_branch": "team/interface",
+   "head_sha": "701a352974b168dd196cd01e8a59a72b9d13c690",
+   "display_title": "Zwölf Spielstände, Löschen und Teamrechte",
+   "created_at": "2026-12-20T17:43:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50658303341,
    "run_number": 527,
    "head_branch": "cafe-weiterentwicklung",
@@ -703,29 +731,7 @@
     "expires_at": "2027-01-19T17:04:38Z",
     "created_at": "2026-12-20T17:04:43Z"
    }
-  },
-  {
-   "id": 50654155148,
-   "run_number": 504,
-   "head_branch": "team/stadt",
-   "head_sha": "1a7a4144b08bfa9e770fc4b40937214b2f1672c2",
-   "display_title": "Linie 14 mit neuer Front, LED-Leuchten, Spiegeln und ausgebauten Park…",
-   "created_at": "2026-12-20T17:03:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.99",
-   "combined": true,
-   "file": {
-    "id": 17377845427,
-    "size_in_bytes": 45585230,
-    "expires_at": "2027-01-19T17:05:13Z",
-    "created_at": "2026-12-20T17:05:17Z"
-   }
   }
  ],
- "at": 1797788585984
+ "at": 1797788616093
 }
