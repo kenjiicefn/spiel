@@ -103,12 +103,20 @@
    "head_sha": "aee5f1eaea43fbe6f34257a39d42a8186b642257",
    "display_title": "Team-PC mit Kameras für Verkauf und Lager, Tresor und Dienstplan",
    "created_at": "2026-12-20T19:53:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.202",
+   "combined": true,
+   "file": {
+    "id": 17384766833,
+    "size_in_bytes": 45644822,
+    "expires_at": "2027-01-19T19:54:29Z",
+    "created_at": "2026-12-20T19:54:33Z"
+   }
   },
   {
    "id": 50672248340,
@@ -145,12 +153,42 @@
    "head_sha": "36ed8e65ba0a51ed8a00ef0e33cb94fe5c4bde5c",
    "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
    "created_at": "2026-12-20T19:53:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.199",
+   "combined": true,
+   "file": {
+    "id": 17384861204,
+    "size_in_bytes": 45644821,
+    "expires_at": "2027-01-19T19:54:31Z",
+    "created_at": "2026-12-20T19:54:35Z"
+   }
+  },
+  {
+   "id": 50672246570,
+   "run_number": 604,
+   "head_branch": "team/kern",
+   "head_sha": "36ed8e65ba0a51ed8a00ef0e33cb94fe5c4bde5c",
+   "display_title": "Bonprüfung im Koop, Kasse B und Sechs-Spieler-Test",
+   "created_at": "2026-12-20T19:53:20Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.199",
+   "combined": false,
+   "file": {
+    "id": 17384846237,
+    "size_in_bytes": 45616118,
+    "expires_at": "2027-01-19T19:54:13Z",
+    "created_at": "2026-12-20T19:54:18Z"
+   }
   },
   {
    "id": 50672244781,
@@ -159,12 +197,20 @@
    "head_sha": "766760ea5857d3fe00b7c14effac2a0723b0802e",
    "display_title": "Rechten Thekenteil mit Geräten trennen und Bürodurchgang prüfen",
    "created_at": "2026-12-20T19:53:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.198",
+   "combined": true,
+   "file": {
+    "id": 17384399045,
+    "size_in_bytes": 45644821,
+    "expires_at": "2027-01-19T19:54:33Z",
+    "created_at": "2026-12-20T19:54:36Z"
+   }
   },
   {
    "id": 50672242170,
@@ -173,12 +219,42 @@
    "head_sha": "1025f3a7c1cc79a6b428310b36dffbff621272d5",
    "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
    "created_at": "2026-12-20T19:53:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.197",
+   "combined": true,
+   "file": {
+    "id": 17384229641,
+    "size_in_bytes": 45644821,
+    "expires_at": "2027-01-19T19:54:31Z",
+    "created_at": "2026-12-20T19:54:35Z"
+   }
+  },
+  {
+   "id": 50672242170,
+   "run_number": 602,
+   "head_branch": "team/ausbau",
+   "head_sha": "1025f3a7c1cc79a6b428310b36dffbff621272d5",
+   "display_title": "Hochregale nach Bestand und Laufwege im Lesesalon",
+   "created_at": "2026-12-20T19:53:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "lukaswensauer-alt"
+   },
+   "common": false,
+   "version": "0.9.197",
+   "combined": false,
+   "file": {
+    "id": 17383569834,
+    "size_in_bytes": 45622591,
+    "expires_at": "2027-01-19T19:54:06Z",
+    "created_at": "2026-12-20T19:54:10Z"
+   }
   },
   {
    "id": 50672240751,
@@ -209,12 +285,20 @@
    "head_sha": "1025f3a7c1cc79a6b428310b36dffbff621272d5",
    "display_title": "Teamraum, Warenannahme und getrennte Thekenmodule",
    "created_at": "2026-12-20T19:53:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "lukaswensauer-alt"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.195",
+   "combined": true,
+   "file": {
+    "id": 17385011261,
+    "size_in_bytes": 45644823,
+    "expires_at": "2027-01-19T19:54:30Z",
+    "created_at": "2026-12-20T19:54:35Z"
+   }
   },
   {
    "id": 50671499202,
@@ -677,51 +761,7 @@
     "expires_at": "2027-01-19T19:43:59Z",
     "created_at": "2026-12-20T19:44:03Z"
    }
-  },
-  {
-   "id": 50669938115,
-   "run_number": 584,
-   "head_branch": "team/laden",
-   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
-   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T19:30:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.179",
-   "combined": true,
-   "file": {
-    "id": 17384100571,
-    "size_in_bytes": 45613913,
-    "expires_at": "2027-01-19T19:32:12Z",
-    "created_at": "2026-12-20T19:32:17Z"
-   }
-  },
-  {
-   "id": 50669932843,
-   "run_number": 583,
-   "head_branch": "team/kern",
-   "head_sha": "aec51058b7202066c246ea257a86ebe4f4eb3001",
-   "display_title": "Merge pull request #161 from kenjiicefn/team/npc",
-   "created_at": "2026-12-20T19:30:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "lukaswensauer-alt"
-   },
-   "common": false,
-   "version": "0.9.178",
-   "combined": true,
-   "file": {
-    "id": 17383423506,
-    "size_in_bytes": 45613910,
-    "expires_at": "2027-01-19T19:31:54Z",
-    "created_at": "2026-12-20T19:31:57Z"
-   }
   }
  ],
- "at": 1797796477748
+ "at": 1797796490696
 }
