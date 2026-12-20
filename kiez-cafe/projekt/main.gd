@@ -1033,4 +1033,4 @@ func terminal_result(item:int,accepted:bool,ticket:int):
 		return
 	guest_bonus_until = state.time+90.
 	if page=="terminal": resume()
-	message("P%02d   ·   %s   ·   90 Sekunden schneller"%[ticket,FOOD[item]])
+	message("P%02d   ·   %s   ·   90 Sekunden schneller"%[ticket,preload("res://spielsystem/winter.gd").MENU[item-20][0] if item>=20 else FOOD[item]])
