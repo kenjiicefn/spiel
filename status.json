@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50560457678,
+   "run_number": 148,
+   "head_branch": "team/spielsystem",
+   "head_sha": "25fd0cc3890a2e791d73dad1a748368be981de39",
+   "display_title": "Vier Einzelwaren im Depot mit Lagerbuchung und Speichertest",
+   "created_at": "2026-12-20T00:39:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50560452498,
+   "run_number": 147,
+   "head_branch": "team/spielsystem",
+   "head_sha": "25fd0cc3890a2e791d73dad1a748368be981de39",
+   "display_title": "Vier Einzelwaren im Depot mit Lagerbuchung und Speichertest",
+   "created_at": "2026-12-20T00:38:57Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50560352550,
    "run_number": 146,
    "head_branch": "team/interface",
@@ -61,12 +89,19 @@
    "head_sha": "0585d5d549791e6121c80dbdbd6a0854673fdecc",
    "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
    "created_at": "2026-12-20T00:37:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17338339788,
+    "size_in_bytes": 45368036,
+    "expires_at": "2027-01-19T00:38:44Z",
+    "created_at": "2026-12-20T00:38:47Z"
+   }
   },
   {
    "id": 50560061765,
@@ -613,35 +648,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50558512177,
-   "run_number": 125,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "fa3a3f1c0bee595aed2db7590c9b248146942a4f",
-   "display_title": "Merge pull request #35 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T00:18:15Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50558494964,
-   "run_number": 124,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "675bcee84b6e4bc516cdb7d2dfe452e9a3cbe350",
-   "display_title": "Merge pull request #37 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T00:18:03Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797727096415
+ "at": 1797727144138
 }
