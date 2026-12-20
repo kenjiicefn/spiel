@@ -33,7 +33,7 @@
    "head_sha": "2d185c59d6a72db692e0a76f12399cbd2017d6ad",
    "display_title": "Linie 14 mit Innenraum und Belegungsanzeige am Parkplatz",
    "created_at": "2026-12-20T19:53:31Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -47,7 +47,7 @@
    "head_sha": "aee5f1eaea43fbe6f34257a39d42a8186b642257",
    "display_title": "Schichtauswahl und Protokoll im Sicherheitsbüro",
    "created_at": "2026-12-20T19:53:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "lukaswensauer-alt"
@@ -709,5 +709,5 @@
    }
   }
  ],
- "at": 1797796421908
+ "at": 1797796435251
 }
