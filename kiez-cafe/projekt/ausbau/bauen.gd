@@ -18,17 +18,27 @@ const PAINT=["ffffff","81a389","ab5342","345172","d79a45"]
 func finish_name():
 	return FINISHES[finish_id]
 
+func tinted(mat,id):
+	if !(mat is StandardMaterial3D) or mat.emission_enabled or mat.metallic>.4: return null
+	var base=mat.get_meta("base_paint",mat.albedo_color)
+	if base.v<.16 or base.v>.92 or base.a<1.: return null
+	var paint=mat.duplicate()
+	paint.set_meta("base_paint",base)
+	paint.albedo_color=base if id==0 else base.lerp(Color(PAINT[id])*(.55+.45*base.v),.72)
+	paint.albedo_color.a=1.
+	return paint
+
 func stain(node,id):
 	for part in node.find_children("*","GeometryInstance3D",true,false):
-		var mat=part.material_override
-		if !(mat is StandardMaterial3D) or mat.emission_enabled or mat.metallic>.4: continue
-		var base=mat.get_meta("base_paint",mat.albedo_color)
-		if base.v<.16 or base.v>.92 or base.a<1.: continue
-		var paint=mat.duplicate()
-		paint.set_meta("base_paint",base)
-		paint.albedo_color=base if id==0 else base.lerp(Color(PAINT[id])*(.55+.45*base.v),.72)
-		paint.albedo_color.a=1.
-		part.material_override=paint
+		if part.material_override:
+			var paint=tinted(part.material_override,id)
+			if paint: part.material_override=paint
+		elif part is MeshInstance3D and part.mesh:
+			# Imported Blender models share a mesh. Override only this instance.
+			for surface in part.mesh.get_surface_count():
+				var paint=tinted(part.mesh.surface_get_material(surface),id)
+				if paint: part.set_surface_override_material(surface,paint if id!=0 else null)
+
 var reach=0.
 var point=Vector2.ZERO
 var reason=""
@@ -86,6 +96,10 @@ static func copy_model(g,id):
 		mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return pivot
 
+var online_origin=null
+static func packable(id):
+	return (id>=6 and id<10) or (id>=10004 and id<=10010) or id==BOARD or (id>=10014 and id<=10018)
+
 func occupied(s,id):
 	if id<6: return false
 	var table=id-6
@@ -103,8 +117,8 @@ func occupied(s,id):
 
 func begin(g,id=-1):
 	var peer=g.multiplayer.get_unique_id()
-	if !g.can_manage(4) or g.state.carrier==peer or g.state.trash_owner==peer:
-		g.message("Baurecht und freie Hände erforderlich")
+	if !(g.scanner_allowed() if g.has_method("scanner_allowed") else g.can_manage(4)) or g.state.carrier==peer or g.state.trash_owner==peer:
+		g.message("Scannerfreigabe und freie Hände erforderlich")
 		return
 	if id>=0 and id<6 and g.state.furniture[id]==-2: return
 	if occupied(g.state,id):
@@ -121,7 +135,7 @@ func begin(g,id=-1):
 	source=model(g,id)
 	saved_transform=source.transform
 	saved_visibility=source.visible
-	turns=posmod(roundi(source.rotation.y/(PI/2)),4) if source.visible or id>=FIX else (g.state.extra[id-10][2] if id>=10 else g.state.turns[id])
+	turns=posmod(roundi(source.rotation.y/(PI/2)),4) if source.visible or id>=FIX or (id>=6 and id<10) else (g.state.extra[id-10][2] if id>=10 else g.state.turns[id])
 	mini=copy_model(g,id)
 	grip=Node3D.new()
 	g.cam.add_child(grip)
@@ -202,7 +216,9 @@ static func extent_for(type,turn):
 		16: half=Vector2(1.19,.9)
 		17: half=Vector2(.49,.49)
 		19,20,21: half=Vector2(.91,.26)
-		22: half=Vector2(.83,.46)
+		22,26,27,28,29,30,31: half=Vector2(.83,.46)
+		32,34,35,36,37: half=Vector2(.75,.375)
+		33: half=Vector2(.375,.375)
 	return Vector2(half.y,half.x) if turn%2 else half
 
 func access_free(g,spot):
@@ -260,12 +276,13 @@ func validate(g):
 		for who in [g.pos]+g.poses.values().map(func(p):return p[0]):
 			if inside(point-who,patio): return "Jemand steht im Weg"
 		return ""
-	var upstairs=g.pos.x>90
+	var planner=g.pos if online_origin==null else online_origin
+	var upstairs=planner.x>90
 	if upstairs and (held<10 or held>=FIX): return "Oben nur Zusatzmöbel aus dem Wohnstudio"
-	if !upstairs and (g.pos.y>6 or g.pos.y< -4.7 or g.pos.x< -6 or g.pos.x>(12 if g.state.level else 6)):
+	if !upstairs and (planner.y>6 or planner.y< -4.7 or planner.x< -6 or planner.x>(12 if g.state.level else 6)):
 		return "Geh in den Gastraum"
 	var type=g.state.extra[held-10][0] if held>=10 and held<FIX else mini(6,held)
-	var small=type not in [6,15,16,17,19,20,21,22]
+	var small=type<32 and type not in [6,15,16,17,19,20,21,22,26,27,28,29,30,31]
 	var bounds=extent_for(type,turns)
 	if point.x-bounds.x< -2.45 and abs(point.y-2.85)<bounds.y+.64: return "Zugang zum Gäste-WC freihalten"
 	var front=Lounge.customer([type,point,turns])
@@ -308,7 +325,9 @@ func validate(g):
 	for j in 6:
 		if s.furniture[j]>=0 and inside(point-Shop.point(s,j),extent+Vector2.ONE*.16):
 			return "Erst die Deko umstellen"
-	for spot in [Vector2(-5.47,5.33),Vector2(5.46,5.33),Vector2(11.38,5.33),Vector2(-5.24,-.38),Vector2(5.48,-1.62)]:
+	for pot in g.city.pots:
+		if !pot.visible: continue
+		var spot=Vector2(pot.position.x,pot.position.z)
 		if inside(point-spot,extent+Vector2.ONE*.15): return "Pflanze im Weg"
 	return ""
 
@@ -364,6 +383,24 @@ func move_appliance(g):
 	else:
 		g.message("Gerät arbeitet oder Platz ist belegt")
 
+func snap_module(s,raw):
+	var kind=s.extra[held-10][0]
+	if kind<32: return raw
+	var half=extent_for(kind,turns)
+	var best=raw
+	var distance=.24
+	for k in s.extra.size():
+		var neighbour=s.extra[k]
+		if k==held-10 or neighbour[0]<32 or neighbour[1]==null: continue
+		var span2=half+extent_for(neighbour[0],neighbour[2])
+		for axis in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+			var edge=neighbour[1]+axis*span2
+			var miss=edge.distance_to(raw)
+			if miss<distance:
+				distance=miss
+				best=edge
+	return best
+
 func step(g):
 	var dir=Vector2(-sin(g.yaw),-cos(g.yaw))
 	if held<0:
@@ -406,6 +443,7 @@ func step(g):
 				if j<8 and !g.state.level: continue
 				if j>=8 and j<11 and !g.state.terrace: continue
 				if j<11 and !g.city.fixed_nodes.has(j): continue
+				if g.state.get("fixtures",{}).has(20000+FIX+j): continue
 				if j==12 and g.pitch<.15: continue
 				var anchor=g.city.b_center if j==19 else g.city.bar_center if j==11 else (Vector2(g.city.board_mount.position.x,g.city.board_mount.position.z) if j==12 else g.guests.TABLES[j])
 				var offset=anchor-g.pos
@@ -425,6 +463,7 @@ func step(g):
 					focus=FIX+j
 		if g.city.get("pots")!=null:
 			for k in g.city.pots.size():
+				if !g.city.pots[k].visible: continue
 				var p=g.city.pots[k].position
 				var offset=Vector2(p.x,p.z)-g.pos
 				var depth=offset.dot(dir)
@@ -436,6 +475,7 @@ func step(g):
 	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.0,3.65)
 	if reach!=0.: distance=reach
 	point=(g.pos+dir*distance).snapped(Vector2.ONE*.25)
+	if held>=10 and held<FIX: point=snap_module(g.state,point)
 	reason=validate(g)
 	ghost.position=Plan.world(point)+Vector3.UP*(2.88 if held==BOARD else 0.)
 	ghost.rotation.y=turns*PI/2
@@ -459,6 +499,7 @@ func place(g):
 	if !g.host:
 		submit(g,"place")
 		return
+	if packable(held): g.state.get("fixtures",{}).erase(20000+held)
 	if held>=FIX:
 		if !g.state.has("fixtures"): g.state.fixtures={}
 		if held==COUNTER and g.city.get("express_bar")!=null: g.state.fixtures[19]=[g.city.b_center,0]
@@ -513,6 +554,19 @@ func handle(g,e):
 			stain(ghost,finish_id)
 			stain(mini,finish_id)
 			g.message("Oberfläche: "+finish_name())
+		elif key==KEY_X and packable(held):
+			if occupied(g.state,held):
+				g.message("Platz belegt")
+				return true
+			if !g.host:
+				submit(g,"store")
+				return true
+			if !g.state.has("fixtures"): g.state.fixtures={}
+			g.state.fixtures[20000+held]=true
+			finish(g)
+			active=true
+			g.save()
+			g.message("Eingelagert   ·   M → Möbel versetzen")
 		elif key==KEY_X and !g.host and (held==RACK or (held>=10 and held<FIX)):
 			submit(g,"store")
 		elif key==KEY_X and held==RACK:
@@ -541,6 +595,11 @@ func handle(g,e):
 var last_extra=""
 func complete_showroom(s):
 	if s.get("showroom_complete",false): return
+	# Two short workshop islands keep the gallery landing and centre aisle free.
+	for kind in range(26,32):
+		if count(s,kind)>0: continue
+		var point2=Vector2([95.5,97.3,99.1,103.3,105.1,106.9][kind-26],.42)
+		s.extra.append([kind,point2,0,-1])
 	Plan.install_kitchen(s)
 	s.crew.fill(1)
 	s.cleaner=3
@@ -614,7 +673,12 @@ func count(s,type):
 		if entry[0]==type: n+=1
 	return n
 
-func buy(g,type):
+func buy_cart(g,items):
+	# Retail has already validated each model, limit and the full price.
+	for kind in items: buy(g,kind,true)
+	sync_extra(g)
+
+func buy(g,type,defer_sync=false):
 	var s=g.state
 	var n=count(s,type)
 	if type==14 and preload("res://ausbau/progress.gd").rank(s)<Lounge.LEVEL: return
@@ -628,6 +692,7 @@ func buy(g,type):
 				seat=j
 				break
 	s.extra.append([type,null,0,seat])
+	if defer_sync: return
 	sync_extra(g)
 	g.save()
 	g.screens.refresh()
