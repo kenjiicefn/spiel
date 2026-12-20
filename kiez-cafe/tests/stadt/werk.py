@@ -162,3 +162,37 @@ for i in range(4):
  for j in range(3):
   box(0,[.074,.08,.102,.07][i]-.012*j,[.096,.082,.075,.111][i],.066-.013*j,.005,.003,[c,white,white,red][i],0)
  save('ware'+str(i))
+# Upper level of the market, alternative milks, matcha and punnet.
+for i in [4,5]:
+ c=['BE6730','2D6272'][i-4]
+ box(0,.15,0,.165,.30,.156,white,.012)
+ box(0,.132,0,.167,.206,.158,c)
+ box(0,.303,0,.147,.014,.137,white)
+ rod((.029,.30,0),(.029,.328,0),.035,c)
+ for j in range(3):
+  box((j-1)*.025,.132,.083,.012,.082-.024*abs(j-1),.01,gold)
+  box(0,.207-j*.009,.083,.098-.015*j,.005,.006,white,0)
+ if i==5:
+  rod((0,.121,.09),(0,.121,.094),.046,white)
+  for s in [-1,1]:
+   box(.014*s,.12,.099,.022,.046,.006,'A46F4B')
+   b.context.object.rotation_euler.y=s*.42
+ save('ware'+str(i))
+for lo,hi,r,c in [(0,.25,.102,green),(.014,.028,.104,gold),(.231,.264,.106,gold),(.197,.202,.103,white),(.052,.057,.103,white)]:
+ rod((0,lo,0),(0,hi,0),r,c)
+rod((0,.13,.099),(0,.13,.106),.053,white)
+for s in [-1,1]:
+ box(.016*s,.131,.109,.019,.053,.008,'5B8037')
+ b.context.object.rotation_euler.y=s*.51
+save('ware6')
+box(0,.052,0,.214,.104,.157,'995031',.012)
+for z in [-.081,.081]:
+ for x in range(5):box((x-2)*.041,.067,z,.029,.114,.011,'CF9964')
+ box(0,.107,z,.225,.016,.018,white)
+ box(0,.064,z,.104,.058,.019,red)
+for j in range(3):
+ for k in range(4):
+  b.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.026,location=v(.05*(k-1.5),.126+.005*((j+k)%3),.05*(j-1)))
+  skin(b.context.object,['8B1639','AA2847','CC393C'][(k+j)%3])
+  box(.05*(k-1.5),.153+.005*((j+k)%3),.05*(j-1),.024,.005,.013,green)
+save('ware7')

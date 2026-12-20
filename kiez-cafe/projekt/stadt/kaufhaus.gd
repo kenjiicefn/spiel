@@ -1,5 +1,7 @@
 extends Node3D
 const Craft=preload("res://kern/crafts.gd")
+const Special=preload("res://spielsystem/winter.gd")
+const Deli=preload("res://stadt/feinkost.gd")
 const Stock=preload("res://spielsystem/sortiment.gd")
 const Studio=preload("res://ausbau/wohnstudio.gd")
 const Tag=preload("res://laden/arbeitsplatz.gd")
@@ -15,6 +17,7 @@ var basket
 var goods=[]
 var van
 var shutters=[]
+var hazard=[]
 var cashiers=[]
 var city
 var game
@@ -39,6 +42,7 @@ func build(c):
 	game=c.get_parent()
 	c.add_child(self)
 	for shop in 2: hall(shop)
+	Deli.build(self)
 	van=preload("res://stadt/markt/lieferwagen.scn").instantiate()
 	add_child(van)
 	van.rotation.y=PI
@@ -53,6 +57,13 @@ func build(c):
 		d.rod(Vector3(-.071,-.26,-side*.78),Vector3(-.071,.26,-side*.78),.037,GOLD)
 		d.finish()
 		shutters.append(hinge)
+		var flash=Node3D.new()
+		van.add_child(flash)
+		var lens=Craft.new(flash,true)
+		lens.box(Vector3(-2.81,2.486,side*.886),Vector3(.084,.082,.164),"ffa736",Vector3.ZERO,true)
+		lens.box(Vector3(2.746,.86,side*.827),Vector3(.038,.085,.174),"ffa736",Vector3.ZERO,true)
+		lens.finish()
+		hazard.append(flash)
 	basket=preload("res://stadt/markt/korb.scn").instantiate()
 	game.cam.add_child(basket)
 	basket.position=Vector3(.236,-.292,-.518)
@@ -67,7 +78,7 @@ func build(c):
 		a.box(Vector3(0,.137,0),Vector3(.121,.068,.121),["ab5231","284b43","c59542"][i%3])
 		a.finish()
 		var variants=[packet]
-		for k in 4:
+		for k in 8:
 			var pack=load("res://stadt/markt/ware%d.scn"%k).instantiate()
 			basket.add_child(pack)
 			pack.position=packet.position
@@ -186,6 +197,14 @@ func hall(shop):
 func clear(p):
 	var up=p.x>300
 	var x=p.x-(300 if up else 0)
+	if up and p.y<0:
+		if p.y< -29.49 or p.y> -20.41 or x<16.45 or x>29.56: return false
+		if x<18.36 and p.y> -28.02: return false
+		for r in obstacles:
+			if r.has_point(p): return false
+		return true
+	if !up and x<18. and x>16.28 and p.y< -20.34:
+		if x<16.53 or x>17.62 or p.y< -27.82: return false
 	if up and (p.y<23.33 or p.y>33.66): return false
 	for centre in CENTRES:
 		var dx=x-centre
@@ -202,6 +221,12 @@ func clear(p):
 
 func walk(p,d):
 	var q=p+d
+	if p.x>=16.53 and p.x<=17.62 and p.y>=-27.7 and q.y< -27.7:
+		return Vector2(clampf(q.x,16.53,17.62)+300,q.y)
+	if p.x>=316.53 and p.x<=317.62 and p.y< -27.7 and q.y>=-27.7:
+		return Vector2(clampf(q.x-300,16.53,17.62),q.y)
+	if p.x>=316.53 and p.x<=317.62 and q.x>=316.53 and q.x<=317.62 and q.y>=-28.03 and q.y< -27.7:
+		return q
 	for x in CENTRES:
 		if p.x>x-4.3 and p.x<x-2.78 and p.y<32 and q.y>=32:
 			q.x+=300
@@ -219,9 +244,11 @@ func reset():
 	basket.hide()
 
 func title(key):
+	if key>=104: return "10 × "+Special.ING[key-100]
 	return ["8 × Bohnen","6 × Milch","10 × Teig","8 × Käse"][key-100] if key>=100 else game.build.title(key)
 
 func cost(key):
+	if key>=104: return Special.SUPPLY[key-100]
 	return Stock.COSTS[key-97] if key>=100 else game.build.price(key)
 
 func total(items):
@@ -232,20 +259,23 @@ func total(items):
 func checkout(peer,pos,items):
 	if !game.host or !game.can_manage(1) or !game.allowed_role(peer,1): return "Einkaufsrecht fehlt"
 	if items.is_empty() or items.size()>12: return "Korb prüfen"
-	var food=pos.distance_to(Vector2(24,-28.41))<=2.25
+	var food=pos.distance_to(Vector2(24,-28.41))<=2.25 or pos.distance_to(Deli.TILL)<=2.25
 	var shop=-1
 	for j in 2:
 		if pos.distance_to(tills[j])<=2.25: shop=j
 	if !food and shop<0: return "Zur Kasse gehen"
 	var s=game.state
 	var units=[0,0,0,0]
+	var special=[0,0,0,0]
 	var b=game.build
 	if b.active: return "Baumodus beenden"
 	for key in items:
 		if typeof(key)!=TYPE_INT: return "Artikel ungültig"
 		if food:
-			if key<100 or key>103: return "Möbel im Fachmarkt bezahlen"
-			for j in 4: units[j]+=Stock.BUNDLES[key-97][j]
+			if key<100 or key>107: return "Möbel im Fachmarkt bezahlen"
+			if key>=104: special[key-104]+=10
+			else:
+				for j in 4: units[j]+=Stock.BUNDLES[key-97][j]
 		else:
 			if key not in SHOP[shop] or key>=7+Studio.ITEMS.size(): return "Artikel im anderen Laden bezahlen"
 			if key==14 and game.Progress.rank(s)<game.Lounge.LEVEL: return "Terminal erst ab Level 30"
@@ -254,8 +284,12 @@ func checkout(peer,pos,items):
 	if s.money<price: return "Zu wenig Guthaben"
 	if food:
 		if !game.biz.fits(s,units): return "Zu wenig Lagerplatz"
+		for j in 4:
+			if special[j]>Special.space(s,j+4): return "Lager voll · "+Special.ING[j+4]
 		game.biz.charge(s,price)
 		game.biz.add_stock(s,units)
+		for j in 4:
+			if special[j]>0: Special.add(s,j+4,special[j])
 	else:
 		for key in items: b.buy(game,key)
 	game.save()
@@ -295,6 +329,7 @@ func update(dt):
 	var eta=s.get("courier_until",-100.)-s.time-9.
 	van.visible=eta<12. and eta> -9. and s.get("cargo",[]).reduce(func(n,v): return n+v,0)>=20
 	if van.visible:
+		for light in hazard: light.visible=fmod(s.time,.82)<.39
 		var off=maxf(0.,eta-5.4)
 		var away=maxf(0.,-eta-5.2)
 		van.position=Vector3(-8.66+off*off*1.41-away*away*3.65,0,11.06+2.28*smoothstep(0.,2.8,off+away))
@@ -314,8 +349,8 @@ func update(dt):
 	var p=game.pos
 	var dir=Vector2(-sin(game.yaw),-cos(game.yaw))
 	var best=.72
-	for j in 3:
-		var spot=tills[j] if j<2 else Vector2(24,-28.41)
+	for j in 4:
+		var spot=tills[j] if j<2 else (Deli.TILL if j==3 else Vector2(24,-28.41))
 		var d=spot-p
 		if d.length()<2.14 and d.normalized().dot(dir)>.66 and !cart.is_empty(): counter=j
 	for item in displays:

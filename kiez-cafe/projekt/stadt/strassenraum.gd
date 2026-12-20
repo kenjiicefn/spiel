@@ -55,6 +55,7 @@ func city():
 			if x in [20, 28]: continue
 			var z = 14 + side * 5
 			if side>0 and x in [12,36]: x-=3
+			if side<0 and x==-4: x=-7
 			tree(x, z)
 			if i % 2 == 0 and x + 2 not in [-28, -6, 14, 34]:
 				streetlight(x + 2, z)
@@ -405,7 +406,7 @@ func _process(_dt):
 			var extra=roundf(((period-24.)*6.2+125.44)/124.)*124.-125.44
 			distance=-transit.bus.position.x+15.5-s*7+extra*progress
 			lane=13.45
-		elif s<0 and transit.is_visible_in_tree(): lane=13.45
+		elif s<0 and (transit.is_visible_in_tree() or (retail!=null and retail.van.visible)): lane=13.45
 		for axle in wheels[i]: axle.rotation.z = -distance/(.35*cars[i].scale.x)
 		cars[i].position = Vector3(wrapf(distance + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, lane)
 
