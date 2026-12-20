@@ -47,7 +47,7 @@
    "head_sha": "08a93a00a31fe6fb8a9ef1dc4d3564f72e3ab6b3",
    "display_title": "Möbelscanner für Anbau, Terrasse, Theke, Lager und TV mit neuen Dekor…",
    "created_at": "2026-12-20T15:36:09Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "be2b0cfd411b7125b46a3cb196321d40c632e1a5",
    "display_title": "Erster Upgrade-Auftrag, Freischalthilfen, Möbelplan und maximal drei Tassen",
    "created_at": "2026-12-20T15:36:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,12 +75,20 @@
    "head_sha": "be2b0cfd411b7125b46a3cb196321d40c632e1a5",
    "display_title": "Erster Upgrade-Auftrag, Freischalthilfen, Möbelplan und maximal drei …",
    "created_at": "2026-12-20T15:36:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.46",
+   "combined": true,
+   "file": {
+    "id": 17373627467,
+    "size_in_bytes": 45550993,
+    "expires_at": "2027-01-19T15:37:12Z",
+    "created_at": "2026-12-20T15:37:15Z"
+   }
   },
   {
    "id": 50644778530,
@@ -89,12 +97,42 @@
    "head_sha": "29fa598f074ef9315e0750e4017c5e2ac7ea6320",
    "display_title": "Versetzbare Theke, Menü-TV, Regallager und Tischgruppen mit 3D-Auslage",
    "created_at": "2026-12-20T15:36:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.45",
+   "combined": true,
+   "file": {
+    "id": 17373577309,
+    "size_in_bytes": 45550994,
+    "expires_at": "2027-01-19T15:37:09Z",
+    "created_at": "2026-12-20T15:37:13Z"
+   }
+  },
+  {
+   "id": 50644778530,
+   "run_number": 450,
+   "head_branch": "team/laden",
+   "head_sha": "29fa598f074ef9315e0750e4017c5e2ac7ea6320",
+   "display_title": "Versetzbare Theke, Menü-TV, Regallager und Tischgruppen mit 3D-Auslage",
+   "created_at": "2026-12-20T15:36:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.45",
+   "combined": false,
+   "file": {
+    "id": 17373103436,
+    "size_in_bytes": 45540148,
+    "expires_at": "2027-01-19T15:36:46Z",
+    "created_at": "2026-12-20T15:36:49Z"
+   }
   },
   {
    "id": 50644772078,
@@ -701,43 +739,7 @@
     "expires_at": "2027-01-19T15:25:50Z",
     "created_at": "2026-12-20T15:25:54Z"
    }
-  },
-  {
-   "id": 50643559242,
-   "run_number": 430,
-   "head_branch": "team/npc",
-   "head_sha": "20d7c29708075708b42963e02d49626dd4c17dc4",
-   "display_title": "Sicherheitsdienst mit Funkgerät, Abzeichen und Reaktion bei Vorfällen",
-   "created_at": "2026-12-20T15:24:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.25",
-   "combined": true,
-   "file": {
-    "id": 17372793838,
-    "size_in_bytes": 45535853,
-    "expires_at": "2027-01-19T15:26:01Z",
-    "created_at": "2026-12-20T15:26:05Z"
-   }
-  },
-  {
-   "id": 50643529850,
-   "run_number": 429,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b58aea6094a6bd3ae112ddd5b2c6cb21933c75aa",
-   "display_title": "Merge pull request #117 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T15:24:41Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797780988094
+ "at": 1797781047674
 }
