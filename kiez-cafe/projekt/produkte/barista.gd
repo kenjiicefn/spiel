@@ -74,6 +74,11 @@ func group(p):
 	var face=QuadMesh.new()
 	face.size=Vector2.ONE*.055
 	part(face,panel+Vector3(0,0,.0122),preload("res://ware/dial.png"))
+	# Needle and hub sit in front of the printed scale.
+	var pointer=preload("res://kern/crafts.gd").new(root)
+	var pivot=panel+Vector3(0,0,.0135)
+	pointer.rod(pivot,pivot+Vector3(.014,.019,0),.002,"b93f23")
+	pointer.ball(pivot,Vector3.ONE*.005,"252b2a")
 	for s in [-1,1]:
 		for i in 2:
 			var key=panel+Vector3(s*(.082+i*.05),0,0)
