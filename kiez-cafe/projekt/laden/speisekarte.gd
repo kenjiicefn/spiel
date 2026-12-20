@@ -117,35 +117,65 @@ func update(s,b,food):
 		fit(trio[1],food[id],.602 if current else 1.53,.1 if current else .126)
 		fit(trio[2],"%d €"%b.income(s,id),.247 if current else .38,.097 if current else .123)
 
+var mastery_labels=[]
+var xp_bar
+var suggestion
 func talent_board(city):
 	var node=Node3D.new()
 	city.add_child(node)
 	node.position=Vector3(-5.747,2.1,-2.8)
 	node.rotation.y=PI/2
 	var a=CRAFT.new(node,true)
-	FORM.new(node).casing(Vector3.ZERO,Vector3(1.31,1.73,.064),.031,"143831",.1)
-	var title=label(node,Vector3(-.525,.672,.045),.092,GOLD)
-	title.text="T A L E N T E"
-	level_text=label(node,Vector3(-.522,.508,.045),.066,CREAM)
+	var form=FORM.new(node)
+	var stats=preload("res://ausbau/progress.gd")
+	form.casing(Vector3.ZERO,Vector3(1.31,1.73,.064),.031,"ba8951",.76)
+	form.casing(Vector3(0,0,.033),Vector3(1.276,1.692,.036),.017,"15272b",.3)
+	form.casing(Vector3(0,0,.052),Vector3(1.205,1.608,.012),.005,"123932",.09)
+	for side in [-1,1]:
+		for y in [-.816,.816]:
+			var screw=Vector3(side*.615,y,.052)
+			a.shape("tube",screw,Vector3(.022,.007,.022),GOLD,Vector3(PI/2,0,0))
+			a.box(screw+Vector3.BACK*.004,Vector3(.014,.003,.001),"614826",Vector3(0,0,.6))
+		a.box(Vector3(.621*side,0,.053),Vector3(.004,1.4,.002),"87ffcc",Vector3.ZERO,true)
+	label(node,Vector3(-.53,.695,.065),.075,GOLD).text="T A L E N T E"
+	label(node,Vector3(.54,.693,.065),.045,CREAM,HORIZONTAL_ALIGNMENT_RIGHT).text="KIEZ    /    01"
+	level_text=label(node,Vector3(-.53,.566,.065),.056,CREAM)
+	a.box(Vector3(0,.485,.063),Vector3(1.06,.018,.004),"456059")
+	xp_bar=CRAFT.new(node).box(Vector3(0,.485,.067),Vector3(1,.018,.003),"74efba",Vector3.ZERO,true)
 	for j in 4:
-		var y=.294-j*.221
-		var l=label(node,Vector3(-.52,y,.046),.076,CREAM)
-		l.text=preload("res://ausbau/progress.gd").PATHS[j]
+		var y=.354-j*.183
+		label(node,Vector3(-.53,y,.066),.064,CREAM).text=stats.PATHS[j]
 		for k in 3:
-			var p=Vector3(.174+.142*k,y,.053)
-			a.shape("tube",p,Vector3(.099,.017,.099),"63543e",Vector3(PI/2,0,0))
-			var dot=label(node,p+Vector3.BACK*.015,.081,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+			var p=Vector3(.015+.119*k,y,.065)
+			a.shape("tube",p,Vector3(.081,.012,.081),"52716a",Vector3(PI/2,0,0))
+			var dot=label(node,p+Vector3.BACK*.01,.069,"87ffcc",HORIZONTAL_ALIGNMENT_CENTER)
 			dot.text="●"
 			talents.append(dot)
-	for y in [.412,-.526]: a.box(Vector3(0,y,.046),Vector3(1.05,.007,.008),GOLD)
-	label(node,Vector3(-.52,-.665,.046),.06,GOLD).text="E    /    Punkte verteilen"
+		mastery_labels.append(label(node,Vector3(.536,y,.065),.051,GOLD,HORIZONTAL_ALIGNMENT_RIGHT))
+		a.box(Vector3(0,y-.089,.064),Vector3(1.06,.003,.002),"47645a")
+	suggestion=label(node,Vector3(-.53,-.431,.065),.052,"87ffcc")
+	form.casing(Vector3(0,-.651,.066),Vector3(1.07,.154,.021),.01,"26534c",.15)
+	label(node,Vector3(0,-.651,.082),.055,CREAM,HORIZONTAL_ALIGNMENT_CENTER).text="Klick  /  E     ·     Talente öffnen"
 	a.finish()
 
 func progress(s):
 	var stats=preload("res://ausbau/progress.gd")
-	var line="Level %d    /    %d Punkte"%[stats.rank(s),stats.points(s)]
+	var free=stats.points(s)
+	var line="Level %d    /    %d Punkte"%[stats.rank(s),free]
 	if level_text.text!=line: level_text.text=line
+	var width=1.06*stats.fraction(s)
+	xp_bar.visible=width>0
+	xp_bar.scale.x=maxf(.001,width)
+	xp_bar.position.x=(width-1.06)*.5
 	for i in talents.size(): talents[i].visible=s.skills[i]>0
+	for j in 4: mastery_labels[j].text="%d / %d"%[s.skills[12+j],stats.MASTER[j][2]]
+	var hint="Alle Talente gemeistert"
+	for i in 16:
+		if stats.ready(s,i):
+			var data=stats.NODES[i] if i<12 else stats.MASTER[i-12]
+			hint=("Verfügbar   ·   " if free>0 else "Nächstes Ziel   ·   ")+data[0]
+			break
+	suggestion.text=hint
 
 func visible_names():
 	var result=[]
