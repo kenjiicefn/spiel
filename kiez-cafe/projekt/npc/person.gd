@@ -131,26 +131,43 @@ func sit(amount):
 
 const Lounge=preload("res://spielsystem/lounge.gd")
 var bite
+var takeaway
 func interact(s,i,guests):
 	if bite: bite.hide()
-	fabric.set_shader_parameter("reach",Vector4.ZERO)
+	if takeaway: takeaway.hide()
+	pose_hand(Vector4.ZERO)
 	var slot=posmod(i-(s.sold+s.get("lost",0)),12)
 	var age=s.time-s.arrive-slot
 	var restless=s.open and slot==0 and age>3 and s.waiting>24.
 	fabric.set_shader_parameter("impatience",clampf((s.waiting-24.)/24.,0.,1.) if restless else 0.)
 	if restless:
 		var check_watch=smoothstep(.35,.8,sin(age*1.64))
-		fabric.set_shader_parameter("reach",Vector4(.04,1.15,.29,check_watch))
+		pose_hand(Vector4(.04,1.15,.29,check_watch))
 	if s.open and slot<4 and age>=0. and age<2.16:
 		var id=Lounge.item(s,slot)
 		if id>=0 and !Lounge.active(s,slot).is_empty():
 			var group=0 if id in [0,1,16,17] else (2 if id in [12,13] else (3 if id in [3,18,19] else 1))
 			var xy=Vector2(.2-.238*(group%2),1.58-.188*int(group/2)) if age<.72 else Vector2(.195,1.143)
 			var tap=sin(PI*fmod(age,.72)/.72)
-			fabric.set_shader_parameter("reach",Vector4(xy.x/scale.x,xy.y/scale.y,.72,smoothstep(0.,.75,tap)))
+			pose_hand(Vector4(xy.x/scale.x,xy.y/scale.y,.72,smoothstep(0.,.75,tap)))
 			return
 	var visit=s.visits[i]
-	if seated<.99 or visit.is_empty() or visit[1]<0: return
+	if visit.is_empty(): return
+	var elapsed=s.time-visit[0]
+	if elapsed>=0 and elapsed<(9. if visit[1]>=0 else 6.):
+		if !takeaway or takeaway.get_meta("dish")!=visit[2]:
+			if takeaway: takeaway.queue_free()
+			takeaway=guests.designs[visit[2]].duplicate(0)
+			takeaway.set_meta("dish",visit[2])
+			get_child(0).add_child(takeaway)
+		takeaway.show()
+		var grip=Vector3(.194,.997+.012*sin(phase),.397)
+		if visit[1]>=0:
+			grip=grip.lerp(to_local(guests.dishes[visit[1]].global_position),smoothstep(8.48,9.,elapsed))
+		takeaway.position=grip
+		pose_hand(Vector4(grip.x,grip.y-.025,grip.z-.046,1.))
+		return
+	if seated<.99 or visit[1]<0: return
 	age=guests.visit_clock(s.time-visit[0],visit[1])-9.
 	if age<0. or age>=11.5: return
 	var meal=guests.meals[visit[1]]
@@ -164,7 +181,7 @@ func interact(s,i,guests):
 			var dx=.063*sin(phase_time*3.) if keys else .12*pingpong(phase_time*.87,1.)-.06
 			var hand_pos=to_local(prop.to_global(Vector3(dx,.055+.017*sin(phase_time*23.) if keys else .084,-.062)))
 			var blend=smoothstep(.0,.54,phase_time)*(1.-smoothstep(3.21,3.8,phase_time))
-			fabric.set_shader_parameter("reach",Vector4(hand_pos.x,hand_pos.y,hand_pos.z,blend))
+			pose_hand(Vector4(hand_pos.x,hand_pos.y,hand_pos.z,blend))
 			return
 	var t=fmod(age,3.8)
 	var lift=smoothstep(.6,1.48,t)*(1.-smoothstep(2.,2.94,t))
@@ -192,4 +209,28 @@ func interact(s,i,guests):
 		bite.position=start.lerp(end,lift)
 		bite.scale=Vector3.ONE*(1.-.94*smoothstep(1.48,1.78,t))
 	var hand=start.lerp(end,lift)
-	fabric.set_shader_parameter("reach",Vector4(hand.x,hand.y,hand.z,smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))))
+	pose_hand(Vector4(hand.x,hand.y,hand.z,smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))))
+
+# A curved palm, thumb and individually bent fingertips follow the IK grip.
+var grip_mesh
+func pose_hand(target):
+	fabric.set_shader_parameter("reach",target)
+	if target.w<.76:
+		if grip_mesh: grip_mesh.hide()
+		return
+	if !grip_mesh:
+		grip_mesh=Node3D.new()
+		get_child(0).add_child(grip_mesh)
+		var a=preload("res://kern/crafts.gd").new(grip_mesh,true)
+		var color=fabric.get_shader_parameter("skin")
+		a.ball(Vector3.ZERO,Vector3(.087,.054,.096),color)
+		a.ball(Vector3(-.044,.015,.017),Vector3(.029,.031,.072),color)
+		for j in 4:
+			var start=Vector3((j-1.5)*.019,0,.026)
+			var knuckle=start+Vector3(.001,.006,[.04,.046,.042,.032][j])
+			a.rod(start,knuckle,.019,color)
+			a.ball(knuckle,Vector3.ONE*.02,color)
+			a.rod(knuckle,knuckle+Vector3(0,.022,.012),.016,color)
+		a.finish()
+	grip_mesh.show()
+	grip_mesh.position=Vector3(target.x,target.y,target.z)

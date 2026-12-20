@@ -5,6 +5,7 @@ var angles=[0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.]
 const Leisure=preload("res://npc/tischzeit.gd")
 var cards=[]
 var dishes = []
+var remains=[]
 var meals=[]
 var designs=[]
 var stools = []
@@ -16,10 +17,10 @@ func setup(city):
 	city.add_child(library)
 	for id in 20:
 		var template=preload("res://produkte/teller.gd").make(id)
-		if id in [0,1,16,17]:
+		if template.get_child_count()>1:
 			# Keep the porcelain saucer on the table.
 			var vessel=Node3D.new()
-			vessel.name="Vessel"
+			vessel.name="Vessel" if id in [0,1,16,17] else "Portion"
 			template.add_child(vessel)
 			for part in template.get_children().slice(1,-1):
 				part.reparent(vessel,false)
@@ -34,15 +35,27 @@ func setup(city):
 		cards.append(Leisure.make(city,cards.size()))
 		dishes.append(n)
 		meals.append(null)
-		var c = preload("res://kern/crafts.gd").new(n, true)
-		if p.is_finite(): n.position = Vector3(p.x, 0.785, p.y - 0.29)
-		c.shape("tube", Vector3.ZERO, Vector3(0.228, 0.016, 0.228), "f8edd9")
-		c.shape("pot", Vector3(0, 0.067, 0), Vector3(0.138, 0.124, 0.138), "f5ead3", Vector3(PI, 0, 0))
-		c.shape("tube", Vector3(0, 0.132, 0), Vector3(0.113, 0.007, 0.113), "834626")
-		c.box(Vector3(0.11, 0.017, 0.024), Vector3(0.014, 0.011, 0.16), "958e81")
-		for i in 6:
-			c.ball(Vector3(0.14 * cos(i * 2.35), 0.014, 0.125 * sin(i * 2.35)), Vector3(0.022, 0.016, 0.018), "965623")
-		c.finish()
+		var variants=[]
+		for kind in 3:
+			var used=Node3D.new()
+			n.add_child(used)
+			var m=preload("res://produkte/barista.gd").new(used)
+			var c=preload("res://kern/crafts.gd").new(used,true)
+			m.turn(Vector3.ZERO,[[0,0],[69,0],[114,14],[115,17],[109,18],[77,10],[0,10]],"f8edd9")
+			if kind==1:
+				m.cup(Vector3.UP*.011)
+				c.shape("tube",Vector3.UP*.034,Vector3(.072,.003,.072),"603718")
+			elif kind==2:
+				m.turn(Vector3.UP*.011,[[0,0],[36,0],[38,6],[24,22],[49,154],[46,155],[21,23],[0,16]],"b2d1ca",.28)
+				c.rod(Vector3(0,.034,0),Vector3(-.052,.215,0),.007,"984938")
+			else:
+				for k in 9:
+					c.ball(Vector3(.065*cos(k*2.35),.014,.054*sin(k*2.35)),Vector3(.009,.006,.007),"965623")
+				c.box(Vector3(.072,.019,.004),Vector3(.011,.006,.142),"abb4b2")
+				for k in 4: c.box(Vector3(.062+k*.006,.019,-.084),Vector3(.003,.004,.037),"abb4b2")
+			c.finish()
+			variants.append(used)
+		remains.append(variants)
 		n.visible = false
 func record(s,item,origin=Vector2.ZERO):
 	var seated_at=s.time+(3.8 if origin!=Vector2.ZERO else 0.)
@@ -56,6 +69,8 @@ func record(s,item,origin=Vector2.ZERO):
 		if s.tables[j] < 0:
 			seat = j
 			s.tables[j] = seated_at
+			if !s.has("table_orders"): s.table_orders={}
+			s.table_orders[j]=[seated_at,item]
 			break
 	s.visits[index] = [seated_at, seat, item]
 	# Keep the departure route stable if the table is moved after cleaning.
@@ -69,6 +84,7 @@ func tip(s):
 func clean(s, j):
 	if s.tables[j] < 0 or s.time - s.tables[j] < 23.0: return "Dieser Tisch ist noch nicht frei"
 	s.tables[j] = -1.0
+	s.get("table_orders",{}).erase(j)
 	s.sales += tip(s)
 	s.money += tip(s)
 	s.cleared += 1
@@ -86,11 +102,18 @@ func update_dishes(s):
 		var used=s.tables[j]>=0
 		dishes[j].visible=used and age>=21.
 		var item=-1
-		if used and age>=9. and age<21.:
+		var ticket=s.get("table_orders",{}).get(j,[])
+		if used and ticket.size()==2 and ticket[0]==s.tables[j]:
+			item=ticket[1]
+		elif used and age>=9.:
 			for visit in s.visits:
 				if !visit.is_empty() and visit[1]==j and visit[0]==s.tables[j]:
 					item=visit[2]
 					break
+		if dishes[j].visible:
+			var kind=1 if item in [0,1] else (2 if item in [16,17] else 0)
+			for k in 3: remains[j][k].visible=k==kind
+		if age<9. or age>=21.: item=-1
 		Leisure.sync(cards[j],self,j,s,item>=0)
 		if meals[j] and meals[j].get_meta("id")!=item:
 			meals[j].queue_free()
@@ -102,6 +125,14 @@ func update_dishes(s):
 			dishes[j].get_parent().add_child(meals[j])
 		meals[j].position=dishes[j].position
 		if item in [0,1,16,17]: meals[j].get_node("Vessel").transform=Transform3D.IDENTITY
+		else:
+			var portion=meals[j].get_node("Portion")
+			var t=age-9.
+			# One bite, a reading break, then finish the serving.
+			var left=1.-.44*smoothstep(.57,.84,t)-.56*smoothstep(8.17,8.44,t)
+			portion.visible=left>.001
+			portion.scale=Vector3(maxf(.01,left),1.,.72+.28*left)
+			portion.position.x=-.048*(1.-left)
 		meals[j].rotation.y=angles[j]
 func chair(j):
 	return TABLES[j] - Vector2(0, 0.766).rotated(-angles[j])
