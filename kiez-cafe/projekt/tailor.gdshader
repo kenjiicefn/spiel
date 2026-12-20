@@ -8,6 +8,7 @@ uniform vec2 stride;
 uniform float seated;
 uniform float impatience;
 uniform vec4 reach;
+uniform bool grip_tool=false;
 uniform float shoulder_height = 1.33;
 varying vec3 local;
 void vertex(){
@@ -35,7 +36,7 @@ void vertex(){
  float leg=(1.-arm)*(1.-smoothstep(.68,.92,VERTEX.y));
  // Keep hands on the arm swing, including when a guest sits down.
  float wrist=arm*(1.-smoothstep(.79,.96,local.y));
- VERTEX.x+=side*wrist*.012*stride.y;
+ VERTEX.x+=side*wrist*(.034+.009*stride.y);
  VERTEX.y+=wrist*.039*abs(swing);
  VERTEX.z+=.021*side*stride.x*smoothstep(.95,1.22,local.y)*(1.-smoothstep(1.34,1.47,local.y));
  // The stance foot travels backwards at a steady speed. The other
@@ -58,24 +59,36 @@ void vertex(){
  // Bend the two arm segments around the elbow, preserving sleeve thickness.
  if (reach.w>0. && arm>.5 && side>0.) {
   float h=shoulder_height;
-  float t=clamp((h-local.y)/(.36*h),0.,1.);
+  // Stop bending at the palm so fingers rotate as one piece.
+  vec3 palm=h<1.28?vec3(.195,.784,.061):vec3(.224,.846,.106);
+  float t=clamp((h-local.y)/(h-palm.y),0.,1.);
   vec3 shoulder=vec3(.18*h,h,0.);
   vec3 axis=reach.xyz-shoulder;
   // Keep the elbow below the grip. Rotate each cross section instead of
   // shearing the forearm flat when it reaches forward.
   vec3 normal_axis=axis/max(.0001,length(axis));
-  vec3 pole=vec3(.55,-1.,-.24);
+  vec3 pole=vec3(.35,-1.,-.63);
   vec3 bend_dir=normalize(pole-normal_axis*dot(pole,normal_axis)+vec3(.0001,0.,0.));
   vec3 elbow=shoulder+.5*axis+bend_dir*sqrt(max(.001,.071*h*h-.25*dot(axis,axis)));
   float fore=max(0.,2.*t-1.);
   vec3 center=mix(mix(shoulder,elbow,min(1.,2.*t)),reach.xyz,fore);
-  vec3 rest=shoulder+vec3(.014*sin(3.14*t)-.023*fore,-.36*h*t,.025*t+.078*fore);
-  if(h<1.28) rest-=vec3(.024*t,0.,.062*t);
+  vec3 rest=mix(shoulder,palm,t);
+  rest.x+=.028*sin(3.14159*t);
   vec3 along=normalize(mix(elbow-shoulder,reach.xyz-elbow,smoothstep(.39,.61,t)));
-  vec3 right=normalize(cross(vec3(0.,0.,1.),along)+vec3(.0001,0.,0.));
+  // Project the lateral axis instead of rolling over at horizontal reaches.
+  vec3 lateral=vec3(1.,0.,0.);
+  if(abs(along.x)>.995) lateral=vec3(0.,0.,1.);
+  vec3 right=normalize(lateral-along*dot(lateral,along));
   mat3 frame=mat3(right,-along,cross(right,-along));
   float weight=reach.w*smoothstep(0.,.16,t);
-  VERTEX=mix(VERTEX,center+frame*(local-rest),weight);
+  vec3 offset=local-rest;
+  if(grip_tool){
+   // Fold fingertips around the inside of the handle.
+   float curl=smoothstep(.018,.096,-offset.y);
+   offset.x-=.056*curl;
+   offset.y+=.045*curl*curl;
+  }
+  VERTEX=mix(VERTEX,center+frame*offset,weight);
   NORMAL=normalize(mix(NORMAL,frame*NORMAL,weight));
  }
 }

@@ -34,7 +34,10 @@ static func reachable(g,origin,seat):
 	if distance>2.: return false
 	var steps=maxi(1,ceili(distance/.08))
 	for i in range(1,steps):
-		if !g.city.allowed(origin.lerp(seat,float(i)/steps),.99): return false
+		var point=origin.lerp(seat,float(i)/steps)
+		if seat.x>90. and seat.y< -10. and g.city.wing.salon.has_method("seat_path"):
+			if !g.city.wing.gallery.visible or !g.city.wing.salon.seat_path(point,seat): return false
+		elif !g.city.allowed(point,.99): return false
 	return true
 
 static func focus(g,aim,best):

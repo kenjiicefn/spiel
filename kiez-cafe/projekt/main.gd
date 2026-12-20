@@ -91,7 +91,10 @@ func jump_step(dt):
 			var upper=Ausbau.Stairs.height(pos)
 			pos.x-=100.
 			jump_height+=upper-Ausbau.Stairs.height(pos)
-	if jump_height<=support_height and jump_speed<=0: return
+	if jump_height<=support_height and jump_speed<=0:
+		jump_height=support_height
+		jump_speed=0.
+		return
 	jump_height+=jump_speed*dt-10.*dt*dt
 	jump_speed-=20.*dt
 	if jump_height<=support_height:
@@ -404,7 +407,7 @@ func welcome(data):
 @rpc("any_peer", "unreliable_ordered")
 func move_player(p: Vector2, a: float, height:float=0.):
 	if host and p.is_finite() and is_finite(a) and is_finite(height):
-		poses[multiplayer.get_remote_sender_id()] = [p, a,clampf(height,0.,5.6 if Ausbau.Stairs.inside(p) else 1.1)]
+		poses[multiplayer.get_remote_sender_id()] = [p, a,clampf(height,0.,5.6 if Ausbau.Stairs.inside(p) else 1.95)]
 # Reliable ENet channel for compressed state, independent of movement.
 @rpc("authority","call_remote","reliable",1)
 func snapshot(packet:PackedByteArray,size:int):
@@ -522,7 +525,7 @@ func _input(e):
 			return
 		if e.keycode==KEY_SPACE and seat_camera==null:
 			if jump_height==support_height and jump_speed==0:
-				jump_speed=sqrt(40.*(.99-support_height))
+				jump_speed=sqrt(40.*.99)
 			return
 	if page=="" and !lesson.active and e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode==KEY_P and screens.has_method("break_menu"):

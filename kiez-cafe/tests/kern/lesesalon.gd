@@ -20,6 +20,23 @@ func run():
 	assert(!c.allowed(Vector2(104,-9.5)))
 	assert(c.allowed(Vector2(101,-9.5)))
 	assert(g.Seating.seats(g).has("salon1"))
+	if c.wing.salon.has_method("seat_path"):
+		for side in [-1,1]:
+			var key="salon%d"%side
+			var seat=g.Seating.seats(g)[key][0]
+			g.pos=seat+Vector2(0,.7)
+			assert(c.allowed(g.pos) and !c.allowed(seat))
+			assert(c.allowed(Vector2(100.+3.*side,-11.1)))
+			assert(!g.Seating.reachable(g,Vector2(seat.x,-12.8),seat))
+			g.yaw=0.
+			g._process(.016)
+			assert(g.target==-2 and g.seat_focus==key)
+			g.toggle_seat(key)
+			g._process(.016)
+			assert(g.seat_camera!=null)
+			g.toggle_seat("")
+			g._process(.016)
+			assert(g.seat_camera==null)
 	for spot in [[Vector2(1.7,-7.2),PI/2,-6],[Vector2(95.69,-8.31),PI,-5]]:
 		g.pos=spot[0]
 		g.yaw=spot[1]
