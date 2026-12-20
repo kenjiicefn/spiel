@@ -47,12 +47,20 @@
    "head_sha": "16d4c64cbbc40361da38f488abff2027129b514f",
    "display_title": "Marktpass, Werkzeugwand, Rösterei und schlankerer Einkaufskorb",
    "created_at": "2026-12-20T22:46:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.303",
+   "combined": true,
+   "file": {
+    "id": 17392101488,
+    "size_in_bytes": 68322100,
+    "expires_at": "2027-01-19T22:47:50Z",
+    "created_at": "2026-12-20T22:47:53Z"
+   }
   },
   {
    "id": 50689812210,
@@ -711,5 +719,5 @@
    }
   }
  ],
- "at": 1797806840560
+ "at": 1797806888645
 }
