@@ -33,7 +33,7 @@
    "head_sha": "b37d10526ba2815bc7f6e4752a400ba3edbe0614",
    "display_title": "Merge pull request #72 from kenjiicefn/team/laden",
    "created_at": "2026-12-20T11:31:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -159,12 +159,19 @@
    "head_sha": "9c3ab5410c79fa9bc9ba09893572ac090a1049c3",
    "display_title": "Büro · Betriebsleitung, Rechte, Tagesbilanz und Geduld",
    "created_at": "2026-12-20T11:30:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17362539320,
+    "size_in_bytes": 45447418,
+    "expires_at": "2027-01-19T11:31:38Z",
+    "created_at": "2026-12-20T11:31:43Z"
+   }
   },
   {
    "id": 50619382661,
@@ -753,49 +760,7 @@
     "expires_at": "2027-01-19T10:57:04Z",
     "created_at": "2026-12-20T10:57:08Z"
    }
-  },
-  {
-   "id": 50616077853,
-   "run_number": 217,
-   "head_branch": "team/kern",
-   "head_sha": "8c9c363abaa4504f5dcabb9afb93caca99077b65",
-   "display_title": "Sendeversuch beim Schließen der Online-Verbindung vermeiden",
-   "created_at": "2026-12-20T10:56:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17362390901,
-    "size_in_bytes": 45424554,
-    "expires_at": "2027-01-19T10:57:04Z",
-    "created_at": "2026-12-20T10:57:08Z"
-   }
-  },
-  {
-   "id": 50616077853,
-   "run_number": 217,
-   "head_branch": "team/kern",
-   "head_sha": "8c9c363abaa4504f5dcabb9afb93caca99077b65",
-   "display_title": "Sendeversuch beim Schließen der Online-Verbindung vermeiden",
-   "created_at": "2026-12-20T10:56:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17361433526,
-    "size_in_bytes": 45423287,
-    "expires_at": "2027-01-19T10:56:43Z",
-    "created_at": "2026-12-20T10:56:47Z"
-   }
   }
  ],
- "at": 1797766305036
+ "at": 1797766321405
 }
