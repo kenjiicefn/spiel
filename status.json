@@ -110,12 +110,40 @@
    "head_sha": "b36c503e57ad71f546aea330a1a044b11b219922",
    "display_title": "Tischkarten, mobile Arbeitsplätze und Lesepausen für Gäste",
    "created_at": "2026-12-20T10:16:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "combined": true,
+   "file": {
+    "id": 17360189131,
+    "size_in_bytes": 45389328,
+    "expires_at": "2027-01-19T10:18:17Z",
+    "created_at": "2026-12-20T10:18:22Z"
+   }
+  },
+  {
+   "id": 50612303880,
+   "run_number": 165,
+   "head_branch": "team/npc",
+   "head_sha": "b36c503e57ad71f546aea330a1a044b11b219922",
+   "display_title": "Tischkarten, mobile Arbeitsplätze und Lesepausen für Gäste",
+   "created_at": "2026-12-20T10:16:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "combined": false,
+   "file": {
+    "id": 17359499772,
+    "size_in_bytes": 45381725,
+    "expires_at": "2027-01-19T10:17:27Z",
+    "created_at": "2026-12-20T10:17:31Z"
+   }
   },
   {
    "id": 50612298507,
@@ -690,49 +718,7 @@
     "expires_at": "2027-01-19T00:39:04Z",
     "created_at": "2026-12-20T00:39:08Z"
    }
-  },
-  {
-   "id": 50560349010,
-   "run_number": 145,
-   "head_branch": "team/stadt",
-   "head_sha": "0585d5d549791e6121c80dbdbd6a0854673fdecc",
-   "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
-   "created_at": "2026-12-20T00:37:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": true,
-   "file": {
-    "id": 17338369100,
-    "size_in_bytes": 45368036,
-    "expires_at": "2027-01-19T00:39:25Z",
-    "created_at": "2026-12-20T00:39:29Z"
-   }
-  },
-  {
-   "id": 50560349010,
-   "run_number": 145,
-   "head_branch": "team/stadt",
-   "head_sha": "0585d5d549791e6121c80dbdbd6a0854673fdecc",
-   "display_title": "Markt mit 3D-Einzelwaren, Schaufenstern und ausgearbeiteten Häuserzeilen",
-   "created_at": "2026-12-20T00:37:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "combined": false,
-   "file": {
-    "id": 17338464232,
-    "size_in_bytes": 45367613,
-    "expires_at": "2027-01-19T00:38:26Z",
-    "created_at": "2026-12-20T00:38:30Z"
-   }
   }
  ],
- "at": 1797761899148
+ "at": 1797761912618
 }
