@@ -128,7 +128,7 @@ func open(name):
 func key():
 	var s = g.state
 	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today])
-	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[])])
+	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[]),s.get("guard_shift",0),s.get("guard_active",false),s.get("guard_log",[])])
 	if g.page=="wartung":
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
@@ -418,7 +418,7 @@ func purchase():
 func security():
 	var s=g.state
 	var level=s.get("security",0)
-	header("Sicherheitsdienst","Ab Level 12 können Gäste Waren stehlen oder ohne Bezahlung gehen. Hier siehst du die bisherigen Vorfälle.")
+	header("Sicherheitsdienst","Alex prüft Abweichungen an Ausgabe, Kasse und Lager. Dienstzeit kostet 1 € pro Spielstunde.")
 	box(94,254,424,454,PAPER)
 	Preview.face(self,18,204,266,206,false)
 	txt("Alex   ·   Sicherheit",114,485,384,44,25,INK,1)
@@ -426,20 +426,26 @@ func security():
 	var ready=P.rank(s)>=(12 if level==0 else 20)
 	var price=180 if level==0 else 360
 	var caption="Voll ausgebaut" if level==2 else ("Ab Level %d"%[12,20][level] if !ready else ["Einstellen","Kassenschutz"][level]+"   ·   %d €"%price)
-	btn(caption,119,615,374,60,g.send.bind(460+level),GREEN,18,!ready or !g.can_manage(4) or level==2 or s.money<price)
+	btn(caption,119,611,374,55,g.send.bind(460+level),GREEN,18,!ready or !g.can_manage(4) or level==2 or s.money<price)
 	box(538,254,802,454,PAPER)
-	txt("Schutz im Café",568,278,700,44,26)
+	txt("Dienstplan",568,264,350,42,24)
+	txt("Im Dienst" if s.get("guard_active",false) else "Außer Dienst",1060,265,239,38,18,SOFT,2)
+	for j in 4:
+		var active=s.get("guard_shift",0)==j
+		btn(["Ganztags","Bis 14 Uhr","Ab 14 Uhr","Frei"][j],568+j*187,310,175,40,g.send.bind(462+j),GREEN if active else INK,16,!g.host or !level or active)
 	for i in 2:
-		var y=348+i*81
+		var y=355+i*63
 		txt(["Level 12    ·    Ladenschutz","Level 20    ·    Kassenschutz"][i],568,y,540,32,20)
-		txt(["Alex verhindert den Diebstahl fertiger Waren.","Alex stoppt Gäste, bevor sie ohne Zahlung gehen."][i],568,y+33,593,30,17,SOFT)
+		txt(["Alex klärt Abweichungen bei der Abholung.","Alex fragt bei offenen Zahlungen nach."][i],568,y+33,593,30,17,SOFT)
 		txt("Aktiv" if level>i else "Inaktiv",1140,y+6,161,46,19,GREEN if level>i else SOFT,2)
 	for i in 3:
 		var x=566+i*248
-		box(x,530,229,89,BG)
-		txt(["Verhindert","Warendiebstahl","Unbezahlt"][i],x+13,539,210,29,16,SOFT)
-		txt(str(s.get("safety_stats",[0,0,0])[i])+(" €" if i==2 else ""),x+13,570,209,38,23)
-	txt(s.get("safety_news","Noch keine Vorfälle."),568,635,740,50,17,GREEN,0,true)
+		box(x,490,229,76,BG)
+		txt(["Geklärt","Fehlbestand","Unbezahlt"][i],x+13,493,210,29,16,SOFT)
+		txt(str(s.get("safety_stats",[0,0,0])[i])+(" €" if i==2 else ""),x+13,521,209,38,23)
+	var log=s.get("guard_log",[s.get("safety_news","Noch keine Vorfälle.")])
+	for j in mini(log.size(),4):
+		txt(log[j],568,572+j*30,740,29,16,INK if j==0 else SOFT)
 	tab("Zum Team",1100,150,240,46,"team",INK)
 
 func personnel():
@@ -1216,7 +1222,7 @@ func till():
 	card_page=clampi(card_page,0,pages-1)
 	box(65,62,1310,686,"503627",12)
 	box(76,73,1288,664,BG,8)
-	txt("An der Theke",112,94,550,58,36).add_theme_font_override("font",SERIF)
+	txt("Kasse A" if !s.get("express",[]).is_empty() else "An der Theke",112,94,550,58,36).add_theme_font_override("font",SERIF)
 	txt("Vorrat je Sorte",114,151,430,33,18,SOFT)
 	if pages>1:
 		btn("‹",622,109,55,48,turn_card.bind(-1),INK,24,card_page==0)
@@ -1310,6 +1316,8 @@ func counter_page(name):
 			if r.is_empty(): return
 			var result=r[1]+r[4]-r[2]-r[3]
 			var lines=["Tag %d   ·   %d kalte Getränke entsorgt"%[r[0],r[5]],"Bar %d €     Karte inkl. Service %d €"%[r[6],r[7]],"Einnahmen inkl. Aufträge und Trinkgeld    %d €"%r[1],"Schichtboni    +%d €"%r[4],"Einkauf und Ausbau    −%d €"%r[2],"Löhne    −%d €"%r[3],"Ergebnis    %+d €"%result]
+			if s.has("guard_summary") and s.get("security",0)>0:
+				lines[5]+="   ·   davon Alex %d €   ·   %d Meldungen"%s.guard_summary
 			var detail=s.get("statement",[])
 			if detail.size()==10:
 				lines[4]="Ausgaben inkl. Betrieb    −%d €"%r[2]
