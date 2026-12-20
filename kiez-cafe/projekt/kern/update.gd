@@ -32,7 +32,8 @@ static func install(path,g):
 	var valid=RegEx.new()
 	valid.compile("^0[.]([0-9]{1,3})[.]([0-9]{1,3})$")
 	var match_version=valid.search(version)
-	if not match_version or int(match_version.get_string(1))*1000+int(match_version.get_string(2))<=9005:
+	var installed=valid.search(str(ProjectSettings.get_setting("application/config/version")).trim_suffix("-test"))
+	if !match_version or !installed or serial(match_version)<=serial(installed):
 		g.message("Bitte ein neueres Atelier-Update wählen")
 		return
 	var exe="Atelier-"+version+".exe"
@@ -57,3 +58,7 @@ static func install(path,g):
 		g.message("Update konnte nicht gestartet werden")
 		return
 	g.quit()
+
+
+static func serial(parsed):
+	return int(parsed.get_string(1))*1000+int(parsed.get_string(2))
