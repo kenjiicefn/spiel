@@ -31,9 +31,10 @@ func run():
 	assert(s.cleaner==3 and s.money==1060)
 	g.resume()
 	s.crumbs=[Vector2(0,1.8),Vector2(2,2)]
-	for i in 200:
+	for i in 400:
 		c._process(.05)
 		assert(g.city.allowed(s.bot_pos))
 	assert(s.crumbs.is_empty() and s.bot_pos.is_equal_approx(c.HOME))
+	assert(c.charging.visible and c.station.visible)
 	print("REINIGUNG OK")
 	quit()

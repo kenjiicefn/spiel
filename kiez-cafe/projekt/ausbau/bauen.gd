@@ -226,7 +226,7 @@ func validate(g):
 func step(g):
 	var dir=Vector2(-sin(g.yaw),-cos(g.yaw))
 	if held<0:
-		var best=3.65
+		var best=4.26
 		focus=-1
 		for i in 10+g.state.extra.size():
 			if i<6 and g.state.furniture[i]<0: continue
@@ -241,9 +241,14 @@ func step(g):
 			var kind=g.state.extra[i-10][0] if i>=10 else mini(i,6)
 			var angle=g.state.extra[i-10][2] if i>=10 else (g.state.table_rot[i-6] if i>=6 else 0)
 			var half=extent_for(kind,angle)
-			var width=abs(dir.y)*half.x+abs(dir.x)*half.y
-			var score=distance+miss*.9
-			if distance>.08 and score<best and miss<width+.05:
+			if !loc.is_finite() or (g.pos.x>90)!=(loc.x>90): continue
+			var pad=half+Vector2.ONE*.055
+			var bounds=AABB(Vector3(-pad.x,-1.,-pad.y),Vector3(pad.x*2.,2.,pad.y*2.))
+			var hit=bounds.intersects_ray(Vector3(-offset.x,0,-offset.y),Vector3(dir.x,0,dir.y))
+			if hit==null: continue
+			var depth=(Vector2(hit.x,hit.z)+offset).length()
+			var score=depth+.12*miss
+			if score<best and distance>0.:
 				best=score
 				focus=i
 		return
@@ -288,14 +293,17 @@ func handle(g,e):
 	var key=e.keycode if e is InputEventKey and e.pressed and !e.echo else 0
 	var mouse=e.button_index if e is InputEventMouseButton and e.pressed else 0
 	if key==KEY_Z and held<0: undo(g)
-	elif key in [KEY_ESCAPE,KEY_B] or mouse==MOUSE_BUTTON_RIGHT:
+	elif key in [KEY_ESCAPE,KEY_B,KEY_V] or mouse==MOUSE_BUTTON_RIGHT:
 		finish(g)
 	elif key==KEY_TAB:
 		finish(g)
 		g.menu("atelier")
 	elif key==KEY_E or mouse==MOUSE_BUTTON_LEFT:
 		if held>=0: place(g)
-		elif focus>=0: begin(g,focus)
+		else:
+			step(g)
+			if focus>=0: begin(g,focus)
+			else: g.message("Bewegliches Möbel anvisieren · höchstens 4 m")
 	elif held>=0:
 		if key in [KEY_Q,KEY_T]:
 			if reach==0.: reach=g.pos.distance_to(point)

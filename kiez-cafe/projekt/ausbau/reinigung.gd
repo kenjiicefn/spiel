@@ -5,7 +5,10 @@ const Progress=preload("res://ausbau/progress.gd")
 const NAMES=["Besen","Staubsauger","Saugroboter"]
 const COST=[15,145,780]
 const LEVEL=[1,6,16]
-const HOME=Vector2(0,4.9)
+const HOME=Vector2(3.13,-1.96)
+var station=Node3D.new()
+var charging=Node3D.new()
+var navigation=preload("res://npc/wege.gd").new()
 var game
 var piles=[]
 var bot=Node3D.new()
@@ -57,6 +60,25 @@ func _ready():
 			var p=Vector3(sin(j*2.4)*r,.014,cos(j*2.4)*r)
 			c.ball(p,Vector3(.026+.008*(j%3),.015,.026),["613421","eda95e","8e5029"][j%3])
 		c.finish()
+	add_child(station)
+	station.position=Vector3(HOME.x,0,HOME.y)
+	station.rotation.y=PI
+	station.hide()
+	var frame=preload("res://produkte/barista.gd").new(station)
+	frame.casing(Vector3(0,.009,.012),Vector3(.456,.018,.55),.008,"273033",.23)
+	frame.casing(Vector3(0,.26,-.226),Vector3(.43,.51,.126),.033,"e1d7c6",.1)
+	frame.casing(Vector3(0,.185,-.169),Vector3(.39,.313,.039),.019,"1e3736",.29)
+	var dock=Craft.new(station,true)
+	for side in [-1,1]:
+		dock.box(Vector3(.19*side,.026,.033),Vector3(.018,.024,.414),"a8a39b")
+		dock.box(Vector3(.064*side,.068,-.146),Vector3(.038,.054,.022),"d4a554")
+	for j in 17: dock.box(Vector3((j-8)*.017,.254,-.147),Vector3(.008,.087,.007),"0e2021")
+	dock.finish()
+	preload("res://laden/arbeitsplatz.gd").label(station,"R O B E R T",Vector3(0,.431,-.158),.039)
+	station.add_child(charging)
+	Craft.new(charging).box(Vector3(0,.376,-.157),Vector3(.14,.009,.009),"6dffd3",Vector3.ZERO,true)
+	navigation.city=game.city
+	navigation.service=true
 	add_child(bot)
 	bot.visible=false
 	var a=Craft.new(bot,true)
@@ -111,7 +133,7 @@ func clean(p):
 
 func scatter(s):
 	var sale=s.sold
-	var visit=s.visits[(sale-1)%12]
+	var visit=s.visits[(sale+s.get("lost",0)-1)%12]
 	var centre=Vector2(0,2.4)
 	if visit.size()>1 and visit[1]>=0 and visit[1]<8:
 		centre=game.guests.TABLES[visit[1]]
@@ -126,18 +148,32 @@ func scatter(s):
 func drive(s,dt):
 	var p=s.get("bot_pos",HOME)
 	var goal=HOME if s.crumbs.is_empty() else s.crumbs[0]
-	var paths=game.guests.paths
+	var paths=navigation
+	paths.refresh(s,game.guests.TABLES,game.guests.angles)
+	if !s.has("bot_pos"): s.bot_pos=HOME
+	if p.is_equal_approx(HOME) and goal==HOME:
+		destination=HOME
+		route=[]
+		return
 	if destination!=goal or layout!=paths.layout or !game.city.allowed(p):
-		if !game.city.allowed(p): p=HOME
+		if !game.city.allowed(p):
+			p=HOME
+			s.bot_pos=p
 		destination=goal
 		layout=paths.layout
 		route=paths.solve([p,goal],false)
-	if route.is_empty(): return
 	if !game.city.allowed(goal) and !s.crumbs.is_empty():
 		s.crumbs.erase(goal)
 		return
-	var next=p.move_toward(route[0],dt*1.15)
-	if !game.city.allowed(next): return
+	if route.is_empty():
+		if goal!=HOME:
+			s.crumbs.erase(goal)
+			destination=Vector2.INF
+		return
+	var next=p.move_toward(route[0],dt*1.48)
+	if !game.city.allowed(next):
+		destination=Vector2.INF
+		return
 	s.bot_pos=next
 	if next.is_equal_approx(route[0]): route.pop_front()
 	if next.distance_to(goal)<.12: s.crumbs.erase(goal)
@@ -171,7 +207,12 @@ func _process(dt):
 		if piles[i].visible: piles[i].position=Vector3(spots[i].x,0,spots[i].y)
 	var p=s.get("bot_pos",HOME)
 	bot.visible=grade==3
-	bot.position=Vector3(p.x,0,p.y)
+	station.visible=grade==3
+	charging.visible=p.distance_to(HOME)<.028
+	var movement=p-Vector2(bot.position.x,bot.position.z)
+	if charging.visible: bot.rotation.y=PI
+	elif movement.length()>.001: bot.rotation.y=atan2(movement.x,movement.y)
+	bot.position=Vector3(p.x,.018*(1.-smoothstep(.15,.43,p.distance_to(HOME))),p.y)
 	stroke=maxf(0.,stroke-dt)
 	tool.visible=stroke>0
 	tool.rotation.y=sin(stroke*12.)*.65

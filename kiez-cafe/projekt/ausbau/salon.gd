@@ -13,6 +13,8 @@ var staff=[]
 var guests=[]
 var panels=[]
 var trays=[]
+var cartons=[]
+var jets=[]
 var actors=[]
 var store_extension=Node3D.new()
 var racks=Node3D.new()
@@ -39,15 +41,47 @@ func build(wing,city):
 		for col in 3:
 			var p=Vector3(x-.62*side,0,-14.9-col*1.41)
 			for k in [-1,1]:
-				a.box(p+Vector3(0,1.43,k*.675),Vector3(.81,2.86,.059),INK)
+				for d in [-1,1]:
+					var leg=p+Vector3(d*.39,0,k*.667)
+					a.box(leg+Vector3.UP*1.43,Vector3(.064,2.86,.059),INK)
+					a.box(leg+Vector3.UP*.075,Vector3(.114,.15,.103),GOLD)
+					for hole in 19: a.box(leg+Vector3(-side*.033,.24+hole*.135,0),Vector3(.006,.041,.018),"070e14")
+				for h in range(2):
+					a.rod(p+Vector3(-.39,.14+h*1.33,k*.667),p+Vector3(.39,1.47+h*1.33,k*.667),.029,"879393")
 			for level in 4:
 				var origin=p+Vector3.UP*(.16+.69*level)
 				a.box(origin,Vector3(.87,.077,1.36),WOOD)
+				a.box(origin-Vector3.RIGHT*.426*side,Vector3(.06,.099,1.32),INK)
+				a.box(origin+Vector3(-side*.46,-.033,0),Vector3(.009,.013,1.24),GOLD)
+				for k in [-1,1]:
+					a.ball(origin+Vector3(-side*.457,.006,k*.57),Vector3.ONE*.036,"a3afae")
+				var tag=city.signpost(("A" if side<0 else "B")+str(col+1)+" · 0"+str(level+1),origin.x-side*.46,origin.y+.011,origin.z,.048,-side*PI/2)
+				tag.reparent(store_extension,false)
 				for i in 2:
 					var v=origin+Vector3(0,.29,.315-i*.63)
-					a.box(v,Vector3(.67,.48,.56),"bd8e56")
-					a.box(v,Vector3(.68,.492,.086),"dbb684")
-					a.box(v-Vector3.RIGHT*.34*side,Vector3(.012,.139,.24),CREAM)
+					var box=Node3D.new()
+					store_extension.add_child(box)
+					box.position=v
+					box.rotation.y=-side*PI/2
+					var kind=level
+					cartons.append([box,kind,1+col*2+i+(6 if side>0 else 0)])
+					var parcel=Craft.new(box,true)
+					var m=preload("res://produkte/barista.gd").new(box)
+					m.casing(Vector3.ZERO,Vector3(.56,.48,.67),.008,["b87a46","c09362","c69963","ad794d"][level],0.)
+					for u in [-1,1]:
+						parcel.box(Vector3(u*.131,.242,0),Vector3(.26,.005,.661),"c69a68")
+						parcel.box(Vector3(.245*u,0,.336),Vector3(.016,.479,.005),"ab7547")
+					parcel.box(Vector3(0,.247,0),Vector3(.071,.006,.668),"e3ba82")
+					parcel.box(Vector3(0,.162,.338),Vector3(.071,.156,.006),"e3ba82")
+					parcel.box(Vector3(.106,-.054,.34),Vector3(.216,.154,.006),CREAM)
+					for j in 17:
+						parcel.box(Vector3(.019+j*.011,-.078,.345),Vector3(.003+.002*(j%3),.062,.003),INK)
+					parcel.box(Vector3(-.135,.038,.34),Vector3(.153,.15,.007),["563121","367c86","ae6e25","e3a442"][kind])
+					for u in [-1,1]:
+						var stem=Vector3(-.135+u*.032,.035,.347)
+						parcel.box(stem,Vector3(.009,.081,.005),CREAM)
+						for d in [-1,1]: parcel.rod(stem+Vector3.UP*.041,stem+Vector3(.018*d,.016,0),.008,CREAM)
+					parcel.finish()
 	a.box(Vector3(3,3.32,-16),Vector3(.4,.09,5.6),"fff4d8",Vector3.ZERO,true)
 	wing.light(store_extension,Vector3(3,2.8,-16.5))
 	a.finish()
@@ -124,6 +158,39 @@ func build(wing,city):
 		var desk=Node3D.new()
 		room.add_child(desk)
 		tills.append(desk)
+		# Back counter facing the cashier, with a lit pastry case and espresso group.
+		var work=Node3D.new()
+		desk.add_child(work)
+		work.position=Vector3(x,0,-5.285)
+		work.rotation.y=PI
+		var m=preload("res://produkte/barista.gd").new(work)
+		var bar=Craft.new(work,true)
+		m.casing(Vector3(0,.51,0),Vector3(2.14,1.,.51),.027,INK,.08)
+		m.casing(Vector3(0,1.04,0),Vector3(2.19,.062,.56),.021,CREAM,.08)
+		for j in 4:
+			var u=(j-1.5)*.51
+			m.casing(Vector3(u,.52,.264),Vector3(.49,.89,.035),.012,WOOD,.08)
+			bar.box(Vector3(u,.843,.298),Vector3(.19,.019,.04),GOLD)
+		m.casing(Vector3(.39,1.36,-.104),Vector3(.96,.565,.24),.036,"566862",.61)
+		m.casing(Vector3(.39,1.58,.04),Vector3(.98,.19,.376),.032,INK,.31)
+		m.casing(Vector3(.39,1.101,.073),Vector3(.96,.061,.356),.014,"969c96",.74)
+		for j in 28: bar.box(Vector3(.39+(j-13.5)*.031,1.135,.113),Vector3(.011,.005,.24),INK)
+		for u in [.18,.62]:
+			bar.shape("tube",Vector3(u,1.454,.139),Vector3(.124,.077,.124),GOLD)
+			bar.rod(Vector3(u,1.452,.155),Vector3(u+.06,1.444,.354),.034,INK)
+			bar.ball(Vector3(u,1.587,.233),Vector3(.04,.04,.011),"87edcb",true)
+		m.cup(Vector3(.62,1.14,.135))
+		for y in [1.09,1.39,1.69]:
+			bar.box(Vector3(-.566,y,0),Vector3(.826,.03,.462),GOLD)
+			if y<1.6:
+				for k in 3: m.pastry(Vector3(-.823+.244*k,y+.018,0),.098)
+		Glass.glass(work,Vector3(-.566,1.39,.236),Vector3(.82,.6,.012))
+		bar.box(Vector3(-.566,1.66,.214),Vector3(.77,.012,.019),"ffedc5",Vector3.ZERO,true)
+		bar.finish()
+		var jet=Node3D.new()
+		work.add_child(jet)
+		Craft.new(jet).rod(Vector3(.18,1.421,.14),Vector3(.18,1.258,.14),.008,"80441e")
+		jets.append(jet)
 		a=Craft.new(desk,true)
 		a.box(Vector3(x,.51,-6.8),Vector3(2.17,1,.84),INK)
 		a.box(Vector3(x,1.04,-6.8),Vector3(2.29,.085,.99),CREAM)
@@ -140,31 +207,68 @@ func build(wing,city):
 		tray.position=Vector3(x+.65,1.086,-6.98)
 		trays.append(tray)
 		staff.append(actor(x,-5.95,6+i,PI))
+		var apron=Craft.new(staff[i],true)
+		var height=1. if i==0 else .92
+		apron.shape("pot",Vector3(0,1.04*height,.021),Vector3(.422,.59*height,.37),INK)
+		apron.box(Vector3(0,1.21*height,.181),Vector3(.23,.268*height,.037),INK)
+		apron.box(Vector3(0,1.22*height,.208),Vector3(.133,.046,.014),GOLD)
+		for side in [-1,1]: apron.rod(Vector3(side*.1,1.32*height,.18),Vector3(side*.096,1.46*height,.01),.025,WOOD)
+		apron.finish()
 		guests.append(actor(x,-7.87,10+i,0.))
 
 func refresh(s):
 	var w=s.get("winter",{})
 	var fit=w.get("fit",0)
 	store_extension.visible=bool(fit&16)
+	if store_extension.visible:
+		for entry in cartons:
+			entry[0].visible=s.pantry[entry[1]]>=56+entry[2]*4
 	racks.position.z=-6. if store_extension.visible else 0.
 	room.visible=bool(fit&32)
 	seal.visible=!room.visible
 	if !room.visible: return
 	var servers=w.staff[2]&~w.rest[2]
 	for i in 2:
+		var x=-4.31+i*2.7
 		tills[i].visible=bool(fit&(64<<i))
 		staff[i].visible=tills[i].visible and servers!=0
 		servers=servers&(servers-1)
 		var dish=w.orders[i+1]
 		guests[i].visible=tills[i].visible and dish>=0 and w.stage[i+1]<3
 		var tray=trays[i]
-		var item=dish if w.stage[i+1]==2 else -1
+		var stage=w.stage[i+1]
+		var item=dish if stage in [1,2,3] else -1
+		var t=s.time
+		var prep=stage==1 and dish>=0
+		var cake=dish in [2,3,4]
+		var finish=smoothstep(.0,1.,1.-(w.due[i+1]-t)) if prep else 1.
+		jets[i].visible=prep and !cake and finish<.1
+		var start=Vector3(x+(.56 if cake else -.18),1.41 if cake else 1.14,-5.425)
+		var end=Vector3(x+.65,1.086,-6.98)
+		tray.position=start.lerp(end,finish)+Vector3.UP*.31*sin(finish*PI)
+		if stage==3:
+			var away=clampf((t-w.due[i+1]+8.)/3.,0.,1.)
+			guests[i].visible=tills[i].visible and away<1.
+			guests[i].position.z=-7.87-away*.95
+			guests[i].position.x=x+away*1.05
+			tray.position=end.lerp(guests[i].position+Vector3(.18,1.08,.38),smoothstep(0.,.24,away))
+			guests[i].fabric.set_shader_parameter("reach",Vector4(.18,1.04,.36,1.))
+			tray.visible=away<1.
+		else:
+			tray.show()
+			guests[i].position=Vector3(x,0,-7.87)
+			guests[i].fabric.set_shader_parameter("reach",Vector4.ZERO)
 		if tray.get_meta("dish",-1)!=item:
 			tray.set_meta("dish",item)
 			for obj in tray.get_children(): obj.queue_free()
 			if item>=0: tray.add_child(preload("res://produkte/spezial.gd").make(item))
 		if staff[i].visible:
-			staff[i].fabric.set_shader_parameter("reach",Vector4(.28,1.15+.04*sin(s.time*3.),.53,1.) if dish>=0 else Vector4.ZERO)
+			staff[i].rotation.y=PI*finish
+			staff[i].position.x=x+(.4 if cake else -.18)*(1.-finish)+.25*sin(finish*PI)
+			var grip=staff[i].to_local(tray.global_position)
+			if prep or stage==2:
+				staff[i].fabric.set_shader_parameter("reach",Vector4(grip.x,grip.y+.05*sin(t*4.),grip.z,.94))
+			else: staff[i].fabric.set_shader_parameter("reach",Vector4(.2,1.28+.07*sin(t*3.),.54,.8 if dish>=0 else 0.))
 		var name="KASSE "+("II" if i==0 else "III")
 		if dish>=0: name+="\n"+preload("res://spielsystem/winter.gd").MENU[dish][0]
 		if panels[i].text!=name: panels[i].text=name

@@ -75,6 +75,7 @@ func allowed(p,bath):
 	if q.y> -14.11:
 		if q.x<6.36: return q.x>=6 and abs(q.y+5.73)<.32
 		return q.x<7.72 and q.y< -5.34
+	if absf(q.x-9.58)<.35 and absf(q.y+15.1)<.64 and bath.second.opening<.92: return false
 	if q.x>9.65:
 		if q.x<10 and abs(q.y+15.1)>.34: return false
 		for rect in walls:
