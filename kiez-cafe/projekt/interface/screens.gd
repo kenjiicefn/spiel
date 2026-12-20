@@ -145,6 +145,10 @@ func refresh():
 		shell("finance")
 		permissions()
 		return
+	if name=="schichten" and g.state.has("roster"):
+		shell("finance")
+		preload("res://interface/betriebsbuch.gd").shifts(self)
+		return
 	if name=="leitung" and s_management():
 		shell("finance")
 		preload("res://interface/betriebsbuch.gd").page(self)
@@ -517,7 +521,7 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["desktop","winter","leitung","rechte"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["desktop","winter","leitung","rechte","schichten"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
