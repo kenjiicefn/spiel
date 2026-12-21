@@ -6,18 +6,40 @@
  ],
  "runs": [
   {
+   "id": 50893555536,
+   "run_number": 1002,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "42df291df47314dff86f4915de9d8e4f0f27839c",
+   "display_title": "Merge pull request #271 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T20:37:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50893254652,
    "run_number": 1001,
    "head_branch": "team/produkte",
    "head_sha": "54470e5a91906df2fc9e8eb591480d454fdc3b7e",
    "display_title": "Merge pull request #269 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-21T20:35:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.596",
+   "combined": true,
+   "file": {
+    "id": 17477344955,
+    "size_in_bytes": 101977056,
+    "expires_at": "2027-01-20T20:37:06Z",
+    "created_at": "2026-12-21T20:37:11Z"
+   }
   },
   {
    "id": 50893213199,
@@ -626,29 +648,7 @@
     "expires_at": "2027-01-20T20:28:16Z",
     "created_at": "2026-12-21T20:28:21Z"
    }
-  },
-  {
-   "id": 50891517502,
-   "run_number": 981,
-   "head_branch": "team/stadt",
-   "head_sha": "c0958c2566eac434a50cbab52b4a29f8351188f8",
-   "display_title": "Merge pull request #265 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T20:26:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.576",
-   "combined": true,
-   "file": {
-    "id": 17477596954,
-    "size_in_bytes": 101513207,
-    "expires_at": "2027-01-20T20:27:33Z",
-    "created_at": "2026-12-21T20:27:39Z"
-   }
   }
  ],
- "at": 1797885429199
+ "at": 1797885443959
 }
