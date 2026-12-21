@@ -14,7 +14,7 @@ static func page(u):
 		u.work.stock(u)
 		return
 	u.header(SECTIONS[section],INFO[section])
-	var notes={1:"Aktivierte Rezepte erscheinen an den Spezialitätenkassen.",2:"Neue Stationen eröffnen weitere Rezepte und Arbeitsplätze.",4:"Aktive Kassen und laufende Aufträge"}
+	var notes={1:"Verkauf   ·   Kasse I im Erdgeschoss   /   Kassen II und III im Lesesalon nach Ausbau",2:"Neue Stationen eröffnen weitere Rezepte und Arbeitsplätze.",4:"Aktive Kassen und laufende Aufträge"}
 	u.box(94,247,1252,46,"e1efea",9)
 	u.txt(notes[section],114,247,1190,46,17,u.GREEN)
 	match section:
@@ -63,7 +63,7 @@ static func page(u):
 			for i in 3:
 				var x=94+422*i
 				u.box(x,317,407,276,u.PAPER)
-				u.txt("Kasse "+["I","II","III"][i],x+21,335,360,45,24)
+				u.txt("Kasse "+["I   ·   Erdgeschoss","II   ·   Lesesalon","III   ·   Lesesalon"][i],x+21,335,360,45,24)
 				var id=w.orders[i]
 				if id<0:
 					u.txt("Noch gesperrt" if i>0 and !W.has(w,5+i) else "Wartet auf Bestellungen",x+21,403,360,54,19,u.SOFT)

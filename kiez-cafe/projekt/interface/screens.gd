@@ -809,6 +809,13 @@ func spend(id):
 	if g.host and !g.shot and g.state.skills[id] and !g.state.get("guide_seen",{}).has("first"):
 		if id in [3,4,5,9,10,11]: g.menu("expand")
 		elif id<3: g.menu("team")
+func project_hint(s):
+	for i in B.PLANS.size():
+		if !s.permits[i]:
+			var plan=B.PLANS[i]
+			return "Projekt   ·   %s   /   ab Tag %d   /   1 Punkt + %d €"%[plan[0],plan[2],plan[3]]
+	return "Alle Talente und Projekte abgeschlossen."
+
 func board():
 	tab("Projekte",898,151,145,49,"projects",GOLD)
 	var s = g.state
@@ -836,9 +843,11 @@ func board():
 			tile.tooltip_text = data[1]
 			txt(title, x + 19, y + 6, 264, 31, 19, INK, 1)
 			txt(data[1] if available or full else "Erst alle drei oben freischalten", x + 16, y + 35, 270, 31, 15, SOFT, 1)
-	var desc="Alle Talente gemeistert. Weitere Ziele findest du unter Projekte."
+	var desc=project_hint(s)
+	var mastered=true
 	for id in 16:
 		if P.ready(s,id):
+			mastered=false
 			var next=P.NODES[id] if id<12 else P.MASTER[id-12]
 			desc=("Jetzt möglich   ·   " if free>0 else "Nächster Punkt   ·   ")+next[0]+"   /   "+next[1]
 			break
@@ -852,6 +861,9 @@ func board():
 	elif choice in [6,7,8]: Preview.stock(self,choice-6,94,665,76)
 	else: Preview.dish(self,1,94,665,76)
 	txt(desc,182,674,848,51,17,INK)
+	if mastered and choice<0 and g.can_manage(4):
+		if s.permits.has(false) or s.permits.has(0): tab("Projekt öffnen",1044,675,299,48,"projects",GREEN)
+		return
 	btn("1 Punkt einsetzen", 1044, 675, 299, 48, spend.bind(choice), GREEN, 18, !g.can_manage(4) or choice < 0 or free < 1 or !P.ready(s, choice))
 
 func projects():
@@ -1369,6 +1381,11 @@ func open_showroom():
 	collection=1
 	g.menu("moebel")
 
+func stored_model(s,model):
+	for k in s.extra.size():
+		if s.extra[k][0]==model and s.extra[k][1]==null: return k
+	return -1
+
 func furniture_store():
 	var s=g.state
 	var b=g.build
@@ -1393,7 +1410,13 @@ func furniture_store():
 		else: txt(b.title(i),100,y,315,55,21)
 		var limit=b.limit(s)
 		txt("%d / %d"%[amount,limit],417,y,81,55,20,SOFT)
-		btn("Ab Level 30" if locked else "Kaufen   ·   %d €"%b.price(i),510,y,245,54,g.team_buy.bind(i),GREEN,18,locked or !g.can_manage(1) or amount>=limit or s.money<b.price(i))
+		var stored=stored_model(s,i) if amount>=limit else -1
+		if stored>=0:
+			btn("Platzieren   ·   Nr. %02d"%(stored+1),510,y,245,54,b.begin.bind(g,stored+10),GOLD,18,!g.can_manage(8))
+		elif amount>=limit:
+			txt("Alle aufgestellt",510,y,245,54,17,SOFT,1)
+		else:
+			btn("Ab Level 30" if locked else "Kaufen   ·   %d €"%b.price(i),510,y,245,54,g.team_buy.bind(i),GREEN,18,locked or !g.can_manage(1) or s.money<b.price(i))
 	var pages=maxi(1,ceili(s.extra.size()/6.))
 	inventory_page=clampi(inventory_page,0,pages-1)
 	for i in 6:
@@ -1404,7 +1427,7 @@ func furniture_store():
 		if sale: btn("Verkauf %d €"%floori(b.price(item[0])*.55),1160,204+i*71,160,54,b.sell_stored.bind(g,k),GOLD,16,!g.can_manage(8))
 		var paint=s.get("finishes",{}).get(str(k),0)
 		var heading=b.title(item[0])
-		var action="Aufstellen" if item[1]==null else "Versetzen"
+		var action="Platzieren" if item[1]==null else "Versetzen"
 		if paint>0 and paint<b.FINISHES.size():
 			heading=heading.split(" · ")[0]+"\n"+b.FINISHES[paint]+"   /   "+action
 		else: heading+="   /   "+action
