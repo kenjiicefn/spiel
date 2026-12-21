@@ -2,12 +2,23 @@
  "refs": [
   {
    "ref": "refs/heads/team/ausbau"
-  },
-  {
-   "ref": "refs/heads/team/npc"
   }
  ],
  "runs": [
+  {
+   "id": 50892296724,
+   "run_number": 990,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d5f59ff076250ff3b3267534a47d34b1883a8165",
+   "display_title": "Merge pull request #268 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T20:30:34Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50892154533,
    "run_number": 989,
@@ -43,12 +54,42 @@
    "head_sha": "884a45aa72ab8983bf4a432b9fad4b209b7a6c9e",
    "display_title": "Probleme 13 und 30 · Dienstwege, Gehbewegung und blockierte Türen",
    "created_at": "2026-12-21T20:28:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.582",
+   "combined": true,
+   "file": {
+    "id": 17476203311,
+    "size_in_bytes": 101513631,
+    "expires_at": "2027-01-20T20:30:13Z",
+    "created_at": "2026-12-21T20:30:19Z"
+   }
+  },
+  {
+   "id": 50891998509,
+   "run_number": 987,
+   "head_branch": "team/npc",
+   "head_sha": "884a45aa72ab8983bf4a432b9fad4b209b7a6c9e",
+   "display_title": "Probleme 13 und 30 · Dienstwege, Gehbewegung und blockierte Türen",
+   "created_at": "2026-12-21T20:28:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.582",
+   "combined": false,
+   "file": {
+    "id": 17476069544,
+    "size_in_bytes": 101513387,
+    "expires_at": "2027-01-20T20:29:45Z",
+    "created_at": "2026-12-21T20:29:51Z"
+   }
   },
   {
    "id": 50891990793,
@@ -57,12 +98,20 @@
    "head_sha": "884a45aa72ab8983bf4a432b9fad4b209b7a6c9e",
    "display_title": "Probleme 13 und 30 · Dienstwege, Gehbewegung und blockierte Türen",
    "created_at": "2026-12-21T20:28:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.581",
+   "combined": true,
+   "file": {
+    "id": 17476088693,
+    "size_in_bytes": 101513627,
+    "expires_at": "2027-01-20T20:30:17Z",
+    "created_at": "2026-12-21T20:30:22Z"
+   }
   },
   {
    "id": 50891920790,
@@ -575,21 +624,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50890606942,
-   "run_number": 968,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3995f48efe8c8c91448e31d36a9697f76821b155",
-   "display_title": "Merge pull request #261 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T20:21:35Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797885005209
+ "at": 1797885036587
 }
