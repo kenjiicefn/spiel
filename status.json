@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50812611468,
+   "run_number": 835,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "43bb7c8bc6e5c2575cfcf3fc5ecdf8d9261ebd52",
+   "display_title": "Merge pull request #225 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T13:36:01Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50812506012,
    "run_number": 834,
    "head_branch": "cafe-weiterentwicklung",
@@ -771,65 +785,7 @@
     "expires_at": "2027-01-20T13:25:34Z",
     "created_at": "2026-12-21T13:25:38Z"
    }
-  },
-  {
-   "id": 50809708198,
-   "run_number": 811,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b71afdfc7b629b14243122d4e935aa4a3b4f907d",
-   "display_title": "Merge pull request #217 from kenjiicefn/team/interface",
-   "created_at": "2026-12-21T13:20:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.406",
-   "combined": true,
-   "file": {
-    "id": 17440817776,
-    "size_in_bytes": 83796092,
-    "expires_at": "2027-01-20T13:21:11Z",
-    "created_at": "2026-12-21T13:21:16Z"
-   }
-  },
-  {
-   "id": 50809708198,
-   "run_number": 811,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b71afdfc7b629b14243122d4e935aa4a3b4f907d",
-   "display_title": "Merge pull request #217 from kenjiicefn/team/interface",
-   "created_at": "2026-12-21T13:20:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.406",
-   "combined": false,
-   "file": {
-    "id": 17441652351,
-    "size_in_bytes": 83795650,
-    "expires_at": "2027-01-20T13:20:50Z",
-    "created_at": "2026-12-21T13:20:55Z"
-   }
-  },
-  {
-   "id": 50809697721,
-   "run_number": 810,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "42df48b58ff0deb33b19f1c11e93f73aa074ac74",
-   "display_title": "Merge pull request #216 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T13:20:02Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797860155634
+ "at": 1797860168704
 }
