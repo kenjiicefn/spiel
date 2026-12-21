@@ -785,21 +785,7 @@
     "expires_at": "2027-01-20T13:37:06Z",
     "created_at": "2026-12-21T13:37:12Z"
    }
-  },
-  {
-   "id": 50812506012,
-   "run_number": 834,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "eb55a404d4b721727a56fcef1091a113753c408d",
-   "display_title": "Merge pull request #224 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-21T13:35:27Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797860915787
+ "at": 1797860931313
 }
