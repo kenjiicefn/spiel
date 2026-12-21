@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50812944272,
+   "run_number": 839,
+   "head_branch": "team/ausbau",
+   "head_sha": "2f2cf9ed9a24ce2b6d5e5ef9239d20fe0a72f8f7",
+   "display_title": "Galerie mit Blender-Servierbrett, Obstteller und begrenzter Armreichw…",
+   "created_at": "2026-12-21T13:37:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50812903479,
+   "run_number": 838,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7ea0afb5aae929bd03119b933e938df3dabb5bd7",
+   "display_title": "Merge pull request #226 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T13:37:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50812634889,
    "run_number": 837,
    "head_branch": "team/spielsystem",
@@ -771,51 +799,7 @@
     "expires_at": "2027-01-20T13:27:05Z",
     "created_at": "2026-12-21T13:27:09Z"
    }
-  },
-  {
-   "id": 50810747632,
-   "run_number": 814,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ceec7efafd4677ef64c62e037878553d61fa7d63",
-   "display_title": "Merge pull request #218 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-21T13:25:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.409",
-   "combined": true,
-   "file": {
-    "id": 17442400596,
-    "size_in_bytes": 86471471,
-    "expires_at": "2027-01-20T13:27:21Z",
-    "created_at": "2026-12-21T13:27:27Z"
-   }
-  },
-  {
-   "id": 50810747632,
-   "run_number": 814,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ceec7efafd4677ef64c62e037878553d61fa7d63",
-   "display_title": "Merge pull request #218 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-21T13:25:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.409",
-   "combined": false,
-   "file": {
-    "id": 17442306808,
-    "size_in_bytes": 86469961,
-    "expires_at": "2027-01-20T13:26:37Z",
-    "created_at": "2026-12-21T13:26:43Z"
-   }
   }
  ],
- "at": 1797860261966
+ "at": 1797860278094
 }
