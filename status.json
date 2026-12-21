@@ -670,29 +670,7 @@
     "expires_at": "2027-01-20T18:44:40Z",
     "created_at": "2026-12-21T18:44:45Z"
    }
-  },
-  {
-   "id": 50872377862,
-   "run_number": 923,
-   "head_branch": "team/stadt",
-   "head_sha": "fd9e5b06214b66b56c261f74d2d34c2091a94a92",
-   "display_title": "Freie Kaufhauswege, Blender-Podeste, Verkaufstheken und Haltestelle",
-   "created_at": "2026-12-21T18:43:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.518",
-   "combined": true,
-   "file": {
-    "id": 17468708228,
-    "size_in_bytes": 98810422,
-    "expires_at": "2027-01-20T18:44:59Z",
-    "created_at": "2026-12-21T18:45:05Z"
-   }
   }
  ],
- "at": 1797879742999
+ "at": 1797879758021
 }
