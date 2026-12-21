@@ -1,9 +1,6 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
    "ref": "refs/heads/team/interface"
   },
   {
@@ -14,6 +11,34 @@
   }
  ],
  "runs": [
+  {
+   "id": 50890606942,
+   "run_number": 968,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3995f48efe8c8c91448e31d36a9697f76821b155",
+   "display_title": "Merge pull request #261 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T20:21:35Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50890575688,
+   "run_number": 967,
+   "head_branch": "team/interface",
+   "head_sha": "ebd42003b8a59b107efe0a02a2bc6f17ae8ca207",
+   "display_title": "Merge pull request #260 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T20:21:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50890511097,
    "run_number": 966,
@@ -603,51 +628,7 @@
     "expires_at": "2027-01-20T19:04:27Z",
     "created_at": "2026-12-21T19:04:31Z"
    }
-  },
-  {
-   "id": 50875745782,
-   "run_number": 944,
-   "head_branch": "team/laden",
-   "head_sha": "c60481078b751d019ed3546bb167931b4b6968e1",
-   "display_title": "Hauptkarte für 35 Produkte und fünf wechselnde Kuchensorten",
-   "created_at": "2026-12-21T19:01:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.539",
-   "combined": true,
-   "file": {
-    "id": 17469547900,
-    "size_in_bytes": 100478555,
-    "expires_at": "2027-01-20T19:03:17Z",
-    "created_at": "2026-12-21T19:03:24Z"
-   }
-  },
-  {
-   "id": 50875745782,
-   "run_number": 944,
-   "head_branch": "team/laden",
-   "head_sha": "c60481078b751d019ed3546bb167931b4b6968e1",
-   "display_title": "Hauptkarte für 35 Produkte und fünf wechselnde Kuchensorten",
-   "created_at": "2026-12-21T19:01:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.539",
-   "combined": false,
-   "file": {
-    "id": 17468913690,
-    "size_in_bytes": 100478367,
-    "expires_at": "2027-01-20T19:02:34Z",
-    "created_at": "2026-12-21T19:02:39Z"
-   }
   }
  ],
- "at": 1797884486261
+ "at": 1797884501065
 }
