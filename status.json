@@ -33,12 +33,20 @@
    "head_sha": "349e2a1aed3dd4dd37d84cfbbad1806458547de8",
    "display_title": "Merge pull request #194 from kenjiicefn/team/stadt",
    "created_at": "2026-12-21T10:40:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.335",
+   "combined": true,
+   "file": {
+    "id": 17429297365,
+    "size_in_bytes": 69161524,
+    "expires_at": "2027-01-20T10:42:03Z",
+    "created_at": "2026-12-21T10:42:08Z"
+   }
   },
   {
    "id": 50779963858,
@@ -811,5 +819,5 @@
    }
   }
  ],
- "at": 1797849664268
+ "at": 1797849744829
 }
