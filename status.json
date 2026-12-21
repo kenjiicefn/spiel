@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50843296947,
+   "run_number": 889,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e48b1c9aed5b26b66e4fe66c2539401da7891d24",
+   "display_title": "Merge pull request #237 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T16:13:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50843254443,
+   "run_number": 888,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e391a3f0dd996b0ed45352ffd20f118722c4e25f",
+   "display_title": "Merge pull request #236 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T16:13:26Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50825222108,
    "run_number": 887,
    "head_branch": "team/npc",
@@ -797,5 +825,5 @@
    }
   }
  ],
- "at": 1797864272348
+ "at": 1797869620485
 }
