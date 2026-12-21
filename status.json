@@ -33,12 +33,42 @@
    "head_sha": "6a45377e9b21b6aec5998c852420be291dc3d9bc",
    "display_title": "Koop für Geräte und Bewegungen im Kaufhaus korrigieren",
    "created_at": "2026-12-21T12:46:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.373",
+   "combined": true,
+   "file": {
+    "id": 17438757277,
+    "size_in_bytes": 83080647,
+    "expires_at": "2027-01-20T12:47:55Z",
+    "created_at": "2026-12-21T12:48:00Z"
+   }
+  },
+  {
+   "id": 50803816373,
+   "run_number": 778,
+   "head_branch": "team/kern",
+   "head_sha": "6a45377e9b21b6aec5998c852420be291dc3d9bc",
+   "display_title": "Koop für Geräte und Bewegungen im Kaufhaus korrigieren",
+   "created_at": "2026-12-21T12:46:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.373",
+   "combined": false,
+   "file": {
+    "id": 17438282652,
+    "size_in_bytes": 82640879,
+    "expires_at": "2027-01-20T12:47:34Z",
+    "created_at": "2026-12-21T12:47:40Z"
+   }
   },
   {
    "id": 50803800398,
@@ -47,12 +77,20 @@
    "head_sha": "6a45377e9b21b6aec5998c852420be291dc3d9bc",
    "display_title": "Koop für Geräte und Bewegungen im Kaufhaus korrigieren",
    "created_at": "2026-12-21T12:46:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.372",
+   "combined": true,
+   "file": {
+    "id": 17437704734,
+    "size_in_bytes": 83080648,
+    "expires_at": "2027-01-20T12:47:53Z",
+    "created_at": "2026-12-21T12:47:58Z"
+   }
   },
   {
    "id": 50803778444,
@@ -61,12 +99,42 @@
    "head_sha": "55192c94d6ee30ccd65efbbcdbef0eb1ef6f984d",
    "display_title": "Maschinenpark mit Blender-Transportkiste und Inventar",
    "created_at": "2026-12-21T12:46:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.371",
+   "combined": true,
+   "file": {
+    "id": 17439202054,
+    "size_in_bytes": 83080647,
+    "expires_at": "2027-01-20T12:47:45Z",
+    "created_at": "2026-12-21T12:47:51Z"
+   }
+  },
+  {
+   "id": 50803778444,
+   "run_number": 776,
+   "head_branch": "team/interface",
+   "head_sha": "55192c94d6ee30ccd65efbbcdbef0eb1ef6f984d",
+   "display_title": "Maschinenpark mit Blender-Transportkiste und Inventar",
+   "created_at": "2026-12-21T12:46:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.371",
+   "combined": false,
+   "file": {
+    "id": 17437709697,
+    "size_in_bytes": 83077700,
+    "expires_at": "2027-01-20T12:47:19Z",
+    "created_at": "2026-12-21T12:47:25Z"
+   }
   },
   {
    "id": 50803754715,
@@ -75,12 +143,20 @@
    "head_sha": "55192c94d6ee30ccd65efbbcdbef0eb1ef6f984d",
    "display_title": "Maschinenpark mit Blender-Transportkiste und Inventar",
    "created_at": "2026-12-21T12:46:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.370",
+   "combined": true,
+   "file": {
+    "id": 17437704708,
+    "size_in_bytes": 83080472,
+    "expires_at": "2027-01-20T12:47:42Z",
+    "created_at": "2026-12-21T12:47:47Z"
+   }
   },
   {
    "id": 50803639546,
@@ -133,12 +209,20 @@
    "head_sha": "fb5ebd439b23d887d298aa786cc976cb9c8789f2",
    "display_title": "Maschinen sicher einlagern und ohne Neukauf anschließen",
    "created_at": "2026-12-21T12:45:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.368",
+   "combined": true,
+   "file": {
+    "id": 17439062462,
+    "size_in_bytes": 82642383,
+    "expires_at": "2027-01-20T12:47:49Z",
+    "created_at": "2026-12-21T12:47:54Z"
+   }
   },
   {
    "id": 50802460770,
@@ -733,51 +817,7 @@
     "expires_at": "2027-01-20T11:45:18Z",
     "created_at": "2026-12-21T11:45:24Z"
    }
-  },
-  {
-   "id": 50793030470,
-   "run_number": 756,
-   "head_branch": "team/produkte",
-   "head_sha": "5db02439aa9917656b7fa59aa80651051ae493e7",
-   "display_title": "Konditorei und Röstbeutel in Blender",
-   "created_at": "2026-12-21T11:42:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.351",
-   "combined": true,
-   "file": {
-    "id": 17433239588,
-    "size_in_bytes": 74622172,
-    "expires_at": "2027-01-20T11:44:12Z",
-    "created_at": "2026-12-21T11:44:17Z"
-   }
-  },
-  {
-   "id": 50793030470,
-   "run_number": 756,
-   "head_branch": "team/produkte",
-   "head_sha": "5db02439aa9917656b7fa59aa80651051ae493e7",
-   "display_title": "Konditorei und Röstbeutel in Blender",
-   "created_at": "2026-12-21T11:42:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.351",
-   "combined": false,
-   "file": {
-    "id": 17432729621,
-    "size_in_bytes": 74621725,
-    "expires_at": "2027-01-20T11:43:52Z",
-    "created_at": "2026-12-21T11:43:58Z"
-   }
   }
  ],
- "at": 1797857253683
+ "at": 1797857288259
 }
