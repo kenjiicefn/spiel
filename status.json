@@ -33,12 +33,42 @@
    "head_sha": "aa70cf88e034734ce042c8ffcc586674c9cb4233",
    "display_title": "Obstvorrat und Verwendung als Blender-Vorschau im Café-PC zeigen",
    "created_at": "2026-12-21T13:00:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.390",
+   "combined": true,
+   "file": {
+    "id": 17438583790,
+    "size_in_bytes": 83306698,
+    "expires_at": "2027-01-20T13:02:00Z",
+    "created_at": "2026-12-21T13:02:06Z"
+   }
+  },
+  {
+   "id": 50806185162,
+   "run_number": 795,
+   "head_branch": "team/interface",
+   "head_sha": "aa70cf88e034734ce042c8ffcc586674c9cb4233",
+   "display_title": "Obstvorrat und Verwendung als Blender-Vorschau im Café-PC zeigen",
+   "created_at": "2026-12-21T13:00:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.390",
+   "combined": false,
+   "file": {
+    "id": 17440056336,
+    "size_in_bytes": 83306252,
+    "expires_at": "2027-01-20T13:01:38Z",
+    "created_at": "2026-12-21T13:01:44Z"
+   }
   },
   {
    "id": 50806167446,
@@ -47,12 +77,20 @@
    "head_sha": "aa70cf88e034734ce042c8ffcc586674c9cb4233",
    "display_title": "Obstvorrat und Verwendung als Blender-Vorschau im Café-PC zeigen",
    "created_at": "2026-12-21T13:00:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.389",
+   "combined": true,
+   "file": {
+    "id": 17440056369,
+    "size_in_bytes": 83306699,
+    "expires_at": "2027-01-20T13:01:52Z",
+    "created_at": "2026-12-21T13:01:57Z"
+   }
   },
   {
    "id": 50806037320,
@@ -61,12 +99,42 @@
    "head_sha": "5849e5e65a1eda557aa61fe98435f03df8a47c7d",
    "display_title": "Merge pull request #211 from kenjiicefn/team/npc",
    "created_at": "2026-12-21T12:59:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.388",
+   "combined": true,
+   "file": {
+    "id": 17440191521,
+    "size_in_bytes": 83306024,
+    "expires_at": "2027-01-20T13:01:51Z",
+    "created_at": "2026-12-21T13:01:58Z"
+   }
+  },
+  {
+   "id": 50806037320,
+   "run_number": 793,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5849e5e65a1eda557aa61fe98435f03df8a47c7d",
+   "display_title": "Merge pull request #211 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T12:59:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.388",
+   "combined": false,
+   "file": {
+    "id": 17438703467,
+    "size_in_bytes": 83305583,
+    "expires_at": "2027-01-20T13:00:57Z",
+    "created_at": "2026-12-21T13:01:03Z"
+   }
   },
   {
    "id": 50805916002,
@@ -675,5 +743,5 @@
    }
   }
  ],
- "at": 1797858076296
+ "at": 1797858135508
 }
