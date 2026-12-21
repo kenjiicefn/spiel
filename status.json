@@ -27,18 +27,76 @@
  ],
  "runs": [
   {
+   "id": 50772068388,
+   "run_number": 725,
+   "head_branch": "team/interface",
+   "head_sha": "79acd3659ab4a57438174708cd86b83e0be7bb04",
+   "display_title": "0.10 · Grafikprofile und FPS-Limit direkt im Einstellungsmenü",
+   "created_at": "2026-12-21T09:39:31Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50772058963,
+   "run_number": 724,
+   "head_branch": "team/interface",
+   "head_sha": "79acd3659ab4a57438174708cd86b83e0be7bb04",
+   "display_title": "0.10 · Grafikprofile und FPS-Limit direkt im Einstellungsmenü",
+   "created_at": "2026-12-21T09:39:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50771864358,
    "run_number": 723,
    "head_branch": "team/stadt",
    "head_sha": "6be425bd5cc9ca92332724bde835e1f12e3d49ae",
    "display_title": "Depot mit zwölf Blender-Kühltüren und gesicherten Obergeschossen",
    "created_at": "2026-12-21T09:38:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.318",
+   "combined": true,
+   "file": {
+    "id": 17423724119,
+    "size_in_bytes": 68402855,
+    "expires_at": "2027-01-20T09:39:28Z",
+    "created_at": "2026-12-21T09:39:32Z"
+   }
+  },
+  {
+   "id": 50771864358,
+   "run_number": 723,
+   "head_branch": "team/stadt",
+   "head_sha": "6be425bd5cc9ca92332724bde835e1f12e3d49ae",
+   "display_title": "Depot mit zwölf Blender-Kühltüren und gesicherten Obergeschossen",
+   "created_at": "2026-12-21T09:38:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.318",
+   "combined": false,
+   "file": {
+    "id": 17424857179,
+    "size_in_bytes": 68402411,
+    "expires_at": "2027-01-20T09:39:07Z",
+    "created_at": "2026-12-21T09:39:13Z"
+   }
   },
   {
    "id": 50771856496,
@@ -47,12 +105,20 @@
    "head_sha": "6be425bd5cc9ca92332724bde835e1f12e3d49ae",
    "display_title": "Depot mit zwölf Blender-Kühltüren und gesicherten Obergeschossen",
    "created_at": "2026-12-21T09:38:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.317",
+   "combined": true,
+   "file": {
+    "id": 17425181342,
+    "size_in_bytes": 68402857,
+    "expires_at": "2027-01-20T09:39:30Z",
+    "created_at": "2026-12-21T09:39:35Z"
+   }
   },
   {
    "id": 50771703659,
@@ -587,49 +653,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50689800634,
-   "run_number": 705,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4d0674ad04499683b8405315b868ddc12c6f0de0",
-   "display_title": "Merge pull request #180 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-20T22:39:34Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50689795393,
-   "run_number": 704,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0aad5ce6ebd29526af76d0d061af253e7c0f2f84",
-   "display_title": "Merge pull request #181 from kenjiicefn/team/interface",
-   "created_at": "2026-12-20T22:39:31Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50689790881,
-   "run_number": 703,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4b28f23403ff6bd765e346f0c6c2b80ea0d38037",
-   "display_title": "Merge pull request #182 from kenjiicefn/team/laden",
-   "created_at": "2026-12-20T22:39:28Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797845948481
+ "at": 1797845982448
 }
