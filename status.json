@@ -27,18 +27,90 @@
  ],
  "runs": [
   {
+   "id": 50815109564,
+   "run_number": 861,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b3323a79f0adee9e31e92f15f2ad82a3b7c955ad",
+   "display_title": "Merge pull request #233 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T13:50:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50815091305,
+   "run_number": 860,
+   "head_branch": "team/kern",
+   "head_sha": "da89c41db93f3f49aeca8072df44c4140bfa8cff",
+   "display_title": "Bewegungstasten speichern und Gamepad für die Cafésteuerung anbinden",
+   "created_at": "2026-12-21T13:50:02Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50815084194,
+   "run_number": 859,
+   "head_branch": "team/kern",
+   "head_sha": "da89c41db93f3f49aeca8072df44c4140bfa8cff",
+   "display_title": "Bewegungstasten speichern und Gamepad für die Cafésteuerung anbinden",
+   "created_at": "2026-12-21T13:49:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50814926810,
    "run_number": 858,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "286daac7caf5d62831974972cbe3f8fea7eacd53",
    "display_title": "Merge pull request #232 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T13:49:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.453",
+   "combined": true,
+   "file": {
+    "id": 17443238345,
+    "size_in_bytes": 88384662,
+    "expires_at": "2027-01-20T13:50:07Z",
+    "created_at": "2026-12-21T13:50:12Z"
+   }
+  },
+  {
+   "id": 50814926810,
+   "run_number": 858,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "286daac7caf5d62831974972cbe3f8fea7eacd53",
+   "display_title": "Merge pull request #232 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T13:49:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.453",
+   "combined": false,
+   "file": {
+    "id": 17444635394,
+    "size_in_bytes": 88383715,
+    "expires_at": "2027-01-20T13:49:56Z",
+    "created_at": "2026-12-21T13:50:02Z"
+   }
   },
   {
    "id": 50814750708,
@@ -47,12 +119,42 @@
    "head_sha": "f781f9e9aff39e76759736809df3e78976ea5285",
    "display_title": "Stabile Sitzhöhe und weniger Material- und Animationsarbeit bei Figuren",
    "created_at": "2026-12-21T13:48:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.452",
+   "combined": true,
+   "file": {
+    "id": 17443582128,
+    "size_in_bytes": 88384665,
+    "expires_at": "2027-01-20T13:49:50Z",
+    "created_at": "2026-12-21T13:49:55Z"
+   }
+  },
+  {
+   "id": 50814750708,
+   "run_number": 857,
+   "head_branch": "team/npc",
+   "head_sha": "f781f9e9aff39e76759736809df3e78976ea5285",
+   "display_title": "Stabile Sitzhöhe und weniger Material- und Animationsarbeit bei Figuren",
+   "created_at": "2026-12-21T13:48:06Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.452",
+   "combined": false,
+   "file": {
+    "id": 17443821244,
+    "size_in_bytes": 88084602,
+    "expires_at": "2027-01-20T13:48:46Z",
+    "created_at": "2026-12-21T13:48:49Z"
+   }
   },
   {
    "id": 50814739279,
@@ -705,73 +807,7 @@
     "expires_at": "2027-01-20T13:38:29Z",
     "created_at": "2026-12-21T13:38:35Z"
    }
-  },
-  {
-   "id": 50812634889,
-   "run_number": 837,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0309aa318cc223da52e3f0fa2f2af6a94d559e6a",
-   "display_title": "Abgerechnete Frucht pro Tablett im Spielstand behalten",
-   "created_at": "2026-12-21T13:36:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.432",
-   "combined": true,
-   "file": {
-    "id": 17442277140,
-    "size_in_bytes": 86681371,
-    "expires_at": "2027-01-20T13:37:21Z",
-    "created_at": "2026-12-21T13:37:25Z"
-   }
-  },
-  {
-   "id": 50812634889,
-   "run_number": 837,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0309aa318cc223da52e3f0fa2f2af6a94d559e6a",
-   "display_title": "Abgerechnete Frucht pro Tablett im Spielstand behalten",
-   "created_at": "2026-12-21T13:36:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.432",
-   "combined": false,
-   "file": {
-    "id": 17443216031,
-    "size_in_bytes": 86680926,
-    "expires_at": "2027-01-20T13:37:01Z",
-    "created_at": "2026-12-21T13:37:06Z"
-   }
-  },
-  {
-   "id": 50812626996,
-   "run_number": 836,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0309aa318cc223da52e3f0fa2f2af6a94d559e6a",
-   "display_title": "Abgerechnete Frucht pro Tablett im Spielstand behalten",
-   "created_at": "2026-12-21T13:36:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.431",
-   "combined": true,
-   "file": {
-    "id": 17441818768,
-    "size_in_bytes": 86681373,
-    "expires_at": "2027-01-20T13:37:06Z",
-    "created_at": "2026-12-21T13:37:10Z"
-   }
   }
  ],
- "at": 1797860963394
+ "at": 1797861017739
 }
