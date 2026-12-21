@@ -15,7 +15,7 @@
    "head_sha": "54470e5a91906df2fc9e8eb591480d454fdc3b7e",
    "display_title": "Merge pull request #269 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-21T20:35:33Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -85,12 +85,20 @@
    "head_sha": "d5f59ff076250ff3b3267534a47d34b1883a8165",
    "display_title": "Merge pull request #268 from kenjiicefn/team/npc",
    "created_at": "2026-12-21T20:33:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.591",
+   "combined": true,
+   "file": {
+    "id": 17478111271,
+    "size_in_bytes": 101976232,
+    "expires_at": "2027-01-20T20:35:27Z",
+    "created_at": "2026-12-21T20:35:34Z"
+   }
   },
   {
    "id": 50892748235,
@@ -657,5 +665,5 @@
    }
   }
  ],
- "at": 1797885338827
+ "at": 1797885355865
 }
