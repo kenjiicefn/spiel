@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50811076580,
+   "run_number": 817,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "da4961902e2a155b251f5f09a9574420cf7ae909",
+   "display_title": "Merge pull request #219 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T13:27:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50810785974,
    "run_number": 816,
    "head_branch": "team/kern",
@@ -99,12 +113,42 @@
    "head_sha": "ceec7efafd4677ef64c62e037878553d61fa7d63",
    "display_title": "Merge pull request #218 from kenjiicefn/team/produkte",
    "created_at": "2026-12-21T13:25:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.409",
+   "combined": true,
+   "file": {
+    "id": 17442400596,
+    "size_in_bytes": 86471471,
+    "expires_at": "2027-01-20T13:27:21Z",
+    "created_at": "2026-12-21T13:27:27Z"
+   }
+  },
+  {
+   "id": 50810747632,
+   "run_number": 814,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ceec7efafd4677ef64c62e037878553d61fa7d63",
+   "display_title": "Merge pull request #218 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-21T13:25:47Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.409",
+   "combined": false,
+   "file": {
+    "id": 17442306808,
+    "size_in_bytes": 86469961,
+    "expires_at": "2027-01-20T13:26:37Z",
+    "created_at": "2026-12-21T13:26:43Z"
+   }
   },
   {
    "id": 50810488591,
@@ -705,51 +749,7 @@
     "expires_at": "2027-01-20T13:02:58Z",
     "created_at": "2026-12-21T13:03:02Z"
    }
-  },
-  {
-   "id": 50806185162,
-   "run_number": 795,
-   "head_branch": "team/interface",
-   "head_sha": "aa70cf88e034734ce042c8ffcc586674c9cb4233",
-   "display_title": "Obstvorrat und Verwendung als Blender-Vorschau im Café-PC zeigen",
-   "created_at": "2026-12-21T13:00:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.390",
-   "combined": true,
-   "file": {
-    "id": 17438583790,
-    "size_in_bytes": 83306698,
-    "expires_at": "2027-01-20T13:02:00Z",
-    "created_at": "2026-12-21T13:02:06Z"
-   }
-  },
-  {
-   "id": 50806185162,
-   "run_number": 795,
-   "head_branch": "team/interface",
-   "head_sha": "aa70cf88e034734ce042c8ffcc586674c9cb4233",
-   "display_title": "Obstvorrat und Verwendung als Blender-Vorschau im Café-PC zeigen",
-   "created_at": "2026-12-21T13:00:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.390",
-   "combined": false,
-   "file": {
-    "id": 17440056336,
-    "size_in_bytes": 83306252,
-    "expires_at": "2027-01-20T13:01:38Z",
-    "created_at": "2026-12-21T13:01:44Z"
-   }
   }
  ],
- "at": 1797859647167
+ "at": 1797859676921
 }
