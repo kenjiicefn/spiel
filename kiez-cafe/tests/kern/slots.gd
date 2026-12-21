@@ -19,5 +19,7 @@ func run():
 		assert(g.allowed_role(2,bit))
 		g.toggle_role(2,bit)
 		assert(!g.allowed_role(2,bit) and g.allowed_role(1,bit))
+	for code in range(860,940): assert(g.role_for_order(code)==1)
+	assert(g.role_for_order(940)==0)
 	print("SLOTS OK")
 	quit()
