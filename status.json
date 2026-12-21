@@ -1,9 +1,6 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
    "ref": "refs/heads/team/kern"
   },
   {
@@ -11,6 +8,20 @@
   }
  ],
  "runs": [
+  {
+   "id": 50892930872,
+   "run_number": 997,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "54470e5a91906df2fc9e8eb591480d454fdc3b7e",
+   "display_title": "Merge pull request #269 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T20:33:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50892809725,
    "run_number": 996,
@@ -60,12 +71,20 @@
    "head_sha": "d5f59ff076250ff3b3267534a47d34b1883a8165",
    "display_title": "Merge pull request #268 from kenjiicefn/team/npc",
    "created_at": "2026-12-21T20:32:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.588",
+   "combined": true,
+   "file": {
+    "id": 17477344146,
+    "size_in_bytes": 101976179,
+    "expires_at": "2027-01-20T20:33:41Z",
+    "created_at": "2026-12-21T20:33:47Z"
+   }
   },
   {
    "id": 50892583681,
@@ -652,29 +671,7 @@
     "expires_at": "2027-01-20T20:25:11Z",
     "created_at": "2026-12-21T20:25:15Z"
    }
-  },
-  {
-   "id": 50891126203,
-   "run_number": 974,
-   "head_branch": "team/ausbau",
-   "head_sha": "b6ae2a88a4af6553e490dca018682a1c8fbbe8cf",
-   "display_title": "Problem 34 · Wohnwerk-Vitrine mit fünf Blender-Torten",
-   "created_at": "2026-12-21T20:24:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.569",
-   "combined": true,
-   "file": {
-    "id": 17477068052,
-    "size_in_bytes": 101512754,
-    "expires_at": "2027-01-20T20:25:41Z",
-    "created_at": "2026-12-21T20:25:47Z"
-   }
   }
  ],
- "at": 1797885223715
+ "at": 1797885239585
 }
