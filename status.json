@@ -9,6 +9,34 @@
  ],
  "runs": [
   {
+   "id": 50893124719,
+   "run_number": 999,
+   "head_branch": "team/npc",
+   "head_sha": "f557e068660a5ce94dce218d05cebfe21ac9d6e4",
+   "display_title": "Problem 30 · Engstellen an der Expresskasse und versperrte Sitzplätze",
+   "created_at": "2026-12-21T20:34:53Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50893116720,
+   "run_number": 998,
+   "head_branch": "team/npc",
+   "head_sha": "f557e068660a5ce94dce218d05cebfe21ac9d6e4",
+   "display_title": "Problem 30 · Engstellen an der Expresskasse und versperrte Sitzplätze",
+   "created_at": "2026-12-21T20:34:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50892930872,
    "run_number": 997,
    "head_branch": "cafe-weiterentwicklung",
@@ -613,29 +641,7 @@
     "expires_at": "2027-01-20T20:25:38Z",
     "created_at": "2026-12-21T20:25:43Z"
    }
-  },
-  {
-   "id": 50891150908,
-   "run_number": 976,
-   "head_branch": "team/kern",
-   "head_sha": "60ae9dc5d7e8aeb0455711df4bfe0e86563e9faa",
-   "display_title": "Merge pull request #263 from kenjiicefn/team/npc",
-   "created_at": "2026-12-21T20:24:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.571",
-   "combined": true,
-   "file": {
-    "id": 17477146606,
-    "size_in_bytes": 101512764,
-    "expires_at": "2027-01-20T20:26:08Z",
-    "created_at": "2026-12-21T20:26:13Z"
-   }
   }
  ],
- "at": 1797885271417
+ "at": 1797885306982
 }
