@@ -9,6 +9,20 @@
  ],
  "runs": [
   {
+   "id": 50891126203,
+   "run_number": 974,
+   "head_branch": "team/ausbau",
+   "head_sha": "b6ae2a88a4af6553e490dca018682a1c8fbbe8cf",
+   "display_title": "Problem 34 · Wohnwerk-Vitrine mit fünf Blender-Torten",
+   "created_at": "2026-12-21T20:24:21Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50890917377,
    "run_number": 973,
    "head_branch": "team/ausbau",
@@ -43,12 +57,20 @@
    "head_sha": "759c3e09ec92ad769bb73ff40eced15a8dc9bb31",
    "display_title": "Problem 28 · Projekte, Verkaufsorte und Platzieren nach Bestand",
    "created_at": "2026-12-21T20:22:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.566",
+   "combined": true,
+   "file": {
+    "id": 17477295609,
+    "size_in_bytes": 101221687,
+    "expires_at": "2027-01-20T20:24:03Z",
+    "created_at": "2026-12-21T20:24:09Z"
+   }
   },
   {
    "id": 50890820842,
@@ -621,5 +643,5 @@
    }
   }
  ],
- "at": 1797884647265
+ "at": 1797884663608
 }
