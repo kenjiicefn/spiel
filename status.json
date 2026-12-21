@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50810747632,
+   "run_number": 814,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ceec7efafd4677ef64c62e037878553d61fa7d63",
+   "display_title": "Merge pull request #218 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-21T13:25:47Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50810488591,
    "run_number": 813,
    "head_branch": "team/produkte",
    "head_sha": "1e9f3e1fa7ad6dccf8fff12338adc86928daeb2b",
    "display_title": "Acht Blender-Gerichte an den Küchenstationen mit Grillbräunung",
    "created_at": "2026-12-21T13:24:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.408",
+   "combined": true,
+   "file": {
+    "id": 17441622469,
+    "size_in_bytes": 86470408,
+    "expires_at": "2027-01-20T13:25:31Z",
+    "created_at": "2026-12-21T13:25:36Z"
+   }
+  },
+  {
+   "id": 50810488591,
+   "run_number": 813,
+   "head_branch": "team/produkte",
+   "head_sha": "1e9f3e1fa7ad6dccf8fff12338adc86928daeb2b",
+   "display_title": "Acht Blender-Gerichte an den Küchenstationen mit Grillbräunung",
+   "created_at": "2026-12-21T13:24:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.408",
+   "combined": false,
+   "file": {
+    "id": 17440089764,
+    "size_in_bytes": 86469964,
+    "expires_at": "2027-01-20T13:25:11Z",
+    "created_at": "2026-12-21T13:25:15Z"
+   }
   },
   {
    "id": 50810478241,
@@ -47,12 +91,20 @@
    "head_sha": "1e9f3e1fa7ad6dccf8fff12338adc86928daeb2b",
    "display_title": "Acht Blender-Gerichte an den Küchenstationen mit Grillbräunung",
    "created_at": "2026-12-21T13:24:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.407",
+   "combined": true,
+   "file": {
+    "id": 17440859178,
+    "size_in_bytes": 86470408,
+    "expires_at": "2027-01-20T13:25:34Z",
+    "created_at": "2026-12-21T13:25:38Z"
+   }
   },
   {
    "id": 50809708198,
@@ -697,21 +749,7 @@
     "expires_at": "2027-01-20T13:00:57Z",
     "created_at": "2026-12-21T13:01:03Z"
    }
-  },
-  {
-   "id": 50805916002,
-   "run_number": 792,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3ed384e4bc0b508520ade66efdf79b34da147a4a",
-   "display_title": "Merge pull request #210 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-21T12:59:14Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797859473944
+ "at": 1797859553232
 }
