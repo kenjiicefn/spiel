@@ -61,12 +61,42 @@
    "head_sha": "52192fedd2dc0aec58848d4d05a30f982127f1f7",
    "display_title": "Fruchtbeilagen bei sechs Gerichten abrechnen und Vorrat speichern",
    "created_at": "2026-12-21T12:56:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.383",
+   "combined": true,
+   "file": {
+    "id": 17440305701,
+    "size_in_bytes": 83273355,
+    "expires_at": "2027-01-20T12:57:56Z",
+    "created_at": "2026-12-21T12:58:00Z"
+   }
+  },
+  {
+   "id": 50805499130,
+   "run_number": 788,
+   "head_branch": "team/spielsystem",
+   "head_sha": "52192fedd2dc0aec58848d4d05a30f982127f1f7",
+   "display_title": "Fruchtbeilagen bei sechs Gerichten abrechnen und Vorrat speichern",
+   "created_at": "2026-12-21T12:56:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.383",
+   "combined": false,
+   "file": {
+    "id": 17438828005,
+    "size_in_bytes": 83240669,
+    "expires_at": "2027-01-20T12:57:56Z",
+    "created_at": "2026-12-21T12:58:01Z"
+   }
   },
   {
    "id": 50805479845,
@@ -691,5 +721,5 @@
    }
   }
  ],
- "at": 1797857881772
+ "at": 1797857898278
 }
