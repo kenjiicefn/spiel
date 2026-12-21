@@ -33,7 +33,7 @@
    "head_sha": "eb55a404d4b721727a56fcef1091a113753c408d",
    "display_title": "Merge pull request #224 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-21T13:35:27Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,42 @@
    "head_sha": "7fbdb5e01a383271735b0c299f9779bab0535a3c",
    "display_title": "Einkaufsrecht für Spezialitäten und echter LAN-Test der Obstkarte",
    "created_at": "2026-12-21T13:34:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.427",
+   "combined": true,
+   "file": {
+    "id": 17441738969,
+    "size_in_bytes": 86681172,
+    "expires_at": "2027-01-20T13:35:44Z",
+    "created_at": "2026-12-21T13:35:48Z"
+   }
+  },
+  {
+   "id": 50812369888,
+   "run_number": 832,
+   "head_branch": "team/kern",
+   "head_sha": "7fbdb5e01a383271735b0c299f9779bab0535a3c",
+   "display_title": "Einkaufsrecht für Spezialitäten und echter LAN-Test der Obstkarte",
+   "created_at": "2026-12-21T13:34:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.427",
+   "combined": false,
+   "file": {
+    "id": 17443176456,
+    "size_in_bytes": 86676019,
+    "expires_at": "2027-01-20T13:35:30Z",
+    "created_at": "2026-12-21T13:35:35Z"
+   }
   },
   {
    "id": 50812360588,
@@ -75,12 +105,20 @@
    "head_sha": "7fbdb5e01a383271735b0c299f9779bab0535a3c",
    "display_title": "Einkaufsrecht für Spezialitäten und echter LAN-Test der Obstkarte",
    "created_at": "2026-12-21T13:34:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.426",
+   "combined": true,
+   "file": {
+    "id": 17442626910,
+    "size_in_bytes": 86681172,
+    "expires_at": "2027-01-20T13:35:40Z",
+    "created_at": "2026-12-21T13:35:44Z"
+   }
   },
   {
    "id": 50812227090,
@@ -791,21 +829,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50809686539,
-   "run_number": 809,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "81226a4e28f7076671922f3a938d87cbbc011aee",
-   "display_title": "Merge pull request #215 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T13:19:58Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797860130831
+ "at": 1797860155634
 }
