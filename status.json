@@ -643,29 +643,7 @@
     "expires_at": "2027-01-20T14:36:00Z",
     "created_at": "2026-12-21T14:36:05Z"
    }
-  },
-  {
-   "id": 50823648883,
-   "run_number": 882,
-   "head_branch": "team/npc",
-   "head_sha": "6e47a775f64e6e8c3b318aa955d448f9539eb1da",
-   "display_title": "Bissen zwischen Daumen und Fingern sichtbar halten",
-   "created_at": "2026-12-21T14:34:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.477",
-   "combined": true,
-   "file": {
-    "id": 17447995802,
-    "size_in_bytes": 90134978,
-    "expires_at": "2027-01-20T14:36:10Z",
-    "created_at": "2026-12-21T14:36:15Z"
-   }
   }
  ],
- "at": 1797870149955
+ "at": 1797870163372
 }
