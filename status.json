@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50793270979,
+   "run_number": 757,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "297233863d58cafe4f775a7b71d7e4d8e32d4d35",
+   "display_title": "Merge pull request #199 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-21T11:44:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50793030470,
    "run_number": 756,
    "head_branch": "team/produkte",
    "head_sha": "5db02439aa9917656b7fa59aa80651051ae493e7",
    "display_title": "Konditorei und Röstbeutel in Blender",
    "created_at": "2026-12-21T11:42:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.351",
+   "combined": true,
+   "file": {
+    "id": 17433239588,
+    "size_in_bytes": 74622172,
+    "expires_at": "2027-01-20T11:44:12Z",
+    "created_at": "2026-12-21T11:44:17Z"
+   }
+  },
+  {
+   "id": 50793030470,
+   "run_number": 756,
+   "head_branch": "team/produkte",
+   "head_sha": "5db02439aa9917656b7fa59aa80651051ae493e7",
+   "display_title": "Konditorei und Röstbeutel in Blender",
+   "created_at": "2026-12-21T11:42:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.351",
+   "combined": false,
+   "file": {
+    "id": 17432729621,
+    "size_in_bytes": 74621725,
+    "expires_at": "2027-01-20T11:43:52Z",
+    "created_at": "2026-12-21T11:43:58Z"
+   }
   },
   {
    "id": 50793021510,
@@ -47,12 +91,20 @@
    "head_sha": "5db02439aa9917656b7fa59aa80651051ae493e7",
    "display_title": "Blender-Konditorei mit fünf Backwaren, Porzellanteller und bedruckbar…",
    "created_at": "2026-12-21T11:42:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.350",
+   "combined": true,
+   "file": {
+    "id": 17432854534,
+    "size_in_bytes": 74622173,
+    "expires_at": "2027-01-20T11:44:11Z",
+    "created_at": "2026-12-21T11:44:15Z"
+   }
   },
   {
    "id": 50792799215,
@@ -705,73 +757,7 @@
     "expires_at": "2027-01-20T10:23:25Z",
     "created_at": "2026-12-21T10:23:30Z"
    }
-  },
-  {
-   "id": 50779246902,
-   "run_number": 735,
-   "head_branch": "team/stadt",
-   "head_sha": "4baac2b9f4046c60e35d3937e6ae05b115287079",
-   "display_title": "Waldbeeren in Blender neu modelliert · Truhe, Regal und Korb",
-   "created_at": "2026-12-21T10:21:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.330",
-   "combined": true,
-   "file": {
-    "id": 17427568585,
-    "size_in_bytes": 69100268,
-    "expires_at": "2027-01-20T10:22:25Z",
-    "created_at": "2026-12-21T10:22:30Z"
-   }
-  },
-  {
-   "id": 50779246902,
-   "run_number": 735,
-   "head_branch": "team/stadt",
-   "head_sha": "4baac2b9f4046c60e35d3937e6ae05b115287079",
-   "display_title": "Waldbeeren in Blender neu modelliert · Truhe, Regal und Korb",
-   "created_at": "2026-12-21T10:21:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.330",
-   "combined": false,
-   "file": {
-    "id": 17428216786,
-    "size_in_bytes": 69099825,
-    "expires_at": "2027-01-20T10:21:52Z",
-    "created_at": "2026-12-21T10:21:58Z"
-   }
-  },
-  {
-   "id": 50779237560,
-   "run_number": 734,
-   "head_branch": "team/stadt",
-   "head_sha": "4baac2b9f4046c60e35d3937e6ae05b115287079",
-   "display_title": "Waldbeeren in Blender neu modelliert · Truhe, Regal und Korb",
-   "created_at": "2026-12-21T10:21:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.329",
-   "combined": true,
-   "file": {
-    "id": 17428841288,
-    "size_in_bytes": 69100268,
-    "expires_at": "2027-01-20T10:22:10Z",
-    "created_at": "2026-12-21T10:22:15Z"
-   }
   }
  ],
- "at": 1797853406092
+ "at": 1797853472796
 }
