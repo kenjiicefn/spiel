@@ -74,16 +74,13 @@ static func furniture(k):
 		a.shape("pot",Vector3.UP*2.56,Vector3(.54,.32,.49),GREEN)
 		a.ball(Vector3.UP*2.44,Vector3(.42,.12,.42),"ffdc98",true)
 	else:
-		for x in [-1.,1.]:
-			a.box(Vector3(x,.23,0),Vector3(.133,.46,.54),GREEN)
-		for j in 5:
-			a.box(Vector3(0,.48,j*.108-.216),Vector3(2.49,.067,.1),"9f6844")
-			a.box(Vector3(0,.606+j*.103,-.241),Vector3(2.49,.09,.062),"a17553")
+		n.add_child(preload("res://stadt/markt/Busbank.scn").instantiate())
 		a.rod(Vector3(-1.7,0,0),Vector3(-1.7,2.49,0),.067,GREEN)
 		a.shape("tube",Vector3(-1.7,2.37,0),Vector3(.74,.08,.74),GOLD,Vector3(PI/2,0,0))
 		label(n,"H",Vector3(-1.7,2.37,.05),.47).modulate=Color(GREEN)
 		m.casing(Vector3(-1.69,1.36,0),Vector3(.67,.91,.086),.027,GREEN,.2)
-		label(n,"14  KIEZ CAFÉ\n06 – 22 Uhr\n"+("jede Minute" if k==6 else "alle 90 Sek."),Vector3(-1.69,1.53,.056),.078)
+		var timetable=label(n,"14  KIEZ CAFÉ",Vector3(-1.69,1.53,.056),.067)
+		timetable.name="Fahrplan"
 		for j in 7: a.box(Vector3(-1.7,1.329-j*.047,.048),Vector3(.49-j%3*.065,.012,.007),WHITE)
 		if k>=5:
 			for x in [-1.34,1.35]:
@@ -290,6 +287,19 @@ func build_bus():
 	sound.volume_db=-24.
 	bus.add_child(sound)
 
+func blocks(p):
+	if !is_visible_in_tree() or !bus.visible: return false
+	if Rect2(6.23,8.52,3.8,1.06).has_point(p): return true
+	# No moving wall as the bus leaves. Keep the curb and open step accessible.
+	if absf(bus.position.x-10.72)>.001: return false
+	var body=Rect2(6.3,10.03,8.84,2.52)
+	if !body.has_point(p): return false
+	var boarding=absf(p.x-8.4)<.41 and step_board.position.z< -1.16
+	if boarding and p.y<10.41: return false
+	# Anyone already on the roadway when it stops can walk out.
+	var here=get_parent().get_parent().pos
+	return !body.has_point(here) or (absf(here.x-8.4)<.41 and here.y<10.41 and (p.y>=10.41 or absf(p.x-8.4)>=.41))
+
 func step(game,dt):
 	var s=game.state
 	var flags=s.get("district",0)
@@ -320,7 +330,12 @@ func step(game,dt):
 		sound.stop()
 		for r in riders: r.hide()
 		return
-	var t=fposmod(s.time,60. if flags&64 else 90.)
+	var period=60 if flags&64 else 90
+	var t=fposmod(s.time,period)
+	var sign=parts[8 if flags&64 else (7 if flags&32 else 6)].get_node("Fahrplan")
+	var wait_minutes=ceili(fposmod(16.-t,period))
+	var display="14  KIEZ CAFÉ\nAlle %d Min.\nAb in %d Min."%[period,wait_minutes]
+	if sign.text!=display: sign.text=display
 	var phase=clampf(t-8.,-8.,16.)
 	var dx=maxf(0.,-phase)-maxf(0.,phase-8.)
 	var x=10.72+dx*absf(dx)*.98
@@ -339,10 +354,10 @@ func step(game,dt):
 			for trip in s.get("travel",{}).values():
 				if trip[0].y>10. and absf(trip[1]-(s.time-t+11.35))<.05: rider.hide()
 		if !rider.visible: continue
-		var walk=maxf(age-1.1,0.)
+		var walk=maxf(age-2.25,0.)
 		var step_y=.27*(1.-smoothstep(.06,.32,age))+.14*(1.-smoothstep(-.28,-.04,age))
-		var z=10.22-1.83*minf(1.1,age)
-		rider.position=Vector3(8.4+walk*(1.24 if j!=1 else -1.35),step_y,z)
+		var z=10.22-1.83*minf(.21,age)-1.63*smoothstep(1.36,2.25,age)
+		rider.position=Vector3(8.4+1.93*smoothstep(.21,1.36,age)+walk*(1.24 if j!=1 else -1.35),step_y,z)
 		rider.rotation.y=PI if walk==0. else (PI/2 if j!=1 else -PI/2)
 		rider.walk(dt,1.)
 	var outside=game.pos.y>6. and game.pos.y<21.5 and absf(game.pos.x)<49.

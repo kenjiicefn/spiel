@@ -18,6 +18,9 @@ func run():
 	transit.step(g,.016)
 	assert(transit.step_board.position.z< -1.2)
 	assert(transit.riders[0].visible and transit.riders[0].position.y>.23)
+	assert(!g.city.allowed(Vector2(8.44,9.12)))
+	assert(!g.city.allowed(Vector2(10.72,11.28)))
+	assert(g.city.allowed(Vector2(8.4,10.17)))
 	s.time=17.
 	transit.step(g,.016)
 	assert(transit.step_board.position.z> -1.)

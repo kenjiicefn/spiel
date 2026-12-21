@@ -193,8 +193,12 @@ func hall(shop):
 			for i in 3:
 				b.box(Vector3(side*(1.12+i*.67),h+1.54,0),Vector3(.052,3.12,.11),DARK)
 			for z in [2.,5.,8.,10.]:
-				b.box(Vector3(side*2.12,h+3.26,z),Vector3(3.72,.076,.143),DARK)
-				b.box(Vector3(side*2.12,h+3.211,z),Vector3(3.61,.026,.13),"ffefce",Vector3.ZERO,true)
+				var light=preload("res://stadt/markt/Lichtband.scn").instantiate()
+				room.add_child(light)
+				var short_run=level==0 and side<0 and z<=8.
+				light.position=base+Vector3(side*(1.34 if short_run else 2.12),h+3.26,z)
+				if short_run: light.scale.x=.56
+
 	for h in [3.32,6.99]:
 		b.box(Vector3(0,h,-.14),Vector3(9.38,.66,.46),tone)
 		b.box(Vector3(0,h-.3,-.38),Vector3(9.42,.03,.046),GOLD)
@@ -223,7 +227,7 @@ func hall(shop):
 		for i in 8:
 			var kind=SHOP[shop][8*level+i]
 			if kind>=7+Studio.ITEMS.size(): continue
-			var p=base+Vector3([-1.2,1.14,3.38][i%3],h,3.98+floori(i/3.)*2.87)
+			var p=base+Vector3([-1.18,.92,3.02][i%3],h,4.14+floori(i/3.)*2.48)
 			var art=Studio.make(kind) if kind>6 else game.build.model(game,6).duplicate(0)
 			if kind==6:
 				art.transform=Transform3D.IDENTITY
@@ -235,11 +239,12 @@ func hall(shop):
 			art.position=p+Vector3.UP*.097
 			art.rotation.y=PI
 			var half=game.build.extent_for(kind,0)
-			var scale_factor=minf(1.,minf(.93/half.x,.93/half.y))
+			var scale_factor=minf(1.,minf(.62/half.x,.60/half.y))
 			art.scale=Vector3.ONE*scale_factor
-			var r=Vector2(maxf(.68,half.x*scale_factor+.09),maxf(.63,half.y*scale_factor+.07))
-			a.box(p+Vector3.UP*.045,Vector3(r.x*2,.09,r.y*2),DARK)
-			a.box(p+Vector3(0,.077,-r.y),Vector3(r.x*2,.026,.022),GOLD)
+			var r=Vector2(.66,.64)
+			var stand=preload("res://stadt/markt/Sockel.scn").instantiate()
+			room.add_child(stand)
+			stand.position=p
 			if kind in PAINTABLE:
 				var rail=preload("res://stadt/markt/farbkarte.scn").instantiate()
 				room.add_child(rail)
@@ -247,8 +252,10 @@ func hall(shop):
 				samples[kind]=art
 				label(game.build.title(kind)+"\n%d €  /  R · Farbe"%game.build.price(kind),p+Vector3(0,.33,-r.y-.042),.061)
 			else:
-				a.box(p+Vector3(0,.253,-r.y),Vector3(1.24,.237,.066),tone)
-				label(game.build.title(kind)+"\n%d €"%game.build.price(kind),p+Vector3(0,.254,-r.y-.04),.073)
+				var plate=preload("res://stadt/markt/Preistafel.scn").instantiate()
+				room.add_child(plate)
+				plate.position=p+Vector3(0,.205,-r.y)
+				label(game.build.title(kind)+"\n%d €"%game.build.price(kind),p+Vector3(0,.205,-r.y-.027),.061)
 			var logical=Vector2(p.x+300*level,p.z)
 			obstacles.append(Rect2(logical-r-Vector2.ONE*.185,(r+Vector2.ONE*.185)*2))
 			displays.append([logical,kind,shop])
@@ -271,6 +278,7 @@ func hall(shop):
 	add_child(clerk)
 	clerk.build(9+shop)
 	clerk.position=pay+Vector3(0,0,-.84)
+	obstacles.append(Rect2(pay.x-.37,pay.z-1.19,.74,.75))
 	cashiers.append(clerk)
 	a.box(pay+Vector3(0,2.34,0),Vector3(1.59,.37,.09),tone)
 	for d in [-.62,.62]: a.rod(pay+Vector3(d,2.51,0),pay+Vector3(d,3.5,0),.018,GOLD)
@@ -278,6 +286,7 @@ func hall(shop):
 	a.finish()
 
 func clear(p):
+	if p.y>8 and p.y<15 and city!=null and city.transit.blocks(p): return false
 	if p.x<300 and p.y> -20. and p.y<22.7: return true
 	var up=p.x>300
 	var x=p.x-(300 if up else 0)
@@ -655,6 +664,15 @@ func update(dt):
 		game.target=-11
 		game.hint.show()
 		game.hint.text=("E · Bezahlen    %d €"%total(cart) if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])
+		if counter<0 and selected>=0 and selected<100:
+			var owned=game.build.count(s,selected)
+			var stored=0
+			var pending=0
+			for piece in s.extra:
+				if piece[0]==selected and piece[1]==null: stored+=1
+			for key in cart:
+				if base_kind(key)==selected: pending+=1
+			game.hint.text+="\nAufgestellt %d · Lager %d · Korb %d · Limit %d"%[owned-stored,stored,pending,game.build.limit(s)]
 		var deal=daily_pair(s.day)
 		if counter==4: game.hint.text="E · SB-Kasse   /   Karte   %d €"%total(cart)
 		if counter>=0 and active_store==2 and saving(s.day,cart)>0:
