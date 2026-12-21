@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50812227090,
+   "run_number": 830,
+   "head_branch": "team/spielsystem",
+   "head_sha": "e0e3cf9ba970258a2a716d43b9700e611a3a1a6b",
+   "display_title": "Frische Beilagen für 15 Spezialitäten an allen drei Kassen",
+   "created_at": "2026-12-21T13:33:57Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50812218657,
+   "run_number": 829,
+   "head_branch": "team/spielsystem",
+   "head_sha": "e0e3cf9ba970258a2a716d43b9700e611a3a1a6b",
+   "display_title": "Frische Beilagen für 15 Spezialitäten an allen drei Kassen",
+   "created_at": "2026-12-21T13:33:54Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50812071998,
    "run_number": 828,
    "head_branch": "team/interface",
@@ -711,51 +739,7 @@
     "expires_at": "2027-01-20T13:16:21Z",
     "created_at": "2026-12-21T13:16:25Z"
    }
-  },
-  {
-   "id": 50808613785,
-   "run_number": 806,
-   "head_branch": "team/stadt",
-   "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
-   "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
-   "created_at": "2026-12-21T13:14:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.401",
-   "combined": true,
-   "file": {
-    "id": 17440714612,
-    "size_in_bytes": 83794964,
-    "expires_at": "2027-01-20T13:15:15Z",
-    "created_at": "2026-12-21T13:15:19Z"
-   }
-  },
-  {
-   "id": 50808613785,
-   "run_number": 806,
-   "head_branch": "team/stadt",
-   "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
-   "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
-   "created_at": "2026-12-21T13:14:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.401",
-   "combined": false,
-   "file": {
-    "id": 17440837168,
-    "size_in_bytes": 83793825,
-    "expires_at": "2027-01-20T13:14:51Z",
-    "created_at": "2026-12-21T13:14:56Z"
-   }
   }
  ],
- "at": 1797860025914
+ "at": 1797860047812
 }
