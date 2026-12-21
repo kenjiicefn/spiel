@@ -33,7 +33,7 @@
    "head_sha": "a6cd84496df568ae9fca2a6f1e7bcb41b995445c",
    "display_title": "Blender · Siebträger, Mühlen, Porzellan und Milchbar",
    "created_at": "2026-12-21T10:50:24Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,42 @@
    "head_sha": "a4690eeecd0b6863019f9ca16e7358096e2fcfb2",
    "display_title": "Blender · Siebträger, Mühlen, Porzellan und Milchbar",
    "created_at": "2026-12-21T10:49:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.337",
+   "combined": true,
+   "file": {
+    "id": 17430221942,
+    "size_in_bytes": 73168012,
+    "expires_at": "2027-01-20T10:50:47Z",
+    "created_at": "2026-12-21T10:50:52Z"
+   }
+  },
+  {
+   "id": 50783992024,
+   "run_number": 742,
+   "head_branch": "team/produkte",
+   "head_sha": "a4690eeecd0b6863019f9ca16e7358096e2fcfb2",
+   "display_title": "Blender · Siebträger, Mühlen, Porzellan und Milchbar",
+   "created_at": "2026-12-21T10:49:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.337",
+   "combined": false,
+   "file": {
+    "id": 17430760966,
+    "size_in_bytes": 73167567,
+    "expires_at": "2027-01-20T10:50:06Z",
+    "created_at": "2026-12-21T10:50:11Z"
+   }
   },
   {
    "id": 50783980287,
@@ -75,12 +105,20 @@
    "head_sha": "a4690eeecd0b6863019f9ca16e7358096e2fcfb2",
    "display_title": "Kaffeebar aus Blender mit sechs unabhängigen Druckanzeigen und Milchs…",
    "created_at": "2026-12-21T10:49:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.336",
+   "combined": true,
+   "file": {
+    "id": 17429842819,
+    "size_in_bytes": 73168010,
+    "expires_at": "2027-01-20T10:50:50Z",
+    "created_at": "2026-12-21T10:50:56Z"
+   }
   },
   {
    "id": 50782577504,
@@ -765,5 +803,5 @@
    }
   }
  ],
- "at": 1797850235260
+ "at": 1797850265953
 }
