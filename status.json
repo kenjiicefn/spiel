@@ -47,12 +47,20 @@
    "head_sha": "12ec7f3bb8501dc46797c9df6d5f33d4d692ef62",
    "display_title": "Kontaktgrill, Kühlauszug und Möbelscanner mit zehn animierbaren Blend…",
    "created_at": "2026-12-21T12:32:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.362",
+   "combined": true,
+   "file": {
+    "id": 17437434045,
+    "size_in_bytes": 79763415,
+    "expires_at": "2027-01-20T12:33:06Z",
+    "created_at": "2026-12-21T12:33:10Z"
+   }
   },
   {
    "id": 50794834465,
@@ -727,51 +735,7 @@
     "expires_at": "2027-01-20T10:53:25Z",
     "created_at": "2026-12-21T10:53:30Z"
    }
-  },
-  {
-   "id": 50784445168,
-   "run_number": 747,
-   "head_branch": "team/kern",
-   "head_sha": "142bd4f0cdc8519fda6450e66b864e00c2796b76",
-   "display_title": "Speichertest atelier94 mit gültigem Slot und Prüfung der Obergrenze",
-   "created_at": "2026-12-21T10:52:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.342",
-   "combined": true,
-   "file": {
-    "id": 17429713662,
-    "size_in_bytes": 73167780,
-    "expires_at": "2027-01-20T10:53:31Z",
-    "created_at": "2026-12-21T10:53:36Z"
-   }
-  },
-  {
-   "id": 50784445168,
-   "run_number": 747,
-   "head_branch": "team/kern",
-   "head_sha": "142bd4f0cdc8519fda6450e66b864e00c2796b76",
-   "display_title": "Speichertest atelier94 mit gültigem Slot und Prüfung der Obergrenze",
-   "created_at": "2026-12-21T10:52:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.342",
-   "combined": false,
-   "file": {
-    "id": 17431096199,
-    "size_in_bytes": 73167337,
-    "expires_at": "2027-01-20T10:52:57Z",
-    "created_at": "2026-12-21T10:53:03Z"
-   }
   }
  ],
- "at": 1797856373388
+ "at": 1797856406000
 }
