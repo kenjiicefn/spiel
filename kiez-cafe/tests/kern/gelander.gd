@@ -48,6 +48,18 @@ func run():
 		assert(g.jump_height<.86 and g.jump_speed<0.)
 		for frame in fps: g.jump_step(1./fps)
 		assert(g.jump_height==0. and g.jump_speed==0.)
+		g.pos=Vector2(12.7,-2.5)
+		for leg in [Vector2(0,4.7),Vector2(1.5,0),Vector2(0,-4.7),Vector2(0,4.7),Vector2(-1.5,0),Vector2(0,-4.7)]:
+			var frames=ceili(leg.length()*fps/3.)
+			for frame in frames:
+				var previous=g.Ausbau.world(g.pos)
+				g.move_frame(leg/frames,1./fps)
+				assert(g.city.allowed(g.pos))
+				assert(g.Ausbau.world(g.pos).distance_to(previous)<3.7/fps)
+			if leg.x!=0: assert((g.pos.x>90)==(leg.x>0))
+			if leg.y<0:
+				assert(is_equal_approx(g.Ausbau.world(g.pos).y,4.6 if g.pos.x>90 else 0.))
+		assert(g.pos.distance_to(Vector2(12.7,-2.5))<.003)
 		g.pos=Vector2(-193,-15)
 		g.support_height=.92
 		g.jump_height=.92
