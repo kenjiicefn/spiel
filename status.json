@@ -47,12 +47,42 @@
    "head_sha": "fb9da0df66617a215495f8da56d042e0296a632e",
    "display_title": "Blender-Etagenofen mit getrennter Anzeige beider Backvorgänge",
    "created_at": "2026-12-21T11:45:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.356",
+   "combined": true,
+   "file": {
+    "id": 17433134387,
+    "size_in_bytes": 77601838,
+    "expires_at": "2027-01-20T11:47:32Z",
+    "created_at": "2026-12-21T11:47:37Z"
+   }
+  },
+  {
+   "id": 50793512529,
+   "run_number": 761,
+   "head_branch": "team/laden",
+   "head_sha": "fb9da0df66617a215495f8da56d042e0296a632e",
+   "display_title": "Blender-Etagenofen mit getrennter Anzeige beider Backvorgänge",
+   "created_at": "2026-12-21T11:45:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.356",
+   "combined": false,
+   "file": {
+    "id": 17434711009,
+    "size_in_bytes": 77603619,
+    "expires_at": "2027-01-20T11:46:42Z",
+    "created_at": "2026-12-21T11:46:48Z"
+   }
   },
   {
    "id": 50793503893,
@@ -751,5 +781,5 @@
    }
   }
  ],
- "at": 1797853656107
+ "at": 1797853671515
 }
