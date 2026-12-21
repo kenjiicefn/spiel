@@ -33,12 +33,42 @@
    "head_sha": "83e64ea406895b23620c05560aeb3cebb33cf270",
    "display_title": "Backteigtruhe und zwölf sichtbare Artikel im Einkaufskorb",
    "created_at": "2026-12-21T13:05:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.393",
+   "combined": true,
+   "file": {
+    "id": 17440327950,
+    "size_in_bytes": 83653338,
+    "expires_at": "2027-01-20T13:06:05Z",
+    "created_at": "2026-12-21T13:06:09Z"
+   }
+  },
+  {
+   "id": 50806957843,
+   "run_number": 798,
+   "head_branch": "team/stadt",
+   "head_sha": "83e64ea406895b23620c05560aeb3cebb33cf270",
+   "display_title": "Backteigtruhe und zwölf sichtbare Artikel im Einkaufskorb",
+   "created_at": "2026-12-21T13:05:06Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.393",
+   "combined": false,
+   "file": {
+    "id": 17440259066,
+    "size_in_bytes": 83652897,
+    "expires_at": "2027-01-20T13:05:55Z",
+    "created_at": "2026-12-21T13:06:01Z"
+   }
   },
   {
    "id": 50806925714,
@@ -47,12 +77,20 @@
    "head_sha": "83e64ea406895b23620c05560aeb3cebb33cf270",
    "display_title": "Backteigtruhe und zwölf sichtbare Artikel im Einkaufskorb",
    "created_at": "2026-12-21T13:04:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.392",
+   "combined": true,
+   "file": {
+    "id": 17440580921,
+    "size_in_bytes": 83653338,
+    "expires_at": "2027-01-20T13:05:59Z",
+    "created_at": "2026-12-21T13:06:04Z"
+   }
   },
   {
    "id": 50806480540,
@@ -615,51 +653,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50803816373,
-   "run_number": 778,
-   "head_branch": "team/kern",
-   "head_sha": "6a45377e9b21b6aec5998c852420be291dc3d9bc",
-   "display_title": "Koop für Geräte und Bewegungen im Kaufhaus korrigieren",
-   "created_at": "2026-12-21T12:46:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.373",
-   "combined": true,
-   "file": {
-    "id": 17438757277,
-    "size_in_bytes": 83080647,
-    "expires_at": "2027-01-20T12:47:55Z",
-    "created_at": "2026-12-21T12:48:00Z"
-   }
-  },
-  {
-   "id": 50803816373,
-   "run_number": 778,
-   "head_branch": "team/kern",
-   "head_sha": "6a45377e9b21b6aec5998c852420be291dc3d9bc",
-   "display_title": "Koop für Geräte und Bewegungen im Kaufhaus korrigieren",
-   "created_at": "2026-12-21T12:46:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.373",
-   "combined": false,
-   "file": {
-    "id": 17438282652,
-    "size_in_bytes": 82640879,
-    "expires_at": "2027-01-20T12:47:34Z",
-    "created_at": "2026-12-21T12:47:40Z"
-   }
   }
  ],
- "at": 1797858328280
+ "at": 1797858381439
 }
