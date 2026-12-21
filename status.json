@@ -33,7 +33,7 @@
    "head_sha": "4b020e63ecf5e9e57be285914f92fddd667b8254",
    "display_title": "Teamregeln für Blender und Entwicklungsplan 0.10 bis 1.0",
    "created_at": "2026-12-21T11:39:32Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -773,5 +773,5 @@
    }
   }
  ],
- "at": 1797853182705
+ "at": 1797853199683
 }
