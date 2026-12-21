@@ -20,6 +20,13 @@ func finish_name():
 
 func tinted(mat,id):
 	if !(mat is StandardMaterial3D) or mat.emission_enabled or mat.metallic>.4: return null
+	if mat.vertex_color_use_as_albedo and mat.albedo_color==Color.WHITE and !mat.albedo_texture:
+		if id==0: return mat
+		var fabric=ShaderMaterial.new()
+		fabric.shader=preload("res://ausbau/stoff.gdshader")
+		fabric.set_shader_parameter("finish_color",Color(PAINT[id]))
+		fabric.set_shader_parameter("fabric_roughness",mat.roughness)
+		return fabric
 	var base=mat.get_meta("base_paint",mat.albedo_color)
 	if base.v<.16 or base.v>.92 or base.a<1.: return null
 	var paint=mat.duplicate()
