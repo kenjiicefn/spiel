@@ -6,6 +6,7 @@ var hand_model
 var shown=-1
 var places=[]
 var aim_id=-1
+var aim_batch=-1
 
 static func reserved(s,id):
 	var n=s.hands.values().count(id)+s.counter_goods.count(id)
@@ -117,13 +118,30 @@ func render(g):
 func focus(g):
 	aim_id=-1
 	var dir=-g.cam.global_basis.z
-	for batch in g.state.get("outbox",[]):
-		if batch[2]!=0: continue
-		var pt=g.dispatch.source(g,batch[0])
-		var delta=pt-g.pos
-		if g.pos.y< -5.49 and g.pos.x<0 and delta.length()<1.9 and (delta.length()<.58 or delta.normalized().dot(Vector2(dir.x,dir.z))>.24):
-			aim_id=batch[0]
-			return aim_id
+	aim_batch=-1
+	if g.pos.y< -5.49 and g.pos.x<0:
+		var nearest=.139
+		var queue=g.state.get("outbox",[])
+		for index in queue.size():
+			var batch=queue[index]
+			var id=batch[0]
+			if batch[2]!=0 or g.dispatch.source(g,id).distance_to(g.pos)>=1.9: continue
+			var targets=[]
+			if id<8:
+				targets.append(g.dispatch.plate_point(g,id))
+			else:
+				var tray=g.city.wing.output[int((id-8)/2)][id%2]
+				for dish in tray.get_children():
+					if dish.is_visible_in_tree(): targets.append(dish.global_position)
+			for point in targets:
+				var delta=point+Vector3.UP*.054-g.cam.global_position
+				var depth=delta.dot(dir)
+				var miss=(delta-dir*depth).length()
+				if depth>0 and depth<2.6 and miss<nearest:
+					nearest=miss
+					aim_id=id
+					aim_batch=index
+		return aim_id
 	var best=.13
 	for id in g.FOOD.size():
 		if available(g.state,id)<=0 or !g.state.open or g.state.time<g.state.arrive or id not in g.basket(): continue

@@ -4,6 +4,14 @@ extends RefCounted
 const Plate=preload("res://produkte/teller.gd")
 const DROP=Vector2(.42,-2.02)
 var dishes={}
+var rack
+const RACK_ORIGIN=Vector3(2.72,1.06,-3.615)
+
+static func plate_point(g,id):
+	if id<8:
+		return g.city.appliances.to_global(RACK_ORIGIN+Vector3((id-4.5)*.288,.002,0))
+	var tray=g.city.wing.output[int((id-8)/2)][id%2]
+	return tray.get_child(0).global_position
 
 static func source(g,id):
 	if id>=8: return g.state.sites[int((id-8)/2)]+Vector2(0,1.04)
@@ -51,6 +59,11 @@ static func interact(g,peer,p,id):
 
 func update(g):
 	var s=g.state
+	if !is_instance_valid(rack):
+		rack=preload("res://kern/Ofenpass.scn").instantiate()
+		g.city.appliances.add_child(rack)
+		rack.position=RACK_ORIGIN
+	rack.visible=s.get("rear_kitchen",false) and s.level
 	var keep={}
 	for batch in s.get("outbox",[]):
 		var id=batch[0]
@@ -69,14 +82,7 @@ func update(g):
 			dish.position=actor.to_global(Vector3(.18,1.08,.41))
 			dish.rotation.y=actor.rotation.y
 		else:
-			var pt=source(g,id)
-			var offset=Vector2(.35,(id-4.5)*.245)
-			dish.position=g.Ausbau.world(pt+offset)+Vector3.UP*1.06
-			if !dish.has_meta("support"):
-				var metal=preload("res://produkte/barista.gd").new(dish)
-				metal.casing(Vector3(-.26,-.026,0),Vector3(.82,.049,.242),.011,"95a29f",.59)
-				metal.casing(Vector3(.144,-.018,0),Vector3(.012,.036,.238),.004,"d2a569",.52)
-				dish.set_meta("support",true)
+			dish.position=plate_point(g,id)
 	for key in dishes.keys():
 		if !keep.has(key):
 			dishes[key].queue_free()

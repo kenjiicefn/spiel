@@ -114,8 +114,6 @@ var emitters=[]
 var cursor=0
 var previous={}
 var last_pos=Vector2.INF
-var walked=0.
-var foot=0
 var bell_wait=0.
 
 func spatial(key,point,gain,pitch=1.):
@@ -145,13 +143,6 @@ func door(id,opened,point,listener):
 	if changed(id,opened) and listener.distance_squared_to(point)<144. and absf(listener.y-point.y)<3.:
 		spatial("auf" if opened else "zu",point,.37)
 
-static func floor_kind(p):
-	if p.x>90: return "holz"
-	if p.x< -90 or (p.x< -6 and p.y<5.) or p.y< -4.7: return "stein"
-	if p.y>=23. and (absf(p.x-11.6)<4.8 or absf(p.x-36.4)<4.8) and p.y<=34.: return "stein"
-	if p.y>=6.: return "weg"
-	return "holz"
-
 func ambience(g,dt):
 	if !g.playing:
 		if last_pos.is_finite(): reset_room()
@@ -165,13 +156,6 @@ func ambience(g,dt):
 		if bell_wait==0. and absf(p.x)<.85 and (last_pos.y<6.)!=(p.y<6.):
 			bell_wait=1.
 			spatial("glocke",Vector3(0,2.25,6),.32)
-		if g.jump_speed==0 and g.jump_height==g.support_height:
-			walked+=distance
-			if walked>=.82:
-				walked-=.82
-				foot+=1
-				spatial(floor_kind(p),listener-Vector3.UP*1.52,.23,.96+.025*(foot%5))
-	else: walked=0.
 	last_pos=p
 	for i in g.city.doors.centres.size():
 		var centre=g.city.doors.centres[i]
@@ -210,8 +194,8 @@ func ambience(g,dt):
 				spatial("kasse",desk,.24,.92+.04*i)
 
 func reset_room():
+	cursor=0
 	last_pos=Vector2.INF
 	previous.clear()
-	walked=0.
 	bell_wait=0.
 	for channel in emitters: channel.stop()
