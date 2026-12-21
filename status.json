@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
-   "id": 50813565206,
-   "run_number": 846,
+   "id": 50813786172,
+   "run_number": 847,
    "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ff7a282dce4e773c9e043196a57c1d73fee673fa",
-   "display_title": "Merge pull request #228 from kenjiicefn/team/interface",
-   "created_at": "2026-12-21T13:41:27Z",
+   "head_sha": "8008dd66f35a2e9147be71577bf68d133001114b",
+   "display_title": "Merge pull request #229 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T13:42:42Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": true
+  },
+  {
+   "id": 50813565206,
+   "run_number": 846,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ff7a282dce4e773c9e043196a57c1d73fee673fa",
+   "display_title": "Merge pull request #228 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T13:41:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.441",
+   "combined": true,
+   "file": {
+    "id": 17443815776,
+    "size_in_bytes": 86854962,
+    "expires_at": "2027-01-20T13:42:40Z",
+    "created_at": "2026-12-21T13:42:45Z"
+   }
+  },
+  {
+   "id": 50813565206,
+   "run_number": 846,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ff7a282dce4e773c9e043196a57c1d73fee673fa",
+   "display_title": "Merge pull request #228 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T13:41:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.441",
+   "combined": false,
+   "file": {
+    "id": 17442677408,
+    "size_in_bytes": 86853171,
+    "expires_at": "2027-01-20T13:42:13Z",
+    "created_at": "2026-12-21T13:42:18Z"
+   }
   },
   {
    "id": 50813347052,
@@ -719,51 +763,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50811568245,
-   "run_number": 824,
-   "head_branch": "team/kern",
-   "head_sha": "3a669720a8f0447ebfae90a7a3e61e64e89a1d38",
-   "display_title": "Koop-Rechte für die Obstkarte im Cafébüro",
-   "created_at": "2026-12-21T13:30:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.419",
-   "combined": true,
-   "file": {
-    "id": 17440639614,
-    "size_in_bytes": 86676462,
-    "expires_at": "2027-01-20T13:31:31Z",
-    "created_at": "2026-12-21T13:31:35Z"
-   }
-  },
-  {
-   "id": 50811568245,
-   "run_number": 824,
-   "head_branch": "team/kern",
-   "head_sha": "3a669720a8f0447ebfae90a7a3e61e64e89a1d38",
-   "display_title": "Koop-Rechte für die Obstkarte im Cafébüro",
-   "created_at": "2026-12-21T13:30:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.419",
-   "combined": false,
-   "file": {
-    "id": 17442815519,
-    "size_in_bytes": 86674944,
-    "expires_at": "2027-01-20T13:31:09Z",
-    "created_at": "2026-12-21T13:31:14Z"
-   }
   }
  ],
- "at": 1797860514347
+ "at": 1797860585270
 }
