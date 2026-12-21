@@ -2,9 +2,54 @@
  "refs": [
   {
    "ref": "refs/heads/team/interface"
+  },
+  {
+   "ref": "refs/heads/team/kern"
   }
  ],
  "runs": [
+  {
+   "id": 50889432394,
+   "run_number": 953,
+   "head_branch": "team/kern",
+   "head_sha": "ad5ba43b525c9500d612b9cef9c0e1e8f3e3c1f8",
+   "display_title": "Merge pull request #258 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T20:15:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50889409158,
+   "run_number": 952,
+   "head_branch": "team/interface",
+   "head_sha": "5bb35b899e8ebdfbdae9859c2ecf63f9a6ae6007",
+   "display_title": "Probleme 10 und 15 · zwei stabile Kameras und vier Live-Bons am Team-PC",
+   "created_at": "2026-12-21T20:15:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50889394855,
+   "run_number": 951,
+   "head_branch": "team/interface",
+   "head_sha": "5bb35b899e8ebdfbdae9859c2ecf63f9a6ae6007",
+   "display_title": "Probleme 10 und 15 · zwei stabile Kameras und vier Live-Bons am Team-PC",
+   "created_at": "2026-12-21T20:15:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50888904456,
    "run_number": 950,
@@ -598,73 +643,7 @@
     "expires_at": "2027-01-20T18:53:06Z",
     "created_at": "2026-12-21T18:53:10Z"
    }
-  },
-  {
-   "id": 50873658379,
-   "run_number": 932,
-   "head_branch": "team/kern",
-   "head_sha": "f9ec9db5d7dadf2b5de2c74de694f07252e01a17",
-   "display_title": "Fester Blender-Ofenpass, direkte Tellerwahl und lautlose Schritte",
-   "created_at": "2026-12-21T18:50:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.527",
-   "combined": true,
-   "file": {
-    "id": 17469721214,
-    "size_in_bytes": 99144825,
-    "expires_at": "2027-01-20T18:51:42Z",
-    "created_at": "2026-12-21T18:51:46Z"
-   }
-  },
-  {
-   "id": 50873658379,
-   "run_number": 932,
-   "head_branch": "team/kern",
-   "head_sha": "f9ec9db5d7dadf2b5de2c74de694f07252e01a17",
-   "display_title": "Fester Blender-Ofenpass, direkte Tellerwahl und lautlose Schritte",
-   "created_at": "2026-12-21T18:50:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.527",
-   "combined": false,
-   "file": {
-    "id": 17468747974,
-    "size_in_bytes": 99144610,
-    "expires_at": "2027-01-20T18:51:32Z",
-    "created_at": "2026-12-21T18:51:37Z"
-   }
-  },
-  {
-   "id": 50873633593,
-   "run_number": 931,
-   "head_branch": "team/kern",
-   "head_sha": "f9ec9db5d7dadf2b5de2c74de694f07252e01a17",
-   "display_title": "Fester Blender-Ofenpass, direkte Tellerwahl und lautlose Schritte",
-   "created_at": "2026-12-21T18:50:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.526",
-   "combined": true,
-   "file": {
-    "id": 17468492956,
-    "size_in_bytes": 99144827,
-    "expires_at": "2027-01-20T18:51:57Z",
-    "created_at": "2026-12-21T18:52:03Z"
-   }
   }
  ],
- "at": 1797884067309
+ "at": 1797884122231
 }
