@@ -8,40 +8,8 @@ const WHITE="ffe9c9"
 
 static func pastry(node,j):
 	var m=Model.new(node)
-	var g=Craft.new(node,true)
-	var p=Vector3.ZERO
-	m.turn(p,[[0,0],[79,0],[106,9],[112,15],[110,18],[79,9],[0,9]],WHITE)
-	if j==0:
-		for k in 2:
-			var ring=TorusMesh.new()
-			ring.inner_radius=.021 if k else .023
-			ring.outer_radius=.085 if k else .083
-			ring.rings=52
-			m.part(ring,Vector3.UP*(.041+.01*k),"df6085" if k else "c5782b").scale.y=.83 if k else 1.
-		for i in 48:
-			var a=i*2.4
-			var r=.053+.019*sin(i*7.)
-			var u=Vector3(r*sin(a),.077-.005*pow(sin(i*7.),2),r*cos(a))
-			g.shape("ball",u,Vector3(.013,.004,.004),[WHITE,"ffe748","63e0b5","70271b"][i%4],Vector3(0,i*1.8,0))
-	elif j==1:
-		m.turn(p,[[0,9],[43,9],[59,82],[0,82]],"9a532d")
-		for i in 32:
-			var dir=Vector3(sin(i*TAU/32),0,cos(i*TAU/32))
-			g.rod(dir*.043+Vector3.UP*.009,dir*.059+Vector3.UP*.082,.007,"dda965")
-		g.ball(Vector3.UP*.088,Vector3(.151,.106,.151),"894122")
-		for i in 23:
-			var r=.061*sqrt(i/23.)
-			g.ball(Vector3(r*sin(i*2.4),.088+.053*sqrt(1.-pow(r/.075,2)),r*cos(i*2.4)),Vector3.ONE*.014,"36190e")
-	elif j==2: m.cake(Vector3.UP*.009,g,0)
-	else:
-		m.turn(p,[[0,9],[78,9],[88,42],[86,49],[0,49]],"c78141")
-		m.turn(p,[[0,49],[79,49],[79,53],[70,55],[0,55]],"421b10")
-		for i in 10:
-			var a=i*TAU/10
-			var v=Vector3(.058*sin(a),.058,.058*cos(a))
-			g.ball(v,Vector3(.033,.021,.033),WHITE)
-			g.shape("ball",v+Vector3.UP*.011,Vector3(.011,.008,.019),"421b10",Vector3(0,a,0))
-	g.finish()
+	m.mount(preload("res://produkte/bar/Tortenteller.scn"),Vector3.ZERO)
+	m.bake(4+j,Vector3.UP*.009)
 
 static func fountain(root):
 	var m=Model.new(root)
