@@ -33,7 +33,7 @@
    "head_sha": "b71afdfc7b629b14243122d4e935aa4a3b4f907d",
    "display_title": "Merge pull request #217 from kenjiicefn/team/interface",
    "created_at": "2026-12-21T13:20:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -667,51 +667,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50805655886,
-   "run_number": 790,
-   "head_branch": "team/npc",
-   "head_sha": "03a1098dd7df89f517fce2c5fb393a683026a4bd",
-   "display_title": "Blender-Fruchtteller passend zur Bestellung in zwei Bissen leeren",
-   "created_at": "2026-12-21T12:57:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.385",
-   "combined": true,
-   "file": {
-    "id": 17438219455,
-    "size_in_bytes": 83306025,
-    "expires_at": "2027-01-20T12:58:53Z",
-    "created_at": "2026-12-21T12:58:58Z"
-   }
-  },
-  {
-   "id": 50805655886,
-   "run_number": 790,
-   "head_branch": "team/npc",
-   "head_sha": "03a1098dd7df89f517fce2c5fb393a683026a4bd",
-   "display_title": "Blender-Fruchtteller passend zur Bestellung in zwei Bissen leeren",
-   "created_at": "2026-12-21T12:57:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.385",
-   "combined": false,
-   "file": {
-    "id": 17438983568,
-    "size_in_bytes": 83273329,
-    "expires_at": "2027-01-20T12:58:25Z",
-    "created_at": "2026-12-21T12:58:30Z"
-   }
   }
  ],
- "at": 1797859212808
+ "at": 1797859228098
 }
