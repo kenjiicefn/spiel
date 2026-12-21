@@ -9,6 +9,34 @@
  ],
  "runs": [
   {
+   "id": 50892748235,
+   "run_number": 995,
+   "head_branch": "team/kern",
+   "head_sha": "60c9e107b54221c1dcbdc3f9ef9e18b53c49a03a",
+   "display_title": "Problem 29 · Kooperativer Standflächenwechsel und beide Treppenläufe",
+   "created_at": "2026-12-21T20:32:54Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50892739408,
+   "run_number": 994,
+   "head_branch": "team/kern",
+   "head_sha": "60c9e107b54221c1dcbdc3f9ef9e18b53c49a03a",
+   "display_title": "Problem 29 · Kooperativer Standflächenwechsel und beide Treppenläufe",
+   "created_at": "2026-12-21T20:32:51Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50892656993,
    "run_number": 993,
    "head_branch": "team/kern",
@@ -613,73 +641,7 @@
     "expires_at": "2027-01-20T20:24:38Z",
     "created_at": "2026-12-21T20:24:44Z"
    }
-  },
-  {
-   "id": 50890829616,
-   "run_number": 972,
-   "head_branch": "team/interface",
-   "head_sha": "759c3e09ec92ad769bb73ff40eced15a8dc9bb31",
-   "display_title": "Problem 28 · Projekte, Verkaufsorte und Platzieren nach Bestand",
-   "created_at": "2026-12-21T20:22:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.567",
-   "combined": true,
-   "file": {
-    "id": 17476783465,
-    "size_in_bytes": 101221658,
-    "expires_at": "2027-01-20T20:24:26Z",
-    "created_at": "2026-12-21T20:24:31Z"
-   }
-  },
-  {
-   "id": 50890829616,
-   "run_number": 972,
-   "head_branch": "team/interface",
-   "head_sha": "759c3e09ec92ad769bb73ff40eced15a8dc9bb31",
-   "display_title": "Problem 28 · Projekte, Verkaufsorte und Platzieren nach Bestand",
-   "created_at": "2026-12-21T20:22:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.567",
-   "combined": false,
-   "file": {
-    "id": 17474854706,
-    "size_in_bytes": 101221439,
-    "expires_at": "2027-01-20T20:23:43Z",
-    "created_at": "2026-12-21T20:23:49Z"
-   }
-  },
-  {
-   "id": 50890822899,
-   "run_number": 971,
-   "head_branch": "team/interface",
-   "head_sha": "759c3e09ec92ad769bb73ff40eced15a8dc9bb31",
-   "display_title": "Problem 28 · Projekte, Verkaufsorte und Platzieren nach Bestand",
-   "created_at": "2026-12-21T20:22:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.566",
-   "combined": true,
-   "file": {
-    "id": 17477295609,
-    "size_in_bytes": 101221687,
-    "expires_at": "2027-01-20T20:24:03Z",
-    "created_at": "2026-12-21T20:24:09Z"
-   }
   }
  ],
- "at": 1797885166743
+ "at": 1797885184300
 }
