@@ -755,29 +755,7 @@
     "expires_at": "2027-01-20T13:14:51Z",
     "created_at": "2026-12-21T13:14:56Z"
    }
-  },
-  {
-   "id": 50808588544,
-   "run_number": 805,
-   "head_branch": "team/stadt",
-   "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
-   "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
-   "created_at": "2026-12-21T13:14:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.400",
-   "combined": true,
-   "file": {
-    "id": 17440108284,
-    "size_in_bytes": 83794964,
-    "expires_at": "2027-01-20T13:15:15Z",
-    "created_at": "2026-12-21T13:15:21Z"
-   }
   }
  ],
- "at": 1797860007657
+ "at": 1797860025914
 }
