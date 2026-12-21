@@ -88,8 +88,27 @@ func request_food(id:int):
 	if host and playing and online and poses.has(peer):
 		message.rpc_id(peer,pass_desk.transfer(self,peer,poses[peer][0],id))
 
+func move_frame(d,dt):
+	# A teammate can remove our support between two movement packets.
+	update_support()
+	var steps=maxi(1,ceili(d.length()/.075))
+	if jump_height>0. or jump_speed!=0. or vault_remaining>0.:
+		steps=maxi(steps,ceili(dt*60.))
+	for step in steps:
+		jump_step(dt/steps)
+		if d.x!=0.: pos=stride(Vector2(d.x/steps,0))
+		if d.y!=0.: pos=stride(Vector2(0,d.y/steps))
+		update_support()
+
+func update_support():
+	if jump_height<=0. and support_height<=0.: return
+	var floor_y=city.support(pos)
+	support_height=floor_y if is_finite(floor_y) else 0.
+
 func jump_step(dt):
 	if pos.x< -180:
+		support_height=0.
+		vault_remaining=0.
 		jump_speed=0.
 		jump_height=0.
 		return
@@ -829,14 +848,7 @@ func _process(dt):
 		if (state.snack_until if host else guest_bonus_until)>state.time: d*=1.2
 		if energy_level()<20: d*=.8
 		if seat_camera!=null: d=Vector2.ZERO
-		jump_step(dt)
-		var steps=maxi(1,ceili(d.length()/.075))
-		for step in steps:
-			pos=stride(Vector2(d.x/steps,0))
-			pos=stride(Vector2(0,d.y/steps))
-		if jump_height>0 or support_height>0:
-			var floor_y=city.support(pos)
-			support_height=floor_y if is_finite(floor_y) else 0.
+		move_frame(d,dt)
 		cam.position = Ausbau.world(pos)+Vector3.UP*1.64
 		if seat_camera!=null: cam.position=Ausbau.world(seat_camera[0])+Vector3.UP*(1.19+(seat_camera[2] if seat_camera.size()>2 else 0.))
 		cam.position.y+=jump_height

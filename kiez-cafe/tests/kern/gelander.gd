@@ -6,7 +6,7 @@ func run():
 	g.set_process(false)
 	g.Service.admin(g)
 	g._process(.01)
-	for fps in [30,60,120]:
+	for fps in [10,15,30,60,120]:
 		g.reset_position()
 		var key=InputEventKey.new()
 		key.keycode=KEY_SPACE
@@ -29,10 +29,29 @@ func run():
 		assert(g.vault_remaining>0.)
 		var prev=g.Ausbau.world(g.pos).y+g.jump_height
 		for i in fps:
-			g.jump_step(1./fps)
+			g.move_frame(Vector2.ZERO,1./fps)
 			var y=g.Ausbau.world(g.pos).y+g.jump_height
-			assert(absf(y-prev)<.5)
+			assert(absf(y-prev)<maxf(.5,14./fps),str([fps,prev,y]))
 			prev=y
 		assert(g.pos.x<13.29 and g.city.allowed(g.pos) and g.jump_height==0.)
+		g.reset_position()
+		var r=Rect2(g.pos-Vector2(.2,.2),Vector2(.4,.4))
+		assert(g.city.allowed(g.pos))
+		g.city.extra_bounds.append(r)
+		g.city.portable[r]=.86
+		g.jump_height=.86
+		g.update_support()
+		assert(g.support_height==.86)
+		g.city.extra_bounds.erase(r)
+		g.city.portable.erase(r)
+		g.move_frame(Vector2.ZERO,1./fps)
+		assert(g.jump_height<.86 and g.jump_speed<0.)
+		for frame in fps: g.jump_step(1./fps)
+		assert(g.jump_height==0. and g.jump_speed==0.)
+		g.pos=Vector2(-193,-15)
+		g.support_height=.92
+		g.jump_height=.92
+		g.jump_step(1./fps)
+		assert(g.jump_height==0. and g.support_height==0.)
 	print("GELAENDER OK")
 	quit()
