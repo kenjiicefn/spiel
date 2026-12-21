@@ -370,12 +370,12 @@ func refresh(s):
 			guests[i].position.z=-7.87-away*.95
 			guests[i].position.x=x+away*1.05
 			tray.position=end.lerp(guests[i].position+Vector3(.18,1.08,.38),smoothstep(0.,.24,away))
-			guests[i].fabric.set_shader_parameter("reach",Vector4(.18,1.04,.36,1.))
+			guests[i].pose_hand(Vector4(.18,1.04,.36,1.))
 			tray.visible=away<1.
 		else:
 			tray.visible=!remote_order or !prep or left<=3.
 			guests[i].position=Vector3(x,0,-7.87)
-			guests[i].fabric.set_shader_parameter("reach",Vector4.ZERO)
+			guests[i].pose_hand(Vector4.ZERO)
 		guests[i].position.y=0.
 		guests[i].rotation.y=0.
 		guests[i].sit(0.)
@@ -385,17 +385,20 @@ func refresh(s):
 			guests[i].position=Vector3(x,0,-7.87).lerp(aisle,minf(1.,progress*4.)).lerp(Vector3(-5.31,0,aisle.z),clampf((progress-.25)/.75,0.,1.))
 			guests[i].rotation.y=PI*.5*smoothstep(.72,1.,progress)
 			guests[i].sit(smoothstep(.91,1.,progress))
-		if tray.get_meta("dish",-1)!=item:
-			tray.set_meta("dish",item)
-			for obj in tray.get_children(): obj.queue_free()
-			if item>=0: tray.add_child(preload("res://produkte/spezial.gd").make(item))
+		var side=-1
+		if stage==2 and dish>=0 and Supply.till_total(s,i+1)>Supply.MENU[dish][3]:
+			side=Supply.Sides.fruit_for(s,20+dish)
+		elif stage==3:
+			side=w.get("paid_sides",{}).get(i+1,-1)
+		present(tray,item,side)
 		if staff[i].visible:
 			staff[i].rotation.y=PI*finish
 			staff[i].position.x=x+(.4 if cake else -.18)*(1.-finish)+.25*sin(finish*PI)
-			var grip=staff[i].to_local(tray.global_position)
-			if prep or stage==2:
-				staff[i].fabric.set_shader_parameter("reach",Vector4(grip.x,grip.y+.05*sin(t*4.),grip.z,.94))
-			else: staff[i].fabric.set_shader_parameter("reach",Vector4(.13*sin(t*4.),1.13+.035*absf(sin(t*10.)),.68,.98 if dish>=0 else 0.))
+			if prep and tray.visible:
+				var grip=staff[i].to_local(tray.to_global(Vector3(-.09,.025,.085)))
+				staff[i].pose_hand(Vector4(grip.x,grip.y,grip.z,1.-smoothstep(.72,1.,finish)))
+			else:
+				staff[i].pose_hand(Vector4(.15,1.12+.016*sin(t*4.),.34,.66 if dish>=0 else 0.))
 		var name="KASSE "+("II" if i==0 else "III")
 		if dish>=0: name+="\n"+preload("res://spielsystem/winter.gd").MENU[dish][0]
 		var status=["EINGABE","ZUBEREITUNG","ABHOLEN","BEZAHLT"][stage] if dish>=0 else "BEREIT"
@@ -404,7 +407,7 @@ func refresh(s):
 			for job in w.get("lift",[]):
 				if job[0]==i+1: status="UNTERWEGS" if job[3] else "KÜCHE"
 		var ticket=name+"\n"+status
-		if dish>=0: ticket+="   %d €"%preload("res://spielsystem/winter.gd").MENU[dish][3]
+		if dish>=0: ticket+="   %d €"%Supply.till_total(s,i+1)
 		if screens[i].text!=ticket: screens[i].text=ticket
 		if panels[i].text!=name: panels[i].text=name
 
@@ -429,3 +432,27 @@ func seat_path(p,seat):
 	for i in 2:
 		if tills[i].visible and absf(x+4.31-i*2.7)<1.36 and p.y> -7.52: return false
 	return true
+
+# One tray moves from the pass to the counter and then into the guest's hands.
+func present(tray,item,side):
+	if tray.get_meta("dish",-1)==item and tray.get_meta("fruit",-1)==side: return
+	tray.set_meta("dish",item)
+	tray.set_meta("fruit",side)
+	for old in tray.get_children():
+		tray.remove_child(old)
+		old.queue_free()
+	if item<0: return
+	var dish=preload("res://produkte/spezial.gd").make(item)
+	tray.add_child(dish)
+	if side<0 or side>=3: return
+	var board=preload("res://ausbau/kuechentechnik/Servierbrett.scn").instantiate()
+	tray.add_child(board)
+	dish.position+=Vector3(-.079,.016,0)
+	var plate=preload("res://npc/atelier/obstteller.scn").instantiate()
+	tray.add_child(plate)
+	plate.position=Vector3(.126,.016,0)
+	for j in 2:
+		var cut=preload("res://npc/fruchtteller.gd").CUTS[side].instantiate()
+		tray.add_child(cut)
+		cut.position=plate.position+Vector3(0,.008,.004 if j==0 else -.004)
+		cut.rotation.y=j*PI
