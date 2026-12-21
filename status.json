@@ -61,12 +61,42 @@
    "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
    "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
    "created_at": "2026-12-21T11:45:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.354",
+   "combined": true,
+   "file": {
+    "id": 17434941595,
+    "size_in_bytes": 74620218,
+    "expires_at": "2027-01-20T11:46:48Z",
+    "created_at": "2026-12-21T11:46:54Z"
+   }
+  },
+  {
+   "id": 50793448148,
+   "run_number": 759,
+   "head_branch": "team/stadt",
+   "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
+   "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
+   "created_at": "2026-12-21T11:45:29Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.354",
+   "combined": false,
+   "file": {
+    "id": 17434961276,
+    "size_in_bytes": 74619775,
+    "expires_at": "2027-01-20T11:46:27Z",
+    "created_at": "2026-12-21T11:46:31Z"
+   }
   },
   {
    "id": 50793432655,
@@ -75,12 +105,20 @@
    "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
    "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
    "created_at": "2026-12-21T11:45:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.353",
+   "combined": true,
+   "file": {
+    "id": 17435040395,
+    "size_in_bytes": 77601840,
+    "expires_at": "2027-01-20T11:46:55Z",
+    "created_at": "2026-12-21T11:47:00Z"
+   }
   },
   {
    "id": 50793270979,
@@ -735,5 +773,5 @@
    }
   }
  ],
- "at": 1797853585320
+ "at": 1797853630792
 }
