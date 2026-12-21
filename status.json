@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50812071998,
+   "run_number": 828,
+   "head_branch": "team/interface",
+   "head_sha": "4f9b2bed40ae9a721a006b352364e57f4f804e05",
+   "display_title": "Obstkarte im Cafébüro mit Blender-Vorschau und Bestandswarnungen",
+   "created_at": "2026-12-21T13:33:07Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50812062495,
+   "run_number": 827,
+   "head_branch": "team/interface",
+   "head_sha": "4f9b2bed40ae9a721a006b352364e57f4f804e05",
+   "display_title": "Obstkarte im Cafébüro mit Blender-Vorschau und Bestandswarnungen",
+   "created_at": "2026-12-21T13:33:04Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50811869636,
    "run_number": 826,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,8 +75,8 @@
    "head_sha": "c6a53b6230b85f10ed23a4152ee935ed93de83e7",
    "display_title": "Merge pull request #221 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-21T13:31:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -763,29 +791,7 @@
     "expires_at": "2027-01-20T13:14:36Z",
     "created_at": "2026-12-21T13:14:40Z"
    }
-  },
-  {
-   "id": 50808554021,
-   "run_number": 803,
-   "head_branch": "team/ausbau",
-   "head_sha": "f4c4de8449d03a08cf8559e2380242902c2b14fd",
-   "display_title": "Blender-Polster mit Vertexfarben im Möbelscanner einfärben",
-   "created_at": "2026-12-21T13:13:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.398",
-   "combined": true,
-   "file": {
-    "id": 17441755166,
-    "size_in_bytes": 83722032,
-    "expires_at": "2027-01-20T13:14:59Z",
-    "created_at": "2026-12-21T13:15:03Z"
-   }
   }
  ],
- "at": 1797859939863
+ "at": 1797859990809
 }
