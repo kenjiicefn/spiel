@@ -108,8 +108,21 @@ func sit(amount):
 
 const Lounge=preload("res://spielsystem/lounge.gd")
 var bite
+var bite_type=-1
+const BITES=[
+	preload("res://npc/blender/brot.scn"),
+	preload("res://npc/blender/croissant.scn"),
+	preload("res://npc/blender/panino.scn"),
+	preload("res://npc/blender/kakao.scn"),
+	preload("res://npc/blender/torte.scn"),
+	preload("res://npc/blender/waffel.scn"),
+	preload("res://npc/blender/milcheis.scn"),
+	preload("res://npc/blender/mokkaeis.scn")
+]
+const BITE_FOR={2:1,3:2,4:3,5:3,6:4,7:3,9:2,10:5,11:5,12:6,13:7,18:2,19:2}
 var takeaway
 func interact(s,i,guests):
+	fabric.set_shader_parameter("grip_tool",false)
 	if bite: bite.hide()
 	if takeaway: takeaway.hide()
 	pose_hand(Vector4.ZERO)
@@ -177,6 +190,8 @@ func interact(s,i,guests):
 			var blend=smoothstep(.0,.54,phase_time)*(1.-smoothstep(3.21,3.8,phase_time))
 			pose_hand(Vector4(hand_pos.x,hand_pos.y,hand_pos.z,blend))
 			return
+	# Two reaches, even if a reading prop is hidden or the visit lasts longer.
+	if age>=11.4 or (age>=3.8 and age<7.6): return
 	var t=fmod(age,3.8)
 	var lift=smoothstep(.6,1.48,t)*(1.-smoothstep(2.,2.94,t))
 	var drink=visit[2] in [0,1,16,17]
@@ -185,24 +200,38 @@ func interact(s,i,guests):
 	var end=Vector3(.012,mouth,.16)
 	if drink:
 		var tall=visit[2]>=16
-		end+=Vector3(0,-.19 if tall else -.11,.047)
 		var vessel=meal.get_node("Vessel")
-		vessel.global_position=to_global(start.lerp(end,lift))
-		vessel.rotation.x=-.44*lift
-		start+=Vector3(.085,.083,0)
-		end+=Vector3(.085,.08,-.035)
+		# Anchor the Blender straw tip or near rim to the lips in world space.
+		# Keep the vessel rigid even for guests with different body scales.
+		var small=fabric.get_shader_parameter("shoulder_height")<1.28
+		var lips=to_global(Vector3(0.,1.457 if small else 1.593,.126 if small else .151))
+		var contact=Vector3(.061,.272,-.016) if tall else Vector3(0,.16,-.069)
+		var grip=Vector3(.051,.078,.024) if tall else Vector3(.1,.081,0)
+		var tilt=-.14 if tall else -.49
+		var angle=tilt*smoothstep(.22,.96,lift)
+		var axes=meal.global_basis.orthonormalized()*Basis(Vector3.RIGHT,angle)
+		var base=meal.global_position.lerp(lips-axes*contact,lift)
+		base.y+=.047*sin(PI*lift)
+		vessel.global_transform=Transform3D(axes,base)
+		var palm=to_local(vessel.to_global(grip))
+		var hold=smoothstep(.05,.56,t)*(1.-smoothstep(3.,3.72,t))
+		fabric.set_shader_parameter("grip_tool",hold>.5)
+		pose_hand(Vector4(palm.x,palm.y,palm.z,hold))
+		return
 	else:
 		start+=Vector3(.03,.065,0)
-		if !bite:
-			bite=Node3D.new()
+		var kind=BITE_FOR.get(visit[2],0)
+		if bite_type!=kind:
+			if bite: bite.queue_free()
+			bite_type=kind
+			bite=BITES[kind].instantiate()
 			get_child(0).add_child(bite)
-			var c=preload("res://kern/crafts.gd").new(bite)
-			c.ball(Vector3.ZERO,Vector3(.055,.042,.044),"be702e")
-			c.ball(Vector3(-.011,.008,0),Vector3(.04,.033,.04),"f5d399")
 		bite.visible=t>.58 and t<1.78
 		bite.position=start.lerp(end,lift)
+		bite.rotation.z=-.34*lift
 		bite.scale=Vector3.ONE*(1.-.94*smoothstep(1.48,1.78,t))
 	var hand=start.lerp(end,lift)
+	hand+=Vector3(.034,-.042,-.007)
 	pose_hand(Vector4(hand.x,hand.y,hand.z,smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))))
 
 # The imported mesh already includes fingers. Drive that hand directly.

@@ -25,6 +25,10 @@ func setup(city):
 			template.add_child(vessel)
 			for part in template.get_children().slice(1,-1):
 				part.reparent(vessel,false)
+		if id in [0,1]:
+			var spoon=preload("res://npc/blender/loeffel.scn").instantiate()
+			spoon.position=Vector3(0,.018,.083)
+			template.add_child(spoon)
 		library.add_child(template)
 		designs.append(template)
 	for i in 4:
@@ -124,7 +128,7 @@ func update_dishes(s):
 			var portion=meals[j].get_node("Portion")
 			var t=age-9.
 			# One bite, a reading break, then finish the serving.
-			var left=1.-.44*smoothstep(.57,.84,t)-.56*smoothstep(8.17,8.44,t)
+			var left=1.-.44*smoothstep(.58,.78,t)-.56*smoothstep(8.18,8.38,t)
 			portion.visible=left>.001
 			portion.scale=Vector3(maxf(.01,left),1.,.72+.28*left)
 			portion.position.x=-.048*(1.-left)
