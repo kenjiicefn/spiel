@@ -47,12 +47,20 @@
    "head_sha": "c9267917102b276bd870324a0532641c39101a10",
    "display_title": "Farben im Warenkorb und Inventar sowie Tagesrabatte ausweisen",
    "created_at": "2026-12-21T13:15:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.402",
+   "combined": true,
+   "file": {
+    "id": 17440757900,
+    "size_in_bytes": 83796092,
+    "expires_at": "2027-01-20T13:16:21Z",
+    "created_at": "2026-12-21T13:16:25Z"
+   }
   },
   {
    "id": 50808613785,
@@ -721,5 +729,5 @@
    }
   }
  ],
- "at": 1797858949421
+ "at": 1797859000804
 }
