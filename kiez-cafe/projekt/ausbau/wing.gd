@@ -144,75 +144,45 @@ func build(c):
 		for j in 8: panel.box(Vector3(0,.235+.063*j,.416),Vector3(.202,.012,.014),STEEL)
 		panel.finish()
 
+const STATIONS=[
+	preload("res://ausbau/kuechentechnik/Steinofen.scn"),
+	preload("res://ausbau/kuechentechnik/WaffelPlatte.scn"),
+	preload("res://ausbau/kuechentechnik/Milcheis.scn"),
+	preload("res://ausbau/kuechentechnik/Walze.scn"),
+	preload("res://ausbau/kuechentechnik/Mixer.scn"),
+	preload("res://ausbau/kuechentechnik/PaniniPlatte.scn")
+]
+const LIDS={
+	1:preload("res://ausbau/kuechentechnik/WaffelDeckel.scn"),
+	5:preload("res://ausbau/kuechentechnik/PaniniDeckel.scn")
+}
+
 func machine(c,i):
 	var n=Node3D.new()
 	right.add_child(n)
 	units.append(n)
-	var p=Plan.world(Plan.SITES[i])
-	var a=Craft.new(n,true)
-	var paint=["8d4030","336258","66848d","977044","963e4d","315265"][i]
-	a.box(p+Vector3.UP*.46,Vector3(1.26,.9,.82),DARK)
-	# Finished rear faces for free-standing prep islands.
-	for j in 17:
-		a.box(p+Vector3((j-8)*.07,.48,-.424),Vector3(.055,.764,.031),"945636")
-	for h in [.092,.865]:
-		a.box(p+Vector3(0,h,-.434),Vector3(1.25,.019,.027),GOLD)
-	for d in [-1,1]:
-		a.box(p+Vector3(d*.635,.48,0),Vector3(.018,.83,.816),paint)
-		for j in 7: a.box(p+Vector3(d*.647,.28+j*.039,0),Vector3(.009,.013,.48),DARK)
-	for d in [-.305,.305]:
-		a.box(p+Vector3(d,.48,.42),Vector3(.59,.78,.04),paint)
-		a.box(p+Vector3(d,.79,.457),Vector3(.33,.032,.04),STEEL)
-	a.box(p+Vector3.UP*.94,Vector3(1.38,.085,.94),STEEL)
-	p.y=1
-	a.box(p+Vector3.UP*.09,Vector3(1.12,.19,.76),paint)
-	var indicator=c.signpost("",p.x,p.y+.09,p.z+.407,.063)
+	var p=Plan.world(Plan.SITES[i])+Vector3.UP
+	var models=preload("res://produkte/barista.gd").new(n)
+	models.mount(preload("res://ausbau/kuechentechnik/Werkbank.scn"),p)
+	models.mount(STATIONS[i],p)
+	if i==0:
+		Detail.glass(n,p+Vector3(0,.57,.505),Vector3(1.055,.548,.008))
+	if LIDS.has(i):
+		lids[i]=models.mount(LIDS[i],p+Vector3(0,.36,-.31))
+	var indicator=c.signpost("",p.x,p.y+.098,p.z+.407,.059)
 	indicator.reparent(n,false)
 	indicators.append(indicator)
-	Detail.fittings(n,a,p,i)
 	output.append([])
 	for alt in [false,true]: recipe(n,p,i,alt)
-	for x in [-.43,-.29]:
-		a.shape("tube",p+Vector3(x,.09,.4),Vector3(.09,.07,.09),DARK,Vector3(PI/2,0,0))
-	var lamp=Node3D.new()
-	n.add_child(lamp)
+	var lamp=models.mount(preload("res://produkte/bar/Linse.scn"),p+Vector3(.44,.1,.395))
+	lamp.scale=Vector3(3.8,3.8,1.)
+	var material=StandardMaterial3D.new()
+	material.albedo_color=Color("ff9d38")
+	material.emission_enabled=true
+	material.emission=material.albedo_color
+	lamp.find_children("*","MeshInstance3D",true,false)[0].material_override=material
 	lamps.append(lamp)
-	Craft.new(lamp).ball(p+Vector3(.44,.1,.39),Vector3(.08,.08,.04),"ff9d38",true)
-	c.signpost(Plan.MACHINES[i][0],p.x,.58,p.z+.49,.115).reparent(n,false)
-	if i==0:
-		a.box(p+Vector3.UP*.58,Vector3(1.21,.85,.77),paint)
-		a.box(p+Vector3(0,.57,.39),Vector3(1.08,.56,.03),DARK)
-		for y in [.34,.58]:
-			a.box(p+Vector3(0,y,.43),Vector3(.98,.022,.12),STEEL)
-
-		a.box(p+Vector3(0,.89,.45),Vector3(1,.04,.06),GOLD)
-	elif i in [1,5]:
-		lids[i]=Detail.lid(n,p,i)
-		for rot in [0.]:
-			var q=p+Vector3(0,.21,-.31)+Vector3(0,0,.33).rotated(Vector3.LEFT,rot)
-			a.box(q,Vector3(1,.08,.66),DARK,Vector3(-rot,0,0))
-			for j in 14:
-				a.box(q+Vector3(-.46+j*.07,.05,0).rotated(Vector3.LEFT,rot),Vector3(.019,.024,.62),STEEL,Vector3(-rot,0,0))
-			if i==1:
-				for j in 10: a.box(q+Vector3(0,.05,-.3+j*.066).rotated(Vector3.LEFT,rot),Vector3(.97,.022,.018),STEEL,Vector3(-rot,0,0))
-	elif i==2:
-		a.box(p+Vector3(0,.62,-.16),Vector3(1.04,.94,.41),STEEL)
-		a.box(p+Vector3(0,.87,.15),Vector3(.99,.33,.36),paint)
-		for x in [-.27,0,.27]:
-			a.shape("tube",p+Vector3(x,.65,.23),Vector3(.094,.16,.094),DARK)
-			a.ball(p+Vector3(x,.86,.35),Vector3(.11,.11,.11),"fff2d6")
-	elif i==3:
-		a.box(p+Vector3(0,.185,.21),Vector3(.854,.018,.39),"684129")
-		for x in [-.47,.47]: a.box(p+Vector3(x,.44,-.13),Vector3(.11,.54,.42),paint)
-		for y in [.34,.55]: a.shape("tube",p+Vector3(0,y,-.09),Vector3(.2,.87,.2),STEEL,Vector3(0,0,PI/2))
-
-	else:
-		for x in [-.27,.27]:
-			a.shape("tube",p+Vector3(x,.64,-.2),Vector3(.09,.95,.09),STEEL)
-			a.ball(p+Vector3(x,1,0),Vector3(.4,.26,.62),paint)
-			a.shape("tube",p+Vector3(x,.813,.12),Vector3(.03,.305,.03),STEEL)
-
-	a.finish()
+	c.signpost(Plan.MACHINES[i][0],p.x,.58,p.z+.465,.103).reparent(n,false)
 
 var bread=[]
 var steam=[]
