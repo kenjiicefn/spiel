@@ -89,12 +89,42 @@
    "head_sha": "fb5ebd439b23d887d298aa786cc976cb9c8789f2",
    "display_title": "Maschinen sicher einlagern und ohne Neukauf anschließen",
    "created_at": "2026-12-21T12:45:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.369",
+   "combined": true,
+   "file": {
+    "id": 17438367870,
+    "size_in_bytes": 82642385,
+    "expires_at": "2027-01-20T12:47:11Z",
+    "created_at": "2026-12-21T12:47:16Z"
+   }
+  },
+  {
+   "id": 50803639546,
+   "run_number": 774,
+   "head_branch": "team/ausbau",
+   "head_sha": "fb5ebd439b23d887d298aa786cc976cb9c8789f2",
+   "display_title": "Maschinen sicher einlagern und ohne Neukauf anschließen",
+   "created_at": "2026-12-21T12:45:39Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.369",
+   "combined": false,
+   "file": {
+    "id": 17439845091,
+    "size_in_bytes": 82641943,
+    "expires_at": "2027-01-20T12:46:30Z",
+    "created_at": "2026-12-21T12:46:35Z"
+   }
   },
   {
    "id": 50803610778,
@@ -747,29 +777,7 @@
     "expires_at": "2027-01-20T11:43:52Z",
     "created_at": "2026-12-21T11:43:58Z"
    }
-  },
-  {
-   "id": 50793021510,
-   "run_number": 755,
-   "head_branch": "team/produkte",
-   "head_sha": "5db02439aa9917656b7fa59aa80651051ae493e7",
-   "display_title": "Blender-Konditorei mit fünf Backwaren, Porzellanteller und bedruckbar…",
-   "created_at": "2026-12-21T11:42:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.350",
-   "combined": true,
-   "file": {
-    "id": 17432854534,
-    "size_in_bytes": 74622173,
-    "expires_at": "2027-01-20T11:44:11Z",
-    "created_at": "2026-12-21T11:44:15Z"
-   }
   }
  ],
- "at": 1797857222671
+ "at": 1797857253683
 }
