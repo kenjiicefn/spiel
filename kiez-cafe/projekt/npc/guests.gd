@@ -49,7 +49,18 @@ func setup(city):
 			variants.append(used)
 		remains.append(variants)
 		n.visible = false
+func reachable_table(j):
+	if !is_instance_valid(paths.city): return true
+	var seat=chair(j)
+	if seat.x>90:
+		if !paths.city.wing.stairs.visible: return false
+		if paths.path([Vector2.ZERO,Vector2(10.96,-2.87)]).size()<2: return false
+		var gate=seat-Vector2(0,.68).rotated(-angles[j])
+		return paths.path([Vector2(110.82,-2.87),gate,seat],true).size()>1
+	return paths.path([Vector2.ZERO,chair_gate(j),seat],true).size()>1
+
 func record(s,item,origin=Vector2.ZERO,second=-1):
+	if is_instance_valid(paths.city): paths.refresh(s,TABLES,angles)
 	var seated_at=s.time+(3.8 if origin!=Vector2.ZERO else 0.)
 	var seat = -1
 	var occupied=s.get("sitting",{}).values()
@@ -60,7 +71,7 @@ func record(s,item,origin=Vector2.ZERO,second=-1):
 		if not TABLES[j].is_finite(): continue
 		if j in [8,9,10] and !s.terrace: continue
 		if ("table%d"%j) in occupied: continue
-		if s.tables[j] < 0:
+		if s.tables[j] < 0 and reachable_table(j):
 			seat = j
 			s.tables[j] = seated_at
 			if !s.has("table_orders"): s.table_orders={}
