@@ -5,7 +5,10 @@ func _initialize():
 	if src.is_empty(): src="/tmp/barista"
 	var dest="res://produkte/bar/"
 	DirAccess.make_dir_recursive_absolute(dest)
-	for key in ["Zeiger","Porzellan","Bruehkopf","Siebtraeger","Muehle","Dampf","Milchsorten"]:
+	var keys=["Zeiger","Porzellan","Bruehkopf","Siebtraeger","Muehle","Dampf","Milchsorten"]
+	if "--bakery" in OS.get_cmdline_user_args():
+		keys=["Croissant","Beere","Mokka","Donut","Muffin","Beutel","Tortenteller"]
+	for key in keys:
 		var doc=GLTFDocument.new()
 		var state=GLTFState.new()
 		state.create_animations=false

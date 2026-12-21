@@ -66,33 +66,21 @@ func group(p):
 	gauges[roundi(p.x*1000.)]=needle
 	root.set_meta("brew_gauges",gauges)
 
-func pastry(p,angle):
-	if !cache.has("roll"):
-		var st=SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for i in 145:
-			var t=i/72.-1.
-			var a=t*1.35
-			for j in 33:
-				var b=j*TAU/32
-				var layer=fract_wrap(abs(t)*4.6+.18*cos(b)+.045*sin(3.*b+t*8.))
-				var r=.047*pow(1.-abs(t)*.98,.65)*(.89+.11*sin(layer*PI)+.018*sin(layer*28.))
-				var baked=clampf(.42+.35*sin(b)+.19*sin(layer*PI)-.08*cos(layer*28.)+.059*sin(i*8.+j*23.),0.,1.)
-				st.set_color(Color("ffce79").lerp(Color("8e330c"),baked))
-				st.add_vertex(Vector3((.107+r*cos(b))*sin(a),maxf(0.,r*(.94+sin(b))),.066-(.107+r*cos(b))*cos(a)))
-				if i and j:
-					var v=i*33+j
-					for idx in [v-34,v-33,v,v-34,v,v-1]:st.add_index(idx)
-		st.generate_normals()
-		cache.roll=st.commit()
-	var n=part(cache.roll,p,"ffffff",0.,Vector3(0,angle,0))
-	n.scale=Vector3(.96+.05*cos(angle*8.),.94+.08*sin(angle*11.),.97+.04*sin(angle*9.))
-	n.material_override.vertex_color_use_as_albedo=true
-	n.material_override.vertex_color_is_srgb=true
-	n.material_override.roughness=.49
+const BAKERY={
+	2:preload("res://produkte/bar/Croissant.scn"),
+	4:preload("res://produkte/bar/Donut.scn"),
+	5:preload("res://produkte/bar/Muffin.scn"),
+	6:preload("res://produkte/bar/Beere.scn"),
+	7:preload("res://produkte/bar/Mokka.scn"),
+}
 
-func fract_wrap(v):
-	return v-floor(v)
+func bake(id,p,angle=0.):
+	var item=mount(BAKERY[id],p)
+	item.rotation.y=angle
+	return item
+
+func pastry(p,angle):
+	bake(2,p,angle)
 
 func grinder(x,_g):
 	mount(preload("res://produkte/bar/Muehle.scn"),Vector3(x,1.52,-4.35))
@@ -130,46 +118,14 @@ func casing(p,size,r,c,metal):
 func machine(x,_g):
 	mount(preload("res://produkte/bar/Siebtraeger.scn"),Vector3(x,1.012,-4.37))
 
-# A folded pouch with a broad foot, pinched gussets and crimped top.
-# UVs follow the curved front rather than a separate decal plane.
+# Stock and market stands apply their own printed labels to the shared UV mesh.
+static var bag_mesh:Mesh
 func pouch():
-	var st=SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var rows=[[0,.81,.68],[.026,.96,.92],[.14,1.,1.],[.42,.97,1.04],[.62,.96,.94],[.76,.97,.72],[.87,1.,.33],[.92,1.,.047],[.97,1.,.046],[1.,1.,.038]]
-	for j in rows.size():
-		var row=rows[j]
-		for k in 25:
-			var a=k*TAU/24
-			var u=sin(a)
-			var v=cos(a)
-			var x=signf(u)*pow(absf(u),.52)
-			var fold=pow(absf(u),12.)*row[0]
-			var z=signf(v)*pow(absf(v),.56)
-			var crease=.035*sin(17*x+2*j)*sin(PI*row[0])
-			st.set_uv(Vector2(.5+.51*x,clampf(1.-row[0]*1.09,.01,.99)))
-			st.add_vertex(Vector3(.5*x*row[1]*(1.-.14*fold*sin(row[0]*PI)),row[0],.5*(z*row[2]+crease+.022*sin(4*x+j))))
-			if j and k:
-				var n=j*25+k
-				for offset in [-26,-1,0,-26,0,-25]: st.add_index(n+offset)
-	for k in range(1,23):
-		for index in [0,k,k+1,225,226+k,225+k]: st.add_index(index)
-	st.generate_normals()
-	return st.commit()
+	if bag_mesh==null:
+		var model=preload("res://produkte/bar/Beutel.scn").instantiate()
+		bag_mesh=model.find_children("*","MeshInstance3D",true,false)[0].mesh
+		model.free()
+	return bag_mesh
 
-func cake(p,g,i):
-	for j in 3:
-		var base=p+Vector3.UP*.034*j
-		turn(base,[[0,0],[84,0],[89,4],[90,23],[87,27],[0,27]],"57291d" if i%2 else "b8783b")
-		turn(base,[[0,24],[89,24],[92,28],[90,34],[0,35]],"ffe2b1")
-	turn(p,[[87,94],[91,95],[93,101],[90,107],[81,109],[0,109]],"482018" if i%2 else "a22036")
-	for k in 12:
-		var a=k*TAU/12+i
-		var edge=Vector3(sin(a),0,cos(a))
-		var point=p+edge*.066+Vector3.UP*.11
-		for layer in 4:
-			g.ball(point+Vector3.UP*.006*layer+edge*.0015*layer,Vector3(.035,.014,.035)*(1.-.16*layer),"ffebca")
-		if k%2==0:
-			g.ball(point+Vector3.UP*.033,Vector3(.026,.028,.026),"951228")
-			g.rod(point+Vector3.UP*.043,point+Vector3.UP*.061+edge*.011,.002,"65532c")
-		var drop=p+edge*.09+Vector3.UP*.094
-		g.ball(drop,Vector3(.009,.015+.024*absf(sin(a*7)),.009),"482018" if i%2 else "a22036")
+func cake(p,_g,i):
+	bake(6+i%2,p)
