@@ -1,6 +1,24 @@
 {
- "refs": [],
+ "refs": [
+  {
+   "ref": "refs/heads/team/spielsystem"
+  }
+ ],
  "runs": [
+  {
+   "id": 50876143860,
+   "run_number": 946,
+   "head_branch": "team/spielsystem",
+   "head_sha": "41d273cd68b6d432cc3500875f9bcc93f57efabd",
+   "display_title": "Merge pull request #257 from kenjiicefn/team/laden",
+   "created_at": "2026-12-21T19:04:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50876093572,
    "run_number": 945,
@@ -8,7 +26,7 @@
    "head_sha": "41d273cd68b6d432cc3500875f9bcc93f57efabd",
    "display_title": "Merge pull request #257 from kenjiicefn/team/laden",
    "created_at": "2026-12-21T19:03:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -630,51 +648,7 @@
     "expires_at": "2027-01-20T18:46:40Z",
     "created_at": "2026-12-21T18:46:44Z"
    }
-  },
-  {
-   "id": 50872682125,
-   "run_number": 925,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "fbf58e12ac3c431a1e540a67103fd95843c003b1",
-   "display_title": "Merge pull request #252 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T18:45:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.520",
-   "combined": true,
-   "file": {
-    "id": 17467689215,
-    "size_in_bytes": 98810393,
-    "expires_at": "2027-01-20T18:46:37Z",
-    "created_at": "2026-12-21T18:46:43Z"
-   }
-  },
-  {
-   "id": 50872682125,
-   "run_number": 925,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "fbf58e12ac3c431a1e540a67103fd95843c003b1",
-   "display_title": "Merge pull request #252 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T18:45:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.520",
-   "combined": false,
-   "file": {
-    "id": 17469086266,
-    "size_in_bytes": 98810206,
-    "expires_at": "2027-01-20T18:46:06Z",
-    "created_at": "2026-12-21T18:46:10Z"
-   }
   }
  ],
- "at": 1797879832369
+ "at": 1797879846562
 }
