@@ -27,18 +27,76 @@
  ],
  "runs": [
   {
-   "id": 50811275440,
-   "run_number": 819,
-   "head_branch": "team/stadt",
-   "head_sha": "15216157929fc1721c00219dfa5f6cff46ebf1a9",
-   "display_title": "SB-Kasse im Feinkostgeschoss mit Blender-Terminal und Live-Rabatt",
-   "created_at": "2026-12-21T13:28:45Z",
+   "id": 50811466253,
+   "run_number": 821,
+   "head_branch": "team/spielsystem",
+   "head_sha": "cb1616fd0412f8b9a55536e9398c68ad12404d9b",
+   "display_title": "Obstbeilagen je Rezept speichern und Kasse B anbinden",
+   "created_at": "2026-12-21T13:29:52Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 50811459242,
+   "run_number": 820,
+   "head_branch": "team/spielsystem",
+   "head_sha": "cb1616fd0412f8b9a55536e9398c68ad12404d9b",
+   "display_title": "Obstbeilagen je Rezept speichern und Kasse B anbinden",
+   "created_at": "2026-12-21T13:29:50Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50811275440,
+   "run_number": 819,
+   "head_branch": "team/stadt",
+   "head_sha": "15216157929fc1721c00219dfa5f6cff46ebf1a9",
+   "display_title": "SB-Kasse im Feinkostgeschoss mit Blender-Terminal und Live-Rabatt",
+   "created_at": "2026-12-21T13:28:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.414",
+   "combined": true,
+   "file": {
+    "id": 17441966637,
+    "size_in_bytes": 86675317,
+    "expires_at": "2027-01-20T13:29:44Z",
+    "created_at": "2026-12-21T13:29:48Z"
+   }
+  },
+  {
+   "id": 50811275440,
+   "run_number": 819,
+   "head_branch": "team/stadt",
+   "head_sha": "15216157929fc1721c00219dfa5f6cff46ebf1a9",
+   "display_title": "SB-Kasse im Feinkostgeschoss mit Blender-Terminal und Live-Rabatt",
+   "created_at": "2026-12-21T13:28:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.414",
+   "combined": false,
+   "file": {
+    "id": 17442012072,
+    "size_in_bytes": 86674876,
+    "expires_at": "2027-01-20T13:29:35Z",
+    "created_at": "2026-12-21T13:29:41Z"
+   }
   },
   {
    "id": 50811265549,
@@ -697,73 +755,7 @@
     "expires_at": "2027-01-20T13:07:12Z",
     "created_at": "2026-12-21T13:07:17Z"
    }
-  },
-  {
-   "id": 50806957843,
-   "run_number": 798,
-   "head_branch": "team/stadt",
-   "head_sha": "83e64ea406895b23620c05560aeb3cebb33cf270",
-   "display_title": "Backteigtruhe und zwölf sichtbare Artikel im Einkaufskorb",
-   "created_at": "2026-12-21T13:05:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.393",
-   "combined": true,
-   "file": {
-    "id": 17440327950,
-    "size_in_bytes": 83653338,
-    "expires_at": "2027-01-20T13:06:05Z",
-    "created_at": "2026-12-21T13:06:09Z"
-   }
-  },
-  {
-   "id": 50806957843,
-   "run_number": 798,
-   "head_branch": "team/stadt",
-   "head_sha": "83e64ea406895b23620c05560aeb3cebb33cf270",
-   "display_title": "Backteigtruhe und zwölf sichtbare Artikel im Einkaufskorb",
-   "created_at": "2026-12-21T13:05:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.393",
-   "combined": false,
-   "file": {
-    "id": 17440259066,
-    "size_in_bytes": 83652897,
-    "expires_at": "2027-01-20T13:05:55Z",
-    "created_at": "2026-12-21T13:06:01Z"
-   }
-  },
-  {
-   "id": 50806925714,
-   "run_number": 797,
-   "head_branch": "team/stadt",
-   "head_sha": "83e64ea406895b23620c05560aeb3cebb33cf270",
-   "display_title": "Backteigtruhe und zwölf sichtbare Artikel im Einkaufskorb",
-   "created_at": "2026-12-21T13:04:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.392",
-   "combined": true,
-   "file": {
-    "id": 17440580921,
-    "size_in_bytes": 83653338,
-    "expires_at": "2027-01-20T13:05:59Z",
-    "created_at": "2026-12-21T13:06:04Z"
-   }
   }
  ],
- "at": 1797859770983
+ "at": 1797859802455
 }
