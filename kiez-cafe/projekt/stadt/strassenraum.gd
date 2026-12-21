@@ -146,14 +146,25 @@ func city():
 	for i in 8: vehicle(i)
 	transit.build(self)
 
-func gift_drop(v):
-	var drop = MeshInstance3D.new()
-	drop.mesh = SphereMesh.new()
-	drop.scale = Vector3(0.097, 0.17, 0.097)
-	drop.position = Vector3(24, 0.62, 31) + v * 1.91
-	drop.material_override = g.mat(Color("b8e4ed"), false, false)
-	add_child(drop)
-	return drop
+func fountain_drops(origin):
+	var bead=preload("res://stadt/markt/Tropfen.scn").instantiate()
+	var batch=MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.mesh=bead.find_children("*","MeshInstance3D",true,false)[0].mesh
+	bead.free()
+	batch.instance_count=14
+	for j in 14:
+		batch.set_instance_transform(j,Transform3D(Basis(Vector3.UP,j*TAU/14.),Vector3.ZERO))
+	var jets=MultiMeshInstance3D.new()
+	jets.name="Wasserperlen"
+	jets.multimesh=batch
+	jets.material_override=ShaderMaterial.new()
+	jets.material_override.shader=preload("res://stadt/brunnen.gdshader")
+	jets.position=origin
+	jets.custom_aabb=AABB(Vector3(-2,.4,-2),Vector3(4,1.4,4))
+	jets.visibility_range_end=30.
+	jets.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(jets)
 
 func tree(x, z):
 	if z==33 and x in [9,39]:
@@ -382,19 +393,11 @@ func vehicle(i):
 	car.rotation.y = 0 if i % 2 else PI
 	car.scale = Vector3.ONE * (0.93 + 0.043 * (i % 4))
 
-var jet_directions=[]
 func _process(_dt):
 	if transit.is_inside_tree() and get_parent().get("state")!=null: transit.step(get_parent(),_dt)
 	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state)
 	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
 	var t = Time.get_ticks_msec() * 0.001
-	for j in water.size():
-		if j>=jet_directions.size():
-			jet_directions.append(Vector3(sin(j*TAU/14),0,cos(j*TAU/14)))
-			water[j].scale=Vector3(.052,.085,.052)
-		var phase=fposmod(t*1.9+j*.373,1.)
-		var d=jet_directions[j]
-		water[j].position=Vector3(24,1.567+.74*phase-1.79*phase*phase,31)+d*(1.11+.8*phase)
 	for i in cars.size():
 		var s = 1 if i % 2 else -1
 		var distance=t*6.2

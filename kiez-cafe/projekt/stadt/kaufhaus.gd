@@ -663,7 +663,12 @@ func update(dt):
 			game.hint.text+="\nLager %d · 16 Portionen · 0,69 € pro Portion"%game.state.pantry[2]
 		elif counter<0 and selected>=Fruit.FIRST:
 			var i=selected-Fruit.FIRST
-			game.hint.text+="\nLager %d · Korb %d · %s +3 €"%( [game.state.get("fruit",[0,0,0])[i],cart.count(selected),Fruit.USE[i]] )
+			var usage=0
+			for dish in 20+Special.MENU.size():
+				if game.biz.fruit_for(s,dish)==i: usage+=1
+			var note="%d Rezepte · +3 €"%usage if usage else "In der Obstkarte zuweisen"
+			note+=" · %d Tage"%game.biz.Sides.shelf_life(s,i)
+			game.hint.text+="\nLager %d · Korb %d · %s"%[s.get("fruit",[0,0,0])[i],cart.count(selected),note]
 		if counter<0 and cooling.closed():
 			game.hint.text="Kühlfach öffnet …" if cooling.opening() else "E · Kühlfach öffnen   /   "+title(selected)
 		if counter<0 and samples.has(selected):

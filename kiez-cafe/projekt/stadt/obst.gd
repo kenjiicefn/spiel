@@ -2,7 +2,6 @@ extends RefCounted
 
 const NAMES=["Apfel","Orange","Birne"]
 const PRICE=[1,2,2]
-const USE=["Croissant oder Butterwaffel","Milcheis oder Milchshake","Muffin oder Mokkawaffel"]
 const FIRST=108
 
 static func aim(eye,ray,nearest):

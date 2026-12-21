@@ -15,31 +15,21 @@ static func fountain(root):
 	var m=Model.new(root)
 	var g=root.g
 	var p=Vector3(24,0,31)
-	var stone="ccb99b"
-	var bronze="33766d"
-	m.turn(p,[[0,0],[2820,0],[2860,44],[2860,107],[2790,135],[2720,154],[2690,395],[2770,435],[2810,478],[2810,541],[2760,580],[2540,580],[2500,530],[2500,340],[0,340]],stone)
-	m.turn(p,[[2710,350],[2720,370],[2720,391],[2690,403]],GOLD,.56)
-	m.turn(p,[[0,360],[596,360],[596,607],[532,668],[410,680],[371,745],[297,970],[305,1094],[492,1190],[915,1315],[1125,1490],[1150,1594],[1121,1650],[1010,1650],[973,1540],[0,1540]],bronze,.41)
-	m.turn(p,[[1130,1545],[1163,1558],[1165,1590],[1141,1611]],GOLD,.65)
-	m.turn(p,[[0,1590],[274,1590],[240,1730],[136,1820],[111,2010],[150,2071],[0,2071]],stone)
+	m.mount(preload("res://stadt/markt/Marktbrunnen.scn"),p)
 	var liquid=ShaderMaterial.new()
 	liquid.shader=preload("res://brunnen.gdshader")
 	for ring in [[[0,514],[2512,514]],[[0,1625],[1030,1625]]]:
 		m.turn(p,ring,"529f96").material_override=liquid
-	for i in 28:
-		var a=i*TAU/28
+	for i in 14:
+		var a=i*TAU/14
 		var d=Vector3(sin(a),0,cos(a))
-		g.shape("ball",p+d*2.71+Vector3.UP*.255,Vector3(.109,.13,.06),bronze,Vector3(0,a,0))
-		g.rod(p+d*2.55+Vector3.UP*.582,p+d*2.762+Vector3.UP*.582,.009,"776754")
-		if i%2: continue
 		var last=p+d*1.11+Vector3.UP*1.567
-		g.ball(last,Vector3.ONE*.126,GOLD)
 		for j in range(1,17):
 			var t=j/16.
 			var end=p+d*(1.11+.8*t)+Vector3.UP*(1.567+.74*t-1.79*t*t)
 			g.rod(last,end,.037-.012*t,"a2e3e5")
 			last=end
-		root.water.append(root.gift_drop(d))
+	root.fountain_drops(p)
 	for i in 7:
 		var a=i*TAU/7.
 		var dir=Vector3(sin(a),0,cos(a))
