@@ -33,7 +33,7 @@
    "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
    "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
    "created_at": "2026-12-21T13:14:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -727,5 +727,5 @@
    }
   }
  ],
- "at": 1797858858111
+ "at": 1797858873868
 }
