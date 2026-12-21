@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50824129353,
+   "run_number": 885,
+   "head_branch": "team/kern",
+   "head_sha": "62281e05d256b932fca64912e0479ebc82094896",
+   "display_title": "Caféstart mit echter Ladeanzeige und Blender-Tasse",
+   "created_at": "2026-12-21T14:37:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50824114147,
+   "run_number": 884,
+   "head_branch": "team/kern",
+   "head_sha": "62281e05d256b932fca64912e0479ebc82094896",
+   "display_title": "Ressourcengruppen einmal laden und Thread beim Beenden schließen",
+   "created_at": "2026-12-21T14:37:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50823657020,
    "run_number": 883,
    "head_branch": "team/npc",
@@ -773,51 +801,7 @@
     "expires_at": "2027-01-20T13:52:26Z",
     "created_at": "2026-12-21T13:52:31Z"
    }
-  },
-  {
-   "id": 50815109564,
-   "run_number": 861,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b3323a79f0adee9e31e92f15f2ad82a3b7c955ad",
-   "display_title": "Merge pull request #233 from kenjiicefn/team/npc",
-   "created_at": "2026-12-21T13:50:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.456",
-   "combined": true,
-   "file": {
-    "id": 17442668719,
-    "size_in_bytes": 88391097,
-    "expires_at": "2027-01-20T13:51:45Z",
-    "created_at": "2026-12-21T13:51:50Z"
-   }
-  },
-  {
-   "id": 50815109564,
-   "run_number": 861,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b3323a79f0adee9e31e92f15f2ad82a3b7c955ad",
-   "display_title": "Merge pull request #233 from kenjiicefn/team/npc",
-   "created_at": "2026-12-21T13:50:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.456",
-   "combined": false,
-   "file": {
-    "id": 17443582310,
-    "size_in_bytes": 88384220,
-    "expires_at": "2027-01-20T13:50:50Z",
-    "created_at": "2026-12-21T13:50:54Z"
-   }
   }
  ],
- "at": 1797863817752
+ "at": 1797863851443
 }
