@@ -35,13 +35,13 @@ func build(wing,city):
 	d.finish()
 	status=city.signpost("TEAM",5.895,2.96,-12.2,.119,-PI/2)
 	status.reparent(room,false)
-	for y in [-.09,3.58]:
-		a.box(Vector3(8.5,y,-12.2),Vector3(5,.18,4.5),"977456" if y<0 else "ece6d8")
+	var floorboards=preload("res://ausbau/kuechentechnik/Buerodielen.scn").instantiate()
+	room.add_child(floorboards)
+	floorboards.position=Vector3(8.5,0,-12.2)
+	a.box(Vector3(8.5,3.58,-12.2),Vector3(5,.18,4.5),"ece6d8")
 	for z in [-10.,-14.4]:
 		a.box(Vector3(8.5,1.8,z),Vector3(5,3.6,.18),"eee1c9")
 	a.box(Vector3(11,1.8,-12.2),Vector3(.18,3.6,4.5),DARK)
-	for i in 19:
-		a.box(Vector3(6.23+i*.25,.008,-12.2),Vector3(.01,.01,4.24),"6f4831")
 	for i in 15:
 		a.box(Vector3(6.37+i*.21,1.5,-14.29),Vector3(.135,3.,.04),WOOD)
 	m.casing(Vector3(8.05,.81,-13.63),Vector3(2.62,.107,.99),.034,"ce9d71",.35)

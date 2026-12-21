@@ -16,10 +16,15 @@ func run():
 	g._process(.01)
 	assert(w.store_extension.is_visible_in_tree())
 	assert(w.cartons.size()==48 and w.top_stock.size()==24 and w.pallet_stock.size()==4)
-	for v in [0,1,50,120,300,450,650,900]:
+	for v in [0,1,50,51,120,300,450,650,900]:
 		s.pantry=[v,v,v,v]
 		s.winter.stock=[v,v,v,v]
 		w.refresh(s)
+		var total=0
+		for section in 6: total+=w.local_count(v,section)
+		assert(total==v)
+		assert(w.headers.size()==2 and w.headers[0].text.ends_with("900"))
+		for entry in w.labels: assert(entry[0].text.ends_with("· "+str(w.local_count(v,entry[2]))))
 		for a in w.cartons: assert(a[0].is_visible_in_tree()==(v>50*a[2]))
 		for a in w.pallet_stock: assert(a[0].is_visible_in_tree()==(v>=120))
 		for a in w.top_stock: assert(a[0].is_visible_in_tree()==(v>a[2]))
