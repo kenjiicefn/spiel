@@ -18,7 +18,7 @@
    "head_sha": "c0958c2566eac434a50cbab52b4a29f8351188f8",
    "display_title": "Merge pull request #265 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-21T20:27:17Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -672,29 +672,7 @@
     "expires_at": "2027-01-20T20:21:02Z",
     "created_at": "2026-12-21T20:21:07Z"
    }
-  },
-  {
-   "id": 50890298487,
-   "run_number": 959,
-   "head_branch": "team/ausbau",
-   "head_sha": "a9cc576b715410d3c3ab7202ea0f4cbf4d2a95c6",
-   "display_title": "Problem 08 · freie WC-Türen mit Blender-Rahmen und Kollisionsschutz",
-   "created_at": "2026-12-21T20:19:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.554",
-   "combined": true,
-   "file": {
-    "id": 17477171666,
-    "size_in_bytes": 101220300,
-    "expires_at": "2027-01-20T20:21:12Z",
-    "created_at": "2026-12-21T20:21:17Z"
-   }
   }
  ],
- "at": 1797884842588
+ "at": 1797884857228
 }
