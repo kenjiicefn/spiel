@@ -77,12 +77,20 @@
    "head_sha": "7d9508e813adfddc2187776587b444a54cc13abc",
    "display_title": "Terrassenplätze seitlich erreichen und passendes Blender-Geschirr abr…",
    "created_at": "2026-12-21T12:50:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.377",
+   "combined": true,
+   "file": {
+    "id": 17439971373,
+    "size_in_bytes": 83240364,
+    "expires_at": "2027-01-20T12:52:27Z",
+    "created_at": "2026-12-21T12:52:32Z"
+   }
   },
   {
    "id": 50804186569,
@@ -729,5 +737,5 @@
    }
   }
  ],
- "at": 1797857533229
+ "at": 1797857570749
 }
