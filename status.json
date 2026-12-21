@@ -12,12 +12,42 @@
    "head_sha": "f9ec9db5d7dadf2b5de2c74de694f07252e01a17",
    "display_title": "Fester Blender-Ofenpass, direkte Tellerwahl und lautlose Schritte",
    "created_at": "2026-12-21T18:50:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.527",
+   "combined": true,
+   "file": {
+    "id": 17469721214,
+    "size_in_bytes": 99144825,
+    "expires_at": "2027-01-20T18:51:42Z",
+    "created_at": "2026-12-21T18:51:46Z"
+   }
+  },
+  {
+   "id": 50873658379,
+   "run_number": 932,
+   "head_branch": "team/kern",
+   "head_sha": "f9ec9db5d7dadf2b5de2c74de694f07252e01a17",
+   "display_title": "Fester Blender-Ofenpass, direkte Tellerwahl und lautlose Schritte",
+   "created_at": "2026-12-21T18:50:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.527",
+   "combined": false,
+   "file": {
+    "id": 17468747974,
+    "size_in_bytes": 99144610,
+    "expires_at": "2027-01-20T18:51:32Z",
+    "created_at": "2026-12-21T18:51:37Z"
+   }
   },
   {
    "id": 50873633593,
@@ -584,5 +614,5 @@
    }
   }
  ],
- "at": 1797879051512
+ "at": 1797879124323
 }
