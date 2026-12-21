@@ -26,12 +26,20 @@
    "head_sha": "c60481078b751d019ed3546bb167931b4b6968e1",
    "display_title": "Hauptkarte für 35 Produkte und fünf wechselnde Kuchensorten",
    "created_at": "2026-12-21T19:01:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.538",
+   "combined": true,
+   "file": {
+    "id": 17468809761,
+    "size_in_bytes": 100478553,
+    "expires_at": "2027-01-20T19:03:05Z",
+    "created_at": "2026-12-21T19:03:09Z"
+   }
   },
   {
    "id": 50875416575,
@@ -626,51 +634,7 @@
     "expires_at": "2027-01-20T18:46:06Z",
     "created_at": "2026-12-21T18:46:10Z"
    }
-  },
-  {
-   "id": 50872399707,
-   "run_number": 924,
-   "head_branch": "team/stadt",
-   "head_sha": "fd9e5b06214b66b56c261f74d2d34c2091a94a92",
-   "display_title": "Freie Kaufhauswege, Blender-Podeste, Verkaufstheken und Haltestelle",
-   "created_at": "2026-12-21T18:43:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.519",
-   "combined": true,
-   "file": {
-    "id": 17468373986,
-    "size_in_bytes": 98810424,
-    "expires_at": "2027-01-20T18:44:54Z",
-    "created_at": "2026-12-21T18:44:59Z"
-   }
-  },
-  {
-   "id": 50872399707,
-   "run_number": 924,
-   "head_branch": "team/stadt",
-   "head_sha": "fd9e5b06214b66b56c261f74d2d34c2091a94a92",
-   "display_title": "Freie Kaufhauswege, Blender-Podeste, Verkaufstheken und Haltestelle",
-   "created_at": "2026-12-21T18:43:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.519",
-   "combined": false,
-   "file": {
-    "id": 17469077215,
-    "size_in_bytes": 98810207,
-    "expires_at": "2027-01-20T18:44:40Z",
-    "created_at": "2026-12-21T18:44:45Z"
-   }
   }
  ],
- "at": 1797879758021
+ "at": 1797879808171
 }
