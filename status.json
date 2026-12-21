@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50843605366,
+   "run_number": 895,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d171461e258e94a3cfc5c8499fb5dceb6d87a844",
+   "display_title": "Merge pull request #243 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T16:15:07Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50843535657,
    "run_number": 894,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "e7d86ee89db6adfa2fa49a9e44fbbd5803cf2583",
    "display_title": "Merge pull request #242 from kenjiicefn/team/laden",
    "created_at": "2026-12-21T16:14:48Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,8 +89,8 @@
    "head_sha": "e25a26cfbb073c40945fd2a7a23a3c8e5f94eaa8",
    "display_title": "Merge pull request #239 from kenjiicefn/team/npc",
    "created_at": "2026-12-21T16:14:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -103,8 +117,8 @@
    "head_sha": "e48b1c9aed5b26b66e4fe66c2539401da7891d24",
    "display_title": "Merge pull request #237 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-21T16:13:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -117,8 +131,8 @@
    "head_sha": "e391a3f0dd996b0ed45352ffd20f118722c4e25f",
    "display_title": "Merge pull request #236 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T16:13:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -651,95 +665,7 @@
     "expires_at": "2027-01-20T14:33:47Z",
     "created_at": "2026-12-21T14:33:52Z"
    }
-  },
-  {
-   "id": 50821975813,
-   "run_number": 871,
-   "head_branch": "team/interface",
-   "head_sha": "fcc2fde9242c7ddb780c94dd620d0ea64e441fab",
-   "display_title": "Blender-Technik für Kameras, Ausgang und Büro",
-   "created_at": "2026-12-21T14:26:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.466",
-   "combined": true,
-   "file": {
-    "id": 17445763343,
-    "size_in_bytes": 88985470,
-    "expires_at": "2027-01-20T14:27:24Z",
-    "created_at": "2026-12-21T14:27:28Z"
-   }
-  },
-  {
-   "id": 50821975813,
-   "run_number": 871,
-   "head_branch": "team/interface",
-   "head_sha": "fcc2fde9242c7ddb780c94dd620d0ea64e441fab",
-   "display_title": "Blender-Technik für Kameras, Ausgang und Büro",
-   "created_at": "2026-12-21T14:26:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.466",
-   "combined": false,
-   "file": {
-    "id": 17446277958,
-    "size_in_bytes": 88702304,
-    "expires_at": "2027-01-20T14:27:01Z",
-    "created_at": "2026-12-21T14:27:07Z"
-   }
-  },
-  {
-   "id": 50821969798,
-   "run_number": 870,
-   "head_branch": "team/spielsystem",
-   "head_sha": "ecbf559130a4dbec1dfdad63397d916fc8e64545",
-   "display_title": "Speichertests mit gültigen, freien Profilplätzen",
-   "created_at": "2026-12-21T14:26:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.465",
-   "combined": true,
-   "file": {
-    "id": 17447052522,
-    "size_in_bytes": 88985468,
-    "expires_at": "2027-01-20T14:27:21Z",
-    "created_at": "2026-12-21T14:27:26Z"
-   }
-  },
-  {
-   "id": 50821969798,
-   "run_number": 870,
-   "head_branch": "team/spielsystem",
-   "head_sha": "ecbf559130a4dbec1dfdad63397d916fc8e64545",
-   "display_title": "Speichertests mit gültigen, freien Profilplätzen",
-   "created_at": "2026-12-21T14:26:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.465",
-   "combined": false,
-   "file": {
-    "id": 17447171865,
-    "size_in_bytes": 88393565,
-    "expires_at": "2027-01-20T14:26:56Z",
-    "created_at": "2026-12-21T14:27:01Z"
-   }
   }
  ],
- "at": 1797869696747
+ "at": 1797869727519
 }
