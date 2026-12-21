@@ -160,43 +160,27 @@ func mount(item):
 	var head=Node3D.new()
 	base.add_child(head)
 	head.rotation=Vector3(item[2],item[1],0)
-	var b=Craft.new(head,true)
-	b.box(Vector3.ZERO,Vector3(.228,.18,.295),"e9e9df")
-	b.box(Vector3(0,0,-.149),Vector3(.208,.165,.025),"17252c")
-	for i in 3:
-		b.rod(Vector3(0,0,-.15-i*.016),Vector3(0,0,-.17-i*.016),[.068,.054,.039][i],["b58951","142126","34668b"][i])
-	b.ball(Vector3(.078,.05,-.165),Vector3.ONE*.017,"64ffc1",true)
-	b.finish()
+	head.add_child(preload("res://interface/blender/kamera.scn").instantiate())
 
 func scanner():
-	var a=Craft.new(models,true)
 	for side in [-1,1]:
 		var x=side*1.04
-		a.box(Vector3(x,.065,5.55),Vector3(.24,.13,.62),"25353a")
-		for z in [5.35,5.75]:
-			a.box(Vector3(x,.9,z),Vector3(.091,1.67,.082),"c3cace")
-			a.box(Vector3(x,.88,z+.044),Vector3(.046,1.45,.012),"25353a")
-		for y in [.24,.43,1.38,1.61]:
-			a.box(Vector3(x,y,5.55),Vector3(.067,.041,.44),"bb914e")
+		var pillar=preload("res://interface/blender/scanner.scn").instantiate()
+		pillar.name="scanner_links" if side<0 else "scanner_rechts"
+		pillar.position=Vector3(x,0,5.55)
+		models.add_child(pillar)
 		for i in 2:
 			var bar=Node3D.new()
 			models.add_child(bar)
 			leds.append(bar)
 			Craft.new(bar).box(Vector3(x,1.75,5.55),Vector3(.114,.077,.5),["49efb0","ff4535"][i],Vector3.ZERO,true)
-	a.finish()
 
 func recorder(list,scan):
 	# A wall-mounted network recorder above the safe. One channel per camera.
 	var a=Craft.new(models,true)
-	a.box(Vector3(10.21,2.2,-14.12),Vector3(1.13,.77,.34),"1b2c33")
-	for x in [9.69,10.73]:
-		a.box(Vector3(x,2.2,-13.935),Vector3(.048,.76,.038),"bd945b")
-		for y in [1.9,2.5]:
-			a.ball(Vector3(x,y,-13.913),Vector3.ONE*.025,"c4cbd0")
-	for row in 3:
-		a.box(Vector3(10.21,2.02+row*.19,-13.935),Vector3(.95,.163,.052),"415057")
-		for n in 12:
-			a.box(Vector3(9.8+n*.027,2.02+row*.19,-13.905),Vector3(.012,.091,.012),"17232a")
+	var rack=preload("res://interface/blender/rack.scn").instantiate()
+	rack.position=Vector3(10.21,2.2,-14.12)
+	models.add_child(rack)
 	for i in MAX_CAM:
 		var x=10.21+i*.054
 		var active=i<list.size() and list[i]!=null

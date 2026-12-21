@@ -4,7 +4,9 @@ func run():
 	var g=load("res://game.tscn").instantiate()
 	root.add_child(g)
 	g.set_process(false)
-	preload("../spielsystem/testprofil.gd").attach(g)
+	g.slot=g.Profiles.SLOT_COUNT-1
+	for suffix in ["",".bak",".tmp"]:
+		assert(!FileAccess.file_exists(g.Profiles.filename(g.slot)+suffix),"Bitte isoliertes Testprofil verwenden")
 	g.start(false)
 	var s=g.state
 	var u=g.screens
@@ -31,12 +33,16 @@ func run():
 	s.scan_until=s.time+4.
 	t.sync(g)
 	assert(t.leds[1].visible and !t.leds[0].visible)
+	assert(t.models.find_children("kamera*","Node3D",true,false).size()==3)
+	assert(t.models.find_children("scanner*","Node3D",true,false).size()==2)
 	g.save()
+	assert(!g.save_error)
 	g.start(false)
 	assert(g.state.cctv[2]==saved and g.state.exit_scan)
 	g.menu("teamroom")
 	g.menu("technik")
 	t.change(u,"remove")
 	assert(g.state.cctv[2]==null)
+	assert(g.Profiles.erase_slot(g.slot))
 	print("TECHNIK OK")
 	quit()
