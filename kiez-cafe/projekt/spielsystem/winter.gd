@@ -179,6 +179,8 @@ static func process_order(s,lane,tier):
 			var side=Sides.fresh_side(s,20+w.orders[lane])
 			if !w.has("paid_totals"): w.paid_totals={}
 			w.paid_totals[lane]=price
+			if !w.has("paid_sides"): w.paid_sides={}
+			w.paid_sides[lane]=side
 			s.money+=price
 			s.sales+=price
 			s.card+=price

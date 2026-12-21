@@ -25,6 +25,7 @@ func run():
 			assert(W.till_total(s,lane)==price)
 			W.process_order(s,lane,0)
 			assert(W.till_total(s,lane)==price)
+			assert(w.paid_sides[lane]==(2 if lane==0 else -1))
 			assert(w.receipt.contains("Birne")==(lane==0))
 			W.process_order(s,lane,0)
 		assert(s.money==before+3*W.MENU[i][3]+3 and s.fruit[2]==0)
