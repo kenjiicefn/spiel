@@ -49,9 +49,9 @@ func build(wing,city):
 		a.box(Vector3(x,.41,-13.63),Vector3(.105,.82,.86),DARK)
 	sales.mount(room,3,Vector3(7.62,.87,-13.86))
 	inventory.mount(room,4,Vector3(8.48,.87,-13.86))
-	for row in 4:
-		for col in 13:
-			a.box(Vector3(7.74+col*.048,.89,-13.48+row*.046),Vector3(.043,.027,.039),DARK)
+	var keyboard=preload("res://ausbau/blender/buerotastatur.scn").instantiate()
+	room.add_child(keyboard)
+	keyboard.position=Vector3(8.08,.864,-13.41)
 	var safe=preload("res://laden/atelier/0.scn").instantiate()
 	room.add_child(safe)
 	safe.position=Vector3(10.21,0,-13.66)
