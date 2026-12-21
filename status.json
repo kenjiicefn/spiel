@@ -33,12 +33,42 @@
    "head_sha": "4b55cd43ddee2c8dad3d3f56d2d1ffdbba245944",
    "display_title": "Sieben Plätze im Wohnwerk zum Probesitzen mit F",
    "created_at": "2026-12-21T13:26:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.411",
+   "combined": true,
+   "file": {
+    "id": 17441637574,
+    "size_in_bytes": 86471470,
+    "expires_at": "2027-01-20T13:27:16Z",
+    "created_at": "2026-12-21T13:27:21Z"
+   }
+  },
+  {
+   "id": 50810785974,
+   "run_number": 816,
+   "head_branch": "team/kern",
+   "head_sha": "4b55cd43ddee2c8dad3d3f56d2d1ffdbba245944",
+   "display_title": "Sieben Plätze im Wohnwerk zum Probesitzen mit F",
+   "created_at": "2026-12-21T13:26:00Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.411",
+   "combined": false,
+   "file": {
+    "id": 17442301005,
+    "size_in_bytes": 86471029,
+    "expires_at": "2027-01-20T13:26:47Z",
+    "created_at": "2026-12-21T13:26:52Z"
+   }
   },
   {
    "id": 50810779376,
@@ -47,12 +77,20 @@
    "head_sha": "4b55cd43ddee2c8dad3d3f56d2d1ffdbba245944",
    "display_title": "Sieben Plätze im Wohnwerk zum Probesitzen mit F",
    "created_at": "2026-12-21T13:25:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.410",
+   "combined": true,
+   "file": {
+    "id": 17441958046,
+    "size_in_bytes": 86471469,
+    "expires_at": "2027-01-20T13:27:05Z",
+    "created_at": "2026-12-21T13:27:09Z"
+   }
   },
   {
    "id": 50810747632,
@@ -711,29 +749,7 @@
     "expires_at": "2027-01-20T13:01:38Z",
     "created_at": "2026-12-21T13:01:44Z"
    }
-  },
-  {
-   "id": 50806167446,
-   "run_number": 794,
-   "head_branch": "team/interface",
-   "head_sha": "aa70cf88e034734ce042c8ffcc586674c9cb4233",
-   "display_title": "Obstvorrat und Verwendung als Blender-Vorschau im Café-PC zeigen",
-   "created_at": "2026-12-21T13:00:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.389",
-   "combined": true,
-   "file": {
-    "id": 17440056369,
-    "size_in_bytes": 83306699,
-    "expires_at": "2027-01-20T13:01:52Z",
-    "created_at": "2026-12-21T13:01:57Z"
-   }
   }
  ],
- "at": 1797859586978
+ "at": 1797859647167
 }
