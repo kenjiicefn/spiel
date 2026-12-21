@@ -1,4 +1,5 @@
 extends Node3D
+const Fruit=preload("res://stadt/obst.gd")
 const Craft=preload("res://kern/crafts.gd")
 const Special=preload("res://spielsystem/winter.gd")
 const Deli=preload("res://stadt/feinkost.gd")
@@ -112,7 +113,7 @@ func build(c):
 		a.box(Vector3(0,.137,0),Vector3(.121,.068,.121),["ab5231","284b43","c59542"][i%3])
 		a.finish()
 		packet.hide()
-		goods.append([packet,null,null,null,null,null,null,null,null])
+		goods.append([packet,null,null,null,null,null,null,null,null,null,null,null])
 	for x in [22.42,25.58]:
 		for i in 3:
 			var n=preload("res://stadt/markt/korb.scn").instantiate()
@@ -288,10 +289,12 @@ func reset():
 	basket.hide()
 
 func title(key):
+	if key>=Fruit.FIRST: return Fruit.NAMES[key-Fruit.FIRST]
 	if key>=104: return "10 × "+Special.ING[key-100]
 	return ["8 × Bohnen","6 × Milch","10 × Teig","8 × Käse"][key-100] if key>=100 else game.build.title(key)
 
 func cost(key):
+	if key>=Fruit.FIRST: return Fruit.PRICE[key-Fruit.FIRST]
 	if key>=104: return Special.SUPPLY[key-100]
 	return Stock.COSTS[key-97] if key>=100 else game.build.price(key)
 
@@ -311,13 +314,15 @@ func checkout(peer,pos,items):
 	var s=game.state
 	var units=[0,0,0,0]
 	var special=[0,0,0,0]
+	var fruit=s.get("fruit",[0,0,0]).duplicate()
 	var b=game.build
 	if b.active: return "Baumodus beenden"
 	for key in items:
 		if typeof(key)!=TYPE_INT: return "Artikel ungültig"
 		if food:
-			if key<100 or key>107: return "Möbel im Fachmarkt bezahlen"
-			if key>=104: special[key-104]+=10
+			if key<100 or key>=Fruit.FIRST+3: return "Möbel im Fachmarkt bezahlen"
+			if key>=Fruit.FIRST: fruit[key-Fruit.FIRST]+=1
+			elif key>=104: special[key-104]+=10
 			else:
 				for j in 4: units[j]+=Stock.BUNDLES[key-97][j]
 		else:
@@ -330,6 +335,9 @@ func checkout(peer,pos,items):
 		if !game.biz.fits(s,units): return "Zu wenig Lagerplatz"
 		for j in 4:
 			if special[j]>Special.space(s,j+4): return "Lager voll · "+Special.ING[j+4]
+		for j in 3:
+			if fruit[j]>Special.capacity(s) and items.has(Fruit.FIRST+j): return "Lager voll · "+Fruit.NAMES[j]
+		s.fruit=fruit
 		game.biz.charge(s,price)
 		game.biz.add_stock(s,units)
 		for j in 4:
@@ -421,11 +429,13 @@ func sync_basket():
 			slot[old].queue_free()
 			slot[old]=null
 		if key>=100:
-			if !models.has(key): models[key]=load("res://stadt/markt/ware%d.scn"%(key-100))
+			if !models.has(key):
+				var file="obst%d"%(key-Fruit.FIRST) if key>=Fruit.FIRST else "ware%d"%(key-100)
+				models[key]=load("res://stadt/markt/"+file+".scn")
 			var pack=preload("res://stadt/markt/ware7b.scn").instantiate() if key==107 and i%2==1 else models[key].instantiate()
 			basket.add_child(pack)
 			pack.position=slot[0].position
-			pack.scale=Vector3.ONE*.61
+			pack.scale=Vector3.ONE*(1. if key>=Fruit.FIRST else .61)
 			slot[key-99]=pack
 	previous_cart=cart.duplicate()
 
@@ -490,7 +500,7 @@ func update(dt):
 			best=score
 			selected=item[1]
 			grocery=item[2]
-	if (cart.is_empty() or active_store==2) and p.y< -20 and p.y> -28.35 and p.x>18 and p.x<30:
+	if (cart.is_empty() or active_store==2) and p.y< -20 and p.y> -29. and p.x>18 and p.x<30:
 		var ray=Vector3(dir.x*cos(game.pitch),sin(game.pitch),dir.y*cos(game.pitch))
 		var eye=Vector3(p.x,1.64,p.y)
 		var nearest=2.15
@@ -505,10 +515,18 @@ func update(dt):
 		if pane!=null:
 			selected=100+clampi(floori((pane.y-.074)/.449),0,3)
 			grocery=2
+		var fruit=Fruit.aim(eye,ray,nearest)
+		if fruit>=0:
+			selected=fruit
+			grocery=2
+			counter=-1
 	if counter>=0 or selected>=0:
 		game.target=-11
 		game.hint.show()
 		game.hint.text=("E · Bezahlen    %d €"%total(cart) if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])
+		if counter<0 and selected>=Fruit.FIRST:
+			var i=selected-Fruit.FIRST
+			game.hint.text+="\nLager %d · Korb %d · %s +3 €"%( [game.state.get("fruit",[0,0,0])[i],cart.count(selected),Fruit.USE[i]] )
 		if counter<0 and cooling.closed():
 			game.hint.text="Kühlfach öffnet …" if cooling.opening() else "E · Kühlfach öffnen   /   "+title(selected)
 		if counter<0 and selected>=26 and selected<26+benefits.size():
