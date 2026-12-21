@@ -6,6 +6,34 @@
  ],
  "runs": [
   {
+   "id": 50874365912,
+   "run_number": 936,
+   "head_branch": "team/ausbau",
+   "head_sha": "f4c113750b3e282a1e5f1daa0d5f2382e748c7ea",
+   "display_title": "Lesetische aus Blender, Gehzyklen im Salon und getrennte Portionsanzeigen",
+   "created_at": "2026-12-21T18:54:30Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50874343994,
+   "run_number": 935,
+   "head_branch": "team/ausbau",
+   "head_sha": "f4c113750b3e282a1e5f1daa0d5f2382e748c7ea",
+   "display_title": "Lesetische aus Blender, Gehzyklen im Salon und getrennte Portionsanze…",
+   "created_at": "2026-12-21T18:54:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50874023849,
    "run_number": 934,
    "head_branch": "team/ausbau",
@@ -598,73 +626,7 @@
     "expires_at": "2027-01-20T18:38:01Z",
     "created_at": "2026-12-21T18:38:07Z"
    }
-  },
-  {
-   "id": 50870865610,
-   "run_number": 916,
-   "head_branch": "team/ausbau",
-   "head_sha": "51809345c8c088906981d0061bf3137473ca346f",
-   "display_title": "Admin ohne Scheinbestand, freie Galerie, WC-Türen und lokale Lagerstände",
-   "created_at": "2026-12-21T18:35:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.511",
-   "combined": true,
-   "file": {
-    "id": 17467888875,
-    "size_in_bytes": 98572428,
-    "expires_at": "2027-01-20T18:36:31Z",
-    "created_at": "2026-12-21T18:36:35Z"
-   }
-  },
-  {
-   "id": 50870865610,
-   "run_number": 916,
-   "head_branch": "team/ausbau",
-   "head_sha": "51809345c8c088906981d0061bf3137473ca346f",
-   "display_title": "Admin ohne Scheinbestand, freie Galerie, WC-Türen und lokale Lagerstände",
-   "created_at": "2026-12-21T18:35:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.511",
-   "combined": false,
-   "file": {
-    "id": 17467672891,
-    "size_in_bytes": 98572208,
-    "expires_at": "2027-01-20T18:36:31Z",
-    "created_at": "2026-12-21T18:36:39Z"
-   }
-  },
-  {
-   "id": 50870839681,
-   "run_number": 915,
-   "head_branch": "team/ausbau",
-   "head_sha": "51809345c8c088906981d0061bf3137473ca346f",
-   "display_title": "Admin ohne Scheinbestand, freie Galerie, WC-Türen und lokale Lagerstände",
-   "created_at": "2026-12-21T18:35:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.510",
-   "combined": true,
-   "file": {
-    "id": 17468831198,
-    "size_in_bytes": 98572430,
-    "expires_at": "2027-01-20T18:36:50Z",
-    "created_at": "2026-12-21T18:36:55Z"
-   }
   }
  ],
- "at": 1797879253810
+ "at": 1797879293826
 }
