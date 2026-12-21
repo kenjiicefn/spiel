@@ -21,5 +21,18 @@ func run():
 	g.state.day+=1
 	shop.update(.01)
 	assert(Basket.pass_info(shop)[1].contains("Milch"))
+	assert(shop.saving(1,[100,104])==2)
+	if shop.has_method("at_limit"):
+		g.state.money=100
+		shop.cart=[-207]
+		shop.active_store=0
+		g.menu("marktkorb")
+		Basket.adjust(g.screens,-207,1)
+		assert(shop.cart==[-207])
+		assert(shop.checkout(1,shop.tills[0],shop.cart)=="")
+		shop.cart.clear()
+		g.menu("moebel")
+		assert(g.state.finishes["0"]==2)
+		g.resume()
 	print("KORB OK")
 	quit()
