@@ -71,12 +71,42 @@
    "head_sha": "54470e5a91906df2fc9e8eb591480d454fdc3b7e",
    "display_title": "Merge pull request #269 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-21T20:33:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.592",
+   "combined": true,
+   "file": {
+    "id": 17476634319,
+    "size_in_bytes": 101976195,
+    "expires_at": "2027-01-20T20:35:55Z",
+    "created_at": "2026-12-21T20:36:02Z"
+   }
+  },
+  {
+   "id": 50892930872,
+   "run_number": 997,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "54470e5a91906df2fc9e8eb591480d454fdc3b7e",
+   "display_title": "Merge pull request #269 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T20:33:52Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.592",
+   "combined": false,
+   "file": {
+    "id": 17478190726,
+    "size_in_bytes": 101975964,
+    "expires_at": "2027-01-20T20:34:55Z",
+    "created_at": "2026-12-21T20:35:01Z"
+   }
   },
   {
    "id": 50892809725,
@@ -597,73 +627,7 @@
     "expires_at": "2027-01-20T20:26:53Z",
     "created_at": "2026-12-21T20:26:59Z"
    }
-  },
-  {
-   "id": 50891445820,
-   "run_number": 979,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c0958c2566eac434a50cbab52b4a29f8351188f8",
-   "display_title": "Merge pull request #265 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T20:26:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.574",
-   "combined": true,
-   "file": {
-    "id": 17476433678,
-    "size_in_bytes": 101513174,
-    "expires_at": "2027-01-20T20:28:33Z",
-    "created_at": "2026-12-21T20:28:38Z"
-   }
-  },
-  {
-   "id": 50891445820,
-   "run_number": 979,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c0958c2566eac434a50cbab52b4a29f8351188f8",
-   "display_title": "Merge pull request #265 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T20:26:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.574",
-   "combined": false,
-   "file": {
-    "id": 17477088014,
-    "size_in_bytes": 101512494,
-    "expires_at": "2027-01-20T20:27:18Z",
-    "created_at": "2026-12-21T20:27:24Z"
-   }
-  },
-  {
-   "id": 50891438875,
-   "run_number": 978,
-   "head_branch": "team/kern",
-   "head_sha": "59ac34ee7a27548f9d283da3fce115689c12cbd5",
-   "display_title": "Problem 29 · Standfläche vor dem Sprung prüfen und Bewegung unterteilen",
-   "created_at": "2026-12-21T20:25:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.573",
-   "combined": true,
-   "file": {
-    "id": 17475274403,
-    "size_in_bytes": 101513174,
-    "expires_at": "2027-01-20T20:27:28Z",
-    "created_at": "2026-12-21T20:27:33Z"
-   }
   }
  ],
- "at": 1797885355865
+ "at": 1797885377407
 }
