@@ -57,12 +57,20 @@
    "head_sha": "f557e068660a5ce94dce218d05cebfe21ac9d6e4",
    "display_title": "Problem 30 · Engstellen an der Expresskasse und versperrte Sitzplätze",
    "created_at": "2026-12-21T20:34:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.593",
+   "combined": true,
+   "file": {
+    "id": 17478076241,
+    "size_in_bytes": 101977069,
+    "expires_at": "2027-01-20T20:36:17Z",
+    "created_at": "2026-12-21T20:36:23Z"
+   }
   },
   {
    "id": 50892930872,
@@ -583,51 +591,7 @@
     "expires_at": "2027-01-20T20:27:33Z",
     "created_at": "2026-12-21T20:27:39Z"
    }
-  },
-  {
-   "id": 50891450653,
-   "run_number": 980,
-   "head_branch": "team/kern",
-   "head_sha": "59ac34ee7a27548f9d283da3fce115689c12cbd5",
-   "display_title": "Problem 29 · Standfläche vor dem Sprung prüfen und Bewegung unterteilen",
-   "created_at": "2026-12-21T20:26:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.575",
-   "combined": true,
-   "file": {
-    "id": 17477136234,
-    "size_in_bytes": 101513173,
-    "expires_at": "2027-01-20T20:27:04Z",
-    "created_at": "2026-12-21T20:27:09Z"
-   }
-  },
-  {
-   "id": 50891450653,
-   "run_number": 980,
-   "head_branch": "team/kern",
-   "head_sha": "59ac34ee7a27548f9d283da3fce115689c12cbd5",
-   "display_title": "Problem 29 · Standfläche vor dem Sprung prüfen und Bewegung unterteilen",
-   "created_at": "2026-12-21T20:26:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.575",
-   "combined": false,
-   "file": {
-    "id": 17477257848,
-    "size_in_bytes": 101512957,
-    "expires_at": "2027-01-20T20:26:53Z",
-    "created_at": "2026-12-21T20:26:59Z"
-   }
   }
  ],
- "at": 1797885377407
+ "at": 1797885394835
 }
