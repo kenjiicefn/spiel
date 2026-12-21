@@ -147,6 +147,17 @@ static func action(s,i,actor):
 		return process_order(s,lane,0)
 	return "Nicht verfügbar"
 
+const Sides=preload("res://spielsystem/beilagen.gd")
+
+# Keep the charged total stable on each paid screen even after the last fruit is used.
+static func till_total(s,lane):
+	var w=s.winter
+	var id=w.orders[lane]
+	if id<0: return 0
+	if w.stage[lane]==3: return w.get("paid_totals",{}).get(lane,MENU[id][3])
+	var fruit=Sides.fruit_for(s,20+id)
+	return MENU[id][3]+(3 if fruit>=0 and s.get("fruit",[0,0,0])[fruit]>0 else 0)
+
 static func process_order(s,lane,tier):
 	var w=s.winter
 	var dish=MENU[w.orders[lane]]
@@ -164,13 +175,18 @@ static func process_order(s,lane,tier):
 			return "In Arbeit"
 		1: return "Noch in Arbeit"
 		2:
-			s.money+=dish[3]
-			s.sales+=dish[3]
-			s.card+=dish[3]
+			var price=till_total(s,lane)
+			var side=Sides.fresh_side(s,20+w.orders[lane])
+			if !w.has("paid_totals"): w.paid_totals={}
+			w.paid_totals[lane]=price
+			s.money+=price
+			s.sales+=price
+			s.card+=price
 			# Only completed sales count. The same receipt cannot trigger a second award.
 			s.xp_credit+=3 if dish.size()>5 else 1
 			w.sold+=1
-			w.receipt=dish[0]+"  ·  "+ING[dish[2][-1]]+"  ·  %d €"%dish[3]
+			w.receipt=dish[0]+"  ·  "+ING[dish[2][-1]]+"  ·  %d €"%price
+			if side>=0: w.receipt+=" · "+Sides.SIDE_NAMES[side]
 			if w.sold%10==0:
 				s.xp_credit+=20
 				w.receipt+="  ·  10er-Serie +20 XP"

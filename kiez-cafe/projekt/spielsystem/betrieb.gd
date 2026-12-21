@@ -180,30 +180,23 @@ func shift_goal(s):
 
 # Only the primary dish gets a fresh side. Pay the bonus on a completed
 # sale, so a failed handover or an abandoned order never consumes produce.
-const FRUIT_FOR={2:0,10:0,12:1,16:1,5:2,11:2}
-const SIDE_NAMES=["Apfel","Orange","Birne"]
+const Sides=preload("res://spielsystem/beilagen.gd")
+const SIDE_NAMES=Sides.SIDE_NAMES
 const SIDE_ORDER=860
 
 static func fruit_for(s,item):
-	var choices=s.get("fruit_menu",{})
-	if choices is Dictionary:
-		var choice=choices.get(item,null)
-		if choice is int and choice>=-1 and choice<3: return choice
-	return FRUIT_FOR.get(item,-1)
+	return Sides.fruit_for(s,item)
 
 func set_side(s,code):
 	var item=int(code/4)
 	var choice=code%4-1
 	if !(s.get("fruit_menu") is Dictionary): s.fruit_menu={}
 	s.fruit_menu[item]=choice
-	var title=game.get_ref().FOOD[item]
+	var title=game.get_ref().FOOD[item] if item<20 else preload("res://spielsystem/winter.gd").MENU[item-20][0]
 	return title+" · "+("Ohne Obst" if choice<0 else SIDE_NAMES[choice])
 
 func fresh_side(s,item):
-	var fruit=fruit_for(s,item)
-	if fruit<0 or s.get("fruit",[0,0,0])[fruit]<=0: return -1
-	s.fruit[fruit]-=1
-	return fruit
+	return Sides.fresh_side(s,item)
 
 func sell(s, auto, card=false, kiosk=false):
 	var g = game.get_ref()
@@ -408,7 +401,7 @@ func needs_help(s):
 	return s.money<6
 
 func action(s, i, actor = 1):
-	if i>=SIDE_ORDER and i<SIDE_ORDER+80: return set_side(s,i-SIDE_ORDER)
+	if i>=SIDE_ORDER and i<SIDE_ORDER+140: return set_side(s,i-SIDE_ORDER)
 	if i>=470: return District.action(game.get_ref(),s,i,actor)
 	if i in [462,463,464,465]:
 		if actor!=1 or !s.get("security",0): return "Nur mit Sicherheitsdienst im Hostbüro"
