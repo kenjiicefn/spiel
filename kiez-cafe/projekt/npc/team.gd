@@ -243,7 +243,13 @@ func update(s, b, dt, w):
 func follow(actor,i,goal,dt,limit,due=-1.):
 	var pos=Vector2(actor.position.x,actor.position.z)
 	var plan=plans[i]
-	if plan.get("goal")!=goal or plan.get("layout")!=routes.layout:
+	# A closed crossing may clear without any furniture moving.
+	var stale=plan.get("goal")!=goal or plan.get("layout")!=routes.layout
+	if !stale and plan.path.is_empty() and !pos.is_equal_approx(goal):
+		plan.retry=plan.get("retry",.8+i*.07)-dt
+		stale=plan.retry<=0.
+		if stale: routes.floor_cells.clear()
+	if stale:
 		var path=routes.solve([pos,goal],false)
 		# A failed search must never fall back to walking through a partition.
 		if path.size()>1: path.pop_front()
@@ -350,6 +356,7 @@ func update_care(s,dt):
 	jule.visible=s.get("care",0)==1 and (!s.has("duty") or s.duty[3])
 	if !jule.visible: return
 	var p=s.care_pos
+	var travel=p-Vector2(jule.position.x,jule.position.z)
 	jule.position=Vector3(p.x,0,p.y)
 	var working=!s.care_job.is_empty()
 	var walking=working and !s.care_path.is_empty()
@@ -357,7 +364,8 @@ func update_care(s,dt):
 	if working:
 		var dir=(s.care_path.front() if walking else s.care_job[1])-p
 		if dir.length()>.01: jule.rotation.y=atan2(dir.x,dir.y)
-	jule.walk(dt,float(walking))
+	if travel.length_squared()>.00000001: jule.rotation.y=atan2(travel.x,travel.y)
+	jule.walk(dt,1.)
 	var wave=sin(s.time*6.) if working and !walking else 0.
 	vacuum.visible=!table and s.get("cleaner",0)>=2
 	vacuum.position=Vector3(.19+wave*.044,.045,.745+wave*.135)
@@ -432,7 +440,9 @@ func update_lift(s,dt):
 	runner.show()
 	runner.position=Vector3(p.x,0,p.y)
 	runner.rotation.y=0. if carry else (-PI/2 if p.y< -7.91 else PI)
-	runner.walk(dt,float(Vector2(before.x,before.z).distance_to(p)>.001))
+	var travel=p-Vector2(before.x,before.z)
+	if travel.length_squared()>.00000001: runner.rotation.y=atan2(travel.x,travel.y)
+	runner.walk(dt,1.)
 	if delivery.get_meta("dish",-1)!=job[1]:
 		for child in delivery.get_children(): child.queue_free()
 		delivery.set_meta("dish",job[1])

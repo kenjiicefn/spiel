@@ -20,6 +20,10 @@ func refresh(state, tables, angles):
 		state.get("kitchen_open",false),state.get("wc_open",[]),state.get("interior",0)]
 	if is_instance_valid(city) and city.get("passage")!=null:
 		key.append(city.passage.contains(Vector2(-5.15,-5)))
+	if is_instance_valid(city) and city.get("wing")!=null:
+		var bath=city.wing.bath
+		key.append(bath.control.passable())
+		key.append(bath.second.passable())
 	if key!=snapshot:
 		snapshot=key.duplicate(true)
 		revision+=1
