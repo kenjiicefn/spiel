@@ -106,5 +106,24 @@ func run():
 	for i in mesh.mesh.get_surface_count():
 		if mesh.get_surface_override_material(i): paints+=1
 	assert(paints>0)
+	var plan=load("res://ausbau/ausbau.gd").new()
+	if plan.has_method("equipment"):
+		s.level=true
+		s.machines[1]=true
+		s.jobs[10]=2.
+		plan.equipment(g,1,false)
+		assert(s.machines[1])
+		s.jobs[10]=0.
+		plan.equipment(g,1,false)
+		assert(!s.machines[1] and plan.stored(s,1))
+		var restored=bytes_to_var(var_to_bytes(s))
+		assert(plan.stored(restored,1) and !restored.machines[1])
+		g.menu("machines")
+		g.resume()
+		var saved_money=s.money
+		plan.purchase(g,1)
+		assert(!s.machines[1] and s.money==saved_money)
+		plan.equipment(g,1,true)
+		assert(s.machines[1] and !plan.stored(s,1))
 	print("EINKAUF OK")
 	quit()

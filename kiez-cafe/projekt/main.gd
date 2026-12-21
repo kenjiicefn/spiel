@@ -1021,7 +1021,8 @@ func _process(dt):
 		if snap or height<=0.: a.position.y=dest.y
 		if !snap and height<.03 and old_position.distance_squared_to(dest)>.000001 and city.allowed(p):
 			var visual=Vector2(a.position.x,a.position.z)
-			if p.x>90: visual.x+=100
+			if p.x>300: visual.x+=300
+			elif p.x>90: visual.x+=100
 			elif p.x< -180: visual.x-=200
 			# Network updates may straddle a corner. Never animate through the intervening wall.
 			var start=visual+Vector2(old_position.x-a.position.x,old_position.z-a.position.z)
@@ -1489,6 +1490,10 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 		message.rpc_id(id,"Bauplatz belegt oder Hände voll")
 		return
 	if !point.is_finite() or turn<0 or turn>3 or finish<0 or finish>=build.FINISHES.size(): return
+	if action in ["install","pack"]:
+		var plan=Ausbau.new()
+		if plan.has_method("equipment"): message.rpc_id(id,plan.equipment(self,item,action=="install"))
+		return
 	if action=="machine":
 		if item>=0 and item<6 and Ausbau.relocate(self,item,point): message.rpc_id(id,"Gerät angeschlossen")
 		else: message.rpc_id(id,"Anschluss nicht verfügbar")
