@@ -7,3 +7,8 @@ Im Verzeichnis kiez-cafe/projekt ausführen.
     godot --headless -s ../tests/npc/modellimport.gd
 
 Der Import bündelt die Geometrie nach Material, erhält die lokale Ausrichtung und speichert eigenständige Godot-Szenen. Die Sichtweite ist auf 12 Meter begrenzt.
+
+Der Mokkalöffel lässt sich unabhängig von den Bissen aus dem Projektverzeichnis neu erzeugen.
+
+    blender -b -t 2 -P ../tests/npc/loeffel.py
+    godot --headless -s ../tests/npc/modellimport.gd -- Loeffel

@@ -1,9 +1,10 @@
 extends SceneTree
 
-const MODELS={"Brot": "brot", "Croissant": "croissant", "Kakao": "kakao", "Milcheis": "milcheis", "Mokkaeis": "mokkaeis", "Panino": "panino", "Torte": "torte", "Waffel": "waffel"}
+const MODELS={"Loeffel":"loeffel", "Brot": "brot", "Croissant": "croissant", "Kakao": "kakao", "Milcheis": "milcheis", "Mokkaeis": "mokkaeis", "Panino": "panino", "Torte": "torte", "Waffel": "waffel"}
 
 func _init():
 	for label in MODELS:
+		if OS.get_cmdline_user_args().size() and !OS.get_cmdline_user_args().has(label): continue
 		var file=ProjectSettings.globalize_path("res://../tests/npc/GLB/"+label+".glb")
 		var doc=GLTFDocument.new()
 		var state=GLTFState.new()
