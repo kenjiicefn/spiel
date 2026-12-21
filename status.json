@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50814569046,
+   "run_number": 855,
+   "head_branch": "team/kern",
+   "head_sha": "df04300d787354c1c0f0ab6ee38db969891892a2",
+   "display_title": "Räumlicher Klang für Schritte, Eingang, Türen, Mahlwerk und Kassen",
+   "created_at": "2026-12-21T13:47:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50814557707,
    "run_number": 854,
    "head_branch": "team/kern",
@@ -741,51 +755,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50812369888,
-   "run_number": 832,
-   "head_branch": "team/kern",
-   "head_sha": "7fbdb5e01a383271735b0c299f9779bab0535a3c",
-   "display_title": "Einkaufsrecht für Spezialitäten und echter LAN-Test der Obstkarte",
-   "created_at": "2026-12-21T13:34:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.427",
-   "combined": true,
-   "file": {
-    "id": 17441738969,
-    "size_in_bytes": 86681172,
-    "expires_at": "2027-01-20T13:35:44Z",
-    "created_at": "2026-12-21T13:35:48Z"
-   }
-  },
-  {
-   "id": 50812369888,
-   "run_number": 832,
-   "head_branch": "team/kern",
-   "head_sha": "7fbdb5e01a383271735b0c299f9779bab0535a3c",
-   "display_title": "Einkaufsrecht für Spezialitäten und echter LAN-Test der Obstkarte",
-   "created_at": "2026-12-21T13:34:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.427",
-   "combined": false,
-   "file": {
-    "id": 17443176456,
-    "size_in_bytes": 86676019,
-    "expires_at": "2027-01-20T13:35:30Z",
-    "created_at": "2026-12-21T13:35:35Z"
-   }
   }
  ],
- "at": 1797860826428
+ "at": 1797860841789
 }
