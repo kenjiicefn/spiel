@@ -26,3 +26,25 @@ static func show(u):
 		u.btn("Offen" if !fps else str(fps),624+121*j,519,113,46,select.bind(u,fps,"fps_limit"),u.GOLD if limit==fps else dark,18)
 	u.txt("F3   ·   Bildrate und Bildzeiten im Spiel einblenden",624,591,718,37,18,u.MINT)
 	u.txt("Änderungen werden sofort gespeichert. Bei Rucklern zuerst das Grafikprofil reduzieren. Das Menü bleibt scharf.",624,638,711,68,17,u.PAPER,0,true)
+
+static func bindings(u):
+	var c=u.g.controls
+	var dark="20473e"
+	u.box(581,58,804,690,"0c2723f5",26)
+	u.txt("S T E U E R U N G",624,96,660,38,19,u.GOLD)
+	u.txt("Tastatur",624,145,420,58,38,u.PAPER)
+	u.btn("Zurücksetzen",1125,150,217,46,c.reset.bind(u.g),dark,18)
+	for i in 6:
+		var x=624+(i%2)*367
+		var y=225+int(i/2)*68
+		u.box(x,y,350,56,"173a32",9)
+		u.txt(c.LABELS[i],x+16,y+7,157,42,18,u.PAPER)
+		var waiting=c.capture==i
+		u.btn("Taste …" if waiting else c.label(i),x+174,y+6,168,44,c.listen.bind(u.g,i),u.GOLD if waiting else dark,18)
+	u.txt(c.notice if c.notice else "Feld wählen und neue Taste drücken. Esc bricht die Eingabe ab.",625,431,716,40,18,u.MINT)
+	u.txt("Gamepad",624,491,480,51,30,u.PAPER)
+	for i in 6:
+		var x=624+i%2*365
+		var y=557+int(i/2)*45
+		u.txt(["Linker Stick","Rechter Stick","A  /  X","LB","Y  /  Back","Start"][i],x,y,149,35,17,u.GOLD)
+		u.txt(["Laufen","Umsehen","Aktion / Sprung","Sprint","Büro / Karte","Pause"][i],x+149,y,208,35,18,u.PAPER)
