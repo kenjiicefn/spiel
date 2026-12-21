@@ -18,6 +18,37 @@ var cooling
 var displays=[]
 var obstacles=[]
 var tills=[]
+const EXPRESS=Vector2(328.36,-29.22)
+var receipt
+var sb_timer=0.
+var sb_paid=""
+var paying_sb=false
+
+func build_express():
+	var kiosk=preload("res://stadt/markt/sbkasse.scn").instantiate()
+	add_child(kiosk)
+	kiosk.position=Vector3(EXPRESS.x-300,Deli.LEVEL,EXPRESS.y)
+	kiosk.rotation.y=0.
+	obstacles.append(Rect2(EXPRESS-Vector2(.93,.59),Vector2(1.86,1.18)))
+	Tag.label(kiosk,"DEPOT    /    SB-KASSE",Vector3(.18,1.586,-.057),.048)
+	Tag.label(kiosk,"KARTENZAHLUNG",Vector3(.18,1.247,-.056),.033)
+	receipt=Tag.label(kiosk,"Willkommen",Vector3(.18,1.402,-.056),.063)
+
+static func near_express(p):
+	return p.y>EXPRESS.y+.56 and p.distance_squared_to(EXPRESS)<4.5796
+
+func update_express(dt):
+	sb_timer=maxf(0.,sb_timer-dt)
+	if game.pos.distance_squared_to(EXPRESS)>36.: return
+	var text="Willkommen"
+	if paying_sb: text="Zahlung läuft …"
+	elif active_store==2 and !cart.is_empty():
+		text="%d Artikel    ·    %d €"%[cart.size(),total(cart)]
+		var discount=saving(game.state.day,cart)
+		if discount: text+="\n−%d €  Tagesrabatt"%discount
+	elif sb_timer>0.: text=sb_paid
+	if receipt.text!=text: receipt.text=text
+
 var basket
 var goods=[]
 var previous_cart=[]
@@ -53,6 +84,7 @@ func build(c):
 	c.add_child(self)
 	for shop in 2: hall(shop)
 	Deli.build(self)
+	build_express()
 	cooling=preload("res://stadt/kuehlung.gd").new()
 	cooling.setup(self)
 	freezer.setup(self)
@@ -62,7 +94,7 @@ func build(c):
 	roast.position=Vector3(21.09,5.51,-29.62)
 	obstacles.append(Rect2(318.99,-29.89,4.2,.84))
 	label("R Ö S T E R E I",Vector3(21.09,6.65,-29.49),.17,0.)
-	for spot in [Vector3(28.35,5.88,-29.57),Vector3(27.47,1.91,-29.48)]:
+	for spot in [Vector3(23.1,5.88,-29.57),Vector3(27.47,1.91,-29.48)]:
 		var frame=preload("res://stadt/markt/angebot.scn").instantiate()
 		add_child(frame)
 		frame.position=spot
@@ -324,6 +356,8 @@ func _input(event):
 	get_viewport().set_input_as_handled()
 
 func reset():
+	paying_sb=false
+	sb_timer=0.
 	for kind in finishes: game.build.stain(samples[kind],0)
 	finishes.clear()
 	if cooling: cooling.reset()
@@ -364,7 +398,7 @@ func total(items):
 func checkout(peer,pos,items):
 	if !game.host or !game.can_manage(1) or !game.allowed_role(peer,1): return "Einkaufsrecht fehlt"
 	if items.is_empty() or items.size()>12: return "Korb prüfen"
-	var food=pos.distance_to(Vector2(24,-28.41))<=2.25 or pos.distance_to(Deli.TILL)<=2.25
+	var food=pos.distance_to(Vector2(24,-28.41))<=2.25 or pos.distance_to(Deli.TILL)<=2.25 or near_express(pos)
 	var shop=-1
 	for j in 2:
 		if pos.distance_to(tills[j])<=2.25: shop=j
@@ -421,6 +455,10 @@ func checkout(peer,pos,items):
 	return ""
 
 func answer(result):
+	if paying_sb and result=="" and !cart.is_empty():
+		sb_timer=4.
+		sb_paid="Bezahlt   ·   %d €\nVielen Dank!"%total(cart)
+	paying_sb=false
 	pending=false
 	if result!="":
 		game.message(result)
@@ -436,6 +474,7 @@ func take():
 		return
 	if counter>=0:
 		if cart.is_empty(): return
+		paying_sb=counter==4
 		pending=true
 		game.shop_pay(cart.duplicate())
 	elif selected>=0 and cooling.closed():
@@ -539,6 +578,7 @@ func update(dt):
 		var away=maxf(0.,-eta-5.2)
 		van.position=Vector3(-8.66+off*off*1.41-away*away*3.65,0,11.06+2.28*smoothstep(0.,2.8,off+away))
 		for j in 2: shutters[j].rotation.y=(-1 if j==0 else 1)*1.76*(1.-smoothstep(4.32,5.25,absf(eta)))
+	update_express(dt)
 	refresh_boards(s)
 	for j in showrooms.size():
 		var near=game.cam.global_position.distance_squared_to(Vector3(CENTRES[j],2,28))<900.
@@ -581,6 +621,8 @@ func update(dt):
 		var spot=tills[j] if j<2 else (Deli.TILL if j==3 else Vector2(24,-28.41))
 		var d=spot-p
 		if !cart.is_empty() and mini(j,2)==active_store and d.length_squared()<4.5796 and d.normalized().dot(dir)>.66: counter=j
+	if active_store==2 and !cart.is_empty() and near_express(p) and (EXPRESS-p).normalized().dot(dir)>.66:
+		counter=4
 	for item in displays:
 		var delta=item[0]-p
 		if delta.length_squared()>=5.76: continue
@@ -614,6 +656,7 @@ func update(dt):
 		game.hint.show()
 		game.hint.text=("E · Bezahlen    %d €"%total(cart) if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])
 		var deal=daily_pair(s.day)
+		if counter==4: game.hint.text="E · SB-Kasse   /   Karte   %d €"%total(cart)
 		if counter>=0 and active_store==2 and saving(s.day,cart)>0:
 			game.hint.text+="\nTagesangebot · %d € gespart"%saving(s.day,cart)
 		if counter<0 and selected==Freezer.DOUGH:
