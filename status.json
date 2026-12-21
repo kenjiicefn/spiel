@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50771864358,
+   "run_number": 723,
+   "head_branch": "team/stadt",
+   "head_sha": "6be425bd5cc9ca92332724bde835e1f12e3d49ae",
+   "display_title": "Depot mit zwölf Blender-Kühltüren und gesicherten Obergeschossen",
+   "created_at": "2026-12-21T09:38:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50771856496,
+   "run_number": 722,
+   "head_branch": "team/stadt",
+   "head_sha": "6be425bd5cc9ca92332724bde835e1f12e3d49ae",
+   "display_title": "Depot mit zwölf Blender-Kühltüren und gesicherten Obergeschossen",
+   "created_at": "2026-12-21T09:38:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50771703659,
    "run_number": 721,
    "head_branch": "cafe-weiterentwicklung",
@@ -585,21 +613,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50689781358,
-   "run_number": 701,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d83739e400b2dc67a8e031e0f03a9e379c684865",
-   "display_title": "Merge pull request #184 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-20T22:39:22Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797845862558
+ "at": 1797845908860
 }
