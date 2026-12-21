@@ -161,7 +161,7 @@ func _ready():
 		people.append(n)
 	shops=city.get("retail")
 	fill_market()
-	for l in [hud, hint, note, tracker]:
+	for l in [hud, hint, note, tracker, performance_label]:
 		ui.add_child(l)
 		l.add_theme_font_override("font", FONT)
 		l.add_theme_font_size_override("font_size", 21)
@@ -169,6 +169,10 @@ func _ready():
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.hide()
+	performance_label.position=Vector2(535,22)
+	performance_label.size=Vector2(370,36)
+	performance_label.add_theme_font_size_override("font_size",16)
+	performance_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	tracker.position = Vector2(26, 25)
 	tracker.size = Vector2(363, 79)
 	hud.position = Vector2(962, 25)
@@ -375,8 +379,10 @@ func start(net):
 	state = original.duplicate(true)
 	state.erase("wc_open")
 	if !shot and !lesson.active:
-		var old = Profiles.load_slot(slot)
+		var source=[]
+		var old = Profiles.load_slot(slot,source)
 		if !old.is_empty():
+			if source[0]!="": message("Spielstand aus Sicherung wiederhergestellt")
 			state.merge(old, true)
 			RangeShop.migrate(state)
 			if !old.has("skills"): Progress.migrate(state)
@@ -574,6 +580,11 @@ func order(i, actor = 1):
 	if i >= 4: save()
 	return r
 func _input(e):
+	if playing and page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_F3:
+		show_performance=!show_performance
+		performance_label.text="Leistung wird gemessen …"
+		get_viewport().set_input_as_handled()
+		return
 	if e is InputEventKey and e.pressed and !e.echo and screens.has_method("help_back"):
 		if page=="handbook" and e.keycode in [KEY_ESCAPE,KEY_F2]:
 			get_viewport().set_input_as_handled()
@@ -717,6 +728,7 @@ func update_grill_view():
 	grill_cam.look_at(origin+Vector3(.23*side,1.35,.03))
 
 func _process(dt):
+	if show_performance or performance_label.visible: measure_frames()
 	poll_room()
 	sound.change_record(state.get("record_id",0) if playing else 0)
 	sound.traffic(cam.position,playing)
@@ -1039,6 +1051,35 @@ const RUNS = [
 ]
 const GOODS = ["Landmilch", "Hausröstung", "Mehl & Butter"]
 var tracker = Label.new()
+var performance_label=Label.new()
+var show_performance=false
+var frame_elapsed=0.
+var frame_count=0
+var frame_peak=0.
+
+var last_frame_us=0
+
+func measure_frames():
+	performance_label.visible=show_performance and playing and page==""
+	if !performance_label.visible:
+		frame_elapsed=0.
+		frame_count=0
+		frame_peak=0.
+		last_frame_us=0
+		return
+	var now=Time.get_ticks_usec()
+	var dt=(now-last_frame_us)*.000001
+	var first=last_frame_us==0
+	last_frame_us=now
+	if first: return
+	frame_count+=1
+	frame_elapsed+=dt
+	frame_peak=maxf(frame_peak,dt)
+	if frame_elapsed>=.5:
+		performance_label.text="%d FPS   ·   Ø %.1f ms   ·   Max %.1f ms"%[roundi(frame_count/frame_elapsed),1000.*frame_elapsed/frame_count,1000.*frame_peak]
+		frame_elapsed=0.
+		frame_count=0
+		frame_peak=0.
 var original = {}
 func job():
 	var n = int(state.runs)
@@ -1078,27 +1119,26 @@ func fill_market():
 		city.add_child(actor)
 		actor.build(i + 13)
 		neighbours.append(actor)
+		# Stationary staff need their pose only once.
+		if i>=6 and i<13: continue
+		if i==13: actor.position=Vector3(24.47,0,-29.28)
+		elif i<3: actor.position=Vector3(14+i*10,0,44.65)
+		else: actor.position=Vector3(15+(i-3)*10,0,42.45)
+		actor.rotation.y=PI if i<3 else 0.
+		actor.walk(0.,0.)
+
 func walk_market(dt):
-	for i in neighbours.size():
-		var actor = neighbours[i]
-		var point = Vector3.ZERO
-		var angle = PI
-		if i == 13:
-			point=Vector3(24.47,0,-29.28)
-			angle=0
-		elif i < 3:
-			point = Vector3(14 + i * 10, 0, 44.65)
-		elif i < 6:
-			point = Vector3(15 + (i - 3) * 10, 0, 42.45)
-			angle = 0
-		else:
-			var a = tick * 0.115 + i * 0.894
-			var radius = 5.55 if i % 2 else 6.72
-			point = Vector3(24 + radius * sin(a), 0, 31 + (3.85 if i % 2 else 4.42) * cos(a))
-			angle = atan2(radius*cos(a),-(3.85 if i % 2 else 4.42)*sin(a))
-		actor.position = point
-		actor.rotation.y = angle
-		actor.walk(dt, 0.76 if i >= 6 and i<13 else 0.0)
+	for i in range(6,mini(13,neighbours.size())):
+		var actor=neighbours[i]
+		var angle=tick*.115+i*.894
+		var rx=5.55 if i%2 else 6.72
+		var rz=3.85 if i%2 else 4.42
+		var sn=sin(angle)
+		var cs=cos(angle)
+		actor.position=Vector3(24+rx*sn,0,31+rz*cs)
+		var velocity=Vector2(rx*cs,-rz*sn)*.115
+		actor.rotation.y=atan2(velocity.x,velocity.y)
+		actor.walk(dt,velocity.length())
 
 func deliver(station):
 	if job()[0] == station: send(12)
