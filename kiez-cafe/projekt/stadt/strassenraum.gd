@@ -184,14 +184,10 @@ func streetlight(x, z):
 	box(x, 4.48, z, 0.36, 0.04, 0.62, "fff1c9", true)
 	block(x, z, 0.18, 0.18)
 func bench(x, z, s):
-	for j in 5: box(x, 0.49, z - 0.24 + j * 0.12, 1.94, 0.075, 0.103, W)
-	for j in 3: box(x, 0.68 + j * 0.14, z - s * 0.26, 1.94, 0.112, 0.067, W)
-	for a in [ - 0.74, 0.74]:
-		for t in [-.2,.2]:
-			g.rod(Vector3(x+a,.49,z+t),Vector3(x+a,.686,z+t),.037,K)
-		g.rod(Vector3(x+a,.686,z-.2),Vector3(x+a,.686,z+.2),.044,K)
-		for b in [ - 0.21, 0.21]: pole(x + a, 0.23, z + b, 0.06, 0.47, K)
-		pole(x + a, 0.74, z - s * 0.26, 0.06, 0.61, K)
+	var seat=preload("res://stadt/blender/parkbank.scn").instantiate()
+	add_child(seat)
+	seat.position=Vector3(x,0,z)
+	seat.rotation.y=PI if s<0 else 0.
 	block(x, z, 1.94, 0.56)
 func stall(x, z, title):
 	var tone = {"OBSTHOF": "477253", "RÖSTEREI": "984535", "BACKSTUBE": "b5782e"}[title]
