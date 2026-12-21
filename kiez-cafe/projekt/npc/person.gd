@@ -107,6 +107,7 @@ func sit(amount):
 	height_pose(0.)
 
 const Lounge=preload("res://spielsystem/lounge.gd")
+const Timing=preload("res://kern/terminalzeit.gd")
 var bite
 var bite_type=-1
 const BITES=[
@@ -150,13 +151,13 @@ func interact(s,i,guests):
 	if restless:
 		var check_watch=smoothstep(.35,.8,sin(age*1.64))
 		pose_hand(Vector4(.04,1.15,.29,check_watch))
-	if s.open and slot<4 and age>=0. and age<2.16:
+	if s.open and slot<4 and age>=0. and age<Timing.PAYMENT:
 		var id=Lounge.item(s,slot)
 		if id>=0 and !Lounge.active(s,slot).is_empty():
 			var group=0 if id in [0,1,16,17] else (2 if id in [12,13] else (3 if id in [3,18,19] else 1))
-			var xy=Vector2(.119-.238*(group%2),1.571-.188*int(group/2)) if age<.72 else Vector2(.179,1.143)
-			var tap=sin(PI*fmod(age,.72)/.72)
-			pose_hand(Vector4(xy.x/scale.x,xy.y/scale.y,.738/scale.z,smoothstep(0.,.75,tap)))
+			var xy=Vector2(.119-.238*(group%2),1.571-.188*int(group/2)) if age<Timing.STEP else Vector2(.179,1.143)
+			var tap=Timing.touch(age)
+			pose_hand(Vector4(xy.x/scale.x,xy.y/scale.y,.738/scale.z,tap))
 			return
 	var visit=s.visits[i]
 	if visit.is_empty(): return
