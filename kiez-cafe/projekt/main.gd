@@ -1418,7 +1418,7 @@ func place_for_peer(id,k,kind,p,turn):
 	return "Möbel platziert"
 
 func role_for_order(i):
-	if i>=860 and i<940: return 1
+	if i>=860 and i<1000: return 1
 	if i>=110 and i<158: return 8
 	if i in [18,19,20,230,231,232,233,234,404,405] or (i>=300 and i<320) or (i>=420 and i<424) or (i>=430 and i<442) or (i>=452 and i<456): return 2
 	if i in [6,7,8,9,10,460,461,462,463,464,465] or (i>=41 and i<=45) or (i>=48 and i<=77) or (i>=470 and i<482): return 4
