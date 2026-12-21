@@ -14,7 +14,7 @@ const DARK="182f31"
 const Freezer=preload("res://stadt/tiefkuehlung.gd")
 var freezer=Freezer.new()
 var dough=Freezer.new()
-var cooling=preload("res://stadt/kuehlung.gd").new()
+var cooling
 var displays=[]
 var obstacles=[]
 var tills=[]
@@ -53,6 +53,7 @@ func build(c):
 	c.add_child(self)
 	for shop in 2: hall(shop)
 	Deli.build(self)
+	cooling=preload("res://stadt/kuehlung.gd").new()
 	cooling.setup(self)
 	freezer.setup(self)
 	dough.setup(self,true)
@@ -61,12 +62,12 @@ func build(c):
 	roast.position=Vector3(21.09,5.51,-29.62)
 	obstacles.append(Rect2(318.99,-29.89,4.2,.84))
 	label("R Ö S T E R E I",Vector3(21.09,6.65,-29.49),.17,0.)
-	var signs=Craft.new(self,true)
-	for spot in [Vector3(28.35,5.88,-29.57),Vector3(26.65,1.91,-29.48)]:
-		signs.box(spot,Vector3(2.21,1.32,.08),DARK)
-		signs.box(spot+Vector3(0,.64,.04),Vector3(2.21,.04,.04),GOLD)
-		boards.append(label("",spot+Vector3(0,0,.065),.103,0.))
-	signs.finish()
+	for spot in [Vector3(28.35,5.88,-29.57),Vector3(27.47,1.91,-29.48)]:
+		var frame=preload("res://stadt/markt/angebot.scn").instantiate()
+		add_child(frame)
+		frame.position=spot
+		boards.append(label("",spot+Vector3(0,.134,.066),.111,0.))
+		label("HEUTE   /   −2 € JE PAAR",spot+Vector3(0,-.418,.066),.097,0.)
 	van=preload("res://stadt/markt/lieferwagen.scn").instantiate()
 	add_child(van)
 	van.rotation.y=PI
@@ -282,7 +283,7 @@ func walk(p,d):
 	return q if city.allowed(q) else p
 
 func reset():
-	cooling.reset()
+	if cooling: cooling.reset()
 	cart.clear()
 	pending=false
 	selected=-1
@@ -301,10 +302,19 @@ func cost(key):
 	if key>=104: return Special.SUPPLY[key-100]
 	return Stock.COSTS[key-97] if key>=100 else game.build.price(key)
 
+# Only complete pairs on one receipt earn the discount. Market stamps
+# can still be collected across separate visits on the same day.
+static func daily_pair(day):
+	return [100+(day-1)%4,104+int((day-1)/2)%4]
+
+static func saving(day,items):
+	var deal=daily_pair(day)
+	return 2*mini(items.count(deal[0]),items.count(deal[1]))
+
 func total(items):
 	var price=0
 	for key in items: price+=cost(key)
-	return price
+	return price-saving(game.state.day,items)
 
 func checkout(peer,pos,items):
 	if !game.host or !game.can_manage(1) or !game.allowed_role(peer,1): return "Einkaufsrecht fehlt"
@@ -400,8 +410,9 @@ func stamp(s,items,store):
 	var flag=1<<store
 	if passbook.bits & flag: return
 	if store==2:
-		if 100+(s.day-1)%4 in items: passbook.pair|=1
-		if 104+int((s.day-1)/2)%4 in items: passbook.pair|=2
+		var deal=daily_pair(s.day)
+		if deal[0] in items: passbook.pair|=1
+		if deal[1] in items: passbook.pair|=2
 		if passbook.pair!=3: return
 	passbook.bits|=flag
 	passbook.count+=1
@@ -417,7 +428,11 @@ func refresh_boards(s):
 	for j in 3:
 		var task="1 Artikel kaufen"
 		if j==2:
-			task=("✓ " if pair&1 else "")+title(100+(s.day-1)%4)+"\n"+("✓ " if pair&2 else "")+title(104+int((s.day-1)/2)%4)
+			var deal=daily_pair(s.day)
+			task=("✓ " if pair&1 else "")+title(deal[0])+"\n"+("✓ " if pair&2 else "")+title(deal[1])
+			var reward="Stempel erhalten" if bits&4 else "+%d XP"%(12 if count%5==4 else 3)
+			boards[j].text="MARKTPASS  ·  %d/5\n"%[count%5]+task+"\n"+reward
+			continue
 		boards[j].text="MARKTPASS  ·  %d/5\n"%[count%5]+("Heute erledigt" if bits&(1<<j) else task+"\n+%d XP"%(12 if count%5==4 else 3))
 
 	boards[3].text=boards[2].text
@@ -543,6 +558,9 @@ func update(dt):
 		game.target=-11
 		game.hint.show()
 		game.hint.text=("E · Bezahlen    %d €"%total(cart) if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])
+		var deal=daily_pair(s.day)
+		if counter>=0 and active_store==2 and saving(s.day,cart)>0:
+			game.hint.text+="\nTagesangebot · %d € gespart"%saving(s.day,cart)
 		if counter<0 and selected==Freezer.DOUGH:
 			game.hint.text+="\nLager %d · 16 Portionen · 0,69 € pro Portion"%game.state.pantry[2]
 		elif counter<0 and selected>=Fruit.FIRST:
@@ -550,6 +568,9 @@ func update(dt):
 			game.hint.text+="\nLager %d · Korb %d · %s +3 €"%( [game.state.get("fruit",[0,0,0])[i],cart.count(selected),Fruit.USE[i]] )
 		if counter<0 and cooling.closed():
 			game.hint.text="Kühlfach öffnet …" if cooling.opening() else "E · Kühlfach öffnen   /   "+title(selected)
+		if counter<0 and selected in deal:
+			var partner=deal[1-deal.find(selected)]
+			game.hint.text+="\nMit "+title(partner)+" im selben Korb 2 € sparen"
 		if counter<0 and selected>=26 and selected<26+benefits.size():
 			game.hint.text+="\n"+benefits[selected-26]+" · einmalig"
 	elif !cart.is_empty() and game.target==-1:
