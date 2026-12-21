@@ -1,10 +1,27 @@
 {
  "refs": [
   {
+   "ref": "refs/heads/team/ausbau"
+  },
+  {
    "ref": "refs/heads/team/npc"
   }
  ],
  "runs": [
+  {
+   "id": 50892154533,
+   "run_number": 989,
+   "head_branch": "team/ausbau",
+   "head_sha": "c026334131d06744203c9519fddb50b0f46b729c",
+   "display_title": "Merge pull request #267 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-21T20:29:51Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50892037250,
    "run_number": 988,
@@ -54,8 +71,8 @@
    "head_sha": "e9864dc5744e38137265cceb761418f98ca9286a",
    "display_title": "Merge pull request #266 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T20:28:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -572,29 +589,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50890575688,
-   "run_number": 967,
-   "head_branch": "team/interface",
-   "head_sha": "ebd42003b8a59b107efe0a02a2bc6f17ae8ca207",
-   "display_title": "Merge pull request #260 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T20:21:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.562",
-   "combined": true,
-   "file": {
-    "id": 17477460221,
-    "size_in_bytes": 101220662,
-    "expires_at": "2027-01-20T20:22:33Z",
-    "created_at": "2026-12-21T20:22:38Z"
-   }
   }
  ],
- "at": 1797884978998
+ "at": 1797885005209
 }
