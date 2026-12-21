@@ -55,11 +55,13 @@ func path(points, seated_end=false):
 	routes[key] = result
 	return result
 
-func solve(points, seated_end):
+func solve(points, seated_end, check_edges=false):
 	var start = points.front()
 	var end = points.back()
 	# The chair lies inside the table group's collision box. Enter from behind it.
 	var goal = points[-2] if seated_end else end
+	if !city.allowed(goal) or !city.allowed(start):
+		return [] if service else [start]
 	if shortcut(start,goal):
 		return [start,goal,end] if seated_end else [start,end]
 	var first = Vector2i((start / STEP).round())
@@ -70,7 +72,8 @@ func solve(points, seated_end):
 		var cell = queue[cursor]
 		cursor += 1
 		var pos = Vector2(cell)*STEP
-		if pos.distance_to(goal) < .36 and shortcut(pos,goal):
+		var anchor=start if cell==first else pos
+		if anchor.distance_to(goal)<.36 and clear_line(anchor,goal):
 			var line = [goal]
 			while cell != first:
 				line.append(Vector2(cell)*STEP)
@@ -82,12 +85,17 @@ func solve(points, seated_end):
 				if not shortcut(smooth.back(),line[i]): smooth.append(line[i-1])
 			smooth.append(goal)
 			for k in range(1,smooth.size()):
-				if !clear_line(smooth[k-1],smooth[k]): return [] if service else [start]
+				if !clear_line(smooth[k-1],smooth[k]):
+					# Only rescan all edges if a thin obstacle crossed the coarse route.
+					if !check_edges: return solve(points,seated_end,true)
+					return [] if service else [start]
 			if seated_end: smooth.append(end)
 			return fillets(smooth,seated_end)
 		for delta in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 			var next = cell + delta
 			if not parents.has(next) and open(next):
+				# Rounding to the grid must not move the start across a divider.
+				if (check_edges or cell==first) and !clear_line(anchor,Vector2(next)*STEP): continue
 				parents[next] = cell
 				queue.append(next)
 	# No shortcut through walls when all other exits are blocked.
