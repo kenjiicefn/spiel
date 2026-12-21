@@ -376,6 +376,9 @@ func start(net):
 	if net and !relay:
 		var peer = ENetMultiplayerPeer.new()
 		if peer.create_server(27844, 5) != OK: message("Port 27844 belegt");return
+		# The host distributes all poses and RPCs. Peer notifications can race
+		# simultaneous ENet disconnects and send to already closed channels.
+		multiplayer.server_relay=false
 		multiplayer.multiplayer_peer = peer
 	online = net
 	state = original.duplicate(true)
@@ -438,6 +441,10 @@ func snapshot(packet:PackedByteArray,size:int):
 
 @rpc("authority","unreliable_ordered")
 func sync(players):
+	# LAN clients learn about other departures from the authoritative roster.
+	for id in poses:
+		if !players.has(id):
+			screens.koopfigur.looks.erase(id)
 	poses=players
 @rpc("any_peer","reliable")
 func request_office(action:int):
