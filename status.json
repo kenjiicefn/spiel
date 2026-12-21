@@ -26,12 +26,20 @@
    "head_sha": "f4c113750b3e282a1e5f1daa0d5f2382e748c7ea",
    "display_title": "Lesetische aus Blender, Gehzyklen im Salon und getrennte Portionsanze…",
    "created_at": "2026-12-21T18:54:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.530",
+   "combined": true,
+   "file": {
+    "id": 17469902357,
+    "size_in_bytes": 99882380,
+    "expires_at": "2027-01-20T18:55:32Z",
+    "created_at": "2026-12-21T18:55:37Z"
+   }
   },
   {
    "id": 50874023849,
@@ -628,5 +636,5 @@
    }
   }
  ],
- "at": 1797879293826
+ "at": 1797879355170
 }
