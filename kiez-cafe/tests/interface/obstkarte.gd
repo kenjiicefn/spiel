@@ -34,7 +34,13 @@ func run():
 	assert(count==60,str(count))
 	pick.pressed.emit()
 	assert(g.biz.fruit_for(g.state,34)==1)
+	g.state.day=5
+	g.state.fruit_lots={2:[[3,7],[5,7]]}
 	u.work.stock_mode(u,2)
 	await process_frame
+	var found=false
+	for label in root.find_children("*","Label",true,false):
+		if label.text=="7 Stück heute verbrauchen": found=true
+	assert(found)
 	print("OBSTKARTE UI OK")
 	quit()
