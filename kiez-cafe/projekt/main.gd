@@ -990,6 +990,11 @@ func _process(dt):
 			target=-4
 			hint.show()
 			hint.text="E   ·   "+FOOD[pass_desk.aim_id]+" nehmen"
+			if pass_desk.aim_batch>=0:
+				var number=pass_desk.aim_batch
+				var batch=state.outbox[number]
+				var match_order=state.open and state.time>=state.arrive and batch[0] in basket()
+				hint.text="E · Küchenbon %02d · %d × %s · %s"%[number+1,batch[1],FOOD[batch[0]],"Aktuelle Bestellung" if match_order else "Vorrat"]
 		elif target==3 and !pass_desk.ready(self):
 			hint.text="Fertige Produkte anklicken und hier abstellen"
 	city.wing.bath.reflect_room(cam.position)
