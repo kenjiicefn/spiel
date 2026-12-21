@@ -44,6 +44,7 @@ func run():
 		g.order(380)
 		assert(s.money==before-dish[4]+dish[3] and s.xp_credit==xp+23)
 	g.save()
+	assert(!g.save_error)
 	g.start(false)
 	assert(g.state.winter.recipes==32767 and g.state.winter.sold==110)
 	print("HAUSKARTE OK")
