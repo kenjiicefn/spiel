@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50802460770,
+   "run_number": 772,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "57f970611b96b0e7d5d16d2aa8c6ccb90a581bc5",
+   "display_title": "Merge pull request #204 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T12:38:48Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50802099425,
    "run_number": 771,
    "head_branch": "team/ausbau",
    "head_sha": "61a192e2c212ae71ef713af17e3fe8d030248f1e",
    "display_title": "Blender · sechs ausbaubare Küchenstationen und bewegliche Deckel",
    "created_at": "2026-12-21T12:36:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.366",
+   "combined": true,
+   "file": {
+    "id": 17437263872,
+    "size_in_bytes": 82641160,
+    "expires_at": "2027-01-20T12:38:31Z",
+    "created_at": "2026-12-21T12:38:37Z"
+   }
+  },
+  {
+   "id": 50802099425,
+   "run_number": 771,
+   "head_branch": "team/ausbau",
+   "head_sha": "61a192e2c212ae71ef713af17e3fe8d030248f1e",
+   "display_title": "Blender · sechs ausbaubare Küchenstationen und bewegliche Deckel",
+   "created_at": "2026-12-21T12:36:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.366",
+   "combined": false,
+   "file": {
+    "id": 17437999615,
+    "size_in_bytes": 82640715,
+    "expires_at": "2027-01-20T12:37:31Z",
+    "created_at": "2026-12-21T12:37:37Z"
+   }
   },
   {
    "id": 50802091221,
@@ -721,65 +765,7 @@
     "expires_at": "2027-01-20T11:40:38Z",
     "created_at": "2026-12-21T11:40:42Z"
    }
-  },
-  {
-   "id": 50784835487,
-   "run_number": 751,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8f7f67c7fe6fb83ee9f1c0d4fc39985aa65ed511",
-   "display_title": "Merge pull request #197 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T10:54:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.346",
-   "combined": true,
-   "file": {
-    "id": 17430249940,
-    "size_in_bytes": 73167780,
-    "expires_at": "2027-01-20T10:56:03Z",
-    "created_at": "2026-12-21T10:56:08Z"
-   }
-  },
-  {
-   "id": 50784835487,
-   "run_number": 751,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8f7f67c7fe6fb83ee9f1c0d4fc39985aa65ed511",
-   "display_title": "Merge pull request #197 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T10:54:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.346",
-   "combined": false,
-   "file": {
-    "id": 17431236209,
-    "size_in_bytes": 73167337,
-    "expires_at": "2027-01-20T10:55:29Z",
-    "created_at": "2026-12-21T10:55:34Z"
-   }
-  },
-  {
-   "id": 50784800796,
-   "run_number": 750,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a67c6100f17155f3ba2865e23ac7c63e071f6a71",
-   "display_title": "Merge pull request #196 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T10:54:20Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797856682463
+ "at": 1797856734147
 }
