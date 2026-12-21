@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50771416304,
+   "run_number": 720,
+   "head_branch": "team/kern",
+   "head_sha": "da8f77c97200393faab6db10421d75f1293175b2",
+   "display_title": "0.10 · Vier Grafikprofile und Bildratenlimit",
+   "created_at": "2026-12-21T09:35:40Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50771405508,
+   "run_number": 719,
+   "head_branch": "team/kern",
+   "head_sha": "da8f77c97200393faab6db10421d75f1293175b2",
+   "display_title": "0.10 · Vier Grafikprofile und Bildratenlimit",
+   "created_at": "2026-12-21T09:35:36Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50746928576,
    "run_number": 718,
    "head_branch": "cafe-weiterentwicklung",
@@ -519,51 +547,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50686725591,
-   "run_number": 700,
-   "head_branch": "team/kern",
-   "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
-   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
-   "created_at": "2026-12-20T22:10:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.295",
-   "combined": true,
-   "file": {
-    "id": 17390333227,
-    "size_in_bytes": 67538276,
-    "expires_at": "2027-01-19T22:11:36Z",
-    "created_at": "2026-12-20T22:11:40Z"
-   }
-  },
-  {
-   "id": 50686725591,
-   "run_number": 700,
-   "head_branch": "team/kern",
-   "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
-   "display_title": "Markteinkauf und Bauaktionen im Koop prüfen",
-   "created_at": "2026-12-20T22:10:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.295",
-   "combined": false,
-   "file": {
-    "id": 17389644762,
-    "size_in_bytes": 63871186,
-    "expires_at": "2027-01-19T22:11:24Z",
-    "created_at": "2026-12-20T22:11:29Z"
-   }
   }
  ],
- "at": 1797845527847
+ "at": 1797845749896
 }
