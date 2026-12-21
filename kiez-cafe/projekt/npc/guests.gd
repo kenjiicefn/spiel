@@ -124,7 +124,7 @@ func update_dishes(s):
 			var portion=meals[j].get_node("Portion")
 			var t=age-9.
 			# One bite, a reading break, then finish the serving.
-			var left=1.-.44*smoothstep(.57,.84,t)-.56*smoothstep(8.17,8.44,t)
+			var left=1.-.44*smoothstep(.58,.78,t)-.56*smoothstep(8.18,8.38,t)
 			portion.visible=left>.001
 			portion.scale=Vector3(maxf(.01,left),1.,.72+.28*left)
 			portion.position.x=-.048*(1.-left)
