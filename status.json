@@ -12,7 +12,7 @@
    "head_sha": "b79b3660eb6c3088c1815a184cc685e292f4f3fc",
    "display_title": "Gleiche Blender-Gerichte an Station, in der Hand und am Tisch",
    "created_at": "2026-12-21T18:58:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -626,51 +626,7 @@
     "expires_at": "2027-01-20T18:42:24Z",
     "created_at": "2026-12-21T18:42:30Z"
    }
-  },
-  {
-   "id": 50871574687,
-   "run_number": 920,
-   "head_branch": "team/spielsystem",
-   "head_sha": "5a43362b9e0d7b0afa15c3c1ce940ae31ca4849d",
-   "display_title": "Admin mit befülltem Hochregal und nutzbaren Arbeitsplätzen",
-   "created_at": "2026-12-21T18:39:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.515",
-   "combined": true,
-   "file": {
-    "id": 17468488251,
-    "size_in_bytes": 98572502,
-    "expires_at": "2027-01-20T18:41:04Z",
-    "created_at": "2026-12-21T18:41:10Z"
-   }
-  },
-  {
-   "id": 50871574687,
-   "run_number": 920,
-   "head_branch": "team/spielsystem",
-   "head_sha": "5a43362b9e0d7b0afa15c3c1ce940ae31ca4849d",
-   "display_title": "Admin mit befülltem Hochregal und nutzbaren Arbeitsplätzen",
-   "created_at": "2026-12-21T18:39:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.515",
-   "combined": false,
-   "file": {
-    "id": 17468313363,
-    "size_in_bytes": 98572283,
-    "expires_at": "2027-01-20T18:40:12Z",
-    "created_at": "2026-12-21T18:40:17Z"
-   }
   }
  ],
- "at": 1797879489280
+ "at": 1797879503957
 }
