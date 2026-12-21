@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50792799215,
+   "run_number": 754,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "33d78c09e98f105552f6ca60dcbed2fe3c3e357b",
+   "display_title": "Merge pull request #198 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T11:41:32Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50792468766,
    "run_number": 753,
    "head_branch": "team/kern",
    "head_sha": "4b020e63ecf5e9e57be285914f92fddd667b8254",
    "display_title": "Teamregeln für Blender und Entwicklungsplan 0.10 bis 1.0",
    "created_at": "2026-12-21T11:39:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.348",
+   "combined": true,
+   "file": {
+    "id": 17434350909,
+    "size_in_bytes": 73167778,
+    "expires_at": "2027-01-20T11:41:17Z",
+    "created_at": "2026-12-21T11:41:23Z"
+   }
+  },
+  {
+   "id": 50792468766,
+   "run_number": 753,
+   "head_branch": "team/kern",
+   "head_sha": "4b020e63ecf5e9e57be285914f92fddd667b8254",
+   "display_title": "Teamregeln für Blender und Entwicklungsplan 0.10 bis 1.0",
+   "created_at": "2026-12-21T11:39:32Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.348",
+   "combined": false,
+   "file": {
+    "id": 17433273267,
+    "size_in_bytes": 73167333,
+    "expires_at": "2027-01-20T11:40:18Z",
+    "created_at": "2026-12-21T11:40:24Z"
+   }
   },
   {
    "id": 50792463216,
@@ -713,51 +757,7 @@
     "expires_at": "2027-01-20T10:03:24Z",
     "created_at": "2026-12-21T10:03:28Z"
    }
-  },
-  {
-   "id": 50775756878,
-   "run_number": 732,
-   "head_branch": "team/stadt",
-   "head_sha": "d31e52abd23a3edb37b7fef49ca8e200b0392983",
-   "display_title": "Depot · Gemeinsame Kühltüren, präzise Fachwahl und Blender-Tiefkühltruhe",
-   "created_at": "2026-12-21T10:01:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.327",
-   "combined": true,
-   "file": {
-    "id": 17426263296,
-    "size_in_bytes": 69033889,
-    "expires_at": "2027-01-20T10:02:15Z",
-    "created_at": "2026-12-21T10:02:20Z"
-   }
-  },
-  {
-   "id": 50775756878,
-   "run_number": 732,
-   "head_branch": "team/stadt",
-   "head_sha": "d31e52abd23a3edb37b7fef49ca8e200b0392983",
-   "display_title": "Depot · Gemeinsame Kühltüren, präzise Fachwahl und Blender-Tiefkühltruhe",
-   "created_at": "2026-12-21T10:01:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.327",
-   "combined": false,
-   "file": {
-    "id": 17426407597,
-    "size_in_bytes": 69033444,
-    "expires_at": "2027-01-20T10:01:57Z",
-    "created_at": "2026-12-21T10:02:01Z"
-   }
   }
  ],
- "at": 1797853259608
+ "at": 1797853302306
 }
