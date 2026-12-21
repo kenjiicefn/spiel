@@ -12,5 +12,9 @@ func run():
 	await scene_changed
 	assert(current_scene.scene_file_path=="res://game.tscn")
 	assert(current_scene.page=="home" and !current_scene.playing)
+	# Let the city attach deferred RPC nodes before the scene is torn down.
+	await process_frame
+	await process_frame
+	assert(current_scene.has_node("DepotCooling"))
 	print("CAFESTART OK")
 	quit()

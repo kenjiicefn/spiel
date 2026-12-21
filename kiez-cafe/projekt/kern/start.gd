@@ -9,6 +9,7 @@ const PAPER=Color("fff3dc")
 var status="Spieldaten werden geladen"
 var fraction=0.
 var failed=false
+var thread=Thread.new()
 
 func _ready():
 	resized.connect(queue_redraw)
@@ -22,24 +23,43 @@ func begin():
 	queue_redraw()
 	# Present the first frame before the loader starts resolving dependencies.
 	await get_tree().process_frame
-	if ResourceLoader.load_threaded_request(GAME,"PackedScene")!=OK:
+	if thread.start(load_groups)!=OK:
 		fail()
 		return
 	set_process(true)
 
+# Keep each group alive until game.tscn owns its dependencies. A single
+# worker avoids duplicate loads of shared GDScript preloads.
+const GROUPS=[
+	["res://ausbau/ausbau.gd","Laden und Einrichtung"],
+	["res://laden/city.gd","Straßen und Geschäfte"],
+	["res://npc/guests.gd","Gäste und Personal"],
+	["res://interface/screens.gd","Menüs und Anzeigen"],
+	[GAME,"Spielszene"]
+]
+
+func load_groups():
+	var resources=[]
+	for i in GROUPS.size():
+		show_group.call_deferred(i)
+		var resource=load(GROUPS[i][0])
+		if !resource: return null
+		resources.append(resource)
+	return resources.back()
+
+func show_group(i):
+	if !is_processing(): return
+	status=GROUPS[i][1]
+	fraction=float(i)/GROUPS.size()
+	queue_redraw()
+
+func _exit_tree():
+	if thread.is_started(): thread.wait_to_finish()
+
 func _process(_delta):
-	var progress=[]
-	var state=ResourceLoader.load_threaded_get_status(GAME,progress)
-	if state==ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-		if progress:
-			fraction=maxf(fraction,clampf(progress[0],0.,1.))
-			queue_redraw()
-		return
+	if thread.is_alive(): return
 	set_process(false)
-	if state!=ResourceLoader.THREAD_LOAD_LOADED:
-		fail()
-		return
-	var packed=ResourceLoader.load_threaded_get(GAME)
+	var packed=thread.wait_to_finish()
 	if !(packed is PackedScene):
 		fail()
 		return
@@ -71,6 +91,6 @@ func _draw():
 	draw_rect(Rect2(-516,94,494*fraction,5),GOLD)
 	draw_string(BODY,Vector2(-516,146),status,HORIZONTAL_ALIGNMENT_LEFT,-1,22,PAPER)
 	if !failed and fraction<1.:
-		draw_string(BODY,Vector2(-132,146),"%d %%"%int(fraction*100),HORIZONTAL_ALIGNMENT_RIGHT,110,22,GOLD)
+		draw_string(BODY,Vector2(-132,146),"%d / %d"%[1+roundi(fraction*GROUPS.size()),GROUPS.size()],HORIZONTAL_ALIGNMENT_RIGHT,110,22,GOLD)
 	draw_circle(Vector2(314,12),216,Color("0a241e"),true,-1,true)
 	draw_texture_rect(CUP,Rect2(34,-276,552,552),false)
