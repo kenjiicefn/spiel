@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50812634889,
+   "run_number": 837,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0309aa318cc223da52e3f0fa2f2af6a94d559e6a",
+   "display_title": "Abgerechnete Frucht pro Tablett im Spielstand behalten",
+   "created_at": "2026-12-21T13:36:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50812626996,
+   "run_number": 836,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0309aa318cc223da52e3f0fa2f2af6a94d559e6a",
+   "display_title": "Abgerechnete Frucht pro Tablett im Spielstand behalten",
+   "created_at": "2026-12-21T13:36:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50812611468,
    "run_number": 835,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "43bb7c8bc6e5c2575cfcf3fc5ecdf8d9261ebd52",
    "display_title": "Merge pull request #225 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T13:36:01Z",
-   "status": "pending",
+   "status": "queued",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -787,5 +815,5 @@
    }
   }
  ],
- "at": 1797860168704
+ "at": 1797860183870
 }
