@@ -61,12 +61,20 @@
    "head_sha": "da89c41db93f3f49aeca8072df44c4140bfa8cff",
    "display_title": "Bewegungstasten speichern und Gamepad für die Cafésteuerung anbinden",
    "created_at": "2026-12-21T13:49:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.454",
+   "combined": true,
+   "file": {
+    "id": 17442923321,
+    "size_in_bytes": 88391104,
+    "expires_at": "2027-01-20T13:51:02Z",
+    "created_at": "2026-12-21T13:51:07Z"
+   }
   },
   {
    "id": 50814926810,
@@ -809,5 +817,5 @@
    }
   }
  ],
- "at": 1797861047371
+ "at": 1797861084098
 }
