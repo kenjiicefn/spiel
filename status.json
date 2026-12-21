@@ -33,12 +33,42 @@
    "head_sha": "c9267917102b276bd870324a0532641c39101a10",
    "display_title": "Farben im Warenkorb und Inventar sowie Tagesrabatte ausweisen",
    "created_at": "2026-12-21T13:15:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.403",
+   "combined": true,
+   "file": {
+    "id": 17439719899,
+    "size_in_bytes": 83796093,
+    "expires_at": "2027-01-20T13:16:40Z",
+    "created_at": "2026-12-21T13:16:45Z"
+   }
+  },
+  {
+   "id": 50808862668,
+   "run_number": 808,
+   "head_branch": "team/interface",
+   "head_sha": "c9267917102b276bd870324a0532641c39101a10",
+   "display_title": "Farben im Warenkorb und Inventar sowie Tagesrabatte ausweisen",
+   "created_at": "2026-12-21T13:15:29Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.403",
+   "combined": false,
+   "file": {
+    "id": 17441511650,
+    "size_in_bytes": 83721492,
+    "expires_at": "2027-01-20T13:16:16Z",
+    "created_at": "2026-12-21T13:16:22Z"
+   }
   },
   {
    "id": 50808835823,
@@ -705,29 +735,7 @@
     "expires_at": "2027-01-20T12:57:56Z",
     "created_at": "2026-12-21T12:58:01Z"
    }
-  },
-  {
-   "id": 50805479845,
-   "run_number": 787,
-   "head_branch": "team/spielsystem",
-   "head_sha": "52192fedd2dc0aec58848d4d05a30f982127f1f7",
-   "display_title": "Fruchtbeilagen bei sechs Gerichten abrechnen und Vorrat speichern",
-   "created_at": "2026-12-21T12:56:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.382",
-   "combined": true,
-   "file": {
-    "id": 17438699052,
-    "size_in_bytes": 83273355,
-    "expires_at": "2027-01-20T12:57:42Z",
-    "created_at": "2026-12-21T12:57:47Z"
-   }
   }
  ],
- "at": 1797859000804
+ "at": 1797859023906
 }
