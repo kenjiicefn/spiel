@@ -47,12 +47,42 @@
    "head_sha": "ecbf559130a4dbec1dfdad63397d916fc8e64545",
    "display_title": "Speichertests mit gültigen, freien Profilplätzen",
    "created_at": "2026-12-21T14:26:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.465",
+   "combined": true,
+   "file": {
+    "id": 17447052522,
+    "size_in_bytes": 88985468,
+    "expires_at": "2027-01-20T14:27:21Z",
+    "created_at": "2026-12-21T14:27:26Z"
+   }
+  },
+  {
+   "id": 50821969798,
+   "run_number": 870,
+   "head_branch": "team/spielsystem",
+   "head_sha": "ecbf559130a4dbec1dfdad63397d916fc8e64545",
+   "display_title": "Speichertests mit gültigen, freien Profilplätzen",
+   "created_at": "2026-12-21T14:26:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.465",
+   "combined": false,
+   "file": {
+    "id": 17447171865,
+    "size_in_bytes": 88393565,
+    "expires_at": "2027-01-20T14:26:56Z",
+    "created_at": "2026-12-21T14:27:01Z"
+   }
   },
   {
    "id": 50821936811,
@@ -75,12 +105,20 @@
    "head_sha": "fcc2fde9242c7ddb780c94dd620d0ea64e441fab",
    "display_title": "Blender-Kameras, Netzwerkschrank und Scannertor mit dynamischen Statu…",
    "created_at": "2026-12-21T14:25:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.463",
+   "combined": true,
+   "file": {
+    "id": 17445174113,
+    "size_in_bytes": 88985469,
+    "expires_at": "2027-01-20T14:27:12Z",
+    "created_at": "2026-12-21T14:27:16Z"
+   }
   },
   {
    "id": 50821905740,
@@ -727,5 +765,5 @@
    }
   }
  ],
- "at": 1797863240116
+ "at": 1797863253313
 }
