@@ -12,12 +12,42 @@
    "head_sha": "b79b3660eb6c3088c1815a184cc685e292f4f3fc",
    "display_title": "Gleiche Blender-Gerichte an Station, in der Hand und am Tisch",
    "created_at": "2026-12-21T18:58:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.535",
+   "combined": true,
+   "file": {
+    "id": 17470680788,
+    "size_in_bytes": 100186999,
+    "expires_at": "2027-01-20T18:59:26Z",
+    "created_at": "2026-12-21T18:59:33Z"
+   }
+  },
+  {
+   "id": 50875019218,
+   "run_number": 940,
+   "head_branch": "team/produkte",
+   "head_sha": "b79b3660eb6c3088c1815a184cc685e292f4f3fc",
+   "display_title": "Gleiche Blender-Gerichte an Station, in der Hand und am Tisch",
+   "created_at": "2026-12-21T18:58:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.535",
+   "combined": false,
+   "file": {
+    "id": 17470481905,
+    "size_in_bytes": 100186782,
+    "expires_at": "2027-01-20T18:59:06Z",
+    "created_at": "2026-12-21T18:59:11Z"
+   }
   },
   {
    "id": 50875002347,
@@ -26,12 +56,20 @@
    "head_sha": "b79b3660eb6c3088c1815a184cc685e292f4f3fc",
    "display_title": "Gleiche Blender-Gerichte an Station, in der Hand und am Tisch",
    "created_at": "2026-12-21T18:57:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.534",
+   "combined": true,
+   "file": {
+    "id": 17470550612,
+    "size_in_bytes": 100187004,
+    "expires_at": "2027-01-20T18:59:24Z",
+    "created_at": "2026-12-21T18:59:29Z"
+   }
   },
   {
    "id": 50874735146,
@@ -628,5 +666,5 @@
    }
   }
  ],
- "at": 1797879503957
+ "at": 1797879588512
 }
