@@ -133,7 +133,7 @@ func meter(x, y, w, tone, rate):
 	if rate > 0: box(x, y, maxf(8, w * minf(1, rate)), 8, tone, 4)
 func clear():
 	for c in root.get_children():
-		if g.page=="technik" and is_instance_valid(tech.live) and c==tech.live:
+		if tech.preserve(c,g.page):
 			continue
 		root.remove_child(c)
 		c.queue_free()
@@ -164,6 +164,8 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
+	if g.page=="teamroom":
+		return str([s.money>0,s.get("vault",0),s.get("vault_log",[]),s.get("guard_log",[]),s.get("cctv",[]),g.can_manage(1)])
 	if g.page=="technik":
 		return str([s.money,s.get("cctv",[]),s.get("exit_scan",false),s.get("scan_count",0),g.can_manage(1),tech.permitted(g)])
 	# Keep Blender previews and focused buttons alive while unrelated NPC timers run.
@@ -215,6 +217,12 @@ func refresh():
 		return
 	if name=="technik":
 		tech.page(self)
+		return
+	if name=="terminalbons":
+		if !tech.permitted(g):
+			g.resume()
+			return
+		bons.show_page(self)
 		return
 	if name=="teamroom":
 		teamroom()
@@ -473,6 +481,7 @@ func empty_cart():
 	refresh()
 func purchase():
 	Office.purchase(self)
+var bons=preload("res://interface/terminalbons.gd").new()
 func teamroom():
 	if !g.host and !g.allowed_role(g.multiplayer.get_unique_id(),4):
 		g.resume()
@@ -481,12 +490,13 @@ func teamroom():
 	box(80,60,1280,686,BG,16)
 	txt("Team-PC",118,83,540,58,33)
 	btn("Schließen",1128,91,191,48,g.resume,INK,18)
-	tab("Technik   ·   Kameras",656,91,247,48,"technik")
+	tab("Kameras",656,91,174,48,"technik")
+	tab("Terminalbons",842,91,222,48,"terminalbons")
 	var cameras=tech.cameras(s)
 	for i in 2:
 		var x=118+405*i
 		txt("Kamera %02d"%[i+1],x,155,360,38,21)
-		tech.display(self,cameras[i],x,200,385,221)
+		tech.display(self,cameras[i] if i<cameras.size() else null,x,200,385,221,i)
 	box(939,161,380,531,PAPER,10)
 	txt("Tresor",963,180,320,46,24)
 	txt("%d €"%s.get("vault",0),963,235,320,66,34,GREEN)
@@ -662,7 +672,8 @@ var hints=preload("res://interface/lernweg.gd").new()
 func step(dt):
 	if g.playing:
 		tech.sync(g)
-		if g.page in ["technik","teamroom"] and !tech.permitted(g): g.resume()
+		if g.page in ["technik","teamroom","terminalbons"] and !tech.permitted(g): g.resume()
+		if g.page=="terminalbons": bons.update(self,dt)
 	hints.step(g,dt)
 	koopfigur.update_players(g)
 	placement_preview()
