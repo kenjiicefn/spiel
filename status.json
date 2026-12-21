@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50803816373,
+   "run_number": 778,
+   "head_branch": "team/kern",
+   "head_sha": "6a45377e9b21b6aec5998c852420be291dc3d9bc",
+   "display_title": "Koop für Geräte und Bewegungen im Kaufhaus korrigieren",
+   "created_at": "2026-12-21T12:46:40Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50803800398,
+   "run_number": 777,
+   "head_branch": "team/kern",
+   "head_sha": "6a45377e9b21b6aec5998c852420be291dc3d9bc",
+   "display_title": "Koop für Geräte und Bewegungen im Kaufhaus korrigieren",
+   "created_at": "2026-12-21T12:46:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50803778444,
+   "run_number": 776,
+   "head_branch": "team/interface",
+   "head_sha": "55192c94d6ee30ccd65efbbcdbef0eb1ef6f984d",
+   "display_title": "Maschinenpark mit Blender-Transportkiste und Inventar",
+   "created_at": "2026-12-21T12:46:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50803754715,
+   "run_number": 775,
+   "head_branch": "team/interface",
+   "head_sha": "55192c94d6ee30ccd65efbbcdbef0eb1ef6f984d",
+   "display_title": "Maschinenpark mit Blender-Transportkiste und Inventar",
+   "created_at": "2026-12-21T12:46:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50803639546,
    "run_number": 774,
    "head_branch": "team/ausbau",
@@ -713,95 +769,7 @@
     "expires_at": "2027-01-20T11:44:11Z",
     "created_at": "2026-12-21T11:44:15Z"
    }
-  },
-  {
-   "id": 50792799215,
-   "run_number": 754,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "33d78c09e98f105552f6ca60dcbed2fe3c3e357b",
-   "display_title": "Merge pull request #198 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T11:41:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.349",
-   "combined": true,
-   "file": {
-    "id": 17433951876,
-    "size_in_bytes": 73167777,
-    "expires_at": "2027-01-20T11:42:59Z",
-    "created_at": "2026-12-21T11:43:05Z"
-   }
-  },
-  {
-   "id": 50792799215,
-   "run_number": 754,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "33d78c09e98f105552f6ca60dcbed2fe3c3e357b",
-   "display_title": "Merge pull request #198 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T11:41:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.349",
-   "combined": false,
-   "file": {
-    "id": 17434895552,
-    "size_in_bytes": 73167335,
-    "expires_at": "2027-01-20T11:42:10Z",
-    "created_at": "2026-12-21T11:42:13Z"
-   }
-  },
-  {
-   "id": 50792468766,
-   "run_number": 753,
-   "head_branch": "team/kern",
-   "head_sha": "4b020e63ecf5e9e57be285914f92fddd667b8254",
-   "display_title": "Teamregeln für Blender und Entwicklungsplan 0.10 bis 1.0",
-   "created_at": "2026-12-21T11:39:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.348",
-   "combined": true,
-   "file": {
-    "id": 17434350909,
-    "size_in_bytes": 73167778,
-    "expires_at": "2027-01-20T11:41:17Z",
-    "created_at": "2026-12-21T11:41:23Z"
-   }
-  },
-  {
-   "id": 50792468766,
-   "run_number": 753,
-   "head_branch": "team/kern",
-   "head_sha": "4b020e63ecf5e9e57be285914f92fddd667b8254",
-   "display_title": "Teamregeln für Blender und Entwicklungsplan 0.10 bis 1.0",
-   "created_at": "2026-12-21T11:39:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.348",
-   "combined": false,
-   "file": {
-    "id": 17433273267,
-    "size_in_bytes": 73167333,
-    "expires_at": "2027-01-20T11:40:18Z",
-    "created_at": "2026-12-21T11:40:24Z"
-   }
   }
  ],
- "at": 1797857158796
+ "at": 1797857205936
 }
