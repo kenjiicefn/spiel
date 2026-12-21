@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50808613785,
+   "run_number": 806,
+   "head_branch": "team/stadt",
+   "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
+   "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
+   "created_at": "2026-12-21T13:14:10Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50808588544,
+   "run_number": 805,
+   "head_branch": "team/stadt",
+   "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
+   "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
+   "created_at": "2026-12-21T13:14:01Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50808578071,
    "run_number": 804,
    "head_branch": "team/ausbau",
    "head_sha": "f4c4de8449d03a08cf8559e2380242902c2b14fd",
    "display_title": "Blender-Polster mit Vertexfarben im Möbelscanner einfärben",
    "created_at": "2026-12-21T13:13:58Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -697,51 +725,7 @@
     "expires_at": "2027-01-20T12:53:40Z",
     "created_at": "2026-12-21T12:53:45Z"
    }
-  },
-  {
-   "id": 50804496512,
-   "run_number": 783,
-   "head_branch": "team/npc",
-   "head_sha": "7d9508e813adfddc2187776587b444a54cc13abc",
-   "display_title": "Terrassenplätze seitlich erreichen und passendes Blender-Geschirr abräumen",
-   "created_at": "2026-12-21T12:50:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.378",
-   "combined": true,
-   "file": {
-    "id": 17439006752,
-    "size_in_bytes": 83240370,
-    "expires_at": "2027-01-20T12:51:51Z",
-    "created_at": "2026-12-21T12:51:55Z"
-   }
-  },
-  {
-   "id": 50804496512,
-   "run_number": 783,
-   "head_branch": "team/npc",
-   "head_sha": "7d9508e813adfddc2187776587b444a54cc13abc",
-   "display_title": "Terrassenplätze seitlich erreichen und passendes Blender-Geschirr abräumen",
-   "created_at": "2026-12-21T12:50:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.378",
-   "combined": false,
-   "file": {
-    "id": 17439966089,
-    "size_in_bytes": 83239926,
-    "expires_at": "2027-01-20T12:51:22Z",
-    "created_at": "2026-12-21T12:51:26Z"
-   }
   }
  ],
- "at": 1797858842750
+ "at": 1797858858111
 }
