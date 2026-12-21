@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50844828716,
+   "run_number": 904,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1efb842d8065bd6343e86b24e6900bc41e2a6d80",
+   "display_title": "Merge pull request #246 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T16:21:06Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50844758917,
    "run_number": 903,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "0a4fd1e74f7616c40c846ac7a06b13084d98c7b4",
    "display_title": "Merge pull request #245 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-21T16:20:46Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +61,42 @@
    "head_sha": "bae47e2159b1e378dc5e622724dceb5a2c9c9760",
    "display_title": "Regallager mit ausbaubaren XL-Fächern und Warenannahme aus Blender",
    "created_at": "2026-12-21T16:19:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.497",
+   "combined": true,
+   "file": {
+    "id": 17457295712,
+    "size_in_bytes": 95377504,
+    "expires_at": "2027-01-20T16:20:47Z",
+    "created_at": "2026-12-21T16:20:53Z"
+   }
+  },
+  {
+   "id": 50844460036,
+   "run_number": 902,
+   "head_branch": "team/ausbau",
+   "head_sha": "bae47e2159b1e378dc5e622724dceb5a2c9c9760",
+   "display_title": "Regallager mit ausbaubaren XL-Fächern und Warenannahme aus Blender",
+   "created_at": "2026-12-21T16:19:17Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.497",
+   "combined": false,
+   "file": {
+    "id": 17456581369,
+    "size_in_bytes": 95377061,
+    "expires_at": "2027-01-20T16:20:02Z",
+    "created_at": "2026-12-21T16:20:06Z"
+   }
   },
   {
    "id": 50844447278,
@@ -593,5 +637,5 @@
    }
   }
  ],
- "at": 1797870056365
+ "at": 1797870071480
 }
