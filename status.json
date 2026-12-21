@@ -2,9 +2,26 @@
  "refs": [
   {
    "ref": "refs/heads/team/npc"
+  },
+  {
+   "ref": "refs/heads/team/produkte"
   }
  ],
  "runs": [
+  {
+   "id": 50893254652,
+   "run_number": 1001,
+   "head_branch": "team/produkte",
+   "head_sha": "54470e5a91906df2fc9e8eb591480d454fdc3b7e",
+   "display_title": "Merge pull request #269 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T20:35:33Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50893213199,
    "run_number": 1000,
@@ -12,7 +29,7 @@
    "head_sha": "5ec2138c9368429c36c663bb89c1f3d67059b5cb",
    "display_title": "Merge pull request #270 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T20:35:20Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -640,5 +657,5 @@
    }
   }
  ],
- "at": 1797885323234
+ "at": 1797885338827
 }
