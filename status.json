@@ -1,10 +1,20 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/kern"
-  }
- ],
+ "refs": [],
  "runs": [
+  {
+   "id": 50873978953,
+   "run_number": 933,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ab17dbff3599e42301a95391a303de25f1881547",
+   "display_title": "Merge pull request #254 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T18:52:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50873658379,
    "run_number": 932,
@@ -56,12 +66,20 @@
    "head_sha": "f9ec9db5d7dadf2b5de2c74de694f07252e01a17",
    "display_title": "Fester Blender-Ofenpass, direkte Tellerwahl und lautlose Schritte",
    "created_at": "2026-12-21T18:50:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.526",
+   "combined": true,
+   "file": {
+    "id": 17468492956,
+    "size_in_bytes": 99144827,
+    "expires_at": "2027-01-20T18:51:57Z",
+    "created_at": "2026-12-21T18:52:03Z"
+   }
   },
   {
    "id": 50873269876,
@@ -614,5 +632,5 @@
    }
   }
  ],
- "at": 1797879124323
+ "at": 1797879156384
 }
