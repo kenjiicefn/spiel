@@ -246,6 +246,7 @@ func submit(_text,u):
 const W=preload("res://spielsystem/winter.gd")
 var ingredient=1
 var stock_list=0
+var specialty_sides=false
 var candidate=0
 
 func pick_stock(u,i):
@@ -262,7 +263,7 @@ func stock(u):
 	var fruit=stock_list==2
 	var sub="Frisches Obst gibt es im Supermarkt an der Rückwand." if fruit else "Direktkauf füllt das Lager sofort. Bestellte Lieferungen reservieren Platz."
 	if stock_list==3:
-		sub="Kasse A und B · Eine Beilage je Hauptgericht bringt 3 € mehr. Fehlt Obst, läuft der Verkauf ohne Zuschlag weiter."
+		sub="Eine Beilage bringt 3 € mehr. Ohne Vorrat entfällt der Zuschlag."
 		if !u.g.can_manage(1): sub="Nur Ansicht · Änderungen erfordern das Einkaufsrecht."
 	u.header("Vorräte",sub)
 	for i in 4:
@@ -465,12 +466,17 @@ func orchard(u,s):
 		u.meter(x+24,525,356,u.GREEN if n else "a94c2b",float(n)/W.capacity(s))
 		u.txt("Einkauf   %d € pro Stück"%info.PRICE[i],x+24,557,358,37,18,u.SOFT)
 		var count=0
-		for id in 20:
+		for id in 20+W.MENU.size():
 			if u.g.biz.fruit_for(s,id)==i: count+=1
 		u.txt("Obstkarte   ·   %d Zuordnungen"%count,x+24,601,358,37,19)
 		u.txt("+3 € pro Verkauf" if n else "Kein Obst mehr auf Lager",x+24,647,358,38,19,u.GREEN if n else "a94c2b")
 
+func toggle_specialties(u):
+	specialty_sides=!specialty_sides
+	u.refresh()
+
 func fruit_menu(u,s):
+	u.btn("‹ Hauskarte" if specialty_sides else "Spezialitäten ›",1080,198,269,34,toggle_specialties.bind(u),TINT,17)
 	var b=u.g.biz
 	var info=preload("res://stadt/obst.gd")
 	var amounts=s.get("fruit",[0,0,0])
@@ -486,14 +492,20 @@ func fruit_menu(u,s):
 	for col in 2:
 		var x=94+col*633
 		u.box(x,340,616,390,u.PAPER,10)
-		u.txt("HAUSKARTE" if col==0 else "KÜCHE",x+16,346,180,28,15,u.SOFT)
+		var heading=["HAUSKARTE","KÜCHE"][col]
+		if specialty_sides: heading=["SPEZIALITÄTEN","GALERIE & CAFÉ"][col]
+		u.txt(heading,x+16,346,180,28,15,u.SOFT)
 		for j in 10:
 			var id=col*10+j
+			if specialty_sides:
+				if id>=W.MENU.size(): break
+				id+=20
 			var y=377+j*35
 			var chosen=b.fruit_for(s,id)
-			u.txt(u.g.FOOD[id],x+16,y,164,30,17)
+			var dish=W.MENU[id-20][0] if specialty_sides else u.g.FOOD[id]
+			u.txt(dish,x+16,y,207,30,15 if dish.length()>17 else 17)
 			for k in 4:
 				var active=chosen==k-1
 				var tint=NIGHT if active else u.BG
 				if active and chosen>=0 and amounts[chosen]==0: tint="a94c2b"
-				u.btn(["Ohne","Apfel","Orange","Birne"][k],x+180+k*107,y,101,30,u.g.send.bind(860+id*4+k),tint,16,locked)
+				u.btn(["Ohne","Apfel","Orange","Birne"][k],x+227+k*96,y,90,30,u.g.send.bind(860+id*4+k),tint,16,locked)

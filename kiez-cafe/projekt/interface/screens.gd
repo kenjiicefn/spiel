@@ -155,6 +155,9 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
+	# Keep Blender previews and focused buttons alive while unrelated NPC timers run.
+	if g.page=="winter" and winter_tab==3 and work.stock_list in [2,3]:
+		return str([s.money,s.get("fruit",[]),s.get("fruit_menu",{}),g.can_manage(1),preload("res://spielsystem/winter.gd").capacity(s)])
 	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today])
 	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[]),s.get("guard_shift",0),s.get("guard_active",false),s.get("guard_log",[])])
 	if g.page=="wartung":

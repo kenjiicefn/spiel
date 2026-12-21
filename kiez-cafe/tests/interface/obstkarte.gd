@@ -20,8 +20,20 @@ func run():
 			if button.text=="Birne" and pick==null: pick=button
 	assert(count==80,str(count))
 	var old=u.key()
+	g.state.winter.due[0]+=1.
+	assert(u.key()==old)
 	pick.pressed.emit()
 	assert(g.biz.fruit_for(g.state,0)==2 and u.key()!=old)
+	u.work.toggle_specialties(u)
+	await process_frame
+	count=0
+	for button in root.find_children("*","Button",true,false):
+		if button.text in ["Ohne","Apfel","Orange","Birne"]:
+			count+=1
+			if button.text=="Orange": pick=button
+	assert(count==60,str(count))
+	pick.pressed.emit()
+	assert(g.biz.fruit_for(g.state,34)==1)
 	u.work.stock_mode(u,2)
 	await process_frame
 	print("OBSTKARTE UI OK")
