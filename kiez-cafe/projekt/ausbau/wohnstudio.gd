@@ -5,6 +5,7 @@ const ITEMS=[["Lesesessel · Petrol",68],["Messinglampe",39],["Kiez-Bibliothek",
 # Entries 7–37 are saved by catalogue index. Keep the active terminal script.
 static var models={}
 static func make(id):
+	if id==10: return display_case()
 	if id==14: return preload("res://spielsystem/lounge.gd").make(id)
 	var k=id-7
 	if !models.has(k): models[k]=load("res://ausbau/atelier/%d.scn"%k)
@@ -17,3 +18,15 @@ static func make(id):
 		lamp.omni_range=3.6 if id==23 else 2.3
 		n.add_child(lamp)
 	return n
+
+# Decorative samples only. Recipes and stock still belong to the service counter.
+static func display_case():
+	var unit=preload("res://ausbau/atelier/Konditorei.scn").instantiate()
+	unit.add_child(preload("res://ausbau/atelier/Sicherheitsglas.scn").instantiate())
+	var cakes=[2,3,4,11,13]
+	for k in cakes.size():
+		var plate=preload("res://produkte/spezial.gd").make(cakes[k])
+		plate.position=Vector3(.289*(k-1),.811,.098) if k<3 else Vector3(.38*(k-3.5),1.100,.046)
+		plate.scale=Vector3.ONE*(1.12 if k<3 else 1.41)
+		unit.add_child(plate)
+	return unit
