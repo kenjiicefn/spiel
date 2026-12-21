@@ -60,12 +60,20 @@
    "head_sha": "ad5ba43b525c9500d612b9cef9c0e1e8f3e3c1f8",
    "display_title": "Merge pull request #258 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-21T20:15:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.548",
+   "combined": true,
+   "file": {
+    "id": 17477056005,
+    "size_in_bytes": 100780880,
+    "expires_at": "2027-01-20T20:16:32Z",
+    "created_at": "2026-12-21T20:16:39Z"
+   }
   },
   {
    "id": 50889409158,
@@ -88,12 +96,20 @@
    "head_sha": "5bb35b899e8ebdfbdae9859c2ecf63f9a6ae6007",
    "display_title": "Probleme 10 und 15 · zwei stabile Kameras und vier Live-Bons am Team-PC",
    "created_at": "2026-12-21T20:15:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.546",
+   "combined": true,
+   "file": {
+    "id": 17474599114,
+    "size_in_bytes": 100780886,
+    "expires_at": "2027-01-20T20:16:18Z",
+    "created_at": "2026-12-21T20:16:24Z"
+   }
   },
   {
    "id": 50888904456,
@@ -624,5 +640,5 @@
    }
   }
  ],
- "at": 1797884185842
+ "at": 1797884218917
 }
