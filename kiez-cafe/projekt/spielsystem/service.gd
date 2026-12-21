@@ -155,13 +155,19 @@ static func admin(g):
 	s.care=1
 	s.stars.fill(5)
 	preload("res://spielsystem/winter.gd").admin(s)
-	# All recruits are available. The two highest tiers work each counter.
+	# Activate every specialty team in the unsaved showcase.
 	s.winter.staff.fill(31)
-	s.winter.rest.fill(7)
+	s.winter.rest.fill(0)
 	s.winter.sold=100
 	s.goal_wins=15
 	s.district=127
 	s.interior=31
+	# Reserve ten percent for hands-on shopping and deliveries.
+	var supply=preload("res://spielsystem/winter.gd")
+	var amount=floori(supply.capacity(s)*.9)
+	s.pantry.fill(amount)
+	s.winter.stock.fill(amount)
+	s.lots=[[],[],[],[]]
 	s.security=2
 	s.exit_scan=true
 	# Ceiling anchors, yaw and tilt in radians.
@@ -176,6 +182,8 @@ static func admin(g):
 	s.menu_tv=true
 	s.bath.fill(3)
 	s.extra=[
+		[31,Vector2(6.91,-3.1),0,-1],[28,Vector2(8.61,-3.1),0,-1],[27,Vector2(10.31,-3.1),0,-1],
+		[29,Vector2(6.91,-.84),2,-1],[26,Vector2(8.61,-.84),2,-1],[30,Vector2(10.31,-.84),2,-1],
 		[14,Vector2(-1.84,4.14),0,-1],[14,Vector2(1.94,2.52),0,-1],
 		[6,Vector2(96.4,3.54),0,11],[6,Vector2(100.65,3.54),0,12],
 		[6,Vector2(105.25,3.54),0,13],[6,Vector2(109.35,3.54),0,14],
@@ -185,7 +193,7 @@ static func admin(g):
 		[15,Vector2(103,-3.66),0,-1],[17,Vector2(103,-2.36),0,-1],
 		[7,Vector2(101.65,-2.36),1,-1],[7,Vector2(104.35,-2.36),3,-1],
 		[11,Vector2(100.38,-3.81),0,-1],[8,Vector2(104.58,-3.81),0,-1],
-		[12,Vector2(106.33,-3.72),0,-1],[10,Vector2(108.12,-3.72),0,-1],
+		[12,Vector2(106.33,-3.72),0,-1],[9,Vector2(108.12,-3.72),0,-1],
 		[13,Vector2(106.24,-1.75),0,-1],[11,Vector2(110.74,1.52),0,-1]]
 	s.stock.fill(3)
 	s.on_tray.fill(true)
