@@ -9,12 +9,18 @@ var opening=1.
 func near_gate(pos):
 	return pos.distance_to(gate)<1.8
 
+func passable():
+	return game.state.get(field,true) and opening>.92
+
+func apply_pose():
+	for leaf in leaves:
+		leaf.position.x=leaf.get_meta("side")*lerpf(leaf.get_meta("closed"),.819,smoothstep(0.,1.,opening))
+
 func _process(dt):
 	if !game.playing or !game.state.has("bath") or (field=="cellar_open" and !game.state.bath[0]): return
 	var opened=game.state.get(field,true)
 	opening=move_toward(opening,float(opened),dt*2.35)
-	for leaf in leaves:
-		leaf.position.x=leaf.get_meta("side")*lerpf(leaf.get_meta("closed"),.819,smoothstep(0.,1.,opening))
+	apply_pose()
 	if focused() and game.page=="":
 		game.hint.show()
 		game.hint.text="F · Tür schließen" if opened else "F · Tür öffnen"
@@ -33,11 +39,16 @@ func request_toggle():
 	var id=multiplayer.get_remote_sender_id()
 	if game.host and game.poses.has(id): toggle(game.poses[id][0])
 
+func occupied(pos):
+	var d=(pos-gate).abs()
+	# Include both tracks, the handle and the player radius, also at the jambs.
+	return (d.x<.70 and d.y<.64) if field=="team_bath_open" else (d.x<.76 and d.y<.69)
+
 func toggle(pos):
 	if !near_gate(pos) or (field=="cellar_open" and !game.state.bath[0]): return
 	if game.state.get(field,true):
 		for pose in game.poses.values()+[[game.pos]]:
-			if pose[0].distance_to(gate)<.66: return
+			if occupied(pose[0]): return
 	game.state[field]=!game.state.get(field,true)
 	game.save()
 

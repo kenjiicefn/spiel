@@ -191,11 +191,12 @@ func refresh(b):
 
 func door(n,t,title,controller):
 	var a=Craft.new(n,true)
-	var rail=BRASS if t==3 else "666964"
+	var frame=preload("res://ausbau/kuechentechnik/ZargeMessing.scn") if t==3 else preload("res://ausbau/kuechentechnik/ZargeStahl.scn")
+	var pull=preload("res://ausbau/kuechentechnik/WCGriffMessing.scn") if t==3 else preload("res://ausbau/kuechentechnik/WCGriffStahl.scn")
+	n.add_child(frame.instantiate())
 
 	var panel=[preload("res://ausbau/kuechentechnik/WCBlatt1.scn"),preload("res://ausbau/kuechentechnik/WCBlatt2.scn"),preload("res://ausbau/kuechentechnik/WCBlatt3.scn")][t-1]
 	for d in [-1,1]:
-		a.box(Vector3(.707*d,1.16,.086),Vector3(.09,2.32,.058),rail)
 		# Two independent tracks keep the opened leaves within the jamb recess.
 		for track in 2:
 			var leaf=Node3D.new()
@@ -204,15 +205,13 @@ func door(n,t,title,controller):
 			leaf.set_meta("closed",.1615+track*.323)
 			leaf.position=Vector3(.819*d,0,.241-track*.086)
 			controller.leaves.append(leaf)
-			var slab=Craft.new(leaf,true)
 			leaf.add_child(panel.instantiate())
-			slab.box(Vector3(-.154*d,1.15,.039),Vector3(.012,2.27,.012),rail)
 			if !track:
-				for y in [.87,1.26]: slab.rod(Vector3(-.085*d,y,.032),Vector3(-.085*d,y,.09),.026,rail)
-				slab.rod(Vector3(-.085*d,.87,.09),Vector3(-.085*d,1.26,.09),.032,BRASS)
-			slab.finish()
-	a.box(Vector3(0,2.43,.134),Vector3(1.52,.265,.14),DARK)
-	a.box(Vector3(0,2.293,.17),Vector3(1.38,.016,.044),"ffe0a2",Vector3.ZERO,true)
+				var handle=pull.instantiate()
+				leaf.add_child(handle)
+				handle.position.x=-.085*d
+	a.box(Vector3(0,2.29,.278),Vector3(1.38,.013,.012),"ffe0a2",Vector3.ZERO,true)
+	controller.apply_pose()
 	Labeler.label(n,title,Vector3(0,2.43,.215),.119)
 	a.finish()
 
