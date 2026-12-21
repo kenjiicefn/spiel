@@ -33,12 +33,42 @@
    "head_sha": "a0d05b3ca3455c1afa3cbeebbee0160e87356301",
    "display_title": "Merge pull request #201 from kenjiicefn/team/laden",
    "created_at": "2026-12-21T11:48:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.358",
+   "combined": true,
+   "file": {
+    "id": 17435101693,
+    "size_in_bytes": 77601840,
+    "expires_at": "2027-01-20T11:49:41Z",
+    "created_at": "2026-12-21T11:49:45Z"
+   }
+  },
+  {
+   "id": 50793894449,
+   "run_number": 763,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a0d05b3ca3455c1afa3cbeebbee0160e87356301",
+   "display_title": "Merge pull request #201 from kenjiicefn/team/laden",
+   "created_at": "2026-12-21T11:48:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.358",
+   "combined": false,
+   "file": {
+    "id": 17434611986,
+    "size_in_bytes": 77601397,
+    "expires_at": "2027-01-20T11:48:55Z",
+    "created_at": "2026-12-21T11:49:00Z"
+   }
   },
   {
    "id": 50793741198,
@@ -779,29 +809,7 @@
     "expires_at": "2027-01-20T10:50:06Z",
     "created_at": "2026-12-21T10:50:11Z"
    }
-  },
-  {
-   "id": 50783980287,
-   "run_number": 741,
-   "head_branch": "team/produkte",
-   "head_sha": "a4690eeecd0b6863019f9ca16e7358096e2fcfb2",
-   "display_title": "Kaffeebar aus Blender mit sechs unabhängigen Druckanzeigen und Milchs…",
-   "created_at": "2026-12-21T10:49:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.336",
-   "combined": true,
-   "file": {
-    "id": 17429842819,
-    "size_in_bytes": 73168010,
-    "expires_at": "2027-01-20T10:50:50Z",
-    "created_at": "2026-12-21T10:50:56Z"
-   }
   }
  ],
- "at": 1797853783625
+ "at": 1797853803447
 }
