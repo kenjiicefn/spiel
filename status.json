@@ -33,7 +33,7 @@
    "head_sha": "a7c7f0162abff665c12a7280da0c2a3517de8fa8",
    "display_title": "Merge pull request #203 from kenjiicefn/team/produkte",
    "created_at": "2026-12-21T12:33:57Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -713,51 +713,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50784454629,
-   "run_number": 749,
-   "head_branch": "team/ausbau",
-   "head_sha": "b375bb89328dc5e83ab9425dd13953847adb6050",
-   "display_title": "Speichertest ausbau/anbau mit gültigem Slot und Prüfung der Obergrenze",
-   "created_at": "2026-12-21T10:52:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.344",
-   "combined": true,
-   "file": {
-    "id": 17430626448,
-    "size_in_bytes": 73167778,
-    "expires_at": "2027-01-20T10:53:23Z",
-    "created_at": "2026-12-21T10:53:27Z"
-   }
-  },
-  {
-   "id": 50784454629,
-   "run_number": 749,
-   "head_branch": "team/ausbau",
-   "head_sha": "b375bb89328dc5e83ab9425dd13953847adb6050",
-   "display_title": "Speichertest ausbau/anbau mit gültigem Slot und Prüfung der Obergrenze",
-   "created_at": "2026-12-21T10:52:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.344",
-   "combined": false,
-   "file": {
-    "id": 17430776144,
-    "size_in_bytes": 73167334,
-    "expires_at": "2027-01-20T10:52:46Z",
-    "created_at": "2026-12-21T10:52:50Z"
-   }
   }
  ],
- "at": 1797856441282
+ "at": 1797856457613
 }
