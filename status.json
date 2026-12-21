@@ -12,6 +12,34 @@
  ],
  "runs": [
   {
+   "id": 50890511097,
+   "run_number": 966,
+   "head_branch": "team/npc",
+   "head_sha": "83f919b0f3ab08e3d8259af465fef1c80f8a4b80",
+   "display_title": "Problem 15 · Fingerkontakt folgt den drei Bestellschritten",
+   "created_at": "2026-12-21T20:21:03Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50890502733,
+   "run_number": 965,
+   "head_branch": "team/npc",
+   "head_sha": "83f919b0f3ab08e3d8259af465fef1c80f8a4b80",
+   "display_title": "Problem 15 · Fingerkontakt folgt den drei Bestellschritten",
+   "created_at": "2026-12-21T20:21:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50890449491,
    "run_number": 964,
    "head_branch": "team/npc",
@@ -592,29 +620,7 @@
     "expires_at": "2027-01-20T19:03:05Z",
     "created_at": "2026-12-21T19:03:09Z"
    }
-  },
-  {
-   "id": 50875416575,
-   "run_number": 942,
-   "head_branch": "team/laden",
-   "head_sha": "ccaf487399c2586b95015bf8a47931ea5a4f04d8",
-   "display_title": "Merge pull request #256 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-21T19:00:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.537",
-   "combined": true,
-   "file": {
-    "id": 17469958966,
-    "size_in_bytes": 100186987,
-    "expires_at": "2027-01-20T19:01:50Z",
-    "created_at": "2026-12-21T19:01:56Z"
-   }
   }
  ],
- "at": 1797884453904
+ "at": 1797884471048
 }
