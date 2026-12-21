@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50808578071,
+   "run_number": 804,
+   "head_branch": "team/ausbau",
+   "head_sha": "f4c4de8449d03a08cf8559e2380242902c2b14fd",
+   "display_title": "Blender-Polster mit Vertexfarben im Möbelscanner einfärben",
+   "created_at": "2026-12-21T13:13:58Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50808554021,
+   "run_number": 803,
+   "head_branch": "team/ausbau",
+   "head_sha": "f4c4de8449d03a08cf8559e2380242902c2b14fd",
+   "display_title": "Blender-Polster mit Vertexfarben im Möbelscanner einfärben",
+   "created_at": "2026-12-21T13:13:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50807942960,
    "run_number": 802,
    "head_branch": "cafe-weiterentwicklung",
@@ -713,29 +741,7 @@
     "expires_at": "2027-01-20T12:51:22Z",
     "created_at": "2026-12-21T12:51:26Z"
    }
-  },
-  {
-   "id": 50804471254,
-   "run_number": 782,
-   "head_branch": "team/npc",
-   "head_sha": "7d9508e813adfddc2187776587b444a54cc13abc",
-   "display_title": "Terrassenplätze seitlich erreichen und passendes Blender-Geschirr abr…",
-   "created_at": "2026-12-21T12:50:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.377",
-   "combined": true,
-   "file": {
-    "id": 17439971373,
-    "size_in_bytes": 83240364,
-    "expires_at": "2027-01-20T12:52:27Z",
-    "created_at": "2026-12-21T12:52:32Z"
-   }
   }
  ],
- "at": 1797858721866
+ "at": 1797858842750
 }
