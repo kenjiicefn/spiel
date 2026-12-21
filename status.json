@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50814750708,
+   "run_number": 857,
+   "head_branch": "team/npc",
+   "head_sha": "f781f9e9aff39e76759736809df3e78976ea5285",
+   "display_title": "Stabile Sitzhöhe und weniger Material- und Animationsarbeit bei Figuren",
+   "created_at": "2026-12-21T13:48:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50814739279,
+   "run_number": 856,
+   "head_branch": "team/npc",
+   "head_sha": "f781f9e9aff39e76759736809df3e78976ea5285",
+   "display_title": "Stabile Sitzhöhe und weniger Material- und Animationsarbeit bei Figuren",
+   "created_at": "2026-12-21T13:48:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50814569046,
    "run_number": 855,
    "head_branch": "team/kern",
@@ -47,7 +75,7 @@
    "head_sha": "df04300d787354c1c0f0ab6ee38db969891892a2",
    "display_title": "Räumlicher Klang für Schritte, Eingang, Türen, Mahlwerk und Kassen",
    "created_at": "2026-12-21T13:47:01Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -741,21 +769,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50812461988,
-   "run_number": 833,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6f12efaf110b4c5ee6500715ed4726e2f09704ad",
-   "display_title": "Merge pull request #223 from kenjiicefn/team/interface",
-   "created_at": "2026-12-21T13:35:14Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797860841789
+ "at": 1797860897490
 }
