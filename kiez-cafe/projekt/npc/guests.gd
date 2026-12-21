@@ -194,8 +194,10 @@ func pose(s, i, clock):
 		var station=preload("res://spielsystem/lounge.gd").active(s,slot)
 		if !station.is_empty():
 			var spot=preload("res://spielsystem/lounge.gd").customer(station)
+			var approach=paths.path([Vector2(0,6.65),Vector2(0,spot.y),spot])
+			if approach.size()==1: return [approach.front(),PI,0.,0.]
 			if s.time>=arrival: return [spot,PI+station[2]*PI/2.,0.,0.]
-			var route=on_path(paths.path([Vector2(0,6.65),Vector2(0,spot.y),spot]),1.-(arrival-s.time)/5.)
+			var route=on_path(approach,1.-(arrival-s.time)/5.)
 			return [route[0],route[1],1.,0.]
 		var counter=s.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]
 		var second=s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s)
@@ -222,11 +224,16 @@ func pose(s, i, clock):
 			if !TABLES[j].is_finite() or TABLES[j].x>90:
 				return [Vector2(-2.2,7.71),-PI/2,1.,0.]
 			path = via(j)
+			var gate=chair_gate(j)
+			var approach=paths.path([path.front(),gate,path.back()],true)
+			if approach.size()==1:
+				# Never snap into an inaccessible chair when the walk timer expires.
+				var fallback=paths.path(exit_path)
+				var step=on_path(fallback,age/6.)
+				return [step[0],step[1],1. if age<6. and fallback.size()>1 else 0.,0.]
 			var duration = 8.5 if j >= 4 else 4.8
 			if age < duration:
-				if origin!=Vector2.ZERO: path=[origin,Vector2(0,origin.y)]+path
-				path.insert(path.size()-1,chair_gate(j))
-				var entry = on_path(paths.path(path,true), age / duration)
+				var entry = on_path(approach, age / duration)
 				return [entry[0], entry[1], 1.0, 0.0]
 			if age < 21.0:
 				return [chair(j), angles[j], 0.0, clampf(minf(age - duration, 21.0 - age) * 2.8, 0.0, 1.0)]
@@ -240,6 +247,7 @@ func pose(s, i, clock):
 			path.reverse()
 			path.insert(path.size()-1,chair_gate(j))
 			path = paths.path(path,true).duplicate()
+			if path.size()==1: return [chair(j),angles[j],0.,1.]
 			path.reverse()
 			var leaving = on_path(path, (age - 21.0) / 8.0)
 			return [leaving[0], leaving[1], 1.0, 0.0]

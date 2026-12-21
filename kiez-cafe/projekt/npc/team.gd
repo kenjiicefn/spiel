@@ -20,16 +20,8 @@ var courier_box = Node3D.new()
 var packets = []
 
 func crate(node):
-	var c = Craft.new(node, true)
-	preload("res://produkte/barista.gd").new(node).casing(Vector3(0,.29,0),Vector3(.74,.58,.54),.014,"b58452",0.)
-	c.box(Vector3(0, 0.292, 0), Vector3(0.106, 0.589, 0.551), "d6b780")
-	for side in [-1, 1]:
-		c.box(Vector3( - 0.171, 0.33, 0.278 * side), Vector3(0.18, 0.141, 0.009), "eee3c5")
-		for i in 12:
-			c.box(Vector3( - 0.246 + i * 0.013, 0.34, 0.284 * side), Vector3(0.004 + (i % 3) * 0.002, 0.073, 0.004), "342e27")
-	for j in 3: c.box(Vector3(0.19 + j * 0.03, 0.25, 0.28), Vector3(0.018, 0.1, 0.011), "3e4835")
-	c.finish()
-	c.shade(0, 0, 1.67, 1.22)
+	node.add_child(preload("res://npc/blender/Paket.scn").instantiate())
+	if node==parcel: Craft.new(node).shade(0,0,1.67,1.22)
 var specials=[]
 var brew_heads=[]
 var parallel_heads=[]
@@ -68,6 +60,8 @@ func _ready():
 	crate(courier_box)
 	courier_box.scale = Vector3.ONE * 0.66
 	crate(parcel)
+	parcel.scale=courier_box.scale
+	parcel.rotation.y=PI
 	parcel.position = Vector3(-1.72, 0.012, 6.68)
 	crate(carry)
 	carry.scale = Vector3.ONE * 0.66
@@ -149,7 +143,8 @@ func update(s, b, dt, w):
 		if !full and s.jobs[i]<=0: brew_heads[i].remaining=0.
 		brew_heads[i].animate(s.jobs[i],s.lengths[i],s.time,full)
 	var t = s.time - s.pickup if s.pickup >= 0 else -1.0
-	carry.visible = t >= b.TRIP-.4*(s.stars[0]-1)
+	var leg=b.TRIP-.4*(s.stars[0]-1)
+	carry.visible = t>=0. and s.get("parcel_loaded",t>=leg)
 	parcel.visible = s.shipment >= 0 and s.time >= s.arrival and !carry.visible and s.carrier == 0
 	grill.visible = s.oven
 	tools3d.heat(s)
@@ -177,7 +172,7 @@ func update(s, b, dt, w):
 		if i==2 and s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s): goal=Vector3(city.b_center.x-.75,0,city.b_center.y-.92) if city.get("b_center")!=null else Vector3(1.65+offset.x,0,-1.92+offset.y)
 		var angle = 0.0
 		if i==0:
-			goal=b.ROUTE.back() if t>=0 and t<b.TRIP-.4*(s.stars[0]-1) else b.ROUTE.front()
+			goal=b.ROUTE.back() if t>=0 and !carry.visible else b.ROUTE.front()
 		elif i==1:
 			var pending=game.needs()
 			if pending>=0: w=pending
@@ -207,8 +202,16 @@ func update(s, b, dt, w):
 			if i==0 and t>=0:
 				var duration=b.TRIP-.4*(s.stars[0]-1)
 				due=maxf(0.,duration*(2. if carry.visible else 1.)-t)
-			follow(a,i,Vector2(goal.x,goal.z),dt,1.47+.112*s.stars[i],due)
+			if i!=0 or !carry.visible or t>=leg+.42:
+				follow(a,i,Vector2(goal.x,goal.z),dt,1.47+.112*s.stars[i],due)
 		var moving=Vector2(a.position.x-before.x,a.position.z-before.z).length()>.0001
+		var grasp=0.
+		if i==0 and t>=0.:
+			if carry.visible:
+				grasp=smoothstep(0.,.42,t-leg)
+			elif a.position.distance_to(b.ROUTE.back())<.18:
+				angle=atan2(parcel.position.x-a.position.x,parcel.position.z-a.position.z)
+				grasp=smoothstep(leg-.46,leg,t)
 		if moving: angle=atan2(a.position.x-before.x,a.position.z-before.z)
 		a.rotation.y = angle
 		a.visible = active
@@ -228,11 +231,14 @@ func update(s, b, dt, w):
 				else: game.dispatch.deliver(s,task)
 		if i==0:
 			a.fabric.set_shader_parameter("two_hands",true)
-			a.pose_hand(Vector4(.245,.96,.34,1.) if carry.visible else Vector4.ZERO)
+			var bend=(1.-grasp if carry.visible else grasp)
+			a.rotation.x+=.32*bend
+			a.pose_hand(Vector4(.245,1.03-.42*bend,.34,1. if carry.visible else grasp))
 		if i == 0 and carry.visible:
 			angle=a.rotation.y
 			carry.position = a.position + Vector3(0.363 * sin(angle), 0.84, 0.363 * cos(angle))
-			carry.rotation.y = angle
+			carry.position=parcel.position.lerp(carry.position,grasp)
+			carry.rotation.y=lerp_angle(parcel.rotation.y,angle,grasp)
 
 func follow(actor,i,goal,dt,limit,due=-1.):
 	var pos=Vector2(actor.position.x,actor.position.z)
@@ -287,17 +293,17 @@ func goods_in_transit(s, cam, players, local, dt):
 		else:
 			var approach=distance*distance if distance<.5 else distance-.25
 			driver.position=Vector3(-1.79-approach*1.72,0,7.44)
-			driver.rotation.y=sign(eta)*PI*.5 if distance>.37 else PI
+			driver.rotation.y=lerp_angle(PI,sign(eta)*PI*.5,smoothstep(.23,.71,distance))
 		driver.walk(dt,1.)
 		var lowering=1.-smoothstep(0.,.48,eta)
 		var lifting=1.-smoothstep(3.96,4.4,eta) if bulk else 1.
 		var base=.76+.13*lifting
-		driver.rotation.x-=.4*lowering*smoothstep(-.43,0.,eta)
+		driver.rotation.x+=.32*lowering*smoothstep(-.43,0.,eta)
 		courier_box.position=driver.position+Vector3(0,base,.398).rotated(Vector3.UP,driver.rotation.y)
 		courier_box.position=courier_box.position.lerp(parcel.position,lowering)
-		courier_box.rotation.y=driver.rotation.y
+		courier_box.rotation.y=lerp_angle(driver.rotation.y,parcel.rotation.y,lowering)
 		var grasp=smoothstep(-.32,.08,eta)*(1.-smoothstep(4.4,4.86,eta) if bulk else 1.)
-		driver.pose_hand(Vector4(.239,base+.102-.41*lowering,.386,grasp))
+		driver.pose_hand(Vector4(.239,base+.19-.46*lowering,.386,grasp))
 	var owner_id=s.carrier if s.carrier else s.trash_owner
 	local=owner_id==multiplayer.get_unique_id()
 	held.visible = owner_id > 0
