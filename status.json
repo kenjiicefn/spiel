@@ -12,7 +12,7 @@
    "head_sha": "e12c7820e2adb9722e37371368d995814ca95060",
    "display_title": "Merge pull request #250 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-21T18:37:41Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -656,5 +656,5 @@
    }
   }
  ],
- "at": 1797878268223
+ "at": 1797878282386
 }
