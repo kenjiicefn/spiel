@@ -33,7 +33,7 @@
    "head_sha": "b375bb89328dc5e83ab9425dd13953847adb6050",
    "display_title": "Speichertest ausbau/anbau mit gültigem Slot und Prüfung der Obergrenze",
    "created_at": "2026-12-21T10:52:12Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "142bd4f0cdc8519fda6450e66b864e00c2796b76",
    "display_title": "Speichertest atelier94 mit gültigem Slot und Prüfung der Obergrenze",
    "created_at": "2026-12-21T10:52:09Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -735,5 +735,5 @@
    }
   }
  ],
- "at": 1797850344414
+ "at": 1797850359441
 }
