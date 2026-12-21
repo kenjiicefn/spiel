@@ -27,13 +27,83 @@
  ],
  "runs": [
   {
+   "id": 50823302588,
+   "run_number": 881,
+   "head_branch": "team/ausbau",
+   "head_sha": "e7ae1f31013b8e2092be2f8c557321b9bad26f91",
+   "display_title": "Büroarbeitsplatz mit Blender-Tastatur und Maus",
+   "created_at": "2026-12-21T14:33:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50823289529,
+   "run_number": 880,
+   "head_branch": "team/laden",
+   "head_sha": "a6dc0b519da249610d38c0a078db41123f22c215",
+   "display_title": "Abholmonitore mit Blender-Gehäuse und dynamischen Nummern",
+   "created_at": "2026-12-21T14:33:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50823276174,
+   "run_number": 879,
+   "head_branch": "team/stadt",
+   "head_sha": "f25bbe0c2c2e336addf2d34c128a71d49c115817",
+   "display_title": "Parkbank mit Holzleisten und Metallgestell aus Blender",
+   "created_at": "2026-12-21T14:32:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50823244371,
+   "run_number": 878,
+   "head_branch": "team/produkte",
+   "head_sha": "9a64d75a4d2b885a40020c850b918795b152c3aa",
+   "display_title": "Blender-Milchschaum und Crema für die Kaffeebar",
+   "created_at": "2026-12-21T14:32:50Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50823233195,
+   "run_number": 877,
+   "head_branch": "team/npc",
+   "head_sha": "e7091e11e1c9d7745d43fdf06bc2523d64311d49",
+   "display_title": "Gäste essen passende Bissen aus Blender",
+   "created_at": "2026-12-21T14:32:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50823227392,
    "run_number": 876,
    "head_branch": "team/laden",
    "head_sha": "a6dc0b519da249610d38c0a078db41123f22c215",
    "display_title": "Abholanzeigen mit Blender-Gehäusen ausstatten",
    "created_at": "2026-12-21T14:32:44Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +117,7 @@
    "head_sha": "e7ae1f31013b8e2092be2f8c557321b9bad26f91",
    "display_title": "Büroplatz mit Blender-Tastatur und Maus ausstatten",
    "created_at": "2026-12-21T14:32:43Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +131,7 @@
    "head_sha": "f25bbe0c2c2e336addf2d34c128a71d49c115817",
    "display_title": "Parkbänke mit Blender-Holzleisten und Metallgestell",
    "created_at": "2026-12-21T14:32:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -733,65 +803,7 @@
     "expires_at": "2027-01-20T13:48:44Z",
     "created_at": "2026-12-21T13:48:49Z"
    }
-  },
-  {
-   "id": 50814328634,
-   "run_number": 853,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e3c7ef7402caf3f557be9873e90183529b050d62",
-   "display_title": "Merge pull request #230 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T13:45:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.448",
-   "combined": true,
-   "file": {
-    "id": 17443875876,
-    "size_in_bytes": 88084522,
-    "expires_at": "2027-01-20T13:46:41Z",
-    "created_at": "2026-12-21T13:46:46Z"
-   }
-  },
-  {
-   "id": 50814328634,
-   "run_number": 853,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e3c7ef7402caf3f557be9873e90183529b050d62",
-   "display_title": "Merge pull request #230 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T13:45:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.448",
-   "combined": false,
-   "file": {
-    "id": 17442608032,
-    "size_in_bytes": 88084078,
-    "expires_at": "2027-01-20T13:46:34Z",
-    "created_at": "2026-12-21T13:46:40Z"
-   }
-  },
-  {
-   "id": 50814320522,
-   "run_number": 852,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f49fd4d03401b23bade67c6cb3c833da328ff02c",
-   "display_title": "Merge pull request #231 from kenjiicefn/team/interface",
-   "created_at": "2026-12-21T13:45:41Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797863567673
+ "at": 1797863594777
 }
