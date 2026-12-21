@@ -2,12 +2,23 @@
  "refs": [
   {
    "ref": "refs/heads/team/ausbau"
-  },
-  {
-   "ref": "refs/heads/team/kern"
   }
  ],
  "runs": [
+  {
+   "id": 50889899575,
+   "run_number": 958,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ebd42003b8a59b107efe0a02a2bc6f17ae8ca207",
+   "display_title": "Merge pull request #260 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T20:17:45Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50889799182,
    "run_number": 957,
@@ -15,7 +26,7 @@
    "head_sha": "76845fc78f878f2aea0ebf91e58a3ac2f975a006",
    "display_title": "Merge pull request #259 from kenjiicefn/team/interface",
    "created_at": "2026-12-21T20:17:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -95,12 +106,20 @@
    "head_sha": "47b09faa72e7283184599075977b970734ef4577",
    "display_title": "Problem 15 · gemeinsame Zeiten für Eingabe und Zahlung",
    "created_at": "2026-12-21T20:15:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.549",
+   "combined": true,
+   "file": {
+    "id": 17474964767,
+    "size_in_bytes": 100781406,
+    "expires_at": "2027-01-20T20:17:22Z",
+    "created_at": "2026-12-21T20:17:27Z"
+   }
   },
   {
    "id": 50889432394,
@@ -607,51 +626,7 @@
     "expires_at": "2027-01-20T18:57:48Z",
     "created_at": "2026-12-21T18:57:54Z"
    }
-  },
-  {
-   "id": 50874679075,
-   "run_number": 937,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a5af5eeb460488aafa8a8f3c4e9923352ea59ff5",
-   "display_title": "Merge pull request #255 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T18:56:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.532",
-   "combined": true,
-   "file": {
-    "id": 17468334048,
-    "size_in_bytes": 99882334,
-    "expires_at": "2027-01-20T18:57:29Z",
-    "created_at": "2026-12-21T18:57:35Z"
-   }
-  },
-  {
-   "id": 50874679075,
-   "run_number": 937,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "a5af5eeb460488aafa8a8f3c4e9923352ea59ff5",
-   "display_title": "Merge pull request #255 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T18:56:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.532",
-   "combined": false,
-   "file": {
-    "id": 17468178957,
-    "size_in_bytes": 99882164,
-    "expires_at": "2027-01-20T18:56:53Z",
-    "created_at": "2026-12-21T18:56:58Z"
-   }
   }
  ],
- "at": 1797884248615
+ "at": 1797884269956
 }
