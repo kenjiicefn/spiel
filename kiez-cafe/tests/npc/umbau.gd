@@ -30,5 +30,20 @@ func run():
 	s.extra[-1][1].x+=.001
 	nav.refresh(s,[],[])
 	assert(nav.layout!=version)
+	var bath=g.city.wing.bath
+	for door in [bath.control,bath.second]:
+		var axis=Vector2.RIGHT if door==bath.second else Vector2.DOWN
+		var path=[door.gate-axis*.4,door.gate+axis*.4]
+		s[door.field]=false
+		door._process(1.)
+		nav.refresh(s,[],[])
+		assert(nav.path(path).is_empty())
+		s[door.field]=true
+		door._process(.05)
+		nav.refresh(s,[],[])
+		assert(nav.path(path).is_empty())
+		door._process(1.)
+		nav.refresh(s,[],[])
+		assert(nav.path(path).size()==2)
 	print("UMBAU OK")
 	quit()
