@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50804186569,
+   "run_number": 781,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3851441e8ada69d3491c7141bb5254964df360c8",
+   "display_title": "Merge pull request #207 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T12:48:55Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50804146965,
+   "run_number": 780,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4fc57a765b86caa79794c1ee5ec4b71fd410987b",
+   "display_title": "Merge pull request #206 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T12:48:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50804098344,
    "run_number": 779,
    "head_branch": "cafe-weiterentwicklung",
@@ -721,73 +749,7 @@
     "expires_at": "2027-01-20T11:47:08Z",
     "created_at": "2026-12-21T11:47:13Z"
    }
-  },
-  {
-   "id": 50793448148,
-   "run_number": 759,
-   "head_branch": "team/stadt",
-   "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
-   "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
-   "created_at": "2026-12-21T11:45:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.354",
-   "combined": true,
-   "file": {
-    "id": 17434941595,
-    "size_in_bytes": 74620218,
-    "expires_at": "2027-01-20T11:46:48Z",
-    "created_at": "2026-12-21T11:46:54Z"
-   }
-  },
-  {
-   "id": 50793448148,
-   "run_number": 759,
-   "head_branch": "team/stadt",
-   "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
-   "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
-   "created_at": "2026-12-21T11:45:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.354",
-   "combined": false,
-   "file": {
-    "id": 17434961276,
-    "size_in_bytes": 74619775,
-    "expires_at": "2027-01-20T11:46:27Z",
-    "created_at": "2026-12-21T11:46:31Z"
-   }
-  },
-  {
-   "id": 50793432655,
-   "run_number": 758,
-   "head_branch": "team/stadt",
-   "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
-   "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
-   "created_at": "2026-12-21T11:45:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.353",
-   "combined": true,
-   "file": {
-    "id": 17435040395,
-    "size_in_bytes": 77601840,
-    "expires_at": "2027-01-20T11:46:55Z",
-    "created_at": "2026-12-21T11:47:00Z"
-   }
   }
  ],
- "at": 1797857315561
+ "at": 1797857353462
 }
