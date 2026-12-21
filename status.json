@@ -4,13 +4,24 @@
    "ref": "refs/heads/team/ausbau"
   },
   {
-   "ref": "refs/heads/team/interface"
-  },
-  {
    "ref": "refs/heads/team/kern"
   }
  ],
  "runs": [
+  {
+   "id": 50889799182,
+   "run_number": 957,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "76845fc78f878f2aea0ebf91e58a3ac2f975a006",
+   "display_title": "Merge pull request #259 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T20:17:13Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50889603693,
    "run_number": 956,
@@ -82,12 +93,42 @@
    "head_sha": "5bb35b899e8ebdfbdae9859c2ecf63f9a6ae6007",
    "display_title": "Probleme 10 und 15 · zwei stabile Kameras und vier Live-Bons am Team-PC",
    "created_at": "2026-12-21T20:15:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.547",
+   "combined": true,
+   "file": {
+    "id": 17477175638,
+    "size_in_bytes": 100780912,
+    "expires_at": "2027-01-20T20:16:46Z",
+    "created_at": "2026-12-21T20:16:53Z"
+   }
+  },
+  {
+   "id": 50889409158,
+   "run_number": 952,
+   "head_branch": "team/interface",
+   "head_sha": "5bb35b899e8ebdfbdae9859c2ecf63f9a6ae6007",
+   "display_title": "Probleme 10 und 15 · zwei stabile Kameras und vier Live-Bons am Team-PC",
+   "created_at": "2026-12-21T20:15:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.547",
+   "combined": false,
+   "file": {
+    "id": 17476156664,
+    "size_in_bytes": 100780672,
+    "expires_at": "2027-01-20T20:16:03Z",
+    "created_at": "2026-12-21T20:16:09Z"
+   }
   },
   {
    "id": 50889394855,
@@ -616,29 +657,7 @@
     "expires_at": "2027-01-20T18:55:30Z",
     "created_at": "2026-12-21T18:55:35Z"
    }
-  },
-  {
-   "id": 50874343994,
-   "run_number": 935,
-   "head_branch": "team/ausbau",
-   "head_sha": "f4c113750b3e282a1e5f1daa0d5f2382e748c7ea",
-   "display_title": "Lesetische aus Blender, Gehzyklen im Salon und getrennte Portionsanze…",
-   "created_at": "2026-12-21T18:54:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.530",
-   "combined": true,
-   "file": {
-    "id": 17469902357,
-    "size_in_bytes": 99882380,
-    "expires_at": "2027-01-20T18:55:32Z",
-    "created_at": "2026-12-21T18:55:37Z"
-   }
   }
  ],
- "at": 1797884218917
+ "at": 1797884235171
 }
