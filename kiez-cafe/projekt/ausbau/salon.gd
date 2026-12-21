@@ -6,6 +6,29 @@ const WOOD="925738"
 const INK="183333"
 const GOLD="dbab63"
 const CREAM="eee2c9"
+const DEPOT={
+	"Fach":preload("res://ausbau/depot/Fach.scn"),
+	"Aufsatz":preload("res://ausbau/depot/Aufsatz.scn"),
+	"Rueckwand":preload("res://ausbau/depot/Rueckwand.scn"),
+	"Europalette":preload("res://ausbau/depot/Europalette.scn"),
+	"Rampe":preload("res://ausbau/depot/Rampe.scn"),
+	"Versand":preload("res://ausbau/depot/Versand.scn"),
+	"Marke0":preload("res://ausbau/depot/Marke0.scn"),
+	"Marke1":preload("res://ausbau/depot/Marke1.scn"),
+	"Marke2":preload("res://ausbau/depot/Marke2.scn"),
+	"Marke3":preload("res://ausbau/depot/Marke3.scn"),
+	"Marke4":preload("res://ausbau/depot/Marke4.scn"),
+	"Marke5":preload("res://ausbau/depot/Marke5.scn"),
+	"Marke6":preload("res://ausbau/depot/Marke6.scn"),
+	"Marke7":preload("res://ausbau/depot/Marke7.scn"),
+}
+
+static func mount(parent,key,p):
+	var part=DEPOT[key].instantiate()
+	parent.add_child(part)
+	part.position=p
+	return part
+
 var room=Node3D.new()
 var seal=Node3D.new()
 var tills=[]
@@ -50,9 +73,7 @@ func build(wing,city):
 		for row in 2:
 			var pad=Vector3(3+side*2.,0,-19.37-row*1.72)
 			var kind=row+(2 if side>0 else 0)
-			for k in [-1,0,1]:
-				a.box(pad+Vector3(k*.43,.065,0),Vector3(.124,.12,1.29),WOOD)
-			for k in 7: a.box(pad+Vector3(0,.14,(k-3)*.188),Vector3(1.19,.05,.151),"bd976a")
+			mount(store_extension,"Europalette",pad)
 			var stack=Node3D.new()
 			store_extension.add_child(stack)
 			pallet_stock.append([stack,kind])
@@ -62,21 +83,9 @@ func build(wing,city):
 			a.box(pad+Vector3(-side*.76,.014,0),Vector3(.06,.012,1.48),GOLD)
 		for col in 3:
 			var p=Vector3(x-.62*side,0,-14.9-col*1.41)
-			for k in [-1,1]:
-				for d in [-1,1]:
-					var leg=p+Vector3(d*.39,0,k*.667)
-					a.box(leg+Vector3.UP*1.43,Vector3(.064,2.86,.059),INK)
-					a.box(leg+Vector3.UP*.075,Vector3(.114,.15,.103),GOLD)
-					for hole in 19: a.box(leg+Vector3(-side*.033,.24+hole*.135,0),Vector3(.006,.041,.018),"070e14")
-				for h in range(2):
-					a.rod(p+Vector3(-.39,.14+h*1.33,k*.667),p+Vector3(.39,1.47+h*1.33,k*.667),.029,"879393")
+			mount(store_extension,"Fach",p)
 			for level in 4:
 				var origin=p+Vector3.UP*(.16+.69*level)
-				a.box(origin,Vector3(.87,.077,1.36),WOOD)
-				a.box(origin-Vector3.RIGHT*.426*side,Vector3(.06,.099,1.32),INK)
-				a.box(origin+Vector3(-side*.46,-.033,0),Vector3(.009,.013,1.24),GOLD)
-				for k in [-1,1]:
-					a.ball(origin+Vector3(-side*.457,.006,k*.57),Vector3.ONE*.036,"a3afae")
 				var tag=city.signpost(("A" if side<0 else "B")+str(col+1)+" · 0"+str(level+1),origin.x-side*.46,origin.y+.011,origin.z,.048,-side*PI/2)
 				tag.reparent(store_extension,false)
 				labels.append([tag,level+(4 if side>0 else 0)])
@@ -88,58 +97,31 @@ func build(wing,city):
 					box.rotation.y=-side*PI/2
 					var kind=level+(4 if side>0 else 0)
 					cartons.append([box,kind,col*2+i])
-					var parcel=Craft.new(box,true)
-					var m=preload("res://produkte/barista.gd").new(box)
-					m.casing(Vector3.ZERO,Vector3(.56,.48,.67),.008,["b87a46","c09362","c69963","ad794d"][level],0.)
-					for u in [-1,1]:
-						parcel.box(Vector3(u*.131,.242,0),Vector3(.26,.005,.661),"c69a68")
-						parcel.box(Vector3(.245*u,0,.336),Vector3(.016,.479,.005),"ab7547")
-					parcel.box(Vector3(0,.247,0),Vector3(.071,.006,.668),"e3ba82")
-					parcel.box(Vector3(0,.162,.338),Vector3(.071,.156,.006),"e3ba82")
-					parcel.box(Vector3(.106,-.054,.34),Vector3(.216,.154,.006),CREAM)
-					for j in 17:
-						parcel.box(Vector3(.019+j*.011,-.078,.345),Vector3(.003+.002*(j%3),.062,.003),INK)
-					parcel.box(Vector3(-.135,.038,.34),Vector3(.153,.15,.007),["563121","367c86","ae6e25","e3a442","d9bf74","c69872","66833d","ad3759"][kind])
-					for u in [-1,1]:
-						var stem=Vector3(-.135+u*.032,.035,.347)
-						parcel.box(stem,Vector3(.009,.081,.005),CREAM)
-						for d in [-1,1]: parcel.rod(stem+Vector3.UP*.041,stem+Vector3(.018*d,.016,0),.008,CREAM)
-					parcel.finish()
+					mount(box,"Versand",Vector3.ZERO)
+					mount(box,"Marke"+str(kind),Vector3.ZERO)
 	a.box(Vector3(3,3.32,-16),Vector3(.4,.09,5.6),"fff4d8",Vector3.ZERO,true)
 	wing.light(store_extension,Vector3(3,2.8,-16.5))
 	wing.light(store_extension,Vector3(3,2.93,-20.4))
 	# Flush loading ramp with a steel lip and non-slip strips.
-	a.box(Vector3(3,.014,-21.45),Vector3(2.18,.025,1.48),"535e61")
-	for row in 12:
-		a.box(Vector3(3,.032,-20.8-.115*row),Vector3(2.1,.009,.023),"b4b1a8")
-	for side in [-1,1]:
-		a.box(Vector3(3+side*1.1,.049,-21.45),Vector3(.087,.077,1.48),GOLD)
+	mount(store_extension,"Rampe",Vector3(3,0,-21.45))
 	city.signpost("WARENANNAHME",3,3.16,-23.28,.165).reparent(store_extension,false)
 	for level in 3:
 		var frame=Node3D.new()
 		store_extension.add_child(frame)
 		high_racks.append(frame)
-		var braces=Craft.new(frame,true)
 		var z=-14.9-level*1.41
 		for side in [-1,1]:
 			var x=3+side*2.38
-			braces.box(Vector3(x,2.88,z),Vector3(.89,.076,1.36),WOOD)
-			for end in [-1,1]:
-				braces.box(Vector3(x-side*.39,3.09,z+end*.62),Vector3(.064,.55,.06),INK)
-			for y in [2.94,3.25]:
-				braces.box(Vector3(x-side*.42,y,z),Vector3(.035,.044,1.32),GOLD)
+			mount(frame,"Aufsatz",Vector3(x,0,z))
 			var tag=city.signpost("XL  /  "+str([450,650,900][level]),x-side*.46,3.1,z,.063,-side*PI/2)
 			tag.reparent(frame,false)
 			for k in 4:
 				var case_node=Node3D.new()
 				frame.add_child(case_node)
 				case_node.position=Vector3(x,3.088,z+(k-1.5)*.303)
-				var crate=Craft.new(case_node,true)
-				crate.box(Vector3.ZERO,Vector3(.68,.33,.278),"b68852")
-				crate.box(Vector3.ZERO,Vector3(.69,.34,.039),"dfc38d")
-				crate.finish()
+				var mini=preload("res://laden/lager.gd").mount(case_node,"Karton",Vector3.ZERO)
+				mini.scale=Vector3(1.17,.68,.5)
 				top_stock.append([case_node,k+(4 if side>0 else 0),[300,450,650][level]])
-		braces.finish()
 	a.finish()
 	a=Craft.new(seal,true)
 	a.box(Vector3(1.6,1.9,-5),Vector3(2,3.8,.2),"284941")
