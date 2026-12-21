@@ -1,14 +1,14 @@
 extends RefCounted
 
-# Keep save/reload tests independent, even when running in one user directory.
+# Use a valid, completely empty slot, including any recoverable partial save.
 static func attach(game):
-	var path=""
-	while true:
-		game.slot=1000+randi()%1000000000
-		path=game.Profiles.filename(game.slot)
-		if !FileAccess.file_exists(path) and !FileAccess.file_exists(path+".bak") and !FileAccess.file_exists(path+".tmp"): break
-	game.tree_exited.connect(func():
-		for suffix in ["",".bak",".tmp"]:
-			if FileAccess.file_exists(path+suffix):
-				DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
-	)
+	var profiles=game.Profiles
+	for slot in range(profiles.SLOT_COUNT-1,-1,-1):
+		var path=profiles.filename(slot)
+		if FileAccess.file_exists(path) or FileAccess.file_exists(path+".bak") or FileAccess.file_exists(path+".tmp"):
+			continue
+		game.slot=slot
+		game.tree_exited.connect(func(): profiles.erase_slot(slot), CONNECT_ONE_SHOT)
+		return
+	game.slot=-1
+	assert(false,"Für diesen Test XDG_DATA_HOME auf ein leeres Verzeichnis setzen")
