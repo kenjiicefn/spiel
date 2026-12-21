@@ -757,51 +757,7 @@
     "expires_at": "2027-01-20T13:55:48Z",
     "created_at": "2026-12-21T13:55:54Z"
    }
-  },
-  {
-   "id": 50815497491,
-   "run_number": 864,
-   "head_branch": "team/interface",
-   "head_sha": "207704c076de1a60a0ee7bc95fa2204ff970aeb6",
-   "display_title": "Tasten und Gamepad im Menü sowie fünf neue Handbuchthemen",
-   "created_at": "2026-12-21T13:52:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.459",
-   "combined": true,
-   "file": {
-    "id": 17444721228,
-    "size_in_bytes": 88394010,
-    "expires_at": "2027-01-20T13:54:36Z",
-    "created_at": "2026-12-21T13:54:42Z"
-   }
-  },
-  {
-   "id": 50815497491,
-   "run_number": 864,
-   "head_branch": "team/interface",
-   "head_sha": "207704c076de1a60a0ee7bc95fa2204ff970aeb6",
-   "display_title": "Tasten und Gamepad im Menü sowie fünf neue Handbuchthemen",
-   "created_at": "2026-12-21T13:52:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.459",
-   "combined": false,
-   "file": {
-    "id": 17444855259,
-    "size_in_bytes": 88393568,
-    "expires_at": "2027-01-20T13:52:53Z",
-    "created_at": "2026-12-21T13:52:57Z"
-   }
   }
  ],
- "at": 1797864199463
+ "at": 1797864215724
 }
