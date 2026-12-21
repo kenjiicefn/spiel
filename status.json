@@ -33,7 +33,7 @@
    "head_sha": "6a45377e9b21b6aec5998c852420be291dc3d9bc",
    "display_title": "Koop für Geräte und Bewegungen im Kaufhaus korrigieren",
    "created_at": "2026-12-21T12:46:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -771,5 +771,5 @@
    }
   }
  ],
- "at": 1797857205936
+ "at": 1797857222671
 }
