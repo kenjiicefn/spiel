@@ -5,7 +5,7 @@ const GROUPS=["Heute","Einkauf","Personal","Speisekarte","Ausbau","Einrichtung",
 const ICONS=[0,1,2,4,5,10,3,11]
 const PAGES=[
 	[["desktop","Übersicht","start büro home"],["desk","Schicht","öffnen schließen bonus bestand"],["karriere","Karriere","level erfahrung"],["board","Talente","punkte tafel freischalten"],["stamm","Stammgäste","kunden treue"]],
-	[["buy","Bestellung","lieferung warenkorb pakete lieferant"],["w3","Vorräte","milch bohnen käse teig lager express matcha hafer mandel beeren"]],
+	[["buy","Bestellung","lieferung warenkorb pakete lieferant"],["w3","Vorräte","milch bohnen käse teig lager express matcha hafer mandel beeren obst apfel birnen orangen fruchtbeilage"]],
 	[["team","Stammteam","mitarbeiter einstellen pause"],["w0","Bewerbungen","mitarbeiter einstellen qualifikation"],["schichten","Dienstplan","schichtplan urlaub lohn krank"],["security","Wachdienst","sicherheit alex diebstahl"],["technik","Kameras & Scanner","sicherheit alarm technik überwachung"],["rechte","Zugriffsrechte","koop multiplayer rollen"]],
 	[["w1","Spezialitäten","rezepte getränke matcha latte kuchen"],["recipes","Backwaren","patisserie rezepte ofen"],["w4","Kassen","kassieren bedienen"]],
 	[["expand","Café","upgrade kontaktgrill terrasse fernseher tv"],["w2","Geräte & Räume","kühlschrank kassen lagerhalle lesesalon"],["machines","Maschinen","putzen besen geräte"],["estate","Gebäude","immobilien"],["projects","Projekte","regallager galerie"],["bath","Bad","wc toilette spiegel"],["wartung","Wartung","reparatur verschleiß"]],
@@ -231,10 +231,11 @@ func open_result(u,i):
 				u.recipe_page=int(k/10)
 				break
 	if id=="w3":
+		if query in ["obst","apfel","birne","birnen","orange","orangen","fruchtbeilage"]: stock_list=2
 		for j in W.ING.size():
 			if !query.is_empty() and query in u.handbook.normalize(W.ING[j]):
 				ingredient=j
-				stock_list=false
+				stock_list=0
 				break
 	go(u,id)
 
@@ -243,12 +244,12 @@ func submit(_text,u):
 
 const W=preload("res://spielsystem/winter.gd")
 var ingredient=1
-var stock_list=false
+var stock_list=0
 var candidate=0
 
 func pick_stock(u,i):
 	ingredient=i
-	stock_list=false
+	stock_list=0
 	u.refresh()
 
 func stock_mode(u,mode):
@@ -257,10 +258,14 @@ func stock_mode(u,mode):
 
 func stock(u):
 	var s=u.g.state
-	u.header("Vorräte","Direktkauf füllt das Lager sofort. Bestellte Lieferungen reservieren Platz.")
-	for i in 2:
-		u.btn(["Produkte","Tabelle"][i],981+i*185,151,177,45,stock_mode.bind(u,i==1),NIGHT if int(stock_list)==i else u.PAPER,17)
-	if stock_list:
+	var fruit=stock_list==2
+	u.header("Vorräte","Frisches Obst gibt es im Supermarkt an der Rückwand. Pro passender Hauptbestellung wird eine Frucht serviert." if fruit else "Direktkauf füllt das Lager sofort. Bestellte Lieferungen reservieren Platz.")
+	for i in 3:
+		u.btn(["Produkte","Tabelle","Obst"][i],821+i*178,151,169,45,stock_mode.bind(u,i),NIGHT if stock_list==i else u.PAPER,17)
+	if fruit:
+		orchard(u,s)
+		return
+	if stock_list==1:
 		u.txt("Kapazität je Zutat    %d    /    Der Gesamtpreis wird auf ganze Euro aufgerundet."%W.capacity(s),95,247,1180,46,18,u.SOFT)
 		u.Office.supplies(u)
 		return
@@ -439,3 +444,17 @@ func ledger(u):
 func switch_machine(g,index,unpack):
 	var plan=Plan.new()
 	if plan.has_method("switch_equipment"): plan.switch_equipment(g,index,unpack)
+
+func orchard(u,s):
+	var info=preload("res://stadt/obst.gd")
+	for i in 3:
+		var x=94+i*422
+		var n=s.get("fruit",[0,0,0])[i]
+		u.box(x,247,406,464,u.PAPER,14)
+		u.txt(info.NAMES[i],x+24,263,350,42,26)
+		u.Preview.draw(u,load("res://stadt/markt/obst%d.scn"%i).instantiate(),x+110,308,186,161,.062,.17,-.55,.17)
+		u.txt("%d / %d Stück"%[n,W.capacity(s)],x+24,480,350,35,20)
+		u.meter(x+24,525,356,u.GREEN if n else "a94c2b",float(n)/W.capacity(s))
+		u.txt("Einkauf   %d € pro Stück"%info.PRICE[i],x+24,557,358,37,18,u.SOFT)
+		u.txt(info.USE[i],x+24,601,358,37,19)
+		u.txt("+3 € pro Verkauf" if n else "Kein Obst mehr auf Lager",x+24,647,358,38,19,u.GREEN if n else "a94c2b")
