@@ -218,6 +218,7 @@ func interact(s,i,guests):
 		bite.rotation.z=-.34*lift
 		bite.scale=Vector3.ONE*(1.-.94*smoothstep(1.48,1.78,t))
 	var hand=start.lerp(end,lift)
+	if !drink: hand+=Vector3(.034,-.042,-.007)
 	pose_hand(Vector4(hand.x,hand.y,hand.z,smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))))
 
 # The imported mesh already includes fingers. Drive that hand directly.
