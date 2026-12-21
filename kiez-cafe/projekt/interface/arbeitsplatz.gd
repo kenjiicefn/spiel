@@ -261,7 +261,7 @@ func stock_mode(u,mode):
 func stock(u):
 	var s=u.g.state
 	var fruit=stock_list==2
-	var sub="Frisches Obst gibt es im Supermarkt an der Rückwand." if fruit else "Direktkauf füllt das Lager sofort. Bestellte Lieferungen reservieren Platz."
+	var sub="Das älteste Obst wird zuerst serviert. Mit Kühlschrank halten alle Sorten zwei Tage länger." if fruit else "Direktkauf füllt das Lager sofort. Bestellte Lieferungen reservieren Platz."
 	if stock_list==3:
 		sub="Eine Beilage bringt 3 € mehr. Ohne Vorrat entfällt der Zuschlag."
 		if !u.g.can_manage(1): sub="Nur Ansicht · Änderungen erfordern das Einkaufsrecht."
@@ -464,12 +464,17 @@ func orchard(u,s):
 		u.Preview.draw(u,load("res://stadt/markt/obst%d.scn"%i).instantiate(),x+110,308,186,161,.062,.17,-.55,.17)
 		u.txt("%d / %d Stück"%[n,W.capacity(s)],x+24,480,350,35,20)
 		u.meter(x+24,525,356,u.GREEN if n else "a94c2b",float(n)/W.capacity(s))
-		u.txt("Einkauf   %d € pro Stück"%info.PRICE[i],x+24,557,358,37,18,u.SOFT)
+		var life=u.g.biz.Sides.shelf_life(s,i)
+		var due=u.g.biz.Sides.due(s,i)
+		var lost=s.get("fruit_losses",[0,0,0])[i]
+		u.txt("%d € pro Stück   ·   %d Tage haltbar"%[info.PRICE[i],life],x+24,539,358,34,18,u.SOFT)
 		var count=0
 		for id in 20+W.MENU.size():
 			if u.g.biz.fruit_for(s,id)==i: count+=1
-		u.txt("Obstkarte   ·   %d Zuordnungen"%count,x+24,601,358,37,19)
-		u.txt("+3 € pro Verkauf" if n else "Kein Obst mehr auf Lager",x+24,647,358,38,19,u.GREEN if n else "a94c2b")
+		u.txt("Obstkarte   ·   %d Zuordnungen"%count,x+24,577,358,34,18)
+		var warning="%d Stück heute verbrauchen"%due if due else ("Nachkaufen im Depot" if n<=5 else "Keine Ware läuft heute ab")
+		u.txt(warning,x+24,615,358,34,18,"a94c2b" if due or n<=5 else u.GREEN)
+		u.txt("Letzte Nacht   ·   %d verdorben"%lost,x+24,655,358,34,17,u.SOFT)
 
 func toggle_specialties(u):
 	specialty_sides=!specialty_sides
@@ -487,7 +492,9 @@ func fruit_menu(u,s):
 		u.Preview.draw(u,load("res://stadt/markt/obst%d.scn"%j).instantiate(),x+8,247,78,74,.062,.17,-.55,.17)
 		u.txt(info.NAMES[j]+"   ·   %d Stück"%amount,x+96,248,298,34,21)
 		var status="Ausverkauft · Verkauf ohne Obst" if amount==0 else ("Nachkaufen im Depot" if amount<=5 else "+%d € nach Einkauf"%(3-info.PRICE[j]))
-		u.txt(status,x+96,283,303,32,16,"a94c2b" if amount<=5 else u.GREEN)
+		var due=b.Sides.due(s,j)
+		if due: status="%d Stück heute verbrauchen"%due
+		u.txt(status,x+96,283,303,32,16,"a94c2b" if amount<=5 or due else u.GREEN)
 	var locked=!u.g.can_manage(1)
 	for col in 2:
 		var x=94+col*633
