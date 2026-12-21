@@ -111,6 +111,7 @@ func _ready():
 func _input(e):
 	if !(e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_G): return
 	if !game.playing or game.page!="" or game.build.active or game.lesson.active: return
+	if game.get("shops")!=null and !game.shops.cart.is_empty(): return
 	if game.state.get("cleaner",0)<1:
 		game.message("Besen im Maschinenpark kaufen")
 		return

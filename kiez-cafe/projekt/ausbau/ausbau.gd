@@ -93,7 +93,7 @@ static func purchase(g,id):
 	var index=id%6
 	var data=MACHINES[index] if machine else PROJECTS[index]
 	var owned=s.machines if machine else s.projects
-	if !g.host or owned[index]: return
+	if !g.host or owned[index] or (machine and stored(s,index)): return
 	if (machine or index==1) and !s.level:
 		g.message("Zuerst den Nebenraum im Ausbau kaufen")
 		return
@@ -179,7 +179,7 @@ static func valid_sites(sites,shift=Vector2.ZERO):
 
 static func relocate(g,i,point):
 	if !g.host:
-		if g.can_manage(4): g.request_build.rpc_id(1,"machine",i,point,0,0,-1)
+		if g.can_manage(8): g.request_build.rpc_id(1,"machine",i,point,0,0,-1)
 		return false
 	var s=g.state
 	if !g.host or !s.machines[i]: return false
@@ -233,3 +233,42 @@ static func positions(ui):
 	ui.txt("Klicke auf die neue Mitte der Maschine. Ein Klick in die Mitte eines anderen Geräts tauscht beide Plätze. Helle Felder bleiben für spätere Käufe reserviert.",858,254,453,198,21,ui.INK,0,true)
 	ui.txt("Laufende Geräte und belegte Flächen sind gesperrt. Halte die Bedienseite frei.",858,458,451,125,19,ui.SOFT,0,true)
 	ui.txt(ui.site_message,858,599,454,76,20,ui.GREEN,0,true)
+
+# Packed equipment keeps its connector, wear and recipes. The active machine
+# list remains the single source for the board, order generation and staff.
+static func stored(s,i):
+	return s.get("fixtures",{}).has(40000+i)
+
+static func equipment(g,i,unpack):
+	if !g.host or i<0 or i>=6: return "Gerät nicht verfügbar"
+	var s=g.state
+	if !s.level: return "Nebenraum nötig"
+	if unpack:
+		if !stored(s,i) or s.machines[i]: return "Nicht eingelagert"
+		for who in g.poses.values()+[[g.pos]]:
+			var d=(who[0]-s.sites[i]).abs()
+			if d.x<.94 and d.y<.74: return "Jemand steht am Anschluss"
+		s.fixtures.erase(40000+i)
+		s.machines[i]=true
+	else:
+		if !s.machines[i]: return "Gerät fehlt"
+		for id in [8+i*2,9+i*2]:
+			if s.jobs[id]>0: return "Produktion zuerst abschließen"
+			if s.requested==id or s.get("parallel_item",-1)==id or id in s.get("kiosk_tail",[]): return "Offene Bestellung zuerst bedienen"
+			if s.get("express",[]).any(func(ticket): return ticket[1]==id): return "Kasse B zuerst bedienen"
+			if s.get("outbox",[]).any(func(batch): return batch[0]==id): return "Erst zur Theke bringen"
+			if !s.get("campaign",[]).is_empty() and s.campaign[0]==id: return "Laufende Werbung abwarten"
+		if !s.has("fixtures"): s.fixtures={}
+		s.fixtures[40000+i]=true
+		s.machines[i]=false
+	g.city.wing.refresh(s)
+	g.save()
+	return MACHINES[i][0]+(" angeschlossen" if unpack else " eingelagert · Maschinenpark")
+
+static func switch_equipment(g,i,unpack):
+	if !g.can_manage(8): return
+	if !g.host:
+		g.request_build.rpc_id(1,"install" if unpack else "pack",i,g.pos,0,0,-1)
+		return
+	g.message(equipment(g,i,unpack))
+	if g.page!="": g.screens.refresh()
