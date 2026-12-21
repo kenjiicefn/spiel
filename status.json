@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50812951567,
+   "run_number": 840,
+   "head_branch": "team/ausbau",
+   "head_sha": "2f2cf9ed9a24ce2b6d5e5ef9239d20fe0a72f8f7",
+   "display_title": "Galerie mit Blender-Servierbrett, Obstteller und begrenzter Armreichweite",
+   "created_at": "2026-12-21T13:37:57Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50812944272,
    "run_number": 839,
    "head_branch": "team/ausbau",
    "head_sha": "2f2cf9ed9a24ce2b6d5e5ef9239d20fe0a72f8f7",
    "display_title": "Galerie mit Blender-Servierbrett, Obstteller und begrenzter Armreichw…",
    "created_at": "2026-12-21T13:37:55Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -733,73 +747,7 @@
     "expires_at": "2027-01-20T13:28:26Z",
     "created_at": "2026-12-21T13:28:31Z"
    }
-  },
-  {
-   "id": 50810785974,
-   "run_number": 816,
-   "head_branch": "team/kern",
-   "head_sha": "4b55cd43ddee2c8dad3d3f56d2d1ffdbba245944",
-   "display_title": "Sieben Plätze im Wohnwerk zum Probesitzen mit F",
-   "created_at": "2026-12-21T13:26:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.411",
-   "combined": true,
-   "file": {
-    "id": 17441637574,
-    "size_in_bytes": 86471470,
-    "expires_at": "2027-01-20T13:27:16Z",
-    "created_at": "2026-12-21T13:27:21Z"
-   }
-  },
-  {
-   "id": 50810785974,
-   "run_number": 816,
-   "head_branch": "team/kern",
-   "head_sha": "4b55cd43ddee2c8dad3d3f56d2d1ffdbba245944",
-   "display_title": "Sieben Plätze im Wohnwerk zum Probesitzen mit F",
-   "created_at": "2026-12-21T13:26:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.411",
-   "combined": false,
-   "file": {
-    "id": 17442301005,
-    "size_in_bytes": 86471029,
-    "expires_at": "2027-01-20T13:26:47Z",
-    "created_at": "2026-12-21T13:26:52Z"
-   }
-  },
-  {
-   "id": 50810779376,
-   "run_number": 815,
-   "head_branch": "team/kern",
-   "head_sha": "4b55cd43ddee2c8dad3d3f56d2d1ffdbba245944",
-   "display_title": "Sieben Plätze im Wohnwerk zum Probesitzen mit F",
-   "created_at": "2026-12-21T13:25:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.410",
-   "combined": true,
-   "file": {
-    "id": 17441958046,
-    "size_in_bytes": 86471469,
-    "expires_at": "2027-01-20T13:27:05Z",
-    "created_at": "2026-12-21T13:27:09Z"
-   }
   }
  ],
- "at": 1797860278094
+ "at": 1797860297825
 }
