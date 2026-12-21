@@ -282,7 +282,11 @@ func refresh(s):
 		var tray=output[i][shown]
 		if i!=5: tray.position.z=0
 		if lids.has(i): lids[i].rotation.x=-1.27
-		var status="%d bereit"%count if count else "FREI"
+		var portions=PackedStringArray()
+		for variant in 2:
+			if ready[variant]>0:
+				portions.append("%d × %s"%[ready[variant],Plan.MACHINES[i][3+variant]])
+		var status="\n".join(portions) if count else "FREI"
 		if busy:
 			var progress=1.-s.jobs[active]/maxf(.01,s.lengths[active])
 			status="%d %%   ·   %d s"%[int(progress*100),ceili(s.jobs[active])]
@@ -290,6 +294,8 @@ func refresh(s):
 			if lids.has(i):
 				var close_amount=smoothstep(.0,.18,minf(progress,1.-progress))
 				lids[i].rotation.x=lerpf(-1.27,-.39 if i==5 else -.08,close_amount)
+			if count: status+="\n"+"\n".join(portions)
+		indicators[i].pixel_size=(.033 if status.contains("\n") else .05)/indicators[i].font_size
 		if indicators[i].text!=status: indicators[i].text=status
 	for i in boxes.size(): boxes[i].visible=s.pantry[int(i/3)]>32+i%3*8
 

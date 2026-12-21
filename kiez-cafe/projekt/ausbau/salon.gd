@@ -159,19 +159,22 @@ func build(wing,city):
 			a.ball(Vector3(x,2.66,z),Vector3(.51,.083,.46),"ffe8bd",true)
 		for i in 36:
 			a.box(Vector3(side*(.21+.155*i),1.76,-13.86),Vector3(.102,3.48,.085),WOOD)
-		a.box(Vector3(x,.744,-12),Vector3(3.78,.086,.91),"d1b78c")
-		# Brass reading lamp and walnut shelves against the acoustic slats.
-		var foot=Vector3(x,.79,-12.23)
-		a.shape("tube",foot+Vector3.UP*.025,Vector3(.22,.047,.22),GOLD)
-		a.rod(foot,foot+Vector3.UP*.51,.026,GOLD)
-		a.shape("pot",foot+Vector3.UP*.55,Vector3(.394,.178,.234),INK)
-		a.ball(foot+Vector3.UP*.466,Vector3(.316,.041,.312),"ffdfa1",true)
+		var table=preload("res://ausbau/kuechentechnik/Lesetisch.scn").instantiate()
+		room.add_child(table)
+		table.position=Vector3(x,0,-12)
+		var laptop=preload("res://ausbau/kuechentechnik/Leselaptop.scn").instantiate()
+		table.add_child(laptop)
+		laptop.position=Vector3(-side*.93,.788,.12)
+		var light=OmniLight3D.new()
+		table.add_child(light)
+		light.position=Vector3(0,1.19,.02)
+		light.light_color=Color("ffdeae")
+		light.omni_range=1.38
+		light.light_energy=.34
 		for y in [1.32,1.83,2.34]:
 			var shelf=preload("res://ausbau/kuechentechnik/Buecherbord.scn").instantiate()
 			room.add_child(shelf)
 			shelf.position=Vector3(x,y,-13.6)
-		for dx in [-1.7,1.7]:
-			a.box(Vector3(x+dx,.37,-12),Vector3(.082,.74,.78),INK)
 		for j in [-1,1]:
 			var seat=Vector3(x+j*.93,0,-11.19)
 			var design=preload("res://ausbau/kuechentechnik/SesselRost.scn") if side<0 else preload("res://ausbau/kuechentechnik/SesselMoos.scn")
@@ -348,6 +351,7 @@ func refresh(s):
 		tills[i].visible=bool(fit&(64<<i))
 		staff[i].visible=tills[i].visible and servers!=0
 		servers=servers&(servers-1)
+		var before=guests[i].position
 		var dish=w.orders[i+1]
 		guests[i].visible=s.open and tills[i].visible and dish>=0 and w.stage[i+1]<3
 		var tray=trays[i]
@@ -371,7 +375,6 @@ func refresh(s):
 			guests[i].visible=s.open and tills[i].visible and away<1.
 			guests[i].position.z=-7.87-away*.95
 			guests[i].position.x=x+away*1.05
-			tray.position=end.lerp(guests[i].position+Vector3(.18,1.08,.38),smoothstep(0.,.24,away))
 			guests[i].pose_hand(Vector4(.18,1.04,.36,1.))
 			tray.visible=away<1.
 		else:
@@ -387,6 +390,15 @@ func refresh(s):
 			guests[i].position=Vector3(x,0,-7.87).lerp(aisle,minf(1.,progress*4.)).lerp(Vector3(-5.31,0,aisle.z),clampf((progress-.25)/.75,0.,1.))
 			guests[i].rotation.y=PI*.5*smoothstep(.72,1.,progress)
 			guests[i].sit(smoothstep(.91,1.,progress))
+		var movement=guests[i].position-before
+		if movement.length_squared()>.000001 and guests[i].seated<.2:
+			guests[i].rotation.y=atan2(movement.x,movement.z)
+		elif stage==3:
+			guests[i].rotation.y=atan2(1.05,-.95)
+		guests[i].walk(dt,float(guests[i].visible))
+		if stage==3:
+			var grip=guests[i].transform*Vector3(.18,1.08,.38)
+			tray.position=end.lerp(grip,smoothstep(0.,.24,(t-w.due[i+1]+8.)/3.))
 		var side=-1
 		if stage==2 and dish>=0 and Supply.till_total(s,i+1)>Supply.MENU[dish][3]:
 			side=Supply.Sides.fruit_for(s,20+dish)
@@ -396,6 +408,7 @@ func refresh(s):
 		if staff[i].visible:
 			staff[i].rotation.y=PI*finish
 			staff[i].position.x=x+(.4 if cake else -.18)*(1.-finish)+.25*sin(finish*PI)
+			staff[i].walk(dt,1.)
 			if prep and tray.visible:
 				var grip=staff[i].to_local(tray.to_global(Vector3(-.09,.025,.085)))
 				staff[i].pose_hand(Vector4(grip.x,grip.y,grip.z,1.-smoothstep(.72,1.,finish)))
