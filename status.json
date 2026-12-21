@@ -33,12 +33,42 @@
    "head_sha": "f93821ddfc174e857f69c81d55ab1134dea3d6af",
    "display_title": "Tagesangebote auf beiden Etagen mit korrektem Mengenrabatt",
    "created_at": "2026-12-21T13:08:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.396",
+   "combined": true,
+   "file": {
+    "id": 17440767940,
+    "size_in_bytes": 83721435,
+    "expires_at": "2027-01-20T13:09:54Z",
+    "created_at": "2026-12-21T13:09:58Z"
+   }
+  },
+  {
+   "id": 50807663019,
+   "run_number": 801,
+   "head_branch": "team/stadt",
+   "head_sha": "f93821ddfc174e857f69c81d55ab1134dea3d6af",
+   "display_title": "Tagesangebote auf beiden Etagen mit korrektem Mengenrabatt",
+   "created_at": "2026-12-21T13:08:56Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.396",
+   "combined": false,
+   "file": {
+    "id": 17441550885,
+    "size_in_bytes": 83720989,
+    "expires_at": "2027-01-20T13:10:00Z",
+    "created_at": "2026-12-21T13:10:06Z"
+   }
   },
   {
    "id": 50807635647,
@@ -47,12 +77,20 @@
    "head_sha": "f93821ddfc174e857f69c81d55ab1134dea3d6af",
    "display_title": "Tagesangebote auf beiden Etagen mit korrektem Mengenrabatt",
    "created_at": "2026-12-21T13:08:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.395",
+   "combined": true,
+   "file": {
+    "id": 17438814464,
+    "size_in_bytes": 83721437,
+    "expires_at": "2027-01-20T13:09:54Z",
+    "created_at": "2026-12-21T13:09:59Z"
+   }
   },
   {
    "id": 50807220110,
@@ -697,21 +735,7 @@
     "expires_at": "2027-01-20T12:49:51Z",
     "created_at": "2026-12-21T12:49:57Z"
    }
-  },
-  {
-   "id": 50804146965,
-   "run_number": 780,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4fc57a765b86caa79794c1ee5ec4b71fd410987b",
-   "display_title": "Merge pull request #206 from kenjiicefn/team/interface",
-   "created_at": "2026-12-21T12:48:40Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797858557974
+ "at": 1797858615410
 }
