@@ -12,12 +12,42 @@
    "head_sha": "fd9e5b06214b66b56c261f74d2d34c2091a94a92",
    "display_title": "Freie Kaufhauswege, Blender-Podeste, Verkaufstheken und Haltestelle",
    "created_at": "2026-12-21T18:43:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.519",
+   "combined": true,
+   "file": {
+    "id": 17468373986,
+    "size_in_bytes": 98810424,
+    "expires_at": "2027-01-20T18:44:54Z",
+    "created_at": "2026-12-21T18:44:59Z"
+   }
+  },
+  {
+   "id": 50872399707,
+   "run_number": 924,
+   "head_branch": "team/stadt",
+   "head_sha": "fd9e5b06214b66b56c261f74d2d34c2091a94a92",
+   "display_title": "Freie Kaufhauswege, Blender-Podeste, Verkaufstheken und Haltestelle",
+   "created_at": "2026-12-21T18:43:54Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.519",
+   "combined": false,
+   "file": {
+    "id": 17469077215,
+    "size_in_bytes": 98810207,
+    "expires_at": "2027-01-20T18:44:40Z",
+    "created_at": "2026-12-21T18:44:45Z"
+   }
   },
   {
    "id": 50872377862,
@@ -26,12 +56,20 @@
    "head_sha": "fd9e5b06214b66b56c261f74d2d34c2091a94a92",
    "display_title": "Freie Kaufhauswege, Blender-Podeste, Verkaufstheken und Haltestelle",
    "created_at": "2026-12-21T18:43:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.518",
+   "combined": true,
+   "file": {
+    "id": 17468708228,
+    "size_in_bytes": 98810422,
+    "expires_at": "2027-01-20T18:44:59Z",
+    "created_at": "2026-12-21T18:45:05Z"
+   }
   },
   {
    "id": 50872036143,
@@ -552,73 +590,7 @@
     "expires_at": "2027-01-20T17:56:12Z",
     "created_at": "2026-12-21T17:56:17Z"
    }
-  },
-  {
-   "id": 50863155900,
-   "run_number": 906,
-   "head_branch": "team/npc",
-   "head_sha": "e28cdc90d46b9ad54e6b88da6e7e70a8c635f3e7",
-   "display_title": "Paketübergabe und Umwege bei blockierten Zielen",
-   "created_at": "2026-12-21T17:54:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.501",
-   "combined": true,
-   "file": {
-    "id": 17463788361,
-    "size_in_bytes": 95635686,
-    "expires_at": "2027-01-20T17:56:07Z",
-    "created_at": "2026-12-21T17:56:13Z"
-   }
-  },
-  {
-   "id": 50863155900,
-   "run_number": 906,
-   "head_branch": "team/npc",
-   "head_sha": "e28cdc90d46b9ad54e6b88da6e7e70a8c635f3e7",
-   "display_title": "Paketübergabe und Umwege bei blockierten Zielen",
-   "created_at": "2026-12-21T17:54:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.501",
-   "combined": false,
-   "file": {
-    "id": 17465077528,
-    "size_in_bytes": 95634942,
-    "expires_at": "2027-01-20T17:55:49Z",
-    "created_at": "2026-12-21T17:55:55Z"
-   }
-  },
-  {
-   "id": 50863143644,
-   "run_number": 905,
-   "head_branch": "team/npc",
-   "head_sha": "e28cdc90d46b9ad54e6b88da6e7e70a8c635f3e7",
-   "display_title": "Lieferpaket in Blender, Übergabe und sichere Wege bei blockierten Zielen",
-   "created_at": "2026-12-21T17:54:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.500",
-   "combined": true,
-   "file": {
-    "id": 17464842743,
-    "size_in_bytes": 95635686,
-    "expires_at": "2027-01-20T17:56:03Z",
-    "created_at": "2026-12-21T17:56:08Z"
-   }
   }
  ],
- "at": 1797878656902
+ "at": 1797878715572
 }
