@@ -10,7 +10,8 @@ var old=Node3D.new()
 var bar=Node3D.new()
 var units=[]
 var pastry=[]
-var recipe_mask=-1
+var case_key=[]
+const Menu=preload("res://laden/speisekarte.gd")
 
 func build(city):
 	city.add_child(lift)
@@ -95,7 +96,9 @@ func build(city):
 					plate.position=Vector3((k%2)*.324-.162,.068+.33*int(k/2),.023)
 					var label=city.signpost("",plate.position.x,plate.position.y-.029,.313,.021)
 					label.reparent(n,false)
-					g.box(Vector3(plate.position.x,plate.position.y-.029,.308),Vector3(.299,.05,.007),DARK)
+					var tag=preload("res://laden/blender/Tortenpreis.scn").instantiate()
+					n.add_child(tag)
+					tag.position=Vector3(plate.position.x,plate.position.y-.029,.308)
 					pastry.append([plate,label])
 		g.finish()
 
@@ -110,25 +113,28 @@ func refresh(s):
 	old.visible=!(fit&1)
 	bar.visible=!old.visible
 	for j in units.size(): units[j].visible=bool(fit&(1<<j))
-	var recipes=s.get("winter",{}).get("recipes",0)&28
-	if recipe_mask!=recipes:
-		recipe_mask=recipes
-		stock_case()
+	var unlocked=[]
+	for id in [2,3,4,11,13]:
+		if Menu.Specials.available(s,id): unlocked.append([id,Menu.special_price(s,id)])
+	var shift=floori(s.time/12.)%unlocked.size() if unlocked.size()>pastry.size() else 0
+	if case_key!=[unlocked,shift]:
+		case_key=[unlocked,shift]
+		stock_case(unlocked,shift)
 	animate(s)
 
-func stock_case():
-	var unlocked=[]
-	for id in [2,3,4]:
-		if recipe_mask&(1<<id): unlocked.append(id)
+func stock_case(unlocked,shift):
 	for k in pastry.size():
 		var plate=pastry[k][0]
 		var label=pastry[k][1]
-		for child in plate.get_children(): child.queue_free()
+		for child in plate.get_children():
+			child.hide()
+			child.queue_free()
 		label.text="Rezept fehlt"
 		if unlocked.is_empty(): continue
-		var id=unlocked[k%unlocked.size()]
+		var entry=unlocked[(k+shift)%unlocked.size()]
+		var id=entry[0]
 		var dish=preload("res://spielsystem/winter.gd").MENU[id]
-		label.text="%s  %d €"%[dish[0],dish[3]]
+		Menu.fit(label,"%s  %d €"%[dish[0],entry[1]],.279,.021)
 		var cake=preload("res://produkte/spezial.gd").make(id)
 		cake.scale=Vector3.ONE*1.24
 		plate.add_child(cake)
