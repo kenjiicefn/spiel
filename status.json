@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50746720092,
+   "run_number": 717,
+   "head_branch": "team/kern",
+   "head_sha": "62324289126daa80448351a4e22d7cb60778cd64",
+   "display_title": "0.10 · Spielstände absichern, F3-Leistungsanzeige und Marktanimation",
+   "created_at": "2026-12-21T06:54:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50746718069,
+   "run_number": 716,
+   "head_branch": "team/kern",
+   "head_sha": "62324289126daa80448351a4e22d7cb60778cd64",
+   "display_title": "0.10 · Spielstände absichern, F3-Leistungsanzeige und Marktanimation",
+   "created_at": "2026-12-21T06:54:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50691004481,
    "run_number": 715,
    "head_branch": "cafe-weiterentwicklung",
@@ -675,5 +703,5 @@
    }
   }
  ],
- "at": 1797820198617
+ "at": 1797836075908
 }
