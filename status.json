@@ -12,12 +12,20 @@
    "head_sha": "48825c8c3c273b91b8b493b6f7c759a1bd0d0f7d",
    "display_title": "Merge pull request #249 from kenjiicefn/team/laden",
    "created_at": "2026-12-21T18:31:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.509",
+   "combined": true,
+   "file": {
+    "id": 17467932487,
+    "size_in_bytes": 96997054,
+    "expires_at": "2027-01-20T18:32:05Z",
+    "created_at": "2026-12-21T18:32:10Z"
+   }
   },
   {
    "id": 50864265060,
@@ -620,5 +628,5 @@
    }
   }
  ],
- "at": 1797877870898
+ "at": 1797877946685
 }
