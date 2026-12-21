@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50794834465,
+   "run_number": 766,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "392fc29b6d591f914eca4a3903b1259afa4e919a",
+   "display_title": "Merge pull request #202 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T11:54:04Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50794573097,
    "run_number": 765,
    "head_branch": "team/kern",
    "head_sha": "226df3b2032ac9162a8ca9b4e64821601623b359",
    "display_title": "Koop · gleichzeitiges Verlassen mit fünf Gästen ohne Kanal-0-Fehler",
    "created_at": "2026-12-21T11:52:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.360",
+   "combined": true,
+   "file": {
+    "id": 17435595220,
+    "size_in_bytes": 77601911,
+    "expires_at": "2027-01-20T11:53:46Z",
+    "created_at": "2026-12-21T11:53:52Z"
+   }
+  },
+  {
+   "id": 50794573097,
+   "run_number": 765,
+   "head_branch": "team/kern",
+   "head_sha": "226df3b2032ac9162a8ca9b4e64821601623b359",
+   "display_title": "Koop · gleichzeitiges Verlassen mit fünf Gästen ohne Kanal-0-Fehler",
+   "created_at": "2026-12-21T11:52:26Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.360",
+   "combined": false,
+   "file": {
+    "id": 17434413059,
+    "size_in_bytes": 77601467,
+    "expires_at": "2027-01-20T11:53:08Z",
+    "created_at": "2026-12-21T11:53:13Z"
+   }
   },
   {
    "id": 50794564874,
@@ -47,12 +91,20 @@
    "head_sha": "226df3b2032ac9162a8ca9b4e64821601623b359",
    "display_title": "LAN-Ausstieg bei sechs Spielern ohne ENet-Weiterleitung zwischen Gästen",
    "created_at": "2026-12-21T11:52:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.359",
+   "combined": true,
+   "file": {
+    "id": 17435251197,
+    "size_in_bytes": 77601910,
+    "expires_at": "2027-01-20T11:53:43Z",
+    "created_at": "2026-12-21T11:53:49Z"
+   }
   },
   {
    "id": 50793894449,
@@ -727,51 +779,7 @@
     "expires_at": "2027-01-20T10:52:30Z",
     "created_at": "2026-12-21T10:52:34Z"
    }
-  },
-  {
-   "id": 50784158607,
-   "run_number": 744,
-   "head_branch": "team/produkte",
-   "head_sha": "a6cd84496df568ae9fca2a6f1e7bcb41b995445c",
-   "display_title": "Blender · Siebträger, Mühlen, Porzellan und Milchbar",
-   "created_at": "2026-12-21T10:50:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.339",
-   "combined": true,
-   "file": {
-    "id": 17430722413,
-    "size_in_bytes": 73167780,
-    "expires_at": "2027-01-20T10:51:35Z",
-    "created_at": "2026-12-21T10:51:40Z"
-   }
-  },
-  {
-   "id": 50784158607,
-   "run_number": 744,
-   "head_branch": "team/produkte",
-   "head_sha": "a6cd84496df568ae9fca2a6f1e7bcb41b995445c",
-   "display_title": "Blender · Siebträger, Mühlen, Porzellan und Milchbar",
-   "created_at": "2026-12-21T10:50:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.339",
-   "combined": false,
-   "file": {
-    "id": 17430791114,
-    "size_in_bytes": 73167333,
-    "expires_at": "2027-01-20T10:51:20Z",
-    "created_at": "2026-12-21T10:51:25Z"
-   }
   }
  ],
- "at": 1797853967486
+ "at": 1797854046497
 }
