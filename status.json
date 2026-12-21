@@ -33,12 +33,42 @@
    "head_sha": "54f2509006d1c6abc461443890165afa24f8ee1e",
    "display_title": "Obst nach Einkaufstag verbrauchen und mit Kühlschrank länger lagern",
    "created_at": "2026-12-21T13:40:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.440",
+   "combined": true,
+   "file": {
+    "id": 17443028367,
+    "size_in_bytes": 86854966,
+    "expires_at": "2027-01-20T13:41:16Z",
+    "created_at": "2026-12-21T13:41:20Z"
+   }
+  },
+  {
+   "id": 50813347052,
+   "run_number": 845,
+   "head_branch": "team/spielsystem",
+   "head_sha": "54f2509006d1c6abc461443890165afa24f8ee1e",
+   "display_title": "Obst nach Einkaufstag verbrauchen und mit Kühlschrank länger lagern",
+   "created_at": "2026-12-21T13:40:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.440",
+   "combined": false,
+   "file": {
+    "id": 17441904681,
+    "size_in_bytes": 86853910,
+    "expires_at": "2027-01-20T13:41:04Z",
+    "created_at": "2026-12-21T13:41:09Z"
+   }
   },
   {
    "id": 50813338262,
@@ -149,12 +179,20 @@
    "head_sha": "4f4d73b7ff6fe54a3620559b52ceb40ca7464902",
    "display_title": "Spezialitäten in der Obstkarte, Bonpreise und stabile 3D-Vorschau",
    "created_at": "2026-12-21T13:39:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.436",
+   "combined": true,
+   "file": {
+    "id": 17443392171,
+    "size_in_bytes": 86853617,
+    "expires_at": "2027-01-20T13:41:04Z",
+    "created_at": "2026-12-21T13:41:10Z"
+   }
   },
   {
    "id": 50812951567,
@@ -771,5 +809,5 @@
    }
   }
  ],
- "at": 1797860459292
+ "at": 1797860486481
 }
