@@ -12,12 +12,20 @@
    "head_sha": "ea50637384fc892237f232525435abed16e6bfcd",
    "display_title": "Merge pull request #253 from kenjiicefn/team/interface",
    "created_at": "2026-12-21T18:48:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.525",
+   "combined": true,
+   "file": {
+    "id": 17468792699,
+    "size_in_bytes": 98811340,
+    "expires_at": "2027-01-20T18:49:38Z",
+    "created_at": "2026-12-21T18:49:43Z"
+   }
   },
   {
    "id": 50873209152,
@@ -562,5 +570,5 @@
    }
   }
  ],
- "at": 1797878923117
+ "at": 1797879001942
 }
