@@ -7,6 +7,19 @@ var eyebrows=[]
 # Blender/Kiezkaffee, 33e96d0. Shared geometry, per-person shader state.
 const CAST=["Benno","Frida","Cem","Yara","Hannes","Malin","Ravi","Ida","Theo","Esra","Anton","Vera","Mika","Noa","Sam","Jule","Fahrer","Spielerin","Spieler"]
 static var library={}
+static var paints={}
+
+# Hair, brows and clothes use a fixed Blender palette. Player customization
+# duplicates its own overrides before recolouring them.
+static func paint_for(tone):
+	if !paints.has(tone):
+		var paint=StandardMaterial3D.new()
+		paint.albedo_color=tone
+		paint.roughness=.77
+		paint.cull_mode=BaseMaterial3D.CULL_DISABLED
+		paints[tone]=paint
+	return paints[tone]
+
 var shadow
 
 func build(i,role=-1):
@@ -27,11 +40,10 @@ func build(i,role=-1):
 		add_child(part)
 		if part.name=="Body": part.material_override=fabric
 		elif part.name in ["Hair","Brow0","Brow1","Cloth"]:
-			var paint=StandardMaterial3D.new()
-			paint.albedo_color=palette[1 if part.name=="Cloth" else 4]
-			paint.roughness=.77
-			paint.cull_mode=BaseMaterial3D.CULL_DISABLED
-			part.material_override=paint
+			part.material_override=paint_for(palette[1 if part.name=="Cloth" else 4])
+			if part.name in ["Brow0","Brow1"]:
+				part.visibility_range_end=9.
+				part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	model.free()
 	eyebrows=[get_node("Brow0"),get_node("Brow1")]
 	phase=i*1.72
@@ -43,6 +55,17 @@ func build(i,role=-1):
 var previous_ground=Vector2.INF
 var heading=0.
 var cadence=0.
+var last_height=INF
+var ground_height=0.
+var previous_stride=Vector2.INF
+var previous_reaction=-1.
+
+# Never accumulate animation offsets if a route only updates X and Z.
+func height_pose(bounce):
+	if position.y!=last_height: ground_height=position.y
+	position.y=ground_height-seated*(.855*scale.y-.562)+bounce
+	last_height=position.y
+
 func walk(dt, speed):
 	var ground=Vector2(position.x,position.z)
 	var distance=ground.distance_to(previous_ground)
@@ -66,9 +89,12 @@ func walk(dt, speed):
 	# One cycle is two steps. The planted foot moves opposite to travel.
 	var length=1.28*scale.y*clampf(.36+.38*rate,.45,1.14)
 	phase=fposmod(phase+TAU*minf(travel/length,dt*1.72),TAU)
-	fabric.set_shader_parameter("stride", Vector2(sin(phase), cos(phase))*motion)
-	position.y+=.004+.014*motion*pow(sin(phase),2)
-	rotation.z=.013*motion*cos(phase)
+	var stride=Vector2(sin(phase),cos(phase))*motion if motion>0. else Vector2.ZERO
+	if previous_stride!=stride:
+		fabric.set_shader_parameter("stride",stride)
+		previous_stride=stride
+	height_pose(.004+.014*stride.x*sin(phase))
+	rotation.z=.013*stride.y
 	rotation.x=-.018*motion
 
 func sit(amount):
@@ -78,7 +104,7 @@ func sit(amount):
 		seated = amount
 		fabric.set_shader_parameter("seated", seated)
 		shadow.visible = seated < 0.1
-	position.y -= seated * (0.855 * scale.y - 0.562)
+	height_pose(0.)
 
 const Lounge=preload("res://spielsystem/lounge.gd")
 var bite
@@ -93,8 +119,10 @@ func interact(s,i,guests):
 	if incident.size()==2 and !guest.is_empty() and guest[1]==incident[0] and s.get("disturbed",{}).get(incident[0],-1.)==guest[0]:
 		var remaining=incident[1]-s.time
 		reaction=smoothstep(0.,.35,remaining)*smoothstep(0.,.23,3.5-remaining)
-	for brow in eyebrows:
-		brow.rotation.z=signf(brow.position.x)*reaction*.39
+	if previous_reaction!=reaction:
+		for brow in eyebrows:
+			brow.rotation.z=signf(brow.position.x)*reaction*.39
+		previous_reaction=reaction
 	if reaction>0:
 		# Pause the meal, lean back and raise a palm towards the table.
 		var beat=sin((incident[1]-s.time)*6.)
