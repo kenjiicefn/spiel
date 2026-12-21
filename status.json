@@ -33,7 +33,7 @@
    "head_sha": "7909982386d2640dfce9f95a910028ba6443360e",
    "display_title": "Merge pull request #234 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T13:51:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +47,42 @@
    "head_sha": "b3323a79f0adee9e31e92f15f2ad82a3b7c955ad",
    "display_title": "Merge pull request #233 from kenjiicefn/team/npc",
    "created_at": "2026-12-21T13:50:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.456",
+   "combined": true,
+   "file": {
+    "id": 17442668719,
+    "size_in_bytes": 88391097,
+    "expires_at": "2027-01-20T13:51:45Z",
+    "created_at": "2026-12-21T13:51:50Z"
+   }
+  },
+  {
+   "id": 50815109564,
+   "run_number": 861,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b3323a79f0adee9e31e92f15f2ad82a3b7c955ad",
+   "display_title": "Merge pull request #233 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T13:50:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.456",
+   "combined": false,
+   "file": {
+    "id": 17443582310,
+    "size_in_bytes": 88384220,
+    "expires_at": "2027-01-20T13:50:50Z",
+    "created_at": "2026-12-21T13:50:54Z"
+   }
   },
   {
    "id": 50815091305,
@@ -771,29 +801,7 @@
     "expires_at": "2027-01-20T13:38:45Z",
     "created_at": "2026-12-21T13:38:50Z"
    }
-  },
-  {
-   "id": 50812944272,
-   "run_number": 839,
-   "head_branch": "team/ausbau",
-   "head_sha": "2f2cf9ed9a24ce2b6d5e5ef9239d20fe0a72f8f7",
-   "display_title": "Galerie mit Blender-Servierbrett, Obstteller und begrenzter Armreichw…",
-   "created_at": "2026-12-21T13:37:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.434",
-   "combined": true,
-   "file": {
-    "id": 17443620183,
-    "size_in_bytes": 86853563,
-    "expires_at": "2027-01-20T13:39:01Z",
-    "created_at": "2026-12-21T13:39:06Z"
-   }
   }
  ],
- "at": 1797861114548
+ "at": 1797861135962
 }
