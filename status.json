@@ -61,8 +61,8 @@
    "head_sha": "d47244b7d3d9431bd01db549402e53fe318d4984",
    "display_title": "Merge pull request #241 from kenjiicefn/team/stadt",
    "created_at": "2026-12-21T16:14:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -103,8 +103,8 @@
    "head_sha": "beda19f1ffd7358cf07add3915a6f409eaab4358",
    "display_title": "Merge pull request #238 from kenjiicefn/team/interface",
    "created_at": "2026-12-21T16:13:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -667,5 +667,5 @@
    }
   }
  ],
- "at": 1797869743617
+ "at": 1797869758545
 }
