@@ -178,6 +178,15 @@ func guest_card(s,index):
 func shift_goal(s):
 	return Goal.summary(s)
 
+# Only the primary dish gets a fresh side. Pay the bonus on a completed
+# sale, so a failed handover or an abandoned order never consumes produce.
+const FRUIT_FOR={2:0,10:0,12:1,16:1,5:2,11:2}
+func fresh_side(s,item):
+	var fruit=FRUIT_FOR.get(item,-1)
+	if fruit<0 or s.get("fruit",[0,0,0])[fruit]<=0: return -1
+	s.fruit[fruit]-=1
+	return fruit
+
 func sell(s, auto, card=false, kiosk=false):
 	var g = game.get_ref()
 	if !s.open or s.time<s.arrive: return "Der nächste Gast kommt gleich"
@@ -203,6 +212,10 @@ func sell(s, auto, card=false, kiosk=false):
 			amount += 2
 	var xp_bonus=Goal.record(s,items,!auto and !kiosk,s.quality-previous_quality)
 	var result="   ·   Ziel erreicht +%d XP"%xp_bonus if xp_bonus else ""
+	var side=fresh_side(s,items[0])
+	if side>=0:
+		amount+=3
+		result+="   ·   "+["Apfel","Orange","Birne"][side]+" inklusive (+3 €)"
 	Service.review(s,s.quality>previous_quality)
 	amount-=M.sale(s,items[0],amount)
 	var station=g.Lounge.active(s)
@@ -220,6 +233,11 @@ func sell(s, auto, card=false, kiosk=false):
 		g.guests.record(s,w,origin,items[1])
 	else:
 		g.guests.record(s,w,origin)
+	var visit=s.visits[(s.sold+s.get("lost",0)-1)%12]
+	if !visit.is_empty() and visit[1]>=0:
+		if !s.has("fruit_sides"): s.fruit_sides={}
+		if side<0: s.fruit_sides.erase(visit[1])
+		else: s.fruit_sides[visit[1]]=[visit[0],side]
 	s.daily += 1
 	s.last = s.time
 	if next_item>=0:

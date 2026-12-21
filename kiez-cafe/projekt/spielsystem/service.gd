@@ -9,6 +9,7 @@ const LIFE = 180.0
 
 const Management=preload("res://spielsystem/management.gd")
 static func init(s):
+	if !s.has("fruit"): s.fruit=[0,0,0]
 	Management.init(s)
 	preload("res://spielsystem/viertel.gd").init(s)
 	preload("res://spielsystem/winter.gd").init(s)
@@ -110,6 +111,7 @@ static func admin_base(g):
 	g.shot=true
 	g.start(false)
 	var s=g.state
+	s.fruit=[50,50,50]
 	s.money=100000
 	s.day=100
 	s.xp_credit=Progress.threshold(100)
