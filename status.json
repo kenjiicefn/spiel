@@ -33,7 +33,7 @@
    "head_sha": "286daac7caf5d62831974972cbe3f8fea7eacd53",
    "display_title": "Merge pull request #232 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T13:49:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +61,20 @@
    "head_sha": "f781f9e9aff39e76759736809df3e78976ea5285",
    "display_title": "Stabile Sitzhöhe und weniger Material- und Animationsarbeit bei Figuren",
    "created_at": "2026-12-21T13:48:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.451",
+   "combined": true,
+   "file": {
+    "id": 17444385255,
+    "size_in_bytes": 88384665,
+    "expires_at": "2027-01-20T13:49:02Z",
+    "created_at": "2026-12-21T13:49:06Z"
+   }
   },
   {
    "id": 50814569046,
@@ -763,51 +771,7 @@
     "expires_at": "2027-01-20T13:37:06Z",
     "created_at": "2026-12-21T13:37:10Z"
    }
-  },
-  {
-   "id": 50812611468,
-   "run_number": 835,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "43bb7c8bc6e5c2575cfcf3fc5ecdf8d9261ebd52",
-   "display_title": "Merge pull request #225 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T13:36:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.430",
-   "combined": true,
-   "file": {
-    "id": 17442862815,
-    "size_in_bytes": 86681373,
-    "expires_at": "2027-01-20T13:37:04Z",
-    "created_at": "2026-12-21T13:37:09Z"
-   }
-  },
-  {
-   "id": 50812611468,
-   "run_number": 835,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "43bb7c8bc6e5c2575cfcf3fc5ecdf8d9261ebd52",
-   "display_title": "Merge pull request #225 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T13:36:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.430",
-   "combined": false,
-   "file": {
-    "id": 17443525655,
-    "size_in_bytes": 86680730,
-    "expires_at": "2027-01-20T13:37:06Z",
-    "created_at": "2026-12-21T13:37:12Z"
-   }
   }
  ],
- "at": 1797860948720
+ "at": 1797860963394
 }
