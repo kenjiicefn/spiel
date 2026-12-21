@@ -53,17 +53,22 @@ func build(city):
 	var slope=Vector3(-atan2(5.,TOP-BOTTOM),0,0)
 	var length=Vector2(TOP-BOTTOM,5.).length()+.09
 	a.box(Vector3(7.05,-2.77,(TOP+BOTTOM)/2.),Vector3(2.11,.16,length),WOOD,slope)
-	a.box(Vector3(7.05,.10,(TOP+BOTTOM)/2.),Vector3(2.11,.15,length),"ece0cb",slope)
+	# At the office edge (z=-9.95) even the upper face stays below y=0.
+	var soffit=preload("res://ausbau/kuechentechnik/Untersicht.scn").instantiate()
+	city.add_child(soffit)
+	soffit.position=Vector3(7.05,-.36,(TOP+BOTTOM)/2.)
+	soffit.rotation=slope
 	for i in RISERS:
 		var y=-5.*(i+1)/RISERS
 		var z=TOP-(i+.5)*.27
 		a.box(Vector3(7.05,y-.092,z),Vector3(2.08,.184,.274),WOOD)
 		a.box(Vector3(7.05,y+.002,z+.107),Vector3(1.95,.007,.023),BRASS)
 		for x in [6.04,8.06]:
-			a.box(Vector3(x,y+1.18,z),Vector3(.09,2.97,.275),GREEN)
+			var height=minf(2.97,-y+.29) if z-.138<=-9.95 else 2.97
+			a.box(Vector3(x,y-.305+height*.5,z),Vector3(.09,height,.275),GREEN)
 			if i%4==0: a.box(Vector3(x,y+.24,z),Vector3(.115,.046,.16),"ffdb96",Vector3.ZERO,true)
-	a.box(Vector3(7.05,-2.4,BOTTOM),Vector3(2.12,.24,.14),"ece0cb")
-	a.box(Vector3(7.05,2.59,TOP),Vector3(2.12,.19,.14),"ece0cb")
+	a.box(Vector3(7.05,-2.62,BOTTOM),Vector3(2.12,.58,.14),"ece0cb")
+	a.box(Vector3(7.05,2.38,TOP),Vector3(2.12,.54,.14),"ece0cb")
 	for i in 5: lamp(3.4,6.99-i*1.25,2.9-i*1.89,1.3,4.)
 	a.box(Vector3(7.825,-5.08,-15.08),Vector3(3.65,.16,1.94),WOOD)
 	a.box(Vector3(7.825,-2.36,-15.08),Vector3(3.65,.12,1.94),GREEN)

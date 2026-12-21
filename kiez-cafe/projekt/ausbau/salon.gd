@@ -42,6 +42,8 @@ var high_racks=[]
 var trays=[]
 var cartons=[]
 var labels=[]
+var headers=[]
+var top_labels=[]
 var top_stock=[]
 var pallet_stock=[]
 var previous_time=-1.
@@ -88,7 +90,9 @@ func build(wing,city):
 				var origin=p+Vector3.UP*(.16+.69*level)
 				var tag=city.signpost(("A" if side<0 else "B")+str(col+1)+" · 0"+str(level+1),origin.x-side*.46,origin.y+.011,origin.z,.048,-side*PI/2)
 				tag.reparent(store_extension,false)
-				labels.append([tag,level+(4 if side>0 else 0)])
+				labels.append([tag,level+(4 if side>0 else 0),col])
+				if col==1 and level==3:
+					headers.append(rack_label(city,store_extension,side,origin.z,2.77,.061))
 				for i in 2:
 					var v=origin+Vector3(0,.29,.315-i*.63)
 					var box=Node3D.new()
@@ -113,8 +117,7 @@ func build(wing,city):
 		for side in [-1,1]:
 			var x=3+side*2.38
 			mount(frame,"Aufsatz",Vector3(x,0,z))
-			var tag=city.signpost("XL  /  "+str([450,650,900][level]),x-side*.46,3.1,z,.063,-side*PI/2)
-			tag.reparent(frame,false)
+			top_labels.append([rack_label(city,frame,side,z,3.261,.045),level,4 if side>0 else 0])
 			for k in 4:
 				var case_node=Node3D.new()
 				frame.add_child(case_node)
@@ -164,23 +167,17 @@ func build(wing,city):
 		a.shape("pot",foot+Vector3.UP*.55,Vector3(.394,.178,.234),INK)
 		a.ball(foot+Vector3.UP*.466,Vector3(.316,.041,.312),"ffdfa1",true)
 		for y in [1.32,1.83,2.34]:
-			a.box(Vector3(x,y,-13.6),Vector3(3.64,.077,.467),WOOD)
-			for k in 21:
-				var h=.23+.019*((k*7+int(y*20))%9)
-				var book=Vector3(x+side*(k*.113-1.6),y+.041+h*.5,-13.565)
-				a.box(book,Vector3(.102,h,.286),["8d4030","284a45","b38354","315265"][(k+int(10*y))%4])
-				a.box(book+Vector3(0,h*.24,.145),Vector3(.082,.011,.007),GOLD)
+			var shelf=preload("res://ausbau/kuechentechnik/Buecherbord.scn").instantiate()
+			room.add_child(shelf)
+			shelf.position=Vector3(x,y,-13.6)
 		for dx in [-1.7,1.7]:
 			a.box(Vector3(x+dx,.37,-12),Vector3(.082,.74,.78),INK)
 		for j in [-1,1]:
 			var seat=Vector3(x+j*.93,0,-11.19)
-			var fabric="8d4030" if side<0 else "336258"
-			a.shape("tube",seat+Vector3.UP*.128,Vector3(.56,.176,.56),INK)
-			a.box(seat+Vector3.UP*.39,Vector3(.797,.27,.68),fabric)
-			a.box(seat+Vector3(0,.76,.319),Vector3(.8,.802,.158),fabric,Vector3(.13,0,0))
-			for d in [-1,1]:
-				a.box(seat+Vector3(.37*d,.539,0),Vector3(.11,.38,.72),fabric)
-				a.box(seat+Vector3(.37*d,.744,0),Vector3(.113,.041,.726),WOOD)
+			var design=preload("res://ausbau/kuechentechnik/SesselRost.scn") if side<0 else preload("res://ausbau/kuechentechnik/SesselMoos.scn")
+			var chair=design.instantiate()
+			room.add_child(chair)
+			chair.position=seat
 			if j==side:
 				var reader=actor(seat.x,seat.z,4 if side<0 else 7,PI)
 				reader.sit(1.)
@@ -280,6 +277,19 @@ func build(wing,city):
 		apron.finish()
 		guests.append(actor(x,-7.87,10+i,0.))
 
+func rack_label(city,parent,side,z,y,size):
+	var panel=preload("res://ausbau/kuechentechnik/Fachleiste.scn").instantiate()
+	parent.add_child(panel)
+	panel.position=Vector3(3+side*1.9,y,z)
+	panel.rotation.y=-side*PI/2
+	var tag=city.signpost("",panel.position.x-side*.022,y,z,size,panel.rotation.y)
+	tag.reparent(parent,false)
+	return tag
+
+static func local_count(total,section):
+	var edges=[0,100,200,300,450,650,900]
+	return clampi(total-edges[section],0,edges[section+1]-edges[section])
+
 func refresh(s):
 	var w=s.get("winter",{})
 	var fit=w.get("fit",0)
@@ -292,9 +302,19 @@ func refresh(s):
 			entry[0].visible=Supply.count(s,entry[1])>=120
 		for entry in top_stock:
 			entry[0].visible=Supply.count(s,entry[1])>entry[2]
+		for header in headers:
+			var title="Kapazität je Zutat   ·   %d"%Supply.capacity(s)
+			if header.text!=title: header.text=title
+		for entry in top_labels:
+			var values=[]
+			for k in 4:
+				var id=entry[2]+k
+				values.append(Supply.ING[id].left(2)+" "+str(local_count(Supply.count(s,id),3+entry[1])))
+			var line=" · ".join(values)
+			if entry[0].text!=line: entry[0].text=line
 		for entry in labels:
 			var id=entry[1]
-			var title="%s  %d / %d"%[Supply.ING[id],Supply.count(s,id),Supply.capacity(s)]
+			var title="%s · Fach %d · %d"%[Supply.ING[id],entry[2]+1,local_count(Supply.count(s,id),entry[2])]
 			if entry[0].text!=title: entry[0].text=title
 	racks.position.z=-10. if store_extension.visible else 0.
 	room.visible=bool(fit&32)
@@ -406,6 +426,7 @@ func seat_path(p,seat):
 	if absf(p.y+9.5)<.33 and absf(x)>1.47: return false
 	if p.y< -9.19 and absf(x)<.36: return false
 	var row=absf(x)-3.
+	if p.y< -13.18 and absf(row)<2.01: return false
 	if absf(p.y+12.)<.63 and absf(row)<2.06: return false
 	if absf(p.y+11.16)<.56:
 		for offset in [-.93,.93]:

@@ -219,6 +219,7 @@ static func extent_for(type,turn):
 	var half=Vector2(.42,.42)
 	match type:
 		6: return span(turn)
+		9: half=Vector2(.58,.34)
 		15: half=Vector2(.88,.52)
 		16: half=Vector2(1.19,.9)
 		17: half=Vector2(.49,.49)
@@ -608,19 +609,12 @@ func handle(g,e):
 var last_extra=""
 func complete_showroom(s):
 	if s.get("showroom_complete",false): return
-	# Two short workshop islands keep the gallery landing and centre aisle free.
-	for kind in range(26,32):
-		if count(s,kind)>0: continue
-		var point2=Vector2([95.5,97.3,99.1,103.3,105.1,106.9][kind-26],.42)
-		s.extra.append([kind,point2,0,-1])
+	# Only real placements occupy a slot. The catalogue already unlocks
+	# every variant by rank. Never synthesize unplaced purchases.
 	Plan.install_kitchen(s)
 	s.crew.fill(1)
 	s.cleaner=3
 	s.pricing=2
-	for type in range(7+Studio.ITEMS.size()):
-		var maximum=limit(s)
-		for index in range(count(s,type),maximum):
-			s.extra.append([type,null,0,11+index if type==6 else -1])
 	s.showroom_complete=true
 
 func sync_extra(g,force=false):
