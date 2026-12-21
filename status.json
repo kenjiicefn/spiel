@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50812506012,
+   "run_number": 834,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "eb55a404d4b721727a56fcef1091a113753c408d",
+   "display_title": "Merge pull request #224 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T13:35:27Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50812461988,
+   "run_number": 833,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "6f12efaf110b4c5ee6500715ed4726e2f09704ad",
+   "display_title": "Merge pull request #223 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T13:35:14Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50812369888,
    "run_number": 832,
    "head_branch": "team/kern",
@@ -105,12 +133,20 @@
    "head_sha": "e0e3cf9ba970258a2a716d43b9700e611a3a1a6b",
    "display_title": "Frische Beilagen für 15 Spezialitäten an allen drei Kassen",
    "created_at": "2026-12-21T13:33:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.424",
+   "combined": true,
+   "file": {
+    "id": 17442492115,
+    "size_in_bytes": 86681179,
+    "expires_at": "2027-01-20T13:35:12Z",
+    "created_at": "2026-12-21T13:35:17Z"
+   }
   },
   {
    "id": 50812071998,
@@ -769,51 +805,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50808862668,
-   "run_number": 808,
-   "head_branch": "team/interface",
-   "head_sha": "c9267917102b276bd870324a0532641c39101a10",
-   "display_title": "Farben im Warenkorb und Inventar sowie Tagesrabatte ausweisen",
-   "created_at": "2026-12-21T13:15:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.403",
-   "combined": true,
-   "file": {
-    "id": 17439719899,
-    "size_in_bytes": 83796093,
-    "expires_at": "2027-01-20T13:16:40Z",
-    "created_at": "2026-12-21T13:16:45Z"
-   }
-  },
-  {
-   "id": 50808862668,
-   "run_number": 808,
-   "head_branch": "team/interface",
-   "head_sha": "c9267917102b276bd870324a0532641c39101a10",
-   "display_title": "Farben im Warenkorb und Inventar sowie Tagesrabatte ausweisen",
-   "created_at": "2026-12-21T13:15:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.403",
-   "combined": false,
-   "file": {
-    "id": 17441511650,
-    "size_in_bytes": 83721492,
-    "expires_at": "2027-01-20T13:16:16Z",
-    "created_at": "2026-12-21T13:16:22Z"
-   }
   }
  ],
- "at": 1797860114072
+ "at": 1797860130831
 }
