@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50801623231,
+   "run_number": 769,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a7c7f0162abff665c12a7280da0c2a3517de8fa8",
+   "display_title": "Merge pull request #203 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-21T12:33:57Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50801317618,
    "run_number": 768,
    "head_branch": "team/produkte",
    "head_sha": "12ec7f3bb8501dc46797c9df6d5f33d4d692ef62",
    "display_title": "Blender · Kontaktgrill, Toast, Tiefkühlauszug und Möbelgerät mit Statusanzeige",
    "created_at": "2026-12-21T12:32:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.363",
+   "combined": true,
+   "file": {
+    "id": 17437721688,
+    "size_in_bytes": 79763414,
+    "expires_at": "2027-01-20T12:33:36Z",
+    "created_at": "2026-12-21T12:33:42Z"
+   }
+  },
+  {
+   "id": 50801317618,
+   "run_number": 768,
+   "head_branch": "team/produkte",
+   "head_sha": "12ec7f3bb8501dc46797c9df6d5f33d4d692ef62",
+   "display_title": "Blender · Kontaktgrill, Toast, Tiefkühlauszug und Möbelgerät mit Statusanzeige",
+   "created_at": "2026-12-21T12:32:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.363",
+   "combined": false,
+   "file": {
+    "id": 17437123408,
+    "size_in_bytes": 79762965,
+    "expires_at": "2027-01-20T12:33:10Z",
+    "created_at": "2026-12-21T12:33:16Z"
+   }
   },
   {
    "id": 50801309412,
@@ -713,29 +757,7 @@
     "expires_at": "2027-01-20T10:52:46Z",
     "created_at": "2026-12-21T10:52:50Z"
    }
-  },
-  {
-   "id": 50784447055,
-   "run_number": 748,
-   "head_branch": "team/ausbau",
-   "head_sha": "b375bb89328dc5e83ab9425dd13953847adb6050",
-   "display_title": "Speichertest ausbau/anbau mit gültigem Slot und Prüfung der Obergrenze",
-   "created_at": "2026-12-21T10:52:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.343",
-   "combined": true,
-   "file": {
-    "id": 17431325431,
-    "size_in_bytes": 73167779,
-    "expires_at": "2027-01-20T10:53:25Z",
-    "created_at": "2026-12-21T10:53:30Z"
-   }
   }
  ],
- "at": 1797856406000
+ "at": 1797856441282
 }
