@@ -33,12 +33,42 @@
    "head_sha": "9582528e7453f09b7e315fefb44fda43434dae93",
    "display_title": "Gäste essen passende Bissen aus Blender",
    "created_at": "2026-12-21T14:43:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.482",
+   "combined": true,
+   "file": {
+    "id": 17446989224,
+    "size_in_bytes": 90255933,
+    "expires_at": "2027-01-20T14:44:10Z",
+    "created_at": "2026-12-21T14:44:15Z"
+   }
+  },
+  {
+   "id": 50825222108,
+   "run_number": 887,
+   "head_branch": "team/npc",
+   "head_sha": "9582528e7453f09b7e315fefb44fda43434dae93",
+   "display_title": "Gäste essen passende Bissen aus Blender",
+   "created_at": "2026-12-21T14:43:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.482",
+   "combined": false,
+   "file": {
+    "id": 17448223195,
+    "size_in_bytes": 88659719,
+    "expires_at": "2027-01-20T14:43:53Z",
+    "created_at": "2026-12-21T14:43:58Z"
+   }
   },
   {
    "id": 50825209184,
@@ -47,12 +77,20 @@
    "head_sha": "9582528e7453f09b7e315fefb44fda43434dae93",
    "display_title": "Trinkbewegungen an Halm und Tassenrand ausrichten, Blender-Mokkalöffe…",
    "created_at": "2026-12-21T14:43:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.481",
+   "combined": true,
+   "file": {
+    "id": 17448016605,
+    "size_in_bytes": 90255932,
+    "expires_at": "2027-01-20T14:44:06Z",
+    "created_at": "2026-12-21T14:44:10Z"
+   }
   },
   {
    "id": 50824129353,
@@ -759,5 +797,5 @@
    }
   }
  ],
- "at": 1797864215724
+ "at": 1797864272348
 }
