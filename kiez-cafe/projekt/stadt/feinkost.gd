@@ -54,6 +54,20 @@ static func build(shop):
 		var pivot=scene.transform*model.transform
 		scene.free()
 		display.multimesh.instance_count=32
+		var alternate
+		if k==3:
+			var fruit=preload("res://stadt/markt/ware7b.scn").instantiate()
+			var tray=fruit.find_children("*","MeshInstance3D",true,false)[0]
+			alternate=MultiMeshInstance3D.new()
+			alternate.multimesh=MultiMesh.new()
+			alternate.multimesh.transform_format=MultiMesh.TRANSFORM_3D
+			alternate.multimesh.mesh=tray.mesh
+			alternate.multimesh.instance_count=16
+			display.multimesh.instance_count=16
+			alternate.visibility_range_end=23.
+			alternate.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			shop.add_child(alternate)
+			fruit.free()
 		for j in 4:
 			var y=.179+j*.469
 			a.box(p+Vector3(0,y,-.021),Vector3(2.24,.07,.718),OAK)
@@ -61,7 +75,9 @@ static func build(shop):
 			a.box(p+Vector3(0,y+.397,-.282),Vector3(2.13,.027,.039),"ffefd5",Vector3.ZERO,true)
 			for i in 8:
 				var pos=p+Vector3((i-3.5)*.258,y+.035,-.146+.027*sin(j+i))
-				display.multimesh.set_instance_transform(j*8+i,Transform3D(Basis(Vector3.UP,PI+.05*sin(i)),pos)*pivot)
+				var group=alternate if k==3 and (i+j)%2 else display
+				var index=j*4+(i>>1) if k==3 else j*8+i
+				group.multimesh.set_instance_transform(index,Transform3D(Basis(Vector3.UP,PI+.05*sin(i+j)),pos)*pivot)
 		display.visibility_range_end=23.
 		display.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		shop.add_child(display)
