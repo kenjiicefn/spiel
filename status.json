@@ -33,12 +33,42 @@
    "head_sha": "6e47a775f64e6e8c3b318aa955d448f9539eb1da",
    "display_title": "Gäste essen passende Bissen aus Blender",
    "created_at": "2026-12-21T14:34:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.478",
+   "combined": true,
+   "file": {
+    "id": 17446982371,
+    "size_in_bytes": 90134983,
+    "expires_at": "2027-01-20T14:36:00Z",
+    "created_at": "2026-12-21T14:36:05Z"
+   }
+  },
+  {
+   "id": 50823657020,
+   "run_number": 883,
+   "head_branch": "team/npc",
+   "head_sha": "6e47a775f64e6e8c3b318aa955d448f9539eb1da",
+   "display_title": "Gäste essen passende Bissen aus Blender",
+   "created_at": "2026-12-21T14:34:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.478",
+   "combined": false,
+   "file": {
+    "id": 17447845787,
+    "size_in_bytes": 88535042,
+    "expires_at": "2027-01-20T14:36:00Z",
+    "created_at": "2026-12-21T14:36:05Z"
+   }
   },
   {
    "id": 50823648883,
@@ -47,12 +77,20 @@
    "head_sha": "6e47a775f64e6e8c3b318aa955d448f9539eb1da",
    "display_title": "Bissen zwischen Daumen und Fingern sichtbar halten",
    "created_at": "2026-12-21T14:34:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.477",
+   "combined": true,
+   "file": {
+    "id": 17447995802,
+    "size_in_bytes": 90134978,
+    "expires_at": "2027-01-20T14:36:10Z",
+    "created_at": "2026-12-21T14:36:15Z"
+   }
   },
   {
    "id": 50823302588,
@@ -823,29 +861,7 @@
     "expires_at": "2027-01-20T13:50:44Z",
     "created_at": "2026-12-21T13:50:49Z"
    }
-  },
-  {
-   "id": 50815084194,
-   "run_number": 859,
-   "head_branch": "team/kern",
-   "head_sha": "da89c41db93f3f49aeca8072df44c4140bfa8cff",
-   "display_title": "Bewegungstasten speichern und Gamepad für die Cafésteuerung anbinden",
-   "created_at": "2026-12-21T13:49:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.454",
-   "combined": true,
-   "file": {
-    "id": 17442923321,
-    "size_in_bytes": 88391104,
-    "expires_at": "2027-01-20T13:51:02Z",
-    "created_at": "2026-12-21T13:51:07Z"
-   }
   }
  ],
- "at": 1797863727958
+ "at": 1797863799032
 }
