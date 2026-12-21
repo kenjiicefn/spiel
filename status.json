@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50806185162,
+   "run_number": 795,
+   "head_branch": "team/interface",
+   "head_sha": "aa70cf88e034734ce042c8ffcc586674c9cb4233",
+   "display_title": "Obstvorrat und Verwendung als Blender-Vorschau im Café-PC zeigen",
+   "created_at": "2026-12-21T13:00:44Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50806167446,
    "run_number": 794,
    "head_branch": "team/interface",
    "head_sha": "aa70cf88e034734ce042c8ffcc586674c9cb4233",
    "display_title": "Obstvorrat und Verwendung als Blender-Vorschau im Café-PC zeigen",
    "created_at": "2026-12-21T13:00:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -659,51 +673,7 @@
     "expires_at": "2027-01-20T12:47:49Z",
     "created_at": "2026-12-21T12:47:54Z"
    }
-  },
-  {
-   "id": 50802460770,
-   "run_number": 772,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "57f970611b96b0e7d5d16d2aa8c6ccb90a581bc5",
-   "display_title": "Merge pull request #204 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T12:38:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.367",
-   "combined": true,
-   "file": {
-    "id": 17438570771,
-    "size_in_bytes": 82641160,
-    "expires_at": "2027-01-20T12:39:55Z",
-    "created_at": "2026-12-21T12:40:00Z"
-   }
-  },
-  {
-   "id": 50802460770,
-   "run_number": 772,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "57f970611b96b0e7d5d16d2aa8c6ccb90a581bc5",
-   "display_title": "Merge pull request #204 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T12:38:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.367",
-   "combined": false,
-   "file": {
-    "id": 17438545843,
-    "size_in_bytes": 82640714,
-    "expires_at": "2027-01-20T12:39:31Z",
-    "created_at": "2026-12-21T12:39:35Z"
-   }
   }
  ],
- "at": 1797858043942
+ "at": 1797858076296
 }
