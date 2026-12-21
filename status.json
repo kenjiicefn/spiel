@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50806480540,
+   "run_number": 796,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2ce97af1cbe7be45cc9f323eb329e411642837df",
+   "display_title": "Merge pull request #212 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T13:02:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50806185162,
    "run_number": 795,
    "head_branch": "team/interface",
@@ -675,73 +689,7 @@
     "expires_at": "2027-01-20T12:47:42Z",
     "created_at": "2026-12-21T12:47:47Z"
    }
-  },
-  {
-   "id": 50803639546,
-   "run_number": 774,
-   "head_branch": "team/ausbau",
-   "head_sha": "fb5ebd439b23d887d298aa786cc976cb9c8789f2",
-   "display_title": "Maschinen sicher einlagern und ohne Neukauf anschließen",
-   "created_at": "2026-12-21T12:45:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.369",
-   "combined": true,
-   "file": {
-    "id": 17438367870,
-    "size_in_bytes": 82642385,
-    "expires_at": "2027-01-20T12:47:11Z",
-    "created_at": "2026-12-21T12:47:16Z"
-   }
-  },
-  {
-   "id": 50803639546,
-   "run_number": 774,
-   "head_branch": "team/ausbau",
-   "head_sha": "fb5ebd439b23d887d298aa786cc976cb9c8789f2",
-   "display_title": "Maschinen sicher einlagern und ohne Neukauf anschließen",
-   "created_at": "2026-12-21T12:45:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.369",
-   "combined": false,
-   "file": {
-    "id": 17439845091,
-    "size_in_bytes": 82641943,
-    "expires_at": "2027-01-20T12:46:30Z",
-    "created_at": "2026-12-21T12:46:35Z"
-   }
-  },
-  {
-   "id": 50803610778,
-   "run_number": 773,
-   "head_branch": "team/ausbau",
-   "head_sha": "fb5ebd439b23d887d298aa786cc976cb9c8789f2",
-   "display_title": "Maschinen sicher einlagern und ohne Neukauf anschließen",
-   "created_at": "2026-12-21T12:45:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.368",
-   "combined": true,
-   "file": {
-    "id": 17439062462,
-    "size_in_bytes": 82642383,
-    "expires_at": "2027-01-20T12:47:49Z",
-    "created_at": "2026-12-21T12:47:54Z"
-   }
   }
  ],
- "at": 1797858135508
+ "at": 1797858150377
 }
