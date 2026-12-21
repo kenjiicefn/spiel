@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50810488591,
+   "run_number": 813,
+   "head_branch": "team/produkte",
+   "head_sha": "1e9f3e1fa7ad6dccf8fff12338adc86928daeb2b",
+   "display_title": "Acht Blender-Gerichte an den Küchenstationen mit Grillbräunung",
+   "created_at": "2026-12-21T13:24:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50810478241,
+   "run_number": 812,
+   "head_branch": "team/produkte",
+   "head_sha": "1e9f3e1fa7ad6dccf8fff12338adc86928daeb2b",
+   "display_title": "Acht Blender-Gerichte an den Küchenstationen mit Grillbräunung",
+   "created_at": "2026-12-21T13:24:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50809708198,
    "run_number": 811,
    "head_branch": "cafe-weiterentwicklung",
@@ -683,21 +711,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50805801077,
-   "run_number": 791,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2809d418c718d16b83dba4f007dd971e69bed583",
-   "display_title": "Merge pull request #209 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T12:58:31Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797859333851
+ "at": 1797859473944
 }
