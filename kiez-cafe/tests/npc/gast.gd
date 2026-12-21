@@ -14,9 +14,12 @@ func run():
 	s.sold=0
 	s.arrive=1.
 	for tap in 3:
-		s.time=1.36+.72*tap
+		s.time=s.arrive+(tap+.5)*a.Timing.STEP
 		a.interact(s,0,g.guests)
 		assert(a.fabric.get_shader_parameter("reach").w>.95)
+		s.time=s.arrive+(tap+1)*a.Timing.STEP
+		a.interact(s,0,g.guests)
+		assert(a.fabric.get_shader_parameter("reach").w<.01)
 	s.open=false
 	s.tables[0]=1.
 	for item in [0,2]:
