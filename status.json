@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50810785974,
+   "run_number": 816,
+   "head_branch": "team/kern",
+   "head_sha": "4b55cd43ddee2c8dad3d3f56d2d1ffdbba245944",
+   "display_title": "Sieben Plätze im Wohnwerk zum Probesitzen mit F",
+   "created_at": "2026-12-21T13:26:00Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50810779376,
+   "run_number": 815,
+   "head_branch": "team/kern",
+   "head_sha": "4b55cd43ddee2c8dad3d3f56d2d1ffdbba245944",
+   "display_title": "Sieben Plätze im Wohnwerk zum Probesitzen mit F",
+   "created_at": "2026-12-21T13:25:57Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50810747632,
    "run_number": 814,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "ceec7efafd4677ef64c62e037878553d61fa7d63",
    "display_title": "Merge pull request #218 from kenjiicefn/team/produkte",
    "created_at": "2026-12-21T13:25:47Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -705,51 +733,7 @@
     "expires_at": "2027-01-20T13:01:52Z",
     "created_at": "2026-12-21T13:01:57Z"
    }
-  },
-  {
-   "id": 50806037320,
-   "run_number": 793,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5849e5e65a1eda557aa61fe98435f03df8a47c7d",
-   "display_title": "Merge pull request #211 from kenjiicefn/team/npc",
-   "created_at": "2026-12-21T12:59:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.388",
-   "combined": true,
-   "file": {
-    "id": 17440191521,
-    "size_in_bytes": 83306024,
-    "expires_at": "2027-01-20T13:01:51Z",
-    "created_at": "2026-12-21T13:01:58Z"
-   }
-  },
-  {
-   "id": 50806037320,
-   "run_number": 793,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5849e5e65a1eda557aa61fe98435f03df8a47c7d",
-   "display_title": "Merge pull request #211 from kenjiicefn/team/npc",
-   "created_at": "2026-12-21T12:59:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.388",
-   "combined": false,
-   "file": {
-    "id": 17438703467,
-    "size_in_bytes": 83305583,
-    "expires_at": "2027-01-20T13:00:57Z",
-    "created_at": "2026-12-21T13:01:03Z"
-   }
   }
  ],
- "at": 1797859553232
+ "at": 1797859568946
 }
