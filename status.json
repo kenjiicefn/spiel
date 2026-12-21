@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50779695732,
+   "run_number": 738,
+   "head_branch": "team/stadt",
+   "head_sha": "05b1e41c7f84806ec3bd59906df06ccbbce169a9",
+   "display_title": "Frischeabteilung · Äpfel, Birnen und Orangen aus Blender",
+   "created_at": "2026-12-21T10:23:41Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50779686063,
+   "run_number": 737,
+   "head_branch": "team/stadt",
+   "head_sha": "05b1e41c7f84806ec3bd59906df06ccbbce169a9",
+   "display_title": "Frischeabteilung · Äpfel, Birnen und Orangen aus Blender",
+   "created_at": "2026-12-21T10:23:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50779518339,
    "run_number": 736,
    "head_branch": "cafe-weiterentwicklung",
@@ -699,73 +727,7 @@
     "expires_at": "2027-01-20T06:56:27Z",
     "created_at": "2026-12-21T06:56:30Z"
    }
-  },
-  {
-   "id": 50746720092,
-   "run_number": 717,
-   "head_branch": "team/kern",
-   "head_sha": "62324289126daa80448351a4e22d7cb60778cd64",
-   "display_title": "0.10 · Spielstände absichern, F3-Leistungsanzeige und Marktanimation",
-   "created_at": "2026-12-21T06:54:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.312",
-   "combined": true,
-   "file": {
-    "id": 17414623717,
-    "size_in_bytes": 68323576,
-    "expires_at": "2027-01-20T06:55:34Z",
-    "created_at": "2026-12-21T06:55:39Z"
-   }
-  },
-  {
-   "id": 50746720092,
-   "run_number": 717,
-   "head_branch": "team/kern",
-   "head_sha": "62324289126daa80448351a4e22d7cb60778cd64",
-   "display_title": "0.10 · Spielstände absichern, F3-Leistungsanzeige und Marktanimation",
-   "created_at": "2026-12-21T06:54:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.312",
-   "combined": false,
-   "file": {
-    "id": 17413983311,
-    "size_in_bytes": 68323130,
-    "expires_at": "2027-01-20T06:55:10Z",
-    "created_at": "2026-12-21T06:55:15Z"
-   }
-  },
-  {
-   "id": 50746718069,
-   "run_number": 716,
-   "head_branch": "team/kern",
-   "head_sha": "62324289126daa80448351a4e22d7cb60778cd64",
-   "display_title": "0.10 · Spielstände absichern, F3-Leistungsanzeige und Marktanimation",
-   "created_at": "2026-12-21T06:54:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.311",
-   "combined": true,
-   "file": {
-    "id": 17414951064,
-    "size_in_bytes": 68323575,
-    "expires_at": "2027-01-20T06:55:18Z",
-    "created_at": "2026-12-21T06:55:21Z"
-   }
   }
  ],
- "at": 1797848581924
+ "at": 1797848647906
 }
