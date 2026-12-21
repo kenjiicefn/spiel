@@ -33,7 +33,7 @@
    "head_sha": "d31e52abd23a3edb37b7fef49ca8e200b0392983",
    "display_title": "Depot · Gemeinsame Kühltüren, präzise Fachwahl und Blender-Tiefkühltruhe",
    "created_at": "2026-12-21T10:01:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -727,29 +727,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 50690748288,
-   "run_number": 711,
-   "head_branch": "team/interface",
-   "head_sha": "1a20aba7681cabe56b15a6dbfb38e93c868099bf",
-   "display_title": "Marktpass im Einkaufskorb mit Tagesziel und XP-Bonus",
-   "created_at": "2026-12-20T22:48:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.306",
-   "combined": true,
-   "file": {
-    "id": 17391789398,
-    "size_in_bytes": 68322366,
-    "expires_at": "2027-01-19T22:49:46Z",
-    "created_at": "2026-12-20T22:49:49Z"
-   }
   }
  ],
- "at": 1797847276726
+ "at": 1797847294354
 }
