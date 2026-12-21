@@ -817,51 +817,7 @@
     "expires_at": "2027-01-20T13:50:50Z",
     "created_at": "2026-12-21T13:50:54Z"
    }
-  },
-  {
-   "id": 50815091305,
-   "run_number": 860,
-   "head_branch": "team/kern",
-   "head_sha": "da89c41db93f3f49aeca8072df44c4140bfa8cff",
-   "display_title": "Bewegungstasten speichern und Gamepad für die Cafésteuerung anbinden",
-   "created_at": "2026-12-21T13:50:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.455",
-   "combined": true,
-   "file": {
-    "id": 17444525424,
-    "size_in_bytes": 88391103,
-    "expires_at": "2027-01-20T13:51:16Z",
-    "created_at": "2026-12-21T13:51:21Z"
-   }
-  },
-  {
-   "id": 50815091305,
-   "run_number": 860,
-   "head_branch": "team/kern",
-   "head_sha": "da89c41db93f3f49aeca8072df44c4140bfa8cff",
-   "display_title": "Bewegungstasten speichern und Gamepad für die Cafésteuerung anbinden",
-   "created_at": "2026-12-21T13:50:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.455",
-   "combined": false,
-   "file": {
-    "id": 17444665545,
-    "size_in_bytes": 88389106,
-    "expires_at": "2027-01-20T13:50:44Z",
-    "created_at": "2026-12-21T13:50:49Z"
-   }
   }
  ],
- "at": 1797863799032
+ "at": 1797863817752
 }
