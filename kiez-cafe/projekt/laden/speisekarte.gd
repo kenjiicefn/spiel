@@ -51,19 +51,11 @@ func build(city):
 		node.visible=!tv
 		panels.append(node)
 		var a=CRAFT.new(node,true)
-		var m=FORM.new(node)
-		m.casing(Vector3.ZERO,Vector3(4.62,1.61,.14),.054,"14191f" if tv else "784128",.28)
-		m.casing(Vector3(0,0,.071),Vector3(4.52,1.51,.023),.011,"112336" if tv else "133931",.14)
+		var frame=preload("res://laden/blender/MenueTV.scn") if tv else preload("res://laden/blender/MenueHolz.scn")
+		node.add_child(frame.instantiate())
 		if tv:
 			a.box(Vector3(0,0,.085),Vector3(4.46,1.46,.004),"102332",Vector3.ZERO,true)
-			for side in [-1,1]:
-				for k in 16:
-					a.box(Vector3(side*(1.54+.033*k),-.776,.072),Vector3(.016,.006,.007),"455562")
 			a.ball(Vector3(2.16,-.774,.075),Vector3(.026,.013,.012),"76ffbd",true)
-		else:
-			for side in [-1,1]:
-				a.box(Vector3(0,side*.742,.085),Vector3(4.46,.013,.012),GOLD)
-				for x in [-2.26,2.26]: a.ball(Vector3(x,side*.755,.079),Vector3.ONE*.028,GOLD)
 		var accent="80ecd1" if tv else GOLD
 		# Three coffee beans and a horizontal rule separate branding from the rows.
 		for k in 3:
@@ -93,21 +85,45 @@ func build(city):
 		rows.append(fields)
 		a.finish()
 
+const Specials=preload("res://spielsystem/winter.gd")
+const Dispatch=preload("res://kern/ausgabe.gd")
+
+static func special_price(s,j):
+	var fruit=Specials.Sides.fruit_for(s,20+j)
+	var extra=3 if fruit>=0 and s.get("fruit",[0,0,0])[fruit]>0 else 0
+	return Specials.MENU[j][3]+extra
+
+# Keep recipe IDs independent of page order and unlocked licences.
+static func catalog(s,b,food):
+	var entries=[]
+	for id in CATALOG.available(s):
+		var units=Dispatch.available(s,id) if s.has("hands") and s.has("counter_goods") else s.stock[id]
+		entries.append([id,food[id],b.income(s,id),units>0])
+	for j in Specials.MENU.size():
+		if Specials.available(s,j):
+			entries.append([20+j,Specials.MENU[j][0],special_price(s,j),Specials.missing(s,j)<0])
+	return entries
+
 func update(s,b,food):
-	var ids=CATALOG.available(s)
 	var current=int(s.menu_tv)
-	var page=0 if current else int(s.time/8.)%ceili(ids.size()/10.)
-	var data=[s.brand,current,page]
-	for id in ids: data.append([id,b.income(s,id),bool(s.stock[id])])
+	var size=rows[current].size()
+	var entries=catalog(s,b,food)
+	var pages=[]
+	for special in [false,true]:
+		var group=entries.filter(func(entry):return (entry[0]>=20)==special)
+		for start in range(0,group.size(),size): pages.append(group.slice(start,start+size))
+	var page=floori(s.time/8.)%pages.size()
+	var visible_items=pages[page]
+	var data=[s.brand,current,page,pages.size(),visible_items]
 	if data==last: return
 	last=data
 	panels[0].visible=!s.menu_tv
 	panels[1].visible=s.menu_tv
 	fit(titles[current],s.brand.to_upper(),2.46,.175)
-	var caption="MENÜ   /   GRÜN = BEREIT" if current else "UNSERE KARTE"
-	if !current and ids.size()>10: caption+="    %d / 2"%(page+1)
-	fit(subtitles[current],caption,1.25,.09)
-	var count=mini(rows[current].size(),ids.size()-10*page)
+	var caption="SPEZIALKASSE · GRÜN = ZUTATEN" if visible_items[0][0]>=20 else "THEKE · GRÜN = BEREIT"
+	if pages.size()>1: caption+="   %d/%d"%[page+1,pages.size()]
+	fit(subtitles[current],caption,1.36,.09)
+	var count=visible_items.size()
 	var columns=4 if current else 2
 	var per_col=ceili(float(count)/columns)
 	for i in rows[current].size():
@@ -116,7 +132,8 @@ func update(s,b,food):
 		var show_row=i%5<per_col and item<count
 		for l in trio: l.visible=show_row
 		if !show_row: continue
-		var id=ids[item+page*10]
+		var entry=visible_items[item]
+		var id=entry[0]
 		var icon=trio[3]
 		if icon.get_meta("dish",-1)!=id:
 			for previous in icon.get_children():
@@ -125,9 +142,9 @@ func update(s,b,food):
 			icon.set_meta("dish",id)
 			icon.add_child(preload("res://produkte/teller.gd").make(id))
 		trio[0].text="●"
-		trio[0].modulate=Color(("6dffb0" if s.stock[id] else "53697a") if current else GOLD)
-		fit(trio[1],food[id],.509 if current else 1.43,.1 if current else .126)
-		fit(trio[2],"%d €"%b.income(s,id),.247 if current else .38,.097 if current else .123)
+		trio[0].modulate=Color("6dffb0" if entry[3] else "97a0aa")
+		fit(trio[1],entry[1],.509 if current else 1.43,.1 if current else .126)
+		fit(trio[2],"%d €"%entry[2],.247 if current else .38,.097 if current else .123)
 
 var mastery_labels=[]
 var xp_bar
