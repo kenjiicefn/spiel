@@ -530,8 +530,10 @@ func fruit_crate(x,kind):
 	for side in [-1,1]:
 		box(x+side*.573,1.106,-29.25,.025,.115,.81,"97643e")
 		box(x,1.102,-29.25+side*.398,1.13,.098,.019,"b47a4f")
-	box(x,1.07,-28.811,.49,.134,.028,"203d35")
-	signpost(["ÄPFEL","ORANGEN","BIRNEN"][kind],x,1.073,-28.79,.062)
+	var tag=preload("res://stadt/markt/preisschild.scn").instantiate()
+	add_child(tag)
+	tag.position=Vector3(x,1.07,-28.811)
+	signpost(["ÄPFEL","ORANGEN","BIRNEN"][kind]+" · %d €"%preload("res://stadt/obst.gd").PRICE[kind],x,1.073,-28.79,.049)
 
 func supermarket():
 	var batches=[[],[],[],[]]
