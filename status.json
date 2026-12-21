@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50805801077,
+   "run_number": 791,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2809d418c718d16b83dba4f007dd971e69bed583",
+   "display_title": "Merge pull request #209 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-21T12:58:31Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50805655886,
    "run_number": 790,
    "head_branch": "team/npc",
    "head_sha": "03a1098dd7df89f517fce2c5fb393a683026a4bd",
    "display_title": "Blender-Fruchtteller passend zur Bestellung in zwei Bissen leeren",
    "created_at": "2026-12-21T12:57:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.385",
+   "combined": true,
+   "file": {
+    "id": 17438219455,
+    "size_in_bytes": 83306025,
+    "expires_at": "2027-01-20T12:58:53Z",
+    "created_at": "2026-12-21T12:58:58Z"
+   }
+  },
+  {
+   "id": 50805655886,
+   "run_number": 790,
+   "head_branch": "team/npc",
+   "head_sha": "03a1098dd7df89f517fce2c5fb393a683026a4bd",
+   "display_title": "Blender-Fruchtteller passend zur Bestellung in zwei Bissen leeren",
+   "created_at": "2026-12-21T12:57:38Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.385",
+   "combined": false,
+   "file": {
+    "id": 17438983568,
+    "size_in_bytes": 83273329,
+    "expires_at": "2027-01-20T12:58:25Z",
+    "created_at": "2026-12-21T12:58:30Z"
+   }
   },
   {
    "id": 50805634677,
@@ -47,12 +91,20 @@
    "head_sha": "03a1098dd7df89f517fce2c5fb393a683026a4bd",
    "display_title": "Blender-Fruchtteller passend zur Bestellung in zwei Bissen leeren",
    "created_at": "2026-12-21T12:57:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.384",
+   "combined": true,
+   "file": {
+    "id": 17439119748,
+    "size_in_bytes": 83306024,
+    "expires_at": "2027-01-20T12:58:39Z",
+    "created_at": "2026-12-21T12:58:44Z"
+   }
   },
   {
    "id": 50805499130,
@@ -721,5 +773,5 @@
    }
   }
  ],
- "at": 1797857898278
+ "at": 1797857945467
 }
