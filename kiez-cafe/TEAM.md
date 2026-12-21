@@ -36,3 +36,11 @@ Der Workflow läuft bei Pushes auf den gemeinsamen Branch, bei Pushes auf Team-B
 [GitHub Actions](https://github.com/kenjiicefn/spiel/actions?query=workflow%3A%22Kiezkaffee+Windows%22) → erfolgreicher Lauf → **Artifacts** → **Kiezkaffee-Windows-…**. Entpacken und die EXE öffnen. Pull Requests liefern einen Teststand, Pushes nach dem Merge die gemeinsame Version. Der Commit steht in Commit.txt. Artefakte bleiben 30 Tage verfügbar. Zum Download bei GitHub anmelden. Bei unveränderter Versionsnummer die neue ZIP separat entpacken.
 
 Lokal mit Bash, Python 3, ZIP, Godot 4.7.2 und passenden Windows-Exportvorlagen genügt `bash kiez-cafe/team/windows.sh`. Das Ergebnis liegt unter `kiez-cafe/build/Kiezkaffee-Windows.zip`.
+
+## Blender und Entwicklungsplan
+
+Für alle Kategorien gilt der [Entwicklungsplan 0.10 bis 1.0 in Issue #14](https://github.com/kenjiicefn/spiel/issues/14#issuecomment-7904219856). Vor der Arbeit auch die neuesten Übergaben und offenen Teilaufgaben lesen. Nach erfolgreichem Merge nur nachweislich erledigte Schritte mit PR und Testergebnis abhaken und den nächsten offenen Schritt nennen.
+
+- Jedes neue oder überarbeitete sichtbare 3D-Objekt im selben Update in Blender ausarbeiten. Das gilt auch für kleine Teile, Waren, Hände, Fahrzeuge und Hintergrundobjekte. Die Blender-Quelle oder ein reproduzierbares Skript samt Importanleitung unter `kiez-cafe/tests/<Kategorie>/` mitliefern.
+- Maßstab, Kanten, Materialien, UVs, Beschriftungen, Gelenke, Griffe, Kontaktflächen und passende Kollisionen prüfen. Wiederholte Objekte als Instanzen mit geeigneten Detailstufen verwenden.
+- Im Spiel aus der Nähe und der Entfernung, bei Tag und am Abend sowie bei Benutzung kontrollieren. Bestehende Spielstände, Einzelspieler und Koop prüfen. Im Admin-Modus alle neuen Ausbaustufen vollständig aktivieren.
