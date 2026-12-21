@@ -12,9 +12,10 @@ config_version=5
 
 config/name="Kiezkaffee Atelier"
 config/version="0.9.7-test"
-run/main_scene="res://game.tscn"
+run/main_scene="res://kern/start.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-boot_splash/bg_color=Color(0.04, 0.09, 0.18, 1)
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.06, 0.19, 0.17, 1)
 config/icon="res://icon.svg"
 
 [display]
