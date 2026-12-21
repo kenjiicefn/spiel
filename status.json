@@ -1,10 +1,38 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/ausbau"
+   "ref": "refs/heads/team/produkte"
   }
  ],
  "runs": [
+  {
+   "id": 50874735146,
+   "run_number": 938,
+   "head_branch": "team/produkte",
+   "head_sha": "a5af5eeb460488aafa8a8f3c4e9923352ea59ff5",
+   "display_title": "Merge pull request #255 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T18:56:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50874679075,
+   "run_number": 937,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a5af5eeb460488aafa8a8f3c4e9923352ea59ff5",
+   "display_title": "Merge pull request #255 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T18:56:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50874365912,
    "run_number": 936,
@@ -620,51 +648,7 @@
     "expires_at": "2027-01-20T18:38:39Z",
     "created_at": "2026-12-21T18:38:43Z"
    }
-  },
-  {
-   "id": 50871185148,
-   "run_number": 917,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e12c7820e2adb9722e37371368d995814ca95060",
-   "display_title": "Merge pull request #250 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T18:37:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.512",
-   "combined": true,
-   "file": {
-    "id": 17468661971,
-    "size_in_bytes": 98572442,
-    "expires_at": "2027-01-20T18:38:29Z",
-    "created_at": "2026-12-21T18:38:35Z"
-   }
-  },
-  {
-   "id": 50871185148,
-   "run_number": 917,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e12c7820e2adb9722e37371368d995814ca95060",
-   "display_title": "Merge pull request #250 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T18:37:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.512",
-   "combined": false,
-   "file": {
-    "id": 17466729328,
-    "size_in_bytes": 98572211,
-    "expires_at": "2027-01-20T18:38:01Z",
-    "created_at": "2026-12-21T18:38:07Z"
-   }
   }
  ],
- "at": 1797879369983
+ "at": 1797879394871
 }
