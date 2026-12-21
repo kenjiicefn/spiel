@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50813565206,
+   "run_number": 846,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ff7a282dce4e773c9e043196a57c1d73fee673fa",
+   "display_title": "Merge pull request #228 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T13:41:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50813347052,
    "run_number": 845,
    "head_branch": "team/spielsystem",
@@ -77,12 +91,20 @@
    "head_sha": "54f2509006d1c6abc461443890165afa24f8ee1e",
    "display_title": "Obst nach Einkaufstag verbrauchen und mit Kühlschrank länger lagern",
    "created_at": "2026-12-21T13:40:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.439",
+   "combined": true,
+   "file": {
+    "id": 17442921916,
+    "size_in_bytes": 86854966,
+    "expires_at": "2027-01-20T13:41:28Z",
+    "created_at": "2026-12-21T13:41:33Z"
+   }
   },
   {
    "id": 50813181233,
@@ -763,51 +785,7 @@
     "expires_at": "2027-01-20T13:31:36Z",
     "created_at": "2026-12-21T13:31:41Z"
    }
-  },
-  {
-   "id": 50811550714,
-   "run_number": 822,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4ea37db29406f580d7e5f8f6cd36f867671c42a0",
-   "display_title": "Merge pull request #220 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T13:30:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.417",
-   "combined": true,
-   "file": {
-    "id": 17442068920,
-    "size_in_bytes": 86676462,
-    "expires_at": "2027-01-20T13:31:33Z",
-    "created_at": "2026-12-21T13:31:40Z"
-   }
-  },
-  {
-   "id": 50811550714,
-   "run_number": 822,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4ea37db29406f580d7e5f8f6cd36f867671c42a0",
-   "display_title": "Merge pull request #220 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T13:30:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.417",
-   "combined": false,
-   "file": {
-    "id": 17441899087,
-    "size_in_bytes": 86674877,
-    "expires_at": "2027-01-20T13:31:07Z",
-    "created_at": "2026-12-21T13:31:12Z"
-   }
   }
  ],
- "at": 1797860486481
+ "at": 1797860500413
 }
