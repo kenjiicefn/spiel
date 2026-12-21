@@ -75,12 +75,42 @@
    "head_sha": "cb1616fd0412f8b9a55536e9398c68ad12404d9b",
    "display_title": "Obstbeilagen je Rezept speichern und Kasse B anbinden",
    "created_at": "2026-12-21T13:29:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.416",
+   "combined": true,
+   "file": {
+    "id": 17442956063,
+    "size_in_bytes": 86676341,
+    "expires_at": "2027-01-20T13:31:07Z",
+    "created_at": "2026-12-21T13:31:11Z"
+   }
+  },
+  {
+   "id": 50811466253,
+   "run_number": 821,
+   "head_branch": "team/spielsystem",
+   "head_sha": "cb1616fd0412f8b9a55536e9398c68ad12404d9b",
+   "display_title": "Obstbeilagen je Rezept speichern und Kasse B anbinden",
+   "created_at": "2026-12-21T13:29:52Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.416",
+   "combined": false,
+   "file": {
+    "id": 17442715604,
+    "size_in_bytes": 86471669,
+    "expires_at": "2027-01-20T13:30:43Z",
+    "created_at": "2026-12-21T13:30:48Z"
+   }
   },
   {
    "id": 50811459242,
@@ -89,12 +119,20 @@
    "head_sha": "cb1616fd0412f8b9a55536e9398c68ad12404d9b",
    "display_title": "Obstbeilagen je Rezept speichern und Kasse B anbinden",
    "created_at": "2026-12-21T13:29:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.415",
+   "combined": true,
+   "file": {
+    "id": 17441827912,
+    "size_in_bytes": 86676342,
+    "expires_at": "2027-01-20T13:31:11Z",
+    "created_at": "2026-12-21T13:31:16Z"
+   }
   },
   {
    "id": 50811275440,
@@ -739,29 +777,7 @@
     "expires_at": "2027-01-20T13:10:00Z",
     "created_at": "2026-12-21T13:10:06Z"
    }
-  },
-  {
-   "id": 50807635647,
-   "run_number": 800,
-   "head_branch": "team/stadt",
-   "head_sha": "f93821ddfc174e857f69c81d55ab1134dea3d6af",
-   "display_title": "Tagesangebote auf beiden Etagen mit korrektem Mengenrabatt",
-   "created_at": "2026-12-21T13:08:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.395",
-   "combined": true,
-   "file": {
-    "id": 17438814464,
-    "size_in_bytes": 83721437,
-    "expires_at": "2027-01-20T13:09:54Z",
-    "created_at": "2026-12-21T13:09:59Z"
-   }
   }
  ],
- "at": 1797859834083
+ "at": 1797859888868
 }
