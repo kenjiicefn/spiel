@@ -1,6 +1,24 @@
 {
- "refs": [],
+ "refs": [
+  {
+   "ref": "refs/heads/team/kern"
+  }
+ ],
  "runs": [
+  {
+   "id": 50873269876,
+   "run_number": 930,
+   "head_branch": "team/kern",
+   "head_sha": "ea50637384fc892237f232525435abed16e6bfcd",
+   "display_title": "Merge pull request #253 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T18:48:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50873209152,
    "run_number": 929,
@@ -542,51 +560,7 @@
     "expires_at": "2027-01-20T18:01:47Z",
     "created_at": "2026-12-21T18:01:53Z"
    }
-  },
-  {
-   "id": 50863976202,
-   "run_number": 912,
-   "head_branch": "team/laden",
-   "head_sha": "daa22c991daec65105b4345aa6ef6ab667855c5c",
-   "display_title": "Blender-WCs für Keller, Gäste und Personal",
-   "created_at": "2026-12-21T17:59:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.507",
-   "combined": true,
-   "file": {
-    "id": 17464906987,
-    "size_in_bytes": 96997287,
-    "expires_at": "2027-01-20T18:00:43Z",
-    "created_at": "2026-12-21T18:00:48Z"
-   }
-  },
-  {
-   "id": 50863976202,
-   "run_number": 912,
-   "head_branch": "team/laden",
-   "head_sha": "daa22c991daec65105b4345aa6ef6ab667855c5c",
-   "display_title": "Blender-WCs für Keller, Gäste und Personal",
-   "created_at": "2026-12-21T17:59:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.507",
-   "combined": false,
-   "file": {
-    "id": 17463254648,
-    "size_in_bytes": 96996842,
-    "expires_at": "2027-01-20T18:00:10Z",
-    "created_at": "2026-12-21T18:00:16Z"
-   }
   }
  ],
- "at": 1797878908988
+ "at": 1797878923117
 }
