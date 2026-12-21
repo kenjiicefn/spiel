@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50844306726,
+   "run_number": 898,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0d2dbf298f1059c807423e6503e71600550889c9",
+   "display_title": "Merge pull request #244 from kenjiicefn/team/laden",
+   "created_at": "2026-12-21T16:18:31Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50843931128,
    "run_number": 897,
    "head_branch": "team/laden",
    "head_sha": "1aaee8369c287bd1ef80571c975098ec413a885f",
    "display_title": "Lager und Wareneingang mit Blender-Waren und Bestandsprüfung",
    "created_at": "2026-12-21T16:16:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.492",
+   "combined": true,
+   "file": {
+    "id": 17455672873,
+    "size_in_bytes": 93875802,
+    "expires_at": "2027-01-20T16:18:12Z",
+    "created_at": "2026-12-21T16:18:18Z"
+   }
+  },
+  {
+   "id": 50843931128,
+   "run_number": 897,
+   "head_branch": "team/laden",
+   "head_sha": "1aaee8369c287bd1ef80571c975098ec413a885f",
+   "display_title": "Lager und Wareneingang mit Blender-Waren und Bestandsprüfung",
+   "created_at": "2026-12-21T16:16:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.492",
+   "combined": false,
+   "file": {
+    "id": 17455869337,
+    "size_in_bytes": 93875346,
+    "expires_at": "2027-01-20T16:17:19Z",
+    "created_at": "2026-12-21T16:17:23Z"
+   }
   },
   {
    "id": 50843919853,
@@ -621,51 +665,7 @@
     "expires_at": "2027-01-20T14:33:36Z",
     "created_at": "2026-12-21T14:33:42Z"
    }
-  },
-  {
-   "id": 50823227392,
-   "run_number": 876,
-   "head_branch": "team/laden",
-   "head_sha": "a6dc0b519da249610d38c0a078db41123f22c215",
-   "display_title": "Abholanzeigen mit Blender-Gehäusen ausstatten",
-   "created_at": "2026-12-21T14:32:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.471",
-   "combined": true,
-   "file": {
-    "id": 17447650820,
-    "size_in_bytes": 90134961,
-    "expires_at": "2027-01-20T14:33:56Z",
-    "created_at": "2026-12-21T14:34:02Z"
-   }
-  },
-  {
-   "id": 50823223686,
-   "run_number": 875,
-   "head_branch": "team/ausbau",
-   "head_sha": "e7ae1f31013b8e2092be2f8c557321b9bad26f91",
-   "display_title": "Büroplatz mit Blender-Tastatur und Maus ausstatten",
-   "created_at": "2026-12-21T14:32:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.470",
-   "combined": true,
-   "file": {
-    "id": 17448035428,
-    "size_in_bytes": 90134959,
-    "expires_at": "2027-01-20T14:33:58Z",
-    "created_at": "2026-12-21T14:34:03Z"
-   }
   }
  ],
- "at": 1797869896217
+ "at": 1797869918237
 }
