@@ -18,7 +18,7 @@
    "head_sha": "3995f48efe8c8c91448e31d36a9697f76821b155",
    "display_title": "Merge pull request #261 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-21T20:21:35Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -88,12 +88,42 @@
    "head_sha": "bf1ce0db8bce6a889c20a4e3041a3acedfa85927",
    "display_title": "Problem 15 · Bestellphasen und Zahlung am Terminal synchronisieren",
    "created_at": "2026-12-21T20:20:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.558",
+   "combined": true,
+   "file": {
+    "id": 17475803000,
+    "size_in_bytes": 101220733,
+    "expires_at": "2027-01-20T20:21:42Z",
+    "created_at": "2026-12-21T20:21:47Z"
+   }
+  },
+  {
+   "id": 50890419723,
+   "run_number": 963,
+   "head_branch": "team/spielsystem",
+   "head_sha": "bf1ce0db8bce6a889c20a4e3041a3acedfa85927",
+   "display_title": "Problem 15 · Bestellphasen und Zahlung am Terminal synchronisieren",
+   "created_at": "2026-12-21T20:20:34Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.558",
+   "combined": false,
+   "file": {
+    "id": 17474874534,
+    "size_in_bytes": 100781483,
+    "expires_at": "2027-01-20T20:21:18Z",
+    "created_at": "2026-12-21T20:21:24Z"
+   }
   },
   {
    "id": 50890411228,
@@ -630,5 +660,5 @@
    }
   }
  ],
- "at": 1797884501065
+ "at": 1797884514943
 }
