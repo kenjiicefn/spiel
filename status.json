@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50784835487,
+   "run_number": 751,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8f7f67c7fe6fb83ee9f1c0d4fc39985aa65ed511",
+   "display_title": "Merge pull request #197 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T10:54:33Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50784800796,
    "run_number": 750,
    "head_branch": "cafe-weiterentwicklung",
@@ -743,51 +757,7 @@
     "expires_at": "2027-01-20T09:45:11Z",
     "created_at": "2026-12-21T09:45:16Z"
    }
-  },
-  {
-   "id": 50772635018,
-   "run_number": 729,
-   "head_branch": "team/npc",
-   "head_sha": "e697141f899c81cf41785668821496e95d431f06",
-   "display_title": "Laufwege nach Tischumbau erneuern und Layoutprüfung beschleunigen",
-   "created_at": "2026-12-21T09:42:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.324",
-   "combined": true,
-   "file": {
-    "id": 17425770887,
-    "size_in_bytes": 68404023,
-    "expires_at": "2027-01-20T09:43:46Z",
-    "created_at": "2026-12-21T09:43:50Z"
-   }
-  },
-  {
-   "id": 50772635018,
-   "run_number": 729,
-   "head_branch": "team/npc",
-   "head_sha": "e697141f899c81cf41785668821496e95d431f06",
-   "display_title": "Laufwege nach Tischumbau erneuern und Layoutprüfung beschleunigen",
-   "created_at": "2026-12-21T09:42:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.324",
-   "combined": false,
-   "file": {
-    "id": 17425466238,
-    "size_in_bytes": 68403578,
-    "expires_at": "2027-01-20T09:43:36Z",
-    "created_at": "2026-12-21T09:43:41Z"
-   }
   }
  ],
- "at": 1797850472690
+ "at": 1797850487221
 }
