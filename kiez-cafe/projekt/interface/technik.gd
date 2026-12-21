@@ -5,6 +5,8 @@ const MAX_CAM=8
 const CAMERA=125
 const GATE=320
 var selected=0
+var live
+var lens
 var signature=""
 var models
 var leds=[]
@@ -75,22 +77,27 @@ func choose(u,i):
 func display(u,item,x,y,w,h):
 	u.box(x,y,w,h,u.INK)
 	if item==null:
+		if is_instance_valid(live): live.hide()
 		u.txt("Nicht montiert",x,y+h/2-20,w,40,20,u.PAPER,1)
 		return
-	var frame=SubViewportContainer.new()
-	u.g.panel.add_child(frame)
-	frame.position=Vector2(x,y)
-	frame.size=Vector2(w,h)
-	frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	frame.stretch=true
-	var feed=SubViewport.new()
-	frame.add_child(feed)
-	feed.world_3d=u.g.get_viewport().world_3d
-	feed.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
-	var cam=Camera3D.new()
-	feed.add_child(cam)
-	cam.fov=67
-	cam.far=28.
+	if !is_instance_valid(live) or live.is_queued_for_deletion():
+		live=SubViewportContainer.new()
+		u.g.panel.add_child(live)
+		live.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		live.stretch=true
+		var feed=SubViewport.new()
+		live.add_child(feed)
+		feed.world_3d=u.g.get_viewport().world_3d
+		feed.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+		lens=Camera3D.new()
+		feed.add_child(lens)
+		lens.fov=67
+		lens.far=28.
+	live.position=Vector2(x,y)
+	live.size=Vector2(w,h)
+	live.move_to_front()
+	live.show()
+	var cam=lens
 	cam.rotation=Vector3(item[2],item[1],0)
 	cam.position=Plan.world(item[0])+Vector3.UP*3.04-cam.basis.z*.24
 	cam.current=true

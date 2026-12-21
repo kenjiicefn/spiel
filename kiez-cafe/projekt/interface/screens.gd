@@ -133,6 +133,8 @@ func meter(x, y, w, tone, rate):
 	if rate > 0: box(x, y, maxf(8, w * minf(1, rate)), 8, tone, 4)
 func clear():
 	for c in root.get_children():
+		if g.page=="technik" and is_instance_valid(tech.live) and c==tech.live:
+			continue
 		root.remove_child(c)
 		c.queue_free()
 	status = null
@@ -162,6 +164,8 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
+	if g.page=="technik":
+		return str([s.money,s.get("cctv",[]),s.get("exit_scan",false),s.get("scan_count",0),g.can_manage(1),tech.permitted(g)])
 	# Keep Blender previews and focused buttons alive while unrelated NPC timers run.
 	if g.page=="winter" and winter_tab==3 and work.stock_list in [2,3]:
 		return str([s.money,s.day,s.winter.fit,s.get("fruit_lots",{}),s.get("fruit_losses",[]),s.get("fruit",[]),s.get("fruit_menu",{}),g.can_manage(1),preload("res://spielsystem/winter.gd").capacity(s)])
