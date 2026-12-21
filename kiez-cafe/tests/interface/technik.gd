@@ -14,12 +14,24 @@ func run():
 	s.money=1000
 	g.pos=Vector2(0,2)
 	g.menu("technik")
+	var feed=t.lens.get_viewport().get_instance_id()
+	var first=t.lens.position
+	s.money+=1
+	s.sold+=1
+	s.wear+=1
+	u.step(.4)
+	assert(t.lens.get_viewport().get_instance_id()==feed)
+	t.choose(u,1)
+	assert(t.lens.get_viewport().get_instance_id()==feed and t.lens.position!=first)
+	s.money-=1
 	t.change(u,"buy")
+	assert(!t.live.visible)
 	assert(s.money==875 and s.cctv.size()==3 and s.cctv[2]==null)
 	t.change(u,"mount")
 	assert(s.cctv[2][0]==g.pos)
 	t.change(u,"left")
 	t.change(u,"down")
+	assert(t.live.visible and t.lens.get_viewport().get_instance_id()==feed)
 	var saved=s.cctv[2].duplicate()
 	assert(saved[1]!=g.yaw and saved[2]<g.pitch)
 	g.pos=Vector2(-9,2)
