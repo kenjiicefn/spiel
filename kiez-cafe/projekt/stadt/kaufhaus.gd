@@ -10,6 +10,7 @@ const CENTRES=[11.6,36.4]
 const WOOD="9b623e"
 const GOLD="dcb674"
 const DARK="182f31"
+var cooling=preload("res://stadt/kuehlung.gd").new()
 var displays=[]
 var obstacles=[]
 var tills=[]
@@ -48,6 +49,7 @@ func build(c):
 	c.add_child(self)
 	for shop in 2: hall(shop)
 	Deli.build(self)
+	cooling.setup(self)
 	var roast=preload("res://stadt/markt/roesterei.scn").instantiate()
 	add_child(roast)
 	roast.position=Vector3(21.09,5.51,-29.62)
@@ -243,6 +245,7 @@ func clear(p):
 		return true
 	if !up and x<18. and x>16.28 and p.y< -20.34:
 		if x<16.53 or x>17.62 or p.y< -27.82: return false
+	if up and absf(x-CENTRES[0])>4.21 and absf(x-CENTRES[1])>4.21: return false
 	if up and (p.y<23.33 or p.y>33.66): return false
 	for centre in CENTRES:
 		var dx=x-centre
@@ -275,6 +278,7 @@ func walk(p,d):
 	return q if city.allowed(q) else p
 
 func reset():
+	cooling.reset()
 	cart.clear()
 	pending=false
 	selected=-1
@@ -353,6 +357,8 @@ func take():
 		if cart.is_empty(): return
 		pending=true
 		game.shop_pay(cart.duplicate())
+	elif selected>=0 and cooling.closed():
+		cooling.open()
 	elif selected>=0:
 		if !game.can_manage(1): game.message("Einkaufsrecht fehlt")
 		elif cart.size()>=12: game.message("Korb voll")
@@ -421,6 +427,7 @@ func sync_basket():
 	previous_cart=cart.duplicate()
 
 func update(dt):
+	cooling.step(dt)
 	var s=game.state
 	var eta=s.get("courier_until",-100.)-s.time-9.
 	van.visible=eta<12. and eta> -9. and s.get("cargo",[]).reduce(func(n,v): return n+v,0)>=20
@@ -480,12 +487,16 @@ func update(dt):
 			var hit=face.intersects_ray(eye,ray)
 			if hit==null or eye.distance_to(hit)>nearest: continue
 			nearest=eye.distance_to(hit)
+			cooling.target=-1
+			cooling.aim(hit,x)
 			selected=100+clampi(floori((hit.y-.074)/.449),0,3)
 			grocery=2
 	if counter>=0 or selected>=0:
 		game.target=-11
 		game.hint.show()
 		game.hint.text=("E · Bezahlen    %d €"%total(cart) if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])
+		if counter<0 and cooling.closed():
+			game.hint.text="Kühlfach öffnet …" if cooling.active==cooling.target else "E · Kühlfach öffnen   /   "+title(selected)
 		if counter<0 and selected>=26 and selected<26+benefits.size():
 			game.hint.text+="\n"+benefits[selected-26]+" · einmalig"
 	elif !cart.is_empty() and game.target==-1:
