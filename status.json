@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50793448148,
+   "run_number": 759,
+   "head_branch": "team/stadt",
+   "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
+   "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
+   "created_at": "2026-12-21T11:45:29Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50793432655,
+   "run_number": 758,
+   "head_branch": "team/stadt",
+   "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
+   "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
+   "created_at": "2026-12-21T11:45:24Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50793270979,
    "run_number": 757,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "297233863d58cafe4f775a7b71d7e4d8e32d4d35",
    "display_title": "Merge pull request #199 from kenjiicefn/team/produkte",
    "created_at": "2026-12-21T11:44:27Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -713,51 +741,7 @@
     "expires_at": "2027-01-20T10:25:01Z",
     "created_at": "2026-12-21T10:25:05Z"
    }
-  },
-  {
-   "id": 50779518339,
-   "run_number": 736,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5d3ba8be0d8d324ef679cd761f877095d1344208",
-   "display_title": "Merge pull request #193 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T10:22:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.331",
-   "combined": true,
-   "file": {
-    "id": 17428467906,
-    "size_in_bytes": 69100266,
-    "expires_at": "2027-01-20T10:23:59Z",
-    "created_at": "2026-12-21T10:24:05Z"
-   }
-  },
-  {
-   "id": 50779518339,
-   "run_number": 736,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5d3ba8be0d8d324ef679cd761f877095d1344208",
-   "display_title": "Merge pull request #193 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T10:22:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.331",
-   "combined": false,
-   "file": {
-    "id": 17427857462,
-    "size_in_bytes": 69099818,
-    "expires_at": "2027-01-20T10:23:25Z",
-    "created_at": "2026-12-21T10:23:30Z"
-   }
   }
  ],
- "at": 1797853472796
+ "at": 1797853540007
 }
