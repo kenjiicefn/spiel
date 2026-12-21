@@ -63,10 +63,18 @@ func setup(milk):
 		puff.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(puff)
 		steam.append(puff)
+var gauge:Node3D
+
 func animate(left,duration,t,ready):
 	if left>0: remaining=3.
 	else: remaining=maxf(0.,remaining-get_process_delta_time())
 	var f=clampf(1.-left/maxf(.01,duration),0.,1.)
+	if !is_instance_valid(gauge) and get_parent() and get_parent().get_parent():
+		var counter=get_parent().get_parent()
+		gauge=counter.get_meta("brew_gauges",{}).get(roundi(position.x*1000.))
+	if is_instance_valid(gauge):
+		var pressure=smoothstep(.0,.14,f)*(1.-smoothstep(.82,.95,f)) if left>0 else 0.
+		gauge.rotation.z=lerpf(2.1,-.62+.025*sin(t*19.),pressure)
 	var flowing=left>0 and f>.06 and f<.89
 	var top=lerpf(-.064,-.008,smoothstep(.09,.95,f))
 	drink.visible=left>0 or ready or remaining>0
