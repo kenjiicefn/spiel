@@ -603,6 +603,19 @@ func express_step(s):
 		queue.pop_front()
 	elif age>=3. and s.express_staff: express_sale(s,queue[0][0],0)
 
+# Only the host advances the two legs. Old saves used the clock alone.
+func delivery_arrived(s,position):
+	var duration=TRIP-.4*(s.stars[0]-1)
+	var age=s.time-s.pickup
+	if !s.has("parcel_loaded"):
+		s.parcel_loaded=age>=duration
+	if !s.parcel_loaded:
+		if age>=duration and position.distance_to(ROUTE.back())<.12:
+			s.parcel_loaded=true
+			s.pickup=s.time-duration
+		return false
+	return age>=2.*duration and position.distance_to(ROUTE.front())<.12
+
 func advance(s, dt):
 	express_step(s)
 	guard_step(s,dt)
@@ -637,13 +650,15 @@ func advance(s, dt):
 	if s.manager and s.wear>=85 and s.money>=25: M.action(g,s,403,1)
 	if s.duty[0] and s.crew[0] == 1 and !s.carrier:
 		if s.pickup >= 0:
-			if s.time - s.pickup >= TRIP * 2-.8*(s.stars[0]-1):
+			if delivery_arrived(s,g.team.staff[0].position):
 				var result = receive(s)
 				s.staff_tasks[0] += 1
 				s.pickup = -1.0
+				s.erase("parcel_loaded")
 				g.message("Mika   ·   " + result)
 		elif s.shipment >= 0 and s.time >= s.arrival and s.money >= 2:
 			s.pickup = s.time
+			s.parcel_loaded=false
 			s.money -= 2
 			s.payroll += 2
 		elif s.shipment < 0 and s.open and s.money >= unit_price(0)+delivery_fee(unit_price(0)) and (s.pantry[0] <= 2 or s.pantry[1] <= 1 or s.pantry[2] <= 2 or (s.oven and s.pantry[3] <= 1)):
