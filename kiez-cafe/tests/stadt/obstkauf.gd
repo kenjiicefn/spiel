@@ -9,6 +9,8 @@ func run():
 	g.start(false)
 	g._process(.01)
 	var shop=g.shops
+	var jets=g.city.get_node("Wasserperlen")
+	assert(jets.multimesh.instance_count==14 and jets.custom_aabb.has_point(Vector3(0,1.57,1.1)))
 	var s=g.state
 	for side in [-1,1]:
 		for i in 3:
@@ -17,6 +19,7 @@ func run():
 			g.pitch=-.48
 			shop.update(.016)
 			assert(shop.selected==108+i,str(shop.selected))
+			assert("Rezepte" in g.hint.text and "Tage" in g.hint.text)
 			shop.take()
 	shop.sync_basket()
 	assert(shop.cart==[108,109,110,108,109,110])
