@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50815383337,
+   "run_number": 862,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7909982386d2640dfce9f95a910028ba6443360e",
+   "display_title": "Merge pull request #234 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T13:51:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50815109564,
    "run_number": 861,
    "head_branch": "cafe-weiterentwicklung",
@@ -429,28 +443,6 @@
    }
   },
   {
-   "id": 50813893480,
-   "run_number": 849,
-   "head_branch": "team/stadt",
-   "head_sha": "d1eb5fe086e1ff052b07a026b15d1c50baa87cb9",
-   "display_title": "Marktbrunnen in Blender, Wasser per GPU und aktuelle Obstauszeichnung",
-   "created_at": "2026-12-21T13:43:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.444",
-   "combined": false,
-   "file": {
-    "id": 17441474786,
-    "size_in_bytes": 88083675,
-    "expires_at": "2027-01-20T13:43:58Z",
-    "created_at": "2026-12-21T13:44:02Z"
-   }
-  },
-  {
    "id": 50813884579,
    "run_number": 848,
    "head_branch": "team/stadt",
@@ -801,51 +793,7 @@
     "expires_at": "2027-01-20T13:39:01Z",
     "created_at": "2026-12-21T13:39:06Z"
    }
-  },
-  {
-   "id": 50812903479,
-   "run_number": 838,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7ea0afb5aae929bd03119b933e938df3dabb5bd7",
-   "display_title": "Merge pull request #226 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-21T13:37:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.433",
-   "combined": true,
-   "file": {
-    "id": 17442203458,
-    "size_in_bytes": 86681369,
-    "expires_at": "2027-01-20T13:38:55Z",
-    "created_at": "2026-12-21T13:39:01Z"
-   }
-  },
-  {
-   "id": 50812903479,
-   "run_number": 838,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7ea0afb5aae929bd03119b933e938df3dabb5bd7",
-   "display_title": "Merge pull request #226 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-21T13:37:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.433",
-   "combined": false,
-   "file": {
-    "id": 17442294811,
-    "size_in_bytes": 86680926,
-    "expires_at": "2027-01-20T13:38:29Z",
-    "created_at": "2026-12-21T13:38:35Z"
-   }
   }
  ],
- "at": 1797861096944
+ "at": 1797861114548
 }
