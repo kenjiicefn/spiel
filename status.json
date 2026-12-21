@@ -33,7 +33,7 @@
    "head_sha": "c4d7fa0882eb80f1ff68892a10d31cb9b4232165",
    "display_title": "Frischewarnung und Verluste je Sorte im Cafébüro",
    "created_at": "2026-12-21T13:43:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -793,5 +793,5 @@
    }
   }
  ],
- "at": 1797860641625
+ "at": 1797860658250
 }
