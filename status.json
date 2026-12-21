@@ -2,12 +2,51 @@
  "refs": [
   {
    "ref": "refs/heads/team/npc"
-  },
-  {
-   "ref": "refs/heads/team/stadt"
   }
  ],
  "runs": [
+  {
+   "id": 50892037250,
+   "run_number": 988,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c026334131d06744203c9519fddb50b0f46b729c",
+   "display_title": "Merge pull request #267 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-21T20:29:12Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50891998509,
+   "run_number": 987,
+   "head_branch": "team/npc",
+   "head_sha": "884a45aa72ab8983bf4a432b9fad4b209b7a6c9e",
+   "display_title": "Probleme 13 und 30 · Dienstwege, Gehbewegung und blockierte Türen",
+   "created_at": "2026-12-21T20:28:58Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50891990793,
+   "run_number": 986,
+   "head_branch": "team/npc",
+   "head_sha": "884a45aa72ab8983bf4a432b9fad4b209b7a6c9e",
+   "display_title": "Probleme 13 und 30 · Dienstwege, Gehbewegung und blockierte Türen",
+   "created_at": "2026-12-21T20:28:55Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50891920790,
    "run_number": 985,
@@ -51,12 +90,42 @@
    "head_sha": "eb32cef8a4f5b1800e7d12982ad8eaffac07776f",
    "display_title": "Problem 02 · Volle Warenkörbe auf beiden Etagen abnehmen",
    "created_at": "2026-12-21T20:27:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.578",
+   "combined": true,
+   "file": {
+    "id": 17476687595,
+    "size_in_bytes": 101513230,
+    "expires_at": "2027-01-20T20:28:44Z",
+    "created_at": "2026-12-21T20:28:51Z"
+   }
+  },
+  {
+   "id": 50891668286,
+   "run_number": 983,
+   "head_branch": "team/stadt",
+   "head_sha": "eb32cef8a4f5b1800e7d12982ad8eaffac07776f",
+   "display_title": "Problem 02 · Volle Warenkörbe auf beiden Etagen abnehmen",
+   "created_at": "2026-12-21T20:27:10Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.578",
+   "combined": false,
+   "file": {
+    "id": 17476664622,
+    "size_in_bytes": 101512493,
+    "expires_at": "2027-01-20T20:28:02Z",
+    "created_at": "2026-12-21T20:28:08Z"
+   }
   },
   {
    "id": 50891659273,
@@ -525,95 +594,7 @@
     "expires_at": "2027-01-20T20:22:33Z",
     "created_at": "2026-12-21T20:22:38Z"
    }
-  },
-  {
-   "id": 50890511097,
-   "run_number": 966,
-   "head_branch": "team/npc",
-   "head_sha": "83f919b0f3ab08e3d8259af465fef1c80f8a4b80",
-   "display_title": "Problem 15 · Fingerkontakt folgt den drei Bestellschritten",
-   "created_at": "2026-12-21T20:21:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.561",
-   "combined": true,
-   "file": {
-    "id": 17475654102,
-    "size_in_bytes": 101220615,
-    "expires_at": "2027-01-20T20:22:21Z",
-    "created_at": "2026-12-21T20:22:28Z"
-   }
-  },
-  {
-   "id": 50890511097,
-   "run_number": 966,
-   "head_branch": "team/npc",
-   "head_sha": "83f919b0f3ab08e3d8259af465fef1c80f8a4b80",
-   "display_title": "Problem 15 · Fingerkontakt folgt den drei Bestellschritten",
-   "created_at": "2026-12-21T20:21:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.561",
-   "combined": false,
-   "file": {
-    "id": 17474864763,
-    "size_in_bytes": 100781166,
-    "expires_at": "2027-01-20T20:21:57Z",
-    "created_at": "2026-12-21T20:22:03Z"
-   }
-  },
-  {
-   "id": 50890502733,
-   "run_number": 965,
-   "head_branch": "team/npc",
-   "head_sha": "83f919b0f3ab08e3d8259af465fef1c80f8a4b80",
-   "display_title": "Problem 15 · Fingerkontakt folgt den drei Bestellschritten",
-   "created_at": "2026-12-21T20:21:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.560",
-   "combined": true,
-   "file": {
-    "id": 17477086901,
-    "size_in_bytes": 101220615,
-    "expires_at": "2027-01-20T20:22:18Z",
-    "created_at": "2026-12-21T20:22:25Z"
-   }
-  },
-  {
-   "id": 50890449491,
-   "run_number": 964,
-   "head_branch": "team/npc",
-   "head_sha": "ebd42003b8a59b107efe0a02a2bc6f17ae8ca207",
-   "display_title": "Merge pull request #260 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T20:20:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.559",
-   "combined": true,
-   "file": {
-    "id": 17476743325,
-    "size_in_bytes": 101220737,
-    "expires_at": "2027-01-20T20:21:52Z",
-    "created_at": "2026-12-21T20:21:57Z"
-   }
   }
  ],
- "at": 1797884933186
+ "at": 1797884961429
 }
