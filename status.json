@@ -33,7 +33,7 @@
    "head_sha": "e7ae1f31013b8e2092be2f8c557321b9bad26f91",
    "display_title": "Büroarbeitsplatz mit Blender-Tastatur und Maus",
    "created_at": "2026-12-21T14:33:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -781,29 +781,7 @@
     "expires_at": "2027-01-20T13:47:50Z",
     "created_at": "2026-12-21T13:47:55Z"
    }
-  },
-  {
-   "id": 50814557707,
-   "run_number": 854,
-   "head_branch": "team/kern",
-   "head_sha": "df04300d787354c1c0f0ab6ee38db969891892a2",
-   "display_title": "Räumlicher Klang für Schritte, Eingang, Türen, Mahlwerk und Kassen",
-   "created_at": "2026-12-21T13:47:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.449",
-   "combined": true,
-   "file": {
-    "id": 17443956786,
-    "size_in_bytes": 88384158,
-    "expires_at": "2027-01-20T13:48:44Z",
-    "created_at": "2026-12-21T13:48:49Z"
-   }
   }
  ],
- "at": 1797863594777
+ "at": 1797863610736
 }
