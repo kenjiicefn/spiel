@@ -2,30 +2,23 @@
  "refs": [
   {
    "ref": "refs/heads/team/ausbau"
-  },
-  {
-   "ref": "refs/heads/team/interface"
-  },
-  {
-   "ref": "refs/heads/team/kern"
-  },
-  {
-   "ref": "refs/heads/team/laden"
-  },
-  {
-   "ref": "refs/heads/team/npc"
-  },
-  {
-   "ref": "refs/heads/team/produkte"
-  },
-  {
-   "ref": "refs/heads/team/spielsystem"
-  },
-  {
-   "ref": "refs/heads/team/stadt"
   }
  ],
  "runs": [
+  {
+   "id": 50869986823,
+   "run_number": 914,
+   "head_branch": "team/ausbau",
+   "head_sha": "48825c8c3c273b91b8b493b6f7c759a1bd0d0f7d",
+   "display_title": "Merge pull request #249 from kenjiicefn/team/laden",
+   "created_at": "2026-12-21T18:31:01Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50864265060,
    "run_number": 913,
@@ -625,79 +618,7 @@
     "expires_at": "2027-01-20T16:17:53Z",
     "created_at": "2026-12-21T16:17:59Z"
    }
-  },
-  {
-   "id": 50843605366,
-   "run_number": 895,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d171461e258e94a3cfc5c8499fb5dceb6d87a844",
-   "display_title": "Merge pull request #243 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T16:15:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.490",
-   "combined": true,
-   "file": {
-    "id": 17455149065,
-    "size_in_bytes": 90255954,
-    "expires_at": "2027-01-20T16:16:54Z",
-    "created_at": "2026-12-21T16:17:00Z"
-   }
-  },
-  {
-   "id": 50843605366,
-   "run_number": 895,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d171461e258e94a3cfc5c8499fb5dceb6d87a844",
-   "display_title": "Merge pull request #243 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T16:15:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.490",
-   "combined": false,
-   "file": {
-    "id": 17455483380,
-    "size_in_bytes": 90255508,
-    "expires_at": "2027-01-20T16:16:11Z",
-    "created_at": "2026-12-21T16:16:16Z"
-   }
-  },
-  {
-   "id": 50843535657,
-   "run_number": 894,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e7d86ee89db6adfa2fa49a9e44fbbd5803cf2583",
-   "display_title": "Merge pull request #242 from kenjiicefn/team/laden",
-   "created_at": "2026-12-21T16:14:48Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50843492041,
-   "run_number": 893,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d47244b7d3d9431bd01db549402e53fe318d4984",
-   "display_title": "Merge pull request #241 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T16:14:35Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797876152631
+ "at": 1797877870898
 }
