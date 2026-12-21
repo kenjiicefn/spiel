@@ -368,7 +368,7 @@ func socket_focus(g,dir,depth):
 	beacon.position=Plan.world(g.state.sites[target_site])+Vector3.UP*1.95
 	var name=Plan.MACHINES[target_site][0] if g.state.machines[target_site] else "Freier Anschluss"
 	beacon.modulate=Color("ffd785" if appliance<0 else "87ffc7")
-	beacon.text=name+"\nE · "+("Versetzen" if appliance<0 else ("Abbrechen" if target_site==appliance else "Hier anschließen"))
+	beacon.text=name+"\nE · "+("Versetzen   /   X · Einlagern" if appliance<0 else ("Abbrechen" if target_site==appliance else "Hier anschließen"))
 
 func move_appliance(g):
 	if appliance<0:
@@ -527,7 +527,13 @@ func handle(g,e):
 	if e is InputEventMouseMotion: return false
 	var key=e.keycode if e is InputEventKey and e.pressed and !e.echo else 0
 	var mouse=e.button_index if e is InputEventMouseButton and e.pressed else 0
-	if key==KEY_Z and held<0: undo(g)
+	if key==KEY_X and held<0 and (appliance>=0 or target_site>=0):
+		var machine=appliance if appliance>=0 else target_site
+		Plan.switch_equipment(g,machine,false)
+		appliance=-1
+		target_site=-1
+		if is_instance_valid(beacon): beacon.hide()
+	elif key==KEY_Z and held<0: undo(g)
 	elif key in [KEY_ESCAPE,KEY_B,KEY_V] or mouse==MOUSE_BUTTON_RIGHT:
 		finish(g)
 	elif key==KEY_TAB:
