@@ -133,6 +133,7 @@ static func ready(s,ticket):
 	s.pickups.push_front([ticket,s.time+(7. if ticket.begins_with("P") else 3.8)])
 	s.pickups.resize(mini(4,s.pickups.size()))
 
+const Timing=preload("res://kern/terminalzeit.gd")
 const PHASES=["Auswahl","Warenkorb","Kartenzahlung","In Zubereitung"]
 
 static func address(s,station):
@@ -157,7 +158,7 @@ static func receipt(g,slot):
 	for kind in ids:
 		lines.append("1× "+g.FOOD[kind])
 		total+=g.biz.income(s,kind)
-	var phase=clampi(int(elapsed/.72),0,3)
+	var phase=Timing.phase(elapsed)
 	return {"station":address(s,station),"number":number(s,slot),"phase":phase,
 		"status":PHASES[phase],"items":" + ".join(lines),"amount":total,"elapsed":elapsed}
 
@@ -222,8 +223,8 @@ static func update(g):
 				var age=info[3]
 				selected=info[2]
 				product=info[4]
-				touch.visible=age<2.16 and sin(PI*fmod(age,.72)/.72)>.66
-				touch.position=Vector3(-.119+.238*(info[2]%2),1.571-.188*int(info[2]/2),.102) if age<.72 else Vector3(-.179,1.143,.106)
+				touch.visible=Timing.touch(age)>.66
+				touch.position=Vector3(-.119+.238*(info[2]%2),1.571-.188*int(info[2]/2),.102) if age<Timing.STEP else Vector3(-.179,1.143,.106)
 			for tile in 4:
 				var caption=label.get_parent().get_node("Tile"+str(tile))
 				var text=product if tile==selected else ["Kaffee","Gebäck","Eis","Snacks"][tile]
