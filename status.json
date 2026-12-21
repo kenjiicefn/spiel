@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50806037320,
+   "run_number": 793,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5849e5e65a1eda557aa61fe98435f03df8a47c7d",
+   "display_title": "Merge pull request #211 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T12:59:59Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50805916002,
    "run_number": 792,
    "head_branch": "cafe-weiterentwicklung",
@@ -47,8 +61,8 @@
    "head_sha": "2809d418c718d16b83dba4f007dd971e69bed583",
    "display_title": "Merge pull request #209 from kenjiicefn/team/stadt",
    "created_at": "2026-12-21T12:58:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -675,73 +689,7 @@
     "expires_at": "2027-01-20T12:39:31Z",
     "created_at": "2026-12-21T12:39:35Z"
    }
-  },
-  {
-   "id": 50802099425,
-   "run_number": 771,
-   "head_branch": "team/ausbau",
-   "head_sha": "61a192e2c212ae71ef713af17e3fe8d030248f1e",
-   "display_title": "Blender · sechs ausbaubare Küchenstationen und bewegliche Deckel",
-   "created_at": "2026-12-21T12:36:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.366",
-   "combined": true,
-   "file": {
-    "id": 17437263872,
-    "size_in_bytes": 82641160,
-    "expires_at": "2027-01-20T12:38:31Z",
-    "created_at": "2026-12-21T12:38:37Z"
-   }
-  },
-  {
-   "id": 50802099425,
-   "run_number": 771,
-   "head_branch": "team/ausbau",
-   "head_sha": "61a192e2c212ae71ef713af17e3fe8d030248f1e",
-   "display_title": "Blender · sechs ausbaubare Küchenstationen und bewegliche Deckel",
-   "created_at": "2026-12-21T12:36:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.366",
-   "combined": false,
-   "file": {
-    "id": 17437999615,
-    "size_in_bytes": 82640715,
-    "expires_at": "2027-01-20T12:37:31Z",
-    "created_at": "2026-12-21T12:37:37Z"
-   }
-  },
-  {
-   "id": 50802091221,
-   "run_number": 770,
-   "head_branch": "team/ausbau",
-   "head_sha": "61a192e2c212ae71ef713af17e3fe8d030248f1e",
-   "display_title": "Sechs Küchenstationen mit beweglichen Pressen und gemeinsamer Werkban…",
-   "created_at": "2026-12-21T12:36:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.365",
-   "combined": true,
-   "file": {
-    "id": 17438093644,
-    "size_in_bytes": 82641160,
-    "expires_at": "2027-01-20T12:37:38Z",
-    "created_at": "2026-12-21T12:37:42Z"
-   }
   }
  ],
- "at": 1797857972321
+ "at": 1797858010016
 }
