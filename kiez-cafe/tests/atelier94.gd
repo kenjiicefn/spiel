@@ -30,8 +30,13 @@ func run():
 			g._process(.01)
 	assert(s.bath.count(3)==6)
 	assert(g.guests.tip(s)==6+s.skills[15])
-	assert(g.Profiles.store(99,s))
-	assert(g.Profiles.load_slot(99).bath==s.bath)
+	var slot=g.Profiles.SLOT_COUNT-1
+	for suffix in ["",".bak",".tmp"]:
+		assert(!FileAccess.file_exists(g.Profiles.filename(slot)+suffix))
+	assert(!g.Profiles.store(99,s))
+	assert(g.Profiles.store(slot,s))
+	assert(g.Profiles.load_slot(slot).bath==s.bath)
+	assert(g.Profiles.erase_slot(slot))
 	g.resume()
 	if g.city.wing.bath.has_method("landing"):
 		assert(g.city.allowed(Vector2(-192.95,-15.2)))
