@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 50863476008,
+   "run_number": 910,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ffa8e0e87a1223fa13da1c56b03eca2219d8b9ef",
+   "display_title": "Merge pull request #248 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T17:56:41Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50863436098,
    "run_number": 909,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "8588565c859dda531153359c5e8c0c8d40408e0b",
    "display_title": "Merge pull request #247 from kenjiicefn/team/npc",
    "created_at": "2026-12-21T17:56:28Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -657,29 +671,7 @@
     "expires_at": "2027-01-20T14:43:53Z",
     "created_at": "2026-12-21T14:43:58Z"
    }
-  },
-  {
-   "id": 50825209184,
-   "run_number": 886,
-   "head_branch": "team/npc",
-   "head_sha": "9582528e7453f09b7e315fefb44fda43434dae93",
-   "display_title": "Trinkbewegungen an Halm und Tassenrand ausrichten, Blender-Mokkalöffe…",
-   "created_at": "2026-12-21T14:43:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.481",
-   "combined": true,
-   "file": {
-    "id": 17448016605,
-    "size_in_bytes": 90255932,
-    "expires_at": "2027-01-20T14:44:06Z",
-    "created_at": "2026-12-21T14:44:10Z"
-   }
   }
  ],
- "at": 1797875794330
+ "at": 1797875808859
 }
