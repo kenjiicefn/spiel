@@ -33,12 +33,42 @@
    "head_sha": "18c90f08249e3480f97f70cbb53db9851190a0ad",
    "display_title": "Merge pull request #187 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T06:55:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.313",
+   "combined": true,
+   "file": {
+    "id": 17415036001,
+    "size_in_bytes": 68323572,
+    "expires_at": "2027-01-20T06:57:19Z",
+    "created_at": "2026-12-21T06:57:23Z"
+   }
+  },
+  {
+   "id": 50746928576,
+   "run_number": 718,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "18c90f08249e3480f97f70cbb53db9851190a0ad",
+   "display_title": "Merge pull request #187 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T06:55:53Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.313",
+   "combined": false,
+   "file": {
+    "id": 17414238996,
+    "size_in_bytes": 68323130,
+    "expires_at": "2027-01-20T06:56:27Z",
+    "created_at": "2026-12-21T06:56:30Z"
+   }
   },
   {
    "id": 50746720092,
@@ -599,29 +629,7 @@
     "expires_at": "2027-01-19T22:11:27Z",
     "created_at": "2026-12-20T22:11:31Z"
    }
-  },
-  {
-   "id": 50686713219,
-   "run_number": 697,
-   "head_branch": "team/interface",
-   "head_sha": "e290706ab5b10b4c71a82176726e36ea7ed70aa8",
-   "display_title": "Korb als bearbeitbaren Kassenbon anzeigen und Modulserie anbieten",
-   "created_at": "2026-12-20T22:10:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.292",
-   "combined": true,
-   "file": {
-    "id": 17390333244,
-    "size_in_bytes": 67538276,
-    "expires_at": "2027-01-19T22:11:40Z",
-    "created_at": "2026-12-20T22:11:45Z"
-   }
   }
  ],
- "at": 1797836179613
+ "at": 1797836261558
 }
