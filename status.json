@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 50784454629,
+   "run_number": 749,
+   "head_branch": "team/ausbau",
+   "head_sha": "b375bb89328dc5e83ab9425dd13953847adb6050",
+   "display_title": "Speichertest ausbau/anbau mit gültigem Slot und Prüfung der Obergrenze",
+   "created_at": "2026-12-21T10:52:12Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50784447055,
+   "run_number": 748,
+   "head_branch": "team/ausbau",
+   "head_sha": "b375bb89328dc5e83ab9425dd13953847adb6050",
+   "display_title": "Speichertest ausbau/anbau mit gültigem Slot und Prüfung der Obergrenze",
+   "created_at": "2026-12-21T10:52:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50784445168,
+   "run_number": 747,
+   "head_branch": "team/kern",
+   "head_sha": "142bd4f0cdc8519fda6450e66b864e00c2796b76",
+   "display_title": "Speichertest atelier94 mit gültigem Slot und Prüfung der Obergrenze",
+   "created_at": "2026-12-21T10:52:09Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50784435790,
    "run_number": 746,
    "head_branch": "team/kern",
    "head_sha": "142bd4f0cdc8519fda6450e66b864e00c2796b76",
    "display_title": "Speichertest atelier94 mit gültigem Slot und Prüfung der Obergrenze",
    "created_at": "2026-12-21T10:52:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -691,95 +733,7 @@
     "expires_at": "2027-01-20T09:42:13Z",
     "created_at": "2026-12-21T09:42:17Z"
    }
-  },
-  {
-   "id": 50772125872,
-   "run_number": 726,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "13e19d07269008e552ace4a5b0ea7a5d7c15a060",
-   "display_title": "Merge pull request #189 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T09:39:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.321",
-   "combined": true,
-   "file": {
-    "id": 17426035585,
-    "size_in_bytes": 68403834,
-    "expires_at": "2027-01-20T09:41:28Z",
-    "created_at": "2026-12-21T09:41:39Z"
-   }
-  },
-  {
-   "id": 50772125872,
-   "run_number": 726,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "13e19d07269008e552ace4a5b0ea7a5d7c15a060",
-   "display_title": "Merge pull request #189 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T09:39:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.321",
-   "combined": false,
-   "file": {
-    "id": 17425044014,
-    "size_in_bytes": 68402411,
-    "expires_at": "2027-01-20T09:40:37Z",
-    "created_at": "2026-12-21T09:40:42Z"
-   }
-  },
-  {
-   "id": 50772068388,
-   "run_number": 725,
-   "head_branch": "team/interface",
-   "head_sha": "79acd3659ab4a57438174708cd86b83e0be7bb04",
-   "display_title": "0.10 · Grafikprofile und FPS-Limit direkt im Einstellungsmenü",
-   "created_at": "2026-12-21T09:39:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.320",
-   "combined": true,
-   "file": {
-    "id": 17425715393,
-    "size_in_bytes": 68403834,
-    "expires_at": "2027-01-20T09:40:42Z",
-    "created_at": "2026-12-21T09:40:47Z"
-   }
-  },
-  {
-   "id": 50772068388,
-   "run_number": 725,
-   "head_branch": "team/interface",
-   "head_sha": "79acd3659ab4a57438174708cd86b83e0be7bb04",
-   "display_title": "0.10 · Grafikprofile und FPS-Limit direkt im Einstellungsmenü",
-   "created_at": "2026-12-21T09:39:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.320",
-   "combined": false,
-   "file": {
-    "id": 17424902374,
-    "size_in_bytes": 68326382,
-    "expires_at": "2027-01-20T09:40:31Z",
-    "created_at": "2026-12-21T09:40:36Z"
-   }
   }
  ],
- "at": 1797850328762
+ "at": 1797850344414
 }
