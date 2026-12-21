@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50784158607,
+   "run_number": 744,
+   "head_branch": "team/produkte",
+   "head_sha": "a6cd84496df568ae9fca2a6f1e7bcb41b995445c",
+   "display_title": "Blender · Siebträger, Mühlen, Porzellan und Milchbar",
+   "created_at": "2026-12-21T10:50:24Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50784145801,
+   "run_number": 743,
+   "head_branch": "team/produkte",
+   "head_sha": "a6cd84496df568ae9fca2a6f1e7bcb41b995445c",
+   "display_title": "Dosierbecher mittig unter der Mühle mit Abstand zum Motorgehäuse setzen",
+   "created_at": "2026-12-21T10:50:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50783992024,
    "run_number": 742,
    "head_branch": "team/produkte",
@@ -735,51 +763,7 @@
     "expires_at": "2027-01-20T09:39:30Z",
     "created_at": "2026-12-21T09:39:35Z"
    }
-  },
-  {
-   "id": 50771703659,
-   "run_number": 721,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "596f18952d1175cb6f151d46e44028f1d2d54d41",
-   "display_title": "Merge pull request #188 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T09:37:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.316",
-   "combined": true,
-   "file": {
-    "id": 17424747908,
-    "size_in_bytes": 68324955,
-    "expires_at": "2027-01-20T09:38:46Z",
-    "created_at": "2026-12-21T09:38:51Z"
-   }
-  },
-  {
-   "id": 50771703659,
-   "run_number": 721,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "596f18952d1175cb6f151d46e44028f1d2d54d41",
-   "display_title": "Merge pull request #188 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T09:37:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.316",
-   "combined": false,
-   "file": {
-    "id": 17425550341,
-    "size_in_bytes": 68324509,
-    "expires_at": "2027-01-20T09:38:07Z",
-    "created_at": "2026-12-21T09:38:12Z"
-   }
   }
  ],
- "at": 1797850184831
+ "at": 1797850235260
 }
