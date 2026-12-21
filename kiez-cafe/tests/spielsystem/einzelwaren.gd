@@ -8,12 +8,15 @@ func run():
 	g.set_process(false)
 	g.start(false)
 	var s=g.state
-	s.money=16
+	var prices=[7,8,8,11]
+	s.money=prices.reduce(func(a,b): return a+b)
+	var balance=s.money
 	var start=s.pantry.duplicate()
 	for k in 4:
 		g.order(91+k,1 if k%2==0 else 2)
 		start[k]+=[8,6,10,8][k]
-		assert(s.pantry==start)
+		balance-=prices[k]
+		assert(s.pantry==start and s.money==balance)
 	assert(s.money==0)
 	g.order(92)
 	assert(s.money==0 and s.pantry==start)
