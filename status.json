@@ -47,12 +47,20 @@
    "head_sha": "61a192e2c212ae71ef713af17e3fe8d030248f1e",
    "display_title": "Sechs Küchenstationen mit beweglichen Pressen und gemeinsamer Werkban…",
    "created_at": "2026-12-21T12:36:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.365",
+   "combined": true,
+   "file": {
+    "id": 17438093644,
+    "size_in_bytes": 82641160,
+    "expires_at": "2027-01-20T12:37:38Z",
+    "created_at": "2026-12-21T12:37:42Z"
+   }
   },
   {
    "id": 50801623231,
@@ -773,5 +781,5 @@
    "common": true
   }
  ],
- "at": 1797856625820
+ "at": 1797856682463
 }
