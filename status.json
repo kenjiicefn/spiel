@@ -1,10 +1,20 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/spielsystem"
-  }
- ],
+ "refs": [],
  "runs": [
+  {
+   "id": 50871969954,
+   "run_number": 921,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4578f6073c1df478322443ea268e3eab6c84aec4",
+   "display_title": "Merge pull request #251 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T18:41:34Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50871574687,
    "run_number": 920,
@@ -584,5 +594,5 @@
    "common": true
   }
  ],
- "at": 1797878486627
+ "at": 1797878507617
 }
