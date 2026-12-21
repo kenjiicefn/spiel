@@ -26,12 +26,20 @@
    "head_sha": "5a43362b9e0d7b0afa15c3c1ce940ae31ca4849d",
    "display_title": "Admin mit befülltem Hochregal und nutzbaren Arbeitsplätzen",
    "created_at": "2026-12-21T18:39:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.514",
+   "combined": true,
+   "file": {
+    "id": 17468217071,
+    "size_in_bytes": 98572503,
+    "expires_at": "2027-01-20T18:40:29Z",
+    "created_at": "2026-12-21T18:40:34Z"
+   }
   },
   {
    "id": 50871260786,
@@ -544,51 +552,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50844460036,
-   "run_number": 902,
-   "head_branch": "team/ausbau",
-   "head_sha": "bae47e2159b1e378dc5e622724dceb5a2c9c9760",
-   "display_title": "Regallager mit ausbaubaren XL-Fächern und Warenannahme aus Blender",
-   "created_at": "2026-12-21T16:19:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.497",
-   "combined": true,
-   "file": {
-    "id": 17457295712,
-    "size_in_bytes": 95377504,
-    "expires_at": "2027-01-20T16:20:47Z",
-    "created_at": "2026-12-21T16:20:53Z"
-   }
-  },
-  {
-   "id": 50844460036,
-   "run_number": 902,
-   "head_branch": "team/ausbau",
-   "head_sha": "bae47e2159b1e378dc5e622724dceb5a2c9c9760",
-   "display_title": "Regallager mit ausbaubaren XL-Fächern und Warenannahme aus Blender",
-   "created_at": "2026-12-21T16:19:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.497",
-   "combined": false,
-   "file": {
-    "id": 17456581369,
-    "size_in_bytes": 95377061,
-    "expires_at": "2027-01-20T16:20:02Z",
-    "created_at": "2026-12-21T16:20:06Z"
-   }
   }
  ],
- "at": 1797878387130
+ "at": 1797878452040
 }
