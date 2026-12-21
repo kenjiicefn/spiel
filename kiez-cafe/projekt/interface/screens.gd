@@ -1376,7 +1376,13 @@ func furniture_store():
 		var item=s.extra[k]
 		var sale=g.can_manage(8) and item[1]==null and b.has_method("sell_stored")
 		if sale: btn("Verkauf %d €"%floori(b.price(item[0])*.55),1160,204+i*71,160,54,b.sell_stored.bind(g,k),GOLD,16,!g.can_manage(8))
-		btn(b.title(item[0])+("   /   Aufstellen" if item[1]==null else "   /   Versetzen"),837,204+i*71,315 if sale else 482,54,b.begin.bind(g,k+10),INK,15 if sale else 18,!g.can_manage(8))
+		var paint=s.get("finishes",{}).get(str(k),0)
+		var heading=b.title(item[0])
+		var action="Aufstellen" if item[1]==null else "Versetzen"
+		if paint>0 and paint<b.FINISHES.size():
+			heading=heading.split(" · ")[0]+"\n"+b.FINISHES[paint]+"   /   "+action
+		else: heading+="   /   "+action
+		btn(heading,837,204+i*71,315 if sale else 482,54,b.begin.bind(g,k+10),INK,15 if sale else 18,!g.can_manage(8))
 	btn("‹",837,631,110,52,furniture_page.bind(inventory_page-1),GREEN,22,inventory_page==0)
 	txt("%d / %d"%[inventory_page+1,pages],960,631,220,52,19,INK,1)
 	btn("›",1209,631,110,52,furniture_page.bind(inventory_page+1),GREEN,22,inventory_page+1>=pages)
