@@ -60,12 +60,20 @@
    "head_sha": "c0958c2566eac434a50cbab52b4a29f8351188f8",
    "display_title": "Merge pull request #265 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-21T20:26:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.576",
+   "combined": true,
+   "file": {
+    "id": 17477596954,
+    "size_in_bytes": 101513207,
+    "expires_at": "2027-01-20T20:27:33Z",
+    "created_at": "2026-12-21T20:27:39Z"
+   }
   },
   {
    "id": 50891450653,
@@ -132,12 +140,20 @@
    "head_sha": "59ac34ee7a27548f9d283da3fce115689c12cbd5",
    "display_title": "Problem 29 · Standfläche vor dem Sprung prüfen und Bewegung unterteilen",
    "created_at": "2026-12-21T20:25:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.573",
+   "combined": true,
+   "file": {
+    "id": 17475274403,
+    "size_in_bytes": 101513174,
+    "expires_at": "2027-01-20T20:27:28Z",
+    "created_at": "2026-12-21T20:27:33Z"
+   }
   },
   {
    "id": 50891208879,
@@ -628,51 +644,7 @@
     "expires_at": "2027-01-20T20:21:13Z",
     "created_at": "2026-12-21T20:21:17Z"
    }
-  },
-  {
-   "id": 50890308919,
-   "run_number": 960,
-   "head_branch": "team/ausbau",
-   "head_sha": "a9cc576b715410d3c3ab7202ea0f4cbf4d2a95c6",
-   "display_title": "Problem 08 · freie WC-Türen mit Blender-Rahmen und Kollisionsschutz",
-   "created_at": "2026-12-21T20:19:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.555",
-   "combined": true,
-   "file": {
-    "id": 17476671458,
-    "size_in_bytes": 101220301,
-    "expires_at": "2027-01-20T20:21:12Z",
-    "created_at": "2026-12-21T20:21:17Z"
-   }
-  },
-  {
-   "id": 50890308919,
-   "run_number": 960,
-   "head_branch": "team/ausbau",
-   "head_sha": "a9cc576b715410d3c3ab7202ea0f4cbf4d2a95c6",
-   "display_title": "Problem 08 · freie WC-Türen mit Blender-Rahmen und Kollisionsschutz",
-   "created_at": "2026-12-21T20:19:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.555",
-   "combined": false,
-   "file": {
-    "id": 17476492304,
-    "size_in_bytes": 101220087,
-    "expires_at": "2027-01-20T20:21:02Z",
-    "created_at": "2026-12-21T20:21:07Z"
-   }
   }
  ],
- "at": 1797884857228
+ "at": 1797884870663
 }
