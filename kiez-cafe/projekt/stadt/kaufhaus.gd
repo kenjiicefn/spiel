@@ -208,8 +208,15 @@ func hall(shop):
 			var r=Vector2(maxf(.68,half.x*scale_factor+.09),maxf(.63,half.y*scale_factor+.07))
 			a.box(p+Vector3.UP*.045,Vector3(r.x*2,.09,r.y*2),DARK)
 			a.box(p+Vector3(0,.077,-r.y),Vector3(r.x*2,.026,.022),GOLD)
-			a.box(p+Vector3(0,.253,-r.y),Vector3(1.24,.237,.066),tone)
-			label(game.build.title(kind)+"\n%d €"%game.build.price(kind),p+Vector3(0,.254,-r.y-.04),.073)
+			if kind in PAINTABLE:
+				var rail=preload("res://stadt/markt/farbkarte.scn").instantiate()
+				room.add_child(rail)
+				rail.position=p+Vector3(0,.287,-r.y)
+				samples[kind]=art
+				label(game.build.title(kind)+"\n%d €  /  R · Farbe"%game.build.price(kind),p+Vector3(0,.33,-r.y-.042),.061)
+			else:
+				a.box(p+Vector3(0,.253,-r.y),Vector3(1.24,.237,.066),tone)
+				label(game.build.title(kind)+"\n%d €"%game.build.price(kind),p+Vector3(0,.254,-r.y-.04),.073)
 			var logical=Vector2(p.x+300*level,p.z)
 			obstacles.append(Rect2(logical-r-Vector2.ONE*.185,(r+Vector2.ONE*.185)*2))
 			displays.append([logical,kind,shop])
@@ -282,7 +289,43 @@ func walk(p,d):
 			return q
 	return q if city.allowed(q) else p
 
+const PAINTABLE=[7,9,15,16,17,18,19,22,28,32,33,35,36,37]
+var samples={}
+var finishes={}
+
+# Only basket keys carry the finish. Saves keep their existing catalogue
+# indices and the scanner's finishes dictionary. -1 stays the empty slot.
+static func base_kind(key):
+	return (-key)%100 if key<=-100 else key
+
+static func shade(key):
+	return int(-key/100) if key<=-100 else 0
+
+func variant(kind):
+	var paint=finishes.get(kind,0)
+	return -100*paint-kind if paint else kind
+
+func at_limit(key):
+	var kind=base_kind(key)
+	if kind>=100: return false
+	var count=game.build.count(game.state,kind)
+	for item in cart:
+		if base_kind(item)==kind: count+=1
+	return count>=game.build.limit(game.state)
+
+func _input(event):
+	if !(event is InputEventKey and event.pressed and !event.echo and event.keycode==KEY_R): return
+	if !game or !game.playing or game.page!="" or game.lesson.active or game.build.active or pending: return
+	if game.target!=-11 or counter>=0 or !samples.has(selected): return
+	var paint=(finishes.get(selected,0)+1)%game.build.FINISHES.size()
+	finishes[selected]=paint
+	game.build.stain(samples[selected],paint)
+	game.message(game.build.FINISHES[paint]+" · E zum Einpacken")
+	get_viewport().set_input_as_handled()
+
 func reset():
+	for kind in finishes: game.build.stain(samples[kind],0)
+	finishes.clear()
 	if cooling: cooling.reset()
 	cart.clear()
 	pending=false
@@ -291,6 +334,8 @@ func reset():
 	basket.hide()
 
 func title(key):
+	if key<=-100:
+		return game.build.title(base_kind(key)).split(" · ")[0]+" · "+game.build.FINISHES[shade(key)]
 	if key==Freezer.DOUGH: return "16 × Backteig"
 	if key>=Fruit.FIRST: return Fruit.NAMES[key-Fruit.FIRST]
 	if key>=104: return "10 × "+Special.ING[key-100]
@@ -300,7 +345,7 @@ func cost(key):
 	if key==Freezer.DOUGH: return 11
 	if key>=Fruit.FIRST: return Fruit.PRICE[key-Fruit.FIRST]
 	if key>=104: return Special.SUPPLY[key-100]
-	return Stock.COSTS[key-97] if key>=100 else game.build.price(key)
+	return Stock.COSTS[key-97] if key>=100 else game.build.price(base_kind(key))
 
 # Only complete pairs on one receipt earn the discount. Market stamps
 # can still be collected across separate visits on the same day.
@@ -328,6 +373,7 @@ func checkout(peer,pos,items):
 	var units=[0,0,0,0]
 	var special=[0,0,0,0]
 	var fruit=s.get("fruit",[0,0,0]).duplicate()
+	var kinds=[]
 	var b=game.build
 	if b.active: return "Baumodus beenden"
 	for key in items:
@@ -342,9 +388,13 @@ func checkout(peer,pos,items):
 			else:
 				for j in 4: units[j]+=Stock.BUNDLES[key-97][j]
 		else:
-			if key not in SHOP[shop] or key>=7+Studio.ITEMS.size(): return "Artikel im anderen Laden bezahlen"
-			if key==14 and game.Progress.rank(s)<game.Lounge.LEVEL: return "Terminal erst ab Level 30"
-			if b.count(s,key)+items.count(key)>b.limit(s): return "Limit erreicht · "+title(key)
+			if key<=-100*b.FINISHES.size(): return "Farbe ungültig"
+			var kind=base_kind(key)
+			if key<0 and kind not in PAINTABLE: return "Farbe ungültig"
+			if kind not in SHOP[shop] or kind>=7+Studio.ITEMS.size(): return "Artikel im anderen Laden bezahlen"
+			if kind==14 and game.Progress.rank(s)<game.Lounge.LEVEL: return "Terminal erst ab Level 30"
+			kinds.append(kind)
+			if b.count(s,kind)+kinds.count(kind)>b.limit(s): return "Limit erreicht · "+title(kind)
 	var price=total(items)
 	if s.money<price: return "Zu wenig Guthaben"
 	if food:
@@ -358,9 +408,14 @@ func checkout(peer,pos,items):
 		game.biz.add_stock(s,units)
 		for j in 4:
 			if special[j]>0: Special.add(s,j+4,special[j])
-	elif b.has_method("buy_cart"): b.buy_cart(game,items)
 	else:
-		for key in items: b.buy(game,key)
+		var first=s.extra.size()
+		for i in items.size():
+			var paint=shade(items[i])
+			if paint:
+				if !s.has("finishes"): s.finishes={}
+				s.finishes[str(first+i)]=paint
+		b.buy_cart(game,kinds)
 	stamp(s,items,2 if food else shop)
 	game.save()
 	return ""
@@ -390,11 +445,11 @@ func take():
 		if !game.can_manage(1): game.message("Einkaufsrecht fehlt")
 		elif cart.size()>=12: game.message("Korb voll")
 		elif !cart.is_empty() and active_store!=grocery: game.message("Zuerst den anderen Einkauf abschließen · G zurücklegen")
-		elif selected<100 and game.build.count(game.state,selected)+cart.count(selected)>=game.build.limit(game.state): game.message("Modelllimit erreicht")
+		elif at_limit(selected): game.message("Modelllimit erreicht")
 		elif selected==14 and game.Progress.rank(game.state)<30: game.message("Terminal erst ab Level 30")
 		else:
 			active_store=grocery
-			cart.append(selected)
+			cart.append(variant(selected))
 			game.sound.play("click",.45)
 
 func remove_last():
@@ -443,7 +498,7 @@ func sync_basket():
 		var key=cart[i] if i<cart.size() else -1
 		if i<previous_cart.size() and key==previous_cart[i]: continue
 		var slot=goods[i]
-		slot[0].visible=key>=0 and key<100
+		slot[0].visible=key!=-1 and key<100
 		if i<previous_cart.size() and previous_cart[i]>=100:
 			var old=previous_cart[i]-99
 			slot[old].hide()
@@ -568,6 +623,8 @@ func update(dt):
 			game.hint.text+="\nLager %d · Korb %d · %s +3 €"%( [game.state.get("fruit",[0,0,0])[i],cart.count(selected),Fruit.USE[i]] )
 		if counter<0 and cooling.closed():
 			game.hint.text="Kühlfach öffnet …" if cooling.opening() else "E · Kühlfach öffnen   /   "+title(selected)
+		if counter<0 and samples.has(selected):
+			game.hint.text+="\nR · Farbe wechseln   /   "+game.build.FINISHES[finishes.get(selected,0)]
 		if counter<0 and selected in deal:
 			var partner=deal[1-deal.find(selected)]
 			game.hint.text+="\nMit "+title(partner)+" im selben Korb 2 € sparen"
