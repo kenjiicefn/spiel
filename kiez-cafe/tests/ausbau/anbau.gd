@@ -44,9 +44,14 @@ func run():
 	for i in 6: assert(old.sites[i].is_equal_approx(s.sites[5-i]))
 	assert(old.jobs==s.jobs and old.pantry==s.pantry and old.money==s.money)
 	assert(g.Ausbau.relocate(g,1,s.sites[2]))
-	assert(g.Profiles.store(99,s))
-	var saved=g.Profiles.load_slot(99)
+	var slot=g.Profiles.SLOT_COUNT-1
+	for suffix in ["",".bak",".tmp"]:
+		assert(!FileAccess.file_exists(g.Profiles.filename(slot)+suffix))
+	assert(!g.Profiles.store(99,s))
+	assert(g.Profiles.store(slot,s))
+	var saved=g.Profiles.load_slot(slot)
 	assert(saved.rear_kitchen and saved.sites==s.sites)
+	assert(g.Profiles.erase_slot(slot))
 	var door=g.city.wing.bath.control
 	assert(s.get("cellar_open",true))
 	var steps=preload("res://ausbau/treppe.gd")
