@@ -61,12 +61,42 @@
    "head_sha": "d1eb5fe086e1ff052b07a026b15d1c50baa87cb9",
    "display_title": "Marktbrunnen in Blender, Wasser per GPU und aktuelle Obstauszeichnung",
    "created_at": "2026-12-21T13:43:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.444",
+   "combined": true,
+   "file": {
+    "id": 17442043677,
+    "size_in_bytes": 88084119,
+    "expires_at": "2027-01-20T13:44:42Z",
+    "created_at": "2026-12-21T13:44:46Z"
+   }
+  },
+  {
+   "id": 50813893480,
+   "run_number": 849,
+   "head_branch": "team/stadt",
+   "head_sha": "d1eb5fe086e1ff052b07a026b15d1c50baa87cb9",
+   "display_title": "Marktbrunnen in Blender, Wasser per GPU und aktuelle Obstauszeichnung",
+   "created_at": "2026-12-21T13:43:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.444",
+   "combined": false,
+   "file": {
+    "id": 17441474786,
+    "size_in_bytes": 88083675,
+    "expires_at": "2027-01-20T13:43:58Z",
+    "created_at": "2026-12-21T13:44:02Z"
+   }
   },
   {
    "id": 50813884579,
@@ -769,29 +799,7 @@
     "expires_at": "2027-01-20T13:33:59Z",
     "created_at": "2026-12-21T13:34:06Z"
    }
-  },
-  {
-   "id": 50812062495,
-   "run_number": 827,
-   "head_branch": "team/interface",
-   "head_sha": "4f9b2bed40ae9a721a006b352364e57f4f804e05",
-   "display_title": "Obstkarte im Cafébüro mit Blender-Vorschau und Bestandswarnungen",
-   "created_at": "2026-12-21T13:33:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.422",
-   "combined": true,
-   "file": {
-    "id": 17443056717,
-    "size_in_bytes": 86679026,
-    "expires_at": "2027-01-20T13:34:50Z",
-    "created_at": "2026-12-21T13:34:55Z"
-   }
   }
  ],
- "at": 1797860658250
+ "at": 1797860704468
 }
