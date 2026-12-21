@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 50793512529,
+   "run_number": 761,
+   "head_branch": "team/laden",
+   "head_sha": "fb9da0df66617a215495f8da56d042e0296a632e",
+   "display_title": "Blender-Etagenofen mit getrennter Anzeige beider Backvorgänge",
+   "created_at": "2026-12-21T11:45:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50793503893,
+   "run_number": 760,
+   "head_branch": "team/laden",
+   "head_sha": "fb9da0df66617a215495f8da56d042e0296a632e",
+   "display_title": "Blender-Etagenofen mit getrennter Anzeige beider Backvorgänge",
+   "created_at": "2026-12-21T11:45:48Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50793448148,
    "run_number": 759,
    "head_branch": "team/stadt",
    "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
    "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
    "created_at": "2026-12-21T11:45:29Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "b11d6dfae50c1c4d76dc7e7e3f08321aab38b450",
    "display_title": "Konditorei auf den vier Sondertellern mit Porzellan aus Blender",
    "created_at": "2026-12-21T11:45:24Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -719,29 +747,7 @@
     "expires_at": "2027-01-20T10:24:32Z",
     "created_at": "2026-12-21T10:24:38Z"
    }
-  },
-  {
-   "id": 50779686063,
-   "run_number": 737,
-   "head_branch": "team/stadt",
-   "head_sha": "05b1e41c7f84806ec3bd59906df06ccbbce169a9",
-   "display_title": "Frischeabteilung · Äpfel, Birnen und Orangen aus Blender",
-   "created_at": "2026-12-21T10:23:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.332",
-   "combined": true,
-   "file": {
-    "id": 17428940809,
-    "size_in_bytes": 69161538,
-    "expires_at": "2027-01-20T10:25:01Z",
-    "created_at": "2026-12-21T10:25:05Z"
-   }
   }
  ],
- "at": 1797853540007
+ "at": 1797853555404
 }
