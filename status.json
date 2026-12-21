@@ -47,12 +47,20 @@
    "head_sha": "4baac2b9f4046c60e35d3937e6ae05b115287079",
    "display_title": "Waldbeeren in Blender neu modelliert · Truhe, Regal und Korb",
    "created_at": "2026-12-21T10:21:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.329",
+   "combined": true,
+   "file": {
+    "id": 17428841288,
+    "size_in_bytes": 69100268,
+    "expires_at": "2027-01-20T10:22:10Z",
+    "created_at": "2026-12-21T10:22:15Z"
+   }
   },
   {
    "id": 50776038312,
@@ -759,5 +767,5 @@
    }
   }
  ],
- "at": 1797848491140
+ "at": 1797848553328
 }
