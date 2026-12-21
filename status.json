@@ -47,12 +47,20 @@
    "head_sha": "1aaee8369c287bd1ef80571c975098ec413a885f",
    "display_title": "Wareneingang, Regal, Leergut und vier Waren als Blender-Instanzen",
    "created_at": "2026-12-21T16:16:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.491",
+   "combined": true,
+   "file": {
+    "id": 17456637524,
+    "size_in_bytes": 93875804,
+    "expires_at": "2027-01-20T16:17:53Z",
+    "created_at": "2026-12-21T16:17:59Z"
+   }
   },
   {
    "id": 50843605366,
@@ -657,29 +665,7 @@
     "expires_at": "2027-01-20T14:33:58Z",
     "created_at": "2026-12-21T14:34:03Z"
    }
-  },
-  {
-   "id": 50823210754,
-   "run_number": 874,
-   "head_branch": "team/stadt",
-   "head_sha": "f25bbe0c2c2e336addf2d34c128a71d49c115817",
-   "display_title": "Parkbänke mit Blender-Holzleisten und Metallgestell",
-   "created_at": "2026-12-21T14:32:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.469",
-   "combined": true,
-   "file": {
-    "id": 17446139608,
-    "size_in_bytes": 90134957,
-    "expires_at": "2027-01-20T14:33:59Z",
-    "created_at": "2026-12-21T14:34:05Z"
-   }
   }
  ],
- "at": 1797869838728
+ "at": 1797869896217
 }
