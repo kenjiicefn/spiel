@@ -27,18 +27,76 @@
  ],
  "runs": [
   {
-   "id": 50808613785,
-   "run_number": 806,
-   "head_branch": "team/stadt",
-   "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
-   "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
-   "created_at": "2026-12-21T13:14:10Z",
+   "id": 50808862668,
+   "run_number": 808,
+   "head_branch": "team/interface",
+   "head_sha": "c9267917102b276bd870324a0532641c39101a10",
+   "display_title": "Farben im Warenkorb und Inventar sowie Tagesrabatte ausweisen",
+   "created_at": "2026-12-21T13:15:29Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50808835823,
+   "run_number": 807,
+   "head_branch": "team/interface",
+   "head_sha": "c9267917102b276bd870324a0532641c39101a10",
+   "display_title": "Farben im Warenkorb und Inventar sowie Tagesrabatte ausweisen",
+   "created_at": "2026-12-21T13:15:20Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 50808613785,
+   "run_number": 806,
+   "head_branch": "team/stadt",
+   "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
+   "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
+   "created_at": "2026-12-21T13:14:10Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.401",
+   "combined": true,
+   "file": {
+    "id": 17440714612,
+    "size_in_bytes": 83794964,
+    "expires_at": "2027-01-20T13:15:15Z",
+    "created_at": "2026-12-21T13:15:19Z"
+   }
+  },
+  {
+   "id": 50808613785,
+   "run_number": 806,
+   "head_branch": "team/stadt",
+   "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
+   "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
+   "created_at": "2026-12-21T13:14:10Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.401",
+   "combined": false,
+   "file": {
+    "id": 17440837168,
+    "size_in_bytes": 83793825,
+    "expires_at": "2027-01-20T13:14:51Z",
+    "created_at": "2026-12-21T13:14:56Z"
+   }
   },
   {
    "id": 50808588544,
@@ -47,12 +105,20 @@
    "head_sha": "705130691b71289bdebe732dbd295b54773045f7",
    "display_title": "14 Ausstellungsstücke mit Blender-Farbmustern und Variantenkauf",
    "created_at": "2026-12-21T13:14:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.400",
+   "combined": true,
+   "file": {
+    "id": 17440108284,
+    "size_in_bytes": 83794964,
+    "expires_at": "2027-01-20T13:15:15Z",
+    "created_at": "2026-12-21T13:15:21Z"
+   }
   },
   {
    "id": 50808578071,
@@ -61,12 +127,42 @@
    "head_sha": "f4c4de8449d03a08cf8559e2380242902c2b14fd",
    "display_title": "Blender-Polster mit Vertexfarben im Möbelscanner einfärben",
    "created_at": "2026-12-21T13:13:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.399",
+   "combined": true,
+   "file": {
+    "id": 17439859735,
+    "size_in_bytes": 83794963,
+    "expires_at": "2027-01-20T13:15:13Z",
+    "created_at": "2026-12-21T13:15:18Z"
+   }
+  },
+  {
+   "id": 50808578071,
+   "run_number": 804,
+   "head_branch": "team/ausbau",
+   "head_sha": "f4c4de8449d03a08cf8559e2380242902c2b14fd",
+   "display_title": "Blender-Polster mit Vertexfarben im Möbelscanner einfärben",
+   "created_at": "2026-12-21T13:13:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.399",
+   "combined": false,
+   "file": {
+    "id": 17439529916,
+    "size_in_bytes": 83721585,
+    "expires_at": "2027-01-20T13:14:36Z",
+    "created_at": "2026-12-21T13:14:40Z"
+   }
   },
   {
    "id": 50808554021,
@@ -623,117 +719,7 @@
     "expires_at": "2027-01-20T12:57:42Z",
     "created_at": "2026-12-21T12:57:47Z"
    }
-  },
-  {
-   "id": 50805422264,
-   "run_number": 786,
-   "head_branch": "team/stadt",
-   "head_sha": "eb9bb52203d9ede7c44b64529ca90afacdc9bf39",
-   "display_title": "Lose Früchte direkt aus sechs Obstkisten einkaufen",
-   "created_at": "2026-12-21T12:56:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.381",
-   "combined": true,
-   "file": {
-    "id": 17440136058,
-    "size_in_bytes": 83272631,
-    "expires_at": "2027-01-20T12:57:20Z",
-    "created_at": "2026-12-21T12:57:25Z"
-   }
-  },
-  {
-   "id": 50805422264,
-   "run_number": 786,
-   "head_branch": "team/stadt",
-   "head_sha": "eb9bb52203d9ede7c44b64529ca90afacdc9bf39",
-   "display_title": "Lose Früchte direkt aus sechs Obstkisten einkaufen",
-   "created_at": "2026-12-21T12:56:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.381",
-   "combined": false,
-   "file": {
-    "id": 17438604183,
-    "size_in_bytes": 83272191,
-    "expires_at": "2027-01-20T12:57:03Z",
-    "created_at": "2026-12-21T12:57:09Z"
-   }
-  },
-  {
-   "id": 50805397168,
-   "run_number": 785,
-   "head_branch": "team/stadt",
-   "head_sha": "eb9bb52203d9ede7c44b64529ca90afacdc9bf39",
-   "display_title": "Lose Früchte direkt aus sechs Obstkisten einkaufen",
-   "created_at": "2026-12-21T12:56:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.380",
-   "combined": true,
-   "file": {
-    "id": 17439496970,
-    "size_in_bytes": 83272631,
-    "expires_at": "2027-01-20T12:57:43Z",
-    "created_at": "2026-12-21T12:57:49Z"
-   }
-  },
-  {
-   "id": 50804859231,
-   "run_number": 784,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2d0e116649969c6c182c501341f7affe1ba1d083",
-   "display_title": "Merge pull request #208 from kenjiicefn/team/npc",
-   "created_at": "2026-12-21T12:52:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.379",
-   "combined": true,
-   "file": {
-    "id": 17439317010,
-    "size_in_bytes": 83240367,
-    "expires_at": "2027-01-20T12:54:15Z",
-    "created_at": "2026-12-21T12:54:20Z"
-   }
-  },
-  {
-   "id": 50804859231,
-   "run_number": 784,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2d0e116649969c6c182c501341f7affe1ba1d083",
-   "display_title": "Merge pull request #208 from kenjiicefn/team/npc",
-   "created_at": "2026-12-21T12:52:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.379",
-   "combined": false,
-   "file": {
-    "id": 17438447925,
-    "size_in_bytes": 83239925,
-    "expires_at": "2027-01-20T12:53:40Z",
-    "created_at": "2026-12-21T12:53:45Z"
-   }
   }
  ],
- "at": 1797858920666
+ "at": 1797858935900
 }
