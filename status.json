@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50779963858,
+   "run_number": 739,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "349e2a1aed3dd4dd37d84cfbbad1806458547de8",
+   "display_title": "Merge pull request #194 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-21T10:25:15Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50779695732,
    "run_number": 738,
    "head_branch": "team/stadt",
    "head_sha": "05b1e41c7f84806ec3bd59906df06ccbbce169a9",
    "display_title": "Frischeabteilung · Äpfel, Birnen und Orangen aus Blender",
    "created_at": "2026-12-21T10:23:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.333",
+   "combined": true,
+   "file": {
+    "id": 17428836088,
+    "size_in_bytes": 69161543,
+    "expires_at": "2027-01-20T10:24:48Z",
+    "created_at": "2026-12-21T10:24:53Z"
+   }
+  },
+  {
+   "id": 50779695732,
+   "run_number": 738,
+   "head_branch": "team/stadt",
+   "head_sha": "05b1e41c7f84806ec3bd59906df06ccbbce169a9",
+   "display_title": "Frischeabteilung · Äpfel, Birnen und Orangen aus Blender",
+   "created_at": "2026-12-21T10:23:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.333",
+   "combined": false,
+   "file": {
+    "id": 17428259023,
+    "size_in_bytes": 69161098,
+    "expires_at": "2027-01-20T10:24:32Z",
+    "created_at": "2026-12-21T10:24:38Z"
+   }
   },
   {
    "id": 50779686063,
@@ -47,12 +91,20 @@
    "head_sha": "05b1e41c7f84806ec3bd59906df06ccbbce169a9",
    "display_title": "Frischeabteilung · Äpfel, Birnen und Orangen aus Blender",
    "created_at": "2026-12-21T10:23:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.332",
+   "combined": true,
+   "file": {
+    "id": 17428940809,
+    "size_in_bytes": 69161538,
+    "expires_at": "2027-01-20T10:25:01Z",
+    "created_at": "2026-12-21T10:25:05Z"
+   }
   },
   {
    "id": 50779518339,
@@ -759,5 +811,5 @@
    }
   }
  ],
- "at": 1797848663539
+ "at": 1797848728201
 }
