@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50772413153,
+   "run_number": 727,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ab7a3d562af9e0bd66a9ae517bfa17e3b0c9b7f2",
+   "display_title": "Merge pull request #190 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T09:41:30Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50772125872,
    "run_number": 726,
    "head_branch": "cafe-weiterentwicklung",
@@ -649,5 +663,5 @@
    }
   }
  ],
- "at": 1797846088990
+ "at": 1797846105602
 }
