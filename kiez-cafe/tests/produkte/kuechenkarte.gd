@@ -15,6 +15,15 @@ func run():
 		var dish=tray.get_child(0)
 		assert(dish.name=="Spezialitaet%d"%id)
 		assert(dish.get_child(0).mesh.get_surface_count()>=1)
+		var serving=preload("res://produkte/teller.gd").make(id)
+		assert(serving.get_child(0).name=="Saucer")
+		var portion=serving.get_child(1)
+		var guest=g.guests.designs[id].get_node("Vessel" if id in [16,17] else "Portion").get_child(0)
+		assert(portion.get_child_count()==dish.get_child_count())
+		for part in dish.get_children():
+			assert(part.mesh==portion.get_node(NodePath(part.name)).mesh)
+			assert(part.mesh==guest.get_node(NodePath(part.name)).mesh)
+		serving.free()
 		if id>=18:
 			assert(dish.has_node("Rosetta") and dish.has_node("Kruste"))
 			assert(dish.get_node("Rosetta").material_override==wing.bread[id%2])

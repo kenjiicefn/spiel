@@ -99,6 +99,10 @@ for top in (False,True):
             box(i*16,11.4,0,5,1.7,96,'713415',.8)
         for j in range(38):
             drop(U(-66,66),12,U(-41,41),2.8,1,1.4,'ffdea0',U(-.3,.3))
+    # Blistered crust on both long cut edges.
+    for side in (-1,1):
+        for j in range(13):
+            drop(-65+j*10.6,U(-3,3),side*54,U(1.6,3.8),U(.65,1.8),.9,'9b5123' if j%3 else 'ffe4af')
     save('Kruste'+str(int(top)))
 for j in range(12):
     a=j*m.tau/12
@@ -108,4 +112,6 @@ for x in [-47,0,47]:
     rod((x,10,22),(x,11,22),25,'ed6233')
 box(0,12,0,147,6,102,'ffc544',2)
 for x in [-47,42]:drop(x,9,52,17,6,8,'ffbd38')
+for i in range(9):
+    drop(-58+i*14.5,10,49+U(-3,3),8,2,7,'306b31',U(-.45,.45))
 save('Belag')
