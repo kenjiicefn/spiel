@@ -1,13 +1,52 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
    "ref": "refs/heads/team/kern"
   }
  ],
  "runs": [
+  {
+   "id": 50891450653,
+   "run_number": 980,
+   "head_branch": "team/kern",
+   "head_sha": "59ac34ee7a27548f9d283da3fce115689c12cbd5",
+   "display_title": "Problem 29 · Standfläche vor dem Sprung prüfen und Bewegung unterteilen",
+   "created_at": "2026-12-21T20:26:02Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50891445820,
+   "run_number": 979,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c0958c2566eac434a50cbab52b4a29f8351188f8",
+   "display_title": "Merge pull request #265 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T20:26:00Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50891438875,
+   "run_number": 978,
+   "head_branch": "team/kern",
+   "head_sha": "59ac34ee7a27548f9d283da3fce115689c12cbd5",
+   "display_title": "Problem 29 · Standfläche vor dem Sprung prüfen und Bewegung unterteilen",
+   "created_at": "2026-12-21T20:25:58Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50891208879,
    "run_number": 977,
@@ -569,21 +608,7 @@
     "expires_at": "2027-01-20T20:18:32Z",
     "created_at": "2026-12-21T20:18:37Z"
    }
-  },
-  {
-   "id": 50889799182,
-   "run_number": 957,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "76845fc78f878f2aea0ebf91e58a3ac2f975a006",
-   "display_title": "Merge pull request #259 from kenjiicefn/team/interface",
-   "created_at": "2026-12-21T20:17:13Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797884755188
+ "at": 1797884770214
 }
