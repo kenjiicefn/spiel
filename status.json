@@ -5,9 +5,40 @@
   },
   {
    "ref": "refs/heads/team/interface"
+  },
+  {
+   "ref": "refs/heads/team/kern"
   }
  ],
  "runs": [
+  {
+   "id": 50891150908,
+   "run_number": 976,
+   "head_branch": "team/kern",
+   "head_sha": "60ae9dc5d7e8aeb0455711df4bfe0e86563e9faa",
+   "display_title": "Merge pull request #263 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T20:24:29Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50891136371,
+   "run_number": 975,
+   "head_branch": "team/ausbau",
+   "head_sha": "b6ae2a88a4af6553e490dca018682a1c8fbbe8cf",
+   "display_title": "Problem 34 · Wohnwerk-Vitrine mit fünf Blender-Torten",
+   "created_at": "2026-12-21T20:24:24Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50891126203,
    "run_number": 974,
@@ -15,7 +46,7 @@
    "head_sha": "b6ae2a88a4af6553e490dca018682a1c8fbbe8cf",
    "display_title": "Problem 34 · Wohnwerk-Vitrine mit fünf Blender-Torten",
    "created_at": "2026-12-21T20:24:21Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -43,12 +74,42 @@
    "head_sha": "759c3e09ec92ad769bb73ff40eced15a8dc9bb31",
    "display_title": "Problem 28 · Projekte, Verkaufsorte und Platzieren nach Bestand",
    "created_at": "2026-12-21T20:22:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.567",
+   "combined": true,
+   "file": {
+    "id": 17476783465,
+    "size_in_bytes": 101221658,
+    "expires_at": "2027-01-20T20:24:26Z",
+    "created_at": "2026-12-21T20:24:31Z"
+   }
+  },
+  {
+   "id": 50890829616,
+   "run_number": 972,
+   "head_branch": "team/interface",
+   "head_sha": "759c3e09ec92ad769bb73ff40eced15a8dc9bb31",
+   "display_title": "Problem 28 · Projekte, Verkaufsorte und Platzieren nach Bestand",
+   "created_at": "2026-12-21T20:22:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.567",
+   "combined": false,
+   "file": {
+    "id": 17474854706,
+    "size_in_bytes": 101221439,
+    "expires_at": "2027-01-20T20:23:43Z",
+    "created_at": "2026-12-21T20:23:49Z"
+   }
   },
   {
    "id": 50890822899,
@@ -123,8 +184,8 @@
    "head_sha": "0f6919f419b71301bf6c08b2949b672ba327f27e",
    "display_title": "Merge pull request #262 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-21T20:22:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -575,73 +636,7 @@
     "expires_at": "2027-01-20T20:16:32Z",
     "created_at": "2026-12-21T20:16:39Z"
    }
-  },
-  {
-   "id": 50889409158,
-   "run_number": 952,
-   "head_branch": "team/interface",
-   "head_sha": "5bb35b899e8ebdfbdae9859c2ecf63f9a6ae6007",
-   "display_title": "Probleme 10 und 15 · zwei stabile Kameras und vier Live-Bons am Team-PC",
-   "created_at": "2026-12-21T20:15:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.547",
-   "combined": true,
-   "file": {
-    "id": 17477175638,
-    "size_in_bytes": 100780912,
-    "expires_at": "2027-01-20T20:16:46Z",
-    "created_at": "2026-12-21T20:16:53Z"
-   }
-  },
-  {
-   "id": 50889409158,
-   "run_number": 952,
-   "head_branch": "team/interface",
-   "head_sha": "5bb35b899e8ebdfbdae9859c2ecf63f9a6ae6007",
-   "display_title": "Probleme 10 und 15 · zwei stabile Kameras und vier Live-Bons am Team-PC",
-   "created_at": "2026-12-21T20:15:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.547",
-   "combined": false,
-   "file": {
-    "id": 17476156664,
-    "size_in_bytes": 100780672,
-    "expires_at": "2027-01-20T20:16:03Z",
-    "created_at": "2026-12-21T20:16:09Z"
-   }
-  },
-  {
-   "id": 50889394855,
-   "run_number": 951,
-   "head_branch": "team/interface",
-   "head_sha": "5bb35b899e8ebdfbdae9859c2ecf63f9a6ae6007",
-   "display_title": "Probleme 10 und 15 · zwei stabile Kameras und vier Live-Bons am Team-PC",
-   "created_at": "2026-12-21T20:15:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.546",
-   "combined": true,
-   "file": {
-    "id": 17474599114,
-    "size_in_bytes": 100780886,
-    "expires_at": "2027-01-20T20:16:18Z",
-    "created_at": "2026-12-21T20:16:24Z"
-   }
   }
  ],
- "at": 1797884663608
+ "at": 1797884679138
 }
