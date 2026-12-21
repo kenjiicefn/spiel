@@ -27,18 +27,76 @@
  ],
  "runs": [
   {
+   "id": 50814328634,
+   "run_number": 853,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e3c7ef7402caf3f557be9873e90183529b050d62",
+   "display_title": "Merge pull request #230 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-21T13:45:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 50814320522,
+   "run_number": 852,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f49fd4d03401b23bade67c6cb3c833da328ff02c",
+   "display_title": "Merge pull request #231 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T13:45:41Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50813993747,
    "run_number": 851,
    "head_branch": "team/interface",
    "head_sha": "c4d7fa0882eb80f1ff68892a10d31cb9b4232165",
    "display_title": "Frischewarnung und Verluste je Sorte im Cafébüro",
    "created_at": "2026-12-21T13:43:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.446",
+   "combined": true,
+   "file": {
+    "id": 17442483046,
+    "size_in_bytes": 88084523,
+    "expires_at": "2027-01-20T13:45:15Z",
+    "created_at": "2026-12-21T13:45:21Z"
+   }
+  },
+  {
+   "id": 50813993747,
+   "run_number": 851,
+   "head_branch": "team/interface",
+   "head_sha": "c4d7fa0882eb80f1ff68892a10d31cb9b4232165",
+   "display_title": "Frischewarnung und Verluste je Sorte im Cafébüro",
+   "created_at": "2026-12-21T13:43:53Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.446",
+   "combined": false,
+   "file": {
+    "id": 17443556418,
+    "size_in_bytes": 86855172,
+    "expires_at": "2027-01-20T13:44:47Z",
+    "created_at": "2026-12-21T13:44:53Z"
+   }
   },
   {
    "id": 50813984191,
@@ -47,12 +105,20 @@
    "head_sha": "c4d7fa0882eb80f1ff68892a10d31cb9b4232165",
    "display_title": "Frischewarnung und Verluste je Sorte im Cafébüro",
    "created_at": "2026-12-21T13:43:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.445",
+   "combined": true,
+   "file": {
+    "id": 17443462857,
+    "size_in_bytes": 88084521,
+    "expires_at": "2027-01-20T13:45:15Z",
+    "created_at": "2026-12-21T13:45:21Z"
+   }
   },
   {
    "id": 50813893480,
@@ -105,12 +171,20 @@
    "head_sha": "d1eb5fe086e1ff052b07a026b15d1c50baa87cb9",
    "display_title": "Marktbrunnen in Blender, Wasser per GPU und aktuelle Obstauszeichnung",
    "created_at": "2026-12-21T13:43:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.443",
+   "combined": true,
+   "file": {
+    "id": 17443960175,
+    "size_in_bytes": 88084118,
+    "expires_at": "2027-01-20T13:45:19Z",
+    "created_at": "2026-12-21T13:45:25Z"
+   }
   },
   {
    "id": 50813786172,
@@ -733,73 +807,7 @@
     "expires_at": "2027-01-20T13:35:02Z",
     "created_at": "2026-12-21T13:35:08Z"
    }
-  },
-  {
-   "id": 50812218657,
-   "run_number": 829,
-   "head_branch": "team/spielsystem",
-   "head_sha": "e0e3cf9ba970258a2a716d43b9700e611a3a1a6b",
-   "display_title": "Frische Beilagen für 15 Spezialitäten an allen drei Kassen",
-   "created_at": "2026-12-21T13:33:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.424",
-   "combined": true,
-   "file": {
-    "id": 17442492115,
-    "size_in_bytes": 86681179,
-    "expires_at": "2027-01-20T13:35:12Z",
-    "created_at": "2026-12-21T13:35:17Z"
-   }
-  },
-  {
-   "id": 50812071998,
-   "run_number": 828,
-   "head_branch": "team/interface",
-   "head_sha": "4f9b2bed40ae9a721a006b352364e57f4f804e05",
-   "display_title": "Obstkarte im Cafébüro mit Blender-Vorschau und Bestandswarnungen",
-   "created_at": "2026-12-21T13:33:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.423",
-   "combined": true,
-   "file": {
-    "id": 17441989631,
-    "size_in_bytes": 86679026,
-    "expires_at": "2027-01-20T13:34:31Z",
-    "created_at": "2026-12-21T13:34:37Z"
-   }
-  },
-  {
-   "id": 50812071998,
-   "run_number": 828,
-   "head_branch": "team/interface",
-   "head_sha": "4f9b2bed40ae9a721a006b352364e57f4f804e05",
-   "display_title": "Obstkarte im Cafébüro mit Blender-Vorschau und Bestandswarnungen",
-   "created_at": "2026-12-21T13:33:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.423",
-   "combined": false,
-   "file": {
-    "id": 17442721059,
-    "size_in_bytes": 86678583,
-    "expires_at": "2027-01-20T13:33:59Z",
-    "created_at": "2026-12-21T13:34:06Z"
-   }
   }
  ],
- "at": 1797860704468
+ "at": 1797860749137
 }
