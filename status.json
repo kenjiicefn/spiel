@@ -33,12 +33,42 @@
    "head_sha": "62281e05d256b932fca64912e0479ebc82094896",
    "display_title": "Caféstart mit echter Ladeanzeige und Blender-Tasse",
    "created_at": "2026-12-21T14:37:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.480",
+   "combined": true,
+   "file": {
+    "id": 17447596458,
+    "size_in_bytes": 90135316,
+    "expires_at": "2027-01-20T14:38:39Z",
+    "created_at": "2026-12-21T14:38:45Z"
+   }
+  },
+  {
+   "id": 50824129353,
+   "run_number": 885,
+   "head_branch": "team/kern",
+   "head_sha": "62281e05d256b932fca64912e0479ebc82094896",
+   "display_title": "Caféstart mit echter Ladeanzeige und Blender-Tasse",
+   "created_at": "2026-12-21T14:37:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.480",
+   "combined": false,
+   "file": {
+    "id": 17448470021,
+    "size_in_bytes": 88675866,
+    "expires_at": "2027-01-20T14:38:12Z",
+    "created_at": "2026-12-21T14:38:18Z"
+   }
   },
   {
    "id": 50824114147,
@@ -47,12 +77,20 @@
    "head_sha": "62281e05d256b932fca64912e0479ebc82094896",
    "display_title": "Ressourcengruppen einmal laden und Thread beim Beenden schließen",
    "created_at": "2026-12-21T14:37:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.479",
+   "combined": true,
+   "file": {
+    "id": 17446918491,
+    "size_in_bytes": 90135314,
+    "expires_at": "2027-01-20T14:38:40Z",
+    "created_at": "2026-12-21T14:38:45Z"
+   }
   },
   {
    "id": 50823657020,
@@ -803,5 +841,5 @@
    }
   }
  ],
- "at": 1797863865846
+ "at": 1797863943812
 }
