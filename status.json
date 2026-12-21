@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50805655886,
+   "run_number": 790,
+   "head_branch": "team/npc",
+   "head_sha": "03a1098dd7df89f517fce2c5fb393a683026a4bd",
+   "display_title": "Blender-Fruchtteller passend zur Bestellung in zwei Bissen leeren",
+   "created_at": "2026-12-21T12:57:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50805634677,
+   "run_number": 789,
+   "head_branch": "team/npc",
+   "head_sha": "03a1098dd7df89f517fce2c5fb393a683026a4bd",
+   "display_title": "Blender-Fruchtteller passend zur Bestellung in zwei Bissen leeren",
+   "created_at": "2026-12-21T12:57:30Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50805499130,
    "run_number": 788,
    "head_branch": "team/spielsystem",
@@ -61,12 +89,42 @@
    "head_sha": "eb9bb52203d9ede7c44b64529ca90afacdc9bf39",
    "display_title": "Lose Früchte direkt aus sechs Obstkisten einkaufen",
    "created_at": "2026-12-21T12:56:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.381",
+   "combined": true,
+   "file": {
+    "id": 17440136058,
+    "size_in_bytes": 83272631,
+    "expires_at": "2027-01-20T12:57:20Z",
+    "created_at": "2026-12-21T12:57:25Z"
+   }
+  },
+  {
+   "id": 50805422264,
+   "run_number": 786,
+   "head_branch": "team/stadt",
+   "head_sha": "eb9bb52203d9ede7c44b64529ca90afacdc9bf39",
+   "display_title": "Lose Früchte direkt aus sechs Obstkisten einkaufen",
+   "created_at": "2026-12-21T12:56:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.381",
+   "combined": false,
+   "file": {
+    "id": 17438604183,
+    "size_in_bytes": 83272191,
+    "expires_at": "2027-01-20T12:57:03Z",
+    "created_at": "2026-12-21T12:57:09Z"
+   }
   },
   {
    "id": 50805397168,
@@ -681,51 +739,7 @@
     "expires_at": "2027-01-20T12:33:06Z",
     "created_at": "2026-12-21T12:33:10Z"
    }
-  },
-  {
-   "id": 50794834465,
-   "run_number": 766,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "392fc29b6d591f914eca4a3903b1259afa4e919a",
-   "display_title": "Merge pull request #202 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T11:54:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.361",
-   "combined": true,
-   "file": {
-    "id": 17434619755,
-    "size_in_bytes": 77601910,
-    "expires_at": "2027-01-20T11:55:07Z",
-    "created_at": "2026-12-21T11:55:10Z"
-   }
-  },
-  {
-   "id": 50794834465,
-   "run_number": 766,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "392fc29b6d591f914eca4a3903b1259afa4e919a",
-   "display_title": "Merge pull request #202 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T11:54:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.361",
-   "combined": false,
-   "file": {
-    "id": 17435267728,
-    "size_in_bytes": 77601466,
-    "expires_at": "2027-01-20T11:55:05Z",
-    "created_at": "2026-12-21T11:55:10Z"
-   }
   }
  ],
- "at": 1797857826817
+ "at": 1797857865407
 }
