@@ -229,26 +229,13 @@ func build_line():
 	g=preload("res://kern/crafts.gd").new(appliances,true)
 	detail=preload("res://produkte/barista.gd").new(appliances)
 	var start=get_child_count()
-	box(2.72, 1.445, -4.38, 1.52, 0.88, 0.71, "494d50")
+	detail.mount(preload("res://laden/ofen/Etagenofen.scn"),Vector3(2.72,1.005,-4.05))
 	for j in 2:
-		box(2.72, 1.23 + j * 0.409, -4.0, 1.31, 0.32, 0.052, K)
 		var h=1.23+j*.409
 		display.oven(self,h,j)
-		box(2.62,h-.123,-3.864,1.09,.014,.249,"939697")
 		glass(2.62,h-.026,-3.738,1.105,.218,.008)
-		for side in [-1,1]:
-			box(2.62+side*.566,h,-3.86,.039,.315,.267,K)
-			box(2.62,h+side*.138,-3.86,1.12,.047,.269,K)
-		g.rod(Vector3(2.12,h+.106,-3.706),Vector3(3.12,h+.106,-3.706),.032,"bbbbbb")
-		for n in [-1,1]:
-			box(3.274,h+n*.068,-3.86,.119,.136,.213,K)
-			detail.turn(Vector3(3.274,h+n*.068,-3.756),[[42,0],[43,24],[38,32],[0,32]],"d1cbc6",.75,Vector3(PI/2,0,0))
-			box(3.274,h+n*.068+.02,-3.722,.006,.026,.004,K)
 	display.oven_panel(self)
-	signpost("BACKOFEN",2.72,1.97,-4.49,.085)
-	for j in 2:
-		for i in 16:
-			box(2.16+i*.06,1.044+j*.41,-4.004,.039,.018,.052,K)
+	signpost("BACKOFEN",2.72,2.067,-4.49,.085)
 	g.finish()
 	g=cafe
 	detail=model
