@@ -33,7 +33,7 @@
    "head_sha": "c9267917102b276bd870324a0532641c39101a10",
    "display_title": "Farben im Warenkorb und Inventar sowie Tagesrabatte ausweisen",
    "created_at": "2026-12-21T13:15:29Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -721,5 +721,5 @@
    }
   }
  ],
- "at": 1797858935900
+ "at": 1797858949421
 }
