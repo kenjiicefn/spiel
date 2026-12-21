@@ -63,19 +63,9 @@ func build(c):
 	a.box(Vector3(3,1.8,-14.4),Vector3(6,3.6,.18),"687574")
 	for i in 4:
 		var x=.96+i*1.35
-		for d in [-.64,.64]:
-			for z in [-14.04,-13.31]:
-				a.box(Vector3(x+d,1.46,z),Vector3(.074,2.92,.074),DARK)
-				a.box(Vector3(x+d,.137,z),Vector3(.127,.274,.127),GOLD)
-				for k in 16: a.box(Vector3(x+d,.34+k*.154,z+.04),Vector3(.019,.052,.009),STEEL)
-			a.rod(Vector3(x+d,.33,-14.04),Vector3(x+d,1.69,-13.31),.033,STEEL)
-			a.rod(Vector3(x+d,1.69,-13.31),Vector3(x+d,2.73,-14.04),.033,STEEL)
-		a.box(Vector3(x,2.87,-13.71),Vector3(1.34,.31,.89),DARK)
-		a.box(Vector3(x,2.731,-13.25),Vector3(1.26,.025,.037),GOLD)
+		salon.mount(salon.racks,"Rueckwand",Vector3(x,0,-13.7))
 		for j in 3:
 			var p=Vector3(x,.23+j*.82,-13.7)
-			a.box(p,Vector3(1.35,.09,.85),"99643a")
-			a.box(p+Vector3(0,0,.435),Vector3(1.27,.102,.049),DARK)
 			a.box(p+Vector3(0,-.041,.46),Vector3(1.21,.012,.009),"ffda92",Vector3.ZERO,true)
 			for side in [-1,1]: a.ball(p+Vector3(side*.55,0,.461),Vector3.ONE*.033,STEEL)
 			var crate=Node3D.new()
