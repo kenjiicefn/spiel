@@ -376,10 +376,13 @@ func workshop(u,devices):
 		u.box(x,y,406,224,u.PAPER,14)
 		if devices:
 			var model=Node3D.new()
-			var unit=g.city.wing.units[i].duplicate(0)
-			model.add_child(unit)
-			unit.position=-Plan.world(Plan.SITES[i])
-			unit.show()
+			if s.get("fixtures",{}).has(40000+i):
+				model.add_child(preload("res://interface/atelier/transport.scn").instantiate())
+			else:
+				var unit=g.city.wing.units[i].duplicate(0)
+				model.add_child(unit)
+				unit.position=-Plan.world(Plan.SITES[i])
+				unit.show()
 			u.Preview.draw(u,model,x+13,y+10,134,137,1.,2.52,-.4,.23)
 			u.txt(data[0],x+152,y+19,244,36,21)
 			u.txt(data[3]+"\n"+data[4],x+152,y+59,235,77,18,u.SOFT)
@@ -391,8 +394,12 @@ func workshop(u,devices):
 		elif room: reason="Nebenraum nötig"
 		elif level<data[1]: reason="Ab Level %d"%data[1]
 		elif s.money<data[2]: reason="%d € fehlen"%(data[2]-s.money)
-		if owned:
-			if devices: u.btn("Stellplatz ändern",x+20,y+156,366,48,Plan.choose_site.bind(g,i),TINT,18,!edit)
+		if devices and s.get("fixtures",{}).has(40000+i):
+			u.btn("Aus Lager anschließen",x+20,y+156,366,48,switch_machine.bind(g,i,true),u.GREEN,18,!g.can_manage(8))
+		elif owned:
+			if devices:
+				u.btn("Stellplatz",x+20,y+156,171,48,Plan.choose_site.bind(g,i),TINT,18,!g.can_manage(8))
+				u.btn("Einlagern",x+201,y+156,185,48,switch_machine.bind(g,i,false),u.INK,18,!g.can_manage(8))
 			else: u.txt("In Betrieb",x+20,y+156,366,48,18,u.GREEN,1)
 		else:
 			u.btn(reason if reason else "Kaufen   ·   %d €"%data[2],x+20,y+156,366,48,Plan.purchase.bind(g,i if devices else 6+i),u.GREEN,18,!reason.is_empty())
@@ -428,3 +435,7 @@ func ledger(u):
 		u.txt(["Listenpreis  ·  2,4 s","+1 €  ·  4 s","+3 €  ·  7 s"][i],920,y+46,252,31,17,u.SOFT)
 		u.txt("Aktiv" if selected else "Wählen",1180,y+22,117,49,17,u.GREEN,2)
 	u.txt("Schneller Service bringt bis zu 3 € Trinkgeld.",902,659,422,41,16,u.SOFT)
+
+func switch_machine(g,index,unpack):
+	var plan=Plan.new()
+	if plan.has_method("switch_equipment"): plan.switch_equipment(g,index,unpack)
