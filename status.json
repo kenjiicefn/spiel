@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50814557707,
+   "run_number": 854,
+   "head_branch": "team/kern",
+   "head_sha": "df04300d787354c1c0f0ab6ee38db969891892a2",
+   "display_title": "Räumlicher Klang für Schritte, Eingang, Türen, Mahlwerk und Kassen",
+   "created_at": "2026-12-21T13:47:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50814328634,
    "run_number": 853,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "e3c7ef7402caf3f557be9873e90183529b050d62",
    "display_title": "Merge pull request #230 from kenjiicefn/team/stadt",
    "created_at": "2026-12-21T13:45:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.448",
+   "combined": true,
+   "file": {
+    "id": 17443875876,
+    "size_in_bytes": 88084522,
+    "expires_at": "2027-01-20T13:46:41Z",
+    "created_at": "2026-12-21T13:46:46Z"
+   }
+  },
+  {
+   "id": 50814328634,
+   "run_number": 853,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e3c7ef7402caf3f557be9873e90183529b050d62",
+   "display_title": "Merge pull request #230 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-21T13:45:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.448",
+   "combined": false,
+   "file": {
+    "id": 17442608032,
+    "size_in_bytes": 88084078,
+    "expires_at": "2027-01-20T13:46:34Z",
+    "created_at": "2026-12-21T13:46:40Z"
+   }
   },
   {
    "id": 50814320522,
@@ -47,8 +91,8 @@
    "head_sha": "f49fd4d03401b23bade67c6cb3c833da328ff02c",
    "display_title": "Merge pull request #231 from kenjiicefn/team/interface",
    "created_at": "2026-12-21T13:45:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -741,29 +785,7 @@
     "expires_at": "2027-01-20T13:35:30Z",
     "created_at": "2026-12-21T13:35:35Z"
    }
-  },
-  {
-   "id": 50812360588,
-   "run_number": 831,
-   "head_branch": "team/kern",
-   "head_sha": "7fbdb5e01a383271735b0c299f9779bab0535a3c",
-   "display_title": "Einkaufsrecht für Spezialitäten und echter LAN-Test der Obstkarte",
-   "created_at": "2026-12-21T13:34:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.426",
-   "combined": true,
-   "file": {
-    "id": 17442626910,
-    "size_in_bytes": 86681172,
-    "expires_at": "2027-01-20T13:35:40Z",
-    "created_at": "2026-12-21T13:35:44Z"
-   }
   }
  ],
- "at": 1797860764793
+ "at": 1797860826428
 }
