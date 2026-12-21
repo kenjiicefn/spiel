@@ -33,7 +33,7 @@
    "head_sha": "daa22c991daec65105b4345aa6ef6ab667855c5c",
    "display_title": "Blender-WCs für Keller, Gäste und Personal",
    "created_at": "2026-12-21T17:59:27Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -657,21 +657,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50843296947,
-   "run_number": 889,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e48b1c9aed5b26b66e4fe66c2539401da7891d24",
-   "display_title": "Merge pull request #237 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-21T16:13:38Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797875979029
+ "at": 1797875994892
 }
