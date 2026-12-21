@@ -5,8 +5,17 @@ const MAX_CAM=8
 const CAMERA=125
 const GATE=320
 var selected=0
-var live
-var lens
+var feeds=[null,null]
+var eyes=[null,null]
+var live:
+	get: return feeds[0]
+var lens:
+	get: return eyes[0]
+
+func preserve(node,page):
+	if page=="teamroom": return node in feeds
+	return page=="technik" and node==live
+
 var signature=""
 var models
 var leds=[]
@@ -74,30 +83,30 @@ func choose(u,i):
 	selected=i
 	u.refresh()
 
-func display(u,item,x,y,w,h):
+func display(u,item,x,y,w,h,slot=0):
 	u.box(x,y,w,h,u.INK)
 	if item==null:
-		if is_instance_valid(live): live.hide()
+		if is_instance_valid(feeds[slot]): feeds[slot].hide()
 		u.txt("Nicht montiert",x,y+h/2-20,w,40,20,u.PAPER,1)
 		return
-	if !is_instance_valid(live) or live.is_queued_for_deletion():
-		live=SubViewportContainer.new()
-		u.g.panel.add_child(live)
-		live.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		live.stretch=true
+	if !is_instance_valid(feeds[slot]) or feeds[slot].is_queued_for_deletion():
+		feeds[slot]=SubViewportContainer.new()
+		u.g.panel.add_child(feeds[slot])
+		feeds[slot].mouse_filter=Control.MOUSE_FILTER_IGNORE
+		feeds[slot].stretch=true
 		var feed=SubViewport.new()
-		live.add_child(feed)
+		feeds[slot].add_child(feed)
 		feed.world_3d=u.g.get_viewport().world_3d
 		feed.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
-		lens=Camera3D.new()
-		feed.add_child(lens)
-		lens.fov=67
-		lens.far=28.
-	live.position=Vector2(x,y)
-	live.size=Vector2(w,h)
-	live.move_to_front()
-	live.show()
-	var cam=lens
+		eyes[slot]=Camera3D.new()
+		feed.add_child(eyes[slot])
+		eyes[slot].fov=67
+		eyes[slot].far=28.
+	feeds[slot].position=Vector2(x,y)
+	feeds[slot].size=Vector2(w,h)
+	feeds[slot].move_to_front()
+	feeds[slot].show()
+	var cam=eyes[slot]
 	cam.rotation=Vector3(item[2],item[1],0)
 	cam.position=Plan.world(item[0])+Vector3.UP*3.04-cam.basis.z*.24
 	cam.current=true
