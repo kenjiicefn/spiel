@@ -33,12 +33,42 @@
    "head_sha": "2f2cf9ed9a24ce2b6d5e5ef9239d20fe0a72f8f7",
    "display_title": "Galerie mit Blender-Servierbrett, Obstteller und begrenzter Armreichweite",
    "created_at": "2026-12-21T13:37:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.435",
+   "combined": true,
+   "file": {
+    "id": 17443700418,
+    "size_in_bytes": 86853564,
+    "expires_at": "2027-01-20T13:39:00Z",
+    "created_at": "2026-12-21T13:39:04Z"
+   }
+  },
+  {
+   "id": 50812951567,
+   "run_number": 840,
+   "head_branch": "team/ausbau",
+   "head_sha": "2f2cf9ed9a24ce2b6d5e5ef9239d20fe0a72f8f7",
+   "display_title": "Galerie mit Blender-Servierbrett, Obstteller und begrenzter Armreichweite",
+   "created_at": "2026-12-21T13:37:57Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.435",
+   "combined": false,
+   "file": {
+    "id": 17442303143,
+    "size_in_bytes": 86853124,
+    "expires_at": "2027-01-20T13:38:45Z",
+    "created_at": "2026-12-21T13:38:50Z"
+   }
   },
   {
    "id": 50812944272,
@@ -47,12 +77,20 @@
    "head_sha": "2f2cf9ed9a24ce2b6d5e5ef9239d20fe0a72f8f7",
    "display_title": "Galerie mit Blender-Servierbrett, Obstteller und begrenzter Armreichw…",
    "created_at": "2026-12-21T13:37:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.434",
+   "combined": true,
+   "file": {
+    "id": 17443620183,
+    "size_in_bytes": 86853563,
+    "expires_at": "2027-01-20T13:39:01Z",
+    "created_at": "2026-12-21T13:39:06Z"
+   }
   },
   {
    "id": 50812903479,
@@ -61,12 +99,42 @@
    "head_sha": "7ea0afb5aae929bd03119b933e938df3dabb5bd7",
    "display_title": "Merge pull request #226 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-21T13:37:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.433",
+   "combined": true,
+   "file": {
+    "id": 17442203458,
+    "size_in_bytes": 86681369,
+    "expires_at": "2027-01-20T13:38:55Z",
+    "created_at": "2026-12-21T13:39:01Z"
+   }
+  },
+  {
+   "id": 50812903479,
+   "run_number": 838,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7ea0afb5aae929bd03119b933e938df3dabb5bd7",
+   "display_title": "Merge pull request #226 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T13:37:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.433",
+   "combined": false,
+   "file": {
+    "id": 17442294811,
+    "size_in_bytes": 86680926,
+    "expires_at": "2027-01-20T13:38:29Z",
+    "created_at": "2026-12-21T13:38:35Z"
+   }
   },
   {
    "id": 50812634889,
@@ -749,5 +817,5 @@
    }
   }
  ],
- "at": 1797860297825
+ "at": 1797860356276
 }
