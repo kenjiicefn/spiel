@@ -273,6 +273,13 @@ func follow(actor,i,goal,dt,limit,due=-1.):
 	while step>0. and !plan.path.is_empty():
 		var target=plan.path.front()
 		var next=pos.move_toward(target,step)
+		if i in [4,5] and express_people.size()>=2:
+			var other=express_people[5-i]
+			if other.visible:
+				var peer=Vector2(other.position.x,other.position.z)
+				if next.distance_squared_to(peer)<.56*.56 and next.distance_squared_to(peer)<pos.distance_squared_to(peer):
+					pace[i]=0.
+					return
 		if !routes.clear_line(pos,next):
 			plan.path.clear()
 			pace[i]=0.
@@ -398,15 +405,21 @@ func express_line(s,offset,dt):
 	if clerk.visible:
 		clerk.position=Vector3(1.65+offset.x,0,-1.92+offset.y)
 		clerk.pose_hand(Vector4(.18,1.18,.44,1.) if s.time>=queue[0][2] else Vector4.ZERO)
+	# Resolve arrivals in receipt order, including odd-numbered first guests.
 	for i in 2:
+		var old_guest=express_people[i]
+		old_guest.visible=s.open and queue.any(func(entry):return entry[0]==old_guest.get_meta("receipt",-1))
+	if !s.open: return
+	for slot in mini(2,queue.size()):
+		var i=queue[slot][0]%2
 		var actor=express_people[i]
-		var slot=-1
-		for j in queue.size():
-			if queue[j][0]%2==i: slot=j
-		actor.visible=slot>=0 and s.open
-		if !actor.visible: continue
 		var goal=Vector2(1.65,.03+slot*.73)+offset
 		if actor.get_meta("receipt",-1)!=queue[slot][0]:
+			var other=express_people[1-i]
+			if other.visible and Vector2(other.position.x,other.position.z).distance_to(Vector2(0,6.65))<.73:
+				continue
+			actor.visible=true
+			actor.previous_ground=Vector2.INF
 			actor.set_meta("receipt",queue[slot][0])
 			actor.position=Vector3(0,0,6.65)
 			plans[4+i]={}
