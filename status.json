@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50746928576,
+   "run_number": 718,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "18c90f08249e3480f97f70cbb53db9851190a0ad",
+   "display_title": "Merge pull request #187 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T06:55:53Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50746720092,
    "run_number": 717,
    "head_branch": "team/kern",
    "head_sha": "62324289126daa80448351a4e22d7cb60778cd64",
    "display_title": "0.10 · Spielstände absichern, F3-Leistungsanzeige und Marktanimation",
    "created_at": "2026-12-21T06:54:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.312",
+   "combined": true,
+   "file": {
+    "id": 17414623717,
+    "size_in_bytes": 68323576,
+    "expires_at": "2027-01-20T06:55:34Z",
+    "created_at": "2026-12-21T06:55:39Z"
+   }
+  },
+  {
+   "id": 50746720092,
+   "run_number": 717,
+   "head_branch": "team/kern",
+   "head_sha": "62324289126daa80448351a4e22d7cb60778cd64",
+   "display_title": "0.10 · Spielstände absichern, F3-Leistungsanzeige und Marktanimation",
+   "created_at": "2026-12-21T06:54:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.312",
+   "combined": false,
+   "file": {
+    "id": 17413983311,
+    "size_in_bytes": 68323130,
+    "expires_at": "2027-01-20T06:55:10Z",
+    "created_at": "2026-12-21T06:55:15Z"
+   }
   },
   {
    "id": 50746718069,
@@ -577,73 +621,7 @@
     "expires_at": "2027-01-19T22:11:40Z",
     "created_at": "2026-12-20T22:11:45Z"
    }
-  },
-  {
-   "id": 50686707080,
-   "run_number": 696,
-   "head_branch": "team/stadt",
-   "head_sha": "f30fda4ea272165569269929d745c44129b60f71",
-   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
-   "created_at": "2026-12-20T22:10:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.291",
-   "combined": true,
-   "file": {
-    "id": 17390690889,
-    "size_in_bytes": 67538275,
-    "expires_at": "2027-01-19T22:11:20Z",
-    "created_at": "2026-12-20T22:11:25Z"
-   }
-  },
-  {
-   "id": 50686707080,
-   "run_number": 696,
-   "head_branch": "team/stadt",
-   "head_sha": "f30fda4ea272165569269929d745c44129b60f71",
-   "display_title": "Wohnwerk und Bauhof mit Treppen, Blender-Korb und Lieferwagen",
-   "created_at": "2026-12-20T22:10:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.291",
-   "combined": false,
-   "file": {
-    "id": 17390063584,
-    "size_in_bytes": 64818504,
-    "expires_at": "2027-01-19T22:11:22Z",
-    "created_at": "2026-12-20T22:11:26Z"
-   }
-  },
-  {
-   "id": 50686701403,
-   "run_number": 695,
-   "head_branch": "team/stadt",
-   "head_sha": "f30fda4ea272165569269929d745c44129b60f71",
-   "display_title": "Bauhof-Modulserie, Paketetiketten und Feinkostholz mit geraden Regalen",
-   "created_at": "2026-12-20T22:10:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.290",
-   "combined": true,
-   "file": {
-    "id": 17390224012,
-    "size_in_bytes": 67538277,
-    "expires_at": "2027-01-19T22:11:38Z",
-    "created_at": "2026-12-20T22:11:43Z"
-   }
   }
  ],
- "at": 1797836137802
+ "at": 1797836162513
 }
