@@ -61,12 +61,42 @@
    "head_sha": "df04300d787354c1c0f0ab6ee38db969891892a2",
    "display_title": "Räumlicher Klang für Schritte, Eingang, Türen, Mahlwerk und Kassen",
    "created_at": "2026-12-21T13:47:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.450",
+   "combined": true,
+   "file": {
+    "id": 17444325289,
+    "size_in_bytes": 88384160,
+    "expires_at": "2027-01-20T13:48:21Z",
+    "created_at": "2026-12-21T13:48:28Z"
+   }
+  },
+  {
+   "id": 50814569046,
+   "run_number": 855,
+   "head_branch": "team/kern",
+   "head_sha": "df04300d787354c1c0f0ab6ee38db969891892a2",
+   "display_title": "Räumlicher Klang für Schritte, Eingang, Türen, Mahlwerk und Kassen",
+   "created_at": "2026-12-21T13:47:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.450",
+   "combined": false,
+   "file": {
+    "id": 17443372312,
+    "size_in_bytes": 88383716,
+    "expires_at": "2027-01-20T13:47:50Z",
+    "created_at": "2026-12-21T13:47:55Z"
+   }
   },
   {
    "id": 50814557707,
@@ -771,5 +801,5 @@
    "common": true
   }
  ],
- "at": 1797860897490
+ "at": 1797860915787
 }
