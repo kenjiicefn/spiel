@@ -4,16 +4,26 @@ extends RefCounted
 const STEP = 0.2
 var city
 var service=false
-var layout = ""
+var layout=""
+var revision=0
+var snapshot=[]
 var routes = {}
 var floor_cells = {}
 
 func refresh(state, tables, angles):
-	var key = str(state.extra, state.furniture, state.free_pos, tables, angles, state.level, state.terrace, state.machines, state.projects, state.sites)
-	key+=str(state.get("fixtures",{}),state.get("district",0),state.get("turns",[]))
-	if is_instance_valid(city) and city.get("passage")!=null: key+=str(state.get("kitchen_open",false),city.passage.contains(Vector2(-5.15,-5)),state.wc_open)
-	if key != layout:
-		layout = key
+	# Staff pass empty table arrays, so include the actual movable tables as well.
+	# Snapshot nested arrays only on changes, including in-place scanner edits.
+	var key=[state.extra,state.furniture,state.free_pos,tables,angles,state.level,
+		state.terrace,state.machines,state.projects,state.sites,state.get("fixtures",{}),
+		state.get("district",0),state.get("turns",[]),state.get("table_pos",[]),
+		state.get("table_rot",[]),state.get("layout",[]),state.get("permits",[]),
+		state.get("kitchen_open",false),state.get("wc_open",[]),state.get("interior",0)]
+	if is_instance_valid(city) and city.get("passage")!=null:
+		key.append(city.passage.contains(Vector2(-5.15,-5)))
+	if key!=snapshot:
+		snapshot=key.duplicate(true)
+		revision+=1
+		layout=str(revision)
 		routes.clear()
 		floor_cells.clear()
 
