@@ -1,10 +1,20 @@
 {
- "refs": [
-  {
-   "ref": "refs/heads/team/laden"
-  }
- ],
+ "refs": [],
  "runs": [
+  {
+   "id": 50876093572,
+   "run_number": 945,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "41d273cd68b6d432cc3500875f9bcc93f57efabd",
+   "display_title": "Merge pull request #257 from kenjiicefn/team/laden",
+   "created_at": "2026-12-21T19:03:45Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50875745782,
    "run_number": 944,
@@ -12,12 +22,42 @@
    "head_sha": "c60481078b751d019ed3546bb167931b4b6968e1",
    "display_title": "Hauptkarte für 35 Produkte und fünf wechselnde Kuchensorten",
    "created_at": "2026-12-21T19:01:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.539",
+   "combined": true,
+   "file": {
+    "id": 17469547900,
+    "size_in_bytes": 100478555,
+    "expires_at": "2027-01-20T19:03:17Z",
+    "created_at": "2026-12-21T19:03:24Z"
+   }
+  },
+  {
+   "id": 50875745782,
+   "run_number": 944,
+   "head_branch": "team/laden",
+   "head_sha": "c60481078b751d019ed3546bb167931b4b6968e1",
+   "display_title": "Hauptkarte für 35 Produkte und fünf wechselnde Kuchensorten",
+   "created_at": "2026-12-21T19:01:53Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.539",
+   "combined": false,
+   "file": {
+    "id": 17468913690,
+    "size_in_bytes": 100478367,
+    "expires_at": "2027-01-20T19:02:34Z",
+    "created_at": "2026-12-21T19:02:39Z"
+   }
   },
   {
    "id": 50875728248,
@@ -636,5 +676,5 @@
    }
   }
  ],
- "at": 1797879808171
+ "at": 1797879832369
 }
