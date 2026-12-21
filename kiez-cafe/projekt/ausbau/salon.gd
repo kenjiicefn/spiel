@@ -36,6 +36,7 @@ var staff=[]
 var guests=[]
 var panels=[]
 var screens=[]
+var registers=[]
 var readers=[]
 var lifts=[]
 var high_racks=[]
@@ -245,27 +246,16 @@ func build(wing,city):
 		work.add_child(jet)
 		Craft.new(jet).rod(Vector3(.18,1.421,.14),Vector3(.18,1.258,.14),.008,"80441e")
 		jets.append(jet)
-		a=Craft.new(desk,true)
-		a.box(Vector3(x,.51,-6.8),Vector3(2.17,1,.84),INK)
-		a.box(Vector3(x,1.04,-6.8),Vector3(2.29,.085,.99),CREAM)
-		for j in 16: a.box(Vector3(x-1.02+j*.136,.49,-7.244),Vector3(.084,.92,.058),WOOD)
-		a.box(Vector3(x,1.21,-6.92),Vector3(.085,.36,.076),GOLD)
-		a.box(Vector3(x,1.48,-6.92),Vector3(.883,.441,.08),INK)
-		a.box(Vector3(x,1.48,-6.966),Vector3(.836,.382,.018),"285258")
-		a.finish()
-		var label=city.signpost("",x,1.48,-6.984,.076,PI)
+		var counter=preload("res://ausbau/kuechentechnik/Salontheke.scn").instantiate()
+		desk.add_child(counter)
+		counter.position=Vector3(x,0,-6.8)
+		var register=preload("res://laden/anzeige.gd").new()
+		register.mount(counter,2,Vector3(0,1.083,-.12))
+		registers.append(register)
+		screens.append(register.main)
+		var label=city.signpost("",x,1.417,-7.113,.048,PI)
 		label.reparent(desk,false)
 		panels.append(label)
-		var keys=Craft.new(desk,true)
-		keys.box(Vector3(x,1.48,-6.871),Vector3(.828,.376,.012),"103637",Vector3.ZERO,true)
-		keys.box(Vector3(x,1.625,-6.861),Vector3(.802,.038,.006),"be9753",Vector3.ZERO,true)
-		for j in 3:
-			for col in 8:
-				keys.box(Vector3(x+(col-3.5)*.064,1.101,-6.75+j*.054),Vector3(.059,.025,.048),"d6be88" if col==7 else "253036")
-		keys.finish()
-		var display=city.signpost("",x,1.466,-6.85,.049,0)
-		display.reparent(desk,false)
-		screens.append(display)
 		var tray=Node3D.new()
 		desk.add_child(tray)
 		tray.position=Vector3(x+.65,1.086,-6.98)
@@ -421,10 +411,12 @@ func refresh(s):
 			status="LIFT · %d s"%ceili(maxf(0.,left))
 			for job in w.get("lift",[]):
 				if job[0]==i+1: status="UNTERWEGS" if job[3] else "KÜCHE"
-		var ticket=name+"\n"+status
-		if dish>=0: ticket+="   %d €"%Supply.till_total(s,i+1)
-		if screens[i].text!=ticket: screens[i].text=ticket
-		if panels[i].text!=name: panels[i].text=name
+		var total="   %d €"%Supply.till_total(s,i+1) if dish>=0 else ""
+		var product=Supply.MENU[dish][0] if dish>=0 else "Bereit"
+		registers[i].show_data(name.get_slice("\n",0),product+total,status)
+		var guest_ticket=name+total
+		if panels[i].text!=guest_ticket:
+			preload("res://laden/speisekarte.gd").fit(panels[i],guest_ticket,.615,.048)
 
 func allowed(p):
 	return seat_path(p,Vector2.INF)
