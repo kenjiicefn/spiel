@@ -6,6 +6,20 @@
  ],
  "runs": [
   {
+   "id": 50872682125,
+   "run_number": 925,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "fbf58e12ac3c431a1e540a67103fd95843c003b1",
+   "display_title": "Merge pull request #252 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-21T18:45:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50872399707,
    "run_number": 924,
    "head_branch": "team/stadt",
@@ -568,29 +582,7 @@
     "expires_at": "2027-01-20T17:55:47Z",
     "created_at": "2026-12-21T17:55:52Z"
    }
-  },
-  {
-   "id": 50863159774,
-   "run_number": 907,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0e499d6b9d18d8239d5ec17ef8ef3fc573984cde",
-   "display_title": "Mika verbucht Lieferungen erst nach Ankunft an beiden Zielen",
-   "created_at": "2026-12-21T17:55:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.502",
-   "combined": true,
-   "file": {
-    "id": 17463994772,
-    "size_in_bytes": 95635686,
-    "expires_at": "2027-01-20T17:56:12Z",
-    "created_at": "2026-12-21T17:56:17Z"
-   }
   }
  ],
- "at": 1797878715572
+ "at": 1797878729959
 }
