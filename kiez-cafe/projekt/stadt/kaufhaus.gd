@@ -422,7 +422,7 @@ func sync_basket():
 			slot[old]=null
 		if key>=100:
 			if !models.has(key): models[key]=load("res://stadt/markt/ware%d.scn"%(key-100))
-			var pack=models[key].instantiate()
+			var pack=preload("res://stadt/markt/ware7b.scn").instantiate() if key==107 and i%2==1 else models[key].instantiate()
 			basket.add_child(pack)
 			pack.position=slot[0].position
 			pack.scale=Vector3.ONE*.61

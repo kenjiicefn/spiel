@@ -185,17 +185,7 @@ for s in [-1,1]:
  box(.016*s,.131,.109,.019,.053,.008,'5B8037')
  b.context.object.rotation_euler.y=s*.51
 save('ware6')
-box(0,.052,0,.214,.104,.157,'995031',.012)
-for z in [-.081,.081]:
- for x in range(5):box((x-2)*.041,.067,z,.029,.114,.011,'CF9964')
- box(0,.107,z,.225,.016,.018,white)
- box(0,.064,z,.104,.058,.019,red)
-for j in range(3):
- for k in range(4):
-  b.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.026,location=v(.05*(k-1.5),.126+.005*((j+k)%3),.05*(j-1)))
-  skin(b.context.object,['8B1639','AA2847','CC393C'][(k+j)%3])
-  box(.05*(k-1.5),.153+.005*((j+k)%3),.05*(j-1),.024,.005,.013,green)
-save('ware7')
+# ware7 is generated separately by beeren.py.
 # 75 cm grid. Identical top and plinth heights make continuous counter runs.
 for i in range(6):
  w=.75 if i==1 else 1.5

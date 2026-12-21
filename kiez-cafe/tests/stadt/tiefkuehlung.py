@@ -20,18 +20,8 @@ box(.83,.64,.462,.232,.093,.012,glass)
 rod((1.007,.64,.45),(1.007,.64,.47),.024,'6DDDA4')
 for i in range(9):box(.87,.231+.031*i,.432,.336,.014,.022,dark)
 for x in [-.51,0,.51]:box(x,.732,0,.016,.238,.693,steel)
-for i in range(8):
- for j in range(3):
-  x=(i-3.5)*.255
-  z=(j-1)*.224
-  box(x,.709,z,.227,.169,.193,plum if i<4 else '3A3959',.023)
-  box(x,.797,z,.218,.019,.182,white)
-  for n in range(3):
-   a=x+.052*(n-1)
-   d=z+(.02 if n%2 else -.014)
-   rod((a,.807,d),(a,.815,d),.033,red if i<4 else '48406E')
-  box(x,.81,z+.064,.148,.005,.009,green)
-save('eistruhe')
+# Berry punnets are instanced at runtime.
+save("eistruhe")
 for sign in [-1,1]:
  box(0,0,sign*.354,1.05,.029,.031,dark)
  box(.51*sign,0,0,.029,.029,.68,steel)

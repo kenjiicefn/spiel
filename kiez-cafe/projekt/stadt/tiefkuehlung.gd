@@ -14,6 +14,8 @@ func setup(shop):
 	shop.Tag.label(base,"BEEREN   /   TIEFKÜHL",Vector3(-.19,.535,.454),.097)
 	shop.Tag.label(base,shop.title(107)+"   ·   %d €"%shop.cost(107),Vector3(-.19,.39,.454),.073)
 	shop.Tag.label(base,"−18 °C",Vector3(.83,.64,.471),.045)
+	stock_berries(base,0)
+	stock_berries(base,1)
 	var glass=StandardMaterial3D.new()
 	glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 	glass.albedo_color=Color(.55,.83,.94,.17)
@@ -47,3 +49,25 @@ func step(game,dt):
 	if amount==goal: return
 	amount=move_toward(amount,goal,dt*1.9)
 	lid.position.x=-.525+1.05*smoothstep(0.,1.,amount)
+
+func stock_berries(base,variant):
+	var scene=[preload("res://stadt/markt/ware7.scn"),preload("res://stadt/markt/ware7b.scn")][variant].instantiate()
+	var model=scene.find_children("*","MeshInstance3D",true,false)[0]
+	var packs=MultiMeshInstance3D.new()
+	packs.name="Beeren%d"%variant
+	packs.multimesh=MultiMesh.new()
+	packs.multimesh.transform_format=MultiMesh.TRANSFORM_3D
+	packs.multimesh.mesh=model.mesh
+	var pivot=scene.transform*model.transform
+	scene.free()
+	packs.multimesh.instance_count=12
+	for col in 8:
+		for row in 3:
+			var i=col*3+row
+			if i%2!=variant: continue
+			var angle=.066*sin(3.75*i)+(PI if i%5 in [1,3] else 0.)
+			var pos=Vector3((col-3.5)*.255,.624,(row-1)*.224+.008*sin(i*1.7))
+			packs.multimesh.set_instance_transform(i>>1,Transform3D(Basis(Vector3.UP,angle),pos)*pivot)
+	packs.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	packs.visibility_range_end=12.
+	base.add_child(packs)
