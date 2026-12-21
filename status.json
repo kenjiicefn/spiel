@@ -47,7 +47,7 @@
    "head_sha": "fb9da0df66617a215495f8da56d042e0296a632e",
    "display_title": "Blender-Etagenofen mit getrennter Anzeige beider Backvorgänge",
    "created_at": "2026-12-21T11:45:48Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -89,12 +89,42 @@
    "head_sha": "297233863d58cafe4f775a7b71d7e4d8e32d4d35",
    "display_title": "Merge pull request #199 from kenjiicefn/team/produkte",
    "created_at": "2026-12-21T11:44:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.352",
+   "combined": true,
+   "file": {
+    "id": 17433554085,
+    "size_in_bytes": 74622167,
+    "expires_at": "2027-01-20T11:45:50Z",
+    "created_at": "2026-12-21T11:45:54Z"
+   }
+  },
+  {
+   "id": 50793270979,
+   "run_number": 757,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "297233863d58cafe4f775a7b71d7e4d8e32d4d35",
+   "display_title": "Merge pull request #199 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-21T11:44:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.352",
+   "combined": false,
+   "file": {
+    "id": 17434815723,
+    "size_in_bytes": 74621724,
+    "expires_at": "2027-01-20T11:45:18Z",
+    "created_at": "2026-12-21T11:45:24Z"
+   }
   },
   {
    "id": 50793030470,
@@ -703,51 +733,7 @@
     "expires_at": "2027-01-20T10:26:06Z",
     "created_at": "2026-12-21T10:26:11Z"
    }
-  },
-  {
-   "id": 50779695732,
-   "run_number": 738,
-   "head_branch": "team/stadt",
-   "head_sha": "05b1e41c7f84806ec3bd59906df06ccbbce169a9",
-   "display_title": "Frischeabteilung · Äpfel, Birnen und Orangen aus Blender",
-   "created_at": "2026-12-21T10:23:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.333",
-   "combined": true,
-   "file": {
-    "id": 17428836088,
-    "size_in_bytes": 69161543,
-    "expires_at": "2027-01-20T10:24:48Z",
-    "created_at": "2026-12-21T10:24:53Z"
-   }
-  },
-  {
-   "id": 50779695732,
-   "run_number": 738,
-   "head_branch": "team/stadt",
-   "head_sha": "05b1e41c7f84806ec3bd59906df06ccbbce169a9",
-   "display_title": "Frischeabteilung · Äpfel, Birnen und Orangen aus Blender",
-   "created_at": "2026-12-21T10:23:41Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.333",
-   "combined": false,
-   "file": {
-    "id": 17428259023,
-    "size_in_bytes": 69161098,
-    "expires_at": "2027-01-20T10:24:32Z",
-    "created_at": "2026-12-21T10:24:38Z"
-   }
   }
  ],
- "at": 1797853555404
+ "at": 1797853568764
 }
