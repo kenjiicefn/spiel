@@ -70,21 +70,6 @@ static func pendant(g,x,z):
 	m.turn(p,[[48,269],[49,274],[42,306],[20,315],[16,346],[0,346]],BRASS,.65)
 	m.turn(p,[[15,1170],[74,1186],[74,1225],[0,1225]],IRON,.41)
 
-static func carton(g,p):
-	var m=MODELS.new(g.holder)
-	m.casing(p,Vector3(.57,.49,.56),.012,"b18150",0.)
-	g.box(p,Vector3(.574,.494,.085),"d1b78c")
-	g.box(p+Vector3(0,.248,0),Vector3(.56,.002,.003),"906239")
-	for side in [-1,1]:
-		var tag=p+Vector3(.288*side,.04,-.136)
-		g.box(tag,Vector3(.003,.128,.173),CREAM)
-		for k in 17:
-			g.box(tag+Vector3(.002*side,.01,-.064+k*.008),Vector3(.002,.069,.002+.001*(k%4)),IRON)
-		for k in 2:
-			var arrow=p+Vector3(.288*side,.099,.115+k*.062)
-			g.rod(arrow,arrow+Vector3.UP*.079,.008,IRON)
-			for d in [-1,1]: g.rod(arrow+Vector3.UP*.079,arrow+Vector3(0,.055,.016*d),.008,IRON)
-
 static func market(g,x,z,tone):
 	var m=MODELS.new(g.holder)
 	var p=Vector3(x,1.041,z+2.86)

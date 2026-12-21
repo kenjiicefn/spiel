@@ -12,14 +12,8 @@ var trash
 var stock
 
 func carton(c,p,row):
-	var node=Node3D.new()
-	c.add_child(node)
-	node.position=p
-	var batch=Craft.new(node,true)
-	if row==0: preload("res://laden/interior.gd").carton(batch,Vector3.ZERO)
-	else: preload("res://laden/lager.gd").crate(batch,Vector3.ZERO,row)
-	batch.finish()
-	crates[row].append(node)
+	const Storage=preload("res://laden/lager.gd")
+	crates[row].append(Storage.mount(c,Storage.TYPES[row],p))
 
 func oven(c,h,j):
 	var light=OmniLight3D.new()
@@ -51,7 +45,7 @@ func build(c):
 	empty=Node3D.new()
 	c.add_child(empty)
 	empty.position=Vector3(3.32,.27,-6)
-	preload("res://laden/interior.gd").carton(Craft.new(empty),Vector3.ZERO)
+	preload("res://laden/lager.gd").mount(empty,"Karton",Vector3.ZERO)
 	trash=c.signpost("",3.32,.69,-6,.069,-PI/2)
 	# Static container fittings share the street batch.
 	var bin_model=Form.new(c)
