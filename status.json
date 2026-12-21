@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50825222108,
+   "run_number": 887,
+   "head_branch": "team/npc",
+   "head_sha": "9582528e7453f09b7e315fefb44fda43434dae93",
+   "display_title": "Gäste essen passende Bissen aus Blender",
+   "created_at": "2026-12-21T14:43:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50825209184,
+   "run_number": 886,
+   "head_branch": "team/npc",
+   "head_sha": "9582528e7453f09b7e315fefb44fda43434dae93",
+   "display_title": "Trinkbewegungen an Halm und Tassenrand ausrichten, Blender-Mokkalöffe…",
+   "created_at": "2026-12-21T14:43:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50824129353,
    "run_number": 885,
    "head_branch": "team/kern",
@@ -773,29 +801,7 @@
     "expires_at": "2027-01-20T13:52:53Z",
     "created_at": "2026-12-21T13:52:57Z"
    }
-  },
-  {
-   "id": 50815491427,
-   "run_number": 863,
-   "head_branch": "team/interface",
-   "head_sha": "207704c076de1a60a0ee7bc95fa2204ff970aeb6",
-   "display_title": "Tasten und Gamepad im Menü sowie fünf neue Handbuchthemen",
-   "created_at": "2026-12-21T13:52:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.458",
-   "combined": true,
-   "file": {
-    "id": 17443961351,
-    "size_in_bytes": 88394008,
-    "expires_at": "2027-01-20T13:53:14Z",
-    "created_at": "2026-12-21T13:53:18Z"
-   }
   }
  ],
- "at": 1797863958018
+ "at": 1797864199463
 }
