@@ -33,12 +33,42 @@
    "head_sha": "83b16c2ea0cf28b4378109971109f5db86010ee6",
    "display_title": "Merge pull request #213 from kenjiicefn/team/stadt",
    "created_at": "2026-12-21T13:06:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.394",
+   "combined": true,
+   "file": {
+    "id": 17440820874,
+    "size_in_bytes": 83653339,
+    "expires_at": "2027-01-20T13:07:40Z",
+    "created_at": "2026-12-21T13:07:45Z"
+   }
+  },
+  {
+   "id": 50807220110,
+   "run_number": 799,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "83b16c2ea0cf28b4378109971109f5db86010ee6",
+   "display_title": "Merge pull request #213 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-21T13:06:30Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.394",
+   "combined": false,
+   "file": {
+    "id": 17438599491,
+    "size_in_bytes": 83652895,
+    "expires_at": "2027-01-20T13:07:12Z",
+    "created_at": "2026-12-21T13:07:17Z"
+   }
   },
   {
    "id": 50806957843,
@@ -669,5 +699,5 @@
    "common": true
   }
  ],
- "at": 1797858413964
+ "at": 1797858483735
 }
