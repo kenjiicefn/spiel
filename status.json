@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50793741198,
+   "run_number": 762,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e62e9b9ecccad753b6cc6b7a2f6fbc3665233d28",
+   "display_title": "Merge pull request #200 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-21T11:47:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50793512529,
    "run_number": 761,
    "head_branch": "team/laden",
@@ -47,12 +61,20 @@
    "head_sha": "fb9da0df66617a215495f8da56d042e0296a632e",
    "display_title": "Blender-Etagenofen mit getrennter Anzeige beider Backvorgänge",
    "created_at": "2026-12-21T11:45:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.355",
+   "combined": true,
+   "file": {
+    "id": 17433619174,
+    "size_in_bytes": 77601842,
+    "expires_at": "2027-01-20T11:47:08Z",
+    "created_at": "2026-12-21T11:47:13Z"
+   }
   },
   {
    "id": 50793448148,
@@ -727,51 +749,7 @@
     "expires_at": "2027-01-20T10:42:03Z",
     "created_at": "2026-12-21T10:42:08Z"
    }
-  },
-  {
-   "id": 50779963858,
-   "run_number": 739,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "349e2a1aed3dd4dd37d84cfbbad1806458547de8",
-   "display_title": "Merge pull request #194 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T10:25:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.334",
-   "combined": true,
-   "file": {
-    "id": 17427922974,
-    "size_in_bytes": 69161540,
-    "expires_at": "2027-01-20T10:27:31Z",
-    "created_at": "2026-12-21T10:27:40Z"
-   }
-  },
-  {
-   "id": 50779963858,
-   "run_number": 739,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "349e2a1aed3dd4dd37d84cfbbad1806458547de8",
-   "display_title": "Merge pull request #194 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T10:25:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.334",
-   "combined": false,
-   "file": {
-    "id": 17428706152,
-    "size_in_bytes": 69161097,
-    "expires_at": "2027-01-20T10:26:06Z",
-    "created_at": "2026-12-21T10:26:11Z"
-   }
   }
  ],
- "at": 1797853630792
+ "at": 1797853656107
 }
