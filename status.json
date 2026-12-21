@@ -2,9 +2,26 @@
  "refs": [
   {
    "ref": "refs/heads/team/kern"
+  },
+  {
+   "ref": "refs/heads/team/stadt"
   }
  ],
  "runs": [
+  {
+   "id": 50891517502,
+   "run_number": 981,
+   "head_branch": "team/stadt",
+   "head_sha": "c0958c2566eac434a50cbab52b4a29f8351188f8",
+   "display_title": "Merge pull request #265 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-21T20:26:22Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50891450653,
    "run_number": 980,
@@ -12,7 +29,7 @@
    "head_sha": "59ac34ee7a27548f9d283da3fce115689c12cbd5",
    "display_title": "Problem 29 · Standfläche vor dem Sprung prüfen und Bewegung unterteilen",
    "created_at": "2026-12-21T20:26:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -26,7 +43,7 @@
    "head_sha": "c0958c2566eac434a50cbab52b4a29f8351188f8",
    "display_title": "Merge pull request #265 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-21T20:26:00Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -54,12 +71,42 @@
    "head_sha": "86f030d7ebc090612e0b2662e2d31eb8a0aa14f6",
    "display_title": "Merge pull request #264 from kenjiicefn/team/interface",
    "created_at": "2026-12-21T20:24:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.572",
+   "combined": true,
+   "file": {
+    "id": 17476574839,
+    "size_in_bytes": 101512750,
+    "expires_at": "2027-01-20T20:26:07Z",
+    "created_at": "2026-12-21T20:26:12Z"
+   }
+  },
+  {
+   "id": 50891208879,
+   "run_number": 977,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "86f030d7ebc090612e0b2662e2d31eb8a0aa14f6",
+   "display_title": "Merge pull request #264 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T20:24:47Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.572",
+   "combined": false,
+   "file": {
+    "id": 17476928561,
+    "size_in_bytes": 101221438,
+    "expires_at": "2027-01-20T20:25:38Z",
+    "created_at": "2026-12-21T20:25:43Z"
+   }
   },
   {
    "id": 50891150908,
@@ -68,12 +115,20 @@
    "head_sha": "60ae9dc5d7e8aeb0455711df4bfe0e86563e9faa",
    "display_title": "Merge pull request #263 from kenjiicefn/team/npc",
    "created_at": "2026-12-21T20:24:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.571",
+   "combined": true,
+   "file": {
+    "id": 17477146606,
+    "size_in_bytes": 101512764,
+    "expires_at": "2027-01-20T20:26:08Z",
+    "created_at": "2026-12-21T20:26:13Z"
+   }
   },
   {
    "id": 50891136371,
@@ -610,5 +665,5 @@
    }
   }
  ],
- "at": 1797884770214
+ "at": 1797884784467
 }
