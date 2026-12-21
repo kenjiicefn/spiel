@@ -563,73 +563,7 @@
     "expires_at": "2027-01-19T22:11:24Z",
     "created_at": "2026-12-20T22:11:29Z"
    }
-  },
-  {
-   "id": 50686721152,
-   "run_number": 699,
-   "head_branch": "team/kern",
-   "head_sha": "5e78120e2ae00047e1db92e563ad45d9f4caaca6",
-   "display_title": "Korbkorrektur, Kanten und Oberflächen prüfen",
-   "created_at": "2026-12-20T22:10:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.294",
-   "combined": true,
-   "file": {
-    "id": 17390302278,
-    "size_in_bytes": 67538274,
-    "expires_at": "2027-01-19T22:11:38Z",
-    "created_at": "2026-12-20T22:11:44Z"
-   }
-  },
-  {
-   "id": 50686720197,
-   "run_number": 698,
-   "head_branch": "team/interface",
-   "head_sha": "e290706ab5b10b4c71a82176726e36ea7ed70aa8",
-   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
-   "created_at": "2026-12-20T22:10:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.293",
-   "combined": true,
-   "file": {
-    "id": 17390467801,
-    "size_in_bytes": 67538276,
-    "expires_at": "2027-01-19T22:11:42Z",
-    "created_at": "2026-12-20T22:11:46Z"
-   }
-  },
-  {
-   "id": 50686720197,
-   "run_number": 698,
-   "head_branch": "team/interface",
-   "head_sha": "e290706ab5b10b4c71a82176726e36ea7ed70aa8",
-   "display_title": "Werkstatt, Pflanzen und Inventar im Baumenü",
-   "created_at": "2026-12-20T22:10:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.293",
-   "combined": false,
-   "file": {
-    "id": 17390402917,
-    "size_in_bytes": 63876379,
-    "expires_at": "2027-01-19T22:11:27Z",
-    "created_at": "2026-12-20T22:11:31Z"
-   }
   }
  ],
- "at": 1797836261558
+ "at": 1797845527847
 }
