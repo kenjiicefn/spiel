@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50864265060,
+   "run_number": 913,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "48825c8c3c273b91b8b493b6f7c759a1bd0d0f7d",
+   "display_title": "Merge pull request #249 from kenjiicefn/team/laden",
+   "created_at": "2026-12-21T18:00:56Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50863976202,
    "run_number": 912,
    "head_branch": "team/laden",
    "head_sha": "daa22c991daec65105b4345aa6ef6ab667855c5c",
    "display_title": "Blender-WCs für Keller, Gäste und Personal",
    "created_at": "2026-12-21T17:59:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.507",
+   "combined": true,
+   "file": {
+    "id": 17464906987,
+    "size_in_bytes": 96997287,
+    "expires_at": "2027-01-20T18:00:43Z",
+    "created_at": "2026-12-21T18:00:48Z"
+   }
+  },
+  {
+   "id": 50863976202,
+   "run_number": 912,
+   "head_branch": "team/laden",
+   "head_sha": "daa22c991daec65105b4345aa6ef6ab667855c5c",
+   "display_title": "Blender-WCs für Keller, Gäste und Personal",
+   "created_at": "2026-12-21T17:59:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.507",
+   "combined": false,
+   "file": {
+    "id": 17463254648,
+    "size_in_bytes": 96996842,
+    "expires_at": "2027-01-20T18:00:10Z",
+    "created_at": "2026-12-21T18:00:16Z"
+   }
   },
   {
    "id": 50863966661,
@@ -637,35 +681,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 50843381828,
-   "run_number": 891,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e25a26cfbb073c40945fd2a7a23a3c8e5f94eaa8",
-   "display_title": "Merge pull request #239 from kenjiicefn/team/npc",
-   "created_at": "2026-12-21T16:14:03Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 50843338657,
-   "run_number": 890,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "beda19f1ffd7358cf07add3915a6f409eaab4358",
-   "display_title": "Merge pull request #238 from kenjiicefn/team/interface",
-   "created_at": "2026-12-21T16:13:50Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797876042901
+ "at": 1797876063821
 }
