@@ -1,0 +1,38 @@
+"""Blender 4.3 · Feinkost-Schnellkasse, Blickrichtung +Z."""
+from pathlib import Path
+exec(Path(__file__).with_name('werk.py').read_text().split('box(0,.01,0,.49')[0])
+box(0,.045,0,1.3,.09,.63,dark,.034)
+box(0,.48,0,1.24,.82,.59,green,.036)
+for i in range(13):
+ box(-.56+.04*i,.475,.301,.029,.74,.032,oak,.006)
+box(.303,.48,.299,.54,.73,.02,dark)
+box(.303,.48,.316,.514,.704,.023,green)
+for i in range(6):box(.30,.21+.023*i,.33,.32,.01,.009,dark)
+rod((.51,.765,.326),(.51,.765,.34),.018,steel)
+box(0,.914,0,1.38,.074,.71,steel,.025)
+# Basket landing and raised guard
+for i in range(9):box(-.595+i*.05,.95,0,.022,.012,.51,dark)
+for x in [-.66,-.13]:box(x,.98,0,.022,.088,.66,steel)
+box(-.39,.98,-.318,.54,.088,.022,steel)
+box(.188,.956,.068,.48,.016,.39,dark)
+box(.188,.966,.068,.392,.009,.32,glass)
+for z in [.02,.11]:box(.188,.972,z,.36,.003,.004,'FC594F')
+box(.18,1.16,-.234,.115,.47,.105,steel)
+box(.18,1.414,-.145,.797,.538,.115,dark,.044)
+box(.18,1.414,-.084,.75,.49,.017,steel)
+box(.18,1.414,-.073,.728,.469,.014,'102E30')
+box(.18,1.528,-.064,.652,.005,.004,gold)
+box(.18,1.247,-.064,.652,.07,.004,green)
+box(.18,1.096,-.144,.25,.109,.12,dark)
+box(.18,1.112,-.081,.21,.019,.012,glass)
+box(.18,1.086,-.081,.115,.006,.008,'68E3BC')
+# Card pad, colour keys, thermal printer
+box(.554,1.01,.087,.178,.118,.292,dark,.02)
+box(.554,1.071,.015,.142,.009,.106,'52BCBE')
+for i in range(4):
+ for j in range(3):box(.501+i*.035,1.074,.108+j*.035,.029,.015,.027,steel if i<3 else [red,gold,green][j])
+box(.554,.851,.34,.196,.083,.05,dark)
+box(.554,.851,.368,.153,.015,.01,glass)
+box(.554,.827,.38,.125,.061,.003,white)
+for i in range(4):box(.554,.84-i*.008,.383,.082,.003,.002,dark)
+save('sbkasse')
