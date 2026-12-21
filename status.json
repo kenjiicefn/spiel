@@ -33,7 +33,7 @@
    "head_sha": "1aaee8369c287bd1ef80571c975098ec413a885f",
    "display_title": "Lager und Wareneingang mit Blender-Waren und Bestandsprüfung",
    "created_at": "2026-12-21T16:16:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -671,29 +671,7 @@
     "expires_at": "2027-01-20T14:33:53Z",
     "created_at": "2026-12-21T14:33:58Z"
    }
-  },
-  {
-   "id": 50823194895,
-   "run_number": 872,
-   "head_branch": "team/npc",
-   "head_sha": "e7091e11e1c9d7745d43fdf06bc2523d64311d49",
-   "display_title": "Gäste nehmen passende Blender-Bissen im Takt der Portion",
-   "created_at": "2026-12-21T14:32:34Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.467",
-   "combined": true,
-   "file": {
-    "id": 17447856469,
-    "size_in_bytes": 90134959,
-    "expires_at": "2027-01-20T14:33:47Z",
-    "created_at": "2026-12-21T14:33:52Z"
-   }
   }
  ],
- "at": 1797869807889
+ "at": 1797869822911
 }
