@@ -47,12 +47,20 @@
    "head_sha": "4b020e63ecf5e9e57be285914f92fddd667b8254",
    "display_title": "Blender-Pflicht und Übergaben für den Entwicklungsplan in TEAM.md fes…",
    "created_at": "2026-12-21T11:39:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.347",
+   "combined": true,
+   "file": {
+    "id": 17434046262,
+    "size_in_bytes": 73167780,
+    "expires_at": "2027-01-20T11:40:38Z",
+    "created_at": "2026-12-21T11:40:42Z"
+   }
   },
   {
    "id": 50784835487,
@@ -749,29 +757,7 @@
     "expires_at": "2027-01-20T10:01:57Z",
     "created_at": "2026-12-21T10:02:01Z"
    }
-  },
-  {
-   "id": 50775747005,
-   "run_number": 731,
-   "head_branch": "team/stadt",
-   "head_sha": "d31e52abd23a3edb37b7fef49ca8e200b0392983",
-   "display_title": "Depot · Gemeinsame Kühltüren, präzise Fachwahl und Blender-Tiefkühltruhe",
-   "created_at": "2026-12-21T10:01:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.326",
-   "combined": true,
-   "file": {
-    "id": 17427336423,
-    "size_in_bytes": 69033891,
-    "expires_at": "2027-01-20T10:02:21Z",
-    "created_at": "2026-12-21T10:02:25Z"
-   }
   }
  ],
- "at": 1797853199683
+ "at": 1797853259608
 }
