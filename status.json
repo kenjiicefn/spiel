@@ -99,12 +99,42 @@
    "head_sha": "142bd4f0cdc8519fda6450e66b864e00c2796b76",
    "display_title": "Speichertest atelier94 mit gültigem Slot und Prüfung der Obergrenze",
    "created_at": "2026-12-21T10:52:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.342",
+   "combined": true,
+   "file": {
+    "id": 17429713662,
+    "size_in_bytes": 73167780,
+    "expires_at": "2027-01-20T10:53:31Z",
+    "created_at": "2026-12-21T10:53:36Z"
+   }
+  },
+  {
+   "id": 50784445168,
+   "run_number": 747,
+   "head_branch": "team/kern",
+   "head_sha": "142bd4f0cdc8519fda6450e66b864e00c2796b76",
+   "display_title": "Speichertest atelier94 mit gültigem Slot und Prüfung der Obergrenze",
+   "created_at": "2026-12-21T10:52:09Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.342",
+   "combined": false,
+   "file": {
+    "id": 17431096199,
+    "size_in_bytes": 73167337,
+    "expires_at": "2027-01-20T10:52:57Z",
+    "created_at": "2026-12-21T10:53:03Z"
+   }
   },
   {
    "id": 50784435790,
@@ -759,5 +789,5 @@
    }
   }
  ],
- "at": 1797850416930
+ "at": 1797850431463
 }
