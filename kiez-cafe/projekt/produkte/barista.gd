@@ -40,51 +40,31 @@ func turn(p,profile,c,metal=0.,rot=Vector3.ZERO):
 		cache[id]=st.commit()
 	return part(cache[id],p,c,metal,rot)
 
+func mount(scene:PackedScene,p:Vector3):
+	var model=scene.instantiate()
+	root.add_child(model)
+	model.position=p
+	return model
+
 func cup(p,full=false,milk=false):
-	var white="fff9eb"
-	turn(p,[[0,0],[36,0],[40,3],[40,9],[45,12],[53,20],[60,33],[65,51],[68,80],[69,116],[69,145],[68,148],[66,149],[64,148],[63,145],[63,81],[58,48],[49,30],[35,21],[0,20]],white)
-	turn(p,[[68,126],[69.5,126],[69.5,130],[68,130]],"174039")
-	var handle=TorusMesh.new()
-	handle.inner_radius=.025
-	handle.outer_radius=.043
-	handle.rings=48
-	part(handle,p+Vector3(.075,.079,0),white,0.,Vector3(PI/2,0,0)).scale=Vector3(1,1,1.24)
+	mount(preload("res://produkte/bar/Porzellan.scn"),p)
 	# The six machine cups are filled by extraction.gd, including batch orders.
 	if full and !is_equal_approx(p.y,1.16):
 		turn(p,[[0,141],[60,141],[64,143],[64,139],[0,139]],"c68a52" if milk else "8f461b")
 		preload("res://produkte/crema.gd").make(root,milk).position=p+Vector3.UP*.1412
 
 func group(p):
-	var steel="dadcdb"
-	turn(p,[[0,0],[22,0],[24,3],[24,12],[48,13],[51,18],[51,39],[62,40],[65,44],[65,51],[60,54],[60,62],[68,63],[70,68],[70,87],[75,90],[75,101],[0,101]],steel,.77)
-	turn(p,[[61,55],[62,55],[62,62],[61,62]],"171716")
-	var angle=Vector3(PI/2,.83,0)
-	turn(p+Vector3(0,.031,0),[[10,38],[11,85],[16,88],[16,96],[0,96]],steel,.8,angle)
-	turn(p+Vector3(0,.031,0),[[13,96],[17,101],[15,135],[19,218],[17,229],[10,232],[0,232]],"362019",.06,angle)
-	turn(p+Vector3(0,.031,0),[[16,103],[18,104],[18,109],[16,110]],"dbad61",.68,angle)
-	var front=Vector3(PI/2,0,0)
-	var panel=p+Vector3(0,.205,.15)
-	turn(panel,[[42,0],[44,6],[43,12],[39,15],[35,13],[35,5]],steel,.81,front)
-	var dial=CylinderMesh.new()
-	dial.top_radius=.036
-	dial.bottom_radius=.036
-	dial.height=.006
-	dial.radial_segments=64
-	part(dial,panel+Vector3(0,0,.009),"fff3da",0.,front)
+	mount(preload("res://produkte/bar/Bruehkopf.scn"),p)
+	var panel=p+Vector3(0,.205,.1525)
 	var face=QuadMesh.new()
 	face.size=Vector2.ONE*.055
 	part(face,panel+Vector3(0,0,.0122),preload("res://ware/dial.png"))
-	# Needle and hub sit in front of the printed scale.
-	var pointer=preload("res://kern/crafts.gd").new(root)
-	var pivot=panel+Vector3(0,0,.0135)
-	pointer.rod(pivot,pivot+Vector3(.014,.019,0),.002,"b93f23")
-	pointer.ball(pivot,Vector3.ONE*.005,"252b2a")
-	for s in [-1,1]:
-		for i in 2:
-			var key=panel+Vector3(s*(.082+i*.05),0,0)
-			turn(key,[[18,0],[19,4],[19,12],[16,15],[0,15]],steel,.76,front)
-			turn(key,[[14,15],[13,17],[0,17]],"182424",.18,front)
-			turn(key,[[3,17],[3,18],[0,18]],"ffc37a",0.,front)
+	# Store on the counter, so separate game instances keep independent gauges.
+	var needle=mount(preload("res://produkte/bar/Zeiger.scn"),panel+Vector3(0,0,.014))
+	needle.rotation.z=2.1
+	var gauges=root.get_meta("brew_gauges",{})
+	gauges[roundi(p.x*1000.)]=needle
+	root.set_meta("brew_gauges",gauges)
 
 func pastry(p,angle):
 	if !cache.has("roll"):
@@ -114,27 +94,8 @@ func pastry(p,angle):
 func fract_wrap(v):
 	return v-floor(v)
 
-func grinder(x,g):
-	var p=Vector3(x,1.52,-4.35)
-	var steel="c7c6bf"
-	turn(p,[[92,0],[94,20],[136,193],[0,193]],"32190e")
-	var hopper=turn(p,[[98,0],[160,300],[155,300],[94,0]],"cee6e9")
-	hopper.material_override.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-	hopper.material_override.albedo_color=Color(.73,.88,.95,.18)
-	hopper.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for row in 11:
-		for col in 32:
-			var a=(col+.5*(row%2)+.18*sin(col*73.+row*13.))*TAU/32
-			var r=.097+.0039*row
-			var bean=p+Vector3(sin(a)*r,.01+row*.018+.005*cos(a*7.+row*4.),cos(a)*r)
-			g.shape("ball",bean,Vector3(.028,.021,.017),["432015","572c19","301610","693b23"][(row*7+col*5)%4],Vector3(0,a,.89*sin(col*3.+row)))
-	turn(p,[[0,300],[163,300],[165,311],[157,318],[0,318]],"181818")
-	turn(p,[[108,-61],[134,-59],[134,-46],[129,-43],[129,-4],[137,-2],[137,8],[0,8]],steel,.78)
-	for j in 52:
-		var a=j*TAU/52
-		g.rod(p+Vector3(.13*sin(a),-.04,.13*cos(a)),p+Vector3(.13*sin(a),-.008,.13*cos(a)),.007,"181818")
-	turn(p+Vector3(0,-.196,.177),[[37,0],[39,16],[28,20],[24,58],[27,61],[27,65],[21,65],[21,0]],steel,.74,Vector3(PI,0,0))
-	turn(p+Vector3(0,-.454,.155),[[0,0],[55,0],[64,9],[69,123],[64,125],[60,13],[0,13]],steel,.68)
+func grinder(x,_g):
+	mount(preload("res://produkte/bar/Muehle.scn"),Vector3(x,1.52,-4.35))
 
 # Round all twelve edges by projecting each face onto a filleted solid.
 func casing(p,size,r,c,metal):
@@ -166,46 +127,8 @@ func casing(p,size,r,c,metal):
 		cache[key]=st.commit()
 	return part(cache[key],p,c,metal)
 
-func machine(x,g):
-	# Removable drain grate, brass trim, group lights and fasteners.
-	for y in [1.068,1.112]:
-		g.box(Vector3(x,y,-4.077),Vector3(1.19,.004,.008),"cfa771")
-	for j in 3:
-		var centre=x+(j-1)*.39
-		g.box(Vector3(centre,1.479,-4.24),Vector3(.28,.006,.02),"ffe3b4",Vector3.ZERO,true)
-		for side in [-1,1]:
-			var screw=Vector3(centre+side*.167,1.59,-4.059)
-			turn(screw,[[0,0],[6,0],[7,2],[5,4],[0,4]],"b9c3c0",.76,Vector3(PI/2,0,0))
-			g.box(screw+Vector3(0,0,.004),Vector3(.008,.0015,.001),"303633",Vector3(0,0,.68))
-		for k in 4:
-			g.rod(Vector3(centre-.136,1.158,-4.139+k*.014),Vector3(centre+.136,1.158,-4.139+k*.014),.003,"d5dad7")
-	for j in 19:
-		g.box(Vector3(x+(j-9)*.055,1.696,-4.505),Vector3(.028,.004,.143),"101615")
-	casing(Vector3(x,1.589,-4.37),Vector3(1.29,.214,.62),.041,"1a2929",.39)
-	casing(Vector3(x,1.094,-4.4),Vector3(1.27,.116,.64),.027,"202426",.45)
-	casing(Vector3(x,1.144,-4.25),Vector3(1.18,.018,.34),.006,"090d10",.22)
-	for s in [-1,1]:
-		for z in [-4.6,-4.17]:
-			turn(Vector3(x+s*.53,1.012,z),[[0,0],[39,0],[43,6],[43,26],[0,26]],"191917")
-		casing(Vector3(x+s*.622,1.585,-4.36),Vector3(.069,.23,.64),.031,"803f21",.12)
-		casing(Vector3(x+s*.612,1.335,-4.37),Vector3(.052,.447,.603),.021,"bac2c4",.74)
-		var valve=Vector3(x+s*.559,1.59,-4.075)
-		turn(valve,[[31,0],[34,21],[25,29],[17,31],[17,48],[0,48]],"dadad5",.8,Vector3(PI/2,0,0))
-		turn(valve,[[25,42],[33,47],[37,76],[35,82],[26,86],[0,86]],"30201a",.09,Vector3(PI/2,0,0))
-		turn(valve,[[21,85],[21,87],[0,87]],"ce9750",.64,Vector3(PI/2,0,0))
-		var elbow=Vector3(x+s*.524,1.487,-4.141)
-		turn(elbow,[[0,-42],[14,-42],[23,-30],[23,1],[0,1]],"babbbf",.7)
-		var points=[elbow+Vector3(0,-.038,0),elbow+Vector3(s*.056,-.124,.088),elbow+Vector3(s*.056,-.23,.13),elbow+Vector3(s*.029,-.266,.138)]
-		for j in 3:
-			g.rod(points[j],points[j+1],.016,"d8dbdd")
-			g.ball(points[j+1],Vector3.ONE*.018,"dadcdd")
-		g.rod(points[1],points[1].lerp(points[2],.56),.031,"211e1a")
-		turn(points[3],[[0,-24],[9,-24],[12,-17],[11,4],[0,4]],"e3e1dd",.78)
-	for z in [-4.6,-4.41]:
-		for s in [-1,1]: g.rod(Vector3(x+.56*s,1.69,z),Vector3(x+.56*s,1.76,z),.012,"d2d3d4")
-		g.rod(Vector3(x-.56,1.76,z),Vector3(x+.56,1.76,z),.012,"d2d3d4")
-	for y in [1.507,1.677]:
-		casing(Vector3(x,y,-4.062),Vector3(1.19,.012,.021),.005,"d6b17b",.73)
+func machine(x,_g):
+	mount(preload("res://produkte/bar/Siebtraeger.scn"),Vector3(x,1.012,-4.37))
 
 # A folded pouch with a broad foot, pinched gussets and crimped top.
 # UVs follow the curved front rather than a separate decal plane.
