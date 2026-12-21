@@ -216,7 +216,9 @@ func menu(name):
 	panel.visible = page != ""
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if panel.visible else Input.MOUSE_MODE_CAPTURED
 	screens.open(name)
+const Graphics=preload("res://kern/grafik.gd")
 func apply_options():
+	Graphics.apply(self)
 	sensitivity = options.get_value("game", "mouse", 0.0024)
 	sound.settings(options.get_value("game", "music", 0.16), options.get_value("game", "effects", 0.65))
 	sound.traffic_volume=options.get_value("game","traffic",.24)
