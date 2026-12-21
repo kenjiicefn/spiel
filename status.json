@@ -2,9 +2,54 @@
  "refs": [
   {
    "ref": "refs/heads/team/ausbau"
+  },
+  {
+   "ref": "refs/heads/team/kern"
   }
  ],
  "runs": [
+  {
+   "id": 50892656993,
+   "run_number": 993,
+   "head_branch": "team/kern",
+   "head_sha": "d5f59ff076250ff3b3267534a47d34b1883a8165",
+   "display_title": "Merge pull request #268 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T20:32:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50892583681,
+   "run_number": 992,
+   "head_branch": "team/ausbau",
+   "head_sha": "eb7f41d431236829a3e3b43d28091380ce83627a",
+   "display_title": "Problem 17 · Gemeinsame Blender-Kassen und Live-Displays im Salon",
+   "created_at": "2026-12-21T20:32:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50892574646,
+   "run_number": 991,
+   "head_branch": "team/ausbau",
+   "head_sha": "eb7f41d431236829a3e3b43d28091380ce83627a",
+   "display_title": "Problem 17 · Gemeinsame Blender-Kassen und Live-Displays im Salon",
+   "created_at": "2026-12-21T20:32:00Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50892296724,
    "run_number": 990,
@@ -12,12 +57,42 @@
    "head_sha": "d5f59ff076250ff3b3267534a47d34b1883a8165",
    "display_title": "Merge pull request #268 from kenjiicefn/team/npc",
    "created_at": "2026-12-21T20:30:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.585",
+   "combined": true,
+   "file": {
+    "id": 17476563778,
+    "size_in_bytes": 101513606,
+    "expires_at": "2027-01-20T20:31:59Z",
+    "created_at": "2026-12-21T20:32:07Z"
+   }
+  },
+  {
+   "id": 50892296724,
+   "run_number": 990,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d5f59ff076250ff3b3267534a47d34b1883a8165",
+   "display_title": "Merge pull request #268 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T20:30:34Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.585",
+   "combined": false,
+   "file": {
+    "id": 17477179124,
+    "size_in_bytes": 101513394,
+    "expires_at": "2027-01-20T20:31:21Z",
+    "created_at": "2026-12-21T20:31:26Z"
+   }
   },
   {
    "id": 50892154533,
@@ -648,21 +723,7 @@
     "expires_at": "2027-01-20T20:23:40Z",
     "created_at": "2026-12-21T20:23:45Z"
    }
-  },
-  {
-   "id": 50890753236,
-   "run_number": 969,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0f6919f419b71301bf6c08b2949b672ba327f27e",
-   "display_title": "Merge pull request #262 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-21T20:22:22Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797885103436
+ "at": 1797885149923
 }
