@@ -33,12 +33,42 @@
    "head_sha": "fcc2fde9242c7ddb780c94dd620d0ea64e441fab",
    "display_title": "Blender-Technik für Kameras, Ausgang und Büro",
    "created_at": "2026-12-21T14:26:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.466",
+   "combined": true,
+   "file": {
+    "id": 17445763343,
+    "size_in_bytes": 88985470,
+    "expires_at": "2027-01-20T14:27:24Z",
+    "created_at": "2026-12-21T14:27:28Z"
+   }
+  },
+  {
+   "id": 50821975813,
+   "run_number": 871,
+   "head_branch": "team/interface",
+   "head_sha": "fcc2fde9242c7ddb780c94dd620d0ea64e441fab",
+   "display_title": "Blender-Technik für Kameras, Ausgang und Büro",
+   "created_at": "2026-12-21T14:26:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.466",
+   "combined": false,
+   "file": {
+    "id": 17446277958,
+    "size_in_bytes": 88702304,
+    "expires_at": "2027-01-20T14:27:01Z",
+    "created_at": "2026-12-21T14:27:07Z"
+   }
   },
   {
    "id": 50821969798,
@@ -91,12 +121,42 @@
    "head_sha": "55c161e5eacd6054f5d1aa7c0b55460c12d35cc6",
    "display_title": "Caféstart mit echter Ladeanzeige und Blender-Tasse",
    "created_at": "2026-12-21T14:26:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.464",
+   "combined": true,
+   "file": {
+    "id": 17447555173,
+    "size_in_bytes": 88985465,
+    "expires_at": "2027-01-20T14:27:25Z",
+    "created_at": "2026-12-21T14:27:29Z"
+   }
+  },
+  {
+   "id": 50821936811,
+   "run_number": 869,
+   "head_branch": "team/kern",
+   "head_sha": "55c161e5eacd6054f5d1aa7c0b55460c12d35cc6",
+   "display_title": "Caféstart mit echter Ladeanzeige und Blender-Tasse",
+   "created_at": "2026-12-21T14:26:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.464",
+   "combined": false,
+   "file": {
+    "id": 17445858888,
+    "size_in_bytes": 88675645,
+    "expires_at": "2027-01-20T14:26:46Z",
+    "created_at": "2026-12-21T14:26:51Z"
+   }
   },
   {
    "id": 50821909912,
@@ -149,12 +209,20 @@
    "head_sha": "55c161e5eacd6054f5d1aa7c0b55460c12d35cc6",
    "display_title": "Ladeanzeige mit echtem Ressourcenfortschritt und Blender-Tasse",
    "created_at": "2026-12-21T14:25:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.461",
+   "combined": true,
+   "file": {
+    "id": 17446552281,
+    "size_in_bytes": 88985470,
+    "expires_at": "2027-01-20T14:27:25Z",
+    "created_at": "2026-12-21T14:27:31Z"
+   }
   },
   {
    "id": 50815971395,
@@ -719,51 +787,7 @@
     "expires_at": "2027-01-20T13:45:15Z",
     "created_at": "2026-12-21T13:45:21Z"
    }
-  },
-  {
-   "id": 50813893480,
-   "run_number": 849,
-   "head_branch": "team/stadt",
-   "head_sha": "d1eb5fe086e1ff052b07a026b15d1c50baa87cb9",
-   "display_title": "Marktbrunnen in Blender, Wasser per GPU und aktuelle Obstauszeichnung",
-   "created_at": "2026-12-21T13:43:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.444",
-   "combined": true,
-   "file": {
-    "id": 17442043677,
-    "size_in_bytes": 88084119,
-    "expires_at": "2027-01-20T13:44:42Z",
-    "created_at": "2026-12-21T13:44:46Z"
-   }
-  },
-  {
-   "id": 50813884579,
-   "run_number": 848,
-   "head_branch": "team/stadt",
-   "head_sha": "d1eb5fe086e1ff052b07a026b15d1c50baa87cb9",
-   "display_title": "Marktbrunnen in Blender, Wasser per GPU und aktuelle Obstauszeichnung",
-   "created_at": "2026-12-21T13:43:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.443",
-   "combined": true,
-   "file": {
-    "id": 17443960175,
-    "size_in_bytes": 88084118,
-    "expires_at": "2027-01-20T13:45:19Z",
-    "created_at": "2026-12-21T13:45:25Z"
-   }
   }
  ],
- "at": 1797863253313
+ "at": 1797863269135
 }
