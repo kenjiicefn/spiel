@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 50863436098,
+   "run_number": 909,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8588565c859dda531153359c5e8c0c8d40408e0b",
+   "display_title": "Merge pull request #247 from kenjiicefn/team/npc",
+   "created_at": "2026-12-21T17:56:28Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50863169976,
    "run_number": 908,
    "head_branch": "team/spielsystem",
    "head_sha": "0e499d6b9d18d8239d5ec17ef8ef3fc573984cde",
    "display_title": "Abholung und Einlagerung an Mikas Position koppeln",
    "created_at": "2026-12-21T17:55:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.503",
+   "combined": true,
+   "file": {
+    "id": 17464289490,
+    "size_in_bytes": 95635684,
+    "expires_at": "2027-01-20T17:56:17Z",
+    "created_at": "2026-12-21T17:56:23Z"
+   }
+  },
+  {
+   "id": 50863169976,
+   "run_number": 908,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0e499d6b9d18d8239d5ec17ef8ef3fc573984cde",
+   "display_title": "Abholung und Einlagerung an Mikas Position koppeln",
+   "created_at": "2026-12-21T17:55:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.503",
+   "combined": false,
+   "file": {
+    "id": 17464536773,
+    "size_in_bytes": 95377399,
+    "expires_at": "2027-01-20T17:55:47Z",
+    "created_at": "2026-12-21T17:55:52Z"
+   }
   },
   {
    "id": 50863159774,
@@ -47,12 +91,20 @@
    "head_sha": "0e499d6b9d18d8239d5ec17ef8ef3fc573984cde",
    "display_title": "Mika verbucht Lieferungen erst nach Ankunft an beiden Zielen",
    "created_at": "2026-12-21T17:55:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.502",
+   "combined": true,
+   "file": {
+    "id": 17463994772,
+    "size_in_bytes": 95635686,
+    "expires_at": "2027-01-20T17:56:12Z",
+    "created_at": "2026-12-21T17:56:17Z"
+   }
   },
   {
    "id": 50863155900,
@@ -61,12 +113,42 @@
    "head_sha": "e28cdc90d46b9ad54e6b88da6e7e70a8c635f3e7",
    "display_title": "Paketübergabe und Umwege bei blockierten Zielen",
    "created_at": "2026-12-21T17:54:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.501",
+   "combined": true,
+   "file": {
+    "id": 17463788361,
+    "size_in_bytes": 95635686,
+    "expires_at": "2027-01-20T17:56:07Z",
+    "created_at": "2026-12-21T17:56:13Z"
+   }
+  },
+  {
+   "id": 50863155900,
+   "run_number": 906,
+   "head_branch": "team/npc",
+   "head_sha": "e28cdc90d46b9ad54e6b88da6e7e70a8c635f3e7",
+   "display_title": "Paketübergabe und Umwege bei blockierten Zielen",
+   "created_at": "2026-12-21T17:54:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.501",
+   "combined": false,
+   "file": {
+    "id": 17465077528,
+    "size_in_bytes": 95634942,
+    "expires_at": "2027-01-20T17:55:49Z",
+    "created_at": "2026-12-21T17:55:55Z"
+   }
   },
   {
    "id": 50863143644,
@@ -75,12 +157,20 @@
    "head_sha": "e28cdc90d46b9ad54e6b88da6e7e70a8c635f3e7",
    "display_title": "Lieferpaket in Blender, Übergabe und sichere Wege bei blockierten Zielen",
    "created_at": "2026-12-21T17:54:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.500",
+   "combined": true,
+   "file": {
+    "id": 17464842743,
+    "size_in_bytes": 95635686,
+    "expires_at": "2027-01-20T17:56:03Z",
+    "created_at": "2026-12-21T17:56:08Z"
+   }
   },
   {
    "id": 50844828716,
@@ -589,51 +679,7 @@
     "expires_at": "2027-01-20T14:44:06Z",
     "created_at": "2026-12-21T14:44:10Z"
    }
-  },
-  {
-   "id": 50824129353,
-   "run_number": 885,
-   "head_branch": "team/kern",
-   "head_sha": "62281e05d256b932fca64912e0479ebc82094896",
-   "display_title": "Caféstart mit echter Ladeanzeige und Blender-Tasse",
-   "created_at": "2026-12-21T14:37:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.480",
-   "combined": true,
-   "file": {
-    "id": 17447596458,
-    "size_in_bytes": 90135316,
-    "expires_at": "2027-01-20T14:38:39Z",
-    "created_at": "2026-12-21T14:38:45Z"
-   }
-  },
-  {
-   "id": 50824129353,
-   "run_number": 885,
-   "head_branch": "team/kern",
-   "head_sha": "62281e05d256b932fca64912e0479ebc82094896",
-   "display_title": "Caféstart mit echter Ladeanzeige und Blender-Tasse",
-   "created_at": "2026-12-21T14:37:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.480",
-   "combined": false,
-   "file": {
-    "id": 17448470021,
-    "size_in_bytes": 88675866,
-    "expires_at": "2027-01-20T14:38:12Z",
-    "created_at": "2026-12-21T14:38:18Z"
-   }
   }
  ],
- "at": 1797875722855
+ "at": 1797875794330
 }
