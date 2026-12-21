@@ -8,6 +8,8 @@ func _initialize():
 	var keys=["Zeiger","Porzellan","Bruehkopf","Siebtraeger","Muehle","Dampf","Milchsorten"]
 	if "--bakery" in OS.get_cmdline_user_args():
 		keys=["Croissant","Beere","Mokka","Donut","Muffin","Beutel","Tortenteller"]
+	if "--karte" in OS.get_cmdline_user_args():
+		keys=["Waffel0","Waffel1","Eis0","Eis1","Shake0","Shake1","Kruste0","Kruste1","Belag"]
 	if "--technik" in OS.get_cmdline_user_args():
 		keys=["Presse","Deckel","Linse","Kaesetoast","Grillspuren","Kuehlfach","Auszug","Brotstapel","Ladeschale","Handscanner"]
 	for key in keys:
@@ -25,7 +27,14 @@ func _initialize():
 		# Bake distance LODs once, preserving material boundaries and UVs.
 		var mesh=ImporterMesh.new()
 		for i in item.mesh.get_surface_count():
-			mesh.add_surface(Mesh.PRIMITIVE_TRIANGLES,item.mesh.surface_get_arrays(i),[],{},item.mesh.surface_get_material(i))
+			var arrays=item.mesh.surface_get_arrays(i)
+			var material=item.mesh.surface_get_material(i)
+			if key.begins_with("Kruste"):
+				var colors=PackedColorArray()
+				colors.resize(arrays[Mesh.ARRAY_VERTEX].size())
+				colors.fill(material.albedo_color.srgb_to_linear())
+				arrays[Mesh.ARRAY_COLOR]=colors
+			mesh.add_surface(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},material)
 		mesh.generate_lods(25.,60.,[])
 		item.mesh=mesh.get_mesh()
 		var scene=PackedScene.new()
