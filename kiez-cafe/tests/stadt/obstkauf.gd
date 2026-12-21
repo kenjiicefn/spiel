@@ -23,7 +23,7 @@ func run():
 	for i in 6: assert(shop.goods[i][9+i%3].visible)
 	var pay=Vector2(24,-28.41)
 	var cash=s.money
-	assert(shop.checkout(1,pay,[111])!="")
+	assert(shop.checkout(1,pay,[112])!="")
 	assert(shop.checkout(1,pay,shop.cart)=="")
 	assert(s.money==cash-10 and s.fruit==[2,2,2])
 	s.fruit[1]=shop.Special.capacity(s)

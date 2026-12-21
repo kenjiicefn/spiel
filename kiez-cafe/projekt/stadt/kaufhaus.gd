@@ -11,7 +11,9 @@ const CENTRES=[11.6,36.4]
 const WOOD="9b623e"
 const GOLD="dcb674"
 const DARK="182f31"
-var freezer=preload("res://stadt/tiefkuehlung.gd").new()
+const Freezer=preload("res://stadt/tiefkuehlung.gd")
+var freezer=Freezer.new()
+var dough=Freezer.new()
 var cooling=preload("res://stadt/kuehlung.gd").new()
 var displays=[]
 var obstacles=[]
@@ -53,6 +55,7 @@ func build(c):
 	Deli.build(self)
 	cooling.setup(self)
 	freezer.setup(self)
+	dough.setup(self,true)
 	var roast=preload("res://stadt/markt/roesterei.scn").instantiate()
 	add_child(roast)
 	roast.position=Vector3(21.09,5.51,-29.62)
@@ -104,16 +107,14 @@ func build(c):
 	basket.position=Vector3(.236,-.292,-.518)
 	basket.scale=Vector3.ONE*.59
 	basket.hide()
-	for i in 6:
-		var packet=Node3D.new()
+	for i in 12:
+		var packet=preload("res://stadt/markt/abholung.scn").instantiate()
 		basket.add_child(packet)
-		packet.position=Vector3((i%3-1)*.142,.022,(int(i/3)-.5)*.136)
-		var a=Craft.new(packet,true)
-		a.box(Vector3(0,.098,0),Vector3(.118,.192,.118),"efe2ca")
-		a.box(Vector3(0,.137,0),Vector3(.121,.068,.121),["ab5231","284b43","c59542"][i%3])
-		a.finish()
+		packet.position=Vector3((i%3-1)*.142,.022,(int((i%6)/3)-.5)*.136)
 		packet.hide()
-		goods.append([packet,null,null,null,null,null,null,null,null,null,null,null])
+		var slot=[packet]
+		slot.resize(Freezer.DOUGH-98)
+		goods.append(slot)
 	for x in [22.42,25.58]:
 		for i in 3:
 			var n=preload("res://stadt/markt/korb.scn").instantiate()
@@ -289,11 +290,13 @@ func reset():
 	basket.hide()
 
 func title(key):
+	if key==Freezer.DOUGH: return "16 × Backteig"
 	if key>=Fruit.FIRST: return Fruit.NAMES[key-Fruit.FIRST]
 	if key>=104: return "10 × "+Special.ING[key-100]
 	return ["8 × Bohnen","6 × Milch","10 × Teig","8 × Käse"][key-100] if key>=100 else game.build.title(key)
 
 func cost(key):
+	if key==Freezer.DOUGH: return 11
 	if key>=Fruit.FIRST: return Fruit.PRICE[key-Fruit.FIRST]
 	if key>=104: return Special.SUPPLY[key-100]
 	return Stock.COSTS[key-97] if key>=100 else game.build.price(key)
@@ -320,6 +323,9 @@ func checkout(peer,pos,items):
 	for key in items:
 		if typeof(key)!=TYPE_INT: return "Artikel ungültig"
 		if food:
+			if key==Freezer.DOUGH:
+				units[2]+=16
+				continue
 			if key<100 or key>=Fruit.FIRST+3: return "Möbel im Fachmarkt bezahlen"
 			if key>=Fruit.FIRST: fruit[key-Fruit.FIRST]+=1
 			elif key>=104: special[key-104]+=10
@@ -431,17 +437,29 @@ func sync_basket():
 		if key>=100:
 			if !models.has(key):
 				var file="obst%d"%(key-Fruit.FIRST) if key>=Fruit.FIRST else "ware%d"%(key-100)
+				if key==Freezer.DOUGH: file="teigpaket"
 				models[key]=load("res://stadt/markt/"+file+".scn")
 			var pack=preload("res://stadt/markt/ware7b.scn").instantiate() if key==107 and i%2==1 else models[key].instantiate()
 			basket.add_child(pack)
 			pack.position=slot[0].position
-			pack.scale=Vector3.ONE*(1. if key>=Fruit.FIRST else .61)
+			pack.scale=Vector3.ONE*(1. if Fruit.FIRST<=key and key<Freezer.DOUGH else .61)
 			slot[key-99]=pack
+	# Rest the upper layer on the real surface below it, even when items
+	# change height (e.g. milk, a fruit or the flat frozen dough tray).
+	for i in range(6,cart.size()):
+		var lower=goods[i-6][maxi(0,cart[i-6]-99)]
+		var upper=goods[i][maxi(0,cart[i]-99)]
+		var top=.022
+		for mesh in lower.find_children("*","MeshInstance3D",true,false):
+			var bounds=(lower.transform*mesh.transform)*mesh.get_aabb()
+			top=maxf(top,bounds.end.y)
+		upper.position.y=top
 	previous_cart=cart.duplicate()
 
 func update(dt):
 	cooling.step(dt)
 	freezer.step(game,dt)
+	dough.step(game,dt)
 	var s=game.state
 	var eta=s.get("courier_until",-100.)-s.time-9.
 	van.visible=eta<12. and eta> -9. and s.get("cargo",[]).reduce(func(n,v): return n+v,0)>=20
@@ -479,13 +497,14 @@ func update(dt):
 	if beans.length_squared()<4.84 and dir.dot(beans.normalized())>.72 and (cart.is_empty() or active_store==2):
 		selected=100
 		grocery=2
-	if freezer.near(p) and dir.x>.65 and (cart.is_empty() or active_store==2):
-		if freezer.amount<.92:
+	var chest=dough if dir.x<0 else freezer
+	if chest.near(p) and absf(dir.x)>.65 and (cart.is_empty() or active_store==2):
+		if chest.amount<.92:
 			game.hint.text="Tiefkühltruhe öffnet …"
 			game.hint.show()
 			game.target=-11
 			return
-		selected=107
+		selected=Freezer.DOUGH if chest==dough else 107
 		grocery=2
 	var best=.72
 	for j in 4:
@@ -524,7 +543,9 @@ func update(dt):
 		game.target=-11
 		game.hint.show()
 		game.hint.text=("E · Bezahlen    %d €"%total(cart) if counter>=0 else "E · %s   %d €"%[title(selected),cost(selected)])
-		if counter<0 and selected>=Fruit.FIRST:
+		if counter<0 and selected==Freezer.DOUGH:
+			game.hint.text+="\nLager %d · 16 Portionen · 0,69 € pro Portion"%game.state.pantry[2]
+		elif counter<0 and selected>=Fruit.FIRST:
 			var i=selected-Fruit.FIRST
 			game.hint.text+="\nLager %d · Korb %d · %s +3 €"%( [game.state.get("fruit",[0,0,0])[i],cart.count(selected),Fruit.USE[i]] )
 		if counter<0 and cooling.closed():
