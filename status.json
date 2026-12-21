@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 50844758917,
+   "run_number": 903,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0a4fd1e74f7616c40c846ac7a06b13084d98c7b4",
+   "display_title": "Merge pull request #245 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T16:20:46Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 50844460036,
    "run_number": 902,
    "head_branch": "team/ausbau",
@@ -47,12 +61,20 @@
    "head_sha": "bae47e2159b1e378dc5e622724dceb5a2c9c9760",
    "display_title": "Blender-Ausbau für Regallager, XL-Fächer, Rampe und Lieferpaletten",
    "created_at": "2026-12-21T16:19:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.496",
+   "combined": true,
+   "file": {
+    "id": 17457240751,
+    "size_in_bytes": 95377502,
+    "expires_at": "2027-01-20T16:20:35Z",
+    "created_at": "2026-12-21T16:20:42Z"
+   }
   },
   {
    "id": 50844442796,
@@ -61,12 +83,42 @@
    "head_sha": "46e4f0bf0df791da8fb73fb19811e422b4f93aee",
    "display_title": "Einzelwaren mit korrektem Budget und vier Abbuchungen testen",
    "created_at": "2026-12-21T16:19:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.495",
+   "combined": true,
+   "file": {
+    "id": 17457275536,
+    "size_in_bytes": 95377496,
+    "expires_at": "2027-01-20T16:20:30Z",
+    "created_at": "2026-12-21T16:20:35Z"
+   }
+  },
+  {
+   "id": 50844442796,
+   "run_number": 900,
+   "head_branch": "team/spielsystem",
+   "head_sha": "46e4f0bf0df791da8fb73fb19811e422b4f93aee",
+   "display_title": "Einzelwaren mit korrektem Budget und vier Abbuchungen testen",
+   "created_at": "2026-12-21T16:19:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.495",
+   "combined": false,
+   "file": {
+    "id": 17455927969,
+    "size_in_bytes": 93875345,
+    "expires_at": "2027-01-20T16:20:02Z",
+    "created_at": "2026-12-21T16:20:09Z"
+   }
   },
   {
    "id": 50844430247,
@@ -541,5 +593,5 @@
    }
   }
  ],
- "at": 1797870030653
+ "at": 1797870056365
 }
