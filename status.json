@@ -33,7 +33,7 @@
    "head_sha": "83e64ea406895b23620c05560aeb3cebb33cf270",
    "display_title": "Backteigtruhe und zwölf sichtbare Artikel im Einkaufskorb",
    "created_at": "2026-12-21T13:05:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -661,5 +661,5 @@
    }
   }
  ],
- "at": 1797858311490
+ "at": 1797858328280
 }
