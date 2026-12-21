@@ -56,12 +56,20 @@
    "head_sha": "51809345c8c088906981d0061bf3137473ca346f",
    "display_title": "Admin ohne Scheinbestand, freie Galerie, WC-Türen und lokale Lagerstände",
    "created_at": "2026-12-21T18:35:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.510",
+   "combined": true,
+   "file": {
+    "id": 17468831198,
+    "size_in_bytes": 98572430,
+    "expires_at": "2027-01-20T18:36:50Z",
+    "created_at": "2026-12-21T18:36:55Z"
+   }
   },
   {
    "id": 50869986823,
@@ -618,51 +626,7 @@
     "expires_at": "2027-01-20T16:19:15Z",
     "created_at": "2026-12-21T16:19:21Z"
    }
-  },
-  {
-   "id": 50843931128,
-   "run_number": 897,
-   "head_branch": "team/laden",
-   "head_sha": "1aaee8369c287bd1ef80571c975098ec413a885f",
-   "display_title": "Lager und Wareneingang mit Blender-Waren und Bestandsprüfung",
-   "created_at": "2026-12-21T16:16:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.492",
-   "combined": true,
-   "file": {
-    "id": 17455672873,
-    "size_in_bytes": 93875802,
-    "expires_at": "2027-01-20T16:18:12Z",
-    "created_at": "2026-12-21T16:18:18Z"
-   }
-  },
-  {
-   "id": 50843931128,
-   "run_number": 897,
-   "head_branch": "team/laden",
-   "head_sha": "1aaee8369c287bd1ef80571c975098ec413a885f",
-   "display_title": "Lager und Wareneingang mit Blender-Waren und Bestandsprüfung",
-   "created_at": "2026-12-21T16:16:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.492",
-   "combined": false,
-   "file": {
-    "id": 17455869337,
-    "size_in_bytes": 93875346,
-    "expires_at": "2027-01-20T16:17:19Z",
-    "created_at": "2026-12-21T16:17:23Z"
-   }
   }
  ],
- "at": 1797878216273
+ "at": 1797878232898
 }
