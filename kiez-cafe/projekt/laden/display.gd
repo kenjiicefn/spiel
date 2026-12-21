@@ -22,10 +22,6 @@ func carton(c,p,row):
 	crates[row].append(node)
 
 func oven(c,h,j):
-	for i in 12:
-		c.box(2.12+i*.09,h-.113,-3.86,.008,.012,.22,"b1ada1")
-	for i in 6:
-		c.box(3.43,h-.103+i*.04,-4.01,.07,.009,.045,"181e20")
 	var light=OmniLight3D.new()
 	light.position=Vector3(2.62,h+.05,-3.82)
 	light.light_color=Color("ff993a")
@@ -38,25 +34,11 @@ func oven(c,h,j):
 		tray.position=Vector3(2.62,h-.105,-3.875)
 		pastries[id]=tray
 		var m=Form.new(tray)
-		var g=Craft.new(tray,true)
 		for k in 3:
-			var p=Vector3((k-1)*.317,0,0)
-			match id:
-				2: m.pastry(p,.16*k)
-				4:
-					for a in 20:
-						var v=p+Vector3(cos(a*PI/10)*.066,.04,sin(a*PI/10)*.066)
-						g.ball(v,Vector3(.07,.061,.07),"bd6a2c")
-						g.ball(v+Vector3.UP*.021,Vector3(.071,.037,.071),"db8595")
-				5:
-					g.shape("pot",p+Vector3.UP*.045,Vector3(.14,.09,.14),"975634",Vector3(PI,0,0))
-					g.ball(p+Vector3.UP*.093,Vector3(.168,.093,.168),"683d23")
-				_: m.cake(p,g,id)
-		g.finish()
+			m.bake(id,Vector3((k-1)*.317,0,0),.09*(k-1))
 
 func oven_panel(c):
-	readout=c.signpost("",2.62,1.914,-3.78,.061,0,"ffdb99")
-	c.box(2.62,1.912,-3.82,1.26,.137,.063,"142022")
+	readout=c.signpost("",2.62,1.914,-3.711,.048,0,"ffdb99")
 
 func build(c):
 	Form.new(c).casing(Vector3(5.845,1.85,-8.51),Vector3(.104,1.79,2.46),.05,"172a2c",.3)
@@ -107,7 +89,7 @@ func update(s,food):
 	trash.text="Leerkartons × %d"%s.empties if empty.visible else ""
 	panel.text="K I E Z    /    TAG %02d\n\n%s\n%d Punkte   ·   %d Gäste\n%d von 20 Produkten\n%d Lieferungen\n\nE   /   Talente"%[s.day,Progress.status(s),Progress.points(s),s.sold,preload("res://spielsystem/sortiment.gd").available(s).size(),s.delivery_count]
 	for l in heat: l.light_energy=.0
-	var text="BEREIT"
+	var rows=PackedStringArray()
 	for id in pastries:
 		var tray=pastries[id]
 		tray.visible=s.jobs[id]>0
@@ -115,8 +97,9 @@ func update(s,food):
 			var ratio=1.-s.jobs[id]/maxf(.01,s.lengths[id])
 			tray.scale.y=.48+.52*ratio
 			heat[int(id>=6)].light_energy=.85+.12*sin(s.time*9.)
-			text="%s   ·   %d %%"%[food[id],int(100*ratio)]
-	readout.text=text
+			rows.insert(0,"%s   %s   %d %%"%["OBEN" if id>=6 else "UNTEN",food[id],int(100*ratio)])
+	readout.pixel_size=(.039 if rows.size()>1 else .048)/84.
+	readout.text="BEREIT" if rows.is_empty() else "     |     ".join(rows)
 
 var counter=[]
 var selection=[]
