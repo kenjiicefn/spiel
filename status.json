@@ -1,6 +1,9 @@
 {
  "refs": [
   {
+   "ref": "refs/heads/team/ausbau"
+  },
+  {
    "ref": "refs/heads/team/interface"
   },
   {
@@ -8,6 +11,34 @@
   }
  ],
  "runs": [
+  {
+   "id": 50889562390,
+   "run_number": 955,
+   "head_branch": "team/kern",
+   "head_sha": "47b09faa72e7283184599075977b970734ef4577",
+   "display_title": "Problem 15 · gemeinsame Zeiten für Eingabe und Zahlung",
+   "created_at": "2026-12-21T20:15:58Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50889551447,
+   "run_number": 954,
+   "head_branch": "team/kern",
+   "head_sha": "47b09faa72e7283184599075977b970734ef4577",
+   "display_title": "Problem 15 · gemeinsame Zeiten für Eingabe und Zahlung",
+   "created_at": "2026-12-21T20:15:54Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 50889432394,
    "run_number": 953,
@@ -599,51 +630,7 @@
     "expires_at": "2027-01-20T18:53:52Z",
     "created_at": "2026-12-21T18:53:58Z"
    }
-  },
-  {
-   "id": 50873978953,
-   "run_number": 933,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ab17dbff3599e42301a95391a303de25f1881547",
-   "display_title": "Merge pull request #254 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T18:52:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.528",
-   "combined": true,
-   "file": {
-    "id": 17468842728,
-    "size_in_bytes": 99144818,
-    "expires_at": "2027-01-20T18:53:40Z",
-    "created_at": "2026-12-21T18:53:44Z"
-   }
-  },
-  {
-   "id": 50873978953,
-   "run_number": 933,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ab17dbff3599e42301a95391a303de25f1881547",
-   "display_title": "Merge pull request #254 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T18:52:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.528",
-   "combined": false,
-   "file": {
-    "id": 17468613424,
-    "size_in_bytes": 99144611,
-    "expires_at": "2027-01-20T18:53:06Z",
-    "created_at": "2026-12-21T18:53:10Z"
-   }
   }
  ],
- "at": 1797884138656
+ "at": 1797884171436
 }
