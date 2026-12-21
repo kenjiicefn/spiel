@@ -14,9 +14,7 @@ static func make(id):
 	var a=preload("res://kern/crafts.gd").new(n,true)
 	var m=preload("res://produkte/barista.gd").new(n)
 	if id==KIOSK:
-		m.casing(Vector3(0,.026,0),Vector3(.61,.052,.5),.024,DARK,.58)
-		m.casing(Vector3(0,.61,-.073),Vector3(.243,1.15,.12),.046,"b4c1be",.65)
-		m.casing(Vector3(0,1.373,0),Vector3(.625,1.212,.139),.056,IVORY,.26)
+		n.add_child(preload("res://spielsystem/DoppelTerminal.scn").instantiate())
 		for side in 2:
 			var screen=Node3D.new()
 			screen.name="Front" if side==0 else "Back"
@@ -61,7 +59,6 @@ static func make(id):
 static func screen_face(n):
 	var a=preload("res://kern/crafts.gd").new(n,true)
 	var m=preload("res://produkte/barista.gd").new(n)
-	m.casing(Vector3(0,1.47,.062),Vector3(.571,.937,.043),.02,DARK,.2)
 	a.box(Vector3(0,1.47,.086),Vector3(.53,.894,.004),"113534",Vector3.ZERO,true)
 	Desk.label(n,"K I E Z    /    CAFÉ",Vector3(0,1.836,.094),.038)
 	Desk.label(n,"Deine Bestellung",Vector3(0,1.715,.094),.043,"9ef2c9").name="Order"
@@ -77,11 +74,6 @@ static func screen_face(n):
 	var cursor=Desk.label(n,"◎",Vector3(0,1.14,.102),.094,"ffce54")
 	cursor.name="Touch"
 	cursor.hide()
-	for side in [-1,1]:
-		m.casing(Vector3(.29*side,1.47,.066),Vector3(.012,.98,.014),.005,GOLD,.64)
-		for k in 6: a.ball(Vector3(side*(.153+.012*k),1.955,.072),Vector3(.006,.006,.003),DARK)
-	m.casing(Vector3(0,1.951,.072),Vector3(.098,.022,.012),.005,DARK,.42)
-	a.ball(Vector3(0,1.951,.082),Vector3.ONE*.013,"8ceacc",true)
 	a.box(Vector3(0,1.143,.092),Vector3(.456,.115,.008),"87ebbd",Vector3.ZERO,true)
 	Desk.label(n,"E    /    Bestellen",Vector3(0,1.143,.098),.033,DARK).name="Cart"
 	m.casing(Vector3(.144,.883,.096),Vector3(.164,.148,.085),.02,DARK,.33)
@@ -141,6 +133,46 @@ static func ready(s,ticket):
 	s.pickups.push_front([ticket,s.time+(7. if ticket.begins_with("P") else 3.8)])
 	s.pickups.resize(mini(4,s.pickups.size()))
 
+const PHASES=["Auswahl","Warenkorb","Kartenzahlung","In Zubereitung"]
+
+static func address(s,station):
+	var index=0
+	for entry in stations(s):
+		index+=1
+		if entry[1]==station[1]: return "T%d%s"%[index,"A" if entry[2]==station[2] else "B"]
+	return "–"
+
+static func receipt(g,slot):
+	var s=g.state
+	var station=active(s,slot)
+	var id=item(s,slot)
+	var elapsed=s.time-s.arrive-slot
+	if !s.open or station.is_empty() or id<0 or elapsed<0: return {}
+	var ids=[id] if slot else g.basket()
+	var serial=s.sold+slot
+	if slot and serial>=5 and serial%3==2:
+		ids.append(serial%2 if id>=2 else (3 if s.oven and serial%2 else 2))
+	var lines=PackedStringArray()
+	var total=2 if s.projects[1] else 0
+	for kind in ids:
+		lines.append("1× "+g.FOOD[kind])
+		total+=g.biz.income(s,kind)
+	var phase=clampi(int(elapsed/.72),0,3)
+	return {"station":address(s,station),"number":number(s,slot),"phase":phase,
+		"status":PHASES[phase],"items":" + ".join(lines),"amount":total,"elapsed":elapsed}
+
+static func archive(g,amount,status):
+	var s=g.state
+	var row=receipt(g,0)
+	if row.is_empty(): return
+	row.amount=amount
+	row.status=status
+	row.day=s.day
+	row.minute=int(s.minute)
+	if !s.has("terminal_log"): s.terminal_log=[]
+	s.terminal_log.push_front(row)
+	if s.terminal_log.size()>24: s.terminal_log.pop_back()
+
 static func update(g):
 	var s=g.state
 	var waiting=[]
@@ -155,13 +187,14 @@ static func update(g):
 			if id<0 or s.time<s.arrive+j: break
 			var station=active(s,j)
 			if station.is_empty(): break
-			var ticket=number(s,j)
-			var text=g.order_name() if j==0 else g.FOOD[id]
-			var price=g.offer() if j==0 else g.biz.income(s,id)+(2 if s.projects[1] else 0)
-			var elapsed=s.time-s.arrive-j
+			var row=receipt(g,j)
+			var ticket=row.number
+			var text=row.items
+			var price=row.amount
+			var elapsed=row.elapsed
 			var group=0 if id in [0,1,16,17] else (2 if id in [12,13] else (3 if id in [3,18,19] else 1))
-			var phase=clampi(int(elapsed/.72),0,3)
-			var line=["Auswahl","Warenkorb","Kartenzahlung","In Zubereitung"][phase]
+			var phase=row.phase
+			var line=row.station+" · "+row.status
 			var action=["Auswählen","+  In den Korb","Bezahlen   ·   %d €"%price,"Bon   #"+ticket][phase]
 			var item_title=g.FOOD[id] if phase<1 else text
 			labels[customer(station)]=[line+"   /   #"+ticket+"\n"+item_title,action,group,elapsed,g.FOOD[id]]
@@ -201,7 +234,7 @@ static func update(g):
 			if cart.text!=action: cart.text=action
 			if label.text!=title:
 				label.text=title
-				label.pixel_size=(minf(.023,.69/title.length()) if title.contains("\n") else .043)/64.
+				label.pixel_size=(minf(.029,.78/maxi(1,title.length())) if title.contains("\n") else .043)/64.
 	g.city.pickup.show_numbers(enabled,waiting,done)
 
 static func purchase(g,id,peer,position):
