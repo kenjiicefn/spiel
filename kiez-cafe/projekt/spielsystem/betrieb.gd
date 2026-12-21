@@ -202,6 +202,7 @@ func sell(s, auto, card=false, kiosk=false):
 	var g = game.get_ref()
 	if !s.open or s.time<s.arrive: return "Der nächste Gast kommt gleich"
 	var w = g.wanted()
+	if !g.Lounge.active(s).is_empty() and s.time<s.arrive+g.Lounge.Timing.SALE: return "Kartenzahlung läuft"
 	var items = g.basket()
 	# Validate the complete order before charging, including portions in other hands.
 	for id in items:
@@ -700,7 +701,7 @@ func advance(s, dt):
 		if s.jobs[pending]>0: wage(s, 1, 1)
 		s.next_brew = s.time + 3.0-.35*(s.stars[1]-1)
 	if !g.Lounge.active(s).is_empty():
-		if s.time>=s.arrive+2.5 and s.stock[w]:
+		if s.time>=s.arrive+g.Lounge.Timing.SALE and s.stock[w]:
 			var result=sell(s,true,true,true)
 			g.message("Terminal   ·   "+result)
 		return
