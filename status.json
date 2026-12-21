@@ -12,12 +12,42 @@
    "head_sha": "28446be12c9a192e4c1585f6688675b142d2b809",
    "display_title": "Kamera-Livebild bei Verkäufen, Drehung und Wechsel erhalten",
    "created_at": "2026-12-21T18:46:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.523",
+   "combined": true,
+   "file": {
+    "id": 17468123033,
+    "size_in_bytes": 98811346,
+    "expires_at": "2027-01-20T18:47:48Z",
+    "created_at": "2026-12-21T18:47:52Z"
+   }
+  },
+  {
+   "id": 50872946584,
+   "run_number": 928,
+   "head_branch": "team/interface",
+   "head_sha": "28446be12c9a192e4c1585f6688675b142d2b809",
+   "display_title": "Kamera-Livebild bei Verkäufen, Drehung und Wechsel erhalten",
+   "created_at": "2026-12-21T18:46:47Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.523",
+   "combined": false,
+   "file": {
+    "id": 17470085236,
+    "size_in_bytes": 98811125,
+    "expires_at": "2027-01-20T18:47:46Z",
+    "created_at": "2026-12-21T18:47:56Z"
+   }
   },
   {
    "id": 50872926576,
@@ -26,12 +56,20 @@
    "head_sha": "28446be12c9a192e4c1585f6688675b142d2b809",
    "display_title": "Kamera-Livebild bei Verkäufen, Drehung und Wechsel erhalten",
    "created_at": "2026-12-21T18:46:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.522",
+   "combined": true,
+   "file": {
+    "id": 17469811382,
+    "size_in_bytes": 98811345,
+    "expires_at": "2027-01-20T18:47:55Z",
+    "created_at": "2026-12-21T18:48:00Z"
+   }
   },
   {
    "id": 50872743736,
@@ -562,5 +600,5 @@
    }
   }
  ],
- "at": 1797878827964
+ "at": 1797878893218
 }
