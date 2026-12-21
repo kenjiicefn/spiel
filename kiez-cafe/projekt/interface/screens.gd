@@ -32,6 +32,13 @@ var tech=preload("res://interface/technik.gd").new()
 
 const Shopping=preload("res://interface/marktkorb.gd")
 func _input(event):
+	if event is InputEventJoypadButton and event.pressed and g.page!="" and event.button_index in [JOY_BUTTON_DPAD_DOWN,JOY_BUTTON_DPAD_UP,JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_RIGHT]:
+		if !get_viewport().gui_get_focus_owner():
+			for button in root.find_children("*","Button",true,false):
+				if button.is_visible_in_tree() and !button.disabled and button.focus_mode!=Control.FOCUS_NONE:
+					button.grab_focus()
+					get_viewport().set_input_as_handled()
+					return
 	if event is InputEventKey and event.pressed and !event.echo and event.keycode==KEY_C:
 		if g.playing and g.page=="marktkorb":
 			g.resume()
@@ -373,7 +380,8 @@ func front(name):
 			else: txt("Verbinde erneut …" if g.get("retries") else "Warte auf das Café …", 92, 289, 428, 60, 21, MINT)
 			btn("Zurück", 92, 454, 428, 52, g.leave, dark)
 		"options":
-			preload("res://interface/grafik.gd").show(self)
+			if g.controls.editing: preload("res://interface/grafik.gd").bindings(self)
+			else: preload("res://interface/grafik.gd").show(self)
 			var settings = [["Maus", "mouse", 0.0005, 0.006, 0.0001, 0.0024], ["Sichtfeld", "view", 55.0, 91.0, 1.0, 69.0], ["Musik", "music", 0.0, 1.0, 0.01, 0.16], ["Effekte", "effects", 0.0, 1.0, 0.01, 0.65], ["Straßenverkehr","traffic",0.,1.,.01,.24]]
 			for i in settings.size():
 				var entry = settings[i]
@@ -386,7 +394,7 @@ func front(name):
 				bar.value_changed.connect(g.preference.bind(entry[1]))
 				place(bar, 249, 257 + i * 44, 264, 31)
 			btn("Vollbild umschalten", 92, 480, 428, 50, g.fullscreen, dark)
-			txt("WASD laufen   ·   Shift sprinten   ·   E benutzen\nM Cafébüro   ·   Tab Stadtplan   ·   Esc Pause", 92, 549, 442, 61, 17, MINT)
+			btn("Grafik & Leistung" if g.controls.editing else "Tasten & Gamepad",92,547,428,50,g.controls.tab.bind(g),dark)
 			tab("Zurück", 92, 634, 428, 52, "pause" if g.playing else "home", GOLD)
 func shell(name):
 	work.shell(self,name)

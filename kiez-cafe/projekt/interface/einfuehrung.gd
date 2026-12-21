@@ -66,7 +66,7 @@ func dialog(ui,done):
 	ui.txt("KIEZKAFFEE    /    PROBESCHICHT",386,164,580,29,16,ui.GREEN)
 	ui.txt("Schicht geschafft!" if done else "Dein erster Espresso",384,205,690,72,48)
 	var rows=[
-		["Maschine bedienen","Mit WASD laufen und mit der Maus umsehen."],
+		["Maschine bedienen","Mit %s laufen und mit der Maus umsehen."%g.controls.directions()],
 		["Einen Testgast bedienen","Mit E oder Linksklick Geräte und Kasse benutzen."],
 		["Nachschub holen","Im Büro bestellen und die Lieferung ins Lager bringen."]]
 	if done:

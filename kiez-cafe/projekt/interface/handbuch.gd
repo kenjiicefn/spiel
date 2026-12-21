@@ -24,7 +24,12 @@ const TOPICS=[
 	["Sicherheitsdienst","M  /  Team  /  Sicherheit","Lege die Schicht für Alex fest. Der Lohn beträgt 1 € pro Spielstunde im Dienst. Im Protokoll stehen die letzten Kontrollen und offenen Zahlungen.","security","alex dienstplan schutz fehlalarm"],
 	["Hochregale","Lagerhalle  /  Gang A und B","Am Regal steht der aktuelle Bestand je Sorte. Zusätzliche Kartons erscheinen oben, sobald die Menge die vorherige Ausbaustufe übersteigt.","","lagerhalle regal vorrat kapazität"],
 	["Hinteres Büro","Regallager  /  rechts","Die Caféleitung öffnet die Tür mit E. Am Team-PC siehst du Verkauf und Lager. Der Tresor verwahrt Geld getrennt von der Kasse.","","tresor kamera team pc büro"],
-	["Preise und Einnahmen","M  /  Finanzen","Öffne die Bilanz, um die Entwicklung deines Cafés zu prüfen und die Preise anzupassen.","finance","geld umsatz gewinn bilanz"]
+	["Preise und Einnahmen","M  /  Finanzen","Öffne die Bilanz, um die Entwicklung deines Cafés zu prüfen und die Preise anzupassen.","finance","geld umsatz gewinn bilanz"],
+	["Obstkarte","M  /  Einkauf  /  Vorräte","Wähle die Obstkarte und ordne jedem Gericht eine Beilage zu. Mit Spezialitäten wechselst du zur zweiten Karte. Fehlt Obst, entfällt der Zuschlag.","","frucht rezept apfel orange birne galerie"],
+	["Haltbarkeit","M  /  Einkauf  /  Vorräte  /  Obst","Die älteste Ware geht zuerst an die Gäste. Vor dem Tageswechsel prüfen, wie viel heute abläuft. Der Kühlschrank bringt zwei zusätzliche Tage.","","verderb frische obst lager"],
+	["SB-Kasse","Depot  /  Feinkost im ersten Stock","Rechts an der Rückwand steht die Schnellkasse. Mit vollem oder teilgefülltem Korb davorstellen und E drücken. Tagesrabatte werden direkt abgezogen.","","bezahlen selbstbedienung supermarkt"],
+	["Probesitzen","Wohnwerk  /  Erdgeschoss","Vom Gang vor das Sitzmöbel stellen. F zum Ausprobieren, E zum Aufstehen. R wechselt die Stofffarbe, E legt das Möbel im Stand in den Korb.","","sofa stuhl sessel möbel"],
+	["Tasten & Gamepad","Einstellungen  /  Tasten & Gamepad","Wähle ein Feld und drücke die gewünschte Taste. Linker Stick zum Laufen, rechter Stick zum Umsehen. Mit A interagierst du, mit X springst du.","options","controller steuerung tastatur belegung"],
 ]
 const ROWS=5
 var matches=[]
@@ -111,7 +116,7 @@ func choose(row,ui):
 	var item=TOPICS[selected] if selected>=0 else ["Nichts gefunden","SUCHE","Versuche einen kürzeren Begriff wie „Besen“, „Kasse“ oder „Küche“.","",""]
 	details[0].text=item[1]
 	details[1].text=item[0]
-	details[2].text=item[2]
+	details[2].text=item[2].replace("WASD",ui.g.controls.directions())
 	details[3].text=""
 	if selected==4:
 		var level=clampi(ui.g.state.get("cleaner",0),0,3) if ui.g.playing else 0
