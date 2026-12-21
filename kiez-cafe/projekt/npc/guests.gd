@@ -38,24 +38,9 @@ func setup(city):
 		dishes.append(n)
 		meals.append(null)
 		var variants=[]
-		for kind in 3:
-			var used=Node3D.new()
+		for model in [preload("res://npc/atelier/teller.scn"),preload("res://npc/atelier/kaffee.scn"),preload("res://npc/atelier/shake.scn"),preload("res://npc/atelier/eis.scn")]:
+			var used=model.instantiate()
 			n.add_child(used)
-			var m=preload("res://produkte/barista.gd").new(used)
-			var c=preload("res://kern/crafts.gd").new(used,true)
-			m.turn(Vector3.ZERO,[[0,0],[69,0],[114,14],[115,17],[109,18],[77,10],[0,10]],"f8edd9")
-			if kind==1:
-				m.cup(Vector3.UP*.011)
-				c.shape("tube",Vector3.UP*.034,Vector3(.072,.003,.072),"603718")
-			elif kind==2:
-				m.turn(Vector3.UP*.011,[[0,0],[36,0],[38,6],[24,22],[49,154],[46,155],[21,23],[0,16]],"b2d1ca",.28)
-				c.rod(Vector3(0,.034,0),Vector3(-.052,.215,0),.007,"984938")
-			else:
-				for k in 9:
-					c.ball(Vector3(.065*cos(k*2.35),.014,.054*sin(k*2.35)),Vector3(.009,.006,.007),"965623")
-				c.box(Vector3(.072,.019,.004),Vector3(.011,.006,.142),"abb4b2")
-				for k in 4: c.box(Vector3(.062+k*.006,.019,-.084),Vector3(.003,.004,.037),"abb4b2")
-			c.finish()
 			variants.append(used)
 		remains.append(variants)
 		n.visible = false
@@ -118,7 +103,9 @@ func update_dishes(s):
 					break
 		if dishes[j].visible:
 			var kind=1 if item in [0,1] else (2 if item in [16,17] else 0)
-			for k in 3: remains[j][k].visible=k==kind
+			if item in [12,13]: kind=3
+			dishes[j].rotation.y=angles[j]
+			for k in remains[j].size(): remains[j][k].visible=k==kind
 		if age<9. or age>=21.: item=-1
 		Leisure.sync(cards[j],self,j,s,item>=0)
 		if meals[j] and meals[j].get_meta("id")!=item:
@@ -142,6 +129,17 @@ func update_dishes(s):
 		meals[j].rotation.y=angles[j]
 func chair(j):
 	return TABLES[j] - Vector2(0, 0.766).rotated(-angles[j])
+func chair_gate(j):
+	var seat=chair(j)
+	var back=seat-Vector2(0,.68).rotated(-angles[j])
+	if !is_instance_valid(paths.city) or paths.city.allowed(back): return back
+	# On the terrace the window can occupy the space behind the chair.
+	# Approach along the row, staying on the same side of the glass.
+	for side in [-1,1]:
+		var gate=seat+Vector2(side*1.04,0).rotated(-angles[j])
+		if paths.city.allowed(gate): return gate
+	return back
+
 func via(j):
 	var seat = chair(j)
 	if j in [8,9,10]: return [Vector2.ZERO, Vector2(1.34, 0.73), Vector2(0.59, 4.83), Vector2(0, 6.42), Vector2(0.38, 8.94), Vector2(seat.x - 1.18, 8.94), Vector2(seat.x - 1.18, seat.y), seat]
@@ -221,7 +219,7 @@ func pose(s, i, clock):
 			var duration = 8.5 if j >= 4 else 4.8
 			if age < duration:
 				if origin!=Vector2.ZERO: path=[origin,Vector2(0,origin.y)]+path
-				path.insert(path.size()-1,chair(j)-Vector2(0,.68).rotated(-angles[j]))
+				path.insert(path.size()-1,chair_gate(j))
 				var entry = on_path(paths.path(path,true), age / duration)
 				return [entry[0], entry[1], 1.0, 0.0]
 			if age < 21.0:
@@ -234,7 +232,7 @@ func pose(s, i, clock):
 			else: path.resize(4)
 			path.append(Vector2(-2.2, 7.71))
 			path.reverse()
-			path.insert(path.size()-1,chair(j)-Vector2(0,.68).rotated(-angles[j]))
+			path.insert(path.size()-1,chair_gate(j))
 			path = paths.path(path,true).duplicate()
 			path.reverse()
 			var leaving = on_path(path, (age - 21.0) / 8.0)
