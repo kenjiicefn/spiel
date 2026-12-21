@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 50803639546,
+   "run_number": 774,
+   "head_branch": "team/ausbau",
+   "head_sha": "fb5ebd439b23d887d298aa786cc976cb9c8789f2",
+   "display_title": "Maschinen sicher einlagern und ohne Neukauf anschließen",
+   "created_at": "2026-12-21T12:45:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50803610778,
+   "run_number": 773,
+   "head_branch": "team/ausbau",
+   "head_sha": "fb5ebd439b23d887d298aa786cc976cb9c8789f2",
+   "display_title": "Maschinen sicher einlagern und ohne Neukauf anschließen",
+   "created_at": "2026-12-21T12:45:29Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50802460770,
    "run_number": 772,
    "head_branch": "cafe-weiterentwicklung",
@@ -773,29 +801,7 @@
     "expires_at": "2027-01-20T11:40:18Z",
     "created_at": "2026-12-21T11:40:24Z"
    }
-  },
-  {
-   "id": 50792463216,
-   "run_number": 752,
-   "head_branch": "team/kern",
-   "head_sha": "4b020e63ecf5e9e57be285914f92fddd667b8254",
-   "display_title": "Blender-Pflicht und Übergaben für den Entwicklungsplan in TEAM.md fes…",
-   "created_at": "2026-12-21T11:39:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.347",
-   "combined": true,
-   "file": {
-    "id": 17434046262,
-    "size_in_bytes": 73167780,
-    "expires_at": "2027-01-20T11:40:38Z",
-    "created_at": "2026-12-21T11:40:42Z"
-   }
   }
  ],
- "at": 1797856819741
+ "at": 1797857143174
 }
