@@ -7,6 +7,7 @@ var cards=[]
 var dishes = []
 var remains=[]
 var meals=[]
+var fruit_plates=preload("res://npc/fruchtteller.gd").new()
 var designs=[]
 var companions=preload("res://npc/begleitung.gd").new()
 var paths = preload("res://npc/wege.gd").new()
@@ -90,6 +91,7 @@ func update_dishes(s):
 	companions.sync(s,self)
 	for j in dishes.size():
 		var age=visit_clock(s.time-s.tables[j],j)
+		fruit_plates.update(j,s,age,dishes[j],angles[j])
 		var used=s.tables[j]>=0
 		dishes[j].visible=used and age>=21.
 		var item=-1
