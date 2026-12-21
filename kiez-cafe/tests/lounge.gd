@@ -42,7 +42,7 @@ func run():
 	var guest=g.guests.pose(s,0,0.)
 	assert(guest[0].is_equal_approx(Vector2(-2,3.84)))
 	stage_item(g)
-	g._process(2.6)
+	g._process(preload("res://kern/terminalzeit.gd").SALE+.1)
 	assert(s.kiosk_sales==1 and s.card>0 and s.payroll==0 and s.sold==1)
 	assert(s.stock[2]==2)
 	var money=s.money

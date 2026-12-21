@@ -61,7 +61,7 @@ func run():
 	var waiting=g.guests.pose(s,1,0.)[0]
 	assert(waiting.is_equal_approx(Vector2(2,3.84)))
 	stage_item(g)
-	g._process(1.5)
+	g._process(preload("res://kern/terminalzeit.gd").SALE-1.)
 	assert(s.kiosk_sales==1 and s.stock[2]==1)
 	assert(g.guests.pose(s,1,0.)[0].is_equal_approx(waiting))
 	stage_item(g)
