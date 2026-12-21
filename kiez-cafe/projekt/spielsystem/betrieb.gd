@@ -232,7 +232,9 @@ func sell(s, auto, card=false, kiosk=false):
 	var station=g.Lounge.active(s)
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	var next_item=s.parallel_item if !g.Lounge.active(s,true).is_empty() else -1
-	if !station.is_empty(): g.Lounge.ready(s,g.Lounge.number(s))
+	if !station.is_empty():
+		g.Lounge.archive(g,amount,"Ausgegeben")
+		g.Lounge.ready(s,g.Lounge.number(s))
 	s.parallel_item=s.kiosk_tail.pop_front() if next_item>=0 and !s.kiosk_tail.is_empty() else -1
 	if next_item<0: s.kiosk_tail.clear()
 	var promoted=s.ad_visit
@@ -370,6 +372,7 @@ func security_event(s,kind,items):
 
 func abandon(g,s,incident=false):
 	var station=g.Lounge.active(s)
+	if !station.is_empty(): g.Lounge.archive(g,0,"Storniert")
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	s.visits[M.customer(s)]=[s.time,-1,s.requested,[Vector2.ZERO,0.],origin]
 	s.ad_visit=false
