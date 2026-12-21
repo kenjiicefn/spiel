@@ -33,7 +33,7 @@
    "head_sha": "e0e3cf9ba970258a2a716d43b9700e611a3a1a6b",
    "display_title": "Frische Beilagen für 15 Spezialitäten an allen drei Kassen",
    "created_at": "2026-12-21T13:33:57Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -741,5 +741,5 @@
    }
   }
  ],
- "at": 1797860047812
+ "at": 1797860063190
 }
