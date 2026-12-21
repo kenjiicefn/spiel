@@ -500,6 +500,39 @@ func street_details():
 			for i in 7: plant(x - 1 + i * 0.33, z, 0.62, 0.75)
 			block(x, z, 2.55, 1.4)
 
+func fruit_crate(x,kind):
+	var scene=load("res://stadt/markt/obst%d.scn"%kind).instantiate()
+	var model=scene.find_children("*","MeshInstance3D",true,false)[0]
+	var pivot=scene.transform*model.transform
+	var rows=MultiMeshInstance3D.new()
+	var batch=MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.use_colors=true
+	batch.mesh=model.mesh
+	scene.free()
+	batch.instance_count=94
+	var rng=RandomNumberGenerator.new()
+	rng.seed=roundi(x*100)
+	for i in 94:
+		var col=i%9 if i<54 else (i-54)%8+.5
+		var row=i/9 if i<54 else (i-54)/8+.5
+		var height=0. if i<54 else [.052,.049,.066][kind]+rng.randf_range(-.005,.005)
+		var centre=Vector3(x+(col-4)*.123,1.051+height,-29.25+(row-2.5)*.123)
+		centre+=Vector3(rng.randf_range(-.005,.005),0,rng.randf_range(-.005,.005))
+		var turn=Basis.from_euler(Vector3(rng.randf_range(-.11,.11),rng.randf_range(-PI,PI),rng.randf_range(-.1,.1)))
+		var size=rng.randf_range(.91,1.06)
+		batch.set_instance_transform(i,Transform3D(turn.scaled(Vector3.ONE*size),centre)*pivot)
+		batch.set_instance_color(i,Color(rng.randf_range(.78,1.),rng.randf_range(.78,1.),.92))
+	rows.multimesh=batch
+	rows.visibility_range_end=16.
+	rows.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(rows)
+	for side in [-1,1]:
+		box(x+side*.573,1.106,-29.25,.025,.115,.81,"97643e")
+		box(x,1.102,-29.25+side*.398,1.13,.098,.019,"b47a4f")
+	box(x,1.07,-28.811,.49,.134,.028,"203d35")
+	signpost(["ÄPFEL","ORANGEN","BIRNEN"][kind],x,1.073,-28.79,.062)
+
 func supermarket():
 	var batches=[[],[],[],[]]
 	# Raised pedestrian forecourt ends the street before the entrance.
@@ -594,12 +627,7 @@ func supermarket():
 			var a=24+side*(2.33+j*1.21)
 			box(a,.53,-29.25,1.16,1.05,.81,W)
 			block(a,-29.25,1.16,.81)
-			for k in 6:
-				for l in 4:
-					var fruit=Vector3(a-.46+k*.185,1.102+.009*sin(k*5+l),-29.54+l*.186)
-					g.ball(fruit,Vector3(.17,.158,.17),Color(["ad3023","e9982f","87973b"][j]).lightened(.043*((l+k)%3)))
-					g.rod(fruit+Vector3.UP*.067,fruit+Vector3(.016,.099,0),.008,"604022")
-					if (l+k)%2==0: g.ball(fruit+Vector3(.034,.091,0),Vector3(.062,.014,.032),"52773c")
+			fruit_crate(a,j)
 			for y in [.15,.38,.61,.84,1.055]:
 				box(a,y,-28.826,1.14,.18,.033,"99603d")
 				for bolt in [-1,1]: g.ball(Vector3(a+.49*bolt,y,-28.805),Vector3(.025,.025,.013),"b4c1be")
