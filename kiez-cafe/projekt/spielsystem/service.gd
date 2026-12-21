@@ -112,6 +112,9 @@ static func admin_base(g):
 	g.start(false)
 	var s=g.state
 	s.fruit=[50,50,50]
+	s.fruit_lots={}
+	s.fruit_closed=0
+	s.fruit_losses=[0,0,0]
 	s.money=100000
 	s.day=100
 	s.xp_credit=Progress.threshold(100)

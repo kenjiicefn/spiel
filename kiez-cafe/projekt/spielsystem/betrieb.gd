@@ -509,8 +509,10 @@ func action(s, i, actor = 1):
 	if i == 4: return sell(s, false)
 	if i == 5: return request(s, 0)
 	if i == 11:
+		var losses=0
 		if s.minute>=1200.:
 			Service.expire(s,true)
+			losses=Sides.overnight(s)
 			s.day+=1
 			District.activate(game.get_ref(),s)
 			s.weather=posmod(s.day*7+M.season(s),3)
@@ -525,6 +527,7 @@ func action(s, i, actor = 1):
 		s.waiting=0.
 		s.open = !s.open
 		if s.open: s.arrive=s.time+randf_range(5.,11.)
+		if losses>0: return "Geöffnet · %d Stück Obst über Nacht verdorben"%losses
 		return "Geöffnet" if s.open else "Bestellannahme pausiert"
 	if i == 12 or i in [14, 15, 16]: return game.get_ref().trade(i)
 	if i == 17:
