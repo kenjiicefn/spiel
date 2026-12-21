@@ -12,13 +12,27 @@
  ],
  "runs": [
   {
+   "id": 50889603693,
+   "run_number": 956,
+   "head_branch": "team/ausbau",
+   "head_sha": "ad5ba43b525c9500d612b9cef9c0e1e8f3e3c1f8",
+   "display_title": "Merge pull request #258 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-21T20:16:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50889562390,
    "run_number": 955,
    "head_branch": "team/kern",
    "head_sha": "47b09faa72e7283184599075977b970734ef4577",
    "display_title": "Problem 15 · gemeinsame Zeiten für Eingabe und Zahlung",
    "created_at": "2026-12-21T20:15:58Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -608,29 +622,7 @@
     "expires_at": "2027-01-20T18:55:32Z",
     "created_at": "2026-12-21T18:55:37Z"
    }
-  },
-  {
-   "id": 50874023849,
-   "run_number": 934,
-   "head_branch": "team/ausbau",
-   "head_sha": "ab17dbff3599e42301a95391a303de25f1881547",
-   "display_title": "Merge pull request #254 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T18:52:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.529",
-   "combined": true,
-   "file": {
-    "id": 17470385197,
-    "size_in_bytes": 99144805,
-    "expires_at": "2027-01-20T18:53:52Z",
-    "created_at": "2026-12-21T18:53:58Z"
-   }
   }
  ],
- "at": 1797884171436
+ "at": 1797884185842
 }
