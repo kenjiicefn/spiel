@@ -123,6 +123,7 @@ var team = preload("res://npc/team.gd").new()
 var screens = preload("res://interface/screens.gd").new()
 var guide = preload("res://interface/guide.gd").new()
 var sensitivity = 0.0024
+var controls=preload("res://kern/steuerung.gd").new()
 var options = ConfigFile.new()
 var destination = -1
 var last_arrival = -1.0
@@ -198,6 +199,9 @@ func _ready():
 func style(c):
 	return screens.style(c)
 func menu(name):
+	controls.editing=false
+	controls.capture=-1
+	controls.notice=""
 	if name=="home":
 		room_password=""
 		room_code=""
@@ -218,6 +222,7 @@ func menu(name):
 	screens.open(name)
 const Graphics=preload("res://kern/grafik.gd")
 func apply_options():
+	controls.read(options)
 	Graphics.apply(self)
 	sensitivity = options.get_value("game", "mouse", 0.0024)
 	sound.settings(options.get_value("game", "music", 0.16), options.get_value("game", "effects", 0.65))
@@ -591,6 +596,25 @@ func order(i, actor = 1):
 	if i >= 4: save()
 	return r
 func _input(e):
+	if controls.handle(self,e):
+		get_viewport().set_input_as_handled()
+		return
+	if e is InputEventJoypadButton and e.pressed:
+		if page!="" and e.button_index==JOY_BUTTON_B and playing:
+			get_viewport().set_input_as_handled()
+			if page=="options": menu("pause")
+			elif page not in ["intro","graduation","wait"]: resume()
+			return
+		if playing and page=="" and controls.PAD.has(e.button_index):
+			var mapped=InputEventKey.new()
+			mapped.keycode=controls.keys[5] if e.button_index==JOY_BUTTON_X else controls.PAD[e.button_index]
+			mapped.pressed=true
+			get_viewport().set_input_as_handled()
+			Input.parse_input_event(mapped)
+			mapped=mapped.duplicate()
+			mapped.pressed=false
+			Input.parse_input_event(mapped)
+			return
 	if playing and page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_F3:
 		show_performance=!show_performance
 		performance_label.text="Leistung wird gemessen …"
@@ -622,7 +646,7 @@ func _input(e):
 		if e.keycode==KEY_Q and state.hands.has(multiplayer.get_unique_id()):
 			transfer_food(-1)
 			return
-		if e.keycode==KEY_SPACE and seat_camera==null:
+		if e.keycode==controls.keys[5] and seat_camera==null:
 			if jump_height==support_height and jump_speed==0:
 				jump_speed=sqrt(40.*.99)
 			return
@@ -630,7 +654,7 @@ func _input(e):
 		if e.keycode==KEY_P and screens.has_method("break_menu"):
 			menu("break")
 			return
-		if seat_camera!=null and e.keycode in [KEY_E,KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_B,KEY_V]:
+		if seat_camera!=null and (e.keycode in [KEY_E,KEY_B,KEY_V,controls.keys[5]] or controls.keys.find(e.keycode) in [0,1,2,3]):
 			toggle_seat("")
 			return
 	if page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode in [KEY_B,KEY_V]:
@@ -799,7 +823,9 @@ func _process(dt):
 		cam.position = Vector3(4.96, 1.58, 4.76)
 		cam.look_at(Vector3(-2, 1.4, -1.4))
 	elif page == "":
-		var d = Vector2(float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)), float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))).normalized().rotated( - yaw) * minf(dt, 0.06) * (5 if Input.is_key_pressed(KEY_SHIFT) else 3)
+		var d=controls.vector(self,minf(dt,.06))
+		if seat_camera!=null and !controls.stick_moving and !d.is_zero_approx(): toggle_seat("")
+		controls.stick_moving=!d.is_zero_approx()
 		if (state.snack_until if host else guest_bonus_until)>state.time: d*=1.2
 		if energy_level()<20: d*=.8
 		if seat_camera!=null: d=Vector2.ZERO
