@@ -748,6 +748,7 @@ func _process(dt):
 	poll_room()
 	sound.change_record(state.get("record_id",0) if playing else 0)
 	sound.traffic(cam.position,playing)
+	sound.ambience(self,dt)
 	update_rest(dt)
 	tick += dt
 	walk_market(dt)
