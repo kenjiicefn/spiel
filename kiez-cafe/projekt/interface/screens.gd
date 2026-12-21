@@ -370,6 +370,7 @@ func front(name):
 			else: txt("Verbinde erneut …" if g.get("retries") else "Warte auf das Café …", 92, 289, 428, 60, 21, MINT)
 			btn("Zurück", 92, 454, 428, 52, g.leave, dark)
 		"options":
+			preload("res://interface/grafik.gd").show(self)
 			var settings = [["Maus", "mouse", 0.0005, 0.006, 0.0001, 0.0024], ["Sichtfeld", "view", 55.0, 91.0, 1.0, 69.0], ["Musik", "music", 0.0, 1.0, 0.01, 0.16], ["Effekte", "effects", 0.0, 1.0, 0.01, 0.65], ["Straßenverkehr","traffic",0.,1.,.01,.24]]
 			for i in settings.size():
 				var entry = settings[i]
