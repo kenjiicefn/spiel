@@ -5,7 +5,7 @@ const GROUPS=["Heute","Einkauf","Personal","Speisekarte","Ausbau","Einrichtung",
 const ICONS=[0,1,2,4,5,10,3,11]
 const PAGES=[
 	[["desktop","Übersicht","start büro home"],["desk","Schicht","öffnen schließen bonus bestand"],["karriere","Karriere","level erfahrung"],["board","Talente","punkte tafel freischalten"],["stamm","Stammgäste","kunden treue"]],
-	[["buy","Bestellung","lieferung warenkorb pakete lieferant"],["w3","Vorräte","milch bohnen käse teig lager express matcha hafer mandel beeren obst apfel birnen orangen fruchtbeilage"]],
+	[["buy","Bestellung","lieferung warenkorb pakete lieferant"],["w3","Vorräte","milch bohnen käse teig lager express matcha hafer mandel beeren obst apfel birnen orangen fruchtbeilage obstkarte beilagen"]],
 	[["team","Stammteam","mitarbeiter einstellen pause"],["w0","Bewerbungen","mitarbeiter einstellen qualifikation"],["schichten","Dienstplan","schichtplan urlaub lohn krank"],["security","Wachdienst","sicherheit alex diebstahl"],["technik","Kameras & Scanner","sicherheit alarm technik überwachung"],["rechte","Zugriffsrechte","koop multiplayer rollen"]],
 	[["w1","Spezialitäten","rezepte getränke matcha latte kuchen"],["recipes","Backwaren","patisserie rezepte ofen"],["w4","Kassen","kassieren bedienen"]],
 	[["expand","Café","upgrade kontaktgrill terrasse fernseher tv"],["w2","Geräte & Räume","kühlschrank kassen lagerhalle lesesalon"],["machines","Maschinen","putzen besen geräte"],["estate","Gebäude","immobilien"],["projects","Projekte","regallager galerie"],["bath","Bad","wc toilette spiegel"],["wartung","Wartung","reparatur verschleiß"]],
@@ -231,6 +231,7 @@ func open_result(u,i):
 				u.recipe_page=int(k/10)
 				break
 	if id=="w3":
+		if query in ["obstkarte","beilagen"]: stock_list=3
 		if query in ["obst","apfel","birne","birnen","orange","orangen","fruchtbeilage"]: stock_list=2
 		for j in W.ING.size():
 			if !query.is_empty() and query in u.handbook.normalize(W.ING[j]):
@@ -259,9 +260,16 @@ func stock_mode(u,mode):
 func stock(u):
 	var s=u.g.state
 	var fruit=stock_list==2
-	u.header("Vorräte","Frisches Obst gibt es im Supermarkt an der Rückwand. Pro passender Hauptbestellung wird eine Frucht serviert." if fruit else "Direktkauf füllt das Lager sofort. Bestellte Lieferungen reservieren Platz.")
-	for i in 3:
-		u.btn(["Produkte","Tabelle","Obst"][i],821+i*178,151,169,45,stock_mode.bind(u,i),NIGHT if stock_list==i else u.PAPER,17)
+	var sub="Frisches Obst gibt es im Supermarkt an der Rückwand." if fruit else "Direktkauf füllt das Lager sofort. Bestellte Lieferungen reservieren Platz."
+	if stock_list==3:
+		sub="Kasse A und B · Eine Beilage je Hauptgericht bringt 3 € mehr. Fehlt Obst, läuft der Verkauf ohne Zuschlag weiter."
+		if !u.g.can_manage(1): sub="Nur Ansicht · Änderungen erfordern das Einkaufsrecht."
+	u.header("Vorräte",sub)
+	for i in 4:
+		u.btn(["Produkte","Tabelle","Obst","Obstkarte"][i],645+i*178,151,169,45,stock_mode.bind(u,i),NIGHT if stock_list==i else u.PAPER,17)
+	if stock_list==3:
+		fruit_menu(u,s)
+		return
 	if fruit:
 		orchard(u,s)
 		return
@@ -456,5 +464,36 @@ func orchard(u,s):
 		u.txt("%d / %d Stück"%[n,W.capacity(s)],x+24,480,350,35,20)
 		u.meter(x+24,525,356,u.GREEN if n else "a94c2b",float(n)/W.capacity(s))
 		u.txt("Einkauf   %d € pro Stück"%info.PRICE[i],x+24,557,358,37,18,u.SOFT)
-		u.txt(info.USE[i],x+24,601,358,37,19)
+		var count=0
+		for id in 20:
+			if u.g.biz.fruit_for(s,id)==i: count+=1
+		u.txt("Obstkarte   ·   %d Zuordnungen"%count,x+24,601,358,37,19)
 		u.txt("+3 € pro Verkauf" if n else "Kein Obst mehr auf Lager",x+24,647,358,38,19,u.GREEN if n else "a94c2b")
+
+func fruit_menu(u,s):
+	var b=u.g.biz
+	var info=preload("res://stadt/obst.gd")
+	var amounts=s.get("fruit",[0,0,0])
+	for j in 3:
+		var x=94+j*422
+		var amount=amounts[j]
+		u.box(x,242,406,86,u.PAPER,10)
+		u.Preview.draw(u,load("res://stadt/markt/obst%d.scn"%j).instantiate(),x+8,247,78,74,.062,.17,-.55,.17)
+		u.txt(info.NAMES[j]+"   ·   %d Stück"%amount,x+96,248,298,34,21)
+		var status="Ausverkauft · Verkauf ohne Obst" if amount==0 else ("Nachkaufen im Depot" if amount<=5 else "+%d € nach Einkauf"%(3-info.PRICE[j]))
+		u.txt(status,x+96,283,303,32,16,"a94c2b" if amount<=5 else u.GREEN)
+	var locked=!u.g.can_manage(1)
+	for col in 2:
+		var x=94+col*633
+		u.box(x,340,616,390,u.PAPER,10)
+		u.txt("HAUSKARTE" if col==0 else "KÜCHE",x+16,346,180,28,15,u.SOFT)
+		for j in 10:
+			var id=col*10+j
+			var y=377+j*35
+			var chosen=b.fruit_for(s,id)
+			u.txt(u.g.FOOD[id],x+16,y,164,30,17)
+			for k in 4:
+				var active=chosen==k-1
+				var tint=NIGHT if active else u.BG
+				if active and chosen>=0 and amounts[chosen]==0: tint="a94c2b"
+				u.btn(["Ohne","Apfel","Orange","Birne"][k],x+180+k*107,y,101,30,u.g.send.bind(860+id*4+k),tint,16,locked)
