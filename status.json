@@ -4,6 +4,9 @@
    "ref": "refs/heads/team/ausbau"
   },
   {
+   "ref": "refs/heads/team/interface"
+  },
+  {
    "ref": "refs/heads/team/npc"
   },
   {
@@ -18,7 +21,7 @@
    "head_sha": "83f919b0f3ab08e3d8259af465fef1c80f8a4b80",
    "display_title": "Problem 15 · Fingerkontakt folgt den drei Bestellschritten",
    "created_at": "2026-12-21T20:21:03Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -32,7 +35,7 @@
    "head_sha": "83f919b0f3ab08e3d8259af465fef1c80f8a4b80",
    "display_title": "Problem 15 · Fingerkontakt folgt den drei Bestellschritten",
    "created_at": "2026-12-21T20:21:01Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -88,12 +91,20 @@
    "head_sha": "ebd42003b8a59b107efe0a02a2bc6f17ae8ca207",
    "display_title": "Merge pull request #260 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T20:20:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.556",
+   "combined": true,
+   "file": {
+    "id": 17476257810,
+    "size_in_bytes": 101220333,
+    "expires_at": "2027-01-20T20:21:13Z",
+    "created_at": "2026-12-21T20:21:17Z"
+   }
   },
   {
    "id": 50890308919,
@@ -102,12 +113,42 @@
    "head_sha": "a9cc576b715410d3c3ab7202ea0f4cbf4d2a95c6",
    "display_title": "Problem 08 · freie WC-Türen mit Blender-Rahmen und Kollisionsschutz",
    "created_at": "2026-12-21T20:19:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.555",
+   "combined": true,
+   "file": {
+    "id": 17476671458,
+    "size_in_bytes": 101220301,
+    "expires_at": "2027-01-20T20:21:12Z",
+    "created_at": "2026-12-21T20:21:17Z"
+   }
+  },
+  {
+   "id": 50890308919,
+   "run_number": 960,
+   "head_branch": "team/ausbau",
+   "head_sha": "a9cc576b715410d3c3ab7202ea0f4cbf4d2a95c6",
+   "display_title": "Problem 08 · freie WC-Türen mit Blender-Rahmen und Kollisionsschutz",
+   "created_at": "2026-12-21T20:19:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.555",
+   "combined": false,
+   "file": {
+    "id": 17476492304,
+    "size_in_bytes": 101220087,
+    "expires_at": "2027-01-20T20:21:02Z",
+    "created_at": "2026-12-21T20:21:07Z"
+   }
   },
   {
    "id": 50890298487,
@@ -116,12 +157,20 @@
    "head_sha": "a9cc576b715410d3c3ab7202ea0f4cbf4d2a95c6",
    "display_title": "Problem 08 · freie WC-Türen mit Blender-Rahmen und Kollisionsschutz",
    "created_at": "2026-12-21T20:19:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.554",
+   "combined": true,
+   "file": {
+    "id": 17477171666,
+    "size_in_bytes": 101220300,
+    "expires_at": "2027-01-20T20:21:12Z",
+    "created_at": "2026-12-21T20:21:17Z"
+   }
   },
   {
    "id": 50889899575,
@@ -598,29 +647,7 @@
     "expires_at": "2027-01-20T19:02:34Z",
     "created_at": "2026-12-21T19:02:39Z"
    }
-  },
-  {
-   "id": 50875728248,
-   "run_number": 943,
-   "head_branch": "team/laden",
-   "head_sha": "c60481078b751d019ed3546bb167931b4b6968e1",
-   "display_title": "Hauptkarte für 35 Produkte und fünf wechselnde Kuchensorten",
-   "created_at": "2026-12-21T19:01:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.538",
-   "combined": true,
-   "file": {
-    "id": 17468809761,
-    "size_in_bytes": 100478553,
-    "expires_at": "2027-01-20T19:03:05Z",
-    "created_at": "2026-12-21T19:03:09Z"
-   }
   }
  ],
- "at": 1797884471048
+ "at": 1797884486261
 }
