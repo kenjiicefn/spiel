@@ -26,6 +26,36 @@ static func seats(g):
 		for i in count:
 			var local=Vector2((i-(count-1)*.5)*.643,-.273 if count==3 else .042)
 			result["seat%d-%d"%[k,i]]=[piece[1]+local.rotated(-angle),angle+PI]
+	# Use the actual display positions and the same scale as the showroom.
+	if g.shops:
+		for item in g.shops.displays:
+			var kind=item[1]
+			if kind not in [7,15,16,18]: continue
+			var count={7:1,15:2,16:3,18:1}[kind]
+			var scale_factor=.93/1.19 if kind==16 else 1.
+			for i in count:
+				var offset=Vector2((i-(count-1)*.5)*.643,-.273 if count==3 else .042)
+				result["probe%d-%d"%[kind,i]]=[item[0]-offset*scale_factor,0.,.097-.45*(1.-scale_factor),kind,item[0]]
+	return result
+
+static func can_try(g,origin,seat):
+	if origin.distance_to(seat[0])>2. or !g.shops.clear(origin): return false
+	var delta=origin-seat[4]
+	# Approach from the aisle in front, never across a neighbouring plinth.
+	return delta.y<-.78 and absf(delta.x)<1.07 and absf(origin.x-seat[0].x)<.82
+
+static func trial(g):
+	if g.target!=-11 or g.shops.counter>=0 or g.shops.selected not in [7,15,16,18]: return ""
+	var options=seats(g)
+	var best=INF
+	var result=""
+	for key in options:
+		var seat=options[key]
+		if seat.size()<5 or seat[3]!=g.shops.selected or key in g.state.sitting.values(): continue
+		var distance=g.pos.distance_squared_to(seat[0])
+		if distance<best and can_try(g,g.pos,seat):
+			result=key
+			best=distance
 	return result
 
 # Ignore the chair itself, but never reach through a wall or shop window.
@@ -44,6 +74,7 @@ static func focus(g,aim,best):
 	var result=""
 	var options=seats(g)
 	for key in options:
+		if key.begins_with("probe"): continue
 		if key in g.state.get("sitting",{}).values(): continue
 		var offset=options[key][0]-g.pos
 		var distance=offset.length()

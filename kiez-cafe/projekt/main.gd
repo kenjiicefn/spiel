@@ -332,7 +332,9 @@ func assign_seat(peer,key,origin):
 		return
 	var seats=Seating.seats(self)
 	if !seats.has(key) or key in state.sitting.values(): return
-	if !build.active and Seating.reachable(self,origin,seats[key][0]): state.sitting[peer]=key
+	if key.begins_with("probe"):
+		if !build.active and !state.sitting.has(peer) and Seating.can_try(self,origin,seats[key]): state.sitting[peer]=key
+	elif !build.active and Seating.reachable(self,origin,seats[key][0]): state.sitting[peer]=key
 
 func update_rest(dt):
 	if !playing or lesson.active: return
@@ -645,6 +647,11 @@ func _input(e):
 		if e.keycode == KEY_Q and carrying: send(47);return
 		if e.keycode == KEY_F11: fullscreen()
 	if page != "": return
+	if shops and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_F and seat_camera==null and jump_height==0 and !lesson.active and !build.active:
+		var trial=Seating.trial(self)
+		if trial!="":
+			toggle_seat(trial)
+			return
 	if shops and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_G: shops.remove_last()
 	if e is InputEventMouseMotion:
 		yaw -= e.relative.x * sensitivity
@@ -804,7 +811,7 @@ func _process(dt):
 			var floor_y=city.support(pos)
 			support_height=floor_y if is_finite(floor_y) else 0.
 		cam.position = Ausbau.world(pos)+Vector3.UP*1.64
-		if seat_camera!=null: cam.position=Ausbau.world(seat_camera[0])+Vector3.UP*1.19
+		if seat_camera!=null: cam.position=Ausbau.world(seat_camera[0])+Vector3.UP*(1.19+(seat_camera[2] if seat_camera.size()>2 else 0.))
 		cam.position.y+=jump_height
 		cam.rotation = Vector3(pitch, yaw, 0)
 		target = -1
@@ -965,7 +972,15 @@ func _process(dt):
 		hint.hide()
 		build.step(self)
 	team.tools3d.scan(build)
-	if shops: shops.update(dt)
+	if shops:
+		shops.update(dt)
+		if playing and page=="" and !build.active and !lesson.active:
+			if current_seat.begins_with("probe"):
+				target=-3
+				hint.text="E · Aufstehen"
+				hint.show()
+			elif jump_height==0 and Seating.trial(self)!="":
+				hint.text+="   /   F · Probesitzen"
 	if playing and host and (!build.active or online) and (page not in ["pause", "options","figur","intro","graduation"] or online):
 		state.time += dt
 		Service.expire(state)
@@ -1009,6 +1024,7 @@ func _process(dt):
 		var seated=seat!=null
 		if seated: p=seat[0]
 		var dest = Ausbau.world(p)
+		if seated and seat.size()>2: dest.y+=seat[2]
 		if !seated and poses[id].size()>2: dest.y+=poses[id][2]
 		var snap=seated or a.seated>0 or fresh_avatar or a.position.distance_to(dest)>3.
 		var old_position=a.position
