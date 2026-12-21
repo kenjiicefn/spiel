@@ -47,12 +47,20 @@
    "head_sha": "207704c076de1a60a0ee7bc95fa2204ff970aeb6",
    "display_title": "Tasten und Gamepad im Menü sowie fünf neue Handbuchthemen",
    "created_at": "2026-12-21T13:52:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.458",
+   "combined": true,
+   "file": {
+    "id": 17443961351,
+    "size_in_bytes": 88394008,
+    "expires_at": "2027-01-20T13:53:14Z",
+    "created_at": "2026-12-21T13:53:18Z"
+   }
   },
   {
    "id": 50815383337,
@@ -61,12 +69,42 @@
    "head_sha": "7909982386d2640dfce9f95a910028ba6443360e",
    "display_title": "Merge pull request #234 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T13:51:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.457",
+   "combined": true,
+   "file": {
+    "id": 17444636114,
+    "size_in_bytes": 88391098,
+    "expires_at": "2027-01-20T13:53:00Z",
+    "created_at": "2026-12-21T13:53:05Z"
+   }
+  },
+  {
+   "id": 50815383337,
+   "run_number": 862,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7909982386d2640dfce9f95a910028ba6443360e",
+   "display_title": "Merge pull request #234 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T13:51:39Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.457",
+   "combined": false,
+   "file": {
+    "id": 17442533998,
+    "size_in_bytes": 88390658,
+    "expires_at": "2027-01-20T13:52:26Z",
+    "created_at": "2026-12-21T13:52:31Z"
+   }
   },
   {
    "id": 50815109564,
@@ -763,29 +801,7 @@
     "expires_at": "2027-01-20T13:40:16Z",
     "created_at": "2026-12-21T13:40:21Z"
    }
-  },
-  {
-   "id": 50813173743,
-   "run_number": 841,
-   "head_branch": "team/interface",
-   "head_sha": "4f4d73b7ff6fe54a3620559b52ceb40ca7464902",
-   "display_title": "Spezialitäten in der Obstkarte, Bonpreise und stabile 3D-Vorschau",
-   "created_at": "2026-12-21T13:39:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.436",
-   "combined": true,
-   "file": {
-    "id": 17443392171,
-    "size_in_bytes": 86853617,
-    "expires_at": "2027-01-20T13:41:04Z",
-    "created_at": "2026-12-21T13:41:10Z"
-   }
   }
  ],
- "at": 1797861164167
+ "at": 1797861221627
 }
