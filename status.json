@@ -33,7 +33,7 @@
    "head_sha": "8f7f67c7fe6fb83ee9f1c0d4fc39985aa65ed511",
    "display_title": "Merge pull request #197 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-21T10:54:33Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,8 +47,8 @@
    "head_sha": "a67c6100f17155f3ba2865e23ac7c63e071f6a71",
    "display_title": "Merge pull request #196 from kenjiicefn/team/kern",
    "created_at": "2026-12-21T10:54:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -759,5 +759,5 @@
    }
   }
  ],
- "at": 1797850487221
+ "at": 1797850559421
 }
