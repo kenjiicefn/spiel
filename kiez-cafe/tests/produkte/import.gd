@@ -8,6 +8,8 @@ func _initialize():
 	var keys=["Zeiger","Porzellan","Bruehkopf","Siebtraeger","Muehle","Dampf","Milchsorten"]
 	if "--bakery" in OS.get_cmdline_user_args():
 		keys=["Croissant","Beere","Mokka","Donut","Muffin","Beutel","Tortenteller"]
+	if "--technik" in OS.get_cmdline_user_args():
+		keys=["Presse","Deckel","Linse","Kaesetoast","Grillspuren","Kuehlfach","Auszug","Brotstapel","Ladeschale","Handscanner"]
 	for key in keys:
 		var doc=GLTFDocument.new()
 		var state=GLTFState.new()
