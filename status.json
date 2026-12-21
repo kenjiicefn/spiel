@@ -33,12 +33,42 @@
    "head_sha": "d31e52abd23a3edb37b7fef49ca8e200b0392983",
    "display_title": "Depot · Gemeinsame Kühltüren, präzise Fachwahl und Blender-Tiefkühltruhe",
    "created_at": "2026-12-21T10:01:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.327",
+   "combined": true,
+   "file": {
+    "id": 17426263296,
+    "size_in_bytes": 69033889,
+    "expires_at": "2027-01-20T10:02:15Z",
+    "created_at": "2026-12-21T10:02:20Z"
+   }
+  },
+  {
+   "id": 50775756878,
+   "run_number": 732,
+   "head_branch": "team/stadt",
+   "head_sha": "d31e52abd23a3edb37b7fef49ca8e200b0392983",
+   "display_title": "Depot · Gemeinsame Kühltüren, präzise Fachwahl und Blender-Tiefkühltruhe",
+   "created_at": "2026-12-21T10:01:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.327",
+   "combined": false,
+   "file": {
+    "id": 17426407597,
+    "size_in_bytes": 69033444,
+    "expires_at": "2027-01-20T10:01:57Z",
+    "created_at": "2026-12-21T10:02:01Z"
+   }
   },
   {
    "id": 50775747005,
@@ -47,12 +77,20 @@
    "head_sha": "d31e52abd23a3edb37b7fef49ca8e200b0392983",
    "display_title": "Depot · Gemeinsame Kühltüren, präzise Fachwahl und Blender-Tiefkühltruhe",
    "created_at": "2026-12-21T10:01:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.326",
+   "combined": true,
+   "file": {
+    "id": 17427336423,
+    "size_in_bytes": 69033891,
+    "expires_at": "2027-01-20T10:02:21Z",
+    "created_at": "2026-12-21T10:02:25Z"
+   }
   },
   {
    "id": 50772901805,
@@ -713,21 +751,7 @@
     "expires_at": "2027-01-19T22:50:16Z",
     "created_at": "2026-12-20T22:50:20Z"
    }
-  },
-  {
-   "id": 50690751164,
-   "run_number": 712,
-   "head_branch": "team/interface",
-   "head_sha": "1a20aba7681cabe56b15a6dbfb38e93c868099bf",
-   "display_title": "Marktpass im Einkaufskorb mit Tagesziel und XP-Bonus",
-   "created_at": "2026-12-20T22:48:48Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1797847294354
+ "at": 1797847354976
 }
