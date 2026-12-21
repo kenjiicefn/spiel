@@ -624,7 +624,7 @@ func supermarket():
 							signpost("%s · %d €"%[["8 Kaffee","6 Milch","10 Teig","8 Käse"][j],preload("res://spielsystem/sortiment.gd").COSTS[j+3]],a+.465*face,y,z,.039,face*PI/2,"1e3936")
 			box(a,3.76,-24.76,.198,.064,6.53,"fff2da",true)
 		lamp(24+side*2.7,3.35,-24.76,2.5,7)
-		signpost("FRISCHE" if side<0 else "BACKZUTATEN",24+side*3.47,2.52,-29.77,.249)
+		signpost("FRISCHE" if side<0 else "BACKZUTATEN",24+side*3.47,3.04,-29.77,.218)
 		for j in 3:
 			var a=24+side*(2.33+j*1.21)
 			box(a,.53,-29.25,1.16,1.05,.81,W)
