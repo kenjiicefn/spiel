@@ -1,9 +1,6 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/kern"
-  },
-  {
    "ref": "refs/heads/team/npc"
   },
   {
@@ -11,6 +8,20 @@
   }
  ],
  "runs": [
+  {
+   "id": 50891920790,
+   "run_number": 985,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e9864dc5744e38137265cceb761418f98ca9286a",
+   "display_title": "Merge pull request #266 from kenjiicefn/team/kern",
+   "created_at": "2026-12-21T20:28:32Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
   {
    "id": 50891689578,
    "run_number": 984,
@@ -46,12 +57,20 @@
    "head_sha": "eb32cef8a4f5b1800e7d12982ad8eaffac07776f",
    "display_title": "Problem 02 · Volle Warenkörbe auf beiden Etagen abnehmen",
    "created_at": "2026-12-21T20:27:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.577",
+   "combined": true,
+   "file": {
+    "id": 17477211709,
+    "size_in_bytes": 101513230,
+    "expires_at": "2027-01-20T20:28:16Z",
+    "created_at": "2026-12-21T20:28:21Z"
+   }
   },
   {
    "id": 50891517502,
@@ -622,29 +641,7 @@
     "expires_at": "2027-01-20T20:22:02Z",
     "created_at": "2026-12-21T20:22:08Z"
    }
-  },
-  {
-   "id": 50890361301,
-   "run_number": 961,
-   "head_branch": "team/spielsystem",
-   "head_sha": "ebd42003b8a59b107efe0a02a2bc6f17ae8ca207",
-   "display_title": "Merge pull request #260 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T20:20:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.556",
-   "combined": true,
-   "file": {
-    "id": 17476257810,
-    "size_in_bytes": 101220333,
-    "expires_at": "2027-01-20T20:21:13Z",
-    "created_at": "2026-12-21T20:21:17Z"
-   }
   }
  ],
- "at": 1797884870663
+ "at": 1797884917695
 }
