@@ -6,6 +6,34 @@
  ],
  "runs": [
   {
+   "id": 50873658379,
+   "run_number": 932,
+   "head_branch": "team/kern",
+   "head_sha": "f9ec9db5d7dadf2b5de2c74de694f07252e01a17",
+   "display_title": "Fester Blender-Ofenpass, direkte Tellerwahl und lautlose Schritte",
+   "created_at": "2026-12-21T18:50:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 50873633593,
+   "run_number": 931,
+   "head_branch": "team/kern",
+   "head_sha": "f9ec9db5d7dadf2b5de2c74de694f07252e01a17",
+   "display_title": "Fester Blender-Ofenpass, direkte Tellerwahl und lautlose Schritte",
+   "created_at": "2026-12-21T18:50:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 50873269876,
    "run_number": 930,
    "head_branch": "team/kern",
@@ -34,12 +62,42 @@
    "head_sha": "ea50637384fc892237f232525435abed16e6bfcd",
    "display_title": "Merge pull request #253 from kenjiicefn/team/interface",
    "created_at": "2026-12-21T18:48:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.524",
+   "combined": true,
+   "file": {
+    "id": 17469311278,
+    "size_in_bytes": 98811313,
+    "expires_at": "2027-01-20T18:50:08Z",
+    "created_at": "2026-12-21T18:50:15Z"
+   }
+  },
+  {
+   "id": 50873209152,
+   "run_number": 929,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ea50637384fc892237f232525435abed16e6bfcd",
+   "display_title": "Merge pull request #253 from kenjiicefn/team/interface",
+   "created_at": "2026-12-21T18:48:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.524",
+   "combined": false,
+   "file": {
+    "id": 17470300032,
+    "size_in_bytes": 98811129,
+    "expires_at": "2027-01-20T18:49:08Z",
+    "created_at": "2026-12-21T18:49:15Z"
+   }
   },
   {
    "id": 50872946584,
@@ -524,51 +582,7 @@
     "expires_at": "2027-01-20T18:32:05Z",
     "created_at": "2026-12-21T18:32:10Z"
    }
-  },
-  {
-   "id": 50864265060,
-   "run_number": 913,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "48825c8c3c273b91b8b493b6f7c759a1bd0d0f7d",
-   "display_title": "Merge pull request #249 from kenjiicefn/team/laden",
-   "created_at": "2026-12-21T18:00:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.508",
-   "combined": true,
-   "file": {
-    "id": 17465976092,
-    "size_in_bytes": 96997272,
-    "expires_at": "2027-01-20T18:02:09Z",
-    "created_at": "2026-12-21T18:02:15Z"
-   }
-  },
-  {
-   "id": 50864265060,
-   "run_number": 913,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "48825c8c3c273b91b8b493b6f7c759a1bd0d0f7d",
-   "display_title": "Merge pull request #249 from kenjiicefn/team/laden",
-   "created_at": "2026-12-21T18:00:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.508",
-   "combined": false,
-   "file": {
-    "id": 17465221983,
-    "size_in_bytes": 96996842,
-    "expires_at": "2027-01-20T18:01:47Z",
-    "created_at": "2026-12-21T18:01:53Z"
-   }
   }
  ],
- "at": 1797879001942
+ "at": 1797879051512
 }
