@@ -202,20 +202,17 @@ func build(wing,city):
 		var work=Node3D.new()
 		desk.add_child(work)
 		var lift=Craft.new(desk,true)
-		lift.box(Vector3(x,2.17,-5.22),Vector3(1.02,.91,.39),INK)
-		lift.box(Vector3(x,2.17,-5.425),Vector3(.88,.77,.024),"0f1719")
-		for side in [-1,1]:
-			lift.box(Vector3(x+side*.453,2.16,-5.49),Vector3(.036,.83,.09),GOLD)
-		lift.box(Vector3(x,2.54,-5.51),Vector3(.857,.024,.044),"ffe1a0",Vector3.ZERO,true)
+		var hatch=preload("res://ausbau/blender/galerielift.scn").instantiate()
+		desk.add_child(hatch)
+		hatch.position=Vector3(x,2.17,-5.35)
 		var bench=Vector3(-5.37,0,-8.05-i*.83)
 		lift.box(bench+Vector3.UP*.27,Vector3(.56,.51,.79),WOOD)
 		lift.box(bench+Vector3.UP*.514,Vector3(.62,.094,.788),"31695b")
 		lift.box(bench+Vector3(-.25,.84,0),Vector3(.12,.62,.792),"31695b")
 		lift.finish()
-		var platform=Node3D.new()
+		var platform=preload("res://ausbau/blender/hubtisch.scn").instantiate()
 		desk.add_child(platform)
 		lifts.append(platform)
-		Craft.new(platform).box(Vector3.ZERO,Vector3(.84,.043,.39),"adbec0")
 		work.position=Vector3(x,0,-5.285)
 		work.rotation.y=PI
 		var m=preload("res://produkte/barista.gd").new(work)
@@ -253,9 +250,19 @@ func build(wing,city):
 		register.mount(counter,2,Vector3(0,1.083,-.12))
 		registers.append(register)
 		screens.append(register.main)
-		var label=city.signpost("",x,1.417,-7.113,.048,PI)
-		label.reparent(desk,false)
-		panels.append(label)
+		# Opposite viewing direction, one shared live texture per till.
+		var customer=preload("res://ausbau/blender/kundenmonitor.scn").instantiate()
+		counter.add_child(customer)
+		customer.position=Vector3(0,1.083,-.39)
+		var lcd=register.model.get_node("LCD")
+		var mirror=MeshInstance3D.new()
+		mirror.name="KundenLCD"
+		mirror.mesh=lcd.mesh
+		mirror.material_override=lcd.material_override
+		customer.add_child(mirror)
+		# Flatten the slight tilt of the cashier glass onto the vertical bezel.
+		mirror.transform=Transform3D(Basis(Vector3.UP,PI).scaled(Vector3(1,1,.01)),Vector3(0,0,-.036))*lcd.transform
+		panels.append(register.main)
 		var tray=Node3D.new()
 		desk.add_child(tray)
 		tray.position=Vector3(x+.65,1.086,-6.98)
@@ -353,8 +360,12 @@ func refresh(s):
 		var finish=smoothstep(.0,1.,1.-(w.due[i+1]-t)) if prep else 1.
 		var remote_order=dish>=0 and dish not in [5,6,7,14]
 		var left=w.due[i+1]-t
-		var raised=1.-smoothstep(1.,3.,left)
-		lifts[i].position=Vector3(x,1.795+.31*raised,-5.575)
+		# Wait for the kitchen runner before raising and extending the shelf.
+		var queued=w.get("lift",[]).any(func(job): return job[0]==i+1)
+		var incoming=prep and remote_order and !queued
+		var raised=(1.-smoothstep(1.35,3.,left))*smoothstep(0.,.68,left) if incoming else 0.
+		var extension=smoothstep(.35,1.,raised)
+		lifts[i].position=Vector3(x,1.795+.09*raised,-5.575-.135*extension)
 		jets[i].visible=prep and !remote_order and !cake and finish<.1
 		var start=Vector3(x+(.56 if cake else -.18),1.41 if cake else 1.14,-5.425)
 		if remote_order: start=lifts[i].position+Vector3.UP*.024
@@ -368,7 +379,7 @@ func refresh(s):
 			guests[i].pose_hand(Vector4(.18,1.04,.36,1.))
 			tray.visible=away<1.
 		else:
-			tray.visible=!remote_order or !prep or left<=3.
+			tray.visible=!remote_order or !prep or (incoming and left<=3.)
 			guests[i].position=Vector3(x,0,-7.87)
 			guests[i].pose_hand(Vector4.ZERO)
 		guests[i].position.y=0.
@@ -397,10 +408,10 @@ func refresh(s):
 		present(tray,item,side)
 		if staff[i].visible:
 			staff[i].rotation.y=PI*finish
-			staff[i].position.x=x+(.4 if cake else -.18)*(1.-finish)+.25*sin(finish*PI)
+			staff[i].position.x=x+(-.17 if remote_order else (.4 if cake else -.18))*(1.-finish)+.25*sin(finish*PI)
 			staff[i].walk(dt,1.)
 			if prep and tray.visible:
-				var grip=staff[i].to_local(tray.to_global(Vector3(-.09,.025,.085)))
+				var grip=staff[i].to_local(tray.to_global(Vector3(-.09,.005,-.098) if remote_order else Vector3(-.09,.025,.085)))
 				staff[i].pose_hand(Vector4(grip.x,grip.y,grip.z,1.-smoothstep(.72,1.,finish)))
 			else:
 				staff[i].pose_hand(Vector4(.15,1.12+.016*sin(t*4.),.34,.66 if dish>=0 else 0.))
@@ -414,9 +425,6 @@ func refresh(s):
 		var total="   %d €"%Supply.till_total(s,i+1) if dish>=0 else ""
 		var product=Supply.MENU[dish][0] if dish>=0 else "Bereit"
 		registers[i].show_data(name.get_slice("\n",0),product+total,status)
-		var guest_ticket=name+total
-		if panels[i].text!=guest_ticket:
-			preload("res://laden/speisekarte.gd").fit(panels[i],guest_ticket,.615,.048)
 
 func allowed(p):
 	return seat_path(p,Vector2.INF)
