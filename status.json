@@ -38,12 +38,20 @@
    "head_sha": "5e66fa32818e1457289cd70bdcf308b46b6dd4fc",
    "display_title": "Merge pull request #272 from kenjiicefn/team/interface",
    "created_at": "2026-12-22T12:26:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.608",
+   "combined": true,
+   "file": {
+    "id": 17546860567,
+    "size_in_bytes": 101981841,
+    "expires_at": "2027-01-21T12:28:02Z",
+    "created_at": "2026-12-22T12:28:08Z"
+   }
   },
   {
    "id": 51057127652,
@@ -52,12 +60,42 @@
    "head_sha": "764a1de01b4fab7c24a12d69be871e5c85953938",
    "display_title": "Problem 19 · 25 weitere Ränge von Level 76 bis 100",
    "created_at": "2026-12-22T12:26:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.607",
+   "combined": true,
+   "file": {
+    "id": 17546830741,
+    "size_in_bytes": 101981829,
+    "expires_at": "2027-01-21T12:28:03Z",
+    "created_at": "2026-12-22T12:28:10Z"
+   }
+  },
+  {
+   "id": 51057127652,
+   "run_number": 1012,
+   "head_branch": "team/ausbau",
+   "head_sha": "764a1de01b4fab7c24a12d69be871e5c85953938",
+   "display_title": "Problem 19 · 25 weitere Ränge von Level 76 bis 100",
+   "created_at": "2026-12-22T12:26:36Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.607",
+   "combined": false,
+   "file": {
+    "id": 17546562108,
+    "size_in_bytes": 101980473,
+    "expires_at": "2027-01-21T12:27:34Z",
+    "created_at": "2026-12-22T12:27:39Z"
+   }
   },
   {
    "id": 51057116557,
@@ -564,51 +602,7 @@
     "expires_at": "2027-01-20T20:35:27Z",
     "created_at": "2026-12-21T20:35:34Z"
    }
-  },
-  {
-   "id": 50892748235,
-   "run_number": 995,
-   "head_branch": "team/kern",
-   "head_sha": "60c9e107b54221c1dcbdc3f9ef9e18b53c49a03a",
-   "display_title": "Problem 29 · Kooperativer Standflächenwechsel und beide Treppenläufe",
-   "created_at": "2026-12-21T20:32:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.590",
-   "combined": true,
-   "file": {
-    "id": 17477452437,
-    "size_in_bytes": 101976202,
-    "expires_at": "2027-01-20T20:34:55Z",
-    "created_at": "2026-12-21T20:35:02Z"
-   }
-  },
-  {
-   "id": 50892748235,
-   "run_number": 995,
-   "head_branch": "team/kern",
-   "head_sha": "60c9e107b54221c1dcbdc3f9ef9e18b53c49a03a",
-   "display_title": "Problem 29 · Kooperativer Standflächenwechsel und beide Treppenläufe",
-   "created_at": "2026-12-21T20:32:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.590",
-   "combined": false,
-   "file": {
-    "id": 17478740160,
-    "size_in_bytes": 101513388,
-    "expires_at": "2027-01-20T20:33:37Z",
-    "created_at": "2026-12-21T20:33:41Z"
-   }
   }
  ],
- "at": 1797942480593
+ "at": 1797942505998
 }
