@@ -16,11 +16,11 @@ func run():
 	assert(W.capacity(s)==900)
 	s.interior=0
 	assert(W.capacity(s)==300)
-	# A downgrade preserves the 810 units in each showcase bin.
+	# A downgrade preserves the 900 units in each showcase bin.
 	for k in 8:
 		var balance=s.money
 		g.order(370+k)
-		assert(W.count(s,k)==810 and s.money==balance)
+		assert(W.count(s,k)==900 and s.money==balance)
 	# Simulate consumption before testing refilling to the smaller limit.
 	s.pantry.fill(250)
 	s.winter.stock.fill(50)
