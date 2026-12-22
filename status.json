@@ -600,51 +600,7 @@
     "expires_at": "2027-01-20T20:36:13Z",
     "created_at": "2026-12-21T20:36:19Z"
    }
-  },
-  {
-   "id": 50893124719,
-   "run_number": 999,
-   "head_branch": "team/npc",
-   "head_sha": "f557e068660a5ce94dce218d05cebfe21ac9d6e4",
-   "display_title": "Problem 30 · Engstellen an der Expresskasse und versperrte Sitzplätze",
-   "created_at": "2026-12-21T20:34:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.594",
-   "combined": true,
-   "file": {
-    "id": 17477397768,
-    "size_in_bytes": 101977047,
-    "expires_at": "2027-01-20T20:36:41Z",
-    "created_at": "2026-12-21T20:36:47Z"
-   }
-  },
-  {
-   "id": 50893124719,
-   "run_number": 999,
-   "head_branch": "team/npc",
-   "head_sha": "f557e068660a5ce94dce218d05cebfe21ac9d6e4",
-   "display_title": "Problem 30 · Engstellen an der Expresskasse und versperrte Sitzplätze",
-   "created_at": "2026-12-21T20:34:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.594",
-   "combined": false,
-   "file": {
-    "id": 17478621064,
-    "size_in_bytes": 101976828,
-    "expires_at": "2027-01-20T20:35:59Z",
-    "created_at": "2026-12-21T20:36:04Z"
-   }
   }
  ],
- "at": 1797942599470
+ "at": 1797942616212
 }
