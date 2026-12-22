@@ -378,6 +378,10 @@ func update_rest(dt):
 				state.stamina[peer]=energy
 	var key=state.get("sitting",{}).get(multiplayer.get_unique_id(),"")
 	seat_camera=seats.get(key)
+	var wc=Hygiene.occupied_by(state,multiplayer.get_unique_id())
+	if wc>=0:
+		key="wc%d"%wc
+		seat_camera=Hygiene.seat(wc)
 	if current_seat!=key and seat_camera!=null:
 		yaw=seat_camera[1]
 		pitch=-.12
@@ -668,6 +672,15 @@ func _input(e):
 			return
 		if page in ["intro","graduation"]: return
 		if e is InputEventKey and e.keycode in [KEY_V,KEY_B,KEY_TAB,KEY_L]: return
+	if page=="" and playing:
+		var wc=Hygiene.occupied_by(state,multiplayer.get_unique_id())
+		if wc>=0:
+			if e is InputEventKey and e.pressed and !e.echo:
+				if e.keycode==KEY_E: send(212+wc)
+				if e.keycode!=KEY_ESCAPE: return
+			if e is InputEventMouseButton and e.pressed and e.button_index==1:
+				send(212+wc)
+				return
 	if build.active and build.handle(self,e): return
 	if page=="" and e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode==KEY_Q and state.hands.has(multiplayer.get_unique_id()):
@@ -857,7 +870,7 @@ func _process(dt):
 		cam.look_at(Vector3(-2, 1.4, -1.4))
 	elif page == "":
 		var d=controls.vector(self,minf(dt,.06))
-		if seat_camera!=null and !controls.stick_moving and !d.is_zero_approx(): toggle_seat("")
+		if seat_camera!=null and !current_seat.begins_with("wc") and !controls.stick_moving and !d.is_zero_approx(): toggle_seat("")
 		controls.stick_moving=!d.is_zero_approx()
 		if (state.snack_until if host else guest_bonus_until)>state.time: d*=1.2
 		if energy_level()<20: d*=.8
@@ -956,6 +969,9 @@ func _process(dt):
 		if !lesson.active and !build.active and seat_camera==null and state.has("wc_users"):
 			sanitary_target=Hygiene.focus(state,pos,aim)
 			if sanitary_target>=0: target=-13
+		if current_seat.begins_with("wc"):
+			sanitary_target=Hygiene.occupied_by(state,multiplayer.get_unique_id())
+			target=-13 if sanitary_target>=0 else -1
 		if target==-13:
 			hint.show()
 			hint.text="E · "+Hygiene.hint(state,sanitary_target,multiplayer.get_unique_id())
@@ -1092,6 +1108,8 @@ func _process(dt):
 		var a = remote[id]
 		var p = poses[id][0]
 		var seat=current_seats.get(state.sitting[id]) if state.get("sitting",{}).has(id) else null
+		var wc=Hygiene.occupied_by(state,id)
+		if wc>=0: seat=Hygiene.seat(wc)
 		var seated=seat!=null
 		if seated: p=seat[0]
 		var dest = Ausbau.world(p)
@@ -1545,8 +1563,11 @@ func update_reflection():
 		for mesh in reflected_player.find_children("*","GeometryInstance3D",true,false):
 			mesh.layers=1<<18
 			mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	reflected_player.position=Ausbau.world(pos)
-	reflected_player.rotation.y=yaw+PI
+	var wc=Hygiene.occupied_by(state,multiplayer.get_unique_id())
+	var place=Hygiene.seat(wc) if wc>=0 else [pos,yaw,0.]
+	reflected_player.position=Ausbau.world(place[0])+Vector3.UP*place[2]
+	reflected_player.rotation.y=place[1]+PI
+	reflected_player.sit(1. if wc>=0 else 0.)
 
 func team_upgrade(action:String,index:int=0):
 	if host: apply_upgrade(action,index,"")
