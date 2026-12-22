@@ -15,6 +15,62 @@
  ],
  "runs": [
   {
+   "id": 51161338062,
+   "run_number": 1062,
+   "head_branch": "team/spielsystem",
+   "head_sha": "e12f0c73b6e5b0389667b9c807b20b7617c2fa5a",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-22T20:25:34Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51161329274,
+   "run_number": 1061,
+   "head_branch": "team/ausbau",
+   "head_sha": "c5ee189a5c41aac6f58803a30708b4b2e404b1ac",
+   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
+   "created_at": "2026-12-22T20:25:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51161318738,
+   "run_number": 1060,
+   "head_branch": "team/spielsystem",
+   "head_sha": "e12f0c73b6e5b0389667b9c807b20b7617c2fa5a",
+   "display_title": "Admin-Anbau mit einer Sofaecke und offenem Weg zur Galerie",
+   "created_at": "2026-12-22T20:25:29Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51161313978,
+   "run_number": 1059,
+   "head_branch": "team/ausbau",
+   "head_sha": "c5ee189a5c41aac6f58803a30708b4b2e404b1ac",
+   "display_title": "Sitzecke umstellbar machen, Treppenzugang schützen und Lampenschatten…",
+   "created_at": "2026-12-22T20:25:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51146785186,
    "run_number": 1058,
    "head_branch": "team/laden",
@@ -559,73 +615,7 @@
     "expires_at": "2027-01-21T14:15:49Z",
     "created_at": "2026-12-22T14:15:53Z"
    }
-  },
-  {
-   "id": 51079123571,
-   "run_number": 1037,
-   "head_branch": "team/stadt",
-   "head_sha": "94741d6ed316f0899ec60a006657d183e0c27cd3",
-   "display_title": "Probleme 22–24 · Linie 14 und Ladeneinrichtung in Blender",
-   "created_at": "2026-12-22T14:13:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.632",
-   "combined": true,
-   "file": {
-    "id": 17556081920,
-    "size_in_bytes": 104431806,
-    "expires_at": "2027-01-21T14:14:47Z",
-    "created_at": "2026-12-22T14:14:53Z"
-   }
-  },
-  {
-   "id": 51079123571,
-   "run_number": 1037,
-   "head_branch": "team/stadt",
-   "head_sha": "94741d6ed316f0899ec60a006657d183e0c27cd3",
-   "display_title": "Probleme 22–24 · Linie 14 und Ladeneinrichtung in Blender",
-   "created_at": "2026-12-22T14:13:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.632",
-   "combined": false,
-   "file": {
-    "id": 17555202574,
-    "size_in_bytes": 104431596,
-    "expires_at": "2027-01-21T14:14:31Z",
-    "created_at": "2026-12-22T14:14:36Z"
-   }
-  },
-  {
-   "id": 51079097210,
-   "run_number": 1036,
-   "head_branch": "team/stadt",
-   "head_sha": "94741d6ed316f0899ec60a006657d183e0c27cd3",
-   "display_title": "Probleme 22–24 · Blender-Bus, Wetterschutz, Ladenregale und Kassen",
-   "created_at": "2026-12-22T14:13:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.631",
-   "combined": true,
-   "file": {
-    "id": 17555701380,
-    "size_in_bytes": 104431805,
-    "expires_at": "2027-01-21T14:14:40Z",
-    "created_at": "2026-12-22T14:14:46Z"
-   }
   }
  ],
- "at": 1797968661230
+ "at": 1797971164018
 }
