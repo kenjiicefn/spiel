@@ -60,6 +60,7 @@ var van
 var shutters=[]
 var hazard=[]
 var cashiers=[]
+var last_checkout=[-100.,-100.]
 var city
 var game
 var cart=[]
@@ -276,7 +277,11 @@ func hall(shop):
 		till.rotation.y=PI
 	var clerk=preload("res://npc/person.gd").new()
 	add_child(clerk)
-	clerk.build(9+shop)
+	clerk.build(9+shop,9 if shop==0 else 6)
+	clerk.fabric.set_shader_parameter("coat",Color(tone))
+	var equipment=preload("res://stadt/markt/Bonstation.scn").instantiate()
+	add_child(equipment)
+	equipment.position=pay+Vector3(.51,1.,-.08)
 	clerk.position=pay+Vector3(0,0,-.84)
 	obstacles.append(Rect2(pay.x-.37,pay.z-1.19,.74,.75))
 	cashiers.append(clerk)
@@ -459,6 +464,7 @@ func checkout(peer,pos,items):
 				if !s.has("finishes"): s.finishes={}
 				s.finishes[str(first+i)]=paint
 		b.buy_cart(game,kinds)
+		last_checkout[shop]=game.tick
 	stamp(s,items,2 if food else shop)
 	game.save()
 	return ""
@@ -592,9 +598,13 @@ func update(dt):
 	for j in showrooms.size():
 		var near=game.cam.global_position.distance_squared_to(Vector3(CENTRES[j],2,28))<900.
 		if showrooms[j].visible!=near: showrooms[j].visible=near
-	for clerk in cashiers:
+	for index in cashiers.size():
+		var clerk=cashiers[index]
 		if clerk.global_position.distance_squared_to(game.cam.global_position)>256.: continue
-		clerk.fabric.set_shader_parameter("reach",Vector4(.12*sin(s.time*2),1.1+.05*sin(s.time*5.),.48,.78))
+		var age=game.tick-last_checkout[index]
+		var scan=smoothstep(0.,.26,age)*(1.-smoothstep(.59,1.1,age)) if age>=0. else 0.
+		var hand=Vector3(.17,1.03,.31).lerp(Vector3(.5,1.16,.52),scan)
+		clerk.pose_hand(Vector4(hand.x,hand.y,hand.z,.34+.66*scan))
 	basket.visible=game.playing and game.page=="" and !cart.is_empty() and !game.build.active
 	if basket.visible:
 		basket.rotation.z=sin(game.tick*3.)*.017
