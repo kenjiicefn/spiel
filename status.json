@@ -18,13 +18,27 @@
  ],
  "runs": [
   {
+   "id": 51057164449,
+   "run_number": 1013,
+   "head_branch": "team/spielsystem",
+   "head_sha": "5e66fa32818e1457289cd70bdcf308b46b6dd4fc",
+   "display_title": "Merge pull request #272 from kenjiicefn/team/interface",
+   "created_at": "2026-12-22T12:26:48Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51057127652,
    "run_number": 1012,
    "head_branch": "team/ausbau",
    "head_sha": "764a1de01b4fab7c24a12d69be871e5c85953938",
    "display_title": "Problem 19 · 25 weitere Ränge von Level 76 bis 100",
    "created_at": "2026-12-22T12:26:36Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -614,29 +628,7 @@
     "expires_at": "2027-01-20T20:32:55Z",
     "created_at": "2026-12-21T20:33:02Z"
    }
-  },
-  {
-   "id": 50892574646,
-   "run_number": 991,
-   "head_branch": "team/ausbau",
-   "head_sha": "eb7f41d431236829a3e3b43d28091380ce83627a",
-   "display_title": "Problem 17 · Gemeinsame Blender-Kassen und Live-Displays im Salon",
-   "created_at": "2026-12-21T20:32:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.586",
-   "combined": true,
-   "file": {
-    "id": 17477306695,
-    "size_in_bytes": 101976178,
-    "expires_at": "2027-01-20T20:33:06Z",
-    "created_at": "2026-12-21T20:33:11Z"
-   }
   }
  ],
- "at": 1797942407368
+ "at": 1797942423173
 }
