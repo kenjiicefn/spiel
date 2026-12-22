@@ -104,7 +104,7 @@ func receive(s):
 	for j in 4: s.pantry[j]+=pack[2][j]
 	if s.permits[4] and pack[2][1]>0: s.pantry[1]+=mini(2,Supplies.space(s,1))
 	for j in 4:
-		if pack[2][j]: s.pantry[j] += mini(Supplies.space(s,j),s.skills[14]+(2 if s.projects[0] else 0)+(6 if j==2 and s.projects[2] else 0))
+		if pack[2][j]: s.pantry[j] += mini(Supplies.space(s,j),s.skills[14]+Progress.training_rank(s,2)+(2 if s.projects[0] else 0)+(6 if j==2 and s.projects[2] else 0))
 	M.balance_stock(s)
 	if s.furnishing>=0:
 		s.furniture[s.furnishing]=-1
@@ -158,6 +158,7 @@ func brew(s, i, automatic=false):
 	s.jobs[i] *= 1.0 - 0.03 * s.skills[13]
 	if i>=8:
 		s.jobs[i]=[9.,5.,6.,8.,4.,6.][int((i-8)/2)]*(.7 if s.projects[3] else 1.)
+	if i in [2,4,5,6,7,8,9,14,15]: s.jobs[i]*=1.-.03*Progress.training_rank(s,1)
 	if automatic:
 		s.jobs[i]*=(1.-.07*(s.stars[1]-1))*(1.-s.training*.03)*(1.+(100-s.team_energy)*.004+(100-s.morale[1])*.002)
 		s.silent_jobs[i]=true
@@ -282,7 +283,7 @@ func sell(s, auto, card=false, kiosk=false):
 	else: s.cash+=amount
 	if !auto: g.sound.play("sale", 0.54)
 	if s.daily == 10:
-		var reward = 10 + 2 * s.skills[12] + min(s.shift, 10) + s.manual * 2
+		var reward = 10 + 3*Progress.training_rank(s,0) + 2 * s.skills[12] + min(s.shift, 10) + s.manual * 2
 		s.money += reward
 		s.bonus += reward
 		s.report = [s.shift, s.sales, s.expenses, s.payroll, reward, s.manual]
@@ -321,7 +322,8 @@ func guard_step(s,dt):
 	s.guard_active=s.get("security",0)>0 and s.open and scheduled and s.minute<1200
 	if !s.guard_active: return
 	var worked=s.get("guard_work",0.)+dt
-	var due=int(worked/60.)
+	var interval_seconds=60.+6.*Progress.training_rank(s,4)
+	var due=int(worked/interval_seconds)
 	if due>0:
 		if s.money<due:
 			s.guard_active=false
@@ -332,7 +334,7 @@ func guard_step(s,dt):
 		s.money-=due
 		s.payroll+=due
 		s.guard_wages=s.get("guard_wages",0)+due
-		worked-=60.*due
+		worked-=interval_seconds*due
 	s.guard_work=worked
 	# One stockroom check per afternoon. Never attribute a discrepancy to a person.
 	if s.minute>=900 and s.get("guard_check",-1)!=s.day:

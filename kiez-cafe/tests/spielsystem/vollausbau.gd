@@ -7,6 +7,7 @@ func run():
 	g.Service.admin(g)
 	var s=g.state
 	var w=s.winter
+	assert(s.academy==[5,5,5,5,5] and g.biz.Progress.points(s)==0)
 	var catalog=preload("res://spielsystem/winter.gd")
 	assert(g.shot and s.mastery==25 and s.goal_wins>=15)
 	for i in catalog.MENU.size(): assert(catalog.available(s,i))
