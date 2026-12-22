@@ -15,6 +15,62 @@
  ],
  "runs": [
   {
+   "id": 51145615384,
+   "run_number": 1050,
+   "head_branch": "team/laden",
+   "head_sha": "bb3412c05a6b64da1276eb7f2fb64855c54cd822",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-22T19:11:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51145601620,
+   "run_number": 1049,
+   "head_branch": "team/spielsystem",
+   "head_sha": "04576c09bc51248339b4d82261fc62ff30cfed44",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-22T19:11:34Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51145563529,
+   "run_number": 1048,
+   "head_branch": "team/laden",
+   "head_sha": "bb3412c05a6b64da1276eb7f2fb64855c54cd822",
+   "display_title": "Küchenlift in Blender und freier Durchgang im Admin-Anbau",
+   "created_at": "2026-12-22T19:11:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51145558604,
+   "run_number": 1047,
+   "head_branch": "team/spielsystem",
+   "head_sha": "04576c09bc51248339b4d82261fc62ff30cfed44",
+   "display_title": "Admin-Café mit Sitzgruppen, ausgerichteten Terminals und vollem Lager",
+   "created_at": "2026-12-22T19:11:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51145441965,
    "run_number": 1046,
    "head_branch": "team/ausbau",
@@ -35,7 +91,7 @@
    "head_sha": "9a15e3e4f9440c208c6e94a3a8b3e75864211e5f",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-22T19:10:46Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -531,65 +587,7 @@
     "expires_at": "2027-01-21T12:34:26Z",
     "created_at": "2026-12-22T12:34:31Z"
    }
-  },
-  {
-   "id": 51058365295,
-   "run_number": 1027,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "42ac0e9d779ff58b76cfc7d8105775ff93e256a1",
-   "display_title": "Merge pull request #278 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-22T12:32:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.622",
-   "combined": true,
-   "file": {
-    "id": 17547671142,
-    "size_in_bytes": 101984450,
-    "expires_at": "2027-01-21T12:34:18Z",
-    "created_at": "2026-12-22T12:34:25Z"
-   }
-  },
-  {
-   "id": 51058365295,
-   "run_number": 1027,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "42ac0e9d779ff58b76cfc7d8105775ff93e256a1",
-   "display_title": "Merge pull request #278 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-22T12:32:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.622",
-   "combined": false,
-   "file": {
-    "id": 17547191783,
-    "size_in_bytes": 101984087,
-    "expires_at": "2027-01-21T12:33:48Z",
-    "created_at": "2026-12-22T12:33:54Z"
-   }
-  },
-  {
-   "id": 51058303968,
-   "run_number": 1026,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8090d554cce7a08d43df814f70936425e4e7179c",
-   "display_title": "Merge pull request #277 from kenjiicefn/team/interface",
-   "created_at": "2026-12-22T12:32:33Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797966667220
+ "at": 1797966714995
 }
