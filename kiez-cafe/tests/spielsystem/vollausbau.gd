@@ -27,8 +27,8 @@ func run():
 		assert(g.build.count(s,kind)==0)
 	assert(s.furniture==[0,1,6,3,4,6])
 	assert(s.extra[0][1].y==s.extra[1][1].y)
-	assert(g.build.count(s,15)==3 and g.build.count(s,7)==4)
-	for x in [5.82,8.7,11.38]:
+	assert(g.build.count(s,16)==2 and g.build.count(s,7)==3)
+	for x in [5.82,9.7,10.5,11.38]:
 		assert(g.city.allowed(Vector2(x,-2.14)) and g.city.allowed(Vector2(x,-1.8)))
 	assert(catalog.capacity(s)==900)
 	for i in 8:

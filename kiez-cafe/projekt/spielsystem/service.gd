@@ -188,10 +188,10 @@ static func admin(g):
 	s.free_pos[5]=Vector2(2.94,5.36)
 	s.extra=[
 		[14,Vector2(-1.84,3.9),0,-1],[14,Vector2(1.84,3.9),0,-1],
-		# Two usable seating groups in the annex, with a central aisle.
-		[15,Vector2(7.23,-3.82),0,-1],[15,Vector2(10.21,-3.82),0,-1],
-		[17,Vector2(7.23,-2.36),0,-1],[17,Vector2(10.21,-2.36),0,-1],
-		[7,Vector2(7.23,-.88),2,-1],[18,Vector2(10.21,-.88),2,-1],
+		# Keep the entire right approach to the gallery clear.
+		[16,Vector2(7.5,-3.5),0,-1],
+		[17,Vector2(8.,-1.75),0,-1],
+		[8,Vector2(9.25,-4.),0,-1],
 		[6,Vector2(96.4,3.54),0,11],[6,Vector2(100.65,3.54),0,12],
 		[6,Vector2(105.25,3.54),0,13],[6,Vector2(109.35,3.54),0,14],
 		[16,Vector2(97.2,-2.95),0,-1],[17,Vector2(97.2,-1.23),0,-1],
