@@ -15,12 +15,12 @@
  ],
  "runs": [
   {
-   "id": 51146510551,
-   "run_number": 1054,
-   "head_branch": "team/spielsystem",
-   "head_sha": "f20bbd6e81b7f840160e80cfef1865ee84d41253",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-22T19:15:45Z",
+   "id": 51146785186,
+   "run_number": 1058,
+   "head_branch": "team/laden",
+   "head_sha": "b9c86c4fc1c2d1ccf2fb2cfcfc6b6ce9dc39ac55",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-22T19:17:02Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
@@ -29,18 +29,112 @@
    "common": false
   },
   {
-   "id": 51146495366,
-   "run_number": 1053,
-   "head_branch": "team/spielsystem",
-   "head_sha": "f20bbd6e81b7f840160e80cfef1865ee84d41253",
-   "display_title": "Durchgehenden Querweg von der Kasse zum WC freihalten",
-   "created_at": "2026-12-22T19:15:40Z",
+   "id": 51146778790,
+   "run_number": 1057,
+   "head_branch": "team/ausbau",
+   "head_sha": "79fef8b3ef1e0378263b949903fb2947c2eefc87",
+   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
+   "created_at": "2026-12-22T19:17:00Z",
    "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
    },
    "common": false
+  },
+  {
+   "id": 51146771378,
+   "run_number": 1056,
+   "head_branch": "team/laden",
+   "head_sha": "b9c86c4fc1c2d1ccf2fb2cfcfc6b6ce9dc39ac55",
+   "display_title": "Beide Liftaufträge vom Warten bis zur Rückkehr prüfen",
+   "created_at": "2026-12-22T19:16:58Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51146765647,
+   "run_number": 1055,
+   "head_branch": "team/ausbau",
+   "head_sha": "79fef8b3ef1e0378263b949903fb2947c2eefc87",
+   "display_title": "Ausfahren, Abholen und Rückkehr am Galerie-Lift prüfen",
+   "created_at": "2026-12-22T19:16:57Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51146510551,
+   "run_number": 1054,
+   "head_branch": "team/spielsystem",
+   "head_sha": "f20bbd6e81b7f840160e80cfef1865ee84d41253",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-22T19:15:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.649",
+   "combined": true,
+   "file": {
+    "id": 17584771076,
+    "size_in_bytes": 104861452,
+    "expires_at": "2027-01-21T19:16:48Z",
+    "created_at": "2026-12-22T19:16:53Z"
+   }
+  },
+  {
+   "id": 51146510551,
+   "run_number": 1054,
+   "head_branch": "team/spielsystem",
+   "head_sha": "f20bbd6e81b7f840160e80cfef1865ee84d41253",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-22T19:15:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.649",
+   "combined": false,
+   "file": {
+    "id": 17585260377,
+    "size_in_bytes": 104431623,
+    "expires_at": "2027-01-21T19:16:48Z",
+    "created_at": "2026-12-22T19:16:52Z"
+   }
+  },
+  {
+   "id": 51146495366,
+   "run_number": 1053,
+   "head_branch": "team/spielsystem",
+   "head_sha": "f20bbd6e81b7f840160e80cfef1865ee84d41253",
+   "display_title": "Durchgehenden Querweg von der Kasse zum WC freihalten",
+   "created_at": "2026-12-22T19:15:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.648",
+   "combined": true,
+   "file": {
+    "id": 17582924634,
+    "size_in_bytes": 104861448,
+    "expires_at": "2027-01-21T19:16:55Z",
+    "created_at": "2026-12-22T19:17:02Z"
+   }
   },
   {
    "id": 51146082228,
@@ -521,73 +615,7 @@
     "expires_at": "2027-01-21T12:39:08Z",
     "created_at": "2026-12-22T12:39:14Z"
    }
-  },
-  {
-   "id": 51059067268,
-   "run_number": 1033,
-   "head_branch": "team/laden",
-   "head_sha": "9c02a0f9c50458f885ff6a30332dd4ef48de6d06",
-   "display_title": "Probleme 25 und 31 · Blender-Servicewand und gerätegebundene Abzüge",
-   "created_at": "2026-12-22T12:36:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.628",
-   "combined": true,
-   "file": {
-    "id": 17547466152,
-    "size_in_bytes": 102694171,
-    "expires_at": "2027-01-21T12:37:42Z",
-    "created_at": "2026-12-22T12:37:48Z"
-   }
-  },
-  {
-   "id": 51059067268,
-   "run_number": 1033,
-   "head_branch": "team/laden",
-   "head_sha": "9c02a0f9c50458f885ff6a30332dd4ef48de6d06",
-   "display_title": "Probleme 25 und 31 · Blender-Servicewand und gerätegebundene Abzüge",
-   "created_at": "2026-12-22T12:36:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.628",
-   "combined": false,
-   "file": {
-    "id": 17545574362,
-    "size_in_bytes": 102693778,
-    "expires_at": "2027-01-21T12:37:08Z",
-    "created_at": "2026-12-22T12:37:13Z"
-   }
-  },
-  {
-   "id": 51059054096,
-   "run_number": 1032,
-   "head_branch": "team/laden",
-   "head_sha": "9c02a0f9c50458f885ff6a30332dd4ef48de6d06",
-   "display_title": "Probleme 25 und 31 · Blender-Servicewand und gerätegebundene Abzüge",
-   "created_at": "2026-12-22T12:36:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.627",
-   "combined": true,
-   "file": {
-    "id": 17546402939,
-    "size_in_bytes": 102694170,
-    "expires_at": "2027-01-21T12:37:33Z",
-    "created_at": "2026-12-22T12:37:39Z"
-   }
   }
  ],
- "at": 1797966972777
+ "at": 1797967043689
 }
