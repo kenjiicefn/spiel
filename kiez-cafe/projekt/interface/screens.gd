@@ -31,7 +31,11 @@ var work=preload("res://interface/arbeitsplatz.gd").new()
 var tech=preload("res://interface/technik.gd").new()
 
 const Shopping=preload("res://interface/marktkorb.gd")
+var table_menu=preload("res://interface/tischkarte.gd").new()
 func _input(event):
+	if g.page=="table_menu" and table_menu.handle(self,event):
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventJoypadButton and event.pressed and g.page!="" and event.button_index in [JOY_BUTTON_DPAD_DOWN,JOY_BUTTON_DPAD_UP,JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_RIGHT]:
 		if !get_viewport().gui_get_focus_owner():
 			for button in root.find_children("*","Button",true,false):
@@ -143,6 +147,7 @@ var dish=-1
 var ticket=[]
 var card_page=0
 func open(name):
+	if name=="table_menu": table_menu.index=0
 	g.note.position=Vector2(350,764 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 716)
 	g.note.size=Vector2(740,40 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 58)
 	g.note.add_theme_font_size_override("font_size",17 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 20)
@@ -203,6 +208,9 @@ func refresh():
 	work.visit(self)
 	clear()
 	var name = g.page
+	if name=="table_menu":
+		table_menu.show(self)
+		return
 	if name=="handbook":
 		handbook.show(self)
 		return
