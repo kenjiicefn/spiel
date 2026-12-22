@@ -83,9 +83,7 @@ static func furniture(k):
 		timetable.name="Fahrplan"
 		for j in 7: a.box(Vector3(-1.7,1.329-j*.047,.048),Vector3(.49-j%3*.065,.012,.007),WHITE)
 		if k>=5:
-			for x in [-1.34,1.35]:
-				a.box(Vector3(x,1.24,-.35),Vector3(.081,2.48,.082),GREEN)
-			m.casing(Vector3(0,2.5,0),Vector3(3.12,.126,1.36),.047,GREEN,.3)
+			n.add_child(preload("res://stadt/markt/Wartehaus.scn").instantiate())
 			a.box(Vector3(0,2.43,.327),Vector3(2.55,.018,.091),"fff1c8",Vector3.ZERO,true)
 			preload("res://produkte/manufaktur.gd").glass(n,Vector3(0,1.32,-.37),Vector3(2.65,2.17,.029))
 	a.finish()
@@ -185,52 +183,32 @@ func build_bus():
 	glass.albedo_color=Color(.13,.31,.37,.24)
 	glass.roughness=.17
 	cabin(a,m)
-	m.casing(Vector3(0,.84,0),Vector3(8.42,.97,2.12),.122,GREEN,.34)
-	m.casing(Vector3(0,2.88,0),Vector3(8.36,.186,2.14),.074,WHITE,.26)
-	m.casing(Vector3(.5,3.05,0),Vector3(3.7,.224,1.53),.063,"667474",.48)
-	for k in 18: a.box(Vector3(.1+k*.11,3.168,0),Vector3(.043,.014,1.18),GREEN)
+	bus.add_child(preload("res://stadt/markt/Linienbus.scn").instantiate())
 	for side in [-1,1]:
 		pane(Vector3(4.09*side,2.,0),Vector3(.02,1.52,2.07),glass)
 		for i in 7:
 			if side<0 and i==1: continue
 			var x=-3.48+1.16*i
 			pane(Vector3(x,2.02,1.01*side),Vector3(1.15,1.55,.01),glass)
-			a.box(Vector3(x-.54,2.02,1.067*side),Vector3(.076,1.57,.087),GREEN)
-			a.box(Vector3(x,2.35,1.068*side),Vector3(1.12,.031,.011),"839891")
-			a.box(Vector3(x,1.14,1.07*side),Vector3(1.16,.144,.034),GOLD)
 		a.box(Vector3(-4.218,.732,.76*side),Vector3(.062,.194,.36),"fff4c2",Vector3.ZERO,true)
 		a.box(Vector3(4.219,.731,.76*side),Vector3(.049,.22,.21),"f13a24",Vector3.ZERO,true)
 		var door=Node3D.new()
 		bus.add_child(door)
 		panels.append(door)
-		var d=Craft.new(door,true)
-		d.box(Vector3(0,1.588,-1.115),Vector3(.579,2.39,.06),GREEN)
-		d.box(Vector3(0,1.749,-1.151),Vector3(.502,1.97,.026),"1b3338")
-		d.rod(Vector3(0,.864,-1.19),Vector3(0,1.99,-1.19),.022,GOLD)
-		d.finish()
+		door.add_child(preload("res://stadt/markt/Bustuer.scn").instantiate())
 		var wheel=preload("res://stadt/strasse.gd").axle(bus,side*2.86,1)
 		wheel.scale=Vector3(1.23,1.23,1.14)
 		wheel.position.y=.396
 		wheels.append(wheel)
 	bus.add_child(step_board)
-	var step_mesh=Craft.new(step_board,true)
-	step_mesh.box(Vector3.ZERO,Vector3(1.14,.074,.46),"869496")
-	for k in 6:
-		step_mesh.box(Vector3(0,.039,-.165+k*.062),Vector3(1.09,.009,.02),"273336")
-	step_mesh.box(Vector3(0,.027,-.224),Vector3(1.14,.039,.022),GOLD)
-	step_mesh.finish()
+	step_board.add_child(preload("res://stadt/markt/Tritt.scn").instantiate())
 	# Front mask, laminated glass seals, wipers and a recessed service grille.
 	for end in [-1,1]:
 		var nose=4.208*end
-		m.casing(Vector3(nose,.51,0),Vector3(.19,.235,2.1),.072,"192b30",.45)
-		m.casing(Vector3(nose*1.019,.72,0),Vector3(.036,.16,.59),.014,WHITE,.15)
 		var plate=label(bus,"B • KC 1414",Vector3(4.32*end,.72,0),.076)
 		plate.rotation.y=end*PI/2
-		for j in 6:
-			a.box(Vector3(nose,.87+.048*j,0),Vector3(.055,.027,1.34),"18282f")
 		for side in [-1,1]:
 			var z=side*.87
-			a.rod(Vector3(nose,1.27,z),Vector3(nose,2.76,z),.055,"101e23")
 			if end<0:
 				a.rod(Vector3(-4.22,1.32,z*.32),Vector3(-4.22,1.63,z*.78),.019,"0c1419")
 				a.rod(Vector3(-4.23,1.54,z*.14),Vector3(-4.23,1.68,z*.92),.024,"101919")
@@ -248,19 +226,11 @@ func build_bus():
 		for i in 7:
 			if side<0 and i==1: continue
 			var x=-3.48+i*1.16
-			a.box(Vector3(x,2.719,side*1.101),Vector3(1.13,.052,.026),"82999d")
-			a.box(Vector3(x+.26,2.03,side*1.087),Vector3(.044,1.17,.012),"486572",Vector3(0,0,-.32))
-			if i in [2,3,4]:
-				a.box(Vector3(x,.506,side*1.071),Vector3(1.144,.041,.013),GOLD)
-				a.box(Vector3(x+.561,.833,side*1.071),Vector3(.012,.563,.015),"0f302d")
-				a.box(Vector3(x+.39,.988,side*1.084),Vector3(.162,.031,.026),"afb9b5")
 		var logo=label(bus,"14    /    KIEZ MOBIL",Vector3(.02,.81,side*1.09),.195)
 		logo.rotation.y=PI if side<0 else 0.
 		var destination=label(bus,"14   LINDENVIERTEL",Vector3(-.08,2.53,side*1.118),.132)
 		destination.rotation.y=logo.rotation.y
 		destination.modulate=Color(GOLD)
-		for j in 8:
-			a.box(Vector3(3.834,.587+.06*j,side*1.074),Vector3(.446,.029,.018),"132c30")
 	var signboard=label(bus,"14   LINDENVIERTEL",Vector3(-4.243,2.57,0),.145)
 	signboard.rotation.y=-PI/2
 	signboard.modulate=Color(GOLD)
@@ -333,8 +303,8 @@ func step(game,dt):
 	var period=60 if flags&64 else 90
 	var t=fposmod(s.time,period)
 	var sign=parts[8 if flags&64 else (7 if flags&32 else 6)].get_node("Fahrplan")
-	var wait_minutes=ceili(fposmod(16.-t,period))
-	var display="14  KIEZ CAFÉ\nAlle %d Min.\nAb in %d Min."%[period,wait_minutes]
+	var next_departure=int(s.minute+fposmod(16.-t,period))
+	var display="14  KIEZ CAFÉ\nAlle %d Min.\nAb %02d:%02d"%[period,int(next_departure/60)%24,next_departure%60]
 	if sign.text!=display: sign.text=display
 	var phase=clampf(t-8.,-8.,16.)
 	var dx=maxf(0.,-phase)-maxf(0.,phase-8.)

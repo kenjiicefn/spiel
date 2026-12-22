@@ -194,7 +194,9 @@ func stall(x, z, title):
 	# Glazed neighbourhood stores, street-facing entrance and central aisle.
 	box(x,3.98,z,9.78,.22,9.55,tone)
 	box(x,3.45,z-4.69,9.76,1.02,.16,tone)
-	box(x,3.48,z-4.79,4.62,.73,.11,"203633")
+	var facade=preload("res://stadt/markt/Schaufenster.scn").instantiate()
+	add_child(facade)
+	facade.position=Vector3(x,0,z-4.65)
 	signpost(title,x,3.48,z-4.864,.427,PI)
 	# Suspension cables keep the pickup panel clear of the doorway.
 	for dx in [-.99,.99]:
@@ -203,8 +205,6 @@ func stall(x, z, title):
 	box(x,2.55,z-4.87,2.33,.012,.084,"ffdda3",true)
 	signpost("ABHOLUNG   /   OHNE GEBÜHR",x,2.7,z-4.916,.129,PI)
 	for side in [-1,1]:
-		for i in 12:
-			box(x+side*(2.45+i*.208),3.48,z-4.8,.106,.875,.124,"b38354")
 		box(x+side*2.99,2.965,z-4.86,3.6,.044,.151,"fff3cc",true)
 		box(x+side*3.,.217,z-4.65,3.58,.398,.184,tone)
 	for side in [-1,1]:
@@ -214,16 +214,15 @@ func stall(x, z, title):
 		var pane=x+3.*side
 		glass(pane,1.52,z-4.65,3.62,2.96,.04)
 		block(pane,z-4.65,3.62,.08)
-		for j in [-1,0,1]: box(pane+1.79*j,1.5,z-4.65,.074,3,.103,K)
-		for y in [.12,2.91]: box(pane,y,z-4.65,3.67,.17,.13,K)
 		for col in [1.82,4.35]:
 			var a=x+side*col
 			Street.display(g,Vector3(a,0,z-2.53),title,tone)
-			box(a,.86,z+.025,.62,1.72,4.61,tone)
+			var shelf=preload("res://stadt/markt/Ladenregal.scn").instantiate()
+			add_child(shelf)
+			shelf.position=Vector3(a,0,z+.025)
 			block(a,z-.24,.77,5.17)
 			for level in 4:
 				var y=.21+level*.453
-				box(a,y,z+.025,.85,.047,4.64,C)
 				for k in range(1,19):
 					var item=z-2.42+k*.254
 					var id=["OBSTHOF","RÖSTEREI","BACKSTUBE"].find(title)*2+posmod(k/5+level,2)
@@ -598,20 +597,18 @@ func supermarket():
 			box(a,1.875,-21.81,.84,.09,.38,"234c43")
 			block(a,-21.82,.82,.36)
 			for face in [-1,1]:
-				for end in [-27.52,-22.]:
-					box(a+.391*face,.916,end,.049,1.815,.068,"b4c1be")
 				for level in 4:
 					var rail=.112+level*.449
-					box(a+.431*face,rail,-24.76,.019,.062,5.62,"242e31")
 					for section in 7:
 						var at=-27.067+section*.765
 						box(a+.445*face,rail,at,.019,.052,.164,"fff3d3")
 						box(a+.456*face,rail,at+.049,.005,.038,.051,"cc6329")
-			box(a,.88,-24.76,.59,1.76,5.58,B)
+			var rack=preload("res://stadt/markt/Depotregal.scn").instantiate()
+			add_child(rack)
+			rack.position=Vector3(a,0,-24.76)
 			block(a,-24.76,.78,5.58)
 			for j in 4:
 				var y=.112+j*.449
-				box(a,y,-24.76,.86,.053,5.62,C)
 				for k in 21:
 					var z=-27.32+k*.255
 					for face in [-1,1]:

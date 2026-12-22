@@ -15,8 +15,10 @@ func run():
 		if child.has_method("sit") and child.seated==1.: seated+=1
 	assert(seated==5)
 	s.time=9.
+	s.minute=489.
 	transit.step(g,.016)
 	assert(transit.step_board.position.z< -1.2)
+	assert("08:16" in transit.parts[8].get_node("Fahrplan").text)
 	assert(transit.riders[0].visible and transit.riders[0].position.y>.23)
 	assert(!g.city.allowed(Vector2(8.44,9.12)))
 	assert(!g.city.allowed(Vector2(10.72,11.28)))
