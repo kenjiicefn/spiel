@@ -1549,6 +1549,10 @@ func apply_upgrade(action,index,title):
 		"bath":
 			if index>=0 and index<6: preload("res://ausbau/bad.gd").buy(self,index)
 		"master": Ausbau.specialize(self)
+		"academy":
+			if host and Progress.train(state,index):
+				save()
+				screens.refresh()
 		"kitchen": Ausbau.move_kitchen(self)
 		"clean": preload("res://ausbau/reinigung.gd").buy(self)
 		"tv": preload("res://laden/speisekarte.gd").buy(self)
