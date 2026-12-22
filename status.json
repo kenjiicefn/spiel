@@ -261,8 +261,8 @@
    "head_sha": "04576c09bc51248339b4d82261fc62ff30cfed44",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-22T19:11:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -275,8 +275,8 @@
    "head_sha": "bb3412c05a6b64da1276eb7f2fb64855c54cd822",
    "display_title": "Küchenlift in Blender und freier Durchgang im Admin-Anbau",
    "created_at": "2026-12-22T19:11:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -289,8 +289,8 @@
    "head_sha": "04576c09bc51248339b4d82261fc62ff30cfed44",
    "display_title": "Admin-Café mit Sitzgruppen, ausgerichteten Terminals und vollem Lager",
    "created_at": "2026-12-22T19:11:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -627,5 +627,5 @@
    }
   }
  ],
- "at": 1797967142006
+ "at": 1797968520632
 }
