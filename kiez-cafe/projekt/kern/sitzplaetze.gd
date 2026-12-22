@@ -84,3 +84,19 @@ static func focus(g,aim,best):
 			result=key
 			best=score
 	return result
+
+static func dining_seat(key):
+	return key.begins_with("table") or key.begins_with("other")
+
+static func points_at_menu(g,aim):
+	if g.pitch>-.24: return false
+	for center in g.guests.TABLES:
+		if !center.is_finite(): continue
+		var distance=g.pos.distance_to(center)
+		if distance>1.82 or distance<.1: continue
+		var delta=center-g.pos
+		if delta.dot(aim)<=0 or absf(delta.cross(aim))>.39: continue
+		if absf(.85+tan(g.pitch)*delta.dot(aim))>.46: continue
+		# Stop at the near edge so the table itself does not obstruct the card.
+		if reachable(g,g.pos,center-delta.normalized()*.58): return true
+	return false
