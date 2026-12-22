@@ -33,7 +33,7 @@ static func rank(s):
 static func points(s):
 	var count = rank(s) - 1
 	for value in s.skills: count -= value
-	return count-s.permits.count(true)-s.get("mastery",0)
+	return count-s.permits.count(true)-s.get("mastery",0)-training_total(s)
 static func status(s):
 	var n = rank(s)
 	return "Level 100   ·   Maximum" if n == 100 else "Level %d   ·   %d / %d XP" % [n, xp(s) - threshold(n), threshold(n + 1) - threshold(n)]
@@ -61,3 +61,33 @@ static func migrate(s):
 		if s[pair[1]]: s.skills[pair[0]] = 1
 	var used = s.skills.count(1)
 	s.xp_credit = maxi(0, threshold(used + 1) - earned(s))
+
+# Profiles from before the academy keep their full balance.
+const TRACKS=[
+	["Service","+3 € je Schicht"],
+	["Backstube","−3 % Backzeit"],
+	["Logistik","+1 je Lieferzutat"],
+	["Raumkomfort","+2 s Geduld"],
+	["Sicherheit","+6 s je Wachlohn"]]
+
+static func training_rank(s,i):
+	var values=s.get("academy",[])
+	if i<0 or i>=TRACKS.size() or !(values is Array) or i>=values.size(): return 0
+	return clampi(int(values[i]),0,5) if typeof(values[i]) in [TYPE_INT,TYPE_FLOAT] else 0
+
+static func training_total(s):
+	var total=0
+	for i in TRACKS.size(): total+=training_rank(s,i)
+	return total
+
+static func target_level(s,i):
+	return 76+5*training_rank(s,i)+i
+
+static func train(s,i):
+	if i<0 or i>=TRACKS.size() or training_rank(s,i)>=5: return false
+	if rank(s)<target_level(s,i) or points(s)<1: return false
+	var values=[]
+	for j in TRACKS.size(): values.append(training_rank(s,j))
+	values[i]+=1
+	s.academy=values
+	return true
