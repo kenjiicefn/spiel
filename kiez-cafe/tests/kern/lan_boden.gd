@@ -37,6 +37,13 @@ func run():
 		assert(g.pos.is_equal_approx(floor_point))
 		assert(g.jump_height==0. and g.support_height==0. and g.jump_speed==0.)
 	assert(g.poses.size()==3)
+	# All peers must finish their checks before any guest disconnects.
+	var barrier=OS.get_environment("KIEZ_TEST_BARRIER")
+	if barrier!="":
+		var marker=FileAccess.open(barrier.path_join(id),FileAccess.WRITE)
+		marker.close()
+		for peer in ["host","a","b"]:
+			while !FileAccess.file_exists(barrier.path_join(peer)): await process_frame
 	print("LAN BODEN OK ",id)
 	await create_timer(.6).timeout
 	quit()

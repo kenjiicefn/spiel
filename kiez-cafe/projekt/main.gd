@@ -673,6 +673,9 @@ func _input(e):
 		if e.keycode==KEY_P and screens.has_method("break_menu"):
 			menu("break")
 			return
+		if e.keycode==KEY_E and seat_camera!=null and Seating.dining_seat(current_seat):
+			menu("table_menu")
+			return
 		if seat_camera!=null and (e.keycode in [KEY_E,KEY_B,KEY_V,controls.keys[5]] or controls.keys.find(e.keycode) in [0,1,2,3]):
 			toggle_seat("")
 			return
@@ -704,6 +707,7 @@ func _input(e):
 			message("Folge der Aufgabe links im Bild.")
 			return
 		match target:
+			-12: menu("table_menu")
 			-11: shops.take()
 			-9: office_action(0)
 			-10:
@@ -937,7 +941,12 @@ func _process(dt):
 			if pos.x>6.36 and pos.x<10.7 and pos.y< -11.15 and pos.y> -13.6 and aim.y<-.42 and screens.has_method("teamroom"): target=-10
 		if !lesson.active and !build.active and state.get("winter",{}).get("fit",0)&16 and pos.distance_to(Vector2(3,-21.45))<1.6:
 			target=13
-		if target==-9:
+		if !lesson.active and !build.active and jump_height==0 and target in [-1,-2] and Seating.points_at_menu(self,aim):
+			target=-12
+		if target==-12:
+			hint.show()
+			hint.text="E   ·   Speisekarte"
+		elif target==-9:
 			hint.show()
 			hint.text="E   ·   Büro "+("aufschließen" if state.get("office_locked",true) else "abschließen")
 		elif target==-10:
@@ -952,6 +961,8 @@ func _process(dt):
 		elif target in [-2,-3]:
 			hint.show()
 			hint.text="E   ·   Aufstehen" if target==-3 else "E   ·   Hinsetzen"
+			if target==-3 and Seating.dining_seat(current_seat):
+				hint.text="E · Speisekarte    /    Bewegen · Aufstehen"
 		elif target>=60:
 			hint.show()
 			hint.text="E   ·   Tür "+("schließen" if state.wc_open[focus] else "öffnen")
