@@ -43,6 +43,9 @@ func run():
 	s.open=true
 	g.order(463)
 	var wage=s.payroll
+	assert(s.academy[4]==5)
+	g.biz.guard_step(s,30.)
+	assert(s.payroll==wage)
 	g.biz.guard_step(s,60.)
 	assert(s.guard_active and s.payroll==wage+1)
 	s.minute=900

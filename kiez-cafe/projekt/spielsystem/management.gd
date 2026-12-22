@@ -52,7 +52,7 @@ static func seconds(s):
 	return [12,26,6][s.supplier]*(.5 if s.skills[7] else 1.)
 
 static func limit(s):
-	return 44+posmod((s.sold+s.lost)*17+s.day*11,29)+s.training*3
+	return 44+posmod((s.sold+s.lost)*17+s.day*11,29)+s.training*3+2*Progress.training_rank(s,3)
 
 static func customer(s):
 	return (s.sold+s.lost)%12
