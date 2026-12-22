@@ -18,6 +18,20 @@
  ],
  "runs": [
   {
+   "id": 51058303968,
+   "run_number": 1026,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8090d554cce7a08d43df814f70936425e4e7179c",
+   "display_title": "Merge pull request #277 from kenjiicefn/team/interface",
+   "created_at": "2026-12-22T12:32:33Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51058060648,
    "run_number": 1025,
    "head_branch": "team/ausbau",
@@ -52,12 +66,42 @@
    "head_sha": "63b593923f6bc56343c8846a7e3852e826cc3cac",
    "display_title": "Merge pull request #276 from kenjiicefn/team/kern",
    "created_at": "2026-12-22T12:31:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.618",
+   "combined": true,
+   "file": {
+    "id": 17547505171,
+    "size_in_bytes": 101984215,
+    "expires_at": "2027-01-21T12:32:15Z",
+    "created_at": "2026-12-22T12:32:21Z"
+   }
+  },
+  {
+   "id": 51058004217,
+   "run_number": 1023,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "63b593923f6bc56343c8846a7e3852e826cc3cac",
+   "display_title": "Merge pull request #276 from kenjiicefn/team/kern",
+   "created_at": "2026-12-22T12:31:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.618",
+   "combined": false,
+   "file": {
+    "id": 17545648399,
+    "size_in_bytes": 101981764,
+    "expires_at": "2027-01-21T12:31:55Z",
+    "created_at": "2026-12-22T12:32:01Z"
+   }
   },
   {
    "id": 51057943871,
@@ -80,12 +124,42 @@
    "head_sha": "7ae025672bacfb49f22f186b2e0635cee24c327d",
    "display_title": "Problem 19 · Akademie im Talentmenü mit fünf Pfaden und Rangzielen",
    "created_at": "2026-12-22T12:30:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.616",
+   "combined": true,
+   "file": {
+    "id": 17546727881,
+    "size_in_bytes": 101984212,
+    "expires_at": "2027-01-21T12:32:17Z",
+    "created_at": "2026-12-22T12:32:23Z"
+   }
+  },
+  {
+   "id": 51057861342,
+   "run_number": 1021,
+   "head_branch": "team/interface",
+   "head_sha": "7ae025672bacfb49f22f186b2e0635cee24c327d",
+   "display_title": "Problem 19 · Akademie im Talentmenü mit fünf Pfaden und Rangzielen",
+   "created_at": "2026-12-22T12:30:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.616",
+   "combined": false,
+   "file": {
+    "id": 17547201412,
+    "size_in_bytes": 101983533,
+    "expires_at": "2027-01-21T12:31:22Z",
+    "created_at": "2026-12-22T12:31:27Z"
+   }
   },
   {
    "id": 51057847153,
@@ -660,5 +734,5 @@
    }
   }
  ],
- "at": 1797942737154
+ "at": 1797942757603
 }
