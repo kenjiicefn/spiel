@@ -80,12 +80,42 @@
    "head_sha": "089d335ba1b06e5bcc42c048798aa7c875d14a32",
    "display_title": "Probleme 20 und 29 · Tischkarte im Sitzen und Stehen, LAN-Test synchronisieren",
    "created_at": "2026-12-22T12:25:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.604",
+   "combined": true,
+   "file": {
+    "id": 17544864688,
+    "size_in_bytes": 101980604,
+    "expires_at": "2027-01-21T12:27:04Z",
+    "created_at": "2026-12-22T12:27:10Z"
+   }
+  },
+  {
+   "id": 51056982113,
+   "run_number": 1009,
+   "head_branch": "team/kern",
+   "head_sha": "089d335ba1b06e5bcc42c048798aa7c875d14a32",
+   "display_title": "Probleme 20 und 29 · Tischkarte im Sitzen und Stehen, LAN-Test synchronisieren",
+   "created_at": "2026-12-22T12:25:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.604",
+   "combined": false,
+   "file": {
+    "id": 17544839683,
+    "size_in_bytes": 101980296,
+    "expires_at": "2027-01-21T12:26:33Z",
+    "created_at": "2026-12-22T12:26:37Z"
+   }
   },
   {
    "id": 51056969347,
@@ -94,12 +124,20 @@
    "head_sha": "089d335ba1b06e5bcc42c048798aa7c875d14a32",
    "display_title": "Probleme 20 und 29 · Tischkarte im Sitzen und Stehen, LAN-Test synchr…",
    "created_at": "2026-12-22T12:25:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.603",
+   "combined": true,
+   "file": {
+    "id": 17545894063,
+    "size_in_bytes": 101980602,
+    "expires_at": "2027-01-21T12:26:58Z",
+    "created_at": "2026-12-22T12:27:03Z"
+   }
   },
   {
    "id": 51056877675,
@@ -584,51 +622,7 @@
     "expires_at": "2027-01-20T20:33:41Z",
     "created_at": "2026-12-21T20:33:47Z"
    }
-  },
-  {
-   "id": 50892583681,
-   "run_number": 992,
-   "head_branch": "team/ausbau",
-   "head_sha": "eb7f41d431236829a3e3b43d28091380ce83627a",
-   "display_title": "Problem 17 · Gemeinsame Blender-Kassen und Live-Displays im Salon",
-   "created_at": "2026-12-21T20:32:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.587",
-   "combined": true,
-   "file": {
-    "id": 17476259828,
-    "size_in_bytes": 101976180,
-    "expires_at": "2027-01-20T20:33:26Z",
-    "created_at": "2026-12-21T20:33:33Z"
-   }
-  },
-  {
-   "id": 50892583681,
-   "run_number": 992,
-   "head_branch": "team/ausbau",
-   "head_sha": "eb7f41d431236829a3e3b43d28091380ce83627a",
-   "display_title": "Problem 17 · Gemeinsame Blender-Kassen und Live-Displays im Salon",
-   "created_at": "2026-12-21T20:32:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.587",
-   "combined": false,
-   "file": {
-    "id": 17476668646,
-    "size_in_bytes": 101975963,
-    "expires_at": "2027-01-20T20:32:55Z",
-    "created_at": "2026-12-21T20:33:02Z"
-   }
   }
  ],
- "at": 1797942423173
+ "at": 1797942439158
 }
