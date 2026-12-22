@@ -1,9 +1,6 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/produkte"
-  },
-  {
    "ref": "refs/heads/team/stadt"
   }
  ],
@@ -697,5 +694,5 @@
    }
   }
  ],
- "at": 1797948708639
+ "at": 1797948724593
 }
