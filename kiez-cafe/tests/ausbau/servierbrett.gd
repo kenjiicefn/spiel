@@ -15,8 +15,21 @@ func run():
 	s.fruit_menu={22:1}
 	var w=s.winter
 	w.orders[1]=2
+	w.stage[1]=1
+	w.due[1]=s.time+1.4
+	w.lift=[[1,2,w.due[1],1]]
+	salon.refresh(s)
+	var parked=salon.lifts[0].position
+	assert(!salon.trays[0].visible)
+	w.lift.clear()
+	salon.refresh(s)
+	assert(salon.trays[0].visible)
+	assert(salon.lifts[0].position.y>parked.y+.08)
+	assert(salon.lifts[0].position.z<parked.z-.12)
+	assert(salon.trays[0].position.is_equal_approx(salon.lifts[0].position+Vector3.UP*.024))
 	w.stage[1]=2
 	salon.refresh(s)
+	assert(salon.lifts[0].position.is_equal_approx(parked))
 	var tray=salon.trays[0]
 	for i in 2:
 		var cashier=salon.registers[i].model.get_node("LCD")
