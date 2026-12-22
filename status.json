@@ -12,18 +12,62 @@
  ],
  "runs": [
   {
+   "id": 51056877675,
+   "run_number": 1007,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5e66fa32818e1457289cd70bdcf308b46b6dd4fc",
+   "display_title": "Merge pull request #272 from kenjiicefn/team/interface",
+   "created_at": "2026-12-22T12:25:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51056402292,
    "run_number": 1006,
    "head_branch": "team/interface",
    "head_sha": "70cfdb3a5be8f4f18928c77014d176536ce9569d",
    "display_title": "Problem 20 · Fünf Tischkartenseiten mit 35 Produktansichten",
    "created_at": "2026-12-22T12:22:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.601",
+   "combined": true,
+   "file": {
+    "id": 17544219842,
+    "size_in_bytes": 101979673,
+    "expires_at": "2027-01-21T12:24:54Z",
+    "created_at": "2026-12-22T12:25:00Z"
+   }
+  },
+  {
+   "id": 51056402292,
+   "run_number": 1006,
+   "head_branch": "team/interface",
+   "head_sha": "70cfdb3a5be8f4f18928c77014d176536ce9569d",
+   "display_title": "Problem 20 · Fünf Tischkartenseiten mit 35 Produktansichten",
+   "created_at": "2026-12-22T12:22:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.601",
+   "combined": false,
+   "file": {
+    "id": 17545967155,
+    "size_in_bytes": 101979408,
+    "expires_at": "2027-01-21T12:24:03Z",
+    "created_at": "2026-12-22T12:24:09Z"
+   }
   },
   {
    "id": 51056349706,
@@ -552,95 +596,7 @@
     "expires_at": "2027-01-20T20:31:20Z",
     "created_at": "2026-12-21T20:31:26Z"
    }
-  },
-  {
-   "id": 50892037250,
-   "run_number": 988,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c026334131d06744203c9519fddb50b0f46b729c",
-   "display_title": "Merge pull request #267 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T20:29:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.583",
-   "combined": true,
-   "file": {
-    "id": 17476418922,
-    "size_in_bytes": 101513600,
-    "expires_at": "2027-01-20T20:30:35Z",
-    "created_at": "2026-12-21T20:30:41Z"
-   }
-  },
-  {
-   "id": 50892037250,
-   "run_number": 988,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c026334131d06744203c9519fddb50b0f46b729c",
-   "display_title": "Merge pull request #267 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-21T20:29:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.583",
-   "combined": false,
-   "file": {
-    "id": 17475469801,
-    "size_in_bytes": 101512958,
-    "expires_at": "2027-01-20T20:30:12Z",
-    "created_at": "2026-12-21T20:30:18Z"
-   }
-  },
-  {
-   "id": 50891998509,
-   "run_number": 987,
-   "head_branch": "team/npc",
-   "head_sha": "884a45aa72ab8983bf4a432b9fad4b209b7a6c9e",
-   "display_title": "Probleme 13 und 30 · Dienstwege, Gehbewegung und blockierte Türen",
-   "created_at": "2026-12-21T20:28:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.582",
-   "combined": true,
-   "file": {
-    "id": 17476203311,
-    "size_in_bytes": 101513631,
-    "expires_at": "2027-01-20T20:30:13Z",
-    "created_at": "2026-12-21T20:30:19Z"
-   }
-  },
-  {
-   "id": 50891998509,
-   "run_number": 987,
-   "head_branch": "team/npc",
-   "head_sha": "884a45aa72ab8983bf4a432b9fad4b209b7a6c9e",
-   "display_title": "Probleme 13 und 30 · Dienstwege, Gehbewegung und blockierte Türen",
-   "created_at": "2026-12-21T20:28:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.582",
-   "combined": false,
-   "file": {
-    "id": 17476069544,
-    "size_in_bytes": 101513387,
-    "expires_at": "2027-01-20T20:29:45Z",
-    "created_at": "2026-12-21T20:29:51Z"
-   }
   }
  ],
- "at": 1797942248065
+ "at": 1797942338223
 }
