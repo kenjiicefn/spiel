@@ -24,6 +24,7 @@ func _process(dt):
 	if focused() and game.page=="":
 		game.hint.show()
 		game.hint.text="F · Tür schließen" if opened else "F · Tür öffnen"
+		if in_use(): game.hint.text="WC · Besetzt"
 
 func _input(e):
 	if !game.playing or game.page!="" or !focused() or game.build.active: return
@@ -45,12 +46,17 @@ func occupied(pos):
 	return (d.x<.70 and d.y<.64) if field=="team_bath_open" else (d.x<.76 and d.y<.69)
 
 func toggle(pos):
+	if in_use(): return
 	if !near_gate(pos) or (field=="cellar_open" and !game.state.bath[0]): return
 	if game.state.get(field,true):
 		for pose in game.poses.values()+[[game.pos]]:
 			if occupied(pose[0]): return
 	game.state[field]=!game.state.get(field,true)
 	game.save()
+
+func in_use():
+	var index=3 if field=="team_bath_open" else 4
+	return game.state.get("wc_users",{}).has(index)
 
 func focused():
 	if !near_gate(game.pos): return false

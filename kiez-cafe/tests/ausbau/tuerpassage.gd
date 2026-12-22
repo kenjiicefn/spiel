@@ -34,6 +34,11 @@ func run():
 			assert(!bath.landing(door.gate))
 			door._process(1.)
 			assert(!door.passable())
+			g.state.wc_users={}
+			g.state.wc_users[3 if team else 4]=2
+			door.toggle(door.gate-axis*.86)
+			assert(!g.state[door.field])
+			g.state.wc_users.clear()
 			door.toggle(door.gate-axis*.86)
 			assert(!door.passable())
 			door._process(1.)
