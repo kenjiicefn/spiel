@@ -21,6 +21,20 @@
  ],
  "runs": [
   {
+   "id": 51058868786,
+   "run_number": 1031,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "32aff07f8acc6f2ffcaca725a5c8f0f83a876002",
+   "display_title": "Merge pull request #279 from kenjiicefn/team/kern",
+   "created_at": "2026-12-22T12:35:24Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51058488513,
    "run_number": 1030,
    "head_branch": "team/laden",
@@ -49,12 +63,42 @@
    "head_sha": "f0632064f78c2bf71e55202fc6889451e3f49527",
    "display_title": "Problem 33 · Fünf nutzbare WCs, Waschplätze und Privatsphäre",
    "created_at": "2026-12-22T12:33:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.624",
+   "combined": true,
+   "file": {
+    "id": 17547226051,
+    "size_in_bytes": 101990297,
+    "expires_at": "2027-01-21T12:35:04Z",
+    "created_at": "2026-12-22T12:35:10Z"
+   }
+  },
+  {
+   "id": 51058480785,
+   "run_number": 1029,
+   "head_branch": "team/kern",
+   "head_sha": "f0632064f78c2bf71e55202fc6889451e3f49527",
+   "display_title": "Problem 33 · Fünf nutzbare WCs, Waschplätze und Privatsphäre",
+   "created_at": "2026-12-22T12:33:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.624",
+   "combined": false,
+   "file": {
+    "id": 17547930557,
+    "size_in_bytes": 101989931,
+    "expires_at": "2027-01-21T12:34:28Z",
+    "created_at": "2026-12-22T12:34:34Z"
+   }
   },
   {
    "id": 51058464502,
@@ -699,73 +743,7 @@
     "expires_at": "2027-01-21T12:26:33Z",
     "created_at": "2026-12-22T12:26:37Z"
    }
-  },
-  {
-   "id": 51056969347,
-   "run_number": 1008,
-   "head_branch": "team/kern",
-   "head_sha": "089d335ba1b06e5bcc42c048798aa7c875d14a32",
-   "display_title": "Probleme 20 und 29 · Tischkarte im Sitzen und Stehen, LAN-Test synchr…",
-   "created_at": "2026-12-22T12:25:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.603",
-   "combined": true,
-   "file": {
-    "id": 17545894063,
-    "size_in_bytes": 101980602,
-    "expires_at": "2027-01-21T12:26:58Z",
-    "created_at": "2026-12-22T12:27:03Z"
-   }
-  },
-  {
-   "id": 51056877675,
-   "run_number": 1007,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5e66fa32818e1457289cd70bdcf308b46b6dd4fc",
-   "display_title": "Merge pull request #272 from kenjiicefn/team/interface",
-   "created_at": "2026-12-22T12:25:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.602",
-   "combined": true,
-   "file": {
-    "id": 17546133947,
-    "size_in_bytes": 101979693,
-    "expires_at": "2027-01-21T12:26:34Z",
-    "created_at": "2026-12-22T12:26:40Z"
-   }
-  },
-  {
-   "id": 51056877675,
-   "run_number": 1007,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5e66fa32818e1457289cd70bdcf308b46b6dd4fc",
-   "display_title": "Merge pull request #272 from kenjiicefn/team/interface",
-   "created_at": "2026-12-22T12:25:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.602",
-   "combined": false,
-   "file": {
-    "id": 17546086831,
-    "size_in_bytes": 101979396,
-    "expires_at": "2027-01-21T12:26:00Z",
-    "created_at": "2026-12-22T12:26:05Z"
-   }
   }
  ],
- "at": 1797942914104
+ "at": 1797942929417
 }
