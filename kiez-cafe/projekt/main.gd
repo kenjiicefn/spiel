@@ -383,7 +383,11 @@ func update_rest(dt):
 		pitch=-.12
 	current_seat=key
 
+const Hygiene=preload("res://kern/hygiene.gd")
+var sanitary_target=-1
+
 func disconnected(id):
+	Hygiene.leave(state,id)
 	for batch in state.get("outbox",[]):
 		if batch[2]==id: batch[2]=0
 	state.get("roles",{}).erase(id)
@@ -431,6 +435,7 @@ func start(net):
 	state.counter_ticket=state.sold
 	state.stamina={1:state.get("stamina",{}).get(1,100.)}
 	Service.init(state)
+	Hygiene.reset(state)
 	last_arrival = -1.0
 	last_rank = Progress.rank(state)
 	playing = true
@@ -545,7 +550,7 @@ func ask(i:int,receipt:int=-1):
 			message.rpc_id(id,"Dieser Bon ist bereits abgeschlossen.")
 			return
 		if !pass_desk.ready(self): return
-	if host and poses.has(id) and i>=220 and i<224:
+	if host and poses.has(id) and i>=212 and i<224:
 		message.rpc_id(id,order(i,id))
 		return
 	if host and poses.has(id) and i>=200 and i<212:
@@ -609,7 +614,10 @@ func needs():
 		if !state.stock[item] and state.jobs[item] <= 0 and !dispatch.pending(state,item): return item
 	return -1
 func order(i, actor = 1):
-	if i>=220 and i<224: return city.doors.toggle(self,i-220,actor)
+	if i>=212 and i<220: return Hygiene.use(self,actor,i-212)
+	if i>=220 and i<224:
+		if state.get("wc_users",{}).has(i-221): return "Besetzt"
+		return city.doors.toggle(self,i-220,actor)
 	var r = biz.action(state, i, actor)
 	if (i>=30 and i<=40 or i>=190 and i<=193) and "Trinkgeld" in str(r): sound.play("geschirr",.33)
 	if i >= 4: save()
@@ -707,6 +715,7 @@ func _input(e):
 			message("Folge der Aufgabe links im Bild.")
 			return
 		match target:
+			-13: send(212+sanitary_target)
 			-12: menu("table_menu")
 			-11: shops.take()
 			-9: office_action(0)
@@ -810,6 +819,7 @@ func _process(dt):
 	note.text = msg
 	hud.visible = playing and page == ""
 	hint.hide()
+	if host and playing: Hygiene.update(self)
 	city.doors.animate(state.wc_open,dt)
 	city.wing.refresh(state)
 	update_grill_view()
@@ -943,7 +953,13 @@ func _process(dt):
 			target=13
 		if !lesson.active and !build.active and jump_height==0 and target in [-1,-2] and Seating.points_at_menu(self,aim):
 			target=-12
-		if target==-12:
+		if !lesson.active and !build.active and seat_camera==null and state.has("wc_users"):
+			sanitary_target=Hygiene.focus(state,pos,aim)
+			if sanitary_target>=0: target=-13
+		if target==-13:
+			hint.show()
+			hint.text="E · "+Hygiene.hint(state,sanitary_target,multiplayer.get_unique_id())
+		elif target==-12:
 			hint.show()
 			hint.text="E   ·   Speisekarte"
 		elif target==-9:
