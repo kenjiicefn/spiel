@@ -163,6 +163,13 @@ func _ready():
 	box(6, 2, 0.5, 0.22, 4, 11, B)
 	for i in 58: box(5.87, 2, -4.87 + i * 0.19, 0.06, 4, 0.068, "815338")
 	wing.build(self)
+	# Keep the serviceware above the work islands and clear of both doors.
+	for j in 3:
+		var bay=preload("res://laden/Servicewand.scn").instantiate()
+		wing.right.add_child(bay)
+		bay.position=Vector3(7.46+1.24*j,2.52,-4.85)
+		service_bays.append(bay)
+		bay.set_meta("service_bay",j)
 	kitchen.build(self)
 	passage.build(self)
 	street_lighting()
@@ -424,6 +431,7 @@ func business(s, b, w, food, order_name, total):
 
 # Only adjust the initial display layout in the unsaved showroom, once per setup.
 # Keep the real placement data and the mesh in sync before sync_extra runs.
+var service_bays=[]
 var showroom_layout
 func arrange(s,guests):
 	for group in washlets:
@@ -431,6 +439,7 @@ func arrange(s,guests):
 		group[1].visible=!group[0].visible
 	winterbar.refresh(s)
 	kitchen.refresh(s)
+	for bay in service_bays: bay.visible=kitchen.annex.visible
 	oven_base.visible=kitchen.annex.visible
 	appliances.transform=Transform3D(Basis(Vector3.UP,-PI/2),Vector3(-5.06,0,-10.51)) if kitchen.annex.visible else Transform3D.IDENTITY
 	passage.refresh(s)
@@ -440,7 +449,7 @@ func arrange(s,guests):
 			s.extra[0][1]=Vector2(-1.63,3.83)
 			s.extra[1][1]=Vector2(1.63,3.83)
 	zones=[s.permits[0],s.permits[1]]
-	var key=str(s.get("fixtures",{}))+str(s.layout)+str(zones)+str(s.furniture)+str(s.free_pos)+str(s.turns)+str(s.table_pos)+str(s.table_rot)
+	var key=str(s.level)+str(s.get("fixtures",{}))+str(s.layout)+str(zones)+str(s.furniture)+str(s.free_pos)+str(s.turns)+str(s.table_pos)+str(s.table_rot)
 	if key==layout_key: return
 	layout_key=key
 	sync_fixed(s,guests)
@@ -574,7 +583,9 @@ func sync_fixed(s,guests):
 	for i in pots.size():
 		var pot=pots[i]
 		pot.visible=!plan.has(30014+i)
-		var setting=plan.get(14+i,[pot.get_meta("home"),0])
+		var home=pot.get_meta("home")
+		if s.level and home==Vector2(5.48,-1.62): home=Vector2(11.42,-.33)
+		var setting=plan.get(14+i,[home,0])
 		pot.position=Vector3(setting[0].x,0,setting[0].y)
 		pot.rotation.y=setting[1]*PI/2.
 	var shelf=plan.get(13,[Vector2(2.77,-7.54),0])
