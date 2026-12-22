@@ -18,6 +18,34 @@
  ],
  "runs": [
   {
+   "id": 51057630309,
+   "run_number": 1017,
+   "head_branch": "team/spielsystem",
+   "head_sha": "d0373caca52a02e3ac7345bf71dd23990c413edb",
+   "display_title": "Problem 19 · Fünf wirksame Spezialisierungen und Admin-Vollausbau",
+   "created_at": "2026-12-22T12:29:13Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51057617983,
+   "run_number": 1016,
+   "head_branch": "team/spielsystem",
+   "head_sha": "d0373caca52a02e3ac7345bf71dd23990c413edb",
+   "display_title": "Problem 19 · Fünf wirksame Spezialisierungen und Admin-Vollausbau",
+   "created_at": "2026-12-22T12:29:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51057491119,
    "run_number": 1015,
    "head_branch": "cafe-weiterentwicklung",
@@ -580,51 +608,7 @@
     "expires_at": "2027-01-20T20:36:17Z",
     "created_at": "2026-12-21T20:36:23Z"
    }
-  },
-  {
-   "id": 50892930872,
-   "run_number": 997,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "54470e5a91906df2fc9e8eb591480d454fdc3b7e",
-   "display_title": "Merge pull request #269 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T20:33:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.592",
-   "combined": true,
-   "file": {
-    "id": 17476634319,
-    "size_in_bytes": 101976195,
-    "expires_at": "2027-01-20T20:35:55Z",
-    "created_at": "2026-12-21T20:36:02Z"
-   }
-  },
-  {
-   "id": 50892930872,
-   "run_number": 997,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "54470e5a91906df2fc9e8eb591480d454fdc3b7e",
-   "display_title": "Merge pull request #269 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-21T20:33:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.592",
-   "combined": false,
-   "file": {
-    "id": 17478190726,
-    "size_in_bytes": 101975964,
-    "expires_at": "2027-01-20T20:34:55Z",
-    "created_at": "2026-12-21T20:35:01Z"
-   }
   }
  ],
- "at": 1797942535444
+ "at": 1797942564616
 }
