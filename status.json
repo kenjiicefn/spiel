@@ -26,12 +26,42 @@
    "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
    "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
    "created_at": "2026-12-22T14:15:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.633",
+   "combined": true,
+   "file": {
+    "id": 17556515726,
+    "size_in_bytes": 104431775,
+    "expires_at": "2027-01-21T14:16:17Z",
+    "created_at": "2026-12-22T14:16:22Z"
+   }
+  },
+  {
+   "id": 51079456190,
+   "run_number": 1038,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
+   "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-22T14:15:09Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.633",
+   "combined": false,
+   "file": {
+    "id": 17555063450,
+    "size_in_bytes": 104431625,
+    "expires_at": "2027-01-21T14:15:49Z",
+    "created_at": "2026-12-22T14:15:53Z"
+   }
   },
   {
    "id": 51079123571,
@@ -588,29 +618,7 @@
     "expires_at": "2027-01-21T12:31:22Z",
     "created_at": "2026-12-22T12:31:27Z"
    }
-  },
-  {
-   "id": 51057847153,
-   "run_number": 1020,
-   "head_branch": "team/interface",
-   "head_sha": "7ae025672bacfb49f22f186b2e0635cee24c327d",
-   "display_title": "Problem 19 · Akademie im Talentmenü mit fünf Pfaden und Rangzielen",
-   "created_at": "2026-12-22T12:30:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.615",
-   "combined": true,
-   "file": {
-    "id": 17546342206,
-    "size_in_bytes": 101984215,
-    "expires_at": "2027-01-21T12:31:28Z",
-    "created_at": "2026-12-22T12:31:33Z"
-   }
   }
  ],
- "at": 1797948952987
+ "at": 1797949000255
 }
