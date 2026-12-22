@@ -612,51 +612,7 @@
     "expires_at": "2027-01-20T20:28:30Z",
     "created_at": "2026-12-21T20:28:36Z"
    }
-  },
-  {
-   "id": 50891668286,
-   "run_number": 983,
-   "head_branch": "team/stadt",
-   "head_sha": "eb32cef8a4f5b1800e7d12982ad8eaffac07776f",
-   "display_title": "Problem 02 · Volle Warenkörbe auf beiden Etagen abnehmen",
-   "created_at": "2026-12-21T20:27:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.578",
-   "combined": true,
-   "file": {
-    "id": 17476687595,
-    "size_in_bytes": 101513230,
-    "expires_at": "2027-01-20T20:28:44Z",
-    "created_at": "2026-12-21T20:28:51Z"
-   }
-  },
-  {
-   "id": 50891668286,
-   "run_number": 983,
-   "head_branch": "team/stadt",
-   "head_sha": "eb32cef8a4f5b1800e7d12982ad8eaffac07776f",
-   "display_title": "Problem 02 · Volle Warenkörbe auf beiden Etagen abnehmen",
-   "created_at": "2026-12-21T20:27:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.578",
-   "combined": false,
-   "file": {
-    "id": 17476664622,
-    "size_in_bytes": 101512493,
-    "expires_at": "2027-01-20T20:28:02Z",
-    "created_at": "2026-12-21T20:28:08Z"
-   }
   }
  ],
- "at": 1797885550873
+ "at": 1797903956217
 }
