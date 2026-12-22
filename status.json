@@ -55,12 +55,20 @@
    "head_sha": "f0632064f78c2bf71e55202fc6889451e3f49527",
    "display_title": "Problem 33 · Fünf nutzbare WCs, Waschplätze und Privatsphäre",
    "created_at": "2026-12-22T12:33:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.623",
+   "combined": true,
+   "file": {
+    "id": 17547350954,
+    "size_in_bytes": 101990304,
+    "expires_at": "2027-01-21T12:34:26Z",
+    "created_at": "2026-12-22T12:34:31Z"
+   }
   },
   {
    "id": 51058365295,
@@ -69,12 +77,42 @@
    "head_sha": "42ac0e9d779ff58b76cfc7d8105775ff93e256a1",
    "display_title": "Merge pull request #278 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-22T12:32:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.622",
+   "combined": true,
+   "file": {
+    "id": 17547671142,
+    "size_in_bytes": 101984450,
+    "expires_at": "2027-01-21T12:34:18Z",
+    "created_at": "2026-12-22T12:34:25Z"
+   }
+  },
+  {
+   "id": 51058365295,
+   "run_number": 1027,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "42ac0e9d779ff58b76cfc7d8105775ff93e256a1",
+   "display_title": "Merge pull request #278 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-22T12:32:52Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.622",
+   "combined": false,
+   "file": {
+    "id": 17547191783,
+    "size_in_bytes": 101984087,
+    "expires_at": "2027-01-21T12:33:48Z",
+    "created_at": "2026-12-22T12:33:54Z"
+   }
   },
   {
    "id": 51058303968,
@@ -721,5 +759,5 @@
    }
   }
  ],
- "at": 1797942851592
+ "at": 1797942898204
 }
