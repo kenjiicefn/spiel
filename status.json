@@ -21,7 +21,7 @@
    "head_sha": "bb3412c05a6b64da1276eb7f2fb64855c54cd822",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-22T19:11:38Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -105,12 +105,20 @@
    "head_sha": "806b6fd1bdb26821ff27df300d9d1c47c1b9e315",
    "display_title": "Galerie mit gleich großen Live-Kassenanzeigen und ausfahrbaren Blende…",
    "created_at": "2026-12-22T19:10:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.639",
+   "combined": true,
+   "file": {
+    "id": 17582863229,
+    "size_in_bytes": 104719082,
+    "expires_at": "2027-01-21T19:11:52Z",
+    "created_at": "2026-12-22T19:11:58Z"
+   }
   },
   {
    "id": 51145389693,
@@ -119,12 +127,20 @@
    "head_sha": "9a15e3e4f9440c208c6e94a3a8b3e75864211e5f",
    "display_title": "WC-Sitzposition für Kamera und Mitspieler, E zum Spülen und Aufstehen",
    "created_at": "2026-12-22T19:10:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.638",
+   "combined": true,
+   "file": {
+    "id": 17583877278,
+    "size_in_bytes": 104719086,
+    "expires_at": "2027-01-21T19:11:49Z",
+    "created_at": "2026-12-22T19:11:55Z"
+   }
   },
   {
    "id": 51143110062,
@@ -565,29 +581,7 @@
     "expires_at": "2027-01-21T12:34:28Z",
     "created_at": "2026-12-22T12:34:34Z"
    }
-  },
-  {
-   "id": 51058464502,
-   "run_number": 1028,
-   "head_branch": "team/kern",
-   "head_sha": "f0632064f78c2bf71e55202fc6889451e3f49527",
-   "display_title": "Problem 33 · Fünf nutzbare WCs, Waschplätze und Privatsphäre",
-   "created_at": "2026-12-22T12:33:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.623",
-   "combined": true,
-   "file": {
-    "id": 17547350954,
-    "size_in_bytes": 101990304,
-    "expires_at": "2027-01-21T12:34:26Z",
-    "created_at": "2026-12-22T12:34:31Z"
-   }
   }
  ],
- "at": 1797966714995
+ "at": 1797966731473
 }
