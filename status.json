@@ -27,12 +27,42 @@
    "head_sha": "9c02a0f9c50458f885ff6a30332dd4ef48de6d06",
    "display_title": "Probleme 25 und 31 · Blender-Servicewand und gerätegebundene Abzüge",
    "created_at": "2026-12-22T12:36:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.628",
+   "combined": true,
+   "file": {
+    "id": 17547466152,
+    "size_in_bytes": 102694171,
+    "expires_at": "2027-01-21T12:37:42Z",
+    "created_at": "2026-12-22T12:37:48Z"
+   }
+  },
+  {
+   "id": 51059067268,
+   "run_number": 1033,
+   "head_branch": "team/laden",
+   "head_sha": "9c02a0f9c50458f885ff6a30332dd4ef48de6d06",
+   "display_title": "Probleme 25 und 31 · Blender-Servicewand und gerätegebundene Abzüge",
+   "created_at": "2026-12-22T12:36:24Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.628",
+   "combined": false,
+   "file": {
+    "id": 17545574362,
+    "size_in_bytes": 102693778,
+    "expires_at": "2027-01-21T12:37:08Z",
+    "created_at": "2026-12-22T12:37:13Z"
+   }
   },
   {
    "id": 51059054096,
@@ -41,12 +71,20 @@
    "head_sha": "9c02a0f9c50458f885ff6a30332dd4ef48de6d06",
    "display_title": "Probleme 25 und 31 · Blender-Servicewand und gerätegebundene Abzüge",
    "created_at": "2026-12-22T12:36:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.627",
+   "combined": true,
+   "file": {
+    "id": 17546402939,
+    "size_in_bytes": 102694170,
+    "expires_at": "2027-01-21T12:37:33Z",
+    "created_at": "2026-12-22T12:37:39Z"
+   }
   },
   {
    "id": 51058868786,
@@ -713,29 +751,7 @@
     "expires_at": "2027-01-21T12:27:34Z",
     "created_at": "2026-12-22T12:27:39Z"
    }
-  },
-  {
-   "id": 51057116557,
-   "run_number": 1011,
-   "head_branch": "team/ausbau",
-   "head_sha": "764a1de01b4fab7c24a12d69be871e5c85953938",
-   "display_title": "Problem 19 · 25 weitere Ränge von Level 76 bis 100",
-   "created_at": "2026-12-22T12:26:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.606",
-   "combined": true,
-   "file": {
-    "id": 17546735863,
-    "size_in_bytes": 101981826,
-    "expires_at": "2027-01-21T12:27:32Z",
-    "created_at": "2026-12-22T12:27:36Z"
-   }
   }
  ],
- "at": 1797943028742
+ "at": 1797943075255
 }
