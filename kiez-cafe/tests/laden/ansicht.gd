@@ -49,5 +49,21 @@ func run():
 	for j in 16: assert(g.city.allowed(Vector2(5.78,.5-j*.1)))
 	for j in 30: assert(g.city.allowed(Vector2(11.25,-.1-j*.1)))
 	for site in s.sites: assert(g.city.allowed(site+Vector2(0,.86)))
+	var lift=g.city.winterbar
+	assert(lift.deck.get_child_count()>=2)
+	var w=s.winter
+	for lane in [1,2]:
+		w.orders[lane]=2
+		w.stage[lane]=1
+		w.due[lane]=s.time+1.5
+		w.lift=[[lane,2,w.due[lane],1]]
+		lift.refresh(s)
+		assert(is_equal_approx(lift.deck.position.y,1.09))
+		w.lift.clear()
+		lift.refresh(s)
+		assert(is_equal_approx(lift.deck.position.y,1.81))
+		w.stage[lane]=2
+		lift.refresh(s)
+		assert(is_equal_approx(lift.deck.position.y,1.09))
 	print("LADEN OK")
 	quit()
