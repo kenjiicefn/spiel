@@ -3,6 +3,7 @@ const Office=preload("res://interface/buero.gd")
 const Preview=preload("res://interface/vorschau.gd")
 const P = preload("res://ausbau/progress.gd")
 var choice = -1
+var academy=false
 const B = preload("res://spielsystem/betrieb.gd")
 const F = preload("res://fonts/nunito.ttf")
 const SERIF=preload("res://fonts/serif.ttf")
@@ -147,6 +148,7 @@ var dish=-1
 var ticket=[]
 var card_page=0
 func open(name):
+	academy=false
 	if name=="table_menu": table_menu.index=0
 	g.note.position=Vector2(350,764 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 716)
 	g.note.size=Vector2(740,40 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 58)
@@ -169,6 +171,8 @@ func open(name):
 	refresh()
 func key():
 	var s = g.state
+	if g.page=="board":
+		return str([P.xp(s),s.skills,s.permits,s.mastery,s.get("academy",[]),g.can_manage(4)])
 	if g.page=="teamroom":
 		return str([s.money>0,s.get("vault",0),s.get("vault_log",[]),s.get("guard_log",[]),s.get("cctv",[]),g.can_manage(1)])
 	if g.page=="technik":
@@ -822,17 +826,46 @@ func project_hint(s):
 		if !s.permits[i]:
 			var plan=B.PLANS[i]
 			return "Projekt   ·   %s   /   ab Tag %d   /   1 Punkt + %d €"%[plan[0],plan[2],plan[3]]
+	if P.training_total(s)<25: return "Akademie   ·   25 weitere Ränge ab Level 76"
 	return "Alle Talente und Projekte abgeschlossen."
+
+func switch_academy():
+	academy=!academy
+	choice=-1
+	refresh()
+
+func show_academy(s,free):
+	txt("Je Rang ein Punkt. Die nächste Stufe erfordert das angezeigte Level.",93,218,1220,34,18,SOFT)
+	for i in P.TRACKS.size():
+		var y=264+i*89
+		var n=P.training_rank(s,i)
+		var level=P.target_level(s,i)
+		box(92,y,1252,80,PAPER)
+		Preview.dish(self,[1,2,8,7,0][i],100,y+1,78)
+		txt(P.TRACKS[i][0],194,y,201,80,21)
+		txt(P.TRACKS[i][1],402,y,320,80,17,SOFT)
+		for j in 5: box(735+j*39,y+33,31,14,GREEN if n>j else "e3ebe7",7)
+		txt("%d / 5"%n,941,y,85,80,18,GREEN,1)
+		var locked=P.rank(s)<level
+		var label="Ab Level %d"%level if locked else "1 Punkt einsetzen"
+		if n==5: label="Gemeistert"
+		elif !g.can_manage(4): label="Baurecht fehlt"
+		elif !locked and free<1: label="Kein Punkt frei"
+		btn(label,1040,y+14,280,52,g.team_upgrade.bind("academy",i),GREEN,18,n==5 or locked or free<1 or !g.can_manage(4))
 
 func board():
 	tab("Projekte",898,151,145,49,"projects",GOLD)
 	var s = g.state
 	var free = P.points(s)
-	txt("Talente & Ziele", 92, 144, 394, 54, 34)
+	txt("Akademie" if academy else "Talente & Ziele",92,144,240,54,30)
+	btn("Talente" if academy else "Akademie",338,151,154,49,switch_academy,GREEN)
 	txt(P.status(s), 513, 147, 455, 49, 22, GREEN)
 	meter(514, 198, 376, GREEN, P.fraction(s))
 	box(1057, 149, 287, 56, INK)
 	txt("%d Punkte verfügbar" % free, 1057, 149, 287, 56, 21, GOLD, 1)
+	if academy:
+		show_academy(s,free)
+		return
 	txt("Erstes Upgrade   ·   Wähle Kontaktgrill und setze einen Punkt ein. Im Ausbau kostet der Grill 35 €." if P.rank(s)==2 and free else "Gast +10 XP    /    Tisch +5    /    Schicht +20    /    Auftrag +25      ·      Pro Aufstieg ein Punkt. Käufe kosten zusätzlich Geld.", 93, 218, 1260, 34, 17, SOFT)
 	for col in 4:
 		var x = 92 + col * 317
