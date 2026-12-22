@@ -1,22 +1,7 @@
 {
  "refs": [
   {
-   "ref": "refs/heads/team/ausbau"
-  },
-  {
-   "ref": "refs/heads/team/interface"
-  },
-  {
-   "ref": "refs/heads/team/kern"
-  },
-  {
-   "ref": "refs/heads/team/laden"
-  },
-  {
    "ref": "refs/heads/team/produkte"
-  },
-  {
-   "ref": "refs/heads/team/spielsystem"
   },
   {
    "ref": "refs/heads/team/stadt"
@@ -712,5 +697,5 @@
    }
   }
  ],
- "at": 1797948542454
+ "at": 1797948708639
 }
