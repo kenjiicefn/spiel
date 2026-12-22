@@ -18,6 +18,34 @@
  ],
  "runs": [
   {
+   "id": 51057861342,
+   "run_number": 1021,
+   "head_branch": "team/interface",
+   "head_sha": "7ae025672bacfb49f22f186b2e0635cee24c327d",
+   "display_title": "Problem 19 · Akademie im Talentmenü mit fünf Pfaden und Rangzielen",
+   "created_at": "2026-12-22T12:30:22Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51057847153,
+   "run_number": 1020,
+   "head_branch": "team/interface",
+   "head_sha": "7ae025672bacfb49f22f186b2e0635cee24c327d",
+   "display_title": "Problem 19 · Akademie im Talentmenü mit fünf Pfaden und Rangzielen",
+   "created_at": "2026-12-22T12:30:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51057694106,
    "run_number": 1019,
    "head_branch": "team/kern",
@@ -66,12 +94,20 @@
    "head_sha": "d0373caca52a02e3ac7345bf71dd23990c413edb",
    "display_title": "Problem 19 · Fünf wirksame Spezialisierungen und Admin-Vollausbau",
    "created_at": "2026-12-22T12:29:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.611",
+   "combined": true,
+   "file": {
+    "id": 17545179023,
+    "size_in_bytes": 101981991,
+    "expires_at": "2027-01-21T12:30:14Z",
+    "created_at": "2026-12-22T12:30:19Z"
+   }
   },
   {
    "id": 51057491119,
@@ -556,51 +592,7 @@
     "expires_at": "2027-01-20T20:37:06Z",
     "created_at": "2026-12-21T20:37:11Z"
    }
-  },
-  {
-   "id": 50893213199,
-   "run_number": 1000,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5ec2138c9368429c36c663bb89c1f3d67059b5cb",
-   "display_title": "Merge pull request #270 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T20:35:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.595",
-   "combined": true,
-   "file": {
-    "id": 17476484626,
-    "size_in_bytes": 101977015,
-    "expires_at": "2027-01-20T20:36:45Z",
-    "created_at": "2026-12-21T20:36:51Z"
-   }
-  },
-  {
-   "id": 50893213199,
-   "run_number": 1000,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5ec2138c9368429c36c663bb89c1f3d67059b5cb",
-   "display_title": "Merge pull request #270 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T20:35:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.595",
-   "combined": false,
-   "file": {
-    "id": 17477424263,
-    "size_in_bytes": 101975964,
-    "expires_at": "2027-01-20T20:36:13Z",
-    "created_at": "2026-12-21T20:36:19Z"
-   }
   }
  ],
- "at": 1797942616212
+ "at": 1797942633488
 }
