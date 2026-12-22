@@ -5,6 +5,7 @@ const DARK="183333"
 const GOLD="dbab63"
 const MILK="fff0ce"
 var lift=Node3D.new()
+var deck
 var ticket
 var old=Node3D.new()
 var bar=Node3D.new()
@@ -16,13 +17,10 @@ const Menu=preload("res://laden/speisekarte.gd")
 func build(city):
 	city.add_child(lift)
 	lift.position=Vector3(.68,0,-5.65)
-	var frame=Craft.new(lift,true)
-	frame.box(Vector3(0,1.61,0),Vector3(.7,3.22,.64),DARK)
-	frame.box(Vector3(.356,1.49,0),Vector3(.025,.85,.56),"101b21")
-	frame.box(Vector3(.405,1.067,0),Vector3(.19,.048,.64),"c6c6b7")
-	for edge in [-1,1]:
-		frame.box(Vector3(.39,1.51,.3*edge),Vector3(.044,.89,.032),GOLD)
-	frame.finish()
+	lift.add_child(preload("res://laden/blender/speiseaufzug.scn").instantiate())
+	deck=preload("res://laden/blender/liftboden.scn").instantiate()
+	lift.add_child(deck)
+	deck.position.y=1.09
 	ticket=city.signpost("LIFT",1.07,2.1,-5.65,.075,PI/2)
 	ticket.reparent(lift,true)
 	city.add_child(old)
@@ -109,7 +107,16 @@ func refresh(s):
 	var title="LIFT"
 	if !queue.is_empty():
 		title="KASSE %d\n%s"%[queue[0][0]+1,"Transport" if queue[0][3] else "Küche"]
-	if ticket.text!=title: ticket.text=title
+	if ticket.text!=title: Menu.fit(ticket,title,.54,.055)
+	var rise=0.
+	var w=s.get("winter",{})
+	for lane in [1,2]:
+		if w.get("stage",[]).size()<=lane or w.stage[lane]!=1: continue
+		if w.orders[lane] in [-1,5,6,7,14]: continue
+		if queue.any(func(job): return job[0]==lane): continue
+		var elapsed=3.-(w.due[lane]-s.time)
+		rise=maxf(rise,smoothstep(0.,1.2,elapsed)*(1.-smoothstep(1.7,3.,elapsed)))
+	deck.position.y=1.09+.72*rise
 	old.visible=!(fit&1)
 	bar.visible=!old.visible
 	for j in units.size(): units[j].visible=bool(fit&(1<<j))

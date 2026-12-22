@@ -584,7 +584,8 @@ func sync_fixed(s,guests):
 		var pot=pots[i]
 		pot.visible=!plan.has(30014+i)
 		var home=pot.get_meta("home")
-		if s.level and home==Vector2(5.48,-1.62): home=Vector2(11.42,-.33)
+		if s.level and home==Vector2(5.48,-1.62):
+			home=Vector2(11.43,-4.12) if s.get("showroom_complete",false) else Vector2(11.42,-.33)
 		var setting=plan.get(14+i,[home,0])
 		pot.position=Vector3(setting[0].x,0,setting[0].y)
 		pot.rotation.y=setting[1]*PI/2.
