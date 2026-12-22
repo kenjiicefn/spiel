@@ -1,6 +1,7 @@
 extends SceneTree
 func _init():
-	for k in [0,8,9]:
+	for k in [0,1,8,9]:
+		if OS.get_cmdline_user_args().size() and !OS.get_cmdline_user_args().has(str(k)): continue
 		var path="res://ausbau/atelier/%d.scn"%k
 		var art=load(path).instantiate()
 		if art.has_node("Kontakt"):

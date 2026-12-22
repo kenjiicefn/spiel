@@ -292,6 +292,11 @@ func validate(g):
 	var type=g.state.extra[held-10][0] if held>=10 and held<FIX else mini(6,held)
 	var small=type<32 and type not in [6,15,16,17,19,20,21,22,26,27,28,29,30,31]
 	var bounds=extent_for(type,turns)
+	var annex=!upstairs and point.y<0 and point.x>6. and g.state.level and g.state.get("rear_kitchen",false)
+	if annex:
+		if point.x+bounds.x>9.75: return "Zugang zur Galerie freihalten"
+		if type not in [7,8,11,15,16,17,18,23,24,25]: return "Hier nur Sitzmöbel, Couchtische, Lampen und Pflanzen"
+		if point.x-bounds.x<6.05 or point.y-bounds.y< -4.58 or point.y+bounds.y>-.36: return "Mehr Platz zur Wand lassen"
 	if point.x-bounds.x< -2.45 and abs(point.y-2.85)<bounds.y+.64: return "Zugang zum Gäste-WC freihalten"
 	var front=Lounge.customer([type,point,turns])
 	if type==14:
@@ -314,7 +319,7 @@ func validate(g):
 		for pose in g.poses.values():
 			if inside(point-pose[0],bounds): return "Jemand steht im Weg"
 		return ""
-	if small:
+	if small and !annex:
 		if !g.host: return Shop.placement_error(g,held,point)
 		return Shop.check(g,held,point)
 	var s=g.state
@@ -322,7 +327,7 @@ func validate(g):
 	if held<10 and s.tables[i]>=0: return "Tisch belegt"
 	var extent=bounds
 	if abs(point.x)<1.17+extent.x: return "Mittelgang freihalten"
-	if point.x-extent.x< -6 or point.x+extent.x>(12 if s.level else 6) or point.y<extent.y-.05 or point.y+extent.y>6:
+	if point.x-extent.x< -6 or point.x+extent.x>(12 if s.level else 6) or (!annex and point.y<extent.y-.05) or point.y+extent.y>6:
 		return "Mehr Platz zur Wand lassen"
 	if inside(point-g.pos,extent): return "Einen Schritt zurück"
 	for pose in g.poses.values():
@@ -647,6 +652,12 @@ func sync_extra(g,force=false):
 		if !node.visible: continue
 		node.position=Plan.world(point2)
 		node.rotation.y=entry[2]*PI/2.
+		if type==16 and point2.x>6. and point2.x<10. and point2.y<0.:
+			var centre=point2+Vector2(0,.61).rotated(-node.rotation.y)
+			if Rect2(5.96,-4.65,3.84,4.65).encloses(Rect2(centre-Vector2.ONE*1.52,Vector2.ONE*3.04)):
+				var rug=preload("res://ausbau/blender/wollteppich.scn").instantiate()
+				node.add_child(rug)
+				rug.position.z=.61
 		var bounds=extent_for(type,entry[2])
 		if type==6:
 			bounds=span(entry[2])
