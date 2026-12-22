@@ -12,6 +12,20 @@
  ],
  "runs": [
   {
+   "id": 51056349706,
+   "run_number": 1005,
+   "head_branch": "team/interface",
+   "head_sha": "70cfdb3a5be8f4f18928c77014d176536ce9569d",
+   "display_title": "Problem 20 · Fünf Tischkartenseiten mit 35 Produktansichten",
+   "created_at": "2026-12-22T12:22:39Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51056181905,
    "run_number": 1004,
    "head_branch": "team/interface",
@@ -618,21 +632,7 @@
     "expires_at": "2027-01-20T20:30:17Z",
     "created_at": "2026-12-21T20:30:22Z"
    }
-  },
-  {
-   "id": 50891920790,
-   "run_number": 985,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e9864dc5744e38137265cceb761418f98ca9286a",
-   "display_title": "Merge pull request #266 from kenjiicefn/team/kern",
-   "created_at": "2026-12-21T20:28:32Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1797942159636
+ "at": 1797942175484
 }
