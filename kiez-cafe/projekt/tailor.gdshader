@@ -5,6 +5,7 @@ uniform vec3 skin:source_color;
 uniform vec3 jeans:source_color;
 uniform vec3 hair:source_color;
 uniform vec2 stride;
+uniform float look_yaw=0.;
 uniform float seated;
 uniform float impatience;
 uniform vec4 reach;
@@ -95,6 +96,11 @@ void vertex(){
   VERTEX=mix(VERTEX,center+frame*offset,weight);
   NORMAL=normalize(mix(NORMAL,frame*NORMAL,weight));
  }
+ // Blend from the collar into a rigid turn at the jaw.
+ float yaw=look_yaw*smoothstep(eye_y-.23,eye_y-.154,local.y);
+ mat2 turn=mat2(vec2(cos(yaw),-sin(yaw)),vec2(sin(yaw),cos(yaw)));
+ VERTEX.xz=turn*VERTEX.xz;
+ NORMAL.xz=turn*NORMAL.xz;
 }
 void fragment(){
  int id=int(round(UV.x*12.));
