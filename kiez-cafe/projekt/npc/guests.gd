@@ -154,7 +154,7 @@ func chair_gate(j):
 	# Approach along the row, staying on the same side of the glass.
 	for side in [-1,1]:
 		var gate=seat+Vector2(side*1.04,0).rotated(-angles[j])
-		if paths.city.allowed(gate): return gate
+		if paths.city.allowed(gate) and paths.path([Vector2.ZERO,gate,seat],true).size()>1: return gate
 	return back
 
 func via(j):
@@ -171,7 +171,16 @@ func on_path(points, t):
 		var side = points[i] - points[i - 1]
 		if side.length_squared()<.000001: continue
 		if progress <= side.length() or i == points.size() - 1:
-			return [points[i - 1] + side.normalized() * progress, atan2(side.x, side.y)]
+			var direction=side.normalized()
+			var t_seg=clampf(progress/side.length(),0.,1.)
+			# Shorten strides on either side of a bend without changing arrival time.
+			if i>1:
+				var entry=(points[i-1]-points[i-2]).normalized()
+				progress-=.32*minf(1.,1.-entry.dot(direction))*side.length()*t_seg*(1.-t_seg)*(1.-t_seg)
+			if i+1<points.size():
+				var departure=(points[i+1]-points[i]).normalized()
+				progress+=.32*minf(1.,1.-departure.dot(direction))*side.length()*t_seg*t_seg*(1.-t_seg)
+			return [points[i - 1] + direction * progress, atan2(side.x, side.y)]
 		progress -= side.length()
 	return [points.back(), 0.0]
 func upstairs_pose(age,seat,angle,origin):
@@ -197,6 +206,8 @@ func pose(s, i, clock):
 	var queued=slot<4 and preload("res://spielsystem/lounge.gd").item(s,slot)>=0
 	var arrival=s.arrive+slot
 	var trip=s.get("travel",{}).get(i,[])
+	if slot==0 and s.open and !trip.is_empty() and s.time<trip[1]:
+		return [trip[0],0.,0.,0.,true]
 	if slot==0 and s.open and !trip.is_empty() and s.time>=trip[1] and arrival-s.time>5.:
 		var route=paths.path([trip[0],Vector2(0,6.65)])
 		var step=on_path(route,(s.time-trip[1])/maxf(.1,arrival-5.-trip[1]))
@@ -228,7 +239,7 @@ func pose(s, i, clock):
 				return [pickup[0],pickup[1],1. if age<-.3 else 0.,0.]
 			origin=Vector2.ZERO
 		var path = []
-		var exit_path = [Vector2.ZERO, Vector2(-1.6, 0.81), Vector2( - 0.59, 5.53), Vector2( - 0.42, 6.66), Vector2(-2.2, 7.55)]
+		var exit_path = [Vector2.ZERO, Vector2(-1.6, 0.81), Vector2( - 0.59, 5.53), Vector2( - 0.42, 6.66), Vector2(-2.2, 7.71)]
 		if j >= 0 and age < 29.0:
 			if visit.size()>3 and visit[3][0].x>90:
 				return upstairs_pose(age,visit[3][0],visit[3][1],origin)
@@ -273,14 +284,16 @@ func pose(s, i, clock):
 			var exit=on_path(paths.path(exit_path),(age-29.)/6.)
 			return [exit[0],exit[1],1.,0.]
 		var since = age - (35. if loft else (29.0 if j >= 0 else 6.0))
-		if !trip.is_empty() and trip[0].y>9.:
-			var back=paths.path([Vector2(-2.2,7.71),trip[0]])
+		if !trip.is_empty():
+			var destination=trip[0] if trip[0].y>9. else Vector2(trip[0].x,9.82)
+			var back=paths.path([Vector2(-2.2,7.71),destination])
 			var duration=maxf(2.,(absf(trip[0].x+2.2)+2.)/1.35)
+			if back.size()<2: return [Vector2(-2.2,7.71),0.,0.,0.]
 			if since<duration:
 				var step=on_path(back,since/duration)
 				return [step[0],step[1],1.,0.]
 		# Continue from the destination, never jump back to the café door.
-			if since<26.:
+			if since<duration+34. or trip[2]>=0 or trip[0].y>10.:
 				var wait=since-duration
 				if trip[2]>=0 or trip[0].y>10.:
 					var period=60. if s.get("district",0)&64 else 90.
@@ -288,7 +301,8 @@ func pose(s, i, clock):
 					var boarding=trip[2]>=0 or phase<11. or phase+wait>=period
 					return [trip[0],0.,0.,0.,boarding and wait>=.5]
 				var direction=signf(trip[0].x)
-				return [trip[0]+Vector2(direction*wait*1.23,0),direction*PI*.5,1.,0.]
+				return [destination+Vector2(direction*wait*1.23,0),direction*PI*.5,1.,0.]
+			return [trip[0],0.,0.,0.,true]
 		if since < 26:
 			# Stay on the inside of the bus shelter and clear the recycling bin.
 			return [Vector2(-2.2 - since * 1.23, 7.71), - PI * 0.5, 1.0, 0.0]

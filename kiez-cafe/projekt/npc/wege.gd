@@ -24,6 +24,9 @@ func refresh(state, tables, angles):
 		var bath=city.wing.bath
 		key.append(bath.control.passable())
 		key.append(bath.second.passable())
+	if is_instance_valid(city) and city.get("doors")!=null:
+		# The sliding leaves can still be moving after the flag changed.
+		key.append(city.doors.opening.duplicate())
 	if key!=snapshot:
 		snapshot=key.duplicate(true)
 		revision+=1
@@ -89,7 +92,11 @@ func solve(points, seated_end, check_edges=false):
 				if not shortcut(smooth.back(),line[i]): smooth.append(line[i-1])
 			smooth.append(goal)
 			for k in range(1,smooth.size()):
-				if !clear_line(smooth[k-1],smooth[k]):
+				# city.allowed already includes the body. Only grid neighbours
+				# and the final chair approach may use that exact clearance.
+				var a=smooth[k-1]
+				var b=smooth[k]
+				if !(clear_line(a,b) if a.distance_to(b)<=.36 else shortcut(a,b)):
 					# Only rescan all edges if a thin obstacle crossed the coarse route.
 					if !check_edges: return solve(points,seated_end,true)
 					return [] if service else [start]

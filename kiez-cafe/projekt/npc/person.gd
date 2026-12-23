@@ -4,6 +4,8 @@ var fabric = ShaderMaterial.new()
 var motion = 0.0
 var seated = 0.0
 var eyebrows=[]
+var face_parts={}
+var gaze=0.
 # Blender/Kiezkaffee, 33e96d0. Shared geometry, per-person shader state.
 const CAST=["Benno","Frida","Cem","Yara","Hannes","Malin","Ravi","Ida","Theo","Esra","Anton","Vera","Mika","Noa","Sam","Jule","Fahrer","Spielerin","Spieler"]
 static var library={}
@@ -39,6 +41,9 @@ func build(i,role=-1):
 		model.remove_child(part)
 		add_child(part)
 		if part.name=="Body": part.material_override=fabric
+		elif part.name!="Cloth" and fabric.shader.code.contains("uniform float look_yaw"):
+			face_parts[part]=part.position
+		if part.name=="Body": continue
 		elif part.name in ["Hair","Brow0","Brow1","Cloth"]:
 			part.material_override=paint_for(palette[1 if part.name=="Cloth" else 4])
 			if part.name in ["Brow0","Brow1"]:
@@ -81,6 +86,17 @@ func walk(dt, speed):
 		var turn=clampf(delta*(1.-exp(-14.*dt)),-6.8*dt,6.8*dt)
 		heading=wrapf(heading+turn,-PI,PI)
 	rotation.y=heading
+	if !face_parts.is_empty():
+		var lead=clampf(angle_difference(heading,target)*.65,-.48,.48)
+		var next=0. if reset else lerpf(gaze,lead,1.-exp(-22.*dt))
+		if absf(next)<.0001: next=0.
+		if gaze!=next:
+			gaze=next
+			fabric.set_shader_parameter("look_yaw",gaze)
+			for part in face_parts:
+				if !is_instance_valid(part): continue
+				part.rotation.y=gaze
+				part.position=face_parts[part].rotated(Vector3.UP,gaze)
 	var travel=0. if reset or dt<=0 or speed<=0 else distance
 	var rate=travel/maxf(.0001,dt)
 	cadence=lerpf(cadence,rate,1.-exp(-15.*dt))
