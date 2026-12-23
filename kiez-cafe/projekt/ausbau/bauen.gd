@@ -245,7 +245,7 @@ func access_free(g,spot):
 func validate(g):
 	if occupied(g.state,held): return "Platz belegt"
 	if held==RACK:
-		if turns!=0: return "Beschriftung zur Lagertür ausrichten"
+		if turns%2: return "Regal längs stellen, damit beide Gänge frei bleiben"
 		if point.x<2.35 or point.x>3.5 or point.y< -7.76 or point.y> -7.24: return "Im Lager zwischen den Gängen platzieren"
 		if inside(point-g.pos,Vector2(.62,1.94)): return "Einen Schritt zurück"
 		for pose in g.poses.values():
