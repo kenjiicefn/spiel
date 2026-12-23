@@ -21,6 +21,132 @@
  ],
  "runs": [
   {
+   "id": 51348540578,
+   "run_number": 1073,
+   "head_branch": "team/npc",
+   "head_sha": "ddaa2b212b34626b06301fcb4396853ed17e6cdc",
+   "display_title": "Terrassenzugang, Rückwege, Türbewegung und Blickführung korrigieren",
+   "created_at": "2026-12-23T13:51:28Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348535829,
+   "run_number": 1072,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0679356bbe9dc784b58010eb31d81ad31bd4ac07",
+   "display_title": "Nachfrage nach freien Tischen, Hygiene, Werbung und Uhrzeit regeln",
+   "created_at": "2026-12-23T13:51:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348533207,
+   "run_number": 1071,
+   "head_branch": "team/ausbau",
+   "head_sha": "35e0cf30d166b3b67ccf6bfc81f48c0967351802",
+   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
+   "created_at": "2026-12-23T13:51:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348526653,
+   "run_number": 1070,
+   "head_branch": "team/laden",
+   "head_sha": "0f0833c029b08b3007dd05c66d1355507468d785",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-23T13:51:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348523592,
+   "run_number": 1069,
+   "head_branch": "team/interface",
+   "head_sha": "e5b08d6cd20a010eb7791ac1d2467d545049b1d3",
+   "display_title": "Nachfrageeffekt vor dem Kauf im Viertel anzeigen",
+   "created_at": "2026-12-23T13:51:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348518801,
+   "run_number": 1068,
+   "head_branch": "team/kern",
+   "head_sha": "8aedd4f5bc52713a210f999456070de8810cb46d",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-23T13:51:21Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348517925,
+   "run_number": 1067,
+   "head_branch": "team/ausbau",
+   "head_sha": "35e0cf30d166b3b67ccf6bfc81f48c0967351802",
+   "display_title": "Regal längs wenden und Ausrichtung im Spielstand erhalten",
+   "created_at": "2026-12-23T13:51:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348511293,
+   "run_number": 1066,
+   "head_branch": "team/laden",
+   "head_sha": "0f0833c029b08b3007dd05c66d1355507468d785",
+   "display_title": "Lagerregal beim Drehen um die eigene Mitte bewegen",
+   "created_at": "2026-12-23T13:51:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348505071,
+   "run_number": 1065,
+   "head_branch": "team/kern",
+   "head_sha": "8aedd4f5bc52713a210f999456070de8810cb46d",
+   "display_title": "Kopfdrehung der Blender-Figuren am Kragen weich überblenden",
+   "created_at": "2026-12-23T13:51:16Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51347245612,
    "run_number": 1064,
    "head_branch": "team/interface",
@@ -463,153 +589,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51145558604,
-   "run_number": 1047,
-   "head_branch": "team/spielsystem",
-   "head_sha": "04576c09bc51248339b4d82261fc62ff30cfed44",
-   "display_title": "Admin-Café mit Sitzgruppen, ausgerichteten Terminals und vollem Lager",
-   "created_at": "2026-12-22T19:11:22Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51145441965,
-   "run_number": 1046,
-   "head_branch": "team/ausbau",
-   "head_sha": "806b6fd1bdb26821ff27df300d9d1c47c1b9e315",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-22T19:10:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.641",
-   "combined": true,
-   "file": {
-    "id": 17583963682,
-    "size_in_bytes": 104719084,
-    "expires_at": "2027-01-21T19:12:08Z",
-    "created_at": "2026-12-22T19:12:14Z"
-   }
-  },
-  {
-   "id": 51145441965,
-   "run_number": 1046,
-   "head_branch": "team/ausbau",
-   "head_sha": "806b6fd1bdb26821ff27df300d9d1c47c1b9e315",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-22T19:10:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.641",
-   "combined": false,
-   "file": {
-    "id": 17584701661,
-    "size_in_bytes": 104718482,
-    "expires_at": "2027-01-21T19:11:53Z",
-    "created_at": "2026-12-22T19:11:59Z"
-   }
-  },
-  {
-   "id": 51145429898,
-   "run_number": 1045,
-   "head_branch": "team/kern",
-   "head_sha": "9a15e3e4f9440c208c6e94a3a8b3e75864211e5f",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-22T19:10:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.640",
-   "combined": true,
-   "file": {
-    "id": 17584701711,
-    "size_in_bytes": 104719082,
-    "expires_at": "2027-01-21T19:12:05Z",
-    "created_at": "2026-12-22T19:12:10Z"
-   }
-  },
-  {
-   "id": 51145429898,
-   "run_number": 1045,
-   "head_branch": "team/kern",
-   "head_sha": "9a15e3e4f9440c208c6e94a3a8b3e75864211e5f",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-22T19:10:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.640",
-   "combined": false,
-   "file": {
-    "id": 17584251760,
-    "size_in_bytes": 104432565,
-    "expires_at": "2027-01-21T19:12:00Z",
-    "created_at": "2026-12-22T19:12:06Z"
-   }
-  },
-  {
-   "id": 51145402862,
-   "run_number": 1044,
-   "head_branch": "team/ausbau",
-   "head_sha": "806b6fd1bdb26821ff27df300d9d1c47c1b9e315",
-   "display_title": "Galerie mit gleich großen Live-Kassenanzeigen und ausfahrbaren Blende…",
-   "created_at": "2026-12-22T19:10:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.639",
-   "combined": true,
-   "file": {
-    "id": 17582863229,
-    "size_in_bytes": 104719082,
-    "expires_at": "2027-01-21T19:11:52Z",
-    "created_at": "2026-12-22T19:11:58Z"
-   }
-  },
-  {
-   "id": 51145389693,
-   "run_number": 1043,
-   "head_branch": "team/kern",
-   "head_sha": "9a15e3e4f9440c208c6e94a3a8b3e75864211e5f",
-   "display_title": "WC-Sitzposition für Kamera und Mitspieler, E zum Spülen und Aufstehen",
-   "created_at": "2026-12-22T19:10:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.638",
-   "combined": true,
-   "file": {
-    "id": 17583877278,
-    "size_in_bytes": 104719086,
-    "expires_at": "2027-01-21T19:11:49Z",
-    "created_at": "2026-12-22T19:11:55Z"
-   }
   }
  ],
- "at": 1798033606735
+ "at": 1798033891606
 }
