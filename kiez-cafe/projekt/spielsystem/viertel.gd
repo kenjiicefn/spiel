@@ -38,20 +38,32 @@ static func appeal(s):
 		if f[1]!=null: deco+=2 if f[0] in [15,16,17] else 1
 	points+=mini(14,deco)+int(s.terrace)*4
 	points-=mini(22,s.crumbs.size()*3+s.tables.filter(func(t): return t>=0 and s.time-t>=23.).size()*2)
-	return points
+	return points-mini(12,4*s.get("wc_dirty",{}).size())
 
 static func demand(s):
 	var capacity=Workshop.capacity(s)
 	var busy=0
 	for t in s.tables:
 		if t>=0: busy+=1
+	# Multiple human players at the same table use one service slot.
+	var human_tables={}
+	for key in s.get("sitting",{}).values():
+		if key.begins_with("table") or key.begins_with("other"):
+			var j=int(key.substr(5))
+			if j>=0 and j<s.tables.size() and s.tables[j]<0: human_tables[j]=true
+	busy+=human_tables.size()
 	var support=int(s.crew[1]==1 and s.duty[1])+int(s.crew[2]==1 and s.duty[2])
 	for unit in s.extra:
 		if unit[0]==14 and unit[1]!=null: support+=1
 	if s.get("interior",0)&1: support+=1
 	var queue=int(s.get("parallel_item",-1)>=0)+s.get("kiosk_tail",[]).size()
 	var load=maxi(0,queue-support)
-	var boost=minf(.12+.065*support,appeal(s)*.009)-.085*load
+	var interest=appeal(s)*.009
+	if !s.get("campaign",[]).is_empty() and s.ad_today[2]>0:
+		interest+=(.09 if s.campaign[3]==90 else .045)/(1.+.4*s.ad_repeats)
+	var boost=minf(.12+.065*support,interest)-.085*load
+	# Wind down gradually over the last half hour before 20:00.
+	boost-=.25*clampf((s.minute-1170.)/30.,0.,1.)
 	if busy>=capacity: return 1.35
 	if busy>=capacity-1: boost=minf(0.,boost)
 	return clampf(1.-boost,.57,1.3)
