@@ -21,13 +21,55 @@
  ],
  "runs": [
   {
+   "id": 51348598932,
+   "run_number": 1076,
+   "head_branch": "team/npc",
+   "head_sha": "ddaa2b212b34626b06301fcb4396853ed17e6cdc",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-23T13:51:45Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348552377,
+   "run_number": 1075,
+   "head_branch": "team/interface",
+   "head_sha": "e5b08d6cd20a010eb7791ac1d2467d545049b1d3",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-23T13:51:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51348550451,
+   "run_number": 1074,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0679356bbe9dc784b58010eb31d81ad31bd4ac07",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-23T13:51:31Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51348540578,
    "run_number": 1073,
    "head_branch": "team/npc",
    "head_sha": "ddaa2b212b34626b06301fcb4396853ed17e6cdc",
    "display_title": "Terrassenzugang, Rückwege, Türbewegung und Blickführung korrigieren",
    "created_at": "2026-12-23T13:51:28Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -41,7 +83,7 @@
    "head_sha": "0679356bbe9dc784b58010eb31d81ad31bd4ac07",
    "display_title": "Nachfrage nach freien Tischen, Hygiene, Werbung und Uhrzeit regeln",
    "created_at": "2026-12-23T13:51:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -55,7 +97,7 @@
    "head_sha": "35e0cf30d166b3b67ccf6bfc81f48c0967351802",
    "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
    "created_at": "2026-12-23T13:51:25Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -69,7 +111,7 @@
    "head_sha": "0f0833c029b08b3007dd05c66d1355507468d785",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-23T13:51:23Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -97,7 +139,7 @@
    "head_sha": "8aedd4f5bc52713a210f999456070de8810cb46d",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-23T13:51:21Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -139,7 +181,7 @@
    "head_sha": "8aedd4f5bc52713a210f999456070de8810cb46d",
    "display_title": "Kopfdrehung der Blender-Figuren am Kragen weich überblenden",
    "created_at": "2026-12-23T13:51:16Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -547,49 +589,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51145615384,
-   "run_number": 1050,
-   "head_branch": "team/laden",
-   "head_sha": "bb3412c05a6b64da1276eb7f2fb64855c54cd822",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-22T19:11:38Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51145601620,
-   "run_number": 1049,
-   "head_branch": "team/spielsystem",
-   "head_sha": "04576c09bc51248339b4d82261fc62ff30cfed44",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-22T19:11:34Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51145563529,
-   "run_number": 1048,
-   "head_branch": "team/laden",
-   "head_sha": "bb3412c05a6b64da1276eb7f2fb64855c54cd822",
-   "display_title": "Küchenlift in Blender und freier Durchgang im Admin-Anbau",
-   "created_at": "2026-12-22T19:11:23Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798033891606
+ "at": 1798033908177
 }
