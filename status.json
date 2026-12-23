@@ -4,16 +4,50 @@
    "ref": "refs/heads/team/ausbau"
   },
   {
+   "ref": "refs/heads/team/interface"
+  },
+  {
    "ref": "refs/heads/team/kern"
   },
   {
    "ref": "refs/heads/team/laden"
   },
   {
+   "ref": "refs/heads/team/npc"
+  },
+  {
    "ref": "refs/heads/team/spielsystem"
   }
  ],
  "runs": [
+  {
+   "id": 51347245612,
+   "run_number": 1064,
+   "head_branch": "team/interface",
+   "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
+   "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-23T13:45:00Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51347241033,
+   "run_number": 1063,
+   "head_branch": "team/npc",
+   "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
+   "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-23T13:44:58Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 51161338062,
    "run_number": 1062,
@@ -581,51 +615,7 @@
     "expires_at": "2027-01-21T19:01:22Z",
     "created_at": "2026-12-22T19:01:27Z"
    }
-  },
-  {
-   "id": 51143101701,
-   "run_number": 1041,
-   "head_branch": "team/laden",
-   "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
-   "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-22T19:00:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.636",
-   "combined": true,
-   "file": {
-    "id": 17582791952,
-    "size_in_bytes": 104431828,
-    "expires_at": "2027-01-21T19:01:29Z",
-    "created_at": "2026-12-22T19:01:34Z"
-   }
-  },
-  {
-   "id": 51143096515,
-   "run_number": 1040,
-   "head_branch": "team/kern",
-   "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
-   "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-22T19:00:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.635",
-   "combined": true,
-   "file": {
-    "id": 17583008820,
-    "size_in_bytes": 104431846,
-    "expires_at": "2027-01-21T19:01:35Z",
-    "created_at": "2026-12-22T19:01:41Z"
-   }
   }
  ],
- "at": 1798022608434
+ "at": 1798033513468
 }
