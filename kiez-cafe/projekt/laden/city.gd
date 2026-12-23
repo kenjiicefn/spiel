@@ -593,7 +593,8 @@ func sync_fixed(s,guests):
 	dry_rack.visible=shelf[0]!=null
 	if dry_rack.visible:
 		rack_center=shelf[0]
-		dry_rack.position=Vector3(rack_center.x-2.77,0,rack_center.y+7.54)
+		dry_rack.rotation.y=PI if shelf[1]==2 else 0.
+		dry_rack.position=Vector3(rack_center.x,0,rack_center.y)-dry_rack.basis*Vector3(2.77,0,-7.54)
 	var pos=plan.get(11,[Vector2(-.4,-1),0])
 	bar_center=pos[0]
 	service_bar.position=Vector3(bar_center.x+.4,0,bar_center.y+1)
