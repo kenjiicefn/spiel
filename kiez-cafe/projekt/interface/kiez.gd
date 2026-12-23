@@ -70,7 +70,11 @@ func page(u):
 	u.box(450,262,432,429,"dae7df",14)
 	if g.city.has_method("street_preview"):
 		u.Preview.draw(u,g.city.street_preview(selected),456,274,420,386,1.08,6.6,.48,.56)
-	u.txt("3D-Vorschau",466,637,399,40,17,u.SOFT,1)
+	var preview=s.duplicate()
+	preview.district=s.district|(1<<selected)
+	var change=100.*(data.demand(s)/data.demand(preview)-1.)
+	var effect="Bereits gebaut" if data.owns(s,selected) else "Gäste pro Stunde aktuell  %+.1f %%"%change
+	u.txt(effect,466,637,399,40,17,u.SOFT,1)
 	u.txt(project[0],912,282,407,50,27)
 	u.txt(project[6],912,335,401,61,19,u.SOFT,0,true)
 	for j in 3:
