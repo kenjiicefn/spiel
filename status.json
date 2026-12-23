@@ -679,51 +679,7 @@
     "expires_at": "2027-01-21T19:17:53Z",
     "created_at": "2026-12-22T19:17:59Z"
    }
-  },
-  {
-   "id": 51146771378,
-   "run_number": 1056,
-   "head_branch": "team/laden",
-   "head_sha": "b9c86c4fc1c2d1ccf2fb2cfcfc6b6ce9dc39ac55",
-   "display_title": "Beide Liftaufträge vom Warten bis zur Rückkehr prüfen",
-   "created_at": "2026-12-22T19:16:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.651",
-   "combined": true,
-   "file": {
-    "id": 17583253394,
-    "size_in_bytes": 104861454,
-    "expires_at": "2027-01-21T19:18:05Z",
-    "created_at": "2026-12-22T19:18:11Z"
-   }
-  },
-  {
-   "id": 51146765647,
-   "run_number": 1055,
-   "head_branch": "team/ausbau",
-   "head_sha": "79fef8b3ef1e0378263b949903fb2947c2eefc87",
-   "display_title": "Ausfahren, Abholen und Rückkehr am Galerie-Lift prüfen",
-   "created_at": "2026-12-22T19:16:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.650",
-   "combined": true,
-   "file": {
-    "id": 17583623601,
-    "size_in_bytes": 104861450,
-    "expires_at": "2027-01-21T19:18:12Z",
-    "created_at": "2026-12-22T19:18:18Z"
-   }
   }
  ],
- "at": 1798034051440
+ "at": 1798034067890
 }
