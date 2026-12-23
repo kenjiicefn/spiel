@@ -27,12 +27,20 @@
    "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
    "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
    "created_at": "2026-12-23T13:45:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.659",
+   "combined": true,
+   "file": {
+    "id": 17669615478,
+    "size_in_bytes": 104879821,
+    "expires_at": "2027-01-22T13:46:21Z",
+    "created_at": "2026-12-23T13:46:27Z"
+   }
   },
   {
    "id": 51347241033,
@@ -41,12 +49,20 @@
    "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
    "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
    "created_at": "2026-12-23T13:44:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.658",
+   "combined": true,
+   "file": {
+    "id": 17667263961,
+    "size_in_bytes": 104879824,
+    "expires_at": "2027-01-22T13:46:27Z",
+    "created_at": "2026-12-23T13:46:34Z"
+   }
   },
   {
    "id": 51161338062,
@@ -595,5 +611,5 @@
    }
   }
  ],
- "at": 1798033545643
+ "at": 1798033606735
 }
