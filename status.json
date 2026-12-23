@@ -27,12 +27,42 @@
    "head_sha": "ddaa2b212b34626b06301fcb4396853ed17e6cdc",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-23T13:51:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.671",
+   "combined": true,
+   "file": {
+    "id": 17668248197,
+    "size_in_bytes": 104881830,
+    "expires_at": "2027-01-22T13:53:09Z",
+    "created_at": "2026-12-23T13:53:14Z"
+   }
+  },
+  {
+   "id": 51348598932,
+   "run_number": 1076,
+   "head_branch": "team/npc",
+   "head_sha": "ddaa2b212b34626b06301fcb4396853ed17e6cdc",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-23T13:51:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.671",
+   "combined": false,
+   "file": {
+    "id": 17668603031,
+    "size_in_bytes": 104433225,
+    "expires_at": "2027-01-22T13:52:35Z",
+    "created_at": "2026-12-23T13:52:41Z"
+   }
   },
   {
    "id": 51348552377,
@@ -655,51 +685,7 @@
     "expires_at": "2027-01-21T19:18:12Z",
     "created_at": "2026-12-22T19:18:18Z"
    }
-  },
-  {
-   "id": 51146510551,
-   "run_number": 1054,
-   "head_branch": "team/spielsystem",
-   "head_sha": "f20bbd6e81b7f840160e80cfef1865ee84d41253",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-22T19:15:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.649",
-   "combined": true,
-   "file": {
-    "id": 17584771076,
-    "size_in_bytes": 104861452,
-    "expires_at": "2027-01-21T19:16:48Z",
-    "created_at": "2026-12-22T19:16:53Z"
-   }
-  },
-  {
-   "id": 51146510551,
-   "run_number": 1054,
-   "head_branch": "team/spielsystem",
-   "head_sha": "f20bbd6e81b7f840160e80cfef1865ee84d41253",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-22T19:15:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.649",
-   "combined": false,
-   "file": {
-    "id": 17585260377,
-    "size_in_bytes": 104431623,
-    "expires_at": "2027-01-21T19:16:48Z",
-    "created_at": "2026-12-22T19:16:52Z"
-   }
   }
  ],
- "at": 1798033992071
+ "at": 1798034010248
 }
