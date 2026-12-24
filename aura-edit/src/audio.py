@@ -51,6 +51,6 @@ put(g(64),boom(.8),.5)
 # duck the track a hair under the biggest hits, glue with soft clip
 duck=np.ones(N)
 for n in (0,27,32,48,56): duck*=1-.35*np.exp(-np.maximum(t-g(n),0)*9)*(t>=g(n))
-y=np.tanh((m*1.55*duck[:,None]+fx*.75)*1.05);y*=np.interp(t,[START,START+.004,45.45,45.66],[0,1,1,0])[:,None];y*=.94/abs(y).max()
+y=np.tanh(m*.95*duck[:,None]+fx*.62);y*=np.interp(t,[START,START+.004,45.45,45.66],[0,1,1,0])[:,None];y*=.8/abs(y).max()
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-',sys.argv[2]],input=y.astype(np.float32).tobytes(),check=True)
 print('peak',abs(y).max(),'rms',[round(float(np.sqrt((y[i:i+SR*4]**2).mean())),2) for i in range(0,N,SR*4)])
