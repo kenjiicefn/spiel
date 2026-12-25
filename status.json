@@ -33,12 +33,20 @@
    "head_sha": "49b6326458c417c64f7efa2aeff27171c8159c72",
    "display_title": "Produkte: Backwaren und Bezug aus Blender",
    "created_at": "2026-12-25T19:28:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.830",
+   "combined": true,
+   "file": {
+    "id": 17868710531,
+    "size_in_bytes": 146469672,
+    "expires_at": "2027-01-24T19:29:22Z",
+    "created_at": "2026-12-25T19:29:28Z"
+   }
   },
   {
    "id": 51836451490,
@@ -653,51 +661,7 @@
     "expires_at": "2027-01-24T17:27:36Z",
     "created_at": "2026-12-25T17:27:41Z"
    }
-  },
-  {
-   "id": 51821767786,
-   "run_number": 1212,
-   "head_branch": "team/kern",
-   "head_sha": "a391e0cdafe4fbe325192c6af9548563ae2813aa",
-   "display_title": "Backstein und Putz statt Holzmaserung an Häusern, leichtere Kleinteile",
-   "created_at": "2026-12-25T17:26:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.807",
-   "combined": true,
-   "file": {
-    "id": 17862866159,
-    "size_in_bytes": 124380434,
-    "expires_at": "2027-01-24T17:28:06Z",
-    "created_at": "2026-12-25T17:28:13Z"
-   }
-  },
-  {
-   "id": 51821767715,
-   "run_number": 1211,
-   "head_branch": "team/npc",
-   "head_sha": "86fa02d5668419c47104db0cfb1cba32a5c4201e",
-   "display_title": "Passanten gehen bis zum Tor und unter die Hochbahn",
-   "created_at": "2026-12-25T17:26:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.806",
-   "combined": true,
-   "file": {
-    "id": 17862842406,
-    "size_in_bytes": 124380438,
-    "expires_at": "2027-01-24T17:28:24Z",
-    "created_at": "2026-12-25T17:28:30Z"
-   }
   }
  ],
- "at": 1798226972845
+ "at": 1798226987167
 }
