@@ -47,8 +47,8 @@
    "head_sha": "1425d96a2d88059deaf8e6bbfcfe9cf5e0e3b96f",
    "display_title": "Merge pull request #291 from kenjiicefn/team/interface",
    "created_at": "2026-12-25T20:43:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -635,51 +635,7 @@
     "expires_at": "2027-01-24T19:50:24Z",
     "created_at": "2026-12-25T19:50:29Z"
    }
-  },
-  {
-   "id": 51839002309,
-   "run_number": 1253,
-   "head_branch": "team/stadt",
-   "head_sha": "d96d05db33fb248d660edf5bd854b200917b6516",
-   "display_title": "Stadt, Markt und Läden vollständig aus Blender",
-   "created_at": "2026-12-25T19:49:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.848",
-   "combined": true,
-   "file": {
-    "id": 17868914851,
-    "size_in_bytes": 148067992,
-    "expires_at": "2027-01-24T19:50:51Z",
-    "created_at": "2026-12-25T19:50:57Z"
-   }
-  },
-  {
-   "id": 51839002309,
-   "run_number": 1253,
-   "head_branch": "team/stadt",
-   "head_sha": "d96d05db33fb248d660edf5bd854b200917b6516",
-   "display_title": "Stadt, Markt und Läden vollständig aus Blender",
-   "created_at": "2026-12-25T19:49:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.848",
-   "combined": false,
-   "file": {
-    "id": 17869670241,
-    "size_in_bytes": 138645209,
-    "expires_at": "2027-01-24T19:50:34Z",
-    "created_at": "2026-12-25T19:50:41Z"
-   }
   }
  ],
- "at": 1798231437483
+ "at": 1798231496316
 }
