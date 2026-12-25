@@ -3,7 +3,7 @@ extends RefCounted
 const W=preload("res://spielsystem/winter.gd")
 const Desk=preload("res://laden/arbeitsplatz.gd")
 const Catalog=preload("res://spielsystem/sortiment.gd")
-const GOLD="dbab63"
+const Modell=preload("res://spielsystem/modell.gd")
 const DARK="18232a"
 const IVORY="f7e9ca"
 const KIOSK=14
@@ -13,8 +13,7 @@ const CUSTOMER=.6
 
 static func make(id):
 	var n=Node3D.new()
-	var a=preload("res://kern/crafts.gd").new(n,true)
-	var m=preload("res://produkte/barista.gd").new(n)
+	var a=preload("res://kern/crafts.gd").new(n)
 	if id==KIOSK:
 		n.add_child(preload("res://spielsystem/DoppelTerminal.scn").instantiate())
 		for side in 2:
@@ -25,77 +24,29 @@ static func make(id):
 			screen_face(screen)
 		a.shade(0,0,.94,.8)
 	elif id in [15,16]:
-		var cloth="235b55" if id==15 else "a35037"
 		var count=2 if id==15 else 3
 		var width=count*.65+.16
 		var front=.0 if id==15 else -.315
 		a.shade(0,front,width+.33,1.18)
-		m.casing(Vector3(0,.22,front),Vector3(width,.237,.779),.073,cloth,0.)
-		for d in [-1,1]:
-			for z in [-.27,.27]:
-				m.turn(Vector3(d*(width*.5-.122),0,front+z),[[0,0],[32,0],[43,119],[0,119]],GOLD,.63)
-			m.casing(Vector3(d*(width*.5-.061),.482,front),Vector3(.137,.477,.753),.066,cloth,0.)
-		for j in count:
-			var x=(j-(count-1)*.5)*.643
-			m.casing(Vector3(x,.395,front+.042),Vector3(.631,.166,.665),.079,cloth,0.)
-			m.casing(Vector3(x,.699,front-.298),Vector3(.637,.553,.202),.098,cloth,0.).rotation.x=-.14
-			for dx in [-.152,.152]: a.ball(Vector3(x+dx,.704,front-.193),Vector3(.029,.03,.017),GOLD)
-			a.rod(Vector3(x-.26,.391,front+.377),Vector3(x+.26,.391,front+.377),.007,GOLD)
 		if id==16:
 			a.shade(-.65,.364,1.,1.)
-			m.casing(Vector3(-.65,.22,.414),Vector3(.735,.236,.672),.07,cloth,0.)
-			m.casing(Vector3(-.65,.395,.414),Vector3(.726,.167,.677),.08,cloth,0.)
-			for x in [-.9,-.4]: a.shape("tube",Vector3(x,.063,.65),Vector3(.08,.126,.08),GOLD)
-		m.casing(Vector3(width*.5-.34,.634,front-.031),Vector3(.376,.37,.163),.081,"e7ba77",0.).rotation=Vector3(-.18,0,-.22)
+		Modell.put(n,"Sofa%d"%id)
 	elif id==17:
-		m.turn(Vector3.ZERO,[[0,0],[214,0],[228,19],[200,41],[39,79],[37,366],[229,397],[0,397]],GOLD,.66)
-		m.turn(Vector3.ZERO,[[0,397],[350,397],[369,408],[369,430],[355,439],[0,439]],"794832")
-		for k in 3: a.box(Vector3(0,.456+.022*k,0),Vector3(.26,.021,.19),["2c6862",IVORY,"923f2e"][k],Vector3(0,k*.22,0))
+		Modell.put(n,"Couchtisch")
 	else:
-		m.turn(Vector3.ZERO,[[0,0],[238,0],[252,72],[249,299],[235,340],[0,340]],"22554f")
-		m.turn(Vector3.ZERO,[[241,283],[254,285],[254,298],[241,300]],GOLD,.65)
-		a.ball(Vector3.UP*.343,Vector3(.533,.143,.533),"588c7c")
-	a.finish()
+		Modell.put(n,"Polsterhocker")
 	return n
 
 static func screen_face(n):
-	var a=preload("res://kern/crafts.gd").new(n,true)
-	var m=preload("res://produkte/barista.gd").new(n)
-	a.box(Vector3(0,1.47,.086),Vector3(.53,.894,.004),"113534",Vector3.ZERO,true)
-	Desk.label(n,"K I E Z    /    CAFÉ",Vector3(0,1.836,.094),.038)
+	Modell.put(n,"Terminalblende")
 	Desk.label(n,"Deine Bestellung",Vector3(0,1.715,.094),.043,"9ef2c9").name="Order"
 	for i in 4:
 		var p=Vector3(-.119+.238*(i%2),1.537-.188*int(i/2),.092)
-		a.box(p,Vector3(.218,.17,.004),"28544f",Vector3.ZERO,true)
 		Desk.label(n,["Kaffee","Gebäck","Eis","Snacks"][i],p+Vector3(0,-.045,.009),.029).name="Tile"+str(i)
-		var art=p+Vector3(0,.034,.004)
-		var tint=[GOLD,"e58164","9ae7ba","efb85a"][i]
-		# Flat print on the panel, no plate mesh or depth protruding through the glass.
-		a.shape("tube",art,Vector3(.078,.001,.078),tint,Vector3(PI/2,0,0),true)
-		Desk.label(n,["K","G","E","S"][i],art+Vector3(0,0,.002),.041,DARK)
 	var cursor=Desk.label(n,"◎",Vector3(0,1.14,.102),.094,"ffce54")
 	cursor.name="Touch"
 	cursor.hide()
-	a.box(Vector3(0,1.143,.092),Vector3(.456,.115,.008),"87ebbd",Vector3.ZERO,true)
-	Desk.label(n,"E    /    Bestellen",Vector3(0,1.143,.098),.033,DARK).name="Cart"
-	m.casing(Vector3(.144,.883,.096),Vector3(.164,.148,.085),.02,DARK,.33)
-	a.box(Vector3(.144,.908,.14),Vector3(.118,.054,.005),"89d9ba",Vector3.ZERO,true)
-	for j in 3: a.ball(Vector3(.104+.04*j,.854,.14),Vector3(.022,.02,.012),["ba513b",GOLD,"327159"][j])
-	a.box(Vector3(-.118,.916,.072),Vector3(.218,.021,.012),DARK)
-	a.box(Vector3(-.118,.863,.095),Vector3(.162,.11,.004),IVORY,Vector3(-.37,0,0))
-	for i in 6:
-		var y=.896-.011*i
-		var z=.095-(y-.863)*.388+.003
-		a.box(Vector3(-.118,y,z),Vector3(.108-.019*(i%3),.002,.001),DARK)
-	for i in 19:
-		a.box(Vector3(-.173+.006*i,.825,.113),Vector3(.002+.001*(i%3),.014,.001),DARK,Vector3(-.37,0,0))
-	Desk.label(n,"KARTE",Vector3(.144,.908,.145),.022,DARK)
-	for side in [-1,1]:
-		a.box(Vector3(.303*side,1.4,.046),Vector3(.008,.796,.008),GOLD)
-		for k in 6:
-			a.box(Vector3(.313*side,1.08+.029*k,0),Vector3(.004,.012,.054),DARK)
-	a.box(Vector3(0,.069,.153),Vector3(.421,.012,.012),"9ef2c9",Vector3.ZERO,true)
-	a.finish()
+	Desk.label(n,"E    /    Bestellen",Vector3(0,1.143,.1),.033,DARK).name="Cart"
 
 static func stations(s):
 	var list=[]
