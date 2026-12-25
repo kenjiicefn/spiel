@@ -1243,6 +1243,11 @@ func build_hud():
 	elif id>=10000: heading="Tischgruppe %d"%(id-9999)
 	elif id>=10: heading=b.title(g.state.extra[id-10][0])
 	var accent=GOLD if b.held<0 else (MINT if b.reason=="" else "ff947d")
+	# A kitchen device is carried without the furniture slot.
+	var device=b.appliance if b.get("device_reason")!=null else -1
+	if device>=0:
+		heading=g.Ausbau.MACHINES[device][0]
+		accent=MINT if b.device_reason=="" else "ff947d"
 	draw_style_box(style("0e2623f4",17),Rect2(34,31,353,104))
 	tag(55,43,305,32,"B A U M O D U S",accent,15)
 	if b.held>=10 and b.held<10000 and g.state.extra[b.held-10][0]==9:
@@ -1252,6 +1257,9 @@ func build_hud():
 	tag(55,73,314,47,heading,PAPER,25)
 	var msg=b.reason if b.reason!="" else "Platz frei"
 	if b.held<0: msg="Zum Aufnehmen auf ein Möbelstück schauen" if id<0 else "Linksklick oder E   ·   Aufnehmen"
+	if device>=0:
+		msg=b.device_reason
+		if msg=="": msg="Platz frei" if b.target_site<0 else "Hier stand das Gerät" if b.target_site==device else "Plätze tauschen"
 	draw_style_box(style("102c26ef",16),Rect2(475,596,490,49))
 	draw_string(F,Vector2(475,627),msg,HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
 	var controls="Z   Zusatzmöbel zurück      /      Tab   Wohnstudio      /      V / B   Ende"
@@ -1260,6 +1268,7 @@ func build_hud():
 			tag(482,547,530,38,"F   Oberfläche   /   "+b.finish_name(),GOLD,19)
 		controls="Klick   Platzieren      /      R oder Mausrad   Drehen      /      Esc   Abbrechen"
 		if id==10013 or id<10000 or (b.has_method("packable") and b.packable(id)): controls+="      /      X   Einlagern"
+	if device>=0: controls="Klick   Abstellen      /      X   Einlagern      /      Esc   Abbrechen"
 	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
 	draw_string(F,Vector2(314,696),controls,HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
 	draw_arc(size*.5,6,0,TAU,32,Color(accent),2,true)
