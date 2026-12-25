@@ -61,12 +61,42 @@
    "head_sha": "e86e8276f02f69d3d10b0f47121751180ebdf343",
    "display_title": "Küche: Zonenschilder folgen den Gerätereihen",
    "created_at": "2026-12-25T22:28:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.893",
+   "combined": true,
+   "file": {
+    "id": 17876072457,
+    "size_in_bytes": 154347524,
+    "expires_at": "2027-01-24T22:29:13Z",
+    "created_at": "2026-12-25T22:29:20Z"
+   }
+  },
+  {
+   "id": 51857471491,
+   "run_number": 1298,
+   "head_branch": "team/laden",
+   "head_sha": "e86e8276f02f69d3d10b0f47121751180ebdf343",
+   "display_title": "Küche: Zonenschilder folgen den Gerätereihen",
+   "created_at": "2026-12-25T22:28:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.893",
+   "combined": false,
+   "file": {
+    "id": 17876542607,
+    "size_in_bytes": 154341079,
+    "expires_at": "2027-01-24T22:28:51Z",
+    "created_at": "2026-12-25T22:28:57Z"
+   }
   },
   {
    "id": 51857470403,
@@ -75,12 +105,42 @@
    "head_sha": "b676ffdd76a071752e1fd9006a220306a3edb703",
    "display_title": "Gäste und Team: Hände und Drehungen ohne Sprünge",
    "created_at": "2026-12-25T22:28:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.892",
+   "combined": true,
+   "file": {
+    "id": 17876652026,
+    "size_in_bytes": 154347522,
+    "expires_at": "2027-01-24T22:29:14Z",
+    "created_at": "2026-12-25T22:29:20Z"
+   }
+  },
+  {
+   "id": 51857470403,
+   "run_number": 1297,
+   "head_branch": "team/npc",
+   "head_sha": "b676ffdd76a071752e1fd9006a220306a3edb703",
+   "display_title": "Gäste und Team: Hände und Drehungen ohne Sprünge",
+   "created_at": "2026-12-25T22:28:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.892",
+   "combined": false,
+   "file": {
+    "id": 17876002586,
+    "size_in_bytes": 154342475,
+    "expires_at": "2027-01-24T22:29:00Z",
+    "created_at": "2026-12-25T22:29:07Z"
+   }
   },
   {
    "id": 51857390167,
@@ -623,5 +683,5 @@
    }
   }
  ],
- "at": 1798237760717
+ "at": 1798237774916
 }
