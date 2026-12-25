@@ -642,6 +642,7 @@ func advance(s, dt):
 	preload("res://spielsystem/winter.gd").advance(s,game.get_ref())
 	var g = game.get_ref()
 	Tours.step(g,s)
+	District.hold(s)
 	var w = g.wanted()
 	if s.minute<1200.:
 		s.minute=minf(1200.,s.minute+dt)
