@@ -31,7 +31,9 @@ func run():
 		for i in 12:
 			var a=g.people[i]
 			if !a.visible: continue
-			assert(a.seated==0.,"sits "+str(i))
+			# A car seat is fine, a chair in the café is not.
+			var riding=g.guests.places.has(i)
+			assert(a.seated==0. or (riding and a.position.z>9.),"sits "+str(i))
 			var p=Vector2(a.position.x,a.position.z)
 			if p.y>6.3 and a.motion<.05 and absf(p.x)<9.: waited+=1
 			var home=g.guests.homeward(s,i)
@@ -39,7 +41,7 @@ func run():
 			if home and s.time-visit[0]>.4:
 				assert(visit[1]==-1 and a.togo.visible,str(i))
 				takers[visit[0]]=true
-				if old.has(i) and absf(p.x)<edge: assert(p.distance_to(old[i])<.35,str([i,old[i],p]))
+				if old.has(i) and absf(p.x)<edge and !(riding and a.seated>.9): assert(p.distance_to(old[i])<.35,str([i,old[i],p]))
 			elif !home and a.togo: assert(!a.togo.visible)
 			old[i]=p
 	assert(s.sold-sold>=4 and takers.size()>=4 and waited>10,str([s.sold-sold,takers.size(),waited]))

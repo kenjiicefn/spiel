@@ -245,7 +245,16 @@ func carry_home(item,elapsed):
 	togo.rotation=Vector3(-.12*sway,0,0) if kind==1 else Vector3.ZERO
 	fabric.set_shader_parameter("grip_tool",true)
 	pose_hand(Vector4(palm.x,palm.y,palm.z,smoothstep(0.,.24,elapsed)))
+# Bus floor, step and car seat. The low cabin of a car needs a smaller figure.
+var full=null
+func riding(place):
+	if full==null: full=scale
+	var size=full*place[1]
+	if scale!=size: scale=size
+	position.y+=place[0]
+
 func interact(s,i,guests):
+	if guests.has_method("ride_place"): riding(guests.ride_place(i))
 	fabric.set_shader_parameter("grip_tool",false)
 	fabric.set_shader_parameter("pointing",0.)
 	if bite: bite.hide()
