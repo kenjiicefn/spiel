@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 51857382754,
+   "run_number": 1295,
+   "head_branch": "team/interface",
+   "head_sha": "da0e5930d8733a177732540eedeba8d0522a3c74",
+   "display_title": "Baumodus zeigt Gerät und Grund beim Umstellen",
+   "created_at": "2026-12-25T22:27:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51857377255,
+   "run_number": 1294,
+   "head_branch": "team/laden",
+   "head_sha": "e86e8276f02f69d3d10b0f47121751180ebdf343",
+   "display_title": "Zonenschilder folgen den Gerätereihen",
+   "created_at": "2026-12-25T22:27:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51857370951,
+   "run_number": 1293,
+   "head_branch": "team/ausbau",
+   "head_sha": "d21ba3fe310854916493ac815f43841562c75556",
+   "display_title": "Küchengeräte in der ganzen Hinterküche frei aufstellbar",
+   "created_at": "2026-12-25T22:27:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51857365265,
+   "run_number": 1292,
+   "head_branch": "team/npc",
+   "head_sha": "b676ffdd76a071752e1fd9006a220306a3edb703",
+   "display_title": "Hände und Drehungen ohne Sprünge, Gäste greifen an der Theke zu",
+   "created_at": "2026-12-25T22:27:05Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51852330495,
    "run_number": 1291,
    "head_branch": "cafe-weiterentwicklung",
@@ -659,29 +715,7 @@
     "expires_at": "2027-01-24T20:42:09Z",
     "created_at": "2026-12-25T20:42:16Z"
    }
-  },
-  {
-   "id": 51841811895,
-   "run_number": 1270,
-   "head_branch": "team/stadt",
-   "head_sha": "dff42a815a73e669a400a66a1a09deb4615698f6",
-   "display_title": "Vorher/Nachher-Bild aus gleicher Perspektive",
-   "created_at": "2026-12-25T20:13:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.865",
-   "combined": true,
-   "file": {
-    "id": 17870411310,
-    "size_in_bytes": 150670176,
-    "expires_at": "2027-01-24T20:14:44Z",
-    "created_at": "2026-12-25T20:14:52Z"
-   }
   }
  ],
- "at": 1798235127453
+ "at": 1798237638436
 }
