@@ -30,7 +30,7 @@
    "head_sha": "9bf610ad3f58f49fcb1e4235c41d036c304d5eaf",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T15:13:21Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -646,29 +646,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51802261011,
-   "run_number": 1125,
-   "head_branch": "team/interface",
-   "head_sha": "cb4b589bd2542735b84913f36169ac465fd59e7a",
-   "display_title": "Möbelmenü mit Lesesalon",
-   "created_at": "2026-12-25T14:49:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.720",
-   "combined": true,
-   "file": {
-    "id": 17854462998,
-    "size_in_bytes": 104360416,
-    "expires_at": "2027-01-24T14:50:04Z",
-    "created_at": "2026-12-25T14:50:08Z"
-   }
   }
  ],
- "at": 1798211623258
+ "at": 1798211637019
 }
