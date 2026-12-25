@@ -33,12 +33,42 @@
    "head_sha": "fdbef355de6731594d9e69ac6ac9e5672354a8b8",
    "display_title": "Merge pull request #302 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-25T22:32:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.901",
+   "combined": true,
+   "file": {
+    "id": 17875604188,
+    "size_in_bytes": 154347516,
+    "expires_at": "2027-01-24T22:33:40Z",
+    "created_at": "2026-12-25T22:33:47Z"
+   }
+  },
+  {
+   "id": 51857942436,
+   "run_number": 1306,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "fdbef355de6731594d9e69ac6ac9e5672354a8b8",
+   "display_title": "Merge pull request #302 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-25T22:32:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.901",
+   "combined": false,
+   "file": {
+    "id": 17876737133,
+    "size_in_bytes": 154347078,
+    "expires_at": "2027-01-24T22:35:56Z",
+    "created_at": "2026-12-25T22:36:04Z"
+   }
   },
   {
    "id": 51857769439,
@@ -613,51 +643,7 @@
     "expires_at": "2027-01-24T21:41:26Z",
     "created_at": "2026-12-25T21:41:32Z"
    }
-  },
-  {
-   "id": 51852029293,
-   "run_number": 1284,
-   "head_branch": "team/npc",
-   "head_sha": "44c8de93c551d39ba52200fbd31fc2be2280f89d",
-   "display_title": "Gäste: kein Sprung mehr auf dem Heimweg",
-   "created_at": "2026-12-25T21:40:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.879",
-   "combined": true,
-   "file": {
-    "id": 17873972433,
-    "size_in_bytes": 154341204,
-    "expires_at": "2027-01-24T21:42:26Z",
-    "created_at": "2026-12-25T21:42:32Z"
-   }
-  },
-  {
-   "id": 51852029293,
-   "run_number": 1284,
-   "head_branch": "team/npc",
-   "head_sha": "44c8de93c551d39ba52200fbd31fc2be2280f89d",
-   "display_title": "Gäste: kein Sprung mehr auf dem Heimweg",
-   "created_at": "2026-12-25T21:40:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.879",
-   "combined": false,
-   "file": {
-    "id": 17874895531,
-    "size_in_bytes": 150669600,
-    "expires_at": "2027-01-24T21:41:29Z",
-    "created_at": "2026-12-25T21:41:36Z"
-   }
   }
  ],
- "at": 1798238109193
+ "at": 1798238181707
 }
