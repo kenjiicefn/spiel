@@ -248,8 +248,8 @@
    "head_sha": "a2eb3a981fec6d3fca68b0ab40cc9d492e081bd7",
    "display_title": "Tapeten kaufen und speichern",
    "created_at": "2026-12-25T16:13:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -614,5 +614,5 @@
    }
   }
  ],
- "at": 1798216990943
+ "at": 1798217007217
 }
