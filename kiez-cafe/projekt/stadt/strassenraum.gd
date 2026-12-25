@@ -189,6 +189,11 @@ func bench(x, z, s):
 	seat.position=Vector3(x,0,z)
 	seat.rotation.y=PI if s<0 else 0.
 	block(x, z, 1.94, 0.56)
+const FITTINGS={
+	"OBSTHOF":[preload("res://stadt/markt/Obstbank.scn"),preload("res://stadt/markt/Obstbank.scn")],
+	"RÖSTEREI":[preload("res://stadt/markt/Roestbar.scn"),preload("res://stadt/markt/Kaffeelager.scn")],
+	"BACKSTUBE":[preload("res://stadt/markt/Brotregal.scn"),preload("res://stadt/markt/Brotregal.scn")]
+}
 func stall(x, z, title):
 	var tone = {"OBSTHOF": "477253", "RÖSTEREI": "984535", "BACKSTUBE": "b5782e"}[title]
 	# Glazed neighbourhood stores, street-facing entrance and central aisle.
@@ -216,6 +221,14 @@ func stall(x, z, title):
 		block(pane,z-4.65,3.62,.08)
 		for col in [1.82,4.35]:
 			var a=x+side*col
+			if col<2.:
+				# The aisle shows what each shop is known for.
+				var fitting=FITTINGS[title][int(side>0)].instantiate()
+				add_child(fitting)
+				fitting.position=Vector3(a,0,z-.02)
+				if side>0 and title!="RÖSTEREI": fitting.rotation.y=PI
+				block(a,z-.24,.77,5.17)
+				continue
 			Street.display(g,Vector3(a,0,z-2.53),title,tone)
 			var shelf=preload("res://stadt/markt/Ladenregal.scn").instantiate()
 			add_child(shelf)
