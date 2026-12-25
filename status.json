@@ -30,7 +30,7 @@
    "head_sha": "636d11cb6b41e9b953dd627d86c3e3494d3dd16a",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T16:24:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -604,21 +604,7 @@
     "expires_at": "2027-01-24T15:54:10Z",
     "created_at": "2026-12-25T15:54:17Z"
    }
-  },
-  {
-   "id": 51807995678,
-   "run_number": 1186,
-   "head_branch": "team/kern",
-   "head_sha": "22d3a03f0440c55f9ff64be758c6acac73794fd1",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T15:35:04Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798215873597
+ "at": 1798215888195
 }
