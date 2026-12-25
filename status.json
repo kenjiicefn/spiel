@@ -86,12 +86,20 @@
    "head_sha": "94091dab9be3d6b778757c33a66f1299755bcc4a",
    "display_title": "Anreisetest prüft auch Wände und Fenster",
    "created_at": "2026-12-25T14:33:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.711",
+   "combined": true,
+   "file": {
+    "id": 17854606777,
+    "size_in_bytes": 104356006,
+    "expires_at": "2027-01-24T14:34:01Z",
+    "created_at": "2026-12-25T14:34:06Z"
+   }
   },
   {
    "id": 51800312163,
@@ -100,12 +108,20 @@
    "head_sha": "0d235af0c0a8e8f235a73daefd95610843abd43e",
    "display_title": "Neue Übersicht Reichweite: warum Gäste kommen und was sie aufhält",
    "created_at": "2026-12-25T14:33:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.710",
+   "combined": true,
+   "file": {
+    "id": 17853877475,
+    "size_in_bytes": 104356007,
+    "expires_at": "2027-01-24T14:34:14Z",
+    "created_at": "2026-12-25T14:34:19Z"
+   }
   },
   {
    "id": 51799948477,
@@ -594,29 +610,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51797115033,
-   "run_number": 1095,
-   "head_branch": "team/laden",
-   "head_sha": "e21145c06ce5fe1f24fb3e712ed0f02b3a643157",
-   "display_title": "Alten Kassenfuß auf den Markttheken entfernt",
-   "created_at": "2026-12-25T14:07:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.690",
-   "combined": true,
-   "file": {
-    "id": 17853241468,
-    "size_in_bytes": 104290085,
-    "expires_at": "2027-01-24T14:08:31Z",
-    "created_at": "2026-12-25T14:08:36Z"
-   }
   }
  ],
- "at": 1798209240279
+ "at": 1798209271914
 }
