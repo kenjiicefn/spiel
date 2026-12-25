@@ -21,7 +21,7 @@ func run():
 		var walked=0.
 		while walked<g.guests.length(line):
 			var p=g.guests.along(line,walked)[0]
-			assert(g.city.allowed(p),str(p))
+			assert(free_way(g,p),str(p))
 			walked+=.1
 	for x in range(-480,-22): assert(g.city.allowed(Vector2(x*.1,7.71)),str(x))
 	print("GEHWEGE OK")
