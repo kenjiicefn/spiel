@@ -98,7 +98,7 @@ static func catalog(s,b,food):
 	var entries=[]
 	for id in CATALOG.available(s):
 		var units=Dispatch.available(s,id) if s.has("hands") and s.has("counter_goods") else s.stock[id]
-		entries.append([id,food[id],b.income(s,id),units>0])
+		entries.append([id,b.title(s,id) if b.has_method("title") else food[id],b.income(s,id),units>0])
 	for j in Specials.MENU.size():
 		if Specials.available(s,j):
 			entries.append([20+j,Specials.MENU[j][0],special_price(s,j),Specials.missing(s,j)<0])
