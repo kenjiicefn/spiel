@@ -110,12 +110,20 @@
    "head_sha": "d56a5c1947d6d434a2cb96d4f18b8e3f9ee5c008",
    "display_title": "Smartphone mit acht Apps, Handbuch ergänzt",
    "created_at": "2026-12-25T16:03:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.789",
+   "combined": true,
+   "file": {
+    "id": 17857973873,
+    "size_in_bytes": 114458230,
+    "expires_at": "2027-01-24T16:04:51Z",
+    "created_at": "2026-12-25T16:04:57Z"
+   }
   },
   {
    "id": 51810828656,
@@ -670,51 +678,7 @@
     "expires_at": "2027-01-24T15:30:28Z",
     "created_at": "2026-12-25T15:30:34Z"
    }
-  },
-  {
-   "id": 51807239678,
-   "run_number": 1172,
-   "head_branch": "team/interface",
-   "head_sha": "b84c182cdc8bfbd97f42b3f7edae90395953fd8a",
-   "display_title": "Logoauswahl auf der Ambiente-Seite",
-   "created_at": "2026-12-25T15:29:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.767",
-   "combined": true,
-   "file": {
-    "id": 17856941575,
-    "size_in_bytes": 112997864,
-    "expires_at": "2027-01-24T15:30:34Z",
-    "created_at": "2026-12-25T15:30:40Z"
-   }
-  },
-  {
-   "id": 51807239194,
-   "run_number": 1171,
-   "head_branch": "team/spielsystem",
-   "head_sha": "cd2228b815a93764fbdfdcfc1474357bb4f19add",
-   "display_title": "Logo für das Ladenschild als Auswahl",
-   "created_at": "2026-12-25T15:29:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.766",
-   "combined": true,
-   "file": {
-    "id": 17856597320,
-    "size_in_bytes": 112997872,
-    "expires_at": "2027-01-24T15:30:18Z",
-    "created_at": "2026-12-25T15:30:24Z"
-   }
   }
  ],
- "at": 1798214695450
+ "at": 1798214716486
 }
