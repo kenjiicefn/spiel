@@ -111,7 +111,9 @@ void vertex(){
  vec3 spot=MODEL_MATRIX[3].xyz;
  bool store=spot.z>22.5&&spot.z<34.6&&spot.x>6.&&spot.x<42.;
  masonry=!store&&extent.y>2.8&&max(extent.x,extent.z)>5.9&&min(extent.x,extent.z)>.7&&(abs(spot.z)>4.7||spot.x>12.2||spot.x<-6.2||spot.y>5.)?1.:0.;
- finish_id=round(INSTANCE_CUSTOM.r*4.);
+ // Blender fittings carry the finish in the vertex alpha: 0 guess, .1 metal, .2 enamel,
+ // .3 cloth, .4 wood, .5 stone, .6 plain, .8 lamp. Code shapes use the instance data.
+ finish_id=COLOR.a<.95?round(COLOR.a*10.):round(INSTANCE_CUSTOM.r*4.);
  if(UV2.x>1.5){
   vec3 dims=max(vec3(.0001),vec3(length(MODEL_MATRIX[0].xyz),length(MODEL_MATRIX[1].xyz),length(MODEL_MATRIX[2].xyz)));
   float r=min(.018,.19*min(dims.x,min(dims.y,dims.z)));
@@ -122,18 +124,19 @@ void vertex(){
  norm=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 }
 void fragment(){
+ bool lit=unlit||finish_id==8.;
  vec3 c=COLOR.rgb;
  vec3 n=abs(norm);
  vec2 uv=n.y>.65?p.xz:(n.z>.65?p.xy:p.zy);
- bool brick=p.y<4. && p.z<-4.81 && p.z>-5.2;
+ bool brick=p.y<4. && p.z<-4.81 && p.z>-5.2 && (finish_id==0.||finish_id==6.);
  bool floorboard=(p.y<.01||abs(p.y-4.6)<.008)&&p.x> -6.&&p.x<12.&&p.z<6.&&p.z> -5.;
- bool house=masonry>.5&&!unlit;
+ bool house=masonry>.5&&!lit;
  bool timber=!house && (finish_id==0.||finish_id==4.) && !brick && (finish_id==4.||floorboard||(c.r>c.b*1.48&&c.r<.84));
  // Planks share one hue (be8558, only darkened), mats and trims differ.
- bool laid=floorboard && !unlit && (n.y>.65||(floor_style>3&&p.y<0.)) && floor_style>0 && c.r>.5 && abs(c.r-c.b*2.159)<.05;
+ bool laid=floorboard && !lit && (n.y>.65||(floor_style>3&&p.y<0.)) && floor_style>0 && c.r>.5 && abs(c.r-c.b*2.159)<.05;
  vec4 cover=vec4(0.);
  // Underlay in the gaps between planks: dark joints for wood, hidden by tiles.
- bool gap=floorboard && !unlit && n.y>.65 && p.y<-.003 && p.y>-.01 && abs(c.r-c.b*2.159)<.05;
+ bool gap=floorboard && !lit && n.y>.65 && p.y<-.003 && p.y>-.01 && abs(c.r-c.b*2.159)<.05;
  if(gap && floor_style<4){c*=.22;laid=false;}
  if(laid && floor_style>2){
   cover=flooring(p.xz,floor_style);
@@ -146,11 +149,11 @@ void fragment(){
  if(venue>0 && p.x>=-6.15 && p.x<12.15 && p.z<6.24 && p.z>-5.15 && p.y>0.02 && p.y<4.76){
   bool green=!laid && c.g>c.r*1.3 && c.b>c.r && c.g<.43;
   if(green) c=(venue==1?vec3(.39,.18,.15):vec3(.09,.19,.32))*(.5+c.g*1.8);
-  if(timber&&!unlit) c*=venue==1?vec3(1.09,.84,.83):vec3(.77,.91,1.12);
+  if(timber&&!lit) c*=venue==1?vec3(1.09,.84,.83):vec3(.77,.91,1.12);
   if(brick) c=mix(c,vec3(dot(c,vec3(.6,.28,.12)))*(venue==1?vec3(1.49,1.32,1.08):vec3(.57,.69,.79)),.79);
  }
  // Plain wall areas above the wainscot on both side walls.
- bool plain=n.x>.65 && !unlit && p.y>1.07 && p.y<4.2 && p.z>-5. && p.z<6.1 && ((p.x>-6.12&&p.x<-5.8)||(p.x>11.7&&p.x<12.2));
+ bool plain=n.x>.65 && !lit && p.y>1.07 && p.y<4.2 && p.z>-5. && p.z<6.1 && ((p.x>-6.12&&p.x<-5.8)||(p.x>11.7&&p.x<12.2));
  if(plain && wall_paint.r>=0.) c=wall_paint;
  // Boards and frames on the wall keep a plain face.
  if(plain && paper_style>0 && (p.x<-5.9||p.x>0.)){
@@ -187,7 +190,7 @@ void fragment(){
  }
  if(brick)ao*=.79+.21*smoothstep(0.,.6,abs(p.y-2.36));
  float amount=timber?.43:(brick?.69:(p.z>6.&&!room?.39:.13));
- ALBEDO=unlit?vec3(0.):c*(1.+amount*height+.066*tex.b)*ao;
+ ALBEDO=lit?vec3(0.):c*(1.+amount*height+.066*tex.b)*ao;
  ROUGHNESS=metal?.23:(timber?.43+tex.r*.29:.71+tex.g*.2);
  METALLIC=metal?.64:0.;
  if(depot && p.y<.03) ROUGHNESS=.29+.13*tex.g;
@@ -220,8 +223,14 @@ void fragment(){
   SPECULAR=.41;
   ALBEDO*=1.+.085*(texture(surface,uv*7.).r-.5);
  }
+ if(finish_id==5.){
+  float vein=abs(hollow(p.xz*3.1+p.yy*2.+2.*hollow(p.zx*5.3+p.yy))-.5);
+  ALBEDO*=.93+.09*smoothstep(0.,.09,vein)+.05*tex.g;
+  ROUGHNESS=.3+.12*tex.g;
+  SPECULAR=.45;
+ }
  bool street=(p.z>6.3&&p.z<37.&&!room)||(p.x>12.3&&p.x<22.&&p.z>-19.5&&p.z<=6.3);
- if(wet>0. && street && !unlit && norm.y*norm.y>.5 && p.y<.25){
+ if(wet>0. && street && !lit && norm.y*norm.y>.5 && p.y<.25){
   // Water gathers in shallow hollows and mirrors the sky.
   float level=hollow(p.xz*vec2(.31,.52))*.72+hollow(p.zx*1.35+7.)*.23+hollow(p.xz*4.7)*.05;
   float pool=wet*smoothstep(.6,.66,level);
@@ -238,5 +247,5 @@ void fragment(){
   vec2 tilt=pool*ring*.2*normalize(away+.0001);
   NORMAL=normalize(mix(NORMAL,(VIEW_MATRIX*vec4(tilt.x,1.,tilt.y,0.)).xyz,pool));
  }
- EMISSION=unlit?c:vec3(0.);
+ EMISSION=lit?c:vec3(0.);
 }
