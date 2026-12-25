@@ -17,9 +17,54 @@
   },
   {
    "ref": "refs/heads/team/spielsystem"
+  },
+  {
+   "ref": "refs/heads/team/stadt"
   }
  ],
  "runs": [
+  {
+   "id": 51796654208,
+   "run_number": 1079,
+   "head_branch": "team/kern",
+   "head_sha": "ecff55eb4286b5c415f672cb3d0b11e2afc46e16",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T14:03:32Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51796648332,
+   "run_number": 1078,
+   "head_branch": "team/kern",
+   "head_sha": "ecff55eb4286b5c415f672cb3d0b11e2afc46e16",
+   "display_title": "Zeigehand im Figurenshader, Unterarm behält seine Länge",
+   "created_at": "2026-12-25T14:03:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51796635239,
+   "run_number": 1077,
+   "head_branch": "team/stadt",
+   "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
+   "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-25T14:03:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
   {
    "id": 51348598932,
    "run_number": 1076,
@@ -593,5 +638,5 @@
    }
   }
  ],
- "at": 1798181349620
+ "at": 1798207415785
 }
