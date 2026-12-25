@@ -1143,8 +1143,12 @@ func _process(dt):
 					a.position=dest
 					snap=true
 					break
-		a.sit(1. if seated else 0.)
 		a.walk(dt,0. if snap or height>.03 else 1.)
+		# The other player lowers into the seat instead of popping into it.
+		var settled=1. if seated else 0.
+		if seated and !fresh_avatar: settled=minf(1.,a.get_meta("settled",0.)+dt*2.)
+		a.set_meta("settled",settled)
+		a.sit(settled)
 		if !seated and height>.03:
 			a.rotation.x-=.09*sin(minf(1.,height)*PI*.7)
 	guests.update_dishes(state)
@@ -1167,6 +1171,9 @@ func _process(dt):
 		passers[i].position=Vector3(pose[0].x,0,pose[0].y)
 		passers[i].rotation.y=pose[1]
 		passers[i].walk(dt,1.)
+		if passers[i].has_method("shelter"):
+			passers[i].pose_hand(Vector4.ZERO)
+			passers[i].shelter(state,true,dt)
 
 
 const RUNS = [
@@ -1269,6 +1276,9 @@ func walk_market(dt):
 		var velocity=Vector2(rx*cs,-rz*sn)*.115
 		actor.rotation.y=atan2(velocity.x,velocity.y)
 		actor.walk(dt,velocity.length())
+		if actor.has_method("shelter"):
+			actor.pose_hand(Vector4.ZERO)
+			actor.shelter(state,true,dt)
 
 func deliver(station):
 	if job()[0] == station: send(12)

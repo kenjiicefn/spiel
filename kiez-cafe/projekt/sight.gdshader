@@ -1,12 +1,20 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform bool unlit;
+// 0 dry, 1 raining. Set by the weather, only affects ground under open sky.
+global uniform float wet;
 uniform sampler2D oak:filter_linear_mipmap_anisotropic,repeat_enable;
 uniform int venue;
 uniform sampler2D surface:filter_linear_mipmap_anisotropic,repeat_enable;
 varying vec3 p;
 varying vec3 norm;
 varying flat float finish_id;
+float hollow(vec2 q){
+ vec2 i=floor(q),f=fract(q);
+ f=f*f*(3.-2.*f);
+ vec4 h=fract(sin(vec4(dot(i,vec2(12.9,78.2)),dot(i+vec2(1.,0.),vec2(12.9,78.2)),dot(i+vec2(0.,1.),vec2(12.9,78.2)),dot(i+vec2(1.),vec2(12.9,78.2))))*43758.5);
+ return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
+}
 void vertex(){
  finish_id=round(INSTANCE_CUSTOM.r*4.);
  if(UV2.x>1.5){
@@ -85,6 +93,24 @@ void fragment(){
   ROUGHNESS=.415+.145*height;
   SPECULAR=.41;
   ALBEDO*=1.+.085*(texture(surface,uv*7.).r-.5);
+ }
+ bool street=(p.z>6.3&&p.z<37.&&!room)||(p.x>12.3&&p.x<22.&&p.z>-19.5&&p.z<=6.3);
+ if(wet>0. && street && !unlit && norm.y*norm.y>.5 && p.y<.25){
+  // Water gathers in shallow hollows and mirrors the sky.
+  float level=hollow(p.xz*vec2(.31,.52))*.72+hollow(p.zx*1.35+7.)*.23+hollow(p.xz*4.7)*.05;
+  float pool=wet*smoothstep(.6,.66,level);
+  vec2 cell=p.xz*3.1;
+  vec2 id=floor(cell);
+  float chance=fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453);
+  float age=fract(TIME*1.3+chance*7.);
+  vec2 away=fract(cell)-.5-.22*(vec2(chance,fract(chance*13.7))-.5);
+  float ring=sin((length(away)-age*.42)*62.)*exp(-abs(length(away)-age*.42)*26.)*(1.-age);
+  ALBEDO*=mix(1.,.62,wet);
+  ALBEDO=mix(ALBEDO,ALBEDO*.5+vec3(.02,.026,.03),pool);
+  ROUGHNESS=mix(mix(ROUGHNESS,.36,wet),.04,pool);
+  SPECULAR=mix(.5,.85,pool);
+  vec2 tilt=pool*ring*.2*normalize(away+.0001);
+  NORMAL=normalize(mix(NORMAL,(VIEW_MATRIX*vec4(tilt.x,1.,tilt.y,0.)).xyz,pool));
  }
  EMISSION=unlit?c:vec3(0.);
 }

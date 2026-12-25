@@ -11,6 +11,11 @@ uniform float seated;
 uniform float sink=0.;
 // Remaining step while a figure comes to a halt.
 uniform float settle=0.;
+// How far the pelvis has come down, the forward lean of the whole figure and
+// where idle hands rest while sitting. Negative and zero keep plain defaults.
+uniform float lowered=-1.;
+uniform float lean=0.;
+uniform vec3 rest_hand=vec3(0.);
 uniform float impatience;
 uniform vec4 reach;
 uniform bool grip_tool=false;
@@ -126,17 +131,47 @@ void vertex(){
   float angle=mix(mix(turn_a,turn_b,calf),toes?0.:pitch,foot)*free;
   NORMAL.zy=spin(angle)*NORMAL.zy;
  }
- float seat=seated*clamp((.88-local.y)/.415,0.,1.)*(1.-arm);
- VERTEX.y+=seat*.312;
- VERTEX.z+=seat*.365;
- VERTEX.z+=arm*seated*max(0.,1.26-local.y)*.86;
- VERTEX.y+=arm*seated*max(0.,1.26-local.y)*.53;
+ // Sitting down: step in front of the seat, lean, bend hips and knees, lower.
+ if(seated>.0005 && arm<.5 && local.y<1.){
+  bool small_leg=shoulder_height<1.28;
+  float hip_y=small_leg?.81:.86;
+  float knee_y=small_leg?.435:.47;
+  const float ankle_y=.085;
+  float down=lowered<0.?seated:lowered;
+  float go=side>0.?smoothstep(0.,.3,seated):smoothstep(.18,.5,seated);
+  // Floor contact in the frame of the leaning figure.
+  vec2 floor_point=vec2(.365*go,ankle_y+.312*down+.16*go*(1.-go));
+  vec2 hip=vec2(0.,hip_y);
+  float thigh=hip_y-knee_y,shin=knee_y-ankle_y;
+  vec2 line=spin(lean)*floor_point-hip;
+  float reach_leg=clamp(length(line),.2,thigh+shin-.0001);
+  line=normalize(line);
+  float along=(thigh*thigh-shin*shin+reach_leg*reach_leg)/(2.*reach_leg);
+  vec2 knee=along*line+sqrt(max(0.,thigh*thigh-along*along))*vec2(-line.y,line.x);
+  vec2 low=reach_leg*line-knee;
+  float turn_a=atan(knee.x,-knee.y),turn_b=atan(low.x,-low.y);
+  float at_hip=1.-smoothstep(hip_y-.11,hip_y+.1,local.y);
+  float at_knee=1.-smoothstep(knee_y-.075,knee_y+.075,local.y);
+  float at_foot=1.-smoothstep(.075,.135,local.y);
+  vec2 p=VERTEX.zy;
+  vec2 joint=vec2(0.,ankle_y);
+  p=joint+spin((lean-turn_b)*at_foot)*(p-joint);
+  joint=vec2(0.,knee_y);
+  p=joint+spin((turn_b-turn_a)*at_knee)*(p-joint);
+  p=hip+spin(turn_a*at_hip)*(p-hip);
+  VERTEX.zy=mix(VERTEX.zy,p,1.-arm);
+  NORMAL.zy=spin(turn_a*at_hip+(turn_b-turn_a)*at_knee+(lean-turn_b)*at_foot)*NORMAL.zy;
+ }
  // Bend the two arm segments around the elbow, preserving sleeve thickness.
- if (reach.w>0. && arm>.5 && (side>0. || two_hands)) {
+ bool active_hand=reach.w>0. && (side>0. || two_hands);
+ if (arm>.5 && (active_hand || seated>0.)) {
   float h=shoulder_height;
-  vec3 grip=vec3(reach.x*side,reach.yz);
   // Stop bending at the palm so fingers rotate as one piece.
   vec3 palm=h<1.28?vec3(.195,.784,.061):vec3(.224,.846,.106);
+  vec3 idle=rest_hand.y>0.?rest_hand:palm+vec3(0.,.53,.86)*max(0.,1.26-palm.y);
+  float busy=active_hand?reach.w:0.;
+  vec3 grip=mix(idle,reach.xyz,busy);
+  grip.x*=side;
   float t=clamp((h-local.y)/(h-palm.y),0.,1.);
   vec3 shoulder=vec3(.18*h,h,0.);
   palm.x*=side;
@@ -160,9 +195,9 @@ void vertex(){
   if(abs(along.x)>.995) lateral=vec3(0.,0.,1.);
   vec3 right=normalize(lateral-along*dot(lateral,along));
   mat3 frame=mat3(right,-along,cross(right,-along));
-  float weight=reach.w*smoothstep(0.,.16,t);
-  vec3 offset=(pointing>0. && arm>.99?fist(local,pointing,h<1.28,side,NORMAL):local)-rest;
-  if(grip_tool){
+  float weight=max(busy,seated)*smoothstep(0.,.16,t);
+  vec3 offset=(pointing>0. && active_hand && arm>.99?fist(local,pointing,h<1.28,side,NORMAL):local)-rest;
+  if(grip_tool && active_hand){
    // Fold fingertips around the inside of the handle.
    float curl=smoothstep(.018,.096,-offset.y);
    offset.x-=.056*curl;
