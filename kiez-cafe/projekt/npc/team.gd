@@ -1,5 +1,6 @@
 extends Node3D
 const Craft = preload("res://kern/crafts.gd")
+const Modell=preload("res://npc/modell.gd")
 const Human = preload("res://npc/person.gd")
 var staff = []
 var parcel = Node3D.new()
@@ -71,9 +72,7 @@ func _ready():
 		actor.build([8, 5, 10][i],12+i)
 		var h = 1.0 if i != 1 else 0.92
 		# Apron, straps and rivets are part of the imported uniform.
-		var apron=Craft.new(actor,true)
-		apron.box(Vector3(0,1.24*h,.19),Vector3(.144,.049,.008),"f8edd6")
-		apron.finish()
+		Modell.put(actor,"Namensschild",Vector3(0,1.24*h,.19))
 		var tag=Label3D.new()
 		tag.text=["MIKA","NOA","SAM"][i]
 		tag.font=preload("res://fonts/nunito.ttf")
@@ -95,28 +94,21 @@ func _ready():
 			row.append(pack)
 			preload("res://laden/interior.gd").stock(pack,i,j,bag)
 		packets.append(row)
-	var plaque = Craft.new(vip)
-	plaque.box(Vector3( - 0.4, 3.709, -4.442), Vector3(2.84, 0.041, 0.082), "efb661", Vector3.ZERO, true)
+	Modell.put(vip,"Lichtleiste",Vector3(-.4,3.709,-4.442))
 	for i in 4:
 		var n = Node3D.new()
 		add_child(n)
 		served.append(n)
 		n.position = Vector3(0.46 + i * 0.241, 1.056, - 0.92)
-		var c = Craft.new(n)
-		c.shape("tube", Vector3.ZERO, Vector3(0.21, 0.02, 0.21), "ffebca")
+		Modell.put(n,"Teller" if i<3 else "Toastteller",Vector3.ZERO,null if i<3 else Modell.bakery())
 		var props=preload("res://produkte/barista.gd").new(n)
 		if i<2: props.cup(Vector3(0,.01,0),true,i==1)
 		elif i==2: props.pastry(Vector3(0,.01,0),.15)
-		else:
-			for y in [.023,.061]:
-				props.casing(Vector3(0,y,0),Vector3(.148,.025,.134),.012,"bc6324",0.)
-				c.box(Vector3(0,y+.013,0),Vector3(.137,.003,.121),"efb866")
-			c.box(Vector3(0,.042,0),Vector3(.149,.012,.144),"ffbb38",Vector3(0,.16,0))
 		var bar = Node3D.new()
 		(self if i<2 else line).add_child(bar)
 		bars.append(bar)
 		bar.position = Vector3([-2.7, 0.15, 2.43, 3.09][i], 1.525, -4.033)
-		Craft.new(bar).box(Vector3.ZERO, Vector3(0.27, 0.006, 0.018), "ffbc5a", Vector3.ZERO, true)
+		Modell.put(bar,"Balken")
 
 func update(s, b, dt, w):
 	var offset=s.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]-Vector2(-.4,-1)
@@ -344,27 +336,12 @@ func setup_care():
 	jule.hide()
 	jule.fabric.set_shader_parameter("coat",Color("247b79"))
 	jule.add_child(vacuum)
-	var v=Craft.new(vacuum,true)
-	v.box(Vector3.ZERO,Vector3(.326,.068,.181),"123639")
-	v.box(Vector3(0,.01,.091),Vector3(.279,.015,.008),"8cdffe",Vector3.ZERO,true)
-	v.rod(Vector3.ZERO,Vector3(0,.95,-.29),.032,"adc0c1")
-	v.rod(Vector3(0,.74,-.226),Vector3(0,.951,-.29),.113,"185551")
-	v.rod(Vector3(0,.773,-.236),Vector3(0,.8,-.244),.117,"d5a25c")
-	v.rod(Vector3(0,.95,-.29),Vector3(0,1.02,-.39),.035,"162526")
-	for d in [-1,1]:
-		v.shape("tube",Vector3(.138*d,0,-.066),Vector3(.082,.036,.082),"1c2526",Vector3(0,0,PI/2))
-	v.finish()
+	Modell.put(vacuum,"Sauger")
 	cloth=preload("res://npc/blender/Lappen.scn").instantiate()
 	add_child(cloth)
 	cloth.hide()
 	jule.add_child(mop)
-	var c=Craft.new(mop,true)
-	c.rod(Vector3.ZERO,Vector3(0,1.22,-.27),.022,"c0c9ca")
-	c.rod(Vector3(0,1.06,-.236),Vector3(0,1.25,-.28),.032,"236663")
-	c.box(Vector3.ZERO,Vector3(.32,.046,.128),"357471")
-	for k in 18:
-		c.ball(Vector3(.018*k-.153,-.026,0),Vector3(.03,.038,.153),"e2eee8")
-	c.finish()
+	Modell.put(mop,"Wischmopp")
 
 func update_care(s,dt):
 	jule.visible=s.get("care",0)==1 and (!s.has("duty") or s.duty[3])
@@ -525,14 +502,7 @@ func security(s,dt):
 		add_child(guard)
 		guard.build(18)
 		guard.fabric.set_shader_parameter("coat",Color("273b52"))
-		var kit=Craft.new(guard,true)
-		kit.box(Vector3(.113,1.327,.166),Vector3(.073,.092,.014),"bf995d")
-		kit.box(Vector3(.113,1.33,.176),Vector3(.052,.064,.008),"19344a")
-		kit.box(Vector3(-.104,1.307,.17),Vector3(.076,.124,.036),"20252b")
-		for i in 5: kit.box(Vector3(-.104,1.28+.012*i,.19),Vector3(.055,.005,.006),"5c6062")
-		kit.rod(Vector3(-.126,1.35,.17),Vector3(-.126,1.45,.17),.01,"232324")
-		kit.ball(Vector3(-.084,1.351,.192),Vector3.ONE*.009,"91edaf",true)
-		kit.finish()
+		Modell.put(guard,"Wachmarke")
 	var entering=!guard.visible or !guard.has_meta("patrol")
 	guard.show()
 	var alert=s.time<s.get("safety_until",-1.)
