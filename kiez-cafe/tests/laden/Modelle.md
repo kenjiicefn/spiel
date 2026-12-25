@@ -7,3 +7,6 @@ Im Verzeichnis kiez-cafe/projekt ausführen.
     godot --headless -s ../tests/laden/modellimport.gd
 
 Der Import bündelt die Geometrie nach Material, erhält die lokale Ausrichtung und speichert eigenständige Godot-Szenen. Die Sichtweite ist auf 32 Meter begrenzt.
+
+## Hinterküche
+`kuechenwand.py` baut Pfannenwand und Vorratswand, `kuechenwand_import.gd` legt sie unter `laden/blender/` ab. Hängeschilder je Reihe nennen Teig, Backen, Kaltes und Grill nach den Geräten, die dort stehen. Ansicht: `kuechenwand.jpg`.

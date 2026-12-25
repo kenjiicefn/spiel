@@ -2,8 +2,7 @@ extends RefCounted
 
 const PRICE=320
 const CATALOG=preload("res://spielsystem/sortiment.gd")
-const FORM=preload("res://produkte/barista.gd")
-const CRAFT=preload("res://kern/crafts.gd")
+const Fit=preload("res://laden/einbau.gd")
 const GOLD="f0bf74"
 const CREAM="fff4da"
 var panels=[]
@@ -50,27 +49,17 @@ func build(city):
 		node.position=Vector3(-.4,2.88,-4.47)
 		node.visible=!tv
 		panels.append(node)
-		var a=CRAFT.new(node,true)
 		var frame=preload("res://laden/blender/MenueTV.scn") if tv else preload("res://laden/blender/MenueHolz.scn")
 		node.add_child(frame.instantiate())
-		if tv:
-			a.box(Vector3(0,0,.085),Vector3(4.46,1.46,.004),"102332",Vector3.ZERO,true)
-			a.ball(Vector3(2.16,-.774,.075),Vector3(.026,.013,.012),"76ffbd",true)
 		var accent="80ecd1" if tv else GOLD
-		# Three coffee beans and a horizontal rule separate branding from the rows.
-		for k in 3:
-			var p=Vector3(-2.086+k*.075,.53+.034*(k%2),.107)
-			a.shape("ball",p,Vector3(.067,.119,.021),accent,Vector3(0,0,-.52),true)
-			a.rod(p+Vector3(-.019,-.034,.012),p+Vector3(.019,.034,.012),.007,"2c352a")
+		Fit.put(node,"Menuekopf%d"%int(tv))
 		titles.append(label(node,Vector3(-1.82,.534,.108),.176,CREAM))
 		subtitles.append(label(node,Vector3(2.09,.53,.108),.087,accent,HORIZONTAL_ALIGNMENT_RIGHT))
-		a.box(Vector3(0,.37,.1),Vector3(4.2,.009,.009),accent,Vector3.ZERO,true)
 		var cols=4 if tv else 2
 		var cell=4.32/cols
 		var fields=[]
 		for col in cols:
 			var x=-2.16+col*cell
-			if col>0: a.box(Vector3(x,-.155,.1),Vector3(.008,.897,.005),"45615e")
 			for row in 5:
 				var y=.236-row*.198
 				var dot=label(node,Vector3(x+.043,y,.107),.075,accent)
@@ -83,7 +72,6 @@ func build(city):
 				icon.rotation.x=.83
 				fields.append([dot,product,price,icon])
 		rows.append(fields)
-		a.finish()
 
 const Specials=preload("res://spielsystem/winter.gd")
 const Dispatch=preload("res://kern/ausgabe.gd")
@@ -98,7 +86,7 @@ static func catalog(s,b,food):
 	var entries=[]
 	for id in CATALOG.available(s):
 		var units=Dispatch.available(s,id) if s.has("hands") and s.has("counter_goods") else s.stock[id]
-		entries.append([id,food[id],b.income(s,id),units>0])
+		entries.append([id,b.title(s,id) if b.has_method("title") else food[id],b.income(s,id),units>0])
 	for j in Specials.MENU.size():
 		if Specials.available(s,j):
 			entries.append([20+j,Specials.MENU[j][0],special_price(s,j),Specials.missing(s,j)<0])
@@ -154,38 +142,23 @@ func talent_board(city):
 	city.add_child(node)
 	node.position=Vector3(-5.747,2.1,-2.8)
 	node.rotation.y=PI/2
-	var a=CRAFT.new(node,true)
-	var form=FORM.new(node)
+	Fit.put(node,"Talenttafel")
 	var stats=preload("res://ausbau/progress.gd")
-	form.casing(Vector3.ZERO,Vector3(1.31,1.73,.064),.031,"ba8951",.76)
-	form.casing(Vector3(0,0,.033),Vector3(1.276,1.692,.036),.017,"15272b",.3)
-	form.casing(Vector3(0,0,.052),Vector3(1.205,1.608,.012),.005,"123932",.09)
-	for side in [-1,1]:
-		for y in [-.816,.816]:
-			var screw=Vector3(side*.615,y,.052)
-			a.shape("tube",screw,Vector3(.022,.007,.022),GOLD,Vector3(PI/2,0,0))
-			a.box(screw+Vector3.BACK*.004,Vector3(.014,.003,.001),"614826",Vector3(0,0,.6))
-		a.box(Vector3(.621*side,0,.053),Vector3(.004,1.4,.002),"87ffcc",Vector3.ZERO,true)
 	label(node,Vector3(-.53,.695,.065),.075,GOLD).text="T A L E N T E"
 	label(node,Vector3(.54,.693,.065),.045,CREAM,HORIZONTAL_ALIGNMENT_RIGHT).text="KIEZ    /    01"
 	level_text=label(node,Vector3(-.53,.566,.065),.056,CREAM)
-	a.box(Vector3(0,.485,.063),Vector3(1.06,.018,.004),"456059")
-	xp_bar=CRAFT.new(node).box(Vector3(0,.485,.067),Vector3(1,.018,.003),"74efba",Vector3.ZERO,true)
+	xp_bar=Fit.put(node,"XpBalken",Vector3(0,.485,.067))
 	for j in 4:
 		var y=.354-j*.183
 		label(node,Vector3(-.53,y,.066),.064,CREAM).text=stats.PATHS[j]
 		for k in 3:
 			var p=Vector3(.015+.119*k,y,.065)
-			a.shape("tube",p,Vector3(.081,.012,.081),"52716a",Vector3(PI/2,0,0))
 			var dot=label(node,p+Vector3.BACK*.01,.069,"87ffcc",HORIZONTAL_ALIGNMENT_CENTER)
 			dot.text="●"
 			talents.append(dot)
 		mastery_labels.append(label(node,Vector3(.536,y,.065),.051,GOLD,HORIZONTAL_ALIGNMENT_RIGHT))
-		a.box(Vector3(0,y-.089,.064),Vector3(1.06,.003,.002),"47645a")
 	suggestion=label(node,Vector3(-.53,-.431,.065),.052,"87ffcc")
-	form.casing(Vector3(0,-.651,.066),Vector3(1.07,.154,.021),.01,"26534c",.15)
 	label(node,Vector3(0,-.651,.082),.055,CREAM,HORIZONTAL_ALIGNMENT_CENTER).text="Klick  /  E     ·     Talente öffnen"
-	a.finish()
 
 func progress(s):
 	var stats=preload("res://ausbau/progress.gd")

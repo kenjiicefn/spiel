@@ -15,22 +15,22 @@ func run():
 	s.kiosk_tail=[3,1]
 	g.Lounge.ready(s,"099")
 	g._process(.01)
-	assert(s.extra[0][1].y==s.extra[1][1].y)
+	var kiosks=[]
+	for i in s.extra.size():
+		if s.extra[i][0]==g.Lounge.KIOSK: kiosks.append(i)
+	assert(kiosks.size()==2)
 	for i in 4:
 		var station=g.Lounge.active(s,i)
 		assert(g.city.allowed(g.Lounge.customer(station)))
 	for j in 52:
 		assert(g.city.allowed(Vector2(0,.35+j*.1)))
 	assert(g.city.pickup.mount.visible)
-	for index in 2:
+	for index in kiosks:
 		var model=g.build.extras[index].get_child(0)
-		var fitted=false
-		for mesh in model.get_children():
-			if mesh is MeshInstance3D and mesh.get_aabb().size.is_equal_approx(Vector3(.243,1.15,.12)):
-				var bounds=mesh.transform*mesh.get_aabb()
-				assert(bounds.end.y<.81 and absf(bounds.get_center().z)<.001)
-				fitted=true
-		assert(fitted)
+		# The Blender double terminal replaced the old procedural pedestal.
+		assert(model.has_node("Front/Order") and model.has_node("Back/Order"))
+		assert(model.get_child(0).scene_file_path.ends_with("DoppelTerminal.scn"))
+		assert(model.get_node("Front/Order").global_position.y==model.get_node("Back/Order").global_position.y)
 	if DisplayServer.get_name()!="headless":
 		for view in [
 			[Vector3(-1.43,1.31,2.77),Vector3(-1.63,1.15,3.83),"Rueckseite"],
@@ -41,13 +41,29 @@ func run():
 			g.cam.position=view[0]
 			g.cam.look_at(view[1])
 			await g.frame("Laden"+view[2])
-	s.extra[1][1]=Vector2(2,2)
+	s.extra[kiosks[1]][1]=Vector2(2,2)
 	g._process(.01)
-	assert(s.extra[1][1]==Vector2(2,2))
+	assert(s.extra[kiosks[1]][1]==Vector2(2,2))
 	assert(g.city.allowed(Vector2(8.45,-.22))==s.rear_kitchen)
 	if s.rear_kitchen: assert(!g.city.allowed(Vector2(-2.53,-5.64)))
 	for j in 16: assert(g.city.allowed(Vector2(5.78,.5-j*.1)))
 	for j in 30: assert(g.city.allowed(Vector2(11.25,-.1-j*.1)))
 	for site in s.sites: assert(g.city.allowed(site+Vector2(0,.86)))
+	var lift=g.city.winterbar
+	assert(lift.deck.get_child_count()>=2)
+	var w=s.winter
+	for lane in [1,2]:
+		w.orders[lane]=2
+		w.stage[lane]=1
+		w.due[lane]=s.time+1.5
+		w.lift=[[lane,2,w.due[lane],1]]
+		lift.refresh(s)
+		assert(is_equal_approx(lift.deck.position.y,1.09))
+		w.lift.clear()
+		lift.refresh(s)
+		assert(is_equal_approx(lift.deck.position.y,1.81))
+		w.stage[lane]=2
+		lift.refresh(s)
+		assert(is_equal_approx(lift.deck.position.y,1.09))
 	print("LADEN OK")
 	quit()

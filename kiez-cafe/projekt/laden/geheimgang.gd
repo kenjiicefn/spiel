@@ -1,45 +1,20 @@
 extends Node3D
 const X=-5.15
-const FRAME="243e3c"
-const GOLD="dcb473"
 var leaf=Node3D.new()
 var game
 var slide=0.
 var seal=Node3D.new()
-var bricks=preload("res://kern/crafts.gd").new(seal,true)
+const Fit=preload("res://laden/einbau.gd")
 
 func build(c):
 	game=c.get_parent()
 	c.add_child(self)
 	name="Kuechenpassage"
 	c.add_child(seal)
-	var Craft=preload("res://kern/crafts.gd")
-	bricks.finish()
-	Craft.new(seal).box(Vector3(X,1.36,-5),Vector3(1.7,2.72,.18),"9c8270")
+	Fit.put(seal,"Ziegelluecke",Vector3.ZERO,0.,true)
 	add_child(leaf)
-	var a=Craft.new(leaf,true)
-	var metal=preload("res://produkte/barista.gd").new(leaf)
-	metal.casing(Vector3(0,1.29,0),Vector3(1.53,2.58,.075),.024,FRAME,.23)
-	for d in [-1,1]:
-		a.box(Vector3(0,1.29,d*.039),Vector3(1.43,2.48,.008),"40635b")
-		a.box(Vector3(0,.15,d*.046),Vector3(1.43,.2,.012),"9ba8a6")
-		a.box(Vector3(-.54,1.13,d*.061),Vector3(.06,.32,.022),"322a24")
-		a.rod(Vector3(-.54,.99,d*.079),Vector3(-.54,1.27,d*.079),.017,GOLD)
-	a.finish()
-	a=Craft.new(self,true)
-	for d in [-1,1]:
-		a.box(Vector3(X+d*.753,1.3,-4.95),Vector3(.069,2.6,.24),FRAME)
-	a.box(Vector3(X,2.62,-4.94),Vector3(1.56,.116,.22),FRAME)
-	a.box(Vector3(X,2.56,-4.94),Vector3(1.41,.016,.046),"ffedc5",Vector3.ZERO,true)
-	# Kitchen-side casing surrounds the pocket without intersecting the sliding leaf.
-	for side in [-1,1]:
-		a.box(Vector3(X+side*.764,1.31,-5.345),Vector3(.09,2.62,.105),FRAME)
-		a.box(Vector3(X+side*.764,1.31,-5.401),Vector3(.012,2.61,.009),GOLD)
-	a.box(Vector3(X,3.3,-5.32),Vector3(1.69,1.4,.075),FRAME)
-	a.box(Vector3(X,2.625,-5.36),Vector3(1.68,.105,.1),FRAME)
-	a.box(Vector3(X,2.592,-5.414),Vector3(1.49,.018,.012),GOLD)
-	a.box(Vector3(X,.004,-5.04),Vector3(1.45,.012,.26),"a7aaa2")
-	a.finish()
+	Fit.put(leaf,"Passagentuer")
+	Fit.put(self,"Passagenrahmen")
 	refresh(game.state)
 
 func refresh(s):
