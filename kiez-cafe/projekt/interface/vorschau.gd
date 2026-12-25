@@ -1,5 +1,4 @@
 extends RefCounted
-const Craft=preload("res://kern/crafts.gd")
 
 # One render per card. The preview has its own world and never accepts input.
 static func draw(ui,model,x,y,w,h,focus,span,angle=.32,tilt=.42):

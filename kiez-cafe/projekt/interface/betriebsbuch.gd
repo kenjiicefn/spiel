@@ -11,7 +11,7 @@ static func page(ui):
 	ui.tab("Kassenbuch",1100,145,242,46,"finance")
 	ui.box(94,247,397,460,ui.INK)
 	var avg="–" if !s.ratings else "%.1f"%(float(s.stars_total)/s.ratings)
-	ui.txt("Ruf   %s / 5    ·    %d Stimmen"%[avg,s.ratings],114,258,358,37,19,ui.GOLD)
+	ui.txt("Ruf   %s / 5    ·    %d %s"%[avg,s.ratings,"Stimme" if s.ratings==1 else "Stimmen"],114,258,358,37,19,ui.GOLD)
 	ui.txt("Heute   %d gegangen   ·   %d Beschwerden"%[s.lost_today,s.complaints],114,298,361,34,16,ui.PAPER)
 	ui.txt("Kredit   %d / 500 €   ·   3 %% am Tag"%s.debt,114,340,355,30,17,ui.PAPER)
 	for i in 2:

@@ -6,7 +6,7 @@ var choice = -1
 var academy=false
 const B = preload("res://spielsystem/betrieb.gd")
 const F = preload("res://fonts/nunito.ttf")
-const SERIF=preload("res://fonts/serif.ttf")
+const TITLE=preload("res://fonts/fredoka.ttf")
 const INK = "122c29"
 const SOFT = "52655f"
 const BG = "f3edde"
@@ -100,7 +100,7 @@ func box(x, y, w, h, c, r = 14):
 func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 	var a = Label.new()
 	a.text = t
-	a.add_theme_font_override("font", SERIF if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
+	a.add_theme_font_override("font", TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
 	a.add_theme_font_size_override("font_size", sz)
 	a.add_theme_color_override("font_color", Color(c))
 	a.horizontal_alignment = align
@@ -111,7 +111,7 @@ func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 	var a = Button.new()
 	a.text = t
-	a.add_theme_font_override("font", SERIF if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
+	a.add_theme_font_override("font", TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
 	a.add_theme_font_size_override("font_size", sz)
 	var light = color in ["ffffff","e1efea","f1f5f4","e4f0e9","edf1ef",GOLD, MINT, BG, PAPER, "e2ebe3", "ede6d7"]
 	for k in ["normal", "pressed", "hover", "disabled"]:
@@ -150,10 +150,13 @@ var card_page=0
 func open(name):
 	academy=false
 	if name=="table_menu": table_menu.index=0
-	g.note.position=Vector2(350,764 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 716)
-	g.note.size=Vector2(740,40 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 58)
-	g.note.add_theme_font_size_override("font_size",17 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 20)
-	if name=="home": recipe_page=0
+	# Menus end at y=760, their messages sit below and never cover a button.
+	g.note.position=Vector2(350,766 if name!="" else 716)
+	g.note.size=Vector2(740,38 if name!="" else 58)
+	g.note.add_theme_font_size_override("font_size",17 if name!="" else 20)
+	if name=="home":
+		recipe_page=0
+		phone.seen.clear()
 	if name=="figur":
 		figur=preload("res://interface/figur.gd").new()
 		figur.load_profile()
@@ -175,18 +178,23 @@ func key():
 		return str([P.xp(s),s.skills,s.permits,s.mastery,s.get("academy",[]),g.can_manage(4)])
 	if g.page=="teamroom":
 		return str([s.money>0,s.get("vault",0),s.get("vault_log",[]),s.get("guard_log",[]),s.get("cctv",[]),g.can_manage(1)])
+	if g.page=="phone": return phone.key(g)
 	if g.page=="technik":
 		return str([s.money,s.get("cctv",[]),s.get("exit_scan",false),s.get("scan_count",0),g.can_manage(1),tech.permitted(g)])
 	# Keep Blender previews and focused buttons alive while unrelated NPC timers run.
 	if g.page=="winter" and winter_tab==3 and work.stock_list in [2,3]:
 		return str([s.money,s.day,s.winter.fit,s.get("fruit_lots",{}),s.get("fruit_losses",[]),s.get("fruit",[]),s.get("fruit_menu",{}),g.can_manage(1),preload("res://spielsystem/winter.gd").capacity(s)])
-	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today])
+	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today,district.live(g)])
 	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[]),s.get("guard_shift",0),s.get("guard_active",false),s.get("guard_log",[])])
+	if g.page=="ereignis" and s.has("event"): return str([s.day,s.event,s.event_log,s.event_next,s.money,g.can_manage(1)])
+	if g.page=="erfolge": return str([s.get("awards",{}),s.sold,s.day,s.cleared,s.money])
+	if g.page=="abgaben" and s.has("tax_base"): return str([s.day,s.tax_base,s.insured,g.can_manage(1)])
+	if g.page=="hausrezept" and s.has("blend"): return str([s.blend,s.blend_name,s.blend_stats,s.pricing,g.can_manage(4)])
 	if g.page=="wartung":
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
 		return str([s.day,s.minute>=1200,s.money,s.roster,s.duty,s.crew,s.care,s.sick,s.leave_until,s.contracts,s.strain,s.stars,s.morale])
-	return str([s.get("fruit",[]),s.get("fruit_menu",{}),s.get("fixtures",{}),s.get("cctv",[]),s.get("extra",[]),s.get("vault",0),s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.get("logo",0),s.get("paper",0),s.get("wall",0),s.get("floor",0),s.get("fruit",[]),s.get("fruit_menu",{}),s.get("fixtures",{}),s.get("cctv",[]),s.get("extra",[]),s.get("vault",0),s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var district=preload("res://interface/kiez.gd").new()
 var recipe_page=0
 func turn_recipes():
@@ -203,6 +211,7 @@ func winter_select(i,r):
 
 var selected_machine=0
 var site_message=""
+var phone=preload("res://interface/telefon.gd").new()
 func s_management(): return g.state.has("network")
 var handbook=preload("res://interface/handbuch.gd").new()
 func help_back():
@@ -229,6 +238,9 @@ func refresh():
 		return
 	if name=="technik":
 		tech.page(self)
+		return
+	if name=="phone":
+		phone.page(self)
 		return
 	if name=="terminalbons":
 		if !tech.permitted(g):
@@ -259,6 +271,22 @@ func refresh():
 	if name=="stamm" and g.biz.has_method("guest_card"):
 		shell("desk")
 		regulars()
+		return
+	if name=="ereignis" and g.state.has("event"):
+		shell("desk")
+		preload("res://interface/ereignis.gd").page(self)
+		return
+	if name=="erfolge" and g.biz.M.get_script_constant_map().has("Awards"):
+		shell("desk")
+		preload("res://interface/erfolge.gd").page(self)
+		return
+	if name=="abgaben" and g.state.has("tax_base"):
+		shell("finance")
+		preload("res://interface/abgaben.gd").page(self)
+		return
+	if name=="hausrezept" and g.state.has("blend"):
+		shell("recipes")
+		preload("res://interface/hausrezept.gd").page(self)
 		return
 	if name=="karriere":
 		shell("desk")
@@ -383,7 +411,10 @@ func front(name):
 		"pause":
 			txt(("Code   ·   "+g.room_code if g.get("room_code") else "Koop läuft weiter") if g.online else "Spiel pausiert", 94, 235, 425, 35, 20, MINT)
 			btn("Weiter", 92, 297, 428, 52, g.resume, GOLD)
-			tab("Cafébüro", 92, 361, 428, 52, "desktop", dark)
+			if !g.lesson.active and phone.available(g.state):
+				tab("Cafébüro", 92, 361, 206, 52, "desktop", dark)
+				btn("Handy   ·   H",308,361,212,52,phone.toggle.bind(g),dark)
+			else: tab("Cafébüro", 92, 361, 428, 52, "desktop", dark)
 			if g.lesson.active: btn("Übung überspringen",92,425,428,52,g.lesson.finish.bind(g),dark)
 			else: tab("Stadtplan & Nebenaufträge", 92, 425, 428, 52, "journal", dark)
 			btn("Zurück hinter die Theke", 92, 489, 428, 52, g.reset_position, dark)
@@ -695,9 +726,10 @@ func step(dt):
 	if g.page in ["atelier","terminal"] and is_instance_valid(display_model):
 		display_model.rotation.y=.35+.55*sin(g.tick*.62)
 	refresh_timer -= dt
+	if g.page=="phone": phone.tick(g)
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["phone","hausrezept","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -741,6 +773,8 @@ func _draw():
 	tag(48, 31, 244, 41, text, PAPER, clampi(int(410.0/maxi(1,text.length())),13,25))
 	tag(48, 75, 324, 33, info, col, 17)
 	if s.open and wait<=0: tag(299, 35, 89, 34, "%d €" % g.offer(), GOLD, 21)
+	preload("res://interface/ereignis.gd").hud(self)
+	if !g.lesson.active and phone.available(s): phone.hud(self)
 	var x = size.x - 364
 	draw_style_box(style("233a31f5", 8), Rect2(x, 23, 338, 108))
 	tag(x + 18, 31, 140, 38, "%d €" % s.money, GOLD, 24)
@@ -800,17 +834,101 @@ func decor():
 	entry.add_theme_color_override("caret_color", Color(INK))
 	entry.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	entry.text_submitted.connect(g.rename_shop)
-	place(entry, 118, 271, 506, 55)
+	place(entry, 118, 271, 423 if s.has("logo") else 506, 55)
+	if s.has("logo"): emblems(s)
 	btn("Name ändern" if g.can_manage(4) else "Baurecht fehlt", 647, 271, 216, 55, func(): g.rename_shop(entry.text), GREEN, 18, !g.can_manage(4))
 	btn("Tageslicht" if s.evening else "Abendlicht", 893, 271, 194, 55, g.send.bind(44), INK)
 	btn("Lichter montiert" if s.strings else "Lichter  ·  24 €", 1106, 271, 215, 55, g.send.bind(45), GOLD, 18, s.strings or s.money < 24)
 	var palette = [["244b43", "a46c41", "ac5c38"], ["6c312b", "bd744e", "e3c9a8"], ["1c354e", "81644d", "627386"]]
+	var compact=s.has("wall")
 	for i in 3:
 		var x = 94 + i * 424
-		box(x, 378, 404, 316, PAPER)
-		for j in 3: box(x + 24 + 122 * j, 402, 110, 112, palette[i][j], 14)
-		txt(["Kiezklassiker", "Terrakotta", "Hafenblau"][i], x + 26, 536, 345, 44, 25)
-		btn("Ausgewählt" if s.theme == i else "Übernehmen", x + 24, 611, 357, 55, g.send.bind(41 + i), MINT if s.theme == i else GREEN)
+		box(x, 362 if compact else 378, 404, 84 if compact else 316, PAPER)
+		var name=["Kiezklassiker", "Terrakotta", "Hafenblau"][i]
+		if compact:
+			for j in 3: box(x + 18 + 30 * j, 374, 26, 60, palette[i][j], 7)
+			txt(name, x + 122, 366, 270, 32, 20)
+			btn("Ausgewählt" if s.theme == i else "Übernehmen", x + 122, 401, 264, 37, g.send.bind(41 + i), MINT if s.theme == i else GREEN, 17, !g.can_manage(4))
+		else:
+			for j in 3: box(x + 24 + 122 * j, 402, 110, 112, palette[i][j], 14)
+			txt(name, x + 26, 536, 345, 44, 25)
+			btn("Ausgewählt" if s.theme == i else "Übernehmen", x + 24, 611, 357, 55, g.send.bind(41 + i), MINT if s.theme == i else GREEN)
+	if !compact: return
+	var style_rules=g.biz.M.get_script_constant_map().Style
+	swatches("Wandfarbe",style_rules.WALLS,s.wall,style_rules.ORDER,style_rules.WALL_PRICE,453,palette[s.theme][0])
+	swatches("Boden",style_rules.FLOORS,s.floor,style_rules.ORDER+10,style_rules.FLOOR_PRICE,567 if !s.has("paper") else 646,"")
+	if s.has("paper"): papers(s,style_rules,561)
+
+# Emblem next to the name on the shop front, click steps through the motifs.
+func emblems(s):
+	var rules=g.biz.M.get_script_constant_map().Style
+	var next=(s.logo+1)%rules.LOGOS.size()
+	var b=btn("" if s.logo else "Logo",553,271,71,55,g.send.bind(rules.ORDER+20+next),GOLD if !s.logo else INK,16,!g.can_manage(4))
+	b.tooltip_text="Logo über dem Eingang   ·   "+rules.LOGOS[s.logo]
+	if s.logo and ResourceLoader.exists("res://laden/blender/zeichen.res"):
+		var icon=TextureRect.new()
+		var cut=AtlasTexture.new()
+		cut.atlas=load("res://laden/blender/zeichen.res")
+		cut.region=Rect2(96*(s.logo-1),0,96,96)
+		icon.texture=cut
+		icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		place(icon,564,274,49,49)
+
+# One row of materials. The current one is marked, others show their price.
+# Wallpaper keeps the wall colour, so it is a plain choice of motifs.
+func papers(s,rules,y):
+	box(94,y,1252,78,PAPER)
+	txt("Tapete",116,y+8,150,32,20)
+	txt("%d €"%rules.PAPER_PRICE,116,y+40,150,28,17,SOFT)
+	for k in rules.PAPERS.size():
+		var price=rules.PAPER_PRICE if k else 0
+		var active=s.paper==k
+		var b=btn("",270+k*266,y+11,256,56,g.send.bind(rules.ORDER+rules.PAPER+k),MINT if active else "e2ebe3",17,active or !g.can_manage(4) or s.money<price)
+		if active: b.add_theme_stylebox_override("disabled",style(MINT,8))
+		var art=Control.new()
+		art.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		art.draw.connect(motif.bind(art,k))
+		place(art,278+k*266,y+18,42,42)
+		txt(rules.PAPERS[k]+("   ✓" if active else ""),332+k*266,y+11,190,56,17)
+
+func motif(art,k):
+	art.draw_rect(Rect2(0,0,42,42),Color("7d9a84"))
+	var light=Color("b4c9b6")
+	var dark=Color("4d6655")
+	if k==1:
+		for i in 3:
+			art.draw_rect(Rect2(3+i*14,0,8,42),light)
+			art.draw_line(Vector2(1+i*14,0),Vector2(1+i*14,42),dark)
+	elif k==2:
+		for i in 4:
+			art.draw_line(Vector2(i*14,0),Vector2(0,i*14),dark)
+			art.draw_line(Vector2(42-i*14,0),Vector2(42,i*14),dark)
+			art.draw_line(Vector2(i*14,42),Vector2(42,i*14),dark)
+			art.draw_line(Vector2(42-i*14,42),Vector2(0,i*14),dark)
+		for i in 9: art.draw_circle(Vector2(7+i%3*14,7+int(i/3)*14),2.4,light)
+	elif k==3:
+		art.draw_line(Vector2(21,42),Vector2(21,2),dark,1.4)
+		for i in 6:
+			var side=1 if i%2 else -1
+			var at=Vector2(21,37-i*6)
+			art.draw_colored_polygon(PackedVector2Array([at,at+Vector2(side*6,-8),at+Vector2(side*15,-7),at+Vector2(side*9,-1)]),light)
+
+func swatches(title,entries,current,first,price,y,own):
+	box(94,y,1252,102,PAPER)
+	txt(title,116,y+10,150,34,20)
+	txt("%d €"%price,116,y+46,150,30,17,SOFT)
+	var w=1066./entries.size()
+	for k in entries.size():
+		var x=270+k*w
+		var tone=entries[k][1] if entries[k][1]!="" else own
+		var b=btn("",x,y+10,w-10,54,g.send.bind(first+k),tone,16,k==current or !g.can_manage(4) or g.state.money<price)
+		b.tooltip_text=entries[k][0]
+		var face=style(tone,8)
+		b.add_theme_stylebox_override("disabled",face)
+		if k==current:
+			txt("✓",x,y+10,w-10,54,24,PAPER if Color(tone).get_luminance()<.45 else INK,1)
+		txt(entries[k][0],x-4,y+66,w-2,30,15,INK if k==current else SOFT,1)
 
 func choose_skill(id):
 	choice = id if choice != id else -1
@@ -922,7 +1040,7 @@ func projects():
 		var off=!g.can_manage(4) or s.permits[i] or s.day<plan[2] or s.money<plan[3] or P.points(s)<1
 		btn("Aktiv" if s.permits[i] else "Tag %d   ·   1 Punkt + %d €"%[plan[2],plan[3]],x+24,y+145,356,49,g.send.bind(72+i),GREEN,18,off)
 func layout():
-	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert Tische, Pflanzen, Tafel, Regal und Zusatzmöbel ein.")
+	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert ein. Sessel und Lesetische bleiben im Salon.")
 	tab("Wohnstudio",1105,148,235,45,"atelier",GOLD)
 	var extended=g.city.has_method("sync_fixed") and g.build.has_method("fixed_span")
 	for j in (11 if extended else 4):
@@ -935,6 +1053,13 @@ func layout():
 		txt(["Gastraum","Anbau","Terrasse"][int(j/4)]+"   ·   Tisch %02d"%(j+1),x+14,y+3,270,38,19)
 		btn("Gesperrt" if !open else ("Belegt" if taken else ("Aus Inventar nehmen" if g.state.get("fixtures",{}).has(20000+id) else "Versetzen")),x+14,y+44,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.can_manage(8))
 	if !extended: return
+	if g.build.has_method("in_salon"):
+		var ready=g.city.wing.salon.room.visible
+		box(1039,471,300,101,PAPER)
+		txt("Lesesalon   ·   "+("Möbel" if ready else "geschlossen"),1053,474,270,38,19)
+		for k in 6:
+			var id=g.build.SALON+k
+			btn(["S1","S2","S3","S4","T1","T2"][k],1053+46*k,515,42,43,g.build.begin.bind(g,id),GREEN,16,!ready or g.build.occupied(g.state,id) or !g.can_manage(8))
 	var stored=g.state.get("fixtures",{}).get(13,[true])[0]==null
 	for i in 3:
 		var x=94+420*i
@@ -1021,8 +1146,11 @@ func depot():
 		var x=94+423*j
 		box(x,435,404,264,PAPER)
 		txt(["Donut-Set","Backtag","Großküche"][j],x+22,449,355,40,25)
+		var line=0
 		for k in 4:
-			txt("%s   × %d"%[B.ING[k],Shop.BUNDLES[j][k]],x+24,495+k*31,355,31,18,SOFT)
+			if Shop.BUNDLES[j][k]==0: continue
+			txt("%s   × %d"%[B.ING[k],Shop.BUNDLES[j][k]],x+24,495+line*31,355,31,18,SOFT)
+			line+=1
 		var fits=g.biz.fits(g.state,Shop.BUNDLES[j])
 		btn("Kaufen   ·   %d €"%Shop.COSTS[j] if fits else "Zu wenig Lagerplatz",x+23,631,357,50,cook.bind(88+j),GREEN,18,!fits or g.state.money<Shop.COSTS[j])
 
@@ -1064,13 +1192,8 @@ func showroom(id,meal=false):
 	env.ambient_light_color=Color("fff3dc")
 	env.ambient_light_energy=.55
 	camera.environment=env
-	var base=MeshInstance3D.new()
-	base.mesh=SphereMesh.new()
+	var base=preload("res://interface/modell.gd").put(vp,"Podest")
 	base.scale=Vector3(.68*height,.024,.37*height)
-	var mat=StandardMaterial3D.new()
-	mat.albedo_color=Color("b1a58d")
-	base.material_override=mat
-	vp.add_child(base)
 
 func backdrop():
 	var grad=Gradient.new()
@@ -1292,7 +1415,7 @@ func till():
 	card_page=clampi(card_page,0,pages-1)
 	box(65,62,1310,686,"503627",12)
 	box(76,73,1288,664,BG,8)
-	txt("Kasse A" if !s.get("express",[]).is_empty() else "An der Theke",112,94,550,58,36).add_theme_font_override("font",SERIF)
+	txt("Kasse A" if !s.get("express",[]).is_empty() else "An der Theke",112,94,550,58,36).add_theme_font_override("font",TITLE)
 	txt("Vorrat je Sorte",114,151,430,33,18,SOFT)
 	if pages>1:
 		btn("‹",622,109,55,48,turn_card.bind(-1),INK,24,card_page==0)
@@ -1393,10 +1516,12 @@ func counter_page(name):
 				lines[4]="Ausgaben inkl. Betrieb    −%d €"%r[2]
 				lines.append("Gegangen %d · Beschwerden %d · Kulanz %d € · Verderb %d"%[detail[0],detail[1],detail[2],detail[7]])
 				lines.append("Miete %d · Strom %d · Wasser %d · Zins %d · Tilgung %d · Projekte +%d €"%[detail[3],detail[4],detail[5],detail[6],s.get("last_instalment",0),detail[8]])
+			if s.get("duties",[0,0])!=[0,0]: lines.append("Wochensteuer %d € · Versicherung %d €"%s.duties)
+			if s.get("blend_bill",0): lines[4]+="   ·   Sirup und Pflanzendrinks %d €"%s.blend_bill
 			var ad=s.get("ad_result",[])
 			if ad.size()==5 and (ad[2] or ad[4]):
 				lines.append("Werbung · %d Gäste · %d Käufe · Kosten %d € · Netto %+d € · Anfahrt %d €"%[ad[0],ad[1],ad[2],ad[3]-ad[2],ad[4]])
-			for i in lines.size(): txt(lines[i],380,202+i*27,680,27,21 if i==6 else 16,GREEN if i==6 else INK)
+			for i in lines.size(): txt(lines[i],380,202+i*minf(27.,274./lines.size()),680,27,21 if i==6 else 16,GREEN if i==6 else INK)
 			var rater=s.get("last_reviews",[0])
 			box(378,481,680,113,INK,7)
 			if !rater[0]:

@@ -1,4 +1,5 @@
 extends RefCounted
+const Modell=preload("res://interface/modell.gd")
 
 # A profile belongs to this player, independent of the host's café save.
 const PATH="user://figur.cfg"
@@ -79,35 +80,12 @@ func make_model():
 	return avatar
 
 func accessories(avatar,shape_id):
-	var a=preload("res://kern/crafts.gd").new(avatar,true)
 	var small=shape_id%2==1
 	var eye_height=1.498 if small else 1.64
-	var front=.119 if small else .139
-	for side in [-1,1]:
-		if values[6]>0 and shape_id%4!=0:
-			var metal=["","d9b685","283332","87452f"][values[6]]
-			var center=Vector3(side*.034,eye_height,front)
-			for j in 28:
-				var p=TAU*j/28
-				var q=TAU*(j+1)/28
-				var source=Vector3(cos(p)*.027,sin(p)*.023,0)
-				var dest=Vector3(cos(q)*.027,sin(q)*.023,0)
-				a.rod(center+source,center+dest,.0036,metal)
-			var hinge=center+Vector3(side*.027,.004,0)
-			a.ball(hinge,Vector3(.007,.006,.007),metal)
-			a.rod(hinge,Vector3(.09*side,eye_height,.028),.0037,metal)
-			a.rod(center-Vector3(side*.027,0,0),Vector3(0,eye_height+.004,front+.002),.0035,metal)
-		if values[7]>0:
-			var ear=Vector3(side*.085,eye_height-.028,.036)
-			a.ball(ear,Vector3.ONE*.012,"dbab63")
-			if values[7]==1: a.ball(ear+Vector3(0,-.007,.004),Vector3.ONE*.016,"f7edd1")
-			else:
-				var metal="dbab63" if values[7]==2 else "c1c5c6"
-				for i in 20:
-					var p=TAU*i/20
-					var q=TAU*(i+1)/20
-					a.rod(ear+Vector3(cos(p),sin(p)-1.,0)*.016,ear+Vector3(cos(q),sin(q)-1.,0)*.016,.0032,metal)
-	a.finish()
+	if values[6]>0 and shape_id%4!=0:
+		Modell.put(avatar,"Brille%d%d"%[int(small),values[6]],Vector3(0,eye_height,.119 if small else .139))
+	if values[7]>0:
+		for side in [-1,1]: Modell.put(avatar,"Ohrschmuck%d"%values[7],Vector3(side*.085,eye_height-.028,.036))
 
 func rotate(event):
 	if event is InputEventMouseMotion and event.button_mask&MOUSE_BUTTON_MASK_LEFT and is_instance_valid(model):

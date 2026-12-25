@@ -4,13 +4,13 @@ extends RefCounted
 const GROUPS=["Heute","Einkauf","Personal","Speisekarte","Ausbau","Einrichtung","Finanzen","Stadt"]
 const ICONS=[0,1,2,4,5,10,3,11]
 const PAGES=[
-	[["desktop","Übersicht","start büro home"],["desk","Schicht","öffnen schließen bonus bestand"],["karriere","Karriere","level erfahrung"],["board","Talente","punkte tafel freischalten"],["stamm","Stammgäste","kunden treue"]],
+	[["desktop","Übersicht","start büro home"],["desk","Schicht","öffnen schließen bonus bestand"],["karriere","Karriere","level erfahrung"],["board","Talente","punkte tafel freischalten"],["stamm","Stammgäste","kunden treue"],["ereignis","Ereignisse","stromausfall kontrolle hochzeit straßenfest blog lieferengpass nachrichten"],["erfolge","Erfolge","meilensteine achievements ziele"]],
 	[["buy","Bestellung","lieferung warenkorb pakete lieferant"],["w3","Vorräte","milch bohnen käse teig lager express matcha hafer mandel beeren obst apfel birnen orangen fruchtbeilage obstkarte beilagen"]],
 	[["team","Stammteam","mitarbeiter einstellen pause"],["w0","Bewerbungen","mitarbeiter einstellen qualifikation"],["schichten","Dienstplan","schichtplan urlaub lohn krank"],["security","Wachdienst","sicherheit alex diebstahl"],["technik","Kameras & Scanner","sicherheit alarm technik überwachung"],["rechte","Zugriffsrechte","koop multiplayer rollen"]],
-	[["w1","Spezialitäten","rezepte getränke matcha latte kuchen"],["recipes","Backwaren","patisserie rezepte ofen"],["w4","Kassen","kassieren bedienen"]],
+	[["w1","Spezialitäten","rezepte getränke matcha latte kuchen"],["hausrezept","Eigene Rezepte","kaffee röstung aroma latte espresso hafer rezeptname"],["recipes","Backwaren","patisserie rezepte ofen"],["w4","Kassen","kassieren bedienen"]],
 	[["expand","Café","upgrade kontaktgrill terrasse fernseher tv"],["w2","Geräte & Räume","kühlschrank kassen lagerhalle lesesalon"],["machines","Maschinen","putzen besen geräte"],["estate","Gebäude","immobilien"],["projects","Projekte","regallager galerie"],["bath","Bad","wc toilette spiegel"],["wartung","Wartung","reparatur verschleiß"]],
 	[["decor","Ambiente","farben name licht"],["atelier","Wohnstudio","deko möbel kaufen"],["layout","Möbel stellen","tisch theke regal verschieben inventar"]],
-	[["finance","Kassenbuch","preise bilanz umsatz ausgaben"],["leitung","Betriebsleitung","kredit lieferant schulden"]],
+	[["finance","Kassenbuch","preise bilanz umsatz ausgaben"],["leitung","Betriebsleitung","kredit lieferant schulden"],["abgaben","Steuer & Versicherung","wochensteuer schutz wasserschaden"]],
 	[["journal","Stadtplan","wege markt aufträge routen"],["viertel","Anfahrt & Werbung","bus parkplätze reichweite social media"]]
 ]
 const NIGHT="132f33"
@@ -59,7 +59,9 @@ func icon(u,i,x,y,color):
 
 func shell(u,page):
 	var g=u.g
-	var active=group(current)
+	# Pages without an own tab light up the area they belong to.
+	var tab={"depot":"buy","baking":"recipes"}.get(page,current)
+	var active=group(tab)
 	if active<0: active=group(page)
 	u.box(42,14,1356,750,CANVAS,19)
 	u.box(42,14,1356,65,NIGHT,18)
@@ -89,7 +91,7 @@ func shell(u,page):
 	x=189
 	for p in PAGES[maxi(active,0)]:
 		var w=clampi(36+p[1].length()*10,93,214)
-		var selected=p[0]==current
+		var selected=p[0]==tab
 		u.btn(p[1],x,86,w,37,go.bind(u,p[0]),TINT if selected else u.PAPER,16)
 		if selected: u.box(x+15,127,w-30,3,u.GREEN,1)
 		x+=w+4
@@ -323,7 +325,7 @@ func applicants(u):
 	var occupied=0
 	for i in 5: occupied+=int(bool(mask&(1<<i)))
 	u.header("Bewerbungen","Zwei Personen pro Bereich können gleichzeitig arbeiten. Pausierte Kräfte bleiben im Team.")
-	u.txt("%d / 2 im Einsatz"%occupied,1050,147,290,45,20,u.GREEN,2)
+	u.txt(("%d / 2 im Einsatz" if occupied<=2 else "%d im Einsatz")%occupied,1050,147,290,45,20,u.GREEN,2)
 	for i in 4:
 		u.btn(W.ROLES[i],94+i*315,247,304,45,u.winter_select.bind(0,i),NIGHT if r==i else u.PAPER,18)
 	for i in 5:
@@ -437,7 +439,7 @@ func ledger(u):
 			var row=prev if i else now
 			var value=0
 			if row: value=[row[1],-row[2],-row[3],row[4],row[1]-row[2]-row[3]+row[4]][j]
-			u.txt("%+d €"%value if row else "–",454+197*i,y,176,59,21 if j==4 else 18,"994320" if value<0 else (u.GREEN if j==4 else u.INK),2)
+			u.txt(("%+d €" if value else "%d €")%value if row else "–",454+197*i,y,176,59,21 if j==4 else 18,"994320" if value<0 else (u.GREEN if j==4 else u.INK),2)
 	u.txt("Letzter Abschluss nach zehn Verkäufen." if !prev else "Die aktuelle Schicht enthält noch keinen Abschlussbonus.",119,641,706,56,17,u.SOFT)
 	u.box(878,247,466,473,u.PAPER,14)
 	u.txt("Preisstrategie",903,265,392,47,24)

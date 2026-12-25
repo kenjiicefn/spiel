@@ -31,6 +31,7 @@ func run():
 	var s=g.state
 	assert(s.map_orders)
 	s.shipment=-1
+	s.pantry.fill(100)
 	g.order(426)
 	assert(s.shipment==1)
 	var money=s.money

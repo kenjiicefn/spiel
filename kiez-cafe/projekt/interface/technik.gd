@@ -1,6 +1,6 @@
 extends RefCounted
 const Plan=preload("res://ausbau/ausbau.gd")
-const Craft=preload("res://kern/crafts.gd")
+const Modell=preload("res://interface/modell.gd")
 const MAX_CAM=8
 const CAMERA=125
 const GATE=320
@@ -167,12 +167,10 @@ func mount(item):
 	var base=Node3D.new()
 	models.add_child(base)
 	base.position=Plan.world(item[0])+Vector3.UP*3.04
-	var a=Craft.new(base,true)
 	var top=.67 if item[0].x>90 else (.88 if item[0].y> -5. else .47)
-	a.rod(Vector3(0,top-.07,0),Vector3(0,top,0),.12,"263639")
-	a.rod(Vector3(0,.015,0),Vector3(0,top,0),.042,"b7bebe")
-	a.ball(Vector3.ZERO,Vector3.ONE*.15,"343e43")
-	a.finish()
+	Modell.put(base,"Deckenrosette",Vector3(0,top,0))
+	Modell.put(base,"Kamerarohr",Vector3(0,.015,0)).scale.y=top-.015
+	Modell.put(base,"Kugelgelenk")
 	var head=Node3D.new()
 	base.add_child(head)
 	head.rotation=Vector3(item[2],item[1],0)
@@ -189,21 +187,17 @@ func scanner():
 			var bar=Node3D.new()
 			models.add_child(bar)
 			leds.append(bar)
-			Craft.new(bar).box(Vector3(x,1.75,5.55),Vector3(.114,.077,.5),["49efb0","ff4535"][i],Vector3.ZERO,true)
+			Modell.put(bar,"Meldeleiste%d"%i,Vector3(x,1.75,5.55))
 
 func recorder(list,scan):
 	# A wall-mounted network recorder above the safe. One channel per camera.
-	var a=Craft.new(models,true)
 	var rack=preload("res://interface/blender/rack.scn").instantiate()
 	rack.position=Vector3(10.21,2.2,-14.12)
 	models.add_child(rack)
 	for i in MAX_CAM:
 		var x=10.21+i*.054
 		var active=i<list.size() and list[i]!=null
-		a.box(Vector3(x,2.4,-13.9),Vector3(.039,.039,.011),"53f4b4" if active else "1b2c33",Vector3.ZERO,active)
-		a.box(Vector3(x,2.21,-13.9),Vector3(.04,.052,.014),"17232a")
-		if active:
-			a.rod(Vector3(x,2.21,-13.89),Vector3(x,2.03,-13.84),.013,"d9a85d")
-			a.rod(Vector3(x,2.03,-13.84),Vector3(x,1.98,-13.92),.013,"d9a85d")
-	a.box(Vector3(10.21,2.56,-13.93),Vector3(.92,.018,.02),"54edd3" if scan else "a88a53",Vector3.ZERO,scan)
-	a.finish()
+		Modell.put(models,"Netzled%d"%int(active),Vector3(x,2.4,-13.904))
+		Modell.put(models,"Netzport",Vector3(x,2.21,-13.9))
+		if active: Modell.put(models,"Netzkabel",Vector3(x,2.21,-13.896))
+	Modell.put(models,"Statusleiste%d"%int(scan),Vector3(10.21,2.56,-13.93))
