@@ -33,7 +33,7 @@
    "head_sha": "38003df97bbcbd5bf1127d342ca56a510622b246",
    "display_title": "Stadt: Ladenräume, Filiale, Kiezkurier, helle Depotgasse",
    "created_at": "2026-12-25T21:40:43Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "cf39fd1723f0e3e18c9c10a0198f4155a1822283",
    "display_title": "Büro: Seite für Lieferwagen und Filiale",
    "created_at": "2026-12-25T21:40:42Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +61,7 @@
    "head_sha": "44c8de93c551d39ba52200fbd31fc2be2280f89d",
    "display_title": "Gäste: kein Sprung mehr auf dem Heimweg",
    "created_at": "2026-12-25T21:40:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -597,21 +597,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51840368671,
-   "run_number": 1261,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d87d7a8c89d55aba05721579104323e7cc23a462",
-   "display_title": "Merge pull request #283 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-25T20:01:21Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798234850319
+ "at": 1798234864363
 }
