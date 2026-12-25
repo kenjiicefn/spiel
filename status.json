@@ -74,12 +74,42 @@
    "head_sha": "3cf1c672ba29e9fb4441fd6faf8c379a979a7b05",
    "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
    "created_at": "2026-12-25T14:59:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.731",
+   "combined": true,
+   "file": {
+    "id": 17855613150,
+    "size_in_bytes": 111763444,
+    "expires_at": "2027-01-24T15:01:43Z",
+    "created_at": "2026-12-25T15:01:49Z"
+   }
+  },
+  {
+   "id": 51803519594,
+   "run_number": 1136,
+   "head_branch": "team/ausbau",
+   "head_sha": "3cf1c672ba29e9fb4441fd6faf8c379a979a7b05",
+   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
+   "created_at": "2026-12-25T14:59:36Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.731",
+   "combined": false,
+   "file": {
+    "id": 17854728456,
+    "size_in_bytes": 104686277,
+    "expires_at": "2027-01-24T15:00:22Z",
+    "created_at": "2026-12-25T15:00:28Z"
+   }
   },
   {
    "id": 51803517565,
@@ -652,5 +682,5 @@
    }
   }
  ],
- "at": 1798210872742
+ "at": 1798210927605
 }
