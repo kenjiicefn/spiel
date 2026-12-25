@@ -33,7 +33,7 @@
    "head_sha": "a314a34f7bd2dfd723ce8652323e99ab9bee10df",
    "display_title": "Merge pull request #305 from kenjiicefn/team/interface",
    "created_at": "2026-12-25T22:46:24Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -695,29 +695,7 @@
     "expires_at": "2027-01-24T22:28:21Z",
     "created_at": "2026-12-25T22:28:27Z"
    }
-  },
-  {
-   "id": 51857370951,
-   "run_number": 1293,
-   "head_branch": "team/ausbau",
-   "head_sha": "d21ba3fe310854916493ac815f43841562c75556",
-   "display_title": "Küchengeräte in der ganzen Hinterküche frei aufstellbar",
-   "created_at": "2026-12-25T22:27:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.888",
-   "combined": true,
-   "file": {
-    "id": 17876696663,
-    "size_in_bytes": 154347177,
-    "expires_at": "2027-01-24T22:28:11Z",
-    "created_at": "2026-12-25T22:28:16Z"
-   }
   }
  ],
- "at": 1798238794161
+ "at": 1798238809787
 }
