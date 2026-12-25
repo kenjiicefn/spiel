@@ -102,12 +102,20 @@
    "head_sha": "dad0a7762ef8d293ca7e322c56f7d1c1cd9ef2d2",
    "display_title": "Passanten als eigene Figuren, Gäste ohne Sprünge zwischen zwei Wegen",
    "created_at": "2026-12-25T14:30:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.706",
+   "combined": true,
+   "file": {
+    "id": 17854367363,
+    "size_in_bytes": 104352510,
+    "expires_at": "2027-01-24T14:31:34Z",
+    "created_at": "2026-12-25T14:31:40Z"
+   }
   },
   {
    "id": 51799939120,
@@ -116,12 +124,20 @@
    "head_sha": "7405a1ed77e40ee394856bb7c488312db752d21a",
    "display_title": "Durchgehende An- und Rückwege, gleichmäßiges Tempo zur Galerie, Anrei…",
    "created_at": "2026-12-25T14:30:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.705",
+   "combined": true,
+   "file": {
+    "id": 17854595292,
+    "size_in_bytes": 104352508,
+    "expires_at": "2027-01-24T14:31:42Z",
+    "created_at": "2026-12-25T14:31:47Z"
+   }
   },
   {
    "id": 51799938916,
@@ -626,29 +642,7 @@
     "expires_at": "2027-01-24T14:08:17Z",
     "created_at": "2026-12-25T14:08:23Z"
    }
-  },
-  {
-   "id": 51796727020,
-   "run_number": 1090,
-   "head_branch": "team/stadt",
-   "head_sha": "4946ce9df2f7e5c5ec765324a9378c2e28a1a159",
-   "display_title": "Absturz bei der Depot-Kassiererin behoben",
-   "created_at": "2026-12-25T14:04:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.685",
-   "combined": true,
-   "file": {
-    "id": 17853171287,
-    "size_in_bytes": 103710555,
-    "expires_at": "2027-01-24T14:05:24Z",
-    "created_at": "2026-12-25T14:05:30Z"
-   }
   }
  ],
- "at": 1798209100112
+ "at": 1798209116257
 }
