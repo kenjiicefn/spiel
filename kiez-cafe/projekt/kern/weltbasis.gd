@@ -4,6 +4,9 @@ const K = "222729"
 const W = "ac7046"
 const C = "eee4d0"
 const B = "12483e"
+# Still used by the shop code of the shared branch until team/laden is merged.
+var tabs = []
+var last_guest = ""
 var g
 var detail=preload("res://produkte/barista.gd").new(self)
 var walls = []
