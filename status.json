@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 51857390167,
+   "run_number": 1296,
+   "head_branch": "team/produkte",
+   "head_sha": "b1b9c48be9165f6df61135d6277305fa179b6f49",
+   "display_title": "Scanner zeigt, ob ein Küchengerät passt",
+   "created_at": "2026-12-25T22:27:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51857382754,
    "run_number": 1295,
    "head_branch": "team/interface",
    "head_sha": "da0e5930d8733a177732540eedeba8d0522a3c74",
    "display_title": "Baumodus zeigt Gerät und Grund beim Umstellen",
    "created_at": "2026-12-25T22:27:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "e86e8276f02f69d3d10b0f47121751180ebdf343",
    "display_title": "Zonenschilder folgen den Gerätereihen",
    "created_at": "2026-12-25T22:27:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -671,51 +685,7 @@
     "expires_at": "2027-01-24T20:42:17Z",
     "created_at": "2026-12-25T20:42:24Z"
    }
-  },
-  {
-   "id": 51845107315,
-   "run_number": 1271,
-   "head_branch": "team/kern",
-   "head_sha": "bbb6694073b27df61e33fbcd01783714f74a7b00",
-   "display_title": "Lieferpunkte neben den Ladentüren",
-   "created_at": "2026-12-25T20:41:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.866",
-   "combined": true,
-   "file": {
-    "id": 17871497793,
-    "size_in_bytes": 150670175,
-    "expires_at": "2027-01-24T20:42:40Z",
-    "created_at": "2026-12-25T20:42:48Z"
-   }
-  },
-  {
-   "id": 51845107315,
-   "run_number": 1271,
-   "head_branch": "team/kern",
-   "head_sha": "bbb6694073b27df61e33fbcd01783714f74a7b00",
-   "display_title": "Lieferpunkte neben den Ladentüren",
-   "created_at": "2026-12-25T20:41:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.866",
-   "combined": false,
-   "file": {
-    "id": 17871777524,
-    "size_in_bytes": 148067642,
-    "expires_at": "2027-01-24T20:42:09Z",
-    "created_at": "2026-12-25T20:42:16Z"
-   }
   }
  ],
- "at": 1798237638436
+ "at": 1798237652906
 }
