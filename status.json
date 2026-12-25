@@ -72,12 +72,42 @@
    "head_sha": "cb264d83c93854ab01a6a76b3b72fe74d98556fc",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T14:49:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.722",
+   "combined": true,
+   "file": {
+    "id": 17854837662,
+    "size_in_bytes": 104360413,
+    "expires_at": "2027-01-24T14:49:59Z",
+    "created_at": "2026-12-25T14:50:03Z"
+   }
+  },
+  {
+   "id": 51802263283,
+   "run_number": 1127,
+   "head_branch": "team/npc",
+   "head_sha": "cb264d83c93854ab01a6a76b3b72fe74d98556fc",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T14:49:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.722",
+   "combined": false,
+   "file": {
+    "id": 17854737810,
+    "size_in_bytes": 104495917,
+    "expires_at": "2027-01-24T14:49:44Z",
+    "created_at": "2026-12-25T14:49:49Z"
+   }
   },
   {
    "id": 51802261700,
@@ -100,12 +130,20 @@
    "head_sha": "cb4b589bd2542735b84913f36169ac465fd59e7a",
    "display_title": "Möbelmenü mit Lesesalon",
    "created_at": "2026-12-25T14:49:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.720",
+   "combined": true,
+   "file": {
+    "id": 17854462998,
+    "size_in_bytes": 104360416,
+    "expires_at": "2027-01-24T14:50:04Z",
+    "created_at": "2026-12-25T14:50:08Z"
+   }
   },
   {
    "id": 51802260755,
@@ -142,12 +180,20 @@
    "head_sha": "cb264d83c93854ab01a6a76b3b72fe74d98556fc",
    "display_title": "Standfuß ohne Rutschen, weiches Anfahren und Anhalten, kein Sprung be…",
    "created_at": "2026-12-25T14:48:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.717",
+   "combined": true,
+   "file": {
+    "id": 17854958782,
+    "size_in_bytes": 104360416,
+    "expires_at": "2027-01-24T14:50:02Z",
+    "created_at": "2026-12-25T14:50:07Z"
+   }
   },
   {
    "id": 51802256229,
@@ -156,12 +202,20 @@
    "head_sha": "9f28fe67106a94a57bf07828129042484e7a4079",
    "display_title": "Menschlicher Gang mit Knie, Fersenaufsatz und Abrollen; Sitzplätze fo…",
    "created_at": "2026-12-25T14:48:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.716",
+   "combined": true,
+   "file": {
+    "id": 17854692929,
+    "size_in_bytes": 104360416,
+    "expires_at": "2027-01-24T14:50:04Z",
+    "created_at": "2026-12-25T14:50:09Z"
+   }
   },
   {
    "id": 51800319821,
@@ -570,73 +624,7 @@
     "expires_at": "2027-01-24T14:18:25Z",
     "created_at": "2026-12-25T14:18:31Z"
    }
-  },
-  {
-   "id": 51798341394,
-   "run_number": 1104,
-   "head_branch": "team/interface",
-   "head_sha": "0bef7bb4c28bfc8dc67884c876cfd1c16cab1697",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T14:17:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.699",
-   "combined": true,
-   "file": {
-    "id": 17853806155,
-    "size_in_bytes": 104346308,
-    "expires_at": "2027-01-24T14:18:11Z",
-    "created_at": "2026-12-25T14:18:17Z"
-   }
-  },
-  {
-   "id": 51798341394,
-   "run_number": 1104,
-   "head_branch": "team/interface",
-   "head_sha": "0bef7bb4c28bfc8dc67884c876cfd1c16cab1697",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T14:17:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.699",
-   "combined": false,
-   "file": {
-    "id": 17853158339,
-    "size_in_bytes": 104431519,
-    "expires_at": "2027-01-24T14:17:42Z",
-    "created_at": "2026-12-25T14:17:47Z"
-   }
-  },
-  {
-   "id": 51798340275,
-   "run_number": 1103,
-   "head_branch": "team/spielsystem",
-   "head_sha": "bd599df8e3b931cd1db3a6513894d46e746e3c66",
-   "display_title": "Terminalkopf mit Hausschrift",
-   "created_at": "2026-12-25T14:17:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.698",
-   "combined": true,
-   "file": {
-    "id": 17854036020,
-    "size_in_bytes": 104346304,
-    "expires_at": "2027-01-24T14:18:13Z",
-    "created_at": "2026-12-25T14:18:19Z"
-   }
   }
  ],
- "at": 1798210172271
+ "at": 1798210219118
 }
