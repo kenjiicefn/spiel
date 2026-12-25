@@ -30,12 +30,42 @@
    "head_sha": "40d2f5b9e79ccb0ac73f49d7068a320c38dc3390",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T15:02:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.735",
+   "combined": true,
+   "file": {
+    "id": 17855806298,
+    "size_in_bytes": 111766507,
+    "expires_at": "2027-01-24T15:04:14Z",
+    "created_at": "2026-12-25T15:04:19Z"
+   }
+  },
+  {
+   "id": 51803953117,
+   "run_number": 1140,
+   "head_branch": "team/laden",
+   "head_sha": "40d2f5b9e79ccb0ac73f49d7068a320c38dc3390",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T15:02:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.735",
+   "combined": false,
+   "file": {
+    "id": 17855836368,
+    "size_in_bytes": 104653391,
+    "expires_at": "2027-01-24T15:03:40Z",
+    "created_at": "2026-12-25T15:03:46Z"
+   }
   },
   {
    "id": 51803950841,
@@ -44,12 +74,20 @@
    "head_sha": "a09bf476534b4872a0cd39068d8a2e899a6dc9f3",
    "display_title": "Marktbrunnen mit durchscheinenden Strahlen und ruhigem Becken",
    "created_at": "2026-12-25T15:02:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.734",
+   "combined": true,
+   "file": {
+    "id": 17855452672,
+    "size_in_bytes": 111766492,
+    "expires_at": "2027-01-24T15:04:05Z",
+    "created_at": "2026-12-25T15:04:10Z"
+   }
   },
   {
    "id": 51803948336,
@@ -678,51 +716,7 @@
     "expires_at": "2027-01-24T14:34:24Z",
     "created_at": "2026-12-25T14:34:30Z"
    }
-  },
-  {
-   "id": 51800312308,
-   "run_number": 1116,
-   "head_branch": "team/npc",
-   "head_sha": "94091dab9be3d6b778757c33a66f1299755bcc4a",
-   "display_title": "Anreisetest prüft auch Wände und Fenster",
-   "created_at": "2026-12-25T14:33:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.711",
-   "combined": true,
-   "file": {
-    "id": 17854606777,
-    "size_in_bytes": 104356006,
-    "expires_at": "2027-01-24T14:34:01Z",
-    "created_at": "2026-12-25T14:34:06Z"
-   }
-  },
-  {
-   "id": 51800312163,
-   "run_number": 1115,
-   "head_branch": "team/interface",
-   "head_sha": "0d235af0c0a8e8f235a73daefd95610843abd43e",
-   "display_title": "Neue Übersicht Reichweite: warum Gäste kommen und was sie aufhält",
-   "created_at": "2026-12-25T14:33:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.710",
-   "combined": true,
-   "file": {
-    "id": 17853877475,
-    "size_in_bytes": 104356007,
-    "expires_at": "2027-01-24T14:34:14Z",
-    "created_at": "2026-12-25T14:34:19Z"
-   }
   }
  ],
- "at": 1798210995516
+ "at": 1798211065691
 }
