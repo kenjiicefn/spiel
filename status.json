@@ -33,12 +33,42 @@
    "head_sha": "38003df97bbcbd5bf1127d342ca56a510622b246",
    "display_title": "Stadt: Ladenräume, Filiale, Kiezkurier, helle Depotgasse",
    "created_at": "2026-12-25T21:40:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.881",
+   "combined": true,
+   "file": {
+    "id": 17873629564,
+    "size_in_bytes": 154341212,
+    "expires_at": "2027-01-24T21:42:06Z",
+    "created_at": "2026-12-25T21:42:14Z"
+   }
+  },
+  {
+   "id": 51852033274,
+   "run_number": 1286,
+   "head_branch": "team/stadt",
+   "head_sha": "38003df97bbcbd5bf1127d342ca56a510622b246",
+   "display_title": "Stadt: Ladenräume, Filiale, Kiezkurier, helle Depotgasse",
+   "created_at": "2026-12-25T21:40:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.881",
+   "combined": false,
+   "file": {
+    "id": 17873484683,
+    "size_in_bytes": 154328034,
+    "expires_at": "2027-01-24T21:41:29Z",
+    "created_at": "2026-12-25T21:41:34Z"
+   }
   },
   {
    "id": 51852032750,
@@ -629,21 +659,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51840381251,
-   "run_number": 1263,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "534352ac3244272f92df2efcb6cabd5c104af1bf",
-   "display_title": "Merge pull request #286 from kenjiicefn/team/interface",
-   "created_at": "2026-12-25T20:01:27Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798234936170
+ "at": 1798234948879
 }
