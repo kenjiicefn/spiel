@@ -44,12 +44,42 @@
    "head_sha": "94091dab9be3d6b778757c33a66f1299755bcc4a",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T14:33:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.714",
+   "combined": true,
+   "file": {
+    "id": 17854467643,
+    "size_in_bytes": 104356007,
+    "expires_at": "2027-01-24T14:34:27Z",
+    "created_at": "2026-12-25T14:34:33Z"
+   }
+  },
+  {
+   "id": 51800318198,
+   "run_number": 1119,
+   "head_branch": "team/npc",
+   "head_sha": "94091dab9be3d6b778757c33a66f1299755bcc4a",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T14:33:06Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.714",
+   "combined": false,
+   "file": {
+    "id": 17854251454,
+    "size_in_bytes": 104493984,
+    "expires_at": "2027-01-24T14:34:09Z",
+    "created_at": "2026-12-25T14:34:15Z"
+   }
   },
   {
    "id": 51800317440,
@@ -58,12 +88,42 @@
    "head_sha": "0d235af0c0a8e8f235a73daefd95610843abd43e",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T14:33:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.713",
+   "combined": true,
+   "file": {
+    "id": 17854487607,
+    "size_in_bytes": 104356005,
+    "expires_at": "2027-01-24T14:34:32Z",
+    "created_at": "2026-12-25T14:34:37Z"
+   }
+  },
+  {
+   "id": 51800317440,
+   "run_number": 1118,
+   "head_branch": "team/interface",
+   "head_sha": "0d235af0c0a8e8f235a73daefd95610843abd43e",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T14:33:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.713",
+   "combined": false,
+   "file": {
+    "id": 17853508470,
+    "size_in_bytes": 104434654,
+    "expires_at": "2027-01-24T14:33:50Z",
+    "created_at": "2026-12-25T14:33:55Z"
+   }
   },
   {
    "id": 51800312686,
@@ -72,12 +132,20 @@
    "head_sha": "714ffe9949005705d7909e1b91313ae40eb5de15",
    "display_title": "Nachfrage nach Faktoren aufgeschlüsselt, aktueller Engpass abrufbar",
    "created_at": "2026-12-25T14:33:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.712",
+   "combined": true,
+   "file": {
+    "id": 17854212335,
+    "size_in_bytes": 104356010,
+    "expires_at": "2027-01-24T14:34:24Z",
+    "created_at": "2026-12-25T14:34:30Z"
+   }
   },
   {
    "id": 51800312308,
@@ -552,65 +620,7 @@
     "expires_at": "2027-01-24T14:18:06Z",
     "created_at": "2026-12-25T14:18:11Z"
    }
-  },
-  {
-   "id": 51797122220,
-   "run_number": 1097,
-   "head_branch": "team/laden",
-   "head_sha": "e21145c06ce5fe1f24fb3e712ed0f02b3a643157",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T14:07:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.692",
-   "combined": true,
-   "file": {
-    "id": 17852124115,
-    "size_in_bytes": 104290087,
-    "expires_at": "2027-01-24T14:08:50Z",
-    "created_at": "2026-12-25T14:08:56Z"
-   }
-  },
-  {
-   "id": 51797122220,
-   "run_number": 1097,
-   "head_branch": "team/laden",
-   "head_sha": "e21145c06ce5fe1f24fb3e712ed0f02b3a643157",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T14:07:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.692",
-   "combined": false,
-   "file": {
-    "id": 17853121466,
-    "size_in_bytes": 103454018,
-    "expires_at": "2027-01-24T14:08:14Z",
-    "created_at": "2026-12-25T14:08:19Z"
-   }
-  },
-  {
-   "id": 51797115160,
-   "run_number": 1096,
-   "head_branch": "team/spielsystem",
-   "head_sha": "ba6cbf7db36b53554954f6d268575b24459edc35",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T14:07:13Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798209271914
+ "at": 1798209287459
 }
