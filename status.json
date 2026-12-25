@@ -709,29 +709,7 @@
     "expires_at": "2027-01-24T21:24:33Z",
     "created_at": "2026-12-25T21:24:41Z"
    }
-  },
-  {
-   "id": 51849977083,
-   "run_number": 1280,
-   "head_branch": "team/interface",
-   "head_sha": "cf39fd1723f0e3e18c9c10a0198f4155a1822283",
-   "display_title": "Seite für Lieferwagen und Filiale, Wirkung von Möbeln vor dem Kauf",
-   "created_at": "2026-12-25T21:23:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.875",
-   "combined": true,
-   "file": {
-    "id": 17873562922,
-    "size_in_bytes": 154341211,
-    "expires_at": "2027-01-24T21:24:26Z",
-    "created_at": "2026-12-25T21:24:34Z"
-   }
   }
  ],
- "at": 1798237819971
+ "at": 1798237835374
 }
