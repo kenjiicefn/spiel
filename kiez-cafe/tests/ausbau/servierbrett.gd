@@ -33,8 +33,8 @@ func run():
 	var tray=salon.trays[0]
 	for i in 2:
 		var cashier=salon.registers[i].model.get_node("LCD")
-		var customer=salon.tills[i].find_child("KundenLCD",true,false)
-		assert(customer.mesh==cashier.mesh and customer.material_override==cashier.material_override)
+		var customer=salon.registers[i].model.get_node("LCDKunde")
+		assert(salon.registers[i].guest.main.text==salon.registers[i].main.text)
 		var a=cashier.global_transform*cashier.get_aabb()
 		var b=customer.global_transform*customer.get_aabb()
 		assert(abs(a.get_center().y-b.get_center().y)<.001)

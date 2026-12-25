@@ -30,7 +30,8 @@ func run():
 	for i in 6:
 		assert(s.sites[i]==g.Ausbau.rear_site(g.Ausbau.SITES[i]))
 		assert(g.city.wing.units[i].is_visible_in_tree())
-		assert(g.city.allowed(g.Ausbau.SITES[i]))
+		# The showroom furnishes the old bay. No unit may block it any more.
+		assert(!g.city.wing.blocked(g.Ausbau.SITES[i]))
 		g.pos=s.sites[i]+Vector2(0,.84)
 		g.yaw=0.
 		g._process(.01)

@@ -16,12 +16,5 @@ for side in [-1,1]:
         rod((side*520-110,y+74,458),(side*520+110,y+74,458),7,gold)
 box(0,1015,0,2240,21,946,gold,4)
 box(0,1054,0,2290,57,990,ivory,12)
-# Back of the display; keyboard and screen are shared with the main till.
-box(0,1381,-197,77,85,180,ink,7)
-box(0,1381,-264,104,108,33,gold,5)
-box(0,1417,-290,698,293,21,ink,9)
-box(0,1417,-303,672,263,7,"103637",4)
-for x in [-335,335]:
-    for y in [1287,1547]: rod((x,y,-304),(x,y,-301),3,gold,12)
-for y in [1296,1538]: box(0,y,-308,645,5,3,gold,1)
+# The two-sided till stands on top, see tests/laden/doppelkasse.py.
 save("Salontheke")

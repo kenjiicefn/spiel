@@ -250,18 +250,6 @@ func build(wing,city):
 		register.mount(counter,2,Vector3(0,1.083,-.12))
 		registers.append(register)
 		screens.append(register.main)
-		# Opposite viewing direction, one shared live texture per till.
-		var customer=preload("res://ausbau/blender/kundenmonitor.scn").instantiate()
-		counter.add_child(customer)
-		customer.position=Vector3(0,1.083,-.39)
-		var lcd=register.model.get_node("LCD")
-		var mirror=MeshInstance3D.new()
-		mirror.name="KundenLCD"
-		mirror.mesh=lcd.mesh
-		mirror.material_override=lcd.material_override
-		customer.add_child(mirror)
-		# Flatten the slight tilt of the cashier glass onto the vertical bezel.
-		mirror.transform=Transform3D(Basis(Vector3.UP,PI).scaled(Vector3(1,1,.01)),Vector3(0,0,-.036))*lcd.transform
 		panels.append(register.main)
 		var tray=Node3D.new()
 		desk.add_child(tray)
