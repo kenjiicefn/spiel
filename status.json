@@ -30,12 +30,20 @@
    "head_sha": "daf947e8ce817b006bc5218ce05320143fb5b8e4",
    "display_title": "Osttor, Hochbahn, neue Schaufenster, Depotgasse und Abendlicht",
    "created_at": "2026-12-25T17:26:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.811",
+   "combined": true,
+   "file": {
+    "id": 17861849384,
+    "size_in_bytes": 124380436,
+    "expires_at": "2027-01-24T17:28:16Z",
+    "created_at": "2026-12-25T17:28:22Z"
+   }
   },
   {
    "id": 51821772996,
@@ -44,12 +52,42 @@
    "head_sha": "b664969e6d517bfbacf695710d3bdcaf3db8f6f1",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T17:26:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.810",
+   "combined": true,
+   "file": {
+    "id": 17862003968,
+    "size_in_bytes": 124380469,
+    "expires_at": "2027-01-24T17:28:10Z",
+    "created_at": "2026-12-25T17:28:16Z"
+   }
+  },
+  {
+   "id": 51821772996,
+   "run_number": 1215,
+   "head_branch": "team/laden",
+   "head_sha": "b664969e6d517bfbacf695710d3bdcaf3db8f6f1",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T17:26:50Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.810",
+   "combined": false,
+   "file": {
+    "id": 17862646282,
+    "size_in_bytes": 104860140,
+    "expires_at": "2027-01-24T17:27:36Z",
+    "created_at": "2026-12-25T17:27:40Z"
+   }
   },
   {
    "id": 51821772952,
@@ -86,12 +124,20 @@
    "head_sha": "a391e0cdafe4fbe325192c6af9548563ae2813aa",
    "display_title": "Backstein und Putz statt Holzmaserung an Häusern, leichtere Kleinteile",
    "created_at": "2026-12-25T17:26:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.807",
+   "combined": true,
+   "file": {
+    "id": 17862866159,
+    "size_in_bytes": 124380434,
+    "expires_at": "2027-01-24T17:28:06Z",
+    "created_at": "2026-12-25T17:28:13Z"
+   }
   },
   {
    "id": 51821767715,
@@ -114,12 +160,20 @@
    "head_sha": "b664969e6d517bfbacf695710d3bdcaf3db8f6f1",
    "display_title": "Schatten mit zwei Stufen und ohne Ringe auf dem Asphalt",
    "created_at": "2026-12-25T17:26:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.805",
+   "combined": true,
+   "file": {
+    "id": 17862556412,
+    "size_in_bytes": 124380439,
+    "expires_at": "2027-01-24T17:28:07Z",
+    "created_at": "2026-12-25T17:28:13Z"
+   }
   },
   {
    "id": 51814058498,
@@ -544,5 +598,5 @@
    }
   }
  ],
- "at": 1798219636661
+ "at": 1798219708580
 }
