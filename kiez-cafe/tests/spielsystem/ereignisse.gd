@@ -21,6 +21,7 @@ func run():
 			first=day
 			assert(s.event.day==day+1 and s.event_next==day+1+E.PAUSE)
 	assert(first==E.FIRST_DAY-1)
+	s.crew[1]=1
 	for id in E.LIST.size():
 		assert(E.LIST[id][4].size()==3 and E.LIST[id][4][2][1]==0)
 		for k in 4:
@@ -52,6 +53,8 @@ func run():
 				assert(E.patience(s)==(1.5 if k==1 else 1.))
 				s.jobs.fill(0.)
 			if id==E.FAIR: assert(E.demand(s)<.8)
+			if id==E.HEAT: assert(E.patience(s)==(1. if k==0 else .7))
+			if id==E.ABSENCE: assert(s.sick==(-1 if k==0 else 1))
 			if id==E.DELAY: assert(E.delivery(s)==(1. if k==0 else 3.))
 			s.minute=E.LIST[id][2]+1.
 			E.step(g,s)
@@ -60,6 +63,10 @@ func run():
 			if id==E.WEDDING:
 				assert(s.money==500+[130,52,0,0][k] and s.stock[2]==12-[8,4,0,0][k])
 			if id==E.FAIR and k==0: assert(s.stock[2]<=3 and s.money>=500-40+81)
+			if id==E.WATER: assert(s.money==500-paid-[0,30,60,60][k])
+			if id==E.MARKET and k==0: assert(s.stock[2]<=1)
+			if id==E.FILM and k==0: assert(s.money==590)
+			if id==E.ABSENCE: assert(s.sick==-1)
 			if id==E.DEFECT: assert(s.device_wear[0]==[0,60,100,100][k])
 			if id==E.CHECK: assert(s.money==500-paid and s.buzz[0]==22)
 	# A dirty café fails, an empty shelf breaks the wedding contract.
@@ -74,6 +81,14 @@ func run():
 	s.stock.fill(0)
 	E.close(g,s)
 	assert(s.money==25 and s.event.stage==2)
+	# Insurance caps a burst pipe after two days of waiting.
+	var D=M.Duties
+	s.insured=0
+	assert(g.biz.action(s,D.ORDER,2)=="Nur die Caféleitung" and s.insured==0)
+	g.biz.action(s,D.ORDER,1)
+	assert(s.insured==22 and !D.covered(s) and D.damage(s,60)==60)
+	s.insured=20
+	assert(D.damage(s,60)==10 and D.damage(s,5)==5)
 	s.day=21
 	s.event_next=30
 	E.morning(s)

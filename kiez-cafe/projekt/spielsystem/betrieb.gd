@@ -638,6 +638,7 @@ func advance(s, dt):
 		s.minute=minf(1200.,s.minute+dt)
 		if s.minute>=1110. and s.minute-dt<1110.: s.evening=true
 		M.Events.step(g,s)
+		M.Awards.step(g,s)
 		if s.minute>=1200.:
 			M.Events.close(g,s)
 			s.open=false

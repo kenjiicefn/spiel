@@ -13,6 +13,12 @@ const FAIR=3
 const DELAY=4
 const WEDDING=5
 const DEFECT=6
+const WATER=7
+const ABSENCE=8
+const HEAT=9
+const MARKET=10
+const FILM=11
+const Duties=preload("res://spielsystem/abgaben.gd")
 # Title, first minute, last minute, sign of things to come, answers [label, price, effect].
 const LIST=[
 	["Stromausfall",780,870,"Die Stadtwerke arbeiten am Netz. Von 13:00 bis 14:30 Uhr gibt es keinen Strom.",[
@@ -42,10 +48,30 @@ const LIST=[
 	["Maschine klingt unrund",700,720,"Die Espressomaschine pfeift. Ohne Wartung fällt sie gegen 11:40 Uhr aus.",[
 		["Techniker rufen",12,"Maschine ist danach wie neu"],
 		["Dichtung selbst tauschen",4,"Verschleiß steigt auf 60 %"],
-		["Weiter benutzen",0,"Maschine steht bis zur Wartung still"]]]]
+		["Weiter benutzen",0,"Maschine steht bis zur Wartung still"]]],
+	["Feuchter Fleck",720,740,"Unter der Spüle tropft es. Ohne Reparatur platzt das Rohr gegen Mittag.",[
+		["Klempner rufen",22,"Das Rohr ist rechtzeitig dicht"],
+		["Selbst abdichten",7,"Der Schaden halbiert sich auf 30 €"],
+		["Eimer drunter",0,"60 € Wasserschaden, versichert nur 10 €"]]],
+	["Halsweh im Team",480,1200,"Jemand aus dem Team klingt heiser und fällt morgen wohl aus.",[
+		["Aushilfe buchen",26,"Die Schicht ist voll besetzt"],
+		["Tee und Ruhe",5,"Ausfall nur bis 12 Uhr, bessere Stimmung"],
+		["Selbst einspringen",0,"Die Stelle bleibt den ganzen Tag leer"]]],
+	["Hitzewelle",720,1080,"Morgen werden es 36 Grad. Gäste haben weniger Geduld.",[
+		["Wasser & Ventilatoren",16,"Normale Geduld und mehr Gäste"],
+		["Eiskarte bewerben",8,"Deutlich mehr Gäste, aber ungeduldig"],
+		["Durchhalten",0,"Weniger Gäste mit wenig Geduld"]]],
+	["Weihnachtsmarkt",840,1200,"Ab 14 Uhr stehen Buden in der Straße. Alle haben Hunger.",[
+		["Gebäckbude",45,"Verkauft bis zu 12 fertige Speisen für je 9 €"],
+		["Eingang schmücken",15,"Viele Marktbesucher kommen herein"],
+		["Normal öffnen",0,"Etwas mehr Laufkundschaft"]]],
+	["Filmteam im Kiez",720,900,"Eine Serie dreht vor der Tür. Die Stars trinken gern Kaffee.",[
+		["Catering anbieten",0,"Sechs fertige Speisen bis 15 Uhr bringen 90 €"],
+		["Autogrammstunde",20,"Drei Tage mehr Gäste"],
+		["Nur zuschauen",0,"Keine Folgen"]]]]
 
 static func init(s):
-	s.merge({"event":{},"event_next":FIRST_DAY,"event_last":-1,"event_log":[],"buzz":[0,1.]})
+	s.merge({"event":{},"event_next":FIRST_DAY,"event_last":-1,"event_log":[],"event_done":0,"buzz":[0,1.]})
 
 static func active(s): return !s.get("event",{}).is_empty()
 static func today(s): return active(s) and s.event.day==s.day
@@ -61,6 +87,11 @@ static func suits(s,id):
 	if id==s.event_last: return false
 	if id==CHECK: return s.sold>=20
 	if id==GUEST: return s.ratings>=5
+	if id==ABSENCE: return s.crew.size()>s.crew.count(0)
+	# Seasons change weekly, summer is the second and winter the last one.
+	var season=floori(s.day/7.)%4
+	if id==HEAT: return season==1
+	if id==MARKET: return season==3
 	return true
 
 # Called once when a new day starts.
@@ -105,6 +136,7 @@ static func step(g,s):
 		if s.minute<entry[1]: return
 		s.event.stage=1
 		start(g,s)
+	if s.event.id==ABSENCE and answer(s)==1 and s.minute>=720.: recover(s)
 	if s.event.stage==1 and s.minute>=entry[2]: finish(g,s)
 
 static func start(g,s):
@@ -138,6 +170,21 @@ static func start(g,s):
 				note(g,s,"Espressomaschine steht still · Wartung im Kassenbuch")
 			else: note(g,s,"Espressomaschine läuft wieder rund")
 			s.event.stage=2
+		WATER:
+			var cost=[0,30,60][k]
+			if cost:
+				cost=Duties.damage(s,cost)
+				g.biz.charge(s,cost)
+			note(g,s,"%d € Wasserschaden%s"%[cost," · Versicherung zahlt den Rest" if Duties.covered(s) else ""] if cost else "Rohr repariert, alles trocken")
+			s.event.stage=2
+		ABSENCE:
+			var who=s.crew.find(1)
+			if k==1:
+				for i in s.morale.size(): s.morale[i]=mini(100,s.morale[i]+10)
+			if k!=0 and who>=0:
+				s.sick=who
+				s.event.who=who
+			g.message("Halsweh im Team · "+("Aushilfe ist da" if k==0 else "eine Stelle ist unbesetzt"))
 		_: g.message(LIST[s.event.id][0]+" · bis %02d:%02d Uhr"%[LIST[s.event.id][2]/60,LIST[s.event.id][2]%60])
 
 static func finish(g,s):
@@ -146,10 +193,23 @@ static func finish(g,s):
 	match s.event.id:
 		POWER: note(g,s,"Strom ist wieder da")
 		DELAY: note(g,s,"Die Baustelle ist geräumt")
-		FAIR:
-			var sold=take(g,s,10) if k==0 else 0
+		HEAT: note(g,s,"Es kühlt ab")
+		ABSENCE:
+			recover(s)
+			note(g,s,"Alle sind wieder gesund")
+		FAIR,MARKET:
+			var sold=take(g,s,[10,12][int(s.event.id==MARKET)]) if k==0 else 0
 			earn(s,sold*9)
-			note(g,s,"Stand abgebaut · %d Speisen, +%d €"%[sold,sold*9] if k==0 else "Straßenfest vorbei")
+			note(g,s,"Stand abgebaut · %d Speisen, +%d €"%[sold,sold*9] if k==0 else "Die Straße leert sich")
+		FILM:
+			if k==0 and ready(g,s)>=6:
+				take(g,s,6)
+				earn(s,90)
+				note(g,s,"Filmteam beliefert · +90 €")
+			elif k==0: note(g,s,"Zu wenig fertig · Das Team bestellt woanders")
+			else:
+				if k==1: s.buzz=[s.day+2,.85]
+				note(g,s,"Drehschluss"+(" · Autogramme sprechen sich herum" if k==1 else ""))
 		WEDDING:
 			if k==2: note(g,s,"Hochzeit feiert woanders")
 			else:
@@ -189,6 +249,7 @@ static func earn(s,amount):
 	s.card+=amount
 
 static func note(g,s,text):
+	s.event_done+=1
 	s.event_log.push_front([s.day,s.event.id,text])
 	s.event_log=s.event_log.slice(0,5)
 	g.message(LIST[s.event.id][0]+" · "+text)
@@ -204,9 +265,18 @@ static func close(g,s):
 # Below one means shorter gaps between guests.
 static func demand(s):
 	var factor=1.
-	if running(s)==FAIR: factor*=.74
+	match running(s):
+		FAIR: factor*=.74
+		HEAT: factor*=[.8,.7,1.15][answer(s)]
+		MARKET: factor*=[.85,.68,.85][answer(s)]
 	if s.has("buzz") and s.buzz[0]>=s.day: factor*=s.buzz[1]
 	return factor
 
-static func patience(s): return 1.5 if running(s)==POWER and answer(s)==1 else 1.
+static func patience(s):
+	if running(s)==HEAT and answer(s)!=0: return .7
+	return 1.5 if running(s)==POWER and answer(s)==1 else 1.
+
+static func recover(s):
+	if s.event.get("who",-1)==s.sick: s.sick=-1
+	s.event.who=-1
 static func delivery(s): return 3. if today(s) and s.event.id==DELAY and s.event.stage<2 and answer(s)!=0 else 1.
