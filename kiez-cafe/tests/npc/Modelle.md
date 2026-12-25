@@ -15,3 +15,7 @@ Der Mokkalöffel lässt sich unabhängig von den Bissen aus dem Projektverzeichn
 
 ## Hinsetzen und Regen
 Hüfte, Knie, Knöchel und Ellbogen beugen sich beim Setzen (`tailor.gdshader`), die Figur tritt vor den Stuhl und lehnt sich vor. Vergleich oben vorher, unten nachher: `Sitzen.jpg`. `schirm.py` baut den Regenschirm, `schirm_import.gd` legt ihn unter `npc/blender/` ab. Ansicht im Spiel: `Regen.jpg`. Tests: `sitzen.gd`, `regen.gd`.
+
+## Hände ohne Sprünge
+
+Gäste greifen an der Theke zu, bevor sie losgehen, und lassen die Hand nach dem Abstellen am Teller. Am Terminal drehen sie sich zu Ende, bevor sie tippen. Mitarbeiter wechseln ihre Handgriffe über `Person.ease_hand`. `haende.gd` misst 50 Sekunden Betrieb: höchstens 0,15 m je Bild bei 30 FPS, vorher bis 0,88 m.

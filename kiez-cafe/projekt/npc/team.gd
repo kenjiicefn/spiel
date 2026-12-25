@@ -214,10 +214,11 @@ func update(s, b, dt, w):
 			var work=active and s.open and !moving and !transporting and a.position.distance_to(goal)<.32 and (s.waiting>0 or s.jobs.any(func(t): return t>0))
 			var cycle=s.time*(3.7 if i==1 else 2.8)
 			var grip=Vector3(.16+.12*cos(cycle),1.17+.083*sin(cycle*2.),.48+.071*sin(cycle))
-			a.pose_hand(Vector4(grip.x,grip.y,grip.z,.94) if work else Vector4.ZERO)
+			var hand=Vector4(grip.x,grip.y,grip.z,.94) if work else Vector4.ZERO
+			if transporting and active and task[2]<0: hand=Vector4(.18,1.05,.37,1.)
+			a.ease_hand(hand,dt)
 			if work: a.rotation.y+=.088*sin(cycle)
 		if transporting and active:
-			if task[2]<0: a.pose_hand(Vector4(.18,1.05,.37,1.))
 			if game.host and a.position.distance_to(goal)<.28:
 				if task[2]==0: task[2]=-i-1
 				else: game.dispatch.deliver(s,task)
@@ -368,7 +369,7 @@ func update_care(s,dt):
 	if wiping>0. or (working and !walking and s.care_job[0]>=0):
 		vacuum.hide()
 		mop.hide()
-		if wiping==0.: jule.pose_hand(Vector4.ZERO)
+		if wiping==0.: jule.ease_hand(Vector4.ZERO,dt)
 		return
 	var wave=sin(s.time*6.) if working and !walking else 0.
 	vacuum.visible=s.get("cleaner",0)>=2
@@ -380,10 +381,10 @@ func update_care(s,dt):
 	if vacuum.visible:
 		# Follow the narrow handle, including rotation, instead of the motor.
 		var grip=vacuum.transform*Vector3(0,.99,-.347)
-		jule.pose_hand(Vector4(grip.x+.035,grip.y,grip.z,1.))
+		jule.ease_hand(Vector4(grip.x+.035,grip.y,grip.z,1.),dt)
 		return
 	var handle=mop.transform*Vector3(.032,.815,-.18)
-	jule.pose_hand(Vector4(handle.x,handle.y,handle.z,1.))
+	jule.ease_hand(Vector4(handle.x,handle.y,handle.z,1.),dt)
 
 # Bend over the table and draw circles with the cloth. The feet stay in place:
 # the figure tilts around the floor while hips and knees take up the angle.
@@ -433,7 +434,7 @@ func express_line(s,offset,dt):
 	clerk.visible=s.open and !queue.is_empty() and s.get("express_staff",false)
 	if clerk.visible:
 		clerk.position=Vector3(1.65+offset.x,0,-1.92+offset.y)
-		clerk.pose_hand(Vector4(.18,1.18,.44,1.) if s.time>=queue[0][2] else Vector4.ZERO)
+		clerk.ease_hand(Vector4(.18,1.18,.44,1.) if s.time>=queue[0][2] else Vector4.ZERO,dt)
 	# Resolve arrivals in receipt order, including odd-numbered first guests.
 	for i in 2:
 		var old_guest=express_people[i]
@@ -490,7 +491,7 @@ func update_lift(s,dt):
 		delivery.set_meta("dish",job[1])
 		delivery.add_child(preload("res://produkte/spezial.gd").make(job[1]))
 	delivery.visible=carry
-	runner.pose_hand(Vector4(.18,1.,.36,1.) if carry else Vector4(.24,1.09,.39,1.))
+	runner.ease_hand(Vector4(.18,1.,.36,1.) if carry else Vector4(.24,1.09,.39,1.),dt)
 
 var guard
 func security(s,dt):
@@ -528,4 +529,4 @@ func security(s,dt):
 	guard.rotation.y=atan2(delta.x,delta.z) if moving else PI+.39*sin(s.time*.65)
 	guard.position.y=0.
 	guard.walk(dt,float(moving))
-	guard.pose_hand(Vector4(-.1,1.33,.225,1.) if alert else Vector4.ZERO)
+	guard.ease_hand(Vector4(-.1,1.33,.225,1.) if alert else Vector4.ZERO,dt)

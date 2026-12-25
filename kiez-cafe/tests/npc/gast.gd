@@ -13,6 +13,8 @@ func run():
 	s.open=true
 	s.sold=0
 	s.arrive=1.
+	var spot=a.Lounge.customer(s.extra[0])
+	a.position=Vector3(spot.x,0,spot.y)
 	for tap in 3:
 		s.time=s.arrive+(tap+.5)*a.Timing.STEP
 		a.interact(s,0,g.guests)

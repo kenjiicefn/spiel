@@ -264,22 +264,33 @@ func interact(s,i,guests):
 	var visit=s.visits[i]
 	if visit.is_empty(): return
 	var elapsed=s.time-visit[0]
-	if elapsed>=0 and elapsed<(9. if visit[1]>=0 else 6.):
+	# The way up to the gallery starts earlier, the plate comes along from the counter.
+	var head=guests.CLIMB if visit.size()>3 and visit[3][0].x>90. else 0.
+	# From an order terminal it is a few steps to the counter first.
+	if head>0. and visit.size()>4 and visit[4]!=Vector2.ZERO: head-=2.6
+	if elapsed>=-head and elapsed<(9. if visit[1]>=0 else 6.):
 		if !takeaway or takeaway.get_meta("dish")!=visit[2]:
 			if takeaway: takeaway.queue_free()
 			takeaway=guests.designs[visit[2]].duplicate(0)
 			takeaway.set_meta("dish",visit[2])
 			get_child(0).add_child(takeaway)
-		takeaway.show()
-		var grip=Vector3(.194,.997+.012*sin(phase),.397)
+		# Reach over the counter, take the plate and pull it in.
+		var taken=smoothstep(.12,.55,elapsed+head)
+		takeaway.visible=elapsed+head>=.16
+		var grip=Vector3(.17,1.13,.47).lerp(Vector3(.194,.997+.012*sin(phase),.397),taken)
 		if visit[1]>=0:
 			grip=grip.lerp(to_local(guests.dishes[visit[1]].global_position),smoothstep(8.48,9.,elapsed))
 		takeaway.position=grip
-		pose_hand(Vector4(grip.x,grip.y-.025,grip.z-.046,1.))
+		pose_hand(Vector4(grip.x,grip.y-.025,grip.z-.046,smoothstep(0.,.24,elapsed+head)))
 		return
-	if seated<.99 or visit[1]<0: return
+	if visit[1]<0: return
 	age=guests.visit_clock(s.time-visit[0],visit[1])-9.
 	if age<0. or age>=11.5: return
+	# The hand that put the plate down stays there until the first bite.
+	var placed=to_local(guests.dishes[visit[1]].global_position)+Vector3(0,-.025,-.046)
+	if seated<.99:
+		if age<1. and placed.length()<1.4: pose_hand(Vector4(placed.x,placed.y,placed.z,1.))
+		return
 	var meal=guests.meals[visit[1]]
 	if !meal or meal.get_meta("id")!=visit[2] or s.tables[visit[1]]!=visit[0]: return
 	# Pause between bites to type or trace a line in the open book.
@@ -318,7 +329,10 @@ func interact(s,i,guests):
 		vessel.global_transform=Transform3D(axes,base)
 		var palm=to_local(vessel.to_global(grip))
 		var hold=smoothstep(.05,.56,t)*(1.-smoothstep(3.,3.72,t))
-		fabric.set_shader_parameter("grip_tool",hold>.5)
+		if age<.56:
+			palm=placed.lerp(palm,hold)
+			hold=1.
+		fabric.set_shader_parameter("grip_tool",hold>.5 and age>.3)
 		pose_hand(Vector4(palm.x,palm.y,palm.z,hold))
 		return
 	else:
@@ -335,7 +349,11 @@ func interact(s,i,guests):
 		bite.scale=Vector3.ONE*(1.-.94*smoothstep(1.48,1.78,t))
 	var hand=start.lerp(end,lift)
 	hand+=Vector3(.034,-.042,-.007)
-	pose_hand(Vector4(hand.x,hand.y,hand.z,smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))))
+	var hold=smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))
+	if age<.57:
+		hand=placed.lerp(hand,hold)
+		hold=1.
+	pose_hand(Vector4(hand.x,hand.y,hand.z,hold))
 
 # World position of the touched tile or cart button, on the glass in front of the guest.
 func kiosk_target(station,id,age):
@@ -346,12 +364,21 @@ func kiosk_target(station,id,age):
 const LEAN=.11
 const TURN=.4
 
+var late=false
 func point_at_kiosk(station,id,age):
+	# The arm waits for the end of the turn.
 	var tap=Timing.touch(age)
+	if age<Timing.STEP*.5: tap=smoothstep(.3,.8,age)
 	var place=kiosk_target(station,id,age)
 	# Lean in and bring the right shoulder forward when reaching across the body.
+	# Still hurrying to the screen: skip this touch and join in with the next.
+	if Vector2(position.x,position.z).distance_to(Lounge.customer(station))>.15: late=true
+	elif tap<=.001: late=false
+	if late: tap=0.
 	rotation.x=LEAN*tap
-	rotation.y=PI+station[2]*PI*.5
+	# Arriving guests finish their turn first, the screen is only touched later.
+	var facing=PI+station[2]*PI*.5
+	rotation.y=facing+angle_difference(facing,heading)*(1.-smoothstep(.1,.45,age))
 	rotation.y-=tap*TURN*smoothstep(.2,-.12,to_local(place).x)
 	fabric.set_shader_parameter("pointing",smoothstep(.05,.55,tap))
 	var target=to_local(place)
@@ -389,9 +416,23 @@ func fingertip(grip=null):
 	var offset=(Vector3(.1605,.708,.109) if small() else Vector3(.1863,.7485,.1706))-palm
 	return grip+Basis(right,-along,right.cross(-along))*offset
 
+# For staff whose task changes from one moment to the next: the arm rises,
+# changes its target and sinks again at a human speed.
+var hand_goal=Vector4.ZERO
+func ease_hand(target,dt,speed=3.6):
+	var weight=move_toward(hand_goal.w,target.w,dt*speed)
+	if target.w>0.:
+		# Once it holds a tool the palm stays on it.
+		var near=Vector3(hand_goal.x-target.x,hand_goal.y-target.y,hand_goal.z-target.z).length()<.07
+		var follow=1. if near or hand_goal.w<=.02 else 1.-exp(-7.*dt)
+		hand_goal=hand_goal.lerp(target,follow)
+	hand_goal.w=weight
+	pose_hand(hand_goal)
+
 # The imported mesh already includes fingers. Drive that hand directly.
 # The hand travels on an arc from its resting place, so the arm keeps its length.
 func pose_hand(target):
+	hand_goal=target
 	var h=fabric.get_shader_parameter("shoulder_height")
 	var shoulder=shoulder_point()
 	var delta=(Vector3(target.x,target.y,target.z)-shoulder).limit_length(.53*h)

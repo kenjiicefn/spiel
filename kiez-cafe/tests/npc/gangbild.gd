@@ -34,6 +34,8 @@ func run():
 			assert(absf(a.rotation.y-PI/2.)<.001)
 	var s=g.state
 	var care={"care":1,"cleaner":2,"care_pos":Vector2.ZERO,"care_path":[],"care_job":[-1,Vector2.UP],"time":0.}
+	# The hand takes a moment to reach the handle, then it stays there.
+	for i in 40: g.team.update_care(care,.016)
 	for i in 32:
 		care.time=i*TAU/192.
 		g.team.update_care(care,.016)
