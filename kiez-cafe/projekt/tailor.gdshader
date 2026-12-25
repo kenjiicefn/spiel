@@ -7,6 +7,10 @@ uniform vec3 hair:source_color;
 uniform vec2 stride;
 uniform float look_yaw=0.;
 uniform float seated;
+// The pelvis sinks by this much while both feet reach for the floor.
+uniform float sink=0.;
+// Remaining step while a figure comes to a halt.
+uniform float settle=0.;
 uniform float impatience;
 uniform vec4 reach;
 uniform bool grip_tool=false;
@@ -33,6 +37,10 @@ vec3 fist(vec3 p,float amount,bool small,float side,inout vec3 normal){
  float ease=smoothstep(0.,.25,amount);
  normal.xy=mix(normal.xy,vec2(side*(normal.x*side*turn.x-normal.y*turn.y),normal.y*turn.x-normal.x*side*turn.y),ease);
  return vec3(side*mix(abs(p.x),bent.x,ease),mix(p.y,bent.y,ease),p.z);
+}
+// Rotate a (forward, up) pair. Positive angles bring a hanging limb forward.
+mat2 spin(float a){
+ return mat2(vec2(cos(a),sin(a)),vec2(-sin(a),cos(a)));
 }
 float noise(vec2 p){
  vec2 i=floor(p),f=fract(p);
@@ -62,24 +70,62 @@ void vertex(){
  }
  float side=sign(VERTEX.x);
  float swing=side*stride.x*(1.-seated);
- float leg=(1.-arm)*(1.-smoothstep(.68,.92,VERTEX.y));
- // Keep hands on the arm swing, including when a guest sits down.
+ // Swing the arm from the shoulder and flex the elbow, more so in front.
+ float amp=length(stride)*(1.-seated);
  float wrist=arm*(1.-smoothstep(.79,.96,local.y));
  VERTEX.x+=side*wrist*(.034+.009*stride.y);
- VERTEX.y+=wrist*.039*abs(swing);
  VERTEX.z+=.021*side*stride.x*smoothstep(.95,1.22,local.y)*(1.-smoothstep(1.34,1.47,local.y));
- // The stance foot travels backwards at a steady speed. The other
- // foot swings forward with a soft knee bend and clears the floor.
- float amp=length(stride)*(1.-seated);
- float cycle=side*stride.x/max(length(stride),.0001);
- float plant=asin(clamp(cycle,-1.,1.))*.63661977;
- float lift=max(0.,side*stride.y);
- float arc=mix(plant,cycle,smoothstep(0.,.26,lift));
- float shin=1.-smoothstep(.06,.47,local.y);
- float knee=1.-smoothstep(.0,.32,abs(local.y-.46));
- VERTEX.z+=leg*(arc*amp*.32*clamp((.88-local.y)/.83,0.,1.)+lift*(.073*knee-.041*shin));
- VERTEX.z-=arm*swing*.36*(1.34-local.y);
- VERTEX.y+=leg*(lift*lift*(.092*shin+.031*knee)-.014*amp*cycle*cycle*shin);
+ if(arm>0. && amp>.001){
+  float h=shoulder_height;
+  float upper=swing*.4;
+  float bend=amp*(.17+.2*max(0.,-side*stride.x));
+  float elbow=h-(h<1.28?.215:.235);
+  float below=1.-smoothstep(elbow-.06,elbow+.06,local.y);
+  vec2 joint=vec2(0.,elbow);
+  vec2 q=joint+spin(bend*below)*(VERTEX.zy-joint);
+  joint=vec2(0.,h);
+  q=joint+spin(-upper)*(q-joint);
+  VERTEX.zy=mix(VERTEX.zy,q,arm);
+  NORMAL.zy=mix(NORMAL.zy,spin(bend*below-upper)*NORMAL.zy,arm);
+ }
+ // Two bones per leg. The planted foot travels backwards at a steady speed
+ // and rolls from the heel over the ball, so it never slides on the floor.
+ if(amp>.001 && arm<.5 && local.y<.92){
+  bool small_leg=shoulder_height<1.28;
+  float hip_y=small_leg?.81:.86;
+  float knee_y=small_leg?.435:.47;
+  const float ankle_y=.085;
+  float cycle=side*stride.x/max(length(stride),.0001);
+  float plant=asin(clamp(cycle,-1.,1.))*.63661977;
+  float lift=max(0.,side*stride.y);
+  float arc=mix(plant,cycle,smoothstep(0.,.26,lift));
+  float pitch=amp*(.3*smoothstep(.45,1.,arc)-.42*smoothstep(.35,1.,-arc));
+  vec2 pivot=pitch>0.?vec2(-.045,0.):vec2(.115,0.);
+  vec2 step_to=vec2(arc*amp*.32,sink+.075*lift*lift+.16*settle*max(0.,-arc));
+  vec2 ankle=step_to+pivot+spin(pitch)*(vec2(0.,ankle_y)-pivot);
+  vec2 hip=vec2(0.,hip_y);
+  float thigh=hip_y-knee_y,shin=knee_y-ankle_y;
+  vec2 line=ankle-hip;
+  float reach_leg=clamp(length(line),.2,thigh+shin-.0001);
+  line=normalize(line);
+  float along=(thigh*thigh-shin*shin+reach_leg*reach_leg)/(2.*reach_leg);
+  vec2 knee=hip+along*line+sqrt(max(0.,thigh*thigh-along*along))*vec2(-line.y,line.x);
+  vec2 a=normalize(knee-hip),b=normalize(ankle-knee);
+  // Angles from straight down, positive when the segment points forward.
+  float turn_a=atan(a.x,-a.y),turn_b=atan(b.x,-b.y);
+  vec2 p=VERTEX.zy;
+  vec2 top=hip+spin(turn_a)*(p-hip);
+  vec2 low=knee+spin(turn_b)*(p-vec2(0.,knee_y));
+  // Toes stay flat while the heel comes up.
+  bool toes=pitch<0. && p.x>pivot.x;
+  vec2 sole=step_to+(toes?p:pivot+spin(pitch)*(p-pivot));
+  float calf=1.-smoothstep(knee_y-.075,knee_y+.075,local.y);
+  float foot=1.-smoothstep(.075,.135,local.y);
+  float free=(1.-arm)*(1.-smoothstep(hip_y-.15,hip_y+.05,local.y));
+  VERTEX.zy=mix(p,mix(mix(top,low,calf),sole,foot),free);
+  float angle=mix(mix(turn_a,turn_b,calf),toes?0.:pitch,foot)*free;
+  NORMAL.zy=spin(angle)*NORMAL.zy;
+ }
  float seat=seated*clamp((.88-local.y)/.415,0.,1.)*(1.-arm);
  VERTEX.y+=seat*.312;
  VERTEX.z+=seat*.365;
@@ -173,7 +219,13 @@ void fragment(){
   float around=atan(local.x-(sleeve?sign(local.x)*.24:0.),local.z)*(sleeve?26.:70.);
   if(band||roll) c*=.8+.09*sin(around)*detail;
   else c*=.95+.1*noise(vec2(local.x*7.+local.z*4.,local.y*11.));
-  if(style==2 && !sleeve && !roll && local.z>.06 && abs(local.x)<.0035) c*=.45;
+  if(style==2 && !sleeve && !roll && local.z>.02){
+   // Overlapping button band. Its edge fades instead of breaking into steps.
+   float soft=max(.0012,fwidth(local.x));
+   float strip=1.-smoothstep(.015-soft,.015+soft,abs(local.x));
+   float edge_line=1.-smoothstep(.0012,.0012+2.*soft,abs(local.x-.0155));
+   c*=1.-.09*strip-.34*edge_line*min(1.,.003/soft);
+  }
  }
  if(id==2) c*=.92+.15*noise(vec2(local.x*9.,local.y*6.+local.z*5.));
  ALBEDO=c*(.74+.26*smoothstep(.0,.44,local.y));

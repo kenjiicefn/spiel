@@ -1152,7 +1152,7 @@ func _process(dt):
 		var a = people[i]
 		var pose = guests.pose(state, i, tick)
 		var shown=pose.size()<5 or !pose[4]
-		if shown and a.visible and a.has_meta("place") and pose[3]==0. and guests.has_method("follow"):
+		if shown and a.visible and a.has_meta("place") and (pose[3]==0. or a.seated==0.) and guests.has_method("follow"):
 			pose=guests.follow(i,a.get_meta("place"),pose,dt)
 		a.visible=shown
 		if !shown: continue
@@ -1632,6 +1632,7 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 		if item<build.COUNTER and (!city.fixed_nodes.has(item-build.FIX) or !(state.level if item<10008 else state.terrace)): return
 		if item==10019:
 			if city.get("express_bar")==null or build.get("EXPRESS")==null: return
+		elif build.has_method("in_salon") and build.in_salon(item): pass
 		elif item>=10014 and (item-10014>=city.pots.size()): return
 	elif item>=10:
 		if item-10>=state.extra.size() or state.extra[item-10][0]!=kind: return
