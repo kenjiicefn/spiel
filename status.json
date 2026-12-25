@@ -30,7 +30,7 @@
    "head_sha": "b015fbf1d38f4e2165b750a9a9af6200a3ba40ce",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T15:29:12Z",
-   "status": "pending",
+   "status": "queued",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "25042561b929b9684a80d726a7e17bdab12c2052",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T15:29:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -72,7 +72,7 @@
    "head_sha": "cd2228b815a93764fbdfdcfc1474357bb4f19add",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T15:29:09Z",
-   "status": "pending",
+   "status": "queued",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -114,7 +114,7 @@
    "head_sha": "b84c182cdc8bfbd97f42b3f7edae90395953fd8a",
    "display_title": "Logoauswahl auf der Ambiente-Seite",
    "created_at": "2026-12-25T15:29:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -186,8 +186,8 @@
    "head_sha": "832466d0aeef5b3ed2a1472712f9e41d45a7dfc2",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T15:25:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -244,8 +244,8 @@
    "head_sha": "ed90633911c805083b6eeb545d4c0ff02956f5df",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T15:22:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -676,5 +676,5 @@
    }
   }
  ],
- "at": 1798212559716
+ "at": 1798212572534
 }
