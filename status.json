@@ -24,6 +24,118 @@
  ],
  "runs": [
   {
+   "id": 51806450736,
+   "run_number": 1166,
+   "head_branch": "team/kern",
+   "head_sha": "ed90633911c805083b6eeb545d4c0ff02956f5df",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T15:22:36Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806448326,
+   "run_number": 1165,
+   "head_branch": "team/spielsystem",
+   "head_sha": "7986b86d1aff318fdf28583e8dfad8b0388e94b2",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-25T15:22:35Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806445890,
+   "run_number": 1164,
+   "head_branch": "team/interface",
+   "head_sha": "5ea75d5cf10fb04154d941286ad0c2cab1fc46dc",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T15:22:34Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806445711,
+   "run_number": 1163,
+   "head_branch": "team/kern",
+   "head_sha": "ed90633911c805083b6eeb545d4c0ff02956f5df",
+   "display_title": "Fischgrät, Schachbrett, Terrazzo und Wandfarben im Oberflächenshader",
+   "created_at": "2026-12-25T15:22:34Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806445245,
+   "run_number": 1162,
+   "head_branch": "team/laden",
+   "head_sha": "3d24713a174dd172b88ef9c3098d3054c4356235",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T15:22:33Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806440450,
+   "run_number": 1161,
+   "head_branch": "team/spielsystem",
+   "head_sha": "7986b86d1aff318fdf28583e8dfad8b0388e94b2",
+   "display_title": "Wandfarben und Böden als Kauf mit Speicherung",
+   "created_at": "2026-12-25T15:22:31Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806440209,
+   "run_number": 1160,
+   "head_branch": "team/laden",
+   "head_sha": "3d24713a174dd172b88ef9c3098d3054c4356235",
+   "display_title": "Unterlage unter den Dielen, Wandfarbe und Boden im Café",
+   "created_at": "2026-12-25T15:22:31Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806439854,
+   "run_number": 1159,
+   "head_branch": "team/interface",
+   "head_sha": "5ea75d5cf10fb04154d941286ad0c2cab1fc46dc",
+   "display_title": "Farbmuster für Wände und Böden auf der Ambiente-Seite",
+   "created_at": "2026-12-25T15:22:31Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51805850951,
    "run_number": 1158,
    "head_branch": "team/npc",
@@ -592,109 +704,7 @@
     "expires_at": "2027-01-24T15:04:19Z",
     "created_at": "2026-12-25T15:04:26Z"
    }
-  },
-  {
-   "id": 51803521477,
-   "run_number": 1137,
-   "head_branch": "team/laden",
-   "head_sha": "c1f013cd41ab528434b5677ac0a2f626b44622ca",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T14:59:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.732",
-   "combined": true,
-   "file": {
-    "id": 17855138374,
-    "size_in_bytes": 111763433,
-    "expires_at": "2027-01-24T15:00:49Z",
-    "created_at": "2026-12-25T15:00:54Z"
-   }
-  },
-  {
-   "id": 51803521477,
-   "run_number": 1137,
-   "head_branch": "team/laden",
-   "head_sha": "c1f013cd41ab528434b5677ac0a2f626b44622ca",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T14:59:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.732",
-   "combined": false,
-   "file": {
-    "id": 17855431685,
-    "size_in_bytes": 104653149,
-    "expires_at": "2027-01-24T15:00:27Z",
-    "created_at": "2026-12-25T15:00:32Z"
-   }
-  },
-  {
-   "id": 51803519594,
-   "run_number": 1136,
-   "head_branch": "team/ausbau",
-   "head_sha": "3cf1c672ba29e9fb4441fd6faf8c379a979a7b05",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-25T14:59:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.731",
-   "combined": true,
-   "file": {
-    "id": 17855613150,
-    "size_in_bytes": 111763444,
-    "expires_at": "2027-01-24T15:01:43Z",
-    "created_at": "2026-12-25T15:01:49Z"
-   }
-  },
-  {
-   "id": 51803519594,
-   "run_number": 1136,
-   "head_branch": "team/ausbau",
-   "head_sha": "3cf1c672ba29e9fb4441fd6faf8c379a979a7b05",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-25T14:59:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.731",
-   "combined": false,
-   "file": {
-    "id": 17854728456,
-    "size_in_bytes": 104686277,
-    "expires_at": "2027-01-24T15:00:22Z",
-    "created_at": "2026-12-25T15:00:28Z"
-   }
-  },
-  {
-   "id": 51803517565,
-   "run_number": 1135,
-   "head_branch": "team/kern",
-   "head_sha": "76e8024187117f39b87a242f6c2c972dba1c36e6",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T14:59:35Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798211994356
+ "at": 1798212165510
 }
