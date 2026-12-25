@@ -30,12 +30,20 @@
    "head_sha": "3a4bd2c08588d305ddbff804d444b4d024c572fd",
    "display_title": "Stadt: alles Sichtbare als Blender-Modell",
    "created_at": "2026-12-25T18:38:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.814",
+   "combined": true,
+   "file": {
+    "id": 17865937205,
+    "size_in_bytes": 139819167,
+    "expires_at": "2027-01-24T18:39:50Z",
+    "created_at": "2026-12-25T18:39:55Z"
+   }
   },
   {
    "id": 51823967291,
@@ -568,65 +576,7 @@
     "expires_at": "2027-01-24T16:14:23Z",
     "created_at": "2026-12-25T16:14:29Z"
    }
-  },
-  {
-   "id": 51811446314,
-   "run_number": 1197,
-   "head_branch": "team/interface",
-   "head_sha": "d56a5c1947d6d434a2cb96d4f18b8e3f9ee5c008",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T16:03:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.792",
-   "combined": true,
-   "file": {
-    "id": 17858657705,
-    "size_in_bytes": 114458277,
-    "expires_at": "2027-01-24T16:04:19Z",
-    "created_at": "2026-12-25T16:04:24Z"
-   }
-  },
-  {
-   "id": 51811446314,
-   "run_number": 1197,
-   "head_branch": "team/interface",
-   "head_sha": "d56a5c1947d6d434a2cb96d4f18b8e3f9ee5c008",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T16:03:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.792",
-   "combined": false,
-   "file": {
-    "id": 17858314399,
-    "size_in_bytes": 104469007,
-    "expires_at": "2027-01-24T16:04:05Z",
-    "created_at": "2026-12-25T16:04:11Z"
-   }
-  },
-  {
-   "id": 51811445687,
-   "run_number": 1196,
-   "head_branch": "team/kern",
-   "head_sha": "b2b6b951b1f8181640beb4c2c7d602b1cd362ca0",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T16:03:12Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798223941979
+ "at": 1798224011527
 }
