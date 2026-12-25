@@ -1,0 +1,316 @@
+"""Eight street vehicles and a driver, Blender 4.3, millimetres.
++x is forward, y up, z to the right. Wheels have radius 350 and turn around z.
+Run: KIEZ_OUT=/tmp/barista python fahrzeuge.py [numbers], then fahrzeuge_import.gd."""
+import sys, os, json
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","produkte"))
+from formen import *
+dark,rubber,trim,chrome,cream="20282b","15191b","2b3236","c6d1d1","f3e6c8"
+lamp,red,amber,glasst="ffd890","c4302b","e8923a","cbe6ed"
+
+# name, paint, second paint, length, half width, axle x, deck line (x,y), cabin
+# cabin: base front/rear x, top front/rear x, roof y, half widths, side windows, rear glass
+CARS=[
+ dict(n="Limousine",p="2f6276",L=4560,W=905,ax=1370,y0=215,deck=[(2280,690),(2000,790),(900,925),(-1450,975),(-2100,960),(-2280,900)],
+  cab=(960,-1640,300,-1000,1450,800,600),win=[(.09,.44,.07,.46),(.475,.80,.50,.93)]),
+ dict(n="Kleinwagen",p="dfa73a",L=3820,W=860,ax=1190,y0=215,deck=[(1910,720),(1700,820),(900,960),(-1500,1010),(-1910,1000)],
+  cab=(1000,-1840,380,-1500,1530,770,600),win=[(.08,.47,.06,.47),(.505,.80,.51,.86)]),
+ dict(n="Kombi",p="6f8f72",L=4640,W=905,ax=1380,y0=215,deck=[(2320,690),(2050,790),(950,930),(-1500,985),(-2320,985)],
+  cab=(1010,-2240,350,-1930,1490,800,620),win=[(.075,.36,.06,.37),(.385,.63,.395,.66),(.66,.93,.69,.94)]),
+ dict(n="Oldtimer",p="7fb8a8",two=cream,L=3980,W=840,ax=1220,y0=235,deck=[(1990,640),(1820,800),(1400,900),(800,950),(-900,980),(-1500,900),(-1880,740),(-1990,600)],
+  cab=(740,-1330,390,-900,1500,690,540),win=[(.10,.52,.08,.53),(.56,.86,.57,.90)],old=True),
+ dict(n="Taxi",p="efe0b8",L=4680,W=915,ax=1400,y0=215,deck=[(2340,700),(2060,800),(950,935),(-1450,985),(-2150,965),(-2340,900)],
+  cab=(1000,-1640,330,-1030,1470,810,610),win=[(.09,.44,.07,.46),(.475,.80,.50,.93)],taxi=True),
+ dict(n="Gelaendewagen",p="59626a",L=4560,W=940,ax=1360,y0=290,deck=[(2280,860),(2080,980),(950,1080),(-1500,1120),(-2280,1110)],
+  cab=(1000,-2180,430,-1940,1740,830,660),win=[(.075,.38,.06,.39),(.405,.66,.41,.68),(.69,.92,.71,.93)],suv=True),
+ dict(n="Lieferwagen",p="f1ead8",two="2c5b50",flip=True,L=4860,W=960,ax=1480,y0=230,deck=[(2430,800),(2280,960),(1650,1090),(-2300,1120),(-2430,1110)],
+  cab=(1780,-2400,980,-2340,2080,890,800),win=[(.075,.29,.045,.27)],van=True),
+ dict(n="Coupe",p="b23a30",L=4380,W=915,ax=1340,y0=195,deck=[(2190,610),(1900,730),(800,870),(-1400,930),(-2000,930),(-2190,880)],
+  cab=(820,-1820,120,-820,1320,790,570),win=[(.11,.60,.09,.63),(.65,.80,.68,.90)]),
+]
+SECTION=[(0,.80),(.05,.92),(.16,.985),(.36,1.),(.60,1.),(.66,.985),(.80,.975),(.90,.945),(.965,.89),(1.,.80),(1.012,.5),(1.018,0)]
+
+def smooth(o,angle=38):
+    b.context.view_layer.objects.active=o
+    b.ops.object.select_all(action='DESELECT'); o.select_set(True)
+    b.ops.object.shade_smooth_by_angle(angle=m.radians(angle))
+def build(verts,faces,slots,tones):
+    mesh=b.data.meshes.new("Blech"); mesh.from_pydata([v(*p) for p in verts],[],faces)
+    o=b.data.objects.new("Blech",mesh); b.context.collection.objects.link(o)
+    for c in tones: finish(o,c)
+    for f,k in zip(mesh.polygons,slots): f.material_index=k; f.use_smooth=True
+    return o
+def lerp(a,c,t): return a+(c-a)*t
+def ease(points,x):
+    pts=sorted(points)
+    if x<=pts[0][0]: return pts[0][1]
+    for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+        if x<=x1: return lerp(y0,y1,(x-x0)/(x1-x0))
+    return pts[-1][1]
+def wheel_z(x,y,z,s,old):
+    """One wheel around the z axis, s is the outer side."""
+    def ring(prof,c,n=30):
+        verts=[];faces=[]
+        for j,(r,d) in enumerate(prof):
+            for i in range(n):
+                a=m.tau*i/n; verts.append((x+r*m.cos(a),y+r*m.sin(a),z+s*d))
+                if j: k=j*n+i; l=j*n+(i+1)%n; faces.append((k-n,l-n,l,k))
+        smooth(build(verts,faces,[0]*len(faces),[c]),45)
+    ring([(236,-95),(318,-98),(343,-80),(350,-40),(350,40),(343,80),(318,98),(236,95)],rubber)
+    ring([(236,95),(228,88),(214,60),(206,-80)],chrome)
+    ring([(214,30),(0,26)],"3b4347",24)
+    if old:
+        ring([(150,40),(140,66),(90,84),(0,90)],chrome,24)
+        ring([(236,96),(292,99)],cream)
+    else:
+        for i in range(5):
+            a=m.tau*i/5
+            for d in (-.13,.13):
+                rod((x+44*m.cos(a),y+44*m.sin(a),z+s*66),(x+218*m.cos(a+d),y+218*m.sin(a+d),z+s*78),17,chrome,8)
+        ring([(58,40),(56,78),(40,88),(0,90)],chrome,18)
+def rod(a,d,r,c,n=12):
+    """Cylinder without the bevel of formen.rod, wheels need many of them."""
+    p,q=v(*a),v(*d)
+    b.ops.mesh.primitive_cylinder_add(vertices=n,radius=r*.001,depth=(q-p).length,location=(p+q)/2)
+    o=b.context.object; o.rotation_euler=(q-p).to_track_quat('Z','Y').to_euler(); finish(o,c); smooth(o,50)
+def patch(points,c,r=4,n=6):
+    """Plain line along the bodywork, one mesh and no bevels."""
+    verts=[];faces=[]; ps=[Vector(p) for p in points]
+    for j,p in enumerate(ps):
+        d=(ps[min(j+1,len(ps)-1)]-ps[max(j-1,0)]).normalized()
+        u=d.cross(Vector((0,0,1)) if abs(d.z)<.8 else Vector((0,1,0))).normalized(); w=d.cross(u)
+        for i in range(n):
+            a=m.tau*i/n; verts.append(tuple(p+u*r*m.cos(a)+w*r*m.sin(a)))
+            if j: k=j*n+i; l=j*n+(i+1)%n; faces.append((k-n,l-n,l,k))
+    if faces: build(verts,faces,[0]*len(faces),[c])
+
+def car(k):
+    q=CARS[k]; L=q["L"]/2; W=q["W"]; y0=q["y0"]; ax=q["ax"]; old=q.get("old")
+    xs=[-L+q["L"]*i/200 for i in range(201)]
+    # Gently blurred deck line, so hood and boot flow into each other.
+    def deck(x): return sum(ease(q["deck"],x+d) for d in (-120,-60,0,60,120))/5
+    def width(x):
+        a=max(0,(abs(x)-L*.52)/(L*.48)); base=W*(1-(.30 if old else .15)*a**2.4)
+        return base+sum((34 if old else 20)*m.exp(-((x-s*ax)/360)**2) for s in (-1,1))
+    def side(x,y):
+        f=(y-y0)/(deck(x)-y0); return width(x)*ease(SECTION,f)
+    stations=[]
+    R=95 if old else 70
+    for i in range(5):
+        a=m.pi/2*i/5; stations.append((-L+R*(1-m.sin(a)),R*(1-m.cos(a))))
+    stations=[(-L+R*(1-m.cos(m.pi/2*i/5)),R*(1-m.sin(m.pi/2*i/5))) for i in range(5)]
+    n=46
+    stations+=[(-L+R+(2*L-2*R)*i/n,0) for i in range(n+1)]
+    stations+=[(-x,e) for x,e in stations[:5][::-1]]
+    ring=[(f,w) for f,w in SECTION]+[(f,-w) for f,w in SECTION[-2::-1]]
+    verts=[];faces=[];slots=[]; c=len(ring)
+    split=q.get("two")
+    for j,(x,e) in enumerate(stations):
+        top=deck(x)-e; low=y0+e*.8
+        for f,w in ring: verts.append((x,low+(top-low)*f,(width(x)-e)*w))
+        if j:
+            for i in range(c):
+                l=(i+1)%c; a=(j-1)*c; d=j*c
+                faces.append((a+i,d+i,d+l,a+l))
+                f=ring[min(i,l) if i<len(SECTION) else i][0]
+                fr=min(ring[i][0],ring[l][0])
+                slots.append(1 if fr<.05 or l==0 else (2 if split and ((fr>=.60)!=bool(q.get("flip"))) else 0))
+    faces+=[tuple(range(c))[::-1],tuple((len(stations)-1)*c+i for i in range(c))]; slots+=[0 if not q.get("flip") else 2]*2
+    body=build(verts,faces,slots,[q["p"],trim]+([split] if split else []))
+    b.context.view_layer.objects.active=body
+    b.ops.object.select_all(action='DESELECT'); body.select_set(True)
+    b.ops.object.mode_set(mode='EDIT'); b.ops.mesh.select_all(action='SELECT'); b.ops.mesh.normals_make_consistent(inside=False); b.ops.object.mode_set(mode='OBJECT')
+    for s in (-1,1):
+        for z in (-1,1):
+            b.ops.mesh.primitive_cylinder_add(vertices=40,radius=.408,depth=.44,location=v(s*ax,350,z*(W-60)),rotation=(m.pi/2,0,0))
+            cut=b.context.object; finish(cut,rubber)
+            mod=body.modifiers.new("Radlauf","BOOLEAN"); mod.object=cut; mod.operation='DIFFERENCE'; mod.solver='EXACT'; mod.material_mode='TRANSFER'
+            b.context.view_layer.objects.active=body; b.ops.object.modifier_apply(modifier="Radlauf")
+            b.data.objects.remove(cut)
+            # Arch lip follows the bulged side.
+            pts=[]
+            for i in range(19):
+                a=m.pi*(i/18)*1.16-.08*m.pi; x=s*ax+412*m.cos(a); y=max(350+412*m.sin(a),y0+30); pts.append((x,y,z*(side(x,y)+1)))
+            patch(pts,chrome if old else trim,13 if q.get("suv") else 7)
+    smooth(body)
+    # Cabin: window faces glass, everything else painted.
+    fb,rb,ft,rt,yr,wb,wt=q["cab"]
+    marks=sorted({0,1,*[t for w in q["win"] for t in (w[0],w[1])]})
+    tops={0:0,1:1}
+    for w in q["win"]: tops[w[0]]=w[2]; tops[w[1]]=w[3]
+    # (front share z | side share), kind of the segment that follows
+    loop=[]; wide=[0,.35,.7,.92]
+    for z in wide: loop.append(("f",z,"wind" if z<.92 else "post"))
+    for a,c2 in zip(marks,marks[1:]):
+        g=any(abs(a-w[0])<1e-6 for w in q["win"]); loop.append(("s",a,"side" if g else "post"))
+    loop.append(("s",1,"post"))
+    for z in wide[::-1]: loop.append(("r",z,"wind"))
+    full=[(a,t,1,s) for a,t,s in loop]+[(loop[i][0],loop[i][1],-1,loop[i-1][2]) for i in range(len(loop)-2,0,-1)]
+    levels=[0,.05,.3,.55,.8,.93,1]
+    def point(kind,t,sg,h):
+        w=lerp(wb,wt,h**1.25)
+        xf=lerp(fb,ft,h); xr=lerp(rb,rt,h)
+        if kind=="s": x=lerp(xf,xr,lerp(t,tops[t],h)); z=w
+        else:
+            z=w*t; x=xf+95*(1-t*t)*(1-.4*h) if kind=="f" else xr-60*(1-t*t)*(1-.4*h)
+            z=w*t
+        base=min(deck(max(min(x,L-90),-L+90))-6,yr)
+        if kind=="s" and t in(0,1): z=w*.975
+        return (x,lerp(base,yr,h),sg*z)
+    verts=[];faces=[];slots=[];n=len(full)
+    for h in levels: verts+=[point(kd,t,sg,h) for kd,t,sg,_ in full]
+    for j in range(len(levels)-1):
+        for i in range(n):
+            l=(i+1)%n; faces.append((j*n+i,j*n+l,(j+1)*n+l,(j+1)*n+i))
+            st=full[i][3]
+            rear=full[i][0]=="r" or full[l][0]=="r"
+            seen=st in("wind","side") and not(q.get("van") and rear and j<2)
+            slots.append(1 if j==0 else (2 if seen and j<5 else (0 if j==5 or st!="post" or not(0<i<n) else 0)))
+    roof=levels[-1]; cx=(ft+rt)/2; base=(len(levels)-1)*n
+    last=base
+    for sc,up in ((.95,20),(.82,44),(.5,60),(.2,65)):
+        verts+=[(cx+(verts[base+i][0]-cx)*sc,yr+up,verts[base+i][2]*sc) for i in range(n)]
+        new=len(verts)-n
+        for i in range(n): l=(i+1)%n; faces.append((last+i,last+l,new+l,new+i)); slots.append(0)
+        last=new
+    faces.append(tuple(last+i for i in range(n))); slots.append(0)
+    roofpaint=split if split and not q.get("flip") else q["p"]
+    cabin=build(verts,faces,slots,[roofpaint,rubber,glasst])
+    # Dark lining behind the painted posts and below the roof.
+    b.context.view_layer.objects.active=cabin
+    b.ops.object.select_all(action='DESELECT'); cabin.select_set(True)
+    b.ops.object.mode_set(mode='EDIT'); b.ops.mesh.select_all(action='SELECT'); b.ops.mesh.normals_make_consistent(inside=False); b.ops.object.mode_set(mode='OBJECT')
+    smooth(cabin,42)
+    lin=[(p[0]*.0+cx+(p[0]-cx)*.985,p[1]-14,p[2]*.975) for p in verts]
+    ff=[f[::-1] for f,s in zip(faces,slots) if s!=2]
+    build(lin,ff,[0]*len(ff),["39414a" if not old else "8c6a48"])
+    # Cabin floor hides the painted deck, seats, wheel and dashboard.
+    floor=[]
+    for i in range(12):
+        x=lerp(fb-40,rb+60,i/11); floor.append((x,deck(x)+16+(26 if q.get("van") else 8),wb*.90))
+    fv=[(x,y,s*z) for x,y,z in floor for s in(-1,1)]
+    build(fv,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(11)],[0]*11,[rubber])
+    seat="a8794f" if old or k==7 else "4a545b"
+    sx=lerp(fb,rb,.40 if not q.get("van") else .24); yb=deck(sx)
+    seats=[(sx,-1),(sx,1)]+([] if q.get("van") or k==7 else [(lerp(fb,rb,.72 if k not in(2,5) else .60),-1),(lerp(fb,rb,.72 if k not in(2,5) else .60),1)])
+    for x,s in seats:
+        h=min(300,(yr-yb)*.52)
+        box(x-60,yb+h*.5-10,s*wt*.56,120,h,wt*.72,seat,38); box(x-75,yb+h+62,s*wt*.56,80,120,wt*.34,seat,30)
+    if q.get("van"): box(lerp(fb,rb,.34),(yb+yr)/2,0,30,yr-yb-20,wt*1.8,"39414a",4)
+    dx=fb-250; box(dx+40,deck(dx)+30,0,230,80,wb*1.62,trim,30)
+    hub=(sx+390,yb+95,-wt*.56)
+    pts=[(hub[0]+60*m.sin(a)*.6,hub[1]+150*m.sin(a),hub[2]+150*m.cos(a)) for a in [m.tau*i/16 for i in range(17)]]
+    patch(pts,dark,13); rod(hub,(hub[0]+170,hub[1]-60,hub[2]),22,dark,8); rod((hub[0],hub[1],hub[2]-145),(hub[0],hub[1],hub[2]+145),12,dark,6)
+    # Panel gaps, belt line, handles.
+    lines=[]
+    def gap(bx,tx=None):
+        for s in(-1,1): patch([(x,y,s*(side(x,y)-1)) for x,y in [(bx,y0+70+(deck(bx)-y0-85)*i/7) for i in range(8)]],rubber,4)
+    ws=q["win"]; doors=[lerp(fb,rb,ws[0][0])+(60 if not q.get("van") else 40)]+[lerp(fb,rb,(ws[i][1]+ws[i+1][0])/2 if i+1<len(ws) else ws[i][1]+.02) for i in range(min(len(ws),2) if k not in(1,3,7) else 1)]
+    for x in doors:
+        if abs(abs(x)-ax)>425: gap(x)
+        else: 
+            for s in(-1,1): patch([(x,y,s*(side(x,y)-1)) for y in [lerp(350+m.sqrt(max(0,412**2-(abs(x)-ax)**2))+8,deck(x)-20,i/5) for i in range(6)]],rubber,4)
+    for a,c2 in zip(doors,doors[1:]):
+        for s in(-1,1): patch([(x,y0+72,s*(side(x,y0+72)-1)) for x in [lerp(a,c2,i/6) for i in range(7)] if abs(abs(x)-ax)>400],rubber,4)
+        hx=c2+150 if c2<a else c2-150; hy=lerp(y0,deck(hx),.82)
+        for s in(-1,1): rod((hx-65,hy,s*(side(hx,hy)+14)),(hx+65,hy,s*(side(hx,hy)+14)),12,chrome,8)
+    if old or q.get("taxi") or k in(0,2):
+        for s in(-1,1): patch([(x,lerp(y0,deck(x),.905),s*(side(x,lerp(y0,deck(x),.905))+1)) for x in [lerp(-L+200,L-200,i/22) for i in range(23)]],chrome,5)
+    # Sill guard.
+    for s in(-1,1): patch([(x,y0+34,s*(side(x,y0+34)+2)) for x in [lerp(-ax+430,ax-430,i/8) for i in range(9)]],trim if not old else chrome,16 if not q.get("suv") else 34)
+    # Hood and boot gaps across the deck.
+    def across(x,f=.86): patch([(x+(40 if x>0 else -20)*(1-t*t),deck(x+(40 if x>0 else -20)*(1-t*t))*1.0+lerp((deck(x)-y0)*.018,-(deck(x)-y0)*.02,abs(t)),t*width(x)*.80) for t in [i/8 for i in range(-8,9)]],rubber,4)
+    if not q.get("van"): across(fb+130)
+    if k in(0,4,7): across(rb-70)
+    for s in(-1,1): patch([(x,deck(x)-(deck(x)-y0)*.012,s*width(x)*.83) for x in [lerp(fb+130,L-170,i/8) for i in range(9)]],rubber,3.5)
+    # Nose and tail.
+    yf=deck(L)-0; mid=lerp(y0,yf,.60)
+    wf=width(L)-R
+    if old:
+        for s in(-1,1):
+            lathe_x(L-120,mid+60,s*(wf-90),[(0,150),(60,146),(98,128),(108,96),(104,-60)],chrome); lathe_x(L-112,mid+60,s*(wf-90),[(0,160),(56,150),(88,126)],lamp)
+            box(-L+20,mid-10,s*(wf-70),60,130,80,red,26); box(-L+16,mid-105,s*(wf-70),60,50,76,amber,18)
+        for i in range(5): box(L-6,mid-10+i*26-70,0,26,12,560,chrome,5)
+        for e in(-1,1): tube([(e*(L-170),y0+80,-W*.86),(e*(L+38),y0+80,-W*.5),(e*(L+52),y0+80,0),(e*(L+38),y0+80,W*.5),(e*(L-170),y0+80,W*.86)],38,chrome)
+    else:
+        van=q.get("van"); hh=78 if not van else 170
+        box(L-6,mid+6,0,30,92 if not q.get("suv") else 170,wf*1.02,rubber,18)
+        for i in range(3 if not q.get("suv") else 5): box(L+8,mid-22+i*28-(28 if q.get("suv") else 0),0,14,9,wf*.98,chrome if q.get("suv") else "465056",3)
+        rod((L+4,mid+8,0),(L+22,mid+8,0),46,chrome,20)
+        box(L-6,y0+100,0,40,110,wf*1.5,trim,26); 
+        for s in(-1,1):
+            slab(L-30,mid+18,s*(wf-70),90,hh+26,330,rubber,22,s*.34); slab(L-18,mid+18,s*(wf-72),88,hh,290,lamp,20,s*.34)
+            slab(L-2,y0+112,s*(wf-90),44,46,150,cream,14,s*.2)
+        yr0=deck(-L); mr=lerp(y0,yr0,.70)
+        tall=130 if k not in(1,2,5,6) else 250
+        for s in(-1,1):
+            slab(-L+34,mr,s*(wf-76),90,tall,300 if tall<200 else 150,red,20,-s*.34); slab(-L+28,mr-tall*.2,s*(wf-76),88,30,250 if tall<200 else 110,cream if k%2 else amber,8,-s*.34)
+        if tall<200: box(-L+4,mr+10,0,24,26,wf*1.1,red if k!=0 else chrome,8)
+        box(-L+8,y0+100,0,40,120,wf*1.55,trim,26)
+        for s in(-1,1) if k in(5,7) else (1,): rod((-L-22,y0+52,s*wf*.62),(-L+120,y0+52,s*wf*.62),34,chrome,16)
+    py=y0+165 if not old else y0+175
+    for e in(-1,1):
+        px=e*(L+16)
+        box(px,py+(0 if e>0 else 60),0,10,112,500,"f7f6ee",4); box(px+e*3,py+(0 if e>0 else 60),-232,8,108,38,"2a57a5",2)
+        text("K · LV %d"%(140+k*37),(px+e*7,py+(0 if e>0 else 60)-32,(200 if e>0 else -190)),86,rubber,e)
+    # Mirrors and wipers.
+    mx=lerp(fb,rb,.10)
+    for s in(-1,1):
+        rod((mx,deck(mx)+20,s*wb*.95),(mx+10,deck(mx)+70,s*(W+40)),16,trim,8); box(mx+10,deck(mx)+96,s*(W+70),96,120,190,q["p"] if not q.get("van") else trim,34); box(mx-40,deck(mx)+96,s*(W+70),8,92,160,"8fa3ab",3)
+    for z in(-300,200): 
+        a=point("f",abs(z)/wb,1,.03); c3=point("f",abs(z+270)/wb,1,.34); rod((a[0]+14,a[1]+16,z),(c3[0]+12,c3[1]+12,z+270),7,rubber,6)
+    if q.get("taxi"):
+        box(cx+60,yr+118,0,150,112,420,lamp,26); box(cx+60,yr+60,0,170,16,440,rubber,5)
+        for e in(-1,1): text("TAXI",(cx+60+e*77,yr+84,e*150),110,rubber,e)
+    if q.get("suv"):
+        for s in(-1,1): tube([(ft-140,yr+30,s*wt*.86),(ft-240,yr+100,s*wt*.86),(rt+240,yr+100,s*wt*.86),(rt+110,yr+30,s*wt*.86)],19,chrome)
+    if k==2:
+        for s in(-1,1): tube([(ft-120,yr+26,s*wt*.86),(ft-200,yr+72,s*wt*.86),(rt+200,yr+72,s*wt*.86),(rt+110,yr+26,s*wt*.86)],15,trim)
+        # Holiday luggage on the rack.
+        box(-700,yr+170,-150,820,190,520,"8d5a36",50); box(-600,yr+150,270,560,150,260,"b23a30",40)
+        for x in(-950,-450): box(x,yr+172,-150,44,198,530,trim,8)
+    if q.get("van"):
+        for s in(-1,1):
+            # Lettering and rules lie on the slanted side wall.
+            tilt=m.atan2(wb-wt,yr-yb)
+            wall=lambda y: s*(lerp(wb,wt,((y-yb)/(yr-yb))**1.25)+5)
+            y=lerp(yb,yr,.42); mx0=lerp(fb,rb,.64)
+            text("KIEZKURIER",(mx0-s*790,y-60,wall(y)),290,"2c5b50",0,s); b.context.view_layer.objects.active.rotation_euler.x=m.pi/2-tilt
+            for e,c3 in((-170,"d8aa62"),(230,"2c5b50")): patch([(mx0-800,y+e,wall(y+e)),(mx0+800,y+e,wall(y+e))],c3,9)
+        for z in(0,): box(rb-14,(yb+yr)/2,z,10,yr-yb-160,8,rubber,1)
+    save("Fahrzeug%d"%k)
+    for e in(-1,1):
+        for s in(-1,1): wheel_z(0,0,s*(W-118),s,old)
+        save("Fahrzeug%d_Achse%d"%(k,0 if e<0 else 1))
+    info={"axle":ax,"seat":[sx,yb,-wt*.56],"wheel":hub[0]-sx,"roof":yr,"paint":q["p"],"two":split or ""}
+    json.dump(info,open(out+"/Fahrzeug%d.json"%k,"w"))
+
+def lathe_x(x,y,z,prof,c,n=24):
+    verts=[];faces=[]
+    for j,(r,d) in enumerate(prof):
+        for i in range(n):
+            a=m.tau*i/n; verts.append((x+d,y+r*m.cos(a),z+r*m.sin(a)))
+            if j: k=j*n+i; l=j*n+(i+1)%n; faces.append((k-n,l-n,l,k))
+    smooth(build(verts,faces,[0]*len(faces),[c]))
+def slab(x,y,z,w,h,d,c,r,yaw):
+    box(x,y,z,w,h,d,c,r); b.context.object.rotation_euler.z=-yaw
+def text(word,p,size,c,e,s=0):
+    """e = +1/-1 reads from the front/rear, otherwise s = side."""
+    cu=b.data.curves.new("Schrift","FONT"); cu.body=word; cu.size=size*.001; cu.extrude=.001; cu.resolution_u=2
+    o=b.data.objects.new("Schrift",cu); b.context.collection.objects.link(o); o.location=v(*p)
+    o.rotation_euler=(m.pi/2,0,(m.pi/2*e) if e else (0 if s>0 else m.pi)); b.context.view_layer.objects.active=o
+    finish(o,c)
+
+def driver():
+    """Upper body, hip at the origin, hands on a wheel 390 mm ahead."""
+    skin,shirt="c98f6b","3f6f86"
+    b.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=.105,location=v(10,400,0)); o=b.context.object; o.scale=(1,.88,1.18); finish(o,skin); smooth(o,60)
+    b.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=.113,location=v(-12,424,0)); o=b.context.object; o.scale=(1,.93,1.05); finish(o,"3a2a22"); smooth(o,60)
+    rod((-10,250,0),(0,320,0),46,skin,14)
+    lathe(-20,-40,0,[(0,0),(150,0),(168,120),(170,230),(120,290),(56,312),(0,312)],shirt,22); b.context.view_layer.objects.active=None
+    for s in(-1,1):
+        tube([(-10,215,s*165),(120,110,s*205),(255,75,s*175)],46,shirt); tube([(250,78,s*176),(385,110,s*130)],34,skin)
+    save("Fahrer")
+
+jobs=[int(x) for x in sys.argv[1:]] or list(range(8))
+for k in jobs: car(k)
+if 0 in jobs: driver()

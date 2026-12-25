@@ -1,0 +1,51 @@
+extends SceneTree
+# City edge: train timetable, traffic turns out of sight, evening light, shop
+# displays, the bus route stays continuous and the lane fronts leave the way free.
+const Edge=preload("res://stadt/stadtrand.gd")
+func _initialize(): run.call_deferred()
+func run():
+	var g=load("res://game.tscn").instantiate()
+	root.add_child(g)
+	g.set_process(false)
+	g.Service.admin(g)
+	var edge=g.city.get_node("Stadtrand")
+	for kind in ["Osttor","Hochbahn"]: assert(edge.find_child(kind,true,false)!=null)
+	assert(g.city.displays.size()>=12)
+	for trade in g.city.displays: assert(ResourceLoader.exists(Edge.FOLDER%("Auslage"+trade)),trade)
+	# One train per headway, continuous motion and gone in between.
+	var hidden=false
+	var last=null
+	for i in 400:
+		edge.step(i*.1)
+		if !edge.train.visible:
+			hidden=true
+			last=null
+			continue
+		if last!=null: assert(absf(edge.train.position.z-last)<Edge.SPEED*.1+.01)
+		last=edge.train.position.z
+	assert(hidden)
+	# Cars vanish beyond both landmarks only.
+	assert(g.city.LOOP*.5>absf(Edge.WEST)+8. and g.city.LOOP*.5>Edge.EAST+8.)
+	# Bus: no jump within sight, over two full rounds for both timetables.
+	var bus=g.city.transit
+	for flags in [16,80]:
+		g.state.district=flags
+		var before=null
+		for i in 3600:
+			g.state.time=1000.+i*.05
+			bus.step(g,.05)
+			var x=bus.bus.position.x
+			if before!=null and absf(x-before)>2.: assert(absf(x)>75. and absf(before)>75.,"Bus springt %s nach %s"%[before,x])
+			before=x
+	# Evening switches lights, flats and headlights.
+	for dark in [true,false]:
+		g.state.evening=dark
+		edge._process(0.)
+		assert(edge.night.visible==dark)
+		assert(edge.glowing.size()>4 and edge.glowing.all(func(m): return m.emission_enabled==dark))
+		assert(edge.beams.size()==g.city.cars.size() and edge.beams[0].visible==dark)
+	# The pavement in front of the new bays stays walkable.
+	for z in range(-19,5):
+		assert(g.city.allowed(Vector2(16.75,z)),"%d"%z)
+	print("STADTRAND OK")
+	quit()

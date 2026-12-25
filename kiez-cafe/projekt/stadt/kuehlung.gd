@@ -1,4 +1,5 @@
 extends Node
+const Kit=preload("res://stadt/bausatz.gd")
 
 const WIDTH=.92
 const START=-27.52
@@ -25,13 +26,6 @@ func setup(shop):
 	# A stable RPC path below the game, independent of generated city node names.
 	name="DepotCooling"
 	game.add_child.call_deferred(self)
-	var glass=StandardMaterial3D.new()
-	glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-	glass.albedo_color=Color(.56,.85,.98,.14)
-	glass.roughness=.12
-	var pane=BoxMesh.new()
-	pane.size=Vector3(.854,1.71,.006)
-	pane.material=glass
 	for side in [1,-1]:
 		for i in 6:
 			var door=preload("res://stadt/markt/kuehltuer.scn").instantiate()
@@ -39,7 +33,8 @@ func setup(shop):
 			door.position=Vector3(24-side*(1.55-.054*(i%2)),.996,START+WIDTH*(i+.5))
 			door.rotation.y=side*PI/2.
 			var window=MeshInstance3D.new()
-			window.mesh=pane
+			window.mesh=Kit.mesh("GlasKuehl")
+			window.material_override=Kit.clear(Color(.56,.85,.98,.14),.12)
 			window.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			door.add_child(window)
 			shop.Tag.label(door,"+4 °C",Vector3(-.309,.772,.017),.046)

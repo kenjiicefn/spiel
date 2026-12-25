@@ -1,0 +1,52 @@
+extends SceneTree
+# Turns the GLBs of the kit into single-surface meshes with vertex colours.
+# Usage: KIEZ_OUT=... godot --headless -s ../tests/stadt/bausatz_import.gd -- Name ...
+const KINDS=["metal","wood","brick","plaster","stone","leaf","lamp","glass","cloth","asphalt","enamel"]
+func _initialize():
+	var src=OS.get_environment("KIEZ_OUT")
+	if src.is_empty(): src="/tmp/barista"
+	var dest="res://stadt/modelle/"
+	DirAccess.make_dir_recursive_absolute(dest)
+	var size=0
+	for key in OS.get_cmdline_user_args():
+		var doc=GLTFDocument.new()
+		var state=GLTFState.new()
+		state.create_animations=false
+		if doc.append_from_file(src.path_join(key+".glb"),state)!=OK:
+			push_error(key)
+			quit(1)
+			return
+		var model=doc.generate_scene(state)
+		var source=model.find_children("*","MeshInstance3D",true,false)[0].mesh
+		var all=[PackedVector3Array(),PackedVector3Array(),PackedColorArray(),PackedInt32Array()]
+		# A mesh holds 256 materials, Godot drops the rest of a richer model.
+		assert(source.get_surface_count()==state.materials.size(),key+" too many tones")
+		for i in source.get_surface_count():
+			var label=source.surface_get_material(i).resource_name.split("/")
+			var tone=Color(1,0,1) if label[0]=="T" else (Color(1,0,.5) if label[0]=="S" else Color(label[0]))
+			assert(label[1] in KINDS,key+" "+label[1])
+			tone.a=KINDS.find(label[1])*.1
+			var data=source.surface_get_arrays(i)
+			var start=all[0].size()
+			all[0].append_array(data[Mesh.ARRAY_VERTEX])
+			all[1].append_array(data[Mesh.ARRAY_NORMAL])
+			var colors=PackedColorArray()
+			colors.resize(data[Mesh.ARRAY_VERTEX].size())
+			colors.fill(tone)
+			all[2].append_array(colors)
+			for k in data[Mesh.ARRAY_INDEX]: all[3].append(start+k)
+		var arrays=[]
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX]=all[0]
+		arrays[Mesh.ARRAY_NORMAL]=all[1]
+		arrays[Mesh.ARRAY_COLOR]=all[2]
+		arrays[Mesh.ARRAY_INDEX]=all[3]
+		var mesh=ImporterMesh.new()
+		mesh.add_surface(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		# The shader bends the water jet along its rings, so it keeps them all.
+		if !key.begins_with("Baum") and key!="Strahl": mesh.generate_lods(25.,60.,[])
+		assert(ResourceSaver.save(mesh.get_mesh(),dest+key+".res",ResourceSaver.FLAG_COMPRESS)==OK)
+		size+=all[3].size()/3
+		model.free()
+	print("BAUSATZ ",OS.get_cmdline_user_args().size()," Modelle ",size," Dreiecke")
+	quit()
