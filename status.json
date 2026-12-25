@@ -33,12 +33,42 @@
    "head_sha": "2e61002f0ef72448b9683f546b927af2590e2355",
    "display_title": "Merge pull request #292 from kenjiicefn/team/stadt",
    "created_at": "2026-12-25T20:43:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.871",
+   "combined": true,
+   "file": {
+    "id": 17871192854,
+    "size_in_bytes": 150670174,
+    "expires_at": "2027-01-24T20:44:59Z",
+    "created_at": "2026-12-25T20:45:06Z"
+   }
+  },
+  {
+   "id": 51845348831,
+   "run_number": 1276,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2e61002f0ef72448b9683f546b927af2590e2355",
+   "display_title": "Merge pull request #292 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-25T20:43:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.871",
+   "combined": false,
+   "file": {
+    "id": 17872090302,
+    "size_in_bytes": 150669710,
+    "expires_at": "2027-01-24T20:44:24Z",
+    "created_at": "2026-12-25T20:44:30Z"
+   }
   },
   {
    "id": 51845342594,
@@ -591,51 +621,7 @@
     "expires_at": "2027-01-24T19:56:13Z",
     "created_at": "2026-12-25T19:56:20Z"
    }
-  },
-  {
-   "id": 51839006170,
-   "run_number": 1254,
-   "head_branch": "team/produkte",
-   "head_sha": "696c14ffbacbbbcc8ca2b6f938e5ab52811e7701",
-   "display_title": "Backwaren und Kaffeebezug aus Blender",
-   "created_at": "2026-12-25T19:49:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.849",
-   "combined": true,
-   "file": {
-    "id": 17869487227,
-    "size_in_bytes": 148067986,
-    "expires_at": "2027-01-24T19:50:57Z",
-    "created_at": "2026-12-25T19:51:05Z"
-   }
-  },
-  {
-   "id": 51839006170,
-   "run_number": 1254,
-   "head_branch": "team/produkte",
-   "head_sha": "696c14ffbacbbbcc8ca2b6f938e5ab52811e7701",
-   "display_title": "Backwaren und Kaffeebezug aus Blender",
-   "created_at": "2026-12-25T19:49:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.849",
-   "combined": false,
-   "file": {
-    "id": 17869061809,
-    "size_in_bytes": 105025891,
-    "expires_at": "2027-01-24T19:50:24Z",
-    "created_at": "2026-12-25T19:50:29Z"
-   }
   }
  ],
- "at": 1798231496316
+ "at": 1798231524460
 }
