@@ -37,6 +37,7 @@ func run():
 		assert(g.city.allowed(g.pos) and g.target==50+i)
 	assert(!g.city.allowed(Vector2(11.15,-5)))
 	var old=s.duplicate(true)
+	old.erase("rear_free")
 	old.sites=g.Ausbau.SITES.map(func(p): return p+g.Ausbau.OLD_MOVE)
 	old.sites.reverse()
 	g.Ausbau.prepare(old)
