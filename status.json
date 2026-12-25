@@ -540,51 +540,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51812679229,
-   "run_number": 1205,
-   "head_branch": "team/npc",
-   "head_sha": "489fadf15e0db8ecad1682dd3d45269ec85217e0",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T16:13:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.800",
-   "combined": true,
-   "file": {
-    "id": 17858607512,
-    "size_in_bytes": 115297674,
-    "expires_at": "2027-01-24T16:14:22Z",
-    "created_at": "2026-12-25T16:14:28Z"
-   }
-  },
-  {
-   "id": 51812679229,
-   "run_number": 1205,
-   "head_branch": "team/npc",
-   "head_sha": "489fadf15e0db8ecad1682dd3d45269ec85217e0",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T16:13:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.800",
-   "combined": false,
-   "file": {
-    "id": 17859306817,
-    "size_in_bytes": 106135232,
-    "expires_at": "2027-01-24T16:14:00Z",
-    "created_at": "2026-12-25T16:14:06Z"
-   }
   }
  ],
- "at": 1798226149785
+ "at": 1798226165249
 }
