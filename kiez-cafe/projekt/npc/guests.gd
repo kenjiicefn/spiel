@@ -365,15 +365,16 @@ func pose(s, i, clock):
 			return [trip[0],0.,0.,0.,boarding and wait>=.5]
 		# Walk home along the pavement and out of sight at the end of the street.
 		var far=since*1.4
-		if far<45.8: return [Vector2(-2.2-far,7.71),-PI*.5,1.,0.]
+		if far<68.: return [Vector2(-2.2-far,7.71),-PI*.5,1.,0.]
 	if s.get("coming",{}).has(i) and s.minute<1200.: return outside(s,i)
 	if slot==0 and s.minute<1200.: return outside(s,i)
 	return [Vector2(-48,7.71),0.,0.,0.,true]
 
-# People who only pass by. They keep to the pavement opposite the café.
+# People who only pass by. They keep to the pavement opposite the café and
+# leave through the town gate or below the railway, out of the player's reach.
 func passer(i,clock):
 	var direction = 1 if i % 2 else -1
-	var x=wrapf(clock*1.17+floori(i/2.)*(96./5.),-48.,48.)*direction
+	var x=wrapf(clock*1.17+floori(i/2.)*(142./5.),-71.,71.)*direction
 	return [Vector2(x,19.8 if direction>0 else 20.35),direction*PI*.5,1.,0.]
 
 # A sale can call a guest forward early, or free a till at once. Let the body

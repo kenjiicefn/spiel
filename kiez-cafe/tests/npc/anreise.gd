@@ -34,9 +34,14 @@ func run():
 				var place=actor.get_meta("place")
 				var visit=g.state.visits[i]
 				var chair=visit[1]>=0 and place.distance_to(g.guests.chair(visit[1]))<1.2 if !visit.is_empty() else false
-				assert(chair or g.city.allowed(place),"wall %d %s"%[i,place])
+				assert(chair or free_way(g,place),"wall %d %s"%[i,place])
 			before[i]=[p,actor.visible]
 		served=g.state.sold+g.state.lost
 	assert(served>=4,str(served))
 	print("ANREISE OK  ",served)
 	quit()
+
+# The player's range ends at 49 m, people walk on to the gate and the railway.
+func free_way(g,p):
+	if absf(p.x)<48.9 or absf(p.x)>80.: return g.city.allowed(p)
+	return p.y>6.2 and p.y<21.5 and !g.city.walls.any(func(rect): return rect.has_point(p))

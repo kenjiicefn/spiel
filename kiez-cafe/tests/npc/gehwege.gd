@@ -13,7 +13,7 @@ func run():
 		var positions=[]
 		for i in g.passers.size():
 			var p=g.guests.passer(i,frame*.1/1.17)[0]
-			assert(g.city.allowed(p),str(p))
+			assert(free_way(g,p),str(p))
 			for other in positions: assert(p.distance_to(other)>.5)
 			positions.append(p)
 	# The lanes to the entrance stay clear with the whole district built.
@@ -26,3 +26,8 @@ func run():
 	for x in range(-480,-22): assert(g.city.allowed(Vector2(x*.1,7.71)),str(x))
 	print("GEHWEGE OK")
 	quit()
+
+# The player's range ends at 49 m, people walk on to the gate and the railway.
+func free_way(g,p):
+	if absf(p.x)<48.9 or absf(p.x)>80.: return g.city.allowed(p)
+	return p.y>6.2 and p.y<21.5 and !g.city.walls.any(func(rect): return rect.has_point(p))
