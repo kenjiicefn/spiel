@@ -58,12 +58,20 @@
    "head_sha": "9da83bab98f58bfdc14945ac23c9ab2d16fe4374",
    "display_title": "Stadtplan-Test mit freiem Lager vor der Bestellung",
    "created_at": "2026-12-25T14:04:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.683",
+   "combined": true,
+   "file": {
+    "id": 17853062876,
+    "size_in_bytes": 103710556,
+    "expires_at": "2027-01-24T14:05:19Z",
+    "created_at": "2026-12-25T14:05:25Z"
+   }
   },
   {
    "id": 51796715497,
@@ -86,12 +94,20 @@
    "head_sha": "55db251212d839f57d3ccfb1967e6de155747c9f",
    "display_title": "Galeriekassen mit einem Gerät je Theke",
    "created_at": "2026-12-25T14:03:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.681",
+   "combined": true,
+   "file": {
+    "id": 17853416092,
+    "size_in_bytes": 103710553,
+    "expires_at": "2027-01-24T14:05:14Z",
+    "created_at": "2026-12-25T14:05:20Z"
+   }
   },
   {
    "id": 51796697677,
@@ -100,12 +116,42 @@
    "head_sha": "3e490e9223a1abaaf440ac61aceaf6f975cc323f",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T14:03:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.680",
+   "combined": true,
+   "file": {
+    "id": 17853177432,
+    "size_in_bytes": 103710556,
+    "expires_at": "2027-01-24T14:05:07Z",
+    "created_at": "2026-12-25T14:05:13Z"
+   }
+  },
+  {
+   "id": 51796697677,
+   "run_number": 1085,
+   "head_branch": "team/laden",
+   "head_sha": "3e490e9223a1abaaf440ac61aceaf6f975cc323f",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T14:03:54Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.680",
+   "combined": false,
+   "file": {
+    "id": 17852108520,
+    "size_in_bytes": 103454082,
+    "expires_at": "2027-01-24T14:04:38Z",
+    "created_at": "2026-12-25T14:04:43Z"
+   }
   },
   {
    "id": 51796692254,
@@ -114,12 +160,20 @@
    "head_sha": "3e490e9223a1abaaf440ac61aceaf6f975cc323f",
    "display_title": "Zweiseitige Kasse aus Blender ersetzt gestaffelte Monitore",
    "created_at": "2026-12-25T14:03:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.679",
+   "combined": true,
+   "file": {
+    "id": 17851554998,
+    "size_in_bytes": 103710554,
+    "expires_at": "2027-01-24T14:05:10Z",
+    "created_at": "2026-12-25T14:05:16Z"
+   }
   },
   {
    "id": 51796681709,
@@ -662,5 +716,5 @@
    }
   }
  ],
- "at": 1798207503564
+ "at": 1798207532490
 }
