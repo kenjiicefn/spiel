@@ -30,7 +30,7 @@
    "head_sha": "cb4b589bd2542735b84913f36169ac465fd59e7a",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T14:49:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +44,7 @@
    "head_sha": "35b0e377bea70a87dd3c7ca61494a0deba59e1d6",
    "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
    "created_at": "2026-12-25T14:49:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "fe4f19fd947ea9dd05b0389d4ea988987d937abf",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T14:49:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -72,7 +72,7 @@
    "head_sha": "cb264d83c93854ab01a6a76b3b72fe74d98556fc",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T14:49:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -86,7 +86,7 @@
    "head_sha": "9f28fe67106a94a57bf07828129042484e7a4079",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T14:49:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -100,7 +100,7 @@
    "head_sha": "cb4b589bd2542735b84913f36169ac465fd59e7a",
    "display_title": "Möbelmenü mit Lesesalon",
    "created_at": "2026-12-25T14:49:01Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -114,7 +114,7 @@
    "head_sha": "35b0e377bea70a87dd3c7ca61494a0deba59e1d6",
    "display_title": "Sessel und Tische im Lesesalon frei umstellbar",
    "created_at": "2026-12-25T14:49:01Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -128,7 +128,7 @@
    "head_sha": "fe4f19fd947ea9dd05b0389d4ea988987d937abf",
    "display_title": "Abholmonitore höher gehängt, Speisekarte vom Eingang aus lesbar",
    "created_at": "2026-12-25T14:48:59Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -142,7 +142,7 @@
    "head_sha": "cb264d83c93854ab01a6a76b3b72fe74d98556fc",
    "display_title": "Standfuß ohne Rutschen, weiches Anfahren und Anhalten, kein Sprung be…",
    "created_at": "2026-12-25T14:48:59Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -156,7 +156,7 @@
    "head_sha": "9f28fe67106a94a57bf07828129042484e7a4079",
    "display_title": "Menschlicher Gang mit Knie, Fersenaufsatz und Abrollen; Sitzplätze fo…",
    "created_at": "2026-12-25T14:48:59Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -636,73 +636,7 @@
     "expires_at": "2027-01-24T14:18:13Z",
     "created_at": "2026-12-25T14:18:19Z"
    }
-  },
-  {
-   "id": 51798337334,
-   "run_number": 1102,
-   "head_branch": "team/npc",
-   "head_sha": "dd80354c19378c7886055c7e1f02708fbc6440f1",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T14:16:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.697",
-   "combined": true,
-   "file": {
-    "id": 17853812063,
-    "size_in_bytes": 104346305,
-    "expires_at": "2027-01-24T14:18:16Z",
-    "created_at": "2026-12-25T14:18:23Z"
-   }
-  },
-  {
-   "id": 51798337334,
-   "run_number": 1102,
-   "head_branch": "team/npc",
-   "head_sha": "dd80354c19378c7886055c7e1f02708fbc6440f1",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T14:16:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.697",
-   "combined": false,
-   "file": {
-    "id": 17852723492,
-    "size_in_bytes": 104490523,
-    "expires_at": "2027-01-24T14:18:05Z",
-    "created_at": "2026-12-25T14:18:11Z"
-   }
-  },
-  {
-   "id": 51798336519,
-   "run_number": 1101,
-   "head_branch": "team/interface",
-   "head_sha": "0bef7bb4c28bfc8dc67884c876cfd1c16cab1697",
-   "display_title": "Menüs: einheitliche Schrift, Meldungen unter dem Fenster, richtige Re…",
-   "created_at": "2026-12-25T14:16:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.696",
-   "combined": true,
-   "file": {
-    "id": 17853506552,
-    "size_in_bytes": 104346305,
-    "expires_at": "2027-01-24T14:18:11Z",
-    "created_at": "2026-12-25T14:18:16Z"
-   }
   }
  ],
- "at": 1798210147250
+ "at": 1798210172271
 }
