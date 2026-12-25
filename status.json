@@ -110,12 +110,42 @@
    "head_sha": "86fa02d5668419c47104db0cfb1cba32a5c4201e",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T17:26:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.808",
+   "combined": true,
+   "file": {
+    "id": 17862861382,
+    "size_in_bytes": 124380454,
+    "expires_at": "2027-01-24T17:28:26Z",
+    "created_at": "2026-12-25T17:28:32Z"
+   }
+  },
+  {
+   "id": 51821772684,
+   "run_number": 1213,
+   "head_branch": "team/npc",
+   "head_sha": "86fa02d5668419c47104db0cfb1cba32a5c4201e",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T17:26:50Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.808",
+   "combined": false,
+   "file": {
+    "id": 17862985324,
+    "size_in_bytes": 106135327,
+    "expires_at": "2027-01-24T17:27:36Z",
+    "created_at": "2026-12-25T17:27:41Z"
+   }
   },
   {
    "id": 51821767786,
@@ -146,12 +176,20 @@
    "head_sha": "86fa02d5668419c47104db0cfb1cba32a5c4201e",
    "display_title": "Passanten gehen bis zum Tor und unter die Hochbahn",
    "created_at": "2026-12-25T17:26:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.806",
+   "combined": true,
+   "file": {
+    "id": 17862842406,
+    "size_in_bytes": 124380438,
+    "expires_at": "2027-01-24T17:28:24Z",
+    "created_at": "2026-12-25T17:28:30Z"
+   }
   },
   {
    "id": 51821767442,
@@ -598,5 +636,5 @@
    }
   }
  ],
- "at": 1798219708580
+ "at": 1798219722282
 }
