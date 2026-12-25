@@ -1192,13 +1192,8 @@ func showroom(id,meal=false):
 	env.ambient_light_color=Color("fff3dc")
 	env.ambient_light_energy=.55
 	camera.environment=env
-	var base=MeshInstance3D.new()
-	base.mesh=SphereMesh.new()
+	var base=preload("res://interface/modell.gd").put(vp,"Podest")
 	base.scale=Vector3(.68*height,.024,.37*height)
-	var mat=StandardMaterial3D.new()
-	mat.albedo_color=Color("b1a58d")
-	base.material_override=mat
-	vp.add_child(base)
 
 func backdrop():
 	var grad=Gradient.new()
