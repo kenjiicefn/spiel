@@ -99,6 +99,7 @@ func city():
 	if get_parent().has_method("shop_pay"):
 		retail=preload("res://stadt/kaufhaus.gd").new()
 		retail.build(self)
+		preload("res://stadt/hofwand.gd").build(self)
 	for x in [14,24,34]: Advent.garland(g,x,3.04,36.02,9.42)
 	Advent.garland(g,24,2.93,-19.49,11.86)
 	add_child(festive)
