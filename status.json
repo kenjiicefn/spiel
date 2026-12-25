@@ -44,12 +44,20 @@
    "head_sha": "8960513e3b58c4eca5b8666ed7b250692aa0c26a",
    "display_title": "P-Schilder ohne Spiegelschrift auf der Rückseite",
    "created_at": "2026-12-25T14:17:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.702",
+   "combined": true,
+   "file": {
+    "id": 17853697640,
+    "size_in_bytes": 104346305,
+    "expires_at": "2027-01-24T14:18:13Z",
+    "created_at": "2026-12-25T14:18:18Z"
+   }
   },
   {
    "id": 51798345990,
@@ -86,12 +94,42 @@
    "head_sha": "0bef7bb4c28bfc8dc67884c876cfd1c16cab1697",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T14:17:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.699",
+   "combined": true,
+   "file": {
+    "id": 17853806155,
+    "size_in_bytes": 104346308,
+    "expires_at": "2027-01-24T14:18:11Z",
+    "created_at": "2026-12-25T14:18:17Z"
+   }
+  },
+  {
+   "id": 51798341394,
+   "run_number": 1104,
+   "head_branch": "team/interface",
+   "head_sha": "0bef7bb4c28bfc8dc67884c876cfd1c16cab1697",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T14:17:01Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.699",
+   "combined": false,
+   "file": {
+    "id": 17853158339,
+    "size_in_bytes": 104431519,
+    "expires_at": "2027-01-24T14:17:42Z",
+    "created_at": "2026-12-25T14:17:47Z"
+   }
   },
   {
    "id": 51798340275,
@@ -100,12 +138,20 @@
    "head_sha": "bd599df8e3b931cd1db3a6513894d46e746e3c66",
    "display_title": "Terminalkopf mit Hausschrift",
    "created_at": "2026-12-25T14:17:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.698",
+   "combined": true,
+   "file": {
+    "id": 17854036020,
+    "size_in_bytes": 104346304,
+    "expires_at": "2027-01-24T14:18:13Z",
+    "created_at": "2026-12-25T14:18:19Z"
+   }
   },
   {
    "id": 51798337334,
@@ -128,12 +174,20 @@
    "head_sha": "0bef7bb4c28bfc8dc67884c876cfd1c16cab1697",
    "display_title": "Menüs: einheitliche Schrift, Meldungen unter dem Fenster, richtige Re…",
    "created_at": "2026-12-25T14:16:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.696",
+   "combined": true,
+   "file": {
+    "id": 17853506552,
+    "size_in_bytes": 104346305,
+    "expires_at": "2027-01-24T14:18:11Z",
+    "created_at": "2026-12-25T14:18:16Z"
+   }
   },
   {
    "id": 51798332201,
@@ -170,12 +224,20 @@
    "head_sha": "775fb9725cf017d4c747852f9ee24857437e35eb",
    "display_title": "Kleidung im Figuren-Shader neu: glatte Säume, Strick, Streifen, Jacke…",
    "created_at": "2026-12-25T14:16:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.693",
+   "combined": true,
+   "file": {
+    "id": 17854045800,
+    "size_in_bytes": 104346228,
+    "expires_at": "2027-01-24T14:18:06Z",
+    "created_at": "2026-12-25T14:18:11Z"
+   }
   },
   {
    "id": 51797122220,
@@ -702,35 +764,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51796648332,
-   "run_number": 1078,
-   "head_branch": "team/kern",
-   "head_sha": "ecff55eb4286b5c415f672cb3d0b11e2afc46e16",
-   "display_title": "Zeigehand im Figurenshader, Unterarm behält seine Länge",
-   "created_at": "2026-12-25T14:03:30Z",
-   "status": "in_progress",
-   "conclusion": null,
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51796635239,
-   "run_number": 1077,
-   "head_branch": "team/stadt",
-   "head_sha": "0b2ff18d5a32507c7f7f391211d606712a4cc457",
-   "display_title": "Merge pull request #281 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-25T14:03:23Z",
-   "status": "in_progress",
-   "conclusion": null,
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798208260570
+ "at": 1798208306669
 }
