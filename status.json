@@ -33,7 +33,7 @@
    "head_sha": "53ae4ca5afab4a6f111e844be8e041f1dc585bd7",
    "display_title": "Test: volles Café",
    "created_at": "2026-12-25T22:51:47Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "4f18448dd86aa0cdbea1fbc6824e5c7cf05f19a7",
    "display_title": "Test: Fensterecken und Gegenverkehr im Koop",
    "created_at": "2026-12-25T22:51:46Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -89,12 +89,42 @@
    "head_sha": "f186e797e2997764d4a7a7632932429b25651d1a",
    "display_title": "Merge pull request #307 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-25T22:50:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.916",
+   "combined": true,
+   "file": {
+    "id": 17877820897,
+    "size_in_bytes": 154662841,
+    "expires_at": "2027-01-24T22:51:50Z",
+    "created_at": "2026-12-25T22:51:59Z"
+   }
+  },
+  {
+   "id": 51859994630,
+   "run_number": 1321,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f186e797e2997764d4a7a7632932429b25651d1a",
+   "display_title": "Merge pull request #307 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-25T22:50:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.916",
+   "combined": false,
+   "file": {
+    "id": 17877836231,
+    "size_in_bytes": 154662397,
+    "expires_at": "2027-01-24T22:51:22Z",
+    "created_at": "2026-12-25T22:51:29Z"
+   }
   },
   {
    "id": 51859942368,
@@ -627,21 +657,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51857666421,
-   "run_number": 1302,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e4e6810a500320d23170499670254cc1715d1386",
-   "display_title": "Merge pull request #299 from kenjiicefn/team/laden",
-   "created_at": "2026-12-25T22:29:55Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798239115710
+ "at": 1798239128914
 }
