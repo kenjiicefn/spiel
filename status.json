@@ -61,12 +61,42 @@
    "head_sha": "59f32289351988211c6b899484faeee0c3cf66d9",
    "display_title": "Umbau: Regale und Paletten im Regallager zulassen",
    "created_at": "2026-12-25T22:43:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.907",
+   "combined": true,
+   "file": {
+    "id": 17877471597,
+    "size_in_bytes": 154662844,
+    "expires_at": "2027-01-24T22:45:04Z",
+    "created_at": "2026-12-25T22:45:12Z"
+   }
+  },
+  {
+   "id": 51859251002,
+   "run_number": 1312,
+   "head_branch": "team/kern",
+   "head_sha": "59f32289351988211c6b899484faeee0c3cf66d9",
+   "display_title": "Umbau: Regale und Paletten im Regallager zulassen",
+   "created_at": "2026-12-25T22:43:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.907",
+   "combined": false,
+   "file": {
+    "id": 17877456620,
+    "size_in_bytes": 154347206,
+    "expires_at": "2027-01-24T22:44:51Z",
+    "created_at": "2026-12-25T22:44:58Z"
+   }
   },
   {
    "id": 51859195266,
@@ -609,5 +639,5 @@
    }
   }
  ],
- "at": 1798238704458
+ "at": 1798238720376
 }
