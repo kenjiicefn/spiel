@@ -13,7 +13,8 @@ func build(city):
 	for i in 2:
 		var x=(i-.5)*1.57
 		var c=["ffca78","7df3c4"][i]
-		var p=Vector3(x,2.52,-.32)
+		# High enough to keep the menu behind them readable from the entrance.
+		var p=Vector3(x,2.98,-.32)
 		var display=preload("res://laden/blender/abholbildschirm.scn").instantiate()
 		mount.add_child(display)
 		display.position=p
