@@ -24,6 +24,48 @@
  ],
  "runs": [
   {
+   "id": 51804247302,
+   "run_number": 1143,
+   "head_branch": "team/kern",
+   "head_sha": "0f8d65131827d331e4efc384385373aa9c2313c9",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T15:05:13Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51804242084,
+   "run_number": 1142,
+   "head_branch": "team/stadt",
+   "head_sha": "a35ce798d11592b08293c264eaba5d31f8454d49",
+   "display_title": "Kaufhäuser mit Abteilungen, Vertäfelung und hellen Decken",
+   "created_at": "2026-12-25T15:05:11Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51804241300,
+   "run_number": 1141,
+   "head_branch": "team/kern",
+   "head_sha": "0f8d65131827d331e4efc384385373aa9c2313c9",
+   "display_title": "Innenräume der Stadt nicht mehr als Straßenmauerwerk schattieren",
+   "created_at": "2026-12-25T15:05:11Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51803953117,
    "run_number": 1140,
    "head_branch": "team/laden",
@@ -600,109 +642,7 @@
     "expires_at": "2027-01-24T14:50:04Z",
     "created_at": "2026-12-25T14:50:09Z"
    }
-  },
-  {
-   "id": 51800319821,
-   "run_number": 1120,
-   "head_branch": "team/spielsystem",
-   "head_sha": "714ffe9949005705d7909e1b91313ae40eb5de15",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T14:33:06Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51800318198,
-   "run_number": 1119,
-   "head_branch": "team/npc",
-   "head_sha": "94091dab9be3d6b778757c33a66f1299755bcc4a",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T14:33:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.714",
-   "combined": true,
-   "file": {
-    "id": 17854467643,
-    "size_in_bytes": 104356007,
-    "expires_at": "2027-01-24T14:34:27Z",
-    "created_at": "2026-12-25T14:34:33Z"
-   }
-  },
-  {
-   "id": 51800318198,
-   "run_number": 1119,
-   "head_branch": "team/npc",
-   "head_sha": "94091dab9be3d6b778757c33a66f1299755bcc4a",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T14:33:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.714",
-   "combined": false,
-   "file": {
-    "id": 17854251454,
-    "size_in_bytes": 104493984,
-    "expires_at": "2027-01-24T14:34:09Z",
-    "created_at": "2026-12-25T14:34:15Z"
-   }
-  },
-  {
-   "id": 51800317440,
-   "run_number": 1118,
-   "head_branch": "team/interface",
-   "head_sha": "0d235af0c0a8e8f235a73daefd95610843abd43e",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T14:33:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.713",
-   "combined": true,
-   "file": {
-    "id": 17854487607,
-    "size_in_bytes": 104356005,
-    "expires_at": "2027-01-24T14:34:32Z",
-    "created_at": "2026-12-25T14:34:37Z"
-   }
-  },
-  {
-   "id": 51800317440,
-   "run_number": 1118,
-   "head_branch": "team/interface",
-   "head_sha": "0d235af0c0a8e8f235a73daefd95610843abd43e",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T14:33:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.713",
-   "combined": false,
-   "file": {
-    "id": 17853508470,
-    "size_in_bytes": 104434654,
-    "expires_at": "2027-01-24T14:33:50Z",
-    "created_at": "2026-12-25T14:33:55Z"
-   }
   }
  ],
- "at": 1798211080787
+ "at": 1798211124701
 }
