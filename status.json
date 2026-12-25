@@ -138,12 +138,20 @@
    "head_sha": "9bf610ad3f58f49fcb1e4235c41d036c304d5eaf",
    "display_title": "Nasse Straßen mit Pfützen, Regenklang, Mitspieler setzen sich sichtbar",
    "created_at": "2026-12-25T15:13:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.740",
+   "combined": true,
+   "file": {
+    "id": 17856153484,
+    "size_in_bytes": 112762116,
+    "expires_at": "2027-01-24T15:14:35Z",
+    "created_at": "2026-12-25T15:14:41Z"
+   }
   },
   {
    "id": 51805273932,
@@ -592,5 +600,5 @@
    }
   }
  ],
- "at": 1798211685576
+ "at": 1798211698760
 }
