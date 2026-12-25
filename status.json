@@ -103,12 +103,20 @@
    "head_sha": "da0e5930d8733a177732540eedeba8d0522a3c74",
    "display_title": "Baumodus zeigt Gerät und Grund beim Umstellen",
    "created_at": "2026-12-25T22:27:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.890",
+   "combined": true,
+   "file": {
+    "id": 17876521157,
+    "size_in_bytes": 154347522,
+    "expires_at": "2027-01-24T22:28:28Z",
+    "created_at": "2026-12-25T22:28:35Z"
+   }
   },
   {
    "id": 51857377255,
@@ -117,12 +125,20 @@
    "head_sha": "e86e8276f02f69d3d10b0f47121751180ebdf343",
    "display_title": "Zonenschilder folgen den Gerätereihen",
    "created_at": "2026-12-25T22:27:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.889",
+   "combined": true,
+   "file": {
+    "id": 17876199237,
+    "size_in_bytes": 154347523,
+    "expires_at": "2027-01-24T22:28:21Z",
+    "created_at": "2026-12-25T22:28:27Z"
+   }
   },
   {
    "id": 51857370951,
@@ -641,21 +657,7 @@
     "expires_at": "2027-01-24T20:44:24Z",
     "created_at": "2026-12-25T20:44:30Z"
    }
-  },
-  {
-   "id": 51845342594,
-   "run_number": 1275,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1425d96a2d88059deaf8e6bbfcfe9cf5e0e3b96f",
-   "display_title": "Merge pull request #291 from kenjiicefn/team/interface",
-   "created_at": "2026-12-25T20:43:23Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798237712629
+ "at": 1798237738455
 }
