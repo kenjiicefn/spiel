@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 51839006170,
+   "run_number": 1254,
+   "head_branch": "team/produkte",
+   "head_sha": "696c14ffbacbbbcc8ca2b6f938e5ab52811e7701",
+   "display_title": "Backwaren und Kaffeebezug aus Blender",
+   "created_at": "2026-12-25T19:49:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51839002309,
+   "run_number": 1253,
+   "head_branch": "team/stadt",
+   "head_sha": "d96d05db33fb248d660edf5bd854b200917b6516",
+   "display_title": "Stadt, Markt und Läden vollständig aus Blender",
+   "created_at": "2026-12-25T19:49:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51838786790,
    "run_number": 1252,
    "head_branch": "team/ausbau",
@@ -779,29 +807,7 @@
     "expires_at": "2027-01-24T19:28:59Z",
     "created_at": "2026-12-25T19:29:06Z"
    }
-  },
-  {
-   "id": 51836418017,
-   "run_number": 1226,
-   "head_branch": "team/stadt",
-   "head_sha": "846f6646ea97b57817c6298f5194c3fe5e0683c4",
-   "display_title": "Bausatz: Kantenflächen zeigen nach außen",
-   "created_at": "2026-12-25T19:27:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.821",
-   "combined": true,
-   "file": {
-    "id": 17868690583,
-    "size_in_bytes": 145271075,
-    "expires_at": "2027-01-24T19:28:59Z",
-    "created_at": "2026-12-25T19:29:04Z"
-   }
   }
  ],
- "at": 1798228160651
+ "at": 1798228190642
 }
