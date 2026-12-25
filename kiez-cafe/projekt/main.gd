@@ -1681,6 +1681,8 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 		if item==10019:
 			if city.get("express_bar")==null or build.get("EXPRESS")==null: return
 		elif build.has_method("in_salon") and build.in_salon(item): pass
+		elif build.has_method("in_hall") and build.in_hall(item):
+			if !(state.get("winter",{}).get("fit",0)&16): return
 		elif item>=10014 and (item-10014>=city.pots.size()): return
 	elif item>=10:
 		if item-10>=state.extra.size() or state.extra[item-10][0]!=kind: return
