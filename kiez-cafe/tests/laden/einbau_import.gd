@@ -1,12 +1,14 @@
 extends SceneTree
 # Turns the GLBs of the cafe fittings into single-surface meshes with vertex colours.
 # Usage: KIEZ_OUT=... godot --headless -s ../tests/laden/einbau_import.gd -- Name ...
+# KIEZ_DEST names another area, e.g. res://npc/modelle/.
 # Finish in the vertex alpha, read by sight.gdshader. Base lets it guess.
 const KINDS={"base":0.,"metal":.1,"enamel":.2,"cloth":.3,"wood":.4,"stone":.5,"plain":.6,"lamp":.8}
 func _initialize():
 	var src=OS.get_environment("KIEZ_OUT")
 	if src.is_empty(): src="/tmp/barista"
-	var dest="res://laden/modelle/"
+	var dest=OS.get_environment("KIEZ_DEST")
+	if dest.is_empty(): dest="res://laden/modelle/"
 	DirAccess.make_dir_recursive_absolute(dest)
 	var size=0
 	for key in OS.get_cmdline_user_args():
@@ -34,6 +36,18 @@ func _initialize():
 			colors.fill(tone)
 			all[2].append_array(colors)
 			for k in data[Mesh.ARRAY_INDEX]: all[3].append(start+k)
+		# Crusts are coloured face by face, shared corners get the mean tone.
+		if key.begins_with("Gebaeck"):
+			var sums={}
+			for k in all[0].size():
+				var spot=Vector3i((all[0][k]*1e5).round())
+				var c=all[2][k].srgb_to_linear()
+				sums[spot]=sums.get(spot,Vector4.ZERO)+Vector4(c.r,c.g,c.b,1.)
+			for k in all[0].size():
+				var v=sums[Vector3i((all[0][k]*1e5).round())]
+				var c=Color(v.x/v.w,v.y/v.w,v.z/v.w).linear_to_srgb()
+				c.a=all[2][k].a
+				all[2][k]=c
 		var arrays=[]
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX]=all[0]
