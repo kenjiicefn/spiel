@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 51862421740,
+   "run_number": 1334,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8bbe2a5ae21f3dcbb588f59028bef092c66c5bac",
+   "display_title": "Merge pull request #311 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-25T23:11:48Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51862345524,
    "run_number": 1333,
    "head_branch": "cafe-weiterentwicklung",
@@ -601,51 +615,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51859256601,
-   "run_number": 1314,
-   "head_branch": "team/interface",
-   "head_sha": "77c467fa58294637a324cb3c8fc8064083ac44f2",
-   "display_title": "Baumodus: Regale und Paletten benennen",
-   "created_at": "2026-12-25T22:43:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.909",
-   "combined": true,
-   "file": {
-    "id": 17876054633,
-    "size_in_bytes": 154662838,
-    "expires_at": "2027-01-24T22:46:07Z",
-    "created_at": "2026-12-25T22:46:15Z"
-   }
-  },
-  {
-   "id": 51859256601,
-   "run_number": 1314,
-   "head_branch": "team/interface",
-   "head_sha": "77c467fa58294637a324cb3c8fc8064083ac44f2",
-   "display_title": "Baumodus: Regale und Paletten benennen",
-   "created_at": "2026-12-25T22:43:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.909",
-   "combined": false,
-   "file": {
-    "id": 17877341786,
-    "size_in_bytes": 154347483,
-    "expires_at": "2027-01-24T22:44:52Z",
-    "created_at": "2026-12-25T22:45:00Z"
-   }
   }
  ],
- "at": 1798240298416
+ "at": 1798240313044
 }
