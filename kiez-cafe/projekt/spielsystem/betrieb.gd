@@ -705,7 +705,8 @@ func advance(s, dt):
 	if !g.Lounge.active(s).is_empty():
 		if s.time>=s.arrive+g.Lounge.Timing.SALE and s.stock[w]:
 			var result=sell(s,true,true,true)
-			g.message("Terminal   ·   "+result)
+			# Only guests nearby matter. On the market this read like a hint for the shop.
+			if in_cafe(g.pos): g.message("Bestellterminal   ·   "+result)
 		return
 	if s.duty[2] and s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5-.25*(s.stars[2]-1) and s.time >= s.next_sale:
 		s.next_sale = s.time + (100-s.morale[2])*.015 + (5.0-.65*(s.stars[2]-1))*(.9 if Workshop.installed(s,29) else 1.)
@@ -715,3 +716,6 @@ func path_at(t):
 	var f = clampf(t / TRIP, 0.0, 1.0) * (ROUTE.size() - 1)
 	var j = mini(int(f), ROUTE.size() - 2)
 	return ROUTE[j].lerp(ROUTE[j + 1], f - j)
+
+static func in_cafe(p):
+	return (absf(p.x)<15. and p.y<6.2) or (absf(p.x)>90. and p.x<300.)
