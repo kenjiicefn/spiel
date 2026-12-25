@@ -8,3 +8,5 @@ Raumhülle, Theken, Vitrine, Tische, Leuchten, Regale, Waschräume, Milchbar, Hi
 `laden/einbau.gd` stellt sie auf: `put` für ein Teil, `rows` für viele gleiche, `pane` für Glas. Die Oberfläche steht im Alphawert der Eckpunktfarbe und wird von `sight.gdshader` (Bereich kern) gelesen. Teile der Raumhülle bekommen den Stil des Cafés (Wandfarbe, Tapete, Boden, Lokalstil), Möbel nicht.
 
 `einbau.gd` im Testordner wacht darüber, dass keine Grundform in den Code zurückkehrt. Vergleich (oben vorher, unten nachher): `vorschau/einbau.jpg`.
+
+`drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
