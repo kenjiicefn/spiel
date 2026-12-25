@@ -69,6 +69,11 @@ var heading=0.
 var cadence=0.
 var last_height=INF
 var ground_height=0.
+var shadow_height=INF
+var sink=0.
+var settle=0.
+# Only the two bone shader lifts the feet while the pelvis sinks.
+var jointed=null
 var previous_stride=Vector2.INF
 var previous_reaction=-1.
 
@@ -76,6 +81,8 @@ var previous_reaction=-1.
 func height_pose(bounce):
 	if position.y!=last_height: ground_height=position.y
 	position.y=ground_height-seated*(.855*scale.y-.562)+bounce
+	if shadow and shadow_height==INF: shadow_height=shadow.position.y
+	if shadow: shadow.position.y=shadow_height+maxf(0.,-bounce)/scale.y
 	last_height=position.y
 
 func walk(dt, speed):
@@ -108,15 +115,27 @@ func walk(dt, speed):
 	var rate=travel/maxf(.0001,dt)
 	cadence=lerpf(cadence,rate,1.-exp(-15.*dt))
 	var strength=clampf(.36+.38*cadence,.45,1.14) if rate>.018 else 0.
-	motion=move_toward(motion,strength,dt*5.5)*(1.-seated)
+	motion=move_toward(motion,strength,dt*(5.5 if strength>0. else 3.6))*(1.-seated)
 	# One cycle is two steps. The planted foot moves opposite to travel.
-	var length=1.28*scale.y*clampf(.36+.38*rate,.45,1.14)
+	var length=1.28*scale.z*clampf(.36+.38*rate,.45,1.14)
 	phase=fposmod(phase+TAU*minf(travel/length,dt*1.72),TAU)
 	var stride=Vector2(sin(phase),cos(phase))*motion if motion>0. else Vector2.ZERO
 	if previous_stride!=stride:
 		fabric.set_shader_parameter("stride",stride)
 		previous_stride=stride
-	height_pose(.004+.014*stride.x*sin(phase))
+	# Lower the pelvis just enough for the leading leg to reach the floor.
+	var leg=.75 if small() else .775
+	if jointed==null: jointed=fabric.shader!=null and fabric.shader.code.contains("uniform float sink")
+	var reach=0. if !jointed else maxf(0.,.32*stride.length()-.025)
+	var next_sink=maxf(0.,leg-sqrt(leg*leg-reach*reach)-.005*stride.length())*sin(phase)*sin(phase)
+	if sink!=next_sink:
+		sink=next_sink
+		fabric.set_shader_parameter("sink",sink)
+	var halt=motion*(1.-motion) if rate<=.018 else 0.
+	if settle!=halt:
+		settle=halt
+		fabric.set_shader_parameter("settle",settle)
+	height_pose(.004-sink*scale.y)
 	rotation.z=.013*stride.y
 	rotation.x=-.018*motion
 

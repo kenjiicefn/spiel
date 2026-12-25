@@ -165,6 +165,19 @@ func via(j):
 	var s = sign(seat.x)
 	if j in [5, 7]: return [Vector2.ZERO, Vector2(1.55, 0.18), Vector2(5.76, 0.05), Vector2(9.26, - 0.12), Vector2(9.26, seat.y), seat]
 	return [Vector2.ZERO, Vector2(1.5 * s, 0.22), Vector2((abs(seat.x) - 1.21) * s, 0.05), Vector2((abs(seat.x) - 1.21) * s, seat.y), seat]
+# Share of the way after some seconds, with a soft first or last step.
+# The arrival time stays the same.
+const STEP=.55
+static func glide(time,duration,start,stop):
+	if duration<=2.*STEP: return clampf(time/maxf(.01,duration),0.,1.)
+	time=clampf(time,0.,duration)
+	var speed=1./(duration-.5*STEP*(int(start)+int(stop)))
+	if start and time<STEP: return .5*speed*time*time/STEP
+	if stop and time>duration-STEP:
+		var rest=duration-time
+		return 1.-.5*speed*rest*rest/STEP
+	return speed*(time-(.5*STEP if start else 0.))
+
 func on_path(points, t):
 	var length = 0.0
 	for i in range(1, points.size()): length += points[i - 1].distance_to(points[i])
@@ -196,7 +209,7 @@ func upstairs_pose(age,seat,angle,origin):
 	var steps=[Vector2(10.96,-2.87),Vector2(12.75,-2.87),Vector2(12.75,2.28),Vector2(14.25,2.28),Vector2(14.25,-2.87),Vector2(10.82,-2.87)]
 	var parts=[paths.path(approach),steps,paths.path(top,true)]
 	var lengths=parts.map(length)
-	var t=(age+CLIMB)/(9.+CLIMB) if age<9 else 1.-(age-21.)/(CLIMB+8.)
+	var t=glide(age+CLIMB,9.+CLIMB,false,true) if age<9 else 1.-glide(age-21.,CLIMB+8.,true,false)
 	var walked=clampf(t,0.,1.)*(lengths[0]+lengths[1]+lengths[2])
 	var part=0
 	while part<2 and walked>lengths[part]:
@@ -237,7 +250,11 @@ func outside(s,i):
 	if !coming.is_empty():
 		if s.time<coming[0]: return [line[0],0.,0.,0.,true]
 		var distance=(s.time-coming[0])*walk_speed
-		if distance<length(line):
+		# Slow down over the last step before the waiting spot.
+		var brake=walk_speed*STEP
+		var late=distance-length(line)+.5*brake
+		if late<brake:
+			if late>0.: distance-=.5*late*late/brake
 			var step=along(line,distance)
 			return [step[0],step[1],1.,0.]
 	# Look at the café while waiting.
@@ -258,7 +275,7 @@ func enter(s,i,arrival,target,heading):
 	route.append_array(inside.slice(1))
 	var duration=length(route)/PACE
 	if arrival-s.time>duration: return place
-	var step=on_path(route,1.-(arrival-s.time)/duration)
+	var step=on_path(route,glide(duration-(arrival-s.time),duration,true,true))
 	return [step[0],step[1],1.,0.]
 
 func pose(s, i, clock):
@@ -306,7 +323,7 @@ func pose(s, i, clock):
 				return [step[0],step[1],1. if age<6. and fallback.size()>1 else 0.,0.]
 			var duration = 8.5 if j >= 4 else 4.8
 			if age < duration:
-				var entry = on_path(approach, age / duration)
+				var entry = on_path(approach,glide(age,duration,false,true))
 				return [entry[0], entry[1], 1.0, 0.0]
 			if age < 21.0:
 				return [chair(j), angles[j], 0.0, clampf(minf(age - duration, 21.0 - age) * 2.8, 0.0, 1.0)]
@@ -322,7 +339,7 @@ func pose(s, i, clock):
 			path = paths.path(path,true).duplicate()
 			if path.size()==1: return [chair(j),angles[j],0.,1.]
 			path.reverse()
-			var leaving = on_path(path, (age - 21.0) / 8.0)
+			var leaving = on_path(path,glide(age-21.,8.,true,false))
 			return [leaving[0], leaving[1], 1.0, 0.0]
 		if j < 0 and age < 6:
 			if origin!=Vector2.ZERO: exit_path=[origin,Vector2(0,origin.y),Vector2(0,6.65),Vector2(-2.2,7.71)]
@@ -339,7 +356,7 @@ func pose(s, i, clock):
 			var duration=maxf(2.,(absf(trip[0].x+2.2)+2.)/1.35)
 			if back.size()<2: return [Vector2(-2.2,7.71),0.,0.,0.]
 			if since<duration:
-				var step=on_path(back,since/duration)
+				var step=on_path(back,glide(since,duration,false,true))
 				return [step[0],step[1],1.,0.]
 			var wait=since-duration
 			var period=60. if s.get("district",0)&64 else 90.
@@ -369,11 +386,14 @@ func follow(i,from,goal,dt):
 		return goal
 	if dt<=0. or (from.x>90)!=(goal[0].x>90) or gap>30.: return goal
 	var plan=chase.get(i,[])
-	if plan.is_empty() or plan[1].distance_to(goal[0])>.3:
-		var way=paths.solve([from,goal[0]],false)
+	if plan.is_empty() or plan[1].distance_to(goal[0])>.3 or plan[2]+dt*2.3>=length(plan[0]):
+		var way=paths.solve([from,goal[0]],goal[3]>0.)
 		if way.size()<2:
 			chase.erase(i)
-			return goal
+			if gap>1.2: return goal
+			# Too close to furniture for the planner. Close the short gap directly.
+			var near=from.move_toward(goal[0],dt*2.3)
+			return [near,atan2(goal[0].x-from.x,goal[0].y-from.y),1.,0.]
 		plan=[way,goal[0],0.]
 		chase[i]=plan
 	plan[2]+=dt*2.3
