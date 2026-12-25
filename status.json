@@ -30,12 +30,42 @@
    "head_sha": "e21145c06ce5fe1f24fb3e712ed0f02b3a643157",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T14:07:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.692",
+   "combined": true,
+   "file": {
+    "id": 17852124115,
+    "size_in_bytes": 104290087,
+    "expires_at": "2027-01-24T14:08:50Z",
+    "created_at": "2026-12-25T14:08:56Z"
+   }
+  },
+  {
+   "id": 51797122220,
+   "run_number": 1097,
+   "head_branch": "team/laden",
+   "head_sha": "e21145c06ce5fe1f24fb3e712ed0f02b3a643157",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T14:07:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.692",
+   "combined": false,
+   "file": {
+    "id": 17853121466,
+    "size_in_bytes": 103454018,
+    "expires_at": "2027-01-24T14:08:14Z",
+    "created_at": "2026-12-25T14:08:19Z"
+   }
   },
   {
    "id": 51797115160,
@@ -518,5 +548,5 @@
    "common": false
   }
  ],
- "at": 1798207721439
+ "at": 1798207754792
 }
