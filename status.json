@@ -33,12 +33,42 @@
    "head_sha": "d21ba3fe310854916493ac815f43841562c75556",
    "display_title": "Ausbau: Küchengeräte in der ganzen Hinterküche frei aufstellen",
    "created_at": "2026-12-25T22:30:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.900",
+   "combined": true,
+   "file": {
+    "id": 17875643886,
+    "size_in_bytes": 154347537,
+    "expires_at": "2027-01-24T22:31:48Z",
+    "created_at": "2026-12-25T22:31:54Z"
+   }
+  },
+  {
+   "id": 51857769439,
+   "run_number": 1305,
+   "head_branch": "team/ausbau",
+   "head_sha": "d21ba3fe310854916493ac815f43841562c75556",
+   "display_title": "Ausbau: Küchengeräte in der ganzen Hinterküche frei aufstellen",
+   "created_at": "2026-12-25T22:30:43Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.900",
+   "combined": false,
+   "file": {
+    "id": 17877110769,
+    "size_in_bytes": 154347082,
+    "expires_at": "2027-01-24T22:31:48Z",
+    "created_at": "2026-12-25T22:31:56Z"
+   }
   },
   {
    "id": 51857712626,
@@ -703,5 +733,5 @@
    }
   }
  ],
- "at": 1798237891751
+ "at": 1798237933111
 }
