@@ -334,6 +334,10 @@ func goods_in_transit(s, cam, players, local, dt):
 var jule=Human.new()
 var mop=Node3D.new()
 var vacuum=Node3D.new()
+var cloth
+var wiping=0.
+var flat_shadow=null
+const TABLE_TOP=.774
 func setup_care():
 	add_child(jule)
 	jule.build(21,15)
@@ -350,6 +354,9 @@ func setup_care():
 	for d in [-1,1]:
 		v.shape("tube",Vector3(.138*d,0,-.066),Vector3(.082,.036,.082),"1c2526",Vector3(0,0,PI/2))
 	v.finish()
+	cloth=preload("res://npc/blender/Lappen.scn").instantiate()
+	add_child(cloth)
+	cloth.hide()
 	jule.add_child(mop)
 	var c=Craft.new(mop,true)
 	c.rod(Vector3.ZERO,Vector3(0,1.22,-.27),.022,"c0c9ca")
@@ -361,32 +368,77 @@ func setup_care():
 
 func update_care(s,dt):
 	jule.visible=s.get("care",0)==1 and (!s.has("duty") or s.duty[3])
-	if !jule.visible: return
+	if !jule.visible:
+		cloth.hide()
+		return
 	var p=s.care_pos
 	var travel=p-Vector2(jule.position.x,jule.position.z)
 	jule.position=Vector3(p.x,0,p.y)
+	jule.rotation.x=0.
 	var working=!s.care_job.is_empty()
 	var walking=working and !s.care_path.is_empty()
 	var table=working and !walking and s.care_job[0]>=0
 	if working:
 		var dir=(s.care_path.front() if walking else s.care_job[1])-p
 		if dir.length()>.01: jule.rotation.y=atan2(dir.x,dir.y)
-	if travel.length_squared()>.00000001: jule.rotation.y=atan2(travel.x,travel.y)
+	elif travel.length_squared()>.00000001: jule.rotation.y=atan2(travel.x,travel.y)
 	jule.walk(dt,1.)
+	if table and wiping==0.:
+		# Face the table first, then bend.
+		var facing=s.care_job[1]-p
+		if absf(angle_difference(jule.rotation.y,atan2(facing.x,facing.y)))>.12: table=false
+	wipe(s,dt,table)
+	if wiping>0. or (working and !walking and s.care_job[0]>=0):
+		vacuum.hide()
+		mop.hide()
+		if wiping==0.: jule.pose_hand(Vector4.ZERO)
+		return
 	var wave=sin(s.time*6.) if working and !walking else 0.
-	vacuum.visible=!table and s.get("cleaner",0)>=2
+	vacuum.visible=s.get("cleaner",0)>=2
 	vacuum.position=Vector3(.19+wave*.044,.045,.745+wave*.135)
 	vacuum.rotation.y=wave*.19
-	mop.visible=!table and !vacuum.visible
+	mop.visible=!vacuum.visible
 	mop.position=Vector3(.19+wave*.15,.045,.51+wave*.105)
-	jule.fabric.set_shader_parameter("grip_tool",!table)
+	jule.fabric.set_shader_parameter("grip_tool",true)
 	if vacuum.visible:
 		# Follow the narrow handle, including rotation, instead of the motor.
 		var grip=vacuum.transform*Vector3(0,.99,-.347)
 		jule.pose_hand(Vector4(grip.x+.035,grip.y,grip.z,1.))
 		return
 	var handle=mop.transform*Vector3(.032,.815,-.18)
-	jule.pose_hand(Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(handle.x,handle.y,handle.z,1.))
+	jule.pose_hand(Vector4(handle.x,handle.y,handle.z,1.))
+
+# Bend over the table and draw circles with the cloth. The feet stay in place:
+# the figure tilts around the floor while hips and knees take up the angle.
+func wipe(s,dt,table):
+	wiping=move_toward(wiping,float(table),dt*2.6)
+	cloth.visible=wiping>.35
+	var fabric=jule.fabric
+	var bend=smoothstep(0.,1.,wiping)
+	var capable=fabric.shader!=null and fabric.shader.code.contains("uniform float lowered")
+	if capable:
+		fabric.set_shader_parameter("seated",.5*bend)
+		fabric.set_shader_parameter("lowered",0.)
+		fabric.set_shader_parameter("lean",.43*bend)
+		jule.rotation.x=.43*bend
+		jule.position-=Vector3(sin(jule.rotation.y),0,cos(jule.rotation.y))*.36*bend
+	# The contact shadow belongs to the floor, not to the tilted body.
+	if flat_shadow==null: flat_shadow=jule.shadow.transform
+	if wiping>0.:
+		var upright=Transform3D(Basis(Vector3.UP,jule.rotation.y).scaled(jule.scale),Vector3(s.care_pos.x,0,s.care_pos.y))
+		jule.shadow.transform=jule.transform.affine_inverse()*upright*flat_shadow
+	elif jule.shadow.transform.basis!=flat_shadow.basis: jule.shadow.transform=flat_shadow
+	if wiping<=0.: return
+	fabric.set_shader_parameter("grip_tool",false)
+	var forward=Vector3(sin(jule.rotation.y),0,cos(jule.rotation.y))
+	var side=Vector3(forward.z,0,-forward.x)
+	var turn=s.time*4.6
+	var feet=Vector3(s.care_pos.x,0,s.care_pos.y)
+	var palm=feet+forward*(.64+.05*sin(turn))+side*(.1+.14*cos(turn))+Vector3.UP*TABLE_TOP
+	cloth.global_position=palm
+	cloth.rotation=Vector3(0,jule.rotation.y+.25*cos(turn),0)
+	var hand=jule.global_transform.affine_inverse()*(palm+Vector3.UP*.028)
+	jule.pose_hand(Vector4(hand.x,hand.y,hand.z,bend))
 
 var express_people=[]
 func express_line(s,offset,dt):
