@@ -30,12 +30,42 @@
    "head_sha": "724a00e578a1045a7f64b3e784cd78f338d4483e",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T15:52:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.787",
+   "combined": true,
+   "file": {
+    "id": 17857264517,
+    "size_in_bytes": 113106434,
+    "expires_at": "2027-01-24T15:54:07Z",
+    "created_at": "2026-12-25T15:54:14Z"
+   }
+  },
+  {
+   "id": 51810178332,
+   "run_number": 1192,
+   "head_branch": "team/laden",
+   "head_sha": "724a00e578a1045a7f64b3e784cd78f338d4483e",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T15:52:49Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.787",
+   "combined": false,
+   "file": {
+    "id": 17857433979,
+    "size_in_bytes": 104859964,
+    "expires_at": "2027-01-24T15:53:29Z",
+    "created_at": "2026-12-25T15:53:33Z"
+   }
   },
   {
    "id": 51810177656,
@@ -44,12 +74,42 @@
    "head_sha": "b8842ab0a9b12ecaa2f77bb825bf224810ed2e0b",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T15:52:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.786",
+   "combined": true,
+   "file": {
+    "id": 17856924516,
+    "size_in_bytes": 113106455,
+    "expires_at": "2027-01-24T15:53:58Z",
+    "created_at": "2026-12-25T15:54:04Z"
+   }
+  },
+  {
+   "id": 51810177656,
+   "run_number": 1191,
+   "head_branch": "team/npc",
+   "head_sha": "b8842ab0a9b12ecaa2f77bb825bf224810ed2e0b",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T15:52:49Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.786",
+   "combined": false,
+   "file": {
+    "id": 17858006546,
+    "size_in_bytes": 105304941,
+    "expires_at": "2027-01-24T15:53:43Z",
+    "created_at": "2026-12-25T15:53:50Z"
+   }
   },
   {
    "id": 51810176801,
@@ -72,12 +132,20 @@
    "head_sha": "724a00e578a1045a7f64b3e784cd78f338d4483e",
    "display_title": "Untere Vitrinenreihe zeigt echte Ware",
    "created_at": "2026-12-25T15:52:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.784",
+   "combined": true,
+   "file": {
+    "id": 17857587699,
+    "size_in_bytes": 113106457,
+    "expires_at": "2027-01-24T15:54:03Z",
+    "created_at": "2026-12-25T15:54:08Z"
+   }
   },
   {
    "id": 51810171446,
@@ -86,12 +154,20 @@
    "head_sha": "b8842ab0a9b12ecaa2f77bb825bf224810ed2e0b",
    "display_title": "Jule beugt sich zum Tisch und wischt mit Tuch",
    "created_at": "2026-12-25T15:52:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.783",
+   "combined": true,
+   "file": {
+    "id": 17857418965,
+    "size_in_bytes": 113106457,
+    "expires_at": "2027-01-24T15:54:07Z",
+    "created_at": "2026-12-25T15:54:14Z"
+   }
   },
   {
    "id": 51810171228,
@@ -618,5 +694,5 @@
    }
   }
  ],
- "at": 1798214035262
+ "at": 1798214060570
 }
