@@ -29,6 +29,10 @@ const TOPICS=[
 	["Haltbarkeit","M  /  Einkauf  /  Vorräte  /  Obst","Die älteste Ware geht zuerst an die Gäste. Vor dem Tageswechsel prüfen, wie viel heute abläuft. Der Kühlschrank bringt zwei zusätzliche Tage.","","verderb frische obst lager"],
 	["SB-Kasse","Depot  /  Feinkost im ersten Stock","Rechts an der Rückwand steht die Schnellkasse. Mit vollem oder teilgefülltem Korb davorstellen und E drücken. Tagesrabatte werden direkt abgezogen.","","bezahlen selbstbedienung supermarkt"],
 	["Probesitzen","Wohnwerk  /  Erdgeschoss","Vom Gang vor das Sitzmöbel stellen. F zum Ausprobieren, E zum Aufstehen. R wechselt die Stofffarbe, E legt das Möbel im Stand in den Korb.","","sofa stuhl sessel möbel"],
+	["Handy","H  /  Handy","Drücke H, um Nachrichten, Bank, Einkauf, Team und Kalender unterwegs zu öffnen. Esc führt zurück zum Startbildschirm, H schließt das Handy.","phone","smartphone telefon app nachrichten kalender bestellen"],
+	["Ereignisse","M  /  Heute  /  Ereignisse","Am Vortag erfährst du, was ansteht. Wähle eine von drei Antworten. Ohne Entscheidung gilt die letzte.","ereignis","stromausfall kontrolle hochzeit straßenfest wasser maschine"],
+	["Eigene Rezepte","M  /  Speisekarte  /  Eigene Rezepte","Wähle Röstung, Stärke, Milch und Aroma. Der Geschmack im Kiez wechselt jede Woche. Rechts stehen Kosten und Bewertung.","hausrezept","kaffee aroma sirup hafer name"],
+	["Steuer & Versicherung","M  /  Finanzen","Jeden siebten Tag wird die Steuer abgebucht. Die Versicherung begrenzt Wasserschäden und beginnt zwei Tage nach dem Abschluss.","abgaben","wochensteuer schutz schaden"],
 	["Tasten & Gamepad","Einstellungen  /  Tasten & Gamepad","Wähle ein Feld und drücke die gewünschte Taste. Linker Stick zum Laufen, rechter Stick zum Umsehen. Mit A interagierst du, mit X springst du.","options","controller steuerung tastatur belegung"],
 ]
 const ROWS=5

@@ -154,7 +154,9 @@ func open(name):
 	g.note.position=Vector2(350,766 if name!="" else 716)
 	g.note.size=Vector2(740,38 if name!="" else 58)
 	g.note.add_theme_font_size_override("font_size",17 if name!="" else 20)
-	if name=="home": recipe_page=0
+	if name=="home":
+		recipe_page=0
+		phone.seen.clear()
 	if name=="figur":
 		figur=preload("res://interface/figur.gd").new()
 		figur.load_profile()
@@ -176,6 +178,7 @@ func key():
 		return str([P.xp(s),s.skills,s.permits,s.mastery,s.get("academy",[]),g.can_manage(4)])
 	if g.page=="teamroom":
 		return str([s.money>0,s.get("vault",0),s.get("vault_log",[]),s.get("guard_log",[]),s.get("cctv",[]),g.can_manage(1)])
+	if g.page=="phone": return phone.key(g)
 	if g.page=="technik":
 		return str([s.money,s.get("cctv",[]),s.get("exit_scan",false),s.get("scan_count",0),g.can_manage(1),tech.permitted(g)])
 	# Keep Blender previews and focused buttons alive while unrelated NPC timers run.
@@ -208,6 +211,7 @@ func winter_select(i,r):
 
 var selected_machine=0
 var site_message=""
+var phone=preload("res://interface/telefon.gd").new()
 func s_management(): return g.state.has("network")
 var handbook=preload("res://interface/handbuch.gd").new()
 func help_back():
@@ -234,6 +238,9 @@ func refresh():
 		return
 	if name=="technik":
 		tech.page(self)
+		return
+	if name=="phone":
+		phone.page(self)
 		return
 	if name=="terminalbons":
 		if !tech.permitted(g):
@@ -404,7 +411,10 @@ func front(name):
 		"pause":
 			txt(("Code   ·   "+g.room_code if g.get("room_code") else "Koop läuft weiter") if g.online else "Spiel pausiert", 94, 235, 425, 35, 20, MINT)
 			btn("Weiter", 92, 297, 428, 52, g.resume, GOLD)
-			tab("Cafébüro", 92, 361, 428, 52, "desktop", dark)
+			if !g.lesson.active and phone.available(g.state):
+				tab("Cafébüro", 92, 361, 206, 52, "desktop", dark)
+				btn("Handy   ·   H",308,361,212,52,phone.toggle.bind(g),dark)
+			else: tab("Cafébüro", 92, 361, 428, 52, "desktop", dark)
 			if g.lesson.active: btn("Übung überspringen",92,425,428,52,g.lesson.finish.bind(g),dark)
 			else: tab("Stadtplan & Nebenaufträge", 92, 425, 428, 52, "journal", dark)
 			btn("Zurück hinter die Theke", 92, 489, 428, 52, g.reset_position, dark)
@@ -716,9 +726,10 @@ func step(dt):
 	if g.page in ["atelier","terminal"] and is_instance_valid(display_model):
 		display_model.rotation.y=.35+.55*sin(g.tick*.62)
 	refresh_timer -= dt
+	if g.page=="phone": phone.tick(g)
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["hausrezept","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["phone","hausrezept","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -763,6 +774,7 @@ func _draw():
 	tag(48, 75, 324, 33, info, col, 17)
 	if s.open and wait<=0: tag(299, 35, 89, 34, "%d €" % g.offer(), GOLD, 21)
 	preload("res://interface/ereignis.gd").hud(self)
+	if !g.lesson.active and phone.available(s): phone.hud(self)
 	var x = size.x - 364
 	draw_style_box(style("233a31f5", 8), Rect2(x, 23, 338, 108))
 	tag(x + 18, 31, 140, 38, "%d €" % s.money, GOLD, 24)

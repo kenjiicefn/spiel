@@ -53,7 +53,9 @@ static func hud(u):
 	if E==null: return
 	var entry=E.LIST[s.event.id]
 	var open=s.event.choice<0 and s.event.stage==0
-	u.draw_style_box(u.style("233a31ea",8),Rect2(25,134,373,58))
-	u.draw_rect(Rect2(25,142,4,42),Color(u.GOLD if open else u.MINT))
-	u.tag(48,137,340,28,when(s)+"   ·   "+entry[0],u.PAPER,17)
-	u.tag(48,163,340,24,"Entscheidung offen   ·   Cafébüro, Heute" if open else entry[4][maxi(0,s.event.choice) if s.event.choice>=0 else 2][0],u.GOLD if open else u.MINT,15)
+	# A running delivery already uses the first line below the order card.
+	var y=186 if s.shipment>=0 else 134
+	u.draw_style_box(u.style("233a31ea",8),Rect2(25,y,373,58))
+	u.draw_rect(Rect2(25,y+8,4,42),Color(u.GOLD if open else u.MINT))
+	u.tag(48,y+3,340,28,when(s)+"   ·   "+entry[0],u.PAPER,17)
+	u.tag(48,y+29,340,24,"Entscheidung offen   ·   Cafébüro, Heute" if open else entry[4][maxi(0,s.event.choice) if s.event.choice>=0 else 2][0],u.GOLD if open else u.MINT,15)
