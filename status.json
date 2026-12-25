@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 51849959689,
+   "run_number": 1279,
+   "head_branch": "team/spielsystem",
+   "head_sha": "56bc1f5a05b8403916eeeffbbc9d0104d01d4cc2",
+   "display_title": "Lieferwagen mit Touren, Filiale Westend, Sitzkomfort und Vielfalt als…",
+   "created_at": "2026-12-25T21:22:53Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51849953641,
+   "run_number": 1278,
+   "head_branch": "team/npc",
+   "head_sha": "44c8de93c551d39ba52200fbd31fc2be2280f89d",
+   "display_title": "Gäste drehen auf dem Heimweg um statt zu springen, strengerer Anreise…",
+   "created_at": "2026-12-25T21:22:50Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51849946698,
+   "run_number": 1277,
+   "head_branch": "team/kern",
+   "head_sha": "6a05abbf1d948cf613c6951e895910d4313b690f",
+   "display_title": "Sichtweiten und Schatten nach Modellgröße, Test für sechs alte Spiels…",
+   "created_at": "2026-12-25T21:22:47Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51845348831,
    "run_number": 1276,
    "head_branch": "cafe-weiterentwicklung",
@@ -555,73 +597,7 @@
     "expires_at": "2027-01-24T19:57:55Z",
     "created_at": "2026-12-25T19:58:00Z"
    }
-  },
-  {
-   "id": 51839590273,
-   "run_number": 1256,
-   "head_branch": "team/kern",
-   "head_sha": "fc667c829450d93f445cdc21482e4ef1a90ff107",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T19:54:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.851",
-   "combined": true,
-   "file": {
-    "id": 17869737063,
-    "size_in_bytes": 148068052,
-    "expires_at": "2027-01-24T19:55:59Z",
-    "created_at": "2026-12-25T19:56:06Z"
-   }
-  },
-  {
-   "id": 51839590273,
-   "run_number": 1256,
-   "head_branch": "team/kern",
-   "head_sha": "fc667c829450d93f445cdc21482e4ef1a90ff107",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T19:54:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.851",
-   "combined": false,
-   "file": {
-    "id": 17869108647,
-    "size_in_bytes": 104723891,
-    "expires_at": "2027-01-24T19:55:43Z",
-    "created_at": "2026-12-25T19:55:48Z"
-   }
-  },
-  {
-   "id": 51839585525,
-   "run_number": 1255,
-   "head_branch": "team/kern",
-   "head_sha": "fc667c829450d93f445cdc21482e4ef1a90ff107",
-   "display_title": "Kern läuft wieder mit dem gemeinsamen Ladenstand",
-   "created_at": "2026-12-25T19:54:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.850",
-   "combined": true,
-   "file": {
-    "id": 17869767108,
-    "size_in_bytes": 148068040,
-    "expires_at": "2027-01-24T19:56:13Z",
-    "created_at": "2026-12-25T19:56:20Z"
-   }
   }
  ],
- "at": 1798231566303
+ "at": 1798233781131
 }
