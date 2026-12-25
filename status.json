@@ -701,51 +701,7 @@
     "expires_at": "2027-01-24T21:41:28Z",
     "created_at": "2026-12-25T21:41:33Z"
    }
-  },
-  {
-   "id": 51852025160,
-   "run_number": 1282,
-   "head_branch": "team/kern",
-   "head_sha": "6a05abbf1d948cf613c6951e895910d4313b690f",
-   "display_title": "Kern: Sichtweiten, alte Spielstände, Freigaben für Touren",
-   "created_at": "2026-12-25T21:40:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.877",
-   "combined": true,
-   "file": {
-    "id": 17874780572,
-    "size_in_bytes": 154341213,
-    "expires_at": "2027-01-24T21:41:52Z",
-    "created_at": "2026-12-25T21:41:58Z"
-   }
-  },
-  {
-   "id": 51852025160,
-   "run_number": 1282,
-   "head_branch": "team/kern",
-   "head_sha": "6a05abbf1d948cf613c6951e895910d4313b690f",
-   "display_title": "Kern: Sichtweiten, alte Spielstände, Freigaben für Touren",
-   "created_at": "2026-12-25T21:40:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.877",
-   "combined": false,
-   "file": {
-    "id": 17873867493,
-    "size_in_bytes": 150669730,
-    "expires_at": "2027-01-24T21:41:27Z",
-    "created_at": "2026-12-25T21:41:33Z"
-   }
   }
  ],
- "at": 1798237957268
+ "at": 1798237985409
 }
