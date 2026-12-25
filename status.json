@@ -33,7 +33,7 @@
    "head_sha": "503da544735dbb3fd37ad26f7d44903a6c7f62b8",
    "display_title": "Wegmarken folgen den Lieferkästen neben den Türen",
    "created_at": "2026-12-25T20:12:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "bbb6694073b27df61e33fbcd01783714f74a7b00",
    "display_title": "Lieferpunkte neben die Ladentüren, viertel92 prüft nur die neue Termi…",
    "created_at": "2026-12-25T20:12:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -615,5 +615,5 @@
    }
   }
  ],
- "at": 1798229538258
+ "at": 1798229551944
 }
