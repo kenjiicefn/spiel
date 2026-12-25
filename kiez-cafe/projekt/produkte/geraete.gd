@@ -109,6 +109,10 @@ func scan(build):
 		diode.visible=build.reason==""
 		scan_label.text="FREI" if diode.visible else "STOPP"
 		scan_label.modulate=Color("97ffb5" if diode.visible else "ff947c")
+	elif build.appliance>=0 and build.target_site<0 and build.get("device_reason")!=null:
+		diode.visible=build.device_reason==""
+		scan_label.text="FREI" if diode.visible else "STOPP"
+		scan_label.modulate=Color("97ffb5" if diode.visible else "ff947c")
 	elif build.target_site>=0:
 		diode.visible=build.target_site!=build.appliance
 		scan_label.modulate=Color("fce3a2")
