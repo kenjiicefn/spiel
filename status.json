@@ -823,29 +823,7 @@
     "expires_at": "2027-01-24T19:28:21Z",
     "created_at": "2026-12-25T19:28:25Z"
    }
-  },
-  {
-   "id": 51836430934,
-   "run_number": 1228,
-   "head_branch": "team/npc",
-   "head_sha": "7fd6367412196cb282aabeda1832f412ab8ae800",
-   "display_title": "Team: Geräte, Schürzen und Abzeichen aus Blender",
-   "created_at": "2026-12-25T19:27:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.823",
-   "combined": true,
-   "file": {
-    "id": 17868176559,
-    "size_in_bytes": 145875702,
-    "expires_at": "2027-01-24T19:28:39Z",
-    "created_at": "2026-12-25T19:28:44Z"
-   }
   }
  ],
- "at": 1798228275326
+ "at": 1798228291197
 }
