@@ -6,7 +6,7 @@ var choice = -1
 var academy=false
 const B = preload("res://spielsystem/betrieb.gd")
 const F = preload("res://fonts/nunito.ttf")
-const SERIF=preload("res://fonts/serif.ttf")
+const TITLE=preload("res://fonts/fredoka.ttf")
 const INK = "122c29"
 const SOFT = "52655f"
 const BG = "f3edde"
@@ -100,7 +100,7 @@ func box(x, y, w, h, c, r = 14):
 func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 	var a = Label.new()
 	a.text = t
-	a.add_theme_font_override("font", SERIF if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
+	a.add_theme_font_override("font", TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
 	a.add_theme_font_size_override("font_size", sz)
 	a.add_theme_color_override("font_color", Color(c))
 	a.horizontal_alignment = align
@@ -111,7 +111,7 @@ func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 	var a = Button.new()
 	a.text = t
-	a.add_theme_font_override("font", SERIF if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
+	a.add_theme_font_override("font", TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
 	a.add_theme_font_size_override("font_size", sz)
 	var light = color in ["ffffff","e1efea","f1f5f4","e4f0e9","edf1ef",GOLD, MINT, BG, PAPER, "e2ebe3", "ede6d7"]
 	for k in ["normal", "pressed", "hover", "disabled"]:
@@ -150,9 +150,10 @@ var card_page=0
 func open(name):
 	academy=false
 	if name=="table_menu": table_menu.index=0
-	g.note.position=Vector2(350,764 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 716)
-	g.note.size=Vector2(740,40 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 58)
-	g.note.add_theme_font_size_override("font_size",17 if name in ["desktop","team","winter","expand","buy","board","recipes","security"] else 20)
+	# Menus end at y=760, their messages sit below and never cover a button.
+	g.note.position=Vector2(350,766 if name!="" else 716)
+	g.note.size=Vector2(740,38 if name!="" else 58)
+	g.note.add_theme_font_size_override("font_size",17 if name!="" else 20)
 	if name=="home": recipe_page=0
 	if name=="figur":
 		figur=preload("res://interface/figur.gd").new()
@@ -1021,8 +1022,11 @@ func depot():
 		var x=94+423*j
 		box(x,435,404,264,PAPER)
 		txt(["Donut-Set","Backtag","Großküche"][j],x+22,449,355,40,25)
+		var line=0
 		for k in 4:
-			txt("%s   × %d"%[B.ING[k],Shop.BUNDLES[j][k]],x+24,495+k*31,355,31,18,SOFT)
+			if Shop.BUNDLES[j][k]==0: continue
+			txt("%s   × %d"%[B.ING[k],Shop.BUNDLES[j][k]],x+24,495+line*31,355,31,18,SOFT)
+			line+=1
 		var fits=g.biz.fits(g.state,Shop.BUNDLES[j])
 		btn("Kaufen   ·   %d €"%Shop.COSTS[j] if fits else "Zu wenig Lagerplatz",x+23,631,357,50,cook.bind(88+j),GREEN,18,!fits or g.state.money<Shop.COSTS[j])
 
@@ -1292,7 +1296,7 @@ func till():
 	card_page=clampi(card_page,0,pages-1)
 	box(65,62,1310,686,"503627",12)
 	box(76,73,1288,664,BG,8)
-	txt("Kasse A" if !s.get("express",[]).is_empty() else "An der Theke",112,94,550,58,36).add_theme_font_override("font",SERIF)
+	txt("Kasse A" if !s.get("express",[]).is_empty() else "An der Theke",112,94,550,58,36).add_theme_font_override("font",TITLE)
 	txt("Vorrat je Sorte",114,151,430,33,18,SOFT)
 	if pages>1:
 		btn("‹",622,109,55,48,turn_card.bind(-1),INK,24,card_page==0)
