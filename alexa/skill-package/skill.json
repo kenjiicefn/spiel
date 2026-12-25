@@ -17,7 +17,7 @@
       },
       "isAvailableWorldwide": false,
       "distributionCountries": ["DE"],
-      "distributionMode": "PRIVATE",
+      "distributionMode": "PUBLIC",
       "testingInstructions": "Privater Skill, nur Entwicklungsstufe.",
       "category": "ORGANIZERS_AND_ASSISTANTS"
     },
