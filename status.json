@@ -61,8 +61,8 @@
    "head_sha": "974939fe1ad65cc06f17daac52d93596b16aaa4a",
    "display_title": "Merge pull request #303 from kenjiicefn/team/kern",
    "created_at": "2026-12-25T22:45:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -673,29 +673,7 @@
     "expires_at": "2027-01-24T22:28:28Z",
     "created_at": "2026-12-25T22:28:35Z"
    }
-  },
-  {
-   "id": 51857377255,
-   "run_number": 1294,
-   "head_branch": "team/laden",
-   "head_sha": "e86e8276f02f69d3d10b0f47121751180ebdf343",
-   "display_title": "Zonenschilder folgen den Gerätereihen",
-   "created_at": "2026-12-25T22:27:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.889",
-   "combined": true,
-   "file": {
-    "id": 17876199237,
-    "size_in_bytes": 154347523,
-    "expires_at": "2027-01-24T22:28:21Z",
-    "created_at": "2026-12-25T22:28:27Z"
-   }
   }
  ],
- "at": 1798238809787
+ "at": 1798238833790
 }
