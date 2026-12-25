@@ -7,6 +7,9 @@ func run():
 	g.Service.admin(g)
 	g._process(.01)
 	var s=g.state
+	# The admin storeroom is full. Start with free shelves.
+	s.pantry.fill(100)
+	s.winter.stock.fill(100)
 	var shop=g.shops
 	for i in 3:
 		var x=14.+10*i

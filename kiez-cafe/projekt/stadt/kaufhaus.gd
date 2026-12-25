@@ -60,7 +60,8 @@ var van
 var shutters=[]
 var hazard=[]
 var cashiers=[]
-var last_checkout=[-100.,-100.]
+# Wohnwerk, Bauhof, depot. Same order as cashiers.
+var last_checkout=[-100.,-100.,-100.]
 var city
 var game
 var cart=[]
@@ -456,6 +457,7 @@ func checkout(peer,pos,items):
 		game.biz.add_stock(s,units)
 		for j in 4:
 			if special[j]>0: Special.add(s,j+4,special[j])
+		if !near_express(pos): last_checkout[2]=game.tick
 	else:
 		var first=s.extra.size()
 		for i in items.size():

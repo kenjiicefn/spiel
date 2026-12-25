@@ -12,6 +12,7 @@ func run():
 	g.yaw=0.
 	g.state.pantry.fill(0)
 	g.state.stock.fill(0)
+	g.state.winter.stock.fill(0)
 	g.state.day=1
 	shop.cart.assign([100,104])
 	shop.active_store=2
