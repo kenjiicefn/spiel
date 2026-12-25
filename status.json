@@ -61,7 +61,7 @@
    "head_sha": "59f32289351988211c6b899484faeee0c3cf66d9",
    "display_title": "Umbau: Regale und Paletten im Regallager zulassen",
    "created_at": "2026-12-25T22:43:44Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -131,12 +131,20 @@
    "head_sha": "59f32289351988211c6b899484faeee0c3cf66d9",
    "display_title": "Umbau: Regale und Paletten im Regallager zulassen",
    "created_at": "2026-12-25T22:43:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.902",
+   "combined": true,
+   "file": {
+    "id": 17875824728,
+    "size_in_bytes": 154662842,
+    "expires_at": "2027-01-24T22:44:07Z",
+    "created_at": "2026-12-25T22:44:13Z"
+   }
   },
   {
    "id": 51857942436,
@@ -625,21 +633,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51852291635,
-   "run_number": 1289,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "008ba370592568cfe69925488305666d8b061d05",
-   "display_title": "Merge pull request #295 from kenjiicefn/team/npc",
-   "created_at": "2026-12-25T21:42:58Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798238646574
+ "at": 1798238669174
 }
