@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 51840401109,
+   "run_number": 1266,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b5a462d6693a1da0adc1724cc160fe5b59beecd8",
+   "display_title": "Merge pull request #288 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-25T20:01:37Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 51840394040,
+   "run_number": 1265,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1b92147947e744412f3f5e06ffaa0b0d2034b898",
+   "display_title": "Merge pull request #289 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-25T20:01:34Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51840386866,
    "run_number": 1264,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "7ca1197a09f4b555246e264e2625ba1222ecf836",
    "display_title": "Merge pull request #287 from kenjiicefn/team/npc",
    "created_at": "2026-12-25T20:01:30Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +89,7 @@
    "head_sha": "b47153d08f2fbcaed6f78847c59366e71421c96a",
    "display_title": "Merge pull request #284 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-25T20:01:24Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -681,139 +709,7 @@
     "expires_at": "2027-01-24T19:38:31Z",
     "created_at": "2026-12-25T19:38:38Z"
    }
-  },
-  {
-   "id": 51837565475,
-   "run_number": 1241,
-   "head_branch": "team/ausbau",
-   "head_sha": "b23944933dd2eeb25397ec1933936b86d64ae5f1",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-25T19:37:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.836",
-   "combined": true,
-   "file": {
-    "id": 17869225797,
-    "size_in_bytes": 146483847,
-    "expires_at": "2027-01-24T19:38:13Z",
-    "created_at": "2026-12-25T19:38:18Z"
-   }
-  },
-  {
-   "id": 51837565475,
-   "run_number": 1241,
-   "head_branch": "team/ausbau",
-   "head_sha": "b23944933dd2eeb25397ec1933936b86d64ae5f1",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-25T19:37:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.836",
-   "combined": false,
-   "file": {
-    "id": 17868657320,
-    "size_in_bytes": 107056156,
-    "expires_at": "2027-01-24T19:37:58Z",
-    "created_at": "2026-12-25T19:38:04Z"
-   }
-  },
-  {
-   "id": 51837565009,
-   "run_number": 1240,
-   "head_branch": "team/npc",
-   "head_sha": "6460740b91e8a7d0a36efcdb907b51d5976f5fdc",
-   "display_title": "Test für die Flächenrichtung der Modelle",
-   "created_at": "2026-12-25T19:37:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.835",
-   "combined": true,
-   "file": {
-    "id": 17867684101,
-    "size_in_bytes": 146483843,
-    "expires_at": "2027-01-24T19:38:32Z",
-    "created_at": "2026-12-25T19:38:39Z"
-   }
-  },
-  {
-   "id": 51837560455,
-   "run_number": 1239,
-   "head_branch": "team/ausbau",
-   "head_sha": "b23944933dd2eeb25397ec1933936b86d64ae5f1",
-   "display_title": "Raummodelle mit richtig gedrehten Kanten neu gebaut",
-   "created_at": "2026-12-25T19:37:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.834",
-   "combined": true,
-   "file": {
-    "id": 17868499362,
-    "size_in_bytes": 146483846,
-    "expires_at": "2027-01-24T19:38:09Z",
-    "created_at": "2026-12-25T19:38:14Z"
-   }
-  },
-  {
-   "id": 51837558338,
-   "run_number": 1238,
-   "head_branch": "team/laden",
-   "head_sha": "70787b30ae26c8cbcb01e06c94d2a8804d7c0471",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T19:37:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.833",
-   "combined": true,
-   "file": {
-    "id": 17867959860,
-    "size_in_bytes": 146483844,
-    "expires_at": "2027-01-24T19:38:23Z",
-    "created_at": "2026-12-25T19:38:30Z"
-   }
-  },
-  {
-   "id": 51837558338,
-   "run_number": 1238,
-   "head_branch": "team/laden",
-   "head_sha": "70787b30ae26c8cbcb01e06c94d2a8804d7c0471",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T19:37:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.833",
-   "combined": false,
-   "file": {
-    "id": 17868469507,
-    "size_in_bytes": 107826907,
-    "expires_at": "2027-01-24T19:37:55Z",
-    "created_at": "2026-12-25T19:38:01Z"
-   }
   }
  ],
- "at": 1798228893069
+ "at": 1798228906151
 }
