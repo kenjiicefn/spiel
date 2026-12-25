@@ -24,6 +24,34 @@
  ],
  "runs": [
   {
+   "id": 51814058498,
+   "run_number": 1209,
+   "head_branch": "team/kern",
+   "head_sha": "636d11cb6b41e9b953dd627d86c3e3494d3dd16a",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T16:24:06Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51814051517,
+   "run_number": 1208,
+   "head_branch": "team/kern",
+   "head_sha": "636d11cb6b41e9b953dd627d86c3e3494d3dd16a",
+   "display_title": "Zufallstest über alle Menüseiten, toten Pausencode entfernt",
+   "created_at": "2026-12-25T16:24:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51812683548,
    "run_number": 1207,
    "head_branch": "team/interface",
@@ -590,87 +618,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51807989900,
-   "run_number": 1185,
-   "head_branch": "team/interface",
-   "head_sha": "2839d91c1f34a2e1c3e8264d1c85ccc151780a1b",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T15:35:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.780",
-   "combined": true,
-   "file": {
-    "id": 17857069262,
-    "size_in_bytes": 113007060,
-    "expires_at": "2027-01-24T15:36:08Z",
-    "created_at": "2026-12-25T15:36:12Z"
-   }
-  },
-  {
-   "id": 51807989900,
-   "run_number": 1185,
-   "head_branch": "team/interface",
-   "head_sha": "2839d91c1f34a2e1c3e8264d1c85ccc151780a1b",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T15:35:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.780",
-   "combined": false,
-   "file": {
-    "id": 17857750336,
-    "size_in_bytes": 104446676,
-    "expires_at": "2027-01-24T15:35:42Z",
-    "created_at": "2026-12-25T15:35:47Z"
-   }
-  },
-  {
-   "id": 51807988655,
-   "run_number": 1184,
-   "head_branch": "team/kern",
-   "head_sha": "22d3a03f0440c55f9ff64be758c6acac73794fd1",
-   "display_title": "Rezeptnamen in Bestellung und Koop",
-   "created_at": "2026-12-25T15:35:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.779",
-   "combined": true,
-   "file": {
-    "id": 17856424659,
-    "size_in_bytes": 113007081,
-    "expires_at": "2027-01-24T15:36:31Z",
-    "created_at": "2026-12-25T15:36:38Z"
-   }
-  },
-  {
-   "id": 51807988313,
-   "run_number": 1183,
-   "head_branch": "team/spielsystem",
-   "head_sha": "ef3435dd9883278dfce7c33f95e059f37efabc37",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T15:35:01Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798215300730
+ "at": 1798215856854
 }
