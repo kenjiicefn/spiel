@@ -923,7 +923,7 @@ func projects():
 		var off=!g.can_manage(4) or s.permits[i] or s.day<plan[2] or s.money<plan[3] or P.points(s)<1
 		btn("Aktiv" if s.permits[i] else "Tag %d   ·   1 Punkt + %d €"%[plan[2],plan[3]],x+24,y+145,356,49,g.send.bind(72+i),GREEN,18,off)
 func layout():
-	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert Tische, Pflanzen, Tafel, Regal und Zusatzmöbel ein.")
+	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert ein. Sessel und Lesetische bleiben im Salon.")
 	tab("Wohnstudio",1105,148,235,45,"atelier",GOLD)
 	var extended=g.city.has_method("sync_fixed") and g.build.has_method("fixed_span")
 	for j in (11 if extended else 4):
@@ -936,6 +936,13 @@ func layout():
 		txt(["Gastraum","Anbau","Terrasse"][int(j/4)]+"   ·   Tisch %02d"%(j+1),x+14,y+3,270,38,19)
 		btn("Gesperrt" if !open else ("Belegt" if taken else ("Aus Inventar nehmen" if g.state.get("fixtures",{}).has(20000+id) else "Versetzen")),x+14,y+44,272,43,g.build.begin.bind(g,id),GREEN,17,!open or taken or !g.can_manage(8))
 	if !extended: return
+	if g.build.has_method("in_salon"):
+		var ready=g.city.wing.salon.room.visible
+		box(1039,471,300,101,PAPER)
+		txt("Lesesalon   ·   "+("Möbel" if ready else "geschlossen"),1053,474,270,38,19)
+		for k in 6:
+			var id=g.build.SALON+k
+			btn(["S1","S2","S3","S4","T1","T2"][k],1053+46*k,515,42,43,g.build.begin.bind(g,id),GREEN,16,!ready or g.build.occupied(g.state,id) or !g.can_manage(8))
 	var stored=g.state.get("fixtures",{}).get(13,[true])[0]==null
 	for i in 3:
 		var x=94+420*i
