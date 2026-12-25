@@ -8,6 +8,8 @@ const DARK="18232a"
 const IVORY="f7e9ca"
 const KIOSK=14
 const LEVEL=30
+# Arm's length from the glass. Guests lean in slightly to touch the upper tiles.
+const CUSTOMER=.6
 
 static func make(id):
 	var n=Node3D.new()
@@ -119,7 +121,7 @@ static func second_till(s):
 	return s.get("express",[]).is_empty() and bool(s.get("interior",0)&1) and (s.sold+s.get("lost",0))%2==1 and active(s).is_empty()
 
 static func customer(entry):
-	return entry[1]+Vector2(0,.84).rotated(-entry[2]*PI/2.)
+	return entry[1]+Vector2(0,CUSTOMER).rotated(-entry[2]*PI/2.)
 
 static func item(s,slot):
 	if slot==0: return s.requested
