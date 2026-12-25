@@ -24,6 +24,118 @@
  ],
  "runs": [
   {
+   "id": 51807249772,
+   "run_number": 1178,
+   "head_branch": "team/kern",
+   "head_sha": "b015fbf1d38f4e2165b750a9a9af6200a3ba40ce",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T15:29:12Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51807246469,
+   "run_number": 1177,
+   "head_branch": "team/interface",
+   "head_sha": "b84c182cdc8bfbd97f42b3f7edae90395953fd8a",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T15:29:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51807245965,
+   "run_number": 1176,
+   "head_branch": "team/laden",
+   "head_sha": "25042561b929b9684a80d726a7e17bdab12c2052",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T15:29:10Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51807244946,
+   "run_number": 1175,
+   "head_branch": "team/spielsystem",
+   "head_sha": "cd2228b815a93764fbdfdcfc1474357bb4f19add",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-25T15:29:09Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51807244191,
+   "run_number": 1174,
+   "head_branch": "team/kern",
+   "head_sha": "b015fbf1d38f4e2165b750a9a9af6200a3ba40ce",
+   "display_title": "Baurecht für die Logoauswahl",
+   "created_at": "2026-12-25T15:29:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51807240162,
+   "run_number": 1173,
+   "head_branch": "team/laden",
+   "head_sha": "25042561b929b9684a80d726a7e17bdab12c2052",
+   "display_title": "Ladenschild mit Medaillon aus Blender, sechs Motive",
+   "created_at": "2026-12-25T15:29:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51807239678,
+   "run_number": 1172,
+   "head_branch": "team/interface",
+   "head_sha": "b84c182cdc8bfbd97f42b3f7edae90395953fd8a",
+   "display_title": "Logoauswahl auf der Ambiente-Seite",
+   "created_at": "2026-12-25T15:29:06Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51807239194,
+   "run_number": 1171,
+   "head_branch": "team/spielsystem",
+   "head_sha": "cd2228b815a93764fbdfdcfc1474357bb4f19add",
+   "display_title": "Logo für das Ladenschild als Auswahl",
+   "created_at": "2026-12-25T15:29:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51806859452,
    "run_number": 1170,
    "head_branch": "team/interface",
@@ -562,131 +674,7 @@
     "expires_at": "2027-01-24T15:18:41Z",
     "created_at": "2026-12-25T15:18:46Z"
    }
-  },
-  {
-   "id": 51805282514,
-   "run_number": 1150,
-   "head_branch": "team/kern",
-   "head_sha": "9bf610ad3f58f49fcb1e4235c41d036c304d5eaf",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T15:13:21Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51805281342,
-   "run_number": 1149,
-   "head_branch": "team/npc",
-   "head_sha": "5b8046e3762c5e4e18bc12de07e1011803c4a63e",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T15:13:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.744",
-   "combined": true,
-   "file": {
-    "id": 17856591389,
-    "size_in_bytes": 112762097,
-    "expires_at": "2027-01-24T15:14:32Z",
-    "created_at": "2026-12-25T15:14:38Z"
-   }
-  },
-  {
-   "id": 51805281342,
-   "run_number": 1149,
-   "head_branch": "team/npc",
-   "head_sha": "5b8046e3762c5e4e18bc12de07e1011803c4a63e",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T15:13:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.744",
-   "combined": false,
-   "file": {
-    "id": 17856695077,
-    "size_in_bytes": 105206584,
-    "expires_at": "2027-01-24T15:13:59Z",
-    "created_at": "2026-12-25T15:14:04Z"
-   }
-  },
-  {
-   "id": 51805280833,
-   "run_number": 1148,
-   "head_branch": "team/ausbau",
-   "head_sha": "6d498eec5f0d359c730805b1604034bac2ee3aff",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-25T15:13:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.743",
-   "combined": true,
-   "file": {
-    "id": 17856311147,
-    "size_in_bytes": 112762097,
-    "expires_at": "2027-01-24T15:14:52Z",
-    "created_at": "2026-12-25T15:14:57Z"
-   }
-  },
-  {
-   "id": 51805280833,
-   "run_number": 1148,
-   "head_branch": "team/ausbau",
-   "head_sha": "6d498eec5f0d359c730805b1604034bac2ee3aff",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-25T15:13:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.743",
-   "combined": false,
-   "file": {
-    "id": 17855538089,
-    "size_in_bytes": 104686643,
-    "expires_at": "2027-01-24T15:14:15Z",
-    "created_at": "2026-12-25T15:14:21Z"
-   }
-  },
-  {
-   "id": 51805280550,
-   "run_number": 1147,
-   "head_branch": "team/stadt",
-   "head_sha": "a1a576ede125b2c2742879a7a49f0348d8c3a3c2",
-   "display_title": "Regen auch über dem Markthof, Pfützen aus dem Oberflächenshader",
-   "created_at": "2026-12-25T15:13:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.742",
-   "combined": true,
-   "file": {
-    "id": 17856307944,
-    "size_in_bytes": 112762099,
-    "expires_at": "2027-01-24T15:14:51Z",
-    "created_at": "2026-12-25T15:14:56Z"
-   }
   }
  ],
- "at": 1798212456274
+ "at": 1798212559716
 }
