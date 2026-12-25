@@ -33,12 +33,42 @@
    "head_sha": "fc667c829450d93f445cdc21482e4ef1a90ff107",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T19:54:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.851",
+   "combined": true,
+   "file": {
+    "id": 17869737063,
+    "size_in_bytes": 148068052,
+    "expires_at": "2027-01-24T19:55:59Z",
+    "created_at": "2026-12-25T19:56:06Z"
+   }
+  },
+  {
+   "id": 51839590273,
+   "run_number": 1256,
+   "head_branch": "team/kern",
+   "head_sha": "fc667c829450d93f445cdc21482e4ef1a90ff107",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T19:54:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.851",
+   "combined": false,
+   "file": {
+    "id": 17869108647,
+    "size_in_bytes": 104723891,
+    "expires_at": "2027-01-24T19:55:43Z",
+    "created_at": "2026-12-25T19:55:48Z"
+   }
   },
   {
    "id": 51839585525,
@@ -705,29 +735,7 @@
     "expires_at": "2027-01-24T19:28:53Z",
     "created_at": "2026-12-25T19:28:59Z"
    }
-  },
-  {
-   "id": 51836446488,
-   "run_number": 1233,
-   "head_branch": "team/interface",
-   "head_sha": "3c9d2e62fa786c87862209391583966050baa6bd",
-   "display_title": "Kleinteile der Oberfläche aus Blender",
-   "created_at": "2026-12-25T19:27:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.828",
-   "combined": true,
-   "file": {
-    "id": 17868915109,
-    "size_in_bytes": 145875701,
-    "expires_at": "2027-01-24T19:29:00Z",
-    "created_at": "2026-12-25T19:29:07Z"
-   }
   }
  ],
- "at": 1798228566163
+ "at": 1798228584677
 }
