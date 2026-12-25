@@ -140,6 +140,7 @@ const BITE_FOR={2:1,3:2,4:3,5:3,6:4,7:3,9:2,10:5,11:5,12:6,13:7,18:2,19:2}
 var takeaway
 func interact(s,i,guests):
 	fabric.set_shader_parameter("grip_tool",false)
+	fabric.set_shader_parameter("pointing",0.)
 	if bite: bite.hide()
 	if takeaway: takeaway.hide()
 	pose_hand(Vector4.ZERO)
@@ -169,11 +170,9 @@ func interact(s,i,guests):
 		pose_hand(Vector4(.04,1.15,.29,check_watch))
 	if s.open and slot<4 and age>=0. and age<Timing.PAYMENT:
 		var id=Lounge.item(s,slot)
-		if id>=0 and !Lounge.active(s,slot).is_empty():
-			var group=0 if id in [0,1,16,17] else (2 if id in [12,13] else (3 if id in [3,18,19] else 1))
-			var xy=Vector2(.119-.238*(group%2),1.571-.188*int(group/2)) if age<Timing.STEP else Vector2(.179,1.143)
-			var tap=Timing.touch(age)
-			pose_hand(Vector4(xy.x/scale.x,xy.y/scale.y,.738/scale.z,tap))
+		var station=Lounge.active(s,slot)
+		if id>=0 and !station.is_empty():
+			point_at_kiosk(station,id,age)
 			return
 	var visit=s.visits[i]
 	if visit.is_empty(): return
@@ -251,11 +250,69 @@ func interact(s,i,guests):
 	hand+=Vector3(.034,-.042,-.007)
 	pose_hand(Vector4(hand.x,hand.y,hand.z,smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))))
 
+# World position of the touched tile or cart button, on the glass in front of the guest.
+func kiosk_target(station,id,age):
+	var group=0 if id in [0,1,16,17] else (2 if id in [12,13] else (3 if id in [3,18,19] else 1))
+	var spot=Vector3(-.119+.238*(group%2),1.571-.188*int(group/2),.097) if age<Timing.STEP else Vector3(-.179,1.143,.097)
+	return Vector3(station[1].x,0,station[1].y)+Basis(Vector3.UP,station[2]*PI*.5)*spot
+
+const LEAN=.11
+const TURN=.4
+
+func point_at_kiosk(station,id,age):
+	var tap=Timing.touch(age)
+	var place=kiosk_target(station,id,age)
+	# Lean in and bring the right shoulder forward when reaching across the body.
+	rotation.x=LEAN*tap
+	rotation.y=PI+station[2]*PI*.5
+	rotation.y-=tap*TURN*smoothstep(.2,-.12,to_local(place).x)
+	fabric.set_shader_parameter("pointing",smoothstep(.05,.55,tap))
+	var target=to_local(place)
+	# Move the palm until the index finger meets the target.
+	var grip=target
+	for step in 24: grip+=.6*(target-fingertip(grip))
+	pose_hand(Vector4(grip.x,grip.y,grip.z,tap))
+
+# These measurements and the elbow match tailor.gdshader.
+func shoulder_point():
+	var h=fabric.get_shader_parameter("shoulder_height")
+	return Vector3(.18*h,h,0.)
+
+func small(): return fabric.get_shader_parameter("shoulder_height")<1.28
+func resting_palm(): return Vector3(.195,.784,.061) if small() else Vector3(.224,.846,.106)
+func arm_stretch():
+	var hand=fabric.get_shader_parameter("reach")
+	return Vector3(hand.x,hand.y,hand.z).distance_to(shoulder_point())/resting_palm().distance_to(shoulder_point())
+
+func fingertip(grip=null):
+	if grip==null:
+		var hand=fabric.get_shader_parameter("reach")
+		grip=Vector3(hand.x,hand.y,hand.z)
+	var shoulder=shoulder_point()
+	var palm=resting_palm()
+	var axis=grip-shoulder
+	var direction=axis.normalized()
+	var pole=Vector3(.35,-1.,-.63)
+	var bend=(pole-direction*pole.dot(direction)+Vector3(.0001,0,0)).normalized()
+	var bones=maxf(1.01*shoulder.distance_to(palm),1.004*axis.length())
+	var elbow=shoulder+.5*axis+bend*sqrt(maxf(.0004,.25*(bones*bones-axis.length_squared())))
+	var along=(grip-elbow).normalized()
+	var lateral=Vector3.RIGHT if absf(along.x)<=.995 else Vector3.BACK
+	var right=(lateral-along*lateral.dot(along)).normalized()
+	var offset=(Vector3(.1605,.708,.109) if small() else Vector3(.1863,.7485,.1706))-palm
+	return grip+Basis(right,-along,right.cross(-along))*offset
+
 # The imported mesh already includes fingers. Drive that hand directly.
+# The hand travels on an arc from its resting place, so the arm keeps its length.
 func pose_hand(target):
 	var h=fabric.get_shader_parameter("shoulder_height")
-	var shoulder=Vector3(.18*h,h,0.)
-	var delta=Vector3(target.x,target.y,target.z)-shoulder
-	var palm=shoulder+delta.limit_length(.53*h)
-	target=Vector4(palm.x,palm.y,palm.z,clampf(target.w,0.,1.))
-	fabric.set_shader_parameter("reach",target)
+	var shoulder=shoulder_point()
+	var delta=(Vector3(target.x,target.y,target.z)-shoulder).limit_length(.53*h)
+	var amount=clampf(target.w,0.,1.)
+	if amount<1.:
+		var rest=resting_palm()
+		var drop=seated*maxf(0.,1.26-rest.y)
+		rest+=Vector3(0,.53*drop,.86*drop)-shoulder
+		delta=rest.slerp(delta,amount) if delta.length_squared()>.0001 else rest
+	var palm=shoulder+delta
+	fabric.set_shader_parameter("reach",Vector4(palm.x,palm.y,palm.z,smoothstep(0.,.2,amount)))
