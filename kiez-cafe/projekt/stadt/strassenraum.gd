@@ -254,14 +254,13 @@ func stall(x, z, title):
 		box(x+k,.006,z,.009,.002,9.33,"a49178")
 		box(x,.006,z+k,9.6,.002,.009,"a49178")
 	Interior.market(g,x,z,tone)
-	market_register(x,1.042,z+2.86,-1)
-	for i in 3: Street.goods(g,Vector3(x+.61+i*.38,1.085,z+2.86),i)
-
-	box(x,.49,z+2.86,3.95,.98,.89,tone)
-	box(x,1.,z+2.86,4.,.082,1.,C)
+	var counter=preload("res://stadt/markt/Markttheke.scn").instantiate()
+	add_child(counter)
+	counter.position=Vector3(x,.005,z+2.86)
 	block(x,z+2.86,4.,1.)
-	box(x,1.36,z+2.84,.62,.4,.06,K)
-	signpost("KASSE",x,1.36,z+2.79,.084,PI)
+	market_register(Vector3(x-.66,1.041,z+2.86),0.,title)
+	for i in 3: Street.goods(g,Vector3(x+.61+i*.38,1.085,z+2.86),i)
+	box(x,3.86,z,9.6,.03,9.3,"ece6d8")
 	box(x,1.95,z+4.68,9.65,3.9,.12,tone)
 	signpost(title,x,2.77,z+4.58,.255,PI)
 	for s in [-1,1]:
@@ -645,18 +644,11 @@ func supermarket():
 	box(23.08,1.081,-28.41,1.23,.04,.68,"242e31")
 	for k in 17: box(22.52+.07*k,1.104,-28.41,.006,.006,.66,"515856")
 	for edge in [-.36,.36]: box(23.08,1.118,-28.41,1.29,.072,.036,"b4c1be")
-	box(24.55,1.128,-28.205,.287,.118,.286,"242e31")
-	box(24.55,1.193,-28.267,.22,.011,.11,"59958a",true)
-	for k in 4:
-		for j in 3: box(24.474+k*.052,1.191,-28.195+j*.037,.041,.018,.028,"b4c1be" if k<3 else "cc6329")
 	box(24,.52,-28.41,3.18,1.04,.83,B)
 	box(24,1.04,-28.41,3.25,.061,.9,C)
 	block(24,-28.41,3.18,.83)
-	box(24,1.41,-28.39,.67,.4,.056,K)
-	pole(24,1.18,-28.39,.063,.27,K)
-	signpost("EINKAUF",24,1.41,-28.35,.088)
 	signpost("KASSE    /    ABHOLUNG",24,2.55,-29.77,.189)
-	market_register(24,1.071,-28.41,1)
+	market_register(Vector3(25.1,1.071,-28.41),PI,"EINKAUF")
 	var studio=preload("res://ausbau/wohnstudio.gd")
 	for i in 4:
 		var id=[7,8,11,9][i]
@@ -700,20 +692,11 @@ func street_lighting():
 		add_child(light)
 		lights.append(light)
 
-func market_register(x,y,z,face):
-	# Batch the scanner, receipt printer and payment pad into the static shop mesh.
-	var u=x+face*.925
-	var m=preload("res://produkte/barista.gd").new(g.holder)
-	m.casing(Vector3(u,y+.098,z),Vector3(.326,.196,.275),.027,"252d32",.35)
-	box(u,y+.156,z+.139*face,.241,.021,.011,K)
-	box(u,y+.157,z+.182*face,.193,.006,.087,"fff6d8")
-	for j in 5: box(u,y+.161,z+(.15+j*.014)*face,.142,.002,.004,K)
-	var v=x-.48*face
-	box(v,y+.074,z,.17,.148,.176,K)
-	box(v,y+.214,z,.254,.166,.076,"324349")
-	box(v,y+.213,z+.04*face,.216,.127,.009,"101a1f")
-	box(v,y+.212,z+.046*face,.195,.006,.004,"ff4537",true)
-	box(x,y+.326,z+.012*face,.566,.322,.009,"1a4941")
-	pole(u-.26*face,y+.208,z,.043,.416,K)
-	box(u-.26*face,y+.484,z,.38,.16,.058,K)
-	signpost("KARTE  /  BAR",u-.26*face,y+.484,z+.033*face,.044,0 if face>0 else PI)
+func market_register(p,angle,title):
+	var till=preload("res://stadt/markt/Marktkasse.scn").instantiate()
+	add_child(till)
+	till.position=p
+	till.rotation.y=angle
+	for line in [[title,.293,.036],["KARTE  /  BAR",.243,.02]]:
+		var label=preload("res://laden/arbeitsplatz.gd").label(till,line[0],Vector3(0,line[1],-.032),line[2])
+		label.rotation.y=PI
