@@ -33,7 +33,7 @@
    "head_sha": "fdbef355de6731594d9e69ac6ac9e5672354a8b8",
    "display_title": "Merge pull request #302 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-25T22:32:12Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -133,8 +133,8 @@
    "head_sha": "5e7466c7dbf27c16e1d2b3ffcbac1f4db5e833dc",
    "display_title": "Merge pull request #298 from kenjiicefn/team/npc",
    "created_at": "2026-12-25T22:29:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -657,51 +657,7 @@
     "expires_at": "2027-01-24T21:41:29Z",
     "created_at": "2026-12-25T21:41:36Z"
    }
-  },
-  {
-   "id": 51852026791,
-   "run_number": 1283,
-   "head_branch": "team/spielsystem",
-   "head_sha": "56bc1f5a05b8403916eeeffbbc9d0104d01d4cc2",
-   "display_title": "Spielsystem: Lieferwagen, Filiale, Sitzkomfort",
-   "created_at": "2026-12-25T21:40:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.878",
-   "combined": true,
-   "file": {
-    "id": 17874308369,
-    "size_in_bytes": 154341188,
-    "expires_at": "2027-01-24T21:41:58Z",
-    "created_at": "2026-12-25T21:42:05Z"
-   }
-  },
-  {
-   "id": 51852026791,
-   "run_number": 1283,
-   "head_branch": "team/spielsystem",
-   "head_sha": "56bc1f5a05b8403916eeeffbbc9d0104d01d4cc2",
-   "display_title": "Spielsystem: Lieferwagen, Filiale, Sitzkomfort",
-   "created_at": "2026-12-25T21:40:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.878",
-   "combined": false,
-   "file": {
-    "id": 17874267337,
-    "size_in_bytes": 150672098,
-    "expires_at": "2027-01-24T21:41:28Z",
-    "created_at": "2026-12-25T21:41:33Z"
-   }
   }
  ],
- "at": 1798237985409
+ "at": 1798238109193
 }
