@@ -4,6 +4,9 @@ var passage=preload("res://laden/geheimgang.gd").new()
 var kitchen=preload("res://laden/kueche.gd").new()
 var winterbar=preload("res://laden/winterbar.gd").new()
 
+# Openings in the brick wall: passage to the rear kitchen and store room.
+const DOORS=[Vector2(-5.9,-4.4),Vector2(4.28,5.72)]
+
 func _ready():
 	rng.seed = 58
 	g = preload("res://kern/crafts.gd").new(self, true)
@@ -84,14 +87,25 @@ func _ready():
 			g.finish()
 			g=old
 			for piece in get_children().slice(first): piece.reparent(dry_rack,false)
+	# Cut bricks at the door frames instead of leaving bare mortar beside them.
 	for i in 27:
 		for j in 43:
-			if i<19 and j<4:
-				var pos=Vector3(-5.85+j*.42+i%2*.21,.074+i*.148,-4.88)
-				passage.bricks.box(pos,Vector3(.411,.138,.07),Color("ae593c").darkened(rng.randf_range(0,.44)))
-				continue
-			if i<19 and 23<=j and j<=28: continue
-			box(-5.85 + j * 0.42 + i % 2 * 0.21, 0.074 + i * 0.148, -4.88, 0.411, 0.138, 0.07, Color("ae593c").darkened(rng.randf_range(0, 0.44)))
+			var row=.074+i*.148
+			var tone=Color("ae593c").darkened(rng.randf_range(0,.44))
+			var from=-5.85+j*.42+i%2*.21-.2055
+			var spans=[Vector2(from,from+.411)]
+			for gap in DOORS if i<18 else []:
+				var rest=[]
+				for span in spans:
+					for piece in [Vector2(span.x,minf(span.y,gap.x)),Vector2(maxf(span.x,gap.y),span.y)]:
+						if piece.y-piece.x>.02: rest.append(piece)
+				if gap==DOORS[0]:
+					var inside=Vector2(maxf(from,gap.x),minf(from+.411,gap.y))
+					if inside.y-inside.x>.02:
+						passage.bricks.box(Vector3((inside.x+inside.y)*.5,row,-4.88),Vector3(inside.y-inside.x,.138,.07),tone)
+				spans=rest
+			for span in spans:
+				box((span.x+span.y)*.5,row,-4.88,span.y-span.x,.138,.07,tone)
 	for i in 16: box(-5.6 + i * 1.13, 3.845, 0.5, 0.103, 0.119, 11, W)
 	for i in [-4, -2, 0, 2, 4, 8, 10]:
 		for z in [-1.0, 2.8]:
