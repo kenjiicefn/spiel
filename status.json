@@ -24,6 +24,76 @@
  ],
  "runs": [
   {
+   "id": 51836436129,
+   "run_number": 1230,
+   "head_branch": "team/npc",
+   "head_sha": "7fd6367412196cb282aabeda1832f412ab8ae800",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T19:27:42Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51836431247,
+   "run_number": 1229,
+   "head_branch": "team/laden",
+   "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T19:27:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51836430934,
+   "run_number": 1228,
+   "head_branch": "team/npc",
+   "head_sha": "7fd6367412196cb282aabeda1832f412ab8ae800",
+   "display_title": "Team: Geräte, Schürzen und Abzeichen aus Blender",
+   "created_at": "2026-12-25T19:27:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51836424282,
+   "run_number": 1227,
+   "head_branch": "team/laden",
+   "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
+   "display_title": "Modellimport für alle Bereiche",
+   "created_at": "2026-12-25T19:27:35Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51836418017,
+   "run_number": 1226,
+   "head_branch": "team/stadt",
+   "head_sha": "846f6646ea97b57817c6298f5194c3fe5e0683c4",
+   "display_title": "Bausatz: Kantenflächen zeigen nach außen",
+   "created_at": "2026-12-25T19:27:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51834793740,
    "run_number": 1225,
    "head_branch": "team/ausbau",
@@ -482,65 +552,7 @@
     "expires_at": "2027-01-24T16:25:21Z",
     "created_at": "2026-12-25T16:25:27Z"
    }
-  },
-  {
-   "id": 51812683548,
-   "run_number": 1207,
-   "head_branch": "team/interface",
-   "head_sha": "465427c65bdf210a2612c47aada15aaf690c471f",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T16:13:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.802",
-   "combined": true,
-   "file": {
-    "id": 17857849369,
-    "size_in_bytes": 115297673,
-    "expires_at": "2027-01-24T16:14:26Z",
-    "created_at": "2026-12-25T16:14:32Z"
-   }
-  },
-  {
-   "id": 51812683548,
-   "run_number": 1207,
-   "head_branch": "team/interface",
-   "head_sha": "465427c65bdf210a2612c47aada15aaf690c471f",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T16:13:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.802",
-   "combined": false,
-   "file": {
-    "id": 17859680264,
-    "size_in_bytes": 104480242,
-    "expires_at": "2027-01-24T16:14:04Z",
-    "created_at": "2026-12-25T16:14:10Z"
-   }
-  },
-  {
-   "id": 51812682443,
-   "run_number": 1206,
-   "head_branch": "team/spielsystem",
-   "head_sha": "a2eb3a981fec6d3fca68b0ab40cc9d492e081bd7",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T16:13:07Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798226165249
+ "at": 1798226864638
 }
