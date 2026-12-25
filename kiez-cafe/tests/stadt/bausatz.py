@@ -47,7 +47,7 @@ def box(x,y,z,w,h,d,c,r=.008,turn=0,pitch=0,roll=0):
                     q=[]
                     for s,which in((-1,u),(1,u),(1,w2),(-1,w2)):
                         k=[0,0,0]; k[a]=s; k[u]=su; k[w2]=sw; q.append(ix[(*k,which)])
-                    fs.append(q if su*sw>0 else q[::-1])
+                    fs.append(q[::-1] if su*sw>0 else q)
         for sx in(-1,1):
             for sy in(-1,1):
                 for sz in(-1,1):
