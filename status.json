@@ -176,12 +176,20 @@
    "head_sha": "a37902e4ebd16c921fdfa4ff908bb280b4a6722e",
    "display_title": "Hinweise an den Stationen nennen die Aktion oder den Grund",
    "created_at": "2026-12-25T15:52:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.782",
+   "combined": true,
+   "file": {
+    "id": 17858173033,
+    "size_in_bytes": 113106454,
+    "expires_at": "2027-01-24T15:54:10Z",
+    "created_at": "2026-12-25T15:54:17Z"
+   }
   },
   {
    "id": 51807995678,
@@ -694,5 +702,5 @@
    }
   }
  ],
- "at": 1798214060570
+ "at": 1798214074164
 }
