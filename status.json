@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 51859555694,
+   "run_number": 1317,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a314a34f7bd2dfd723ce8652323e99ab9bee10df",
+   "display_title": "Merge pull request #305 from kenjiicefn/team/interface",
+   "created_at": "2026-12-25T22:46:24Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51859483528,
    "run_number": 1316,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "e881e5d012381fe8b3f7603aa49c5ea1a85151e9",
    "display_title": "Merge pull request #304 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-25T22:45:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,12 +75,42 @@
    "head_sha": "77c467fa58294637a324cb3c8fc8064083ac44f2",
    "display_title": "Baumodus: Regale und Paletten benennen",
    "created_at": "2026-12-25T22:43:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.909",
+   "combined": true,
+   "file": {
+    "id": 17876054633,
+    "size_in_bytes": 154662838,
+    "expires_at": "2027-01-24T22:46:07Z",
+    "created_at": "2026-12-25T22:46:15Z"
+   }
+  },
+  {
+   "id": 51859256601,
+   "run_number": 1314,
+   "head_branch": "team/interface",
+   "head_sha": "77c467fa58294637a324cb3c8fc8064083ac44f2",
+   "display_title": "Baumodus: Regale und Paletten benennen",
+   "created_at": "2026-12-25T22:43:46Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.909",
+   "combined": false,
+   "file": {
+    "id": 17877341786,
+    "size_in_bytes": 154347483,
+    "expires_at": "2027-01-24T22:44:52Z",
+    "created_at": "2026-12-25T22:45:00Z"
+   }
   },
   {
    "id": 51859254118,
@@ -673,29 +717,7 @@
     "expires_at": "2027-01-24T22:28:11Z",
     "created_at": "2026-12-25T22:28:16Z"
    }
-  },
-  {
-   "id": 51857365265,
-   "run_number": 1292,
-   "head_branch": "team/npc",
-   "head_sha": "b676ffdd76a071752e1fd9006a220306a3edb703",
-   "display_title": "Hände und Drehungen ohne Sprünge, Gäste greifen an der Theke zu",
-   "created_at": "2026-12-25T22:27:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.887",
-   "combined": true,
-   "file": {
-    "id": 17876636950,
-    "size_in_bytes": 154347178,
-    "expires_at": "2027-01-24T22:28:13Z",
-    "created_at": "2026-12-25T22:28:19Z"
-   }
   }
  ],
- "at": 1798238763489
+ "at": 1798238794161
 }
