@@ -1,6 +1,7 @@
 extends RefCounted
 const Workshop=preload("res://spielsystem/werkstatt.gd")
 
+const Style=preload("res://spielsystem/ambiente.gd")
 const Events=preload("res://spielsystem/ereignisse.gd")
 const Regulars=preload("res://spielsystem/stammgaeste.gd")
 const SUPPLIERS=["Kiezmarkt","Großlager","Express"]
@@ -22,6 +23,7 @@ static func init(s):
 		s.device_wear.fill(s.wear)
 	s.merge({"leave_until":[0,0,0,0],"morale":[85,85,85,85],"strain":[0,0,0,0],"sick":-1,"contracts":[0,0,0,0]})
 	Events.init(s)
+	Style.init(s)
 	balance_stock(s)
 
 static func has_site(s,i):
