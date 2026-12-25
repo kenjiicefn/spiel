@@ -7,6 +7,8 @@ func run():
 	g.Service.admin(g)
 	var s=g.state
 	var b=g.biz
+	# The admin storeroom is full. Leave room for the delivery bonus.
+	s.pantry.fill(100)
 	var old=s.duplicate(true)
 	old.erase("academy")
 	assert(b.Progress.points(old)==25)

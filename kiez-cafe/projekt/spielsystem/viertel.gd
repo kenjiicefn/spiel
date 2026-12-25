@@ -16,7 +16,7 @@ const GROUPS=["Nachbarschaft","Berufstätige","Wochenendgäste"]
 const INTERIOR=[["Zweite Thekenkasse",12,680],["Dusch-WCs für Gäste",20,1400],["Hochregale · 450 je Sorte",28,1950],["Hochregale · 650 je Sorte",42,3800],["Hochregale · 900 je Sorte",58,6900]]
 
 static func init(s):
-	s.merge({"interior":0,"district":0,"campaign":[],"ad_today":[0,0,0,0],"ad_result":[],"ad_visit":false,"ad_seen":false,"ad_repeats":0,"ad_previous":-1,"ad_last_day":-10,"travel":{},"parking_until":[0.,0.,0.,0.]})
+	s.merge({"interior":0,"district":0,"campaign":[],"ad_today":[0,0,0,0],"ad_result":[],"ad_visit":false,"ad_seen":false,"ad_repeats":0,"ad_previous":-1,"ad_last_day":-10,"travel":{},"parking_until":[0.,0.,0.,0.],"coming":{}})
 
 static func owns(s,i):
 	return bool(s.get("district",0)&(1<<i))
@@ -27,31 +27,72 @@ static func upkeep(s):
 		if owns(s,i): cost+=PROJECTS[i][3]
 	return cost
 
-static func appeal(s):
-	var points=5 if s.get("interior",0)&2 else 0
+# What draws people in, in points. The office shows the same list.
+static func factors(s):
+	var access=0
 	for i in PROJECTS.size():
-		if owns(s,i): points+=PROJECTS[i][4]
+		if owns(s,i): access+=PROJECTS[i][4]
 	var deco=0
 	for f in s.furniture:
 		if f>=0: deco+=1
 	for f in s.extra:
 		if f[1]!=null: deco+=2 if f[0] in [15,16,17] else 1
-	points+=mini(14,deco)+int(s.terrace)*4
-	points-=mini(22,s.crumbs.size()*3+s.tables.filter(func(t): return t>=0 and s.time-t>=23.).size()*2)
+	var dirty=mini(22,s.crumbs.size()*3+s.tables.filter(func(t): return t>=0 and s.time-t>=23.).size()*2)
+	return [
+		["Anfahrt",access,"Stellplätze, Fahrradbügel und Linie 14"],
+		["Einrichtung",mini(14,deco),"Sitzplätze und Deko, höchstens 14"],
+		["Terrasse",int(s.terrace)*4,"Plätze an der Straße"],
+		["Gästebad",5 if s.get("interior",0)&2 else 0,"Dusch-WCs"],
+		["Sauberkeit",-dirty-mini(12,4*s.get("wc_dirty",{}).size()),"Krümel, volle Tische und benutzte WCs"]]
+
+static func appeal(s):
+	var points=0
+	for entry in factors(s): points+=entry[1]
 	return points
 
-static func demand(s):
-	var capacity=Workshop.capacity(s)
+# Occupied tables, waiting guests and staff behind the tills.
+static func load_of(s):
 	var busy=0
 	for t in s.tables:
 		if t>=0: busy+=1
+	# Multiple human players at the same table use one service slot.
+	var human_tables={}
+	for key in s.get("sitting",{}).values():
+		if key.begins_with("table") or key.begins_with("other"):
+			var j=int(key.substr(5))
+			if j>=0 and j<s.tables.size() and s.tables[j]<0: human_tables[j]=true
+	busy+=human_tables.size()
 	var support=int(s.crew[1]==1 and s.duty[1])+int(s.crew[2]==1 and s.duty[2])
 	for unit in s.extra:
 		if unit[0]==14 and unit[1]!=null: support+=1
 	if s.get("interior",0)&1: support+=1
 	var queue=int(s.get("parallel_item",-1)>=0)+s.get("kiosk_tail",[]).size()
+	return [busy,Workshop.capacity(s),support,queue]
+
+# The one thing that holds back more guests right now.
+static func bottleneck(s):
+	if !s.open: return ["Laden geschlossen","Öffne unter Heute, damit Gäste kommen."]
+	var now=load_of(s)
+	if now[0]>=now[1]: return ["Alle Plätze belegt","Räume Tische ab oder stelle weitere auf."]
+	if now[0]>=now[1]-1: return ["Nur noch ein Platz frei","Weitere Tische bringen mehr Laufkundschaft."]
+	if now[3]>now[2]: return ["Schlange zu lang","Mehr Personal, Terminals oder die zweite Kasse helfen."]
+	if s.minute>=1170.: return ["Kurz vor Ladenschluss","Ab 19:30 Uhr kommen weniger Gäste."]
+	if appeal(s)*.009>.12+.065*now[2]: return ["Kasse und Personal","Es kämen mehr Gäste, als ihr bedienen könnt."]
+	return ["Kein Engpass","Jede neue Attraktion bringt direkt mehr Gäste."]
+
+static func demand(s):
+	var now=load_of(s)
+	var busy=now[0]
+	var capacity=now[1]
+	var support=now[2]
+	var queue=now[3]
 	var load=maxi(0,queue-support)
-	var boost=minf(.12+.065*support,appeal(s)*.009)-.085*load
+	var interest=appeal(s)*.009
+	if !s.get("campaign",[]).is_empty() and s.ad_today[2]>0:
+		interest+=(.09 if s.campaign[3]==90 else .045)/(1.+.4*s.ad_repeats)
+	var boost=minf(.12+.065*support,interest)-.085*load
+	# Wind down gradually over the last half hour before 20:00.
+	boost-=.25*clampf((s.minute-1170.)/30.,0.,1.)
 	if busy>=capacity: return 1.35
 	if busy>=capacity-1: boost=minf(0.,boost)
 	return clampf(1.-boost,.57,1.3)
@@ -134,33 +175,80 @@ static func close(s):
 		if s.campaign[2]<=0: s.campaign=[]
 		else: s.ad_repeats=mini(4,s.ad_repeats+1)
 
+# Walks from out of sight to a waiting spot beside the entrance: from the side
+# street in the east, or along the pavement from the west end. The lanes stay
+# clear of trees, bins and the bus shelter.
+const WALK=1.55
+const LINES=[
+	[Vector2(17.2,-9),Vector2(17.2,8.9),Vector2(16.4,9.65),Vector2(2.7,9.65),Vector2(1.65,8.35)],
+	[Vector2(-48,8.35),Vector2(-2.2,8.35)],
+	[Vector2(-48,8.35),Vector2(-9.3,8.35),Vector2(-8.5,9.05)],
+	[Vector2(17.2,-9),Vector2(17.2,8.9),Vector2(16.4,9.65),Vector2(13.7,9.65),Vector2(13,9.05)]]
+
+static func length(line):
+	var total=0.
+	for i in range(1,line.size()): total+=line[i-1].distance_to(line[i])
+	return total
+
+# True for guests who share a round at the terminals and never get a call of their own.
+static func shares(s,serial):
+	var capacity=mini(4,2*load("res://spielsystem/lounge.gd").stations(s).size())
+	return capacity>0 and serial%(capacity*2)>0 and serial%(capacity*2)<capacity
+
+static func rides(s,serial):
+	if shares(s,serial): return false
+	return (owns(s,0) and serial%3==1) or (owns(s,4) and serial%6==2)
+
+# The same twelve people come back. Let them leave the street first.
+static func away(s,key):
+	var visit=s.visits[key]
+	if visit.is_empty(): return s.time
+	var loft=visit.size()>3 and visit[3][0].x>90
+	return maxf(s.time,visit[0]+(87. if loft else (64. if visit[1]>=0 else 40.)))
+
+# The next guests set out early, so nobody has to appear at the door.
+static func prepare(s):
+	var serial=int(s.sold+s.lost)
+	var ahead=4 if !load("res://spielsystem/lounge.gd").stations(s).is_empty() else 2
+	if !s.has("coming"): s.coming={}
+	for key in s.coming.keys():
+		if posmod(key-serial,12)>4: s.coming.erase(key)
+	for k in range(1,ahead+1):
+		var key=(serial+k)%12
+		if s.coming.has(key) or rides(s,serial+k): continue
+		# Two guests from the same direction keep some distance.
+		s.coming[key]=[away(s,key)+1.7*int(key%4 in [2,3]),key%4]
+		s.travel.erase(key)
+
 # Reserve the physical bay while the visitor is inside. Indices are the same
 # twelve rotating guest IDs used by the checkout, including lost visits.
 static func route(s):
-	var serial=s.sold+s.lost
+	var serial=int(s.sold+s.lost)
 	var key=serial%12
 	var t=s.time
-	var origin=Vector2(-2.2 if serial%2 else 1.65,8.35)
-	if serial%4==2: origin=Vector2(-8.6,9.82)
-	if serial%4==3: origin=Vector2(12.6,9.82)
-	var bay=-1
-	var start=t
+	if !s.has("coming"): s.coming={}
 	var period=60. if owns(s,6) else 90.
 	var phase=fposmod(t,period)
-	if owns(s,4) and phase<11. and phase>=3.:
-		start+=11.35-phase
-		origin=Vector2(8.4,10.22)
-	elif owns(s,0) and serial%3==1:
-		for i in (4 if owns(s,3) else 2):
-			if s.parking_until[i]>t: continue
-			bay=i
-			origin=Vector2([-3.1,3.1,-13.6,-19.][i],9.88)
-			start=t+7.
-			s.parking_until[i]=t+71.
-			break
-	s.travel[key]=[origin,start,bay]
-	if bay>=0 or origin.y>9.:
-		s.arrive=maxf(s.arrive,start+5.+(absf(origin.x)+origin.y-6.65)/1.7)
+	var trip=[]
+	if !s.coming.has(key):
+		if owns(s,4) and phase<11. and phase>=3.:
+			trip=[Vector2(8.4,10.22),t+11.35-phase,-1]
+		elif owns(s,0) and serial%3==1:
+			for i in (4 if owns(s,3) else 2):
+				if s.parking_until[i]>t: continue
+				trip=[Vector2([-3.1,3.1,-13.6,-19.][i],9.88),t+7.,i]
+				s.parking_until[i]=t+71.
+				break
+	if trip.is_empty():
+		if !s.coming.has(key):
+			# No bus and no free bay. Walk in from the nearer side street.
+			var taken=s.coming.values().any(func(c): return c[1]==0)
+			s.coming[key]=[away(s,key),3 if taken else 0]
+		var line=LINES[s.coming[key][1]]
+		trip=[line.back(),s.coming[key][0]+length(line)/WALK,-1,s.coming[key][1]]
+	s.travel[key]=trip
+	s.arrive=maxf(s.arrive,maxf(t,trip[1])+5.+trip[0].distance_to(Vector2(0,6.65))/1.6)
+	prepare(s)
 
 static func leave(s):
 	var trip=s.get("travel",{}).get((s.sold+s.lost)%12,[])

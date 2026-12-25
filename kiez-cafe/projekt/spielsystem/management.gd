@@ -1,6 +1,11 @@
 extends RefCounted
 const Workshop=preload("res://spielsystem/werkstatt.gd")
 
+const Recipe=preload("res://spielsystem/hausrezept.gd")
+const Duties=preload("res://spielsystem/abgaben.gd")
+const Awards=preload("res://spielsystem/erfolge.gd")
+const Style=preload("res://spielsystem/ambiente.gd")
+const Events=preload("res://spielsystem/ereignisse.gd")
 const Regulars=preload("res://spielsystem/stammgaeste.gd")
 const SUPPLIERS=["Kiezmarkt","Großlager","Express"]
 const PROJECTS=["Bäckerei","Lieferdienst","Catering","Zweite Filiale","Großbäckerei","Franchise","Gewerbeimmobilie","Café-Kette"]
@@ -20,6 +25,10 @@ static func init(s):
 		s.device_wear.resize(10)
 		s.device_wear.fill(s.wear)
 	s.merge({"leave_until":[0,0,0,0],"morale":[85,85,85,85],"strain":[0,0,0,0],"sick":-1,"contracts":[0,0,0,0]})
+	Events.init(s)
+	Style.init(s)
+	Duties.init(s)
+	Recipe.init(s)
 	balance_stock(s)
 
 static func has_site(s,i):
@@ -49,16 +58,16 @@ static func unit(s,i,base):
 	return maxi(1,base+change+[0,-1,2][s.supplier])
 
 static func seconds(s):
-	return [12,26,6][s.supplier]*(.5 if s.skills[7] else 1.)
+	return [12,26,6][s.supplier]*(.5 if s.skills[7] else 1.)*Events.delivery(s)
 
 static func limit(s):
-	return 44+posmod((s.sold+s.lost)*17+s.day*11,29)+s.training*3+2*Progress.training_rank(s,3)
+	return (44+posmod((s.sold+s.lost)*17+s.day*11,29)+s.training*3+2*Progress.training_rank(s,3))*Events.patience(s)
 
 static func customer(s):
 	return (s.sold+s.lost)%12
 
 static func sale(s,item,amount):
-	var score=clampi(5-floori(5.*s.waiting/limit(s)),1,5)
+	var score=clampi(5-floori(5.*s.waiting/limit(s))+Recipe.sold(s,item),1,5)
 	s.ratings+=1
 	s.stars_total+=score
 	Regulars.record(s,customer(s),item,score)
@@ -71,7 +80,7 @@ static func sale(s,item,amount):
 	return 0
 
 static func demand(s):
-	var factor=1.
+	var factor=Events.demand(s)*Recipe.demand(s)
 	if s.day%7==0: factor*=.72
 	if season(s)==1 and s.terrace: factor*=.82
 	if s.weather==2 and !s.terrace: factor*=1.14
@@ -117,6 +126,8 @@ static func close(s):
 			spoiled+=qty
 	s.last_instalment=instalment
 	s.statement=[s.lost_today,s.complaints,s.refund,rent,power,water,interest,spoiled,turnover,fees]
+	s.blend_bill=Recipe.close(s)
+	Duties.close(s)
 	s.lost_today=0
 	s.complaints=0
 	s.refund=0
@@ -124,6 +135,8 @@ static func close(s):
 
 static func action(g,s,i,actor):
 	if actor!=1: return "Nur die Caféleitung"
+	if i>=Events.ORDER and i<Events.ORDER+3: return Events.choose(g,s,i-Events.ORDER,actor)
+	if i==Duties.ORDER: return Duties.toggle(s)
 	if s.minute>=1200.: return "Erst den nächsten Tag starten"
 	if i>=442 and i<452:
 		var unit=i-442

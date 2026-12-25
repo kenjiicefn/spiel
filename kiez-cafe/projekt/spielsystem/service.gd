@@ -59,11 +59,12 @@ static func complete(s,i):
 static func batch(b,s,i,count):
 	if i not in [0,1] or count<1 or count>3: return "Ein bis drei Tassen je Brühvorgang"
 	if s.jobs[i]>0: return "Maschine belegt"
-	for ingredient in b.RECIPE[i]:
-		if s.pantry[ingredient]<count: return "Zu wenig "+b.ING[ingredient]
+	var parts=Management.Recipe.parts(s,i,b.RECIPE[i])
+	for ingredient in parts:
+		if s.pantry[ingredient]<count*parts.count(ingredient): return "Zu wenig "+b.ING[ingredient]
 	var result=b.brew(s,i)
 	if s.jobs[i]>0:
-		for ingredient in b.RECIPE[i]: s.pantry[ingredient]-=count-1
+		for ingredient in parts: s.pantry[ingredient]-=count-1
 		Management.balance_stock(s)
 		s.batch[i]=count
 	return result
@@ -163,9 +164,9 @@ static func admin(g):
 	s.goal_wins=15
 	s.district=127
 	s.interior=31
-	# Reserve ten percent for hands-on shopping and deliveries.
+	# Fill the fully upgraded warehouse only in the unsaved admin café.
 	var supply=preload("res://spielsystem/winter.gd")
-	var amount=floori(supply.capacity(s)*.9)
+	var amount=supply.capacity(s)
 	s.pantry.fill(amount)
 	s.winter.stock.fill(amount)
 	s.lots=[[],[],[],[]]
@@ -182,10 +183,16 @@ static func admin(g):
 	s.ratings=1
 	s.menu_tv=true
 	s.bath.fill(3)
+	# Six owned decorations, including the usable record player. Keep both aisles clear.
+	s.furniture=[0,1,6,3,4,6]
+	s.free_pos[2]=Vector2(-5.4,4.35)
+	s.free_pos[5]=Vector2(2.94,5.36)
 	s.extra=[
-		[31,Vector2(6.91,-3.1),0,-1],[28,Vector2(8.61,-3.1),0,-1],[27,Vector2(10.31,-3.1),0,-1],
-		[29,Vector2(6.91,-.84),2,-1],[26,Vector2(8.61,-.84),2,-1],[30,Vector2(10.31,-.84),2,-1],
-		[14,Vector2(-1.84,4.14),0,-1],[14,Vector2(1.94,2.52),0,-1],
+		[14,Vector2(-1.84,3.9),0,-1],[14,Vector2(1.84,3.9),0,-1],
+		# Keep the entire right approach to the gallery clear.
+		[16,Vector2(7.5,-3.5),0,-1],
+		[17,Vector2(8.,-1.75),0,-1],
+		[8,Vector2(9.25,-4.),0,-1],
 		[6,Vector2(96.4,3.54),0,11],[6,Vector2(100.65,3.54),0,12],
 		[6,Vector2(105.25,3.54),0,13],[6,Vector2(109.35,3.54),0,14],
 		[16,Vector2(97.2,-2.95),0,-1],[17,Vector2(97.2,-1.23),0,-1],

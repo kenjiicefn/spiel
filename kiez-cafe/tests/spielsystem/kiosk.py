@@ -7,11 +7,13 @@ from formen import *
 # Two-sided kiosk, front and rear touch planes start at +/- 86 mm.
 box(0,26,0,610,52,500,ink,23)
 box(0,51,0,545,9,434,gold,4)
-box(0,610,-73,243,1150,120,steel,38)
+# Both sides are customer sides. Keep the stand centred, narrower than the
+# housing and below the card reader, never in front of a display.
+box(0,424,0,243,778,108,steel,38)
 for face in [-1,1]:
-    box(0,407,-73+face*58,184,625,12,ink,5)
+    box(0,407,face*52,184,625,12,ink,5)
     for x in range(-72,73,18):
-        box(x,407,-73+face*64,7,603,4,'41534d',2)
+        box(x,407,face*58,7,603,4,'41534d',2)
     for x in [-255,255]:
         rod((x,49,face*216),(x,55,face*216),9,steel,16)
 box(0,1373,0,625,1212,139,ivory,52)
