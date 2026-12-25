@@ -6,3 +6,5 @@
     KIEZ_OUT=/tmp/teile KIEZ_DEST=res://npc/modelle/ godot --headless -s ../tests/laden/einbau_import.gd -- Name ...
 
 `npc/modell.gd` stellt sie auf. `modelle.gd` wacht darüber, dass keine Grundform in den Code zurückkehrt.
+
+`drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
