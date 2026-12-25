@@ -73,4 +73,4 @@ func finish(sight=0.,shadow=true):
 	batches.clear()
 
 # Lies on the ground, casts nothing visible.
-const FLAT=["Fahrbahn","Gehweg0","Gehweg1","Gehwegband","Pflaster0","Pflaster1","Vorplatz","Strich","Strichquer","Zebra","Randlinie","Gully","Baumscheibe"]
+const FLAT=["Fahrbahn","Gehweg0","Gehweg1","Gehwegband","Pflaster0","Pflaster1","Vorplatz","Mosaik","Strich","Strichquer","Zebra","Randlinie","Gully","Baumscheibe"]

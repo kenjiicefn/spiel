@@ -85,6 +85,7 @@ func city():
 		preload("res://stadt/marktplatz.gd").build(self)
 	for x in [14,24,34]: kit.put("Girlande942",Vector3(x,3.04,36.02),PI)
 	kit.put("Girlande1186",Vector3(24,2.93,-19.49))
+	lane_life()
 	add_child(festive)
 	var lights=Kit.new()
 	festive.add_child(lights)
@@ -116,6 +117,21 @@ func city():
 	kit.finish()
 	transit.build(self)
 	if get_parent().has_method("shop_pay"): preload("res://stadt/stadtrand.gd").build(self)
+
+# Strings between the houses of the depot lane, wares along the kerb. People
+# walk close to the left wall, so everything on the ground stays at the road.
+func lane_life():
+	for i in 4: kit.put(["Wimpelkette","Gassenlicht"][i%2],Vector3(24,[5.5,5.1][i%2],[-7.1,-9.4,-11.8,-14.2][i]))
+	for z in [-9.4,-14.2]:
+		for x in [20.,28.]: lamp_spots.append(Vector3(x,.05,z))
+	for spot in [["Lastenrad",19.3,-10.6,PI*.5,1.9,.62],["Kistenstapel0",19.45,-13.4,PI*1.5,1.8,.5],["Klappschild0",19.4,-3.2,.25,.7,.6],["Kistenstapel1",28.6,-9.2,PI*.5,1.8,.5],["Klappschild1",28.7,-13.2,-.3,.7,.6]]:
+		kit.put(spot[0],Vector3(spot[1],0,spot[2]),spot[3],"b5553f")
+		var along=absf(sin(spot[3]))>.7
+		block(spot[1],spot[2],spot[5] if along else spot[4],spot[4] if along else spot[5])
+	for spot in [Vector2(19.4,1.6),Vector2(19.4,-.8),Vector2(28.6,1.6),Vector2(28.6,-1.6),Vector2(28.6,-4.6)]:
+		kit.put("Topfpflanze",Vector3(spot.x,0,spot.y),spot.y,"ffffff",1.35)
+		block(spot.x,spot.y,.56,.56)
+	kit.put("Mosaik",Vector3(24,0,31))
 
 # Clear shop pane: a bevelled Blender sheet with the shared glass paint.
 func window(x,y,z,w,h,d):

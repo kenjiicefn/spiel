@@ -29,3 +29,12 @@ Straße, Häuser, Bäume, Straßenmöbel, Marktläden, Depot, Kaufhäuser, Bus-E
 `stadt/bausatz.gd` stellt die Modelle gebündelt auf, `bausatz.gd` im Testordner wacht darüber, dass keine Grundform in den Code zurückkehrt. Vergleich (oben vorher, unten nachher): `vorschau/bausatz.jpg`.
 
 `drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
+
+## Depotgasse, Mosaik und Abteilungsbilder
+
+`gasse.py` baut Wimpelkette, Gassenlicht, Lastenrad, Kistenstapel, Klappschilder und das Mosaik um den Brunnen. Import wie die übrigen Baukastenmodelle:
+
+    KIEZ_OUT=/tmp/barista python ../tests/stadt/gasse.py [Name ...]
+    KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/bausatz_import.gd -- Name ...
+
+Die zwölf Wandbilder der Möbelhäuser entstehen mit `relief` in `laeden.py`. Ein Modell darf höchstens 256 Farbtöne haben, sonst bricht der Import ab. Vergleich (oben vorher, unten nachher): `vorschau/gasse.jpg`.
