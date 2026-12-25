@@ -45,7 +45,7 @@ func city():
 	for side in [-1, 1]:
 		for i in range(-5, 6):
 			if (side < 0 and i in [0, 1, 2]) or (side > 0 and i in [1, 2, 3]): continue
-			var name = ["PAPIER & STIFT", "KINO NOVA", "STUDIO NORD", "MIRA  /  FLORISTIK", "WERKSTATT", "BUCHHAUS", "ATELIER", "HOTEL LUX", "HAUS 47", "POST", "VINYL"][i + 5]
+			var name = ["PAPIER & STIFT", "GALERIE LINDE", "STUDIO NORD", "MIRA  /  FLORISTIK", "WERKSTATT", "BUCHHAUS", "ATELIER", "HOTEL LUX", "HAUS 47   /   MODE", "POST", "VINYL"][i + 5]
 			if i == 0: name = "KINO NOVA"
 			if i == -1: name = "BLUMEN MIRA" if side == 1 else "RADWERK"
 			if i == -2: name = "BUCHHAUS"
@@ -72,12 +72,10 @@ func city():
 				box(13.6,10.3,-.31,3.2,3.4,7.4,"a78266")
 			for j in 4:
 				box(15.7 if annex else x+sign(24-x)*4,2.91+j*3,z,1.01 if annex else 4.41,.2,12,C)
-				for k in 5: Street.side_window(g,Vector3(x+sign(24-x)*6,1.46+j*3,z-4.8+k*2.4),sign(24-x))
 	for x in [0, 48]:
 		box(x, 5, 40, 12, 10, 12, "9a7261")
 		for j in 3:
 			box(x, 3 + j * 3, 40, 12.35, 0.2, 12, C)
-			for k in 6: Street.side_window(g,Vector3(x+sign(24-x)*6,1.55+j*3,35+k*2),sign(24-x))
 	facade(24, -32, -1, "DEPOT   /   RÖSTEREI", 4)
 	for x in range(7, 42, 2):
 		for z in range(23, 46, 2): box(x, - 0.059, z, 1.99, 0.11, 1.99, "c3b39c" if (x + z) % 4 else "afa592")
@@ -146,6 +144,7 @@ func city():
 	street_details()
 	for i in 8: vehicle(i)
 	transit.build(self)
+	if get_parent().has_method("shop_pay"): preload("res://stadt/stadtrand.gd").build(self)
 
 func fountain_drops(origin):
 	var bead=preload("res://stadt/markt/Tropfen.scn").instantiate()
@@ -209,7 +208,12 @@ func tree(x, z):
 	box(x, 0.017, z, 1.07, 0.041, 1.07, "473d31")
 	for j in 8: box(x - 0.49 + 0.14 * j, 0.043, z, 0.061, 0.033, 1.06, K)
 	block(x, z, 0.3, 0.3)
+# Spots for stadtrand.gd: lamp heads, shop fronts and panes that light up.
+var lamp_spots=[]
+var front_spots=[]
+var panes=[]
 func streetlight(x, z):
+	lamp_spots.append(Vector3(x,.05,z))
 	Interior.street(g,x,z)
 	pole(x, 2.3, z, 0.093, 4.6, K)
 	pole(x, 0.4, z, 0.237, 0.8, K)
@@ -319,7 +323,13 @@ func stall(x, z, title):
 				pole(u,h+.36,z+4.39,.191,.033,K)
 				g.shape("pack"+str((k/3+j)%6),Vector3(u,h+.19,z+4.296),Vector3(.107,.171,1),"ffffff",Vector3(0,PI,0))
 	block(x,z+4.68,9.65,.12)
+# Trade in the title and its display model, placed by stadtrand.gd.
+const TRADES={"BUCH":"Buch","VINYL":"Platten","BLUMEN":"Blumen","FLORISTIK":"Blumen","PAPIER":"Papier","STUDIO":"Lampen","WERKSTATT":"Werkzeug","ATELIER":"Bilder","GALERIE":"Bilder","HOTEL":"Lobby","MODE":"Mode","POST":"Pakete","KINO":"Kino","RADWERK":"Rad","MARKTHALLE":"Markt","RATHAUS":"Rathaus"}
+var displays={}
 func facade(x, z, s, title, index):
+	var trade=""
+	for word in TRADES:
+		if word in title: trade=TRADES[word]
 	var h = 3 + posmod(index * 7, 5)
 	var color = ["c1b09c", "995c47", "c8b488", "886a57", "a09f92", "b4815c"][posmod(index, 6)]
 	var accent = ["863b30", "284b43", "a67139", "273744"][posmod(index, 4)]
@@ -341,28 +351,17 @@ func facade(x, z, s, title, index):
 			var height = 2.55 if j == 0 else 1.95
 			box(a, y + 1.47, z, w, height, 0.23, K)
 			box(a, y + 1.47, z - s * 0.13, w - 0.14, height - 0.14, 0.052, ["3c5564", "40515a", "536471", "947450"][rng.randi() % 4])
-			box(a, y + 1.47, z - s * 0.17, 0.054, height, 0.06, K)
-			box(a, y + 2.01, z - s * 0.17, w, 0.062, 0.06, K)
+			var filled=j==0 and k!=2 and trade!=""
+			if filled:
+				if !displays.has(trade): displays[trade]=[]
+				displays[trade].append(Transform3D(Basis(Vector3.UP,PI if s>0 else 0.),Vector3(a,.24,z-s*.16)))
+			else:
+				box(a, y + 1.47, z - s * 0.17, 0.054, height, 0.06, K)
+				box(a, y + 2.01, z - s * 0.17, w, 0.062, 0.06, K)
+			if j>0 and posmod(k*5+j*3+index*7+k*j,7)<3: panes.append(Transform3D(Basis(Vector3.UP,PI if s>0 else 0.),Vector3(a,y+1.47,z-s*.163)))
 			box(a, y + 1.44 - height * 0.5, z - s * 0.19, w + 0.15, 0.11, 0.39, "cdbfa9")
 			if j>0: Street.surround(g,a,y+1.47,z,s,index+k)
-			if j == 0 and k != 2:
-				for l in 3:
-					box(a, 0.62 + l * 0.48, z - s * 0.24, 2.13, 0.052, 0.23, "5a4332")
-					for m in 7:
-						var p=Vector3(a-.88+m*.29,.646+l*.48,z-s*.23)
-						var paint=["d4ac73",accent,"966543","f0e2bf"][rng.randi()%4]
-						if "BLUMEN" in title or "FLORISTIK" in title:
-							g.shape("pot",p+Vector3.UP*.086,Vector3(.171,.17,.171),"a85838",Vector3(PI,0,0))
-							g.rod(p+Vector3.UP*.16,p+Vector3.UP*.327,.015,"386448")
-							g.ball(p+Vector3.UP*.32,Vector3(.151,.113,.153),["efb661","c15a67","ffe9c9"][(l+m)%3])
-						elif "KINO" in title or "VINYL" in title:
-							for r in [1.,.4,.09]:
-								g.shape("tube",p+Vector3(0,.141,-s*(1.-r)*.035),Vector3(.269*r,.043,.269*r),K if r==1. else paint if r>.1 else "ffe9c9",Vector3(PI/2,0,0))
-						else:
-							var book_height=.19+.026*posmod(m*7+l,7)
-							g.box(p+Vector3.UP*book_height*.5,Vector3(.214,book_height,.16),paint)
-							g.box(p+Vector3(0,book_height*.72,-s*.081),Vector3(.172,.017,.007),"ffe9c9")
-			elif j > 0 and k % 2 == 1 and index % 2:
+			if j > 0 and k % 2 == 1 and index % 2:
 				box(a, y + 0.42, z - s * 0.5, 2.25, 0.17, 1.03, "ad9c84")
 				box(a, y + 1.35, z - s, 2.24, 0.05, 0.05, K)
 				for l in 13: pole(a - 1.08 + l * 0.18, y + 0.92, z - s, 0.034, 0.89, K)
@@ -382,7 +381,8 @@ func facade(x, z, s, title, index):
 			g.box(Vector3(x - 5.6 + j * 0.32, 2.72, z - s * 0.81), Vector3(0.32, 0.08, 1.26), c, Vector3( - s * 0.23, 0, 0))
 			box(x - 5.6 + j * 0.32, 2.46, z - s * 1.41, 0.32, 0.26, 0.045, c)
 	box(x, 3.12, z - s * 0.35, 11.64, 0.63, 0.79, accent)
-	signpost(title, x, 3.13, z - s * 0.76, 0.37, PI if s > 0 else 0.0)
+	if title!="": front_spots.append(Vector3(x,.05,z-s*1.5))
+	if title!="": signpost(title, x, 3.13, z - s * 0.76, 0.37, PI if s > 0 else 0.0)
 	if title == "KINO NOVA":
 		for j in 39:
 			for y in [2.85, 3.39]: g.ball(Vector3(x - 5.6 + j * 0.295, y, z - 0.77), Vector3.ONE * 0.065, "ffe296", true)
@@ -433,6 +433,8 @@ func vehicle(i):
 	car.rotation.y = 0 if i % 2 else PI
 	car.scale = Vector3.ONE * (0.93 + 0.043 * (i % 4))
 
+# Cars turn around far behind the gate and the railway.
+const LOOP=186.
 func _process(_dt):
 	if transit.is_inside_tree() and get_parent().get("state")!=null: transit.step(get_parent(),_dt)
 	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state)
@@ -444,17 +446,19 @@ func _process(_dt):
 		var lane=14+s*1.97
 		if s<0 and transit.is_visible_in_tree() and transit.bus.visible:
 			# Reserve a gap in westbound traffic for the entire stop, including
-			# departure. Complete whole 124 m loops before the next cycle.
+			# departure. Complete whole loops before the next cycle.
 			var state=get_parent().state
 			var period=60. if state.district&64 else 90.
-			var clock=fposmod(state.time,period)
-			var progress=clampf((clock-24.)/(period-24.),0.,1.)
-			var extra=roundf(((period-24.)*6.2+125.44)/124.)*124.-125.44
+			var clock=fposmod(state.time-transit.ENTER,period)
+			var span=transit.LEAVE-transit.ENTER
+			var progress=clampf((clock-span)/(period-span),0.,1.)
+			var way=transit.course(transit.ENTER)-transit.course(transit.LEAVE)
+			var extra=roundf(((period-span)*6.2+way)/LOOP)*LOOP-way
 			distance=-transit.bus.position.x+15.5-s*7+extra*progress
 			lane=13.45
 		elif s<0 and (transit.is_visible_in_tree() or (retail!=null and retail.van.visible)): lane=13.45
 		for axle in wheels[i]: axle.rotation.z = -distance/(.35*cars[i].scale.x)
-		cars[i].position = Vector3(wrapf(distance + floor(i * 0.5) * 31 + s * 7, -62, 62) * s, 0, lane)
+		cars[i].position = Vector3(wrapf(distance + floor(i * 0.5) * 31 + s * 7, -LOOP*.5, LOOP*.5) * s, 0, lane)
 
 func canopy(x, z):
 	var leaves = SurfaceTool.new()
@@ -506,14 +510,26 @@ func street_details():
 				for k in 10: g.ball(Vector3(a - 0.566 + 0.126 * k, y + 0.69, 6.33), Vector3(0.24, 0.24, 0.31), ["5b732f", "3b6132", "a84f4d"][k % 3])
 	box(3, 13.2, 0.43, 18.44, 0.32, 11.76, "d6cdb9")
 	for s in [-1, 1]:
-		for i in range(-2, 3):
-			var h = rng.randi_range(5, 11)
-			var x = s * (76 + rng.randf_range(0, 8))
-			box(x, h * 1.6, 14 + i * 11, 12, h * 3.2, 11, "897e71")
-			box(x,h*3.2,14+i*11,12.37,.32,11.02,"cabeaa")
-			box(x+1,h*3.2+.65,14+i*11,3.37,1.3,3.02,"706e69")
+		# Houses behind the railway and the gate, the street runs on between them.
+		for i in [-2,2]:
+			var h=6+posmod(i*3+s,4)
+			var x=s*(84.+i)
+			box(x,h*1.6,14+i*12.5,12,h*3.2,13,"897e71")
+			box(x,h*3.2,14+i*12.5,12.37,.32,13.02,"cabeaa")
+			box(x+1,h*3.2+.65,14+i*12.5,3.37,1.3,3.02,"706e69")
 			for j in h:
-				for k in 4: Street.side_window(g,Vector3(x-s*6,j*3.2+1.54,10+i*11+k*2.65),-s)
+				for k in 4: Street.side_window(g,Vector3(x-s*6,j*3.2+1.54,10+i*12.5+k*2.65),-s)
+		var kept=rng.state
+		box(s*94,-.165,14,28,.2,56,"484847")
+		for side in [-1,1]:
+			box(s*83.5,-.055,14+side*6,47,.1,4,"b5afa4")
+			for j in 2: facade(s*(84+j*12),14+side*8,side,"",j*3+2+side)
+			for j in 3: tree(s*(80+j*8),14+side*5)
+		for j in 11: box(s*(62+j*4),-.058,14,2,.014,.1,C)
+		box(s*110,8,14,8,16,26,"897e71")
+		for j in 5:
+			for k in 9: Street.side_window(g,Vector3(s*106,j*3.2+1.54,3.4+k*2.65),-s)
+		rng.state=kept
 		for i in range(-9, 10):
 			var x = i * 6
 			if abs(x - 24) < 7: continue

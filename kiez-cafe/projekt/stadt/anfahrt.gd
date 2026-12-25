@@ -67,10 +67,10 @@ static func furniture(k):
 	elif k==2:
 		for side in [-1,1]:
 			var p=Vector3(side*1.57,0,0)
-			m.casing(p+Vector3.UP*.27,Vector3(1.11,.54,.69),.033,GREEN,.19)
-			for i in 12:
-				a.box(p+Vector3((i-5.5)*.088,.276,.346),Vector3(.071,.451,.026),"965d34")
-				a.ball(p+Vector3(.394*cos(i*3.),.62+i%4*.084,.159*sin(i)),Vector3(.38,.41,.32),["35633c","739047","486f42"][i%3])
+			var bed=preload("res://stadt/rand/Hochbeet.scn").instantiate()
+			n.add_child(bed)
+			bed.position=p
+			if side>0: bed.rotation.y=PI
 		a.rod(Vector3.ZERO,Vector3.UP*2.65,.094,GREEN)
 		a.shape("pot",Vector3.UP*2.56,Vector3(.54,.32,.49),GREEN)
 		a.ball(Vector3.UP*2.44,Vector3(.42,.12,.42),"ffdc98",true)
@@ -271,6 +271,12 @@ func blocks(p):
 	var here=get_parent().get_parent().pos
 	return !body.has_point(here) or (absf(here.x-8.4)<.41 and here.y<10.41 and (p.y>=10.41 or absf(p.x-8.4)>=.41))
 
+const ENTER=-2.4
+const LEAVE=26.6
+static func course(t):
+	var dx=maxf(0.,8.-t)-maxf(0.,t-16.)
+	return 10.72+dx*absf(dx)*.98
+
 func step(game,dt):
 	var s=game.state
 	var flags=s.get("district",0)
@@ -307,9 +313,11 @@ func step(game,dt):
 	var next_departure=int(s.minute+fposmod(16.-t,period))
 	var display="14  KIEZ CAFÉ\nAlle %d Min.\nAb %02d:%02d"%[period,int(next_departure/60)%24,next_departure%60]
 	if sign.text!=display: sign.text=display
-	var phase=clampf(t-8.,-8.,16.)
+	# The bus drives in from beyond the town gate and leaves below the railway.
+	var ride=clampf(t-period if t>period+ENTER else t,ENTER,LEAVE)
+	var phase=ride-8.
 	var dx=maxf(0.,-phase)-maxf(0.,phase-8.)
-	var x=10.72+dx*absf(dx)*.98
+	var x=course(ride)
 	var door_open=smoothstep(0.,.75,phase)*(1.-smoothstep(6.6,7.5,phase))
 	step_board.position=Vector3(-2.32,.23,-.81-.44*door_open)
 	bus.position=Vector3(x,0,11.28+1.8*smoothstep(0.,4.,absf(dx)))
