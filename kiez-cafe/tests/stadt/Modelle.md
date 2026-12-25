@@ -16,3 +16,14 @@ Der Import bündelt die Geometrie nach Material, erhält die lokale Ausrichtung 
 
 ## Kaufhäuser
 Wohnwerk und Bauhof haben helle Decken, Eichenvertäfelung und je Podestreihe ein Abteilungsschild. Der Raumputz kommt aus `sight.gdshader` (kern). Vergleich (oben vorher, unten nachher): `vorschau/kaufhaus.jpg`.
+
+## Bausatz der Stadt
+Straße, Häuser, Bäume, Straßenmöbel, Marktläden, Depot, Kaufhäuser, Bus-Einbauten, Glas, Wasser und Niederschlag sind Blender-Modelle ohne Code-Grundformen. `strasse.py`, `laeden.py` und `fahrzeuge.py` bauen sie mit den Helfern aus `bausatz.py` (Meter, Farbe und Material als `hex/material`, `T/` und `S/` nehmen die Farbe der einzelnen Aufstellung an).
+
+    KIEZ_OUT=/tmp/barista python ../tests/stadt/strasse.py [Name ...]
+    KIEZ_OUT=/tmp/barista python ../tests/stadt/laeden.py [Name ...]
+    KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/bausatz_import.gd -- Name ...
+    KIEZ_OUT=/tmp/barista python ../tests/stadt/fahrzeuge.py
+    KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/fahrzeuge_import.gd
+
+`stadt/bausatz.gd` stellt die Modelle gebündelt auf, `bausatz.gd` im Testordner wacht darüber, dass keine Grundform in den Code zurückkehrt. Vergleich (oben vorher, unten nachher): `vorschau/bausatz.jpg`.

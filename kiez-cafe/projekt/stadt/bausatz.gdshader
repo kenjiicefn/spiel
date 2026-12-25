@@ -1,0 +1,107 @@
+shader_type spatial;
+render_mode cull_disabled;
+// Paint for every Blender model of the kit. Vertex colour is the tone, alpha
+// times ten the material: 0 metal, 1 wood, 2 brick, 3 plaster, 4 stone, 5 leaf,
+// 6 lamp, 7 window glass, 8 cloth, 9 asphalt, 10 enamel.
+// Magenta takes the tint of the instance, half magenta a darker shade of it.
+global uniform float wet;
+uniform float glow=.95;
+uniform sampler2D oak:filter_linear_mipmap_anisotropic,repeat_enable;
+uniform sampler2D surface:filter_linear_mipmap_anisotropic,repeat_enable;
+varying vec3 p;
+varying vec3 norm;
+varying flat vec3 tint;
+float hash(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
+float hollow(vec2 q){
+ vec2 i=floor(q),f=fract(q);
+ f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);
+}
+void vertex(){
+ tint=INSTANCE_CUSTOM.rgb;
+ if(abs(COLOR.a-.5)<.04){
+  // Crown shading follows the whole tree, single leaves only flutter.
+  NORMAL=normalize(NORMAL*.35+normalize(VERTEX-vec3(0.,3.2,0.)));
+  vec3 at=MODEL_MATRIX[3].xyz;
+  VERTEX+=vec3(.022,.012,.018)*sin(TIME*1.7+at.x+VERTEX.yzx*2.6)*smoothstep(1.5,4.,VERTEX.y);
+ }
+ p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+ norm=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+}
+void fragment(){
+ vec3 c=COLOR.rgb;
+ if(c.r>.97&&c.g<.03)c=c.b>.8?tint:tint*.68;
+ int kind=int(round(COLOR.a*10.));
+ vec3 n=abs(norm);
+ vec2 uv=n.y>.65?p.xz:(n.z>n.x?p.xy:p.zy);
+ vec3 tex=texture(surface,uv*1.42).rgb-.5;
+ float rough=.62,shine=0.,spec=.5,light=0.;
+ float ao=.6+.4*smoothstep(0.,.45,p.y);
+ if(kind==0){
+  rough=.32+.17*(texture(surface,uv*vec2(.6,21.)).g-.5);
+  shine=.62;
+ }else if(kind==1){
+  vec2 along=n.y>.65?uv:uv.yx;
+  float height=(texture(oak,along.yx*vec2(.55,1.28)).g-.55)*1.5+tex.r*.5;
+  c*=1.+.43*height;
+  rough=.46+.19*height;
+  // Trodden boards scatter the sky instead of mirroring it.
+  if(norm.y*norm.y>.5){rough=.74+.19*height;spec=.22;}
+ }else if(kind==2){
+  vec2 q=uv/vec2(.25,.077);
+  q.x+=.5*mod(floor(q.y),2.);
+  vec2 edge=(.5-abs(fract(q)-.5))*vec2(.25,.077);
+  float near=1.-smoothstep(.012,.05,max(fwidth(uv.x),fwidth(uv.y)));
+  float joint=smoothstep(.0075,.004,min(edge.x,edge.y))*near;
+  c*=mix(1.,.78+.4*hash(floor(q)),near)*(1.+.2*tex.g);
+  c=mix(c,vec3(.62,.55,.47),joint*.62);
+  rough=.86;
+ }else if(kind==3){
+  c*=(.95+.1*hollow(uv*.7)+.05*hollow(uv*3.1))*(1.+.16*tex.g);
+  rough=.88;
+ }else if(kind==4){
+  c*=1.+.36*tex.g+.07*tex.b;
+  rough=.76+.2*tex.g;
+ }else if(kind==5){
+  rough=1.;spec=.06;ao=1.;
+  c*=.62+.5*smoothstep(2.2,5.2,p.y);
+ }else if(kind==6){
+  light=glow;rough=.4;
+ }else if(kind==7){
+  rough=.07;spec=.8;shine=.25;
+  c*=.8+.35*hollow(p.xy*.8+p.zz);
+ }else if(kind==8){
+  float fade=1.-smoothstep(.001,.006,fwidth(uv.x)+fwidth(uv.y));
+  c*=1.+.085*fade*sin(uv.x*803.)*sin(uv.y*836.)+.12*tex.g;
+  rough=.86;spec=.25;
+ }else if(kind==9){
+  float grit=texture(surface,uv*5.3).g-.5;
+  c*=1.+.3*tex.g+.34*grit+.1*(hollow(uv*.35)-.5);
+  rough=.9;ao=1.;
+ }else{
+  rough=.34+.07*tex.g;spec=.55;
+ }
+ bool street=(p.z>6.3&&p.z<37.)||(p.x>12.3&&p.x<34.&&p.z>-19.5&&p.z<=6.3);
+ if(wet>0.&&street&&norm.y*norm.y>.5&&p.y<.25&&kind!=5){
+  float level=hollow(p.xz*vec2(.31,.52))*.72+hollow(p.zx*1.35+7.)*.23+hollow(p.xz*4.7)*.05;
+  float pool=wet*smoothstep(.6,.66,level);
+  vec2 cell=p.xz*3.1;
+  float chance=hash(floor(cell));
+  float age=fract(TIME*1.3+chance*7.);
+  vec2 away=fract(cell)-.5-.22*(vec2(chance,fract(chance*13.7))-.5);
+  float ring=sin((length(away)-age*.42)*62.)*exp(-abs(length(away)-age*.42)*26.)*(1.-age);
+  c*=mix(1.,.62,wet);
+  c=mix(c,c*.5+vec3(.02,.026,.03),pool);
+  rough=mix(mix(rough,.36,wet),.04,pool);
+  spec=mix(spec,.85,pool);
+  vec2 tilt=pool*ring*.2*normalize(away+.0001);
+  NORMAL=normalize(mix(NORMAL,(VIEW_MATRIX*vec4(tilt.x,1.,tilt.y,0.)).xyz,pool));
+ }
+ // Only walls darken towards the ground, indoor floors stay evenly lit.
+ if(!street&&n.y>.65)ao=1.;
+ ALBEDO=c*(kind==6?1.:ao);
+ ROUGHNESS=clamp(rough,.03,1.);
+ METALLIC=shine;
+ SPECULAR=spec;
+ EMISSION=light*c;
+}

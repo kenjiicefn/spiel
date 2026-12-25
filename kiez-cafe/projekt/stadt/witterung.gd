@@ -24,13 +24,12 @@ func _ready():
 		motion.initial_velocity_max=motion.initial_velocity_min*1.22
 		motion.gravity=Vector3(.2,-1.,0) if layer==rain else Vector3(.1,-.12,0)
 		layer.process_material=motion
-		var drop=BoxMesh.new()
-		drop.size=Vector3(.007,.15,.007) if layer==rain else Vector3.ONE*.029
 		var mat=StandardMaterial3D.new()
 		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.albedo_color=Color(.75,.86,.98,.44) if layer==rain else Color(.94,.97,1.,.92)
-		drop.material=mat
-		layer.draw_pass_1=drop
+		layer.material_override=mat
+		layer.draw_pass_1=load("res://stadt/modelle/%s.res"%("Regentropfen" if layer==rain else "Schneeflocke"))
+		if layer==snow: mat.billboard_mode=BaseMaterial3D.BILLBOARD_PARTICLES
 		layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	court=rain.duplicate()
 	court.position=Vector3(24,8,29.4)

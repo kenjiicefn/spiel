@@ -1,6 +1,6 @@
 extends Node3D
 const Fruit=preload("res://stadt/obst.gd")
-const Craft=preload("res://kern/crafts.gd")
+const Kit=preload("res://stadt/bausatz.gd")
 const Special=preload("res://spielsystem/winter.gd")
 const Deli=preload("res://stadt/feinkost.gd")
 const Stock=preload("res://spielsystem/sortiment.gd")
@@ -109,37 +109,14 @@ func build(c):
 	add_child(van)
 	van.rotation.y=PI
 	van.hide()
-	var cargo=Craft.new(van,true)
-	for j in [-1,0,1]:
-		for y in [1.01,1.6]:
-			var p=Vector3(-2.772,y,j*.54+.134)
-			cargo.box(p,Vector3(.013,.154,.18),"eee9dc")
-			for line in 10:
-				cargo.box(p+Vector3(-.008,.02,(line-4.5)*.013),Vector3(.005,.073,.003 if line%3 else .009),DARK)
-			cargo.box(p+Vector3(-.008,-.047,0),Vector3(.005,.014,.12),DARK)
-	for side in [-1,1]:
-		cargo.rod(Vector3(-2.739,.78,side*.859),Vector3(-2.739,2.46,side*.859),.036,"a1aaa8")
-	cargo.finish()
+	Kit.single(van,"Vanladung")
 	for side in [-1,1]:
 		var hinge=Node3D.new()
 		van.add_child(hinge)
 		hinge.position=Vector3(-2.78,1.63,side*.901)
-		var d=Craft.new(hinge,true)
-		d.box(Vector3(0,0,-side*.445),Vector3(.06,1.77,.886),"e6e3d6")
-		d.box(Vector3(-.034,0,-side*.445),Vector3(.016,.86,.886),"20504a")
-		d.rod(Vector3(-.071,-.26,-side*.78),Vector3(-.071,.26,-side*.78),.037,GOLD)
-		for h in [-.63,.63]:
-			d.box(Vector3(.036,h,-side*.445),Vector3(.016,.047,.816),"8c9596")
-		d.box(Vector3(.035,0,-side*.443),Vector3(.013,1.21,.045),"8c9596")
-		d.finish()
+		Kit.single(hinge,"Vantuer%d"%int(side>0))
 		shutters.append(hinge)
-		var flash=Node3D.new()
-		van.add_child(flash)
-		var lens=Craft.new(flash,true)
-		lens.box(Vector3(-2.81,2.486,side*.886),Vector3(.084,.082,.164),"ffa736",Vector3.ZERO,true)
-		lens.box(Vector3(2.746,.86,side*.827),Vector3(.038,.085,.174),"ffa736",Vector3.ZERO,true)
-		lens.finish()
-		hazard.append(flash)
+		hazard.append(Kit.single(van,"Vanblinker%d"%int(side>0)))
 	basket=preload("res://stadt/markt/korb.scn").instantiate()
 	game.cam.add_child(basket)
 	basket.position=Vector3(.236,-.292,-.518)
@@ -164,7 +141,6 @@ func build(c):
 func hall(shop):
 	var x=CENTRES[shop]
 	var tone=["194844","934329"][shop]
-	var a=Craft.new(self,true)
 	var base=Vector3(x,0,23)
 	var room=Node3D.new()
 	add_child(room)
@@ -175,69 +151,21 @@ func hall(shop):
 		tools.position=base+Vector3(-.84,2.09,10.86)
 		tools.rotation.y=PI
 		obstacles.append(Rect2(x-2.94,33.34,4.2,.66))
-		label("WERKZEUG   /   FARBEN",base+Vector3(-.84,3.09,10.77),.154)
-	a.box(base+Vector3(2.84,2.43,10.87),Vector3(2.44,1.18,.08),DARK)
-	a.box(base+Vector3(2.84,3.,10.82),Vector3(2.44,.04,.05),GOLD)
 	boards.append(label("",base+Vector3(2.84,2.43,10.79),.117))
 	var shell=Node3D.new()
 	add_child(shell)
 	shell.position=base
-	var b=Craft.new(shell,true)
-	b.box(Vector3(0,-.044,5.5),Vector3(9.2,.09,11),"bc9e7c")
-	b.box(Vector3(0,7.37,5.5),Vector3(9.46,.22,11.38),tone)
-	for y in [3.44,7.25]: b.box(Vector3(1. if y<4. else 0.,y,5.5),Vector3(7.06 if y<4. else 8.94,.02,10.9),"efe8da")
-	b.box(Vector3(0,3.61,11),Vector3(9.2,7.29,.16),PAINT[shop][0])
+	Kit.single(shell,"Kaufhaus%d"%shop)
 	for side in [-1,1]:
-		b.box(Vector3(side*4.55,3.65,5.5),Vector3(.16,7.3,11),"e2d5bd")
-		for j in 17:
-			b.box(Vector3(side*(2.61+.118*j),3.64,-.145),Vector3(.066,7.3,.275),WOOD)
 		for level in 2:
 			var h=3.65*level
-			city.glass(x+side*1.86,h+1.53,23.,1.43,3.06,.023)
-			if side<0:
-				for i in 19: b.box(Vector3(side*4.45,h+1.55,.47+i*.55),Vector3(.07,3.13,.061),WOOD)
-			else:
-				# Oak wainscot, a painted bay and a named department for each row.
-				for i in 40: b.box(Vector3(4.45,h+.5,.38+i*.262),Vector3(.05,1.,.236),WOOD)
-				b.box(Vector3(4.43,h+1.03,5.5),Vector3(.1,.05,10.8),GOLD)
-				for row in 3:
-					var z=4.14+row*2.48
-					b.box(Vector3(4.452,h+2.05,z),Vector3(.036,1.9,2.2),PAINT[shop][row])
-					b.box(Vector3(4.415,h+2.62,z),Vector3(.05,.36,1.9),DARK)
-					label(AREAS[shop][3*level+row],base+Vector3(4.385,h+2.62,z),.15,-PI/2)
-			b.box(Vector3(side*2.85,h+1.48,0),Vector3(3.43,.31,.16),tone)
-			for i in 3:
-				b.box(Vector3(side*(1.12+i*.67),h+1.54,0),Vector3(.052,3.12,.11),DARK)
+			city.window(x+side*1.86,h+1.53,23.,1.43,3.06,.023)
 			for z in [2.,5.,8.,10.]:
 				var light=preload("res://stadt/markt/Lichtband.scn").instantiate()
 				room.add_child(light)
 				var short_run=level==0 and side<0 and z<=8.
 				light.position=base+Vector3(side*(1.34 if short_run else 2.12),h+3.26,z)
 				if short_run: light.scale.x=.56
-
-	for h in [3.32,6.99]:
-		b.box(Vector3(0,h,-.14),Vector3(9.38,.66,.46),tone)
-		b.box(Vector3(0,h-.3,-.38),Vector3(9.42,.03,.046),GOLD)
-	label(["WOHNWERK    /    MÖBEL","BAUHOF    /    CAFÉBAU"][shop],base+Vector3(0,3.32,-.395),.338)
-	label(["LICHT    •    LOUNGE    •    EINRICHTUNG","THEKEN    •    HOLZ    •    TECHNIK"][shop],base+Vector3(0,7.,-.395),.207)
-	b.box(Vector3(0,4.96,0),Vector3(2.35,2.77,.142),tone)
-	# Landing above a real opening in the floor.
-	b.box(Vector3(1.,3.55,5.5),Vector3(7.1,.2,11),WOOD)
-	for z in [1.,10.]: b.box(Vector3(-3.55,3.55,z),Vector3(2.,.2,2),WOOD)
-	for i in 22:
-		var y=(i+1)*3.65/22.
-		var z=2.+(i+.5)*7./22.
-		b.box(Vector3(-3.5,y-.108,z),Vector3(1.86,.216,.325),WOOD)
-		b.box(Vector3(-3.5,y,z-.145),Vector3(1.82,.017,.032),GOLD)
-		if i%2==0:
-			b.rod(Vector3(-2.61,y,z),Vector3(-2.61,y+1,z),.045,DARK)
-			b.rod(Vector3(-2.54,3.65,z),Vector3(-2.54,4.66,z),.045,DARK)
-	b.rod(Vector3(-2.61,1.08,2),Vector3(-2.61,4.73,9),.076,GOLD)
-	b.rod(Vector3(-2.54,4.66,2),Vector3(-2.54,4.66,9),.076,GOLD)
-	b.box(Vector3(-3.54,4.14,2),Vector3(1.99,1.,.092),DARK)
-	label("1. OG   ↑",base+Vector3(-3.51,2.71,2),.185)
-	b.box(Vector3(-3.51,2.71,2.06),Vector3(1.51,.363,.085),tone)
-	b.finish()
 	for level in 2:
 		var h=3.65*level
 		for i in 8:
@@ -300,10 +228,6 @@ func hall(shop):
 	clerk.position=pay+Vector3(0,0,-.84)
 	obstacles.append(Rect2(pay.x-.37,pay.z-1.19,.74,.75))
 	cashiers.append(clerk)
-	a.box(pay+Vector3(0,2.34,0),Vector3(1.59,.37,.09),tone)
-	for d in [-.62,.62]: a.rod(pay+Vector3(d,2.51,0),pay+Vector3(d,3.5,0),.018,GOLD)
-	label("KASSE   /   01",pay+Vector3(0,2.34,.056),.13,0.)
-	a.finish()
 
 func clear(p):
 	if p.y>8 and p.y<15 and city!=null and city.transit.blocks(p): return false
