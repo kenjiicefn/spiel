@@ -77,12 +77,20 @@
    "head_sha": "fc667c829450d93f445cdc21482e4ef1a90ff107",
    "display_title": "Kern läuft wieder mit dem gemeinsamen Ladenstand",
    "created_at": "2026-12-25T19:54:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.850",
+   "combined": true,
+   "file": {
+    "id": 17869767108,
+    "size_in_bytes": 148068040,
+    "expires_at": "2027-01-24T19:56:13Z",
+    "created_at": "2026-12-25T19:56:20Z"
+   }
   },
   {
    "id": 51839006170,
@@ -691,51 +699,7 @@
     "expires_at": "2027-01-24T19:29:22Z",
     "created_at": "2026-12-25T19:29:28Z"
    }
-  },
-  {
-   "id": 51836451490,
-   "run_number": 1234,
-   "head_branch": "team/interface",
-   "head_sha": "3c9d2e62fa786c87862209391583966050baa6bd",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T19:27:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.829",
-   "combined": true,
-   "file": {
-    "id": 17868452425,
-    "size_in_bytes": 145875703,
-    "expires_at": "2027-01-24T19:28:54Z",
-    "created_at": "2026-12-25T19:28:59Z"
-   }
-  },
-  {
-   "id": 51836451490,
-   "run_number": 1234,
-   "head_branch": "team/interface",
-   "head_sha": "3c9d2e62fa786c87862209391583966050baa6bd",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T19:27:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.829",
-   "combined": false,
-   "file": {
-    "id": 17868700951,
-    "size_in_bytes": 104654758,
-    "expires_at": "2027-01-24T19:28:53Z",
-    "created_at": "2026-12-25T19:28:59Z"
-   }
   }
  ],
- "at": 1798228584677
+ "at": 1798228597987
 }
