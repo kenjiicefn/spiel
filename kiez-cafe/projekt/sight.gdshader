@@ -5,10 +5,50 @@ uniform bool unlit;
 global uniform float wet;
 uniform sampler2D oak:filter_linear_mipmap_anisotropic,repeat_enable;
 uniform int venue;
+// Paint for the plain café walls, negative keeps the style. Floor patterns below.
+uniform vec3 wall_paint=vec3(-1.);
+uniform int floor_style=0;
 uniform sampler2D surface:filter_linear_mipmap_anisotropic,repeat_enable;
 varying vec3 p;
 varying vec3 norm;
 varying flat float finish_id;
+// Colour of a laid floor. Returns the joint darkness in w.
+vec4 flooring(vec2 q,int style){
+ if(style==3){
+  // Herringbone, four by one planks laid at 45 degrees.
+  q=mat2(vec2(.7071,.7071),vec2(-.7071,.7071))*q/.115;
+  vec2 cell=floor(q);
+  float r=mod(cell.x-cell.y,8.);
+  bool flat_plank=r<4.;
+  vec2 start=flat_plank?vec2(cell.x-r,cell.y):vec2(cell.x,cell.y-(7.-r));
+  vec2 size=flat_plank?vec2(4.,1.):vec2(1.,4.);
+  vec2 edge=min(q-start,start+size-q);
+  float tone=fract(sin(dot(start,vec2(12.9898,78.233)))*43758.5453);
+  return vec4(mix(vec3(.49,.32,.19),vec3(.66,.46,.29),tone),smoothstep(.05,.0,min(edge.x,edge.y)));
+ }
+ if(style==4){
+  vec2 cell=floor(q/.4);
+  vec2 edge=.5-abs(fract(q/.4)-.5);
+  bool odd=mod(cell.x+cell.y,2.)>.5;
+  float tone=.94+.12*fract(sin(dot(cell,vec2(12.9898,78.233)))*43758.5453);
+  return vec4((odd?vec3(.13,.21,.19):vec3(.83,.79,.7))*tone,smoothstep(.012,.004,min(edge.x,edge.y)));
+ }
+ // Terrazzo with chips in three sizes.
+ vec3 c=vec3(.76,.72,.65);
+ float near=1.-smoothstep(.012,.04,max(fwidth(q.x),fwidth(q.y)));
+ for(int k=0;k<3;k++){
+  float scale=.05+.032*float(k);
+  vec2 cell=floor(q/scale+float(k)*7.3);
+  vec2 f=fract(q/scale+float(k)*7.3)-.5;
+  vec4 h=fract(sin(vec4(dot(cell,vec2(12.9,78.2)),dot(cell,vec2(39.3,11.1)),dot(cell,vec2(73.1,52.2)),dot(cell,vec2(9.7,61.3))))*43758.5);
+  float a=h.x*6.28;
+  f=mat2(vec2(cos(a),sin(a)),vec2(-sin(a),cos(a)))*(f-.3*(h.yz-.5));
+  float chip=max(abs(f.x)*(1.+h.w),abs(f.y)*1.5+.35*abs(f.x));
+  vec3 stone=h.w<.3?vec3(.62,.37,.27):(h.w<.55?vec3(.32,.43,.39):(h.w<.8?vec3(.9,.87,.8):vec3(.42,.4,.38)));
+  c=mix(c,stone,step(.55,h.y)*smoothstep(.29,.26,chip)*near);
+ }
+ return vec4(c,0.);
+}
 float hollow(vec2 q){
  vec2 i=floor(q),f=fract(q);
  f=f*f*(3.-2.*f);
@@ -33,20 +73,36 @@ void fragment(){
  bool brick=p.y<4. && p.z<-4.81 && p.z>-5.2;
  bool floorboard=(p.y<.01||abs(p.y-4.6)<.008)&&p.x> -6.&&p.x<12.&&p.z<6.&&p.z> -5.;
  bool timber=(finish_id==0.||finish_id==4.) && !brick && (finish_id==4.||floorboard||(c.r>c.b*1.48&&c.r<.84));
+ // Planks share one hue (be8558, only darkened), mats and trims differ.
+ bool laid=floorboard && !unlit && (n.y>.65||(floor_style>3&&p.y<0.)) && floor_style>0 && c.r>.5 && abs(c.r-c.b*2.159)<.05;
+ vec4 cover=vec4(0.);
+ // Underlay in the gaps between planks: dark joints for wood, hidden by tiles.
+ bool gap=floorboard && !unlit && n.y>.65 && p.y<-.003 && p.y>-.01 && abs(c.r-c.b*2.159)<.05;
+ if(gap && floor_style<4){c*=.22;laid=false;}
+ if(laid && floor_style>2){
+  cover=flooring(p.xz,floor_style);
+  c=cover.rgb;
+  if(floor_style>3)timber=false;
+ }else if(laid)c=floor_style==1?vec3(.72,.53,.34)*(.72+c.g*.95):vec3(.25,.18,.14)*(.6+c.g*1.5);
  bool metal=finish_id==1.;
  if(timber&&n.y<.65&&p.y>1.8)uv=uv.yx;
  vec3 tex=texture(surface,uv*(timber?.78:1.42)).rgb-.5;
  if(venue>0 && p.x>=-6.15 && p.x<12.15 && p.z<6.24 && p.z>-5.15 && p.y>0.02 && p.y<4.76){
-  bool green=c.g>c.r*1.3 && c.b>c.r && c.g<.43;
+  bool green=!laid && c.g>c.r*1.3 && c.b>c.r && c.g<.43;
   if(green) c=(venue==1?vec3(.39,.18,.15):vec3(.09,.19,.32))*(.5+c.g*1.8);
   if(timber&&!unlit) c*=venue==1?vec3(1.09,.84,.83):vec3(.77,.91,1.12);
   if(brick) c=mix(c,vec3(dot(c,vec3(.6,.28,.12)))*(venue==1?vec3(1.49,1.32,1.08):vec3(.57,.69,.79)),.79);
  }
+ // Plain wall areas above the wainscot on both side walls.
+ if(wall_paint.r>=0. && n.x>.65 && !unlit && p.y>1.07 && p.y<4.2 && p.z>-5. && p.z<6.1 && ((p.x>-6.12&&p.x<-5.8)||(p.x>11.7&&p.x<12.2))) c=wall_paint;
  float height=tex.g;
  if(timber){
   vec2 grain=uv.yx*vec2(.55,1.28);
   if(floorboard) grain+=fract(floor((p.x+6.)*5.)*vec2(.618,.377));
   height=(texture(oak,grain).g-.55)*1.5+tex.r*.5;
+ }
+ if(laid){
+  c*=1.-.6*cover.w;
  }
  bool depot=p.z< -20. && p.x>18. && p.x<30.;
  if(depot && p.y<.03){
@@ -67,6 +123,7 @@ void fragment(){
  METALLIC=metal?.64:0.;
  if(depot && p.y<.03) ROUGHNESS=.29+.13*tex.g;
  if(timber) ROUGHNESS=.4+height*.19;
+ if(laid && floor_style>3) ROUGHNESS=.24+.1*tex.g+.4*cover.w;
  if(brick||timber)NORMAL=normalize(NORMAL+vec3(dFdx(height),dFdy(height),0.)*(brick?.57:.18));
  if(metal){
   float brush=texture(surface,uv*vec2(.6,21.)).g-.5;
