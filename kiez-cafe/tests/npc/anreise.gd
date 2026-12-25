@@ -29,6 +29,12 @@ func run():
 				if actor.visible and old[1]: assert(p.distance_to(old[0])<.35 or absf(p.x-old[0].x)>60.,"jump %d %s %s"%[i,old[0],p])
 				elif actor.visible: assert(vehicle or hidden,"appears %d %s"%[i,p])
 				elif old[1]: assert(vehicle or absf(old[0].x)>40. or trip.size()==3,"vanishes %d %s"%[i,old[0]])
+			if actor.visible and actor.seated<.01:
+				# Same walkable floor as the player. Only the own chair is an exception.
+				var place=actor.get_meta("place")
+				var visit=g.state.visits[i]
+				var chair=visit[1]>=0 and place.distance_to(g.guests.chair(visit[1]))<1.2 if !visit.is_empty() else false
+				assert(chair or g.city.allowed(place),"wall %d %s"%[i,place])
 			before[i]=[p,actor.visible]
 		served=g.state.sold+g.state.lost
 	assert(served>=4,str(served))
