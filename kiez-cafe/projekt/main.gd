@@ -33,6 +33,7 @@ var tick = 0.0
 var timer = 0.0
 var msg = ""
 var people = []
+var passers=[]
 var remote = {}
 var poses = {}
 var target = -1
@@ -179,6 +180,11 @@ func _ready():
 		city.add_child(n)
 		n.build(i)
 		people.append(n)
+	for i in (10 if guests.has_method("passer") else 0):
+		var n=Human.new()
+		city.add_child(n)
+		n.build(i+27)
+		passers.append(n)
 	shops=city.get("retail")
 	fill_market()
 	for l in [hud, hint, note, tracker, performance_label]:
@@ -1145,13 +1151,22 @@ func _process(dt):
 	for i in people.size():
 		var a = people[i]
 		var pose = guests.pose(state, i, tick)
-		a.visible=pose.size()<5 or !pose[4]
-		if !a.visible: continue
+		var shown=pose.size()<5 or !pose[4]
+		if shown and a.visible and a.has_meta("place") and pose[3]==0. and guests.has_method("follow"):
+			pose=guests.follow(i,a.get_meta("place"),pose,dt)
+		a.visible=shown
+		if !shown: continue
+		a.set_meta("place",pose[0])
 		a.position = Ausbau.world(pose[0])
 		a.rotation.y = pose[1]
 		a.sit(pose[3])
 		a.walk(dt, pose[2])
 		if a.has_method("interact"): a.interact(state,i,guests)
+	for i in passers.size():
+		var pose=guests.passer(i,tick)
+		passers[i].position=Vector3(pose[0].x,0,pose[0].y)
+		passers[i].rotation.y=pose[1]
+		passers[i].walk(dt,1.)
 
 
 const RUNS = [
