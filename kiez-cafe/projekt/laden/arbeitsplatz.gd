@@ -56,6 +56,7 @@ static func label(n,text,p,size,color=MILK):
 	l.position=p
 	l.modulate=Color(color)
 	l.outline_size=0
+	l.double_sided=false
 	l.visibility_range_end=6.
 	n.add_child(l)
 	return l
