@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 51859256601,
+   "run_number": 1314,
+   "head_branch": "team/interface",
+   "head_sha": "77c467fa58294637a324cb3c8fc8064083ac44f2",
+   "display_title": "Baumodus: Regale und Paletten benennen",
+   "created_at": "2026-12-25T22:43:46Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51859254118,
+   "run_number": 1313,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0cd943d8d2db3a0ab7f79a0459bd8d83e0e4f875",
+   "display_title": "Abgebrochene Besuche kennzeichnen",
+   "created_at": "2026-12-25T22:43:45Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51859251002,
+   "run_number": 1312,
+   "head_branch": "team/kern",
+   "head_sha": "59f32289351988211c6b899484faeee0c3cf66d9",
+   "display_title": "Umbau: Regale und Paletten im Regallager zulassen",
+   "created_at": "2026-12-25T22:43:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51859195266,
    "run_number": 1311,
    "head_branch": "team/ausbau",
    "head_sha": "f19ab970274e251c8c9bbe0e64c6198b8ce03e5e",
    "display_title": "Regallager: Regale und Paletten einzeln umstellen",
    "created_at": "2026-12-25T22:43:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +89,7 @@
    "head_sha": "ec5010b56d8e47e9b73a8cd43dbec89ab373b711",
    "display_title": "Gäste ohne Platz nehmen Becher oder Tüte mit",
    "created_at": "2026-12-25T22:43:12Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +103,7 @@
    "head_sha": "77c467fa58294637a324cb3c8fc8064083ac44f2",
    "display_title": "Baumodus: Regale und Paletten benennen",
    "created_at": "2026-12-25T22:43:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -597,35 +639,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51852285437,
-   "run_number": 1288,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ae1c032405acf6f380de24df9e02c60479ed7554",
-   "display_title": "Merge pull request #294 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-25T21:42:55Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 51852253774,
-   "run_number": 1287,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "94ba8dee27b93b62f5127adfeb24cc61d3007f74",
-   "display_title": "Merge pull request #293 from kenjiicefn/team/kern",
-   "created_at": "2026-12-25T21:42:38Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798238600012
+ "at": 1798238630944
 }
