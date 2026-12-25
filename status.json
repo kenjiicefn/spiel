@@ -30,7 +30,7 @@
    "head_sha": "ed90633911c805083b6eeb545d4c0ff02956f5df",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T15:22:36Z",
-   "status": "pending",
+   "status": "queued",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +44,7 @@
    "head_sha": "7986b86d1aff318fdf28583e8dfad8b0388e94b2",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T15:22:35Z",
-   "status": "pending",
+   "status": "queued",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "5ea75d5cf10fb04154d941286ad0c2cab1fc46dc",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T15:22:34Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -114,7 +114,7 @@
    "head_sha": "3d24713a174dd172b88ef9c3098d3054c4356235",
    "display_title": "Unterlage unter den Dielen, Wandfarbe und Boden im Café",
    "created_at": "2026-12-25T15:22:31Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -296,8 +296,8 @@
    "head_sha": "8530aa9e0e99ace6dea3ca468a7c18fbc9611a14",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T15:17:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -376,8 +376,8 @@
    "head_sha": "9bf610ad3f58f49fcb1e4235c41d036c304d5eaf",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T15:13:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -660,51 +660,7 @@
     "expires_at": "2027-01-24T15:03:40Z",
     "created_at": "2026-12-25T15:03:46Z"
    }
-  },
-  {
-   "id": 51803950841,
-   "run_number": 1139,
-   "head_branch": "team/stadt",
-   "head_sha": "a09bf476534b4872a0cd39068d8a2e899a6dc9f3",
-   "display_title": "Marktbrunnen mit durchscheinenden Strahlen und ruhigem Becken",
-   "created_at": "2026-12-25T15:02:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.734",
-   "combined": true,
-   "file": {
-    "id": 17855452672,
-    "size_in_bytes": 111766492,
-    "expires_at": "2027-01-24T15:04:05Z",
-    "created_at": "2026-12-25T15:04:10Z"
-   }
-  },
-  {
-   "id": 51803948336,
-   "run_number": 1138,
-   "head_branch": "team/laden",
-   "head_sha": "40d2f5b9e79ccb0ac73f49d7068a320c38dc3390",
-   "display_title": "Ziegelwand schließt bündig an die Türrahmen an",
-   "created_at": "2026-12-25T15:02:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.733",
-   "combined": true,
-   "file": {
-    "id": 17856020946,
-    "size_in_bytes": 111766494,
-    "expires_at": "2027-01-24T15:04:19Z",
-    "created_at": "2026-12-25T15:04:26Z"
-   }
   }
  ],
- "at": 1798212165510
+ "at": 1798212178444
 }
