@@ -72,12 +72,20 @@
    "head_sha": "c1f013cd41ab528434b5677ac0a2f626b44622ca",
    "display_title": "Hinterküche mit Zonenschildern, Pfannenwand und Vorratswand",
    "created_at": "2026-12-25T14:59:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.729",
+   "combined": true,
+   "file": {
+    "id": 17855561358,
+    "size_in_bytes": 111763432,
+    "expires_at": "2027-01-24T15:00:40Z",
+    "created_at": "2026-12-25T15:00:45Z"
+   }
   },
   {
    "id": 51803513304,
@@ -86,12 +94,20 @@
    "head_sha": "3cf1c672ba29e9fb4441fd6faf8c379a979a7b05",
    "display_title": "Geräte der Hinterküche nach Arbeitsablauf, Zwischenstücke an jedem Na…",
    "created_at": "2026-12-25T14:59:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.728",
+   "combined": true,
+   "file": {
+    "id": 17856130027,
+    "size_in_bytes": 111763442,
+    "expires_at": "2027-01-24T15:00:34Z",
+    "created_at": "2026-12-25T15:00:39Z"
+   }
   },
   {
    "id": 51803513026,
@@ -610,65 +626,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51799945601,
-   "run_number": 1113,
-   "head_branch": "team/npc",
-   "head_sha": "7405a1ed77e40ee394856bb7c488312db752d21a",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T14:30:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.708",
-   "combined": true,
-   "file": {
-    "id": 17854520438,
-    "size_in_bytes": 104352509,
-    "expires_at": "2027-01-24T14:31:20Z",
-    "created_at": "2026-12-25T14:31:25Z"
-   }
-  },
-  {
-   "id": 51799945601,
-   "run_number": 1113,
-   "head_branch": "team/npc",
-   "head_sha": "7405a1ed77e40ee394856bb7c488312db752d21a",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T14:30:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.708",
-   "combined": false,
-   "file": {
-    "id": 17854356376,
-    "size_in_bytes": 104493989,
-    "expires_at": "2027-01-24T14:31:04Z",
-    "created_at": "2026-12-25T14:31:10Z"
-   }
-  },
-  {
-   "id": 51799944728,
-   "run_number": 1112,
-   "head_branch": "team/spielsystem",
-   "head_sha": "39be01581997377aab4945f75166bd8bbc1035c1",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T14:30:13Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798210799250
+ "at": 1798210854539
 }
