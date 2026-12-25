@@ -727,21 +727,7 @@
     "expires_at": "2027-01-24T19:29:00Z",
     "created_at": "2026-12-25T19:29:07Z"
    }
-  },
-  {
-   "id": 51836443961,
-   "run_number": 1232,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0e656fb3c3e1032f9996b0f1dc39d209059a9682",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T19:27:46Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798228505744
+ "at": 1798228520388
 }
