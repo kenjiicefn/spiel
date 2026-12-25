@@ -105,5 +105,29 @@ def seat():
         rod((x+s*150,440,-180),(x+s*150,440,180),10,green,8)
     save("Marktsitz")
 
-jobs={"Blumenstand":flowers,"Honigstand":honey,"Marktsitz":seat}
+def locker():
+    """Delivery locker, 760 wide, flap and parcel doors to +z."""
+    box(0,60,0,800,120,420,dark,14)
+    box(0,680,0,760,1130,380,green,34)
+    box(0,1262,0,820,50,450,"d8aa62",18)
+    # Arched crown with a parcel badge.
+    for i in range(13):
+        a=m.pi*(i+.5)/13
+        box(330*m.cos(a),1290+150*m.sin(a),0,96,60,360,green,10)
+    box(0,1340,0,620,110,330,green,10); box(0,1400,0,420,70,330,green,10)
+    rod((0,1370,166),(0,1370,184),82,cream,32); box(0,1366,190,74,58,14,"b98d59",4); box(0,1366,198,14,58,4,cream,0)
+    # Drop flap, name board, parcel doors.
+    box(0,1130,192,640,190,16,"366d60",14); box(0,1160,204,520,46,14,dark,8)
+    box(0,1112,208,520,60,18,"d8aa62",10); rod((-190,1090,226),(190,1090,226),9,"d8aa62",10)
+    box(0,935,196,600,120,14,dark,12)
+    for j,(y,h) in enumerate(((720,250),(420,290))):
+        for s in (-1,1):
+            box(s*170,y,194,320,h,18,"366d60",12); box(s*170,y,205,270,h-50,8,"2f6155",8)
+            rod((s*60,y-30,212),(s*60,y+30,212),10,"d8aa62",10); rod((s*250,y+h*.28,206),(s*250,y+h*.28,214),13,cream,14)
+    box(0,214,196,680,20,10,"d8aa62",4)
+    # One parcel waits on the plinth.
+    box(-500,150,60,240,200,230,"b98d59",8); box(-500,151,60,50,204,234,"dcc8a0",0)
+    save("Lieferkasten")
+
+jobs={"Lieferkasten":locker,"Blumenstand":flowers,"Honigstand":honey,"Marktsitz":seat}
 for name in sys.argv[1:] or jobs: jobs[name]()

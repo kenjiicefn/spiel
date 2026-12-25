@@ -121,10 +121,11 @@ func city():
 		signpost("WESTEND   /   BOHNEN" if x<0 else "OSTTOR   /   MILCH",x,1.51,20.63,.148,PI)
 		block(x,21.12,2.4,.72)
 	for x in [-24, -12, 0]:
-		var z = -29.37 if x == 24 else 21.41
-		box(x, 0.84, z, 0.76, 1.7, 0.3, "244939")
-		signpost("LIEFERUNG", x, 1.28, z + (0.17 if x == 24 else - 0.17), 0.093, 0 if x == 24 else PI)
-		box(x, 0.86, z, 0.57, 0.09, 0.36, C)
+		var z = 21.41
+		var locker = load("res://stadt/rand/Lieferkasten.scn").instantiate()
+		add_child(locker)
+		locker.transform = Transform3D(Basis(Vector3.UP, PI), Vector3(x, 0, z))
+		signpost("LIEFERUNG", x, .935, z - .208, .085, PI)
 		block(x, z, 0.8, 0.36)
 	add_child(terrace)
 	var old = g

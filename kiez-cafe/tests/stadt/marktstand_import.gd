@@ -5,7 +5,7 @@ func _initialize():
 	if src.is_empty(): src="/tmp/barista"
 	var dest="res://stadt/rand/"
 	DirAccess.make_dir_recursive_absolute(dest)
-	for key in ["Blumenstand","Honigstand","Marktsitz"]:
+	for key in ["Lieferkasten","Blumenstand","Honigstand","Marktsitz"]:
 		var doc=GLTFDocument.new()
 		var state=GLTFState.new()
 		state.create_animations=false
