@@ -100,12 +100,20 @@
    "head_sha": "4b9ac742c51b7919ba6830e3b5f378412c347336",
    "display_title": "Seite Ereignisse im Cafébüro und Hinweis im Spiel",
    "created_at": "2026-12-25T15:17:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.748",
+   "combined": true,
+   "file": {
+    "id": 17855669374,
+    "size_in_bytes": 112778590,
+    "expires_at": "2027-01-24T15:18:46Z",
+    "created_at": "2026-12-25T15:18:51Z"
+   }
   },
   {
    "id": 51805823474,
@@ -114,12 +122,20 @@
    "head_sha": "c1ab5809837a5a28ade3c58636ca74b65cd1e3f3",
    "display_title": "Lichterketten gehen bei Stromausfall aus",
    "created_at": "2026-12-25T15:17:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.747",
+   "combined": true,
+   "file": {
+    "id": 17855433936,
+    "size_in_bytes": 112778592,
+    "expires_at": "2027-01-24T15:18:42Z",
+    "created_at": "2026-12-25T15:18:47Z"
+   }
   },
   {
    "id": 51805823171,
@@ -128,12 +144,20 @@
    "head_sha": "8530aa9e0e99ace6dea3ca468a7c18fbc9611a14",
    "display_title": "Sieben Ereignisse mit Vorankündigung, drei Antworten und Folgen",
    "created_at": "2026-12-25T15:17:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.746",
+   "combined": true,
+   "file": {
+    "id": 17856456839,
+    "size_in_bytes": 112778595,
+    "expires_at": "2027-01-24T15:18:41Z",
+    "created_at": "2026-12-25T15:18:46Z"
+   }
   },
   {
    "id": 51805282514,
@@ -638,29 +662,7 @@
     "expires_at": "2027-01-24T15:00:57Z",
     "created_at": "2026-12-25T15:01:03Z"
    }
-  },
-  {
-   "id": 51803057794,
-   "run_number": 1131,
-   "head_branch": "team/stadt",
-   "head_sha": "fa41fcca6b35272d3d60aa52214551f2d964c4cb",
-   "display_title": "Obsthof, Rösterei und Backstube mit eigenen Blender-Einbauten",
-   "created_at": "2026-12-25T14:55:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.726",
-   "combined": true,
-   "file": {
-    "id": 17855860160,
-    "size_in_bytes": 110559645,
-    "expires_at": "2027-01-24T14:57:25Z",
-    "created_at": "2026-12-25T14:57:32Z"
-   }
   }
  ],
- "at": 1798211886563
+ "at": 1798211944714
 }
