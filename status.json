@@ -33,12 +33,20 @@
    "head_sha": "dff42a815a73e669a400a66a1a09deb4615698f6",
    "display_title": "Vorher/Nachher-Bild aus gleicher Perspektive",
    "created_at": "2026-12-25T20:13:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.865",
+   "combined": true,
+   "file": {
+    "id": 17870411310,
+    "size_in_bytes": 150670176,
+    "expires_at": "2027-01-24T20:14:44Z",
+    "created_at": "2026-12-25T20:14:52Z"
+   }
   },
   {
    "id": 51841660885,
@@ -653,5 +661,5 @@
    }
   }
  ],
- "at": 1798229631536
+ "at": 1798229715719
 }
