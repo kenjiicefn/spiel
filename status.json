@@ -194,8 +194,8 @@
    "head_sha": "ef3435dd9883278dfce7c33f95e059f37efabc37",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T15:35:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -618,5 +618,5 @@
    }
   }
  ],
- "at": 1798214007034
+ "at": 1798214035262
 }
