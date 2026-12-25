@@ -33,7 +33,7 @@
    "head_sha": "77c467fa58294637a324cb3c8fc8064083ac44f2",
    "display_title": "Baumodus: Regale und Paletten benennen",
    "created_at": "2026-12-25T22:43:46Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "0cd943d8d2db3a0ab7f79a0459bd8d83e0e4f875",
    "display_title": "Abgebrochene Besuche kennzeichnen",
    "created_at": "2026-12-25T22:43:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -641,5 +641,5 @@
    "common": true
   }
  ],
- "at": 1798238630944
+ "at": 1798238646574
 }
