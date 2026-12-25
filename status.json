@@ -27,6 +27,76 @@
  ],
  "runs": [
   {
+   "id": 51859195266,
+   "run_number": 1311,
+   "head_branch": "team/ausbau",
+   "head_sha": "f19ab970274e251c8c9bbe0e64c6198b8ce03e5e",
+   "display_title": "Regallager: Regale und Paletten einzeln umstellen",
+   "created_at": "2026-12-25T22:43:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51859190987,
+   "run_number": 1310,
+   "head_branch": "team/npc",
+   "head_sha": "ec5010b56d8e47e9b73a8cd43dbec89ab373b711",
+   "display_title": "Gäste ohne Platz nehmen Becher oder Tüte mit",
+   "created_at": "2026-12-25T22:43:12Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51859186678,
+   "run_number": 1309,
+   "head_branch": "team/interface",
+   "head_sha": "77c467fa58294637a324cb3c8fc8064083ac44f2",
+   "display_title": "Baumodus: Regale und Paletten benennen",
+   "created_at": "2026-12-25T22:43:10Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51859182502,
+   "run_number": 1308,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0cd943d8d2db3a0ab7f79a0459bd8d83e0e4f875",
+   "display_title": "Abgebrochene Besuche kennzeichnen",
+   "created_at": "2026-12-25T22:43:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51859178480,
+   "run_number": 1307,
+   "head_branch": "team/kern",
+   "head_sha": "59f32289351988211c6b899484faeee0c3cf66d9",
+   "display_title": "Umbau: Regale und Paletten im Regallager zulassen",
+   "created_at": "2026-12-25T22:43:05Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51857942436,
    "run_number": 1306,
    "head_branch": "cafe-weiterentwicklung",
@@ -555,95 +625,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51852033274,
-   "run_number": 1286,
-   "head_branch": "team/stadt",
-   "head_sha": "38003df97bbcbd5bf1127d342ca56a510622b246",
-   "display_title": "Stadt: Ladenräume, Filiale, Kiezkurier, helle Depotgasse",
-   "created_at": "2026-12-25T21:40:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.881",
-   "combined": true,
-   "file": {
-    "id": 17873629564,
-    "size_in_bytes": 154341212,
-    "expires_at": "2027-01-24T21:42:06Z",
-    "created_at": "2026-12-25T21:42:14Z"
-   }
-  },
-  {
-   "id": 51852033274,
-   "run_number": 1286,
-   "head_branch": "team/stadt",
-   "head_sha": "38003df97bbcbd5bf1127d342ca56a510622b246",
-   "display_title": "Stadt: Ladenräume, Filiale, Kiezkurier, helle Depotgasse",
-   "created_at": "2026-12-25T21:40:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.881",
-   "combined": false,
-   "file": {
-    "id": 17873484683,
-    "size_in_bytes": 154328034,
-    "expires_at": "2027-01-24T21:41:29Z",
-    "created_at": "2026-12-25T21:41:34Z"
-   }
-  },
-  {
-   "id": 51852032750,
-   "run_number": 1285,
-   "head_branch": "team/interface",
-   "head_sha": "cf39fd1723f0e3e18c9c10a0198f4155a1822283",
-   "display_title": "Büro: Seite für Lieferwagen und Filiale",
-   "created_at": "2026-12-25T21:40:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.880",
-   "combined": true,
-   "file": {
-    "id": 17874213731,
-    "size_in_bytes": 154341207,
-    "expires_at": "2027-01-24T21:42:18Z",
-    "created_at": "2026-12-25T21:42:25Z"
-   }
-  },
-  {
-   "id": 51852032750,
-   "run_number": 1285,
-   "head_branch": "team/interface",
-   "head_sha": "cf39fd1723f0e3e18c9c10a0198f4155a1822283",
-   "display_title": "Büro: Seite für Lieferwagen und Filiale",
-   "created_at": "2026-12-25T21:40:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.880",
-   "combined": false,
-   "file": {
-    "id": 17874711360,
-    "size_in_bytes": 150670837,
-    "expires_at": "2027-01-24T21:41:26Z",
-    "created_at": "2026-12-25T21:41:32Z"
-   }
   }
  ],
- "at": 1798238181707
+ "at": 1798238600012
 }
