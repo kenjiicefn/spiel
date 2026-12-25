@@ -27,3 +27,5 @@ Straße, Häuser, Bäume, Straßenmöbel, Marktläden, Depot, Kaufhäuser, Bus-E
     KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/fahrzeuge_import.gd
 
 `stadt/bausatz.gd` stellt die Modelle gebündelt auf, `bausatz.gd` im Testordner wacht darüber, dass keine Grundform in den Code zurückkehrt. Vergleich (oben vorher, unten nachher): `vorschau/bausatz.jpg`.
+
+`drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
