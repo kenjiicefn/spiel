@@ -89,8 +89,8 @@
    "head_sha": "b47153d08f2fbcaed6f78847c59366e71421c96a",
    "display_title": "Merge pull request #284 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-25T20:01:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -103,8 +103,8 @@
    "head_sha": "d87d7a8c89d55aba05721579104323e7cc23a462",
    "display_title": "Merge pull request #283 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-25T20:01:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -117,8 +117,8 @@
    "head_sha": "f8ed11a0c45b00fb5183e6da4c4a2d87b375df79",
    "display_title": "Merge pull request #285 from kenjiicefn/team/laden",
    "created_at": "2026-12-25T20:01:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -643,73 +643,7 @@
     "expires_at": "2027-01-24T19:38:17Z",
     "created_at": "2026-12-25T19:38:23Z"
    }
-  },
-  {
-   "id": 51837569405,
-   "run_number": 1243,
-   "head_branch": "team/npc",
-   "head_sha": "6460740b91e8a7d0a36efcdb907b51d5976f5fdc",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T19:37:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.838",
-   "combined": true,
-   "file": {
-    "id": 17868796672,
-    "size_in_bytes": 146483844,
-    "expires_at": "2027-01-24T19:38:29Z",
-    "created_at": "2026-12-25T19:38:37Z"
-   }
-  },
-  {
-   "id": 51837569405,
-   "run_number": 1243,
-   "head_branch": "team/npc",
-   "head_sha": "6460740b91e8a7d0a36efcdb907b51d5976f5fdc",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T19:37:13Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.838",
-   "combined": false,
-   "file": {
-    "id": 17867454726,
-    "size_in_bytes": 106265826,
-    "expires_at": "2027-01-24T19:37:59Z",
-    "created_at": "2026-12-25T19:38:05Z"
-   }
-  },
-  {
-   "id": 51837568887,
-   "run_number": 1242,
-   "head_branch": "team/spielsystem",
-   "head_sha": "891e82fa82391d355de2cf24dc23f7f2d8143e84",
-   "display_title": "Test für die Flächenrichtung der Modelle",
-   "created_at": "2026-12-25T19:37:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.837",
-   "combined": true,
-   "file": {
-    "id": 17868414736,
-    "size_in_bytes": 146483853,
-    "expires_at": "2027-01-24T19:38:31Z",
-    "created_at": "2026-12-25T19:38:38Z"
-   }
   }
  ],
- "at": 1798228920000
+ "at": 1798228972936
 }
