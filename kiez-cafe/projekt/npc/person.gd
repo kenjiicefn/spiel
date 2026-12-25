@@ -8,6 +8,8 @@ var face_parts={}
 var gaze=0.
 # Blender/Kiezkaffee, 33e96d0. Shared geometry, per-person shader state.
 const CAST=["Benno","Frida","Cem","Yara","Hannes","Malin","Ravi","Ida","Theo","Esra","Anton","Vera","Mika","Noa","Sam","Jule","Fahrer","Spielerin","Spieler"]
+# Shader style, trousers, shoes. Seven sets against twelve figures avoid twins.
+const OUTFITS=[[0,"293a4b","2b211c"],[1,"33383d","d9d4c8"],[2,"6d5b45","4a2d1d"],[0,"4a5140","d9d4c8"],[3,"2b3038","20201f"],[1,"7d6f58","5a3420"],[2,"31455c","26211f"]]
 static var library={}
 static var paints={}
 
@@ -34,18 +36,23 @@ func build(i,role=-1):
 	fabric.set_shader_parameter("shoulder_height",1.22 if id%2 else 1.33)
 	for key in ["skin","coat","jeans","hair"]:
 		fabric.set_shader_parameter(key,palette[{"skin":0,"coat":1,"jeans":2,"hair":4}[key]])
+	var outfit=OUTFITS[i%OUTFITS.size()]
+	# Named staff and players keep their own trousers.
+	if role<0 and i>=0:
+		fabric.set_shader_parameter("jeans",Color(outfit[1]))
+		fabric.set_shader_parameter("style",outfit[0])
+	fabric.set_shader_parameter("shoe",Color(outfit[2]))
 	# Body remains child zero for held meals. Brows rotate around their own centres.
 	model.move_child(model.get_node("Body"),0)
 	for part in model.get_children():
 		part.owner=null
 		model.remove_child(part)
 		add_child(part)
-		if part.name=="Body": part.material_override=fabric
-		elif part.name!="Cloth" and fabric.shader.code.contains("uniform float look_yaw"):
+		if part.name in ["Body","Cloth"]: part.material_override=fabric
+		elif fabric.shader.code.contains("uniform float look_yaw"):
 			face_parts[part]=part.position
-		if part.name=="Body": continue
-		elif part.name in ["Hair","Brow0","Brow1","Cloth"]:
-			part.material_override=paint_for(palette[1 if part.name=="Cloth" else 4])
+		if part.name in ["Hair","Brow0","Brow1"]:
+			part.material_override=paint_for(palette[4])
 			if part.name in ["Brow0","Brow1"]:
 				part.visibility_range_end=9.
 				part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
