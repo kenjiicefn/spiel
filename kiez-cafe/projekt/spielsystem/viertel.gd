@@ -27,21 +27,31 @@ static func upkeep(s):
 		if owns(s,i): cost+=PROJECTS[i][3]
 	return cost
 
-static func appeal(s):
-	var points=5 if s.get("interior",0)&2 else 0
+# What draws people in, in points. The office shows the same list.
+static func factors(s):
+	var access=0
 	for i in PROJECTS.size():
-		if owns(s,i): points+=PROJECTS[i][4]
+		if owns(s,i): access+=PROJECTS[i][4]
 	var deco=0
 	for f in s.furniture:
 		if f>=0: deco+=1
 	for f in s.extra:
 		if f[1]!=null: deco+=2 if f[0] in [15,16,17] else 1
-	points+=mini(14,deco)+int(s.terrace)*4
-	points-=mini(22,s.crumbs.size()*3+s.tables.filter(func(t): return t>=0 and s.time-t>=23.).size()*2)
-	return points-mini(12,4*s.get("wc_dirty",{}).size())
+	var dirty=mini(22,s.crumbs.size()*3+s.tables.filter(func(t): return t>=0 and s.time-t>=23.).size()*2)
+	return [
+		["Anfahrt",access,"Stellplätze, Fahrradbügel und Linie 14"],
+		["Einrichtung",mini(14,deco),"Sitzplätze und Deko, höchstens 14"],
+		["Terrasse",int(s.terrace)*4,"Plätze an der Straße"],
+		["Gästebad",5 if s.get("interior",0)&2 else 0,"Dusch-WCs"],
+		["Sauberkeit",-dirty-mini(12,4*s.get("wc_dirty",{}).size()),"Krümel, volle Tische und benutzte WCs"]]
 
-static func demand(s):
-	var capacity=Workshop.capacity(s)
+static func appeal(s):
+	var points=0
+	for entry in factors(s): points+=entry[1]
+	return points
+
+# Occupied tables, waiting guests and staff behind the tills.
+static func load_of(s):
 	var busy=0
 	for t in s.tables:
 		if t>=0: busy+=1
@@ -57,6 +67,25 @@ static func demand(s):
 		if unit[0]==14 and unit[1]!=null: support+=1
 	if s.get("interior",0)&1: support+=1
 	var queue=int(s.get("parallel_item",-1)>=0)+s.get("kiosk_tail",[]).size()
+	return [busy,Workshop.capacity(s),support,queue]
+
+# The one thing that holds back more guests right now.
+static func bottleneck(s):
+	if !s.open: return ["Laden geschlossen","Öffne unter Heute, damit Gäste kommen."]
+	var now=load_of(s)
+	if now[0]>=now[1]: return ["Alle Plätze belegt","Räume Tische ab oder stelle weitere auf."]
+	if now[0]>=now[1]-1: return ["Nur noch ein Platz frei","Weitere Tische bringen mehr Laufkundschaft."]
+	if now[3]>now[2]: return ["Schlange zu lang","Mehr Personal, Terminals oder die zweite Kasse helfen."]
+	if s.minute>=1170.: return ["Kurz vor Ladenschluss","Ab 19:30 Uhr kommen weniger Gäste."]
+	if appeal(s)*.009>.12+.065*now[2]: return ["Kasse und Personal","Es kämen mehr Gäste, als ihr bedienen könnt."]
+	return ["Kein Engpass","Jede neue Attraktion bringt direkt mehr Gäste."]
+
+static func demand(s):
+	var now=load_of(s)
+	var busy=now[0]
+	var capacity=now[1]
+	var support=now[2]
+	var queue=now[3]
 	var load=maxi(0,queue-support)
 	var interest=appeal(s)*.009
 	if !s.get("campaign",[]).is_empty() and s.ad_today[2]>0:
