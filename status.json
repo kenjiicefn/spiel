@@ -24,6 +24,20 @@
  ],
  "runs": [
   {
+   "id": 51810828656,
+   "run_number": 1193,
+   "head_branch": "team/stadt",
+   "head_sha": "4778917df196c42480654ef5d58fe3c7dab508e2",
+   "display_title": "Marktplatz: Hofwände mit Fenstern, Rankpflanzen und Laternen",
+   "created_at": "2026-12-25T15:58:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51810178332,
    "run_number": 1192,
    "head_branch": "team/laden",
@@ -702,5 +716,5 @@
    }
   }
  ],
- "at": 1798214074164
+ "at": 1798214322890
 }
