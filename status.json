@@ -30,12 +30,42 @@
    "head_sha": "c1f013cd41ab528434b5677ac0a2f626b44622ca",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T14:59:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.732",
+   "combined": true,
+   "file": {
+    "id": 17855138374,
+    "size_in_bytes": 111763433,
+    "expires_at": "2027-01-24T15:00:49Z",
+    "created_at": "2026-12-25T15:00:54Z"
+   }
+  },
+  {
+   "id": 51803521477,
+   "run_number": 1137,
+   "head_branch": "team/laden",
+   "head_sha": "c1f013cd41ab528434b5677ac0a2f626b44622ca",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T14:59:37Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.732",
+   "combined": false,
+   "file": {
+    "id": 17855431685,
+    "size_in_bytes": 104653149,
+    "expires_at": "2027-01-24T15:00:27Z",
+    "created_at": "2026-12-25T15:00:32Z"
+   }
   },
   {
    "id": 51803519594,
@@ -116,12 +146,20 @@
    "head_sha": "76e8024187117f39b87a242f6c2c972dba1c36e6",
    "display_title": "Ausbautest an das ruhige Treppentempo angepasst",
    "created_at": "2026-12-25T14:59:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.727",
+   "combined": true,
+   "file": {
+    "id": 17855264881,
+    "size_in_bytes": 111763441,
+    "expires_at": "2027-01-24T15:00:57Z",
+    "created_at": "2026-12-25T15:01:03Z"
+   }
   },
   {
    "id": 51803057794,
@@ -612,21 +650,7 @@
     "expires_at": "2027-01-24T14:34:14Z",
     "created_at": "2026-12-25T14:34:19Z"
    }
-  },
-  {
-   "id": 51799948477,
-   "run_number": 1114,
-   "head_branch": "team/kern",
-   "head_sha": "dad0a7762ef8d293ca7e322c56f7d1c1cd9ef2d2",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T14:30:14Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798210854539
+ "at": 1798210872742
 }
