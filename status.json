@@ -30,7 +30,7 @@
    "head_sha": "40d2f5b9e79ccb0ac73f49d7068a320c38dc3390",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T15:02:55Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +44,7 @@
    "head_sha": "a09bf476534b4872a0cd39068d8a2e899a6dc9f3",
    "display_title": "Marktbrunnen mit durchscheinenden Strahlen und ruhigem Becken",
    "created_at": "2026-12-25T15:02:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "40d2f5b9e79ccb0ac73f49d7068a320c38dc3390",
    "display_title": "Ziegelwand schließt bündig an die Türrahmen an",
    "created_at": "2026-12-25T15:02:52Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -724,5 +724,5 @@
    }
   }
  ],
- "at": 1798210981653
+ "at": 1798210995516
 }
