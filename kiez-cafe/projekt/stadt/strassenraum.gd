@@ -24,7 +24,7 @@ func city():
 			for z in [8, 20]:
 				for j in 4: box(x, - 0.055, z + j - 1.5, 0.987, 0.1, 0.987, "b5afa4")
 				box(x, - 0.02, 14 + sign(z - 14) * 4, 0.98, 0.11, 0.21, "d0c9b8")
-		if x % 4 == 0 and abs(x - 24) > 6: box(x, - 0.058, 14, 2, 0.014, 0.1, C)
+		if x % 4 == 0 and abs(x - 24) > 6 and x!=-8: box(x, - 0.058, 14, 2, 0.014, 0.1, C)
 	for z in range(-15, 6):
 		for x in [18, 30]: box(x, - 0.055, z, 4, 0.1, 0.99, "afa79a")
 		if z % 4 == 0: box(24, - 0.056, z, 0.12, 0.02, 2, C)
@@ -98,6 +98,7 @@ func city():
 		retail=preload("res://stadt/kaufhaus.gd").new()
 		retail.build(self)
 		preload("res://stadt/hofwand.gd").build(self)
+		preload("res://stadt/marktplatz.gd").build(self)
 	for x in [14,24,34]: Advent.garland(g,x,3.04,36.02,9.42)
 	Advent.garland(g,24,2.93,-19.49,11.86)
 	add_child(festive)
@@ -482,7 +483,11 @@ func canopy(x, z):
 				for vert in [p - u, p + v, p + u, p - u, p + u, p - v]: leaves.add_vertex(vert)
 	var crown = MeshInstance3D.new()
 	crown.mesh = leaves.commit()
-	crown.material_override = g.mat(Color.WHITE, false, true)
+	# Leaves scatter light, a glossy finish turned whole crowns white against the sun.
+	var foliage=g.mat(Color.WHITE,false,true).duplicate()
+	foliage.roughness=1.
+	foliage.metallic_specular=.06
+	crown.material_override=foliage
 	add_child(crown)
 
 func street_details():

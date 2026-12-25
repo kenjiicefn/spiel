@@ -28,7 +28,8 @@ static func merge(source):
 		arrays[Mesh.ARRAY_NORMAL]=all[1]
 		arrays[Mesh.ARRAY_COLOR]=all[2]
 		arrays[Mesh.ARRAY_INDEX]=all[3]
-		var paint=StandardMaterial3D.new()
+		var paint=ShaderMaterial.new()
+		paint.shader=load("res://stadt/lack.gdshader")
 		paint.resource_name="lack"
 		mesh.add_surface(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},paint)
 	return mesh

@@ -76,6 +76,11 @@ func setup(city):
 			stretch[key].append(at)
 		for key in stretch: many(kind,stretch[key])
 	mural()
+	# Bulbs on the market follow the same evening switch.
+	var square=city.get_node_or_null("Marktplatz")
+	if square:
+		for model in square.get_children():
+			if model.scene_file_path!="" and !model.scene_file_path.ends_with("Hoffenster.scn"): prepare(model)
 	light_up(city)
 
 func add(fronts,kind,place_at):
