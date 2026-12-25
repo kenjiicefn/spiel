@@ -72,12 +72,20 @@
    "head_sha": "274917b55bcb525f7b9d9c1b1630c79ff3172ba6",
    "display_title": "Seiten Erfolge sowie Steuer & Versicherung",
    "created_at": "2026-12-25T15:25:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.762",
+   "combined": true,
+   "file": {
+    "id": 17856851818,
+    "size_in_bytes": 112794856,
+    "expires_at": "2027-01-24T15:26:51Z",
+    "created_at": "2026-12-25T15:26:56Z"
+   }
   },
   {
    "id": 51806450736,
@@ -684,29 +692,7 @@
     "expires_at": "2027-01-24T15:14:35Z",
     "created_at": "2026-12-25T15:14:41Z"
    }
-  },
-  {
-   "id": 51805273932,
-   "run_number": 1144,
-   "head_branch": "team/ausbau",
-   "head_sha": "6d498eec5f0d359c730805b1604034bac2ee3aff",
-   "display_title": "Lesende gehen zum Sessel, setzen sich und blättern um",
-   "created_at": "2026-12-25T15:13:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.739",
-   "combined": true,
-   "file": {
-    "id": 17855668673,
-    "size_in_bytes": 112762097,
-    "expires_at": "2027-01-24T15:14:28Z",
-    "created_at": "2026-12-25T15:14:33Z"
-   }
   }
  ],
- "at": 1798212396172
+ "at": 1798212431775
 }
