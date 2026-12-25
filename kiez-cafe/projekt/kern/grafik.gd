@@ -22,4 +22,5 @@ static func apply(g):
 	viewport.mesh_lod_threshold=[3.,2.,1.,.6][i]
 	g.city.daylight.shadow_enabled=i>0
 	if i>0: g.city.daylight.directional_shadow_max_distance=RANGE[i]
+	preload("res://kern/sicht.gd").apply(g.city,i)
 	Engine.max_fps=limit(g.options)

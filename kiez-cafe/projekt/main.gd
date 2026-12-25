@@ -1567,6 +1567,8 @@ func place_for_peer(id,k,kind,p,turn):
 
 func role_for_order(i):
 	if i>=860 and i<1000: return 1
+	# Tours need the purse, the van and the branch also the building permit.
+	if i>=1100 and i<1120: return 1 if i>1100 and i<1110 else 4
 	if i>=1000 and i<1070: return 4
 	if i>=110 and i<158: return 8
 	if i in [18,19,20,230,231,232,233,234,404,405] or (i>=300 and i<320) or (i>=420 and i<424) or (i>=430 and i<442) or (i>=452 and i<456): return 2
