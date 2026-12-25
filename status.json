@@ -96,12 +96,20 @@
    "head_sha": "40d2f5b9e79ccb0ac73f49d7068a320c38dc3390",
    "display_title": "Ziegelwand schließt bündig an die Türrahmen an",
    "created_at": "2026-12-25T15:02:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.733",
+   "combined": true,
+   "file": {
+    "id": 17856020946,
+    "size_in_bytes": 111766494,
+    "expires_at": "2027-01-24T15:04:19Z",
+    "created_at": "2026-12-25T15:04:26Z"
+   }
   },
   {
    "id": 51803521477,
@@ -694,29 +702,7 @@
     "expires_at": "2027-01-24T14:33:50Z",
     "created_at": "2026-12-25T14:33:55Z"
    }
-  },
-  {
-   "id": 51800312686,
-   "run_number": 1117,
-   "head_branch": "team/spielsystem",
-   "head_sha": "714ffe9949005705d7909e1b91313ae40eb5de15",
-   "display_title": "Nachfrage nach Faktoren aufgeschlüsselt, aktueller Engpass abrufbar",
-   "created_at": "2026-12-25T14:33:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.712",
-   "combined": true,
-   "file": {
-    "id": 17854212335,
-    "size_in_bytes": 104356010,
-    "expires_at": "2027-01-24T14:34:24Z",
-    "created_at": "2026-12-25T14:34:30Z"
-   }
   }
  ],
- "at": 1798211065691
+ "at": 1798211080787
 }
