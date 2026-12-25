@@ -33,12 +33,42 @@
    "head_sha": "f70c8c849a9b34a0f5514831251964eb38dc29e5",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T19:37:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.842",
+   "combined": true,
+   "file": {
+    "id": 17868991846,
+    "size_in_bytes": 146483845,
+    "expires_at": "2027-01-24T19:38:29Z",
+    "created_at": "2026-12-25T19:38:35Z"
+   }
+  },
+  {
+   "id": 51837578293,
+   "run_number": 1247,
+   "head_branch": "team/interface",
+   "head_sha": "f70c8c849a9b34a0f5514831251964eb38dc29e5",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T19:37:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.842",
+   "combined": false,
+   "file": {
+    "id": 17868377231,
+    "size_in_bytes": 104654775,
+    "expires_at": "2027-01-24T19:38:02Z",
+    "created_at": "2026-12-25T19:38:08Z"
+   }
   },
   {
    "id": 51837576418,
@@ -47,12 +77,20 @@
    "head_sha": "696c14ffbacbbbcc8ca2b6f938e5ab52811e7701",
    "display_title": "Test für die Flächenrichtung der Modelle",
    "created_at": "2026-12-25T19:37:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.841",
+   "combined": true,
+   "file": {
+    "id": 17868469633,
+    "size_in_bytes": 146483846,
+    "expires_at": "2027-01-24T19:38:32Z",
+    "created_at": "2026-12-25T19:38:38Z"
+   }
   },
   {
    "id": 51837576302,
@@ -97,12 +135,42 @@
    "head_sha": "6460740b91e8a7d0a36efcdb907b51d5976f5fdc",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T19:37:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.838",
+   "combined": true,
+   "file": {
+    "id": 17868796672,
+    "size_in_bytes": 146483844,
+    "expires_at": "2027-01-24T19:38:29Z",
+    "created_at": "2026-12-25T19:38:37Z"
+   }
+  },
+  {
+   "id": 51837569405,
+   "run_number": 1243,
+   "head_branch": "team/npc",
+   "head_sha": "6460740b91e8a7d0a36efcdb907b51d5976f5fdc",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T19:37:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.838",
+   "combined": false,
+   "file": {
+    "id": 17867454726,
+    "size_in_bytes": 106265826,
+    "expires_at": "2027-01-24T19:37:59Z",
+    "created_at": "2026-12-25T19:38:05Z"
+   }
   },
   {
    "id": 51837568887,
@@ -111,12 +179,20 @@
    "head_sha": "891e82fa82391d355de2cf24dc23f7f2d8143e84",
    "display_title": "Test für die Flächenrichtung der Modelle",
    "created_at": "2026-12-25T19:37:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.837",
+   "combined": true,
+   "file": {
+    "id": 17868414736,
+    "size_in_bytes": 146483853,
+    "expires_at": "2027-01-24T19:38:31Z",
+    "created_at": "2026-12-25T19:38:38Z"
+   }
   },
   {
    "id": 51837565475,
@@ -169,12 +245,20 @@
    "head_sha": "6460740b91e8a7d0a36efcdb907b51d5976f5fdc",
    "display_title": "Test für die Flächenrichtung der Modelle",
    "created_at": "2026-12-25T19:37:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.835",
+   "combined": true,
+   "file": {
+    "id": 17867684101,
+    "size_in_bytes": 146483843,
+    "expires_at": "2027-01-24T19:38:32Z",
+    "created_at": "2026-12-25T19:38:39Z"
+   }
   },
   {
    "id": 51837560455,
@@ -205,12 +289,42 @@
    "head_sha": "70787b30ae26c8cbcb01e06c94d2a8804d7c0471",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T19:37:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.833",
+   "combined": true,
+   "file": {
+    "id": 17867959860,
+    "size_in_bytes": 146483844,
+    "expires_at": "2027-01-24T19:38:23Z",
+    "created_at": "2026-12-25T19:38:30Z"
+   }
+  },
+  {
+   "id": 51837558338,
+   "run_number": 1238,
+   "head_branch": "team/laden",
+   "head_sha": "70787b30ae26c8cbcb01e06c94d2a8804d7c0471",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T19:37:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.833",
+   "combined": false,
+   "file": {
+    "id": 17868469507,
+    "size_in_bytes": 107826907,
+    "expires_at": "2027-01-24T19:37:55Z",
+    "created_at": "2026-12-25T19:38:01Z"
+   }
   },
   {
    "id": 51837553795,
@@ -665,65 +779,7 @@
     "expires_at": "2027-01-24T18:58:33Z",
     "created_at": "2026-12-25T18:58:39Z"
    }
-  },
-  {
-   "id": 51832755880,
-   "run_number": 1221,
-   "head_branch": "team/kern",
-   "head_sha": "1ba0291303d54901ebbf3c0abadbf42635d3c42b",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T18:57:22Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51832751491,
-   "run_number": 1220,
-   "head_branch": "team/kern",
-   "head_sha": "1ba0291303d54901ebbf3c0abadbf42635d3c42b",
-   "display_title": "Raumoberfläche liest das Material der Blender-Einbauten",
-   "created_at": "2026-12-25T18:57:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.815",
-   "combined": true,
-   "file": {
-    "id": 17866422455,
-    "size_in_bytes": 142781917,
-    "expires_at": "2027-01-24T18:58:32Z",
-    "created_at": "2026-12-25T18:58:39Z"
-   }
-  },
-  {
-   "id": 51830550439,
-   "run_number": 1219,
-   "head_branch": "team/stadt",
-   "head_sha": "3a4bd2c08588d305ddbff804d444b4d024c572fd",
-   "display_title": "Stadt: alles Sichtbare als Blender-Modell",
-   "created_at": "2026-12-25T18:38:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.814",
-   "combined": true,
-   "file": {
-    "id": 17865937205,
-    "size_in_bytes": 139819167,
-    "expires_at": "2027-01-24T18:39:50Z",
-    "created_at": "2026-12-25T18:39:55Z"
-   }
   }
  ],
- "at": 1798227510482
+ "at": 1798227534864
 }
