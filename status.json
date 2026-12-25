@@ -131,12 +131,20 @@
    "head_sha": "d21ba3fe310854916493ac815f43841562c75556",
    "display_title": "Küchengeräte in der ganzen Hinterküche frei aufstellbar",
    "created_at": "2026-12-25T22:27:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.888",
+   "combined": true,
+   "file": {
+    "id": 17876696663,
+    "size_in_bytes": 154347177,
+    "expires_at": "2027-01-24T22:28:11Z",
+    "created_at": "2026-12-25T22:28:16Z"
+   }
   },
   {
    "id": 51857365265,
@@ -145,12 +153,20 @@
    "head_sha": "b676ffdd76a071752e1fd9006a220306a3edb703",
    "display_title": "Hände und Drehungen ohne Sprünge, Gäste greifen an der Theke zu",
    "created_at": "2026-12-25T22:27:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.887",
+   "combined": true,
+   "file": {
+    "id": 17876636950,
+    "size_in_bytes": 154347178,
+    "expires_at": "2027-01-24T22:28:13Z",
+    "created_at": "2026-12-25T22:28:19Z"
+   }
   },
   {
    "id": 51852330495,
@@ -639,21 +655,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51845337043,
-   "run_number": 1274,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b56b89607a593ea2076c767f113cff5ad3c8cfb2",
-   "display_title": "Merge pull request #290 from kenjiicefn/team/kern",
-   "created_at": "2026-12-25T20:43:20Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798237697450
+ "at": 1798237712629
 }
