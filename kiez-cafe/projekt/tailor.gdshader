@@ -11,8 +11,26 @@ uniform float impatience;
 uniform vec4 reach;
 uniform bool grip_tool=false;
 uniform bool two_hands=false;
+uniform float pointing=0.;
 uniform float shoulder_height = 1.33;
 varying vec3 local;
+// Fold three fingers into the palm and leave the index finger extended.
+vec3 fist(vec3 p,float amount,bool small,float side,inout vec3 normal){
+ float knuckle=small?.765:.815;
+ float down=knuckle-p.y;
+ float index=small?.088+(.736-p.y)*.2:.1367+(.797-p.y)*.3;
+ if(down<=0. || p.z>index) return p;
+ float angle=amount*2.5*down/(small?.08:.098);
+ float radius=down/max(angle,.0001);
+ vec2 turn=vec2(cos(angle),sin(angle));
+ float across=abs(p.x)-(small?.203-down*.38:.232-down*.35);
+ float base=small?.203:.232;
+ // Without a bend this returns the modelled, slightly slanted finger.
+ vec2 bent=vec2(base-radius*(1.-turn.x),knuckle-radius*turn.y)+across*vec2(turn.x,-turn.y);
+ float ease=smoothstep(0.,.25,amount);
+ normal.xy=mix(normal.xy,vec2(side*(normal.x*side*turn.x-normal.y*turn.y),normal.y*turn.x-normal.x*side*turn.y),ease);
+ return vec3(side*mix(abs(p.x),bent.x,ease),mix(p.y,bent.y,ease),p.z);
+}
 void vertex(){
  local=VERTEX;
  float arm=1.-UV.y;
@@ -74,7 +92,9 @@ void vertex(){
   vec3 normal_axis=axis/max(.0001,length(axis));
   vec3 pole=vec3(.35*side,-1.,-.63);
   vec3 bend_dir=normalize(pole-normal_axis*dot(pole,normal_axis)+vec3(.0001,0.,0.));
-  vec3 elbow=shoulder+.5*axis+bend_dir*sqrt(max(.001,.071*h*h-.25*dot(axis,axis)));
+  // Use the length of the modelled arm. Longer bones visibly stretch the sleeve.
+  float bones=max(1.01*distance(shoulder,palm),1.004*length(axis));
+  vec3 elbow=shoulder+.5*axis+bend_dir*sqrt(max(.0004,.25*(bones*bones-dot(axis,axis))));
   float fore=max(0.,2.*t-1.);
   vec3 center=mix(mix(shoulder,elbow,min(1.,2.*t)),grip,fore);
   vec3 rest=mix(shoulder,palm,t);
@@ -86,7 +106,7 @@ void vertex(){
   vec3 right=normalize(lateral-along*dot(lateral,along));
   mat3 frame=mat3(right,-along,cross(right,-along));
   float weight=reach.w*smoothstep(0.,.16,t);
-  vec3 offset=local-rest;
+  vec3 offset=(pointing>0. && arm>.99?fist(local,pointing,h<1.28,side,NORMAL):local)-rest;
   if(grip_tool){
    // Fold fingertips around the inside of the handle.
    float curl=smoothstep(.018,.096,-offset.y);
