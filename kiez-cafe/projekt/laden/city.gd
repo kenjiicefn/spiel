@@ -5,6 +5,7 @@ var kitchen=preload("res://laden/kueche.gd").new()
 var winterbar=preload("res://laden/winterbar.gd").new()
 
 # Openings in the brick wall: passage to the rear kitchen and store room.
+const STYLE="res://spielsystem/ambiente.gd"
 const DOORS=[Vector2(-5.9,-4.4),Vector2(4.28,5.72)]
 
 func _ready():
@@ -39,6 +40,8 @@ func _ready():
 	sun.directional_shadow_max_distance = 44
 	add_child(sun)
 	box(3, - 0.085, 0.5, 18, 0.14, 11, "503323")
+	# Shares the plank hue, so the surface shader can close the joints under tiles.
+	box(3,-.0425,.5,18,.075,11,"be8558")
 	for i in 90:
 		for j in 6:
 			var start = maxf(-5.0, -5 + j * 2 - i % 2)
@@ -396,10 +399,15 @@ func business(s, b, w, food, order_name, total):
 	# String lights go dark while the announced power cut lasts.
 	var event=s.get("event",{})
 	var dark=event.get("id",-1)==0 and event.get("stage",0)==1 and event.get("choice",-1)!=0
-	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open, dark]
+	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open, dark, s.get("wall",0), s.get("floor",0)]
 	if look != last_look:
 		last_look = look
-		for mat in shop_mats: mat.set_shader_parameter("venue", s.theme)
+		var paint=Vector3(-1,-1,-1)
+		if ResourceLoader.exists(STYLE): paint=load(STYLE).paint(s)
+		for mat in shop_mats:
+			mat.set_shader_parameter("venue", s.theme)
+			mat.set_shader_parameter("wall_paint",paint)
+			mat.set_shader_parameter("floor_style",s.get("floor",0))
 		daylight.light_energy = 0.17 if s.evening else [1.28,.88,.57][cover]
 		daylight.light_color = Color("b1c9ff" if s.evening else "ffebc8")
 		sky_env.ambient_light_color = Color("b9bfd7" if s.evening else "f5e8da")
