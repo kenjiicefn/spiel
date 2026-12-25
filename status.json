@@ -47,8 +47,8 @@
    "head_sha": "e881e5d012381fe8b3f7603aa49c5ea1a85151e9",
    "display_title": "Merge pull request #304 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-25T22:45:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -651,29 +651,7 @@
     "expires_at": "2027-01-24T22:29:04Z",
     "created_at": "2026-12-25T22:29:11Z"
    }
-  },
-  {
-   "id": 51857382754,
-   "run_number": 1295,
-   "head_branch": "team/interface",
-   "head_sha": "da0e5930d8733a177732540eedeba8d0522a3c74",
-   "display_title": "Baumodus zeigt Gerät und Grund beim Umstellen",
-   "created_at": "2026-12-25T22:27:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.890",
-   "combined": true,
-   "file": {
-    "id": 17876521157,
-    "size_in_bytes": 154347522,
-    "expires_at": "2027-01-24T22:28:28Z",
-    "created_at": "2026-12-25T22:28:35Z"
-   }
   }
  ],
- "at": 1798238833790
+ "at": 1798238848233
 }
