@@ -30,12 +30,42 @@
    "head_sha": "465427c65bdf210a2612c47aada15aaf690c471f",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T16:13:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.802",
+   "combined": true,
+   "file": {
+    "id": 17857849369,
+    "size_in_bytes": 115297673,
+    "expires_at": "2027-01-24T16:14:26Z",
+    "created_at": "2026-12-25T16:14:32Z"
+   }
+  },
+  {
+   "id": 51812683548,
+   "run_number": 1207,
+   "head_branch": "team/interface",
+   "head_sha": "465427c65bdf210a2612c47aada15aaf690c471f",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T16:13:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.802",
+   "combined": false,
+   "file": {
+    "id": 17859680264,
+    "size_in_bytes": 104480242,
+    "expires_at": "2027-01-24T16:14:04Z",
+    "created_at": "2026-12-25T16:14:10Z"
+   }
   },
   {
    "id": 51812682443,
@@ -58,12 +88,42 @@
    "head_sha": "489fadf15e0db8ecad1682dd3d45269ec85217e0",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T16:13:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.800",
+   "combined": true,
+   "file": {
+    "id": 17858607512,
+    "size_in_bytes": 115297674,
+    "expires_at": "2027-01-24T16:14:22Z",
+    "created_at": "2026-12-25T16:14:28Z"
+   }
+  },
+  {
+   "id": 51812679229,
+   "run_number": 1205,
+   "head_branch": "team/npc",
+   "head_sha": "489fadf15e0db8ecad1682dd3d45269ec85217e0",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T16:13:06Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.800",
+   "combined": false,
+   "file": {
+    "id": 17859306817,
+    "size_in_bytes": 106135232,
+    "expires_at": "2027-01-24T16:14:00Z",
+    "created_at": "2026-12-25T16:14:06Z"
+   }
   },
   {
    "id": 51812677252,
@@ -72,12 +132,42 @@
    "head_sha": "37fc6f416ccd3a7b94044c6d9bc47d0016aed049",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T16:13:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.799",
+   "combined": true,
+   "file": {
+    "id": 17859640061,
+    "size_in_bytes": 115297673,
+    "expires_at": "2027-01-24T16:14:23Z",
+    "created_at": "2026-12-25T16:14:30Z"
+   }
+  },
+  {
+   "id": 51812677252,
+   "run_number": 1204,
+   "head_branch": "team/laden",
+   "head_sha": "37fc6f416ccd3a7b94044c6d9bc47d0016aed049",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T16:13:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.799",
+   "combined": false,
+   "file": {
+    "id": 17859590694,
+    "size_in_bytes": 104860139,
+    "expires_at": "2027-01-24T16:14:00Z",
+    "created_at": "2026-12-25T16:14:05Z"
+   }
   },
   {
    "id": 51812676382,
@@ -158,12 +248,20 @@
    "head_sha": "37fc6f416ccd3a7b94044c6d9bc47d0016aed049",
    "display_title": "Tapete im Café anzeigen",
    "created_at": "2026-12-25T16:13:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.794",
+   "combined": true,
+   "file": {
+    "id": 17859136675,
+    "size_in_bytes": 115297651,
+    "expires_at": "2027-01-24T16:14:25Z",
+    "created_at": "2026-12-25T16:14:32Z"
+   }
   },
   {
    "id": 51812669334,
@@ -172,12 +270,20 @@
    "head_sha": "056d18793d3882348262a3d81381f1a584889870",
    "display_title": "Oberflächenshader mit drei Tapetenmustern",
    "created_at": "2026-12-25T16:13:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.793",
+   "combined": true,
+   "file": {
+    "id": 17858592554,
+    "size_in_bytes": 115297648,
+    "expires_at": "2027-01-24T16:14:23Z",
+    "created_at": "2026-12-25T16:14:29Z"
+   }
   },
   {
    "id": 51811446314,
@@ -608,73 +714,7 @@
     "expires_at": "2027-01-24T15:35:38Z",
     "created_at": "2026-12-25T15:35:42Z"
    }
-  },
-  {
-   "id": 51807982865,
-   "run_number": 1181,
-   "head_branch": "team/laden",
-   "head_sha": "fb8f0e2754cf4f5dd686b8696a36c8d08f7ffe1e",
-   "display_title": "Eigene Rezeptnamen auf Preistafel und Theke",
-   "created_at": "2026-12-25T15:34:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.776",
-   "combined": true,
-   "file": {
-    "id": 17857273185,
-    "size_in_bytes": 113007078,
-    "expires_at": "2027-01-24T15:36:13Z",
-    "created_at": "2026-12-25T15:36:18Z"
-   }
-  },
-  {
-   "id": 51807981974,
-   "run_number": 1180,
-   "head_branch": "team/interface",
-   "head_sha": "2839d91c1f34a2e1c3e8264d1c85ccc151780a1b",
-   "display_title": "Rezeptwerkstatt im Bereich Speisekarte",
-   "created_at": "2026-12-25T15:34:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.775",
-   "combined": true,
-   "file": {
-    "id": 17856489345,
-    "size_in_bytes": 113007088,
-    "expires_at": "2027-01-24T15:36:18Z",
-    "created_at": "2026-12-25T15:36:25Z"
-   }
-  },
-  {
-   "id": 51807981621,
-   "run_number": 1179,
-   "head_branch": "team/spielsystem",
-   "head_sha": "ef3435dd9883278dfce7c33f95e059f37efabc37",
-   "display_title": "Eigene Rezepte für Espresso und Latte mit Geschmack, Kosten und Namen",
-   "created_at": "2026-12-25T15:34:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.774",
-   "combined": true,
-   "file": {
-    "id": 17857606620,
-    "size_in_bytes": 113007081,
-    "expires_at": "2027-01-24T15:36:14Z",
-    "created_at": "2026-12-25T15:36:20Z"
-   }
   }
  ],
- "at": 1798215272636
+ "at": 1798215286342
 }
