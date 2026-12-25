@@ -33,7 +33,7 @@
    "head_sha": "38003df97bbcbd5bf1127d342ca56a510622b246",
    "display_title": "Ladenräume hinter Schaufenstern, Filiale, Kiezkurier, helle Depotgass…",
    "created_at": "2026-12-25T21:23:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -627,5 +627,5 @@
    }
   }
  ],
- "at": 1798233795021
+ "at": 1798233811104
 }
