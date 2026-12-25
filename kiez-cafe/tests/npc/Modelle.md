@@ -19,3 +19,7 @@ Hüfte, Knie, Knöchel und Ellbogen beugen sich beim Setzen (`tailor.gdshader`),
 ## Hände ohne Sprünge
 
 Gäste greifen an der Theke zu, bevor sie losgehen, und lassen die Hand nach dem Abstellen am Teller. Am Terminal drehen sie sich zu Ende, bevor sie tippen. Mitarbeiter wechseln ihre Handgriffe über `Person.ease_hand`. `haende.gd` misst 50 Sekunden Betrieb: höchstens 0,15 m je Bild bei 30 FPS, vorher bis 0,88 m.
+
+## Zum Mitnehmen
+
+Ist kein Tisch frei, tragen Gäste ihre Bestellung im Pappbecher oder in der Papiertüte aus dem Café bis nach Hause. Wer zu lange gewartet hat und geht, trägt nichts. Quelle: `mitnehmen.py`, Import: `mitnehmen_import.gd`, Test: `mitnehmen.gd`.
