@@ -84,7 +84,6 @@ static func market(g,x,z,tone):
 		for d in [-1,1]:
 			g.rod(basket+Vector3(-.214,.111,.168*d),basket+Vector3(.214,.111,.168*d),.017,BRASS)
 	g.box(p+Vector3(-1.43,.331,0),Vector3(.48,.009,.329),IRON)
-	g.rod(p,p+Vector3.UP*.21,.074,IRON)
 	for side in [-1,1]:
 		var a=x+side*2.85
 		for i in 15:
