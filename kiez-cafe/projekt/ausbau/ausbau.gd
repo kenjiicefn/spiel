@@ -17,6 +17,8 @@ const PROJECTS=[
 	["Meisterbetrieb",40,2600,"Zwei weitere Portionen pro neuer Produktion"]]
 const RECIPES=["Teig","Teig + Käse","Teig + Milch","Teig + Bohnen","Milch","Milch + Bohnen","Teig","Teig + Käse","Milch","Milch + Bohnen","Teig + Käse","Teig + Milch + Käse"]
 const SITES=[Vector2(6.75,-3.96),Vector2(8.35,-3.96),Vector2(9.95,-3.96),Vector2(6.75,-1.7),Vector2(8.35,-1.7),Vector2(9.95,-1.7)]
+# Socket per device in a newly opened rear kitchen.
+const ZONES=[1,2,3,0,4,5]
 const OLD_MOVE=Vector2(3.6,-6.5)
 const COMPACT=Vector2(-12,-6.5)
 const MOVE=Vector2(-13.6,-10)
@@ -51,6 +53,9 @@ static func move_kitchen(g):
 static func install_kitchen(s):
 	if s.get("rear_kitchen",false): return
 	var moved=s.sites.duplicate()
+	# An untouched front kitchen is set up along the workflow. Dough, oven and
+	# waffles at the wall, cold drinks and grill next to the counter.
+	if moved==SITES: moved=ZONES.map(func(slot): return SITES[slot])
 	for i in moved.size(): moved[i]=rear_site(moved[i])
 	s.sites=moved
 	s.rear_kitchen=true

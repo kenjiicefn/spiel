@@ -1,9 +1,5 @@
 extends RefCounted
-const Craft=preload("res://kern/crafts.gd")
-const Detail=preload("res://produkte/barista.gd")
-const DARK="18383b"
-const WOOD="a76b44"
-const GOLD="dcb570"
+const Fit=preload("res://ausbau/einbau.gd")
 var door=Node3D.new()
 var room=Node3D.new()
 var status
@@ -20,33 +16,14 @@ func build(wing,city):
 	game=weakref(city.get_parent())
 	wing.store.add_child(room)
 	room.add_child(door)
-	var a=Craft.new(room,true)
-	var m=Detail.new(room)
-	for z in [-10.65,-13.75]:
-		a.box(Vector3(6,1.8,z),Vector3(.18,3.6,1.4),"687574")
-	a.box(Vector3(6,3.12,-12.2),Vector3(.18,.96,1.7),"687574")
+	Fit.put(room,"Buero")
 	door.position=Vector3(6,0,-12.2)
-	var d=Craft.new(door,true)
-	d.box(Vector3(0,1.32,0),Vector3(.12,2.64,1.7),DARK)
-	for side in [-1,1]:
-		for i in 12:
-			d.box(Vector3(.065*side,1.3,-.74+.134*i),Vector3(.014,2.48,.117),WOOD)
-		d.rod(Vector3(.125*side,.94,.61),Vector3(.125*side,1.28,.61),.043,GOLD)
-	d.finish()
+	Fit.put(door,"Buerotuer")
 	status=city.signpost("TEAM",5.895,2.96,-12.2,.119,-PI/2)
 	status.reparent(room,false)
 	var floorboards=preload("res://ausbau/kuechentechnik/Buerodielen.scn").instantiate()
 	room.add_child(floorboards)
 	floorboards.position=Vector3(8.5,0,-12.2)
-	a.box(Vector3(8.5,3.58,-12.2),Vector3(5,.18,4.5),"ece6d8")
-	for z in [-10.,-14.4]:
-		a.box(Vector3(8.5,1.8,z),Vector3(5,3.6,.18),"eee1c9")
-	a.box(Vector3(11,1.8,-12.2),Vector3(.18,3.6,4.5),DARK)
-	for i in 15:
-		a.box(Vector3(6.37+i*.21,1.5,-14.29),Vector3(.135,3.,.04),WOOD)
-	m.casing(Vector3(8.05,.81,-13.63),Vector3(2.62,.107,.99),.034,"ce9d71",.35)
-	for x in [6.92,9.18]:
-		a.box(Vector3(x,.41,-13.63),Vector3(.105,.82,.86),DARK)
 	sales.mount(room,3,Vector3(7.62,.87,-13.86))
 	inventory.mount(room,4,Vector3(8.48,.87,-13.86))
 	var keyboard=preload("res://ausbau/blender/buerotastatur.scn").instantiate()
@@ -56,8 +33,6 @@ func build(wing,city):
 	room.add_child(safe)
 	safe.position=Vector3(10.21,0,-13.66)
 	hinge=safe.get_node("Hinge")
-	a.box(Vector3(8.55,3.41,-12.16),Vector3(2.28,.09,.28),"ffefc2",Vector3.ZERO,true)
-	a.finish()
 	wing.light(room,Vector3(8.5,2.84,-12.1))
 
 func refresh(s):

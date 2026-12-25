@@ -15,9 +15,32 @@ func run():
 	s.fruit_menu={22:1}
 	var w=s.winter
 	w.orders[1]=2
+	w.stage[1]=1
+	w.due[1]=s.time+1.4
+	w.lift=[[1,2,w.due[1],1]]
+	salon.refresh(s)
+	var parked=salon.lifts[0].position
+	assert(!salon.trays[0].visible)
+	w.lift.clear()
+	salon.refresh(s)
+	assert(salon.trays[0].visible)
+	assert(salon.lifts[0].position.y>parked.y+.08)
+	assert(salon.lifts[0].position.z<parked.z-.12)
+	assert(salon.trays[0].position.is_equal_approx(salon.lifts[0].position+Vector3.UP*.024))
 	w.stage[1]=2
 	salon.refresh(s)
+	assert(salon.lifts[0].position.is_equal_approx(parked))
 	var tray=salon.trays[0]
+	for i in 2:
+		var cashier=salon.registers[i].model.get_node("LCD")
+		var customer=salon.registers[i].model.get_node("LCDKunde")
+		assert(salon.registers[i].guest.main.text==salon.registers[i].main.text)
+		var a=cashier.global_transform*cashier.get_aabb()
+		var b=customer.global_transform*customer.get_aabb()
+		assert(abs(a.get_center().y-b.get_center().y)<.001)
+		assert(abs(a.size.x-b.size.x)<.001 and abs(a.size.y-b.size.y)<.001)
+		assert(salon.lifts[i].get_child_count()>=3)
+		assert(salon.tills[i].find_child("galerielift",true,false).get_child_count()>=3)
 	assert(salon.registers[0].model.scene_file_path.ends_with("/atelier/2.scn"))
 	assert(salon.registers[0].view!=salon.registers[1].view)
 	assert(salon.registers[0].foot.text=="ABHOLEN")

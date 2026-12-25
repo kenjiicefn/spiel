@@ -32,15 +32,19 @@ for c,name in [('883a2e','SesselRost'),('235c56','SesselMoos')]:
             rod((x,0,z),(x*.99,34,z*.99),29,gold)
     box(0,295,0,788,101,665,wood,34)
     box(0,419,-34,656,178,623,c,75)
-    box(0,738,304,805,813,160,c,72,.124)
+    # Back ends at 960 mm so the desk stays visible from behind.
+    box(0,640,296,805,640,150,c,66,.124)
     for i in range(-2,3):
-        box(i*127,793,203,129,609,129,c,58,.124)
-        rod((i*127,788,141),(i*127,788,133),11,wood)
+        box(i*127,672,200,128,470,112,c,48,.124)
+        rod((i*127,690,143),(i*127,690,136),11,wood)
     for s in [-1,1]:
         box(s*368,509,-9,115,399,693,c,55)
         box(s*368,717,-9,115,39,693,wood,17)
         rod((s*318,439,-315),(s*318,439,218),3,'be9867')
     rod((-302,431,-345),(302,431,-345),3,'be9867')
+    leather=materials[c].node_tree.nodes['Principled BSDF'].inputs
+    leather['Roughness'].default_value=.6
+    leather['Metallic'].default_value=0
     save(name)
 # One repeatable shelf with brass book stops and foil spine lettering.
 box(0,0,0,3640,77,467,wood,7)

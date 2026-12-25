@@ -50,6 +50,7 @@ var reach=0.
 var point=Vector2.ZERO
 var reason=""
 var ring
+var marker
 var source
 var mini
 var grip
@@ -74,8 +75,13 @@ const COUNTER=10011
 const EXPRESS=10019
 const BOARD=10012
 const RACK=10013
+const SALON=10030
+
+static func in_salon(id):
+	return id>=SALON and id<SALON+6
 
 static func model(g,id):
+	if in_salon(id): return g.city.wing.salon.pieces[id-SALON]
 	if id==EXPRESS: return g.city.express_bar
 	if id>=10014: return g.city.pots[id-10014]
 	if id==RACK: return g.city.dry_rack
@@ -93,7 +99,7 @@ static func copy_model(g,id):
 	if id==RACK: copy.position=Vector3(-2.77,0,7.54)
 	elif id==EXPRESS: copy.position=Vector3(-2.4,0,1.)
 	elif id==COUNTER: copy.position=Vector3(.4,0,1.)
-	elif id>=FIX and id!=BOARD:
+	elif id>=FIX and id!=BOARD and !in_salon(id):
 		var pivot_at=copy.get_meta("original")
 		copy.position=Vector3(-pivot_at.x,0,-pivot_at.y)
 	copy.show()
@@ -109,6 +115,8 @@ static func packable(id):
 
 func occupied(s,id):
 	if id<6: return false
+	if in_salon(id):
+		return ("salon%d"%[-2,-1,1,2][id-SALON]) in s.get("sitting",{}).values() if id<SALON+4 else false
 	var table=id-6
 	if id>=COUNTER: return false
 	if id>=FIX: table=id-FIX
@@ -147,20 +155,7 @@ func begin(g,id=-1):
 	grip=Node3D.new()
 	g.cam.add_child(grip)
 	grip.add_child(mini)
-	var hand=preload("res://kern/crafts.gd").new(grip)
-	var glove="413931"
-	hand.shape("tube",Vector3(0,-.004,0),Vector3(.108,.007,.108),"875234")
-	hand.shape("tube",Vector3(0,-.002,0),Vector3(.109,.002,.109),"dea356")
-	hand.ball(Vector3(.008,-.022,.007),Vector3(.079,.033,.074),glove)
-	hand.rod(Vector3(.024,-.027,.007),Vector3(.085,-.106,.054),.064,"234f46")
-	hand.rod(Vector3(.032,-.037,.013),Vector3(.042,-.05,.021),.068,"163631")
-	for k in 4:
-		var z=.031-k*.017
-		var tip=Vector3(-.052+.005*abs(k-1),-.013,z)
-		hand.rod(Vector3(-.009,-.022,z),tip,.015,glove)
-		hand.ball(tip,Vector3.ONE*.015,glove)
-	hand.rod(Vector3(.034,-.02,.024),Vector3(.012,-.007,.056),.022,glove)
-	hand.ball(Vector3(.012,-.007,.056),Vector3(.026,.02,.021),glove)
+	preload("res://ausbau/einbau.gd").put(grip,"Baugriff")
 	for piece in grip.get_children():
 		if piece is GeometryInstance3D: piece.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mini.scale=Vector3.ONE*(.079/HEIGHT[id] if id<6 else .053)
@@ -168,30 +163,16 @@ func begin(g,id=-1):
 	ghost=copy_model(g,id)
 	g.city.add_child(ghost)
 	source.hide()
-	ring=MeshInstance3D.new()
+	ring=Node3D.new()
 	# Draw the validation footprint in local space so it rotates with the ghost.
 	var half=fixed_span(id,0) if id>=FIX else extent_for(g.state.extra[id-10][0] if id>=10 else mini(id,6),0)
-	var mat=StandardMaterial3D.new()
-	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-	ring.material_override=mat
-	ring.position.y=.024
-	var outline=BoxMesh.new()
-	outline.size=Vector3(half.x*2,.008,.021)
-	ring.mesh=outline
-	ring.position.z=half.y
-	for i in 3:
-		var edge=MeshInstance3D.new()
-		edge.material_override=mat
-		edge.mesh=BoxMesh.new()
-		edge.mesh.size=outline.size if i==0 else Vector3(.021,.008,half.y*2)
-		edge.position=Vector3(0,0,-2*half.y) if i==0 else Vector3(half.x*(1 if i==1 else -1),0,-half.y)
-		ring.add_child(edge)
-	var front=MeshInstance3D.new()
-	front.mesh=BoxMesh.new()
-	front.mesh.size=Vector3(.07,.012,.12)
-	front.position.z=-.06
-	front.material_override=mat
-	ring.add_child(front)
+	marker=StandardMaterial3D.new()
+	marker.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	ring.position=Vector3(0,.024,half.y)
+	for bar in [[Vector3.ZERO,Vector3(half.x*2,.008,.021)],[Vector3(0,0,-2*half.y),Vector3(half.x*2,.008,.021)],[Vector3(half.x,0,-half.y),Vector3(.021,.008,half.y*2)],[Vector3(-half.x,0,-half.y),Vector3(.021,.008,half.y*2)],[Vector3(0,0,-.06),Vector3(.07,.012,.12)]]:
+		var edge=preload("res://ausbau/einbau.gd").put(ring,"Leiste",bar[0])
+		edge.scale=bar[1]
+		edge.material_override=marker
 	ghost.add_child(ring)
 	step(g)
 
@@ -244,8 +225,11 @@ func access_free(g,spot):
 
 func validate(g):
 	if occupied(g.state,held): return "Platz belegt"
+	if in_salon(held):
+		if point.x<94. or point.y> -5.: return "Im Lesesalon platzieren"
+		return g.city.wing.salon.placement_error(held-SALON,point,turns,[g.pos]+g.poses.values().map(func(p):return p[0]))
 	if held==RACK:
-		if turns!=0: return "Beschriftung zur Lagertür ausrichten"
+		if turns%2: return "Regal längs stellen, damit beide Gänge frei bleiben"
 		if point.x<2.35 or point.x>3.5 or point.y< -7.76 or point.y> -7.24: return "Im Lager zwischen den Gängen platzieren"
 		if inside(point-g.pos,Vector2(.62,1.94)): return "Einen Schritt zurück"
 		for pose in g.poses.values():
@@ -292,6 +276,11 @@ func validate(g):
 	var type=g.state.extra[held-10][0] if held>=10 and held<FIX else mini(6,held)
 	var small=type<32 and type not in [6,15,16,17,19,20,21,22,26,27,28,29,30,31]
 	var bounds=extent_for(type,turns)
+	var annex=!upstairs and point.y<0 and point.x>6. and g.state.level and g.state.get("rear_kitchen",false)
+	if annex:
+		if point.x+bounds.x>9.75: return "Zugang zur Galerie freihalten"
+		if type not in [7,8,11,15,16,17,18,23,24,25]: return "Hier nur Sitzmöbel, Couchtische, Lampen und Pflanzen"
+		if point.x-bounds.x<6.05 or point.y-bounds.y< -4.58 or point.y+bounds.y>-.36: return "Mehr Platz zur Wand lassen"
 	if point.x-bounds.x< -2.45 and abs(point.y-2.85)<bounds.y+.64: return "Zugang zum Gäste-WC freihalten"
 	var front=Lounge.customer([type,point,turns])
 	if type==14:
@@ -314,7 +303,7 @@ func validate(g):
 		for pose in g.poses.values():
 			if inside(point-pose[0],bounds): return "Jemand steht im Weg"
 		return ""
-	if small:
+	if small and !annex:
 		if !g.host: return Shop.placement_error(g,held,point)
 		return Shop.check(g,held,point)
 	var s=g.state
@@ -322,7 +311,7 @@ func validate(g):
 	if held<10 and s.tables[i]>=0: return "Tisch belegt"
 	var extent=bounds
 	if abs(point.x)<1.17+extent.x: return "Mittelgang freihalten"
-	if point.x-extent.x< -6 or point.x+extent.x>(12 if s.level else 6) or point.y<extent.y-.05 or point.y+extent.y>6:
+	if point.x-extent.x< -6 or point.x+extent.x>(12 if s.level else 6) or (!annex and point.y<extent.y-.05) or point.y+extent.y>6:
 		return "Mehr Platz zur Wand lassen"
 	if inside(point-g.pos,extent): return "Einen Schritt zurück"
 	for pose in g.poses.values():
@@ -439,6 +428,17 @@ func step(g):
 			if score<best and distance>0.:
 				best=score
 				focus=i
+		if g.pos.x>90. and g.pos.y< -5. and g.city.wing.salon.room.visible:
+			var salon=g.city.wing.salon
+			for k in salon.pieces.size():
+				var offset=salon.placements[k][0]-g.pos
+				var half=salon.piece_span(k,salon.placements[k][1])+Vector2.ONE*.055
+				var hit=AABB(Vector3(offset.x-half.x,-1,offset.y-half.y),Vector3(half.x*2.,2.,half.y*2.)).intersects_ray(Vector3.ZERO,Vector3(dir.x,0,dir.y))
+				if hit==null: continue
+				var depth=Vector2(hit.x,hit.z).length()
+				if depth<best:
+					best=depth
+					focus=SALON+k
 		if g.city.has_method("sync_fixed") and g.pos.y< -5. and g.city.dry_rack.visible:
 			var diff=g.city.rack_center-g.pos
 			var rect=Rect2(diff-Vector2(.49,1.74),Vector2(.98,3.48))
@@ -491,7 +491,7 @@ func step(g):
 	var factor=tan(deg_to_rad(g.cam.fov)*.5)/tan(deg_to_rad(69.)*.5)
 	grip.scale=Vector3.ONE*factor
 	grip.position=Vector3(.231*factor,(-.101+.0014*sin(g.tick*2.7))*factor,-.303)
-	ring.material_override.albedo_color=Color("69efb2" if reason=="" else "ff624b")
+	marker.albedo_color=Color("69efb2" if reason=="" else "ff624b")
 
 func submit(g,action):
 	var kind=g.state.extra[held-10][0] if held>=10 and held<FIX else -1
@@ -647,6 +647,12 @@ func sync_extra(g,force=false):
 		if !node.visible: continue
 		node.position=Plan.world(point2)
 		node.rotation.y=entry[2]*PI/2.
+		if type==16 and point2.x>6. and point2.x<10. and point2.y<0.:
+			var centre=point2+Vector2(0,.61).rotated(-node.rotation.y)
+			if Rect2(5.96,-4.65,3.84,4.65).encloses(Rect2(centre-Vector2.ONE*1.52,Vector2.ONE*3.04)):
+				var rug=preload("res://ausbau/blender/wollteppich.scn").instantiate()
+				node.add_child(rug)
+				rug.position.z=.61
 		var bounds=extent_for(type,entry[2])
 		if type==6:
 			bounds=span(entry[2])
@@ -758,6 +764,7 @@ func sell_stored(g,k):
 	g.screens.refresh()
 
 static func fixed_span(id,angle):
+	if in_salon(id): return preload("res://ausbau/salon.gd").piece_span(id-SALON,angle)
 	if id==EXPRESS: return Vector2(1.28,.67)
 	if id>=10014: return Vector2.ONE*.39
 	if id==RACK: return Vector2(.62,1.94)

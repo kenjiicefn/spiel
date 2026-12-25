@@ -44,10 +44,12 @@ func run():
 	b.begin(g,10013)
 	g.yaw=PI/2
 	b.reach=1.5
+	b.turns=2
 	b.place(g)
 	assert(g.city.dry_rack.visible and g.city.rack_center==Vector2(2.5,-7.5))
 	g.save()
 	g.start(false)
 	assert(g.state.fixtures.size()==6 and g.state.fixtures[19][0]==Vector2(3.5,-1.25))
+	assert(g.state.fixtures[13][1]==2)
 	print("UMSTELLEN OK")
 	quit()
