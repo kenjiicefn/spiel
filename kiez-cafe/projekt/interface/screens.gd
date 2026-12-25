@@ -183,6 +183,7 @@ func key():
 		return str([s.money,s.day,s.winter.fit,s.get("fruit_lots",{}),s.get("fruit_losses",[]),s.get("fruit",[]),s.get("fruit_menu",{}),g.can_manage(1),preload("res://spielsystem/winter.gd").capacity(s)])
 	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today,district.live(g)])
 	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[]),s.get("guard_shift",0),s.get("guard_active",false),s.get("guard_log",[])])
+	if g.page=="ereignis" and s.has("event"): return str([s.day,s.event,s.event_log,s.event_next,s.money,g.can_manage(1)])
 	if g.page=="wartung":
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
@@ -260,6 +261,10 @@ func refresh():
 	if name=="stamm" and g.biz.has_method("guest_card"):
 		shell("desk")
 		regulars()
+		return
+	if name=="ereignis" and g.state.has("event"):
+		shell("desk")
+		preload("res://interface/ereignis.gd").page(self)
 		return
 	if name=="karriere":
 		shell("desk")
@@ -698,7 +703,7 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["ereignis","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -742,6 +747,7 @@ func _draw():
 	tag(48, 31, 244, 41, text, PAPER, clampi(int(410.0/maxi(1,text.length())),13,25))
 	tag(48, 75, 324, 33, info, col, 17)
 	if s.open and wait<=0: tag(299, 35, 89, 34, "%d €" % g.offer(), GOLD, 21)
+	preload("res://interface/ereignis.gd").hud(self)
 	var x = size.x - 364
 	draw_style_box(style("233a31f5", 8), Rect2(x, 23, 338, 108))
 	tag(x + 18, 31, 140, 38, "%d €" % s.money, GOLD, 24)
