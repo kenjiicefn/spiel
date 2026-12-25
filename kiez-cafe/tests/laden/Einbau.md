@@ -1,0 +1,10 @@
+# Einbauten des Cafés
+
+Raumhülle, Theken, Vitrine, Tische, Leuchten, Regale, Waschräume, Milchbar, Hinterküche und Kleinteile sind Blender-Modelle (Blender 4.3, Meter). `einbau.py` baut sie mit den Helfern aus `../stadt/bausatz.py`, `einbau_import.gd` legt sie unter `laden/modelle/` ab. Im Verzeichnis `kiez-cafe/projekt` ausführen:
+
+    KIEZ_OUT=/tmp/barista python ../tests/laden/einbau.py [Name ...]
+    KIEZ_OUT=/tmp/barista godot --headless -s ../tests/laden/einbau_import.gd -- Name ...
+
+`laden/einbau.gd` stellt sie auf: `put` für ein Teil, `rows` für viele gleiche, `pane` für Glas. Die Oberfläche steht im Alphawert der Eckpunktfarbe und wird von `sight.gdshader` (Bereich kern) gelesen. Teile der Raumhülle bekommen den Stil des Cafés (Wandfarbe, Tapete, Boden, Lokalstil), Möbel nicht.
+
+`einbau.gd` im Testordner wacht darüber, dass keine Grundform in den Code zurückkehrt. Vergleich (oben vorher, unten nachher): `vorschau/einbau.jpg`.

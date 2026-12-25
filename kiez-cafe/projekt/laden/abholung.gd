@@ -1,11 +1,10 @@
 extends RefCounted
 
 const Desk=preload("res://laden/arbeitsplatz.gd")
+const Fit=preload("res://laden/einbau.gd")
 var mount=Node3D.new()
 var panels=[[],[]]
 var previous=[]
-
-const TRIM="898784"
 
 func build(city):
 	city.add_child(mount)
@@ -23,18 +22,12 @@ func build(city):
 			mount.add_child(screen)
 			screen.position=p
 			if face<0: screen.rotation.y=PI
-			var h=preload("res://kern/crafts.gd").new(screen,true)
-			var glass=MeshInstance3D.new()
-			glass.mesh=QuadMesh.new()
-			glass.mesh.size=Vector2(1.417,.785)
-			glass.position=Vector3(0,.006,.056)
 			var film=ShaderMaterial.new()
 			film.shader=preload("res://laden/fernseher.gdshader")
+			var glass=Fit.put(screen,"Bildflaeche",Vector3(0,.006,.056))
+			glass.scale=Vector3(1.417,.785,1)
 			glass.material_override=film
-			screen.add_child(glass)
-			h.box(Vector3(0,.143,.058),Vector3(1.316,.005,.002),c,Vector3.ZERO,true)
-			h.box(Vector3(0,-.401,.056),Vector3(.089,.006,.002),TRIM)
-			h.ball(Vector3(.666,-.401,.057),Vector3(.011,.005,.004),"79ffbf",true)
+			Fit.put(screen,"Anzeigerahmen%d"%i)
 			var title=Desk.label(screen,["IN ZUBEREITUNG","ABHOLBEREIT"][i],Vector3(0,.266,.06),.099,c)
 			var nums=Desk.label(screen,"",Vector3(0,-.108,.06),.17,"fffafa" if i==0 else c)
 			for label in [title,nums]:
@@ -42,7 +35,6 @@ func build(city):
 				label.double_sided=false
 				label.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			panels[i].append(nums)
-			h.finish()
 
 func show_numbers(enabled,waiting,ready):
 	mount.visible=enabled

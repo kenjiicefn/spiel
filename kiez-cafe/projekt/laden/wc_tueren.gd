@@ -1,4 +1,5 @@
 extends RefCounted
+const Fit=preload("res://laden/einbau.gd")
 
 var centres=[]
 var leaves=[]
@@ -13,27 +14,13 @@ func build(city):
 		city.add_child(frame)
 		frame.position=Vector3(point.x,0,point.y)
 		if outer: frame.rotation.y=-PI/2
-		var rail=preload("res://kern/crafts.gd").new(frame,true)
-		var height=2.49 if outer else 2.08
-		var base=.025 if outer else .12
-		rail.box(Vector3(.33,base+height+.046,0),Vector3(2.28,.08,.134),"3d3731")
-		rail.finish()
+		Fit.put(frame,"Schiene%d"%int(outer))
 		var parts=[]
 		for j in 3:
 			var leaf=Node3D.new()
 			frame.add_child(leaf)
 			parts.append(leaf)
-			var a=preload("res://kern/crafts.gd").new(leaf,true)
-			var width=.52 if outer else .42
-			a.box(Vector3(0,base+height*.5,0),Vector3(width+.018,height,.04),"855239" if outer else "b07a54")
-			for k in 6:
-				a.box(Vector3((k-2.5)*width/6.,base+height*.5,.022),Vector3(.007,height,.006),"6e452e")
-			if j==0:
-				for side in [-1,1]:
-					for y in [.91,1.24]:
-						a.rod(Vector3(-.12,y,0),Vector3(-.12,y,.09*side),.026,"b88449")
-					a.rod(Vector3(-.12,.91,.09*side),Vector3(-.12,1.24,.09*side),.032,"dfb56e")
-			a.finish()
+			Fit.put(leaf,"Tuerblatt%d%d"%[int(outer),int(j==0)])
 		leaves.append(parts)
 		opening.append(1.)
 	animate([true,true,true,true],1.)

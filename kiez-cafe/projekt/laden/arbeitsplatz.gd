@@ -15,26 +15,13 @@ func trophy(parent):
 	parent.add_child(award)
 	award.position=Vector3(-.54,0,.06)
 	award.rotation.y=.27
-	var m=preload("res://produkte/barista.gd").new(award)
-	var a=preload("res://kern/crafts.gd").new(award,true)
-	m.casing(Vector3(0,.026,0),Vector3(.191,.052,.171),.01,"1c272a",.14)
-	m.casing(Vector3(0,.053,0),Vector3(.176,.007,.155),.003,"b38354",.61)
-	m.casing(Vector3(0,.026,.086),Vector3(.158,.033,.004),.001,"865331",.47)
+	var Fit=preload("res://laden/einbau.gd")
+	Fit.put(award,"Pokal")
 	plaque=label(award,"",Vector3(0,.026,.089),.016)
-	var cup=m.turn(Vector3.ZERO,[[0,57],[68,57],[71,61],[68,66],[30,71],[16,85],[11,115],[21,129],[44,136],[60,155],[74,201],[76,219],[73,224],[68,221],[65,200],[52,162],[32,148],[0,143]],METALS[0],.73)
-	cup_finish=cup.material_override
-	m.turn(Vector3.ZERO,[[0,207],[68,207],[68,211],[0,211]],"6b3724")
-	for j in 17:
-		var angle=j*TAU/17
-		a.shape("ball",Vector3(.034*sin(angle),.212,.034*cos(angle)),Vector3(.023,.002,.009),"fff0c8",Vector3(0,angle+.6,0))
-	for side in [-1,1]:
-		var last_point=Vector3(.071*side,.211,0)
-		for j in 14:
-			var t=(j+1)*PI/14.
-			var tip=Vector3(side*(.061+.01*cos(t)+.038*sin(t)),.18+.031*cos(t),0)
-			a.rod(last_point,tip,.01,"daa756")
-			last_point=tip
-	a.finish()
+	cup_finish=StandardMaterial3D.new()
+	cup_finish.metallic=.73
+	cup_finish.roughness=.27
+	Fit.put(award,"Pokalkelch").material_override=cup_finish
 	award.hide()
 
 func refresh_award(s,demo):
