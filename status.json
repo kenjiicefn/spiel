@@ -30,7 +30,7 @@
    "head_sha": "714ffe9949005705d7909e1b91313ae40eb5de15",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T14:33:06Z",
-   "status": "pending",
+   "status": "queued",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +44,7 @@
    "head_sha": "94091dab9be3d6b778757c33a66f1299755bcc4a",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T14:33:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "0d235af0c0a8e8f235a73daefd95610843abd43e",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T14:33:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -172,8 +172,8 @@
    "head_sha": "39be01581997377aab4945f75166bd8bbc1035c1",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T14:30:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -704,29 +704,7 @@
     "expires_at": "2027-01-24T14:08:22Z",
     "created_at": "2026-12-25T14:08:28Z"
    }
-  },
-  {
-   "id": 51797097486,
-   "run_number": 1091,
-   "head_branch": "team/stadt",
-   "head_sha": "5b8a36a3d00eb0e00f23725e0a0c0edd5c0a4e3d",
-   "display_title": "Marktkassen neben der Bedienung, neue Theke aus Blender",
-   "created_at": "2026-12-25T14:07:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.686",
-   "combined": true,
-   "file": {
-    "id": 17853516189,
-    "size_in_bytes": 104290085,
-    "expires_at": "2027-01-24T14:08:17Z",
-    "created_at": "2026-12-25T14:08:23Z"
-   }
   }
  ],
- "at": 1798209197734
+ "at": 1798209211122
 }
