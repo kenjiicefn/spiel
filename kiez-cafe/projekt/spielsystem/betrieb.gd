@@ -384,7 +384,7 @@ func abandon(g,s,incident=false):
 	var station=g.Lounge.active(s)
 	if !station.is_empty(): g.Lounge.archive(g,0,"Storniert")
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
-	s.visits[M.customer(s)]=[s.time,-1,s.requested,[Vector2.ZERO,0.],origin]
+	s.visits[M.customer(s)]=[s.time,-1,s.requested,[Vector2.ZERO,0.],origin,true]
 	s.ad_visit=false
 	District.leave(s)
 	s.lost+=1
