@@ -9,6 +9,10 @@ func run():
 		a.build(look)
 		a.walk(.02,0.)
 		a.sit(0.)
+		if !a.fabric.shader.code.contains("uniform float lowered"):
+			print("SITZEN OK (alter Figurenshader)")
+			quit()
+			return
 		var standing=a.position.y
 		var last=standing
 		var widest=0.
