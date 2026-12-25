@@ -27,13 +27,83 @@
  ],
  "runs": [
   {
+   "id": 51837578293,
+   "run_number": 1247,
+   "head_branch": "team/interface",
+   "head_sha": "f70c8c849a9b34a0f5514831251964eb38dc29e5",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T19:37:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51837576418,
+   "run_number": 1246,
+   "head_branch": "team/produkte",
+   "head_sha": "696c14ffbacbbbcc8ca2b6f938e5ab52811e7701",
+   "display_title": "Test für die Flächenrichtung der Modelle",
+   "created_at": "2026-12-25T19:37:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51837576302,
+   "run_number": 1245,
+   "head_branch": "team/spielsystem",
+   "head_sha": "891e82fa82391d355de2cf24dc23f7f2d8143e84",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-25T19:37:16Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51837573398,
+   "run_number": 1244,
+   "head_branch": "team/interface",
+   "head_sha": "f70c8c849a9b34a0f5514831251964eb38dc29e5",
+   "display_title": "Test für die Flächenrichtung der Modelle",
+   "created_at": "2026-12-25T19:37:15Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51837569405,
+   "run_number": 1243,
+   "head_branch": "team/npc",
+   "head_sha": "6460740b91e8a7d0a36efcdb907b51d5976f5fdc",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T19:37:13Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51837568887,
    "run_number": 1242,
    "head_branch": "team/spielsystem",
    "head_sha": "891e82fa82391d355de2cf24dc23f7f2d8143e84",
    "display_title": "Test für die Flächenrichtung der Modelle",
    "created_at": "2026-12-25T19:37:12Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +117,7 @@
    "head_sha": "b23944933dd2eeb25397ec1933936b86d64ae5f1",
    "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
    "created_at": "2026-12-25T19:37:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +131,7 @@
    "head_sha": "6460740b91e8a7d0a36efcdb907b51d5976f5fdc",
    "display_title": "Test für die Flächenrichtung der Modelle",
    "created_at": "2026-12-25T19:37:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +145,7 @@
    "head_sha": "b23944933dd2eeb25397ec1933936b86d64ae5f1",
    "display_title": "Raummodelle mit richtig gedrehten Kanten neu gebaut",
    "created_at": "2026-12-25T19:37:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -89,7 +159,7 @@
    "head_sha": "70787b30ae26c8cbcb01e06c94d2a8804d7c0471",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T19:37:07Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -613,29 +683,7 @@
     "expires_at": "2027-01-24T17:46:08Z",
     "created_at": "2026-12-25T17:46:14Z"
    }
-  },
-  {
-   "id": 51823590698,
-   "run_number": 1217,
-   "head_branch": "team/stadt",
-   "head_sha": "d0cac8ca878263fde2fdd026076cff4028567bd3",
-   "display_title": "Marktstände, Sitzgruppen und Hofrückwände, matte Baumkronen, farbige …",
-   "created_at": "2026-12-25T17:41:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.812",
-   "combined": true,
-   "file": {
-    "id": 17863347949,
-    "size_in_bytes": 127983301,
-    "expires_at": "2027-01-24T17:43:19Z",
-    "created_at": "2026-12-25T17:43:26Z"
-   }
   }
  ],
- "at": 1798227435397
+ "at": 1798227450094
 }
