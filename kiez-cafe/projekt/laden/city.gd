@@ -399,7 +399,7 @@ func business(s, b, w, food, order_name, total):
 	# String lights go dark while the announced power cut lasts.
 	var event=s.get("event",{})
 	var dark=event.get("id",-1)==0 and event.get("stage",0)==1 and event.get("choice",-1)!=0
-	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open, dark, s.get("wall",0), s.get("floor",0)]
+	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open, dark, s.get("wall",0), s.get("floor",0), s.get("logo",0)]
 	if look != last_look:
 		last_look = look
 		var paint=Vector3(-1,-1,-1)
@@ -425,12 +425,29 @@ func business(s, b, w, food, order_name, total):
 		entrance.pixel_size = (0.138 if s.open else 0.093) / 84.0
 		bulbs.visible = s.strings and !dark
 		exterior_title.text = s.brand.to_upper()
+		show_emblem(s.get("logo",0))
 	desk.refresh(s,get_parent().shot)
 	display.update(s,food)
 	display.update_case(self,s,b,food)
 	board.update(s,b,food)
 	board.progress(s)
 	refresh_tills(s,b,w,food,order_name,total)
+
+# Medallion left of the shop name, motif chosen on the style page.
+var emblem
+func show_emblem(id):
+	if id<=0:
+		if emblem: emblem.hide()
+		return
+	if !emblem:
+		emblem=preload("res://laden/blender/Zeichen.scn").instantiate()
+		add_child(emblem)
+	emblem.show()
+	for part in emblem.find_children("*","MeshInstance3D",true,false):
+		part.visible=part.name=="Scheibe" or part.name==["Tasse","Bohne","Croissant","Blatt","Stern","Herz"][id-1]
+	# Measured with the font, the label bounds lag one frame behind a new name.
+	var width=exterior_title.font.get_string_size(exterior_title.text,HORIZONTAL_ALIGNMENT_LEFT,-1,exterior_title.font_size).x*exterior_title.pixel_size
+	emblem.position=Vector3(exterior_title.position.x-width*.5-.46,4.32,6.2)
 
 func refresh_tills(s,b,w,food,order_name,total):
 	var brand=s.brand.to_upper()
