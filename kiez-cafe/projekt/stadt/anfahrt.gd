@@ -21,6 +21,7 @@ var sound=AudioStreamPlayer3D.new()
 
 static func label(n,text,p,size):
 	var l=Label3D.new()
+	l.double_sided=false
 	n.add_child(l)
 	l.font=preload("res://fonts/nunito.ttf")
 	l.font_size=64
