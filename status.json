@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 51839590273,
+   "run_number": 1256,
+   "head_branch": "team/kern",
+   "head_sha": "fc667c829450d93f445cdc21482e4ef1a90ff107",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T19:54:40Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51839585525,
+   "run_number": 1255,
+   "head_branch": "team/kern",
+   "head_sha": "fc667c829450d93f445cdc21482e4ef1a90ff107",
+   "display_title": "Kern läuft wieder mit dem gemeinsamen Ladenstand",
+   "created_at": "2026-12-25T19:54:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51839006170,
    "run_number": 1254,
    "head_branch": "team/produkte",
@@ -735,95 +763,7 @@
     "expires_at": "2027-01-24T19:29:02Z",
     "created_at": "2026-12-25T19:29:09Z"
    }
-  },
-  {
-   "id": 51836436129,
-   "run_number": 1230,
-   "head_branch": "team/npc",
-   "head_sha": "7fd6367412196cb282aabeda1832f412ab8ae800",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T19:27:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.825",
-   "combined": true,
-   "file": {
-    "id": 17868805433,
-    "size_in_bytes": 145875703,
-    "expires_at": "2027-01-24T19:29:06Z",
-    "created_at": "2026-12-25T19:29:12Z"
-   }
-  },
-  {
-   "id": 51836436129,
-   "run_number": 1230,
-   "head_branch": "team/npc",
-   "head_sha": "7fd6367412196cb282aabeda1832f412ab8ae800",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T19:27:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.825",
-   "combined": false,
-   "file": {
-    "id": 17868526298,
-    "size_in_bytes": 106265847,
-    "expires_at": "2027-01-24T19:28:24Z",
-    "created_at": "2026-12-25T19:28:28Z"
-   }
-  },
-  {
-   "id": 51836431247,
-   "run_number": 1229,
-   "head_branch": "team/laden",
-   "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T19:27:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.824",
-   "combined": true,
-   "file": {
-    "id": 17867933165,
-    "size_in_bytes": 145875696,
-    "expires_at": "2027-01-24T19:28:56Z",
-    "created_at": "2026-12-25T19:29:04Z"
-   }
-  },
-  {
-   "id": 51836431247,
-   "run_number": 1229,
-   "head_branch": "team/laden",
-   "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T19:27:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.824",
-   "combined": false,
-   "file": {
-    "id": 17868675148,
-    "size_in_bytes": 107819365,
-    "expires_at": "2027-01-24T19:28:21Z",
-    "created_at": "2026-12-25T19:28:25Z"
-   }
   }
  ],
- "at": 1798228291197
+ "at": 1798228492090
 }
