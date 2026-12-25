@@ -242,6 +242,20 @@ static func along(line,distance):
 		distance-=side.length()
 	return [line.back(),0.]
 
+# Took the order away and still walks home with it. Guests who gave up
+# waiting carry a marker in their visit and leave with empty hands.
+func homeward(s,i):
+	var visit=s.visits[i]
+	if visit.is_empty() or visit[1]>=0 or visit.size()>5: return false
+	var since=s.time-visit[0]-6.
+	if since< -6.: return false
+	if since<0.: return true
+	if !s.get("travel",{}).get(i,[]).is_empty(): return since<40.
+	if s.get("coming",{}).has(i) and s.minute<1200.:
+		var back=outside(s,i)
+		if back.size()==4 and back[0].x<17. and back[0].x>= -2.2-since*1.4: return false
+	return since*1.4<68.
+
 # On the way to the waiting spot, or already standing there.
 func outside(s,i):
 	var trip=s.get("travel",{}).get(i,[])

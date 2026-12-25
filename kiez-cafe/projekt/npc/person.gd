@@ -223,13 +223,37 @@ func outdoors():
 	return position.y<1. and (position.z>6.35 or position.x>12.3)
 
 var takeaway
+# Drinks and ice cream leave in a paper cup, everything else in a bag.
+const TOGO=[preload("res://npc/blender/MitnehmBecher.scn"),preload("res://npc/blender/MitnehmTuete.scn")]
+const CUPS=[0,1,12,13,16,17]
+var togo
+var togo_kind=-1
+func carry_home(item,elapsed):
+	var kind=0 if item in CUPS else 1
+	if togo_kind!=kind:
+		if togo: togo.queue_free()
+		togo=TOGO[kind].instantiate()
+		togo_kind=kind
+		get_child(0).add_child(togo)
+	var taken=smoothstep(.12,.6,elapsed)
+	togo.visible=elapsed>=.16
+	var sway=sin(phase)*motion
+	var rest=resting_palm()
+	var palm=Vector3(.19,1.02+.01*sway,.33) if kind==0 else Vector3(rest.x+.02,rest.y+.03,rest.z+.03+.05*sway)
+	palm=Vector3(.17,1.12,.43).lerp(palm,taken)
+	togo.position=palm+(Vector3(-.012,-.055,.052) if kind==0 else Vector3(0,.004,.03))
+	togo.rotation=Vector3(-.12*sway,0,0) if kind==1 else Vector3.ZERO
+	fabric.set_shader_parameter("grip_tool",true)
+	pose_hand(Vector4(palm.x,palm.y,palm.z,smoothstep(0.,.24,elapsed)))
 func interact(s,i,guests):
 	fabric.set_shader_parameter("grip_tool",false)
 	fabric.set_shader_parameter("pointing",0.)
 	if bite: bite.hide()
 	if takeaway: takeaway.hide()
+	if togo: togo.hide()
 	pose_hand(Vector4.ZERO)
-	var carrying=!s.visits[i].is_empty() and s.time-s.visits[i][0]>=0. and s.time-s.visits[i][0]<(9. if s.visits[i][1]>=0 else 6.)
+	var home=guests.homeward(s,i)
+	var carrying=home or (!s.visits[i].is_empty() and s.visits[i][1]>=0 and s.time-s.visits[i][0]>=0. and s.time-s.visits[i][0]<9.)
 	if shelter(s,outdoors() and seated<.01 and !carrying,walk_step): return
 	var incident=s.get("table_incident",[])
 	var guest=s.visits[i]
@@ -268,7 +292,11 @@ func interact(s,i,guests):
 	var head=guests.CLIMB if visit.size()>3 and visit[3][0].x>90. else 0.
 	# From an order terminal it is a few steps to the counter first.
 	if head>0. and visit.size()>4 and visit[4]!=Vector2.ZERO: head-=2.6
-	if elapsed>=-head and elapsed<(9. if visit[1]>=0 else 6.):
+	if home:
+		carry_home(visit[2],elapsed)
+		return
+	if visit[1]<0: return
+	if elapsed>=-head and elapsed<9.:
 		if !takeaway or takeaway.get_meta("dish")!=visit[2]:
 			if takeaway: takeaway.queue_free()
 			takeaway=guests.designs[visit[2]].duplicate(0)
@@ -278,8 +306,7 @@ func interact(s,i,guests):
 		var taken=smoothstep(.12,.55,elapsed+head)
 		takeaway.visible=elapsed+head>=.16
 		var grip=Vector3(.17,1.13,.47).lerp(Vector3(.194,.997+.012*sin(phase),.397),taken)
-		if visit[1]>=0:
-			grip=grip.lerp(to_local(guests.dishes[visit[1]].global_position),smoothstep(8.48,9.,elapsed))
+		grip=grip.lerp(to_local(guests.dishes[visit[1]].global_position),smoothstep(8.48,9.,elapsed))
 		takeaway.position=grip
 		pose_hand(Vector4(grip.x,grip.y-.025,grip.z-.046,smoothstep(0.,.24,elapsed+head)))
 		return
