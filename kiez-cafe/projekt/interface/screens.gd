@@ -190,7 +190,7 @@ func key():
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
 		return str([s.day,s.minute>=1200,s.money,s.roster,s.duty,s.crew,s.care,s.sick,s.leave_until,s.contracts,s.strain,s.stars,s.morale])
-	return str([s.get("wall",0),s.get("floor",0),s.get("fruit",[]),s.get("fruit_menu",{}),s.get("fixtures",{}),s.get("cctv",[]),s.get("extra",[]),s.get("vault",0),s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.get("logo",0),s.get("wall",0),s.get("floor",0),s.get("fruit",[]),s.get("fruit_menu",{}),s.get("fixtures",{}),s.get("cctv",[]),s.get("extra",[]),s.get("vault",0),s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var district=preload("res://interface/kiez.gd").new()
 var recipe_page=0
 func turn_recipes():
@@ -817,7 +817,8 @@ func decor():
 	entry.add_theme_color_override("caret_color", Color(INK))
 	entry.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	entry.text_submitted.connect(g.rename_shop)
-	place(entry, 118, 271, 506, 55)
+	place(entry, 118, 271, 423 if s.has("logo") else 506, 55)
+	if s.has("logo"): emblems(s)
 	btn("Name ändern" if g.can_manage(4) else "Baurecht fehlt", 647, 271, 216, 55, func(): g.rename_shop(entry.text), GREEN, 18, !g.can_manage(4))
 	btn("Tageslicht" if s.evening else "Abendlicht", 893, 271, 194, 55, g.send.bind(44), INK)
 	btn("Lichter montiert" if s.strings else "Lichter  ·  24 €", 1106, 271, 215, 55, g.send.bind(45), GOLD, 18, s.strings or s.money < 24)
@@ -839,6 +840,22 @@ func decor():
 	var style_rules=g.biz.M.get_script_constant_map().Style
 	swatches("Wandfarbe",style_rules.WALLS,s.wall,style_rules.ORDER,style_rules.WALL_PRICE,476,palette[s.theme][0])
 	swatches("Boden",style_rules.FLOORS,s.floor,style_rules.ORDER+10,style_rules.FLOOR_PRICE,604,"")
+
+# Emblem next to the name on the shop front, click steps through the motifs.
+func emblems(s):
+	var rules=g.biz.M.get_script_constant_map().Style
+	var next=(s.logo+1)%rules.LOGOS.size()
+	var b=btn("" if s.logo else "Logo",553,271,71,55,g.send.bind(rules.ORDER+20+next),GOLD if !s.logo else INK,16,!g.can_manage(4))
+	b.tooltip_text="Logo über dem Eingang   ·   "+rules.LOGOS[s.logo]
+	if s.logo and ResourceLoader.exists("res://laden/blender/zeichen.res"):
+		var icon=TextureRect.new()
+		var cut=AtlasTexture.new()
+		cut.atlas=load("res://laden/blender/zeichen.res")
+		cut.region=Rect2(96*(s.logo-1),0,96,96)
+		icon.texture=cut
+		icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		place(icon,564,274,49,49)
 
 # One row of materials. The current one is marked, others show their price.
 func swatches(title,entries,current,first,price,y,own):
