@@ -3,6 +3,10 @@ var phase = 0.0
 var fabric = ShaderMaterial.new()
 var motion = 0.0
 var seated = 0.0
+var lowered=0.
+var lean=0.
+# Idle hands lie on the table, or on the lap in armchairs without one.
+var on_lap=false
 var eyebrows=[]
 var face_parts={}
 var gaze=0.
@@ -80,12 +84,14 @@ var previous_reaction=-1.
 # Never accumulate animation offsets if a route only updates X and Z.
 func height_pose(bounce):
 	if position.y!=last_height: ground_height=position.y
-	position.y=ground_height-seated*(.855*scale.y-.562)+bounce
+	position.y=ground_height-lowered*(.855*scale.y-.562)+bounce
 	if shadow and shadow_height==INF: shadow_height=shadow.position.y
 	if shadow: shadow.position.y=shadow_height+maxf(0.,-bounce)/scale.y
 	last_height=position.y
 
+var walk_step=0.
 func walk(dt, speed):
+	walk_step=dt
 	var ground=Vector2(position.x,position.z)
 	var distance=ground.distance_to(previous_ground)
 	var reset=!previous_ground.is_finite() or distance>maxf(.95,dt*9.)
@@ -139,12 +145,30 @@ func walk(dt, speed):
 	rotation.z=.013*stride.y
 	rotation.x=-.018*motion
 
+var bending=null
+func idle_palm():
+	if !bending:
+		var palm=resting_palm()
+		return palm+Vector3(0,.53,.86)*maxf(0.,1.26-palm.y)
+	var h=.05 if small() else 0.
+	return Vector3(.125,.965-h,.27) if on_lap else Vector3(.17,1.085,.375)
+
 func sit(amount):
 	# Ease hips, arms and knees together at both ends of a seating transition.
 	amount=smoothstep(0.,1.,amount)
 	if seated != amount:
 		seated = amount
 		fabric.set_shader_parameter("seated", seated)
+		if bending==null: bending=fabric.shader!=null and fabric.shader.code.contains("uniform float lowered")
+		if bending:
+			# Weight moves forward over the feet before the pelvis goes down.
+			lowered=smoothstep(.22,1.,seated)
+			lean=.34*sin(PI*seated)
+			fabric.set_shader_parameter("lowered",lowered)
+			fabric.set_shader_parameter("lean",lean)
+			fabric.set_shader_parameter("rest_hand",idle_palm())
+			rotation.x=lean
+		else: lowered=seated
 		shadow.visible = seated < 0.1
 	height_pose(0.)
 
@@ -163,6 +187,41 @@ const BITES=[
 	preload("res://npc/blender/mokkaeis.scn")
 ]
 const BITE_FOR={2:1,3:2,4:3,5:3,6:4,7:3,9:2,10:5,11:5,12:6,13:7,18:2,19:2}
+# Guests open an umbrella under open sky and fold it away at the door.
+const SHADES=["31594e","a5442f","2f4a63","d0a24c","6d3f55"]
+var umbrella
+var raised=0.
+func shelter(s,open_air,dt):
+	var raining=s.get("weather",0)==2 and floori((s.get("day",1)-1)/7.)%4!=3
+	raised=move_toward(raised,1. if raining and open_air else 0.,dt*2.4)
+	if raised<=0.:
+		if umbrella: umbrella.hide()
+		return false
+	if umbrella==null:
+		umbrella=preload("res://npc/blender/Schirm.scn").instantiate()
+		get_child(0).add_child(umbrella)
+		for part in umbrella.find_children("*","MeshInstance3D",true,false):
+			for k in part.mesh.get_surface_count():
+				var mat=part.mesh.surface_get_material(k)
+				if mat.metallic>.5 or absf(mat.albedo_color.s)>.02 or mat.albedo_color.v<.4: continue
+				var cloth=mat.duplicate()
+				cloth.albedo_color=Color(SHADES[posmod(get_index(),SHADES.size())])
+				cloth.roughness=.5
+				cloth.cull_mode=BaseMaterial3D.CULL_BACK
+				part.set_surface_override_material(k,cloth)
+	umbrella.show()
+	var grip=Vector3(.2,1.2 if !small() else 1.09,.27)
+	umbrella.position=grip
+	umbrella.rotation=Vector3(-.09,0,.1)
+	var open=smoothstep(.25,1.,raised)
+	umbrella.scale=Vector3(lerpf(.12,1.,open),1.,lerpf(.12,1.,open))
+	fabric.set_shader_parameter("grip_tool",true)
+	pose_hand(Vector4(grip.x,grip.y-.02,grip.z-.045,smoothstep(0.,.4,raised)))
+	return true
+
+func outdoors():
+	return position.y<1. and (position.z>6.35 or position.x>12.3)
+
 var takeaway
 func interact(s,i,guests):
 	fabric.set_shader_parameter("grip_tool",false)
@@ -170,6 +229,8 @@ func interact(s,i,guests):
 	if bite: bite.hide()
 	if takeaway: takeaway.hide()
 	pose_hand(Vector4.ZERO)
+	var carrying=!s.visits[i].is_empty() and s.time-s.visits[i][0]>=0. and s.time-s.visits[i][0]<(9. if s.visits[i][1]>=0 else 6.)
+	if shelter(s,outdoors() and seated<.01 and !carrying,walk_step): return
 	var incident=s.get("table_incident",[])
 	var guest=s.visits[i]
 	var reaction=0.
@@ -337,8 +398,7 @@ func pose_hand(target):
 	var amount=clampf(target.w,0.,1.)
 	if amount<1.:
 		var rest=resting_palm()
-		var drop=seated*maxf(0.,1.26-rest.y)
-		rest+=Vector3(0,.53*drop,.86*drop)-shoulder
+		rest=rest.lerp(idle_palm(),seated)-shoulder
 		delta=rest.slerp(delta,amount) if delta.length_squared()>.0001 else rest
 	var palm=shoulder+delta
 	fabric.set_shader_parameter("reach",Vector4(palm.x,palm.y,palm.z,smoothstep(0.,.2,amount)))

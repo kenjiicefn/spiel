@@ -326,7 +326,7 @@ func pose(s, i, clock):
 				var entry = on_path(approach,glide(age,duration,false,true))
 				return [entry[0], entry[1], 1.0, 0.0]
 			if age < 21.0:
-				return [chair(j), angles[j], 0.0, clampf(minf(age - duration, 21.0 - age) * 2.8, 0.0, 1.0)]
+				return [chair(j), angles[j], 0.0, clampf(minf((age-duration)*2.,(21.-age)*1.7), 0.0, 1.0)]
 			path.reverse()
 			if j < 8 or j>=11:
 				path.pop_back()
