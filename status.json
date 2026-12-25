@@ -61,12 +61,20 @@
    "head_sha": "56bc1f5a05b8403916eeeffbbc9d0104d01d4cc2",
    "display_title": "Lieferwagen mit Touren, Filiale Westend, Sitzkomfort und Vielfalt als…",
    "created_at": "2026-12-25T21:22:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.874",
+   "combined": true,
+   "file": {
+    "id": 17872643685,
+    "size_in_bytes": 150679164,
+    "expires_at": "2027-01-24T21:24:15Z",
+    "created_at": "2026-12-25T21:24:23Z"
+   }
   },
   {
    "id": 51849953641,
@@ -89,12 +97,20 @@
    "head_sha": "6a05abbf1d948cf613c6951e895910d4313b690f",
    "display_title": "Sichtweiten und Schatten nach Modellgröße, Test für sechs alte Spiels…",
    "created_at": "2026-12-25T21:22:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.872",
+   "combined": true,
+   "file": {
+    "id": 17873960613,
+    "size_in_bytes": 154341193,
+    "expires_at": "2027-01-24T21:24:16Z",
+    "created_at": "2026-12-25T21:24:23Z"
+   }
   },
   {
    "id": 51845348831,
@@ -627,5 +643,5 @@
    }
   }
  ],
- "at": 1798233811104
+ "at": 1798233877866
 }
