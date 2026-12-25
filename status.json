@@ -30,7 +30,7 @@
    "head_sha": "c1f013cd41ab528434b5677ac0a2f626b44622ca",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T14:59:37Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +44,7 @@
    "head_sha": "3cf1c672ba29e9fb4441fd6faf8c379a979a7b05",
    "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
    "created_at": "2026-12-25T14:59:36Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "76e8024187117f39b87a242f6c2c972dba1c36e6",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T14:59:35Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -100,7 +100,7 @@
    "head_sha": "76e8024187117f39b87a242f6c2c972dba1c36e6",
    "display_title": "Ausbautest an das ruhige Treppentempo angepasst",
    "created_at": "2026-12-25T14:59:33Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -312,8 +312,8 @@
    "head_sha": "9f28fe67106a94a57bf07828129042484e7a4079",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T14:49:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -670,5 +670,5 @@
    "common": false
   }
  ],
- "at": 1798210786106
+ "at": 1798210799250
 }
