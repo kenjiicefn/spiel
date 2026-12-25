@@ -61,8 +61,8 @@
    "head_sha": "008ba370592568cfe69925488305666d8b061d05",
    "display_title": "Merge pull request #295 from kenjiicefn/team/npc",
    "created_at": "2026-12-25T21:42:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -89,8 +89,8 @@
    "head_sha": "94ba8dee27b93b62f5127adfeb24cc61d3007f74",
    "display_title": "Merge pull request #293 from kenjiicefn/team/kern",
    "created_at": "2026-12-25T21:42:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -719,5 +719,5 @@
    }
   }
  ],
- "at": 1798235021035
+ "at": 1798235059051
 }
