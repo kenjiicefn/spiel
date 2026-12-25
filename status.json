@@ -24,6 +24,90 @@
  ],
  "runs": [
   {
+   "id": 51799948477,
+   "run_number": 1114,
+   "head_branch": "team/kern",
+   "head_sha": "dad0a7762ef8d293ca7e322c56f7d1c1cd9ef2d2",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T14:30:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51799945601,
+   "run_number": 1113,
+   "head_branch": "team/npc",
+   "head_sha": "7405a1ed77e40ee394856bb7c488312db752d21a",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T14:30:13Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51799944728,
+   "run_number": 1112,
+   "head_branch": "team/spielsystem",
+   "head_sha": "39be01581997377aab4945f75166bd8bbc1035c1",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-25T14:30:13Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51799939273,
+   "run_number": 1111,
+   "head_branch": "team/kern",
+   "head_sha": "dad0a7762ef8d293ca7e322c56f7d1c1cd9ef2d2",
+   "display_title": "Passanten als eigene Figuren, Gäste ohne Sprünge zwischen zwei Wegen",
+   "created_at": "2026-12-25T14:30:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51799939120,
+   "run_number": 1110,
+   "head_branch": "team/npc",
+   "head_sha": "7405a1ed77e40ee394856bb7c488312db752d21a",
+   "display_title": "Durchgehende An- und Rückwege, gleichmäßiges Tempo zur Galerie, Anrei…",
+   "created_at": "2026-12-25T14:30:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51799938916,
+   "run_number": 1109,
+   "head_branch": "team/spielsystem",
+   "head_sha": "39be01581997377aab4945f75166bd8bbc1035c1",
+   "display_title": "Gäste brechen rechtzeitig an der Seitenstraße oder am Straßenende auf",
+   "created_at": "2026-12-25T14:30:10Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51798350993,
    "run_number": 1108,
    "head_branch": "team/laden",
@@ -96,8 +180,8 @@
    "head_sha": "bd599df8e3b931cd1db3a6513894d46e746e3c66",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T14:17:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -264,8 +348,8 @@
    "head_sha": "775fb9725cf017d4c747852f9ee24857437e35eb",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T14:16:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -592,219 +676,7 @@
     "expires_at": "2027-01-24T14:05:19Z",
     "created_at": "2026-12-25T14:05:25Z"
    }
-  },
-  {
-   "id": 51796715497,
-   "run_number": 1087,
-   "head_branch": "team/ausbau",
-   "head_sha": "55db251212d839f57d3ccfb1967e6de155747c9f",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-25T14:04:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.682",
-   "combined": true,
-   "file": {
-    "id": 17853156505,
-    "size_in_bytes": 103710553,
-    "expires_at": "2027-01-24T14:05:31Z",
-    "created_at": "2026-12-25T14:05:37Z"
-   }
-  },
-  {
-   "id": 51796715497,
-   "run_number": 1087,
-   "head_branch": "team/ausbau",
-   "head_sha": "55db251212d839f57d3ccfb1967e6de155747c9f",
-   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
-   "created_at": "2026-12-25T14:04:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.682",
-   "combined": false,
-   "file": {
-    "id": 17852119607,
-    "size_in_bytes": 104683987,
-    "expires_at": "2027-01-24T14:04:53Z",
-    "created_at": "2026-12-25T14:04:59Z"
-   }
-  },
-  {
-   "id": 51796708165,
-   "run_number": 1086,
-   "head_branch": "team/ausbau",
-   "head_sha": "55db251212d839f57d3ccfb1967e6de155747c9f",
-   "display_title": "Galeriekassen mit einem Gerät je Theke",
-   "created_at": "2026-12-25T14:03:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.681",
-   "combined": true,
-   "file": {
-    "id": 17853416092,
-    "size_in_bytes": 103710553,
-    "expires_at": "2027-01-24T14:05:14Z",
-    "created_at": "2026-12-25T14:05:20Z"
-   }
-  },
-  {
-   "id": 51796697677,
-   "run_number": 1085,
-   "head_branch": "team/laden",
-   "head_sha": "3e490e9223a1abaaf440ac61aceaf6f975cc323f",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T14:03:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.680",
-   "combined": true,
-   "file": {
-    "id": 17853177432,
-    "size_in_bytes": 103710556,
-    "expires_at": "2027-01-24T14:05:07Z",
-    "created_at": "2026-12-25T14:05:13Z"
-   }
-  },
-  {
-   "id": 51796697677,
-   "run_number": 1085,
-   "head_branch": "team/laden",
-   "head_sha": "3e490e9223a1abaaf440ac61aceaf6f975cc323f",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T14:03:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.680",
-   "combined": false,
-   "file": {
-    "id": 17852108520,
-    "size_in_bytes": 103454082,
-    "expires_at": "2027-01-24T14:04:38Z",
-    "created_at": "2026-12-25T14:04:43Z"
-   }
-  },
-  {
-   "id": 51796692254,
-   "run_number": 1084,
-   "head_branch": "team/laden",
-   "head_sha": "3e490e9223a1abaaf440ac61aceaf6f975cc323f",
-   "display_title": "Zweiseitige Kasse aus Blender ersetzt gestaffelte Monitore",
-   "created_at": "2026-12-25T14:03:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.679",
-   "combined": true,
-   "file": {
-    "id": 17851554998,
-    "size_in_bytes": 103710554,
-    "expires_at": "2027-01-24T14:05:10Z",
-    "created_at": "2026-12-25T14:05:16Z"
-   }
-  },
-  {
-   "id": 51796681709,
-   "run_number": 1083,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8da4b9ed4fbe7f39c7915ae70df492cbf215c3ae",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T14:03:46Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51796677198,
-   "run_number": 1082,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8da4b9ed4fbe7f39c7915ae70df492cbf215c3ae",
-   "display_title": "Bestellterminal mit mittigem Fuß, Gast steht näher",
-   "created_at": "2026-12-25T14:03:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.677",
-   "combined": true,
-   "file": {
-    "id": 17852958013,
-    "size_in_bytes": 103764362,
-    "expires_at": "2027-01-24T14:04:50Z",
-    "created_at": "2026-12-25T14:04:55Z"
-   }
-  },
-  {
-   "id": 51796668072,
-   "run_number": 1081,
-   "head_branch": "team/npc",
-   "head_sha": "df44123f060adbd56c1b4eccbf576b444dc9d224",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T14:03:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.676",
-   "combined": true,
-   "file": {
-    "id": 17852128435,
-    "size_in_bytes": 104883125,
-    "expires_at": "2027-01-24T14:04:50Z",
-    "created_at": "2026-12-25T14:04:56Z"
-   }
-  },
-  {
-   "id": 51796668072,
-   "run_number": 1081,
-   "head_branch": "team/npc",
-   "head_sha": "df44123f060adbd56c1b4eccbf576b444dc9d224",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T14:03:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.676",
-   "combined": false,
-   "file": {
-    "id": 17853031509,
-    "size_in_bytes": 104434318,
-    "expires_at": "2027-01-24T14:04:28Z",
-    "created_at": "2026-12-25T14:04:33Z"
-   }
   }
  ],
- "at": 1798208336308
+ "at": 1798209038006
 }
