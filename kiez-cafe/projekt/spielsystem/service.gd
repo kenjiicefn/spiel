@@ -59,11 +59,12 @@ static func complete(s,i):
 static func batch(b,s,i,count):
 	if i not in [0,1] or count<1 or count>3: return "Ein bis drei Tassen je Brühvorgang"
 	if s.jobs[i]>0: return "Maschine belegt"
-	for ingredient in b.RECIPE[i]:
-		if s.pantry[ingredient]<count: return "Zu wenig "+b.ING[ingredient]
+	var parts=Management.Recipe.parts(s,i,b.RECIPE[i])
+	for ingredient in parts:
+		if s.pantry[ingredient]<count*parts.count(ingredient): return "Zu wenig "+b.ING[ingredient]
 	var result=b.brew(s,i)
 	if s.jobs[i]>0:
-		for ingredient in b.RECIPE[i]: s.pantry[ingredient]-=count-1
+		for ingredient in parts: s.pantry[ingredient]-=count-1
 		Management.balance_stock(s)
 		s.batch[i]=count
 	return result

@@ -42,8 +42,9 @@ func _init(parent):
 func defaults():
 	return {"table_rot":[0,0,0,0],"table_pos":[null,null,null,null],"free_pos":[Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO],"turns":[0,0,0,0,0,0],"licences":[false,false,false,false],"furnishing":-1,"furniture":[-2,-2,-2,-2,-2,-2],"special_sales":[0,0,0,0],"requested":0,"cargo":[0,0,0,0],"package_name":"","permits":[false,false,false,false,false,false],"sweep":0.,"dispatch":0.,"layout":[0,0,0,0],"day":1,"minute":480.0,"arrive":6.0,"skills": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "xp_credit": 0, "selects": [0, 0, 0, 0], "precision": [false, false, false, false], "lengths": [0.0, 0.0, 0.0, 0.0], "attempt": [false, false, false, false], "quality": 0, "carrier": 0, "courier_until": -100.0, "brand": "Kiez / Kaffee", "theme": 0, "evening": false, "strings": false, "tables": [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], "visits": [[], [], [], [], [], [], [], [], [], [], [], []], "cleared": 0, "pantry": [9, 5, 6, 3], "crew": [0, 0, 0], "shipment": -1, "arrival": 0.0, "pickup": -1.0, "delivery_count": 0, "payroll": 0, "expenses": 0, "sales": 0, "bonus": 0, "shift": 1, "daily": 0, "report": [], "next_brew": 0.0, "next_sale": 0.0, "manual": 0, "staff_tasks": [0, 0, 0], "waiting": 0.0, "rush": 0, "pricing": 1}
 func missing(s, i):
-	for j in RECIPE[i]:
-		if s.pantry[j] <= 0: return j
+	var need=M.Recipe.parts(s,i,RECIPE[i])
+	for j in need:
+		if s.pantry[j]<need.count(j): return j
 	return -1
 const Supplies=preload("res://spielsystem/winter.gd")
 func fits(s,units):
@@ -153,7 +154,7 @@ func brew(s, i, automatic=false):
 	s.uses+=1
 	s.device_wear[unit]=mini(100,s.device_wear[unit]+1)
 	s.wear=s.device_wear.max()
-	for ing in RECIPE[i]: s.pantry[ing] -= 1
+	for ing in M.Recipe.parts(s,i,RECIPE[i]): s.pantry[ing] -= 1
 	M.balance_stock(s)
 	s.jobs[i] = (2.0 if i < 2 else 4.0) * (0.5 if s.fast else 1.0)
 	s.jobs[i] *= 1.0 - 0.03 * s.skills[13]
@@ -169,8 +170,12 @@ func brew(s, i, automatic=false):
 	s.precision[i] = false
 	s.attempt[i] = false
 	return game.get_ref().FOOD[i] + " in Arbeit"
+# Dish name on menus, own recipes may carry their own.
+func title(s,id):
+	var name=game.get_ref().FOOD[id]
+	return M.Recipe.title(s,id,name) if id<2 else name
 func income(s, w):
-	return int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+2*int(M.has_site(s,5))+floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
+	return M.Recipe.surcharge(s,w)+int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+2*int(M.has_site(s,5))+floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
 func guest_card(s,index):
@@ -409,6 +414,7 @@ func needs_help(s):
 
 func action(s, i, actor = 1):
 	if i>=SIDE_ORDER and i<SIDE_ORDER+140: return set_side(s,i-SIDE_ORDER)
+	if i>=M.Recipe.ORDER and i<M.Recipe.ORDER+40: return M.Recipe.action(s,i)
 	if i>=M.Style.ORDER and i<M.Style.ORDER+30: return M.Style.action(game.get_ref(),s,i)
 	if i>=470: return District.action(game.get_ref(),s,i,actor)
 	if i in [462,463,464,465]:
