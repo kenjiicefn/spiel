@@ -1,6 +1,6 @@
 extends SceneTree
 func _init():
-	for k in [0,1,8,9]:
+	for k in [0,1,2,3,4,5,6,8,9]:
 		if OS.get_cmdline_user_args().size() and !OS.get_cmdline_user_args().has(str(k)): continue
 		var path="res://ausbau/atelier/%d.scn"%k
 		var art=load(path).instantiate()
@@ -16,7 +16,7 @@ func _init():
 			var b=points[tri[j+1]]
 			var c=points[tri[j+2]]
 			# Only the large horizontal preview quads at ground level.
-			if maxf(a.y,maxf(b.y,c.y))<.01 and (b-a).cross(c-a).length()>.1: continue
+			if maxf(a.y,maxf(b.y,c.y))<.01 and (b-a).cross(c-a).length()>.1 and arr[Mesh.ARRAY_NORMAL][tri[j]].y>-.5 and absf(b.y-a.y)+absf(c.y-a.y)<.001: continue
 			keep.append_array(tri.slice(j,j+3))
 		if keep.size()!=tri.size():
 			assert(base.mesh.get_surface_count()==1)

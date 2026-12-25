@@ -50,6 +50,7 @@ var reach=0.
 var point=Vector2.ZERO
 var reason=""
 var ring
+var marker
 var source
 var mini
 var grip
@@ -154,20 +155,7 @@ func begin(g,id=-1):
 	grip=Node3D.new()
 	g.cam.add_child(grip)
 	grip.add_child(mini)
-	var hand=preload("res://kern/crafts.gd").new(grip)
-	var glove="413931"
-	hand.shape("tube",Vector3(0,-.004,0),Vector3(.108,.007,.108),"875234")
-	hand.shape("tube",Vector3(0,-.002,0),Vector3(.109,.002,.109),"dea356")
-	hand.ball(Vector3(.008,-.022,.007),Vector3(.079,.033,.074),glove)
-	hand.rod(Vector3(.024,-.027,.007),Vector3(.085,-.106,.054),.064,"234f46")
-	hand.rod(Vector3(.032,-.037,.013),Vector3(.042,-.05,.021),.068,"163631")
-	for k in 4:
-		var z=.031-k*.017
-		var tip=Vector3(-.052+.005*abs(k-1),-.013,z)
-		hand.rod(Vector3(-.009,-.022,z),tip,.015,glove)
-		hand.ball(tip,Vector3.ONE*.015,glove)
-	hand.rod(Vector3(.034,-.02,.024),Vector3(.012,-.007,.056),.022,glove)
-	hand.ball(Vector3(.012,-.007,.056),Vector3(.026,.02,.021),glove)
+	preload("res://ausbau/einbau.gd").put(grip,"Baugriff")
 	for piece in grip.get_children():
 		if piece is GeometryInstance3D: piece.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mini.scale=Vector3.ONE*(.079/HEIGHT[id] if id<6 else .053)
@@ -175,30 +163,16 @@ func begin(g,id=-1):
 	ghost=copy_model(g,id)
 	g.city.add_child(ghost)
 	source.hide()
-	ring=MeshInstance3D.new()
+	ring=Node3D.new()
 	# Draw the validation footprint in local space so it rotates with the ghost.
 	var half=fixed_span(id,0) if id>=FIX else extent_for(g.state.extra[id-10][0] if id>=10 else mini(id,6),0)
-	var mat=StandardMaterial3D.new()
-	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-	ring.material_override=mat
-	ring.position.y=.024
-	var outline=BoxMesh.new()
-	outline.size=Vector3(half.x*2,.008,.021)
-	ring.mesh=outline
-	ring.position.z=half.y
-	for i in 3:
-		var edge=MeshInstance3D.new()
-		edge.material_override=mat
-		edge.mesh=BoxMesh.new()
-		edge.mesh.size=outline.size if i==0 else Vector3(.021,.008,half.y*2)
-		edge.position=Vector3(0,0,-2*half.y) if i==0 else Vector3(half.x*(1 if i==1 else -1),0,-half.y)
-		ring.add_child(edge)
-	var front=MeshInstance3D.new()
-	front.mesh=BoxMesh.new()
-	front.mesh.size=Vector3(.07,.012,.12)
-	front.position.z=-.06
-	front.material_override=mat
-	ring.add_child(front)
+	marker=StandardMaterial3D.new()
+	marker.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	ring.position=Vector3(0,.024,half.y)
+	for bar in [[Vector3.ZERO,Vector3(half.x*2,.008,.021)],[Vector3(0,0,-2*half.y),Vector3(half.x*2,.008,.021)],[Vector3(half.x,0,-half.y),Vector3(.021,.008,half.y*2)],[Vector3(-half.x,0,-half.y),Vector3(.021,.008,half.y*2)],[Vector3(0,0,-.06),Vector3(.07,.012,.12)]]:
+		var edge=preload("res://ausbau/einbau.gd").put(ring,"Leiste",bar[0])
+		edge.scale=bar[1]
+		edge.material_override=marker
 	ghost.add_child(ring)
 	step(g)
 
@@ -517,7 +491,7 @@ func step(g):
 	var factor=tan(deg_to_rad(g.cam.fov)*.5)/tan(deg_to_rad(69.)*.5)
 	grip.scale=Vector3.ONE*factor
 	grip.position=Vector3(.231*factor,(-.101+.0014*sin(g.tick*2.7))*factor,-.303)
-	ring.material_override.albedo_color=Color("69efb2" if reason=="" else "ff624b")
+	marker.albedo_color=Color("69efb2" if reason=="" else "ff624b")
 
 func submit(g,action):
 	var kind=g.state.extra[held-10][0] if held>=10 and held<FIX else -1

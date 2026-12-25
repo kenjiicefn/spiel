@@ -1,0 +1,393 @@
+"""Extension of the cafe in metres: wing, gallery, stairs, cellar, office, salon,
+cleaning robot. Same conventions as tests/laden/einbau.py, whose helpers it uses.
+Run: KIEZ_OUT=/tmp/ausbau python raeume.py [Name ...], then raeume_import.gd."""
+import sys, os
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","laden"))
+from einbau import *
+import einbau
+IR="183333/enamel"; OAK="925738/wood"; GO="d9b685/metal"; PL="efe0c4/plain"; GR="284941/plain"; BEI="d4b992/plain"; LI="ffdc98/lamp"; WALL="c5beb0/plain"; ST="687574/plain"
+def boards(x0,dx,n,y,z,w,h,d,tones,r=.003):
+    for i in range(n): slab(x0+dx*i,y,z,w,h,d,shade(tones[i%len(tones)],R.uniform(.94,1.05))+"/wood",r)
+def wainscot(x0,dx,n,z,skip=(),face=1):
+    for j in range(n):
+        if j not in skip: box(x0+j*dx,.535,z,.154,1.07,.083,shade("714835",R.uniform(.92,1.07))+"/wood",.014)
+def frame(x,y,z,w,h,b,d,c,r=.01):
+    for s in(-1,1): box(x+s*(w-b)/2,y,z,b,h,d,c,r); box(x,y+s*(h-b)/2,z,w-2*b,b,d,c,r)
+# ---- wing
+def fluegelfassade():
+    box(9,2,6.09,6.14,4.08,.16,"d7c6a9/plain",.01); box(9,.165,6.185,6.14,.33,.06,"8f887b/stone",.012); box(9,.35,6.185,6.14,.03,.09,"b7ab96/stone",.01); box(9,3.9,6.19,6.14,.1,.08,"e6d8bd/plain",.02)
+    for i in range(3): frame(7+i*2,2.1,6.18,1.6,2.9,.05,.03,"c7b594/plain",.01)
+def fluegelwand(): box(12,2,.5,.18,4,11,"315244/plain",0); cafewand(((-4.95,5.95),))
+def cafewand(spans):
+    """Cafe side of the wing wall: panelling, rail, framed prints and lamps, facing -x."""
+    for a,b in spans:
+        n=max(1,round((b-a)/.2)); s=(b-a)/n; c=(a+b)/2; d=b-a
+        for i in range(n): box(11.89,.58,a+s*(i+.5),.04,.96,s-.03,shade("714835",R.uniform(.92,1.07))+"/wood",.012)
+        box(11.885,.07,c,.07,.14,d,"4c2f1e/wood",.014); box(11.88,1.095,c,.09,.05,d,"cb9351/metal",.012); box(11.89,3.62,c,.05,.1,d,"274338/plain",.018)
+    for q,z in enumerate((-.6,1.5,3.6)):
+        with at(11.9,2.27,z,-PI/2,0,0,.92): poster((1,3,2)[q])
+        with at(11.9,3.27,z,-PI/2):
+            box(0,0,.01,.09,.09,.02,GO,.008); tube([(0,0,.01),(0,.05,.1),(0,.03,.2),(0,0,.22)],.008,GO,8); box(0,-.01,.225,.42,.035,.05,IR,.016); box(0,-.03,.225,.38,.01,.03,LI,.003)
+def treppenwand():
+    for y,z,h,d in((2.,-4.325,4.,1.35),(2.,1.955,4.,8.09),(3.35,-2.87,1.3,1.56)): box(12,y,z,.18,h,d,"315244/plain",0)
+    cafewand(((-4.95,-3.7),(-2.04,5.95)))
+def lagerwand(): box(3,1.77,-10,6,3.55,.18,WALL,0); box(3,.09,-9.895,6,.18,.03,"6e675b/plain",.008)
+def lagerhalle():
+    box(1.86,1.77,-10,3.72,3.55,.18,WALL,0); box(5.62,1.77,-10,.76,3.55,.18,WALL,0); box(3,3.56,-12.2,6,.18,4.5,"827c71/plain",0); box(3,-.12,-12.2,6,.12,4.5,"6d675d/plain",0)
+    for i in range(6):
+        for j in range(5): slab(.5+i,-.03,-10.4-j*.9,.994,.06,.894,shade("827c71",R.uniform(.95,1.05))+"/plain",.005)
+    box(0,1.8,-12.2,.18,3.6,4.5,ST,0); box(.105,.09,-12.2,.03,.18,4.5,"4c5756/plain",.008)
+def depotregal():
+    box(3,1.8,-14.4,6,3.6,.18,ST,0)
+    for i in range(4):
+        x=.96+i*1.35
+        for j in range(3):
+            y=.23+j*.82; box(x,y-.041,-13.24,1.21,.012,.009,"ffda92/lamp",0)
+            for s in(-1,1): lathe_f(x+s*.55,y,-13.25,.0165,.012,STEEL,10)
+def verbinder():
+    box(0,.47,0,.345,.91,.816,"242e31/enamel",.014); box(0,.94,0,.224,.085,.94,STEEL,.014)
+    for j in range(8): box(0,.235+.063*j,.416,.202,.012,.014,STEEL,.003,pitch=.4)
+# ---- gallery, y is relative to its floor
+def lampe(x,y,z):
+    tube([(x,y+.8,z),(x,y+.12,z)],.0135,"242e31/enamel",7); lathe(x,y-.165,z,[(.372,0),(.384,.004),(.384,.02),(.245,.3),(.12,.33),(0,.332)],"cb9351/metal",40); lathe(x,y-.16,z,[(.37,0),(.235,.295),(0,.31)],"fff0d4/enamel",32)
+    for k in range(20): a=k*m.tau/20; tube([(x+.387*m.cos(a),y-.16,z+.387*m.sin(a)),(x+.249*m.cos(a),y+.137,z+.249*m.sin(a))],.006,"242e31/enamel",5)
+    ball(x,y-.17,z,.09,.1,.09,"ffdf99/lamp",18,11); lathe(x,y+.76,z,[(0,0),(.06,0),(.08,.03),(.08,.04)],"cb9351/metal",20)
+def galerie():
+    box(3,-.2,.5,18,.28,11,"242e31/plain",0); boards(-5.85,.3,60,-.019,.5,.295,.04,11,["916249","986a4e","885e45"])
+    box(3,3.8,.5,18,.24,11,PL,0)
+    for x,w in((-2.7,6.6),(7.3,9.4)): box(x,1.9,-5,w,3.8,.2,GR,0); box(x,1.095,-4.823,w,.048,.12,"cb9351/metal",.012); box(x,.06,-4.8,w,.12,.05,"4c2f1e/wood",.014); box(x,3.6,-4.87,w,.1,.07,"203c35/plain",.02)
+    box(-6,1.9,.5,.2,3.8,11,BEI,0)
+    for y,z,h,d in((1.9,-4.325,3.8,1.35),(1.9,1.955,3.8,8.09),(3.25,-2.87,1.1,1.56)): box(12,y,z,.2,h,d,BEI,0)
+    for i in range(10): box(-6+i*2,1.9,5.94,.1,3.8,.12,"242e31/enamel",.014)
+    for y,h in((.28,.56),(3.53,.54)):
+        box(3,y,5.94,18,h,.15,"39564e/enamel",.01)
+        for i in range(9): frame(-5+2*i,y,5.855,1.7,h-.14,.03,.02,"2f4a43/enamel",.006)
+    for y in(.11,1.08,3.54): box(-5.85,y,.5,.11,.087,10.94,"cb9351/metal",.018)
+    wainscot(-5.9,.2,90,-4.844,range(33,43))
+    for q,x in enumerate((-4.6,-2.5,8.5,10.6)):
+        with at(x,2.29,-4.82): poster(q)
+    for x in(-3,3,9):
+        for z in(-2,3): lampe(x,3,z)
+    # Window bays: frames, sills, planters, curtains.
+    for i in range(9):
+        x=-5+2*i
+        for e in(-.928,.928): box(x+e,1.91,5.863,.048,2.68,.125,IR,.01); box(x+e,1.91,5.793,.014,2.64,.016,GO,.003)
+        for y in(.595,2.785,3.255): box(x,y,5.87,1.91,.067,.135,IR,.012)
+        box(x,.582,5.79,1.994,.091,.384,OAK,.018); box(x,.571,5.591,1.98,.017,.024,GO,.004)
+        for k in(-.45,0,.45): box(x+k,3.016,5.891,.022,.419,.038,GO,.005)
+        box(x+.865,1.53,5.77,.05,.191,.03,IR,.008); tube([(x+.865,1.55,5.76),(x+.865,1.55,5.725),(x+.845,1.55,5.718),(x+.715,1.55,5.718)],.012,GO,8)
+        if i%2==0:
+            with at(x-.62,.632,5.747,0,0,0,.62): kraut()
+            with at(x-.3,.6275,5.76):
+                for k,(w,c) in enumerate(((.24,"94472f"),(.22,"fff1d2"),(.2,"22554f"))): box(.01*k,.02+.034*k,0,w,.03,.16,c+"/cloth",.004,turn=.12*k); box(.01*k,.02+.034*k,.004,w-.01,.022,.156,"efe5d2/plain",.001,turn=.12*k)
+    for x in(-5.64,-2,2,6,10,11.62): vorhang(x)
+    for z in(-4.6,-.41,5.27): box(3,3.585,z,17.79,.188,.19,OAK,.022); box(3,3.488,z,17.74,.016,.082,LI,.003)
+    for x in(-5.73,11.74):
+        for z in(-1,1.4,3.8):
+            box(x,2.08,z,.19,1.02,.16,IR,.02)
+            for s in(-1,1): lathe(x,2.08+.42*s-.05,z,[(0,0),(.1,0),(.107,.01),(.107,.09),(.1,.1),(0,.1)],GO,24)
+            lathe(x,1.7,z,[(.09,0),(.0965,.02),(.0965,.74),(.09,.76)],"ffcc81/lamp",24)
+            for k in range(8): a=k*PI/4; tube([(x+.099*m.cos(a),1.7,z+.099*m.sin(a)),(x+.099*m.cos(a),2.46,z+.099*m.sin(a))],.004,GO,5)
+    for x in(-2.84,3): teppich(x,-2.24,"843d32" if x<0 else "204d4a")
+def vorhang(x):
+    n=48; vs=[]
+    for i in range(n+1):
+        t=i/n
+        for y in(.31,1.2,1.44,1.7,3.6):
+            g=1-.42*m.exp(-((y-1.44)/.22)**2); vs.append((x+(t-.5)*.34*g,y,5.7+.045*m.sin(t*m.tau*5)*g))
+    add(vs,[(5*i+k,5*i+k+5,5*i+k+6,5*i+k+1) for i in range(n) for k in range(4)],"b55c40/cloth"); tube([(x+.105*m.cos(t*m.tau/20),1.44,5.7+.055*m.sin(t*m.tau/20)) for t in range(21)],.016,GO,7)
+    rod((x-.24,3.62,5.7),(x+.24,3.62,5.7),.03,GO,10)
+    for s in(-1,1): knob(x+s*.25,3.62,5.7,.026,GO)
+def teppich(x,z,c):
+    box(x,.006,z,4.63,.012,3.96,c+"/cloth",.004); I="ebd4a3/cloth"
+    for d in(0,.091):
+        for s in(-1,1): box(x+s*(2.18-d),.0135,z,.022,.004,3.7-d*2,I,0); box(x,.0135,z+s*(1.85-d),4.38-d*2,.004,.022,I,0)
+    for s in(-1,1):
+        for k in range(18): box(x-1.955+.23*k,.0145,z+s*1.6,.119,.004,.119,"c08e5a/cloth",0,turn=PI/4)
+        for k in range(92): box(x-2.29+.0503*k,.004,z+s*2.01,.012,.006,.07,I,0,turn=.12*m.sin(k*2.4))
+    for k in range(3):
+        for t in range(4): a=t*PI/2; box(x+(k-1)*1.1+.2*m.cos(a),.0145,z+.2*m.sin(a),.2,.004,.2,["ebd4a3","c08e5a"][t%2]+"/cloth",0,turn=PI/4)
+def poster(q):
+    """Paper cut behind a brass frame, facing +z."""
+    frame(0,0,.02,1.33,1.79,.055,.06,"cb9351/metal",.014); box(0,0,.02,1.24,1.7,.024,["f4d8b2","24504a","f0e4c8","843d32"][q]+"/plain",0)
+    with at(0,0,.034):
+        if q==0:
+            lathe_f(0,.23,0,.385,.01,"bf593a/plain",48)
+            for k in range(5): box(0,-.63+k*.113,.012+.004*k,.97,.068,.01,shade("285249",.8+.12*k)+"/plain",.003,roll=.18)
+        elif q==1:
+            box(0,-.42,.006,1.0,.05,.01,"c98a55/wood",.004)
+            for k,(w,h,c) in enumerate(((.3,.34,"f7efdc"),(.24,.56,"e2643a"),(.2,.42,"e9c893"))):
+                x=-.33+k*.33; box(x,-.395+h/2,.012,w,h,.012,c+"/plain",.05); box(x,-.395+h+.03,.014,w*.6,.05,.012,"cb9351/plain",.01)
+            tube([(-.33+.03*m.sin(t),.1+t*.06,.012) for t in range(9)],.012,"f7efdc/plain",6,end=.002)
+        elif q==2:
+            for k in range(7):
+                a=-1.2+k*.4
+                with at(0,-.45,.006+.003*k,0,0,-a): ball(0,.45,0,.09,.4,.008,["447351","285348","7c994a"][k%3]+"/plain",22,10); box(0,.42,.008,.008,.7,.004,"f0e4c8/plain",0)
+            box(0,-.56,.03,.34,.3,.02,"a65332/plain",.03)
+        else:
+            lathe_f(0,.02,0,.44,.008,"e9c893/plain",48); lathe_f(0,.02,.008,.3,.008,"843d32/plain",40)
+            for k in range(8):
+                a=k*PI/4
+                with at(.37*m.cos(a),.02+.37*m.sin(a),.012,0,0,a): ball(0,0,0,.05,.032,.008,"5a3320/plain",14,7)
+            say("KIEZ",0,.03,.02,.2,c="f7efdc/plain"); say("KAFFEE",0,-.65,.004,.13,c="f7efdc/plain")
+def glastuer(k):
+    for x in(.043,1.371): box(x,1.3,0,.086,2.6,.089,IR,.012); box(x,1.3,.047,.013,2.54,.009,GO,.002); box(x,1.3,-.047,.013,2.54,.009,GO,.002)
+    for y in(.073,.52,2.07,2.537): box(.707,y,0,1.25,.1,.082,IR,.012)
+    for y in(.25,1.33,2.36): lathe(.02,y-.087,.053,[(0,0),(.0295,.004),(.0295,.17),(0,.174)],GO,14)
+    for s in(-1,1): tube([(1.36,.886,0),(1.36,.886,s*.1),(1.36,.9,s*.13),(1.36,1.4,s*.13),(1.36,1.41,s*.1),(1.36,1.41,0)],.02,GO,10)
+    box(.706,1.61,.043,.984,.28,.05,"24534a/enamel",.014); say(["KIEZ","GALERIE"][k],.706,1.62,.07,.15)
+    for y in(1.5,1.72): box(.706,y,.069,.9,.007,.003,GO,0)
+def wegweiser():
+    box(14.19,6.21,-3.695,1.3,.5,.065,IR,.018); say("‹  GALERIE",14.19,6.22,-3.66,.2)
+    for i in range(3):
+        for s in(-1,1): box(13.45+.32*i,4.609,-2.87+s*.109,.063,.008,.288,GO,.002,turn=s*.66)
+# ---- stairs to the gallery, numbers as in ausbau/treppe.gd
+def treppe():
+    H,N,Z0,RUN=4.6,13,-2.05,3.64; W="ac7046"; I2="213536/enamel"
+    for z in(-3.82,3.2): box(13.5,4.2,z,3.1,8.4,.15,"d3c3a7/plain",0)
+    box(14.98,4.2,-.31,.14,8.4,7.1,"285148/plain",0); box(13.5,8.32,-.31,3,.16,7.1,"213536/plain",0); box(13.5,H/2-.14,2.38,3,.2,1.58,"4c2f1e/wood",.01)
+    boards(13.5-1.4,.2,15,H/2-.02,2.38,.196,.04,1.58,[W,"a0673f","b57a50"])
+    for f in range(2):
+        x,y,w=12.75+1.5*f,H*f,1.5+f*1.5; box(12+w/2,y-.12,-2.91,w,.16,1.72,"4c2f1e/wood",.01)
+        for j in range(9): slab(12+w/2,y-.02,-3.675+j*.191,w,.04,.187,shade(W,R.uniform(.92,1.06))+"/wood",.003)
+        rise,depth,dr=H/2/N,RUN/N,1-2*f
+        for i in range(N):
+            top,z=y+dr*rise*(i+.5),Z0+depth*(i+.5); box(x,top-.13,z,1.44,.17,depth,I2,.006); box(x,top-.026,z,1.48,.052,depth+.03,shade(W,R.uniform(.94,1.05))+"/wood",.014)
+            box(x,top-.058,z-dr*depth*.5,1.39,.012,.02,"ffd496/lamp",.003); box(x,top+.001,z-dr*(depth*.5-.03),1.36,.004,.02,"3b2a1e/cloth",0)
+            for s in(-1,1): tube([(x+s*.59,top,z),(x+s*.59,top+.94,z)],.013,I2,8); lathe(x+s*.59,top,z,[(0,0),(.028,0),(.028,.01),(.016,.016)],GO,10); lathe(x+s*.59,top+.45,z,[(.013,0),(.021,.015),(.013,.03)],GO,10)
+        for s in(-1,1):
+            b0=(x+s*.59,y,Z0)
+            for h,r,c in((-.2,.055,I2),(.98,.031,GO)): tube([(b0[0],y+h,Z0),(b0[0],y+h+dr*H/2,Z0+RUN)],r,c,12)
+            knob(b0[0],y+.98,Z0,.045,GO,14); knob(b0[0],y+.98+dr*H/2,Z0+RUN,.045,GO,14)
+        for e in(-3.65,-2.09): box(11.9,y+1.35,e,.25,2.7,.095,GO,.014)
+        box(11.9,y+2.68,-2.87,.25,.095,1.65,GO,.014); box(11.89,y+2.96,-2.87,.03,.32,1.45,I2,.012); say(["GALERIE  ›","CAFÉ  ›"][f],11.872,y+2.96,-2.87,.2,-PI/2)
+    for i in range(8): tube([(12.1+i*.19,H,Z0-.025),(12.1+i*.19,H+.96,Z0-.025)],.015,I2,8)
+    rod((12.07,H+.96,Z0),(13.66,H+.96,Z0),.06,GO,12); box(12,4.27,.5,.19,.62,11,"315244/plain",0); rod((13.34,H/2+.98,Z0+RUN),(13.66,H/2+.98,Z0+RUN),.062,GO,12)
+    for i in range(16): box(12.11+i*.184,4.1,3.08,.11,7.9,.068,shade(W,R.uniform(.9,1.06))+"/wood",.014)
+    for j,(r,c) in enumerate(((.795,I2),(.76,GO),(.728,"173832/enamel"))):
+        with at(13.5,4.24,2.99-.032*j,PI): lathe_f(0,0,0,r,.045,c,60)
+    with at(13.5,4.24,2.866,PI):
+        for j in range(3):
+            with at(.171-.171*j,.217+.068*(j%2),.012,0,0,-.47): ball(0,0,0,.075,.128,.026,GO,18,10); tube([(-.008,-.115,.018),(.014,-.04,.027),(-.014,.04,.027),(.008,.115,.018)],.007,I2,5)
+        say("KIEZ",0,-.09,.012,.27,c="ffdc99/lamp"); say("CAFÉ / 01",0,-.33,.012,.11)
+        for k in range(40): a=k*m.tau/40; knob(.69*m.cos(a),.69*m.sin(a),.006,.009,GO,6)
+    for y in(1.9,5.9):
+        box(14.89,y,-2.87,.05,1.27,.2,I2,.02); box(14.85,y,-2.87,.07,1.15,.095,"ffdfa1/lamp",.02)
+        for s in(-1,1): box(14.85,y+.58*s,-2.87,.1,.05,.13,GO,.012)
+# ---- cellar stairs (world) and wash room walls (local to the stair node)
+CG="214a42/plain"; CW="895939"
+def kellertreppe():
+    T,BT,N=-6.55,-14.11,28; boards(6.15,.2,10,-.02,-5.77,.196,.04,1.56,[CW,"7d5033","94623f"]); box(7.05,-.11,-5.77,2.1,.14,1.56,"4c2f1e/wood",0)
+    box(7.05,1.29,-5.02,2.1,2.58,.08,CG,0); box(7.05,2.61,-5.77,2.1,.11,1.56,CG,0); box(8.04,1.26,-5.76,.1,2.52,1.53,CG,0)
+    box(5.89,2.74,-5.73,.03,.24,1.25,"193537/enamel",.01); say("TEAM  /  WC",5.873,2.75,-5.73,.15,-PI/2)
+    for s in(-1,1):
+        x=7.05+.93*s; tube([(x,.91,T),(x,-4.09,BT)],.028,"dbab63/metal",12); knob(x,.91,T,.034,"dbab63/metal"); knob(x,-4.09,BT,.034,"dbab63/metal")
+        for k in range(9): u=k/8; y=.91-5*u; z=T+(BT-T)*u; tube([(x,y-.02,z),(x,y-.09,z),(x+.06*s,y-.1,z)],.011,"dbab63/metal",7); 
+    sl=-m.atan2(5,T-BT); box(7.05,-2.77,(T+BT)/2,2.11,.16,m.hypot(T-BT,5)+.09,"4c2f1e/wood",0,pitch=sl)
+    for i in range(N):
+        y=-5*(i+1)/N; z=T-(i+.5)*.27; box(7.05,y-.11,z,2.06,.148,.274,"5f3d28/wood",0); box(7.05,y-.018,z,2.08,.036,.29,shade(CW,R.uniform(.94,1.05))+"/wood",.01); box(7.05,y+.001,z+.112,1.95,.006,.026,"dbab63/metal",.002)
+        for x in(6.04,8.06):
+            h=min(2.97,-y+.29) if z-.138<=-9.95 else 2.97; box(x+(.016 if x<7 else 0),y-.305+h/2,z,.092,h,.275,CG,0); s=1 if x<7 else -1; box(x+s*.065,y+.02,z,.02,.1,.275,"16342e/enamel",.004)
+            if i%4==0: box(x+s*.03,y+.3,z,.07,.075,.17,"193537/enamel",.014); box(x+s*.058,y+.29,z,.02,.04,.14,"ffdb96/lamp",.005)
+    box(7.05,-2.62,BT,2.12,.58,.14,"ece0cb/plain",0); box(7.05,2.38,T,2.12,.54,.14,"ece0cb/plain",0); box(7.825,-5.1,-15.08,3.65,.12,1.94,"4c2f1e/wood",0); boards(6.1,.2,18,-5.02,-15.08,.196,.04,1.94,[CW,"7d5033","94623f"])
+    box(7.825,-2.36,-15.08,3.65,.12,1.94,CG,0); box(6.04,-3.65,-15.08,.09,2.7,1.94,CG,0); box(8.86,-3.65,-14.11,1.59,2.7,.09,CG,0)
+    for z,x,w in((-14.17,8.86,1.55),): box(x,-4.93,z,w,.12,.03,"16342e/enamel",.008)
+def kellerwand():
+    for z,d in((-6.1,.18),(-8.1,3.35)): box(6,1.5,z,.1,3,d,CG,0)
+def kelleroeffnung():
+    for x in(6.23,8.72): box(x,-3.65,-16.03,.39 if x<7 else 1.86,2.7,.08,CG,0)
+def kellerabschluss(): box(7.825,-3.65,-16.03,3.65,2.7,.08,CG,0)
+# ---- cellar bath, centre of the floor
+WH="f8f2e7/enamel"; BR="dbab63/metal"; DK="193537/enamel"; TILE=["b8bbb4","739887","215755"]
+def badraum(t):
+    c=TILE[t-1]; P="e4d7bf/plain"; box(0,-.08,0,5,.12,4,"938778/plain",0); box(0,2.88,0,5,.16,4,"f8f2e7/plain",0)
+    for d in(-1,1):
+        box(2.5*d,1.4,0,.1,2.8,4,c+"/plain",0); box(1.6*d,1.4,2.04,1.8,2.8,.08,P,0); box(1.6*d,.06,1.985,1.8,.12,.03,DK,.008)
+        with at(d*2.444,0,0,-d*PI/2):
+            for i in range(10 if t>1 else 0):
+                for j in range(7): tile(-1.8+.4*i,.2+.4*j,0,.393,.392,.023,((["184542","1b4946"] if t==3 else ["6f9483","7b9f8e"])[(i+j)%2])+"/enamel",.006)
+            if t==1: box(0,.66,0,4,1.32,.03,"a5a99f/enamel",.004); box(0,1.34,.01,4,.05,.05,DK,.012)
+        if t==3:
+            for y in(.08,2.67): box(d*2.419,y,0,.034,.045,4,BR,.008)
+    box(0,1.4,-2.04,5,2.8,.08,P,0); box(0,2.6,2.04,1.4,.4,.08,P,0)
+    for i in range(10):
+        for j in range(8): slab(-2.25+i*.5,-.011,-1.75+j*.5,.494,.022,.494,(["b7ab96","cbbda9"] if t<3 else ["344747","d4c8ad"])[(i+j)%2]+"/plain",.004)
+    for i in range(20):
+        for j in range(7): tile(-2.375+.25*i,.2+.4*j,-1.986,.244,.393,.029,shade(c,R.uniform(.95,1.05))+"/enamel",.006)
+    for y in(.08,2.67): box(0,y,-1.94,4.92,.045,.045,BR if t==3 else DK,.008)
+    if t==1:
+        for i in range(5):
+            q=(-2.2+i*.936,2.44-.293*(i%3),-1.969); p=[q]
+            for k in range(6): q=(q[0]+(.048 if k%2 else -.033),q[1]-.074,q[2]); p.append(q)
+            tube(p,.0022,"665944/plain",4,end=.0008)
+def badwasch(t):
+    x=-.96; h=["766c56/metal","afbfbe/metal",BR][t-1]; tl=["b8bbb4","739887","215755"][t-1]
+    if t==1:
+        tube([(x,.81,-1.52),(x,.5,-1.52),(x,.4,-1.55),(x,.365,-1.62),(x,.365,-1.97)],.04,h,14)
+        for y in(.51,.654,.731): lathe(x,y-.025,-1.52,[(.04,0),(.057,.004),(.057,.045),(.04,.05)],"975f39/metal",18)
+        for d in(-1,1): tube([(x+.44*d,.374,-1.97),(x+.44*d,.79,-1.273)],.018,h,8); box(x+.44*d,.781,-1.583,.054,.045,.741,h,.008)
+    else:
+        box(x,.47,-1.597,1.63,.67,.61,"a26a43/wood",.012)
+        for i in range(24): box(x-.75+.065*i,.48,-1.28,.051,.604,.042,shade("bd8552",R.uniform(.93,1.06))+"/wood",.012)
+        for d in(-1,1): tube([(x+d*.4-.12,.65,-1.26),(x+d*.4-.12,.65,-1.228),(x+d*.4+.12,.65,-1.228),(x+d*.4+.12,.65,-1.26)],.009,BR,8)
+    box(x,.837,-1.579,1.82,.094,.743,DK if t==3 else "f8f2e7/stone",.024); p=(x,.881,-1.52)
+    turn(*p,[(0,0),(184,0),(275,132),(276,153),(265,157),(253,153),(165,28),(0,28)],WH,44); lathe(x,.909,-1.52,[(.034,0),(.034,.005),(0,.007)],DK,18)
+    lathe(x,.88,-1.842,[(.034,0),(.034,.012),(.022,.02)],h,16); tube([(x,.88,-1.842),(x,1.14,-1.842),(x,1.185,-1.82),(x,1.195,-1.77),(x,1.19,-1.61),(x,1.165,-1.585)],.019,h,12)
+    turn(x+.56,.88,-1.62,[(0,0),(62,0),(66,6),(66,138),(25,179),(25,205),(0,205)],tl+"/enamel",26); lathe(x+.56,1.085,-1.62,[(.03,0),(.03,.02),(.01,.024),(.01,.05),(0,.05)],h,16); tube([(x+.56,1.13,-1.62),(x+.5,1.13,-1.62),(x+.485,1.115,-1.62)],.009,h,8)
+    for i in range(t): box(x-.565,.926+i*.083,-1.51,.4,.076,.32,("f8f2e7" if i%2 else tl)+"/cloth",.032); box(x-.565,.926+i*.083,-1.349,.36,.012,.004,"d8c8a4/cloth",0)
+    if t==3:
+        box(x,.132,-1.325,1.54,.02,.08,"ffcf81/lamp",.004); lathe_f(x+.03,1.03,-1.842,.014,.05,BR,12); tube([(x,1.03,-1.842),(x+.09,1.03,-1.842),(x+.09,1.1,-1.842)],.011,BR,8)
+        lathe(x+.75,.884,-1.6,[(0,0),(.045,0),(.05,.01),(.05,.1),(.045,.11),(0,.11)],"f7efdc/enamel",20); lathe(x+.75,.994,-1.6,[(.003,0),(.003,.02)],"3b2a1e/plain",6)
+def badspiegel(t):
+    c=["716750/metal","abbcbd/metal","ffdf9f/lamp"][t-1]; q=(-.96,1.81,-1.9)
+    if t==1: frame(*q,1.13,.89,.045,.05,c,.012); box(q[0],q[1],q[2]-.005,1.04,.8,.02,"afced2/enamel",.002)
+    else: tube([(q[0]+.545*m.cos(a),q[1]+.545*m.sin(a),q[2]) for a in[m.tau*i/64 for i in range(65)]],.024,BR if t==3 else c,10,caps=False); lathe_f(q[0],q[1],q[2]-.02,.53,.012,"afced2/enamel",64)
+    if t==3: tube([(q[0]+.578*m.cos(a),q[1]+.578*m.sin(a),q[2]-.012) for a in[m.tau*i/64 for i in range(65)]],.014,c,7,caps=False)
+def badlicht(t):
+    for d in(-1,1):
+        lathe(d,2.735,0,[(0,0),(.17,.004),(.19,.03),(.19,.07)],"fff6e2/lamp",36); lathe(d,2.75,0,[(.19,0),(.208,.002),(.208,.05)],BR if t==3 else DK,36)
+        if t>=2:
+            x=-.96+d*.806; box(x,1.8,-1.915,.09,.62,.09,BR,.014); lathe(x,1.57,-1.83,[(0,0),(.028,.006),(.03,.02),(.03,.44),(.028,.454),(0,.46)],"fff6e2/lamp",18)
+            for y in(1.56,2.02): lathe(x,y,-1.83,[(0,0),(.036,0),(.036,.02),(0,.02)],BR,18)
+        if t==3: box(d*2.39,2.68,0,.08,.03,4,"ffdfaa/lamp",.004); box(d*2.37,2.655,0,.12,.03,4,BR,.008)
+def tuerleiste(): box(0,2.29,.278,1.38,.013,.012,"ffe0a2/lamp",.002)
+def spiegelglas(): box(0,0,-.005,1,1,.01,"ffffff/base",0)
+# ---- office
+def buero():
+    D="18383b/plain"; W2="a76b44"
+    for z in(-10.65,-13.75): box(6,1.8,z,.18,3.6,1.4,ST,0)
+    box(6,3.12,-12.2,.18,.96,1.7,ST,0); box(8.5,3.58,-12.2,5,.18,4.5,"ece6d8/plain",0)
+    for z in(-10,-14.4): box(8.5,1.8,z,5,3.6,.18,"eee1c9/plain",0)
+    box(11,1.8,-12.2,.18,3.6,4.5,D,0); box(8.5,.07,-10.1,4.8,.14,.03,"5a3a28/wood",.01); box(10.89,.07,-12.2,.03,.14,4.3,"5a3a28/wood",.01); box(6.11,.07,-10.68,.03,.14,1.2,"5a3a28/wood",.01)
+    for i in range(23): box(6.27+i*.21,1.75,-14.29,.135,3.5,.04,shade(W2,R.uniform(.9,1.06))+"/wood",.012)
+    # Desk with drawers and cable tray.
+    box(8.05,.835,-13.63,2.62,.05,.99,"ce9d71/wood",.016); box(8.05,.8,-13.63,2.5,.03,.9,"18383b/enamel",.006)
+    for x in(6.92,9.18):
+        for z in(-14.02,-13.24): box(x,.4,z,.07,.8,.07,"18383b/enamel",.012)
+        box(x,.05,-13.63,.09,.05,.86,"18383b/enamel",.012)
+    box(8.86,.5,-13.62,.46,.56,.8,"ce9d71/wood",.012)
+    for j in range(3): box(8.86,.31+.185*j,-13.21,.43,.17,.03,shade(W2,1.05)+"/wood",.01); tube([(8.78,.35+.185*j,-13.2),(8.78,.35+.185*j,-13.17),(8.94,.35+.185*j,-13.17),(8.94,.35+.185*j,-13.2)],.007,"dcb570/metal",7)
+    box(8.05,.72,-13.95,1.3,.06,.12,"18383b/enamel",.01); box(8.55,3.44,-12.16,2.36,.05,.36,"18383b/enamel",.02); box(8.55,3.405,-12.16,2.28,.03,.28,"ffefc2/lamp",.008)
+def buerotuer():
+    box(0,1.32,0,.1,2.64,1.7,"18383b/enamel",.01)
+    for s in(-1,1):
+        for i in range(12): box(.057*s,1.3,-.74+.134*i,.02,2.48,.124,shade("a76b44",R.uniform(.92,1.06))+"/wood",.007)
+        tube([(.06*s,.92,.61),(.11*s,.93,.61),(.125*s,.96,.61),(.125*s,1.26,.61),(.11*s,1.29,.61),(.06*s,1.3,.61)],.02,"dcb570/metal",10); box(.07*s,1.74,.61,.012,.09,.06,"18383b/enamel",.004)
+# ---- salon and long store
+GG="dbab63/metal"; CC="eee2c9"
+def salonlager():
+    box(3,3.56,-19.4,6,.18,10,"827c71/plain",0); box(3,-.12,-19.4,6,.12,10,"6d675d/plain",0)
+    for i in range(6):
+        for j in range(10): slab(.5+i,-.03,-14.9-j,.994,.06,.994,shade("827c71",R.uniform(.95,1.05))+"/plain",.005)
+    for s in(-1,1):
+        x=3+3*s; box(x,1.8,-19.4,.18,3.6,10.1,ST,0); box(x-.105*s,.09,-19.4,.03,.18,10,"4c5756/plain",.008)
+        for r in range(2):
+            px,pz=3+s*2,-19.37-r*1.72
+            for d in(-1,1): box(px,.008,pz+d*.72,1.52,.012,.06,GG.replace("metal","plain"),.002)
+            box(px-s*.76,.008,pz,.06,.012,1.48,"dbab63/plain",.002)
+    box(3,3.36,-16,.46,.07,5.7,"dfe3df/enamel",.02); box(3,3.315,-16,.4,.03,5.6,"fff4d8/lamp",.008); say("WARENANNAHME",3,3.16,-23.28,.19)
+def salonsperre():
+    box(1.6,1.9,-5,2,3.8,.2,GR,0); box(1.6,1.095,-4.823,2,.048,.12,"cb9351/metal",.012); box(1.6,.06,-4.8,2,.12,.05,"4c2f1e/wood",.014); box(1.6,3.6,-4.87,2,.1,.07,"203c35/plain",.02); wainscot(.7,.2,10,-4.844)
+def salon():
+    for x in(.61,2.59): box(x,1.87,-5,.12,3.74,.34,OAK,.016)
+    box(1.6,3.22,-5,2,.99,.22,IR,.014); say("LESESALON",1.6,3.16,-4.885,.22); box(1.6,2.98,-4.884,1.6,.01,.006,GG,0); box(1.6,3.34,-4.884,1.6,.01,.006,GG,0)
+    box(0,-.18,-9.5,12,.32,9,"183333/plain",0); boards(-5.875,.25,48,-.005,-9.5,.245,.034,9,["926342","805537","966748"]); box(0,3.8,-9.5,12,.24,9,CC+"/plain",0); box(0,1.9,-14,12,3.8,.18,"25483f/plain",0)
+    for s in(-1,1):
+        x=s*3; box(x*2,1.9,-9.5,.17,3.8,9,CC+"/plain",0); box(x*2-s*.1,.07,-9.5,.03,.14,9,OAK,.01); box(x,.02,-11.72,4.86,.03,3.12,"536964/cloth",.01); frame_floor(x,-11.72,4.6,2.86)
+        for y in(.13,1.06,2.88,3.62): box(3.88*s,y,-9.5,4.23,.091,.13,IR,.014)
+        for j in range(5): box(s*(1.79+j*1.04),1.85,-9.5,.062,3.7,.12,IR,.012)
+        for i in range(28): box(s*(1.87+i*.145),.6,-9.5,.097,.86,.102,shade("925738",R.uniform(.92,1.07))+"/wood",.014)
+        for z in(-7.32,-11.65):
+            lathe(x,3.64,z,[(0,0),(.06,0),(.075,.02),(.075,.04)],GG,18); tube([(x,3.65,z),(x,2.86,z)],.009,GG,7); lathe(x,2.67,z,[(.31,0),(.32,.004),(.318,.02),(.25,.15),(.1,.22),(.03,.24),(.03,.27),(0,.27)],IR,36); lathe(x,2.668,z,[(.322,0),(.327,.006),(.322,.012)],GG,36); lathe(x,2.655,z,[(0,0),(.22,.012),(.255,.03),(.255,.05)],"ffe8bd/lamp",30)
+        for i in range(36): box(s*(.21+.155*i),1.76,-13.86,.102,3.48,.085,shade("925738",R.uniform(.9,1.07))+"/wood",.014)
+    box(0,1.85,-11.74,.18,3.7,4.52,"25483f/plain",.006); box(0,1.85,-9.47,.2,3.7,.05,IR,.012)
+    for s in(-1,1):
+        box(s*.105,1.06,-11.74,.04,.05,4.5,GG,.01); box(s*.1,.07,-11.74,.03,.14,4.5,OAK,.01); box(s*.1,3.6,-11.74,.03,.1,4.5,"1d3a33/plain",.01)
+        for i in range(24): box(s*.105,.59,-13.9+.188*i,.035,.88,.15,shade("925738",R.uniform(.92,1.07))+"/wood",.012)
+        with at(s*.1,2.2,-11.74,s*PI/2):
+            # Felt panels with buttons take the echo out of the room, a print in the middle.
+            for k in(-1,1):
+                for j in range(2):
+                    box(k*(1.02+.62*j),0,.02,.58,1.75,.05,["31695b","a65332"][(j+(k>0))%2]+"/cloth",.022)
+                    for q in(-.5,0,.5): knob(k*(1.02+.62*j),q,.047,.012,GG,8)
+            with at(0,0,0,0,0,0,.95): poster(3 if s>0 else 0)
+def frame_floor(x,z,w,d):
+    for s in(-1,1): box(x+s*w/2,.036,z,.03,.004,d,"b9ae8c/cloth",0); box(x,.036,z+s*d/2,w+.03,.004,.03,"b9ae8c/cloth",0)
+def salonbank():
+    G="31695b/cloth"; box(0,.24,0,.56,.45,.79,OAK,.014); box(0,.03,0,.5,.06,.72,"3b2a1e/plain",0); box(.02,.514,0,.6,.1,.788,G,.034); box(-.25,.84,0,.13,.6,.792,G,.045)
+    for z in(-.26,0,.26): box(-.182,.86,z,.02,.5,.22,G,.008); box(.02,.563,z,.5,.012,.22,G,.004)
+    for z in(-.13,.13): knob(-.176,.9,z,.012,GG,8)
+def salonbar():
+    box(0,.51,0,2.14,1.0,.51,IR,.018); box(0,1.04,0,2.19,.062,.56,CC+"/stone",.016); box(0,.05,.26,2.1,.08,.02,"0f2323/enamel",.004)
+    for j in range(4):
+        u=(j-1.5)*.51; box(u,.52,.264,.49,.89,.035,OAK,.01); frame(u,.5,.284,.43,.8,.045,.012,OAK,.004); tube([(u-.095,.843,.28),(u-.095,.843,.312),(u+.095,.843,.312),(u+.095,.843,.28)],.0085,GG,8)
+    M2="566862/metal"; box(.39,1.36,-.104,.96,.565,.24,M2,.028); box(.39,1.58,.04,.98,.19,.376,IR,.026); box(.39,1.101,.073,.96,.061,.356,"969c96/metal",.012); box(.39,1.68,.02,.94,.012,.34,GG,.003)
+    for s in(-1,1): tube([(.39+s*.46,1.7,-.12),(.39+s*.46,1.74,-.12),(.39+s*.46,1.74,.17),(.39+s*.46,1.7,.17)],.008,GG,7)
+    for j in range(28): box(.39+(j-13.5)*.031,1.134,.113,.011,.007,.24,IR,.002)
+    for u in(.18,.62):
+        lathe(u,1.415,.139,[(.045,0),(.062,.006),(.062,.07),(.05,.078)],GG,22); tube([(u,1.44,.19),(u+.03,1.436,.27)],.012,STEEL,8); tube([(u+.03,1.436,.27),(u+.06,1.428,.36)],.019,"3b2a1e/wood",10,end=.014)
+        lathe(u,1.385,.139,[(.008,0),(.012,.03)],GG,8); lathe_f(u,1.587,.226,.03,.012,STEEL,20); lathe_f(u,1.587,.238,.022,.003,"87edcb/lamp",16)
+    lathe_f(.4,1.587,.226,.045,.014,GG,26); lathe_f(.4,1.587,.24,.038,.002,"fff5de/enamel",24); box(.405,1.597,.243,.004,.034,.002,"963e4d/plain",0,roll=-.5)
+    for y in(1.09,1.39,1.69): box(-.566,y,0,.826,.026,.462,GG,.006)
+    for s in(-1,1):
+        for z in(-.21,.21): rod((-.566+s*.4,1.075,z),(-.566+s*.4,1.7,z),.018,GG,8)
+    box(-.566,1.665,.214,.77,.01,.016,LED,.002)
+def kaffeestrahl(): tube([(.18,1.421,.14),(.18,1.258,.14)],.004,"80441e/enamel",8)
+def schuerze():
+    """Apron wrapped round the body, origin at the feet, facing +z."""
+    n=20; vs=[]
+    for i in range(n+1):
+        a=-1.75+3.5*i/n
+        for y,w,d in((.74,.215,.19),(.9,.205,.185),(1.04,.19,.178),(1.09,.187,.176)): f=1+.02*m.sin(a*9)*(y<1); vs.append((w*m.sin(a)*f,y,.02+d*m.cos(a)*f))
+    add(vs,[(4*i+k,4*i+k+4,4*i+k+5,4*i+k+1) for i in range(n) for k in range(3)],"183333/cloth"); vs=[]
+    for i in range(9):
+        a=-.62+1.24*i/8
+        for y,w,d in((1.08,.2,.178),(1.2,.19,.184),(1.35,.17,.182)): vs.append((w*m.sin(a),y,.02+d*m.cos(a)))
+    add(vs,[(3*i+k,3*i+k+3,3*i+k+4,3*i+k+1) for i in range(8) for k in range(2)],"183333/cloth")
+    tube([(.19*m.sin(a),1.09,.021+.18*m.cos(a)) for a in[-3.1+6.2*i/28 for i in range(29)]],.009,"925738/cloth",6); box(0,.93,.21,.22,.13,.01,"204241/cloth",.004); box(0,1.24,.207,.12,.04,.008,GG,.003)
+    for s in(-1,1): tube([(s*.095,1.34,.178),(s*.1,1.44,.12),(s*.098,1.475,.02),(s*.09,1.44,-.08)],.011,"925738/cloth",7); knob(s*.092,1.325,.187,.01,GG,8)
+# ---- cleaning
+def kruemel(k):
+    q=random.Random(k)
+    for j in range(17):
+        r=.025+j*.012; a=j*2.4+k; s=.012+.004*(j%3); ball(r*m.sin(a),.006,r*m.cos(a),s,s*.6,s*q.uniform(.7,1.1),["613421","eda95e","8e5029"][j%3]+"/plain",7,5)
+def robertstation():
+    box(0,.009,.012,.456,.018,.55,"273033/enamel",.006); box(0,.26,-.226,.43,.51,.126,"e1d7c6/enamel",.028); box(0,.185,-.169,.39,.313,.039,"1e3736/enamel",.014)
+    for s in(-1,1): box(.19*s,.026,.033,.018,.024,.414,"a8a39b/enamel",.005); box(.064*s,.068,-.146,.038,.054,.022,"d4a554/metal",.004); lathe(.2*s,.018,.2,[(0,0),(.012,0),(.012,.006),(0,.008)],GG,10)
+    for j in range(17): box((j-8)*.017,.254,-.147,.008,.087,.007,"0e2021/plain",0)
+    say("ROBERT",0,.431,-.163,.05,c="1e3736/enamel",deep=.003); box(0,.517,-.226,.3,.01,.08,GG,.003)
+def ladelicht(): box(0,.376,-.157,.14,.009,.009,"6dffd3/lamp",.002)
+def robert():
+    lathe(0,.012,0,[(.14,0),(.166,.01),(.17,.03),(.17,.07),(.166,.08)],"20252a/enamel",44); lathe(0,.082,0,[(.166,0),(.169,.004),(.168,.022),(.155,.033),(0,.036)],"e8e2d6/enamel",44); lathe(0,.106,0,[(.049,0),(.049,.028),(.042,.034),(0,.034)],"23332f/enamel",26); lathe(0,.139,0,[(.043,-.002),(.043,.004),(.036,.007),(0,.007)],"c99257/metal",26)
+    lathe(0,.083,0,[(.17,0),(.1725,.003),(.17,.006)],"c99257/metal",44); box(0,.086,.169,.077,.01,.006,"87ffca/lamp",.002); box(0,.05,.166,.2,.04,.012,"303a3f/cloth",.004)
+    for s in(-1,1):
+        lathe(.12*s,.006,.09,[(0,0),(.016,0),(.016,.012),(0,.014)],"303a3f/enamel",10); ball(.05*s,.121,.1,.008,.004,.008,"1d2325/enamel",8,5)
+        for j in range(5): a=j*1.257; tube([(.12*s,.011,.09),(.12*s+.06*m.sin(a),.01,.09+.06*m.cos(a)),(.12*s+.105*m.sin(a),.004,.09+.105*m.cos(a))],.0035,"33312e/cloth",5,end=.0015)
+def besen():
+    tube([(0,.073,0),(.24,1.18,.36)],.0145,"b98a56/wood",12); tube([(.232,1.143,.348),(.243,1.194,.3645)],.0165,"259185/enamel",12); tube([(0,.073,0),(.02,.165,.03)],.021,"acb3b0/metal",12); box(0,.082,0,.38,.045,.085,"ba7742/wood",.014)
+    q=random.Random(3)
+    for j in range(24):
+        for k in(-1,0,1): x=(j-11.5)*.0155; tube([(x,.064,k*.02),(x*1.06+q.uniform(-.004,.004),.004,k*.034)],.0048,"51382b/cloth" if (j+k)%3 else "6b4c39/cloth",5,end=.0025)
+def saugduese():
+    box(0,.05,0,.416,.085,.17,"203541/enamel",.026); box(0,.052,-.087,.32,.012,.006,"abeaff/lamp",.002); box(0,.012,.03,.38,.016,.05,"51382b/cloth",.004); lathe(.19,.815,.28,[(0,0),(.05,.004),(.066,.03),(.067,.2),(.06,.226),(.03,.24),(0,.24)],"259185/enamel",26); lathe(.19,.9,.28,[(.0672,0),(.0685,.003),(.0685,.05),(.0672,.053)],"203541/enamel",26)
+    tube([(.19,.83,.24),(.1,.6,.16),(.05,.35,.06),(0,.1,0)],.017,"303a3f/enamel",9)
+# ---- build mode
+def baugriff():
+    """Gloved hand holding the miniature on a round wooden stand."""
+    g="413931/cloth"; lathe(0,-.0075,0,[(0,0),(.05,0),(.054,.002),(.054,.006),(.052,.0085),(0,.0085)],"875234/wood",40); lathe(0,-.0035,0,[(.0541,0),(.0548,.001),(.0541,.002)],"dea356/metal",40)
+    ball(.008,-.022,.007,.041,.016,.037,g,20,11); tube([(.022,-.025,.007),(.05,-.058,.028),(.092,-.115,.058)],.029,"234f46/cloth",18,end=.036); tube([(.03,-.034,.013),(.043,-.05,.022)],.032,"163631/cloth",18); tube([(.036,-.041,.017),(.04,-.046,.0195)],.0335,GG,18,caps=False)
+    for k in range(4):
+        z=.033-k*.018; t=-.054+.005*abs(k-1); tube([(-.004,-.024,z),(-.034,-.026,z),(t,-.018,z),(t+.001,-.009,z)],.0085,g,10,end=.0072); knob(t+.001,-.008,z,.0074,g,9)
+    tube([(.034,-.022,.024),(.03,-.018,.046),(.014,-.006,.058)],.0112,g,10,end=.0095); knob(.013,-.005,.0585,.0098,g,9)
+    for k in range(3): tube([(-.004+k*.0085,-.0375,-.018),(-.004+k*.0085,-.0378,.022)],.0012,"5c5145/cloth",5)
+def leiste(): box(0,0,0,1,1,1,"ffffff/base",0)
+def dampf(): ball(0,0,0,.046,.08,.046,"ffffff/base",12,8)
+
+jobs={"Fluegelfassade":fluegelfassade,"Fluegelwand":fluegelwand,"Treppenwand":treppenwand,"Lagerwand":lagerwand,"Lagerhalle":lagerhalle,"Depotregal":depotregal,"Verbinder":verbinder,"Galerie":galerie,"Glastuer0":lambda:glastuer(0),"Glastuer1":lambda:glastuer(1),"Wegweiser":wegweiser,"Treppe":treppe,
+ "Kellertreppe":kellertreppe,"Kellerwand":kellerwand,"Kelleroeffnung":kelleroeffnung,"Kellerabschluss":kellerabschluss,**{n+str(t):(lambda f=f,t=t:f(t)) for n,f in(("Badraum",badraum),("Badwasch",badwasch),("Badspiegel",badspiegel),("Badlicht",badlicht)) for t in(1,2,3)},"Tuerleiste":tuerleiste,"Spiegelglas":spiegelglas,
+ "Buero":buero,"Buerotuer":buerotuer,"Salonlager":salonlager,"Salonsperre":salonsperre,"Salon":salon,"Salonbank":salonbank,"Salonbar":salonbar,"Kaffeestrahl":kaffeestrahl,"Schuerze":schuerze,**{"Kruemel%d"%k:(lambda k=k:kruemel(k)) for k in range(3)},"Robertstation":robertstation,"Ladelicht":ladelicht,"Robert":robert,"Besen":besen,"Saugduese":saugduese,"Baugriff":baugriff,"Leiste":leiste,"Dampf":dampf}
+if __name__=="__main__":
+    names=sys.argv[1:] or list(jobs)
+    if names==["list"]: print(" ".join(jobs)); sys.exit()
+    if names[0].startswith("part"): k=int(names[0][4]); names=list(jobs)[k::4]
+    for n in names: R.seed(sum(map(ord,n))); jobs[n](); save(n)

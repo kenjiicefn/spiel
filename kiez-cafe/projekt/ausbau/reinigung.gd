@@ -1,6 +1,6 @@
 extends Node3D
 
-const Craft=preload("res://kern/crafts.gd")
+const Fit=preload("res://ausbau/einbau.gd")
 const Progress=preload("res://ausbau/progress.gd")
 const NAMES=["Besen","Staubsauger","Saugroboter"]
 const COST=[15,145,780]
@@ -58,55 +58,24 @@ func _ready():
 		add_child(pile)
 		piles.append(pile)
 		pile.visible=false
-		var c=Craft.new(pile,true)
-		for j in 17:
-			var r=.025+j*.012
-			var p=Vector3(sin(j*2.4)*r,.014,cos(j*2.4)*r)
-			c.ball(p,Vector3(.026+.008*(j%3),.015,.026),["613421","eda95e","8e5029"][j%3])
-		c.finish()
+		Fit.put(pile,"Kruemel%d"%(i%3))
 	add_child(station)
 	station.position=Vector3(HOME.x,0,HOME.y)
 	station.rotation.y=-PI/2
 	station.hide()
-	var frame=preload("res://produkte/barista.gd").new(station)
-	frame.casing(Vector3(0,.009,.012),Vector3(.456,.018,.55),.008,"273033",.23)
-	frame.casing(Vector3(0,.26,-.226),Vector3(.43,.51,.126),.033,"e1d7c6",.1)
-	frame.casing(Vector3(0,.185,-.169),Vector3(.39,.313,.039),.019,"1e3736",.29)
-	var dock=Craft.new(station,true)
-	for side in [-1,1]:
-		dock.box(Vector3(.19*side,.026,.033),Vector3(.018,.024,.414),"a8a39b")
-		dock.box(Vector3(.064*side,.068,-.146),Vector3(.038,.054,.022),"d4a554")
-	for j in 17: dock.box(Vector3((j-8)*.017,.254,-.147),Vector3(.008,.087,.007),"0e2021")
-	dock.finish()
-	preload("res://laden/arbeitsplatz.gd").label(station,"R O B E R T",Vector3(0,.431,-.158),.039)
+	Fit.put(station,"Robertstation")
 	station.add_child(charging)
-	Craft.new(charging).box(Vector3(0,.376,-.157),Vector3(.14,.009,.009),"6dffd3",Vector3.ZERO,true)
+	Fit.put(charging,"Ladelicht")
 	navigation.city=game.city
 	navigation.service=true
 	add_child(bot)
 	bot.visible=false
-	var a=Craft.new(bot,true)
-	for ring in [[.05,.34,.086,"20252a"],[.098,.334,.034,"e8e2d6"],[.122,.095,.031,"23332f"],[.139,.083,.009,"c99257"]]:
-		a.shape("tube",Vector3.UP*ring[0],Vector3(ring[1],ring[2],ring[1]),ring[3])
-	a.box(Vector3(0,.086,.165),Vector3(.077,.01,.009),"87ffca",Vector3.ZERO,true)
-	for side in [-1,1]:
-		for j in 5:
-			var p=Vector3(.12*side,.012,.09)
-			a.rod(p,p+Vector3(sin(j*1.257),0,cos(j*1.257))*.105,.009,"33312e")
-	a.finish()
+	Fit.put(bot,"Robert")
 	add_child(tool)
 	tool.visible=false
 	tool.add_child(nozzle)
-	a=Craft.new(tool,true)
-	a.rod(Vector3(0,.073,0),Vector3(.24,1.18,.36),.032,"acb3b0")
-	a.box(Vector3(0,.077,0),Vector3(.38,.057,.091),"ba7742")
-	for j in 24: a.box(Vector3((j-11.5)*.015,.032,0),Vector3(.012,.054,.062),"51382b")
-	a.finish()
-	a=Craft.new(nozzle,true)
-	a.box(Vector3(0,.058,0),Vector3(.416,.101,.17),"203541")
-	a.box(Vector3(0,.052,-.086),Vector3(.32,.012,.008),"abeaff",Vector3.ZERO,true)
-	a.shape("tube",Vector3(.19,.935,.28),Vector3(.134,.24,.134),"259185")
-	a.finish()
+	Fit.put(tool,"Besen")
+	Fit.put(nozzle,"Saugduese")
 
 func _input(e):
 	if !(e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_G): return

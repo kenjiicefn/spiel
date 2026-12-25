@@ -1,11 +1,6 @@
 extends RefCounted
-const Craft=preload("res://kern/crafts.gd")
-const Glass=preload("res://produkte/manufaktur.gd")
+const Fit=preload("res://ausbau/einbau.gd")
 const Human=preload("res://npc/person.gd")
-const WOOD="925738"
-const INK="183333"
-const GOLD="dbab63"
-const CREAM="eee2c9"
 const DEPOT={
 	"Fach":preload("res://ausbau/depot/Fach.scn"),
 	"Aufsatz":preload("res://ausbau/depot/Aufsatz.scn"),
@@ -78,11 +73,9 @@ func build(wing,city):
 	wing.gallery.add_child(seal)
 	wing.store.add_child(store_extension)
 	wing.store.add_child(racks)
-	var a=Craft.new(store_extension,true)
-	for y in [-.09,3.56]: a.box(Vector3(3,y,-19.4),Vector3(6,.18,10),"827c71")
+	Fit.put(store_extension,"Salonlager")
 	for side in [-1,1]:
 		var x=3+3*side
-		a.box(Vector3(x,1.8,-19.4),Vector3(.18,3.6,10.1),"687574")
 		for row in 2:
 			var pad=Vector3(3+side*2.,0,-19.37-row*1.72)
 			var kind=row+(2 if side>0 else 0)
@@ -91,9 +84,6 @@ func build(wing,city):
 			store_extension.add_child(stack)
 			pallet_stock.append([stack,kind])
 			preload("res://laden/lager.gd").delivery(stack,pad+Vector3.UP*.15,kind)
-			for d in [-1,1]:
-				a.box(pad+Vector3(0,.014,d*.72),Vector3(1.52,.012,.06),GOLD)
-			a.box(pad+Vector3(-side*.76,.014,0),Vector3(.06,.012,1.48),GOLD)
 		for col in 3:
 			var p=Vector3(x-.62*side,0,-14.9-col*1.41)
 			mount(store_extension,"Fach",p)
@@ -114,12 +104,10 @@ func build(wing,city):
 					cartons.append([box,kind,col*2+i])
 					mount(box,"Versand",Vector3.ZERO)
 					mount(box,"Marke"+str(kind),Vector3.ZERO)
-	a.box(Vector3(3,3.32,-16),Vector3(.4,.09,5.6),"fff4d8",Vector3.ZERO,true)
 	wing.light(store_extension,Vector3(3,2.8,-16.5))
 	wing.light(store_extension,Vector3(3,2.93,-20.4))
 	# Flush loading ramp with a steel lip and non-slip strips.
 	mount(store_extension,"Rampe",Vector3(3,0,-21.45))
-	city.signpost("WARENANNAHME",3,3.16,-23.28,.165).reparent(store_extension,false)
 	for level in 3:
 		var frame=Node3D.new()
 		store_extension.add_child(frame)
@@ -136,40 +124,15 @@ func build(wing,city):
 				var mini=preload("res://laden/lager.gd").mount(case_node,"Karton",Vector3.ZERO)
 				mini.scale=Vector3(1.17,.68,.5)
 				top_stock.append([case_node,k+(4 if side>0 else 0),[300,450,650][level]])
-	a.finish()
-	a=Craft.new(seal,true)
-	a.box(Vector3(1.6,1.9,-5),Vector3(2,3.8,.2),"284941")
-	for i in 10: a.box(Vector3(.7+.2*i,.535,-4.844),Vector3(.154,1.07,.083),"714835")
-	a.box(Vector3(1.6,1.095,-4.823),Vector3(2,.048,.12),GOLD)
-	a.finish()
-	a=Craft.new(room,true)
-	for x in [.61,2.59]: a.box(Vector3(x,1.87,-5),Vector3(.12,3.74,.34),WOOD)
-	a.box(Vector3(1.6,3.22,-5),Vector3(2,.99,.22),INK)
-	city.signpost("LESESALON",1.6,3.14,-4.86,.179).reparent(room,false)
-	a.box(Vector3(0,-.17,-9.5),Vector3(12,.34,9),INK)
-	for i in 48:
-		a.box(Vector3(-5.875+.25*i,0,-9.5),Vector3(.245,.023,9),["926342","805537","966748"][i%3])
-	a.box(Vector3(0,3.8,-9.5),Vector3(12,.24,9),CREAM)
-	a.box(Vector3(0,1.9,-14),Vector3(12,3.8,.18),"25483f")
+	Fit.put(seal,"Salonsperre")
+	Fit.put(room,"Salon")
 	for side in [-1,1]:
 		var x=side*3.
-		a.box(Vector3(x*2,1.9,-9.5),Vector3(.17,3.8,9),CREAM)
-		a.box(Vector3(x,.027,-11.72),Vector3(4.86,.028,3.12),"536964")
 		# Two independent acoustic rooms with an open entrance by the centre.
 		var panel=Vector3(3.88*side,1.85,-9.5)
-		Glass.glass(room,panel,Vector3(4.13,3.67,.029))
-		for y in [.13,1.06,2.88,3.62]:
-			a.box(Vector3(panel.x,y,-9.5),Vector3(4.23,.091,.13),INK)
-		for j in 5: a.box(Vector3(side*(1.79+j*1.04),1.85,-9.5),Vector3(.062,3.7,.12),INK)
-		for i in 28:
-			a.box(Vector3(side*(1.87+i*.145),.52,-9.5),Vector3(.097,1,.102),WOOD)
+		Fit.pane(room,panel,Vector3(4.13,3.67,.029))
 		for z in [-7.32,-11.65]:
 			wing.light(room,Vector3(x,2.83,z))
-			a.rod(Vector3(x,3.65,z),Vector3(x,2.86,z),.022,GOLD)
-			a.shape("pot",Vector3(x,2.79,z),Vector3(.64,.23,.55),INK)
-			a.ball(Vector3(x,2.66,z),Vector3(.51,.083,.46),"ffe8bd",true)
-		for i in 36:
-			a.box(Vector3(side*(.21+.155*i),1.76,-13.86),Vector3(.102,3.48,.085),WOOD)
 		var table=preload("res://ausbau/kuechentechnik/Lesetisch.scn").instantiate()
 		room.add_child(table)
 		table.position=Vector3(x,0,-12)
@@ -203,8 +166,6 @@ func build(wing,city):
 				pair[0].rotation.y=PI
 				pair[1].show()
 				readers.append([reader,pair[0],0 if side<0 else 3])
-	a.box(Vector3(0,1.85,-11.74),Vector3(.18,3.7,4.52),INK)
-	a.finish()
 	for i in 2:
 		var x=-4.31+i*2.7
 		var desk=Node3D.new()
@@ -213,47 +174,24 @@ func build(wing,city):
 		# Back counter facing the cashier, with a lit pastry case and espresso group.
 		var work=Node3D.new()
 		desk.add_child(work)
-		var lift=Craft.new(desk,true)
 		var hatch=preload("res://ausbau/blender/galerielift.scn").instantiate()
 		desk.add_child(hatch)
 		hatch.position=Vector3(x,2.17,-5.35)
-		var bench=Vector3(-5.37,0,-8.05-i*.83)
-		lift.box(bench+Vector3.UP*.27,Vector3(.56,.51,.79),WOOD)
-		lift.box(bench+Vector3.UP*.514,Vector3(.62,.094,.788),"31695b")
-		lift.box(bench+Vector3(-.25,.84,0),Vector3(.12,.62,.792),"31695b")
-		lift.finish()
+		Fit.put(desk,"Salonbank",Vector3(-5.37,0,-8.05-i*.83))
 		var platform=preload("res://ausbau/blender/hubtisch.scn").instantiate()
 		desk.add_child(platform)
 		lifts.append(platform)
 		work.position=Vector3(x,0,-5.285)
 		work.rotation.y=PI
 		var m=preload("res://produkte/barista.gd").new(work)
-		var bar=Craft.new(work,true)
-		m.casing(Vector3(0,.51,0),Vector3(2.14,1.,.51),.027,INK,.08)
-		m.casing(Vector3(0,1.04,0),Vector3(2.19,.062,.56),.021,CREAM,.08)
-		for j in 4:
-			var u=(j-1.5)*.51
-			m.casing(Vector3(u,.52,.264),Vector3(.49,.89,.035),.012,WOOD,.08)
-			bar.box(Vector3(u,.843,.298),Vector3(.19,.019,.04),GOLD)
-		m.casing(Vector3(.39,1.36,-.104),Vector3(.96,.565,.24),.036,"566862",.61)
-		m.casing(Vector3(.39,1.58,.04),Vector3(.98,.19,.376),.032,INK,.31)
-		m.casing(Vector3(.39,1.101,.073),Vector3(.96,.061,.356),.014,"969c96",.74)
-		for j in 28: bar.box(Vector3(.39+(j-13.5)*.031,1.135,.113),Vector3(.011,.005,.24),INK)
-		for u in [.18,.62]:
-			bar.shape("tube",Vector3(u,1.454,.139),Vector3(.124,.077,.124),GOLD)
-			bar.rod(Vector3(u,1.452,.155),Vector3(u+.06,1.444,.354),.034,INK)
-			bar.ball(Vector3(u,1.587,.233),Vector3(.04,.04,.011),"87edcb",true)
+		Fit.put(work,"Salonbar")
 		m.cup(Vector3(.62,1.14,.135))
-		for y in [1.09,1.39,1.69]:
-			bar.box(Vector3(-.566,y,0),Vector3(.826,.03,.462),GOLD)
-			if y<1.6:
-				for k in 3: m.pastry(Vector3(-.823+.244*k,y+.018,0),.098)
-		Glass.glass(work,Vector3(-.566,1.39,.236),Vector3(.82,.6,.012))
-		bar.box(Vector3(-.566,1.66,.214),Vector3(.77,.012,.019),"ffedc5",Vector3.ZERO,true)
-		bar.finish()
+		for y in [1.09,1.39]:
+			for k in 3: m.pastry(Vector3(-.823+.244*k,y+.018,0),.098)
+		Fit.pane(work,Vector3(-.566,1.39,.236),Vector3(.82,.6,.012))
 		var jet=Node3D.new()
 		work.add_child(jet)
-		Craft.new(jet).rod(Vector3(.18,1.421,.14),Vector3(.18,1.258,.14),.008,"80441e")
+		Fit.put(jet,"Kaffeestrahl")
 		jets.append(jet)
 		var counter=preload("res://ausbau/kuechentechnik/Salontheke.scn").instantiate()
 		desk.add_child(counter)
@@ -268,13 +206,7 @@ func build(wing,city):
 		tray.position=Vector3(x+.65,1.086,-6.98)
 		trays.append(tray)
 		staff.append(actor(x,-5.95,6+i,PI))
-		var apron=Craft.new(staff[i],true)
-		var height=1. if i==0 else .92
-		apron.shape("pot",Vector3(0,1.04*height,.021),Vector3(.422,.59*height,.37),INK)
-		apron.box(Vector3(0,1.21*height,.181),Vector3(.23,.268*height,.037),INK)
-		apron.box(Vector3(0,1.22*height,.208),Vector3(.133,.046,.014),GOLD)
-		for side in [-1,1]: apron.rod(Vector3(side*.1,1.32*height,.18),Vector3(side*.096,1.46*height,.01),.025,WOOD)
-		apron.finish()
+		Fit.put(staff[i],"Schuerze").scale.y=1. if i==0 else .92
 		guests.append(actor(x,-7.87,10+i,0.))
 
 func rack_label(city,parent,side,z,y,size):

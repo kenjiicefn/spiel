@@ -1,6 +1,6 @@
 extends RefCounted
 
-const Craft=preload("res://kern/crafts.gd")
+const Fit=preload("res://ausbau/einbau.gd")
 const Labeler=preload("res://laden/arbeitsplatz.gd")
 const NAMES=["Kellerzugang","WC","Spiegel","Waschplatz","Wand & Boden","Beleuchtung"]
 const STYLES=[
@@ -14,9 +14,6 @@ const ENTRY=Vector2(-192.95,-16.03)
 const EXIT=ENTRY
 var stairs=preload("res://ausbau/keller.gd").new()
 func landing(p): return stairs.allowed(p,self)
-const WHITE="f8f2e7"
-const BRASS="dbab63"
-const DARK="193537"
 var room=Node3D.new()
 var portal=Node3D.new()
 var last=[]
@@ -105,84 +102,10 @@ func refresh(b):
 	exit.position=Vector3(0,0,1.95)
 	exit.rotation.y=PI
 	Labeler.label(exit,"ZUR TREPPE",Vector3(0,2.44,.14),.12)
-	var a=Craft.new(room,true)
-	var m=preload("res://produkte/barista.gd").new(room)
-	var tile=["b8bbb4","739887","215755"][b[4]-1]
-	a.box(Vector3(0,-.08,0),Vector3(5,.12,4),"938778")
-	a.box(Vector3(0,2.88,0),Vector3(5,.16,4),WHITE)
-	for d in [-1,1]:
-		a.box(Vector3(2.5*d,1.4,0),Vector3(.1,2.8,4),tile)
-		a.box(Vector3(1.6*d,1.4,2.04),Vector3(1.8,2.8,.08),"e4d7bf")
-	a.box(Vector3(0,1.4,-2.04),Vector3(5,2.8,.08),"e4d7bf")
-	a.box(Vector3(0,2.6,2.04),Vector3(1.4,.4,.08),"e4d7bf")
-	for i in 10:
-		for j in 8:
-			a.box(Vector3(-2.25+i*.5,-.011,-1.75+j*.5),Vector3(.494,.022,.494),["b7ab96","cbbda9"][(i+j)%2] if b[4]<3 else ["344747","d4c8ad"][(i+j)%2])
-	for i in 20:
-		for j in 7:
-			a.box(Vector3(-2.375+.25*i,.2+.4*j,-1.986),Vector3(.244,.393,.029),tile)
-	for y in [.08,2.67]:
-		a.box(Vector3(0,y,-1.94),Vector3(4.92,.045,.045),BRASS if b[4]==3 else DARK)
-	if b[4]==1:
-		for i in 5:
-			var q=Vector3(-2.2+i*.936,2.44-.293*(i%3),-1.965)
-			for k in 6:
-				var end=q+Vector3(.048 if k%2 else -.033,-.074,0)
-				a.rod(q,end,.006,"665944")
-				q=end
-		for i in 20:
-			var h=.13+sin(i*4.4)*.105
-			a.box(Vector3(-2.28+.238*i,h*.5+.11,-1.968),Vector3(.019,h,.005),"928b70")
-	elif b[4]==3:
-		for d in [-1,1]:
-			for i in 10:
-				for j in 7:
-					a.box(Vector3(d*2.444,.2+.4*j,-1.8+.4*i),Vector3(.023,.393,.392),"184542" if (i+j)%2 else "1b4946")
-			for y in [.08,2.67]:
-				a.box(Vector3(d*2.419,y,0),Vector3(.034,.045,4),BRASS)
+	# Wall and floor, wash place, mirror frame and lights in three levels each.
+	for part in [["Badraum",4],["Badwasch",3],["Badspiegel",2],["Badlicht",5]]: Fit.put(room,part[0]+str(b[part[1]]))
 	preload("res://laden/sanitaer.gd").build(room,b[1])
 	mirror(b[2])
-	var sink=b[3]
-	var x=-.96
-	var hardware=["766c56","afbfbe",BRASS][sink-1]
-	if sink==1:
-		a.rod(Vector3(x,.81,-1.52),Vector3(x,.365,-1.52),.083,hardware)
-		a.rod(Vector3(x,.365,-1.52),Vector3(x,.365,-1.99),.083,hardware)
-		for y in [.39,.654,.731]: a.shape("tube",Vector3(x,y,-1.52),Vector3(.114,.049,.114),"975f39")
-		for d in [-1,1]:
-			a.rod(Vector3(x+.44*d,.374,-1.97),Vector3(x+.44*d,.802,-1.273),.036,hardware)
-			a.box(Vector3(x+.44*d,.781,-1.583),Vector3(.054,.045,.741),hardware)
-	else:
-		a.box(Vector3(x,.47,-1.597),Vector3(1.63,.67,.61),"a26a43")
-		for i in 24: a.box(Vector3(x-.75+.065*i,.48,-1.28),Vector3(.051,.604,.042),"bd8552")
-		for d in [-1,1]: a.box(Vector3(x+d*.4,.65,-1.247),Vector3(.257,.025,.04),BRASS)
-	m.casing(Vector3(x,.837,-1.579),Vector3(1.82,.094,.743),.034,DARK if sink==3 else WHITE,0.)
-	m.turn(Vector3(x,.881,-1.52),[[0,0],[184,0],[275,132],[276,153],[253,153],[165,28],[0,28]],WHITE)
-	a.shape("tube",Vector3(x,.912,-1.52),Vector3(.067,.009,.067),DARK)
-	a.rod(Vector3(x,.88,-1.842),Vector3(x,1.21,-1.842),.041,hardware)
-	a.rod(Vector3(x,1.19,-1.842),Vector3(x,1.19,-1.572),.041,hardware)
-	m.turn(Vector3(x+.56,.88,-1.62),[[0,0],[62,0],[62,140],[25,179],[25,211],[0,211]],tile)
-	a.box(Vector3(x+.53,1.1,-1.62),Vector3(.115,.023,.032),hardware)
-	for i in sink: m.casing(Vector3(x-.565,.926+i*.083,-1.51),Vector3(.4,.083,.32),.036,WHITE if i%2 else tile,0.)
-	if sink==3:
-		a.box(Vector3(x,.132,-1.325),Vector3(1.54,.02,.08),"ffcf81",Vector3.ZERO,true)
-		for i in 3:
-			a.box(Vector3(x-.565,.926+i*.083,-1.347),Vector3(.355,.009,.006),BRASS)
-		a.rod(Vector3(x+.09,1.03,-1.844),Vector3(x+.09,1.135,-1.844),.019,BRASS)
-		a.rod(Vector3(x,1.03,-1.844),Vector3(x+.09,1.03,-1.844),.03,BRASS)
-	for i in 2:
-		var size=1.13-.09*i
-		var q=Vector3(x,1.81,-1.913+.036*i)
-		var col="afced2" if i else ["716750","abbcbd",BRASS][b[2]-1]
-		if b[2]==1: a.box(q,Vector3(size,.89-.09*i,.037),col)
-		else: a.shape("tube",q,Vector3(size,.041,size),col,Vector3(PI/2,0,0),b[2]==3 and !i)
-	for d in [-1,1]:
-		a.shape("tube",Vector3(d,2.77,0),Vector3(.41,.069,.41),WHITE,Vector3.ZERO,true)
-		if b[5]>=2:
-			a.box(Vector3(x+d*.806,1.8,-1.907),Vector3(.09,.62,.112),BRASS)
-			a.rod(Vector3(x+d*.806,1.57,-1.83),Vector3(x+d*.806,2.03,-1.83),.06,WHITE,true)
-		if b[5]==3: a.box(Vector3(d*2.39,2.68,0),Vector3(.08,.047,4),"ffdfaa",Vector3.ZERO,true)
-	a.finish()
 	var light=OmniLight3D.new()
 	room.add_child(light)
 	light.position=Vector3(0,2.43,.2)
@@ -190,7 +113,6 @@ func refresh(b):
 	light.light_energy=1.35+.32*b[5]
 
 func door(n,t,title,controller):
-	var a=Craft.new(n,true)
 	var frame=preload("res://ausbau/kuechentechnik/ZargeMessing.scn") if t==3 else preload("res://ausbau/kuechentechnik/ZargeStahl.scn")
 	var pull=preload("res://ausbau/kuechentechnik/WCGriffMessing.scn") if t==3 else preload("res://ausbau/kuechentechnik/WCGriffStahl.scn")
 	n.add_child(frame.instantiate())
@@ -210,10 +132,9 @@ func door(n,t,title,controller):
 				var handle=pull.instantiate()
 				leaf.add_child(handle)
 				handle.position.x=-.085*d
-	a.box(Vector3(0,2.29,.278),Vector3(1.38,.013,.012),"ffe0a2",Vector3.ZERO,true)
+	Fit.put(n,"Tuerleiste")
 	controller.apply_pose()
 	Labeler.label(n,title,Vector3(0,2.43,.215),.119)
-	a.finish()
 
 # A small off-axis view through the mirror plane. The near plane excludes
 # the wall behind the glass. Layer 20 keeps the glass out of its own view.
@@ -230,17 +151,14 @@ func mirror(t):
 	view.add_child(eye)
 	eye.rotation.y=PI
 	eye.set_cull_mask_value(20,false)
-	glass=MeshInstance3D.new()
-	glass.mesh=QuadMesh.new()
-	glass.mesh.size=Vector2(1.04,1.04 if t>1 else .8)
-	glass.position=Vector3(-.96,1.81,-1.85)
+	glass=Fit.put(room,"Spiegelglas",Vector3(-.96,1.81,-1.85))
+	glass.scale=Vector3(1.04,1.04 if t>1 else .8,1)
 	glass.layers=1<<19
 	var mat=ShaderMaterial.new()
 	mat.shader=preload("res://spiegel.gdshader")
 	mat.set_shader_parameter("reflection",view.get_texture())
 	mat.set_shader_parameter("round_edge",t>1)
 	glass.material_override=mat
-	room.add_child(glass)
 
 func reflect_room(p):
 	if !room.visible or !is_instance_valid(view): return
