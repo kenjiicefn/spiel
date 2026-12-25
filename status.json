@@ -75,8 +75,8 @@
    "head_sha": "e4e6810a500320d23170499670254cc1715d1386",
    "display_title": "Merge pull request #299 from kenjiicefn/team/laden",
    "created_at": "2026-12-25T22:29:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -703,5 +703,5 @@
    }
   }
  ],
- "at": 1798237855574
+ "at": 1798237891751
 }
