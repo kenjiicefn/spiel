@@ -58,12 +58,20 @@
    "head_sha": "0f8d65131827d331e4efc384385373aa9c2313c9",
    "display_title": "Innenräume der Stadt nicht mehr als Straßenmauerwerk schattieren",
    "created_at": "2026-12-25T15:05:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.736",
+   "combined": true,
+   "file": {
+    "id": 17856021232,
+    "size_in_bytes": 111768058,
+    "expires_at": "2027-01-24T15:06:16Z",
+    "created_at": "2026-12-25T15:06:21Z"
+   }
   },
   {
    "id": 51803953117,
@@ -644,5 +652,5 @@
    }
   }
  ],
- "at": 1798211138655
+ "at": 1798211197394
 }
