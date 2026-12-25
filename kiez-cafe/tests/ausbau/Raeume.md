@@ -10,3 +10,5 @@ Flügelwand, Lagerhalle, Galerie, Treppenhaus, Kellerabgang, Kellerbad (drei Stu
 `kontakt.py` und `kontakt_import.gd` erzeugen die weichen Bodenschatten der Möbel. Sie entfernen auch die weißen Vorschauplatten, die unter Regal, Vitrine, Olivenbaum, Schallplattenbar und Podest lagen.
 
 `raeume.gd` wacht darüber, dass keine Grundform in den Code zurückkehrt. Vergleich (oben vorher, unten nachher): `vorschau/raeume.jpg`.
+
+`drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
