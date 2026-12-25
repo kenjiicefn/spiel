@@ -30,7 +30,7 @@
    "head_sha": "daf947e8ce817b006bc5218ce05320143fb5b8e4",
    "display_title": "Osttor, Hochbahn, neue Schaufenster, Depotgasse und Abendlicht",
    "created_at": "2026-12-25T17:26:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -544,5 +544,5 @@
    }
   }
  ],
- "at": 1798219621638
+ "at": 1798219636661
 }
