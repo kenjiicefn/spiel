@@ -13,32 +13,14 @@ static func pastry(node,j):
 
 static func fountain(root):
 	var m=Model.new(root)
-	var g=root.g
 	var p=Vector3(24,0,31)
 	m.mount(preload("res://stadt/markt/Marktbrunnen.scn"),p)
 	var liquid=ShaderMaterial.new()
-	liquid.shader=preload("res://brunnen.gdshader")
+	liquid.shader=preload("res://stadt/becken.gdshader")
 	for ring in [[[0,514],[2512,514]],[[0,1625],[1030,1625]]]:
 		m.turn(p,ring,"529f96").material_override=liquid
-	for i in 14:
-		var a=i*TAU/14
-		var d=Vector3(sin(a),0,cos(a))
-		var last=p+d*1.11+Vector3.UP*1.567
-		for j in range(1,17):
-			var t=j/16.
-			var end=p+d*(1.11+.8*t)+Vector3.UP*(1.567+.74*t-1.79*t*t)
-			g.rod(last,end,.037-.012*t,"a2e3e5")
-			last=end
 	root.fountain_drops(p)
-	for i in 7:
-		var a=i*TAU/7.
-		var dir=Vector3(sin(a),0,cos(a))
-		var last=p+Vector3.UP*2.07
-		for j in range(1,17):
-			var f=j/16.
-			var next=p+dir*.74*f+Vector3.UP*(2.07+3.24*f-3.68*f*f)
-			g.rod(last,next,.022,"abdce4")
-			last=next
+	root.fountain_jets(p)
 
 static func furniture(city,id):
 	var node=Node3D.new()

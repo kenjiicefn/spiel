@@ -166,6 +166,38 @@ func fountain_drops(origin):
 	jets.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(jets)
 
+# Fourteen low jets from the rim nozzles and seven from the column.
+func fountain_jets(origin):
+	var batch=MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.use_colors=true
+	batch.use_custom_data=true
+	var tube=CylinderMesh.new()
+	tube.top_radius=1.
+	tube.bottom_radius=1.
+	tube.height=1.
+	tube.radial_segments=8
+	tube.rings=18
+	tube.cap_top=false
+	tube.cap_bottom=false
+	batch.mesh=tube
+	batch.instance_count=21
+	for i in 21:
+		var low=i<14
+		var turn=i*TAU/14. if low else (i-14)*TAU/7.
+		batch.set_instance_transform(i,Transform3D(Basis(Vector3.UP,turn),Vector3.ZERO))
+		batch.set_instance_custom_data(i,Color(1.11,1.567,.8,.74) if low else Color(0,2.07,.74,3.24))
+		batch.set_instance_color(i,Color(1.79,.02,0) if low else Color(3.68,.014,0))
+	var jets=MultiMeshInstance3D.new()
+	jets.name="Wasserstrahlen"
+	jets.multimesh=batch
+	jets.material_override=ShaderMaterial.new()
+	jets.material_override.shader=preload("res://stadt/strahl.gdshader")
+	jets.position=origin
+	jets.custom_aabb=AABB(Vector3(-2,.4,-2),Vector3(4,2.6,4))
+	jets.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(jets)
+
 func tree(x, z):
 	if z==33 and x in [9,39]:
 		Advent.tree(g,x,z)

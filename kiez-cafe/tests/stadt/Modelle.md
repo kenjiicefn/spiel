@@ -10,3 +10,6 @@ Der Import bündelt die Geometrie nach Material, erhält die lokale Ausrichtung 
 
 ## Eigene Einbauten der Marktläden
 `marktladen.py` erzeugt Obstbank, Brotregal, Röst-Bar und Kaffeelager in Blender 4.3, `marktladen_import.gd` legt sie mit LODs unter `stadt/markt/` ab. Alle vier bleiben auf der alten Stellfläche von 0,77 × 5,17 m, Laufwege und Kollision sind unverändert. Vergleich (oben vorher, unten nachher): `vorschau/marktladen.jpg`.
+
+## Brunnenwasser
+`strahl.gdshader` biegt 21 durchscheinende Strahlen entlang ihrer Wurfbahn, `becken.gdshader` zeichnet Ringe an der Auftrefflinie. Vergleich (links vorher, rechts nachher): `vorschau/brunnen.jpg`.
