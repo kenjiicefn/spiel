@@ -91,8 +91,8 @@
    "head_sha": "b56b89607a593ea2076c767f113cff5ad3c8cfb2",
    "display_title": "Merge pull request #290 from kenjiicefn/team/kern",
    "created_at": "2026-12-25T20:43:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -623,5 +623,5 @@
    }
   }
  ],
- "at": 1798231524460
+ "at": 1798231566303
 }
