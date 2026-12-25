@@ -56,6 +56,7 @@ var jets=[]
 var actors=[]
 var store_extension=Node3D.new()
 var racks=Node3D.new()
+var bays
 
 func actor(x,z,id,angle):
 	var a=Human.new()
@@ -74,30 +75,33 @@ func build(wing,city):
 	wing.store.add_child(store_extension)
 	wing.store.add_child(racks)
 	Fit.put(store_extension,"Salonlager")
+	bays=preload("res://ausbau/regale.gd").new(store_extension)
 	for side in [-1,1]:
 		var x=3+3*side
 		for row in 2:
 			var pad=Vector3(3+side*2.,0,-19.37-row*1.72)
 			var kind=row+(2 if side>0 else 0)
-			mount(store_extension,"Europalette",pad)
+			var pallet=bays.pieces[6+kind]
+			mount(pallet,"Europalette",pad)
 			var stack=Node3D.new()
-			store_extension.add_child(stack)
+			pallet.add_child(stack)
 			pallet_stock.append([stack,kind])
 			preload("res://laden/lager.gd").delivery(stack,pad+Vector3.UP*.15,kind)
 		for col in 3:
 			var p=Vector3(x-.62*side,0,-14.9-col*1.41)
-			mount(store_extension,"Fach",p)
+			var bay=bays.pieces[col+(3 if side>0 else 0)]
+			mount(bay,"Fach",p)
 			for level in 4:
 				var origin=p+Vector3.UP*(.16+.69*level)
 				var tag=city.signpost(("A" if side<0 else "B")+str(col+1)+" · 0"+str(level+1),origin.x-side*.46,origin.y+.011,origin.z,.048,-side*PI/2)
-				tag.reparent(store_extension,false)
+				tag.reparent(bay,false)
 				labels.append([tag,level+(4 if side>0 else 0),col])
 				if col==1 and level==3:
-					headers.append(rack_label(city,store_extension,side,origin.z,2.77,.061))
+					headers.append(rack_label(city,bay,side,origin.z,2.77,.061))
 				for i in 2:
 					var v=origin+Vector3(0,.29,.315-i*.63)
 					var box=Node3D.new()
-					store_extension.add_child(box)
+					bay.add_child(box)
 					box.position=v
 					box.rotation.y=-side*PI/2
 					var kind=level+(4 if side>0 else 0)
@@ -109,12 +113,13 @@ func build(wing,city):
 	# Flush loading ramp with a steel lip and non-slip strips.
 	mount(store_extension,"Rampe",Vector3(3,0,-21.45))
 	for level in 3:
-		var frame=Node3D.new()
-		store_extension.add_child(frame)
-		high_racks.append(frame)
+		high_racks.append([])
 		var z=-14.9-level*1.41
 		for side in [-1,1]:
 			var x=3+side*2.38
+			var frame=Node3D.new()
+			bays.pieces[level+(3 if side>0 else 0)].add_child(frame)
+			high_racks[level].append(frame)
 			mount(frame,"Aufsatz",Vector3(x,0,z))
 			top_labels.append([rack_label(city,frame,side,z,3.261,.045),level,4 if side>0 else 0])
 			for k in 4:
@@ -124,6 +129,7 @@ func build(wing,city):
 				var mini=preload("res://laden/lager.gd").mount(case_node,"Karton",Vector3.ZERO)
 				mini.scale=Vector3(1.17,.68,.5)
 				top_stock.append([case_node,k+(4 if side>0 else 0),[300,450,650][level]])
+	bays.centre()
 	Fit.put(seal,"Salonsperre")
 	Fit.put(room,"Salon")
 	for side in [-1,1]:
@@ -226,8 +232,10 @@ func refresh(s):
 	var w=s.get("winter",{})
 	var fit=w.get("fit",0)
 	store_extension.visible=bool(fit&16)
-	for level in 3: high_racks[level].visible=bool(s.get("interior",0)&(4<<level))
+	for level in 3:
+		for frame in high_racks[level]: frame.visible=bool(s.get("interior",0)&(4<<level))
 	if store_extension.visible:
+		bays.refresh(s)
 		for entry in cartons:
 			entry[0].visible=Supply.count(s,entry[1])>50*entry[2]
 		for entry in pallet_stock:
