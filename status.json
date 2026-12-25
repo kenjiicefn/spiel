@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 51852253774,
+   "run_number": 1287,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "94ba8dee27b93b62f5127adfeb24cc61d3007f74",
+   "display_title": "Merge pull request #293 from kenjiicefn/team/kern",
+   "created_at": "2026-12-25T21:42:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51852033274,
    "run_number": 1286,
    "head_branch": "team/stadt",
@@ -77,12 +91,42 @@
    "head_sha": "cf39fd1723f0e3e18c9c10a0198f4155a1822283",
    "display_title": "Büro: Seite für Lieferwagen und Filiale",
    "created_at": "2026-12-25T21:40:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.880",
+   "combined": true,
+   "file": {
+    "id": 17874213731,
+    "size_in_bytes": 154341207,
+    "expires_at": "2027-01-24T21:42:18Z",
+    "created_at": "2026-12-25T21:42:25Z"
+   }
+  },
+  {
+   "id": 51852032750,
+   "run_number": 1285,
+   "head_branch": "team/interface",
+   "head_sha": "cf39fd1723f0e3e18c9c10a0198f4155a1822283",
+   "display_title": "Büro: Seite für Lieferwagen und Filiale",
+   "created_at": "2026-12-25T21:40:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.880",
+   "combined": false,
+   "file": {
+    "id": 17874711360,
+    "size_in_bytes": 150670837,
+    "expires_at": "2027-01-24T21:41:26Z",
+    "created_at": "2026-12-25T21:41:32Z"
+   }
   },
   {
    "id": 51852029293,
@@ -91,12 +135,42 @@
    "head_sha": "44c8de93c551d39ba52200fbd31fc2be2280f89d",
    "display_title": "Gäste: kein Sprung mehr auf dem Heimweg",
    "created_at": "2026-12-25T21:40:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.879",
+   "combined": true,
+   "file": {
+    "id": 17873972433,
+    "size_in_bytes": 154341204,
+    "expires_at": "2027-01-24T21:42:26Z",
+    "created_at": "2026-12-25T21:42:32Z"
+   }
+  },
+  {
+   "id": 51852029293,
+   "run_number": 1284,
+   "head_branch": "team/npc",
+   "head_sha": "44c8de93c551d39ba52200fbd31fc2be2280f89d",
+   "display_title": "Gäste: kein Sprung mehr auf dem Heimweg",
+   "created_at": "2026-12-25T21:40:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.879",
+   "combined": false,
+   "file": {
+    "id": 17874895531,
+    "size_in_bytes": 150669600,
+    "expires_at": "2027-01-24T21:41:29Z",
+    "created_at": "2026-12-25T21:41:36Z"
+   }
   },
   {
    "id": 51852026791,
@@ -631,35 +705,7 @@
     "expires_at": "2027-01-24T20:02:34Z",
     "created_at": "2026-12-25T20:02:42Z"
    }
-  },
-  {
-   "id": 51840394040,
-   "run_number": 1265,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1b92147947e744412f3f5e06ffaa0b0d2034b898",
-   "display_title": "Merge pull request #289 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-25T20:01:34Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 51840386866,
-   "run_number": 1264,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7ca1197a09f4b555246e264e2625ba1222ecf836",
-   "display_title": "Merge pull request #287 from kenjiicefn/team/npc",
-   "created_at": "2026-12-25T20:01:30Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798234948879
+ "at": 1798234961620
 }
