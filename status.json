@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 51862687198,
+   "run_number": 1336,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2244e1a7b752b620df96205d5979903e3869fd3c",
+   "display_title": "Merge pull request #312 from kenjiicefn/team/npc",
+   "created_at": "2026-12-25T23:14:09Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51862454946,
    "run_number": 1335,
    "head_branch": "team/npc",
    "head_sha": "a404d66bc6b223aefa4d433fe875124097ee5caa",
    "display_title": "Gäste steigen sichtbar aus Auto und Bus",
    "created_at": "2026-12-25T23:12:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.930",
+   "combined": true,
+   "file": {
+    "id": 17878945187,
+    "size_in_bytes": 157109620,
+    "expires_at": "2027-01-24T23:13:51Z",
+    "created_at": "2026-12-25T23:13:58Z"
+   }
+  },
+  {
+   "id": 51862454946,
+   "run_number": 1335,
+   "head_branch": "team/npc",
+   "head_sha": "a404d66bc6b223aefa4d433fe875124097ee5caa",
+   "display_title": "Gäste steigen sichtbar aus Auto und Bus",
+   "created_at": "2026-12-25T23:12:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.930",
+   "combined": false,
+   "file": {
+    "id": 17878163245,
+    "size_in_bytes": 157109152,
+    "expires_at": "2027-01-24T23:13:06Z",
+    "created_at": "2026-12-25T23:13:14Z"
+   }
   },
   {
    "id": 51862421740,
@@ -661,5 +705,5 @@
    "common": true
   }
  ],
- "at": 1798240416094
+ "at": 1798240457023
 }
