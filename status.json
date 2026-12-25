@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 51857672535,
+   "run_number": 1303,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2a276bd07e21e43c58b8f02a8bee09d731d0c978",
+   "display_title": "Merge pull request #300 from kenjiicefn/team/interface",
+   "created_at": "2026-12-25T22:29:59Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 51857666421,
+   "run_number": 1302,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e4e6810a500320d23170499670254cc1715d1386",
+   "display_title": "Merge pull request #299 from kenjiicefn/team/laden",
+   "created_at": "2026-12-25T22:29:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51857637481,
    "run_number": 1301,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "5e7466c7dbf27c16e1d2b3ffcbac1f4db5e833dc",
    "display_title": "Merge pull request #298 from kenjiicefn/team/npc",
    "created_at": "2026-12-25T22:29:38Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +75,42 @@
    "head_sha": "b1b9c48be9165f6df61135d6277305fa179b6f49",
    "display_title": "Scanner: Rückmeldung für Küchengeräte",
    "created_at": "2026-12-25T22:28:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.895",
+   "combined": true,
+   "file": {
+    "id": 17876890827,
+    "size_in_bytes": 154347541,
+    "expires_at": "2027-01-24T22:29:47Z",
+    "created_at": "2026-12-25T22:29:54Z"
+   }
+  },
+  {
+   "id": 51857476577,
+   "run_number": 1300,
+   "head_branch": "team/produkte",
+   "head_sha": "b1b9c48be9165f6df61135d6277305fa179b6f49",
+   "display_title": "Scanner: Rückmeldung für Küchengeräte",
+   "created_at": "2026-12-25T22:28:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.895",
+   "combined": false,
+   "file": {
+    "id": 17875972663,
+    "size_in_bytes": 154340804,
+    "expires_at": "2027-01-24T22:28:57Z",
+    "created_at": "2026-12-25T22:29:03Z"
+   }
   },
   {
    "id": 51857473372,
@@ -681,51 +739,7 @@
     "expires_at": "2027-01-24T21:24:15Z",
     "created_at": "2026-12-25T21:24:23Z"
    }
-  },
-  {
-   "id": 51849953641,
-   "run_number": 1278,
-   "head_branch": "team/npc",
-   "head_sha": "44c8de93c551d39ba52200fbd31fc2be2280f89d",
-   "display_title": "Gäste drehen auf dem Heimweg um statt zu springen, strengerer Anreise…",
-   "created_at": "2026-12-25T21:22:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.873",
-   "combined": true,
-   "file": {
-    "id": 17873287121,
-    "size_in_bytes": 154341193,
-    "expires_at": "2027-01-24T21:24:32Z",
-    "created_at": "2026-12-25T21:24:40Z"
-   }
-  },
-  {
-   "id": 51849946698,
-   "run_number": 1277,
-   "head_branch": "team/kern",
-   "head_sha": "6a05abbf1d948cf613c6951e895910d4313b690f",
-   "display_title": "Sichtweiten und Schatten nach Modellgröße, Test für sechs alte Spiels…",
-   "created_at": "2026-12-25T21:22:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.872",
-   "combined": true,
-   "file": {
-    "id": 17873960613,
-    "size_in_bytes": 154341193,
-    "expires_at": "2027-01-24T21:24:16Z",
-    "created_at": "2026-12-25T21:24:23Z"
-   }
   }
  ],
- "at": 1798237791234
+ "at": 1798237807026
 }
