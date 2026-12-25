@@ -393,7 +393,10 @@ func business(s, b, w, food, order_name, total):
 	var hour=clampf((s.minute-480.)/720.,0.,1.)
 	daylight.rotation_degrees=Vector3(-19.-sin(hour*PI)*32.,-44.+hour*96.,0)
 	var cover=s.get("weather",0)
-	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open]
+	# String lights go dark while the announced power cut lasts.
+	var event=s.get("event",{})
+	var dark=event.get("id",-1)==0 and event.get("stage",0)==1 and event.get("choice",-1)!=0
+	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open, dark]
 	if look != last_look:
 		last_look = look
 		for mat in shop_mats: mat.set_shader_parameter("venue", s.theme)
@@ -412,7 +415,7 @@ func business(s, b, w, food, order_name, total):
 		for light in lights: light.visible = s.evening
 		entrance.text = "OFFEN" if s.open else "GESCHLOSSEN"
 		entrance.pixel_size = (0.138 if s.open else 0.093) / 84.0
-		bulbs.visible = s.strings
+		bulbs.visible = s.strings and !dark
 		exterior_title.text = s.brand.to_upper()
 	desk.refresh(s,get_parent().shot)
 	display.update(s,food)
