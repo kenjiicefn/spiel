@@ -8,10 +8,46 @@ uniform int venue;
 // Paint for the plain café walls, negative keeps the style. Floor patterns below.
 uniform vec3 wall_paint=vec3(-1.);
 uniform int floor_style=0;
+uniform int paper_style=0;
 uniform sampler2D surface:filter_linear_mipmap_anisotropic,repeat_enable;
 varying vec3 p;
 varying vec3 norm;
 varying flat float finish_id;
+// Wallpaper motif on q in metres: 1 is the lighter print, -1 the darker line.
+float wallpaper(vec2 q,int style){
+ float w=fwidth(q.x)+fwidth(q.y)+.0008;
+ if(style==1){
+  // Broad stripes with a fine line on both sides.
+  float x=abs(fract(q.x/.24)-.5)*.24;
+  return smoothstep(-w,w,.052-x)-.8*(1.-smoothstep(.0018,.0018+w,abs(x-.064)));
+ }
+ if(style==2){
+  // Diamond lattice with a small lozenge in every field.
+  vec2 d=vec2(q.x/.2+q.y/.3,q.x/.2-q.y/.3);
+  vec2 f=abs(fract(d)-.5);
+  float line=1.-smoothstep(.011,.011+w*5.,.5-max(f.x,f.y));
+  float gem=1.-smoothstep(.1,.1+w*5.,max(f.x,f.y));
+  return gem-.8*line;
+ }
+ // Climbing leaves on gently waving stems, every second row shifted.
+ float column=floor(q.x/.3);
+ vec2 g=vec2((fract(q.x/.3)-.5)*.3,q.y+mod(column,2.)*.11);
+ float stem=.026*sin(g.y*14.28);
+ float v=-.8*(1.-smoothstep(.0022,.0022+w,abs(g.x-stem)));
+ for(int side=-1;side<=1;side+=2){
+  float shift=side>0?0.:.11;
+  float row=floor((g.y+shift)/.22);
+  float cy=(row+.5)*.22-shift;
+  vec2 l=vec2((g.x-.026*sin(cy*14.28))*float(side),g.y-cy);
+  l=mat2(vec2(.819,-.574),vec2(.574,.819))*l;
+  l.x-=.07;
+  float leaf=abs(l.y)-.036*(1.-l.x*l.x/.0045)*(1.-l.x*4.);
+  float blade=step(abs(l.x),.067)*(1.-smoothstep(-w,w,leaf));
+  v=mix(v,1.,blade);
+  v=mix(v,-.6,blade*(1.-smoothstep(.0012,.0012+w,abs(l.y))));
+ }
+ return v;
+}
 // Colour of a laid floor. Returns the joint darkness in w.
 vec4 flooring(vec2 q,int style){
  if(style==3){
@@ -94,7 +130,15 @@ void fragment(){
   if(brick) c=mix(c,vec3(dot(c,vec3(.6,.28,.12)))*(venue==1?vec3(1.49,1.32,1.08):vec3(.57,.69,.79)),.79);
  }
  // Plain wall areas above the wainscot on both side walls.
- if(wall_paint.r>=0. && n.x>.65 && !unlit && p.y>1.07 && p.y<4.2 && p.z>-5. && p.z<6.1 && ((p.x>-6.12&&p.x<-5.8)||(p.x>11.7&&p.x<12.2))) c=wall_paint;
+ bool plain=n.x>.65 && !unlit && p.y>1.07 && p.y<4.2 && p.z>-5. && p.z<6.1 && ((p.x>-6.12&&p.x<-5.8)||(p.x>11.7&&p.x<12.2));
+ if(plain && wall_paint.r>=0.) c=wall_paint;
+ // Boards and frames on the wall keep a plain face.
+ if(plain && paper_style>0 && (p.x<-5.9||p.x>0.)){
+  float motif=wallpaper(p.zy,paper_style);
+  // Light walls get a darker print, dark walls a lighter one.
+  vec3 print_tone=dot(c,vec3(.33))>.42?c*vec3(.74,.77,.7):c*1.28+.045;
+  c=motif>0.?mix(c,print_tone,motif):c*(1.+.42*motif);
+ }
  float height=tex.g;
  if(timber){
   vec2 grain=uv.yx*vec2(.55,1.28);
