@@ -47,12 +47,42 @@
    "head_sha": "3c9d2e62fa786c87862209391583966050baa6bd",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T19:27:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.829",
+   "combined": true,
+   "file": {
+    "id": 17868452425,
+    "size_in_bytes": 145875703,
+    "expires_at": "2027-01-24T19:28:54Z",
+    "created_at": "2026-12-25T19:28:59Z"
+   }
+  },
+  {
+   "id": 51836451490,
+   "run_number": 1234,
+   "head_branch": "team/interface",
+   "head_sha": "3c9d2e62fa786c87862209391583966050baa6bd",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T19:27:50Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.829",
+   "combined": false,
+   "file": {
+    "id": 17868700951,
+    "size_in_bytes": 104654758,
+    "expires_at": "2027-01-24T19:28:53Z",
+    "created_at": "2026-12-25T19:28:59Z"
+   }
   },
   {
    "id": 51836446488,
@@ -61,12 +91,20 @@
    "head_sha": "3c9d2e62fa786c87862209391583966050baa6bd",
    "display_title": "Kleinteile der Oberfläche aus Blender",
    "created_at": "2026-12-25T19:27:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.828",
+   "combined": true,
+   "file": {
+    "id": 17868915109,
+    "size_in_bytes": 145875701,
+    "expires_at": "2027-01-24T19:29:00Z",
+    "created_at": "2026-12-25T19:29:07Z"
+   }
   },
   {
    "id": 51836443961,
@@ -89,12 +127,20 @@
    "head_sha": "0e656fb3c3e1032f9996b0f1dc39d209059a9682",
    "display_title": "Lounge und Bestellterminal aus Blender",
    "created_at": "2026-12-25T19:27:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.826",
+   "combined": true,
+   "file": {
+    "id": 17867533432,
+    "size_in_bytes": 145875701,
+    "expires_at": "2027-01-24T19:29:02Z",
+    "created_at": "2026-12-25T19:29:09Z"
+   }
   },
   {
    "id": 51836436129,
@@ -103,12 +149,42 @@
    "head_sha": "7fd6367412196cb282aabeda1832f412ab8ae800",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T19:27:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.825",
+   "combined": true,
+   "file": {
+    "id": 17868805433,
+    "size_in_bytes": 145875703,
+    "expires_at": "2027-01-24T19:29:06Z",
+    "created_at": "2026-12-25T19:29:12Z"
+   }
+  },
+  {
+   "id": 51836436129,
+   "run_number": 1230,
+   "head_branch": "team/npc",
+   "head_sha": "7fd6367412196cb282aabeda1832f412ab8ae800",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T19:27:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.825",
+   "combined": false,
+   "file": {
+    "id": 17868526298,
+    "size_in_bytes": 106265847,
+    "expires_at": "2027-01-24T19:28:24Z",
+    "created_at": "2026-12-25T19:28:28Z"
+   }
   },
   {
    "id": 51836431247,
@@ -117,12 +193,42 @@
    "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T19:27:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.824",
+   "combined": true,
+   "file": {
+    "id": 17867933165,
+    "size_in_bytes": 145875696,
+    "expires_at": "2027-01-24T19:28:56Z",
+    "created_at": "2026-12-25T19:29:04Z"
+   }
+  },
+  {
+   "id": 51836431247,
+   "run_number": 1229,
+   "head_branch": "team/laden",
+   "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T19:27:39Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.824",
+   "combined": false,
+   "file": {
+    "id": 17868675148,
+    "size_in_bytes": 107819365,
+    "expires_at": "2027-01-24T19:28:21Z",
+    "created_at": "2026-12-25T19:28:25Z"
+   }
   },
   {
    "id": 51836430934,
@@ -153,12 +259,20 @@
    "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
    "display_title": "Modellimport für alle Bereiche",
    "created_at": "2026-12-25T19:27:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.822",
+   "combined": true,
+   "file": {
+    "id": 17868840391,
+    "size_in_bytes": 145701053,
+    "expires_at": "2027-01-24T19:28:59Z",
+    "created_at": "2026-12-25T19:29:06Z"
+   }
   },
   {
    "id": 51836418017,
@@ -167,12 +281,20 @@
    "head_sha": "846f6646ea97b57817c6298f5194c3fe5e0683c4",
    "display_title": "Bausatz: Kantenflächen zeigen nach außen",
    "created_at": "2026-12-25T19:27:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.821",
+   "combined": true,
+   "file": {
+    "id": 17868690583,
+    "size_in_bytes": 145271075,
+    "expires_at": "2027-01-24T19:28:59Z",
+    "created_at": "2026-12-25T19:29:04Z"
+   }
   },
   {
    "id": 51834793740,
@@ -599,5 +721,5 @@
    }
   }
  ],
- "at": 1798226942392
+ "at": 1798226957963
 }
