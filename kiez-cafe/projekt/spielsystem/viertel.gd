@@ -236,6 +236,29 @@ static func leaving(s,key):
 static func lane(s,key,wish):
 	return [1,1,2,2][wish] if leaving(s,key) else wish
 
+# Still on the way back to the bus, or waiting for the next one.
+static func at_stop(s,key):
+	var trip=s.get("travel",{}).get(key,[])
+	var visit=s.visits[key]
+	if trip.is_empty() or visit.is_empty() or trip[0].y<=10. or trip[1]>visit[0]: return false
+	return s.time<away(s,key)+12.+(60. if owns(s,6) else 90.)
+
+# A car waits for its guest, however long the queue or the stay takes.
+static func hold(s):
+	var latest={}
+	for key in s.get("travel",{}):
+		var trip=s.travel[key]
+		if trip[2]>=0 and (!latest.has(trip[2]) or s.travel[latest[trip[2]]][1]<trip[1]): latest[trip[2]]=key
+	for bay in latest:
+		var key=latest[bay]
+		var trip=s.travel[key]
+		var visit=s.visits[key]
+		var stays=key==int(s.sold+s.lost)%12
+		if !visit.is_empty() and visit[0]>=trip[1]:
+			var loft=visit.size()>3 and visit[3][0].x>90
+			stays=s.time<visit[0]+(52. if loft else (29. if visit[1]>=0 else 6.))+(absf(trip[0].x+2.2)+2.)/1.35+4.2
+		if stays and s.parking_until[bay]>s.time: s.parking_until[bay]=maxf(s.parking_until[bay],s.time+6.)
+
 # The next guests set out early, so nobody has to appear at the door.
 static func prepare(s):
 	var serial=int(s.sold+s.lost)
@@ -245,7 +268,7 @@ static func prepare(s):
 		if posmod(key-serial,12)>4: s.coming.erase(key)
 	for k in range(1,ahead+1):
 		var key=(serial+k)%12
-		if s.coming.has(key) or rides(s,serial+k): continue
+		if s.coming.has(key) or rides(s,serial+k) or at_stop(s,key): continue
 		# Two guests from the same direction keep some distance.
 		s.coming[key]=[away(s,key)+1.7*int(key%4 in [2,3]),lane(s,key,key%4)]
 		s.travel.erase(key)
@@ -277,7 +300,7 @@ static func route(s):
 		var line=LINES[s.coming[key][1]]
 		trip=[line.back(),s.coming[key][0]+length(line)/WALK,-1,s.coming[key][1]]
 	s.travel[key]=trip
-	s.arrive=maxf(s.arrive,maxf(t,trip[1])+5.+trip[0].distance_to(Vector2(0,6.65))/1.6)
+	s.arrive=maxf(s.arrive,maxf(t,trip[1])+5.+(2.6 if trip[2]>=0 or trip[0].y>10. else 0.)+trip[0].distance_to(Vector2(0,6.65))/1.6)
 	prepare(s)
 
 static func leave(s):
