@@ -61,12 +61,20 @@
    "head_sha": "a404d66bc6b223aefa4d433fe875124097ee5caa",
    "display_title": "Gäste steigen sichtbar aus Auto und Bus",
    "created_at": "2026-12-25T23:09:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.925",
+   "combined": true,
+   "file": {
+    "id": 17878193491,
+    "size_in_bytes": 157109627,
+    "expires_at": "2027-01-24T23:10:37Z",
+    "created_at": "2026-12-25T23:10:45Z"
+   }
   },
   {
    "id": 51862117934,
@@ -75,12 +83,20 @@
    "head_sha": "621848aab9bec5b4b962dac9b359a55078acc66a",
    "display_title": "Autos warten auf ihren Gast, Zeit zum Aussteigen",
    "created_at": "2026-12-25T23:09:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.924",
+   "combined": true,
+   "file": {
+    "id": 17877184147,
+    "size_in_bytes": 157109629,
+    "expires_at": "2027-01-24T23:10:39Z",
+    "created_at": "2026-12-25T23:10:46Z"
+   }
   },
   {
    "id": 51862113851,
@@ -89,12 +105,20 @@
    "head_sha": "de46822d6ce7bf6898ea9e9ab4b18fa28255447f",
    "display_title": "Parkende Autos mit Tür, Sitz und Fahrer",
    "created_at": "2026-12-25T23:09:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.923",
+   "combined": true,
+   "file": {
+    "id": 17877893285,
+    "size_in_bytes": 157109629,
+    "expires_at": "2027-01-24T23:10:27Z",
+    "created_at": "2026-12-25T23:10:35Z"
+   }
   },
   {
    "id": 51860384148,
@@ -657,51 +681,7 @@
     "expires_at": "2027-01-24T22:44:22Z",
     "created_at": "2026-12-25T22:44:28Z"
    }
-  },
-  {
-   "id": 51859190987,
-   "run_number": 1310,
-   "head_branch": "team/npc",
-   "head_sha": "ec5010b56d8e47e9b73a8cd43dbec89ab373b711",
-   "display_title": "Gäste ohne Platz nehmen Becher oder Tüte mit",
-   "created_at": "2026-12-25T22:43:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.905",
-   "combined": true,
-   "file": {
-    "id": 17877148239,
-    "size_in_bytes": 154662845,
-    "expires_at": "2027-01-24T22:44:30Z",
-    "created_at": "2026-12-25T22:44:37Z"
-   }
-  },
-  {
-   "id": 51859186678,
-   "run_number": 1309,
-   "head_branch": "team/interface",
-   "head_sha": "77c467fa58294637a324cb3c8fc8064083ac44f2",
-   "display_title": "Baumodus: Regale und Paletten benennen",
-   "created_at": "2026-12-25T22:43:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.904",
-   "combined": true,
-   "file": {
-    "id": 17877013668,
-    "size_in_bytes": 154662843,
-    "expires_at": "2027-01-24T22:44:36Z",
-    "created_at": "2026-12-25T22:44:45Z"
-   }
   }
  ],
- "at": 1798240213092
+ "at": 1798240253904
 }
