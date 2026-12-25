@@ -3,9 +3,17 @@ var phase = 0.0
 var fabric = ShaderMaterial.new()
 var motion = 0.0
 var seated = 0.0
+var lowered=0.
+var lean=0.
+# Idle hands lie on the table, or on the lap in armchairs without one.
+var on_lap=false
 var eyebrows=[]
+var face_parts={}
+var gaze=0.
 # Blender/Kiezkaffee, 33e96d0. Shared geometry, per-person shader state.
 const CAST=["Benno","Frida","Cem","Yara","Hannes","Malin","Ravi","Ida","Theo","Esra","Anton","Vera","Mika","Noa","Sam","Jule","Fahrer","Spielerin","Spieler"]
+# Shader style, trousers, shoes. Seven sets against twelve figures avoid twins.
+const OUTFITS=[[0,"293a4b","2b211c"],[1,"33383d","d9d4c8"],[2,"6d5b45","4a2d1d"],[0,"4a5140","d9d4c8"],[3,"2b3038","20201f"],[1,"7d6f58","5a3420"],[2,"31455c","26211f"]]
 static var library={}
 static var paints={}
 
@@ -32,15 +40,23 @@ func build(i,role=-1):
 	fabric.set_shader_parameter("shoulder_height",1.22 if id%2 else 1.33)
 	for key in ["skin","coat","jeans","hair"]:
 		fabric.set_shader_parameter(key,palette[{"skin":0,"coat":1,"jeans":2,"hair":4}[key]])
+	var outfit=OUTFITS[i%OUTFITS.size()]
+	# Named staff and players keep their own trousers.
+	if role<0 and i>=0:
+		fabric.set_shader_parameter("jeans",Color(outfit[1]))
+		fabric.set_shader_parameter("style",outfit[0])
+	fabric.set_shader_parameter("shoe",Color(outfit[2]))
 	# Body remains child zero for held meals. Brows rotate around their own centres.
 	model.move_child(model.get_node("Body"),0)
 	for part in model.get_children():
 		part.owner=null
 		model.remove_child(part)
 		add_child(part)
-		if part.name=="Body": part.material_override=fabric
-		elif part.name in ["Hair","Brow0","Brow1","Cloth"]:
-			part.material_override=paint_for(palette[1 if part.name=="Cloth" else 4])
+		if part.name in ["Body","Cloth"]: part.material_override=fabric
+		elif fabric.shader.code.contains("uniform float look_yaw"):
+			face_parts[part]=part.position
+		if part.name in ["Hair","Brow0","Brow1"]:
+			part.material_override=paint_for(palette[4])
 			if part.name in ["Brow0","Brow1"]:
 				part.visibility_range_end=9.
 				part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -57,16 +73,25 @@ var heading=0.
 var cadence=0.
 var last_height=INF
 var ground_height=0.
+var shadow_height=INF
+var sink=0.
+var settle=0.
+# Only the two bone shader lifts the feet while the pelvis sinks.
+var jointed=null
 var previous_stride=Vector2.INF
 var previous_reaction=-1.
 
 # Never accumulate animation offsets if a route only updates X and Z.
 func height_pose(bounce):
 	if position.y!=last_height: ground_height=position.y
-	position.y=ground_height-seated*(.855*scale.y-.562)+bounce
+	position.y=ground_height-lowered*(.855*scale.y-.562)+bounce
+	if shadow and shadow_height==INF: shadow_height=shadow.position.y
+	if shadow: shadow.position.y=shadow_height+maxf(0.,-bounce)/scale.y
 	last_height=position.y
 
+var walk_step=0.
 func walk(dt, speed):
+	walk_step=dt
 	var ground=Vector2(position.x,position.z)
 	var distance=ground.distance_to(previous_ground)
 	var reset=!previous_ground.is_finite() or distance>maxf(.95,dt*9.)
@@ -81,21 +106,52 @@ func walk(dt, speed):
 		var turn=clampf(delta*(1.-exp(-14.*dt)),-6.8*dt,6.8*dt)
 		heading=wrapf(heading+turn,-PI,PI)
 	rotation.y=heading
+	if !face_parts.is_empty():
+		var lead=clampf(angle_difference(heading,target)*.65,-.48,.48)
+		var next=0. if reset else lerpf(gaze,lead,1.-exp(-22.*dt))
+		if absf(next)<.0001: next=0.
+		if gaze!=next:
+			gaze=next
+			fabric.set_shader_parameter("look_yaw",gaze)
+			for part in face_parts:
+				if !is_instance_valid(part): continue
+				part.rotation.y=gaze
+				part.position=face_parts[part].rotated(Vector3.UP,gaze)
 	var travel=0. if reset or dt<=0 or speed<=0 else distance
 	var rate=travel/maxf(.0001,dt)
 	cadence=lerpf(cadence,rate,1.-exp(-15.*dt))
 	var strength=clampf(.36+.38*cadence,.45,1.14) if rate>.018 else 0.
-	motion=move_toward(motion,strength,dt*5.5)*(1.-seated)
+	motion=move_toward(motion,strength,dt*(5.5 if strength>0. else 3.6))*(1.-seated)
 	# One cycle is two steps. The planted foot moves opposite to travel.
-	var length=1.28*scale.y*clampf(.36+.38*rate,.45,1.14)
+	var length=1.28*scale.z*clampf(.36+.38*rate,.45,1.14)
 	phase=fposmod(phase+TAU*minf(travel/length,dt*1.72),TAU)
 	var stride=Vector2(sin(phase),cos(phase))*motion if motion>0. else Vector2.ZERO
 	if previous_stride!=stride:
 		fabric.set_shader_parameter("stride",stride)
 		previous_stride=stride
-	height_pose(.004+.014*stride.x*sin(phase))
+	# Lower the pelvis just enough for the leading leg to reach the floor.
+	var leg=.75 if small() else .775
+	if jointed==null: jointed=fabric.shader!=null and fabric.shader.code.contains("uniform float sink")
+	var reach=0. if !jointed else maxf(0.,.32*stride.length()-.025)
+	var next_sink=maxf(0.,leg-sqrt(leg*leg-reach*reach)-.005*stride.length())*sin(phase)*sin(phase)
+	if sink!=next_sink:
+		sink=next_sink
+		fabric.set_shader_parameter("sink",sink)
+	var halt=motion*(1.-motion) if rate<=.018 else 0.
+	if settle!=halt:
+		settle=halt
+		fabric.set_shader_parameter("settle",settle)
+	height_pose(.004-sink*scale.y)
 	rotation.z=.013*stride.y
 	rotation.x=-.018*motion
+
+var bending=null
+func idle_palm():
+	if !bending:
+		var palm=resting_palm()
+		return palm+Vector3(0,.53,.86)*maxf(0.,1.26-palm.y)
+	var h=.05 if small() else 0.
+	return Vector3(.125,.965-h,.27) if on_lap else Vector3(.17,1.085,.375)
 
 func sit(amount):
 	# Ease hips, arms and knees together at both ends of a seating transition.
@@ -103,6 +159,16 @@ func sit(amount):
 	if seated != amount:
 		seated = amount
 		fabric.set_shader_parameter("seated", seated)
+		if bending==null: bending=fabric.shader!=null and fabric.shader.code.contains("uniform float lowered")
+		if bending:
+			# Weight moves forward over the feet before the pelvis goes down.
+			lowered=smoothstep(.22,1.,seated)
+			lean=.34*sin(PI*seated)
+			fabric.set_shader_parameter("lowered",lowered)
+			fabric.set_shader_parameter("lean",lean)
+			fabric.set_shader_parameter("rest_hand",idle_palm())
+			rotation.x=lean
+		else: lowered=seated
 		shadow.visible = seated < 0.1
 	height_pose(0.)
 
@@ -121,12 +187,50 @@ const BITES=[
 	preload("res://npc/blender/mokkaeis.scn")
 ]
 const BITE_FOR={2:1,3:2,4:3,5:3,6:4,7:3,9:2,10:5,11:5,12:6,13:7,18:2,19:2}
+# Guests open an umbrella under open sky and fold it away at the door.
+const SHADES=["31594e","a5442f","2f4a63","d0a24c","6d3f55"]
+var umbrella
+var raised=0.
+func shelter(s,open_air,dt):
+	var raining=s.get("weather",0)==2 and floori((s.get("day",1)-1)/7.)%4!=3
+	raised=move_toward(raised,1. if raining and open_air else 0.,dt*2.4)
+	if raised<=0.:
+		if umbrella: umbrella.hide()
+		return false
+	if umbrella==null:
+		umbrella=preload("res://npc/blender/Schirm.scn").instantiate()
+		get_child(0).add_child(umbrella)
+		for part in umbrella.find_children("*","MeshInstance3D",true,false):
+			for k in part.mesh.get_surface_count():
+				var mat=part.mesh.surface_get_material(k)
+				if mat.metallic>.5 or absf(mat.albedo_color.s)>.02 or mat.albedo_color.v<.4: continue
+				var cloth=mat.duplicate()
+				cloth.albedo_color=Color(SHADES[posmod(get_index(),SHADES.size())])
+				cloth.roughness=.5
+				cloth.cull_mode=BaseMaterial3D.CULL_BACK
+				part.set_surface_override_material(k,cloth)
+	umbrella.show()
+	var grip=Vector3(.2,1.2 if !small() else 1.09,.27)
+	umbrella.position=grip
+	umbrella.rotation=Vector3(-.09,0,.1)
+	var open=smoothstep(.25,1.,raised)
+	umbrella.scale=Vector3(lerpf(.12,1.,open),1.,lerpf(.12,1.,open))
+	fabric.set_shader_parameter("grip_tool",true)
+	pose_hand(Vector4(grip.x,grip.y-.02,grip.z-.045,smoothstep(0.,.4,raised)))
+	return true
+
+func outdoors():
+	return position.y<1. and (position.z>6.35 or position.x>12.3)
+
 var takeaway
 func interact(s,i,guests):
 	fabric.set_shader_parameter("grip_tool",false)
+	fabric.set_shader_parameter("pointing",0.)
 	if bite: bite.hide()
 	if takeaway: takeaway.hide()
 	pose_hand(Vector4.ZERO)
+	var carrying=!s.visits[i].is_empty() and s.time-s.visits[i][0]>=0. and s.time-s.visits[i][0]<(9. if s.visits[i][1]>=0 else 6.)
+	if shelter(s,outdoors() and seated<.01 and !carrying,walk_step): return
 	var incident=s.get("table_incident",[])
 	var guest=s.visits[i]
 	var reaction=0.
@@ -153,11 +257,9 @@ func interact(s,i,guests):
 		pose_hand(Vector4(.04,1.15,.29,check_watch))
 	if s.open and slot<4 and age>=0. and age<Timing.PAYMENT:
 		var id=Lounge.item(s,slot)
-		if id>=0 and !Lounge.active(s,slot).is_empty():
-			var group=0 if id in [0,1,16,17] else (2 if id in [12,13] else (3 if id in [3,18,19] else 1))
-			var xy=Vector2(.119-.238*(group%2),1.571-.188*int(group/2)) if age<Timing.STEP else Vector2(.179,1.143)
-			var tap=Timing.touch(age)
-			pose_hand(Vector4(xy.x/scale.x,xy.y/scale.y,.738/scale.z,tap))
+		var station=Lounge.active(s,slot)
+		if id>=0 and !station.is_empty():
+			point_at_kiosk(station,id,age)
 			return
 	var visit=s.visits[i]
 	if visit.is_empty(): return
@@ -235,11 +337,68 @@ func interact(s,i,guests):
 	hand+=Vector3(.034,-.042,-.007)
 	pose_hand(Vector4(hand.x,hand.y,hand.z,smoothstep(0.,.57,t)*(1.-smoothstep(3.,3.8,t))))
 
+# World position of the touched tile or cart button, on the glass in front of the guest.
+func kiosk_target(station,id,age):
+	var group=0 if id in [0,1,16,17] else (2 if id in [12,13] else (3 if id in [3,18,19] else 1))
+	var spot=Vector3(-.119+.238*(group%2),1.571-.188*int(group/2),.097) if age<Timing.STEP else Vector3(-.179,1.143,.097)
+	return Vector3(station[1].x,0,station[1].y)+Basis(Vector3.UP,station[2]*PI*.5)*spot
+
+const LEAN=.11
+const TURN=.4
+
+func point_at_kiosk(station,id,age):
+	var tap=Timing.touch(age)
+	var place=kiosk_target(station,id,age)
+	# Lean in and bring the right shoulder forward when reaching across the body.
+	rotation.x=LEAN*tap
+	rotation.y=PI+station[2]*PI*.5
+	rotation.y-=tap*TURN*smoothstep(.2,-.12,to_local(place).x)
+	fabric.set_shader_parameter("pointing",smoothstep(.05,.55,tap))
+	var target=to_local(place)
+	# Move the palm until the index finger meets the target.
+	var grip=target
+	for step in 24: grip+=.6*(target-fingertip(grip))
+	pose_hand(Vector4(grip.x,grip.y,grip.z,tap))
+
+# These measurements and the elbow match tailor.gdshader.
+func shoulder_point():
+	var h=fabric.get_shader_parameter("shoulder_height")
+	return Vector3(.18*h,h,0.)
+
+func small(): return fabric.get_shader_parameter("shoulder_height")<1.28
+func resting_palm(): return Vector3(.195,.784,.061) if small() else Vector3(.224,.846,.106)
+func arm_stretch():
+	var hand=fabric.get_shader_parameter("reach")
+	return Vector3(hand.x,hand.y,hand.z).distance_to(shoulder_point())/resting_palm().distance_to(shoulder_point())
+
+func fingertip(grip=null):
+	if grip==null:
+		var hand=fabric.get_shader_parameter("reach")
+		grip=Vector3(hand.x,hand.y,hand.z)
+	var shoulder=shoulder_point()
+	var palm=resting_palm()
+	var axis=grip-shoulder
+	var direction=axis.normalized()
+	var pole=Vector3(.35,-1.,-.63)
+	var bend=(pole-direction*pole.dot(direction)+Vector3(.0001,0,0)).normalized()
+	var bones=maxf(1.01*shoulder.distance_to(palm),1.004*axis.length())
+	var elbow=shoulder+.5*axis+bend*sqrt(maxf(.0004,.25*(bones*bones-axis.length_squared())))
+	var along=(grip-elbow).normalized()
+	var lateral=Vector3.RIGHT if absf(along.x)<=.995 else Vector3.BACK
+	var right=(lateral-along*lateral.dot(along)).normalized()
+	var offset=(Vector3(.1605,.708,.109) if small() else Vector3(.1863,.7485,.1706))-palm
+	return grip+Basis(right,-along,right.cross(-along))*offset
+
 # The imported mesh already includes fingers. Drive that hand directly.
+# The hand travels on an arc from its resting place, so the arm keeps its length.
 func pose_hand(target):
 	var h=fabric.get_shader_parameter("shoulder_height")
-	var shoulder=Vector3(.18*h,h,0.)
-	var delta=Vector3(target.x,target.y,target.z)-shoulder
-	var palm=shoulder+delta.limit_length(.53*h)
-	target=Vector4(palm.x,palm.y,palm.z,clampf(target.w,0.,1.))
-	fabric.set_shader_parameter("reach",target)
+	var shoulder=shoulder_point()
+	var delta=(Vector3(target.x,target.y,target.z)-shoulder).limit_length(.53*h)
+	var amount=clampf(target.w,0.,1.)
+	if amount<1.:
+		var rest=resting_palm()
+		rest=rest.lerp(idle_palm(),seated)-shoulder
+		delta=rest.slerp(delta,amount) if delta.length_squared()>.0001 else rest
+	var palm=shoulder+delta
+	fabric.set_shader_parameter("reach",Vector4(palm.x,palm.y,palm.z,smoothstep(0.,.2,amount)))

@@ -73,6 +73,8 @@ func record(s,item,origin=Vector2.ZERO,second=-1):
 		if ("table%d"%j) in occupied: continue
 		if s.tables[j] < 0 and reachable_table(j):
 			seat = j
+			# The way up to the gallery takes longer than nine seconds.
+			if chair(j).x>90: seated_at=s.time+CLIMB
 			s.tables[j] = seated_at
 			if !s.has("table_orders"): s.table_orders={}
 			s.table_orders[j]=[seated_at,item]
@@ -154,7 +156,7 @@ func chair_gate(j):
 	# Approach along the row, staying on the same side of the glass.
 	for side in [-1,1]:
 		var gate=seat+Vector2(side*1.04,0).rotated(-angles[j])
-		if paths.city.allowed(gate): return gate
+		if paths.city.allowed(gate) and paths.path([Vector2.ZERO,gate,seat],true).size()>1: return gate
 	return back
 
 func via(j):
@@ -163,6 +165,19 @@ func via(j):
 	var s = sign(seat.x)
 	if j in [5, 7]: return [Vector2.ZERO, Vector2(1.55, 0.18), Vector2(5.76, 0.05), Vector2(9.26, - 0.12), Vector2(9.26, seat.y), seat]
 	return [Vector2.ZERO, Vector2(1.5 * s, 0.22), Vector2((abs(seat.x) - 1.21) * s, 0.05), Vector2((abs(seat.x) - 1.21) * s, seat.y), seat]
+# Share of the way after some seconds, with a soft first or last step.
+# The arrival time stays the same.
+const STEP=.55
+static func glide(time,duration,start,stop):
+	if duration<=2.*STEP: return clampf(time/maxf(.01,duration),0.,1.)
+	time=clampf(time,0.,duration)
+	var speed=1./(duration-.5*STEP*(int(start)+int(stop)))
+	if start and time<STEP: return .5*speed*time*time/STEP
+	if stop and time>duration-STEP:
+		var rest=duration-time
+		return 1.-.5*speed*rest*rest/STEP
+	return speed*(time-(.5*STEP if start else 0.))
+
 func on_path(points, t):
 	var length = 0.0
 	for i in range(1, points.size()): length += points[i - 1].distance_to(points[i])
@@ -171,25 +186,97 @@ func on_path(points, t):
 		var side = points[i] - points[i - 1]
 		if side.length_squared()<.000001: continue
 		if progress <= side.length() or i == points.size() - 1:
-			return [points[i - 1] + side.normalized() * progress, atan2(side.x, side.y)]
+			var direction=side.normalized()
+			var t_seg=clampf(progress/side.length(),0.,1.)
+			# Shorten strides on either side of a bend without changing arrival time.
+			if i>1:
+				var entry=(points[i-1]-points[i-2]).normalized()
+				progress-=.32*minf(1.,1.-entry.dot(direction))*side.length()*t_seg*(1.-t_seg)*(1.-t_seg)
+			if i+1<points.size():
+				var departure=(points[i+1]-points[i]).normalized()
+				progress+=.32*minf(1.,1.-departure.dot(direction))*side.length()*t_seg*t_seg*(1.-t_seg)
+			return [points[i - 1] + direction * progress, atan2(side.x, side.y)]
 		progress -= side.length()
 	return [points.back(), 0.0]
+const CLIMB=17.
+# One steady pace for the café, the stairs and the gallery.
 func upstairs_pose(age,seat,angle,origin):
 	var approach=[Vector2.ZERO,Vector2(2,-.18),Vector2(4,-.53),Vector2(10.96,-.53),Vector2(10.96,-2.87)]
 	if age<9 and origin!=Vector2.ZERO:
-		approach=[origin,Vector2(0,origin.y)]+approach
+		approach=[origin,Vector2(0,origin.y)]+approach.slice(1)
 	var top=[Vector2(110.82,-2.87),seat-Vector2(0,.68).rotated(-angle),seat]
 	if age>=9 and age<21: return [seat,angle,0.,clampf(minf(age-9,21-age)*3,0.,1.)]
-	var t=age if age<9 else (29-age)*9./8.
-	var step
-	if t<3.:
-		step=on_path(paths.path(approach),t/3.)
-	elif t<6.:
-		step=on_path([Vector2(10.96,-2.87),Vector2(12.75,-2.87),Vector2(12.75,2.28),Vector2(14.25,2.28),Vector2(14.25,-2.87),Vector2(10.82,-2.87)],(t-3.)/3.)
-		if step[0].x>=13.5 or step[0].y< -2.8 and t>5.: step[0].x+=100.
-	else:
-		step=on_path(paths.path(top,true),(t-6.)/3.)
+	var steps=[Vector2(10.96,-2.87),Vector2(12.75,-2.87),Vector2(12.75,2.28),Vector2(14.25,2.28),Vector2(14.25,-2.87),Vector2(10.82,-2.87)]
+	var parts=[paths.path(approach),steps,paths.path(top,true)]
+	var lengths=parts.map(length)
+	var t=glide(age+CLIMB,9.+CLIMB,false,true) if age<9 else 1.-glide(age-21.,CLIMB+8.,true,false)
+	var walked=clampf(t,0.,1.)*(lengths[0]+lengths[1]+lengths[2])
+	var part=0
+	while part<2 and walked>lengths[part]:
+		walked-=lengths[part]
+		part+=1
+	var step=on_path(parts[part],walked/maxf(.01,lengths[part]))
+	# The upper flight belongs to the gallery floor.
+	if part==1 and (step[0].x>=13.5 or walked>13.): step[0].x+=100.
 	return [step[0],step[1]+(PI if age>=21 else 0.),1.,0.]
+
+const PACE=1.6
+# The street lanes belong to the arrivals in viertel.gd.
+var plan_data=load("res://spielsystem/viertel.gd").get_script_constant_map()
+var lines=plan_data.get("LINES",[])
+var walk_speed=plan_data.get("WALK",1.5)
+
+static func length(line):
+	var total=0.
+	for i in range(1,line.size()): total+=line[i-1].distance_to(line[i])
+	return total
+
+# Position and heading after walking the given distance along a line.
+static func along(line,distance):
+	for i in range(1,line.size()):
+		var side=line[i]-line[i-1]
+		if distance<side.length(): return [line[i-1]+side.normalized()*distance,atan2(side.x,side.y)]
+		distance-=side.length()
+	return [line.back(),0.]
+
+# On the way to the waiting spot, or already standing there.
+func outside(s,i):
+	var trip=s.get("travel",{}).get(i,[])
+	if !trip.is_empty() and (trip[2]>=0 or trip[0].y>10.):
+		return [trip[0],0.,0.,0.,s.time<trip[1]]
+	var coming=s.get("coming",{}).get(i,[])
+	if lines.is_empty(): return [trip[0] if !trip.is_empty() else Vector2(0,6.65),0.,0.,0.]
+	var line=lines[i%4 if coming.is_empty() else coming[1]]
+	if !coming.is_empty():
+		if s.time<coming[0]: return [line[0],0.,0.,0.,true]
+		var distance=(s.time-coming[0])*walk_speed
+		# Slow down over the last step before the waiting spot.
+		var brake=walk_speed*STEP
+		var late=distance-length(line)+.5*brake
+		if late<brake:
+			if late>0.: distance-=.5*late*late/brake
+			var step=along(line,distance)
+			return [step[0],step[1],1.,0.]
+	# Look at the café while waiting.
+	var view=Vector2(0,5.5)-line.back()
+	return [line.back(),atan2(view.x,view.y),0.,0.]
+
+# Finish the walk exactly at the order time, starting from the waiting spot.
+func enter(s,i,arrival,target,heading):
+	if s.time>=arrival: return [target,heading,0.,0.]
+	var place=outside(s,i)
+	var spot=place[0]
+	var trip=s.get("travel",{}).get(i,[])
+	if !trip.is_empty(): spot=trip[0]
+	var route=paths.path([spot,Vector2(0,6.65)]).duplicate()
+	if route.size()<2: return place
+	var inside=paths.path([Vector2(0,6.65),target])
+	if inside.size()<2: return place
+	route.append_array(inside.slice(1))
+	var duration=length(route)/PACE
+	if arrival-s.time>duration: return place
+	var step=on_path(route,glide(duration-(arrival-s.time),duration,true,true))
+	return [step[0],step[1],1.,0.]
 
 func pose(s, i, clock):
 	var slot = posmod(i - (s.sold+s.get("lost",0)), 12)
@@ -197,39 +284,31 @@ func pose(s, i, clock):
 	var queued=slot<4 and preload("res://spielsystem/lounge.gd").item(s,slot)>=0
 	var arrival=s.arrive+slot
 	var trip=s.get("travel",{}).get(i,[])
-	if slot==0 and s.open and !trip.is_empty() and s.time>=trip[1] and arrival-s.time>5.:
-		var route=paths.path([trip[0],Vector2(0,6.65)])
-		var step=on_path(route,(s.time-trip[1])/maxf(.1,arrival-5.-trip[1]))
-		return [step[0],step[1],1.,0.]
-	if queued and s.open and arrival-s.time<=5.:
-		var station=preload("res://spielsystem/lounge.gd").active(s,slot)
+	if queued and s.open:
+		var lounge=preload("res://spielsystem/lounge.gd")
+		var station=lounge.active(s,slot)
 		if !station.is_empty():
-			var spot=preload("res://spielsystem/lounge.gd").customer(station)
-			var approach=paths.path([Vector2(0,6.65),Vector2(0,spot.y),spot])
-			if approach.size()==1: return [approach.front(),PI,0.,0.]
-			if s.time>=arrival: return [spot,PI+station[2]*PI/2.,0.,0.]
-			var route=on_path(approach,1.-(arrival-s.time)/5.)
-			return [route[0],route[1],1.,0.]
+			return enter(s,i,arrival,lounge.customer(station),PI+station[2]*PI/2.)
 		var counter=s.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]
-		var second=s.get("interior",0)&1 and preload("res://spielsystem/lounge.gd").second_till(s)
+		var second=s.get("interior",0)&1 and lounge.second_till(s)
 		var point=s.get("fixtures",{}).get(19,[counter+Vector2(2.8,0)])[0]-Vector2(.75,-1.03) if second else counter+Vector2(.4,1.03)
-		var approach=paths.path([Vector2(0,6.65),point])
-		var step=on_path(approach,1.-(arrival-s.time)/5.)
-		return [step[0],step[1],1. if s.time<arrival else 0.,0.]
+		return enter(s,i,arrival,point,PI)
 	var visit = s.visits[i]
 	if !visit.is_empty():
 		var age = s.time - visit[0]
 		var j = visit[1]
 		age=visit_clock(age,j)
 		var origin=visit[4] if visit.size()>4 else Vector2.ZERO
-		if origin!=Vector2.ZERO:
+		var loft=visit.size()>3 and visit[3][0].x>90
+		if origin!=Vector2.ZERO and !loft:
 			if age<0.:
 				var pickup=on_path(paths.path([origin,Vector2(0,origin.y),Vector2.ZERO]),(age+3.8)/3.5)
 				return [pickup[0],pickup[1],1. if age<-.3 else 0.,0.]
 			origin=Vector2.ZERO
 		var path = []
-		var exit_path = [Vector2.ZERO, Vector2(-1.6, 0.81), Vector2( - 0.59, 5.53), Vector2( - 0.42, 6.66), Vector2(-2.2, 7.55)]
-		if j >= 0 and age < 29.0:
+		var exit_path = [Vector2.ZERO, Vector2(-1.6, 0.81), Vector2( - 0.59, 5.53), Vector2( - 0.42, 6.66), Vector2(-2.2, 7.71)]
+		var left=21.+CLIMB+8. if loft else 29.
+		if j >= 0 and age < left:
 			if visit.size()>3 and visit[3][0].x>90:
 				return upstairs_pose(age,visit[3][0],visit[3][1],origin)
 			if !TABLES[j].is_finite() or TABLES[j].x>90:
@@ -244,10 +323,10 @@ func pose(s, i, clock):
 				return [step[0],step[1],1. if age<6. and fallback.size()>1 else 0.,0.]
 			var duration = 8.5 if j >= 4 else 4.8
 			if age < duration:
-				var entry = on_path(approach, age / duration)
+				var entry = on_path(approach,glide(age,duration,false,true))
 				return [entry[0], entry[1], 1.0, 0.0]
 			if age < 21.0:
-				return [chair(j), angles[j], 0.0, clampf(minf(age - duration, 21.0 - age) * 2.8, 0.0, 1.0)]
+				return [chair(j), angles[j], 0.0, clampf(minf((age-duration)*2.,(21.-age)*1.7), 0.0, 1.0)]
 			path.reverse()
 			if j < 8 or j>=11:
 				path.pop_back()
@@ -260,7 +339,7 @@ func pose(s, i, clock):
 			path = paths.path(path,true).duplicate()
 			if path.size()==1: return [chair(j),angles[j],0.,1.]
 			path.reverse()
-			var leaving = on_path(path, (age - 21.0) / 8.0)
+			var leaving = on_path(path,glide(age-21.,8.,true,false))
 			return [leaving[0], leaving[1], 1.0, 0.0]
 		if j < 0 and age < 6:
 			if origin!=Vector2.ZERO: exit_path=[origin,Vector2(0,origin.y),Vector2(0,6.65),Vector2(-2.2,7.71)]
@@ -268,33 +347,59 @@ func pose(s, i, clock):
 			return [exit[0], exit[1], 1.0, 0.0]
 		# The stair return ends at the counter. Walk to the pavement before
 		# switching to the street loop, just like guests on the ground floor.
-		var loft=visit.size()>3 and visit[3][0].x>90
-		if loft and age<35.:
-			var exit=on_path(paths.path(exit_path),(age-29.)/6.)
+		if loft and age<left+6.:
+			var exit=on_path(paths.path(exit_path),(age-left)/6.)
 			return [exit[0],exit[1],1.,0.]
-		var since = age - (35. if loft else (29.0 if j >= 0 else 6.0))
-		if !trip.is_empty() and trip[0].y>9.:
+		var since = age - (left+6. if loft else (left if j >= 0 else 6.0))
+		if !trip.is_empty() and (trip[2]>=0 or trip[0].y>10.):
 			var back=paths.path([Vector2(-2.2,7.71),trip[0]])
 			var duration=maxf(2.,(absf(trip[0].x+2.2)+2.)/1.35)
+			if back.size()<2: return [Vector2(-2.2,7.71),0.,0.,0.]
 			if since<duration:
-				var step=on_path(back,since/duration)
+				var step=on_path(back,glide(since,duration,false,true))
 				return [step[0],step[1],1.,0.]
-		# Continue from the destination, never jump back to the café door.
-			if since<26.:
-				var wait=since-duration
-				if trip[2]>=0 or trip[0].y>10.:
-					var period=60. if s.get("district",0)&64 else 90.
-					var phase=fposmod(s.time-wait,period)
-					var boarding=trip[2]>=0 or phase<11. or phase+wait>=period
-					return [trip[0],0.,0.,0.,boarding and wait>=.5]
-				var direction=signf(trip[0].x)
-				return [trip[0]+Vector2(direction*wait*1.23,0),direction*PI*.5,1.,0.]
-		if since < 26:
-			# Stay on the inside of the bus shelter and clear the recycling bin.
-			return [Vector2(-2.2 - since * 1.23, 7.71), - PI * 0.5, 1.0, 0.0]
+			var wait=since-duration
+			var period=60. if s.get("district",0)&64 else 90.
+			var phase=fposmod(s.time-wait,period)
+			var boarding=trip[2]>=0 or phase<11. or phase+wait>=period
+			return [trip[0],0.,0.,0.,boarding and wait>=.5]
+		# Walk home along the pavement and out of sight at the end of the street.
+		var far=since*1.4
+		if far<68.: return [Vector2(-2.2-far,7.71),-PI*.5,1.,0.]
+	if s.get("coming",{}).has(i) and s.minute<1200.: return outside(s,i)
+	if slot==0 and s.minute<1200.: return outside(s,i)
+	return [Vector2(-48,7.71),0.,0.,0.,true]
+
+# People who only pass by. They keep to the pavement opposite the café and
+# leave through the town gate or below the railway, out of the player's reach.
+func passer(i,clock):
 	var direction = 1 if i % 2 else -1
-	# Keep opposing pedestrian traffic on separate pavements, outside the
-	# terrace, tree pits and transit shelters (including the upgraded district).
-	var x=wrapf(clock*1.17+floori(i/2.)*(82./6.),-41.,41.)*direction
-	var lane=20.19 if direction>0 else 9.82
-	return [Vector2(x,lane),direction*PI*.5,1.,0.]
+	var x=wrapf(clock*1.17+floori(i/2.)*(142./5.),-71.,71.)*direction
+	return [Vector2(x,19.8 if direction>0 else 20.35),direction*PI*.5,1.,0.]
+
+# A sale can call a guest forward early, or free a till at once. Let the body
+# walk there at a brisk pace instead of jumping to the timetable.
+var chase={}
+func follow(i,from,goal,dt):
+	var gap=from.distance_to(goal[0])
+	if gap<=maxf(.12,dt*2.6):
+		chase.erase(i)
+		return goal
+	if dt<=0. or (from.x>90)!=(goal[0].x>90) or gap>30.: return goal
+	var plan=chase.get(i,[])
+	if plan.is_empty() or plan[1].distance_to(goal[0])>.3 or plan[2]+dt*2.3>=length(plan[0]):
+		var way=paths.solve([from,goal[0]],goal[3]>0.)
+		if way.size()<2:
+			chase.erase(i)
+			if gap>1.2: return goal
+			# Too close to furniture for the planner. Close the short gap directly.
+			var near=from.move_toward(goal[0],dt*2.3)
+			return [near,atan2(goal[0].x-from.x,goal[0].y-from.y),1.,0.]
+		plan=[way,goal[0],0.]
+		chase[i]=plan
+	plan[2]+=dt*2.3
+	if plan[2]>=length(plan[0]):
+		chase.erase(i)
+		return goal
+	var step=along(plan[0],plan[2])
+	return [step[0],step[1],1.,0.]

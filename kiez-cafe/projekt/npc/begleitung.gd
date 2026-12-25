@@ -43,7 +43,7 @@ func sync(s,guests):
 		var pose=guests.on_path(record[2],t)
 		actor.position=Vector3(pose[0].x,0,pose[0].y)
 		actor.rotation.y=pose[1]+(PI if age>21. else 0.)
-		actor.sit(clampf(minf(age-8.5,21.-age)*2.8,0.,1.))
+		actor.sit(clampf(minf((age-8.5)*2.,(21.-age)*1.7),0.,1.))
 		actor.walk(clampf(s.time-pair[3],0.,.1),float(t<1.))
 		pair[3]=s.time
 		plate.visible=age>=9. and age<21.

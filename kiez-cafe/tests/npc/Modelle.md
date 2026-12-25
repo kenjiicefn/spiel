@@ -12,3 +12,6 @@ Der Mokkalöffel lässt sich unabhängig von den Bissen aus dem Projektverzeichn
 
     blender -b -t 2 -P ../tests/npc/loeffel.py
     godot --headless -s ../tests/npc/modellimport.gd -- Loeffel
+
+## Hinsetzen und Regen
+Hüfte, Knie, Knöchel und Ellbogen beugen sich beim Setzen (`tailor.gdshader`), die Figur tritt vor den Stuhl und lehnt sich vor. Vergleich oben vorher, unten nachher: `Sitzen.jpg`. `schirm.py` baut den Regenschirm, `schirm_import.gd` legt ihn unter `npc/blender/` ab. Ansicht im Spiel: `Regen.jpg`. Tests: `sitzen.gd`, `regen.gd`.

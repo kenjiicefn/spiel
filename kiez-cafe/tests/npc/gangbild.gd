@@ -43,11 +43,12 @@ func run():
 		assert(Vector3(reach.x,reach.y,reach.z).distance_to(grip)<.04)
 	s.open=false
 	s.visits[0]=[0.,11,0,[Vector2(107,1),0.]]
-	var prev=Vector2.ZERO
-	for frame in range(2699,3302):
+	# From the foot of the stairs to the pavement at one steady pace.
+	var prev=Vector2.INF
+	for frame in range(3900,5300):
 		s.time=frame*.01
 		var point=g.guests.pose(s,0,0.)[0]
-		assert(prev.distance_to(point)<.2)
+		assert(!prev.is_finite() or prev.distance_to(point)<.05,str(prev,point))
 		prev=point
 	assert(prev.y>7.)
 	print("GANGBILD OK ",g.people.size()+g.neighbours.size()," Figuren")

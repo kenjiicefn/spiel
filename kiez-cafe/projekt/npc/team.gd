@@ -1,5 +1,6 @@
 extends Node3D
 const Craft = preload("res://kern/crafts.gd")
+const Modell=preload("res://npc/modell.gd")
 const Human = preload("res://npc/person.gd")
 var staff = []
 var parcel = Node3D.new()
@@ -71,9 +72,7 @@ func _ready():
 		actor.build([8, 5, 10][i],12+i)
 		var h = 1.0 if i != 1 else 0.92
 		# Apron, straps and rivets are part of the imported uniform.
-		var apron=Craft.new(actor,true)
-		apron.box(Vector3(0,1.24*h,.19),Vector3(.144,.049,.008),"f8edd6")
-		apron.finish()
+		Modell.put(actor,"Namensschild",Vector3(0,1.24*h,.19))
 		var tag=Label3D.new()
 		tag.text=["MIKA","NOA","SAM"][i]
 		tag.font=preload("res://fonts/nunito.ttf")
@@ -95,28 +94,21 @@ func _ready():
 			row.append(pack)
 			preload("res://laden/interior.gd").stock(pack,i,j,bag)
 		packets.append(row)
-	var plaque = Craft.new(vip)
-	plaque.box(Vector3( - 0.4, 3.709, -4.442), Vector3(2.84, 0.041, 0.082), "efb661", Vector3.ZERO, true)
+	Modell.put(vip,"Lichtleiste",Vector3(-.4,3.709,-4.442))
 	for i in 4:
 		var n = Node3D.new()
 		add_child(n)
 		served.append(n)
 		n.position = Vector3(0.46 + i * 0.241, 1.056, - 0.92)
-		var c = Craft.new(n)
-		c.shape("tube", Vector3.ZERO, Vector3(0.21, 0.02, 0.21), "ffebca")
+		Modell.put(n,"Teller" if i<3 else "Toastteller",Vector3.ZERO,null if i<3 else Modell.bakery())
 		var props=preload("res://produkte/barista.gd").new(n)
 		if i<2: props.cup(Vector3(0,.01,0),true,i==1)
 		elif i==2: props.pastry(Vector3(0,.01,0),.15)
-		else:
-			for y in [.023,.061]:
-				props.casing(Vector3(0,y,0),Vector3(.148,.025,.134),.012,"bc6324",0.)
-				c.box(Vector3(0,y+.013,0),Vector3(.137,.003,.121),"efb866")
-			c.box(Vector3(0,.042,0),Vector3(.149,.012,.144),"ffbb38",Vector3(0,.16,0))
 		var bar = Node3D.new()
 		(self if i<2 else line).add_child(bar)
 		bars.append(bar)
 		bar.position = Vector3([-2.7, 0.15, 2.43, 3.09][i], 1.525, -4.033)
-		Craft.new(bar).box(Vector3.ZERO, Vector3(0.27, 0.006, 0.018), "ffbc5a", Vector3.ZERO, true)
+		Modell.put(bar,"Balken")
 
 func update(s, b, dt, w):
 	var offset=s.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]-Vector2(-.4,-1)
@@ -334,59 +326,96 @@ func goods_in_transit(s, cam, players, local, dt):
 var jule=Human.new()
 var mop=Node3D.new()
 var vacuum=Node3D.new()
+var cloth
+var wiping=0.
+var flat_shadow=null
+const TABLE_TOP=.774
 func setup_care():
 	add_child(jule)
 	jule.build(21,15)
 	jule.hide()
 	jule.fabric.set_shader_parameter("coat",Color("247b79"))
 	jule.add_child(vacuum)
-	var v=Craft.new(vacuum,true)
-	v.box(Vector3.ZERO,Vector3(.326,.068,.181),"123639")
-	v.box(Vector3(0,.01,.091),Vector3(.279,.015,.008),"8cdffe",Vector3.ZERO,true)
-	v.rod(Vector3.ZERO,Vector3(0,.95,-.29),.032,"adc0c1")
-	v.rod(Vector3(0,.74,-.226),Vector3(0,.951,-.29),.113,"185551")
-	v.rod(Vector3(0,.773,-.236),Vector3(0,.8,-.244),.117,"d5a25c")
-	v.rod(Vector3(0,.95,-.29),Vector3(0,1.02,-.39),.035,"162526")
-	for d in [-1,1]:
-		v.shape("tube",Vector3(.138*d,0,-.066),Vector3(.082,.036,.082),"1c2526",Vector3(0,0,PI/2))
-	v.finish()
+	Modell.put(vacuum,"Sauger")
+	cloth=preload("res://npc/blender/Lappen.scn").instantiate()
+	add_child(cloth)
+	cloth.hide()
 	jule.add_child(mop)
-	var c=Craft.new(mop,true)
-	c.rod(Vector3.ZERO,Vector3(0,1.22,-.27),.022,"c0c9ca")
-	c.rod(Vector3(0,1.06,-.236),Vector3(0,1.25,-.28),.032,"236663")
-	c.box(Vector3.ZERO,Vector3(.32,.046,.128),"357471")
-	for k in 18:
-		c.ball(Vector3(.018*k-.153,-.026,0),Vector3(.03,.038,.153),"e2eee8")
-	c.finish()
+	Modell.put(mop,"Wischmopp")
 
 func update_care(s,dt):
 	jule.visible=s.get("care",0)==1 and (!s.has("duty") or s.duty[3])
-	if !jule.visible: return
+	if !jule.visible:
+		cloth.hide()
+		return
 	var p=s.care_pos
 	var travel=p-Vector2(jule.position.x,jule.position.z)
 	jule.position=Vector3(p.x,0,p.y)
+	jule.rotation.x=0.
 	var working=!s.care_job.is_empty()
 	var walking=working and !s.care_path.is_empty()
 	var table=working and !walking and s.care_job[0]>=0
 	if working:
 		var dir=(s.care_path.front() if walking else s.care_job[1])-p
 		if dir.length()>.01: jule.rotation.y=atan2(dir.x,dir.y)
-	if travel.length_squared()>.00000001: jule.rotation.y=atan2(travel.x,travel.y)
+	elif travel.length_squared()>.00000001: jule.rotation.y=atan2(travel.x,travel.y)
 	jule.walk(dt,1.)
+	if table and wiping==0.:
+		# Face the table first, then bend.
+		var facing=s.care_job[1]-p
+		if absf(angle_difference(jule.rotation.y,atan2(facing.x,facing.y)))>.12: table=false
+	wipe(s,dt,table)
+	if wiping>0. or (working and !walking and s.care_job[0]>=0):
+		vacuum.hide()
+		mop.hide()
+		if wiping==0.: jule.pose_hand(Vector4.ZERO)
+		return
 	var wave=sin(s.time*6.) if working and !walking else 0.
-	vacuum.visible=!table and s.get("cleaner",0)>=2
+	vacuum.visible=s.get("cleaner",0)>=2
 	vacuum.position=Vector3(.19+wave*.044,.045,.745+wave*.135)
 	vacuum.rotation.y=wave*.19
-	mop.visible=!table and !vacuum.visible
+	mop.visible=!vacuum.visible
 	mop.position=Vector3(.19+wave*.15,.045,.51+wave*.105)
-	jule.fabric.set_shader_parameter("grip_tool",!table)
+	jule.fabric.set_shader_parameter("grip_tool",true)
 	if vacuum.visible:
 		# Follow the narrow handle, including rotation, instead of the motor.
 		var grip=vacuum.transform*Vector3(0,.99,-.347)
 		jule.pose_hand(Vector4(grip.x+.035,grip.y,grip.z,1.))
 		return
 	var handle=mop.transform*Vector3(.032,.815,-.18)
-	jule.pose_hand(Vector4(.17+wave*.12,.82,.46,1.) if table else Vector4(handle.x,handle.y,handle.z,1.))
+	jule.pose_hand(Vector4(handle.x,handle.y,handle.z,1.))
+
+# Bend over the table and draw circles with the cloth. The feet stay in place:
+# the figure tilts around the floor while hips and knees take up the angle.
+func wipe(s,dt,table):
+	wiping=move_toward(wiping,float(table),dt*2.6)
+	cloth.visible=wiping>.35
+	var fabric=jule.fabric
+	var bend=smoothstep(0.,1.,wiping)
+	var capable=fabric.shader!=null and fabric.shader.code.contains("uniform float lowered")
+	if capable:
+		fabric.set_shader_parameter("seated",.5*bend)
+		fabric.set_shader_parameter("lowered",0.)
+		fabric.set_shader_parameter("lean",.43*bend)
+		jule.rotation.x=.43*bend
+		jule.position-=Vector3(sin(jule.rotation.y),0,cos(jule.rotation.y))*.36*bend
+	# The contact shadow belongs to the floor, not to the tilted body.
+	if flat_shadow==null: flat_shadow=jule.shadow.transform
+	if wiping>0.:
+		var upright=Transform3D(Basis(Vector3.UP,jule.rotation.y).scaled(jule.scale),Vector3(s.care_pos.x,0,s.care_pos.y))
+		jule.shadow.transform=jule.transform.affine_inverse()*upright*flat_shadow
+	elif jule.shadow.transform.basis!=flat_shadow.basis: jule.shadow.transform=flat_shadow
+	if wiping<=0.: return
+	fabric.set_shader_parameter("grip_tool",false)
+	var forward=Vector3(sin(jule.rotation.y),0,cos(jule.rotation.y))
+	var side=Vector3(forward.z,0,-forward.x)
+	var turn=s.time*4.6
+	var feet=Vector3(s.care_pos.x,0,s.care_pos.y)
+	var palm=feet+forward*(.64+.05*sin(turn))+side*(.1+.14*cos(turn))+Vector3.UP*TABLE_TOP
+	cloth.global_position=palm
+	cloth.rotation=Vector3(0,jule.rotation.y+.25*cos(turn),0)
+	var hand=jule.global_transform.affine_inverse()*(palm+Vector3.UP*.028)
+	jule.pose_hand(Vector4(hand.x,hand.y,hand.z,bend))
 
 var express_people=[]
 func express_line(s,offset,dt):
@@ -473,14 +502,7 @@ func security(s,dt):
 		add_child(guard)
 		guard.build(18)
 		guard.fabric.set_shader_parameter("coat",Color("273b52"))
-		var kit=Craft.new(guard,true)
-		kit.box(Vector3(.113,1.327,.166),Vector3(.073,.092,.014),"bf995d")
-		kit.box(Vector3(.113,1.33,.176),Vector3(.052,.064,.008),"19344a")
-		kit.box(Vector3(-.104,1.307,.17),Vector3(.076,.124,.036),"20252b")
-		for i in 5: kit.box(Vector3(-.104,1.28+.012*i,.19),Vector3(.055,.005,.006),"5c6062")
-		kit.rod(Vector3(-.126,1.35,.17),Vector3(-.126,1.45,.17),.01,"232324")
-		kit.ball(Vector3(-.084,1.351,.192),Vector3.ONE*.009,"91edaf",true)
-		kit.finish()
+		Modell.put(guard,"Wachmarke")
 	var entering=!guard.visible or !guard.has_meta("patrol")
 	guard.show()
 	var alert=s.time<s.get("safety_until",-1.)
