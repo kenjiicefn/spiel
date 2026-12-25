@@ -714,9 +714,6 @@ func _input(e):
 				jump_speed=sqrt(40.*.99)
 			return
 	if page=="" and !lesson.active and e is InputEventKey and e.pressed and !e.echo:
-		if e.keycode==KEY_P and screens.has_method("break_menu"):
-			menu("break")
-			return
 		if e.keycode==KEY_E and seat_camera!=null and Seating.dining_seat(current_seat):
 			menu("table_menu")
 			return
