@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 51845348831,
+   "run_number": 1276,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2e61002f0ef72448b9683f546b927af2590e2355",
+   "display_title": "Merge pull request #292 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-25T20:43:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 51845342594,
+   "run_number": 1275,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "1425d96a2d88059deaf8e6bbfcfe9cf5e0e3b96f",
+   "display_title": "Merge pull request #291 from kenjiicefn/team/interface",
+   "created_at": "2026-12-25T20:43:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 51845337043,
+   "run_number": 1274,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b56b89607a593ea2076c767f113cff5ad3c8cfb2",
+   "display_title": "Merge pull request #290 from kenjiicefn/team/kern",
+   "created_at": "2026-12-25T20:43:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51845112032,
    "run_number": 1273,
    "head_branch": "team/stadt",
@@ -639,5 +681,5 @@
    }
   }
  ],
- "at": 1798231387565
+ "at": 1798231416111
 }
