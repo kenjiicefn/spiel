@@ -548,51 +548,7 @@
     "expires_at": "2027-01-24T14:57:25Z",
     "created_at": "2026-12-25T14:57:32Z"
    }
-  },
-  {
-   "id": 51802267957,
-   "run_number": 1130,
-   "head_branch": "team/interface",
-   "head_sha": "cb4b589bd2542735b84913f36169ac465fd59e7a",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T14:49:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.725",
-   "combined": true,
-   "file": {
-    "id": 17855526111,
-    "size_in_bytes": 104360415,
-    "expires_at": "2027-01-24T14:50:26Z",
-    "created_at": "2026-12-25T14:50:32Z"
-   }
-  },
-  {
-   "id": 51802267957,
-   "run_number": 1130,
-   "head_branch": "team/interface",
-   "head_sha": "cb4b589bd2542735b84913f36169ac465fd59e7a",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T14:49:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.725",
-   "combined": false,
-   "file": {
-    "id": 17855406538,
-    "size_in_bytes": 104434940,
-    "expires_at": "2027-01-24T14:49:55Z",
-    "created_at": "2026-12-25T14:50:01Z"
-   }
   }
  ],
- "at": 1798211712504
+ "at": 1798211726493
 }
