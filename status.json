@@ -30,7 +30,7 @@
    "head_sha": "e21145c06ce5fe1f24fb3e712ed0f02b3a643157",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T14:07:16Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +44,7 @@
    "head_sha": "ba6cbf7db36b53554954f6d268575b24459edc35",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T14:07:13Z",
-   "status": "pending",
+   "status": "queued",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -72,7 +72,7 @@
    "head_sha": "9d331ce4691b063d458f1b2fa21931e2f2b25415",
    "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
    "created_at": "2026-12-25T14:07:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -86,7 +86,7 @@
    "head_sha": "ba6cbf7db36b53554954f6d268575b24459edc35",
    "display_title": "Verkaufsmeldung des Bestellterminals nur im Café",
    "created_at": "2026-12-25T14:07:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -318,8 +318,8 @@
    "head_sha": "8da4b9ed4fbe7f39c7915ae70df492cbf215c3ae",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T14:03:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -498,51 +498,7 @@
     "expires_at": "2027-01-22T13:52:35Z",
     "created_at": "2026-12-23T13:52:41Z"
    }
-  },
-  {
-   "id": 51348552377,
-   "run_number": 1075,
-   "head_branch": "team/interface",
-   "head_sha": "e5b08d6cd20a010eb7791ac1d2467d545049b1d3",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-23T13:51:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.670",
-   "combined": true,
-   "file": {
-    "id": 17668619971,
-    "size_in_bytes": 104881829,
-    "expires_at": "2027-01-22T13:52:45Z",
-    "created_at": "2026-12-23T13:52:50Z"
-   }
-  },
-  {
-   "id": 51348552377,
-   "run_number": 1075,
-   "head_branch": "team/interface",
-   "head_sha": "e5b08d6cd20a010eb7791ac1d2467d545049b1d3",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-23T13:51:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.670",
-   "combined": false,
-   "file": {
-    "id": 17667969382,
-    "size_in_bytes": 104431580,
-    "expires_at": "2027-01-22T13:52:17Z",
-    "created_at": "2026-12-23T13:52:22Z"
-   }
   }
  ],
- "at": 1798207639205
+ "at": 1798207655149
 }
