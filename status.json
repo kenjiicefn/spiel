@@ -27,6 +27,76 @@
  ],
  "runs": [
   {
+   "id": 51852033274,
+   "run_number": 1286,
+   "head_branch": "team/stadt",
+   "head_sha": "38003df97bbcbd5bf1127d342ca56a510622b246",
+   "display_title": "Stadt: Ladenräume, Filiale, Kiezkurier, helle Depotgasse",
+   "created_at": "2026-12-25T21:40:43Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51852032750,
+   "run_number": 1285,
+   "head_branch": "team/interface",
+   "head_sha": "cf39fd1723f0e3e18c9c10a0198f4155a1822283",
+   "display_title": "Büro: Seite für Lieferwagen und Filiale",
+   "created_at": "2026-12-25T21:40:42Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51852029293,
+   "run_number": 1284,
+   "head_branch": "team/npc",
+   "head_sha": "44c8de93c551d39ba52200fbd31fc2be2280f89d",
+   "display_title": "Gäste: kein Sprung mehr auf dem Heimweg",
+   "created_at": "2026-12-25T21:40:40Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51852026791,
+   "run_number": 1283,
+   "head_branch": "team/spielsystem",
+   "head_sha": "56bc1f5a05b8403916eeeffbbc9d0104d01d4cc2",
+   "display_title": "Spielsystem: Lieferwagen, Filiale, Sitzkomfort",
+   "created_at": "2026-12-25T21:40:39Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51852025160,
+   "run_number": 1282,
+   "head_branch": "team/kern",
+   "head_sha": "6a05abbf1d948cf613c6951e895910d4313b690f",
+   "display_title": "Kern: Sichtweiten, alte Spielstände, Freigaben für Touren",
+   "created_at": "2026-12-25T21:40:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51849987818,
    "run_number": 1281,
    "head_branch": "team/stadt",
@@ -541,65 +611,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51840363236,
-   "run_number": 1260,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f8ed11a0c45b00fb5183e6da4c4a2d87b375df79",
-   "display_title": "Merge pull request #285 from kenjiicefn/team/laden",
-   "created_at": "2026-12-25T20:01:18Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 51839865163,
-   "run_number": 1259,
-   "head_branch": "team/spielsystem",
-   "head_sha": "03318680adaa4aff8f0259fbd231837628c2ca35",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T19:57:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.854",
-   "combined": true,
-   "file": {
-    "id": 17869047698,
-    "size_in_bytes": 148068062,
-    "expires_at": "2027-01-24T19:58:16Z",
-    "created_at": "2026-12-25T19:58:21Z"
-   }
-  },
-  {
-   "id": 51839865163,
-   "run_number": 1259,
-   "head_branch": "team/spielsystem",
-   "head_sha": "03318680adaa4aff8f0259fbd231837628c2ca35",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T19:57:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.854",
-   "combined": false,
-   "file": {
-    "id": 17869362842,
-    "size_in_bytes": 105181135,
-    "expires_at": "2027-01-24T19:57:56Z",
-    "created_at": "2026-12-25T19:58:02Z"
-   }
   }
  ],
- "at": 1798233893113
+ "at": 1798234850319
 }
