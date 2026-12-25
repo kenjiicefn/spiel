@@ -30,12 +30,20 @@
    "head_sha": "4946ce9df2f7e5c5ec765324a9378c2e28a1a159",
    "display_title": "Absturz bei der Depot-Kassiererin behoben",
    "created_at": "2026-12-25T14:04:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.685",
+   "combined": true,
+   "file": {
+    "id": 17853171287,
+    "size_in_bytes": 103710555,
+    "expires_at": "2027-01-24T14:05:24Z",
+    "created_at": "2026-12-25T14:05:30Z"
+   }
   },
   {
    "id": 51796726708,
@@ -80,12 +88,42 @@
    "head_sha": "55db251212d839f57d3ccfb1967e6de155747c9f",
    "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
    "created_at": "2026-12-25T14:04:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.682",
+   "combined": true,
+   "file": {
+    "id": 17853156505,
+    "size_in_bytes": 103710553,
+    "expires_at": "2027-01-24T14:05:31Z",
+    "created_at": "2026-12-25T14:05:37Z"
+   }
+  },
+  {
+   "id": 51796715497,
+   "run_number": 1087,
+   "head_branch": "team/ausbau",
+   "head_sha": "55db251212d839f57d3ccfb1967e6de155747c9f",
+   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
+   "created_at": "2026-12-25T14:04:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.682",
+   "combined": false,
+   "file": {
+    "id": 17852119607,
+    "size_in_bytes": 104683987,
+    "expires_at": "2027-01-24T14:04:53Z",
+    "created_at": "2026-12-25T14:04:59Z"
+   }
   },
   {
    "id": 51796708165,
@@ -670,51 +708,7 @@
     "expires_at": "2027-01-22T13:52:32Z",
     "created_at": "2026-12-23T13:52:38Z"
    }
-  },
-  {
-   "id": 51348511293,
-   "run_number": 1066,
-   "head_branch": "team/laden",
-   "head_sha": "0f0833c029b08b3007dd05c66d1355507468d785",
-   "display_title": "Lagerregal beim Drehen um die eigene Mitte bewegen",
-   "created_at": "2026-12-23T13:51:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.661",
-   "combined": true,
-   "file": {
-    "id": 17669066824,
-    "size_in_bytes": 104881826,
-    "expires_at": "2027-01-22T13:52:37Z",
-    "created_at": "2026-12-23T13:52:41Z"
-   }
-  },
-  {
-   "id": 51348505071,
-   "run_number": 1065,
-   "head_branch": "team/kern",
-   "head_sha": "8aedd4f5bc52713a210f999456070de8810cb46d",
-   "display_title": "Kopfdrehung der Blender-Figuren am Kragen weich überblenden",
-   "created_at": "2026-12-23T13:51:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.660",
-   "combined": true,
-   "file": {
-    "id": 17669805651,
-    "size_in_bytes": 104881832,
-    "expires_at": "2027-01-22T13:52:30Z",
-    "created_at": "2026-12-23T13:52:35Z"
-   }
   }
  ],
- "at": 1798207532490
+ "at": 1798207546898
 }
