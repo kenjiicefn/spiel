@@ -33,7 +33,7 @@
    "head_sha": "a404d66bc6b223aefa4d433fe875124097ee5caa",
    "display_title": "Gäste steigen sichtbar aus Auto und Bus",
    "created_at": "2026-12-25T23:12:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,8 +61,8 @@
    "head_sha": "d9d335be02de6869c4a3745fd7bb6e3fe0b83ad0",
    "display_title": "Merge pull request #310 from kenjiicefn/team/stadt",
    "created_at": "2026-12-25T23:11:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -631,5 +631,5 @@
    "common": true
   }
  ],
- "at": 1798240342506
+ "at": 1798240358702
 }
