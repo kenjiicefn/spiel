@@ -24,13 +24,69 @@
  ],
  "runs": [
   {
+   "id": 51836451490,
+   "run_number": 1234,
+   "head_branch": "team/interface",
+   "head_sha": "3c9d2e62fa786c87862209391583966050baa6bd",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T19:27:50Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51836446488,
+   "run_number": 1233,
+   "head_branch": "team/interface",
+   "head_sha": "3c9d2e62fa786c87862209391583966050baa6bd",
+   "display_title": "Kleinteile der Oberfläche aus Blender",
+   "created_at": "2026-12-25T19:27:47Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51836443961,
+   "run_number": 1232,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0e656fb3c3e1032f9996b0f1dc39d209059a9682",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-25T19:27:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51836439216,
+   "run_number": 1231,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0e656fb3c3e1032f9996b0f1dc39d209059a9682",
+   "display_title": "Lounge und Bestellterminal aus Blender",
+   "created_at": "2026-12-25T19:27:43Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51836436129,
    "run_number": 1230,
    "head_branch": "team/npc",
    "head_sha": "7fd6367412196cb282aabeda1832f412ab8ae800",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T19:27:42Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +100,7 @@
    "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T19:27:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +114,7 @@
    "head_sha": "7fd6367412196cb282aabeda1832f412ab8ae800",
    "display_title": "Team: Geräte, Schürzen und Abzeichen aus Blender",
    "created_at": "2026-12-25T19:27:39Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -72,7 +128,7 @@
    "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
    "display_title": "Modellimport für alle Bereiche",
    "created_at": "2026-12-25T19:27:35Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -530,29 +586,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51814051517,
-   "run_number": 1208,
-   "head_branch": "team/kern",
-   "head_sha": "636d11cb6b41e9b953dd627d86c3e3494d3dd16a",
-   "display_title": "Zufallstest über alle Menüseiten, toten Pausencode entfernt",
-   "created_at": "2026-12-25T16:24:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.803",
-   "combined": true,
-   "file": {
-    "id": 17858309838,
-    "size_in_bytes": 115297635,
-    "expires_at": "2027-01-24T16:25:21Z",
-    "created_at": "2026-12-25T16:25:27Z"
-   }
   }
  ],
- "at": 1798226864638
+ "at": 1798226889860
 }
