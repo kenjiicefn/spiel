@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 51857476577,
+   "run_number": 1300,
+   "head_branch": "team/produkte",
+   "head_sha": "b1b9c48be9165f6df61135d6277305fa179b6f49",
+   "display_title": "Scanner: Rückmeldung für Küchengeräte",
+   "created_at": "2026-12-25T22:28:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51857473372,
+   "run_number": 1299,
+   "head_branch": "team/interface",
+   "head_sha": "da0e5930d8733a177732540eedeba8d0522a3c74",
+   "display_title": "Baumodus: Gerät und Grund anzeigen",
+   "created_at": "2026-12-25T22:28:05Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51857471491,
+   "run_number": 1298,
+   "head_branch": "team/laden",
+   "head_sha": "e86e8276f02f69d3d10b0f47121751180ebdf343",
+   "display_title": "Küche: Zonenschilder folgen den Gerätereihen",
+   "created_at": "2026-12-25T22:28:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51857470403,
+   "run_number": 1297,
+   "head_branch": "team/npc",
+   "head_sha": "b676ffdd76a071752e1fd9006a220306a3edb703",
+   "display_title": "Gäste und Team: Hände und Drehungen ohne Sprünge",
+   "created_at": "2026-12-25T22:28:03Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51857390167,
    "run_number": 1296,
    "head_branch": "team/produkte",
@@ -597,95 +653,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51845112032,
-   "run_number": 1273,
-   "head_branch": "team/stadt",
-   "head_sha": "dff42a815a73e669a400a66a1a09deb4615698f6",
-   "display_title": "Autos, Linden, Westend und Marktbilder",
-   "created_at": "2026-12-25T20:41:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.868",
-   "combined": true,
-   "file": {
-    "id": 17871309763,
-    "size_in_bytes": 150670177,
-    "expires_at": "2027-01-24T20:42:37Z",
-    "created_at": "2026-12-25T20:42:44Z"
-   }
-  },
-  {
-   "id": 51845112032,
-   "run_number": 1273,
-   "head_branch": "team/stadt",
-   "head_sha": "dff42a815a73e669a400a66a1a09deb4615698f6",
-   "display_title": "Autos, Linden, Westend und Marktbilder",
-   "created_at": "2026-12-25T20:41:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.868",
-   "combined": false,
-   "file": {
-    "id": 17871254901,
-    "size_in_bytes": 150669731,
-    "expires_at": "2027-01-24T20:42:09Z",
-    "created_at": "2026-12-25T20:42:15Z"
-   }
-  },
-  {
-   "id": 51845109568,
-   "run_number": 1272,
-   "head_branch": "team/interface",
-   "head_sha": "503da544735dbb3fd37ad26f7d44903a6c7f62b8",
-   "display_title": "Wegmarken folgen den Lieferkästen",
-   "created_at": "2026-12-25T20:41:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.867",
-   "combined": true,
-   "file": {
-    "id": 17871771894,
-    "size_in_bytes": 150670175,
-    "expires_at": "2027-01-24T20:42:42Z",
-    "created_at": "2026-12-25T20:42:49Z"
-   }
-  },
-  {
-   "id": 51845109568,
-   "run_number": 1272,
-   "head_branch": "team/interface",
-   "head_sha": "503da544735dbb3fd37ad26f7d44903a6c7f62b8",
-   "display_title": "Wegmarken folgen den Lieferkästen",
-   "created_at": "2026-12-25T20:41:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.867",
-   "combined": false,
-   "file": {
-    "id": 17871118930,
-    "size_in_bytes": 148067588,
-    "expires_at": "2027-01-24T20:42:17Z",
-    "created_at": "2026-12-25T20:42:24Z"
-   }
   }
  ],
- "at": 1798237652906
+ "at": 1798237697450
 }
