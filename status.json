@@ -30,12 +30,42 @@
    "head_sha": "c0b6a0f5d0a4e54ad23d4724eadb53ffa25e83ab",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T14:17:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.703",
+   "combined": true,
+   "file": {
+    "id": 17852927938,
+    "size_in_bytes": 104346308,
+    "expires_at": "2027-01-24T14:18:19Z",
+    "created_at": "2026-12-25T14:18:26Z"
+   }
+  },
+  {
+   "id": 51798350993,
+   "run_number": 1108,
+   "head_branch": "team/laden",
+   "head_sha": "c0b6a0f5d0a4e54ad23d4724eadb53ffa25e83ab",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T14:17:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.703",
+   "combined": false,
+   "file": {
+    "id": 17852729524,
+    "size_in_bytes": 103454063,
+    "expires_at": "2027-01-24T14:18:04Z",
+    "created_at": "2026-12-25T14:18:09Z"
+   }
   },
   {
    "id": 51798350006,
@@ -80,12 +110,20 @@
    "head_sha": "c0b6a0f5d0a4e54ad23d4724eadb53ffa25e83ab",
    "display_title": "Beschriftung am Arbeitsplatz ohne Spiegelschrift",
    "created_at": "2026-12-25T14:17:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.700",
+   "combined": true,
+   "file": {
+    "id": 17852799322,
+    "size_in_bytes": 104346304,
+    "expires_at": "2027-01-24T14:18:25Z",
+    "created_at": "2026-12-25T14:18:31Z"
+   }
   },
   {
    "id": 51798341394,
@@ -160,12 +198,42 @@
    "head_sha": "dd80354c19378c7886055c7e1f02708fbc6440f1",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T14:16:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.697",
+   "combined": true,
+   "file": {
+    "id": 17853812063,
+    "size_in_bytes": 104346305,
+    "expires_at": "2027-01-24T14:18:16Z",
+    "created_at": "2026-12-25T14:18:23Z"
+   }
+  },
+  {
+   "id": 51798337334,
+   "run_number": 1102,
+   "head_branch": "team/npc",
+   "head_sha": "dd80354c19378c7886055c7e1f02708fbc6440f1",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T14:16:59Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.697",
+   "combined": false,
+   "file": {
+    "id": 17852723492,
+    "size_in_bytes": 104490523,
+    "expires_at": "2027-01-24T14:18:05Z",
+    "created_at": "2026-12-25T14:18:11Z"
+   }
   },
   {
    "id": 51798336519,
@@ -210,12 +278,20 @@
    "head_sha": "dd80354c19378c7886055c7e1f02708fbc6440f1",
    "display_title": "Figuren mit modelliertem Kragen, sieben Outfits und eigenen Schuhen",
    "created_at": "2026-12-25T14:16:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.694",
+   "combined": true,
+   "file": {
+    "id": 17854165411,
+    "size_in_bytes": 104346304,
+    "expires_at": "2027-01-24T14:18:22Z",
+    "created_at": "2026-12-25T14:18:28Z"
+   }
   },
   {
    "id": 51798326158,
@@ -728,43 +804,7 @@
     "expires_at": "2027-01-24T14:04:28Z",
     "created_at": "2026-12-25T14:04:33Z"
    }
-  },
-  {
-   "id": 51796662962,
-   "run_number": 1080,
-   "head_branch": "team/npc",
-   "head_sha": "df44123f060adbd56c1b4eccbf576b444dc9d224",
-   "display_title": "Gäste tippen mit dem Finger auf das Bestellterminal",
-   "created_at": "2026-12-25T14:03:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.675",
-   "combined": true,
-   "file": {
-    "id": 17852559673,
-    "size_in_bytes": 104883125,
-    "expires_at": "2027-01-24T14:04:52Z",
-    "created_at": "2026-12-25T14:04:57Z"
-   }
-  },
-  {
-   "id": 51796654208,
-   "run_number": 1079,
-   "head_branch": "team/kern",
-   "head_sha": "ecff55eb4286b5c415f672cb3d0b11e2afc46e16",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T14:03:32Z",
-   "status": "in_progress",
-   "conclusion": null,
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798208306669
+ "at": 1798208336308
 }
