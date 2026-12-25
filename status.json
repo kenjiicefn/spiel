@@ -47,8 +47,8 @@
    "head_sha": "1b92147947e744412f3f5e06ffaa0b0d2034b898",
    "display_title": "Merge pull request #289 from kenjiicefn/team/produkte",
    "created_at": "2026-12-25T20:01:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -61,8 +61,8 @@
    "head_sha": "7ca1197a09f4b555246e264e2625ba1222ecf836",
    "display_title": "Merge pull request #287 from kenjiicefn/team/npc",
    "created_at": "2026-12-25T20:01:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -607,43 +607,7 @@
     "expires_at": "2027-01-24T19:38:32Z",
     "created_at": "2026-12-25T19:38:38Z"
    }
-  },
-  {
-   "id": 51837576302,
-   "run_number": 1245,
-   "head_branch": "team/spielsystem",
-   "head_sha": "891e82fa82391d355de2cf24dc23f7f2d8143e84",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T19:37:16Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51837573398,
-   "run_number": 1244,
-   "head_branch": "team/interface",
-   "head_sha": "f70c8c849a9b34a0f5514831251964eb38dc29e5",
-   "display_title": "Test für die Flächenrichtung der Modelle",
-   "created_at": "2026-12-25T19:37:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.839",
-   "combined": true,
-   "file": {
-    "id": 17869255596,
-    "size_in_bytes": 146483845,
-    "expires_at": "2027-01-24T19:38:17Z",
-    "created_at": "2026-12-25T19:38:23Z"
-   }
   }
  ],
- "at": 1798228972936
+ "at": 1798228987378
 }
