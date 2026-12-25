@@ -20,6 +20,8 @@ func _initialize():
 		var model=doc.generate_scene(state)
 		var source=model.find_children("*","MeshInstance3D",true,false)[0].mesh
 		var all=[PackedVector3Array(),PackedVector3Array(),PackedColorArray(),PackedInt32Array()]
+		# A mesh holds 256 materials, Godot drops the rest of a richer model.
+		assert(source.get_surface_count()==state.materials.size(),key+" too many tones")
 		for i in source.get_surface_count():
 			var label=source.surface_get_material(i).resource_name.split("/")
 			var tone=Color(label[0])
