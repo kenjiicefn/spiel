@@ -24,6 +24,20 @@
  ],
  "runs": [
   {
+   "id": 51823967291,
+   "run_number": 1218,
+   "head_branch": "team/stadt",
+   "head_sha": "97fd36ff4aa8261340433035b3e7f861985be6d7",
+   "display_title": "Lieferkästen als Blender-Modell statt grober Blöcke",
+   "created_at": "2026-12-25T17:44:58Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51823590698,
    "run_number": 1217,
    "head_branch": "team/stadt",
@@ -634,29 +648,7 @@
     "expires_at": "2027-01-24T16:04:51Z",
     "created_at": "2026-12-25T16:04:57Z"
    }
-  },
-  {
-   "id": 51810828656,
-   "run_number": 1193,
-   "head_branch": "team/stadt",
-   "head_sha": "4778917df196c42480654ef5d58fe3c7dab508e2",
-   "display_title": "Marktplatz: Hofwände mit Fenstern, Rankpflanzen und Laternen",
-   "created_at": "2026-12-25T15:58:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.788",
-   "combined": true,
-   "file": {
-    "id": 17858142537,
-    "size_in_bytes": 114433832,
-    "expires_at": "2027-01-24T15:59:27Z",
-    "created_at": "2026-12-25T15:59:32Z"
-   }
   }
  ],
- "at": 1798220622982
+ "at": 1798220710481
 }
