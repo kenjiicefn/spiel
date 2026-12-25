@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 51860336698,
+   "run_number": 1326,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4033032d3f6b11b7e29c17926e51a9152f930f23",
+   "display_title": "Merge pull request #308 from kenjiicefn/team/kern",
+   "created_at": "2026-12-25T22:53:27Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51860149837,
    "run_number": 1325,
    "head_branch": "team/npc",
@@ -47,12 +61,42 @@
    "head_sha": "4f18448dd86aa0cdbea1fbc6824e5c7cf05f19a7",
    "display_title": "Test: Fensterecken und Gegenverkehr im Koop",
    "created_at": "2026-12-25T22:51:46Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.919",
+   "combined": true,
+   "file": {
+    "id": 17877526189,
+    "size_in_bytes": 154662844,
+    "expires_at": "2027-01-24T22:53:04Z",
+    "created_at": "2026-12-25T22:53:11Z"
+   }
+  },
+  {
+   "id": 51860147860,
+   "run_number": 1324,
+   "head_branch": "team/kern",
+   "head_sha": "4f18448dd86aa0cdbea1fbc6824e5c7cf05f19a7",
+   "display_title": "Test: Fensterecken und Gegenverkehr im Koop",
+   "created_at": "2026-12-25T22:51:46Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.919",
+   "combined": false,
+   "file": {
+    "id": 17877047495,
+    "size_in_bytes": 154662389,
+    "expires_at": "2027-01-24T22:52:46Z",
+    "created_at": "2026-12-25T22:52:54Z"
+   }
   },
   {
    "id": 51860125948,
@@ -645,21 +689,7 @@
     "expires_at": "2027-01-24T22:31:48Z",
     "created_at": "2026-12-25T22:31:56Z"
    }
-  },
-  {
-   "id": 51857712626,
-   "run_number": 1304,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "137b2f578d7fd380f148ef31758304976dc7bcc5",
-   "display_title": "Merge pull request #301 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-25T22:30:16Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798239193796
+ "at": 1798239209814
 }
