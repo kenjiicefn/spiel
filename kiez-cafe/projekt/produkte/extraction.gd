@@ -10,58 +10,40 @@ var pattern
 var latte=false
 var remaining=0.
 var bubbles=[]
-func cylinder(r,h,color,gloss=.45):
-	var m=MeshInstance3D.new()
-	var shape=CylinderMesh.new()
-	shape.top_radius=r
-	shape.bottom_radius=r
-	shape.height=h
-	shape.radial_segments=40
-	m.mesh=shape
+const Modell=preload("res://produkte/modell.gd")
+func piece(kind,color,gloss=.45):
 	var mat=StandardMaterial3D.new()
 	mat.albedo_color=Color(color)
 	mat.roughness=gloss
-	m.material_override=mat
-	add_child(m)
-	return m
+	return Modell.put(self,kind,Vector3.ZERO,mat)
 func setup(milk):
 	latte=milk
 	for j in 2:
 		var x=(j-.5)*.032
-		var steel=cylinder(.006,.016,"99948c",.18)
+		var steel=piece("Auslauf","99948c",.18)
 		steel.position=Vector3(x,.067,-.014)
 		steel.material_override.metallic=.81
-		var jet=cylinder(.0029,1.,"8a451b",.15)
-		jet.mesh.bottom_radius=.0016
+		var jet=piece("Strahl","8a451b",.15)
 		jets.append(jet)
-		var drop=cylinder(.003,.007,"693012",.15)
+		var drop=piece("Tropfen","693012",.15)
 		drop.position=Vector3(x,0,-.014)
-		drop.mesh.top_radius=.001
 		drops.append(drop)
 	for k in 9:
-		var bead=cylinder(.0012+.00035*(k%3),.001,"f3ddae" if milk else "cc9653",.16)
+		var bead=piece("Blase%d"%(k%3),"f3ddae" if milk else "cc9653",.16)
 		bead.hide()
 		bubbles.append(bead)
-	drink=cylinder(.061,.003,"5e2c14",.21)
-	foam=cylinder(.059,.001,"d89248",.32)
+	drink=piece("Kaffee","5e2c14",.21)
+	foam=piece("Schaum","d89248",.32)
 	pattern=preload("res://produkte/crema.gd").make(self,latte)
 	for k in 3:
-		var ring=MeshInstance3D.new()
-		ring.mesh=TorusMesh.new()
-		ring.mesh.inner_radius=.016
-		ring.mesh.outer_radius=.017
-		ring.material_override=foam.material_override.duplicate()
-		add_child(ring)
+		var ring=piece("Welle","d89248",.32)
 		rings.append(ring)
 	for k in 7:
-		var puff=MeshInstance3D.new()
-		puff.mesh=SphereMesh.new()
 		var mat=StandardMaterial3D.new()
 		mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-		puff.material_override=mat
+		var puff=Modell.put(self,"Wolke",Vector3.ZERO,mat)
 		puff.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(puff)
 		steam.append(puff)
 var gauge:Node3D
 
