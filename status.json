@@ -30,7 +30,7 @@
    "head_sha": "ed90633911c805083b6eeb545d4c0ff02956f5df",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T15:22:36Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +44,7 @@
    "head_sha": "7986b86d1aff318fdf28583e8dfad8b0388e94b2",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T15:22:35Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -86,7 +86,7 @@
    "head_sha": "3d24713a174dd172b88ef9c3098d3054c4356235",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T15:22:33Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -662,5 +662,5 @@
    }
   }
  ],
- "at": 1798212178444
+ "at": 1798212204191
 }
