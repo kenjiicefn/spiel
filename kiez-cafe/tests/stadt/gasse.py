@@ -31,6 +31,18 @@ def gassenlicht(w=15.9):
         lathe(x,y-.19,0,[(.02,.13),(.028,.1),(.05,.085),(.135,.012),(.138,0),(.13,.004),(.04,.075),(0,.08)],TEAL+"/enamel",18)
         ball(x,y-.185,0,.042,.05,.042,"ffd890/lamp",12,8)
 
+def wandlaterne():
+    """Hexagonal lantern on a curved wall bracket, wall at z=0, front to +z."""
+    D="253047/enamel"
+    box(0,0,.015,.13,.46,.03,D,.012)
+    for y in(-.18,.18): lathe_z(0,y,.03,.014,.012,BRASS)
+    tube([(0,-.16,.03),(0,-.06,.2),(0,.16,.32),(0,.3,.46),(0,.33,.6)],.018,D,8)
+    tube([(0,.14,.03),(0,.2,.12),(0,.14,.2),(0,.08,.15),(0,.12,.11)],.011,D,7)
+    with at(0,-.12,.6):
+        lathe(0,0,0,[(0,0),(.06,.01),(.075,.04)],D,6); lathe(0,.04,0,[(.07,0),(.112,.27)],"ffe3a6/lamp",6)
+        for i in range(6): a=m.tau*i/6; tube([(.074*m.sin(a),.04,.074*m.cos(a)),(.117*m.sin(a),.315,.117*m.cos(a))],.008,D,4)
+        lathe(0,.31,0,[(.132,0),(.138,.018),(.07,.085),(.05,.095),(.04,.13),(.016,.15),(0,.17)],D,6)
+
 def westschild():
     """Enamel station sign with a double clock for the railway bridge, front towards +z."""
     D="253047/enamel"; C="f3e6cb/enamel"
@@ -174,7 +186,7 @@ def mosaik():
             else: c="cbbca2"
             sett(r0,r1,a0,a1,shade(c,R.choice((.88,.93,.98,1.03,1.08))))
 
-jobs={"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
+jobs={"Wandlaterne":wandlaterne,"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

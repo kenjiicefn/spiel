@@ -9,8 +9,10 @@ warm,oak,dark,cream,brass="ffd890","7a4a2c","20282b","f3e6c8","c99b55"
 pal=["2f5d73","c98f3d","8b3a2c","5d8f86","e8dcc0","6d8f55"]
 leaf=["5f7f35","7c9a45","46692f"]
 
-def case(back,base):
-    box(0,1190,8,2100,2380,16,back,0)
+def case(back,base,open_back=False):
+    """Open displays only keep a low screen, the shop room shows behind them."""
+    if open_back: box(0,470,8,2100,940,16,back,0)
+    else: box(0,1190,8,2100,2380,16,back,0)
     box(0,190,130,2100,380,240,base,8)
     box(0,390,130,2100,28,250,oak,5)
     box(0,2350,130,2100,60,240,dark,4)
@@ -21,7 +23,7 @@ def case(back,base):
 def shelf(y,z=95,d=170): box(0,y,z,1980,26,d,oak,4)
 
 def paper():
-    case("d8c5a0","274b63")
+    case("d8c5a0","274b63",True)
     for y in (900,1420): shelf(y)
     for i in range(11):
         c=random.choice(pal); x=-880+i*176
@@ -39,7 +41,7 @@ def paper():
     save("AuslagePapier")
 
 def lamps():
-    case("2d3f43","5b3a2a")
+    case("2d3f43","5b3a2a",True)
     for i,(x,h) in enumerate(((-720,520),(-240,800),(260,610),(730,900))):
         rod((x,2300,130),(x,2300-h,130),7,brass,8)
         c=pal[(i*2+1)%6]
@@ -99,7 +101,7 @@ def art():
     save("AuslageBilder")
 
 def lobby():
-    case("5a2b2c","3a2a24")
+    case("5a2b2c","3a2a24",True)
     for s in (-1,1):
         for i in range(9): box(s*(960-i*34),1340,40+24*(i%2),30,1900,40,"a33c36",14)
         tube([(s*990,1500,110),(s*820,1290,120),(s*690,1480,110)],22,brass)
@@ -119,7 +121,7 @@ def lobby():
     save("AuslageLobby")
 
 def fashion():
-    case("cdb8a0","2c3a3e")
+    case("cdb8a0","2c3a3e",True)
     for i,(x,c,sk) in enumerate(((-620,"a8452f","2c3a3e"),(20,"2f5d73","e0ad3c"),(650,"6d8f55",None))):
         rod((x,404,120),(x,1050,120),14,brass,10); lathe(x,404,120,[(0,0),(130,0),(130,16),(0,20)],dark,24)
         lathe(x,1190,120,[(0,0),(130,6),(118,120),(150,300),(168,410),(120,470),(48,500),(44,560),(0,566)],cream,24)
@@ -171,7 +173,7 @@ def cinema():
     save("AuslageKino")
 
 def bikes():
-    case("b9c4bd","26403c")
+    case("b9c4bd","26403c",True)
     def bike(x,y,c):
         for s in (-1,1):
             w=x+s*420
@@ -189,7 +191,7 @@ def bikes():
     save("AuslageRad")
 
 def produce():
-    case("cfc0a0","3c5a34")
+    case("cfc0a0","3c5a34",True)
     for j,(y,z) in enumerate(((560,150),(960,110),(1360,80))):
         for i in range(4):
             x=-740+i*494
@@ -203,7 +205,7 @@ def produce():
     save("AuslageMarkt")
 
 def hall():
-    case("dcd2ba","6a5136")
+    case("dcd2ba","6a5136",True)
     for s in (-1,1):
         for i in range(7): box(s*(960-i*40),1340,40+20*(i%2),34,1900,36,"efe3cf",14)
         rod((s*430,404,120),(s*430,2050,120),14,brass,10); lathe(s*430,2050,120,[(0,0),(30,30),(0,80)],brass,14)
@@ -217,7 +219,7 @@ def hall():
     save("AuslageRathaus")
 
 def books():
-    case("6a4a35","2c3a3e")
+    case("6a4a35","2c3a3e",True)
     for y in (860,1300,1740): shelf(y,80,140)
     for y in (404,873,1313,1753):
         x=-960
@@ -248,7 +250,7 @@ def records():
     save("AuslagePlatten")
 
 def flowers():
-    case("dfe0cc","3c5a34")
+    case("dfe0cc","3c5a34",True)
     for y,z in ((760,80),(1240,70)): shelf(y,z,140)
     for row,(y,z,r) in enumerate(((404,150,86),(773,80,62),(1253,70,58))):
         n=(7,9,9)[row]
@@ -267,5 +269,107 @@ def flowers():
         for k in range(12): a=k*.52; tube([(x,2070,130),(x+120*m.cos(a),2060,130+60*m.sin(a)),(x+150*m.cos(a),1800-(k*53)%160,130+70*m.sin(a))],8,leaf[k%3])
     save("AuslageBlumen")
 
-jobs=dict(Buch=books,Platten=records,Blumen=flowers,Papier=paper,Lampen=lamps,Werkzeug=tools,Bilder=art,Lobby=lobby,Mode=fashion,Pakete=parcels,Kino=cinema,Rad=bikes,Markt=produce,Rathaus=hall)
+def plain():
+    """Window of a house without a trade: a low sill with pots and books."""
+    case("cfc3aa","4a4036",True)
+    for i,x in enumerate((-760,-250,300,800)):
+        r=[110,80,120,90][i]
+        lathe(x,404,130,[(0,0),(r*.66,0),(r*.9,r*1.7),(r*.78,r*1.7),(0,r*1.5)],["b85d3f","e8dcc0","5d8f86","a97c4b"][i],20)
+        for k in range(12):
+            a=k*2.4; h=r*(3+k%5)
+            tube([(x,404+r*1.5,130),(x+r*.6*m.cos(a),404+r*1.5+h*.7,130+r*.35*m.sin(a)),(x+r*1.5*m.cos(a),404+r*1.5+h,130+r*.55*m.sin(a))],9,leaf[k%3])
+    for k in range(6): box(30+k*4,418+k*26,130,230-k*9,24,150,pal[k],4)
+    save("AuslageLeer")
+
+def back():
+    """Panel for windows that hide a real room."""
+    box(0,1190,-30,2160,2420,30,"cfc3aa",0)
+    for i in range(11): box(-1000+i*200,1190,-12,8,2400,6,"b5a88c",0)
+    save("AuslageRueck")
+
+def vacant():
+    """Shop to let: steps, paint tins and a notice, bare screen behind."""
+    case("cfc3aa","4a4036",True)
+    box(-520,1380,60,560,400,14,cream,3); box(-520,1470,70,430,70,4,"a8452f",0)
+    for i,w in enumerate((400,330,380)): box(-520-(400-w)/2,1390-i*52,70,w,16,4,dark,0)
+    for s in(-1,1):
+        rod((330+s*150,404,190),(330+s*95,1420,110),15,oak,8); rod((330+s*150,404,40),(330+s*95,1420,110),12,oak,8)
+    for k in range(4): box(330,600+k*220,180-k*17,280-k*24,22,70,oak,4)
+    for i,(x,c) in enumerate(((-120,"5d8f86"),(20,"e0ad3c"),(760,"a8452f"))):
+        lathe(x,404,130,[(0,0),(76,0),(76,150),(70,156),(0,150)],steel,22); lathe(x,470,130,[(77,0),(78,0),(78,60),(77,60)],c,22)
+        tube([(x-76,540,130),(x,590 if i<2 else 640,150),(x+76,540,130)],4,dark)
+    rod((690,404,110),(860,1500,60),14,oak,8); box(872,1560,58,210,120,40,cream,16)
+    save("AuslageMiete")
+
+def branch():
+    """Window of the café branch: cups, cakes, bean jars and a brass lamp row."""
+    case("2d5148","2d6a5f",True)
+    for y,w in((820,1980),(1240,1980)): box(0,y,95,w,26,170,oak,4)
+    for i in range(3):
+        x=-690+i*690
+        lathe(x,404,130,[(0,0),(80,0),(60,16),(18,30),(16,150),(40,170),(190,180),(196,196),(0,190)],cream,30)
+        c=["7a4632","e9c9a0","c65f45"][i]; lathe(x,594,130,[(0,0),(150,0),(150,90),(140,104),(0,104)],c,30)
+        for k in range(8): a=m.tau*k/8; lathe(x+116*m.cos(a),696,130+116*m.sin(a)*.8,[(0,0),(20,8),(20,24),(0,34)],["f3e6c8","a8452f","f3e6c8"][i],8)
+    for i in range(7):
+        x=-870+i*290
+        lathe(x,833,100,[(0,0),(66,0),(70,18),(70,220),(52,246),(52,262),(0,262)],["6a4028","3d2418","8a5a37"][i%3],20)
+        lathe(x,1095,100,[(0,0),(60,0),(60,28),(16,34),(16,52),(0,56)],brass,18)
+        lathe(x,1253,100,[(0,0),(76,0),(80,12),(24,14),(34,26),(62,92),(56,92),(30,30),(0,28)],["f3e6c8","2f5d73","a8452f","5d8f86"][i%4],22)
+        tube([(x+56,1330,100),(x+92,1322,100),(x+84,1290,100),(x+44,1286,100)],8,["f3e6c8","2f5d73","a8452f","5d8f86"][i%4])
+    rod((-960,2200,130),(960,2200,130),12,brass,10)
+    for i in range(5):
+        x=-800+i*400; rod((x,2200,130),(x,2060,130),6,brass,8)
+        lathe(x,1930,130,[(120,0),(112,0),(40,110),(22,140),(34,140),(60,116)],"2d6a5f",24); lathe(x,1915,130,[(0,0),(40,20),(44,50),(26,84),(0,90)],warm,14)
+    save("AuslageFiliale")
+
+def room(k):
+    """Shop room behind two windows, 4.7 m wide and 1.85 m deep. The origin is
+    the display base between both windows, the room itself lies behind z=-140."""
+    wall,dado=[("d9c7a2","7b4a31"),("b9c4b4","3f5a50"),("d8b9a0","5b3a2a")][k]
+    W,D,F,C=4700,1850,-215,2850; z0=-140; mid=z0-D/2
+    for i in range(24): box(-W/2+98+i*196,F-12,mid,192,24,D,["8d6240","7d5536","976a47"][(i*7)%3],3)
+    box(0,C+10,mid,W,20,D,"efe6d2",0)
+    box(0,(F+C)/2,z0-D-10,W,C-F,20,wall,0)
+    for s in(-1,1): box(s*(W/2+10),(F+C)/2,mid,20,C-F,D,wall,0)
+    box(0,F+90,z0-D+12,W,180,24,dado,6); box(0,C-60,z0-D+20,W,90,40,cream,14)
+    # Wall unit with drawers below and goods on four boards.
+    left=-1080 if k!=1 else 1080
+    for x in (left-1010,left,left+1010): box(x,1080,z0-D+170,44,2560,320,dado,6)
+    box(left,2370,z0-D+170,2140,70,370,dado,12); box(left,60,z0-D+180,2060,540,330,dado,6)
+    for i in range(6):
+        x=left-850+i*340; box(x,170,z0-D+350,310,190,16,oak,8); box(x,-60,z0-D+350,310,190,16,oak,8)
+        for y in (170,-60): lathe(x,y-14,z0-D+364,[(0,0),(16,6),(16,22),(0,28)],brass,10)
+    for row in range(4):
+        y=350+row*480; box(left,y,z0-D+170,2060,30,300,oak,4); x=left-960
+        while x<left+930:
+            if abs(x-left)<50: x=left+50
+            kind=random.random(); c=random.choice(pal+["a8452f","e0ad3c"])
+            if kind<.4:
+                h=random.randint(200,330)
+                for q in range(random.randint(2,5)):
+                    if x<left+930: box(x+22,y+15+h/2,z0-D+180,40,h,200,random.choice(pal),4); x+=44
+                x+=20
+            elif kind<.75: lathe(x+75,y+15,z0-D+190,[(0,0),(62,0),(70,130),(52,210),(56,230),(0,230)],c,16); x+=180
+            else: box(x+110,y+115,z0-D+180,210,200,210,c,10); box(x+110,y+225,z0-D+180,222,24,220,cream,6); x+=250
+    # Counter with a till and a till roll, seen from the street side.
+    far=-left+(150 if left<0 else -150)
+    box(far,250,z0-1050,1250,900,480,wall,14); box(far,720,z0-1050,1340,50,560,oak,12); box(far,-160,z0-1050,1260,70,490,dado,4)
+    for i in range(5): box(far-480+i*240,270,z0-800,190,620,14,dado,8)
+    box(far-260,850,z0-1050,330,210,260,"33454a",26); box(far-260,1040,z0-1090,270,190,34,dark,14); box(far-260,1040,z0-1072,236,156,6,"5d8f86",0)
+    lathe(far+330,745,z0-1050,[(0,0),(80,0),(96,150),(70,230),(60,230),(0,210)],pal[k+1],20)
+    for q in range(11): a=q*2.4; tube([(far+330,960,z0-1050),(far+330+60*m.cos(a),1190,z0-1050+50*m.sin(a)),(far+330+180*m.cos(a),1230+q*22,z0-1050+130*m.sin(a))],9,leaf[q%3])
+    # Door to the back room and framed prints.
+    dx=far+(420 if left<0 else -420)
+    box(dx,730,z0-D+20,980,1950,40,cream,8); box(dx,720,z0-D+44,840,1850,24,dado,6)
+    for y in (300,1150): box(dx,y,z0-D+60,600,620 if y>900 else 560,14,oak,10)
+    lathe(dx-330,700,z0-D+80,[(0,0),(34,0),(34,40),(0,54)],brass,14)
+    picture(far-650 if left<0 else far+650,1500,480,620,k,z0-D+16)
+    # Pendant lamps above the counter and the aisle.
+    for x,z in ((far-300,-1050),(far+320,-1050),(left,-900)):
+        rod((x,C,z0+z),(x,2230,z0+z),8,brass,8)
+        lathe(x,1990,z0+z,[(170,0),(160,0),(60,190),(30,250),(44,250),(80,200)],dado,26)
+        lathe(x,1960,z0+z,[(0,0),(56,26),(66,70),(40,120),(0,130)],warm,16)
+    save("AuslageRaum%d"%k)
+
+jobs=dict(Miete=vacant,Filiale=branch,Leer=plain,Rueck=back,Raum0=lambda:room(0),Raum1=lambda:room(1),Raum2=lambda:room(2),Buch=books,Platten=records,Blumen=flowers,Papier=paper,Lampen=lamps,Werkzeug=tools,Bilder=art,Lobby=lobby,Mode=fashion,Pakete=parcels,Kino=cinema,Rad=bikes,Markt=produce,Rathaus=hall)
 for name in sys.argv[1:] or jobs: jobs[name]()

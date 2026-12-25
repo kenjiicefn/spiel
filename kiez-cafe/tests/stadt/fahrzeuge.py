@@ -145,7 +145,7 @@ def car(k):
     loop.append(("s",1,"post"))
     for z in wide[::-1]: loop.append(("r",z,"wind"))
     full=[(a,t,1,s) for a,t,s in loop]+[(loop[i][0],loop[i][1],-1,loop[i-1][2]) for i in range(len(loop)-2,0,-1)]
-    levels=[0,.05,.3,.55,.8,.93,1]
+    levels=[0,.05,.3,.55,.8,.93,.972,1]
     def point(kind,t,sg,h):
         w=lerp(wb,wt,h**1.25)
         xf=lerp(fb,ft,h); xr=lerp(rb,rt,h)
@@ -155,6 +155,8 @@ def car(k):
             z=w*t
         base=min(deck(max(min(x,L-90),-L+90))-6,yr)
         if kind=="s" and t in(0,1): z=w*.975
+        # The roof rolls inwards above the gutter instead of ending in an edge.
+        roll=max(0,(h-.93)/.07)**2; z*=1-.045*roll; x+=((ft+rt)/2-x)*.035*roll
         return (x,lerp(base,yr,h),sg*z)
     verts=[];faces=[];slots=[];n=len(full)
     for h in levels: verts+=[point(kd,t,sg,h) for kd,t,sg,_ in full]
@@ -167,7 +169,7 @@ def car(k):
             slots.append(1 if j==0 else (2 if seen and j<5 else (0 if j==5 or st!="post" or not(0<i<n) else 0)))
     roof=levels[-1]; cx=(ft+rt)/2; base=(len(levels)-1)*n
     last=base
-    for sc,up in ((.95,20),(.82,44),(.5,60),(.2,65)):
+    for sc,up in ((.965,17),(.91,33),(.81,50),(.65,65),(.42,76),(.18,80)):
         verts+=[(cx+(verts[base+i][0]-cx)*sc,yr+up,verts[base+i][2]*sc) for i in range(n)]
         new=len(verts)-n
         for i in range(n): l=(i+1)%n; faces.append((last+i,last+l,new+l,new+i)); slots.append(0)

@@ -3,6 +3,8 @@ extends Node3D
 # a MultiMesh, the instance tint colours the magenta parts of a model.
 const FOLDER="res://stadt/modelle/%s.res"
 const TILE=32.
+# From here on the light version of a model is enough.
+const FERN=21.
 static var meshes={}
 static var paint
 var batches={}
@@ -36,7 +38,9 @@ static func has(kind): return meshes.has(kind) or ResourceLoader.exists(FOLDER%k
 
 func put(kind,at,turn=0.,tint="ffffff",size=1.):
 	var spot=at if at is Transform3D else Transform3D(Basis(Vector3.UP,turn).scaled(Vector3.ONE*size),at)
-	var key="%s|%d|%d"%[kind,floori(spot.origin.x/TILE),floori(spot.origin.z/TILE)]
+	# Models with a light version switch by distance, so they need small tiles.
+	var tile=6. if has(kind+"_fern") else TILE
+	var key="%s|%d|%d"%[kind,floori(spot.origin.x/tile),floori(spot.origin.z/tile)]
 	if !batches.has(key): batches[key]=[]
 	batches[key].append([spot,Color(tint)])
 
@@ -49,27 +53,37 @@ static func single(parent,kind,at=Vector3.ZERO,turn=0.,tint="ffffff"):
 	kit.finish()
 	return kit
 
+func batch(kind,name_,spots):
+	var multi=MultiMesh.new()
+	multi.transform_format=MultiMesh.TRANSFORM_3D
+	multi.use_custom_data=true
+	# Without white instance colours the vertex colours are multiplied by zero.
+	multi.use_colors=true
+	multi.mesh=mesh(kind)
+	multi.instance_count=spots.size()
+	for i in spots.size():
+		multi.set_instance_transform(i,spots[i][0])
+		multi.set_instance_color(i,Color.WHITE)
+		multi.set_instance_custom_data(i,spots[i][1])
+	var node=MultiMeshInstance3D.new()
+	node.name=name_
+	node.multimesh=multi
+	node.material_override=material()
+	add_child(node)
+	return node
+
 func finish(sight=0.,shadow=true):
 	for key in batches:
 		var kind=key.get_slice("|",0)
-		var multi=MultiMesh.new()
-		multi.transform_format=MultiMesh.TRANSFORM_3D
-		multi.use_custom_data=true
-		# Without white instance colours the vertex colours are multiplied by zero.
-		multi.use_colors=true
-		multi.mesh=mesh(kind)
-		multi.instance_count=batches[key].size()
-		for i in multi.instance_count:
-			multi.set_instance_transform(i,batches[key][i][0])
-			multi.set_instance_color(i,Color.WHITE)
-			multi.set_instance_custom_data(i,batches[key][i][1])
-		var node=MultiMeshInstance3D.new()
-		node.name=key.replace("|","_")
-		node.multimesh=multi
-		node.material_override=material()
-		if sight>0.: node.visibility_range_end=sight
-		if !shadow or kind in FLAT: node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(node)
+		var nodes=[batch(kind,key.replace("|","_"),batches[key])]
+		if sight>0.: nodes[0].visibility_range_end=sight
+		if has(kind+"_fern"):
+			nodes.append(batch(kind+"_fern",key.replace("|","_")+"_fern",batches[key]))
+			nodes[0].visibility_range_end=FERN
+			nodes[1].visibility_range_begin=FERN
+			nodes[1].visibility_range_end=sight
+		if !shadow or kind in FLAT:
+			for node in nodes: node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	batches.clear()
 
 # Lies on the ground, casts nothing visible.

@@ -241,7 +241,7 @@ def girlande(w):
         if i%4==0: lathe(x,y-.13,.03,[(.012,0),(.012,.03)],BRASS,8); ball(x,y-.18,.03,.058,.058,.058,["b23a45","dbab63"][i//4%2]+"/"+["enamel","metal"][i//4%2],14,9)
 
 # ---------------------------------------------------------------- trees
-def baum(k):
+def baum(k,far=False):
     """Street lime: bare trunk, loose oval crown in clumps. Every leaf hangs on a twig."""
     R.seed(20+k); bark="5f4a39/wood"
     lean=[(.05,.03),(-.06,.05),(.03,-.07)][k]; high=[4.5,4.2,4.75][k]
@@ -262,12 +262,14 @@ def baum(k):
         twigs.append((mid,e))
     greens=[["34521f","46682a","5b7a2c","7f9a3b","9db352"],["2f5128","41692f","4f7d37","6d9244","8bab58"],["45581f","58702a","6b7d2e","8a9238","aaad50"]][k]
     lo,hi=1.9,high+.7
-    for i in range(5200):
+    # The far version keeps the branches and carries fewer, larger leaves.
+    n,big=(1250,1.95) if far else (5200,1.)
+    for i in range(n):
         a,c=twigs[i%len(twigs)]; p=a.lerp(c,R.uniform(.25,1.04)); o=Vector((R.gauss(0,1),R.gauss(0,.8),R.gauss(0,1))); p=p+o.normalized()*R.uniform(.02,.25)
         h=(p.y-lo)/(hi-lo); r=(p-axis(p.y)).length
         # Light leaves on top and outside, deep green in the shade of the crown.
         g=max(0,min(4,int(h*2.6+r*1.35+R.uniform(-.9,.9))))
-        blade(p,m.atan2(o.z,o.x)+R.uniform(-.6,.6),R.uniform(-.15,1.05),R.uniform(.15,.24),R.uniform(.12,.17),greens[g]+"/leaf")
+        blade(p,m.atan2(o.z,o.x)+R.uniform(-.6,.6),R.uniform(-.15,1.05),R.uniform(.15,.24)*big,R.uniform(.12,.17)*big,greens[g]+"/leaf")
 def lerp1(a,b,t): return a+(b-a)*t
 
 # ---------------------------------------------------------------- houses
@@ -326,8 +328,9 @@ def ladenfront():
     """Shop joinery with the tint of the shop: frames, risers and name board."""
     for k in range(5):
         x=-4.8+2.4*k
-        box(x,1.47,-.02,2.26,2.55,.2,IRON,0); box(x,1.47,.13,2.12,2.41,.05,["3c5564","40515a","465b66"][k%3]+"/glass",0)
-        if k==2: continue
+        if k==2:
+            box(x,1.47,-.02,2.26,2.55,.2,IRON,0); box(x,1.47,.13,2.12,2.41,.05,"465b66/glass",0)
+            continue
         box(x,.31,.15,2.2,.23,.1,"T/wood",.012)
         for s in(-1,1): box(x+s*1.09,1.5,.16,.07,2.45,.1,"T/wood",.012); box(x+s*.55,.31,.205,.92,.13,.012,"S/wood",.004)
         box(x,2.69,.16,2.2,.09,.1,"T/wood",.012)
@@ -432,7 +435,10 @@ def block(w,h,d,tone,step=3.):
     y=2.9
     while y<h-.4: box(0,y,0,w+.4,.2,d+.02,"d8ccb4/stone",.03); y+=step
     box(0,h+.05,0,w+.3,.24,d+.3,"cabeaa/stone",.03)
-def egblock(x,w): box(x,1.6,-6.17,w,3.2,11.64,"T/plaster",0)
+def egblock(x,w):
+    """The shop rooms of auslagen.py fill the first two metres."""
+    box(x,1.6,-7.12,w,3.2,9.74,"T/plaster",0); box(x,3.16,-1.3,w,.08,1.92,"T/plaster",0)
+    for s in(-1,1): box(x+s*(w/2-.06),1.6,-1.3,.12,3.2,1.92,"T/plaster",0)
 def hofanbau():
     """Around the storeroom of the café, world coordinates."""
     for x,y,z,w,h,d in((15.6,6,-1,.8,12,11.98),(13.6,6,4.18,3.2,12,1.62),(13.6,6,-5.51,3.2,12,2.97),(13.6,10.3,-.31,3.2,3.4,7.4)): box(x,y,z,w,h,d,"a78266/brick",0)
@@ -457,14 +463,14 @@ def kinolichter():
         for y in(2.87,3.39): ball(-5.6+x*.295,y,.72,.03,.03,.03,"ffe296/lamp",7,5)
 def schrift(word,size,c="ffedc5/enamel"): text(word,0,0,0,size,c,.03,spacing=1.12)
 
-TITLES=["PAPIER & STIFT","GALERIE LINDE","STUDIO NORD","MIRA / FLORISTIK","WERKSTATT","BUCHHAUS","ATELIER","HOTEL LUX","HAUS 47 / MODE","POST","VINYL","KINO NOVA","BLUMEN MIRA","RADWERK","GALERIE","MARKTHALLE","RATHAUS","DEPOT / RÖSTEREI","LIEFERUNG"]
-def key(t): return "Schrift_"+"".join(ch for ch in t.replace("Ö","O") if ch.isalnum())
+TITLES=["PAPIER & STIFT","GALERIE LINDE","STUDIO NORD","MIRA / FLORISTIK","WERKSTATT","BUCHHAUS","ATELIER","HOTEL LUX","HAUS 47 / MODE","POST","VINYL","KINO NOVA","BLUMEN MIRA","RADWERK","GALERIE","MARKTHALLE","RATHAUS","DEPOT / RÖSTEREI","LIEFERUNG","ZU VERMIETEN","KIEZCAFÉ WESTEND"]
+def key(t): return "Schrift_"+"".join(ch for ch in t.replace("Ö","O").replace("É","E") if ch.isalnum())
 jobs={"Fahrbahn":fahrbahn,"Gehweg0":lambda:gehweg(0),"Gehweg1":lambda:gehweg(1),"Pflaster0":lambda:pflaster(0),"Pflaster1":lambda:pflaster(1),"Vorplatz":vorplatz,
  "Strich":lambda:stripe(2,.11),"Zebra":lambda:stripe(2.4,.37),"Randlinie":lambda:stripe(5.86,.1),"Gully":gully,"Baumscheibe":baumscheibe,
  "Laterne":laterne,"Ampel":ampel,"Muelleimer":muelleimer,"Kinoplakat":plakat,"Mast":mast,"Lichterkette":lichterkette,"Fahrrad":fahrrad,
  "Topfpflanze":topfpflanze,"Pflanzkasten":pflanzkasten,"Abholregal0":lambda:abholregal("WESTEND / BOHNEN",False),"Abholregal1":lambda:abholregal("OSTTOR / MILCH",True),
  "Sonnenschirm":sonnenschirm,"Girlande942":lambda:girlande(9.42),"Girlande1186":lambda:girlande(11.86),"Girlande586":lambda:girlande(5.86),"Girlande392":lambda:girlande(3.92),
- "Baum0":lambda:baum(0),"Baum1":lambda:baum(1),"Baum2":lambda:baum(2),
+ "Baum0":lambda:baum(0),"Baum1":lambda:baum(1),"Baum2":lambda:baum(2),"Baum0_fern":lambda:baum(0,True),"Baum1_fern":lambda:baum(1,True),"Baum2_fern":lambda:baum(2,True),
  **{"Stock%d%s"%(n,k[0]):(lambda n=n,k=k:stock(n,k)) for n in(3,4,5) for k in("brick","plaster")},
  "Erdgeschoss":erdgeschoss,"Ladenfront":ladenfront,"Eingang0":lambda:eingang(0),"Eingang1":lambda:eingang(1),"Markise":markise,"Dach":dach,"Fallrohr":fallrohr,"Kinolichter":kinolichter,"Balkon":balkon,"Balkonpflanze":balkonpflanze,
  "Blockganz":lambda:egblock(0,11.98),"Blockhalb":lambda:egblock(3,5.98),"Seitenhaus":lambda:block(4,12,11.98,"a78266/brick"),"Eckhaus":lambda:block(12,10,12,"9a7261/brick"),"Hofanbau":hofanbau,

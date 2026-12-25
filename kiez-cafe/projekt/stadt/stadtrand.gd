@@ -76,6 +76,7 @@ func setup(city):
 			stretch[key].append(at)
 		for key in stretch: many(kind,stretch[key])
 	mural()
+	for item in city.branch.models: prepare(item)
 	# Bulbs on the market follow the same evening switch.
 	var square=city.get_node_or_null("Marktplatz")
 	if square:
@@ -161,6 +162,10 @@ func light_up(city):
 	round.material=halo()
 	var spots=city.lamp_spots.map(func(p): return Transform3D(Basis.IDENTITY,p))
 	scatter("Laternenlicht",round,spots,func(_i): return Color("ffc37a")*.62)
+	var wash=QuadMesh.new()
+	wash.size=Vector2(4.6,4.2)
+	wash.material=round.material
+	scatter("Wandlicht",wash,city.wall_spots,func(_i): return Color("ffb866")*.42)
 	var front=QuadMesh.new()
 	front.size=Vector2(12.6,5.2)
 	front.orientation=PlaneMesh.FACE_Y
