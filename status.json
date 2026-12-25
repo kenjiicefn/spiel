@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 51862345524,
+   "run_number": 1333,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d9d335be02de6869c4a3745fd7bb6e3fe0b83ad0",
+   "display_title": "Merge pull request #310 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-25T23:11:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51862180979,
    "run_number": 1332,
    "head_branch": "team/spielsystem",
@@ -47,12 +61,42 @@
    "head_sha": "de46822d6ce7bf6898ea9e9ab4b18fa28255447f",
    "display_title": "Parkende Autos mit Tür, Sitz und Fahrer",
    "created_at": "2026-12-25T23:09:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.926",
+   "combined": true,
+   "file": {
+    "id": 17877787761,
+    "size_in_bytes": 157109628,
+    "expires_at": "2027-01-24T23:10:46Z",
+    "created_at": "2026-12-25T23:10:52Z"
+   }
+  },
+  {
+   "id": 51862177956,
+   "run_number": 1331,
+   "head_branch": "team/stadt",
+   "head_sha": "de46822d6ce7bf6898ea9e9ab4b18fa28255447f",
+   "display_title": "Parkende Autos mit Tür, Sitz und Fahrer",
+   "created_at": "2026-12-25T23:09:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.926",
+   "combined": false,
+   "file": {
+    "id": 17877584340,
+    "size_in_bytes": 157099695,
+    "expires_at": "2027-01-24T23:10:41Z",
+    "created_at": "2026-12-25T23:10:48Z"
+   }
   },
   {
    "id": 51862122418,
@@ -659,29 +703,7 @@
     "expires_at": "2027-01-24T22:44:51Z",
     "created_at": "2026-12-25T22:44:58Z"
    }
-  },
-  {
-   "id": 51859195266,
-   "run_number": 1311,
-   "head_branch": "team/ausbau",
-   "head_sha": "f19ab970274e251c8c9bbe0e64c6198b8ce03e5e",
-   "display_title": "Regallager: Regale und Paletten einzeln umstellen",
-   "created_at": "2026-12-25T22:43:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.906",
-   "combined": true,
-   "file": {
-    "id": 17877486038,
-    "size_in_bytes": 154662842,
-    "expires_at": "2027-01-24T22:44:22Z",
-    "created_at": "2026-12-25T22:44:28Z"
-   }
   }
  ],
- "at": 1798240253904
+ "at": 1798240270869
 }
