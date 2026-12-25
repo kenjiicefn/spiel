@@ -34,10 +34,14 @@ func _ready():
 	sun.light_energy = 1.28
 	sun.light_color = Color("ffebc8")
 	sun.shadow_enabled = true
-	sun.shadow_bias=.045
-	sun.shadow_normal_bias=.85
+	sun.shadow_bias=.06
+	# Below 2 the low sun draws rings on flat asphalt.
+	sun.shadow_normal_bias=2.4
 	sun.shadow_blur=1.24
 	sun.directional_shadow_max_distance = 44
+	# Two cascades cover this short range, four drew every object twice as often.
+	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_split_1=.24
 	add_child(sun)
 	box(3, - 0.085, 0.5, 18, 0.14, 11, "503323")
 	# Shares the plank hue, so the surface shader can close the joints under tiles.
