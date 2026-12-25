@@ -31,6 +31,42 @@ def gassenlicht(w=15.9):
         lathe(x,y-.19,0,[(.02,.13),(.028,.1),(.05,.085),(.135,.012),(.138,0),(.13,.004),(.04,.075),(0,.08)],TEAL+"/enamel",18)
         ball(x,y-.185,0,.042,.05,.042,"ffd890/lamp",12,8)
 
+def westschild():
+    """Enamel station sign with a double clock for the railway bridge, front towards +z."""
+    D="253047/enamel"; C="f3e6cb/enamel"
+    box(0,0,.09,4.4,.86,.1,D,.05); box(0,0,.145,4.22,.68,.012,C,.03); box(0,0,.152,4.12,.58,.012,TEAL+"/enamel",.024)
+    text("WESTEND",0,0,.158,.44,C,.02,spacing=1.2)
+    for s in(-1,1):
+        for y in(-.32,.32): lathe_z(s*2.12,y,.14,.022,.02,BRASS)
+        # Goosenecks lighting the board.
+        tube([(s*1.2,.42,.09),(s*1.2,.66,.16),(s*1.2,.72,.42),(s*1.2,.64,.52)],.018,D,8); lathe(s*1.2,.52,.54,[(.02,.13),(.05,.1),(.15,.01),(.152,0),(.13,.004),(.04,.08),(0,.085)],D,20); ball(s*1.2,.535,.54,.045,.04,.045,"ffd890/lamp",12,8)
+        # Troughs of geraniums along the girder.
+        box(s*4.6,.52,.2,3.2,.24,.3,"5b4636/wood",.02)
+        for i in range(46):
+            x=s*4.6+R.uniform(-1.52,1.52); y=R.uniform(.64,.86); z=R.uniform(.08,.36)
+            for j in range(3): a=R.uniform(0,m.tau); ball(x+.07*m.cos(a),y+R.uniform(-.06,.02),z+.07*m.sin(a),.07,.02,.05,R.choice(["41692f/leaf","4f7d37/leaf","355a2a/leaf"]),7,4)
+            for j in range(4): ball(x+R.uniform(-.045,.045),y+.06+R.uniform(-.02,.03),z+R.uniform(-.045,.045),.034,.028,.034,["c8442f/leaf","d9593a/leaf","e58a9a/leaf"][i%3],7,5)
+    with at(0,1.02,.1):
+        box(0,-.42,0,.16,.3,.1,D,.01); lathe_z(0,0,-.02,.46,.2,D); lathe_z(0,0,.18,.4,.012,C)
+        for i in range(12):
+            with at(0,0,.196,0,0,m.tau*i/12): box(0,.33,0,.05 if i%3==0 else .024,.075,.01,"1d2527/enamel",.002)
+        for a,l,w in((1.05,.21,.036),(-.62,.3,.024)):
+            with at(0,0,.206,0,0,a): box(0,l/2-.03,0,w,l,.01,"1d2527/enamel",.003)
+        lathe_z(0,0,.2,.03,.02,BRASS)
+
+def ampelkorb():
+    """Two flower baskets on a wrought collar for the street lamps, collar at the origin."""
+    I="253047/enamel"; lathe(0,-.03,0,[(.05,0),(.085,.004),(.085,.056),(.05,.06)],I,18)
+    for s in(-1,1):
+        tube([(s*.07,0,0),(s*.28,.1,0),(s*.44,.06,0),(s*.44,-.02,0)],.013,I,7)
+        for i in range(3): a=m.tau*i/3; tube([(s*.44,-.02,0),(s*.44+.17*m.cos(a),-.3,.17*m.sin(a))],.004,I,4)
+        lathe(s*.44,-.47,0,[(0,0),(.08,.012),(.15,.08),(.18,.17),(.17,.18),(0,.17)],"6b4a2f/wood",20)
+        for i in range(70):
+            a=R.uniform(0,m.tau); r=.21*m.sqrt(R.random()); drop=R.uniform(0,.26) if r>.15 else 0
+            x,y,z=s*.44+r*m.cos(a)*1.1,-.27+.1*(1-r/.21)-drop,r*m.sin(a)*1.1
+            ball(x,y,z,.05,.022,.042,R.choice(["41692f/leaf","4f7d37/leaf","5f8a3c/leaf"]),5,3)
+            if i%2: ball(x+.02*m.cos(a),y+.035,z+.02*m.sin(a),.027,.022,.027,R.choice(["d9593a/leaf","e58a9a/leaf","f3c04e/leaf","f3e6cb/leaf"]),5,3)
+
 def lastenrad():
     """Cargo bike along x, box in front, on its stand."""
     G="T/enamel"; W=(-.72,.33); F=(1.12,.25); P=lambda q,z=0:(q[0],q[1],z)
@@ -138,7 +174,7 @@ def mosaik():
             else: c="cbbca2"
             sett(r0,r1,a0,a1,shade(c,R.choice((.88,.93,.98,1.03,1.08))))
 
-jobs={"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
+jobs={"Westschild":westschild,"Ampelkorb":ampelkorb,"Wimpelkette":wimpel,"Gassenlicht":gassenlicht,"Lastenrad":lastenrad,"Kistenstapel0":lambda:kistenstapel(0),"Kistenstapel1":lambda:kistenstapel(1),"Klappschild0":lambda:klappschild(0),"Klappschild1":lambda:klappschild(1),"Mosaik":mosaik}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

@@ -149,7 +149,7 @@ def car(k):
     def point(kind,t,sg,h):
         w=lerp(wb,wt,h**1.25)
         xf=lerp(fb,ft,h); xr=lerp(rb,rt,h)
-        if kind=="s": x=lerp(xf,xr,lerp(t,tops[t],h)); z=w
+        if kind=="s": x=lerp(xf,xr,lerp(t,ease(list(tops.items()),t),h)); z=w
         else:
             z=w*t; x=xf+95*(1-t*t)*(1-.4*h) if kind=="f" else xr-60*(1-t*t)*(1-.4*h)
             z=w*t
@@ -195,7 +195,7 @@ def car(k):
     for x,s in seats:
         h=min(300,(yr-yb)*.52)
         box(x-60,yb+h*.5-10,s*wt*.56,120,h,wt*.72,seat,38); box(x-75,yb+h+62,s*wt*.56,80,120,wt*.34,seat,30)
-    if q.get("van"): box(lerp(fb,rb,.34),(yb+yr)/2,0,30,yr-yb-20,wt*1.8,"39414a",4)
+    if q.get("van"): box(lerp(fb,rb,.34),(yb+yr)/2+8,0,30,yr-yb+4,wt*1.94,"39414a",4)
     dx=fb-250; box(dx+40,deck(dx)+30,0,230,80,wb*1.62,trim,30)
     hub=(sx+390,yb+95,-wt*.56)
     pts=[(hub[0]+60*m.sin(a)*.6,hub[1]+150*m.sin(a),hub[2]+150*m.cos(a)) for a in [m.tau*i/16 for i in range(17)]]
@@ -203,25 +203,30 @@ def car(k):
     # Panel gaps, belt line, handles.
     lines=[]
     def gap(bx,tx=None):
-        for s in(-1,1): patch([(x,y,s*(side(x,y)-1)) for x,y in [(bx,y0+70+(deck(bx)-y0-85)*i/7) for i in range(8)]],rubber,4)
+        for s in(-1,1): patch([(x,y,s*(side(x,y)-1)) for x,y in [(bx,y0+70+(deck(bx)-y0-85)*i/27) for i in range(28)]],rubber,6)
     ws=q["win"]; doors=[lerp(fb,rb,ws[0][0])+(60 if not q.get("van") else 40)]+[lerp(fb,rb,(ws[i][1]+ws[i+1][0])/2 if i+1<len(ws) else ws[i][1]+.02) for i in range(min(len(ws),2) if k not in(1,3,7) else 1)]
     for x in doors:
         if abs(abs(x)-ax)>425: gap(x)
         else: 
-            for s in(-1,1): patch([(x,y,s*(side(x,y)-1)) for y in [lerp(350+m.sqrt(max(0,412**2-(abs(x)-ax)**2))+8,deck(x)-20,i/5) for i in range(6)]],rubber,4)
+            for s in(-1,1): patch([(x,y,s*(side(x,y)-1)) for y in [lerp(350+m.sqrt(max(0,412**2-(abs(x)-ax)**2))+8,deck(x)-20,i/23) for i in range(24)]],rubber,6)
     for a,c2 in zip(doors,doors[1:]):
-        for s in(-1,1): patch([(x,y0+72,s*(side(x,y0+72)-1)) for x in [lerp(a,c2,i/6) for i in range(7)] if abs(abs(x)-ax)>400],rubber,4)
+        for s in(-1,1): patch([(x,y0+72,s*(side(x,y0+72)-1)) for x in [lerp(a,c2,i/24) for i in range(25)] if abs(abs(x)-ax)>412],rubber,6)
         hx=c2+150 if c2<a else c2-150; hy=lerp(y0,deck(hx),.82)
-        for s in(-1,1): rod((hx-65,hy,s*(side(hx,hy)+14)),(hx+65,hy,s*(side(hx,hy)+14)),12,chrome,8)
+        for s in(-1,1): (box(hx,hy,s*(side(hx,hy)+1),190,58,8,trim,3),rod((hx-74,hy+6,s*(side(hx,hy)+20)),(hx+74,hy+6,s*(side(hx,hy)+20)),11,chrome,8),[rod((hx+e*70,hy+6,s*(side(hx,hy)-4)),(hx+e*70,hy+6,s*(side(hx,hy)+20)),9,chrome,6) for e in(-1,1)])
     if old or q.get("taxi") or k in(0,2):
         for s in(-1,1): patch([(x,lerp(y0,deck(x),.905),s*(side(x,lerp(y0,deck(x),.905))+1)) for x in [lerp(-L+200,L-200,i/22) for i in range(23)]],chrome,5)
     # Sill guard.
     for s in(-1,1): patch([(x,y0+34,s*(side(x,y0+34)+2)) for x in [lerp(-ax+430,ax-430,i/8) for i in range(9)]],trim if not old else chrome,16 if not q.get("suv") else 34)
     # Hood and boot gaps across the deck.
-    def across(x,f=.86): patch([(x+(40 if x>0 else -20)*(1-t*t),deck(x+(40 if x>0 else -20)*(1-t*t))*1.0+lerp((deck(x)-y0)*.018,-(deck(x)-y0)*.02,abs(t)),t*width(x)*.80) for t in [i/8 for i in range(-8,9)]],rubber,4)
+    # Height of the deck at a share t of the half width, same section as the body.
+    def top(x,u): return y0+(deck(x)-y0)*ease([(-w,f) for f,w in SECTION[7:]],-u)
+    def across(x):
+        pts=[]
+        for i in range(-24,25): u=i/24*.86; e=x+(40 if x>0 else -20)*(1-(i/24)**2); pts.append((e,top(e,abs(u))+1,u*width(e)))
+        patch(pts,rubber,6)
     if not q.get("van"): across(fb+130)
     if k in(0,4,7): across(rb-70)
-    for s in(-1,1): patch([(x,deck(x)-(deck(x)-y0)*.012,s*width(x)*.83) for x in [lerp(fb+130,L-170,i/8) for i in range(9)]],rubber,3.5)
+    for s in(-1,1): patch([(x,top(x,.86)+1,s*width(x)*.86) for x in [lerp(fb+130,L-170,i/28) for i in range(29)]],rubber,6)
     # Nose and tail.
     yf=deck(L)-0; mid=lerp(y0,yf,.60)
     wf=width(L)-R
@@ -232,26 +237,53 @@ def car(k):
         for i in range(5): box(L-6,mid-10+i*26-70,0,26,12,560,chrome,5)
         for e in(-1,1): tube([(e*(L-170),y0+80,-W*.86),(e*(L+38),y0+80,-W*.5),(e*(L+52),y0+80,0),(e*(L+38),y0+80,W*.5),(e*(L-170),y0+80,W*.86)],38,chrome)
     else:
-        van=q.get("van"); hh=78 if not van else 170
-        box(L-6,mid+6,0,30,92 if not q.get("suv") else 170,wf*1.02,rubber,18)
-        for i in range(3 if not q.get("suv") else 5): box(L+8,mid-22+i*28-(28 if q.get("suv") else 0),0,14,9,wf*.98,chrome if q.get("suv") else "465056",3)
-        rod((L+4,mid+8,0),(L+22,mid+8,0),46,chrome,20)
-        box(L-6,y0+100,0,40,110,wf*1.5,trim,26); 
+        van=q.get("van"); suv=q.get("suv"); hh=132 if not van else 176; gh=112 if not suv else 176
+        def nose(dx,dz,s,at,yaw): return (at[0]+dx*m.cos(yaw)-dz*m.sin(yaw),at[1]+dx*m.sin(yaw)+dz*m.cos(yaw))
+        # Grille with fine bars in a bright frame.
+        box(L-6,mid+6,0,34,gh,wf*1.02,rubber,16)
+        for i in range(gh//19): box(L+9,mid+6-gh/2+14+i*19,0,10,6,wf*.97,"59666a",2)
+        for e in(-1,1): box(L+8,mid+6+e*gh/2,0,20,11,wf*1.04,chrome,4)
+        rod((L+4,mid+8,0),(L+24,mid+8,0),50,chrome,24); rod((L+20,mid+8,0),(L+28,mid+8,0),38,q["p"],24)
         for s in(-1,1):
-            slab(L-30,mid+18,s*(wf-70),90,hh+26,330,rubber,22,s*.34); slab(L-18,mid+18,s*(wf-72),88,hh,290,lamp,20,s*.34)
-            slab(L-2,y0+112,s*(wf-90),44,46,150,cream,14,s*.2)
+            # Dark housing, two chrome bowls with bulbs, indicator at the corner.
+            at=(L-30,s*(wf-70)); yaw=s*.34; w=342
+            slab(at[0],mid+12,at[1],90,hh+26,w+26,chrome,24,yaw); slab(at[0]+7,mid+12,at[1],90,hh,w,"1d2528",20,yaw)
+            for z0,r in((-96,54),(34,54)):
+                x,z=nose(38,s*z0,s,at,yaw); lathe_x(x,mid+12,z,[(8,-6),(r*.6,2),(r,20),(r+5,22),(r+5,10)],chrome); lathe_x(x,mid+12,z,[(0,22),(r*.55,17),(r*.86,6)],lamp)
+            x,z=nose(10,s*(w/2-34),s,at,yaw); slab(x,mid+12,z,90,hh-14,52,amber,12,yaw)
+        # Painted bumpers with a rubber strip and round fog lamps.
+        def bumper(e,strip):
+            # Runs out of the flanks, follows the corner and crosses the nose.
+            y=y0+62; z=lambda x: side(e*x,y)
+            half=[(L-430,z(L-430)-75),(L-330,z(L-330)-46),(L-210,z(L-210)-30),(L-90,z(L-90)-34),(L-12,z(L-60)*.80),(L+22,z(L-60)*.52)]
+            ps=[(e*x,y,-w) for x,w in half]+[(e*(L+32),y,0)]+[(e*x,y,w) for x,w in half[::-1]]
+            fine=[]
+            for a,c2 in zip(ps,ps[1:]): fine+=[tuple(lerp(a[n],c2[n],i/5) for n in range(3)) for i in range(5)]
+            fine.append(ps[-1])
+            for _ in range(3): fine=[fine[0]]+[tuple((fine[i-1][n]+2*fine[i][n]+fine[i+1][n])/4 for n in range(3)) for i in range(1,len(fine)-1)]+[fine[-1]]
+            patch(fine,strip,58,14); patch([(x+e*55,yy+6,z*1.02) for x,yy,z in fine[12:-12]],rubber,13,8)
+        bumper(1,q["p"] if not(van or suv) else trim); bumper(-1,q["p"] if not(van or suv) else trim)
+        for s in(-1,1): lathe_x(L+44,y0+48,s*W*.5,[(40,-20),(42,24),(34,30)],chrome); lathe_x(L+44,y0+48,s*W*.5,[(35,20),(20,30),(0,33)],cream)
         yr0=deck(-L); mr=lerp(y0,yr0,.70)
         tall=130 if k not in(1,2,5,6) else 250
         for s in(-1,1):
-            slab(-L+34,mr,s*(wf-76),90,tall,300 if tall<200 else 150,red,20,-s*.34); slab(-L+28,mr-tall*.2,s*(wf-76),88,30,250 if tall<200 else 110,cream if k%2 else amber,8,-s*.34)
+            slab(-L+38,mr,s*(wf-76),90,tall+24,(300 if tall<200 else 150)+24,chrome if k in(0,4) else rubber,22,-s*.34); slab(-L+34,mr,s*(wf-76),90,tall,300 if tall<200 else 150,red,20,-s*.34); slab(-L+28,mr-tall*.2,s*(wf-76),88,30,250 if tall<200 else 110,cream if k%2 else amber,8,-s*.34)
         if tall<200: box(-L+4,mr+10,0,24,26,wf*1.1,red if k!=0 else chrome,8)
-        box(-L+8,y0+100,0,40,120,wf*1.55,trim,26)
-        for s in(-1,1) if k in(5,7) else (1,): rod((-L-22,y0+52,s*wf*.62),(-L+120,y0+52,s*wf*.62),34,chrome,16)
+        for s in(-1,1) if k in(5,7) else (1,): rod((-L-66,y0-22,s*wf*.62),(-L+160,y0-14,s*wf*.62),30,chrome,16)
     py=y0+165 if not old else y0+175
     for e in(-1,1):
-        px=e*(L+16)
+        px=e*(L+18)
         box(px,py+(0 if e>0 else 60),0,10,112,500,"f7f6ee",4); box(px+e*3,py+(0 if e>0 else 60),-232,8,108,38,"2a57a5",2)
         text("K · LV %d"%(140+k*37),(px+e*7,py+(0 if e>0 else 60)-32,(200 if e>0 else -190)),86,rubber,e)
+    # Rubber around every pane.
+    for s in(-1,1):
+        for w in q["win"]:
+            path=[(w[0],h) for h in(.05,.3,.55,.8,.93)]+[(w[1],h) for h in(.93,.8,.55,.3,.05)]
+            patch([(p[0],p[1],p[2]+s*2) for p in(point("s",a,s,h) for a,h in path)],rubber,9)
+        patch([(p[0],p[1]+3,p[2]+s*2) for p in(point("s",i/14,s,.955) for i in range(1,14))],chrome if k in(0,3,4) else trim,8)
+    for kind in("f",) if q.get("van") else("f","r"):
+        path=[(.92,1,h) for h in(.05,.3,.55,.8,.93)]+[(a,1,.93) for a in(.7,.35,0)]+[(a,-1,.93) for a in(.35,.7,.92)]+[(.92,-1,h) for h in(.8,.55,.3,.05)]
+        patch([(p[0]+(4 if kind=="f" else -4),p[1],p[2]) for p in(point(kind,a,sg,h) for a,sg,h in path)],rubber,11)
     # Mirrors and wipers.
     mx=lerp(fb,rb,.10)
     for s in(-1,1):

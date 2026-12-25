@@ -54,6 +54,11 @@ func city():
 			if i % 2 == 0 and x + 2 not in [-28, -6, 14, 34]:
 				streetlight(x + 2, z)
 			if i % 3 == 0 and abs(x) > 6: bench(x - 2, z, side)
+		# The planting goes on up to the bridge and the gate.
+		for x in [-60,-52,60]: tree(x,14+side*5)
+		for x in [-56,-48,63]: streetlight(x,14+side*5)
+		for x in [-54,56]: bench(x,14+side*5,side)
+	kit.put("Westschild",Vector3(-67.44,5.94,14),PI*.5)
 
 	for x in [12, 24, 36]: facade(x, 48, 1, ["GALERIE", "MARKTHALLE", "RATHAUS"][int(x / 12) - 1], int(x / 12) + 2)
 	for x in [10, 38]:
@@ -98,7 +103,8 @@ func city():
 	for x in [-36,42]:
 		kit.put("Abholregal%d"%int(x>0),Vector3(x,0,21.12),PI)
 		block(x,21.12,2.4,.72)
-	for x in [-24, -12, 0]:
+	# Parcel boxes stand beside the shop doors, the entrances stay free.
+	for x in [-22.2, -10.2, 1.8]:
 		var z = 21.41
 		var locker = load("res://stadt/rand/Lieferkasten.scn").instantiate()
 		add_child(locker)
@@ -205,6 +211,7 @@ var panes=[]
 func streetlight(x, z):
 	lamp_spots.append(Vector3(x,.05,z))
 	kit.put("Laterne",Vector3(x,0,z))
+	kit.put("Ampelkorb",Vector3(x,2.55,z))
 	block(x, z, 0.18, 0.18)
 func bench(x, z, s):
 	var seat=preload("res://stadt/blender/parkbank.scn").instantiate()

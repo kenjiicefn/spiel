@@ -38,3 +38,11 @@ Straße, Häuser, Bäume, Straßenmöbel, Marktläden, Depot, Kaufhäuser, Bus-E
     KIEZ_OUT=/tmp/barista godot --headless -s ../tests/stadt/bausatz_import.gd -- Name ...
 
 Die zwölf Wandbilder der Möbelhäuser entstehen mit `relief` in `laeden.py`. Ein Modell darf höchstens 256 Farbtöne haben, sonst bricht der Import ab. Vergleich (oben vorher, unten nachher): `vorschau/gasse.jpg`.
+
+## Westend, Laternen, Marktbilder
+
+`gasse.py` baut zusätzlich Westschild (Bahnhofsschild mit Uhr und Blumenkästen an der Hochbahn) und Ampelkorb (Blumenkörbe an den Laternen). `laeden.py` setzt in Markttitel0 bis 2 je sechs Reliefbilder zum Angebot über die Regale (`marktbild`). `strasse.py` baut die Linden mit Ästen, Zweigen und Blättern am Zweig. `fahrzeuge.py` baut Doppelscheinwerfer, Stoßfänger, Scheibengummis und durchgehende Fugen.
+
+Die Lieferkästen stehen 1,8 m neben den Ladentüren. `main.gd` (FRONT) und `interface/guide.gd` (GOALS) führen dieselben Punkte.
+
+Links vorher, rechts nachher: `vorschau/runde_westend.jpg`.
