@@ -1521,6 +1521,9 @@ func counter_page(name):
 			var ad=s.get("ad_result",[])
 			if ad.size()==5 and (ad[2] or ad[4]):
 				lines.append("Werbung · %d Gäste · %d Käufe · Kosten %d € · Netto %+d € · Anfahrt %d €"%[ad[0],ad[1],ad[2],ad[3]-ad[2],ad[4]])
+			var fleet=s.get("branch_result",[])
+			if fleet.size()==4 and (fleet[0] or fleet[2]):
+				lines.append("Lieferwagen · %d Touren · +%d €   ·   Filiale · %d Gäste · %+d €"%fleet)
 			for i in lines.size(): txt(lines[i],380,202+i*minf(27.,274./lines.size()),680,27,21 if i==6 else 16,GREEN if i==6 else INK)
 			var rater=s.get("last_reviews",[0])
 			box(378,481,680,113,INK,7)
@@ -1573,6 +1576,9 @@ func furniture_store():
 		if i>=26 and i<32 and ResourceLoader.exists("res://spielsystem/werkstatt.gd"):
 			txt(b.title(i),100,y,315,31,20)
 			txt(load("res://spielsystem/werkstatt.gd").EFFECTS[i-26],100,y+30,315,24,16,GREEN)
+		elif g.biz.District.has_method("gain_text"):
+			txt(b.title(i),100,y,315,31,20)
+			txt(g.biz.District.gain_text(s,i),100,y+30,315,24,16,GREEN)
 		else: txt(b.title(i),100,y,315,55,21)
 		var limit=b.limit(s)
 		txt("%d / %d"%[amount,limit],417,y,81,55,20,SOFT)
