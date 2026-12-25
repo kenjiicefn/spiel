@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 51859942368,
+   "run_number": 1320,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4a0ce03ec562ac6e65a2edecfe3b9baa4dec6fd6",
+   "display_title": "Merge pull request #306 from kenjiicefn/team/npc",
+   "created_at": "2026-12-25T22:49:57Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51859771538,
    "run_number": 1319,
    "head_branch": "team/ausbau",
@@ -47,12 +61,42 @@
    "head_sha": "ec5010b56d8e47e9b73a8cd43dbec89ab373b711",
    "display_title": "Gäste ohne Platz nehmen Becher oder Tüte mit",
    "created_at": "2026-12-25T22:48:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.913",
+   "combined": true,
+   "file": {
+    "id": 17876629421,
+    "size_in_bytes": 154662841,
+    "expires_at": "2027-01-24T22:49:41Z",
+    "created_at": "2026-12-25T22:49:47Z"
+   }
+  },
+  {
+   "id": 51859769922,
+   "run_number": 1318,
+   "head_branch": "team/npc",
+   "head_sha": "ec5010b56d8e47e9b73a8cd43dbec89ab373b711",
+   "display_title": "Gäste ohne Platz nehmen Becher oder Tüte mit",
+   "created_at": "2026-12-25T22:48:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.913",
+   "combined": false,
+   "file": {
+    "id": 17876792915,
+    "size_in_bytes": 154659866,
+    "expires_at": "2027-01-24T22:49:10Z",
+    "created_at": "2026-12-25T22:49:15Z"
+   }
   },
   {
    "id": 51859555694,
@@ -555,51 +599,7 @@
     "expires_at": "2027-01-24T22:28:57Z",
     "created_at": "2026-12-25T22:29:03Z"
    }
-  },
-  {
-   "id": 51857473372,
-   "run_number": 1299,
-   "head_branch": "team/interface",
-   "head_sha": "da0e5930d8733a177732540eedeba8d0522a3c74",
-   "display_title": "Baumodus: Gerät und Grund anzeigen",
-   "created_at": "2026-12-25T22:28:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.894",
-   "combined": true,
-   "file": {
-    "id": 17876990226,
-    "size_in_bytes": 154347525,
-    "expires_at": "2027-01-24T22:29:23Z",
-    "created_at": "2026-12-25T22:29:30Z"
-   }
-  },
-  {
-   "id": 51857473372,
-   "run_number": 1299,
-   "head_branch": "team/interface",
-   "head_sha": "da0e5930d8733a177732540eedeba8d0522a3c74",
-   "display_title": "Baumodus: Gerät und Grund anzeigen",
-   "created_at": "2026-12-25T22:28:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.894",
-   "combined": false,
-   "file": {
-    "id": 17876806003,
-    "size_in_bytes": 154341245,
-    "expires_at": "2027-01-24T22:28:57Z",
-    "created_at": "2026-12-25T22:29:03Z"
-   }
   }
  ],
- "at": 1798238928345
+ "at": 1798239001175
 }
