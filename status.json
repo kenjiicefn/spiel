@@ -30,12 +30,20 @@
    "head_sha": "fa41fcca6b35272d3d60aa52214551f2d964c4cb",
    "display_title": "Obsthof, Rösterei und Backstube mit eigenen Blender-Einbauten",
    "created_at": "2026-12-25T14:55:35Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.726",
+   "combined": true,
+   "file": {
+    "id": 17855860160,
+    "size_in_bytes": 110559645,
+    "expires_at": "2027-01-24T14:57:25Z",
+    "created_at": "2026-12-25T14:57:32Z"
+   }
   },
   {
    "id": 51802267957,
@@ -644,5 +652,5 @@
    }
   }
  ],
- "at": 1798210547406
+ "at": 1798210669686
 }
