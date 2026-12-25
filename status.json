@@ -30,7 +30,7 @@
    "head_sha": "c0b6a0f5d0a4e54ad23d4724eadb53ffa25e83ab",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T14:17:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "bd599df8e3b931cd1db3a6513894d46e746e3c66",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T14:17:03Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -142,7 +142,7 @@
    "head_sha": "775fb9725cf017d4c747852f9ee24857437e35eb",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T14:16:56Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -732,5 +732,5 @@
    "common": false
   }
  ],
- "at": 1798208243918
+ "at": 1798208260570
 }
