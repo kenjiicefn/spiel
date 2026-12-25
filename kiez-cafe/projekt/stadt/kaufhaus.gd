@@ -231,6 +231,7 @@ func hall(shop):
 
 func clear(p):
 	if p.y>8 and p.y<15 and city!=null and city.transit.blocks(p): return false
+	if p.x>20. and p.x<23. and city!=null and city.courier.blocks(p): return false
 	if p.x<300 and p.y> -20. and p.y<22.7: return true
 	var up=p.x>300
 	var x=p.x-(300 if up else 0)
@@ -622,6 +623,8 @@ func update(dt):
 				if piece[0]==selected and piece[1]==null: stored+=1
 			for key in cart:
 				if base_kind(key)==selected: pending+=1
+			if selected>=6 and game.biz.get("District")!=null and game.biz.District.has_method("gain_text"):
+				game.hint.text+="   ·   "+game.biz.District.gain_text(s,selected)
 			game.hint.text+="\nAufgestellt %d · Lager %d · Korb %d · Limit %d"%[owned-stored,stored,pending,game.build.limit(s)]
 		var deal=daily_pair(s.day)
 		if counter==4: game.hint.text="E · SB-Kasse   /   Karte   %d €"%total(cart)

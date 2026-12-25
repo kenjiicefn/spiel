@@ -7,6 +7,8 @@ var festive=Node3D.new()
 var sky_effects=preload("res://stadt/witterung.gd").new()
 var retail
 var transit=preload("res://stadt/anfahrt.gd").new()
+var branch=preload("res://stadt/filiale.gd").new()
+var courier=preload("res://stadt/kurier.gd").new()
 func street_preview(k):
 	var model=transit.furniture(k)
 	if k in [0,3]:
@@ -43,6 +45,7 @@ func city():
 			if i == 0: name = "KINO NOVA"
 			if i == -1: name = "BLUMEN MIRA" if side == 1 else "RADWERK"
 			if i == -2: name = "BUCHHAUS"
+			if i==-3 and side>0: name=TO_LET
 			facade(i * 12, 14 + side * 8, side, name, i + 6 + side)
 		for i in range(-6, 7):
 			var x = i * 8 + 4
@@ -122,14 +125,23 @@ func city():
 	for i in 8: vehicle(i)
 	kit.finish()
 	transit.build(self)
+	courier.build(self)
 	if get_parent().has_method("shop_pay"): preload("res://stadt/stadtrand.gd").build(self)
 
 # Strings between the houses of the depot lane, wares along the kerb. People
 # walk close to the left wall, so everything on the ground stays at the road.
 func lane_life():
 	for i in 4: kit.put(["Wimpelkette","Gassenlicht"][i%2],Vector3(24,[5.5,5.1][i%2],[-7.1,-9.4,-11.8,-14.2][i]))
-	for z in [-9.4,-14.2]:
-		for x in [20.,28.]: lamp_spots.append(Vector3(x,.05,z))
+	for z in [2.6,-2.6]: kit.put("Gassenlicht",Vector3(24,5.3,z))
+	for z in [2.6,-2.6,-9.4,-14.2]:
+		for x in [20.,24.,28.]: lamp_spots.append(Vector3(x,.05,z))
+	# Wall lanterns between the doors, above head height.
+	for z in LANTERNS:
+		for side in [-1,1]:
+			if side>0 and z>-6.: continue
+			kit.put("Wandlaterne",Vector3(24+side*7.97,3.05,z),-side*PI*.5)
+			wall_spots.append(Transform3D(Basis(Vector3.UP,-side*PI*.5),Vector3(24+side*7.6,3.1,z)))
+			lamp_spots.append(Vector3(24+side*6.6,.06,z))
 	for spot in [["Lastenrad",19.3,-10.6,PI*.5,1.9,.62],["Kistenstapel0",19.45,-13.4,PI*1.5,1.8,.5],["Klappschild0",19.4,-3.2,.25,.7,.6],["Kistenstapel1",28.6,-9.2,PI*.5,1.8,.5],["Klappschild1",28.7,-13.2,-.3,.7,.6]]:
 		kit.put(spot[0],Vector3(spot[1],0,spot[2]),spot[3],"b5553f")
 		var along=absf(sin(spot[3]))>.7
@@ -205,6 +217,8 @@ func pavement(x):
 	kit.put("Gehweg%d"%posmod(x+1,2),Vector3(x,0,20),PI)
 
 # Spots for stadtrand.gd: lamp heads, shop fronts and panes that light up.
+const LANTERNS=[4.8,0.,-4.8,-9.6,-14.4]
+var wall_spots=[]
 var lamp_spots=[]
 var front_spots=[]
 var panes=[]
@@ -273,7 +287,13 @@ func stall(x, z, title):
 	block(x,z+4.68,9.65,.12)
 # Trade in the title and its display model, placed by stadtrand.gd.
 const TRADES={"BUCH":"Buch","VINYL":"Platten","BLUMEN":"Blumen","FLORISTIK":"Blumen","PAPIER":"Papier","STUDIO":"Lampen","WERKSTATT":"Werkzeug","ATELIER":"Bilder","GALERIE":"Bilder","HOTEL":"Lobby","MODE":"Mode","POST":"Pakete","KINO":"Kino","RADWERK":"Rad","MARKTHALLE":"Markt","RATHAUS":"Rathaus"}
+# The branch opens in the shop opposite, see filiale.gd.
+const TO_LET="ZU VERMIETEN"
 var displays={}
+func shop_display(kind,at,turn):
+	if !displays.has(kind): displays[kind]=[]
+	displays[kind].append(Transform3D(Basis(Vector3.UP,turn),at))
+
 func facade(x, z, s, title, index):
 	var trade=""
 	for word in TRADES:
@@ -292,10 +312,16 @@ func facade(x, z, s, title, index):
 	kit.put("Eingang%d"%int(index%3!=0),foot,turn,accent)
 	if index%3: kit.put("Markise",foot,turn,accent)
 	kit.put("Dach",foot+Vector3.UP*h*3.2,turn,["384953","465357","684338","425652"][posmod(index,4)])
+	if trade=="": trade="Leer"
 	for k in [0,1,3,4]:
-		if trade=="": break
-		if !displays.has(trade): displays[trade]=[]
-		displays[trade].append(Transform3D(Basis(Vector3.UP,turn),Vector3(x-4.8+k*2.4,.24,z-s*.16)))
+		if title==TO_LET: break
+		shop_display(trade,Vector3(x-4.8+k*2.4,.24,z-s*.16),turn)
+	for side in [-1,1]:
+		var centre=Vector3(x+side*3.6,.24,z-s*.16)
+		# The storeroom of the café lies behind these two windows.
+		if x==-12 and z==6 and side>0:
+			for k in [-1,1]: shop_display("Rueck",centre+Vector3.RIGHT*k*1.2,turn)
+		else: shop_display("Raum%d"%posmod(index+int(side>0),3),centre,turn)
 	var count = 3 + index % 3
 	for j in range(1,h):
 		var floor_at=foot+Vector3.UP*j*3.2
@@ -308,7 +334,8 @@ func facade(x, z, s, title, index):
 				kit.put("Balkon",Vector3(a,j*3.2,z),turn)
 				if j%2: kit.put("Balkonpflanze",Vector3(a,j*3.2,z),turn)
 	if index%3==1: kit.put("Fahrrad",Vector3(x+3.6,.01,z-s*.72),0.,accent)
-	if title!="":
+	if title==TO_LET: branch.place(self,foot,turn)
+	elif title!="":
 		front_spots.append(Vector3(x,.05,z-s*1.5))
 		kit.put("Schrift_"+title_key(title),foot+Vector3.UP*3.13+out*.7,turn)
 	if title=="KINO NOVA": kit.put("Kinolichter",foot,turn)
@@ -340,11 +367,17 @@ func vehicle(i):
 
 # Cars turn around far behind the gate and the railway.
 const LOOP=186.
+# Traffic follows the frame time, so the van can rely on the gaps.
+var roaming=0.
 func _process(_dt):
 	if transit.is_inside_tree() and get_parent().get("state")!=null: transit.step(get_parent(),_dt)
+	if get_parent().get("state")!=null and courier.is_inside_tree():
+		courier.step(self,get_parent().state,_dt)
+		branch.step(get_parent().state)
 	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state)
 	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
-	var t = Time.get_ticks_msec() * 0.001
+	roaming+=_dt
+	var t = roaming
 	for i in cars.size():
 		var s = 1 if i % 2 else -1
 		var distance=t*6.2
@@ -364,6 +397,7 @@ func _process(_dt):
 		elif s<0 and (transit.is_visible_in_tree() or (retail!=null and retail.van.visible)): lane=13.45
 		for axle in wheels[i]: axle.rotation.z = -distance/(.35*cars[i].scale.x)
 		cars[i].position = Vector3(wrapf(distance + floor(i * 0.5) * 31 + s * 7, -LOOP*.5, LOOP*.5) * s, 0, lane)
+		if s<0: courier.yield_to(cars[i],i,_dt)
 
 func street_details():
 
