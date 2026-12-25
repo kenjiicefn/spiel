@@ -38,6 +38,14 @@ var panels=[]
 var screens=[]
 var registers=[]
 var readers=[]
+# Armchairs 0 to 3 from left to right, then both reading tables. Placements
+# live in state.fixtures under FIRST_PIECE plus this index.
+const FIRST_PIECE=30
+const CHAIR=Vector2(.39,.36)
+const TABLE=Vector2(1.86,.43)
+const HOMES=[Vector2(96.07,-11.19),Vector2(97.93,-11.19),Vector2(102.07,-11.19),Vector2(103.93,-11.19),Vector2(97,-12),Vector2(103,-12)]
+var pieces=[null,null,null,null,null,null]
+var placements=HOMES.map(func(p): return [p,0])
 var lifts=[]
 var high_racks=[]
 var trays=[]
@@ -63,7 +71,9 @@ func actor(x,z,id,angle):
 	actors.append(a)
 	return a
 
+var game
 func build(wing,city):
+	game=weakref(city.get_parent())
 	wing.gallery.add_child(room)
 	wing.gallery.add_child(seal)
 	wing.store.add_child(store_extension)
@@ -163,6 +173,7 @@ func build(wing,city):
 		var table=preload("res://ausbau/kuechentechnik/Lesetisch.scn").instantiate()
 		room.add_child(table)
 		table.position=Vector3(x,0,-12)
+		pieces[4 if side<0 else 5]=table
 		var laptop=preload("res://ausbau/kuechentechnik/Leselaptop.scn").instantiate()
 		table.add_child(laptop)
 		laptop.position=Vector3(-side*.93,.788,.12)
@@ -182,6 +193,7 @@ func build(wing,city):
 			var chair=design.instantiate()
 			room.add_child(chair)
 			chair.position=seat
+			pieces[(0 if side<0 else 2)+(0 if j<0 else 1)]=chair
 			if j==side:
 				var reader=actor(seat.x,seat.z,4 if side<0 else 7,PI)
 				reader.sit(1.)
@@ -190,7 +202,7 @@ func build(wing,city):
 				pair[0].position=Vector3(seat.x,.79,-12)
 				pair[0].rotation.y=PI
 				pair[1].show()
-				readers.append([reader,pair[0]])
+				readers.append([reader,pair[0],0 if side<0 else 3])
 	a.box(Vector3(0,1.85,-11.74),Vector3(.18,3.7,4.52),INK)
 	a.finish()
 	for i in 2:
@@ -308,28 +320,40 @@ func refresh(s):
 	room.visible=bool(fit&32)
 	seal.visible=!room.visible
 	if !room.visible: return
+	furnish(s)
 	var dt=clampf(s.time-previous_time,0.,.1)
 	previous_time=s.time
 	for j in readers.size():
 		var reader=readers[j][0]
 		var side=-1. if j==0 else 1.
+		var seat=placements[readers[j][2]]
+		var route=approach(readers[j][2])
+		var length=0.
+		for i in range(1,route.size()): length+=route[i-1].distance_to(route[i])
+		var arrive=length/1.48
 		var age=fposmod(s.time+j*23.,57.)
 		var travel=minf(age,48.-age)
-		reader.visible=s.open and travel>=0.
-		readers[j][1].visible=reader.visible and travel>=9.
+		reader.visible=s.open and travel>=0. and route.size()>1
+		var book=readers[j][1]
+		book.visible=reader.visible and travel>=arrive
 		if !reader.visible: continue
-		var path=[Vector2(1.6,-4.58),Vector2(1.6,-8.51),Vector2(side*.88,-8.51),Vector2(side*.88,-10.07),Vector2(side*3.93,-10.07),Vector2(side*3.93,-11.19)]
+		var angle=PI+seat[1]*PI/2.
+		# The book lies on the table in front of the chair, if there is one.
+		var spot=seat[0]+Vector2(0,-.81).rotated(-seat[1]*PI/2.)
+		book.visible=book.visible and [4,5].any(func(k): return on_piece(spot,k,0.))
+		book.position=Vector3(spot.x-100.,.79,spot.y)
+		book.rotation.y=angle
 		var distance=travel*1.48
-		var p=path.front()
-		for target in path.slice(1):
-			var length=p.distance_to(target)
+		var p=route.front()
+		for target in route.slice(1):
+			var leg=p.distance_to(target)
 			p=p.move_toward(target,distance)
-			distance=maxf(0.,distance-length)
-		var heading=Vector2(p.x-reader.position.x,p.y-reader.position.z)
-		reader.position=Vector3(p.x,0,p.y)
-		reader.rotation.y=atan2(heading.x,heading.y) if heading.length()>.001 else PI
+			distance=maxf(0.,distance-leg)
+		var heading=Vector2(p.x-100.-reader.position.x,p.y-reader.position.z)
+		reader.position=Vector3(p.x-100.,0,p.y)
+		reader.rotation.y=atan2(heading.x,heading.y) if heading.length()>.001 else angle
 		reader.walk(dt,float(heading.length()>.001))
-		reader.sit(smoothstep(8.35,9.,travel))
+		reader.sit(smoothstep(arrive-.65,arrive,travel))
 	var servers=w.staff[2]&~w.rest[2]
 	for i in 2:
 		var x=-4.31+i*2.7
@@ -414,11 +438,61 @@ func refresh(s):
 		var product=Supply.MENU[dish][0] if dish>=0 else "Bereit"
 		registers[i].show_data(name.get_slice("\n",0),product+total,status)
 
+func furnish(s):
+	var plan=s.get("fixtures",{})
+	for k in pieces.size():
+		var place=plan.get(FIRST_PIECE+k,[HOMES[k],0])
+		if placements[k]==place: continue
+		placements[k]=place.duplicate()
+		routes.clear()
+	for k in pieces.size():
+		pieces[k].position=Vector3(placements[k][0].x-100.,0,placements[k][0].y)
+		pieces[k].rotation.y=placements[k][1]*PI/2.
+
+# Way from the entrance to the side of a chair, then into the seat.
+var routes={}
+var tills_open=[]
+func approach(k):
+	var open=tills.map(func(till): return till.visible)
+	if open!=tills_open:
+		tills_open=open
+		routes.clear()
+	if routes.has(k): return routes[k]
+	var g=game.get_ref()
+	if !g or g.guests.paths.city==null: return []
+	var finder=g.guests.paths
+	routes[k]=[]
+	var place=placements[k]
+	for offset in [Vector2(.92,0),Vector2(-.92,0),Vector2(0,-.9),Vector2(0,.9)]:
+		var gate=place[0]+offset.rotated(-place[1]*PI/2.)
+		if !allowed(gate): continue
+		var route=finder.solve([Vector2(101.6,-4.58),gate],false)
+		if route.size()>1:
+			routes[k]=route+[place[0]]
+			break
+	return routes[k]
+
+static func piece_span(k,turn):
+	var half=CHAIR if k<4 else TABLE
+	return Vector2(half.y,half.x) if turn%2 else half
+
+func on_piece(p,k,margin=.2):
+	var delta=p-placements[k][0]
+	var half=piece_span(k,placements[k][1])
+	return absf(delta.x)<half.x+margin and absf(delta.y)<half.y+margin
+
 func allowed(p):
 	return seat_path(p,Vector2.INF)
 
 # Only the selected armchair may be crossed while sitting down.
 func seat_path(p,seat):
+	if !shell(p): return false
+	for k in pieces.size():
+		if on_piece(p,k) and !placements[k][0].is_equal_approx(seat): return false
+	return true
+
+# Walls, glass partitions, bookcases and counters.
+func shell(p):
 	if !room.visible: return false
 	var x=p.x-100.
 	if p.y> -5.43: return absf(x-1.6)<.66
@@ -426,16 +500,27 @@ func seat_path(p,seat):
 	if absf(x)>5.58 or p.y< -13.49: return false
 	if absf(p.y+9.5)<.33 and absf(x)>1.47: return false
 	if p.y< -9.19 and absf(x)<.36: return false
-	var row=absf(x)-3.
-	if p.y< -13.18 and absf(row)<2.01: return false
-	if absf(p.y+12.)<.63 and absf(row)<2.06: return false
-	if absf(p.y+11.16)<.56:
-		for offset in [-.93,.93]:
-			var center=Vector2(100.+signf(x)*(3.+offset),-11.19)
-			if absf(row-offset)<.59 and !center.is_equal_approx(seat): return false
+	if p.y< -13.18 and absf(absf(x)-3.)<2.01: return false
 	for i in 2:
 		if tills[i].visible and absf(x+4.31-i*2.7)<1.36 and p.y> -7.52: return false
 	return true
+
+func placement_error(k,point,turn,people):
+	var half=piece_span(k,turn)
+	if point.y+half.y>-9.7 and (point.x-half.x<102.4 or point.y+half.y>-5.7): return "Eingang und Theke frei halten"
+	if absf(point.x-100.)-half.x<1.42 and point.y+half.y>-10.35: return "Durchgang in die Lesezimmer frei halten"
+	var steps=Vector2i(ceili(half.x/.2),ceili(half.y/.2))
+	for i in range(-steps.x,steps.x+1):
+		for j in range(-steps.y,steps.y+1):
+			if !shell(point+Vector2(i,j)*half/Vector2(steps)*.98): return "Zu nah an der Wand"
+	for other in pieces.size():
+		if other==k: continue
+		var span=half+piece_span(other,placements[other][1])
+		var delta=(point-placements[other][0]).abs()
+		if delta.x<span.x-.03 and delta.y<span.y-.03: return ("Sessel" if other<4 else "Lesetisch")+" im Weg"
+	for who in people:
+		if absf(who.x-point.x)<half.x+.16 and absf(who.y-point.y)<half.y+.16: return "Jemand steht im Weg"
+	return ""
 
 # One tray moves from the pass to the counter and then into the guest's hands.
 func present(tray,item,side):

@@ -74,8 +74,13 @@ const COUNTER=10011
 const EXPRESS=10019
 const BOARD=10012
 const RACK=10013
+const SALON=10030
+
+static func in_salon(id):
+	return id>=SALON and id<SALON+6
 
 static func model(g,id):
+	if in_salon(id): return g.city.wing.salon.pieces[id-SALON]
 	if id==EXPRESS: return g.city.express_bar
 	if id>=10014: return g.city.pots[id-10014]
 	if id==RACK: return g.city.dry_rack
@@ -93,7 +98,7 @@ static func copy_model(g,id):
 	if id==RACK: copy.position=Vector3(-2.77,0,7.54)
 	elif id==EXPRESS: copy.position=Vector3(-2.4,0,1.)
 	elif id==COUNTER: copy.position=Vector3(.4,0,1.)
-	elif id>=FIX and id!=BOARD:
+	elif id>=FIX and id!=BOARD and !in_salon(id):
 		var pivot_at=copy.get_meta("original")
 		copy.position=Vector3(-pivot_at.x,0,-pivot_at.y)
 	copy.show()
@@ -109,6 +114,8 @@ static func packable(id):
 
 func occupied(s,id):
 	if id<6: return false
+	if in_salon(id):
+		return ("salon%d"%[-2,-1,1,2][id-SALON]) in s.get("sitting",{}).values() if id<SALON+4 else false
 	var table=id-6
 	if id>=COUNTER: return false
 	if id>=FIX: table=id-FIX
@@ -244,6 +251,9 @@ func access_free(g,spot):
 
 func validate(g):
 	if occupied(g.state,held): return "Platz belegt"
+	if in_salon(held):
+		if point.x<94. or point.y> -5.: return "Im Lesesalon platzieren"
+		return g.city.wing.salon.placement_error(held-SALON,point,turns,[g.pos]+g.poses.values().map(func(p):return p[0]))
 	if held==RACK:
 		if turns%2: return "Regal längs stellen, damit beide Gänge frei bleiben"
 		if point.x<2.35 or point.x>3.5 or point.y< -7.76 or point.y> -7.24: return "Im Lager zwischen den Gängen platzieren"
@@ -444,6 +454,17 @@ func step(g):
 			if score<best and distance>0.:
 				best=score
 				focus=i
+		if g.pos.x>90. and g.pos.y< -5. and g.city.wing.salon.room.visible:
+			var salon=g.city.wing.salon
+			for k in salon.pieces.size():
+				var offset=salon.placements[k][0]-g.pos
+				var half=salon.piece_span(k,salon.placements[k][1])+Vector2.ONE*.055
+				var hit=AABB(Vector3(offset.x-half.x,-1,offset.y-half.y),Vector3(half.x*2.,2.,half.y*2.)).intersects_ray(Vector3.ZERO,Vector3(dir.x,0,dir.y))
+				if hit==null: continue
+				var depth=Vector2(hit.x,hit.z).length()
+				if depth<best:
+					best=depth
+					focus=SALON+k
 		if g.city.has_method("sync_fixed") and g.pos.y< -5. and g.city.dry_rack.visible:
 			var diff=g.city.rack_center-g.pos
 			var rect=Rect2(diff-Vector2(.49,1.74),Vector2(.98,3.48))
@@ -769,6 +790,7 @@ func sell_stored(g,k):
 	g.screens.refresh()
 
 static func fixed_span(id,angle):
+	if in_salon(id): return preload("res://ausbau/salon.gd").piece_span(id-SALON,angle)
 	if id==EXPRESS: return Vector2(1.28,.67)
 	if id>=10014: return Vector2.ONE*.39
 	if id==RACK: return Vector2(.62,1.94)
