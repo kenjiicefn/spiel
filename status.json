@@ -89,12 +89,20 @@
    "head_sha": "b1b9c48be9165f6df61135d6277305fa179b6f49",
    "display_title": "Scanner zeigt, ob ein Küchengerät passt",
    "created_at": "2026-12-25T22:27:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.891",
+   "combined": true,
+   "file": {
+    "id": 17875568700,
+    "size_in_bytes": 154347518,
+    "expires_at": "2027-01-24T22:29:04Z",
+    "created_at": "2026-12-25T22:29:11Z"
+   }
   },
   {
    "id": 51857382754,
@@ -613,51 +621,7 @@
     "expires_at": "2027-01-24T21:24:16Z",
     "created_at": "2026-12-25T21:24:23Z"
    }
-  },
-  {
-   "id": 51845348831,
-   "run_number": 1276,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2e61002f0ef72448b9683f546b927af2590e2355",
-   "display_title": "Merge pull request #292 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-25T20:43:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.871",
-   "combined": true,
-   "file": {
-    "id": 17871192854,
-    "size_in_bytes": 150670174,
-    "expires_at": "2027-01-24T20:44:59Z",
-    "created_at": "2026-12-25T20:45:06Z"
-   }
-  },
-  {
-   "id": 51845348831,
-   "run_number": 1276,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2e61002f0ef72448b9683f546b927af2590e2355",
-   "display_title": "Merge pull request #292 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-25T20:43:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.871",
-   "combined": false,
-   "file": {
-    "id": 17872090302,
-    "size_in_bytes": 150669710,
-    "expires_at": "2027-01-24T20:44:24Z",
-    "created_at": "2026-12-25T20:44:30Z"
-   }
   }
  ],
- "at": 1798237738455
+ "at": 1798237760717
 }
