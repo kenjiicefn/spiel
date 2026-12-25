@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 51841811895,
+   "run_number": 1270,
+   "head_branch": "team/stadt",
+   "head_sha": "dff42a815a73e669a400a66a1a09deb4615698f6",
+   "display_title": "Vorher/Nachher-Bild aus gleicher Perspektive",
+   "created_at": "2026-12-25T20:13:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51841660885,
    "run_number": 1269,
    "head_branch": "team/interface",
@@ -61,12 +75,20 @@
    "head_sha": "b08ac1bfeec5802e8b9ebcc0bf19dcb40e53f013",
    "display_title": "Stadt: Autos und Linden neu, Westend begrünt, Marktbilder",
    "created_at": "2026-12-25T20:12:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.862",
+   "combined": true,
+   "file": {
+    "id": 17869924918,
+    "size_in_bytes": 150670172,
+    "expires_at": "2027-01-24T20:13:18Z",
+    "created_at": "2026-12-25T20:13:25Z"
+   }
   },
   {
    "id": 51840401109,
@@ -615,5 +637,5 @@
    }
   }
  ],
- "at": 1798229551944
+ "at": 1798229618973
 }
