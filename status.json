@@ -30,12 +30,42 @@
    "head_sha": "b03509fcd76687502140540108032ece9553b62d",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T18:57:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.818",
+   "combined": true,
+   "file": {
+    "id": 17867087087,
+    "size_in_bytes": 142781919,
+    "expires_at": "2027-01-24T18:58:50Z",
+    "created_at": "2026-12-25T18:58:58Z"
+   }
+  },
+  {
+   "id": 51832766108,
+   "run_number": 1223,
+   "head_branch": "team/laden",
+   "head_sha": "b03509fcd76687502140540108032ece9553b62d",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T18:57:28Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.818",
+   "combined": false,
+   "file": {
+    "id": 17867010939,
+    "size_in_bytes": 107819367,
+    "expires_at": "2027-01-24T18:58:19Z",
+    "created_at": "2026-12-25T18:58:25Z"
+   }
   },
   {
    "id": 51832759962,
@@ -582,29 +612,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51812670827,
-   "run_number": 1200,
-   "head_branch": "team/npc",
-   "head_sha": "489fadf15e0db8ecad1682dd3d45269ec85217e0",
-   "display_title": "Laptop, Buch, Zeitung, Skizzenbuch und Aufsteller aus Blender",
-   "created_at": "2026-12-25T16:13:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.795",
-   "combined": true,
-   "file": {
-    "id": 17858717945,
-    "size_in_bytes": 115297675,
-    "expires_at": "2027-01-24T16:14:12Z",
-    "created_at": "2026-12-25T16:14:18Z"
-   }
   }
  ],
- "at": 1798225134895
+ "at": 1798225150493
 }
