@@ -729,6 +729,16 @@ func _input(e):
 	if get_viewport().gui_get_focus_owner() is LineEdit:
 		if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE: get_viewport().gui_release_focus()
 		return
+	if screens.get("phone")!=null and e is InputEventKey and e.pressed and !e.echo:
+		# A movement key assigned to H keeps priority.
+		if e.keycode==KEY_H and page in ["","phone"] and !controls.keys.has(KEY_H) and !lesson.active and !build.active:
+			get_viewport().set_input_as_handled()
+			screens.phone.toggle(self)
+			return
+		if e.keycode==KEY_ESCAPE and page=="phone":
+			get_viewport().set_input_as_handled()
+			screens.phone.back(screens)
+			return
 	if e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode == KEY_ESCAPE: menu("pause" if page == "" else "");return
 		if e.keycode == KEY_L: menu("" if page == "board" else "board");return
