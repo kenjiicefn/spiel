@@ -30,7 +30,7 @@
    "head_sha": "b015fbf1d38f4e2165b750a9a9af6200a3ba40ce",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T15:29:12Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -72,7 +72,7 @@
    "head_sha": "cd2228b815a93764fbdfdcfc1474357bb4f19add",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T15:29:09Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -676,5 +676,5 @@
    }
   }
  ],
- "at": 1798212572534
+ "at": 1798212587091
 }
