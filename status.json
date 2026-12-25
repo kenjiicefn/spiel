@@ -44,7 +44,7 @@
    "head_sha": "ba6cbf7db36b53554954f6d268575b24459edc35",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T14:07:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "e21145c06ce5fe1f24fb3e712ed0f02b3a643157",
    "display_title": "Alten Kassenfuß auf den Markttheken entfernt",
    "created_at": "2026-12-25T14:07:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -500,5 +500,5 @@
    }
   }
  ],
- "at": 1798207655149
+ "at": 1798207670543
 }
