@@ -250,17 +250,116 @@ func homeward(s,i):
 	var since=s.time-visit[0]-6.
 	if since< -6.: return false
 	if since<0.: return true
-	if !s.get("travel",{}).get(i,[]).is_empty(): return since<40.
+	var trip=s.get("travel",{}).get(i,[])
+	if rides(trip) and transit():
+		var wait=back_at_kerb(s,i)
+		if !is_finite(wait): return false
+		return bus_board(s,wait)<.8 if trip[2]<0 else wait<30.
+	if !trip.is_empty(): return since<40.
 	if s.get("coming",{}).has(i) and s.minute<1200.:
 		var back=outside(s,i)
 		if back.size()==4 and back[0].x<17. and back[0].x>= -2.2-since*1.4: return false
 	return since*1.4<68.
 
+# Guests who come by car or bus. They ride along, get out over the kerb and
+# take the same way back.
+static func rides(trip): return !trip.is_empty() and (trip[2]>=0 or trip[0].y>10.)
+
+func transit():
+	var city=paths.city
+	if !is_instance_valid(city) or city.get("transit")==null or !city.transit.has_method("passenger"): return null
+	return city.transit
+
+const STAND=10.0
+func curb(trip):
+	if trip[2]<0: return Vector2(trip[0].x,9.62)
+	var x=transit().passenger(trip[2],50.)[0].x
+	for z in [9.,9.2,9.4,9.6]:
+		if paths.city.allowed(Vector2(x,z)): return Vector2(x,z)
+	return trip[0]
+
+# Seconds from the stop of the vehicle to the first free step on the pavement.
+func alighting(trip): return .33 if trip[2]<0 else 1.95+(STAND-curb(trip).y)/1.4
+
+# Height of the bus floor, the folding step and the road along the way out.
+static func bus_step(z):
+	var age=(10.22-z)/1.83
+	return .27*(1.-smoothstep(.06,.32,age))+.14*(1.-smoothstep(-.28,-.04,age))
+
+func in_car(s,trip):
+	var left=s.get("parking_until",[0.,0.,0.,0.])[trip[2]]-s.time
+	var seat=transit().passenger(trip[2],left)
+	return [seat[0],seat[1],0.,1.,left<=0.,[seat[2]-.41,.88]]
+
+func alight(s,trip):
+	var age=s.time-trip[1]
+	var spot=curb(trip)
+	if trip[2]<0:
+		if age<-.41: return [Vector2(spot.x,10.97),PI,0.,0.,true]
+		var z=maxf(spot.y,10.22-1.83*age)
+		return [Vector2(spot.x,z),PI,float(z>spot.y),0.,false,[bus_step(z),1.]]
+	if age<0.: return in_car(s,trip)
+	if age<1.95:
+		var seat=in_car(s,trip)
+		return step_out(seat,smoothstep(.35,1.15,age),smoothstep(1.05,1.95,age))
+	return [Vector2(spot.x,maxf(spot.y,STAND-(age-1.95)*1.4)),PI,float(age<alighting(trip)),0.]
+
+# Turn on the seat towards the door, then stand up and out of the car.
+func step_out(seat,turn,rise):
+	var z=lerpf(seat[0].y-.12*turn,STAND,rise)
+	return [Vector2(seat[0].x,z),lerp_angle(seat[1],PI,turn),0.,1.-rise,false,[seat[5][0]*(1.-rise),lerpf(.88,1.,rise)]]
+
+# Seconds since the guest is back at the kerb, or INF while there is no way back.
+func back_at_kerb(s,i):
+	var trip=s.get("travel",{}).get(i,[])
+	var visit=s.visits[i]
+	if !rides(trip) or visit.is_empty() or trip[1]>visit[0]: return INF
+	var loft=visit.size()>3 and visit[3][0].x>90
+	var since=visit_clock(s.time-visit[0],visit[1])-(52. if loft else (29. if visit[1]>=0 else 6.))
+	return since-maxf(2.,(absf(trip[0].x+2.2)+2.)/1.35)
+
+# Seconds since getting into the bus. Its doors are free for new riders once
+# everybody has left it.
+func bus_board(s,wait):
+	var period=60. if s.get("district",0)&64 else 90.
+	var arrived=s.time-wait
+	var opening=floorf(arrived/period)*period+12.2
+	if arrived+.3>opening+1.6: opening+=period
+	return s.time-maxf(opening,arrived+.3)
+
+func board(s,i,wait):
+	var trip=s.travel[i]
+	var spot=curb(trip)
+	if trip[2]<0:
+		var u=bus_board(s,wait)/.8
+		var z=lerpf(spot.y,10.97,clampf(u,0.,1.))
+		return [Vector2(spot.x,z),0.,float(u>0. and u<1.),0.,u>=1.,[bus_step(z) if u>0. else 0.,1.]]
+	var seat=in_car(s,trip)
+	if wait<1.05: return [Vector2(spot.x,lerpf(spot.y,STAND,clampf((wait-.3)/.75,0.,1.))),0.,float(wait>.3),0.,seat[4]]
+	if wait<1.7: return [Vector2(spot.x,STAND),lerp_angle(0.,-PI,smoothstep(1.05,1.65,wait)),0.,0.,seat[4]]
+	if wait<3.2:
+		var pose=step_out(seat,1.-smoothstep(2.4,3.1,wait),1.-smoothstep(1.7,2.5,wait))
+		pose[4]=seat[4]
+		return pose
+	return seat
+
+# How far the front door of a parked car is open.
+func car_door(s,bay):
+	var key=-1
+	for i in s.get("travel",{}):
+		if s.travel[i][2]==bay and (key<0 or s.travel[i][1]>s.travel[key][1]): key=i
+	if key<0: return 0.
+	var age=s.time-s.travel[key][1]
+	var open=smoothstep(0.,.55,age)*(1.-smoothstep(2.6,3.2,age))
+	var wait=back_at_kerb(s,key)
+	if is_finite(wait): open=maxf(open,smoothstep(0.,.5,wait)*(1.-smoothstep(3.05,3.6,wait)))
+	return open
+
 # On the way to the waiting spot, or already standing there.
 func outside(s,i):
 	var trip=s.get("travel",{}).get(i,[])
-	if !trip.is_empty() and (trip[2]>=0 or trip[0].y>10.):
-		return [trip[0],0.,0.,0.,s.time<trip[1]]
+	if rides(trip):
+		return alight(s,trip) if transit() else [trip[0],0.,0.,0.,s.time<trip[1]]
 	var coming=s.get("coming",{}).get(i,[])
 	if lines.is_empty(): return [trip[0] if !trip.is_empty() else Vector2(0,6.65),0.,0.,0.]
 	var line=lines[i%4 if coming.is_empty() else coming[1]]
@@ -284,18 +383,34 @@ func enter(s,i,arrival,target,heading):
 	var place=outside(s,i)
 	var spot=place[0]
 	var trip=s.get("travel",{}).get(i,[])
-	if !trip.is_empty(): spot=trip[0]
+	var ride=rides(trip) and transit()!=null
+	if !trip.is_empty(): spot=curb(trip) if ride else trip[0]
 	var route=paths.path([spot,Vector2(0,6.65)]).duplicate()
 	if route.size()<2: return place
 	var inside=paths.path([Vector2(0,6.65),target])
 	if inside.size()<2: return place
 	route.append_array(inside.slice(1))
 	var duration=length(route)/PACE
+	if ride:
+		# Get out first. Walk a little faster if the order is due soon.
+		var out=trip[1]+alighting(trip)
+		if s.time<out: return place
+		duration=minf(duration,arrival-out)
 	if arrival-s.time>duration: return place
 	var step=on_path(route,glide(duration-(arrival-s.time),duration,true,true))
 	return [step[0],step[1],1.,0.]
 
-func pose(s, i, clock):
+# Height above the ground and size, kept from the last pose.
+var places={}
+func ride_place(i): return places.get(i,[0.,1.])
+
+func pose(s,i,clock):
+	var result=stance(s,i,clock)
+	if result.size()>5: places[i]=result[5]
+	else: places.erase(i)
+	return result
+
+func stance(s, i, clock):
 	var slot = posmod(i - (s.sold+s.get("lost",0)), 12)
 	var z = s.time - s.last
 	var queued=slot<4 and preload("res://spielsystem/lounge.gd").item(s,slot)>=0
@@ -369,14 +484,18 @@ func pose(s, i, clock):
 			var exit=on_path(paths.path(exit_path),(age-left)/6.)
 			return [exit[0],exit[1],1.,0.]
 		var since = age - (left+6. if loft else (left if j >= 0 else 6.0))
-		if !trip.is_empty() and (trip[2]>=0 or trip[0].y>10.):
-			var back=paths.path([Vector2(-2.2,7.71),trip[0]])
+		if rides(trip):
+			var ride=transit()!=null
+			# Already on the way to the next visit.
+			if ride and trip[1]>visit[0]: return outside(s,i)
+			var back=paths.path([Vector2(-2.2,7.71),curb(trip) if ride else trip[0]])
 			var duration=maxf(2.,(absf(trip[0].x+2.2)+2.)/1.35)
 			if back.size()<2: return [Vector2(-2.2,7.71),0.,0.,0.]
 			if since<duration:
 				var step=on_path(back,glide(since,duration,false,true))
 				return [step[0],step[1],1.,0.]
 			var wait=since-duration
+			if ride: return board(s,i,wait)
 			var period=60. if s.get("district",0)&64 else 90.
 			var phase=fposmod(s.time-wait,period)
 			var boarding=trip[2]>=0 or phase<11. or phase+wait>=period
@@ -403,6 +522,7 @@ func passer(i,clock):
 # walk there at a brisk pace instead of jumping to the timetable.
 var chase={}
 func follow(i,from,goal,dt):
+	if goal.size()>5: return goal
 	var gap=from.distance_to(goal[0])
 	if gap<=maxf(.12,dt*2.6):
 		chase.erase(i)

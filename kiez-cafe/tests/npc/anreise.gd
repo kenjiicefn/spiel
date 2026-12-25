@@ -24,14 +24,16 @@ func run():
 			var actor=g.people[i]
 			var p=Vector2(actor.position.x,actor.position.z)
 			var trip=g.state.travel.get(i,[])
-			var vehicle=!trip.is_empty() and p.distance_to(trip[0])<.3 and (trip[2]>=0 or trip[0].y>10.)
+			# Inside the bus door or a car seat. The car carries its guest along.
+			var riding=g.guests.places.has(i)
+			var vehicle=!trip.is_empty() and (trip[2]>=0 or trip[0].y>10.) and (riding or p.distance_to(trip[0])<1.3)
 			var hidden=absf(p.x)>edge or p.distance_to(Vector2(17.2,-9))<1.5
 			if before.has(i) and frame>60:
 				var old=before[i]
-				if actor.visible and old[1]: assert(p.distance_to(old[0])<.35,"jump %d %s %s"%[i,old[0],p])
+				if actor.visible and old[1]: assert(p.distance_to(old[0])<(1.2 if riding and actor.seated>.9 else .35),"jump %d %s %s"%[i,old[0],p])
 				elif actor.visible: assert(vehicle or hidden,"appears %d %s"%[i,p])
 				elif old[1]: assert(vehicle or absf(old[0].x)>edge or trip.size()==3,"vanishes %d %s"%[i,old[0]])
-			if actor.visible and actor.seated<.01:
+			if actor.visible and actor.seated<.01 and !riding:
 				# Same walkable floor as the player. Only the own chair is an exception.
 				var place=actor.get_meta("place")
 				var visit=g.state.visits[i]

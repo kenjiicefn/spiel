@@ -23,3 +23,7 @@ Gäste greifen an der Theke zu, bevor sie losgehen, und lassen die Hand nach dem
 ## Zum Mitnehmen
 
 Ist kein Tisch frei, tragen Gäste ihre Bestellung im Pappbecher oder in der Papiertüte aus dem Café bis nach Hause. Wer zu lange gewartet hat und geht, trägt nichts. Quelle: `mitnehmen.py`, Import: `mitnehmen_import.gd`, Test: `mitnehmen.gd`.
+
+## Ein- und Aussteigen
+
+Gäste fahren sichtbar im Auto mit, steigen zum Gehweg hin aus und nach dem Besuch wieder ein. Am Bus gehen sie über Boden und Klappstufe. Der Weg und die Zeiten stehen in `guests.gd` (`alight`, `board`, `car_door`), Höhe und Größe in der Kabine setzt `person.gd` (`riding`). Test: `einsteigen.gd` bei 30, 60 und 120 Bildern pro Sekunde. Bild: `vorschau_einsteigen.jpg`.
