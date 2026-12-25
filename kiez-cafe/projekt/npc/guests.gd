@@ -209,7 +209,8 @@ func upstairs_pose(age,seat,angle,origin):
 	var steps=[Vector2(10.96,-2.87),Vector2(12.75,-2.87),Vector2(12.75,2.28),Vector2(14.25,2.28),Vector2(14.25,-2.87),Vector2(10.82,-2.87)]
 	var parts=[paths.path(approach),steps,paths.path(top,true)]
 	var lengths=parts.map(length)
-	var t=glide(age+CLIMB,9.+CLIMB,false,true) if age<9 else 1.-glide(age-21.,CLIMB+8.,true,false)
+	var pause=GRAB if origin==Vector2.ZERO else 0.
+	var t=glide(age+CLIMB-pause,9.+CLIMB-pause,true,true) if age<9 else 1.-glide(age-21.,CLIMB+8.,true,false)
 	var walked=clampf(t,0.,1.)*(lengths[0]+lengths[1]+lengths[2])
 	var part=0
 	while part<2 and walked>lengths[part]:
@@ -221,6 +222,8 @@ func upstairs_pose(age,seat,angle,origin):
 	return [step[0],step[1]+(PI if age>=21 else 0.),1.,0.]
 
 const PACE=1.6
+# Take the order from the counter before walking off.
+const GRAB=.45
 # The street lanes belong to the arrivals in viertel.gd.
 var plan_data=load("res://spielsystem/viertel.gd").get_script_constant_map()
 var lines=plan_data.get("LINES",[])
@@ -305,6 +308,7 @@ func pose(s, i, clock):
 				var pickup=on_path(paths.path([origin,Vector2(0,origin.y),Vector2.ZERO]),(age+3.8)/3.5)
 				return [pickup[0],pickup[1],1. if age<-.3 else 0.,0.]
 			origin=Vector2.ZERO
+		if origin==Vector2.ZERO and age>=(-CLIMB if loft else 0.) and age<(-CLIMB if loft else 0.)+GRAB: return [Vector2.ZERO,PI,0.,0.]
 		var path = []
 		var exit_path = [Vector2.ZERO, Vector2(-1.6, 0.81), Vector2( - 0.59, 5.53), Vector2( - 0.42, 6.66), Vector2(-2.2, 7.71)]
 		var left=21.+CLIMB+8. if loft else 29.
@@ -319,11 +323,11 @@ func pose(s, i, clock):
 			if approach.size()==1:
 				# Never snap into an inaccessible chair when the walk timer expires.
 				var fallback=paths.path(exit_path)
-				var step=on_path(fallback,age/6.)
+				var step=on_path(fallback,glide(age-GRAB,6.-GRAB,true,false))
 				return [step[0],step[1],1. if age<6. and fallback.size()>1 else 0.,0.]
 			var duration = 8.5 if j >= 4 else 4.8
 			if age < duration:
-				var entry = on_path(approach,glide(age,duration,false,true))
+				var entry = on_path(approach,glide(age-GRAB,duration-GRAB,true,true))
 				return [entry[0], entry[1], 1.0, 0.0]
 			if age < 21.0:
 				return [chair(j), angles[j], 0.0, clampf(minf((age-duration)*2.,(21.-age)*1.7), 0.0, 1.0)]
@@ -343,7 +347,7 @@ func pose(s, i, clock):
 			return [leaving[0], leaving[1], 1.0, 0.0]
 		if j < 0 and age < 6:
 			if origin!=Vector2.ZERO: exit_path=[origin,Vector2(0,origin.y),Vector2(0,6.65),Vector2(-2.2,7.71)]
-			var exit = on_path(paths.path(exit_path), age / 6.0)
+			var exit = on_path(paths.path(exit_path),glide(age-GRAB,6.-GRAB,true,false) if origin==Vector2.ZERO else age/6.)
 			return [exit[0], exit[1], 1.0, 0.0]
 		# The stair return ends at the counter. Walk to the pavement before
 		# switching to the street loop, just like guests on the ground floor.
