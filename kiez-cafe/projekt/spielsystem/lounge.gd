@@ -328,7 +328,7 @@ static func page(ui):
 	ui.box(82,42,1276,715,"503427",12)
 	ui.box(92,52,1256,695,"213e35",8)
 	ui.box(124,133,1191,2,"c49862",0)
-	ui.txt("Kiezkaffee",129,62,455,71,41,ui.PAPER).add_theme_font_override("font",preload("res://fonts/serif.ttf"))
+	ui.txt("Kiezkaffee",129,62,455,71,41,ui.PAPER).add_theme_font_override("font",preload("res://fonts/fredoka.ttf"))
 	ui.txt("Die kleine Pause",415,80,330,38,16,ui.GOLD)
 	ui.txt("Guthaben   %d €"%s.money,922,77,280,42,21,ui.MINT,2)
 	ui.btn("×",1256,70,58,51,g.resume,"285049",28)
