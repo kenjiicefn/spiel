@@ -54,6 +54,11 @@ func _exit_tree():
 
 func stop_audio():
 	reset_room()
+	if rainfall:
+		rainfall.stop()
+		rainfall.stream=null
+		rainfall.queue_free()
+		rainfall=null
 	playing_record=-1
 	for engine in engines: engine.stop()
 	score.stop()
@@ -143,7 +148,30 @@ func door(id,opened,point,listener):
 	if changed(id,opened) and listener.distance_squared_to(point)<144. and absf(listener.y-point.y)<3.:
 		spatial("auf" if opened else "zu",point,.37)
 
+# Rain is loud under open sky and dull behind the windows.
+var rainfall
+var rain_level=0.
+func rain(g,dt):
+	var s=g.state
+	var falling=g.playing and s.get("weather",0)==2 and floori((s.get("day",1)-1)/7.)%4!=3
+	var p=g.cam.position
+	var goal=0.
+	if falling:
+		var open_air=p.y<4. and ((p.z>6. and p.z<21.8) or (p.z>=21.8 and p.z<37. and absf(p.x-24.)<8.) or (p.x>12.5 and p.x<22. and p.z<=6. and p.z>-19.))
+		goal=.5 if open_air else (.13 if p.x> -20. and p.y>-1. else 0.)
+	rain_level=move_toward(rain_level,goal,dt*1.1)
+	if rainfall==null:
+		if rain_level<=0.: return
+		rainfall=AudioStreamPlayer.new()
+		rainfall.stream=preload("res://kern/klang/regen.res")
+		add_child(rainfall)
+	rainfall.volume_db=linear_to_db(maxf(.0001,rain_level*volume))
+	rainfall.pitch_scale=lerpf(.72,1.,clampf((rain_level-.13)/.3,0.,1.))
+	if rain_level<=0. or volume<=.01: rainfall.stop()
+	elif !rainfall.playing and DisplayServer.get_name()!="headless": rainfall.play()
+
 func ambience(g,dt):
+	rain(g,dt)
 	if !g.playing:
 		if last_pos.is_finite(): reset_room()
 		return

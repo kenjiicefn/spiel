@@ -36,3 +36,10 @@ text_editor/behavior/indent/size=4
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/quality/msaa_3d=1
+
+[shader_globals]
+
+wet={
+"type": "float",
+"value": 0.0
+}

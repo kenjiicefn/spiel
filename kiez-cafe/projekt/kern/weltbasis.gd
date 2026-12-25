@@ -4,6 +4,9 @@ const K = "222729"
 const W = "ac7046"
 const C = "eee4d0"
 const B = "12483e"
+# Still used by the shop code of the shared branch until team/laden is merged.
+var tabs = []
+var last_guest = ""
 var g
 var detail=preload("res://produkte/barista.gd").new(self)
 var walls = []
@@ -12,14 +15,12 @@ var exterior_title
 var board=preload("res://laden/speisekarte.gd").new()
 var desk=preload("res://laden/arbeitsplatz.gd").new()
 var register
-var tabs = []
 var shop_mats = []
 var daylight
 var sky_env
 var shine
 var lights = []
 var last_look = []
-var last_guest = ""
 var entrance
 var pickup=preload("res://laden/abholung.gd").new()
 var doors=preload("res://laden/wc_tueren.gd").new()
@@ -45,6 +46,8 @@ func signpost(t, x, y, z, sz, angle = 0.0, color = "ffedc5"):
 	a.rotation.y = angle
 	a.modulate = Color(color)
 	a.outline_size = 0
+	# Never show mirrored lettering through the back of a sign.
+	a.double_sided = false
 	a.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(a)
 	return a

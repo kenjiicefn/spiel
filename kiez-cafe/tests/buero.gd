@@ -20,7 +20,7 @@ func run():
 	assert(g.destination==-1 and !g.guide.visible)
 	g.state.arrive=0
 	g._process(.01)
-	assert(g.city.register.text==g.city.tabs[0].text and "ESPRESSO" in g.city.tabs[0].text)
+	assert("ESPRESSO" in g.city.register.text)
 	print("BUERO OK")
 	g.queue_free()
 	quit()

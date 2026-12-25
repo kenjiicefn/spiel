@@ -20,16 +20,25 @@ static func reset(s):
 	if !s.has("wc_dirty"): s.wc_dirty={}
 
 static func inside(i,p):
-	if i<3: return absf(p.x-FIXTURES[i].x)<.81 and p.y<1.08 and p.y>-.82
+	if i<3: return absf(p.x-FIXTURES[i].x)<.81 and p.y<1.25 and p.y>-.82
 	if i==3: return p.x> -189.65 and p.x< -187. and p.y< -14.1 and p.y> -19.2
 	return p.x> -195.5 and p.x< -190.5 and p.y< -16.73 and p.y> -20.
+
+static func occupied_by(s,id):
+	var slot=s.get("wc_users",{}).find_key(id)
+	return -1 if slot==null else slot
+
+static func seat(i):
+	return [FIXTURES[i]+Vector2(0,.085),PI,-.075]
 
 static func focus(s,p,aim):
 	if p.x> -6.: return -1
 	for i in FIXTURES.size():
 		if i in [4,6] and !s.bath[0]: continue
 		var delta=FIXTURES[i]-p
-		if delta.length()>1.62 or delta.normalized().dot(aim)<.6: continue
+		if delta.length()>1.62: continue
+		# Inside a narrow cubicle the door behind the player must not win.
+		if delta.normalized().dot(aim)<(.05 if i<3 else .55): continue
 		if inside(i if i<5 else i-2,p): return i
 	for basin in BASINS:
 		var delta=basin-p
@@ -38,8 +47,8 @@ static func focus(s,p,aim):
 
 static func hint(s,i,id):
 	if i>=5: return "Hände waschen"
-	if s.wc_users.has(i): return "Spülen" if s.wc_users[i]==id else "Besetzt"
-	return "WC reinigen" if s.wc_dirty.has(i) else "WC benutzen"
+	if s.wc_users.has(i): return "Spülen und aufstehen" if s.wc_users[i]==id else "Besetzt"
+	return "WC reinigen" if s.wc_dirty.has(i) else "Hinsetzen und WC benutzen"
 
 static func release(s,i):
 	s.wc_users.erase(i)
@@ -65,7 +74,9 @@ static func use(g,id,i):
 	if id!=1 and !g.poses.has(id): return ""
 	var p=g.pos if id==1 else g.poses[id][0]
 	var point=FIXTURES[i] if i<7 else BASINS[int(p.x> -9.87)]
-	if focus(s,p,p.direction_to(point))!=i: return "Näher herantreten"
+	var current=occupied_by(s,id)
+	if current>=0 and current!=i: return "Erst spülen"
+	if current!=i and focus(s,p,p.direction_to(point))!=i: return "Näher herantreten"
 	if i>=5:
 		s.wc_hands.erase(id)
 		return "Hände gewaschen"

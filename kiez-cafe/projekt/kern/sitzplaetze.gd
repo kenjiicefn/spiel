@@ -6,7 +6,14 @@ static func seats(g):
 	var s=g.state
 	var result={}
 	if s.get("winter",{}).get("fit",0)&32 and s.projects[1]:
-		for side in [-1,1]: result["salon%d"%side]=[Vector2(100.+side*2.07,-11.19),0.]
+		var salon=g.city.wing.salon
+		if salon.get("placements")!=null:
+			# The two outer chairs belong to the reading guests.
+			for side in [-1,1]:
+				var place=salon.placements[1 if side<0 else 2]
+				result["salon%d"%side]=[place[0],place[1]*PI/2.]
+		else:
+			for side in [-1,1]: result["salon%d"%side]=[Vector2(100.+side*2.07,-11.19),0.]
 	for j in g.guests.TABLES.size():
 		var p=g.guests.TABLES[j]
 		if !p.is_finite(): continue

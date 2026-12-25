@@ -33,6 +33,7 @@ var tick = 0.0
 var timer = 0.0
 var msg = ""
 var people = []
+var passers=[]
 var remote = {}
 var poses = {}
 var target = -1
@@ -179,6 +180,11 @@ func _ready():
 		city.add_child(n)
 		n.build(i)
 		people.append(n)
+	for i in (10 if guests.has_method("passer") else 0):
+		var n=Human.new()
+		city.add_child(n)
+		n.build(i+27)
+		passers.append(n)
 	shops=city.get("retail")
 	fill_market()
 	for l in [hud, hint, note, tracker, performance_label]:
@@ -378,6 +384,10 @@ func update_rest(dt):
 				state.stamina[peer]=energy
 	var key=state.get("sitting",{}).get(multiplayer.get_unique_id(),"")
 	seat_camera=seats.get(key)
+	var wc=Hygiene.occupied_by(state,multiplayer.get_unique_id())
+	if wc>=0:
+		key="wc%d"%wc
+		seat_camera=Hygiene.seat(wc)
 	if current_seat!=key and seat_camera!=null:
 		yaw=seat_camera[1]
 		pitch=-.12
@@ -600,10 +610,27 @@ func wanted():
 	for item in items:
 		if state.stock[item] == 0: return item
 	return items[0]
+# What E does at this place right now, including the reason when it does nothing.
+func station_hint(id):
+	if id==13 and carrying: return "E   ·   Paket einräumen"
+	if id==3 and state.open and state.time>=state.arrive: return "Kasse   ·   "+order_name()+" servieren"
+	if id<2:
+		if state.jobs[id]>0:
+			var point=1.-state.jobs[id]/maxf(.01,state.lengths[id])
+			if state.attempt[id]: return dish_name(id)+" läuft   ·   %.1f s"%state.jobs[id]
+			return "Jetzt E   ·   Perfekte Extraktion" if point>=.5 and point<=.82 else dish_name(id)+" läuft   ·   E im grünen Bereich"
+		if state.on_tray[id]: return "Fertige Tassen zuerst abstellen"
+		var gap=biz.missing(state,id)
+		return biz.ING[gap]+" nachbestellen   ·   Cafébüro" if gap>=0 else "E   ·   "+dish_name(id)+" zubereiten"
+	if id==2: return "E   ·   Backofen öffnen"
+	if id==4: return "E   ·   Cafébüro öffnen"
+	return NAMES[id]
+
+func dish_name(id): return biz.title(state,id) if biz.has_method("title") else FOOD[id]
 func order_name():
 	var items = basket()
-	var text = FOOD[items[0]]
-	if items.size() > 1: text += " + " + FOOD[items[1]]
+	var text = dish_name(items[0])
+	if items.size() > 1: text += " + " + dish_name(items[1])
 	return text
 func offer():
 	var amount = 2 if state.projects[1] else 0
@@ -668,6 +695,15 @@ func _input(e):
 			return
 		if page in ["intro","graduation"]: return
 		if e is InputEventKey and e.keycode in [KEY_V,KEY_B,KEY_TAB,KEY_L]: return
+	if page=="" and playing:
+		var wc=Hygiene.occupied_by(state,multiplayer.get_unique_id())
+		if wc>=0:
+			if e is InputEventKey and e.pressed and !e.echo:
+				if e.keycode==KEY_E: send(212+wc)
+				if e.keycode!=KEY_ESCAPE: return
+			if e is InputEventMouseButton and e.pressed and e.button_index==1:
+				send(212+wc)
+				return
 	if build.active and build.handle(self,e): return
 	if page=="" and e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode==KEY_Q and state.hands.has(multiplayer.get_unique_id()):
@@ -678,9 +714,6 @@ func _input(e):
 				jump_speed=sqrt(40.*.99)
 			return
 	if page=="" and !lesson.active and e is InputEventKey and e.pressed and !e.echo:
-		if e.keycode==KEY_P and screens.has_method("break_menu"):
-			menu("break")
-			return
 		if e.keycode==KEY_E and seat_camera!=null and Seating.dining_seat(current_seat):
 			menu("table_menu")
 			return
@@ -693,6 +726,16 @@ func _input(e):
 	if get_viewport().gui_get_focus_owner() is LineEdit:
 		if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE: get_viewport().gui_release_focus()
 		return
+	if screens.get("phone")!=null and e is InputEventKey and e.pressed and !e.echo:
+		# A movement key assigned to H keeps priority.
+		if e.keycode==KEY_H and page in ["","phone"] and !controls.keys.has(KEY_H) and !lesson.active and !build.active:
+			get_viewport().set_input_as_handled()
+			screens.phone.toggle(self)
+			return
+		if e.keycode==KEY_ESCAPE and page=="phone":
+			get_viewport().set_input_as_handled()
+			screens.phone.back(screens)
+			return
 	if e is InputEventKey and e.pressed and !e.echo:
 		if e.keycode == KEY_ESCAPE: menu("pause" if page == "" else "");return
 		if e.keycode == KEY_L: menu("" if page == "board" else "board");return
@@ -857,7 +900,7 @@ func _process(dt):
 		cam.look_at(Vector3(-2, 1.4, -1.4))
 	elif page == "":
 		var d=controls.vector(self,minf(dt,.06))
-		if seat_camera!=null and !controls.stick_moving and !d.is_zero_approx(): toggle_seat("")
+		if seat_camera!=null and !current_seat.begins_with("wc") and !controls.stick_moving and !d.is_zero_approx(): toggle_seat("")
 		controls.stick_moving=!d.is_zero_approx()
 		if (state.snack_until if host else guest_bonus_until)>state.time: d*=1.2
 		if energy_level()<20: d*=.8
@@ -956,6 +999,9 @@ func _process(dt):
 		if !lesson.active and !build.active and seat_camera==null and state.has("wc_users"):
 			sanitary_target=Hygiene.focus(state,pos,aim)
 			if sanitary_target>=0: target=-13
+		if current_seat.begins_with("wc"):
+			sanitary_target=Hygiene.occupied_by(state,multiplayer.get_unique_id())
+			target=-13 if sanitary_target>=0 else -1
 		if target==-13:
 			hint.show()
 			hint.text="E · "+Hygiene.hint(state,sanitary_target,multiplayer.get_unique_id())
@@ -1018,7 +1064,7 @@ func _process(dt):
 			hint.text = "Tisch %d abräumen   ·   +%d €" % [target - 13, guests.tip(state)]
 		elif target >= 0:
 			hint.show()
-			hint.text = ("Paket einräumen" if target == 13 and carrying else NAMES[target]) + ("   ·   " + order_name() + " servieren" if target == 3 and state.open and state.time>=state.arrive else "")
+			hint.text = station_hint(target)
 	if playing and page=="" and !build.active and seat_camera==null:
 		if state.hands.has(multiplayer.get_unique_id()):
 			if target!=-8 and pos.distance_to(POINTS[3])<2.55 and (POINTS[3]-pos).normalized().dot(-Vector2(sin(yaw),cos(yaw)))>.25:
@@ -1092,6 +1138,8 @@ func _process(dt):
 		var a = remote[id]
 		var p = poses[id][0]
 		var seat=current_seats.get(state.sitting[id]) if state.get("sitting",{}).has(id) else null
+		var wc=Hygiene.occupied_by(state,id)
+		if wc>=0: seat=Hygiene.seat(wc)
 		var seated=seat!=null
 		if seated: p=seat[0]
 		var dest = Ausbau.world(p)
@@ -1119,21 +1167,37 @@ func _process(dt):
 					a.position=dest
 					snap=true
 					break
-		a.sit(1. if seated else 0.)
 		a.walk(dt,0. if snap or height>.03 else 1.)
+		# The other player lowers into the seat instead of popping into it.
+		var settled=1. if seated else 0.
+		if seated and !fresh_avatar: settled=minf(1.,a.get_meta("settled",0.)+dt*2.)
+		a.set_meta("settled",settled)
+		a.sit(settled)
 		if !seated and height>.03:
 			a.rotation.x-=.09*sin(minf(1.,height)*PI*.7)
 	guests.update_dishes(state)
 	for i in people.size():
 		var a = people[i]
 		var pose = guests.pose(state, i, tick)
-		a.visible=pose.size()<5 or !pose[4]
-		if !a.visible: continue
+		var shown=pose.size()<5 or !pose[4]
+		if shown and a.visible and a.has_meta("place") and (pose[3]==0. or a.seated==0.) and guests.has_method("follow"):
+			pose=guests.follow(i,a.get_meta("place"),pose,dt)
+		a.visible=shown
+		if !shown: continue
+		a.set_meta("place",pose[0])
 		a.position = Ausbau.world(pose[0])
 		a.rotation.y = pose[1]
 		a.sit(pose[3])
 		a.walk(dt, pose[2])
 		if a.has_method("interact"): a.interact(state,i,guests)
+	for i in passers.size():
+		var pose=guests.passer(i,tick)
+		passers[i].position=Vector3(pose[0].x,0,pose[0].y)
+		passers[i].rotation.y=pose[1]
+		passers[i].walk(dt,1.)
+		if passers[i].has_method("shelter"):
+			passers[i].pose_hand(Vector4.ZERO)
+			passers[i].shelter(state,true,dt)
 
 
 const RUNS = [
@@ -1236,6 +1300,9 @@ func walk_market(dt):
 		var velocity=Vector2(rx*cs,-rz*sn)*.115
 		actor.rotation.y=atan2(velocity.x,velocity.y)
 		actor.walk(dt,velocity.length())
+		if actor.has_method("shelter"):
+			actor.pose_hand(Vector4.ZERO)
+			actor.shelter(state,true,dt)
 
 func deliver(station):
 	if job()[0] == station: send(12)
@@ -1321,6 +1388,16 @@ func rename_shop(text):
 	state.brand = clean
 	save()
 	message("Dein Café heißt jetzt " + clean)
+	screens.refresh()
+
+func rename_recipe(kind,text):
+	if !host:
+		if can_manage(4): request_upgrade.rpc_id(1,"recipe",kind,text.left(24))
+		return
+	if !biz.M.get_script_constant_map().has("Recipe"): return
+	biz.M.Recipe.rename(state,kind,text)
+	save()
+	message(dish_name(clampi(kind,0,1))+" steht auf der Karte")
 	screens.refresh()
 
 func checkout():
@@ -1490,6 +1567,7 @@ func place_for_peer(id,k,kind,p,turn):
 
 func role_for_order(i):
 	if i>=860 and i<1000: return 1
+	if i>=1000 and i<1070: return 4
 	if i>=110 and i<158: return 8
 	if i in [18,19,20,230,231,232,233,234,404,405] or (i>=300 and i<320) or (i>=420 and i<424) or (i>=430 and i<442) or (i>=452 and i<456): return 2
 	if i in [6,7,8,9,10,460,461,462,463,464,465] or (i>=41 and i<=45) or (i>=48 and i<=77) or (i>=470 and i<482): return 4
@@ -1545,8 +1623,11 @@ func update_reflection():
 		for mesh in reflected_player.find_children("*","GeometryInstance3D",true,false):
 			mesh.layers=1<<18
 			mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	reflected_player.position=Ausbau.world(pos)
-	reflected_player.rotation.y=yaw+PI
+	var wc=Hygiene.occupied_by(state,multiplayer.get_unique_id())
+	var place=Hygiene.seat(wc) if wc>=0 else [pos,yaw,0.]
+	reflected_player.position=Ausbau.world(place[0])+Vector3.UP*place[2]
+	reflected_player.rotation.y=place[1]+PI
+	reflected_player.sit(1. if wc>=0 else 0.)
 
 func team_upgrade(action:String,index:int=0):
 	if host: apply_upgrade(action,index,"")
@@ -1573,6 +1654,7 @@ func apply_upgrade(action,index,title):
 		"clean": preload("res://ausbau/reinigung.gd").buy(self)
 		"tv": preload("res://laden/speisekarte.gd").buy(self)
 		"name": rename_shop(title)
+		"recipe": rename_recipe(index,title)
 
 @rpc("any_peer","call_remote","reliable")
 func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind:int):
@@ -1596,6 +1678,7 @@ func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind
 		if item<build.COUNTER and (!city.fixed_nodes.has(item-build.FIX) or !(state.level if item<10008 else state.terrace)): return
 		if item==10019:
 			if city.get("express_bar")==null or build.get("EXPRESS")==null: return
+		elif build.has_method("in_salon") and build.in_salon(item): pass
 		elif item>=10014 and (item-10014>=city.pots.size()): return
 	elif item>=10:
 		if item-10>=state.extra.size() or state.extra[item-10][0]!=kind: return

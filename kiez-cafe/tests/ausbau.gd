@@ -75,9 +75,10 @@ func run():
 	s.arrive=0.
 	g.order(180)
 	assert(s.sold==1 and s.special_sales[4]==1 and s.tables[11]>=0)
-	g._process(13.)
+	# Steady pace over the stairs, about 26 seconds to the seat.
+	g._process(22.)
 	assert(g.people[(s.sold+s.lost-1)%12].position.y>4)
-	g._process(11.)
+	g._process(19.)
 	g.order(190)
 	assert(s.tables[11]<0)
 	path.reverse()
