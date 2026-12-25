@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 51862454946,
+   "run_number": 1335,
+   "head_branch": "team/npc",
+   "head_sha": "a404d66bc6b223aefa4d433fe875124097ee5caa",
+   "display_title": "Gäste steigen sichtbar aus Auto und Bus",
+   "created_at": "2026-12-25T23:12:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51862421740,
    "run_number": 1334,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "8bbe2a5ae21f3dcbb588f59028bef092c66c5bac",
    "display_title": "Merge pull request #311 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-25T23:11:48Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -617,5 +631,5 @@
    "common": true
   }
  ],
- "at": 1798240313044
+ "at": 1798240342506
 }
