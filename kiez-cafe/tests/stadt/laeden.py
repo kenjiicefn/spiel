@@ -76,8 +76,69 @@ def marktladen():
 def prism_z(x,y,z):
     vs=[(x+s*.014,y-h,z-d) for s in(-1,1) for h,d in((0,0),(0,.28),(.03,.28),(.2,.03),(.2,0))]
     add(vs,[(0,1,2,3,4),(9,8,7,6,5)]+[(i,5+i,5+(i+1)%5,(i+1)%5) for i in range(5)],IRON)
+def marktbild(k,n):
+    """Oak framed relief of the trade, x -1 to 1, y -.55 to .55, standing out towards +z."""
+    ground=[["b9cdaa","efcf9a","dfb79c"],["e3c7a2","b9cdbb","d9a58c"],["f0d9a4","c9d3bd","e0b795"]][k][n]
+    W="8a5a37/wood"; Gn="4c7d52/enamel"; C="f3e6cb/enamel"; D="203a38/enamel"; Rr="b9573f/enamel"; Gd="dcab57/metal"
+    box(0,0,.012,2.1,1.2,.024,W,.008); box(0,0,.026,1.98,1.08,.008,ground+"/plaster",0)
+    for q in(-1,1): box(0,q*.572,.034,2.1,.055,.03,W,.008); box(q*1.022,0,.034,.055,1.2,.03,W,.008)
+    def disc(x,y,r,c,z=.03,d=.014):
+        with at(x,y,z,0,PI/2): lathe(0,0,0,[(0,0),(r,0),(r,d-.003),(r-.003,d),(0,d)],c,36)
+    def dome(x,y,rx,ry,c,rz=.05): ball(x,y,.03,rx,ry,rz,c,26,13)
+    def leaf(x,y,a,l,c=Gn,z=.034):
+        with at(x,y,z,0,0,a): prism([(0,0),(l*.3,-l*.2),(l*.7,-l*.14),(l,0),(l*.7,l*.14),(l*.3,l*.2)],0,.014,c); tube([(0,0,.016),(l*.9,0,.016)],.005,C,4)
+    def cane(p,c,w=.014): tube([(x,y,.045) for x,y in p],w,c,7)
+    disc([-.45,.5,0][n],.02,.44,shade(ground,1.1)+"/plaster",.028,.008)
+    if k==0 and n==0:
+        for x,y,c in((-.5,-.08,"c8442f"),(.1,.04,"d9593a"),(.6,-.12,"a9bf4a")): dome(x-.055,y,.17,.2,c+"/enamel"); dome(x+.055,y,.17,.2,c+"/enamel"); cane([(x,y+.17),(x+.03,y+.31)],W); leaf(x+.02,y+.24,.5,.24)
+    elif k==0 and n==1:
+        for x,y,c in((-.52,-.02,"d7c04b"),(.02,-.08,"a9b94c"),(.55,.02,"d9b244")): dome(x,y-.1,.19,.19,c+"/enamel"); dome(x,y+.1,.115,.18,c+"/enamel"); cane([(x,y+.26),(x-.03,y+.39)],W); leaf(x,y+.29,2.5,.22)
+    elif k==0:
+        for x,y,r,c in((-.45,.04,.3,"e58a2e"),(.38,-.04,.33,"e8c23c")):
+            disc(x,y,r,c+"/enamel",.032,.03); disc(x,y,r-.03,C,.062,.006)
+            for i in range(9):
+                a=m.tau*i/9; b0=m.tau/9*.42; q=r-.055; prism([(x+.04*m.cos(a),y+.04*m.sin(a))]+[(x+q*m.cos(a+e),y+q*m.sin(a+e)) for e in(-b0,-b0/2,0,b0/2,b0)],.068,.08,shade(c,1.08)+"/enamel")
+        leaf(-.2,.26,.5,.3); leaf(.68,.22,.9,.28); leaf(-.02,-.36,.1,.3)
+    elif k==1 and n==0:
+        for i,(x,y,a) in enumerate(((-.52,.1,.5),(-.1,-.18,-.4),(.3,.16,.9),(.68,-.14,.2),(-.72,-.26,1.2),(.02,.3,-.2))):
+            with at(x,y,.03,0,0,a): ball(0,0,0,.2,.13,.055,["6d3d23","7f4a2b"][i%2]+"/enamel",22,11); tube([(-.18,0,.03),(-.08,.022,.056),(.03,-.02,.062),(.17,.006,.034)],.011,"3c2014/enamel",7)
+    elif k==1 and n==1:
+        prism([(-.3,.12),(-.22,-.24),(.22,-.24),(.3,.12)],.034,.09,Rr); disc(0,.12,.001,C); box(0,.12,.062,.64,.03,.07,C,.01); tube([(.27,.05,.06),(.43,.03,.06),(.41,-.12,.06),(.24,-.15,.06)],.024,Rr,9); box(0,-.27,.06,.8,.035,.07,C,.012)
+        for x in(-.13,0,.13): cane([(x,.2),(x+.05,.28),(x-.03,.36),(x+.03,.46)],C,.012)
+        leaf(-.8,-.3,.9,.34); leaf(-.74,-.32,1.6,.3); leaf(.76,-.32,1.3,.34); leaf(.8,-.32,2.1,.28)
+    elif k==1:
+        box(-.3,-.26,.06,.5,.36,.07,W,.02); box(-.3,-.24,.1,.16,.05,.02,Gd,.01); prism([(-.52,-.05),(-.08,-.05),(-.16,.1),(-.44,.1)],.034,.09,D); cane([(-.3,.1),(-.3,.26),(.06,.26)],Gd,.018); ball(.08,.29,.05,.05,.05,.04,Rr,12,8)
+        prism([(.3,-.42),(.82,-.42),(.86,-.02),(.74,.1),(.38,.1),(.26,-.02)],.034,.09,"c9ab78/cloth"); cane([(.36,.1),(.56,.06),(.76,.1)],W,.018); ball(.56,-.17,.09,.11,.075,.03,"6d3d23/enamel",18,9)
+    elif k==2 and n==0:
+        with at(-.02,-.06,.03,0,0,.12):
+            ball(0,0,0,.74,.24,.07,"c98a45/enamel",34,15)
+            for i in range(5): x=-.44+i*.22; tube([(x-.07,-.12,.058),(x+.01,.02,.076),(x+.08,.15,.05)],.02,"f0d3a0/enamel",7)
+    elif k==2 and n==1:
+        # Pretzel: one closed loop with crossed arms.
+        p=[(0,-.12),(.17,.06),(.36,.2),(.5,.08),(.44,-.18),(.16,-.34),(-.16,-.34),(-.44,-.18),(-.5,.08),(-.36,.2),(-.17,.06),(0,-.12)]
+        fine=[]
+        for a,c in zip(p,p[1:]): fine+=[tuple(a[j]+(c[j]-a[j])*i/6 for j in(0,1)) for i in range(6)]
+        fine.append(p[-1])
+        for _ in range(5): fine=[fine[0]]+[tuple((fine[i-1][j]+2*fine[i][j]+fine[i+1][j])/4 for j in(0,1)) for i in range(1,len(fine)-1)]+[fine[-1]]
+        tube([(x,y,.055) for x,y in fine],.062,"a65f2c/enamel",11); tube([(0,-.1,.06),(-.2,-.32,.07)],.045,"a65f2c/enamel",9); tube([(0,-.1,.065),(.2,-.32,.07)],.045,"a65f2c/enamel",9)
+        for i in range(14): x,y=fine[4+i*4]; box(x+R.uniform(-.02,.02),y+R.uniform(-.02,.02),.117,.022,.016,.014,C,.003,0,0,R.uniform(0,3))
+    else:
+        for j,(x,l) in enumerate(((-.5,.0),(0,.14),(.5,.0))):
+            cane([(x*.5,-.5),(x*.9,-.1),(x,.12+l)],Gd,.011)
+            for i in range(6):
+                y=-.02+l+i*.075
+                for s in(-1,1):
+                    with at(x+s*.045,y,.045,0,0,PI/2-s*.5): ball(0,0,0,.062,.027,.024,"e0b04c/enamel",12,7)
+            ball(x,.45+l*.6,.045,.026,.06,.022,"e0b04c/enamel",10,7)
+        box(0,-.32,.06,.42,.05,.05,Rr,.012)
+
 def markttitel(word):
     say(word,0,3.48,-4.8,.42,PI,deep=.035); say(word,0,2.77,4.6,.25,PI,deep=.02)
+    # Trade pictures above the wall shelves and a picture rail.
+    for s in(-1,1):
+        box(s*4.752,3.58,0,.03,.05,9.2,"8a5a37/wood",.008); box(s*4.752,2.13,0,.03,.05,9.2,"8a5a37/wood",.008)
+        for n in range(3):
+            with at(s*4.765,2.86,(n-1)*2.75,-s*PI/2): marktbild(TITLES.index(word),n if s>0 else 2-n)
 def saftkarton():
     """Gable top carton, label side to +z."""
     w,d,h=.19,.15,.225

@@ -60,17 +60,17 @@ def stripe(w,d,c="e6dcc4",tag="/stone"):
     fs=[(i,k+i,k+i+1,i+1) for i in range(n) if not(d>.2 and R.random()<.03)]
     add(vs,fs,c+tag)
 def gully():
-    box(0,-.05,0,.44,.02,.3,"33393a/metal",.004)
-    for i in range(7): box(-.15+i*.05,-.041,0,.028,.014,.24,"4c5456/metal",.003)
-    box(0,-.0405,0,.4,.008,.03,"4c5456/metal",0)
+    box(0,-.05,0,.44,.02,.3,"33393a/stone",.004)
+    for i in range(7): box(-.15+i*.05,-.041,0,.028,.014,.24,"4c5456/stone",.003)
+    box(0,-.0405,0,.4,.008,.03,"4c5456/stone",0)
 def baumscheibe():
     box(0,.006,0,1.0,.03,1.0,SOIL,.004)
     for s in(-1,1):
-        box(s*.52,.022,0,.05,.05,1.09,"3c4446/metal",.006); box(0,.022,s*.52,1.09,.05,.05,"3c4446/metal",.006)
+        box(s*.52,.022,0,.05,.05,1.09,"3c4446/stone",.006); box(0,.022,s*.52,1.09,.05,.05,"3c4446/stone",.006)
     for i in range(24):
         a=m.tau*i/24; q=.49/max(abs(m.cos(a)),abs(m.sin(a)))
-        tube([(.2*m.cos(a),.036,.2*m.sin(a)),(q*m.cos(a),.036,q*m.sin(a))],.0125,"3c4446/metal",4)
-    for r in(.2,.34,.46): tube([(r*m.cos(m.tau*i/24),.037,r*m.sin(m.tau*i/24)) for i in range(25)],.012,"3c4446/metal",4,caps=False)
+        tube([(.2*m.cos(a),.036,.2*m.sin(a)),(q*m.cos(a),.036,q*m.sin(a))],.0125,"3c4446/stone",4)
+    for r in(.2,.34,.46): tube([(r*m.cos(m.tau*i/24),.037,r*m.sin(m.tau*i/24)) for i in range(25)],.012,"3c4446/stone",4,caps=False)
 
 # ---------------------------------------------------------------- furniture
 def laterne():
@@ -242,24 +242,33 @@ def girlande(w):
 
 # ---------------------------------------------------------------- trees
 def baum(k):
+    """Street lime: bare trunk, loose oval crown in clumps. Every leaf hangs on a twig."""
     R.seed(20+k); bark="5f4a39/wood"
-    lean=[(.05,.03),(-.06,.05),(.03,-.07)][k]
-    trunk=[(0,-.05,0),(.01,.4,0),(lean[0]*.5,1.2,lean[1]*.4),(lean[0],2.3,lean[1]),(lean[0]*1.6,3.3,lean[1]*1.3)]
-    tube(trunk,.125,bark,12,end=.07)
+    lean=[(.05,.03),(-.06,.05),(.03,-.07)][k]; high=[4.5,4.2,4.75][k]
+    axis=lambda y: Vector((lean[0]*y/2.3+.05*m.sin(y*1.7+k),y,lean[1]*y/2.3+.05*m.cos(y*1.4+k)))
+    tube([axis(y) for y in(-.05,.4,1.1,1.9,2.7,3.5,high)],.13,bark,12,end=.02)
     for i in range(6): a=m.tau*i/6+.3; tube([(.05*m.cos(a),.3,.05*m.sin(a)),(.15*m.cos(a),.05,.15*m.sin(a)),(.24*m.cos(a),-.03,.24*m.sin(a))],.05,bark,6,end=.02)
-    tips=[]
-    for i in range(13):
-        a=i*2.4+k; y=1.95+i*.115; s=Vector((lean[0],y,lean[1])); l=R.uniform(1.15,1.6)*(1 if i<9 else .8)
-        d=Vector((m.cos(a)*.78,.62+i*.035,m.sin(a)*.78)).normalized()
-        mid=s+d*l*.5+Vector((0,-.05,0)); e=s+d*l; tube([s,mid,e],.045,bark,7,end=.018)
-        for j in range(5):
-            q=s.lerp(e,.55+.11*j); t=q+Vector((R.uniform(-.6,.6),R.uniform(.05,.6),R.uniform(-.6,.6))); tube([q,q.lerp(t,.5)+Vector((0,.05,0)),t],.015,bark,4,end=.005); tips.append(t)
-        tips.append(e)
-    greens=[["5b7a2c","7f9a3b","3c6128","4d6e2a","93a547"],["4c7434","6d9244","345c2c","5c833a","82a24f"],["6b7d2e","92993c","4c6426","7a8a34","a8a34a"]][k]
-    for i in range(4600):
-        t=tips[i%len(tips)]; p=t+Vector((R.gauss(0,.3),R.gauss(0,.24),R.gauss(0,.3)))
-        if p.y<2.05: p.y=2.05+R.uniform(0,.3)
-        blade(p,R.uniform(0,m.tau),R.uniform(-.5,.9),R.uniform(.15,.23),R.uniform(.11,.16),greens[R.randrange(5)]+"/leaf")
+    twigs=[]
+    n=19
+    for i in range(n):
+        u=i/(n-1); y=lerp1(1.85,high-.25,u**.9); s=axis(y); a=i*2.4+k
+        l=(1.62*(1-u)**.55*min(1,.62+u*2.2)+.42)*R.uniform(.86,1.12)
+        rise=.35+.75*u; d=Vector((m.cos(a),rise,m.sin(a))).normalized()
+        mid=s+d*l*.55+Vector((0,-.07,0)); e=s+d*l; tube([s,mid,e],.05*(1-u*.55),bark,7,end=.013)
+        for j in range(6):
+            q=s.lerp(mid,.35+.65*j/3) if j<3 else mid.lerp(e,(j-3)/2.4)
+            side=Vector((-m.sin(a),0,m.cos(a)))*(1 if j%2 else -1); w=(side*R.uniform(.35,.7)+d*R.uniform(.1,.45)+Vector((0,R.uniform(.05,.45),0)))*R.uniform(.55,.95)
+            tube([q,q+w*.5+Vector((0,.04,0)),q+w],.014,bark,4,end=.004); twigs.append((q,q+w))
+        twigs.append((mid,e))
+    greens=[["34521f","46682a","5b7a2c","7f9a3b","9db352"],["2f5128","41692f","4f7d37","6d9244","8bab58"],["45581f","58702a","6b7d2e","8a9238","aaad50"]][k]
+    lo,hi=1.9,high+.7
+    for i in range(5200):
+        a,c=twigs[i%len(twigs)]; p=a.lerp(c,R.uniform(.25,1.04)); o=Vector((R.gauss(0,1),R.gauss(0,.8),R.gauss(0,1))); p=p+o.normalized()*R.uniform(.02,.25)
+        h=(p.y-lo)/(hi-lo); r=(p-axis(p.y)).length
+        # Light leaves on top and outside, deep green in the shade of the crown.
+        g=max(0,min(4,int(h*2.6+r*1.35+R.uniform(-.9,.9))))
+        blade(p,m.atan2(o.z,o.x)+R.uniform(-.6,.6),R.uniform(-.15,1.05),R.uniform(.15,.24),R.uniform(.12,.17),greens[g]+"/leaf")
+def lerp1(a,b,t): return a+(b-a)*t
 
 # ---------------------------------------------------------------- houses
 W2=5.99
