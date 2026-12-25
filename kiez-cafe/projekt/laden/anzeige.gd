@@ -1,11 +1,13 @@
 extends RefCounted
 
-# Replace the Blender mockup with live data. Redraw only on changes.
-var view=SubViewport.new()
+# Live panel for a Blender housing. Redraws only when its text changes.
+# A two-sided till carries "LCDKunde" and gets its own guest view.
+var view
 var title
 var main
 var foot
 var model
+var guest
 var last=[]
 
 func text(y,h,size,color):
@@ -25,10 +27,17 @@ func mount(parent,id,p):
 	model=load("res://laden/atelier/%d.scn"%id).instantiate()
 	parent.add_child(model)
 	model.position=p
+	light(model.get_node("LCD"))
+	if model.has_node("LCDKunde"):
+		guest=get_script().new()
+		guest.light(model.get_node("LCDKunde"))
+
+func light(panel):
+	view=SubViewport.new()
 	view.size=Vector2i(768,432)
 	view.disable_3d=true
 	view.gui_disable_input=true
-	model.add_child(view)
+	panel.add_child(view)
 	var bg=ColorRect.new()
 	bg.size=view.size
 	bg.color=Color("10292b")
@@ -44,11 +53,20 @@ func mount(parent,id,p):
 	var material=StandardMaterial3D.new()
 	material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.albedo_texture=view.get_texture()
-	material.cull_mode=BaseMaterial3D.CULL_DISABLED
-	model.get_node("LCD").material_override=material
+	panel.material_override=material
 	view.render_target_update_mode=SubViewport.UPDATE_ONCE
 
+# The guest reads the same lines unless show_guest supplies its own.
+var separate=false
 func show_data(heading,value,detail):
+	write(heading,value,detail)
+	if guest and !separate: guest.write(heading,value,detail)
+
+func show_guest(heading,value,detail):
+	separate=true
+	guest.write(heading,value,detail)
+
+func write(heading,value,detail):
 	var key=[heading,value,detail]
 	if key==last: return
 	last=key

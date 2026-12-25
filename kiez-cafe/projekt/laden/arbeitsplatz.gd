@@ -65,14 +65,6 @@ var sales_display=Display.new()
 var till=Display.new()
 var other=Display.new()
 
-func rear(parent):
-	var a=preload("res://kern/crafts.gd").new(parent)
-	a.box(Vector3(0,.334,-.143),Vector3(.687,.283,.026),"143333")
-	var back=label(parent,"KIEZ",Vector3(0,.334,-.16),.031)
-	back.rotation.y=PI
-	back.visibility_range_end=16
-	return back
-
 func build(c,x):
 	var office=x>0
 	var n=Node3D.new()
@@ -80,8 +72,7 @@ func build(c,x):
 	n.position=Vector3(x,1.044,-1)
 	n.rotation.y=PI
 	var display=sales_display if office else till
-	display.mount(n,1 if office else 2,Vector3.ZERO)
-	c.tabs.append(rear(n))
+	display.mount(n,2,Vector3.ZERO)
 	if office:
 		trophy(n)
 		balance=sales_display.main
@@ -92,24 +83,14 @@ func refresh(s,demo=false):
 	if values==last: return
 	last=values
 	refresh_award(s,demo)
-	sales_display.show_data("TAG %d     /     %02d:%02d"%[s.day,int(s.minute/60),int(s.minute)%60],"Guthaben   %d €\nUmsatz   %d €"%[s.money,s.sales],"GEÖFFNET     ·     E   /   BÜRO" if s.open else "GESCHLOSSEN     ·     E   /   BÜRO")
+	sales_display.write("TAG %d     /     %02d:%02d"%[s.day,int(s.minute/60),int(s.minute)%60],"Guthaben   %d €\nUmsatz   %d €"%[s.money,s.sales],"GEÖFFNET     ·     E   /   BÜRO" if s.open else "GESCHLOSSEN     ·     E   /   BÜRO")
 
-# Fit the freestanding units once after placement or a furniture rebuild.
-# The shared model has a rear-offset pedestal intended for a single display.
-static func mount_terminals(extras):
-	for holder in extras:
-		if !holder.visible or holder.has_meta("stand_fitted") or !holder.get_child_count(): continue
-		var art=holder.get_child(0)
-		holder.set_meta("stand_fitted",true)
-		if !art.has_node("Back/Order") or !art.has_node("Front/Order"): continue
-		for part in art.get_children():
-			if !(part is MeshInstance3D): continue
-			var size=part.get_aabb().size
-			if !size.is_equal_approx(Vector3(.243,1.15,.12)): continue
-			# Keep the foot seated on the base, terminate inside the bottom bezel.
-			part.position=Vector3(0,.419,0)
-			part.scale.y=.756/size.y
-			var model=preload("res://produkte/barista.gd").new(art)
-			model.casing(Vector3(0,.756,0),Vector3(.302,.046,.128),.012,INK,.36)
-			model.casing(Vector3(0,.067,0),Vector3(.315,.036,.184),.012,INK,.36)
-			break
+# The office till never shows takings to the guests.
+func welcome(brand,open): sales_display.show_guest(brand,"Willkommen" if open else "Bis bald!","GEÖFFNET" if open else "GESCHLOSSEN")
+
+# What the guest at the counter sees: items, total and payment.
+static func receipt(display,heading,items,total,state):
+	var rows=PackedStringArray(items)
+	if rows.is_empty(): rows.append("Willkommen")
+	else: rows.append("Summe   %d €"%total)
+	display.show_guest(heading,"\n".join(rows),state)

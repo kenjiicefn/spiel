@@ -400,34 +400,47 @@ func business(s, b, w, food, order_name, total):
 		entrance.pixel_size = (0.138 if s.open else 0.093) / 84.0
 		bulbs.visible = s.strings
 		exterior_title.text = s.brand.to_upper()
-		tabs[1].text = s.brand.to_upper()
-	desk.mount_terminals(get_parent().build.extras)
 	desk.refresh(s,get_parent().shot)
 	display.update(s,food)
 	display.update_case(self,s,b,food)
 	board.update(s,b,food)
 	board.progress(s)
-	var screen = s.brand.to_upper() if s.open else "GESCHLOSSEN"
-	if s.open and s.time>=s.arrive:
-		screen = "%s\n%d €   /   %s" % [order_name.to_upper().replace(" + ","\n+ "), total, "BEREIT" if s.stock[w] else "BESTELLUNG"]
+	refresh_tills(s,b,w,food,order_name,total)
+
+func refresh_tills(s,b,w,food,order_name,total):
+	var brand=s.brand.to_upper()
+	desk.welcome(brand,s.open)
+	var waiting=s.open and s.time>=s.arrive
+	# The guest leaves the counter right after paying.
+	if till_state[0] and !waiting and s.sold>till_state[1]: paid_until=s.time+3.
+	till_state=[waiting,s.sold]
+	var state="Geschlossen"
+	if s.open: state="Bezahlt  ·  Vielen Dank!" if s.time<paid_until else "Bitte bestellen"
+	var items=order_name.split(" + ") if waiting else []
+	if waiting: state="Bitte bezahlen" if s.stock[w] else "Wird zubereitet"
+	var screen=brand if s.open else "GESCHLOSSEN"
+	if waiting: screen="%s\n%d €   /   %s"%[order_name.to_upper().replace(" + ","\n+ "),total,"BEREIT" if s.stock[w] else "BESTELLUNG"]
 	till_two.visible=bool(s.get("interior",0)&1)
+	var use_two=till_two.visible and preload("res://spielsystem/lounge.gd").second_till(s)
 	if till_two.visible:
-		var use_two=preload("res://spielsystem/lounge.gd").second_till(s)
-		var b_screen=screen if use_two else "FREI"
 		var queue=s.get("express",[])
-		if !queue.is_empty():
+		if use_two:
+			desk.other.show_data("KASSE B",screen,"EXPRESS")
+			desk.receipt(desk.other,"KASSE B",items,total,state)
+		elif queue.is_empty():
+			desk.other.show_data("KASSE B","FREI","EXPRESS")
+			desk.receipt(desk.other,"KASSE B",[],0,"Express" if s.open else "Geschlossen")
+		else:
 			var order=queue[0]
-			b_screen="B%03d · Schlange %d"%[order[0],queue.size()]+"\n"+food[order[1]]+" · %d €"%b.income(s,order[1])
-		desk.other.show_data("KASSE B",b_screen,"EXPRESS")
-		for label in second_labels: label.text="KASSE B\n"+b_screen
-		if use_two: screen="KASSE A\nFREI"
-	if screen != last_guest:
-		# Both sides of the till show the same current basket.
+			var sum=b.income(s,order[1])
+			desk.other.show_data("KASSE B","B%03d · Schlange %d\n%s · %d €"%[order[0],queue.size(),food[order[1]],sum],"EXPRESS")
+			desk.receipt(desk.other,"KASSE B",[food[order[1]]],sum,"Bestellung B%03d"%order[0])
+	if use_two:
+		desk.till.show_data("KASSE A","FREI","BESTELLUNG")
+		desk.receipt(desk.till,"KASSE A",[],0,"Bitte zu Kasse B")
+	else:
 		desk.till.show_data("KASSE A",screen,"BESTELLUNG" if s.open else "GESCHLOSSEN")
-		for label in [tabs[0]]:
-			label.pixel_size = (0.033 if screen.count("\n")>1 or screen.length()>18 else 0.043)/84.
-			label.text=screen
-		last_guest = screen
+		desk.receipt(desk.till,"KASSE A",items,total,state)
 
 # Only adjust the initial display layout in the unsaved showroom, once per setup.
 # Keep the real placement data and the mesh in sync before sync_extra runs.
@@ -477,12 +490,12 @@ func arrange(s,guests):
 		furnishings[j].visible=!s.get("fixtures",{}).has(20006+index)
 		guests.TABLES[index]=point if furnishings[j].visible else Vector2.INF
 		guests.dishes[index].position=Vector3(point.x,.785,point.y)+Vector3(0,0,-.29).rotated(Vector3.UP,angle)
-
+var till_state=[false,0]
+var paid_until=-1.
 var dry_rack=Node3D.new()
 var rack_center=Vector2(2.77,-7.54)
 var washlets=[]
 var till_two=Node3D.new()
-var second_labels=[]
 var fixed_nodes={}
 var pots=[]
 func planter(point,factor):
@@ -547,8 +560,7 @@ func assemble_counter():
 	express_bar.add_child(till_two)
 	till_two.position=Vector3(1.65,1.044,-1)
 	till_two.rotation.y=PI
-	desk.other.mount(till_two,5,Vector3.ZERO)
-	second_labels.append(desk.rear(till_two))
+	desk.other.mount(till_two,2,Vector3.ZERO)
 	till_two.hide()
 	preload("res://laden/einrichtung.gd").counter(self)
 	glass(-2.39, 1.297, - 0.684, 2.19, 0.46, 0.012)
