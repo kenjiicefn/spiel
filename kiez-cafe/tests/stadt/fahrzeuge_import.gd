@@ -85,4 +85,28 @@ func _initialize():
 		for n in model.get_children(): count+=n.mesh.get_faces().size()/3
 		print("FAHRZEUG ",k," ",mesh.get_aabb()," ",count)
 		model.free()
+		if FileAccess.file_exists(src.path_join("Park%d.glb"%k)) and !parked(k,info,driver,dest):
+			quit(1)
+			return
 	quit()
+
+# Same car with a front door that opens, for the parking bays.
+func parked(k,info,driver,dest):
+	var extra=JSON.parse_string(FileAccess.get_file_as_string(src.path_join("Park%d.json"%k)))
+	var model=Node3D.new()
+	model.name="Parkwagen%d"%k
+	part(model,"Karosserie",bake(load_mesh("Park%d"%k),[info.paint,info.two]))
+	for i in 2: part(model,"Axle%d"%i,bake(load_mesh("Fahrzeug%d_Achse%d"%[k,i]),[]),Vector3((i*2-1)*info.axle*.001,.35,0))
+	var seat=Vector3(info.seat[0],info.seat[1],info.seat[2])*.001
+	var man=part(model,"Fahrer",driver,seat)
+	man.position.y+=minf(0.,info.roof*.001-seat.y-.59)
+	man.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part(model,"Tuer",bake(load_mesh("Park%d_Tuer"%k),[info.paint,info.two]),Vector3(extra.hinge[0],0,extra.hinge[2])*.001)
+	# Passenger seat, read by the arrival animation.
+	model.set_meta("sitz",Vector3(extra.seat[0],extra.seat[1],extra.seat[2])*.001)
+	model.set_meta("boden",extra.floor*.001)
+	var scene=PackedScene.new()
+	var result=scene.pack(model)==OK and ResourceSaver.save(scene,dest+"park%d.scn"%k,ResourceSaver.FLAG_COMPRESS)==OK
+	print("PARKWAGEN ",k," ",model.get_meta("sitz")," Tür ",model.get_node("Tuer").position," ",model.get_node("Tuer").get_aabb())
+	model.free()
+	return result

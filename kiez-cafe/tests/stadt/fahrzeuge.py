@@ -1,9 +1,12 @@
 """Eight street vehicles and a driver, Blender 4.3, millimetres.
 +x is forward, y up, z to the right. Wheels have radius 350 and turn around z.
+Parked cars get a separate front door on the kerb side: ParkN and ParkN_Tuer.
 Run: KIEZ_OUT=/tmp/barista python fahrzeuge.py [numbers], then fahrzeuge_import.gd."""
 import sys, os, json
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","produkte"))
 from formen import *
+import bmesh
+from mathutils import Matrix
 dark,rubber,trim,chrome,cream="20282b","15191b","2b3236","c6d1d1","f3e6c8"
 lamp,red,amber,glasst="ffd890","c4302b","e8923a","cbe6ed"
 
@@ -83,7 +86,113 @@ def patch(points,c,r=4,n=6):
             if j: k=j*n+i; l=j*n+(i+1)%n; faces.append((k-n,l-n,l,k))
     if faces: build(verts,faces,[0]*len(faces),[c])
 
-def car(k):
+PARKED=(1,2,3,5)
+def join():
+    """Everything built so far as one mesh with outward normals."""
+    b.ops.object.select_all(action="SELECT")
+    b.context.view_layer.objects.active=b.context.selected_objects[0]
+    b.ops.object.convert(target="MESH"); b.ops.object.join()
+    o=b.context.object; b.ops.object.origin_set(type="ORIGIN_CURSOR"); b.ops.object.transform_apply(location=False,rotation=True,scale=True)
+    b.ops.object.mode_set(mode='EDIT'); b.ops.mesh.select_all(action='SELECT'); b.ops.mesh.remove_doubles(threshold=.000001); b.ops.mesh.normals_make_consistent(inside=False); b.ops.object.mode_set(mode='OBJECT')
+    return o
+def face_to(o,towards):
+    """Open sheets keep the side that looks along the given direction."""
+    n=v(*towards)
+    for p in o.data.polygons:
+        if p.normal.dot(n)<0: p.flip()
+    o.data.update()
+def sheet(rows,c,towards):
+    w=len(rows[0]); verts=[p for row in rows for p in row]
+    o=build(verts,[(j*w+i,j*w+i+1,(j+1)*w+i+1,(j+1)*w+i) for j in range(len(rows)-1) for i in range(w-1)],[0]*((len(rows)-1)*(w-1)),[c]); face_to(o,towards)
+def export(o,others,name,shift=(0,0,0)):
+    b.ops.object.select_all(action='DESELECT')
+    for x in others: x.select_set(True)
+    o.select_set(True); b.context.view_layer.objects.active=o
+    if others: b.ops.object.convert(target="MESH"); b.ops.object.join()
+    b.ops.object.origin_set(type="ORIGIN_CURSOR"); b.ops.object.transform_apply(location=False,rotation=True,scale=True)
+    o.data.transform(Matrix.Translation(-v(*shift)))
+    b.ops.object.mode_set(mode='EDIT'); b.ops.mesh.select_all(action='SELECT'); b.ops.uv.cube_project(cube_size=1); b.ops.object.mode_set(mode='OBJECT')
+    b.ops.export_scene.gltf(filepath=out+'/'+name+'.glb',export_format='GLB',export_yup=True,use_selection=True)
+    b.ops.object.delete()
+def front_door(k,q,xa,xb,y0,deck,side,cabin,sx,yb,wt):
+    """Cuts the front door on the kerb side out of the finished car and builds
+    footwell, seat cushion, jambs and the inside of the door behind it."""
+    fb,rb,ft,rt,yr,wb,_=q["cab"]; W=q["W"]; low=y0+72; ta=(fb-xa)/(fb-rb); tb=(fb-xb)/(fb-rb); top=.945
+    base=deck((xa+xb)/2)-6; high=lerp(base,yr,top)
+    line=lambda t,h: cabin("s",t,1,h)
+    def edge(t,y):
+        h=min(1,max(0,(y-base)/(yr-base))); return line(t,h)[0]
+    o=join(); bm=bmesh.new(); bm.from_mesh(o.data)
+    pos=lambda f: (lambda c:(c.x*1000,c.z*1000,-c.y*1000))(f.calc_center_median())
+    mirror=lambda x,y,z: y>deck(x)+10 and z>wb+12
+    def cut(p,n,test):
+        fs=[f for f in bm.faces if (lambda c: c[2]>-1 and not mirror(*c) and test(*c))(pos(f))]
+        geom=list({x for f in fs for x in (f,*f.edges,*f.verts)})
+        if geom: bmesh.ops.bisect_plane(bm,geom=geom,dist=.00001,plane_co=v(*p),plane_no=n)
+    below=lambda x,y,z: y<deck(x)+60
+    above=lambda x,y,z: y>deck(x)-60
+    cut((xa,0,0),v(1000,0,0),below); cut((xb,0,0),v(1000,0,0),below); cut((0,low,0),v(0,1000,0),below)
+    for t in (ta,tb):
+        p0,p1=line(t,.02),line(t,top); cut(p0,v(p1[1]-p0[1],-(p1[0]-p0[0]),0),above)
+    cut((0,high,0),v(0,1000,0),above)
+    paint={m_.name for m_ in o.data.materials if m_.name in (q["p"],q.get("two"),rubber)}
+    slots={i for i,m_ in enumerate(o.data.materials) if m_.name in paint}
+    flat=lambda f,c: f.material_index in slots and abs(f.normal.z)>.8 and abs(c[1]-deck(c[0]))<48
+    def deckface(f):
+        c=pos(f); return flat(f,c) and xb<c[0]<xa and c[2]<side(c[0],deck(c[0]))-4 and c[2]>-W
+    fs=[f for f in bm.faces if deckface(f)]
+    bmesh.ops.bisect_plane(bm,geom=list({x for f in fs for x in (f,*f.edges,*f.verts)}),dist=.00001,plane_co=v(0,0,20),plane_no=v(0,0,1000))
+    bmesh.ops.delete(bm,geom=[f for f in bm.faces if deckface(f) and pos(f)[2]>20],context='FACES')
+    door=[]
+    for f in bm.faces:
+        x,y,z=pos(f)
+        if z<100: continue
+        if mirror(x,y,z): door.append(f); continue
+        if y<low or y>high: continue
+        if y<=deck(x)-2:
+            if xb<x<xa and z>side(x,y)-40: door.append(f)
+        elif edge(tb,y)<x<edge(ta,y):
+            h=min(1,(y-base)/(yr-base)); 
+            if z>lerp(wb,wt,max(0,h)**1.25)-46: door.append(f)
+    keep=set(door)
+    bm.faces.ensure_lookup_table(); marks={f.index for f in door}
+    bm.faces.index_update(); marks={f.index for f in door}
+    bm.to_mesh(o.data); bm.free()
+    b.ops.object.select_all(action='DESELECT'); o.select_set(True); b.context.view_layer.objects.active=o
+    b.ops.object.mode_set(mode='EDIT'); b.ops.mesh.select_all(action='DESELECT'); b.ops.object.mode_set(mode='OBJECT')
+    for p in o.data.polygons: p.select=p.index in marks
+    b.ops.object.mode_set(mode='EDIT'); b.ops.mesh.separate(type='SELECTED'); b.ops.object.mode_set(mode='OBJECT')
+    leaf=[x for x in b.context.scene.objects if x is not o][0]
+    # Inside of the door: lining, rim, armrest, pocket and handle.
+    known=lambda: set(b.context.scene.objects)
+    was=known(); tone="b98d5e" if q.get("old") else "59646a"; carpet="24292b"
+    ys=[lerp(low+4,deck((xa+xb)/2)-8,i/10) for i in range(11)]; xs=[lerp(xa-5,xb+5,i/8) for i in range(9)]
+    skin=lambda x,y,d: (x,y,side(x,min(y,deck(x)-4))-d)
+    sheet([[skin(x,y,40) for x in xs] for y in ys],tone,(0,0,-1))
+    for x,s in ((xs[0],1),(xs[-1],-1)): sheet([[skin(x,y,40),skin(x,y,2)] for y in ys],rubber,(s,0,0))
+    for y,s in ((ys[0],-1),(ys[-1],1)): sheet([[skin(x,y,40),skin(x,y,2)] for x in xs],rubber,(0,s,0))
+    mid=(xa+xb)/2; ym=lerp(low,deck(mid),.66); zi=side(mid,ym)-40
+    box(mid-60,ym,zi-30,420,44,66,trim,14); box(mid+210,ym+88,zi-10,120,26,26,chrome,8)
+    box(mid+40,low+110,zi-18,(xa-xb)*.62,120,40,trim,12)
+    rod((xa-190,ym+30,zi+2),(xa-190,ym+30,zi-34),22,chrome,14); rod((xa-190,ym+30,zi-30),(xa-250,ym+4,zi-34),9,chrome,8)
+    hinge=(xa,0,side(xa,lerp(low,deck(xa),.5))-6)
+    export(leaf,known()-was,"Park%d_Tuer"%k,hinge)
+    # Footwell and jambs.
+    was=known(); fl=low-3
+    sheet([[(x,fl,z) for x in xs] for z in (18,W*.4,side(mid,low)-3)],carpet,(0,1,0))
+    ys=[lerp(fl,deck(mid)+6,i/10) for i in range(11)]
+    sheet([[(x,y,18) for x in (xa,xb)] for y in ys],carpet,(0,0,1))
+    for x,s in ((xa,-1),(xb,1)): sheet([[(x+(-3 if s<0 else 3)*0,y,18),(x,y,side(x,min(y,deck(x)-4))-3)] for y in ys],trim if s<0 else tone,(s,0,0))
+    seat="a8794f" if q.get("old") else "4a545b"; zs=wt*.56
+    front=sx+430; back=max(sx-60,xb-0) if sx-60<xb else sx-60
+    box((front+back)/2,low+135,zs,front-back,160,wt*.70,seat,34); box((front+back)/2-20,low+30,zs,front-back-90,60,wt*.6,rubber,6)
+    if sx-60>xb: box(sx-60,(yb+low)/2+30,zs,120,yb-low-20,wt*.72,seat,30)
+    box(xa-150,low+40,W*.45,190,14,W*.42,rubber,4)
+    for i in range(5): box(xa-220+i*35,low+49,W*.45,10,6,W*.38,"3a4144",2)
+    export(o,known()-was,"Park%d"%k)
+    json.dump({"hinge":hinge,"seat":[sx+120,low+215,zs],"floor":low},open(out+"/Park%d.json"%k,"w"))
+
+def car(k,park=False):
     q=CARS[k]; L=q["L"]/2; W=q["W"]; y0=q["y0"]; ax=q["ax"]; old=q.get("old")
     xs=[-L+q["L"]*i/200 for i in range(201)]
     # Gently blurred deck line, so hood and boot flow into each other.
@@ -311,6 +420,7 @@ def car(k):
             text("KIEZKURIER",(mx0-s*790,y-60,wall(y)),290,"2c5b50",0,s); b.context.view_layer.objects.active.rotation_euler.x=m.pi/2-tilt
             for e,c3 in((-170,"d8aa62"),(230,"2c5b50")): patch([(mx0-800,y+e,wall(y+e)),(mx0+800,y+e,wall(y+e))],c3,9)
         for z in(0,): box(rb-14,(yb+yr)/2,z,10,yr-yb-160,8,rubber,1)
+    if park: return front_door(k,q,doors[0],doors[1],y0,deck,side,point,sx,yb,wt)
     save("Fahrzeug%d"%k)
     for e in(-1,1):
         for s in(-1,1): wheel_z(0,0,s*(W-118),s,old)
@@ -346,5 +456,7 @@ def driver():
     save("Fahrer")
 
 jobs=[int(x) for x in sys.argv[1:]] or list(range(8))
-for k in jobs: car(k)
+for k in jobs:
+    car(k)
+    if k in PARKED: car(k,True)
 if 0 in jobs: driver()
