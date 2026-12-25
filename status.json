@@ -24,6 +24,104 @@
  ],
  "runs": [
   {
+   "id": 51821778695,
+   "run_number": 1216,
+   "head_branch": "team/stadt",
+   "head_sha": "daf947e8ce817b006bc5218ce05320143fb5b8e4",
+   "display_title": "Osttor, Hochbahn, neue Schaufenster, Depotgasse und Abendlicht",
+   "created_at": "2026-12-25T17:26:53Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51821772996,
+   "run_number": 1215,
+   "head_branch": "team/laden",
+   "head_sha": "b664969e6d517bfbacf695710d3bdcaf3db8f6f1",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T17:26:50Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51821772952,
+   "run_number": 1214,
+   "head_branch": "team/kern",
+   "head_sha": "a391e0cdafe4fbe325192c6af9548563ae2813aa",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T17:26:50Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51821772684,
+   "run_number": 1213,
+   "head_branch": "team/npc",
+   "head_sha": "86fa02d5668419c47104db0cfb1cba32a5c4201e",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T17:26:50Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51821767786,
+   "run_number": 1212,
+   "head_branch": "team/kern",
+   "head_sha": "a391e0cdafe4fbe325192c6af9548563ae2813aa",
+   "display_title": "Backstein und Putz statt Holzmaserung an Häusern, leichtere Kleinteile",
+   "created_at": "2026-12-25T17:26:47Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51821767715,
+   "run_number": 1211,
+   "head_branch": "team/npc",
+   "head_sha": "86fa02d5668419c47104db0cfb1cba32a5c4201e",
+   "display_title": "Passanten gehen bis zum Tor und unter die Hochbahn",
+   "created_at": "2026-12-25T17:26:47Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51821767442,
+   "run_number": 1210,
+   "head_branch": "team/laden",
+   "head_sha": "b664969e6d517bfbacf695710d3bdcaf3db8f6f1",
+   "display_title": "Schatten mit zwei Stufen und ohne Ringe auf dem Asphalt",
+   "created_at": "2026-12-25T17:26:47Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51814058498,
    "run_number": 1209,
    "head_branch": "team/kern",
@@ -444,175 +542,7 @@
     "expires_at": "2027-01-24T15:59:27Z",
     "created_at": "2026-12-25T15:59:32Z"
    }
-  },
-  {
-   "id": 51810178332,
-   "run_number": 1192,
-   "head_branch": "team/laden",
-   "head_sha": "724a00e578a1045a7f64b3e784cd78f338d4483e",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T15:52:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.787",
-   "combined": true,
-   "file": {
-    "id": 17857264517,
-    "size_in_bytes": 113106434,
-    "expires_at": "2027-01-24T15:54:07Z",
-    "created_at": "2026-12-25T15:54:14Z"
-   }
-  },
-  {
-   "id": 51810178332,
-   "run_number": 1192,
-   "head_branch": "team/laden",
-   "head_sha": "724a00e578a1045a7f64b3e784cd78f338d4483e",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T15:52:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.787",
-   "combined": false,
-   "file": {
-    "id": 17857433979,
-    "size_in_bytes": 104859964,
-    "expires_at": "2027-01-24T15:53:29Z",
-    "created_at": "2026-12-25T15:53:33Z"
-   }
-  },
-  {
-   "id": 51810177656,
-   "run_number": 1191,
-   "head_branch": "team/npc",
-   "head_sha": "b8842ab0a9b12ecaa2f77bb825bf224810ed2e0b",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T15:52:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.786",
-   "combined": true,
-   "file": {
-    "id": 17856924516,
-    "size_in_bytes": 113106455,
-    "expires_at": "2027-01-24T15:53:58Z",
-    "created_at": "2026-12-25T15:54:04Z"
-   }
-  },
-  {
-   "id": 51810177656,
-   "run_number": 1191,
-   "head_branch": "team/npc",
-   "head_sha": "b8842ab0a9b12ecaa2f77bb825bf224810ed2e0b",
-   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
-   "created_at": "2026-12-25T15:52:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.786",
-   "combined": false,
-   "file": {
-    "id": 17858006546,
-    "size_in_bytes": 105304941,
-    "expires_at": "2027-01-24T15:53:43Z",
-    "created_at": "2026-12-25T15:53:50Z"
-   }
-  },
-  {
-   "id": 51810176801,
-   "run_number": 1190,
-   "head_branch": "team/kern",
-   "head_sha": "a37902e4ebd16c921fdfa4ff908bb280b4a6722e",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T15:52:48Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51810172064,
-   "run_number": 1189,
-   "head_branch": "team/laden",
-   "head_sha": "724a00e578a1045a7f64b3e784cd78f338d4483e",
-   "display_title": "Untere Vitrinenreihe zeigt echte Ware",
-   "created_at": "2026-12-25T15:52:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.784",
-   "combined": true,
-   "file": {
-    "id": 17857587699,
-    "size_in_bytes": 113106457,
-    "expires_at": "2027-01-24T15:54:03Z",
-    "created_at": "2026-12-25T15:54:08Z"
-   }
-  },
-  {
-   "id": 51810171446,
-   "run_number": 1188,
-   "head_branch": "team/npc",
-   "head_sha": "b8842ab0a9b12ecaa2f77bb825bf224810ed2e0b",
-   "display_title": "Jule beugt sich zum Tisch und wischt mit Tuch",
-   "created_at": "2026-12-25T15:52:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.783",
-   "combined": true,
-   "file": {
-    "id": 17857418965,
-    "size_in_bytes": 113106457,
-    "expires_at": "2027-01-24T15:54:07Z",
-    "created_at": "2026-12-25T15:54:14Z"
-   }
-  },
-  {
-   "id": 51810171228,
-   "run_number": 1187,
-   "head_branch": "team/kern",
-   "head_sha": "a37902e4ebd16c921fdfa4ff908bb280b4a6722e",
-   "display_title": "Hinweise an den Stationen nennen die Aktion oder den Grund",
-   "created_at": "2026-12-25T15:52:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.782",
-   "combined": true,
-   "file": {
-    "id": 17858173033,
-    "size_in_bytes": 113106454,
-    "expires_at": "2027-01-24T15:54:10Z",
-    "created_at": "2026-12-25T15:54:17Z"
-   }
   }
  ],
- "at": 1798217007217
+ "at": 1798219621638
 }
