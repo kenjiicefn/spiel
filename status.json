@@ -33,12 +33,42 @@
    "head_sha": "a314a34f7bd2dfd723ce8652323e99ab9bee10df",
    "display_title": "Merge pull request #305 from kenjiicefn/team/interface",
    "created_at": "2026-12-25T22:46:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.912",
+   "combined": true,
+   "file": {
+    "id": 17877217153,
+    "size_in_bytes": 154662834,
+    "expires_at": "2027-01-24T22:47:37Z",
+    "created_at": "2026-12-25T22:47:43Z"
+   }
+  },
+  {
+   "id": 51859555694,
+   "run_number": 1317,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a314a34f7bd2dfd723ce8652323e99ab9bee10df",
+   "display_title": "Merge pull request #305 from kenjiicefn/team/interface",
+   "created_at": "2026-12-25T22:46:24Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.912",
+   "combined": false,
+   "file": {
+    "id": 17876274193,
+    "size_in_bytes": 154347073,
+    "expires_at": "2027-01-24T22:47:30Z",
+    "created_at": "2026-12-25T22:47:36Z"
+   }
   },
   {
    "id": 51859483528,
@@ -629,29 +659,7 @@
     "expires_at": "2027-01-24T22:29:00Z",
     "created_at": "2026-12-25T22:29:07Z"
    }
-  },
-  {
-   "id": 51857390167,
-   "run_number": 1296,
-   "head_branch": "team/produkte",
-   "head_sha": "b1b9c48be9165f6df61135d6277305fa179b6f49",
-   "display_title": "Scanner zeigt, ob ein Küchengerät passt",
-   "created_at": "2026-12-25T22:27:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.891",
-   "combined": true,
-   "file": {
-    "id": 17875568700,
-    "size_in_bytes": 154347518,
-    "expires_at": "2027-01-24T22:29:04Z",
-    "created_at": "2026-12-25T22:29:11Z"
-   }
   }
  ],
- "at": 1798238848233
+ "at": 1798238878327
 }
