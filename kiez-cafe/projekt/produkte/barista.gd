@@ -1,4 +1,5 @@
 extends RefCounted
+const Modell=preload("res://produkte/modell.gd")
 
 var root
 var cache={}
@@ -23,6 +24,8 @@ func part(mesh,p,c,metal=0.,rot=Vector3.ZERO):
 	root.add_child(node)
 	return node
 
+# turn and casing build shapes in code. Nothing in the current areas calls them,
+# they stay until every area branch with older callers is merged.
 # Profiles in millimetres, revolved around the vertical axis.
 func turn(p,profile,c,metal=0.,rot=Vector3.ZERO):
 	var id=str(profile)
@@ -50,15 +53,13 @@ func cup(p,full=false,milk=false):
 	mount(preload("res://produkte/bar/Porzellan.scn"),p)
 	# The six machine cups are filled by extraction.gd, including batch orders.
 	if full and !is_equal_approx(p.y,1.16):
-		turn(p,[[0,141],[60,141],[64,143],[64,139],[0,139]],"c68a52" if milk else "8f461b")
+		Modell.put(root,"Kaffeespiegel%d"%int(milk),p)
 		preload("res://produkte/crema.gd").make(root,milk).position=p+Vector3.UP*.1412
 
 func group(p):
 	mount(preload("res://produkte/bar/Bruehkopf.scn"),p)
 	var panel=p+Vector3(0,.205,.1525)
-	var face=QuadMesh.new()
-	face.size=Vector2.ONE*.055
-	part(face,panel+Vector3(0,0,.0122),preload("res://ware/dial.png"))
+	Modell.put(root,"Zifferblatt",panel+Vector3(0,0,.0128))
 	# Store on the counter, so separate game instances keep independent gauges.
 	var needle=mount(preload("res://produkte/bar/Zeiger.scn"),panel+Vector3(0,0,.014))
 	needle.rotation.z=2.1
