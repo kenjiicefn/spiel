@@ -33,12 +33,42 @@
    "head_sha": "696c14ffbacbbbcc8ca2b6f938e5ab52811e7701",
    "display_title": "Backwaren und Kaffeebezug aus Blender",
    "created_at": "2026-12-25T19:49:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.849",
+   "combined": true,
+   "file": {
+    "id": 17869487227,
+    "size_in_bytes": 148067986,
+    "expires_at": "2027-01-24T19:50:57Z",
+    "created_at": "2026-12-25T19:51:05Z"
+   }
+  },
+  {
+   "id": 51839006170,
+   "run_number": 1254,
+   "head_branch": "team/produkte",
+   "head_sha": "696c14ffbacbbbcc8ca2b6f938e5ab52811e7701",
+   "display_title": "Backwaren und Kaffeebezug aus Blender",
+   "created_at": "2026-12-25T19:49:38Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.849",
+   "combined": false,
+   "file": {
+    "id": 17869061809,
+    "size_in_bytes": 105025891,
+    "expires_at": "2027-01-24T19:50:24Z",
+    "created_at": "2026-12-25T19:50:29Z"
+   }
   },
   {
    "id": 51839002309,
@@ -47,12 +77,42 @@
    "head_sha": "d96d05db33fb248d660edf5bd854b200917b6516",
    "display_title": "Stadt, Markt und Läden vollständig aus Blender",
    "created_at": "2026-12-25T19:49:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.848",
+   "combined": true,
+   "file": {
+    "id": 17868914851,
+    "size_in_bytes": 148067992,
+    "expires_at": "2027-01-24T19:50:51Z",
+    "created_at": "2026-12-25T19:50:57Z"
+   }
+  },
+  {
+   "id": 51839002309,
+   "run_number": 1253,
+   "head_branch": "team/stadt",
+   "head_sha": "d96d05db33fb248d660edf5bd854b200917b6516",
+   "display_title": "Stadt, Markt und Läden vollständig aus Blender",
+   "created_at": "2026-12-25T19:49:35Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.848",
+   "combined": false,
+   "file": {
+    "id": 17869670241,
+    "size_in_bytes": 138645209,
+    "expires_at": "2027-01-24T19:50:34Z",
+    "created_at": "2026-12-25T19:50:41Z"
+   }
   },
   {
    "id": 51838786790,
@@ -785,29 +845,7 @@
     "expires_at": "2027-01-24T19:28:39Z",
     "created_at": "2026-12-25T19:28:44Z"
    }
-  },
-  {
-   "id": 51836424282,
-   "run_number": 1227,
-   "head_branch": "team/laden",
-   "head_sha": "00adc694a554dc42e9a57d4e54bf6f75b4d126a3",
-   "display_title": "Modellimport für alle Bereiche",
-   "created_at": "2026-12-25T19:27:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.822",
-   "combined": true,
-   "file": {
-    "id": 17868840391,
-    "size_in_bytes": 145701053,
-    "expires_at": "2027-01-24T19:28:59Z",
-    "created_at": "2026-12-25T19:29:06Z"
-   }
   }
  ],
- "at": 1798228190642
+ "at": 1798228275326
 }
