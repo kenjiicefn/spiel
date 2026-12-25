@@ -61,12 +61,20 @@
    "head_sha": "53ae4ca5afab4a6f111e844be8e041f1dc585bd7",
    "display_title": "Test: volles Café",
    "created_at": "2026-12-25T22:51:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.918",
+   "combined": true,
+   "file": {
+    "id": 17877138853,
+    "size_in_bytes": 154662842,
+    "expires_at": "2027-01-24T22:52:51Z",
+    "created_at": "2026-12-25T22:52:58Z"
+   }
   },
   {
    "id": 51860122238,
@@ -653,5 +661,5 @@
    "common": true
   }
  ],
- "at": 1798239172912
+ "at": 1798239193796
 }
