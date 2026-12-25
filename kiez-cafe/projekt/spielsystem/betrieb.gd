@@ -145,6 +145,7 @@ func brew(s, i, automatic=false):
 			return "Perfekte Extraktion   ·   +2 € beim Verkauf"
 		return "Standardextraktion   ·   Die Maschine läuft weiter"
 	if i<2 and s.on_tray[i]: return "Erst die fertigen Tassen abstellen"
+	if M.Events.power_cut(s): return "Stromausfall bis 14:30 Uhr"
 	var j = missing(s, i)
 	if j >= 0: return ING[j] + " fehlt   ·   Einkauf im Cafébüro"
 	var unit=M.device(i)
@@ -516,6 +517,7 @@ func action(s, i, actor = 1):
 	if i == 5: return request(s, 0)
 	if i == 11:
 		var losses=0
+		var news=""
 		if s.minute>=1200.:
 			Service.expire(s,true)
 			losses=Sides.overnight(s)
@@ -523,6 +525,7 @@ func action(s, i, actor = 1):
 			District.activate(game.get_ref(),s)
 			s.weather=posmod(s.day*7+M.season(s),3)
 			M.rest(s)
+			news=M.Events.morning(s)
 			s.team_energy=100
 			for k in 4:
 				if s.roster[k]==3: s.roster[k]=0
@@ -533,6 +536,7 @@ func action(s, i, actor = 1):
 		s.waiting=0.
 		s.open = !s.open
 		if s.open: s.arrive=s.time+randf_range(5.,11.)
+		if news!="": return "Geöffnet · "+news if losses==0 else "%d Stück Obst verdorben · %s"%[losses,news]
 		if losses>0: return "Geöffnet · %d Stück Obst über Nacht verdorben"%losses
 		return "Geöffnet" if s.open else "Bestellannahme pausiert"
 	if i == 12 or i in [14, 15, 16]: return game.get_ref().trade(i)
@@ -632,7 +636,9 @@ func advance(s, dt):
 	if s.minute<1200.:
 		s.minute=minf(1200.,s.minute+dt)
 		if s.minute>=1110. and s.minute-dt<1110.: s.evening=true
+		M.Events.step(g,s)
 		if s.minute>=1200.:
+			M.Events.close(g,s)
 			s.open=false
 			Service.close(s)
 			g.menu("abschluss")

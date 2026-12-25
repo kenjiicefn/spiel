@@ -1,0 +1,82 @@
+extends SceneTree
+# Every event with every answer, from notice to result.
+func _initialize(): run.call_deferred()
+func run():
+	var g=load("res://game.tscn").instantiate()
+	root.add_child(g)
+	g.set_process(false)
+	g.shot=true
+	g.start(false)
+	g.lesson.active=false
+	var s=g.state
+	var M=g.biz.M
+	var E=M.Events
+	assert(s.event.is_empty() and E.demand(s)==1. and E.delivery(s)==1. and E.patience(s)==1.)
+	# Nothing in the first days, then one day of notice and a pause afterwards.
+	var first=0
+	for day in range(2,12):
+		s.day=day
+		var text=E.morning(s)
+		if text!="" and first==0:
+			first=day
+			assert(s.event.day==day+1 and s.event_next==day+1+E.PAUSE)
+	assert(first==E.FIRST_DAY-1)
+	for id in E.LIST.size():
+		assert(E.LIST[id][4].size()==3 and E.LIST[id][4][2][1]==0)
+		for k in 4:
+			s.day=20
+			s.minute=481.
+			s.money=500
+			s.buzz=[0,1.]
+			s.device_wear.fill(10)
+			s.crumbs.clear()
+			for j in s.tables.size(): s.tables[j]=-1.
+			s.stock.fill(0)
+			s.stock[2]=12
+			s.pantry=[4,4,4,4]
+			M.balance_stock(s)
+			E.announce(s,id,20)
+			assert(g.biz.action(s,E.ORDER,2)=="Nur die Caféleitung")
+			if k<3:
+				g.biz.action(s,E.ORDER+k,1)
+				assert(s.event.choice==k)
+				assert(g.biz.action(s,E.ORDER+k,1)=="Bereits entschieden")
+			var paid=500-s.money
+			assert(paid==(0 if k==3 else (6 if id==E.DELAY and k==1 else E.LIST[id][4][k][1])))
+			var logs=s.event_log.duplicate(true)
+			s.minute=E.LIST[id][1]+1.
+			E.step(g,s)
+			if id==E.POWER:
+				assert(E.power_cut(s)==(k!=0))
+				assert((g.biz.brew(s,0)=="Stromausfall bis 14:30 Uhr")==(k!=0))
+				assert(E.patience(s)==(1.5 if k==1 else 1.))
+				s.jobs.fill(0.)
+			if id==E.FAIR: assert(E.demand(s)<.8)
+			if id==E.DELAY: assert(E.delivery(s)==(1. if k==0 else 3.))
+			s.minute=E.LIST[id][2]+1.
+			E.step(g,s)
+			assert(s.event.stage==2 and s.event_log!=logs and s.event_log.size()<=5)
+			assert(!E.power_cut(s) and E.delivery(s)==1. and E.patience(s)==1.)
+			if id==E.WEDDING:
+				assert(s.money==500+[130,52,0,0][k] and s.stock[2]==12-[8,4,0,0][k])
+			if id==E.FAIR and k==0: assert(s.stock[2]<=3 and s.money>=500-40+81)
+			if id==E.DEFECT: assert(s.device_wear[0]==[0,60,100,100][k])
+			if id==E.CHECK: assert(s.money==500-paid and s.buzz[0]==22)
+	# A dirty café fails, an empty shelf breaks the wedding contract.
+	E.announce(s,E.CHECK,20)
+	s.money=100
+	s.minute=700.
+	for i in 5: s.crumbs.append(Vector2(i,2))
+	E.step(g,s)
+	assert(s.money==55)
+	E.announce(s,E.WEDDING,20)
+	E.choose(g,s,0,1)
+	s.stock.fill(0)
+	E.close(g,s)
+	assert(s.money==25 and s.event.stage==2)
+	s.day=21
+	s.event_next=30
+	E.morning(s)
+	assert(s.event.is_empty())
+	print("EREIGNISSE OK")
+	quit()
