@@ -33,12 +33,20 @@
    "head_sha": "38003df97bbcbd5bf1127d342ca56a510622b246",
    "display_title": "Ladenräume hinter Schaufenstern, Filiale, Kiezkurier, helle Depotgass…",
    "created_at": "2026-12-25T21:23:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.876",
+   "combined": true,
+   "file": {
+    "id": 17873650968,
+    "size_in_bytes": 154341208,
+    "expires_at": "2027-01-24T21:24:33Z",
+    "created_at": "2026-12-25T21:24:41Z"
+   }
   },
   {
    "id": 51849977083,
@@ -47,12 +55,20 @@
    "head_sha": "cf39fd1723f0e3e18c9c10a0198f4155a1822283",
    "display_title": "Seite für Lieferwagen und Filiale, Wirkung von Möbeln vor dem Kauf",
    "created_at": "2026-12-25T21:23:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.875",
+   "combined": true,
+   "file": {
+    "id": 17873562922,
+    "size_in_bytes": 154341211,
+    "expires_at": "2027-01-24T21:24:26Z",
+    "created_at": "2026-12-25T21:24:34Z"
+   }
   },
   {
    "id": 51849959689,
@@ -83,12 +99,20 @@
    "head_sha": "44c8de93c551d39ba52200fbd31fc2be2280f89d",
    "display_title": "Gäste drehen auf dem Heimweg um statt zu springen, strengerer Anreise…",
    "created_at": "2026-12-25T21:22:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.873",
+   "combined": true,
+   "file": {
+    "id": 17873287121,
+    "size_in_bytes": 154341193,
+    "expires_at": "2027-01-24T21:24:32Z",
+    "created_at": "2026-12-25T21:24:40Z"
+   }
   },
   {
    "id": 51849946698,
@@ -575,73 +599,7 @@
     "expires_at": "2027-01-24T19:57:56Z",
     "created_at": "2026-12-25T19:58:02Z"
    }
-  },
-  {
-   "id": 51839859893,
-   "run_number": 1258,
-   "head_branch": "team/spielsystem",
-   "head_sha": "03318680adaa4aff8f0259fbd231837628c2ca35",
-   "display_title": "Merge branch 'cafe-weiterentwicklung' into team/spielsystem",
-   "created_at": "2026-12-25T19:57:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.853",
-   "combined": true,
-   "file": {
-    "id": 17868449488,
-    "size_in_bytes": 148068063,
-    "expires_at": "2027-01-24T19:58:16Z",
-    "created_at": "2026-12-25T19:58:24Z"
-   }
-  },
-  {
-   "id": 51839851505,
-   "run_number": 1257,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d00e82d21fa1ba883c94ebf0a32e25087145a130",
-   "display_title": "Merge pull request #282 from kenjiicefn/team/kern",
-   "created_at": "2026-12-25T19:56:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.852",
-   "combined": true,
-   "file": {
-    "id": 17870175035,
-    "size_in_bytes": 148068065,
-    "expires_at": "2027-01-24T19:58:07Z",
-    "created_at": "2026-12-25T19:58:14Z"
-   }
-  },
-  {
-   "id": 51839851505,
-   "run_number": 1257,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d00e82d21fa1ba883c94ebf0a32e25087145a130",
-   "display_title": "Merge pull request #282 from kenjiicefn/team/kern",
-   "created_at": "2026-12-25T19:56:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.852",
-   "combined": false,
-   "file": {
-    "id": 17870280068,
-    "size_in_bytes": 104723890,
-    "expires_at": "2027-01-24T19:57:55Z",
-    "created_at": "2026-12-25T19:58:00Z"
-   }
   }
  ],
- "at": 1798233877866
+ "at": 1798233893113
 }
