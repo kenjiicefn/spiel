@@ -30,12 +30,42 @@
    "head_sha": "274917b55bcb525f7b9d9c1b1630c79ff3172ba6",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T15:25:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.765",
+   "combined": true,
+   "file": {
+    "id": 17857271226,
+    "size_in_bytes": 112794852,
+    "expires_at": "2027-01-24T15:27:17Z",
+    "created_at": "2026-12-25T15:27:24Z"
+   }
+  },
+  {
+   "id": 51806859452,
+   "run_number": 1170,
+   "head_branch": "team/interface",
+   "head_sha": "274917b55bcb525f7b9d9c1b1630c79ff3172ba6",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T15:25:52Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.765",
+   "combined": false,
+   "file": {
+    "id": 17856212919,
+    "size_in_bytes": 104439553,
+    "expires_at": "2027-01-24T15:26:33Z",
+    "created_at": "2026-12-25T15:26:38Z"
+   }
   },
   {
    "id": 51806857341,
@@ -58,12 +88,20 @@
    "head_sha": "832466d0aeef5b3ed2a1472712f9e41d45a7dfc2",
    "display_title": "Fünf weitere Ereignisse, Wochensteuer, Versicherung und Erfolge",
    "created_at": "2026-12-25T15:25:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.763",
+   "combined": true,
+   "file": {
+    "id": 17857150948,
+    "size_in_bytes": 112794855,
+    "expires_at": "2027-01-24T15:27:13Z",
+    "created_at": "2026-12-25T15:27:20Z"
+   }
   },
   {
    "id": 51806851664,
@@ -648,51 +686,7 @@
     "expires_at": "2027-01-24T15:14:51Z",
     "created_at": "2026-12-25T15:14:56Z"
    }
-  },
-  {
-   "id": 51805275887,
-   "run_number": 1146,
-   "head_branch": "team/npc",
-   "head_sha": "5b8046e3762c5e4e18bc12de07e1011803c4a63e",
-   "display_title": "Hinsetzen und Aufstehen mit echten Gelenken, Schirme bei Regen",
-   "created_at": "2026-12-25T15:13:18Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.741",
-   "combined": true,
-   "file": {
-    "id": 17856575680,
-    "size_in_bytes": 112762095,
-    "expires_at": "2027-01-24T15:14:26Z",
-    "created_at": "2026-12-25T15:14:31Z"
-   }
-  },
-  {
-   "id": 51805274259,
-   "run_number": 1145,
-   "head_branch": "team/kern",
-   "head_sha": "9bf610ad3f58f49fcb1e4235c41d036c304d5eaf",
-   "display_title": "Nasse Straßen mit Pfützen, Regenklang, Mitspieler setzen sich sichtbar",
-   "created_at": "2026-12-25T15:13:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.740",
-   "combined": true,
-   "file": {
-    "id": 17856153484,
-    "size_in_bytes": 112762116,
-    "expires_at": "2027-01-24T15:14:35Z",
-    "created_at": "2026-12-25T15:14:41Z"
-   }
   }
  ],
- "at": 1798212431775
+ "at": 1798212456274
 }
