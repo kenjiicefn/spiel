@@ -44,12 +44,20 @@
    "head_sha": "636d11cb6b41e9b953dd627d86c3e3494d3dd16a",
    "display_title": "Zufallstest über alle Menüseiten, toten Pausencode entfernt",
    "created_at": "2026-12-25T16:24:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.803",
+   "combined": true,
+   "file": {
+    "id": 17858309838,
+    "size_in_bytes": 115297635,
+    "expires_at": "2027-01-24T16:25:21Z",
+    "created_at": "2026-12-25T16:25:27Z"
+   }
   },
   {
    "id": 51812683548,
@@ -606,5 +614,5 @@
    }
   }
  ],
- "at": 1798215888195
+ "at": 1798215943895
 }
