@@ -30,12 +30,20 @@
    "head_sha": "d0cac8ca878263fde2fdd026076cff4028567bd3",
    "display_title": "Marktstände, Sitzgruppen und Hofrückwände, matte Baumkronen, farbige …",
    "created_at": "2026-12-25T17:41:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.812",
+   "combined": true,
+   "file": {
+    "id": 17863347949,
+    "size_in_bytes": 127983301,
+    "expires_at": "2027-01-24T17:43:19Z",
+    "created_at": "2026-12-25T17:43:26Z"
+   }
   },
   {
    "id": 51821778695,
@@ -650,5 +658,5 @@
    }
   }
  ],
- "at": 1798220522949
+ "at": 1798220622982
 }
