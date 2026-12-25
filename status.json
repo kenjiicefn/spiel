@@ -33,12 +33,42 @@
    "head_sha": "2244e1a7b752b620df96205d5979903e3869fd3c",
    "display_title": "Merge pull request #312 from kenjiicefn/team/npc",
    "created_at": "2026-12-25T23:14:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.931",
+   "combined": true,
+   "file": {
+    "id": 17877553845,
+    "size_in_bytes": 157109628,
+    "expires_at": "2027-01-24T23:15:27Z",
+    "created_at": "2026-12-25T23:15:33Z"
+   }
+  },
+  {
+   "id": 51862687198,
+   "run_number": 1336,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2244e1a7b752b620df96205d5979903e3869fd3c",
+   "display_title": "Merge pull request #312 from kenjiicefn/team/npc",
+   "created_at": "2026-12-25T23:14:09Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.931",
+   "combined": false,
+   "file": {
+    "id": 17878805468,
+    "size_in_bytes": 157109188,
+    "expires_at": "2027-01-24T23:15:02Z",
+    "created_at": "2026-12-25T23:15:09Z"
+   }
   },
   {
    "id": 51862454946,
@@ -691,5 +721,5 @@
    "common": true
   }
  ],
- "at": 1798240470995
+ "at": 1798240549855
 }
