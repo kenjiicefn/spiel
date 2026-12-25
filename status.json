@@ -30,7 +30,7 @@
    "head_sha": "465427c65bdf210a2612c47aada15aaf690c471f",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T16:13:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -44,7 +44,7 @@
    "head_sha": "a2eb3a981fec6d3fca68b0ab40cc9d492e081bd7",
    "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
    "created_at": "2026-12-25T16:13:07Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -58,7 +58,7 @@
    "head_sha": "489fadf15e0db8ecad1682dd3d45269ec85217e0",
    "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
    "created_at": "2026-12-25T16:13:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -72,7 +72,7 @@
    "head_sha": "37fc6f416ccd3a7b94044c6d9bc47d0016aed049",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T16:13:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -100,7 +100,7 @@
    "head_sha": "056d18793d3882348262a3d81381f1a584889870",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T16:13:04Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -156,7 +156,7 @@
    "head_sha": "056d18793d3882348262a3d81381f1a584889870",
    "display_title": "Oberflächenshader mit drei Tapetenmustern",
    "created_at": "2026-12-25T16:13:01Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -214,8 +214,8 @@
    "head_sha": "b2b6b951b1f8181640beb4c2c7d602b1cd362ca0",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T16:03:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -660,5 +660,5 @@
    }
   }
  ],
- "at": 1798215194323
+ "at": 1798215210621
 }
