@@ -45,12 +45,15 @@ void fragment(){
   vec2 grout=abs(fract(p.xz)-.5);
   c*=.98+.13*tex.g-.28*smoothstep(.48,.5,max(grout.x,grout.y));
  }
+ // Department stores and market stalls are rooms, not weathered street masonry.
+ bool room=(p.z>23.1&&p.z<33.95&&(abs(p.x-11.6)<4.6||abs(p.x-36.4)<4.6))||(p.z>37.&&p.z<47.&&p.x>8.&&p.x<40.&&p.y<4.2);
  float ao=.53+.47*smoothstep(.0,.45,p.y);
+ if(room&&n.y>.65) ao=.92;
  if(p.y<.03&&p.z<6.&&p.x<12.&&p.z> -5.){
   ao=1.-.52*exp(-abs(p.z+1.)*1.85)*(1.-smoothstep(3.6,4.6,abs(p.x+.4)))-.39*exp(-abs(p.z+4.4)*2.)-.31*exp(-abs(abs(p.x)-6.)*3.);
  }
  if(brick)ao*=.79+.21*smoothstep(0.,.6,abs(p.y-2.36));
- float amount=timber?.43:(brick?.69:(p.z>6.?.39:.13));
+ float amount=timber?.43:(brick?.69:(p.z>6.&&!room?.39:.13));
  ALBEDO=unlit?vec3(0.):c*(1.+amount*height+.066*tex.b)*ao;
  ROUGHNESS=metal?.23:(timber?.43+tex.r*.29:.71+tex.g*.2);
  METALLIC=metal?.64:0.;
