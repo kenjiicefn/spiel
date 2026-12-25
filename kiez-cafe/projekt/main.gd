@@ -610,10 +610,11 @@ func wanted():
 	for item in items:
 		if state.stock[item] == 0: return item
 	return items[0]
+func dish_name(id): return biz.title(state,id) if biz.has_method("title") else FOOD[id]
 func order_name():
 	var items = basket()
-	var text = FOOD[items[0]]
-	if items.size() > 1: text += " + " + FOOD[items[1]]
+	var text = dish_name(items[0])
+	if items.size() > 1: text += " + " + dish_name(items[1])
 	return text
 func offer():
 	var amount = 2 if state.projects[1] else 0
@@ -1366,6 +1367,16 @@ func rename_shop(text):
 	message("Dein Café heißt jetzt " + clean)
 	screens.refresh()
 
+func rename_recipe(kind,text):
+	if !host:
+		if can_manage(4): request_upgrade.rpc_id(1,"recipe",kind,text.left(24))
+		return
+	if !biz.M.get_script_constant_map().has("Recipe"): return
+	biz.M.Recipe.rename(state,kind,text)
+	save()
+	message(dish_name(clampi(kind,0,1))+" steht auf der Karte")
+	screens.refresh()
+
 func checkout():
 	if host:
 		var ok=state.shipment<0
@@ -1533,7 +1544,7 @@ func place_for_peer(id,k,kind,p,turn):
 
 func role_for_order(i):
 	if i>=860 and i<1000: return 1
-	if i>=1000 and i<1030: return 4
+	if i>=1000 and i<1070: return 4
 	if i>=110 and i<158: return 8
 	if i in [18,19,20,230,231,232,233,234,404,405] or (i>=300 and i<320) or (i>=420 and i<424) or (i>=430 and i<442) or (i>=452 and i<456): return 2
 	if i in [6,7,8,9,10,460,461,462,463,464,465] or (i>=41 and i<=45) or (i>=48 and i<=77) or (i>=470 and i<482): return 4
@@ -1620,6 +1631,7 @@ func apply_upgrade(action,index,title):
 		"clean": preload("res://ausbau/reinigung.gd").buy(self)
 		"tv": preload("res://laden/speisekarte.gd").buy(self)
 		"name": rename_shop(title)
+		"recipe": rename_recipe(index,title)
 
 @rpc("any_peer","call_remote","reliable")
 func request_build(action:String,item:int,point:Vector2,turn:int,finish:int,kind:int):
