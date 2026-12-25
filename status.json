@@ -75,12 +75,42 @@
    "head_sha": "56bc1f5a05b8403916eeeffbbc9d0104d01d4cc2",
    "display_title": "Spielsystem: Lieferwagen, Filiale, Sitzkomfort",
    "created_at": "2026-12-25T21:40:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.878",
+   "combined": true,
+   "file": {
+    "id": 17874308369,
+    "size_in_bytes": 154341188,
+    "expires_at": "2027-01-24T21:41:58Z",
+    "created_at": "2026-12-25T21:42:05Z"
+   }
+  },
+  {
+   "id": 51852026791,
+   "run_number": 1283,
+   "head_branch": "team/spielsystem",
+   "head_sha": "56bc1f5a05b8403916eeeffbbc9d0104d01d4cc2",
+   "display_title": "Spielsystem: Lieferwagen, Filiale, Sitzkomfort",
+   "created_at": "2026-12-25T21:40:39Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.878",
+   "combined": false,
+   "file": {
+    "id": 17874267337,
+    "size_in_bytes": 150672098,
+    "expires_at": "2027-01-24T21:41:28Z",
+    "created_at": "2026-12-25T21:41:33Z"
+   }
   },
   {
    "id": 51852025160,
@@ -89,12 +119,42 @@
    "head_sha": "6a05abbf1d948cf613c6951e895910d4313b690f",
    "display_title": "Kern: Sichtweiten, alte Spielstände, Freigaben für Touren",
    "created_at": "2026-12-25T21:40:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.877",
+   "combined": true,
+   "file": {
+    "id": 17874780572,
+    "size_in_bytes": 154341213,
+    "expires_at": "2027-01-24T21:41:52Z",
+    "created_at": "2026-12-25T21:41:58Z"
+   }
+  },
+  {
+   "id": 51852025160,
+   "run_number": 1282,
+   "head_branch": "team/kern",
+   "head_sha": "6a05abbf1d948cf613c6951e895910d4313b690f",
+   "display_title": "Kern: Sichtweiten, alte Spielstände, Freigaben für Touren",
+   "created_at": "2026-12-25T21:40:38Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.877",
+   "combined": false,
+   "file": {
+    "id": 17873867493,
+    "size_in_bytes": 150669730,
+    "expires_at": "2027-01-24T21:41:27Z",
+    "created_at": "2026-12-25T21:41:33Z"
+   }
   },
   {
    "id": 51849987818,
@@ -583,21 +643,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51840375322,
-   "run_number": 1262,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "b47153d08f2fbcaed6f78847c59366e71421c96a",
-   "display_title": "Merge pull request #284 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-25T20:01:24Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798234864363
+ "at": 1798234936170
 }
