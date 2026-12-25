@@ -107,7 +107,7 @@ func showcase(c):
 		c.g.box(frame+Vector3(0,-.045,.014),Vector3(.288,.007,.055),"d9b685")
 		var tag=c.signpost("",x,1.289,-.65,.028)
 		tag.rotation.x=-.19
-		counter.append([p,tag,null])
+		counter.append([p,tag,null,null])
 
 func update_case(c,s,b,food):
 	var menu=[2]
@@ -127,15 +127,25 @@ func update_case(c,s,b,food):
 		var line=(b.title(s,id) if b.has_method("title") else food[id])+"   %d €"%b.income(s,id)
 		preload("res://laden/speisekarte.gd").fit(cell[1],line,.25,.032)
 		var available=preload("res://kern/ausgabe.gd").available(s,id) if s.has("hands") and s.has("counter_goods") else 0
-		if available<=int(i/menu.size()):
-			if cell[2]: cell[2].hide()
-			continue
-		if cell[2] and cell[2].get_meta("food")==id:
-			cell[2].show()
-			continue
-		if cell[2]: cell[2].queue_free()
-		cell[2]=preload("res://produkte/teller.gd").make(id)
-		cell[2].set_meta("food",id)
-		c.service_bar.add_child(cell[2])
-		cell[2].position=cell[0]
-		cell[2].rotation.y=.14*(i%3-1)
+		# Repeated tags share one stock, the lower shelf holds the second portion.
+		var repeats=ceili(float(counter.size()-i%menu.size())/menu.size()) if !offset else 1
+		var turn=int(i/menu.size()) if !offset else 0
+		present(c,cell,2,id,available>turn,cell[0],i)
+		present(c,cell,3,id,available>repeats+turn,cell[0]-Vector3(0,.24,0),i+1)
+
+# Swaps the dish in one place of the case only when it really changes.
+func present(c,cell,slot,id,shown,point,i):
+	var dish=cell[slot]
+	if !shown:
+		if dish: dish.hide()
+		return
+	if dish and dish.get_meta("food")==id:
+		dish.show()
+		return
+	if dish: dish.queue_free()
+	dish=preload("res://produkte/teller.gd").make(id)
+	dish.set_meta("food",id)
+	c.service_bar.add_child(dish)
+	dish.position=point
+	dish.rotation.y=.14*(i%3-1)
+	cell[slot]=dish

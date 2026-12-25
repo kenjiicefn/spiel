@@ -613,10 +613,6 @@ func assemble_counter():
 		if j==1:
 			display.showcase(self)
 			continue
-		for i in 7:
-			var x=-3.29+i*.298
-			pole(x,y,-1,.265,.013,C)
-			# Empty plates stay in the lower shelf until service.
 
 	g.finish()
 	g=batch
