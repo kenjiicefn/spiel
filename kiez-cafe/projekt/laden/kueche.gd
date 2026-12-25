@@ -33,10 +33,24 @@ const ROWS=[-13.96,-10.3]
 var zones=[]
 func label_zones(s):
 	if zones.is_empty() or !annex.visible: return
+	# Devices side by side form a row. The two longest rows get the signs.
+	var order=range(6).filter(func(i): return s.machines[i])
+	order.sort_custom(func(a,b): return s.sites[a].y<s.sites[b].y)
+	var rows=[]
+	for i in order:
+		if rows.is_empty() or s.sites[i].y-s.sites[rows.back().back()].y>.6: rows.append([])
+		rows.back().append(i)
+	while rows.size()>2:
+		var least=0
+		for k in rows.size():
+			if rows[k].size()<rows[least].size(): least=k
+		rows.remove_at(least)
 	for row in 2:
-		var found=[]
-		for i in 6:
-			if s.machines[i] and absf(s.sites[i].y-ROWS[row])<.6: found.append(i)
+		var found=rows[row] if row<rows.size() else []
+		if !found.is_empty():
+			var middle=Vector2.ZERO
+			for i in found: middle+=s.sites[i]/found.size()
+			zones[row][0].position=Vector3(middle.x,2.93,middle.y+1.12)
 		found.sort_custom(func(a,b): return s.sites[a].x<s.sites[b].x)
 		var names=[]
 		for i in found:
