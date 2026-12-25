@@ -35,15 +35,37 @@ static func factors(s):
 	var deco=0
 	for f in s.furniture:
 		if f>=0: deco+=1
+	var comfort=0
+	var kinds={}
 	for f in s.extra:
-		if f[1]!=null: deco+=2 if f[0] in [15,16,17] else 1
+		if f[1]==null: continue
+		if COMFORT.has(f[0]): comfort+=COMFORT[f[0]]
+		else: deco+=1
+		kinds[f[0]]=true
+	# A varied room beats many copies of the same piece.
+	deco=mini(11,deco)+mini(3,floori(kinds.size()/3.))
 	var dirty=mini(22,s.crumbs.size()*3+s.tables.filter(func(t): return t>=0 and s.time-t>=23.).size()*2)
 	return [
 		["Anfahrt",access,"Stellplätze, Fahrradbügel und Linie 14"],
-		["Einrichtung",mini(14,deco),"Sitzplätze und Deko, höchstens 14"],
+		["Einrichtung",deco,"Deko und Vielfalt, höchstens 14"],
 		["Terrasse",int(s.terrace)*4,"Plätze an der Straße"],
 		["Gästebad",5 if s.get("interior",0)&2 else 0,"Dusch-WCs"],
-		["Sauberkeit",-dirty-mini(12,4*s.get("wc_dirty",{}).size()),"Krümel, volle Tische und benutzte WCs"]]
+		["Sauberkeit",-dirty-mini(12,4*s.get("wc_dirty",{}).size()),"Krümel, volle Tische und benutzte WCs"],
+		["Sitzkomfort",mini(10,comfort),"Sessel, Sofas und Hocker, höchstens 10"]]
+
+# Upholstered pieces of the furniture range and their points.
+const COMFORT={7:2,15:3,16:4,17:1,18:1}
+
+# Points a further piece would bring, shown before buying.
+static func gain(s,kind):
+	var after=s.duplicate()
+	after.extra=s.extra.duplicate()
+	after.extra.append([kind,Vector2.ZERO,0])
+	return appeal(after)-appeal(s)
+
+static func gain_text(s,kind):
+	var points=gain(s,kind)
+	return "+%d %s"%[points,"Sitzkomfort" if COMFORT.has(kind) else "Einrichtung"] if points else "Wirkung bereits voll"
 
 static func appeal(s):
 	var points=0
@@ -176,13 +198,13 @@ static func close(s):
 		else: s.ad_repeats=mini(4,s.ad_repeats+1)
 
 # Walks from out of sight to a waiting spot beside the entrance: from the side
-# street in the east, or along the pavement from the west end. The lanes stay
+# street in the east, or along the pavement from below the railway. The lanes stay
 # clear of trees, bins and the bus shelter.
 const WALK=1.55
 const LINES=[
 	[Vector2(17.2,-9),Vector2(17.2,8.9),Vector2(16.4,9.65),Vector2(2.7,9.65),Vector2(1.65,8.35)],
-	[Vector2(-48,8.35),Vector2(-2.2,8.35)],
-	[Vector2(-48,8.35),Vector2(-9.3,8.35),Vector2(-8.5,9.05)],
+	[Vector2(-70,8.35),Vector2(-2.2,8.35)],
+	[Vector2(-70,8.35),Vector2(-9.3,8.35),Vector2(-8.5,9.05)],
 	[Vector2(17.2,-9),Vector2(17.2,8.9),Vector2(16.4,9.65),Vector2(13.7,9.65),Vector2(13,9.05)]]
 
 static func length(line):
@@ -204,7 +226,15 @@ static func away(s,key):
 	var visit=s.visits[key]
 	if visit.is_empty(): return s.time
 	var loft=visit.size()>3 and visit[3][0].x>90
-	return maxf(s.time,visit[0]+(87. if loft else (64. if visit[1]>=0 else 40.)))
+	return maxf(s.time,visit[0]+(73. if loft else (50. if visit[1]>=0 else 26.)))
+
+# Still on the way home to the west: such a guest turns round there and must
+# not come back from the opposite side.
+static func leaving(s,key):
+	return !s.visits[key].is_empty() and away(s,key)+28.>s.time
+
+static func lane(s,key,wish):
+	return [1,1,2,2][wish] if leaving(s,key) else wish
 
 # The next guests set out early, so nobody has to appear at the door.
 static func prepare(s):
@@ -217,7 +247,7 @@ static func prepare(s):
 		var key=(serial+k)%12
 		if s.coming.has(key) or rides(s,serial+k): continue
 		# Two guests from the same direction keep some distance.
-		s.coming[key]=[away(s,key)+1.7*int(key%4 in [2,3]),key%4]
+		s.coming[key]=[away(s,key)+1.7*int(key%4 in [2,3]),lane(s,key,key%4)]
 		s.travel.erase(key)
 
 # Reserve the physical bay while the visitor is inside. Indices are the same
@@ -243,7 +273,7 @@ static func route(s):
 		if !s.coming.has(key):
 			# No bus and no free bay. Walk in from the nearer side street.
 			var taken=s.coming.values().any(func(c): return c[1]==0)
-			s.coming[key]=[away(s,key),3 if taken else 0]
+			s.coming[key]=[away(s,key),lane(s,key,3 if taken else 0)]
 		var line=LINES[s.coming[key][1]]
 		trip=[line.back(),s.coming[key][0]+length(line)/WALK,-1,s.coming[key][1]]
 	s.travel[key]=trip
