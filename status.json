@@ -88,12 +88,20 @@
    "head_sha": "22d3a03f0440c55f9ff64be758c6acac73794fd1",
    "display_title": "Rezeptnamen in Bestellung und Koop",
    "created_at": "2026-12-25T15:35:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.779",
+   "combined": true,
+   "file": {
+    "id": 17856424659,
+    "size_in_bytes": 113007081,
+    "expires_at": "2027-01-24T15:36:31Z",
+    "created_at": "2026-12-25T15:36:38Z"
+   }
   },
   {
    "id": 51807988313,
@@ -662,29 +670,7 @@
     "expires_at": "2027-01-24T15:23:46Z",
     "created_at": "2026-12-25T15:23:52Z"
    }
-  },
-  {
-   "id": 51806440450,
-   "run_number": 1161,
-   "head_branch": "team/spielsystem",
-   "head_sha": "7986b86d1aff318fdf28583e8dfad8b0388e94b2",
-   "display_title": "Wandfarben und Böden als Kauf mit Speicherung",
-   "created_at": "2026-12-25T15:22:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.756",
-   "combined": true,
-   "file": {
-    "id": 17856743111,
-    "size_in_bytes": 112780429,
-    "expires_at": "2027-01-24T15:24:11Z",
-    "created_at": "2026-12-25T15:24:17Z"
-   }
   }
  ],
- "at": 1798212995607
+ "at": 1798213010101
 }
