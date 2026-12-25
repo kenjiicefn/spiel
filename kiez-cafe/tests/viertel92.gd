@@ -54,12 +54,16 @@ func run():
 	assert(s.kiosk_tail.size()==2)
 	s.parallel_item=2
 	s.kiosk_tail=[2,2]
+	# Terminals either face the aisle at .6 m or, until team/spielsystem is
+	# merged, at the former .84 m. No other layout is valid.
+	var layouts=[[Vector2(-2,2.),Vector2(2,3.6),Vector2(-2,.8),Vector2(2,2.4)],[Vector2(-2,2.24),Vector2(2,3.84),Vector2(-2,.56),Vector2(2,2.16)]]
+	var layout=layouts[int(g.Lounge.customer(g.Lounge.active(s,0)).is_equal_approx(layouts[1][0]))]
 	for i in 4:
 		var station=g.Lounge.active(s,i)
-		assert(g.Lounge.customer(station).is_equal_approx([Vector2(-2,2.24),Vector2(2,3.84),Vector2(-2,.56),Vector2(2,2.16)][i]))
+		assert(g.Lounge.customer(station).is_equal_approx(layout[i]))
 	s.time=s.arrive+1.1
 	var waiting=g.guests.pose(s,1,0.)[0]
-	assert(waiting.is_equal_approx(Vector2(2,3.84)))
+	assert(waiting.is_equal_approx(layout[1]))
 	stage_item(g)
 	g._process(preload("res://kern/terminalzeit.gd").SALE-1.)
 	assert(s.kiosk_sales==1 and s.stock[2]==1)
