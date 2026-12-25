@@ -76,10 +76,18 @@ async function einrichten() {
   setzeGeheimnisse({ MCP_SCHLUESSEL: schluessel })
 
   console.log('\n[2/3] Alexa-Skill')
-  if (!existsSync(join(homedir(), '.ask', 'cli_config'))) {
+  // Das Profil entsteht schon beim Anmelden; ohne vendor_id fehlt aber noch das Entwicklerkonto.
+  const angemeldet = () => !!lies(join(homedir(), '.ask', 'cli_config')).profiles?.default?.vendor_id
+  if (!angemeldet()) {
     console.log('Es öffnet sich der Browser. Nimm dasselbe Amazon-Konto wie auf deinem Echo Dot.')
     console.log('Auf die Frage nach einem AWS-Konto antworte mit "n".')
-    los(ASK, ['configure'])
+    los(ASK, ['configure'], { darfScheitern: true })
+    if (!angemeldet()) {
+      stopp('Dein Amazon-Konto ist noch kein Entwicklerkonto (kostenlos).\n' +
+        '1. Öffne https://developer.amazon.com/alexa/console/ask und melde dich mit dem Amazon-Konto deines Echo an.\n' +
+        '2. Fülle das Formular aus, bis du die leere Skill-Liste siehst.\n' +
+        '3. Starte EINRICHTEN.bat noch einmal.')
+    }
   }
   baueSkillPaket(url)
   los(ASK, ['deploy', '--ignore-hash'])

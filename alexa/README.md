@@ -27,7 +27,8 @@ Freie Antworten liest Alexa vor dem Abschicken noch einmal vor. Ein einfaches Ja
 
 ## Einrichten (am PC)
 
-Du brauchst [Node.js](https://nodejs.org), ein kostenloses Cloudflare-Konto und dein Amazon-Konto vom Echo.
+Du brauchst [Node.js](https://nodejs.org), ein kostenloses Cloudflare-Konto und dein Amazon-Konto vom Echo. Melde dich damit
+einmal in der [Alexa Developer Console](https://developer.amazon.com/alexa/console/ask) an und registriere dich (kostenlos).
 
 1. **`EINRICHTEN.bat` doppelklicken** (Mac: `npm install && npm run einrichten`). Zweimal öffnet sich der Browser zum
    Anmelden: Cloudflare, dann Amazon. Kommt die Frage nach einem AWS-Konto: `n`.
