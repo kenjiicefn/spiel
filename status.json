@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 51857942436,
+   "run_number": 1306,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "fdbef355de6731594d9e69ac6ac9e5672354a8b8",
+   "display_title": "Merge pull request #302 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-25T22:32:12Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51857769439,
    "run_number": 1305,
    "head_branch": "team/ausbau",
@@ -77,8 +91,8 @@
    "head_sha": "137b2f578d7fd380f148ef31758304976dc7bcc5",
    "display_title": "Merge pull request #301 from kenjiicefn/team/produkte",
    "created_at": "2026-12-25T22:30:16Z",
-   "status": "pending",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -91,8 +105,8 @@
    "head_sha": "2a276bd07e21e43c58b8f02a8bee09d731d0c978",
    "display_title": "Merge pull request #300 from kenjiicefn/team/interface",
    "created_at": "2026-12-25T22:29:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -733,5 +747,5 @@
    }
   }
  ],
- "at": 1798237933111
+ "at": 1798237957268
 }
