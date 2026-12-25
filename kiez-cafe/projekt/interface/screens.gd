@@ -181,7 +181,7 @@ func key():
 	# Keep Blender previews and focused buttons alive while unrelated NPC timers run.
 	if g.page=="winter" and winter_tab==3 and work.stock_list in [2,3]:
 		return str([s.money,s.day,s.winter.fit,s.get("fruit_lots",{}),s.get("fruit_losses",[]),s.get("fruit",[]),s.get("fruit_menu",{}),g.can_manage(1),preload("res://spielsystem/winter.gd").capacity(s)])
-	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today])
+	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today,district.live(g)])
 	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[]),s.get("guard_shift",0),s.get("guard_active",false),s.get("guard_log",[])])
 	if g.page=="wartung":
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
