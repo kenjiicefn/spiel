@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 51859771538,
+   "run_number": 1319,
+   "head_branch": "team/ausbau",
+   "head_sha": "f19ab970274e251c8c9bbe0e64c6198b8ce03e5e",
+   "display_title": "Regallager: Regale und Paletten einzeln umstellen",
+   "created_at": "2026-12-25T22:48:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51859769922,
+   "run_number": 1318,
+   "head_branch": "team/npc",
+   "head_sha": "ec5010b56d8e47e9b73a8cd43dbec89ab373b711",
+   "display_title": "Gäste ohne Platz nehmen Becher oder Tüte mit",
+   "created_at": "2026-12-25T22:48:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51859555694,
    "run_number": 1317,
    "head_branch": "cafe-weiterentwicklung",
@@ -571,95 +599,7 @@
     "expires_at": "2027-01-24T22:28:57Z",
     "created_at": "2026-12-25T22:29:03Z"
    }
-  },
-  {
-   "id": 51857471491,
-   "run_number": 1298,
-   "head_branch": "team/laden",
-   "head_sha": "e86e8276f02f69d3d10b0f47121751180ebdf343",
-   "display_title": "Küche: Zonenschilder folgen den Gerätereihen",
-   "created_at": "2026-12-25T22:28:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.893",
-   "combined": true,
-   "file": {
-    "id": 17876072457,
-    "size_in_bytes": 154347524,
-    "expires_at": "2027-01-24T22:29:13Z",
-    "created_at": "2026-12-25T22:29:20Z"
-   }
-  },
-  {
-   "id": 51857471491,
-   "run_number": 1298,
-   "head_branch": "team/laden",
-   "head_sha": "e86e8276f02f69d3d10b0f47121751180ebdf343",
-   "display_title": "Küche: Zonenschilder folgen den Gerätereihen",
-   "created_at": "2026-12-25T22:28:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.893",
-   "combined": false,
-   "file": {
-    "id": 17876542607,
-    "size_in_bytes": 154341079,
-    "expires_at": "2027-01-24T22:28:51Z",
-    "created_at": "2026-12-25T22:28:57Z"
-   }
-  },
-  {
-   "id": 51857470403,
-   "run_number": 1297,
-   "head_branch": "team/npc",
-   "head_sha": "b676ffdd76a071752e1fd9006a220306a3edb703",
-   "display_title": "Gäste und Team: Hände und Drehungen ohne Sprünge",
-   "created_at": "2026-12-25T22:28:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.892",
-   "combined": true,
-   "file": {
-    "id": 17876652026,
-    "size_in_bytes": 154347522,
-    "expires_at": "2027-01-24T22:29:14Z",
-    "created_at": "2026-12-25T22:29:20Z"
-   }
-  },
-  {
-   "id": 51857470403,
-   "run_number": 1297,
-   "head_branch": "team/npc",
-   "head_sha": "b676ffdd76a071752e1fd9006a220306a3edb703",
-   "display_title": "Gäste und Team: Hände und Drehungen ohne Sprünge",
-   "created_at": "2026-12-25T22:28:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.892",
-   "combined": false,
-   "file": {
-    "id": 17876002586,
-    "size_in_bytes": 154342475,
-    "expires_at": "2027-01-24T22:29:00Z",
-    "created_at": "2026-12-25T22:29:07Z"
-   }
   }
  ],
- "at": 1798238878327
+ "at": 1798238928345
 }
