@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 51862122418,
+   "run_number": 1330,
+   "head_branch": "team/npc",
+   "head_sha": "a404d66bc6b223aefa4d433fe875124097ee5caa",
+   "display_title": "Gäste steigen sichtbar aus Auto und Bus",
+   "created_at": "2026-12-25T23:09:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51862117934,
+   "run_number": 1329,
+   "head_branch": "team/spielsystem",
+   "head_sha": "621848aab9bec5b4b962dac9b359a55078acc66a",
+   "display_title": "Autos warten auf ihren Gast, Zeit zum Aussteigen",
+   "created_at": "2026-12-25T23:09:14Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51862113851,
+   "run_number": 1328,
+   "head_branch": "team/stadt",
+   "head_sha": "de46822d6ce7bf6898ea9e9ab4b18fa28255447f",
+   "display_title": "Parkende Autos mit Tür, Sitz und Fahrer",
+   "created_at": "2026-12-25T23:09:11Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51860384148,
    "run_number": 1327,
    "head_branch": "cafe-weiterentwicklung",
@@ -677,5 +719,5 @@
    }
   }
  ],
- "at": 1798239343435
+ "at": 1798240167307
 }
