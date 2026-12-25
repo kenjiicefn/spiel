@@ -4,13 +4,13 @@ extends RefCounted
 const GROUPS=["Heute","Einkauf","Personal","Speisekarte","Ausbau","Einrichtung","Finanzen","Stadt"]
 const ICONS=[0,1,2,4,5,10,3,11]
 const PAGES=[
-	[["desktop","Übersicht","start büro home"],["desk","Schicht","öffnen schließen bonus bestand"],["karriere","Karriere","level erfahrung"],["board","Talente","punkte tafel freischalten"],["stamm","Stammgäste","kunden treue"],["ereignis","Ereignisse","stromausfall kontrolle hochzeit straßenfest blog lieferengpass nachrichten"]],
+	[["desktop","Übersicht","start büro home"],["desk","Schicht","öffnen schließen bonus bestand"],["karriere","Karriere","level erfahrung"],["board","Talente","punkte tafel freischalten"],["stamm","Stammgäste","kunden treue"],["ereignis","Ereignisse","stromausfall kontrolle hochzeit straßenfest blog lieferengpass nachrichten"],["erfolge","Erfolge","meilensteine achievements ziele"]],
 	[["buy","Bestellung","lieferung warenkorb pakete lieferant"],["w3","Vorräte","milch bohnen käse teig lager express matcha hafer mandel beeren obst apfel birnen orangen fruchtbeilage obstkarte beilagen"]],
 	[["team","Stammteam","mitarbeiter einstellen pause"],["w0","Bewerbungen","mitarbeiter einstellen qualifikation"],["schichten","Dienstplan","schichtplan urlaub lohn krank"],["security","Wachdienst","sicherheit alex diebstahl"],["technik","Kameras & Scanner","sicherheit alarm technik überwachung"],["rechte","Zugriffsrechte","koop multiplayer rollen"]],
 	[["w1","Spezialitäten","rezepte getränke matcha latte kuchen"],["recipes","Backwaren","patisserie rezepte ofen"],["w4","Kassen","kassieren bedienen"]],
 	[["expand","Café","upgrade kontaktgrill terrasse fernseher tv"],["w2","Geräte & Räume","kühlschrank kassen lagerhalle lesesalon"],["machines","Maschinen","putzen besen geräte"],["estate","Gebäude","immobilien"],["projects","Projekte","regallager galerie"],["bath","Bad","wc toilette spiegel"],["wartung","Wartung","reparatur verschleiß"]],
 	[["decor","Ambiente","farben name licht"],["atelier","Wohnstudio","deko möbel kaufen"],["layout","Möbel stellen","tisch theke regal verschieben inventar"]],
-	[["finance","Kassenbuch","preise bilanz umsatz ausgaben"],["leitung","Betriebsleitung","kredit lieferant schulden"]],
+	[["finance","Kassenbuch","preise bilanz umsatz ausgaben"],["leitung","Betriebsleitung","kredit lieferant schulden"],["abgaben","Steuer & Versicherung","wochensteuer schutz wasserschaden"]],
 	[["journal","Stadtplan","wege markt aufträge routen"],["viertel","Anfahrt & Werbung","bus parkplätze reichweite social media"]]
 ]
 const NIGHT="132f33"

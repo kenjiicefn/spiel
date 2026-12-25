@@ -184,6 +184,8 @@ func key():
 	if g.page=="viertel": return str([s.money,s.day,s.minute>=1200,s.district,s.get("interior",0),s.campaign,s.ad_today,district.live(g)])
 	if g.page=="security": return str([s.money,s.get("security",0),s.get("safety_stats",[]),s.get("guard_shift",0),s.get("guard_active",false),s.get("guard_log",[])])
 	if g.page=="ereignis" and s.has("event"): return str([s.day,s.event,s.event_log,s.event_next,s.money,g.can_manage(1)])
+	if g.page=="erfolge": return str([s.get("awards",{}),s.sold,s.day,s.cleared,s.money])
+	if g.page=="abgaben" and s.has("tax_base"): return str([s.day,s.tax_base,s.insured,g.can_manage(1)])
 	if g.page=="wartung":
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
@@ -265,6 +267,14 @@ func refresh():
 	if name=="ereignis" and g.state.has("event"):
 		shell("desk")
 		preload("res://interface/ereignis.gd").page(self)
+		return
+	if name=="erfolge" and g.biz.M.get_script_constant_map().has("Awards"):
+		shell("desk")
+		preload("res://interface/erfolge.gd").page(self)
+		return
+	if name=="abgaben" and g.state.has("tax_base"):
+		shell("finance")
+		preload("res://interface/abgaben.gd").page(self)
 		return
 	if name=="karriere":
 		shell("desk")
@@ -703,7 +713,7 @@ func step(dt):
 	refresh_timer -= dt
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["ereignis","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -1438,10 +1448,11 @@ func counter_page(name):
 				lines[4]="Ausgaben inkl. Betrieb    −%d €"%r[2]
 				lines.append("Gegangen %d · Beschwerden %d · Kulanz %d € · Verderb %d"%[detail[0],detail[1],detail[2],detail[7]])
 				lines.append("Miete %d · Strom %d · Wasser %d · Zins %d · Tilgung %d · Projekte +%d €"%[detail[3],detail[4],detail[5],detail[6],s.get("last_instalment",0),detail[8]])
+			if s.get("duties",[0,0])!=[0,0]: lines.append("Wochensteuer %d € · Versicherung %d €"%s.duties)
 			var ad=s.get("ad_result",[])
 			if ad.size()==5 and (ad[2] or ad[4]):
 				lines.append("Werbung · %d Gäste · %d Käufe · Kosten %d € · Netto %+d € · Anfahrt %d €"%[ad[0],ad[1],ad[2],ad[3]-ad[2],ad[4]])
-			for i in lines.size(): txt(lines[i],380,202+i*27,680,27,21 if i==6 else 16,GREEN if i==6 else INK)
+			for i in lines.size(): txt(lines[i],380,202+i*minf(27.,274./lines.size()),680,27,21 if i==6 else 16,GREEN if i==6 else INK)
 			var rater=s.get("last_reviews",[0])
 			box(378,481,680,113,INK,7)
 			if !rater[0]:
