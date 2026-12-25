@@ -24,6 +24,62 @@
  ],
  "runs": [
   {
+   "id": 51832766108,
+   "run_number": 1223,
+   "head_branch": "team/laden",
+   "head_sha": "b03509fcd76687502140540108032ece9553b62d",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T18:57:28Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51832759962,
+   "run_number": 1222,
+   "head_branch": "team/laden",
+   "head_sha": "b03509fcd76687502140540108032ece9553b62d",
+   "display_title": "Café komplett aus Blender: Raumhülle, Theken, Tische, Regale, Waschrä…",
+   "created_at": "2026-12-25T18:57:24Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51832755880,
+   "run_number": 1221,
+   "head_branch": "team/kern",
+   "head_sha": "1ba0291303d54901ebbf3c0abadbf42635d3c42b",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T18:57:22Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51832751491,
+   "run_number": 1220,
+   "head_branch": "team/kern",
+   "head_sha": "1ba0291303d54901ebbf3c0abadbf42635d3c42b",
+   "display_title": "Raumoberfläche liest das Material der Blender-Einbauten",
+   "created_at": "2026-12-25T18:57:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51830550439,
    "run_number": 1219,
    "head_branch": "team/stadt",
@@ -578,5 +634,5 @@
    }
   }
  ],
- "at": 1798224011527
+ "at": 1798225051551
 }
