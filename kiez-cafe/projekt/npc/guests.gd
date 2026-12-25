@@ -365,7 +365,11 @@ func pose(s, i, clock):
 			return [trip[0],0.,0.,0.,boarding and wait>=.5]
 		# Walk home along the pavement and out of sight at the end of the street.
 		var far=since*1.4
-		if far<68.: return [Vector2(-2.2-far,7.71),-PI*.5,1.,0.]
+		var home=-2.2-far
+		# Expected again already: turn round where both ways meet.
+		var back=outside(s,i) if s.get("coming",{}).has(i) and s.minute<1200. else []
+		var met=back.size()==4 and back[0].x<17. and back[0].x>=home
+		if far<68. and !met: return [Vector2(home,7.71),-PI*.5,1.,0.]
 	if s.get("coming",{}).has(i) and s.minute<1200.: return outside(s,i)
 	if slot==0 and s.minute<1200.: return outside(s,i)
 	return [Vector2(-48,7.71),0.,0.,0.,true]
@@ -391,7 +395,9 @@ func follow(i,from,goal,dt):
 		var way=paths.solve([from,goal[0]],goal[3]>0.)
 		if way.size()<2:
 			chase.erase(i)
-			if gap>1.2: return goal
+			# The open pavement needs no planner.
+			var street=from.x<-2. and goal[0].x<-2. and minf(from.y,goal[0].y)>6.4 and maxf(from.y,goal[0].y)<9.4
+			if gap>1.2 and !street: return goal
 			# Too close to furniture for the planner. Close the short gap directly.
 			var near=from.move_toward(goal[0],dt*2.3)
 			return [near,atan2(goal[0].x-from.x,goal[0].y-from.y),1.,0.]
