@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 51857712626,
+   "run_number": 1304,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "137b2f578d7fd380f148ef31758304976dc7bcc5",
+   "display_title": "Merge pull request #301 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-25T22:30:16Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 51857672535,
    "run_number": 1303,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "2a276bd07e21e43c58b8f02a8bee09d731d0c978",
    "display_title": "Merge pull request #300 from kenjiicefn/team/interface",
    "created_at": "2026-12-25T22:29:59Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "e4e6810a500320d23170499670254cc1715d1386",
    "display_title": "Merge pull request #299 from kenjiicefn/team/laden",
    "created_at": "2026-12-25T22:29:55Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -717,29 +731,7 @@
     "expires_at": "2027-01-24T21:24:26Z",
     "created_at": "2026-12-25T21:24:34Z"
    }
-  },
-  {
-   "id": 51849959689,
-   "run_number": 1279,
-   "head_branch": "team/spielsystem",
-   "head_sha": "56bc1f5a05b8403916eeeffbbc9d0104d01d4cc2",
-   "display_title": "Lieferwagen mit Touren, Filiale Westend, Sitzkomfort und Vielfalt als…",
-   "created_at": "2026-12-25T21:22:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.874",
-   "combined": true,
-   "file": {
-    "id": 17872643685,
-    "size_in_bytes": 150679164,
-    "expires_at": "2027-01-24T21:24:15Z",
-    "created_at": "2026-12-25T21:24:23Z"
-   }
   }
  ],
- "at": 1798237807026
+ "at": 1798237819971
 }
