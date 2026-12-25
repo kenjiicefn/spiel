@@ -242,11 +242,17 @@ func refresh(s):
 	office.refresh(s)
 	bath.refresh(s.bath)
 	current_sites=s.sites
-	for pair in links:
-		var i=pair[0]
-		var link=pair[1]
-		link.visible=s.rear_kitchen and s.machines[i] and s.machines[i+1] and (s.sites[i+1]-s.sites[i]).is_equal_approx(Vector2(1.6,0))
-		if link.visible: link.position=Plan.world(s.sites[i].lerp(s.sites[i+1],.5))
+	# Close the gap between any two neighbours, whichever devices stand there.
+	var gaps=[]
+	if s.rear_kitchen:
+		for i in 6:
+			for j in 6:
+				if s.machines[i] and s.machines[j] and (s.sites[j]-s.sites[i]).is_equal_approx(Vector2(1.6,0)):
+					gaps.append(s.sites[i].lerp(s.sites[j],.5))
+	for k in links.size():
+		var link=links[k][1]
+		link.visible=k<gaps.size()
+		if link.visible: link.position=Plan.world(gaps[k])
 	right.visible=bool(s.level)
 	shutter.visible=!s.level
 	store.visible=s.projects[0]
