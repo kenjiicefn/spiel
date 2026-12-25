@@ -33,7 +33,7 @@
    "head_sha": "4a0ce03ec562ac6e65a2edecfe3b9baa4dec6fd6",
    "display_title": "Merge pull request #306 from kenjiicefn/team/npc",
    "created_at": "2026-12-25T22:49:57Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +47,42 @@
    "head_sha": "f19ab970274e251c8c9bbe0e64c6198b8ce03e5e",
    "display_title": "Regallager: Regale und Paletten einzeln umstellen",
    "created_at": "2026-12-25T22:48:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.914",
+   "combined": true,
+   "file": {
+    "id": 17877542293,
+    "size_in_bytes": 154662844,
+    "expires_at": "2027-01-24T22:49:55Z",
+    "created_at": "2026-12-25T22:50:03Z"
+   }
+  },
+  {
+   "id": 51859771538,
+   "run_number": 1319,
+   "head_branch": "team/ausbau",
+   "head_sha": "f19ab970274e251c8c9bbe0e64c6198b8ce03e5e",
+   "display_title": "Regallager: Regale und Paletten einzeln umstellen",
+   "created_at": "2026-12-25T22:48:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.914",
+   "combined": false,
+   "file": {
+    "id": 17877585649,
+    "size_in_bytes": 154349097,
+    "expires_at": "2027-01-24T22:49:26Z",
+    "created_at": "2026-12-25T22:49:33Z"
+   }
   },
   {
    "id": 51859769922,
@@ -555,51 +585,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 51857476577,
-   "run_number": 1300,
-   "head_branch": "team/produkte",
-   "head_sha": "b1b9c48be9165f6df61135d6277305fa179b6f49",
-   "display_title": "Scanner: Rückmeldung für Küchengeräte",
-   "created_at": "2026-12-25T22:28:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.895",
-   "combined": true,
-   "file": {
-    "id": 17876890827,
-    "size_in_bytes": 154347541,
-    "expires_at": "2027-01-24T22:29:47Z",
-    "created_at": "2026-12-25T22:29:54Z"
-   }
-  },
-  {
-   "id": 51857476577,
-   "run_number": 1300,
-   "head_branch": "team/produkte",
-   "head_sha": "b1b9c48be9165f6df61135d6277305fa179b6f49",
-   "display_title": "Scanner: Rückmeldung für Küchengeräte",
-   "created_at": "2026-12-25T22:28:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.895",
-   "combined": false,
-   "file": {
-    "id": 17875972663,
-    "size_in_bytes": 154340804,
-    "expires_at": "2027-01-24T22:28:57Z",
-    "created_at": "2026-12-25T22:29:03Z"
-   }
   }
  ],
- "at": 1798239001175
+ "at": 1798239014175
 }
