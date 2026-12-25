@@ -24,6 +24,34 @@
  ],
  "runs": [
   {
+   "id": 51834793740,
+   "run_number": 1225,
+   "head_branch": "team/ausbau",
+   "head_sha": "f52238eb93f52f044df9c4e8f2cd6c531bd9be39",
+   "display_title": "Galerie mit zwei gleich großen Bonanzeigen und Blender-Hubtischen",
+   "created_at": "2026-12-25T19:14:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51834785007,
+   "run_number": 1224,
+   "head_branch": "team/ausbau",
+   "head_sha": "f52238eb93f52f044df9c4e8f2cd6c531bd9be39",
+   "display_title": "Ausbau: alle Räume aus Blender, weiße Möbelplatten entfernt",
+   "created_at": "2026-12-25T19:14:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51832766108,
    "run_number": 1223,
    "head_branch": "team/laden",
@@ -562,57 +590,7 @@
     "expires_at": "2027-01-24T16:14:00Z",
     "created_at": "2026-12-25T16:14:05Z"
    }
-  },
-  {
-   "id": 51812676382,
-   "run_number": 1203,
-   "head_branch": "team/interface",
-   "head_sha": "465427c65bdf210a2612c47aada15aaf690c471f",
-   "display_title": "Tapetenauswahl im Ambiente",
-   "created_at": "2026-12-25T16:13:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.798",
-   "combined": true,
-   "file": {
-    "id": 17859381582,
-    "size_in_bytes": 115297670,
-    "expires_at": "2027-01-24T16:14:10Z",
-    "created_at": "2026-12-25T16:14:16Z"
-   }
-  },
-  {
-   "id": 51812675591,
-   "run_number": 1202,
-   "head_branch": "team/kern",
-   "head_sha": "056d18793d3882348262a3d81381f1a584889870",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T16:13:04Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51812675555,
-   "run_number": 1201,
-   "head_branch": "team/spielsystem",
-   "head_sha": "a2eb3a981fec6d3fca68b0ab40cc9d492e081bd7",
-   "display_title": "Tapeten kaufen und speichern",
-   "created_at": "2026-12-25T16:13:04Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798225150493
+ "at": 1798226052923
 }
