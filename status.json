@@ -30,12 +30,20 @@
    "head_sha": "97fd36ff4aa8261340433035b3e7f861985be6d7",
    "display_title": "Lieferkästen als Blender-Modell statt grober Blöcke",
    "created_at": "2026-12-25T17:44:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.813",
+   "combined": true,
+   "file": {
+    "id": 17862468818,
+    "size_in_bytes": 128221508,
+    "expires_at": "2027-01-24T17:46:08Z",
+    "created_at": "2026-12-25T17:46:14Z"
+   }
   },
   {
    "id": 51823590698,
@@ -626,29 +634,7 @@
     "expires_at": "2027-01-24T16:04:31Z",
     "created_at": "2026-12-25T16:04:38Z"
    }
-  },
-  {
-   "id": 51811439909,
-   "run_number": 1194,
-   "head_branch": "team/interface",
-   "head_sha": "d56a5c1947d6d434a2cb96d4f18b8e3f9ee5c008",
-   "display_title": "Smartphone mit acht Apps, Handbuch ergänzt",
-   "created_at": "2026-12-25T16:03:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.789",
-   "combined": true,
-   "file": {
-    "id": 17857973873,
-    "size_in_bytes": 114458230,
-    "expires_at": "2027-01-24T16:04:51Z",
-    "created_at": "2026-12-25T16:04:57Z"
-   }
   }
  ],
- "at": 1798220726767
+ "at": 1798220791385
 }
