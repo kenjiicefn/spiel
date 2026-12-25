@@ -177,7 +177,7 @@ func begin(g,id=-1):
 	step(g)
 
 func finish(g):
-	appliance=-1
+	drop_device()
 	target_site=-1
 	if is_instance_valid(beacon):
 		beacon.queue_free()
@@ -365,20 +365,67 @@ func socket_focus(g,dir,depth):
 	beacon.position=Plan.world(g.state.sites[target_site])+Vector3.UP*1.95
 	var name=Plan.MACHINES[target_site][0] if g.state.machines[target_site] else "Freier Anschluss"
 	beacon.modulate=Color("ffd785" if appliance<0 else "87ffc7")
-	beacon.text=name+"\nE · "+("Versetzen   /   X · Einlagern" if appliance<0 else ("Abbrechen" if target_site==appliance else "Hier anschließen"))
+	beacon.text=name+"\nE · "+("Versetzen   /   X · Einlagern" if appliance<0 else ("Abbrechen" if target_site==appliance else ("Plätze tauschen" if g.state.machines[target_site] else "Hier anschließen")))
 
 func move_appliance(g):
 	if appliance<0:
 		appliance=target_site
-		g.message("Anderen Anschluss anvisieren und E drücken")
-	elif target_site==appliance:
-		appliance=-1
-	elif Plan.relocate(g,appliance,g.state.sites[target_site]):
-		appliance=-1
+		g.message("Neuen Platz anvisieren und E drücken   ·   ein anderes Gerät tauscht")
+		return
+	if target_site==appliance:
+		drop_device()
+		return
+	var spot=g.state.sites[target_site] if target_site>=0 else device_point
+	var error=Plan.site_error(g,appliance,spot)
+	if error!="":
+		g.message(error)
+		return
+	# A co-op guest only sends the wish, the host answers with its own message.
+	var own=Plan.relocate(g,appliance,spot)
+	drop_device()
+	if own:
 		g.sound.play("click",.65)
 		g.message("Gerät angeschlossen")
-	else:
-		g.message("Gerät arbeitet oder Platz ist belegt")
+
+# Preview of the picked device at the aimed spot. The device itself keeps
+# standing and working where it is until the new place is confirmed.
+var device
+var device_mark
+var device_point=Vector2.ZERO
+var device_reason=""
+func drop_device():
+	appliance=-1
+	if is_instance_valid(device): device.queue_free()
+	device=null
+
+func show_device(g,dir):
+	if appliance<0 or !g.state.machines[appliance]:
+		drop_device()
+		return
+	if !is_instance_valid(device):
+		device=Node3D.new()
+		g.city.add_child(device)
+		var copy=g.city.wing.units[appliance].duplicate(0)
+		device.add_child(copy)
+		copy.position=-Plan.world(Plan.SITES[appliance])
+		copy.show()
+		for lamp in copy.find_children("*","Light3D",true,false): lamp.hide()
+		for vapor in copy.find_children("*","CPUParticles3D",true,false): vapor.hide()
+		device_mark=StandardMaterial3D.new()
+		device_mark.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		for bar in [[Vector3(0,.024,.62),Vector3(1.5,.012,.03)],[Vector3(0,.024,-.62),Vector3(1.5,.012,.03)],[Vector3(.75,.024,0),Vector3(.03,.012,1.24)],[Vector3(-.75,.024,0),Vector3(.03,.012,1.24)],[Vector3(0,.024,.8),Vector3(.5,.012,.1)]]:
+			var edge=preload("res://ausbau/einbau.gd").put(device,"Leiste",bar[0])
+			edge.scale=bar[1]
+			edge.material_override=device_mark
+	device.visible=target_site<0
+	if target_site>=0:
+		device_reason="" if target_site==appliance else Plan.site_error(g,appliance,g.state.sites[target_site])
+		return
+	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.3,3.65)
+	device_point=Plan.snap_site(g.state,appliance,g.pos+dir*distance)
+	device.position=Plan.world(device_point)
+	device_reason=Plan.site_error(g,appliance,device_point)
+	device_mark.albedo_color=Color("69efb2" if device_reason=="" else "ff624b")
 
 func snap_module(s,raw):
 	var kind=s.extra[held-10][0]
@@ -479,6 +526,7 @@ func step(g):
 					best=depth
 					focus=10014+k
 		socket_focus(g,dir,best)
+		show_device(g,dir)
 		return
 	var distance=clampf(1.64/tan(clampf(-g.pitch,.38,1.22)),1.0,3.65)
 	if reach!=0.: distance=reach
@@ -538,9 +586,10 @@ func handle(g,e):
 	if key==KEY_X and held<0 and (appliance>=0 or target_site>=0):
 		var machine=appliance if appliance>=0 else target_site
 		Plan.switch_equipment(g,machine,false)
-		appliance=-1
+		drop_device()
 		target_site=-1
 		if is_instance_valid(beacon): beacon.hide()
+	elif appliance>=0 and (key==KEY_ESCAPE or mouse==MOUSE_BUTTON_RIGHT): drop_device()
 	elif key==KEY_Z and held<0: undo(g)
 	elif key in [KEY_ESCAPE,KEY_B,KEY_V] or mouse==MOUSE_BUTTON_RIGHT:
 		finish(g)
@@ -551,8 +600,7 @@ func handle(g,e):
 		if held>=0: place(g)
 		else:
 			step(g)
-			if target_site>=0: move_appliance(g)
-			elif appliance>=0: g.message("Zielanschluss anvisieren")
+			if target_site>=0 or appliance>=0: move_appliance(g)
 			elif focus>=0: begin(g,focus)
 			else: g.message("Bewegliches Möbel anvisieren · höchstens 4 m")
 	elif held>=0:

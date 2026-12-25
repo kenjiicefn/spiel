@@ -59,6 +59,7 @@ static func install_kitchen(s):
 	for i in moved.size(): moved[i]=rear_site(moved[i])
 	s.sites=moved
 	s.rear_kitchen=true
+	s.rear_free=true
 
 const Stairs=preload("res://ausbau/treppe.gd")
 const HEIGHT=4.6
@@ -80,7 +81,9 @@ static func world(p):
 static func prepare(s):
 	s.merge({"rear_kitchen":false,"sites":SITES.duplicate(),"machines":[false,false,false,false,false,false],"projects":[false,false,false,false,false,false],"mastery":0})
 	# Move saved connections as a group, including custom layouts and active jobs.
-	if s.rear_kitchen:
+	# Only once: a free layout of today may look like one of the old positions.
+	if s.rear_kitchen and !s.get("rear_free",false):
+		s.rear_free=true
 		for shift in [OLD_MOVE,COMPACT]:
 			if valid_sites(s.sites,shift):
 				for i in s.sites.size(): s.sites[i]=rear_site(s.sites[i]-shift)
@@ -182,12 +185,87 @@ static func valid_sites(sites,shift=Vector2.ZERO):
 			if d.x<1.46 and d.y<1.98: return false
 	return true
 
-static func relocate(g,i,point):
-	if !g.host:
-		if g.can_manage(8): g.request_build.rpc_id(1,"machine",i,point,0,0,-1)
-		return false
+# The reason why a device cannot stand there, empty when it fits. A spot close
+# to another device swaps both.
+static func site_error(g,i,point):
 	var s=g.state
-	if !g.host or !s.machines[i]: return false
+	var proposed=swapped(s,i,point)
+	if s.get("rear_kitchen",false):
+		var error=kitchen_error(g,proposed)
+		if error!="": return error
+	elif !valid_sites(proposed): return "Mehr Abstand zu Wand und Geräten lassen"
+	for j in 6:
+		if proposed[j]==s.sites[j] or !s.machines[j]: continue
+		if s.jobs[8+2*j]>0 or s.jobs[9+2*j]>0: return "Gerät arbeitet noch"
+		for player in g.poses.values()+[[g.pos]]:
+			var d=(player[0]-proposed[j]).abs()
+			if d.x<.9 and d.y<.68: return "Jemand steht im Weg"
+	return ""
+
+# The whole rear kitchen is open for devices. Its bare floor never changes, so
+# sample the walkable cells once, without any device in them.
+const CELL=.2
+const DOOR=Vector2(-5.15,-5.9)
+const BODY=Vector2(.75,.62)
+const ROOM=Rect2(-8.67,-14.67,8.33,9.18)
+static var bare={}
+static func kitchen_floor(g):
+	if !bare.is_empty() or !g.city.kitchen.annex.visible: return bare
+	var wing=g.city.wing
+	var kept=wing.current_sites
+	wing.current_sites=[]
+	wing.current_sites.resize(6)
+	wing.current_sites.fill(Vector2(1000,1000))
+	for x in range(-44,0):
+		for y in range(-74,-27):
+			if g.city.allowed(Vector2(x,y)*CELL): bare[Vector2i(x,y)]=true
+	wing.current_sites=kept
+	return bare
+
+static func kitchen_error(g,sites):
+	var ground=kitchen_floor(g)
+	for i in 6:
+		var p=sites[i]
+		if !ROOM.has_point(p-BODY) or !ROOM.has_point(p+BODY): return "Zu nah an der Wand"
+		for j in i:
+			var d=(p-sites[j]).abs()
+			if d.x<1.46 and d.y<1.98: return "Mehr Abstand zum anderen Gerät lassen"
+		# The fixed oven, grill and milk bar keep their place, and so does the
+		# person working at the device.
+		for x in [-.7,-.35,0.,.35,.7]:
+			for y in [-.5,0.,.5,1.04]:
+				var cell=Vector2i(((p+Vector2(x,y))/CELL).round())
+				if !ground.has(cell):
+					if y<1. and absf(x)<.7 or y>1. and absf(x)<.4: return "Bedienseite freihalten" if y>1. else "Hier steht schon etwas"
+	# Everybody has to get from the door to every device and to the fixed ovens.
+	var free=func(cell):
+		if !ground.has(cell): return false
+		for site in sites:
+			var d=(Vector2(cell)*CELL-site).abs()
+			if d.x<.9 and d.y<.68: return false
+		return true
+	var start=Vector2i((DOOR/CELL).round())
+	if !free.call(start): return "Durchgang freihalten"
+	var seen={start:true}
+	var queue=[start]
+	while !queue.is_empty():
+		var cell=queue.pop_back()
+		for step in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+			var next=cell+step
+			if !seen.has(next) and free.call(next):
+				seen[next]=true
+				queue.append(next)
+	for goal in sites.map(func(p): return p+Vector2(0,.9))+[g.city.station_point(Vector2(2.72,-3.1)),g.city.station_point(Vector2(3.88,-3.1))]:
+		for site in sites:
+			var d=(goal-site).abs()
+			if d.x<.9 and d.y<.68: return "Laufweg zu einem Gerät freihalten"
+		var reached=false
+		for x in range(-1,2):
+			for y in range(-1,2): reached=reached or seen.has(Vector2i((goal/CELL).round())+Vector2i(x,y))
+		if !reached: return "Laufweg zu einem Gerät freihalten"
+	return ""
+
+static func swapped(s,i,point):
 	var proposed=s.sites.duplicate()
 	for j in 6:
 		if i!=j and point.distance_to(s.sites[j])<.56:
@@ -195,14 +273,26 @@ static func relocate(g,i,point):
 			point=s.sites[j]
 			break
 	proposed[i]=point
-	if !valid_sites(proposed.map(plan_site) if s.rear_kitchen else proposed): return false
+	return proposed
+
+# Line up with the neighbours: same row, and the gap a connecting worktop fills.
+static func snap_site(s,i,raw):
+	var best=raw.snapped(Vector2.ONE*.05)
 	for j in 6:
-		if proposed[j]==s.sites[j] or !s.machines[j]: continue
-		if s.jobs[8+2*j]>0 or s.jobs[9+2*j]>0: return false
-		for player in g.poses.values()+[[g.pos]]:
-			var d=(player[0]-proposed[j]).abs()
-			if d.x<.9 and d.y<.68: return false
-	s.sites=proposed
+		if j==i or !s.machines[j]: continue
+		var d=raw-s.sites[j]
+		if absf(d.y)<.22: best.y=s.sites[j].y
+		if absf(d.y)<.22 and absf(absf(d.x)-1.6)<.22: best.x=s.sites[j].x+1.6*signf(d.x)
+	return best
+
+static func relocate(g,i,point):
+	if !g.host:
+		if g.can_manage(8): g.request_build.rpc_id(1,"machine",i,point,0,0,-1)
+		return false
+	var s=g.state
+	if !g.host or !s.machines[i]: return false
+	if site_error(g,i,point)!="": return false
+	s.sites=swapped(s,i,point)
 	g.city.wing.refresh(s)
 	g.save()
 	return true
@@ -214,10 +304,17 @@ static func choose_site(g,i):
 
 static func on_map(event,ui):
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
-		var point=(event.position/142.+Vector2(5.85,-4.75)).snapped(Vector2.ONE*.05)
-		var ok=relocate(ui.g,ui.selected_machine,rear_site(point) if ui.g.state.rear_kitchen else point)
-		ui.site_message="Prüfung beim Host" if !ui.g.host else "Stellplatz gespeichert" if ok else "Platz blockiert oder Maschine läuft"
+		var s=ui.g.state
+		var scale=plan_scale(s)
+		var point=snap_site(s,ui.selected_machine,event.position/scale[0]+scale[1])
+		var error=site_error(ui.g,ui.selected_machine,point)
+		if error=="": relocate(ui.g,ui.selected_machine,point)
+		ui.site_message=error if error!="" else "Prüfung beim Host" if !ui.g.host else "Stellplatz gespeichert"
 		ui.refresh()
+
+# Pixels per metre and the room corner shown at the top left of the plan.
+static func plan_scale(s):
+	return [58.,Vector2(-10.7,-14.87)] if s.get("rear_kitchen",false) else [142.,Vector2(5.85,-4.75)]
 
 static func positions(ui):
 	var s=ui.g.state
@@ -227,13 +324,28 @@ static func positions(ui):
 	var map=ui.box(94,159,716,552,"d6dfd6")
 	map.mouse_filter=Control.MOUSE_FILTER_STOP
 	map.gui_input.connect(on_map.bind(ui))
+	var scale=plan_scale(s)
+	var rear=s.get("rear_kitchen",false)
+	if rear:
+		for item in [[ROOM,"","eef1ea"],[Rect2(-1.3,-8.85,.96,1.95),"Ofen\nGrill","b9c4bb"],[Rect2(-4.55,-6.05,4.21,.56),"Milchbar","b9c4bb"],[Rect2(-5.75,-5.89,1.2,.4),"Tür","d8a94f"]]:
+			var at=(item[0].position-scale[1])*scale[0]+map.position
+			var size=item[0].size*scale[0]
+			var area=ui.box(at.x,at.y,size.x,size.y,item[2],3)
+			area.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			if item[1]!="": ui.txt(item[1],at.x,at.y,size.x,size.y,11 if item[1]=="Tür" else 14,ui.INK,1)
 	for j in 6:
-		var p=((plan_site(s.sites[j]) if s.rear_kitchen else s.sites[j])-Vector2(5.85,-4.75))*142.+map.position
+		var p=(s.sites[j]-scale[1])*scale[0]+map.position
 		var selected=j==ui.selected_machine
 		var tone=ui.GOLD if selected else (ui.GREEN if s.machines[j] else ui.PAPER)
+		var ink=ui.INK if selected or !s.machines[j] else ui.PAPER
+		if rear:
+			ui.box(p.x-43,p.y-36,86,72,tone,6)
+			ui.txt(MACHINES[j][0],p.x-43,p.y-30,86,34,12,ink,1,true)
+			ui.txt("Reserviert" if !s.machines[j] else "▼",p.x-43,p.y+8,86,22,12,ink,1)
+			continue
 		ui.box(p.x-98,p.y-65,196,130,tone)
-		ui.txt(MACHINES[j][0],p.x-98,p.y-38,196,43,17,ui.INK if selected or !s.machines[j] else ui.PAPER,1)
-		ui.txt("Reserviert" if !s.machines[j] else "▼ Bedienseite",p.x-98,p.y+9,196,35,15,ui.INK if selected or !s.machines[j] else ui.PAPER,1)
+		ui.txt(MACHINES[j][0],p.x-98,p.y-38,196,43,17,ink,1)
+		ui.txt("Reserviert" if !s.machines[j] else "▼ Bedienseite",p.x-98,p.y+9,196,35,15,ink,1)
 	ui.txt(MACHINES[ui.selected_machine][0],858,176,466,62,31)
 	ui.txt("Klicke auf die neue Mitte der Maschine. Ein Klick in die Mitte eines anderen Geräts tauscht beide Plätze. Helle Felder bleiben für spätere Käufe reserviert.",858,254,453,198,21,ui.INK,0,true)
 	ui.txt("Laufende Geräte und belegte Flächen sind gesperrt. Halte die Bedienseite frei.",858,458,451,125,19,ui.SOFT,0,true)

@@ -330,7 +330,7 @@ func refresh(s):
 			guests[i].visible=s.open and tills[i].visible and away<1.
 			guests[i].position.z=-7.87-away*.95
 			guests[i].position.x=x+away*1.05
-			guests[i].pose_hand(Vector4(.18,1.04,.36,1.))
+			guests[i].pose_hand(Vector4(.18,1.04,.36,smoothstep(0.,.2,(t-w.due[i+1]+8.)/3.)))
 			tray.visible=away<1.
 		else:
 			tray.visible=!remote_order or !prep or (incoming and left<=3.)
@@ -365,10 +365,13 @@ func refresh(s):
 			staff[i].position.x=x+(-.17 if remote_order else (.4 if cake else -.18))*(1.-finish)+.25*sin(finish*PI)
 			staff[i].walk(dt,1.)
 			if prep and tray.visible:
+				# Turn with the tray in front of the body, then set it down.
+				var carried=smoothstep(0.,.3,finish)*(1.-smoothstep(.7,1.,finish))
+				tray.position=tray.position.lerp(staff[i].transform*Vector3(.05,1.1,.4),carried)
 				var grip=staff[i].to_local(tray.to_global(Vector3(-.09,.005,-.098) if remote_order else Vector3(-.09,.025,.085)))
-				staff[i].pose_hand(Vector4(grip.x,grip.y,grip.z,1.-smoothstep(.72,1.,finish)))
+				staff[i].ease_hand(Vector4(grip.x,grip.y,grip.z,1.-smoothstep(.72,1.,finish)),dt,2.4)
 			else:
-				staff[i].pose_hand(Vector4(.15,1.12+.016*sin(t*4.),.34,.66 if dish>=0 else 0.))
+				staff[i].ease_hand(Vector4(.15,1.12+.016*sin(t*4.),.34,.66 if dish>=0 else 0.),dt)
 		var name="KASSE "+("II" if i==0 else "III")
 		if dish>=0: name+="\n"+preload("res://spielsystem/winter.gd").MENU[dish][0]
 		var status=["EINGABE","ZUBEREITUNG","ABHOLEN","BEZAHLT"][stage] if dish>=0 else "BEREIT"
