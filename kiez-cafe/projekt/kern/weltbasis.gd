@@ -45,6 +45,8 @@ func signpost(t, x, y, z, sz, angle = 0.0, color = "ffedc5"):
 	a.rotation.y = angle
 	a.modulate = Color(color)
 	a.outline_size = 0
+	# Never show mirrored lettering through the back of a sign.
+	a.double_sided = false
 	a.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(a)
 	return a

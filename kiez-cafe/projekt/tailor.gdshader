@@ -13,6 +13,9 @@ uniform bool grip_tool=false;
 uniform bool two_hands=false;
 uniform float pointing=0.;
 uniform float shoulder_height = 1.33;
+// 0 plain knit, 1 breton stripes, 2 buttoned jacket, 3 dark yoke
+uniform int style=0;
+uniform vec3 shoe:source_color=vec3(.03,.025,.022);
 varying vec3 local;
 // Fold three fingers into the palm and leave the index finger extended.
 vec3 fist(vec3 p,float amount,bool small,float side,inout vec3 normal){
@@ -30,6 +33,12 @@ vec3 fist(vec3 p,float amount,bool small,float side,inout vec3 normal){
  float ease=smoothstep(0.,.25,amount);
  normal.xy=mix(normal.xy,vec2(side*(normal.x*side*turn.x-normal.y*turn.y),normal.y*turn.x-normal.x*side*turn.y),ease);
  return vec3(side*mix(abs(p.x),bent.x,ease),mix(p.y,bent.y,ease),p.z);
+}
+float noise(vec2 p){
+ vec2 i=floor(p),f=fract(p);
+ f=f*f*(3.-2.*f);
+ vec4 h=fract(sin(vec4(dot(i,vec2(12.9,78.2)),dot(i+vec2(1.,0.),vec2(12.9,78.2)),dot(i+vec2(0.,1.),vec2(12.9,78.2)),dot(i+vec2(1.),vec2(12.9,78.2))))*43758.5);
+ return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
 }
 void vertex(){
  local=VERTEX;
@@ -124,10 +133,22 @@ void vertex(){
 }
 void fragment(){
  int id=int(round(UV.x*12.));
+ bool small=shoulder_height<1.28;
+ bool sleeve=UV.y<.5;
+ // Straight garment edges, independent of the triangle layout.
+ float hem=small?.815:.885;
+ float cuff=small?.872:.918;
+ float ankle=small?.092:.1;
+ if(sleeve){ if(id==0||id==1||id==8) id=local.y>cuff?1:0; }
+ else {
+  if(id==0 && local.y<(small?1.36:1.499)) id=1;
+  if(id==1||id==2||id==8) id=local.y>hem?1:2;
+  if(id==2||id==3) id=local.y>ankle?2:3;
+ }
  vec3 c=skin;
  if(id==1)c=coat;
  if(id==2)c=jeans;
- if(id==3)c=vec3(.115,.092,.084);
+ if(id==3)c=local.y<.019?mix(shoe,vec3(.62,.58,.52),.75):shoe;
  if(id==4)c=hair;
  if(abs(local.x)>.072 && local.z<.056 && local.z>-.008 && (abs(local.y-1.625)<.033 || abs(local.y-1.486)<.03) && id==4)c=skin;
  if(id==5)c=skin*vec3(.86,.61,.65);
@@ -141,17 +162,26 @@ void fragment(){
   float cheek=length(vec2((abs(local.x)-.052)*1.3,local.y-(shoulder_height<1.28?1.466:1.605)));
   c*=mix(vec3(1.),vec3(1.06,.85,.82),smoothstep(.05,.1,local.z)*(1.-smoothstep(.008,.045,cheek)));
  }
- if(id==8)c=coat*.56;
- if(id==1||id==2){
-  c*=.93+.031*sin(local.y*128.+sin(local.x*32.+local.z*15.)*2.)+.028*sin(local.x*78.);
-  if(id==1&&local.z>.06&&abs(local.x)<.004)c*=.33;
+ float detail=1.-smoothstep(.0015,.006,fwidth(local.y));
+ if(id==1){
+  float edge=sleeve?local.y-cuff:local.y-hem;
+  bool band=edge<(sleeve?.042:.05);
+  if(style==1 && local.y<(small?1.41:1.55) && !band && mod(local.y,.056)<.017) c=mix(coat,vec3(.86,.83,.76),.82);
+  if(style==3 && local.y>shoulder_height-.1 && local.y<(small?1.41:1.55)) c=coat*.55;
+  // Ribbed cuffs, hem and collar. Broad soft folds instead of a printed wave.
+  bool roll=!sleeve && local.y>(small?1.335:1.478) && abs(local.x)<.125;
+  float around=atan(local.x-(sleeve?sign(local.x)*.24:0.),local.z)*(sleeve?26.:70.);
+  if(band||roll) c*=.8+.09*sin(around)*detail;
+  else c*=.95+.1*noise(vec2(local.x*7.+local.z*4.,local.y*11.));
+  if(style==2 && !sleeve && !roll && local.z>.06 && abs(local.x)<.0035) c*=.45;
  }
+ if(id==2) c*=.92+.15*noise(vec2(local.x*9.,local.y*6.+local.z*5.));
  ALBEDO=c*(.74+.26*smoothstep(.0,.44,local.y));
  ROUGHNESS=id==7?.21:(id==4?.46:(id==0?.58:.81));
  if(id==1 || id==2){
   float seam=abs(abs(local.x)-.102);
   if(id==2 && local.y<.81 && local.z>.02) ALBEDO*=1.-.23*(1.-smoothstep(.0,.004,seam));
-  if(id==1 && local.z>.075 && abs(local.x)<.009 && local.y>1.01 && local.y<1.4){
+  if(id==1 && style==2 && local.z>.075 && abs(local.x)<.009 && local.y>1.01 && local.y<1.4){
    float d=length(vec2(local.x,mod(local.y,.081)-.0405));
    ALBEDO=mix(vec3(.56,.39,.2),ALBEDO,smoothstep(.005,.008,d));
   }
