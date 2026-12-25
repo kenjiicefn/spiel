@@ -30,7 +30,7 @@
    "head_sha": "0f8d65131827d331e4efc384385373aa9c2313c9",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T15:05:13Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -248,8 +248,8 @@
    "head_sha": "76e8024187117f39b87a242f6c2c972dba1c36e6",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T14:59:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -644,5 +644,5 @@
    }
   }
  ],
- "at": 1798211124701
+ "at": 1798211138655
 }
