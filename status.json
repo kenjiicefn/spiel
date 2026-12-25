@@ -24,14 +24,98 @@
  ],
  "runs": [
   {
+   "id": 51810178332,
+   "run_number": 1192,
+   "head_branch": "team/laden",
+   "head_sha": "724a00e578a1045a7f64b3e784cd78f338d4483e",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T15:52:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51810177656,
+   "run_number": 1191,
+   "head_branch": "team/npc",
+   "head_sha": "b8842ab0a9b12ecaa2f77bb825bf224810ed2e0b",
+   "display_title": "Gäste – freie Terrassenseite, Rückweg und Blick beim Abbiegen",
+   "created_at": "2026-12-25T15:52:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51810176801,
+   "run_number": 1190,
+   "head_branch": "team/kern",
+   "head_sha": "a37902e4ebd16c921fdfa4ff908bb280b4a6722e",
+   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
+   "created_at": "2026-12-25T15:52:48Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51810172064,
+   "run_number": 1189,
+   "head_branch": "team/laden",
+   "head_sha": "724a00e578a1045a7f64b3e784cd78f338d4483e",
+   "display_title": "Untere Vitrinenreihe zeigt echte Ware",
+   "created_at": "2026-12-25T15:52:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51810171446,
+   "run_number": 1188,
+   "head_branch": "team/npc",
+   "head_sha": "b8842ab0a9b12ecaa2f77bb825bf224810ed2e0b",
+   "display_title": "Jule beugt sich zum Tisch und wischt mit Tuch",
+   "created_at": "2026-12-25T15:52:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51810171228,
+   "run_number": 1187,
+   "head_branch": "team/kern",
+   "head_sha": "a37902e4ebd16c921fdfa4ff908bb280b4a6722e",
+   "display_title": "Hinweise an den Stationen nennen die Aktion oder den Grund",
+   "created_at": "2026-12-25T15:52:46Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51807995678,
    "run_number": 1186,
    "head_branch": "team/kern",
    "head_sha": "22d3a03f0440c55f9ff64be758c6acac73794fd1",
    "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
    "created_at": "2026-12-25T15:35:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -532,145 +616,7 @@
     "expires_at": "2027-01-24T15:26:51Z",
     "created_at": "2026-12-25T15:26:56Z"
    }
-  },
-  {
-   "id": 51806450736,
-   "run_number": 1166,
-   "head_branch": "team/kern",
-   "head_sha": "ed90633911c805083b6eeb545d4c0ff02956f5df",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T15:22:36Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51806448326,
-   "run_number": 1165,
-   "head_branch": "team/spielsystem",
-   "head_sha": "7986b86d1aff318fdf28583e8dfad8b0388e94b2",
-   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
-   "created_at": "2026-12-25T15:22:35Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51806445890,
-   "run_number": 1164,
-   "head_branch": "team/interface",
-   "head_sha": "5ea75d5cf10fb04154d941286ad0c2cab1fc46dc",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T15:22:34Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.759",
-   "combined": true,
-   "file": {
-    "id": 17857205280,
-    "size_in_bytes": 112780426,
-    "expires_at": "2027-01-24T15:24:17Z",
-    "created_at": "2026-12-25T15:24:23Z"
-   }
-  },
-  {
-   "id": 51806445890,
-   "run_number": 1164,
-   "head_branch": "team/interface",
-   "head_sha": "5ea75d5cf10fb04154d941286ad0c2cab1fc46dc",
-   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
-   "created_at": "2026-12-25T15:22:34Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.759",
-   "combined": false,
-   "file": {
-    "id": 17856653378,
-    "size_in_bytes": 104436863,
-    "expires_at": "2027-01-24T15:23:20Z",
-    "created_at": "2026-12-25T15:23:26Z"
-   }
-  },
-  {
-   "id": 51806445711,
-   "run_number": 1163,
-   "head_branch": "team/kern",
-   "head_sha": "ed90633911c805083b6eeb545d4c0ff02956f5df",
-   "display_title": "Fischgrät, Schachbrett, Terrazzo und Wandfarben im Oberflächenshader",
-   "created_at": "2026-12-25T15:22:34Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.758",
-   "combined": true,
-   "file": {
-    "id": 17857325191,
-    "size_in_bytes": 112780430,
-    "expires_at": "2027-01-24T15:23:57Z",
-    "created_at": "2026-12-25T15:24:03Z"
-   }
-  },
-  {
-   "id": 51806445245,
-   "run_number": 1162,
-   "head_branch": "team/laden",
-   "head_sha": "3d24713a174dd172b88ef9c3098d3054c4356235",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T15:22:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.757",
-   "combined": true,
-   "file": {
-    "id": 17857220009,
-    "size_in_bytes": 112780428,
-    "expires_at": "2027-01-24T15:23:50Z",
-    "created_at": "2026-12-25T15:23:56Z"
-   }
-  },
-  {
-   "id": 51806445245,
-   "run_number": 1162,
-   "head_branch": "team/laden",
-   "head_sha": "3d24713a174dd172b88ef9c3098d3054c4356235",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T15:22:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.757",
-   "combined": false,
-   "file": {
-    "id": 17857010498,
-    "size_in_bytes": 104653766,
-    "expires_at": "2027-01-24T15:23:46Z",
-    "created_at": "2026-12-25T15:23:52Z"
-   }
   }
  ],
- "at": 1798213010101
+ "at": 1798213992602
 }
