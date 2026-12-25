@@ -409,7 +409,7 @@ func needs_help(s):
 
 func action(s, i, actor = 1):
 	if i>=SIDE_ORDER and i<SIDE_ORDER+140: return set_side(s,i-SIDE_ORDER)
-	if i>=M.Style.ORDER and i<M.Style.ORDER+20: return M.Style.action(game.get_ref(),s,i)
+	if i>=M.Style.ORDER and i<M.Style.ORDER+30: return M.Style.action(game.get_ref(),s,i)
 	if i>=470: return District.action(game.get_ref(),s,i,actor)
 	if i in [462,463,464,465]:
 		if actor!=1 or !s.get("security",0): return "Nur mit Sicherheitsdienst im Hostbüro"

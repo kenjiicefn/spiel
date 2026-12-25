@@ -28,6 +28,11 @@ func run():
 		g.biz.action(s,A.ORDER+bad,1)
 		assert(s.money==500 and s.wall==7 and s.floor==5)
 	if g.role_for_order(860)==1 and g.role_for_order(A.ORDER)!=0: assert(g.role_for_order(A.ORDER)==4 and g.role_for_order(A.ORDER+15)==4)
+	s.money=0
+	for k in A.LOGOS.size():
+		g.biz.action(s,A.ORDER+20+k,1)
+		assert(s.logo==k and s.money==0)
+	assert(g.biz.action(s,A.ORDER+27,1)=="Ungültige Auswahl")
 	# A save from before this feature starts with the original look.
 	s.erase("wall")
 	s.erase("floor")
