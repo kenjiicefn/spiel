@@ -88,12 +88,20 @@
    "head_sha": "b2b6b951b1f8181640beb4c2c7d602b1cd362ca0",
    "display_title": "H öffnet das Smartphone",
    "created_at": "2026-12-25T16:03:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.790",
+   "combined": true,
+   "file": {
+    "id": 17859170483,
+    "size_in_bytes": 114458275,
+    "expires_at": "2027-01-24T16:04:31Z",
+    "created_at": "2026-12-25T16:04:38Z"
+   }
   },
   {
    "id": 51811439909,
@@ -708,5 +716,5 @@
    }
   }
  ],
- "at": 1798214679784
+ "at": 1798214695450
 }
