@@ -12,14 +12,12 @@ var exterior_title
 var board=preload("res://laden/speisekarte.gd").new()
 var desk=preload("res://laden/arbeitsplatz.gd").new()
 var register
-var tabs = []
 var shop_mats = []
 var daylight
 var sky_env
 var shine
 var lights = []
 var last_look = []
-var last_guest = ""
 var entrance
 var pickup=preload("res://laden/abholung.gd").new()
 var doors=preload("res://laden/wc_tueren.gd").new()

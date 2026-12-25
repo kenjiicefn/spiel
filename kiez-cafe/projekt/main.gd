@@ -610,6 +610,22 @@ func wanted():
 	for item in items:
 		if state.stock[item] == 0: return item
 	return items[0]
+# What E does at this place right now, including the reason when it does nothing.
+func station_hint(id):
+	if id==13 and carrying: return "E   ·   Paket einräumen"
+	if id==3 and state.open and state.time>=state.arrive: return "Kasse   ·   "+order_name()+" servieren"
+	if id<2:
+		if state.jobs[id]>0:
+			var point=1.-state.jobs[id]/maxf(.01,state.lengths[id])
+			if state.attempt[id]: return dish_name(id)+" läuft   ·   %.1f s"%state.jobs[id]
+			return "Jetzt E   ·   Perfekte Extraktion" if point>=.5 and point<=.82 else dish_name(id)+" läuft   ·   E im grünen Bereich"
+		if state.on_tray[id]: return "Fertige Tassen zuerst abstellen"
+		var gap=biz.missing(state,id)
+		return biz.ING[gap]+" nachbestellen   ·   Cafébüro" if gap>=0 else "E   ·   "+dish_name(id)+" zubereiten"
+	if id==2: return "E   ·   Backofen öffnen"
+	if id==4: return "E   ·   Cafébüro öffnen"
+	return NAMES[id]
+
 func dish_name(id): return biz.title(state,id) if biz.has_method("title") else FOOD[id]
 func order_name():
 	var items = basket()
@@ -1041,7 +1057,7 @@ func _process(dt):
 			hint.text = "Tisch %d abräumen   ·   +%d €" % [target - 13, guests.tip(state)]
 		elif target >= 0:
 			hint.show()
-			hint.text = ("Paket einräumen" if target == 13 and carrying else NAMES[target]) + ("   ·   " + order_name() + " servieren" if target == 3 and state.open and state.time>=state.arrive else "")
+			hint.text = station_hint(target)
 	if playing and page=="" and !build.active and seat_camera==null:
 		if state.hands.has(multiplayer.get_unique_id()):
 			if target!=-8 and pos.distance_to(POINTS[3])<2.55 and (POINTS[3]-pos).normalized().dot(-Vector2(sin(yaw),cos(yaw)))>.25:
