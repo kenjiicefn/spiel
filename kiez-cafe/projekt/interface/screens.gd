@@ -194,7 +194,7 @@ func key():
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
 		return str([s.day,s.minute>=1200,s.money,s.roster,s.duty,s.crew,s.care,s.sick,s.leave_until,s.contracts,s.strain,s.stars,s.morale])
-	return str([s.get("logo",0),s.get("wall",0),s.get("floor",0),s.get("fruit",[]),s.get("fruit_menu",{}),s.get("fixtures",{}),s.get("cctv",[]),s.get("extra",[]),s.get("vault",0),s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.get("logo",0),s.get("paper",0),s.get("wall",0),s.get("floor",0),s.get("fruit",[]),s.get("fruit_menu",{}),s.get("fixtures",{}),s.get("cctv",[]),s.get("extra",[]),s.get("vault",0),s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var district=preload("res://interface/kiez.gd").new()
 var recipe_page=0
 func turn_recipes():
@@ -843,20 +843,21 @@ func decor():
 	var compact=s.has("wall")
 	for i in 3:
 		var x = 94 + i * 424
-		box(x, 366 if compact else 378, 404, 96 if compact else 316, PAPER)
+		box(x, 362 if compact else 378, 404, 84 if compact else 316, PAPER)
 		var name=["Kiezklassiker", "Terrakotta", "Hafenblau"][i]
 		if compact:
-			for j in 3: box(x + 18 + 30 * j, 382, 26, 64, palette[i][j], 7)
-			txt(name, x + 122, 374, 270, 34, 20)
-			btn("Ausgewählt" if s.theme == i else "Übernehmen", x + 122, 412, 264, 40, g.send.bind(41 + i), MINT if s.theme == i else GREEN, 17, !g.can_manage(4))
+			for j in 3: box(x + 18 + 30 * j, 374, 26, 60, palette[i][j], 7)
+			txt(name, x + 122, 366, 270, 32, 20)
+			btn("Ausgewählt" if s.theme == i else "Übernehmen", x + 122, 401, 264, 37, g.send.bind(41 + i), MINT if s.theme == i else GREEN, 17, !g.can_manage(4))
 		else:
 			for j in 3: box(x + 24 + 122 * j, 402, 110, 112, palette[i][j], 14)
 			txt(name, x + 26, 536, 345, 44, 25)
 			btn("Ausgewählt" if s.theme == i else "Übernehmen", x + 24, 611, 357, 55, g.send.bind(41 + i), MINT if s.theme == i else GREEN)
 	if !compact: return
 	var style_rules=g.biz.M.get_script_constant_map().Style
-	swatches("Wandfarbe",style_rules.WALLS,s.wall,style_rules.ORDER,style_rules.WALL_PRICE,476,palette[s.theme][0])
-	swatches("Boden",style_rules.FLOORS,s.floor,style_rules.ORDER+10,style_rules.FLOOR_PRICE,604,"")
+	swatches("Wandfarbe",style_rules.WALLS,s.wall,style_rules.ORDER,style_rules.WALL_PRICE,453,palette[s.theme][0])
+	swatches("Boden",style_rules.FLOORS,s.floor,style_rules.ORDER+10,style_rules.FLOOR_PRICE,567 if !s.has("paper") else 646,"")
+	if s.has("paper"): papers(s,style_rules,561)
 
 # Emblem next to the name on the shop front, click steps through the motifs.
 func emblems(s):
@@ -875,21 +876,59 @@ func emblems(s):
 		place(icon,564,274,49,49)
 
 # One row of materials. The current one is marked, others show their price.
+# Wallpaper keeps the wall colour, so it is a plain choice of motifs.
+func papers(s,rules,y):
+	box(94,y,1252,78,PAPER)
+	txt("Tapete",116,y+8,150,32,20)
+	txt("%d €"%rules.PAPER_PRICE,116,y+40,150,28,17,SOFT)
+	for k in rules.PAPERS.size():
+		var price=rules.PAPER_PRICE if k else 0
+		var active=s.paper==k
+		var b=btn("",270+k*266,y+11,256,56,g.send.bind(rules.ORDER+rules.PAPER+k),MINT if active else "e2ebe3",17,active or !g.can_manage(4) or s.money<price)
+		if active: b.add_theme_stylebox_override("disabled",style(MINT,8))
+		var art=Control.new()
+		art.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		art.draw.connect(motif.bind(art,k))
+		place(art,278+k*266,y+18,42,42)
+		txt(rules.PAPERS[k]+("   ✓" if active else ""),332+k*266,y+11,190,56,17)
+
+func motif(art,k):
+	art.draw_rect(Rect2(0,0,42,42),Color("7d9a84"))
+	var light=Color("b4c9b6")
+	var dark=Color("4d6655")
+	if k==1:
+		for i in 3:
+			art.draw_rect(Rect2(3+i*14,0,8,42),light)
+			art.draw_line(Vector2(1+i*14,0),Vector2(1+i*14,42),dark)
+	elif k==2:
+		for i in 4:
+			art.draw_line(Vector2(i*14,0),Vector2(0,i*14),dark)
+			art.draw_line(Vector2(42-i*14,0),Vector2(42,i*14),dark)
+			art.draw_line(Vector2(i*14,42),Vector2(42,i*14),dark)
+			art.draw_line(Vector2(42-i*14,42),Vector2(0,i*14),dark)
+		for i in 9: art.draw_circle(Vector2(7+i%3*14,7+int(i/3)*14),2.4,light)
+	elif k==3:
+		art.draw_line(Vector2(21,42),Vector2(21,2),dark,1.4)
+		for i in 6:
+			var side=1 if i%2 else -1
+			var at=Vector2(21,37-i*6)
+			art.draw_colored_polygon(PackedVector2Array([at,at+Vector2(side*6,-8),at+Vector2(side*15,-7),at+Vector2(side*9,-1)]),light)
+
 func swatches(title,entries,current,first,price,y,own):
-	box(94,y,1252,118,PAPER)
-	txt(title,116,y+14,150,34,20)
-	txt("%d €"%price,116,y+50,150,30,17,SOFT)
+	box(94,y,1252,102,PAPER)
+	txt(title,116,y+10,150,34,20)
+	txt("%d €"%price,116,y+46,150,30,17,SOFT)
 	var w=1066./entries.size()
 	for k in entries.size():
 		var x=270+k*w
 		var tone=entries[k][1] if entries[k][1]!="" else own
-		var b=btn("",x,y+14,w-10,54,g.send.bind(first+k),tone,16,k==current or !g.can_manage(4) or g.state.money<price)
+		var b=btn("",x,y+10,w-10,54,g.send.bind(first+k),tone,16,k==current or !g.can_manage(4) or g.state.money<price)
 		b.tooltip_text=entries[k][0]
 		var face=style(tone,8)
 		b.add_theme_stylebox_override("disabled",face)
 		if k==current:
-			txt("✓",x,y+14,w-10,54,24,PAPER if Color(tone).get_luminance()<.45 else INK,1)
-		txt(entries[k][0],x-4,y+74,w-2,30,15,INK if k==current else SOFT,1)
+			txt("✓",x,y+10,w-10,54,24,PAPER if Color(tone).get_luminance()<.45 else INK,1)
+		txt(entries[k][0],x-4,y+66,w-2,30,15,INK if k==current else SOFT,1)
 
 func choose_skill(id):
 	choice = id if choice != id else -1
