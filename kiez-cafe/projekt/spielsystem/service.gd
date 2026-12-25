@@ -12,6 +12,7 @@ static func init(s):
 	if !s.has("fruit"): s.fruit=[0,0,0]
 	Management.init(s)
 	preload("res://spielsystem/viertel.gd").init(s)
+	preload("res://spielsystem/touren.gd").init(s)
 	preload("res://spielsystem/winter.gd").init(s)
 	preload("res://spielsystem/sauber.gd").init(s)
 	preload("res://ausbau/ausbau.gd").prepare(s)
@@ -91,6 +92,7 @@ static func review(s,perfect):
 static func close(s):
 	if s.get("settled",0)>=s.day: return
 	preload("res://spielsystem/viertel.gd").close(s)
+	preload("res://spielsystem/touren.gd").close(s)
 	Management.close(s)
 	s.guard_summary=[s.get("guard_wages",0),s.get("guard_reports",0)]
 	s.guard_active=false
@@ -164,6 +166,9 @@ static func admin(g):
 	s.goal_wins=15
 	s.district=127
 	s.interior=31
+	s.van=true
+	s.branch=3
+	s.branch_goods=180
 	# Fill the fully upgraded warehouse only in the unsaved admin café.
 	var supply=preload("res://spielsystem/winter.gd")
 	var amount=supply.capacity(s)

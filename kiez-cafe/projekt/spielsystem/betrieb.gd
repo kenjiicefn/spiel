@@ -1,6 +1,7 @@
 extends RefCounted
 const Workshop=preload("res://spielsystem/werkstatt.gd")
 const District=preload("res://spielsystem/viertel.gd")
+const Tours=preload("res://spielsystem/touren.gd")
 const Ausbau=preload("res://ausbau/ausbau.gd")
 const Goal=preload("res://spielsystem/schichtziel.gd")
 const Service=preload("res://spielsystem/service.gd")
@@ -413,6 +414,7 @@ func needs_help(s):
 	return s.money<6
 
 func action(s, i, actor = 1):
+	if i>=Tours.ORDER and i<Tours.ORDER+20: return Tours.action(game.get_ref(),s,i)
 	if i>=SIDE_ORDER and i<SIDE_ORDER+140: return set_side(s,i-SIDE_ORDER)
 	if i>=M.Recipe.ORDER and i<M.Recipe.ORDER+40: return M.Recipe.action(s,i)
 	if i>=M.Style.ORDER and i<M.Style.ORDER+30: return M.Style.action(game.get_ref(),s,i)
@@ -639,6 +641,7 @@ func advance(s, dt):
 	preload("res://spielsystem/tischruhe.gd").check(game.get_ref(),s)
 	preload("res://spielsystem/winter.gd").advance(s,game.get_ref())
 	var g = game.get_ref()
+	Tours.step(g,s)
 	var w = g.wanted()
 	if s.minute<1200.:
 		s.minute=minf(1200.,s.minute+dt)
