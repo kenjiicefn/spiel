@@ -8,6 +8,9 @@ const Studio=preload("res://ausbau/wohnstudio.gd")
 const Tag=preload("res://laden/arbeitsplatz.gd")
 const SHOP=[[7,15,16,17,18,6,11,8,9,10,12,13,14,23,24,25],[19,20,21,22,26,27,28,31,29,30,32,33,34,35,36,37]]
 const CENTRES=[11.6,36.4]
+# Department per display row, ground floor first.
+const AREAS=[["SITZEN","TISCHE  ·  HOCKER","PFLANZEN  ·  LICHT","REGALE  ·  VITRINEN","AUSSTATTUNG","GRÜN  ·  LEUCHTEN"],["WÄNDE  ·  TÜREN","THEKEN","KÜCHE  ·  VORRAT","KASSEN  ·  TRESEN","ECKEN  ·  AUFSÄTZE","GESCHIRR  ·  KRÄUTER"]]
+const PAINT=[["6d978a","dcb79a","93a88a"],["d99a86","7f9a9c","e0c08c"]]
 const WOOD="9b623e"
 const GOLD="dcb674"
 const DARK="182f31"
@@ -182,7 +185,8 @@ func hall(shop):
 	var b=Craft.new(shell,true)
 	b.box(Vector3(0,-.044,5.5),Vector3(9.2,.09,11),"bc9e7c")
 	b.box(Vector3(0,7.37,5.5),Vector3(9.46,.22,11.38),tone)
-	b.box(Vector3(0,3.61,11),Vector3(9.2,7.29,.16),"d2bd9b")
+	for y in [3.44,7.25]: b.box(Vector3(1. if y<4. else 0.,y,5.5),Vector3(7.06 if y<4. else 8.94,.02,10.9),"efe8da")
+	b.box(Vector3(0,3.61,11),Vector3(9.2,7.29,.16),PAINT[shop][0])
 	for side in [-1,1]:
 		b.box(Vector3(side*4.55,3.65,5.5),Vector3(.16,7.3,11),"e2d5bd")
 		for j in 17:
@@ -190,7 +194,17 @@ func hall(shop):
 		for level in 2:
 			var h=3.65*level
 			city.glass(x+side*1.86,h+1.53,23.,1.43,3.06,.023)
-			for i in 19: b.box(Vector3(side*4.45,h+1.55,.47+i*.55),Vector3(.07,3.13,.061),WOOD)
+			if side<0:
+				for i in 19: b.box(Vector3(side*4.45,h+1.55,.47+i*.55),Vector3(.07,3.13,.061),WOOD)
+			else:
+				# Oak wainscot, a painted bay and a named department for each row.
+				for i in 40: b.box(Vector3(4.45,h+.5,.38+i*.262),Vector3(.05,1.,.236),WOOD)
+				b.box(Vector3(4.43,h+1.03,5.5),Vector3(.1,.05,10.8),GOLD)
+				for row in 3:
+					var z=4.14+row*2.48
+					b.box(Vector3(4.452,h+2.05,z),Vector3(.036,1.9,2.2),PAINT[shop][row])
+					b.box(Vector3(4.415,h+2.62,z),Vector3(.05,.36,1.9),DARK)
+					label(AREAS[shop][3*level+row],base+Vector3(4.385,h+2.62,z),.15,-PI/2)
 			b.box(Vector3(side*2.85,h+1.48,0),Vector3(3.43,.31,.16),tone)
 			for i in 3:
 				b.box(Vector3(side*(1.12+i*.67),h+1.54,0),Vector3(.052,3.12,.11),DARK)
@@ -265,8 +279,8 @@ func hall(shop):
 		var lamp=OmniLight3D.new()
 		add_child(lamp)
 		lamp.position=centre
-		lamp.omni_range=7.
-		lamp.light_energy=.78
+		lamp.omni_range=8.
+		lamp.light_energy=1.15
 		lamp.light_color=Color("ffe7c2")
 	var pay=base+Vector3(2.95,0,1.48)
 	tills.append(Vector2(pay.x,pay.z))

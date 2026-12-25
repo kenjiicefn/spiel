@@ -13,3 +13,6 @@ Der Import bündelt die Geometrie nach Material, erhält die lokale Ausrichtung 
 
 ## Brunnenwasser
 `strahl.gdshader` biegt 21 durchscheinende Strahlen entlang ihrer Wurfbahn, `becken.gdshader` zeichnet Ringe an der Auftrefflinie. Vergleich (links vorher, rechts nachher): `vorschau/brunnen.jpg`.
+
+## Kaufhäuser
+Wohnwerk und Bauhof haben helle Decken, Eichenvertäfelung und je Podestreihe ein Abteilungsschild. Der Raumputz kommt aus `sight.gdshader` (kern). Vergleich (oben vorher, unten nachher): `vorschau/kaufhaus.jpg`.
