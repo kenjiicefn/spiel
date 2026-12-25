@@ -399,7 +399,7 @@ func business(s, b, w, food, order_name, total):
 	# String lights go dark while the announced power cut lasts.
 	var event=s.get("event",{})
 	var dark=event.get("id",-1)==0 and event.get("stage",0)==1 and event.get("choice",-1)!=0
-	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open, dark, s.get("wall",0), s.get("floor",0), s.get("logo",0)]
+	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open, dark, s.get("wall",0), s.get("floor",0), s.get("logo",0), s.get("paper",0)]
 	if look != last_look:
 		last_look = look
 		var paint=Vector3(-1,-1,-1)
@@ -408,6 +408,7 @@ func business(s, b, w, food, order_name, total):
 			mat.set_shader_parameter("venue", s.theme)
 			mat.set_shader_parameter("wall_paint",paint)
 			mat.set_shader_parameter("floor_style",s.get("floor",0))
+			mat.set_shader_parameter("paper_style",s.get("paper",0))
 		daylight.light_energy = 0.17 if s.evening else [1.28,.88,.57][cover]
 		daylight.light_color = Color("b1c9ff" if s.evening else "ffebc8")
 		sky_env.ambient_light_color = Color("b9bfd7" if s.evening else "f5e8da")
