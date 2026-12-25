@@ -77,11 +77,18 @@ const BOARD=10012
 const RACK=10013
 const SALON=10030
 
+# Shelf bays and pallets of the storage hall.
+const HALL=10040
+const Regale=preload("res://ausbau/regale.gd")
+static func in_hall(id):
+	return id>=HALL and id<HALL+Regale.HOMES.size()
+
 static func in_salon(id):
 	return id>=SALON and id<SALON+6
 
 static func model(g,id):
 	if in_salon(id): return g.city.wing.salon.pieces[id-SALON]
+	if in_hall(id): return g.city.wing.salon.bays.pieces[id-HALL]
 	if id==EXPRESS: return g.city.express_bar
 	if id>=10014: return g.city.pots[id-10014]
 	if id==RACK: return g.city.dry_rack
@@ -99,7 +106,7 @@ static func copy_model(g,id):
 	if id==RACK: copy.position=Vector3(-2.77,0,7.54)
 	elif id==EXPRESS: copy.position=Vector3(-2.4,0,1.)
 	elif id==COUNTER: copy.position=Vector3(.4,0,1.)
-	elif id>=FIX and id!=BOARD and !in_salon(id):
+	elif id>=FIX and id!=BOARD and !in_salon(id) and !in_hall(id):
 		var pivot_at=copy.get_meta("original")
 		copy.position=Vector3(-pivot_at.x,0,-pivot_at.y)
 	copy.show()
@@ -228,6 +235,8 @@ func validate(g):
 	if in_salon(held):
 		if point.x<94. or point.y> -5.: return "Im Lesesalon platzieren"
 		return g.city.wing.salon.placement_error(held-SALON,point,turns,[g.pos]+g.poses.values().map(func(p):return p[0]))
+	if in_hall(held):
+		return g.city.wing.salon.bays.placement_error(held-HALL,point,turns,[g.pos]+g.poses.values().map(func(p):return p[0]))
 	if held==RACK:
 		if turns%2: return "Regal längs stellen, damit beide Gänge frei bleiben"
 		if point.x<2.35 or point.x>3.5 or point.y< -7.76 or point.y> -7.24: return "Im Lager zwischen den Gängen platzieren"
@@ -486,6 +495,17 @@ func step(g):
 				if depth<best:
 					best=depth
 					focus=SALON+k
+		if g.pos.x>0. and g.pos.x<6. and g.pos.y< -9.7 and g.city.wing.salon.store_extension.is_visible_in_tree():
+			var bays=g.city.wing.salon.bays
+			for k in bays.pieces.size():
+				var offset=bays.placements[k][0]-g.pos
+				var half=Regale.span(k,bays.placements[k][1])
+				var hit=AABB(Vector3(offset.x-half.x,-1,offset.y-half.y),Vector3(half.x*2.,2.,half.y*2.)).intersects_ray(Vector3.ZERO,Vector3(dir.x,0,dir.y))
+				if hit==null: continue
+				var depth=Vector2(hit.x,hit.z).length()
+				if depth<best:
+					best=depth
+					focus=HALL+k
 		if g.city.has_method("sync_fixed") and g.pos.y< -5. and g.city.dry_rack.visible:
 			var diff=g.city.rack_center-g.pos
 			var rect=Rect2(diff-Vector2(.49,1.74),Vector2(.98,3.48))
@@ -532,6 +552,7 @@ func step(g):
 	if reach!=0.: distance=reach
 	point=(g.pos+dir*distance).snapped(Vector2.ONE*.25)
 	if held>=10 and held<FIX: point=snap_module(g.state,point)
+	elif in_hall(held): point=g.city.wing.salon.bays.snap(held-HALL,turns,g.pos+dir*distance)
 	reason=validate(g)
 	ghost.position=Plan.world(point)+Vector3.UP*(2.88 if held==BOARD else 0.)
 	ghost.rotation.y=turns*PI/2
@@ -813,6 +834,7 @@ func sell_stored(g,k):
 
 static func fixed_span(id,angle):
 	if in_salon(id): return preload("res://ausbau/salon.gd").piece_span(id-SALON,angle)
+	if in_hall(id): return Regale.span(id-HALL,angle)
 	if id==EXPRESS: return Vector2(1.28,.67)
 	if id>=10014: return Vector2.ONE*.39
 	if id==RACK: return Vector2(.62,1.94)

@@ -252,7 +252,5 @@ func in_store(p):
 	if !store.visible: return false
 	if p.y> -10.4: return abs(p.x-4.48)<.49
 	if salon.store_extension.visible:
-		if p.y< -18.49: return p.x>1.88 and p.x<4.12 and p.y> -22.98
-		if p.y< -13.79: return p.x>1.41 and p.x<4.59
-		return p.x>.36 and p.x<5.64
+		return p.x>.36 and p.x<5.64 and p.y> -22.98 and salon.bays.allowed(p)
 	return p.x>.36 and p.x<5.64 and p.y> -12.98
