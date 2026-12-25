@@ -44,12 +44,20 @@
    "head_sha": "b03509fcd76687502140540108032ece9553b62d",
    "display_title": "Café komplett aus Blender: Raumhülle, Theken, Tische, Regale, Waschrä…",
    "created_at": "2026-12-25T18:57:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.817",
+   "combined": true,
+   "file": {
+    "id": 17867161879,
+    "size_in_bytes": 142781920,
+    "expires_at": "2027-01-24T18:58:33Z",
+    "created_at": "2026-12-25T18:58:39Z"
+   }
   },
   {
    "id": 51832755880,
@@ -72,12 +80,20 @@
    "head_sha": "1ba0291303d54901ebbf3c0abadbf42635d3c42b",
    "display_title": "Raumoberfläche liest das Material der Blender-Einbauten",
    "created_at": "2026-12-25T18:57:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.815",
+   "combined": true,
+   "file": {
+    "id": 17866422455,
+    "size_in_bytes": 142781917,
+    "expires_at": "2027-01-24T18:58:32Z",
+    "created_at": "2026-12-25T18:58:39Z"
+   }
   },
   {
    "id": 51830550439,
@@ -588,51 +604,7 @@
     "expires_at": "2027-01-24T16:14:12Z",
     "created_at": "2026-12-25T16:14:18Z"
    }
-  },
-  {
-   "id": 51812669714,
-   "run_number": 1199,
-   "head_branch": "team/laden",
-   "head_sha": "37fc6f416ccd3a7b94044c6d9bc47d0016aed049",
-   "display_title": "Tapete im Café anzeigen",
-   "created_at": "2026-12-25T16:13:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.794",
-   "combined": true,
-   "file": {
-    "id": 17859136675,
-    "size_in_bytes": 115297651,
-    "expires_at": "2027-01-24T16:14:25Z",
-    "created_at": "2026-12-25T16:14:32Z"
-   }
-  },
-  {
-   "id": 51812669334,
-   "run_number": 1198,
-   "head_branch": "team/kern",
-   "head_sha": "056d18793d3882348262a3d81381f1a584889870",
-   "display_title": "Oberflächenshader mit drei Tapetenmustern",
-   "created_at": "2026-12-25T16:13:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.793",
-   "combined": true,
-   "file": {
-    "id": 17858592554,
-    "size_in_bytes": 115297648,
-    "expires_at": "2027-01-24T16:14:23Z",
-    "created_at": "2026-12-25T16:14:29Z"
-   }
   }
  ],
- "at": 1798225071548
+ "at": 1798225134895
 }
