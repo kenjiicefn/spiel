@@ -16,6 +16,9 @@
    "ref": "refs/heads/team/npc"
   },
   {
+   "ref": "refs/heads/team/produkte"
+  },
+  {
    "ref": "refs/heads/team/spielsystem"
   },
   {
@@ -24,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 51836502062,
+   "run_number": 1235,
+   "head_branch": "team/produkte",
+   "head_sha": "49b6326458c417c64f7efa2aeff27171c8159c72",
+   "display_title": "Produkte: Backwaren und Bezug aus Blender",
+   "created_at": "2026-12-25T19:28:17Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51836451490,
    "run_number": 1234,
    "head_branch": "team/interface",
    "head_sha": "3c9d2e62fa786c87862209391583966050baa6bd",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T19:27:50Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -572,21 +589,7 @@
     "expires_at": "2027-01-24T17:28:07Z",
     "created_at": "2026-12-25T17:28:13Z"
    }
-  },
-  {
-   "id": 51814058498,
-   "run_number": 1209,
-   "head_branch": "team/kern",
-   "head_sha": "636d11cb6b41e9b953dd627d86c3e3494d3dd16a",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T16:24:06Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
   }
  ],
- "at": 1798226889860
+ "at": 1798226905078
 }
