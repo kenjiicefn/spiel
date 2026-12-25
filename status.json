@@ -128,12 +128,20 @@
    "head_sha": "5ea75d5cf10fb04154d941286ad0c2cab1fc46dc",
    "display_title": "Farbmuster für Wände und Böden auf der Ambiente-Seite",
    "created_at": "2026-12-25T15:22:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.754",
+   "combined": true,
+   "file": {
+    "id": 17856334892,
+    "size_in_bytes": 112780426,
+    "expires_at": "2027-01-24T15:23:33Z",
+    "created_at": "2026-12-25T15:23:38Z"
+   }
   },
   {
    "id": 51805850951,
@@ -616,51 +624,7 @@
     "expires_at": "2027-01-24T15:06:16Z",
     "created_at": "2026-12-25T15:06:21Z"
    }
-  },
-  {
-   "id": 51803953117,
-   "run_number": 1140,
-   "head_branch": "team/laden",
-   "head_sha": "40d2f5b9e79ccb0ac73f49d7068a320c38dc3390",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T15:02:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.735",
-   "combined": true,
-   "file": {
-    "id": 17855806298,
-    "size_in_bytes": 111766507,
-    "expires_at": "2027-01-24T15:04:14Z",
-    "created_at": "2026-12-25T15:04:19Z"
-   }
-  },
-  {
-   "id": 51803953117,
-   "run_number": 1140,
-   "head_branch": "team/laden",
-   "head_sha": "40d2f5b9e79ccb0ac73f49d7068a320c38dc3390",
-   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
-   "created_at": "2026-12-25T15:02:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.735",
-   "combined": false,
-   "file": {
-    "id": 17855836368,
-    "size_in_bytes": 104653391,
-    "expires_at": "2027-01-24T15:03:40Z",
-    "created_at": "2026-12-25T15:03:46Z"
-   }
   }
  ],
- "at": 1798212204191
+ "at": 1798212236010
 }
