@@ -16,7 +16,7 @@ const GROUPS=["Nachbarschaft","Berufstätige","Wochenendgäste"]
 const INTERIOR=[["Zweite Thekenkasse",12,680],["Dusch-WCs für Gäste",20,1400],["Hochregale · 450 je Sorte",28,1950],["Hochregale · 650 je Sorte",42,3800],["Hochregale · 900 je Sorte",58,6900]]
 
 static func init(s):
-	s.merge({"interior":0,"district":0,"campaign":[],"ad_today":[0,0,0,0],"ad_result":[],"ad_visit":false,"ad_seen":false,"ad_repeats":0,"ad_previous":-1,"ad_last_day":-10,"travel":{},"parking_until":[0.,0.,0.,0.]})
+	s.merge({"interior":0,"district":0,"campaign":[],"ad_today":[0,0,0,0],"ad_result":[],"ad_visit":false,"ad_seen":false,"ad_repeats":0,"ad_previous":-1,"ad_last_day":-10,"travel":{},"parking_until":[0.,0.,0.,0.],"coming":{}})
 
 static func owns(s,i):
 	return bool(s.get("district",0)&(1<<i))
@@ -146,33 +146,80 @@ static func close(s):
 		if s.campaign[2]<=0: s.campaign=[]
 		else: s.ad_repeats=mini(4,s.ad_repeats+1)
 
+# Walks from out of sight to a waiting spot beside the entrance: from the side
+# street in the east, or along the pavement from the west end. The lanes stay
+# clear of trees, bins and the bus shelter.
+const WALK=1.55
+const LINES=[
+	[Vector2(17.2,-9),Vector2(17.2,8.9),Vector2(16.4,9.65),Vector2(2.7,9.65),Vector2(1.65,8.35)],
+	[Vector2(-48,8.35),Vector2(-2.2,8.35)],
+	[Vector2(-48,8.35),Vector2(-9.3,8.35),Vector2(-8.5,9.05)],
+	[Vector2(17.2,-9),Vector2(17.2,8.9),Vector2(16.4,9.65),Vector2(13.7,9.65),Vector2(13,9.05)]]
+
+static func length(line):
+	var total=0.
+	for i in range(1,line.size()): total+=line[i-1].distance_to(line[i])
+	return total
+
+# True for guests who share a round at the terminals and never get a call of their own.
+static func shares(s,serial):
+	var capacity=mini(4,2*load("res://spielsystem/lounge.gd").stations(s).size())
+	return capacity>0 and serial%(capacity*2)>0 and serial%(capacity*2)<capacity
+
+static func rides(s,serial):
+	if shares(s,serial): return false
+	return (owns(s,0) and serial%3==1) or (owns(s,4) and serial%6==2)
+
+# The same twelve people come back. Let them leave the street first.
+static func away(s,key):
+	var visit=s.visits[key]
+	if visit.is_empty(): return s.time
+	var loft=visit.size()>3 and visit[3][0].x>90
+	return maxf(s.time,visit[0]+(87. if loft else (64. if visit[1]>=0 else 40.)))
+
+# The next guests set out early, so nobody has to appear at the door.
+static func prepare(s):
+	var serial=int(s.sold+s.lost)
+	var ahead=4 if !load("res://spielsystem/lounge.gd").stations(s).is_empty() else 2
+	if !s.has("coming"): s.coming={}
+	for key in s.coming.keys():
+		if posmod(key-serial,12)>4: s.coming.erase(key)
+	for k in range(1,ahead+1):
+		var key=(serial+k)%12
+		if s.coming.has(key) or rides(s,serial+k): continue
+		# Two guests from the same direction keep some distance.
+		s.coming[key]=[away(s,key)+1.7*int(key%4 in [2,3]),key%4]
+		s.travel.erase(key)
+
 # Reserve the physical bay while the visitor is inside. Indices are the same
 # twelve rotating guest IDs used by the checkout, including lost visits.
 static func route(s):
-	var serial=s.sold+s.lost
+	var serial=int(s.sold+s.lost)
 	var key=serial%12
 	var t=s.time
-	var origin=Vector2(-2.2 if serial%2 else 1.65,8.35)
-	if serial%4==2: origin=Vector2(-8.6,9.82)
-	if serial%4==3: origin=Vector2(12.6,9.82)
-	var bay=-1
-	var start=t
+	if !s.has("coming"): s.coming={}
 	var period=60. if owns(s,6) else 90.
 	var phase=fposmod(t,period)
-	if owns(s,4) and phase<11. and phase>=3.:
-		start+=11.35-phase
-		origin=Vector2(8.4,10.22)
-	elif owns(s,0) and serial%3==1:
-		for i in (4 if owns(s,3) else 2):
-			if s.parking_until[i]>t: continue
-			bay=i
-			origin=Vector2([-3.1,3.1,-13.6,-19.][i],9.88)
-			start=t+7.
-			s.parking_until[i]=t+71.
-			break
-	s.travel[key]=[origin,start,bay]
-	if bay>=0 or origin.y>9.:
-		s.arrive=maxf(s.arrive,start+5.+(absf(origin.x)+origin.y-6.65)/1.7)
+	var trip=[]
+	if !s.coming.has(key):
+		if owns(s,4) and phase<11. and phase>=3.:
+			trip=[Vector2(8.4,10.22),t+11.35-phase,-1]
+		elif owns(s,0) and serial%3==1:
+			for i in (4 if owns(s,3) else 2):
+				if s.parking_until[i]>t: continue
+				trip=[Vector2([-3.1,3.1,-13.6,-19.][i],9.88),t+7.,i]
+				s.parking_until[i]=t+71.
+				break
+	if trip.is_empty():
+		if !s.coming.has(key):
+			# No bus and no free bay. Walk in from the nearer side street.
+			var taken=s.coming.values().any(func(c): return c[1]==0)
+			s.coming[key]=[away(s,key),3 if taken else 0]
+		var line=LINES[s.coming[key][1]]
+		trip=[line.back(),s.coming[key][0]+length(line)/WALK,-1,s.coming[key][1]]
+	s.travel[key]=trip
+	s.arrive=maxf(s.arrive,maxf(t,trip[1])+5.+trip[0].distance_to(Vector2(0,6.65))/1.6)
+	prepare(s)
 
 static func leave(s):
 	var trip=s.get("travel",{}).get((s.sold+s.lost)%12,[])
