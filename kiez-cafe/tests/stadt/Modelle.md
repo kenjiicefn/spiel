@@ -59,3 +59,7 @@ Links vorher, rechts nachher: `vorschau/runde_westend.jpg`.
 `stadt/kurier.gd` fährt den eigenen Lieferwagen aus der Depotgasse in den Verkehr und zurück. Tests: `kurier.gd` (Startzeit über `VERSATZ`), `fernbaum.gd`.
 
 Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorschau/runde_laeden.jpg`.
+
+## Parkende Autos
+
+`fahrzeuge.py` baut für die vier Stellplätze zusätzlich `Park1`, `Park2`, `Park3` und `Park5` mit eigener Vordertür auf der Gehwegseite (`front_door`), Sitz, Fußraum und Türverkleidung. `fahrzeuge_import.gd` speichert sie als `stadt/fahrzeuge/parkN.scn`. Am Steuer sitzt ein Fahrer, das Auto wartet auf seinen Gast.

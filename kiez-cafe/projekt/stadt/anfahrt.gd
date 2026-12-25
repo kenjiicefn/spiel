@@ -77,10 +77,11 @@ func build(city):
 		board.rotation.y=PI
 		board.position.z=-1.42
 		vacancy.append(board)
-		var car=city.cars[[3,1,5,2][i]].duplicate(0)
+		# Someone else drives, the guest rides on the kerb side and gets out there.
+		var car=load("res://stadt/fahrzeuge/park%d.scn"%[3,1,5,2][i]).instantiate()
 		add_child(car)
+		preload("res://kern/crafts.gd").new(car).shade(0,0,6.6,3.8,-.055)
 		car.scale=Vector3.ONE*.92
-		car.get_node("Fahrer").hide()
 		vehicles.append(car)
 		var turn=Node3D.new()
 		car.add_child(turn)
@@ -185,6 +186,20 @@ static func course(t):
 	var dx=maxf(0.,8.-t)-maxf(0.,t-16.)
 	return 10.72+dx*absf(dx)*.98
 
+# Place and heading of a parked car, by the seconds until its bay is free.
+static func drive(bay,left):
+	var offset=maxf(0.,left-64.)
+	var leave=maxf(0.,5.-left)
+	var ramp=smoothstep(.0,3.,offset+leave)
+	return [Vector3(SPOTS[bay]+.93*(offset*offset-leave*leave),0,11.02+1.85*ramp),PI+.28*sin(ramp*PI)*(1 if leave>0 else -1),ramp]
+
+# Seat of the passenger in the street, for the guest who rides along.
+func passenger(bay,left):
+	var place=drive(bay,left)
+	var seat=vehicles[bay].get_meta("sitz")*.92
+	var at=place[0]+seat.rotated(Vector3.UP,place[1])
+	return [Vector2(at.x,at.z),wrapf(place[1]+PI/2.,-PI,PI),at.y]
+
 func step(game,dt):
 	var s=game.state
 	var flags=s.get("district",0)
@@ -201,12 +216,12 @@ func step(game,dt):
 		vacancy[i].text="BELEGT" if left>0 else "FREI"
 		vacancy[i].modulate=Color("f7b466" if left>0 else "95ffd2")
 		if car.visible:
-			var offset=maxf(0.,left-64.)
-			var leave=maxf(0.,5.-left)
-			var ramp=smoothstep(.0,3.,offset+leave)
-			car.position=Vector3(SPOTS[i]+.93*(offset*offset-leave*leave),0,11.02+1.85*ramp)
-			car.rotation.y=PI+.28*sin(ramp*PI)*(1 if leave>0 else -1)
-			indicators[i].visible=ramp>0 and fmod(s.time,.72)<.36
+			var place=drive(i,left)
+			car.position=place[0]
+			car.rotation.y=place[1]
+			for axle in ["Axle0","Axle1"]: car.get_node(axle).rotation.z=place[0].x/(.35*.92)
+			car.get_node("Tuer").rotation.y=1.12*(game.guests.car_door(s,i) if game.guests.has_method("car_door") else 0.)
+			indicators[i].visible=place[2]>0 and fmod(s.time,.72)<.36
 	parts[4].visible=bool(flags&2)
 	parts[5].visible=bool(flags&4)
 	bus.visible=bool(flags&16)
