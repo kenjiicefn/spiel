@@ -44,12 +44,42 @@
    "head_sha": "b84c182cdc8bfbd97f42b3f7edae90395953fd8a",
    "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
    "created_at": "2026-12-25T15:29:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.772",
+   "combined": true,
+   "file": {
+    "id": 17856866745,
+    "size_in_bytes": 112997831,
+    "expires_at": "2027-01-24T15:30:21Z",
+    "created_at": "2026-12-25T15:30:26Z"
+   }
+  },
+  {
+   "id": 51807246469,
+   "run_number": 1177,
+   "head_branch": "team/interface",
+   "head_sha": "b84c182cdc8bfbd97f42b3f7edae90395953fd8a",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T15:29:10Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.772",
+   "combined": false,
+   "file": {
+    "id": 17856223273,
+    "size_in_bytes": 104440280,
+    "expires_at": "2027-01-24T15:30:00Z",
+    "created_at": "2026-12-25T15:30:06Z"
+   }
   },
   {
    "id": 51807245965,
@@ -58,12 +88,42 @@
    "head_sha": "25042561b929b9684a80d726a7e17bdab12c2052",
    "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
    "created_at": "2026-12-25T15:29:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.771",
+   "combined": true,
+   "file": {
+    "id": 17856852359,
+    "size_in_bytes": 112997871,
+    "expires_at": "2027-01-24T15:30:28Z",
+    "created_at": "2026-12-25T15:30:35Z"
+   }
+  },
+  {
+   "id": 51807245965,
+   "run_number": 1176,
+   "head_branch": "team/laden",
+   "head_sha": "25042561b929b9684a80d726a7e17bdab12c2052",
+   "display_title": "Speiseaufzug in der Küche und freier Weg zur Galerie",
+   "created_at": "2026-12-25T15:29:10Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.771",
+   "combined": false,
+   "file": {
+    "id": 17857321419,
+    "size_in_bytes": 104859976,
+    "expires_at": "2027-01-24T15:29:59Z",
+    "created_at": "2026-12-25T15:30:05Z"
+   }
   },
   {
    "id": 51807244946,
@@ -86,12 +146,20 @@
    "head_sha": "b015fbf1d38f4e2165b750a9a9af6200a3ba40ce",
    "display_title": "Baurecht für die Logoauswahl",
    "created_at": "2026-12-25T15:29:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.769",
+   "combined": true,
+   "file": {
+    "id": 17857281823,
+    "size_in_bytes": 112997873,
+    "expires_at": "2027-01-24T15:30:22Z",
+    "created_at": "2026-12-25T15:30:28Z"
+   }
   },
   {
    "id": 51807240162,
@@ -100,12 +168,20 @@
    "head_sha": "25042561b929b9684a80d726a7e17bdab12c2052",
    "display_title": "Ladenschild mit Medaillon aus Blender, sechs Motive",
    "created_at": "2026-12-25T15:29:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.768",
+   "combined": true,
+   "file": {
+    "id": 17857321531,
+    "size_in_bytes": 112997871,
+    "expires_at": "2027-01-24T15:30:28Z",
+    "created_at": "2026-12-25T15:30:34Z"
+   }
   },
   {
    "id": 51807239678,
@@ -114,12 +190,20 @@
    "head_sha": "b84c182cdc8bfbd97f42b3f7edae90395953fd8a",
    "display_title": "Logoauswahl auf der Ambiente-Seite",
    "created_at": "2026-12-25T15:29:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.767",
+   "combined": true,
+   "file": {
+    "id": 17856941575,
+    "size_in_bytes": 112997864,
+    "expires_at": "2027-01-24T15:30:34Z",
+    "created_at": "2026-12-25T15:30:40Z"
+   }
   },
   {
    "id": 51807239194,
@@ -128,12 +212,20 @@
    "head_sha": "cd2228b815a93764fbdfdcfc1474357bb4f19add",
    "display_title": "Logo für das Ladenschild als Auswahl",
    "created_at": "2026-12-25T15:29:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.766",
+   "combined": true,
+   "file": {
+    "id": 17856597320,
+    "size_in_bytes": 112997872,
+    "expires_at": "2027-01-24T15:30:18Z",
+    "created_at": "2026-12-25T15:30:24Z"
+   }
   },
   {
    "id": 51806859452,
@@ -608,73 +700,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 51805823481,
-   "run_number": 1153,
-   "head_branch": "team/interface",
-   "head_sha": "4b9ac742c51b7919ba6830e3b5f378412c347336",
-   "display_title": "Seite Ereignisse im Cafébüro und Hinweis im Spiel",
-   "created_at": "2026-12-25T15:17:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.748",
-   "combined": true,
-   "file": {
-    "id": 17855669374,
-    "size_in_bytes": 112778590,
-    "expires_at": "2027-01-24T15:18:46Z",
-    "created_at": "2026-12-25T15:18:51Z"
-   }
-  },
-  {
-   "id": 51805823474,
-   "run_number": 1152,
-   "head_branch": "team/laden",
-   "head_sha": "c1ab5809837a5a28ade3c58636ca74b65cd1e3f3",
-   "display_title": "Lichterketten gehen bei Stromausfall aus",
-   "created_at": "2026-12-25T15:17:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.747",
-   "combined": true,
-   "file": {
-    "id": 17855433936,
-    "size_in_bytes": 112778592,
-    "expires_at": "2027-01-24T15:18:42Z",
-    "created_at": "2026-12-25T15:18:47Z"
-   }
-  },
-  {
-   "id": 51805823171,
-   "run_number": 1151,
-   "head_branch": "team/spielsystem",
-   "head_sha": "8530aa9e0e99ace6dea3ca468a7c18fbc9611a14",
-   "display_title": "Sieben Ereignisse mit Vorankündigung, drei Antworten und Folgen",
-   "created_at": "2026-12-25T15:17:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.746",
-   "combined": true,
-   "file": {
-    "id": 17856456839,
-    "size_in_bytes": 112778595,
-    "expires_at": "2027-01-24T15:18:41Z",
-    "created_at": "2026-12-25T15:18:46Z"
-   }
   }
  ],
- "at": 1798212587091
+ "at": 1798212651214
 }
