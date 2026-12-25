@@ -1,0 +1,35 @@
+{
+  "manifest": {
+    "manifestVersion": "1.0",
+    "publishingInformation": {
+      "locales": {
+        "de-DE": {
+          "name": "Claude Zentrale",
+          "summary": "Stand der eigenen Claude-Chats abfragen und beantworten.",
+          "description": "Privater Skill: sagt, was die eigenen Claude-Chats gerade tun, liest Fragen vor und schickt gesprochene Antworten zurück.",
+          "examplePhrases": [
+            "Alexa, öffne Claude Zentrale",
+            "Alexa, frag Claude Zentrale was gibt es neues",
+            "Alexa, frag Claude Zentrale wer braucht mich"
+          ],
+          "keywords": []
+        }
+      },
+      "isAvailableWorldwide": false,
+      "distributionCountries": ["DE"],
+      "distributionMode": "PRIVATE",
+      "testingInstructions": "Privater Skill, nur Entwicklungsstufe.",
+      "category": "ORGANIZERS_AND_ASSISTANTS"
+    },
+    "apis": {
+      "custom": {
+        "endpoint": { "uri": "__WORKER_URL__/alexa", "sslCertificateType": "Wildcard" }
+      }
+    },
+    "permissions": [{ "name": "alexa::devices:all:notifications:write" }],
+    "events": {
+      "endpoint": { "uri": "__WORKER_URL__/alexa", "sslCertificateType": "Wildcard" },
+      "publications": [{ "eventName": "AMAZON.MessageAlert.Activated" }]
+    }
+  }
+}

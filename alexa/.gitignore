@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.ask/
+.bau/
+.geheim.json
+.dev.vars
+.wrangler-ausgabe.ndjson

@@ -1,0 +1,127 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "claude zentrale",
+      "intents": [
+        { "name": "AMAZON.YesIntent", "samples": [] },
+        { "name": "AMAZON.NoIntent", "samples": [] },
+        { "name": "AMAZON.NextIntent", "samples": ["später", "überspringen", "nächste frage"] },
+        { "name": "AMAZON.RepeatIntent", "samples": [] },
+        { "name": "AMAZON.HelpIntent", "samples": [] },
+        { "name": "AMAZON.StopIntent", "samples": ["das war alles", "nichts mehr"] },
+        { "name": "AMAZON.CancelIntent", "samples": [] },
+        { "name": "AMAZON.FallbackIntent", "samples": [] },
+        { "name": "AMAZON.NavigateHomeIntent", "samples": [] },
+        {
+          "name": "StandIntent",
+          "slots": [],
+          "samples": [
+            "wie läuft es",
+            "wie läuft es aktuell",
+            "wie es läuft",
+            "wie es aktuell läuft",
+            "was ist der stand",
+            "wie ist der stand",
+            "nach dem stand",
+            "stand",
+            "was machen die chats",
+            "was machen meine chats",
+            "was machen alle",
+            "wer arbeitet gerade"
+          ]
+        },
+        {
+          "name": "NeuigkeitenIntent",
+          "slots": [],
+          "samples": [
+            "was gibt es neues",
+            "gibt es was neues",
+            "ob es was neues gibt",
+            "gibt es neue nachrichten",
+            "neue nachrichten",
+            "nachrichten vorlesen",
+            "lies die nachrichten vor"
+          ]
+        },
+        {
+          "name": "FragenIntent",
+          "slots": [],
+          "samples": [
+            "wer braucht mich",
+            "wer mich braucht",
+            "was brauchst du",
+            "braucht ihr was",
+            "offene fragen",
+            "gibt es offene fragen",
+            "lies die fragen vor",
+            "ich will antworten"
+          ]
+        },
+        {
+          "name": "ChatStandIntent",
+          "slots": [{ "name": "chat", "type": "AMAZON.SearchQuery" }],
+          "samples": [
+            "was macht {chat}",
+            "wie läuft es bei {chat}",
+            "wie steht es um {chat}",
+            "stand von {chat}",
+            "was ist der stand von {chat}"
+          ]
+        },
+        {
+          "name": "AntwortIntent",
+          "slots": [{ "name": "text", "type": "AMAZON.SearchQuery" }],
+          "samples": [
+            "antworte {text}",
+            "antworte mit {text}",
+            "antwort {text}",
+            "meine antwort ist {text}",
+            "sag ihm {text}"
+          ]
+        },
+        {
+          "name": "NachrichtIntent",
+          "slots": [{ "name": "chat", "type": "AMAZON.SearchQuery" }],
+          "samples": [
+            "nachricht an {chat}",
+            "eine nachricht an {chat}",
+            "schick eine nachricht an {chat}",
+            "schreibe an {chat}"
+          ]
+        },
+        {
+          "name": "AuftragIntent",
+          "slots": [{ "name": "text", "type": "AMAZON.SearchQuery" }],
+          "samples": ["neuer auftrag {text}", "neue aufgabe {text}", "auftrag {text}"]
+        }
+      ],
+      "types": []
+    },
+    "dialog": {
+      "delegationStrategy": "SKILL_RESPONSE",
+      "intents": [
+        {
+          "name": "AntwortIntent",
+          "delegationStrategy": "SKILL_RESPONSE",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "text",
+              "type": "AMAZON.SearchQuery",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": { "elicitation": "Elicit.Slot.Antwort.text" }
+            }
+          ]
+        }
+      ]
+    },
+    "prompts": [
+      {
+        "id": "Elicit.Slot.Antwort.text",
+        "variations": [{ "type": "PlainText", "value": "Was soll ich antworten?" }]
+      }
+    ]
+  }
+}

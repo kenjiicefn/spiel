@@ -1,0 +1,17 @@
+{
+  "name": "claude-alexa",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [{ "name": "ZENTRALE", "class_name": "Zentrale" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Zentrale"] }],
+  // Nichtgeheime Einstellungen. Geheimnisse setzt einrichten.mjs als Worker-Secrets.
+  "vars": {
+    "ZEITZONE": "Europe/Berlin",
+    // In dieser Zeit spricht der Echo nicht von sich aus (volle Stunden, 0-23).
+    "RUHE_VON": "22",
+    "RUHE_BIS": "8"
+  }
+}
