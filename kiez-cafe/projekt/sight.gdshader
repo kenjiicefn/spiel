@@ -91,7 +91,26 @@ float hollow(vec2 q){
  vec4 h=fract(sin(vec4(dot(i,vec2(12.9,78.2)),dot(i+vec2(1.,0.),vec2(12.9,78.2)),dot(i+vec2(0.,1.),vec2(12.9,78.2)),dot(i+vec2(1.),vec2(12.9,78.2))))*43758.5);
  return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);
 }
+// Running bond in real size, blends to its mean tone before it can shimmer.
+vec3 bricks(vec3 c,vec2 q,out float relief){
+ q.y/=.077;
+ q.x=q.x/.25+.5*mod(floor(q.y),2.);
+ vec2 cell=floor(q);
+ vec2 edge=(.5-abs(fract(q)-.5))*vec2(.25,.077);
+ float near=1.-smoothstep(.012,.05,max(fwidth(q.x)*.25,fwidth(q.y)*.077));
+ float tone=fract(sin(dot(cell,vec2(12.9898,78.233)))*43758.5453);
+ float joint=smoothstep(.0075,.004,min(edge.x,edge.y))*near;
+ relief=-joint;
+ vec3 stone=c*mix(1.,.78+.4*tone,near);
+ return mix(stone,vec3(.62,.55,.47),joint*.62);
+}
+// House walls are single large blocks, unlike furniture and trim.
+varying flat float masonry;
 void vertex(){
+ vec3 extent=vec3(length(MODEL_MATRIX[0].xyz),length(MODEL_MATRIX[1].xyz),length(MODEL_MATRIX[2].xyz));
+ vec3 spot=MODEL_MATRIX[3].xyz;
+ bool store=spot.z>22.5&&spot.z<34.6&&spot.x>6.&&spot.x<42.;
+ masonry=!store&&extent.y>2.8&&max(extent.x,extent.z)>5.9&&min(extent.x,extent.z)>.7&&(abs(spot.z)>4.7||spot.x>12.2||spot.x<-6.2||spot.y>5.)?1.:0.;
  finish_id=round(INSTANCE_CUSTOM.r*4.);
  if(UV2.x>1.5){
   vec3 dims=max(vec3(.0001),vec3(length(MODEL_MATRIX[0].xyz),length(MODEL_MATRIX[1].xyz),length(MODEL_MATRIX[2].xyz)));
@@ -108,7 +127,8 @@ void fragment(){
  vec2 uv=n.y>.65?p.xz:(n.z>.65?p.xy:p.zy);
  bool brick=p.y<4. && p.z<-4.81 && p.z>-5.2;
  bool floorboard=(p.y<.01||abs(p.y-4.6)<.008)&&p.x> -6.&&p.x<12.&&p.z<6.&&p.z> -5.;
- bool timber=(finish_id==0.||finish_id==4.) && !brick && (finish_id==4.||floorboard||(c.r>c.b*1.48&&c.r<.84));
+ bool house=masonry>.5&&!unlit;
+ bool timber=!house && (finish_id==0.||finish_id==4.) && !brick && (finish_id==4.||floorboard||(c.r>c.b*1.48&&c.r<.84));
  // Planks share one hue (be8558, only darkened), mats and trims differ.
  bool laid=floorboard && !unlit && (n.y>.65||(floor_style>3&&p.y<0.)) && floor_style>0 && c.r>.5 && abs(c.r-c.b*2.159)<.05;
  vec4 cover=vec4(0.);
@@ -140,6 +160,11 @@ void fragment(){
   c=motif>0.?mix(c,print_tone,motif):c*(1.+.42*motif);
  }
  float height=tex.g;
+ float relief=0.;
+ if(house&&n.y<.65){
+  bool red=c.r>c.b*1.5;
+  c=red?bricks(c,uv,relief):c*(.96+.1*hollow(uv*.7)+.05*hollow(uv*3.1));
+ }
  if(timber){
   vec2 grain=uv.yx*vec2(.55,1.28);
   if(floorboard) grain+=fract(floor((p.x+6.)*5.)*vec2(.618,.377));

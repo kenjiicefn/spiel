@@ -27,6 +27,27 @@ func _init(parent: Node3D, merge: bool = false):
 		mesh.radial_segments = 28
 		mesh.rings = 0
 		meshes[["cone", "tube", "pot", "fir"][i]] = mesh
+	# Same silhouettes with fewer facets for beads, wires and other tiny parts.
+	var bead=SphereMesh.new()
+	bead.radius=.5
+	bead.height=1.
+	bead.radial_segments=9
+	bead.rings=4
+	meshes.bead=bead
+	var pebble=SphereMesh.new()
+	pebble.radius=.5
+	pebble.height=1.
+	pebble.radial_segments=12
+	pebble.rings=6
+	meshes.pebble=pebble
+	for name in ["wire","pipe"]:
+		var thin=CylinderMesh.new()
+		thin.bottom_radius=.5
+		thin.top_radius=.5
+		thin.height=1.
+		thin.radial_segments=8 if name=="wire" else 14
+		thin.rings=0
+		meshes[name]=thin
 	var star = SurfaceTool.new()
 	star.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for face in [-1, 1]:
@@ -63,6 +84,15 @@ func shape(kind: String, p: Vector3, size: Vector3, paint, rot: Vector3 = Vector
 	var color = Color(paint) if typeof(paint) == TYPE_STRING else paint
 	if kind=="box" and !glow and size[size.min_axis_index()]>=.025 and size[size.max_axis_index()]<=1.65:
 		kind="bevel"
+	if batch:
+		var broad=maxf(size.x,size.z)
+		if kind=="ball":
+			broad=maxf(broad,size.y)
+			if broad<.075: kind="bead"
+			elif broad<.22: kind="pebble"
+		elif kind=="tube":
+			if broad<.032: kind="wire"
+			elif broad<.13: kind="pipe"
 	var trans = Transform3D(Basis.from_euler(rot).scaled_local(size), p)
 	if batch:
 		var key = "%s|%d|%d|%d" % [kind, int(glow), floori(p.x / 32.0), floori(p.z / 32.0)]
@@ -104,7 +134,7 @@ func finish():
 			instance.material_override=label
 			instance.visibility_range_end=22.
 			instance.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if parts[1] == "1": instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if parts[1]=="1" or parts[0]=="bead": instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in mm.instance_count:
 			mm.set_instance_transform(i, batches[k][i][0])
 			mm.set_instance_color(i, batches[k][i][1])
