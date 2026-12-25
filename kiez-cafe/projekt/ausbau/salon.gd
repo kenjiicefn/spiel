@@ -335,12 +335,14 @@ func refresh(s):
 		var travel=minf(age,48.-age)
 		reader.visible=s.open and travel>=0. and route.size()>1
 		var book=readers[j][1]
-		book.visible=reader.visible and travel>=arrive
+		book.visible=reader.visible and travel>=arrive+.7
 		if !reader.visible: continue
 		var angle=PI+seat[1]*PI/2.
 		# The book lies on the table in front of the chair, if there is one.
 		var spot=seat[0]+Vector2(0,-.81).rotated(-seat[1]*PI/2.)
-		book.visible=book.visible and [4,5].any(func(k): return on_piece(spot,k,0.))
+		var table=[4,5].any(func(k): return on_piece(spot,k,0.))
+		book.visible=book.visible and table
+		if "on_lap" in reader: reader.on_lap=!table
 		book.position=Vector3(spot.x-100.,.79,spot.y)
 		book.rotation.y=angle
 		var distance=travel*1.48
@@ -353,7 +355,15 @@ func refresh(s):
 		reader.position=Vector3(p.x-100.,0,p.y)
 		reader.rotation.y=atan2(heading.x,heading.y) if heading.length()>.001 else angle
 		reader.walk(dt,float(heading.length()>.001))
-		reader.sit(smoothstep(arrive-.65,arrive,travel))
+		# Reach the chair first, then sit down. Leaving plays the same way back.
+		reader.sit(clampf((travel-arrive)/.7,0.,1.))
+		var turning=0.
+		var page=Vector3.ZERO
+		if book.visible:
+			var beat=fposmod(s.time+j*2.7,6.5)
+			turning=smoothstep(0.,.5,beat)*(1.-smoothstep(1.7,2.3,beat))*smoothstep(arrive+.7,arrive+1.2,travel)
+			page=reader.to_local(book.to_global(Vector3(-.1+.2*smoothstep(.6,1.5,beat),.07+.05*sin(PI*smoothstep(.6,1.5,beat)),-.05)))
+		reader.pose_hand(Vector4(page.x,page.y,page.z,turning))
 	var servers=w.staff[2]&~w.rest[2]
 	for i in 2:
 		var x=-4.31+i*2.7
