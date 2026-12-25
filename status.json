@@ -44,12 +44,20 @@
    "head_sha": "a35ce798d11592b08293c264eaba5d31f8454d49",
    "display_title": "Kaufhäuser mit Abteilungen, Vertäfelung und hellen Decken",
    "created_at": "2026-12-25T15:05:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.737",
+   "combined": true,
+   "file": {
+    "id": 17854519855,
+    "size_in_bytes": 111768059,
+    "expires_at": "2027-01-24T15:06:27Z",
+    "created_at": "2026-12-25T15:06:33Z"
+   }
   },
   {
    "id": 51804241300,
@@ -652,5 +660,5 @@
    }
   }
  ],
- "at": 1798211197394
+ "at": 1798211211744
 }
