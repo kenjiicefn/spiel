@@ -26,6 +26,53 @@ func refresh(s):
 		var p=s.sites[i]
 		hood.position=Vector3(p.x,0,p.y)-room.position
 
+	label_zones(s)
+
+# One hanging sign per row names the work done there and follows the devices.
+const ZONE=["BACKEN","BACKEN","KALTES","TEIG","KALTES","GRILL"]
+const ROWS=[-13.96,-10.3]
+var zones=[]
+func label_zones(s):
+	if zones.is_empty() or !annex.visible: return
+	for row in 2:
+		var found=[]
+		for i in 6:
+			if s.machines[i] and absf(s.sites[i].y-ROWS[row])<.6: found.append(i)
+		found.sort_custom(func(a,b): return s.sites[a].x<s.sites[b].x)
+		var names=[]
+		for i in found:
+			if !ZONE[i] in names: names.append(ZONE[i])
+		var text="   /   ".join(names)
+		zones[row][0].visible=text!=""
+		for label in zones[row][1]:
+			if label.text!=text: label.text=text
+
+func hang_zones(city):
+	for row in 2:
+		var hanger=Node3D.new()
+		annex.add_child(hanger)
+		hanger.position=Vector3(-5.25,2.93,ROWS[row]+1.12)
+		var m=preload("res://produkte/barista.gd").new(hanger)
+		m.casing(Vector3.ZERO,Vector3(2.5,.36,.07),.03,BRASS,.55)
+		m.casing(Vector3.ZERO,Vector3(2.45,.31,.082),.02,DARK,.15)
+		var g=preload("res://kern/crafts.gd").new(hanger,true)
+		for x in [-1.08,1.08]: g.rod(Vector3(x,.17,0),Vector3(x,.98,0),.012,BRASS)
+		g.finish()
+		var labels=[]
+		for side in 2:
+			var text=city.signpost("",0,0,0,.15,PI*side)
+			text.reparent(hanger,false)
+			text.position=Vector3(0,0,.047*(1-2*side))
+			labels.append(text)
+		zones.append([hanger,labels])
+	# Wall fittings stay above the walkable floor and close to the tiles.
+	for item in [["Pfannenwand",-8.925,-11.9,PI/2],["Vorratswand",-.075,-11.9,-PI/2]]:
+		var path="res://laden/blender/%s.scn"%item[0]
+		var wall=load(path).instantiate()
+		annex.add_child(wall)
+		wall.position=Vector3(item[1],0,item[2])
+		wall.rotation.y=item[3]
+
 func blocked(p):
 	var local=(room.transform*counter.transform).affine_inverse()*Vector3(p.x,0,p.y)
 	return PASS.has_point(Vector2(local.x,local.z))
@@ -74,6 +121,7 @@ func build(city):
 			shell.box(Vector3(-8.75+i*.5,.135+.255*j,-14.906),Vector3(.493,.247,.043),"39655e" if (i+j)%2 else "42736a")
 	for z in [-6.4,-9.6,-12.9]:
 		city.wing.light(annex,Vector3(-1.88,2.81,z))
+	hang_zones(city)
 	# Inside lining hides the sliding door pocket and the old cafe plaster.
 	shell.box(Vector3(-2.2,2,-5.34),Vector3(4.32,3.98,.061),DARK)
 	for i in 16:
