@@ -24,6 +24,62 @@
  ],
  "runs": [
   {
+   "id": 51806859452,
+   "run_number": 1170,
+   "head_branch": "team/interface",
+   "head_sha": "274917b55bcb525f7b9d9c1b1630c79ff3172ba6",
+   "display_title": "Viertel – Nachfrage vor dem Kauf anzeigen",
+   "created_at": "2026-12-25T15:25:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806857341,
+   "run_number": 1169,
+   "head_branch": "team/spielsystem",
+   "head_sha": "832466d0aeef5b3ed2a1472712f9e41d45a7dfc2",
+   "display_title": "Admin-Café mit Sitzgruppen statt Ausstellung und zwei ausgerichteten Terminals",
+   "created_at": "2026-12-25T15:25:51Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806853254,
+   "run_number": 1168,
+   "head_branch": "team/spielsystem",
+   "head_sha": "832466d0aeef5b3ed2a1472712f9e41d45a7dfc2",
+   "display_title": "Fünf weitere Ereignisse, Wochensteuer, Versicherung und Erfolge",
+   "created_at": "2026-12-25T15:25:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 51806851664,
+   "run_number": 1167,
+   "head_branch": "team/interface",
+   "head_sha": "274917b55bcb525f7b9d9c1b1630c79ff3172ba6",
+   "display_title": "Seiten Erfolge sowie Steuer & Versicherung",
+   "created_at": "2026-12-25T15:25:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 51806450736,
    "run_number": 1166,
    "head_branch": "team/kern",
@@ -650,43 +706,7 @@
     "expires_at": "2027-01-24T15:14:28Z",
     "created_at": "2026-12-25T15:14:33Z"
    }
-  },
-  {
-   "id": 51804247302,
-   "run_number": 1143,
-   "head_branch": "team/kern",
-   "head_sha": "0f8d65131827d331e4efc384385373aa9c2313c9",
-   "display_title": "WC mit E benutzen, sitzen und unabhängig von der Blickrichtung spülen",
-   "created_at": "2026-12-25T15:05:13Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 51804242084,
-   "run_number": 1142,
-   "head_branch": "team/stadt",
-   "head_sha": "a35ce798d11592b08293c264eaba5d31f8454d49",
-   "display_title": "Kaufhäuser mit Abteilungen, Vertäfelung und hellen Decken",
-   "created_at": "2026-12-25T15:05:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.737",
-   "combined": true,
-   "file": {
-    "id": 17854519855,
-    "size_in_bytes": 111768059,
-    "expires_at": "2027-01-24T15:06:27Z",
-    "created_at": "2026-12-25T15:06:33Z"
-   }
   }
  ],
- "at": 1798212325760
+ "at": 1798212362637
 }
