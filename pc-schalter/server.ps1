@@ -1,14 +1,25 @@
 ﻿# PC-Schalter: kleine Handy-Seite zum Herunterfahren und Neustarten.
 # Läuft als geplante Aufgabe unter SYSTEM, eingerichtet von einrichten.ps1.
 param(
-    [string]$ConfigPath = (Join-Path $PSScriptRoot 'config.json'),
+    [string]$ConfigPath,
     [switch]$Probelauf   # führt keine Befehle aus, nur zum Testen
 )
 $ErrorActionPreference = 'Stop'
+$ordner = Split-Path -Parent $MyInvocation.MyCommand.Path
+if (-not $ConfigPath) { $ConfigPath = Join-Path $ordner 'config.json' }
+$protokoll = Join-Path (Split-Path -Parent $ConfigPath) 'protokoll.txt'
+
+function Write-Protokoll([string]$Text) {
+    Write-Host $Text
+    try { Add-Content -LiteralPath $protokoll -Value "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $Text" -Encoding UTF8 }
+    catch { Write-Host "Protokoll nicht beschreibbar: $_" }
+}
+trap { Write-Protokoll "ABBRUCH: $_ ($($_.InvocationInfo.PositionMessage))"; exit 1 }
+Set-Content -LiteralPath $protokoll -Value "PowerShell $($PSVersionTable.PSVersion)" -Encoding UTF8
 
 $config = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $salt = [Convert]::FromBase64String($config.salt)
-$page = [IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'seite.html'))
+$page = [IO.File]::ReadAllBytes((Join-Path $ordner 'seite.html'))
 
 $countdown = 60       # Sekunden bis zum Ausschalten
 $maxFehler = 5        # danach ist die PIN-Eingabe gesperrt
@@ -101,13 +112,13 @@ function Invoke-Anfrage($Context) {
 $listener = New-Object Net.HttpListener
 $listener.Prefixes.Add("http://+:$($config.port)/")
 $listener.Start()
-Write-Host "PC-Schalter läuft auf Port $($config.port)."
+Write-Protokoll "PC-Schalter läuft auf Port $($config.port)."
 try {
     while ($listener.IsListening) {
         $context = $listener.GetContext()
         try { Invoke-Anfrage $context }
         catch {
-            Write-Host "Fehler: $_"
+            Write-Protokoll "Fehler: $_ ($($_.InvocationInfo.PositionMessage))"
             try { $context.Response.Abort() } catch { Write-Host 'Verbindung war schon zu.' }
         }
     }

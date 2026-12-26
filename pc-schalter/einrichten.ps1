@@ -3,7 +3,6 @@ param([switch]$Entfernen)
 $ErrorActionPreference = 'Stop'
 
 $name = 'PC-Schalter'
-$port = 8765
 $ziel = Join-Path $env:ProgramFiles $name
 $vorherDatei = Join-Path $ziel 'vorher.json'
 $powerKey = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power'
@@ -23,6 +22,54 @@ function Stop-Schalter {
         Start-Sleep -Seconds 2
     }
     Get-NetFirewallRule -Name $name -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+}
+
+function Find-Port {
+    # Probiert echt aus, ob Windows den Port hergibt. Manche sind belegt oder reserviert.
+    $letzter = ''
+    foreach ($p in 8765, 18765, 28765, 38765, 48765) {
+        $probe = New-Object Net.HttpListener
+        $probe.Prefixes.Add("http://+:$p/")
+        try { $probe.Start(); return $p }
+        catch { $letzter = "$_"; Write-Host "Port $p geht nicht, nehme den nächsten. ($letzter)" }
+        finally { $probe.Close() }
+    }
+    throw "Kein Port ist nutzbar: $letzter"
+}
+
+function Test-Seite([int]$Port) {
+    # Ohne Proxy, sonst landet die Anfrage bei manchen PCs im Internet statt hier.
+    $anfrage = [Net.WebRequest]::Create("http://localhost:$Port/api/status")
+    $anfrage.Proxy = $null
+    $anfrage.Timeout = 5000
+    $antwort = $anfrage.GetResponse()
+    try { return [int]$antwort.StatusCode -eq 200 } finally { $antwort.Close() }
+}
+
+function Show-Diagnose([string]$Fehler) {
+    Write-Host "`n--- DIAGNOSE (bitte alles fotografieren) ---" -ForegroundColor Yellow
+    Write-Host "Letzter Fehler: $Fehler"
+    Write-Host "Port: $port"
+    try {
+        $info = Get-ScheduledTaskInfo -TaskName $name
+        Write-Host "Aufgabe: $((Get-ScheduledTask -TaskName $name).State), Ergebnis 0x$('{0:X}' -f $info.LastTaskResult)"
+    }
+    catch { Write-Host "Aufgabe: $_" }
+    Write-Host 'Protokoll:'
+    $datei = Join-Path $ziel 'protokoll.txt'
+    if (Test-Path -LiteralPath $datei) { Get-Content -LiteralPath $datei -Encoding UTF8 -Tail 12 | ForEach-Object { Write-Host "  $_" } }
+    else { Write-Host '  keins vorhanden, das Programm ist gar nicht gestartet.' }
+
+    Write-Host 'Direkter Start:'
+    Stop-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+    Start-Sleep -Seconds 2
+    $aus = Join-Path $ziel 'start-aus.txt'; $err = Join-Path $ziel 'start-fehler.txt'
+    $p = Start-Process -FilePath $exe -ArgumentList "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$ziel\server.ps1`"" -RedirectStandardOutput $aus -RedirectStandardError $err -WindowStyle Hidden -PassThru
+    Start-Sleep -Seconds 8
+    try { Write-Host "  Seite antwortet: $(Test-Seite $port)" } catch { Write-Host "  Seite antwortet nicht: $_" }
+    if (-not $p.HasExited) { $p.Kill(); $p.WaitForExit() }
+    Get-Content -LiteralPath $aus, $err | Select-Object -First 15 | ForEach-Object { Write-Host "  $_" }
+    Write-Host '--- ENDE ---' -ForegroundColor Yellow
 }
 
 function Main {
@@ -55,6 +102,7 @@ function Main {
 
     # 2. Dateien. Nur Administratoren und SYSTEM dürfen in den Ordner.
     Stop-Schalter
+    $port = Find-Port
     New-Item -ItemType Directory -Path $ziel -Force | Out-Null
     icacls $ziel /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'Die Ordnerrechte ließen sich nicht setzen.' }
@@ -98,13 +146,13 @@ function Main {
     Start-ScheduledTask -TaskName $name
 
     # 6. Prüfen, ob die Seite wirklich antwortet
-    $laeuft = $false
-    foreach ($i in 1..15) {
+    $laeuft = $false; $letzter = ''
+    foreach ($i in 1..40) {
         Start-Sleep -Seconds 1
-        try { if ((Invoke-RestMethod -Uri "http://localhost:$port/api/status" -TimeoutSec 3).ok) { $laeuft = $true; break } }
-        catch { Write-Host '.' -NoNewline }
+        try { if (Test-Seite $port) { $laeuft = $true; break } }
+        catch { $letzter = "$_"; Write-Host '.' -NoNewline }
     }
-    if (-not $laeuft) { throw 'Die Seite antwortet nicht. Mach ein Foto von diesem Fenster und schick es Claude.' }
+    if (-not $laeuft) { Show-Diagnose $letzter; throw 'Die Seite antwortet nicht. Mach ein Foto von diesem Fenster und schick es Claude.' }
 
     Write-Host "`nFertig. Der PC-Schalter läuft." -ForegroundColor Green
     if ($karten.Count -eq 0) { Write-Warning 'Keine aktive LAN-Verbindung gefunden. Steckt das Kabel?' }
