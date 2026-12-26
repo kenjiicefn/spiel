@@ -1,55 +1,62 @@
 # PC-Schalter: PC vom Handy ein- und ausschalten
 
-- **An:** Die Fritzbox weckt den PC über das LAN-Kabel.
+Funktioniert ohne Zugang zur Fritzbox.
+
+- **An:** Dein Echo zu Hause schickt dem PC das Wecksignal. Du löst es in der Alexa-App aus.
 - **Aus:** Eine kleine Seite auf dem PC, geschützt mit deiner PIN.
-- **Von unterwegs:** Dein Handy ist per WireGuard-VPN im Heimnetz. Der PC steht nicht offen im Internet.
+- **Von unterwegs:** Tailscale verbindet Handy und PC privat miteinander. Der PC steht nicht offen im Internet.
 
-## 1. PC einrichten
+**Voraussetzung:** Der Echo bleibt zu Hause eingesteckt und ist im selben Netz wie der PC, nicht im Gast-WLAN.
 
-1. ZIP komplett entpacken, nicht direkt aus dem ZIP starten.
-2. `einrichten.bat` doppelklicken und die Windows-Abfrage mit Ja bestätigen. Warnt Windows vor einer unbekannten Datei: „Weitere Informationen“, dann „Trotzdem ausführen“.
-3. PIN ausdenken (6 bis 12 Ziffern) und die angezeigte Adresse aufschreiben, zum Beispiel `http://192.168.178.20:8765`.
-4. PC neu starten und ins BIOS gehen (beim Start meist Entf oder F2). Die Namen sind je nach Hersteller anders:
-   - „Wake on LAN“, „Power On By PCI-E“ oder „Resume by LAN“: **einschalten**
-   - „ErP“ oder „Deep Sleep“: **ausschalten**, sonst ist die Netzwerkkarte ohne Strom
+## 1. Tailscale
+
+1. Am PC von `https://tailscale.com/download` installieren und anmelden, zum Beispiel mit Google.
+2. Am Handy die App **Tailscale** installieren, mit **demselben Konto** anmelden und einschalten.
+
+## 2. PC-Schalter
+
+1. ZIP komplett entpacken und `einrichten.bat` doppelklicken, Abfrage mit Ja bestätigen.
+2. PIN ausdenken (6 bis 12 Ziffern).
+3. Aufschreiben: „Adresse fürs Handy unterwegs“ und „MAC-Adresse für Alexa“.
 
 Das Skript schaltet den Windows-Schnellstart aus und verhindert, dass der PC im Netzbetrieb von selbst einschläft. Er läuft also, bis du ihn ausschaltest.
 
-## 2. Fritzbox einrichten
+## 3. Alexa
 
-Öffne `http://fritz.box` am PC.
+1. In der Alexa-App den Skill **Wake on LAN** von Oscar Penelo suchen und aktivieren. Er kommt nicht von Amazon. Ein Gerät ist laut Nutzerberichten kostenlos.
+2. Auf der Seite, die der Skill nennt, mit demselben Amazon-Konto anmelden. Ein Gerät anlegen: Name `Computer`, dazu die MAC-Adresse.
+3. In der Alexa-App nach neuen Geräten suchen. Danach lässt sich „Computer“ dort einschalten.
 
-1. **Heimnetz > Netzwerk:** beim PC auf den Stift. „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ einschalten.
-2. Dort gibt es auch den Knopf **„Computer starten“**. Den brauchst du später zum Einschalten.
-3. Die Option „Diesen Computer automatisch starten, sobald aus dem Internet darauf zugegriffen wird“ **auslassen**. Sonst kann schon die offene Handy-Seite den PC wieder wecken.
-4. **Internet > MyFRITZ!-Konto:** anmelden, damit die Fritzbox von unterwegs auffindbar ist.
-5. **Internet > Freigaben > VPN (WireGuard):** Verbindung hinzufügen, für ein einzelnes Gerät. WireGuard-App aufs Handy laden und den QR-Code scannen. Den Code niemandem zeigen.
+## 4. BIOS
 
-WireGuard braucht FRITZ!OS 7.50 oder neuer. Die 6490 Cable und die 6590 Cable können es nicht.
+Beim Start meist Entf oder F2 drücken. Die Namen sind je nach Hersteller anders:
 
-## 3. Fernzugriff zum Programmieren
+- „Wake on LAN“, „Power On By PCI-E“ oder „Resume by LAN“: **einschalten**
+- „ErP“ oder „Deep Sleep“: **ausschalten**
 
-Auf dem PC `https://remotedesktop.google.com/access` in Chrome öffnen, Fernzugriff einrichten und eine eigene PIN setzen. Auf dem Gerät, mit dem du programmierst, dieselbe Seite oder die App öffnen.
+Als Reserve, falls vorhanden: „RTC Alarm“ oder „Power On By RTC“ schaltet den PC täglich zu einer festen Uhrzeit ein. Brauchst du ihn dann nicht, schaltest du ihn mit der Handy-Seite wieder aus.
 
-## 4. Test vor der Abreise
+## 5. Fernzugriff zum Programmieren
 
-Am Handy **WLAN aus**, mobile Daten an, WireGuard an:
+Am PC `https://remotedesktop.google.com/access` in Chrome öffnen, Fernzugriff einrichten und eine eigene PIN setzen.
 
-1. Adresse aus Schritt 1 öffnen und als Lesezeichen oder auf den Startbildschirm legen.
-2. **Herunterfahren** tippen und 60 Sekunden warten, bis der PC wirklich aus ist.
-3. Fünf Minuten warten, dann `http://fritz.box` öffnen: Heimnetz > Netzwerk > Stift beim PC > **Computer starten**.
-4. Nach ein bis zwei Minuten zeigt die Seite „PC ist an“.
+## 6. Test vor der Abreise
+
+Am Handy **WLAN aus**, mobile Daten an, Tailscale an:
+
+1. Tailscale-Adresse öffnen und auf den Startbildschirm legen.
+2. **Herunterfahren** tippen und warten, bis der PC wirklich aus ist. Dann noch fünf Minuten warten.
+3. In der Alexa-App „Computer“ einschalten.
+4. Nach ein bis zwei Minuten zeigt die Seite „PC ist an“, **ohne dass du dich am PC anmeldest**.
 5. Per Chrome Remote Desktop verbinden und an Windows anmelden.
 6. Alles noch einmal wiederholen.
 
 ## Wenn etwas nicht klappt
 
-- **PC geht aus, aber nicht wieder an:** BIOS-Punkte prüfen. Bei manchen PCs hilft auch ein neuer Netzwerktreiber vom Hersteller. Geht es gar nicht, nimm eine WLAN-Steckdose und stell im BIOS „Restore on AC Power Loss“ auf „Power On“. Den Strom erst trennen, wenn der PC heruntergefahren ist.
-- **Seite lädt nicht:** Der PC ist aus oder WireGuard ist nicht verbunden. Lädt `fritz.box`, steht das VPN.
-- **VPN geht daheim im WLAN, aber nicht unterwegs:** Dein Anschluss hat vielleicht keine eigene IPv4-Adresse, oder das fremde WLAN blockiert VPN. Probier mobile Daten.
-- **VPN verbunden, aber fremdes WLAN stört:** Nutzt das WLAN dort auch `192.168.178.x`, nimm mobile Daten.
+- **PC geht nicht an:** MAC-Adresse und BIOS-Punkte prüfen. Reserve: Eine WLAN-Steckdose nehmen und im BIOS „Restore on AC Power Loss“ auf „Power On“ stellen. Den Strom erst trennen, wenn der PC heruntergefahren ist.
+- **PC ist an, aber die Seite kommt erst nach der Anmeldung:** Am PC in Tailscale neben der Uhr unter Preferences „Run unattended“ einschalten.
 - **PIN fünfmal falsch:** 15 Minuten warten.
 
 Nicht gespeicherte Arbeit geht beim Herunterfahren und beim Neustart verloren.
 
-Wieder entfernen: `entfernen.bat` doppelklicken.
+Wieder entfernen: `entfernen.bat` doppelklicken. Tailscale deinstallierst du getrennt davon.

@@ -26,8 +26,12 @@ function Stop-Schalter {
 
 function Find-Port {
     # Probiert echt aus, ob Windows den Port hergibt. Manche sind belegt oder reserviert.
+    # Der Port vom letzten Mal kommt zuerst, damit die Adresse am Handy gleich bleibt.
     $letzter = ''
-    foreach ($p in 8765, 18765, 28765, 38765, 48765) {
+    $bisher = @()
+    $alt = Join-Path $ziel 'config.json'
+    if (Test-Path -LiteralPath $alt) { $bisher = @([int](Get-Content -LiteralPath $alt -Raw | ConvertFrom-Json).port) }
+    foreach ($p in $bisher + 8765, 18765, 28765, 38765, 48765) {
         $probe = New-Object Net.HttpListener
         $probe.Prefixes.Add("http://+:$p/")
         try { $probe.Start(); return $p }
@@ -35,6 +39,18 @@ function Find-Port {
         finally { $probe.Close() }
     }
     throw "Kein Port ist nutzbar: $letzter"
+}
+
+function Get-TailscaleAdresse {
+    # Liefert die Tailscale-Adresse des PCs oder nichts, wenn es fehlt oder nicht angemeldet ist.
+    $cli = Join-Path $env:ProgramFiles 'Tailscale\tailscale.exe'
+    if (-not (Test-Path -LiteralPath $cli)) { return $null }
+    $ip = & $cli ip -4 | Select-Object -First 1
+    if ($LASTEXITCODE -ne 0 -or -not $ip) { return $null }
+    # Damit die Verbindung nach dem Einschalten auch ohne Windows-Anmeldung steht.
+    & $cli set --unattended=true | Out-Null
+    if ($LASTEXITCODE -ne 0) { Write-Warning 'Stell in Tailscale neben der Uhr unter Preferences bitte "Run unattended" selbst ein.' }
+    return "$ip".Trim()
 }
 
 function Test-Seite([int]$Port) {
@@ -135,8 +151,8 @@ function Main {
         if ($LASTEXITCODE -ne 0) { Write-Warning "Windows erlaubt das Wecken über '$($karte.InterfaceDescription)' nicht." }
     }
 
-    # 5. Firewall nur fürs Heimnetz öffnen, dann beim Windows-Start mitlaufen lassen
-    New-NetFirewallRule -Name $name -DisplayName $name -Direction Inbound -Action Allow -Protocol TCP -LocalPort $port -RemoteAddress LocalSubnet -Profile Any | Out-Null
+    # 5. Firewall nur fürs Heimnetz und Tailscale (100.64.0.0/10) öffnen, dann beim Windows-Start mitlaufen lassen
+    New-NetFirewallRule -Name $name -DisplayName $name -Direction Inbound -Action Allow -Protocol TCP -LocalPort $port -RemoteAddress LocalSubnet, '100.64.0.0/10' -Profile Any | Out-Null
     $exe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
     $aktion = New-ScheduledTaskAction -Execute $exe -Argument "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$ziel\server.ps1`""
     $start = New-ScheduledTaskTrigger -AtStartup
@@ -158,8 +174,12 @@ function Main {
     if ($karten.Count -eq 0) { Write-Warning 'Keine aktive LAN-Verbindung gefunden. Steckt das Kabel?' }
     foreach ($karte in $karten) {
         $ip = Get-NetIPAddress -InterfaceIndex $karte.ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue | Select-Object -First 1
-        if ($ip) { Write-Host "Adresse fürs Handy: http://$($ip.IPAddress):$port" -ForegroundColor Cyan }
+        if ($ip) { Write-Host "Adresse nur im WLAN zu Hause: http://$($ip.IPAddress):$port" }
+        Write-Host "MAC-Adresse für Alexa:        $($karte.MacAddress -replace '-', ':')" -ForegroundColor Cyan
     }
+    $tail = Get-TailscaleAdresse
+    if ($tail) { Write-Host "Adresse fürs Handy unterwegs: http://${tail}:$port" -ForegroundColor Cyan }
+    else { Write-Warning 'Tailscale fehlt oder ist nicht angemeldet. Installieren, anmelden und dieses Skript noch einmal starten.' }
     try {
         $schutz = (Get-BitLockerVolume -MountPoint $env:SystemDrive).KeyProtector.KeyProtectorType
         if (@($schutz | Where-Object { "$_" -match 'Pin|StartupKey|^Password$' }).Count -gt 0) {
@@ -167,7 +187,7 @@ function Main {
         }
     }
     catch { Write-Host 'BitLocker ließ sich nicht prüfen (bei Windows Home normal).' }
-    Write-Host 'Weiter geht es in ANLEITUNG.md bei Schritt 2.'
+    Write-Host 'Weiter geht es in ANLEITUNG.md bei Schritt 3.'
 }
 
 try { Main }

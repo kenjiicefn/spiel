@@ -21,7 +21,7 @@ p { margin:0; color:var(--leise); }
 label { display:block; margin-bottom:6px; }
 input { width:100%; font:inherit; font-size:22px; padding:12px 14px; color:var(--text); background:transparent; border:2px solid var(--linie); border-radius:10px; }
 .knoepfe { display:flex; flex-direction:column; gap:12px; }
-button, .link { width:100%; min-height:60px; font:inherit; font-weight:600; border-radius:10px; border:2px solid var(--linie); background:transparent; color:var(--text);
+button { width:100%; min-height:60px; font:inherit; font-weight:600; border-radius:10px; border:2px solid var(--linie); background:transparent; color:var(--text);
   display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer; }
 button.stark { background:var(--stopp); border-color:var(--stopp); color:var(--auf); }
 button:disabled { opacity:.5; }
@@ -37,7 +37,6 @@ button:disabled { opacity:.5; }
     <button id="aus" class="stark" hidden>Herunterfahren</button>
     <button id="neustart" hidden>Neustart</button>
     <button id="abbrechen" class="stark" hidden>Abbrechen</button>
-    <a id="fritz" class="link" href="http://fritz.box" hidden>Fritzbox öffnen</a>
   </div>
   <p id="meldung" role="status"></p>
 </main>
@@ -52,11 +51,10 @@ function zeige(s) {
   $('titel').textContent = laeuft ? `${s.geplant === 'aus' ? 'Aus' : 'Neustart'} in ${s.rest} s` : an ? 'PC ist an' : 'PC nicht erreichbar';
   $('text').textContent = laeuft ? 'Danach schließt Windows alle Programme. Nicht gespeicherte Arbeit geht verloren.'
     : an ? 'Nach dem Tippen hast du 60 Sekunden zum Abbrechen.'
-    : 'Er ist aus, startet gerade oder dein VPN ist nicht verbunden. Zum Einschalten in der Fritzbox beim PC auf „Computer starten“ tippen.';
+    : 'Er ist aus, startet gerade oder Tailscale ist am Handy nicht verbunden. Einschalten kannst du ihn in der Alexa-App.';
   $('pinfeld').hidden = !an;
   $('aus').hidden = $('neustart').hidden = !an || laeuft;
   $('abbrechen').hidden = !laeuft;
-  $('fritz').hidden = an;
 }
 
 async function anfrage(pfad, optionen = {}) {
