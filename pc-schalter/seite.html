@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>PC-Schalter</title>
+<style>
+:root { --bg:#f1f3ef; --text:#1b211d; --leise:#5a645d; --linie:#c4ccc5; --an:#13743f; --stopp:#b3261e; --auf:#fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#141815; --text:#eef2ee; --leise:#a3aea6; --linie:#3b443d; --an:#5fd192; --stopp:#ff8d83; --auf:#141815; }
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; min-height:100dvh; background:var(--bg); color:var(--text); font:18px/1.45 system-ui,sans-serif;
+  display:flex; justify-content:center; padding:max(32px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom)); }
+main { width:100%; max-width:420px; display:flex; flex-direction:column; gap:28px; }
+h1 { font-size:40px; line-height:1.1; margin:0 0 8px; }
+h1.an { color:var(--an); } h1.warnt { color:var(--stopp); font-variant-numeric:tabular-nums; }
+p { margin:0; color:var(--leise); }
+label { display:block; margin-bottom:6px; }
+input { width:100%; font:inherit; font-size:22px; padding:12px 14px; color:var(--text); background:transparent; border:2px solid var(--linie); border-radius:10px; }
+.knoepfe { display:flex; flex-direction:column; gap:12px; }
+button, .link { width:100%; min-height:60px; font:inherit; font-weight:600; border-radius:10px; border:2px solid var(--linie); background:transparent; color:var(--text);
+  display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer; }
+button.stark { background:var(--stopp); border-color:var(--stopp); color:var(--auf); }
+button:disabled { opacity:.5; }
+:focus-visible { outline:3px solid var(--an); outline-offset:3px; }
+#meldung { color:var(--stopp); min-height:1.45em; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="titel">Prüfe …</h1><p id="text">Verbindung zum PC wird geprüft.</p></header>
+  <div id="pinfeld"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></div>
+  <div class="knoepfe">
+    <button id="aus" class="stark" hidden>Herunterfahren</button>
+    <button id="neustart" hidden>Neustart</button>
+    <button id="abbrechen" class="stark" hidden>Abbrechen</button>
+    <a id="fritz" class="link" href="http://fritz.box" hidden>Fritzbox öffnen</a>
+  </div>
+  <p id="meldung" role="status"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let beschaeftigt = false;
+try { $('pin').value = localStorage.getItem('pin') || ''; } catch {}
+
+function zeige(s) {
+  const an = !!s, laeuft = an && !!s.geplant;
+  $('titel').className = laeuft ? 'warnt' : an ? 'an' : '';
+  $('titel').textContent = laeuft ? `${s.geplant === 'aus' ? 'Aus' : 'Neustart'} in ${s.rest} s` : an ? 'PC ist an' : 'PC nicht erreichbar';
+  $('text').textContent = laeuft ? 'Danach schließt Windows alle Programme. Nicht gespeicherte Arbeit geht verloren.'
+    : an ? 'Nach dem Tippen hast du 60 Sekunden zum Abbrechen.'
+    : 'Er ist aus, startet gerade oder dein VPN ist nicht verbunden. Zum Einschalten in der Fritzbox beim PC auf „Computer starten“ tippen.';
+  $('pinfeld').hidden = !an;
+  $('aus').hidden = $('neustart').hidden = !an || laeuft;
+  $('abbrechen').hidden = !laeuft;
+  $('fritz').hidden = an;
+}
+
+async function anfrage(pfad, optionen = {}) {
+  const stopp = new AbortController();
+  const t = setTimeout(() => stopp.abort(), 6000);
+  try {
+    const r = await fetch(pfad, { cache: 'no-store', ...optionen, signal: stopp.signal });
+    return { code: r.status, daten: await r.json() };
+  } finally { clearTimeout(t); }
+}
+
+async function pruefe() {
+  if (beschaeftigt || document.hidden) return;
+  let s = null;
+  try { const a = await anfrage('/api/status'); if (a.code === 200) s = a.daten; } catch {}
+  if (!beschaeftigt) zeige(s);
+}
+
+async function sende(was) {
+  const pin = $('pin').value.trim();
+  if (!pin) { $('meldung').textContent = 'Gib zuerst deine PIN ein.'; $('pin').focus(); return; }
+  beschaeftigt = true;
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  $('meldung').textContent = '';
+  try {
+    const a = await anfrage('/api/' + was, { method: 'POST', headers: { 'X-PIN': encodeURIComponent(pin) } });
+    if (a.code === 200) { try { localStorage.setItem('pin', pin); } catch {} zeige(a.daten); }
+    else {
+      $('meldung').textContent = a.daten.fehler;
+      if (a.code === 401) { try { localStorage.removeItem('pin'); } catch {} $('pin').value = ''; }
+    }
+  } catch { $('meldung').textContent = 'Keine Antwort vom PC. Prüfe oben, ob der Befehl angekommen ist.'; }
+  beschaeftigt = false;
+  document.querySelectorAll('button').forEach(b => b.disabled = false);
+  pruefe();
+}
+for (const was of ['aus', 'neustart', 'abbrechen']) $(was).onclick = () => sende(was);
+document.addEventListener('visibilitychange', pruefe);
+pruefe(); setInterval(pruefe, 2000);
+</script>
+</body>
+</html>
