@@ -559,21 +559,7 @@
     "expires_at": "2027-01-24T22:51:22Z",
     "created_at": "2026-12-25T22:51:29Z"
    }
-  },
-  {
-   "id": 51859942368,
-   "run_number": 1320,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4a0ce03ec562ac6e65a2edecfe3b9baa4dec6fd6",
-   "display_title": "Merge pull request #306 from kenjiicefn/team/npc",
-   "created_at": "2026-12-25T22:49:57Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798427297793
+ "at": 1798459970584
 }
