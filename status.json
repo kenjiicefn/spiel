@@ -47,12 +47,20 @@
    "head_sha": "005bf0600a6b0823a044785507c957e6f47942d8",
    "display_title": "Speisekarte passt sich der Sprache an",
    "created_at": "2026-12-30T23:00:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.984",
+   "combined": true,
+   "file": {
+    "id": 18284398689,
+    "size_in_bytes": 179991215,
+    "expires_at": "2027-01-29T23:01:58Z",
+    "created_at": "2026-12-30T23:02:04Z"
+   }
   },
   {
    "id": 52857973191,
@@ -61,12 +69,42 @@
    "head_sha": "84df4e5c3e6e9cb051b5a1da77483e9590dc8d57",
    "display_title": "Sprachumschalter im Menü",
    "created_at": "2026-12-30T23:00:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.983",
+   "combined": true,
+   "file": {
+    "id": 18285337495,
+    "size_in_bytes": 179991215,
+    "expires_at": "2027-01-29T23:01:54Z",
+    "created_at": "2026-12-30T23:02:02Z"
+   }
+  },
+  {
+   "id": 52857973191,
+   "run_number": 1388,
+   "head_branch": "team/interface",
+   "head_sha": "84df4e5c3e6e9cb051b5a1da77483e9590dc8d57",
+   "display_title": "Sprachumschalter im Menü",
+   "created_at": "2026-12-30T23:00:37Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.983",
+   "combined": false,
+   "file": {
+    "id": 18284983700,
+    "size_in_bytes": 179874801,
+    "expires_at": "2027-01-29T23:01:29Z",
+    "created_at": "2026-12-30T23:01:36Z"
+   }
   },
   {
    "id": 52857967084,
@@ -103,12 +141,20 @@
    "head_sha": "86fde39a2b4d3e988e50e30cc1a9d862cad36b88",
    "display_title": "Kiezkaffee auf Englisch",
    "created_at": "2026-12-30T23:00:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.980",
+   "combined": true,
+   "file": {
+    "id": 18284752357,
+    "size_in_bytes": 179991285,
+    "expires_at": "2027-01-29T23:01:54Z",
+    "created_at": "2026-12-30T23:02:03Z"
+   }
   },
   {
    "id": 52856224533,
@@ -591,5 +637,5 @@
    "common": true
   }
  ],
- "at": 1798671659092
+ "at": 1798671738095
 }
