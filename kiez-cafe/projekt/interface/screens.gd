@@ -1055,7 +1055,7 @@ func projects():
 		var off=!g.can_manage(4) or s.permits[i] or s.day<plan[2] or s.money<plan[3] or P.points(s)<1
 		btn("Aktiv" if s.permits[i] else "Tag %d   ·   1 Punkt + %d €"%[plan[2],plan[3]],x+24,y+145,356,49,g.send.bind(72+i),GREEN,18,off)
 func layout():
-	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert ein. Sessel bleiben im Salon, Regale und Paletten im Regallager.")
+	header("Möbel versetzen","B öffnet den Scanner. E nimmt auf, R dreht, X lagert ein. Sessel bleiben im Salon, Regale und Paletten im Regallager, Ofen und Milchbar in der Hinterküche.")
 	tab("Wohnstudio",1105,148,235,45,"atelier",GOLD)
 	var extended=g.city.has_method("sync_fixed") and g.build.has_method("fixed_span")
 	for j in (11 if extended else 4):
@@ -1259,6 +1259,8 @@ func build_hud():
 	var id=b.held if b.held>=0 else b.focus
 	var heading=b.label(id) if id>=0 else "Möbel anvisieren"
 	if b.has_method("in_hall") and b.in_hall(id): heading=b.Regale.title(id-b.HALL)
+	elif b.has_method("in_kitchen") and b.in_kitchen(id): heading=b.Kitchen.TITLE[id-b.BLOCKS]
+	elif b.in_salon(id): heading="Sessel" if id<b.SALON+4 else "Couchtisch"
 	elif id==10019: heading="Kasse B und PC"
 	elif id>=10014: heading="Pflanze"
 	elif id==10013: heading="Lagerregal"
