@@ -27,6 +27,90 @@
  ],
  "runs": [
   {
+   "id": 52857984371,
+   "run_number": 1390,
+   "head_branch": "team/laden",
+   "head_sha": "005bf0600a6b0823a044785507c957e6f47942d8",
+   "display_title": "Speisekarte passt sich der Sprache an",
+   "created_at": "2026-12-30T23:00:41Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52857977505,
+   "run_number": 1389,
+   "head_branch": "team/laden",
+   "head_sha": "005bf0600a6b0823a044785507c957e6f47942d8",
+   "display_title": "Speisekarte passt sich der Sprache an",
+   "created_at": "2026-12-30T23:00:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52857973191,
+   "run_number": 1388,
+   "head_branch": "team/interface",
+   "head_sha": "84df4e5c3e6e9cb051b5a1da77483e9590dc8d57",
+   "display_title": "Sprachumschalter im Menü",
+   "created_at": "2026-12-30T23:00:37Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52857967084,
+   "run_number": 1387,
+   "head_branch": "team/interface",
+   "head_sha": "84df4e5c3e6e9cb051b5a1da77483e9590dc8d57",
+   "display_title": "Sprachumschalter im Menü",
+   "created_at": "2026-12-30T23:00:35Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52857961408,
+   "run_number": 1386,
+   "head_branch": "team/kern",
+   "head_sha": "86fde39a2b4d3e988e50e30cc1a9d862cad36b88",
+   "display_title": "Kiezkaffee auf Englisch",
+   "created_at": "2026-12-30T23:00:33Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52857955720,
+   "run_number": 1385,
+   "head_branch": "team/kern",
+   "head_sha": "86fde39a2b4d3e988e50e30cc1a9d862cad36b88",
+   "display_title": "Kiezkaffee auf Englisch",
+   "created_at": "2026-12-30T23:00:31Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52856224533,
    "run_number": 1384,
    "head_branch": "cafe-weiterentwicklung",
@@ -505,205 +589,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52854323530,
-   "run_number": 1367,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0b4b4b5da537685441132c970d43b51cb47a5d2b",
-   "display_title": "Karte und Trinkgeld getrennt",
-   "created_at": "2026-12-30T22:36:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.962",
-   "combined": true,
-   "file": {
-    "id": 18282857850,
-    "size_in_bytes": 172063719,
-    "expires_at": "2027-01-29T22:37:31Z",
-    "created_at": "2026-12-30T22:37:41Z"
-   }
-  },
-  {
-   "id": 52854323530,
-   "run_number": 1367,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0b4b4b5da537685441132c970d43b51cb47a5d2b",
-   "display_title": "Karte und Trinkgeld getrennt",
-   "created_at": "2026-12-30T22:36:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.962",
-   "combined": false,
-   "file": {
-    "id": 18283511485,
-    "size_in_bytes": 165937881,
-    "expires_at": "2027-01-29T22:37:09Z",
-    "created_at": "2026-12-30T22:37:18Z"
-   }
-  },
-  {
-   "id": 52854318853,
-   "run_number": 1366,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0b4b4b5da537685441132c970d43b51cb47a5d2b",
-   "display_title": "Karte und Trinkgeld getrennt",
-   "created_at": "2026-12-30T22:36:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.961",
-   "combined": true,
-   "file": {
-    "id": 18283102396,
-    "size_in_bytes": 172063719,
-    "expires_at": "2027-01-29T22:37:22Z",
-    "created_at": "2026-12-30T22:37:30Z"
-   }
-  },
-  {
-   "id": 52854308407,
-   "run_number": 1365,
-   "head_branch": "team/interface",
-   "head_sha": "5bad29377ebfc57f797da72beae502c2c5f8bc09",
-   "display_title": "Preisstufen in der Kasse",
-   "created_at": "2026-12-30T22:35:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.960",
-   "combined": true,
-   "file": {
-    "id": 18283368805,
-    "size_in_bytes": 172063719,
-    "expires_at": "2027-01-29T22:37:20Z",
-    "created_at": "2026-12-30T22:37:28Z"
-   }
-  },
-  {
-   "id": 52854308407,
-   "run_number": 1365,
-   "head_branch": "team/interface",
-   "head_sha": "5bad29377ebfc57f797da72beae502c2c5f8bc09",
-   "display_title": "Preisstufen in der Kasse",
-   "created_at": "2026-12-30T22:35:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.960",
-   "combined": false,
-   "file": {
-    "id": 18283583513,
-    "size_in_bytes": 165938320,
-    "expires_at": "2027-01-29T22:36:50Z",
-    "created_at": "2026-12-30T22:36:57Z"
-   }
-  },
-  {
-   "id": 52854303375,
-   "run_number": 1364,
-   "head_branch": "team/interface",
-   "head_sha": "5bad29377ebfc57f797da72beae502c2c5f8bc09",
-   "display_title": "Preisstufen in der Kasse",
-   "created_at": "2026-12-30T22:35:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.959",
-   "combined": true,
-   "file": {
-    "id": 18284191361,
-    "size_in_bytes": 172063720,
-    "expires_at": "2027-01-29T22:37:19Z",
-    "created_at": "2026-12-30T22:37:28Z"
-   }
-  },
-  {
-   "id": 52854299725,
-   "run_number": 1363,
-   "head_branch": "team/ausbau",
-   "head_sha": "5c4785b235c14450df20c0c8b162aa6eb71f27db",
-   "display_title": "Level schneller erreichen, Texte zu den neuen Preisen",
-   "created_at": "2026-12-30T22:35:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.958",
-   "combined": true,
-   "file": {
-    "id": 18283358988,
-    "size_in_bytes": 172063718,
-    "expires_at": "2027-01-29T22:37:19Z",
-    "created_at": "2026-12-30T22:37:28Z"
-   }
-  },
-  {
-   "id": 52854299725,
-   "run_number": 1363,
-   "head_branch": "team/ausbau",
-   "head_sha": "5c4785b235c14450df20c0c8b162aa6eb71f27db",
-   "display_title": "Level schneller erreichen, Texte zu den neuen Preisen",
-   "created_at": "2026-12-30T22:35:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.958",
-   "combined": false,
-   "file": {
-    "id": 18283324377,
-    "size_in_bytes": 165938313,
-    "expires_at": "2027-01-29T22:36:39Z",
-    "created_at": "2026-12-30T22:36:44Z"
-   }
-  },
-  {
-   "id": 52854293792,
-   "run_number": 1362,
-   "head_branch": "team/ausbau",
-   "head_sha": "5c4785b235c14450df20c0c8b162aa6eb71f27db",
-   "display_title": "Level schneller erreichen, Texte zu den neuen Preisen",
-   "created_at": "2026-12-30T22:35:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.957",
-   "combined": true,
-   "file": {
-    "id": 18283424143,
-    "size_in_bytes": 172063721,
-    "expires_at": "2027-01-29T22:39:09Z",
-    "created_at": "2026-12-30T22:39:18Z"
-   }
   }
  ],
- "at": 1798671051285
+ "at": 1798671644948
 }
