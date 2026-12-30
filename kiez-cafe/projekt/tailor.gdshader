@@ -47,6 +47,23 @@ vec3 fist(vec3 p,float amount,bool small,float side,inout vec3 normal){
  normal.xy=mix(normal.xy,vec2(side*(normal.x*side*turn.x-normal.y*turn.y),normal.y*turn.x-normal.x*side*turn.y),ease);
  return vec3(side*mix(abs(p.x),bent.x,ease),mix(p.y,bent.y,ease),p.z);
 }
+// Idle fingers hang close together and slightly bent towards the palm.
+vec3 loose(vec3 p,bool small,float side,inout vec3 normal){
+ float knuckle=small?.765:.815;
+ float down=knuckle-p.y;
+ if(down<=0.) return p;
+ float span=small?.08:.098;
+ float angle=1.15*down/span;
+ float radius=down/max(angle,.0001);
+ vec2 turn=vec2(cos(angle),sin(angle));
+ float across=abs(p.x)-(small?.203-down*.38:.232-down*.35);
+ float base=small?.203:.232;
+ vec2 bent=vec2(base-radius*(1.-turn.x),knuckle-radius*turn.y)+across*vec2(turn.x,-turn.y);
+ normal.xy=vec2(side*(normal.x*side*turn.x-normal.y*turn.y),normal.y*turn.x-normal.x*side*turn.y);
+ float middle=(small?.075:.115)+.25*down;
+ float close=1.-.34*smoothstep(0.,span,down);
+ return vec3(side*bent.x,bent.y,middle+(p.z-middle)*close);
+}
 // Rotate a (forward, up) pair. Positive angles bring a hanging limb forward.
 mat2 spin(float a){
  return mat2(vec2(cos(a),sin(a)),vec2(-sin(a),cos(a)));
@@ -103,6 +120,12 @@ void vertex(){
  float swing=side*stride.x*(1.-seated);
  // Swing the arm from the shoulder and flex the elbow, more so in front.
  float amp=length(stride)*(1.-seated);
+ bool holding=reach.w>0. && (side>0. || two_hands);
+ vec3 hang=vec3(0.);
+ if(arm>.99){
+  hang=(loose(local,shoulder_height<1.28,side,NORMAL)-local)*(1.-(holding?reach.w:0.));
+  VERTEX+=hang;
+ }
  float wrist=arm*(1.-smoothstep(.79,.96,local.y));
  VERTEX.x+=side*wrist*(.034+.009*stride.y);
  VERTEX.z+=.021*side*stride.x*smoothstep(.95,1.22,local.y)*(1.-smoothstep(1.34,1.47,local.y));
@@ -222,7 +245,7 @@ void vertex(){
   vec3 right=normalize(lateral-along*dot(lateral,along));
   mat3 frame=mat3(right,-along,cross(right,-along));
   float weight=max(busy,seated)*smoothstep(0.,.16,t);
-  vec3 offset=(pointing>0. && active_hand && arm>.99?fist(local,pointing,h<1.28,side,NORMAL):local)-rest;
+  vec3 offset=(pointing>0. && active_hand && arm>.99?fist(local,pointing,h<1.28,side,NORMAL):local+hang)-rest;
   if(grip_tool && active_hand){
    // Fold fingertips around the inside of the handle.
    float curl=smoothstep(.018,.096,-offset.y);
@@ -244,9 +267,9 @@ void fragment(){
  bool sleeve=UV.y<.5;
  // Straight garment edges, independent of the triangle layout.
  float hem=small?.815:.885;
- float cuff=small?.872:.918;
+ float cuff=small?.859:.907;
  float ankle=small?.0865:.0905;
- if(sleeve){ if(id==0||id==1||id==8) id=local.y>cuff?1:0; }
+ if(sleeve){ if(id==8) id=local.y>cuff?1:0; }
  else {
   if(id==0 && local.y<(small?1.36:1.499)) id=1;
   if(id==1||id==2||id==8) id=local.y>hem?1:2;
