@@ -308,8 +308,14 @@ func facade(x, z, s, title, index):
 	kit.put("Erdgeschoss",foot,turn,"cdbfa6" if brick else color)
 	if x==-12 and z==6: kit.put("Blockhalb",foot+Vector3.LEFT*6.,turn,color)
 	else: kit.put("Blockganz",foot,turn,color)
-	kit.put("Ladenfront",foot,turn,accent)
-	kit.put("Eingang%d"%int(index%3!=0),foot,turn,accent)
+	# Guests go in and out here, see SHOPS in viertel.gd.
+	var works=z==6 and x in [-24,-36]
+	kit.put("Ladenfrontoffen" if works else "Ladenfront",foot,turn,accent)
+	kit.put("Eingang%d"%int(index%3!=0)+("offen" if works else ""),foot,turn,accent)
+	if works:
+		var door=load("res://stadt/ladentuer.gd").new()
+		add_child(door)
+		door.build(self,foot,accent)
 	if index%3: kit.put("Markise",foot,turn,accent)
 	kit.put("Dach",foot+Vector3.UP*h*3.2,turn,["384953","465357","684338","425652"][posmod(index,4)])
 	if trade=="": trade="Leer"
