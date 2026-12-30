@@ -82,7 +82,7 @@ func _draw():
 	draw_style_box(game.screens.style("102821ed", 22), rect)
 	var tip = Vector2(x - 134, 107)
 	arrow(self, tip, angle, GOLD, 11)
-	draw_string(FONT, Vector2(x - 113, 115), TITLES[destination] + "   ·   " + ("%d m" % maxi(1,ceili(metres)) if route.size() else "Kein Weg"), HORIZONTAL_ALIGNMENT_CENTER, 253, 19, Color.WHITE)
+	draw_string(FONT, Vector2(x - 113, 115), tr(TITLES[destination]) + "   ·   " + ("%d m" % maxi(1,ceili(metres)) if route.size() else tr("Kein Weg")), HORIZONTAL_ALIGNMENT_CENTER, 253, 19, Color.WHITE)
 	if metres > 1.6:
 		for j in range(2, mini(11, route.size()), 2):
 			var world = Vector3(route[j].x, 0.075, route[j].y)
@@ -148,9 +148,9 @@ func markers(m):
 		var offset = -30 if j in [13,10,16] else 30
 		var place = p + Vector2(0, offset)
 		if j == 13: place.x -= 18
-		var w = FONT.get_string_size(TITLES[j], 0, -1, 16).x + 18
+		var w = FONT.get_string_size(tr(TITLES[j]), 0, -1, 16).x + 18
 		m.draw_style_box(game.screens.style("112b27", 9), Rect2(place.x - w / 2, place.y - 14, w, 28))
-		m.draw_string(FONT, place + Vector2( - w / 2, 6), TITLES[j], HORIZONTAL_ALIGNMENT_CENTER, w, 16, col)
+		m.draw_string(FONT, place + Vector2( - w / 2, 6), tr(TITLES[j]), HORIZONTAL_ALIGNMENT_CENTER, w, 16, col)
 	var logo=Vector2(361,41)
 	m.draw_circle(logo,20,Color("d4ae6e"))
 	m.draw_rect(Rect2(350,34,18,12),Color("173933"))
@@ -159,6 +159,6 @@ func markers(m):
 	var here = xy(ground_position())
 	m.draw_circle(here, 14, Color("0c332a"))
 	arrow(m, here, - game.yaw, MINT, 9.0)
-	m.draw_string(FONT, Vector2(32, 576), "Du", 0, -1, 17, MINT)
+	m.draw_string(FONT, Vector2(32, 576), tr("Du"), 0, -1, 17, MINT)
 	arrow(m, Vector2(72, 569), 0, MINT, 7)
-	m.draw_string(FONT, Vector2(111, 576), "Ausgewählte Route", 0, -1, 17, GOLD)
+	m.draw_string(FONT, Vector2(111, 576), tr("Ausgewählte Route"), 0, -1, 17, GOLD)

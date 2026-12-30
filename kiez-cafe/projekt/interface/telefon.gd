@@ -8,7 +8,7 @@ const APPS=[
 	["team","Team","M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M2 21a7 7 0 0 1 14 0 M16 5q6 3 0 7 M18 15q4 1 4 6","7a5a94"],
 	["kalender","Kalender","M4 6h16v15H4z M4 11h16 M8 3v5 M16 3v5","a8483a"],
 	["bewertungen","Bewertungen","M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z","c08a1f"],
-	["karte","Karte","M12 21q-7-8-7-12a7 7 0 0 1 14 0q0 4-7 12z M14.5 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0","3d7f4a"],
+	["karte","Stadtplan","M12 21q-7-8-7-12a7 7 0 0 1 14 0q0 4-7 12z M14.5 9a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0","3d7f4a"],
 	["zahlen","Zahlen","M3 3v18h18 M8 17v-6 M13 17V7 M18 17V4","4b5d86"]]
 # Shortcuts into the large office pages.
 const LINKS=[
@@ -385,7 +385,7 @@ func app_karte(u,s,y):
 		var b=u.btn("",X+18,top,W-36,45,u.route.bind(-1 if active else goal[0]),u.GREEN if active else CARD)
 		b.tooltip_text=goal[1]
 		u.txt(goal[1],X+36,top,190,45,17,u.PAPER)
-		u.txt("Beenden" if active else "%d m"%ceili(metres),X+W-160,top,124,45,15,u.GOLD if active else u.MINT,2)
+		u.txt("Stopp" if active else "%d m"%ceili(metres),X+W-160,top,124,45,15,u.GOLD if active else u.MINT,2)
 	u.txt("Tippe ein Ziel an. Der Weg erscheint im Spiel.",X+18,y+422,W-36,28,14,"8fa8a1",1)
 	u.btn("Großer Stadtplan",X+18,y+460,W-36,46,g.menu.bind("journal"),CARD,16)
 
