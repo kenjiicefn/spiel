@@ -21,11 +21,15 @@ uniform vec4 reach;
 uniform bool grip_tool=false;
 uniform bool two_hands=false;
 uniform float pointing=0.;
+// The face: -1 annoyed, 0 neutral, 1 delighted, and whether it is speaking.
+uniform float mood=.3;
+uniform float talk=0.;
 uniform float shoulder_height = 1.33;
 // 0 plain knit, 1 breton stripes, 2 buttoned jacket, 3 dark yoke
 uniform int style=0;
 uniform vec3 shoe:source_color=vec3(.03,.025,.022);
 varying vec3 local;
+varying float open_mouth;
 // Fold three fingers into the palm and leave the index finger extended.
 vec3 fist(vec3 p,float amount,bool small,float side,inout vec3 normal){
  float knuckle=small?.765:.815;
@@ -68,6 +72,28 @@ void vertex(){
  }
  if(part==5){
   VERTEX.y-=impatience*.009*smoothstep(.006,.035,abs(local.x));
+ }
+ open_mouth=0.;
+ if(arm<.01 && local.z>.05 && local.y>eye_y-.145 && local.y<eye_y+.02){
+  bool woman=shoulder_height<1.28;
+  float lips=eye_y-(woman?.0606:.0712);
+  float below=lips-local.y;
+  float across=abs(local.x);
+  // Corners rise and widen, the cheeks above them follow.
+  float corner=smoothstep(.007,.024,across)*(1.-smoothstep(.026,.052,across))*exp(-pow(below/(below<0.?.024:.015),2.));
+  VERTEX.y+=.0062*mood*corner;
+  VERTEX.x+=sign(local.x)*.0028*max(0.,mood)*corner;
+  VERTEX.z-=.0016*abs(mood)*corner;
+  // Syllables of uneven length, the chin moves with the lower lip.
+  if(talk>.001){
+   float beat=TIME*8.3+seed*17.;
+   open_mouth=talk*clamp(.42+.5*sin(beat)+.38*sin(beat*1.73+1.1),0.,1.);
+   // At the closed line only the direction tells upper from lower lip.
+   float lower=abs(below)<.003?step(0.,NORMAL.y):step(0.,below);
+   float jaw=lower*(1.-smoothstep(.02,.07,below))*(1.-smoothstep(.012,.05,across));
+   VERTEX.y-=.0068*open_mouth*jaw;
+   VERTEX.y+=.0012*open_mouth*(1.-smoothstep(.0,.009,-below))*(1.-lower)*(1.-smoothstep(.008,.024,across));
+  }
  }
  if(part==1 && arm<.01){
   float chest=1.-smoothstep(.0,.235,abs(local.y-shoulder_height+.086));
@@ -219,7 +245,7 @@ void fragment(){
  // Straight garment edges, independent of the triangle layout.
  float hem=small?.815:.885;
  float cuff=small?.872:.918;
- float ankle=small?.092:.1;
+ float ankle=small?.0865:.0905;
  if(sleeve){ if(id==0||id==1||id==8) id=local.y>cuff?1:0; }
  else {
   if(id==0 && local.y<(small?1.36:1.499)) id=1;
@@ -232,16 +258,25 @@ void fragment(){
  if(id==3)c=local.y<.019?mix(shoe,vec3(.62,.58,.52),.75):shoe;
  if(id==4)c=hair;
  if(abs(local.x)>.072 && local.z<.056 && local.z>-.008 && (abs(local.y-1.625)<.033 || abs(local.y-1.486)<.03) && id==4)c=skin;
- if(id==5)c=skin*vec3(.86,.61,.65);
  if(id==6)c=vec3(.74,.67,.59);
  if(id==7){
   vec2 eye=vec2(abs(local.x)-.03,local.y-(shoulder_height<1.28?1.498:1.64));
   c=mix(vec3(.015,.009,.006),vec3(.134,.075,.038),smoothstep(.003,.005,length(eye)));
   c+=vec3(.77,.85,.87)*(1.-smoothstep(.0008,.0022,length(eye-vec2(.002,.003))));
  }
+ if(id==5) id=0;
  if(id==0){
+  // Lips follow the modelled mouth, darker towards the parting line.
+  float line=local.y-(small?1.4374:1.5688);
+  float width=1.-pow(abs(local.x)/(small?.0215:.0235),2.);
+  if(width>0. && local.z>.09){
+   float rim=line/(sqrt(width)*(line>0.?.0084:.0104));
+   float red=(1.-smoothstep(.72,1.05,abs(rim)))*smoothstep(0.,.2,width);
+   c=mix(c,skin*(small?vec3(.9,.62,.63):vec3(.92,.73,.71)),red);
+   c*=1.-.45*(1.-smoothstep(.0004,.0018,abs(line)))*red;
+  }
   float cheek=length(vec2((abs(local.x)-.052)*1.3,local.y-(shoulder_height<1.28?1.466:1.605)));
-  c*=mix(vec3(1.),vec3(1.06,.85,.82),smoothstep(.05,.1,local.z)*(1.-smoothstep(.008,.045,cheek)));
+  c*=mix(vec3(1.),vec3(1.03,.9,.875),smoothstep(.05,.1,local.z)*(1.-smoothstep(.004,.05,cheek)));
  }
  float detail=1.-smoothstep(.0015,.006,fwidth(local.y));
  if(id==1){
@@ -253,7 +288,6 @@ void fragment(){
   bool roll=!sleeve && local.y>(small?1.335:1.478) && abs(local.x)<.125;
   float around=atan(local.x-(sleeve?sign(local.x)*.24:0.),local.z)*(sleeve?26.:70.);
   if(band||roll) c*=.8+.09*sin(around)*detail;
-  else c*=.95+.1*noise(vec2(local.x*7.+local.z*4.,local.y*11.));
   if(style==2 && !sleeve && !roll && local.z>.02){
    // Overlapping button band. Its edge fades instead of breaking into steps.
    float soft=max(.0012,fwidth(local.x));
@@ -262,12 +296,11 @@ void fragment(){
    c*=1.-.09*strip-.34*edge_line*min(1.,.003/soft);
   }
  }
- if(id==2) c*=.92+.15*noise(vec2(local.x*9.,local.y*6.+local.z*5.));
  ALBEDO=c*(.74+.26*smoothstep(.0,.44,local.y));
  ROUGHNESS=id==7?.21:(id==4?.46:(id==0?.58:.81));
  if(id==1 || id==2){
-  float seam=abs(abs(local.x)-.102);
-  if(id==2 && local.y<.81 && local.z>.02) ALBEDO*=1.-.23*(1.-smoothstep(.0,.004,seam));
+  // Stitched trouser hem.
+  if(id==2) ALBEDO*=1.-.16*(1.-smoothstep(.0008,.0008+2.*fwidth(local.y),abs(local.y-ankle-.02)))*detail;
   if(id==1 && style==2 && local.z>.075 && abs(local.x)<.009 && local.y>1.01 && local.y<1.4){
    float d=length(vec2(local.x,mod(local.y,.081)-.0405));
    ALBEDO=mix(vec3(.56,.39,.2),ALBEDO,smoothstep(.005,.008,d));
