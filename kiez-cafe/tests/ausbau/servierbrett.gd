@@ -44,9 +44,9 @@ func run():
 	assert(salon.registers[0].model.scene_file_path.ends_with("/atelier/2.scn"))
 	assert(salon.registers[0].view!=salon.registers[1].view)
 	assert(salon.registers[0].foot.text=="ABHOLEN")
-	assert("22 €" in salon.panels[0].text)
+	assert("12 €" in salon.panels[0].text)
 	assert(tray.get_child_count()==5 and tray.get_meta("fruit")==1)
-	assert("22 €" in salon.screens[0].text)
+	assert("12 €" in salon.screens[0].text)
 	w.stage[1]=3
 	w.due[1]=s.time+8.
 	w.paid_totals={1:22}

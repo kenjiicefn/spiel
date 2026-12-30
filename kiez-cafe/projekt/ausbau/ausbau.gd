@@ -13,7 +13,7 @@ const PROJECTS=[
 	["Galerie",9,650,"Treppe im Nebenraum · Obergeschoss und +2 € pro Gast"],
 	["Mehlvorrat",11,350,"Jede Lieferung mit Teig bringt 6 Portionen mehr"],
 	["Schnellprogramme",19,890,"Neue Maschinen arbeiten 30 % schneller"],
-	["Feinkost",28,1500,"+3 € je Produkt aus dem Maschinenpark"],
+	["Feinkost",28,1500,"+1 € je Produkt aus dem Maschinenpark"],
 	["Meisterbetrieb",40,2600,"Zwei weitere Portionen pro neuer Produktion"]]
 const RECIPES=["Teig","Teig + Käse","Teig + Milch","Teig + Bohnen","Milch","Milch + Bohnen","Teig","Teig + Käse","Milch","Milch + Bohnen","Teig + Käse","Teig + Milch + Käse"]
 const SITES=[Vector2(6.75,-3.96),Vector2(8.35,-3.96),Vector2(9.95,-3.96),Vector2(6.75,-1.7),Vector2(8.35,-1.7),Vector2(9.95,-1.7)]

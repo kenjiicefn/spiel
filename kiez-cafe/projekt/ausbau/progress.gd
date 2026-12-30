@@ -13,14 +13,16 @@ const NODES = [
 	["Marktvertrag", "2 € Rabatt pro Markteinkauf", -1], 
 	["Nebenraum", "66 m² mehr Platz · 85 €", 6], 
 	["Sommerterrasse", "Drei Außentische · 110 €", 13], 
-	["Premiumkarte", "Je Produkt +2 € · 70 €", 10]]
+	["Premiumkarte", "Je Produkt +1 € · 70 €", 10]]
 const MASTER = [
 	["Teamgeist", "+2 € Schichtbonus je Rang", 8], 
 	["Feinschliff", "3 % schneller je Rang", 8], 
 	["Zugabe", "+1 je bestellter Zutat pro Rang", 7], 
 	["Gastlichkeit", "+1 € je Tisch und Rang", 8]]
 static func threshold(rank):
-	return (rank - 1) * (30 + 14 * (rank - 2))
+	# Every step costs ten experience more than the last. Until version 0.9.7
+	# it was twenty eight, so older saves gain levels and never lose one.
+	return (rank - 1) * (30 + 5 * (rank - 2))
 static func earned(s):
 	return 10 * s.sold + 20 * (s.shift - 1) + 5 * s.cleared + 25 * s.runs
 static func xp(s):
