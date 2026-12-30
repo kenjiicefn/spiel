@@ -47,8 +47,8 @@
    "head_sha": "0fc11c224e024f27d931fa89d9dc8e1b30c56657",
    "display_title": "Merge pull request #320 from kenjiicefn/team/kern",
    "created_at": "2026-12-30T22:37:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -665,51 +665,7 @@
     "expires_at": "2027-01-29T22:24:53Z",
     "created_at": "2026-12-30T22:25:01Z"
    }
-  },
-  {
-   "id": 52852041660,
-   "run_number": 1346,
-   "head_branch": "team/laden",
-   "head_sha": "627ad51c453adb5c85f7e2368948278336035abf",
-   "display_title": "Leistung: Fernstufen für schwere Modelle (laden)",
-   "created_at": "2026-12-30T22:21:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.941",
-   "combined": true,
-   "file": {
-    "id": 18281119287,
-    "size_in_bytes": 165932148,
-    "expires_at": "2027-01-29T22:22:29Z",
-    "created_at": "2026-12-30T22:22:34Z"
-   }
-  },
-  {
-   "id": 52852041660,
-   "run_number": 1346,
-   "head_branch": "team/laden",
-   "head_sha": "627ad51c453adb5c85f7e2368948278336035abf",
-   "display_title": "Leistung: Fernstufen für schwere Modelle (laden)",
-   "created_at": "2026-12-30T22:21:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.941",
-   "combined": false,
-   "file": {
-    "id": 18283435577,
-    "size_in_bytes": 157449258,
-    "expires_at": "2027-01-29T22:22:21Z",
-    "created_at": "2026-12-30T22:22:28Z"
-   }
   }
  ],
- "at": 1798670316137
+ "at": 1798670338037
 }
