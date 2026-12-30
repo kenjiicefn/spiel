@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 52853335302,
+   "run_number": 1356,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a411860ffcec1ac9a7ad8a03d4e23bbbd597da69",
+   "display_title": "Merge pull request #313 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-30T22:29:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 52853324333,
+   "run_number": 1355,
+   "head_branch": "team/kern",
+   "head_sha": "a73e1bdc8624e729abd19a5b383bc5c467748a0a",
+   "display_title": "Leistung: Sichtblocker und Schatten je nach Ort",
+   "created_at": "2026-12-30T22:29:44Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52853316566,
+   "run_number": 1354,
+   "head_branch": "team/kern",
+   "head_sha": "a73e1bdc8624e729abd19a5b383bc5c467748a0a",
+   "display_title": "Sichtblocker, Schatten je nach Ort und Werkzeug für Fernstufen",
+   "created_at": "2026-12-30T22:29:42Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52853197136,
    "run_number": 1353,
    "head_branch": "cafe-weiterentwicklung",
@@ -61,8 +103,8 @@
    "head_sha": "5906e3b883615e975f61bdacaf16d9496d2bbaba",
    "display_title": "Merge pull request #316 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-30T22:28:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -75,8 +117,8 @@
    "head_sha": "774e60144c165146df8286bc306e74fe161376c6",
    "display_title": "Merge pull request #315 from kenjiicefn/team/produkte",
    "created_at": "2026-12-30T22:28:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -89,8 +131,8 @@
    "head_sha": "04a712aa80a305180abe828fdf4b1d1671b116ed",
    "display_title": "Merge pull request #314 from kenjiicefn/team/npc",
    "created_at": "2026-12-30T22:28:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -493,5 +535,5 @@
    }
   }
  ],
- "at": 1798669768735
+ "at": 1798669814582
 }
