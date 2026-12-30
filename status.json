@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52856121862,
+   "run_number": 1382,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2d9182be9611333b8f4435e95c9a5c3f24c66535",
+   "display_title": "Merge pull request #326 from kenjiicefn/team/interface",
+   "created_at": "2026-12-30T22:48:03Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52856081041,
    "run_number": 1381,
    "head_branch": "cafe-weiterentwicklung",
@@ -61,12 +75,20 @@
    "head_sha": "d655f139fac0985599796e8a01da6460b488a36b",
    "display_title": "Figuren: echte Kleidung und Mimik",
    "created_at": "2026-12-30T22:46:53Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.974",
+   "combined": true,
+   "file": {
+    "id": 18284436497,
+    "size_in_bytes": 179876021,
+    "expires_at": "2027-01-29T22:47:54Z",
+    "created_at": "2026-12-30T22:48:00Z"
+   }
   },
   {
    "id": 52855837211,
@@ -763,5 +785,5 @@
    }
   }
  ],
- "at": 1798670876693
+ "at": 1798670886466
 }
