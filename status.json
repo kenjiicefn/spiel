@@ -131,12 +131,20 @@
    "head_sha": "25160b86781c4b370dfd552c614f9a9629fd55fa",
    "display_title": "Ofenblock und Milchbar können an jeder Wand der Hinterküche stehen",
    "created_at": "2026-12-30T23:20:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.4",
+   "combined": true,
+   "file": {
+    "id": 18286366981,
+    "size_in_bytes": 180122942,
+    "expires_at": "2027-01-29T23:21:33Z",
+    "created_at": "2026-12-30T23:21:39Z"
+   }
   },
   {
    "id": 52860118590,
@@ -641,5 +649,5 @@
    "common": true
   }
  ],
- "at": 1798672857407
+ "at": 1798672914975
 }
