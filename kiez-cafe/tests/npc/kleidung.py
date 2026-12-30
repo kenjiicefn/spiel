@@ -4,6 +4,7 @@ folds at knees, elbows, armpits and waist. Blender 4.3, metres, Godot axes.
 1. from projekt: KIEZ_OUT=<folder> godot --headless -s ../tests/npc/kleidung_import.gd -- lesen
 2. KIEZ_OUT=<folder> blender -b -P ../tests/npc/kleidung.py
 3. KIEZ_OUT=<folder> xvfb-run -a godot --rendering-driver opengl3 -s ../tests/npc/kleidung_import.gd
+4. from projekt: godot --headless -s ../tests/npc/aermel_import.gd
 Head, hands and shoes stay exactly as they are. The limits match tailor.gdshader."""
 import bpy,bmesh,json,os,math as m
 from mathutils import Vector,noise
