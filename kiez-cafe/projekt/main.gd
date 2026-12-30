@@ -851,6 +851,7 @@ func _process(dt):
 	update_rest(dt)
 	tick += dt
 	walk_market(dt)
+	preload("res://kern/sicht.gd").watch(self)
 	if playing and Progress.rank(state) > last_rank:
 		var n = Progress.rank(state)
 		message("Level %d   ·   +%d auf der Freischalttafel" % [n, n - last_rank])
