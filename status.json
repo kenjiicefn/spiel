@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 52856164364,
+   "run_number": 1383,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e5f80fd49b93871765961236c175a1494a51af29",
+   "display_title": "Merge pull request #327 from kenjiicefn/team/kern",
+   "created_at": "2026-12-30T22:48:20Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52856121862,
    "run_number": 1382,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "2d9182be9611333b8f4435e95c9a5c3f24c66535",
    "display_title": "Merge pull request #326 from kenjiicefn/team/interface",
    "created_at": "2026-12-30T22:48:03Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -141,12 +155,20 @@
    "head_sha": "f0dc70ba57df4b9a5fef28133cbbcc271ab19b78",
    "display_title": "Stoff und Gesichter im Figurenshader",
    "created_at": "2026-12-30T22:46:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.972",
+   "combined": true,
+   "file": {
+    "id": 18284002478,
+    "size_in_bytes": 172064170,
+    "expires_at": "2027-01-29T22:47:54Z",
+    "created_at": "2026-12-30T22:48:02Z"
+   }
   },
   {
    "id": 52855827884,
@@ -785,5 +807,5 @@
    }
   }
  ],
- "at": 1798670886466
+ "at": 1798670902943
 }
