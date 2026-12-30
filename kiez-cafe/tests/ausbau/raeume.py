@@ -273,6 +273,68 @@ def buerotuer():
     for s in(-1,1):
         for i in range(12): box(.057*s,1.3,-.74+.134*i,.02,2.48,.124,shade("a76b44",R.uniform(.92,1.06))+"/wood",.007)
         tube([(.06*s,.92,.61),(.11*s,.93,.61),(.125*s,.96,.61),(.125*s,1.26,.61),(.11*s,1.29,.61),(.06*s,1.3,.61)],.02,"dcb570/metal",10); box(.07*s,1.74,.61,.012,.09,.06,"18383b/enamel",.004)
+def bueroausstattung():
+    """Furnishing of the office: folder shelf, pin board, sideboard, chair, rug."""
+    DK="18383b/enamel"; WO="ce9d71/wood"; BR="dcb570/metal"; q=type(R)(7)
+    # Folder shelves on the green wall, facing -x.
+    with at(10.9,0,-12.35,-PI/2):
+        for lv,y in enumerate((1.5,1.98,2.46)):
+            box(0,y,.15,2.3,.035,.28,WO,.008); box(0,y-.012,.293,2.3,.03,.008,BR,.002)
+            for s in(-1,1): tube([(s*.95,y-.02,.02),(s*.95,y-.16,.02),(s*.95,y-.02,.24)],.009,BR,8)
+            x=-1.08
+            stop=(.45,-.15,.75)[lv]
+            while x<stop:
+                w=q.choice((.055,.075,.075,.09)); h=.31+.02*q.randrange(2); c=["2f6f66","c0653f","e0b45c","2c4a63","8c3b3b","d9d0bd"][q.randrange(6)]
+                box(x+w/2,y+.018+h/2,.145,w-.004,h,.235,c+"/plain",.006); box(x+w/2,y+.02+h*.68,.264,w*.6,.085,.003,"f4eee0/plain",.001); lathe_f(x+w/2,y+.07,.262,.012,.004,BR,12); x+=w
+                if q.random()<.12: x+=.05
+        # A leaning book, a plant, a trophy and a mug keep the shelves alive.
+        with at(.62,1.518,.15,0,0,.0,.62): kraut()
+        with at(-.02,1.998,.15): turn(0,0,0,[(0,0),(48,0),(50,4),(50,28),(46,32),(18,36),(12,60),(20,74),(46,96),(60,140),(62,170),(56,170),(50,140),(0,110)],BR,32)
+        for j,(c,h) in enumerate((("8c3b3b",.21),("d9d0bd",.19),("2c4a63",.22))): box(.36+j*.036,1.998+h/2,.14,.031,h,.16,c+"/plain",.004)
+        box(.86,1.998+.075,.14,.24,.15,.2,"b98f5b/plain",.008); box(.86,1.998+.156,.14,.25,.02,.21,"a67d4c/plain",.006)
+        with at(1.0,2.478,.15,0,0,0,.55): kraut()
+    # Pin board above the sideboard on the light wall, facing -z.
+    with at(9.35,0,-10.085,PI):
+        box(0,1.72,.018,1.9,1.12,.03,"c69a63/cloth",.004); frame(0,1.72,.03,1.98,1.2,.05,.045,WO,.01)
+        notes=((-.72,1.98,.28,.36,"f7f1e2"),(-.38,2.02,.2,.2,"f0c95c"),(-.36,1.75,.2,.2,"8fc7b0"),(-.74,1.5,.3,.22,"f7f1e2"),(-.36,1.46,.22,.28,"e98f6a"),(.72,2.04,.26,.2,"f0c95c"),(.72,1.76,.24,.3,"f7f1e2"),(.7,1.42,.3,.2,"8fc7b0"))
+        for i,(x,y,w,h,c) in enumerate(notes):
+            with at(x,y,.036,0,0,q.uniform(-.05,.05)):
+                box(0,0,0,w,h,.003,c+"/plain",0)
+                for k in range(3 if h<.25 else 5): box(-.02*(k%2),h*.26-k*.034,.002,w*(.72-.12*(k%2)),.006,.001,"6b655a/plain",0)
+                knob(0,h/2-.018,.008,.011,["c0412f/plain","2b5f86/plain","dfae3f/plain"][i%3],10)
+        # Month planner with coloured days.
+        box(.17,1.76,.038,.72,.78,.004,"faf6ea/plain",0); box(.17,2.09,.041,.72,.1,.003,"2f6f66/plain",0)
+        for r in range(5):
+            for c in range(7):
+                t=["efe8d6","efe8d6","efe8d6","f0c95c","8fc7b0","e98f6a"][q.randrange(6)]
+                box(-.125+c*.098,1.95-r*.118,.041,.086,.104,.002,t+"/plain",0)
+    # Sideboard with sliding fronts, printer, tray and lamp.
+    with at(9.35,0,-10.1,PI):
+        box(0,.44,.235,2.1,.7,.42,"18383b/plain",.012); box(0,.81,.235,2.16,.04,.46,WO,.012)
+        for s in(-1,1):
+            for z in(.08,.39): box(s*.95,.045,z,.05,.09,.05,BR,.006)
+            for i in range(9): box(s*.52-.44+i*.11,.44,.452,.094,.62,.02,shade("a76b44",R.uniform(.93,1.06))+"/wood",.006)
+            box(s*.07,.5,.468,.02,.2,.02,BR,.006)
+        box(-.62,.955,.235,.5,.25,.36,"e4e2da/enamel",.02); box(-.62,1.09,.235,.44,.03,.3,"2b3236/enamel",.008); box(-.62,.9,.43,.36,.02,.1,"f7f4ea/plain",.002); box(-.44,1.04,.417,.09,.05,.006,"7fe0c0/lamp",.002)
+        for k in range(3): box(.12,.838+.05*k,.24,.36,.008,.28,"2b3236/enamel",.002)
+        for s in(-1,1): box(.12+s*.177,.885,.24,.008,.11,.28,"2b3236/enamel",.002)
+        box(.12,.852,.24,.29,.016,.21,"f7f1e2/plain",.001); box(.13,.9,.24,.29,.014,.21,"efe3c4/plain",.001)
+        lathe(.78,.83,.22,[(0,0),(.085,0),(.09,.006),(.085,.018),(.012,.026),(.012,.34),(0,.34)],BR,28); lathe(.78,1.13,.22,[(.15,0),(.153,.002),(.105,.17),(.1,.172),(.145,.004)],"2f6f66/enamel",36); ball(.78,1.18,.22,.045,.05,.045,LI,16,10)
+    # Swivel chair, half turned away from the desk.
+    with at(7.42,0,-12.98,2.72):
+        for k in range(5):
+            a=k*m.tau/5; tube([(0,.1,0),(.15*m.sin(a),.085,.15*m.cos(a)),(.27*m.sin(a),.062,.27*m.cos(a))],.019,"3a4145/metal",10,end=.013); ball(.275*m.sin(a),.03,.275*m.cos(a),.024,.03,.03,"1b2023/plain",14,8)
+        lathe(0,.09,0,[(0,0),(.035,0),(.035,.12),(.02,.13),(.02,.32),(0,.32)],"9aa4a8/metal",20)
+        box(0,.415,0,.3,.03,.3,"2b3236/enamel",.01); box(0,.47,0,.49,.085,.47,"2f6f66/cloth",.035); box(0,.512,-.01,.41,.02,.38,"367a70/cloth",.01)
+        tube([(0,.42,-.16),(0,.44,-.27),(0,.62,-.29),(0,.74,-.265)],.018,"3a4145/metal",10)
+        with at(0,.86,-.245,0,-.1):
+            box(0,0,0,.45,.46,.07,"2f6f66/cloth",.032)
+            for i in range(-2,3): box(i*.078,0,.032,.07,.39,.02,"367a70/cloth",.009)
+        for s in(-1,1): tube([(s*.22,.42,0),(s*.29,.46,0),(s*.29,.66,-.02)],.012,"3a4145/metal",9); box(s*.29,.675,.02,.05,.028,.26,"2b3236/plain",.012)
+    # Woven rug in front of the sideboard.
+    lathe(8.95,.001,-11.75,[(0,.0),(.92,0),(.93,.004),(.92,.011),(0,.011)],"c9b48d/cloth",64)
+    for r,c in((.86,"2f6f66"),(.62,"c0653f"),(.4,"2f6f66")): lathe(8.95,.0085,-11.75,[(r,.0),(r,.0042),(r-.075,.0042),(r-.075,0)],c+"/cloth",64)
+    for i in range(48): a=i*m.tau/48; tube([(8.95+.92*m.sin(a),.006,-11.75+.92*m.cos(a)),(8.95+.975*m.sin(a+.01),.004,-11.75+.975*m.cos(a+.01))],.005,"e4d6b8/cloth",5)
 # ---- salon and long store
 GG="dbab63/metal"; CC="eee2c9"
 def salonlager():
@@ -285,7 +347,7 @@ def salonlager():
             px,pz=3+s*2,-19.37-r*1.72
             for d in(-1,1): box(px,.008,pz+d*.72,1.52,.012,.06,GG.replace("metal","plain"),.002)
             box(px-s*.76,.008,pz,.06,.012,1.48,"dbab63/plain",.002)
-    box(3,3.36,-16,.46,.07,5.7,"dfe3df/enamel",.02); box(3,3.315,-16,.4,.03,5.6,"fff4d8/lamp",.008); say("WARENANNAHME",3,3.16,-23.28,.19)
+    box(3,3.36,-16,.46,.07,5.7,"dfe3df/enamel",.02); box(3,3.315,-16,.4,.03,5.6,"fff4d8/lamp",.008); say("WARENANNAHME",3,3.215,-23.1,.15)
 def salonsperre():
     box(1.6,1.9,-5,2,3.8,.2,GR,0); box(1.6,1.095,-4.823,2,.048,.12,"cb9351/metal",.012); box(1.6,.06,-4.8,2,.12,.05,"4c2f1e/wood",.014); box(1.6,3.6,-4.87,2,.1,.07,"203c35/plain",.02); wainscot(.7,.2,10,-4.844)
 def salon():
@@ -385,7 +447,7 @@ def dampf(): ball(0,0,0,.046,.08,.046,"ffffff/base",12,8)
 
 jobs={"Fluegelfassade":fluegelfassade,"Fluegelwand":fluegelwand,"Treppenwand":treppenwand,"Lagerwand":lagerwand,"Lagerhalle":lagerhalle,"Depotregal":depotregal,"Verbinder":verbinder,"Galerie":galerie,"Glastuer0":lambda:glastuer(0),"Glastuer1":lambda:glastuer(1),"Wegweiser":wegweiser,"Treppe":treppe,
  "Kellertreppe":kellertreppe,"Kellerwand":kellerwand,"Kelleroeffnung":kelleroeffnung,"Kellerabschluss":kellerabschluss,**{n+str(t):(lambda f=f,t=t:f(t)) for n,f in(("Badraum",badraum),("Badwasch",badwasch),("Badspiegel",badspiegel),("Badlicht",badlicht)) for t in(1,2,3)},"Tuerleiste":tuerleiste,"Spiegelglas":spiegelglas,
- "Buero":buero,"Buerotuer":buerotuer,"Salonlager":salonlager,"Salonsperre":salonsperre,"Salon":salon,"Salonbank":salonbank,"Salonbar":salonbar,"Kaffeestrahl":kaffeestrahl,"Schuerze":schuerze,**{"Kruemel%d"%k:(lambda k=k:kruemel(k)) for k in range(3)},"Robertstation":robertstation,"Ladelicht":ladelicht,"Robert":robert,"Besen":besen,"Saugduese":saugduese,"Baugriff":baugriff,"Leiste":leiste,"Dampf":dampf}
+ "Buero":buero,"Buerotuer":buerotuer,"Bueroausstattung":bueroausstattung,"Salonlager":salonlager,"Salonsperre":salonsperre,"Salon":salon,"Salonbank":salonbank,"Salonbar":salonbar,"Kaffeestrahl":kaffeestrahl,"Schuerze":schuerze,**{"Kruemel%d"%k:(lambda k=k:kruemel(k)) for k in range(3)},"Robertstation":robertstation,"Ladelicht":ladelicht,"Robert":robert,"Besen":besen,"Saugduese":saugduese,"Baugriff":baugriff,"Leiste":leiste,"Dampf":dampf}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

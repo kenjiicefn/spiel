@@ -209,7 +209,11 @@ const DOOR=Vector2(-5.15,-5.9)
 const BODY=Vector2(.75,.62)
 const ROOM=Rect2(-8.67,-14.67,8.33,9.18)
 static var bare={}
+static var bare_blocks=[]
 static func kitchen_floor(g):
+	if bare_blocks!=g.city.kitchen.places:
+		bare={}
+		bare_blocks=g.city.kitchen.places.duplicate(true)
 	if !bare.is_empty() or !g.city.kitchen.annex.visible: return bare
 	var wing=g.city.wing
 	var kept=wing.current_sites
@@ -230,8 +234,8 @@ static func kitchen_error(g,sites):
 		for j in i:
 			var d=(p-sites[j]).abs()
 			if d.x<1.46 and d.y<1.98: return "Mehr Abstand zum anderen Gerät lassen"
-		# The fixed oven, grill and milk bar keep their place, and so does the
-		# person working at the device.
+		# Oven, grill and milk bar are in the way, and so is the person working
+		# at the device.
 		for x in [-.7,-.35,0.,.35,.7]:
 			for y in [-.5,0.,.5,1.04]:
 				var cell=Vector2i(((p+Vector2(x,y))/CELL).round())
@@ -264,6 +268,24 @@ static func kitchen_error(g,sites):
 			for y in range(-1,2): reached=reached or seen.has(Vector2i((goal/CELL).round())+Vector2i(x,y))
 		if !reached: return "Laufweg zu einem Gerät freihalten"
 	return ""
+
+# Try the oven block or the milk bar at a new place. All devices have to stay
+# reachable. The answer is kept until something in the kitchen changes.
+static var block_answer=["",""]
+static func block_error(g,k,place):
+	var kitchen=g.city.kitchen
+	var key=str([k,place,kitchen.places,g.state.sites])
+	if block_answer[0]==key: return block_answer[1]
+	var kept=[kitchen.places[k],g.city.appliances.transform,kitchen.counter.transform]
+	kitchen.places[k]=place
+	if k==0: g.city.appliances.transform=kitchen.frame(0,place)
+	else: kitchen.counter.transform=kitchen.room.transform.affine_inverse()*kitchen.frame(1,place)
+	var error=kitchen_error(g,g.state.sites)
+	kitchen.places[k]=kept[0]
+	g.city.appliances.transform=kept[1]
+	kitchen.counter.transform=kept[2]
+	block_answer=[key,error]
+	return error
 
 static func swapped(s,i,point):
 	var proposed=s.sites.duplicate()
@@ -316,6 +338,11 @@ static func on_map(event,ui):
 static func plan_scale(s):
 	return [58.,Vector2(-10.7,-14.87)] if s.get("rear_kitchen",false) else [142.,Vector2(5.85,-4.75)]
 
+static func block_area(g,k):
+	var place=g.city.kitchen.places[k]
+	var half=g.city.kitchen.span(k,place[1])
+	return Rect2(place[0]-half,half*2.)
+
 static func positions(ui):
 	var s=ui.g.state
 	ui.box(56,42,1328,715,ui.BG,25)
@@ -327,7 +354,7 @@ static func positions(ui):
 	var scale=plan_scale(s)
 	var rear=s.get("rear_kitchen",false)
 	if rear:
-		for item in [[ROOM,"","eef1ea"],[Rect2(-1.3,-8.85,.96,1.95),"Ofen\nGrill","b9c4bb"],[Rect2(-4.55,-6.05,4.21,.56),"Milchbar","b9c4bb"],[Rect2(-5.75,-5.89,1.2,.4),"Tür","d8a94f"]]:
+		for item in [[ROOM,"","eef1ea"],[block_area(ui.g,0),"Ofen\nGrill","b9c4bb"],[block_area(ui.g,1),"Milchbar","b9c4bb"],[Rect2(-5.75,-5.89,1.2,.4),"Tür","d8a94f"]]:
 			var at=(item[0].position-scale[1])*scale[0]+map.position
 			var size=item[0].size*scale[0]
 			var area=ui.box(at.x,at.y,size.x,size.y,item[2],3)
