@@ -33,12 +33,42 @@
    "head_sha": "4b4c91566763cf9ad108c932c385bf536a8cdcd6",
    "display_title": "Steam-Fassung ohne Admin- und Update-Knopf",
    "created_at": "2026-12-30T23:11:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.998",
+   "combined": true,
+   "file": {
+    "id": 18286341383,
+    "size_in_bytes": 180114488,
+    "expires_at": "2027-01-29T23:12:20Z",
+    "created_at": "2026-12-30T23:12:26Z"
+   }
+  },
+  {
+   "id": 52859570793,
+   "run_number": 1403,
+   "head_branch": "team/interface",
+   "head_sha": "4b4c91566763cf9ad108c932c385bf536a8cdcd6",
+   "display_title": "Steam-Fassung ohne Admin- und Update-Knopf",
+   "created_at": "2026-12-30T23:11:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.998",
+   "combined": false,
+   "file": {
+    "id": 18285967459,
+    "size_in_bytes": 179990757,
+    "expires_at": "2027-01-29T23:12:00Z",
+    "created_at": "2026-12-30T23:12:05Z"
+   }
   },
   {
    "id": 52859564130,
@@ -61,12 +91,42 @@
    "head_sha": "8d60f3b01a8f81824e215d055638fdf7a544cbc6",
    "display_title": "Steam-Vorbereitung: Leitfaden und Exportvorgabe",
    "created_at": "2026-12-30T23:11:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.996",
+   "combined": true,
+   "file": {
+    "id": 18285521840,
+    "size_in_bytes": 180114487,
+    "expires_at": "2027-01-29T23:12:24Z",
+    "created_at": "2026-12-30T23:12:32Z"
+   }
+  },
+  {
+   "id": 52859559783,
+   "run_number": 1401,
+   "head_branch": "team/kern",
+   "head_sha": "8d60f3b01a8f81824e215d055638fdf7a544cbc6",
+   "display_title": "Steam-Vorbereitung: Leitfaden und Exportvorgabe",
+   "created_at": "2026-12-30T23:11:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.996",
+   "combined": false,
+   "file": {
+    "id": 18285247357,
+    "size_in_bytes": 179990764,
+    "expires_at": "2027-01-29T23:11:58Z",
+    "created_at": "2026-12-30T23:12:05Z"
+   }
   },
   {
    "id": 52859554877,
@@ -75,12 +135,20 @@
    "head_sha": "8d60f3b01a8f81824e215d055638fdf7a544cbc6",
    "display_title": "Steam-Vorbereitung: Leitfaden und Exportvorgabe",
    "created_at": "2026-12-30T23:11:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.995",
+   "combined": true,
+   "file": {
+    "id": 18284578880,
+    "size_in_bytes": 180114487,
+    "expires_at": "2027-01-29T23:12:26Z",
+    "created_at": "2026-12-30T23:12:35Z"
+   }
   },
   {
    "id": 52859551777,
@@ -89,12 +157,42 @@
    "head_sha": "bd6feb024e91085acec16a4e1b051c796f6e2fd8",
    "display_title": "Gäste kommen aus den Läden gegenüber und gehen dorthin zurück",
    "created_at": "2026-12-30T23:11:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.994",
+   "combined": true,
+   "file": {
+    "id": 18285808067,
+    "size_in_bytes": 180114488,
+    "expires_at": "2027-01-29T23:12:20Z",
+    "created_at": "2026-12-30T23:12:27Z"
+   }
+  },
+  {
+   "id": 52859551777,
+   "run_number": 1399,
+   "head_branch": "team/npc",
+   "head_sha": "bd6feb024e91085acec16a4e1b051c796f6e2fd8",
+   "display_title": "Gäste kommen aus den Läden gegenüber und gehen dorthin zurück",
+   "created_at": "2026-12-30T23:11:01Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.994",
+   "combined": false,
+   "file": {
+    "id": 18285527474,
+    "size_in_bytes": 179990764,
+    "expires_at": "2027-01-29T23:12:03Z",
+    "created_at": "2026-12-30T23:12:11Z"
+   }
   },
   {
    "id": 52859548224,
@@ -131,12 +229,20 @@
    "head_sha": "0ae65e5b882ee84019f27927f0684bdb02e5d50f",
    "display_title": "Ein Teil der Gäste kommt aus den Läden nebenan",
    "created_at": "2026-12-30T23:10:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.991",
+   "combined": true,
+   "file": {
+    "id": 18286381553,
+    "size_in_bytes": 180114489,
+    "expires_at": "2027-01-29T23:12:28Z",
+    "created_at": "2026-12-30T23:12:35Z"
+   }
   },
   {
    "id": 52859535925,
@@ -573,73 +679,7 @@
     "expires_at": "2027-01-29T22:47:50Z",
     "created_at": "2026-12-30T22:47:58Z"
    }
-  },
-  {
-   "id": 52855943425,
-   "run_number": 1379,
-   "head_branch": "team/npc",
-   "head_sha": "d655f139fac0985599796e8a01da6460b488a36b",
-   "display_title": "Figuren: echte Kleidung und Mimik",
-   "created_at": "2026-12-30T22:46:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.974",
-   "combined": true,
-   "file": {
-    "id": 18284436497,
-    "size_in_bytes": 179876021,
-    "expires_at": "2027-01-29T22:47:54Z",
-    "created_at": "2026-12-30T22:48:00Z"
-   }
-  },
-  {
-   "id": 52855837211,
-   "run_number": 1378,
-   "head_branch": "team/kern",
-   "head_sha": "f0dc70ba57df4b9a5fef28133cbbcc271ab19b78",
-   "display_title": "Stoff und Gesichter im Figurenshader",
-   "created_at": "2026-12-30T22:46:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.973",
-   "combined": true,
-   "file": {
-    "id": 18283884928,
-    "size_in_bytes": 172064171,
-    "expires_at": "2027-01-29T22:47:35Z",
-    "created_at": "2026-12-30T22:47:42Z"
-   }
-  },
-  {
-   "id": 52855837211,
-   "run_number": 1378,
-   "head_branch": "team/kern",
-   "head_sha": "f0dc70ba57df4b9a5fef28133cbbcc271ab19b78",
-   "display_title": "Stoff und Gesichter im Figurenshader",
-   "created_at": "2026-12-30T22:46:10Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.973",
-   "combined": false,
-   "file": {
-    "id": 18283673057,
-    "size_in_bytes": 172063853,
-    "expires_at": "2027-01-29T22:46:55Z",
-    "created_at": "2026-12-30T22:47:01Z"
-   }
   }
  ],
- "at": 1798672348969
+ "at": 1798672364114
 }
