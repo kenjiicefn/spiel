@@ -165,12 +165,42 @@
    "head_sha": "86fde39a2b4d3e988e50e30cc1a9d862cad36b88",
    "display_title": "Kiezkaffee auf Englisch",
    "created_at": "2026-12-30T23:00:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.981",
+   "combined": true,
+   "file": {
+    "id": 18285112029,
+    "size_in_bytes": 179991207,
+    "expires_at": "2027-01-29T23:03:10Z",
+    "created_at": "2026-12-30T23:03:17Z"
+   }
+  },
+  {
+   "id": 52857961408,
+   "run_number": 1386,
+   "head_branch": "team/kern",
+   "head_sha": "86fde39a2b4d3e988e50e30cc1a9d862cad36b88",
+   "display_title": "Kiezkaffee auf Englisch",
+   "created_at": "2026-12-30T23:00:33Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.981",
+   "combined": false,
+   "file": {
+    "id": 18284219023,
+    "size_in_bytes": 179991577,
+    "expires_at": "2027-01-29T23:01:40Z",
+    "created_at": "2026-12-30T23:01:48Z"
+   }
   },
   {
    "id": 52857955720,
@@ -661,5 +691,5 @@
    }
   }
  ],
- "at": 1798671755357
+ "at": 1798671810951
 }
