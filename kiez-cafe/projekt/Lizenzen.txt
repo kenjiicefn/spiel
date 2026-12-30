@@ -1,4 +1,4 @@
-Kiezkaffee Atelier 0.8
+Kiezkaffee
 
 Figuren – angepasste MakeHuman-Modelle und Targets (CC0 1.0)
 https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data
