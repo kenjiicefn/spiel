@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52853617852,
+   "run_number": 1357,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d9d4a0cf2c2c59d93d3f868b9a40cc62f121981a",
+   "display_title": "Merge pull request #319 from kenjiicefn/team/kern",
+   "created_at": "2026-12-30T22:31:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52853335302,
    "run_number": 1356,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "a411860ffcec1ac9a7ad8a03d4e23bbbd597da69",
    "display_title": "Merge pull request #313 from kenjiicefn/team/stadt",
    "created_at": "2026-12-30T22:29:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.9.951",
+   "combined": true,
+   "file": {
+    "id": 18283008738,
+    "size_in_bytes": 165938761,
+    "expires_at": "2027-01-29T22:30:58Z",
+    "created_at": "2026-12-30T22:31:05Z"
+   }
+  },
+  {
+   "id": 52853335302,
+   "run_number": 1356,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "a411860ffcec1ac9a7ad8a03d4e23bbbd597da69",
+   "display_title": "Merge pull request #313 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-30T22:29:49Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.9.951",
+   "combined": false,
+   "file": {
+    "id": 18282298966,
+    "size_in_bytes": 165931705,
+    "expires_at": "2027-01-29T22:31:04Z",
+    "created_at": "2026-12-30T22:31:13Z"
+   }
   },
   {
    "id": 52853324333,
@@ -47,12 +91,42 @@
    "head_sha": "a73e1bdc8624e729abd19a5b383bc5c467748a0a",
    "display_title": "Leistung: Sichtblocker und Schatten je nach Ort",
    "created_at": "2026-12-30T22:29:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.950",
+   "combined": true,
+   "file": {
+    "id": 18283950746,
+    "size_in_bytes": 165938764,
+    "expires_at": "2027-01-29T22:31:03Z",
+    "created_at": "2026-12-30T22:31:11Z"
+   }
+  },
+  {
+   "id": 52853324333,
+   "run_number": 1355,
+   "head_branch": "team/kern",
+   "head_sha": "a73e1bdc8624e729abd19a5b383bc5c467748a0a",
+   "display_title": "Leistung: Sichtblocker und Schatten je nach Ort",
+   "created_at": "2026-12-30T22:29:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.950",
+   "combined": false,
+   "file": {
+    "id": 18283725287,
+    "size_in_bytes": 164656998,
+    "expires_at": "2027-01-29T22:30:33Z",
+    "created_at": "2026-12-30T22:30:39Z"
+   }
   },
   {
    "id": 52853316566,
@@ -61,12 +135,20 @@
    "head_sha": "a73e1bdc8624e729abd19a5b383bc5c467748a0a",
    "display_title": "Sichtblocker, Schatten je nach Ort und Werkzeug für Fernstufen",
    "created_at": "2026-12-30T22:29:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.949",
+   "combined": true,
+   "file": {
+    "id": 18283776344,
+    "size_in_bytes": 165938765,
+    "expires_at": "2027-01-29T22:31:02Z",
+    "created_at": "2026-12-30T22:31:10Z"
+   }
   },
   {
    "id": 52853197136,
@@ -535,5 +617,5 @@
    }
   }
  ],
- "at": 1798669829262
+ "at": 1798669897394
 }
