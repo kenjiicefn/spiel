@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52853146992,
+   "run_number": 1351,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "5906e3b883615e975f61bdacaf16d9496d2bbaba",
+   "display_title": "Merge pull request #316 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-30T22:28:34Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 52853138209,
+   "run_number": 1350,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "774e60144c165146df8286bc306e74fe161376c6",
+   "display_title": "Merge pull request #315 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-30T22:28:30Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52853097320,
    "run_number": 1349,
    "head_branch": "cafe-weiterentwicklung",
@@ -479,51 +507,7 @@
     "expires_at": "2027-01-24T23:15:02Z",
     "created_at": "2026-12-25T23:15:09Z"
    }
-  },
-  {
-   "id": 51862454946,
-   "run_number": 1335,
-   "head_branch": "team/npc",
-   "head_sha": "a404d66bc6b223aefa4d433fe875124097ee5caa",
-   "display_title": "Gäste steigen sichtbar aus Auto und Bus",
-   "created_at": "2026-12-25T23:12:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.930",
-   "combined": true,
-   "file": {
-    "id": 17878945187,
-    "size_in_bytes": 157109620,
-    "expires_at": "2027-01-24T23:13:51Z",
-    "created_at": "2026-12-25T23:13:58Z"
-   }
-  },
-  {
-   "id": 51862454946,
-   "run_number": 1335,
-   "head_branch": "team/npc",
-   "head_sha": "a404d66bc6b223aefa4d433fe875124097ee5caa",
-   "display_title": "Gäste steigen sichtbar aus Auto und Bus",
-   "created_at": "2026-12-25T23:12:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.930",
-   "combined": false,
-   "file": {
-    "id": 17878163245,
-    "size_in_bytes": 157109152,
-    "expires_at": "2027-01-24T23:13:06Z",
-    "created_at": "2026-12-25T23:13:14Z"
-   }
   }
  ],
- "at": 1798669705319
+ "at": 1798669722923
 }
