@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52862155449,
+   "run_number": 1423,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "8c0a59b744c87bf83c69a4232abf23b225f3988a",
+   "display_title": "Merge pull request #341 from kenjiicefn/team/kern",
+   "created_at": "2026-12-30T23:28:39Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52861934765,
    "run_number": 1422,
    "head_branch": "team/npc",
    "head_sha": "ceeefea94a3f3aebf20fc9fec9755f1410eb9412",
    "display_title": "Personal bremst vor Kurven, Ärmel reichen bis ans Handgelenk",
    "created_at": "2026-12-30T23:27:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.17",
+   "combined": true,
+   "file": {
+    "id": 18286088567,
+    "size_in_bytes": 180113164,
+    "expires_at": "2027-01-29T23:28:36Z",
+    "created_at": "2026-12-30T23:28:44Z"
+   }
+  },
+  {
+   "id": 52861934765,
+   "run_number": 1422,
+   "head_branch": "team/npc",
+   "head_sha": "ceeefea94a3f3aebf20fc9fec9755f1410eb9412",
+   "display_title": "Personal bremst vor Kurven, Ärmel reichen bis ans Handgelenk",
+   "created_at": "2026-12-30T23:27:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.17",
+   "combined": false,
+   "file": {
+    "id": 18286442154,
+    "size_in_bytes": 180111254,
+    "expires_at": "2027-01-29T23:27:52Z",
+    "created_at": "2026-12-30T23:27:59Z"
+   }
   },
   {
    "id": 52861927859,
@@ -629,73 +673,7 @@
     "expires_at": "2027-01-29T23:11:58Z",
     "created_at": "2026-12-30T23:12:05Z"
    }
-  },
-  {
-   "id": 52859554877,
-   "run_number": 1400,
-   "head_branch": "team/kern",
-   "head_sha": "8d60f3b01a8f81824e215d055638fdf7a544cbc6",
-   "display_title": "Steam-Vorbereitung: Leitfaden und Exportvorgabe",
-   "created_at": "2026-12-30T23:11:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.995",
-   "combined": true,
-   "file": {
-    "id": 18284578880,
-    "size_in_bytes": 180114487,
-    "expires_at": "2027-01-29T23:12:26Z",
-    "created_at": "2026-12-30T23:12:35Z"
-   }
-  },
-  {
-   "id": 52859551777,
-   "run_number": 1399,
-   "head_branch": "team/npc",
-   "head_sha": "bd6feb024e91085acec16a4e1b051c796f6e2fd8",
-   "display_title": "Gäste kommen aus den Läden gegenüber und gehen dorthin zurück",
-   "created_at": "2026-12-30T23:11:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.994",
-   "combined": true,
-   "file": {
-    "id": 18285808067,
-    "size_in_bytes": 180114488,
-    "expires_at": "2027-01-29T23:12:20Z",
-    "created_at": "2026-12-30T23:12:27Z"
-   }
-  },
-  {
-   "id": 52859551777,
-   "run_number": 1399,
-   "head_branch": "team/npc",
-   "head_sha": "bd6feb024e91085acec16a4e1b051c796f6e2fd8",
-   "display_title": "Gäste kommen aus den Läden gegenüber und gehen dorthin zurück",
-   "created_at": "2026-12-30T23:11:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.994",
-   "combined": false,
-   "file": {
-    "id": 18285527474,
-    "size_in_bytes": 179990764,
-    "expires_at": "2027-01-29T23:12:03Z",
-    "created_at": "2026-12-30T23:12:11Z"
-   }
   }
  ],
- "at": 1798673319952
+ "at": 1798673336301
 }
