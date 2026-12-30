@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52862231453,
+   "run_number": 1425,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d70c923f9da2f0d98ad63fa6a97f00e1cfafc5c6",
+   "display_title": "Merge pull request #340 from kenjiicefn/team/interface",
+   "created_at": "2026-12-30T23:29:11Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52862194636,
    "run_number": 1424,
    "head_branch": "cafe-weiterentwicklung",
@@ -577,73 +591,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52859570793,
-   "run_number": 1403,
-   "head_branch": "team/interface",
-   "head_sha": "4b4c91566763cf9ad108c932c385bf536a8cdcd6",
-   "display_title": "Steam-Fassung ohne Admin- und Update-Knopf",
-   "created_at": "2026-12-30T23:11:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.998",
-   "combined": true,
-   "file": {
-    "id": 18286341383,
-    "size_in_bytes": 180114488,
-    "expires_at": "2027-01-29T23:12:20Z",
-    "created_at": "2026-12-30T23:12:26Z"
-   }
-  },
-  {
-   "id": 52859570793,
-   "run_number": 1403,
-   "head_branch": "team/interface",
-   "head_sha": "4b4c91566763cf9ad108c932c385bf536a8cdcd6",
-   "display_title": "Steam-Fassung ohne Admin- und Update-Knopf",
-   "created_at": "2026-12-30T23:11:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.998",
-   "combined": false,
-   "file": {
-    "id": 18285967459,
-    "size_in_bytes": 179990757,
-    "expires_at": "2027-01-29T23:12:00Z",
-    "created_at": "2026-12-30T23:12:05Z"
-   }
-  },
-  {
-   "id": 52859564130,
-   "run_number": 1402,
-   "head_branch": "team/interface",
-   "head_sha": "4b4c91566763cf9ad108c932c385bf536a8cdcd6",
-   "display_title": "Steam-Fassung ohne Admin- und Update-Knopf",
-   "created_at": "2026-12-30T23:11:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.997",
-   "combined": true,
-   "file": {
-    "id": 18286525284,
-    "size_in_bytes": 180114486,
-    "expires_at": "2027-01-29T23:12:47Z",
-    "created_at": "2026-12-30T23:12:55Z"
-   }
   }
  ],
- "at": 1798673350336
+ "at": 1798673365993
 }
