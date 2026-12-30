@@ -98,10 +98,12 @@ func _ready():
 	g.finish()
 	shop_mats = g.sight+[Fit.paint(true)]
 	add_child(bulbs)
-	for j in 3: Fit.put(bulbs,"Lichterkette19",Vector3(-5.78,3.54,.59+j*2.35))
+	# The first string hangs behind the order monitors, not across them.
+	var rows=[-.86,2.94,5.29]
+	for z in rows: Fit.put(bulbs,"Lichterkette19",Vector3(-5.78,3.54+.24*int(z<0.),z))
 	bulbs.add_child(extension_lights)
-	for j in 3:
-		var at=Vector3(5.77,3.54,.59+j*2.35)
+	for z in rows:
+		var at=Vector3(5.77,3.54+.24*int(z<0.),z)
 		Fit.put(extension_lights,"Kettenhalter",at)
 		Fit.put(extension_lights,"Lichterkette10",at)
 	divider = Node3D.new()
