@@ -761,21 +761,7 @@
     "expires_at": "2027-01-29T23:05:02Z",
     "created_at": "2026-12-30T23:05:10Z"
    }
-  },
-  {
-   "id": 52858476170,
-   "run_number": 1392,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "869b93074783b40cff95a4e64cc62db11c8be378",
-   "display_title": "Merge pull request #330 from kenjiicefn/team/interface",
-   "created_at": "2026-12-30T23:03:54Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798672964286
+ "at": 1798672978993
 }
