@@ -493,29 +493,7 @@
     "expires_at": "2027-01-24T22:52:51Z",
     "created_at": "2026-12-25T22:52:58Z"
    }
-  },
-  {
-   "id": 51860122238,
-   "run_number": 1322,
-   "head_branch": "team/kern",
-   "head_sha": "4f18448dd86aa0cdbea1fbc6824e5c7cf05f19a7",
-   "display_title": "Test: Fensterecken und Gegenverkehr im Koop",
-   "created_at": "2026-12-25T22:51:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.917",
-   "combined": true,
-   "file": {
-    "id": 17878150147,
-    "size_in_bytes": 154662844,
-    "expires_at": "2027-01-24T22:52:31Z",
-    "created_at": "2026-12-25T22:52:37Z"
-   }
   }
  ],
- "at": 1798579644938
+ "at": 1798596337650
 }
