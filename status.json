@@ -157,12 +157,42 @@
    "head_sha": "63467dbde35fcf22005e25ece52bd98960173628",
    "display_title": "Leistung: Fernstufen für schwere Modelle (ausbau)",
    "created_at": "2026-12-30T22:21:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.939",
+   "combined": true,
+   "file": {
+    "id": 18283306057,
+    "size_in_bytes": 165133824,
+    "expires_at": "2027-01-29T22:23:03Z",
+    "created_at": "2026-12-30T22:23:12Z"
+   }
+  },
+  {
+   "id": 52852005930,
+   "run_number": 1344,
+   "head_branch": "team/ausbau",
+   "head_sha": "63467dbde35fcf22005e25ece52bd98960173628",
+   "display_title": "Leistung: Fernstufen für schwere Modelle (ausbau)",
+   "created_at": "2026-12-30T22:21:13Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.939",
+   "combined": false,
+   "file": {
+    "id": 18281194165,
+    "size_in_bytes": 158889403,
+    "expires_at": "2027-01-29T22:22:13Z",
+    "created_at": "2026-12-30T22:22:20Z"
+   }
   },
   {
    "id": 52852001042,
@@ -515,21 +545,7 @@
     "expires_at": "2027-01-24T23:12:52Z",
     "created_at": "2026-12-25T23:12:59Z"
    }
-  },
-  {
-   "id": 51862345524,
-   "run_number": 1333,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d9d335be02de6869c4a3745fd7bb6e3fe0b83ad0",
-   "display_title": "Merge pull request #310 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-25T23:11:08Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798669391476
+ "at": 1798669405919
 }
