@@ -27,6 +27,146 @@
  ],
  "runs": [
   {
+   "id": 52859570793,
+   "run_number": 1403,
+   "head_branch": "team/interface",
+   "head_sha": "4b4c91566763cf9ad108c932c385bf536a8cdcd6",
+   "display_title": "Steam-Fassung ohne Admin- und Update-Knopf",
+   "created_at": "2026-12-30T23:11:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52859564130,
+   "run_number": 1402,
+   "head_branch": "team/interface",
+   "head_sha": "4b4c91566763cf9ad108c932c385bf536a8cdcd6",
+   "display_title": "Steam-Fassung ohne Admin- und Update-Knopf",
+   "created_at": "2026-12-30T23:11:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52859559783,
+   "run_number": 1401,
+   "head_branch": "team/kern",
+   "head_sha": "8d60f3b01a8f81824e215d055638fdf7a544cbc6",
+   "display_title": "Steam-Vorbereitung: Leitfaden und Exportvorgabe",
+   "created_at": "2026-12-30T23:11:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52859554877,
+   "run_number": 1400,
+   "head_branch": "team/kern",
+   "head_sha": "8d60f3b01a8f81824e215d055638fdf7a544cbc6",
+   "display_title": "Steam-Vorbereitung: Leitfaden und Exportvorgabe",
+   "created_at": "2026-12-30T23:11:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52859551777,
+   "run_number": 1399,
+   "head_branch": "team/npc",
+   "head_sha": "bd6feb024e91085acec16a4e1b051c796f6e2fd8",
+   "display_title": "Gäste kommen aus den Läden gegenüber und gehen dorthin zurück",
+   "created_at": "2026-12-30T23:11:01Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52859548224,
+   "run_number": 1398,
+   "head_branch": "team/npc",
+   "head_sha": "bd6feb024e91085acec16a4e1b051c796f6e2fd8",
+   "display_title": "Gäste kommen aus den Läden gegenüber und gehen dorthin zurück",
+   "created_at": "2026-12-30T23:10:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52859542789,
+   "run_number": 1397,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0ae65e5b882ee84019f27927f0684bdb02e5d50f",
+   "display_title": "Ein Teil der Gäste kommt aus den Läden nebenan",
+   "created_at": "2026-12-30T23:10:57Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52859538876,
+   "run_number": 1396,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0ae65e5b882ee84019f27927f0684bdb02e5d50f",
+   "display_title": "Ein Teil der Gäste kommt aus den Läden nebenan",
+   "created_at": "2026-12-30T23:10:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52859535925,
+   "run_number": 1395,
+   "head_branch": "team/stadt",
+   "head_sha": "f3076965233be76b17e7c8a1bc51bdbb2d33c276",
+   "display_title": "Buchhaus und Studio Nord haben funktionierende Türen",
+   "created_at": "2026-12-30T23:10:55Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52859528233,
+   "run_number": 1394,
+   "head_branch": "team/stadt",
+   "head_sha": "f3076965233be76b17e7c8a1bc51bdbb2d33c276",
+   "display_title": "Buchhaus und Studio Nord haben funktionierende Türen",
+   "created_at": "2026-12-30T23:10:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52858484677,
    "run_number": 1393,
    "head_branch": "cafe-weiterentwicklung",
@@ -557,153 +697,7 @@
     "expires_at": "2027-01-29T22:47:07Z",
     "created_at": "2026-12-30T22:47:16Z"
    }
-  },
-  {
-   "id": 52855823085,
-   "run_number": 1375,
-   "head_branch": "team/interface",
-   "head_sha": "93276f90786157986ded504c930adee5b926f7ea",
-   "display_title": "Texte passen sich ihrem Feld an",
-   "created_at": "2026-12-30T22:46:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.970",
-   "combined": true,
-   "file": {
-    "id": 18284692000,
-    "size_in_bytes": 172064171,
-    "expires_at": "2027-01-29T22:47:38Z",
-    "created_at": "2026-12-30T22:47:47Z"
-   }
-  },
-  {
-   "id": 52855818119,
-   "run_number": 1374,
-   "head_branch": "team/laden",
-   "head_sha": "cf31a2c2cc2bd47c0e7b0c5609418be6f4fa6de3",
-   "display_title": "Lichterkette und Bestellmonitore verdecken nichts mehr",
-   "created_at": "2026-12-30T22:46:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.969",
-   "combined": true,
-   "file": {
-    "id": 18284228599,
-    "size_in_bytes": 172064168,
-    "expires_at": "2027-01-29T22:47:21Z",
-    "created_at": "2026-12-30T22:47:29Z"
-   }
-  },
-  {
-   "id": 52855818119,
-   "run_number": 1374,
-   "head_branch": "team/laden",
-   "head_sha": "cf31a2c2cc2bd47c0e7b0c5609418be6f4fa6de3",
-   "display_title": "Lichterkette und Bestellmonitore verdecken nichts mehr",
-   "created_at": "2026-12-30T22:46:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.969",
-   "combined": false,
-   "file": {
-    "id": 18284960046,
-    "size_in_bytes": 172063295,
-    "expires_at": "2027-01-29T22:47:04Z",
-    "created_at": "2026-12-30T22:47:13Z"
-   }
-  },
-  {
-   "id": 52855814112,
-   "run_number": 1373,
-   "head_branch": "team/laden",
-   "head_sha": "cf31a2c2cc2bd47c0e7b0c5609418be6f4fa6de3",
-   "display_title": "Lichterkette und Bestellmonitore verdecken nichts mehr",
-   "created_at": "2026-12-30T22:46:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.968",
-   "combined": true,
-   "file": {
-    "id": 18284915114,
-    "size_in_bytes": 172064182,
-    "expires_at": "2027-01-29T22:47:25Z",
-    "created_at": "2026-12-30T22:47:32Z"
-   }
-  },
-  {
-   "id": 52854887927,
-   "run_number": 1372,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ae16676c40f33b906aa25d065936f989aa19a1d4",
-   "display_title": "Merge pull request #324 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-30T22:39:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.967",
-   "combined": true,
-   "file": {
-    "id": 18284565217,
-    "size_in_bytes": 172063718,
-    "expires_at": "2027-01-29T22:41:00Z",
-    "created_at": "2026-12-30T22:41:07Z"
-   }
-  },
-  {
-   "id": 52854887927,
-   "run_number": 1372,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ae16676c40f33b906aa25d065936f989aa19a1d4",
-   "display_title": "Merge pull request #324 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-30T22:39:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.967",
-   "combined": false,
-   "file": {
-    "id": 18283992790,
-    "size_in_bytes": 172063274,
-    "expires_at": "2027-01-29T22:40:54Z",
-    "created_at": "2026-12-30T22:41:01Z"
-   }
-  },
-  {
-   "id": 52854848524,
-   "run_number": 1371,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "cb0f7e82e095bb360e5d028f9c5630ebca224475",
-   "display_title": "Merge pull request #323 from kenjiicefn/team/interface",
-   "created_at": "2026-12-30T22:39:36Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798671996277
+ "at": 1798672283850
 }
