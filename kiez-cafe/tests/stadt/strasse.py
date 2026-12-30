@@ -324,11 +324,13 @@ def erdgeschoss():
     front(-W2,W2,0,3.2,0,hs,"T/plaster",.35)
     for k in range(6):
         x=max(-5.88,min(5.88,-6+2.4*k)); box(x,.17,.06,.26,.34,.22,STONE,.014); box(x,1.5,.045,.16,2.4,.16,"cebea9/stone",.012); box(x,2.72,.07,.26,.12,.22,STONE,.014)
-def ladenfront():
-    """Shop joinery with the tint of the shop: frames, risers and name board."""
+def ladenfront(offen=False):
+    """Shop joinery with the tint of the shop: frames, risers and name board.
+    Shops with a working door leave the middle bay open."""
     for k in range(5):
         x=-4.8+2.4*k
         if k==2:
+            if offen: continue
             box(x,1.47,-.02,2.26,2.55,.2,IRON,0); box(x,1.47,.13,2.12,2.41,.05,"465b66/glass",0)
             continue
         box(x,.31,.15,2.2,.23,.1,"T/wood",.012)
@@ -340,18 +342,51 @@ def ladenfront():
     for s in(-1,1): box(s*5.65,3.13,.686,.018,.44,.012,BRASS,.003)
     for k in range(6):
         x=max(-5.78,min(5.78,-6+2.4*k)); prism([(x-.07,2.42),(x+.07,2.42),(x+.07,2.84),(x-.07,2.84)],.1,.3,"T/wood"); tube([(x,2.46,.31),(x,2.6,.42),(x,2.78,.5),(x,2.82,.44),(x,2.77,.4)],.03,"T/wood",7)
-def eingang(k):
+def tuerblatt(x,s):
+    """Glass, moulded panel, letter slot and long pull. s is the side of the hinge."""
+    box(x,1.14,-.02,.94,2.12,.07,"T/wood",.01); box(x,1.42,.02,.7,1.42,.012,"344c54/glass",0)
+    for q in(-1,1): box(x+q*.37,1.42,.03,.05,1.5,.03,"S/wood",.008); box(x,1.42+q*.73,.03,.78,.05,.03,"S/wood",.008)
+    box(x,.4,.025,.7,.36,.02,"S/wood",.008); box(x,.4,.04,.56,.24,.02,"T/wood",.01)
+    g=x-s*.385; tube([(g,.92,.03),(g,.94,.1),(g,1.32,.1),(g,1.34,.03)],.014,BRASS,8); box(x,.13,.022,.8,.1,.012,BRASS,.002)
+def tuerfluegel(s):
+    """Swinging leaf with its hinge at the origin. The back is panelled as well."""
+    tuerblatt(-s*.47,s); x=-s*.47
+    box(x,1.42,-.06,.7,1.42,.012,"344c54/glass",0); box(x,.4,-.062,.7,.36,.02,"S/wood",.008)
+    for q in(-1,1): box(x+q*.37,1.42,-.07,.05,1.5,.03,"S/wood",.008); box(x,1.42+q*.73,-.07,.78,.05,.03,"S/wood",.008)
+    tube([(-s*.85,.95,-.06),(-s*.85,.97,-.12),(-s*.85,1.29,-.12),(-s*.85,1.31,-.06)],.012,BRASS,8)
+    for y in(.3,1.14,2.): lathe(0,y,-.02,[(0,0),(.022,0),(.022,.1),(0,.1)],BRASS,10)
+def windfang():
+    """Small lobby behind a working shop door: tiles, panelled walls, curtain and lamp."""
+    for i in range(8):
+        for j in range(8): box(-1.015+i*.29,.075,-.05-j*.27,.285,.05,.265,"d8ccb4/stone" if (i+j)%2 else "3f4b49/stone",.004)
+    for s in(-1,1):
+        box(s*1.17,1.4,-1.02,.04,2.8,2.3,"cdb691/plaster",0); box(s*1.14,.55,-1.02,.03,1.,2.3,"6b4a33/wood",.004); box(s*1.12,1.07,-1.02,.06,.06,2.3,"57402f/wood",.012)
+        for k in range(3): box(s*1.12,.56,-.36-k*.72,.02,.72,.54,"7d583c/wood",.012)
+    box(0,2.78,-1.02,2.36,.05,2.3,"e2d6bf/plaster",0); box(0,1.4,-2.18,2.36,2.8,.04,"6f5a48/plaster",0)
+    # Curtain towards the shop, gathered on a brass rail.
+    tube([(-1.1,2.3,-2.05),(1.1,2.3,-2.05)],.016,BRASS,8)
+    n=88; vs=[]
+    for i in range(n+1):
+        x=-1.08+2.16*i/n; w=.045*m.sin(i*.95)
+        vs+=[(x,.12,-2.05+w*1.25),(x,1.2,-2.05+w),(x,2.27,-2.05+w*.7)]
+    add(vs,[q for i in range(n) for q in((3*i,3*i+3,3*i+4,3*i+1),(3*i+1,3*i+4,3*i+5,3*i+2))],"7b3a34/cloth")
+    for i in range(12): lathe(-1.02+i*.185,2.285,-2.05,[(.024,0),(.03,.01),(.03,.02),(.024,.03)],BRASS,8)
+    tube([(0,2.76,-1.),(0,2.5,-1.)],.008,IRON,6); lathe(0,2.3,-1.,[(.03,0),(.09,.05),(.12,.13),(.1,.2),(0,.23)],"ffe2a6/lamp",18); lathe(0,2.5,-1.,[(.05,0),(.045,.03),(0,.05)],BRASS,14)
+    # Coir mat in a brass frame, umbrella stand and a framed notice.
+    box(0,.105,-.62,1.3,.012,.7,"6a5437/cloth",.004); box(0,.103,-.62,1.36,.01,.76,BRASS,.003)
+    lathe(.93,.1,-1.72,[(.1,0),(.12,.02),(.115,.48),(.125,.5),(.105,.5),(.1,.04)],"2d5a50/enamel",20)
+    for a,c in((.3,"9c3d32/cloth"),(2.4,"34454f/cloth")):
+        dx,dz=.04*m.cos(a),.04*m.sin(a); tube([(.93-dx,.16,-1.72-dz),(.93+dx*1.4,.74,-1.72+dz*1.4)],.022,c,8); tube([(.93+dx*1.4,.74,-1.72+dz*1.4),(.93+dx*1.7,.86,-1.72+dz*1.7),(.93+dx*2.6,.9,-1.72+dz*1.7),(.93+dx*3.2,.85,-1.72+dz*1.7)],.011,"5a3b26/wood",7)
+    box(-1.135,1.62,-1.2,.03,.62,.46,"57402f/wood",.008); box(-1.118,1.62,-1.2,.01,.54,.38,"f0e6cf/cloth",0)
+    for k in range(5): box(-1.111,1.79-k*.085,-1.2,.004,.02,.28 if k else .2,"4a4034/enamel",0)
+def eingang(k,offen=False):
     with at(0,0,.22):
-        box(0,.05,.24,2.5,.1,.66,STONE,.018); box(0,1.3,-.09,2.3,2.6,.04,"1d2527/enamel",0)
+        box(0,.05,.24,2.5,.1,.66,STONE,.018)
+        if not offen: box(0,1.3,-.09,2.3,2.6,.04,"1d2527/enamel",0)
         for s in(-1,1):
             box(s*1.075,.13,.02,.34,.26,.4,STONE,.016); box(s*1.075,1.24,0,.22,2.1,.24,"T/wood",.012); box(s*1.075,2.32,.02,.36,.14,.38,STONE,.016)
             for j in(-1,0,1): tube([(s*1.075+j*.058,.3,.125),(s*1.075+j*.058,2.18,.125)],.017,BRASS,6)
-            # Door leaf: glass, moulded panel, letter slot, long pull.
-            x=s*.485
-            box(x,1.14,-.02,.94,2.12,.07,"T/wood",.01); box(x,1.42,.02,.7,1.42,.012,"344c54/glass",0)
-            for q in(-1,1): box(x+q*.37,1.42,.03,.05,1.5,.03,"S/wood",.008); box(x,1.42+q*.73,.03,.78,.05,.03,"S/wood",.008)
-            box(x,.4,.025,.7,.36,.02,"S/wood",.008); box(x,.4,.04,.56,.24,.02,"T/wood",.01)
-            tube([(s*.1,.92,.03),(s*.1,.94,.1),(s*.1,1.32,.1),(s*.1,1.34,.03)],.014,BRASS,8); box(x,.13,.022,.8,.1,.012,BRASS,.002)
+            if not offen: tuerblatt(s*.485,s)
             # Wall lamp on a curved arm.
             lx=s*1.24; tube([(lx,1.75,.1),(lx,1.72,.22),(lx,1.8,.33),(lx,1.9,.34)],.014,IRON,6); lathe(lx,1.9,.34,[(.03,0),(.07,.05),(.09,.14),(.075,.22),(.0,.24)],"ffdb93/lamp",14); lathe(lx,2.1,.34,[(.115,0),(.12,.02),(.05,.09),(.015,.12),(0,.13)],IRON,14); lathe(lx,1.875,.34,[(0,0),(.035,.005),(.035,.03)],BRASS,10)
         box(0,2.23,.03,2.14,.1,.24,"T/wood",.012)
@@ -472,7 +507,7 @@ jobs={"Fahrbahn":fahrbahn,"Gehweg0":lambda:gehweg(0),"Gehweg1":lambda:gehweg(1),
  "Sonnenschirm":sonnenschirm,"Girlande942":lambda:girlande(9.42),"Girlande1186":lambda:girlande(11.86),"Girlande586":lambda:girlande(5.86),"Girlande392":lambda:girlande(3.92),
  "Baum0":lambda:baum(0),"Baum1":lambda:baum(1),"Baum2":lambda:baum(2),"Baum0_fern":lambda:baum(0,True),"Baum1_fern":lambda:baum(1,True),"Baum2_fern":lambda:baum(2,True),
  **{"Stock%d%s"%(n,k[0]):(lambda n=n,k=k:stock(n,k)) for n in(3,4,5) for k in("brick","plaster")},
- "Erdgeschoss":erdgeschoss,"Ladenfront":ladenfront,"Eingang0":lambda:eingang(0),"Eingang1":lambda:eingang(1),"Markise":markise,"Dach":dach,"Fallrohr":fallrohr,"Kinolichter":kinolichter,"Balkon":balkon,"Balkonpflanze":balkonpflanze,
+ "Erdgeschoss":erdgeschoss,"Ladenfront":ladenfront,"Eingang0":lambda:eingang(0),"Eingang1":lambda:eingang(1),"Eingang0offen":lambda:eingang(0,True),"Eingang1offen":lambda:eingang(1,True),"Ladenfrontoffen":lambda:ladenfront(True),"Tuerfluegel0":lambda:tuerfluegel(-1),"Tuerfluegel1":lambda:tuerfluegel(1),"Windfang":windfang,"Markise":markise,"Dach":dach,"Fallrohr":fallrohr,"Kinolichter":kinolichter,"Balkon":balkon,"Balkonpflanze":balkonpflanze,
  "Blockganz":lambda:egblock(0,11.98),"Blockhalb":lambda:egblock(3,5.98),"Seitenhaus":lambda:block(4,12,11.98,"a78266/brick"),"Eckhaus":lambda:block(12,10,12,"9a7261/brick"),"Hofanbau":hofanbau,
  "Cafeetage":lambda:cafehaus([4.8],4.52,8.4,False),"Cafedach":lambda:cafehaus([8.43,10.81],8.4,13.14,True),
  **{key(t):(lambda t=t:schrift(t,.4)) for t in TITLES}}
