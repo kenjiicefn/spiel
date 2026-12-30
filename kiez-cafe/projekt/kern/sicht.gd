@@ -6,8 +6,9 @@ extends RefCounted
 # Metres of view per metre of size, by graphics profile.
 const REACH=[32.,46.,70.,110.]
 const NEAREST=9.
-# Wares behind the walls of the store, seen through its door at most.
-const STORE=15.
+# Wares behind the walls of the store. From the depot door to the last rack.
+# The hall itself is never cut off, its open end would show the sky.
+const STORE=18.5
 
 # Windowless or deep under a roof: market halls, depot, both furniture houses,
 # the rooms behind the cafe and the cellar. Walls keep casting, wares do not.
@@ -34,6 +35,9 @@ static func roofed(node):
 	for hall in ROOFED:
 		if hall.encloses(box): return true
 	return false
+
+static func wares(node,store):
+	return store!=null and store.is_ancestor_of(node) and (node.global_transform*node.get_aabb()).size.y<=WALL
 
 static func shade(node,profile,sheltered):
 	if !node.has_meta("eigener_schatten"): node.set_meta("eigener_schatten",node.cast_shadow)
@@ -78,7 +82,7 @@ static func apply(city,profile):
 	var store=city.wing.store if city.get("wing") else null
 	for node in city.find_children("*","GeometryInstance3D",true,false):
 		if node is MeshInstance3D or node is MultiMeshInstance3D:
-			shade(node,profile,(store!=null and store.is_ancestor_of(node)) or roofed(node))
+			shade(node,profile,wares(node,store) or roofed(node))
 		# Batches span whole streets, their centre says nothing about distance.
 		if !(node is MeshInstance3D or node is Label3D): continue
 		if node is MeshInstance3D and node.mesh==null: continue
@@ -86,5 +90,4 @@ static func apply(city,profile):
 		if node is Label3D and !(store!=null and store.is_ancestor_of(node)):
 			node.visibility_range_end=text_reach(node)
 			continue
-		var inside=store!=null and store.is_ancestor_of(node)
-		node.visibility_range_end=reach(node,profile,STORE if inside else INF)
+		node.visibility_range_end=reach(node,profile,STORE if wares(node,store) else INF)

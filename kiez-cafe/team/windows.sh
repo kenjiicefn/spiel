@@ -8,7 +8,8 @@ version=$(sed -nE 's/^config\/version="(0\.[0-9]+\.[0-9]+)(-test)?"/\1/p' projek
 [[ "$version" =~ ^0\.[0-9]{1,3}\.[0-9]{1,3}$ ]]
 godot --version | grep '^4\.7\.2\.'
 check_godot() {
-  godot --headless --path projekt "$@" 2>&1 | tee "$dest/check.log"
+  # A failed assert leaves the game running. Stop it instead of the whole job.
+  timeout 300 godot --headless --path projekt "$@" 2>&1 | tee "$dest/check.log"
   if grep -Eq 'SCRIPT ERROR:|ERROR:' "$dest/check.log"; then exit 1; fi
 }
 check_godot --import
