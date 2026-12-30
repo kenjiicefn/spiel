@@ -33,12 +33,42 @@
    "head_sha": "ea4edeea21da46c1b844200a892fb7d03cc0cdae",
    "display_title": "Merge pull request #345 from kenjiicefn/team/stadt",
    "created_at": "2026-12-30T23:47:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.32",
+   "combined": true,
+   "file": {
+    "id": 18288485886,
+    "size_in_bytes": 180477284,
+    "expires_at": "2027-01-29T23:49:08Z",
+    "created_at": "2026-12-30T23:49:16Z"
+   }
+  },
+  {
+   "id": 52864872763,
+   "run_number": 1437,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ea4edeea21da46c1b844200a892fb7d03cc0cdae",
+   "display_title": "Merge pull request #345 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-30T23:47:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.32",
+   "combined": false,
+   "file": {
+    "id": 18288098380,
+    "size_in_bytes": 180476833,
+    "expires_at": "2027-01-29T23:48:18Z",
+    "created_at": "2026-12-30T23:48:24Z"
+   }
   },
   {
    "id": 52864833725,
@@ -47,8 +77,8 @@
    "head_sha": "6118480b85fc51bc8dd1e64bc194105d6aa4ce57",
    "display_title": "Merge pull request #344 from kenjiicefn/team/laden",
    "created_at": "2026-12-30T23:47:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -637,51 +667,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52861009876,
-   "run_number": 1416,
-   "head_branch": "team/interface",
-   "head_sha": "54e4b151fda623c6a58ff5007b93a701834f2aaf",
-   "display_title": "Baumodus nennt Ofen, Milchbar, Sessel und Couchtisch beim Namen",
-   "created_at": "2026-12-30T23:20:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.11",
-   "combined": true,
-   "file": {
-    "id": 18284884488,
-    "size_in_bytes": 180123149,
-    "expires_at": "2027-01-29T23:22:06Z",
-    "created_at": "2026-12-30T23:22:14Z"
-   }
-  },
-  {
-   "id": 52861009876,
-   "run_number": 1416,
-   "head_branch": "team/interface",
-   "head_sha": "54e4b151fda623c6a58ff5007b93a701834f2aaf",
-   "display_title": "Baumodus nennt Ofen, Milchbar, Sessel und Couchtisch beim Namen",
-   "created_at": "2026-12-30T23:20:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.11",
-   "combined": false,
-   "file": {
-    "id": 18285138814,
-    "size_in_bytes": 180114214,
-    "expires_at": "2027-01-29T23:21:34Z",
-    "created_at": "2026-12-30T23:21:40Z"
-   }
   }
  ],
- "at": 1798674489334
+ "at": 1798674564633
 }
