@@ -27,6 +27,90 @@
  ],
  "runs": [
   {
+   "id": 52864555853,
+   "run_number": 1433,
+   "head_branch": "team/stadt",
+   "head_sha": "bbc4aec193090aa391d64f365c2e7fa3548841f1",
+   "display_title": "Bäume mit Rinde und Wurzeln, nichts steht mehr ineinander",
+   "created_at": "2026-12-30T23:45:09Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52864548341,
+   "run_number": 1432,
+   "head_branch": "team/laden",
+   "head_sha": "3db7bc15650a78a06d13f86a9036773c4befd1e4",
+   "display_title": "Abholanzeige verdeckt die Speisekarte nicht mehr, matte Küchenwände",
+   "created_at": "2026-12-30T23:45:06Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52864542691,
+   "run_number": 1431,
+   "head_branch": "team/laden",
+   "head_sha": "3db7bc15650a78a06d13f86a9036773c4befd1e4",
+   "display_title": "Abholanzeige verdeckt die Speisekarte nicht mehr, matte Küchenwände",
+   "created_at": "2026-12-30T23:45:04Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52864536601,
+   "run_number": 1430,
+   "head_branch": "team/kern",
+   "head_sha": "e3c6de38b05257ee28f1e6006b4acf90f23b557c",
+   "display_title": "Regallager bleibt bis zur Rückwand sichtbar, hängende Prüfläufe enden nach 5 Minuten",
+   "created_at": "2026-12-30T23:45:02Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52864529521,
+   "run_number": 1429,
+   "head_branch": "team/kern",
+   "head_sha": "e3c6de38b05257ee28f1e6006b4acf90f23b557c",
+   "display_title": "Regallager bleibt bis zur Rückwand sichtbar, hängende Prüfläufe enden…",
+   "created_at": "2026-12-30T23:44:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52864522620,
+   "run_number": 1428,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "783991f12eff025bb6f6484bf4dd578144571fab",
+   "display_title": "Merge pull request #339 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-30T23:44:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52864257478,
    "run_number": 1427,
    "head_branch": "team/ausbau",
@@ -631,63 +715,7 @@
     "expires_at": "2027-01-29T23:15:50Z",
     "created_at": "2026-12-30T23:15:59Z"
    }
-  },
-  {
-   "id": 52860078681,
-   "run_number": 1407,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6b64bc1656c142f4df5765aed6e276b80ab730da",
-   "display_title": "Merge pull request #335 from kenjiicefn/team/kern",
-   "created_at": "2026-12-30T23:14:30Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52860069020,
-   "run_number": 1406,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3b572009f1ec8ef4f43ce68e6b0e23c11f4d1d8b",
-   "display_title": "Merge pull request #334 from kenjiicefn/team/npc",
-   "created_at": "2026-12-30T23:14:26Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52860026834,
-   "run_number": 1405,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6f97495eb28df7af87e6d7903626130f4f0c3a3a",
-   "display_title": "Merge pull request #333 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-30T23:14:09Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52859985638,
-   "run_number": 1404,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "aa828960d942a72f5b7e64dba40aafaa58b917f4",
-   "display_title": "Merge pull request #332 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-30T23:13:52Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798674295918
+ "at": 1798674312153
 }
