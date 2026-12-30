@@ -29,7 +29,7 @@ func run():
 	assert(s.fruit[2]==1)
 	assert("Birne" in b.express_sale(s,23,1))
 	b.express_sale(s,23,1)
-	assert(s.fruit[2]==0 and s.money==before+price+3)
+	assert(s.fruit[2]==0 and s.money==before+price+b.tip(s)+3)
 	assert(b.fresh_side(s,2)==-1)
 	print("OBSTKARTE OK")
 	quit()

@@ -14,7 +14,7 @@ const PLANS=[
 	["Lea · Reinigung","Räumt alle 20 s einen Tisch ab · 1 €",5,130],
 	["Jan · Vertrieb","Versendet fertige Stadtaufträge · 5 €",9,260],
 	["Kühlhaus","Zwei Milch extra je Milcheinkauf",3,75],
-	["Hausmischung","Espresso und Latte bringen je 2 € mehr",8,220]]
+	["Hausmischung","Espresso und Latte bringen je 1 € mehr",8,220]]
 const ING = ["Bohnen", "Milch", "Teig", "Käse"]
 const RECIPE = [[0], [0, 1], [2], [2, 3],[2,1],[2,0],[2,1,3],[2,1,0],[2],[2,3],[2,1],[2,0],[1],[1,0],[2],[2,3],[1],[1,0],[2,3],[2,1,3]]
 const PACKS = [
@@ -28,11 +28,11 @@ const TEAM = [
 	["Noa", "Barista", 7, 65, "Bereitet die aktuelle Bestellung zu. 1 € pro Zubereitung."], 
 	["Sam", "Service", 12, 99, "Kassiert fertige Bestellungen. 1 € pro Verkauf."]]
 const EXPAND = [
-	[7, "Kontaktgrill", "Toast für 8 € freischalten", 35, "oven"], 
+	[7, "Kontaktgrill", "Toast für 7 € freischalten", 35, "oven"], 
 	[8, "Profigeräte", "Zubereitungszeiten halbieren", 50, "fast"], 
 	[6, "Nebenraum", "66 m² mehr Platz · +2 € pro Gast", 85, "level"], 
 	[9, "Doppelportion", "Doppelte Portionen bei Speisen", 95, "bulk"],
-	[10, "Premiumkarte", "Neue Preise · +2 € pro Gast", 70, "tips"], 
+	[10, "Premiumkarte", "Neue Karte · +1 € je Produkt", 70, "tips"], 
 	[13, "Sommerterrasse", "Drei Außentische · +3 € pro Gast", 110, "terrace"]]
 const ROUTE = [Vector3(4.94,0,-8.18),Vector3(5,0,-5),Vector3(4.78,0,-2.61), Vector3(4.55, 0, - 0.17), Vector3(2.1, 0, 0.68), Vector3(1.0, 0, 4.1), Vector3(0.32, 0, 5.55), Vector3(0.22, 0, 6.8), Vector3(-1.16, 0, 6.82)]
 const M=preload("res://spielsystem/management.gd")
@@ -176,7 +176,11 @@ func title(s,id):
 	var name=game.get_ref().FOOD[id]
 	return M.Recipe.title(s,id,name) if id<2 else name
 func income(s, w):
-	return M.Recipe.surcharge(s,w)+int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+2*int(M.has_site(s,5))+floori(s.mastery/5.)+(3 if w>=8 and s.projects[4] else 0)+game.get_ref().PRICE[w] + (mini(3,floori(s.special_sales[w-4]/10.)) if w>=4 else 0) + (2 if w<2 and s.permits[5] else 0) + (2 if s.tips else 0) + (2 if s.level else 0) + (3 if s.terrace else 0) + [0, 1, 3][s.pricing]
+	# The price on the card. What the café itself is worth comes as a tip.
+	return game.get_ref().PRICE[w]+M.Recipe.surcharge(s,w)+int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+int(w>=8 and s.projects[4])+(mini(1,floori(s.special_sales[w-4]/10.)) if w>=4 else 0)+int(w<2 and s.permits[5])+int(s.tips)+s.pricing
+# Once per guest, on top of the bill.
+static func tip(s):
+	return 1+2*int(s.level)+3*int(s.terrace)+2*int(s.projects[1])+2*int(M.has_site(s,5))+floori(s.mastery/5.)
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
 func guest_card(s,index):
@@ -218,7 +222,7 @@ func sell(s, auto, card=false, kiosk=false):
 		if usable<items.count(id): return g.FOOD[id]+" fehlt"
 	if security_event(s,2,items): return s.safety_news
 	var previous_quality=s.quality
-	var amount = g.offer()
+	var amount = g.offer()+tip(s)
 	for item in items:
 		s.stock[item] -= 1
 		if item>=4: s.special_sales[item-4]+=1
@@ -306,7 +310,7 @@ func sell(s, auto, card=false, kiosk=false):
 		s.payroll = 0
 		g.save()
 		return "Schicht geschafft!   +%d € Bonus" % reward + result
-	return "Serviert   +%d €" % amount + result
+	return "Serviert   +%d €, davon %d € Trinkgeld"%[amount,tip(s)]+result
 func next_guest(s):
 	var choices=RangeShop.available(s)
 	var favourite=s.regulars.get(M.customer(s),-1)
@@ -588,7 +592,7 @@ func express_sale(s,number,peer):
 	if !queue.is_empty(): queue[0][2]=maxf(queue[0][2],s.time+1.)
 	if peer: s.hands.erase(peer)
 	else: wage(s,2,1)
-	var amount=income(s,id)
+	var amount=income(s,id)+tip(s)
 	var side=fresh_side(s,id)
 	if side>=0: amount+=3
 	s.stock[id]-=1

@@ -107,7 +107,7 @@ static func receipt(g,slot):
 	if slot and serial>=5 and serial%3==2:
 		ids.append(serial%2 if id>=2 else (3 if s.oven and serial%2 else 2))
 	var lines=PackedStringArray()
-	var total=2 if s.projects[1] else 0
+	var total=0
 	for kind in ids:
 		lines.append("1× "+g.FOOD[kind])
 		total+=g.biz.income(s,kind)

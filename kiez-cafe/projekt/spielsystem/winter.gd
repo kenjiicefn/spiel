@@ -29,16 +29,16 @@ static func supply_price(s,k):
 
 # Name, device, recipe, sale, unlock
 const MENU=[
-	["Matcha Latte",1,[6,1],14,45],["Iced Matcha",1,[6,4],16,80],
-	["Himbeertorte",2,[2,7,1],19,95],["Käsekuchen",2,[2,3],16,75],
-	["Mokkakuchen",2,[2,0,1],18,110],["Cortado",3,[0,1],12,60],
-	["Haferlatte",3,[0,4],15,85],["Mandelmokka",3,[0,5],17,120],
-	["Cold Brew",0,[0,0],12,40],["Beerenfrappé",0,[7,1],14,65],
-	["Beerenlatte",3,[0,4,7],20,110,5],
-	["Mokka-Beerentorte",2,[2,0,1,7],25,185,15],
-	["Eis-Matcha Mandel",1,[6,5,6],26,290,30],
-	["Matcha-Mandeltorte",2,[2,6,5,3],32,460,60],
-	["Doppelter Mandelmokka",3,[0,0,5,1],36,720,100]]
+	["Matcha Latte",1,[6,1],7,45],["Iced Matcha",1,[6,4],8,80],
+	["Himbeertorte",2,[2,7,1],9,95],["Käsekuchen",2,[2,3],8,75],
+	["Mokkakuchen",2,[2,0,1],9,110],["Cortado",3,[0,1],6,60],
+	["Haferlatte",3,[0,4],7,85],["Mandelmokka",3,[0,5],8,120],
+	["Cold Brew",0,[0,0],6,40],["Beerenfrappé",0,[7,1],8,65],
+	["Beerenlatte",3,[0,4,7],10,110,5],
+	["Mokka-Beerentorte",2,[2,0,1,7],13,185,15],
+	["Eis-Matcha Mandel",1,[6,5,6],14,290,30],
+	["Matcha-Mandeltorte",2,[2,6,5,3],17,460,60],
+	["Doppelter Mandelmokka",3,[0,0,5,1],19,720,100]]
 
 static func remaining(w,id):
 	return maxi(0,MENU[id][5]-w.sold) if MENU[id].size()>5 else 0
