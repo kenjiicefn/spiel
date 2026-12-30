@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52864833725,
+   "run_number": 1436,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "6118480b85fc51bc8dd1e64bc194105d6aa4ce57",
+   "display_title": "Merge pull request #344 from kenjiicefn/team/laden",
+   "created_at": "2026-12-30T23:47:04Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52864794414,
    "run_number": 1435,
    "head_branch": "cafe-weiterentwicklung",
@@ -711,73 +725,7 @@
     "expires_at": "2027-01-29T23:21:57Z",
     "created_at": "2026-12-30T23:22:06Z"
    }
-  },
-  {
-   "id": 52860989141,
-   "run_number": 1412,
-   "head_branch": "team/kern",
-   "head_sha": "dc8acd237e66439f6fb06a3e043299b9a559e569",
-   "display_title": "Koop und Küchenpass folgen dem versetzten Ofen",
-   "created_at": "2026-12-30T23:20:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.7",
-   "combined": true,
-   "file": {
-    "id": 18285623678,
-    "size_in_bytes": 180123152,
-    "expires_at": "2027-01-29T23:22:02Z",
-    "created_at": "2026-12-30T23:22:10Z"
-   }
-  },
-  {
-   "id": 52860989141,
-   "run_number": 1412,
-   "head_branch": "team/kern",
-   "head_sha": "dc8acd237e66439f6fb06a3e043299b9a559e569",
-   "display_title": "Koop und Küchenpass folgen dem versetzten Ofen",
-   "created_at": "2026-12-30T23:20:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.7",
-   "combined": false,
-   "file": {
-    "id": 18286383800,
-    "size_in_bytes": 180115120,
-    "expires_at": "2027-01-29T23:21:46Z",
-    "created_at": "2026-12-30T23:21:54Z"
-   }
-  },
-  {
-   "id": 52860982723,
-   "run_number": 1411,
-   "head_branch": "team/kern",
-   "head_sha": "dc8acd237e66439f6fb06a3e043299b9a559e569",
-   "display_title": "Koop und Küchenpass folgen dem versetzten Ofen",
-   "created_at": "2026-12-30T23:20:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.6",
-   "combined": true,
-   "file": {
-    "id": 18286697455,
-    "size_in_bytes": 180123153,
-    "expires_at": "2027-01-29T23:22:00Z",
-    "created_at": "2026-12-30T23:22:09Z"
-   }
   }
  ],
- "at": 1798674419089
+ "at": 1798674431355
 }
