@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52858484677,
+   "run_number": 1393,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "fd993493d1091936388195651a47acdb0517c706",
+   "display_title": "Merge pull request #331 from kenjiicefn/team/laden",
+   "created_at": "2026-12-30T23:03:58Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 52858476170,
+   "run_number": 1392,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "869b93074783b40cff95a4e64cc62db11c8be378",
+   "display_title": "Merge pull request #330 from kenjiicefn/team/interface",
+   "created_at": "2026-12-30T23:03:54Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52858434220,
    "run_number": 1391,
    "head_branch": "cafe-weiterentwicklung",
@@ -659,51 +687,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52854636175,
-   "run_number": 1369,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1aad6de2067d305f9a6eefd787fedb554a62fee3",
-   "display_title": "Merge pull request #321 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-30T22:38:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.964",
-   "combined": true,
-   "file": {
-    "id": 18283128530,
-    "size_in_bytes": 172063717,
-    "expires_at": "2027-01-29T22:40:17Z",
-    "created_at": "2026-12-30T22:40:24Z"
-   }
-  },
-  {
-   "id": 52854636175,
-   "run_number": 1369,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "1aad6de2067d305f9a6eefd787fedb554a62fee3",
-   "display_title": "Merge pull request #321 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-30T22:38:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.964",
-   "combined": false,
-   "file": {
-    "id": 18284096962,
-    "size_in_bytes": 172063388,
-    "expires_at": "2027-01-29T22:39:12Z",
-    "created_at": "2026-12-30T22:39:18Z"
-   }
   }
  ],
- "at": 1798671829410
+ "at": 1798671864906
 }
