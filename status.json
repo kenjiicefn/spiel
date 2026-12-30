@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52859985638,
+   "run_number": 1404,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "aa828960d942a72f5b7e64dba40aafaa58b917f4",
+   "display_title": "Merge pull request #332 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-30T23:13:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52859570793,
    "run_number": 1403,
    "head_branch": "team/interface",
@@ -297,12 +311,42 @@
    "head_sha": "f3076965233be76b17e7c8a1bc51bdbb2d33c276",
    "display_title": "Buchhaus und Studio Nord haben funktionierende Türen",
    "created_at": "2026-12-30T23:10:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.990",
+   "combined": true,
+   "file": {
+    "id": 18285432217,
+    "size_in_bytes": 180114493,
+    "expires_at": "2027-01-29T23:13:25Z",
+    "created_at": "2026-12-30T23:13:33Z"
+   }
+  },
+  {
+   "id": 52859535925,
+   "run_number": 1395,
+   "head_branch": "team/stadt",
+   "head_sha": "f3076965233be76b17e7c8a1bc51bdbb2d33c276",
+   "display_title": "Buchhaus und Studio Nord haben funktionierende Türen",
+   "created_at": "2026-12-30T23:10:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.990",
+   "combined": false,
+   "file": {
+    "id": 18286446122,
+    "size_in_bytes": 180112342,
+    "expires_at": "2027-01-29T23:12:10Z",
+    "created_at": "2026-12-30T23:12:17Z"
+   }
   },
   {
    "id": 52859528233,
@@ -683,5 +727,5 @@
    "common": true
   }
  ],
- "at": 1798672411768
+ "at": 1798672440648
 }
