@@ -33,7 +33,7 @@
    "head_sha": "0fc11c224e024f27d931fa89d9dc8e1b30c56657",
    "display_title": "Merge pull request #320 from kenjiicefn/team/kern",
    "created_at": "2026-12-30T22:37:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +47,42 @@
    "head_sha": "0b4b4b5da537685441132c970d43b51cb47a5d2b",
    "display_title": "Karte und Trinkgeld getrennt",
    "created_at": "2026-12-30T22:36:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.962",
+   "combined": true,
+   "file": {
+    "id": 18282857850,
+    "size_in_bytes": 172063719,
+    "expires_at": "2027-01-29T22:37:31Z",
+    "created_at": "2026-12-30T22:37:41Z"
+   }
+  },
+  {
+   "id": 52854323530,
+   "run_number": 1367,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0b4b4b5da537685441132c970d43b51cb47a5d2b",
+   "display_title": "Karte und Trinkgeld getrennt",
+   "created_at": "2026-12-30T22:36:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.962",
+   "combined": false,
+   "file": {
+    "id": 18283511485,
+    "size_in_bytes": 165937881,
+    "expires_at": "2027-01-29T22:37:09Z",
+    "created_at": "2026-12-30T22:37:18Z"
+   }
   },
   {
    "id": 52854318853,
@@ -723,29 +753,7 @@
     "expires_at": "2027-01-29T22:22:13Z",
     "created_at": "2026-12-30T22:22:20Z"
    }
-  },
-  {
-   "id": 52852001042,
-   "run_number": 1343,
-   "head_branch": "team/ausbau",
-   "head_sha": "63467dbde35fcf22005e25ece52bd98960173628",
-   "display_title": "Fernstufen für schwere Modelle (ausbau)",
-   "created_at": "2026-12-30T22:21:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.938",
-   "combined": true,
-   "file": {
-    "id": 18282581468,
-    "size_in_bytes": 164788860,
-    "expires_at": "2027-01-29T22:22:32Z",
-    "created_at": "2026-12-30T22:22:39Z"
-   }
   }
  ],
- "at": 1798670256988
+ "at": 1798670273543
 }
