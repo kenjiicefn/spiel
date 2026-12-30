@@ -448,7 +448,7 @@ func ledger(u):
 		var selected=s.pricing==i
 		u.btn("",901,y,419,94,g.send.bind(27+i),TINT if selected else CANVAS)
 		u.txt(["Hauspreis","Standard","Spezialität"][i],920,y+9,249,36,20)
-		u.txt(["Listenpreis  ·  2,4 s","+1 €  ·  4 s","+3 €  ·  7 s"][i],920,y+46,252,31,17,u.SOFT)
+		u.txt(["Listenpreis  ·  2,4 s","+1 €  ·  4 s","+2 €  ·  7 s"][i],920,y+46,252,31,17,u.SOFT)
 		u.txt("Aktiv" if selected else "Wählen",1180,y+22,117,49,17,u.GREEN,2)
 	u.txt("Schneller Service bringt bis zu 3 € Trinkgeld.",902,659,422,41,16,u.SOFT)
 
