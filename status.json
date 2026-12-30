@@ -89,12 +89,42 @@
    "head_sha": "93276f90786157986ded504c930adee5b926f7ea",
    "display_title": "Texte passen sich ihrem Feld an",
    "created_at": "2026-12-30T22:46:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.971",
+   "combined": true,
+   "file": {
+    "id": 18283014756,
+    "size_in_bytes": 172064169,
+    "expires_at": "2027-01-29T22:47:21Z",
+    "created_at": "2026-12-30T22:47:28Z"
+   }
+  },
+  {
+   "id": 52855827884,
+   "run_number": 1376,
+   "head_branch": "team/interface",
+   "head_sha": "93276f90786157986ded504c930adee5b926f7ea",
+   "display_title": "Texte passen sich ihrem Feld an",
+   "created_at": "2026-12-30T22:46:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.971",
+   "combined": false,
+   "file": {
+    "id": 18284480974,
+    "size_in_bytes": 172063035,
+    "expires_at": "2027-01-29T22:47:07Z",
+    "created_at": "2026-12-30T22:47:16Z"
+   }
   },
   {
    "id": 52855823085,
@@ -117,12 +147,42 @@
    "head_sha": "cf31a2c2cc2bd47c0e7b0c5609418be6f4fa6de3",
    "display_title": "Lichterkette und Bestellmonitore verdecken nichts mehr",
    "created_at": "2026-12-30T22:46:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.969",
+   "combined": true,
+   "file": {
+    "id": 18284228599,
+    "size_in_bytes": 172064168,
+    "expires_at": "2027-01-29T22:47:21Z",
+    "created_at": "2026-12-30T22:47:29Z"
+   }
+  },
+  {
+   "id": 52855818119,
+   "run_number": 1374,
+   "head_branch": "team/laden",
+   "head_sha": "cf31a2c2cc2bd47c0e7b0c5609418be6f4fa6de3",
+   "display_title": "Lichterkette und Bestellmonitore verdecken nichts mehr",
+   "created_at": "2026-12-30T22:46:03Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.969",
+   "combined": false,
+   "file": {
+    "id": 18284960046,
+    "size_in_bytes": 172063295,
+    "expires_at": "2027-01-29T22:47:04Z",
+    "created_at": "2026-12-30T22:47:13Z"
+   }
   },
   {
    "id": 52855814112,
@@ -131,12 +191,20 @@
    "head_sha": "cf31a2c2cc2bd47c0e7b0c5609418be6f4fa6de3",
    "display_title": "Lichterkette und Bestellmonitore verdecken nichts mehr",
    "created_at": "2026-12-30T22:46:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.968",
+   "combined": true,
+   "file": {
+    "id": 18284915114,
+    "size_in_bytes": 172064182,
+    "expires_at": "2027-01-29T22:47:25Z",
+    "created_at": "2026-12-30T22:47:32Z"
+   }
   },
   {
    "id": 52854887927,
@@ -685,73 +753,7 @@
     "expires_at": "2027-01-29T22:31:04Z",
     "created_at": "2026-12-30T22:31:13Z"
    }
-  },
-  {
-   "id": 52853324333,
-   "run_number": 1355,
-   "head_branch": "team/kern",
-   "head_sha": "a73e1bdc8624e729abd19a5b383bc5c467748a0a",
-   "display_title": "Leistung: Sichtblocker und Schatten je nach Ort",
-   "created_at": "2026-12-30T22:29:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.950",
-   "combined": true,
-   "file": {
-    "id": 18283950746,
-    "size_in_bytes": 165938764,
-    "expires_at": "2027-01-29T22:31:03Z",
-    "created_at": "2026-12-30T22:31:11Z"
-   }
-  },
-  {
-   "id": 52853324333,
-   "run_number": 1355,
-   "head_branch": "team/kern",
-   "head_sha": "a73e1bdc8624e729abd19a5b383bc5c467748a0a",
-   "display_title": "Leistung: Sichtblocker und Schatten je nach Ort",
-   "created_at": "2026-12-30T22:29:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.950",
-   "combined": false,
-   "file": {
-    "id": 18283725287,
-    "size_in_bytes": 164656998,
-    "expires_at": "2027-01-29T22:30:33Z",
-    "created_at": "2026-12-30T22:30:39Z"
-   }
-  },
-  {
-   "id": 52853316566,
-   "run_number": 1354,
-   "head_branch": "team/kern",
-   "head_sha": "a73e1bdc8624e729abd19a5b383bc5c467748a0a",
-   "display_title": "Sichtblocker, Schatten je nach Ort und Werkzeug für Fernstufen",
-   "created_at": "2026-12-30T22:29:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.949",
-   "combined": true,
-   "file": {
-    "id": 18283776344,
-    "size_in_bytes": 165938765,
-    "expires_at": "2027-01-29T22:31:02Z",
-    "created_at": "2026-12-30T22:31:10Z"
-   }
   }
  ],
- "at": 1798670845709
+ "at": 1798670862052
 }
