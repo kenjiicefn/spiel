@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 52852056259,
+   "run_number": 1348,
+   "head_branch": "team/interface",
+   "head_sha": "6d6d3199d2ce75d193f5a09ce3e5a08af4de516b",
+   "display_title": "Leistung: Fernstufen für schwere Modelle (interface)",
+   "created_at": "2026-12-30T22:21:32Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52852051601,
+   "run_number": 1347,
+   "head_branch": "team/interface",
+   "head_sha": "6d6d3199d2ce75d193f5a09ce3e5a08af4de516b",
+   "display_title": "Fernstufen für schwere Modelle (interface)",
+   "created_at": "2026-12-30T22:21:30Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52852041660,
    "run_number": 1346,
    "head_branch": "team/laden",
    "head_sha": "627ad51c453adb5c85f7e2368948278336035abf",
    "display_title": "Leistung: Fernstufen für schwere Modelle (laden)",
    "created_at": "2026-12-30T22:21:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "627ad51c453adb5c85f7e2368948278336035abf",
    "display_title": "Fernstufen für schwere Modelle (laden)",
    "created_at": "2026-12-30T22:21:24Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -421,51 +449,7 @@
     "expires_at": "2027-01-24T23:10:37Z",
     "created_at": "2026-12-25T23:10:45Z"
    }
-  },
-  {
-   "id": 51862117934,
-   "run_number": 1329,
-   "head_branch": "team/spielsystem",
-   "head_sha": "621848aab9bec5b4b962dac9b359a55078acc66a",
-   "display_title": "Autos warten auf ihren Gast, Zeit zum Aussteigen",
-   "created_at": "2026-12-25T23:09:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.924",
-   "combined": true,
-   "file": {
-    "id": 17877184147,
-    "size_in_bytes": 157109629,
-    "expires_at": "2027-01-24T23:10:39Z",
-    "created_at": "2026-12-25T23:10:46Z"
-   }
-  },
-  {
-   "id": 51862113851,
-   "run_number": 1328,
-   "head_branch": "team/stadt",
-   "head_sha": "de46822d6ce7bf6898ea9e9ab4b18fa28255447f",
-   "display_title": "Parkende Autos mit Tür, Sitz und Fahrer",
-   "created_at": "2026-12-25T23:09:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.923",
-   "combined": true,
-   "file": {
-    "id": 17877893285,
-    "size_in_bytes": 157109629,
-    "expires_at": "2027-01-24T23:10:27Z",
-    "created_at": "2026-12-25T23:10:35Z"
-   }
   }
  ],
- "at": 1798669291812
+ "at": 1798669307401
 }
