@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52861934765,
+   "run_number": 1422,
+   "head_branch": "team/npc",
+   "head_sha": "ceeefea94a3f3aebf20fc9fec9755f1410eb9412",
+   "display_title": "Personal bremst vor Kurven, Ärmel reichen bis ans Handgelenk",
+   "created_at": "2026-12-30T23:27:04Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52861927859,
+   "run_number": 1421,
+   "head_branch": "team/npc",
+   "head_sha": "ceeefea94a3f3aebf20fc9fec9755f1410eb9412",
+   "display_title": "Personal bremst vor Kurven, Ärmel reichen bis ans Handgelenk",
+   "created_at": "2026-12-30T23:27:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52861919510,
+   "run_number": 1420,
+   "head_branch": "team/kern",
+   "head_sha": "b02453791dfa13725ba9ef76fd8d42abe5a44da0",
+   "display_title": "Lockere Hände und saubere Bündchen",
+   "created_at": "2026-12-30T23:26:57Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52861915391,
+   "run_number": 1419,
+   "head_branch": "team/kern",
+   "head_sha": "b02453791dfa13725ba9ef76fd8d42abe5a44da0",
+   "display_title": "Lockere Hände und saubere Bündchen",
+   "created_at": "2026-12-30T23:26:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52861263156,
    "run_number": 1418,
    "head_branch": "cafe-weiterentwicklung",
@@ -659,95 +715,7 @@
     "expires_at": "2027-01-29T23:11:48Z",
     "created_at": "2026-12-30T23:11:55Z"
    }
-  },
-  {
-   "id": 52859538876,
-   "run_number": 1396,
-   "head_branch": "team/spielsystem",
-   "head_sha": "0ae65e5b882ee84019f27927f0684bdb02e5d50f",
-   "display_title": "Ein Teil der Gäste kommt aus den Läden nebenan",
-   "created_at": "2026-12-30T23:10:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.991",
-   "combined": true,
-   "file": {
-    "id": 18286381553,
-    "size_in_bytes": 180114489,
-    "expires_at": "2027-01-29T23:12:28Z",
-    "created_at": "2026-12-30T23:12:35Z"
-   }
-  },
-  {
-   "id": 52859535925,
-   "run_number": 1395,
-   "head_branch": "team/stadt",
-   "head_sha": "f3076965233be76b17e7c8a1bc51bdbb2d33c276",
-   "display_title": "Buchhaus und Studio Nord haben funktionierende Türen",
-   "created_at": "2026-12-30T23:10:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.990",
-   "combined": true,
-   "file": {
-    "id": 18285432217,
-    "size_in_bytes": 180114493,
-    "expires_at": "2027-01-29T23:13:25Z",
-    "created_at": "2026-12-30T23:13:33Z"
-   }
-  },
-  {
-   "id": 52859535925,
-   "run_number": 1395,
-   "head_branch": "team/stadt",
-   "head_sha": "f3076965233be76b17e7c8a1bc51bdbb2d33c276",
-   "display_title": "Buchhaus und Studio Nord haben funktionierende Türen",
-   "created_at": "2026-12-30T23:10:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.990",
-   "combined": false,
-   "file": {
-    "id": 18286446122,
-    "size_in_bytes": 180112342,
-    "expires_at": "2027-01-29T23:12:10Z",
-    "created_at": "2026-12-30T23:12:17Z"
-   }
-  },
-  {
-   "id": 52859528233,
-   "run_number": 1394,
-   "head_branch": "team/stadt",
-   "head_sha": "f3076965233be76b17e7c8a1bc51bdbb2d33c276",
-   "display_title": "Buchhaus und Studio Nord haben funktionierende Türen",
-   "created_at": "2026-12-30T23:10:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.989",
-   "combined": true,
-   "file": {
-    "id": 18286351430,
-    "size_in_bytes": 180114330,
-    "expires_at": "2027-01-29T23:12:06Z",
-    "created_at": "2026-12-30T23:12:13Z"
-   }
   }
  ],
- "at": 1798673079153
+ "at": 1798673229130
 }
