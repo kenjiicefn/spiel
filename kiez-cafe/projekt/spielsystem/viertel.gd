@@ -205,7 +205,13 @@ const LINES=[
 	[Vector2(17.2,-9),Vector2(17.2,8.9),Vector2(16.4,9.65),Vector2(2.7,9.65),Vector2(1.65,8.35)],
 	[Vector2(-70,8.35),Vector2(-2.2,8.35)],
 	[Vector2(-70,8.35),Vector2(-9.3,8.35),Vector2(-8.5,9.05)],
-	[Vector2(17.2,-9),Vector2(17.2,8.9),Vector2(16.4,9.65),Vector2(13.7,9.65),Vector2(13,9.05)]]
+	[Vector2(17.2,-9),Vector2(17.2,8.9),Vector2(16.4,9.65),Vector2(13.7,9.65),Vector2(13,9.05)],
+	[Vector2(-24,4.1),Vector2(-24,8.35),Vector2(-2.2,8.35)],
+	[Vector2(-36,4.1),Vector2(-36,8.35),Vector2(-9.3,8.35),Vector2(-8.5,9.05)]]
+# These guests browse the book shop or the studio before and after their coffee.
+const SHOPS={2:5,5:4,8:4,11:5}
+# They leave the shop when somebody from the end of the street would pass it.
+static func browse(line): return (length(LINES[line-3])-length(LINES[line]))/WALK if line>3 else 0.
 
 static func length(line):
 	var total=0.
@@ -234,7 +240,8 @@ static func leaving(s,key):
 	return !s.visits[key].is_empty() and away(s,key)+28.>s.time
 
 static func lane(s,key,wish):
-	return [1,1,2,2][wish] if leaving(s,key) else wish
+	var line=[1,1,2,2][wish] if leaving(s,key) else wish
+	return line+3 if line in [1,2] and SHOPS.get(key,-1)==line+3 else line
 
 # Still on the way back to the bus, or waiting for the next one.
 static func at_stop(s,key):
@@ -270,7 +277,8 @@ static func prepare(s):
 		var key=(serial+k)%12
 		if s.coming.has(key) or rides(s,serial+k) or at_stop(s,key): continue
 		# Two guests from the same direction keep some distance.
-		s.coming[key]=[away(s,key)+1.7*int(key%4 in [2,3]),lane(s,key,key%4)]
+		var line=lane(s,key,key%4)
+		s.coming[key]=[away(s,key)+1.7*int(key%4 in [2,3])+browse(line),line]
 		s.travel.erase(key)
 
 # Reserve the physical bay while the visitor is inside. Indices are the same
@@ -296,7 +304,8 @@ static func route(s):
 		if !s.coming.has(key):
 			# No bus and no free bay. Walk in from the nearer side street.
 			var taken=s.coming.values().any(func(c): return c[1]==0)
-			s.coming[key]=[away(s,key),lane(s,key,3 if taken else 0)]
+			var line=lane(s,key,3 if taken else 0)
+			s.coming[key]=[away(s,key)+browse(line),line]
 		var line=LINES[s.coming[key][1]]
 		trip=[line.back(),s.coming[key][0]+length(line)/WALK,-1,s.coming[key][1]]
 	s.travel[key]=trip
