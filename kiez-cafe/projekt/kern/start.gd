@@ -12,6 +12,7 @@ var failed=false
 var thread=Thread.new()
 
 func _ready():
+	preload("res://kern/sprache.gd").setup()
 	resized.connect(queue_redraw)
 	set_process(false)
 	begin()
@@ -54,6 +55,7 @@ func show_group(i):
 	queue_redraw()
 
 func _exit_tree():
+	preload("res://kern/sprache.gd").release()
 	if thread.is_started(): thread.wait_to_finish()
 
 func _process(_delta):
@@ -89,7 +91,7 @@ func _draw():
 	draw_string(TITLE,Vector2(-523,10),"Kiezkaffee",HORIZONTAL_ALIGNMENT_LEFT,-1,108,PAPER)
 	draw_rect(Rect2(-516,94,494,5),Color("386058"))
 	draw_rect(Rect2(-516,94,494*fraction,5),GOLD)
-	draw_string(BODY,Vector2(-516,146),status,HORIZONTAL_ALIGNMENT_LEFT,-1,22,PAPER)
+	draw_string(BODY,Vector2(-516,146),tr(status),HORIZONTAL_ALIGNMENT_LEFT,-1,22,PAPER)
 	if !failed and fraction<1.:
 		draw_string(BODY,Vector2(-132,146),"%d / %d"%[1+roundi(fraction*GROUPS.size()),GROUPS.size()],HORIZONTAL_ALIGNMENT_RIGHT,110,22,GOLD)
 	draw_circle(Vector2(314,12),216,Color("0a241e"),true,-1,true)

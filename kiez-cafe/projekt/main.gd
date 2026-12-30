@@ -173,6 +173,7 @@ func _ready():
 	add_child(sound)
 	sound.attach_cars(city.cars)
 	options.load("user://settings.cfg")
+	Sprache.setup()
 	apply_options()
 	cam.near = 0.04
 	for i in 12:
@@ -253,6 +254,13 @@ func apply_options():
 	sound.settings(options.get_value("game", "music", 0.16), options.get_value("game", "effects", 0.65))
 	sound.traffic_volume=options.get_value("game","traffic",.24)
 	cam.fov = options.get_value("game", "view", 69.0)
+const Sprache=preload("res://kern/sprache.gd")
+func set_language():
+	var next="en" if Sprache.current()=="de" else "de"
+	Sprache.use(next)
+	preference(next,"language")
+	screens.refresh()
+	guide.queue_redraw()
 func preference(value, key):
 	options.set_value("game", key, value)
 	options.save("user://settings.cfg")
@@ -286,6 +294,7 @@ func open_slot(index):
 	else: start(launch_online)
 func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST: save()
+	if what == NOTIFICATION_EXIT_TREE: Sprache.release()
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and playing and page == "" and !shot: menu("pause")
 func quit():
 	save()
@@ -889,6 +898,7 @@ func _process(dt):
 		dispatch.update(self)
 	team.goods_in_transit(state, cam, remote, carrying, dt)
 	guide.step(dt)
+	Sprache.protect(state)
 	if build.active: guide.hide()
 	screens.step(dt)
 	if playing and state.shipment >= 0 and state.arrival <= state.time and state.arrival != last_arrival:
