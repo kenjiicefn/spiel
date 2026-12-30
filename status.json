@@ -47,12 +47,20 @@
    "head_sha": "54e4b151fda623c6a58ff5007b93a701834f2aaf",
    "display_title": "Baumodus nennt Ofen, Milchbar, Sessel und Couchtisch beim Namen",
    "created_at": "2026-12-30T23:20:43Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.10",
+   "combined": true,
+   "file": {
+    "id": 18286074252,
+    "size_in_bytes": 180123146,
+    "expires_at": "2027-01-29T23:21:56Z",
+    "created_at": "2026-12-30T23:22:03Z"
+   }
   },
   {
    "id": 52860999131,
@@ -117,12 +125,42 @@
    "head_sha": "25160b86781c4b370dfd552c614f9a9629fd55fa",
    "display_title": "Ofenblock und Milchbar können an jeder Wand der Hinterküche stehen",
    "created_at": "2026-12-30T23:20:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.5",
+   "combined": true,
+   "file": {
+    "id": 18286386916,
+    "size_in_bytes": 180122940,
+    "expires_at": "2027-01-29T23:21:45Z",
+    "created_at": "2026-12-30T23:21:52Z"
+   }
+  },
+  {
+   "id": 52860978646,
+   "run_number": 1410,
+   "head_branch": "team/laden",
+   "head_sha": "25160b86781c4b370dfd552c614f9a9629fd55fa",
+   "display_title": "Ofenblock und Milchbar können an jeder Wand der Hinterküche stehen",
+   "created_at": "2026-12-30T23:20:33Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.5",
+   "combined": false,
+   "file": {
+    "id": 18285138829,
+    "size_in_bytes": 180117118,
+    "expires_at": "2027-01-29T23:21:36Z",
+    "created_at": "2026-12-30T23:21:44Z"
+   }
   },
   {
    "id": 52860971127,
@@ -649,5 +687,5 @@
    "common": true
   }
  ],
- "at": 1798672914975
+ "at": 1798672930519
 }
