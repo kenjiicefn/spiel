@@ -259,7 +259,18 @@ func homeward(s,i):
 	if s.get("coming",{}).has(i) and s.minute<1200.:
 		var back=outside(s,i)
 		if back.size()==4 and back[0].x<17. and back[0].x>= -2.2-since*1.4: return false
-	return since*1.4<68.
+	return since*1.4<(length(shop_way(i)) if shops.has(i) else 68.)
+
+# Some guests go on into a shop next door instead of walking out of sight.
+var shops=plan_data.get("SHOPS",{})
+func shop_way(i):
+	var door=lines[shops[i]][0]
+	return [Vector2(-2.2,7.71),Vector2(door.x,7.71),door]
+
+# The shop floor lies one step above the pavement.
+func threshold(step):
+	if step[0].y>6.8 or step[0].x> -20.: return [step[0],step[1],1.,0.]
+	return [step[0],step[1],1.,0.,false,[.1*smoothstep(6.8,6.45,step[0].y),1.]]
 
 # Guests who come by car or bus. They ride along, get out over the kerb and
 # take the same way back.
@@ -371,8 +382,7 @@ func outside(s,i):
 		var late=distance-length(line)+.5*brake
 		if late<brake:
 			if late>0.: distance-=.5*late*late/brake
-			var step=along(line,distance)
-			return [step[0],step[1],1.,0.]
+			return threshold(along(line,distance))
 	# Look at the café while waiting.
 	var view=Vector2(0,5.5)-line.back()
 	return [line.back(),atan2(view.x,view.y),0.,0.]
@@ -502,6 +512,10 @@ func stance(s, i, clock):
 			return [trip[0],0.,0.,0.,boarding and wait>=.5]
 		# Walk home along the pavement and out of sight at the end of the street.
 		var far=since*1.4
+		if shops.has(i):
+			if far<length(shop_way(i)):
+				return threshold(along(shop_way(i),far))
+			return outside(s,i) if s.get("coming",{}).has(i) and s.minute<1200. else [lines[shops[i]][0],0.,0.,0.,true]
 		var home=-2.2-far
 		# Expected again already: turn round where both ways meet.
 		var back=outside(s,i) if s.get("coming",{}).has(i) and s.minute<1200. else []

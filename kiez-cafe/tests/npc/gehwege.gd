@@ -18,7 +18,8 @@ func run():
 			positions.append(p)
 	# The lanes to the entrance stay clear with the whole district built.
 	for line in g.guests.lines:
-		var walked=0.
+		# The first steps from a shop lead through its door.
+		var walked=2.7 if line[0].x in [-24.,-36.] else 0.
 		while walked<g.guests.length(line):
 			var p=g.guests.along(line,walked)[0]
 			assert(free_way(g,p),str(p))
