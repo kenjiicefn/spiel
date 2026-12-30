@@ -103,12 +103,20 @@
    "head_sha": "e3c6de38b05257ee28f1e6006b4acf90f23b557c",
    "display_title": "Regallager bleibt bis zur Rückwand sichtbar, hängende Prüfläufe enden…",
    "created_at": "2026-12-30T23:44:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.24",
+   "combined": true,
+   "file": {
+    "id": 18287754284,
+    "size_in_bytes": 180366945,
+    "expires_at": "2027-01-29T23:46:01Z",
+    "created_at": "2026-12-30T23:46:07Z"
+   }
   },
   {
    "id": 52864522620,
@@ -687,5 +695,5 @@
    }
   }
  ],
- "at": 1798674327083
+ "at": 1798674386032
 }
