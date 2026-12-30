@@ -47,12 +47,20 @@
    "head_sha": "bbc4aec193090aa391d64f365c2e7fa3548841f1",
    "display_title": "Bäume mit Rinde und Wurzeln, nichts steht mehr ineinander",
    "created_at": "2026-12-30T23:45:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.28",
+   "combined": true,
+   "file": {
+    "id": 18287748680,
+    "size_in_bytes": 180477277,
+    "expires_at": "2027-01-29T23:46:15Z",
+    "created_at": "2026-12-30T23:46:21Z"
+   }
   },
   {
    "id": 52864548341,
@@ -61,12 +69,42 @@
    "head_sha": "3db7bc15650a78a06d13f86a9036773c4befd1e4",
    "display_title": "Abholanzeige verdeckt die Speisekarte nicht mehr, matte Küchenwände",
    "created_at": "2026-12-30T23:45:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.27",
+   "combined": true,
+   "file": {
+    "id": 18287567110,
+    "size_in_bytes": 180477275,
+    "expires_at": "2027-01-29T23:46:28Z",
+    "created_at": "2026-12-30T23:46:36Z"
+   }
+  },
+  {
+   "id": 52864548341,
+   "run_number": 1432,
+   "head_branch": "team/laden",
+   "head_sha": "3db7bc15650a78a06d13f86a9036773c4befd1e4",
+   "display_title": "Abholanzeige verdeckt die Speisekarte nicht mehr, matte Küchenwände",
+   "created_at": "2026-12-30T23:45:06Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.27",
+   "combined": false,
+   "file": {
+    "id": 18288261898,
+    "size_in_bytes": 180366507,
+    "expires_at": "2027-01-29T23:46:05Z",
+    "created_at": "2026-12-30T23:46:13Z"
+   }
   },
   {
    "id": 52864542691,
@@ -89,12 +127,42 @@
    "head_sha": "e3c6de38b05257ee28f1e6006b4acf90f23b557c",
    "display_title": "Regallager bleibt bis zur Rückwand sichtbar, hängende Prüfläufe enden nach 5 Minuten",
    "created_at": "2026-12-30T23:45:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.25",
+   "combined": true,
+   "file": {
+    "id": 18287579451,
+    "size_in_bytes": 180477278,
+    "expires_at": "2027-01-29T23:46:25Z",
+    "created_at": "2026-12-30T23:46:33Z"
+   }
+  },
+  {
+   "id": 52864536601,
+   "run_number": 1430,
+   "head_branch": "team/kern",
+   "head_sha": "e3c6de38b05257ee28f1e6006b4acf90f23b557c",
+   "display_title": "Regallager bleibt bis zur Rückwand sichtbar, hängende Prüfläufe enden nach 5 Minuten",
+   "created_at": "2026-12-30T23:45:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.25",
+   "combined": false,
+   "file": {
+    "id": 18288541160,
+    "size_in_bytes": 180367363,
+    "expires_at": "2027-01-29T23:46:02Z",
+    "created_at": "2026-12-30T23:46:11Z"
+   }
   },
   {
    "id": 52864529521,
@@ -125,12 +193,42 @@
    "head_sha": "783991f12eff025bb6f6484bf4dd578144571fab",
    "display_title": "Merge pull request #339 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-30T23:44:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.23",
+   "combined": true,
+   "file": {
+    "id": 18286599271,
+    "size_in_bytes": 180366946,
+    "expires_at": "2027-01-29T23:46:21Z",
+    "created_at": "2026-12-30T23:46:30Z"
+   }
+  },
+  {
+   "id": 52864522620,
+   "run_number": 1428,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "783991f12eff025bb6f6484bf4dd578144571fab",
+   "display_title": "Merge pull request #339 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-30T23:44:56Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.23",
+   "combined": false,
+   "file": {
+    "id": 18287213652,
+    "size_in_bytes": 180367368,
+    "expires_at": "2027-01-29T23:45:52Z",
+    "created_at": "2026-12-30T23:45:59Z"
+   }
   },
   {
    "id": 52864257478,
@@ -695,5 +793,5 @@
    }
   }
  ],
- "at": 1798674386032
+ "at": 1798674403150
 }
