@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 52852041660,
+   "run_number": 1346,
+   "head_branch": "team/laden",
+   "head_sha": "627ad51c453adb5c85f7e2368948278336035abf",
+   "display_title": "Leistung: Fernstufen für schwere Modelle (laden)",
+   "created_at": "2026-12-30T22:21:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52852036926,
+   "run_number": 1345,
+   "head_branch": "team/laden",
+   "head_sha": "627ad51c453adb5c85f7e2368948278336035abf",
+   "display_title": "Fernstufen für schwere Modelle (laden)",
+   "created_at": "2026-12-30T22:21:24Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52852005930,
    "run_number": 1344,
    "head_branch": "team/ausbau",
    "head_sha": "63467dbde35fcf22005e25ece52bd98960173628",
    "display_title": "Leistung: Fernstufen für schwere Modelle (ausbau)",
    "created_at": "2026-12-30T22:21:13Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "63467dbde35fcf22005e25ece52bd98960173628",
    "display_title": "Fernstufen für schwere Modelle (ausbau)",
    "created_at": "2026-12-30T22:21:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +89,7 @@
    "head_sha": "46bd1f163b9af0b6f40d931510168e878c0d207f",
    "display_title": "Leistung: Fernstufen für schwere Modelle (produkte)",
    "created_at": "2026-12-30T22:21:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +103,7 @@
    "head_sha": "46bd1f163b9af0b6f40d931510168e878c0d207f",
    "display_title": "Fernstufen für schwere Modelle (produkte)",
    "created_at": "2026-12-30T22:21:04Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -437,51 +465,7 @@
     "expires_at": "2027-01-24T23:10:27Z",
     "created_at": "2026-12-25T23:10:35Z"
    }
-  },
-  {
-   "id": 51860384148,
-   "run_number": 1327,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c3f38b17dc278e9c533b74d626ebb61a187ae0ef",
-   "display_title": "Merge pull request #309 from kenjiicefn/team/npc",
-   "created_at": "2026-12-25T22:53:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.922",
-   "combined": true,
-   "file": {
-    "id": 17877209900,
-    "size_in_bytes": 154662840,
-    "expires_at": "2027-01-24T22:55:17Z",
-    "created_at": "2026-12-25T22:55:25Z"
-   }
-  },
-  {
-   "id": 51860384148,
-   "run_number": 1327,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c3f38b17dc278e9c533b74d626ebb61a187ae0ef",
-   "display_title": "Merge pull request #309 from kenjiicefn/team/npc",
-   "created_at": "2026-12-25T22:53:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.9.922",
-   "combined": false,
-   "file": {
-    "id": 17878105756,
-    "size_in_bytes": 154662399,
-    "expires_at": "2027-01-24T22:55:04Z",
-    "created_at": "2026-12-25T22:55:11Z"
-   }
   }
  ],
- "at": 1798669275820
+ "at": 1798669291812
 }
