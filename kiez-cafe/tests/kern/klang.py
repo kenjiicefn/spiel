@@ -6,7 +6,7 @@ rate=32000
 os.makedirs('/tmp/kiezton',exist_ok=True)
 def tone(t,f,d):
     return sin(t*tau*f)*exp(-t/d) if t>=0 else 0
-for name,length in [('holz',.29),('stein',.22),('weg',.33),('auf',.51),('zu',.52),('glocke',1.45),('mahlwerk',1.32),('kasse',.24)]:
+for name,length in [('holz',.29),('stein',.22),('weg',.33),('auf',.51),('zu',.52),('kasse',.24)]:
     data=[]
     low=0
     slow=0

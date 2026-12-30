@@ -1,6 +1,9 @@
 extends Node
-const RECORDS=["Sternentanz","Fensterplatz","Am Wochenmarkt","Stille"]
-const TRACKS=["res://audio/sternentanz.ogg","res://audio/fensterplatz.wav","res://audio/markt.wav"]
+# Saves store the number, so new records go to the end.
+const RECORDS=["Sternentanz","Fensterplatz","Am Wochenmarkt","Stille","Feierabend"]
+const TRACKS=["res://kern/klang/sternentanz.ogg","res://kern/klang/fensterplatz.ogg","res://kern/klang/markt.ogg","","res://kern/klang/feierabend.ogg"]
+const Room=preload("res://kern/raumklang.gd")
+var room=Room.new()
 var playing_record=-1
 var score = AudioStreamPlayer.new()
 var channels = []
@@ -10,10 +13,10 @@ var sounds = {}
 
 func _ready():
 	add_child(score)
+	add_child(room)
 	if DisplayServer.get_name() == "headless": return
-	for key in ["letter", "sale", "jump", "finish", "click", "cast"]:
+	for key in ["letter", "sale", "finish", "click", "geschirr"]:
 		sounds[key] = load("res://audio/" + key + ".ogg")
-	sounds["geschirr"]=preload("res://audio/geschirr.wav")
 	for i in 8:
 		var s = AudioStreamPlayer.new()
 		add_child(s)
@@ -27,10 +30,7 @@ func change_record(id):
 	score.stop()
 	if id==3: return
 	var stream=load(TRACKS[id])
-	if stream is AudioStreamWAV:
-		stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
-		stream.loop_end=stream.get_length()*stream.mix_rate
-	else: stream.loop=true
+	stream.loop=true
 	score.stream=stream
 	if DisplayServer.get_name()!="headless": score.play()
 
@@ -54,6 +54,7 @@ func _exit_tree():
 
 func stop_audio():
 	reset_room()
+	room.release()
 	if rainfall:
 		rainfall.stop()
 		rainfall.stream=null
@@ -111,8 +112,12 @@ const CLIPS={
 	"weg":preload("res://kern/klang/weg.res"),
 	"auf":preload("res://kern/klang/auf.res"),
 	"zu":preload("res://kern/klang/zu.res"),
-	"glocke":preload("res://kern/klang/glocke.res"),
-	"mahlwerk":preload("res://kern/klang/mahlwerk.res"),
+	"glocke":preload("res://kern/klang/glocke.ogg"),
+	"mahlwerk":preload("res://kern/klang/mahlwerk.ogg"),
+	"espresso":preload("res://kern/klang/espresso.ogg"),
+	"milch":preload("res://kern/klang/milch.ogg"),
+	"ofen":preload("res://kern/klang/ofen.ogg"),
+	"paket":preload("res://kern/klang/paket.ogg"),
 	"kasse":preload("res://kern/klang/kasse.res")
 }
 var emitters=[]
@@ -122,7 +127,7 @@ var last_pos=Vector2.INF
 var bell_wait=0.
 
 func spatial(key,point,gain,pitch=1.):
-	if volume<=.01: return
+	if volume<=.01: return null
 	if emitters.size()<10:
 		var player=AudioStreamPlayer3D.new()
 		add_child(player)
@@ -138,6 +143,7 @@ func spatial(key,point,gain,pitch=1.):
 	channel.volume_db=linear_to_db(volume*gain)
 	channel.pitch_scale=pitch
 	if DisplayServer.get_name()!="headless": channel.play()
+	return channel
 
 func changed(id,value):
 	var old=previous.get(id,value)
@@ -157,7 +163,7 @@ func rain(g,dt):
 	var p=g.cam.position
 	var goal=0.
 	if falling:
-		var open_air=p.y<4. and ((p.z>6. and p.z<21.8) or (p.z>=21.8 and p.z<37. and absf(p.x-24.)<8.) or (p.x>12.5 and p.x<22. and p.z<=6. and p.z>-19.))
+		var open_air=Room.open_air(p)
 		goal=.5 if open_air else (.13 if p.x> -20. and p.y>-1. else 0.)
 	rain_level=move_toward(rain_level,goal,dt*1.1)
 	if rainfall==null:
@@ -172,6 +178,7 @@ func rain(g,dt):
 
 func ambience(g,dt):
 	rain(g,dt)
+	room.update(g,dt,volume)
 	if !g.playing:
 		if last_pos.is_finite(): reset_room()
 		return
@@ -206,7 +213,8 @@ func ambience(g,dt):
 	for i in 2:
 		if changed(20+i,s.jobs[i]>0) and s.jobs[i]>0:
 			var grinder=g.Ausbau.world(g.POINTS[i])+Vector3.UP*1.25
-			if listener.distance_squared_to(grinder)<121.: spatial("mahlwerk",grinder,.34,1.+.04*i)
+			if listener.distance_squared_to(grinder)<121.: spatial("mahlwerk",grinder,.3,1.+.04*i)
+	machines(g,s,listener)
 	if changed(22,s.sold):
 		var till=g.Ausbau.world(g.POINTS[3])+Vector3.UP
 		if listener.distance_squared_to(till)<121.: spatial("kasse",till,.24)
@@ -221,7 +229,30 @@ func ambience(g,dt):
 			if absf(listener.y-desk.y)<3. and listener.distance_squared_to(desk)<100.:
 				spatial("kasse",desk,.24,.92+.04*i)
 
+const OVEN=[2,3,4,5,6,7,8,9,14,15]
+# Grinder first, then coffee into the cup or steam into the milk. The brewing
+# sound ends with the cup, whatever the machine's speed.
+var brewing=[null,null]
+func machines(g,s,listener):
+	for i in 2:
+		var left=s.jobs[i]
+		if changed(30+i,left>0. and left<.62*s.lengths[i]) and left>0.:
+			var spout=g.Ausbau.world(g.POINTS[i])+Vector3.UP*1.2
+			if listener.distance_squared_to(spout)<121.: brewing[i]=spatial("milch" if i else "espresso",spout,.3)
+		if left<=0. and brewing[i]!=null:
+			if brewing[i].stream in [CLIPS.espresso,CLIPS.milch]: create_tween().tween_property(brewing[i],"volume_db",-60.,.3)
+			brewing[i]=null
+	for i in OVEN:
+		if i<s.jobs.size() and changed(40+i,s.jobs[i]>0.) and s.jobs[i]<=0.:
+			var oven=g.Ausbau.world(g.POINTS[2])+Vector3.UP
+			if listener.distance_squared_to(oven)<121.: spatial("ofen",oven,.3)
+	if changed(36,s.delivery_count):
+		var store=g.Ausbau.world(g.POINTS[13])+Vector3.UP*.8
+		if listener.distance_squared_to(store)<100.: spatial("paket",store,.4)
+
 func reset_room():
+	brewing=[null,null]
+	room.silence()
 	cursor=0
 	last_pos=Vector2.INF
 	previous.clear()

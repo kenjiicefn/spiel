@@ -4,6 +4,11 @@ Figuren – angepasste MakeHuman-Modelle und Targets (CC0 1.0)
 https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data
 https://creativecommons.org/publicdomain/zero/1.0/
 
+Musik und Klänge
+Mit ElevenLabs aus eigenen Textvorgaben erzeugt (Dezember 2026, Konto des Projekts), danach
+geschnitten und gemischt mit tests/kern/mischen.py: alle .ogg-Dateien in kern/klang und audio.
+Selbst berechnet: verkehr0 bis verkehr2 (tests/klang.py) sowie die .res-Klänge in kern/klang (tests/kern/klang.py).
+
 Engine: Godot Engine  ·  https://godotengine.org
 Schriften: Fredoka und Nunito (SIL Open Font License)
 
