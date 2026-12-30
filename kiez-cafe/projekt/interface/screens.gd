@@ -90,6 +90,8 @@ func style(c, r = 12):
 func place(o, x, y, w, h):
 	o.position = Vector2(x, y)
 	o.size = Vector2(w, h)
+	# Labels and buttons grow with their text. Tests compare with the planned field.
+	o.set_meta("field",Vector2(w,h))
 	root.add_child(o)
 	return o
 func box(x, y, w, h, c, r = 14):
@@ -97,11 +99,21 @@ func box(x, y, w, h, c, r = 14):
 	a.add_theme_stylebox_override("panel", style(c, r))
 	a.mouse_filter = MOUSE_FILTER_IGNORE
 	return place(a, x, y, w, h)
+# Longer words, for instance in another language, get smaller type instead of
+# running into their neighbours.
+static func fitting(font,t,w,h,sz,wrap):
+	var small=maxi(11,roundi(sz*.72))
+	while sz>small:
+		var need=font.get_multiline_string_size(t,HORIZONTAL_ALIGNMENT_LEFT,w if wrap else -1.,sz)
+		if (wrap or need.x<=w) and need.y<=h+sz*.45: break
+		sz-=1
+	return sz
 func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 	var a = Label.new()
 	a.text = t
-	a.add_theme_font_override("font", TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
-	a.add_theme_font_size_override("font_size", sz)
+	var font=TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F
+	a.add_theme_font_override("font",font)
+	a.add_theme_font_size_override("font_size",fitting(font,t,w,h,sz,wrap))
 	a.add_theme_color_override("font_color", Color(c))
 	a.horizontal_alignment = align
 	a.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -111,8 +123,9 @@ func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 	var a = Button.new()
 	a.text = t
-	a.add_theme_font_override("font", TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F)
-	a.add_theme_font_size_override("font_size", sz)
+	var font=TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause"] else F
+	a.add_theme_font_override("font",font)
+	a.add_theme_font_size_override("font_size",fitting(font,t,w-8,h,sz,false))
 	var light = color in ["ffffff","e1efea","f1f5f4","e4f0e9","edf1ef",GOLD, MINT, BG, PAPER, "e2ebe3", "ede6d7"]
 	for k in ["normal", "pressed", "hover", "disabled"]:
 		var tone = Color(color)
