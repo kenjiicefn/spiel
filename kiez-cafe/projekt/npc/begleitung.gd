@@ -45,6 +45,7 @@ func sync(s,guests):
 		actor.rotation.y=pose[1]+(PI if age>21. else 0.)
 		actor.sit(clampf(minf((age-8.5)*2.,(21.-age)*1.7),0.,1.))
 		actor.walk(clampf(s.time-pair[3],0.,.1),float(t<1.))
+		actor.express(.6,actor.chat(s,j,false) if age>9.5 and age<20.5 else 0.,clampf(s.time-pair[3],0.,.1))
 		pair[3]=s.time
 		plate.visible=age>=9. and age<21.
 		if plate.visible:
