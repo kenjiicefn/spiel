@@ -633,7 +633,7 @@ func order_name():
 	if items.size() > 1: text += " + " + dish_name(items[1])
 	return text
 func offer():
-	var amount = 2 if state.projects[1] else 0
+	var amount = 0
 	for j in basket(): amount += biz.income(state, j)
 	return amount
 func needs():
@@ -1249,7 +1249,7 @@ func job():
 	var next = RUNS[(n * 5 + 1) % RUNS.size()].duplicate()
 	next[1] = state.get("next_product",n % 3)
 	next[2] = 3 + n % 5
-	next[3] = next[2] * (PRICE[next[1]] + 6) + 10
+	next[3] = next[2] * (PRICE[next[1]] + 8) + 10
 	next[4] = "Stammkunde  ·  Auftrag %d" % (n + 1)
 	next[5] = "Die Nachbarschaft bestellt wieder bei dir. Bereite die Bestellung im Café vor und liefere sie persönlich aus."
 	return next
