@@ -33,7 +33,7 @@
    "head_sha": "1aad6de2067d305f9a6eefd787fedb554a62fee3",
    "display_title": "Merge pull request #321 from kenjiicefn/team/produkte",
    "created_at": "2026-12-30T22:38:09Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -709,29 +709,7 @@
     "expires_at": "2027-01-29T22:22:21Z",
     "created_at": "2026-12-30T22:22:28Z"
    }
-  },
-  {
-   "id": 52852036926,
-   "run_number": 1345,
-   "head_branch": "team/laden",
-   "head_sha": "627ad51c453adb5c85f7e2368948278336035abf",
-   "display_title": "Fernstufen für schwere Modelle (laden)",
-   "created_at": "2026-12-30T22:21:24Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.940",
-   "combined": true,
-   "file": {
-    "id": 18283265619,
-    "size_in_bytes": 165932158,
-    "expires_at": "2027-01-29T22:22:56Z",
-    "created_at": "2026-12-30T22:23:04Z"
-   }
   }
  ],
- "at": 1798670291928
+ "at": 1798670316137
 }
