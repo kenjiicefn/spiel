@@ -63,9 +63,26 @@ func build(i,role=-1):
 	model.free()
 	eyebrows=[get_node("Brow0"),get_node("Brow1")]
 	phase=i*1.72
+	calm=.18+.09*(i%5)
+	feeling=calm
+	fabric.set_shader_parameter("mood",feeling)
 	scale=Vector3(1.+.046*(i%4),1.+.017*(i%5),1.)
 	preload("res://kern/crafts.gd").new(self).shade(0,0,.98,.69)
 	shadow=get_child(-1)
+
+# The face follows what happens to the guest, slowly enough to be read.
+var calm=.3
+var feeling=.3
+var speaking=0.
+func express(goal,talking,dt=INF):
+	var next=move_toward(feeling,goal,dt*1.6)
+	if feeling!=next:
+		feeling=next
+		fabric.set_shader_parameter("mood",feeling)
+	next=move_toward(speaking,talking,dt*5.)
+	if speaking!=next:
+		speaking=next
+		fabric.set_shader_parameter("talk",speaking)
 
 # Track actual displacement instead of advancing the feet from a walking flag.
 var previous_ground=Vector2.INF
@@ -254,6 +271,19 @@ func riding(place):
 	position.y+=place[0]
 
 func interact(s,i,guests):
+	want=calm
+	says=0.
+	act(s,i,guests)
+	express(want,says,walk_step)
+
+# Table partners take turns, nobody talks over the other or with a full mouth.
+static func chat(s,j,first):
+	var turn=fposmod(s.time*.19+j*.37,1.)
+	return 1. if (turn<.44 if first else turn>.5 and turn<.94) else 0.
+
+var want=.3
+var says=0.
+func act(s,i,guests):
 	if guests.has_method("ride_place"): riding(guests.ride_place(i))
 	fabric.set_shader_parameter("grip_tool",false)
 	fabric.set_shader_parameter("pointing",0.)
@@ -275,6 +305,8 @@ func interact(s,i,guests):
 			brow.rotation.z=signf(brow.position.x)*reaction*.39
 		previous_reaction=reaction
 	if reaction>0:
+		want=-.75
+		says=.8*reaction
 		# Pause the meal, lean back and raise a palm towards the table.
 		var beat=sin((incident[1]-s.time)*6.)
 		fabric.set_shader_parameter("impatience",reaction)
@@ -286,6 +318,7 @@ func interact(s,i,guests):
 	var restless=s.open and slot==0 and age>3 and s.waiting>24.
 	fabric.set_shader_parameter("impatience",clampf((s.waiting-24.)/24.,0.,1.) if restless else 0.)
 	if restless:
+		want=-.55
 		var check_watch=smoothstep(.35,.8,sin(age*1.64))
 		pose_hand(Vector4(.04,1.15,.29,check_watch))
 	if s.open and slot<4 and age>=0. and age<Timing.PAYMENT:
@@ -294,6 +327,9 @@ func interact(s,i,guests):
 		if id>=0 and !station.is_empty():
 			point_at_kiosk(station,id,age)
 			return
+		if slot==0 and age>.35 and age<2.6:
+			want=maxf(calm,.45)
+			says=1.
 	var visit=s.visits[i]
 	if visit.is_empty(): return
 	var elapsed=s.time-visit[0]
@@ -306,6 +342,7 @@ func interact(s,i,guests):
 		return
 	if visit[1]<0: return
 	if elapsed>=-head and elapsed<9.:
+		want=.8
 		if !takeaway or takeaway.get_meta("dish")!=visit[2]:
 			if takeaway: takeaway.queue_free()
 			takeaway=guests.designs[visit[2]].duplicate(0)
@@ -322,6 +359,7 @@ func interact(s,i,guests):
 	if visit[1]<0: return
 	age=guests.visit_clock(s.time-visit[0],visit[1])-9.
 	if age<0. or age>=11.5: return
+	want=maxf(calm,.55)
 	# The hand that put the plate down stays there until the first bite.
 	var placed=to_local(guests.dishes[visit[1]].global_position)+Vector3(0,-.025,-.046)
 	if seated<.99:
@@ -341,8 +379,10 @@ func interact(s,i,guests):
 			pose_hand(Vector4(hand_pos.x,hand_pos.y,hand_pos.z,blend))
 			return
 	# Two reaches, even if a reading prop is hidden or the visit lasts longer.
-	if age>=11.4 or (age>=3.8 and age<7.6): return
 	var t=fmod(age,3.8)
+	var resting=age>=11.4 or (age>=3.8 and age<7.6)
+	if s.get("parties",{}).has(visit[1]) and seated>.99 and (resting or t<.4 or t>2.7): says=chat(s,visit[1],true)
+	if resting: return
 	var lift=smoothstep(.6,1.48,t)*(1.-smoothstep(2.,2.94,t))
 	var drink=visit[2] in [0,1,16,17]
 	var mouth=1.44 if i%2 else 1.58
