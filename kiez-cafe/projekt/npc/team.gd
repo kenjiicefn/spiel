@@ -261,6 +261,11 @@ func follow(actor,i,goal,dt,limit,due=-1.):
 			last=point
 		limit=clampf(length/maxf(.1,due-.56),1.2,2.85)
 	var desired=minf(limit,sqrt(7.5*remaining))
+	# Ease off before a sharp bend. Scheduled deliveries keep their arrival time.
+	if due<0. and plan.path.size()>1:
+		var into=plan.path[0]-pos
+		var bend=1.-into.normalized().dot((plan.path[1]-plan.path[0]).normalized())
+		if bend>.15: desired=minf(desired,sqrt(pow(limit*(1.-.45*minf(1.,bend)),2.)+5.*into.length()))
 	pace[i]=move_toward(pace[i],desired,dt*4.6)
 	var step=dt*pace[i]
 	while step>0. and !plan.path.is_empty():
