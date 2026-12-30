@@ -54,9 +54,10 @@ func city():
 			if side>0 and x in [12,36]: x-=3
 			if side<0 and x==-4: x=-7
 			tree(x, z)
-			if i % 2 == 0 and x + 2 not in [-28, -6, 14, 34]:
+			if i % 2 == 0 and x + 2 not in [-6, 14, 34]:
 				streetlight(x + 2, z)
-			if i % 3 == 0 and abs(x) > 6: bench(x - 2, z, side)
+			# The flower beds of the town upgrade stand at -23 on the cafe side.
+			if i % 3 == 0 and abs(x) > 6: bench(-32 if side<0 and i==-3 else x - 2, z, side)
 		# The planting goes on up to the bridge and the gate.
 		for x in [-60,-52,60]: tree(x,14+side*5)
 		for x in [-56,-48,63]: streetlight(x,14+side*5)
@@ -72,7 +73,7 @@ func city():
 	facade(24, -32, -1, "DEPOT   /   RÖSTEREI", 4)
 	for x in range(7, 42, 2):
 		for z in range(23, 46, 2): kit.put("Pflaster%d"%int((x+z)%4==0),Vector3(x,0,z),PI*((x/2+z/2)%2))
-	for x in [16.9,31.1]: streetlight(x,23.5)
+	for x in [16.9,31.1]: streetlight(x,22.7)
 	for x in [18, 30]:
 		for z in [-6, -17]: tree(x, z)
 	var pouch=detail.pouch()
@@ -429,7 +430,7 @@ func street_details():
 			if abs(x - 24) < 7: continue
 			kit.put("Randlinie",Vector3(x,0,14+s*3.63))
 			if i % 2: kit.put("Gully",Vector3(x+.15,0,14+s*3.83))
-		for x in [-28, -6, 14, 34]:
+		for x in [-29.6, -6, 14, 34]:
 			var z = 14 + s * 5.1
 			kit.put("Muelleimer",Vector3(x,0,z),PI if s>0 else 0.)
 			block(x, z, 0.51, 0.51)

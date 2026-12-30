@@ -241,13 +241,34 @@ def girlande(w):
         if i%4==0: lathe(x,y-.13,.03,[(.012,0),(.012,.03)],BRASS,8); ball(x,y-.18,.03,.058,.058,.058,["b23a45","dbab63"][i//4%2]+"/"+["enamel","metal"][i//4%2],14,9)
 
 # ---------------------------------------------------------------- trees
+def stamm(axis,high,k):
+    """Trunk of a lime: long furrows in the bark and a foot that spreads into its roots."""
+    n,rows=32,30; vs=[]; deep=[]
+    top=high*.62
+    for j in range(rows+1):
+        y=-.06+(top+.06)*(j/rows)**1.25; o=axis(y); r=.135-.075*(y/high)
+        for i in range(n):
+            a=m.tau*i/n
+            # Two sets of ridges drift against each other, so furrows open and close.
+            rib=m.sin(a*8+1.3*m.sin(y*2.1+k)+.8*m.sin(y*5.3))*.6+m.sin(a*13-1.1*m.sin(y*3.4+2*k)+y*1.7)*.4
+            foot=max(0,1-(y+.06)/.55)**2.4*(.85+.65*max(0,m.sin(a*5+k*1.3+.5)))
+            q=r*(1+.075*rib)+.12*foot; deep.append(rib); vs.append((o.x+q*m.cos(a),y,o.z+q*m.sin(a)))
+    tones=["453427","5b4737","6d5845"]; sides=[[],[],[]]
+    for j in range(rows):
+        for i in range(n):
+            f=(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i); w=sum(deep[q] for q in f)/4
+            sides[0 if w<-.32 else (1 if w<.3 else 2)].append(f[::-1])
+    for tone,fs in zip(tones,sides): add(vs,fs,tone+"/asphalt")
+    return top
 def baum(k,far=False):
     """Street lime: bare trunk, loose oval crown in clumps. Every leaf hangs on a twig."""
-    R.seed(20+k); bark="5f4a39/wood"
+    R.seed(20+k); bark="5b4737/asphalt"
     lean=[(.05,.03),(-.06,.05),(.03,-.07)][k]; high=[4.5,4.2,4.75][k]
     axis=lambda y: Vector((lean[0]*y/2.3+.05*m.sin(y*1.7+k),y,lean[1]*y/2.3+.05*m.cos(y*1.4+k)))
-    tube([axis(y) for y in(-.05,.4,1.1,1.9,2.7,3.5,high)],.13,bark,12,end=.02)
-    for i in range(6): a=m.tau*i/6+.3; tube([(.05*m.cos(a),.3,.05*m.sin(a)),(.15*m.cos(a),.05,.15*m.sin(a)),(.24*m.cos(a),-.03,.24*m.sin(a))],.05,bark,6,end=.02)
+    if far: tube([axis(y) for y in(-.05,.4,1.1,1.9,2.7,3.5,high)],.13,bark,12,end=.02)
+    else:
+        top=stamm(axis,high,k); tube([axis(top-.05+(high-top+.05)*t/4) for t in range(5)],.135-.075*top/high,bark,12,end=.02)
+    for i in range(6 if far else 0): a=m.tau*i/6+.3; tube([(.05*m.cos(a),.3,.05*m.sin(a)),(.15*m.cos(a),.05,.15*m.sin(a)),(.24*m.cos(a),-.03,.24*m.sin(a))],.05,bark,6,end=.02)
     twigs=[]
     n=19
     for i in range(n):
