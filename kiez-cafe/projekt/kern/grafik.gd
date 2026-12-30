@@ -23,4 +23,6 @@ static func apply(g):
 	g.city.daylight.shadow_enabled=i>0
 	if i>0: g.city.daylight.directional_shadow_max_distance=RANGE[i]
 	preload("res://kern/sicht.gd").apply(g.city,i)
+	if !g.city.has_node("Sichtblocker"): preload("res://kern/blocker.gd").build(g.city)
+	viewport.use_occlusion_culling=true
 	Engine.max_fps=limit(g.options)

@@ -18,6 +18,11 @@ const ROOFED=[
 	AABB(Vector3(31.,-.2,22.3),Vector3(10.6,9.,13.2)),
 	AABB(Vector3(-14.,-.3,-24.),Vector3(28.,4.2,19.)),
 	AABB(Vector3(-14.,-12.,-26.),Vector3(28.,11.8,34.)),
+	# The lowest sun comes in below the 3 m panes and ends six metres behind
+	# them: the counter side of the cafe, the wash room, gallery and salon.
+	AABB(Vector3(-6.2,-.2,-5.2),Vector3(18.4,4.05,4.9)),
+	AABB(Vector3(-12.,-.3,-1.),Vector3(6.1,3.5,6.4)),
+	AABB(Vector3(-6.2,4.2,-14.2),Vector3(18.4,4.4,11.8)),
 ]
 const WALL=2.3
 # Smaller parts lose their sun shadow, by graphics profile.
@@ -47,6 +52,20 @@ static func reach(node,profile,cap=INF):
 	var own=node.get_meta("eigene_sicht")
 	var far=minf(maxf(NEAREST,size(node)*REACH[profile]),cap)
 	return minf(far,own) if own>0. else far
+
+# Figures walk and furniture gets moved, so a few parts are checked each frame.
+const STEP=30
+static var queue=[]
+static func watch(g):
+	var profile=index_of(g)
+	if profile==0: return
+	if queue.is_empty(): queue=g.find_children("*","MeshInstance3D",true,false)
+	for i in mini(STEP,queue.size()):
+		var node=queue.pop_back()
+		if !is_instance_valid(node) or !node.is_inside_tree() or !node.is_visible_in_tree() or node.mesh==null: continue
+		if node.has_meta("eigener_schatten") or node.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_ON: shade(node,profile,roofed(node))
+
+static func index_of(g): return preload("res://kern/grafik.gd").index(g.options)
 
 static func text_reach(label):
 	if !label.has_meta("eigene_sicht"): label.set_meta("eigene_sicht",label.visibility_range_end)
