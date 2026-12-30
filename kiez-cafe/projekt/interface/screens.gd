@@ -1249,6 +1249,8 @@ func landing():
 	btn("Beenden",379,621,89,48,g.quit,"e2ebe3",17)
 	box(66,703,397,1,"d9cdb9",0)
 	txt(str(ProjectSettings.get_setting("application/config/version")).trim_suffix("-test"),66,724,92,42,16,"756455")
+	# Steam brings its own updates and shows no test tools.
+	if OS.has_feature("steam"): return
 	tab("Admin",163,724,97,42,"admin","50473e")
 	btn("Update-ZIP öffnen",270,724,198,42,preload("res://kern/update.gd").select.bind(g),"50473e",16)
 
