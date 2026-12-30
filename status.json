@@ -77,12 +77,20 @@
    "head_sha": "4b4c91566763cf9ad108c932c385bf536a8cdcd6",
    "display_title": "Steam-Fassung ohne Admin- und Update-Knopf",
    "created_at": "2026-12-30T23:11:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.997",
+   "combined": true,
+   "file": {
+    "id": 18286525284,
+    "size_in_bytes": 180114486,
+    "expires_at": "2027-01-29T23:12:47Z",
+    "created_at": "2026-12-30T23:12:55Z"
+   }
   },
   {
    "id": 52859559783,
@@ -201,12 +209,20 @@
    "head_sha": "bd6feb024e91085acec16a4e1b051c796f6e2fd8",
    "display_title": "Gäste kommen aus den Läden gegenüber und gehen dorthin zurück",
    "created_at": "2026-12-30T23:10:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.993",
+   "combined": true,
+   "file": {
+    "id": 18285991422,
+    "size_in_bytes": 180114486,
+    "expires_at": "2027-01-29T23:12:52Z",
+    "created_at": "2026-12-30T23:13:01Z"
+   }
   },
   {
    "id": 52859542789,
@@ -215,12 +231,42 @@
    "head_sha": "0ae65e5b882ee84019f27927f0684bdb02e5d50f",
    "display_title": "Ein Teil der Gäste kommt aus den Läden nebenan",
    "created_at": "2026-12-30T23:10:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.992",
+   "combined": true,
+   "file": {
+    "id": 18286200869,
+    "size_in_bytes": 180114489,
+    "expires_at": "2027-01-29T23:12:53Z",
+    "created_at": "2026-12-30T23:13:00Z"
+   }
+  },
+  {
+   "id": 52859542789,
+   "run_number": 1397,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0ae65e5b882ee84019f27927f0684bdb02e5d50f",
+   "display_title": "Ein Teil der Gäste kommt aus den Läden nebenan",
+   "created_at": "2026-12-30T23:10:57Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.992",
+   "combined": false,
+   "file": {
+    "id": 18285527427,
+    "size_in_bytes": 179991046,
+    "expires_at": "2027-01-29T23:11:48Z",
+    "created_at": "2026-12-30T23:11:55Z"
+   }
   },
   {
    "id": 52859538876,
@@ -635,51 +681,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52855949110,
-   "run_number": 1380,
-   "head_branch": "team/npc",
-   "head_sha": "d655f139fac0985599796e8a01da6460b488a36b",
-   "display_title": "Figuren: echte Kleidung und Mimik",
-   "created_at": "2026-12-30T22:46:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.975",
-   "combined": true,
-   "file": {
-    "id": 18284661064,
-    "size_in_bytes": 179876024,
-    "expires_at": "2027-01-29T22:48:17Z",
-    "created_at": "2026-12-30T22:48:26Z"
-   }
-  },
-  {
-   "id": 52855949110,
-   "run_number": 1380,
-   "head_branch": "team/npc",
-   "head_sha": "d655f139fac0985599796e8a01da6460b488a36b",
-   "display_title": "Figuren: echte Kleidung und Mimik",
-   "created_at": "2026-12-30T22:46:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.975",
-   "combined": false,
-   "file": {
-    "id": 18283984592,
-    "size_in_bytes": 179875270,
-    "expires_at": "2027-01-29T22:47:50Z",
-    "created_at": "2026-12-30T22:47:58Z"
-   }
   }
  ],
- "at": 1798672364114
+ "at": 1798672411768
 }
