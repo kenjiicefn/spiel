@@ -15,7 +15,7 @@ static func plate_point(g,id):
 
 static func source(g,id):
 	if id>=8: return g.state.sites[int((id-8)/2)]+Vector2(0,1.04)
-	return g.POINTS[2]-Vector2(1.05,0)
+	return g.city.station_point(Vector2(2.72,-2.95))
 
 static func complete(g,id):
 	var s=g.state
