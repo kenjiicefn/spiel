@@ -17,6 +17,7 @@ func build(wing,city):
 	wing.store.add_child(room)
 	room.add_child(door)
 	Fit.put(room,"Buero")
+	Fit.put(room,"Bueroausstattung")
 	door.position=Vector3(6,0,-12.2)
 	Fit.put(door,"Buerotuer")
 	status=city.signpost("TEAM",5.895,2.96,-12.2,.119,-PI/2)
@@ -58,6 +59,9 @@ func refresh(s):
 func allowed(p):
 	if p.x<6.36: return unlocked and absf(p.y+12.2)<.56
 	if p.x>10.62 or p.y> -10.38 or p.y< -14.: return false
+	# The sideboard under the pin board and the chair at the desk.
+	if p.x>8.03 and p.y> -10.82: return false
+	if absf(p.x-7.42)<.5 and p.y< -12.46: return false
 	if p.x>9.37 and p.y< -12.64: return false
 	if p.x>6.49 and p.y< -12.87: return false
 	return true
