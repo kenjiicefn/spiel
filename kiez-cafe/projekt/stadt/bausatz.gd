@@ -68,6 +68,8 @@ func batch(kind,name_,spots):
 	var node=MultiMeshInstance3D.new()
 	node.name=name_
 	node.multimesh=multi
+	# Readable without a graphics card too, unlike the instances themselves.
+	node.set_meta("orte",spots.map(func(spot): return spot[0]))
 	node.material_override=material()
 	add_child(node)
 	return node
@@ -82,6 +84,12 @@ func finish(sight=0.,shadow=true):
 			nodes[0].visibility_range_end=FERN
 			nodes[1].visibility_range_begin=FERN
 			nodes[1].visibility_range_end=sight
+			if shadow and !(kind in FLAT):
+				# The far model is enough for the shadow of a near one.
+				var caster=batch(kind+"_fern","Schatten_"+key.replace("|","_"),batches[key])
+				caster.visibility_range_end=FERN
+				caster.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+				nodes[0].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if !shadow or kind in FLAT:
 			for node in nodes: node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	batches.clear()
