@@ -187,12 +187,20 @@
    "head_sha": "fdf05f23ff984d80215b1259a60a84439ff02ea8",
    "display_title": "Fernstufen, Baumschatten aus dem Fernmodell und Standorte für Sichtbl…",
    "created_at": "2026-12-30T22:20:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.932",
+   "combined": true,
+   "file": {
+    "id": 18283275073,
+    "size_in_bytes": 160767140,
+    "expires_at": "2027-01-29T22:21:59Z",
+    "created_at": "2026-12-30T22:22:05Z"
+   }
   },
   {
    "id": 51862687198,
@@ -427,29 +435,7 @@
     "expires_at": "2027-01-24T23:10:41Z",
     "created_at": "2026-12-25T23:10:48Z"
    }
-  },
-  {
-   "id": 51862122418,
-   "run_number": 1330,
-   "head_branch": "team/npc",
-   "head_sha": "a404d66bc6b223aefa4d433fe875124097ee5caa",
-   "display_title": "Gäste steigen sichtbar aus Auto und Bus",
-   "created_at": "2026-12-25T23:09:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.925",
-   "combined": true,
-   "file": {
-    "id": 17878193491,
-    "size_in_bytes": 157109627,
-    "expires_at": "2027-01-24T23:10:37Z",
-    "created_at": "2026-12-25T23:10:45Z"
-   }
   }
  ],
- "at": 1798669307401
+ "at": 1798669343312
 }
