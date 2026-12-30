@@ -201,6 +201,9 @@ func filter(text,u):
 				for item in W.MENU: tags+=" "+item[0]
 			if p[0]=="w0":
 				for names in W.NAMES: tags+=" "+" ".join(names)
+			if TranslationServer.get_locale()=="en":
+				for word in tags.split(" ",false): tags+=" "+tr(word)
+				tags+=" "+tr(GROUPS[i])+" "+tr(p[1])+" "+tr(p[2])
 			var match_text=u.handbook.normalize(tags)
 			if Array(query.split(" ",false)).all(func(word): return word in match_text):
 				hits.append([p[0],GROUPS[i]+"    /    "+p[1]])

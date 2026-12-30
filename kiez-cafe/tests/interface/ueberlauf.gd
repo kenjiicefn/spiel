@@ -10,7 +10,7 @@ func text_fault(node):
 	var size=node.get_theme_font_size("font_size")
 	var room=node.get_meta("field",node.size)
 	var wrap=node is Label and node.autowrap_mode!=TextServer.AUTOWRAP_OFF
-	var need=font.get_multiline_string_size(node.text,HORIZONTAL_ALIGNMENT_LEFT,room.x if wrap else -1.,size)
+	var need=font.get_multiline_string_size(node.tr(node.text) if node.auto_translate_mode!=Node.AUTO_TRANSLATE_MODE_DISABLED else node.text,HORIZONTAL_ALIGNMENT_LEFT,room.x if wrap else -1.,size)
 	if !wrap and need.x>room.x+1.5: return "Breite %d > %d"%[need.x,room.x]
 	if need.y>room.y+size*.45: return "Höhe %d > %d"%[need.y,room.y]
 	return ""
@@ -43,8 +43,11 @@ func run():
 	assert(faults.size()>=2)
 	assert(long.get_theme_font_size("font_size")<19 and g.screens.fitting(g.screens.F,"Kurz",90,42,19,false)==19)
 	faults.clear()
-	for stage in ["neu","fertig"]:
+	for stage in ["neu","fertig","english"]:
 		if stage=="fertig": g.Service.admin(g)
+		if stage=="english":
+			g.Sprache.gaps={}
+			g.Sprache.use("en")
 		g._process(.02)
 		for page in PAGES.split(" "):
 			if page=="production": g.target=51
@@ -55,7 +58,11 @@ func run():
 			g.menu("winter")
 			g.screens.winter_select(tab,0)
 			look(g,"winter%d"%tab,stage)
+	if g.Sprache.gaps!=null:
+		for sign in g.find_children("*","Label3D",true,false): sign.tr(sign.text)
 	print("GEPRUEFT ",checked)
+	if g.Sprache.gaps and OS.get_environment("ZEIGEN")!="":
+		for text in g.Sprache.gaps: print("LUECKE ",text.c_escape(),"  =>  ",g.Sprache.gaps[text].c_escape())
 	for f in faults: print("FEHLER ",f)
 	if OS.get_environment("ZEIGEN")=="": assert(faults.is_empty())
 	print("UEBERLAUF OK")

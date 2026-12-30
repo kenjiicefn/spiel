@@ -24,7 +24,7 @@ static func hud(u,shop,x):
 	var y=141.
 	u.draw_style_box(u.style("153931f5",12),Rect2(x,y,338,107+count*29))
 	u.tag(x+16,y+7,191,30,STORES[shop.active_store].to_upper(),u.MINT,16)
-	u.draw_string(u.F,Vector2(x+196,y+30),"Korb  %d / 12"%shop.cart.size(),HORIZONTAL_ALIGNMENT_RIGHT,125,16,Color(u.PAPER))
+	u.draw_string(u.F,Vector2(x+196,y+30),u.tr("Korb  %d / 12"%shop.cart.size()),HORIZONTAL_ALIGNMENT_RIGHT,125,16,Color(u.PAPER))
 	for k in count:
 		var id=keys[k]
 		var row=y+38+29*k

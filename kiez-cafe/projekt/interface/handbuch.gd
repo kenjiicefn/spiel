@@ -55,7 +55,7 @@ func search(text):
 	var result=[]
 	for i in TOPICS.size():
 		var entry=TOPICS[i]
-		var terms=normalize(entry[0]+" "+entry[1]+" "+entry[4])
+		var terms=normalize(entry[0]+" "+entry[1]+" "+entry[4]+" "+tr(entry[0])+" "+tr(entry[1])+" "+tr(entry[4]))
 		var found=true
 		for word in words:
 			if !terms.contains(word): found=false

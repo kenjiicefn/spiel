@@ -102,6 +102,7 @@ func box(x, y, w, h, c, r = 14):
 # Longer words, for instance in another language, get smaller type instead of
 # running into their neighbours.
 static func fitting(font,t,w,h,sz,wrap):
+	t=String(TranslationServer.translate(t))
 	var small=maxi(11,roundi(sz*.72))
 	while sz>small:
 		var need=font.get_multiline_string_size(t,HORIZONTAL_ALIGNMENT_LEFT,w if wrap else -1.,sz)
@@ -461,7 +462,8 @@ func front(name):
 				bar.value = g.options.get_value("game", entry[1], entry[5])
 				bar.value_changed.connect(g.preference.bind(entry[1]))
 				place(bar, 249, 257 + i * 44, 264, 31)
-			btn("Vollbild umschalten", 92, 480, 428, 50, g.fullscreen, dark)
+			btn("Vollbild umschalten", 92, 480, 206, 50, g.fullscreen, dark, 17)
+			language_button(308,480,212,50,dark)
 			btn("Grafik & Leistung" if g.controls.editing else "Tasten & Gamepad",92,547,428,50,g.controls.tab.bind(g),dark)
 			tab("Zurück", 92, 634, 428, 52, "pause" if g.playing else "home", GOLD)
 func shell(name):
@@ -670,7 +672,7 @@ func atlas():
 	txt(nav.TITLES[selected], 954, 262, 282, 37, 23)
 	txt("%d m" % ceili(nav.metres), 1224, 262, 113, 37, 19, GREEN, 2)
 	btn("Route starten", 954, 309, 212, 44, route.bind(selected))
-	btn("Beenden", 1175, 309, 160, 44, route.bind(-1), "e2ebe3")
+	btn("Route beenden", 1175, 309, 160, 44, route.bind(-1), "e2ebe3")
 	btn("Café", 954, 361, 123, 40, choose.bind(13), "e2ebe3", 17)
 	btn("Wareneingang", 1088, 361, 246, 40, choose.bind(12), "e2ebe3", 17)
 	box(936, 428, 420, 297, INK)
@@ -748,7 +750,7 @@ func step(dt):
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
 			elif g.state.shipment>=0 and is_instance_valid(status): status.text = supply()
 func tag(x, y, w, h, t, c, sz = 18):
-	draw_string(F, Vector2(x, y + h * 0.5 + sz * 0.34), t, HORIZONTAL_ALIGNMENT_LEFT, w, sz, Color(c))
+	draw_string(F, Vector2(x, y + h * 0.5 + sz * 0.34), tr(t), HORIZONTAL_ALIGNMENT_LEFT, w, sz, Color(c))
 func _draw():
 	if !g.playing or g.page != "": return
 	if g.build.active:
@@ -1220,6 +1222,11 @@ func backdrop():
 	rect.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	place(rect,0,0,1440,810)
 
+func language_button(x,y,w,h,color):
+	if !g.has_method("set_language"): return
+	# Both names stay readable, whichever language is active.
+	var b=btn("English" if g.Sprache.current()=="de" else "Deutsch",x,y,w,h,g.set_language,color,17)
+	b.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED
 func landing():
 	backdrop()
 	tab("Anleitung & Suche   ·   F2",842,52,284,54,"handbook","20473e")
@@ -1237,8 +1244,9 @@ func landing():
 	btn("Online  ·  Privates Café",65,484,403,50,g.menu.bind("lobby"),"20473e",19,!g.has_method("open_room"))
 	btn("LAN starten",65,546,196,51,g.choose_slot.bind(true),"50473e",18)
 	btn("LAN beitreten",272,546,196,51,g.menu.bind("join"),"50473e",18)
-	btn("Einstellungen",65,621,226,48,g.menu.bind("options"),"e2ebe3",18)
-	btn("Beenden",301,621,167,48,g.quit,"e2ebe3",18)
+	btn("Einstellungen",65,621,150,48,g.menu.bind("options"),"e2ebe3",17)
+	language_button(225,621,144,48,"e2ebe3")
+	btn("Beenden",379,621,89,48,g.quit,"e2ebe3",17)
 	box(66,703,397,1,"d9cdb9",0)
 	txt(str(ProjectSettings.get_setting("application/config/version")).trim_suffix("-test"),66,724,92,42,16,"756455")
 	tab("Admin",163,724,97,42,"admin","50473e")
@@ -1275,7 +1283,7 @@ func build_hud():
 		msg=b.device_reason
 		if msg=="": msg="Platz frei" if b.target_site<0 else "Hier stand das Gerät" if b.target_site==device else "Plätze tauschen"
 	draw_style_box(style("102c26ef",16),Rect2(475,596,490,49))
-	draw_string(F,Vector2(475,627),msg,HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
+	draw_string(F,Vector2(475,627),tr(msg),HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
 	var controls="Z   Zusatzmöbel zurück      /      Tab   Wohnstudio      /      V / B   Ende"
 	if b.held>=0:
 		if id>=10 and id<10000 and b.has_method("finish_name"):
@@ -1284,7 +1292,7 @@ func build_hud():
 		if id==10013 or id<10000 or (b.has_method("packable") and b.packable(id)): controls+="      /      X   Einlagern"
 	if device>=0: controls="Klick   Abstellen      /      X   Einlagern      /      Esc   Abbrechen"
 	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
-	draw_string(F,Vector2(314,696),controls,HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
+	draw_string(F,Vector2(314,696),tr(controls),HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
 	draw_arc(size*.5,6,0,TAU,32,Color(accent),2,true)
 
 const APPS=[
