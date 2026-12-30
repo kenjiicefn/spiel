@@ -47,7 +47,7 @@
    "head_sha": "4b4c91566763cf9ad108c932c385bf536a8cdcd6",
    "display_title": "Steam-Fassung ohne Admin- und Update-Knopf",
    "created_at": "2026-12-30T23:11:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -653,51 +653,7 @@
     "expires_at": "2027-01-29T22:47:54Z",
     "created_at": "2026-12-30T22:48:02Z"
    }
-  },
-  {
-   "id": 52855827884,
-   "run_number": 1376,
-   "head_branch": "team/interface",
-   "head_sha": "93276f90786157986ded504c930adee5b926f7ea",
-   "display_title": "Texte passen sich ihrem Feld an",
-   "created_at": "2026-12-30T22:46:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.971",
-   "combined": true,
-   "file": {
-    "id": 18283014756,
-    "size_in_bytes": 172064169,
-    "expires_at": "2027-01-29T22:47:21Z",
-    "created_at": "2026-12-30T22:47:28Z"
-   }
-  },
-  {
-   "id": 52855827884,
-   "run_number": 1376,
-   "head_branch": "team/interface",
-   "head_sha": "93276f90786157986ded504c930adee5b926f7ea",
-   "display_title": "Texte passen sich ihrem Feld an",
-   "created_at": "2026-12-30T22:46:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.971",
-   "combined": false,
-   "file": {
-    "id": 18284480974,
-    "size_in_bytes": 172063035,
-    "expires_at": "2027-01-29T22:47:07Z",
-    "created_at": "2026-12-30T22:47:16Z"
-   }
   }
  ],
- "at": 1798672283850
+ "at": 1798672297726
 }
