@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 52854323530,
+   "run_number": 1367,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0b4b4b5da537685441132c970d43b51cb47a5d2b",
+   "display_title": "Karte und Trinkgeld getrennt",
+   "created_at": "2026-12-30T22:36:02Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52854318853,
+   "run_number": 1366,
+   "head_branch": "team/spielsystem",
+   "head_sha": "0b4b4b5da537685441132c970d43b51cb47a5d2b",
+   "display_title": "Karte und Trinkgeld getrennt",
+   "created_at": "2026-12-30T22:36:00Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52854308407,
+   "run_number": 1365,
+   "head_branch": "team/interface",
+   "head_sha": "5bad29377ebfc57f797da72beae502c2c5f8bc09",
+   "display_title": "Preisstufen in der Kasse",
+   "created_at": "2026-12-30T22:35:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52854303375,
    "run_number": 1364,
    "head_branch": "team/interface",
    "head_sha": "5bad29377ebfc57f797da72beae502c2c5f8bc09",
    "display_title": "Preisstufen in der Kasse",
    "created_at": "2026-12-30T22:35:54Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +89,7 @@
    "head_sha": "5c4785b235c14450df20c0c8b162aa6eb71f27db",
    "display_title": "Level schneller erreichen, Texte zu den neuen Preisen",
    "created_at": "2026-12-30T22:35:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +103,7 @@
    "head_sha": "5c4785b235c14450df20c0c8b162aa6eb71f27db",
    "display_title": "Level schneller erreichen, Texte zu den neuen Preisen",
    "created_at": "2026-12-30T22:35:50Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +117,7 @@
    "head_sha": "3f73bb6809fdffd18706a86b65c7e07145b1044c",
    "display_title": "Glaubwürdige Grundpreise",
    "created_at": "2026-12-30T22:35:48Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -89,7 +131,7 @@
    "head_sha": "3f73bb6809fdffd18706a86b65c7e07145b1044c",
    "display_title": "Glaubwürdige Grundpreise",
    "created_at": "2026-12-30T22:35:46Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -103,7 +145,7 @@
    "head_sha": "a21cc5db2e6382491172f012fdbe85834ef09c37",
    "display_title": "Neuer Ton: Raumklang, Maschinen, Musik und eine fünfte Schallplatte",
    "created_at": "2026-12-30T22:35:45Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -721,29 +763,7 @@
     "expires_at": "2027-01-29T22:21:54Z",
     "created_at": "2026-12-30T22:22:03Z"
    }
-  },
-  {
-   "id": 52851944922,
-   "run_number": 1337,
-   "head_branch": "team/stadt",
-   "head_sha": "fdf05f23ff984d80215b1259a60a84439ff02ea8",
-   "display_title": "Fernstufen, Baumschatten aus dem Fernmodell und Standorte für Sichtbl…",
-   "created_at": "2026-12-30T22:20:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.932",
-   "combined": true,
-   "file": {
-    "id": 18283275073,
-    "size_in_bytes": 160767140,
-    "expires_at": "2027-01-29T22:21:59Z",
-    "created_at": "2026-12-30T22:22:05Z"
-   }
   }
  ],
- "at": 1798670157108
+ "at": 1798670172295
 }
