@@ -33,12 +33,42 @@
    "head_sha": "6d6d3199d2ce75d193f5a09ce3e5a08af4de516b",
    "display_title": "Leistung: Fernstufen für schwere Modelle (interface)",
    "created_at": "2026-12-30T22:21:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.943",
+   "combined": true,
+   "file": {
+    "id": 18283485347,
+    "size_in_bytes": 165932149,
+    "expires_at": "2027-01-29T22:22:52Z",
+    "created_at": "2026-12-30T22:23:00Z"
+   }
+  },
+  {
+   "id": 52852056259,
+   "run_number": 1348,
+   "head_branch": "team/interface",
+   "head_sha": "6d6d3199d2ce75d193f5a09ce3e5a08af4de516b",
+   "display_title": "Leistung: Fernstufen für schwere Modelle (interface)",
+   "created_at": "2026-12-30T22:21:32Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.943",
+   "combined": false,
+   "file": {
+    "id": 18282572101,
+    "size_in_bytes": 157904505,
+    "expires_at": "2027-01-29T22:22:28Z",
+    "created_at": "2026-12-30T22:22:36Z"
+   }
   },
   {
    "id": 52852051601,
@@ -105,12 +135,20 @@
    "head_sha": "627ad51c453adb5c85f7e2368948278336035abf",
    "display_title": "Fernstufen für schwere Modelle (laden)",
    "created_at": "2026-12-30T22:21:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.940",
+   "combined": true,
+   "file": {
+    "id": 18283265619,
+    "size_in_bytes": 165932158,
+    "expires_at": "2027-01-29T22:22:56Z",
+    "created_at": "2026-12-30T22:23:04Z"
+   }
   },
   {
    "id": 52852005930,
@@ -155,12 +193,42 @@
    "head_sha": "46bd1f163b9af0b6f40d931510168e878c0d207f",
    "display_title": "Leistung: Fernstufen für schwere Modelle (produkte)",
    "created_at": "2026-12-30T22:21:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.937",
+   "combined": true,
+   "file": {
+    "id": 18283100587,
+    "size_in_bytes": 165133832,
+    "expires_at": "2027-01-29T22:22:55Z",
+    "created_at": "2026-12-30T22:23:02Z"
+   }
+  },
+  {
+   "id": 52851984498,
+   "run_number": 1342,
+   "head_branch": "team/produkte",
+   "head_sha": "46bd1f163b9af0b6f40d931510168e878c0d207f",
+   "display_title": "Leistung: Fernstufen für schwere Modelle (produkte)",
+   "created_at": "2026-12-30T22:21:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.937",
+   "combined": false,
+   "file": {
+    "id": 18283086811,
+    "size_in_bytes": 159349453,
+    "expires_at": "2027-01-29T22:22:05Z",
+    "created_at": "2026-12-30T22:22:12Z"
+   }
   },
   {
    "id": 52851981275,
@@ -463,5 +531,5 @@
    "common": true
   }
  ],
- "at": 1798669375215
+ "at": 1798669391476
 }
