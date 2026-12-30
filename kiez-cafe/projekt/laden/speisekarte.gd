@@ -38,7 +38,7 @@ static func label(node,p,size,col,alignment=HORIZONTAL_ALIGNMENT_LEFT):
 	return l
 
 static func fit(l,text,width,size):
-	var length=l.font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,l.font_size).x
+	var length=l.font.get_string_size(String(TranslationServer.translate(text)),HORIZONTAL_ALIGNMENT_LEFT,-1,l.font_size).x
 	l.pixel_size=minf(size/l.font_size,width/maxf(1.,length))
 	l.text=text
 
