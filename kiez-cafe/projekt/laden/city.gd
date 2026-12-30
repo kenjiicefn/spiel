@@ -365,7 +365,7 @@ func arrange(s,guests):
 	kitchen.refresh(s)
 	for bay in service_bays: bay.visible=kitchen.annex.visible
 	oven_base.visible=kitchen.annex.visible
-	appliances.transform=Transform3D(Basis(Vector3.UP,-PI/2),Vector3(-5.06,0,-10.51)) if kitchen.annex.visible else Transform3D.IDENTITY
+	appliances.transform=kitchen.frame(0,kitchen.places[0]) if kitchen.annex.visible else Transform3D.IDENTITY
 	passage.refresh(s)
 	if get_parent().get("shot")==true and !is_same(showroom_layout,s.extra):
 		showroom_layout=s.extra

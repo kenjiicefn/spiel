@@ -15,9 +15,9 @@ func refresh(s):
 	annex.visible=s.level and s.get("rear_kitchen",false)
 	tiles.visible=!annex.visible
 	backsplash.visible=s.machines.has(true)
-	counter.rotation.y=PI if annex.visible else 0.
-	counter.position=Vector3(19.52,0,4.14) if annex.visible else Vector3.ZERO
 	room.position=Vector3(-13.6,0,-10) if annex.visible else Vector3.ZERO
+	for k in 2: places[k]=place(s,k)
+	counter.transform=room.transform.affine_inverse()*frame(1,places[1]) if annex.visible else Transform3D.IDENTITY
 	for slot in ducts.size():
 		var i=[0,1,5][slot]
 		var hood=ducts[slot]
@@ -26,6 +26,57 @@ func refresh(s):
 		hood.position=Vector3(p.x,0,p.y)-room.position
 
 	label_zones(s)
+
+# The oven with the grill and the milk bar are the two built-in blocks of the
+# rear kitchen. They stand with their back to a wall. Placements live in
+# state.fixtures under FIRST_BLOCK plus this index as [centre, quarter turn].
+const FIRST_BLOCK=24
+const TITLE=["Ofen und Grill","Milchbar"]
+const HOMES=[[Vector2(-.76,-7.465),3],[Vector2(-2.53,-5.64),2]]
+# Centre of the models in their own space and half their footprint.
+const MIDDLE=[Vector2(3.045,-4.3),Vector2(8.45,-.22)]
+const HALF=[Vector2(1.24,.65),Vector2(1.91,.29)]
+# Distance of the centre from the four walls: back, left, front, right.
+const WALL=[[-14.2,-8.24,-6.1,-.76],[-14.62,-8.58,-5.64,-.42]]
+# Shelf and pans on the side walls.
+const RACKS=Vector2(-13.8,-10.)
+const DOORWAY=Vector2(-5.95,-4.45)
+var places=HOMES.duplicate(true)
+
+static func place(s,k):
+	return s.get("fixtures",{}).get(FIRST_BLOCK+k,HOMES[k])
+
+static func frame(k,spot):
+	var turn=Basis(Vector3.UP,spot[1]*PI/2.)
+	return Transform3D(turn,Vector3(spot[0].x,0,spot[0].y)-turn*Vector3(MIDDLE[k].x,0,MIDDLE[k].y))
+
+static func span(k,turn):
+	return Vector2(HALF[k].y,HALF[k].x) if posmod(turn,2) else HALF[k]
+
+# The nearest wall decides which way a block faces.
+static func snap(k,raw):
+	var wall=WALL[k]
+	var gaps=[raw.y-wall[0],raw.x-wall[1],wall[2]-raw.y,wall[3]-raw.x]
+	var turn=gaps.find(gaps.min())
+	var spot=raw.snapped(Vector2.ONE*.05)
+	if turn%2: spot.x=wall[turn]
+	else: spot.y=wall[turn]
+	return [spot,turn]
+
+func placement_error(g,k,point,turn,people):
+	if !annex.visible: return "Erst die Hinterküche eröffnen"
+	if absf((point.x if turn%2 else point.y)-WALL[k][turn])>.01: return "Mit dem Rücken an eine Wand stellen"
+	var half=span(k,turn)
+	if point.x-half.x< -8.95 or point.x+half.x> -.05 or point.y-half.y< -14.95 or point.y+half.y> -5.3: return "Mehr Platz zur Ecke lassen"
+	if turn%2 and point.y+half.y>RACKS.x and point.y-half.y<RACKS.y: return "Wandregal im Weg"
+	if turn==2 and point.x+half.x>DOORWAY.x and point.x-half.x<DOORWAY.y: return "Tür freihalten"
+	var gap=(point-places[1-k][0]).abs()-half-span(1-k,places[1-k][1])
+	if gap.x<0. and gap.y<0.: return TITLE[1-k]+" im Weg"
+	if k==0 and (g.state.jobs[2]>0. or g.state.jobs[3]>0.): return "Gerät arbeitet noch"
+	for who in people:
+		var d=(who-point).abs()-half
+		if d.x<.3 and d.y<.3: return "Jemand steht im Weg"
+	return ""
 
 # One hanging sign per row names the work done there and follows the devices.
 const ZONE=["BACKEN","BACKEN","KALTES","TEIG","KALTES","GRILL"]
