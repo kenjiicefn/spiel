@@ -61,8 +61,8 @@
    "head_sha": "2d9182be9611333b8f4435e95c9a5c3f24c66535",
    "display_title": "Merge pull request #326 from kenjiicefn/team/interface",
    "created_at": "2026-12-30T22:48:03Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -717,73 +717,7 @@
     "expires_at": "2027-01-29T22:36:53Z",
     "created_at": "2026-12-30T22:37:02Z"
    }
-  },
-  {
-   "id": 52854282988,
-   "run_number": 1360,
-   "head_branch": "team/produkte",
-   "head_sha": "3f73bb6809fdffd18706a86b65c7e07145b1044c",
-   "display_title": "Glaubwürdige Grundpreise",
-   "created_at": "2026-12-30T22:35:46Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.955",
-   "combined": true,
-   "file": {
-    "id": 18282614296,
-    "size_in_bytes": 172063717,
-    "expires_at": "2027-01-29T22:37:48Z",
-    "created_at": "2026-12-30T22:37:55Z"
-   }
-  },
-  {
-   "id": 52854279378,
-   "run_number": 1359,
-   "head_branch": "team/kern",
-   "head_sha": "a21cc5db2e6382491172f012fdbe85834ef09c37",
-   "display_title": "Neuer Ton: Raumklang, Maschinen, Musik und eine fünfte Schallplatte",
-   "created_at": "2026-12-30T22:35:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.954",
-   "combined": true,
-   "file": {
-    "id": 18283477152,
-    "size_in_bytes": 172063701,
-    "expires_at": "2027-01-29T22:36:46Z",
-    "created_at": "2026-12-30T22:36:53Z"
-   }
-  },
-  {
-   "id": 52854279378,
-   "run_number": 1359,
-   "head_branch": "team/kern",
-   "head_sha": "a21cc5db2e6382491172f012fdbe85834ef09c37",
-   "display_title": "Neuer Ton: Raumklang, Maschinen, Musik und eine fünfte Schallplatte",
-   "created_at": "2026-12-30T22:35:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.954",
-   "combined": false,
-   "file": {
-    "id": 18283467276,
-    "size_in_bytes": 172063364,
-    "expires_at": "2027-01-29T22:37:01Z",
-    "created_at": "2026-12-30T22:37:09Z"
-   }
   }
  ],
- "at": 1798670985450
+ "at": 1798671001040
 }
