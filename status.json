@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52854848524,
+   "run_number": 1371,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "cb0f7e82e095bb360e5d028f9c5630ebca224475",
+   "display_title": "Merge pull request #323 from kenjiicefn/team/interface",
+   "created_at": "2026-12-30T22:39:36Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 52854840453,
+   "run_number": 1370,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b99e181f82a7cd8f3ae288c8ca1a39846aedf03a",
+   "display_title": "Merge pull request #322 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-30T22:39:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52854636175,
    "run_number": 1369,
    "head_branch": "cafe-weiterentwicklung",
@@ -237,12 +265,20 @@
    "head_sha": "5c4785b235c14450df20c0c8b162aa6eb71f27db",
    "display_title": "Level schneller erreichen, Texte zu den neuen Preisen",
    "created_at": "2026-12-30T22:35:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.957",
+   "combined": true,
+   "file": {
+    "id": 18283424143,
+    "size_in_bytes": 172063721,
+    "expires_at": "2027-01-29T22:39:09Z",
+    "created_at": "2026-12-30T22:39:18Z"
+   }
   },
   {
    "id": 52854289278,
@@ -599,73 +635,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52852056259,
-   "run_number": 1348,
-   "head_branch": "team/interface",
-   "head_sha": "6d6d3199d2ce75d193f5a09ce3e5a08af4de516b",
-   "display_title": "Leistung: Fernstufen für schwere Modelle (interface)",
-   "created_at": "2026-12-30T22:21:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.943",
-   "combined": true,
-   "file": {
-    "id": 18283485347,
-    "size_in_bytes": 165932149,
-    "expires_at": "2027-01-29T22:22:52Z",
-    "created_at": "2026-12-30T22:23:00Z"
-   }
-  },
-  {
-   "id": 52852056259,
-   "run_number": 1348,
-   "head_branch": "team/interface",
-   "head_sha": "6d6d3199d2ce75d193f5a09ce3e5a08af4de516b",
-   "display_title": "Leistung: Fernstufen für schwere Modelle (interface)",
-   "created_at": "2026-12-30T22:21:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.943",
-   "combined": false,
-   "file": {
-    "id": 18282572101,
-    "size_in_bytes": 157904505,
-    "expires_at": "2027-01-29T22:22:28Z",
-    "created_at": "2026-12-30T22:22:36Z"
-   }
-  },
-  {
-   "id": 52852051601,
-   "run_number": 1347,
-   "head_branch": "team/interface",
-   "head_sha": "6d6d3199d2ce75d193f5a09ce3e5a08af4de516b",
-   "display_title": "Fernstufen für schwere Modelle (interface)",
-   "created_at": "2026-12-30T22:21:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.942",
-   "combined": true,
-   "file": {
-    "id": 18283470340,
-    "size_in_bytes": 165932148,
-    "expires_at": "2027-01-29T22:24:53Z",
-    "created_at": "2026-12-30T22:25:01Z"
-   }
   }
  ],
- "at": 1798670338037
+ "at": 1798670389262
 }
