@@ -33,12 +33,42 @@
    "head_sha": "005bf0600a6b0823a044785507c957e6f47942d8",
    "display_title": "Speisekarte passt sich der Sprache an",
    "created_at": "2026-12-30T23:00:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.985",
+   "combined": true,
+   "file": {
+    "id": 18284199151,
+    "size_in_bytes": 179991207,
+    "expires_at": "2027-01-29T23:02:06Z",
+    "created_at": "2026-12-30T23:02:14Z"
+   }
+  },
+  {
+   "id": 52857984371,
+   "run_number": 1390,
+   "head_branch": "team/laden",
+   "head_sha": "005bf0600a6b0823a044785507c957e6f47942d8",
+   "display_title": "Speisekarte passt sich der Sprache an",
+   "created_at": "2026-12-30T23:00:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.9.985",
+   "combined": false,
+   "file": {
+    "id": 18284819774,
+    "size_in_bytes": 179875523,
+    "expires_at": "2027-01-29T23:01:44Z",
+    "created_at": "2026-12-30T23:01:52Z"
+   }
   },
   {
    "id": 52857977505,
@@ -113,12 +143,20 @@
    "head_sha": "84df4e5c3e6e9cb051b5a1da77483e9590dc8d57",
    "display_title": "Sprachumschalter im Menü",
    "created_at": "2026-12-30T23:00:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.9.982",
+   "combined": true,
+   "file": {
+    "id": 18285556658,
+    "size_in_bytes": 179991207,
+    "expires_at": "2027-01-29T23:02:08Z",
+    "created_at": "2026-12-30T23:02:17Z"
+   }
   },
   {
    "id": 52857961408,
@@ -621,21 +659,7 @@
     "expires_at": "2027-01-29T22:39:12Z",
     "created_at": "2026-12-30T22:39:18Z"
    }
-  },
-  {
-   "id": 52854527985,
-   "run_number": 1368,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0fc11c224e024f27d931fa89d9dc8e1b30c56657",
-   "display_title": "Merge pull request #320 from kenjiicefn/team/kern",
-   "created_at": "2026-12-30T22:37:26Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798671738095
+ "at": 1798671755357
 }
