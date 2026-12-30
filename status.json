@@ -27,6 +27,90 @@
  ],
  "runs": [
   {
+   "id": 52855837211,
+   "run_number": 1378,
+   "head_branch": "team/kern",
+   "head_sha": "f0dc70ba57df4b9a5fef28133cbbcc271ab19b78",
+   "display_title": "Stoff und Gesichter im Figurenshader",
+   "created_at": "2026-12-30T22:46:10Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52855831641,
+   "run_number": 1377,
+   "head_branch": "team/kern",
+   "head_sha": "f0dc70ba57df4b9a5fef28133cbbcc271ab19b78",
+   "display_title": "Stoff und Gesichter im Figurenshader",
+   "created_at": "2026-12-30T22:46:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52855827884,
+   "run_number": 1376,
+   "head_branch": "team/interface",
+   "head_sha": "93276f90786157986ded504c930adee5b926f7ea",
+   "display_title": "Texte passen sich ihrem Feld an",
+   "created_at": "2026-12-30T22:46:07Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52855823085,
+   "run_number": 1375,
+   "head_branch": "team/interface",
+   "head_sha": "93276f90786157986ded504c930adee5b926f7ea",
+   "display_title": "Texte passen sich ihrem Feld an",
+   "created_at": "2026-12-30T22:46:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52855818119,
+   "run_number": 1374,
+   "head_branch": "team/laden",
+   "head_sha": "cf31a2c2cc2bd47c0e7b0c5609418be6f4fa6de3",
+   "display_title": "Lichterkette und Bestellmonitore verdecken nichts mehr",
+   "created_at": "2026-12-30T22:46:03Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52855814112,
+   "run_number": 1373,
+   "head_branch": "team/laden",
+   "head_sha": "cf31a2c2cc2bd47c0e7b0c5609418be6f4fa6de3",
+   "display_title": "Lichterkette und Bestellmonitore verdecken nichts mehr",
+   "created_at": "2026-12-30T22:46:01Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52854887927,
    "run_number": 1372,
    "head_branch": "cafe-weiterentwicklung",
@@ -667,49 +751,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52853146992,
-   "run_number": 1351,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5906e3b883615e975f61bdacaf16d9496d2bbaba",
-   "display_title": "Merge pull request #316 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-30T22:28:34Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52853138209,
-   "run_number": 1350,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "774e60144c165146df8286bc306e74fe161376c6",
-   "display_title": "Merge pull request #315 from kenjiicefn/team/produkte",
-   "created_at": "2026-12-30T22:28:30Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52853097320,
-   "run_number": 1349,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "04a712aa80a305180abe828fdf4b1d1671b116ed",
-   "display_title": "Merge pull request #314 from kenjiicefn/team/npc",
-   "created_at": "2026-12-30T22:28:13Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798670566421
+ "at": 1798670775115
 }
