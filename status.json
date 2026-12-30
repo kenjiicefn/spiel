@@ -75,8 +75,8 @@
    "head_sha": "fcf9ef67d1e6f3e0d36218b562743af1369981ed",
    "display_title": "Merge pull request #325 from kenjiicefn/team/laden",
    "created_at": "2026-12-30T22:47:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -783,29 +783,7 @@
     "expires_at": "2027-01-29T22:37:01Z",
     "created_at": "2026-12-30T22:37:09Z"
    }
-  },
-  {
-   "id": 52854271393,
-   "run_number": 1358,
-   "head_branch": "team/kern",
-   "head_sha": "a21cc5db2e6382491172f012fdbe85834ef09c37",
-   "display_title": "Neuer Ton: Raumklang, Maschinen, Musik und eine fünfte Schallplatte",
-   "created_at": "2026-12-30T22:35:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.9.953",
-   "combined": true,
-   "file": {
-    "id": 18283628303,
-    "size_in_bytes": 172063691,
-    "expires_at": "2027-01-29T22:36:54Z",
-    "created_at": "2026-12-30T22:37:01Z"
-   }
   }
  ],
- "at": 1798670960539
+ "at": 1798670985450
 }
