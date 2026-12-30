@@ -15,9 +15,19 @@ func run():
 	var inside=0
 	for n in g.city.wing.store.find_children("*","MeshInstance3D",true,false):
 		if n.mesh==null: continue
+		if !Sicht.wares(n,g.city.wing.store): continue
 		assert(n.visibility_range_end>0. and n.visibility_range_end<=Sicht.STORE and n.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
 		inside+=1
 	assert(inside>50)
+	# The long hall is seen from the depot, its end must not open to the sky.
+	var hall=0
+	for n in g.city.wing.store.find_children("*","MeshInstance3D",true,false):
+		if n.mesh==null or Sicht.wares(n,g.city.wing.store): continue
+		var box=n.global_transform*n.get_aabb()
+		if box.size.x<5. or box.size.z<4.: continue
+		assert(n.visibility_range_end>25.)
+		hall+=1
+	assert(hall>=2)
 	# Higher profiles never see less, and a second run changes nothing.
 	var before=all.map(func(n): return n.visibility_range_end)
 	Sicht.apply(g.city,3)
