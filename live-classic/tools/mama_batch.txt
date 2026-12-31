@@ -1,0 +1,11 @@
+[shouting] Max! Dein Zimmer sieht aus wie ein Schlachtfeld!
+
+[dry] Wer bezahlt das Licht? Du?
+
+[shouting] Zeig mir das Konto, Max!
+
+[dry] Das ist doch kein Beruf!
+
+[dry] Wehe, du verschwendest das Geld.
+
+[shouting] Raus! Der Koffer steht schon vor der Tür!

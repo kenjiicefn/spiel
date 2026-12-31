@@ -1,0 +1,89 @@
+'use strict';
+// Max LIVE: Server fuer Overlay (OBS-Browserquelle), TikTok-Live-Anbindung (oder Simulator), Spiellogik und Sprechplaner.
+const path = require('path');
+const fs = require('fs');
+const http = require('http');
+const express = require('express');
+const { WebSocketServer } = require('ws');
+const { Game } = require('./game');
+const { Speech } = require('./speech');
+
+const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+const decisions = JSON.parse(fs.readFileSync(path.join(__dirname, 'decisions.json'), 'utf8'));
+const SIM = process.argv.includes('--sim');
+const log = (...a) => console.log(new Date().toLocaleTimeString('de-DE'), ...a);
+
+const app = express();
+app.use(express.static(path.join(__dirname, 'public')));
+const server = http.createServer(app);
+const wss = new WebSocketServer({ server, path: '/ws' });
+
+function broadcast(msg) {
+  const s = JSON.stringify(msg);
+  for (const c of wss.clients) if (c.readyState === 1) c.send(s);
+}
+
+const VERSION = require('./package.json').version;
+const game = new Game(cfg, decisions);
+const speech = new Speech({ maxQueue: 5, idleEverySec: cfg.idleEverySec }, broadcast);
+
+game.on('state', st => broadcast({ type: 'state', state: st }));
+{ const _snap = game.snapshot.bind(game); game.snapshot = () => Object.assign(_snap(), { ver: VERSION }); }
+game.on('say', ev => speech.enqueue(ev));
+let greeted = false;
+wss.on('connection', ws => {
+  ws.send(JSON.stringify({ type: 'state', state: game.snapshot() }));
+  if (!greeted) { greeted = true; setTimeout(() => speech.enqueue({ category: 'start', priority: 7, mood: 'joy', fixedKeep: true }), 1200); }
+});
+
+const handlers = {
+  chat(user, text) {
+    game.chatCount += 1;
+    const v = game.parseVote(text);
+    game.lastChat = { name: user.name, text: String(text).slice(0, 40), vote: v || null };
+    log('Chat:', user.name + ':', String(text).slice(0, 60), v ? '-> Stimme ' + v : '');
+    if (v) { game.vote(user, v); return; }
+    speech.chat(user, text);
+    broadcast({ type: 'chat', user: user.name, text: String(text).slice(0, 80) });
+  },
+  join: u => game.join(u),
+  follow: u => game.follow(u),
+  share: u => game.share(u),
+  gift: (u, name, diamonds, repeat) => { log('Geschenk', u.name, name, diamonds, 'x' + repeat); game.gift(u, name, diamonds, repeat); },
+  like: (n, total) => game.like(n, total),
+  viewers: n => { game.viewers = n; },
+  seen: type => { game.conn = 'live'; game.ev[type] = (game.ev[type] || 0) + 1; }
+};
+
+// kleine Testsprache fuer manuelle Auslöser: /api/test?type=gift|follow|share|A|B|decision
+app.get('/api/test', (req, res) => {
+  const t = String(req.query.type || '');
+  const u = { id: 'test_' + (req.query.u || 'tester'), name: String(req.query.u || 'Tester') };
+  if (t === 'gift') handlers.gift(u, String(req.query.name || 'Rose'), Number(req.query.d || 1), Number(req.query.n || 1));
+  else if (t === 'follow') handlers.follow(u);
+  else if (t === 'share') handlers.share(u);
+  else if (t === 'A' || t === 'B') game.vote(u, t);
+  else if (t === 'decision') { game.phaseEndsAt = 0; game.tick(Date.now()); }
+  else if (t === 'konto') {   // Kontostand direkt setzen, z. B. /api/test?type=konto&v=1000000
+    const v = Number(req.query.v);
+    if (Number.isFinite(v) && v >= 0) { game.konto = v; if (v > game.record) game.record = v; game.skipGoals(); game.emitState(); log('Kontostand per Link gesetzt:', v); }
+  }
+  res.json({ ok: true });
+});
+
+const startedAt = Date.now();
+app.get('/api/status', (req, res) => {
+  const sn = game.snapshot();
+  res.json({ version: VERSION, laeuftSeit_s: Math.round((Date.now() - startedAt) / 1000), modus: SIM ? 'TEST' : 'LIVE', verbindung: game.conn,
+    ereignisseGesamt: sn.evTotal, ereignisTypen: game.ev, chatNachrichten: game.chatCount, entscheidung: sn.decision ? { nr: sn.decision.no, A: sn.decision.votesA, B: sn.decision.votesB } : null, phase: game.phase });
+});
+
+setInterval(() => { game.tick(); speech.tick(); broadcast({ type: 'state', state: game.snapshot() }); }, 1000);
+
+const port = process.env.PORT || cfg.port;
+server.on('error', e => { if (e.code === 'EADDRINUSE') { console.log('\nFEHLER: Port ' + port + ' ist belegt. Ein altes Max-LIVE-Fenster läuft noch. Alle schwarzen Fenster schließen und neu starten.\n'); process.exit(1); } throw e; });
+server.listen(port, () => {
+  log(`Max LIVE v${VERSION} läuft: Overlay http://localhost:${port}/overlay.html  (OBS: Browserquelle 1080x1920)`);
+  if (SIM) { game.conn = 'sim'; log('SIMULATOR aktiv (gefälschte Zuschauer, kein TikTok)'); require('./sim').startSim(handlers); }
+  else require('./tiktok').connectTikTok(cfg, handlers, (...a) => { log(...a); const m = a.join(' '); if (/verbunden mit/.test(m)) game.conn = 'live'; else if (/getrennt|fehlgeschlagen/.test(m)) game.conn = 'wait'; });
+});

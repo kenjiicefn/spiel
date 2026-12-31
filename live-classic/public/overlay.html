@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Max LIVE Overlay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="stage">
+  <div class="skyline"></div>
+  <div class="lamp"></div>
+
+  <header>
+    <div class="logo"><span class="l1">MAX</span><span class="l2">LIVE</span><i class="dot" id="dot" title=""></i></div>
+    <div class="sub">100 Tage · 1,5 Mio.<br><b id="round">Runde 1</b> · Rekord <b id="record">0 €</b><span id="conn" class="dbg"></span></div>
+  </header>
+
+  <!-- Kassenbon: Spielgeld-Konto -->
+  <section class="bon konto">
+    <div class="bonhead">KASSENBON · SPIELGELD</div>
+    <div class="dash"></div>
+    <div class="bonline"><span>KONTOSTAND</span><span class="eur">EUR</span></div>
+    <div class="big" id="konto">0 €</div>
+    <div class="dash"></div>
+    <div class="bonfoot">Danke für euren Einkauf ♥</div>
+  </section>
+
+  <!-- Rauswurf-Thermometer -->
+  <section class="gauge rauswurf" id="rwcard">
+    <div class="gtitle">RAUSWURF-RISIKO <b id="rw">40 %</b></div>
+    <div class="hazard"><i id="rwbar"></i><s></s></div>
+    <div class="gsub">bei 100 % steht der Koffer draußen</div>
+  </section>
+
+  <!-- Ziel -->
+  <section class="gauge goal">
+    <div class="gtitle">ZIEL: <b id="goalname">Miete bezahlen</b></div>
+    <div class="jar"><i id="goalbar"></i><span id="goalval">0 / 500 €</span></div>
+  </section>
+
+  <section class="banner" id="likes"><div class="fill" id="likebar"></div><span id="liketext">❤ 0 / 1000 Likes</span></section>
+
+  <!-- Abstimmung -->
+  <section class="vote" id="decision">
+    <div class="note q">
+      <div class="qtop"><span id="dno">ENTSCHEIDUNG</span><span class="timer" id="timer"></span></div>
+      <div class="title" id="dtitle">Gleich geht's los …</div>
+    </div>
+    <div class="signs">
+      <div class="opt a" id="optA">
+        <div class="post"></div>
+        <div class="board"><div class="tape"></div>
+          <div class="letter">A</div>
+          <div class="name" id="nameA"></div>
+          <div class="fx" id="fxA"></div>
+          <div class="tally"><span id="cntA" class="cnt">0</span><span class="unit">Stimmen</span></div>
+        </div>
+      </div>
+      <div class="opt b" id="optB">
+        <div class="post"></div>
+        <div class="board"><div class="tape"></div>
+          <div class="letter">B</div>
+          <div class="name" id="nameB"></div>
+          <div class="fx" id="fxB"></div>
+          <div class="tally"><span id="cntB" class="cnt">0</span><span class="unit">Stimmen</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="status" id="status">Schreib A oder B in den Chat!</div>
+  </section>
+
+  <section class="stage">
+    <img id="max" class="max" src="sprites/max_idle_closed.png" alt="Max">
+    <img id="mama" class="mama" src="sprites/mama.png" alt="Mama">
+    <div class="bubble" id="bubble"><div class="who" id="who">MAX</div><div id="said">…</div></div>
+    <div class="voters" id="voters"></div>
+  </section>
+
+  <section class="tin donors"><div class="lbl">FAN-WAND · TOP 3</div><div id="donors"></div></section>
+  <section class="statement feed"><div class="lbl">KONTOAUSZUG</div><div id="feed"></div></section>
+  <footer>Comic-Spiel · Alles Spielgeld · KI-Stimmen</footer>
+  <div id="unlock" class="unlock">Zum Aktivieren des Tons einmal klicken</div>
+</div>
+<script src="overlay.js"></script>
+</body>
+</html>

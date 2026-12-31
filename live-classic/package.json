@@ -1,0 +1,18 @@
+{
+  "name": "max-live",
+  "version": "1.10.6",
+  "description": "Max LIVE Classic: Overlay, Chat, A/B-Abstimmung",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "sim": "node server.js --sim",
+    "test": "node test/game.test.js",
+    "check": "node tools/check.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.22.2"
+  }
+}

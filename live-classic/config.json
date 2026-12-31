@@ -1,0 +1,46 @@
+{
+  "tiktokUsername": "obdachlosodermillion",
+  "port": 3002,
+  "startKonto": 3.47,
+  "startRauswurf": 40,
+  "euroPerDiamond": 100,
+  "followEuro": 5,
+  "shareEuro": 2,
+  "likeEventEvery": 1000,
+  "likeEventBonus": 500,
+  "decision": {
+    "announceSec": 6,
+    "voteSec": 35,
+    "resultSec": 12,
+    "pauseSec": 5
+  },
+  "idleEverySec": [
+    20,
+    34
+  ],
+  "goals": [
+    {
+      "name": "Miete bezahlen",
+      "cost": 500,
+      "rauswurfDelta": -15
+    },
+    {
+      "name": "Neues Mikro",
+      "cost": 1500,
+      "rauswurfDelta": -5
+    },
+    {
+      "name": "Eigenes Studio",
+      "cost": 5000,
+      "rauswurfDelta": -20
+    },
+    {
+      "name": "Multimillionär",
+      "cost": 1500000,
+      "rauswurfDelta": -100
+    }
+  ],
+  "rauswurfHigh": 70,
+  "rauswurfLow": 20,
+  "giftMaxEuro": 5000
+}
