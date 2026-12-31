@@ -33,12 +33,42 @@
    "head_sha": "b0b6b5739306df4fc6f9deb1290499456fac8318",
    "display_title": "Merge pull request #447 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T13:50:23Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.344",
+   "combined": true,
+   "file": {
+    "id": 18334911919,
+    "size_in_bytes": 198365040,
+    "expires_at": "2027-01-30T13:51:34Z",
+    "created_at": "2026-12-31T13:51:41Z"
+   }
+  },
+  {
+   "id": 52976283505,
+   "run_number": 1749,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "b0b6b5739306df4fc6f9deb1290499456fac8318",
+   "display_title": "Merge pull request #447 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T13:50:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.344",
+   "combined": false,
+   "file": {
+    "id": 18334457084,
+    "size_in_bytes": 198364520,
+    "expires_at": "2027-01-30T13:51:26Z",
+    "created_at": "2026-12-31T13:51:35Z"
+   }
   },
   {
    "id": 52976240291,
@@ -47,8 +77,8 @@
    "head_sha": "ca4ea5f30785083be0e0030173a222ec910d097e",
    "display_title": "Merge pull request #446 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T13:50:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -637,73 +667,7 @@
     "expires_at": "2027-01-30T13:18:26Z",
     "created_at": "2026-12-31T13:18:35Z"
    }
-  },
-  {
-   "id": 52971585958,
-   "run_number": 1728,
-   "head_branch": "team/interface",
-   "head_sha": "7b9463547b851539fb8d218a127ab0e9aeabef7f",
-   "display_title": "Stammgäste erzählen ihre Geschichte",
-   "created_at": "2026-12-31T13:17:30Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.323",
-   "combined": true,
-   "file": {
-    "id": 18332353890,
-    "size_in_bytes": 198360018,
-    "expires_at": "2027-01-30T13:18:57Z",
-    "created_at": "2026-12-31T13:19:05Z"
-   }
-  },
-  {
-   "id": 52971583565,
-   "run_number": 1727,
-   "head_branch": "team/kern",
-   "head_sha": "8fbd4c97b8a06cd54f8a8fd560715b4f1d15bb40",
-   "display_title": "Texte und Rechte für Stammgast-Geschichten",
-   "created_at": "2026-12-31T13:17:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.322",
-   "combined": true,
-   "file": {
-    "id": 18332167516,
-    "size_in_bytes": 198360023,
-    "expires_at": "2027-01-30T13:18:59Z",
-    "created_at": "2026-12-31T13:19:09Z"
-   }
-  },
-  {
-   "id": 52971583565,
-   "run_number": 1727,
-   "head_branch": "team/kern",
-   "head_sha": "8fbd4c97b8a06cd54f8a8fd560715b4f1d15bb40",
-   "display_title": "Texte und Rechte für Stammgast-Geschichten",
-   "created_at": "2026-12-31T13:17:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.322",
-   "combined": false,
-   "file": {
-    "id": 18332162444,
-    "size_in_bytes": 198348001,
-    "expires_at": "2027-01-30T13:18:16Z",
-    "created_at": "2026-12-31T13:18:24Z"
-   }
   }
  ],
- "at": 1798725032133
+ "at": 1798725116926
 }
