@@ -58,15 +58,21 @@ static func reach(node,profile,cap=INF):
 	return minf(far,own) if own>0. else far
 
 # Figures walk and furniture gets moved, so a few parts are checked each frame.
-const STEP=30
+# The tree is walked branch by branch. Collecting all of it at once took longer
+# than a whole frame may last. Hidden branches wait until they are shown.
+const STEP=70
 static var queue=[]
 static func watch(g):
 	var profile=index_of(g)
 	if profile==0: return
-	if queue.is_empty(): queue=g.find_children("*","MeshInstance3D",true,false)
-	for i in mini(STEP,queue.size()):
+	if queue.is_empty(): queue.append(g)
+	for i in STEP:
+		if queue.is_empty(): return
 		var node=queue.pop_back()
-		if !is_instance_valid(node) or !node.is_inside_tree() or !node.is_visible_in_tree() or node.mesh==null: continue
+		if !is_instance_valid(node) or !node.is_inside_tree(): continue
+		if node is Node3D and !node.visible: continue
+		if !(node is CanvasItem or node is Viewport): queue.append_array(node.get_children())
+		if !(node is MeshInstance3D) or node.mesh==null or !node.is_visible_in_tree(): continue
 		if node.has_meta("eigener_schatten") or node.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_ON: shade(node,profile,roofed(node))
 
 static func index_of(g): return preload("res://kern/grafik.gd").index(g.options)
