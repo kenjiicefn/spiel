@@ -438,6 +438,7 @@ func needs_help(s):
 
 func action(s, i, actor = 1):
 	if i in [Coffee.ORDER+70,Coffee.ORDER+71]: return Service.batch(self,s,i-Coffee.ORDER-70,4)
+	if i>=M.Stories.ORDER and i<M.Stories.ORDER+24: return M.Stories.action(game.get_ref(),s,i)
 	if i>=M.Concept.ORDER and i<M.Concept.ORDER+40: return M.Concept.action(game.get_ref(),s,i)
 	if i>=Tours.Net.ORDER and i<Tours.Net.ORDER+260: return Tours.Net.action(game.get_ref(),s,i)
 	if i>=Coffee.ORDER and i<Coffee.ORDER+70: return Coffee.action(game.get_ref(),s,i)
