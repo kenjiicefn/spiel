@@ -47,7 +47,7 @@
    "head_sha": "b29bcf7abb12e1985925cf899ef309cec5fdfd61",
    "display_title": "Bilder an der Fensterwand der Kaufhäuser",
    "created_at": "2026-12-31T06:21:59Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -731,5 +731,5 @@
    }
   }
  ],
- "at": 1798698133423
+ "at": 1798698147743
 }
