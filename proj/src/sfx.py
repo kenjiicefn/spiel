@@ -337,8 +337,77 @@ def slide_door(_):
     return out
 
 
+def rain(_):
+    n = int(9 * SR); x = hp_fast(RNG.standard_normal(n), 900); x = lp_fast(x, 5200); g = np.repeat(.8 + .2 * RNG.random(n // 2205 + 1), 2205)[:n]
+    x *= g; k = int(.5 * SR); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k)
+    return x
+
+
+def thunder(_):
+    out = np.zeros(int(3.2 * SR)); place(out, hp_fast(noise(.25, .001, .06), 1200), 0, .8)
+    for t0, g in ((0.03, 1.0), (.35, .7), (.8, .55), (1.3, .3)):
+        place(out, lp_fast(noise(1.6, .03, .5), 210) * 3, t0, g)
+    return np.tanh(out * 1.6)
+
+
+def riser(_):
+    n = int(1.1 * SR); t = np.arange(n) / n; f = 140 * (1100 / 140) ** t; y = np.sin(2 * np.pi * np.cumsum(f) / SR) * .4 + hp_fast(RNG.standard_normal(n), 2500) * .5 * t
+    return y * t ** 2
+
+
+def bassdrop(_):
+    out = np.zeros(int(1.6 * SR)); place(out, glide(150, 34, 1.3, "sine", .001, .5), 0, 1.0); place(out, lp_fast(noise(.2, .001, .05), 3000), 0, .8); place(out, hp_fast(noise(.6, .001, .2), 5000), 0, .22)
+    return np.tanh(out * 1.8)
+
+
+def beat(_):
+    """Hype-Beat, 140 BPM Halftime, 8 s."""
+    out = np.zeros(int(8.2 * SR)); b = 60 / 140
+    for i in range(18):
+        t = i * b
+        if i % 4 in (0, 3) or i % 8 == 5: place(out, glide(140, 42, .35, "sine", .001, .14), t, 1.0)
+        if i % 4 == 2: place(out, hp_fast(noise(.2, .001, .07), 1400), t, .6)
+        for k in range(2): place(out, hp_fast(noise(.04, .0005, .012), 7000), t + k * b / 2, .22)
+        f = (55, 55, 65.4, 49)[(i // 4) % 4]; place(out, lp_fast(tone(f, b * .9, .005, .3, "square"), 240), t, .5)
+        if i % 2 == 0: place(out, tone((440, 523, 392, 349)[(i // 2) % 4], .25, .002, .09, "tri"), t + b / 2, .16)
+    return out
+
+
+def wallknock(_):
+    out = np.zeros(int(1.5 * SR))
+    for i, t in enumerate((0, .22, .72, .94)): place(out, A(glide(320, 190, .08, "sine", .001, .02), lp_fast(noise(.05, .0005, .012), 2400)), t, 1)
+    return out
+
+
+def hollow(_):
+    out = np.zeros(int(1.4 * SR))
+    for t in (0, .24, .48): place(out, A(glide(150, 92, .42, "sine", .001, .13), lp_fast(noise(.05, .0005, .012), 900)), t, 1)
+    return out
+
+
+def crash(_):
+    out = np.zeros(int(1.6 * SR)); place(out, glide(110, 38, .6, "sine", .001, .2), 0, 1); place(out, lp_fast(noise(.5, .001, .12), 2600), 0, 1.3)
+    for i in range(14): place(out, lp_fast(noise(.06, .001, .015), 3200), .08 + RNG.random() * .8, .5 * RNG.random() + .1)
+    return out
+
+
+def bars(_):
+    out = np.zeros(int(1.4 * SR))
+    for r, a in ((1, 1), (1.62, .7), (2.41, .5), (3.9, .3)): place(out, tone(310 * r, 1.2, .001, .3 / r) * a, 0, .4)
+    place(out, lp_fast(noise(.1, .001, .03), 1800), 0, .9)
+    return out
+
+
+def crickets(_):
+    out = np.zeros(int(.9 * SR))
+    for i in range(9): place(out, tone(4300, .03, .003, .012), .05 + i * .045 + (.25 if i > 4 else 0), .6)
+    return out
+
+
 # Schluesselwort -> (funktion, gain)
 LIB = [
+    ("Regen", rain, 0.10), ("Donner", thunder, 0.8), ("Riser", riser, 0.45), ("Bass-Drop", bassdrop, 0.9), ("Beat", beat, 0.42), ("Wandklopfen", wallknock, 0.8),
+    ("Hohlklopfen", hollow, 1.0), ("Wand bricht", crash, 0.9), ("Gittertür", bars, 0.5), ("Grille", crickets, 0.25), ("Münze", lambda _: v_coin(), 0.6), ("Stempel", lambda _: v_impact(), 0.8),
     ("Dunkle Drone", drone, 0.5), ("Knarren, Dielenboden", creak, 0.7), ("Taschenlampe klickt", torch_click, 0.7),
     ("Schritte schleichen", sneak, 0.6), ("Schritte rennen", run_steps, 0.6), ("Klopfen an der Tür", knock, 0.8), ("Balkontür schiebt", slide_door, 0.7),
     ("Sirenen", siren, 0.45), ("Zugriff", zugriff, 0.8), ("Festnahme", festnahme, 0.7),
@@ -615,6 +684,8 @@ def render_events(ep, n):
             x, gg = S(name), GAIN[name]
         else:
             x, gg = synth(name, (e[3] - t) if len(e) > 3 else 2.0)
+            if name in ("Beat", "Regen", "Dunkle Drone") and ep.get("look") == 2:      # Betten enden mit dem Shot
+                m = min(len(x), int((e[3] - t) * SR)); x = x[:m].copy(); k = min(m, int(.12 * SR)); x[-k:] *= np.linspace(1, 0, k)
         i = int(t * SR)
         x = x[:max(0, n - i)]
         buf[i:i + len(x)] += x * gg * g

@@ -2032,6 +2032,56 @@ def tag13(variant="A"):
     }
 
 
+def tag14(variant="A"):
+    """Tag 14 (Comeback, Look 2): Pause, Rueckblick, Regeln, Tresor hinter der Wand, Foto mit Brandt. Zeichnung in look2.py je Shot-ID.
+    Keine Abrechnung (keine Zahlen zu Tag 13), Konto bleibt 179.902,47."""
+    K = {"konto": 179902.47, "rw": 0}
+    S = lambda i, lines, sfx=(), hold=0.0, lead=0.12: {"lead": lead, "id": i, "bg": "dark", "hud": K, "char": None, "lines": lines, "sfx": list(sfx), "hold": hold}
+    shots = [
+        S("a", [L("max", "[whispers] Sechs Wochen war hier Funkstille.", "*SECHS WOCHEN* WAR HIER *FUNKSTILLE.*"),
+                L("max", "[whispers] Und ich weiß jetzt, warum der Einbrecher da war.", "UND ICH WEISS JETZT, WARUM DER *EINBRECHER* DA WAR.")],
+          [(0.0, "Dunkle Drone"), (0.0, "Regen"), (0.05, "Taschenlampe klickt"), ("l1", "Donner"), ("l1+0.6", "Spannungs-Puls, Herzklopfen"), ("l1+1.2", "Riser")], 0.25),
+        S("b", [L("max", "[excited] Wir sind zurück! Tag vierzehn!", "WIR SIND *ZURÜCK!* *TAG 14!*")],
+          [(0.0, "Bass-Drop"), (0.0, "Beat"), ("l0#3", "Bass-Drop")], 0.35),
+        S("c", [L("max", "[fast] Kurz für alle: Hundert Tage, drei Euro siebenundvierzig Startgeld, eine Million.", "KURZ FÜR ALLE: *100 TAGE,* *3,47€* STARTGELD, *EINE MILLION.*"),
+                L("max", "[fast] Harry Prime sitzt im Knast, Mama und ich haben endlich eine Wohnung.", "*HARRY PRIME* SITZT IM *KNAST,* MAMA UND ICH HABEN ENDLICH EINE *WOHNUNG.*"),
+                L("max", "Und dann stand nachts jemand in unserem Wohnzimmer.", "UND DANN STAND NACHTS *JEMAND* IN UNSEREM *WOHNZIMMER.*")],
+          [(0.0, "Beat"), ("l0", "Whoosh"), ("l1", "Whoosh"), ("l1#0", "Gittertür"), ("l2", "Whoosh"), ("l2", "Donner")], 0.1),
+        S("d", [L("max", "[excited] So spielst du mit: Ein Like, ein Euro. Ein Follower, fünf. Teilen, zwei. Ein Aufruf, zwei. Alles Spielgeld!",
+                  "SO SPIELST DU MIT: *1 LIKE,* 1 EURO. *1 FOLLOWER,* 5. *TEILEN,* 2. *1 AUFRUF,* 2. ALLES *SPIELGELD!*")],
+          [(0.0, "Beat"), ("l0#4", "Münze"), ("l0#8", "Münze"), ("l0#11", "Münze"), ("l0#13", "Münze"), ("l0#16", "Stempel")], 0.3),
+        S("e", [L("max", "[nervous] Eure Abstimmung habe ich in der Pause leider verschlafen.", "EURE *ABSTIMMUNG* HABE ICH IN DER PAUSE LEIDER *VERSCHLAFEN.*"),
+                L("max", "Also mache ich es selbst.", "ALSO MACHE ICH ES *SELBST.*")],
+          [(0.0, "Posaunen"), ("l1", "Bass-Drop")], 0.2),
+        S("f", [L("max", "[whispers] Auf dem Zettel stand: Ich weiß, was in der Wohnung ist.", "AUF DEM ZETTEL STAND: *ICH WEISS,* WAS IN DER *WOHNUNG* IST."),
+                L("max", "[whispers] Also klopfe ich jetzt jede Wand ab.", "ALSO *KLOPFE* ICH JETZT *JEDE WAND* AB.")],
+          [(0.0, "Regen"), (0.0, "Dunkle Drone"), ("l0", "Papier"), ("l1+2.6", "Wandklopfen")], 1.6),
+        S("g", [L("max", "[curious] Moment. Die klingt hohl.", "MOMENT. DIE KLINGT *HOHL.*")],
+          [(0.0, "Hohlklopfen"), ("l0+0.2", "Spannungs-Puls, Herzklopfen"), ("l0+1.4", "Riser")], 1.0, lead=0.75),
+        S("h", [L("max", "[shouting] Da ist ein Tresor!", "DA IST EIN *TRESOR!*")],
+          [(0.0, "Wand bricht"), (0.55, "Wand bricht"), (1.1, "Wand bricht"), (1.1, "Bass-Drop")], 0.8, lead=1.2),
+        S("i", [L("mama", "[shouting] Max! Es ist drei Uhr nachts! Was machst du mit meiner Wand?", "MAX! ES IST *3 UHR NACHTS!* WAS MACHST DU MIT MEINER *WAND?*"),
+                L("max", "[nervous] Mama, hinter deiner Wand ist ein Tresor.", "MAMA, HINTER DEINER WAND IST EIN *TRESOR.*"),
+                L("mama", "[firm] Dann mach ihn auf!", "DANN MACH IHN *AUF!*")],
+          [(0.0, "Tür knallt"), (0.0, "Orchester-Hit"), ("l2-0.55", "Grille"), ("l2", "Bass-Drop")], 0.3),
+        S("j", [L("max", "[curious] Da klebt ein Foto dran.", "DA KLEBT EIN *FOTO* DRAN."),
+                L("max", "[whispers] Das ist unsere Haustür. Und der Mann davor...", "DAS IST UNSERE *HAUSTÜR.* UND DER *MANN* DAVOR...")],
+          [(0.0, "Papier"), ("l1", "Dunkle Drone"), ("l1+1.0", "Riser")], 0.1),
+        S("k", [L("max", "[nervous] Wer klopft denn jetzt?", "WER *KLOPFT* DENN JETZT?")], [(0.1, "Hohlklopfen"), (0.1, "Bass-Drop")], 0.1, lead=0.72),
+        S("l", [L("beamter", "Guten Abend, Max.", "GUTEN ABEND, *MAX.*"), L("beamter", "Ich habe noch Licht gesehen.", "ICH HABE NOCH *LICHT* GESEHEN.")],
+          [(0.0, "Knarren, Dielenboden"), (0.0, "Regen"), (0.35, "Donner"), ("l1", "Spannungs-Puls, Herzklopfen")], 0.3, lead=0.55),
+        S("m", [L("max", "[whispers] Der Mann auf dem Foto... ist Brandt.", "DER MANN AUF DEM FOTO... IST *BRANDT.*")],
+          [(0.0, "Spannungs-Puls, Herzklopfen"), ("l0#6", "Bass-Drop"), ("l0#6", "Orchester-Hit")], 0.7),
+        S("n", [L("max", "[excited] Folge fünfzehn! A: Brandt zur Rede stellen. B: Den Tresor heimlich öffnen.", "FOLGE *15!* *A:* BRANDT ZUR *REDE* STELLEN. *B:* DEN TRESOR *HEIMLICH* ÖFFNEN."),
+                L("max", "Schreib A oder B. Und folgt mir, sonst verpasst ihr, was da drin ist!", "SCHREIB *A* ODER *B.* UND *FOLGT* MIR, SONST VERPASST IHR, WAS DA *DRIN* IST!")],
+          [(0.0, "Beat"), ("l0#2", "Bass-Drop"), ("l0#7", "Bass-Drop")], 0.5),
+    ]
+    return {"tag": 14, "look": 2, "title": "Der Tresor hinter der Wand", "variant": variant, "gap": 0.10, "lead": 0.12, "hud0": K, "shots": shots,
+        "caption": "Tag 14: Wir sind zurück! 😱 Hinter Mamas Wand steckt ein Tresor, und auf dem Foto daran ist jemand, den wir kennen... (Comic, Spielgeld, KI-Stimmen). Was macht Max? 👇 A = Brandt zur Rede stellen, B = Tresor heimlich öffnen. 1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €, 1 Aufruf = 2 € Spielgeld.",
+        "tags": "#storytime #comic #deutsch #duentscheidest #millionär #obdachlos #tresor #cliffhanger #fyp",
+        "pinned": "A = Brandt zur Rede stellen  |  B = Tresor heimlich öffnen. Schreib A oder B!  |  Alles Spielgeld"}
+
+
 # ----------------------------------------------------------------- "START HIER" (Tag 0, Variante S)
 def tag0(variant="S"):
     """Einsteiger-Video: Hook, Regeln, Rueckblick Tag 1-7 (Teaser-Niveau, keine Spoiler, keine aktuellen Zahlen), Rollen, Aufruf."""
@@ -2132,7 +2182,7 @@ def tag0(variant="S"):
 
 
 def get(tag, variant="A"):
-    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 11: lambda: tag11(variant), 12: lambda: tag12(variant), 13: lambda: tag13(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
+    return {0: lambda: tag0(variant), 1: lambda: tag1(), 2: lambda: tag2(variant), 3: lambda: tag3(variant), 5: lambda: tag5(variant), 6: lambda: tag6(variant), 7: lambda: tag7(variant), 8: lambda: tag8(variant), 9: lambda: tag9(variant), 10: lambda: tag10(variant), 11: lambda: tag11(variant), 12: lambda: tag12(variant), 13: lambda: tag13(variant), 14: lambda: tag14(variant), 4: lambda: tag4_t2c() if variant == "T2c" else (tag4_t2() if variant == "T2" else tag4(variant))}[tag]()
 
 
 JOBS = [(1, "A"), (2, "A"), (2, "B"), (3, "A"), (3, "B"), (4, "B"), (0, "S")]

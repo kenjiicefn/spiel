@@ -231,6 +231,9 @@ def ease(p):
 
 
 def render_frame(ep, caps, t):
+    if ep.get("look") == 2:
+        import look2
+        return look2.frame(ep, t)
     sh = find_shot(ep, t)
     lt = t - sh["t0"]
     base = get_bg(sh["bg"]).convert("RGBA")

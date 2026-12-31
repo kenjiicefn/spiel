@@ -221,6 +221,9 @@ def energy_wt(audio, s, e, a, cap, skip_first=False):
 
 
 def words_for(tag, spk, path):
+    exact = path[:-4] + "-words.json"          # exakte Wortzeiten von ElevenLabs (tts_ts.py)
+    if os.path.exists(exact):
+        return json.load(open(exact, encoding="utf-8"))
     cache = os.path.join(ROOT, "work", f"t{tag}_{spk}_words.json")
     if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(path):
         return json.load(open(cache, encoding="utf-8"))

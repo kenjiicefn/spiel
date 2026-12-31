@@ -25,7 +25,7 @@ def build(tag, variant="A", overrides=None):
     t = 0.0
     gap, lead = ep.get("gap", GAP), ep.get("lead", LEAD)
     for sh in ep["shots"]:
-        cur = lead
+        cur = sh.get("lead", lead)
         for i, ln in enumerate(sh["lines"]):
             ln["id"] = f"{sh['id']}.{i}"
             if overrides and ln["id"] in overrides:
