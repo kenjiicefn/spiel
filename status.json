@@ -89,8 +89,8 @@
    "head_sha": "14560e5e8422b84b3808c8a911adfcfac5d4cd17",
    "display_title": "Merge pull request #414 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-31T09:36:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -117,8 +117,8 @@
    "head_sha": "6ffe9d8e62853e8c3e9843277f12a30016786d4a",
    "display_title": "Merge pull request #412 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T09:36:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -753,51 +753,7 @@
     "expires_at": "2027-01-30T07:15:09Z",
     "created_at": "2026-12-31T07:15:17Z"
    }
-  },
-  {
-   "id": 52921706633,
-   "run_number": 1628,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3e2dded3d3157c439990369e70e49bc7d870a5f8",
-   "display_title": "Merge pull request #408 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T07:13:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.223",
-   "combined": true,
-   "file": {
-    "id": 18311488077,
-    "size_in_bytes": 185397925,
-    "expires_at": "2027-01-30T07:14:39Z",
-    "created_at": "2026-12-31T07:14:46Z"
-   }
-  },
-  {
-   "id": 52921706633,
-   "run_number": 1628,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3e2dded3d3157c439990369e70e49bc7d870a5f8",
-   "display_title": "Merge pull request #408 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T07:13:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.223",
-   "combined": false,
-   "file": {
-    "id": 18312730207,
-    "size_in_bytes": 185396449,
-    "expires_at": "2027-01-30T07:14:19Z",
-    "created_at": "2026-12-31T07:14:27Z"
-   }
   }
  ],
- "at": 1798709847732
+ "at": 1798709877417
 }
