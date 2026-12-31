@@ -7,6 +7,7 @@ const WALL = Vector2(5.83,-8.5)
 const BOX = Vector2(3.2,-6.0)
 const LIFE = 180.0
 
+const Coffee=preload("res://spielsystem/kaffee.gd")
 const Management=preload("res://spielsystem/management.gd")
 static func init(s):
 	if !s.has("fruit"): s.fruit=[0,0,0]
@@ -39,6 +40,10 @@ static func consume(s,i,count):
 	s.tray_count[i]=mini(s.tray_count[i],s.cups[i].size())
 	if s.cups[i].is_empty(): s.on_tray[i]=false
 
+# Quality of the cup that is served next. Cups from older saves are average.
+static func taste(s,i):
+	return s.cups[i][0][2] if !s.cups[i].is_empty() and s.cups[i][0].size()>2 else 58
+
 static func expire(s,overnight=false):
 	for i in 2:
 		while not s.cups[i].is_empty() and (overnight or s.cups[i][0][0]<=s.time):
@@ -50,24 +55,28 @@ static func complete(s,i):
 	var amount=2 if s.bulk else 1
 	if i<2:
 		s.on_tray[i]=true
-		amount=clampi(s.batch[i],1,3)
+		amount=clampi(s.batch[i],1,4)
 		s.tray_count[i]=amount
 		s.batch[i]=1
-		for j in amount: s.cups[i].append([s.time+LIFE,s.precision[i] and j==0])
+		var plain=Coffee.finished(s,i,false)
+		var best=Coffee.finished(s,i,s.precision[i])
+		for j in amount: s.cups[i].append([s.time+Coffee.warm(s,i),s.precision[i] and j==0,best if j==0 else plain])
 	if i>=8 and s.projects[5]: amount+=2
 	s.stock[i]+=amount
 
 static func batch(b,s,i,count):
-	if i not in [0,1] or count<1 or count>3: return "Ein bis drei Tassen je Brühvorgang"
+	if i not in [0,1] or count<1 or count>Coffee.capacity(s,i): return "Diese Maschine schafft so viele Tassen nicht"
 	if s.jobs[i]>0: return "Maschine belegt"
 	var parts=Management.Recipe.parts(s,i,b.RECIPE[i])
 	for ingredient in parts:
 		if s.pantry[ingredient]<count*parts.count(ingredient): return "Zu wenig "+b.ING[ingredient]
+	if Coffee.lacking(s,i,count): return Coffee.lacking(s,i,count)
 	var result=b.brew(s,i)
 	if s.jobs[i]>0:
 		for ingredient in parts: s.pantry[ingredient]-=count-1
 		Management.balance_stock(s)
 		s.batch[i]=count
+		if count>1: Coffee.brewed(s,i,count-1,s.brew_auto[i])
 	return result
 
 # Record the room as it was when each guest was served.
