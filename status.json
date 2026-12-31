@@ -33,7 +33,7 @@
    "head_sha": "ca8ab7b88291efd4b05995ba978bf9cf367ccf98",
    "display_title": "Merge pull request #437 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T13:05:30Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +47,42 @@
    "head_sha": "b3145d5a0c88bcc9a9063c92aa27434e125d01c2",
    "display_title": "Tests für Gästezahl und Verkauf angepasst",
    "created_at": "2026-12-31T13:04:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.317",
+   "combined": true,
+   "file": {
+    "id": 18330324430,
+    "size_in_bytes": 198336309,
+    "expires_at": "2027-01-30T13:05:37Z",
+    "created_at": "2026-12-31T13:05:47Z"
+   }
+  },
+  {
+   "id": 52969650150,
+   "run_number": 1722,
+   "head_branch": "team/spielsystem",
+   "head_sha": "b3145d5a0c88bcc9a9063c92aa27434e125d01c2",
+   "display_title": "Tests für Gästezahl und Verkauf angepasst",
+   "created_at": "2026-12-31T13:04:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.317",
+   "combined": false,
+   "file": {
+    "id": 18332395952,
+    "size_in_bytes": 198292963,
+    "expires_at": "2027-01-30T13:05:12Z",
+    "created_at": "2026-12-31T13:05:23Z"
+   }
   },
   {
    "id": 52969643687,
@@ -75,12 +105,42 @@
    "head_sha": "2811b9a985f2aa3b60d20ebc8557efdb19e6373e",
    "display_title": "Im Koop zeigen und zurufen, Menüs mit dem Gamepad",
    "created_at": "2026-12-31T13:04:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.315",
+   "combined": true,
+   "file": {
+    "id": 18330918063,
+    "size_in_bytes": 198336269,
+    "expires_at": "2027-01-30T13:05:45Z",
+    "created_at": "2026-12-31T13:05:53Z"
+   }
+  },
+  {
+   "id": 52969634783,
+   "run_number": 1720,
+   "head_branch": "team/interface",
+   "head_sha": "2811b9a985f2aa3b60d20ebc8557efdb19e6373e",
+   "display_title": "Im Koop zeigen und zurufen, Menüs mit dem Gamepad",
+   "created_at": "2026-12-31T13:04:01Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.315",
+   "combined": false,
+   "file": {
+    "id": 18332236719,
+    "size_in_bytes": 198334983,
+    "expires_at": "2027-01-30T13:04:56Z",
+    "created_at": "2026-12-31T13:05:06Z"
+   }
   },
   {
    "id": 52969629115,
@@ -709,51 +769,7 @@
     "expires_at": "2027-01-30T10:48:18Z",
     "created_at": "2026-12-31T10:48:24Z"
    }
-  },
-  {
-   "id": 52950714862,
-   "run_number": 1698,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "26b9d83518adc0d9c138460fa66b540c0a3fc201",
-   "display_title": "Merge pull request #430 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-31T10:47:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.293",
-   "combined": true,
-   "file": {
-    "id": 18323532799,
-    "size_in_bytes": 198288479,
-    "expires_at": "2027-01-30T10:48:23Z",
-    "created_at": "2026-12-31T10:48:31Z"
-   }
-  },
-  {
-   "id": 52950714862,
-   "run_number": 1698,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "26b9d83518adc0d9c138460fa66b540c0a3fc201",
-   "display_title": "Merge pull request #430 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-31T10:47:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.293",
-   "combined": false,
-   "file": {
-    "id": 18323539152,
-    "size_in_bytes": 198269241,
-    "expires_at": "2027-01-30T10:48:02Z",
-    "created_at": "2026-12-31T10:48:10Z"
-   }
   }
  ],
- "at": 1798722335768
+ "at": 1798722361857
 }
