@@ -3,6 +3,7 @@ extends RefCounted
 const Kit=preload("res://stadt/bausatz.gd")
 const LEVEL=4.12
 const TILL=Vector2(325.2,-28.15)
+const ISLAND=Vector2(323.4,-24.8)
 const SHELVES=[20.2,22.72,25.24,27.76]
 
 static func build(shop):
@@ -10,6 +11,9 @@ static func build(shop):
 	shop.add_child(kit)
 	# Separate entrance beside the market. The upper landing joins the rear aisle.
 	kit.put("Feinkost",Vector3.ZERO)
+	# Tasting island between the shelves and the till, clear on every side.
+	kit.put("Probierinsel",Vector3(ISLAND.x-300,LEVEL,ISLAND.y))
+	shop.obstacles.append(Rect2(ISLAND-Vector2(1.54,.79),Vector2(3.08,1.58)))
 	for k in 6: shop.city.window(19.+k*2,5.92,-20.,2.,3.72,.02)
 	for k in 4:
 		var x=SHELVES[k]

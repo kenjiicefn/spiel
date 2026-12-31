@@ -36,5 +36,14 @@ func run():
 			if m.mesh.surface_get_material(i).emission_enabled: glow=true
 	assert(glow)
 	light.free()
+	# The tasting island is solid and leaves a walkable ring around it that
+	# reaches the shelves, the till and the freezer.
+	var city=game.city
+	var mid=preload("res://stadt/feinkost.gd").ISLAND
+	assert(!city.allowed(mid))
+	for a in 48:
+		var d=Vector2.from_angle(a*TAU/48.)
+		assert(city.allowed(mid+Vector2(d.x*1.95,d.y*1.2)),str(a))
+	for x in [320.2,322.72,325.24,327.76,325.2]: assert(city.allowed(Vector2(x,-23.4)) and city.allowed(Vector2(x,-26.6)),str(x))
 	print("FEINKOSTEINGANG OK")
 	quit()

@@ -98,8 +98,8 @@ func build(c):
 	add_child(roast)
 	roast.position=Vector3(21.09,5.51,-29.62)
 	obstacles.append(Rect2(318.99,-29.89,4.2,.84))
-	label("R Ö S T E R E I",Vector3(21.09,6.65,-29.49),.17,0.)
-	for spot in [Vector3(23.1,5.88,-29.57),Vector3(27.47,1.91,-29.48)]:
+	label("RÖSTEREI",Vector3(21.09,6.68,-29.525),.2,0.)
+	for spot in [Vector3(28.36,6.6,-29.57),Vector3(27.47,1.91,-29.48)]:
 		var frame=preload("res://stadt/markt/angebot.scn").instantiate()
 		add_child(frame)
 		frame.position=spot
@@ -156,6 +156,10 @@ func hall(shop):
 	add_child(shell)
 	shell.position=base
 	Kit.single(shell,"Kaufhaus%d"%shop)
+	var back=Kit.single(room,"Rueckwand%d"%shop)
+	back.position=base+Vector3(1,3.65,10.92)
+	back.rotation.y=PI
+	obstacles.append(Rect2(x+300.-2.6,33.2,7.2,.8))
 	for side in [-1,1]:
 		for level in 2:
 			var h=3.65*level

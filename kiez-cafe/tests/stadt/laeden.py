@@ -192,7 +192,7 @@ def depot():
     box(24,3.38,-20,12.1,1.08,.24,"12483e/wood",.02); box(24,3.38,-19.69,8.95,.73,.17,G,.03)
     for y in(3.06,3.70): box(24,y,-19.6,8.7,.018,.014,BRASS,.003)
     box(24,3.93,-19.9,12.3,.09,.5,"12483e/wood",.025); box(24,2.83,-19.9,12.2,.06,.4,"12483e/wood",.02)
-    say("DEPOT  /  MARKT + MÖBEL",24,3.38,-19.6,.36,deep=.03)
+    say("DEPOT  /  MARKT + MÖBEL",24,3.38,-19.6,.36,c="fff0cf/lamp",deep=.03)
     box(24,1.96,-29.89,12,3.93,.19,"16443b/enamel",0)
     for s in(-1,1):
         e=24+s*5.96; box(e,1.98,-25,.14,4,10,"eee4d0/plaster",0)
@@ -263,7 +263,7 @@ def feinkost():
     for y in(4.2,5.1,6.9): box(24,y,-20,12,.06,.1,g,.012)
     box(24,7.34,-19.91,12.1,.77,.24,"193d36/wood",.025); box(24,7.76,-19.86,12.3,.08,.44,"193d36/wood",.025)
     for y in(7.03,7.65): box(24,y,-19.785,11.8,.016,.012,brass,.003)
-    say("DEPOT  /  FEINKOST + BARISTA",24,7.34,-19.785,.33,deep=.03)
+    say("DEPOT  /  FEINKOST + BARISTA",24,7.34,-19.785,.33,c="fff0cf/lamp",deep=.03)
     for j in range(40):
         c=["956a48","916348","9a6c4a","a87953"][j%4]; x=18.14+j*.296; o=(j*37%10)*.9
         cut=[-20.11,-20.11-1.2-o*.35,-20.11-4.6-o*.3,-29.89]
@@ -291,7 +291,7 @@ def feinkost():
         for x in(20,24,28):
             box(x,7.53,z,3.21,.09,.18,g,.012); box(x,7.478,z,3.08,.02,.15,"fff1ce/lamp",.004)
             for d in(-1.2,1.2): rod((x+d,7.57,z),(x+d,7.72,z),.014,brass,5)
-    slats(58,18.47,.193,5.64,-29.74,.13,3.02,.08,oak); box(25.2,6.53,-29.61,4.14,.6,.15,g,.025); say("KASSE  /  BEIDE ETAGEN",25.2,6.53,-29.53,.22)
+    slats(58,18.47,.193,5.64,-29.74,.13,3.02,.08,oak); box(25.2,6.53,-29.61,4.14,.6,.15,g,.025); box(21.09,6.68,-29.61,2.2,.42,.15,g,.02); [box(21.09,6.68+q,-29.533,2.1,.012,.004,brass,.001) for q in(-.175,.175)]; say("KASSE  /  BEIDE ETAGEN",25.2,6.53,-29.53,.22)
     say("AUSGANG",18.125,6.95,-28.83,.24,PI/2)
 def prism_arrow(x,y,z):
     with at(x,y,z): prism([(-.022,-.09),(.022,-.09),(.022,.02),(.07,.02),(0,.1),(-.07,.02),(-.022,.02)],0,.01,"ffedc5/enamel")
@@ -307,6 +307,124 @@ def feinkostregal():
         y=.179+j*.469; box(0,y,-.021,2.2,.06,.7,oak,.01); box(0,y+.01,-.38,2.2,.05,.014,brass,.003); box(0,y+.397,-.282,2.1,.02,.035,"ffefd5/lamp",.003)
     box(0,.06,0,2.24,.12,.7,"3a2a20/wood",.01); box(0,2.193,0,2.3,.49,.8,"T/wood",.03); box(0,2.455,0,2.36,.05,.86,oak,.015)
     for y in(1.99,2.395): box(0,y,-.402,2.1,.012,.008,brass,0)
+    # The back faces the street through the upper windows: a poster in the shelf's colour.
+    C="f3e6cb/enamel"
+    for q in(-1,1): box(q*1.02,1.24,.36,.025,2.1,.012,brass,.003); box(0,1.24+q*1.05,.36,2.065,.025,.012,brass,.003)
+    with at(0,1.4,.355,0,PI/2): lathe(0,0,0,[(0,0),(.72,0),(.72,.006),(0,.006)],C,56); lathe(0,0,0,[(.79,0),(.82,0),(.82,.008),(.79,.008)],brass,56)
+    prism([(-.2,.95),(.2,.95),(.23,1.0),(.23,1.45),(.16,1.56),(-.16,1.56),(-.23,1.45),(-.23,1.0)],.361,.38,"T/enamel"); box(0,1.61,.372,.38,.09,.022,oak,.012); box(0,1.22,.383,.34,.22,.006,C,.003); ball(0,1.22,.388,.07,.07,.004,brass,16,6)
+    for e in(-1,1):
+        for i,(a,l) in enumerate(((.15,.4),(.65,.44),(1.1,.4))):
+            blade((e*.27,1.0+.13*i,.37),0 if e>0 else PI,-a,l,.16,"4c7d52/enamel")
+    box(0,.44,.362,1.5,.02,.008,C,.002); box(0,.36,.362,1.0,.02,.008,C,.002)
+
+def probierinsel():
+    """Tasting island of the delicatessen, floor at y 0, ceiling at 3.58. Both long sides look alike."""
+    g,oak,dark,brass="193d36/enamel","935c39/wood","7b4b2e/wood","dbab62/metal"
+    box(0,.05,0,2.3,.1,.86,INK,.01); box(0,.47,0,2.4,.76,.94,g,.012)
+    for s in(-1,1):
+        for i in range(24): box(-1.15+i*.1,.47,s*.478,.074,.72,.03,shade("a8703f",R.uniform(.93,1.06))+"/wood",.01)
+        for i in range(9): box(s*1.208,.47,-.4+i*.1,.03,.72,.074,shade("a8703f",R.uniform(.93,1.06))+"/wood",.01)
+        box(0,.815,s*.486,2.44,.02,.02,brass,.004)
+        box(0,.62,s*.503,1.06,.2,.02,g,.008); box(0,.62,s*.514,1.02,.165,.003,brass,.001); box(0,.62,s*.5155,1.0,.148,.003,g,.001)
+        say("PROBIEREN",0,.62,s*.517,.1,0 if s>0 else PI)
+    box(0,.875,0,2.6,.06,1.1,"e6dfd0/stone",.014)
+    top=.905
+    # Cheese boards with wedges, cubes and picks.
+    for x,z,a in((-.92,.2,.12),(-.88,-.24,-.1)):
+        with at(x,top,z,a):
+            box(0,.012,0,.5,.024,.3,oak,.01)
+            for j,(c,r) in enumerate((("e8b84f","b5522f"),("f1dfa6","e6d3a0"))):
+                with at(-.13+j*.2,.024,.03,.5*j): prism([(-.075,0),(.075,0),(.075,.075),(-.075,.05)],-.05,.05,c+"/cloth"); box(.079,.037,0,.008,.074,.102,r+"/enamel",.002)
+            for j in range(6):
+                X,Z=-.17+.068*j,-.1+.02*(j%2); box(X,.038,Z,.028,.028,.028,"efc765/cloth",.004); rod((X,.05,Z),(X,.092,Z),.0025,"d9a869/wood",5); ball(X,.095,Z,.0055,.0055,.0055,["b9573f/enamel","2f6f66/enamel"][j%2],6,4)
+    # Bread basket.
+    with at(-.32,top,0,0):
+        lathe(0,0,0,[(0,0),(.15,0),(.19,.05),(.2,.13),(.19,.135),(.178,.06),(.14,.02),(0,.02)],"a9743f/wood",20)
+        for y in(.03,.065,.1): lathe(0,y,0,[(.17+y*.28,0),(.186+y*.24,.008),(.17+y*.28,.016)],"c08a4e/wood",20)
+        for j in range(5):
+            a=j*1.26; X,Z=.085*m.cos(a),.085*m.sin(a)
+            with at(X,.13,Z,a+.8): ball(0,0,0,.085,.05,.055,["cf8a44","b8662a","d89a55"][j%3]+"/cloth",14,8); [tube([(q-.012,.036,-.03),(q,.051,0),(q+.012,.036,.03)],.004,"f1cf96/cloth",5) for q in(-.035,0,.035)]
+    # Two tier stand with tarts.
+    with at(.14,top,0,0):
+        lathe(0,0,0,[(0,0),(.09,0),(.08,.012),(.014,.03),(.014,.42),(0,.43)],brass,18); ball(0,.445,0,.02,.02,.02,brass,10,6)
+        for y,r,n in((.09,.2,9),(.27,.14,6)):
+            lathe(0,y,0,[(0,0),(r-.01,0),(r,.012),(r-.004,.016),(0,.01)],"f3ead8/enamel",28)
+            for j in range(n):
+                a=j*2*PI/n; X,Z=(r-.045)*m.cos(a),(r-.045)*m.sin(a)
+                lathe(X,y+.012,Z,[(0,0),(.026,0),(.035,.026),(.03,.028),(0,.022)],"d59a55/cloth",12); ball(X,y+.04,Z,.022,.012,.022,["a8323a","7a2e52","e0a23c"][j%3]+"/enamel",9,5)
+    # Fruit crates.
+    for x,z,c,hue in((.55,.22,"ed982c",.98),(.55,-.22,"b63727",1.0)):
+        with at(x,top,z,0):
+            box(0,.008,0,.36,.016,.32,oak,.003)
+            for e in(-1,1): box(0,.05,e*.155,.37,.075,.012,oak,.004); box(e*.18,.05,0,.012,.075,.3,oak,.004)
+            for i in range(4):
+                for j in range(3): ball(-.126+.084*i,.058+.004*((i+j)%2),-.095+.095*j,.044,.042,.044,shade(c,R.uniform(.92,1.07))+"/enamel",12,8); rod((-.126+.084*i,.098,-.095+.095*j),(-.12+.084*i,.112,-.095+.095*j),.004,"513729/wood",4)
+    # Jars and a stack of napkins at the end.
+    for j,(x,z) in enumerate(((.92,.3),(1.08,.18),(.94,.06))):
+        with at(x,top,z,0): lathe(0,0,0,[(0,0),(.045,0),(.052,.01),(.052,.1),(.042,.118),(0,.118)],["c9782a","8c2b3a","d9a93c"][j]+"/enamel",16); lathe(0,.114,0,[(0,.022),(.046,.02),(.046,0),(0,0)],brass,16); lathe(0,.03,0,[(.0528,0),(.0528,.05)],"f5ead6/enamel",16)
+    for j in range(9): box(1.0+R.uniform(-.004,.004),.003+top+.006*j,-.27,.17,.005,.17,["f3ead8","2f6f66"][j%2]+"/cloth",.002)
+    # Pendants over the island.
+    for x in(-.8,0,.8):
+        lathe(x,3.545,0,[(0,0),(.05,0),(.05,.03),(0,.03)],brass,16); rod((x,2.32,0),(x,3.55,0),.01,INK,6)
+        lathe(x,2.06,0,[(.19,0),(.196,.004),(.12,.16),(.04,.24),(.03,.28),(0,.29)],g,28); lathe(x,2.06,0,[(.186,.002),(.114,.156),(0,.17)],"f3ead8/enamel",28); lathe(x,2.058,0,[(.19,0),(.2,.004),(.2,.012),(.19,.014)],brass,28); ball(x,2.13,0,.05,.05,.05,"fff1ce/lamp",12,8)
+
+def rueckwand(k):
+    """Upper rear wall of the stores, 6.8 m wide and 3.2 m high from the floor, standing out towards +z."""
+    tone=["194844","934329"][k]; W2="9b623e/wood"; gold="dcb674/metal"; D="182f31/enamel"; C="f3e6cb/enamel"
+    for i in range(46): box(-3.31+i*.147,1.62,.025,.085,3.05,.05,shade("9b623e",R.uniform(.93,1.06))+"/wood",.008)
+    box(0,.07,.03,6.8,.14,.06,"7d4d30/wood",.01); box(0,3.17,.04,6.8,.05,.08,W2,.01)
+    panel(0,2.72,.09,2.9,.46,.07,tone+"/wood",gold); say(["WOHNWERK","BAUHOF"][k],0,2.72,.128,.26,deep=.02)
+    if k==0:
+        for y,(a,b) in((1.05,(-3.0,3.0)),(1.72,(-2.4,3.2))):
+            box((a+b)/2,y,.2,b-a,.045,.32,"b07a49/wood",.01); box((a+b)/2,y,.362,b-a,.03,.006,gold,.002)
+            for q in range(4): x=a+.35+(b-a-.7)*q/3; box(x,y-.09,.19,.03,.15,.24,D,.006)
+        def vase(x,y,c,h=.3):
+            lathe(x,y,.2,[(0,0),(.05,0),(.085,h*.35),(.06,h*.75),(.032,h*.9),(.045,h),(.036,h),(.024,h*.88),(0,h*.85)],c,22)
+            for i in range(7): a=i*.9; tube([(x,y+h*.9,.2),(x+.05*m.cos(a),y+h+.13,.2+.05*m.sin(a)),(x+.13*m.cos(a),y+h+.24+.03*(i%3),.2+.1*m.sin(a))],.004,"6d7a45/enamel",5); ball(x+.13*m.cos(a),y+h+.25+.03*(i%3),.2+.1*m.sin(a),.02,.03,.02,["e0a23c/enamel","f0e2c4/enamel"][i%2],7,5)
+        def books(x,y,n):
+            for i in range(n): h=.2+.035*((i*5)%4); box(x+i*.047,y+h/2,.18,.04,h,.17,["b9573f/enamel","2f6f66/enamel",C,"dcab57/enamel","203a38/enamel"][(i*3)%5],.004)
+        def lamp(x,y,c):
+            lathe(x,y,.2,[(0,0),(.075,0),(.07,.015),(.012,.03),(.012,.22),(0,.23)],gold,18); lathe(x,y+.2,.2,[(.13,0),(.09,.16),(.086,.16),(.126,0)],c+"/cloth",24); ball(x,y+.25,.2,.035,.045,.035,"ffe9bd/lamp",10,6)
+        def bowl(x,y,c): lathe(x,y,.2,[(0,0),(.06,0),(.14,.07),(.15,.1),(.142,.1),(.13,.07),(.05,.014),(0,.012)],c,24)
+        def basket_(x,y):
+            lathe(x,y,.2,[(0,0),(.11,0),(.14,.2),(.13,.2),(.1,.02),(0,.02)],"b98a55/cloth",18)
+            for q in range(5): lathe(x,y+.02+q*.038,.2,[(.113+q*.006,0),(.122+q*.006,.009),(.113+q*.006,.018)],"a87642/cloth",18)
+        l,u=1.073,1.743
+        vase(-2.7,l,"b9573f/enamel"); books(-2.35,l,8); bowl(-1.65,l,"2f6f66/enamel"); lamp(-1.15,l,"efcf9a"); basket_(-.6,l); books(-.2,l,6); vase(.4,l,C,.24); bowl(.85,l,"dcab57/enamel"); lamp(1.35,l,"d98a6a"); books(1.75,l,9); basket_(2.6,l)
+        books(-2.2,u,7); vase(-1.55,u,"2f6f66/enamel",.26); bowl(-1.05,u,C); lamp(-.5,u,"dcab57"); books(-.1,u,5); vase(.5,u,"dcab57/enamel",.22); basket_(1.0,u); books(1.45,u,6); lamp(2.05,u,"efcf9a"); bowl(2.55,u,"b9573f/enamel"); vase(2.95,u,C,.28)
+        # Rolled rugs lean below the shelves.
+        for i,c in enumerate(("b9573f","efcf9a","2f6f66","dcab57","203a38","d98a6a")):
+            x=-2.6+i*.2
+            with at(x,.02,.24,0,-.09): lathe(0,0,0,[(0,0),(.07,0),(.07,.86),(0,.86)],c+"/cloth",16); lathe(0,.4,0,[(.072,0),(.072,.05)],C,16); lathe(0,.861,0,[(0,0),(.05,0),(.05,.004),(0,.004)],shade(c,.75)+"/cloth",16)
+        for x in(1.1,2.2):
+            box(x,.27,.28,.86,.5,.42,"b07a49/wood",.02)
+            for q in(-1,1): box(x+q*.212,.27,.494,.405,.44,.02,[tone,"c8683f"][x>2]+"/enamel",.008); ball(x+q*.04,.3,.512,.012,.012,.012,gold,8,5)
+    else:
+        kinds=[("935c39","wood"),("c69460","wood"),("5a3b2a","wood"),("e6dfd0","stone"),("4b5553","stone"),("tile","2f6f66"),("tile","f0e2c4"),("tile","b9573f"),("brick","a4553b"),("terr","d8cdb8"),("terr","51605c"),("dcb674","metal"),("aebbb9","metal"),("2f6f66","enamel"),("dcab57","enamel"),("203a38","enamel")]
+        for n,(a,b) in enumerate(kinds):
+            x=-2.8+.8*(n%8); y=1.97-.82*(n//8)
+            box(x,y,.075,.7,.7,.05,D,.012)
+            with at(x,y,.1,0):
+                if a=="tile":
+                    for i in range(4):
+                        for j in range(4): box(-.234+.156*i,-.234+.156*j,.012,.148,.148,.024,shade(b,R.uniform(.93,1.06))+"/enamel",.006)
+                elif a=="brick":
+                    for j in range(7):
+                        for x0,x1 in([(-.31,-.105),(-.1,.1),(.105,.31)] if j%2 else [(-.31,-.21),(-.205,-.005),(0,.2),(.205,.31)]): box((x0+x1)/2,-.27+.09*j,.014,x1-x0,.08,.028,shade(b,R.uniform(.88,1.08))+"/stone",.005)
+                elif a=="terr":
+                    box(0,0,.012,.62,.62,.024,b+"/stone",.006)
+                    for i in range(34): box(R.uniform(-.28,.28),R.uniform(-.28,.28),.0245,R.uniform(.02,.05),R.uniform(.015,.035),.002,["b9573f","2f6f66","f3e6cb","dcab57"][i%4]+"/stone",0,0,0,R.uniform(0,3))
+                elif b=="wood":
+                    for i in range(4): box(-.234+.156*i,0,.012,.152,.62,.024,shade(a,R.uniform(.9,1.08))+"/wood",.006)
+                else: box(0,0,.012,.62,.62,.024,a+"/"+b,.01)
+                box(0,-.27,.031,.2,.05,.008,gold,.003)
+        # Timber and worktops stand ready below the samples.
+        box(0,.1,.3,6.3,.06,.5,"7d4d30/wood",.01); box(0,.26,.545,6.3,.05,.025,D,.006)
+        for x in(-3.1,-1.05,1.05,3.1): box(x,.2,.545,.05,.24,.035,D,.006)
+        for i in range(34):
+            x=-2.95+i*.175
+            if 13<=i<=15 or 24<=i<=25: continue
+            h=.5+.07*((i*7)%4); box(x,.13+h/2,.33,.15,h,.05+.03*(i%3),shade(["c69460","935c39","e6dfd0","5a3b2a"][(i//4)%4],R.uniform(.93,1.06))+["/wood","/wood","/stone","/wood"][(i//4)%4],.006,0,-.06)
 
 # ------------------------------------------------------------ department stores, origin at the door
 def relief(k,n):
@@ -411,7 +529,7 @@ def kaufhaus(k):
             for y in(.03,3.08): box(s*1.79,h+y,0,1.4,.06,.12,D,.01)
     for i,h in enumerate((3.32,6.99)):
         box(0,h,-.14,9.38,.66,.46,T,.02); box(0,h+.35,-.17,9.56,.07,.58,T,.025); box(0,h-.31,-.38,9.42,.03,.046,gold,.006); box(0,h+.27,-.375,9.2,.014,.012,gold,0)
-        say([["WOHNWERK  /  MÖBEL","BAUHOF  /  CAFÉBAU"],["LICHT · LOUNGE · EINRICHTUNG","THEKEN · HOLZ · TECHNIK"]][i][k],0,h-.02,-.38,[.34,.25][i],PI,deep=.03)
+        say([["WOHNWERK  /  MÖBEL","BAUHOF  /  CAFÉBAU"],["LICHT · LOUNGE · EINRICHTUNG","THEKEN · HOLZ · TECHNIK"]][i][k],0,h-.02,-.38,[.34,.25][i],PI,c="fff0cf/lamp",deep=.03)
     box(0,4.96,0,2.35,2.77,.142,T,.02); 
     for q in(-1,1): box(q*.55,4.96,-.08,.9,2.4,.02,shade(tone,.8)+"/wood",.01)
     # Gallery floor with a joist front, stair and rails.
@@ -430,7 +548,29 @@ def kaufhaus(k):
     panel(2.84,2.43,10.87,2.44,1.18,.07,D,gold); box(2.84,3.04,10.83,2.5,.05,.12,W2,.012)
     panel(2.95,2.34,1.48,1.59,.37,.08,T,gold); say("KASSE  /  01",2.95,2.34,1.524,.14); 
     for d in(-.62,.62): rod((2.95+d,2.51,1.48),(2.95+d,3.44,1.48),.014,gold,6)
-    if k==1: say("WERKZEUG  /  FARBEN",-.84,3.09,10.9,.16,PI)
+    # Oak wainscot carries on along the rear wall.
+    for i in range(34): box(-4.3+i*.262,.5,10.895,.246,.98,.04,W2,.012)
+    box(0,1.03,10.88,8.9,.05,.1,gold,.01); box(0,.07,10.88,8.9,.14,.06,"7d4d30/wood",.01)
+    title=["SPIEGEL  /  BILDER","WERKZEUG  /  FARBEN"][k]
+    panel(-.84,3.12,10.86,2.5,.3,.06,T,gold); say(title,-.84,3.12,10.826,.15,PI)
+    if k==0:
+        with at(-.84,0,10.92,PI):
+            for x,y,r in((-1.55,2.3,.4),(-.72,1.62,.27),(-.78,2.55,.22)):
+                with at(x,y,0,0,PI/2):
+                    lathe(0,0,0,[(0,0),(r+.035,0),(r+.035,.04),(r,.046),(r-.006,.03),(0,.03)],[gold,W2,gold][int(r*10)%3],48); lathe(0,.03,0,[(0,.002),(r-.004,.002),(r-.004,0),(0,0)],"dbe9ec/metal",48)
+            for n,(x,y,w,h) in enumerate(((.12,2.2,.72,.98),(.98,2.5,.66,.5),(.98,1.84,.66,.56),(1.78,2.2,.6,.9))):
+                F=[W2,D,gold,W2][n]; bg=["efcf9a","f3e6cb","b9cdbb","d99a86"][n]+"/enamel"
+                for q in(-1,1): box(x+q*w/2,y,.025,.04,h+.04,.05,F,.006); box(x,y+q*h/2,.025,w,.04,.05,F,.006)
+                box(x,y,.012,w-.02,h-.02,.02,bg,0)
+                def dot(X,Y,r,c,z=.022):
+                    with at(x+X,y+Y,z,0,PI/2): lathe(0,0,0,[(0,0),(r,0),(r,.005),(0,.005)],c+"/enamel",36)
+                if n==0: dot(0,.14,.2,"b9573f"); [box(x,y-.2-.07*i,.026,.5-.05*i,.028,.006,"203a38/enamel",0) for i in range(3)]
+                elif n==1: dot(-.12,0,.14,"2f6f66"); dot(.1,.04,.1,"dcab57",.027); dot(.16,-.1,.06,"b9573f",.031)
+                elif n==2:
+                    for i in range(5): box(x-.2+.1*i,y-.16+.045*(i*3%5),.026,.07,.16+.09*(i*3%5),.006,["2f6f66","b9573f","203a38","f3e6cb","dcab57"][i]+"/enamel",0)
+                else:
+                    tube([(x,y-.36,.03),(x+.02,y+.0,.03),(x-.01,y+.3,.03)],.007,"203a38/enamel",6)
+                    for i in range(6): blade((x+.004*i,y-.24+.1*i,.03),(.5 if i%2 else PI-.5),0,.2,.08,"2f6f66/enamel")
 def van_ladung():
     D="182f31/enamel"
     for j in(-1,0,1):
@@ -622,7 +762,7 @@ def schneeflocke():
 TITLES=["OBSTHOF","RÖSTEREI","BACKSTUBE"]
 jobs={"Marktladen":marktladen,**{"Markttitel%d"%i:(lambda t=t:markttitel(t)) for i,t in enumerate(TITLES)},"Saftkarton":saftkarton,"Vorratsglas":vorratsglas,"Dose":dose,"Milchflasche":milchflasche,"Teigrollen":teigrollen,
  **{"Endregal%d"%i:(lambda t=t:endregal(t)) for i,t in enumerate(["Obst","Roest","Brot"])},
- "Poller":poller,"Depot":depot,"Feinkost":feinkost,"Feinkostregal":feinkostregal,"Kaufhaus0":lambda:kaufhaus(0),"Kaufhaus1":lambda:kaufhaus(1),
+ "Poller":poller,"Depot":depot,"Feinkost":feinkost,"Feinkostregal":feinkostregal,"Probierinsel":probierinsel,"Rueckwand0":lambda:rueckwand(0),"Rueckwand1":lambda:rueckwand(1),"Kaufhaus0":lambda:kaufhaus(0),"Kaufhaus1":lambda:kaufhaus(1),
  "Vanladung":van_ladung,"Vantuer0":lambda:van_tuer(-1),"Vantuer1":lambda:van_tuer(1),"Vanblinker0":lambda:van_blinker(-1),"Vanblinker1":lambda:van_blinker(1),
  "Businnen":bus_innen,"Busteile":bus_teile,"Busrad":bus_rad,"Busblinker":bus_blinker,"GlasBus":bus_glas,
  "Parkbucht":parkbucht,"Rollstuhlplatz":rollstuhl,"Radstaender":radstaender,"Beetlampe":beetlampe,"Haltestelle":haltestelle,"Wartelicht":wartelicht,"GlasWarte":wartescheibe,"Autoblinker":autoblinker,"Terrassentisch":terrassentisch,
