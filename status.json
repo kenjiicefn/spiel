@@ -27,6 +27,90 @@
  ],
  "runs": [
   {
+   "id": 52893354322,
+   "run_number": 1542,
+   "head_branch": "team/ausbau",
+   "head_sha": "ea29e4363f4d470e06949e8e26ac6b359fb8ffb9",
+   "display_title": "Meldung beim Einlagern nennt den richtigen Weg",
+   "created_at": "2026-12-31T03:22:40Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52893350554,
+   "run_number": 1541,
+   "head_branch": "team/ausbau",
+   "head_sha": "ea29e4363f4d470e06949e8e26ac6b359fb8ffb9",
+   "display_title": "Meldung beim Einlagern nennt den richtigen Weg",
+   "created_at": "2026-12-31T03:22:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52893348408,
+   "run_number": 1540,
+   "head_branch": "team/interface",
+   "head_sha": "4a9d6ed123e461751cdb2afc63b0f5b4e8acbe43",
+   "display_title": "Wegangaben stimmen mit den Büro-Reitern überein",
+   "created_at": "2026-12-31T03:22:37Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52893343727,
+   "run_number": 1539,
+   "head_branch": "team/interface",
+   "head_sha": "4a9d6ed123e461751cdb2afc63b0f5b4e8acbe43",
+   "display_title": "Wegangaben stimmen mit den Büro-Reitern überein",
+   "created_at": "2026-12-31T03:22:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52893341598,
+   "run_number": 1538,
+   "head_branch": "team/kern",
+   "head_sha": "7731b8617f4d39bea56e221acffa305228a37b46",
+   "display_title": "Gamepad kann alles, Hinweise nennen seine Knöpfe",
+   "created_at": "2026-12-31T03:22:34Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52893336838,
+   "run_number": 1537,
+   "head_branch": "team/kern",
+   "head_sha": "7731b8617f4d39bea56e221acffa305228a37b46",
+   "display_title": "Gamepad kann alles, Hinweise nennen seine Knöpfe",
+   "created_at": "2026-12-31T03:22:31Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52892573652,
    "run_number": 1536,
    "head_branch": "cafe-weiterentwicklung",
@@ -675,95 +759,7 @@
     "expires_at": "2027-01-30T02:39:37Z",
     "created_at": "2026-12-31T02:39:44Z"
    }
-  },
-  {
-   "id": 52886691236,
-   "run_number": 1515,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e070fb088937eba571dab59177699568239f6dd0",
-   "display_title": "Merge pull request #371 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-31T02:29:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.110",
-   "combined": true,
-   "file": {
-    "id": 18296499952,
-    "size_in_bytes": 183098656,
-    "expires_at": "2027-01-30T02:31:13Z",
-    "created_at": "2026-12-31T02:31:22Z"
-   }
-  },
-  {
-   "id": 52886691236,
-   "run_number": 1515,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e070fb088937eba571dab59177699568239f6dd0",
-   "display_title": "Merge pull request #371 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-31T02:29:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.110",
-   "combined": false,
-   "file": {
-    "id": 18297217145,
-    "size_in_bytes": 183098228,
-    "expires_at": "2027-01-30T02:30:48Z",
-    "created_at": "2026-12-31T02:30:57Z"
-   }
-  },
-  {
-   "id": 52886464594,
-   "run_number": 1514,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "31574b6d73a544b37830372ef06f3e5e8455b418",
-   "display_title": "Merge pull request #370 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T02:27:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.109",
-   "combined": true,
-   "file": {
-    "id": 18297212505,
-    "size_in_bytes": 183098671,
-    "expires_at": "2027-01-30T02:29:31Z",
-    "created_at": "2026-12-31T02:29:41Z"
-   }
-  },
-  {
-   "id": 52886464594,
-   "run_number": 1514,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "31574b6d73a544b37830372ef06f3e5e8455b418",
-   "display_title": "Merge pull request #370 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T02:27:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.109",
-   "combined": false,
-   "file": {
-    "id": 18296798707,
-    "size_in_bytes": 183098073,
-    "expires_at": "2027-01-30T02:29:00Z",
-    "created_at": "2026-12-31T02:29:06Z"
-   }
   }
  ],
- "at": 1798687093693
+ "at": 1798687364749
 }
