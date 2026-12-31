@@ -14,11 +14,16 @@ void fragment(){
  vec2 q=n.y>.7?p.xz:(n.z>n.x?p.xy:p.zy);
  q.y/=.077;
  q.x=q.x/.25+.5*mod(floor(q.y),2.);
- vec2 edge=(.5-abs(fract(q)-.5))*vec2(.25,.077);
- // Blend to the mean tone before single bricks get smaller than a pixel.
- float near=1.-smoothstep(.012,.05,max(fwidth(q.x)*.25,fwidth(q.y)*.077));
+ vec2 size=vec2(.25,.077);
+ vec2 edge=(.5-abs(fract(q)-.5))*size;
+ // Each direction blends to the mean tone on its own, so that courses stay
+ // visible on walls seen at a flat angle.
+ vec2 px=fwidth(q-vec2(.5*mod(floor(q.y),2.),0.))*size;
+ vec2 clear=1.-smoothstep(vec2(.05,.018),vec2(.17,.06),px);
+ float near=clear.x*clear.y;
  float tone=fract(sin(dot(floor(q),vec2(12.9898,78.233)))*43758.5453);
- float joint=smoothstep(.0075,.004,min(edge.x,edge.y))*near;
+ vec2 line=(1.-smoothstep(vec2(.004),vec2(.0075)+px*.7,edge))*min(vec2(1.),.011/max(px,.0001)+.25)*clear;
+ float joint=max(line.x,line.y);
  vec3 c=painted?texture(motif,UV).rgb:tint;
  c*=mix(1.,painted?.93+.1*tone:.78+.4*tone,near);
  ALBEDO=mix(c,painted?c*.8:vec3(.62,.55,.47),joint*.62)*(.62+.38*smoothstep(0.,.5,p.y));
