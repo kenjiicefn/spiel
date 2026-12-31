@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 52906285000,
+   "run_number": 1588,
+   "head_branch": "team/npc",
+   "head_sha": "560fd98ee6ce36113dee1b60fbe103e204669dd9",
+   "display_title": "Ruckler durch Wegsuche behoben",
+   "created_at": "2026-12-31T05:08:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52906280297,
+   "run_number": 1587,
+   "head_branch": "team/npc",
+   "head_sha": "560fd98ee6ce36113dee1b60fbe103e204669dd9",
+   "display_title": "Ruckler durch Wegsuche behoben",
+   "created_at": "2026-12-31T05:08:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52906275329,
    "run_number": 1586,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "23519d4c9a7274843cd65869a8b4799c594e6e6d",
    "display_title": "Merge pull request #394 from kenjiicefn/team/laden",
    "created_at": "2026-12-31T05:08:16Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -727,5 +755,5 @@
    }
   }
  ],
- "at": 1798693699423
+ "at": 1798693729040
 }
