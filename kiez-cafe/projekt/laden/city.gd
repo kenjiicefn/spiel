@@ -132,6 +132,34 @@ var portable={}
 var oven_base=Node3D.new()
 var appliances=Node3D.new()
 
+# Machines and grinders on the counter: espresso left, latte right. The first
+# two grinders feed the left machine.
+var brewers=[]
+var mills=[]
+var scales=[]
+var line_key="[[0, 0], [0, 0], [1, 1]]"
+# The drum roaster stands in the storage hall, its door towards the aisle.
+const ROASTER=Rect2(.35,-13.2,1.75,1.1)
+var roaster
+func refit_line(s):
+	if s.get("roaster",0) and !is_instance_valid(roaster):
+		roaster=detail.mount(load("res://produkte/bar/Roester.scn"),Vector3(ROASTER.position.x+.45,0,ROASTER.get_center().y))
+		roaster.rotation.y=PI*.5
+	elif !s.get("roaster",0) and is_instance_valid(roaster): roaster.queue_free()
+	if !s.has("brewer"): return
+	var key=str([s.brewer,s.mill,s.dose])
+	if key==line_key: return
+	line_key=key
+	for unit in 2:
+		var x=[-2.7,.15][unit]
+		brewers[unit].queue_free()
+		brewers[unit]=detail.machine(x,g,s.brewer[unit])
+	for k in 3:
+		var unit=int(k==2)
+		mills[k].queue_free()
+		mills[k]=detail.grinder([-3.72,-1.31,1.28][k],g,s.mill[unit])
+		scales[k].text=["16.0 g","18.0 g","20.0 g"][s.dose[unit]]
+
 func build_line():
 	add_child(appliances)
 	appliances.add_child(oven_base)
@@ -139,7 +167,7 @@ func build_line():
 	Fit.put(self,"Arbeitszeile")
 	for part in ["Wandregal0","Wandregal1","Klopfbox"]: Fit.put(self,part)
 	for x in [-2.7, 0.15]:
-		detail.machine(x,g)
+		brewers.append(detail.machine(x,g))
 		Fit.put(self,"Maschinenblende",Vector3(x,0,0))
 		for a in [ - 0.39, 0, 0.39]:
 			detail.group(Vector3(x+a,1.384,-4.2))
@@ -151,8 +179,8 @@ func build_line():
 	signpost("LATTE",0.15,1.94,-4.486,.078)
 	for x in [-3.72, -1.31, 1.28]:
 		Fit.put(self,"Muehlenfuss",Vector3(x,0,0))
-		detail.grinder(x,g)
-		signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84")
+		mills.append(detail.grinder(x,g))
+		scales.append(signpost("18.0 g",x,1.387,-4.111,.024,0,"ffda84"))
 	var model=detail
 	detail=preload("res://produkte/barista.gd").new(appliances)
 	var start=get_child_count()
@@ -179,6 +207,7 @@ func support(p):
 	return INF
 
 func allowed(p,clearance=0.):
+	if is_instance_valid(roaster) and ROASTER.has_point(p): return false
 	if get("retail")!=null and get("retail").is_inside_tree():
 		if !get("retail").clear(p): return false
 		if p.x>300: return true
