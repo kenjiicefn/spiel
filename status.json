@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52940640439,
+   "run_number": 1646,
+   "head_branch": "team/spielsystem",
+   "head_sha": "a98dfcc7a4296e59919c695312f3ce16209e775e",
+   "display_title": "Spielsystem: Modelle gebündelt",
+   "created_at": "2026-12-31T09:34:45Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52940636206,
+   "run_number": 1645,
+   "head_branch": "team/spielsystem",
+   "head_sha": "a98dfcc7a4296e59919c695312f3ce16209e775e",
+   "display_title": "Spielsystem: Modelle gebündelt",
+   "created_at": "2026-12-31T09:34:43Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52940627416,
+   "run_number": 1644,
+   "head_branch": "team/produkte",
+   "head_sha": "0591ee298bdb43bdbf0afeb0fc5b6faf1830963c",
+   "display_title": "Produkte: Modelle gebündelt, leichte Schatten",
+   "created_at": "2026-12-31T09:34:39Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52940623559,
+   "run_number": 1643,
+   "head_branch": "team/produkte",
+   "head_sha": "0591ee298bdb43bdbf0afeb0fc5b6faf1830963c",
+   "display_title": "Produkte: Modelle gebündelt, leichte Schatten",
+   "created_at": "2026-12-31T09:34:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52940590263,
    "run_number": 1642,
    "head_branch": "team/ausbau",
@@ -657,51 +713,7 @@
     "expires_at": "2027-01-30T06:56:38Z",
     "created_at": "2026-12-31T06:56:46Z"
    }
-  },
-  {
-   "id": 52915536910,
-   "run_number": 1619,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "256561a386fc42b9a95d034e83f9eff244d023a7",
-   "display_title": "Merge pull request #405 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-31T06:24:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.214",
-   "combined": true,
-   "file": {
-    "id": 18309259213,
-    "size_in_bytes": 185396987,
-    "expires_at": "2027-01-30T06:25:47Z",
-    "created_at": "2026-12-31T06:25:55Z"
-   }
-  },
-  {
-   "id": 52915536910,
-   "run_number": 1619,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "256561a386fc42b9a95d034e83f9eff244d023a7",
-   "display_title": "Merge pull request #405 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-31T06:24:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.214",
-   "combined": false,
-   "file": {
-    "id": 18309795722,
-    "size_in_bytes": 185396528,
-    "expires_at": "2027-01-30T06:25:34Z",
-    "created_at": "2026-12-31T06:25:43Z"
-   }
   }
  ],
- "at": 1798709672318
+ "at": 1798709689816
 }
