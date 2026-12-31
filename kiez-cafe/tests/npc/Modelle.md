@@ -30,5 +30,5 @@ Gäste fahren sichtbar im Auto mit, steigen zum Gehweg hin aus und nach dem Besu
 
 ## Haare, Kragen und Saum
 - `Haare.blend` hält die acht Grundformen, `haare.py` legt sie in Blender an den Kopf an (Seitenscheitel, Strähnen, höchstens 4900 Dreiecke) und modelliert dazu Augenbrauen und Strähnentextur, `haare_import.gd` setzt sie in alle 19 Figuren.
-- `halsrand_import.gd` schiebt den Pulloverrand unter den Rollkragen, `saum_import.gd` spannt den Rücken glatt und begradigt die Bündchen der kleinen Figuren, `normalen_import.gd` richtet einzelne falsch beleuchtete Punkte.
-- Reihenfolge nach `kleidung_import.gd`: aermel, kragen, halsrand, saum, normalen, haare. Test: `haare.gd`.
+- `halsrand_import.gd` schiebt den Pulloverrand unter den Rollkragen, `saum_import.gd` spannt den Rücken glatt und begradigt die Bündchen der kleinen Figuren, `vorderseite_import.gd` nimmt der Vorderseite die durchgedrückten Muskeln, `normalen_import.gd` richtet einzelne falsch beleuchtete Punkte.
+- Reihenfolge nach `kleidung_import.gd`: aermel, kragen, halsrand, saum, vorderseite, normalen, haare, pony (`pony_import.gd` holt die Innenseite des Ponys hinter die Stirn). Test: `haare.gd`.

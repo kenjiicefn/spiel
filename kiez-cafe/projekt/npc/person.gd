@@ -36,6 +36,11 @@ static func paint_for(tone,strands=false):
 		paints[key]=paint
 	return paints[key]
 
+# Warm lamps push deep skin tones towards orange, so these start calmer.
+static func natural(tone):
+	var deep=1.-smoothstep(.6,.88,tone.v)
+	return Color.from_hsv(tone.h,tone.s*(1.-.2*deep),tone.v*(1.-.03*deep))
+
 var shadow
 
 func build(i,role=-1):
@@ -48,6 +53,7 @@ func build(i,role=-1):
 	fabric.set_shader_parameter("shoulder_height",1.22 if id%2 else 1.33)
 	for key in ["skin","coat","jeans","hair"]:
 		fabric.set_shader_parameter(key,palette[{"skin":0,"coat":1,"jeans":2,"hair":4}[key]])
+	fabric.set_shader_parameter("skin",natural(Color(palette[0])))
 	var outfit=OUTFITS[i%OUTFITS.size()]
 	# Named staff and players keep their own trousers.
 	if role<0 and i>=0:

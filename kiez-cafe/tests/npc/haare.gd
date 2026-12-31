@@ -3,6 +3,7 @@ extends SceneTree
 # and no point of the clothes is lit from a wrong side.
 const Rim=preload("res://../tests/npc/halsrand_import.gd")
 const Light=preload("res://../tests/npc/normalen_import.gd")
+const Fringe=preload("res://../tests/npc/pony_import.gd")
 func _initialize():
 	for id in 19:
 		var scene=load("res://npc/atelier/%d.scn"%id).instantiate()
@@ -21,6 +22,12 @@ func _initialize():
 			if place[0]>1. and place[0]<1.35 and place[2]>.009: out+=1
 		assert(out==0,"%d: %d Punkte vor dem Kragen"%[id,out])
 		assert(Light.wrong(body).is_empty(),"%d: falsches Licht"%id)
+		if id%2:
+			var faces=Fringe.skin(scene)
+			for p in a[Mesh.ARRAY_VERTEX]:
+				if !Fringe.inner(p): continue
+				var z=Fringe.forehead(faces,p.x,p.y)
+				assert(z<0. or p.z>z+.0025 or p.z<z-.004,"%d: Pony sticht durch die Stirn"%id)
 		scene.free()
 	var person=load("res://npc/person.gd").new()
 	assert(person.paint_for(Color.BROWN,true).albedo_texture!=null)
