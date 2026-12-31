@@ -12,7 +12,7 @@ func run():
 	for side in [1,-1]:
 		for i in 6:
 			var offset=.4 if i<5 else -.4
-			g.pos=Vector2(24-side*.54,-27.06+i*.92+offset)
+			g.pos=Vector2(24-side*.54,-27.56+i*.92+offset)
 			var to=Vector2(-side*(1.01-.054*(i%2)),-offset)
 			g.yaw=atan2(-to.x,-to.y)
 			for level in 4:

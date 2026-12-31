@@ -518,27 +518,27 @@ func supermarket():
 		block(edge,-25,.14,10)
 		window(24+side*3.59,1.42,-20,4.76,2.84,.045)
 		block(24+side*3.59,-20,4.76,.08)
-		for col in [2.05,4.9]:
+		for col in [2.05,5.25]:
 			var a=24+side*col
 			for level in 4:
 				var sy=.112+level*.449
 				var costs=preload("res://spielsystem/sortiment.gd").COSTS
-				signpost("%s · %d €"%[["8 Bohnen","6 Milch","10 Teig","8 Käse"][level],costs[level+3]],a,sy,-21.624,.046,0,"233238")
-				for n in 3: batches[level].append(Transform3D(Basis.IDENTITY,Vector3(a+(n-1)*.243,sy+.029,-21.81)))
-			block(a,-21.82,.82,.36)
+				signpost("%s · %d €"%[["8 Bohnen","6 Milch","10 Teig","8 Käse"][level],costs[level+3]],a,sy,-22.124,.046,0,"233238")
+				for n in 3: batches[level].append(Transform3D(Basis.IDENTITY,Vector3(a+(n-1)*.243,sy+.029,-22.31)))
+			block(a,-22.32,.82,.36)
 			var rack=preload("res://stadt/markt/Depotregal.scn").instantiate()
 			add_child(rack)
-			rack.position=Vector3(a,0,-24.76)
-			block(a,-24.76,.78,5.58)
+			rack.position=Vector3(a,0,-25.26)
+			block(a,-25.26,.78,5.58)
 			for j in 4:
 				var y=.112+j*.449
 				for k in 21:
-					var z=-27.32+k*.255
+					var z=-27.82+k*.255
 					for face in [-1,1]:
 						var rot=Basis(Vector3.UP,face*PI/2+.033*sin(k*2.7+j))
 						batches[j].append(Transform3D(rot,Vector3(a+face*.34,y+.028,z)))
 				# Each tag hangs behind the middle of a glass door, not behind its frame.
-				for z in [-26.14,-24.3,-22.46]:
+				for z in [-26.64,-24.8,-22.96]:
 					for face in [-1,1]:
 						signpost("%s · %d €"%[["8 Kaffee","6 Milch","10 Teig","8 Käse"][j],preload("res://spielsystem/sortiment.gd").COSTS[j+3]],a+.465*face,y,z,.039,face*PI/2,"1e3936")
 		lamp(24+side*2.7,3.35,-24.76,2.5,7)

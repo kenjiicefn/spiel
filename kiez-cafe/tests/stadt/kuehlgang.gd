@@ -13,7 +13,7 @@ func run():
 		g.yaw=side*PI/2.
 		g.pitch=-.12
 		for i in 6:
-			g.pos=Vector2(24-side*.91,-27.06+i*.92)
+			g.pos=Vector2(24-side*.91,-27.56+i*.92)
 			assert(g.city.allowed(g.pos))
 			shop.update(.016)
 			assert(shop.cooling.closed())

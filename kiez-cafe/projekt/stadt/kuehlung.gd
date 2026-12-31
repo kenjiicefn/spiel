@@ -2,7 +2,9 @@ extends Node
 const Kit=preload("res://stadt/bausatz.gd")
 
 const WIDTH=.92
-const START=-27.52
+# Shelves stand clear of the window display and the fruit crates, so both side
+# aisles can be entered from either end.
+const START=-28.02
 var panels=[]
 var target=-1
 var game
