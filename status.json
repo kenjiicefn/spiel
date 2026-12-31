@@ -33,7 +33,7 @@
    "head_sha": "07ad03a7c29368b7c3aef439fdde02c0c1c82483",
    "display_title": "Merge pull request #387 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T04:08:18Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +47,42 @@
    "head_sha": "092f8e41ec3a7a76f3baa449f39f3676c7501343",
    "display_title": "Autofahrer mit Gesicht",
    "created_at": "2026-12-31T04:06:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.167",
+   "combined": true,
+   "file": {
+    "id": 18302960514,
+    "size_in_bytes": 185251182,
+    "expires_at": "2027-01-30T04:08:10Z",
+    "created_at": "2026-12-31T04:08:18Z"
+   }
+  },
+  {
+   "id": 52898764713,
+   "run_number": 1572,
+   "head_branch": "team/stadt",
+   "head_sha": "092f8e41ec3a7a76f3baa449f39f3676c7501343",
+   "display_title": "Autofahrer mit Gesicht",
+   "created_at": "2026-12-31T04:06:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.167",
+   "combined": false,
+   "file": {
+    "id": 18302331975,
+    "size_in_bytes": 185250945,
+    "expires_at": "2027-01-30T04:07:42Z",
+    "created_at": "2026-12-31T04:07:50Z"
+   }
   },
   {
    "id": 52898759623,
@@ -83,12 +113,42 @@
    "head_sha": "51622e38c644290448a963afda2412c5015b70b3",
    "display_title": "Terrasse füllt sich bei schlechtem Wetter zuletzt",
    "created_at": "2026-12-31T04:06:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.165",
+   "combined": true,
+   "file": {
+    "id": 18302598577,
+    "size_in_bytes": 185251184,
+    "expires_at": "2027-01-30T04:08:11Z",
+    "created_at": "2026-12-31T04:08:19Z"
+   }
+  },
+  {
+   "id": 52898754508,
+   "run_number": 1570,
+   "head_branch": "team/npc",
+   "head_sha": "51622e38c644290448a963afda2412c5015b70b3",
+   "display_title": "Terrasse füllt sich bei schlechtem Wetter zuletzt",
+   "created_at": "2026-12-31T04:06:37Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.165",
+   "combined": false,
+   "file": {
+    "id": 18303320355,
+    "size_in_bytes": 183742768,
+    "expires_at": "2027-01-30T04:07:55Z",
+    "created_at": "2026-12-31T04:08:03Z"
+   }
   },
   {
    "id": 52898749397,
@@ -785,5 +845,5 @@
    }
   }
  ],
- "at": 1798690102045
+ "at": 1798690116899
 }
