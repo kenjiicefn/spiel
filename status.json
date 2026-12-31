@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52884710006,
+   "run_number": 1507,
+   "head_branch": "team/npc",
+   "head_sha": "1d24d7165b64a91d67b8331cdffef1ec233972e6",
+   "display_title": "Gäste und Personal schauen freundlicher",
+   "created_at": "2026-12-31T02:14:19Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52884704791,
+   "run_number": 1506,
+   "head_branch": "team/npc",
+   "head_sha": "1d24d7165b64a91d67b8331cdffef1ec233972e6",
+   "display_title": "Gäste und Personal schauen freundlicher",
+   "created_at": "2026-12-31T02:14:16Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52884699844,
+   "run_number": 1505,
+   "head_branch": "team/kern",
+   "head_sha": "8090437be45d3f0d1f8c8cf4227eb04d4c187ec0",
+   "display_title": "Freundlichere Gesichter, Test mit Zufallseingaben",
+   "created_at": "2026-12-31T02:14:14Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52884695715,
+   "run_number": 1504,
+   "head_branch": "team/kern",
+   "head_sha": "8090437be45d3f0d1f8c8cf4227eb04d4c187ec0",
+   "display_title": "Freundlichere Gesichter, Test mit Zufallseingaben",
+   "created_at": "2026-12-31T02:14:12Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52882816995,
    "run_number": 1503,
    "head_branch": "cafe-weiterentwicklung",
@@ -683,29 +739,7 @@
     "expires_at": "2027-01-30T01:29:45Z",
     "created_at": "2026-12-31T01:29:53Z"
    }
-  },
-  {
-   "id": 52878838114,
-   "run_number": 1483,
-   "head_branch": "team/ausbau",
-   "head_sha": "667116140b85236c56e3b934e9d9a5aac2e72065",
-   "display_title": "Kellerbad: Ausgang mit Türrahmen und Schild",
-   "created_at": "2026-12-31T01:28:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.78",
-   "combined": true,
-   "file": {
-    "id": 18293899493,
-    "size_in_bytes": 181581912,
-    "expires_at": "2027-01-30T01:29:52Z",
-    "created_at": "2026-12-31T01:30:01Z"
-   }
   }
  ],
- "at": 1798682489997
+ "at": 1798683266318
 }
