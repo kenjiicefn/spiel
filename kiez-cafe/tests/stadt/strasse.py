@@ -548,9 +548,21 @@ def egblock(x,w):
     for s in(-1,1): box(x+s*(w/2-.06),1.6,-1.3,.12,3.2,1.92,"T/plaster",0)
 def hofanbau():
     """Around the storeroom of the café, world coordinates."""
-    for x,y,z,w,h,d in((15.6,6,-1,.8,12,11.98),(13.6,6,4.18,3.2,12,1.62),(13.6,6,-5.51,3.2,12,2.97),(13.6,10.3,-.31,3.2,3.4,7.4)): box(x,y,z,w,h,d,"a78266/brick",0)
+    for x,y,z,w,h,d in((15.6,6,-1.15,.8,12,11.68),(13.6,6,4.03,3.2,12,1.32),(13.6,6,-5.51,3.2,12,2.97),(13.6,10.3,-.31,3.2,3.4,7.4)): box(x,y,z,w,h,d,"a78266/brick",0)
     for j in range(4): box(15.7,2.91+j*3,-1,1.01,.2,11.9,"d8ccb4/stone",.03)
     box(14,12.06,-1,4.3,.2,12.2,"cabeaa/stone",.03)
+    # The narrow front at the crossing: one window on each floor, cut stone at the corners.
+    for j in range(4):
+        w,h,y=(1.5,1.5,1.72) if j==0 else (1.2,1.7,1.5+j*3)
+        front(12,16,j*3,3+j*3,4.99,[(14,y,w,h)],"a78266/brick")
+        fenster(14,y,4.99,[3,0,1,2][j],shutter=j>0,box_flowers=j in(0,2),w=w,h=h)
+        if j: box(14,j*3-.09,5.0,3.98,.2,.12,"d8ccb4/stone",.02)
+    box(14,.2,5.0,3.96,.4,.12,"b9a88e/stone",.02)
+    for e in(-1,1):
+        for i in range(29):
+            w=.44 if i%2 else .3; box(14+e*(1.99-w/2),.6+i*.4,4.996,w,.372,.05,"cebea9/stone",.012)
+    for e in(-1,1):
+        with at(14+e*1.32,11.35,5.0): box(0,0,.012,.05,.5,.02,IRON,.006,roll=.62); box(0,0,.02,.05,.5,.02,IRON,.006,roll=-.62); lathe_z(.05,.03)
 def cafehaus(rows,y0,y1,top):
     with at(3,0,0):
         z=5.975
