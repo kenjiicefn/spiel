@@ -52,16 +52,34 @@ static func shifts(ui):
 		var holiday=hired and s.get("leave_until",[0,0,0,0])[i]>=s.day
 		if holiday: status="Urlaub bis Tag %d"%s.leave_until[i]
 		elif s.get("sick",-1)==i: status="Krank"
-		ui.txt(["Mika · Einkauf","Noa · Barista","Sam · Service","Jule · Reinigung"][i],115,y+8,236,36,19)
-		ui.txt(status,333,y+8,154,36,15,ui.SOFT)
-		if s.has("morale") and hired:
-			ui.txt("Stufe %d · Motivation %d %% · %d Einsätze"%( [s.stars[i],s.morale[i],s.strain[i]] ),115,y+44,360,35,15,ui.SOFT)
-			ui.btn("Maximal" if s.stars[i]>=5 else "Befördern %d €"%(35*s.stars[i]),725,y+17,193,58,g.send.bind(430+i),ui.GREEN,16,blocked or s.stars[i]>=5)
-			ui.btn("Festvertrag" if s.contracts[i] else "Fest · 4 €/Tag",932,y+17,190,58,g.send.bind(438+i),ui.GOLD,16,blocked or s.contracts[i]==1)
-			ui.btn("Kündigen",1136,y+17,187,58,g.send.bind(434+i),"984832",16,blocked or hired!=2)
+		ui.box(103,y+8,76,76,ui.MINT,12)
+		ui.Preview.face(ui,[8,5,10,21][i],103,y+8,76,i!=3,12+i)
+		ui.txt(["Mika · Einkauf","Noa · Barista","Sam · Service","Jule · Reinigung"][i],194,y+5,190,34,19)
+		ui.txt(status,388,y+5,140,34,15,ui.GREEN if status=="Im Dienst" else ui.SOFT)
+		var known=s.has("morale") and hired
+		if known:
+			var mood=int(s.morale[i])
+			var tone="9e372b" if mood<40 else ("c9862f" if mood<70 else ui.GREEN)
+			ui.txt("Motivation",194,y+37,104,26,15,ui.SOFT)
+			ui.box(302,y+47,170,8,"d4ded7",4)
+			ui.box(302,y+47,maxf(8.,1.7*mood),8,tone,4)
+			ui.txt("%d %%"%mood,480,y+37,58,26,15,tone)
+			ui.txt("Stufe %d   ·   %d Einsätze"%[s.stars[i],s.strain[i]],194,y+61,344,26,15,ui.SOFT)
+		# The day as a strip, the working hours stand out.
+		var plan=s.roster[i]
+		var liked=g.biz.M.get_script_constant_map().get("Concept")
+		ui.box(552,y+62,222,14,"d4ded7",7)
+		if hired and !holiday and plan<3: ui.box(552+(111 if plan==2 else 0),y+62,222 if plan==0 else 111,14,ui.GREEN,7)
+		if liked!=null: ui.txt(["","Mag die Frühschicht","Mag die Spätschicht"][liked.SHIFT[i]],552,y+40,222,20,13,ui.GREEN if plan==liked.SHIFT[i] else ui.SOFT)
+		ui.btn(g.biz.M.SHIFTS[plan]+"   ›",552,y+6,222,34,g.send.bind(420+i),ui.GREEN,17,blocked)
+		if known:
+			if s.stars[i]>=5: ui.txt("Höchste Stufe",788,y+26,150,40,16,ui.SOFT,1)
+			else: ui.btn("Befördern %d €"%(35*s.stars[i]),788,y+22,150,48,g.send.bind(430+i),ui.GOLD,16,blocked)
+			if s.contracts[i]: ui.txt("Festvertrag",950,y+26,130,40,16,ui.GREEN,1)
+			else: ui.btn("Fest · 4 €/Tag",950,y+22,130,48,g.send.bind(438+i),ui.INK,15,blocked)
+			ui.btn("Kündigen",1222,y+22,110,48,g.send.bind(434+i),"984832",15,blocked or hired!=2)
 		if s.has("leave_until"):
-			ui.btn("Urlaub · 12 €",490,y+48,220,36,g.send.bind(452+i),ui.INK,15,blocked or holiday or s.money<12)
-		ui.btn(g.biz.M.SHIFTS[s.roster[i]]+"   ›",490,y+7,220,38,g.send.bind(420+i),ui.GREEN,17,blocked)
+			ui.btn("Urlaub · 12 €",1092,y+22,118,48,g.send.bind(452+i),ui.INK,15,blocked or holiday or s.money<12)
 	ui.txt("Urlaub gilt heute und morgen. Je Morgen +35 Motivation. Vor Kündigung im Teammenü pausieren.",100,682,1230,38,16,ui.SOFT)
 
 static func maintenance(ui):
