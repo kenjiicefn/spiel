@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52892351624,
+   "run_number": 1534,
+   "head_branch": "team/kern",
+   "head_sha": "260aaad9f4b8ba4f3049ad57ad2d6da45372c7de",
+   "display_title": "Servierte Ware steht sichtbar vor dem Gast",
+   "created_at": "2026-12-31T03:14:44Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52892236102,
    "run_number": 1533,
    "head_branch": "team/npc",
@@ -47,12 +61,20 @@
    "head_sha": "60ac318794416f0d1f5ac51dbbad1a52b4e0aa69",
    "display_title": "Tablettplätze an einer Stelle festgelegt",
    "created_at": "2026-12-31T03:13:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.127",
+   "combined": true,
+   "file": {
+    "id": 18299622252,
+    "size_in_bytes": 183366358,
+    "expires_at": "2027-01-30T03:14:56Z",
+    "created_at": "2026-12-31T03:15:02Z"
+   }
   },
   {
    "id": 52892225269,
@@ -747,51 +769,7 @@
     "expires_at": "2027-01-30T02:27:38Z",
     "created_at": "2026-12-31T02:27:48Z"
    }
-  },
-  {
-   "id": 52884987532,
-   "run_number": 1509,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "fd7da519019095639f61867f138ba645b9a1bfc1",
-   "display_title": "Merge pull request #369 from kenjiicefn/team/npc",
-   "created_at": "2026-12-31T02:16:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.104",
-   "combined": true,
-   "file": {
-    "id": 18295319919,
-    "size_in_bytes": 182900030,
-    "expires_at": "2027-01-30T02:17:53Z",
-    "created_at": "2026-12-31T02:18:01Z"
-   }
-  },
-  {
-   "id": 52884987532,
-   "run_number": 1509,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "fd7da519019095639f61867f138ba645b9a1bfc1",
-   "display_title": "Merge pull request #369 from kenjiicefn/team/npc",
-   "created_at": "2026-12-31T02:16:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.104",
-   "combined": false,
-   "file": {
-    "id": 18295784793,
-    "size_in_bytes": 182899580,
-    "expires_at": "2027-01-30T02:17:33Z",
-    "created_at": "2026-12-31T02:17:39Z"
-   }
   }
  ],
- "at": 1798686851641
+ "at": 1798686912514
 }
