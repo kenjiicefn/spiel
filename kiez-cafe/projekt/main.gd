@@ -315,6 +315,7 @@ func leave():
 		multiplayer.multiplayer_peer.close()
 		multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	poses.clear()
+	share.reset()
 	host = true
 	menu("home")
 const Seating=preload("res://kern/sitzplaetze.gd")
@@ -483,11 +484,11 @@ func move_player(p: Vector2, a: float, height:float=0.):
 	if host and p.is_finite() and is_finite(a) and is_finite(height):
 		poses[multiplayer.get_remote_sender_id()] = [p, a,clampf(height,0.,5.6 if Ausbau.Stairs.inside(p) else 1.95)]
 # Reliable ENet channel for compressed state, independent of movement.
+var share=preload("res://kern/abgleich.gd").new()
 @rpc("authority","call_remote","reliable",1)
 func snapshot(packet:PackedByteArray,size:int):
-	if size<=0 or size>8388608: return
-	var data=bytes_to_var(packet.decompress(size,FileAccess.COMPRESSION_ZSTD))
-	if data is Dictionary: state=data
+	var data=share.unpack(packet,size)
+	if data!=null: state=data
 
 @rpc("authority","unreliable_ordered")
 func sync(players):
@@ -1130,8 +1131,8 @@ func _process(dt):
 			poses[1] = [pos, yaw,jump_height]
 			sync.rpc(poses)
 			if poses.size()>1:
-				var raw=var_to_bytes(state)
-				snapshot.rpc(raw.compress(FileAccess.COMPRESSION_ZSTD),raw.size())
+				var parcel=share.pack(state,poses.keys())
+				snapshot.rpc(parcel[0],parcel[1])
 		else: move_player.rpc_id(1, pos, yaw,jump_height)
 	var current_seats=Seating.seats(self) if poses.size()>0 and !state.get("sitting",{}).is_empty() else {}
 	for id in remote.keys():
@@ -1493,6 +1494,7 @@ func drop_room():
 	relay=null
 	online=false
 	poses.clear()
+	share.reset()
 	awaiting_welcome=0
 
 func poll_room():
