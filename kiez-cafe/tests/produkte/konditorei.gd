@@ -14,7 +14,13 @@ func run():
 		var bounds=mesh.transform*mesh.get_aabb()
 		assert(absf(bounds.position.y)<.001 and bounds.size.y<.15)
 		assert(bounds.size.x>.14 and bounds.size.x<.25)
-		assert(mesh.mesh.get_surface_count()>=2)
+		var tones={}
+		for k in mesh.mesh.get_surface_count():
+			var painted=mesh.mesh.surface_get_arrays(k)[Mesh.ARRAY_COLOR]
+			if painted:
+				for c in painted: tones[c.to_html(false)]=true
+			else: tones["flaeche%d"%k]=true
+		assert(tones.size()>=2)
 	form.cake(Vector3(0,0,-2),null,0) # Seasonal tray uses variant 0.
 	var pack=form.pouch()
 	assert(pack==form.pouch() and pack.get_surface_count()==1)
