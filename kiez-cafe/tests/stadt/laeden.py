@@ -207,17 +207,17 @@ def depot():
         for i in range(16): box(24+s*(1.34+.29*i),3.37,-19.83,.11,.97,.14,OAK,.012)
         box(24+s*3.55,2.86,-19.78,4.8,.03,.1,LIGHT,.004); box(24+s*3.58,.22,-20,4.73,.44,.17,IRON,.015); box(24+s*3.58,.24,-19.91,4.5,.28,.02,"333c3e/enamel",.008)
         for y in(.47,2.71): box(24+s*3.58,y,-20,4.75,.05,.14,BRASS,.01)
-        for col in(2.05,4.9):
+        for col in(2.05,5.25):
             a=24+s*col; name=("MOLKEREI" if s<0 else "BACKSTUBE") if col<3 else ("KAFFEE" if s<0 else "FEINKOST")
-            box(a,2.32,-22,1.02,.32,.07,G,.02); say(name,a,2.32,-21.962,.115); box(a,2.185,-21.962,.86,.01,.004,BRASS,0)
-            for o in(-.32,.32): rod((a+o,2.47,-22),(a+o,3.9,-22),.012,STEEL,6)
-            box(a,.91,-21.96,.79,1.79,.06,OAK,.01); box(a,1.9,-21.81,.86,.1,.4,G,.02); box(a,.04,-21.82,.84,.08,.36,INK,.01)
-            for q in(-1,1): box(a+q*.415,.95,-21.83,.025,1.86,.3,OAK,.006); box(a+q*.415,.95,-21.675,.03,1.86,.012,BRASS,.003)
+            box(a,2.32,-22.5,1.02,.32,.07,G,.02); say(name,a,2.32,-22.462,.115); box(a,2.185,-22.462,.86,.01,.004,BRASS,0)
+            for o in(-.32,.32): rod((a+o,2.47,-22.5),(a+o,3.9,-22.5),.012,STEEL,6)
+            box(a,.91,-22.46,.79,1.79,.06,OAK,.01); box(a,1.9,-22.31,.86,.1,.4,G,.02); box(a,.04,-22.32,.84,.08,.36,INK,.01)
+            for q in(-1,1): box(a+q*.415,.95,-22.33,.025,1.86,.3,OAK,.006); box(a+q*.415,.95,-22.175,.03,1.86,.012,BRASS,.003)
             for l in range(4):
-                y=.112+l*.449; box(a,y,-21.81,.81,.045,.32,"39444a/enamel",.008); box(a,y+.012,-21.645,.82,.07,.014,BRASS,.003); box(a,y+.41,-21.8,.74,.016,.03,LIGHT,.003); box(a,y,-21.634,.53,.08,.012,"fff3d3/enamel",.004)
+                y=.112+l*.449; box(a,y,-22.31,.81,.045,.32,"39444a/enamel",.008); box(a,y+.012,-22.145,.82,.07,.014,BRASS,.003); box(a,y+.41,-22.3,.74,.016,.03,LIGHT,.003); box(a,y,-22.134,.53,.08,.012,"fff3d3/enamel",.004)
                 for f in(-1,1):
-                    for sec in(0,2,3,4,5): box(a+.445*f,y,-27.067+sec*.765,.014,.052,.164,"fff3d3/enamel",.003); box(a+.4535*f,y,-27.018+sec*.765,.004,.036,.05,"cc6329/enamel",0)
-                    for z in(-26.14,-24.3,-22.46): box(a+.451*f,y,z,.016,.082,.39,"faf0d7/enamel",.004)
+                    for sec in(0,2,3,4,5): box(a+.445*f,y,-27.567+sec*.765,.014,.052,.164,"fff3d3/enamel",.003); box(a+.4535*f,y,-27.518+sec*.765,.004,.036,.05,"cc6329/enamel",0)
+                    for z in(-26.64,-24.8,-22.96): box(a+.451*f,y,z,.016,.082,.39,"faf0d7/enamel",.004)
             lightbar(a,3.74,-24.76,.198,6.53)
         say("FRISCHE" if s<0 else "BACKZUTATEN",24+s*3.47,3.04,-29.79,.21)
         for j in range(3):
@@ -497,6 +497,48 @@ def relief(k,n):
         plant(.82,-.5,.6); bar(-.1,-.3,1.5,.03,W,.0,.06)
     [sofa,tisch,gruen,regal,bilder,leuchten,tueren,theke,kueche,kasse,ecke,geschirr][6*k+n]()
 
+def treppenplakat(k,n):
+    """Large framed print for the wall beside the stairs, 1.9 x 2.2 m, facing +z."""
+    D,W2="182f31/enamel","9b623e/wood"; INKY,RED,GR,YE,CR="203a38","b9573f","2f6f66","dcab57","f3e6cb"
+    bg=[["f3e6cb","2f6f66","e9b89a"],["dcab57","f3e6cb","7f9a9c"]][k][n]+"/enamel"
+    for q in(-1,1): box(q*.95,0,.03,.06,2.26,.06,W2,.012); box(0,q*1.1,.03,1.9,.06,.06,W2,.012)
+    box(0,0,.012,1.86,2.16,.02,bg,0)
+    def b(x,y,w,h,c,z=.028,roll=0,r=.0): box(x,y,z,w,h,.008,c+"/enamel",r,roll=roll)
+    def dot(x,y,r,c,z=.024):
+        with at(x,y,z,0,PI/2): lathe(0,0,0,[(0,0),(r,0),(r,.008),(0,.008)],c+"/enamel",44)
+    if k==0 and n==0:
+        # Lounge chair below a sun.
+        dot(.32,.48,.36,RED); b(-.12,-.18,.86,.2,GR,.036,0,.06); b(-.52,.16,.2,.78,GR,.034,.22,.07); b(.3,-.06,.12,.34,GR,.04,0,.04)
+        for x,t in((-.42,-.2),(.22,.2)): b(x,-.46,.045,.44,INKY,.03,t)
+        b(0,-.72,1.5,.02,INKY)
+    elif k==0 and n==1:
+        # Pendant lamps of three sizes.
+        for x,y,r,c in((-.5,.1,.3,YE),(.12,-.35,.24,CR),(.56,.35,.2,RED)):
+            b(x,(1.06+y+r*.5)/2,.012,1.06-y-r*.5,CR,.026)
+            prism([(x-r,y-r*.4),(x+r,y-r*.4),(x+r*.45,y+r*.55),(x-r*.45,y+r*.55)],.03,.04,c+"/enamel"); dot(x,y-r*.44,r*.34,"fff0c8",.026)
+    elif k==0:
+        # Shelf with books, vase and plant.
+        for y in(-.62,0,.62): b(0,y,1.4,.045,"7d4d30",.034)
+        for i in range(9): h=.26+.05*(i*5%4); b(-.6+.075*i,.025+h/2,.06,h,[GR,RED,CR,INKY,YE][i%5],.034)
+        dot(.4,.2,.15,CR,.03); b(.4,.36,.08,.12,CR,.034)
+        for i in range(5): blade((.1+.02*i,-.36,.036),PI/2+(i-2)*.5,0,.4,.13,GR+"/enamel")
+        b(.14,-.48,.26,.24,RED,.036,0,.03); b(-.42,-.46,.36,.26,INKY,.034,0,.02); b(.35,.78,.5,.26,GR,.034,0,.02); b(-.3,.74,.24,.2,YE,.034,0,.02)
+    elif n==0:
+        # Paint roller leaving a stripe.
+        b(-.2,.28,.62,1.3,RED,.026); b(-.2,-.42,.7,.22,CR,.04,0,.06); b(.2,-.42,.12,.03,INKY,.044); b(.26,-.56,.03,.3,INKY,.044); b(.02,-.7,.5,.03,INKY,.044); b(-.2,-.86,.09,.32,INKY,.046,0,.03)
+    elif n==1:
+        # Tile pattern.
+        for i in range(5):
+            for j in range(6):
+                x,y=-.7+.35*i,-.875+.35*j; c=[GR,YE,RED,INKY][(i*2+j)%4]
+                b(x,y,.33,.33,"e6d5b2",.026)
+                if (i+j)%2: dot(x,y,.13,c,.03)
+                else: b(x,y,.18,.18,c,.034,PI/4)
+    else:
+        # Timber, folding rule and set square.
+        for i in range(6): b(0,-.8+.2*i,1.5,.17,["9b623e","c08a5a","7d4d30"][i%3],.028,0,.01)
+        prism([(-.55,.42),(.6,.42),(-.55,1.0)],.034,.044,YE+"/enamel"); prism([(-.42,.52),(.2,.52),(-.42,.82)],.045,.05,bg)
+        for i in range(4): b(-.45+.3*i,.14+(.08 if i%2 else -.08),.36,.05,CR,.046,(.5 if i%2 else -.5),.01)
 def kaufhaus(k):
     tone=["194844","934329"][k]; T=tone+"/wood"; W2="9b623e/wood"; gold="dcb674/metal"; D="182f31/enamel"
     paint=[["6d978a","dcb79a","93a88a"],["d99a86","7f9a9c","e0c08c"]][k]
@@ -517,6 +559,9 @@ def kaufhaus(k):
             if s<0:
                 for i in range(19): box(-4.45,h+1.55,.47+i*.55,.06,3.13,.07,W2,.012)
                 box(-4.455,h+.08,5.5,.04,.16,10.8,W2,.008)
+                if l:
+                    for r in range(3):
+                        with at(-4.42,h+1.78,2.72+r*2.75,PI/2): treppenplakat(k,r)
             else:
                 for i in range(40): box(4.45,h+.5,.38+i*.262,.04,.98,.246,W2,.012)
                 box(4.43,h+1.03,5.5,.1,.05,10.8,gold,.01); box(4.44,h+.07,5.5,.06,.14,10.8,"7d4d30/wood",.01)

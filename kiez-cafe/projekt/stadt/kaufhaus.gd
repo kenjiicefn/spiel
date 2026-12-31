@@ -599,8 +599,8 @@ func update(dt):
 		var ray=Vector3(dir.x*cos(game.pitch),sin(game.pitch),dir.y*cos(game.pitch))
 		var eye=Vector3(p.x,1.64,p.y)
 		var nearest=2.15
-		for x in [19.1,21.95,26.05,28.9]:
-			var face=AABB(Vector3(x-.44,.065,-27.56),Vector3(.88,1.79,5.94))
+		for x in [18.75,21.95,26.05,29.25]:
+			var face=AABB(Vector3(x-.44,.065,-28.06),Vector3(.88,1.79,5.94))
 			var hit=face.intersects_ray(eye,ray)
 			if hit==null or eye.distance_to(hit)>nearest: continue
 			nearest=eye.distance_to(hit)

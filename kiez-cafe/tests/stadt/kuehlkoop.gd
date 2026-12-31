@@ -29,7 +29,7 @@ func run():
 		if server:
 			if !synced: doors.target=8
 		else:
-			g.move_player.rpc_id(1,Vector2(23.6,-25.23),PI/2.,0.)
+			g.move_player.rpc_id(1,Vector2(23.6,-25.73),PI/2.,0.)
 			if doors.desired[4]==8 and !sent:
 				# This bay is too far from the transmitted position.
 				doors.request.rpc_id(1,11,false)
