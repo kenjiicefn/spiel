@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52882511636,
+   "run_number": 1501,
+   "head_branch": "team/laden",
+   "head_sha": "6b2f8096e2a5c9b340ebf030f5d8fb51ef547e83",
+   "display_title": "Preise in der Vitrine und Menüsymbole lesbar",
+   "created_at": "2026-12-31T01:57:09Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52882508227,
+   "run_number": 1500,
+   "head_branch": "team/laden",
+   "head_sha": "6b2f8096e2a5c9b340ebf030f5d8fb51ef547e83",
+   "display_title": "Preise in der Vitrine und Menüsymbole lesbar",
+   "created_at": "2026-12-31T01:57:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52882505453,
+   "run_number": 1499,
+   "head_branch": "team/stadt",
+   "head_sha": "3caa434d2a2673fe2e24ef2f9d6ee052210e940e",
+   "display_title": "Markthallen mit Namen, Preisschilder im Kühlregal lesbar",
+   "created_at": "2026-12-31T01:57:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52882500811,
+   "run_number": 1498,
+   "head_branch": "team/stadt",
+   "head_sha": "3caa434d2a2673fe2e24ef2f9d6ee052210e940e",
+   "display_title": "Markthallen mit Namen, Preisschilder im Kühlregal lesbar",
+   "created_at": "2026-12-31T01:57:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52881756075,
    "run_number": 1497,
    "head_branch": "cafe-weiterentwicklung",
@@ -601,73 +657,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52877742503,
-   "run_number": 1478,
-   "head_branch": "team/interface",
-   "head_sha": "486d5cd493c9b39f93d84da79104da67e7bc00ee",
-   "display_title": "Einzahl und Mehrzahl in Menüs",
-   "created_at": "2026-12-31T01:20:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.73",
-   "combined": true,
-   "file": {
-    "id": 18292744433,
-    "size_in_bytes": 181562982,
-    "expires_at": "2027-01-30T01:21:31Z",
-    "created_at": "2026-12-31T01:21:40Z"
-   }
-  },
-  {
-   "id": 52877742503,
-   "run_number": 1478,
-   "head_branch": "team/interface",
-   "head_sha": "486d5cd493c9b39f93d84da79104da67e7bc00ee",
-   "display_title": "Einzahl und Mehrzahl in Menüs",
-   "created_at": "2026-12-31T01:20:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.73",
-   "combined": false,
-   "file": {
-    "id": 18293738138,
-    "size_in_bytes": 181471903,
-    "expires_at": "2027-01-30T01:21:05Z",
-    "created_at": "2026-12-31T01:21:13Z"
-   }
-  },
-  {
-   "id": 52877737830,
-   "run_number": 1477,
-   "head_branch": "team/interface",
-   "head_sha": "486d5cd493c9b39f93d84da79104da67e7bc00ee",
-   "display_title": "Einzahl und Mehrzahl in Menüs",
-   "created_at": "2026-12-31T01:20:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.72",
-   "combined": true,
-   "file": {
-    "id": 18293763127,
-    "size_in_bytes": 181562980,
-    "expires_at": "2027-01-30T01:21:21Z",
-    "created_at": "2026-12-31T01:21:28Z"
-   }
   }
  ],
- "at": 1798681982602
+ "at": 1798682256938
 }
