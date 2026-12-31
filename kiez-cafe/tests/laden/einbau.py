@@ -313,8 +313,8 @@ def waschraum():
     with at(L+.076,0,z,PI/2):
         for i in range(39):
             for j in range(8): tile((i-19)*.1537,.18+j*.1465,0,.15,.143,.018,["254a44","2b534c","22443f"][(i*7+j*3)%3]+"/enamel",.005)
-    for q,c0,c1 in((-1.15,"e9c893","e2643a"),(0,"f7efdc","3d6656"),(1.15,"c98a55","f7efdc")):
-        # Round enamel plates above the tiled dado.
+    for q,c0,c1 in((-.15,"e9c893","e2643a"),(1.,"f7efdc","3d6656"),(2.15,"c98a55","f7efdc")):
+        # Round enamel plates above the tiled dado, clear of the door rail at 1.39.
         with at(L+.06,2.1,z+q,PI/2): lathe_f(0,0,0,.36,.022,"8a6a44/metal",44); lathe_f(0,0,.02,.335,.006,c0+"/enamel",44); lathe_f(-.05,.04,.026,.19,.006,c1+"/enamel",36)
     box(L+.075,.05,z,.03,.1,d,"1d3a35/enamel",.01)
     # Two urinals with screens.
