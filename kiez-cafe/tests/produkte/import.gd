@@ -12,6 +12,8 @@ func _initialize():
 		keys=["Waffel0","Waffel1","Eis0","Eis1","Shake0","Shake1","Kruste0","Kruste1","Belag"]
 	if "--technik" in OS.get_cmdline_user_args():
 		keys=["Presse","Deckel","Linse","Kaesetoast","Grillspuren","Kuehlfach","Auszug","Brotstapel","Ladeschale","Handscanner"]
+	if "--kaffeetechnik" in OS.get_cmdline_user_args():
+		keys=["Siebtraeger1","Siebtraeger2","Siebtraeger3","Muehle1","Muehle2","Muehle3","Roester"]
 	for key in keys:
 		var doc=GLTFDocument.new()
 		var state=GLTFState.new()
