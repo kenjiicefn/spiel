@@ -33,7 +33,7 @@
    "head_sha": "60556f815221f4a735b327f50f471c27152fef56",
    "display_title": "Merge pull request #347 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T00:08:03Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,8 +47,8 @@
    "head_sha": "d0d179a044d787242d8a8c0869aee70f7dcde78c",
    "display_title": "Merge pull request #346 from kenjiicefn/team/npc",
    "created_at": "2026-12-31T00:07:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -747,29 +747,7 @@
     "expires_at": "2027-01-29T23:27:55Z",
     "created_at": "2026-12-30T23:28:02Z"
    }
-  },
-  {
-   "id": 52861915391,
-   "run_number": 1419,
-   "head_branch": "team/kern",
-   "head_sha": "b02453791dfa13725ba9ef76fd8d42abe5a44da0",
-   "display_title": "Lockere Hände und saubere Bündchen",
-   "created_at": "2026-12-30T23:26:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.14",
-   "combined": true,
-   "file": {
-    "id": 18285019807,
-    "size_in_bytes": 180113165,
-    "expires_at": "2027-01-29T23:28:18Z",
-    "created_at": "2026-12-30T23:28:27Z"
-   }
   }
  ],
- "at": 1798675696020
+ "at": 1798675776326
 }
