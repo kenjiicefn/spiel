@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 52949786006,
+   "run_number": 1688,
+   "head_branch": "team/laden",
+   "head_sha": "1bcf7563cdccc54870a6615f7f191513dcf60eb2",
+   "display_title": "Station der gewählten Ausrichtung auf der Theke",
+   "created_at": "2026-12-31T10:40:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52949782087,
+   "run_number": 1687,
+   "head_branch": "team/laden",
+   "head_sha": "1bcf7563cdccc54870a6615f7f191513dcf60eb2",
+   "display_title": "Station der gewählten Ausrichtung auf der Theke",
+   "created_at": "2026-12-31T10:40:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52949777815,
    "run_number": 1686,
    "head_branch": "team/stadt",
    "head_sha": "556dd79e4332f068ccaa0d96b9886f911d1b8466",
    "display_title": "Sechs Filialgebäude und das Kaffeewerk Nord aus Blender",
    "created_at": "2026-12-31T10:40:20Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "556dd79e4332f068ccaa0d96b9886f911d1b8466",
    "display_title": "Sechs Filialgebäude und das Kaffeewerk Nord aus Blender",
    "created_at": "2026-12-31T10:40:18Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +89,7 @@
    "head_sha": "b656717c4cc8507de3f68d64bf82ae00b5508a40",
    "display_title": "Becherstation, Filterbar und Brotregal aus Blender",
    "created_at": "2026-12-31T10:40:15Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +103,7 @@
    "head_sha": "b656717c4cc8507de3f68d64bf82ae00b5508a40",
    "display_title": "Becherstation, Filterbar und Brotregal aus Blender",
    "created_at": "2026-12-31T10:40:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -89,7 +117,7 @@
    "head_sha": "ff825182654b22dde0c8ffe1051517cb9c8abdbe",
    "display_title": "Englische Texte und Rollen für Filialen, Ausrichtung und Talente",
    "created_at": "2026-12-31T10:40:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -641,65 +669,7 @@
     "expires_at": "2027-01-30T10:08:22Z",
     "created_at": "2026-12-31T10:08:29Z"
    }
-  },
-  {
-   "id": 52942489882,
-   "run_number": 1661,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "30bae8c57e51a23a480c06a531e10d53a7b0820d",
-   "display_title": "Merge pull request #419 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-31T09:48:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.256",
-   "combined": true,
-   "file": {
-    "id": 18319663397,
-    "size_in_bytes": 185876256,
-    "expires_at": "2027-01-30T09:49:22Z",
-    "created_at": "2026-12-31T09:49:30Z"
-   }
-  },
-  {
-   "id": 52942489882,
-   "run_number": 1661,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "30bae8c57e51a23a480c06a531e10d53a7b0820d",
-   "display_title": "Merge pull request #419 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-31T09:48:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.256",
-   "combined": false,
-   "file": {
-    "id": 18320681480,
-    "size_in_bytes": 185875816,
-    "expires_at": "2027-01-30T09:49:06Z",
-    "created_at": "2026-12-31T09:49:15Z"
-   }
-  },
-  {
-   "id": 52942481488,
-   "run_number": 1660,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "40624fcb758b3b52f39720d979c28d45f2c17520",
-   "display_title": "Merge pull request #418 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T09:48:01Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798713622089
+ "at": 1798713636091
 }
