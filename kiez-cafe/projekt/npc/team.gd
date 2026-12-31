@@ -136,7 +136,7 @@ func update(s, b, dt, w):
 		if !full and s.jobs[i]<=0: brew_heads[i].remaining=0.
 		brew_heads[i].animate(s.jobs[i],s.lengths[i],s.time,full)
 	var t = s.time - s.pickup if s.pickup >= 0 else -1.0
-	var leg=b.TRIP-.4*(s.stars[0]-1)
+	var leg=b.trip(s)
 	carry.visible = t>=0. and s.get("parcel_loaded",t>=leg)
 	parcel.visible = s.shipment >= 0 and s.time >= s.arrival and !carry.visible and s.carrier == 0
 	grill.visible = s.oven
@@ -193,7 +193,7 @@ func update(s, b, dt, w):
 				plans[i]={}
 			var due=-1.
 			if i==0 and t>=0:
-				var duration=b.TRIP-.4*(s.stars[0]-1)
+				var duration=b.trip(s)
 				due=maxf(0.,duration*(2. if carry.visible else 1.)-t)
 			if i!=0 or !carry.visible or t>=leg+.42:
 				follow(a,i,Vector2(goal.x,goal.z),dt,1.47+.112*s.stars[i],due)
