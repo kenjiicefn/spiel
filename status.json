@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52971887801,
+   "run_number": 1733,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ae494c00a30eb85c3d2f01dc71f97a75b30a9b76",
+   "display_title": "Merge pull request #441 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T13:19:42Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52971847916,
    "run_number": 1732,
    "head_branch": "cafe-weiterentwicklung",
@@ -659,29 +673,7 @@
     "expires_at": "2027-01-30T11:01:15Z",
     "created_at": "2026-12-31T11:01:21Z"
    }
-  },
-  {
-   "id": 52952522882,
-   "run_number": 1711,
-   "head_branch": "team/interface",
-   "head_sha": "ba5ef5444c79d6c5688baf0b9695630bca5fb741",
-   "display_title": "Preise und Ereignisseite angepasst",
-   "created_at": "2026-12-31T11:00:32Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.306",
-   "combined": true,
-   "file": {
-    "id": 18323643732,
-    "size_in_bytes": 198293405,
-    "expires_at": "2027-01-30T11:02:49Z",
-    "created_at": "2026-12-31T11:02:56Z"
-   }
   }
  ],
- "at": 1798723177017
+ "at": 1798723190230
 }
