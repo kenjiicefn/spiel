@@ -31,5 +31,21 @@ func run():
 	s.tables[8]=-1.
 	g.guests.update_dishes(s)
 	assert(!g.guests.dishes[8].visible)
+	# Nobody picks a wet or snowy table while there is room inside.
+	for case in [[1,0,true],[1,2,false],[22,0,false]]:
+		s.day=case[0]
+		s.weather=case[1]
+		var outside=false
+		for round in 24:
+			for j in s.tables.size(): s.tables[j]=-1.
+			s.table_orders={}
+			s.sold=round+1
+			g.guests.record(s,0)
+			for j in [8,9,10]: outside=outside or s.tables[j]>=0.
+		assert(outside==case[2])
+	# With every room taken the terrace still serves.
+	for j in s.tables.size(): s.tables[j]=-1. if j==9 else 5.
+	g.guests.record(s,0)
+	assert(s.tables[9]>=0.)
 	print("TERRASSE OK")
 	quit()
