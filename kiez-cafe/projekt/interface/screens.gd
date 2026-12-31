@@ -267,7 +267,7 @@ func key():
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
 	if g.page=="schichten" and s.has("leave_until"):
 		return str([s.day,s.minute>=1200,s.money,s.roster,s.duty,s.crew,s.care,s.sick,s.leave_until,s.contracts,s.strain,s.stars,s.morale])
-	return str([s.get("logo",0),s.get("paper",0),s.get("wall",0),s.get("floor",0),s.get("fruit",[]),s.get("fruit_menu",{}),s.get("fixtures",{}),s.get("cctv",[]),s.get("extra",[]),s.get("vault",0),s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
+	return str([s.get("stories",{}),s.get("logo",0),s.get("paper",0),s.get("wall",0),s.get("floor",0),s.get("fruit",[]),s.get("fruit_menu",{}),s.get("fixtures",{}),s.get("cctv",[]),s.get("extra",[]),s.get("vault",0),s.get("roles",{}),g.poses.keys(),s.get("lost",0),s.get("supplier",0),s.get("network",0),s.get("wear",0),s.get("winter",{}),s.get("care",0),s.get("care_count",0),s.get("stars",[]),s.get("on_tray",[]),s.machines,(s.snack_until if g.host else g.guest_bonus_until)>s.time,s.bath,s.free_pos,s.turns,s.licences,s.furniture,s.special_sales,s.permits,s.layout,s.skills,s.get("goal_count",0),s.get("goal_wins",0),s.xp_credit,s.cleared, s.day,s.minute>=1200,s.money, s.crew, s.stock, s.pantry, s.shipment, s.carrier, s.pickup, s.sold, s.open, s.runs, s.pricing, s.terrace, s.oven, s.brand, s.strings, s.theme, s.evening])
 var district=preload("res://interface/kiez.gd").new()
 var recipe_page=0
 func turn_recipes():
@@ -1381,6 +1381,8 @@ func regulars():
 	var s=g.state
 	header("Stammgäste","Ab dem zweiten Besuch zählt das Lieblingsprodukt. Für einen Stempel muss der Service mindestens vier Sterne erreichen.")
 	tab("Meine Karriere",1082,148,260,46,"karriere",INK)
+	var stories=g.biz.M.get_script_constant_map().get("Stories")
+	var tales=stories.waiting(s) if stories else []
 	for i in 12:
 		var record=g.biz.guest_card(s,i)
 		var x=94+int(i/6)*271
@@ -1389,24 +1391,43 @@ func regulars():
 		btn("",x,y,257,65,inspect_guest.bind(i),INK if selected else PAPER)
 		txt(record.name,x+15,y+4,145,32,20,GOLD if selected else INK)
 		txt("%d / 12"%record.stamps,x+151,y+6,91,31,16,MINT if selected else GREEN,2)
-		txt(g.FOOD[record.item] if record.item>=0 else "Noch kein Besuch",x+15,y+34,230,25,15,PAPER if selected else SOFT)
+		var news=i in tales
+		txt("Möchte dir etwas erzählen" if news else (g.FOOD[record.item] if record.item>=0 else "Noch kein Besuch"),x+15,y+34,230,25,15,(GOLD if selected else GREEN) if news else (PAPER if selected else SOFT))
 	var card=g.biz.guest_card(s,guest_focus)
 	box(641,255,704,445,INK)
 	box(655,269,270,417,"27524d")
 	var portrait=preload("res://interface/figur.gd").new()
 	portrait.angle=.23
-	portrait.preview(self,655,286,270,376,guest_focus)
+	portrait.preview(self,655,286,270,400,guest_focus)
 	txt(card.name,951,275,349,56,35,PAPER)
-	txt("Bedient   ·   %d Mal"%card.visits,953,332,349,34,18,MINT)
-	txt("LIEBLINGSPRODUKT",953,392,344,30,15,GOLD)
-	txt(g.FOOD[card.item] if card.item>=0 else "Noch unbekannt",951,425,379,46,24,PAPER)
+	txt(tr("Bedient   ·   %d Mal   ·   %s")%[card.visits,tr(g.FOOD[card.item] if card.item>=0 else "Noch unbekannt")],953,326,384,32,17,MINT)
 	for k in 12:
-		var x=953+k%6*58
-		var y=498+int(k/6)*54
 		var done=k<card.stamps
-		box(x,y,45,45,GOLD if done else "3a6057",22)
-		txt("✓" if done else str(k+1),x,y,45,45,18,INK if done else MINT,1)
-	txt("3   /   +25 XP      7   /   +50 XP      12   /   +100 XP",951,624,384,39,16,GOLD)
+		box(953+k*31,366,26,26,GOLD if done else "3a6057",13)
+		if k in [2,6,11]: txt(str(k+1),953+k*31,366,26,26,13,INK if done else MINT,1)
+	txt("3   /   +25 XP      7   /   +50 XP      12   /   +100 XP",953,397,384,28,14,GOLD)
+	story(s,card)
+
+# What the regular has to tell, or when the next chapter comes.
+func story(s,card):
+	var T=g.biz.M.get_script_constant_map().get("Stories")
+	if T==null: return
+	var past=T.told(s,guest_focus)
+	var chapter=T.open(s,guest_focus)
+	box(945,434,386,252,"0c2321",12)
+	if chapter<0:
+		txt("Alle Geschichten erzählt" if past[0]>=3 else "Noch keine neue Geschichte",962,446,352,36,20,GOLD)
+		if past[2]!="": txt(past[2],962,486,352,62,18,PAPER,0,true)
+		var level=T.Regulars.LEVELS[mini(past[0],2)]
+		if past[0]<3: txt(tr("Morgen erzählt %s weiter.")%card.name if card.stamps>=level else tr("Die nächste Geschichte kommt mit %d Stempeln.")%level,962,560,352,60,17,MINT,0,true)
+		return
+	var tale=T.LIST[guest_focus][chapter]
+	txt(tr("Kapitel %d von 3")%(chapter+1),962,440,352,24,14,MINT)
+	txt(tale[0],962,461,352,34,21,GOLD)
+	txt(tale[1],962,496,352,92,17,PAPER,0,true)
+	for k in 2:
+		var cost=T.price(g,s,tale[2+k])
+		btn(tr(tale[2+k][0])+("   ·   %d €"%cost if cost else ""),962,594+k*45,352,39,g.send.bind(T.ORDER+guest_focus*2+k),GOLD if k==0 else GREEN,17,!g.can_manage(1) or s.money<cost)
 
 func career():
 	var s=g.state
