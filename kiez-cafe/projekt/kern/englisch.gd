@@ -3470,4 +3470,6 @@ const TEXTE={
 	"Kapitel %d von 3":"Chapter %d of 3",
 	"Mit 3, 7 und 12 Stempeln erzählt jeder Stammgast etwas aus seinem Leben.":"With 3, 7 and 12 stamps every regular tells you something from their life.",
 	"Antworten":"Answer",
+	"Höchste Stufe":"Top level",
+	"Stufe %d   ·   %d Einsätze":"Level %d   ·   %d jobs",
 }
