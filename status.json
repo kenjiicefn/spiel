@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52940502077,
+   "run_number": 1636,
+   "head_branch": "team/npc",
+   "head_sha": "5e0e8986f46cafa1c3a79f941c360f169ee37496",
+   "display_title": "Figuren schauen, nicken und stehen lebendig",
+   "created_at": "2026-12-31T09:33:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52940496459,
+   "run_number": 1635,
+   "head_branch": "team/npc",
+   "head_sha": "5e0e8986f46cafa1c3a79f941c360f169ee37496",
+   "display_title": "Figuren schauen, nicken und stehen lebendig",
+   "created_at": "2026-12-31T09:33:42Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52940427007,
    "run_number": 1634,
    "head_branch": "cafe-weiterentwicklung",
@@ -647,5 +675,5 @@
    "common": true
   }
  ],
- "at": 1798709616933
+ "at": 1798709631555
 }
