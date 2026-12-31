@@ -220,10 +220,50 @@ const BITES=[
 const BITE_FOR={2:1,3:2,4:3,5:3,6:4,7:3,9:2,10:5,11:5,12:6,13:7,18:2,19:2}
 # Guests open an umbrella under open sky and fold it away at the door.
 const SHADES=["31594e","a5442f","2f4a63","d0a24c","6d3f55"]
+# Guests and passers-by wear knitwear in winter, dyed per person.
+const KNITS=["a5442f","2f4a63","d0a24c","31594e","6d3f55","d8cfbd","3a3d42"]
+const Model=preload("res://npc/modell.gd")
+static var yarns={}
+var knitwear=[]
+var bundled=false
+func bundle(cold):
+	if bundled==cold: return
+	bundled=cold
+	for piece in knitwear:
+		face_parts.erase(piece)
+		piece.queue_free()
+	knitwear.clear()
+	var id=CAST.find(get_meta("atelier"))
+	if !cold or id<0 or id>11: return
+	var look=posmod(get_index()*5+id,7)
+	var size=1 if small() else 0
+	# Whoever has a cap already keeps it.
+	var covered=get_node("Cloth").get_aabb().end.y>(1.5 if size else 1.6)
+	if look!=3: knitwear.append(Model.put(self,"Schal%d"%size,Vector3.ZERO,yarn(look)))
+	if !covered and look%3!=1:
+		var hat=Model.put(self,"Strickmuetze%d"%size,Vector3.ZERO,yarn(look+(2 if look%2 else 0)))
+		knitwear.append(hat)
+		face_parts[hat]=hat.position
+	for piece in knitwear: piece.visibility_range_end=32.
+
+static func yarn(k):
+	var tone=Color(KNITS[posmod(k,KNITS.size())])
+	if !yarns.has(tone):
+		var wool=StandardMaterial3D.new()
+		wool.vertex_color_use_as_albedo=true
+		wool.vertex_color_is_srgb=true
+		wool.albedo_color=tone
+		wool.roughness=.95
+		wool.metallic_specular=.15
+		yarns[tone]=wool
+	return yarns[tone]
+
 var umbrella
 var raised=0.
 func shelter(s,open_air,dt):
-	var raining=s.get("weather",0)==2 and floori((s.get("day",1)-1)/7.)%4!=3
+	var winter=floori((s.get("day",1)-1)/7.)%4==3
+	bundle(winter)
+	var raining=s.get("weather",0)==2 and !winter
 	raised=move_toward(raised,1. if raining and open_air else 0.,dt*2.4)
 	if raised<=0.:
 		if umbrella: umbrella.hide()

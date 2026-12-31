@@ -8,3 +8,5 @@
 `npc/modell.gd` stellt sie auf. `modelle.gd` wacht darüber, dass keine Grundform in den Code zurückkehrt.
 
 `drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
+
+Im Winter tragen Gäste und Passanten `Schal0`/`Schal1` und `Strickmuetze0`/`Strickmuetze1` (0 große, 1 kleine Figur). Die Modelle sind weiß, `person.gd` färbt sie je Person (`KNITS`). Test: `winterkleidung.gd`.
