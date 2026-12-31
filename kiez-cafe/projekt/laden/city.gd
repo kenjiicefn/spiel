@@ -139,8 +139,10 @@ func build_line():
 			detail.group(Vector3(x+a,1.384,-4.2))
 			detail.cup(Vector3(x+a,1.16,-4.186),a!=0,x>0)
 			detail.cup(Vector3(x+a,1.696,-4.31))
-	signpost("ESPRESSO", -2.7, 1.94, -4.49, 0.085)
-	signpost("LATTE", 0.15, 1.94, -4.49, 0.085)
+	Fit.put(self,"Geraeteschild",Vector3(-2.7,1.94,-4.49))
+	signpost("ESPRESSO",-2.7,1.94,-4.486,.078)
+	Fit.put(self,"Geraeteschild",Vector3(0.15,1.94,-4.49))
+	signpost("LATTE",0.15,1.94,-4.486,.078)
 	for x in [-3.72, -1.31, 1.28]:
 		Fit.put(self,"Muehlenfuss",Vector3(x,0,0))
 		detail.grinder(x,g)
@@ -154,7 +156,8 @@ func build_line():
 		display.oven(self,h,j)
 		glass(2.62,h-.026,-3.738,1.105,.218,.008)
 	display.oven_panel(self)
-	signpost("BACKOFEN",2.72,2.067,-4.49,.085)
+	Fit.put(self,"Geraeteschild",Vector3(2.62,2.1,-3.79))
+	signpost("BACKOFEN",2.62,2.1,-3.786,.078)
 	detail=model
 	# Labels, glass and oven trays created by city helpers share the same transform.
 	while get_child_count()>start: get_child(start).reparent(appliances,false)
