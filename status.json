@@ -33,12 +33,42 @@
    "head_sha": "94df12d0700778cedd3c0a4dc987437f18e71e81",
    "display_title": "Schilder an Espressomaschine und Backofen",
    "created_at": "2026-12-31T01:28:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.81",
+   "combined": true,
+   "file": {
+    "id": 18294476841,
+    "size_in_bytes": 181581915,
+    "expires_at": "2027-01-30T01:29:49Z",
+    "created_at": "2026-12-31T01:29:55Z"
+   }
+  },
+  {
+   "id": 52878851142,
+   "run_number": 1486,
+   "head_branch": "team/laden",
+   "head_sha": "94df12d0700778cedd3c0a4dc987437f18e71e81",
+   "display_title": "Schilder an Espressomaschine und Backofen",
+   "created_at": "2026-12-31T01:28:36Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.81",
+   "combined": false,
+   "file": {
+    "id": 18293293675,
+    "size_in_bytes": 181563999,
+    "expires_at": "2027-01-30T01:29:42Z",
+    "created_at": "2026-12-31T01:29:50Z"
+   }
   },
   {
    "id": 52878847174,
@@ -61,12 +91,42 @@
    "head_sha": "667116140b85236c56e3b934e9d9a5aac2e72065",
    "display_title": "Kellerbad: Ausgang mit Türrahmen und Schild",
    "created_at": "2026-12-31T01:28:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.79",
+   "combined": true,
+   "file": {
+    "id": 18294352720,
+    "size_in_bytes": 181581913,
+    "expires_at": "2027-01-30T01:29:48Z",
+    "created_at": "2026-12-31T01:29:55Z"
+   }
+  },
+  {
+   "id": 52878842987,
+   "run_number": 1484,
+   "head_branch": "team/ausbau",
+   "head_sha": "667116140b85236c56e3b934e9d9a5aac2e72065",
+   "display_title": "Kellerbad: Ausgang mit Türrahmen und Schild",
+   "created_at": "2026-12-31T01:28:32Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.79",
+   "combined": false,
+   "file": {
+    "id": 18293538527,
+    "size_in_bytes": 181579687,
+    "expires_at": "2027-01-30T01:29:45Z",
+    "created_at": "2026-12-31T01:29:53Z"
+   }
   },
   {
    "id": 52878838114,
@@ -75,12 +135,20 @@
    "head_sha": "667116140b85236c56e3b934e9d9a5aac2e72065",
    "display_title": "Kellerbad: Ausgang mit Türrahmen und Schild",
    "created_at": "2026-12-31T01:28:29Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.78",
+   "combined": true,
+   "file": {
+    "id": 18293899493,
+    "size_in_bytes": 181581912,
+    "expires_at": "2027-01-30T01:29:52Z",
+    "created_at": "2026-12-31T01:30:01Z"
+   }
   },
   {
    "id": 52878048120,
@@ -575,73 +643,7 @@
     "expires_at": "2027-01-30T01:02:41Z",
     "created_at": "2026-12-31T01:02:49Z"
    }
-  },
-  {
-   "id": 52875246031,
-   "run_number": 1464,
-   "head_branch": "team/stadt",
-   "head_sha": "62eac7e0afb28e0bec2ee897817a0744fad03a8a",
-   "display_title": "Ladentüren schließen ohne Spalt",
-   "created_at": "2026-12-31T01:01:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.59",
-   "combined": true,
-   "file": {
-    "id": 18291109821,
-    "size_in_bytes": 181472329,
-    "expires_at": "2027-01-30T01:03:11Z",
-    "created_at": "2026-12-31T01:03:20Z"
-   }
-  },
-  {
-   "id": 52875242078,
-   "run_number": 1463,
-   "head_branch": "team/laden",
-   "head_sha": "7b1e301bf005d32a25de8a789fd64cbe8852b1f4",
-   "display_title": "Bilder im Waschraum frei von der Türschiene",
-   "created_at": "2026-12-31T01:01:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.58",
-   "combined": true,
-   "file": {
-    "id": 18291549508,
-    "size_in_bytes": 181472373,
-    "expires_at": "2027-01-30T01:03:03Z",
-    "created_at": "2026-12-31T01:03:11Z"
-   }
-  },
-  {
-   "id": 52875242078,
-   "run_number": 1463,
-   "head_branch": "team/laden",
-   "head_sha": "7b1e301bf005d32a25de8a789fd64cbe8852b1f4",
-   "display_title": "Bilder im Waschraum frei von der Türschiene",
-   "created_at": "2026-12-31T01:01:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.58",
-   "combined": false,
-   "file": {
-    "id": 18293105288,
-    "size_in_bytes": 181467398,
-    "expires_at": "2027-01-30T01:02:25Z",
-    "created_at": "2026-12-31T01:02:30Z"
-   }
   }
  ],
- "at": 1798680532158
+ "at": 1798680612348
 }
