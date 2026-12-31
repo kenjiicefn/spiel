@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52950068402,
+   "run_number": 1689,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d155ea50645ac0f5b2ac94d3a08065606434f76f",
+   "display_title": "Merge pull request #425 from kenjiicefn/team/kern",
+   "created_at": "2026-12-31T10:42:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52949786006,
    "run_number": 1688,
    "head_branch": "team/laden",
@@ -209,12 +223,20 @@
    "head_sha": "b656717c4cc8507de3f68d64bf82ae00b5508a40",
    "display_title": "Becherstation, Filterbar und Brotregal aus Blender",
    "created_at": "2026-12-31T10:40:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.278",
+   "combined": true,
+   "file": {
+    "id": 18323881049,
+    "size_in_bytes": 198246965,
+    "expires_at": "2027-01-30T10:42:04Z",
+    "created_at": "2026-12-31T10:42:13Z"
+   }
   },
   {
    "id": 52949756610,
@@ -267,12 +289,20 @@
    "head_sha": "ff825182654b22dde0c8ffe1051517cb9c8abdbe",
    "display_title": "Englische Texte und Rollen für Filialen, Ausrichtung und Talente",
    "created_at": "2026-12-31T10:40:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.276",
+   "combined": true,
+   "file": {
+    "id": 18323268757,
+    "size_in_bytes": 198246719,
+    "expires_at": "2027-01-30T10:42:05Z",
+    "created_at": "2026-12-31T10:42:15Z"
+   }
   },
   {
    "id": 52946551668,
@@ -673,117 +703,7 @@
     "expires_at": "2027-01-30T10:08:35Z",
     "created_at": "2026-12-31T10:08:44Z"
    }
-  },
-  {
-   "id": 52945163300,
-   "run_number": 1665,
-   "head_branch": "team/produkte",
-   "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
-   "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
-   "created_at": "2026-12-31T10:07:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.260",
-   "combined": true,
-   "file": {
-    "id": 18321341668,
-    "size_in_bytes": 190100905,
-    "expires_at": "2027-01-30T10:08:32Z",
-    "created_at": "2026-12-31T10:08:39Z"
-   }
-  },
-  {
-   "id": 52945163300,
-   "run_number": 1665,
-   "head_branch": "team/produkte",
-   "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
-   "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
-   "created_at": "2026-12-31T10:07:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.260",
-   "combined": false,
-   "file": {
-    "id": 18320633909,
-    "size_in_bytes": 190074161,
-    "expires_at": "2027-01-30T10:08:05Z",
-    "created_at": "2026-12-31T10:08:12Z"
-   }
-  },
-  {
-   "id": 52945159259,
-   "run_number": 1664,
-   "head_branch": "team/produkte",
-   "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
-   "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
-   "created_at": "2026-12-31T10:07:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.259",
-   "combined": true,
-   "file": {
-    "id": 18321332259,
-    "size_in_bytes": 190089484,
-    "expires_at": "2027-01-30T10:08:19Z",
-    "created_at": "2026-12-31T10:08:25Z"
-   }
-  },
-  {
-   "id": 52945151316,
-   "run_number": 1663,
-   "head_branch": "team/kern",
-   "head_sha": "be6caad78ebb1fbd0cc55703b47741517c73918e",
-   "display_title": "Kaffee: Rechte und englische Texte",
-   "created_at": "2026-12-31T10:07:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.258",
-   "combined": true,
-   "file": {
-    "id": 18320419520,
-    "size_in_bytes": 190079606,
-    "expires_at": "2027-01-30T10:08:38Z",
-    "created_at": "2026-12-31T10:08:47Z"
-   }
-  },
-  {
-   "id": 52945151316,
-   "run_number": 1663,
-   "head_branch": "team/kern",
-   "head_sha": "be6caad78ebb1fbd0cc55703b47741517c73918e",
-   "display_title": "Kaffee: Rechte und englische Texte",
-   "created_at": "2026-12-31T10:07:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.258",
-   "combined": false,
-   "file": {
-    "id": 18321196948,
-    "size_in_bytes": 185880191,
-    "expires_at": "2027-01-30T10:08:05Z",
-    "created_at": "2026-12-31T10:08:12Z"
-   }
   }
  ],
- "at": 1798713738851
+ "at": 1798713754179
 }
