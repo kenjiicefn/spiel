@@ -103,12 +103,20 @@
    "head_sha": "8fbd4c97b8a06cd54f8a8fd560715b4f1d15bb40",
    "display_title": "Texte und Rechte für Stammgast-Geschichten",
    "created_at": "2026-12-31T13:17:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.321",
+   "combined": true,
+   "file": {
+    "id": 18331588382,
+    "size_in_bytes": 198348474,
+    "expires_at": "2027-01-30T13:18:34Z",
+    "created_at": "2026-12-31T13:18:41Z"
+   }
   },
   {
    "id": 52970287934,
@@ -693,51 +701,7 @@
     "expires_at": "2027-01-30T11:01:28Z",
     "created_at": "2026-12-31T11:01:36Z"
    }
-  },
-  {
-   "id": 52952495016,
-   "run_number": 1706,
-   "head_branch": "team/kern",
-   "head_sha": "466de6a6f30340a26814fb4db1510d33f1112a61",
-   "display_title": "Englische Texte für neue Ereignisse und Preise",
-   "created_at": "2026-12-31T11:00:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.301",
-   "combined": true,
-   "file": {
-    "id": 18323433856,
-    "size_in_bytes": 198293283,
-    "expires_at": "2027-01-30T11:01:27Z",
-    "created_at": "2026-12-31T11:01:34Z"
-   }
-  },
-  {
-   "id": 52952495016,
-   "run_number": 1706,
-   "head_branch": "team/kern",
-   "head_sha": "466de6a6f30340a26814fb4db1510d33f1112a61",
-   "display_title": "Englische Texte für neue Ereignisse und Preise",
-   "created_at": "2026-12-31T11:00:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.301",
-   "combined": false,
-   "file": {
-    "id": 18324407613,
-    "size_in_bytes": 198288442,
-    "expires_at": "2027-01-30T11:01:14Z",
-    "created_at": "2026-12-31T11:01:23Z"
-   }
   }
  ],
- "at": 1798723082552
+ "at": 1798723135841
 }
