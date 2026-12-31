@@ -131,12 +131,20 @@
    "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
    "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
    "created_at": "2026-12-31T10:07:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.259",
+   "combined": true,
+   "file": {
+    "id": 18321332259,
+    "size_in_bytes": 190089484,
+    "expires_at": "2027-01-30T10:08:19Z",
+    "created_at": "2026-12-31T10:08:25Z"
+   }
   },
   {
    "id": 52945151316,
@@ -159,12 +167,20 @@
    "head_sha": "be6caad78ebb1fbd0cc55703b47741517c73918e",
    "display_title": "Kaffee: Rechte und englische Texte",
    "created_at": "2026-12-31T10:07:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.257",
+   "combined": true,
+   "file": {
+    "id": 18320978101,
+    "size_in_bytes": 190088887,
+    "expires_at": "2027-01-30T10:08:22Z",
+    "created_at": "2026-12-31T10:08:29Z"
+   }
   },
   {
    "id": 52942489882,
@@ -551,5 +567,5 @@
    "common": true
   }
  ],
- "at": 1798711662452
+ "at": 1798711720134
 }
