@@ -90,7 +90,8 @@ static func suits(s,id):
 	if id==ABSENCE: return s.crew.size()>s.crew.count(0)
 	# Seasons change weekly, summer is the second and winter the last one.
 	var season=floori(s.day/7.)%4
-	if id==HEAT: return season==1
+	# No heat wave in the rain: the same forecast as in the calendar.
+	if id==HEAT: return season==1 and posmod((s.day+1)*7+season,3)!=2
 	if id==MARKET: return season==3
 	return true
 

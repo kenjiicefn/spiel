@@ -21,6 +21,15 @@ func run():
 			first=day
 			assert(s.event.day==day+1 and s.event_next==day+1+E.PAUSE)
 	assert(first==E.FIRST_DAY-1)
+	# A heat wave only comes in summer and never on a rainy day.
+	var hot=0
+	s.event_last=-1
+	for day in range(1,60):
+		s.day=day
+		if E.suits(s,E.HEAT):
+			hot+=1
+			assert(M.season({"day":day+1})==1 and g.screens.phone.forecast(day+1)!=2)
+	assert(hot>=8)
 	s.crew[1]=1
 	for id in E.LIST.size():
 		assert(E.LIST[id][4].size()==3 and E.LIST[id][4][2][1]==0)
