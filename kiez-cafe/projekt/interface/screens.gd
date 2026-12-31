@@ -87,6 +87,8 @@ func style(c, r = 12):
 	s.bg_color = Color(c)
 	s.set_corner_radius_all(r)
 	return s
+# The whole window in menu units. Menus sit in the middle of wider ones.
+func whole(): return Rect2(-g.ui.offset,get_viewport_rect().size)
 func place(o, x, y, w, h):
 	o.position = Vector2(x, y)
 	o.size = Vector2(w, h)
@@ -275,7 +277,8 @@ func refresh():
 	if name=="home":
 		landing()
 		return
-	box(0, 0, 1440, 810, "0a1d1b73" if name != "home" else "051d1a23", 0)
+	var all=whole()
+	box(all.position.x,all.position.y,all.size.x,all.size.y,"0a1d1b73",0)
 	if name in ["intro","graduation"]:
 		g.lesson.dialog(self,name=="graduation")
 		return
@@ -1220,7 +1223,8 @@ func backdrop():
 	var rect=TextureRect.new()
 	rect.texture=texture
 	rect.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	place(rect,0,0,1440,810)
+	var all=whole()
+	place(rect,all.position.x,all.position.y,all.size.x,all.size.y)
 
 func language_button(x,y,w,h,color):
 	if !g.has_method("set_language"): return
@@ -1231,8 +1235,9 @@ func landing():
 	backdrop()
 	tab("Anleitung & Suche   ·   F2",842,52,284,54,"handbook","20473e")
 	tab("Meine Figur",1145,52,232,54,"figur",INK)
-	box(0,0,532,810,"fcf7ed",0)
-	box(0,0,10,810,"b14b2d",0)
+	var all=whole()
+	box(all.position.x,all.position.y,532-all.position.x,all.size.y,"fcf7ed",0)
+	box(all.position.x,all.position.y,10,all.size.y,"b14b2d",0)
 	box(63,57,51,51,"ab4227",25)
 	app_icon(0,71,64,36)
 	txt("ATELIER     /     NEUSTADT",131,61,340,43,17,"8c402c")
@@ -1700,7 +1705,7 @@ func complaint(s):
 	var point=g.Ausbau.world(chair)+Vector3.UP*1.72
 	var spot=Vector2(720,184)
 	if !g.cam.is_position_behind(point):
-		var screen=g.cam.unproject_position(point)
+		var screen=g.cam.unproject_position(point)-g.ui.offset
 		spot=Vector2(clampf(screen.x,253,1187),clampf(screen.y-60,196,576))
 	var panel=Rect2(spot-Vector2(222,39),Vector2(444,78))
 	draw_style_box(style("772f26f5",16),panel)

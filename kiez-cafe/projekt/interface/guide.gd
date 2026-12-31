@@ -87,7 +87,7 @@ func _draw():
 		for j in range(2, mini(11, route.size()), 2):
 			var world = Vector3(route[j].x, 0.075, route[j].y)
 			if game.cam.is_position_behind(world): continue
-			var screen = game.cam.unproject_position(world)
+			var screen = game.cam.unproject_position(world)-game.ui.offset
 			if screen.y < size.y * 0.53 or screen.y > size.y * 0.89: continue
 			draw_circle(screen, 7.0, Color("112722bf"))
 			draw_circle(screen, 4.7, GOLD)

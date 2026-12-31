@@ -110,7 +110,7 @@ func hud(ui):
 		var marker=Vector3(point.x,1.93 if station!=12 else 1.05,point.y)
 		if stage==1 and s.time>=s.arrive and !s.hands.has(1) and !g.pass_desk.ready(g): marker=cup(g)
 		if g.pos.distance_to(Vector2(marker.x,marker.z))<3.3 and !g.cam.is_position_behind(marker):
-			var pixel=g.cam.unproject_position(marker)
+			var pixel=g.cam.unproject_position(marker)-g.ui.offset
 			if Rect2(24,128,1392,491).has_point(pixel):
 				ui.draw_circle(pixel,13,Color("152732df"))
 				ui.draw_arc(pixel,10,0,TAU,32,Color(ui.GOLD),2.5,true)
