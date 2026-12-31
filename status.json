@@ -33,7 +33,7 @@
    "head_sha": "d0287afa825ddf38ae698825e7bf48db6d34cbdc",
    "display_title": "Merge pull request #409 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T07:15:33Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -645,73 +645,7 @@
     "expires_at": "2027-01-30T06:22:50Z",
     "created_at": "2026-12-31T06:22:57Z"
    }
-  },
-  {
-   "id": 52915213505,
-   "run_number": 1611,
-   "head_branch": "team/npc",
-   "head_sha": "26ec9cc0c893fac13b21a4e5ab73bb1639ab9a70",
-   "display_title": "Passanten mit eigener Kleidung",
-   "created_at": "2026-12-31T06:21:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.206",
-   "combined": true,
-   "file": {
-    "id": 18308952378,
-    "size_in_bytes": 185396984,
-    "expires_at": "2027-01-30T06:23:37Z",
-    "created_at": "2026-12-31T06:23:45Z"
-   }
-  },
-  {
-   "id": 52915211732,
-   "run_number": 1610,
-   "head_branch": "team/ausbau",
-   "head_sha": "222ac99f2032cf4e94c726a8b317f13850587a36",
-   "display_title": "Kellertreppe richtig beleuchtet, Wand im Team-WC gestaltet",
-   "created_at": "2026-12-31T06:21:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.205",
-   "combined": true,
-   "file": {
-    "id": 18308693381,
-    "size_in_bytes": 185396980,
-    "expires_at": "2027-01-30T06:23:16Z",
-    "created_at": "2026-12-31T06:23:25Z"
-   }
-  },
-  {
-   "id": 52915211732,
-   "run_number": 1610,
-   "head_branch": "team/ausbau",
-   "head_sha": "222ac99f2032cf4e94c726a8b317f13850587a36",
-   "display_title": "Kellertreppe richtig beleuchtet, Wand im Team-WC gestaltet",
-   "created_at": "2026-12-31T06:21:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.205",
-   "combined": false,
-   "file": {
-    "id": 18308084156,
-    "size_in_bytes": 185337737,
-    "expires_at": "2027-01-30T06:22:52Z",
-    "created_at": "2026-12-31T06:23:00Z"
-   }
   }
  ],
- "at": 1798701335962
+ "at": 1798701348578
 }
