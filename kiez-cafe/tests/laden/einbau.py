@@ -487,6 +487,10 @@ def passagenrahmen():
     for d in(-1,1): box(X+d*.753,1.3,-4.95,.069,2.6,.24,FR,.012); box(X+d*.764,1.31,-5.345,.09,2.62,.105,FR,.012); box(X+d*.764,1.31,-5.401,.012,2.61,.009,G3,.002)
     box(X,2.62,-4.94,1.56,.116,.22,FR,.014); box(X,2.558,-4.94,1.41,.012,.046,"ffedc5/lamp",.002); box(X,3.3,-5.32,1.69,1.4,.075,FR,.01); box(X,2.625,-5.36,1.68,.105,.1,FR,.012); box(X,2.592,-5.414,1.49,.018,.012,G3,.003); box(X,.004,-5.04,1.45,.012,.26,"a7aaa2/metal",.004)
     for i in range(5): box(X,.011,-5.14+i*.05,1.4,.004,.012,"7f837d/metal",0)
+def geraeteschild():
+    """Enamel name plate on two brass feet, stands on a machine. Origin is the middle of the lettering."""
+    box(0,0,-.014,.64,.128,.018,"172a2c/enamel",.008); box(0,0,-.0045,.622,.11,.003,"d0a165/metal",.002); box(0,0,-.003,.61,.098,.003,"12483e/enamel",.002)
+    for s in(-1,1): rod((s*.19,-.06,-.014),(s*.19,-.2,-.014),.006,"d0a165/metal",8); lathe(s*.19,-.064,-.014,[(0,0),(.011,0),(.011,.008),(0,.008)],"d0a165/metal",10)
 def zonenschild():
     box(0,0,0,2.5,.36,.07,GOLD,.024); box(0,0,0,2.45,.31,.082,D,.014)
     for x in(-1.08,1.08): rod((x,.17,0),(x,.98,0),.012,GOLD); knob(x,.185,0,.016,GOLD)
@@ -569,7 +573,7 @@ jobs={"Boden":boden,"Decke":decke,"Waende":waende,"Ziegelwand":lambda:ziegel(Fal
  "Waschraum":waschraum,"Teamwc":teamwc,"Blatt":blatt,"Pokal":pokal,"Pokalkelch":pokalkelch,"Bildflaeche":bildflaeche,"Smartwc":smartwc,"Wclicht":wclicht,**{"Schiene%d"%o:(lambda o=o:schiene(o)) for o in(0,1)},**{"Tuerblatt%d%d"%(o,g):(lambda o=o,g=g:tuerblatt(o,g)) for o in(0,1) for g in(0,1)},
  "Lagertafel":lagertafel,"Papiertonne":papiertonne,"Regallicht":regallicht,"Annahmelicht":annahmelicht,"Tormarkierung":tormarkierung,"Milchkarton":milchkarton,"Kaesestapel":kaesestapel,
  "Milchbar":milchbar,"Milchkuehler":milchkuehler,"Kuehlschiebe0":lambda:kuehlschiebe(0),"Kuehlschiebe1":lambda:kuehlschiebe(1),"Geraet1":lambda:geraet(1),"Geraet3":lambda:geraet(3),"Kuchenvitrine":kuchenvitrine,"Saft1":lambda:saft("80ad54"),"Saft3":lambda:saft("71361d"),"Nadel":nadel,
- "Passagentuer":passagentuer,"Passagenrahmen":passagenrahmen,"Zonenschild":zonenschild,"Hinterkueche":hinterkueche,"Kuechenboden":kuechenboden,"Kuechenfliesen":kuechenfliesen,"Durchreiche":durchreiche,
+ "Passagentuer":passagentuer,"Passagenrahmen":passagenrahmen,"Zonenschild":zonenschild,"Geraeteschild":geraeteschild,"Hinterkueche":hinterkueche,"Kuechenboden":kuechenboden,"Kuechenfliesen":kuechenfliesen,"Durchreiche":durchreiche,
  "Menuekopf0":lambda:menuekopf(0),"Menuekopf1":lambda:menuekopf(1),"Anzeigerahmen0":lambda:anzeigerahmen(0),"Anzeigerahmen1":lambda:anzeigerahmen(1),"Scheibe":scheibe,"Tafelstangen":tafelstangen,"Depotleuchte":depotleuchte}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
