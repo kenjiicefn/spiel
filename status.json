@@ -33,7 +33,7 @@
    "head_sha": "30bae8c57e51a23a480c06a531e10d53a7b0820d",
    "display_title": "Merge pull request #419 from kenjiicefn/team/stadt",
    "created_at": "2026-12-31T09:48:05Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -687,29 +687,7 @@
     "expires_at": "2027-01-30T09:34:40Z",
     "created_at": "2026-12-31T09:34:47Z"
    }
-  },
-  {
-   "id": 52940516746,
-   "run_number": 1637,
-   "head_branch": "team/interface",
-   "head_sha": "a727febd2cfbaf9a5fbef4c6e10dbe4bc528889e",
-   "display_title": "Neue Spielanzeige und neues Startmenü",
-   "created_at": "2026-12-31T09:33:50Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.232",
-   "combined": true,
-   "file": {
-    "id": 18318473492,
-    "size_in_bytes": 185673273,
-    "expires_at": "2027-01-30T09:35:12Z",
-    "created_at": "2026-12-31T09:35:21Z"
-   }
   }
  ],
- "at": 1798710488551
+ "at": 1798710504820
 }
