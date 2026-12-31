@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52940808477,
+   "run_number": 1647,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "762d8d32478e39206ddb14a2691300513005d577",
+   "display_title": "Merge pull request #411 from kenjiicefn/team/npc",
+   "created_at": "2026-12-31T09:35:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52940640439,
    "run_number": 1646,
    "head_branch": "team/spielsystem",
@@ -89,12 +103,42 @@
    "head_sha": "7c6c891903fd8a4fabc32c2703fa9d93409902d1",
    "display_title": "Räume: Modelle gebündelt, leichte Schatten",
    "created_at": "2026-12-31T09:34:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.237",
+   "combined": true,
+   "file": {
+    "id": 18318534134,
+    "size_in_bytes": 184329475,
+    "expires_at": "2027-01-30T09:35:37Z",
+    "created_at": "2026-12-31T09:35:44Z"
+   }
+  },
+  {
+   "id": 52940590263,
+   "run_number": 1642,
+   "head_branch": "team/ausbau",
+   "head_sha": "7c6c891903fd8a4fabc32c2703fa9d93409902d1",
+   "display_title": "Räume: Modelle gebündelt, leichte Schatten",
+   "created_at": "2026-12-31T09:34:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.237",
+   "combined": false,
+   "file": {
+    "id": 18318294684,
+    "size_in_bytes": 184769303,
+    "expires_at": "2027-01-30T09:35:20Z",
+    "created_at": "2026-12-31T09:35:27Z"
+   }
   },
   {
    "id": 52940584993,
@@ -241,12 +285,42 @@
    "head_sha": "5e0e8986f46cafa1c3a79f941c360f169ee37496",
    "display_title": "Figuren schauen, nicken und stehen lebendig",
    "created_at": "2026-12-31T09:33:44Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.231",
+   "combined": true,
+   "file": {
+    "id": 18319656662,
+    "size_in_bytes": 184921807,
+    "expires_at": "2027-01-30T09:35:30Z",
+    "created_at": "2026-12-31T09:35:37Z"
+   }
+  },
+  {
+   "id": 52940502077,
+   "run_number": 1636,
+   "head_branch": "team/npc",
+   "head_sha": "5e0e8986f46cafa1c3a79f941c360f169ee37496",
+   "display_title": "Figuren schauen, nicken und stehen lebendig",
+   "created_at": "2026-12-31T09:33:44Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.231",
+   "combined": false,
+   "file": {
+    "id": 18319332215,
+    "size_in_bytes": 185658331,
+    "expires_at": "2027-01-30T09:34:44Z",
+    "created_at": "2026-12-31T09:34:54Z"
+   }
   },
   {
    "id": 52940496459,
@@ -687,51 +761,7 @@
     "expires_at": "2027-01-30T06:57:50Z",
     "created_at": "2026-12-31T06:57:56Z"
    }
-  },
-  {
-   "id": 52919410886,
-   "run_number": 1623,
-   "head_branch": "team/stadt",
-   "head_sha": "086e47a5b595c60592f40caa5c5e8c76cee53e67",
-   "display_title": "Schnee ohne Überstrahlen",
-   "created_at": "2026-12-31T06:55:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.218",
-   "combined": true,
-   "file": {
-    "id": 18309854159,
-    "size_in_bytes": 185396869,
-    "expires_at": "2027-01-30T06:57:36Z",
-    "created_at": "2026-12-31T06:57:44Z"
-   }
-  },
-  {
-   "id": 52919410886,
-   "run_number": 1623,
-   "head_branch": "team/stadt",
-   "head_sha": "086e47a5b595c60592f40caa5c5e8c76cee53e67",
-   "display_title": "Schnee ohne Überstrahlen",
-   "created_at": "2026-12-31T06:55:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.218",
-   "combined": false,
-   "file": {
-    "id": 18310213882,
-    "size_in_bytes": 185396543,
-    "expires_at": "2027-01-30T06:56:09Z",
-    "created_at": "2026-12-31T06:56:15Z"
-   }
   }
  ],
- "at": 1798709742479
+ "at": 1798709772910
 }
