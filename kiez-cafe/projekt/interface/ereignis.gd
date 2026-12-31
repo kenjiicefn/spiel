@@ -32,9 +32,9 @@ static func page(u):
 			var chosen=s.event.choice==k or (s.event.stage>0 and s.event.choice<0 and k==2)
 			u.box(x,392,384,137,u.GOLD if chosen else u.PAPER,10)
 			u.txt(option[0],x+18,399,350,34,20)
-			u.txt(option[2],x+18,433,350,44,16,u.SOFT if !chosen else u.INK,0,true)
+			u.txt(E.effect(s,s.event.id,k) if E.has_method("effect") else option[2],x+18,433,350,44,16,u.SOFT if !chosen else u.INK,0,true)
 			if open:
-				var price=6 if s.event.id==E.DELAY and k==1 else option[1]
+				var price=E.price(s,s.event.id,k) if E.has_method("price") else option[1]
 				u.btn("Wählen · %d €"%price if price else "Wählen",x+18,482,348,38,g.send.bind(E.ORDER+k),u.GREEN,17,!g.can_manage(1) or s.money<price)
 			elif chosen: u.txt("Deine Entscheidung",x+18,484,348,34,17,u.INK)
 	u.txt("Zuletzt",100,562,600,34,21)

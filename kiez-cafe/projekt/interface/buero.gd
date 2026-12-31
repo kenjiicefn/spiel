@@ -40,7 +40,7 @@ static func staff(u):
 	u.tab("Eigenschaften",864,146,204,46,"eigenschaften",PALE)
 	for i in 4:
 		var y=246+i*122
-		var member=u.B.TEAM[i] if i<3 else ["Jule","Reinigung",0,70,"Räumt Tische ab und reinigt den Boden."]
+		var member=u.B.TEAM[i] if i<3 else ["Jule","Reinigung",0,160,"Räumt Tische ab und reinigt den Boden."]
 		var hired=s.crew[i] if i<3 else s.care
 		var count=s.staff_tasks[i] if i<3 else s.care_count
 		var stars=s.stars[i]
