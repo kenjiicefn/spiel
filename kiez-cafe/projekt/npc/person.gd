@@ -14,6 +14,9 @@ var gaze=0.
 const CAST=["Benno","Frida","Cem","Yara","Hannes","Malin","Ravi","Ida","Theo","Esra","Anton","Vera","Mika","Noa","Sam","Jule","Fahrer","Spielerin","Spieler"]
 # Shader style, trousers, shoes. Seven sets against twelve figures avoid twins.
 const OUTFITS=[[0,"293a4b","2b211c"],[1,"33383d","d9d4c8"],[2,"6d5b45","4a2d1d"],[0,"4a5140","d9d4c8"],[3,"2b3038","20201f"],[1,"7d6f58","5a3420"],[2,"31455c","26211f"]]
+# People in the street share the faces of the guests, so they dress and dye
+# differently. Per figure: jumper and hair, empty keeps the own hair.
+const STREET=[["7b8f6d","5b3a24"],["4d6a78","2c1c16"],["b9785a",""],["8f4a3a",""],["6b7a4a",""],["2f4a63","3a2418"],["b98a3e",""],["5d4468","9c4a26"],["3f7a7d","16100f"],["a9573f",""],["37404a","a88255"],["cbb998","2b1a16"]]
 static var library={}
 static var paints={}
 
@@ -49,6 +52,10 @@ func build(i,role=-1):
 	var model=library[id].instantiate()
 	set_meta("atelier",CAST[id])
 	var palette=model.get_meta("palette")
+	if role<0 and i>=24:
+		palette=palette.duplicate()
+		palette[1]=Color(STREET[id][0])
+		if STREET[id][1]!="": palette[4]=Color(STREET[id][1])
 	fabric.shader=preload("res://tailor.gdshader")
 	fabric.set_shader_parameter("shoulder_height",1.22 if id%2 else 1.33)
 	for key in ["skin","coat","jeans","hair"]:
