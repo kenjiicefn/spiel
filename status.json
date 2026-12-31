@@ -33,7 +33,7 @@
    "head_sha": "3adcc61418cc3168790607f108ef756e3173bba0",
    "display_title": "Merge pull request #398 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T05:28:56Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -737,5 +737,5 @@
    }
   }
  ],
- "at": 1798694942018
+ "at": 1798694956717
 }
