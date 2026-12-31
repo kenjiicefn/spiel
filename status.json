@@ -33,7 +33,7 @@
    "head_sha": "7f3b234e5f257c0081afee1945d1ac6aa6386d98",
    "display_title": "Merge pull request #438 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T13:06:14Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,8 +47,8 @@
    "head_sha": "ca8ab7b88291efd4b05995ba978bf9cf367ccf98",
    "display_title": "Merge pull request #437 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T13:05:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -717,51 +717,7 @@
     "expires_at": "2027-01-30T10:48:36Z",
     "created_at": "2026-12-31T10:48:45Z"
    }
-  },
-  {
-   "id": 52950728359,
-   "run_number": 1700,
-   "head_branch": "team/npc",
-   "head_sha": "b32cb83f942bed06af01b871f4984ec6f6e9b6c2",
-   "display_title": "Laufwege beachten das Talent von Mika",
-   "created_at": "2026-12-31T10:47:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.295",
-   "combined": true,
-   "file": {
-    "id": 18324755483,
-    "size_in_bytes": 198288479,
-    "expires_at": "2027-01-30T10:48:58Z",
-    "created_at": "2026-12-31T10:49:07Z"
-   }
-  },
-  {
-   "id": 52950728359,
-   "run_number": 1700,
-   "head_branch": "team/npc",
-   "head_sha": "b32cb83f942bed06af01b871f4984ec6f6e9b6c2",
-   "display_title": "Laufwege beachten das Talent von Mika",
-   "created_at": "2026-12-31T10:47:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.295",
-   "combined": false,
-   "file": {
-    "id": 18323372511,
-    "size_in_bytes": 198269233,
-    "expires_at": "2027-01-30T10:48:06Z",
-    "created_at": "2026-12-31T10:48:16Z"
-   }
   }
  ],
- "at": 1798722384496
+ "at": 1798722430832
 }
