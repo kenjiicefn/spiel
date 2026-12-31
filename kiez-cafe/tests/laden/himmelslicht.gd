@@ -30,5 +30,23 @@ func run():
 			steps+=1
 			if steps%10==0: await process_frame
 		assert(steps>1 and last>room*1.2)
+	# The sun sets in small steps, and lamps switched on at noon mean full night.
+	var state=g.state
+	state.weather=0
+	var look=func(minute,evening):
+		state.minute=minute
+		state.evening=evening
+		city.business(state,g.biz,g.wanted(),g.FOOD,g.order_name(),g.offer())
+		return city.daylight.light_energy
+	var before=look.call(900.,false)
+	assert(is_equal_approx(before,1.28))
+	for minute in range(905,1110,5):
+		var energy=look.call(float(minute),false)
+		assert(energy<=before and before-energy<.09)
+		before=energy
+	var dusk=look.call(1111.,true)
+	assert(dusk<before and before-dusk<.3)
+	for minute in range(1115,1205,5): assert(look.call(float(minute),true)<=dusk)
+	assert(is_equal_approx(look.call(1200.,true),.17) and is_equal_approx(look.call(720.,true),.17))
 	print("HIMMELSLICHT OK ",snappedf(city.sky_env.ambient_light_energy,.01))
 	quit()
