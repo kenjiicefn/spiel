@@ -27,6 +27,76 @@
  ],
  "runs": [
   {
+   "id": 52875228071,
+   "run_number": 1460,
+   "head_branch": "team/interface",
+   "head_sha": "7539b6916e7beafef695b9cf673b1d00224dacbe",
+   "display_title": "Gewählte Haarfarbe gilt für Haare und Brauen",
+   "created_at": "2026-12-31T01:01:32Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52875223955,
+   "run_number": 1459,
+   "head_branch": "team/kern",
+   "head_sha": "dd0c4a8339b955f4db2670a73c455c3e445f1eac",
+   "display_title": "Knopfleiste und Koteletten sauber",
+   "created_at": "2026-12-31T01:01:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52875218249,
+   "run_number": 1458,
+   "head_branch": "team/kern",
+   "head_sha": "dd0c4a8339b955f4db2670a73c455c3e445f1eac",
+   "display_title": "Knopfleiste und Koteletten sauber",
+   "created_at": "2026-12-31T01:01:28Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52875212892,
+   "run_number": 1457,
+   "head_branch": "team/npc",
+   "head_sha": "ff76165fd7ebd94859533ce2834935a951a6d28e",
+   "display_title": "Glatte Pullover, freie Brauen und natürlichere Haut",
+   "created_at": "2026-12-31T01:01:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52875206116,
+   "run_number": 1456,
+   "head_branch": "team/npc",
+   "head_sha": "ff76165fd7ebd94859533ce2834935a951a6d28e",
+   "display_title": "Glatte Pullover, freie Brauen und natürlichere Haut",
+   "created_at": "2026-12-31T01:01:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52873954813,
    "run_number": 1455,
    "head_branch": "cafe-weiterentwicklung",
@@ -669,35 +739,7 @@
     "expires_at": "2027-01-29T23:48:18Z",
     "created_at": "2026-12-30T23:48:24Z"
    }
-  },
-  {
-   "id": 52864833725,
-   "run_number": 1436,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6118480b85fc51bc8dd1e64bc194105d6aa4ce57",
-   "display_title": "Merge pull request #344 from kenjiicefn/team/laden",
-   "created_at": "2026-12-30T23:47:04Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52864794414,
-   "run_number": 1435,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8502f3e1d5450d7f060ec03e751059cc15957f5c",
-   "display_title": "Merge pull request #343 from kenjiicefn/team/kern",
-   "created_at": "2026-12-30T23:46:48Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798678456275
+ "at": 1798678896041
 }
