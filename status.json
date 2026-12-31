@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52940522716,
+   "run_number": 1638,
+   "head_branch": "team/interface",
+   "head_sha": "a727febd2cfbaf9a5fbef4c6e10dbe4bc528889e",
+   "display_title": "Neue Spielanzeige und neues Startmenü",
+   "created_at": "2026-12-31T09:33:53Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52940516746,
+   "run_number": 1637,
+   "head_branch": "team/interface",
+   "head_sha": "a727febd2cfbaf9a5fbef4c6e10dbe4bc528889e",
+   "display_title": "Neue Spielanzeige und neues Startmenü",
+   "created_at": "2026-12-31T09:33:50Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52940502077,
    "run_number": 1636,
    "head_branch": "team/npc",
@@ -659,21 +687,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52915428037,
-   "run_number": 1615,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7bd397386da16a6ae910d24f8f057af5702995ea",
-   "display_title": "Merge pull request #401 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T06:23:36Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798709631555
+ "at": 1798709643700
 }
