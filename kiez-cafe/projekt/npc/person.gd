@@ -77,7 +77,7 @@ func build(i,role=-1):
 	model.free()
 	eyebrows=[get_node("Brow0"),get_node("Brow1")]
 	phase=i*1.72
-	calm=.18+.09*(i%5)
+	calm=.34+.1*(i%5)
 	feeling=calm
 	fabric.set_shader_parameter("mood",feeling)
 	scale=Vector3(1.+.046*(i%4),1.+.017*(i%5),1.)
@@ -85,7 +85,7 @@ func build(i,role=-1):
 	shadow=get_child(-1)
 
 # The face follows what happens to the guest, slowly enough to be read.
-var calm=.3
+var calm=.5
 var feeling=.3
 var speaking=0.
 func express(goal,talking,dt=INF):
@@ -342,7 +342,7 @@ func act(s,i,guests):
 			point_at_kiosk(station,id,age)
 			return
 		if slot==0 and age>.35 and age<2.6:
-			want=maxf(calm,.45)
+			want=maxf(calm,.62)
 			says=1.
 	var visit=s.visits[i]
 	if visit.is_empty(): return
@@ -356,7 +356,7 @@ func act(s,i,guests):
 		return
 	if visit[1]<0: return
 	if elapsed>=-head and elapsed<9.:
-		want=.8
+		want=.95
 		if !takeaway or takeaway.get_meta("dish")!=visit[2]:
 			if takeaway: takeaway.queue_free()
 			takeaway=guests.designs[visit[2]].duplicate(0)
@@ -373,7 +373,7 @@ func act(s,i,guests):
 	if visit[1]<0: return
 	age=guests.visit_clock(s.time-visit[0],visit[1])-9.
 	if age<0. or age>=11.5: return
-	want=maxf(calm,.55)
+	want=maxf(calm,.7)
 	# The hand that put the plate down stays there until the first bite.
 	var placed=to_local(guests.dishes[visit[1]].global_position)+Vector3(0,-.025,-.046)
 	if seated<.99:
