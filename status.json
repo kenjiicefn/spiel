@@ -33,12 +33,42 @@
    "head_sha": "2bc8ef7f079acfaebed9158784525b83586d9db2",
    "display_title": "Dienstplan mit Porträts, Motivation und Arbeitszeit",
    "created_at": "2026-12-31T13:48:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.342",
+   "combined": true,
+   "file": {
+    "id": 18334721329,
+    "size_in_bytes": 198365041,
+    "expires_at": "2027-01-30T13:49:43Z",
+    "created_at": "2026-12-31T13:49:53Z"
+   }
+  },
+  {
+   "id": 52975986383,
+   "run_number": 1747,
+   "head_branch": "team/interface",
+   "head_sha": "2bc8ef7f079acfaebed9158784525b83586d9db2",
+   "display_title": "Dienstplan mit Porträts, Motivation und Arbeitszeit",
+   "created_at": "2026-12-31T13:48:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.342",
+   "combined": false,
+   "file": {
+    "id": 18333203954,
+    "size_in_bytes": 198365015,
+    "expires_at": "2027-01-30T13:49:07Z",
+    "created_at": "2026-12-31T13:49:16Z"
+   }
   },
   {
    "id": 52975980828,
@@ -667,51 +697,7 @@
     "expires_at": "2027-01-30T13:18:34Z",
     "created_at": "2026-12-31T13:18:41Z"
    }
-  },
-  {
-   "id": 52970287934,
-   "run_number": 1725,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "032f0cdb69cd9971590f82a2cffaacdfe433cc45",
-   "display_title": "Merge pull request #439 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-31T13:08:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.320",
-   "combined": true,
-   "file": {
-    "id": 18332227595,
-    "size_in_bytes": 198336315,
-    "expires_at": "2027-01-30T13:10:03Z",
-    "created_at": "2026-12-31T13:10:11Z"
-   }
-  },
-  {
-   "id": 52970287934,
-   "run_number": 1725,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "032f0cdb69cd9971590f82a2cffaacdfe433cc45",
-   "display_title": "Merge pull request #439 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-31T13:08:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.320",
-   "combined": false,
-   "file": {
-    "id": 18331782134,
-    "size_in_bytes": 198335809,
-    "expires_at": "2027-01-30T13:09:38Z",
-    "created_at": "2026-12-31T13:09:47Z"
-   }
   }
  ],
- "at": 1798724994664
+ "at": 1798725008047
 }
