@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 52952776504,
+   "run_number": 1714,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2fded55f3afb86e02884295a0e4b2fc79ed4fbb3",
+   "display_title": "Merge pull request #434 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-31T11:02:14Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52952736953,
    "run_number": 1713,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "72799fbc4ff154a797559670c2b1a3aa9a8f581e",
    "display_title": "Merge pull request #433 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T11:01:57Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -105,12 +119,42 @@
    "head_sha": "29cdc196da1d7f57d71b25dc85f190a21a10845d",
    "display_title": "Preise für Maschinen und Ausbauten",
    "created_at": "2026-12-31T11:00:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.305",
+   "combined": true,
+   "file": {
+    "id": 18324092625,
+    "size_in_bytes": 198293405,
+    "expires_at": "2027-01-30T11:02:01Z",
+    "created_at": "2026-12-31T11:02:11Z"
+   }
+  },
+  {
+   "id": 52952518108,
+   "run_number": 1710,
+   "head_branch": "team/ausbau",
+   "head_sha": "29cdc196da1d7f57d71b25dc85f190a21a10845d",
+   "display_title": "Preise für Maschinen und Ausbauten",
+   "created_at": "2026-12-31T11:00:30Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.305",
+   "combined": false,
+   "file": {
+    "id": 18323908556,
+    "size_in_bytes": 198287913,
+    "expires_at": "2027-01-30T11:01:13Z",
+    "created_at": "2026-12-31T11:01:20Z"
+   }
   },
   {
    "id": 52952513250,
@@ -763,5 +807,5 @@
    "common": true
   }
  ],
- "at": 1798714927534
+ "at": 1798714952585
 }
