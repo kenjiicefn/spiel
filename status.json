@@ -33,8 +33,8 @@
    "head_sha": "900a23882757f968bf3cfe5f584656993c73974f",
    "display_title": "Neue Seite Kaffeestation",
    "created_at": "2026-12-31T10:07:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "failure",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -47,12 +47,20 @@
    "head_sha": "900a23882757f968bf3cfe5f584656993c73974f",
    "display_title": "Neue Seite Kaffeestation",
    "created_at": "2026-12-31T10:07:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.265",
+   "combined": true,
+   "file": {
+    "id": 18322045676,
+    "size_in_bytes": 190100910,
+    "expires_at": "2027-01-30T10:08:33Z",
+    "created_at": "2026-12-31T10:08:41Z"
+   }
   },
   {
    "id": 52945183560,
@@ -75,12 +83,20 @@
    "head_sha": "c0794d9ba355a2b09e899077cc238a4b38962453",
    "display_title": "Gekaufte Maschinen stehen sichtbar am Tresen",
    "created_at": "2026-12-31T10:07:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.263",
+   "combined": true,
+   "file": {
+    "id": 18321701216,
+    "size_in_bytes": 190100905,
+    "expires_at": "2027-01-30T10:08:38Z",
+    "created_at": "2026-12-31T10:08:46Z"
+   }
   },
   {
    "id": 52945175564,
@@ -89,12 +105,42 @@
    "head_sha": "87ca9a3673b503fde8d75f616e4ac405f7c70f58",
    "display_title": "Kaffeequalität, Bohnen und eigenes Rösten",
    "created_at": "2026-12-31T10:07:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.262",
+   "combined": true,
+   "file": {
+    "id": 18321847412,
+    "size_in_bytes": 190100903,
+    "expires_at": "2027-01-30T10:08:33Z",
+    "created_at": "2026-12-31T10:08:40Z"
+   }
+  },
+  {
+   "id": 52945175564,
+   "run_number": 1667,
+   "head_branch": "team/spielsystem",
+   "head_sha": "87ca9a3673b503fde8d75f616e4ac405f7c70f58",
+   "display_title": "Kaffeequalität, Bohnen und eigenes Rösten",
+   "created_at": "2026-12-31T10:07:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.262",
+   "combined": false,
+   "file": {
+    "id": 18321263715,
+    "size_in_bytes": 185885349,
+    "expires_at": "2027-01-30T10:08:13Z",
+    "created_at": "2026-12-31T10:08:19Z"
+   }
   },
   {
    "id": 52945170586,
@@ -103,12 +149,20 @@
    "head_sha": "87ca9a3673b503fde8d75f616e4ac405f7c70f58",
    "display_title": "Kaffeequalität, Bohnen und eigenes Rösten",
    "created_at": "2026-12-31T10:07:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.261",
+   "combined": true,
+   "file": {
+    "id": 18322070725,
+    "size_in_bytes": 190089490,
+    "expires_at": "2027-01-30T10:08:35Z",
+    "created_at": "2026-12-31T10:08:44Z"
+   }
   },
   {
    "id": 52945163300,
@@ -117,12 +171,42 @@
    "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
    "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
    "created_at": "2026-12-31T10:07:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.260",
+   "combined": true,
+   "file": {
+    "id": 18321341668,
+    "size_in_bytes": 190100905,
+    "expires_at": "2027-01-30T10:08:32Z",
+    "created_at": "2026-12-31T10:08:39Z"
+   }
+  },
+  {
+   "id": 52945163300,
+   "run_number": 1665,
+   "head_branch": "team/produkte",
+   "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
+   "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
+   "created_at": "2026-12-31T10:07:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.260",
+   "combined": false,
+   "file": {
+    "id": 18320633909,
+    "size_in_bytes": 190074161,
+    "expires_at": "2027-01-30T10:08:05Z",
+    "created_at": "2026-12-31T10:08:12Z"
+   }
   },
   {
    "id": 52945159259,
@@ -153,12 +237,42 @@
    "head_sha": "be6caad78ebb1fbd0cc55703b47741517c73918e",
    "display_title": "Kaffee: Rechte und englische Texte",
    "created_at": "2026-12-31T10:07:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.258",
+   "combined": true,
+   "file": {
+    "id": 18320419520,
+    "size_in_bytes": 190079606,
+    "expires_at": "2027-01-30T10:08:38Z",
+    "created_at": "2026-12-31T10:08:47Z"
+   }
+  },
+  {
+   "id": 52945151316,
+   "run_number": 1663,
+   "head_branch": "team/kern",
+   "head_sha": "be6caad78ebb1fbd0cc55703b47741517c73918e",
+   "display_title": "Kaffee: Rechte und englische Texte",
+   "created_at": "2026-12-31T10:07:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.258",
+   "combined": false,
+   "file": {
+    "id": 18321196948,
+    "size_in_bytes": 185880191,
+    "expires_at": "2027-01-30T10:08:05Z",
+    "created_at": "2026-12-31T10:08:12Z"
+   }
   },
   {
    "id": 52945144960,
@@ -537,35 +651,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52940849662,
-   "run_number": 1648,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "6ffe9d8e62853e8c3e9843277f12a30016786d4a",
-   "display_title": "Merge pull request #412 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T09:36:13Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52940808477,
-   "run_number": 1647,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "762d8d32478e39206ddb14a2691300513005d577",
-   "display_title": "Merge pull request #411 from kenjiicefn/team/npc",
-   "created_at": "2026-12-31T09:35:55Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798711720134
+ "at": 1798711733985
 }
