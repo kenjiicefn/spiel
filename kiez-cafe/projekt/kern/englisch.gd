@@ -2764,4 +2764,6 @@ const TEXTE={
 	"H  /  Handy  /  Kalender":"H  /  Phone  /  Calendar",
 	"Alle sieben Tage beginnt eine neue Jahreszeit. Bei Regen und Schnee kommen weniger Gäste, eine Terrasse gleicht das aus. Im Sommer lockt sie viele an.":"A new season starts every seven days. Fewer guests come in rain and snow, a terrace makes up for that. In summer it draws many in.",
 	"regen schnee winter sommer herbst frühling kalender terrasse feiertag":"rain snow winter summer autumn spring calendar terrace holiday",
+	"LICHTHAUS":"LICHTHAUS",
+	"ANTIQUARIAT":"ANTIQUARIAT",
 }
