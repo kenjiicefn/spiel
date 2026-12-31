@@ -33,12 +33,42 @@
    "head_sha": "e1c2f76ea3f76617ddb6e4922b7e86d59222a030",
    "display_title": "Autos fahren abends mit Licht",
    "created_at": "2026-12-31T05:19:07Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.189",
+   "combined": true,
+   "file": {
+    "id": 18305927215,
+    "size_in_bytes": 185303850,
+    "expires_at": "2027-01-30T05:20:29Z",
+    "created_at": "2026-12-31T05:20:38Z"
+   }
+  },
+  {
+   "id": 52907620836,
+   "run_number": 1594,
+   "head_branch": "team/stadt",
+   "head_sha": "e1c2f76ea3f76617ddb6e4922b7e86d59222a030",
+   "display_title": "Autos fahren abends mit Licht",
+   "created_at": "2026-12-31T05:19:07Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.189",
+   "combined": false,
+   "file": {
+    "id": 18306556034,
+    "size_in_bytes": 185303405,
+    "expires_at": "2027-01-30T05:20:02Z",
+    "created_at": "2026-12-31T05:20:08Z"
+   }
   },
   {
    "id": 52907614960,
@@ -47,12 +77,20 @@
    "head_sha": "e1c2f76ea3f76617ddb6e4922b7e86d59222a030",
    "display_title": "Autos fahren abends mit Licht",
    "created_at": "2026-12-31T05:19:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.188",
+   "combined": true,
+   "file": {
+    "id": 18305458083,
+    "size_in_bytes": 185303848,
+    "expires_at": "2027-01-30T05:20:20Z",
+    "created_at": "2026-12-31T05:20:28Z"
+   }
   },
   {
    "id": 52906756990,
@@ -659,21 +697,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52898969504,
-   "run_number": 1573,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "07ad03a7c29368b7c3aef439fdde02c0c1c82483",
-   "display_title": "Merge pull request #387 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T04:08:18Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798694387262
+ "at": 1798694445454
 }
