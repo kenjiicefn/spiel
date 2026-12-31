@@ -344,7 +344,8 @@ func aim():
 
 # Toasts are as wide as their text.
 func toast(note):
-	if !note.visible or u.g.page!="": return
-	var w=clampf(wide(u.tr(note.text),19)+56.,180.,980.)
-	note.size=Vector2(w,48)
-	note.position=Vector2(roundf(720.-w*.5),718)
+	if !note.visible: return
+	var menu=u.g.page!=""
+	var w=clampf(wide(u.tr(note.text),17 if menu else 19)+56.,180.,980.)
+	note.size=Vector2(w,38 if menu else 48)
+	note.position=Vector2(roundf(720.-w*.5),766 if menu else 718)

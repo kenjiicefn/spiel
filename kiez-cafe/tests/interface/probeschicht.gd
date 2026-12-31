@@ -26,7 +26,7 @@ func look(at):
 func click(word):
 	for b in g.screens.root.find_children("*","Button",true,false):
 		if word=="" and b.text!="": continue
-		if !b.is_queued_for_deletion() and !b.disabled and b.text.begins_with(word):
+		if !b.is_queued_for_deletion() and !b.disabled and (b.text.begins_with(word) or (word!="" and b.tooltip_text.begins_with(word))):
 			b.pressed.emit()
 			tick(.1)
 			return true
