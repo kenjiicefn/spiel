@@ -61,8 +61,20 @@ func _initialize():
 	if src.is_empty(): src="/tmp/barista"
 	var dest="res://stadt/fahrzeuge/"
 	DirAccess.make_dir_recursive_absolute(dest)
-	var driver=bake(load_mesh("Fahrer"),[])
+	var people=range(4).map(func(i): return bake(load_mesh("Fahrer%d"%i),[]))
+	# With "-- Fahrer" only the people at the wheel change.
+	if "Fahrer" in OS.get_cmdline_user_args():
+		for file in DirAccess.get_files_at(dest):
+			var model=load(dest+file).instantiate()
+			model.get_node("Fahrer").mesh=people[seat_of(int(file.get_basename().trim_prefix("park")))+2*int(file.begins_with("park"))&3]
+			var scene=PackedScene.new()
+			if scene.pack(model)!=OK or ResourceSaver.save(scene,dest+file,ResourceSaver.FLAG_COMPRESS)!=OK: quit(1)
+			model.free()
+			print("FAHRER ",file)
+		quit()
+		return
 	for k in 8:
+		var driver=people[seat_of(k)]
 		var body=load_mesh("Fahrzeug%d"%k)
 		if body==null: continue
 		var info=JSON.parse_string(FileAccess.get_file_as_string(src.path_join("Fahrzeug%d.json"%k)))
@@ -85,10 +97,13 @@ func _initialize():
 		for n in model.get_children(): count+=n.mesh.get_faces().size()/3
 		print("FAHRZEUG ",k," ",mesh.get_aabb()," ",count)
 		model.free()
-		if FileAccess.file_exists(src.path_join("Park%d.glb"%k)) and !parked(k,info,driver,dest):
+		if FileAccess.file_exists(src.path_join("Park%d.glb"%k)) and !parked(k,info,people[seat_of(k)+2&3],dest):
 			quit(1)
 			return
 	quit()
+
+# Which of the four people drives car k, the parked twin gets somebody else.
+func seat_of(k): return [0,1,3,2][k%4]
 
 # Same car with a front door that opens, for the parking bays.
 func parked(k,info,driver,dest):
