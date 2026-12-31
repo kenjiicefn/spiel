@@ -444,19 +444,45 @@ def text(word,p,size,c,e,s=0):
     o.rotation_euler=(m.pi/2,0,(m.pi/2*e) if e else (0 if s>0 else m.pi)); b.context.view_layer.objects.active=o
     finish(o,c)
 
-def driver():
+def egg(p,r,c,n=14):
+    b.ops.mesh.primitive_uv_sphere_add(segments=n,ring_count=max(6,n*2//3),radius=.001,location=v(*p)); o=b.context.object; o.scale=(r[0],r[2],r[1]); finish(o,c); smooth(o,60)
+# Skin, shirt, hair, lips. 0 short hair, 1 bob, 2 cap and beard, 3 grey with glasses.
+PEOPLE=[("c98f6b","3f6f86","3a2a22","a3604f"),("e0ae8c","a5552f","6b3d22","b3524c"),("8f5f42","3d5a45","1e1a19","6e4236"),("d9a888","5a4a6b","a9a6a0","a8695a")]
+def driver(k):
     """Upper body, hip at the origin, hands on a wheel 390 mm ahead."""
-    skin,shirt="c98f6b","3f6f86"
-    b.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=.105,location=v(10,400,0)); o=b.context.object; o.scale=(1,.88,1.18); finish(o,skin); smooth(o,60)
-    b.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=.113,location=v(-12,424,0)); o=b.context.object; o.scale=(1,.93,1.05); finish(o,"3a2a22"); smooth(o,60)
-    rod((-10,250,0),(0,320,0),46,skin,14)
+    skin,shirt,hair,lips=PEOPLE[k]; dark="201a19"
+    egg((8,406,0),(100,116,88),skin,24); egg((30,352,0),(72,62,66),skin,18)
+    egg((112,392,0),(17,20,12),skin,10); egg((104,404,0),(12,28,9),skin,10)
+    for z in(-1,1):
+        egg((0,398,z*89),(20,29,10),skin,10)
+        egg((90,418,z*35),(14,12,17),"efe9e0",12); egg((101,417,z*34),(5,8,8),dark,8)
+        tube([(94,440,z*18),(100,444,z*35),(88,438,z*54)],5 if k!=1 else 3.5,hair if k!=3 else "8a8782")
+    tube([(92,356,-24),(101,352,0),(92,356,24)],4.5,lips)
+    if k==2:
+        egg((36,336,0),(74,52,67),hair,18); tube([(98,368,-28),(107,372,0),(98,368,28)],6,hair)
+        egg((-2,446,0),(108,84,95),"2d3f52",22); tube([(60,452,-72),(150,440,-46),(168,436,0),(150,440,46),(60,452,72)],7,"2d3f52"); egg((104,444,0),(62,8,66),"2d3f52",16)
+        egg((-38,408,0),(74,70,86),hair,18)
+    else:
+        egg((-16,436,0),(108,100,95),hair,24); egg((-40,400,0),(72,78,86),hair,18)
+        for z in(-1,1): egg((-6,428,z*78),(34,38,16),hair,10)
+        if k==1:
+            for z in(-1,1): egg((-18,376,z*80),(44,86,22),hair,14)
+            egg((-62,372,0),(48,94,80),hair,16); tube([(74,494,-40),(98,474,8),(74,452,66)],13,hair)
+        if k==3:
+            for z in(-1,1):
+                tube([(108+2*m.cos(a),416+19*m.sin(a),z*35+23*m.cos(a)) for a in[m.tau*i/16 for i in range(17)]],2.4,dark); tube([(104,420,z*58),(10,416,z*92)],2.4,dark)
+            tube([(112,420,-12),(117,423,0),(112,420,12)],2.4,dark)
+    rod((-10,250,0),(4,330,0),48,skin,14)
     lathe(-20,-40,0,[(0,0),(150,0),(168,120),(170,230),(120,290),(56,312),(0,312)],shirt,22); b.context.view_layer.objects.active=None
+    tube([(-10+58*m.cos(a),278,58*m.sin(a)) for a in[m.tau*i/16 for i in range(17)]],11,shirt)
     for s in(-1,1):
-        tube([(-10,215,s*165),(120,110,s*205),(255,75,s*175)],46,shirt); tube([(250,78,s*176),(385,110,s*130)],34,skin)
-    save("Fahrer")
+        tube([(-10,215,s*165),(120,110,s*205),(255,75,s*175)],46,shirt); tube([(250,78,s*176),(372,108,s*134)],30,skin)
+        egg((386,112,s*130),(30,34,24),skin,12); tube([(378,128,s*122),(398,142,s*112),(408,128,s*108)],9,skin)
+    save("Fahrer%d"%k)
 
-jobs=[int(x) for x in sys.argv[1:]] or list(range(8))
+only=sys.argv[1:]==["Fahrer"]
+jobs=[] if only else [int(x) for x in sys.argv[1:]] or list(range(8))
 for k in jobs:
     car(k)
     if k in PARKED: car(k,True)
-if 0 in jobs: driver()
+if only or 0 in jobs: [driver(k) for k in range(4)]
