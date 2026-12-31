@@ -33,7 +33,7 @@
    "head_sha": "ad1a57e6b681cc082016fbbbac668703c72251f6",
    "display_title": "Merge pull request #366 from kenjiicefn/team/stadt",
    "created_at": "2026-12-31T01:58:47Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -727,5 +727,5 @@
    "common": true
   }
  ],
- "at": 1798682337462
+ "at": 1798682351268
 }
