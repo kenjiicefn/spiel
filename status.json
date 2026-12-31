@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52867433076,
+   "run_number": 1441,
+   "head_branch": "team/kern",
+   "head_sha": "ae9069fc409e3d332047fa71c7a063cf9ff5234b",
+   "display_title": "Runde Iris, saubere Haarkante und Ohren bei allen Figuren",
+   "created_at": "2026-12-31T00:05:39Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52867428691,
+   "run_number": 1440,
+   "head_branch": "team/kern",
+   "head_sha": "ae9069fc409e3d332047fa71c7a063cf9ff5234b",
+   "display_title": "Runde Iris, saubere Haarkante und Ohren bei allen Figuren",
+   "created_at": "2026-12-31T00:05:37Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52867422758,
+   "run_number": 1439,
+   "head_branch": "team/npc",
+   "head_sha": "2cbb4a58ea810afb8cc79d31e516ad623f556d14",
+   "display_title": "Neue Frisuren, Brauen und glattere Kleidung für alle Figuren",
+   "created_at": "2026-12-31T00:05:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52867417996,
+   "run_number": 1438,
+   "head_branch": "team/npc",
+   "head_sha": "2cbb4a58ea810afb8cc79d31e516ad623f556d14",
+   "display_title": "Neue Frisuren, Brauen und glattere Kleidung für alle Figuren",
+   "created_at": "2026-12-31T00:05:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52864872763,
    "run_number": 1437,
    "head_branch": "cafe-weiterentwicklung",
@@ -653,21 +709,7 @@
     "expires_at": "2027-01-29T23:23:30Z",
     "created_at": "2026-12-30T23:23:37Z"
    }
-  },
-  {
-   "id": 52861219836,
-   "run_number": 1417,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "993877250919500eaa9f7f89aa0ddc9321c1e11a",
-   "display_title": "Merge pull request #337 from kenjiicefn/team/laden",
-   "created_at": "2026-12-30T23:22:10Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798674564633
+ "at": 1798675547898
 }
