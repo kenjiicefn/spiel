@@ -110,6 +110,8 @@ func run():
 	s.open=true
 	s.requested=0
 	s.second=-1
+	# A guest with a single order.
+	s.sold=7
 	s.guest_group=G.NEIGHBOUR
 	s.arrive=s.time-2.
 	s.last=-99.

@@ -2,7 +2,7 @@ extends SceneTree
 # Plays the first eight days with one pair of hands and checks the pace: money
 # and levels grow, nothing is bought out on the first day, wishes of the café
 # such as more guests really bring more guests.
-const PACE=5.
+const PACE=3.
 const STEP=.25
 var g
 var s
