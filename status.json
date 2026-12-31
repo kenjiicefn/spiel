@@ -33,12 +33,42 @@
    "head_sha": "25f6e66e7be2ba90d55a1fbc6a675038f977aeae",
    "display_title": "Gerätetests nutzen forget() der Wegsuche",
    "created_at": "2026-12-31T13:38:25Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.335",
+   "combined": true,
+   "file": {
+    "id": 18333787675,
+    "size_in_bytes": 198365295,
+    "expires_at": "2027-01-30T13:39:32Z",
+    "created_at": "2026-12-31T13:39:38Z"
+   }
+  },
+  {
+   "id": 52974581745,
+   "run_number": 1740,
+   "head_branch": "team/ausbau",
+   "head_sha": "25f6e66e7be2ba90d55a1fbc6a675038f977aeae",
+   "display_title": "Gerätetests nutzen forget() der Wegsuche",
+   "created_at": "2026-12-31T13:38:25Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.335",
+   "combined": false,
+   "file": {
+    "id": 18333881077,
+    "size_in_bytes": 198359572,
+    "expires_at": "2027-01-30T13:39:08Z",
+    "created_at": "2026-12-31T13:39:15Z"
+   }
   },
   {
    "id": 52974577947,
@@ -61,7 +91,7 @@
    "head_sha": "be7c84ef43b1df2f20b092b813beea769b2b16d8",
    "display_title": "Schattensteuerung ohne regelmäßigen Aussetzer",
    "created_at": "2026-12-31T13:38:21Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -681,5 +711,5 @@
    }
   }
  ],
- "at": 1798724319858
+ "at": 1798724393760
 }
