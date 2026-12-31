@@ -114,6 +114,9 @@ func update(s,b,food):
 	var count=visible_items.size()
 	var columns=4 if current else 2
 	var per_col=ceili(float(count)/columns)
+	# A short menu fills the wooden board with larger rows.
+	var pitch=.198 if current else clampf(.96/per_col,.198,.3)
+	var grow=pitch/.198
 	for i in rows[current].size():
 		var trio=rows[current][i]
 		var item=int(i/5)*per_col+i%5
@@ -123,6 +126,12 @@ func update(s,b,food):
 		var entry=visible_items[item]
 		var id=entry[0]
 		var icon=trio[3]
+		var y=.335-(i%5+.5)*pitch
+		var left=trio[0].position.x-.043
+		for l in 3: trio[l].position.y=y
+		trio[1].position.x=left+.25*grow
+		icon.position=Vector3(left+.162*grow,y-.016*grow,.164)
+		icon.scale=Vector3.ONE*.44*grow
 		if icon.get_meta("dish",-1)!=id:
 			for previous in icon.get_children():
 				previous.hide()
@@ -131,8 +140,8 @@ func update(s,b,food):
 			icon.add_child(preload("res://produkte/teller.gd").make(id))
 		trio[0].text="●"
 		trio[0].modulate=Color("6dffb0" if entry[3] else "97a0aa")
-		fit(trio[1],entry[1],.509 if current else 1.43,.1 if current else .126)
-		fit(trio[2],"%d €"%entry[2],.247 if current else .38,.097 if current else .123)
+		fit(trio[1],entry[1],.509 if current else 1.65-.25*grow,.1 if current else .126*grow)
+		fit(trio[2],"%d €"%entry[2],.247 if current else .38,.097 if current else .123*grow)
 
 var mastery_labels=[]
 var xp_bar
@@ -163,7 +172,7 @@ func talent_board(city):
 func progress(s):
 	var stats=preload("res://ausbau/progress.gd")
 	var free=stats.points(s)
-	var line="Level %d    /    %d Punkte"%[stats.rank(s),free]
+	var line="Level %d    /    Punkte: %d"%[stats.rank(s),free]
 	if level_text.text!=line: level_text.text=line
 	var width=1.06*stats.fraction(s)
 	xp_bar.visible=width>0
