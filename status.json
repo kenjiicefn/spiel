@@ -27,13 +27,55 @@
  ],
  "runs": [
   {
+   "id": 52950166328,
+   "run_number": 1694,
+   "head_branch": "team/interface",
+   "head_sha": "bd4298e3bcc3c626125bad8824bd65fef6a0d0f7",
+   "display_title": "Lieferwagenseite ohne alte Filialdaten",
+   "created_at": "2026-12-31T10:43:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52950161914,
+   "run_number": 1693,
+   "head_branch": "team/interface",
+   "head_sha": "bd4298e3bcc3c626125bad8824bd65fef6a0d0f7",
+   "display_title": "Lieferwagenseite ohne alte Filialdaten",
+   "created_at": "2026-12-31T10:43:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52950155564,
+   "run_number": 1692,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3aabc9b6934b609010dd304bf8e4d6b12d18728e",
+   "display_title": "Merge pull request #428 from kenjiicefn/team/laden",
+   "created_at": "2026-12-31T10:43:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52950147547,
    "run_number": 1691,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "f569bb3a07e143fdf88cd41c331a4cc1eaa21811",
    "display_title": "Merge pull request #427 from kenjiicefn/team/stadt",
    "created_at": "2026-12-31T10:43:00Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -607,109 +649,7 @@
     "login": "kenjiicefn"
    },
    "common": false
-  },
-  {
-   "id": 52945186638,
-   "run_number": 1670,
-   "head_branch": "team/interface",
-   "head_sha": "900a23882757f968bf3cfe5f584656993c73974f",
-   "display_title": "Neue Seite Kaffeestation",
-   "created_at": "2026-12-31T10:07:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.265",
-   "combined": true,
-   "file": {
-    "id": 18322045676,
-    "size_in_bytes": 190100910,
-    "expires_at": "2027-01-30T10:08:33Z",
-    "created_at": "2026-12-31T10:08:41Z"
-   }
-  },
-  {
-   "id": 52945183560,
-   "run_number": 1669,
-   "head_branch": "team/laden",
-   "head_sha": "c0794d9ba355a2b09e899077cc238a4b38962453",
-   "display_title": "Gekaufte Maschinen stehen sichtbar am Tresen",
-   "created_at": "2026-12-31T10:07:25Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 52945180457,
-   "run_number": 1668,
-   "head_branch": "team/laden",
-   "head_sha": "c0794d9ba355a2b09e899077cc238a4b38962453",
-   "display_title": "Gekaufte Maschinen stehen sichtbar am Tresen",
-   "created_at": "2026-12-31T10:07:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.263",
-   "combined": true,
-   "file": {
-    "id": 18321701216,
-    "size_in_bytes": 190100905,
-    "expires_at": "2027-01-30T10:08:38Z",
-    "created_at": "2026-12-31T10:08:46Z"
-   }
-  },
-  {
-   "id": 52945175564,
-   "run_number": 1667,
-   "head_branch": "team/spielsystem",
-   "head_sha": "87ca9a3673b503fde8d75f616e4ac405f7c70f58",
-   "display_title": "Kaffeequalität, Bohnen und eigenes Rösten",
-   "created_at": "2026-12-31T10:07:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.262",
-   "combined": true,
-   "file": {
-    "id": 18321847412,
-    "size_in_bytes": 190100903,
-    "expires_at": "2027-01-30T10:08:33Z",
-    "created_at": "2026-12-31T10:08:40Z"
-   }
-  },
-  {
-   "id": 52945175564,
-   "run_number": 1667,
-   "head_branch": "team/spielsystem",
-   "head_sha": "87ca9a3673b503fde8d75f616e4ac405f7c70f58",
-   "display_title": "Kaffeequalität, Bohnen und eigenes Rösten",
-   "created_at": "2026-12-31T10:07:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.262",
-   "combined": false,
-   "file": {
-    "id": 18321263715,
-    "size_in_bytes": 185885349,
-    "expires_at": "2027-01-30T10:08:13Z",
-    "created_at": "2026-12-31T10:08:19Z"
-   }
   }
  ],
- "at": 1798713782790
+ "at": 1798713797876
 }
