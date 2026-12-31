@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52875437049,
+   "run_number": 1466,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "cc97f17c7d50816be14c394b107a640644be413c",
+   "display_title": "Merge pull request #352 from kenjiicefn/team/npc",
+   "created_at": "2026-12-31T01:03:06Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52875249799,
    "run_number": 1465,
    "head_branch": "team/stadt",
@@ -89,12 +103,42 @@
    "head_sha": "7539b6916e7beafef695b9cf673b1d00224dacbe",
    "display_title": "Gewählte Haarfarbe gilt für Haare und Brauen",
    "created_at": "2026-12-31T01:01:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.56",
+   "combined": true,
+   "file": {
+    "id": 18292722701,
+    "size_in_bytes": 181472314,
+    "expires_at": "2027-01-30T01:02:51Z",
+    "created_at": "2026-12-31T01:02:59Z"
+   }
+  },
+  {
+   "id": 52875233612,
+   "run_number": 1461,
+   "head_branch": "team/interface",
+   "head_sha": "7539b6916e7beafef695b9cf673b1d00224dacbe",
+   "display_title": "Gewählte Haarfarbe gilt für Haare und Brauen",
+   "created_at": "2026-12-31T01:01:35Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.56",
+   "combined": false,
+   "file": {
+    "id": 18292372300,
+    "size_in_bytes": 181467498,
+    "expires_at": "2027-01-30T01:02:47Z",
+    "created_at": "2026-12-31T01:02:58Z"
+   }
   },
   {
    "id": 52875228071,
@@ -103,12 +147,20 @@
    "head_sha": "7539b6916e7beafef695b9cf673b1d00224dacbe",
    "display_title": "Gewählte Haarfarbe gilt für Haare und Brauen",
    "created_at": "2026-12-31T01:01:32Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.55",
+   "combined": true,
+   "file": {
+    "id": 18292204357,
+    "size_in_bytes": 181472315,
+    "expires_at": "2027-01-30T01:02:52Z",
+    "created_at": "2026-12-31T01:03:01Z"
+   }
   },
   {
    "id": 52875223955,
@@ -161,12 +213,20 @@
    "head_sha": "dd0c4a8339b955f4db2670a73c455c3e445f1eac",
    "display_title": "Knopfleiste und Koteletten sauber",
    "created_at": "2026-12-31T01:01:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.53",
+   "combined": true,
+   "file": {
+    "id": 18292142645,
+    "size_in_bytes": 181468158,
+    "expires_at": "2027-01-30T01:02:55Z",
+    "created_at": "2026-12-31T01:03:03Z"
+   }
   },
   {
    "id": 52875212892,
@@ -175,12 +235,42 @@
    "head_sha": "ff76165fd7ebd94859533ce2834935a951a6d28e",
    "display_title": "Glatte Pullover, freie Brauen und natürlichere Haut",
    "created_at": "2026-12-31T01:01:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.52",
+   "combined": true,
+   "file": {
+    "id": 18291693936,
+    "size_in_bytes": 181468068,
+    "expires_at": "2027-01-30T01:02:40Z",
+    "created_at": "2026-12-31T01:02:48Z"
+   }
+  },
+  {
+   "id": 52875212892,
+   "run_number": 1457,
+   "head_branch": "team/npc",
+   "head_sha": "ff76165fd7ebd94859533ce2834935a951a6d28e",
+   "display_title": "Glatte Pullover, freie Brauen und natürlichere Haut",
+   "created_at": "2026-12-31T01:01:25Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.52",
+   "combined": false,
+   "file": {
+    "id": 18292112697,
+    "size_in_bytes": 181467510,
+    "expires_at": "2027-01-30T01:02:47Z",
+    "created_at": "2026-12-31T01:02:55Z"
+   }
   },
   {
    "id": 52875206116,
@@ -671,51 +761,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52867433076,
-   "run_number": 1441,
-   "head_branch": "team/kern",
-   "head_sha": "ae9069fc409e3d332047fa71c7a063cf9ff5234b",
-   "display_title": "Runde Iris, saubere Haarkante und Ohren bei allen Figuren",
-   "created_at": "2026-12-31T00:05:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.36",
-   "combined": true,
-   "file": {
-    "id": 18288049579,
-    "size_in_bytes": 181334063,
-    "expires_at": "2027-01-30T00:06:49Z",
-    "created_at": "2026-12-31T00:06:56Z"
-   }
-  },
-  {
-   "id": 52867433076,
-   "run_number": 1441,
-   "head_branch": "team/kern",
-   "head_sha": "ae9069fc409e3d332047fa71c7a063cf9ff5234b",
-   "display_title": "Runde Iris, saubere Haarkante und Ohren bei allen Figuren",
-   "created_at": "2026-12-31T00:05:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.36",
-   "combined": false,
-   "file": {
-    "id": 18289955418,
-    "size_in_bytes": 180477279,
-    "expires_at": "2027-01-30T00:07:04Z",
-    "created_at": "2026-12-31T00:07:12Z"
-   }
   }
  ],
- "at": 1798678980097
+ "at": 1798678995221
 }
