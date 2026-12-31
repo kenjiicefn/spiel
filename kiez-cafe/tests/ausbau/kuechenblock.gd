@@ -87,8 +87,7 @@ func run():
 		moved+=1
 		walls[[k,place[1]]]=true
 		if moved%4==0:
-			way.routes.clear()
-			way.floor_cells.clear()
+			way.forget()
 			for goal in s.sites.map(func(p): return p+Vector2(0,.9))+[g.city.station_point(Vector2(2.72,-3.1)),g.city.station_point(Vector2(3.8,-3.18)),g.dispatch.source(g,2)]:
 				assert(!way.path([P.DOOR,goal]).is_empty(),str([goal,K.places,s.sites]))
 		if moved>=60: break
