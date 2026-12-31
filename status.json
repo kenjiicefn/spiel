@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 52875474358,
+   "run_number": 1467,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bf711113d43a0fee2057803a8982f6d1babc5fd1",
+   "display_title": "Merge pull request #353 from kenjiicefn/team/kern",
+   "created_at": "2026-12-31T01:03:23Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52875437049,
    "run_number": 1466,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "cc97f17c7d50816be14c394b107a640644be413c",
    "display_title": "Merge pull request #352 from kenjiicefn/team/npc",
    "created_at": "2026-12-31T01:03:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,12 +61,42 @@
    "head_sha": "62eac7e0afb28e0bec2ee897817a0744fad03a8a",
    "display_title": "Ladentüren schließen ohne Spalt",
    "created_at": "2026-12-31T01:01:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.60",
+   "combined": true,
+   "file": {
+    "id": 18293040389,
+    "size_in_bytes": 181472316,
+    "expires_at": "2027-01-30T01:03:04Z",
+    "created_at": "2026-12-31T01:03:12Z"
+   }
+  },
+  {
+   "id": 52875249799,
+   "run_number": 1465,
+   "head_branch": "team/stadt",
+   "head_sha": "62eac7e0afb28e0bec2ee897817a0744fad03a8a",
+   "display_title": "Ladentüren schließen ohne Spalt",
+   "created_at": "2026-12-31T01:01:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.60",
+   "combined": false,
+   "file": {
+    "id": 18293230061,
+    "size_in_bytes": 181471720,
+    "expires_at": "2027-01-30T01:02:41Z",
+    "created_at": "2026-12-31T01:02:49Z"
+   }
   },
   {
    "id": 52875246031,
@@ -61,12 +105,20 @@
    "head_sha": "62eac7e0afb28e0bec2ee897817a0744fad03a8a",
    "display_title": "Ladentüren schließen ohne Spalt",
    "created_at": "2026-12-31T01:01:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.59",
+   "combined": true,
+   "file": {
+    "id": 18291109821,
+    "size_in_bytes": 181472329,
+    "expires_at": "2027-01-30T01:03:11Z",
+    "created_at": "2026-12-31T01:03:20Z"
+   }
   },
   {
    "id": 52875242078,
@@ -75,12 +127,42 @@
    "head_sha": "7b1e301bf005d32a25de8a789fd64cbe8852b1f4",
    "display_title": "Bilder im Waschraum frei von der Türschiene",
    "created_at": "2026-12-31T01:01:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.58",
+   "combined": true,
+   "file": {
+    "id": 18291549508,
+    "size_in_bytes": 181472373,
+    "expires_at": "2027-01-30T01:03:03Z",
+    "created_at": "2026-12-31T01:03:11Z"
+   }
+  },
+  {
+   "id": 52875242078,
+   "run_number": 1463,
+   "head_branch": "team/laden",
+   "head_sha": "7b1e301bf005d32a25de8a789fd64cbe8852b1f4",
+   "display_title": "Bilder im Waschraum frei von der Türschiene",
+   "created_at": "2026-12-31T01:01:38Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.58",
+   "combined": false,
+   "file": {
+    "id": 18293105288,
+    "size_in_bytes": 181467398,
+    "expires_at": "2027-01-30T01:02:25Z",
+    "created_at": "2026-12-31T01:02:30Z"
+   }
   },
   {
    "id": 52875237202,
@@ -89,12 +171,20 @@
    "head_sha": "7b1e301bf005d32a25de8a789fd64cbe8852b1f4",
    "display_title": "Bilder im Waschraum frei von der Türschiene",
    "created_at": "2026-12-31T01:01:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.57",
+   "combined": true,
+   "file": {
+    "id": 18292990713,
+    "size_in_bytes": 181472316,
+    "expires_at": "2027-01-30T01:03:02Z",
+    "created_at": "2026-12-31T01:03:10Z"
+   }
   },
   {
    "id": 52875233612,
@@ -703,65 +793,7 @@
     "expires_at": "2027-01-30T00:13:05Z",
     "created_at": "2026-12-31T00:13:13Z"
    }
-  },
-  {
-   "id": 52867778242,
-   "run_number": 1443,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "60556f815221f4a735b327f50f471c27152fef56",
-   "display_title": "Merge pull request #347 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T00:08:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.38",
-   "combined": true,
-   "file": {
-    "id": 18289821538,
-    "size_in_bytes": 181334088,
-    "expires_at": "2027-01-30T00:09:24Z",
-    "created_at": "2026-12-31T00:09:32Z"
-   }
-  },
-  {
-   "id": 52867778242,
-   "run_number": 1443,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "60556f815221f4a735b327f50f471c27152fef56",
-   "display_title": "Merge pull request #347 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T00:08:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.38",
-   "combined": false,
-   "file": {
-    "id": 18289264082,
-    "size_in_bytes": 181333616,
-    "expires_at": "2027-01-30T00:09:11Z",
-    "created_at": "2026-12-31T00:09:20Z"
-   }
-  },
-  {
-   "id": 52867735305,
-   "run_number": 1442,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d0d179a044d787242d8a8c0869aee70f7dcde78c",
-   "display_title": "Merge pull request #346 from kenjiicefn/team/npc",
-   "created_at": "2026-12-31T00:07:45Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798678995221
+ "at": 1798679008337
 }
