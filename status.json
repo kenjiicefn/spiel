@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52940590263,
+   "run_number": 1642,
+   "head_branch": "team/ausbau",
+   "head_sha": "7c6c891903fd8a4fabc32c2703fa9d93409902d1",
+   "display_title": "Räume: Modelle gebündelt, leichte Schatten",
+   "created_at": "2026-12-31T09:34:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52940584993,
+   "run_number": 1641,
+   "head_branch": "team/ausbau",
+   "head_sha": "7c6c891903fd8a4fabc32c2703fa9d93409902d1",
+   "display_title": "Räume: Modelle gebündelt, leichte Schatten",
+   "created_at": "2026-12-31T09:34:20Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52940552285,
    "run_number": 1640,
    "head_branch": "team/laden",
@@ -47,7 +75,7 @@
    "head_sha": "a47bc579abcfb74cec05d04cfe1cbe7de482d327",
    "display_title": "Café: Modelle gebündelt, leichte Schatten",
    "created_at": "2026-12-31T09:34:03Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -673,21 +701,7 @@
     "expires_at": "2027-01-30T06:25:34Z",
     "created_at": "2026-12-31T06:25:43Z"
    }
-  },
-  {
-   "id": 52915529885,
-   "run_number": 1618,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7c44518713d5f9b9b4362892b9a02d2855ebd65d",
-   "display_title": "Merge pull request #404 from kenjiicefn/team/npc",
-   "created_at": "2026-12-31T06:24:27Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798709658774
+ "at": 1798709672318
 }
