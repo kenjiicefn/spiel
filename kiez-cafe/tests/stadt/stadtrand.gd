@@ -44,6 +44,7 @@ func run():
 		assert(edge.night.visible==dark)
 		assert(edge.glowing.size()>4 and edge.glowing.all(func(m): return m.emission_enabled==dark))
 		assert(edge.beams.size()==g.city.cars.size() and edge.beams[0].visible==dark)
+		assert(edge.tails.size()>=6 and edge.tails.all(func(m): return (m.get_shader_parameter("tail")>0.)==dark))
 	# The pavement in front of the new bays stays walkable.
 	for z in range(-19,5):
 		assert(g.city.allowed(Vector2(16.75,z)),"%d"%z)
