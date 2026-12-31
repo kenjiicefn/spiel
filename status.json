@@ -117,12 +117,42 @@
    "head_sha": "a47bc579abcfb74cec05d04cfe1cbe7de482d327",
    "display_title": "Café: Modelle gebündelt, leichte Schatten",
    "created_at": "2026-12-31T09:34:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.235",
+   "combined": true,
+   "file": {
+    "id": 18320181317,
+    "size_in_bytes": 184921819,
+    "expires_at": "2027-01-30T09:35:26Z",
+    "created_at": "2026-12-31T09:35:34Z"
+   }
+  },
+  {
+   "id": 52940552285,
+   "run_number": 1640,
+   "head_branch": "team/laden",
+   "head_sha": "a47bc579abcfb74cec05d04cfe1cbe7de482d327",
+   "display_title": "Café: Modelle gebündelt, leichte Schatten",
+   "created_at": "2026-12-31T09:34:06Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.235",
+   "combined": false,
+   "file": {
+    "id": 18318324359,
+    "size_in_bytes": 184607480,
+    "expires_at": "2027-01-30T09:34:53Z",
+    "created_at": "2026-12-31T09:35:01Z"
+   }
   },
   {
    "id": 52940544335,
@@ -189,12 +219,20 @@
    "head_sha": "a727febd2cfbaf9a5fbef4c6e10dbe4bc528889e",
    "display_title": "Neue Spielanzeige und neues Startmenü",
    "created_at": "2026-12-31T09:33:50Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.232",
+   "combined": true,
+   "file": {
+    "id": 18318473492,
+    "size_in_bytes": 185673273,
+    "expires_at": "2027-01-30T09:35:12Z",
+    "created_at": "2026-12-31T09:35:21Z"
+   }
   },
   {
    "id": 52940502077,
@@ -693,29 +731,7 @@
     "expires_at": "2027-01-30T06:56:09Z",
     "created_at": "2026-12-31T06:56:15Z"
    }
-  },
-  {
-   "id": 52919406716,
-   "run_number": 1622,
-   "head_branch": "team/stadt",
-   "head_sha": "086e47a5b595c60592f40caa5c5e8c76cee53e67",
-   "display_title": "Schnee ohne Überstrahlen",
-   "created_at": "2026-12-31T06:55:26Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.217",
-   "combined": true,
-   "file": {
-    "id": 18310863518,
-    "size_in_bytes": 185396860,
-    "expires_at": "2027-01-30T06:56:38Z",
-    "created_at": "2026-12-31T06:56:45Z"
-   }
   }
  ],
- "at": 1798709727094
+ "at": 1798709742479
 }
