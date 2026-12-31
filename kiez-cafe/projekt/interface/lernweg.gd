@@ -3,10 +3,10 @@ const P=preload("res://ausbau/progress.gd")
 const W=preload("res://spielsystem/winter.gd")
 const HINTS=[
 	[3,"Möbel einrichten","B  ·  Anvisieren und mit E aufnehmen","R dreht, X lagert Zusatzmöbel ein."],
-	[5,"Neue Rezepte","M  ·  Rezepte öffnen","Verkäufe schalten Lizenzen frei."],
-	[12,"Ladenschutz verfügbar","M  ·  Personal → Sicherheit","Alex schützt die fertigen Waren."],
-	[20,"Kassenschutz verfügbar","M  ·  Personal → Sicherheit","Schütze die Kasse vor Zahlungsverlust."],
-	[30,"Bestellterminals verfügbar","M  ·  Wohnstudio → Möbel kaufen","Zwei Geräte im Erdgeschoss möglich."]
+	[5,"Neue Rezepte","M   →   Speisekarte","Verkäufe schalten Lizenzen frei."],
+	[12,"Ladenschutz verfügbar","M   →   Personal   →   Wachdienst","Alex schützt die fertigen Waren."],
+	[20,"Kassenschutz verfügbar","M   →   Personal   →   Wachdienst","Schütze die Kasse vor Zahlungsverlust."],
+	[30,"Bestellterminals verfügbar","M   →   Einrichtung   →   Wohnstudio","Zwei Geräte im Erdgeschoss möglich."]
 ]
 var text=[]
 var remaining=0.
@@ -61,11 +61,11 @@ func step(g,dt):
 		var key="dish"+str(i)
 		if s.winter.sold>=dish[5] and !(s.winter.recipes&(1<<i)) and !seen.has(key):
 			seen[key]=true
-			text=["Neu   ·   "+dish[0],"M   →   Hauskarte","Lizenz für %d € verfügbar."%dish[4]]
+			text=["Neu   ·   "+dish[0],"M   →   Speisekarte   →   Spezialitäten","Lizenz für %d € verfügbar."%dish[4]]
 			remaining=9.
 			return
 
 func draw(ui,x):
 	if text.is_empty(): return
 	ui.draw_style_box(ui.style("133c35f5",12),Rect2(x,256,338,108))
-	for i in 3: ui.tag(x+16,265+i*30,306,30,text[i],ui.GOLD if !i else ui.PAPER,16)
+	for i in 3: ui.tag(x+16,265+i*30,306,30,ui.g.controls.named(tr(text[i])),ui.GOLD if !i else ui.PAPER,16)
