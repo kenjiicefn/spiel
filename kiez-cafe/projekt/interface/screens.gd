@@ -33,18 +33,22 @@ var tech=preload("res://interface/technik.gd").new()
 
 var look=preload("res://interface/anzeige.gd").new()
 const Shopping=preload("res://interface/marktkorb.gd")
+var padding=preload("res://interface/gamepad.gd").new()
 var table_menu=preload("res://interface/tischkarte.gd").new()
 func _input(event):
 	if g.page=="table_menu" and table_menu.handle(self,event):
 		get_viewport().set_input_as_handled()
 		return
+	if g.page!="" and padding.handle(self,event):
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventJoypadButton and event.pressed and g.page!="" and event.button_index in [JOY_BUTTON_DPAD_DOWN,JOY_BUTTON_DPAD_UP,JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_RIGHT]:
 		if !get_viewport().gui_get_focus_owner():
-			for button in root.find_children("*","Button",true,false):
-				if button.is_visible_in_tree() and !button.disabled and button.focus_mode!=Control.FOCUS_NONE:
-					button.grab_focus()
-					get_viewport().set_input_as_handled()
-					return
+			var button=padding.choose(self)
+			if button:
+				button.grab_focus()
+				get_viewport().set_input_as_handled()
+				return
 	if event is InputEventKey and event.pressed and !event.echo and event.keycode==KEY_C:
 		if g.playing and g.page=="marktkorb":
 			g.resume()
@@ -71,6 +75,7 @@ func _input(event):
 func setup(parent):
 	koopfigur.name="Koopfigur"
 	parent.add_child(koopfigur)
+	padding.setup.call_deferred(self)
 	g = parent
 	root = g.panel
 	dress()
@@ -145,9 +150,11 @@ func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 		if k == "disabled": tone = Color("eae8df" if light or !night() else "19332e")
 		a.add_theme_stylebox_override(k, style(tone, mini(11,int(h*.32))))
 		a.add_theme_color_override("font_" + ("" if k == "normal" else k + "_") + "color", Color(("737b74" if light or !night() else "6d857b") if k == "disabled" else (INK if light else PAPER)))
+	# The marked button keeps its own text colour, white on gold cannot be read.
+	a.add_theme_color_override("font_focus_color",Color(INK if light else PAPER))
 	var focus_ring=style("00000000",mini(12,int(h*.34)))
 	focus_ring.set_border_width_all(3)
-	focus_ring.border_color=Color("da812a")
+	focus_ring.border_color=Color(INK if color==GOLD else "da812a")
 	a.add_theme_stylebox_override("focus",focus_ring)
 	a.focus_mode = Control.FOCUS_ALL if !off else Control.FOCUS_NONE
 	a.disabled = off
@@ -286,6 +293,7 @@ func help_back():
 func refresh():
 	work.visit(self)
 	clear()
+	padding.after(self)
 	var name = g.page
 	if name=="table_menu":
 		table_menu.show(self)
@@ -805,6 +813,7 @@ func step(dt):
 	hints.step(g,dt)
 	look.toast(g.note)
 	koopfigur.update_players(g)
+	koopfigur.calls.step(dt)
 	placement_preview()
 	if g.page=="desktop" and is_instance_valid(desk_time): update_time()
 	if g.page in ["terminal","coffee","pay"] and signature!=key(): refresh()
@@ -886,6 +895,7 @@ func _draw():
 		look.extraction(ratio,"Extraktion   ·   " + (("Perfekt" if s.precision[i] else "Standard") if s.attempt[i] else "Im grünen Bereich antippen"),look.PAPER)
 	look.prompt(get_process_delta_time())
 	complaint(s)
+	koopfigur.calls.draw(self)
 	look.aim()
 func decor():
 	var s = g.state

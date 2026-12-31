@@ -38,6 +38,17 @@ jobs={**{"Brille%d%d"%(s,k+1):(lambda s=s,c=c:brille(s,c)) for s in(0,1) for k,c
  "Deckenrosette":rosette,"Kamerarohr":lambda:lathe(0,0,0,[(.021,0),(.021,1)],"b7bebe/metal",16),"Kugelgelenk":gelenk,"Netzport":port,"Netzkabel":kabel,
  **{"Netzled%d"%k:(lambda k=k:lathe_f(0,0,0,.016,.006,["1b2c33/enamel","53f4b4/lamp"][k],18)) for k in(0,1)},**{"Statusleiste%d"%k:(lambda k=k:box(0,0,0,.92,.018,.02,["a88a53/metal","54edd3/lamp"][k],.004)) for k in(0,1)},
  **{"Meldeleiste%d"%k:(lambda k=k:box(0,0,0,.114,.077,.5,["49efb0/lamp","ff4535/lamp"][k],.014)) for k in(0,1)},"Podest":podest}
+def nadel():
+    """Points at a spot on the ground, the tip is the origin."""
+    lathe(0,0,0,[(0,0),(.012,.02),(.03,.07),(.075,.17),(.118,.27),(.128,.33),(.118,.385),(.085,.43),(.04,.452),(0,.456)],"f0b45c/enamel",32)
+    for s in(-1,1):
+        ball(0,.33,s*.112,.052,.07,.03,"4a2b1b/enamel",20,12); tube([(.016*m.sin(k*m.pi/6),.268+k*.0207,s*(.112+.0312*m.sin(m.pi*(k+.6)/7.2))) for k in range(7)],.0042,"d79a63/enamel",7)
+def welle(): lathe(0,0,0,[(.17,0),(.21,0),(.216,.004),(.21,.012),(.17,.012),(.164,.006),(.17,0)],"f0b45c/enamel",48)
+def blase():
+    """Speech plate one metre wide and .3 high, the tail ends at the origin."""
+    box(0,.25,0,1,.3,.035,"173a37/enamel",.017); box(0,.25,.004,.97,.27,.034,"fbf6ea/plain",.016)
+    for k in range(8): w=.1*(1-k/8.); box(0,.106-.0125*k,0,w+.014,.0135,.035,"173a37/enamel",0); box(0,.112-.0125*k,.004,w,.0135,.034,"fbf6ea/plain",0)
+jobs.update({"Hinweisnadel":nadel,"Hinweisring":welle,"Zurufblase":blase})
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()

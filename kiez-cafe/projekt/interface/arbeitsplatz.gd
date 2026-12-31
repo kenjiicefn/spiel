@@ -76,6 +76,7 @@ func shell(u,page):
 	u.btn("Suchen",1010,26,108,41,g.menu.bind("finden"),"2c5256",17,g.lesson.active).tooltip_text="Funktion suchen  ·  Strg + K"
 	u.txt(u.look.grouped(g.state.money)+" €",1126,23,186,46,22,u.PAPER,2)
 	u.btn("×",1330,26,47,41,g.resume,"2c5256",25)
+	u.padding.legend(u)
 	u.box(42,79,1356,52,u.PAPER,0)
 	u.box(42,130,1356,1,"d4dfdd",0)
 	if g.page=="technik" and g.previous=="teamroom":

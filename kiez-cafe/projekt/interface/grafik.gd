@@ -43,9 +43,9 @@ static func bindings(u):
 		u.btn("Taste …" if waiting else c.label(i),x+174,y+6,168,44,c.listen.bind(u.g,i),u.GOLD if waiting else dark,18)
 	u.txt(c.notice if c.notice else "Feld wählen und neue Taste drücken. Esc bricht die Eingabe ab.",625,431,716,40,18,u.MINT)
 	u.txt("Gamepad",624,491,480,51,30,u.PAPER)
-	var pad=[["Linker Stick","Laufen"],["Rechter Stick","Umsehen"],["A  /  X","Aktion / Sprung"],["LB  /  RB","Sprint / Drehen"],["Y  /  Back","Büro / Karte"],["Start  /  B","Pause / Zurück"],["Kreuz  ↑  ↓","Handy / Fegen"],["Kreuz  ←  →","Ablegen / Tür, Sitzen"],["L-Stick","Bauen"],["R-Stick","Einkaufskorb"]]
+	var pad=[["Linker Stick","Laufen"],["Rechter Stick","Umsehen"],["A  /  X","Aktion / Sprung"],["LB  /  RB","Sprint / Drehen"],["Y  /  Back","Büro / Karte"],["Start  /  B","Pause / Zurück"],["Kreuz  ↑  ↓","Handy / Fegen"],["Kreuz  ←  →","Ablegen / Tür, Sitzen"],["L-Stick","Bauen"],["R-Stick","Einkaufskorb"],["LT","Im Koop zeigen"],["LB  /  RB","Menü: Bereich"]]
 	for i in pad.size():
 		var x=624+i%2*365
-		var y=546+int(i/2)*38
+		var y=540+int(i/2)*33
 		u.txt(pad[i][0],x,y,141,33,16,u.GOLD)
 		u.txt(pad[i][1],x+145,y,212,33,17,u.PAPER)
