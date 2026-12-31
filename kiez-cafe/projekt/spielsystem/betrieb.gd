@@ -2,6 +2,7 @@ extends RefCounted
 const Workshop=preload("res://spielsystem/werkstatt.gd")
 const District=preload("res://spielsystem/viertel.gd")
 const Tours=preload("res://spielsystem/touren.gd")
+const Coffee=preload("res://spielsystem/kaffee.gd")
 const Ausbau=preload("res://ausbau/ausbau.gd")
 const Goal=preload("res://spielsystem/schichtziel.gd")
 const Service=preload("res://spielsystem/service.gd")
@@ -150,15 +151,19 @@ func brew(s, i, automatic=false):
 	if M.Events.power_cut(s): return "Stromausfall bis 14:30 Uhr"
 	var j = missing(s, i)
 	if j >= 0: return ING[j] + " fehlt   ·   Einkauf im Cafébüro"
+	if Coffee.lacking(s,i): return Coffee.lacking(s,i)
 	var unit=M.device(i)
 	if s.device_wear[unit]>=100: return "Wartung im Kassenbuch erforderlich"
 	s.uses+=1
-	s.device_wear[unit]=mini(100,s.device_wear[unit]+1)
+	if unit>1 or Coffee.wears(s,unit): s.device_wear[unit]=mini(100,s.device_wear[unit]+1)
 	s.wear=s.device_wear.max()
 	for ing in M.Recipe.parts(s,i,RECIPE[i]): s.pantry[ing] -= 1
 	M.balance_stock(s)
 	s.jobs[i] = (2.0 if i < 2 else 4.0) * (0.5 if s.fast else 1.0)
 	s.jobs[i] *= 1.0 - 0.03 * s.skills[13]
+	if i<2:
+		s.jobs[i]*=Coffee.speed(s,i)
+		Coffee.brewed(s,i,1,automatic)
 	if i>=8:
 		s.jobs[i]=[9.,5.,6.,8.,4.,6.][int((i-8)/2)]*(.7 if s.projects[3] else 1.)
 	if i in [2,4,5,6,7,8,9,14,15]: s.jobs[i]*=1.-.03*Progress.training_rank(s,1)
@@ -222,6 +227,7 @@ func sell(s, auto, card=false, kiosk=false):
 		if usable<items.count(id): return g.FOOD[id]+" fehlt"
 	if security_event(s,2,items): return s.safety_news
 	var previous_quality=s.quality
+	var cup_stars=0
 	var amount = g.offer()+tip(s)
 	for item in items:
 		s.stock[item] -= 1
@@ -229,6 +235,8 @@ func sell(s, auto, card=false, kiosk=false):
 		var excellent=s.selects[item]>0
 		if item<2:
 			excellent=not s.cups[item].is_empty() and s.cups[item][0][1]
+			amount+=Coffee.tip(Service.taste(s,item))
+			if item==items[0]: cup_stars=Coffee.stars(Service.taste(s,item))
 			Service.consume(s,item,1)
 		elif excellent: s.selects[item]-=1
 		if excellent:
@@ -241,7 +249,7 @@ func sell(s, auto, card=false, kiosk=false):
 		amount+=3
 		result+="   ·   "+["Apfel","Orange","Birne"][side]+" inklusive (+3 €)"
 	Service.review(s,s.quality>previous_quality)
-	amount-=M.sale(s,items[0],amount)
+	amount-=M.sale(s,items[0],amount,cup_stars)
 	var station=g.Lounge.active(s)
 	var origin=Vector2.ZERO if station.is_empty() else g.Lounge.customer(station)
 	var next_item=s.parallel_item if !g.Lounge.active(s,true).is_empty() else -1
@@ -418,6 +426,8 @@ func needs_help(s):
 	return s.money<6
 
 func action(s, i, actor = 1):
+	if i in [Coffee.ORDER+70,Coffee.ORDER+71]: return Service.batch(self,s,i-Coffee.ORDER-70,4)
+	if i>=Coffee.ORDER and i<Coffee.ORDER+70: return Coffee.action(game.get_ref(),s,i)
 	if i>=Tours.ORDER and i<Tours.ORDER+20: return Tours.action(game.get_ref(),s,i)
 	if i>=SIDE_ORDER and i<SIDE_ORDER+140: return set_side(s,i-SIDE_ORDER)
 	if i>=M.Recipe.ORDER and i<M.Recipe.ORDER+40: return M.Recipe.action(s,i)
@@ -596,7 +606,9 @@ func express_sale(s,number,peer):
 	var side=fresh_side(s,id)
 	if side>=0: amount+=3
 	s.stock[id]-=1
-	if id<2: Service.consume(s,id,1)
+	if id<2:
+		amount+=Coffee.tip(Service.taste(s,id))
+		Service.consume(s,id,1)
 	else: s.selects[id]=maxi(0,s.selects[id]-1)
 	if id>=4: s.special_sales[id-4]+=1
 	s.money+=amount
@@ -646,6 +658,7 @@ func advance(s, dt):
 	preload("res://spielsystem/winter.gd").advance(s,game.get_ref())
 	var g = game.get_ref()
 	Tours.step(g,s)
+	Coffee.step(g,s)
 	District.hold(s)
 	var w = g.wanted()
 	if s.minute<1200.:
