@@ -91,12 +91,20 @@
    "head_sha": "96de26e8b341d75e2050615562c8ad66dbe502ea",
    "display_title": "Kellerwand passt zur Tür Team WC",
    "created_at": "2026-12-31T00:49:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.47",
+   "combined": true,
+   "file": {
+    "id": 18290844337,
+    "size_in_bytes": 181467939,
+    "expires_at": "2027-01-30T00:51:34Z",
+    "created_at": "2026-12-31T00:51:43Z"
+   }
   },
   {
    "id": 52873665961,
@@ -689,29 +697,7 @@
     "expires_at": "2027-01-29T23:46:17Z",
     "created_at": "2026-12-30T23:46:24Z"
    }
-  },
-  {
-   "id": 52864555853,
-   "run_number": 1433,
-   "head_branch": "team/stadt",
-   "head_sha": "bbc4aec193090aa391d64f365c2e7fa3548841f1",
-   "display_title": "Bäume mit Rinde und Wurzeln, nichts steht mehr ineinander",
-   "created_at": "2026-12-30T23:45:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.28",
-   "combined": true,
-   "file": {
-    "id": 18287748680,
-    "size_in_bytes": 180477277,
-    "expires_at": "2027-01-29T23:46:15Z",
-    "created_at": "2026-12-30T23:46:21Z"
-   }
   }
  ],
- "at": 1798678301223
+ "at": 1798678318109
 }
