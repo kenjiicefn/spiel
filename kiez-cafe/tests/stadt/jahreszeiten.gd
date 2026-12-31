@@ -8,7 +8,7 @@ func run():
 	g.set_process(false)
 	g.shot=true
 	g.start(false)
-	var paint=load("res://stadt/bausatz.gd").material()
+	var paint=load("res://stadt/bausatz.gd").material(2)
 	var spring=g.city.find_child("Fruehling",true,false)
 	var autumn=g.city.find_child("Herbst",true,false)
 	var winter=g.city.find_child("Winter",true,false)

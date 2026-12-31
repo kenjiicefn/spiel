@@ -59,6 +59,7 @@ var models={}
 var boards=[]
 var board_status=[]
 var showrooms=[]
+var visitors
 var van
 var shutters=[]
 var hazard=[]
@@ -88,6 +89,9 @@ func build(c):
 	game=c.get_parent()
 	c.add_child(self)
 	for shop in 2: hall(shop)
+	visitors=preload("res://stadt/kundschaft.gd").new()
+	add_child(visitors)
+	visitors.setup(CENTRES,3.65)
 	Deli.build(self)
 	build_express()
 	cooling=preload("res://stadt/kuehlung.gd").new()
@@ -156,6 +160,11 @@ func hall(shop):
 	add_child(shell)
 	shell.position=base
 	Kit.single(shell,"Kaufhaus%d"%shop)
+	var upstairs=Kit.single(room,"Etage%d"%shop)
+	upstairs.position=base
+	# Sofa, table and presents, or the bench, the timber and the tins of paint.
+	for area in [[[1.12,.35,2.48,1.05],[1.88,1.68,.94,.9],[-2.1,.88,1.6,.8],[3.62,2.0,.6,.58]],[[1.2,1.02,2.2,.86],[-2.32,.3,2.05,.72],[.04,.52,.58,.4],[3.7,.45,.55,.55]]][shop]:
+		obstacles.append(Rect2(x+300.+area[0]-.16,23.+area[1]-.16,area[2]+.32,area[3]+.32))
 	var back=Kit.single(room,"Rueckwand%d"%shop)
 	back.position=base+Vector3(1,3.65,10.92)
 	back.rotation.y=PI
@@ -543,6 +552,7 @@ func update(dt):
 	for j in showrooms.size():
 		var near=game.cam.global_position.distance_squared_to(Vector3(CENTRES[j],2,28))<900.
 		if showrooms[j].visible!=near: showrooms[j].visible=near
+	visitors.step(s.time,game.cam.global_position,dt)
 	for index in cashiers.size():
 		var clerk=cashiers[index]
 		if clerk.global_position.distance_squared_to(game.cam.global_position)>256.: continue

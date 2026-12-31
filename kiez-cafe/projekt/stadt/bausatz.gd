@@ -6,22 +6,31 @@ const TILE=32.
 # From here on the light version of a model is enough.
 const FERN=21.
 static var meshes={}
-static var paint
+static var paints={}
 var batches={}
 
-static func material():
-	if paint==null:
-		paint=ShaderMaterial.new()
-		paint.shader=load("res://stadt/bausatz.gdshader")
+# Three coats: closed models, models with open sheets and trees in the wind.
+const COATS=["","_offen","_baum"]
+static func coat(kind):
+	if kind.begins_with("Baum") and kind!="Baumscheibe": return 2
+	return 1 if mesh(kind).has_meta("offen") else 0
+
+static func material(tree=0):
+	if !paints.has(tree):
+		var paint=ShaderMaterial.new()
+		paint.shader=load("res://stadt/bausatz%s.gdshader"%COATS[tree])
 		paint.set_shader_parameter("surface",load("res://surface.png"))
 		paint.set_shader_parameter("oak",load("res://ware/oak.png"))
-	return paint
+		paints[tree]=paint
+	return paints[tree]
 
 # 0 spring, 1 summer, 2 autumn, 3 winter. Every model of the kit shares the paint.
 static func season(id,fresh=false):
-	material().set_shader_parameter("spring",1. if id==0 else 0.)
-	material().set_shader_parameter("autumn",1. if id==2 else 0.)
-	material().set_shader_parameter("snow",(1. if fresh else .72) if id==3 else 0.)
+	for tree in COATS.size():
+		var paint=material(tree)
+		paint.set_shader_parameter("spring",1. if id==0 else 0.)
+		paint.set_shader_parameter("autumn",1. if id==2 else 0.)
+		paint.set_shader_parameter("snow",(1. if fresh else .72) if id==3 else 0.)
 
 static var pane
 # Transparent paint for window panes.
@@ -76,7 +85,7 @@ func batch(kind,name_,spots):
 	node.multimesh=multi
 	# Readable without a graphics card too, unlike the instances themselves.
 	node.set_meta("orte",spots.map(func(spot): return spot[0]))
-	node.material_override=material()
+	node.material_override=material(coat(kind))
 	add_child(node)
 	return node
 

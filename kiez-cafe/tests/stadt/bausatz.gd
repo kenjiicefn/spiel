@@ -17,7 +17,7 @@ func run():
 	var Kit=load("res://stadt/bausatz.gd")
 	var kinds={}
 	for node in g.city.kit.get_children():
-		assert(node.material_override==Kit.material())
+		assert(node.material_override in [Kit.material(0),Kit.material(1),Kit.material(2)])
 		assert(node.multimesh.use_colors and node.multimesh.instance_count>0)
 		kinds[str(node.name).get_slice("_",0)]=true
 	for kind in ["Fahrbahn","Gully","Muelleimer","Laterne","Ampel","Baum0","Marktladen","Depot","Poller"]: assert(kinds.has(kind),kind)
