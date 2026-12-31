@@ -96,7 +96,7 @@ func _ready():
 	lounge()
 	city()
 	g.finish()
-	shop_mats = g.sight+[Fit.paint(true)]
+	shop_mats = g.sight+Fit.coats(true)
 	add_child(bulbs)
 	# The first string hangs behind the order monitors, not across them.
 	var rows=[-.86,2.94,5.29]
