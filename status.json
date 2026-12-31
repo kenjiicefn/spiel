@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52951017290,
+   "run_number": 1703,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bf91819ae8fdfcf56c28b8b898dbf3e7cca4c6bf",
+   "display_title": "Merge pull request #431 from kenjiicefn/team/npc",
+   "created_at": "2026-12-31T10:49:22Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52950738803,
    "run_number": 1702,
    "head_branch": "team/interface",
@@ -99,12 +113,42 @@
    "head_sha": "b32cb83f942bed06af01b871f4984ec6f6e9b6c2",
    "display_title": "Laufwege beachten das Talent von Mika",
    "created_at": "2026-12-31T10:47:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.295",
+   "combined": true,
+   "file": {
+    "id": 18324755483,
+    "size_in_bytes": 198288479,
+    "expires_at": "2027-01-30T10:48:58Z",
+    "created_at": "2026-12-31T10:49:07Z"
+   }
+  },
+  {
+   "id": 52950728359,
+   "run_number": 1700,
+   "head_branch": "team/npc",
+   "head_sha": "b32cb83f942bed06af01b871f4984ec6f6e9b6c2",
+   "display_title": "Laufwege beachten das Talent von Mika",
+   "created_at": "2026-12-31T10:47:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.295",
+   "combined": false,
+   "file": {
+    "id": 18323372511,
+    "size_in_bytes": 198269233,
+    "expires_at": "2027-01-30T10:48:06Z",
+    "created_at": "2026-12-31T10:48:16Z"
+   }
   },
   {
    "id": 52950723754,
@@ -757,5 +801,5 @@
    "common": true
   }
  ],
- "at": 1798714133848
+ "at": 1798714165345
 }
