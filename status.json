@@ -33,12 +33,42 @@
    "head_sha": "0cf262afde37dc314aca1af95df6f7a801360699",
    "display_title": "Merge pull request #422 from kenjiicefn/team/spielsystem",
    "created_at": "2026-12-31T10:09:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.269",
+   "combined": true,
+   "file": {
+    "id": 18321102869,
+    "size_in_bytes": 190100907,
+    "expires_at": "2027-01-30T10:10:30Z",
+    "created_at": "2026-12-31T10:10:37Z"
+   }
+  },
+  {
+   "id": 52945436052,
+   "run_number": 1674,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "0cf262afde37dc314aca1af95df6f7a801360699",
+   "display_title": "Merge pull request #422 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-31T10:09:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.269",
+   "combined": false,
+   "file": {
+    "id": 18321427276,
+    "size_in_bytes": 190088445,
+    "expires_at": "2027-01-30T10:10:05Z",
+    "created_at": "2026-12-31T10:10:11Z"
+   }
   },
   {
    "id": 52945426898,
@@ -47,8 +77,8 @@
    "head_sha": "250e86e8f67c3bbc900ad42494022ae512f57078",
    "display_title": "Merge pull request #421 from kenjiicefn/team/produkte",
    "created_at": "2026-12-31T10:09:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -665,21 +695,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52940899008,
-   "run_number": 1650,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "14560e5e8422b84b3808c8a911adfcfac5d4cd17",
-   "display_title": "Merge pull request #414 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T09:36:34Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798711782043
+ "at": 1798711844046
 }
