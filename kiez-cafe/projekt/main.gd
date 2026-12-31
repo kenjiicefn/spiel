@@ -214,7 +214,8 @@ func _ready():
 	screens.setup(self)
 	ui.add_child(panel)
 	ui.move_child(note, -1)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Bildformat.fit(self)
+	get_viewport().size_changed.connect(fit_window)
 	multiplayer.connected_to_server.connect( func(): hello.rpc_id(1))
 	multiplayer.peer_disconnected.connect(disconnected)
 	multiplayer.connection_failed.connect( func(): leave();message("Verbindung fehlgeschlagen"))
@@ -247,13 +248,15 @@ func menu(name):
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if panel.visible else Input.MOUSE_MODE_CAPTURED
 	screens.open(name)
 const Graphics=preload("res://kern/grafik.gd")
+const Bildformat=preload("res://kern/bildformat.gd")
+func fit_window(): Bildformat.fit(self)
 func apply_options():
 	controls.read(options)
 	Graphics.apply(self)
 	sensitivity = options.get_value("game", "mouse", 0.0024)
 	sound.settings(options.get_value("game", "music", 0.16), options.get_value("game", "effects", 0.65))
 	sound.traffic_volume=options.get_value("game","traffic",.24)
-	cam.fov = options.get_value("game", "view", 69.0)
+	Bildformat.fit(self)
 const Sprache=preload("res://kern/sprache.gd")
 func set_language():
 	var next="en" if Sprache.current()=="de" else "de"
