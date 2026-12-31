@@ -19,14 +19,22 @@ static var paints={}
 
 # Hair, brows and clothes use a fixed Blender palette. Player customization
 # duplicates its own overrides before recolouring them.
-static func paint_for(tone):
-	if !paints.has(tone):
+static func paint_for(tone,strands=false):
+	var key=[tone,strands]
+	if !paints.has(key):
 		var paint=StandardMaterial3D.new()
 		paint.albedo_color=tone
 		paint.roughness=.77
 		paint.cull_mode=BaseMaterial3D.CULL_DISABLED
-		paints[tone]=paint
-	return paints[tone]
+		if strands:
+			# Grey strands darken the tone, so it starts a little lighter.
+			paint.albedo_color=Color(tone).lightened(.06)
+			paint.albedo_texture=preload("res://npc/straehnen.res")
+			paint.roughness=.7
+			paint.metallic_specular=.22
+			paint.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		paints[key]=paint
+	return paints[key]
 
 var shadow
 
@@ -56,7 +64,7 @@ func build(i,role=-1):
 		elif fabric.shader.code.contains("uniform float look_yaw"):
 			face_parts[part]=part.position
 		if part.name in ["Hair","Brow0","Brow1"]:
-			part.material_override=paint_for(palette[4])
+			part.material_override=paint_for(palette[4],part.name=="Hair")
 			if part.name in ["Brow0","Brow1"]:
 				part.visibility_range_end=9.
 				part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
