@@ -85,7 +85,6 @@ void vertex(){
   float blink=smoothstep(.0,.069,t)*(1.-smoothstep(.102,.216,t));
   VERTEX.y=mix(VERTEX.y,eye_y-.002,.97*blink);
   VERTEX.z-=.006*blink;
-  if(part==7)VERTEX.x+=(.0018+.0025*impatience)*sin((1.09+impatience)*TIME+seed*9.);
  }
  if(part==5){
   VERTEX.y-=impatience*.009*smoothstep(.006,.035,abs(local.x));
@@ -279,13 +278,40 @@ void fragment(){
  if(id==1)c=coat;
  if(id==2)c=jeans;
  if(id==3)c=local.y<.019?mix(shoe,vec3(.62,.58,.52),.75):shoe;
+ // The brows are models of their own, the old painted ones become skin.
+ if(id==4 && local.z>.068 && abs(local.x)<.0555 && abs(local.y-(shoulder_height<1.28?1.516:1.659))<.0245){id=0;c=skin;}
  if(id==4)c=hair;
- if(abs(local.x)>.072 && local.z<.056 && local.z>-.008 && (abs(local.y-1.625)<.033 || abs(local.y-1.486)<.03) && id==4)c=skin;
- if(id==6)c=vec3(.74,.67,.59);
- if(id==7){
-  vec2 eye=vec2(abs(local.x)-.03,local.y-(shoulder_height<1.28?1.498:1.64));
-  c=mix(vec3(.015,.009,.006),vec3(.134,.075,.038),smoothstep(.003,.005,length(eye)));
-  c+=vec3(.77,.85,.87)*(1.-smoothstep(.0008,.0022,length(eye-vec2(.002,.003))));
+ if(id==4 && abs(local.x)>.045){
+  // Trimmed hairline: a sideburn that tapers in front of the ear and a clean
+  // edge above the nape, both just inside the coloured triangles.
+  float up=local.y-(small?1.498:1.64);
+  float front=.054+(up>0.?.5*up:.42*up)-local.z;
+  float low=up+.041-.35*max(0.,-local.z);
+  float edge=min(front,low);
+  float soft=max(.0006,.7*fwidth(edge));
+  // The ear keeps its skin down to the canal, deeper parts are darker.
+  float ear=1.-length(vec2(up+.016,local.z-(small?.004:.013))/vec2(small?.036:.039,small?.025:.029));
+  float bare=max(1.-smoothstep(-soft,soft,edge),abs(local.x)>.058?smoothstep(0.,.05,ear):0.);
+  c=mix(hair,skin*(1.-.3*smoothstep(.1,.6,ear)*(1.-smoothstep(.066,.079,abs(local.x)))),bare);
+ }
+ if(id==6 || id==7){
+  // Round iris on the eyeball, whatever the triangles below it look like.
+  float who=fract(dot(coat,vec3(3.21,7.19,1.43))+dot(hair,vec3(1.6,2.4,6.1)));
+  float look=(.0018+.0025*impatience)*sin((1.09+impatience)*TIME+who*9.);
+  vec2 eye=vec2(local.x-sign(local.x)*(small?.0289:.0296)-look,local.y-(small?1.4985:1.6402));
+  float d=length(eye);
+  float soft=clamp(fwidth(d),.0002,.002);
+  float bright=dot(hair,vec3(.33));
+  vec3 iris=bright>.32?vec3(.1,.17,.22):(who>.6?vec3(.11,.105,.04):vec3(.12,.058,.026));
+  iris*=.65+.75*smoothstep(.0028,.0058,d)-.55*smoothstep(.0054,.0066,d);
+  c=vec3(.76,.7,.63)*(1.-.35*smoothstep(.001,.008,eye.y));
+  float inside=1.-smoothstep(.0066-soft,.0066+soft,d);
+  id=inside>.5 && local.z>.09?7:6;
+  if(local.z>.09){
+   c=mix(c,iris,inside);
+   c=mix(vec3(.008),c,smoothstep(.0029-soft,.0029+soft,d));
+   c+=vec3(.77,.85,.87)*(1.-smoothstep(.0008,.0022,length(eye-vec2(.002,.0027))));
+  }
  }
  if(id==5) id=0;
  if(id==0){
