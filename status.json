@@ -77,12 +77,20 @@
    "head_sha": "02d01a48ee20c7821df64f4bf2fb74a710c43e5f",
    "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
    "created_at": "2026-12-31T03:32:10Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.140",
+   "combined": true,
+   "file": {
+    "id": 18300611953,
+    "size_in_bytes": 183369024,
+    "expires_at": "2027-01-30T03:33:36Z",
+    "created_at": "2026-12-31T03:33:45Z"
+   }
   },
   {
    "id": 52893650710,
@@ -703,51 +711,7 @@
     "expires_at": "2027-01-30T03:08:09Z",
     "created_at": "2026-12-31T03:08:18Z"
    }
-  },
-  {
-   "id": 52891333263,
-   "run_number": 1523,
-   "head_branch": "team/kern",
-   "head_sha": "40fed231ca6b3a962759c846afb75ce845b1b3ac",
-   "display_title": "Texte der Probeschicht, Einkaufstest unabhängig vom Regalplatz",
-   "created_at": "2026-12-31T03:06:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.118",
-   "combined": true,
-   "file": {
-    "id": 18299796430,
-    "size_in_bytes": 183367305,
-    "expires_at": "2027-01-30T03:08:07Z",
-    "created_at": "2026-12-31T03:08:15Z"
-   }
-  },
-  {
-   "id": 52891333263,
-   "run_number": 1523,
-   "head_branch": "team/kern",
-   "head_sha": "40fed231ca6b3a962759c846afb75ce845b1b3ac",
-   "display_title": "Texte der Probeschicht, Einkaufstest unabhängig vom Regalplatz",
-   "created_at": "2026-12-31T03:06:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.118",
-   "combined": false,
-   "file": {
-    "id": 18299426548,
-    "size_in_bytes": 183284050,
-    "expires_at": "2027-01-30T03:07:43Z",
-    "created_at": "2026-12-31T03:07:51Z"
-   }
   }
  ],
- "at": 1798688028428
+ "at": 1798688040339
 }
