@@ -33,12 +33,42 @@
    "head_sha": "e31bd06c0e96d9a957735b5728feab308622ac3a",
    "display_title": "Merge pull request #380 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T03:35:42Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.142",
+   "combined": true,
+   "file": {
+    "id": 18300982923,
+    "size_in_bytes": 183369049,
+    "expires_at": "2027-01-30T03:37:26Z",
+    "created_at": "2026-12-31T03:37:35Z"
+   }
+  },
+  {
+   "id": 52894984073,
+   "run_number": 1547,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e31bd06c0e96d9a957735b5728feab308622ac3a",
+   "display_title": "Merge pull request #380 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T03:35:42Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.142",
+   "combined": false,
+   "file": {
+    "id": 18300941994,
+    "size_in_bytes": 183368605,
+    "expires_at": "2027-01-30T03:36:35Z",
+    "created_at": "2026-12-31T03:36:42Z"
+   }
   },
   {
    "id": 52894546369,
@@ -637,73 +667,7 @@
     "expires_at": "2027-01-30T03:07:55Z",
     "created_at": "2026-12-31T03:08:03Z"
    }
-  },
-  {
-   "id": 52891349149,
-   "run_number": 1526,
-   "head_branch": "team/interface",
-   "head_sha": "23d3a1e346efeaf16c01d3ffb0f3bb7a90416246",
-   "display_title": "Probeschicht erklärt Nehmen, Abstellen und Kassieren",
-   "created_at": "2026-12-31T03:06:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.121",
-   "combined": true,
-   "file": {
-    "id": 18299244407,
-    "size_in_bytes": 183367305,
-    "expires_at": "2027-01-30T03:08:05Z",
-    "created_at": "2026-12-31T03:08:11Z"
-   }
-  },
-  {
-   "id": 52891346233,
-   "run_number": 1525,
-   "head_branch": "team/stadt",
-   "head_sha": "c3beda5fbcacd4f06a35327d1d6ed8e0bd2b7a10",
-   "display_title": "Depot: Seitengänge begehbar, Plakate an den Kaufhaustreppen",
-   "created_at": "2026-12-31T03:06:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.120",
-   "combined": true,
-   "file": {
-    "id": 18299092194,
-    "size_in_bytes": 183367303,
-    "expires_at": "2027-01-30T03:07:51Z",
-    "created_at": "2026-12-31T03:07:58Z"
-   }
-  },
-  {
-   "id": 52891346233,
-   "run_number": 1525,
-   "head_branch": "team/stadt",
-   "head_sha": "c3beda5fbcacd4f06a35327d1d6ed8e0bd2b7a10",
-   "display_title": "Depot: Seitengänge begehbar, Plakate an den Kaufhaustreppen",
-   "created_at": "2026-12-31T03:06:47Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.120",
-   "combined": false,
-   "file": {
-    "id": 18299402584,
-    "size_in_bytes": 183364553,
-    "expires_at": "2027-01-30T03:08:02Z",
-    "created_at": "2026-12-31T03:08:10Z"
-   }
   }
  ],
- "at": 1798688155701
+ "at": 1798688270714
 }
