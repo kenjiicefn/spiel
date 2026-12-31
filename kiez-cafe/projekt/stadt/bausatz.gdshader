@@ -133,7 +133,7 @@ void fragment(){
   float lane=abs(abs(abs(p.z-14.)-2.05)-.8);
   float need=p.y>.25?.12:(road?.93+.5*(1.-smoothstep(.2,.5,lane)):.66);
   float cover=open?up*smoothstep(need-.1,need+.1,lay+snow*.5):0.;
-  c=mix(c,vec3(.62,.67,.74)*(1.+.12*tex.g),cover*.94);
+  c=mix(c,vec3(.55,.565,.585)*(1.+.12*tex.g),cover*.94);
   rough=mix(rough,.78,cover);
   shine*=1.-cover;
   spec=mix(spec,.35,cover);
