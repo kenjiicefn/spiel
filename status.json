@@ -27,6 +27,118 @@
  ],
  "runs": [
   {
+   "id": 52898754508,
+   "run_number": 1570,
+   "head_branch": "team/npc",
+   "head_sha": "51622e38c644290448a963afda2412c5015b70b3",
+   "display_title": "Terrasse füllt sich bei schlechtem Wetter zuletzt",
+   "created_at": "2026-12-31T04:06:37Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52898749397,
+   "run_number": 1569,
+   "head_branch": "team/npc",
+   "head_sha": "51622e38c644290448a963afda2412c5015b70b3",
+   "display_title": "Terrasse füllt sich bei schlechtem Wetter zuletzt",
+   "created_at": "2026-12-31T04:06:35Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52898746928,
+   "run_number": 1568,
+   "head_branch": "team/laden",
+   "head_sha": "521ad7c68fd26821e2c8f707698ba219ddd7b312",
+   "display_title": "Weicher Sonnenuntergang",
+   "created_at": "2026-12-31T04:06:34Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52898743184,
+   "run_number": 1567,
+   "head_branch": "team/laden",
+   "head_sha": "521ad7c68fd26821e2c8f707698ba219ddd7b312",
+   "display_title": "Weicher Sonnenuntergang",
+   "created_at": "2026-12-31T04:06:32Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52898740422,
+   "run_number": 1566,
+   "head_branch": "team/interface",
+   "head_sha": "4402050305978704e7db5ebd1e8fbf99f336d095",
+   "display_title": "Handbuch: Wetter und Jahreszeiten",
+   "created_at": "2026-12-31T04:06:31Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52898734914,
+   "run_number": 1565,
+   "head_branch": "team/interface",
+   "head_sha": "4402050305978704e7db5ebd1e8fbf99f336d095",
+   "display_title": "Handbuch: Wetter und Jahreszeiten",
+   "created_at": "2026-12-31T04:06:28Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52898732828,
+   "run_number": 1564,
+   "head_branch": "team/kern",
+   "head_sha": "b4bb25f2162975cab52803a76e4bf1d0e733452a",
+   "display_title": "Handbuch: Wetter und Jahreszeiten übersetzt",
+   "created_at": "2026-12-31T04:06:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52898728086,
+   "run_number": 1563,
+   "head_branch": "team/kern",
+   "head_sha": "b4bb25f2162975cab52803a76e4bf1d0e733452a",
+   "display_title": "Handbuch: Wetter und Jahreszeiten übersetzt",
+   "created_at": "2026-12-31T04:06:25Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52897615184,
    "run_number": 1562,
    "head_branch": "cafe-weiterentwicklung",
@@ -623,153 +735,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52893354322,
-   "run_number": 1542,
-   "head_branch": "team/ausbau",
-   "head_sha": "ea29e4363f4d470e06949e8e26ac6b359fb8ffb9",
-   "display_title": "Meldung beim Einlagern nennt den richtigen Weg",
-   "created_at": "2026-12-31T03:22:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.137",
-   "combined": true,
-   "file": {
-    "id": 18300840150,
-    "size_in_bytes": 183369025,
-    "expires_at": "2027-01-30T03:24:10Z",
-    "created_at": "2026-12-31T03:24:20Z"
-   }
-  },
-  {
-   "id": 52893354322,
-   "run_number": 1542,
-   "head_branch": "team/ausbau",
-   "head_sha": "ea29e4363f4d470e06949e8e26ac6b359fb8ffb9",
-   "display_title": "Meldung beim Einlagern nennt den richtigen Weg",
-   "created_at": "2026-12-31T03:22:40Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.137",
-   "combined": false,
-   "file": {
-    "id": 18299294882,
-    "size_in_bytes": 183365854,
-    "expires_at": "2027-01-30T03:23:42Z",
-    "created_at": "2026-12-31T03:23:50Z"
-   }
-  },
-  {
-   "id": 52893350554,
-   "run_number": 1541,
-   "head_branch": "team/ausbau",
-   "head_sha": "ea29e4363f4d470e06949e8e26ac6b359fb8ffb9",
-   "display_title": "Meldung beim Einlagern nennt den richtigen Weg",
-   "created_at": "2026-12-31T03:22:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.136",
-   "combined": true,
-   "file": {
-    "id": 18300471107,
-    "size_in_bytes": 183369023,
-    "expires_at": "2027-01-30T03:24:42Z",
-    "created_at": "2026-12-31T03:24:50Z"
-   }
-  },
-  {
-   "id": 52893348408,
-   "run_number": 1540,
-   "head_branch": "team/interface",
-   "head_sha": "4a9d6ed123e461751cdb2afc63b0f5b4e8acbe43",
-   "display_title": "Wegangaben stimmen mit den Büro-Reitern überein",
-   "created_at": "2026-12-31T03:22:37Z",
-   "status": "completed",
-   "conclusion": "failure",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false
-  },
-  {
-   "id": 52893343727,
-   "run_number": 1539,
-   "head_branch": "team/interface",
-   "head_sha": "4a9d6ed123e461751cdb2afc63b0f5b4e8acbe43",
-   "display_title": "Wegangaben stimmen mit den Büro-Reitern überein",
-   "created_at": "2026-12-31T03:22:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.134",
-   "combined": true,
-   "file": {
-    "id": 18300082744,
-    "size_in_bytes": 183369048,
-    "expires_at": "2027-01-30T03:24:01Z",
-    "created_at": "2026-12-31T03:24:10Z"
-   }
-  },
-  {
-   "id": 52893341598,
-   "run_number": 1538,
-   "head_branch": "team/kern",
-   "head_sha": "7731b8617f4d39bea56e221acffa305228a37b46",
-   "display_title": "Gamepad kann alles, Hinweise nennen seine Knöpfe",
-   "created_at": "2026-12-31T03:22:34Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.133",
-   "combined": true,
-   "file": {
-    "id": 18300706404,
-    "size_in_bytes": 183369026,
-    "expires_at": "2027-01-30T03:23:54Z",
-    "created_at": "2026-12-31T03:24:02Z"
-   }
-  },
-  {
-   "id": 52893341598,
-   "run_number": 1538,
-   "head_branch": "team/kern",
-   "head_sha": "7731b8617f4d39bea56e221acffa305228a37b46",
-   "display_title": "Gamepad kann alles, Hinweise nennen seine Knöpfe",
-   "created_at": "2026-12-31T03:22:34Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.133",
-   "combined": false,
-   "file": {
-    "id": 18300790979,
-    "size_in_bytes": 183368168,
-    "expires_at": "2027-01-30T03:23:32Z",
-    "created_at": "2026-12-31T03:23:39Z"
-   }
   }
  ],
- "at": 1798689555838
+ "at": 1798690001393
 }
