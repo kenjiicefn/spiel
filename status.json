@@ -33,12 +33,42 @@
    "head_sha": "c41f6c511c44ded318de1c15e40aa12653d613d7",
    "display_title": "Merge pull request #349 from kenjiicefn/team/stadt",
    "created_at": "2026-12-31T00:26:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.44",
+   "combined": true,
+   "file": {
+    "id": 18290940419,
+    "size_in_bytes": 181467019,
+    "expires_at": "2027-01-30T00:27:02Z",
+    "created_at": "2026-12-31T00:27:08Z"
+   }
+  },
+  {
+   "id": 52870291736,
+   "run_number": 1449,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c41f6c511c44ded318de1c15e40aa12653d613d7",
+   "display_title": "Merge pull request #349 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T00:26:01Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.44",
+   "combined": false,
+   "file": {
+    "id": 18289179285,
+    "size_in_bytes": 181466577,
+    "expires_at": "2027-01-30T00:27:01Z",
+    "created_at": "2026-12-31T00:27:07Z"
+   }
   },
   {
    "id": 52869973797,
@@ -763,29 +793,7 @@
     "expires_at": "2027-01-29T23:43:55Z",
     "created_at": "2026-12-30T23:44:00Z"
    }
-  },
-  {
-   "id": 52864253804,
-   "run_number": 1426,
-   "head_branch": "team/ausbau",
-   "head_sha": "463eaf868fdf2abf594c3333127c31a4f9579d14",
-   "display_title": "Eingerichtetes Büro",
-   "created_at": "2026-12-30T23:43:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.21",
-   "combined": true,
-   "file": {
-    "id": 18288225592,
-    "size_in_bytes": 180367816,
-    "expires_at": "2027-01-29T23:44:33Z",
-    "created_at": "2026-12-30T23:44:42Z"
-   }
   }
  ],
- "at": 1798676777533
+ "at": 1798676846774
 }
