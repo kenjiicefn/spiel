@@ -47,12 +47,20 @@
    "head_sha": "2bc8ef7f079acfaebed9158784525b83586d9db2",
    "display_title": "Dienstplan mit Porträts, Motivation und Arbeitszeit",
    "created_at": "2026-12-31T13:48:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.341",
+   "combined": true,
+   "file": {
+    "id": 18334642415,
+    "size_in_bytes": 198365001,
+    "expires_at": "2027-01-30T13:49:32Z",
+    "created_at": "2026-12-31T13:49:42Z"
+   }
   },
   {
    "id": 52975976914,
@@ -61,12 +69,42 @@
    "head_sha": "d3e349598f3cfceb77198a86b35f4bf324f5dac4",
    "display_title": "Englische Texte für den Dienstplan",
    "created_at": "2026-12-31T13:48:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.340",
+   "combined": true,
+   "file": {
+    "id": 18334058915,
+    "size_in_bytes": 198364961,
+    "expires_at": "2027-01-30T13:49:39Z",
+    "created_at": "2026-12-31T13:49:48Z"
+   }
+  },
+  {
+   "id": 52975976914,
+   "run_number": 1745,
+   "head_branch": "team/kern",
+   "head_sha": "d3e349598f3cfceb77198a86b35f4bf324f5dac4",
+   "display_title": "Englische Texte für den Dienstplan",
+   "created_at": "2026-12-31T13:48:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.340",
+   "combined": false,
+   "file": {
+    "id": 18333329331,
+    "size_in_bytes": 198364793,
+    "expires_at": "2027-01-30T13:48:55Z",
+    "created_at": "2026-12-31T13:49:01Z"
+   }
   },
   {
    "id": 52975970468,
@@ -675,5 +713,5 @@
    }
   }
  ],
- "at": 1798724981272
+ "at": 1798724994664
 }
