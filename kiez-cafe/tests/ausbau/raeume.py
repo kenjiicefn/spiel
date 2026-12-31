@@ -193,7 +193,9 @@ def kellertreppe():
     box(7.825,-2.36,-15.08,3.65,.12,1.94,CG,0); box(6.04,-3.65,-15.08,.09,2.7,1.94,CG,0); box(8.86,-3.65,-14.11,1.59,2.7,.09,CG,0)
     for z,x,w in((-14.17,8.86,1.55),): box(x,-4.93,z,w,.12,.03,"16342e/enamel",.008)
 def kellerwand():
-    for z,d in((-6.1,.18),(-8.1,3.35)): box(6,1.5,z,.1,3,d,CG,0)
+    # Door of the staff washroom: gate at -5.73, jambs up to .62 either side.
+    for a,e in((-9.775,-6.34),(-5.12,-4.3)): box(6,1.5,(a+e)/2,.1,3,e-a,CG,0)
+    box(6,2.81,-5.73,.1,.38,1.22,CG,0)
 def kelleroeffnung():
     for x in(6.23,8.72): box(x,-3.65,-16.03,.39 if x<7 else 1.86,2.7,.08,CG,0)
 def kellerabschluss(): box(7.825,-3.65,-16.03,3.65,2.7,.08,CG,0)
