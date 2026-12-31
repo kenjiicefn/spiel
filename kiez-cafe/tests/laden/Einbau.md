@@ -10,3 +10,5 @@ Raumhülle, Theken, Vitrine, Tische, Leuchten, Regale, Waschräume, Milchbar, Hi
 `einbau.gd` im Testordner wacht darüber, dass keine Grundform in den Code zurückkehrt. Vergleich (oben vorher, unten nachher): `vorschau/einbau.jpg`.
 
 `drehsinn.gd` prüft, dass alle Flächen der Modelle nach außen zeigen.
+
+Die Spiegel im Gäste-WC (`laden/waschspiegel.gd`) nutzen die Scheibe `ausbau/modelle/Spiegelglas.res` und teilen sich eine Spiegelung, die nur beim Blick zur Wand gezeichnet wird. Test: `waschspiegel.gd`.
