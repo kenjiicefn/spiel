@@ -731,29 +731,7 @@
     "expires_at": "2027-01-30T04:07:34Z",
     "created_at": "2026-12-31T04:07:43Z"
    }
-  },
-  {
-   "id": 52898728086,
-   "run_number": 1563,
-   "head_branch": "team/kern",
-   "head_sha": "b4bb25f2162975cab52803a76e4bf1d0e733452a",
-   "display_title": "Handbuch: Wetter und Jahreszeiten übersetzt",
-   "created_at": "2026-12-31T04:06:25Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.158",
-   "combined": true,
-   "file": {
-    "id": 18302462008,
-    "size_in_bytes": 183743492,
-    "expires_at": "2027-01-30T04:07:51Z",
-    "created_at": "2026-12-31T04:08:00Z"
-   }
   }
  ],
- "at": 1798693729040
+ "at": 1798693743659
 }
