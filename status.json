@@ -27,13 +27,69 @@
  ],
  "runs": [
   {
+   "id": 52897350539,
+   "run_number": 1557,
+   "head_branch": "team/stadt",
+   "head_sha": "286d8bdd456e92be6d134fc05ba1d76eea222ead",
+   "display_title": "Jahreszeiten auf der Straße",
+   "created_at": "2026-12-31T03:55:19Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52897346607,
+   "run_number": 1556,
+   "head_branch": "team/stadt",
+   "head_sha": "286d8bdd456e92be6d134fc05ba1d76eea222ead",
+   "display_title": "Jahreszeiten auf der Straße",
+   "created_at": "2026-12-31T03:55:17Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52897342692,
+   "run_number": 1555,
+   "head_branch": "team/npc",
+   "head_sha": "ca8d2df8ea6bb18fe46f72c1cd0ad3050ad8544e",
+   "display_title": "Schals und Mützen im Winter",
+   "created_at": "2026-12-31T03:55:15Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52897337452,
+   "run_number": 1554,
+   "head_branch": "team/npc",
+   "head_sha": "ca8d2df8ea6bb18fe46f72c1cd0ad3050ad8544e",
+   "display_title": "Schals und Mützen im Winter",
+   "created_at": "2026-12-31T03:55:13Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52897334252,
    "run_number": 1553,
    "head_branch": "team/spielsystem",
    "head_sha": "ce9d0e8580e9c835684cb374b7cb54e0936f0108",
    "display_title": "Hitzewelle nie bei Regen",
    "created_at": "2026-12-31T03:55:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +103,7 @@
    "head_sha": "ce9d0e8580e9c835684cb374b7cb54e0936f0108",
    "display_title": "Hitzewelle nie bei Regen",
    "created_at": "2026-12-31T03:55:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +117,7 @@
    "head_sha": "07ff2ddf6157f9f7ed87a3a63be3c38804d044a9",
    "display_title": "Handbuch: Kassieren und Öffnung richtig erklärt",
    "created_at": "2026-12-31T03:55:07Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +131,7 @@
    "head_sha": "07ff2ddf6157f9f7ed87a3a63be3c38804d044a9",
    "display_title": "Handbuch: Kassieren und Öffnung richtig erklärt",
    "created_at": "2026-12-31T03:55:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -635,79 +691,7 @@
     "expires_at": "2027-01-30T03:15:09Z",
     "created_at": "2026-12-31T03:15:18Z"
    }
-  },
-  {
-   "id": 52891680011,
-   "run_number": 1530,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "9998302d4783a9ae4d18433dbede1113d88e1048",
-   "display_title": "Merge pull request #376 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T03:09:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.125",
-   "combined": true,
-   "file": {
-    "id": 18298389667,
-    "size_in_bytes": 183367306,
-    "expires_at": "2027-01-30T03:10:44Z",
-    "created_at": "2026-12-31T03:10:51Z"
-   }
-  },
-  {
-   "id": 52891680011,
-   "run_number": 1530,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "9998302d4783a9ae4d18433dbede1113d88e1048",
-   "display_title": "Merge pull request #376 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T03:09:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.125",
-   "combined": false,
-   "file": {
-    "id": 18299062709,
-    "size_in_bytes": 183366858,
-    "expires_at": "2027-01-30T03:10:31Z",
-    "created_at": "2026-12-31T03:10:39Z"
-   }
-  },
-  {
-   "id": 52891672925,
-   "run_number": 1529,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7604b1f13ece25000b8a7c35c5c8c450fdbbe73d",
-   "display_title": "Merge pull request #375 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-31T03:09:23Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52891638709,
-   "run_number": 1528,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "018431c44989b0e8a1a1e355642c3ce8f18ae774",
-   "display_title": "Merge pull request #374 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T03:09:06Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798689314944
+ "at": 1798689327987
 }
