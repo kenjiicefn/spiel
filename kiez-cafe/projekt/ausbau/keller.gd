@@ -2,6 +2,10 @@ extends Node3D
 const TOP=-6.55
 const BOTTOM=-14.11
 const SHIFT=200.
+const SOFFIT=1<<9
+# The renderer lights an object with eight lamps at most, and the ones of the
+# storeys above would crowd out those down here. So the cellar has its own layer.
+const DEEP=1<<10
 const Fit=preload("res://ausbau/einbau.gd")
 var g
 var walls=[]
@@ -26,6 +30,7 @@ func lamp(x,y,z,e,r):
 	light.light_energy=e
 	light.omni_range=r
 	light.light_color=Color("ffe0ac")
+	return light
 
 func build(city):
 	name="TeamTreppe"
@@ -42,11 +47,30 @@ func build(city):
 	city.add_child(soffit)
 	soffit.position=Vector3(7.05,-.36,(TOP+BOTTOM)/2.)
 	soffit.rotation=slope
-	for i in 5: lamp(3.4,6.99-i*1.25,2.9-i*1.89,1.3,4.)
+	for i in 5: lamp(3.4,6.99-i*1.25,2.9-i*1.89,1.3,4.).light_cull_mask&=~SOFFIT
+	# The lamps hang right below the soffit and would burn it out, so it has
+	# two gentle lights of its own.
+	for part in [soffit]+soffit.find_children("*","MeshInstance3D",true,false):
+		if part is MeshInstance3D: part.layers=SOFFIT
+	for i in 2: lamp(3.4,5.1-i*2.5,1.2-i*3.78,.5,6.).light_cull_mask=SOFFIT
 	city.add_child(opened)
 	Fit.put(opened,"Kelleroeffnung")
 	city.add_child(closed)
 	Fit.put(closed,"Kellerabschluss")
+
+# Moves everything of the cellar to its layer. Runs again after each upgrade.
+func separate(bath):
+	if !is_inside_tree(): return
+	var city=get_parent()
+	for part in [self,opened,closed,city.get_node("Kellertreppe"),bath.room,bath.portal]:
+		for mesh in [part]+part.find_children("*","GeometryInstance3D",true,false):
+			if mesh is GeometryInstance3D and mesh.layers==1: mesh.layers=DEEP
+	for light in city.find_children("*","Light3D",true,false): keep_out(light,bath)
+	var later=keep_out.bind(bath)
+	if !get_tree().node_added.is_connected(later): get_tree().node_added.connect(later)
+
+func keep_out(node,bath):
+	if node is Light3D and !is_ancestor_of(node) and !bath.room.is_ancestor_of(node): node.light_cull_mask&=~DEEP
 
 func allowed(p,bath):
 	var q=p+Vector2(SHIFT,0)

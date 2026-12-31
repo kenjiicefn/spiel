@@ -95,6 +95,7 @@ func refresh(b):
 		for child in n.get_children(): child.free()
 	stairs.closed.visible=!room.visible
 	stairs.opened.visible=room.visible
+	stairs.separate.call_deferred(self)
 	if !room.visible: return
 	door(portal,b[0],"KELLERBAD",control)
 	var exit=Node3D.new()

@@ -233,6 +233,13 @@ def kellerwand():
     # Door of the staff washroom: gate at -5.73, jambs up to .62 either side.
     for a,e in((-9.775,-6.34),(-5.12,-4.3)): box(6,1.5,(a+e)/2,.1,3,e-a,CG,0)
     box(6,2.81,-5.73,.1,.38,1.22,CG,0)
+    # Staff washroom side: walnut dado with a brass rail and two posters.
+    with at(6.05,0,-8.06,PI/2):
+        box(0,1.12,.02,3.3,.04,.05,"dbab63/metal",.008); box(0,.07,.02,3.3,.14,.04,"16342e/enamel",.006)
+        for i in range(18): box(-1.555+i*.183,.62,.016,.148,.94,.034,shade("714835",R.uniform(.93,1.07))+"/wood",.01)
+        for q,n in((-.8,0),(.8,1)):
+            with at(q,1.86,.0,size=.8): poster(n)
+        for q in(-1.52,0,1.52): box(q,1.86,.02,.09,.42,.03,"193537/enamel",.01); box(q,1.86,.055,.045,.34,.045,"ffdb96/lamp",.015)
 def kelleroeffnung():
     for x in(6.23,8.72): box(x,-3.65,-16.03,.39 if x<7 else 1.86,2.7,.08,CG,0)
 def kellerabschluss(): box(7.825,-3.65,-16.03,3.65,2.7,.08,CG,0)
