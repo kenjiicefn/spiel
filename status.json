@@ -33,7 +33,7 @@
    "head_sha": "1bcf7563cdccc54870a6615f7f191513dcf60eb2",
    "display_title": "Station der gewählten Ausrichtung auf der Theke",
    "created_at": "2026-12-31T10:40:23Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -671,5 +671,5 @@
    }
   }
  ],
- "at": 1798713636091
+ "at": 1798713651065
 }
