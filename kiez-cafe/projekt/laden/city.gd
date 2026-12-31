@@ -261,16 +261,23 @@ func spot(x, y, z, vertical, angle, energy):
 	l.light_energy = energy
 	add_child(l)
 
+# Share of the warm evening light before and after the lamps come on.
+var sunset=0.
+var dusk=0.
 func business(s, b, w, food, order_name, total):
 	extension_lights.visible=bool(s.level)
 	for j in hands.size(): hands[j].rotation.z=-TAU*s.minute/[720.,60.][j]
 	var hour=clampf((s.minute-480.)/720.,0.,1.)
-	daylight.rotation_degrees=Vector3(-19.-sin(hour*PI)*32.,-44.+hour*96.,0)
 	var cover=s.get("weather",0)
+	# The sun sinks from four o'clock on. Fine steps keep the sky cheap to redraw.
+	sunset=0. if s.evening else snappedf(smoothstep(960.,1110.,s.minute),.04)*(1. if cover==0 else .4)
+	# After half past six the last glow fades. Lamps switched on early mean night.
+	dusk=snappedf(1.-smoothstep(1110.,1200.,s.minute),.04) if s.evening and s.minute>=1110. else 0.
+	daylight.rotation_degrees=Vector3(lerpf(-19.-sin(hour*PI)*32.,-12.,maxf(sunset,dusk)),-44.+hour*96.,0)
 	# String lights go dark while the announced power cut lasts.
 	var event=s.get("event",{})
 	var dark=event.get("id",-1)==0 and event.get("stage",0)==1 and event.get("choice",-1)!=0
-	var look = [cover,s.brand, s.theme, s.evening, s.strings, s.open, dark, s.get("wall",0), s.get("floor",0), s.get("logo",0), s.get("paper",0)]
+	var look = [cover,s.brand, s.theme, s.evening, sunset, dusk, s.strings, s.open, dark, s.get("wall",0), s.get("floor",0), s.get("logo",0), s.get("paper",0)]
 	if look != last_look:
 		last_look = look
 		var paint=Vector3(-1,-1,-1)
@@ -288,6 +295,14 @@ func business(s, b, w, food, order_name, total):
 			sky_env.sky.sky_material.sky_top_color=Color("718aa3" if cover==1 else "495e73")
 			sky_env.sky.sky_material.sky_horizon_color=Color("cfdae0" if cover==1 else "90a3b2")
 			daylight.light_color=Color("d4e4ff")
+		# Every light runs through the same warm tones, first by day, then after dark.
+		var glow=maxf(sunset,dusk)
+		if glow>0.:
+			var sky=sky_env.sky.sky_material
+			daylight.light_energy=lerpf(daylight.light_energy,.52 if sunset>0. else .34,glow)
+			daylight.light_color=daylight.light_color.lerp(Color("ff9d5e"),glow)
+			sky.sky_top_color=sky.sky_top_color.lerp(Color("3f4a7c" if sunset>0. else "2e3260"),glow)
+			sky.sky_horizon_color=sky.sky_horizon_color.lerp(Color("f2a071" if sunset>0. else "de8564"),glow)
 		sky_env.fog_density=[.004,.006,.011][cover]
 		sky_env.fog_light_color = Color("5d5364" if s.evening else "848484")
 		for light in lights: light.visible = s.evening
@@ -296,7 +311,7 @@ func business(s, b, w, food, order_name, total):
 		bulbs.visible = s.strings and !dark
 		exterior_title.text = s.brand.to_upper()
 		show_emblem(s.get("logo",0))
-	skylight(s.evening)
+	skylight(s.evening,sunset)
 	desk.refresh(s,get_parent().shot)
 	display.update(s,food)
 	display.update_case(self,s,b,food)
@@ -520,9 +535,10 @@ static func under_sky(p):
 
 # Shade outdoors is brighter and cooler than a room. The eye adapts on the way
 # through the door, the rooms keep their light.
-func skylight(evening):
+func skylight(evening,warm=0.):
 	var camera=get_viewport().get_camera_3d() if is_inside_tree() else null
 	var goal=1. if camera and under_sky(camera.global_position) else 0.
 	open_sky=goal if open_sky<0. else move_toward(open_sky,goal,get_process_delta_time()*1.6)
 	sky_env.ambient_light_color=Color("b9bfd7" if evening else "f5e8da").lerp(Color("aab8e0" if evening else "dfe8f4"),open_sky)
-	sky_env.ambient_light_energy=lerpf(.24 if evening else .32,.31 if evening else .66,open_sky)
+	sky_env.ambient_light_color=sky_env.ambient_light_color.lerp(Color("e3c3c0"),warm*.6*open_sky)
+	sky_env.ambient_light_energy=lerpf(.24 if evening else .32,.31 if evening else lerpf(.66,.42,warm),open_sky)
