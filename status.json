@@ -33,12 +33,42 @@
    "head_sha": "772a2e2527f25dc9cded4cc98c2217effb21efd1",
    "display_title": "Eckhaus an der Kreuzung mit echten Fenstern",
    "created_at": "2026-12-31T09:46:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.254",
+   "combined": true,
+   "file": {
+    "id": 18320815476,
+    "size_in_bytes": 185876257,
+    "expires_at": "2027-01-30T09:47:33Z",
+    "created_at": "2026-12-31T09:47:39Z"
+   }
+  },
+  {
+   "id": 52942261080,
+   "run_number": 1659,
+   "head_branch": "team/stadt",
+   "head_sha": "772a2e2527f25dc9cded4cc98c2217effb21efd1",
+   "display_title": "Eckhaus an der Kreuzung mit echten Fenstern",
+   "created_at": "2026-12-31T09:46:25Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.254",
+   "combined": false,
+   "file": {
+    "id": 18319339507,
+    "size_in_bytes": 185874411,
+    "expires_at": "2027-01-30T09:47:23Z",
+    "created_at": "2026-12-31T09:47:32Z"
+   }
   },
   {
    "id": 52942255713,
@@ -47,12 +77,20 @@
    "head_sha": "772a2e2527f25dc9cded4cc98c2217effb21efd1",
    "display_title": "Eckhaus an der Kreuzung mit echten Fenstern",
    "created_at": "2026-12-31T09:46:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.253",
+   "combined": true,
+   "file": {
+    "id": 18319184634,
+    "size_in_bytes": 185876256,
+    "expires_at": "2027-01-30T09:47:27Z",
+    "created_at": "2026-12-31T09:47:34Z"
+   }
   },
   {
    "id": 52942251232,
@@ -671,51 +709,7 @@
     "expires_at": "2027-01-30T09:34:59Z",
     "created_at": "2026-12-31T09:35:07Z"
    }
-  },
-  {
-   "id": 52940427007,
-   "run_number": 1634,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2f9fb78dea8cc82acf1d396593dcb8d40a8b3d3e",
-   "display_title": "Merge pull request #410 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T09:33:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.229",
-   "combined": true,
-   "file": {
-    "id": 18320255939,
-    "size_in_bytes": 185360443,
-    "expires_at": "2027-01-30T09:34:44Z",
-    "created_at": "2026-12-31T09:34:53Z"
-   }
-  },
-  {
-   "id": 52940427007,
-   "run_number": 1634,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2f9fb78dea8cc82acf1d396593dcb8d40a8b3d3e",
-   "display_title": "Merge pull request #410 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T09:33:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.229",
-   "combined": false,
-   "file": {
-    "id": 18320146129,
-    "size_in_bytes": 185359995,
-    "expires_at": "2027-01-30T09:34:12Z",
-    "created_at": "2026-12-31T09:34:21Z"
-   }
   }
  ],
- "at": 1798710414568
+ "at": 1798710471974
 }
