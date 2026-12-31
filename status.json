@@ -711,51 +711,7 @@
     "expires_at": "2027-01-30T06:23:07Z",
     "created_at": "2026-12-31T06:23:15Z"
    }
-  },
-  {
-   "id": 52915204674,
-   "run_number": 1608,
-   "head_branch": "team/laden",
-   "head_sha": "1a3f13f22af223b618fa26eba8e672b9668781db",
-   "display_title": "Licht nach Stockwerken, Spiegel im Team-WC",
-   "created_at": "2026-12-31T06:21:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.203",
-   "combined": true,
-   "file": {
-    "id": 18308664424,
-    "size_in_bytes": 185396971,
-    "expires_at": "2027-01-30T06:23:05Z",
-    "created_at": "2026-12-31T06:23:14Z"
-   }
-  },
-  {
-   "id": 52915204674,
-   "run_number": 1608,
-   "head_branch": "team/laden",
-   "head_sha": "1a3f13f22af223b618fa26eba8e672b9668781db",
-   "display_title": "Licht nach Stockwerken, Spiegel im Team-WC",
-   "created_at": "2026-12-31T06:21:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.203",
-   "combined": false,
-   "file": {
-    "id": 18309860034,
-    "size_in_bytes": 185313686,
-    "expires_at": "2027-01-30T06:22:49Z",
-    "created_at": "2026-12-31T06:22:58Z"
-   }
   }
  ],
- "at": 1798701299854
+ "at": 1798701313137
 }
