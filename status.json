@@ -61,7 +61,7 @@
    "head_sha": "bf466e9dd6fd5c8441f9c5e597d7db0afc210e5c",
    "display_title": "Abends leuchten Fenster in Hof und Seitenwänden",
    "created_at": "2026-12-31T00:49:55Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -739,29 +739,7 @@
     "expires_at": "2027-01-29T23:46:02Z",
     "created_at": "2026-12-30T23:46:11Z"
    }
-  },
-  {
-   "id": 52864529521,
-   "run_number": 1429,
-   "head_branch": "team/kern",
-   "head_sha": "e3c6de38b05257ee28f1e6006b4acf90f23b557c",
-   "display_title": "Regallager bleibt bis zur Rückwand sichtbar, hängende Prüfläufe enden…",
-   "created_at": "2026-12-30T23:44:59Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.24",
-   "combined": true,
-   "file": {
-    "id": 18287754284,
-    "size_in_bytes": 180366945,
-    "expires_at": "2027-01-29T23:46:01Z",
-    "created_at": "2026-12-30T23:46:07Z"
-   }
   }
  ],
- "at": 1798678202339
+ "at": 1798678216686
 }
