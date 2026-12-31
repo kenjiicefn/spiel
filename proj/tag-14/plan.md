@@ -9,5 +9,6 @@
 
 ## Technik
 - Look 2: `src/art2.py` (Kunst, Cel-Shading, Mama als Figur), `src/look2.py` (Regie je Szene, HUD, Untertitel). Aktiv über `"look": 2` in story.py; alte Folgen bleiben unverändert.
-- Stimmen: neues ElevenLabs-Konto, Max neu geklont. `src/tts_ts.py` liefert exakte Wortzeiten, Whisper ist nicht mehr nötig. Mama und Brandt stammen noch aus dem alten Konto und müssen vor Tag 15 neu angelegt werden.
+- Stimmen: neues ElevenLabs-Konto, Max neu geklont. Mama und Brandt am 31.12. ebenfalls neu geklont (ab Tag 15). ElevenLabs-Zeitstempel liegen bis 0,25 s daneben: `src/cutfix.py` legt Schnitte und Wortzeiten an die echten Sprechpausen (läuft in `src/tts_ts.py` automatisch).
+- Das Wort "Spielgeld" kommt auf Wunsch des Nutzers in den Videos nicht mehr vor.
 - Untertitel nie tiefer als y = 1560 (TikTok-Leiste).

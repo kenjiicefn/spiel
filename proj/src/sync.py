@@ -275,6 +275,9 @@ def main(tag, variant, do_render=True):
                 a = min(max(a, ranges[k - 1][1] + 0.005), s)
             if k + 1 < len(ranges):
                 b = max(min(b, ranges[k + 1][0] - 0.005), e)
+            if os.path.exists(path[:-4] + "-words.json"):      # exakte Pausen bekannt: nur innerhalb der Pause schneiden
+                a = max(0.0, s - 0.06) if k == 0 else max(s - 0.06, (ranges[k - 1][1] + s) / 2)
+                b = e + 0.16 if k + 1 == len(ranges) else min(e + 0.16, e + 0.7 * max(0.0, ranges[k + 1][0] - e))
             ws = [(max(0.0, ws_ - a), we_ - a) for (_, ws_, we_) in words if ws_ >= s - 0.05 and we_ <= e + 0.05]
             wt = [(wd_, max(0.0, ws_ - a), we_ - a) for (wd_, ws_, we_) in words if ws_ >= s - 0.05 and we_ <= e + 0.05]
             if not wt:
@@ -313,6 +316,10 @@ def main(tag, variant, do_render=True):
             mus = np.pad(mus, (0, max(0, len(track) - len(mus))))[:len(track)]
         else:
             mus = np.zeros_like(track)
+        if ep.get("look") == 2:                 # Effekte weich absenken, solange gesprochen wird
+            h = 441; e = np.array([np.abs(track[i:i + h]).max() for i in range(0, len(track), h)]); on = (e > 0.03).astype(float)
+            on = np.minimum(1, np.convolve(on, np.ones(16), "same")); on = np.convolve(on, np.hanning(19) / np.hanning(19).sum(), "same")
+            sfxb = sfxb * (1 - 0.5 * np.interp(np.arange(len(track)), np.arange(len(on)) * h, on))
         track = track + sfxb * 0.5 + mus
         track = np.tanh(track * 1.1) / np.tanh(1.1)
         track *= 0.93 / max(np.abs(track).max(), 1e-6)

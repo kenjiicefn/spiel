@@ -2047,9 +2047,9 @@ def tag14(variant="A"):
                 L("max", "[fast] Harry Prime sitzt im Knast, Mama und ich haben endlich eine Wohnung.", "*HARRY PRIME* SITZT IM *KNAST,* MAMA UND ICH HABEN ENDLICH EINE *WOHNUNG.*"),
                 L("max", "Und dann stand nachts jemand in unserem Wohnzimmer.", "UND DANN STAND NACHTS *JEMAND* IN UNSEREM *WOHNZIMMER.*")],
           [(0.0, "Beat"), ("l0", "Whoosh"), ("l1", "Whoosh"), ("l1#0", "Gittertür"), ("l2", "Whoosh"), ("l2", "Donner")], 0.1),
-        S("d", [L("max", "[excited] So spielst du mit: Ein Like, ein Euro. Ein Follower, fünf. Teilen, zwei. Ein Aufruf, zwei. Alles Spielgeld!",
-                  "SO SPIELST DU MIT: *1 LIKE,* 1 EURO. *1 FOLLOWER,* 5. *TEILEN,* 2. *1 AUFRUF,* 2. ALLES *SPIELGELD!*")],
-          [(0.0, "Beat"), ("l0#4", "Münze"), ("l0#8", "Münze"), ("l0#11", "Münze"), ("l0#13", "Münze"), ("l0#16", "Stempel")], 0.3),
+        S("d", [L("max", "[excited] So spielst du mit: Ein Like, ein Euro. Ein Follower, fünf. Teilen, zwei. Ein Aufruf, zwei.",
+                  "SO SPIELST DU MIT: *1 LIKE,* 1 EURO. *1 FOLLOWER,* 5. *TEILEN,* 2. *1 AUFRUF,* 2.")],
+          [(0.0, "Beat"), ("l0#4", "Münze"), ("l0#8", "Münze"), ("l0#11", "Münze"), ("l0#13", "Münze")], 0.7),
         S("e", [L("max", "[nervous] Eure Abstimmung habe ich in der Pause leider verschlafen.", "EURE *ABSTIMMUNG* HABE ICH IN DER PAUSE LEIDER *VERSCHLAFEN.*"),
                 L("max", "Also mache ich es selbst.", "ALSO MACHE ICH ES *SELBST.*")],
           [(0.0, "Posaunen"), ("l1", "Bass-Drop")], 0.2),
@@ -2077,9 +2077,9 @@ def tag14(variant="A"):
           [(0.0, "Beat"), ("l0#2", "Bass-Drop"), ("l0#7", "Bass-Drop")], 0.5),
     ]
     return {"tag": 14, "look": 2, "title": "Der Tresor hinter der Wand", "variant": variant, "gap": 0.10, "lead": 0.12, "hud0": K, "shots": shots,
-        "caption": "Tag 14: Wir sind zurück! 😱 Hinter Mamas Wand steckt ein Tresor, und auf dem Foto daran ist jemand, den wir kennen... (Comic, Spielgeld, KI-Stimmen). Was macht Max? 👇 A = Brandt zur Rede stellen, B = Tresor heimlich öffnen. 1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €, 1 Aufruf = 2 € Spielgeld.",
+        "caption": "Tag 14: Wir sind zurück! 😱 Hinter Mamas Wand steckt ein Tresor, und auf dem Foto daran ist jemand, den wir kennen... (Comic, KI-Stimmen). Was macht Max? 👇 A = Brandt zur Rede stellen, B = Tresor heimlich öffnen. 1 Like = 1 €, 1 Follower = 5 €, 1 Share = 2 €, 1 Aufruf = 2 €.",
         "tags": "#storytime #comic #deutsch #duentscheidest #millionär #obdachlos #tresor #cliffhanger #fyp",
-        "pinned": "A = Brandt zur Rede stellen  |  B = Tresor heimlich öffnen. Schreib A oder B!  |  Alles Spielgeld"}
+        "pinned": "A = Brandt zur Rede stellen  |  B = Tresor heimlich öffnen. Schreib A oder B!"}
 
 
 # ----------------------------------------------------------------- "START HIER" (Tag 0, Variante S)

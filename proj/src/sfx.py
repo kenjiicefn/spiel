@@ -685,7 +685,7 @@ def render_events(ep, n):
         else:
             x, gg = synth(name, (e[3] - t) if len(e) > 3 else 2.0)
             if name in ("Beat", "Regen", "Dunkle Drone") and ep.get("look") == 2:      # Betten enden mit dem Shot
-                m = min(len(x), int((e[3] - t) * SR)); x = x[:m].copy(); k = min(m, int(.12 * SR)); x[-k:] *= np.linspace(1, 0, k)
+                m = min(len(x), int((e[3] - t) * SR)); x = x[:m].copy(); k = min(m, int(.4 * SR)); x[-k:] *= np.linspace(1, 0, k)
         i = int(t * SR)
         x = x[:max(0, n - i)]
         buf[i:i + len(x)] += x * gg * g

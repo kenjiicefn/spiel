@@ -1,30 +1,37 @@
-{"max": [
-"[whispers] Sechs Wochen war hier Funkstille.",
-"[whispers] Und ich weiß jetzt, warum der Einbrecher da war.",
-"[excited] Wir sind zurück! Tag vierzehn!",
-"[fast] Kurz für alle: Hundert Tage, drei Euro siebenundvierzig Startgeld, eine Million.",
-"[fast] Harry Prime sitzt im Knast, Mama und ich haben endlich eine Wohnung.",
-"Und dann stand nachts jemand in unserem Wohnzimmer.",
-"[excited] So spielst du mit: Ein Like, ein Euro. Ein Follower, fünf. Teilen, zwei. Ein Aufruf, zwei. Alles Spielgeld!",
-"[nervous] Eure Abstimmung habe ich in der Pause leider verschlafen.",
-"Also mache ich es selbst.",
-"[whispers] Auf dem Zettel stand: Ich weiß, was in der Wohnung ist.",
-"[whispers] Also klopfe ich jetzt jede Wand ab.",
-"[curious] Moment. Die klingt hohl.",
-"[shouting] Da ist ein Tresor!",
-"[nervous] Mama, hinter deiner Wand ist ein Tresor.",
-"[curious] Da klebt ein Foto dran.",
-"[whispers] Das ist unsere Haustür. Und der Mann davor...",
-"[nervous] Wer klopft denn jetzt?",
-"[whispers] Der Mann auf dem Foto... ist Brandt.",
-"[excited] Folge fünfzehn! A: Brandt zur Rede stellen. B: Den Tresor heimlich öffnen.",
-"Schreib A oder B. Und folgt mir, sonst verpasst ihr, was da drin ist!"
-],
-"mama": [
-"[shouting] Max! Es ist drei Uhr nachts! Was machst du mit meiner Wand?",
-"[firm] Dann mach ihn auf!"
-],
-"beamter": [
-"Guten Abend, Max.",
-"Ich habe noch Licht gesehen."
-]}
+{
+ "max": [
+  "[whispers] Sechs Wochen war hier Funkstille.",
+  "[whispers] Und ich weiß jetzt, warum der Einbrecher da war.",
+  "[excited] Wir sind zurück! Tag vierzehn!",
+  "[fast] Kurz für alle: Hundert Tage, drei Euro siebenundvierzig Startgeld, eine Million.",
+  "[fast] Harry Prime sitzt im Knast, Mama und ich haben endlich eine Wohnung.",
+  "Und dann stand nachts jemand in unserem Wohnzimmer.",
+  "[excited] So spielst du mit: Ein Like, ein Euro. Ein Follower, fünf. Teilen, zwei. Ein Aufruf, zwei. Alles Spielgeld!",
+  "[nervous] Eure Abstimmung habe ich in der Pause leider verschlafen.",
+  "Also mache ich es selbst.",
+  "[whispers] Auf dem Zettel stand: Ich weiß, was in der Wohnung ist.",
+  "[whispers] Also klopfe ich jetzt jede Wand ab.",
+  "[curious] Moment. Die klingt hohl.",
+  "[shouting] Da ist ein Tresor!",
+  "[nervous] Mama, hinter deiner Wand ist ein Tresor.",
+  "[curious] Da klebt ein Foto dran.",
+  "[whispers] Das ist unsere Haustür. Und der Mann davor...",
+  "[nervous] Wer klopft denn jetzt?",
+  "[whispers] Der Mann auf dem Foto... ist Brandt.",
+  "[excited] Folge fünfzehn! A: Brandt zur Rede stellen. B: Den Tresor heimlich öffnen.",
+  "Schreib A oder B. Und folgt mir, sonst verpasst ihr, was da drin ist!"
+ ],
+ "mama": [
+  "[shouting] Max! Es ist drei Uhr nachts! Was machst du mit meiner Wand?",
+  "[firm] Dann mach ihn auf!"
+ ],
+ "beamter": [
+  "Guten Abend, Max.",
+  "Ich habe noch Licht gesehen."
+ ],
+ "_drop": {
+  "max": {
+   "6": "Alles"
+  }
+ }
+}

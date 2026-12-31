@@ -327,7 +327,7 @@ def sc_d(sh, lt):
             d = ImageDraw.Draw(im)
             for k in range(12):
                 q = k * .5236 + i; r = 700 * e; x, y = 860 + math.cos(q) * r, 590 + i * 222 + math.sin(q) * r + 700 * e * e; s = 22 * (1 - e); d.ellipse([x - s, y - s, x + s, y + s], fill=GOLD, outline=OUT, width=5)
-    return shake(im, lt - cue(sh, "l0#16"), 26)
+    return im
 
 
 def sc_e(sh, lt):

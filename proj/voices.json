@@ -1,6 +1,6 @@
 {
   "model": "eleven_v4",
-  "note": "13.11.2026: neues ElevenLabs-Konto (Starter). Max, Harry Prime, Leitstelle = Voice-Klone aus den bisherigen Aufnahmen; Brandt und Mama hat der Nutzer im neuen Konto selbst neu angelegt (Voice Design). old_voice_id = Kennung im alten Konto (gilt dort nicht mehr). Aufnahme direkt ueber die API (Schluessel als Netzwerk-Secret api.elevenlabs.io), MCP-Connector war nicht erreichbar. 31.12.2026: neues Konto (Starter, 40.000 Credits); Max neu geklont. Die anderen voice_id gelten nur im alten Konto und muessen vor der naechsten Aufnahme neu angelegt werden.",
+  "note": "13.11.2026: neues ElevenLabs-Konto (Starter). Max, Harry Prime, Leitstelle = Voice-Klone aus den bisherigen Aufnahmen; Brandt und Mama hat der Nutzer im neuen Konto selbst neu angelegt (Voice Design). old_voice_id = Kennung im alten Konto (gilt dort nicht mehr). Aufnahme direkt ueber die API (Schluessel als Netzwerk-Secret api.elevenlabs.io), MCP-Connector war nicht erreichbar. 31.12.2026: neues Konto (Starter, 40.000 Credits); Max, Mama und Brandt neu geklont. Die voice_id von Harry Prime und Leitstelle gelten nur im alten Konto und muessen vor der naechsten Aufnahme neu angelegt werden.",
   "voices": {
     "max": {
       "name": "Max",
@@ -11,15 +11,17 @@
     },
     "mama": {
       "name": "Mama",
-      "voice_id": "osOSBU32DbajVf80ognH",
+      "voice_id": "QnU0AxkjXeMPF5pUOi07",
       "file": "mama",
-      "old_voice_id": "bz9CeOvRJzH4ZVuugbsu"
+      "old_voice_id": "osOSBU32DbajVf80ognH",
+      "older_voice_id": "bz9CeOvRJzH4ZVuugbsu"
     },
     "beamter": {
       "name": "Brandt",
-      "voice_id": "7dMOREGWJHYoCovun9lS",
+      "voice_id": "3FEHYdwqDg6whostcSrL",
       "file": "beamter",
-      "old_voice_id": "Nbcb0Tslcs75dWKrfi6w"
+      "old_voice_id": "7dMOREGWJHYoCovun9lS",
+      "older_voice_id": "Nbcb0Tslcs75dWKrfi6w"
     },
     "harry": {
       "name": "Harry Prime",

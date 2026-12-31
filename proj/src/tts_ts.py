@@ -6,7 +6,7 @@ import base64, json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tag = int(sys.argv[1]); d = f"{ROOT}/tag-{tag:02d}"
 V = json.load(open(f"{ROOT}/voices.json", encoding="utf-8"))
-L = json.load(open(f"{d}/elevenlabs/lines.json", encoding="utf-8"))
+L = json.load(open(f"{d}/elevenlabs/lines.json", encoding="utf-8")); L.pop("_drop", None)
 align = {}
 ONLY = sys.argv[2:]
 for spk, lines in L.items():
@@ -35,3 +35,6 @@ for spk, lines in L.items():
     align[spk] = rng
     json.dump(words, open(f"{d}/audio/{spk}-words.json", "w"), ensure_ascii=False)
 json.dump(align, open(f"{d}/audio/align-A.json", "w"), indent=1)
+if not ONLY:
+    import cutfix
+    cutfix.main(tag)      # Pflicht: Schnitte an echte Pausen legen
