@@ -47,12 +47,20 @@
    "head_sha": "d5781c5bdbb6b8ac7ab1ccdaed874c50cfa717d1",
    "display_title": "Belebte Obergeschosse und schnellere Stadt",
    "created_at": "2026-12-31T09:37:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.248",
+   "combined": true,
+   "file": {
+    "id": 18320530149,
+    "size_in_bytes": 185673976,
+    "expires_at": "2027-01-30T09:38:18Z",
+    "created_at": "2026-12-31T09:38:24Z"
+   }
   },
   {
    "id": 52940945880,
@@ -687,51 +695,7 @@
     "expires_at": "2027-01-30T07:16:29Z",
     "created_at": "2026-12-31T07:16:37Z"
    }
-  },
-  {
-   "id": 52921718981,
-   "run_number": 1630,
-   "head_branch": "team/kern",
-   "head_sha": "1f9a497b404983ba31186a223090e41991216e2b",
-   "display_title": "Kein schwarzer Rand mehr auf Steam Deck und Ultrabreit",
-   "created_at": "2026-12-31T07:13:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.225",
-   "combined": true,
-   "file": {
-    "id": 18311493833,
-    "size_in_bytes": 185397926,
-    "expires_at": "2027-01-30T07:14:40Z",
-    "created_at": "2026-12-31T07:14:46Z"
-   }
-  },
-  {
-   "id": 52921718981,
-   "run_number": 1630,
-   "head_branch": "team/kern",
-   "head_sha": "1f9a497b404983ba31186a223090e41991216e2b",
-   "display_title": "Kein schwarzer Rand mehr auf Steam Deck und Ultrabreit",
-   "created_at": "2026-12-31T07:13:31Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.225",
-   "combined": false,
-   "file": {
-    "id": 18311063659,
-    "size_in_bytes": 185397479,
-    "expires_at": "2027-01-30T07:14:20Z",
-    "created_at": "2026-12-31T07:14:27Z"
-   }
   }
  ],
- "at": 1798709894314
+ "at": 1798709910392
 }
