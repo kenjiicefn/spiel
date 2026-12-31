@@ -162,7 +162,7 @@ func light_up(city):
 	var tones=["e8b366","f0c684","d99a55","c9b48e"]
 	scatter("Wohnungen",flat,city.panes,func(i): return Color(tones[(i*3+i/5)%4]))
 	var round=QuadMesh.new()
-	round.size=Vector2(7.4,7.4)
+	round.size=Vector2(9.4,9.4)
 	round.orientation=PlaneMesh.FACE_Y
 	round.material=halo()
 	var spots=city.lamp_spots.map(func(p): return Transform3D(Basis.IDENTITY,p))
@@ -176,6 +176,8 @@ func light_up(city):
 	front.orientation=PlaneMesh.FACE_Y
 	front.material=round.material
 	spots=city.front_spots.map(func(p): return Transform3D(Basis.IDENTITY,p+Vector3.UP*.004))
+	# The glazed front of the café shines across the terrace.
+	for x in [-1.6,3.6,8.8]: spots.append(Transform3D(Basis.IDENTITY,Vector3(x,.054,8.2)))
 	scatter("Ladenlicht",front,spots,func(_i): return Color("ffb765")*.46)
 	for car in city.cars:
 		var beam=MeshInstance3D.new()
