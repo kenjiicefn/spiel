@@ -97,9 +97,15 @@ func place(o, x, y, w, h):
 	o.set_meta("field",Vector2(w,h))
 	root.add_child(o)
 	return o
-func box(x, y, w, h, c, r = 14):
+func box(x, y, w, h, c, r = 16):
 	var a = Panel.new()
-	a.add_theme_stylebox_override("panel", style(c, r))
+	var face=style(c,mini(r,int(h*.5)))
+	# White cards lift a little off the page.
+	if c==PAPER and h>40:
+		face.shadow_color=Color(.05,.15,.12,.07)
+		face.shadow_size=6
+		face.shadow_offset=Vector2(0,2)
+	a.add_theme_stylebox_override("panel", face)
 	a.mouse_filter = MOUSE_FILTER_IGNORE
 	return place(a, x, y, w, h)
 # Longer words, for instance in another language, get smaller type instead of
@@ -115,7 +121,7 @@ static func fitting(font,t,w,h,sz,wrap):
 func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 	var a = Label.new()
 	a.text = t
-	var font=TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause","freunde"] else F
+	var font=TITLE if sz>=28 else F
 	a.add_theme_font_override("font",font)
 	a.add_theme_font_size_override("font_size",fitting(font,t,w,h,sz,wrap))
 	a.add_theme_color_override("font_color", Color(c))
@@ -127,7 +133,7 @@ func txt(t, x, y, w, h, sz = 20, c = INK, align = 0, wrap = false):
 func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 	var a = Button.new()
 	a.text = t
-	var font=TITLE if sz>=30 and g.page in ["home","intro","graduation","slots","pause","freunde"] else F
+	var font=TITLE if sz>=28 else F
 	a.add_theme_font_override("font",font)
 	a.add_theme_font_size_override("font_size",fitting(font,t,w-8,h,sz,false))
 	var light = color in ["ffffff","e1efea","f1f5f4","e4f0e9","edf1ef",GOLD, MINT, BG, PAPER, "e2ebe3", "ede6d7"]
@@ -137,9 +143,9 @@ func btn(t, x, y, w, h, cb, color = GREEN, sz = 19, off = false):
 		if k == "hover": tone = tone.darkened(0.1) if light else tone.lightened(0.19)
 		if k == "hover" and color==PAPER: tone=Color("f1e4cb")
 		if k == "disabled": tone = Color("eae8df" if light or !night() else "19332e")
-		a.add_theme_stylebox_override(k, style(tone, 6))
+		a.add_theme_stylebox_override(k, style(tone, mini(11,int(h*.32))))
 		a.add_theme_color_override("font_" + ("" if k == "normal" else k + "_") + "color", Color(("737b74" if light or !night() else "6d857b") if k == "disabled" else (INK if light else PAPER)))
-	var focus_ring=style("00000000",7)
+	var focus_ring=style("00000000",mini(12,int(h*.34)))
 	focus_ring.set_border_width_all(3)
 	focus_ring.border_color=Color("da812a")
 	a.add_theme_stylebox_override("focus",focus_ring)
@@ -731,7 +737,7 @@ func station():
 	var s=g.state
 	box(447,171,546,469,BG,22)
 	txt(g.NAMES[i],480,200,401,59,32)
-	txt("%d €"%s.money,825,201,133,56,22,GREEN,2)
+	txt(look.grouped(s.money)+" €",825,201,133,56,22,GREEN,2)
 	var task = g.job()
 	var active = task[0] == i
 	txt("Lieferung   ·   %d × %s" % [task[2], g.FOOD[task[1]]] if active else "Kein Auftrag an diesem Ort", 481, 272, 477, 37, 20, SOFT)
@@ -1020,16 +1026,18 @@ func board():
 	btn("Talente" if academy else "Akademie",338,151,154,49,switch_academy,GREEN)
 	txt(P.status(s), 513, 147, 455, 49, 22, GREEN)
 	meter(514, 198, 376, GREEN, P.fraction(s))
-	box(1057, 149, 287, 56, INK)
-	txt("Verfügbare Punkte: %d" % free, 1057, 149, 287, 56, 21, GOLD, 1)
+	box(1057, 151, 287, 49, "e1efea",12)
+	txt("Verfügbare Punkte: %d" % free, 1057, 151, 287, 49, 19, GREEN, 1)
 	if academy:
 		show_academy(s,free)
 		return
 	txt("Erstes Upgrade   ·   Wähle Kontaktgrill und setze einen Punkt ein. Im Ausbau kostet der Grill 35 €." if P.rank(s)==2 and free else "Gast +10 XP    /    Tisch +5    /    Schicht +20    /    Auftrag +25      ·      Pro Aufstieg ein Punkt. Käufe kosten zusätzlich Geld.", 93, 218, 1260, 34, 17, SOFT)
 	for col in 4:
 		var x = 92 + col * 317
-		box(x, 266, 302, 395, INK, 17)
-		txt(P.PATHS[col], x + 16, 274, 265, 40, 22, GOLD, 1)
+		box(x, 266, 302, 395, PAPER, 18)
+		txt(P.PATHS[col], x + 24, 275, 170, 40, 22)
+		var done=range(4).filter(func(j): return s.skills[12+col if j==3 else col*3+j]>=(P.MASTER[col][2] if j==3 else 1)).size()
+		txt("%d / 4"%done, x + 190, 275, 90, 40, 17, SOFT, 2)
 		for j in 4:
 			var master = j == 3
 			var id = 12 + col if master else col * 3 + j
@@ -1039,10 +1047,10 @@ func board():
 			var full = bought >= (data[2] if master else 1)
 			var available = P.ready(s, id)
 			var title = data[0] + ("   %d/%d" % [bought, data[2]] if master else ("   ✓" if full else ""))
-			var tile = btn("", x + 12, y, 278, 74, choose_skill.bind(id), GOLD if choice == id or (id==3 and choice<0 and free==1 and P.rank(s)==2) else (MINT if full else (PAPER if available and free>0 else "e2ebe3")))
+			var tile = btn("", x + 12, y, 278, 74, choose_skill.bind(id), GOLD if choice == id or (id==3 and choice<0 and free==1 and P.rank(s)==2) else ("e1efea" if full else (MINT if available and free>0 else "edf1ef")))
 			tile.tooltip_text = data[1]
-			txt(title, x + 19, y + 6, 264, 31, 19, INK, 1)
-			txt(data[1] if available or full else "Erst alle drei oben freischalten", x + 16, y + 35, 270, 31, 15, SOFT, 1)
+			txt(title, x + 28, y + 6, 246, 31, 19, INK if full or available else SOFT)
+			txt(data[1] if available or full else "Erst alle drei oben freischalten", x + 28, y + 35, 250, 31, 15, SOFT)
 	var desc=project_hint(s)
 	var mastered=true
 	for id in 16:
@@ -1506,22 +1514,34 @@ func counter_page(name):
 			btn("Testcafé öffnen",380,424,680,60,check_admin.bind(field))
 			field.grab_focus()
 		"coffee":
-			var id=g.target
+			var id=clampi(g.target,0,1)
+			Preview.dish(self,id,930,122,130)
 			if !g.lesson.active and s.has("winter") and s.winter.fit&8:
+				txt("Spezialitäten",380,506,680,30,18,SOFT)
 				for k in 3:
 					var known=s.winter.recipes&(1<<(5+k))
 					var title=["Vollmilch","Haferdrink","Mandeldrink"][k]
 					var drink=["Cortado","Haferlatte","Mandelmokka"][k]
-					btn(title+"  ·  "+drink+"  "+str(s.winter.get("ready",[0,0,0])[k]),380+229*k,554,222,48,g.send.bind(390+k),GREEN,14,!known or !g.can_manage(1))
+					btn("",380+232*k,540,216,58,g.send.bind(390+k),PAPER,14,!known or !g.can_manage(1))
+					txt(drink,394+232*k,544,150,28,17)
+					txt(title,394+232*k,569,150,24,14,SOFT)
+					txt(str(s.winter.get("ready",[0,0,0])[k]),540+232*k,540,42,58,24,GREEN,2)
 			if s.get("on_tray",[false,false])[id]:
-				txt("%s   ·   %d auf der Maschine   ·   %d gesamt"%[g.FOOD[id],s.get("tray_count",[1,1])[id],s.stock[id]],380,234,665,60,24)
-				txt("Stell die Tassen zur Seite, bevor du neu brühst.",380,302,665,55,20,SOFT)
-				btn("Tassen abstellen",380,405,680,72,cook.bind(id))
+				txt(g.FOOD[id],380,208,540,40,26,GREEN)
+				txt("%d auf der Maschine   ·   %d gesamt"%[s.get("tray_count",[1,1])[id],s.stock[id]],380,254,680,34,19,SOFT)
+				box(380,312,680,164,PAPER)
+				txt("Stell die Tassen zur Seite, bevor du neu brühst.",408,328,624,48,19)
+				btn("Tassen abstellen",408,388,624,64,cook.bind(id),GREEN,22)
 				return
-			txt(g.FOOD[id]+"   /   Heiß für 3 Spielstunden",380,224,670,52,22)
+			txt(g.FOOD[id],380,208,540,40,26,GREEN)
+			txt("Heiß für 3 Spielstunden",380,254,540,34,19,SOFT)
 			for i in (1 if g.lesson.active else 3):
 				var count=i+1
-				btn("%d × %s"%[count,g.FOOD[id]],380,311+i*81,680,66,cook.bind(181+id*3+i))
+				var x=380+232*i
+				var tile=btn("",x,304,680 if g.lesson.active else 216,180,cook.bind(181+id*3+i),PAPER)
+				tile.tooltip_text="%d × %s"%[count,g.FOOD[id]]
+				for k in count: Preview.dish(self,id,x+tile.size.x*.5-46-(count-1)*25+k*50,312,92)
+				txt("%d × %s"%[count,g.FOOD[id]],x+10,412,tile.size.x-20,54,23,INK,1)
 		"oven":
 			var k=0
 			for i in Shop.available(s):
@@ -1529,15 +1549,15 @@ func counter_page(name):
 				var x=380+k%2*350
 				var y=224+floori(k/2.)*120
 				var recipe=Shop.TREATS[i-4][3] if i>=4 else ("Teig" if i==2 else "Teig + Käse")
-				btn("",x,y,330,106,cook.bind(i if i<4 else 80+i),INK)
+				btn("",x,y,330,106,cook.bind(i if i<4 else 80+i),PAPER)
 				var photo=TextureRect.new()
 				photo.texture=load("res://ware/menu/%d.png"%i)
 				photo.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 				photo.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 				photo.mouse_filter=Control.MOUSE_FILTER_IGNORE
 				place(photo,x+2,y+5,96,96)
-				txt(g.FOOD[i],x+101,y+12,217,42,21,GOLD)
-				txt(recipe,x+101,y+55,220,32,15,PAPER)
+				txt(g.FOOD[i],x+101,y+14,217,42,21,INK)
+				txt(recipe,x+101,y+54,220,32,16,SOFT)
 				k+=1
 		"abschluss":
 			var r=s.receipt
@@ -1595,7 +1615,7 @@ func furniture_store():
 	var b=g.build
 	box(65,60,1310,690,BG,22)
 	txt("Wohnstudio    /    Möbel",100,88,660,52,32)
-	txt("%d €"%s.money,825,85,220,55,28,GREEN,2)
+	txt(look.grouped(s.money)+" €",825,85,220,55,28,GREEN,2)
 	tab("Zurück",1100,87,220,49,"atelier",INK)
 	txt("Kanten rasten ein   ·   R dreht   ·   F wechselt die Oberfläche" if collection==5 else "Zusatzmöbel je Modell  ·  +1 alle vier Level, maximal vier",100,153,700,34,18,SOFT)
 	txt("Dein Inventar",837,153,440,34,20)
@@ -1638,7 +1658,7 @@ func furniture_store():
 		if paint>0 and paint<b.FINISHES.size():
 			heading=heading.split(" · ")[0]+"\n"+b.FINISHES[paint]+"   /   "+action
 		else: heading+="   /   "+action
-		btn(heading,837,204+i*71,315 if sale else 482,54,b.begin.bind(g,k+10),INK,15 if sale else 18,!g.can_manage(8))
+		btn(heading,837,204+i*71,315 if sale else 482,54,b.begin.bind(g,k+10),PAPER,15 if sale else 18,!g.can_manage(8))
 	btn("‹",837,631,110,52,furniture_page.bind(inventory_page-1),GREEN,22,inventory_page==0)
 	txt("%d / %d"%[inventory_page+1,pages],960,631,220,52,19,INK,1)
 	btn("›",1209,631,110,52,furniture_page.bind(inventory_page+1),GREEN,22,inventory_page+1>=pages)

@@ -164,7 +164,7 @@ func home(u):
 	var m=g.biz.M
 	u.txt("Tag %d"%s.day,X+28,Y+54,220,48,34,u.PAPER)
 	u.txt("%s   ·   %s"%[m.SEASON[m.season(s)],sky(g,s.day,s.weather)],X+28,Y+99,240,26,16,u.MINT)
-	u.txt("%d €"%s.money,X+W-190,Y+56,162,46,25,u.GOLD,2)
+	u.txt(u.look.grouped(s.money)+" €",X+W-190,Y+56,162,46,25,u.GOLD,2)
 	u.txt("Geöffnet" if s.open else "Geschlossen",X+W-190,Y+99,162,26,16,u.MINT if s.open else u.GOLD,2)
 	var news=messages(g)
 	var fresh=unread(g)
@@ -236,7 +236,7 @@ func app_bank(u,s,y):
 	var g=u.g
 	u.box(X+18,y,W-36,118,"b9772f",20)
 	u.txt("Guthaben",X+38,y+12,250,26,15,"ffedcf")
-	u.txt("%d €"%s.money,X+38,y+38,300,54,38,"ffffff")
+	u.txt(u.look.grouped(s.money)+" €",X+38,y+38,300,54,38,"ffffff")
 	u.txt("Tag %d"%s.day,X+W-150,y+80,112,26,14,"ffedcf",2)
 	u.box(X+18,y+130,W-36,204,CARD,18)
 	row(u,"Umsatz heute","+%d €"%s.sales,y+138,u.MINT)
