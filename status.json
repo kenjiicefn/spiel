@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 52875555384,
+   "run_number": 1470,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "9404adcdbd0abe33b5d56406f7009ed8c40411bf",
+   "display_title": "Merge pull request #356 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T01:04:00Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52875548229,
    "run_number": 1469,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "5e5ba4137c8d3d1d2fae504f998a66d8f626699e",
    "display_title": "Merge pull request #355 from kenjiicefn/team/laden",
    "created_at": "2026-12-31T01:03:56Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "95c4c5ca8ec6483865dadfea00b35c04674a8b77",
    "display_title": "Merge pull request #354 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T01:03:40Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -755,73 +769,7 @@
     "expires_at": "2027-01-30T00:14:27Z",
     "created_at": "2026-12-31T00:14:35Z"
    }
-  },
-  {
-   "id": 52868277191,
-   "run_number": 1445,
-   "head_branch": "team/laden",
-   "head_sha": "d58ff36d6637e507758b824dc64d583d2030d983",
-   "display_title": "Mehr Himmelslicht auf der Straße",
-   "created_at": "2026-12-31T00:11:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.40",
-   "combined": true,
-   "file": {
-    "id": 18288634081,
-    "size_in_bytes": 181334348,
-    "expires_at": "2027-01-30T00:12:49Z",
-    "created_at": "2026-12-31T00:12:56Z"
-   }
-  },
-  {
-   "id": 52868277191,
-   "run_number": 1445,
-   "head_branch": "team/laden",
-   "head_sha": "d58ff36d6637e507758b824dc64d583d2030d983",
-   "display_title": "Mehr Himmelslicht auf der Straße",
-   "created_at": "2026-12-31T00:11:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.40",
-   "combined": false,
-   "file": {
-    "id": 18288908834,
-    "size_in_bytes": 181333902,
-    "expires_at": "2027-01-30T00:12:35Z",
-    "created_at": "2026-12-31T00:12:44Z"
-   }
-  },
-  {
-   "id": 52868271128,
-   "run_number": 1444,
-   "head_branch": "team/laden",
-   "head_sha": "d58ff36d6637e507758b824dc64d583d2030d983",
-   "display_title": "Mehr Himmelslicht auf der Straße",
-   "created_at": "2026-12-31T00:11:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.39",
-   "combined": true,
-   "file": {
-    "id": 18288878859,
-    "size_in_bytes": 181334347,
-    "expires_at": "2027-01-30T00:13:05Z",
-    "created_at": "2026-12-31T00:13:13Z"
-   }
   }
  ],
- "at": 1798679040218
+ "at": 1798679063695
 }
