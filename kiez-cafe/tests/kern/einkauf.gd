@@ -29,7 +29,11 @@ func run():
 	for target in [17,18]:
 		g.guide.calculate(target)
 		assert(g.guide.route.size()>4)
-	g.pos=Vector2(21.95,-20.71)
+	# Walk up to the end of the rack, then take a step back.
+	g.pos=Vector2(21.95,-21.3)
+	for i in 80: g.pos=g.stride(Vector2(0,-.02))
+	print("Kopfregal ",g.pos)
+	g.pos.y+=.65
 	g.yaw=0.
 	for level in 4:
 		g.pitch=atan2(.28+.449*level-1.64,.91)
