@@ -253,6 +253,7 @@ func _process(_dt):
 			glow.emission_enabled=evening
 		wares.set_shader_parameter("glow",.62 if evening else 0.)
 		night.visible=evening
+		for node in get_parent().night_only: node.visible=evening
 		for beam in beams: beam.visible=evening
 	step(state.get("time",0.))
 	var volume=game.sound.get("traffic_volume") if game.get("sound") else 0.
