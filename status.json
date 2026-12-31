@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52907620836,
+   "run_number": 1594,
+   "head_branch": "team/stadt",
+   "head_sha": "e1c2f76ea3f76617ddb6e4922b7e86d59222a030",
+   "display_title": "Autos fahren abends mit Licht",
+   "created_at": "2026-12-31T05:19:07Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52907614960,
+   "run_number": 1593,
+   "head_branch": "team/stadt",
+   "head_sha": "e1c2f76ea3f76617ddb6e4922b7e86d59222a030",
+   "display_title": "Autos fahren abends mit Licht",
+   "created_at": "2026-12-31T05:19:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52906756990,
    "run_number": 1592,
    "head_branch": "cafe-weiterentwicklung",
@@ -647,5 +675,5 @@
    "common": true
   }
  ],
- "at": 1798694031032
+ "at": 1798694357115
 }
