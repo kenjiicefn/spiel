@@ -733,29 +733,7 @@
     "expires_at": "2027-01-30T10:44:05Z",
     "created_at": "2026-12-31T10:44:13Z"
    }
-  },
-  {
-   "id": 52950161914,
-   "run_number": 1693,
-   "head_branch": "team/interface",
-   "head_sha": "bd4298e3bcc3c626125bad8824bd65fef6a0d0f7",
-   "display_title": "Lieferwagenseite ohne alte Filialdaten",
-   "created_at": "2026-12-31T10:43:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.288",
-   "combined": true,
-   "file": {
-    "id": 18323039896,
-    "size_in_bytes": 198246564,
-    "expires_at": "2027-01-30T10:44:14Z",
-    "created_at": "2026-12-31T10:44:20Z"
-   }
   }
  ],
- "at": 1798715036778
+ "at": 1798715051699
 }
