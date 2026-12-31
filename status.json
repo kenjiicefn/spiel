@@ -33,7 +33,7 @@
    "head_sha": "eca2363cfc57a32ab1f4cd9a18e78c4fe50f48e2",
    "display_title": "Leistung, Startbild und Figuren: gemeinsame Grundlage",
    "created_at": "2026-12-31T09:31:09Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "eca2363cfc57a32ab1f4cd9a18e78c4fe50f48e2",
    "display_title": "Leistung, Startbild und Figuren: gemeinsame Grundlage",
    "created_at": "2026-12-31T09:31:07Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -593,51 +593,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52915227263,
-   "run_number": 1614,
-   "head_branch": "team/stadt",
-   "head_sha": "b29bcf7abb12e1985925cf899ef309cec5fdfd61",
-   "display_title": "Bilder an der Fensterwand der Kaufhäuser",
-   "created_at": "2026-12-31T06:22:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.209",
-   "combined": true,
-   "file": {
-    "id": 18309408059,
-    "size_in_bytes": 185396983,
-    "expires_at": "2027-01-30T06:23:03Z",
-    "created_at": "2026-12-31T06:23:08Z"
-   }
-  },
-  {
-   "id": 52915227263,
-   "run_number": 1614,
-   "head_branch": "team/stadt",
-   "head_sha": "b29bcf7abb12e1985925cf899ef309cec5fdfd61",
-   "display_title": "Bilder an der Fensterwand der Kaufhäuser",
-   "created_at": "2026-12-31T06:22:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.209",
-   "combined": false,
-   "file": {
-    "id": 18307954692,
-    "size_in_bytes": 185362606,
-    "expires_at": "2027-01-30T06:22:56Z",
-    "created_at": "2026-12-31T06:23:04Z"
-   }
   }
  ],
- "at": 1798709477894
+ "at": 1798709494087
 }
