@@ -34,6 +34,7 @@ const TOPICS=[
 	["Wetter und Jahreszeiten","H  /  Handy  /  Kalender","Alle sieben Tage beginnt eine neue Jahreszeit. Bei Regen und Schnee kommen weniger Gäste, eine Terrasse gleicht das aus. Im Sommer lockt sie viele an.","phone","regen schnee winter sommer herbst frühling kalender terrasse feiertag"],
 	["Eigene Rezepte","M  /  Speisekarte  /  Eigene Rezepte","Wähle Röstung, Stärke, Milch und Aroma. Der Geschmack im Kiez wechselt jede Woche. Rechts stehen Kosten und Bewertung.","hausrezept","kaffee aroma sirup hafer name"],
 	["Steuer & Versicherung","M  /  Finanzen  /  Steuer & Versicherung","Jeden siebten Tag wird die Steuer abgebucht. Die Versicherung begrenzt Wasserschäden und beginnt zwei Tage nach dem Abschluss.","abgaben","wochensteuer schutz schaden"],
+	["Zeigen und zurufen","Im Koop  /  Mausrad und Tasten 1 bis 4","Mausrad drücken markiert die Stelle, auf die du schaust, für alle. Am Gamepad ist es LT. Mit 1 bis 4 gibst du einen kurzen Zuruf, der über deiner Figur erscheint.","","koop mitspieler markieren ping chat hilfe freunde"],
 	["Tasten & Gamepad","Einstellungen  /  Tasten & Gamepad","Wähle ein Feld und drücke die gewünschte Taste. Linker Stick zum Laufen, rechter Stick zum Umsehen. Mit A interagierst du, mit X springst du.","options","controller steuerung tastatur belegung"],
 ]
 const ROWS=5

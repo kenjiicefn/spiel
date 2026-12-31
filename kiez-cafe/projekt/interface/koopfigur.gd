@@ -1,10 +1,15 @@
 extends Node
 # Only exchange editor indices. Never load a model or file supplied by a peer.
 const Profile=preload("res://interface/figur.gd")
+const Calls=preload("res://interface/zuruf.gd")
 var looks={}
+var calls=Calls.new()
 var session=null
 
 func _ready():
+	calls.name="Zuruf"
+	calls.g=get_parent()
+	add_child(calls)
 	multiplayer.peer_disconnected.connect(func(id): looks.erase(id))
 
 static func valid(data):
