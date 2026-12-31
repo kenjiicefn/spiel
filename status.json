@@ -33,7 +33,7 @@
    "head_sha": "6744fee1879b2a0a299957ea7561ebc3b9872e88",
    "display_title": "Merge pull request #391 from kenjiicefn/team/stadt",
    "created_at": "2026-12-31T04:08:46Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "f06b89bd3515dc5c1ac85b9779cbc73dc5785e8c",
    "display_title": "Merge pull request #390 from kenjiicefn/team/npc",
    "created_at": "2026-12-31T04:08:42Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -789,51 +789,7 @@
     "expires_at": "2027-01-30T03:56:40Z",
     "created_at": "2026-12-31T03:56:48Z"
    }
-  },
-  {
-   "id": 52897317918,
-   "run_number": 1549,
-   "head_branch": "team/kern",
-   "head_sha": "d69b5da29d03afacb0ec60409827d5a3132ebe0f",
-   "display_title": "Handbuch: neue Texte übersetzt",
-   "created_at": "2026-12-31T03:55:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.144",
-   "combined": true,
-   "file": {
-    "id": 18301367538,
-    "size_in_bytes": 183631459,
-    "expires_at": "2027-01-30T03:56:59Z",
-    "created_at": "2026-12-31T03:57:08Z"
-   }
-  },
-  {
-   "id": 52897317918,
-   "run_number": 1549,
-   "head_branch": "team/kern",
-   "head_sha": "d69b5da29d03afacb0ec60409827d5a3132ebe0f",
-   "display_title": "Handbuch: neue Texte übersetzt",
-   "created_at": "2026-12-31T03:55:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.144",
-   "combined": false,
-   "file": {
-    "id": 18301503415,
-    "size_in_bytes": 183368858,
-    "expires_at": "2027-01-30T03:56:09Z",
-    "created_at": "2026-12-31T03:56:17Z"
-   }
   }
  ],
- "at": 1798690129777
+ "at": 1798690144924
 }
