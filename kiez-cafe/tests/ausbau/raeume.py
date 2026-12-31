@@ -398,6 +398,52 @@ def salon():
                     box(k*(1.02+.62*j),0,.02,.58,1.75,.05,["31695b","a65332"][(j+(k>0))%2]+"/cloth",.022)
                     for q in(-.5,0,.5): knob(k*(1.02+.62*j),q,.047,.012,GG,8)
             with at(0,0,0,0,0,0,.95): poster(3 if s>0 else 0)
+    for s in(-1,1):
+        for part,z in enumerate((-7.27,-11.74)):
+            with at(s*5.915,0,z,-s*PI/2): salonstirn(s,part)
+    # Beside the way in, on the room side of the wing's rear wall.
+    with at(4.29,0,-5.1,PI):
+        box(0,1.86,.006,3.26,3.68,.012,"25483f/plain",0); box(0,1.1,.03,3.26,.05,.06,"cb9351/metal",.01); box(0,.07,.03,3.26,.14,.05,"4c2f1e/wood",.01); box(0,3.6,.025,3.26,.09,.05,"203c35/plain",.012)
+        for i in range(17): box(-1.524+i*.1905,.59,.022,.152,.88,.044,shade("925738",R.uniform(.92,1.07))+"/wood",.012)
+        for i,(w,k) in enumerate(((-.82,"bf593a"),(0,"e9c893"),(.82,"447351"))):
+            frame(w,2.3,.03,.68,.96,.05,.05,["cb9351/metal","935c39/wood","cb9351/metal"][i],.01); box(w,2.3,.02,.62,.9,.02,"f0e4c8/plain",0)
+            for l in range(5): box(w,2.03+.085*l,.034,.4-.03*((l*2+i)%3),.07,.01,[k,"24504a","c98a55",k,"8fa38a"][l]+"/plain",.004,0,0,.05*((l+i)%3-1))
+            lathe(w,2.46,.036,[(0,0),(.05,0),(.065,.08),(.058,.08),(.045,.012),(0,.012)],"f7efdc/plain",16) if i!=1 else ball(w,2.52,.036,.06,.06,.008,"bf593a/plain",16,6)
+def salonstirn(s,part):
+    """One half of an end wall of the reading salon, 4.2 m wide, facing +z: panelling, rail, prints and lamps."""
+    box(0,1.86,.006,4.5,3.68,.012,"25483f/plain",0); box(0,1.1,.03,4.2,.05,.06,"cb9351/metal",.01); box(0,.07,.03,4.2,.14,.05,"4c2f1e/wood",.01); box(0,3.6,.025,4.2,.09,.05,"203c35/plain",.012)
+    for i in range(22): box(-2.0+i*.1905,.59,.022,.152,.88,.044,shade("925738",R.uniform(.92,1.07))+"/wood",.012)
+    def lampe(x):
+        box(x,2.2,.03,.11,.5,.03,IR,.01); box(x,2.2,.07,.05,.4,.05,"fff1ce/lamp",.02)
+        for q in(-1,1): box(x,2.2+q*.215,.065,.09,.05,.08,GG,.008)
+    if part==0:
+        for q,k in((-1,(1 if s>0 else 2)),(1,(2 if s>0 else 0))):
+            with at(q*.95,2.28,.016): poster(k)
+        for x in(-1.88,0,1.88): lampe(x)
+    elif s>0:
+        # Street map of the quarter with the cafe marked.
+        frame(0,2.28,.045,2.66,1.7,.06,.06,"cb9351/metal",.014); box(0,2.28,.025,2.56,1.6,.02,"f0e4c8/plain",0)
+        with at(0,2.28,.036):
+            for i in range(6):
+                for j in range(4):
+                    if (i,j) in((2,1),(4,2)): continue
+                    box(-1.02+i*.405,-.56+j*.36,.003,.335,.29,.006,shade(["d9b48a","c98a6b","8fa38a","b7c0a8"][(i*2+j*3)%4],R.uniform(.95,1.05))+"/plain",.002)
+            for x,y in((-.21,-.2),(.6,.16)):
+                box(x,y,.003,.335,.29,.006,"7c994a/plain",.002)
+                for k in range(5): ball(x-.11+.055*k,y+.07*m.sin(k*2.1),.008,.026,.026,.008,"447351/plain",10,6)
+            tube([(-1.27,.66,.006),(-.7,.7,.006),(-.2,.62,.006),(.4,.72,.006),(1.27,.64,.006)],.035,"6fa0a8/plain",6)
+            ball(.19,-.02,.03,.05,.05,.02,"bf593a/enamel",16,8); ball(.19,-.02,.048,.02,.02,.008,"f7efdc/enamel",12,6)
+            box(.86,-.68,.006,.72,.13,.008,"24504a/plain",.003); say("LINDENVIERTEL",.86,-.68,.011,.075,c="f7efdc/plain",deep=.003)
+        for x in(-1.72,1.72): lampe(x)
+    else:
+        for q,k in((-1,3),(1,1)):
+            with at(q*1.2,2.28,.016): poster(k)
+        lathe_f(0,2.45,.016,.34,.05,"cb9351/metal",48); lathe_f(0,2.45,.064,.31,.006,"f7efdc/plain",48)
+        # An open book as the emblem of the room.
+        for q in(-1,1):
+            for l in range(3): prism([(0,2.3+.012*l),(q*.21,2.36+.012*l),(q*.21,2.58-.01*l),(0,2.52-.01*l)][::q],.07+.004*l,.074+.004*l,["24504a/plain","e9c893/plain","f7efdc/plain"][l])
+            for l in range(3): box(q*.105,2.4+.045*l+.028,.084,.13,.008,.003,"24504a/plain",0,0,0,q*.28)
+        box(0,1.72,.03,.8,.22,.03,IR,.01); say("LESEZEIT",0,1.72,.046,.13)
 def frame_floor(x,z,w,d):
     for s in(-1,1): box(x+s*w/2,.036,z,.03,.004,d,"b9ae8c/cloth",0); box(x,.036,z+s*d/2,w+.03,.004,.03,"b9ae8c/cloth",0)
 def salonbank():
