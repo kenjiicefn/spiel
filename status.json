@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52969856293,
+   "run_number": 1723,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ca8ab7b88291efd4b05995ba978bf9cf367ccf98",
+   "display_title": "Merge pull request #437 from kenjiicefn/team/kern",
+   "created_at": "2026-12-31T13:05:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52969650150,
    "run_number": 1722,
    "head_branch": "team/spielsystem",
@@ -75,12 +89,20 @@
    "head_sha": "2811b9a985f2aa3b60d20ebc8557efdb19e6373e",
    "display_title": "Im Koop zeigen und zurufen, Menüs mit dem Gamepad",
    "created_at": "2026-12-31T13:03:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.314",
+   "combined": true,
+   "file": {
+    "id": 18331756632,
+    "size_in_bytes": 198336313,
+    "expires_at": "2027-01-30T13:05:19Z",
+    "created_at": "2026-12-31T13:05:28Z"
+   }
   },
   {
    "id": 52969619813,
@@ -89,12 +111,42 @@
    "head_sha": "6bb3255c558bcbbd45eb30875d1d8bd141add8b2",
    "display_title": "Bekannte Cafés bekommen öfter Doppelbestellungen",
    "created_at": "2026-12-31T13:03:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.313",
+   "combined": true,
+   "file": {
+    "id": 18331349185,
+    "size_in_bytes": 198336309,
+    "expires_at": "2027-01-30T13:05:14Z",
+    "created_at": "2026-12-31T13:05:22Z"
+   }
+  },
+  {
+   "id": 52969619813,
+   "run_number": 1718,
+   "head_branch": "team/kern",
+   "head_sha": "6bb3255c558bcbbd45eb30875d1d8bd141add8b2",
+   "display_title": "Bekannte Cafés bekommen öfter Doppelbestellungen",
+   "created_at": "2026-12-31T13:03:55Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.313",
+   "combined": false,
+   "file": {
+    "id": 18330409148,
+    "size_in_bytes": 198294662,
+    "expires_at": "2027-01-30T13:04:40Z",
+    "created_at": "2026-12-31T13:04:48Z"
+   }
   },
   {
    "id": 52969612720,
@@ -703,5 +755,5 @@
    }
   }
  ],
- "at": 1798722314754
+ "at": 1798722335768
 }
