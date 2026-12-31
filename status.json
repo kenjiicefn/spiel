@@ -33,12 +33,42 @@
    "head_sha": "1f9a497b404983ba31186a223090e41991216e2b",
    "display_title": "Kein schwarzer Rand mehr auf Steam Deck und Ultrabreit",
    "created_at": "2026-12-31T07:13:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.225",
+   "combined": true,
+   "file": {
+    "id": 18311493833,
+    "size_in_bytes": 185397926,
+    "expires_at": "2027-01-30T07:14:40Z",
+    "created_at": "2026-12-31T07:14:46Z"
+   }
+  },
+  {
+   "id": 52921718981,
+   "run_number": 1630,
+   "head_branch": "team/kern",
+   "head_sha": "1f9a497b404983ba31186a223090e41991216e2b",
+   "display_title": "Kein schwarzer Rand mehr auf Steam Deck und Ultrabreit",
+   "created_at": "2026-12-31T07:13:31Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.225",
+   "combined": false,
+   "file": {
+    "id": 18311063659,
+    "size_in_bytes": 185397479,
+    "expires_at": "2027-01-30T07:14:20Z",
+    "created_at": "2026-12-31T07:14:27Z"
+   }
   },
   {
    "id": 52921712139,
@@ -61,12 +91,42 @@
    "head_sha": "3e2dded3d3157c439990369e70e49bc7d870a5f8",
    "display_title": "Merge pull request #408 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T07:13:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.223",
+   "combined": true,
+   "file": {
+    "id": 18311488077,
+    "size_in_bytes": 185397925,
+    "expires_at": "2027-01-30T07:14:39Z",
+    "created_at": "2026-12-31T07:14:46Z"
+   }
+  },
+  {
+   "id": 52921706633,
+   "run_number": 1628,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3e2dded3d3157c439990369e70e49bc7d870a5f8",
+   "display_title": "Merge pull request #408 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T07:13:25Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.223",
+   "combined": false,
+   "file": {
+    "id": 18312730207,
+    "size_in_bytes": 185396449,
+    "expires_at": "2027-01-30T07:14:19Z",
+    "created_at": "2026-12-31T07:14:27Z"
+   }
   },
   {
    "id": 52921440335,
@@ -695,29 +755,7 @@
     "expires_at": "2027-01-30T06:22:49Z",
     "created_at": "2026-12-31T06:22:58Z"
    }
-  },
-  {
-   "id": 52915200581,
-   "run_number": 1607,
-   "head_branch": "team/laden",
-   "head_sha": "1a3f13f22af223b618fa26eba8e672b9668781db",
-   "display_title": "Licht nach Stockwerken, Spiegel im Team-WC",
-   "created_at": "2026-12-31T06:21:49Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.202",
-   "combined": true,
-   "file": {
-    "id": 18308922359,
-    "size_in_bytes": 185343989,
-    "expires_at": "2027-01-30T06:22:59Z",
-    "created_at": "2026-12-31T06:23:06Z"
-   }
   }
  ],
- "at": 1798701239949
+ "at": 1798701299854
 }
