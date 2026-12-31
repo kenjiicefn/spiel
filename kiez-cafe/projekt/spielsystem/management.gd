@@ -3,6 +3,7 @@ const Workshop=preload("res://spielsystem/werkstatt.gd")
 
 const Recipe=preload("res://spielsystem/hausrezept.gd")
 const Duties=preload("res://spielsystem/abgaben.gd")
+const Coffee=preload("res://spielsystem/kaffee.gd")
 const Awards=preload("res://spielsystem/erfolge.gd")
 const Style=preload("res://spielsystem/ambiente.gd")
 const Events=preload("res://spielsystem/ereignisse.gd")
@@ -29,6 +30,7 @@ static func init(s):
 	Style.init(s)
 	Duties.init(s)
 	Recipe.init(s)
+	Coffee.init(s)
 	balance_stock(s)
 
 static func has_site(s,i):
@@ -66,8 +68,9 @@ static func limit(s):
 static func customer(s):
 	return (s.sold+s.lost)%12
 
-static func sale(s,item,amount):
-	var score=clampi(5-floori(5.*s.waiting/limit(s))+Recipe.sold(s,item),1,5)
+# Stars from the cup itself come on top of the waiting time.
+static func sale(s,item,amount,cup=0):
+	var score=clampi(5-floori(5.*s.waiting/limit(s))+Recipe.sold(s,item)+cup,1,5)
 	s.ratings+=1
 	s.stars_total+=score
 	Regulars.record(s,customer(s),item,score)
@@ -93,7 +96,7 @@ static func close(s):
 	s.settled=s.day
 	balance_stock(s)
 	var rent=0 if has_site(s,6) else 4+3*int(s.level)+2*int(s.terrace)
-	var power=ceili(s.uses/6.)
+	var power=ceili(s.uses/6.)+Coffee.power(s)
 	var water=ceili(s.uses/10.)
 	var interest=ceili(s.debt*.03)
 	var turnover=0
