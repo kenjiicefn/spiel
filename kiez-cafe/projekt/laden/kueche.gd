@@ -144,6 +144,7 @@ func build(city):
 	city.add_child(annex)
 	annex.visible=false
 	Fit.put(annex,"Hinterkueche")
+	Fit.put(annex,"Kuechenleiste",Vector3(-8.835,-.11,-7.75),PI/2)
 	for z in [-6.4,-9.6,-12.9]:
 		city.wing.light(annex,Vector3(-4.5,2.88,z))
 	for z in [-6.4,-9.6,-12.9]:

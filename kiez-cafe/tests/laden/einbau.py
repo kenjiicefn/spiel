@@ -520,6 +520,48 @@ def hinterkueche():
         box(x,1.68,-5.128,.87,2.95,.104,D3,.01)
         for j in range(9): box(x-.36+.09*j,1.68,-5.201,.062,2.91,.068,shade("996043",R.uniform(.93,1.06))+"/wood",.012)
     for y in(.18,3.25): box(-7.46,y,-5.25,2.81,.049,.107,GOLD,.01)
+def kuechenleiste():
+    """Flat fittings for the long kitchen wall, 3.9 m wide, facing +z, nothing deeper than 17 cm."""
+    D3="183333/enamel"; ST="c3cac9/metal"; WD="925738/wood"
+    # Recipe board: a latte in three chalk drawings.
+    box(-1.2,1.72,.02,1.42,.98,.035,WD,.012); box(-1.2,1.72,.04,1.32,.88,.012,"22332f/plain",.004)
+    for k in range(3):
+        x=-1.62+.42*k; c="f3ecd9/plain"
+        prism([(x-.12,1.86),(x+.12,1.86),(x+.085,1.62),(x-.085,1.62)][::-1],.046,.049,c)
+        prism([(x-.108,1.85),(x+.108,1.85),(x+.077,1.63),(x-.077,1.63)][::-1],.047,.051,"22332f/plain")
+        h=(.07,.15,.19)[k]; w=lambda y:.077+(y-1.63)/.22*.031
+        prism([(x-w(1.64+h),1.64+h),(x+w(1.64+h),1.64+h),(x+.075,1.64),(x-.075,1.64)][::-1],.05,.053,("a9683c","dcae7c","f3e3c4")[k]+"/plain")
+        tube([(x+.11,1.81,.05),(x+.17,1.8,.05),(x+.165,1.71,.05),(x+.1,1.7,.05)],.008,c,6)
+        for j in range(3): box(x,1.52-.045*j,.049,(.2,.24,.15)[(j+k)%3],.01,.003,c,0)
+        if k<2: tube([(x+.2,2.0,.05),(x+.24,2.03,.05),(x+.28,2.0,.05)],.007,"e2643a/plain",6)
+    box(-1.2,1.225,.06,1.36,.018,.07,WD,.005)
+    for k in range(3): tube([(-1.5+.13*k,1.24,.07),(-1.42+.13*k,1.24,.075)],.008,["f3ecd9","e2643a","e9c893"][k]+"/plain",8)
+    # Order slips under a steel rail.
+    box(.12,2.02,.03,.94,.05,.04,ST,.012)
+    for k in range(6):
+        h=.2+.035*((k*5)%4); x=-.26+.152*k
+        with at(x,2.0,.048+.003*(k%2),0,-.05): 
+            box(0,-h/2,0,.118,h,.002,"f7f1e2/plain",0)
+            for j in range(int(h/.03)-1): box(-.012*(j%3),-.035-.028*j,.002,.085-.02*(j%3),.007,.001,"59615c/plain",0)
+            box(0,-h+.022,.002,.09,.012,.001,"c2513a/plain",0)
+    # Knives on a magnetic bar.
+    box(.12,1.46,.03,.94,.055,.035,WD,.01)
+    for k,(l,w) in enumerate(((.25,.045),(.21,.05),(.18,.03),(.28,.032),(.15,.028))):
+        x=-.24+.18*k; prism([(x-w/2,1.44),(x+w/2,1.44),(x+w/2,1.44+l*.55),(x-w/2,1.44+l)][::-1],.05,.054,ST)
+        box(x,1.385,.053,w*.62,.12,.02,["2a2421","5a3320"][k%2]+"/wood",.006)
+        for e in(-.03,.03): knob(x,1.385+e,.064,.0035,GOLD,6)
+    # Two shelves of spices and oils.
+    for y in(1.42,1.86):
+        box(1.35,y,.09,1.24,.03,.15,WD,.008); box(1.35,y+.055,.158,1.22,.012,.008,GOLD,.003)
+        for e in(-.5,.5): box(1.35+e,y-.05,.04,.022,.09,.05,D3,.005)
+        for i in range(9):
+            x=.82+.133*i; q=(i*3+int(y*10))%5
+            if q==4:
+                turn(x,y+.015,.09,[(0,0),(32,0),(34,6),(34,120),(12,165),(12,205),(0,205)],["7c8a3a","a9683c"][i%2]+"/enamel",20); turn(x,y+.22,.09,[(0,0),(14,0),(14,26),(0,26)],"b98a5a/wood",14)
+                box(x,y+.08,.1245,.045,.06,.002,"f3ecd9/plain",0)
+            else:
+                turn(x,y+.015,.09,[(0,0),(40,0),(43,5),(43,100),(38,110),(0,110)],["b5482e","d9a441","5f7a3c","8a5a34"][q]+"/enamel",22); turn(x,y+.125,.09,[(0,0),(41,0),(41,24),(38,28),(0,28)],D3,22)
+                box(x,y+.068,.1335,.05,.045,.002,"f3ecd9/plain",0); box(x,y+.075,.1348,.034,.006,.001,"59615c/plain",0); box(x,y+.062,.1348,.024,.005,.001,"59615c/plain",0)
 def kuechenboden():
     for i in range(12):
         for j in range(10): slab(6.25+.5*i,.005,-4.75+.5*j,.496,.014,.496,shade("756f64" if (i+j)%2 else "817b70",R.uniform(.97,1.03))+"/plain",.003)
@@ -573,7 +615,7 @@ jobs={"Boden":boden,"Decke":decke,"Waende":waende,"Ziegelwand":lambda:ziegel(Fal
  "Waschraum":waschraum,"Teamwc":teamwc,"Blatt":blatt,"Pokal":pokal,"Pokalkelch":pokalkelch,"Bildflaeche":bildflaeche,"Smartwc":smartwc,"Wclicht":wclicht,**{"Schiene%d"%o:(lambda o=o:schiene(o)) for o in(0,1)},**{"Tuerblatt%d%d"%(o,g):(lambda o=o,g=g:tuerblatt(o,g)) for o in(0,1) for g in(0,1)},
  "Lagertafel":lagertafel,"Papiertonne":papiertonne,"Regallicht":regallicht,"Annahmelicht":annahmelicht,"Tormarkierung":tormarkierung,"Milchkarton":milchkarton,"Kaesestapel":kaesestapel,
  "Milchbar":milchbar,"Milchkuehler":milchkuehler,"Kuehlschiebe0":lambda:kuehlschiebe(0),"Kuehlschiebe1":lambda:kuehlschiebe(1),"Geraet1":lambda:geraet(1),"Geraet3":lambda:geraet(3),"Kuchenvitrine":kuchenvitrine,"Saft1":lambda:saft("80ad54"),"Saft3":lambda:saft("71361d"),"Nadel":nadel,
- "Passagentuer":passagentuer,"Passagenrahmen":passagenrahmen,"Zonenschild":zonenschild,"Geraeteschild":geraeteschild,"Hinterkueche":hinterkueche,"Kuechenboden":kuechenboden,"Kuechenfliesen":kuechenfliesen,"Durchreiche":durchreiche,
+ "Passagentuer":passagentuer,"Passagenrahmen":passagenrahmen,"Zonenschild":zonenschild,"Geraeteschild":geraeteschild,"Hinterkueche":hinterkueche,"Kuechenleiste":kuechenleiste,"Kuechenboden":kuechenboden,"Kuechenfliesen":kuechenfliesen,"Durchreiche":durchreiche,
  "Menuekopf0":lambda:menuekopf(0),"Menuekopf1":lambda:menuekopf(1),"Anzeigerahmen0":lambda:anzeigerahmen(0),"Anzeigerahmen1":lambda:anzeigerahmen(1),"Scheibe":scheibe,"Tafelstangen":tafelstangen,"Depotleuchte":depotleuchte}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
