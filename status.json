@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52910617737,
+   "run_number": 1604,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7b6f058bd2b02e44db50b1b42662a1e567b7f990",
+   "display_title": "Merge pull request #400 from kenjiicefn/team/laden",
+   "created_at": "2026-12-31T05:44:07Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 52910610655,
+   "run_number": 1603,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4bd9a9464cd1db227ce562d7332e5828e1c0a81a",
+   "display_title": "Merge pull request #399 from kenjiicefn/team/kern",
+   "created_at": "2026-12-31T05:44:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52910234212,
    "run_number": 1602,
    "head_branch": "team/laden",
@@ -143,12 +171,20 @@
    "head_sha": "d67e356671e3f517e2e741bb6fc4dcb55bb15bac",
    "display_title": "Eigene Figur auch im Spiegel des Gäste-WCs",
    "created_at": "2026-12-31T05:40:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.194",
+   "combined": true,
+   "file": {
+    "id": 18307571784,
+    "size_in_bytes": 185310448,
+    "expires_at": "2027-01-30T05:43:44Z",
+    "created_at": "2026-12-31T05:43:53Z"
+   }
   },
   {
    "id": 52908803283,
@@ -743,21 +779,7 @@
     "expires_at": "2027-01-30T04:21:42Z",
     "created_at": "2026-12-31T04:21:51Z"
    }
-  },
-  {
-   "id": 52900397257,
-   "run_number": 1582,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f64b0b0b55ba1a48b4c0ca51512b5f55e7d6d890",
-   "display_title": "Merge pull request #392 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T04:19:40Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798695773261
+ "at": 1798695852415
 }
