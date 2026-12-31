@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52886239308,
+   "run_number": 1513,
+   "head_branch": "team/stadt",
+   "head_sha": "cf2a301397eda6add06fa8a0d95752fc12d88ffc",
+   "display_title": "Warmes Abendlicht vor dem Café",
+   "created_at": "2026-12-31T02:26:10Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52886233841,
+   "run_number": 1512,
+   "head_branch": "team/stadt",
+   "head_sha": "cf2a301397eda6add06fa8a0d95752fc12d88ffc",
+   "display_title": "Warmes Abendlicht vor dem Café",
+   "created_at": "2026-12-31T02:26:08Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52886231163,
+   "run_number": 1511,
+   "head_branch": "team/ausbau",
+   "head_sha": "e84b36a31d8fe2784cc13abff1c0481094806425",
+   "display_title": "Galerie mit Balkendecke und vertäfelten Stirnwänden",
+   "created_at": "2026-12-31T02:26:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52886225663,
+   "run_number": 1510,
+   "head_branch": "team/ausbau",
+   "head_sha": "e84b36a31d8fe2784cc13abff1c0481094806425",
+   "display_title": "Galerie mit Balkendecke und vertäfelten Stirnwänden",
+   "created_at": "2026-12-31T02:26:04Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52884987532,
    "run_number": 1509,
    "head_branch": "cafe-weiterentwicklung",
@@ -683,73 +739,7 @@
     "expires_at": "2027-01-30T01:42:29Z",
     "created_at": "2026-12-31T01:42:35Z"
    }
-  },
-  {
-   "id": 52880539316,
-   "run_number": 1489,
-   "head_branch": "team/stadt",
-   "head_sha": "9ed73e8c22f1ea5d5ae04da376f7606fc8f9df86",
-   "display_title": "Feinkost, Wohnwerk und Bauhof ausgestaltet, Schilder leuchten abends",
-   "created_at": "2026-12-31T01:41:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.84",
-   "combined": true,
-   "file": {
-    "id": 18294332906,
-    "size_in_bytes": 182695371,
-    "expires_at": "2027-01-30T01:43:16Z",
-    "created_at": "2026-12-31T01:43:24Z"
-   }
-  },
-  {
-   "id": 52879092139,
-   "run_number": 1488,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8b77abcd662ff9b2c5ebc0097b858e09ada48356",
-   "display_title": "Merge pull request #362 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T01:30:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.83",
-   "combined": true,
-   "file": {
-    "id": 18294685711,
-    "size_in_bytes": 181581898,
-    "expires_at": "2027-01-30T01:31:36Z",
-    "created_at": "2026-12-31T01:31:42Z"
-   }
-  },
-  {
-   "id": 52879092139,
-   "run_number": 1488,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8b77abcd662ff9b2c5ebc0097b858e09ada48356",
-   "display_title": "Merge pull request #362 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T01:30:29Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.83",
-   "combined": false,
-   "file": {
-    "id": 18294411374,
-    "size_in_bytes": 181581452,
-    "expires_at": "2027-01-30T01:31:33Z",
-    "created_at": "2026-12-31T01:31:40Z"
-   }
   }
  ],
- "at": 1798683496998
+ "at": 1798683979360
 }
