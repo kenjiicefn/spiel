@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52868277191,
+   "run_number": 1445,
+   "head_branch": "team/laden",
+   "head_sha": "d58ff36d6637e507758b824dc64d583d2030d983",
+   "display_title": "Mehr Himmelslicht auf der Straße",
+   "created_at": "2026-12-31T00:11:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52868271128,
+   "run_number": 1444,
+   "head_branch": "team/laden",
+   "head_sha": "d58ff36d6637e507758b824dc64d583d2030d983",
+   "display_title": "Mehr Himmelslicht auf der Straße",
+   "created_at": "2026-12-31T00:11:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52867778242,
    "run_number": 1443,
    "head_branch": "cafe-weiterentwicklung",
@@ -667,73 +695,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52861934765,
-   "run_number": 1422,
-   "head_branch": "team/npc",
-   "head_sha": "ceeefea94a3f3aebf20fc9fec9755f1410eb9412",
-   "display_title": "Personal bremst vor Kurven, Ärmel reichen bis ans Handgelenk",
-   "created_at": "2026-12-30T23:27:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.17",
-   "combined": true,
-   "file": {
-    "id": 18286088567,
-    "size_in_bytes": 180113164,
-    "expires_at": "2027-01-29T23:28:36Z",
-    "created_at": "2026-12-30T23:28:44Z"
-   }
-  },
-  {
-   "id": 52861934765,
-   "run_number": 1422,
-   "head_branch": "team/npc",
-   "head_sha": "ceeefea94a3f3aebf20fc9fec9755f1410eb9412",
-   "display_title": "Personal bremst vor Kurven, Ärmel reichen bis ans Handgelenk",
-   "created_at": "2026-12-30T23:27:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.17",
-   "combined": false,
-   "file": {
-    "id": 18286442154,
-    "size_in_bytes": 180111254,
-    "expires_at": "2027-01-29T23:27:52Z",
-    "created_at": "2026-12-30T23:27:59Z"
-   }
-  },
-  {
-   "id": 52861927859,
-   "run_number": 1421,
-   "head_branch": "team/npc",
-   "head_sha": "ceeefea94a3f3aebf20fc9fec9755f1410eb9412",
-   "display_title": "Personal bremst vor Kurven, Ärmel reichen bis ans Handgelenk",
-   "created_at": "2026-12-30T23:27:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.16",
-   "combined": true,
-   "file": {
-    "id": 18286422904,
-    "size_in_bytes": 180113165,
-    "expires_at": "2027-01-29T23:28:19Z",
-    "created_at": "2026-12-30T23:28:26Z"
-   }
   }
  ],
- "at": 1798675791770
+ "at": 1798675905506
 }
