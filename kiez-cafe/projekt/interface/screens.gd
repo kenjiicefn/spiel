@@ -250,6 +250,8 @@ func key():
 	if g.page=="ereignis" and s.has("event"): return str([s.day,s.event,s.event_log,s.event_next,s.money,g.can_manage(1)])
 	if g.page=="erfolge": return str([s.get("awards",{}),s.sold,s.day,s.cleared,s.money])
 	if g.page=="abgaben" and s.has("tax_base"): return str([s.day,s.tax_base,s.insured,g.can_manage(1)])
+	if g.page=="kaffee" and s.has("brewer"):
+		return str([s.brewer,s.brewer_own,s.mill,s.mill_own,s.bean,s.grind,s.dose,s.foam,s.shot,s.roaster,s.roast,int(s.time) if s.roasting else 0,s.money,s.device_wear[0],s.device_wear[1],s.weather])
 	if g.page=="hausrezept" and s.has("blend"): return str([s.blend,s.blend_name,s.blend_stats,s.pricing,g.can_manage(4)])
 	if g.page=="wartung":
 		return str([s.money,s.minute>=1200,s.oven,s.machines,s.device_wear,s.jobs.map(func(t): return t>0)])
@@ -346,6 +348,10 @@ func refresh():
 	if name=="abgaben" and g.state.has("tax_base"):
 		shell("finance")
 		preload("res://interface/abgaben.gd").page(self)
+		return
+	if name=="kaffee" and g.state.has("brewer"):
+		shell("recipes")
+		preload("res://interface/kaffee.gd").page(self)
 		return
 	if name=="hausrezept" and g.state.has("blend"):
 		shell("recipes")
@@ -796,7 +802,7 @@ func step(dt):
 	if g.page=="phone": phone.tick(g)
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["phone","hausrezept","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["phone","hausrezept","kaffee","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -1496,6 +1502,10 @@ func till():
 	btn("Bar kassieren",890,571,196,76,checkout_ticket.bind(4),GOLD,18,!ok)
 	btn("Karte",1100,571,199,76,checkout_ticket.bind(180),GREEN,18,!ok)
 
+func kaffee_open(unit):
+	set_meta("station",unit)
+	g.menu("kaffee")
+
 func counter_page(name):
 	if name=="pay":
 		till()
@@ -1534,14 +1544,19 @@ func counter_page(name):
 				btn("Tassen abstellen",408,388,624,64,cook.bind(id),GREEN,22)
 				return
 			txt(g.FOOD[id],380,208,540,40,26,GREEN)
-			txt("Heiß für 3 Spielstunden",380,254,540,34,19,SOFT)
-			for i in (1 if g.lesson.active else 3):
+			var Coffee=g.biz.Coffee
+			var expected=Coffee.quality(s,id)
+			txt("%s   ·   Qualität %d"%[Coffee.machine(s,id)[0],expected],380,254,540,34,19,SOFT)
+			if !g.lesson.active: btn("Abstimmen",880,250,180,42,func(): kaffee_open(id),"e2ebe3",17,!g.can_manage(1))
+			var most=1 if g.lesson.active else Coffee.capacity(s,id)
+			var wide=(680.-16.*(most-1))/most
+			for i in most:
 				var count=i+1
-				var x=380+232*i
-				var tile=btn("",x,304,680 if g.lesson.active else 216,180,cook.bind(181+id*3+i),PAPER)
+				var x=380+(wide+16)*i
+				var tile=btn("",x,304,wide,180,cook.bind(181+id*3+i if i<3 else Coffee.ORDER+70+id),PAPER)
 				tile.tooltip_text="%d × %s"%[count,g.FOOD[id]]
-				for k in count: Preview.dish(self,id,x+tile.size.x*.5-46-(count-1)*25+k*50,312,92)
-				txt("%d × %s"%[count,g.FOOD[id]],x+10,412,tile.size.x-20,54,23,INK,1)
+				for k in count: Preview.dish(self,id,x+wide*.5-46-(count-1)*(25 if most<4 else 13)+k*(50 if most<4 else 26),312,92)
+				txt("%d × %s"%[count,g.FOOD[id]],x+10,412,wide-20,54,23 if most<4 else 19,INK,1)
 		"oven":
 			var k=0
 			for i in Shop.available(s):
@@ -1572,7 +1587,7 @@ func counter_page(name):
 				lines.append("Gegangen %d · Beschwerden %d · Kulanz %d € · Verderb %d"%[detail[0],detail[1],detail[2],detail[7]])
 				lines.append("Miete %d · Strom %d · Wasser %d · Zins %d · Tilgung %d · Projekte +%d €"%[detail[3],detail[4],detail[5],detail[6],s.get("last_instalment",0),detail[8]])
 			if s.get("duties",[0,0])!=[0,0]: lines.append("Wochensteuer %d € · Versicherung %d €"%s.duties)
-			if s.get("blend_bill",0): lines[4]+="   ·   Sirup und Pflanzendrinks %d €"%s.blend_bill
+			if s.get("blend_bill",0): lines[4]+="   ·   Bohnen, Sirup und Drinks %d €"%s.blend_bill
 			var ad=s.get("ad_result",[])
 			if ad.size()==5 and (ad[2] or ad[4]):
 				lines.append("Werbung · Gäste: %d · Käufe: %d · Kosten %d € · Netto %+d € · Anfahrt %d €"%[ad[0],ad[1],ad[2],ad[3]-ad[2],ad[4]])
