@@ -97,8 +97,8 @@ void vertex(){
   float across=abs(local.x);
   // Corners rise and widen, the cheeks above them follow.
   float corner=smoothstep(.007,.024,across)*(1.-smoothstep(.026,.052,across))*exp(-pow(below/(below<0.?.024:.015),2.));
-  VERTEX.y+=.0062*mood*corner;
-  VERTEX.x+=sign(local.x)*.0028*max(0.,mood)*corner;
+  VERTEX.y+=(mood>0.?.0092:.0062)*mood*corner;
+  VERTEX.x+=sign(local.x)*.0038*max(0.,mood)*corner;
   VERTEX.z-=.0016*abs(mood)*corner;
   // Syllables of uneven length, the chin moves with the lower lip.
   if(talk>.001){
