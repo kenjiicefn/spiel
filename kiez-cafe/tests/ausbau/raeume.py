@@ -15,8 +15,27 @@ def frame(x,y,z,w,h,b,d,c,r=.01):
     for s in(-1,1): box(x+s*(w-b)/2,y,z,b,h,d,c,r); box(x,y+s*(h-b)/2,z,w-2*b,b,d,c,r)
 # ---- wing
 def fluegelfassade():
-    box(9,2,6.09,6.14,4.08,.16,"d7c6a9/plain",.01); box(9,.165,6.185,6.14,.33,.06,"8f887b/stone",.012); box(9,.35,6.185,6.14,.03,.09,"b7ab96/stone",.01); box(9,3.9,6.19,6.14,.1,.08,"e6d8bd/plain",.02)
-    for i in range(3): frame(7+i*2,2.1,6.18,1.6,2.9,.05,.03,"c7b594/plain",.01)
+    """Shop front next door before it is bought: joinery of the cafe, panes
+    papered over from the inside, a board and a poster."""
+    box(9,2,6.08,6.14,4.08,.14,"3a4a46/plain",.01)
+    box(9,.17,6.17,6.14,.42,.08,"12483e/wood",.012); box(9,.39,6.175,6.14,.04,.1,GO,.008); box(9,3.9,6.18,6.14,.14,.09,"12483e/wood",.02)
+    for i in range(4): box(6.03+i*1.98,2.1,6.175,.09,3.5,.1,IR,.012)
+    box(9,3.02,6.175,6.05,.08,.1,IR,.012)
+    for i in range(3):
+        x=7.02+1.98*i
+        # Sheets of packing paper, overlapping and never quite straight.
+        for k in range(3):
+            c=shade("c29a68",R.uniform(.9,1.06)); u=x+(k-1)*.62+R.uniform(-.015,.015)
+            box(u,1.7,6.152+.002*k,.66,2.56,.002,c+"/cloth",0,roll=R.uniform(-.012,.012))
+            box(u+.31,1.7,6.159,.05,2.5,.002,"d9c08e/plain",0,roll=R.uniform(-.012,.012))
+            for y in(.62,1.55,2.5): box(u+R.uniform(-.1,.1),y+R.uniform(-.1,.1),6.159,.3,.05,.002,"d9c08e/plain",0,roll=R.uniform(-.3,.3))
+        box(x,3.42,6.152,1.86,.72,.004,"8d7350/cloth",0)
+        for q in(-1,1): box(x+q*.91,1.7,6.17,.03,2.56,.06,"2b4a44/enamel",.006)
+    # Board on the middle pane, hung from a cord.
+    for q in(-1,1): tube([(9+q*.5,2.32,6.2),(9,2.82,6.2)],.007,"2b2a26/cloth",6)
+    knob(9,2.82,6.2,.022,GO); box(9,2.02,6.2,1.36,.62,.035,"12483e/wood",.02); frame(9,2.02,6.221,1.3,.56,.018,.008,GO,.002)
+    say("BALD MEHR",9,2.12,6.221,.15); say("KIEZ",9,1.91,6.221,.19)
+    with at(10.98,1.72,6.165,0,0,0,.92): poster(2)
 def fluegelwand(): box(12,2,.5,.18,4,11,"315244/plain",0); cafewand(((-4.95,5.95),))
 def cafewand(spans):
     """Cafe side of the wing wall: panelling, rail, framed prints and lamps, facing -x."""
