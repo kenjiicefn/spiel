@@ -681,7 +681,7 @@ func handle(g,e):
 			finish(g)
 			active=true
 			g.save()
-			g.message("Eingelagert   ·   M → Möbel versetzen")
+			g.message("Eingelagert   ·   M → Einrichtung → Möbel stellen")
 		elif key==KEY_X and !g.host and (held==RACK or (held>=10 and held<FIX)):
 			submit(g,"store")
 		elif key==KEY_X and held==RACK:
@@ -690,7 +690,7 @@ func handle(g,e):
 			finish(g)
 			active=true
 			g.save()
-			g.message("Regal eingelagert   ·   M → Möbel")
+			g.message("Regal eingelagert   ·   M → Einrichtung → Möbel stellen")
 		elif key==KEY_X and held>=10 and held<FIX:
 			if occupied(g.state,held):
 				g.message("Platz belegt")
