@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 52971960257,
+   "run_number": 1734,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3fdbdc6e91f4f3d7b319e07bd81968f198c09ffe",
+   "display_title": "Merge pull request #442 from kenjiicefn/team/spielsystem",
+   "created_at": "2026-12-31T13:20:12Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52971887801,
    "run_number": 1733,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "ae494c00a30eb85c3d2f01dc71f97a75b30a9b76",
    "display_title": "Merge pull request #441 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T13:19:42Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -105,12 +119,20 @@
    "head_sha": "daa445386966eee385a4e150b07a49c22915415c",
    "display_title": "36 Kapitel für die zwölf Stammgäste",
    "created_at": "2026-12-31T13:17:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.325",
+   "combined": true,
+   "file": {
+    "id": 18332214644,
+    "size_in_bytes": 198360017,
+    "expires_at": "2027-01-30T13:19:49Z",
+    "created_at": "2026-12-31T13:19:58Z"
+   }
   },
   {
    "id": 52971590901,
@@ -631,5 +653,5 @@
    "common": true
   }
  ],
- "at": 1798723200350
+ "at": 1798723231920
 }
