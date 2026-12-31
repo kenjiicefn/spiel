@@ -47,8 +47,8 @@
    "head_sha": "97190e67eb9d928bb584941faa4ec78b0038c6ca",
    "display_title": "Merge pull request #372 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-31T02:39:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -787,5 +787,5 @@
    }
   }
  ],
- "at": 1798684834455
+ "at": 1798684895673
 }
