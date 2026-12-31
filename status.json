@@ -33,7 +33,7 @@
    "head_sha": "9d855905e7d85b0694302e9c43c54ef71d41e7c7",
    "display_title": "Bodenabfrage für die Wegsuche beschleunigt",
    "created_at": "2026-12-31T05:06:15Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -719,5 +719,5 @@
    }
   }
  ],
- "at": 1798693586124
+ "at": 1798693604079
 }
