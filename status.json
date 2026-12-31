@@ -47,8 +47,8 @@
    "head_sha": "0b3c36eda3a638eac1748fca0d8c80d1102acc0d",
    "display_title": "Merge pull request #435 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-31T11:02:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -689,51 +689,7 @@
     "expires_at": "2027-01-30T10:45:52Z",
     "created_at": "2026-12-31T10:45:59Z"
    }
-  },
-  {
-   "id": 52950166328,
-   "run_number": 1694,
-   "head_branch": "team/interface",
-   "head_sha": "bd4298e3bcc3c626125bad8824bd65fef6a0d0f7",
-   "display_title": "Lieferwagenseite ohne alte Filialdaten",
-   "created_at": "2026-12-31T10:43:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.289",
-   "combined": true,
-   "file": {
-    "id": 18323696741,
-    "size_in_bytes": 198246608,
-    "expires_at": "2027-01-30T10:44:27Z",
-    "created_at": "2026-12-31T10:44:37Z"
-   }
-  },
-  {
-   "id": 52950166328,
-   "run_number": 1694,
-   "head_branch": "team/interface",
-   "head_sha": "bd4298e3bcc3c626125bad8824bd65fef6a0d0f7",
-   "display_title": "Lieferwagenseite ohne alte Filialdaten",
-   "created_at": "2026-12-31T10:43:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.289",
-   "combined": false,
-   "file": {
-    "id": 18323294053,
-    "size_in_bytes": 198246120,
-    "expires_at": "2027-01-30T10:44:05Z",
-    "created_at": "2026-12-31T10:44:13Z"
-   }
   }
  ],
- "at": 1798715051699
+ "at": 1798715085483
 }
