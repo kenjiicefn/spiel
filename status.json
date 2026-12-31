@@ -135,12 +135,20 @@
    "head_sha": "2cbb4a58ea810afb8cc79d31e516ad623f556d14",
    "display_title": "Neue Frisuren, Brauen und glattere Kleidung für alle Figuren",
    "created_at": "2026-12-31T00:05:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.33",
+   "combined": true,
+   "file": {
+    "id": 18287684778,
+    "size_in_bytes": 181334062,
+    "expires_at": "2027-01-30T00:07:20Z",
+    "created_at": "2026-12-31T00:07:28Z"
+   }
   },
   {
    "id": 52864872763,
@@ -725,51 +733,7 @@
     "expires_at": "2027-01-29T23:28:18Z",
     "created_at": "2026-12-30T23:28:27Z"
    }
-  },
-  {
-   "id": 52861263156,
-   "run_number": 1418,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "92d5241e41b8772a9438a278d7b90957fcf3fb18",
-   "display_title": "Merge pull request #338 from kenjiicefn/team/kern",
-   "created_at": "2026-12-30T23:22:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.13",
-   "combined": true,
-   "file": {
-    "id": 18286905811,
-    "size_in_bytes": 180123147,
-    "expires_at": "2027-01-29T23:24:11Z",
-    "created_at": "2026-12-30T23:24:20Z"
-   }
-  },
-  {
-   "id": 52861263156,
-   "run_number": 1418,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "92d5241e41b8772a9438a278d7b90957fcf3fb18",
-   "display_title": "Merge pull request #338 from kenjiicefn/team/kern",
-   "created_at": "2026-12-30T23:22:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.13",
-   "combined": false,
-   "file": {
-    "id": 18285214876,
-    "size_in_bytes": 180118109,
-    "expires_at": "2027-01-29T23:23:30Z",
-    "created_at": "2026-12-30T23:23:37Z"
-   }
   }
  ],
- "at": 1798675638493
+ "at": 1798675667092
 }
