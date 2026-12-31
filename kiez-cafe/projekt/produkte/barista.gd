@@ -83,8 +83,9 @@ func bake(id,p,angle=0.):
 func pastry(p,angle):
 	bake(2,p,angle)
 
-func grinder(x,_g):
-	mount(preload("res://produkte/bar/Muehle.scn"),Vector3(x,1.52,-4.35))
+# Both return the model, the counter swaps it when a better one is bought.
+func grinder(x,_g,kind=0):
+	return mount(load("res://produkte/bar/Muehle%s.scn"%("" if kind==0 else str(kind))),Vector3(x,1.52,-4.35))
 
 # Round all twelve edges by projecting each face onto a filleted solid.
 func casing(p,size,r,c,metal):
@@ -116,8 +117,8 @@ func casing(p,size,r,c,metal):
 		cache[key]=st.commit()
 	return part(cache[key],p,c,metal)
 
-func machine(x,_g):
-	mount(preload("res://produkte/bar/Siebtraeger.scn"),Vector3(x,1.012,-4.37))
+func machine(x,_g,kind=0):
+	return mount(load("res://produkte/bar/Siebtraeger%s.scn"%("" if kind==0 else str(kind))),Vector3(x,1.012,-4.37))
 
 # Stock and market stands apply their own printed labels to the shared UV mesh.
 static var bag_mesh:Mesh
