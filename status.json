@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52941211810,
+   "run_number": 1655,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "691ba75a51028b9026f1dda8558e44688bef30fc",
+   "display_title": "Merge pull request #417 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T09:38:52Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52940991195,
    "run_number": 1654,
    "head_branch": "team/stadt",
    "head_sha": "d5781c5bdbb6b8ac7ab1ccdaed874c50cfa717d1",
    "display_title": "Belebte Obergeschosse und schnellere Stadt",
    "created_at": "2026-12-31T09:37:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.249",
+   "combined": true,
+   "file": {
+    "id": 18319442483,
+    "size_in_bytes": 185673976,
+    "expires_at": "2027-01-30T09:38:30Z",
+    "created_at": "2026-12-31T09:38:38Z"
+   }
+  },
+  {
+   "id": 52940991195,
+   "run_number": 1654,
+   "head_branch": "team/stadt",
+   "head_sha": "d5781c5bdbb6b8ac7ab1ccdaed874c50cfa717d1",
+   "display_title": "Belebte Obergeschosse und schnellere Stadt",
+   "created_at": "2026-12-31T09:37:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.249",
+   "combined": false,
+   "file": {
+    "id": 18319313092,
+    "size_in_bytes": 185673534,
+    "expires_at": "2027-01-30T09:38:12Z",
+    "created_at": "2026-12-31T09:38:20Z"
+   }
   },
   {
    "id": 52940984259,
@@ -697,5 +741,5 @@
    }
   }
  ],
- "at": 1798709910392
+ "at": 1798709934978
 }
