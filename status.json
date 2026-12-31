@@ -47,12 +47,20 @@
    "head_sha": "a10856c87e08c2bcce041dc51641ca8d37c5ae9c",
    "display_title": "Hinterküche: Rezepttafel, Bonleiste, Messer und Gewürze",
    "created_at": "2026-12-31T02:38:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.113",
+   "combined": true,
+   "file": {
+    "id": 18297109177,
+    "size_in_bytes": 183283680,
+    "expires_at": "2027-01-30T02:39:32Z",
+    "created_at": "2026-12-31T02:39:40Z"
+   }
   },
   {
    "id": 52887772136,
@@ -61,12 +69,42 @@
    "head_sha": "9db9e135ad25208f339fd56515d0d56b665b6070",
    "display_title": "Kellerabsatz verkleidet, Pflanzenbild im Rahmen",
    "created_at": "2026-12-31T02:38:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.112",
+   "combined": true,
+   "file": {
+    "id": 18296834276,
+    "size_in_bytes": 183283678,
+    "expires_at": "2027-01-30T02:39:24Z",
+    "created_at": "2026-12-31T02:39:31Z"
+   }
+  },
+  {
+   "id": 52887772136,
+   "run_number": 1517,
+   "head_branch": "team/ausbau",
+   "head_sha": "9db9e135ad25208f339fd56515d0d56b665b6070",
+   "display_title": "Kellerabsatz verkleidet, Pflanzenbild im Rahmen",
+   "created_at": "2026-12-31T02:38:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.112",
+   "combined": false,
+   "file": {
+    "id": 18297318612,
+    "size_in_bytes": 183183674,
+    "expires_at": "2027-01-30T02:39:09Z",
+    "created_at": "2026-12-31T02:39:16Z"
+   }
   },
   {
    "id": 52887766436,
@@ -75,12 +113,20 @@
    "head_sha": "9db9e135ad25208f339fd56515d0d56b665b6070",
    "display_title": "Kellerabsatz verkleidet, Pflanzenbild im Rahmen",
    "created_at": "2026-12-31T02:38:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.111",
+   "combined": true,
+   "file": {
+    "id": 18297967109,
+    "size_in_bytes": 183283681,
+    "expires_at": "2027-01-30T02:39:37Z",
+    "created_at": "2026-12-31T02:39:44Z"
+   }
   },
   {
    "id": 52886691236,
@@ -725,51 +771,7 @@
     "expires_at": "2027-01-30T01:52:05Z",
     "created_at": "2026-12-31T01:52:13Z"
    }
-  },
-  {
-   "id": 52881527245,
-   "run_number": 1496,
-   "head_branch": "team/ausbau",
-   "head_sha": "ae13b16d1bf823725d1cc9ad442a9a107afa4b4b",
-   "display_title": "Lager und Büro: Schilder, Sicherheitsecke, Garderobe",
-   "created_at": "2026-12-31T01:49:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.91",
-   "combined": true,
-   "file": {
-    "id": 18294543938,
-    "size_in_bytes": 182840445,
-    "expires_at": "2027-01-30T01:50:48Z",
-    "created_at": "2026-12-31T01:50:56Z"
-   }
-  },
-  {
-   "id": 52881527245,
-   "run_number": 1496,
-   "head_branch": "team/ausbau",
-   "head_sha": "ae13b16d1bf823725d1cc9ad442a9a107afa4b4b",
-   "display_title": "Lager und Büro: Schilder, Sicherheitsecke, Garderobe",
-   "created_at": "2026-12-31T01:49:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.91",
-   "combined": false,
-   "file": {
-    "id": 18293944599,
-    "size_in_bytes": 182839963,
-    "expires_at": "2027-01-30T01:50:21Z",
-    "created_at": "2026-12-31T01:50:31Z"
-   }
   }
  ],
- "at": 1798684716893
+ "at": 1798684790205
 }
