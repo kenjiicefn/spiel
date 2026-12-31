@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52869973797,
+   "run_number": 1448,
+   "head_branch": "team/stadt",
+   "head_sha": "e0481e343b04077197ce4d397a29f17f4d5ce27a",
+   "display_title": "Freier Feinkost-Eingang, Treppenhaus, Seitenwände und Ziegel",
+   "created_at": "2026-12-31T00:23:45Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52869965553,
+   "run_number": 1447,
+   "head_branch": "team/stadt",
+   "head_sha": "e0481e343b04077197ce4d397a29f17f4d5ce27a",
+   "display_title": "Freier Feinkost-Eingang, Treppenhaus, Seitenwände und Ziegel",
+   "created_at": "2026-12-31T00:23:42Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52868535401,
    "run_number": 1446,
    "head_branch": "cafe-weiterentwicklung",
@@ -705,51 +733,7 @@
     "expires_at": "2027-01-29T23:44:33Z",
     "created_at": "2026-12-30T23:44:42Z"
    }
-  },
-  {
-   "id": 52862231453,
-   "run_number": 1425,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d70c923f9da2f0d98ad63fa6a97f00e1cfafc5c6",
-   "display_title": "Merge pull request #340 from kenjiicefn/team/interface",
-   "created_at": "2026-12-30T23:29:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.20",
-   "combined": true,
-   "file": {
-    "id": 18287051148,
-    "size_in_bytes": 180113169,
-    "expires_at": "2027-01-29T23:30:42Z",
-    "created_at": "2026-12-30T23:30:50Z"
-   }
-  },
-  {
-   "id": 52862231453,
-   "run_number": 1425,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d70c923f9da2f0d98ad63fa6a97f00e1cfafc5c6",
-   "display_title": "Merge pull request #340 from kenjiicefn/team/interface",
-   "created_at": "2026-12-30T23:29:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.20",
-   "combined": false,
-   "file": {
-    "id": 18287575783,
-    "size_in_bytes": 180111486,
-    "expires_at": "2027-01-29T23:30:16Z",
-    "created_at": "2026-12-30T23:30:24Z"
-   }
   }
  ],
- "at": 1798676111424
+ "at": 1798676655677
 }
