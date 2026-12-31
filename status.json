@@ -187,12 +187,20 @@
    "head_sha": "5e0e8986f46cafa1c3a79f941c360f169ee37496",
    "display_title": "Figuren schauen, nicken und stehen lebendig",
    "created_at": "2026-12-31T09:33:42Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.230",
+   "combined": true,
+   "file": {
+    "id": 18319493591,
+    "size_in_bytes": 185658777,
+    "expires_at": "2027-01-30T09:34:59Z",
+    "created_at": "2026-12-31T09:35:07Z"
+   }
   },
   {
    "id": 52940427007,
@@ -721,29 +729,7 @@
     "expires_at": "2027-01-30T06:56:18Z",
     "created_at": "2026-12-31T06:56:27Z"
    }
-  },
-  {
-   "id": 52919397880,
-   "run_number": 1620,
-   "head_branch": "team/kern",
-   "head_sha": "65908a25d34cb6721f56a9a39a816c2c8d26299b",
-   "display_title": "Letzte englische Texte und Test gegen Lücken",
-   "created_at": "2026-12-31T06:55:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.215",
-   "combined": true,
-   "file": {
-    "id": 18310054294,
-    "size_in_bytes": 185396863,
-    "expires_at": "2027-01-30T06:56:38Z",
-    "created_at": "2026-12-31T06:56:46Z"
-   }
   }
  ],
- "at": 1798709704045
+ "at": 1798709714998
 }
