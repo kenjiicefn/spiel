@@ -47,7 +47,60 @@ def schuerze():
         w=P(ROWS[3],s); tube([w]+[(s*.188*m.cos(t),1.08,-.153*m.sin(t)) for t in[(j+1)*PI/19 for j in range(12)]],.012,"986136/cloth",8)
     tube([(.02,1.08,-.152),(.05,1.0,-.165),(.06,.95,-.158)],.009,"986136/cloth",7,end=.006); tube([(-.02,1.08,-.152),(-.045,1.01,-.165),(-.05,.93,-.158)],.009,"986136/cloth",7,end=.006)
     box(0,.92,.183,.2,.13,.008,"1b5649/cloth",.003); box(0,.984,.187,.2,.008,.006,"dbab63/cloth",.002); box(0,1.24,.186,.104,.04,.008,"edc580/metal",.003)
-jobs={"Namensschild":schild,"Lichtleiste":leiste,"Teller":teller,"Toastteller":toast,"Balken":balken,"Sauger":sauger,"Wischmopp":mopp,"Wachmarke":wache,"Uniformschuerze":schuerze}
+# Knitwear for winter guests in plain white, npc/person.gd dyes it. k: 0 tall, 1 small figure.
+KNIT="f4f1ea/cloth"; RIB="cfcac0/cloth"
+def knit(rows,ribs,depth,c=KNIT,closed=True):
+    """Ribbed tube. rows: (y, half width, half depth, centre z, rib share)."""
+    n=ribs*3; vs=[]; fs=[]
+    for y,a,b,z,q in rows:
+        for i in range(n):
+            t=m.tau*i/n; r=1+depth*q*m.cos(ribs*t+.5)/a
+            vs.append((a*r*m.sin(t),y+(z-.02)*0,z+b*r*m.cos(t)))
+    for j in range(len(rows)-1):
+        for i in range(n): p,q=j*n+i,j*n+(i+1)%n; fs.append((p,q,q+n,p+n))
+    if closed: vs.append((0,rows[-1][0]+.001,rows[-1][3])); e=len(vs)-1; fs+=[((len(rows)-1)*n+i,(len(rows)-1)*n+(i+1)%n,e) for i in range(n)]
+    add(vs,fs,c)
+def muetze(k):
+    o=[1.688,1.538][k]; s=[1.,.985][k]
+    # Folded brim, then the crown, softly slumped to the back.
+    knit([(o+y,(.098+w)*s,(.122+w)*s,.018,1) for y,w in((-.004,-.006),(-.012,.002),(-.008,.0085),(.012,.0115),(.032,.0095),(.0385,.003),(.036,-.004))],34,.0022,closed=False)
+    crown=[]
+    for i in range(13):
+        a=PI/2*i/12; crown.append((o+.028+.098*m.sin(a),max(.004,.0965*m.cos(a)**.72)*s,max(.004,.12*m.cos(a)**.72)*s,.018-.014*m.sin(a),m.cos(a)))
+    knit(crown,30,.0016)
+    if k==1:
+        q=random.Random(3); y=o+.146
+        for i in range(90):
+            z=1-2*(i+.5)/90; a=i*2.39996; r=m.sqrt(1-z*z); d=(r*m.cos(a),z,r*m.sin(a)); l=.031*q.uniform(.88,1.1)
+            tube([(d[0]*.008,y+d[1]*.008,.004+d[2]*.008),(d[0]*l,y+d[1]*l,.004+d[2]*l)],.0055,[KNIT,RIB][i%3==0],5,end=.0035)
+def schal(k):
+    o=[0,-.135][k]; w=[1.,.93][k]
+    # Two wraps around the neck, wider at the bottom.
+    for j,(y,a,b,r,tilt) in enumerate(((1.462,.108,.092,.034,.12),(1.503,.098,.083,.03,-.1))):
+        n=48; g=16; vs=[]; fs=[]
+        for i in range(n):
+            t=m.tau*i/n
+            for h in range(g):
+                u=m.tau*h/g; rr=r*(1+.07*m.cos(3*u+t*2)+.09*m.sin(3*t+j*2)+.04*m.sin(7*t))
+                vs.append(((a*w+rr*m.cos(u)*.8)*m.sin(t),o+y+rr*1.1*m.sin(u)-tilt*.16*m.cos(t),.004+(b*w+rr*m.cos(u)*.8)*m.cos(t)))
+        for i in range(n):
+            for h in range(g): p,q=i*g+h,i*g+(h+1)%g; r2=((i+1)%n)*g; fs.append((p,r2+h,r2+(h+1)%g,q))
+        add(vs,fs,KNIT)
+    # Loose ends down the chest with stripes and fringe.
+    for x,l,z in((.035,.25,.0),(-.03,.2,.012)):
+        rows=[]; path=[(1.475,.112),(1.43,.146),(1.36,.178),(1.27,.193),(1.475-l,.2)]
+        path=[q for q in path if q[0]>=1.475-l]
+        for i,(y,f) in enumerate(path):
+            rows.append([(x*(1+.35*i/4)+s*(.026+.004*i/4),o+y,f*[1.,.96][k]+z+e*.007) for s,e in((-1,-1),(-1,1),(-.33,1.35),(.33,1.35),(1,1),(1,-1))])
+        h=len(rows[0])
+        for i in range(len(rows)-1):
+            vs=rows[i]+rows[i+1]; add(vs,[(j,(j+1)%h,h+(j+1)%h,h+j) for j in range(h)],KNIT)
+        a=rows[-1]; b=rows[-2]; mix=lambda t,j,out=0:tuple(a[j][c]+(b[j][c]-a[j][c])*t+(out if c==2 else 0) for c in range(3))
+        for t in(.18,.42):
+            q=[mix(t,1,.0022),mix(t,4,.0022),mix(t+.12,4,.0022),mix(t+.12,1,.0022)]; add(q,[(0,1,2,3)],RIB)
+        for i in range(7):
+            f=i/6; px=a[1][0]+(a[4][0]-a[1][0])*f; tube([(px,a[1][1]+.004,(a[0][2]+a[1][2])/2),(px+.002*m.sin(i*2),a[1][1]-.03,(a[0][2]+a[1][2])/2+.001)],.0032,[KNIT,RIB][i%2],5,end=.002)
+jobs={"Strickmuetze0":lambda:muetze(0),"Strickmuetze1":lambda:muetze(1),"Schal0":lambda:schal(0),"Schal1":lambda:schal(1),"Namensschild":schild,"Lichtleiste":leiste,"Teller":teller,"Toastteller":toast,"Balken":balken,"Sauger":sauger,"Wischmopp":mopp,"Wachmarke":wache,"Uniformschuerze":schuerze}
 if __name__=="__main__":
     names=sys.argv[1:] or list(jobs)
     if names==["list"]: print(" ".join(jobs)); sys.exit()
