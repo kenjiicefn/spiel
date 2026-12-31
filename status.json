@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52894984073,
+   "run_number": 1547,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "e31bd06c0e96d9a957735b5728feab308622ac3a",
+   "display_title": "Merge pull request #380 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T03:35:42Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52894546369,
    "run_number": 1546,
    "head_branch": "team/interface",
@@ -689,29 +703,7 @@
     "expires_at": "2027-01-30T03:08:02Z",
     "created_at": "2026-12-31T03:08:10Z"
    }
-  },
-  {
-   "id": 52891339673,
-   "run_number": 1524,
-   "head_branch": "team/stadt",
-   "head_sha": "c3beda5fbcacd4f06a35327d1d6ed8e0bd2b7a10",
-   "display_title": "Depot: Seitengänge begehbar, Plakate an den Kaufhaustreppen",
-   "created_at": "2026-12-31T03:06:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.119",
-   "combined": true,
-   "file": {
-    "id": 18299134494,
-    "size_in_bytes": 183367303,
-    "expires_at": "2027-01-30T03:08:09Z",
-    "created_at": "2026-12-31T03:08:18Z"
-   }
   }
  ],
- "at": 1798688040339
+ "at": 1798688155701
 }
