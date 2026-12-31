@@ -2758,4 +2758,6 @@ const TEXTE={
 	"Sprint / Drehen":"Sprint / Rotate",
 	"Pause / Zurück":"Pause / Back",
 	"Einkaufskorb":"Basket",
+	"Nimm die fertige Ware mit E und stell sie an der Kasse ab. Drücke dort noch einmal E, tippe die bestellten Artikel an und wähle Bar oder Karte.":"Pick up the finished item with E and put it down at the till. Press E there again, tap the ordered items and choose cash or card.",
+	"Oben rechts in der Übersicht öffnest oder schließt du das Café. Nach Feierabend startest du dort den nächsten Tag.":"Open or close the café at the top right of the overview. After closing time you start the next day there.",
 }
