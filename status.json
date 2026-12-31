@@ -33,7 +33,7 @@
    "head_sha": "abd06a33d666e0944645254c98e108286348f601",
    "display_title": "Lesesalon: gestaltete Stirnwände",
    "created_at": "2026-12-31T01:41:41Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -695,5 +695,5 @@
    "common": true
   }
  ],
- "at": 1798681309937
+ "at": 1798681324585
 }
