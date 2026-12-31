@@ -1053,7 +1053,7 @@ func board():
 	if academy:
 		show_academy(s,free)
 		return
-	txt("Erstes Upgrade   ·   Wähle Kontaktgrill und setze einen Punkt ein. Im Ausbau kostet der Grill 35 €." if P.rank(s)==2 and free else "Gast +10 XP    /    Tisch +5    /    Schicht +20    /    Auftrag +25      ·      Pro Aufstieg ein Punkt. Käufe kosten zusätzlich Geld.", 93, 218, 1260, 34, 17, SOFT)
+	txt("Erstes Upgrade   ·   Wähle Kontaktgrill und setze einen Punkt ein. Im Ausbau kostet der Grill 45 €." if P.rank(s)==2 and free else "Gast +10 XP    /    Tisch +5    /    Schicht +20    /    Auftrag +25      ·      Pro Aufstieg ein Punkt. Käufe kosten zusätzlich Geld.", 93, 218, 1260, 34, 17, SOFT)
 	for col in 4:
 		var x = 92 + col * 317
 		box(x, 266, 302, 395, PAPER, 18)
