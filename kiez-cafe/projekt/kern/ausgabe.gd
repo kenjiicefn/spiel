@@ -35,9 +35,13 @@ static func reconcile(g):
 		if available(s,id)<0: s.hands.erase(peer)
 
 static func shelf(id):
-	if id<4: return Vector3(.46+id*.241,1.056,-.92)
-	if id<8: return Vector3(.34+(id-4)*.265,1.05,-1.269)
+	# Two rows on the serving tray.
+	if id<4: return Vector3(.135+id*.195,1.076,-1.0)
+	if id<8: return Vector3(.135+(id-4)*.195,1.076,-1.205)
 	return Vector3(-3.85+((id-8)%6)*.32,1.056,-1.24+floori((id-8)/6.)*.345)
+
+# Served dishes stand on the free counter between the tray and the guest.
+static func handed(k): return Vector3(.36+.3*k,1.056,-.64)
 
 static func offset(g):
 	var delta=g.state.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]-Vector2(-.4,-1)
@@ -98,18 +102,17 @@ func render(g):
 			if models.has(id):
 				models[id].position=shelf(id)+offset(g)
 				models[id].visible=visible
-	var drop_x=1.05 if g.POINTS[3].x>0.8 else -1.65
 	while places.size()>s.counter_goods.size():
 		places.pop_back().queue_free()
 	for k in s.counter_goods.size():
 		var id=s.counter_goods[k]
 		if k<places.size() and places[k].get_meta("dish")==id:
-			places[k].position=Vector3(drop_x+.32*k,1.056,-1.20)+offset(g)
+			places[k].position=handed(k)+offset(g)
 			continue
 		var dish=Plate.make(id)
 		dish.set_meta("dish",id)
 		g.add_child(dish)
-		dish.position=Vector3(drop_x+.32*k,1.056,-1.20)+offset(g)
+		dish.position=handed(k)+offset(g)
 		if k<places.size():
 			places[k].queue_free()
 			places[k]=dish
