@@ -61,8 +61,8 @@
    "head_sha": "018431c44989b0e8a1a1e355642c3ce8f18ae774",
    "display_title": "Merge pull request #374 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T03:09:06Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -733,51 +733,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52884710006,
-   "run_number": 1507,
-   "head_branch": "team/npc",
-   "head_sha": "1d24d7165b64a91d67b8331cdffef1ec233972e6",
-   "display_title": "Gäste und Personal schauen freundlicher",
-   "created_at": "2026-12-31T02:14:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.102",
-   "combined": true,
-   "file": {
-    "id": 18297121068,
-    "size_in_bytes": 182900024,
-    "expires_at": "2027-01-30T02:15:57Z",
-    "created_at": "2026-12-31T02:16:05Z"
-   }
-  },
-  {
-   "id": 52884710006,
-   "run_number": 1507,
-   "head_branch": "team/npc",
-   "head_sha": "1d24d7165b64a91d67b8331cdffef1ec233972e6",
-   "display_title": "Gäste und Personal schauen freundlicher",
-   "created_at": "2026-12-31T02:14:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.102",
-   "combined": false,
-   "file": {
-    "id": 18297170093,
-    "size_in_bytes": 182899572,
-    "expires_at": "2027-01-30T02:15:33Z",
-    "created_at": "2026-12-31T02:15:41Z"
-   }
   }
  ],
- "at": 1798686587232
+ "at": 1798686653024
 }
