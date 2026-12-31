@@ -33,12 +33,42 @@
    "head_sha": "abd06a33d666e0944645254c98e108286348f601",
    "display_title": "Lesesalon: gestaltete Stirnwände",
    "created_at": "2026-12-31T01:41:41Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.87",
+   "combined": true,
+   "file": {
+    "id": 18295405859,
+    "size_in_bytes": 182695368,
+    "expires_at": "2027-01-30T01:43:09Z",
+    "created_at": "2026-12-31T01:43:17Z"
+   }
+  },
+  {
+   "id": 52880553240,
+   "run_number": 1492,
+   "head_branch": "team/ausbau",
+   "head_sha": "abd06a33d666e0944645254c98e108286348f601",
+   "display_title": "Lesesalon: gestaltete Stirnwände",
+   "created_at": "2026-12-31T01:41:41Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.87",
+   "combined": false,
+   "file": {
+    "id": 18294763514,
+    "size_in_bytes": 181966048,
+    "expires_at": "2027-01-30T01:42:32Z",
+    "created_at": "2026-12-31T01:42:38Z"
+   }
   },
   {
    "id": 52880548584,
@@ -113,12 +143,20 @@
    "head_sha": "9ed73e8c22f1ea5d5ae04da376f7606fc8f9df86",
    "display_title": "Feinkost, Wohnwerk und Bauhof ausgestaltet, Schilder leuchten abends",
    "created_at": "2026-12-31T01:41:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.84",
+   "combined": true,
+   "file": {
+    "id": 18294332906,
+    "size_in_bytes": 182695371,
+    "expires_at": "2027-01-30T01:43:16Z",
+    "created_at": "2026-12-31T01:43:24Z"
+   }
   },
   {
    "id": 52879092139,
@@ -703,21 +741,7 @@
     "expires_at": "2027-01-30T01:05:04Z",
     "created_at": "2026-12-31T01:05:13Z"
    }
-  },
-  {
-   "id": 52875548229,
-   "run_number": 1469,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "5e5ba4137c8d3d1d2fae504f998a66d8f626699e",
-   "display_title": "Merge pull request #355 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T01:03:56Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798681401771
+ "at": 1798681423038
 }
