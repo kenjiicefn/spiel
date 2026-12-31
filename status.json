@@ -27,6 +27,76 @@
  ],
  "runs": [
   {
+   "id": 52891349149,
+   "run_number": 1526,
+   "head_branch": "team/interface",
+   "head_sha": "23d3a1e346efeaf16c01d3ffb0f3bb7a90416246",
+   "display_title": "Probeschicht erklärt Nehmen, Abstellen und Kassieren",
+   "created_at": "2026-12-31T03:06:48Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52891346233,
+   "run_number": 1525,
+   "head_branch": "team/stadt",
+   "head_sha": "c3beda5fbcacd4f06a35327d1d6ed8e0bd2b7a10",
+   "display_title": "Depot: Seitengänge begehbar, Plakate an den Kaufhaustreppen",
+   "created_at": "2026-12-31T03:06:47Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52891339673,
+   "run_number": 1524,
+   "head_branch": "team/stadt",
+   "head_sha": "c3beda5fbcacd4f06a35327d1d6ed8e0bd2b7a10",
+   "display_title": "Depot: Seitengänge begehbar, Plakate an den Kaufhaustreppen",
+   "created_at": "2026-12-31T03:06:44Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52891333263,
+   "run_number": 1523,
+   "head_branch": "team/kern",
+   "head_sha": "40fed231ca6b3a962759c846afb75ce845b1b3ac",
+   "display_title": "Texte der Probeschicht, Einkaufstest unabhängig vom Regalplatz",
+   "created_at": "2026-12-31T03:06:40Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52891328528,
+   "run_number": 1522,
+   "head_branch": "team/kern",
+   "head_sha": "40fed231ca6b3a962759c846afb75ce845b1b3ac",
+   "display_title": "Texte der Probeschicht, Einkaufstest unabhängig vom Regalplatz",
+   "created_at": "2026-12-31T03:06:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52888010523,
    "run_number": 1521,
    "head_branch": "cafe-weiterentwicklung",
@@ -683,117 +753,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52882511636,
-   "run_number": 1501,
-   "head_branch": "team/laden",
-   "head_sha": "6b2f8096e2a5c9b340ebf030f5d8fb51ef547e83",
-   "display_title": "Preise in der Vitrine und Menüsymbole lesbar",
-   "created_at": "2026-12-31T01:57:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.96",
-   "combined": true,
-   "file": {
-    "id": 18295213117,
-    "size_in_bytes": 182899983,
-    "expires_at": "2027-01-30T01:58:37Z",
-    "created_at": "2026-12-31T01:58:46Z"
-   }
-  },
-  {
-   "id": 52882511636,
-   "run_number": 1501,
-   "head_branch": "team/laden",
-   "head_sha": "6b2f8096e2a5c9b340ebf030f5d8fb51ef547e83",
-   "display_title": "Preise in der Vitrine und Menüsymbole lesbar",
-   "created_at": "2026-12-31T01:57:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.96",
-   "combined": false,
-   "file": {
-    "id": 18296375332,
-    "size_in_bytes": 182840170,
-    "expires_at": "2027-01-30T01:58:06Z",
-    "created_at": "2026-12-31T01:58:13Z"
-   }
-  },
-  {
-   "id": 52882508227,
-   "run_number": 1500,
-   "head_branch": "team/laden",
-   "head_sha": "6b2f8096e2a5c9b340ebf030f5d8fb51ef547e83",
-   "display_title": "Preise in der Vitrine und Menüsymbole lesbar",
-   "created_at": "2026-12-31T01:57:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.95",
-   "combined": true,
-   "file": {
-    "id": 18295656719,
-    "size_in_bytes": 182900021,
-    "expires_at": "2027-01-30T01:59:22Z",
-    "created_at": "2026-12-31T01:59:30Z"
-   }
-  },
-  {
-   "id": 52882505453,
-   "run_number": 1499,
-   "head_branch": "team/stadt",
-   "head_sha": "3caa434d2a2673fe2e24ef2f9d6ee052210e940e",
-   "display_title": "Markthallen mit Namen, Preisschilder im Kühlregal lesbar",
-   "created_at": "2026-12-31T01:57:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.94",
-   "combined": true,
-   "file": {
-    "id": 18295292995,
-    "size_in_bytes": 182900022,
-    "expires_at": "2027-01-30T01:58:31Z",
-    "created_at": "2026-12-31T01:58:39Z"
-   }
-  },
-  {
-   "id": 52882505453,
-   "run_number": 1499,
-   "head_branch": "team/stadt",
-   "head_sha": "3caa434d2a2673fe2e24ef2f9d6ee052210e940e",
-   "display_title": "Markthallen mit Namen, Preisschilder im Kühlregal lesbar",
-   "created_at": "2026-12-31T01:57:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.94",
-   "combined": false,
-   "file": {
-    "id": 18294978777,
-    "size_in_bytes": 182899556,
-    "expires_at": "2027-01-30T01:58:18Z",
-    "created_at": "2026-12-31T01:58:25Z"
-   }
   }
  ],
- "at": 1798684933472
+ "at": 1798686411378
 }
