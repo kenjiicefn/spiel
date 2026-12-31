@@ -47,12 +47,20 @@
    "head_sha": "23d3a1e346efeaf16c01d3ffb0f3bb7a90416246",
    "display_title": "Probeschicht erklärt Nehmen, Abstellen und Kassieren",
    "created_at": "2026-12-31T03:06:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.121",
+   "combined": true,
+   "file": {
+    "id": 18299244407,
+    "size_in_bytes": 183367305,
+    "expires_at": "2027-01-30T03:08:05Z",
+    "created_at": "2026-12-31T03:08:11Z"
+   }
   },
   {
    "id": 52891346233,
@@ -61,12 +69,42 @@
    "head_sha": "c3beda5fbcacd4f06a35327d1d6ed8e0bd2b7a10",
    "display_title": "Depot: Seitengänge begehbar, Plakate an den Kaufhaustreppen",
    "created_at": "2026-12-31T03:06:47Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.120",
+   "combined": true,
+   "file": {
+    "id": 18299092194,
+    "size_in_bytes": 183367303,
+    "expires_at": "2027-01-30T03:07:51Z",
+    "created_at": "2026-12-31T03:07:58Z"
+   }
+  },
+  {
+   "id": 52891346233,
+   "run_number": 1525,
+   "head_branch": "team/stadt",
+   "head_sha": "c3beda5fbcacd4f06a35327d1d6ed8e0bd2b7a10",
+   "display_title": "Depot: Seitengänge begehbar, Plakate an den Kaufhaustreppen",
+   "created_at": "2026-12-31T03:06:47Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.120",
+   "combined": false,
+   "file": {
+    "id": 18299402584,
+    "size_in_bytes": 183364553,
+    "expires_at": "2027-01-30T03:08:02Z",
+    "created_at": "2026-12-31T03:08:10Z"
+   }
   },
   {
    "id": 52891339673,
@@ -89,12 +127,42 @@
    "head_sha": "40fed231ca6b3a962759c846afb75ce845b1b3ac",
    "display_title": "Texte der Probeschicht, Einkaufstest unabhängig vom Regalplatz",
    "created_at": "2026-12-31T03:06:40Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.118",
+   "combined": true,
+   "file": {
+    "id": 18299796430,
+    "size_in_bytes": 183367305,
+    "expires_at": "2027-01-30T03:08:07Z",
+    "created_at": "2026-12-31T03:08:15Z"
+   }
+  },
+  {
+   "id": 52891333263,
+   "run_number": 1523,
+   "head_branch": "team/kern",
+   "head_sha": "40fed231ca6b3a962759c846afb75ce845b1b3ac",
+   "display_title": "Texte der Probeschicht, Einkaufstest unabhängig vom Regalplatz",
+   "created_at": "2026-12-31T03:06:40Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.118",
+   "combined": false,
+   "file": {
+    "id": 18299426548,
+    "size_in_bytes": 183284050,
+    "expires_at": "2027-01-30T03:07:43Z",
+    "created_at": "2026-12-31T03:07:51Z"
+   }
   },
   {
    "id": 52891328528,
@@ -709,51 +777,7 @@
     "expires_at": "2027-01-30T02:15:32Z",
     "created_at": "2026-12-31T02:15:41Z"
    }
-  },
-  {
-   "id": 52882816995,
-   "run_number": 1503,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f3dbfaee379cd7e004d725570910782df9b2c1e3",
-   "display_title": "Merge pull request #367 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T01:59:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.98",
-   "combined": true,
-   "file": {
-    "id": 18295746721,
-    "size_in_bytes": 182899981,
-    "expires_at": "2027-01-30T02:01:03Z",
-    "created_at": "2026-12-31T02:01:12Z"
-   }
-  },
-  {
-   "id": 52882816995,
-   "run_number": 1503,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "f3dbfaee379cd7e004d725570910782df9b2c1e3",
-   "display_title": "Merge pull request #367 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T01:59:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.98",
-   "combined": false,
-   "file": {
-    "id": 18295594060,
-    "size_in_bytes": 182899575,
-    "expires_at": "2027-01-30T02:00:39Z",
-    "created_at": "2026-12-31T02:00:45Z"
-   }
   }
  ],
- "at": 1798686441093
+ "at": 1798686502597
 }
