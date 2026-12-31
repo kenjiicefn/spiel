@@ -33,12 +33,42 @@
    "head_sha": "ba5ef5444c79d6c5688baf0b9695630bca5fb741",
    "display_title": "Preise und Ereignisseite angepasst",
    "created_at": "2026-12-31T11:00:34Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.307",
+   "combined": true,
+   "file": {
+    "id": 18324772774,
+    "size_in_bytes": 198293407,
+    "expires_at": "2027-01-30T11:01:38Z",
+    "created_at": "2026-12-31T11:01:44Z"
+   }
+  },
+  {
+   "id": 52952528425,
+   "run_number": 1712,
+   "head_branch": "team/interface",
+   "head_sha": "ba5ef5444c79d6c5688baf0b9695630bca5fb741",
+   "display_title": "Preise und Ereignisseite angepasst",
+   "created_at": "2026-12-31T11:00:34Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.307",
+   "combined": false,
+   "file": {
+    "id": 18324007725,
+    "size_in_bytes": 198288125,
+    "expires_at": "2027-01-30T11:01:15Z",
+    "created_at": "2026-12-31T11:01:21Z"
+   }
   },
   {
    "id": 52952522882,
@@ -103,12 +133,20 @@
    "head_sha": "53395ae95af1f300153c5627e3f728ffcf54142d",
    "display_title": "Mehr Gäste, höhere Preise und vier neue Ereignisse",
    "created_at": "2026-12-31T11:00:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.302",
+   "combined": true,
+   "file": {
+    "id": 18324747855,
+    "size_in_bytes": 198293290,
+    "expires_at": "2027-01-30T11:01:28Z",
+    "created_at": "2026-12-31T11:01:36Z"
+   }
   },
   {
    "id": 52952495016,
@@ -117,12 +155,42 @@
    "head_sha": "466de6a6f30340a26814fb4db1510d33f1112a61",
    "display_title": "Englische Texte für neue Ereignisse und Preise",
    "created_at": "2026-12-31T11:00:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.301",
+   "combined": true,
+   "file": {
+    "id": 18323433856,
+    "size_in_bytes": 198293283,
+    "expires_at": "2027-01-30T11:01:27Z",
+    "created_at": "2026-12-31T11:01:34Z"
+   }
+  },
+  {
+   "id": 52952495016,
+   "run_number": 1706,
+   "head_branch": "team/kern",
+   "head_sha": "466de6a6f30340a26814fb4db1510d33f1112a61",
+   "display_title": "Englische Texte für neue Ereignisse und Preise",
+   "created_at": "2026-12-31T11:00:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.301",
+   "combined": false,
+   "file": {
+    "id": 18324407613,
+    "size_in_bytes": 198288442,
+    "expires_at": "2027-01-30T11:01:14Z",
+    "created_at": "2026-12-31T11:01:23Z"
+   }
   },
   {
    "id": 52952487710,
@@ -131,12 +199,20 @@
    "head_sha": "466de6a6f30340a26814fb4db1510d33f1112a61",
    "display_title": "Englische Texte für neue Ereignisse und Preise",
    "created_at": "2026-12-31T11:00:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.300",
+   "combined": true,
+   "file": {
+    "id": 18324982063,
+    "size_in_bytes": 198293284,
+    "expires_at": "2027-01-30T11:01:32Z",
+    "created_at": "2026-12-31T11:01:40Z"
+   }
   },
   {
    "id": 52951057033,
@@ -635,5 +711,5 @@
    "common": true
   }
  ],
- "at": 1798714849695
+ "at": 1798714911483
 }
