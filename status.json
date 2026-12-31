@@ -33,12 +33,42 @@
    "head_sha": "ae9069fc409e3d332047fa71c7a063cf9ff5234b",
    "display_title": "Runde Iris, saubere Haarkante und Ohren bei allen Figuren",
    "created_at": "2026-12-31T00:05:39Z",
-   "status": "queued",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.36",
+   "combined": true,
+   "file": {
+    "id": 18288049579,
+    "size_in_bytes": 181334063,
+    "expires_at": "2027-01-30T00:06:49Z",
+    "created_at": "2026-12-31T00:06:56Z"
+   }
+  },
+  {
+   "id": 52867433076,
+   "run_number": 1441,
+   "head_branch": "team/kern",
+   "head_sha": "ae9069fc409e3d332047fa71c7a063cf9ff5234b",
+   "display_title": "Runde Iris, saubere Haarkante und Ohren bei allen Figuren",
+   "created_at": "2026-12-31T00:05:39Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.36",
+   "combined": false,
+   "file": {
+    "id": 18289955418,
+    "size_in_bytes": 180477279,
+    "expires_at": "2027-01-30T00:07:04Z",
+    "created_at": "2026-12-31T00:07:12Z"
+   }
   },
   {
    "id": 52867428691,
@@ -61,12 +91,42 @@
    "head_sha": "2cbb4a58ea810afb8cc79d31e516ad623f556d14",
    "display_title": "Neue Frisuren, Brauen und glattere Kleidung für alle Figuren",
    "created_at": "2026-12-31T00:05:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.34",
+   "combined": true,
+   "file": {
+    "id": 18289531022,
+    "size_in_bytes": 181334060,
+    "expires_at": "2027-01-30T00:06:55Z",
+    "created_at": "2026-12-31T00:07:02Z"
+   }
+  },
+  {
+   "id": 52867422758,
+   "run_number": 1439,
+   "head_branch": "team/npc",
+   "head_sha": "2cbb4a58ea810afb8cc79d31e516ad623f556d14",
+   "display_title": "Neue Frisuren, Brauen und glattere Kleidung für alle Figuren",
+   "created_at": "2026-12-31T00:05:35Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.34",
+   "combined": false,
+   "file": {
+    "id": 18289311290,
+    "size_in_bytes": 181333289,
+    "expires_at": "2027-01-30T00:06:37Z",
+    "created_at": "2026-12-31T00:06:46Z"
+   }
   },
   {
    "id": 52867417996,
@@ -711,5 +771,5 @@
    }
   }
  ],
- "at": 1798675547898
+ "at": 1798675638493
 }
