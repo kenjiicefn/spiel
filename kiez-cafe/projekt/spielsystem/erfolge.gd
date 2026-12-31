@@ -22,7 +22,7 @@ static func table(s):
 		["Treue Seele","Fülle eine Stammkarte",stamps,12],
 		["Zielstrebig","Schaffe 10 Schichtziele",s.get("goal_wins",0),10],
 		["Vollausstattung","Besitze alle Spezialgeräte",s.machines.size()-s.machines.count(false),s.machines.size()],
-		["Zweiter Standort","Eröffne eine Filiale",int((s.network&8)!=0),1],
+		["Zweiter Standort","Eröffne eine Filiale",int((s.network&8)!=0 or s.get("branch",0)>0),1],
 		["Mustercafé","Erreiche Level 50",preload("res://ausbau/progress.gd").rank(s),50],
 		["Krisenfest","Meistere 5 Ereignisse",s.get("event_done",0),5],
 		["Handschrift","Wähle eigene Wandfarbe und Boden",int(s.get("wall",0)>0)+int(s.get("floor",0)>0),2]]

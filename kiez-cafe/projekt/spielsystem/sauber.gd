@@ -1,4 +1,5 @@
 extends RefCounted
+const Concept=preload("res://spielsystem/konzept.gd")
 const Workshop=preload("res://spielsystem/werkstatt.gd")
 
 const HOME=Vector2(4.12,-7.72)
@@ -62,14 +63,14 @@ static func step(g,s,dt):
 		s.care_job=[]
 		return
 	if !s.care_path.is_empty():
-		var p=s.care_pos.move_toward(s.care_path.front(),dt*(1.3+.23*s.stars[3]))
+		var p=s.care_pos.move_toward(s.care_path.front(),dt*(1.3+.23*s.stars[3])*(1.35 if Concept.talent(s,3,0,0) else 1.))
 		if !g.guests.paths.clear_line(s.care_pos,p):
 			s.care_job=[]
 			return
 		s.care_pos=p
 		if p.is_equal_approx(s.care_path.front()): s.care_path.pop_front()
 		return
-	if s.care_until==0.: s.care_until=s.time+(3.-.32*s.stars[3])*(.8 if Workshop.installed(s,27) else 1.)
+	if s.care_until==0.: s.care_until=s.time+(3.-.32*s.stars[3])*(.8 if Workshop.installed(s,27) else 1.)*(.7 if Concept.talent(s,3,0,1) else 1.)
 	if s.time<s.care_until: return
 	if index<0: s.crumbs.erase(point)
 	else: g.guests.clean(s,index)

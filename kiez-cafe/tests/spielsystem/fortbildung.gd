@@ -9,6 +9,7 @@ func run():
 	var b=g.biz
 	# The admin storeroom is full. Leave room for the delivery bonus.
 	s.pantry.fill(100)
+	s.guest_group=b.M.Guests.NEIGHBOUR
 	var old=s.duplicate(true)
 	old.erase("academy")
 	assert(b.Progress.points(old)==25)

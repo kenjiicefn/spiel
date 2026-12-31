@@ -38,6 +38,8 @@ const EXPAND = [
 const ROUTE = [Vector3(4.94,0,-8.18),Vector3(5,0,-5),Vector3(4.78,0,-2.61), Vector3(4.55, 0, - 0.17), Vector3(2.1, 0, 0.68), Vector3(1.0, 0, 4.1), Vector3(0.32, 0, 5.55), Vector3(0.22, 0, 6.8), Vector3(-1.16, 0, 6.82)]
 const M=preload("res://spielsystem/management.gd")
 const TRIP = 10.0
+# Time for one leg to the parcel and back.
+static func trip(s): return (TRIP-.4*(s.stars[0]-1))*(.75 if M.Concept.talent(s,0,0,0) else 1.)
 var game
 func _init(parent):
 	game = weakref(parent)
@@ -68,8 +70,10 @@ func wage(s, i, cost):
 	s.staff_tasks[i] += 1
 	s.strain[i]+=1
 func unit_price(i):
-	return M.unit(game.get_ref().state,i,PACKS[i][1])
+	var price=M.unit(game.get_ref().state,i,PACKS[i][1])
+	return maxi(1,floori(price*.92)) if M.Concept.talent(game.get_ref().state,0,0,1) else price
 func delivery_fee(subtotal):
+	if M.Concept.talent(game.get_ref().state,0,1,1): return 0
 	return 2 if subtotal>0 and subtotal<20 else 0
 
 func quote(cart):
@@ -107,7 +111,7 @@ func receive(s):
 	for j in 4: s.pantry[j]+=pack[2][j]
 	if s.permits[4] and pack[2][1]>0: s.pantry[1]+=mini(2,Supplies.space(s,1))
 	for j in 4:
-		if pack[2][j]: s.pantry[j] += mini(Supplies.space(s,j),s.skills[14]+Progress.training_rank(s,2)+(2 if s.projects[0] else 0)+(6 if j==2 and s.projects[2] else 0))
+		if pack[2][j]: s.pantry[j] += mini(Supplies.space(s,j),s.skills[14]+Progress.training_rank(s,2)+(2 if M.Concept.talent(s,0,1,0) else 0)+(2 if s.projects[0] else 0)+(6 if j==2 and s.projects[2] else 0))
 	M.balance_stock(s)
 	if s.furnishing>=0:
 		s.furniture[s.furnishing]=-1
@@ -171,7 +175,7 @@ func brew(s, i, automatic=false):
 		s.jobs[i]*=(1.-.07*(s.stars[1]-1))*(1.-s.training*.03)*(1.+(100-s.team_energy)*.004+(100-s.morale[1])*.002)
 		s.silent_jobs[i]=true
 	else: s.silent_jobs.erase(i)
-	s.jobs[i]*=Workshop.prep(s,i)
+	s.jobs[i]*=Workshop.prep(s,i)*M.Concept.prep(s,i,automatic)
 	s.lengths[i] = s.jobs[i]
 	s.precision[i] = false
 	s.attempt[i] = false
@@ -182,10 +186,10 @@ func title(s,id):
 	return M.Recipe.title(s,id,name) if id<2 else name
 func income(s, w):
 	# The price on the card. What the café itself is worth comes as a tip.
-	return game.get_ref().PRICE[w]+M.Recipe.surcharge(s,w)+int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+int(w>=8 and s.projects[4])+(mini(1,floori(s.special_sales[w-4]/10.)) if w>=4 else 0)+int(w<2 and s.permits[5])+int(s.tips)+s.pricing
+	return game.get_ref().PRICE[w]+M.Recipe.surcharge(s,w)+int(M.has_site(s,0) and w in [2,3,4,5,6,7,8,9,14,15])+int(w>=8 and s.projects[4])+(mini(1,floori(s.special_sales[w-4]/10.)) if w>=4 else 0)+int(w<2 and s.permits[5])+int(s.tips)+s.pricing+M.Concept.price(s,w)
 # Once per guest, on top of the bill.
 static func tip(s):
-	return 1+2*int(s.level)+3*int(s.terrace)+2*int(s.projects[1])+2*int(M.has_site(s,5))+floori(s.mastery/5.)
+	return M.Concept.tip(s,1+2*int(s.level)+3*int(s.terrace)+2*int(s.projects[1])+2*int(M.has_site(s,5))+floori(s.mastery/5.))
 func interval(s):
 	return [2.4, 4.0, 7.0][s.pricing]
 func guest_card(s,index):
@@ -228,7 +232,8 @@ func sell(s, auto, card=false, kiosk=false):
 	if security_event(s,2,items): return s.safety_news
 	var previous_quality=s.quality
 	var cup_stars=0
-	var amount = g.offer()+tip(s)
+	var taste=-1
+	var amount = g.offer()+tip(s)+M.Concept.service(s,items,int(s.sold))
 	for item in items:
 		s.stock[item] -= 1
 		if item>=4: s.special_sales[item-4]+=1
@@ -236,7 +241,9 @@ func sell(s, auto, card=false, kiosk=false):
 		if item<2:
 			excellent=not s.cups[item].is_empty() and s.cups[item][0][1]
 			amount+=Coffee.tip(Service.taste(s,item))
-			if item==items[0]: cup_stars=Coffee.stars(Service.taste(s,item))
+			if item==items[0]:
+				taste=Service.taste(s,item)
+				cup_stars=Coffee.stars(taste)
 			Service.consume(s,item,1)
 		elif excellent: s.selects[item]-=1
 		if excellent:
@@ -248,6 +255,9 @@ func sell(s, auto, card=false, kiosk=false):
 	if side>=0:
 		amount+=3
 		result+="   ·   "+["Apfel","Orange","Birne"][side]+" inklusive (+3 €)"
+	for extra in [M.Guests.served(s,items,taste),M.Concept.taste(s,taste)]:
+		cup_stars+=extra[0]
+		amount+=extra[1]
 	Service.review(s,s.quality>previous_quality)
 	amount-=M.sale(s,items[0],amount,cup_stars)
 	var station=g.Lounge.active(s)
@@ -323,6 +333,7 @@ func next_guest(s):
 	var choices=RangeShop.available(s)
 	var favourite=s.regulars.get(M.customer(s),-1)
 	s.requested=favourite if favourite in choices and M.Regulars.favourite_today(s,M.customer(s)) else choices.pick_random()
+	M.Guests.next(s,choices)
 	s.arrive=s.time+(interval(s)+randf_range(3.,16.))*M.demand(s)*District.demand(s)
 	District.schedule(s)
 	District.route(s)
@@ -427,6 +438,8 @@ func needs_help(s):
 
 func action(s, i, actor = 1):
 	if i in [Coffee.ORDER+70,Coffee.ORDER+71]: return Service.batch(self,s,i-Coffee.ORDER-70,4)
+	if i>=M.Concept.ORDER and i<M.Concept.ORDER+40: return M.Concept.action(game.get_ref(),s,i)
+	if i>=Tours.Net.ORDER and i<Tours.Net.ORDER+260: return Tours.Net.action(game.get_ref(),s,i)
 	if i>=Coffee.ORDER and i<Coffee.ORDER+70: return Coffee.action(game.get_ref(),s,i)
 	if i>=Tours.ORDER and i<Tours.ORDER+20: return Tours.action(game.get_ref(),s,i)
 	if i>=SIDE_ORDER and i<SIDE_ORDER+140: return set_side(s,i-SIDE_ORDER)
@@ -552,7 +565,9 @@ func action(s, i, actor = 1):
 			s.team_energy=100
 			for k in 4:
 				if s.roster[k]==3: s.roster[k]=0
-			if M.has_site(s,4): s.pantry[2]+=mini(4,Supplies.space(s,2))
+			if M.has_site(s,4):
+				s.pantry[2]+=mini(4,Supplies.space(s,2))
+				if Tours.Net.count(s,1): s.branch_goods=mini(Tours.store(s),s.branch_goods+30)
 			M.balance_stock(s)
 			s.minute=480.
 			s.evening=false
@@ -640,7 +655,7 @@ func express_step(s):
 
 # Only the host advances the two legs. Old saves used the clock alone.
 func delivery_arrived(s,position):
-	var duration=TRIP-.4*(s.stars[0]-1)
+	var duration=trip(s)
 	var age=s.time-s.pickup
 	if !s.has("parcel_loaded"):
 		s.parcel_loaded=age>=duration
@@ -736,7 +751,7 @@ func advance(s, dt):
 			if Vector2(worker.x,worker.z).distance_to(goal)>1.3: return
 		brew(s,pending,true)
 		if s.jobs[pending]>0: wage(s, 1, 1)
-		s.next_brew = s.time + 3.0-.35*(s.stars[1]-1)
+		s.next_brew = s.time + (3.0-.35*(s.stars[1]-1))*(.6 if M.Concept.talent(s,1,1,0) else 1.)
 	if !g.Lounge.active(s).is_empty():
 		if s.time>=s.arrive+g.Lounge.Timing.SALE and s.stock[w]:
 			var result=sell(s,true,true,true)
@@ -744,7 +759,7 @@ func advance(s, dt):
 			if in_cafe(g.pos): g.message("Bestellterminal   ·   "+result)
 		return
 	if s.duty[2] and s.crew[2] == 1 and s.stock[w] and s.time - s.last >= interval(s) + 1.5-.25*(s.stars[2]-1) and s.time >= s.next_sale:
-		s.next_sale = s.time + (100-s.morale[2])*.015 + (5.0-.65*(s.stars[2]-1))*(.9 if Workshop.installed(s,29) else 1.)
+		s.next_sale = s.time + (100-s.morale[2])*.015 + (5.0-.65*(s.stars[2]-1))*(.9 if Workshop.installed(s,29) else 1.)*(.75 if M.Concept.talent(s,2,0,1) else 1.)
 		var result = sell(s, true)
 		if !s.daily: g.message(result)
 func path_at(t):
