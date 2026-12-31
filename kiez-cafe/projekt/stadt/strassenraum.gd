@@ -537,9 +537,10 @@ func supermarket():
 					for face in [-1,1]:
 						var rot=Basis(Vector3.UP,face*PI/2+.033*sin(k*2.7+j))
 						batches[j].append(Transform3D(rot,Vector3(a+face*.34,y+.028,z)))
-					if k in [3,10,17]:
-						for face in [-1,1]:
-							signpost("%s · %d €"%[["8 Kaffee","6 Milch","10 Teig","8 Käse"][j],preload("res://spielsystem/sortiment.gd").COSTS[j+3]],a+.465*face,y,z,.039,face*PI/2,"1e3936")
+				# Each tag hangs behind the middle of a glass door, not behind its frame.
+				for z in [-26.14,-24.3,-22.46]:
+					for face in [-1,1]:
+						signpost("%s · %d €"%[["8 Kaffee","6 Milch","10 Teig","8 Käse"][j],preload("res://spielsystem/sortiment.gd").COSTS[j+3]],a+.465*face,y,z,.039,face*PI/2,"1e3936")
 		lamp(24+side*2.7,3.35,-24.76,2.5,7)
 		for j in 3:
 			var a=24+side*(2.33+j*1.21)

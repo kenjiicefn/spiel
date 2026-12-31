@@ -133,7 +133,8 @@ def marktbild(k,n):
         box(0,-.32,.06,.42,.05,.05,Rr,.012)
 
 def markttitel(word):
-    say(word,0,3.48,-4.8,.42,PI,deep=.035); say(word,0,2.77,4.6,.25,PI,deep=.02)
+    # The shop front carries its board 4.5 cm ahead of the fascia, at z -4.845.
+    say(word,0,3.46,-4.85,.42,PI,c="fff0cf/lamp",deep=.035); say(word,0,2.77,4.6,.25,PI,deep=.02)
     # Trade pictures above the wall shelves and a picture rail.
     for s in(-1,1):
         box(s*4.752,3.58,0,.03,.05,9.2,"8a5a37/wood",.008); box(s*4.752,2.13,0,.03,.05,9.2,"8a5a37/wood",.008)
@@ -215,8 +216,8 @@ def depot():
             for l in range(4):
                 y=.112+l*.449; box(a,y,-21.81,.81,.045,.32,"39444a/enamel",.008); box(a,y+.012,-21.645,.82,.07,.014,BRASS,.003); box(a,y+.41,-21.8,.74,.016,.03,LIGHT,.003); box(a,y,-21.634,.53,.08,.012,"fff3d3/enamel",.004)
                 for f in(-1,1):
-                    for sec in range(7): box(a+.445*f,y,-27.067+sec*.765,.014,.052,.164,"fff3d3/enamel",.003); box(a+.4535*f,y,-27.018+sec*.765,.004,.036,.05,"cc6329/enamel",0)
-                    for k in(3,10,17): box(a+.451*f,y,-27.32+k*.255,.016,.082,.39,"faf0d7/enamel",.004)
+                    for sec in(0,2,3,4,5): box(a+.445*f,y,-27.067+sec*.765,.014,.052,.164,"fff3d3/enamel",.003); box(a+.4535*f,y,-27.018+sec*.765,.004,.036,.05,"cc6329/enamel",0)
+                    for z in(-26.14,-24.3,-22.46): box(a+.451*f,y,z,.016,.082,.39,"faf0d7/enamel",.004)
             lightbar(a,3.74,-24.76,.198,6.53)
         say("FRISCHE" if s<0 else "BACKZUTATEN",24+s*3.47,3.04,-29.79,.21)
         for j in range(3):
