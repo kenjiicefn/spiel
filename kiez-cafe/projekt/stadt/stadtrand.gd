@@ -180,6 +180,14 @@ func light_up(city):
 	for x in [-1.6,3.6,8.8]: spots.append(Transform3D(Basis.IDENTITY,Vector3(x,.054,8.2)))
 	scatter("Ladenlicht",front,spots,func(_i): return Color("ffb765")*.46)
 	for car in city.cars:
+		var shell=car.find_child("Karosserie",true,false).mesh
+		for i in shell.get_surface_count():
+			var paint=shell.surface_get_material(i)
+			if paint is ShaderMaterial and paint not in tails: tails.append(paint)
+			elif paint.resource_name.begins_with("ffd890") and paint not in glowing:
+				paint.emission=Color("ffe2a8")
+				paint.emission_energy_multiplier=1.5
+				glowing.append(paint)
 		var beam=MeshInstance3D.new()
 		var pool=QuadMesh.new()
 		pool.size=Vector2(7.2,3.3)
@@ -195,6 +203,7 @@ func light_up(city):
 		beams.append(beam)
 
 var beams=[]
+var tails=[]
 func halo():
 	var fade=Gradient.new()
 	fade.offsets=PackedFloat32Array([0.,.35,.7,1.])
@@ -257,6 +266,7 @@ func _process(_dt):
 		night.visible=evening
 		for node in get_parent().night_only: node.visible=evening
 		for beam in beams: beam.visible=evening
+		for paint in tails: paint.set_shader_parameter("tail",1.1 if evening else 0.)
 	step(state.get("time",0.))
 	var volume=game.sound.get("traffic_volume") if game.get("sound") else 0.
 	# Heard on the western half of the street, never inside the shops.
