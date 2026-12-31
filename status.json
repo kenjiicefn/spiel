@@ -33,12 +33,42 @@
    "head_sha": "d0287afa825ddf38ae698825e7bf48db6d34cbdc",
    "display_title": "Merge pull request #409 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T07:15:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.226",
+   "combined": true,
+   "file": {
+    "id": 18311903280,
+    "size_in_bytes": 185397925,
+    "expires_at": "2027-01-30T07:16:37Z",
+    "created_at": "2026-12-31T07:16:43Z"
+   }
+  },
+  {
+   "id": 52921990557,
+   "run_number": 1631,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d0287afa825ddf38ae698825e7bf48db6d34cbdc",
+   "display_title": "Merge pull request #409 from kenjiicefn/team/kern",
+   "created_at": "2026-12-31T07:15:33Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.226",
+   "combined": false,
+   "file": {
+    "id": 18311644140,
+    "size_in_bytes": 185397480,
+    "expires_at": "2027-01-30T07:16:29Z",
+    "created_at": "2026-12-31T07:16:37Z"
+   }
   },
   {
    "id": 52921718981,
@@ -601,51 +631,7 @@
     "expires_at": "2027-01-30T06:23:50Z",
     "created_at": "2026-12-31T06:24:02Z"
    }
-  },
-  {
-   "id": 52915216534,
-   "run_number": 1612,
-   "head_branch": "team/npc",
-   "head_sha": "26ec9cc0c893fac13b21a4e5ab73bb1639ab9a70",
-   "display_title": "Passanten mit eigener Kleidung",
-   "created_at": "2026-12-31T06:21:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.207",
-   "combined": true,
-   "file": {
-    "id": 18309347647,
-    "size_in_bytes": 185396982,
-    "expires_at": "2027-01-30T06:24:09Z",
-    "created_at": "2026-12-31T06:24:15Z"
-   }
-  },
-  {
-   "id": 52915216534,
-   "run_number": 1612,
-   "head_branch": "team/npc",
-   "head_sha": "26ec9cc0c893fac13b21a4e5ab73bb1639ab9a70",
-   "display_title": "Passanten mit eigener Kleidung",
-   "created_at": "2026-12-31T06:21:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.207",
-   "combined": false,
-   "file": {
-    "id": 18309132156,
-    "size_in_bytes": 185310758,
-    "expires_at": "2027-01-30T06:22:50Z",
-    "created_at": "2026-12-31T06:22:57Z"
-   }
   }
  ],
- "at": 1798701348578
+ "at": 1798701420156
 }
