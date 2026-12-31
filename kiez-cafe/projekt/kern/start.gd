@@ -2,6 +2,18 @@ extends Control
 
 const GAME="res://game.tscn"
 const CUP=preload("res://kern/ladetasse.png")
+# The engine finishes shaders with an include only while the main thread draws
+# frames. Loaded here first, closing the window never waits for the loader.
+const SHADERS=[
+	"res://kern/lack.gdshader",
+	"res://kern/lack_offen.gdshader",
+	"res://sight.gdshader",
+	"res://sight_modell.gdshader",
+	"res://sight_offen.gdshader",
+	"res://stadt/bausatz.gdshader",
+	"res://stadt/bausatz_baum.gdshader",
+	"res://stadt/bausatz_offen.gdshader"
+]
 const TITLE=preload("res://fonts/fredoka.ttf")
 const BODY=preload("res://fonts/nunito.ttf")
 const GOLD=Color("f7c381")
@@ -10,11 +22,14 @@ var status="Spieldaten werden geladen"
 var fraction=0.
 var failed=false
 var thread=Thread.new()
+var shaders=[]
 
 func _ready():
 	preload("res://kern/sprache.gd").setup()
 	resized.connect(queue_redraw)
 	set_process(false)
+	for path in SHADERS:
+		if ResourceLoader.exists(path): shaders.append(load(path))
 	begin()
 
 func begin():

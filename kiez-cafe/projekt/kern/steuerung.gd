@@ -71,6 +71,12 @@ func relay(g,button):
 	return events
 
 # Swaps the key names in a hint for gamepad buttons. Takes and returns shown text.
+# Everything a button of the gamepad is called on screen.
+func button_names():
+	var out={}
+	for name in PAD_NAMES.values()+PAD_NAMES_BUILD.values(): out[tr(name)]=true
+	return out
+
 func named(text,building=false):
 	if !pad: return text
 	var table=PAD_NAMES_BUILD if building else PAD_NAMES
