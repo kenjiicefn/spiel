@@ -578,6 +578,12 @@ def kaufhaus(k):
         say([["WOHNWERK  /  MÖBEL","BAUHOF  /  CAFÉBAU"],["LICHT · LOUNGE · EINRICHTUNG","THEKEN · HOLZ · TECHNIK"]][i][k],0,h-.02,-.38,[.34,.25][i],PI,c="fff0cf/lamp",deep=.03)
     box(0,4.96,0,2.35,2.77,.142,T,.02); 
     for q in(-1,1): box(q*.55,4.96,-.08,.9,2.4,.02,shade(tone,.8)+"/wood",.01)
+    # Room side of the panel: slatted dado, framed picture and a gold rail.
+    for i in range(15): box(-1.05+i*.15,4.27,.09,.07,1.24,.04,W2,.01)
+    box(0,4.92,.095,2.3,.05,.07,gold,.01); box(0,3.72,.09,2.35,.14,.04,"7d4d30/wood",.008)
+    box(0,5.6,.082,2.1,1.24,.024,paint[2]+"/plaster",.004)
+    for q in(-1,1): box(0,5.6+q*.62,.09,2.16,.045,.05,W2,.008); box(q*1.055,5.6,.09,.045,1.28,.05,W2,.008)
+    with at(0,5.6,.094,0): relief(k,0)
     # Gallery floor with a joist front, stair and rails.
     box(1,3.55,5.5,7.1,.18,11,"8a5636/wood",0)
     for i in range(23): x=-2.4+i*.3085; box(x,3.646,5.5,.303,.014,10.98,shade("a8724a",R.uniform(.92,1.06))+"/wood",.003)
