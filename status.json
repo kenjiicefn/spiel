@@ -33,12 +33,42 @@
    "head_sha": "82206235ef757ca0058755a37f90e9ebf8260c13",
    "display_title": "Filialen, Franchise, Konkurrenz, Ausrichtung, Talente und Gästegruppen",
    "created_at": "2026-12-31T10:45:04Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.292",
+   "combined": true,
+   "file": {
+    "id": 18322983126,
+    "size_in_bytes": 198269690,
+    "expires_at": "2027-01-30T10:46:11Z",
+    "created_at": "2026-12-31T10:46:17Z"
+   }
+  },
+  {
+   "id": 52950425631,
+   "run_number": 1697,
+   "head_branch": "team/spielsystem",
+   "head_sha": "82206235ef757ca0058755a37f90e9ebf8260c13",
+   "display_title": "Filialen, Franchise, Konkurrenz, Ausrichtung, Talente und Gästegruppen",
+   "created_at": "2026-12-31T10:45:04Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.292",
+   "combined": false,
+   "file": {
+    "id": 18324175814,
+    "size_in_bytes": 198269242,
+    "expires_at": "2027-01-30T10:46:13Z",
+    "created_at": "2026-12-31T10:46:22Z"
+   }
   },
   {
    "id": 52950418992,
@@ -61,12 +91,42 @@
    "head_sha": "2b5f3a700d099df125103a9f1ab3cd15dfbb9bc8",
    "display_title": "Merge pull request #429 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T10:44:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.290",
+   "combined": true,
+   "file": {
+    "id": 18322659621,
+    "size_in_bytes": 198269682,
+    "expires_at": "2027-01-30T10:46:13Z",
+    "created_at": "2026-12-31T10:46:21Z"
+   }
+  },
+  {
+   "id": 52950410841,
+   "run_number": 1695,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2b5f3a700d099df125103a9f1ab3cd15dfbb9bc8",
+   "display_title": "Merge pull request #429 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T10:44:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.290",
+   "combined": false,
+   "file": {
+    "id": 18324345488,
+    "size_in_bytes": 198246122,
+    "expires_at": "2027-01-30T10:45:52Z",
+    "created_at": "2026-12-31T10:45:59Z"
+   }
   },
   {
    "id": 52950166328,
@@ -673,51 +733,7 @@
     "expires_at": "2027-01-30T10:16:17Z",
     "created_at": "2026-12-31T10:16:25Z"
    }
-  },
-  {
-   "id": 52945436052,
-   "run_number": 1674,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0cf262afde37dc314aca1af95df6f7a801360699",
-   "display_title": "Merge pull request #422 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-31T10:09:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.269",
-   "combined": true,
-   "file": {
-    "id": 18321102869,
-    "size_in_bytes": 190100907,
-    "expires_at": "2027-01-30T10:10:30Z",
-    "created_at": "2026-12-31T10:10:37Z"
-   }
-  },
-  {
-   "id": 52945436052,
-   "run_number": 1674,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0cf262afde37dc314aca1af95df6f7a801360699",
-   "display_title": "Merge pull request #422 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-31T10:09:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.269",
-   "combined": false,
-   "file": {
-    "id": 18321427276,
-    "size_in_bytes": 190088445,
-    "expires_at": "2027-01-30T10:10:05Z",
-    "created_at": "2026-12-31T10:10:11Z"
-   }
   }
  ],
- "at": 1798713927345
+ "at": 1798714014460
 }
