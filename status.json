@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 52950147547,
+   "run_number": 1691,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f569bb3a07e143fdf88cd41c331a4cc1eaa21811",
+   "display_title": "Merge pull request #427 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T10:43:00Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 52950107533,
+   "run_number": 1690,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "fcde8156b3476882cd700496ff64cc283b3940d7",
+   "display_title": "Merge pull request #426 from kenjiicefn/team/produkte",
+   "created_at": "2026-12-31T10:42:43Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52950068402,
    "run_number": 1689,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "d155ea50645ac0f5b2ac94d3a08065606434f76f",
    "display_title": "Merge pull request #425 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T10:42:26Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -681,29 +709,7 @@
     "expires_at": "2027-01-30T10:08:13Z",
     "created_at": "2026-12-31T10:08:19Z"
    }
-  },
-  {
-   "id": 52945170586,
-   "run_number": 1666,
-   "head_branch": "team/spielsystem",
-   "head_sha": "87ca9a3673b503fde8d75f616e4ac405f7c70f58",
-   "display_title": "Kaffeequalität, Bohnen und eigenes Rösten",
-   "created_at": "2026-12-31T10:07:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.261",
-   "combined": true,
-   "file": {
-    "id": 18322070725,
-    "size_in_bytes": 190089490,
-    "expires_at": "2027-01-30T10:08:35Z",
-    "created_at": "2026-12-31T10:08:44Z"
-   }
   }
  ],
- "at": 1798713754179
+ "at": 1798713782790
 }
