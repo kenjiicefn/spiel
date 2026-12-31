@@ -1278,16 +1278,16 @@ func build_hud():
 	tag(55,43,305,32,"B A U M O D U S",accent,15)
 	if b.held>=10 and b.held<10000 and g.state.extra[b.held-10][0]==9:
 		draw_style_box(style("102c26ef",12),Rect2(34,144,395,91))
-		tag(53,155,359,32,"Regal   ·   R dreht, Q / T ändern den Abstand",GOLD,16)
-		tag(53,191,359,31,"Grün   ·   Mit E oder Klick abstellen" if !b.reason else "Rot   ·   Andere Stelle anvisieren",accent,16)
+		tag(53,155,359,32,g.controls.named(tr("Regal   ·   R dreht, Q / T ändern den Abstand"),true),GOLD,16)
+		tag(53,191,359,31,g.controls.named(tr("Grün   ·   Mit E oder Klick abstellen"),true) if !b.reason else "Rot   ·   Andere Stelle anvisieren",accent,16)
 	tag(55,73,314,47,heading,PAPER,25)
 	var msg=b.reason if b.reason!="" else "Platz frei"
-	if b.held<0: msg="Zum Aufnehmen auf ein Möbelstück schauen" if id<0 else "Linksklick oder E   ·   Aufnehmen"
+	if b.held<0: msg="Zum Aufnehmen auf ein Möbelstück schauen" if id<0 else "Klick oder E   ·   Aufnehmen"
 	if device>=0:
 		msg=b.device_reason
 		if msg=="": msg="Platz frei" if b.target_site<0 else "Hier stand das Gerät" if b.target_site==device else "Plätze tauschen"
 	draw_style_box(style("102c26ef",16),Rect2(475,596,490,49))
-	draw_string(F,Vector2(475,627),tr(msg),HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
+	draw_string(F,Vector2(475,627),g.controls.named(tr(msg),true),HORIZONTAL_ALIGNMENT_CENTER,490,18,Color(accent))
 	var controls="Z   Zusatzmöbel zurück      /      Tab   Wohnstudio      /      V / B   Ende"
 	if b.held>=0:
 		if id>=10 and id<10000 and b.has_method("finish_name"):
@@ -1296,7 +1296,7 @@ func build_hud():
 		if id==10013 or id<10000 or (b.has_method("packable") and b.packable(id)): controls+="      /      X   Einlagern"
 	if device>=0: controls="Klick   Abstellen      /      X   Einlagern      /      Esc   Abbrechen"
 	draw_style_box(style("102c26f4",15),Rect2(314,661,812,55))
-	draw_string(F,Vector2(314,696),tr(controls),HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
+	draw_string(F,Vector2(314,696),g.controls.named(tr(controls),true),HORIZONTAL_ALIGNMENT_CENTER,812,17,Color(PAPER))
 	draw_arc(size*.5,6,0,TAU,32,Color(accent),2,true)
 
 const APPS=[

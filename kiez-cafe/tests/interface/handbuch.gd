@@ -21,6 +21,23 @@ func run():
 	assert(g.page=="machines")
 	for row in h.TOPICS:
 		if row[3]!="": g.menu(row[3])
+	# Every path into the office names the tabs as they are labelled there.
+	var W=load("res://interface/arbeitsplatz.gd")
+	for row in h.TOPICS:
+		if !row[1].begins_with("M  /"): continue
+		var way=[]
+		for i in W.PAGES.size():
+			for page in W.PAGES[i]:
+				var id="winter" if page[0].begins_with("w") and page[0].length()==2 else page[0]
+				if row[3] in ["",id]: way.append("M  /  %s  /  %s"%[W.GROUPS[i],page[1]])
+		assert(row[1] in way,row[1])
+	var steps=load("res://interface/lernweg.gd").HINTS.map(func(hint): return hint[2])
+	for step in steps:
+		var parts=step.split("   →   ")
+		if parts[0]!="M": continue
+		var at=W.GROUPS.find(parts[1])
+		assert(at>=0,step)
+		assert(parts.size()==2 or W.PAGES[at].any(func(page): return page[1]==parts[2]),step)
 	g.resume()
 	print("HANDBUCH OK")
 	quit()

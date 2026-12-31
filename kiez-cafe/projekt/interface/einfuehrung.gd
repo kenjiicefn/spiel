@@ -119,5 +119,5 @@ func hud(ui):
 	ui.tag(45,209,211,27,"PROBESCHICHT     %d / 5"%(stage+1),ui.GOLD,15)
 	ui.tag(266,209,150,27,"F1   Überspringen","cad4da",14)
 	ui.tag(45,242,364,35,row[0],ui.PAPER,23)
-	for i in 2: ui.tag(45,285+i*28,369,28,row[i+1],"e0e9ed",17)
+	for i in 2: ui.tag(45,285+i*28,369,28,g.controls.named(tr(row[i+1])),"e0e9ed",17)
 	for i in 5: ui.draw_rect(Rect2(45+i*72,360,65,4),Color(ui.GOLD if i<=stage else "445360"))
