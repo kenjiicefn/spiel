@@ -33,7 +33,7 @@
    "head_sha": "7a90c828db5e6038f1d72a656afade17211d5249",
    "display_title": "Merge pull request #403 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-31T06:23:57Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "0e63fe0a44f07172072fb5caaff140d053871845",
    "display_title": "Merge pull request #402 from kenjiicefn/team/laden",
    "created_at": "2026-12-31T06:23:53Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -119,12 +119,20 @@
    "head_sha": "b29bcf7abb12e1985925cf899ef309cec5fdfd61",
    "display_title": "Bilder an der Fensterwand der Kaufhäuser",
    "created_at": "2026-12-31T06:21:59Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.208",
+   "combined": true,
+   "file": {
+    "id": 18307944495,
+    "size_in_bytes": 185396981,
+    "expires_at": "2027-01-30T06:23:50Z",
+    "created_at": "2026-12-31T06:24:02Z"
+   }
   },
   {
    "id": 52915216534,
@@ -771,5 +779,5 @@
    }
   }
  ],
- "at": 1798698243480
+ "at": 1798698259869
 }
