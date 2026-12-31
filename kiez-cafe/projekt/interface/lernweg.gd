@@ -65,7 +65,8 @@ func step(g,dt):
 			remaining=9.
 			return
 
-func draw(ui,x):
+func draw(ui,x,y):
 	if text.is_empty(): return
-	ui.draw_style_box(ui.style("133c35f5",12),Rect2(x,256,338,108))
-	for i in 3: ui.tag(x+16,265+i*30,306,30,ui.g.controls.named(tr(text[i])),ui.GOLD if !i else ui.PAPER,16)
+	var look=ui.look
+	look.glass(Rect2(x,y,look.RIGHT,112),15)
+	for i in 3: look.put(ui.g.controls.named(tr(text[i])),x+20,y+31+i*31,17 if !i else 16,look.GOLD if !i else look.PAPER,look.RIGHT-40)

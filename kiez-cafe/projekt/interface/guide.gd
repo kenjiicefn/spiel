@@ -78,11 +78,14 @@ func _draw():
 	var turn = (aim - game.pos).rotated(game.yaw)
 	var angle = atan2(turn.x, - turn.y)
 	var x = size.x * 0.5
-	var rect = Rect2(x - 162, 83, 324, 49)
-	draw_style_box(game.screens.style("102821ed", 22), rect)
-	var tip = Vector2(x - 134, 107)
-	arrow(self, tip, angle, GOLD, 11)
-	draw_string(FONT, Vector2(x - 113, 115), tr(TITLES[destination]) + "   ·   " + ("%d m" % maxi(1,ceili(metres)) if route.size() else tr("Kein Weg")), HORIZONTAL_ALIGNMENT_CENTER, 253, 19, Color.WHITE)
+	var look=game.screens.look
+	var name=tr(TITLES[destination])
+	var far=("%d m" % maxi(1,ceili(metres)) if route.size() else tr("Kein Weg"))
+	var w=look.wide(name,19)+look.wide(far,19)+92.
+	look.glass(Rect2(x-w*.5, 24, w, 50),18,look.GLASS,self)
+	arrow(self, Vector2(x-w*.5+30, 50), angle, GOLD, 10)
+	draw_string(FONT, Vector2(x-w*.5+54, 56), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color.WHITE)
+	draw_string(FONT, Vector2(x+w*.5-20-look.wide(far,19), 56), far, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, GOLD)
 	if metres > 1.6:
 		for j in range(2, mini(11, route.size()), 2):
 			var world = Vector3(route[j].x, 0.075, route[j].y)
