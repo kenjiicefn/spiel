@@ -47,12 +47,42 @@
    "head_sha": "543fde9c709391cd6d49e7cc6748e417cc358b5f",
    "display_title": "Gekaufte Maschinen stehen sichtbar am Tresen",
    "created_at": "2026-12-31T10:14:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.272",
+   "combined": true,
+   "file": {
+    "id": 18320963935,
+    "size_in_bytes": 190100906,
+    "expires_at": "2027-01-30T10:15:32Z",
+    "created_at": "2026-12-31T10:15:39Z"
+   }
+  },
+  {
+   "id": 52946145645,
+   "run_number": 1677,
+   "head_branch": "team/laden",
+   "head_sha": "543fde9c709391cd6d49e7cc6748e417cc358b5f",
+   "display_title": "Gekaufte Maschinen stehen sichtbar am Tresen",
+   "created_at": "2026-12-31T10:14:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.272",
+   "combined": false,
+   "file": {
+    "id": 18322550576,
+    "size_in_bytes": 190089042,
+    "expires_at": "2027-01-30T10:15:14Z",
+    "created_at": "2026-12-31T10:15:23Z"
+   }
   },
   {
    "id": 52946145634,
@@ -61,12 +91,20 @@
    "head_sha": "1d27e0f75cd79f055d92676c50f1ea7102188740",
    "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
    "created_at": "2026-12-31T10:14:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.271",
+   "combined": true,
+   "file": {
+    "id": 18321832539,
+    "size_in_bytes": 190100908,
+    "expires_at": "2027-01-30T10:15:30Z",
+    "created_at": "2026-12-31T10:15:38Z"
+   }
   },
   {
    "id": 52946139644,
@@ -659,5 +697,5 @@
    }
   }
  ],
- "at": 1798712082087
+ "at": 1798712152940
 }
