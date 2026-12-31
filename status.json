@@ -75,12 +75,20 @@
    "head_sha": "51622e38c644290448a963afda2412c5015b70b3",
    "display_title": "Terrasse füllt sich bei schlechtem Wetter zuletzt",
    "created_at": "2026-12-31T04:06:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.164",
+   "combined": true,
+   "file": {
+    "id": 18303270386,
+    "size_in_bytes": 185251181,
+    "expires_at": "2027-01-30T04:07:43Z",
+    "created_at": "2026-12-31T04:07:49Z"
+   }
   },
   {
    "id": 52898746928,
@@ -89,12 +97,42 @@
    "head_sha": "521ad7c68fd26821e2c8f707698ba219ddd7b312",
    "display_title": "Weicher Sonnenuntergang",
    "created_at": "2026-12-31T04:06:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.163",
+   "combined": true,
+   "file": {
+    "id": 18302781431,
+    "size_in_bytes": 185251182,
+    "expires_at": "2027-01-30T04:07:48Z",
+    "created_at": "2026-12-31T04:07:55Z"
+   }
+  },
+  {
+   "id": 52898746928,
+   "run_number": 1568,
+   "head_branch": "team/laden",
+   "head_sha": "521ad7c68fd26821e2c8f707698ba219ddd7b312",
+   "display_title": "Weicher Sonnenuntergang",
+   "created_at": "2026-12-31T04:06:34Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.163",
+   "combined": false,
+   "file": {
+    "id": 18301794548,
+    "size_in_bytes": 183743030,
+    "expires_at": "2027-01-30T04:07:39Z",
+    "created_at": "2026-12-31T04:07:48Z"
+   }
   },
   {
    "id": 52898743184,
@@ -117,12 +155,42 @@
    "head_sha": "4402050305978704e7db5ebd1e8fbf99f336d095",
    "display_title": "Handbuch: Wetter und Jahreszeiten",
    "created_at": "2026-12-31T04:06:31Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.161",
+   "combined": true,
+   "file": {
+    "id": 18302732890,
+    "size_in_bytes": 185251183,
+    "expires_at": "2027-01-30T04:07:51Z",
+    "created_at": "2026-12-31T04:08:00Z"
+   }
+  },
+  {
+   "id": 52898740422,
+   "run_number": 1566,
+   "head_branch": "team/interface",
+   "head_sha": "4402050305978704e7db5ebd1e8fbf99f336d095",
+   "display_title": "Handbuch: Wetter und Jahreszeiten",
+   "created_at": "2026-12-31T04:06:31Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.161",
+   "combined": false,
+   "file": {
+    "id": 18302197576,
+    "size_in_bytes": 183742807,
+    "expires_at": "2027-01-30T04:07:22Z",
+    "created_at": "2026-12-31T04:07:28Z"
+   }
   },
   {
    "id": 52898734914,
@@ -131,12 +199,20 @@
    "head_sha": "4402050305978704e7db5ebd1e8fbf99f336d095",
    "display_title": "Handbuch: Wetter und Jahreszeiten",
    "created_at": "2026-12-31T04:06:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.160",
+   "combined": true,
+   "file": {
+    "id": 18301494808,
+    "size_in_bytes": 183743491,
+    "expires_at": "2027-01-30T04:07:51Z",
+    "created_at": "2026-12-31T04:08:00Z"
+   }
   },
   {
    "id": 52898732828,
@@ -145,12 +221,42 @@
    "head_sha": "b4bb25f2162975cab52803a76e4bf1d0e733452a",
    "display_title": "Handbuch: Wetter und Jahreszeiten übersetzt",
    "created_at": "2026-12-31T04:06:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.159",
+   "combined": true,
+   "file": {
+    "id": 18301854696,
+    "size_in_bytes": 183743491,
+    "expires_at": "2027-01-30T04:07:33Z",
+    "created_at": "2026-12-31T04:07:39Z"
+   }
+  },
+  {
+   "id": 52898732828,
+   "run_number": 1564,
+   "head_branch": "team/kern",
+   "head_sha": "b4bb25f2162975cab52803a76e4bf1d0e733452a",
+   "display_title": "Handbuch: Wetter und Jahreszeiten übersetzt",
+   "created_at": "2026-12-31T04:06:27Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.159",
+   "combined": false,
+   "file": {
+    "id": 18301843592,
+    "size_in_bytes": 183742062,
+    "expires_at": "2027-01-30T04:07:34Z",
+    "created_at": "2026-12-31T04:07:43Z"
+   }
   },
   {
    "id": 52898728086,
@@ -159,12 +265,20 @@
    "head_sha": "b4bb25f2162975cab52803a76e4bf1d0e733452a",
    "display_title": "Handbuch: Wetter und Jahreszeiten übersetzt",
    "created_at": "2026-12-31T04:06:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.158",
+   "combined": true,
+   "file": {
+    "id": 18302462008,
+    "size_in_bytes": 183743492,
+    "expires_at": "2027-01-30T04:07:51Z",
+    "created_at": "2026-12-31T04:08:00Z"
+   }
   },
   {
    "id": 52897615184,
@@ -705,51 +819,7 @@
     "expires_at": "2027-01-30T03:33:36Z",
     "created_at": "2026-12-31T03:33:45Z"
    }
-  },
-  {
-   "id": 52893650710,
-   "run_number": 1544,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d65f44bc087afad58bccc515a0bfd11e7d954cdf",
-   "display_title": "Merge pull request #381 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T03:25:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.139",
-   "combined": true,
-   "file": {
-    "id": 18301530014,
-    "size_in_bytes": 183369027,
-    "expires_at": "2027-01-30T03:26:22Z",
-    "created_at": "2026-12-31T03:26:29Z"
-   }
-  },
-  {
-   "id": 52893650710,
-   "run_number": 1544,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d65f44bc087afad58bccc515a0bfd11e7d954cdf",
-   "display_title": "Merge pull request #381 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T03:25:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.139",
-   "combined": false,
-   "file": {
-    "id": 18300681178,
-    "size_in_bytes": 183368179,
-    "expires_at": "2027-01-30T03:26:33Z",
-    "created_at": "2026-12-31T03:26:42Z"
-   }
   }
  ],
- "at": 1798690041884
+ "at": 1798690086224
 }
