@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52879050437,
+   "run_number": 1487,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "6921f7fc70b425b4c5e50043142f39a42c1fd3a4",
+   "display_title": "Merge pull request #361 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-31T01:30:12Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52878851142,
    "run_number": 1486,
    "head_branch": "team/laden",
@@ -77,12 +91,20 @@
    "head_sha": "94df12d0700778cedd3c0a4dc987437f18e71e81",
    "display_title": "Schilder an Espressomaschine und Backofen",
    "created_at": "2026-12-31T01:28:34Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.80",
+   "combined": true,
+   "file": {
+    "id": 18294387483,
+    "size_in_bytes": 181581893,
+    "expires_at": "2027-01-30T01:30:01Z",
+    "created_at": "2026-12-31T01:30:09Z"
+   }
   },
   {
    "id": 52878842987,
@@ -599,51 +621,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52875249799,
-   "run_number": 1465,
-   "head_branch": "team/stadt",
-   "head_sha": "62eac7e0afb28e0bec2ee897817a0744fad03a8a",
-   "display_title": "Ladentüren schließen ohne Spalt",
-   "created_at": "2026-12-31T01:01:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.60",
-   "combined": true,
-   "file": {
-    "id": 18293040389,
-    "size_in_bytes": 181472316,
-    "expires_at": "2027-01-30T01:03:04Z",
-    "created_at": "2026-12-31T01:03:12Z"
-   }
-  },
-  {
-   "id": 52875249799,
-   "run_number": 1465,
-   "head_branch": "team/stadt",
-   "head_sha": "62eac7e0afb28e0bec2ee897817a0744fad03a8a",
-   "display_title": "Ladentüren schließen ohne Spalt",
-   "created_at": "2026-12-31T01:01:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.60",
-   "combined": false,
-   "file": {
-    "id": 18293230061,
-    "size_in_bytes": 181471720,
-    "expires_at": "2027-01-30T01:02:41Z",
-    "created_at": "2026-12-31T01:02:49Z"
-   }
   }
  ],
- "at": 1798680612348
+ "at": 1798680624788
 }
