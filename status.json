@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 52971598020,
+   "run_number": 1731,
+   "head_branch": "team/spielsystem",
+   "head_sha": "daa445386966eee385a4e150b07a49c22915415c",
+   "display_title": "36 Kapitel für die zwölf Stammgäste",
+   "created_at": "2026-12-31T13:17:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52971594314,
+   "run_number": 1730,
+   "head_branch": "team/spielsystem",
+   "head_sha": "daa445386966eee385a4e150b07a49c22915415c",
+   "display_title": "36 Kapitel für die zwölf Stammgäste",
+   "created_at": "2026-12-31T13:17:34Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52971590901,
    "run_number": 1729,
    "head_branch": "team/interface",
    "head_sha": "7b9463547b851539fb8d218a127ab0e9aeabef7f",
    "display_title": "Stammgäste erzählen ihre Geschichte",
    "created_at": "2026-12-31T13:17:32Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +75,7 @@
    "head_sha": "7b9463547b851539fb8d218a127ab0e9aeabef7f",
    "display_title": "Stammgäste erzählen ihre Geschichte",
    "created_at": "2026-12-31T13:17:30Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +89,7 @@
    "head_sha": "8fbd4c97b8a06cd54f8a8fd560715b4f1d15bb40",
    "display_title": "Texte und Rechte für Stammgast-Geschichten",
    "created_at": "2026-12-31T13:17:29Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -731,51 +759,7 @@
     "expires_at": "2027-01-30T11:01:32Z",
     "created_at": "2026-12-31T11:01:40Z"
    }
-  },
-  {
-   "id": 52951057033,
-   "run_number": 1704,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e651d83a9b32f17931406ff88db5be51c058f080",
-   "display_title": "Merge pull request #432 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T10:49:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.299",
-   "combined": true,
-   "file": {
-    "id": 18322928714,
-    "size_in_bytes": 198288491,
-    "expires_at": "2027-01-30T10:51:01Z",
-    "created_at": "2026-12-31T10:51:11Z"
-   }
-  },
-  {
-   "id": 52951057033,
-   "run_number": 1704,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "e651d83a9b32f17931406ff88db5be51c058f080",
-   "display_title": "Merge pull request #432 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T10:49:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.299",
-   "combined": false,
-   "file": {
-    "id": 18324162570,
-    "size_in_bytes": 198288037,
-    "expires_at": "2027-01-30T10:50:30Z",
-    "created_at": "2026-12-31T10:50:37Z"
-   }
   }
  ],
- "at": 1798723054942
+ "at": 1798723069342
 }
