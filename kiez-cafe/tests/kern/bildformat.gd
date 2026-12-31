@@ -19,6 +19,7 @@ func run():
 		var normal=tan(deg_to_rad(g.options.get_value("game","view",69.))*.5)
 		assert(up>=normal-.001 and up*seen.x/seen.y>=normal*16./9.-.005)
 		for page in ["home","winter","phone"]:
+			g.playing=page!="home"
 			g.menu(page)
 			var covered=Rect2()
 			for box in g.panel.get_children():

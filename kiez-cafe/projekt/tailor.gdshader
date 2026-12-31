@@ -6,6 +6,9 @@ uniform vec3 jeans:source_color;
 uniform vec3 hair:source_color;
 uniform vec2 stride;
 uniform float look_yaw=0.;
+// Nod and tilt of the head, and how far the eyes look aside, in metres.
+uniform vec2 nod=vec2(0.);
+uniform vec2 eyes=vec2(0.);
 uniform float seated;
 // The pelvis sinks by this much while both feet reach for the floor.
 uniform float sink=0.;
@@ -83,7 +86,9 @@ void vertex(){
  if(part==6 || part==7){
   float t=mod(TIME+seed*3.3,3.35+seed*1.78);
   float blink=smoothstep(.0,.069,t)*(1.-smoothstep(.102,.216,t));
-  VERTEX.y=mix(VERTEX.y,eye_y-.002,.97*blink);
+  // A real smile and a cross look both narrow the eyes.
+  float narrow=.2*smoothstep(.55,1.,mood)+.24*smoothstep(.2,.8,-mood);
+  VERTEX.y=mix(VERTEX.y,eye_y-.002,max(narrow,.97*blink));
   VERTEX.z-=.006*blink;
  }
  if(part==5){
@@ -130,13 +135,15 @@ void vertex(){
  VERTEX.z+=.021*side*stride.x*smoothstep(.95,1.22,local.y)*(1.-smoothstep(1.34,1.47,local.y));
  if(arm>0. && amp>.001){
   float h=shoulder_height;
-  float upper=swing*.4;
+  // The seam at the shoulder only follows, otherwise it stands off the back.
+  float upper=swing*.4*(1.-smoothstep(h-.13,h+.035,local.y));
   float bend=amp*(.17+.2*max(0.,-side*stride.x));
   float elbow=h-(h<1.28?.215:.235);
   float below=1.-smoothstep(elbow-.06,elbow+.06,local.y);
-  vec2 joint=vec2(0.,elbow);
+  // The arm hangs a little behind the middle of the body.
+  vec2 joint=vec2(-.03,elbow);
   vec2 q=joint+spin(bend*below)*(VERTEX.zy-joint);
-  joint=vec2(0.,h);
+  joint=vec2(-.05,h-.03);
   q=joint+spin(-upper)*(q-joint);
   VERTEX.zy=mix(VERTEX.zy,q,arm);
   NORMAL.zy=mix(NORMAL.zy,spin(bend*below-upper)*NORMAL.zy,arm);
@@ -210,6 +217,15 @@ void vertex(){
   VERTEX.zy=mix(VERTEX.zy,p,1.-arm);
   NORMAL.zy=spin(turn_a*at_hip+(turn_b-turn_a)*at_knee+(lean-turn_b)*at_foot)*NORMAL.zy;
  }
+ // The chest turns against the hips, so the shoulders walk along.
+ if(amp>.001){
+  float hip=shoulder_height<1.28?.81:.86;
+  float twist=.085*stride.x*(1.-seated)*smoothstep(hip,hip+.34,local.y)*(1.-smoothstep(shoulder_height+.02,shoulder_height+.12,local.y));
+  if(arm>.5) twist=.085*stride.x*(1.-seated)*(1.-smoothstep(shoulder_height+.02,shoulder_height+.12,local.y));
+  mat2 round_hips=mat2(vec2(cos(twist),-sin(twist)),vec2(sin(twist),cos(twist)));
+  VERTEX.xz=round_hips*VERTEX.xz;
+  NORMAL.xz=round_hips*NORMAL.xz;
+ }
  // Bend the two arm segments around the elbow, preserving sleeve thickness.
  bool active_hand=reach.w>0. && (side>0. || two_hands);
  if (arm>.5 && (active_hand || seated>0.)) {
@@ -255,7 +271,15 @@ void vertex(){
   NORMAL=normalize(mix(NORMAL,frame*NORMAL,weight));
  }
  // Blend from the collar into a rigid turn at the jaw.
- float yaw=look_yaw*smoothstep(eye_y-.23,eye_y-.154,local.y);
+ float neck=smoothstep(eye_y-.23,eye_y-.154,local.y);
+ if(neck>0. && nod!=vec2(0.)){
+  vec3 q=VERTEX-vec3(0.,eye_y-.2,0.);
+  float a=nod.y*neck,b=nod.x*neck;
+  mat3 tip=mat3(vec3(1.,0.,0.),vec3(0.,cos(b),sin(b)),vec3(0.,-sin(b),cos(b)))*mat3(vec3(cos(a),sin(a),0.),vec3(-sin(a),cos(a),0.),vec3(0.,0.,1.));
+  VERTEX=vec3(0.,eye_y-.2,0.)+tip*q;
+  NORMAL=tip*NORMAL;
+ }
+ float yaw=look_yaw*neck;
  mat2 turn=mat2(vec2(cos(yaw),-sin(yaw)),vec2(sin(yaw),cos(yaw)));
  VERTEX.xz=turn*VERTEX.xz;
  NORMAL.xz=turn*NORMAL.xz;
@@ -299,7 +323,7 @@ void fragment(){
   // Round iris on the eyeball, whatever the triangles below it look like.
   float who=fract(dot(coat,vec3(3.21,7.19,1.43))+dot(hair,vec3(1.6,2.4,6.1)));
   float look=(.0018+.0025*impatience)*sin((1.09+impatience)*TIME+who*9.);
-  vec2 eye=vec2(local.x-sign(local.x)*(small?.0289:.0296)-look,local.y-(small?1.4985:1.6402));
+  vec2 eye=vec2(local.x-sign(local.x)*(small?.0289:.0296)-look-eyes.x,local.y-(small?1.4985:1.6402)-eyes.y);
   float d=length(eye);
   float soft=clamp(fwidth(d),.0002,.002);
   float bright=dot(hair,vec3(.33));

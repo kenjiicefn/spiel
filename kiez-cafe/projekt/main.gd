@@ -312,6 +312,7 @@ func leave():
 	save()
 	lesson.active=false
 	playing = false
+	staged=false
 	shot=false
 	online = false
 	if multiplayer.multiplayer_peer is ENetMultiplayerPeer:
@@ -421,6 +422,26 @@ func disconnected(id):
 	poses.erase(id)
 	if host and state.trash_owner==id: state.trash_owner=0
 	if host and state.carrier == id: state.carrier = 0
+const Titel=preload("res://kern/titel.gd")
+var staged=false
+# A fresh state with everything the save knows laid over it.
+func restore(old):
+	state = original.duplicate(true)
+	state.erase("wc_open")
+	if old.is_empty(): return
+	state.merge(old, true)
+	RangeShop.migrate(state)
+	if !old.has("skills"): Progress.migrate(state)
+	if !old.has("pantry"):
+		var qty = maxi(0, old.get("raw", 16))
+		state.pantry = [qty, ceili(qty * 0.6), qty, ceili(qty * 0.4)]
+
+# Straight back into the café that was played last.
+func resume_last():
+	var last=Titel.latest(Profiles)
+	launch_online=false
+	open_slot(maxi(0,last))
+
 func start(net):
 	host = true
 	if net and room_password and !relay:
@@ -434,19 +455,9 @@ func start(net):
 		multiplayer.server_relay=false
 		multiplayer.multiplayer_peer = peer
 	online = net
-	state = original.duplicate(true)
-	state.erase("wc_open")
-	if !shot and !lesson.active:
-		var source=[]
-		var old = Profiles.load_slot(slot,source)
-		if !old.is_empty():
-			if source[0]!="": message("Spielstand aus Sicherung wiederhergestellt")
-			state.merge(old, true)
-			RangeShop.migrate(state)
-			if !old.has("skills"): Progress.migrate(state)
-			if !old.has("pantry"):
-				var qty = maxi(0, old.get("raw", 16))
-				state.pantry = [qty, ceili(qty * 0.6), qty, ceili(qty * 0.4)]
+	var source=[]
+	restore(Profiles.load_slot(slot,source) if !shot and !lesson.active else {})
+	if !source.is_empty() and source[0]!="": message("Spielstand aus Sicherung wiederhergestellt")
 	destination = -1
 	state.carrier = 0
 	state.trash_owner=0
@@ -908,8 +919,7 @@ func _process(dt):
 		if state.crew[0]!=1: sound.play("letter", 0.7)
 	if !playing:
 		if shot and !panel.visible: return
-		cam.position = Vector3(4.96, 1.58, 4.76)
-		cam.look_at(Vector3(-2, 1.4, -1.4))
+		Titel.step(self,dt)
 	elif page == "":
 		var d=controls.vector(self,minf(dt,.06))
 		if seat_camera!=null and !current_seat.begins_with("wc") and !controls.stick_moving and !d.is_zero_approx(): toggle_seat("")
