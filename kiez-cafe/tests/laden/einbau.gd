@@ -21,8 +21,8 @@ func run():
 	assert(g.city.service_bar.has_node("Vitrine") and g.city.express_bar.has_node("Theke1"))
 	assert(g.city.passage.seal.get_child_count()==1 and g.city.divider.get_child_count()==1)
 	# Wall paint, floor and venue reach the room shell, not the furniture.
-	assert(Fit.paint(true) in g.city.shop_mats and !(Fit.paint(false) in g.city.shop_mats))
-	assert(g.city.get_node("Boden").material_override==Fit.paint(true))
+	assert(Fit.coats(true).all(func(m): return m in g.city.shop_mats) and !Fit.coats(false).any(func(m): return m in g.city.shop_mats))
+	assert(g.city.get_node("Boden").material_override in Fit.coats(true))
 	# Heights that guests, dishes and tills rely on.
 	assert(absf(Fit.mesh("Theke0").get_aabb().end.y-1.043)<.003)
 	for side in 2:
