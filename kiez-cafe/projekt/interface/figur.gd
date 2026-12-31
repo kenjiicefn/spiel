@@ -90,7 +90,7 @@ func accessories(avatar,shape_id):
 
 func rotate(event):
 	if event is InputEventMouseMotion and event.button_mask&MOUSE_BUTTON_MASK_LEFT and is_instance_valid(model):
-		angle=wrapf(angle+event.relative.x*.012,-PI,PI)
+		angle=wrapf(angle+event.relative.x*.012/SHARP,-PI,PI)
 		model.rotation.y=angle
 		model.get_viewport().render_target_update_mode=SubViewport.UPDATE_ONCE
 
@@ -134,6 +134,7 @@ func page(ui):
 	ui.tab("Verwerfen",659,681,244,54,"pause" if ui.g.playing else "home","e2ebe3")
 	ui.btn("Profil speichern",919,681,415,54,confirm.bind(ui),ui.GREEN,20)
 
+const SHARP=2
 func preview(ui,x,y,width,height,guest=-1):
 	var pane=SubViewportContainer.new()
 	ui.place(pane,x,y,width,height)
@@ -141,7 +142,9 @@ func preview(ui,x,y,width,height,guest=-1):
 		pane.gui_input.connect(rotate)
 		pane.mouse_default_cursor_shape=Control.CURSOR_DRAG
 	var view=SubViewport.new()
-	view.size=Vector2i(width,height)
+	# Drawn at twice the size, a small picture stays sharp on a large screen.
+	view.size=Vector2i(width*SHARP,height*SHARP)
+	pane.scale=Vector2.ONE/SHARP
 	view.transparent_bg=true
 	view.own_world_3d=true
 	view.render_target_update_mode=SubViewport.UPDATE_ONCE
@@ -157,10 +160,12 @@ func preview(ui,x,y,width,height,guest=-1):
 	var cam=Camera3D.new()
 	view.add_child(cam)
 	cam.projection=Camera3D.PROJECTION_ORTHOGONAL
-	cam.size=.77 if close_up else 2.16
+	# Regulars are shown from the hips up, like in a photo.
+	var bust=guest>=0 and !close_up
+	cam.size=.77 if close_up else (1.12 if bust else 2.16)
 	var shape_id=guest if guest>=0 else MODELS[values[0]]
 	var eye_height=(1.46 if shape_id%2 else 1.59)*model.scale.y
-	cam.position=Vector3(0,eye_height if close_up else .95,3)
+	cam.position=Vector3(0,eye_height if close_up else (eye_height-.27 if bust else .95),3)
 	cam.current=true
 	for i in 3:
 		var light=DirectionalLight3D.new()

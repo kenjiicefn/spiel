@@ -65,6 +65,11 @@ static func messages(g):
 	var D=duties(g)
 	if D!=null and s.has("tax_base") and D.due_day(s)-s.day<=1 and D.tax(s)>0:
 		out.append(["steuer%d"%D.due_day(s),"Finanzamt","Steuer %s fällig"%("heute" if D.due_day(s)==s.day else "morgen"),"Voraussichtlich %d €."%D.tax(s),false,"Ansehen","abgaben"])
+	var tales=g.biz.M.get_script_constant_map().get("Stories")
+	if tales!=null:
+		for guest in tales.waiting(s).slice(0,3):
+			var chapter=tales.open(s,guest)
+			out.append(["erzählt%d.%d"%[guest,chapter],tales.Regulars.NAMES[guest],tales.LIST[guest][chapter][0],tales.LIST[guest][chapter][1],false,"Antworten","stamm"])
 	if g.biz.has_method("shift_goal"):
 		var goal=g.biz.shift_goal(s)
 		if goal[3]: out.append(["ziel%d"%s.shift,"Karriere","Schichtziel geschafft","+%d XP für %s."%[goal[4],goal[0]],false,"Karriere","karriere"])

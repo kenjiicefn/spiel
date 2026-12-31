@@ -58,6 +58,17 @@ func run():
 			g.menu("winter")
 			g.screens.winter_select(tab,0)
 			look(g,"winter%d"%tab,stage)
+		# Every chapter of the regulars' stories.
+		var tales=g.biz.M.get_script_constant_map().get("Stories")
+		if stage!="neu" and tales!=null:
+			for guest in 12:
+				for chapter in 3:
+					g.state.stories={guest:[chapter,-1,""]}
+					g.screens.inspect_guest(guest)
+					look(g,"geschichte%d.%d"%[guest,chapter],stage)
+				g.state.stories={guest:[1,g.state.day,tales.LIST[guest][0][2][2]]}
+				g.screens.inspect_guest(guest)
+				look(g,"danach%d"%guest,stage)
 	if g.Sprache.gaps!=null:
 		for sign in g.find_children("*","Label3D",true,false): sign.tr(sign.text)
 	print("GEPRUEFT ",checked)
