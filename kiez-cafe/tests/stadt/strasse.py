@@ -374,6 +374,8 @@ def tuerblatt(x,s):
 def tuerfluegel(s):
     """Swinging leaf with its hinge at the origin. The back is panelled as well."""
     tuerblatt(-s*.47,s); x=-s*.47
+    # Brush seal, the two leaves meet without a slit.
+    box(-s*.945,1.14,-.02,.017,2.12,.05,IRON,.003)
     box(x,1.42,-.06,.7,1.42,.012,"344c54/glass",0); box(x,.4,-.062,.7,.36,.02,"S/wood",.008)
     for q in(-1,1): box(x+q*.37,1.42,-.07,.05,1.5,.03,"S/wood",.008); box(x,1.42+q*.73,-.07,.78,.05,.03,"S/wood",.008)
     tube([(-s*.85,.95,-.06),(-s*.85,.97,-.12),(-s*.85,1.29,-.12),(-s*.85,1.31,-.06)],.012,BRASS,8)
