@@ -127,6 +127,86 @@ func height_pose(bounce):
 	if shadow: shadow.position.y=shadow_height+maxf(0.,-bounce)/scale.y
 	last_height=position.y
 
+# Something worth a look, in the world. Set anew every frame by whoever knows.
+var notice=null
+# Head: x turn, y nod, z tilt. The eyes are quicker and get there first.
+var head=Vector3.ZERO
+var eyes=Vector2.ZERO
+var lift=0.
+# Standing people shift their weight from one leg to the other.
+var poise=0.
+var clock=0.
+const NEAR=11.
+const NECK=.2
+
+func attend(lead,dt):
+	clock+=dt
+	var goal=Vector3(lead,0.,0.)
+	var look=Vector2.ZERO
+	var stance=0.
+	var raise=0.
+	var viewer=get_viewport().get_camera_3d() if is_inside_tree() else null
+	if dt<=0. or viewer==null or global_position.distance_squared_to(viewer.global_position)>NEAR*NEAR:
+		notice=null
+	else:
+		var hand=fabric.get_shader_parameter("reach")
+		var busy=hand is Vector4 and hand.w>.01
+		var own=phase_seed()
+		var still=1.-smoothstep(.02,.2,motion)
+		var spot=notice
+		# A short look at whoever comes close, then back to their own business.
+		if spot==null and fposmod(clock+own*9.,8.4)<2.6: spot=viewer.global_position
+		var seen=false
+		if spot!=null and !busy:
+			var to=global_transform.affine_inverse()*spot-Vector3(0.,eye_height(),0.)
+			var flat=Vector2(to.x,to.z).length()
+			var side=atan2(to.x,to.z)
+			if flat>.35 and flat<(4.5 if notice!=null else 2.9) and absf(side)<1.25:
+				seen=true
+				goal.x=clampf(side*.82,-.78,.78)
+				goal.y=clampf(-atan2(to.y,flat)*.8,-.3,.34)
+				look=Vector2(clampf((side-head.x)*.0062,-.0034,.0034),clampf(atan2(to.y,flat)*.004,-.0016,.0016))
+				raise=.0016
+		if !seen and !busy and still>.5 and absf(lead)<.02:
+			# Let the eyes wander, seldom the same way twice.
+			var beat=floorf(clock/3.7+own*5.)
+			var pick=fposmod(sin(beat*12.9898+own*78.2)*43758.5,1.)
+			if pick>.42: goal=Vector3((pick-.71)*1.5,.09*sin(beat*2.3),.05*sin(beat*1.7))
+		if speaking>.02 and !busy:
+			goal.y+=.055*speaking*sin(clock*3.1+own*6.)*sin(clock*1.3)
+			goal.z+=.045*speaking*sin(clock*1.7+own*4.)
+			raise+=.0032*speaking*maxf(0.,sin(clock*2.3+own*5.))
+		if !busy and seated<.01: stance=clampf(1.7*sin(clock*.52+own*20.),-1.,1.)*.0115*still
+		notice=null
+	raise+=.0035*maxf(0.,feeling-.55)-.0045*maxf(0.,-feeling)
+	var ease=1.-exp(-(22. if absf(lead)>.02 else 5.5)*dt) if dt>0. else 1.
+	var next=head.lerp(goal,ease)
+	if next.length_squared()<.00000001: next=Vector3.ZERO
+	poise=lerpf(poise,stance,1.-exp(-2.2*dt)) if dt>0. else 0.
+	if eyes.distance_squared_to(look)>.00000001:
+		eyes=eyes.lerp(look,1.-exp(-16.*dt)) if dt>0. else look
+		fabric.set_shader_parameter("eyes",eyes)
+	var up=lerpf(lift,raise,1.-exp(-9.*dt)) if dt>0. else raise
+	if head.distance_squared_to(next)<.00000001 and absf(up-lift)<.00005: return
+	head=next
+	lift=up
+	gaze=head.x
+	fabric.set_shader_parameter("look_yaw",gaze)
+	fabric.set_shader_parameter("nod",Vector2(head.y,head.z))
+	var turn=Basis(Vector3.UP,head.x)*Basis(Vector3.RIGHT,head.y)*Basis(Vector3.BACK,head.z)
+	var pivot=Vector3(0.,eye_height()-NECK,0.)
+	for part in face_parts:
+		if !is_instance_valid(part): continue
+		var place=face_parts[part]
+		var own_turn=Basis.IDENTITY
+		if part in eyebrows:
+			place.y+=lift
+			own_turn=Basis(Vector3.BACK,signf(place.x)*maxf(previous_reaction,0.)*.39)
+		part.transform=Transform3D(turn*own_turn,pivot+turn*(place-pivot))
+
+func eye_height(): return 1.498 if small() else 1.64
+func phase_seed(): return fposmod(get_index()*.618+scale.x*7.,1.)
+
 var walk_step=0.
 func walk(dt, speed):
 	walk_step=dt
@@ -144,17 +224,7 @@ func walk(dt, speed):
 		var turn=clampf(delta*(1.-exp(-14.*dt)),-6.8*dt,6.8*dt)
 		heading=wrapf(heading+turn,-PI,PI)
 	rotation.y=heading
-	if !face_parts.is_empty():
-		var lead=clampf(angle_difference(heading,target)*.65,-.48,.48)
-		var next=0. if reset else lerpf(gaze,lead,1.-exp(-22.*dt))
-		if absf(next)<.0001: next=0.
-		if gaze!=next:
-			gaze=next
-			fabric.set_shader_parameter("look_yaw",gaze)
-			for part in face_parts:
-				if !is_instance_valid(part): continue
-				part.rotation.y=gaze
-				part.position=face_parts[part].rotated(Vector3.UP,gaze)
+	if !face_parts.is_empty(): attend(clampf(angle_difference(heading,target)*.65,-.48,.48),0. if reset else dt)
 	var travel=0. if reset or dt<=0 or speed<=0 else distance
 	var rate=travel/maxf(.0001,dt)
 	cadence=lerpf(cadence,rate,1.-exp(-15.*dt))
@@ -180,7 +250,7 @@ func walk(dt, speed):
 		settle=halt
 		fabric.set_shader_parameter("settle",settle)
 	height_pose(.004-sink*scale.y)
-	rotation.z=.013*stride.y
+	rotation.z=.013*stride.y+poise
 	rotation.x=-.018*motion
 
 var bending=null
@@ -342,6 +412,10 @@ static func chat(s,j,first):
 	var turn=fposmod(s.time*.19+j*.37,1.)
 	return 1. if (turn<.44 if first else turn>.5 and turn<.94) else 0.
 
+# Eyes of whoever sits on the other side of a table.
+func across(table):
+	notice=Vector3(2.*table.x-global_position.x,global_position.y+eye_height()-.04,2.*table.y-global_position.z)
+
 var want=.3
 var says=0.
 func act(s,i,guests):
@@ -391,6 +465,7 @@ func act(s,i,guests):
 		if slot==0 and age>.35 and age<2.6:
 			want=maxf(calm,.62)
 			says=1.
+			if is_inside_tree() and get_viewport().get_camera_3d(): notice=get_viewport().get_camera_3d().global_position
 	var visit=s.visits[i]
 	if visit.is_empty(): return
 	var elapsed=s.time-visit[0]
@@ -442,7 +517,9 @@ func act(s,i,guests):
 	# Two reaches, even if a reading prop is hidden or the visit lasts longer.
 	var t=fmod(age,3.8)
 	var resting=age>=11.4 or (age>=3.8 and age<7.6)
-	if s.get("parties",{}).has(visit[1]) and seated>.99 and (resting or t<.4 or t>2.7): says=chat(s,visit[1],true)
+	if s.get("parties",{}).has(visit[1]) and seated>.99 and (resting or t<.4 or t>2.7):
+		says=chat(s,visit[1],true)
+		across(guests.TABLES[visit[1]])
 	if resting: return
 	var lift=smoothstep(.6,1.48,t)*(1.-smoothstep(2.,2.94,t))
 	var drink=visit[2] in [0,1,16,17]
