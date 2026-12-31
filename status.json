@@ -737,29 +737,7 @@
     "expires_at": "2027-01-30T11:01:14Z",
     "created_at": "2026-12-31T11:01:23Z"
    }
-  },
-  {
-   "id": 52952487710,
-   "run_number": 1705,
-   "head_branch": "team/kern",
-   "head_sha": "466de6a6f30340a26814fb4db1510d33f1112a61",
-   "display_title": "Englische Texte für neue Ereignisse und Preise",
-   "created_at": "2026-12-31T11:00:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.300",
-   "combined": true,
-   "file": {
-    "id": 18324982063,
-    "size_in_bytes": 198293284,
-    "expires_at": "2027-01-30T11:01:32Z",
-    "created_at": "2026-12-31T11:01:40Z"
-   }
   }
  ],
- "at": 1798723069342
+ "at": 1798723082552
 }
