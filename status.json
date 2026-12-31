@@ -33,12 +33,42 @@
    "head_sha": "bd4298e3bcc3c626125bad8824bd65fef6a0d0f7",
    "display_title": "Lieferwagenseite ohne alte Filialdaten",
    "created_at": "2026-12-31T10:43:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.289",
+   "combined": true,
+   "file": {
+    "id": 18323696741,
+    "size_in_bytes": 198246608,
+    "expires_at": "2027-01-30T10:44:27Z",
+    "created_at": "2026-12-31T10:44:37Z"
+   }
+  },
+  {
+   "id": 52950166328,
+   "run_number": 1694,
+   "head_branch": "team/interface",
+   "head_sha": "bd4298e3bcc3c626125bad8824bd65fef6a0d0f7",
+   "display_title": "Lieferwagenseite ohne alte Filialdaten",
+   "created_at": "2026-12-31T10:43:08Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.289",
+   "combined": false,
+   "file": {
+    "id": 18323294053,
+    "size_in_bytes": 198246120,
+    "expires_at": "2027-01-30T10:44:05Z",
+    "created_at": "2026-12-31T10:44:13Z"
+   }
   },
   {
    "id": 52950161914,
@@ -675,5 +705,5 @@
    "common": true
   }
  ],
- "at": 1798713882033
+ "at": 1798713895610
 }
