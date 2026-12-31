@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52910234212,
+   "run_number": 1602,
+   "head_branch": "team/laden",
+   "head_sha": "52bc885c61eafcecab6237d20ca9b92f1a8b76f7",
+   "display_title": "Echte Spiegel im Gäste-WC, Lampen im Depot gekürzt",
+   "created_at": "2026-12-31T05:40:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52910231017,
+   "run_number": 1601,
+   "head_branch": "team/laden",
+   "head_sha": "52bc885c61eafcecab6237d20ca9b92f1a8b76f7",
+   "display_title": "Echte Spiegel im Gäste-WC, Lampen im Depot gekürzt",
+   "created_at": "2026-12-31T05:40:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52910228213,
+   "run_number": 1600,
+   "head_branch": "team/kern",
+   "head_sha": "d67e356671e3f517e2e741bb6fc4dcb55bb15bac",
+   "display_title": "Eigene Figur auch im Spiegel des Gäste-WCs",
+   "created_at": "2026-12-31T05:40:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52910223163,
+   "run_number": 1599,
+   "head_branch": "team/kern",
+   "head_sha": "d67e356671e3f517e2e741bb6fc4dcb55bb15bac",
+   "display_title": "Eigene Figur auch im Spiegel des Gäste-WCs",
+   "created_at": "2026-12-31T05:40:47Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52908803283,
    "run_number": 1598,
    "head_branch": "cafe-weiterentwicklung",
@@ -633,139 +689,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52900147938,
-   "run_number": 1581,
-   "head_branch": "team/stadt",
-   "head_sha": "3033ed90703cef4e12c0aeeacbd2d2be6fb02dbf",
-   "display_title": "Eigene Läden je Straßenseite, fallende Blätter",
-   "created_at": "2026-12-31T04:17:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.176",
-   "combined": true,
-   "file": {
-    "id": 18303226296,
-    "size_in_bytes": 185298934,
-    "expires_at": "2027-01-30T04:19:46Z",
-    "created_at": "2026-12-31T04:19:54Z"
-   }
-  },
-  {
-   "id": 52900147938,
-   "run_number": 1581,
-   "head_branch": "team/stadt",
-   "head_sha": "3033ed90703cef4e12c0aeeacbd2d2be6fb02dbf",
-   "display_title": "Eigene Läden je Straßenseite, fallende Blätter",
-   "created_at": "2026-12-31T04:17:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.176",
-   "combined": false,
-   "file": {
-    "id": 18303043599,
-    "size_in_bytes": 185297068,
-    "expires_at": "2027-01-30T04:18:42Z",
-    "created_at": "2026-12-31T04:18:50Z"
-   }
-  },
-  {
-   "id": 52900145052,
-   "run_number": 1580,
-   "head_branch": "team/stadt",
-   "head_sha": "3033ed90703cef4e12c0aeeacbd2d2be6fb02dbf",
-   "display_title": "Eigene Läden je Straßenseite, fallende Blätter",
-   "created_at": "2026-12-31T04:17:36Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.175",
-   "combined": true,
-   "file": {
-    "id": 18303675622,
-    "size_in_bytes": 185298933,
-    "expires_at": "2027-01-30T04:19:06Z",
-    "created_at": "2026-12-31T04:19:15Z"
-   }
-  },
-  {
-   "id": 52900142769,
-   "run_number": 1579,
-   "head_branch": "team/kern",
-   "head_sha": "6bd242da3fc11369caee8047d0492c5ad5b5b26b",
-   "display_title": "Zwei neue Ladennamen übersetzt",
-   "created_at": "2026-12-31T04:17:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.174",
-   "combined": true,
-   "file": {
-    "id": 18302378159,
-    "size_in_bytes": 185298997,
-    "expires_at": "2027-01-30T04:19:17Z",
-    "created_at": "2026-12-31T04:19:26Z"
-   }
-  },
-  {
-   "id": 52900142769,
-   "run_number": 1579,
-   "head_branch": "team/kern",
-   "head_sha": "6bd242da3fc11369caee8047d0492c5ad5b5b26b",
-   "display_title": "Zwei neue Ladennamen übersetzt",
-   "created_at": "2026-12-31T04:17:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.174",
-   "combined": false,
-   "file": {
-    "id": 18301624918,
-    "size_in_bytes": 185251514,
-    "expires_at": "2027-01-30T04:18:28Z",
-    "created_at": "2026-12-31T04:18:35Z"
-   }
-  },
-  {
-   "id": 52900137822,
-   "run_number": 1578,
-   "head_branch": "team/kern",
-   "head_sha": "6bd242da3fc11369caee8047d0492c5ad5b5b26b",
-   "display_title": "Zwei neue Ladennamen übersetzt",
-   "created_at": "2026-12-31T04:17:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.173",
-   "combined": true,
-   "file": {
-    "id": 18302512625,
-    "size_in_bytes": 185298997,
-    "expires_at": "2027-01-30T04:19:03Z",
-    "created_at": "2026-12-31T04:19:12Z"
-   }
   }
  ],
- "at": 1798695021225
+ "at": 1798695661172
 }
