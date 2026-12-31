@@ -33,12 +33,42 @@
    "head_sha": "833ff9b5fc228c473f94059a7f7d48499a9194cb",
    "display_title": "Jule sucht den Heimweg nicht mehr in jedem Bild",
    "created_at": "2026-12-31T05:10:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.186",
+   "combined": true,
+   "file": {
+    "id": 18305297514,
+    "size_in_bytes": 185303365,
+    "expires_at": "2027-01-30T05:11:35Z",
+    "created_at": "2026-12-31T05:11:42Z"
+   }
+  },
+  {
+   "id": 52906523968,
+   "run_number": 1591,
+   "head_branch": "team/spielsystem",
+   "head_sha": "833ff9b5fc228c473f94059a7f7d48499a9194cb",
+   "display_title": "Jule sucht den Heimweg nicht mehr in jedem Bild",
+   "created_at": "2026-12-31T05:10:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.186",
+   "combined": false,
+   "file": {
+    "id": 18305452196,
+    "size_in_bytes": 185302901,
+    "expires_at": "2027-01-30T05:11:19Z",
+    "created_at": "2026-12-31T05:11:28Z"
+   }
   },
   {
    "id": 52906517414,
@@ -61,12 +91,42 @@
    "head_sha": "ffa61b9882b8e749e4fcca9393c15d6e5a709889",
    "display_title": "Merge pull request #395 from kenjiicefn/team/npc",
    "created_at": "2026-12-31T05:10:12Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.184",
+   "combined": true,
+   "file": {
+    "id": 18305931597,
+    "size_in_bytes": 185303344,
+    "expires_at": "2027-01-30T05:11:28Z",
+    "created_at": "2026-12-31T05:11:36Z"
+   }
+  },
+  {
+   "id": 52906509919,
+   "run_number": 1589,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "ffa61b9882b8e749e4fcca9393c15d6e5a709889",
+   "display_title": "Merge pull request #395 from kenjiicefn/team/npc",
+   "created_at": "2026-12-31T05:10:12Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.184",
+   "combined": false,
+   "file": {
+    "id": 18305907261,
+    "size_in_bytes": 185302747,
+    "expires_at": "2027-01-30T05:11:09Z",
+    "created_at": "2026-12-31T05:11:18Z"
+   }
   },
   {
    "id": 52906285000,
@@ -577,73 +637,7 @@
     "expires_at": "2027-01-30T04:07:42Z",
     "created_at": "2026-12-31T04:07:50Z"
    }
-  },
-  {
-   "id": 52898759623,
-   "run_number": 1571,
-   "head_branch": "team/stadt",
-   "head_sha": "092f8e41ec3a7a76f3baa449f39f3676c7501343",
-   "display_title": "Autofahrer mit Gesicht",
-   "created_at": "2026-12-31T04:06:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.166",
-   "combined": true,
-   "file": {
-    "id": 18302496490,
-    "size_in_bytes": 185251185,
-    "expires_at": "2027-01-30T04:07:57Z",
-    "created_at": "2026-12-31T04:08:05Z"
-   }
-  },
-  {
-   "id": 52898754508,
-   "run_number": 1570,
-   "head_branch": "team/npc",
-   "head_sha": "51622e38c644290448a963afda2412c5015b70b3",
-   "display_title": "Terrasse füllt sich bei schlechtem Wetter zuletzt",
-   "created_at": "2026-12-31T04:06:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.165",
-   "combined": true,
-   "file": {
-    "id": 18302598577,
-    "size_in_bytes": 185251184,
-    "expires_at": "2027-01-30T04:08:11Z",
-    "created_at": "2026-12-31T04:08:19Z"
-   }
-  },
-  {
-   "id": 52898754508,
-   "run_number": 1570,
-   "head_branch": "team/npc",
-   "head_sha": "51622e38c644290448a963afda2412c5015b70b3",
-   "display_title": "Terrasse füllt sich bei schlechtem Wetter zuletzt",
-   "created_at": "2026-12-31T04:06:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.165",
-   "combined": false,
-   "file": {
-    "id": 18303320355,
-    "size_in_bytes": 183742768,
-    "expires_at": "2027-01-30T04:07:55Z",
-    "created_at": "2026-12-31T04:08:03Z"
-   }
   }
  ],
- "at": 1798693832235
+ "at": 1798693908563
 }
