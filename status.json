@@ -33,7 +33,7 @@
    "head_sha": "691ba75a51028b9026f1dda8558e44688bef30fc",
    "display_title": "Merge pull request #417 from kenjiicefn/team/stadt",
    "created_at": "2026-12-31T09:38:52Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -183,8 +183,8 @@
    "head_sha": "762d8d32478e39206ddb14a2691300513005d577",
    "display_title": "Merge pull request #411 from kenjiicefn/team/npc",
    "created_at": "2026-12-31T09:35:55Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -695,51 +695,7 @@
     "expires_at": "2027-01-30T09:32:28Z",
     "created_at": "2026-12-31T09:32:36Z"
    }
-  },
-  {
-   "id": 52921990557,
-   "run_number": 1631,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d0287afa825ddf38ae698825e7bf48db6d34cbdc",
-   "display_title": "Merge pull request #409 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T07:15:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.226",
-   "combined": true,
-   "file": {
-    "id": 18311903280,
-    "size_in_bytes": 185397925,
-    "expires_at": "2027-01-30T07:16:37Z",
-    "created_at": "2026-12-31T07:16:43Z"
-   }
-  },
-  {
-   "id": 52921990557,
-   "run_number": 1631,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "d0287afa825ddf38ae698825e7bf48db6d34cbdc",
-   "display_title": "Merge pull request #409 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T07:15:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.226",
-   "combined": false,
-   "file": {
-    "id": 18311644140,
-    "size_in_bytes": 185397480,
-    "expires_at": "2027-01-30T07:16:29Z",
-    "created_at": "2026-12-31T07:16:37Z"
-   }
   }
  ],
- "at": 1798709947911
+ "at": 1798710087819
 }
