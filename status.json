@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 52877742503,
+   "run_number": 1478,
+   "head_branch": "team/interface",
+   "head_sha": "486d5cd493c9b39f93d84da79104da67e7bc00ee",
+   "display_title": "Einzahl und Mehrzahl in Menüs",
+   "created_at": "2026-12-31T01:20:07Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52877737830,
    "run_number": 1477,
    "head_branch": "team/interface",
    "head_sha": "486d5cd493c9b39f93d84da79104da67e7bc00ee",
    "display_title": "Einzahl und Mehrzahl in Menüs",
    "created_at": "2026-12-31T01:20:05Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "798beb2391399d862330fc6f8990cf895043d548",
    "display_title": "Menütafel und Infotafel gut lesbar",
    "created_at": "2026-12-31T01:20:03Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +75,7 @@
    "head_sha": "798beb2391399d862330fc6f8990cf895043d548",
    "display_title": "Menütafel und Infotafel gut lesbar",
    "created_at": "2026-12-31T01:20:02Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +89,7 @@
    "head_sha": "4faed07af838b6212d1c3a40a6bdd153d462a776",
    "display_title": "Geschlossene Ladenfront statt kahler Wand",
    "created_at": "2026-12-31T01:20:00Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -721,29 +735,7 @@
     "expires_at": "2027-01-30T00:50:42Z",
     "created_at": "2026-12-31T00:50:48Z"
    }
-  },
-  {
-   "id": 52873659617,
-   "run_number": 1450,
-   "head_branch": "team/stadt",
-   "head_sha": "bf466e9dd6fd5c8441f9c5e597d7db0afc210e5c",
-   "display_title": "Abends leuchten Fenster in Hof und Seitenwänden",
-   "created_at": "2026-12-31T00:49:52Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.45",
-   "combined": true,
-   "file": {
-    "id": 18291554466,
-    "size_in_bytes": 181467952,
-    "expires_at": "2027-01-30T00:51:06Z",
-    "created_at": "2026-12-31T00:51:13Z"
-   }
   }
  ],
- "at": 1798680009327
+ "at": 1798680036486
 }
