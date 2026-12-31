@@ -47,12 +47,20 @@
    "head_sha": "5dd74995946a4e00cecedf10defbdf5f0d742378",
    "display_title": "Menüs für jedes Bildschirmformat vorbereitet",
    "created_at": "2026-12-31T07:11:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.221",
+   "combined": true,
+   "file": {
+    "id": 18311393256,
+    "size_in_bytes": 185396898,
+    "expires_at": "2027-01-30T07:12:39Z",
+    "created_at": "2026-12-31T07:12:48Z"
+   }
   },
   {
    "id": 52919707336,
@@ -703,51 +711,7 @@
     "expires_at": "2027-01-30T06:23:14Z",
     "created_at": "2026-12-31T06:23:22Z"
    }
-  },
-  {
-   "id": 52910617737,
-   "run_number": 1604,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7b6f058bd2b02e44db50b1b42662a1e567b7f990",
-   "display_title": "Merge pull request #400 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T05:44:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.199",
-   "combined": true,
-   "file": {
-    "id": 18307990413,
-    "size_in_bytes": 185310447,
-    "expires_at": "2027-01-30T05:45:59Z",
-    "created_at": "2026-12-31T05:46:08Z"
-   }
-  },
-  {
-   "id": 52910617737,
-   "run_number": 1604,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7b6f058bd2b02e44db50b1b42662a1e567b7f990",
-   "display_title": "Merge pull request #400 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T05:44:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.199",
-   "combined": false,
-   "file": {
-    "id": 18306399197,
-    "size_in_bytes": 185310002,
-    "expires_at": "2027-01-30T05:45:03Z",
-    "created_at": "2026-12-31T05:45:09Z"
-   }
   }
  ],
- "at": 1798701115113
+ "at": 1798701183196
 }
