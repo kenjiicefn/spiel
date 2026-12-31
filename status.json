@@ -77,12 +77,20 @@
    "head_sha": "82206235ef757ca0058755a37f90e9ebf8260c13",
    "display_title": "Filialen, Franchise, Konkurrenz, Ausrichtung, Talente und Gästegruppen",
    "created_at": "2026-12-31T10:45:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.291",
+   "combined": true,
+   "file": {
+    "id": 18322269974,
+    "size_in_bytes": 198269690,
+    "expires_at": "2027-01-30T10:46:39Z",
+    "created_at": "2026-12-31T10:46:48Z"
+   }
   },
   {
    "id": 52950410841,
@@ -735,5 +743,5 @@
    }
   }
  ],
- "at": 1798714014460
+ "at": 1798714028625
 }
