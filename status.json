@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52908803283,
+   "run_number": 1598,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3adcc61418cc3168790607f108ef756e3173bba0",
+   "display_title": "Merge pull request #398 from kenjiicefn/team/kern",
+   "created_at": "2026-12-31T05:28:56Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52908621878,
    "run_number": 1597,
    "head_branch": "team/kern",
    "head_sha": "e9a2af0ed6dc99aca22ffc5f7c38e695c1d07b48",
    "display_title": "Koop schickt nur noch Änderungen",
    "created_at": "2026-12-31T05:27:21Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.192",
+   "combined": true,
+   "file": {
+    "id": 18305374904,
+    "size_in_bytes": 185305807,
+    "expires_at": "2027-01-30T05:28:38Z",
+    "created_at": "2026-12-31T05:28:47Z"
+   }
+  },
+  {
+   "id": 52908621878,
+   "run_number": 1597,
+   "head_branch": "team/kern",
+   "head_sha": "e9a2af0ed6dc99aca22ffc5f7c38e695c1d07b48",
+   "display_title": "Koop schickt nur noch Änderungen",
+   "created_at": "2026-12-31T05:27:21Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.192",
+   "combined": false,
+   "file": {
+    "id": 18307330130,
+    "size_in_bytes": 185305362,
+    "expires_at": "2027-01-30T05:28:20Z",
+    "created_at": "2026-12-31T05:28:29Z"
+   }
   },
   {
    "id": 52908617106,
@@ -47,12 +91,20 @@
    "head_sha": "e9a2af0ed6dc99aca22ffc5f7c38e695c1d07b48",
    "display_title": "Koop schickt nur noch Änderungen",
    "created_at": "2026-12-31T05:27:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.191",
+   "combined": true,
+   "file": {
+    "id": 18306382571,
+    "size_in_bytes": 185305803,
+    "expires_at": "2027-01-30T05:28:36Z",
+    "created_at": "2026-12-31T05:28:45Z"
+   }
   },
   {
    "id": 52907843757,
@@ -685,5 +737,5 @@
    }
   }
  ],
- "at": 1798694866061
+ "at": 1798694942018
 }
