@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52969634783,
+   "run_number": 1720,
+   "head_branch": "team/interface",
+   "head_sha": "2811b9a985f2aa3b60d20ebc8557efdb19e6373e",
+   "display_title": "Im Koop zeigen und zurufen, Menüs mit dem Gamepad",
+   "created_at": "2026-12-31T13:04:01Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52969629115,
+   "run_number": 1719,
+   "head_branch": "team/interface",
+   "head_sha": "2811b9a985f2aa3b60d20ebc8557efdb19e6373e",
+   "display_title": "Im Koop zeigen und zurufen, Menüs mit dem Gamepad",
+   "created_at": "2026-12-31T13:03:59Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52969619813,
+   "run_number": 1718,
+   "head_branch": "team/kern",
+   "head_sha": "6bb3255c558bcbbd45eb30875d1d8bd141add8b2",
+   "display_title": "Bekannte Cafés bekommen öfter Doppelbestellungen",
+   "created_at": "2026-12-31T13:03:55Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52969612720,
+   "run_number": 1717,
+   "head_branch": "team/kern",
+   "head_sha": "6bb3255c558bcbbd45eb30875d1d8bd141add8b2",
+   "display_title": "Bekannte Cafés bekommen öfter Doppelbestellungen",
+   "created_at": "2026-12-31T13:03:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52952915908,
    "run_number": 1716,
    "head_branch": "cafe-weiterentwicklung",
@@ -721,5 +777,5 @@
    }
   }
  ],
- "at": 1798715154506
+ "at": 1798722245905
 }
