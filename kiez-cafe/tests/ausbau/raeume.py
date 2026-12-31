@@ -73,7 +73,9 @@ def lampe(x,y,z):
     ball(x,y-.17,z,.09,.1,.09,"ffdf99/lamp",18,11); lathe(x,y+.76,z,[(0,0),(.06,0),(.08,.03),(.08,.04)],"cb9351/metal",20)
 def galerie():
     box(3,-.2,.5,18,.28,11,"242e31/plain",0); boards(-5.85,.3,60,-.019,.5,.295,.04,11,["916249","986a4e","885e45"])
-    box(3,3.8,.5,18,.24,11,PL,0)
+    # Warm plaster between timber joists, seen from the street through the glass.
+    box(3,3.8,.5,18,.24,11,"d9bf94/plain",0)
+    for i in range(9): box(-5+2*i,3.6,.52,.13,.17,10.7,OAK,.012)
     for x,w in((-2.7,6.6),(7.3,9.4)): box(x,1.9,-5,w,3.8,.2,GR,0); box(x,1.095,-4.823,w,.048,.12,"cb9351/metal",.012); box(x,.06,-4.8,w,.12,.05,"4c2f1e/wood",.014); box(x,3.6,-4.87,w,.1,.07,"203c35/plain",.02)
     box(-6,1.9,.5,.2,3.8,11,BEI,0)
     for y,z,h,d in((1.9,-4.325,3.8,1.35),(1.9,1.955,3.8,8.09),(3.25,-2.87,1.1,1.56)): box(12,y,z,.2,h,d,BEI,0)
@@ -107,6 +109,16 @@ def galerie():
             for s in(-1,1): lathe(x,2.08+.42*s-.05,z,[(0,0),(.1,0),(.107,.01),(.107,.09),(.1,.1),(0,.1)],GO,24)
             lathe(x,1.7,z,[(.09,0),(.0965,.02),(.0965,.74),(.09,.76)],"ffcc81/lamp",24)
             for k in range(8): a=k*PI/4; tube([(x+.099*m.cos(a),1.7,z+.099*m.sin(a)),(x+.099*m.cos(a),2.46,z+.099*m.sin(a))],.004,GO,5)
+    # End walls: panelling below, green above it, prints between the wall lamps.
+    for x,f in((-5.9,1),(11.9,-1)):
+        lo=-4.8 if f>0 else -2.0; mid=(lo+5.8)/2; deep=5.8-lo
+        box(x+.012*f,1.8,mid,.024,3.5,deep,"284941/plain",0)
+        if f<0: box(x-.03,1.08,mid,.06,.05,deep,"cb9351/metal",.01); box(x-.03,3.52,mid,.06,.05,deep,"cb9351/metal",.01)
+        box(x+.03*f,.07,mid,.05,.14,deep,"4c2f1e/wood",.01)
+        n=int(deep/.2)
+        for j in range(n): box(x+.03*f,.6,lo+(j+.5)*deep/n,.06,.9,.154,shade("714835",R.uniform(.92,1.07))+"/wood",.012)
+        for q,z in enumerate((-2.9,.2,2.6) if f>0 else (.2,2.6)):
+            with at(x+.03*f,2.29,z,PI/2*f): poster((q+1 if f>0 else 3*q)%4)
     for x in(-2.84,3): teppich(x,-2.24,"843d32" if x<0 else "204d4a")
 def vorhang(x):
     n=48; vs=[]
