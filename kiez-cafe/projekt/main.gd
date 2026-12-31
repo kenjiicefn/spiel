@@ -1069,7 +1069,7 @@ func _process(dt):
 			hint.text=["40 Bohnen kaufen   ·   20 €","35 Milch kaufen   ·   32 €"][target-26]
 		elif target == 25:
 			hint.show()
-			hint.text = "Freischalttafel   ·   %d Punkte" % Progress.points(state)
+			hint.text = "Freischalttafel   ·   Punkte: %d" % Progress.points(state)
 		elif target >= 14:
 			hint.show()
 			hint.text = "Tisch %d abräumen   ·   +%d €" % [target - 13, guests.tip(state)]
