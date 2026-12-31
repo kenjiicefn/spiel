@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52867735305,
+   "run_number": 1442,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d0d179a044d787242d8a8c0869aee70f7dcde78c",
+   "display_title": "Merge pull request #346 from kenjiicefn/team/npc",
+   "created_at": "2026-12-31T00:07:45Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52867433076,
    "run_number": 1441,
    "head_branch": "team/kern",
@@ -77,12 +91,20 @@
    "head_sha": "ae9069fc409e3d332047fa71c7a063cf9ff5234b",
    "display_title": "Runde Iris, saubere Haarkante und Ohren bei allen Figuren",
    "created_at": "2026-12-31T00:05:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.35",
+   "combined": true,
+   "file": {
+    "id": 18288547781,
+    "size_in_bytes": 181334062,
+    "expires_at": "2027-01-30T00:07:33Z",
+    "created_at": "2026-12-31T00:07:43Z"
+   }
   },
   {
    "id": 52867422758,
@@ -735,5 +757,5 @@
    }
   }
  ],
- "at": 1798675667092
+ "at": 1798675678932
 }
