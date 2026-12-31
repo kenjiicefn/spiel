@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52881527245,
+   "run_number": 1496,
+   "head_branch": "team/ausbau",
+   "head_sha": "ae13b16d1bf823725d1cc9ad442a9a107afa4b4b",
+   "display_title": "Lager und Büro: Schilder, Sicherheitsecke, Garderobe",
+   "created_at": "2026-12-31T01:49:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52881521996,
+   "run_number": 1495,
+   "head_branch": "team/ausbau",
+   "head_sha": "ae13b16d1bf823725d1cc9ad442a9a107afa4b4b",
+   "display_title": "Lager und Büro: Schilder, Sicherheitsecke, Garderobe",
+   "created_at": "2026-12-31T01:49:14Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52880856983,
    "run_number": 1494,
    "head_branch": "cafe-weiterentwicklung",
@@ -733,29 +761,7 @@
     "expires_at": "2027-01-30T01:21:03Z",
     "created_at": "2026-12-31T01:21:13Z"
    }
-  },
-  {
-   "id": 52877710881,
-   "run_number": 1471,
-   "head_branch": "team/kern",
-   "head_sha": "9bb9218651f115fee66d5c09f7e4ccf49ac53b3c",
-   "display_title": "Einzahl und Mehrzahl in Hinweisen, englische Texte",
-   "created_at": "2026-12-31T01:19:54Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.66",
-   "combined": true,
-   "file": {
-    "id": 18294131528,
-    "size_in_bytes": 181562948,
-    "expires_at": "2027-01-30T01:21:03Z",
-    "created_at": "2026-12-31T01:21:09Z"
-   }
   }
  ],
- "at": 1798681560928
+ "at": 1798681767315
 }
