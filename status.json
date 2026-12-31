@@ -33,12 +33,42 @@
    "head_sha": "b29bcf7abb12e1985925cf899ef309cec5fdfd61",
    "display_title": "Bilder an der Fensterwand der Kaufhäuser",
    "created_at": "2026-12-31T06:22:02Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.209",
+   "combined": true,
+   "file": {
+    "id": 18309408059,
+    "size_in_bytes": 185396983,
+    "expires_at": "2027-01-30T06:23:03Z",
+    "created_at": "2026-12-31T06:23:08Z"
+   }
+  },
+  {
+   "id": 52915227263,
+   "run_number": 1614,
+   "head_branch": "team/stadt",
+   "head_sha": "b29bcf7abb12e1985925cf899ef309cec5fdfd61",
+   "display_title": "Bilder an der Fensterwand der Kaufhäuser",
+   "created_at": "2026-12-31T06:22:02Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.209",
+   "combined": false,
+   "file": {
+    "id": 18307954692,
+    "size_in_bytes": 185362606,
+    "expires_at": "2027-01-30T06:22:56Z",
+    "created_at": "2026-12-31T06:23:04Z"
+   }
   },
   {
    "id": 52915221232,
@@ -103,12 +133,20 @@
    "head_sha": "222ac99f2032cf4e94c726a8b317f13850587a36",
    "display_title": "Kellertreppe richtig beleuchtet, Wand im Team-WC gestaltet",
    "created_at": "2026-12-31T06:21:52Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.204",
+   "combined": true,
+   "file": {
+    "id": 18309017594,
+    "size_in_bytes": 185396983,
+    "expires_at": "2027-01-30T06:23:07Z",
+    "created_at": "2026-12-31T06:23:15Z"
+   }
   },
   {
    "id": 52915204674,
@@ -117,12 +155,42 @@
    "head_sha": "1a3f13f22af223b618fa26eba8e672b9668781db",
    "display_title": "Licht nach Stockwerken, Spiegel im Team-WC",
    "created_at": "2026-12-31T06:21:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.203",
+   "combined": true,
+   "file": {
+    "id": 18308664424,
+    "size_in_bytes": 185396971,
+    "expires_at": "2027-01-30T06:23:05Z",
+    "created_at": "2026-12-31T06:23:14Z"
+   }
+  },
+  {
+   "id": 52915204674,
+   "run_number": 1608,
+   "head_branch": "team/laden",
+   "head_sha": "1a3f13f22af223b618fa26eba8e672b9668781db",
+   "display_title": "Licht nach Stockwerken, Spiegel im Team-WC",
+   "created_at": "2026-12-31T06:21:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.203",
+   "combined": false,
+   "file": {
+    "id": 18309860034,
+    "size_in_bytes": 185313686,
+    "expires_at": "2027-01-30T06:22:49Z",
+    "created_at": "2026-12-31T06:22:58Z"
+   }
   },
   {
    "id": 52915200581,
@@ -131,12 +199,20 @@
    "head_sha": "1a3f13f22af223b618fa26eba8e672b9668781db",
    "display_title": "Licht nach Stockwerken, Spiegel im Team-WC",
    "created_at": "2026-12-31T06:21:49Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.202",
+   "combined": true,
+   "file": {
+    "id": 18308922359,
+    "size_in_bytes": 185343989,
+    "expires_at": "2027-01-30T06:22:59Z",
+    "created_at": "2026-12-31T06:23:06Z"
+   }
   },
   {
    "id": 52915198261,
@@ -145,12 +221,42 @@
    "head_sha": "bc19fd929d29e7cd16e0002118bf4ee125320671",
    "display_title": "Lampen gehen beim Umdrehen nicht mehr aus",
    "created_at": "2026-12-31T06:21:48Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.201",
+   "combined": true,
+   "file": {
+    "id": 18309800167,
+    "size_in_bytes": 185396983,
+    "expires_at": "2027-01-30T06:23:06Z",
+    "created_at": "2026-12-31T06:23:15Z"
+   }
+  },
+  {
+   "id": 52915198261,
+   "run_number": 1606,
+   "head_branch": "team/kern",
+   "head_sha": "bc19fd929d29e7cd16e0002118bf4ee125320671",
+   "display_title": "Lampen gehen beim Umdrehen nicht mehr aus",
+   "created_at": "2026-12-31T06:21:48Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.201",
+   "combined": false,
+   "file": {
+    "id": 18309391504,
+    "size_in_bytes": 185310457,
+    "expires_at": "2027-01-30T06:22:36Z",
+    "created_at": "2026-12-31T06:22:42Z"
+   }
   },
   {
    "id": 52915193302,
@@ -731,5 +837,5 @@
    }
   }
  ],
- "at": 1798698147743
+ "at": 1798698201044
 }
