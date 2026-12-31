@@ -117,12 +117,42 @@
    "head_sha": "dd0c4a8339b955f4db2670a73c455c3e445f1eac",
    "display_title": "Knopfleiste und Koteletten sauber",
    "created_at": "2026-12-31T01:01:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.54",
+   "combined": true,
+   "file": {
+    "id": 18293305013,
+    "size_in_bytes": 181468160,
+    "expires_at": "2027-01-30T01:02:37Z",
+    "created_at": "2026-12-31T01:02:44Z"
+   }
+  },
+  {
+   "id": 52875223955,
+   "run_number": 1459,
+   "head_branch": "team/kern",
+   "head_sha": "dd0c4a8339b955f4db2670a73c455c3e445f1eac",
+   "display_title": "Knopfleiste und Koteletten sauber",
+   "created_at": "2026-12-31T01:01:30Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.54",
+   "combined": false,
+   "file": {
+    "id": 18292612674,
+    "size_in_bytes": 181467552,
+    "expires_at": "2027-01-30T01:02:18Z",
+    "created_at": "2026-12-31T01:02:25Z"
+   }
   },
   {
    "id": 52875218249,
@@ -159,12 +189,20 @@
    "head_sha": "ff76165fd7ebd94859533ce2834935a951a6d28e",
    "display_title": "Glatte Pullover, freie Brauen und natürlichere Haut",
    "created_at": "2026-12-31T01:01:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.51",
+   "combined": true,
+   "file": {
+    "id": 18293335015,
+    "size_in_bytes": 181468070,
+    "expires_at": "2027-01-30T01:02:37Z",
+    "created_at": "2026-12-31T01:02:44Z"
+   }
   },
   {
    "id": 52873954813,
@@ -677,73 +715,7 @@
     "expires_at": "2027-01-30T00:07:04Z",
     "created_at": "2026-12-31T00:07:12Z"
    }
-  },
-  {
-   "id": 52867428691,
-   "run_number": 1440,
-   "head_branch": "team/kern",
-   "head_sha": "ae9069fc409e3d332047fa71c7a063cf9ff5234b",
-   "display_title": "Runde Iris, saubere Haarkante und Ohren bei allen Figuren",
-   "created_at": "2026-12-31T00:05:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.35",
-   "combined": true,
-   "file": {
-    "id": 18288547781,
-    "size_in_bytes": 181334062,
-    "expires_at": "2027-01-30T00:07:33Z",
-    "created_at": "2026-12-31T00:07:43Z"
-   }
-  },
-  {
-   "id": 52867422758,
-   "run_number": 1439,
-   "head_branch": "team/npc",
-   "head_sha": "2cbb4a58ea810afb8cc79d31e516ad623f556d14",
-   "display_title": "Neue Frisuren, Brauen und glattere Kleidung für alle Figuren",
-   "created_at": "2026-12-31T00:05:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.34",
-   "combined": true,
-   "file": {
-    "id": 18289531022,
-    "size_in_bytes": 181334060,
-    "expires_at": "2027-01-30T00:06:55Z",
-    "created_at": "2026-12-31T00:07:02Z"
-   }
-  },
-  {
-   "id": 52867422758,
-   "run_number": 1439,
-   "head_branch": "team/npc",
-   "head_sha": "2cbb4a58ea810afb8cc79d31e516ad623f556d14",
-   "display_title": "Neue Frisuren, Brauen und glattere Kleidung für alle Figuren",
-   "created_at": "2026-12-31T00:05:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.34",
-   "combined": false,
-   "file": {
-    "id": 18289311290,
-    "size_in_bytes": 181333289,
-    "expires_at": "2027-01-30T00:06:37Z",
-    "created_at": "2026-12-31T00:06:46Z"
-   }
   }
  ],
- "at": 1798678925192
+ "at": 1798678980097
 }
