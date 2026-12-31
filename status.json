@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52873954813,
+   "run_number": 1455,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "bc37b48a5bb4381b620c937973261b8175e2c158",
+   "display_title": "Merge pull request #351 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-31T00:52:00Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52873885422,
    "run_number": 1454,
    "head_branch": "cafe-weiterentwicklung",
@@ -653,51 +667,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52864561552,
-   "run_number": 1434,
-   "head_branch": "team/stadt",
-   "head_sha": "bbc4aec193090aa391d64f365c2e7fa3548841f1",
-   "display_title": "Bäume mit Rinde und Wurzeln, nichts steht mehr ineinander",
-   "created_at": "2026-12-30T23:45:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.29",
-   "combined": true,
-   "file": {
-    "id": 18287649229,
-    "size_in_bytes": 180477278,
-    "expires_at": "2027-01-29T23:46:32Z",
-    "created_at": "2026-12-30T23:46:41Z"
-   }
-  },
-  {
-   "id": 52864561552,
-   "run_number": 1434,
-   "head_branch": "team/stadt",
-   "head_sha": "bbc4aec193090aa391d64f365c2e7fa3548841f1",
-   "display_title": "Bäume mit Rinde und Wurzeln, nichts steht mehr ineinander",
-   "created_at": "2026-12-30T23:45:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.29",
-   "combined": false,
-   "file": {
-    "id": 18286838804,
-    "size_in_bytes": 180477400,
-    "expires_at": "2027-01-29T23:46:17Z",
-    "created_at": "2026-12-30T23:46:24Z"
-   }
   }
  ],
- "at": 1798678318109
+ "at": 1798678332014
 }
