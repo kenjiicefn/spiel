@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 52974985452,
+   "run_number": 1743,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "c26dd1238cf684cf5b9c7c89ccb7d5b2c553e9c9",
+   "display_title": "Merge pull request #445 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-31T13:41:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52974944864,
    "run_number": 1742,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "8d666d6d8fb2b7dd3571526e68bba9f44277b2b5",
    "display_title": "Merge pull request #444 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T13:40:59Z",
-   "status": "pending",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -623,73 +637,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52969650150,
-   "run_number": 1722,
-   "head_branch": "team/spielsystem",
-   "head_sha": "b3145d5a0c88bcc9a9063c92aa27434e125d01c2",
-   "display_title": "Tests für Gästezahl und Verkauf angepasst",
-   "created_at": "2026-12-31T13:04:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.317",
-   "combined": true,
-   "file": {
-    "id": 18330324430,
-    "size_in_bytes": 198336309,
-    "expires_at": "2027-01-30T13:05:37Z",
-    "created_at": "2026-12-31T13:05:47Z"
-   }
-  },
-  {
-   "id": 52969650150,
-   "run_number": 1722,
-   "head_branch": "team/spielsystem",
-   "head_sha": "b3145d5a0c88bcc9a9063c92aa27434e125d01c2",
-   "display_title": "Tests für Gästezahl und Verkauf angepasst",
-   "created_at": "2026-12-31T13:04:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.317",
-   "combined": false,
-   "file": {
-    "id": 18332395952,
-    "size_in_bytes": 198292963,
-    "expires_at": "2027-01-30T13:05:12Z",
-    "created_at": "2026-12-31T13:05:23Z"
-   }
-  },
-  {
-   "id": 52969643687,
-   "run_number": 1721,
-   "head_branch": "team/spielsystem",
-   "head_sha": "b3145d5a0c88bcc9a9063c92aa27434e125d01c2",
-   "display_title": "Tests für Gästezahl und Verkauf angepasst",
-   "created_at": "2026-12-31T13:04:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.316",
-   "combined": true,
-   "file": {
-    "id": 18331279846,
-    "size_in_bytes": 198336259,
-    "expires_at": "2027-01-30T13:08:07Z",
-    "created_at": "2026-12-31T13:08:17Z"
-   }
   }
  ],
- "at": 1798724469639
+ "at": 1798724489173
 }
