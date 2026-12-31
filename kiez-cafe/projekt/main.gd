@@ -1604,6 +1604,8 @@ func role_for_order(i):
 	if i>=1300 and i<1560: return 4
 	# Direction of the café, then the talents of the team.
 	if i>=1600 and i<1640: return 2 if i>=1620 else 4
+	# Answers to the regulars may cost money.
+	if i>=1640 and i<1664: return 1
 	# New machines and the roaster are investments, settings belong to the menu.
 	if i>=1200 and i<1270: return 1 if i>=1262 else 4
 	if i>=110 and i<158: return 8
