@@ -174,11 +174,11 @@ def leafs(x,y,z,n,spread,size,tone,rise=1.):
         a=i*2.4+R.uniform(-.2,.2); q=spread*R.uniform(.35,1); h=size*R.uniform(1.6,3.2)*rise
         tip=(x+q*m.cos(a),y+h,z+q*m.sin(a)); tube([(x,y,z),((x+tip[0])/2,y+h*.7,(z+tip[2])/2),tip],.004,"486a34/enamel",3,caps=False)
         blade(tip,a,R.uniform(.2,.9),size*2.,size*.8,tone[i%len(tone)]+"/enamel")
-def blade(p,yaw,droop,l,w,c):
+def blade(p,yaw,droop,l,w,c,lying=False):
     """Folded leaf with six edge points, starts at p."""
     d=Vector((m.cos(yaw)*m.cos(droop),-m.sin(droop),m.sin(yaw)*m.cos(droop))); s=Vector((-m.sin(yaw),0,m.cos(yaw))); up=s.cross(d)*(-1 if s.cross(d).y<0 else 1); P=Vector(p)
     pt=lambda t,u:tuple(P+d*l*t+s*w*u+up*abs(u)*w*.5-Vector((0,1,0))*t*t*l*.12)
-    add([pt(0,0),pt(.3,.42),pt(.68,.36),pt(1,0),pt(.68,-.36),pt(.3,-.42)],[(0,1,2,3),(0,3,4,5)],c)
+    add([pt(0,0),pt(.3,.42),pt(.68,.36),pt(1,0),pt(.68,-.36),pt(.3,-.42)],[(3,2,1,0),(5,4,3,0)] if lying else [(0,1,2,3),(0,3,4,5)],c)
 def pot(r,h,c="a65332/stone"): lathe(0,0,0,[(0,0),(r*.68,0),(r*.9,h*.8),(r*1.06,h*.8),(r*1.08,h),(r*.94,h),(r*.9,h*.9),(0,h*.9)],c,20); lathe(0,h*.89,0,[(r*.92,0),(0,.012)],SOIL,14)
 def topfpflanze():
     pot(.21,.42)
@@ -294,6 +294,30 @@ def baum(k,far=False):
         g=max(0,min(4,int(h*2.6+r*1.35+R.uniform(-.9,.9))))
         blade(p,m.atan2(o.z,o.x)+R.uniform(-.6,.6),R.uniform(-.15,1.05),R.uniform(.15,.24)*big,R.uniform(.12,.17)*big,greens[g]+"/leaf")
 def lerp1(a,b,t): return a+(b-a)*t
+def herbstlaub(k):
+    """Fallen lime leaves around a tree, thicker towards the grating. Cloth, so that they lie still."""
+    R.seed(60+k)
+    for i in range(150):
+        a=R.uniform(0,m.tau); r=.22+1.6*R.random()**.8; x,z=r*m.cos(a),r*m.sin(a)*.52
+        blade((x,R.uniform(.004,.03),z),R.uniform(0,m.tau),R.uniform(-.1,.16),R.uniform(.1,.15),R.uniform(.08,.115),R.choice(["c98a2b","b8651f","d9a93c","96481f","7d5a2a","c4762a"])+"/cloth",True)
+def bluetenblatt(k):
+    """Fallen petals under a tree in blossom."""
+    R.seed(70+k)
+    for i in range(230):
+        a=R.uniform(0,m.tau); r=.2+1.7*R.random()**.75; x,z=r*m.cos(a),r*m.sin(a)*.5
+        blade((x,R.uniform(.004,.014)+(.036 if max(abs(x),abs(z))<.52 else 0),z),R.uniform(0,m.tau),R.uniform(-.1,.12),R.uniform(.04,.06),R.uniform(.035,.05),R.choice(["f3b9bd","f8d3cf","eaa1aa"])+"/cloth",True)
+def schneehaufen(k):
+    """Snow shovelled to the kerb: a low, lumpy ridge."""
+    R.seed(80+k); n,rows=40,10; vs=[]; fs=[]; long=[1.5,1.05][k]
+    for j in range(rows+1):
+        v=j/rows*2-1
+        for i in range(n+1):
+            u=i/n*2-1; edge=max(0,1-u**4)*max(0,1-abs(v)**2.3)
+            lump=.62+.2*m.sin(u*7+k*2+v*2.1)+.13*m.sin(u*17-v*5+k)+.09*m.sin(v*9+u*23)
+            vs.append((u*long/2,-.02+.21*edge**.7*lump,v*(.27+.05*m.sin(u*9+k))))
+    for j in range(rows):
+        for i in range(n): a=j*(n+1)+i; fs.append((a,a+n+1,a+n+2,a+1))
+    add(vs,fs,"e6edf2/plaster")
 
 # ---------------------------------------------------------------- houses
 W2=5.99
@@ -554,6 +578,7 @@ jobs={"Fahrbahn":fahrbahn,"Gehweg0":lambda:gehweg(0),"Gehweg1":lambda:gehweg(1),
  "Laterne":laterne,"Ampel":ampel,"Muelleimer":muelleimer,"Kinoplakat":plakat,"Mast":mast,"Lichterkette":lichterkette,"Fahrrad":fahrrad,
  "Topfpflanze":topfpflanze,"Pflanzkasten":pflanzkasten,"Abholregal0":lambda:abholregal("WESTEND / BOHNEN",False),"Abholregal1":lambda:abholregal("OSTTOR / MILCH",True),
  "Sonnenschirm":sonnenschirm,"Girlande942":lambda:girlande(9.42),"Girlande1186":lambda:girlande(11.86),"Girlande586":lambda:girlande(5.86),"Girlande392":lambda:girlande(3.92),
+ "Herbstlaub0":lambda:herbstlaub(0),"Herbstlaub1":lambda:herbstlaub(1),"Bluetenblatt0":lambda:bluetenblatt(0),"Bluetenblatt1":lambda:bluetenblatt(1),"Schneehaufen0":lambda:schneehaufen(0),"Schneehaufen1":lambda:schneehaufen(1),
  "Baum0":lambda:baum(0),"Baum1":lambda:baum(1),"Baum2":lambda:baum(2),"Baum0_fern":lambda:baum(0,True),"Baum1_fern":lambda:baum(1,True),"Baum2_fern":lambda:baum(2,True),
  **{"Stock%d%s"%(n,k[0]):(lambda n=n,k=k:stock(n,k)) for n in(3,4,5) for k in("brick","plaster")},
  "Erdgeschoss":erdgeschoss,"Ladenfront":ladenfront,"Eingang0":lambda:eingang(0),"Eingang1":lambda:eingang(1),"Eingang0offen":lambda:eingang(0,True),"Eingang1offen":lambda:eingang(1,True),"Ladenfrontoffen":lambda:ladenfront(True),"Tuerfluegel0":lambda:tuerfluegel(-1),"Tuerfluegel1":lambda:tuerfluegel(1),"Windfang":windfang,"Markise":markise,"Dach":dach,"Fallrohr":fallrohr,"Kinolichter":kinolichter,"Balkon":balkon,"Balkonpflanze":balkonpflanze,

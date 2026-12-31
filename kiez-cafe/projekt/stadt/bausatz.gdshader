@@ -6,11 +6,17 @@ render_mode cull_disabled;
 // Magenta takes the tint of the instance, half magenta a darker shade of it.
 global uniform float wet;
 uniform float glow=.95;
+// Set by witterung.gd: spring lets trees blossom, autumn colours the crowns, snow bares and covers them.
+uniform float spring=0.;
+uniform float autumn=0.;
+uniform float snow=0.;
 uniform sampler2D oak:filter_linear_mipmap_anisotropic,repeat_enable;
 uniform sampler2D surface:filter_linear_mipmap_anisotropic,repeat_enable;
 varying vec3 p;
 varying vec3 norm;
 varying flat vec3 tint;
+varying flat float crown;
+varying flat float blossom;
 float hash(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 float hollow(vec2 q){
  vec2 i=floor(q),f=fract(q);
@@ -19,11 +25,14 @@ float hollow(vec2 q){
 }
 void vertex(){
  tint=INSTANCE_CUSTOM.rgb;
+ crown=step(INSTANCE_CUSTOM.a,.75);
+ blossom=step(.42,fract(floor(MODEL_MATRIX[3].x+.5)*.37+floor(MODEL_MATRIX[3].z+.5)*.23));
  if(abs(COLOR.a-.5)<.04){
   // Crown shading follows the whole tree, single leaves only flutter.
   NORMAL=normalize(NORMAL*.35+normalize(VERTEX-vec3(0.,3.2,0.)));
   vec3 at=MODEL_MATRIX[3].xyz;
   VERTEX+=vec3(.022,.012,.018)*sin(TIME*1.7+at.x+VERTEX.yzx*2.6)*smoothstep(1.5,4.,VERTEX.y);
+  if(crown>.5&&snow>0.)VERTEX=vec3(0.,1.,0.);
  }
  p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  norm=normalize(MODEL_NORMAL_MATRIX*NORMAL);
@@ -67,6 +76,19 @@ void fragment(){
   rough=.76+.2*tex.g;
  }else if(kind==5){
   rough=1.;spec=.06;ao=1.;
+  if(crown>.5&&spring>0.){
+   // Every other tree is in blossom, thickest at the tips.
+   float bloom=smoothstep(.27,.33,hollow(p.xz*2.3+p.y*3.1))*blossom;
+   vec3 petal=mix(vec3(.98,.6,.6),vec3(1.1,.88,.82),hollow(p.xz*9.+p.y*7.));
+   c=mix(c,petal*(.72+.4*smoothstep(2.2,5.2,p.y)),spring*bloom);
+  }
+  if(crown>.5&&autumn>0.){
+   // Limes turn from the outside in, every tree at its own pace.
+   float turn=hollow(p.xz*1.7+p.y*1.3)*.7+hollow(floor(p.xz*.18)*7.3)*.5;
+   float light=dot(c,vec3(.3,.6,.1))*2.6;
+   vec3 gold=mix(vec3(.56,.2,.04),vec3(.86,.55,.1),smoothstep(.3,.85,turn));
+   c=mix(c,gold*light,autumn*smoothstep(.08,.3,turn));
+  }
   c*=.62+.5*smoothstep(2.2,5.2,p.y);
  }else if(kind==6){
   light=glow;rough=.4;
@@ -99,6 +121,23 @@ void fragment(){
   spec=mix(spec,.85,pool);
   vec2 tilt=pool*ring*.2*normalize(away+.0001);
   NORMAL=normalize(mix(NORMAL,(VIEW_MATRIX*vec4(tilt.x,1.,tilt.y,0.)).xyz,pool));
+ }
+ if(snow>0.&&kind!=5&&kind!=6){
+  // Open sky only: between the shop fronts, over the side road and on the roofs.
+  bool open=(p.z>6.7&&p.z<21.6)||(p.x>13.&&p.x<33.4&&p.z>-19.&&p.z<=6.7)||(p.x>17.&&p.x<31.&&p.z>=21.6&&p.z<36.8)||p.y>12.;
+  // Seen from below it is the underside, whatever way the mesh was wound.
+  float up=smoothstep(.45,.8,p.y>12.?norm.y:abs(norm.y))*(p.y>12.||p.y<CAMERA_POSITION_WORLD.y?1.:0.);
+  float lay=hollow(p.xz*.9)*.6+hollow(p.zx*3.3+5.)*.4;
+  // Tyres keep two tracks per lane clear, shoes thin the pavement out.
+  bool road=abs(p.z-14.)<4.1;
+  float lane=abs(abs(abs(p.z-14.)-2.05)-.8);
+  float need=p.y>.25?.12:(road?.93+.5*(1.-smoothstep(.2,.5,lane)):.66);
+  float cover=open?up*smoothstep(need-.1,need+.1,lay+snow*.5):0.;
+  c=mix(c,vec3(.62,.67,.74)*(1.+.12*tex.g),cover*.94);
+  rough=mix(rough,.78,cover);
+  shine*=1.-cover;
+  spec=mix(spec,.35,cover);
+  ao=mix(ao,.9,cover);
  }
  // Only walls darken towards the ground, indoor floors stay evenly lit.
  if(!street&&n.y>.65)ao=1.;

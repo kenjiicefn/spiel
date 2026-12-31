@@ -4,6 +4,7 @@ var snow=GPUParticles3D.new()
 # Second shower over the open market court.
 var court
 var current=-1
+var look=[]
 
 func _ready():
 	add_child(rain)
@@ -39,10 +40,18 @@ func _ready():
 	court.visibility_aabb=AABB(Vector3(-9,-12,-8),Vector3(18,14,16))
 	add_child(court)
 
-func refresh(s):
-	if DisplayServer.get_name()=="headless": return
+const Kit=preload("res://stadt/bausatz.gd")
+const Management=preload("res://spielsystem/management.gd")
+
+func refresh(s,seasonal={}):
 	var mode=s.get("weather",0)
-	if mode==2 and floori((s.get("day",1)-1)/7.)%4==3: mode=3
+	var season=Management.season(s)
+	if look!=[season,mode]:
+		look=[season,mode]
+		Kit.season(season,mode==2)
+		for id in seasonal: seasonal[id].visible=id==season
+	if DisplayServer.get_name()=="headless": return
+	if mode==2 and season==3: mode=3
 	if mode==current: return
 	current=mode
 	rain.emitting=mode==2

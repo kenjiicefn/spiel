@@ -63,3 +63,9 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
 ## Parkende Autos
 
 `fahrzeuge.py` baut für die vier Stellplätze zusätzlich `Park1`, `Park2`, `Park3` und `Park5` mit eigener Vordertür auf der Gehwegseite (`front_door`), Sitz, Fußraum und Türverkleidung. `fahrzeuge_import.gd` speichert sie als `stadt/fahrzeuge/parkN.scn`. Am Steuer sitzt ein Fahrer, das Auto wartet auf seinen Gast.
+
+## Jahreszeiten
+
+`stadt/witterung.gd` meldet Jahreszeit und Schneefall an `Kit.season()`. `bausatz.gdshader` lässt damit im Frühling einen Teil der Bäume blühen, färbt die Kronen im Herbst, blendet das Laub im Winter aus und legt Schnee auf Flächen unter freiem Himmel; auf der Fahrbahn bleiben die Fahrspuren frei. Kronen erkennt der Shader am halben Alphawert der Farbe (`TREE` in `strassenraum.gd`), alle anderen Pflanzen bleiben unverändert.
+
+`strasse.py` baut dazu `Bluetenblatt0`, `Bluetenblatt1`, `Herbstlaub0`, `Herbstlaub1` (Laub um die Baumscheibe) und `Schneehaufen0`, `Schneehaufen1` (geräumter Schnee am Bordstein). Test: `jahreszeiten.gd`.

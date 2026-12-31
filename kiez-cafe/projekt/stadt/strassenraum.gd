@@ -93,8 +93,8 @@ func city():
 		retail.build(self)
 		preload("res://stadt/hofwand.gd").build(self)
 		preload("res://stadt/marktplatz.gd").build(self)
-	for x in [14,24,34]: kit.put("Girlande942",Vector3(x,3.04,36.02),PI)
-	kit.put("Girlande1186",Vector3(24,2.93,-19.49))
+	for x in [14,24,34]: seasonal[3].put("Girlande942",Vector3(x,3.04,36.02),PI)
+	seasonal[3].put("Girlande1186",Vector3(24,2.93,-19.49))
 	lane_life()
 	add_child(festive)
 	var lights=Kit.new()
@@ -126,6 +126,11 @@ func city():
 	street_details()
 	for i in 8: vehicle(i)
 	kit.finish()
+	for id in seasonal:
+		seasonal[id].name=["Fruehling","","Herbst","Winter"][id]
+		add_child(seasonal[id])
+		seasonal[id].finish(60. if id==3 else 38.,false)
+		seasonal[id].hide()
 	transit.build(self)
 	courier.build(self)
 	if get_parent().has_method("shop_pay"): preload("res://stadt/stadtrand.gd").build(self)
@@ -208,9 +213,18 @@ func fountain_jets(origin):
 	jets.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(jets)
 
+# Half transparent marks a crown that follows the seasons, see bausatz.gdshader.
+const TREE="ffffff80"
+# Petals on the ground in spring, leaves in autumn, snow along the kerb in winter.
+var seasonal={0:Kit.new(),2:Kit.new(),3:Kit.new()}
 func tree(x, z):
-	kit.put("Baum%d"%posmod(roundi(x*7+z*3),3),Vector3(x,0,z),x*2.3+z,"ffffff",.94+.03*posmod(roundi(x+z),5))
+	kit.put("Baum%d"%posmod(roundi(x*7+z*3),3),Vector3(x,0,z),x*2.3+z,TREE,.94+.03*posmod(roundi(x+z),5))
 	kit.put("Baumscheibe",Vector3(x,0,z))
+	var k=posmod(roundi(x+z),2)
+	# The same trees as in bausatz.gdshader.
+	if fposmod(floorf(x+.5)*.37+floorf(z+.5)*.23,1.)>=.42: seasonal[0].put("Bluetenblatt%d"%k,Vector3(x,0,z),PI*k)
+	seasonal[2].put("Herbstlaub%d"%k,Vector3(x,0,z),PI*k)
+	if z in [9,19]: seasonal[3].put("Schneehaufen%d"%k,Vector3(x+1.5,0,14+signf(z-14)*4.32),PI*k)
 	block(x, z, 0.3, 0.3)
 
 # One metre of slabs on both sides with the kerb towards the road.
@@ -408,7 +422,7 @@ func _process(_dt):
 	if get_parent().get("state")!=null and courier.is_inside_tree():
 		courier.step(self,get_parent().state,_dt)
 		branch.step(get_parent().state)
-	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state)
+	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state,seasonal)
 	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
 	roaming+=_dt
 	var t = roaming

@@ -17,6 +17,12 @@ static func material():
 		paint.set_shader_parameter("oak",load("res://ware/oak.png"))
 	return paint
 
+# 0 spring, 1 summer, 2 autumn, 3 winter. Every model of the kit shares the paint.
+static func season(id,fresh=false):
+	material().set_shader_parameter("spring",1. if id==0 else 0.)
+	material().set_shader_parameter("autumn",1. if id==2 else 0.)
+	material().set_shader_parameter("snow",(1. if fresh else .72) if id==3 else 0.)
+
 static var pane
 # Transparent paint for window panes.
 static func clear(tone=Color(.62,.8,.84,.1),rough=.08):
@@ -95,4 +101,4 @@ func finish(sight=0.,shadow=true):
 	batches.clear()
 
 # Lies on the ground, casts nothing visible.
-const FLAT=["Fahrbahn","Gehweg0","Gehweg1","Gehwegband","Pflaster0","Pflaster1","Vorplatz","Mosaik","Strich","Strichquer","Zebra","Randlinie","Gully","Baumscheibe"]
+const FLAT=["Fahrbahn","Gehweg0","Gehweg1","Gehwegband","Pflaster0","Pflaster1","Vorplatz","Mosaik","Strich","Strichquer","Zebra","Randlinie","Gully","Baumscheibe","Bluetenblatt0","Bluetenblatt1","Herbstlaub0","Herbstlaub1","Schneehaufen0","Schneehaufen1"]
