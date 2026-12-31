@@ -56,10 +56,13 @@ func setup(city):
 				var z=BLOCKS[b]-4.8+k*2.4
 				# The painted gable hides the first block on the right.
 				if wall[0]>24. and z>-6.6: continue
+				# The staircase to the delicatessen is plastered up to its ceiling.
+				var stairs=wall[0]<24. and b==2
 				# The outside stair of the depot starts at the last block.
 				var kind="Fensterhell" if b==2 else BAYS[(b*5+k+(3 if wall[1]<0 else 0))%BAYS.size()]
-				add(fronts,kind,Transform3D(turn,Vector3(wall[0]+(.045 if b==2 else (.17 if kind=="Ladenbucht" else .02))*wall[1],.65 if b==2 else 0.,z)))
+				if !stairs: add(fronts,kind,Transform3D(turn,Vector3(wall[0]+(.045 if b==2 else (.17 if kind=="Ladenbucht" else .02))*wall[1],.65 if b==2 else 0.,z)))
 				for level in [1,2,3]:
+					if stairs and level<3: continue
 					add(fronts,"Fensterladen" if b==1 else "Fensterhell",Transform3D(turn,Vector3(wall[0]+.045*wall[1],.65+3.*level,z)))
 	for x in [0,48]:
 		var way=signi(24-x)
@@ -138,6 +141,8 @@ func many(kind,places):
 		var node=MultiMeshInstance3D.new()
 		node.name=kind+("Hell" if group==1 else "")
 		node.multimesh=multi
+		# The renderer does not hand transforms back without a window.
+		node.set_meta("places",chosen)
 		if upstairs or display: node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)
 	model.free()

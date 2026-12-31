@@ -23,6 +23,14 @@ func _initialize():
 			mesh.add_surface(Mesh.PRIMITIVE_TRIANGLES,item.mesh.surface_get_arrays(i),[],{},item.mesh.surface_get_material(i))
 		mesh.generate_lods(25.,60.,[])
 		item.mesh=mesh.get_mesh()
+		if key=="Lichtband":
+			# The diffuser is the only pale part and shines by itself.
+			for i in item.mesh.get_surface_count():
+				var paint=item.mesh.surface_get_material(i)
+				if paint.albedo_color.r>.8 and paint.albedo_color.b>.7 and paint.metallic<.5:
+					paint.emission_enabled=true
+					paint.emission=Color("ffefcf")
+					paint.emission_energy_multiplier=.75
 		var scene=PackedScene.new()
 		if scene.pack(model)!=OK or ResourceSaver.save(scene,dest+key+".scn",ResourceSaver.FLAG_COMPRESS)!=OK:
 			quit(1)

@@ -104,10 +104,12 @@ def ampel():
         for s in(-1,1): tube([(0,s*.42,-.12),(0,s*.42,0)],.02,"3e4749/enamel",6)
     # Push button and street name plate.
     box(0,1.12,.075,.1,.17,.06,"e0b13a/enamel",.015); lathe(0,1.09,.105,[(.02,0),(.02,.02),(0,.02)],"c0392b/enamel",10)
-    box(0,2.73,0,1.5,.33,.034,"1f4a6b/enamel",.012)
+    # Flag mounting beside the post, so that the name reads from both sides.
+    for y in(2.64,2.82): lathe(0,y-.02,0,[(.056,0),(.068,.006),(.068,.034),(.056,.04)],"3e4749/enamel",14)
+    X=.845; box(X,2.73,0,1.5,.33,.034,"1f4a6b/enamel",.012)
     for s in(-1,1):
-        box(0,2.73,s*.0175,1.44,.27,.004,"f0e6d2/enamel",0); box(0,2.73,s*.0195,1.41,.24,.004,"1f4a6b/enamel",0)
-        with at(0,2.725,s*.022,0 if s>0 else m.pi): text("Lindenmarkt",0,0,0,.17,"fff4dc/enamel",.006)
+        box(X,2.73,s*.0175,1.44,.27,.004,"f0e6d2/enamel",0); box(X,2.73,s*.0195,1.41,.24,.004,"1f4a6b/enamel",0)
+        with at(X,2.725,s*.022,0 if s>0 else m.pi): text("Lindenmarkt",0,0,0,.17,"fff4dc/enamel",.006)
 def muelleimer():
     lathe(0,0,0,[(.2,0),(.22,.03),(.225,.08),(.24,.84),(0,.84)],"26352f/enamel",20)
     for i in range(18):
@@ -491,6 +493,29 @@ def block(w,h,d,tone,step=3.):
     y=2.9
     while y<h-.4: box(0,y,0,w+.4,.2,d+.02,"d8ccb4/stone",.03); y+=step
     box(0,h+.05,0,w+.3,.24,d+.3,"cabeaa/stone",.03)
+def brandwand(k):
+    """One storey of a bare side wall, x -6 to 6 along the wall, +z outwards."""
+    box(0,3.12,.02,11.9,.13,.1,"d8ccb4/stone",.014)
+    for x in(-5.76,5.76):
+        for i in range(8): w=.46 if i%2 else .32; box(x+(5.99-abs(x)-w/2)*(1 if x>0 else -1),.2+i*.4,.012,w,.372,.05,"cebea9/stone",.012)
+    # Tie anchors of the floor beams.
+    for x in(-3.9,-1.3,1.3,3.9):
+        with at(x,2.78,.02): box(0,0,.012,.05,.44,.02,IRON,.006,roll=.62); box(0,0,.02,.05,.44,.02,IRON,.006,roll=-.62); lathe_z(.05,.03)
+    def window(x):
+        box(x,1.5,-.0,.78,1.16,.03,"33434f/glass",0)
+        for e in(-1,1): box(x+e*.43,1.5,.03,.11,1.3,.09,"cebea9/stone",.012); box(x+e*.2,1.5,.022,.035,1.16,.03,CREAM,.004)
+        box(x,2.17,.035,1.02,.13,.11,"dfd2b7/stone",.012); box(x,.86,.06,1.1,.08,.18,"dfd2b7/stone",.014); box(x,1.62,.022,.78,.035,.03,CREAM,.004)
+    def patch(x,y,rx,ry,c):
+        n=17; prism([(x+rx*R.uniform(.72,1.05)*m.cos(m.tau*i/n),y+ry*R.uniform(.7,1.05)*m.sin(m.tau*i/n)) for i in range(n)],0,.012,c)
+    if k==0: window(-2.6); window(2.6)
+    if k==1: patch(2.5,1.45,1.5,.72,"8f5a44/brick"); patch(-4.2,.7,.7,.42,"8f5a44/brick"); window(-2.6)
+    if k==2:
+        window(0.)
+        tube([(4.6,0,.1),(4.6,3.2,.1)],.07,"5b6664/metal",12,caps=False)
+        for y in(.5,2.4): box(4.6,y,.05,.2,.05,.12,"4a5452/metal",.004)
+        box(-3.6,1.5,.02,.5,.34,.04,"4a5452/metal",.006); [box(-3.6,1.39+i*.055,.045,.42,.02,.02,"5b6664/metal",.003) for i in range(5)]
+def lathe_z(r,d):
+    with at(0,0,.024,0,m.pi/2): lathe(0,0,0,[(r,0),(r,d*.6),(r*.6,d),(0,d)],IRON,12)
 def egblock(x,w):
     """The shop rooms of auslagen.py fill the first two metres."""
     box(x,1.6,-7.12,w,3.2,9.74,"T/plaster",0); box(x,3.16,-1.3,w,.08,1.92,"T/plaster",0)
@@ -522,6 +547,7 @@ def schrift(word,size,c="ffedc5/enamel"): text(word,0,0,0,size,c,.03,spacing=1.1
 TITLES=["PAPIER & STIFT","GALERIE LINDE","STUDIO NORD","MIRA / FLORISTIK","WERKSTATT","BUCHHAUS","ATELIER","HOTEL LUX","HAUS 47 / MODE","POST","VINYL","KINO NOVA","BLUMEN MIRA","RADWERK","GALERIE","MARKTHALLE","RATHAUS","DEPOT / RÖSTEREI","LIEFERUNG","ZU VERMIETEN","KIEZCAFÉ WESTEND"]
 def key(t): return "Schrift_"+"".join(ch for ch in t.replace("Ö","O").replace("É","E") if ch.isalnum())
 jobs={"Fahrbahn":fahrbahn,"Gehweg0":lambda:gehweg(0),"Gehweg1":lambda:gehweg(1),"Pflaster0":lambda:pflaster(0),"Pflaster1":lambda:pflaster(1),"Vorplatz":vorplatz,
+ **{"Brandwand%d"%i:(lambda i=i:brandwand(i)) for i in range(3)},
  "Strich":lambda:stripe(2,.11),"Zebra":lambda:stripe(2.4,.37),"Randlinie":lambda:stripe(5.86,.1),"Gully":gully,"Baumscheibe":baumscheibe,
  "Laterne":laterne,"Ampel":ampel,"Muelleimer":muelleimer,"Kinoplakat":plakat,"Mast":mast,"Lichterkette":lichterkette,"Fahrrad":fahrrad,
  "Topfpflanze":topfpflanze,"Pflanzkasten":pflanzkasten,"Abholregal0":lambda:abholregal("WESTEND / BOHNEN",False),"Abholregal1":lambda:abholregal("OSTTOR / MILCH",True),

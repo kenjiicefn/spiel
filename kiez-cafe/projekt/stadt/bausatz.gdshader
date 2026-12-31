@@ -48,13 +48,16 @@ void fragment(){
   // Trodden boards scatter the sky instead of mirroring it.
   if(norm.y*norm.y>.5){rough=.74+.19*height;spec=.22;}
  }else if(kind==2){
-  vec2 q=uv/vec2(.25,.077);
+  vec2 size=vec2(.25,.077);
+  vec2 q=uv/size;
   q.x+=.5*mod(floor(q.y),2.);
-  vec2 edge=(.5-abs(fract(q)-.5))*vec2(.25,.077);
-  float near=1.-smoothstep(.012,.05,max(fwidth(uv.x),fwidth(uv.y)));
-  float joint=smoothstep(.0075,.004,min(edge.x,edge.y))*near;
-  c*=mix(1.,.78+.4*hash(floor(q)),near)*(1.+.2*tex.g);
-  c=mix(c,vec3(.62,.55,.47),joint*.62);
+  vec2 edge=(.5-abs(fract(q)-.5))*size;
+  // Courses and butt joints fade on their own, see mauer.gdshader.
+  vec2 px=max(fwidth(uv),vec2(.0001));
+  vec2 near=1.-smoothstep(vec2(.05,.018),vec2(.17,.06),px);
+  vec2 line=(1.-smoothstep(vec2(.004),vec2(.0075)+px*.7,edge))*min(vec2(1.),.011/px+.25)*near;
+  c*=mix(1.,.78+.4*hash(floor(q)),near.x*near.y)*(1.+.2*tex.g);
+  c=mix(c,vec3(.62,.55,.47),max(line.x,line.y)*.62);
   rough=.86;
  }else if(kind==3){
   c*=(.95+.1*hollow(uv*.7)+.05*hollow(uv*3.1))*(1.+.16*tex.g);

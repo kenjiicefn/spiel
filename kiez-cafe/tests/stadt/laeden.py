@@ -272,15 +272,27 @@ def feinkost():
     for x in(18.64,29.36): box(x,4.1225,-24.63,.03,.004,5.02,brass,0)
     for e in(-1,1):
         x=24+e*5.835
-        for j in range(24): box(x,5.68,-22.33-j*.267,.05,3.12,.15,oak,.01)
-        for y in(4.23,5.33,7.19): box(x-.045*e,y,-25.39,.04,.046,6.35,brass,.008)
-        box(x-.064*e,6.12,-25.35,.07,.86,3.53,g,.02); say("KIEZ  /  FEINKOST",x-.103*e,6.12,-25.35,.24,-e*PI/2)
+        # The stairs arrive on the west side behind z -27.8, so the slats end there.
+        n=24 if e>0 else 20; mid=-22.33-(n-1)*.1335
+        for j in range(n): box(x,5.68,-22.33-j*.267,.05,3.12,.15,oak,.01)
+        for y in(4.23,5.33,7.19): box(x-.045*e,y,mid,.04,.046,n*.267-.06,brass,.008)
+        box(x-.064*e,6.12,mid,.07,.86,3.53,g,.02); say("KIEZ  /  FEINKOST",x-.103*e,6.12,mid,.24,-e*PI/2)
+    # Door case around the arrival of the stairs.
+    box(18.02,7.1,-28.83,.2,1.24,2.02,g,.02); box(18.13,6.53,-28.83,.03,.03,1.98,brass,.006); box(18.04,5.29,-27.84,.24,2.36,.1,oak,.012)
+    # Stairwell: plaster over the neighbour's brick, handrail panel and pictures.
+    box(16.115,3.86,-24.92,.2,7.68,9.96,"e2d5bd/plaster",.004)
+    box(16.215,2.4,-24.06,.03,.7,8.3,oak,.01,pitch=m.atan2(L,7.28)); box(16.215,2.8,-24.06,.05,.04,8.3,brass,.01,pitch=m.atan2(L,7.28))
+    for y,z,n in((3.86,-23.1,3),(5.1,-25.6,2),(6.0,-28.4,5)):
+        with at(16.215,y,z,PI/2):
+            box(0,0,.012,2.06,1.36,.024,"efe3c8/plaster",.004)
+            for q in(-1,1): box(0,q*.68,.02,2.12,.05,.05,oak,.008); box(q*1.04,0,.02,.05,1.41,.05,oak,.008)
+            with at(0,0,.024,0): relief(1 if n!=2 else 0,n)
     for z in(-22.4,-25,-27.7):
         for x in(20,24,28):
             box(x,7.53,z,3.21,.09,.18,g,.012); box(x,7.478,z,3.08,.02,.15,"fff1ce/lamp",.004)
             for d in(-1.2,1.2): rod((x+d,7.57,z),(x+d,7.72,z),.014,brass,5)
     slats(58,18.47,.193,5.64,-29.74,.13,3.02,.08,oak); box(25.2,6.53,-29.61,4.14,.6,.15,g,.025); say("KASSE  /  BEIDE ETAGEN",25.2,6.53,-29.53,.22)
-    say("AUSGANG",18.13,6.23,-27.18,.17,PI/2)
+    say("AUSGANG",18.125,6.95,-28.83,.24,PI/2)
 def prism_arrow(x,y,z):
     with at(x,y,z): prism([(-.022,-.09),(.022,-.09),(.022,.02),(.07,.02),(0,.1),(-.07,.02),(-.022,.02)],0,.01,"ffedc5/enamel")
 def feinkostregal():

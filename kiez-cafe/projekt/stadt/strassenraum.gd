@@ -71,6 +71,7 @@ func city():
 			else: kit.put("Seitenhaus",Vector3(x+sign(24-x)*4,0,z))
 	for x in [0, 48]: kit.put("Eckhaus",Vector3(x,0,40))
 	facade(24, -32, -1, "DEPOT   /   RÖSTEREI", 4)
+	side_walls()
 	for x in range(7, 42, 2):
 		for z in range(23, 46, 2): kit.put("Pflaster%d"%int((x+z)%4==0),Vector3(x,0,z),PI*((x/2+z/2)%2))
 	for x in [16.9,31.1]: streetlight(x,22.7)
@@ -295,7 +296,24 @@ func shop_display(kind,at,turn):
 	if !displays.has(kind): displays[kind]=[]
 	displays[kind].append(Transform3D(Basis(Vector3.UP,turn),at))
 
+# Bare side walls above lower neighbours and beside gaps get string courses,
+# anchors, small windows and old brick. Storeys below `from` are hidden.
+var houses={}
+func side_walls():
+	for spot in houses:
+		var house=houses[spot]
+		for side in [-1,1]:
+			var beside=houses.get(spot+Vector2(side*12,0))
+			var from=beside.h if beside else 1
+			# Café, wall painting and the houses of the depot lane.
+			if spot in [Vector2(-12,6),Vector2(36,6)] and (side>0)==(spot.x<0): from=4
+			if spot==Vector2(24,-32): from=4
+			for j in range(from,house.h):
+				var at=Vector3(spot.x+side*5.985,j*3.2,spot.y+house.s*6.)
+				kit.put("Brandwand%d"%posmod(j*2+int(spot.x/12)+side,3),at,side*PI*.5)
+
 func facade(x, z, s, title, index):
+	houses[Vector2(x,z)]={"h":3+posmod(index*7,5),"s":s}
 	var trade=""
 	for word in TRADES:
 		if word in title: trade=TRADES[word]
