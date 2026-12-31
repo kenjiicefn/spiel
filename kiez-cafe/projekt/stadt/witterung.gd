@@ -3,12 +3,15 @@ var rain=GPUParticles3D.new()
 var snow=GPUParticles3D.new()
 # Second shower over the open market court.
 var court
+# Leaves in autumn and petals in spring, drifting from the trees.
+var drift=GPUParticles3D.new()
 var current=-1
 var look=[]
 
 func _ready():
 	add_child(rain)
 	add_child(snow)
+	add_child(drift)
 	if DisplayServer.get_name()=="headless": return
 	for layer in [rain,snow]:
 		layer.emitting=false
@@ -39,6 +42,35 @@ func _ready():
 	court.process_material.emission_box_extents=Vector3(7.2,.15,6.8)
 	court.visibility_aabb=AABB(Vector3(-9,-12,-8),Vector3(18,14,16))
 	add_child(court)
+	drift.emitting=false
+	drift.position=Vector3(0,4.3,14)
+	drift.amount=170
+	drift.lifetime=7.
+	drift.preprocess=7.
+	drift.visibility_aabb=AABB(Vector3(-36,-6,-8),Vector3(72,8,16))
+	drift.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	drift.draw_pass_1=load("res://stadt/modelle/Blatt.res")
+	var fall=ParticleProcessMaterial.new()
+	fall.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	fall.emission_box_extents=Vector3(32,.9,6.2)
+	fall.direction=Vector3(.35,-1,.1)
+	fall.spread=14.
+	fall.initial_velocity_min=.45
+	fall.initial_velocity_max=.72
+	fall.gravity=Vector3.ZERO
+	drift.process_material=fall
+	drift.material_override=ShaderMaterial.new()
+	drift.material_override.shader=preload("res://stadt/blatt.gdshader")
+
+func leaves(season,dry):
+	drift.emitting=dry and season in [0,2]
+	drift.visible=drift.emitting
+	if !drift.emitting: return
+	var fall=drift.process_material
+	fall.scale_min=.045 if season==0 else .1
+	fall.scale_max=fall.scale_min*1.4
+	drift.material_override.set_shader_parameter("tone0",Color("eb9fa9" if season==0 else "b8651f"))
+	drift.material_override.set_shader_parameter("tone1",Color("fbdcd7" if season==0 else "dcab3a"))
 
 const Kit=preload("res://stadt/bausatz.gd")
 const Management=preload("res://spielsystem/management.gd")
@@ -47,6 +79,7 @@ func refresh(s,seasonal={}):
 	var mode=s.get("weather",0)
 	var season=Management.season(s)
 	if look!=[season,mode]:
+		if DisplayServer.get_name()!="headless": leaves(season,mode<2)
 		look=[season,mode]
 		Kit.season(season,mode==2)
 		for id in seasonal: seasonal[id].visible=id==season

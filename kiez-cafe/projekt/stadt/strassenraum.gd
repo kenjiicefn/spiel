@@ -45,7 +45,8 @@ func city():
 			if i == 0: name = "KINO NOVA"
 			if i == -1: name = "BLUMEN MIRA" if side == 1 else "RADWERK"
 			if i == -2: name = "BUCHHAUS"
-			if i==-3 and side>0: name=TO_LET
+			# No shop faces its own twin across the road.
+			if side>0: name={-5:"HOTEL LUX",-4:"WERKSTATT",-3:TO_LET,-2:"ATELIER",4:"LICHTHAUS",5:"ANTIQUARIAT"}.get(i,name)
 			facade(i * 12, 14 + side * 8, side, name, i + 6 + side)
 		for i in range(-6, 7):
 			var x = i * 8 + 4
@@ -304,7 +305,7 @@ func stall(x, z, title):
 			for k in 8: kit.put("Vorratsglas",Vector3(x+2.55*s+(k-3.5)*.25,1.355+j*.46,z+4.39),.1*sin(k*5+j),["d3b17a","e9dcbb","7a4632"][(k/3+j)%3])
 	block(x,z+4.68,9.65,.12)
 # Trade in the title and its display model, placed by stadtrand.gd.
-const TRADES={"BUCH":"Buch","VINYL":"Platten","BLUMEN":"Blumen","FLORISTIK":"Blumen","PAPIER":"Papier","STUDIO":"Lampen","WERKSTATT":"Werkzeug","ATELIER":"Bilder","GALERIE":"Bilder","HOTEL":"Lobby","MODE":"Mode","POST":"Pakete","KINO":"Kino","RADWERK":"Rad","MARKTHALLE":"Markt","RATHAUS":"Rathaus"}
+const TRADES={"BUCH":"Buch","ANTIQUARIAT":"Buch","LICHTHAUS":"Lampen","VINYL":"Platten","BLUMEN":"Blumen","FLORISTIK":"Blumen","PAPIER":"Papier","STUDIO":"Lampen","WERKSTATT":"Werkzeug","ATELIER":"Bilder","GALERIE":"Bilder","HOTEL":"Lobby","MODE":"Mode","POST":"Pakete","KINO":"Kino","RADWERK":"Rad","MARKTHALLE":"Markt","RATHAUS":"Rathaus"}
 # The branch opens in the shop opposite, see filiale.gd.
 const TO_LET="ZU VERMIETEN"
 var displays={}

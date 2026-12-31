@@ -73,4 +73,4 @@ Links vorher, rechts nachher, unterste Reihe Filiale und Kiezkurier neu: `vorsch
 
 `stadt/witterung.gd` meldet Jahreszeit und Schneefall an `Kit.season()`. `bausatz.gdshader` lässt damit im Frühling einen Teil der Bäume blühen, färbt die Kronen im Herbst, blendet das Laub im Winter aus und legt Schnee auf Flächen unter freiem Himmel; auf der Fahrbahn bleiben die Fahrspuren frei. Kronen erkennt der Shader am halben Alphawert der Farbe (`TREE` in `strassenraum.gd`), alle anderen Pflanzen bleiben unverändert.
 
-`strasse.py` baut dazu `Bluetenblatt0`, `Bluetenblatt1`, `Herbstlaub0`, `Herbstlaub1` (Laub um die Baumscheibe) und `Schneehaufen0`, `Schneehaufen1` (geräumter Schnee am Bordstein). Test: `jahreszeiten.gd`.
+`Blatt` ist das einzelne fallende Blatt (`blatt.gdshader`, `witterung.gd`). `strasse.py` baut dazu `Bluetenblatt0`, `Bluetenblatt1`, `Herbstlaub0`, `Herbstlaub1` (Laub um die Baumscheibe) und `Schneehaufen0`, `Schneehaufen1` (geräumter Schnee am Bordstein). Test: `jahreszeiten.gd`.

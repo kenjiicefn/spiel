@@ -570,7 +570,7 @@ def kinolichter():
         for y in(2.87,3.39): ball(-5.6+x*.295,y,.72,.03,.03,.03,"ffe296/lamp",7,5)
 def schrift(word,size,c="ffedc5/enamel"): text(word,0,0,0,size,c,.03,spacing=1.12)
 
-TITLES=["PAPIER & STIFT","GALERIE LINDE","STUDIO NORD","MIRA / FLORISTIK","WERKSTATT","BUCHHAUS","ATELIER","HOTEL LUX","HAUS 47 / MODE","POST","VINYL","KINO NOVA","BLUMEN MIRA","RADWERK","GALERIE","MARKTHALLE","RATHAUS","DEPOT / RÖSTEREI","LIEFERUNG","ZU VERMIETEN","KIEZCAFÉ WESTEND"]
+TITLES=["PAPIER & STIFT","GALERIE LINDE","STUDIO NORD","MIRA / FLORISTIK","WERKSTATT","BUCHHAUS","ATELIER","HOTEL LUX","HAUS 47 / MODE","POST","VINYL","KINO NOVA","BLUMEN MIRA","RADWERK","GALERIE","MARKTHALLE","RATHAUS","DEPOT / RÖSTEREI","LIEFERUNG","ZU VERMIETEN","KIEZCAFÉ WESTEND","LICHTHAUS","ANTIQUARIAT"]
 def key(t): return "Schrift_"+"".join(ch for ch in t.replace("Ö","O").replace("É","E") if ch.isalnum())
 jobs={"Fahrbahn":fahrbahn,"Gehweg0":lambda:gehweg(0),"Gehweg1":lambda:gehweg(1),"Pflaster0":lambda:pflaster(0),"Pflaster1":lambda:pflaster(1),"Vorplatz":vorplatz,
  **{"Brandwand%d"%i:(lambda i=i:brandwand(i)) for i in range(3)},
@@ -578,7 +578,7 @@ jobs={"Fahrbahn":fahrbahn,"Gehweg0":lambda:gehweg(0),"Gehweg1":lambda:gehweg(1),
  "Laterne":laterne,"Ampel":ampel,"Muelleimer":muelleimer,"Kinoplakat":plakat,"Mast":mast,"Lichterkette":lichterkette,"Fahrrad":fahrrad,
  "Topfpflanze":topfpflanze,"Pflanzkasten":pflanzkasten,"Abholregal0":lambda:abholregal("WESTEND / BOHNEN",False),"Abholregal1":lambda:abholregal("OSTTOR / MILCH",True),
  "Sonnenschirm":sonnenschirm,"Girlande942":lambda:girlande(9.42),"Girlande1186":lambda:girlande(11.86),"Girlande586":lambda:girlande(5.86),"Girlande392":lambda:girlande(3.92),
- "Herbstlaub0":lambda:herbstlaub(0),"Herbstlaub1":lambda:herbstlaub(1),"Bluetenblatt0":lambda:bluetenblatt(0),"Bluetenblatt1":lambda:bluetenblatt(1),"Schneehaufen0":lambda:schneehaufen(0),"Schneehaufen1":lambda:schneehaufen(1),
+ "Blatt":lambda:blade((-.5,0,0),0,0,1,.78,"ffffff/cloth",True),"Herbstlaub0":lambda:herbstlaub(0),"Herbstlaub1":lambda:herbstlaub(1),"Bluetenblatt0":lambda:bluetenblatt(0),"Bluetenblatt1":lambda:bluetenblatt(1),"Schneehaufen0":lambda:schneehaufen(0),"Schneehaufen1":lambda:schneehaufen(1),
  "Baum0":lambda:baum(0),"Baum1":lambda:baum(1),"Baum2":lambda:baum(2),"Baum0_fern":lambda:baum(0,True),"Baum1_fern":lambda:baum(1,True),"Baum2_fern":lambda:baum(2,True),
  **{"Stock%d%s"%(n,k[0]):(lambda n=n,k=k:stock(n,k)) for n in(3,4,5) for k in("brick","plaster")},
  "Erdgeschoss":erdgeschoss,"Ladenfront":ladenfront,"Eingang0":lambda:eingang(0),"Eingang1":lambda:eingang(1),"Eingang0offen":lambda:eingang(0,True),"Eingang1offen":lambda:eingang(1,True),"Ladenfrontoffen":lambda:ladenfront(True),"Tuerfluegel0":lambda:tuerfluegel(-1),"Tuerfluegel1":lambda:tuerfluegel(1),"Windfang":windfang,"Markise":markise,"Dach":dach,"Fallrohr":fallrohr,"Kinolichter":kinolichter,"Balkon":balkon,"Balkonpflanze":balkonpflanze,
