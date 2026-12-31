@@ -9,6 +9,7 @@ const CASES={
 	"Schicht geschafft!   +25 € Bonus":"Shift complete!   +25 € bonus",
 	"Tag 3  ·  09:05   Lager · Türsignal geprüft, Fehlalarm":"Day 3  ·  09:05   Storage · Door signal checked, false alarm",
 	"„Hafer-Latte ist genau richtig.“":"“Oat Latte is just right.”",
+	"Bon   #101":"Receipt   #101",
 	"3 × Espresso + 1 × Käsekuchen":"3 × Espresso + 1 × Cheesecake",
 	"€ 45 / 100 %":"€ 45 / 100 %"
 }

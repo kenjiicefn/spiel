@@ -2766,4 +2766,7 @@ const TEXTE={
 	"regen schnee winter sommer herbst frühling kalender terrasse feiertag":"rain snow winter summer autumn spring calendar terrace holiday",
 	"LICHTHAUS":"LICHTHAUS",
 	"ANTIQUARIAT":"ANTIQUARIAT",
+	"B A U M O D U S":"B U I L D   M O D E",
+	"Serveradresse mit wss:// angeben":"Enter a server address with wss://",
+	"Bon   #%s":"Receipt   #%s",
 }
