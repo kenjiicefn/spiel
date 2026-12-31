@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52974572796,
+   "run_number": 1738,
+   "head_branch": "team/kern",
+   "head_sha": "be7c84ef43b1df2f20b092b813beea769b2b16d8",
+   "display_title": "Schattensteuerung ohne regelmäßigen Aussetzer",
+   "created_at": "2026-12-31T13:38:21Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52974568926,
+   "run_number": 1737,
+   "head_branch": "team/kern",
+   "head_sha": "be7c84ef43b1df2f20b092b813beea769b2b16d8",
+   "display_title": "Schattensteuerung ohne regelmäßigen Aussetzer",
+   "created_at": "2026-12-31T13:38:20Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52974565685,
+   "run_number": 1736,
+   "head_branch": "team/npc",
+   "head_sha": "46fbe4931ab2cbaad166b7c91ccb06fb4ff22dfa",
+   "display_title": "Wegsuche ohne Ruckler durch ein Bodenraster",
+   "created_at": "2026-12-31T13:38:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52974560843,
+   "run_number": 1735,
+   "head_branch": "team/npc",
+   "head_sha": "46fbe4931ab2cbaad166b7c91ccb06fb4ff22dfa",
+   "display_title": "Wegsuche ohne Ruckler durch ein Bodenraster",
+   "created_at": "2026-12-31T13:38:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52971960257,
    "run_number": 1734,
    "head_branch": "cafe-weiterentwicklung",
@@ -639,35 +695,7 @@
     "expires_at": "2027-01-30T11:04:27Z",
     "created_at": "2026-12-31T11:04:36Z"
    }
-  },
-  {
-   "id": 52952816309,
-   "run_number": 1715,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0b3c36eda3a638eac1748fca0d8c80d1102acc0d",
-   "display_title": "Merge pull request #435 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T11:02:31Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52952776504,
-   "run_number": 1714,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "2fded55f3afb86e02884295a0e4b2fc79ed4fbb3",
-   "display_title": "Merge pull request #434 from kenjiicefn/team/spielsystem",
-   "created_at": "2026-12-31T11:02:14Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798723319740
+ "at": 1798724304981
 }
