@@ -77,12 +77,20 @@
    "head_sha": "52bc885c61eafcecab6237d20ca9b92f1a8b76f7",
    "display_title": "Echte Spiegel im Gäste-WC, Lampen im Depot gekürzt",
    "created_at": "2026-12-31T05:40:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.196",
+   "combined": true,
+   "file": {
+    "id": 18305919703,
+    "size_in_bytes": 185310441,
+    "expires_at": "2027-01-30T05:42:38Z",
+    "created_at": "2026-12-31T05:42:46Z"
+   }
   },
   {
    "id": 52910228213,
@@ -751,5 +759,5 @@
    "common": true
   }
  ],
- "at": 1798695759121
+ "at": 1798695773261
 }
