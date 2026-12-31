@@ -18,7 +18,16 @@ const PAINT=["ffffff","81a389","ab5342","345172","d79a45"]
 func finish_name():
 	return FINISHES[finish_id]
 
+const LACK=[preload("res://kern/lack.gdshader"),preload("res://kern/lack_offen.gdshader")]
+
 func tinted(mat,id):
+	if mat is ShaderMaterial and mat.shader in LACK:
+		# All tones of the model in one surface, the shader picks the painted ones.
+		var coat=mat.duplicate()
+		var tone=Color(PAINT[id])
+		coat.set_shader_parameter("finish",Vector3(tone.r,tone.g,tone.b))
+		coat.set_shader_parameter("strength",.72 if id>0 else 0.)
+		return coat
 	if !(mat is StandardMaterial3D) or mat.emission_enabled or mat.metallic>.4: return null
 	if mat.vertex_color_use_as_albedo and mat.albedo_color==Color.WHITE and !mat.albedo_texture:
 		if id==0: return mat

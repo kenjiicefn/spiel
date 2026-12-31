@@ -1,28 +1,22 @@
 extends RefCounted
 # Places the Blender rooms from ausbau/modelle, see tests/ausbau/Raeume.md.
 const FOLDER="res://ausbau/modelle/%s.res"
+const Paint=preload("res://kern/farbe.gd")
 static var meshes={}
-static var paints={}
 static var panes={}
 
 static func mesh(kind):
 	if !meshes.has(kind): meshes[kind]=load(FOLDER%kind)
 	return meshes[kind]
 
-static func paint(style=false):
-	if !paints.has(style):
-		var m=ShaderMaterial.new()
-		m.shader=load("res://sight.gdshader")
-		m.set_shader_parameter("surface",load("res://surface.png"))
-		m.set_shader_parameter("oak",load("res://ware/oak.png"))
-		paints[style]=m
-	return paints[style]
+# Both coats of a style, for changes to walls and floor.
+static func coats(style=false): return [false,true].map(func(open): return Paint.coat(open,"ausbau" if style else ""))
 
 static func put(parent,kind,at=Vector3.ZERO,turn=0.,style=false):
 	var node=MeshInstance3D.new()
 	node.name=kind
 	node.mesh=mesh(kind)
-	node.material_override=paint(style)
+	node.material_override=Paint.of(mesh(kind),"ausbau" if style else "")
 	node.position=at
 	node.rotation.y=turn
 	parent.add_child(node)
@@ -41,7 +35,7 @@ static func rows(parent,kind,spots,style=false):
 	var node=MultiMeshInstance3D.new()
 	node.name=kind
 	node.multimesh=multi
-	node.material_override=paint(style)
+	node.material_override=Paint.of(mesh(kind),"ausbau" if style else "")
 	parent.add_child(node)
 	return node
 
