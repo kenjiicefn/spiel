@@ -33,12 +33,42 @@
    "head_sha": "1bcf7563cdccc54870a6615f7f191513dcf60eb2",
    "display_title": "Station der gewählten Ausrichtung auf der Theke",
    "created_at": "2026-12-31T10:40:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.283",
+   "combined": true,
+   "file": {
+    "id": 18323955842,
+    "size_in_bytes": 198246971,
+    "expires_at": "2027-01-30T10:41:39Z",
+    "created_at": "2026-12-31T10:41:48Z"
+   }
+  },
+  {
+   "id": 52949786006,
+   "run_number": 1688,
+   "head_branch": "team/laden",
+   "head_sha": "1bcf7563cdccc54870a6615f7f191513dcf60eb2",
+   "display_title": "Station der gewählten Ausrichtung auf der Theke",
+   "created_at": "2026-12-31T10:40:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.283",
+   "combined": false,
+   "file": {
+    "id": 18323866069,
+    "size_in_bytes": 190100499,
+    "expires_at": "2027-01-30T10:41:31Z",
+    "created_at": "2026-12-31T10:41:39Z"
+   }
   },
   {
    "id": 52949782087,
@@ -61,12 +91,42 @@
    "head_sha": "556dd79e4332f068ccaa0d96b9886f911d1b8466",
    "display_title": "Sechs Filialgebäude und das Kaffeewerk Nord aus Blender",
    "created_at": "2026-12-31T10:40:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.281",
+   "combined": true,
+   "file": {
+    "id": 18323606444,
+    "size_in_bytes": 198246967,
+    "expires_at": "2027-01-30T10:41:39Z",
+    "created_at": "2026-12-31T10:41:48Z"
+   }
+  },
+  {
+   "id": 52949777815,
+   "run_number": 1686,
+   "head_branch": "team/stadt",
+   "head_sha": "556dd79e4332f068ccaa0d96b9886f911d1b8466",
+   "display_title": "Sechs Filialgebäude und das Kaffeewerk Nord aus Blender",
+   "created_at": "2026-12-31T10:40:20Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.281",
+   "combined": false,
+   "file": {
+    "id": 18324355142,
+    "size_in_bytes": 196375125,
+    "expires_at": "2027-01-30T10:41:18Z",
+    "created_at": "2026-12-31T10:41:27Z"
+   }
   },
   {
    "id": 52949774217,
@@ -75,12 +135,20 @@
    "head_sha": "556dd79e4332f068ccaa0d96b9886f911d1b8466",
    "display_title": "Sechs Filialgebäude und das Kaffeewerk Nord aus Blender",
    "created_at": "2026-12-31T10:40:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.280",
+   "combined": true,
+   "file": {
+    "id": 18322848468,
+    "size_in_bytes": 198246968,
+    "expires_at": "2027-01-30T10:41:37Z",
+    "created_at": "2026-12-31T10:41:45Z"
+   }
   },
   {
    "id": 52949766415,
@@ -89,12 +157,42 @@
    "head_sha": "b656717c4cc8507de3f68d64bf82ae00b5508a40",
    "display_title": "Becherstation, Filterbar und Brotregal aus Blender",
    "created_at": "2026-12-31T10:40:15Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.279",
+   "combined": true,
+   "file": {
+    "id": 18322783446,
+    "size_in_bytes": 198246713,
+    "expires_at": "2027-01-30T10:41:33Z",
+    "created_at": "2026-12-31T10:41:42Z"
+   }
+  },
+  {
+   "id": 52949766415,
+   "run_number": 1684,
+   "head_branch": "team/produkte",
+   "head_sha": "b656717c4cc8507de3f68d64bf82ae00b5508a40",
+   "display_title": "Becherstation, Filterbar und Brotregal aus Blender",
+   "created_at": "2026-12-31T10:40:15Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.279",
+   "combined": false,
+   "file": {
+    "id": 18323636110,
+    "size_in_bytes": 191956300,
+    "expires_at": "2027-01-30T10:41:00Z",
+    "created_at": "2026-12-31T10:41:06Z"
+   }
   },
   {
    "id": 52949762207,
@@ -117,12 +215,42 @@
    "head_sha": "ff825182654b22dde0c8ffe1051517cb9c8abdbe",
    "display_title": "Englische Texte und Rollen für Filialen, Ausrichtung und Talente",
    "created_at": "2026-12-31T10:40:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.277",
+   "combined": true,
+   "file": {
+    "id": 18322574140,
+    "size_in_bytes": 191971168,
+    "expires_at": "2027-01-30T10:41:28Z",
+    "created_at": "2026-12-31T10:41:37Z"
+   }
+  },
+  {
+   "id": 52949756610,
+   "run_number": 1682,
+   "head_branch": "team/kern",
+   "head_sha": "ff825182654b22dde0c8ffe1051517cb9c8abdbe",
+   "display_title": "Englische Texte und Rollen für Filialen, Ausrichtung und Talente",
+   "created_at": "2026-12-31T10:40:11Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.277",
+   "combined": false,
+   "file": {
+    "id": 18322919915,
+    "size_in_bytes": 190110048,
+    "expires_at": "2027-01-30T10:41:17Z",
+    "created_at": "2026-12-31T10:41:26Z"
+   }
   },
   {
    "id": 52949751297,
@@ -671,5 +799,5 @@
    }
   }
  ],
- "at": 1798713651065
+ "at": 1798713713623
 }
