@@ -27,13 +27,83 @@
  ],
  "runs": [
   {
+   "id": 52875249799,
+   "run_number": 1465,
+   "head_branch": "team/stadt",
+   "head_sha": "62eac7e0afb28e0bec2ee897817a0744fad03a8a",
+   "display_title": "Ladentüren schließen ohne Spalt",
+   "created_at": "2026-12-31T01:01:42Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52875246031,
+   "run_number": 1464,
+   "head_branch": "team/stadt",
+   "head_sha": "62eac7e0afb28e0bec2ee897817a0744fad03a8a",
+   "display_title": "Ladentüren schließen ohne Spalt",
+   "created_at": "2026-12-31T01:01:40Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52875242078,
+   "run_number": 1463,
+   "head_branch": "team/laden",
+   "head_sha": "7b1e301bf005d32a25de8a789fd64cbe8852b1f4",
+   "display_title": "Bilder im Waschraum frei von der Türschiene",
+   "created_at": "2026-12-31T01:01:38Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52875237202,
+   "run_number": 1462,
+   "head_branch": "team/laden",
+   "head_sha": "7b1e301bf005d32a25de8a789fd64cbe8852b1f4",
+   "display_title": "Bilder im Waschraum frei von der Türschiene",
+   "created_at": "2026-12-31T01:01:36Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52875233612,
+   "run_number": 1461,
+   "head_branch": "team/interface",
+   "head_sha": "7539b6916e7beafef695b9cf673b1d00224dacbe",
+   "display_title": "Gewählte Haarfarbe gilt für Haare und Brauen",
+   "created_at": "2026-12-31T01:01:35Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52875228071,
    "run_number": 1460,
    "head_branch": "team/interface",
    "head_sha": "7539b6916e7beafef695b9cf673b1d00224dacbe",
    "display_title": "Gewählte Haarfarbe gilt für Haare und Brauen",
    "created_at": "2026-12-31T01:01:32Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +117,7 @@
    "head_sha": "dd0c4a8339b955f4db2670a73c455c3e445f1eac",
    "display_title": "Knopfleiste und Koteletten sauber",
    "created_at": "2026-12-31T01:01:30Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +131,7 @@
    "head_sha": "dd0c4a8339b955f4db2670a73c455c3e445f1eac",
    "display_title": "Knopfleiste und Koteletten sauber",
    "created_at": "2026-12-31T01:01:28Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +145,7 @@
    "head_sha": "ff76165fd7ebd94859533ce2834935a951a6d28e",
    "display_title": "Glatte Pullover, freie Brauen und natürlichere Haut",
    "created_at": "2026-12-31T01:01:25Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -673,73 +743,7 @@
     "expires_at": "2027-01-30T00:06:37Z",
     "created_at": "2026-12-31T00:06:46Z"
    }
-  },
-  {
-   "id": 52867417996,
-   "run_number": 1438,
-   "head_branch": "team/npc",
-   "head_sha": "2cbb4a58ea810afb8cc79d31e516ad623f556d14",
-   "display_title": "Neue Frisuren, Brauen und glattere Kleidung für alle Figuren",
-   "created_at": "2026-12-31T00:05:33Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.33",
-   "combined": true,
-   "file": {
-    "id": 18287684778,
-    "size_in_bytes": 181334062,
-    "expires_at": "2027-01-30T00:07:20Z",
-    "created_at": "2026-12-31T00:07:28Z"
-   }
-  },
-  {
-   "id": 52864872763,
-   "run_number": 1437,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ea4edeea21da46c1b844200a892fb7d03cc0cdae",
-   "display_title": "Merge pull request #345 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-30T23:47:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.32",
-   "combined": true,
-   "file": {
-    "id": 18288485886,
-    "size_in_bytes": 180477284,
-    "expires_at": "2027-01-29T23:49:08Z",
-    "created_at": "2026-12-30T23:49:16Z"
-   }
-  },
-  {
-   "id": 52864872763,
-   "run_number": 1437,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ea4edeea21da46c1b844200a892fb7d03cc0cdae",
-   "display_title": "Merge pull request #345 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-30T23:47:21Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.32",
-   "combined": false,
-   "file": {
-    "id": 18288098380,
-    "size_in_bytes": 180476833,
-    "expires_at": "2027-01-29T23:48:18Z",
-    "created_at": "2026-12-30T23:48:24Z"
-   }
   }
  ],
- "at": 1798678896041
+ "at": 1798678909659
 }
