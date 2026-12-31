@@ -83,24 +83,33 @@ func dialog(ui,done):
 		ui.btn("Probeschicht starten",386,586,393,61,g.resume)
 		ui.btn("Überspringen",793,586,260,61,finish.bind(g),"e2ebe3")
 
+static func cup(g):
+	# The finished espresso waits below the machine or on the counter.
+	var desk=g.pass_desk
+	if g.state.on_tray[0] and g.on_work_side(g.pos): return Vector3(g.FRONT[0].x,1.46,-4.186)
+	return desk.shelf(0)+desk.offset(g)+Vector3.UP*.28
+
 func hud(ui):
 	var g=ui.g
 	var s=g.state
 	var steps=[
 		["Espresso zubereiten","Schau zur Maschine links hinten.","Drücke E und wähle 1 × Espresso."],
-		["An der Kasse servieren","Dreh dich zum Gast und drücke E","an der Kasse. Wähle Bar oder Karte."],
+		["Espresso nehmen","Schau auf die fertige Tasse","und nimm sie mit E."],
 		["Bohnen bestellen","Öffne mit M das Büro. Wähle Einkauf,","dann + bei Hausröstung und Bestellen."],
 		["Paket abholen","Folge dem Weg vor die Eingangstür.","Nimm das Paket mit E auf."],
 		["Lieferung einräumen","Geh rechts hinter der Theke ins Lager.","Drücke am Wareneingang E."]]
 	var row=steps[clampi(stage,0,4)]
 	if stage==0 and s.jobs[0]>0: row=["Espresso läuft","Tippe im grünen Bereich nochmals E","für einen Qualitätsbonus."]
 	if stage==1 and s.time<s.arrive: row=["Dein Testgast kommt","Warte kurz an der Kasse.","Der Espresso ist schon fertig."]
+	elif stage==1 and s.hands.has(1): row=["Espresso servieren","Dreh dich zum Gast und stell die Tasse","mit E auf der Theke ab."]
+	elif stage==1 and g.pass_desk.ready(g): row=["Kassieren","Schau auf die Kasse und drücke E.","Espresso antippen, dann Bar oder Karte."]
 	if stage==3 and s.time<s.arrival: row[2]="Lieferung in %d Sekunden."%ceili(s.arrival-s.time)
 	if stage in [0,1,3,4]:
 		var station=[0,3,-1,12,13][stage]
 		var point=g.POINTS[station]
 		var marker=Vector3(point.x,1.93 if station!=12 else 1.05,point.y)
-		if g.pos.distance_to(point)<3.3 and !g.cam.is_position_behind(marker):
+		if stage==1 and s.time>=s.arrive and !s.hands.has(1) and !g.pass_desk.ready(g): marker=cup(g)
+		if g.pos.distance_to(Vector2(marker.x,marker.z))<3.3 and !g.cam.is_position_behind(marker):
 			var pixel=g.cam.unproject_position(marker)
 			if Rect2(24,128,1392,491).has_point(pixel):
 				ui.draw_circle(pixel,13,Color("152732df"))
