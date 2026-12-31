@@ -37,7 +37,7 @@ func oven_panel(c):
 func build(c):
 	Fit.put(c,"Lagertafel")
 	Fit.put(c,"Papiertonne")
-	panel=c.signpost("",5.75,1.86,-8.51,.093,-PI/2)
+	panel=c.signpost("",5.75,1.85,-8.51,.135,-PI/2)
 	stock=c.signpost("",3.213,2.53,-7.55,.085,PI/2)
 	empty=Node3D.new()
 	c.add_child(empty)
@@ -56,7 +56,7 @@ func update(s,food):
 	stock.text="BOHNEN %d    MILCH %d    TEIG %d    KÄSE %d"%s.pantry
 	empty.visible=s.empties>0 and !s.trash_owner
 	trash.text="Leerkartons × %d"%s.empties if empty.visible else ""
-	panel.text="K I E Z    /    TAG %02d\n\n%s\n%d Punkte   ·   %d Gäste\n%d von 20 Produkten\n%d Lieferungen\n\nE   /   Talente"%[s.day,Progress.status(s),Progress.points(s),s.sold,preload("res://spielsystem/sortiment.gd").available(s).size(),s.delivery_count]
+	panel.text="K I E Z    /    TAG %02d\n\n%s\nTalentpunkte: %d   ·   Gäste: %d\n%d von 20 Produkten\nLieferungen: %d\n\nE   /   Talente"%[s.day,Progress.status(s),Progress.points(s),s.sold,preload("res://spielsystem/sortiment.gd").available(s).size(),s.delivery_count]
 	for l in heat: l.light_energy=.0
 	var rows=PackedStringArray()
 	for id in pastries:
