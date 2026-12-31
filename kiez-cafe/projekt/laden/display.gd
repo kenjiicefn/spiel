@@ -77,7 +77,7 @@ func showcase(c):
 	for i in 7:
 		var x=-3.29+i*.298
 		var p=Vector3(x,1.323,-1.)
-		var tag=c.signpost("",x,1.289,-.65,.028)
+		var tag=c.signpost("",x,1.242,-.65,.028)
 		tag.rotation.x=-.19
 		counter.append([p,tag,null,null])
 

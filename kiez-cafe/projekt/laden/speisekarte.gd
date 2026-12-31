@@ -42,6 +42,11 @@ static func fit(l,text,width,size):
 	l.pixel_size=minf(size/l.font_size,width/maxf(1.,length))
 	l.text=text
 
+# The small dishes lie almost flat on the board. Standing out further they
+# slide over the names when seen from the side.
+static func place_icon(icon,at,grow):
+	icon.transform=Transform3D(Basis.from_scale(Vector3(1,1,.22))*Basis(Vector3.RIGHT,.83).scaled(Vector3.ONE*.44*grow),Vector3(at.x,at.y-.016*grow,.108+.006*grow))
+
 func build(city):
 	for tv in [false,true]:
 		var node=Node3D.new()
@@ -67,9 +72,7 @@ func build(city):
 				var price=label(node,Vector3(x+cell-.058,y,.107),.1,accent,HORIZONTAL_ALIGNMENT_RIGHT)
 				var icon=Node3D.new()
 				node.add_child(icon)
-				icon.position=Vector3(x+.141,y-.016,.164)
-				icon.scale=Vector3.ONE*.44
-				icon.rotation.x=.83
+				place_icon(icon,Vector2(x+.141,y),1.)
 				fields.append([dot,product,price,icon])
 		rows.append(fields)
 
@@ -130,8 +133,7 @@ func update(s,b,food):
 		var left=trio[0].position.x-.043
 		for l in 3: trio[l].position.y=y
 		trio[1].position.x=left+.25*grow
-		icon.position=Vector3(left+.162*grow,y-.016*grow,.164)
-		icon.scale=Vector3.ONE*.44*grow
+		place_icon(icon,Vector2(left+.162*grow,y),grow)
 		if icon.get_meta("dish",-1)!=id:
 			for previous in icon.get_children():
 				previous.hide()
