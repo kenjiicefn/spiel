@@ -33,12 +33,42 @@
    "head_sha": "30bae8c57e51a23a480c06a531e10d53a7b0820d",
    "display_title": "Merge pull request #419 from kenjiicefn/team/stadt",
    "created_at": "2026-12-31T09:48:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.256",
+   "combined": true,
+   "file": {
+    "id": 18319663397,
+    "size_in_bytes": 185876256,
+    "expires_at": "2027-01-30T09:49:22Z",
+    "created_at": "2026-12-31T09:49:30Z"
+   }
+  },
+  {
+   "id": 52942489882,
+   "run_number": 1661,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "30bae8c57e51a23a480c06a531e10d53a7b0820d",
+   "display_title": "Merge pull request #419 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T09:48:05Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.256",
+   "combined": false,
+   "file": {
+    "id": 18320681480,
+    "size_in_bytes": 185875816,
+    "expires_at": "2027-01-30T09:49:06Z",
+    "created_at": "2026-12-31T09:49:15Z"
+   }
   },
   {
    "id": 52942481488,
@@ -47,8 +77,8 @@
    "head_sha": "40624fcb758b3b52f39720d979c28d45f2c17520",
    "display_title": "Merge pull request #418 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T09:48:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -643,51 +673,7 @@
     "expires_at": "2027-01-30T09:35:59Z",
     "created_at": "2026-12-31T09:36:07Z"
    }
-  },
-  {
-   "id": 52940522716,
-   "run_number": 1638,
-   "head_branch": "team/interface",
-   "head_sha": "a727febd2cfbaf9a5fbef4c6e10dbe4bc528889e",
-   "display_title": "Neue Spielanzeige und neues Startmenü",
-   "created_at": "2026-12-31T09:33:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.233",
-   "combined": true,
-   "file": {
-    "id": 18319292240,
-    "size_in_bytes": 184921807,
-    "expires_at": "2027-01-30T09:35:11Z",
-    "created_at": "2026-12-31T09:35:19Z"
-   }
-  },
-  {
-   "id": 52940522716,
-   "run_number": 1638,
-   "head_branch": "team/interface",
-   "head_sha": "a727febd2cfbaf9a5fbef4c6e10dbe4bc528889e",
-   "display_title": "Neue Spielanzeige und neues Startmenü",
-   "created_at": "2026-12-31T09:33:53Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.233",
-   "combined": false,
-   "file": {
-    "id": 18319427315,
-    "size_in_bytes": 185373554,
-    "expires_at": "2027-01-30T09:34:40Z",
-    "created_at": "2026-12-31T09:34:47Z"
-   }
   }
  ],
- "at": 1798710504820
+ "at": 1798710584758
 }
