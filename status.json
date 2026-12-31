@@ -27,13 +27,27 @@
  ],
  "runs": [
   {
+   "id": 52906523968,
+   "run_number": 1591,
+   "head_branch": "team/spielsystem",
+   "head_sha": "833ff9b5fc228c473f94059a7f7d48499a9194cb",
+   "display_title": "Jule sucht den Heimweg nicht mehr in jedem Bild",
+   "created_at": "2026-12-31T05:10:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52906517414,
    "run_number": 1590,
    "head_branch": "team/spielsystem",
    "head_sha": "833ff9b5fc228c473f94059a7f7d48499a9194cb",
    "display_title": "Jule sucht den Heimweg nicht mehr in jedem Bild",
    "created_at": "2026-12-31T05:10:15Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +61,7 @@
    "head_sha": "ffa61b9882b8e749e4fcca9393c15d6e5a709889",
    "display_title": "Merge pull request #395 from kenjiicefn/team/npc",
    "created_at": "2026-12-31T05:10:12Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -629,73 +643,7 @@
     "expires_at": "2027-01-30T04:07:55Z",
     "created_at": "2026-12-31T04:08:03Z"
    }
-  },
-  {
-   "id": 52898749397,
-   "run_number": 1569,
-   "head_branch": "team/npc",
-   "head_sha": "51622e38c644290448a963afda2412c5015b70b3",
-   "display_title": "Terrasse füllt sich bei schlechtem Wetter zuletzt",
-   "created_at": "2026-12-31T04:06:35Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.164",
-   "combined": true,
-   "file": {
-    "id": 18303270386,
-    "size_in_bytes": 185251181,
-    "expires_at": "2027-01-30T04:07:43Z",
-    "created_at": "2026-12-31T04:07:49Z"
-   }
-  },
-  {
-   "id": 52898746928,
-   "run_number": 1568,
-   "head_branch": "team/laden",
-   "head_sha": "521ad7c68fd26821e2c8f707698ba219ddd7b312",
-   "display_title": "Weicher Sonnenuntergang",
-   "created_at": "2026-12-31T04:06:34Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.163",
-   "combined": true,
-   "file": {
-    "id": 18302781431,
-    "size_in_bytes": 185251182,
-    "expires_at": "2027-01-30T04:07:48Z",
-    "created_at": "2026-12-31T04:07:55Z"
-   }
-  },
-  {
-   "id": 52898746928,
-   "run_number": 1568,
-   "head_branch": "team/laden",
-   "head_sha": "521ad7c68fd26821e2c8f707698ba219ddd7b312",
-   "display_title": "Weicher Sonnenuntergang",
-   "created_at": "2026-12-31T04:06:34Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.163",
-   "combined": false,
-   "file": {
-    "id": 18301794548,
-    "size_in_bytes": 183743030,
-    "expires_at": "2027-01-30T04:07:39Z",
-    "created_at": "2026-12-31T04:07:48Z"
-   }
   }
  ],
- "at": 1798693817955
+ "at": 1798693832235
 }
