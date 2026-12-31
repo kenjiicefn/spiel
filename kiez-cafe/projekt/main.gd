@@ -622,7 +622,8 @@ func wanted():
 # What E does at this place right now, including the reason when it does nothing.
 func station_hint(id):
 	if id==13 and carrying: return "E   ·   Paket einräumen"
-	if id==3 and state.open and state.time>=state.arrive: return "Kasse   ·   "+order_name()+" servieren"
+	if id==3 and state.open and state.time>=state.arrive:
+		return "E   ·   Kassieren" if pass_desk.ready(self) else "Kasse   ·   "+order_name()+" servieren"
 	if id<2:
 		if state.jobs[id]>0:
 			var point=1.-state.jobs[id]/maxf(.01,state.lengths[id])

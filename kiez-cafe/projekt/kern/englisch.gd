@@ -2725,4 +2725,5 @@ const TEXTE={
 	"mit E auf der Theke ab.":"down on the counter with E.",
 	"Schau auf die Kasse und drücke E.":"Look at the till and press E.",
 	"Espresso antippen, dann Bar oder Karte.":"Tap the espresso, then cash or card.",
+	"E   ·   Kassieren":"E   ·   Take payment",
 }
