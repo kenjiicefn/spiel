@@ -27,6 +27,104 @@
  ],
  "runs": [
   {
+   "id": 52877737830,
+   "run_number": 1477,
+   "head_branch": "team/interface",
+   "head_sha": "486d5cd493c9b39f93d84da79104da67e7bc00ee",
+   "display_title": "Einzahl und Mehrzahl in Menüs",
+   "created_at": "2026-12-31T01:20:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52877732868,
+   "run_number": 1476,
+   "head_branch": "team/laden",
+   "head_sha": "798beb2391399d862330fc6f8990cf895043d548",
+   "display_title": "Menütafel und Infotafel gut lesbar",
+   "created_at": "2026-12-31T01:20:03Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52877728694,
+   "run_number": 1475,
+   "head_branch": "team/laden",
+   "head_sha": "798beb2391399d862330fc6f8990cf895043d548",
+   "display_title": "Menütafel und Infotafel gut lesbar",
+   "created_at": "2026-12-31T01:20:02Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52877723685,
+   "run_number": 1474,
+   "head_branch": "team/ausbau",
+   "head_sha": "4faed07af838b6212d1c3a40a6bdd153d462a776",
+   "display_title": "Geschlossene Ladenfront statt kahler Wand",
+   "created_at": "2026-12-31T01:20:00Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52877719420,
+   "run_number": 1473,
+   "head_branch": "team/ausbau",
+   "head_sha": "4faed07af838b6212d1c3a40a6bdd153d462a776",
+   "display_title": "Geschlossene Ladenfront statt kahler Wand",
+   "created_at": "2026-12-31T01:19:58Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52877716029,
+   "run_number": 1472,
+   "head_branch": "team/kern",
+   "head_sha": "9bb9218651f115fee66d5c09f7e4ccf49ac53b3c",
+   "display_title": "Einzahl und Mehrzahl in Hinweisen, englische Texte",
+   "created_at": "2026-12-31T01:19:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52877710881,
+   "run_number": 1471,
+   "head_branch": "team/kern",
+   "head_sha": "9bb9218651f115fee66d5c09f7e4ccf49ac53b3c",
+   "display_title": "Einzahl und Mehrzahl in Hinweisen, englische Texte",
+   "created_at": "2026-12-31T01:19:54Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52875555384,
    "run_number": 1470,
    "head_branch": "cafe-weiterentwicklung",
@@ -645,117 +743,7 @@
     "expires_at": "2027-01-30T00:51:06Z",
     "created_at": "2026-12-31T00:51:13Z"
    }
-  },
-  {
-   "id": 52870291736,
-   "run_number": 1449,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c41f6c511c44ded318de1c15e40aa12653d613d7",
-   "display_title": "Merge pull request #349 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-31T00:26:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.44",
-   "combined": true,
-   "file": {
-    "id": 18290940419,
-    "size_in_bytes": 181467019,
-    "expires_at": "2027-01-30T00:27:02Z",
-    "created_at": "2026-12-31T00:27:08Z"
-   }
-  },
-  {
-   "id": 52870291736,
-   "run_number": 1449,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "c41f6c511c44ded318de1c15e40aa12653d613d7",
-   "display_title": "Merge pull request #349 from kenjiicefn/team/stadt",
-   "created_at": "2026-12-31T00:26:01Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.44",
-   "combined": false,
-   "file": {
-    "id": 18289179285,
-    "size_in_bytes": 181466577,
-    "expires_at": "2027-01-30T00:27:01Z",
-    "created_at": "2026-12-31T00:27:07Z"
-   }
-  },
-  {
-   "id": 52869973797,
-   "run_number": 1448,
-   "head_branch": "team/stadt",
-   "head_sha": "e0481e343b04077197ce4d397a29f17f4d5ce27a",
-   "display_title": "Freier Feinkost-Eingang, Treppenhaus, Seitenwände und Ziegel",
-   "created_at": "2026-12-31T00:23:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.43",
-   "combined": true,
-   "file": {
-    "id": 18290557612,
-    "size_in_bytes": 181466954,
-    "expires_at": "2027-01-30T00:24:59Z",
-    "created_at": "2026-12-31T00:25:06Z"
-   }
-  },
-  {
-   "id": 52869973797,
-   "run_number": 1448,
-   "head_branch": "team/stadt",
-   "head_sha": "e0481e343b04077197ce4d397a29f17f4d5ce27a",
-   "display_title": "Freier Feinkost-Eingang, Treppenhaus, Seitenwände und Ziegel",
-   "created_at": "2026-12-31T00:23:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.43",
-   "combined": false,
-   "file": {
-    "id": 18291150053,
-    "size_in_bytes": 181466577,
-    "expires_at": "2027-01-30T00:24:47Z",
-    "created_at": "2026-12-31T00:24:57Z"
-   }
-  },
-  {
-   "id": 52869965553,
-   "run_number": 1447,
-   "head_branch": "team/stadt",
-   "head_sha": "e0481e343b04077197ce4d397a29f17f4d5ce27a",
-   "display_title": "Freier Feinkost-Eingang, Treppenhaus, Seitenwände und Ziegel",
-   "created_at": "2026-12-31T00:23:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.42",
-   "combined": true,
-   "file": {
-    "id": 18290462616,
-    "size_in_bytes": 181466985,
-    "expires_at": "2027-01-30T00:25:30Z",
-    "created_at": "2026-12-31T00:25:39Z"
-   }
   }
  ],
- "at": 1798679146460
+ "at": 1798680009327
 }
