@@ -65,8 +65,11 @@ func record(s,item,origin=Vector2.ZERO,second=-1):
 	var seat = -1
 	var occupied=s.get("sitting",{}).values()
 	var index = ((s.sold+s.get("lost",0)) - 1) % 12
-	for k in TABLES.size():
-		var j = posmod(index * 3 + k, TABLES.size())
+	var order=range(TABLES.size()).map(func(k): return posmod(index*3+k,TABLES.size()))
+	# In the rain and in winter the tables on the street fill up last.
+	if s.get("weather",0)==2 or floori((s.get("day",1)-1)/7.)%4==3:
+		order=order.filter(func(j): return j not in [8,9,10])+[8,9,10].filter(func(j): return j in order)
+	for j in order:
 		if j >= 4 and j < 8 and !s.level: continue
 		if not TABLES[j].is_finite(): continue
 		if j in [8,9,10] and !s.terrace: continue
