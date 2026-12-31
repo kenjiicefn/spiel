@@ -61,7 +61,7 @@
    "head_sha": "17c3854ce5b632990ce5e4c62c91fdff99090525",
    "display_title": "Menüs im Stil der neuen Anzeige",
    "created_at": "2026-12-31T09:46:20Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -717,5 +717,5 @@
    }
   }
  ],
- "at": 1798710400245
+ "at": 1798710414568
 }
