@@ -143,12 +143,20 @@
    "head_sha": "543fde9c709391cd6d49e7cc6748e417cc358b5f",
    "display_title": "Merge remote-tracking branch 'origin/cafe-weiterentwicklung' into tea…",
    "created_at": "2026-12-31T10:14:13Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.270",
+   "combined": true,
+   "file": {
+    "id": 18322341480,
+    "size_in_bytes": 190100908,
+    "expires_at": "2027-01-30T10:16:17Z",
+    "created_at": "2026-12-31T10:16:25Z"
+   }
   },
   {
    "id": 52945436052,
@@ -727,5 +735,5 @@
    }
   }
  ],
- "at": 1798712167582
+ "at": 1798712192486
 }
