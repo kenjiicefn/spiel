@@ -9,6 +9,7 @@ var tools3d=preload("res://produkte/geraete.gd").new()
 var grill = Node3D.new()
 var stock = []
 var bars = []
+const Desk=preload("res://kern/ausgabe.gd")
 var served = []
 var vip = Node3D.new()
 var line=Node3D.new()
@@ -34,7 +35,7 @@ func _ready():
 	for j in 4:
 		var plate=Node3D.new()
 		add_child(plate)
-		plate.position=Vector3(.34+j*.265,1.05,-1.269)
+		plate.position=Desk.shelf(4+j)
 		preload("res://stadt/viertel.gd").pastry(plate,j)
 		specials.append(plate)
 	for i in 2:
@@ -99,7 +100,7 @@ func _ready():
 		var n = Node3D.new()
 		add_child(n)
 		served.append(n)
-		n.position = Vector3(0.46 + i * 0.241, 1.056, - 0.92)
+		n.position = Desk.shelf(i)
 		Modell.put(n,"Teller" if i<3 else "Toastteller",Vector3.ZERO,null if i<3 else Modell.bakery())
 		var props=preload("res://produkte/barista.gd").new(n)
 		if i<2: props.cup(Vector3(0,.01,0),true,i==1)
@@ -113,8 +114,8 @@ func _ready():
 func update(s, b, dt, w):
 	var offset=s.get("fixtures",{}).get(11,[Vector2(-.4,-1)])[0]-Vector2(-.4,-1)
 	for i in 4:
-		specials[i].position=Vector3(.34+i*.265+offset.x,1.05,-1.269+offset.y)
-		served[i].position=Vector3(.46+i*.241+offset.x,1.056,-.92+offset.y)
+		specials[i].position=Desk.shelf(4+i)+Vector3(offset.x,0,offset.y)
+		served[i].position=Desk.shelf(i)+Vector3(offset.x,0,offset.y)
 	var city=get_parent()
 	if city.has_method("station_point"): line.transform=city.appliances.transform
 	routes.refresh(s,[],[])
