@@ -33,12 +33,42 @@
    "head_sha": "6617ffa04604849955ea9fac6f1fd3cf947acead",
    "display_title": "Seiten für Filialen, Ausrichtung, Gäste und Eigenschaften",
    "created_at": "2026-12-31T10:47:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.297",
+   "combined": true,
+   "file": {
+    "id": 18324855148,
+    "size_in_bytes": 198288480,
+    "expires_at": "2027-01-30T10:48:38Z",
+    "created_at": "2026-12-31T10:48:47Z"
+   }
+  },
+  {
+   "id": 52950738803,
+   "run_number": 1702,
+   "head_branch": "team/interface",
+   "head_sha": "6617ffa04604849955ea9fac6f1fd3cf947acead",
+   "display_title": "Seiten für Filialen, Ausrichtung, Gäste und Eigenschaften",
+   "created_at": "2026-12-31T10:47:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.297",
+   "combined": false,
+   "file": {
+    "id": 18323314849,
+    "size_in_bytes": 198288054,
+    "expires_at": "2027-01-30T10:48:13Z",
+    "created_at": "2026-12-31T10:48:23Z"
+   }
   },
   {
    "id": 52950733546,
@@ -47,12 +77,20 @@
    "head_sha": "6617ffa04604849955ea9fac6f1fd3cf947acead",
    "display_title": "Seiten für Filialen, Ausrichtung, Gäste und Eigenschaften",
    "created_at": "2026-12-31T10:47:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.296",
+   "combined": true,
+   "file": {
+    "id": 18323457964,
+    "size_in_bytes": 198288479,
+    "expires_at": "2027-01-30T10:48:36Z",
+    "created_at": "2026-12-31T10:48:45Z"
+   }
   },
   {
    "id": 52950728359,
@@ -719,5 +757,5 @@
    "common": true
   }
  ],
- "at": 1798714119265
+ "at": 1798714133848
 }
