@@ -33,12 +33,42 @@
    "head_sha": "e0481e343b04077197ce4d397a29f17f4d5ce27a",
    "display_title": "Freier Feinkost-Eingang, Treppenhaus, Seitenwände und Ziegel",
    "created_at": "2026-12-31T00:23:45Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.43",
+   "combined": true,
+   "file": {
+    "id": 18290557612,
+    "size_in_bytes": 181466954,
+    "expires_at": "2027-01-30T00:24:59Z",
+    "created_at": "2026-12-31T00:25:06Z"
+   }
+  },
+  {
+   "id": 52869973797,
+   "run_number": 1448,
+   "head_branch": "team/stadt",
+   "head_sha": "e0481e343b04077197ce4d397a29f17f4d5ce27a",
+   "display_title": "Freier Feinkost-Eingang, Treppenhaus, Seitenwände und Ziegel",
+   "created_at": "2026-12-31T00:23:45Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.43",
+   "combined": false,
+   "file": {
+    "id": 18291150053,
+    "size_in_bytes": 181466577,
+    "expires_at": "2027-01-30T00:24:47Z",
+    "created_at": "2026-12-31T00:24:57Z"
+   }
   },
   {
    "id": 52869965553,
@@ -735,5 +765,5 @@
    }
   }
  ],
- "at": 1798676655677
+ "at": 1798676723627
 }
