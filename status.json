@@ -75,8 +75,8 @@
    "head_sha": "de4dc7283d9710289c2774a90cfe5d80c9c45167",
    "display_title": "Merge pull request #415 from kenjiicefn/team/produkte",
    "created_at": "2026-12-31T09:36:38Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -103,8 +103,8 @@
    "head_sha": "36ad8f57f508dee37c9250aac411acd309271f75",
    "display_title": "Merge pull request #413 from kenjiicefn/team/laden",
    "created_at": "2026-12-31T09:36:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -731,29 +731,7 @@
     "expires_at": "2027-01-30T07:14:20Z",
     "created_at": "2026-12-31T07:14:27Z"
    }
-  },
-  {
-   "id": 52921712139,
-   "run_number": 1629,
-   "head_branch": "team/kern",
-   "head_sha": "1f9a497b404983ba31186a223090e41991216e2b",
-   "display_title": "Kein schwarzer Rand mehr auf Steam Deck und Ultrabreit",
-   "created_at": "2026-12-31T07:13:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.224",
-   "combined": true,
-   "file": {
-    "id": 18311539138,
-    "size_in_bytes": 185397926,
-    "expires_at": "2027-01-30T07:15:09Z",
-    "created_at": "2026-12-31T07:15:17Z"
-   }
   }
  ],
- "at": 1798709877417
+ "at": 1798709894314
 }
