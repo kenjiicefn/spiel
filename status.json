@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52881756075,
+   "run_number": 1497,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "6c96f58e7c6e797d97440766ae8da946158de473",
+   "display_title": "Merge pull request #365 from kenjiicefn/team/ausbau",
+   "created_at": "2026-12-31T01:51:05Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52881527245,
    "run_number": 1496,
    "head_branch": "team/ausbau",
    "head_sha": "ae13b16d1bf823725d1cc9ad442a9a107afa4b4b",
    "display_title": "Lager und Büro: Schilder, Sicherheitsecke, Garderobe",
    "created_at": "2026-12-31T01:49:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.91",
+   "combined": true,
+   "file": {
+    "id": 18294543938,
+    "size_in_bytes": 182840445,
+    "expires_at": "2027-01-30T01:50:48Z",
+    "created_at": "2026-12-31T01:50:56Z"
+   }
+  },
+  {
+   "id": 52881527245,
+   "run_number": 1496,
+   "head_branch": "team/ausbau",
+   "head_sha": "ae13b16d1bf823725d1cc9ad442a9a107afa4b4b",
+   "display_title": "Lager und Büro: Schilder, Sicherheitsecke, Garderobe",
+   "created_at": "2026-12-31T01:49:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.91",
+   "combined": false,
+   "file": {
+    "id": 18293944599,
+    "size_in_bytes": 182839963,
+    "expires_at": "2027-01-30T01:50:21Z",
+    "created_at": "2026-12-31T01:50:31Z"
+   }
   },
   {
    "id": 52881521996,
@@ -637,73 +681,7 @@
     "expires_at": "2027-01-30T01:21:08Z",
     "created_at": "2026-12-31T01:21:16Z"
    }
-  },
-  {
-   "id": 52877728694,
-   "run_number": 1475,
-   "head_branch": "team/laden",
-   "head_sha": "798beb2391399d862330fc6f8990cf895043d548",
-   "display_title": "Menütafel und Infotafel gut lesbar",
-   "created_at": "2026-12-31T01:20:02Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.70",
-   "combined": true,
-   "file": {
-    "id": 18294060806,
-    "size_in_bytes": 181562980,
-    "expires_at": "2027-01-30T01:21:36Z",
-    "created_at": "2026-12-31T01:21:45Z"
-   }
-  },
-  {
-   "id": 52877723685,
-   "run_number": 1474,
-   "head_branch": "team/ausbau",
-   "head_sha": "4faed07af838b6212d1c3a40a6bdd153d462a776",
-   "display_title": "Geschlossene Ladenfront statt kahler Wand",
-   "created_at": "2026-12-31T01:20:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.69",
-   "combined": true,
-   "file": {
-    "id": 18293379434,
-    "size_in_bytes": 181562984,
-    "expires_at": "2027-01-30T01:21:24Z",
-    "created_at": "2026-12-31T01:21:33Z"
-   }
-  },
-  {
-   "id": 52877723685,
-   "run_number": 1474,
-   "head_branch": "team/ausbau",
-   "head_sha": "4faed07af838b6212d1c3a40a6bdd153d462a776",
-   "display_title": "Geschlossene Ladenfront statt kahler Wand",
-   "created_at": "2026-12-31T01:20:00Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.69",
-   "combined": false,
-   "file": {
-    "id": 18292803469,
-    "size_in_bytes": 181562789,
-    "expires_at": "2027-01-30T01:21:13Z",
-    "created_at": "2026-12-31T01:21:20Z"
-   }
   }
  ],
- "at": 1798681851872
+ "at": 1798681874813
 }
