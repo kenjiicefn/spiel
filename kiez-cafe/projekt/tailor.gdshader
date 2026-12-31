@@ -285,14 +285,15 @@ void fragment(){
   // Trimmed hairline: a sideburn that tapers in front of the ear and a clean
   // edge above the nape, both just inside the coloured triangles.
   float up=local.y-(small?1.498:1.64);
-  float front=.054+(up>0.?.5*up:.42*up)-local.z;
+  float front=.054+(up>0.?.5*up:1.05*up)-local.z;
   float low=up+.041-.35*max(0.,-local.z);
   float edge=min(front,low);
   float soft=max(.0006,.7*fwidth(edge));
   // The ear keeps its skin down to the canal, deeper parts are darker.
   float ear=1.-length(vec2(up+.016,local.z-(small?.004:.013))/vec2(small?.036:.039,small?.025:.029));
   float bare=max(1.-smoothstep(-soft,soft,edge),abs(local.x)>.058?smoothstep(0.,.05,ear):0.);
-  c=mix(hair,skin*(1.-.3*smoothstep(.1,.6,ear)*(1.-smoothstep(.066,.079,abs(local.x)))),bare);
+  // Slightly darker, like the strands above it.
+  c=mix(hair*.84,skin*(1.-.3*smoothstep(.1,.6,ear)*(1.-smoothstep(.066,.079,abs(local.x)))),bare);
  }
  if(id==6 || id==7){
   // Round iris on the eyeball, whatever the triangles below it look like.
@@ -337,7 +338,8 @@ void fragment(){
   bool roll=!sleeve && local.y>(small?1.335:1.478) && abs(local.x)<.125;
   float around=atan(local.x-(sleeve?sign(local.x)*.24:0.),local.z)*(sleeve?26.:70.);
   if(band||roll) c*=.8+.09*sin(around)*detail;
-  if(style==2 && !sleeve && !roll && local.z>.02){
+  // The band ends at the collar seam, that part lies in front of the jacket.
+  if(style==2 && !sleeve && local.y<(small?1.317:1.453) && local.z>.02){
    // Overlapping button band. Its edge fades instead of breaking into steps.
    float soft=max(.0012,fwidth(local.x));
    float strip=1.-smoothstep(.015-soft,.015+soft,abs(local.x));
