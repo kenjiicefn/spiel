@@ -33,12 +33,42 @@
    "head_sha": "286d8bdd456e92be6d134fc05ba1d76eea222ead",
    "display_title": "Jahreszeiten auf der Straße",
    "created_at": "2026-12-31T03:55:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.152",
+   "combined": true,
+   "file": {
+    "id": 18300878768,
+    "size_in_bytes": 183743097,
+    "expires_at": "2027-01-30T03:56:33Z",
+    "created_at": "2026-12-31T03:56:40Z"
+   }
+  },
+  {
+   "id": 52897350539,
+   "run_number": 1557,
+   "head_branch": "team/stadt",
+   "head_sha": "286d8bdd456e92be6d134fc05ba1d76eea222ead",
+   "display_title": "Jahreszeiten auf der Straße",
+   "created_at": "2026-12-31T03:55:19Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.152",
+   "combined": false,
+   "file": {
+    "id": 18302730412,
+    "size_in_bytes": 183481136,
+    "expires_at": "2027-01-30T03:56:04Z",
+    "created_at": "2026-12-31T03:56:10Z"
+   }
   },
   {
    "id": 52897346607,
@@ -47,12 +77,20 @@
    "head_sha": "286d8bdd456e92be6d134fc05ba1d76eea222ead",
    "display_title": "Jahreszeiten auf der Straße",
    "created_at": "2026-12-31T03:55:17Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.151",
+   "combined": true,
+   "file": {
+    "id": 18302375491,
+    "size_in_bytes": 183743096,
+    "expires_at": "2027-01-30T03:56:25Z",
+    "created_at": "2026-12-31T03:56:31Z"
+   }
   },
   {
    "id": 52897342692,
@@ -707,29 +745,7 @@
     "expires_at": "2027-01-30T03:14:56Z",
     "created_at": "2026-12-31T03:15:02Z"
    }
-  },
-  {
-   "id": 52892225269,
-   "run_number": 1531,
-   "head_branch": "team/kern",
-   "head_sha": "260aaad9f4b8ba4f3049ad57ad2d6da45372c7de",
-   "display_title": "Servierte Ware steht sichtbar vor dem Gast",
-   "created_at": "2026-12-31T03:13:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.126",
-   "combined": true,
-   "file": {
-    "id": 18298529857,
-    "size_in_bytes": 183366359,
-    "expires_at": "2027-01-30T03:15:09Z",
-    "created_at": "2026-12-31T03:15:18Z"
-   }
   }
  ],
- "at": 1798689395287
+ "at": 1798689409744
 }
