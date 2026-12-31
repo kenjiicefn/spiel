@@ -33,12 +33,42 @@
    "head_sha": "dadfaa13223a601f250e94e4fc73353dda3261c0",
    "display_title": "Merge pull request #360 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T01:22:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.77",
+   "combined": true,
+   "file": {
+    "id": 18293728958,
+    "size_in_bytes": 181562983,
+    "expires_at": "2027-01-30T01:23:55Z",
+    "created_at": "2026-12-31T01:24:02Z"
+   }
+  },
+  {
+   "id": 52878048120,
+   "run_number": 1482,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "dadfaa13223a601f250e94e4fc73353dda3261c0",
+   "display_title": "Merge pull request #360 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T01:22:22Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.77",
+   "combined": false,
+   "file": {
+    "id": 18294440699,
+    "size_in_bytes": 181562498,
+    "expires_at": "2027-01-30T01:23:39Z",
+    "created_at": "2026-12-31T01:23:47Z"
+   }
   },
   {
    "id": 52878009393,
@@ -47,8 +77,8 @@
    "head_sha": "a3c591b20114d0fe00d48a7a7f7a593b4cb4d7b4",
    "display_title": "Merge pull request #359 from kenjiicefn/team/laden",
    "created_at": "2026-12-31T01:22:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -61,8 +91,8 @@
    "head_sha": "74bf46d960087df2798a6e71ce5055bec7d688b7",
    "display_title": "Merge pull request #358 from kenjiicefn/team/ausbau",
    "created_at": "2026-12-31T01:22:01Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "cancelled",
    "actor": {
     "login": "kenjiicefn"
    },
@@ -753,29 +783,7 @@
     "expires_at": "2027-01-30T01:02:47Z",
     "created_at": "2026-12-31T01:02:55Z"
    }
-  },
-  {
-   "id": 52875206116,
-   "run_number": 1456,
-   "head_branch": "team/npc",
-   "head_sha": "ff76165fd7ebd94859533ce2834935a951a6d28e",
-   "display_title": "Glatte Pullover, freie Brauen und natürlichere Haut",
-   "created_at": "2026-12-31T01:01:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.51",
-   "combined": true,
-   "file": {
-    "id": 18293335015,
-    "size_in_bytes": 181468070,
-    "expires_at": "2027-01-30T01:02:37Z",
-    "created_at": "2026-12-31T01:02:44Z"
-   }
   }
  ],
- "at": 1798680200752
+ "at": 1798680261842
 }
