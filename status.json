@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52919707336,
+   "run_number": 1625,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "018aeaee4fe902aac6de4f4a58e4ad0a314ebf87",
+   "display_title": "Merge pull request #407 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T06:58:00Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52919600950,
    "run_number": 1624,
    "head_branch": "cafe-weiterentwicklung",
@@ -703,29 +717,7 @@
     "expires_at": "2027-01-30T05:41:51Z",
     "created_at": "2026-12-31T05:41:59Z"
    }
-  },
-  {
-   "id": 52910231017,
-   "run_number": 1601,
-   "head_branch": "team/laden",
-   "head_sha": "52bc885c61eafcecab6237d20ca9b92f1a8b76f7",
-   "display_title": "Echte Spiegel im Gäste-WC, Lampen im Depot gekürzt",
-   "created_at": "2026-12-31T05:40:51Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.196",
-   "combined": true,
-   "file": {
-    "id": 18305919703,
-    "size_in_bytes": 185310441,
-    "expires_at": "2027-01-30T05:42:38Z",
-    "created_at": "2026-12-31T05:42:46Z"
-   }
   }
  ],
- "at": 1798700278575
+ "at": 1798700288222
 }
