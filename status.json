@@ -47,12 +47,20 @@
    "head_sha": "560fd98ee6ce36113dee1b60fbe103e204669dd9",
    "display_title": "Ruckler durch Wegsuche behoben",
    "created_at": "2026-12-31T05:08:19Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.182",
+   "combined": true,
+   "file": {
+    "id": 18305836192,
+    "size_in_bytes": 185303180,
+    "expires_at": "2027-01-30T05:09:28Z",
+    "created_at": "2026-12-31T05:09:36Z"
+   }
   },
   {
    "id": 52906275329,
@@ -695,29 +703,7 @@
     "expires_at": "2027-01-30T04:07:22Z",
     "created_at": "2026-12-31T04:07:28Z"
    }
-  },
-  {
-   "id": 52898734914,
-   "run_number": 1565,
-   "head_branch": "team/interface",
-   "head_sha": "4402050305978704e7db5ebd1e8fbf99f336d095",
-   "display_title": "Handbuch: Wetter und Jahreszeiten",
-   "created_at": "2026-12-31T04:06:28Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.160",
-   "combined": true,
-   "file": {
-    "id": 18301494808,
-    "size_in_bytes": 183743491,
-    "expires_at": "2027-01-30T04:07:51Z",
-    "created_at": "2026-12-31T04:08:00Z"
-   }
   }
  ],
- "at": 1798693779086
+ "at": 1798693793034
 }
