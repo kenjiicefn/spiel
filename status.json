@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52945163300,
+   "run_number": 1665,
+   "head_branch": "team/produkte",
+   "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
+   "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
+   "created_at": "2026-12-31T10:07:16Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52945159259,
+   "run_number": 1664,
+   "head_branch": "team/produkte",
+   "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
+   "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
+   "created_at": "2026-12-31T10:07:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52945151316,
+   "run_number": 1663,
+   "head_branch": "team/kern",
+   "head_sha": "be6caad78ebb1fbd0cc55703b47741517c73918e",
+   "display_title": "Kaffee: Rechte und englische Texte",
+   "created_at": "2026-12-31T10:07:11Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52945144960,
+   "run_number": 1662,
+   "head_branch": "team/kern",
+   "head_sha": "be6caad78ebb1fbd0cc55703b47741517c73918e",
+   "display_title": "Kaffee: Rechte und englische Texte",
+   "created_at": "2026-12-31T10:07:08Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52942489882,
    "run_number": 1661,
    "head_branch": "cafe-weiterentwicklung",
@@ -541,117 +597,7 @@
     "expires_at": "2027-01-30T09:35:27Z",
     "created_at": "2026-12-31T09:35:35Z"
    }
-  },
-  {
-   "id": 52940590263,
-   "run_number": 1642,
-   "head_branch": "team/ausbau",
-   "head_sha": "7c6c891903fd8a4fabc32c2703fa9d93409902d1",
-   "display_title": "Räume: Modelle gebündelt, leichte Schatten",
-   "created_at": "2026-12-31T09:34:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.237",
-   "combined": true,
-   "file": {
-    "id": 18318534134,
-    "size_in_bytes": 184329475,
-    "expires_at": "2027-01-30T09:35:37Z",
-    "created_at": "2026-12-31T09:35:44Z"
-   }
-  },
-  {
-   "id": 52940590263,
-   "run_number": 1642,
-   "head_branch": "team/ausbau",
-   "head_sha": "7c6c891903fd8a4fabc32c2703fa9d93409902d1",
-   "display_title": "Räume: Modelle gebündelt, leichte Schatten",
-   "created_at": "2026-12-31T09:34:22Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.237",
-   "combined": false,
-   "file": {
-    "id": 18318294684,
-    "size_in_bytes": 184769303,
-    "expires_at": "2027-01-30T09:35:20Z",
-    "created_at": "2026-12-31T09:35:27Z"
-   }
-  },
-  {
-   "id": 52940584993,
-   "run_number": 1641,
-   "head_branch": "team/ausbau",
-   "head_sha": "7c6c891903fd8a4fabc32c2703fa9d93409902d1",
-   "display_title": "Räume: Modelle gebündelt, leichte Schatten",
-   "created_at": "2026-12-31T09:34:20Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.236",
-   "combined": true,
-   "file": {
-    "id": 18319952177,
-    "size_in_bytes": 184329477,
-    "expires_at": "2027-01-30T09:36:11Z",
-    "created_at": "2026-12-31T09:36:19Z"
-   }
-  },
-  {
-   "id": 52940552285,
-   "run_number": 1640,
-   "head_branch": "team/laden",
-   "head_sha": "a47bc579abcfb74cec05d04cfe1cbe7de482d327",
-   "display_title": "Café: Modelle gebündelt, leichte Schatten",
-   "created_at": "2026-12-31T09:34:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.235",
-   "combined": true,
-   "file": {
-    "id": 18320181317,
-    "size_in_bytes": 184921819,
-    "expires_at": "2027-01-30T09:35:26Z",
-    "created_at": "2026-12-31T09:35:34Z"
-   }
-  },
-  {
-   "id": 52940552285,
-   "run_number": 1640,
-   "head_branch": "team/laden",
-   "head_sha": "a47bc579abcfb74cec05d04cfe1cbe7de482d327",
-   "display_title": "Café: Modelle gebündelt, leichte Schatten",
-   "created_at": "2026-12-31T09:34:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.235",
-   "combined": false,
-   "file": {
-    "id": 18318324359,
-    "size_in_bytes": 184607480,
-    "expires_at": "2027-01-30T09:34:53Z",
-    "created_at": "2026-12-31T09:35:01Z"
-   }
   }
  ],
- "at": 1798710600203
+ "at": 1798711639508
 }
