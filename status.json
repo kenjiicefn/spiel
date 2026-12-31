@@ -61,12 +61,42 @@
    "head_sha": "23519d4c9a7274843cd65869a8b4799c594e6e6d",
    "display_title": "Merge pull request #394 from kenjiicefn/team/laden",
    "created_at": "2026-12-31T05:08:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.181",
+   "combined": true,
+   "file": {
+    "id": 18306255526,
+    "size_in_bytes": 185303184,
+    "expires_at": "2027-01-30T05:09:17Z",
+    "created_at": "2026-12-31T05:09:24Z"
+   }
+  },
+  {
+   "id": 52906275329,
+   "run_number": 1586,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "23519d4c9a7274843cd65869a8b4799c594e6e6d",
+   "display_title": "Merge pull request #394 from kenjiicefn/team/laden",
+   "created_at": "2026-12-31T05:08:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.181",
+   "combined": false,
+   "file": {
+    "id": 18306325954,
+    "size_in_bytes": 185301155,
+    "expires_at": "2027-01-30T05:09:06Z",
+    "created_at": "2026-12-31T05:09:13Z"
+   }
   },
   {
    "id": 52906028699,
@@ -687,51 +717,7 @@
     "expires_at": "2027-01-30T04:07:51Z",
     "created_at": "2026-12-31T04:08:00Z"
    }
-  },
-  {
-   "id": 52898732828,
-   "run_number": 1564,
-   "head_branch": "team/kern",
-   "head_sha": "b4bb25f2162975cab52803a76e4bf1d0e733452a",
-   "display_title": "Handbuch: Wetter und Jahreszeiten übersetzt",
-   "created_at": "2026-12-31T04:06:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.159",
-   "combined": true,
-   "file": {
-    "id": 18301854696,
-    "size_in_bytes": 183743491,
-    "expires_at": "2027-01-30T04:07:33Z",
-    "created_at": "2026-12-31T04:07:39Z"
-   }
-  },
-  {
-   "id": 52898732828,
-   "run_number": 1564,
-   "head_branch": "team/kern",
-   "head_sha": "b4bb25f2162975cab52803a76e4bf1d0e733452a",
-   "display_title": "Handbuch: Wetter und Jahreszeiten übersetzt",
-   "created_at": "2026-12-31T04:06:27Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.159",
-   "combined": false,
-   "file": {
-    "id": 18301843592,
-    "size_in_bytes": 183742062,
-    "expires_at": "2027-01-30T04:07:34Z",
-    "created_at": "2026-12-31T04:07:43Z"
-   }
   }
  ],
- "at": 1798693743659
+ "at": 1798693779086
 }
