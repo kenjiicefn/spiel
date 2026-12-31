@@ -79,7 +79,7 @@ static func purchase(u):
 	for j in 3:
 		u.btn(["Sortiment","Pakete","Warenkorb"][j],331+j*151,150,144,43,u.select_aisle.bind(j),u.INK if u.aisle==j else u.PAPER,17)
 	if !g.lesson.active:
-		u.txt("%d Pakete"%u.cart.reduce(func(a,b): return a+b,0),786,148,160,47,17,u.SOFT,1)
+		u.txt("Pakete: %d"%u.cart.reduce(func(a,b): return a+b,0),786,148,160,47,17,u.SOFT,1)
 		u.btn(g.biz.M.SUPPLIERS[s.supplier]+"   ›",972,150,371,43,g.send.bind(400),PALE,17,!g.can_manage(1))
 	var event="Feiertag" if s.day%7==0 else ("Preiskampf" if s.day%5==0 else "Normalbetrieb")
 	u.txt("Übung · Eine Hausröstung hinzufügen und bestellen." if g.lesson.active else "%s   /   %s   ·   %d s Lieferzeit   ·   %s"%[g.biz.M.SEASON[g.biz.M.season(s)],event,g.biz.M.seconds(s),"Mindestens 20 Einheiten" if s.supplier==1 else "Versandfrei ab 20 €"],94,201,1222,36,17,u.SOFT)
@@ -131,7 +131,7 @@ static func purchase(u):
 		u.txt(u.B.ING[j]+(" · %d fällig"%expiry if expiry else ""),943,y,169,33,15,u.SOFT if !expiry else "994320")
 		for c in 3:
 			u.txt([str(s.pantry[j]),str(free),"+%d"%extra][c],1094+c*76,y,74,33,17,"aa3929" if c==2 and extra>free else u.INK,2)
-		if extra>free and !reason: reason="%s · %d Plätze fehlen"%[u.B.ING[j],extra-free]
+		if extra>free and !reason: reason="%s · Fehlende Plätze: %d"%[u.B.ING[j],extra-free]
 	u.box(944,487,376,1,LINE,0)
 	u.txt("Versand",944,495,174,30,17,u.SOFT)
 	u.txt("%d €"%fee,1134,495,186,30,17,u.SOFT,2)

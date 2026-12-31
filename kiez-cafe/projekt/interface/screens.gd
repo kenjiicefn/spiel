@@ -995,7 +995,7 @@ func board():
 	txt(P.status(s), 513, 147, 455, 49, 22, GREEN)
 	meter(514, 198, 376, GREEN, P.fraction(s))
 	box(1057, 149, 287, 56, INK)
-	txt("%d Punkte verfügbar" % free, 1057, 149, 287, 56, 21, GOLD, 1)
+	txt("Verfügbare Punkte: %d" % free, 1057, 149, 287, 56, 21, GOLD, 1)
 	if academy:
 		show_academy(s,free)
 		return
@@ -1043,7 +1043,7 @@ func board():
 func projects():
 	var s=g.state
 	if s.has("district"): tab("Anfahrt & Werbung",800,150,285,46,"viertel",GREEN)
-	header("Projekte   /   %d Punkte"%P.points(s),"Jedes Projekt kostet einen Talentpunkt und den angegebenen Betrag. Jan lässt eine Portion für den Laden übrig.")
+	header("Projekte   /   Punkte: %d"%P.points(s),"Jedes Projekt kostet einen Talentpunkt und den angegebenen Betrag. Jan lässt eine Portion für den Laden übrig.")
 	tab("Zur Tafel",1110,150,235,48,"board",GOLD)
 	for i in 6:
 		var plan=B.PLANS[i]
@@ -1127,7 +1127,7 @@ func design_shop():
 
 func recipes(at_oven):
 	var s=g.state
-	header("Patisserie   /   %d Gäste bedient"%s.sold,"Je 10 verkaufte Stück steigt der Preis der Sorte um 1 € bis maximal +3 €. Gebacken wird am Ofen.")
+	header("Patisserie   /   Bediente Gäste: %d"%s.sold,"Je 10 verkaufte Stück steigt der Preis der Sorte um 1 € bis maximal +3 €. Gebacken wird am Ofen.")
 	if at_oven: tab("Zur Backstube",1105,148,235,45,"oven",GOLD)
 	for j in 4:
 		var t=Shop.TREATS[j]
@@ -1555,10 +1555,10 @@ func counter_page(name):
 			if s.get("blend_bill",0): lines[4]+="   ·   Sirup und Pflanzendrinks %d €"%s.blend_bill
 			var ad=s.get("ad_result",[])
 			if ad.size()==5 and (ad[2] or ad[4]):
-				lines.append("Werbung · %d Gäste · %d Käufe · Kosten %d € · Netto %+d € · Anfahrt %d €"%[ad[0],ad[1],ad[2],ad[3]-ad[2],ad[4]])
+				lines.append("Werbung · Gäste: %d · Käufe: %d · Kosten %d € · Netto %+d € · Anfahrt %d €"%[ad[0],ad[1],ad[2],ad[3]-ad[2],ad[4]])
 			var fleet=s.get("branch_result",[])
 			if fleet.size()==4 and (fleet[0] or fleet[2]):
-				lines.append("Lieferwagen · %d Touren · +%d €   ·   Filiale · %d Gäste · %+d €"%fleet)
+				lines.append("Lieferwagen · Touren: %d · +%d €   ·   Filiale · Gäste: %d · %+d €"%fleet)
 			for i in lines.size(): txt(lines[i],380,202+i*minf(27.,274./lines.size()),680,27,21 if i==6 else 16,GREEN if i==6 else INK)
 			var rater=s.get("last_reviews",[0])
 			box(378,481,680,113,INK,7)
@@ -1566,7 +1566,7 @@ func counter_page(name):
 				txt("Heute noch keine Gästebewertungen",395,514,645,43,20,PAPER,1)
 			else:
 				var avg=float(rater[1]+rater[2]+rater[3]+rater[4])/(4*rater[0])
-				txt("Gästestimmen   ·   %d Bons   ·   %.1f / 5"%[rater[0],avg],398,487,635,35,19,GOLD)
+				txt("Gästestimmen   ·   Bons: %d   ·   %.1f / 5"%[rater[0],avg],398,487,635,35,19,GOLD)
 				for i in 4:
 					var title=["Einrichtung","Wartezeit","Wohlbefinden","Musik"][i]
 					txt("%s   %.1f / 5"%[title,float(rater[i+1])/rater[0]],398+i%2*325,524+floori(i/2.)*31,318,30,17,PAPER)

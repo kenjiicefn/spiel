@@ -79,7 +79,7 @@ func page(u):
 			u.txt(["Motiv","Zielgruppe","Laufzeit","Budget"][k],845,269+k*63,124,45,17,u.SOFT)
 			u.btn(labels[k]+"   ›",965,269+k*63,351,45,option.bind(u,k),"edf1ef",17)
 		var msg="Nur im Spiel · %d € insgesamt. Wiederholungen wirken schwächer."%(price*days)
-		if !s.campaign.is_empty(): msg="%s · noch %d Tage · %d €/Tag"%[g.FOOD[s.campaign[0]],s.campaign[2],s.campaign[3]]
+		if !s.campaign.is_empty(): msg="%s · Resttage: %d · %d €/Tag"%[g.FOOD[s.campaign[0]],s.campaign[2],s.campaign[3]]
 		u.txt(msg,848,524,462,64,17,u.SOFT,0,true)
 		var locked=!g.can_manage(1) or u.P.rank(s)<8 or s.money<price or !s.campaign.is_empty() or s.minute>=1200
 		var title="Kampagne starten" if !locked else ("Bereits aktiv" if !s.campaign.is_empty() else ("Ab Stufe 8" if u.P.rank(s)<8 else "Budget oder Freigabe fehlt"))
