@@ -2,18 +2,18 @@ extends RefCounted
 
 const PATHS = ["Personal", "Küche", "Einkauf", "Gastraum"]
 const NODES = [
-	["Mika", "Einkauf einstellen · 32 €", 18], 
-	["Noa", "Barista einstellen · 65 €", 19], 
-	["Sam", "Service einstellen · 99 €", 20], 
-	["Kontaktgrill", "Toast anbieten · 35 €", 7], 
-	["Profigeräte", "Doppeltes Tempo · 50 €", 8], 
-	["Doppelportion", "Speisen doppelt · 95 €", 9],
+	["Mika", "Einkauf einstellen · 90 €", 18], 
+	["Noa", "Barista einstellen · 190 €", 19], 
+	["Sam", "Service einstellen · 290 €", 20], 
+	["Kontaktgrill", "Toast anbieten · 45 €", 7], 
+	["Profigeräte", "Doppeltes Tempo · 140 €", 8], 
+	["Doppelportion", "Speisen doppelt · 320 €", 9],
 	["Großhandel", "Große Lieferung · 39 €", 25], 
 	["Expresskurier", "Lieferzeit 6 statt 12 s", -1], 
 	["Marktvertrag", "2 € Rabatt pro Markteinkauf", -1], 
-	["Nebenraum", "66 m² mehr Platz · 85 €", 6], 
-	["Sommerterrasse", "Drei Außentische · 110 €", 13], 
-	["Premiumkarte", "Je Produkt +1 € · 70 €", 10]]
+	["Nebenraum", "66 m² mehr Platz · 480 €", 6], 
+	["Sommerterrasse", "Drei Außentische · 780 €", 13], 
+	["Premiumkarte", "Je Produkt +1 € · 260 €", 10]]
 const MASTER = [
 	["Teamgeist", "+2 € Schichtbonus je Rang", 8], 
 	["Feinschliff", "3 % schneller je Rang", 8], 

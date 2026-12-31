@@ -2,19 +2,19 @@ extends RefCounted
 
 const P=preload("res://ausbau/progress.gd")
 const MACHINES=[
-	["Steinbackofen",3,120,"Landbrot","Käsebrot"],
-	["Waffeleisen",5,195,"Butterwaffel","Mokkawaffel"],
-	["Eismaschine",8,360,"Milcheis","Espresso-Eis"],
-	["Teigwalze",12,540,"Baguette","Käsestange"],
-	["Milchmixer",16,720,"Milchshake","Frappé"],
-	["Paninipresse",22,990,"Panino","Doppelpanino"]]
+	["Steinbackofen",3,180,"Landbrot","Käsebrot"],
+	["Waffeleisen",5,360,"Butterwaffel","Mokkawaffel"],
+	["Eismaschine",8,680,"Milcheis","Espresso-Eis"],
+	["Teigwalze",12,1100,"Baguette","Käsestange"],
+	["Milchmixer",16,1600,"Milchshake","Frappé"],
+	["Paninipresse",22,2300,"Panino","Doppelpanino"]]
 const PROJECTS=[
-	["Regallager",3,150,"Anbau hinter dem Wareneingang · +2 pro gelieferter Zutat"],
-	["Galerie",9,650,"Treppe im Nebenraum · Obergeschoss und +2 € pro Gast"],
-	["Mehlvorrat",11,350,"Jede Lieferung mit Teig bringt 6 Portionen mehr"],
-	["Schnellprogramme",19,890,"Neue Maschinen arbeiten 30 % schneller"],
-	["Feinkost",28,1500,"+1 € je Produkt aus dem Maschinenpark"],
-	["Meisterbetrieb",40,2600,"Zwei weitere Portionen pro neuer Produktion"]]
+	["Regallager",3,260,"Anbau hinter dem Wareneingang · +2 pro gelieferter Zutat"],
+	["Galerie",9,1400,"Treppe im Nebenraum · Obergeschoss und +2 € pro Gast"],
+	["Mehlvorrat",11,700,"Jede Lieferung mit Teig bringt 6 Portionen mehr"],
+	["Schnellprogramme",19,1900,"Neue Maschinen arbeiten 30 % schneller"],
+	["Feinkost",28,3400,"+1 € je Produkt aus dem Maschinenpark"],
+	["Meisterbetrieb",40,6000,"Zwei weitere Portionen pro neuer Produktion"]]
 const RECIPES=["Teig","Teig + Käse","Teig + Milch","Teig + Bohnen","Milch","Milch + Bohnen","Teig","Teig + Käse","Milch","Milch + Bohnen","Teig + Käse","Teig + Milch + Käse"]
 const SITES=[Vector2(6.75,-3.96),Vector2(8.35,-3.96),Vector2(9.95,-3.96),Vector2(6.75,-1.7),Vector2(8.35,-1.7),Vector2(9.95,-1.7)]
 # Socket per device in a newly opened rear kitchen.
