@@ -350,6 +350,8 @@ func setup_care():
 	jule.add_child(mop)
 	Modell.put(mop,"Wischmopp")
 
+# Seconds until Jule looks for her way home again, see sauber.gd.
+var care_wait=0.
 func update_care(s,dt):
 	jule.visible=s.get("care",0)==1 and (!s.has("duty") or s.duty[3])
 	if !jule.visible:

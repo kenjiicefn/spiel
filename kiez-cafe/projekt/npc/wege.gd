@@ -44,8 +44,10 @@ func open(cell: Vector2i):
 
 func clear_line(a: Vector2, b: Vector2):
 	var steps = maxi(1, ceili(a.distance_to(b) / (.055 if service else .09)))
-	for i in range(steps + 1):
-		if not city.allowed(a.lerp(b, float(i) / steps)): return false
+	# Spread samples first: a wall in the way shows up after a few of them.
+	for offset in [0,4,2,6,1,3,5,7]:
+		for i in range(offset,steps+1,8):
+			if not city.allowed(a.lerp(b, float(i) / steps)): return false
 	return true
 
 # Leave space beside shortcuts so a different frame rate cannot clip a corner.
@@ -53,6 +55,22 @@ func shortcut(a,b):
 	if !clear_line(a,b): return false
 	var margin=(b-a).normalized().orthogonal()*.055
 	return clear_line(a+margin,b+margin) and clear_line(a-margin,b-margin)
+
+# Last point of the line in straight reach of the given one. Reaches out in
+# doubling steps and closes in by halves instead of trying every point.
+func farthest(line,at):
+	var near=at+1
+	var far=line.size()
+	var stride=2
+	while near+stride<far and shortcut(line[at],line[near+stride]):
+		near+=stride
+		stride*=2
+	far=mini(far,near+stride)
+	while far-near>1:
+		var middle=(near+far)>>1
+		if shortcut(line[at],line[middle]): near=middle
+		else: far=middle
+	return near
 
 func path(points, seated_end=false):
 	if not is_instance_valid(city): return points
@@ -62,7 +80,15 @@ func path(points, seated_end=false):
 	routes[key] = result
 	return result
 
-func solve(points, seated_end, check_edges=false):
+func solve(points, seated_end):
+	# Collect the furniture once for the whole search, see city.gd.
+	var still=city.has_method("hold")
+	if still: city.hold()
+	var result=search(points,seated_end)
+	if still: city.release()
+	return result
+
+func search(points, seated_end, check_edges=false):
 	var start = points.front()
 	var end = points.back()
 	# The chair lies inside the table group's collision box. Enter from behind it.
@@ -72,12 +98,23 @@ func solve(points, seated_end, check_edges=false):
 	if shortcut(start,goal):
 		return [start,goal,end] if seated_end else [start,end]
 	var first = Vector2i((start / STEP).round())
-	var queue = [first]
+	if enclosed(goal,first,start.distance_to(goal)): return [] if service else [start]
+	# Steps towards the goal stay in this round, detours wait for the next one.
+	# So the floor is only searched around the obstacles, not in every corner.
+	var aim = Vector2i((goal / STEP).round())
+	var round_now = [first]
+	var round_next = []
 	var parents = {first:first}
-	var cursor = 0
-	while cursor < queue.size():
-		var cell = queue[cursor]
-		cursor += 1
+	var cost = {first:0}
+	var done = {}
+	while !round_now.is_empty() or !round_next.is_empty():
+		if round_now.is_empty():
+			round_now=round_next
+			round_now.reverse()
+			round_next=[]
+		var cell = round_now.pop_back()
+		if done.has(cell): continue
+		done[cell]=true
 		var pos = Vector2(cell)*STEP
 		var anchor=start if cell==first else pos
 		if anchor.distance_to(goal)<.36 and clear_line(anchor,goal):
@@ -88,29 +125,61 @@ func solve(points, seated_end, check_edges=false):
 			line.append(start)
 			line.reverse()
 			var smooth = [start]
-			for i in range(2,line.size()):
-				if not shortcut(smooth.back(),line[i]): smooth.append(line[i-1])
-			smooth.append(goal)
-			for k in range(1,smooth.size()):
+			var at = 0
+			while at<line.size()-1:
+				var next=farthest(line,at)
 				# city.allowed already includes the body. Only grid neighbours
 				# and the final chair approach may use that exact clearance.
-				var a=smooth[k-1]
-				var b=smooth[k]
-				if !(clear_line(a,b) if a.distance_to(b)<=.36 else shortcut(a,b)):
+				var a=line[at]
+				var b=line[next]
+				if next==at+1 and !(clear_line(a,b) if a.distance_to(b)<=.36 else shortcut(a,b)):
 					# Only rescan all edges if a thin obstacle crossed the coarse route.
-					if !check_edges: return solve(points,seated_end,true)
+					if !check_edges: return search(points,seated_end,true)
 					return [] if service else [start]
+				smooth.append(b)
+				at=next
 			if seated_end: smooth.append(end)
 			return fillets(smooth,seated_end)
-		for delta in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+		var way = aim-cell
+		var price = cost[cell]+1
+		# The longer remaining side comes last and is tried first.
+		for delta in ([Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT] if absi(way.x)>absi(way.y) else [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]):
 			var next = cell + delta
-			if not parents.has(next) and open(next):
+			if !done.has(next) and price<cost.get(next,1<<30) and open(next):
 				# Rounding to the grid must not move the start across a divider.
 				if (check_edges or cell==first) and !clear_line(anchor,Vector2(next)*STEP): continue
 				parents[next] = cell
-				queue.append(next)
+				cost[next] = price
+				if delta.x*way.x+delta.y*way.y>0: round_now.append(next)
+				else: round_next.append(next)
 	# No shortcut through walls when all other exits are blocked.
 	return [] if service else [start]
+
+# A chair pushed into a corner can leave a free spot nobody gets to. Looking
+# around the goal first tells so before the whole house has been searched.
+func enclosed(goal,first,distance):
+	if distance<1.: return false
+	var seen={}
+	var queue=[]
+	var middle=Vector2i((goal/STEP).round())
+	for x in range(-2,3):
+		for y in range(-2,3):
+			var cell=middle+Vector2i(x,y)
+			var spot=Vector2(cell)*STEP
+			if spot.distance_to(goal)<.36 and open(cell) and clear_line(spot,goal):
+				seen[cell]=true
+				queue.append(cell)
+	var cursor=0
+	while cursor<queue.size():
+		if queue.size()>160: return false
+		for delta in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+			var next=queue[cursor]+delta
+			if next==first: return false
+			if !seen.has(next) and open(next):
+				seen[next]=true
+				queue.append(next)
+		cursor+=1
+	return true
 
 # Only round a bend if the entire curve stays inside the same walkable floor.
 func fillets(line,seated_end):
