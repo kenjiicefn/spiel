@@ -47,12 +47,20 @@
    "head_sha": "3033ed90703cef4e12c0aeeacbd2d2be6fb02dbf",
    "display_title": "Eigene Läden je Straßenseite, fallende Blätter",
    "created_at": "2026-12-31T04:17:36Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.175",
+   "combined": true,
+   "file": {
+    "id": 18303675622,
+    "size_in_bytes": 185298933,
+    "expires_at": "2027-01-30T04:19:06Z",
+    "created_at": "2026-12-31T04:19:15Z"
+   }
   },
   {
    "id": 52900142769,
@@ -75,12 +83,20 @@
    "head_sha": "6bd242da3fc11369caee8047d0492c5ad5b5b26b",
    "display_title": "Zwei neue Ladennamen übersetzt",
    "created_at": "2026-12-31T04:17:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.173",
+   "combined": true,
+   "file": {
+    "id": 18302512625,
+    "size_in_bytes": 185298997,
+    "expires_at": "2027-01-30T04:19:03Z",
+    "created_at": "2026-12-31T04:19:12Z"
+   }
   },
   {
    "id": 52899025026,
@@ -613,5 +629,5 @@
    "common": true
   }
  ],
- "at": 1798690681125
+ "at": 1798690770392
 }
