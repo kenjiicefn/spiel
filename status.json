@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52942261080,
+   "run_number": 1659,
+   "head_branch": "team/stadt",
+   "head_sha": "772a2e2527f25dc9cded4cc98c2217effb21efd1",
+   "display_title": "Eckhaus an der Kreuzung mit echten Fenstern",
+   "created_at": "2026-12-31T09:46:25Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52942255713,
+   "run_number": 1658,
+   "head_branch": "team/stadt",
+   "head_sha": "772a2e2527f25dc9cded4cc98c2217effb21efd1",
+   "display_title": "Eckhaus an der Kreuzung mit echten Fenstern",
+   "created_at": "2026-12-31T09:46:22Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52942251232,
+   "run_number": 1657,
+   "head_branch": "team/interface",
+   "head_sha": "17c3854ce5b632990ce5e4c62c91fdff99090525",
+   "display_title": "Menüs im Stil der neuen Anzeige",
+   "created_at": "2026-12-31T09:46:20Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52942246040,
+   "run_number": 1656,
+   "head_branch": "team/interface",
+   "head_sha": "17c3854ce5b632990ce5e4c62c91fdff99090525",
+   "display_title": "Menüs im Stil der neuen Anzeige",
+   "created_at": "2026-12-31T09:46:18Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52941211810,
    "run_number": 1655,
    "head_branch": "cafe-weiterentwicklung",
@@ -659,73 +715,7 @@
     "expires_at": "2027-01-30T09:34:12Z",
     "created_at": "2026-12-31T09:34:21Z"
    }
-  },
-  {
-   "id": 52940139294,
-   "run_number": 1633,
-   "head_branch": "team/kern",
-   "head_sha": "eca2363cfc57a32ab1f4cd9a18e78c4fe50f48e2",
-   "display_title": "Leistung, Startbild und Figuren: gemeinsame Grundlage",
-   "created_at": "2026-12-31T09:31:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.228",
-   "combined": true,
-   "file": {
-    "id": 18319282077,
-    "size_in_bytes": 185360440,
-    "expires_at": "2027-01-30T09:32:52Z",
-    "created_at": "2026-12-31T09:33:00Z"
-   }
-  },
-  {
-   "id": 52940139294,
-   "run_number": 1633,
-   "head_branch": "team/kern",
-   "head_sha": "eca2363cfc57a32ab1f4cd9a18e78c4fe50f48e2",
-   "display_title": "Leistung, Startbild und Figuren: gemeinsame Grundlage",
-   "created_at": "2026-12-31T09:31:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.228",
-   "combined": false,
-   "file": {
-    "id": 18318154645,
-    "size_in_bytes": 185359964,
-    "expires_at": "2027-01-30T09:32:09Z",
-    "created_at": "2026-12-31T09:32:18Z"
-   }
-  },
-  {
-   "id": 52940134233,
-   "run_number": 1632,
-   "head_branch": "team/kern",
-   "head_sha": "eca2363cfc57a32ab1f4cd9a18e78c4fe50f48e2",
-   "display_title": "Leistung, Startbild und Figuren: gemeinsame Grundlage",
-   "created_at": "2026-12-31T09:31:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.227",
-   "combined": true,
-   "file": {
-    "id": 18318623452,
-    "size_in_bytes": 185360443,
-    "expires_at": "2027-01-30T09:32:28Z",
-    "created_at": "2026-12-31T09:32:36Z"
-   }
   }
  ],
- "at": 1798710163094
+ "at": 1798710400245
 }
