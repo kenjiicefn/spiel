@@ -53,15 +53,16 @@ func make_model():
 	var cloth=avatar.fabric
 	var old_skin=cloth.get_shader_parameter("skin")
 	var old_hair=cloth.get_shader_parameter("hair")
-	var skin=Color(PALETTES[0][values[1]])
+	var skin=avatar.natural(Color(PALETTES[0][values[1]]))
 	var hair=Color(PALETTES[1][values[2]])
 	for i in 4: cloth.set_shader_parameter(["skin","hair","coat","jeans"][i],Color(PALETTES[i][values[i+1]]))
+	cloth.set_shader_parameter("skin",skin)
 	for part in avatar.get_children():
-		if part is MeshInstance3D and part.material_override is StandardMaterial3D:
-			var paint=part.material_override.albedo_color
-			if part.name=="Cloth" or paint.is_equal_approx(old_skin) or paint.is_equal_approx(old_hair):
+		if part.name in ["Hair","Brow0","Brow1"]: part.material_override=avatar.paint_for(hair,part.name=="Hair")
+		elif part is MeshInstance3D and part.material_override is StandardMaterial3D:
+			if part.material_override.albedo_color.is_equal_approx(old_skin):
 				part.material_override=part.material_override.duplicate()
-				part.material_override.albedo_color=cloth.get_shader_parameter("coat") if part.name=="Cloth" else (skin if paint.is_equal_approx(old_skin) else hair)
+				part.material_override.albedo_color=skin
 		if part is MultiMeshInstance3D:
 			var mesh=part.multimesh
 			for i in mesh.instance_count:

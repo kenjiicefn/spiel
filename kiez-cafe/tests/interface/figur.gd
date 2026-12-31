@@ -20,5 +20,10 @@ func run():
 	assert(g.screens.figur.values[2]==5)
 	assert(g.screens.figur.values.slice(6)==[1,2])
 	assert(g.screens.figur.model.fabric.get_shader_parameter("hair").is_equal_approx(Color("e7cd99")))
+	# Hair and brows wear the chosen colour, whatever tone the model came with.
+	var worn=g.screens.figur.model
+	var strands=load("res://npc/person.gd").paint_for(Color("e7cd99"),true).albedo_color
+	assert(worn.get_node("Hair").material_override.albedo_color.is_equal_approx(strands))
+	assert(worn.get_node("Brow0").material_override.albedo_color.is_equal_approx(Color("e7cd99")))
 	print("FIGUR OK")
 	quit()
