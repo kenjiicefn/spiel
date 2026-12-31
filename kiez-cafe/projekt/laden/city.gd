@@ -141,7 +141,19 @@ var line_key="[[0, 0], [0, 0], [1, 1]]"
 # The drum roaster stands in the storage hall, its door towards the aisle.
 const ROASTER=Rect2(.35,-13.2,1.75,1.1)
 var roaster
+# The station of the chosen direction stands on the counter between the tills.
+const STATIONS=["","Becherstation","Filterbar","Brotregal"]
+const STATION=Vector3(1.35,1.115,-.98)
+var station
+var station_kind=0
 func refit_line(s):
+	var kind=int(s.get("concept",0))
+	if kind!=station_kind:
+		station_kind=kind
+		if is_instance_valid(station): station.queue_free()
+		# The second till makes room for it.
+		till_two.position.x=1.98 if kind else 1.65
+		if kind: station=detail.mount(load("res://produkte/bar/%s.scn"%STATIONS[kind]),STATION)
 	if s.get("roaster",0) and !is_instance_valid(roaster):
 		roaster=detail.mount(load("res://produkte/bar/Roester.scn"),Vector3(ROASTER.position.x+.45,0,ROASTER.get_center().y))
 		roaster.rotation.y=PI*.5
