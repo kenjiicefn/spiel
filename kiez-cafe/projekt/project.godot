@@ -36,6 +36,8 @@ text_editor/behavior/indent/size=4
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/quality/msaa_3d=1
+limits/opengl/max_renderable_lights=128
+limits/opengl/max_lights_per_object=16
 
 [shader_globals]
 

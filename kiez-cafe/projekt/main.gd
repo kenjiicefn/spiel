@@ -1622,9 +1622,9 @@ var reflected_player
 func update_reflection():
 	var bath=city.wing.bath
 	var active=is_instance_valid(bath.view) and bath.room.visible and bath.view.render_target_update_mode!=SubViewport.UPDATE_DISABLED
-	# The guest washroom keeps the figure while somebody is in there.
-	var wash=city.get_node_or_null("Waschspiegel")
-	if wash and wash.inside: active=true
+	# The washrooms keep the figure while somebody is in there.
+	for wash in get_tree().get_nodes_in_group("waschspiegel"):
+		if wash.inside: active=true
 	if !active:
 		if is_instance_valid(reflected_player):
 			reflected_player.queue_free()
