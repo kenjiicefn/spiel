@@ -27,6 +27,118 @@
  ],
  "runs": [
   {
+   "id": 52915216534,
+   "run_number": 1612,
+   "head_branch": "team/npc",
+   "head_sha": "26ec9cc0c893fac13b21a4e5ab73bb1639ab9a70",
+   "display_title": "Passanten mit eigener Kleidung",
+   "created_at": "2026-12-31T06:21:57Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52915213505,
+   "run_number": 1611,
+   "head_branch": "team/npc",
+   "head_sha": "26ec9cc0c893fac13b21a4e5ab73bb1639ab9a70",
+   "display_title": "Passanten mit eigener Kleidung",
+   "created_at": "2026-12-31T06:21:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52915211732,
+   "run_number": 1610,
+   "head_branch": "team/ausbau",
+   "head_sha": "222ac99f2032cf4e94c726a8b317f13850587a36",
+   "display_title": "Kellertreppe richtig beleuchtet, Wand im Team-WC gestaltet",
+   "created_at": "2026-12-31T06:21:54Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52915207491,
+   "run_number": 1609,
+   "head_branch": "team/ausbau",
+   "head_sha": "222ac99f2032cf4e94c726a8b317f13850587a36",
+   "display_title": "Kellertreppe richtig beleuchtet, Wand im Team-WC gestaltet",
+   "created_at": "2026-12-31T06:21:52Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52915204674,
+   "run_number": 1608,
+   "head_branch": "team/laden",
+   "head_sha": "1a3f13f22af223b618fa26eba8e672b9668781db",
+   "display_title": "Licht nach Stockwerken, Spiegel im Team-WC",
+   "created_at": "2026-12-31T06:21:51Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52915200581,
+   "run_number": 1607,
+   "head_branch": "team/laden",
+   "head_sha": "1a3f13f22af223b618fa26eba8e672b9668781db",
+   "display_title": "Licht nach Stockwerken, Spiegel im Team-WC",
+   "created_at": "2026-12-31T06:21:49Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52915198261,
+   "run_number": 1606,
+   "head_branch": "team/kern",
+   "head_sha": "bc19fd929d29e7cd16e0002118bf4ee125320671",
+   "display_title": "Lampen gehen beim Umdrehen nicht mehr aus",
+   "created_at": "2026-12-31T06:21:48Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52915193302,
+   "run_number": 1605,
+   "head_branch": "team/kern",
+   "head_sha": "bc19fd929d29e7cd16e0002118bf4ee125320671",
+   "display_title": "Lampen gehen beim Umdrehen nicht mehr aus",
+   "created_at": "2026-12-31T06:21:45Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52910617737,
    "run_number": 1604,
    "head_branch": "cafe-weiterentwicklung",
@@ -633,139 +745,7 @@
     "expires_at": "2027-01-30T05:09:20Z",
     "created_at": "2026-12-31T05:09:28Z"
    }
-  },
-  {
-   "id": 52906280297,
-   "run_number": 1587,
-   "head_branch": "team/npc",
-   "head_sha": "560fd98ee6ce36113dee1b60fbe103e204669dd9",
-   "display_title": "Ruckler durch Wegsuche behoben",
-   "created_at": "2026-12-31T05:08:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.182",
-   "combined": true,
-   "file": {
-    "id": 18305836192,
-    "size_in_bytes": 185303180,
-    "expires_at": "2027-01-30T05:09:28Z",
-    "created_at": "2026-12-31T05:09:36Z"
-   }
-  },
-  {
-   "id": 52906275329,
-   "run_number": 1586,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "23519d4c9a7274843cd65869a8b4799c594e6e6d",
-   "display_title": "Merge pull request #394 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T05:08:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.181",
-   "combined": true,
-   "file": {
-    "id": 18306255526,
-    "size_in_bytes": 185303184,
-    "expires_at": "2027-01-30T05:09:17Z",
-    "created_at": "2026-12-31T05:09:24Z"
-   }
-  },
-  {
-   "id": 52906275329,
-   "run_number": 1586,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "23519d4c9a7274843cd65869a8b4799c594e6e6d",
-   "display_title": "Merge pull request #394 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T05:08:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.181",
-   "combined": false,
-   "file": {
-    "id": 18306325954,
-    "size_in_bytes": 185301155,
-    "expires_at": "2027-01-30T05:09:06Z",
-    "created_at": "2026-12-31T05:09:13Z"
-   }
-  },
-  {
-   "id": 52906028699,
-   "run_number": 1585,
-   "head_branch": "team/laden",
-   "head_sha": "9d855905e7d85b0694302e9c43c54ef71d41e7c7",
-   "display_title": "Bodenabfrage für die Wegsuche beschleunigt",
-   "created_at": "2026-12-31T05:06:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.180",
-   "combined": true,
-   "file": {
-    "id": 18304949319,
-    "size_in_bytes": 185301600,
-    "expires_at": "2027-01-30T05:07:40Z",
-    "created_at": "2026-12-31T05:07:50Z"
-   }
-  },
-  {
-   "id": 52906028699,
-   "run_number": 1585,
-   "head_branch": "team/laden",
-   "head_sha": "9d855905e7d85b0694302e9c43c54ef71d41e7c7",
-   "display_title": "Bodenabfrage für die Wegsuche beschleunigt",
-   "created_at": "2026-12-31T05:06:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.180",
-   "combined": false,
-   "file": {
-    "id": 18305521603,
-    "size_in_bytes": 185301152,
-    "expires_at": "2027-01-30T05:07:33Z",
-    "created_at": "2026-12-31T05:07:40Z"
-   }
-  },
-  {
-   "id": 52906023391,
-   "run_number": 1584,
-   "head_branch": "team/laden",
-   "head_sha": "9d855905e7d85b0694302e9c43c54ef71d41e7c7",
-   "display_title": "Bodenabfrage für die Wegsuche beschleunigt",
-   "created_at": "2026-12-31T05:06:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.179",
-   "combined": true,
-   "file": {
-    "id": 18304124597,
-    "size_in_bytes": 185301601,
-    "expires_at": "2027-01-30T05:07:49Z",
-    "created_at": "2026-12-31T05:07:58Z"
-   }
   }
  ],
- "at": 1798695986316
+ "at": 1798698119597
 }
