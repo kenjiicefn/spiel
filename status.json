@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52882816995,
+   "run_number": 1503,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "f3dbfaee379cd7e004d725570910782df9b2c1e3",
+   "display_title": "Merge pull request #367 from kenjiicefn/team/laden",
+   "created_at": "2026-12-31T01:59:45Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52882704806,
    "run_number": 1502,
    "head_branch": "cafe-weiterentwicklung",
@@ -91,12 +105,20 @@
    "head_sha": "6b2f8096e2a5c9b340ebf030f5d8fb51ef547e83",
    "display_title": "Preise in der Vitrine und Menüsymbole lesbar",
    "created_at": "2026-12-31T01:57:08Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.95",
+   "combined": true,
+   "file": {
+    "id": 18295656719,
+    "size_in_bytes": 182900021,
+    "expires_at": "2027-01-30T01:59:22Z",
+    "created_at": "2026-12-31T01:59:30Z"
+   }
   },
   {
    "id": 52882505453,
@@ -711,21 +733,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52878001684,
-   "run_number": 1480,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "74bf46d960087df2798a6e71ce5055bec7d688b7",
-   "display_title": "Merge pull request #358 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T01:22:01Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798682351268
+ "at": 1798682387987
 }
