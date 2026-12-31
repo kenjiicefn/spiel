@@ -4,6 +4,7 @@ extends RefCounted
 # grind close to the ideal it stays in the neutral band, so nothing is lost by
 # ignoring all of this.
 const ORDER=1200
+const Concept=preload("res://spielsystem/konzept.gd")
 const Progress=preload("res://ausbau/progress.gd")
 # Name, level, price, quality, time, power per day, wear in percent, minutes the
 # cups stay hot, cups per brew, description.
@@ -75,6 +76,7 @@ static func quality(s,unit,perfect=false,automatic=false):
 	for entry in factors(s,unit): sum+=entry[1]
 	if perfect: sum+=12
 	if automatic: sum+=2*(s.stars[1]-1)+s.get("training",0)
+	sum+=Concept.quality(s,automatic)
 	return clampi(sum,0,100)
 
 # What a cup of this quality changes: stars of the guest and tip in euros.
@@ -90,8 +92,8 @@ static func warm(s,unit): return float(machine(s,unit)[7])
 
 # Better machines do not wear with every brew.
 static func wears(s,unit):
-	var share=machine(s,unit)[6]
-	return posmod(s.uses*share,100)<share
+	var share=machine(s,unit)[6]*(.7 if Concept.talent(s,3,1,0) else 1.)
+	return fposmod(s.uses*share,100.)<share
 
 static func power(s):
 	var sum=0

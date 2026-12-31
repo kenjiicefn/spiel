@@ -4,15 +4,17 @@ const Workshop=preload("res://spielsystem/werkstatt.gd")
 const Recipe=preload("res://spielsystem/hausrezept.gd")
 const Duties=preload("res://spielsystem/abgaben.gd")
 const Coffee=preload("res://spielsystem/kaffee.gd")
+const Concept=preload("res://spielsystem/konzept.gd")
+const Guests=preload("res://spielsystem/gaestegruppen.gd")
 const Awards=preload("res://spielsystem/erfolge.gd")
 const Style=preload("res://spielsystem/ambiente.gd")
 const Events=preload("res://spielsystem/ereignisse.gd")
 const Regulars=preload("res://spielsystem/stammgaeste.gd")
 const SUPPLIERS=["Kiezmarkt","Großlager","Express"]
-const PROJECTS=["Bäckerei","Lieferdienst","Catering","Zweite Filiale","Großbäckerei","Franchise","Gewerbeimmobilie","Café-Kette"]
-const LEVELS=[26,32,38,41,56,66,76,90]
-const COST=[480,650,850,1800,3200,4500,6500,8500]
-const BENEFIT=["+1 € je Gebäck","Täglich 2 Brot für 34 €","3 Croissants für 45 €","40 € pro Tag mit Service","4 Teig täglich","2 € je Verkauf","Keine Miete","Doppelte Filialeinnahmen"]
+const PROJECTS=["Bäckerei","Lieferdienst","Catering","Filialbüro","Großbäckerei","Franchise-Lizenz","Gewerbeimmobilie","Café-Zentrale"]
+const LEVELS=[22,26,30,36,42,54,60,64]
+const COST=[480,650,850,4500,5200,9000,12000,28000]
+const BENEFIT=["+1 € je Gebäck","Täglich 2 Brot für 34 €","3 Croissants für 45 €","Erlaubt bis zu 3 Filialen","Täglich Teig und 30 Filialportionen","Partner und 2 € je Verkauf","Keine Miete","Bis zu 6 Filialen, Ware −20 %"]
 const LIFE=[14,2,3,5]
 const SEASON=["Frühling","Sommer","Herbst","Winter"]
 const Progress=preload("res://ausbau/progress.gd")
@@ -31,6 +33,8 @@ static func init(s):
 	Duties.init(s)
 	Recipe.init(s)
 	Coffee.init(s)
+	Concept.init(s)
+	Guests.init(s)
 	balance_stock(s)
 
 static func has_site(s,i):
@@ -63,7 +67,7 @@ static func seconds(s):
 	return [12,26,6][s.supplier]*(.5 if s.skills[7] else 1.)*Events.delivery(s)
 
 static func limit(s):
-	return (44+posmod((s.sold+s.lost)*17+s.day*11,29)+s.training*3+2*Progress.training_rank(s,3))*Events.patience(s)
+	return (44+posmod((s.sold+s.lost)*17+s.day*11,29)+s.training*3+2*Progress.training_rank(s,3))*Events.patience(s)*Concept.patience(s)*Guests.patience(s)
 
 static func customer(s):
 	return (s.sold+s.lost)%12
@@ -83,7 +87,7 @@ static func sale(s,item,amount,cup=0):
 	return 0
 
 static func demand(s):
-	var factor=Events.demand(s)*Recipe.demand(s)
+	var factor=Events.demand(s)*Recipe.demand(s)*Concept.demand(s)
 	if s.day%7==0: factor*=.72
 	if season(s)==1 and s.terrace: factor*=.82
 	if s.weather==2 and !s.terrace: factor*=1.14
@@ -91,16 +95,18 @@ static func demand(s):
 	if s.ratings>4: factor*=clampf(1.3-.08*s.stars_total/s.ratings,.9,1.22)
 	return factor
 
+# A well known café in a good street gets more expensive.
+static func rent_of(s): return 4+3*int(s.level)+2*int(s.terrace)+maxi(0,Progress.rank(s)-12)
+
 static func close(s):
 	if s.settled>=s.day: return
 	s.settled=s.day
 	balance_stock(s)
-	var rent=0 if has_site(s,6) else 4+3*int(s.level)+2*int(s.terrace)
+	var rent=0 if has_site(s,6) else rent_of(s)
 	var power=ceili(s.uses/6.)+Coffee.power(s)
 	var water=ceili(s.uses/10.)
 	var interest=ceili(s.debt*.03)
 	var turnover=0
-	if has_site(s,3) and ((s.crew[2]==1 and s.roster[2]!=3 and s.leave_until[2]<s.day and s.sick!=2) or s.manager): turnover+=80 if has_site(s,7) else 40
 	for contract in [[1,8,2,34],[2,2,3,45]]:
 		var id=contract[1]
 		var reserved=s.counter_goods.count(id)+s.hands.values().count(id)
@@ -275,6 +281,7 @@ static func device(item):
 
 static func rest(s):
 	s.sick=-1
+	Concept.rest(s)
 	for k in 4:
 		if !(s.care if k==3 else s.crew[k]): continue
 		if s.leave_until[k]>0 and s.leave_until[k]>=s.day-1:

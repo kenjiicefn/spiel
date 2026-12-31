@@ -2,6 +2,7 @@ extends RefCounted
 const Workshop=preload("res://spielsystem/werkstatt.gd")
 const Progress=preload("res://ausbau/progress.gd")
 const Shop=preload("res://spielsystem/sortiment.gd")
+const Net=preload("res://spielsystem/netz.gd")
 # Title, unlock, investment, daily upkeep, appeal, prerequisite, preview.
 const PROJECTS=[
 	["Zwei Stellplätze",6,240,2,4,-1,"Anfahrt mit dem Auto"],
@@ -51,7 +52,9 @@ static func factors(s):
 		["Terrasse",int(s.terrace)*4,"Plätze an der Straße"],
 		["Gästebad",5 if s.get("interior",0)&2 else 0,"Dusch-WCs"],
 		["Sauberkeit",-dirty-mini(12,4*s.get("wc_dirty",{}).size()),"Krümel, volle Tische und benutzte WCs"],
-		["Sitzkomfort",mini(10,comfort),"Sessel, Sofas und Hocker, höchstens 10"]]
+		["Sitzkomfort",mini(10,comfort),"Sessel, Sofas und Hocker, höchstens 10"],
+		["Marke",Net.brand_points(s),"Ruf deiner Filialen und Partner"],
+		["Konkurrenz",Net.rival_points(s),"Preise und Kaffee im Vergleich"]]
 
 # Upholstered pieces of the furniture range and their points.
 const COMFORT={7:2,15:3,16:4,17:1,18:1}
