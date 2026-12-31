@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52868535401,
+   "run_number": 1446,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "558a082ef962a12d04f805bc3d6da154473abbd3",
+   "display_title": "Merge pull request #348 from kenjiicefn/team/laden",
+   "created_at": "2026-12-31T00:13:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52868277191,
    "run_number": 1445,
    "head_branch": "team/laden",
@@ -77,12 +91,20 @@
    "head_sha": "d58ff36d6637e507758b824dc64d583d2030d983",
    "display_title": "Mehr Himmelslicht auf der Straße",
    "created_at": "2026-12-31T00:11:33Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.39",
+   "combined": true,
+   "file": {
+    "id": 18288878859,
+    "size_in_bytes": 181334347,
+    "expires_at": "2027-01-30T00:13:05Z",
+    "created_at": "2026-12-31T00:13:13Z"
+   }
   },
   {
    "id": 52867778242,
@@ -711,21 +733,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52862155449,
-   "run_number": 1423,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "8c0a59b744c87bf83c69a4232abf23b225f3988a",
-   "display_title": "Merge pull request #341 from kenjiicefn/team/kern",
-   "created_at": "2026-12-30T23:28:39Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798675994824
+ "at": 1798676009289
 }
