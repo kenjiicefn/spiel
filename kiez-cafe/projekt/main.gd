@@ -1598,6 +1598,10 @@ func role_for_order(i):
 	# Tours need the purse, the van and the branch also the building permit.
 	if i>=1100 and i<1120: return 1 if i>1100 and i<1110 else 4
 	if i>=1000 and i<1070: return 4
+	# Branches: tasting and settings need the purse, the rest the building permit.
+	if i>=1300 and i<1560: return 4
+	# Direction of the café, then the talents of the team.
+	if i>=1600 and i<1640: return 2 if i>=1620 else 4
 	# New machines and the roaster are investments, settings belong to the menu.
 	if i>=1200 and i<1270: return 1 if i>=1262 else 4
 	if i>=110 and i<158: return 8
