@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52873885422,
+   "run_number": 1454,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "aa7f77f20c4d031e512d8572f7a4b97bdff0be4e",
+   "display_title": "Merge pull request #350 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T00:51:30Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52873673628,
    "run_number": 1453,
    "head_branch": "team/ausbau",
    "head_sha": "96de26e8b341d75e2050615562c8ad66dbe502ea",
    "display_title": "Kellerwand passt zur Tür Team WC",
    "created_at": "2026-12-31T00:49:58Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.48",
+   "combined": true,
+   "file": {
+    "id": 18292276744,
+    "size_in_bytes": 181467937,
+    "expires_at": "2027-01-30T00:51:03Z",
+    "created_at": "2026-12-31T00:51:09Z"
+   }
+  },
+  {
+   "id": 52873673628,
+   "run_number": 1453,
+   "head_branch": "team/ausbau",
+   "head_sha": "96de26e8b341d75e2050615562c8ad66dbe502ea",
+   "display_title": "Kellerwand passt zur Tür Team WC",
+   "created_at": "2026-12-31T00:49:58Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.48",
+   "combined": false,
+   "file": {
+    "id": 18292190941,
+    "size_in_bytes": 181466485,
+    "expires_at": "2027-01-30T00:51:17Z",
+    "created_at": "2026-12-31T00:51:25Z"
+   }
   },
   {
    "id": 52873668344,
@@ -667,73 +711,7 @@
     "expires_at": "2027-01-29T23:46:15Z",
     "created_at": "2026-12-30T23:46:21Z"
    }
-  },
-  {
-   "id": 52864548341,
-   "run_number": 1432,
-   "head_branch": "team/laden",
-   "head_sha": "3db7bc15650a78a06d13f86a9036773c4befd1e4",
-   "display_title": "Abholanzeige verdeckt die Speisekarte nicht mehr, matte Küchenwände",
-   "created_at": "2026-12-30T23:45:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.27",
-   "combined": true,
-   "file": {
-    "id": 18287567110,
-    "size_in_bytes": 180477275,
-    "expires_at": "2027-01-29T23:46:28Z",
-    "created_at": "2026-12-30T23:46:36Z"
-   }
-  },
-  {
-   "id": 52864548341,
-   "run_number": 1432,
-   "head_branch": "team/laden",
-   "head_sha": "3db7bc15650a78a06d13f86a9036773c4befd1e4",
-   "display_title": "Abholanzeige verdeckt die Speisekarte nicht mehr, matte Küchenwände",
-   "created_at": "2026-12-30T23:45:06Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.27",
-   "combined": false,
-   "file": {
-    "id": 18288261898,
-    "size_in_bytes": 180366507,
-    "expires_at": "2027-01-29T23:46:05Z",
-    "created_at": "2026-12-30T23:46:13Z"
-   }
-  },
-  {
-   "id": 52864542691,
-   "run_number": 1431,
-   "head_branch": "team/laden",
-   "head_sha": "3db7bc15650a78a06d13f86a9036773c4befd1e4",
-   "display_title": "Abholanzeige verdeckt die Speisekarte nicht mehr, matte Küchenwände",
-   "created_at": "2026-12-30T23:45:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.26",
-   "combined": true,
-   "file": {
-    "id": 18287024345,
-    "size_in_bytes": 180477279,
-    "expires_at": "2027-01-29T23:46:30Z",
-    "created_at": "2026-12-30T23:46:39Z"
-   }
   }
  ],
- "at": 1798678284656
+ "at": 1798678301223
 }
