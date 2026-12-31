@@ -27,6 +27,90 @@
  ],
  "runs": [
   {
+   "id": 52952518108,
+   "run_number": 1710,
+   "head_branch": "team/ausbau",
+   "head_sha": "29cdc196da1d7f57d71b25dc85f190a21a10845d",
+   "display_title": "Preise für Maschinen und Ausbauten",
+   "created_at": "2026-12-31T11:00:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52952513250,
+   "run_number": 1709,
+   "head_branch": "team/ausbau",
+   "head_sha": "29cdc196da1d7f57d71b25dc85f190a21a10845d",
+   "display_title": "Preise für Maschinen und Ausbauten",
+   "created_at": "2026-12-31T11:00:28Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52952506218,
+   "run_number": 1708,
+   "head_branch": "team/spielsystem",
+   "head_sha": "53395ae95af1f300153c5627e3f728ffcf54142d",
+   "display_title": "Mehr Gäste, höhere Preise und vier neue Ereignisse",
+   "created_at": "2026-12-31T11:00:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52952499802,
+   "run_number": 1707,
+   "head_branch": "team/spielsystem",
+   "head_sha": "53395ae95af1f300153c5627e3f728ffcf54142d",
+   "display_title": "Mehr Gäste, höhere Preise und vier neue Ereignisse",
+   "created_at": "2026-12-31T11:00:23Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52952495016,
+   "run_number": 1706,
+   "head_branch": "team/kern",
+   "head_sha": "466de6a6f30340a26814fb4db1510d33f1112a61",
+   "display_title": "Englische Texte für neue Ereignisse und Preise",
+   "created_at": "2026-12-31T11:00:21Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52952487710,
+   "run_number": 1705,
+   "head_branch": "team/kern",
+   "head_sha": "466de6a6f30340a26814fb4db1510d33f1112a61",
+   "display_title": "Englische Texte für neue Ereignisse und Preise",
+   "created_at": "2026-12-31T11:00:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52951057033,
    "run_number": 1704,
    "head_branch": "cafe-weiterentwicklung",
@@ -653,139 +737,7 @@
     "expires_at": "2027-01-30T10:41:37Z",
     "created_at": "2026-12-31T10:41:45Z"
    }
-  },
-  {
-   "id": 52949766415,
-   "run_number": 1684,
-   "head_branch": "team/produkte",
-   "head_sha": "b656717c4cc8507de3f68d64bf82ae00b5508a40",
-   "display_title": "Becherstation, Filterbar und Brotregal aus Blender",
-   "created_at": "2026-12-31T10:40:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.279",
-   "combined": true,
-   "file": {
-    "id": 18322783446,
-    "size_in_bytes": 198246713,
-    "expires_at": "2027-01-30T10:41:33Z",
-    "created_at": "2026-12-31T10:41:42Z"
-   }
-  },
-  {
-   "id": 52949766415,
-   "run_number": 1684,
-   "head_branch": "team/produkte",
-   "head_sha": "b656717c4cc8507de3f68d64bf82ae00b5508a40",
-   "display_title": "Becherstation, Filterbar und Brotregal aus Blender",
-   "created_at": "2026-12-31T10:40:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.279",
-   "combined": false,
-   "file": {
-    "id": 18323636110,
-    "size_in_bytes": 191956300,
-    "expires_at": "2027-01-30T10:41:00Z",
-    "created_at": "2026-12-31T10:41:06Z"
-   }
-  },
-  {
-   "id": 52949762207,
-   "run_number": 1683,
-   "head_branch": "team/produkte",
-   "head_sha": "b656717c4cc8507de3f68d64bf82ae00b5508a40",
-   "display_title": "Becherstation, Filterbar und Brotregal aus Blender",
-   "created_at": "2026-12-31T10:40:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.278",
-   "combined": true,
-   "file": {
-    "id": 18323881049,
-    "size_in_bytes": 198246965,
-    "expires_at": "2027-01-30T10:42:04Z",
-    "created_at": "2026-12-31T10:42:13Z"
-   }
-  },
-  {
-   "id": 52949756610,
-   "run_number": 1682,
-   "head_branch": "team/kern",
-   "head_sha": "ff825182654b22dde0c8ffe1051517cb9c8abdbe",
-   "display_title": "Englische Texte und Rollen für Filialen, Ausrichtung und Talente",
-   "created_at": "2026-12-31T10:40:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.277",
-   "combined": true,
-   "file": {
-    "id": 18322574140,
-    "size_in_bytes": 191971168,
-    "expires_at": "2027-01-30T10:41:28Z",
-    "created_at": "2026-12-31T10:41:37Z"
-   }
-  },
-  {
-   "id": 52949756610,
-   "run_number": 1682,
-   "head_branch": "team/kern",
-   "head_sha": "ff825182654b22dde0c8ffe1051517cb9c8abdbe",
-   "display_title": "Englische Texte und Rollen für Filialen, Ausrichtung und Talente",
-   "created_at": "2026-12-31T10:40:11Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.277",
-   "combined": false,
-   "file": {
-    "id": 18322919915,
-    "size_in_bytes": 190110048,
-    "expires_at": "2027-01-30T10:41:17Z",
-    "created_at": "2026-12-31T10:41:26Z"
-   }
-  },
-  {
-   "id": 52949751297,
-   "run_number": 1681,
-   "head_branch": "team/kern",
-   "head_sha": "ff825182654b22dde0c8ffe1051517cb9c8abdbe",
-   "display_title": "Englische Texte und Rollen für Filialen, Ausrichtung und Talente",
-   "created_at": "2026-12-31T10:40:09Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.276",
-   "combined": true,
-   "file": {
-    "id": 18323268757,
-    "size_in_bytes": 198246719,
-    "expires_at": "2027-01-30T10:42:05Z",
-    "created_at": "2026-12-31T10:42:15Z"
-   }
   }
  ],
- "at": 1798714283277
+ "at": 1798714833957
 }
