@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52898764713,
+   "run_number": 1572,
+   "head_branch": "team/stadt",
+   "head_sha": "092f8e41ec3a7a76f3baa449f39f3676c7501343",
+   "display_title": "Autofahrer mit Gesicht",
+   "created_at": "2026-12-31T04:06:42Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52898759623,
+   "run_number": 1571,
+   "head_branch": "team/stadt",
+   "head_sha": "092f8e41ec3a7a76f3baa449f39f3676c7501343",
+   "display_title": "Autofahrer mit Gesicht",
+   "created_at": "2026-12-31T04:06:39Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52898754508,
    "run_number": 1570,
    "head_branch": "team/npc",
@@ -47,7 +75,7 @@
    "head_sha": "51622e38c644290448a963afda2412c5015b70b3",
    "display_title": "Terrasse füllt sich bei schlechtem Wetter zuletzt",
    "created_at": "2026-12-31T04:06:35Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +89,7 @@
    "head_sha": "521ad7c68fd26821e2c8f707698ba219ddd7b312",
    "display_title": "Weicher Sonnenuntergang",
    "created_at": "2026-12-31T04:06:34Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -75,7 +103,7 @@
    "head_sha": "521ad7c68fd26821e2c8f707698ba219ddd7b312",
    "display_title": "Weicher Sonnenuntergang",
    "created_at": "2026-12-31T04:06:32Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -721,21 +749,7 @@
     "expires_at": "2027-01-30T03:26:33Z",
     "created_at": "2026-12-31T03:26:42Z"
    }
-  },
-  {
-   "id": 52893559153,
-   "run_number": 1543,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "81772b21a80ec1df65b001f45ecd8380bae7d3cc",
-   "display_title": "Merge pull request #379 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T03:24:16Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798690001393
+ "at": 1798690014377
 }
