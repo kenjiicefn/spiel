@@ -16,6 +16,11 @@ static func draw(ui,model,x,y,w,h,focus,span,angle=.32,tilt=.42):
 	model.show()
 	model.position=Vector3.ZERO
 	model.rotation=Vector3(0,angle,0)
+	stage(view,focus,span,tilt)
+	return holder
+
+# Camera and three soft lights for a model that stands in the origin.
+static func stage(view,focus,span,tilt):
 	var camera=Camera3D.new()
 	view.add_child(camera)
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
@@ -29,7 +34,6 @@ static func draw(ui,model,x,y,w,h,focus,span,angle=.32,tilt=.42):
 		light.rotation_degrees=Vector3(-36,[-34,54,151][i],0)
 		light.light_energy=[1.36,.62,.94][i]
 		light.light_color=Color(["fff4de","d9ebff","ffd596"][i])
-	return holder
 
 static func face(ui,id,x,y,size,staff=false,role=-1):
 	var avatar=preload("res://npc/person.gd").new()

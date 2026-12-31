@@ -410,11 +410,4 @@ func app_zahlen(u,s,y):
 
 # Small reminder in the corner while walking around.
 func hud(u):
-	var n=unread(u.g)
-	var x=u.size.x-26-(150 if n else 104)
-	var y=u.size.y-62
-	u.draw_style_box(u.style("233a31ea",8),Rect2(x,y,150 if n else 104,38))
-	u.tag(x+14,y+2,90,34,u.g.controls.named(tr("H   Handy")).replace(tr("Kreuz oben"),"↑"),u.PAPER,16)
-	if n:
-		u.draw_circle(Vector2(x+128,y+19),12,Color("d8503f"))
-		u.tag(x+(124 if n<10 else 119),y+2,24,34,str(n),"ffffff",15)
+	u.look.phone(unread(u.g))

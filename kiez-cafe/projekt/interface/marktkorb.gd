@@ -15,34 +15,42 @@ static func pass_info(shop):
 	return [info[0],"  ·  ".join(info.slice(1))]
 
 static func hud(u,shop,x):
+	var look=u.look
 	var amount=shop.total(shop.cart)
 	var over=amount>u.g.state.money
 	var units=lines(shop)
-	var count=mini(3,units.size())
+	var count=mini(4,units.size())
 	var keys=units.keys()
 	keys.reverse()
-	var y=141.
-	u.draw_style_box(u.style("153931f5",12),Rect2(x,y,338,107+count*29))
-	u.tag(x+16,y+7,191,30,STORES[shop.active_store].to_upper(),u.MINT,16)
-	u.draw_string(u.F,Vector2(x+196,y+30),u.tr("Korb  %d / 12"%shop.cart.size()),HORIZONTAL_ALIGNMENT_RIGHT,125,16,Color(u.PAPER))
+	var y=136.
+	var w=look.RIGHT
+	var saved=shop.saving(u.g.state.day,shop.cart)
+	look.glass(Rect2(x,y,w,140+count*27+(22 if saved else 0)),20)
+	look.put(STORES[shop.active_store],x+20,y+33,19,look.PAPER,190)
+	look.put("%d / 12"%shop.cart.size(),x+w-20,y+33,16,look.MUTED,0.,2)
 	for k in count:
 		var id=keys[k]
-		var row=y+38+29*k
-		u.tag(x+16,row,237,29,"%d × %s"%[units[id],shop.title(id)],u.PAPER,15)
-		u.draw_string(u.F,Vector2(x+252,row+20),"%d €"%(units[id]*shop.cost(id)),HORIZONTAL_ALIGNMENT_RIGHT,69,16,Color(u.PAPER))
-	var edge=y+42+count*29
-	u.draw_line(Vector2(x+16,edge),Vector2(x+321,edge),Color("588074"))
-	var saved=shop.saving(u.g.state.day,shop.cart)
-	var summary="Geld fehlt" if over else ("Gesamt   ·   −%d €"%saved if saved else "Gesamt")
-	u.tag(x+16,edge+3,224,29,summary,u.GOLD,17)
-	u.draw_string(u.F,Vector2(x+236,edge+24),"%d €"%amount,HORIZONTAL_ALIGNMENT_RIGHT,85,18,Color("ff9073" if over else u.GOLD))
-	u.tag(x+16,edge+28,310,28,"C   Alle Positionen     /     G   Letzte zurück",u.MINT,14)
-
+		var row=y+63+27*k
+		look.put("%d ×"%units[id],x+20,row,16,look.MUTED)
+		look.put(shop.title(id),x+52,row,16,look.PAPER,w-140)
+		look.put("%d €"%(units[id]*shop.cost(id)),x+w-20,row,16,look.PAPER,0.,2)
+	var edge=y+50+count*27
+	u.draw_line(Vector2(x+20,edge),Vector2(x+w-20,edge),Color(1.,1.,1.,.14))
+	if saved:
+		look.put("Tagesrabatt",x+20,edge+22,15,look.MINT)
+		look.put("−%d €"%saved,x+w-20,edge+22,15,look.MINT,0.,2)
+		edge+=22
+	look.put("Geld fehlt" if over else "Gesamt",x+20,edge+31,18,look.RED if over else look.PAPER)
+	look.put("%d €"%amount,x+w-20,edge+34,26,look.RED if over else look.GOLD,0.,2,u.TITLE)
+	var left=x+20.
+	for e in [["C","Korb öffnen"],["G","Letztes zurück"]]:
+		left+=look.keycap(u.g.controls.named(e[0]),left,edge+50,24.,false)+8.
+		left+=look.put(e[1],left,edge+67,15,look.MUTED)+18.
 	var info=pass_info(shop)
 	if !info.is_empty():
-		u.draw_style_box(u.style("153931f5",10),Rect2(x,edge+73,338,64))
-		u.tag(x+16,edge+77,307,26,info[0],u.GOLD,15)
-		u.tag(x+16,edge+102,307,26,info[1],u.PAPER,13)
+		look.glass(Rect2(x,edge+98,w,64),15)
+		look.put(info[0],x+20,edge+125,16,look.GOLD,w-40)
+		look.put(info[1],x+20,edge+148,14,look.MUTED,w-40)
 
 static func limited(game,id):
 	var shop=game.shops

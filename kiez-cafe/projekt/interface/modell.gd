@@ -1,7 +1,7 @@
 extends RefCounted
 # Places the Blender models from interface/modelle, see tests/interface/Kleinteile.md.
+const Paint=preload("res://kern/farbe.gd")
 static var meshes={}
-static var paint
 
 static func mesh(kind):
 	if !meshes.has(kind): meshes[kind]=load("res://interface/modelle/%s.res"%kind)
@@ -9,15 +9,10 @@ static func mesh(kind):
 
 # Colour and finish sit in the vertices, one material serves every piece.
 static func put(parent,kind,at=Vector3.ZERO,own=null):
-	if paint==null:
-		paint=ShaderMaterial.new()
-		paint.shader=load("res://sight.gdshader")
-		paint.set_shader_parameter("surface",load("res://surface.png"))
-		paint.set_shader_parameter("oak",load("res://ware/oak.png"))
 	var node=MeshInstance3D.new()
 	node.name=kind
 	node.mesh=mesh(kind)
-	node.material_override=paint if own==null else own
+	node.material_override=Paint.of(node.mesh) if own==null else own
 	node.position=at
 	parent.add_child(node)
 	return node

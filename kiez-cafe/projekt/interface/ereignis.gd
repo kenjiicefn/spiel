@@ -46,16 +46,11 @@ static func page(u):
 		u.txt(E.LIST[line[1]][0]+"   ·   "+line[2],205,601+i*39,1120,34,16)
 
 # Small reminder below the order card. Only while something is due.
-static func hud(u):
+static func hud(u,y):
 	var s=u.g.state
 	if s.get("event",{}).is_empty() or s.event.stage==2 or u.g.lesson.active: return
 	var E=rules(u.g)
 	if E==null: return
 	var entry=E.LIST[s.event.id]
 	var open=s.event.choice<0 and s.event.stage==0
-	# A running delivery already uses the first line below the order card.
-	var y=186 if s.shipment>=0 else 134
-	u.draw_style_box(u.style("233a31ea",8),Rect2(25,y,373,58))
-	u.draw_rect(Rect2(25,y+8,4,42),Color(u.GOLD if open else u.MINT))
-	u.tag(48,y+3,340,28,when(s)+"   ·   "+entry[0],u.PAPER,17)
-	u.tag(48,y+29,340,24,"Entscheidung offen   ·   Cafébüro, Heute" if open else entry[4][maxi(0,s.event.choice) if s.event.choice>=0 else 2][0],u.GOLD if open else u.MINT,15)
+	u.look.strip(y,when(s)+"   ·   "+entry[0],"Entscheidung offen   ·   Cafébüro, Heute" if open else entry[4][maxi(0,s.event.choice) if s.event.choice>=0 else 2][0],u.look.GOLD if open else u.look.MINT)
