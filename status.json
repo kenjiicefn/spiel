@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52974581745,
+   "run_number": 1740,
+   "head_branch": "team/ausbau",
+   "head_sha": "25f6e66e7be2ba90d55a1fbc6a675038f977aeae",
+   "display_title": "Gerätetests nutzen forget() der Wegsuche",
+   "created_at": "2026-12-31T13:38:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52974577947,
+   "run_number": 1739,
+   "head_branch": "team/ausbau",
+   "head_sha": "25f6e66e7be2ba90d55a1fbc6a675038f977aeae",
+   "display_title": "Gerätetests nutzen forget() der Wegsuche",
+   "created_at": "2026-12-31T13:38:24Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52974572796,
    "run_number": 1738,
    "head_branch": "team/kern",
@@ -47,7 +75,7 @@
    "head_sha": "be7c84ef43b1df2f20b092b813beea769b2b16d8",
    "display_title": "Schattensteuerung ohne regelmäßigen Aussetzer",
    "created_at": "2026-12-31T13:38:20Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +89,7 @@
    "head_sha": "46fbe4931ab2cbaad166b7c91ccb06fb4ff22dfa",
    "display_title": "Wegsuche ohne Ruckler durch ein Bodenraster",
    "created_at": "2026-12-31T13:38:18Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -651,51 +679,7 @@
     "expires_at": "2027-01-30T13:04:52Z",
     "created_at": "2026-12-31T13:04:58Z"
    }
-  },
-  {
-   "id": 52952915908,
-   "run_number": 1716,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "aa56175e2459bc67fe1770dca2c366128ed97b01",
-   "display_title": "Merge pull request #436 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T11:03:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.311",
-   "combined": true,
-   "file": {
-    "id": 18324353407,
-    "size_in_bytes": 198293403,
-    "expires_at": "2027-01-30T11:05:27Z",
-    "created_at": "2026-12-31T11:05:35Z"
-   }
-  },
-  {
-   "id": 52952915908,
-   "run_number": 1716,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "aa56175e2459bc67fe1770dca2c366128ed97b01",
-   "display_title": "Merge pull request #436 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T11:03:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.311",
-   "combined": false,
-   "file": {
-    "id": 18325680000,
-    "size_in_bytes": 198292964,
-    "expires_at": "2027-01-30T11:04:27Z",
-    "created_at": "2026-12-31T11:04:36Z"
-   }
   }
  ],
- "at": 1798724304981
+ "at": 1798724319858
 }
