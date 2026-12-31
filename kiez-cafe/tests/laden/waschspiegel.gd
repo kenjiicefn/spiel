@@ -19,11 +19,23 @@ func run():
 	cam.position=Vector3(-10.6,1.65,3.1)
 	cam.rotation.y=PI
 	mirror._process(0.)
-	assert(absf(mirror.eye.position.z-(2*Mirror.WALL-3.1))<.001)
-	assert(absf(mirror.eye.near-(Mirror.WALL-3.1))<.001)
-	assert(absf(mirror.view.size.x*Mirror.SIZE.y/Mirror.WIDE-mirror.view.size.y)<1.)
-	var left=mirror.eye.position.x+mirror.eye.frustum_offset.x-Mirror.WIDE*.5
-	assert(absf(left-(Mirror.AT[0]-Mirror.SIZE.x*.5))<.001)
+	assert(absf(mirror.eye.position.z-(2*mirror.wall-3.1))<.001)
+	assert(absf(mirror.eye.near-(mirror.wall-3.1))<.001)
+	assert(absf(mirror.view.size.x*Mirror.SIZE.y/mirror.wide-mirror.view.size.y)<1.)
+	var left=mirror.eye.position.x+mirror.eye.frustum_offset.x-mirror.wide*.5
+	assert(absf(left-(mirror.panes[0]-Mirror.SIZE.x*.5))<.001)
+	# The staff washroom lies in a moved node.
+	var room=Node3D.new()
+	root.add_child(room)
+	room.position=Vector3(3.65,-5,-9.37)
+	Mirror.build(room,true)
+	var team=room.get_node("Waschspiegel")
+	cam.position=room.position+Vector3(8.2,1.65,-7.)
+	mirror._process(0.)
+	team._process(0.)
+	assert(team.inside and !mirror.inside)
+	assert(absf(team.eye.global_position.x-cam.position.x)<.001 and absf(team.eye.global_position.y-cam.position.y)<.001)
+	assert(absf(team.eye.global_position.z-cam.position.z-2*(team.wall+7.))<.001)
 	var lamp=load("res://laden/modelle/Depotleuchte.res").get_aabb()
 	assert(3.71+lamp.end.y>3.9 and 3.71+lamp.end.y<4.1,str(lamp))
 	print("WASCHSPIEGEL OK")
