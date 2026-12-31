@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52873673628,
+   "run_number": 1453,
+   "head_branch": "team/ausbau",
+   "head_sha": "96de26e8b341d75e2050615562c8ad66dbe502ea",
+   "display_title": "Kellerwand passt zur Tür Team WC",
+   "created_at": "2026-12-31T00:49:58Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52873668344,
+   "run_number": 1452,
+   "head_branch": "team/ausbau",
+   "head_sha": "96de26e8b341d75e2050615562c8ad66dbe502ea",
+   "display_title": "Kellerwand passt zur Tür Team WC",
+   "created_at": "2026-12-31T00:49:56Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52873665961,
+   "run_number": 1451,
+   "head_branch": "team/stadt",
+   "head_sha": "bf466e9dd6fd5c8441f9c5e597d7db0afc210e5c",
+   "display_title": "Abends leuchten Fenster in Hof und Seitenwänden",
+   "created_at": "2026-12-31T00:49:55Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52873659617,
+   "run_number": 1450,
+   "head_branch": "team/stadt",
+   "head_sha": "bf466e9dd6fd5c8441f9c5e597d7db0afc210e5c",
+   "display_title": "Abends leuchten Fenster in Hof und Seitenwänden",
+   "created_at": "2026-12-31T00:49:52Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52870291736,
    "run_number": 1449,
    "head_branch": "cafe-weiterentwicklung",
@@ -705,95 +761,7 @@
     "expires_at": "2027-01-29T23:46:01Z",
     "created_at": "2026-12-30T23:46:07Z"
    }
-  },
-  {
-   "id": 52864522620,
-   "run_number": 1428,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "783991f12eff025bb6f6484bf4dd578144571fab",
-   "display_title": "Merge pull request #339 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-30T23:44:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.23",
-   "combined": true,
-   "file": {
-    "id": 18286599271,
-    "size_in_bytes": 180366946,
-    "expires_at": "2027-01-29T23:46:21Z",
-    "created_at": "2026-12-30T23:46:30Z"
-   }
-  },
-  {
-   "id": 52864522620,
-   "run_number": 1428,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "783991f12eff025bb6f6484bf4dd578144571fab",
-   "display_title": "Merge pull request #339 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-30T23:44:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.23",
-   "combined": false,
-   "file": {
-    "id": 18287213652,
-    "size_in_bytes": 180367368,
-    "expires_at": "2027-01-29T23:45:52Z",
-    "created_at": "2026-12-30T23:45:59Z"
-   }
-  },
-  {
-   "id": 52864257478,
-   "run_number": 1427,
-   "head_branch": "team/ausbau",
-   "head_sha": "463eaf868fdf2abf594c3333127c31a4f9579d14",
-   "display_title": "Baumodus: Ofen, Grill und Milchbar versetzen, eingerichtetes Büro",
-   "created_at": "2026-12-30T23:43:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.22",
-   "combined": true,
-   "file": {
-    "id": 18287963087,
-    "size_in_bytes": 180367815,
-    "expires_at": "2027-01-29T23:44:25Z",
-    "created_at": "2026-12-30T23:44:33Z"
-   }
-  },
-  {
-   "id": 52864257478,
-   "run_number": 1427,
-   "head_branch": "team/ausbau",
-   "head_sha": "463eaf868fdf2abf594c3333127c31a4f9579d14",
-   "display_title": "Baumodus: Ofen, Grill und Milchbar versetzen, eingerichtetes Büro",
-   "created_at": "2026-12-30T23:43:05Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.22",
-   "combined": false,
-   "file": {
-    "id": 18288325615,
-    "size_in_bytes": 180367369,
-    "expires_at": "2027-01-29T23:43:55Z",
-    "created_at": "2026-12-30T23:44:00Z"
-   }
   }
  ],
- "at": 1798676846774
+ "at": 1798678202339
 }
