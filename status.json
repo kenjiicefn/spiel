@@ -47,12 +47,20 @@
    "head_sha": "086e47a5b595c60592f40caa5c5e8c76cee53e67",
    "display_title": "Schnee ohne Überstrahlen",
    "created_at": "2026-12-31T06:55:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.217",
+   "combined": true,
+   "file": {
+    "id": 18310863518,
+    "size_in_bytes": 185396860,
+    "expires_at": "2027-01-30T06:56:38Z",
+    "created_at": "2026-12-31T06:56:45Z"
+   }
   },
   {
    "id": 52919404116,
@@ -61,12 +69,42 @@
    "head_sha": "65908a25d34cb6721f56a9a39a816c2c8d26299b",
    "display_title": "Letzte englische Texte und Test gegen Lücken",
    "created_at": "2026-12-31T06:55:25Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.216",
+   "combined": true,
+   "file": {
+    "id": 18311221011,
+    "size_in_bytes": 185396871,
+    "expires_at": "2027-01-30T06:56:33Z",
+    "created_at": "2026-12-31T06:56:41Z"
+   }
+  },
+  {
+   "id": 52919404116,
+   "run_number": 1621,
+   "head_branch": "team/kern",
+   "head_sha": "65908a25d34cb6721f56a9a39a816c2c8d26299b",
+   "display_title": "Letzte englische Texte und Test gegen Lücken",
+   "created_at": "2026-12-31T06:55:25Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.216",
+   "combined": false,
+   "file": {
+    "id": 18309714326,
+    "size_in_bytes": 185396428,
+    "expires_at": "2027-01-30T06:56:18Z",
+    "created_at": "2026-12-31T06:56:27Z"
+   }
   },
   {
    "id": 52919397880,
@@ -75,12 +113,20 @@
    "head_sha": "65908a25d34cb6721f56a9a39a816c2c8d26299b",
    "display_title": "Letzte englische Texte und Test gegen Lücken",
    "created_at": "2026-12-31T06:55:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.215",
+   "combined": true,
+   "file": {
+    "id": 18310054294,
+    "size_in_bytes": 185396863,
+    "expires_at": "2027-01-30T06:56:38Z",
+    "created_at": "2026-12-31T06:56:46Z"
+   }
   },
   {
    "id": 52915536910,
@@ -701,51 +747,7 @@
     "expires_at": "2027-01-30T05:43:44Z",
     "created_at": "2026-12-31T05:43:53Z"
    }
-  },
-  {
-   "id": 52908803283,
-   "run_number": 1598,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3adcc61418cc3168790607f108ef756e3173bba0",
-   "display_title": "Merge pull request #398 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T05:28:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.193",
-   "combined": true,
-   "file": {
-    "id": 18306504496,
-    "size_in_bytes": 185305805,
-    "expires_at": "2027-01-30T05:29:56Z",
-    "created_at": "2026-12-31T05:30:02Z"
-   }
-  },
-  {
-   "id": 52908803283,
-   "run_number": 1598,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "3adcc61418cc3168790607f108ef756e3173bba0",
-   "display_title": "Merge pull request #398 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T05:28:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.193",
-   "combined": false,
-   "file": {
-    "id": 18306462649,
-    "size_in_bytes": 185305359,
-    "expires_at": "2027-01-30T05:29:57Z",
-    "created_at": "2026-12-31T05:30:06Z"
-   }
   }
  ],
- "at": 1798700151138
+ "at": 1798700216329
 }
