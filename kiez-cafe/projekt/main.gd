@@ -578,6 +578,9 @@ func ask(i:int,receipt:int=-1):
 	if required and i not in [14,15,16,78,79,88,89,90,91,92,93,94]:
 		message.rpc_id(id,order(i,1))
 		return
+	if i in [1270,1271]:
+		if on_work_side(poses[id][0]) and poses[id][0].distance_to(POINTS[i-1270])<2.6: message.rpc_id(id,order(i,id))
+		return
 	if i in [0,1,2,3,84,85,86,87,181,182,183,184,185,186] and (!poses.has(id) or !on_work_side(poses[id][0],i in [2,3,84,85,86,87])): return
 	if i in [4,180]:
 		if receipt!=state.sold+state.get("lost",0):
@@ -890,6 +893,7 @@ func _process(dt):
 	update_grill_view()
 	city.arrange(state,guests)
 	refresh_stations()
+	if city.has_method("refit_line"): city.refit_line(state)
 	build.sync_extra(self)
 	if build.active and !can_manage(8):
 		build.finish(self)
@@ -1594,6 +1598,8 @@ func role_for_order(i):
 	# Tours need the purse, the van and the branch also the building permit.
 	if i>=1100 and i<1120: return 1 if i>1100 and i<1110 else 4
 	if i>=1000 and i<1070: return 4
+	# New machines and the roaster are investments, settings belong to the menu.
+	if i>=1200 and i<1270: return 1 if i>=1262 else 4
 	if i>=110 and i<158: return 8
 	if i in [18,19,20,230,231,232,233,234,404,405] or (i>=300 and i<320) or (i>=420 and i<424) or (i>=430 and i<442) or (i>=452 and i<456): return 2
 	if i in [6,7,8,9,10,460,461,462,463,464,465] or (i>=41 and i<=45) or (i>=48 and i<=77) or (i>=470 and i<482): return 4
