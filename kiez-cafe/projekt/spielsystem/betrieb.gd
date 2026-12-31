@@ -10,12 +10,12 @@ const Service=preload("res://spielsystem/service.gd")
 const RangeShop=preload("res://spielsystem/sortiment.gd")
 const Progress = preload("res://ausbau/progress.gd")
 const PLANS=[
-	["Westend","Röstdepot bei −36 m · 40 Bohnen für 20 €",4,90],
-	["Osttor","Molkerei bei +42 m · 35 Milch für 32 €",6,140],
-	["Lea · Reinigung","Räumt alle 20 s einen Tisch ab · 1 €",5,130],
-	["Jan · Vertrieb","Versendet fertige Stadtaufträge · 5 €",9,260],
-	["Kühlhaus","Zwei Milch extra je Milcheinkauf",3,75],
-	["Hausmischung","Espresso und Latte bringen je 1 € mehr",8,220]]
+	["Westend","Röstdepot bei −36 m · 40 Bohnen für 20 €",4,160],
+	["Osttor","Molkerei bei +42 m · 35 Milch für 32 €",6,280],
+	["Lea · Reinigung","Räumt alle 20 s einen Tisch ab · 1 €",5,240],
+	["Jan · Vertrieb","Versendet fertige Stadtaufträge · 5 €",9,520],
+	["Kühlhaus","Zwei Milch extra je Milcheinkauf",3,130],
+	["Hausmischung","Espresso und Latte bringen je 1 € mehr",8,420]]
 const ING = ["Bohnen", "Milch", "Teig", "Käse"]
 const RECIPE = [[0], [0, 1], [2], [2, 3],[2,1],[2,0],[2,1,3],[2,1,0],[2],[2,3],[2,1],[2,0],[1],[1,0],[2],[2,3],[1],[1,0],[2,3],[2,1,3]]
 const PACKS = [
@@ -25,16 +25,16 @@ const PACKS = [
 	["Backstube", 16, [0, 0, 14, 6]],
 	["Große Lieferung", 59, [30, 18, 24, 12]],["Teiglinge",5,[0,0,9,0]],["Bergkäse",11,[0,0,0,10]],["Latte-Set",24,[14,14,0,0]]]
 const TEAM = [
-	["Mika", "Einkauf", 3, 32, "Bestellt bei knappem Vorrat und räumt Pakete ein. 2 € je Lieferung."], 
-	["Noa", "Barista", 7, 65, "Bereitet die aktuelle Bestellung zu. 1 € pro Zubereitung."], 
-	["Sam", "Service", 12, 99, "Kassiert fertige Bestellungen. 1 € pro Verkauf."]]
+	["Mika", "Einkauf", 3, 90, "Bestellt bei knappem Vorrat und räumt Pakete ein. 2 € je Lieferung."], 
+	["Noa", "Barista", 7, 190, "Bereitet die aktuelle Bestellung zu. 1 € pro Zubereitung."], 
+	["Sam", "Service", 12, 290, "Kassiert fertige Bestellungen. 1 € pro Verkauf."]]
 const EXPAND = [
-	[7, "Kontaktgrill", "Toast für 7 € freischalten", 35, "oven"], 
-	[8, "Profigeräte", "Zubereitungszeiten halbieren", 50, "fast"], 
-	[6, "Nebenraum", "66 m² mehr Platz · +2 € pro Gast", 85, "level"], 
-	[9, "Doppelportion", "Doppelte Portionen bei Speisen", 95, "bulk"],
-	[10, "Premiumkarte", "Neue Karte · +1 € je Produkt", 70, "tips"], 
-	[13, "Sommerterrasse", "Drei Außentische · +3 € pro Gast", 110, "terrace"]]
+	[7, "Kontaktgrill", "Toast für 7 € freischalten", 45, "oven"], 
+	[8, "Profigeräte", "Zubereitungszeiten halbieren", 140, "fast"], 
+	[6, "Nebenraum", "66 m² mehr Platz · +2 € pro Gast", 480, "level"], 
+	[9, "Doppelportion", "Doppelte Portionen bei Speisen", 320, "bulk"],
+	[10, "Premiumkarte", "Neue Karte · +1 € je Produkt", 260, "tips"], 
+	[13, "Sommerterrasse", "Drei Außentische · +3 € pro Gast", 780, "terrace"]]
 const ROUTE = [Vector3(4.94,0,-8.18),Vector3(5,0,-5),Vector3(4.78,0,-2.61), Vector3(4.55, 0, - 0.17), Vector3(2.1, 0, 0.68), Vector3(1.0, 0, 4.1), Vector3(0.32, 0, 5.55), Vector3(0.22, 0, 6.8), Vector3(-1.16, 0, 6.82)]
 const M=preload("res://spielsystem/management.gd")
 const TRIP = 10.0

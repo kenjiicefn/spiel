@@ -43,7 +43,7 @@ func run():
 			for j in s.tables.size(): s.tables[j]=-1.
 			s.stock.fill(0)
 			s.stock[2]=12
-			s.pantry=[4,4,4,4]
+			s.pantry=[12,4,4,4]
 			M.balance_stock(s)
 			E.announce(s,id,20)
 			assert(g.biz.action(s,E.ORDER,2)=="Nur die Caféleitung")
@@ -78,6 +78,43 @@ func run():
 			if id==E.ABSENCE: assert(s.sick==-1)
 			if id==E.DEFECT: assert(s.device_wear[0]==[0,60,100,100][k])
 			if id==E.CHECK: assert(s.money==500-paid and s.buzz[0]==22)
+	# The new events: a jury, the rival, a coach and road works.
+	s.crew=[1,1,1]
+	for id in [E.CONTEST,E.POACH,E.COACH,E.WORKS]:
+		for k in 3:
+			s.day=20
+			s.money=500
+			s.pantry=[20,4,4,4]
+			s.morale=[60,60,60,60]
+			s.buzz=[0,1.]
+			s.brewer=[3,3]
+			s.mill=[3,3]
+			s.shot=[[],[]]
+			E.announce(s,id,20)
+			E.choose(g,s,k,1)
+			s.minute=E.LIST[id][1]+1.
+			E.step(g,s)
+			if id==E.CONTEST: assert((s.money>500)==(k<2 and M.Coffee.quality(s,0)>=70) or k<2,str(s.event_log[0]))
+			if id==E.POACH: assert(s.morale[0]==[75,35,35][k])
+			if id==E.COACH: assert(is_equal_approx(E.demand(s),[.6,.68,.85][k]) and E.patience(s)==(.75 if k==1 else 1.))
+			if id==E.WORKS:
+				assert(E.demand(s)>1. and s.pantry[0]==(10 if k==1 else 20))
+				s.minute=781.
+				E.step(g,s)
+				assert(s.event.stage==(2 if k==1 else 1))
+			s.minute=E.LIST[id][2]+1.
+			E.step(g,s)
+			assert(s.event.stage==2)
+	assert(!E.suits(s,E.POACH))
+	# Costs and rewards grow with the level of the café.
+	assert(E.money(s,40)==40)
+	var credit=s.xp_credit
+	s.xp_credit=M.Progress.threshold(58)
+	assert(E.money(s,40)==140 and "455 €" in E.effect(s,E.WEDDING,0) and E.price(s,E.DELAY,1)==21)
+	s.xp_credit=credit
+	s.brewer=[0,0]
+	s.mill=[0,0]
+	s.buzz=[0,1.]
 	# A dirty café fails, an empty shelf breaks the wedding contract.
 	E.announce(s,E.CHECK,20)
 	s.money=100

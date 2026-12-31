@@ -5,7 +5,7 @@ const ROLES=["Einkauf","Küche","Service","Reinigung"]
 const NAMES=[["Toni","Kim","Omar","Lou","Alva"],["Finn","Ari","Emil","Ada","Nuri"],["Bo","Jasmin","Eli","Liv","Ben"],["Lina","Tom","Ava","Rami","Sina"]]
 const WORK=["Füllt fehlende Zutaten nach","Bereitet Bestellungen zu","Kassiert fertige Bestellungen","Reinigt die Stationen"]
 const FIT=["Kühlschrank","Matcha-Station","Kuchenvitrine","Heißgetränke-Bar","Lagerhalle","Lesesalon","Kasse II","Kasse III","Winterbeleuchtung"]
-const COST=[180,240,290,330,480,750,390,540,95]
+const COST=[280,380,460,520,900,1600,780,1100,95]
 const REQUIRE=[-1,0,0,0,-1,-1,5,6,-1]
 const ING=["Bohnen","Vollmilch","Teig","Käse","Haferdrink","Mandeldrink","Matcha","Beeren"]
 # Express prices per ten portions, rounded once for the whole purchase.

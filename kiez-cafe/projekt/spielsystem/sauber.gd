@@ -12,7 +12,7 @@ static func hire(s,actor):
 		s.care=3-s.care
 		s.care_job=[]
 		return "Jule macht Pause" if s.care==2 else "Jule ist im Dienst"
-	var fee=50+20*s.stars[3]
+	var fee=140+20*s.stars[3]
 	if s.money<fee: return "Zu wenig Geld"
 	s.money-=fee
 	s.expenses+=fee
