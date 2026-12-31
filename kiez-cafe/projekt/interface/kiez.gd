@@ -41,7 +41,7 @@ func page(u):
 	for row in entries.size():
 		var k=entries[row]
 		var y=240+roundi(481./entries.size()*row)
-		var text=data.PROJECTS[k][0] if k<7 else ["Werbung","Einrichtung","Reichweite","Lieferwagen und Filiale"][k-7]
+		var text=data.PROJECTS[k][0] if k<7 else ["Werbung","Einrichtung","Reichweite","Lieferwagen"][k-7]
 		var done=k<7 and data.owns(s,k)
 		u.btn(text,94,y,318,roundi(481./entries.size())-5,pick.bind(u,k),u.INK if selected==k else u.PAPER,17)
 		if done: u.box(107,y+17,10,10,u.GOLD,5)
@@ -168,24 +168,7 @@ func fleet(u):
 		u.txt("+%d €"%tour[4] if k!=Tours.SUPPLY else "+%d Portionen"%Tours.LOAD,1010,y,117,45,16,u.GREEN,2)
 		var why=Tours.refusal(g,s,k) if g.can_manage(1) else "Freigabe fehlt"
 		if s.van: u.btn(why if why else "Losfahren",1142,y,173,43,g.send.bind(Tours.ORDER+1+k),u.GREEN,15 if why else 17,why!="")
-	var y=586
-	u.box(450,y-14,874,142,"eaf1ee",12)
-	var stage=s.branch
-	u.txt("Filiale Westend",465,y-8,330,40,22)
-	var plan=Tours.forecast(s)
-	var status="Eine leere Ladenfront wartet neben dem Buchhaus im Westen."
-	if stage: status="%d von %d Portionen vor Ort · heute voraussichtlich %d verkauft, %d € Lohn, %+d €"%[s.branch_goods,Tours.STORE,plan[0],plan[2],plan[3]]
-	if stage and !s.branch_goods: status="Ohne Ware bleibt die Filiale zu. Schick den Lieferwagen los."
-	u.txt(status,465,y+31,840,34,17,u.SOFT)
-	if stage>=Tours.BRANCH.size():
-		u.txt("Voll ausgebaut · bis zu %d Gäste am Tag"%Tours.BRANCH[-1][3],465,y+74,840,40,18,u.GREEN)
-		return
-	var next=Tours.BRANCH[stage]
-	u.txt("%s · bis zu %d Gäste am Tag"%[next[0] if stage else "Eröffnen",next[3]],465,y+74,520,40,18)
-	var why=""
-	if !g.can_manage(4): why="Baurecht fehlt"
-	elif !s.van: why="Lieferwagen fehlt"
-	elif level<next[1]: why="Ab Stufe %d"%next[1]
-	elif s.minute>=1200.: why="Nächster Tag"
-	elif s.money<next[2]: why="%d € fehlen"%(next[2]-s.money)
-	u.btn(why if why else ("Ausbauen" if stage else "Eröffnen")+" · %d €"%next[2],1032,y+70,273,46,g.send.bind(Tours.ORDER+10+stage),u.GREEN,17,why!="")
+	u.box(450,572,874,142,"eaf1ee",12)
+	u.txt("Filialen",465,578,330,40,22)
+	u.txt("%d Portionen im Filiallager. Eigene Ware spart den Großhandel."%s.branch_goods,465,617,840,34,17,u.SOFT)
+	u.btn("Filialen öffnen",1032,656,273,46,g.menu.bind("netz"),u.GREEN,17)
