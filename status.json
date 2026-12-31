@@ -27,13 +27,41 @@
  ],
  "runs": [
   {
+   "id": 52891680011,
+   "run_number": 1530,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "9998302d4783a9ae4d18433dbede1113d88e1048",
+   "display_title": "Merge pull request #376 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T03:09:27Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 52891672925,
+   "run_number": 1529,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7604b1f13ece25000b8a7c35c5c8c450fdbbe73d",
+   "display_title": "Merge pull request #375 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T03:09:23Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52891638709,
    "run_number": 1528,
    "head_branch": "cafe-weiterentwicklung",
    "head_sha": "018431c44989b0e8a1a1e355642c3ce8f18ae774",
    "display_title": "Merge pull request #374 from kenjiicefn/team/kern",
    "created_at": "2026-12-31T03:09:06Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -771,73 +799,7 @@
     "expires_at": "2027-01-30T02:15:41Z",
     "created_at": "2026-12-31T02:15:49Z"
    }
-  },
-  {
-   "id": 52884699844,
-   "run_number": 1505,
-   "head_branch": "team/kern",
-   "head_sha": "8090437be45d3f0d1f8c8cf4227eb04d4c187ec0",
-   "display_title": "Freundlichere Gesichter, Test mit Zufallseingaben",
-   "created_at": "2026-12-31T02:14:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.100",
-   "combined": true,
-   "file": {
-    "id": 18296474425,
-    "size_in_bytes": 182900024,
-    "expires_at": "2027-01-30T02:15:28Z",
-    "created_at": "2026-12-31T02:15:36Z"
-   }
-  },
-  {
-   "id": 52884699844,
-   "run_number": 1505,
-   "head_branch": "team/kern",
-   "head_sha": "8090437be45d3f0d1f8c8cf4227eb04d4c187ec0",
-   "display_title": "Freundlichere Gesichter, Test mit Zufallseingaben",
-   "created_at": "2026-12-31T02:14:14Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.100",
-   "combined": false,
-   "file": {
-    "id": 18296344365,
-    "size_in_bytes": 182899544,
-    "expires_at": "2027-01-30T02:15:17Z",
-    "created_at": "2026-12-31T02:15:26Z"
-   }
-  },
-  {
-   "id": 52884695715,
-   "run_number": 1504,
-   "head_branch": "team/kern",
-   "head_sha": "8090437be45d3f0d1f8c8cf4227eb04d4c187ec0",
-   "display_title": "Freundlichere Gesichter, Test mit Zufallseingaben",
-   "created_at": "2026-12-31T02:14:12Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.99",
-   "combined": true,
-   "file": {
-    "id": 18296703469,
-    "size_in_bytes": 182900024,
-    "expires_at": "2027-01-30T02:15:32Z",
-    "created_at": "2026-12-31T02:15:41Z"
-   }
   }
  ],
- "at": 1798686555153
+ "at": 1798686570093
 }
