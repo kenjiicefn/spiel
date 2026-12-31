@@ -33,12 +33,42 @@
    "head_sha": "d58ff36d6637e507758b824dc64d583d2030d983",
    "display_title": "Mehr Himmelslicht auf der Straße",
    "created_at": "2026-12-31T00:11:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.40",
+   "combined": true,
+   "file": {
+    "id": 18288634081,
+    "size_in_bytes": 181334348,
+    "expires_at": "2027-01-30T00:12:49Z",
+    "created_at": "2026-12-31T00:12:56Z"
+   }
+  },
+  {
+   "id": 52868277191,
+   "run_number": 1445,
+   "head_branch": "team/laden",
+   "head_sha": "d58ff36d6637e507758b824dc64d583d2030d983",
+   "display_title": "Mehr Himmelslicht auf der Straße",
+   "created_at": "2026-12-31T00:11:35Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.40",
+   "combined": false,
+   "file": {
+    "id": 18288908834,
+    "size_in_bytes": 181333902,
+    "expires_at": "2027-01-30T00:12:35Z",
+    "created_at": "2026-12-31T00:12:44Z"
+   }
   },
   {
    "id": 52868271128,
@@ -697,5 +727,5 @@
    "common": true
   }
  ],
- "at": 1798675905506
+ "at": 1798675994824
 }
