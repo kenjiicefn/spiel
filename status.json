@@ -33,12 +33,42 @@
    "head_sha": "daa445386966eee385a4e150b07a49c22915415c",
    "display_title": "36 Kapitel für die zwölf Stammgäste",
    "created_at": "2026-12-31T13:17:35Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.326",
+   "combined": true,
+   "file": {
+    "id": 18332114505,
+    "size_in_bytes": 198360023,
+    "expires_at": "2027-01-30T13:18:48Z",
+    "created_at": "2026-12-31T13:18:56Z"
+   }
+  },
+  {
+   "id": 52971598020,
+   "run_number": 1731,
+   "head_branch": "team/spielsystem",
+   "head_sha": "daa445386966eee385a4e150b07a49c22915415c",
+   "display_title": "36 Kapitel für die zwölf Stammgäste",
+   "created_at": "2026-12-31T13:17:35Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.326",
+   "combined": false,
+   "file": {
+    "id": 18331534084,
+    "size_in_bytes": 198346705,
+    "expires_at": "2027-01-30T13:18:27Z",
+    "created_at": "2026-12-31T13:18:36Z"
+   }
   },
   {
    "id": 52971594314,
@@ -75,12 +105,20 @@
    "head_sha": "7b9463547b851539fb8d218a127ab0e9aeabef7f",
    "display_title": "Stammgäste erzählen ihre Geschichte",
    "created_at": "2026-12-31T13:17:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.323",
+   "combined": true,
+   "file": {
+    "id": 18332353890,
+    "size_in_bytes": 198360018,
+    "expires_at": "2027-01-30T13:18:57Z",
+    "created_at": "2026-12-31T13:19:05Z"
+   }
   },
   {
    "id": 52971583565,
@@ -679,29 +717,7 @@
     "expires_at": "2027-01-30T11:01:39Z",
     "created_at": "2026-12-31T11:01:48Z"
    }
-  },
-  {
-   "id": 52952499802,
-   "run_number": 1707,
-   "head_branch": "team/spielsystem",
-   "head_sha": "53395ae95af1f300153c5627e3f728ffcf54142d",
-   "display_title": "Mehr Gäste, höhere Preise und vier neue Ereignisse",
-   "created_at": "2026-12-31T11:00:23Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.302",
-   "combined": true,
-   "file": {
-    "id": 18324747855,
-    "size_in_bytes": 198293290,
-    "expires_at": "2027-01-30T11:01:28Z",
-    "created_at": "2026-12-31T11:01:36Z"
-   }
   }
  ],
- "at": 1798723135841
+ "at": 1798723151792
 }
