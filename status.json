@@ -77,12 +77,20 @@
    "head_sha": "1bcf7563cdccc54870a6615f7f191513dcf60eb2",
    "display_title": "Station der gewählten Ausrichtung auf der Theke",
    "created_at": "2026-12-31T10:40:22Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.282",
+   "combined": true,
+   "file": {
+    "id": 18322817915,
+    "size_in_bytes": 198246966,
+    "expires_at": "2027-01-30T10:41:41Z",
+    "created_at": "2026-12-31T10:41:50Z"
+   }
   },
   {
    "id": 52949777815,
@@ -775,29 +783,7 @@
     "expires_at": "2027-01-30T10:08:05Z",
     "created_at": "2026-12-31T10:08:12Z"
    }
-  },
-  {
-   "id": 52945144960,
-   "run_number": 1662,
-   "head_branch": "team/kern",
-   "head_sha": "be6caad78ebb1fbd0cc55703b47741517c73918e",
-   "display_title": "Kaffee: Rechte und englische Texte",
-   "created_at": "2026-12-31T10:07:08Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.257",
-   "combined": true,
-   "file": {
-    "id": 18320978101,
-    "size_in_bytes": 190088887,
-    "expires_at": "2027-01-30T10:08:22Z",
-    "created_at": "2026-12-31T10:08:29Z"
-   }
   }
  ],
- "at": 1798713713623
+ "at": 1798713738851
 }
