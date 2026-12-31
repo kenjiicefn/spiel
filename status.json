@@ -27,13 +27,83 @@
  ],
  "runs": [
   {
+   "id": 52945186638,
+   "run_number": 1670,
+   "head_branch": "team/interface",
+   "head_sha": "900a23882757f968bf3cfe5f584656993c73974f",
+   "display_title": "Neue Seite Kaffeestation",
+   "created_at": "2026-12-31T10:07:26Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52945183560,
+   "run_number": 1669,
+   "head_branch": "team/laden",
+   "head_sha": "c0794d9ba355a2b09e899077cc238a4b38962453",
+   "display_title": "Gekaufte Maschinen stehen sichtbar am Tresen",
+   "created_at": "2026-12-31T10:07:25Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52945180457,
+   "run_number": 1668,
+   "head_branch": "team/laden",
+   "head_sha": "c0794d9ba355a2b09e899077cc238a4b38962453",
+   "display_title": "Gekaufte Maschinen stehen sichtbar am Tresen",
+   "created_at": "2026-12-31T10:07:23Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52945175564,
+   "run_number": 1667,
+   "head_branch": "team/spielsystem",
+   "head_sha": "87ca9a3673b503fde8d75f616e4ac405f7c70f58",
+   "display_title": "Kaffeequalität, Bohnen und eigenes Rösten",
+   "created_at": "2026-12-31T10:07:21Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52945170586,
+   "run_number": 1666,
+   "head_branch": "team/spielsystem",
+   "head_sha": "87ca9a3673b503fde8d75f616e4ac405f7c70f58",
+   "display_title": "Kaffeequalität, Bohnen und eigenes Rösten",
+   "created_at": "2026-12-31T10:07:19Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52945163300,
    "run_number": 1665,
    "head_branch": "team/produkte",
    "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
    "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
    "created_at": "2026-12-31T10:07:16Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +117,7 @@
    "head_sha": "e6eb78d75cf43c0f08623cdd99590a23eb98941c",
    "display_title": "Drei Espressomaschinen, drei Mühlen und ein Röster aus Blender",
    "created_at": "2026-12-31T10:07:14Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -61,7 +131,7 @@
    "head_sha": "be6caad78ebb1fbd0cc55703b47741517c73918e",
    "display_title": "Kaffee: Rechte und englische Texte",
    "created_at": "2026-12-31T10:07:11Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -465,139 +535,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52940640439,
-   "run_number": 1646,
-   "head_branch": "team/spielsystem",
-   "head_sha": "a98dfcc7a4296e59919c695312f3ce16209e775e",
-   "display_title": "Spielsystem: Modelle gebündelt",
-   "created_at": "2026-12-31T09:34:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.241",
-   "combined": true,
-   "file": {
-    "id": 18318908413,
-    "size_in_bytes": 183071942,
-    "expires_at": "2027-01-30T09:36:07Z",
-    "created_at": "2026-12-31T09:36:16Z"
-   }
-  },
-  {
-   "id": 52940640439,
-   "run_number": 1646,
-   "head_branch": "team/spielsystem",
-   "head_sha": "a98dfcc7a4296e59919c695312f3ce16209e775e",
-   "display_title": "Spielsystem: Modelle gebündelt",
-   "created_at": "2026-12-31T09:34:45Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.241",
-   "combined": false,
-   "file": {
-    "id": 18319911154,
-    "size_in_bytes": 185344249,
-    "expires_at": "2027-01-30T09:35:46Z",
-    "created_at": "2026-12-31T09:35:54Z"
-   }
-  },
-  {
-   "id": 52940636206,
-   "run_number": 1645,
-   "head_branch": "team/spielsystem",
-   "head_sha": "a98dfcc7a4296e59919c695312f3ce16209e775e",
-   "display_title": "Spielsystem: Modelle gebündelt",
-   "created_at": "2026-12-31T09:34:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.240",
-   "combined": true,
-   "file": {
-    "id": 18320485030,
-    "size_in_bytes": 183071937,
-    "expires_at": "2027-01-30T09:36:09Z",
-    "created_at": "2026-12-31T09:36:18Z"
-   }
-  },
-  {
-   "id": 52940627416,
-   "run_number": 1644,
-   "head_branch": "team/produkte",
-   "head_sha": "0591ee298bdb43bdbf0afeb0fc5b6faf1830963c",
-   "display_title": "Produkte: Modelle gebündelt, leichte Schatten",
-   "created_at": "2026-12-31T09:34:39Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.239",
-   "combined": true,
-   "file": {
-    "id": 18319082624,
-    "size_in_bytes": 183071939,
-    "expires_at": "2027-01-30T09:36:03Z",
-    "created_at": "2026-12-31T09:36:12Z"
-   }
-  },
-  {
-   "id": 52940623559,
-   "run_number": 1643,
-   "head_branch": "team/produkte",
-   "head_sha": "0591ee298bdb43bdbf0afeb0fc5b6faf1830963c",
-   "display_title": "Produkte: Modelle gebündelt, leichte Schatten",
-   "created_at": "2026-12-31T09:34:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.238",
-   "combined": true,
-   "file": {
-    "id": 18319692698,
-    "size_in_bytes": 183071940,
-    "expires_at": "2027-01-30T09:36:03Z",
-    "created_at": "2026-12-31T09:36:12Z"
-   }
-  },
-  {
-   "id": 52940623559,
-   "run_number": 1643,
-   "head_branch": "team/produkte",
-   "head_sha": "0591ee298bdb43bdbf0afeb0fc5b6faf1830963c",
-   "display_title": "Produkte: Modelle gebündelt, leichte Schatten",
-   "created_at": "2026-12-31T09:34:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.238",
-   "combined": false,
-   "file": {
-    "id": 18318064634,
-    "size_in_bytes": 184116619,
-    "expires_at": "2027-01-30T09:35:27Z",
-    "created_at": "2026-12-31T09:35:35Z"
-   }
   }
  ],
- "at": 1798711639508
+ "at": 1798711649647
 }
