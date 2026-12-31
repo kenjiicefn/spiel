@@ -279,8 +279,6 @@ func business(s, b, w, food, order_name, total):
 			mat.set_shader_parameter("paper_style",s.get("paper",0))
 		daylight.light_energy = 0.17 if s.evening else [1.28,.88,.57][cover]
 		daylight.light_color = Color("b1c9ff" if s.evening else "ffebc8")
-		sky_env.ambient_light_color = Color("b9bfd7" if s.evening else "f5e8da")
-		sky_env.ambient_light_energy = 0.24 if s.evening else 0.32
 		sky_env.sky.sky_material.sky_top_color = Color("14172d" if s.evening else "3975ae")
 		sky_env.sky.sky_material.sky_horizon_color = Color("b77562" if s.evening else "bad8e9")
 		if cover>0 and !s.evening:
@@ -295,6 +293,7 @@ func business(s, b, w, food, order_name, total):
 		bulbs.visible = s.strings and !dark
 		exterior_title.text = s.brand.to_upper()
 		show_emblem(s.get("logo",0))
+	skylight(s.evening)
 	desk.refresh(s,get_parent().shot)
 	display.update(s,food)
 	display.update_case(self,s,b,food)
@@ -407,6 +406,7 @@ var dry_rack=Node3D.new()
 var rack_center=Vector2(2.77,-7.54)
 var washlets=[]
 var till_two=Node3D.new()
+var open_sky=-1.
 var fixed_nodes={}
 var pots=[]
 # Table group from Blender, two cloth colours for the left and right half.
@@ -510,3 +510,16 @@ func sync_fixed(s,guests):
 		node.visible=!plan.has(30000+id)
 		guests.TABLES[id]=target if node.visible else Vector2.INF
 		guests.dishes[id].position=Vector3(target.x,.785,target.y)+Vector3(0,0,-.29).rotated(Vector3.UP,angle)
+
+# Streets lie below the open sky: the main road and the lane to the depot.
+static func under_sky(p):
+	return p.z>8.7 and p.z<20.8 or p.x>18.6 and p.x<29.4 and p.z>-19. and p.z<=8.7
+
+# Shade outdoors is brighter and cooler than a room. The eye adapts on the way
+# through the door, the rooms keep their light.
+func skylight(evening):
+	var camera=get_viewport().get_camera_3d() if is_inside_tree() else null
+	var goal=1. if camera and under_sky(camera.global_position) else 0.
+	open_sky=goal if open_sky<0. else move_toward(open_sky,goal,get_process_delta_time()*1.6)
+	sky_env.ambient_light_color=Color("b9bfd7" if evening else "f5e8da").lerp(Color("aab8e0" if evening else "dfe8f4"),open_sky)
+	sky_env.ambient_light_energy=lerpf(.24 if evening else .32,.31 if evening else .66,open_sky)
