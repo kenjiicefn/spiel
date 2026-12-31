@@ -651,29 +651,7 @@
     "expires_at": "2027-01-30T09:34:53Z",
     "created_at": "2026-12-31T09:35:01Z"
    }
-  },
-  {
-   "id": 52940544335,
-   "run_number": 1639,
-   "head_branch": "team/laden",
-   "head_sha": "a47bc579abcfb74cec05d04cfe1cbe7de482d327",
-   "display_title": "Café: Modelle gebündelt, leichte Schatten",
-   "created_at": "2026-12-31T09:34:03Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.234",
-   "combined": true,
-   "file": {
-    "id": 18318653292,
-    "size_in_bytes": 184329475,
-    "expires_at": "2027-01-30T09:35:59Z",
-    "created_at": "2026-12-31T09:36:07Z"
-   }
   }
  ],
- "at": 1798710584758
+ "at": 1798710600203
 }
