@@ -88,9 +88,15 @@ static func idle(g,s,dt):
 		return
 	var nav=g.team.routes
 	if s.care_path.is_empty() or s.care_path.back()!=target or s.get("care_layout",0)!=nav.layout.hash():
+		# With the way home blocked, look again after a second and not every frame.
+		if g.team.care_wait>0.:
+			g.team.care_wait-=dt
+			return
 		s.care_path=nav.solve([s.care_pos,target],false)
 		s.care_layout=nav.layout.hash()
-	if s.care_path.is_empty(): return
+	if s.care_path.is_empty():
+		g.team.care_wait=1.
+		return
 	var next=s.care_pos.move_toward(s.care_path.front(),dt*1.72)
 	if !nav.clear_line(s.care_pos,next):
 		s.care_path=[]
