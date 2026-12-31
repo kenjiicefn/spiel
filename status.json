@@ -33,12 +33,42 @@
    "head_sha": "7f3b234e5f257c0081afee1945d1ac6aa6386d98",
    "display_title": "Merge pull request #438 from kenjiicefn/team/interface",
    "created_at": "2026-12-31T13:06:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.319",
+   "combined": true,
+   "file": {
+    "id": 18331547131,
+    "size_in_bytes": 198336308,
+    "expires_at": "2027-01-30T13:07:35Z",
+    "created_at": "2026-12-31T13:07:44Z"
+   }
+  },
+  {
+   "id": 52969962831,
+   "run_number": 1724,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7f3b234e5f257c0081afee1945d1ac6aa6386d98",
+   "display_title": "Merge pull request #438 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T13:06:14Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.319",
+   "combined": false,
+   "file": {
+    "id": 18332605456,
+    "size_in_bytes": 198335866,
+    "expires_at": "2027-01-30T13:07:15Z",
+    "created_at": "2026-12-31T13:07:23Z"
+   }
   },
   {
    "id": 52969856293,
@@ -695,29 +725,7 @@
     "expires_at": "2027-01-30T10:48:13Z",
     "created_at": "2026-12-31T10:48:23Z"
    }
-  },
-  {
-   "id": 52950733546,
-   "run_number": 1701,
-   "head_branch": "team/interface",
-   "head_sha": "6617ffa04604849955ea9fac6f1fd3cf947acead",
-   "display_title": "Seiten für Filialen, Ausrichtung, Gäste und Eigenschaften",
-   "created_at": "2026-12-31T10:47:16Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.296",
-   "combined": true,
-   "file": {
-    "id": 18323457964,
-    "size_in_bytes": 198288479,
-    "expires_at": "2027-01-30T10:48:36Z",
-    "created_at": "2026-12-31T10:48:45Z"
-   }
   }
  ],
- "at": 1798722430832
+ "at": 1798722475849
 }
