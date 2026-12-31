@@ -37,6 +37,7 @@ static func staff(u):
 
 
 	u.btn("Bewerbungen",1080,146,258,46,u.winter_select.bind(0,-1),u.INK,18)
+	u.tab("Eigenschaften",864,146,204,46,"eigenschaften",PALE)
 	for i in 4:
 		var y=246+i*122
 		var member=u.B.TEAM[i] if i<3 else ["Jule","Reinigung",0,70,"Räumt Tische ab und reinigt den Boden."]

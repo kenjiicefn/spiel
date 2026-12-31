@@ -250,6 +250,9 @@ func key():
 	if g.page=="ereignis" and s.has("event"): return str([s.day,s.event,s.event_log,s.event_next,s.money,g.can_manage(1)])
 	if g.page=="erfolge": return str([s.get("awards",{}),s.sold,s.day,s.cleared,s.money])
 	if g.page=="abgaben" and s.has("tax_base"): return str([s.day,s.tax_base,s.insured,g.can_manage(1)])
+	if g.page in ["richtung","eigenschaften"] and s.has("concept"): return preload("res://interface/konzept.gd").key(s,g)
+	if g.page=="netz" and s.has("net"):
+		return str([s.net,s.rival,s.branch_goods,s.money,s.van,s.network,s.day,s.minute>=1200.])
 	if g.page=="kaffee" and s.has("brewer"):
 		return str([s.brewer,s.brewer_own,s.mill,s.mill_own,s.bean,s.grind,s.dose,s.foam,s.shot,s.roaster,s.roast,int(s.time) if s.roasting else 0,s.money,s.device_wear[0],s.device_wear[1],s.weather])
 	if g.page=="hausrezept" and s.has("blend"): return str([s.blend,s.blend_name,s.blend_stats,s.pricing,g.can_manage(4)])
@@ -348,6 +351,16 @@ func refresh():
 	if name=="abgaben" and g.state.has("tax_base"):
 		shell("finance")
 		preload("res://interface/abgaben.gd").page(self)
+		return
+	if name in ["richtung","eigenschaften"] and g.state.has("concept"):
+		shell("expand" if name=="richtung" else "team")
+		var pages=preload("res://interface/konzept.gd")
+		if name=="richtung": pages.page(self)
+		else: pages.talents(self)
+		return
+	if name=="netz" and g.state.has("net"):
+		shell("journal")
+		preload("res://interface/netz.gd").page(self)
 		return
 	if name=="kaffee" and g.state.has("brewer"):
 		shell("recipes")
@@ -802,7 +815,7 @@ func step(dt):
 	if g.page=="phone": phone.tick(g)
 	if g.page == "":
 		queue_redraw()
-	elif g.page in ["phone","hausrezept","kaffee","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
+	elif g.page in ["phone","hausrezept","kaffee","netz","richtung","eigenschaften","ereignis","erfolge","abgaben","marktkorb","technik","teamroom","moebel","desktop","machines","estate","viertel","security","winter","leitung","rechte","schichten","wartung"] or g.page in TABS or g.page in ["bath","market", "oven", "board","projects","layout","atelier","recipes","baking","depot"]:
 		if refresh_timer < 0:
 			refresh_timer = 0.3
 			if key() != signature and !(get_viewport().gui_get_focus_owner() is LineEdit): refresh()
@@ -859,6 +872,9 @@ func _draw():
 		var news=s.get("loyalty_news",[])
 		if news.size()==3 and news[2]>s.time: y=look.regular(x,y,g.biz.guest_card(s,news[0]).name,"Treuebonus","+%d XP"%news[1])
 		elif wait<=0 and card.item==s.requested: y=look.regular(x,y,card.name,"Lieblingsprodukt","%d / 12"%card.stamps)
+		elif wait<=0 and g.biz.M.get("Guests") and P.rank(s)>=g.biz.M.Guests.LEVEL:
+			var group=g.biz.M.Guests.GROUPS[s.get("guest_group",4)]
+			y=look.regular(x,y,group[0],"",group[4])
 	if !shopping: hints.draw(self,x,y)
 	if g.lesson.active: g.lesson.hud(self)
 	var i = g.target
@@ -1593,7 +1609,7 @@ func counter_page(name):
 				lines.append("Werbung · Gäste: %d · Käufe: %d · Kosten %d € · Netto %+d € · Anfahrt %d €"%[ad[0],ad[1],ad[2],ad[3]-ad[2],ad[4]])
 			var fleet=s.get("branch_result",[])
 			if fleet.size()==4 and (fleet[0] or fleet[2]):
-				lines.append("Lieferwagen · Touren: %d · +%d €   ·   Filiale · Gäste: %d · %+d €"%fleet)
+				lines.append("Lieferwagen · Touren: %d · +%d €   ·   Filialen · Gäste: %d · %+d €"%fleet)
 			for i in lines.size(): txt(lines[i],380,202+i*minf(27.,274./lines.size()),680,27,21 if i==6 else 16,GREEN if i==6 else INK)
 			var rater=s.get("last_reviews",[0])
 			box(378,481,680,113,INK,7)
