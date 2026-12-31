@@ -9,6 +9,9 @@ var revision=0
 var snapshot=[]
 var routes = {}
 var floor_cells = {}
+# Raster shared by everybody who walks here. Only used while a search is running.
+const Ground=preload("res://npc/boden.gd")
+var ground
 
 func refresh(state, tables, angles):
 	# Staff pass empty table arrays, so include the actual movable tables as well.
@@ -33,22 +36,48 @@ func refresh(state, tables, angles):
 		layout=str(revision)
 		routes.clear()
 		floor_cells.clear()
+		if is_instance_valid(city) and city.has_method("hold"): Ground.of(city).sync(state)
+	elif is_instance_valid(city) and city.has_meta("boden"): Ground.of(city).settle()
+	if service and is_instance_valid(city) and city.has_meta("boden"): Ground.of(city).warm()
+
+# For whoever moves something without telling the state.
+func forget():
+	routes.clear()
+	floor_cells.clear()
+	if is_instance_valid(city) and city.has_meta("boden"): Ground.of(city).clear()
 
 func open(cell: Vector2i):
 	if not floor_cells.has(cell):
 		var p = Vector2(cell) * STEP
 		var inside = (p.x > 90 or (p.x > -5.7 and p.x < 11.7 and p.y >= -3.4 and p.y <= 9.2 or (p.y>=6.35 and p.y<=10.35 and p.x>=-20 and p.x<=14)))
 		if service: inside=p.x> -9. and p.x<12. and p.y> -15. and p.y<9.
-		floor_cells[cell] = inside and city.allowed(p)
+		floor_cells[cell] = inside and (ground.spot(p) if ground!=null else city.allowed(p))
 	return floor_cells[cell]
 
 func clear_line(a: Vector2, b: Vector2):
 	var steps = maxi(1, ceili(a.distance_to(b) / (.055 if service else .09)))
 	# Spread samples first: a wall in the way shows up after a few of them.
+	if ground!=null:
+		# Looking the squares up here saves a call for each sample.
+		for offset in [0,4,2,6,1,3,5,7]:
+			for i in range(offset,steps+1,8):
+				var p=a.lerp(b,float(i)/steps)
+				var x=floori((p.x-Ground.ORIGIN.x)/Ground.FINE)
+				var y=floori((p.y-Ground.ORIGIN.y)/Ground.FINE)
+				if x>=0 and y>=0 and x<Ground.COLUMNS and y<Ground.ROWS and ground.squares[y*Ground.COLUMNS+x]==Ground.FREE: continue
+				if !ground.allowed(p): return false
+		return true
 	for offset in [0,4,2,6,1,3,5,7]:
 		for i in range(offset,steps+1,8):
 			if not city.allowed(a.lerp(b, float(i) / steps)): return false
 	return true
+
+# First point of the line where nobody can stand, or null.
+func stumble(a,b):
+	var steps=maxi(1,ceili(a.distance_to(b)/(.055 if service else .09)))
+	for i in steps+1:
+		if not city.allowed(a.lerp(b,float(i)/steps)): return a.lerp(b,float(i)/steps)
+	return null
 
 # Leave space beside shortcuts so a different frame rate cannot clip a corner.
 func shortcut(a,b):
@@ -83,8 +112,22 @@ func path(points, seated_end=false):
 func solve(points, seated_end):
 	# Collect the furniture once for the whole search, see city.gd.
 	var still=city.has_method("hold")
-	if still: city.hold()
+	if still:
+		city.hold()
+		ground=Ground.of(city)
 	var result=search(points,seated_end)
+	# The raster is only a shortcut. The finished route is walked once for real.
+	for attempt in 4:
+		if ground==null: break
+		var bump=null
+		for i in range(1,result.size()-int(seated_end)):
+			bump=stumble(result[i-1],result[i])
+			if bump!=null: break
+		if bump==null: break
+		if attempt<3: ground.mark(Rect2(bump,Vector2.ZERO).grow(.12))
+		else: ground=null
+		result=search(points,seated_end)
+	ground=null
 	if still: city.release()
 	return result
 
