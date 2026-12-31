@@ -78,8 +78,7 @@ func run():
 	var barrier=Floor.new()
 	root.add_child(barrier)
 	g.guests.paths.city=barrier
-	g.guests.paths.routes.clear()
-	g.guests.paths.floor_cells.clear()
+	g.guests.paths.forget()
 	s.open=false
 	s.visits[0]=[s.time-10.,8,0]
 	var pose=g.guests.pose(s,0,0.)
