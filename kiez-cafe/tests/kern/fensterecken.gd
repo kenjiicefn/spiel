@@ -49,7 +49,8 @@ func run():
 	# Opposing traffic: one avatar walks in while the other one walks out, with
 	# movement packets every 50 ms and lost packets in between.
 	var peer=ENetMultiplayerPeer.new()
-	assert(peer.create_server(45871,3)==OK)
+	# Below the range the system hands out on its own.
+	assert(peer.create_server(27871,3)==OK)
 	g.multiplayer.multiplayer_peer=peer
 	g.online=true
 	g.host=true

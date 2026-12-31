@@ -629,7 +629,9 @@ func basket():
 	var n = state.sold
 	var item = state.requested
 	var combo = [item]
-	if n >= 5 and n % 3 == 2:
+	# Word gets around: a known café serves more people who eat and drink.
+	var rank=Progress.rank(state)
+	if n >= 5 and (n % 3 == 2 or (rank>=20 and n%6==3) or (rank>=35 and n%6==0)):
 		combo.append(n % 2 if item >= 2 else (3 if state.oven and n % 2 else 2))
 	return combo
 func wanted():
