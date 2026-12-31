@@ -717,51 +717,7 @@
     "expires_at": "2027-01-30T06:22:59Z",
     "created_at": "2026-12-31T06:23:06Z"
    }
-  },
-  {
-   "id": 52915198261,
-   "run_number": 1606,
-   "head_branch": "team/kern",
-   "head_sha": "bc19fd929d29e7cd16e0002118bf4ee125320671",
-   "display_title": "Lampen gehen beim Umdrehen nicht mehr aus",
-   "created_at": "2026-12-31T06:21:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.201",
-   "combined": true,
-   "file": {
-    "id": 18309800167,
-    "size_in_bytes": 185396983,
-    "expires_at": "2027-01-30T06:23:06Z",
-    "created_at": "2026-12-31T06:23:15Z"
-   }
-  },
-  {
-   "id": 52915198261,
-   "run_number": 1606,
-   "head_branch": "team/kern",
-   "head_sha": "bc19fd929d29e7cd16e0002118bf4ee125320671",
-   "display_title": "Lampen gehen beim Umdrehen nicht mehr aus",
-   "created_at": "2026-12-31T06:21:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.201",
-   "combined": false,
-   "file": {
-    "id": 18309391504,
-    "size_in_bytes": 185310457,
-    "expires_at": "2027-01-30T06:22:36Z",
-    "created_at": "2026-12-31T06:22:42Z"
-   }
   }
  ],
- "at": 1798701223808
+ "at": 1798701239949
 }
