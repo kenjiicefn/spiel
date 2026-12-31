@@ -212,6 +212,7 @@ func allowed(p,clearance=0.):
 	var team_wc=(p.x>6.31 and p.x<9.08 and p.y> -9.43 and p.y< -5.34) or (abs(p.x-6.)<.49 and abs(p.y+5.73)<.32)
 	if !(guest_wc or team_wc or main or market or lane or cafe or depot or doorway): return false
 	if abs(p.y - 6) < 0.28 and abs(p.x) > 0.78 and (p.x < 16.33 or p.x > 31.67): return false
+	if held!=null: return !held_blocks(p)
 	if winterbar.lift.visible and absf(p.x-.68)<.57 and absf(p.y+5.65)<.52: return false
 	if dry_rack.visible and Build.inside(p-rack_center,Vector2(.615,1.94)): return false
 	if Build.inside(p-bar_center+Vector2(1.1,0),Vector2(2.94,.67)): return false
@@ -231,9 +232,67 @@ func allowed(p,clearance=0.):
 		if !node.visible: continue
 		var centre=node.get_meta("centre",Vector2(100,100))
 		if clearance<.88 and Build.inside(p-centre,node.get_meta("span",Vector2(.8,1.305))): return false
-	for r in walls:
+	for r in walls_near(p):
 		if r.has_point(p) and clearance<jumpable.get(r,INF): return false
 	return true
+
+# Nothing moves while a single route is searched. Between hold() and release()
+# allowed() reads the obstacles below from tiles instead of asking every node.
+var held=null
+func hold():
+	held={}
+	# Same sums as below, the search grid touches table edges to the millimetre.
+	var add=func(centre,span): tile(held,Rect2(centre-span,span*2.).grow(.01),[centre,span])
+	if winterbar.lift.visible: add.call(Vector2(.68,-5.65),Vector2(.57,.52))
+	if dry_rack.visible: add.call(rack_center,Vector2(.615,1.94))
+	add.call(bar_center-Vector2(1.1,0),Vector2(2.94,.67))
+	add.call(b_center,Vector2(1.28,.67))
+	for id in fixed_nodes:
+		var node=fixed_nodes[id]
+		if node.visible and node.has_meta("centre") and (terrace.visible if id>=8 else wing.right.visible): add.call(node.get_meta("centre"),node.get_meta("span"))
+	for node in furnishings:
+		if node.visible: add.call(node.get_meta("centre",Vector2(100,100)),node.get_meta("span",Vector2(.8,1.305)))
+	for rect in extra_bounds: tile(held,rect,rect)
+	for pot in pots:
+		if pot.visible: held_round(pot,.21)
+	for obj in objects:
+		if obj.get_meta("placed",false): held_round(obj,.32)
+
+func held_round(node,squared):
+	var centre=Vector2(node.position.x,node.position.z)
+	tile(held,Rect2(centre,Vector2.ZERO).grow(sqrt(squared)+.01),[centre,squared])
+
+func held_blocks(p):
+	for item in held.get(Vector2i(floori(p.x/TILE),floori(p.y/TILE)),[]):
+		if item is Rect2:
+			if item.has_point(p): return true
+		elif item[1] is Vector2:
+			if Build.inside(p-item[0],item[1]): return true
+		elif p.distance_squared_to(item[0])<item[1]: return true
+	for r in walls_near(p):
+		if r.has_point(p): return true
+	return false
+
+func release(): held=null
+
+func tile(into,r,item):
+	for x in range(floori(r.position.x/TILE),floori(r.end.x/TILE)+1):
+		for y in range(floori(r.position.y/TILE),floori(r.end.y/TILE)+1):
+			var id=Vector2i(x,y)
+			if !into.has(id): into[id]=[]
+			into[id].append(item)
+
+# Walls sorted into tiles of two metres. A route search asks for thousands of
+# spots and would otherwise walk through the whole list every time.
+const TILE=2.
+var tiles={}
+var tiled=0
+func walls_near(p):
+	# Walls are only ever added, while the town is built.
+	while tiled<walls.size():
+		tile(tiles,walls[tiled],walls[tiled])
+		tiled+=1
+	return tiles.get(Vector2i(floori(p.x/TILE),floori(p.y/TILE)),[])
 
 func lounge():
 	for z in [-2.8, .4, 4.65]:
