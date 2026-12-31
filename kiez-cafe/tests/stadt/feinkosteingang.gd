@@ -47,7 +47,8 @@ func run():
 	var glow=false
 	for m in light.find_children("*","MeshInstance3D",true,false):
 		for i in m.mesh.get_surface_count():
-			if m.mesh.surface_get_material(i).emission_enabled: glow=true
+			var mat=m.mesh.surface_get_material(i)
+			if mat is StandardMaterial3D and mat.emission_enabled: glow=true
 	assert(glow)
 	light.free()
 	# The tasting island is solid and leaves a walkable ring around it that

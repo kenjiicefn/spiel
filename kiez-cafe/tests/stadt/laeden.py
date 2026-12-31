@@ -623,6 +623,97 @@ def kaufhaus(k):
                 else:
                     tube([(x,y-.36,.03),(x+.02,y+.0,.03),(x-.01,y+.3,.03)],.007,"203a38/enamel",6)
                     for i in range(6): blade((x+.004*i,y-.24+.1*i,.03),(.5 if i%2 else PI-.5),0,.2,.08,"2f6f66/enamel")
+def pendel(x,z,drop,tone,top):
+    """Pendant lamp under a ceiling at height top."""
+    y=top-drop; lathe(x,top-.03,z,[(0,0),(.055,0),(.055,.03),(0,.03)],BRASS,20); rod((x,top-.02,z),(x,y+.2,z),.008,INK,6)
+    lathe(x,y,z,[(.205,0),(.2,.012),(.15,.1),(.06,.165),(.03,.21),(0,.21)],tone,30); lathe(x,y,z,[(.198,.004),(.14,.095),(.05,.155),(0,.158)],"fff3dd/enamel",30); lathe(x,y-.002,z,[(.198,0),(.206,0),(.206,.012),(.2,.012)],BRASS,30); ball(x,y+.062,z,.05,.055,.05,"ffdf9c/lamp",14,8)
+def polster(x,y,z,w,h,d,c): box(x,y,z,w,h,d,c+"/cloth",min(w,h,d)*.42)
+def paket(x,y,z,w,h,d,c,band,turn=0):
+    with at(x,y,z,turn):
+        box(0,h/2,0,w,h,d,c+"/enamel",.006); box(0,h/2,0,.03,h+.004,d+.004,band+"/cloth",.002); box(0,h/2,0,w+.004,h+.004,.03,band+"/cloth",.002)
+        for q in(-1,1): ball(q*.042,h+.022,0,.045,.02,.022,band+"/cloth",12,6)
+        ball(0,h+.018,0,.016,.016,.016,band+"/cloth",8,5)
+def etage(k):
+    """What fills the upper floor of a department store. Same origin as the hall."""
+    F,TOP=3.655,7.24; W2="9b623e/wood"; DARKW="7d4d30/wood"
+    for z in(.72,3.5,6.5,9.05): box(1,TOP-.09,z,6.98,.18,.13,W2,.014); box(1,TOP-.187,z,6.98,.014,.05,GOLD,.003)
+    # Runners lead along both aisles and past the front.
+    tone=["2f6f66","a34d38"][k]
+    for x in(-.13,1.97):
+        box(x,F+.004,6.75,.6,.008,7.1,tone+"/cloth",.003)
+        for q in(-1,1): box(x+q*.265,F+.0055,6.75,.022,.008,7.06,"efdcb4/cloth",.002)
+        for e in(-1,1):
+            for i in range(20): box(x-.285+i*.03,F+.003,6.75+e*3.57,.008,.005,.05,"efdcb4/cloth",0)
+    if k==0:
+        # Reading corner on a round rug, seen from the stairs.
+        lathe(2.35,F,1.72,[(0,.012),(1.2,.012),(1.22,.006),(1.22,0)],"e9d9b9/cloth",56)
+        for r,c in((1.12,"b9573f"),(.8,"2f6f66"),(.46,"dcab57")): lathe(2.35,F+.0122,1.72,[(r-.05,0),(r-.045,.003),(r,.003),(r+.005,0)],c+"/cloth",56)
+        with at(2.35,F,.98):
+            for x in(-.88,.88):
+                for z in(-.27,.3): lathe(x,0,z,[(0,0),(.018,0),(.03,.15),(0,.15)],W2,14)
+            box(0,.2,0,1.94,.13,.8,DARKW,.02)
+            for q in(-1,1): polster(q*.44,.35,.05,.86,.21,.7,"2f6f66"); polster(q*.44,.64,-.29,.84,.5,.21,"2f6f66"); polster(q*.98,.44,0,.2,.46,.84,"28615a")
+            for x,c,a in((-.66,"dcab57",.25),(-.3,"b9573f",-.2),(.62,"efdcb4",-.3)):
+                with at(x,.6,-.12,a,0): box(0,.03,0,.36,.34,.12,c+"/cloth",.055,pitch=-.3)
+        with at(2.35,F,2.12):
+            lathe(0,.36,0,[(0,0),(.40,0),(.42,.012),(.42,.028),(.41,.036),(0,.036)],W2,44); lathe(0,.35,0,[(.421,.018),(.425,.018),(.425,.036),(.421,.036)],GOLD,44)
+            for i in range(3): a=i*m.tau/3+.4; rod((.14*m.sin(a),.36,.14*m.cos(a)),(.33*m.sin(a),0,.33*m.cos(a)),.034,W2,10)
+            for i,(w,c) in enumerate(((.27,"b9573f"),(.24,"efdcb4"),(.22,"234c43"))): box(-.12,.41+i*.028,.02,w,.026,.19,c+"/cloth",.004,turn=.1*i); box(-.12,.41+i*.028,.022,w-.012,.018,.19,"fbf4e2/plaster",0,turn=.1*i)
+            lathe(.17,.396,-.08,[(0,0),(.035,0),(.062,.05),(.05,.12),(.026,.16),(.034,.185),(.028,.185),(0,.15)],"dcab57/enamel",26)
+            for i in range(5): a=i*1.3; top=(.17+.09*m.sin(a),.76+.03*(i%3),-.08+.09*m.cos(a)); tube([(.17,.55,-.08),(.17+.03*m.sin(a),.66,-.08+.03*m.cos(a)),top],.003,"60793e/enamel",5); ball(*top,.022,.03,.022,["efdcb4","b9573f"][i%2]+"/cloth",9,6)
+        with at(3.9,F,.86): stehlampe()
+        with at(3.92,F,2.28): hochpflanze()
+        with at(.98,F,.72): hochpflanze()
+        # Gift table on the other side.
+        with at(-1.3,F,1.28):
+            box(0,.74,0,1.5,.045,.72,W2,.014); box(0,.66,0,1.38,.1,.6,DARKW,.008); box(0,.17,0,1.36,.03,.56,W2,.008)
+            for x in(-.67,.67):
+                for z in(-.29,.29): box(x,.36,z,.055,.72,.055,W2,.01)
+            for v in((-.5,.763,.05,.3,.22,.26,"b9573f","efdcb4",.15),(-.48,.985,.05,.2,.13,.18,"efdcb4","2f6f66",-.2),(-.08,.763,-.1,.26,.32,.24,"234c43","dcab57",-.1),(.03,.763,.22,.2,.1,.17,"dcab57","b9573f",.4),(-.36,.186,0,.42,.3,.36,"dcab57","234c43",.05),(.2,.186,0,.4,.22,.38,"b9573f","dcab57",-.08),(.21,.408,0,.28,.15,.26,"efdcb4","b9573f",.2)): paket(*v)
+            for i,c in enumerate(("b9573f","2f6f66","dcab57")):
+                lathe(.34+.12*i,.763,-.14,[(0,0),(.042,0),(.042,.2),(0,.2)],c+"/enamel",20); lathe(.34+.12*i,.963,-.14,[(0,0),(.006,.0),(.004,.03),(0,.03)],INK,6); ball(.34+.12*i,1.0,-.14,.008,.02,.008,"ffc766/lamp",8,6)
+            with at(.46,.763,.17,PI): panel(0,.11,0,.34,.2,.018,GREEN,GOLD); text("GESCHENKE",0,.125,.011,.05,"ffedc5/enamel",.003); text("wir packen ein",0,.066,.011,.034,"dcb674/enamel",.003)
+        for x,z,d,c in((1.75,1.6,.95,"234c43/enamel"),(2.4,1.95,1.25,"b9573f/enamel"),(2.95,1.5,.8,"dcab57/enamel"),(-1.3,1.28,1.1,"234c43/enamel")): pendel(x,z,d,c,TOP)
+    else:
+        # Joiner's bench with vice, plane and a half finished counter top.
+        with at(2.3,F,1.45):
+            box(0,.86,0,2.1,.08,.78,"c79a63/wood",.01); box(0,.79,.3,2.02,.1,.1,W2,.01); box(0,.2,0,1.74,.04,.56,"b38354/wood",.008)
+            for x in(-.86,.86):
+                for z in(-.28,.28): box(x,.41,z,.1,.82,.1,"b38354/wood",.012)
+                box(x,.13,0,.08,.09,.6,W2,.01)
+            box(.1,.925,-.05,1.24,.05,.44,"e2c79b/wood",.01)
+            for i in range(4): box(.1,.9505,-.2+.1*i,1.22,.002,.004,"b38354/wood",0)
+            # Plane on the panel, curls beside it.
+            box(.34,.98,-.03,.24,.05,.07,"6d3a22/wood",.01,turn=.12); box(.36,1.035,-.03,.03,.09,.05,W2,.012,turn=.12,roll=.25); ball(.26,1.02,-.02,.018,.022,.018,W2,10,7); box(.32,1.02,-.03,.05,.06,.045,STEEL,.002,turn=.12,roll=-.6)
+            for i in range(6):
+                x,z=-.18+.09*i,.1+.03*(i%3); tube([(x+.018*m.cos(q*.7)*(1-q*.05),.968+.018*m.sin(q*.7),z+q*.006) for q in range(12)],.0025,"edd6ac/wood",4,caps=False)
+            # Vice.
+            box(-.92,.84,.46,.24,.16,.05,"b38354/wood",.01); rod((-.92,.82,.36),(-.92,.82,.58),.03,STEEL,12); rod((-1.02,.82,.575),(-.82,.82,.575),.014,STEEL,8)
+            box(-.6,.915,.18,.05,.03,.28,"b9573f/enamel",.008,turn=.5); box(-.6,.915,.02,.16,.045,.05,STEEL,.008,turn=.5)
+            rod((-.86,.91,-.2),(-.62,.91,-.25),.02,"dcab57/enamel",8); rod((-.62,.91,-.25),(-.52,.91,-.27),.007,STEEL,6)
+            # Drawers of screws and tins of oil below.
+            for i in range(3): box(-.5+.5*i,.33,0,.42,.22,.46,["234c43","dcab57","934329"][i]+"/enamel",.012); box(-.5+.5*i,.36,.235,.14,.025,.02,STEEL,.006)
+            for i in range(3): lathe(.8,.9,-.24+.17*i,[(0,0),(.062,0),(.062,.12),(.055,.13),(0,.13)],["dbab63/metal","234c43/enamel","b9573f/enamel"][i],24); lathe(.8,.93,-.24+.17*i,[(.0635,0),(.0635,.07),(.062,.07)],"fff3dd/enamel",24)
+        # Timber rack against the front wall, boards of every kind standing in it.
+        with at(-1.3,F,.62):
+            for x in(-.95,-.31,.31,.95): box(x,1.1,-.12,.07,2.2,.07,W2,.01); box(x,.16,.1,.07,.06,.5,W2,.01)
+            for y in(.16,1.25,2.12): box(0,y,-.12,1.97,.07,.08,W2,.01)
+            c=["c79a63","8a5636","e2c79b","6d3a22","b38354","a8724a"]; x=-.86
+            for i in range(15):
+                w=.07+.05*(i*7%4)/3
+                if any(abs(x+w/2-q)<.085 for q in(-.31,.31)): x+=.09
+                h=1.55+.62*((i*5)%7)/7; box(x+w/2,.2+h/2,.055,w-.008,h,.03+.015*(i%3),c[i*5%6]+"/wood",.004,pitch=-.05); x+=w+.004
+                if x>.86: break
+        # Tins of paint built to a pyramid beside it.
+        with at(.32,F,.72):
+            cs=["b9573f","2f6f66","dcab57","efdcb4","203a38","7f9a9c"]
+            j=0
+            for l in range(3):
+                for i in range(3-l):
+                    x=-.22+.22*i+.11*l; y=.262*l; c=cs[j%6]; j+=1
+                    lathe(x,y,0,[(0,0),(.1,0),(.104,.008),(.1,.016),(.1,.236),(.105,.244),(.1,.256),(.08,.256),(.076,.248),(0,.248)],STEEL,30); lathe(x,y+.04,0,[(.1015,0),(.1015,.16),(.1,.16)],c+"/enamel",30); box(x,y+.12,.1,.09,.06,.006,"fff3dd/enamel",.003)
+        for x,z,d,c in((1.6,1.45,.95,"934329/enamel"),(2.3,1.45,.95,"234c43/enamel"),(3.,1.45,.95,"934329/enamel"),(-1.3,1.3,.85,"234c43/enamel")): pendel(x,z,d,c,TOP)
+        with at(3.98,F,.72): blumentopf()
 def van_ladung():
     D="182f31/enamel"
     for j in(-1,0,1):
@@ -814,7 +905,7 @@ def schneeflocke():
 TITLES=["OBSTHOF","RÖSTEREI","BACKSTUBE"]
 jobs={"Marktladen":marktladen,**{"Markttitel%d"%i:(lambda t=t:markttitel(t)) for i,t in enumerate(TITLES)},"Saftkarton":saftkarton,"Vorratsglas":vorratsglas,"Dose":dose,"Milchflasche":milchflasche,"Teigrollen":teigrollen,
  **{"Endregal%d"%i:(lambda t=t:endregal(t)) for i,t in enumerate(["Obst","Roest","Brot"])},
- "Poller":poller,"Depot":depot,"Feinkost":feinkost,"Feinkostregal":feinkostregal,"Probierinsel":probierinsel,"Rueckwand0":lambda:rueckwand(0),"Rueckwand1":lambda:rueckwand(1),"Kaufhaus0":lambda:kaufhaus(0),"Kaufhaus1":lambda:kaufhaus(1),
+ "Poller":poller,"Depot":depot,"Feinkost":feinkost,"Feinkostregal":feinkostregal,"Probierinsel":probierinsel,"Rueckwand0":lambda:rueckwand(0),"Rueckwand1":lambda:rueckwand(1),"Kaufhaus0":lambda:kaufhaus(0),"Kaufhaus1":lambda:kaufhaus(1),"Etage0":lambda:etage(0),"Etage1":lambda:etage(1),
  "Vanladung":van_ladung,"Vantuer0":lambda:van_tuer(-1),"Vantuer1":lambda:van_tuer(1),"Vanblinker0":lambda:van_blinker(-1),"Vanblinker1":lambda:van_blinker(1),
  "Businnen":bus_innen,"Busteile":bus_teile,"Busrad":bus_rad,"Busblinker":bus_blinker,"GlasBus":bus_glas,
  "Parkbucht":parkbucht,"Rollstuhlplatz":rollstuhl,"Radstaender":radstaender,"Beetlampe":beetlampe,"Haltestelle":haltestelle,"Wartelicht":wartelicht,"GlasWarte":wartescheibe,"Autoblinker":autoblinker,"Terrassentisch":terrassentisch,
