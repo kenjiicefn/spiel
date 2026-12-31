@@ -669,16 +669,12 @@ func _input(e):
 			if page=="options": menu("pause")
 			elif page not in ["intro","graduation","wait"]: resume()
 			return
-		if playing and page=="" and controls.PAD.has(e.button_index):
-			var mapped=InputEventKey.new()
-			mapped.keycode=controls.keys[5] if e.button_index==JOY_BUTTON_X else controls.PAD[e.button_index]
-			mapped.pressed=true
-			get_viewport().set_input_as_handled()
-			Input.parse_input_event(mapped)
-			mapped=mapped.duplicate()
-			mapped.pressed=false
-			Input.parse_input_event(mapped)
-			return
+		if playing and page=="":
+			var keys=controls.relay(self,e.button_index)
+			if !keys.is_empty():
+				get_viewport().set_input_as_handled()
+				for key in keys: Input.parse_input_event(key)
+				return
 	if playing and page=="" and e is InputEventKey and e.pressed and !e.echo and e.keycode==KEY_F3:
 		show_performance=!show_performance
 		performance_label.text="Leistung wird gemessen …"
@@ -870,7 +866,7 @@ func _process(dt):
 		save()
 	timer -= dt
 	note.visible = timer > 0
-	note.text = msg
+	note.text = controls.named(tr(msg))
 	hud.visible = playing and page == ""
 	hint.hide()
 	if host and playing: Hygiene.update(self)
@@ -1110,6 +1106,7 @@ func _process(dt):
 				hint.show()
 			elif jump_height==0 and Seating.trial(self)!="":
 				hint.text+="   /   F · Probesitzen"
+	if controls.pad and hint.visible: hint.text=controls.named(tr(hint.text))
 	if playing and host and (!build.active or online) and (page not in ["pause", "options","figur","intro","graduation"] or online):
 		state.time += dt
 		Service.expire(state)
