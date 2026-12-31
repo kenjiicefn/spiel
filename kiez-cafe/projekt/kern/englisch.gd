@@ -2760,4 +2760,8 @@ const TEXTE={
 	"Einkaufskorb":"Basket",
 	"Nimm die fertige Ware mit E und stell sie an der Kasse ab. Drücke dort noch einmal E, tippe die bestellten Artikel an und wähle Bar oder Karte.":"Pick up the finished item with E and put it down at the till. Press E there again, tap the ordered items and choose cash or card.",
 	"Oben rechts in der Übersicht öffnest oder schließt du das Café. Nach Feierabend startest du dort den nächsten Tag.":"Open or close the café at the top right of the overview. After closing time you start the next day there.",
+	"Wetter und Jahreszeiten":"Weather and seasons",
+	"H  /  Handy  /  Kalender":"H  /  Phone  /  Calendar",
+	"Alle sieben Tage beginnt eine neue Jahreszeit. Bei Regen und Schnee kommen weniger Gäste, eine Terrasse gleicht das aus. Im Sommer lockt sie viele an.":"A new season starts every seven days. Fewer guests come in rain and snow, a terrace makes up for that. In summer it draws many in.",
+	"regen schnee winter sommer herbst frühling kalender terrasse feiertag":"rain snow winter summer autumn spring calendar terrace holiday",
 }
