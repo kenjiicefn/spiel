@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52952736953,
+   "run_number": 1713,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "72799fbc4ff154a797559670c2b1a3aa9a8f581e",
+   "display_title": "Merge pull request #433 from kenjiicefn/team/kern",
+   "created_at": "2026-12-31T11:01:57Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52952528425,
    "run_number": 1712,
    "head_branch": "team/interface",
@@ -105,12 +119,20 @@
    "head_sha": "29cdc196da1d7f57d71b25dc85f190a21a10845d",
    "display_title": "Preise für Maschinen und Ausbauten",
    "created_at": "2026-12-31T11:00:28Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.304",
+   "combined": true,
+   "file": {
+    "id": 18324049684,
+    "size_in_bytes": 198293407,
+    "expires_at": "2027-01-30T11:01:49Z",
+    "created_at": "2026-12-31T11:01:58Z"
+   }
   },
   {
    "id": 52952506218,
@@ -119,12 +141,42 @@
    "head_sha": "53395ae95af1f300153c5627e3f728ffcf54142d",
    "display_title": "Mehr Gäste, höhere Preise und vier neue Ereignisse",
    "created_at": "2026-12-31T11:00:26Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.303",
+   "combined": true,
+   "file": {
+    "id": 18323589393,
+    "size_in_bytes": 198293405,
+    "expires_at": "2027-01-30T11:01:41Z",
+    "created_at": "2026-12-31T11:01:48Z"
+   }
+  },
+  {
+   "id": 52952506218,
+   "run_number": 1708,
+   "head_branch": "team/spielsystem",
+   "head_sha": "53395ae95af1f300153c5627e3f728ffcf54142d",
+   "display_title": "Mehr Gäste, höhere Preise und vier neue Ereignisse",
+   "created_at": "2026-12-31T11:00:26Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.303",
+   "combined": false,
+   "file": {
+    "id": 18325620006,
+    "size_in_bytes": 198292545,
+    "expires_at": "2027-01-30T11:01:39Z",
+    "created_at": "2026-12-31T11:01:48Z"
+   }
   },
   {
    "id": 52952499802,
@@ -711,5 +763,5 @@
    "common": true
   }
  ],
- "at": 1798714911483
+ "at": 1798714927534
 }
