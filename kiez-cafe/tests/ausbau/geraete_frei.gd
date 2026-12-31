@@ -76,8 +76,7 @@ func run():
 		moved+=1
 		if moved%4!=0: continue
 		g.city.wing.refresh(s)
-		way.routes.clear()
-		way.floor_cells.clear()
+		way.forget()
 		for site in s.sites.map(func(p): return p+Vector2(0,.9))+[g.city.station_point(Vector2(2.72,-3.1))]:
 			var end=site
 			assert(!way.path([P.DOOR,end]).is_empty(),str([end,s.sites]))
