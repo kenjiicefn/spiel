@@ -27,18 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52940427007,
+   "run_number": 1634,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "2f9fb78dea8cc82acf1d396593dcb8d40a8b3d3e",
+   "display_title": "Merge pull request #410 from kenjiicefn/team/kern",
+   "created_at": "2026-12-31T09:33:12Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52940139294,
    "run_number": 1633,
    "head_branch": "team/kern",
    "head_sha": "eca2363cfc57a32ab1f4cd9a18e78c4fe50f48e2",
    "display_title": "Leistung, Startbild und Figuren: gemeinsame Grundlage",
    "created_at": "2026-12-31T09:31:09Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.228",
+   "combined": true,
+   "file": {
+    "id": 18319282077,
+    "size_in_bytes": 185360440,
+    "expires_at": "2027-01-30T09:32:52Z",
+    "created_at": "2026-12-31T09:33:00Z"
+   }
+  },
+  {
+   "id": 52940139294,
+   "run_number": 1633,
+   "head_branch": "team/kern",
+   "head_sha": "eca2363cfc57a32ab1f4cd9a18e78c4fe50f48e2",
+   "display_title": "Leistung, Startbild und Figuren: gemeinsame Grundlage",
+   "created_at": "2026-12-31T09:31:09Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.228",
+   "combined": false,
+   "file": {
+    "id": 18318154645,
+    "size_in_bytes": 185359964,
+    "expires_at": "2027-01-30T09:32:09Z",
+    "created_at": "2026-12-31T09:32:18Z"
+   }
   },
   {
    "id": 52940134233,
@@ -603,5 +647,5 @@
    "common": true
   }
  ],
- "at": 1798709567460
+ "at": 1798709616933
 }
