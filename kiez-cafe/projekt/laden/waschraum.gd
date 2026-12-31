@@ -33,4 +33,5 @@ static func build(c,team):
 		c.block(u+.613,back+2.212,.57,.076)
 	var sinks=1 if team else 2
 	c.block(right-.78 if team else left+1.97,front-.39,1.18*sinks,.69)
-	c.lamp(x,2.62,(back+front)*.5,1.67,5.6)
+	c.lamp(x,2.62,(back+front)*.5,2.1 if team else 1.67,5.6)
+	if DisplayServer.get_name()!="headless": preload("res://laden/waschspiegel.gd").build(c,team)

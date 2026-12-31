@@ -48,7 +48,6 @@ func _ready():
 	pickup.build(self)
 	doors.build(self)
 	preload("res://laden/waschraum.gd").build(self,false)
-	if DisplayServer.get_name()!="headless": add_child(preload("res://laden/waschspiegel.gd").new())
 	if !wing.bath.has_method("landing"): preload("res://laden/waschraum.gd").build(self,true)
 	for z in [-6,-8.6]:
 		lamp(3,2.77,z,1.19,5.)
@@ -121,6 +120,12 @@ func _ready():
 	kitchen.build(self)
 	passage.build(self)
 	street_lighting()
+	Storeys.assign.call_deferred(self)
+
+const Storeys=preload("res://laden/etagenlicht.gd")
+# The place of a new lamp is known once its owner has put it there.
+func lamp_added(node):
+	if node is Light3D: Storeys.later.call_deferred(node.get_instance_id(),self)
 
 var jumpable={}
 var portable={}
