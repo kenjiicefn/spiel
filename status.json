@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52942489882,
+   "run_number": 1661,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "30bae8c57e51a23a480c06a531e10d53a7b0820d",
+   "display_title": "Merge pull request #419 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T09:48:05Z",
+   "status": "pending",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 52942481488,
+   "run_number": 1660,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "40624fcb758b3b52f39720d979c28d45f2c17520",
+   "display_title": "Merge pull request #418 from kenjiicefn/team/interface",
+   "created_at": "2026-12-31T09:48:01Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52942261080,
    "run_number": 1659,
    "head_branch": "team/stadt",
@@ -99,12 +127,42 @@
    "head_sha": "17c3854ce5b632990ce5e4c62c91fdff99090525",
    "display_title": "Menüs im Stil der neuen Anzeige",
    "created_at": "2026-12-31T09:46:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.252",
+   "combined": true,
+   "file": {
+    "id": 18320780918,
+    "size_in_bytes": 185876258,
+    "expires_at": "2027-01-30T09:47:40Z",
+    "created_at": "2026-12-31T09:47:48Z"
+   }
+  },
+  {
+   "id": 52942251232,
+   "run_number": 1657,
+   "head_branch": "team/interface",
+   "head_sha": "17c3854ce5b632990ce5e4c62c91fdff99090525",
+   "display_title": "Menüs im Stil der neuen Anzeige",
+   "created_at": "2026-12-31T09:46:20Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.252",
+   "combined": false,
+   "file": {
+    "id": 18318949945,
+    "size_in_bytes": 185674370,
+    "expires_at": "2027-01-30T09:47:35Z",
+    "created_at": "2026-12-31T09:47:43Z"
+   }
   },
   {
    "id": 52942246040,
@@ -113,12 +171,20 @@
    "head_sha": "17c3854ce5b632990ce5e4c62c91fdff99090525",
    "display_title": "Menüs im Stil der neuen Anzeige",
    "created_at": "2026-12-31T09:46:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.251",
+   "combined": true,
+   "file": {
+    "id": 18320301949,
+    "size_in_bytes": 185876258,
+    "expires_at": "2027-01-30T09:47:39Z",
+    "created_at": "2026-12-31T09:47:48Z"
+   }
   },
   {
    "id": 52941211810,
@@ -643,73 +709,7 @@
     "expires_at": "2027-01-30T09:35:12Z",
     "created_at": "2026-12-31T09:35:21Z"
    }
-  },
-  {
-   "id": 52940502077,
-   "run_number": 1636,
-   "head_branch": "team/npc",
-   "head_sha": "5e0e8986f46cafa1c3a79f941c360f169ee37496",
-   "display_title": "Figuren schauen, nicken und stehen lebendig",
-   "created_at": "2026-12-31T09:33:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.231",
-   "combined": true,
-   "file": {
-    "id": 18319656662,
-    "size_in_bytes": 184921807,
-    "expires_at": "2027-01-30T09:35:30Z",
-    "created_at": "2026-12-31T09:35:37Z"
-   }
-  },
-  {
-   "id": 52940502077,
-   "run_number": 1636,
-   "head_branch": "team/npc",
-   "head_sha": "5e0e8986f46cafa1c3a79f941c360f169ee37496",
-   "display_title": "Figuren schauen, nicken und stehen lebendig",
-   "created_at": "2026-12-31T09:33:44Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.231",
-   "combined": false,
-   "file": {
-    "id": 18319332215,
-    "size_in_bytes": 185658331,
-    "expires_at": "2027-01-30T09:34:44Z",
-    "created_at": "2026-12-31T09:34:54Z"
-   }
-  },
-  {
-   "id": 52940496459,
-   "run_number": 1635,
-   "head_branch": "team/npc",
-   "head_sha": "5e0e8986f46cafa1c3a79f941c360f169ee37496",
-   "display_title": "Figuren schauen, nicken und stehen lebendig",
-   "created_at": "2026-12-31T09:33:42Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.230",
-   "combined": true,
-   "file": {
-    "id": 18319493591,
-    "size_in_bytes": 185658777,
-    "expires_at": "2027-01-30T09:34:59Z",
-    "created_at": "2026-12-31T09:35:07Z"
-   }
   }
  ],
- "at": 1798710471974
+ "at": 1798710488551
 }
