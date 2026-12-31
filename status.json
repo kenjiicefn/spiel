@@ -75,12 +75,20 @@
    "head_sha": "d3e349598f3cfceb77198a86b35f4bf324f5dac4",
    "display_title": "Englische Texte für den Dienstplan",
    "created_at": "2026-12-31T13:48:11Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.339",
+   "combined": true,
+   "file": {
+    "id": 18333134020,
+    "size_in_bytes": 198364960,
+    "expires_at": "2027-01-30T13:49:19Z",
+    "created_at": "2026-12-31T13:49:25Z"
+   }
   },
   {
    "id": 52974985452,
@@ -667,5 +675,5 @@
    }
   }
  ],
- "at": 1798724916897
+ "at": 1798724981272
 }
