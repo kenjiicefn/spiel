@@ -27,3 +27,8 @@ Ist kein Tisch frei, tragen Gäste ihre Bestellung im Pappbecher oder in der Pap
 ## Ein- und Aussteigen
 
 Gäste fahren sichtbar im Auto mit, steigen zum Gehweg hin aus und nach dem Besuch wieder ein. Am Bus gehen sie über Boden und Klappstufe. Der Weg und die Zeiten stehen in `guests.gd` (`alight`, `board`, `car_door`), Höhe und Größe in der Kabine setzt `person.gd` (`riding`). Test: `einsteigen.gd` bei 30, 60 und 120 Bildern pro Sekunde. Bild: `vorschau_einsteigen.jpg`.
+
+## Haare, Kragen und Saum
+- `Haare.blend` hält die acht Grundformen, `haare.py` legt sie in Blender an den Kopf an (Seitenscheitel, Strähnen, höchstens 4900 Dreiecke) und modelliert dazu Augenbrauen und Strähnentextur, `haare_import.gd` setzt sie in alle 19 Figuren.
+- `halsrand_import.gd` schiebt den Pulloverrand unter den Rollkragen, `saum_import.gd` spannt den Rücken glatt und begradigt die Bündchen der kleinen Figuren, `normalen_import.gd` richtet einzelne falsch beleuchtete Punkte.
+- Reihenfolge nach `kleidung_import.gd`: aermel, kragen, halsrand, saum, normalen, haare. Test: `haare.gd`.
