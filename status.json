@@ -131,12 +131,20 @@
    "head_sha": "9bb9218651f115fee66d5c09f7e4ccf49ac53b3c",
    "display_title": "Einzahl und Mehrzahl in Hinweisen, englische Texte",
    "created_at": "2026-12-31T01:19:54Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.66",
+   "combined": true,
+   "file": {
+    "id": 18294131528,
+    "size_in_bytes": 181562948,
+    "expires_at": "2027-01-30T01:21:03Z",
+    "created_at": "2026-12-31T01:21:09Z"
+   }
   },
   {
    "id": 52875555384,
@@ -691,51 +699,7 @@
     "expires_at": "2027-01-30T00:51:34Z",
     "created_at": "2026-12-31T00:51:43Z"
    }
-  },
-  {
-   "id": 52873665961,
-   "run_number": 1451,
-   "head_branch": "team/stadt",
-   "head_sha": "bf466e9dd6fd5c8441f9c5e597d7db0afc210e5c",
-   "display_title": "Abends leuchten Fenster in Hof und Seitenwänden",
-   "created_at": "2026-12-31T00:49:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.46",
-   "combined": true,
-   "file": {
-    "id": 18292211863,
-    "size_in_bytes": 181467952,
-    "expires_at": "2027-01-30T00:50:59Z",
-    "created_at": "2026-12-31T00:51:06Z"
-   }
-  },
-  {
-   "id": 52873665961,
-   "run_number": 1451,
-   "head_branch": "team/stadt",
-   "head_sha": "bf466e9dd6fd5c8441f9c5e597d7db0afc210e5c",
-   "display_title": "Abends leuchten Fenster in Hof und Seitenwänden",
-   "created_at": "2026-12-31T00:49:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.46",
-   "combined": false,
-   "file": {
-    "id": 18291599302,
-    "size_in_bytes": 181467545,
-    "expires_at": "2027-01-30T00:50:42Z",
-    "created_at": "2026-12-31T00:50:48Z"
-   }
   }
  ],
- "at": 1798680036486
+ "at": 1798680086309
 }
