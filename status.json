@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52975986383,
+   "run_number": 1747,
+   "head_branch": "team/interface",
+   "head_sha": "2bc8ef7f079acfaebed9158784525b83586d9db2",
+   "display_title": "Dienstplan mit Porträts, Motivation und Arbeitszeit",
+   "created_at": "2026-12-31T13:48:18Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52975980828,
+   "run_number": 1746,
+   "head_branch": "team/interface",
+   "head_sha": "2bc8ef7f079acfaebed9158784525b83586d9db2",
+   "display_title": "Dienstplan mit Porträts, Motivation und Arbeitszeit",
+   "created_at": "2026-12-31T13:48:16Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52975976914,
+   "run_number": 1745,
+   "head_branch": "team/kern",
+   "head_sha": "d3e349598f3cfceb77198a86b35f4bf324f5dac4",
+   "display_title": "Englische Texte für den Dienstplan",
+   "created_at": "2026-12-31T13:48:14Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52975970468,
+   "run_number": 1744,
+   "head_branch": "team/kern",
+   "head_sha": "d3e349598f3cfceb77198a86b35f4bf324f5dac4",
+   "display_title": "Englische Texte für den Dienstplan",
+   "created_at": "2026-12-31T13:48:11Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52974985452,
    "run_number": 1743,
    "head_branch": "cafe-weiterentwicklung",
@@ -653,21 +709,7 @@
     "expires_at": "2027-01-30T13:07:15Z",
     "created_at": "2026-12-31T13:07:23Z"
    }
-  },
-  {
-   "id": 52969856293,
-   "run_number": 1723,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "ca8ab7b88291efd4b05995ba978bf9cf367ccf98",
-   "display_title": "Merge pull request #437 from kenjiicefn/team/kern",
-   "created_at": "2026-12-31T13:05:30Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798724627826
+ "at": 1798724901258
 }
