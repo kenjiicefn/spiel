@@ -29,6 +29,20 @@ func run():
 	print("Fenster im Treppenhaus: ",seen)
 	assert(total>200)
 	assert(seen==0)
+	# The names of the market halls stand in front of the board they belong to.
+	var board=0.
+	var front=load("res://stadt/markt/Schaufenster.scn").instantiate()
+	for m in front.find_children("*","MeshInstance3D",true,false):
+		var back=m.transform.affine_inverse()
+		var hit=m.mesh.generate_triangle_mesh().intersect_segment(back*Vector3(0,3.46,-3),back*Vector3(0,3.46,2))
+		if !hit.is_empty(): board=minf(board,(m.transform*hit.position).z)
+	front.free()
+	assert(board<0.)
+	for k in 3:
+		var tip=0.
+		for v in load("res://stadt/modelle/Markttitel%d.res"%k).get_faces():
+			if v.y>3.2 and v.y<3.75: tip=minf(tip,v.z)
+		assert(tip<board-4.65-.01,"%d %.3f %.3f"%[k,tip,board-4.65])
 	var light=load("res://stadt/markt/Lichtband.scn").instantiate()
 	var glow=false
 	for m in light.find_children("*","MeshInstance3D",true,false):
