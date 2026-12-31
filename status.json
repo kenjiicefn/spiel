@@ -27,6 +27,20 @@
  ],
  "runs": [
   {
+   "id": 52877934026,
+   "run_number": 1479,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "31df0071a3fa375ac3827c37752f97a222dbeae7",
+   "display_title": "Merge pull request #357 from kenjiicefn/team/kern",
+   "created_at": "2026-12-31T01:21:30Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52877742503,
    "run_number": 1478,
    "head_branch": "team/interface",
@@ -47,12 +61,20 @@
    "head_sha": "486d5cd493c9b39f93d84da79104da67e7bc00ee",
    "display_title": "Einzahl und Mehrzahl in Menüs",
    "created_at": "2026-12-31T01:20:05Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.72",
+   "combined": true,
+   "file": {
+    "id": 18293763127,
+    "size_in_bytes": 181562980,
+    "expires_at": "2027-01-30T01:21:21Z",
+    "created_at": "2026-12-31T01:21:28Z"
+   }
   },
   {
    "id": 52877732868,
@@ -89,12 +111,42 @@
    "head_sha": "4faed07af838b6212d1c3a40a6bdd153d462a776",
    "display_title": "Geschlossene Ladenfront statt kahler Wand",
    "created_at": "2026-12-31T01:20:00Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.69",
+   "combined": true,
+   "file": {
+    "id": 18293379434,
+    "size_in_bytes": 181562984,
+    "expires_at": "2027-01-30T01:21:24Z",
+    "created_at": "2026-12-31T01:21:33Z"
+   }
+  },
+  {
+   "id": 52877723685,
+   "run_number": 1474,
+   "head_branch": "team/ausbau",
+   "head_sha": "4faed07af838b6212d1c3a40a6bdd153d462a776",
+   "display_title": "Geschlossene Ladenfront statt kahler Wand",
+   "created_at": "2026-12-31T01:20:00Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.69",
+   "combined": false,
+   "file": {
+    "id": 18292803469,
+    "size_in_bytes": 181562789,
+    "expires_at": "2027-01-30T01:21:13Z",
+    "created_at": "2026-12-31T01:21:20Z"
+   }
   },
   {
    "id": 52877719420,
@@ -117,12 +169,42 @@
    "head_sha": "9bb9218651f115fee66d5c09f7e4ccf49ac53b3c",
    "display_title": "Einzahl und Mehrzahl in Hinweisen, englische Texte",
    "created_at": "2026-12-31T01:19:56Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.67",
+   "combined": true,
+   "file": {
+    "id": 18293608751,
+    "size_in_bytes": 181562979,
+    "expires_at": "2027-01-30T01:21:14Z",
+    "created_at": "2026-12-31T01:21:22Z"
+   }
+  },
+  {
+   "id": 52877716029,
+   "run_number": 1472,
+   "head_branch": "team/kern",
+   "head_sha": "9bb9218651f115fee66d5c09f7e4ccf49ac53b3c",
+   "display_title": "Einzahl und Mehrzahl in Hinweisen, englische Texte",
+   "created_at": "2026-12-31T01:19:56Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.67",
+   "combined": false,
+   "file": {
+    "id": 18293332407,
+    "size_in_bytes": 181470614,
+    "expires_at": "2027-01-30T01:21:03Z",
+    "created_at": "2026-12-31T01:21:13Z"
+   }
   },
   {
    "id": 52877710881,
@@ -633,73 +715,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52873673628,
-   "run_number": 1453,
-   "head_branch": "team/ausbau",
-   "head_sha": "96de26e8b341d75e2050615562c8ad66dbe502ea",
-   "display_title": "Kellerwand passt zur Tür Team WC",
-   "created_at": "2026-12-31T00:49:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.48",
-   "combined": true,
-   "file": {
-    "id": 18292276744,
-    "size_in_bytes": 181467937,
-    "expires_at": "2027-01-30T00:51:03Z",
-    "created_at": "2026-12-31T00:51:09Z"
-   }
-  },
-  {
-   "id": 52873673628,
-   "run_number": 1453,
-   "head_branch": "team/ausbau",
-   "head_sha": "96de26e8b341d75e2050615562c8ad66dbe502ea",
-   "display_title": "Kellerwand passt zur Tür Team WC",
-   "created_at": "2026-12-31T00:49:58Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.48",
-   "combined": false,
-   "file": {
-    "id": 18292190941,
-    "size_in_bytes": 181466485,
-    "expires_at": "2027-01-30T00:51:17Z",
-    "created_at": "2026-12-31T00:51:25Z"
-   }
-  },
-  {
-   "id": 52873668344,
-   "run_number": 1452,
-   "head_branch": "team/ausbau",
-   "head_sha": "96de26e8b341d75e2050615562c8ad66dbe502ea",
-   "display_title": "Kellerwand passt zur Tür Team WC",
-   "created_at": "2026-12-31T00:49:56Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.47",
-   "combined": true,
-   "file": {
-    "id": 18290844337,
-    "size_in_bytes": 181467939,
-    "expires_at": "2027-01-30T00:51:34Z",
-    "created_at": "2026-12-31T00:51:43Z"
-   }
   }
  ],
- "at": 1798680086309
+ "at": 1798680104371
 }
