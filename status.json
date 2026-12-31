@@ -143,12 +143,20 @@
    "head_sha": "be7c84ef43b1df2f20b092b813beea769b2b16d8",
    "display_title": "Schattensteuerung ohne regelmäßigen Aussetzer",
    "created_at": "2026-12-31T13:38:20Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.332",
+   "combined": true,
+   "file": {
+    "id": 18332639489,
+    "size_in_bytes": 198365295,
+    "expires_at": "2027-01-30T13:40:06Z",
+    "created_at": "2026-12-31T13:40:14Z"
+   }
   },
   {
    "id": 52974565685,
@@ -157,12 +165,42 @@
    "head_sha": "46fbe4931ab2cbaad166b7c91ccb06fb4ff22dfa",
    "display_title": "Wegsuche ohne Ruckler durch ein Bodenraster",
    "created_at": "2026-12-31T13:38:18Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.331",
+   "combined": true,
+   "file": {
+    "id": 18334241732,
+    "size_in_bytes": 198365298,
+    "expires_at": "2027-01-30T13:40:06Z",
+    "created_at": "2026-12-31T13:40:16Z"
+   }
+  },
+  {
+   "id": 52974565685,
+   "run_number": 1736,
+   "head_branch": "team/npc",
+   "head_sha": "46fbe4931ab2cbaad166b7c91ccb06fb4ff22dfa",
+   "display_title": "Wegsuche ohne Ruckler durch ein Bodenraster",
+   "created_at": "2026-12-31T13:38:18Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.331",
+   "combined": false,
+   "file": {
+    "id": 18332993271,
+    "size_in_bytes": 198364747,
+    "expires_at": "2027-01-30T13:39:14Z",
+    "created_at": "2026-12-31T13:39:24Z"
+   }
   },
   {
    "id": 52974560843,
@@ -749,5 +787,5 @@
    }
   }
  ],
- "at": 1798724405843
+ "at": 1798724432800
 }
