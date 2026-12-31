@@ -37,4 +37,23 @@ static func build(city):
 	node.name="Hoffenster"
 	node.multimesh=many
 	city.add_child(node)
+	# Someone is at home behind three of the windows after dark.
+	var lit=ArrayMesh.new()
+	for i in item.mesh.get_surface_count():
+		if item.mesh.surface_get_material(i).resource_name!="4d6470": continue
+		lit.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,item.mesh.surface_get_arrays(i))
+	var glow=StandardMaterial3D.new()
+	glow.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.albedo_color=Color("f3c987")
+	lit.surface_set_material(0,glow)
+	for i in [1,4,6]:
+		var pane=MeshInstance3D.new()
+		pane.name="Hoflicht%d"%i
+		pane.mesh=lit
+		pane.transform=places[i]*item.transform
+		pane.position+=places[i].basis.z*.006
+		pane.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pane.hide()
+		city.add_child(pane)
+		city.night_only.append(pane)
 	model.free()

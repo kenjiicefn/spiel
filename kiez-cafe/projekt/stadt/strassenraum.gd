@@ -224,6 +224,8 @@ var wall_spots=[]
 var lamp_spots=[]
 var front_spots=[]
 var panes=[]
+# Nodes that only show after dark.
+var night_only=[]
 func streetlight(x, z):
 	lamp_spots.append(Vector3(x,.05,z))
 	kit.put("Laterne",Vector3(x,0,z))
@@ -299,6 +301,8 @@ func shop_display(kind,at,turn):
 # Bare side walls above lower neighbours and beside gaps get string courses,
 # anchors, small windows and old brick. Storeys below `from` are hidden.
 var houses={}
+# Size of a small side window against the usual lit pane.
+const WINDOW_LIT=Vector3(.527,.648,1.)
 func side_walls():
 	for spot in houses:
 		var house=houses[spot]
@@ -310,7 +314,12 @@ func side_walls():
 			if spot==Vector2(24,-32): from=4
 			for j in range(from,house.h):
 				var at=Vector3(spot.x+side*5.985,j*3.2,spot.y+house.s*6.)
-				kit.put("Brandwand%d"%posmod(j*2+int(spot.x/12)+side,3),at,side*PI*.5)
+				var kind=posmod(j*2+int(spot.x/12)+side,3)
+				var turn=Basis(Vector3.UP,side*PI*.5)
+				kit.put("Brandwand%d"%kind,Transform3D(turn,at))
+				for x in [[-2.6,2.6],[-2.6],[0.]][kind]:
+					if posmod(j*3+int(spot.x/12)*2+int(x)+side,5)<2:
+						panes.append(Transform3D(turn.scaled_local(WINDOW_LIT),at+turn*Vector3(x,1.5,.019)))
 
 func facade(x, z, s, title, index):
 	houses[Vector2(x,z)]={"h":3+posmod(index*7,5),"s":s}
