@@ -33,12 +33,42 @@
    "head_sha": "5dd74995946a4e00cecedf10defbdf5f0d742378",
    "display_title": "Menüs für jedes Bildschirmformat vorbereitet",
    "created_at": "2026-12-31T07:11:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.222",
+   "combined": true,
+   "file": {
+    "id": 18312440481,
+    "size_in_bytes": 185396896,
+    "expires_at": "2027-01-30T07:12:58Z",
+    "created_at": "2026-12-31T07:13:08Z"
+   }
+  },
+  {
+   "id": 52921440335,
+   "run_number": 1627,
+   "head_branch": "team/interface",
+   "head_sha": "5dd74995946a4e00cecedf10defbdf5f0d742378",
+   "display_title": "Menüs für jedes Bildschirmformat vorbereitet",
+   "created_at": "2026-12-31T07:11:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.222",
+   "combined": false,
+   "file": {
+    "id": 18311716745,
+    "size_in_bytes": 185396451,
+    "expires_at": "2027-01-30T07:12:17Z",
+    "created_at": "2026-12-31T07:12:26Z"
+   }
   },
   {
    "id": 52921435954,
@@ -713,5 +743,5 @@
    }
   }
  ],
- "at": 1798701183196
+ "at": 1798701204186
 }
