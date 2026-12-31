@@ -4,6 +4,7 @@ extends RefCounted
 const District=preload("res://spielsystem/viertel.gd")
 
 const ORDER=406
+const Coffee=preload("res://spielsystem/kaffee.gd")
 const FIRST_DAY=5
 const PAUSE=3
 const POWER=0
@@ -18,6 +19,11 @@ const ABSENCE=8
 const HEAT=9
 const MARKET=10
 const FILM=11
+const CONTEST=12
+const POACH=13
+const COACH=14
+const WORKS=15
+const Progress=preload("res://ausbau/progress.gd")
 const Duties=preload("res://spielsystem/abgaben.gd")
 # Title, first minute, last minute, sign of things to come, answers [label, price, effect].
 const LIST=[
@@ -68,7 +74,36 @@ const LIST=[
 	["Filmteam im Kiez",720,900,"Eine Serie dreht vor der Tür. Die Stars trinken gern Kaffee.",[
 		["Catering anbieten",0,"Sechs fertige Speisen bis 15 Uhr bringen 90 €"],
 		["Autogrammstunde",20,"Drei Tage mehr Gäste"],
-		["Nur zuschauen",0,"Keine Folgen"]]]]
+		["Nur zuschauen",0,"Keine Folgen"]]],
+	["Kaffeemeisterschaft",900,920,"Eine Jury zieht um 15 Uhr durch die Cafés und kostet Espresso und Latte.",[
+		["Anmelden und üben",30,"Qualität zählt 8 Punkte mehr"],
+		["Anmelden",10,"Ab Qualität 70 gibt es Preisgeld und Gäste"],
+		["Nicht teilnehmen",0,"Keine Folgen"]]],
+	["Abwerbung",960,980,"Das Kaffeewerk Nord spricht dein Team vor der Tür an.",[
+		["Bonus zahlen",45,"Alle bleiben und sind besser gelaunt"],
+		["Offenes Gespräch",0,"Klappt, wenn die Laune im Schnitt über 70 liegt"],
+		["Ignorieren",0,"Die Stimmung im Team sinkt deutlich"]]],
+	["Reisebus",660,780,"Von 11 bis 13 Uhr hält ein Reisebus mit fünfzig Gästen an der Ecke.",[
+		["Begrüßung am Bus",25,"Fast alle kommen zu dir"],
+		["Schild aufstellen",8,"Viele Gäste, aber mit wenig Zeit"],
+		["Normal öffnen",0,"Etwas mehr Laufkundschaft"]]],
+	["Baustelle vor der Tür",480,1080,"Morgen wird der Gehweg aufgerissen. Bis 18 Uhr ist es laut und staubig.",[
+		["Holzsteg mieten",30,"Der Eingang bleibt gut erreichbar"],
+		["Kaffee für den Bautrupp",0,"Zehn Tassen, dafür endet der Lärm um 13 Uhr"],
+		["Aushalten",0,"Deutlich weniger Gäste"]]]]
+
+# Prices and rewards grow with the café, so a decision keeps its weight.
+static func scale(s): return 1.+maxi(0,Progress.rank(s)-8)*.05
+static func money(s,amount): return amount if amount<=0 else roundi(amount*scale(s))
+# What an answer costs in this café.
+static func price(s,id,k): return money(s,6 if id==DELAY and k==1 else LIST[id][4][k][1])
+# Fixed amounts in the text grow as well.
+static func effect(s,id,k):
+	var text=LIST[id][4][k][2]
+	for amount in [130,90,60,52,30,9]:
+		if text.contains("%d €"%amount): text=text.replace("%d €"%amount,"§%d§"%amount)
+	for amount in [130,90,60,52,30,9]: text=text.replace("§%d§"%amount,"%d €"%money(s,amount))
+	return text
 
 static func init(s):
 	s.merge({"event":{},"event_next":FIRST_DAY,"event_last":-1,"event_log":[],"event_done":0,"buzz":[0,1.]})
@@ -93,6 +128,8 @@ static func suits(s,id):
 	# No heat wave in the rain: the same forecast as in the calendar.
 	if id==HEAT: return season==1 and posmod((s.day+1)*7+season,3)!=2
 	if id==MARKET: return season==3
+	if id==CONTEST: return Progress.rank(s)>=10
+	if id==POACH: return s.get("rival",{}).get("on",0)!=0 and s.crew.count(1)>=2
 	return true
 
 # Called once when a new day starts.
@@ -114,14 +151,17 @@ static func choose(g,s,k,actor):
 	if s.event.stage>0: return "Dafür ist es zu spät"
 	if s.event.choice>=0: return "Bereits entschieden"
 	var option=LIST[s.event.id][4][k]
-	var price=option[1]
-	if s.event.id==DELAY and k==1: price=6
-	if s.money<price: return "Noch %d € nötig"%(price-s.money)
-	if price: g.biz.charge(s,price)
+	var cost=price(s,s.event.id,k)
+	if s.event.id==WORKS and k==1 and s.pantry[0]<10: return "10 Bohnen nötig"
+	if s.money<cost: return "Noch %d € nötig"%(cost-s.money)
+	if cost: g.biz.charge(s,cost)
 	s.event.choice=k
 	match [s.event.id,k]:
 		[FAIR,1]: g.biz.add_stock(s,[8,8,8,0])
 		[DELAY,1]: g.biz.add_stock(s,[3,3,0,0])
+		[WORKS,1]:
+			s.pantry[0]-=10
+			g.biz.M.balance_stock(s)
 		[DEFECT,0]: wear(s,0)
 		[DEFECT,1]: wear(s,60)
 	return option[0]+" · eingeplant"
@@ -138,7 +178,8 @@ static func step(g,s):
 		s.event.stage=1
 		start(g,s)
 	if s.event.id==ABSENCE and answer(s)==1 and s.minute>=720.: recover(s)
-	if s.event.stage==1 and s.minute>=entry[2]: finish(g,s)
+	var last=780 if s.event.id==WORKS and answer(s)==1 else entry[2]
+	if s.event.stage==1 and s.minute>=last: finish(g,s)
 
 static func start(g,s):
 	var k=answer(s)
@@ -155,8 +196,8 @@ static func start(g,s):
 				s.buzz=[s.day+2,.9]
 				note(g,s,"Bestanden · Siegel an der Tür, drei Tage mehr Gäste")
 			else:
-				g.biz.charge(s,45)
-				note(g,s,"Mängel gefunden · 45 € Bußgeld")
+				g.biz.charge(s,money(s,45))
+				note(g,s,"Mängel gefunden · %d € Bußgeld"%money(s,45))
 			s.event.stage=2
 		GUEST:
 			if k==0: s.buzz=[s.day+1,.8]
@@ -172,11 +213,32 @@ static func start(g,s):
 			else: note(g,s,"Espressomaschine läuft wieder rund")
 			s.event.stage=2
 		WATER:
-			var cost=[0,30,60][k]
+			var cost=money(s,[0,30,60][k])
 			if cost:
 				cost=Duties.damage(s,cost)
 				g.biz.charge(s,cost)
 			note(g,s,"%d € Wasserschaden%s"%[cost," · Versicherung zahlt den Rest" if Duties.covered(s) else ""] if cost else "Rohr repariert, alles trocken")
+			s.event.stage=2
+		CONTEST:
+			var points=roundi((s.shot[0][0]+s.shot[1][0])/2.) if s.has("shot") and s.shot[0].size() and s.shot[1].size() else 0
+			points=maxi(points,roundi((Coffee.quality(s,0)+Coffee.quality(s,1))/2.))+[8,0,0][k]
+			if k==2: note(g,s,"Die Jury kostet woanders")
+			elif points>=70:
+				earn(s,money(s,150))
+				s.buzz=[s.day+2,.82]
+				note(g,s,"Gewonnen mit %d Punkten · +%d € und drei Tage mehr Gäste"%[points,money(s,150)])
+			else: note(g,s,"%d Punkte · Für den Sieg fehlen %d"%[points,70-points])
+			s.event.stage=2
+		POACH:
+			var mood=0
+			var people=0
+			for i in 3:
+				if s.crew[i]:
+					mood+=s.morale[i]
+					people+=1
+			var stays=k==0 or (k==1 and people>0 and mood>=70*people)
+			for i in 4: s.morale[i]=clampi(s.morale[i]+(15 if k==0 else (5 if stays else -25)),10,100)
+			note(g,s,"Dein Team hält zu dir" if stays else "Das Team überlegt noch · schlechte Stimmung")
 			s.event.stage=2
 		ABSENCE:
 			var who=s.crew.find(1)
@@ -195,18 +257,21 @@ static func finish(g,s):
 		POWER: note(g,s,"Strom ist wieder da")
 		DELAY: note(g,s,"Die Baustelle ist geräumt")
 		HEAT: note(g,s,"Es kühlt ab")
+		COACH: note(g,s,"Der Reisebus fährt weiter")
+		WORKS: note(g,s,"Der Gehweg ist wieder frei")
 		ABSENCE:
 			recover(s)
 			note(g,s,"Alle sind wieder gesund")
 		FAIR,MARKET:
 			var sold=take(g,s,[10,12][int(s.event.id==MARKET)]) if k==0 else 0
-			earn(s,sold*9)
-			note(g,s,"Stand abgebaut · %d Speisen, +%d €"%[sold,sold*9] if k==0 else "Die Straße leert sich")
+			var each=money(s,9)
+			earn(s,sold*each)
+			note(g,s,"Stand abgebaut · %d Speisen, +%d €"%[sold,sold*each] if k==0 else "Die Straße leert sich")
 		FILM:
 			if k==0 and ready(g,s)>=6:
 				take(g,s,6)
-				earn(s,90)
-				note(g,s,"Filmteam beliefert · +90 €")
+				earn(s,money(s,90))
+				note(g,s,"Filmteam beliefert · +%d €"%money(s,90))
 			elif k==0: note(g,s,"Zu wenig fertig · Das Team bestellt woanders")
 			else:
 				if k==1: s.buzz=[s.day+2,.85]
@@ -217,11 +282,11 @@ static func finish(g,s):
 				var need=[8,4][k]
 				if ready(g,s)>=need:
 					take(g,s,need)
-					earn(s,[130,52][k])
-					note(g,s,"Hochzeit beliefert · +%d €"%[130,52][k])
+					earn(s,money(s,[130,52][k]))
+					note(g,s,"Hochzeit beliefert · +%d €"%money(s,[130,52][k]))
 				elif k==0:
-					g.biz.charge(s,30)
-					note(g,s,"Zu wenig fertig · 30 € Vertragsstrafe")
+					g.biz.charge(s,money(s,30))
+					note(g,s,"Zu wenig fertig · %d € Vertragsstrafe"%money(s,30))
 				else: note(g,s,"Zu wenig fertig · Brautpaar kauft im Markt")
 
 # Food on the shelves that nobody holds and no guest has ordered.
@@ -270,11 +335,14 @@ static func demand(s):
 		FAIR: factor*=.74
 		HEAT: factor*=[.8,.7,1.15][answer(s)]
 		MARKET: factor*=[.85,.68,.85][answer(s)]
+		COACH: factor*=[.6,.68,.85][answer(s)]
+		WORKS: factor*=[1.05,1.3,1.45][answer(s)]
 	if s.has("buzz") and s.buzz[0]>=s.day: factor*=s.buzz[1]
 	return factor
 
 static func patience(s):
 	if running(s)==HEAT and answer(s)!=0: return .7
+	if running(s)==COACH and answer(s)==1: return .75
 	return 1.5 if running(s)==POWER and answer(s)==1 else 1.
 
 static func recover(s):

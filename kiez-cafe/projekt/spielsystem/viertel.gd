@@ -272,7 +272,8 @@ static func hold(s):
 # The next guests set out early, so nobody has to appear at the door.
 static func prepare(s):
 	var serial=int(s.sold+s.lost)
-	var ahead=4 if !load("res://spielsystem/lounge.gd").stations(s).is_empty() else 2
+	# Four, or the long way to the door would limit every café to forty guests.
+	var ahead=4
 	if !s.has("coming"): s.coming={}
 	for key in s.coming.keys():
 		if posmod(key-serial,12)>4: s.coming.erase(key)

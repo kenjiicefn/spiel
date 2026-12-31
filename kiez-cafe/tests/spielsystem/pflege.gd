@@ -10,7 +10,7 @@ func run():
 	s.money=500
 	g._process(.01)
 	g.order(230)
-	assert(s.care==1 and s.money==430)
+	assert(s.care==1 and s.money==340)
 	s.crumbs=[Vector2(1.3,1.8)]
 	for i in 135: g._process(.1)
 	assert(s.crumbs.is_empty() and s.care_count==1 and s.payroll==1)

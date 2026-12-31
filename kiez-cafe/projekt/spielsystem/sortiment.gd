@@ -4,10 +4,10 @@ extends RefCounted
 const COSTS=[12,19,38,7,8,8,11]
 const BUNDLES=[[0,6,6,0],[6,6,8,2],[9,12,16,6],[8,0,0,0],[0,6,0,0],[0,0,10,0],[0,0,0,8]]
 const TREATS=[
-	["Donut",4,24,"Teig + Milch"],
-	["Muffin",18,65,"Teig + Bohnen"],
-	["Beerentorte",45,145,"Teig + Milch + Käse"],
-	["Mokka-Tarte",90,295,"Teig + Milch + Bohnen"]]
+	["Donut",4,60,"Teig + Milch"],
+	["Muffin",18,170,"Teig + Bohnen"],
+	["Beerentorte",45,360,"Teig + Milch + Käse"],
+	["Mokka-Tarte",90,680,"Teig + Milch + Bohnen"]]
 const DECOR=[["Messingleuchte",28],["Olivenbaum",42],["Vinylregal",68],["Blumensäule",88],["Standuhr",135],["Mini-Brunnen",245]]
 const SITES=["Fenster links","Fenster rechts","Westwand","Ostseite","Neben der Bar","Lesenische"]
 const POINTS=[Vector2(-1.92,5.55),Vector2(1.92,5.55),Vector2(-5.43,2.88),Vector2(5.43,2.88),Vector2(-5.49,-1.47),Vector2(5.44,.43)]
