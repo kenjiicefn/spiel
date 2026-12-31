@@ -69,12 +69,42 @@
    "head_sha": "9ed73e8c22f1ea5d5ae04da376f7606fc8f9df86",
    "display_title": "Feinkost, Wohnwerk und Bauhof ausgestaltet, Schilder leuchten abends",
    "created_at": "2026-12-31T01:41:37Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.85",
+   "combined": true,
+   "file": {
+    "id": 18293843827,
+    "size_in_bytes": 182695374,
+    "expires_at": "2027-01-30T01:43:02Z",
+    "created_at": "2026-12-31T01:43:10Z"
+   }
+  },
+  {
+   "id": 52880544437,
+   "run_number": 1490,
+   "head_branch": "team/stadt",
+   "head_sha": "9ed73e8c22f1ea5d5ae04da376f7606fc8f9df86",
+   "display_title": "Feinkost, Wohnwerk und Bauhof ausgestaltet, Schilder leuchten abends",
+   "created_at": "2026-12-31T01:41:37Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.85",
+   "combined": false,
+   "file": {
+    "id": 18294218450,
+    "size_in_bytes": 182310178,
+    "expires_at": "2027-01-30T01:42:29Z",
+    "created_at": "2026-12-31T01:42:35Z"
+   }
   },
   {
    "id": 52880539316,
@@ -687,21 +717,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52875511509,
-   "run_number": 1468,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "95c4c5ca8ec6483865dadfea00b35c04674a8b77",
-   "display_title": "Merge pull request #354 from kenjiicefn/team/interface",
-   "created_at": "2026-12-31T01:03:40Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798681384802
+ "at": 1798681401771
 }
