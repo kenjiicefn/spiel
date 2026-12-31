@@ -33,7 +33,7 @@
    "head_sha": "cf2a301397eda6add06fa8a0d95752fc12d88ffc",
    "display_title": "Warmes Abendlicht vor dem Café",
    "created_at": "2026-12-31T02:26:10Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -47,7 +47,7 @@
    "head_sha": "cf2a301397eda6add06fa8a0d95752fc12d88ffc",
    "display_title": "Warmes Abendlicht vor dem Café",
    "created_at": "2026-12-31T02:26:08Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -695,51 +695,7 @@
     "expires_at": "2027-01-30T01:42:42Z",
     "created_at": "2026-12-31T01:42:47Z"
    }
-  },
-  {
-   "id": 52880544437,
-   "run_number": 1490,
-   "head_branch": "team/stadt",
-   "head_sha": "9ed73e8c22f1ea5d5ae04da376f7606fc8f9df86",
-   "display_title": "Feinkost, Wohnwerk und Bauhof ausgestaltet, Schilder leuchten abends",
-   "created_at": "2026-12-31T01:41:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.85",
-   "combined": true,
-   "file": {
-    "id": 18293843827,
-    "size_in_bytes": 182695374,
-    "expires_at": "2027-01-30T01:43:02Z",
-    "created_at": "2026-12-31T01:43:10Z"
-   }
-  },
-  {
-   "id": 52880544437,
-   "run_number": 1490,
-   "head_branch": "team/stadt",
-   "head_sha": "9ed73e8c22f1ea5d5ae04da376f7606fc8f9df86",
-   "display_title": "Feinkost, Wohnwerk und Bauhof ausgestaltet, Schilder leuchten abends",
-   "created_at": "2026-12-31T01:41:37Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.85",
-   "combined": false,
-   "file": {
-    "id": 18294218450,
-    "size_in_bytes": 182310178,
-    "expires_at": "2027-01-30T01:42:29Z",
-    "created_at": "2026-12-31T01:42:35Z"
-   }
   }
  ],
- "at": 1798683979360
+ "at": 1798683994741
 }
