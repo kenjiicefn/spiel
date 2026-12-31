@@ -27,6 +27,62 @@
  ],
  "runs": [
   {
+   "id": 52900147938,
+   "run_number": 1581,
+   "head_branch": "team/stadt",
+   "head_sha": "3033ed90703cef4e12c0aeeacbd2d2be6fb02dbf",
+   "display_title": "Eigene Läden je Straßenseite, fallende Blätter",
+   "created_at": "2026-12-31T04:17:38Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52900145052,
+   "run_number": 1580,
+   "head_branch": "team/stadt",
+   "head_sha": "3033ed90703cef4e12c0aeeacbd2d2be6fb02dbf",
+   "display_title": "Eigene Läden je Straßenseite, fallende Blätter",
+   "created_at": "2026-12-31T04:17:36Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52900142769,
+   "run_number": 1579,
+   "head_branch": "team/kern",
+   "head_sha": "6bd242da3fc11369caee8047d0492c5ad5b5b26b",
+   "display_title": "Zwei neue Ladennamen übersetzt",
+   "created_at": "2026-12-31T04:17:35Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52900137822,
+   "run_number": 1578,
+   "head_branch": "team/kern",
+   "head_sha": "6bd242da3fc11369caee8047d0492c5ad5b5b26b",
+   "display_title": "Zwei neue Ladennamen übersetzt",
+   "created_at": "2026-12-31T04:17:33Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52899025026,
    "run_number": 1577,
    "head_branch": "cafe-weiterentwicklung",
@@ -555,117 +611,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52897350539,
-   "run_number": 1557,
-   "head_branch": "team/stadt",
-   "head_sha": "286d8bdd456e92be6d134fc05ba1d76eea222ead",
-   "display_title": "Jahreszeiten auf der Straße",
-   "created_at": "2026-12-31T03:55:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.152",
-   "combined": true,
-   "file": {
-    "id": 18300878768,
-    "size_in_bytes": 183743097,
-    "expires_at": "2027-01-30T03:56:33Z",
-    "created_at": "2026-12-31T03:56:40Z"
-   }
-  },
-  {
-   "id": 52897350539,
-   "run_number": 1557,
-   "head_branch": "team/stadt",
-   "head_sha": "286d8bdd456e92be6d134fc05ba1d76eea222ead",
-   "display_title": "Jahreszeiten auf der Straße",
-   "created_at": "2026-12-31T03:55:19Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.152",
-   "combined": false,
-   "file": {
-    "id": 18302730412,
-    "size_in_bytes": 183481136,
-    "expires_at": "2027-01-30T03:56:04Z",
-    "created_at": "2026-12-31T03:56:10Z"
-   }
-  },
-  {
-   "id": 52897346607,
-   "run_number": 1556,
-   "head_branch": "team/stadt",
-   "head_sha": "286d8bdd456e92be6d134fc05ba1d76eea222ead",
-   "display_title": "Jahreszeiten auf der Straße",
-   "created_at": "2026-12-31T03:55:17Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.151",
-   "combined": true,
-   "file": {
-    "id": 18302375491,
-    "size_in_bytes": 183743096,
-    "expires_at": "2027-01-30T03:56:25Z",
-    "created_at": "2026-12-31T03:56:31Z"
-   }
-  },
-  {
-   "id": 52897342692,
-   "run_number": 1555,
-   "head_branch": "team/npc",
-   "head_sha": "ca8d2df8ea6bb18fe46f72c1cd0ad3050ad8544e",
-   "display_title": "Schals und Mützen im Winter",
-   "created_at": "2026-12-31T03:55:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.150",
-   "combined": true,
-   "file": {
-    "id": 18301619762,
-    "size_in_bytes": 183743095,
-    "expires_at": "2027-01-30T03:57:11Z",
-    "created_at": "2026-12-31T03:57:19Z"
-   }
-  },
-  {
-   "id": 52897342692,
-   "run_number": 1555,
-   "head_branch": "team/npc",
-   "head_sha": "ca8d2df8ea6bb18fe46f72c1cd0ad3050ad8544e",
-   "display_title": "Schals und Mützen im Winter",
-   "created_at": "2026-12-31T03:55:15Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.150",
-   "combined": false,
-   "file": {
-    "id": 18301839880,
-    "size_in_bytes": 183630392,
-    "expires_at": "2027-01-30T03:56:04Z",
-    "created_at": "2026-12-31T03:56:10Z"
-   }
   }
  ],
- "at": 1798690244139
+ "at": 1798690667623
 }
