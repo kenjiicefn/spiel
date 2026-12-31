@@ -8,6 +8,7 @@ var sky_effects=preload("res://stadt/witterung.gd").new()
 var retail
 var transit=preload("res://stadt/anfahrt.gd").new()
 var branch=preload("res://stadt/filiale.gd").new()
+var rival=preload("res://stadt/filiale.gd").new()
 var courier=preload("res://stadt/kurier.gd").new()
 func street_preview(k):
 	var model=transit.furniture(k)
@@ -46,7 +47,7 @@ func city():
 			if i == -1: name = "BLUMEN MIRA" if side == 1 else "RADWERK"
 			if i == -2: name = "BUCHHAUS"
 			# No shop faces its own twin across the road.
-			if side>0: name={-5:"HOTEL LUX",-4:"WERKSTATT",-3:TO_LET,-2:"ATELIER",4:"LICHTHAUS",5:"ANTIQUARIAT"}.get(i,name)
+			if side>0: name={-5:"HOTEL LUX",-4:"WERKSTATT",-3:TO_LET,-2:"ATELIER",4:RIVAL_SPOT,5:"ANTIQUARIAT"}.get(i,name)
 			facade(i * 12, 14 + side * 8, side, name, i + 6 + side)
 		for i in range(-6, 7):
 			var x = i * 8 + 4
@@ -308,6 +309,7 @@ func stall(x, z, title):
 const TRADES={"BUCH":"Buch","ANTIQUARIAT":"Buch","LICHTHAUS":"Lampen","VINYL":"Platten","BLUMEN":"Blumen","FLORISTIK":"Blumen","PAPIER":"Papier","STUDIO":"Lampen","WERKSTATT":"Werkzeug","ATELIER":"Bilder","GALERIE":"Bilder","HOTEL":"Lobby","MODE":"Mode","POST":"Pakete","KINO":"Kino","RADWERK":"Rad","MARKTHALLE":"Markt","RATHAUS":"Rathaus"}
 # The branch opens in the shop opposite, see filiale.gd.
 const TO_LET="ZU VERMIETEN"
+const RIVAL_SPOT="KAFFEEWERK NORD"
 var displays={}
 func shop_display(kind,at,turn):
 	if !displays.has(kind): displays[kind]=[]
@@ -363,7 +365,7 @@ func facade(x, z, s, title, index):
 	kit.put("Dach",foot+Vector3.UP*h*3.2,turn,["384953","465357","684338","425652"][posmod(index,4)])
 	if trade=="": trade="Leer"
 	for k in [0,1,3,4]:
-		if title==TO_LET: break
+		if title in [TO_LET,RIVAL_SPOT]: break
 		shop_display(trade,Vector3(x-4.8+k*2.4,.24,z-s*.16),turn)
 	for side in [-1,1]:
 		var centre=Vector3(x+side*3.6,.24,z-s*.16)
@@ -384,6 +386,10 @@ func facade(x, z, s, title, index):
 				if j%2: kit.put("Balkonpflanze",Vector3(a,j*3.2,z),turn)
 	if index%3==1: kit.put("Fahrrad",Vector3(x+3.6,.01,z-s*.72),0.,accent)
 	if title==TO_LET: branch.place(self,foot,turn)
+	elif title==RIVAL_SPOT:
+		rival.window="Kaffeewerk"
+		rival.title="KAFFEEWERKNORD"
+		rival.place(self,foot,turn)
 	elif title!="":
 		front_spots.append(Vector3(x,.05,z-s*1.5))
 		kit.put("Schrift_"+title_key(title),foot+Vector3.UP*3.13+out*.7,turn)
@@ -422,7 +428,8 @@ func _process(_dt):
 	if transit.is_inside_tree() and get_parent().get("state")!=null: transit.step(get_parent(),_dt)
 	if get_parent().get("state")!=null and courier.is_inside_tree():
 		courier.step(self,get_parent().state,_dt)
-		branch.step(get_parent().state)
+		branch.step(get_parent().state.get("branch",0)>0)
+		rival.step(get_parent().state.get("rival",{}).get("on",0)!=0)
 	if get_parent().get("state")!=null: sky_effects.refresh(get_parent().state,seasonal)
 	if get_parent().get("state")!=null: festive.visible=(get_parent().state.get("winter",{}).get("fit",0)&256)!=0
 	roaming+=_dt

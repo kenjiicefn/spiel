@@ -582,7 +582,7 @@ def kinolichter():
         for y in(2.87,3.39): ball(-5.6+x*.295,y,.72,.03,.03,.03,"ffe296/lamp",7,5)
 def schrift(word,size,c="ffedc5/enamel"): text(word,0,0,0,size,c,.03,spacing=1.12)
 
-TITLES=["PAPIER & STIFT","GALERIE LINDE","STUDIO NORD","MIRA / FLORISTIK","WERKSTATT","BUCHHAUS","ATELIER","HOTEL LUX","HAUS 47 / MODE","POST","VINYL","KINO NOVA","BLUMEN MIRA","RADWERK","GALERIE","MARKTHALLE","RATHAUS","DEPOT / RÖSTEREI","LIEFERUNG","ZU VERMIETEN","KIEZCAFÉ WESTEND","LICHTHAUS","ANTIQUARIAT"]
+TITLES=["PAPIER & STIFT","GALERIE LINDE","STUDIO NORD","MIRA / FLORISTIK","WERKSTATT","BUCHHAUS","ATELIER","HOTEL LUX","HAUS 47 / MODE","POST","VINYL","KINO NOVA","BLUMEN MIRA","RADWERK","GALERIE","MARKTHALLE","RATHAUS","DEPOT / RÖSTEREI","LIEFERUNG","ZU VERMIETEN","KIEZCAFÉ WESTEND","LICHTHAUS","ANTIQUARIAT","KAFFEEWERK NORD"]
 def key(t): return "Schrift_"+"".join(ch for ch in t.replace("Ö","O").replace("É","E") if ch.isalnum())
 jobs={"Fahrbahn":fahrbahn,"Gehweg0":lambda:gehweg(0),"Gehweg1":lambda:gehweg(1),"Pflaster0":lambda:pflaster(0),"Pflaster1":lambda:pflaster(1),"Vorplatz":vorplatz,
  **{"Brandwand%d"%i:(lambda i=i:brandwand(i)) for i in range(3)},

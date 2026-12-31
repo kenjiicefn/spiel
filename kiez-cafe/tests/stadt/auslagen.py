@@ -322,6 +322,23 @@ def branch():
         lathe(x,1930,130,[(120,0),(112,0),(40,110),(22,140),(34,140),(60,116)],"2d6a5f",24); lathe(x,1915,130,[(0,0),(40,20),(44,50),(26,84),(0,90)],warm,14)
     save("AuslageFiliale")
 
+def rival():
+    """Window of the rival: roasting drums, orange tins and cold steel lamps."""
+    case("33373a","2a2c2e",True); sun="d0662e"
+    box(0,1010,95,1980,22,170,steel,3)
+    for i in range(8):
+        x=-860+i*246; c=[sun,cream,"55595c"][i%3]
+        lathe(x,1021,100,[(0,0),(82,0),(82,230),(76,238),(0,238)],c,24); lathe(x,1101,100,[(83,0),(84,0),(84,70),(83,70)],dark if c!=dark else cream,24)
+    for s in(-1,1):
+        x=s*560
+        rod((x-240,640,130),(x+240,640,130),185,"55595c",40); [rod((x+e*236,640,130),(x+e*250,640,130),194,sun,40) for e in(-1,1)]
+        rod((x,640,316),(x,640,322),70,glass,24)
+        for e in(-1,1): box(x+e*170,460,130,40,130,170,dark,6)
+    for i in range(3): lathe(-90+i*90,404,140,[(0,0),(38,0),(42,110),(36,118),(0,118)],[sun,cream,sun][i],18)
+    for i in range(4):
+        x=-750+i*500; rod((x,2320,130),(x,2010,130),6,dark,8); lathe(x,1880,130,[(150,0),(142,0),(120,60),(30,120),(24,140),(34,140),(130,74)],steel,28); lathe(x,1872,130,[(0,0),(50,16),(50,50),(0,70)],warm,14)
+    save("AuslageKaffeewerk")
+
 def room(k):
     """Shop room behind two windows, 4.7 m wide and 1.85 m deep. The origin is
     the display base between both windows, the room itself lies behind z=-140."""
@@ -371,5 +388,5 @@ def room(k):
         lathe(x,1960,z0+z,[(0,0),(56,26),(66,70),(40,120),(0,130)],warm,16)
     save("AuslageRaum%d"%k)
 
-jobs=dict(Miete=vacant,Filiale=branch,Leer=plain,Rueck=back,Raum0=lambda:room(0),Raum1=lambda:room(1),Raum2=lambda:room(2),Buch=books,Platten=records,Blumen=flowers,Papier=paper,Lampen=lamps,Werkzeug=tools,Bilder=art,Lobby=lobby,Mode=fashion,Pakete=parcels,Kino=cinema,Rad=bikes,Markt=produce,Rathaus=hall)
+jobs=dict(Miete=vacant,Filiale=branch,Kaffeewerk=rival,Leer=plain,Rueck=back,Raum0=lambda:room(0),Raum1=lambda:room(1),Raum2=lambda:room(2),Buch=books,Platten=records,Blumen=flowers,Papier=paper,Lampen=lamps,Werkzeug=tools,Bilder=art,Lobby=lobby,Mode=fashion,Pakete=parcels,Kino=cinema,Rad=bikes,Markt=produce,Rathaus=hall)
 for name in sys.argv[1:] or jobs: jobs[name]()

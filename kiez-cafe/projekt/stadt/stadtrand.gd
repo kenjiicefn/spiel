@@ -79,7 +79,7 @@ func setup(city):
 			stretch[key].append(at)
 		for key in stretch: many(kind,stretch[key])
 	mural()
-	for item in city.branch.models: prepare(item)
+	for item in city.branch.models+city.rival.models: prepare(item)
 	# Bulbs on the market follow the same evening switch.
 	var square=city.get_node_or_null("Marktplatz")
 	if square:
