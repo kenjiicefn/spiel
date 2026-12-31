@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52940552285,
+   "run_number": 1640,
+   "head_branch": "team/laden",
+   "head_sha": "a47bc579abcfb74cec05d04cfe1cbe7de482d327",
+   "display_title": "Café: Modelle gebündelt, leichte Schatten",
+   "created_at": "2026-12-31T09:34:06Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 52940544335,
+   "run_number": 1639,
+   "head_branch": "team/laden",
+   "head_sha": "a47bc579abcfb74cec05d04cfe1cbe7de482d327",
+   "display_title": "Café: Modelle gebündelt, leichte Schatten",
+   "created_at": "2026-12-31T09:34:03Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
    "id": 52940522716,
    "run_number": 1638,
    "head_branch": "team/interface",
@@ -61,7 +89,7 @@
    "head_sha": "5e0e8986f46cafa1c3a79f941c360f169ee37496",
    "display_title": "Figuren schauen, nicken und stehen lebendig",
    "created_at": "2026-12-31T09:33:44Z",
-   "status": "queued",
+   "status": "in_progress",
    "conclusion": null,
    "actor": {
     "login": "kenjiicefn"
@@ -659,35 +687,7 @@
     "login": "kenjiicefn"
    },
    "common": true
-  },
-  {
-   "id": 52915469168,
-   "run_number": 1617,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "7a90c828db5e6038f1d72a656afade17211d5249",
-   "display_title": "Merge pull request #403 from kenjiicefn/team/ausbau",
-   "created_at": "2026-12-31T06:23:57Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
-  },
-  {
-   "id": 52915461857,
-   "run_number": 1616,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "0e63fe0a44f07172072fb5caaff140d053871845",
-   "display_title": "Merge pull request #402 from kenjiicefn/team/laden",
-   "created_at": "2026-12-31T06:23:53Z",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true
   }
  ],
- "at": 1798709643700
+ "at": 1798709658774
 }
