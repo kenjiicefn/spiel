@@ -27,6 +27,34 @@
  ],
  "runs": [
   {
+   "id": 52915536910,
+   "run_number": 1619,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "256561a386fc42b9a95d034e83f9eff244d023a7",
+   "display_title": "Merge pull request #405 from kenjiicefn/team/stadt",
+   "created_at": "2026-12-31T06:24:31Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
+   "id": 52915529885,
+   "run_number": 1618,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "7c44518713d5f9b9b4362892b9a02d2855ebd65d",
+   "display_title": "Merge pull request #404 from kenjiicefn/team/npc",
+   "created_at": "2026-12-31T06:24:27Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 52915469168,
    "run_number": 1617,
    "head_branch": "cafe-weiterentwicklung",
@@ -141,12 +169,42 @@
    "head_sha": "26ec9cc0c893fac13b21a4e5ab73bb1639ab9a70",
    "display_title": "Passanten mit eigener Kleidung",
    "created_at": "2026-12-31T06:21:57Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.207",
+   "combined": true,
+   "file": {
+    "id": 18309347647,
+    "size_in_bytes": 185396982,
+    "expires_at": "2027-01-30T06:24:09Z",
+    "created_at": "2026-12-31T06:24:15Z"
+   }
+  },
+  {
+   "id": 52915216534,
+   "run_number": 1612,
+   "head_branch": "team/npc",
+   "head_sha": "26ec9cc0c893fac13b21a4e5ab73bb1639ab9a70",
+   "display_title": "Passanten mit eigener Kleidung",
+   "created_at": "2026-12-31T06:21:57Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.207",
+   "combined": false,
+   "file": {
+    "id": 18309132156,
+    "size_in_bytes": 185310758,
+    "expires_at": "2027-01-30T06:22:50Z",
+    "created_at": "2026-12-31T06:22:57Z"
+   }
   },
   {
    "id": 52915213505,
@@ -711,73 +769,7 @@
     "expires_at": "2027-01-30T05:21:55Z",
     "created_at": "2026-12-31T05:22:03Z"
    }
-  },
-  {
-   "id": 52907620836,
-   "run_number": 1594,
-   "head_branch": "team/stadt",
-   "head_sha": "e1c2f76ea3f76617ddb6e4922b7e86d59222a030",
-   "display_title": "Autos fahren abends mit Licht",
-   "created_at": "2026-12-31T05:19:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.189",
-   "combined": true,
-   "file": {
-    "id": 18305927215,
-    "size_in_bytes": 185303850,
-    "expires_at": "2027-01-30T05:20:29Z",
-    "created_at": "2026-12-31T05:20:38Z"
-   }
-  },
-  {
-   "id": 52907620836,
-   "run_number": 1594,
-   "head_branch": "team/stadt",
-   "head_sha": "e1c2f76ea3f76617ddb6e4922b7e86d59222a030",
-   "display_title": "Autos fahren abends mit Licht",
-   "created_at": "2026-12-31T05:19:07Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.189",
-   "combined": false,
-   "file": {
-    "id": 18306556034,
-    "size_in_bytes": 185303405,
-    "expires_at": "2027-01-30T05:20:02Z",
-    "created_at": "2026-12-31T05:20:08Z"
-   }
-  },
-  {
-   "id": 52907614960,
-   "run_number": 1593,
-   "head_branch": "team/stadt",
-   "head_sha": "e1c2f76ea3f76617ddb6e4922b7e86d59222a030",
-   "display_title": "Autos fahren abends mit Licht",
-   "created_at": "2026-12-31T05:19:04Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.188",
-   "combined": true,
-   "file": {
-    "id": 18305458083,
-    "size_in_bytes": 185303848,
-    "expires_at": "2027-01-30T05:20:20Z",
-    "created_at": "2026-12-31T05:20:28Z"
-   }
   }
  ],
- "at": 1798698259869
+ "at": 1798698276956
 }
