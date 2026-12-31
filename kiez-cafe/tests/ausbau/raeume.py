@@ -223,14 +223,18 @@ WH="f8f2e7/enamel"; BR="dbab63/metal"; DK="193537/enamel"; TILE=["b8bbb4","73988
 def badraum(t):
     c=TILE[t-1]; P="e4d7bf/plain"; box(0,-.08,0,5,.12,4,"938778/plain",0); box(0,2.88,0,5,.16,4,"f8f2e7/plain",0)
     for d in(-1,1):
-        box(2.5*d,1.4,0,.1,2.8,4,c+"/plain",0); box(1.6*d,1.4,2.04,1.8,2.8,.08,P,0); box(1.6*d,.06,1.985,1.8,.12,.03,DK,.008)
+        box(2.5*d,1.4,0,.1,2.8,4,c+"/plain",0); box(1.6*d,1.4,2.02,1.8,2.8,.12,P,0); box(1.6*d,.06,1.945,1.8,.12,.03,DK,.008)
         with at(d*2.444,0,0,-d*PI/2):
             for i in range(10 if t>1 else 0):
                 for j in range(7): tile(-1.8+.4*i,.2+.4*j,0,.393,.392,.023,((["184542","1b4946"] if t==3 else ["6f9483","7b9f8e"])[(i+j)%2])+"/enamel",.006)
             if t==1: box(0,.66,0,4,1.32,.03,"a5a99f/enamel",.004); box(0,1.34,.01,4,.05,.05,DK,.012)
         if t==3:
             for y in(.08,2.67): box(d*2.419,y,0,.034,.045,4,BR,.008)
-    box(0,1.4,-2.04,5,2.8,.08,P,0); box(0,2.6,2.04,1.4,.4,.08,P,0)
+    box(0,1.4,-2.04,5,2.8,.08,P,0); box(0,2.6,2.02,1.4,.4,.12,P,0)
+    # Casing of the way out and the plate for its lettering. The wall covers the one of the stairwell.
+    F=BR if t==3 else DK
+    for d in(-1,1): box(d*.735,1.2,1.95,.07,2.4,.03,F,.008)
+    box(0,2.435,1.95,1.54,.07,.03,F,.008); box(0,2.62,1.95,1.02,.2,.02,"172a2c/enamel",.008); box(0,2.62,1.9385,.98,.16,.003,BR,.001); box(0,2.62,1.937,.965,.145,.003,"12483e/enamel",.001)
     for i in range(10):
         for j in range(8): slab(-2.25+i*.5,-.011,-1.75+j*.5,.494,.022,.494,(["b7ab96","cbbda9"] if t<3 else ["344747","d4c8ad"])[(i+j)%2]+"/plain",.004)
     for i in range(20):

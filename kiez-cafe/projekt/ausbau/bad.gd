@@ -101,7 +101,7 @@ func refresh(b):
 	room.add_child(exit)
 	exit.position=Vector3(0,0,1.95)
 	exit.rotation.y=PI
-	Labeler.label(exit,"ZUR TREPPE",Vector3(0,2.44,.14),.12)
+	Labeler.label(exit,"ZUR TREPPE",Vector3(0,2.62,.02),.1)
 	# Wall and floor, wash place, mirror frame and lights in three levels each.
 	for part in [["Badraum",4],["Badwasch",3],["Badspiegel",2],["Badlicht",5]]: Fit.put(room,part[0]+str(b[part[1]]))
 	preload("res://laden/sanitaer.gd").build(room,b[1])
