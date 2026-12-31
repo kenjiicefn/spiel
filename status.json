@@ -47,12 +47,20 @@
    "head_sha": "abd06a33d666e0944645254c98e108286348f601",
    "display_title": "Lesesalon: gestaltete Stirnwände",
    "created_at": "2026-12-31T01:41:39Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.86",
+   "combined": true,
+   "file": {
+    "id": 18293614510,
+    "size_in_bytes": 182695369,
+    "expires_at": "2027-01-30T01:42:42Z",
+    "created_at": "2026-12-31T01:42:47Z"
+   }
   },
   {
    "id": 52880544437,
@@ -695,5 +703,5 @@
    "common": true
   }
  ],
- "at": 1798681324585
+ "at": 1798681384802
 }
