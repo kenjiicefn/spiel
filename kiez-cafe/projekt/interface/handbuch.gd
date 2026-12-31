@@ -3,11 +3,11 @@ extends RefCounted
 # Title, menu path, instruction, target page, additional search terms.
 const TOPICS=[
 	["Erste Bestellung","Theke  /  Kaffeemaschine","Mit WASD laufen und mit der Maus umsehen. Links hinten die Maschine anvisieren, E drücken und einen Espresso starten.","","start kaffee maschine bohnen steuerung zubereiten"],
-	["Kassieren","Theke  /  Kasse","Geh auf die Bedienseite der Theke. Drücke E an der Kasse, prüfe die Bestellung und wähle Bar oder Karte.","","verkaufen gast kunden geld zahlung"],
+	["Kassieren","Theke  /  Kasse","Nimm die fertige Ware mit E und stell sie an der Kasse ab. Drücke dort noch einmal E, tippe die bestellten Artikel an und wähle Bar oder Karte.","","verkaufen gast kunden geld zahlung"],
 	["Nachschub bestellen","M  /  Einkauf  /  Bestellung","Lege Waren mit + in den Warenkorb und bestelle. Das Paket wartet nach der Lieferzeit vor der Eingangstür.","buy","vorrat bohnen kaffee milch teig käse lieferung"],
 	["Lieferung einräumen","Eingang  /  Lager","Nimm das Paket draußen mit E auf. Geh rechts hinter der Theke ins Lager und drücke am Wareneingang erneut E.","journal","kiste paket nachschub abholen wo"],
 	["Besen und Staubsauger","M  /  Ausbau  /  Maschinen","Kaufe das Werkzeug oben rechts. Es ist sofort dabei. Geh direkt an den Schmutz und drücke G. Du musst nichts abholen.","machines","putzen schmutz müll saugroboter staubsauger reinigen sauber dreck krümel boden fegen"],
-	["Schicht und Öffnung","M  /  Heute  /  Übersicht","Unten links im Büro öffnest oder schließt du das Café. Nach Feierabend kannst du dort den nächsten Tag starten.","desktop","tag zeit morgen öffnen schließen uhr"],
+	["Schicht und Öffnung","M  /  Heute  /  Übersicht","Oben rechts in der Übersicht öffnest oder schließt du das Café. Nach Feierabend startest du dort den nächsten Tag.","desktop","tag zeit morgen öffnen schließen uhr"],
 	["Möbel verschieben","B  /  Baumodus","Mit E aufnehmen, mit R drehen und mit E abstellen. Q und T ändern den Abstand. Rechtsklick bricht ab.","layout","scanner bauen drehen platzieren tisch stuhl inventar"],
 	["Möbel kaufen","M  /  Einrichtung  /  Wohnstudio","Im Wohnwerk und Bauhof warten je zwei Etagen. E packt ein, G legt zurück. Bezahle mit E an der Kasse im Erdgeschoss.","atelier","einrichtung deko sofa schrank terminal"],
 	["Geräte und Hinterküche","M  /  Ausbau  /  Maschinen","Im Maschinenpark siehst du die Geräte und ihre Anforderungen. Oben kannst du nach dem Ausbau in die Hinterküche umziehen.","machines","küche maschinenpark ofen maschine"],
