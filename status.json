@@ -27,6 +27,48 @@
  ],
  "runs": [
   {
+   "id": 53141370779,
+   "run_number": 1937,
+   "head_branch": "team/interface",
+   "head_sha": "e68607b8ab08669fc7911d6ff71d568623b0fb8d",
+   "display_title": "Seite Zuhause, Kiez-Anzeiger und Kaufvertrag",
+   "created_at": "2027-01-01T12:54:50Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53141367633,
+   "run_number": 1936,
+   "head_branch": "team/interface",
+   "head_sha": "e68607b8ab08669fc7911d6ff71d568623b0fb8d",
+   "display_title": "Seite Zuhause, Kiez-Anzeiger und Kaufvertrag",
+   "created_at": "2027-01-01T12:54:48Z",
+   "status": "queued",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false
+  },
+  {
+   "id": 53141363006,
+   "run_number": 1935,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "4b3b0dcdc9919fde470d38a0c3bc757acb6c1dbd",
+   "display_title": "Merge pull request #507 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T12:54:45Z",
+   "status": "in_progress",
+   "conclusion": null,
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true
+  },
+  {
    "id": 53141125675,
    "run_number": 1934,
    "head_branch": "team/kern",
@@ -751,51 +793,7 @@
     "expires_at": "2027-01-31T11:04:38Z",
     "created_at": "2027-01-01T11:04:47Z"
    }
-  },
-  {
-   "id": 53128544332,
-   "run_number": 1914,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4a50d744d1fcb22658ba1f387b9df2f911af3d4f",
-   "display_title": "Merge pull request #500 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T10:55:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.509",
-   "combined": true,
-   "file": {
-    "id": 18395869886,
-    "size_in_bytes": 229142075,
-    "expires_at": "2027-01-31T10:56:58Z",
-    "created_at": "2027-01-01T10:57:05Z"
-   }
-  },
-  {
-   "id": 53128544332,
-   "run_number": 1914,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "4a50d744d1fcb22658ba1f387b9df2f911af3d4f",
-   "display_title": "Merge pull request #500 from kenjiicefn/team/interface",
-   "created_at": "2027-01-01T10:55:55Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.509",
-   "combined": false,
-   "file": {
-    "id": 18396268625,
-    "size_in_bytes": 229141636,
-    "expires_at": "2027-01-31T10:56:50Z",
-    "created_at": "2027-01-01T10:56:59Z"
-   }
   }
  ],
- "at": 1798808082193
+ "at": 1798808093548
 }
