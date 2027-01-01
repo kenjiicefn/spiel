@@ -33,12 +33,42 @@
    "head_sha": "a19fd3672114ec23da0877cd6ef07a9cbf9ceff9",
    "display_title": "Texte und Rechte für Anliegen und andere Städte",
    "created_at": "2027-01-01T21:35:30Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.616",
+   "combined": true,
+   "file": {
+    "id": 18427540491,
+    "size_in_bytes": 241046794,
+    "expires_at": "2027-01-31T21:37:18Z",
+    "created_at": "2027-01-01T21:37:27Z"
+   }
+  },
+  {
+   "id": 53203189784,
+   "run_number": 2021,
+   "head_branch": "team/kern",
+   "head_sha": "a19fd3672114ec23da0877cd6ef07a9cbf9ceff9",
+   "display_title": "Texte und Rechte für Anliegen und andere Städte",
+   "created_at": "2027-01-01T21:35:30Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.616",
+   "combined": false,
+   "file": {
+    "id": 18427695486,
+    "size_in_bytes": 241046352,
+    "expires_at": "2027-01-31T21:36:29Z",
+    "created_at": "2027-01-01T21:36:40Z"
+   }
   },
   {
    "id": 53203184471,
@@ -767,5 +797,5 @@
    }
   }
  ],
- "at": 1798839451472
+ "at": 1798839462032
 }
