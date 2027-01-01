@@ -67,6 +67,7 @@ const OFFSET=Vector2(100,0)
 const LOFT=Rect2(94.45,-4.42,16.98,9.95)
 
 static func world(p):
+	if p.x>500: return Vector3(p.x,0,p.y)
 	if p.x>300: return Vector3(p.x-300,4.12 if p.y<0 else 3.65,p.y)
 	if p.x>16.32 and p.x<17.88 and p.y< -20.42: return Vector3(p.x,4.12*clampf((-p.y-20.42)/7.28,0.,1.),p.y)
 	if p.y>=25 and p.y<=32 and (absf(p.x-8.1)<.985 or absf(p.x-32.9)<.985):
