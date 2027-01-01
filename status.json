@@ -47,12 +47,20 @@
    "head_sha": "dcc3d0a2648f35df652e3150e8164edcda8468d4",
    "display_title": "Echte Ausblicke aus Filialen und Nachbarläden",
    "created_at": "2027-01-01T09:12:14Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.474",
+   "combined": true,
+   "file": {
+    "id": 18393460367,
+    "size_in_bytes": 226960808,
+    "expires_at": "2027-01-31T09:13:16Z",
+    "created_at": "2027-01-01T09:13:23Z"
+   }
   },
   {
    "id": 53117081472,
@@ -757,51 +765,7 @@
     "expires_at": "2027-01-31T08:39:39Z",
     "created_at": "2027-01-01T08:39:48Z"
    }
-  },
-  {
-   "id": 53114043842,
-   "run_number": 1859,
-   "head_branch": "team/stadt",
-   "head_sha": "0e94f245c880525507ea73386470a5b1952bccf3",
-   "display_title": "Winter auf dem Marktplatz",
-   "created_at": "2027-01-01T08:36:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.454",
-   "combined": true,
-   "file": {
-    "id": 18390284206,
-    "size_in_bytes": 216447269,
-    "expires_at": "2027-01-31T08:37:58Z",
-    "created_at": "2027-01-01T08:38:08Z"
-   }
-  },
-  {
-   "id": 53114043842,
-   "run_number": 1859,
-   "head_branch": "team/stadt",
-   "head_sha": "0e94f245c880525507ea73386470a5b1952bccf3",
-   "display_title": "Winter auf dem Marktplatz",
-   "created_at": "2027-01-01T08:36:38Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.454",
-   "combined": false,
-   "file": {
-    "id": 18390603988,
-    "size_in_bytes": 216446811,
-    "expires_at": "2027-01-31T08:37:26Z",
-    "created_at": "2027-01-01T08:37:33Z"
-   }
   }
  ],
- "at": 1798794742906
+ "at": 1798794815871
 }
