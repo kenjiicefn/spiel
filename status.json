@@ -33,12 +33,42 @@
    "head_sha": "40ba50e9fa4785dadfc357ebef565692b266e6b8",
    "display_title": "Briefe lesen und beantworten, Anzeige für die Handgriffe zu Hause",
    "created_at": "2027-01-01T16:10:51Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.553",
+   "combined": true,
+   "file": {
+    "id": 18410972985,
+    "size_in_bytes": 237973728,
+    "expires_at": "2027-01-31T16:12:20Z",
+    "created_at": "2027-01-01T16:12:30Z"
+   }
+  },
+  {
+   "id": 53163872895,
+   "run_number": 1958,
+   "head_branch": "team/interface",
+   "head_sha": "40ba50e9fa4785dadfc357ebef565692b266e6b8",
+   "display_title": "Briefe lesen und beantworten, Anzeige für die Handgriffe zu Hause",
+   "created_at": "2027-01-01T16:10:51Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.553",
+   "combined": false,
+   "file": {
+    "id": 18411775957,
+    "size_in_bytes": 237973280,
+    "expires_at": "2027-01-31T16:12:07Z",
+    "created_at": "2027-01-01T16:12:16Z"
+   }
   },
   {
    "id": 53163867905,
@@ -809,29 +839,7 @@
     "expires_at": "2027-01-31T12:55:49Z",
     "created_at": "2027-01-01T12:56:00Z"
    }
-  },
-  {
-   "id": 53141367633,
-   "run_number": 1936,
-   "head_branch": "team/interface",
-   "head_sha": "e68607b8ab08669fc7911d6ff71d568623b0fb8d",
-   "display_title": "Seite Zuhause, Kiez-Anzeiger und Kaufvertrag",
-   "created_at": "2027-01-01T12:54:48Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.531",
-   "combined": true,
-   "file": {
-    "id": 18402017788,
-    "size_in_bytes": 237850354,
-    "expires_at": "2027-01-31T12:56:48Z",
-    "created_at": "2027-01-01T12:56:57Z"
-   }
   }
  ],
- "at": 1798819948208
+ "at": 1798819958353
 }
