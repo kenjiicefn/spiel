@@ -47,12 +47,20 @@
    "head_sha": "a8c489364630d6cc7e2af097de1b8f798d173ea6",
    "display_title": "Aus Winterbeleuchtung wird Lichtergirlande",
    "created_at": "2027-01-01T09:02:27Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.468",
+   "combined": true,
+   "file": {
+    "id": 18392511414,
+    "size_in_bytes": 217303877,
+    "expires_at": "2027-01-31T09:03:36Z",
+    "created_at": "2027-01-01T09:03:44Z"
+   }
   },
   {
    "id": 53116630932,
@@ -61,12 +69,42 @@
    "head_sha": "3077e530dda0d0d4dfa283ba42853a882d4f3657",
    "display_title": "Merge pull request #486 from kenjiicefn/team/kern",
    "created_at": "2027-01-01T09:02:24Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.467",
+   "combined": true,
+   "file": {
+    "id": 18392148496,
+    "size_in_bytes": 217303853,
+    "expires_at": "2027-01-31T09:03:43Z",
+    "created_at": "2027-01-01T09:03:52Z"
+   }
+  },
+  {
+   "id": 53116630932,
+   "run_number": 1872,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "3077e530dda0d0d4dfa283ba42853a882d4f3657",
+   "display_title": "Merge pull request #486 from kenjiicefn/team/kern",
+   "created_at": "2027-01-01T09:02:24Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.467",
+   "combined": false,
+   "file": {
+    "id": 18392132642,
+    "size_in_bytes": 217303390,
+    "expires_at": "2027-01-31T09:03:19Z",
+    "created_at": "2027-01-01T09:03:27Z"
+   }
   },
   {
    "id": 53116436659,
@@ -727,51 +765,7 @@
     "expires_at": "2027-01-31T08:15:45Z",
     "created_at": "2027-01-01T08:15:54Z"
    }
-  },
-  {
-   "id": 53111423558,
-   "run_number": 1853,
-   "head_branch": "team/produkte",
-   "head_sha": "c85db83f342767db9d901650c0ba8ecf0c9264c5",
-   "display_title": "Tüten auch von hinten richtig beschriftet",
-   "created_at": "2027-01-01T08:11:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.448",
-   "combined": true,
-   "file": {
-    "id": 18389274225,
-    "size_in_bytes": 215029149,
-    "expires_at": "2027-01-31T08:13:10Z",
-    "created_at": "2027-01-01T08:13:19Z"
-   }
-  },
-  {
-   "id": 53111423558,
-   "run_number": 1853,
-   "head_branch": "team/produkte",
-   "head_sha": "c85db83f342767db9d901650c0ba8ecf0c9264c5",
-   "display_title": "Tüten auch von hinten richtig beschriftet",
-   "created_at": "2027-01-01T08:11:57Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": false,
-   "version": "0.10.448",
-   "combined": false,
-   "file": {
-    "id": 18390706821,
-    "size_in_bytes": 215028704,
-    "expires_at": "2027-01-31T08:12:54Z",
-    "created_at": "2027-01-01T08:13:04Z"
-   }
   }
  ],
- "at": 1798794165468
+ "at": 1798794237972
 }
