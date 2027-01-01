@@ -65,6 +65,9 @@ static func messages(g):
 	if talk!=null and talk.open(s)>=0:
 		var concern=talk.entry(s)
 		out.append(["anliegen%d"%s.bond.since,talk.NAMES[talk.open(s)],concern[0],concern[1],true,"Antworten","anliegen"])
+	var pet=g.biz.M.get_script_constant_map().Concept.get_script_constant_map().get("Cat")
+	var note=pet.news(s) if pet!=null else []
+	if !note.is_empty(): out.append(note+[false,"Alles klar",""])
 	if s.complaints>0: out.append(["klage%d.%d"%[s.day,s.complaints],"Gäste","%d %s heute"%[s.complaints,"Beschwerde" if s.complaints==1 else "Beschwerden"],"%d € wurden erstattet."%s.refund,false,"Bewertungen","@bewertungen"])
 	if s.lost_today>0: out.append(["weg%d.%d"%[s.day,s.lost_today],"Gäste","%d %s gegangen"%[s.lost_today,"Gast ist" if s.lost_today==1 else "Gäste sind"],"Die Wartezeit an der Kasse war zu lang.",false,"Bewertungen","@bewertungen"])
 	var D=duties(g)
