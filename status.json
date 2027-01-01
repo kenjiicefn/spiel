@@ -33,12 +33,42 @@
    "head_sha": "0d994712eec0664b6316c31bb02779b29211c7e9",
    "display_title": "Marktplatz wird wie draußen beleuchtet",
    "created_at": "2027-01-01T08:38:23Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": false
+   "common": false,
+   "version": "0.10.457",
+   "combined": true,
+   "file": {
+    "id": 18390853563,
+    "size_in_bytes": 216447218,
+    "expires_at": "2027-01-31T08:39:42Z",
+    "created_at": "2027-01-01T08:39:52Z"
+   }
+  },
+  {
+   "id": 53114220826,
+   "run_number": 1862,
+   "head_branch": "team/laden",
+   "head_sha": "0d994712eec0664b6316c31bb02779b29211c7e9",
+   "display_title": "Marktplatz wird wie draußen beleuchtet",
+   "created_at": "2027-01-01T08:38:23Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": false,
+   "version": "0.10.457",
+   "combined": false,
+   "file": {
+    "id": 18390983577,
+    "size_in_bytes": 216446773,
+    "expires_at": "2027-01-31T08:39:12Z",
+    "created_at": "2027-01-01T08:39:22Z"
+   }
   },
   {
    "id": 53114216691,
@@ -61,12 +91,42 @@
    "head_sha": "d8fe411d78ddba126d575f9de7896ace3bd3acc8",
    "display_title": "Merge pull request #482 from kenjiicefn/team/stadt",
    "created_at": "2027-01-01T08:38:16Z",
-   "status": "in_progress",
-   "conclusion": null,
+   "status": "completed",
+   "conclusion": "success",
    "actor": {
     "login": "kenjiicefn"
    },
-   "common": true
+   "common": true,
+   "version": "0.10.455",
+   "combined": true,
+   "file": {
+    "id": 18391143281,
+    "size_in_bytes": 216447220,
+    "expires_at": "2027-01-31T08:39:46Z",
+    "created_at": "2027-01-01T08:39:56Z"
+   }
+  },
+  {
+   "id": 53114208507,
+   "run_number": 1860,
+   "head_branch": "cafe-weiterentwicklung",
+   "head_sha": "d8fe411d78ddba126d575f9de7896ace3bd3acc8",
+   "display_title": "Merge pull request #482 from kenjiicefn/team/stadt",
+   "created_at": "2027-01-01T08:38:16Z",
+   "status": "completed",
+   "conclusion": "success",
+   "actor": {
+    "login": "kenjiicefn"
+   },
+   "common": true,
+   "version": "0.10.455",
+   "combined": false,
+   "file": {
+    "id": 18390434683,
+    "size_in_bytes": 216446821,
+    "expires_at": "2027-01-31T08:39:39Z",
+    "created_at": "2027-01-01T08:39:48Z"
+   }
   },
   {
    "id": 53114043842,
@@ -793,51 +853,7 @@
     "expires_at": "2027-01-31T07:50:29Z",
     "created_at": "2027-01-01T07:50:39Z"
    }
-  },
-  {
-   "id": 53108640601,
-   "run_number": 1839,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "030c0d4f17fc55e2fff2e2bf7f8819dee7cd8a18",
-   "display_title": "Merge pull request #475 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T07:44:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.434",
-   "combined": true,
-   "file": {
-    "id": 18389595859,
-    "size_in_bytes": 214161596,
-    "expires_at": "2027-01-31T07:46:00Z",
-    "created_at": "2027-01-01T07:46:09Z"
-   }
-  },
-  {
-   "id": 53108640601,
-   "run_number": 1839,
-   "head_branch": "cafe-weiterentwicklung",
-   "head_sha": "030c0d4f17fc55e2fff2e2bf7f8819dee7cd8a18",
-   "display_title": "Merge pull request #475 from kenjiicefn/team/stadt",
-   "created_at": "2027-01-01T07:44:43Z",
-   "status": "completed",
-   "conclusion": "success",
-   "actor": {
-    "login": "kenjiicefn"
-   },
-   "common": true,
-   "version": "0.10.434",
-   "combined": false,
-   "file": {
-    "id": 18389451842,
-    "size_in_bytes": 214161177,
-    "expires_at": "2027-01-31T07:45:39Z",
-    "created_at": "2027-01-01T07:45:48Z"
-   }
   }
  ],
- "at": 1798792722036
+ "at": 1798792804470
 }
